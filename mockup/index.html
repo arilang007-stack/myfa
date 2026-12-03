@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>판마 전투 화면 시안</title>
+<style>
+:root{
+  --bg:#05070f; --panel:#141019; --panel2:#1d1622; --line:#3a2a33; --gold:#d8b26a; --text:#eee6d8; --dim:#9a8f86;
+  --dark:#8d5bd6; --fire:#e2513f; --water:#3f8ee2; --forest:#43b05c; --light:#f1d35a; --earth:#c98a3b; --metal:#a7b0ba;
+  --up:#4ad07a; --down:#ff6a5a; --star:#f5c542; --fix:#7fc8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;left:50%;top:50%;width:1224px;height:918px;transform-origin:center center;
+  background:radial-gradient(ellipse at 45% 50%,#16306a 0%,#0b1636 40%,#05070f 80%);display:grid;grid-template-columns:952px 272px;overflow:hidden}
+/* ---------- board ---------- */
+#board{position:relative;padding:10px 12px}
+.zone-label{position:absolute;font-size:11px;color:var(--dim);letter-spacing:.1em}
+.row{display:flex;gap:10px;align-items:flex-end}
+.back{height:82px;display:flex;align-items:center;gap:0}
+.land{width:56px;height:78px;border-radius:5px;margin-right:-22px;border:1px solid #000;box-shadow:2px 2px 6px #0009;
+  background-size:120px auto;background-position:-28px -14px;position:relative;overflow:hidden}
+.land::after{content:attr(data-lp);position:absolute;left:3px;bottom:3px;font-size:10px;background:#000a;padding:1px 3px;border-radius:3px}
+.land .orbs{position:absolute;right:3px;top:4px;display:flex;flex-direction:column;gap:2px}
+.orb{width:12px;height:12px;border-radius:50%;border:1px solid #0008;box-shadow:inset -2px -2px 3px #0006,inset 2px 2px 3px #fff5}
+.slots{display:grid;grid-template-columns:repeat(5,170px);gap:12px;justify-content:center}
+.slot{height:196px;border:1px dashed #5577bb55;border-radius:8px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.slot .num{position:absolute;right:8px;bottom:4px;font:700 30px/1 "Times New Roman",serif;color:#3557b366}
+.slot.drop{border:2px solid #f5d36a;box-shadow:0 0 18px #f5d36a88 inset}
+/* field card */
+.fc{width:162px;height:190px;border-radius:7px;background:linear-gradient(#2a1d24,#140e13);border:2px solid var(--c,#666);
+  box-shadow:0 4px 10px #000c;position:relative;overflow:hidden;font-size:12px;margin-bottom:4px}
+.fc .nm{height:22px;line-height:22px;padding:0 6px 0 22px;background:linear-gradient(90deg,var(--c),#0000);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden}
+.fc .lv{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#000;border:1px solid var(--c);font-size:10px;line-height:14px;text-align:center}
+.fc .art{height:80px;background-size:184px auto;background-position:-11px -26px}
+.fc .sk{padding:2px 6px;color:#ffe08a;font-size:11px;background:#0007}
+.fc .st{display:grid;grid-template-columns:22px 1fr 34px;padding:0 6px;line-height:18px}
+.fc .st b{color:var(--dim);font-weight:400}
+.fc .st i{font-style:normal;color:#cbbfa9;font-size:11px}
+.fc .st span{text-align:right;font-weight:800;font-size:16px}
+.up{color:var(--up)}.down{color:var(--down)}.star{color:var(--star)}.fix{color:var(--fix)}
+.fc .kill{position:absolute;right:5px;top:26px;background:#000b;border-radius:3px;padding:0 4px;font-size:10px;color:#ff9a7a}
+.fc .item{position:absolute;right:-2px;top:58px;width:30px;height:42px;border-radius:3px;border:1px solid var(--gold);background-size:56px auto;background-position:-7px -9px;box-shadow:-2px 2px 5px #000}
+.fc.hit{animation:hit .9s ease-in-out infinite alternate}
+@keyframes hit{to{box-shadow:0 0 22px #ff5a3a,0 4px 10px #000c}}
+/* center */
+#center{height:98px;display:flex;align-items:center;justify-content:center;position:relative}
+#phase{font:900 40px/1 "Arial Black",sans-serif;color:#fff;text-shadow:0 0 18px #6aa0ff,0 3px 0 #0008;letter-spacing:.02em;text-align:center}
+#phase small{display:block;font-size:16px;letter-spacing:.2em;margin-top:4px;color:#cfe0ff}
+/* coin window */
+#coin{position:absolute;left:14px;top:2px;width:300px;background:#120d12ee;border:1px solid var(--gold);border-radius:8px;padding:8px}
+#coin .cs{display:flex;gap:6px}
+.coin{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#5a3d07;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#e2b440 55%,#9b6c12);border:2px solid #6b4a0c}
+.coin.back{background:radial-gradient(circle at 35% 30%,#f3f3f3,#a8a8a8 55%,#5d5d5d);color:#333;border-color:#444}
+.coin.empty{background:#0000;border:1px dashed #5a4a3a}
+#coin .calc{margin-top:6px;font-size:12px;color:#ffe9b0}
+#coin .calc em{font-style:normal;color:#9f9;font-weight:700}
+/* log */
+#log{position:absolute;left:14px;top:8px;width:330px;height:76px;background:#0009;border:1px solid #fff2;border-radius:6px;padding:5px 8px;font-size:11px;line-height:16px;overflow:hidden;color:#d8d0c0}
+#log .me{color:#9fd0ff}#log .en{color:#ff9f9f}#log .sys{color:#ffd27a}
+/* hand */
+.hand{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.hc{width:108px;height:154px;border-radius:6px;background-size:cover;border:1px solid #000;box-shadow:0 3px 8px #000c;position:relative;transition:transform .15s}
+.hc.lift{transform:translateY(-16px) scale(1.05);box-shadow:0 0 0 2px #f5d36a,0 8px 18px #000}
+.hc.off{filter:grayscale(.8) brightness(.55)}
+.hc .cost{position:absolute;left:4px;bottom:4px;background:#000c;border-radius:3px;font-size:10px;padding:1px 4px}
+/* ---------- right panel ---------- */
+#side{background:linear-gradient(#1b1218,#0d0a0e);border-left:2px solid #4a2a30;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ring{position:relative;width:200px;height:200px;margin:0 auto}
+.ring .core{position:absolute;left:62px;top:62px;width:76px;height:76px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffd6ff,#9a5fe0 45%,#3a1a6a);box-shadow:0 0 24px #b77cff99;display:flex;align-items:center;justify-content:center;font:800 26px/1 sans-serif}
+.ring .core small{position:absolute;bottom:-18px;font-size:10px;color:var(--dim)}
+.ring .s{position:absolute;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#111;box-shadow:inset -3px -3px 5px #0005,inset 3px 3px 5px #fff6}
+.turn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;text-align:center}
+.turn .t{font-size:11px;color:var(--dim)}.turn .t b{display:block;font-size:22px;color:var(--text)}
+.turn .role{font-size:26px}
+.turn .time{font:800 28px/1 sans-serif;color:#ffd27a}
+.player{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:56px 1fr;gap:8px}
+.player .face{width:56px;height:56px;border-radius:6px;background-size:cover;background-position:center 20%}
+.player .id{font-weight:700;font-size:14px}.player .id small{color:var(--dim);font-weight:400}
+.player .kv{display:grid;grid-template-columns:repeat(2,1fr);font-size:11px;color:var(--dim);gap:1px 6px;margin-top:3px}
+.player .kv b{color:var(--text)}
+.player.en{border-color:#6a2a2a}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.btn{height:42px;border-radius:8px;border:1px solid #6a5a3a;background:linear-gradient(#3a2c1c,#1e160e);color:#f3dfb0;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.btn.main{grid-column:span 2;height:52px;font-size:18px;background:linear-gradient(#c9963a,#7a5414);color:#1a1006;border-color:#f0c26a}
+.speed{display:flex;gap:4px;justify-content:center;font-size:11px}
+.speed span{padding:2px 8px;border-radius:10px;border:1px solid #fff3;color:var(--dim)}.speed span.on{background:#f0c26a;color:#111}
+/* zoom card */
+#zoom{display:none;position:absolute;left:240px;top:170px;z-index:5;width:470px;background:#0d0a10f2;border:1px solid var(--gold);border-radius:10px;padding:12px;grid-template-columns:200px 1fr;gap:12px;box-shadow:0 10px 40px #000}
+#zoom img{width:200px;border-radius:6px}
+#zoom h3{font-size:18px;margin-bottom:4px}
+#zoom .tags{font-size:11px;color:var(--dim);margin-bottom:6px}
+#zoom .eff{font-size:12px;line-height:18px;background:#ffffff0d;border-radius:6px;padding:6px;margin-bottom:6px}
+#zoom .eff b{color:#ffe08a}
+#zoom .close{position:absolute;right:10px;top:6px;color:var(--dim);font-size:18px}
+#note{position:fixed;left:8px;bottom:6px;font-size:11px;color:#888;z-index:9}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="board">
+    <!-- enemy backfield -->
+    <div class="back" style="justify-content:flex-end;padding-right:20px">
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00001.webp)"><div class="orbs"><i class="orb" style="background:var(--dark)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00002.webp)"><div class="orbs"><i class="orb" style="background:var(--dark)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00003.webp)"><div class="orbs"><i class="orb" style="background:var(--fire)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00004.webp)"><div class="orbs"><i class="orb" style="background:var(--fire)"></i></div></div>
+    </div>
+    <div id="log">
+      <div class="sys">— 턴 7 · 전투 —</div>
+      <div class="me">고대의기사 ▶ 복수의암살자 : 코인 1 → AP 9</div>
+      <div class="en">복수의암살자 HP 7 → 0, 소멸</div>
+      <div class="me">드워프캐논병 방패파괴 : 상대 DP=0</div>
+      <div class="sys">상대 덱 -3 (막는 카드 없음)</div>
+    </div>
+    <!-- enemy front: numbering right to left -->
+    <div class="slots" style="direction:rtl">
+      <div class="slot"><span class="num">I</span>
+        <div class="fc hit" style="--c:var(--fire);direction:ltr"><div class="lv">5</div><div class="nm">복수의암살자</div>
+          <div class="art" style="background-image:url(../assets/cards/U06000.webp)"></div>
+          <div class="sk">연속공격</div>
+          <div class="st"><b>공</b><i>+C3</i><span>3</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>1</span></div>
+          <div class="st"><b>체</b><i>+C1</i><span class="down">2</span></div></div></div>
+      <div class="slot"><span class="num">II</span>
+        <div class="fc" style="--c:var(--light);direction:ltr"><div class="lv">4</div><div class="nm">페르허젠</div>
+          <div class="art" style="background-image:url(../assets/cards/U05100.webp)"></div>
+          <div class="sk">코인버스트</div>
+          <div class="st"><b>공</b><i>-3C2</i><span>7</span></div>
+          <div class="st"><b>방</b><i>-C1</i><span>1</span></div>
+          <div class="st"><b>체</b><i>+2C2</i><span>5</span></div><div class="kill">K1</div></div></div>
+      <div class="slot"><span class="num">III</span></div>
+      <div class="slot"><span class="num">IV</span></div>
+      <div class="slot"><span class="num">V</span></div>
+    </div>
+    <!-- center -->
+    <div id="center">
+      <div id="coin">
+        <div class="cs"><div class="coin">앞</div><div class="coin back">뒤</div><div class="coin">앞</div><div class="coin empty"></div><div class="coin empty"></div></div>
+        <div class="calc">고대의기사 · 확률 50% · 공 <em>+2C1 → +2</em> · 방 <em>+C1 → 0</em> · 체 <em>+C1 → +1</em></div>
+      </div>
+      <div id="phase">Battle Start<small>TURN 07</small></div>
+    </div>
+    <!-- my front -->
+    <div class="slots">
+      <div class="slot"><span class="num">I</span>
+        <div class="fc hit" style="--c:var(--metal)"><div class="lv">5</div><div class="nm">고대의기사</div>
+          <div class="art" style="background-image:url(../assets/cards/U04195.webp)"></div>
+          <div class="sk">고대의힘</div>
+          <div class="st"><b>공</b><i>+2C1</i><span class="up">9</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>0</span></div>
+          <div class="st"><b>체</b><i>+C1</i><span>10</span></div>
+          <div class="item" style="background-image:url(../assets/cards/I00010.webp)"></div><div class="kill">K2</div></div></div>
+      <div class="slot"><span class="num">II</span>
+        <div class="fc" style="--c:var(--earth)"><div class="lv">2</div><div class="nm">드워프캐논병</div>
+          <div class="art" style="background-image:url(../assets/cards/U00450.webp)"></div>
+          <div class="sk">방패파괴</div>
+          <div class="st"><b>공</b><i>+3C2</i><span>3</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>0</span></div>
+          <div class="st"><b>체</b><i></i><span>4</span></div></div></div>
+      <div class="slot"><span class="num">III</span>
+        <div class="fc" style="--c:var(--metal)"><div class="lv">6</div><div class="nm">비블리시온</div>
+          <div class="art" style="background-image:url(../assets/cards/U02000.webp)"></div>
+          <div class="sk">일반공격</div>
+          <div class="st"><b>공</b><i>+C2</i><span class="up">▲7</span></div>
+          <div class="st"><b>방</b><i></i><span>0</span></div>
+          <div class="st"><b>체</b><i></i><span class="fix">B=5</span></div></div></div>
+      <div class="slot drop"><span class="num">IV</span></div>
+      <div class="slot"><span class="num">V</span></div>
+    </div>
+    <!-- my backfield -->
+    <div class="back" style="padding-left:20px;margin-top:4px">
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00061.webp)"><div class="orbs"><i class="orb" style="background:var(--light)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00150.webp)"><div class="orbs"><i class="orb" style="background:var(--light)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00060.webp)"><div class="orbs"><i class="orb" style="background:var(--metal)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00080.webp)"><div class="orbs"><i class="orb" style="background:var(--earth)"></i></div></div>
+      <div class="land" data-lp="LP1" style="background-image:url(../assets/cards/L00090.webp)"><div class="orbs"><i class="orb" style="background:var(--metal)"></i></div></div>
+    </div>
+    <!-- hand -->
+    <div class="hand">
+      <div class="hc" style="background-image:url(../assets/cards/U07811.webp)"><span class="cost">금속1</span></div>
+      <div class="hc lift" style="background-image:url(../assets/cards/U07812.webp)"><span class="cost">금속1</span></div>
+      <div class="hc" style="background-image:url(../assets/cards/U03500.webp)"><span class="cost">금속3 무1</span></div>
+      <div class="hc off" style="background-image:url(../assets/cards/M00002.webp)"><span class="cost">암흑4 (부족)</span></div>
+      <div class="hc" style="background-image:url(../assets/cards/I00010.webp)"><span class="cost">불1</span></div>
+      <div class="hc off" style="background-image:url(../assets/cards/M01576.webp)"><span class="cost">불3 (부족)</span></div>
+    </div>
+    <!-- zoom popup -->
+    <div id="zoom">
+      <span class="close">✕</span>
+      <img src="../assets/cards/U07812.webp" alt="달의마법사">
+      <div>
+        <h3>달의마법사</h3>
+        <div class="tags">유닛 · 레벨 1 · 소환 금속1 · 덱포인트 10 · 랭크 N</div>
+        <div class="eff"><b>공방체</b> 1 / <span class="up">▲0</span> / 4 &nbsp; <b>코인</b> +C1 / =C1 / +C1</div>
+        <div class="eff"><b>칠색음</b> : AP 1 이상 공격시, 자신의 속성을 랜덤하게 변경</div>
+        <div class="eff"><b>상성</b> 태양의기사와 함께 있으면 상성효과 발동</div>
+        <div class="tags">▲ 이 수치는 내려가지 않습니다 · 길게 눌러 열고, 바깥을 누르면 닫힘</div>
+      </div>
+    </div>
+  </div>
+  <!-- right panel -->
+  <div id="side">
+    <div class="ring">
+      <div class="core">6<small>무소울</small></div>
+      <div class="s" style="left:83px;top:0;background:var(--dark)">0</div>
+      <div class="s" style="left:148px;top:30px;background:var(--fire)">0</div>
+      <div class="s" style="left:166px;top:96px;background:var(--water)">0</div>
+      <div class="s" style="left:132px;top:156px;background:var(--forest)">0</div>
+      <div class="s" style="left:34px;top:156px;background:var(--light)">2</div>
+      <div class="s" style="left:0;top:96px;background:var(--earth)">1</div>
+      <div class="s" style="left:18px;top:30px;background:var(--metal)">2</div>
+    </div>
+    <div class="turn">
+      <div class="t">TURN<b>07</b></div>
+      <div class="role">⚔️</div>
+      <div class="time">24</div>
+    </div>
+    <div class="speed"><span>1x</span><span class="on">2x</span><span>건너뛰기</span><span>자동코인</span></div>
+    <div class="player en">
+      <div class="face" style="background-image:url(../assets/cards/U06000.webp)"></div>
+      <div><div class="id">컴퓨터 <small>· 불/암흑 덱</small></div>
+        <div class="kv"><span>핸드 <b>4</b></span><span>덱 <b>21/50</b></span><span>LP <b>0</b></span><span>무덤 <b>12</b></span></div></div>
+    </div>
+    <div class="player">
+      <div class="face" style="background-image:url(../assets/cards/U04195.webp)"></div>
+      <div><div class="id">나 <small>· 천포룰 980P</small></div>
+        <div class="kv"><span>핸드 <b>6</b></span><span>덱 <b>33/50</b></span><span>LP <b>1</b></span><span>무덤 <b>5</b></span></div></div>
+    </div>
+    <div class="btns">
+      <div class="btn">셔플 (3)</div><div class="btn">되돌리기</div>
+      <div class="btn">히어로</div><div class="btn">설정</div>
+      <div class="btn main">준비 완료</div>
+    </div>
+  </div>
+</div>
+<div id="note">판마 전투 화면 시안 · 카드를 누르면 크게 보기 예시가 열립니다 (동작하지 않는 그림)</div>
+<script>
+function fit(){const s=document.getElementById('stage');const k=Math.min(innerWidth/1224,innerHeight/918);s.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const Z=document.getElementById('zoom');document.querySelector('#zoom .close').onclick=()=>Z.style.display='none';
+document.querySelectorAll('.hc,.fc').forEach(e=>e.addEventListener('click',()=>{Z.style.display='grid'}));
+if(location.hash=='#zoom')Z.style.display='grid';
+</script>
+</body>
+</html>
