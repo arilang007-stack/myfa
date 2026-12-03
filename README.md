@@ -1,3 +1,3 @@
-# Fanma
+# myfa
 
-판타지마스터즈 싱글플레이 리메이크 (웹, 갤럭시 Z 폴드 8 가로 화면 기준)
+Personal project.
