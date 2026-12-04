@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>fx</title>
+<style>body{background:#0b0d14;color:#ddd;font:14px sans-serif;margin:16px}h2{color:#f0c96a;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.c{background:radial-gradient(#1c2740,#0b0f1c);border:1px solid #2a3350;border-radius:8px;padding:6px;text-align:center}
+canvas{width:100%;height:auto;display:block}small{color:#9ab}</style></head><body>
+<h2>원작 이펙트 애니메이션 (45개)</h2><div class="g" id="g"></div>
+<script>
+fetch('../assets/fx/fx.json').then(r=>r.json()).then(M=>{
+  const g=document.getElementById('g'),items=[];
+  for(const [name,m] of Object.entries(M)){
+    const fw=Math.max(...m.frames.map(f=>f[4]-f[2])),fh=Math.max(...m.frames.map(f=>f[5]-f[3]));
+    const c=document.createElement('div');c.className='c';const cv=document.createElement('canvas');cv.width=fw;cv.height=fh;
+    c.append(cv);const s=document.createElement('small');s.textContent=name+' · '+m.frames.length+'프레임';c.append(s);g.append(c);
+    const img=new Image();img.src='../assets/fx/'+name+'.webp';items.push({cv,img,m,i:0});
+  }
+  setInterval(()=>{for(const it of items){if(!it.img.complete)continue;const x=it.cv.getContext('2d'),f=it.m.frames[it.i];
+    x.clearRect(0,0,it.cv.width,it.cv.height);x.drawImage(it.img,f[2],f[3],f[4]-f[2],f[5]-f[3],0,0,f[4]-f[2],f[5]-f[3]);
+    it.i=(it.i+1)%it.m.frames.length}},1000/15);
+});
+</script></body></html>
