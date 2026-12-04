@@ -30,14 +30,24 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
 .slot .num{position:absolute;right:8px;bottom:4px;font:700 30px/1 "Times New Roman",serif;color:#3557b366}
 .slot.drop{border:2px solid #f5d36a;box-shadow:0 0 18px #f5d36a88 inset}
 /* field card */
-.fc{width:134px;height:190px;border-radius:6px;border:2px solid var(--c,#666);background:#111 center/100% 100% no-repeat;
-  box-shadow:0 4px 10px #000c;position:relative;font-size:12px;margin-bottom:3px}
-.fc .sv{position:absolute;left:111px;top:143px;width:20px;display:grid;gap:2px}
-.fc .sv span{height:12px;line-height:12px;background:#000;border-radius:2px;text-align:center;font-weight:800;font-size:11px;color:#fff;box-shadow:0 0 0 1px #000}
-.fc .sk{position:absolute;left:4px;bottom:4px;max-width:102px;padding:1px 5px;border-radius:3px;color:#ffe08a;font-size:10px;background:#000c;white-space:nowrap;overflow:hidden}
-.up{color:var(--up)!important}.down{color:var(--down)!important}.star{color:var(--star)!important}.fix{color:var(--fix)!important}
-.fc .kill{position:absolute;right:3px;top:25px;background:#000c;border-radius:3px;padding:0 4px;font-size:10px;color:#ff9a7a}
-.fc .item{position:absolute;right:-32px;top:6px;width:28px;height:40px;border-radius:3px;border:1px solid var(--gold);background:center/100% 100%;box-shadow:-2px 2px 5px #000}
+.fc{width:162px;height:190px;border-radius:7px;background:linear-gradient(#2a1d24,#140e13);border:2px solid var(--c,#666);
+  box-shadow:0 4px 10px #000c;position:relative;overflow:hidden;font-size:12px;margin-bottom:4px}
+.fc .nm{height:22px;line-height:22px;padding:0 6px 0 22px;background:linear-gradient(90deg,var(--c),#0000);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden}
+.fc .lv{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#000;border:1px solid var(--c);font-size:10px;line-height:14px;text-align:center}
+.fc .art{position:absolute;left:0;top:22px;width:100%;height:139px;background-size:185px auto;background-position:-12px -23px;z-index:0}
+.fc .nm,.fc .sk,.fc .st{position:relative;z-index:1}
+.fc .lv,.fc .kill,.fc .item{z-index:2}
+.fc .sk{margin-top:74px}
+.fc .sk,.fc .st{background:#000b}
+.fc .st:last-of-type{padding-bottom:2px}
+.fc .sk{padding:2px 6px;color:#ffe08a;font-size:11px;background:#0007}
+.fc .st{display:grid;grid-template-columns:22px 1fr 34px;padding:0 6px;line-height:18px}
+.fc .st b{color:var(--dim);font-weight:400}
+.fc .st i{font-style:normal;color:#cbbfa9;font-size:11px}
+.fc .st span{text-align:right;font-weight:800;font-size:16px}
+.up{color:var(--up)}.down{color:var(--down)}.star{color:var(--star)}.fix{color:var(--fix)}
+.fc .kill{position:absolute;right:5px;top:26px;background:#000b;border-radius:3px;padding:0 4px;font-size:10px;color:#ff9a7a}
+.fc .item{position:absolute;right:-2px;top:58px;width:30px;height:42px;border-radius:3px;border:1px solid var(--gold);background-size:56px auto;background-position:-7px -9px;box-shadow:-2px 2px 5px #000}
 .fc.hit{animation:hit .9s ease-in-out infinite alternate}
 @keyframes hit{to{box-shadow:0 0 22px #ff5a3a,0 4px 10px #000c}}
 /* center */
@@ -115,9 +125,19 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
     <!-- enemy front: numbering right to left -->
     <div class="slots" style="direction:rtl">
       <div class="slot"><span class="num">I</span>
-        <div class="fc hit" style="--c:var(--fire);direction:ltr;background-image:url(../assets/cards/U06000.webp)"><div class="sk">연속공격</div><div class="sv"><span>3</span><span>1</span><span class="down">2</span></div></div></div>
+        <div class="fc hit" style="--c:var(--fire);direction:ltr"><div class="lv">5</div><div class="nm">복수의암살자</div>
+          <div class="art" style="background-image:url(../assets/cards/U06000.webp)"></div>
+          <div class="sk">연속공격</div>
+          <div class="st"><b>공</b><i>+C3</i><span>3</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>1</span></div>
+          <div class="st"><b>체</b><i>+C1</i><span class="down">2</span></div></div></div>
       <div class="slot"><span class="num">II</span>
-        <div class="fc" style="--c:var(--light);direction:ltr;background-image:url(../assets/cards/U05100.webp)"><div class="sk">코인버스트</div><div class="sv"><span>7</span><span>1</span><span>5</span></div><div class="kill">K1</div></div></div>
+        <div class="fc" style="--c:var(--light);direction:ltr"><div class="lv">4</div><div class="nm">페르허젠</div>
+          <div class="art" style="background-image:url(../assets/cards/U05100.webp)"></div>
+          <div class="sk">코인버스트</div>
+          <div class="st"><b>공</b><i>-3C2</i><span>7</span></div>
+          <div class="st"><b>방</b><i>-C1</i><span>1</span></div>
+          <div class="st"><b>체</b><i>+2C2</i><span>5</span></div><div class="kill">K1</div></div></div>
       <div class="slot"><span class="num">III</span></div>
       <div class="slot"><span class="num">IV</span></div>
       <div class="slot"><span class="num">V</span></div>
@@ -133,11 +153,27 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
     <!-- my front -->
     <div class="slots">
       <div class="slot"><span class="num">I</span>
-        <div class="fc hit" style="--c:var(--ncs);background-image:url(../assets/cards/U04195.webp)"><div class="sk">고대의힘</div><div class="sv"><span class="up">9</span><span>0</span><span>10</span></div><div class="item" style="background-image:url(../assets/cards/I00010.webp)"></div><div class="kill">K2</div></div></div>
+        <div class="fc hit" style="--c:var(--ncs)"><div class="lv">5</div><div class="nm">고대의기사</div>
+          <div class="art" style="background-image:url(../assets/cards/U04195.webp)"></div>
+          <div class="sk">고대의힘</div>
+          <div class="st"><b>공</b><i>+2C1</i><span class="up">9</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>0</span></div>
+          <div class="st"><b>체</b><i>+C1</i><span>10</span></div>
+          <div class="item" style="background-image:url(../assets/cards/I00010.webp)"></div><div class="kill">K2</div></div></div>
       <div class="slot"><span class="num">II</span>
-        <div class="fc" style="--c:var(--earth);background-image:url(../assets/cards/U00450.webp)"><div class="sk">방패파괴</div><div class="sv"><span>3</span><span>0</span><span>4</span></div></div></div>
+        <div class="fc" style="--c:var(--earth)"><div class="lv">2</div><div class="nm">드워프캐논병</div>
+          <div class="art" style="background-image:url(../assets/cards/U00450.webp)"></div>
+          <div class="sk">방패파괴</div>
+          <div class="st"><b>공</b><i>+3C2</i><span>3</span></div>
+          <div class="st"><b>방</b><i>+C1</i><span>0</span></div>
+          <div class="st"><b>체</b><i></i><span>4</span></div></div></div>
       <div class="slot"><span class="num">III</span>
-        <div class="fc" style="--c:var(--metal);background-image:url(../assets/cards/U02000.webp)"><div class="sk">일반공격</div><div class="sv"><span class="up">▲7</span><span>0</span><span class="fix">5</span></div></div></div>
+        <div class="fc" style="--c:var(--metal)"><div class="lv">6</div><div class="nm">비블리시온</div>
+          <div class="art" style="background-image:url(../assets/cards/U02000.webp)"></div>
+          <div class="sk">일반공격</div>
+          <div class="st"><b>공</b><i>+C2</i><span class="up">▲7</span></div>
+          <div class="st"><b>방</b><i></i><span>0</span></div>
+          <div class="st"><b>체</b><i></i><span class="fix">B=5</span></div></div></div>
       <div class="slot drop"><span class="num">IV</span></div>
       <div class="slot"><span class="num">V</span></div>
     </div>
