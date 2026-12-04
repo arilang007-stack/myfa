@@ -37,7 +37,7 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
 .fc .lv{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:radial-gradient(#444,#000);border:1px solid #ccc8;font-size:10px;line-height:14px;text-align:center;z-index:2}
 .fc .art{grid-column:1/3;background-size:150px auto;background-position:-12px -21px;border-top:1px solid #0009;border-bottom:1px solid #0009}
 .fc .sk{grid-column:1;padding:1px 5px 0;color:#f3ead8;font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden}
-.fc::after{content:"";position:absolute;right:5px;top:125px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#222 40%,#777 45%,#111 70%);box-shadow:0 0 0 1px #000}
+.fc .cls{position:absolute;right:4px;top:124px;width:15px;height:15px;border-radius:50%;background-size:116px auto;background-position:-99px -110px;box-shadow:0 0 0 1px #000,0 0 0 2px #fff3;z-index:2}
 .fc .st{grid-column:1/3;display:grid;grid-template-columns:1fr 24px;line-height:14px}
 .fc .st b{display:none}
 .fc .st i{font-style:normal;color:#f3ead8;font-size:11px;padding-left:5px}
@@ -124,15 +124,15 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
       <div class="slot"><span class="num">I</span>
         <div class="fc hit" style="--c:var(--fire);direction:ltr"><div class="lv">5</div><div class="nm">복수의암살자</div>
           <div class="art" style="background-image:url(../assets/cards/U06000.webp)"></div>
-          <div class="sk">연속공격</div><div class="st"><b>공</b><i>공+C3</i><span>3</span></div><div class="st"><b>방</b><i>방+C1</i><span>1</span></div><div class="st"><b>체</b><i>체+C1</i><span class="down">2</span></div></div></div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U06000.webp)"></div><div class="sk">연속공격</div><div class="st"><b>공</b><i>공+C3</i><span>3</span></div><div class="st"><b>방</b><i>방+C1</i><span>1</span></div><div class="st"><b>체</b><i>체+C1</i><span class="down">2</span></div></div></div>
       <div class="slot"><span class="num">II</span>
         <div class="fc" style="--c:var(--light);direction:ltr"><div class="lv">4</div><div class="nm">페르허젠</div>
           <div class="art" style="background-image:url(../assets/cards/U05100.webp)"></div>
-          <div class="sk">코인버스트</div><div class="st"><b>공</b><i>공-3C2</i><span>7</span></div><div class="st"><b>방</b><i>방-C1</i><span>1</span></div><div class="st"><b>체</b><i>체+2C2</i><span>5</span></div><div class="kill">K1</div></div></div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U05100.webp)"></div><div class="sk">코인버스트</div><div class="st"><b>공</b><i>공-3C2</i><span>7</span></div><div class="st"><b>방</b><i>방-C1</i><span>1</span></div><div class="st"><b>체</b><i>체+2C2</i><span>5</span></div><div class="kill">K1</div></div></div>
       <div class="slot"><span class="num">III</span>
         <div class="fc" style="--c:var(--eka);direction:ltr"><div class="lv">2</div><div class="nm">희망의기사</div>
           <div class="art" style="background-image:url(../assets/cards/U06686.webp)"></div>
-          <div class="sk">신천지발견</div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U06686.webp)"></div><div class="sk">신천지발견</div>
           <div class="st"><b>공</b><i>공+C1</i><span>3</span></div><div class="st"><b>방</b><i>방</i><span>0</span></div><div class="st"><b>체</b><i>체</i><span>2</span></div></div></div>
       <div class="slot"><span class="num">IV</span></div>
       <div class="slot"><span class="num">V</span></div>
@@ -150,16 +150,16 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
       <div class="slot"><span class="num">I</span>
         <div class="fc hit" style="--c:var(--legend)"><div class="lv">5</div><div class="nm">고대의기사</div>
           <div class="art" style="background-image:url(../assets/cards/U04195.webp)"></div>
-          <div class="sk">고대의힘</div><div class="st"><b>공</b><i>공+2C1</i><span class="up">9</span></div><div class="st"><b>방</b><i>방+C1</i><span>0</span></div><div class="st"><b>체</b><i>체+C1</i><span>10</span></div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U04195.webp)"></div><div class="sk">고대의힘</div><div class="st"><b>공</b><i>공+2C1</i><span class="up">9</span></div><div class="st"><b>방</b><i>방+C1</i><span>0</span></div><div class="st"><b>체</b><i>체+C1</i><span>10</span></div>
           <div class="item" style="background-image:url(../assets/cards/I00010.webp)"></div><div class="kill">K2</div></div></div>
       <div class="slot"><span class="num">II</span>
         <div class="fc" style="--c:var(--metal)"><div class="lv">2</div><div class="nm">드워프캐논병</div>
           <div class="art" style="background-image:url(../assets/cards/U00450.webp)"></div>
-          <div class="sk">방패파괴</div><div class="st"><b>공</b><i>공+3C2</i><span>3</span></div><div class="st"><b>방</b><i>방+C1</i><span>0</span></div><div class="st"><b>체</b><i>체</i><span>4</span></div></div></div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U00450.webp)"></div><div class="sk">방패파괴</div><div class="st"><b>공</b><i>공+3C2</i><span>3</span></div><div class="st"><b>방</b><i>방+C1</i><span>0</span></div><div class="st"><b>체</b><i>체</i><span>4</span></div></div></div>
       <div class="slot"><span class="num">III</span>
         <div class="fc" style="--c:var(--metal)"><div class="lv">6</div><div class="nm">비블리시온</div>
           <div class="art" style="background-image:url(../assets/cards/U02000.webp)"></div>
-          <div class="sk">일반공격</div><div class="st"><b>공</b><i>공+C2</i><span class="up">▲7</span></div><div class="st"><b>방</b><i>방</i><span>0</span></div><div class="st"><b>체</b><i>체</i><span class="fix">B=5</span></div></div></div>
+          <div class="cls" title="계열" style="background-image:url(../assets/cards/U02000.webp)"></div><div class="sk">일반공격</div><div class="st"><b>공</b><i>공+C2</i><span class="up">▲7</span></div><div class="st"><b>방</b><i>방</i><span>0</span></div><div class="st"><b>체</b><i>체</i><span class="fix">B=5</span></div></div></div>
       <div class="slot drop"><span class="num">IV</span></div>
       <div class="slot"><span class="num">V</span></div>
     </div>
