@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#05070f; --panel:#141019; --panel2:#1d1622; --line:#3a2a33; --gold:#d8b26a; --text:#eee6d8; --dim:#9a8f86;
-  --dark:#8d5bd6; --fire:#e2513f; --water:#3f8ee2; --forest:#43b05c; --light:#f1d35a; --earth:#c98a3b; --metal:#a7b0ba;
+  --dark:#8d5bd6; --fire:#e2513f; --water:#3f8ee2; --forest:#43b05c; --light:#f1d35a; --earth:#c98a3b; --metal:#a7b0ba; --ncs:#e9e4d8;
   --up:#4ad07a; --down:#ff6a5a; --star:#f5c542; --fix:#7fc8ff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -148,7 +148,7 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
     <!-- my front -->
     <div class="slots">
       <div class="slot"><span class="num">I</span>
-        <div class="fc hit" style="--c:var(--metal)"><div class="lv">5</div><div class="nm">고대의기사</div>
+        <div class="fc hit" style="--c:var(--ncs)"><div class="lv">5</div><div class="nm">고대의기사</div>
           <div class="art" style="background-image:url(../assets/cards/U04195.webp)"></div>
           <div class="sk">고대의힘</div>
           <div class="st"><b>공</b><i>+2C1</i><span class="up">9</span></div>
@@ -182,8 +182,8 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
     </div>
     <!-- hand -->
     <div class="hand">
-      <div class="hc" style="background-image:url(../assets/cards/U07811.webp)"><span class="cost">금속1</span></div>
-      <div class="hc lift" style="background-image:url(../assets/cards/U07812.webp)"><span class="cost">금속1</span></div>
+      <div class="hc" style="background-image:url(../assets/cards/U07811.webp)"><span class="cost">NCS1</span></div>
+      <div class="hc lift" style="background-image:url(../assets/cards/U07812.webp)"><span class="cost">NCS1</span></div>
       <div class="hc" style="background-image:url(../assets/cards/U03500.webp)"><span class="cost">금속3 무1</span></div>
       <div class="hc off" style="background-image:url(../assets/cards/M00002.webp)"><span class="cost">암흑4 (부족)</span></div>
       <div class="hc" style="background-image:url(../assets/cards/I00010.webp)"><span class="cost">불1</span></div>
@@ -195,10 +195,10 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
       <img src="../assets/cards/U07812.webp" alt="달의마법사">
       <div>
         <h3>달의마법사</h3>
-        <div class="tags">유닛 · 레벨 1 · 소환 금속1 · 덱포인트 10 · 랭크 N</div>
+        <div class="tags">무속성 유닛 · 아바타 · 레벨 1 · 소환 NCS1 · 덱포인트 10 · 랭크 N</div>
         <div class="eff"><b>공방체</b> 1 / <span class="up">▲0</span> / 4 &nbsp; <b>코인</b> +C1 / =C1 / +C1</div>
-        <div class="eff"><b>칠색음</b> : AP 1 이상 공격시, 자신의 속성을 랜덤하게 변경</div>
-        <div class="eff"><b>상성</b> 태양의기사와 함께 있으면 상성효과 발동</div>
+        <div class="eff"><b>특수능력</b> 없음 (일반공격)</div>
+        <div class="eff"><b>상성</b> 태양의기사가 아군 필드에 있으면 AP/HP+1</div>
         <div class="tags">▲ 이 수치는 내려가지 않습니다 · 길게 눌러 열고, 바깥을 누르면 닫힘</div>
       </div>
     </div>
@@ -214,6 +214,7 @@ html,body{height:100%;background:#000;color:var(--text);font-family:"Pretendard"
       <div class="s" style="left:34px;top:156px;background:var(--light)">2</div>
       <div class="s" style="left:0;top:96px;background:var(--earth)">1</div>
       <div class="s" style="left:18px;top:30px;background:var(--metal)">2</div>
+      <div class="s" style="left:83px;top:166px;background:var(--ncs)" title="NCS">1</div>
     </div>
     <div class="turn">
       <div class="t">TURN<b>07</b></div>
