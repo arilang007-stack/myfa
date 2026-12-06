@@ -171,13 +171,13 @@ X02531,3,스피시즈 상태 4턴부여,on_equip,장착 유닛 종족=휴먼,,eq
 X02531,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02532,1,+4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
 X02532,2,글로리어스 상태를 4턴간 부여한다,on_equip,장착 유닛의 아티스트=SD,,equipped_unit,apply_status,status=글로리어스상태,n_turns:4,high,아이템빌드업
-X02532,3,자신 3레벨 이하면 원본에서 유소울(무속성이면 NCS) 2 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,modify_upkeep,soul_cost=+2;type=자신 속성 유소울;무속성=NCS소울,n_turns:4,low,글로리어스 상태; '원본에서 유소울 증가'의 엔진 적용 필드 미확정
+X02532,3,자신 3레벨 이하면 원본에서 유소울(무속성이면 NCS) 2 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,other,soul_cost=+2;type=자신 속성 유소울;무속성=NCS소울,n_turns:4,low,글로리어스 상태; 원본 카드의 소환 유소울 비용 변경으로 보이나 허용 operation에 직접 대응값이 없음
 X02532,4,HP 1 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,modify_stats,hp=+1,n_turns:4,high,글로리어스 상태
 X02532,5,자신 4레벨 이상이면 원본에서 유지비 1 감소,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_upkeep,upkeep=-1,n_turns:4,low,글로리어스 상태; 원본 유지비 변경
 X02532,6,AP 1 증가,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_stats,ap=+1,n_turns:4,high,글로리어스 상태
 X02533,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
 X02533,2,글로리어스 상태를 4턴간 부여한다,on_equip,장착 유닛의 아티스트=SD,,equipped_unit,apply_status,status=글로리어스상태,n_turns:4,high,아이템빌드업
-X02533,3,자신 3레벨 이하면 원본에서 유소울(무속성이면 NCS) 2 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,modify_upkeep,soul_cost=+2;type=자신 속성 유소울;무속성=NCS소울,n_turns:4,low,글로리어스 상태; '원본에서 유소울 증가'의 엔진 적용 필드 미확정
+X02533,3,자신 3레벨 이하면 원본에서 유소울(무속성이면 NCS) 2 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,other,soul_cost=+2;type=자신 속성 유소울;무속성=NCS소울,n_turns:4,low,글로리어스 상태; 원본 카드의 소환 유소울 비용 변경으로 보이나 허용 operation에 직접 대응값이 없음
 X02533,4,HP 1 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,modify_stats,hp=+1,n_turns:4,high,글로리어스 상태
 X02533,5,자신 4레벨 이상이면 원본에서 유지비 1 감소,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_upkeep,upkeep=-1,n_turns:4,low,글로리어스 상태; 원본 유지비 변경
 X02533,6,AP 1 증가,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_stats,ap=+1,n_turns:4,high,글로리어스 상태
