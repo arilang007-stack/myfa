@@ -611,3 +611,51 @@ X01078,2,슬롯 유닛 레벨 1 감소,passive,슬롯 유닛 레벨=장착 아�
 X01079,1,다음턴 턴 수 증가,passive,슬롯 마법 카드,,game,modify_turn,turns=+슬롯 마법 레벨;when=next_turn,instant,high,
 X01080,1,슬롯 유닛 AP/HP를 아군 LP만큼 영구 증가,passive,,,self,modify_stats,ap=+아군 LP;hp=+아군 LP,permanent,high,
 X01080,2,아군 LP 절반(올림)으로 변경,passive,,,own_player,other,LP=현재 LP 절반 올림,instant,medium,LP 조작
+X01081,1,슬롯 빛 속성 야수 유닛에게 마법매료 공격기술 부여,passive,슬롯 유닛이 빛 속성 야수,,self,other,ability=마법매료,permanent,medium,특수능력 부여
+X01081,2,적 필드 맨 뒤 유닛1에게 마법화 상태 3턴 부여,passive,슬롯 유닛이 빛 속성 야수,,enemy_field_unit_last,apply_status,status=마법화;n_turns=3,high,
+X01082,1,아군 빛속성 핸드 유닛1,2 AP 증가,passive,슬롯 유닛이 빛 속성,,ally_hand_unit_1,modify_stats,ap=+슬롯 유닛 AP(최대 15),persistent,medium,두 핸드 대상 적용
+X01082,2,아군 빛속성 핸드 유닛1,2 AP 증가,passive,슬롯 유닛이 빛 속성,,ally_hand_unit_2,modify_stats,ap=+슬롯 유닛 AP(최대 15),persistent,medium,
+X01083,1,슬롯 위나라 소속 유닛 AP 증가,passive,슬롯 유닛이 위나라 소속,,self,modify_stats,ap=+슬롯 유닛 유소울 수,persistent,high,
+X01083,2,슬롯 위나라 소속 유닛 HP 증가,passive,슬롯 유닛이 위나라 소속,,self,modify_stats,hp=+슬롯 유닛 유지비,persistent,high,
+X01083,3,아이템 장착 시 AP/HP 증가수치 2 추가,passive,슬롯 유닛이 위나라 소속; 위나라 소속 아이템 장착,,self,modify_stats,ap 추가=+2;hp 추가=+2,persistent,medium,복합; 장착 조건에 따른 추가 증가
+X01084,1,슬롯 유닛 HP 100 이상이면 파괴,passive,슬롯 유닛 HP≥100,,self,destroy,,instant,high,
+X01084,2,슬롯 유닛 공방체 각각 1 감소,passive,슬롯 유닛 HP<100,,self,modify_stats,ap=-1;dp=-1;hp=-1,persistent,high,
+X01084,3,관도전투 인챈트 아군 다음 슬롯 이동,passive,,,next_ally_field_unit,move_card,관도전투 인첸트→아군 다음 슬롯,instant,high,
+X01085,1,적 필드 유닛1에게 HP 데미지,passive,슬롯 위나라 소속 유닛,,enemy_field_unit_1,damage,HP damage=슬롯 유닛 AP 절반 올림,instant,high,
+X01085,2,슬롯 유닛에게 중급생명회복 3턴 부여,passive,슬롯 위나라 소속 아이템 장착,,self,apply_status,status=중급생명회복;n_turns=3,high,
+X01086,1,슬롯 유닛에게 솔감소공격기술 영구 부여,passive,슬롯 유닛 AP에 기호 존재,,self,other,ability=솔감소,permanent,medium,특수능력 부여
+X01087,1,적 필드 유닛1,2 AP/DP 0으로 변경,passive,슬롯 오나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_1,set_stats,ap=0;dp=0,persistent,high,
+X01087,2,적 필드 유닛1,2 AP/DP 0으로 변경,passive,슬롯 오나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_2,set_stats,ap=0;dp=0,persistent,high,
+X01087,3,대상에게 일반공격기술 부여,passive,슬롯 오나라 소속 유닛보다 DP가 높은 적 필드 유닛; 슬롯 유닛 오나라 아이템 장착,,enemy_field_unit_1,other,ability=일반공격,permanent,medium,추가 효과
+X01087,4,대상에게 일반공격기술 부여,passive,슬롯 오나라 소속 유닛보다 DP가 높은 적 필드 유닛; 슬롯 유닛 오나라 아이템 장착,,enemy_field_unit_2,other,ability=일반공격,permanent,medium,
+X01088,1,전별 상태 2턴간 부여,passive,슬롯 유닛 공방체 합≥100,,self,apply_status,status=전별;n_turns=2,high,상태 설명에는 천벌 상태로 기재되어 명칭 불일치
+X01089,1,슬롯 촉나라 소속 유닛에게 상급중독공격 부여,passive,슬롯 유닛이 촉나라 소속,,self,other,ability=상급중독공격,permanent,medium,특수능력 부여
+X01089,2,적 필드 유닛1,2에게 마법화 상태 3턴 부여,passive,슬롯 유닛이 촉나라 소속,,enemy_field_unit_1,apply_status,status=마법화;n_turns=3,high,
+X01089,3,적 필드 유닛1,2에게 마법화 상태 3턴 부여,passive,슬롯 유닛이 촉나라 소속,,enemy_field_unit_2,apply_status,status=마법화;n_turns=3,high,
+X01089,4,장착 아이템에 상급중독공격/주문압도 기술 영구 부여,passive,슬롯 촉나라 소속 유닛이 촉나라 아이템 장착,,self,other,아이템 ability=상급중독공격+주문압도,permanent,medium,복합; 아이템 능력 2종 부여
+X01090,1,슬롯 유닛 AP/HP 감소,passive,슬롯 유닛이 특수능력 보유,,self,modify_stats,ap=-(슬롯 유닛 레벨);hp=-(슬롯 유닛 레벨),persistent,high,
+X01091,1,적 필드 유닛1,2 DP 수치를 -로 변경,passive,슬롯 촉나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_1,other,DP 기호를 -,permanent,medium,기호 조작
+X01091,2,적 필드 유닛1,2 DP 수치를 -로 변경,passive,슬롯 촉나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_2,other,DP 기호를 -,permanent,medium,
+X01091,3,슬롯 유닛 DP 이하인 적 필드 유닛1,2 AP/DP 수치를 -로 변경,passive,슬롯 촉나라 아이템 장착; 적 유닛 DP≤슬롯 유닛 DP,,enemy_field_unit_1,other,AP·DP 기호를 -,permanent,medium,복합; 조건부 추가 기호 변경
+X01091,4,슬롯 유닛 DP 이하인 적 필드 유닛1,2 AP/DP 수치를 -로 변경,passive,슬롯 촉나라 아이템 장착; 적 유닛 DP≤슬롯 유닛 DP,,enemy_field_unit_2,other,AP·DP 기호를 -,permanent,medium,
+X01092,1,슬롯 유닛 만취상태 부여,passive,슬롯 유닛 DP≤20,,self,apply_status,status=만취,instant,high,
+X01092,2,슬롯 유닛 만취상태와 망각상태 2턴 부여,passive,슬롯 유닛 DP≥30,,self,apply_status,status=만취+망각;n_turns=2,medium,복합; 상태 2종 동시
+X01093,1,적 필드 유닛1,2 AP/HP 감소,passive,슬롯 군웅 소속 유닛이 대지·무속성 아이템 장착,,enemy_field_unit_1,modify_stats,ap=-min(5,아이템 레벨);hp=-min(5,아이템 레벨),persistent,medium,두 대상 각각 적용
+X01093,2,적 필드 유닛1,2 AP/HP 감소,passive,슬롯 군웅 소속 유닛이 대지·무속성 아이템 장착,,enemy_field_unit_2,modify_stats,ap=-min(5,아이템 레벨);hp=-min(5,아이템 레벨),persistent,medium,
+X01093,3,적 필드 유닛1,2 AP/HP 추가 감소,passive,슬롯 군웅 소속 아이템 장착,,enemy_field_unit_1,modify_stats,ap=-min(5,아이템 레벨+2);hp=-min(5,아이템 레벨+2),persistent,medium,추가 효과 아이템이 군웅 소속
+X01093,4,적 필드 유닛1,2 AP/HP 추가 감소,passive,슬롯 군웅 소속 아이템 장착,,enemy_field_unit_2,modify_stats,ap=-min(5,아이템 레벨+2);hp=-min(5,아이템 레벨+2),persistent,medium,
+X01094,1,포인트블랭크 공격기술 영구 부여,passive,슬롯 유닛이 일반공격,,self,other,ability=포인트블랭크,permanent,medium,특수능력 부여
+X01094,2,슬롯 유닛 AP-3,passive,슬롯 유닛이 일반공격이 아님,,self,modify_stats,ap=-3,persistent,high,
+X01094,3,소패쟁탈전 인챈트 적 1번 슬롯으로 이동,passive,,,enemy_field_unit_1,move_card,소패쟁탈전 인첸트→적 1번 슬롯,instant,high,
+X01095,1,슬롯 오나라 소속 유닛과 레벨보다 높은 적 필드 유닛1에게 대교의비파 장착,passive,슬롯 유닛이 오나라 소속; 적 유닛 레벨>슬롯 유닛 레벨,,self,other,item=대교의비파,while_equipped,medium,적 대상에도 각각 장착
+X01095,2,슬롯 오나라 소속 유닛과 레벨보다 높은 적 필드 유닛1에게 대교의비파 장착,passive,슬롯 유닛이 오나라 소속; 적 유닛 레벨>슬롯 유닛 레벨,,enemy_field_unit_1,other,item=대교의비파,while_equipped,medium,
+X01095,3,장착한 오나라 소속 아이템 공체 수치 영구히 2 증가,passive,슬롯 유닛이 오나라 소속 아이템 장착,,self,modify_stats,item AP=+2;item HP=+2,permanent,medium,아이템 수치 변경
+X01095,4,적 필드 유닛1에게 대교의비파 장착,passive,슬롯 유닛이 오나라 소속 아이템 장착,,enemy_field_unit_1,other,item=대교의비파,while_equipped,high,
+X01096,1,추락상태 2턴간 부여,passive,슬롯 유닛 공방체 합≥150,,self,apply_status,status=추락;n_turns=2,high,
+X01096,2,맥성포위전 인챈트 아군 다음 슬롯 이동,passive,슬롯 유닛 공방체 합≥150,,next_ally_field_unit,move_card,맥성포위전 인첸트→아군 다음 슬롯,instant,high,
+X01097,1,슬롯 카드 파괴,passive,인챈트 카드 유지턴=0,,self,destroy,,instant,high,
+X01098,1,아군 백필드 영혼의집결지 생성 무소울 1 증가,passive,슬롯 카드가 암흑속성 유닛; 아군 백필드 영혼의집결지 존재,,other,other,영혼의집결지 생성 무소울=+1,permanent,medium,지형 생성량 변경
+X01098,2,슬롯 유닛 유지비 1 증가,passive,슬롯 카드가 암흑속성 유닛; 아군 백필드 영혼의집결지 존재,,self,other,유지비=+1,permanent,medium,유지비 조작
+X01099,1,슬롯 야수 유닛을 레드해츨링으로 교체,passive,적 남은 소울 홀수; 슬롯 카드가 야수 유닛,,self,transform_card,레드해츨링;status=중급분노;n_turns=3,instant,high,
+X01099,2,슬롯 야수 유닛을 레드해츨링으로 교체,passive,적 남은 소울 짝수; 슬롯 카드가 야수 유닛,,self,transform_card,레드해츨링;status=하급분노;n_turns=3,instant,high,
+X01100,1,슬롯 유닛 공방체 있는 모든 기호 영구 제거,passive,,,self,other,AP·DP·HP 모든 기호 제거,permanent,medium,기호 조작
