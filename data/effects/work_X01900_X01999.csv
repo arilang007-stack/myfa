@@ -93,7 +93,7 @@ X01921,4,상성카드 : 드래곤나이트,passive,,,equipped_unit,none,,,high,
 X01922,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
 X01922,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
 X01922,3,HP+1,passive,상성카드=샌드웜,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
-X01922,4,+10%,passive,,,own_player,modify_coin,coin_rate=상성카드=샌드웜,while_equipped,high,
+X01922,4,+10%,passive,상성카드=샌드웜,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01922,5,상성카드 : 샌드웜,passive,,,equipped_unit,none,,,high,
 X01923,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X01923,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,
@@ -139,7 +139,7 @@ X01932,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while
 X01933,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X01933,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01933,3,자폭공격기술부여,passive,,,equipped_unit,grant_skill,skill=자폭공격,while_equipped,high,
-X01933,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
+X01933,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
 X01933,5,공격후 소멸,on_attack,자폭공격 발동,,self,destroy,,instant,medium,공격 후 자신 파괴
 X01934,1,0 / +1 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+4,while_equipped,high,
 X01934,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
@@ -151,14 +151,14 @@ X01936,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_e
 X01936,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정
 X01937,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X01937,2,자폭공격기술부여,passive,,,equipped_unit,grant_skill,skill=자폭공격,while_equipped,high,
-X01937,3,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
+X01937,3,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
 X01937,4,공격후 소멸,on_attack,자폭공격 발동,,self,destroy,,instant,medium,공격 후 자신 파괴
 X01938,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X01938,2,저주공격기술부여,passive,,,equipped_unit,grant_skill,skill=저주공격,while_equipped,high,
 X01938,3,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,persistent,high,
 X01938,4,포밍트랜스 기술 부여,passive,상성카드=카핀페너메,,equipped_unit,grant_skill,skill=포밍트랜스,while_equipped,medium,상성 효과로 기술 부여
 X01938,5,상성카드 : 카핀페너메,passive,,,equipped_unit,none,,,high,
-X01939,1,0 / +3 / -1 -5%,passive,,,equipped_unit,modify_stats,ap=0;dp=+3;hp=-1,while_equipped,high,
+X01939,1,0 / +3 / -1,passive,,,equipped_unit,modify_stats,ap=0;dp=+3;hp=-1,while_equipped,high,
 X01939,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
 X01939,3,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,
 X01939,4,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,persistent,high,
