@@ -321,7 +321,7 @@ X02192,8,코인확률 +10%,passive,상성카드=고대의기사,,own_player,modi
 X02193,1,+1 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+2,while_equipped,high,
 X02193,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
 X02193,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,기선제압,while_equipped,medium,아이템 장착 중 기술 부여
-X02193,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium
+X02193,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,
 X02193,5,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,,,equipped_unit,apply_status,status=응축,n_turns:2,high,아이템빌드업 응축부여
 X02193,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 보유,,self,convert_soul,from=유지비 1;to=유소울 1,instant,high,응축상태 효과
 X02193,7,AP+1,passive,상성카드=고대의기사,,equipped_unit,modify_stats,ap=+1,while_equipped,medium,상성효과
