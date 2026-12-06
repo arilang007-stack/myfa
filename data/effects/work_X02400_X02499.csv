@@ -209,7 +209,7 @@ X02470,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,hig
 X02470,3,시간차공격기술부여,passive,,,equipped_unit,grant_skill,skill=시간차공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02470,4,Turn의 1의자리수 만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,현재 Turn의 1의 자리수,this_attack,medium,시간차공격 효과; 턴 값의 적용 시점은 엔진 확인 필요
 X02471,1,+1 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=-1;hp=+2,while_equipped,high,
-X02471,2,"하향, 고정기호을 영구제거한 후",on_equip,장착 유닛 종족=뱀파이어,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,아이템빌드업; 하향·고정 기호 영구 제거,
+X02471,2,"하향, 고정기호을 영구제거한 후",on_equip,장착 유닛 종족=뱀파이어,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02471,3,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=뱀파이어,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02471,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02472,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
@@ -256,8 +256,8 @@ X02479,8,HC+1,on_equip,상성카드=전쟁의여신,,equipped_unit,modify_stats,
 X02480,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02480,2,디바이드어택,passive,,,equipped_unit,grant_skill,skill=디바이드어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02480,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
-X02480,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,아이템빌드업; 무속성 유닛은 NCS소울로 변경,
-X02480,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,아이템빌드업; 무속성 유닛의 유지비는 NCS소울로 변경,
+X02480,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02480,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛의 유지비는 NCS소울로 변경
 X02480,6,자신의 AP 절반만큼 감소(내림),on_attack,AP ≥ 2,,self,modify_stats,ap=-(AP/2 내림),this_attack,high,디바이드어택 효과
 X02480,7,감소된 수치만큼 적 필드 다음 유닛에게 데미지를 준다,on_attack,AP ≥ 2,,next_enemy_field_unit,deal_damage,damage=감소한 AP 수치,instant,high,디바이드어택 효과
 X02480,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
