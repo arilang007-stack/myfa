@@ -103,14 +103,12 @@ X00454,3,+3 / 0 / +3.,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,whil
 X00454,4,"흡혈공격, =2 / ▼1 / =2.",passive,,,equipped_unit,modify_stats,ap=2;dp=▼1;hp=2,while_equipped,medium,심장석; ▼ 기호 의미 확인 필요
 X00454,5,적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 모두 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛 1,○○,enemy_field_unit_1,remove_symbol,symbol=▲;count=all,permanent,medium,복합; 대상 선택 방식 불명
 X00454,6,"방어시, 상대유닛 소속 존재시 데미지 1감소, 연합국이면 2감소",on_defend,상대 유닛 소속 존재; 연합국 여부,,self,reduce_damage_taken,연합국=2; 그 외=1,this_attack,medium,복합; 조건부 수치 변환
-X00455,1,"적 1 파괴시, 파괴된 유닛의 레벨과 레벨 홀짝에 따라 지정된 효과가 발생한다.",on_kill,파괴된 유닛 레벨 홀수; 대상 유닛 레벨이 파괴된 유닛보다 높음,,ally_hand_unit_one,equip_rule,탈렌티움 장착,instant,medium,홀수 레벨 분기
-X00455,2,"적 1 파괴시, 파괴된 유닛의 레벨과 레벨 홀짝에 따라 지정된 효과가 발생한다.",on_kill,파괴된 유닛 레벨 짝수; 대상 유닛 레벨이 파괴된 유닛보다 낮음,,enemy_hand_unit_one,equip_rule,심장석 장착,instant,medium,짝수 레벨 분기
-X00455,2,홀수 레벨 : 파괴된 유닛 레벨보다 레벨이 높은 아군 핸드 유닛 1에게 탈렌티움 장착.,on_kill,파괴된 유닛 레벨 홀수; 아군 핸드 유닛 레벨 > 파괴된 유닛 레벨,,ally_hand_unit_one,equip_rule,탈렌티움 장착,instant,medium,대상 선택 방식 불명
-X00455,3,짝수 레벨 : 파괴된 유닛 레벨보다 레벨이 낮은 적군 핸드 유닛 1에게 심장석 장착.,on_kill,파괴된 유닛 레벨 짝수; 적군 핸드 유닛 레벨 < 파괴된 유닛 레벨,,enemy_hand_unit_one,equip_rule,심장석 장착,instant,medium,대상 선택 방식 불명
-X00455,4,+3 / 0 / +3.,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,탈렌티움
-X00455,5,"흡혈공격, =2 / ▼1 / =2.",passive,,,equipped_unit,modify_stats,ap=2;dp=▼1;hp=2,while_equipped,medium,심장석; ▼ 기호 의미 확인 필요
-X00455,6,적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 모두 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛 1,○○,enemy_field_unit_1,remove_symbol,symbol=▲;count=all,permanent,medium,복합; 대상 선택 방식 불명
-X00455,7,"방어시, 상대유닛 소속 존재시 데미지 1감소, 다크로어면 2감소",on_defend,상대 유닛 소속 존재; 다크로어 여부,,self,reduce_damage_taken,다크로어=2; 그 외=1,this_attack,medium,복합; 조건부 수치 변환
+X00455,1,홀수 레벨 : 파괴된 유닛 레벨보다 레벨이 높은 아군 핸드 유닛 1에게 탈렌티움 장착.,on_kill,파괴된 유닛 레벨 홀수; 아군 핸드 유닛 레벨 > 파괴된 유닛 레벨,,ally_hand_unit_one,equip_rule,탈렌티움 장착,instant,medium,대상 선택 방식 불명
+X00455,2,짝수 레벨 : 파괴된 유닛 레벨보다 레벨이 낮은 적군 핸드 유닛 1에게 심장석 장착.,on_kill,파괴된 유닛 레벨 짝수; 적군 핸드 유닛 레벨 < 파괴된 유닛 레벨,,enemy_hand_unit_one,equip_rule,심장석 장착,instant,medium,대상 선택 방식 불명
+X00455,3,+3 / 0 / +3.,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,탈렌티움
+X00455,4,"흡혈공격, =2 / ▼1 / =2.",passive,,,equipped_unit,modify_stats,ap=2;dp=▼1;hp=2,while_equipped,medium,심장석; ▼ 기호 의미 확인 필요
+X00455,5,적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 모두 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛 1,○○,enemy_field_unit_1,remove_symbol,symbol=▲;count=all,permanent,medium,복합; 대상 선택 방식 불명
+X00455,6,"방어시, 상대유닛 소속 존재시 데미지 1감소, 다크로어면 2감소",on_defend,상대 유닛 소속 존재; 다크로어 여부,,self,reduce_damage_taken,다크로어=2; 그 외=1,this_attack,medium,복합; 조건부 수치 변환
 X00456,1,"자신 파괴시 상대 유닛에게 중급망각상태 2턴 부여,",on_destroy,자신 파괴,,opponent,apply_status,status=중급망각,n_turns:2,high,
 X00456,2,아군 핸드 / 필드 유닛 전체가 다크로어 소속이면 상대 유닛 소속을 연합국으로 영구 변경.,on_destroy,아군 핸드/필드 유닛 전체가 다크로어 소속,,opponent,change_affiliation,소속=연합국,permanent,high,
 X00456,3,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각상태 발동,,opponent,replace_skill,skill=일반공격,n_turns:2,high,
