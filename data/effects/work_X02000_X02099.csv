@@ -375,5 +375,5 @@ X02098,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,oppon
 X02099,1,+2 / 0 / =4,passive,,,equipped_unit,modify_stats,ap=+2;dp=0,while_equipped,high,
 X02099,2,=4,passive,,,equipped_unit,set_stats,hp=4,while_equipped,high,
 X02099,3,방어이용기술부여,passive,,,equipped_unit,grant_skill,skill=방어이용,while_equipped,high,
-X02099,4,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
-X02099,5,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X02099,4,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
+X02099,5,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
