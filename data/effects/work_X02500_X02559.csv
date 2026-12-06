@@ -110,7 +110,7 @@ X02518,3,"하향, 고정기호를 영구제거한후",on_equip,장착 유닛 소
 X02518,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02518,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
 X02519,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02519,2,해당 아이템 장착시 팡팡/중급팡팡/상급팡팡 상태 중 랜덤한 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,random_one=팡팡상태|중급팡팡상태|상급팡팡상태,n_turns:1,medium,팡팡 큐브 아이템빌드업; 3개 중 무작위 1개
-X02519,3,"상태해제시, 아군 필드 맨 뒤에 청개구리 소환",on_status_end,상태=팡팡상태,,ally_empty_slot,create_card,card=청개구리;position=ally_field_back,instant,high,하급팡팡 상태 해제 효과
+X02519,2,해당 아이템 장착시 팡팡/중급팡팡/상급팡팡 상태 중 랜덤한 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,random_one=하급팡팡상태|중급팡팡상태|상급팡팡상태,n_turns:1,medium,팡팡 큐브 아이템빌드업; 3개 중 무작위 1개
+X02519,3,"상태해제시, 아군 필드 맨 뒤에 청개구리 소환",on_status_end,상태=하급팡팡상태,,ally_empty_slot,create_card,card=청개구리;position=ally_field_back,instant,high,하급팡팡 상태 해제 효과
 X02519,4,"상태해제시, 아군 필드 맨 뒤에 하급팡팡 상태가 2턴간 부여되어 있는 마법다람쥐 소환",on_status_end,상태=중급팡팡상태,,ally_empty_slot,create_card,card=마법다람쥐;position=ally_field_back;status=하급팡팡상태;n_turns:2,instant,high,중급팡팡 상태 해제 효과
 X02519,5,"상태해제시, 아군 필드 맨 뒤에 중급팡팡 상태가 2턴간 부여되어 있는 거대북극곰 소환",on_status_end,상태=상급팡팡상태,,ally_empty_slot,create_card,card=거대북극곰;position=ally_field_back;status=중급팡팡상태;n_turns:2,instant,high,상급팡팡 상태 해제 효과
