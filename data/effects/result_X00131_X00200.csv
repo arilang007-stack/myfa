@@ -19,13 +19,13 @@ X00140,2,"자신 파괴시, 아군 핸드 카드 전체 레벨 1 감소",on_dest
 X00141,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
 X00142,1,공격 이후 자신의 AP만큼 상대의 DP를 감소,on_attack,AP ≥ 2,,opponent,modify_stats,dp=-(자신 AP),persistent,high,
 X00142,2,반격받지 않는다,on_attack,AP ≥ 2; 공격시 상대 DP에 막히지 않음,,self,no_counterattack,,this_attack,high,상대 DP에 막히면 반격받음
-X00143,3,"자신을 파괴한 후, 동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성",activated,,속성 소울 1,self,destroy,,instant,high,● 표기는 속성 소울 1; ● 의미 확인 필요
-X00143,4,동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성,activated,,속성 소울 1,own_player,create_card,동일 이름 아이템 1장; 만능; ap=+3;hp=+3,instant,high,생성 아이템; ● 의미 확인 필요
+X00143,3,"★ リ멤브런스 상태 : 해당 상태의 남은 턴 수로 최대 3만큼 공/체가 증가하고, 상태 해제시 소멸된다. (무한턴일 경우, 3턴으로 적용).",activated,,●,self,destroy,,instant,high,상태 해제시 소멸; 무한턴은 3턴으로 적용; ● 확인 필요
+X00143,4,동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성,activated,,●,own_player,create_card,동일 이름 아이템 1장; 만능; ap=+3;hp=+3,instant,high,생성 아이템; ● 확인 필요
 X00144,1,"자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가",on_destroy,,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
 X00144,2,적 필드 솔감소기술이 아닌 특수기술 보유 유닛1에게 솔감소기술을 부여,activated,,속성 소울 2,enemy_field_unit_1,grant_skill,skill=솔감소,persistent,high,●●=속성 소울 2; ● 의미 확인 필요
 X00144,3,다음 턴 아군 생성 무소울 1 감소,on_attack,AP ≥ 1,,own_player,generate_soul,다음 턴 생성 무소울=-1,instant,medium,솔감소 기술
 X00145,1,"탈렌티움소드 : 적 1 파괴시, 자신에게 탈렌티움(+3/0/+3) 아이템을 장착시킨 후 자신의 공격기술을 영구히 일반공격으로 변경한다.",on_kill,,,self,equip_rule,탈렌티움(+3/0/+3) 장착; 공격기술=일반공격,permanent,high,
-X00145,2,"자신이 장착한 탈렌티움 아이템을 파괴한 후, AP/HP 3 영구 증가",activated,,속성 소울 2,self,modify_stats,ap=+3;hp=+3,permanent,high,아이템 파괴 포함; ●●=속성 소울 2; ● 의미 확인 필요
+X00145,2,"자신이 장착한 탈렌티움 아이템을 파괴한 후, AP/HP 3 영구 증가",activated,,●●,self,modify_stats,ap=+3;hp=+3,permanent,high,아이템 파괴 포함; ● 확인 필요
 X00146,1,섀도우 능력 보유 유닛에게 2 추가데미지,on_attack,공격시; 대상이 섀도우 능력 보유,,opponent,add_bonus_damage,2,this_attack,high,
 X00146,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,,,own_player,generate_soul,무소울=1,instant,high,1차 강화능력
 X00147,1,아군 다음턴 생성 무소울1 감소,on_attack,AP ≥ 1,,own_player,generate_soul,다음 턴 생성 무소울=-1,instant,high,
@@ -203,7 +203,7 @@ X00198,1,필드 소환시 마이너 상태가 3턴간 부여됩니다,on_summon,
 X00198,2,"▶ 마이너 상태 : 상태 해제시 자신에게 곡괭이(○,+1/0/+2)를 장착합니다.",on_status_end,,,self,equip_rule,"곡괭이(○,+1/0/+2) 장착",instant,high,
 X00199,1,아군 핸드지형 수 만큼 자신의 AP/HP를 증가시킨 후 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=+(아군 핸드 지형 수);hp=+(아군 핸드 지형 수),this_attack,high,
 X00199,2,자신 파괴시 적군 핸드 카드 1을 파괴한다,on_destroy,,,enemy_hand_unit_one,destroy,,instant,high,
-X00199,3,"▶섀도우오라(인부모집),● : 아군 핸드 지형 카드 1을 곡괭이(○,+1/0/+2)로 변경한다.",activated,,속성 소울 1,ally_hand_all,transform_card,"지형 카드 1→곡괭이(○,+1/0/+2)",instant,medium,●=속성 소울 1; ● 의미 확인 필요
+X00199,3,"▶섀도우오라(인부모집),● : 아군 핸드 지형 카드 1을 곡괭이(○,+1/0/+2)로 변경한다.",activated,,●,ally_hand_all,transform_card,"지형 카드 1→곡괭이(○,+1/0/+2)",instant,medium,● 확인 필요
 X00200,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,다음 턴 속성 소울=+1,instant,high,솔생성
 X00200,2,아군 핸드 마법1을 소각한다,on_status_end,마력고갈 상태 해제,,ally_hand_all,move_card,핸드 마법 1장→소각장,instant,high,
 # 확인 질문,,,,,,,,,,,
