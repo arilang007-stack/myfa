@@ -10,13 +10,13 @@ X01601,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버�
 X01602,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
 X01602,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
 X01602,3,공격복제기술부여,passive,,,equipped_unit,grant_skill,skill=공격복제,while_equipped,high,
-X01602,4,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP ≥ 1,,opponent,set_attack_power,상대 AP,this_attack,medium,상대 AP를 공격 수치로 사용하는 규칙 해석
+X01602,4,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,상대 AP,this_attack,medium,상대 AP를 공격 수치로 사용하는 규칙 해석
 X01602,5,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,유소울=소환 소울 구성 속성별 1,instant,medium,아이템 공통 소각 규칙
 X01603,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X01603,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
 X01603,3,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,high,
 X01603,4,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
-X01603,5,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,self,add_bonus_damage,감소한 HP,this_attack,medium,HP 감소량을 추가 공격 데미지로 적용
+X01603,5,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,medium,HP 감소량을 추가 공격 데미지로 적용
 X01604,1,0 / ▼2 / +1,passive,,,equipped_unit,modify_stats,dp=▼2;hp=+1,while_equipped,medium,
 X01604,2,흡혈공격기술부여,passive,,,equipped_unit,grant_skill,skill=흡혈공격,while_equipped,high,
 X01604,3,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 상대에게 준 HP 데미지,,self,modify_stats,"hp=+(준 HP 데미지의 50%, 올림)",this_attack,medium,흡혈 회복량은 전투 중 임시 증가로 기록
@@ -82,7 +82,7 @@ X01622,4,"자신 파괴시, 아군 유닛 전체의 코인확률을 50% 증가�
 X01623,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X01623,2,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,high,
 X01623,3,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
-X01623,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,self,add_bonus_damage,감소한 HP,this_attack,medium,감소 HP만큼 추가 데미지
+X01623,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,medium,감소 HP만큼 추가 데미지
 X01624,1,+1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+1,while_equipped,high,
 X01624,2,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,high,
 X01624,3,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 마스터 규칙에 따라 추가 데미지
@@ -138,7 +138,7 @@ X01637,2,0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X01637,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01637,4,광분공격기술부여,passive,,,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,
 X01637,5,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,medium,광분공격의 HP 설정은 전투 중 적용
-X01637,6,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,self,add_bonus_damage,감소한 HP,this_attack,medium,HP 감소량을 추가 데미지로 적용
+X01637,6,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,medium,HP 감소량을 추가 데미지로 적용
 X01638,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
 X01638,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 표기 의미 미확정
 X01638,3,"HP+1 : 시서펜트, 수룡",passive,"상성카드=시서펜트, 수룡",,equipped_unit,modify_stats,hp=+1,while_equipped,high,
