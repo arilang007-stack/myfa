@@ -231,9 +231,9 @@ X01959,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01959,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01959,4,AP/DP/HP+2,passive,상성카드=데블코볼드N; 파이어봄 장착,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
 X01959,5,상성카드 : 데블코볼드N,passive,,,equipped_unit,none,,,high,
-X01960,1,+2,passive,,,equipped_unit,set_stats,ap=2,while_equipped,high,
+X01960,1,+2 / =1 / +2,passive,,,equipped_unit,set_stats,ap=2,while_equipped,high,
 X01960,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
-X01960,3,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 약어 의미는 미확정. 원문 수치 DC+1를 그대로 보존하며 숫자 증감 동작만 분류.
+X01960,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,low,DC 약어 의미는 미확정. 원문 수치 DC+1를 그대로 보존하며 숫자 증감 동작만 분류.
 X01961,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
 X01961,2,치료능력부여,passive,,,equipped_unit,grant_skill,skill=치료능력,while_equipped,high,
 X01961,3,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP ≥ 1; 자신 제외,,all_allies,reset_stats,stats=original,instant,medium,다른 아군 전체의 능력치를 원래 상태로 복구
