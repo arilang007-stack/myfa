@@ -190,7 +190,7 @@ X00487,1,"AP 1 이상 공격시, 상대의 DP를 자신의 AP에 더해 HP를 �
 X00487,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
 X00488,1,슬롯 유닛의 HP가 1 감소,passive,,,slot_enchant,modify_stats,hp=-1,persistent,high,
 X00488,2,AP/DP가 2 증가.,passive,,,slot_enchant,modify_stats,ap=+2;dp=+2,persistent,high,
-X00489,1,슬롯 유닛 파괴 후 파괴된 / 유닛과 이름수가 같은 아 / 군 백필드 지형1의 생성 / 무소울을 영구히 1 증가.,on_destroy,슬롯 유닛 파괴; 파괴된 유닛과 이름수 동일; 아군 백필드에 이미 배치된 지형,,other,modify_stats,생성 무소울=+1,permanent,high,아군 백필드에 이미 올라와 있는 지형을 앞에서부터 탐색해 이름수가 일치하는 첫 번째 지형 하나에만 적용
+X00489,1,슬롯 유닛 파괴 후 파괴된 / 유닛과 이름수가 같은 아 / 군 백필드 지형1의 생성 / 무소울을 영구히 1 증가.,on_destroy,슬롯 유닛 파괴; 파괴된 유닛과 이름수 동일; 아군 백필드에 이미 배치된 지형,,other,other,생성 무소울=+1,permanent,high,아군 백필드에 이미 올라와 있는 지형을 앞에서부터 탐색해 이름수가 일치하는 첫 번째 지형 하나에만 적용; 백필드 지형의 생성 무소울 수치 변경은 허용 operation에 전용 값 없음
 X00489,2,엘레멘탈도어 인첸트 발동시 화염의핵 인첸트로 변경됩니다.,on_status_start,엘레멘탈도어 인첸트 발동,,other,transform_card,인첸트=화염의핵,instant,medium,복합; 엘레멘탈도어 인첸트 발동 조건에 따른 인첸트 카드 변경
 X00489,3,해당턴에 화염의핵 인첸트는 발동하지 않습니다.,on_status_start,엘레멘탈도어에서 변경된 해당 턴,,other,none,해당 턴 효과 발동하지 않음,instant,medium,복합; 변경된 해당 턴에는 화염의핵 인첸트 발동을 억제
 X00490,1,슬롯유닛 HP 2 증가,passive,,,slot_enchant,modify_stats,hp=+2,persistent,high,
