@@ -32,9 +32,9 @@ X00814,1,슬롯 마법의 레벨이 아군 적군 필드의 샌드 소속 유닛
 X00814,2,슬롯 마법의 레벨이 아군 적군 필드의 샌드 소속 유닛 수 이하 레벨이면 파괴 후 파괴된 레벨의 절반(올림)만큼 아군 백 필드에 모래언덕 생성.,passive,슬롯 마법 레벨 ≤ 아군·적군 필드 샌드 소속 유닛 수,,other,create_card,모래언덕 지형 수=파괴된 마법 레벨 절반(올림),instant,medium,백필드 지형 생성
 X00815,1,슬롯 유닛의 등급이 언커먼이 아니라면 아군 필드 맨 앞에 솔스트라이크 카드 생성.,passive,슬롯 유닛 등급이 언커먼이 아님,,other,create_card,솔스트라이크 1장;위치=아군 필드 맨 앞,instant,high,
 X00816,1,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,modify_stats,ap=-abs(AP-HP),persistent,medium,복합; 대상별 AP/HP 비교값
-X00816,2,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,flip_symbol,symbol=▼ on AP,permanent,medium,복합; ▼ 기호 효과는 허용 operation에 없음
+X00816,2,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,other,symbol=▼ on AP,permanent,medium,복합; ▼ 기호 효과는 허용 operation에 없음; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00816,3,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,modify_stats,dp=-abs(DP-HP),persistent,medium,복합
-X00816,4,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,flip_symbol,symbol=▼ on DP,permanent,medium,복합; ▼ 기호 효과는 허용 operation에 없음
+X00816,4,슬롯 유닛 무소울 수 만큼의 아군 필드 유닛은 자신의 AP와 HP차이(절대값)로 AP감소 후 ▼부여. DP와 HP차이(절대값)로 DP감소 후 ▼부여. AP/DP 중 HP와 동일한 수치 있을 시 효과 없음.,passive,대상 수=슬롯 유닛 무소울 수; AP와 DP 중 HP와 동일한 수치가 없음,,all_allies,other,symbol=▼ on DP,permanent,medium,복합; ▼ 기호 효과는 허용 operation에 없음; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00817,1,"슬롯 마법카드가 2레벨 이하면 다크배트킹 카드로, 4레벨 이상이면 리프배트 카드로 교체 후 적군 백필드 무소울을 10이상 생성하는 지형 1을 해골묘지 카드로 변경.",passive,슬롯 마법 카드 레벨 ≤ 2,,slot_enchant,transform_card,다크배트킹,instant,high,
 X00817,2,"슬롯 마법카드가 2레벨 이하면 다크배트킹 카드로, 4레벨 이상이면 리프배트 카드로 교체 후 적군 백필드 무소울을 10이상 생성하는 지형 1을 해골묘지 카드로 변경.",passive,슬롯 마법 카드 레벨 ≥ 4,,slot_enchant,transform_card,리프배트,instant,high,3레벨 조건은 원문에 없음
 X00817,3,"슬롯 마법카드가 2레벨 이하면 다크배트킹 카드로, 4레벨 이상이면 리프배트 카드로 교체 후 적군 백필드 무소울을 10이상 생성하는 지형 1을 해골묘지 카드로 변경.",passive,,,other,transform_card,적 백필드 무소울 생성량 ≥ 10인 지형 1→해골묘지,instant,medium,복합; 조건 지형이 여러 장일 때 선택 순서 불명
@@ -67,7 +67,7 @@ X00829,2,슬롯 유닛 행동불능. 해당 유닛 이름 수의 절반(내림)�
 X00829,3,슬롯 유닛 행동불능. 해당 유닛 이름 수의 절반(내림)만큼 아군 LP증가. 레벨만큼 아군 다음턴 생성 무소울 감소.,passive,,,own_player,generate_soul,무소울=-(슬롯 유닛 레벨);when=next_turn,instant,high,
 X00830,1,"슬롯 카드가 마법이면 아군 핸드 빈 공간만큼의 아군 필드 유닛은 아군 핸드 카드 수 절반(내림)만큼 DP증가, 아군 핸드 카드 수만큼 HP증가 후 DP/HP에 ▼부여.",passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,modify_stats,dp=+(아군 핸드 카드 수 절반 내림),permanent,medium,대상 수는 핸드 빈 공간 수
 X00830,2,"슬롯 카드가 마법이면 아군 핸드 빈 공간만큼의 아군 필드 유닛은 아군 핸드 카드 수 절반(내림)만큼 DP증가, 아군 핸드 카드 수만큼 HP증가 후 DP/HP에 ▼부여.",passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,modify_stats,hp=+(아군 핸드 카드 수),permanent,medium,
-X00830,3,"슬롯 카드가 마법이면 아군 핸드 빈 공간만큼의 아군 필드 유닛은 아군 핸드 카드 수 절반(내림)만큼 DP증가, 아군 핸드 카드 수만큼 HP증가 후 DP/HP에 ▼부여.",passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,flip_symbol,symbol=▼ on DP/HP,permanent,medium,기호 조작 복합 효과
+X00830,3,"슬롯 카드가 마법이면 아군 핸드 빈 공간만큼의 아군 필드 유닛은 아군 핸드 카드 수 절반(내림)만큼 DP증가, 아군 핸드 카드 수만큼 HP증가 후 DP/HP에 ▼부여.",passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,other,symbol=▼ on DP/HP,permanent,medium,기호 조작 복합 효과; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00831,1,슬롯 유닛이 암흑 속성이고 아군 필드 2번 슬롯에 쌍둥이섬 인첸트가 있으면 슬롯 유닛과 동일 유닛 1을 아군 필드 빈 공간만큼의 유지턴을 지닌 데스상태를 부여하여 아군 필드 맨 뒤 복사 생성.,passive,슬롯 유닛이 암흑 속성; 아군 필드 2번 슬롯에 쌍둥이섬 인첸트 존재,,last_ally_field_unit,create_card,슬롯 유닛 복사 1장;유지턴=아군 필드 빈 공간 수,instant,medium,복사본은 능력치 변동을 상속하지 않음
 X00831,2,슬롯 유닛이 암흑 속성이고 아군 필드 2번 슬롯에 쌍둥이섬 인첸트가 있으면 슬롯 유닛과 동일 유닛 1을 아군 필드 빈 공간만큼의 유지턴을 지닌 데스상태를 부여하여 아군 필드 맨 뒤 복사 생성.,passive,슬롯 유닛이 암흑 속성; 아군 필드 2번 슬롯에 쌍둥이섬 인첸트 존재,,last_ally_field_unit,apply_status,status=데스,,medium,복사본에 즉시 적용; 원문 지속시간 식=n_turns=(아군 필드 빈 공간 수)
 X00832,1,아군 필드 1번 슬롯에 죽음의동상 인첸트가 있으면 아군 필드 빈 공간만큼의 적 필드 유닛은 슬롯 유닛의 유소울수만큼 공방 감소.,passive,아군 필드 1번 슬롯에 죽음의동상 인첸트 존재; 대상 수=아군 필드 빈 공간 수,,all_enemies,modify_stats,ap=-(슬롯 유닛 유소울 수);dp=-(슬롯 유닛 유소울 수),persistent,medium,대상 수 제한은 아군 필드 빈 공간 수
@@ -84,9 +84,9 @@ X00837,2,아군 필드 2번 슬롯에 고목의휴식처 인첸트가 있으면 
 X00838,1,"아군 필드 1번 슬롯에 하프포레스트 인첸트가 있으면, 슬롯 숲속성 유닛의 숲유소울 절반(올림)만큼 아군 필드 유닛 전체 공체 증가.",passive,아군 필드 1번 슬롯에 하프포레스트 인첸트 존재; 슬롯 유닛이 숲 속성,,all_allies,modify_stats,ap=+(숲 유소울 절반 올림);hp=+(숲 유소울 절반 올림),permanent,high,
 X00839,1,"아군 필드 2번 슬롯에 주류창고 인첸트가 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2에게 아이언실드 상태 2턴간 부여.",passive,아군 필드 2번 슬롯에 주류창고 인첸트 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,apply_status,status=아이언실드,n_turns:2,high,
 X00839,2,"아군 필드 2번 슬롯에 주류창고 인첸트가 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2에게 아이언실드 상태 2턴간 부여.",passive,아군 필드 2번 슬롯에 주류창고 인첸트 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,apply_status,status=아이언실드,n_turns:2,high,
-X00840,1,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,flip_symbol,symbol=▲ on AP,permanent,medium,기호 조작 효과
+X00840,1,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,other,symbol=▲ on AP,permanent,medium,기호 조작 효과; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00840,2,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,
-X00840,3,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,flip_symbol,symbol=▲ on AP,permanent,medium,기호 조작 효과
+X00840,3,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,other,symbol=▲ on AP,permanent,medium,기호 조작 효과; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00840,4,"아군 필드 1번 슬롯에 샤른토의상징 카드 있고 슬롯 유닛이 금속 속성이면 아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 AP/HP 1 증가.",passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,permanent,high,
 X00841,1,"아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성이면 아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",passive,아군 2번 슬롯에 게르 인첸트 존재; 슬롯 유닛이 대지 속성,,ally_field_unit_1,apply_status,status=코인증여,n_turns:2,high,
 X00841,2,"아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성이면 아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",passive,아군 2번 슬롯에 게르 인첸트 존재; 슬롯 유닛이 대지 속성,,ally_field_unit_1,apply_status,status=중급강화,n_turns:2,high,
@@ -117,7 +117,7 @@ X00851,2,"슬롯 유닛이 장비면 중급강화, 마법이면 코인증여, �
 X00851,3,"슬롯 유닛이 장비면 중급강화, 마법이면 코인증여, 야수면 중급행운 상태, 만능이면 세가지 상태 모두 3턴간 부여. 이런식으로 상태가 부여된 유닛이 만능이면 축복의꽃 인첸트 파괴.",passive,슬롯 유닛이 야수,,self,apply_status,status=중급행운,n_turns:3,high,
 X00851,4,"슬롯 유닛이 장비면 중급강화, 마법이면 코인증여, 야수면 중급행운 상태, 만능이면 세가지 상태 모두 3턴간 부여. 이런식으로 상태가 부여된 유닛이 만능이면 축복의꽃 인첸트 파괴.",passive,슬롯 유닛이 만능,,self,apply_status,status=중급강화+코인증여+중급행운,n_turns:3,medium,복합;세 상태 동시 부여
 X00851,5,"슬롯 유닛이 장비면 중급강화, 마법이면 코인증여, 야수면 중급행운 상태, 만능이면 세가지 상태 모두 3턴간 부여. 이런식으로 상태가 부여된 유닛이 만능이면 축복의꽃 인첸트 파괴.",passive,상태가 부여된 슬롯 유닛이 만능,,self,destroy,,instant,high,
-X00852,1,슬롯 웜 종족 유닛의 DP에 기호가 없다면 ▲기호 및 탈피공격 기술 부여.,passive,슬롯 유닛이 웜 종족; DP에 기호 없음,,self,flip_symbol,symbol=▲ on DP;ability=탈피공격,permanent,medium,복합;기호 및 특수능력 부여
+X00852,1,슬롯 웜 종족 유닛의 DP에 기호가 없다면 ▲기호 및 탈피공격 기술 부여.,passive,슬롯 유닛이 웜 종족; DP에 기호 없음,,self,other,symbol=▲ on DP;ability=탈피공격,permanent,medium,복합;기호 및 특수능력 부여; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00853,1,슬롯 유닛이 아이템 장착하고 있을 시 아이언실드 상태 2턴간 부여. 아이템 미장착일 시 고갈 상태를 2턴간 부여.,passive,슬롯 유닛이 아이템 장착,,self,apply_status,status=아이언실드,n_turns:2,high,
 X00853,2,슬롯 유닛이 아이템 장착하고 있을 시 아이언실드 상태 2턴간 부여. 아이템 미장착일 시 고갈 상태를 2턴간 부여.,passive,슬롯 유닛이 아이템 미장착,,self,apply_status,status=고갈,n_turns:2,high,
 X00854,1,슬롯 카드가 유닛이면 중급블라인드 상태 3턴간 부여. 슬롯 카드가 마법이면 아군 슬롯 다음 위치에 그랜드컴퍼스 인첸트 복사 생성.,passive,슬롯 카드가 유닛,,self,apply_status,status=중급블라인드,n_turns:3,high,
@@ -130,7 +130,7 @@ X00856,3,"슬롯 마법 카드 행동불능 후 아군 필드 유닛 1,2에게 �
 X00857,1,슬롯 카드가 빛 유소울 보유 유닛이면 아군소각장 위에서부터 5장 삭제후 맨 위의 빛 속성 마법과 교체. 해당 마법 카드 행동불능.,passive,슬롯 카드가 빛 유소울 보유 유닛,,other,other,아군 소각장 위 5장 삭제,instant,medium,소각장 삭제 동작은 허용 operation에 없음
 X00857,2,슬롯 카드가 빛 유소울 보유 유닛이면 아군소각장 위에서부터 5장 삭제후 맨 위의 빛 속성 마법과 교체. 해당 마법 카드 행동불능.,passive,슬롯 카드가 빛 유소울 보유 유닛; 아군 소각장 맨 위에 빛 속성 마법 존재,,self,transform_card,소각장 맨 위 빛 속성 마법,instant,medium,교체 대상은 슬롯 유닛
 X00857,3,슬롯 카드가 빛 유소울 보유 유닛이면 아군소각장 위에서부터 5장 삭제후 맨 위의 빛 속성 마법과 교체. 해당 마법 카드 행동불능.,passive,슬롯 카드가 빛 유소울 보유 유닛,,self,apply_status,status=행동불능,instant,high,
-X00858,1,"슬롯 유닛이 마법 능력 유닛이고 DP에 기호가 없다면, DP에 ▲기호 영구부여 후 하급강화, 중급생명회복 상태 3턴간부여.",passive,슬롯 유닛이 마법 능력; DP에 기호 없음,,self,flip_symbol,symbol=▲ on DP,permanent,medium,기호 조작
+X00858,1,"슬롯 유닛이 마법 능력 유닛이고 DP에 기호가 없다면, DP에 ▲기호 영구부여 후 하급강화, 중급생명회복 상태 3턴간부여.",passive,슬롯 유닛이 마법 능력; DP에 기호 없음,,self,other,symbol=▲ on DP,permanent,medium,기호 조작; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X00858,2,"슬롯 유닛이 마법 능력 유닛이고 DP에 기호가 없다면, DP에 ▲기호 영구부여 후 하급강화, 중급생명회복 상태 3턴간부여.",passive,슬롯 유닛이 마법 능력; DP에 기호 없음,,self,apply_status,status=하급강화,n_turns:3,high,
 X00858,3,"슬롯 유닛이 마법 능력 유닛이고 DP에 기호가 없다면, DP에 ▲기호 영구부여 후 하급강화, 중급생명회복 상태 3턴간부여.",passive,슬롯 유닛이 마법 능력; DP에 기호 없음,,self,apply_status,status=중급생명회복,n_turns:3,high,
 X00859,1,"슬롯 유닛이 암흑속성이면, 광폭화 상태 2턴 부여 후 인첸트가 없는 아군 필드 다음 위치 슬롯에 불길한달 인첸트 복사 생성.",passive,슬롯 유닛이 암흑 속성,,self,apply_status,status=광폭화,n_turns:2,high,
@@ -364,8 +364,8 @@ X00962,1,"슬롯 유닛에게 하급, 중급, 상급 / 빙결 상태가 걸려 �
 X00962,2,"슬롯 유닛에게 하급, 중급, 상급 / 빙결 상태가 걸려 있으면 행동불 / 능, 빙결 상태가 없으면 하급빙 / 결 상태를 3턴 부여.",passive,슬롯 유닛에게 빙결 상태가 없음,,self,apply_status,status=하급빙결,n_turns:3,high,
 X00963,1,"슬롯 카드가 유닛이면, 나무에피 / 든꽃 인챈트 남은 유지턴 수 만큼 / 의 아군 필드 유닛은 AP+2, 환상 / 봉인 기술부여. 같은 수만큼의 적 / 필드 유닛중 AP에 기호없는 유닛 / 에게 ▼AP와 공체약화기술 부여.",passive,슬롯 카드가 유닛,,all_allies,modify_stats,ap=+2,persistent,high,대상 수=인첸트 남은 유지턴
 X00963,2,"슬롯 카드가 유닛이면, 나무에피 / 든꽃 인챈트 남은 유지턴 수 만큼 / 의 아군 필드 유닛은 AP+2, 환상 / 봉인 기술부여. 같은 수만큼의 적 / 필드 유닛중 AP에 기호없는 유닛 / 에게 ▼AP와 공체약화기술 부여.",passive,슬롯 카드가 유닛,,all_allies,grant_skill,ability=환상봉인,permanent,medium,대상 수=인첸트 남은 유지턴
-X00963,3,"슬롯 카드가 유닛이면, 나무에피 / 든꽃 인챈트 남은 유지턴 수 만큼 / 의 아군 필드 유닛은 AP+2, 환상 / 봉인 기술부여. 같은 수만큼의 적 / 필드 유닛중 AP에 기호없는 유닛 / 에게 ▼AP와 공체약화기술 부여.",passive,슬롯 카드가 유닛; 대상 유닛 AP에 기호 없음,,all_enemies,flip_symbol,symbol=▼ on AP;ability=공체약화,permanent,medium,복합; 대상 수=인첸트 남은 유지턴
-X00964,1,"슬롯 유닛이 머슈룸 종족이면, 공 / 방체의 하향, 고정기호 모두 영구 / 제거후 중급 광폭화 상태를 3턴간 / 부여.",passive,슬롯 유닛이 머슈룸 종족,,self,other,AP·DP·HP 하향 및 고정기호 제거,permanent,medium,복합; 기호 제거와 능력치 하향 제거
+X00963,3,"슬롯 카드가 유닛이면, 나무에피 / 든꽃 인챈트 남은 유지턴 수 만큼 / 의 아군 필드 유닛은 AP+2, 환상 / 봉인 기술부여. 같은 수만큼의 적 / 필드 유닛중 AP에 기호없는 유닛 / 에게 ▼AP와 공체약화기술 부여.",passive,슬롯 카드가 유닛; 대상 유닛 AP에 기호 없음,,all_enemies,other,symbol=▼ on AP;ability=공체약화,permanent,medium,복합; 대상 수=인첸트 남은 유지턴; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
+X00964,1,"슬롯 유닛이 머슈룸 종족이면, 공 / 방체의 하향, 고정기호 모두 영구 / 제거후 중급 광폭화 상태를 3턴간 / 부여.",passive,슬롯 유닛이 머슈룸 종족,,self,remove_symbol,"symbol=하향,고정 on AP/DP/HP",permanent,medium,하향·고정 기호 제거
 X00964,2,"슬롯 유닛이 머슈룸 종족이면, 공 / 방체의 하향, 고정기호 모두 영구 / 제거후 중급 광폭화 상태를 3턴간 / 부여.",passive,슬롯 유닛이 머슈룸 종족,,self,apply_status,status=중급광폭화,n_turns:3,high,
 X00965,1,"슬롯 카드가 유닛이면, 슬롯 유닛 / 과 같은 종족은 전체 인챈트 남은 / 유지턴 수×2만큼 AP증가하고 같 / 은 소속은 HP 증가.",passive,슬롯 카드가 유닛; 대상 종족=슬롯 유닛 종족,,all_allies,modify_stats,ap=+(인첸트 남은 유지턴x2),persistent,medium,복합; 대상 종족 기준
 X00965,2,"슬롯 카드가 유닛이면, 슬롯 유닛 / 과 같은 종족은 전체 인챈트 남은 / 유지턴 수×2만큼 AP증가하고 같 / 은 소속은 HP 증가.",passive,슬롯 카드가 유닛; 대상 소속=슬롯 유닛 소속,,all_allies,modify_stats,hp=+(인첸트 남은 유지턴x2),persistent,medium,증가량 문구가 생략되어 같은 유지턴 배수로 추정하지 않음
@@ -632,7 +632,7 @@ X01088,1,"슬롯 유닛의 공방체 합이 100이상 / 이면, 슬롯 유닛에
 X01089,1,"슬롯 촉나라 소속 유닛에게 상급 / 중독공격 부여 후 적 필드 유닛 / 1,2에게 마법화 상태 3턴간 부여. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템 장착한 경우 장착 아이 / 템에 상급중독공격/주문압도 기 / 술을 영구히 부여한다.",passive,슬롯 유닛이 촉나라 소속,,self,grant_skill,ability=상급중독공격,permanent,medium,특수능력 부여
 X01089,2,"슬롯 촉나라 소속 유닛에게 상급 / 중독공격 부여 후 적 필드 유닛 / 1,2에게 마법화 상태 3턴간 부여. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템 장착한 경우 장착 아이 / 템에 상급중독공격/주문압도 기 / 술을 영구히 부여한다.",passive,슬롯 유닛이 촉나라 소속,,enemy_field_unit_1,apply_status,status=마법화,n_turns:3,high,
 X01089,3,"슬롯 촉나라 소속 유닛에게 상급 / 중독공격 부여 후 적 필드 유닛 / 1,2에게 마법화 상태 3턴간 부여. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템 장착한 경우 장착 아이 / 템에 상급중독공격/주문압도 기 / 술을 영구히 부여한다.",passive,슬롯 유닛이 촉나라 소속,,enemy_field_unit_2,apply_status,status=마법화,n_turns:3,high,
-X01089,4,"슬롯 촉나라 소속 유닛에게 상급 / 중독공격 부여 후 적 필드 유닛 / 1,2에게 마법화 상태 3턴간 부여. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템 장착한 경우 장착 아이 / 템에 상급중독공격/주문압도 기 / 술을 영구히 부여한다.",passive,슬롯 촉나라 소속 유닛이 촉나라 아이템 장착,,self,other,아이템 ability=상급중독공격+주문압도,permanent,medium,복합; 아이템 능력 2종 부여
+X01089,4,"슬롯 촉나라 소속 유닛에게 상급 / 중독공격 부여 후 적 필드 유닛 / 1,2에게 마법화 상태 3턴간 부여. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템 장착한 경우 장착 아이 / 템에 상급중독공격/주문압도 기 / 술을 영구히 부여한다.",passive,슬롯 촉나라 소속 유닛이 촉나라 아이템 장착,,self,grant_skill,아이템 ability=상급중독공격+주문압도,permanent,medium,장착 아이템에 상급중독공격·주문압도 기술 부여
 X01090,1,"슬롯 유닛이 특수능력 보유 유닛 / 이면, 자신의 레벨만큼 슬롯 유닛 / AP/HP 감소.",passive,슬롯 유닛이 특수능력 보유,,self,modify_stats,ap=-(슬롯 유닛 레벨);hp=-(슬롯 유닛 레벨),persistent,high,
 X01091,1,"슬롯 촉나라 소속 유닛보다 높은 / DP를 가진 적 필드 유닛 1,2의 / DP수치를 -로 변경. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템을 장착한 경우 슬롯 유 / 닛의 DP이하인 DP 가진 적 필드 / 유닛 1,2 AP/DP수치를 -로 변경.",passive,슬롯 촉나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_1,flip_symbol,DP 기호를 -,permanent,medium,기호 조작
 X01091,2,"슬롯 촉나라 소속 유닛보다 높은 / DP를 가진 적 필드 유닛 1,2의 / DP수치를 -로 변경. / ※ 발동시 슬롯 유닛이 촉나라 소 / 속 아이템을 장착한 경우 슬롯 유 / 닛의 DP이하인 DP 가진 적 필드 / 유닛 1,2 AP/DP수치를 -로 변경.",passive,슬롯 촉나라 소속 유닛보다 DP가 높은 적 필드 유닛,,enemy_field_unit_2,flip_symbol,DP 기호를 -,permanent,medium,
@@ -688,7 +688,7 @@ X01116,2,"슬롯 유닛이 머메이드 종족이 아 / 니면 슬롯 유닛의 
 X01117,1,슬롯 숲속성 유닛의 코인 수만큼 / 적 필드 유닛1 AP/HP 감소 후 슬 / 롯 유닛에게 하급저주 상태를 3턴 / 간 부여.,passive,슬롯 유닛이 숲 속성,,enemy_field_unit_1,modify_stats,ap=-(슬롯 유닛 코인 수);hp=-(슬롯 유닛 코인 수),persistent,high,
 X01117,2,슬롯 숲속성 유닛의 코인 수만큼 / 적 필드 유닛1 AP/HP 감소 후 슬 / 롯 유닛에게 하급저주 상태를 3턴 / 간 부여.,passive,슬롯 유닛이 숲 속성,,self,apply_status,status=하급저주,n_turns:3,high,
 X01118,1,슬롯 유닛의 AP를 아군 백필드 꽃 / 밭 수만큼 증가시킨다.,passive,,,self,modify_stats,ap=+아군 백필드 꽃밭 수,persistent,high,
-X01119,1,"슬롯 유닛에게 상태가 부여되어 / 있는 경우, 슬롯 유닛의 공방체 / 모두에 하향기호 부여. / (이미 기호가 있는 곳에는 기호 / 부여 안됨.)",passive,슬롯 유닛에게 상태 부여됨,,self,flip_symbol,symbol=하향 on AP/DP/HP,permanent,medium,복합; 이미 기호가 있는 능력치는 제외
+X01119,1,"슬롯 유닛에게 상태가 부여되어 / 있는 경우, 슬롯 유닛의 공방체 / 모두에 하향기호 부여. / (이미 기호가 있는 곳에는 기호 / 부여 안됨.)",passive,슬롯 유닛에게 상태 부여됨,,self,other,symbol=하향 on AP/DP/HP,permanent,medium,복합; 이미 기호가 있는 능력치는 제외; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X01120,1,"슬롯 유닛이 돌진공격 기술 보유 / 유닛이면, 슬롯 유닛의 DP 수치 / 만큼 적 필드 유닛1 HP 감소.",passive,슬롯 유닛이 돌진공격 기술 보유,,enemy_field_unit_1,modify_stats,hp=-(슬롯 유닛 DP),persistent,high,
 X01121,1,"슬롯 유닛에 상태가 없으면 천벌 / 상태를 1턴간 부여하고, / 슬롯 유닛에 상태가 있으면 천벌 / 상태를 3턴간 부여한다.",passive,슬롯 유닛에게 상태 없음,,self,apply_status,status=천벌,n_turns:1,high,
 X01121,2,"슬롯 유닛에 상태가 없으면 천벌 / 상태를 1턴간 부여하고, / 슬롯 유닛에 상태가 있으면 천벌 / 상태를 3턴간 부여한다.",passive,슬롯 유닛에게 상태 있음,,self,apply_status,status=천벌,n_turns:3,high,
@@ -718,7 +718,7 @@ X01138,1,슬롯 유닛이 적 핸드 유닛 1보다 / 레벨이 낮을 경우 �
 X01139,1,슬롯 마법을 파괴한 후 파괴된 마 / 법 레벨 절반(올림)만큼의 수인 / '좀비의습격' 마법을 아군 필드 / 다음 위치에 소환한다.,passive,,,self,destroy,,instant,high,
 X01139,2,슬롯 마법을 파괴한 후 파괴된 마 / 법 레벨 절반(올림)만큼의 수인 / '좀비의습격' 마법을 아군 필드 / 다음 위치에 소환한다.,passive,슬롯 마법 파괴 성공,,next_ally_field_unit,create_card,count=파괴된 마법 레벨 절반 올림;card=좀비의습격,instant,high,
 X01140,1,슬롯 유닛의 레벨과 해당 인챈트 / 카드의 유지턴의 차이(절대값)가 / 적 필드 유닛1의 이름 수 이상일 / 경우 적 필드 유닛1을 파괴한다.,passive,abs(슬롯 유닛 레벨-인첸트 유지턴)≥적 필드 유닛1 이름 글자 수,,enemy_field_unit_1,destroy,,instant,high,
-X01141,1,슬롯 유닛의 이름이 6글자이면 슬 / 롯 유닛의 DP에 고정기호를 영구 / 히 부여한 후 슬롯 유닛의 AP/HP / 를 인챈트 유지 턴+1만큼 증가.,passive,슬롯 유닛 이름 6글자; DP에 기호 없음,,self,flip_symbol,symbol=고정 on DP,permanent,medium,기호 조작
+X01141,1,슬롯 유닛의 이름이 6글자이면 슬 / 롯 유닛의 DP에 고정기호를 영구 / 히 부여한 후 슬롯 유닛의 AP/HP / 를 인챈트 유지 턴+1만큼 증가.,passive,슬롯 유닛 이름 6글자; DP에 기호 없음,,self,other,symbol=고정 on DP,permanent,medium,기호 조작; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X01141,2,슬롯 유닛의 이름이 6글자이면 슬 / 롯 유닛의 DP에 고정기호를 영구 / 히 부여한 후 슬롯 유닛의 AP/HP / 를 인챈트 유지 턴+1만큼 증가.,passive,슬롯 유닛 이름 6글자; DP에 기호 없음,,self,modify_stats,ap=+(인첸트 유지턴+1);hp=+(인첸트 유지턴+1),persistent,high,
 X01142,1,"슬롯 유닛에게 해당 인챈트의 유 / 지턴만큼 HP 데미지 후, 슬롯 유 / 닛의 유지비를 해당 인챈트의 유 / 지턴만큼 제거한다.",passive,,,self,deal_damage,HP damage=인첸트 유지턴,instant,high,
 X01142,2,"슬롯 유닛에게 해당 인챈트의 유 / 지턴만큼 HP 데미지 후, 슬롯 유 / 닛의 유지비를 해당 인챈트의 유 / 지턴만큼 제거한다.",passive,,,self,modify_upkeep,유지비=-(인첸트 유지턴),permanent,medium,유지비 조작
@@ -759,14 +759,14 @@ X01165,1,슬롯 유닛을 순수한영혼으로 교체 / 한 후 슬롯 유닛�
 X01165,2,슬롯 유닛을 순수한영혼으로 교체 / 한 후 슬롯 유닛보다 높은 레벨인 / 적 필드 유닛1을 순수한영혼으로 / 교체시킨다.,passive,적 필드 유닛 레벨>슬롯 유닛 레벨,,enemy_field_unit_1,transform_card,순수한영혼,instant,high,
 X01166,1,슬롯 야수유닛에게 적 필드 유닛 / 1의 능력에 따른 공격기술과 방어 / 기술을 영구히 부여한다.,passive,슬롯 카드가 야수 유닛,,self,grant_skill,ability=적 필드 유닛1 능력에 따른 공격·방어 기술,permanent,medium,복합; 상대 능력 기준 기술 선택
 X01167,1,"슬롯 유닛이 위 소속이면, 슬롯 / 유닛의 AP/HP 3 증가 후 AP에 / 고정 기호를 부여한다.",passive,슬롯 유닛이 위 소속,,self,modify_stats,ap=+3;hp=+3,persistent,high,
-X01167,2,"슬롯 유닛이 위 소속이면, 슬롯 / 유닛의 AP/HP 3 증가 후 AP에 / 고정 기호를 부여한다.",passive,슬롯 유닛이 위 소속,,self,flip_symbol,symbol=고정 on AP,permanent,medium,기호 조작
+X01167,2,"슬롯 유닛이 위 소속이면, 슬롯 / 유닛의 AP/HP 3 증가 후 AP에 / 고정 기호를 부여한다.",passive,슬롯 유닛이 위 소속,,self,other,symbol=고정 on AP,permanent,medium,기호 조작; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X01168,1,슬롯 유닛이 위 소속이고 아이템 / 을 장착하고 있으면 [맹덕신서]1 / 을 아군 핸드 빈공간에 1 생성.,passive,슬롯 유닛이 위 소속; 아이템 장착,,ally_hand_unit_one,create_card,맹덕신서 1장,instant,high,
 X01169,1,"슬롯 유닛이 오 소속이면, 슬롯 / 유닛을 행동불능시킨 후 아군 핸 / 드 빈공간에 슬롯 유닛과 동일한 / 원본 유닛을 2 생성.",passive,슬롯 유닛이 오 소속,,self,apply_status,status=행동불능,instant,high,
 X01169,2,"슬롯 유닛이 오 소속이면, 슬롯 / 유닛을 행동불능시킨 후 아군 핸 / 드 빈공간에 슬롯 유닛과 동일한 / 원본 유닛을 2 생성.",passive,슬롯 유닛이 오 소속,,ally_hand_unit_one,create_card,count=2;card=슬롯 유닛 원본 복사,instant,medium,복사 유닛 원본 유지
 X01170,1,슬롯 유닛이 촉 소속이면 아군 핸 / 드에 위치한 [사모] 아이템1의 레 / 벨을 1 감소시킨 후 아군 핸드 빈 / 공간에 복사 생성한다.,passive,슬롯 유닛이 촉 소속,,ally_hand_unit_one,modify_level,level=-1,permanent,high,허용 target 외 원문 표현=ally_hand_unit_1
 X01170,2,슬롯 유닛이 촉 소속이면 아군 핸 / 드에 위치한 [사모] 아이템1의 레 / 벨을 1 감소시킨 후 아군 핸드 빈 / 공간에 복사 생성한다.,passive,슬롯 유닛이 촉 소속,,ally_hand_unit_one,create_card,사모 아이템 복사 1장,instant,high,
 X01171,1,"슬롯 유닛이 촉 소속이면, 슬롯 / 유닛이 장착한 아이템의 공체 수 / 치를 영구히 1씩 증가시킨다.",passive,슬롯 유닛이 촉 소속,,self,modify_stats,item AP=+1;item HP=+1,permanent,medium,아이템 수치 변경
-X01172,1,"슬롯 유닛이 군웅 소속이면, 슬롯 / 유닛의 AP에 ▲기호를 부여한 후 / 코인수를 2 증가시킨다.",passive,슬롯 유닛이 군웅 소속,,self,flip_symbol,symbol=▲ on AP,permanent,medium,기호 조작
+X01172,1,"슬롯 유닛이 군웅 소속이면, 슬롯 / 유닛의 AP에 ▲기호를 부여한 후 / 코인수를 2 증가시킨다.",passive,슬롯 유닛이 군웅 소속,,self,other,symbol=▲ on AP,permanent,medium,기호 조작; 기호 부여는 허용 operation에 직접 대응값이 없어 other 유지
 X01172,2,"슬롯 유닛이 군웅 소속이면, 슬롯 / 유닛의 AP에 ▲기호를 부여한 후 / 코인수를 2 증가시킨다.",passive,슬롯 유닛이 군웅 소속,,self,modify_coin,coin count=+2,permanent,medium,코인 수 조작
 X01173,1,"슬롯 유닛이 오 소속이면, 슬롯 / 유닛을 파괴한 후, 아군 백필드 / 빈공간에 곤륜 1을 소환한다.",passive,슬롯 유닛이 오 소속,,self,destroy,,instant,high,
 X01173,2,"슬롯 유닛이 오 소속이면, 슬롯 / 유닛을 파괴한 후, 아군 백필드 / 빈공간에 곤륜 1을 소환한다.",passive,슬롯 유닛이 오 소속,,other,create_card,곤륜 1장;location=아군 백필드 빈공간,instant,high,
@@ -1008,7 +1008,8 @@ X01278,1,"슬롯 유닛이 트윙클 소속이 아니 / 면 트윙클 소속으�
 X01278,2,"슬롯 유닛이 트윙클 소속이 아니 / 면 트윙클 소속으로 영구히 변경 / 하고, 슬롯 유닛이 이미 트윙클 / 소속이면 적 필드 맨 뒤 유닛 1에 / 게 슬롯 유닛의 AP 절반(내림)만 / 큼 HP 데미지를 준다.",passive,슬롯 유닛이 트윙클 소속,,last_enemy_field_unit,deal_damage,HP damage=슬롯 유닛 AP 절반 내림,instant,high,허용 target 외 원문 표현=enemy_field_unit_last
 X01279,1,"슬롯 유닛에게 적 필드 다크로어 / 소속 유닛 수에 따라 효과 발동. / 1 : AP/HP-3 / 2 : 공격기술을 솔감소로 변경 / 3이상 : 1,2 효과를 모두 적용",passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 1장,,self,modify_stats,ap=-3;hp=-3,persistent,high,
 X01279,2,"슬롯 유닛에게 적 필드 다크로어 / 소속 유닛 수에 따라 효과 발동. / 1 : AP/HP-3 / 2 : 공격기술을 솔감소로 변경 / 3이상 : 1,2 효과를 모두 적용",passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 2장,,self,replace_skill,ability=솔감소;replace=기존 공격기술,permanent,medium,특수능력 변경
-X01279,3,"슬롯 유닛에게 적 필드 다크로어 / 소속 유닛 수에 따라 효과 발동. / 1 : AP/HP-3 / 2 : 공격기술을 솔감소로 변경 / 3이상 : 1,2 효과를 모두 적용",passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 3장 이상,,self,other,ap=-3;hp=-3;ability=솔감소,permanent,medium,복합; 1·2 조건 효과 동시
+X01279,3,"슬롯 유닛에게 적 필드 다크로어 / 소속 유닛 수에 따라 효과 발동. / 1 : AP/HP-3 / 2 : 공격기술을 솔감소로 변경 / 3이상 : 1,2 효과를 모두 적용",passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 3장 이상,,self,modify_stats,ap=-3;hp=-3,permanent,medium,적 필드 다크로어 소속 유닛 수가 1 또는 3 이상일 때 적용
+X01279,4,"슬롯 유닛에게 적 필드 다크로어 / 소속 유닛 수에 따라 효과 발동. / 1 : AP/HP-3 / 2 : 공격기술을 솔감소로 변경 / 3이상 : 1,2 효과를 모두 적용",passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 3장 이상,,self,grant_skill,ability=솔감소,permanent,medium,적 필드 다크로어 소속 유닛 수가 2 또는 3 이상일 때 기존 공격기술을 솔감소로 변경하는 분기
 X01280,1,슬롯 연합국 소속 유닛의 덱포인 / 트가 5이하면 유지비를 영구히 1 / 삭제하며 아군 필드 맨 뒤에 행동 / 불능으로 복사한다.,passive,슬롯 유닛 덱포인트≤5,,self,modify_upkeep,유지비=-1,permanent,medium,유지비 조작
 X01280,2,슬롯 연합국 소속 유닛의 덱포인 / 트가 5이하면 유지비를 영구히 1 / 삭제하며 아군 필드 맨 뒤에 행동 / 불능으로 복사한다.,passive,슬롯 유닛 덱포인트≤5,,last_ally_field_unit,create_card,슬롯 유닛 복사 1장;status=행동불능,instant,medium,복사 생성
 X01281,1,슬롯 크룩스교국 소속 유닛의 레 / 벨+1 (최대 3)만큼 적 필드 유닛 / 전체의 DP을 감소시킨 후 적 필 / 드 유닛 수만큼 슬롯 크룩스교국 / 소속 유닛 1의 AP를 증가시킨다.,passive,슬롯 유닛이 크룩스교국 소속,,all_enemies,modify_stats,"dp=-min(3,슬롯 유닛 레벨+1)",persistent,high,
