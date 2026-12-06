@@ -126,3 +126,83 @@ X02138,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,hig
 X02139,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02139,2,C+2,passive,,,equipped_unit,modify_stats,C=+2,while_equipped,low,C 의미 미확정
 X02139,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02140,1,+3 / =2 / -1,passive,,,equipped_unit,modify_stats,ap=+3;dp=2;hp=-1,while_equipped,high,
+X02140,2,리틀아스지어에게 HP+3,passive,상성카드=리틀아스지어,,ally_field_unit_3,modify_stats,hp=+3,while_on_field,medium,상성효과
+X02140,3,코인확률+10%,passive,상성카드=리틀아스지어,,own_player,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X02141,1,+3 / -1 / +4,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+4,while_equipped,high,
+X02141,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
+X02141,3,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02142,1,+4 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
+X02142,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02142,3,화염공격기술부여,passive,,,equipped_unit,grant_skill,화염공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02142,4,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,
+X02142,5,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,,opponent,modify_stats,hp=-1,persistent,high,
+X02143,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02143,2,일격필살기술부여,passive,,,equipped_unit,grant_skill,일격필살,while_equipped,medium,아이템 장착 중 기술 부여
+X02143,3,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,,opponent,destroy,,instant,medium,일격필살 기술 효과
+X02144,1,=6 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=6;dp=0;hp=+1,while_equipped,high,
+X02144,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02144,3,장거리공격기술부여,passive,,,equipped_unit,grant_skill,장거리공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02144,4,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격 기술 효과
+X02145,1,0 / ▲1 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=▲1;hp=+4,while_equipped,high,
+X02145,2,강철화능력부여,passive,,,equipped_unit,grant_skill,강철화능력,while_equipped,medium,아이템 장착 중 기술 부여
+X02145,3,자신의 AP -2,on_attack,AP ≥ 2,,self,modify_stats,ap=-2,this_attack,high,강철화 기술 효과
+X02145,4,DP +1 HP +1 한다,on_attack,AP ≥ 2,,self,modify_stats,dp=+1;hp=+1,this_attack,high,강철화 기술 효과
+X02145,5,"영주N _ AP+3, HP+2",passive,플레이트메일 장착; 대상=영주N,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,상성효과
+X02146,1,+2 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=1;hp=+2,while_equipped,high,
+X02146,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02146,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02147,1,=7 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=7;dp=0;hp=+1,while_equipped,high,
+X02147,2,장거리공격기술부여,passive,,,equipped_unit,grant_skill,장거리공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02147,3,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격 기술 효과
+X02148,1,+3 / =0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
+X02148,2,은폐공격기술부여,passive,,,equipped_unit,grant_skill,은폐공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02148,3,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,은폐공격 기술 효과
+X02148,4,HC-2,passive,상성카드=웨어울프로드,,equipped_unit,modify_stats,HC=-2,while_equipped,low,상성효과; HC 의미 미확정
+X02149,1,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=2;hp=+2,while_equipped,high,
+X02149,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02149,3,AC+1,passive,상성카드=오버로드렌더,,equipped_unit,modify_stats,AC=+1,while_equipped,low,상성효과; AC 의미 미확정
+X02149,4,코인확률 +10%,passive,상성카드=오버로드렌더,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02150,1,+4 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+1,while_equipped,high,
+X02150,2,관통공격기술부여,passive,,,equipped_unit,grant_skill,관통공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02150,3,상대의 DP도 깎는다,on_attack,AP ≥ 1,,opponent,pierce_dp,,persistent,medium,관통공격 기술 효과; 감소량 원문 미기재
+X02150,4,HC+1,passive,상성카드=제독,,equipped_unit,modify_stats,HC=+1,while_equipped,low,상성효과; HC 의미 미확정
+X02151,1,+3 / 0 / =6,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=6,while_equipped,high,
+X02151,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02151,3,코인확률 +15%,passive,상성카드=플로팅페어리,,own_player,modify_coin,coin_rate=+15%,while_equipped,medium,상성효과
+X02152,1,0 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+4,while_equipped,high,
+X02152,2,헌신방어기술부여,passive,,,equipped_unit,grant_skill,헌신방어,while_equipped,medium,아이템 장착 중 기술 부여
+X02152,3,아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,헌신방어 기술 효과
+X02152,4,AC+1,passive,상성카드=성주,,equipped_unit,modify_stats,AC=+1,while_equipped,low,상성효과; AC 의미 미확정
+X02152,5,코인확률 +10%,passive,상성카드=성주,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02153,1,0 / 0 / =6,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=6,while_equipped,high,
+X02153,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02153,3,HC+1,passive,상성카드=어스홀더,,equipped_unit,modify_stats,HC=+1,while_equipped,low,상성효과; HC 의미 미확정
+X02154,1,+3 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=▲2;hp=0,while_equipped,high,
+X02155,1,-1 / =0 / +3,passive,,,equipped_unit,modify_stats,ap=-1;dp=0;hp=+3,while_equipped,high,
+X02155,2,광분공격기술부여,passive,,,equipped_unit,grant_skill,광분공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02155,3,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격 기술 효과
+X02155,4,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격 기술 효과
+X02155,5,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
+X02155,6,"DC-2, HP+2",passive,상성카드=포저페무,,equipped_unit,modify_stats,DC=-2;hp=+2,while_equipped,low,상성효과; DC 의미 미확정
+X02156,1,=5 / 0 / =5,passive,,,equipped_unit,modify_stats,ap=5;dp=0;hp=5,while_equipped,high,
+X02156,2,순화능력부여,passive,,,equipped_unit,grant_skill,순화능력,while_equipped,medium,아이템 장착 중 기술 부여
+X02156,3,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,persistent,high,순화능력 기술 효과
+X02156,4,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
+X02157,1,+2 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,
+X02157,2,석화공격기술부여,passive,,,equipped_unit,grant_skill,석화공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02157,3,상대는 AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,high,석화공격 기술 효과
+X02157,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,high,석화공격 기술 효과
+X02157,5,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
+X02158,1,=7 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=7;dp=+1;hp=0,while_equipped,high,
+X02158,2,재생능력부여,passive,,,equipped_unit,grant_skill,재생능력,while_equipped,medium,아이템 장착 중 기술 부여
+X02158,3,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력 기술 효과
+X02158,4,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
+X02159,1,+1 / =3 / -1,passive,,,equipped_unit,modify_stats,ap=+1;dp=3;hp=-1,while_equipped,high,
+X02159,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02159,3,화염공격기술부여,passive,,,equipped_unit,grant_skill,화염공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02159,4,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,
+X02159,5,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,,opponent,modify_stats,hp=-1,persistent,high,
+X02159,6,HP+2,passive,상성카드=포저올타,,equipped_unit,modify_stats,hp=+2,while_equipped,medium,상성효과
+X02159,7,코인확률 +10%,passive,상성카드=포저올타,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02159,8,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
