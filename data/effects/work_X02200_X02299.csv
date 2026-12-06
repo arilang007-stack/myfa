@@ -133,3 +133,41 @@ X02238,4,+10%,passive,상성카드=러쉬스파이더,,own_player,modify_coin,co
 X02239,1,+2 / -1 / =8,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=8,while_equipped,high,
 X02239,2,AC+2,passive,상성카드=라이트닝버그,,other,modify_stats,AC=+2,while_equipped,low,상성 지정 카드 대상; AC 의미 미확정
 X02239,3,+10%,passive,상성카드=라이트닝버그,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02240,1,+2 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02240,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02241,1,+3 / -1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+1,while_equipped,high,
+X02241,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02242,1,+1 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+1,while_equipped,high,
+X02242,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02243,1,-1 / =0 / +3,passive,,,equipped_unit,modify_stats,ap=-1;dp=0;hp=+3,while_equipped,high,
+X02243,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02244,1,-1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+1;hp=+1,while_equipped,high,
+X02244,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X02245,1,+1 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=2;hp=0,while_equipped,high,
+X02245,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02246,1,0 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02246,2,+20%,passive,,,own_player,modify_coin,coin_rate=+20%,while_equipped,high,
+X02247,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02247,2,코스튬능력부여,passive,,,equipped_unit,grant_skill,코스튬,while_equipped,medium,아이템 장착 중 기술 부여
+X02247,3,적 1 파괴시 아군 필드 다음 위치 아이템 미착용 유니트1에게 해당 유니트 속성에 따른 지정된 아이템 장착,on_kill,적 1 파괴; 아군 필드 다음 위치의 아이템 미착용 유닛 1,,next_ally_field_unit,equip_card,"속성별 코스튬 장착: 암흑=다크슈트(+2/=0/+2,+5%); 불=산타복(+3/-1/+1,+10%); 물=옥빛한복(+1/=1/+1,+5%); 숲=밀리터리복(-1/=0/+3,+10%); 금속=힙합의상(-1/+1/+1,+15%); 대지=그레이자켓(+1/=2/0,+5%); 빛=순백의드레스(0/=0/+2,+20%)",instant,medium,속성별 지정 아이템 장착; 대상의 '다음 위치' 슬롯 탐색 상세 규칙은 미확정
+X02248,1,=5 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=5;dp=0;hp=+2,while_equipped,high,
+X02249,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,high,
+X02249,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
+X02249,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02250,1,-1 / =1 / +3,passive,,,equipped_unit,modify_stats,ap=-1;dp=1;hp=+3,while_equipped,high,
+X02250,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02251,1,+4 / =2 / -1,passive,,,equipped_unit,modify_stats,ap=+4;dp=2;hp=-1,while_equipped,high,
+X02252,1,-2 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=-2;dp=2;hp=+2,while_equipped,high,
+X02252,2,"워락커맨더N _ DP+1, HP+3",passive,스케일마스터 장착; 대상=워락커맨더N,,other,modify_stats,dp=+1;hp=+3,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02253,1,+1 / =0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
+X02253,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02253,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02254,1,=3 / =0 / =7,passive,,,equipped_unit,modify_stats,ap=3;dp=0;hp=7,while_equipped,high,
+X02255,1,+2 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
+X02255,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02255,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02256,1,+1 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+3,while_equipped,high,
+X02257,1,-2 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=-2;dp=2;hp=+2,while_equipped,high,
+X02257,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02258,1,=0 / =1 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=1;hp=+4,while_equipped,high,
+X02259,1,0 / 0 / =7,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=7,while_equipped,high,
