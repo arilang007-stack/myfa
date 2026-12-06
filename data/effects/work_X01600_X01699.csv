@@ -1,0 +1,71 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01600,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X01600,2,무기봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=무기봉쇄,while_equipped,high,
+X01600,3,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01600,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,유소울=소환 소울 구성 속성별 1,instant,medium,아이템 공통 소각 규칙
+X01601,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X01601,2,솔버스트기술부여,passive,,,equipped_unit,grant_skill,skill=솔버스트,while_equipped,high,
+X01601,3,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격,on_attack,준비턴에 남은 무소울 수,,self,set_attack_power,AP+준비턴에 남은 무소울,this_attack,high,
+X01601,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,유소울=소환 소울 구성 속성별 1,instant,medium,아이템 공통 소각 규칙
+X01602,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
+X01602,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X01602,3,공격복제기술부여,passive,,,equipped_unit,grant_skill,skill=공격복제,while_equipped,high,
+X01602,4,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP ≥ 1,,opponent,set_attack_power,상대 AP,this_attack,medium,상대 AP를 공격 수치로 사용하는 규칙 해석
+X01602,5,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,유소울=소환 소울 구성 속성별 1,instant,medium,아이템 공통 소각 규칙
+X01603,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X01603,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X01603,3,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,high,
+X01603,4,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
+X01603,5,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,self,add_bonus_damage,감소한 HP,this_attack,medium,HP 감소량을 추가 공격 데미지로 적용
+X01604,1,0 / ▼2 / +1,passive,,,equipped_unit,modify_stats,dp=▼2;hp=+1,while_equipped,medium,
+X01604,2,흡혈공격기술부여,passive,,,equipped_unit,grant_skill,skill=흡혈공격,while_equipped,high,
+X01604,3,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 상대에게 준 HP 데미지,,self,modify_stats,"hp=+(준 HP 데미지의 50%, 올림)",this_attack,medium,흡혈 회복량은 전투 중 임시 증가로 기록
+X01605,1,0 / ▲2 / 0,passive,,,equipped_unit,modify_stats,dp=▲2,while_equipped,high,
+X01605,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01606,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
+X01606,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X01606,3,무기봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=무기봉쇄,while_equipped,high,
+X01606,4,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01607,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X01607,2,방패파괴기술부여,passive,,,equipped_unit,grant_skill,skill=방패파괴,while_equipped,high,
+X01607,3,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,persistent,high,
+X01608,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
+X01608,2,DP+2,passive,상성카드=홀리그리핀,,equipped_unit,modify_stats,dp=+2,while_equipped,medium,상성카드 조건 적용
+X01608,3,상성카드 : 홀리그리핀,passive,상성카드=홀리그리핀,,equipped_unit,none,,while_equipped,high,상성 조건 대상 카드명
+X01609,1,▲5 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=▲5,while_equipped,medium,
+X01610,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
+X01610,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01610,3,혼란공격기술부여,passive,,,equipped_unit,grant_skill,skill=혼란공격,while_equipped,high,
+X01610,4,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,persistent,high,
+X01610,5,DP/HP+1,passive,상성카드=불지옥의천사,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성효과의 HC+2는 허용 스탯 정의가 없어 미확정
+X01610,6,HC+2,passive,상성카드=불지옥의천사,,equipped_unit,other,HC+2,while_equipped,low,HC 의미 미확정
+X01610,7,상성카드 : 불지옥의천사,passive,상성카드=불지옥의천사,,equipped_unit,none,,while_equipped,high,상성 조건 대상 카드명
+X01611,1,0 / =1 / +2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01611,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01611,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01612,1,+7 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+7;dp=0;hp=0,while_equipped,high,
+X01612,2,방패파괴기술부여,passive,,,equipped_unit,grant_skill,skill=방패파괴,while_equipped,high,
+X01612,3,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,persistent,high,
+X01613,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X01613,2,혼란공격기술부여,passive,,,equipped_unit,grant_skill,skill=혼란공격,while_equipped,high,
+X01613,3,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,persistent,high,
+X01614,1,▲4 / ▼2 / 0,passive,,,equipped_unit,modify_stats,ap=▲4;dp=▼2,while_equipped,medium,
+X01615,1,=5,passive,,,equipped_unit,set_stats,ap=5,while_equipped,high,
+X01615,2,+1 / +1,passive,,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,high,
+X01615,3,AP+1,passive,"상성카드=엔젤나이트, 리추얼엔젤, 리틀엔젤, 엔젤솔져, 엔젤아머, 켄타엔젤",,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01615,4,"상성카드 : 엔젤나이트, 리추얼엔젤, 리틀엔젤, 엔젤솔져, 엔젤아머, 켄타엔젤",passive,상성 카드 목록에 해당,,equipped_unit,none,,while_equipped,high,상성 조건 대상 카드명
+X01616,1,+4 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=0,while_equipped,high,
+X01616,2,혼령부활기술부여,passive,,,equipped_unit,grant_skill,skill=혼령부활,while_equipped,high,
+X01616,3,"자신 파괴시, 아군 무덤의 유니트 모두 소각",on_destroy,자신 파괴,,ally_discard_pile,discard_card,count=all;type=유니트,instant,medium,무덤의 유니트 소각 처리
+X01616,4,소각 후 소각 수만큼 다음턴 무소울이 생성된다,on_destroy,소각한 유니트 수,,own_player,generate_soul,무소울=소각한 유니트 수;when=next_turn,instant,medium,생성 시점은 다음 턴
+X01617,1,+4 / -1 / +1,passive,,,equipped_unit,modify_stats,ap=+4;dp=-1;hp=+1,while_equipped,high,
+X01617,2,서먼파이어볼기술부여,passive,,,equipped_unit,grant_skill,skill=서먼파이어볼,while_equipped,high,
+X01617,3,"자신 파괴시, 아군 필드 다음 위치에 파이어볼 1 생성",on_destroy,자신 파괴,,next_ally_field_unit,create_card,card=파이어볼;count=1,instant,high,다음 위치 소환
+X01618,1,+3 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+3;hp=0,while_equipped,high,
+X01618,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
+X01618,3,워터프리즈기술부여,passive,,,equipped_unit,grant_skill,skill=워터프리즈,while_equipped,high,
+X01618,4,"자신 파괴시, 적군 유니트 중 행동가능상태인 유닛 1을 행동불능 상태로 만든다",on_destroy,자신 파괴; 행동가능상태인 적 유닛,,all_enemies,apply_status,status=행동불능;count=1,persistent,medium,행동가능 대상 중 1체 선택; 상태 지속 종료 조건은 원문 미기재
+X01619,1,0 / =1 / +2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01619,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01619,3,랜드그로잉기술부여,passive,,,equipped_unit,grant_skill,skill=랜드그로잉,while_equipped,high,
+X01619,4,"자신 파괴시, 자신의 LV 만큼 다음턴 LP가 된다",on_destroy,자신 파괴,,own_player,modify_lp,lp=자신의 LV;when=next_turn,instant,high,다음 턴 LP 증가
