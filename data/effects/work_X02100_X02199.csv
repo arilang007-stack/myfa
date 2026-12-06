@@ -53,8 +53,7 @@ X02114,4,"소교에게 AP+1, HP+1 효과를 줍니다",passive,상성카드=소�
 X02115,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02115,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
 X02115,3,컨슘공격기술부여,passive,,,equipped_unit,grant_skill,컨슘공격,while_equipped,medium,아이템 장착 중 기술 부여
-X02115,4,Lv2 이하의 적 파괴시,on_attack,AP ≥ 1; 적 레벨 ≤ 2,,opponent,destroy,,instant,medium,컨슘공격 기술 효과
-X02115,5,상대 유닛 HP 흡수,on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+(흡수량 미기재),persistent,low,흡수 수치 및 대상 기준 원문 불명
+X02115,4,상대 유닛 HP 흡수,on_kill,Lv2 이하의 적 파괴,,self,modify_stats,hp=+(흡수량 미기재),persistent,low,흡수량 원문 미기재
 X02116,1,+1 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=-1;hp=+2,while_equipped,high,
 X02116,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
 X02116,3,방어이용기술부여,passive,,,equipped_unit,grant_skill,방어이용,while_equipped,medium,아이템 장착 중 기술 부여
@@ -209,7 +208,7 @@ X02159,8,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 �
 X02160,1,+2 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=0,while_equipped,high,
 X02160,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02160,3,실드어택기술부여,passive,,,equipped_unit,grant_skill,실드어택,while_equipped,medium,아이템 장착 중 기술 부여
-X02160,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,high,실드어택 기술 효과
+X02160,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,medium,DP 차이의 부호·절댓값 산식은 원문만으로 확정되지 않음
 X02160,5,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
 X02161,1,▼6 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=▼6;dp=0;hp=+2,while_equipped,high,
 X02161,2,저주공격기술부여,passive,,,equipped_unit,grant_skill,저주공격,while_equipped,medium,아이템 장착 중 기술 부여
@@ -313,7 +312,7 @@ X02191,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,o
 X02192,1,+1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+1,while_equipped,high,
 X02192,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
 X02192,3,실드어택기술부여,passive,,,equipped_unit,grant_skill,실드어택,while_equipped,medium,아이템 장착 중 기술 부여
-X02192,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,high,실드어택 효과
+X02192,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,medium,DP 차이의 부호·절댓값 산식은 원문만으로 확정되지 않음
 X02192,5,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,,,equipped_unit,apply_status,status=응축,n_turns:2,high,아이템빌드업 응축부여
 X02192,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 보유,,self,convert_soul,from=유지비 1;to=유소울 1,instant,high,응축상태 효과
 X02192,7,DC+1,passive,상성카드=고대의기사,,other,modify_stats,DC=+1,while_equipped,low,상성효과; DC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
