@@ -56,3 +56,71 @@ X02318,3,아이템 장착시 장착유닛의 레벨에 따라 특정마법을 �
 X02319,1,=7 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=7;dp=+1;hp=+1,while_equipped,high,
 X02319,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
 X02319,3,-20%,passive,,,own_player,modify_coin,coin_rate=-20%,while_equipped,high,
+X02320,1,+7 / -2 / 0,passive,,,equipped_unit,modify_stats,ap=+7;dp=-2;hp=0,while_equipped,high,
+X02320,2,-20%,passive,,,own_player,modify_coin,coin_rate=-20%,while_equipped,high,
+X02321,1,-2 / =0 / +4,passive,,,equipped_unit,modify_stats,ap=-2;dp=0;hp=+4,while_equipped,high,
+X02321,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02322,1,+4 / ▼0 / +3,passive,,,equipped_unit,modify_stats,ap=+4;dp=▼0;hp=+3,while_equipped,high,
+X02322,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02323,1,0 / =0 / +6,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+6,while_equipped,high,
+X02323,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02323,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02324,1,+2 / =0 / -1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=-1,while_equipped,high,
+X02324,2,C+3,passive,,,equipped_unit,modify_stats,C=+3,while_equipped,low,C 의미 미확정
+X02325,1,-4 / =0 / +4,passive,,,equipped_unit,modify_stats,ap=-4;dp=0;hp=+4,while_equipped,high,
+X02325,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02325,3,매료공격기술부여,passive,,,equipped_unit,grant_skill,매료공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02325,4,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,persistent,high,매료공격 효과
+X02326,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
+X02326,2,C-2,passive,,,equipped_unit,modify_stats,C=-2,while_equipped,low,C 의미 미확정
+X02327,1,+3 / =0 / +4,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+4,while_equipped,high,
+X02327,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02328,1,+4 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=2;hp=0,while_equipped,high,
+X02328,2,야수숙련기술부여,passive,,,equipped_unit,grant_skill,야수숙련,while_equipped,medium,아이템 장착 중 기술 부여
+X02328,3,공격 당한 유닛이 야수면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대=야수,,opponent,add_bonus_damage,2,this_attack,high,야수숙련 효과
+X02329,1,▲5 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=▲5;dp=1;hp=+1,while_equipped,high,
+X02330,1,0 / =0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
+X02330,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X02330,3,기술간파능력부여,passive,,,equipped_unit,grant_skill,기술간파,while_equipped,medium,아이템 장착 중 기술 부여
+X02330,4,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,persistent,high,기술간파 효과
+X02331,1,+3 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+2;hp=+1,while_equipped,high,
+X02332,1,-2 / =3 / +4,passive,,,equipped_unit,modify_stats,ap=-2;dp=3;hp=+4,while_equipped,high,
+X02332,2,-20%,passive,,,own_player,modify_coin,coin_rate=-20%,while_equipped,high,
+X02332,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02333,1,+6 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+6;dp=0;hp=0,while_equipped,high,
+X02333,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
+X02333,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 소속=네크로멘서,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02333,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=네크로멘서,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02333,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 능력치 표; 동일 소속 수에 따라 단계별 적용
+X02334,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
+X02334,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X02334,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=엘레멘탈,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02334,4,스피시즈상태 3턴 부여,on_equip,장착 유닛 종족=엘레멘탈,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02334,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 능력치 표; 동일 종족 수에 따라 단계별 적용
+X02335,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
+X02335,2,C+2,passive,,,equipped_unit,modify_stats,C=+2,while_equipped,low,C 의미 미확정
+X02335,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02335,4,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 소속=미스트캐슬,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02335,5,클랜상태 3턴 부여,on_equip,장착 유닛 소속=미스트캐슬,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02335,6,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 능력치 표; 동일 소속 수에 따라 단계별 적용
+X02336,1,+3 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=0,while_equipped,high,
+X02336,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02336,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=페어리,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02336,4,스피시즈상태 3턴 부여,on_equip,장착 유닛 종족=페어리,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02336,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 능력치 표; 동일 종족 수에 따라 단계별 적용
+X02337,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02337,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02337,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 소속=리빙,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02337,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=리빙,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02337,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 능력치 표; 동일 소속 수에 따라 단계별 적용
+X02338,1,+2 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,
+X02338,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02338,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=자이언트,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02338,4,스피시즈상태 3턴 부여,on_equip,장착 유닛 종족=자이언트,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02338,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 능력치 표; 동일 종족 수에 따라 단계별 적용
+X02339,1,0 / 0 / +5,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+5,while_equipped,high,
+X02339,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02339,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02339,4,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=유니콘,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
+X02339,5,스피시즈상태 3턴 부여,on_equip,장착 유닛 종족=유니콘,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02339,6,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 능력치 표; 동일 종족 수에 따라 단계별 적용
