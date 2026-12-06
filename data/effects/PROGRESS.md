@@ -61,3 +61,14 @@
 - 복합 효과는 confidence=medium 및 note=복합으로 표시. ● 비용은 원문 기호 유지 및 note에 ● 확인 필요.
 - 결과 브랜치: chatgpt-workspace
 - 다음 범위: 사용자 검토 대기 (X00301 이후 진행 금지)
+
+
+- 작업 범위: X00301–X00400 (100개)
+- 결과 파일: data/effects/result_X00301_X00400.csv
+- 분류 행 수: 146
+- other/unknown: 3 (2.05%)
+- medium: 67
+- 검증: Python 미실행. JavaScript로 CSV 12열, 100개 effect_id 누락 없음, source_span 원문 포함 여부 및 허용 trigger/target/operation 확인
+- 복합 효과는 confidence=medium 및 note=복합 또는 구체적 불확실 사유 기록. X00388은 원문 잘림으로 unknown 처리
+- 결과 브랜치: chatgpt-workspace
+- 다음 범위: 사용자 검토 대기 (X00401 이후 진행 금지)
