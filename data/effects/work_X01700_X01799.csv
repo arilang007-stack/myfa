@@ -100,12 +100,12 @@ X01725,3,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,
 X01725,4,AP+1,passive,"상성카드=돌격창병, 엘리펀트창병, 기마창병, 스피어맨, 게이트키퍼, 갈란드, 챔피언",,equipped_unit,modify_stats,ap=+1,while_equipped,medium,상성 대상 카드 목록
 X01725,5,"상성카드 : 돌격창병, 엘리펀트창병, 기마창병, 스피어맨, 게이트키퍼, 갈란드, 챔피언",passive,,,equipped_unit,none,,,high,
 X01726,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
-X01726,2,+10%,passive,,,own_player,modify_coin,coin_rate=undefined,while_equipped,high,
+X01726,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01726,3,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,
 X01726,4,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
 X01726,5,"HP+1 : 아라베스크, 록바르, 모래가재",passive,"상성카드=아라베스크, 록바르, 모래가재",,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01726,6,DP+1,passive,"상성카드=모래지네, 모래사자",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
-X01726,7,+10%,passive,,,own_player,modify_coin,"coin_rate=상성카드=모래지네, 모래사자",while_equipped,high,
+X01726,7,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01727,1,-1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+2;hp=+1,while_equipped,high,
 X01727,2,은폐능력기술부여,passive,,,equipped_unit,grant_skill,skill=은폐능력,while_equipped,high,
 X01727,3,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,medium,"원문 효과명은 은폐능력, 규칙 설명은 은폐공격"
@@ -126,7 +126,7 @@ X01731,2,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조�
 X01731,3,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
 X01731,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,medium,감소 HP만큼 추가 데미지
 X01731,5,멀리보는로이에게 HP+3,passive,상성카드=멀리보는로이,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
-X01731,6,+10%,passive,,,own_player,modify_coin,coin_rate=상성카드=멀리보는로이,while_equipped,low,원문은 +10%만 표기되어 코인확률 증가로 해석한 잠정 분류
+X01731,6,+10%,passive,상성카드=멀리보는로이,,own_player,modify_coin,coin_rate=+10%,while_equipped,low,원문은 +10%만 표기되어 코인확률 증가로 해석한 잠정 분류
 X01731,7,상성카드 : 멀리보는로이,passive,,,equipped_unit,none,,,high,
 X01732,1,▲6 / +0 / 0,passive,,,equipped_unit,modify_stats,ap=▲6;dp=+0;hp=0,while_equipped,high,
 X01732,2,장거리공격기술부여,passive,,,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,
