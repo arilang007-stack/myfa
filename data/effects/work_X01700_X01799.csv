@@ -103,9 +103,9 @@ X01726,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_e
 X01726,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01726,3,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,
 X01726,4,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
-X01726,5,"HP+1 : 아라베스크, 록바르, 모래가재",passive,"상성카드=아라베스크, 록바르, 모래가재",,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01726,5,HP+1.,passive,"상성카드=아라베스크, 록바르, 모래가재",,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01726,6,DP+1,passive,"상성카드=모래지네, 모래사자",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
-X01726,7,+10%,passive,"상성카드=모래지네, 모래사자",,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성 조건부 +10%
+X01726,7,"+10% / ☆ 상성카드 : 모래지네, 모래사자.",passive,"상성카드=모래지네, 모래사자",,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성 조건부 +10%
 X01727,1,-1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+2;hp=+1,while_equipped,high,
 X01727,2,은폐능력기술부여,passive,,,equipped_unit,grant_skill,skill=은폐능력,while_equipped,high,
 X01727,3,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,medium,"원문 효과명은 은폐능력, 규칙 설명은 은폐공격"
@@ -249,8 +249,8 @@ X01761,1,+1 / ▼1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=▼1;hp=+2
 X01762,1,=2,passive,,,equipped_unit,set_stats,ap=2,while_equipped,high,
 X01762,2,+2 / +1,passive,,,equipped_unit,modify_stats,dp=+2;hp=+1,while_equipped,high,
 X01762,3,석화공격기술부여,passive,,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,
-X01762,4,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 행
-X01762,5,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 별도 행
+X01762,4,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,
+X01762,5,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,
 X01763,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,
 X01763,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01763,3,연속공격기술부여,passive,,,equipped_unit,grant_skill,skill=연속공격,while_equipped,high,
@@ -400,6 +400,7 @@ X01797,1,▲3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=▲3;dp=+1;hp=+1
 X01798,1,+1 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
 X01798,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X01798,3,매직인크리스부여,passive,,,equipped_unit,grant_skill,skill=매직인크리스,while_equipped,high,
-X01798,4,적1 파괴시 상대 핸드 마법의 소환소울을 1 무소울 증가시킨다,on_kill,적 1 파괴; 상대 핸드의 마법,,enemy_hand_all,other,magic_summon_soul=+1;type=무소울,persistent,medium,마법 카드 소환 소울 증가에 직접 대응하는 operation enum이 없어 other로 기록
+X01798,4,적1 파괴시 상대 핸드 마법의 소환소울을 1 무소울 증가시킨다,on_kill,적 1 파괴; 상대 핸드의 마법,,other,other,magic_summon_soul=+1;type=무소울,persistent,medium,상대 핸드의 마법 카드 전체의 소환 소울을 무소울 1 증가. 대응 operation enum 없음
 X01799,1,-1 / +3 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+3;hp=+1,while_equipped,high,
 X01799,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
+X01760,1,▲4 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=▲4;dp=▲2;hp=0,while_equipped,high,
