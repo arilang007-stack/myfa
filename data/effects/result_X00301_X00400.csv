@@ -38,7 +38,8 @@ X00324,1,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니
 X00324,2,"아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함).",passive,클랜 상태; 같은 소속 유닛 수,,self,modify_stats,클랜 수치표 적용,while_on_field,medium,복합; 수치표 세부값은 원문에 열거
 X00325,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,persistent,high,
 X00326,1,"공격시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성.",on_attack,,,own_player,generate_soul,type=모든 속성 유소울;count=각 1;when=아군 다음턴,instant,high,
-X00327,1,"적 1 파괴시, 파괴된 유닛의 레벨과 레벨 홀짝에 따라 지정된 효과가 발생한다.",on_kill,적 유닛 파괴,,other,other,레벨 홀짝별 장착 분기,instant,medium,복합; 아래 효과 두 갈래
+X00327,1,"적 1 파괴시, 파괴된 유닛의 레벨과 레벨 홀짝에 따라 지정된 효과가 발생한다.",on_kill,파괴된 유닛 레벨 홀수; 대상 유닛 레벨이 파괴된 유닛보다 높음,,ally_hand_unit_one,equip_rule,탈렌티움 장착,instant,medium,홀수 레벨 분기
+X00327,2,"적 1 파괴시, 파괴된 유닛의 레벨과 레벨 홀짝에 따라 지정된 효과가 발생한다.",on_kill,파괴된 유닛 레벨 짝수; 대상 유닛 레벨이 파괴된 유닛보다 낮음,,enemy_hand_unit_one,equip_rule,심장석 장착,instant,medium,짝수 레벨 분기
 X00327,2,홀수 레벨 : 파괴된 유닛 레벨보다 레벨이 높은 아군 핸드 유닛 1에게 탈렌티움 장착.,on_kill,파괴된 유닛 레벨이 홀수; 아군 핸드 유닛 레벨 > 파괴된 유닛 레벨,,ally_hand_unit_one,equip_rule,탈렌티움 장착,instant,medium,대상 선택 방식 불명
 X00327,3,짝수 레벨 : 파괴된 유닛 레벨보다 레벨이 낮은 적군 핸드 유닛 1에게 심장석 장착.,on_kill,파괴된 유닛 레벨이 짝수; 적군 핸드 유닛 레벨 < 파괴된 유닛 레벨,,enemy_hand_unit_one,equip_rule,심장석 장착,instant,medium,대상 선택 방식 불명
 X00327,4,+3 / 0 / +3.,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,medium,탈렌티움 장착 효과
