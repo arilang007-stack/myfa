@@ -352,3 +352,9 @@
 - `work_X00601_X00620.csv`의 X00610 effect_no=1 target을 `unknown`에서 `slot_unit`으로 수정하고 confidence를 `high`로 변경. effect_no=2 목적지를 상대 필드 슬롯로 명확화하고 confidence를 `high`로 변경.
 - 예시 이외의 방체 6단계별 세부 피해 산식은 미확정으로 유지. 기존 검사 4(duration), 7(other/unknown 비율) 실패는 여전히 남아 있어 정식 result 승격 금지.
 - 브랜치: `chatgpt-workspace`; `main` 수정 없음.
+
+
+## X00610 피해 예시 정정 (2026-12-06)
+- 앞서 기록한 DP/HP 예시 표기가 잘못되어 사용자 정정에 따라 수정함.
+- 정확한 예시: DP 2, HP 8인 내 슬롯 유닛에게 DP 피해 2 적용 → DP 0, HP 피해 4 적용 → HP 4 잔여. 불의회오리는 잔여 HP 4와 같은 상대방 4번 슬롯로 이동.
+- 이동 기준은 피해 적용 후 남은 HP이며 DP가 아님. X00610 작업 CSV와 누적 확정 규칙의 예시를 모두 정정함.
