@@ -309,27 +309,27 @@ X02658,3,AP/HP+1,passive,상성카드 이에디오,,equipped_unit,modify_stats,a
 X02659,1,+1 / =1 / +2,passive,,,equipped_unit,set_stats,ap=+1;dp=1;hp=+2,while_equipped,medium,DP 고정값 1
 X02659,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,
 X02659,3,AP/HP+1,passive,상성카드 풀아머커맨더,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과 발동 조건 미상
-X02561,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02561,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02561,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02562,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02562,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02562,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02563,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02563,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02563,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02564,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02564,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02564,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02565,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02565,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02565,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02566,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02566,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02566,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
-X02567,5,"장착시, 장착한 유닛이 3차강화능력 보유시 장착된 유닛에게 열사상태와 데스상태를 3턴간 부여한다",on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사;status2=데스,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
-X02567,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
-X02567,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02561,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02561,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02561,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02562,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02562,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02562,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02563,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02563,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02563,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02564,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02564,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02564,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02565,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02565,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02565,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02566,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02566,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02566,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
+X02567,5,열사상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=열사,n_turns:3,medium,아이템 빌드업 페널티. 두 상태를 함께 부여하는 복합 효과
+X02567,8,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사 상태,,self,convert_soul,from=유소울1;to=무소울1,n_turns:3,high,열사 상태 효과
+X02567,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,데스 상태 해제,,self,destroy,,instant,high,데스 상태 해제 효과
 X02616,4,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 표기 의미 미확정
 X02620,4,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 표기 의미 미확정
 X02625,5,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 표기 의미 미확정
@@ -386,3 +386,10 @@ X02580,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수
 X02581,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,동일 소속 유닛 수별 능력치 표; 자신 포함
 X02582,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,동일 소속 유닛 수별 능력치 표; 자신 포함
 X02583,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,동일 소속 유닛 수별 능력치 표; 자신 포함
+X02561,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02562,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02563,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02564,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02565,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02566,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
+X02567,8,데스상태,on_equip,3차 강화능력 보유 유닛에게 장착시,,equipped_unit,apply_status,status=데스,n_turns:3,medium,아이템 빌드업 페널티의 두 번째 상태
