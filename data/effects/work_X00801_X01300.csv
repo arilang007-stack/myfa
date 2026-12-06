@@ -43,3 +43,48 @@ X00818,2,데스 상태를 3턴간 부여,passive,슬롯 암흑 속성 유닛,,se
 X00819,1,동일 카드를 필드 다음 위치에 복사 생성,passive,슬롯 마법 카드가 불 속성; 슬롯 마법 레벨 < 아군 핸드 카드 수; 덱 포인트 < 50,,next_ally_field_unit,create_card,슬롯 마법 복사 1장,instant,high,다음 위치 복사 생성
 X00820,1,아군 필드 유닛은 슬롯 유닛의 DP만큼 공체 증가,passive,대상 수=슬롯 유닛의 유소울 수,,all_allies,modify_stats,ap=+(슬롯 유닛 DP);hp=+(슬롯 유닛 DP),persistent,high,
 X00820,2,데모닉템플 인첸트를 필드 다음 위치에 복사 생성,passive,대상 수=슬롯 유닛의 유소울 수,,next_ally_field_unit,create_card,데모닉템플 인첸트 복사 1장,instant,medium,다음 위치 복사 생성
+X00821,1,빙결상태 부여,passive,슬롯 마법 카드 레벨 절반(올림)만큼의 아군 필드 유닛,,all_allies,apply_status,status=빙결,n_turns=(눈물의호수 인첸트 유지턴+1),medium,즉시 적용; 대상 수=슬롯 마법 레벨 절반(올림)
+X00822,1,슬롯 마법 카드 아군 핸드 빈공간으로 이동,passive,,,ally_hand_unit_one,move_card,슬롯 마법 카드→아군 핸드 빈 공간,instant,high,
+X00822,2,이동한 마법 카드의 레벨만큼 아군 필드 유닛 1,2의 공체 증가,passive,,,ally_field_unit_1,modify_stats,ap=+(이동한 마법 레벨);hp=+(이동한 마법 레벨),permanent,medium,두 대상 각각 적용
+X00822,3,이동한 마법 카드의 레벨만큼 아군 필드 유닛 1,2의 공체 증가,passive,,,ally_field_unit_2,modify_stats,ap=+(이동한 마법 레벨);hp=+(이동한 마법 레벨),permanent,medium,
+X00823,1,중급중독상태 부여,passive,,,self,apply_status,status=중급중독,n_turns=(인첸트 유지턴+1),high,
+X00823,2,맹독늪 인첸트 복사 생성,passive,,,other,create_card,맹독늪 복사 1장;위치=현재 슬롯 번호+1에 해당하는 적 슬롯,instant,medium,적 슬롯 위치에 복사 생성
+X00824,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00824,2,행동불능 된 유닛의 이름 수와 동일한 이름 수의 적 백필드 지형 1파괴,passive,,,other,destroy,적 백필드 지형 1;이름 수=행동불능 유닛 이름 수,instant,medium,조건을 만족하는 지형 선택 순서 불명
+X00824,3,적 다음턴 생성소울 2 증가,passive,,,enemy_player,generate_soul,생성 소울=+2;when=next_turn,instant,high,
+X00825,1,아군 필드 다음 위치의 금속 유닛의 공방체를 슬롯 아이템 장착 유닛의 공방체 수치로 영구변경,passive,슬롯 금속 속성 유닛이 아이템 장착 유닛,,next_ally_field_unit,set_stats,ap=슬롯 유닛 AP;dp=슬롯 유닛 DP;hp=슬롯 유닛 HP,permanent,medium,대상은 다음 위치의 금속 유닛
+X00825,2,슬롯유닛과 해당 유닛 행동불능,passive,슬롯 금속 속성 유닛이 아이템 장착 유닛,,self,apply_status,status=행동불능,instant,high,두 유닛 모두 행동불능; 두 번째 대상은 note로 표시
+X00825,3,슬롯유닛과 해당 유닛 행동불능,passive,슬롯 금속 속성 유닛이 아이템 장착 유닛,,next_ally_field_unit,apply_status,status=행동불능,instant,high,
+X00826,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00826,2,능력, 레벨이 동일한 적 필드 유닛 1파괴,passive,행동불능된 슬롯 유닛과 능력·레벨 동일,,other,destroy,적 필드 유닛 1,instant,medium,대상 선택 조건의 구체적 비교 범위 불명
+X00826,3,처형장 인첸트 카드를 적 필드 1번 슬롯으로 이동,passive,,,other,move_card,처형장 인첸트→적 필드 1번 슬롯,instant,high,
+X00827,1,슬롯 대지 마법카드 행동불능,passive,슬롯 카드가 대지 마법,,slot_enchant,apply_status,status=행동불능,instant,high,
+X00827,2,아군 필드 다음위치에 골든라이언 카드 소환,passive,슬롯 카드가 대지 마법,,next_ally_field_unit,create_card,count=대지 유소울 절반(올림);card=골든라이언,instant,high,다음 위치 소환
+X00828,1,슬롯 마법 카드 아군 필드 맨 뒤에 행동불능 상태로 이동,passive,슬롯 카드가 마법,,last_ally_field_unit,move_card,슬롯 마법→아군 필드 맨 뒤;status=행동불능,instant,high,맨 뒤 이동
+X00828,2,이동한 슬롯 갯수만큼 아군 필드 유닛 1의 공체 증가,passive,,,ally_field_unit_1,modify_stats,ap=+(이동한 슬롯 수);hp=+(이동한 슬롯 수),permanent,medium,
+X00829,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00829,2,해당 유닛 이름 수의 절반(내림)만큼 아군 LP증가,passive,,,own_player,other,LP=+(유닛 이름 글자 수 절반 내림),instant,medium,LP 증가는 허용 operation에 없어 other
+X00829,3,레벨만큼 아군 다음턴 생성 무소울 감소,passive,,,own_player,generate_soul,무소울=-(슬롯 유닛 레벨);when=next_turn,instant,high,
+X00830,1,아군 필드 유닛은 아군 핸드 카드 수 절반(내림)만큼 DP증가,passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,modify_stats,dp=+(아군 핸드 카드 수 절반 내림),permanent,medium,대상 수는 핸드 빈 공간 수
+X00830,2,아군 필드 유닛은 아군 핸드 카드 수만큼 HP증가,passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,modify_stats,hp=+(아군 핸드 카드 수),permanent,medium,
+X00830,3,DP/HP에 ▼부여,passive,슬롯 카드가 마법; 대상 수=아군 핸드 빈 공간 수,,all_allies,other,symbol=▼ on DP/HP,permanent,medium,기호 조작 복합 효과
+X00831,1,동일 유닛 1을 아군 필드 맨 뒤 복사 생성,passive,슬롯 유닛이 암흑 속성; 아군 필드 2번 슬롯에 쌍둥이섬 인첸트 존재,,last_ally_field_unit,create_card,슬롯 유닛 복사 1장;유지턴=아군 필드 빈 공간 수,instant,medium,복사본은 능력치 변동을 상속하지 않음
+X00831,2,데스상태를 부여,passive,슬롯 유닛이 암흑 속성; 아군 필드 2번 슬롯에 쌍둥이섬 인첸트 존재,,last_ally_field_unit,apply_status,status=데스,n_turns=(아군 필드 빈 공간 수),medium,복사본에 즉시 적용
+X00832,1,슬롯 유닛의 유소울수만큼 공방 감소,passive,아군 필드 1번 슬롯에 죽음의동상 인첸트 존재; 대상 수=아군 필드 빈 공간 수,,all_enemies,modify_stats,ap=-(슬롯 유닛 유소울 수);dp=-(슬롯 유닛 유소울 수),persistent,medium,대상 수 제한은 아군 필드 빈 공간 수
+X00833,1,슬롯 불 속성 유닛은 파이어링 카드로 교체,passive,아군 필드 2번 슬롯에 파수의종 인첸트 존재; 슬롯 유닛이 불 속성,,self,transform_card,파이어링,instant,high,
+X00834,1,적 필드 첫번째유닛 AP/HP감소,passive,아군 필드 2번 슬롯에 파수의종 인첸트 존재,,enemy_field_unit_1,modify_stats,ap=-(슬롯 유닛 DP 코인 수);hp=-(슬롯 유닛 DP 코인 수),persistent,medium,
+X00834,2,적 필드 두번째유닛 AP/DP감소,passive,아군 필드 2번 슬롯에 파수의종 인첸트 존재,,enemy_field_unit_2,modify_stats,ap=-(슬롯 유닛 DP 코인 수);dp=-(슬롯 유닛 DP 코인 수),persistent,medium,
+X00835,1,슬롯 마법카드 아군 핸드 빈 공간으로 이동,passive,아군 필드 2번 슬롯에 파이레트키 인첸트 존재; 슬롯 마법이 물 속성,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈 공간,instant,high,
+X00835,2,속성 유소울 1증가,passive,아군 필드 2번 슬롯에 파이레트키 인첸트 존재; 슬롯 마법이 물 속성,,own_player,generate_soul,해당 속성 유소울=+1,instant,high,
+X00835,3,이동 전 카드 레벨만큼 아군 필드 맨 앞에 눈보라 카드 소환,passive,아군 필드 2번 슬롯에 파이레트키 인첸트 존재; 슬롯 마법이 물 속성,,other,create_card,count=이동 전 카드 레벨;card=눈보라;위치=아군 필드 맨 앞,instant,high,
+X00836,1,아군 필드 유닛 1 공체 증가,passive,아군 필드 2번 슬롯에 파이레트키 인첸트 존재; 슬롯 유닛이 물 속성,,ally_field_unit_1,modify_stats,ap=+abs(슬롯 유닛 이름 수-적 필드 빈 공간 수);hp=+abs(슬롯 유닛 이름 수-적 필드 빈 공간 수),permanent,medium,동일 수치 적용으로 해석
+X00836,2,적 필드 유닛 1 공체 감소,passive,아군 필드 2번 슬롯에 파이레트키 인첸트 존재; 슬롯 유닛이 물 속성,,enemy_field_unit_1,modify_stats,ap=-abs(슬롯 유닛 이름 수-적 필드 빈 공간 수);hp=-abs(슬롯 유닛 이름 수-적 필드 빈 공간 수),persistent,medium,감소량은 앞 문장의 절대값 수치로 해석
+X00837,1,슬롯 숲 속성 유닛 플라워샤워 카드로 교체,passive,아군 필드 2번 슬롯에 고목의휴식처 인첸트 존재; 슬롯 유닛이 숲 속성,,self,transform_card,플라워샤워,instant,high,
+X00837,2,다음 위치에 하급강화 상태가 3턴 부여된 엘프메이지 카드 소환,passive,아군 필드 2번 슬롯에 고목의휴식처 인첸트 존재; 슬롯 유닛이 숲 속성,,next_ally_field_unit,create_card,엘프메이지 1장;status=하급강화,n_turns:3,instant,medium,복합; 상태 즉시 적용, 다음 위치 소환
+X00838,1,아군 필드 유닛 전체 공체 증가,passive,아군 필드 1번 슬롯에 하프포레스트 인첸트 존재; 슬롯 유닛이 숲 속성,,all_allies,modify_stats,ap=+(숲 유소울 절반 올림);hp=+(숲 유소울 절반 올림),permanent,high,
+X00839,1,아이언실드 상태 2턴간 부여,passive,아군 필드 2번 슬롯에 주류창고 인첸트 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,apply_status,status=아이언실드,n_turns:2,high,
+X00839,2,아이언실드 상태 2턴간 부여,passive,아군 필드 2번 슬롯에 주류창고 인첸트 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,apply_status,status=아이언실드,n_turns:2,high,
+X00840,1,AP에 ▲기호 부여,passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,other,symbol=▲ on AP,permanent,medium,기호 조작 효과
+X00840,2,AP/HP 1 증가,passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,
+X00840,3,AP에 ▲기호 부여,passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,other,symbol=▲ on AP,permanent,medium,기호 조작 효과
+X00840,4,AP/HP 1 증가,passive,아군 필드 1번 슬롯에 샤른토의상징 카드 존재; 슬롯 유닛이 금속 속성,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,permanent,high,
