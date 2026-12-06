@@ -128,3 +128,39 @@ X02606,2,"솔리스톨 : 자신 파괴시, 자신의 소환소울만큼 아군 �
 X02607,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02607,2,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1;hp=-1,persistent,high,
 X02607,3,"워터프리즈 : 자신 파괴시, 적군 유니트 중 행동가능상태인 유닛 1을 행동불능 상태로 만든다",on_destroy,적군 행동가능 유닛 존재,,enemy_field_unit_1,apply_status,status=행동불능,persistent,medium,앞쪽 행동가능 적 유닛 1개로 해석
+X02608,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02608,2,장착시킨 유닛에게 즉시 발동하는 듀얼 오라 능력을 부여,on_equip,,,equipped_unit,grant_skill,skill=듀얼 오라,instant,high,
+X02608,3,듀얼 오라를 보유한 유닛을 제외한 아군 필드 듀얼 유닛 전체 AP/DP/HP +1,on_equip,듀얼 오라 발동,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1;filter=듀얼 유닛;exclude=듀얼 오라 보유 유닛,instant,medium,아이템 빌드업의 복합 오라 효과
+X02609,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02609,2,환상제어기술,passive,,,equipped_unit,grant_skill,skill=환상제어,while_equipped,high,
+X02609,3,"환상제어 : AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,,opponent,set_stats,ap=0;dp=0;hp=1,persistent,high,
+X02610,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02610,2,치료능력,passive,,,equipped_unit,grant_skill,skill=치료능력,while_equipped,high,
+X02610,3,치료능력 : AP 1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP ≥ 1,,all_allies,reset_stats,,instant,high,효과 주체를 제외한 다른 아군 전체
+X02611,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02611,2,솔생성,passive,,,equipped_unit,grant_skill,skill=솔생성,while_equipped,high,
+X02611,3,솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=1;when=다음 턴,instant,high,
+X02612,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02612,2,카드배리어,passive,,,equipped_unit,grant_skill,skill=카드배리어,while_equipped,high,
+X02612,3,"카드배리어 : 방어시, 자신의 AP 또는 HP 수치가 아군핸드 카드수와 일치시, 그 수의 절반(올림)만큼 AP,HP 증가",on_defend,AP 또는 HP가 아군 핸드 카드 수와 일치,,self,modify_stats,ap=+(일치 수/2 올림);hp=+(일치 수/2 올림),this_attack,medium,"데미지 수령 전 일시 증가. AP와 HP 중 어느 조건 값이 쓰이는지, 둘 다 동시 적용인지 불명확"
+X02613,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02613,2,+C1,passive,,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,C의 정확한 자원 의미는 미확정
+X02613,3,마일리지상점이동,passive,,,self,none,,,high,획득처 안내
+X02614,1,+2 / -1 / +3 -10%,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+3;coin_rate=-10%,while_equipped,medium,수치와 코인율을 별도 동작으로 나눌 source span 경계가 모호해 원문 수치 묶음 유지
+X02614,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02614,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,속성별 소환 유닛 목록은 규칙 설명에 제시됨
+X02615,1,=8 / +1 / 0,passive,,,equipped_unit,set_stats,ap=8;dp=+1;hp=0,while_equipped,high,
+X02615,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02615,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
+X02616,1,+3 / +1 / 0 DC+1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=0;DC=+1,while_equipped,low,수치줄과 DC+1이 한 덩어리로 기록되어 자원 표기 의미 미확정
+X02616,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02616,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
+X02617,1,+2 / +1 / +1 +10%,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1;coin_rate=+10%,while_equipped,medium,수치줄과 코인율의 분리 span 경계가 불명확해 묶음 기록
+X02617,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02617,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
+X02618,1,▲7 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=▲7;dp=0;hp=+1,while_equipped,medium,AP 상향 고정 기호
+X02618,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02618,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
+X02619,1,+1 / ▲1 / 0 C+1 +5%,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=0;coin=+1;coin_rate=+5%,while_equipped,low,여러 수치/코인 표기가 연속되어 개별 의미 불확실
+X02619,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02619,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
