@@ -574,3 +574,40 @@ X01059,1,슬롯 물 속성 유닛 체력을 7로 설정,passive,슬롯 유닛이
 X01060,1,아군 필드 유닛1 AP/DP+2,passive,슬롯 카드가 마법,,ally_field_unit_1,modify_stats,ap=+2;dp=+2,persistent,high,
 X01060,2,슬롯 카드가 유닛이면 한파 상태 3턴 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=한파;n_turns=3,high,
 X01060,3,겨울계단 인첸트 적 1번 슬롯으로 이동,passive,슬롯 카드가 유닛,,enemy_field_unit_1,move_card,겨울계단 인첸트→적 필드 1번 슬롯,instant,high,
+X01061,1,재생능력을 강한재생능력으로 영구 변경,passive,슬롯 유닛이 재생능력,,self,other,ability=강한재생능력;replace=재생능력,permanent,medium,특수능력 변경
+X01061,2,아군 핸드 유닛1에 체력의열매 장착,passive,슬롯 유닛이 강한재생능력,,ally_hand_unit_1,other,item=체력의열매,while_equipped,high,
+X01062,1,슬롯 마법을 각성의열매 장착 도토리돌격병으로 교체,passive,슬롯 카드가 마법,,self,transform_card,도토리돌격병;item=각성의열매,instant,high,
+X01063,1,슬롯 장비 유닛에게 야수조련 특수능력 영구 부여,passive,슬롯 카드가 장비 유닛,,self,other,ability=야수조련,permanent,medium,특수능력 부여
+X01063,2,적 필드 야수 제외 맨 뒤 유닛1에게 야수화 상태 3턴 부여,passive,슬롯 카드가 장비 유닛,,enemy_field_unit_last,apply_status,status=야수화;n_turns=3,medium,야수 종족 제외 대상
+X01064,1,적 필드 유닛 전체 AP/DP 증가,passive,슬롯 유닛 DP≥1; 아군 필드 유닛 1장 이상,,all_enemies,modify_stats,ap=+슬롯 유닛 DP;dp=+슬롯 유닛 DP,persistent,high,
+X01065,1,슬롯 유닛과 적 필드 유닛1을 낙석카드로 변경,passive,,,self,transform_card,낙석,instant,medium,두 대상 각각 낙석으로 변경
+X01065,2,슬롯 유닛과 적 필드 유닛1을 낙석카드로 변경,passive,,,enemy_field_unit_1,transform_card,낙석,instant,medium,
+X01065,3,낙석 효과: 적 필드 유닛 전체 물리데미지 2,passive,낙석 카드 효과 발동,,all_enemies,damage,physical_damage=2,instant,high,
+X01066,1,슬롯 대지 속성 유닛 장착 아이템 파괴,passive,슬롯 유닛이 대지 속성,,self,other,item=장착 아이템 파괴,instant,medium,아이템 파괴 동작
+X01066,2,아군 핸드 대지 속성 유닛 1,2에게 파괴된 아이템 장착,passive,슬롯 유닛이 대지 속성,,ally_hand_unit_1,other,item=파괴된 아이템,while_equipped,medium,
+X01066,3,아군 핸드 대지 속성 유닛 1,2에게 파괴된 아이템 장착,passive,슬롯 유닛이 대지 속성,,ally_hand_unit_2,other,item=파괴된 아이템,while_equipped,medium,
+X01067,1,슬롯 야수 유닛에게 누명상태 부여,passive,슬롯 유닛이 야수 유닛,,self,apply_status,status=누명;n_turns=아군 필드 유닛 수,high,
+X01068,1,이름수만큼 AP 증가,passive,슬롯 유닛이 FREE 등급,,self,modify_stats,ap=+이름 글자 수,persistent,high,
+X01068,2,이름부족수(6-카드이름수)만큼 HP 증가,passive,슬롯 유닛이 FREE 등급,,self,modify_stats,hp=+(6-이름 글자 수),persistent,high,
+X01069,1,데스브레스 공격기술 영구 부여,passive,슬롯 암흑 속성 유닛,,self,other,ability=데스브레스,permanent,medium,특수능력 부여
+X01069,2,슬롯 유닛 AP를 아군 필드 유닛 수만큼 증가,passive,슬롯 암흑 속성 유닛,,self,modify_stats,ap=+아군 필드 유닛 수,persistent,high,
+X01070,1,부여된 상태 모두 제거,passive,슬롯 암흑 속성 유닛,,self,remove_status,보유 상태 전체,instant,high,
+X01070,2,제거된 상태 수만큼 슬롯 유닛 AP/HP 증가,passive,슬롯 암흑 속성 유닛,,self,modify_stats,ap=+제거된 상태 수;hp=+제거된 상태 수,persistent,medium,복합; 상태 제거 수 연동
+X01071,1,슬롯 유닛이 장착한 아이템 파괴,passive,,,self,other,장착 아이템 파괴,instant,medium,아이템 파괴
+X01071,2,파괴된 아이템과 동일 레벨인 적 필드 유닛1 파괴,passive,적 필드 유닛 레벨=파괴된 아이템 레벨,,enemy_field_unit_1,destroy,,instant,high,
+X01072,1,슬롯 유닛 킬 수 2 증가,passive,슬롯 유닛 킬≤5,,self,other,kill=+2,instant,medium,킬 수 조작
+X01072,2,슬롯 유닛 킬 수 1 감소,passive,슬롯 유닛 킬≥6,,self,other,kill=-1,instant,medium,킬 수 조작
+X01073,1,슬롯 유닛 상태 모두 제거,passive,,,self,remove_status,보유 상태 전체,instant,high,
+X01073,2,중급블라인드 상태 2턴 부여,passive,,,self,apply_status,status=중급블라인드;n_turns=2,high,
+X01074,1,슬롯 물 속성 유닛 AP 증가,passive,슬롯 유닛이 물 속성,,self,modify_stats,ap=+아군 백필드 설원지대 수,persistent,high,
+X01074,2,설원지대 2를 폭포로 변경,passive,슬롯 유닛이 물 속성,,other,transform_card,설원지대 지형 2→폭포,instant,high,
+X01075,1,적 필드 유닛1,2 중 일반공격이 아닌 유닛 AP 1 감소,passive,슬롯 유닛 공격기술=솔생성,,enemy_field_unit_1,modify_stats,ap=-1,persistent,medium,두 대상 중 일반공격이 아닌 대상에만 적용
+X01075,2,솔감소 공격기술 부여,passive,슬롯 유닛 공격기술=솔생성,,self,other,ability=솔감소,permanent,medium,특수능력 변경 또는 추가
+X01076,1,중급중독공격 기술 영구 부여,passive,슬롯 숲 속성 유닛이 일반공격,,self,other,ability=중급중독공격,permanent,medium,특수능력 변경
+X01076,2,중급중독공격을 상급중독공격으로 영구 변경,passive,슬롯 숲 속성 유닛이 중급중독공격,,self,other,ability=상급중독공격;replace=중급중독공격,permanent,medium,특수능력 변경
+X01077,1,모조단검 장착,passive,슬롯 유닛이 일반공격기술을 보유하지 않음,,self,other,item=모조단검,while_equipped,high,이미 아이템 장착 시 효과 없음
+X01078,1,슬롯 유닛 AP/HP 2배 증가,passive,슬롯 유닛 레벨=장착 아이템 레벨,,self,modify_stats,ap=APx2;hp=HPx2,persistent,high,
+X01078,2,슬롯 유닛 레벨 1 감소,passive,슬롯 유닛 레벨=장착 아이템 레벨,,self,modify_level,level=-1,permanent,high,무소울부터 감소
+X01079,1,다음턴 턴 수 증가,passive,슬롯 마법 카드,,game,modify_turn,turns=+슬롯 마법 레벨;when=next_turn,instant,high,
+X01080,1,슬롯 유닛 AP/HP를 아군 LP만큼 영구 증가,passive,,,self,modify_stats,ap=+아군 LP;hp=+아군 LP,permanent,high,
+X01080,2,아군 LP 절반(올림)으로 변경,passive,,,own_player,other,LP=현재 LP 절반 올림,instant,medium,LP 조작
