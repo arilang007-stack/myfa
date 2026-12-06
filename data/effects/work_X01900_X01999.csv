@@ -239,7 +239,7 @@ X01960,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01960,4,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정
 X01961,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
 X01961,2,치료능력부여,passive,,,equipped_unit,grant_skill,skill=치료능력,while_equipped,high,
-X01961,3,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP ≥ 1,,all_allies,reset_stats,stats=original,instant,medium,다른 아군 전체의 능력치를 원래 상태로 복구
+X01961,3,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP ≥ 1; 자신 제외,,all_allies,reset_stats,stats=original,instant,medium,다른 아군 전체의 능력치를 원래 상태로 복구
 X01962,1,+4 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=+1;hp=0,while_equipped,high,
 X01962,2,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
 X01962,3,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,용맹공격은 추가 데미지
@@ -303,8 +303,8 @@ X01975,2,AP/HP+2,passive,상성카드=계약의복수자,,equipped_unit,modify_s
 X01975,3,상성유닛 : 계약의복수자,passive,상성카드=계약의복수자,,equipped_unit,none,,,high,
 X01976,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X01976,2,석화공격기술부여,passive,,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,
-X01976,3,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 행
-X01976,4,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 별도 행
+X01976,3,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 행
+X01976,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 별도 행
 X01977,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,high,
 X01977,2,솔생성능력부여,passive,,,equipped_unit,grant_skill,skill=솔생성,while_equipped,high,
 X01977,3,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,자신의 속성 소울=1;when=next_turn,instant,high,다음 턴에 속성 소울 생성
