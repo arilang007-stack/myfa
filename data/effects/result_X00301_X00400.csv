@@ -130,7 +130,7 @@ X00392,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_
 X00392,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화 유닛 특징
 X00393,1,AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,persistent,high,
 X00393,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화 유닛 특징
-X00394,1,상대에게 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
+X00394,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
 X00394,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 존재,,own_player,generate_soul,type=무소울 1;유소울 1;when=다음턴,while_on_field,medium,2차 강화 유닛 공통 규칙
 X00395,1,상성카드 : 분홍신,passive,,,self,none,,,high,상성카드 정보
 X00396,1,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,permanent,high,
