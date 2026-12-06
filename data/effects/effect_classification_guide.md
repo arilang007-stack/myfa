@@ -1,3 +1,6 @@
+> **먼저 `MASTER_INSTRUCTIONS.md`를 읽을 것. 이 문서와 다르면 MASTER_INSTRUCTIONS.md가 우선(배치 크기, 검사, 추가 허용 값 등).**
+> https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/MASTER_INSTRUCTIONS.md
+
 # 카드 효과 분류 작업 지시서 (챗GPT용)
 
 ## 배경과 역할
