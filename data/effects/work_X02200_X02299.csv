@@ -67,3 +67,69 @@ X02219,1,=5 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=5;dp=0;hp=+3,while_
 X02219,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
 X02219,3,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
 X02219,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02220,1,=8 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=8;dp=1;hp=+1,while_equipped,high,
+X02220,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02220,3,재생능력부여,passive,,,equipped_unit,grant_skill,재생능력,while_equipped,medium,아이템 장착 중 기술 부여
+X02220,4,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력 효과
+X02221,1,▲6 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=▲6;dp=0;hp=0,while_equipped,high,
+X02221,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02222,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02222,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02222,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02222,4,"태양신의전령N _ AP/DP/HP+1, C+1",passive,왕국의향로 장착; 대상=태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1;C=+1,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02223,1,▲2 / 0 / =7,passive,,,equipped_unit,modify_stats,ap=▲2;dp=0;hp=7,while_equipped,high,
+X02223,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02223,3,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02224,1,=5 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=5;dp=0;hp=0,while_equipped,high,
+X02224,2,펌프킨걸 : DP/HP+1,passive,상성효과; 할로윈로드→펌프킨걸,,other,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성효과; 카드명 지정 대상
+X02225,1,0 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=1;hp=+2,while_equipped,high,
+X02225,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02225,3,"양수험생 : DP+1, HC+1",passive,상성효과; 수험생의포크→양수험생,,other,modify_stats,dp=+1;HC=+1,while_equipped,low,상성효과; HC 의미 미확정
+X02226,1,0 / ▼2 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=▼2;hp=+3,while_equipped,high,
+X02226,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
+X02226,3,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02226,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02227,1,=9 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=9;dp=0;hp=+1,while_equipped,high,
+X02227,2,DC-2,passive,,,equipped_unit,modify_stats,DC=-2,while_equipped,low,DC 의미 미확정
+X02227,3,화염공격기술부여,passive,,,equipped_unit,grant_skill,화염공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02227,4,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,
+X02227,5,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,,opponent,modify_stats,hp=-1,persistent,high,
+X02228,1,+1 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+1,while_equipped,high,
+X02228,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02228,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02229,1,+2 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02229,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X02229,3,"풀블룸만드라N _ AP+2, HP+1",passive,그린애플크림N 장착; 대상=풀블룸만드라N,,other,modify_stats,ap=+2;hp=+1,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02230,1,+4 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
+X02230,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02230,3,"소드댄서N _ HP+1, C+1",passive,퓨전클로드N 장착; 대상=소드댄서N,,other,modify_stats,hp=+1;C=+1,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02231,1,+3 / =0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
+X02231,2,HC+2,passive,,,equipped_unit,modify_stats,HC=+2,while_equipped,low,HC 의미 미확정
+X02232,1,+1 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=2;hp=0,while_equipped,high,
+X02232,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
+X02233,1,0 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02233,2,DP/HP+1,passive,상성카드=몽환의마녀,,other,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02233,3,HC-1,passive,상성카드=몽환의마녀,,other,modify_stats,HC=-1,while_equipped,low,상성 지정 카드 대상; HC 의미 미확정
+X02234,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
+X02234,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
+X02234,3,HP+2,passive,상성카드=임프어세신,,other,modify_stats,hp=+2,while_equipped,medium,상성 지정 카드 대상
+X02234,4,AC-1,passive,상성카드=임프어세신,,other,modify_stats,AC=-1,while_equipped,low,상성 지정 카드 대상; AC 의미 미확정
+X02235,1,+3 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
+X02235,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
+X02235,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02235,4,AP/HP+1,passive,상성카드=제독,,other,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02235,5,HC+1,passive,상성카드=제독,,other,modify_stats,HC=+1,while_equipped,low,상성 지정 카드 대상; HC 의미 미확정
+X02236,1,=6 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=6;dp=0;hp=+1,while_equipped,high,
+X02236,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02236,3,"☆ 상성효과 : 고대숲메뚜기. / ☆ 상성카드 : HP+1, C+1",passive,상성 정보 필드 역전 가능성,,,other,unknown,,while_equipped,low
+X02237,1,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=2;hp=+2,while_equipped,high,
+X02237,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
+X02237,3,AP/HP+1,passive,상성카드=소드댄서,,other,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02237,4,HC+1,passive,상성카드=소드댄서,,other,modify_stats,HC=+1,while_equipped,low,상성 지정 카드 대상; HC 의미 미확정
+X02238,1,+2 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=1;hp=+1,while_equipped,high,
+X02238,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02238,3,C+1,passive,상성카드=러쉬스파이더,,other,modify_stats,C=+1,while_equipped,low,상성 지정 카드 대상; C 의미 미확정
+X02238,4,+10%,passive,상성카드=러쉬스파이더,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02239,1,+2 / -1 / =8,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=8,while_equipped,high,
+X02239,2,AC+2,passive,상성카드=라이트닝버그,,other,modify_stats,AC=+2,while_equipped,low,상성 지정 카드 대상; AC 의미 미확정
+X02239,3,+10%,passive,상성카드=라이트닝버그,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
