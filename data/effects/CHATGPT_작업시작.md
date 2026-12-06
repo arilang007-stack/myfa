@@ -1,5 +1,7 @@
 # ChatGPT 작업 시작 안내 (새 채팅을 열 때마다 이 파일부터 읽을 것)
 
+> 더 자세한 기준은 같은 폴더의 `CHATGPT_마스터지시서.md`를 먼저 읽을 것. 둘이 다르면 마스터지시서가 우선.
+
 ## 읽을 순서
 1. 이 파일
 2. `data/effects/effect_classification_guide.md` (지시서: 열 정의, 허용 값, 분류 규칙)
