@@ -15,7 +15,7 @@ X02564,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while
 X02564,2,"자신 파괴시, 아군 덱 맨 위에 ""꽃밭""을 1 생성한 후",on_destroy,,,own_player,create_card,card=꽃밭;count=1;location=덱 맨 위,instant,high,
 X02564,3,적 백필드 LP=0인 지형 1을 파괴한다,on_destroy,꽃밭 생성 후,,enemy_backfield_terrain,destroy,count=1;condition=LP=0,instant,high,
 X02565,1,=10 / =1 / =10,passive,,,equipped_unit,set_stats,ap=10;dp=1;hp=10,while_equipped,high,
-X02565,2,"투척공격 : 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_destroy,적 1 파괴시,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,
+X02565,2,"투척공격 : 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴시,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,
 X02566,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
 X02566,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
 X02566,3,"더블소울 : AP1 이상 공격시, 아군 다음턴 생성 소울 +2",on_attack,AP ≥ 1,,own_player,generate_soul,count=2;when=아군 다음 턴,instant,high,속성 미기재
@@ -126,7 +126,7 @@ X02605,4,동일한 능력 유닛 수만큼 자신의 공체 증가(자신 미포
 X02606,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02606,2,"솔리스톨 : 자신 파괴시, 자신의 소환소울만큼 아군 다음턴 소울 생성",on_destroy,,,own_player,generate_soul,count=자신의 소환소울;when=아군 다음 턴,instant,medium,생성 속성 미기재
 X02607,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
-X02607,2,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1;hp=-1,persistent,high,
+X02607,2,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,persistent,high,DP에 막히면 효과 무효
 X02607,3,"워터프리즈 : 자신 파괴시, 적군 유니트 중 행동가능상태인 유닛 1을 행동불능 상태로 만든다",on_destroy,적군 행동가능 유닛 존재,,enemy_field_unit_1,apply_status,status=행동불능,persistent,medium,앞쪽 행동가능 적 유닛 1개로 해석
 X02608,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02608,2,장착시킨 유닛에게 즉시 / 발동하는 듀얼 오라 능력을 부여.,on_equip,,,equipped_unit,grant_skill,skill=듀얼 오라,instant,high,
@@ -167,42 +167,42 @@ X02620,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아�
 X02621,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02621,2,"하향, 고정기호를 영구제거한 후",on_equip,다크로어 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02621,3,클랜 상태를 3턴간 부여한다,on_equip,다크로어 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02621,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함; 단계별 수치는 규칙 설명에 기재
+X02621,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 단계별 수치는 규칙 설명에 기재
 X02622,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02622,2,"하향, 고정기호를 영구제거한 후",on_equip,연합국 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02622,3,클랜 상태를 3턴간 부여한다,on_equip,연합국 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02622,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02622,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02623,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02623,2,"하향, 고정기호를 영구제거한 후",on_equip,크록스교국 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02623,3,클랜 상태를 3턴간 부여한다,on_equip,크록스교국 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02623,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02623,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02624,1,+1 / +1 / +1 -10%,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,능력치와 코인율을 분리할 source span 경계가 불명확
 X02624,2,"하향, 고정기호를 영구제거한",on_equip,클레제스츄악 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
-X02624,3,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02624,3,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02625,1,+2 / 0 / +2 DC-1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,low,DC 표기 의미 미확정
 X02625,2,"하향, 고정기호를 영구제거한 후",on_equip,드래곤 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02625,3,스피시즈 상태를 3턴간 부여한다,on_equip,드래곤 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02625,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02625,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02626,1,+1 / +1 / +1 +10%,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,
 X02626,2,"하향, 고정기호를 영구제거한 후",on_equip,샤먼 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02626,3,클랜 상태를 3턴간 부여한다,on_equip,샤먼 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02626,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02626,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02627,1,0 / 0 / +3 HC+1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,low,HC 표기 의미 미확정
 X02627,2,"하향, 고정기호를 영구제거한 후",on_equip,머슈룸 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02627,3,스피시즈 상태를 3턴간 부여한다,on_equip,머슈룸 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02627,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02627,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02628,1,+3 / +1 / 0 AC+1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=0,while_equipped,low,AC 표기 의미 미확정
 X02628,2,"하향, 고정기호를 영구제거한 후",on_equip,칭고르 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02628,3,클랜 상태를 3턴간 부여한다,on_equip,칭고르 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02628,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02628,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02629,1,+1 / +1 / +1 HC+1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,low,HC 표기 의미 미확정
 X02629,2,"하향, 고정기호를 영구제거한 후",on_equip,헬시리온 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02629,3,클랜 상태를 3턴간 부여한다,on_equip,헬시리온 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02629,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02629,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02630,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X02630,2,"하향, 고정기호를 영구제거한 후",on_equip,가드 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02630,3,클랜 상태를 3턴간 부여한다,on_equip,가드 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02630,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02630,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02631,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02631,2,더블디펜스 : 공격한 유닛 AP의 절반으로(올림) 데미지를 입고,on_defend,,,self,deal_damage,amount=공격한 유닛 AP의 절반(올림),this_attack,medium,방어 시 자신이 받는 피해량 산식
 X02631,3,남은 데미지를 아군 다음 유닛에게 전달,on_defend,,,next_ally_field_unit,deal_damage,amount=남은 데미지,this_attack,medium,피해 전달의 세부 순서는 원문만으로 확정 불가
@@ -211,59 +211,59 @@ X02632,2,"쥬엘샷 : 적 1 파괴시, 적 핸드 아이템 미착용 유닛 1�
 X02633,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
 X02633,2,"▼ / ,★ 기호를 영구히 제거한",on_equip,위치 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02633,3,후 클 / 랜 상태를 3턴간 부여한다.,on_equip,위치 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02633,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02633,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02634,1,+2 / +1 / 0 DC-1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,low,DC 표기 의미 미확정
 X02634,2,"▼,★ 기호를 영구히 제거한 후",on_equip,비슬로 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02634,3,클랜 상태를 3턴간 부여한다,on_equip,비슬로 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02634,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02634,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02635,1,+2 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=0,while_equipped,high,
 X02635,2,"▼ / ,★ 기호를 영구히 제거한",on_equip,터틀 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02635,3,후 스 / 피시즈 상태를 3턴간 부여한다.,on_equip,터틀 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02635,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02635,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02636,1,+1 / 0 / +2 HC+1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,low,HC 표기 의미 미확정
 X02636,2,"▼,★ 기호를 영구히 제거한 후",on_equip,애니멀 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02636,3,스피시즈 상태를 3턴간 부여한다,on_equip,애니멀 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02636,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02636,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02637,1,+3 / -1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+3,while_equipped,high,
 X02637,2,"▼,★ 기호를 영구히 제거한",on_equip,머시너리 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02637,3,클랜 상태를 3턴간 부여한다,on_equip,머시너리 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02637,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02637,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02638,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X02638,2,"▼ / ,★ 기호를 영구히 제거한",on_equip,골렘 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02638,3,후 스 / 피시즈 상태를 3턴간 부여한다.,on_equip,골렘 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02638,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02638,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02639,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
 X02639,2,"▼,★ 기호를 영구히 제거한",on_equip,마법학교 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02639,3,클랜 상태를 3턴간 부여한다,on_equip,마법학교 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02639,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02639,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02640,1,+1 / 0 / +1 HC-1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
 X02640,2,"▼,★기호를 영구히 제거 / 한 후",on_equip,아군 필드 좀비 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02640,3,스피시즈 상태 3턴간 부여,on_equip,아군 필드 좀비 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02640,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02640,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02641,1,+1 / 0 / +1 DC-1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,low,DC 표기 의미 미확정
 X02641,2,"▼,★기호를 영구히 / 제거후",on_equip,아군 필드 몬스터 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02641,3,스피시즈상태 3턴간 부여,on_equip,아군 필드 몬스터 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02641,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02641,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02642,1,+1 / 0 / +1 +10%,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,medium,
 X02642,2,"▼,★기호를 영구히 / 제거후",on_equip,아군 필드 일루젼 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02642,3,스피시즈상태 3턴간 부여,on_equip,아군 필드 일루젼 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02642,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02642,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02643,1,+2 / +1 / 0 -5%,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,medium,
 X02643,2,"▼,★기호를 영구히 제거 / 한 후",on_equip,아군 필드 호드 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02643,3,스피시즈 상태 3턴간 부여,on_equip,아군 필드 호드 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02643,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02643,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02644,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02644,2,"▼,★기호를 영구히 / 제거후",on_equip,아군 필드 크리처 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02644,3,스피시즈상태 3턴간 부여,on_equip,아군 필드 크리처 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02644,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,stat_bonus=동일 종족 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02644,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02645,1,+3 / 0 / +1 -5%,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,medium,
 X02645,2,"▼,★기호를 영구히 제거 / 한 후",on_equip,아군 필드 샌드 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02645,3,클랜 상태를 3턴간 부여,on_equip,아군 필드 샌드 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02645,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02645,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02646,1,0 / 0 / +2 +5%,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,medium,
 X02646,2,"▼,★기호를 영구히 / 제거한 후",on_equip,아군 필드 프리스트 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02646,3,클랜 상태 3턴간 부여,on_equip,아군 필드 프리스트 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02646,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,stat_bonus=동일 소속 유닛 수별 표(1~10),n_turns:3,medium,자신 포함
+X02646,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함
 X02647,1,+2 / =2 / +1,passive,,,equipped_unit,set_stats,ap=+2;dp=2;hp=+1,while_equipped,medium,DP 고정값 2
 X02647,2,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,두 상태 동시 부여
 X02647,3,AP/HP+2,on_status_start,중급 스트렝스 상태 유지 중,,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,
@@ -293,7 +293,7 @@ X02653,2,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,,equi
 X02653,3,AP/HP+2,on_status_start,중급 스트렝스 상태 유지 중,,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,
 X02653,4,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,
 X02654,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
-X02654,2,베개의화신 : 자신 파괴시 아군 필드 맨뒤에 1레벨 NCS소울이고 스텟이 감소한 발락사스 1을 행동불능으로 소환,on_destroy,,,last_ally_field_unit,create_card,card=발락사스;level=1;cost=NCS소울;stats=감소;status=행동불능,instant,medium,감소된 능력치의 정확한 수치는 원문에 없음
+X02654,2,베개의화신 : 자신 파괴시 아군 필드 맨뒤에 1레벨 NCS소울이고 스텟이 감소한 발락사스 1을 행동불능으로 소환,on_destroy,,,own_player,create_card,card=발락사스;level=1;cost=NCS소울;stats=감소;status=행동불능;destination=아군 필드 맨 뒤,instant,medium,감소된 능력치의 정확한 수치는 원문에 없음
 X02655,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
 X02655,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,
 X02655,3,AP/HP+1,passive,상성카드 심마의주인,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과가 발생하는 구체적 조건은 자료에 없음
