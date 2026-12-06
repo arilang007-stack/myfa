@@ -243,7 +243,7 @@ X02478,3,궁극의방어구기술부여,passive,,,equipped_unit,grant_skill,skil
 X02478,4,아군 핸드 카드 1을 아군 덱 맨 위로 올리고,on_defend,,,ally_hand_card_one,move_card,to=own_deck_top;count=1,instant,high,궁극의방어구 효과
 X02478,5,남은 아군 핸드 카드 수만큼 받는 데미지를 감소시킨다,on_defend,,,self,reduce_damage_taken,남은 아군 핸드 카드 수,this_attack,high,궁극의방어구 효과
 X02478,6,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,,,equipped_unit,apply_status,status=응축상태,n_turns:2,high,아이템빌드업(응축부여)
-X02478,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,,,equipped_unit,convert_soul,from=유지비;to=유소울;count=1,while_equipped,high,응축상태 효과; 장착 턴에 1턴이 이미 적용됨
+X02478,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,,,equipped_unit,convert_soul,from=유지비;to=유소울;count=1,n_turns:2,high,응축상태 효과; 장착 턴에 1턴이 이미 적용됨
 X02478,8,DC+1,on_equip,상성카드=전쟁의여신,,equipped_unit,modify_stats,DC=+1,while_equipped,low,상성효과; DC 의미 미확정
 X02479,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
 X02479,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
