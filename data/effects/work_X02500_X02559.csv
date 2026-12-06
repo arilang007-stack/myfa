@@ -269,8 +269,7 @@ X02548,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while
 X02548,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
 X02549,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02549,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
-X02549,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=random;pool=unknown,permanent,low,변이상태 효과; 변이 대상 카드 풀은 원문에 없음
-X02549,4,변이 상태의 마지막 턴이 끝나면 마지막 턴에 변이된 카드로 계속 유지됩니다,on_status_end,상태=변이상태,,self,none,,instant,high,마지막 변이 카드로 유지되며 원래 카드로 복귀하지 않음
+X02549,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=unknown;pool=unknown,permanent,low,변이상태가 지속되는 매 턴 변이; 마지막 턴 종료 후에도 최종 변이 카드 유지. 변이 대상 카드 풀/선택 방식은 원문에 없음
 X02550,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02550,2,종족,on_equip,,,equipped_unit,change_race,race=에카마엘,permanent,high,중급 에카마엘 빌드업
 X02550,3,소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_affiliation,affiliation=에카마엘,permanent,high,중급 에카마엘 빌드업
@@ -279,8 +278,7 @@ X02550,5,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, H
 X02551,1,+2 / ▼1 / =6,passive,,,equipped_unit,modify_stats,ap=+2;dp=▼1;hp=6,while_equipped,high,
 X02552,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
 X02552,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
-X02552,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=random;pool=unknown,permanent,low,변이상태 효과; 변이 대상 카드 풀은 원문에 없음
-X02552,4,변이 상태의 마지막 턴이 끝나면 마지막 턴에 변이된 카드로 계속 유지됩니다,on_status_end,상태=변이상태,,self,none,,instant,high,마지막 변이 카드로 유지되며 원래 카드로 복귀하지 않음
+X02552,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=unknown;pool=unknown,permanent,low,변이상태가 지속되는 매 턴 변이; 마지막 턴 종료 후에도 최종 변이 카드 유지. 변이 대상 카드 풀/선택 방식은 원문에 없음
 X02553,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
 X02553,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
 X02553,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
