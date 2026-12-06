@@ -88,7 +88,7 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 "X00687","1","슬롯 엘레멘탈 종족 유닛 유소울 / 만큼의 적 필드 유닛에게 핸드 지 / 형 1의 이름 수 -1로 HP 데미지 / 후 해당 지형 파괴.","on_attack","슬롯 유닛 엘레멘탈","","all_enemies","deal_damage","슬롯 유닛 유소울 수만큼; 핸드 지형 이름수-1 HP 피해 후 지형 파괴","instant","medium","복합"
 "X00688","1","슬롯 유닛과 같은 속성의 아군 필 / 드 유닛 전체에게 화염공격 부여 / 후 적군 필드 유닛 1 DP+2.","on_attack","","","all_allies","grant_skill","같은 속성 아군 필드 유닛 전체 화염공격; 적 필드 유닛 1 DP+2","persistent","medium","복합"
 "X00689","1","슬롯유닛과 레벨의 홀짝이 일치 / 하는 아군 적군 지형제외 핸드 / 카드 전체 무소울 1씩 증가. / ▶ 최대 10레벨까지 증가됩니다.","on_attack","슬롯 유닛과 레벨 홀짝 일치","","ally_hand_all","modify_upkeep","아군·적군 지형 제외 핸드 카드 전체 무소울+1; 최대 레벨 10","persistent","medium","복합"
-"X00690","1","슬롯 유닛 파이레트 소속이면 해당 / 유닛의 코인 제거 후 적군 필드 유 / 닛 1,2의 AP/HP 코인에 마이너스 / 기호를 부여.","on_attack","슬롯 유닛 파이레트 소속","","self","remove_coin","슬롯 유닛 코인 제거; 적 필드 유닛 1·2 AP/HP 코인에 - 기호","permanent","medium","복합"
+"X00690","1","슬롯 유닛 파이레트 소속이면 해당 / 유닛의 코인 제거 후 적군 필드 유 / 닛 1,2의 AP/HP 코인에 마이너스 / 기호를 부여.","on_attack","슬롯 유닛 파이레트 소속","","self","modify_coin","슬롯 유닛 코인 제거; 적 필드 유닛 1·2 AP/HP 코인에 - 기호","permanent","medium","복합"
 "X00691","1","슬롯 유닛이 엘프 종족 유닛이면 / DP+2 후 아군 핸드 엘프 종족 유 / 닛수만큼의 적 필드 유닛 AP에 / ★기호 부여.","on_attack","슬롯 유닛 엘프","","self","modify_stats","dp=+2; 적 필드 유닛 AP에 핸드 엘프 유닛 수만큼 ★ 기호","persistent","medium","복합"
 "X00692","1","슬롯 마법 레벨만큼 아군 필드 유 / 닛 1,2의 AP, DP 감소.","on_attack","","","ally_field_unit_1","modify_stats","아군 필드 유닛 1·2 AP/DP 감소량=슬롯 마법 레벨","persistent","medium","복합"
 "X00693","1","슬롯 마법 카드의 무소울 수 만큼 / 의 아군 적군 마주보는 핸드 카드 / 는 서로 무소울을 교체. / ▶ 무소울 교환으로 이루어진 카드의 레벨은 최대 10 최소 1이 된다.","on_attack","","","own_player","modify_upkeep","슬롯 마법 무소울 수만큼 마주보는 아군·적군 핸드 카드 무소울 교환","persistent","medium","복합; 교환 후 레벨 1~10 제한"

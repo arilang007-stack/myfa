@@ -196,3 +196,15 @@
 - 지침 확인: data/effects/CHATGPT_작업시작.md, data/effects/effect_classification_guide.md, pilot_X00001-X00100.csv, PROGRESS.md 확인. 마스터 지시서도 확인.
 - 결과 브랜치: chatgpt-workspace (main 수정 없음)
 - 날짜: 2026-12-06
+
+
+- 작업 범위: X00601–X00700 (100개 ID)
+- 결과 파일: data/effects/result_X00601_X00700.csv
+- 분류 행 수: 100 (현재 1차 통합 분류; 복합 효과의 effect_no 세분화는 미완료)
+- other/unknown: 0 (enum 사용 기준)
+- medium: 92, high: 8
+- 자체 점검: GitHub 재조회 완료. 100개 ID 누락 없음, 데이터 100행 모두 12열. operation enum 1건 오류를 modify_coin으로 수정.
+- 주의: source_span은 효과문·능력 규칙설명·특수기술 원문을 원문 순서대로 이어 붙임. 복합 효과 분리, trigger의 실제 공격/방어 타이밍, 일부 target/operation 의미는 추가 검토 필요. 현재 파일은 최종 승인본이 아닌 1차 분류 초안.
+- 결과 브랜치: chatgpt-workspace (main 수정 없음)
+- 날짜: 2026-12-06
+- 상태: 1차 초안 제출, 사용자 검토 대기
