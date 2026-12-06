@@ -208,3 +208,14 @@
 - 결과 브랜치: chatgpt-workspace (main 수정 없음)
 - 날짜: 2026-12-06
 - 상태: 1차 초안 제출, 사용자 검토 대기
+
+
+- 작업 범위: X00701–X00720 (20개 ID; X00701–X00800 요청의 1차 분할)
+- 결과 파일: data/effects/result_X00701_X00720.csv
+- 분류 행 수: 35
+- other/unknown: 0
+- medium: 29
+- 자체 점검: JavaScript quote-aware CSV 파싱으로 원문 ID 20개, 12열, 허용 enum 검사 완료. source_span은 원문 효과문·능력_규칙설명·특수기술을 순서대로 연결.
+- 상태: 1차 분류 제출, 사용자 검토 대기. 복합 효과 세부 대상·처리 순서 검토 필요.
+- 날짜: 2026-12-06
+- 브랜치: chatgpt-workspace (main 수정 없음)
