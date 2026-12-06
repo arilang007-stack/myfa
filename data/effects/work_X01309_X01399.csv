@@ -97,7 +97,7 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 "X01345","2","흡혈공격기술부여","passive","","","equipped_unit","grant_skill","skill=흡혈공격","while_equipped","high",""
 "X01345","3","AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다","on_attack","AP ≥ 1; 공격 후","","self","modify_stats","hp=+(준 HP 데미지x50%, 올림)","this_attack","high",""
 "X01346","1","+2","passive","","","equipped_unit","modify_stats","dp=+2","while_equipped","high","AP/HP 0은 변화 없음"
-"X01346","2","AP+1","passive","리자드맨 계열 카드","","equipped_unit","modify_stats","ap=+1","while_equipped","medium","원문 지정 카드 목록 조건; 상성효과"
+"X01346","2","AP+1","passive","리자드맨, 리자드맨궁수, 리자드워리어, 리자드커맨더, 리자드로드, 리자드랜서 또는 리자드모너치","","equipped_unit","modify_stats","ap=+1","while_equipped","medium","원문 지정 카드 목록 조건; 상성효과"
 "X01347","1","-1 / +3","passive","","","equipped_unit","modify_stats","ap=-1;dp=+3","while_equipped","high","HP 0은 변화 없음"
 "X01348","1","+1 / +2 / -1","passive","","","equipped_unit","modify_stats","ap=+1;dp=+2;hp=-1","while_equipped","high",""
 "X01349","1","=7","passive","","","equipped_unit","set_stats","ap=7","while_equipped","high",""
