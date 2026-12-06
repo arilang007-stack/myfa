@@ -43,3 +43,21 @@
 - 상태: 분류 및 업로드 완료. Python 검증은 사용자 요청에 따라 생략.
 - 소울 표기: ○ 1개=소울 1, ● 1개=속성 소울 1로 기재하고 ● 의미 확인 필요 note를 추가.
 - 다음 범위: 사용자 검토 후 진행
+
+
+- 사용자 지시 반영 수정: X00131–X00200
+- 수정 파일: data/effects/result_X00131_X00200.csv
+- 수정 사항: 지정된 source_span 8개 대조·수정, X00135 근거 없는 반격불가 행 삭제 및 돌진공격 단일 효과로 재작성, X00143 리버스어택을 기호 교체와 ▼ 수치 -2로 분리, X00158 상태 해제 효과 trigger를 원문 기준 on_status_end로 확인, X00143/X00145/X00199의 ● 비용 표기를 원문 기호로 되돌리고 확인 note 추가
+- 재검토: 범위 내 effect_id 누락 없음, source_span 원문 포함 여부 확인, 주석 질문 행 제거해 CSV 12열 유지
+- Python 검증: 미실행. 실행 가능한 JavaScript 점검으로 열 수·ID 범위·source_span 포함 여부 확인
+- 결과 브랜치: chatgpt-workspace
+
+- 작업 범위: X00201–X00300 (100개)
+- 결과 파일: data/effects/result_X00201_X00300.csv
+- 분류 행 수: 177
+- other/unknown: 0 (0.0%)
+- medium: 104
+- 검증: Python 미실행. JavaScript로 12열, 100개 ID 누락 없음, source_span 원문 포함 여부 확인
+- 복합 효과는 confidence=medium 및 note=복합으로 표시. ● 비용은 원문 기호 유지 및 note에 ● 확인 필요.
+- 결과 브랜치: chatgpt-workspace
+- 다음 범위: 사용자 검토 대기 (X00301 이후 진행 금지)
