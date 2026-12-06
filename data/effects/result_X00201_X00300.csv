@@ -71,9 +71,9 @@ X00228,1,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 
 X00228,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,무소울=1,instant,high,1차 강화 카드 공통 규칙
 X00229,1,"레거시 / 자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,아이템이 아닌 아군·적군 핸드 카드,,other,transform_card,파괴된 유닛 속성에 대응하는 지정 아이템으로 교체,instant,medium,복합
 X00230,1,"뫼비우스 : AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소.",on_attack,AP ≥ 1; 적 필드 특수능력 유닛,,all_enemies,modify_stats,각각 ap/dp/hp=-(자신 유지비),persistent,medium,복합
-X00230,1,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,대상 레벨 ≤ 자신 레벨,,all_allies,grant_skill,아군·적군 필드 대상 skill=자폭공격,persistent,medium,자신 파괴시 레벨 이하인 아군 필드 유닛 전체에 자폭공격 기술 부여
-X00230,2,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,대상 레벨 ≤ 자신 레벨,,all_enemies,grant_skill,아군·적군 필드 대상 skill=자폭공격,persistent,medium,자신 파괴시 레벨 이하인 적군 필드 유닛 전체에 자폭공격 기술 부여
-X00230,3,상태부여형 섀도우오라 : ○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛,,enemy_field_unit_1,apply_status,status=망각;하급행운,n_turns:1,medium,복합; 소울 1
+X00230,2,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,대상 레벨 ≤ 자신 레벨,,all_allies,grant_skill,아군·적군 필드 대상 skill=자폭공격,persistent,medium,자신 파괴시 레벨 이하인 아군 필드 유닛 전체에 자폭공격 기술 부여
+X00230,3,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,대상 레벨 ≤ 자신 레벨,,all_enemies,grant_skill,아군·적군 필드 대상 skill=자폭공격,persistent,medium,자신 파괴시 레벨 이하인 적군 필드 유닛 전체에 자폭공격 기술 부여
+X00230,4,상태부여형 섀도우오라 : ○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛,,enemy_field_unit_1,apply_status,status=망각;하급행운,n_turns:1,medium,복합; 소울 1
 X00231,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,결계해제 상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
 X00231,2,"해당 유닛은 필드 소환시, 결계해제 상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
 X00231,3,"결계해제 상태 : 인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다.",on_status_start,인첸트카드 발동 페이즈,,slot_enchant,destroy,상태 보유 유닛 슬롯 맨 위 인첸트 1,instant,medium,복합
