@@ -87,7 +87,7 @@ X01817,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01817,3,분기공격기술부여,passive,,,equipped_unit,grant_skill,skill=분기공격,while_equipped,high,
 X01817,4,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면 AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,
 X01817,5,DP+1,passive,"상성카드=비네, 분양, 타란튤레이디",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
-X01817,6,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01817,6,+10%,passive,"상성카드=비네, 분양, 타란튤레이디",,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성 조건부 코인확률 +10%
 X01817,7,"상성카드 : 비네, 분양, 타란튤레이디",passive,,,equipped_unit,none,,,high,
 X01817,8,"하향,고정기호 영구제거",on_equip,샌드 소속 유닛 장착,,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,
 X01817,9,클랜상태 3턴 부여,on_equip,샌드 소속 유닛 장착,,equipped_unit,apply_status,status=클랜상태,n_turns:3,medium,"원문은 클랜상태 3턴 부여와 별도로 능력치 증가 범위를 AP+1~AP+4, DP+3, HP+3으로만 요약. 세부 인원별 산식은 미확정."
