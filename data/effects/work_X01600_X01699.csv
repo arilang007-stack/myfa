@@ -43,8 +43,7 @@ X01610,7,상성카드 : 불지옥의천사,passive,상성카드=불지옥의천�
 X01611,1,0,passive,,,equipped_unit,modify_stats,ap=0,while_equipped,high,
 X01611,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01611,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
-X01611,4,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
-X01611,5,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01611,4,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01612,1,+7 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+7;dp=0;hp=0,while_equipped,high,
 X01612,2,방패파괴기술부여,passive,,,equipped_unit,grant_skill,skill=방패파괴,while_equipped,high,
 X01612,3,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,persistent,high,
@@ -65,9 +64,8 @@ X01617,2,서먼파이어볼기술부여,passive,,,equipped_unit,grant_skill,skil
 X01617,3,"자신 파괴시, 아군 필드 다음 위치에 파이어볼 1 생성",on_destroy,자신 파괴,,next_ally_field_unit,create_card,card=파이어볼;count=1,instant,high,다음 위치 소환
 X01618,1,+3,passive,,,equipped_unit,modify_stats,ap=+3,while_equipped,high,
 X01618,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
-X01618,3,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
-X01618,4,워터프리즈기술부여,passive,,,equipped_unit,grant_skill,skill=워터프리즈,while_equipped,high,
-X01618,5,"자신 파괴시, 적군 유니트 중 행동가능상태인 유닛 1을 행동불능 상태로 만든다",on_destroy,자신 파괴; 행동가능상태인 적 유닛,,all_enemies,apply_status,status=행동불능;count=1,persistent,medium,행동가능 대상 중 1체 선택; 상태 지속 종료 조건은 원문 미기재
+X01618,3,워터프리즈기술부여,passive,,,equipped_unit,grant_skill,skill=워터프리즈,while_equipped,high,
+X01618,4,"자신 파괴시, 적군 유니트 중 행동가능상태인 유닛 1을 행동불능 상태로 만든다",on_destroy,자신 파괴; 행동가능상태인 적 유닛,,all_enemies,apply_status,status=행동불능;count=1,persistent,medium,행동가능 대상 중 1체 선택; 상태 지속 종료 조건은 원문 미기재
 X01619,1,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01619,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01619,3,랜드그로잉기술부여,passive,,,equipped_unit,grant_skill,skill=랜드그로잉,while_equipped,high,
