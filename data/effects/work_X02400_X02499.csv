@@ -261,3 +261,100 @@ X02480,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변�
 X02480,6,자신의 AP 절반만큼 감소(내림),on_attack,AP ≥ 2,,self,modify_stats,ap=-(AP/2 내림),this_attack,high,디바이드어택 효과
 X02480,7,감소된 수치만큼 적 필드 다음 유닛에게 데미지를 준다,on_attack,AP ≥ 2,,next_enemy_field_unit,deal_damage,damage=감소한 AP 수치,instant,high,디바이드어택 효과
 X02480,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02481,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02481,2,버닝퓨리,passive,,,equipped_unit,grant_skill,skill=버닝퓨리,while_equipped,medium,아이템 장착 중 기술 부여
+X02481,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02481,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02481,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02481,6,"적 1파괴시, 자신의 AP만큼 아군 필드 행동가능 다음 유닛 1의 AP가 증가",on_kill,적 1 파괴,,next_ally_field_unit,modify_stats,ap=+자신 AP,persistent,medium,버닝퓨리 효과; 행동가능 다음 유닛 1개
+X02481,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02482,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02482,2,워터스플래쉬,passive,,,equipped_unit,grant_skill,skill=워터스플래쉬,while_equipped,medium,아이템 장착 중 기술 부여
+X02482,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02482,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02482,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02482,6,"적 1파괴시, 아이템 미착용인 적필드 행동가능 유닛 1에게 변형된 아쿠아봄 카드를 장착시킨다",on_kill,적 1 파괴; 아이템 미착용; 행동가능,,other,equip_card,"card=변형된 아쿠아봄;stats=AP-1,DP-1,HP-1,HC+2;skill=자폭공격",instant,medium,워터스플래쉬 효과; 조건에 맞는 적 필드 유닛 1개에 장착
+X02482,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02483,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02483,2,강한재생,passive,,,equipped_unit,grant_skill,skill=강한재생,while_equipped,medium,아이템 장착 중 기술 부여
+X02483,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02483,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02483,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02483,6,공격시 자신의 체력코인 수만큼(최대3) HP증가,on_attack,,,self,modify_stats,"hp=+min(체력코인 수,3)",this_attack,medium,강한재생 효과
+X02483,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02484,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02484,2,아이언클래드,passive,,,equipped_unit,grant_skill,skill=아이언클래드,while_equipped,medium,아이템 장착 중 기술 부여
+X02484,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02484,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02484,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02484,6,자신 AP-2,on_attack,AP ≥ 2,,self,modify_stats,ap=-2,this_attack,high,아이언클래드 효과
+X02484,7,아군 핸드카드수 절반(내림) 만큼 DP/HP증가,on_attack,AP ≥ 2,,self,modify_stats,dp=+(아군 핸드 카드 수/2 내림);hp=+(아군 핸드 카드 수/2 내림),this_attack,high,아이언클래드 효과
+X02484,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02485,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02485,2,포인트블랭크,passive,,,equipped_unit,grant_skill,skill=포인트블랭크,while_equipped,medium,아이템 장착 중 기술 부여
+X02485,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02485,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02485,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02485,6,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고,on_attack,AP ≥ 2,,opponent,modify_stats,dp=-자신 AP,persistent,high,포인트블랭크 효과
+X02485,7,반격받지 않는다,on_attack,AP ≥ 2,,self,no_counterattack,,this_attack,high,포인트블랭크 효과; X02485 원문에는 DP에 막힐 때의 예외가 별도로 기재되지 않음
+X02485,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02486,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02486,2,블레스,passive,,,equipped_unit,grant_skill,skill=블레스,while_equipped,medium,아이템 장착 중 기술 부여
+X02486,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02486,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02486,5,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성,,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02486,6,아군핸드 유닛1 공방체+1,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,블레스 효과
+X02486,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,기선제압 효과
+X02487,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02487,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02487,2,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02487,3,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02488,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,high,
+X02488,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02488,3,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02488,4,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02489,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
+X02489,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02489,3,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02489,4,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02490,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
+X02490,2,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02490,3,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02491,1,+3 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=0,while_equipped,high,
+X02491,2,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02491,3,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02492,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02492,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02492,3,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02492,4,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02493,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02493,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02493,3,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02493,4,"장착시, 인커리지 상태 3턴 부여",on_equip,,,equipped_unit,apply_status,status=인커리지상태,n_turns:3,high,아이템빌드업
+X02493,5,적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가,passive,인커리지상태 보유,,self,modify_stats,ap=+(적군 필드 유닛 수-아군 필드 유닛 수);hp=+(적군 필드 유닛 수-아군 필드 유닛 수),n_turns:3,medium,인커리지상태 효과; 차이의 부호 적용 방식은 원문만으로 불명확
+X02494,1,+4 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=0,while_equipped,high,
+X02494,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02494,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02494,4,라이징좀비,passive,,,equipped_unit,grant_skill,skill=라이징좀비,while_equipped,medium,아이템 장착 중 기술 부여
+X02494,5,자신의 공체를 영구히 1 감소시킨 후,on_destroy,자신 파괴,,self,modify_stats,ap=-1;hp=-1,permanent,high,라이징좀비 효과; 원본 능력치 기준 발동
+X02494,6,좀비종족으로 변경하여(소속은 유지),on_destroy,자신 파괴,,self,change_race,race=좀비;affiliation=유지,permanent,high,라이징좀비 효과
+X02494,7,아군 핸드 빈공간 1에 재생성,on_destroy,자신 파괴,,own_player,create_card,card=자신;destination=ally_hand_empty_slot;count=1,instant,medium,라이징좀비 효과; 파괴 후 핸드에 재생성
+X02495,1,+1 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+3,while_equipped,high,
+X02495,2,헬피닉스,passive,,,equipped_unit,grant_skill,skill=헬피닉스,while_equipped,medium,아이템 장착 중 기술 부여
+X02495,3,아군 백필드 불지옥의계곡을 용암동굴입구로 변경,on_destroy,자신 파괴,,ally_backfield_terrain,transform_card,from=불지옥의계곡;to=용암동굴입구,instant,high,헬피닉스 효과
+X02495,4,아군 필드 빈 공간에 열사상태가 2턴 부여된 헬피닉스 소환,on_destroy,자신 파괴,,ally_empty_slot,create_card,card=헬피닉스;status=열사;n_turns:2;stats=3+C5/2-C2/3+C5,instant,medium,헬피닉스 소환; 원문에 제시된 소울·능력치 표기 보존
+X02496,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X02496,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02496,3,일루전미러,passive,,,equipped_unit,grant_skill,skill=일루전미러,while_equipped,medium,아이템 장착 중 기술 부여
+X02496,4,아군 핸드 빈공간 수에 따라 아군 필드 빈공간 1에 일루젼종족 유닛 소환,on_destroy,자신 파괴,,ally_empty_slot,create_card,by_hand_empty_spaces=0:환상낚시꾼(마법숙련;3+3C1/0+C1/6+C1)|1-2:미스틱세이지(기술간파;3/0+2C1/6)|3-4:워터비스트B(흡혈공격;2x2C2/0+C1/5+C1)|5-6:듀드티(초음파;6+2C2/1+C1/6),instant,medium,일루전미러 효과; 핸드 빈 공간 수별 소환 카드
+X02497,1,0 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+3,while_equipped,high,
+X02497,2,캣송,passive,,,equipped_unit,grant_skill,skill=캣송,while_equipped,medium,아이템 장착 중 기술 부여
+X02497,3,아군 백필드에 동물의휴식처가 존재하면 동물의휴식처 개수에 따라 아군 필드 다음 위치에 캣종족 유닛 소환,on_destroy,자신 파괴; 동물의휴식처 존재,,next_ally_field_unit,create_card,by_동물의휴식처_count=1:캣히어로(용맹공격;4+3C1/1-C1/4+C1)|2:와일드캣(용맹공격;3+C4/▲0/6)|3:아리에츠(7+C1/3-2C2/5+C1)|4+:아리에츠A(공포공격;▼9-2C2/0/7+C2),instant,medium,캣송 효과; 다음 위치 소환
+X02498,1,0 / ▲1 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=▲1;hp=+3,while_equipped,high,
+X02498,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02498,3,타임리커버,passive,,,equipped_unit,grant_skill,skill=타임리커버,while_equipped,medium,아이템 장착 중 기술 부여
+X02498,4,아군 소각장에 아이템이 존재하면 아군 필드 다음위치에 수리도구를 장착한 클락아울 소환,on_destroy,자신 파괴; 아군 소각장에 아이템 존재,,next_ally_field_unit,create_card,"card=클락아울;equip=수리도구;수리도구=+2/0/0,HC+2;클락아울=1+1C3/1/4+C1",instant,medium,타임리커버 효과; 다음 위치 소환
+X02499,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02499,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X02499,3,어스쇼크,passive,,,equipped_unit,grant_skill,skill=어스쇼크,while_equipped,medium,아이템 장착 중 기술 부여
+X02499,4,아군의 LP 수치에 따라 아군 필드 다음위치에 샌드소속 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,by_LP=0:바위정령C(석화공격;1+4C1/3-3C1/1+C1)|1:언더데저트(컨슘;1+C5/2/4)|2:어스킹(4+2C2/0+C2/5+C2)|3+:샌드스태츄(4+C4/*2/4+C5),instant,medium,어스쇼크 효과; 아군 LP 수치별 소환 카드
