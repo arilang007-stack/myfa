@@ -863,3 +863,54 @@ X01219,2,유지턴 2이면 슬롯 유닛 AP/HP+2,passive,슬롯 유닛이 호드
 X01219,3,유지턴 1이면 아군 백필드 유칼카의숲1 생성 무소울 영구 1 증가,passive,슬롯 유닛이 호드 종족; 인첸트 유지턴=1,,other,other,아군 백필드 유칼카의숲 생성 무소울=+1,permanent,medium,지형 생성량 변경
 X01220,1,아이템 미장착 슬롯 유닛에게 킬러나이프 장착,passive,슬롯 유닛 아이템 미장착,,self,other,item=킬러나이프,while_equipped,high,
 X01220,2,킬러나이프 장착 슬롯 유닛 아이템을 약속의검으로 교체,passive,슬롯 유닛이 킬러나이프 장착,,self,other,item=약속의검;replace=킬러나이프,while_equipped,medium,아이템 교체
+X01221,1,5레벨 이상 슬롯 유닛을 거스트윈드 마법카드로 교체,passive,슬롯 유닛 레벨≥5,,self,transform_card,거스트윈드,instant,high,
+X01221,2,슬롯 유닛 행동불능,passive,슬롯 유닛 레벨≤4,,self,apply_status,status=행동불능,instant,high,
+X01222,1,슬롯 유닛 장착 아이템 AP/HP 수치 영구 1 증가,passive,슬롯 유닛이 빛바람용병단 소속,,self,modify_stats,item AP=+1;item HP=+1,permanent,medium,아이템 능력치 변경
+X01223,1,슬롯 유닛에게 몬소드 아이템 장착,passive,슬롯 유닛 레벨>인첸트 유지턴,,self,other,item=몬소드,while_equipped,high,
+X01223,2,슬롯 유닛 아군 덱 맨 위로 이동,passive,슬롯 유닛 레벨>인첸트 유지턴,,other,move_card,슬롯 유닛→아군 덱 맨 위,instant,high,
+X01224,1,슬롯 유닛 AP/HP 감소,passive,,,self,modify_stats,ap=-(인첸트 유지턴+적 백필드 다섯번째균열 수);hp=-(인첸트 유지턴+적 백필드 다섯번째균열 수),persistent,medium,복합; 지형 수와 유지턴 합산
+X01224,2,켈락예의저주 인첸트 다음 슬롯에 복사 장착,passive,적 백필드 다섯번째균열≥1; 인첸트 유지턴≥2,,next_ally_field_unit,create_card,켈락예의저주 인첸트 복사 1장;장착,instant,medium,복사 후 장착
+X01225,1,슬롯 유닛 행동불능,passive,슬롯 유닛 레벨=1,,self,apply_status,status=행동불능,instant,high,
+X01225,2,아군 다음턴 생성 물소울 4 증가,passive,슬롯 유닛 레벨=1,,own_player,generate_soul,물 소울=+4;when=next_turn,instant,high,
+X01225,3,슬롯 유닛 AP/HP 영구 증가,passive,슬롯 유닛 레벨≥2; HP≤9,,self,modify_stats,ap=+(슬롯 유닛 레벨 절반 내림);hp=+(슬롯 유닛 레벨 절반 내림),permanent,high,
+X01226,1,슬롯 유닛 망각상태와 상급중독상태 2턴 부여,passive,슬롯 유닛에게 상태 존재,,self,apply_status,status=망각+상급중독;n_turns=2,medium,복합; 상태 2종 동시 부여
+X01226,2,슬롯 유닛 망각상태와 중급중독상태 2턴 부여,passive,슬롯 유닛에게 상태 없음,,self,apply_status,status=망각+중급중독;n_turns=2,medium,복합; 상태 2종 동시 부여
+X01227,1,슬롯 유닛 소환소울을 NCS로 변경 후 적 핸드 빈공간으로 이동,passive,슬롯 유닛 레벨 짝수,,enemy_hand_unit_one,move_card,슬롯 유닛→적 핸드 빈공간;소환소울=모두 NCS,instant,medium,복합; 소울 변경 및 이동
+X01227,2,슬롯 유닛 아군 핸드 빈공간으로 이동,passive,슬롯 유닛 레벨 홀수,,ally_hand_unit_one,move_card,슬롯 유닛→아군 핸드 빈공간,instant,high,
+X01228,1,아군 백필드 첫번째균열 지형1을 깊은동굴로 교체,passive,슬롯 유닛 레벨≥2,,other,transform_card,첫번째균열→깊은동굴,instant,high,
+X01228,2,슬롯 유닛을 아라베스크로 교체,passive,슬롯 유닛 레벨≥2,,self,transform_card,아라베스크,instant,high,
+X01229,1,슬롯 유닛 유지비 1 증가,passive,,,self,other,유지비=+1,permanent,medium,유지비 조작
+X01229,2,슬롯 유닛 HP≤9이면 유지비-1만큼 AP/HP 영구 증가,passive,슬롯 유닛 HP≤9,,self,modify_stats,ap=+(유지비-1);hp=+(유지비-1),permanent,medium,복합; 유지비 조정 후 값 참조
+X01230,1,아군 필드 맨 뒤 이와데호아 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,이와데호아 1장;status=행동가능,instant,high,
+X01230,2,아군 핸드 슬롯1 아이템 미장착 암흑 유닛에게 데스봄 장착,passive,인첸트 유지턴=0,,ally_hand_unit_1,other,item=데스봄,while_equipped,high,
+X01230,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01231,1,아군 필드 맨 뒤 유아자악트 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,유아자악트 1장;status=행동가능,instant,high,
+X01231,2,아군 핸드 슬롯1 비유닛 불속성 카드를 엘리트고블린으로 교체,passive,인첸트 유지턴=0,,ally_hand_unit_1,transform_card,엘리트고블린,instant,high,
+X01231,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01232,1,아군 필드 맨 뒤 이에브리시르 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,이에브리시르 1장;status=행동가능,instant,high,
+X01232,2,아군 핸드 슬롯1의 2레벨 이상 물속성 유닛을 분열된세력으로 교체,passive,인첸트 유지턴=0,,ally_hand_unit_1,transform_card,분열된세력,instant,high,
+X01232,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01233,1,아군 필드 맨 뒤 케브에피 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,케브에피 1장;status=행동가능,instant,high,
+X01233,2,아군 핸드 슬롯1의 2레벨 이상 숲속성 유닛을 알레르기로 교체,passive,인첸트 유지턴=0,,ally_hand_unit_1,transform_card,알레르기,instant,high,
+X01233,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01234,1,아군 필드 맨 뒤 드위모 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,드위모 1장;status=행동가능,instant,high,
+X01234,2,아군 핸드 슬롯1 금속속성 유닛을 성문열쇠로 교체,passive,인첸트 유지턴=0,,ally_hand_unit_1,transform_card,성문열쇠,instant,high,
+X01234,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01235,1,아군 필드 맨 뒤 이아레아심 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,이아레아심 1장;status=행동가능,instant,high,
+X01235,2,아군 핸드 슬롯1 아이템 미장착 대지속성 유닛에게 스콜피온꼬리 장착,passive,인첸트 유지턴=0,,ally_hand_unit_1,other,item=스콜피온꼬리,while_equipped,high,
+X01235,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01236,1,아군 필드 맨 뒤 주이브 유닛1 행동가능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,주이브 1장;status=행동가능,instant,high,
+X01236,2,아군 핸드 슬롯1 비유닛 빛속성 카드를 번개투사로 교체,passive,인첸트 유지턴=0,,ally_hand_unit_1,transform_card,번개투사,instant,high,
+X01236,3,인첸트 유지턴 1 추가 감소,passive,인첸트 유지턴=0,,self,modify_duration,duration=-1,min=1,instant,medium,유지턴 최소 1
+X01237,1,슬롯 유닛 AP/HP 인첸트 유지턴만큼 감소,passive,,,self,modify_stats,ap=-인첸트 유지턴;hp=-인첸트 유지턴,persistent,high,
+X01237,2,적 백필드 파라다이스 지형1을 가뭄은황무지로 변경,passive,인첸트 유지턴=0,,other,transform_card,파라다이스→가뭄은황무지,instant,high,
+X01237,3,적 필드 맨 뒤 심판자 유닛1 행동불능 소환,passive,인첸트 유지턴=0,,last_enemy_field_unit,create_card,심판자 1장;status=행동불능,instant,high,
+X01237,4,황무지의바람 인첸트 파괴,passive,인첸트 유지턴=0,,self,destroy,,instant,high,
+X01238,1,슬롯 유닛과 적 최고레벨 유닛1 하급저주 상태 2턴 부여,passive,슬롯 조커 소속; 슬롯 유닛 코인 수>적 최고레벨 유닛1 코인 수,,self,apply_status,status=하급저주;n_turns=2,high,
+X01238,2,슬롯 유닛과 적 최고레벨 유닛1 하급저주 상태 2턴 부여,passive,슬롯 조커 소속; 슬롯 유닛 코인 수>적 최고레벨 유닛1 코인 수,,enemy_field_unit_highest,apply_status,status=하급저주;n_turns=2,high,
+X01238,3,슬롯 유닛 하급저주 상태 2턴 부여,passive,슬롯 조커 소속; 슬롯 유닛 코인 수≤적 최고레벨 유닛1 코인 수,,self,apply_status,status=하급저주;n_turns=2,high,
+X01239,1,적 필드 유닛에게 HP 데미지,passive,슬롯 유닛이 불 속성,,all_enemies,damage,HP damage=아군 백필드 가장 많은 불 유소울 생성 지형의 생성 불 유소울 수;대상 수=슬롯 유닛 유지비 절반 올림,medium,대상 수와 피해량 별도 수치
+X01239,2,아군 백필드 피흐르는산1을 화룡의도시로 교체,passive,인첸트 유지턴=0,,other,transform_card,피흐르는산→화룡의도시,instant,high,
+X01240,1,슬롯 야수능력 유닛 언데임드 상태 2턴 부여,passive,슬롯 유닛이 야수 능력,,self,apply_status,status=언데임드;n_turns=2,high,
+X01240,2,슬롯 모비딕베이비 또는 모비딕이면 모비딕 상태 2턴 부여,passive,슬롯 유닛이 모비딕베이비 또는 모비딕,,self,apply_status,status=모비딕;n_turns=2,high,
+X01240,3,아군 최고레벨 야수 유닛1에게 고래뼈 아이템 장착,passive,인첸트 유지턴=0,,ally_field_unit_highest,other,item=고래뼈,while_equipped,high,
