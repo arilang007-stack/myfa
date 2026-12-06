@@ -19,7 +19,6 @@ X00140,2,"자신 파괴시, 아군 핸드 카드 전체 레벨 1 감소",on_dest
 X00141,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
 X00142,1,공격 이후 자신의 AP만큼 상대의 DP를 감소,on_attack,AP ≥ 2,,opponent,modify_stats,dp=-(자신 AP),persistent,high,
 X00142,2,반격받지 않는다,on_attack,AP ≥ 2; 공격시 상대 DP에 막히지 않음,,self,no_counterattack,,this_attack,high,상대 DP에 막히면 반격받음
-X00143,3,"★ 리멤브런스 상태 : 해당 상태의 남은 턴 수로 최대 3만큼 공/체가 증가하고, 상태 해제시 소멸된다. (무한턴일 경우, 3턴으로 적용).",activated,,●,self,destroy,,instant,high,상태 해제시 소멸; 무한턴은 3턴으로 적용; ● 확인 필요
 X00143,4,동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성,activated,,●,own_player,create_card,동일 이름 아이템 1장; 만능; ap=+3;hp=+3,instant,high,생성 아이템; ● 확인 필요
 X00144,1,"자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가",on_destroy,,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
 X00144,2,적 필드 솔감소기술이 아닌 특수기술 보유 유닛1에게 솔감소기술을 부여,activated,,속성 소울 2,enemy_field_unit_1,grant_skill,skill=솔감소,persistent,high,●●=속성 소울 2; ● 의미 확인 필요
