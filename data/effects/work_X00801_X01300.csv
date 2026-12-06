@@ -914,3 +914,55 @@ X01239,2,아군 백필드 피흐르는산1을 화룡의도시로 교체,passive,
 X01240,1,슬롯 야수능력 유닛 언데임드 상태 2턴 부여,passive,슬롯 유닛이 야수 능력,,self,apply_status,status=언데임드;n_turns=2,high,
 X01240,2,슬롯 모비딕베이비 또는 모비딕이면 모비딕 상태 2턴 부여,passive,슬롯 유닛이 모비딕베이비 또는 모비딕,,self,apply_status,status=모비딕;n_turns=2,high,
 X01240,3,아군 최고레벨 야수 유닛1에게 고래뼈 아이템 장착,passive,인첸트 유지턴=0,,ally_field_unit_highest,other,item=고래뼈,while_equipped,high,
+X01241,1,슬롯 애니멀 종족 유닛 AP/HP 3 증가,passive,슬롯 유닛이 애니멀 종족,,self,modify_stats,ap=+3;hp=+3,persistent,high,
+X01241,2,아군 백필드 대나무숲이 없으면 대나무숲 아닌 지형1을 대나무숲으로 교체,passive,슬롯 유닛이 애니멀 종족; 아군 백필드 대나무숲 없음,,other,transform_card,아군 백필드 대나무숲 외 지형1→대나무숲,instant,medium,대상 지형 선택 기준 불명
+X01241,3,아군 백필드 대나무숲 2장 파괴,passive,인첸트 유지턴=0,,other,destroy,아군 백필드 대나무숲 2장,instant,high,
+X01241,4,지형 이름합만큼 공체 영구 증가한 팬더1 맨뒤 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,팬더 1장;ap=hp=파괴 지형 이름 글자 수 합,instant,medium,복합; 공체 설정 및 그린그로우 기술
+X01242,1,훈련 상태 2턴 부여,passive,슬롯 유닛이 머시너리 소속; 훈련 상태 없음,,self,apply_status,status=훈련;n_turns=2,high,
+X01242,2,슬롯 유닛 유지비 영구히 2 제거,passive,슬롯 유닛이 철새용병단,,self,other,유지비=-2,permanent,medium,유지비 조작
+X01242,3,아군 필드 머시너리 소속 유닛 전체 하급스트렝스 상태 2턴 부여,passive,인첸트 유지턴=0,,all_allies,apply_status,status=하급스트렝스;n_turns=2,high,
+X01243,1,슬롯 유닛 AP/HP 1 증가,passive,,,self,modify_stats,ap=+1;hp=+1,persistent,high,
+X01243,2,슬롯 유닛 미어캣 종족이면 AP/HP 추가 1 증가,passive,슬롯 유닛이 미어캣 종족,,self,modify_stats,ap=+1;hp=+1,persistent,high,
+X01243,3,아군 백필드 깊은동굴1을 메마른대지로 교체,passive,인첸트 유지턴=0; 아군 백필드 메마른대지 없음,,other,transform_card,깊은동굴→메마른대지,instant,high,
+X01243,4,메마른대지 1 파괴,passive,인첸트 유지턴=0,,other,destroy,아군 백필드 메마른대지 1장,instant,high,
+X01243,5,아군 필드 맨뒤 와판야1 행동불능 소환,passive,인첸트 유지턴=0,,last_ally_field_unit,create_card,와판야 1장;status=행동불능,instant,high,
+X01244,1,슬롯 프리스트 소속 유닛 행동불능,passive,슬롯 유닛이 프리스트 소속,,self,apply_status,status=행동불능,instant,high,
+X01244,2,행동불능된 유닛 레벨에 따라 지정 유닛 소환 및 순교 상태 2턴 부여,passive,슬롯 유닛이 프리스트 소속,,last_ally_field_unit,create_card,레벨≤3 주시자C;4~5 악령퇴치자A;6+ 메시아;status=순교;n_turns=2,instant,medium,복합; 레벨 구간별 카드 선택
+X01244,3,아군 필드 순수한영혼 유닛 전체 AP/HP 영구 4 증가,passive,인첸트 유지턴=0,,all_allies,modify_stats,ap=+4;hp=+4,permanent,high,대상은 순수한영혼
+X01245,1,적 필드 맨뒤 유닛1에게 HP 데미지,passive,,,enemy_field_unit_last,damage,HP damage=슬롯 유닛 AP 절반 내림,instant,high,
+X01245,2,특정 유닛별 아이템 장착,passive,슬롯 유닛이 지정된 유닛(.린/성주의아들/작은성주/금고지기/코도르),,self,other,item=유닛별 지정 아이템,while_equipped,medium,복합; 카드별 개별 아이템 매핑
+X01245,3,적 필드 맨뒤 유닛1에게 추가 HP 데미지,passive,슬롯 유닛이 지정된 유닛,,enemy_field_unit_last,damage,HP damage=슬롯 유닛 AP/HP 절반 내림,instant,medium,아이템 장착 추가 효과
+X01246,1,슬롯 다크로어 소속 유닛에게 탈렌티움 아이템 장착,passive,슬롯 유닛이 다크로어 소속; 탈렌티움 미장착,,self,other,item=탈렌티움,while_equipped,high,
+X01246,2,슬롯 유닛과 동일한 유닛 원본 상태로 다음 위치 행동가능 생성,passive,슬롯 유닛이 다크로어 소속; 탈렌티움 장착,,next_ally_field_unit,create_card,슬롯 유닛 원본 복사 1장;status=행동가능,instant,medium,복사 유닛 생성
+X01246,3,마검메넬가트 인첸트 파괴,passive,슬롯 유닛이 다크로어 소속; 탈렌티움 장착,,self,destroy,,instant,high,
+X01247,1,슬롯 연합국 소속 유닛에게 탈렌티움 아이템 장착,passive,슬롯 유닛이 연합국 소속; 탈렌티움 미장착,,self,other,item=탈렌티움,while_equipped,high,
+X01247,2,슬롯 유닛과 동일한 유닛 원본 상태로 다음 위치 행동가능 생성,passive,슬롯 유닛이 연합국 소속; 탈렌티움 장착,,next_ally_field_unit,create_card,슬롯 유닛 원본 복사 1장;status=행동가능,instant,medium,
+X01247,3,세자루의검 인첸트 파괴,passive,슬롯 유닛이 연합국 소속; 탈렌티움 장착,,self,destroy,,instant,high,
+X01248,1,슬롯 크룩스교국 소속 유닛에게 탈렌티움 아이템 장착,passive,슬롯 유닛이 크룩스교국 소속; 탈렌티움 미장착,,self,other,item=탈렌티움,while_equipped,high,
+X01248,2,슬롯 유닛과 동일한 유닛 원본 상태로 다음 위치 행동가능 생성,passive,슬롯 유닛이 크룩스교국 소속; 탈렌티움 장착,,next_ally_field_unit,create_card,슬롯 유닛 원본 복사 1장;status=행동가능,instant,medium,
+X01248,3,개량형무기 인첸트 파괴,passive,슬롯 유닛이 크룩스교국 소속; 탈렌티움 장착,,self,destroy,,instant,high,
+X01249,1,적 필드 유닛1,2 공방체 코인을 모두 마이너스 코인으로 변경,passive,슬롯 유닛이 듀얼 유닛,,enemy_field_unit_1,other,AP·DP·HP 코인 모두 -,permanent,medium,기호 조작
+X01249,2,적 필드 유닛1,2 공방체 코인을 모두 마이너스 코인으로 변경,passive,슬롯 유닛이 듀얼 유닛,,enemy_field_unit_2,other,AP·DP·HP 코인 모두 -,permanent,medium,
+X01249,3,슬롯 유닛 AP/HP를 적 필드 유닛1 코인 수만큼 증가,passive,슬롯 유닛이 듀얼 아이템 장착,,self,modify_stats,ap=+적 필드 유닛1 코인 수;hp=+적 필드 유닛1 코인 수,persistent,high,
+X01250,1,적 필드 유닛1 HP 4 데미지,passive,슬롯 유닛이 듀얼 유닛,,enemy_field_unit_1,damage,HP damage=4,instant,high,
+X01250,2,적 필드 유닛2 HP 4 데미지,passive,슬롯 유닛이 듀얼 아이템 장착,,enemy_field_unit_2,damage,HP damage=4,instant,high,
+X01251,1,적 필드 유닛1에게 하급빙결 상태 3턴 부여,passive,슬롯 유닛이 듀얼 유닛; 대상 유닛 빙결 상태 없음,,enemy_field_unit_1,apply_status,status=하급빙결;n_turns=3,high,
+X01251,2,적 필드 맨뒤 유닛1에게 하급빙결 상태 3턴 부여,passive,슬롯 유닛이 듀얼 아이템 장착; 대상 유닛 빙결 상태 없음,,enemy_field_unit_last,apply_status,status=하급빙결;n_turns=3,high,
+X01252,1,적 필드 유닛1 행동불능,passive,슬롯 유닛이 듀얼 유닛,,enemy_field_unit_1,apply_status,status=행동불능,instant,high,
+X01252,2,적 필드 유닛1에게 중급망각상태 3턴 부여,passive,슬롯 유닛이 듀얼 아이템 장착,,enemy_field_unit_1,apply_status,status=중급망각;n_turns=3,high,
+X01253,1,아군 핸드 카드1을 인조거병제작으로 교체,passive,슬롯 유닛이 듀얼 유닛,,ally_hand_unit_1,transform_card,인조거병제작,instant,high,
+X01253,2,적 핸드 마법1을 장착 아이템과 동일 NCS소울 아이템으로 교체,passive,슬롯 유닛이 듀얼 아이템 장착,,enemy_hand_unit_1,transform_card,아이템 유형=장착 아이템;소울=NCS,instant,medium,복합; 아이템 변환 및 소울 지정
+X01254,1,다음턴 턴수 증가,passive,슬롯 유닛이 듀얼 유닛,,game,modify_turn,turns=+적 필드 유닛 수;when=next_turn,instant,high,
+X01254,2,적 필드 유닛1에게 턴 1의 자리수만큼 공방체 단계별 데미지,passive,슬롯 유닛이 듀얼 아이템 장착,,enemy_field_unit_1,damage,stat_damage=전투 턴 1의 자리수,instant,medium,단계별 데미지 산식 불명
+X01255,1,슬롯 유닛 AP/HP 2 증가 및 릴수 1 증가,passive,슬롯 유닛이 듀얼 유닛,,self,modify_stats,ap=+2;hp=+2;릴=+1,persistent,medium,복합; 릴 수 별도 상태값
+X01255,2,적 필드 최고 릴수 유닛 AP/HP 감소,passive,슬롯 유닛이 듀얼 아이템 장착,,enemy_field_unit_highest,modify_stats,ap=-(슬롯 유닛 릴수+2);hp=-(슬롯 유닛 릴수+2),persistent,medium,
+X01256,1,스켈톤 종족 슬롯 카드 레벨에 따라 유닛 다음 위치 소환,passive,슬롯 카드가 스켈톤 종족 카드; 레벨=1/2~3/4+,,next_ally_field_unit,create_card,레벨1=드래곤투스켈;2~3=스컬창병;4+=스컬기마병,instant,medium,복합; 유닛·마법 카드 모두 포함
+X01257,1,아군 소각장 파이어볼1 삭제,passive,슬롯 카드가 불 속성,,other,other,아군 소각장 파이어볼 1 삭제,instant,medium,소각장 카드 삭제
+X01257,2,아군 핸드 빈공간에 버닝문 1장 생성,passive,슬롯 카드가 불 속성,,ally_hand_unit_one,create_card,버닝문 1장,instant,high,
+X01257,3,아군 다음턴 생성 불소울 1 증가,passive,슬롯 카드가 불 속성; 아군 슬롯1에 인퍼노게이트 장착,,own_player,generate_soul,불 소울=+1;when=next_turn,instant,high,
+X01258,1,적 슬롯 모든 알파오션 지속턴 1 증가,passive,슬롯 유닛 유지비≥3; 적 슬롯 알파오션 존재,,other,modify_duration,duration=+1,permanent,medium,복수 알파오션 대상
+X01258,2,아군 덱 맨 위에 2번 슬롯 장착 알파오션 카드 1 생성,passive,슬롯 유닛 유지비≥3; 적 슬롯 알파오션 없음,,other,create_card,알파오션 1장;location=아군 덱 맨 위;slot=2,instant,medium,
+X01259,1,슬롯 숲속성 유닛 신록의축복 상태 부여,passive,슬롯 유닛이 숲 속성,,self,apply_status,status=신록의축복;n_turns=인첸트 유지턴,high,
+X01260,1,적 핸드 아이템 카드1을 변경된 본스피어 유닛으로 교체,passive,적 핸드 아이템 카드 존재,,enemy_hand_unit_1,transform_card,변경된 본스피어;소울=모두 금속,instant,medium,아이템이 없으면 발동 안 함
+X01260,2,슬롯 카드를 본스피어 원본으로 교체,passive,적 핸드 아이템 카드 존재,,self,transform_card,본스피어 원본,instant,high,
+X01260,3,슬롯 카드 행동불능,passive,적 핸드 아이템 카드 존재,,self,apply_status,status=행동불능,instant,high,
