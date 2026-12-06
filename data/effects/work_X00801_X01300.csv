@@ -224,3 +224,46 @@ X00899,2,슬롯 유닛 적 필드 맨 앞으로 이동,passive,슬롯 유닛 레
 X00899,3,예배당 인첸트를 적 슬롯1로 이동,passive,슬롯 유닛 레벨 > 예배당 인첸트 유지턴,,other,move_card,예배당 인첸트→적 슬롯 1,instant,high,
 X00900,1,적 필드 유닛1 DP 감소,passive,슬롯 카드가 마법,,enemy_field_unit_1,modify_stats,dp=-(슬롯 마법 레벨),persistent,high,
 X00900,2,적 필드 유닛 1 HP 데미지,passive,슬롯 카드가 유닛,,enemy_field_unit_1,damage,HP damage=슬롯 유닛 유지비,instant,high,
+X00901,1,어둑선 상태 2턴간 부여,passive,슬롯 유닛이 암흑 속성,,self,apply_status,status=어둑선;n_turns=2,high,
+X00901,2,버려진연구소 카드 적군 필드 1번 슬롯으로 이동,passive,슬롯 유닛이 암흑 속성,,enemy_field_unit_1,move_card,버려진연구소 인첸트→적군 필드 1번 슬롯,instant,high,
+X00901,3,하급중독상태 2턴간 부여,passive,슬롯 유닛이 암흑 속성이 아님,,self,apply_status,status=하급중독;n_turns=2,high,
+X00901,4,버려진연구소 카드 적군 필드 1번 슬롯으로 이동,passive,슬롯 유닛이 암흑 속성이 아님,,enemy_field_unit_1,move_card,버려진연구소 인첸트→적군 필드 1번 슬롯,instant,high,
+X00902,1,슬롯 유닛의 AP를 0으로 설정,passive,,,self,set_stats,ap=0,persistent,high,
+X00902,2,변경된 AP 수치 절대값만큼 적 필드 유닛 1,2 AP 증가,passive,,,enemy_field_unit_1,modify_stats,ap=+abs(변경 전 AP),persistent,medium,두 적 유닛 각각 적용
+X00902,3,변경된 AP 수치 절대값만큼 적 필드 유닛 1,2 AP 증가,passive,,,enemy_field_unit_2,modify_stats,ap=+abs(변경 전 AP),persistent,medium,
+X00903,1,동일한 카드 1을 아군 핸드 빈 공간1에 생성,passive,슬롯 불 속성 마법; 유니크 등급 아님; 카드 레벨 < 아군 남은 불 유소울,,ally_hand_unit_one,create_card,슬롯 마법 복사 1장,instant,medium,핸드 빈 공간 1에 생성
+X00904,1,슬롯 마법 카드를 피닉스 카드로 교체,passive,슬롯 카드가 마법,,self,transform_card,피닉스;ap=마법 이름 글자 수;hp=마법 이름 글자 수;level=마법 레벨(전부 유소울),instant,medium,복합; 능력치와 레벨이 원본 마법값에 연동
+X00905,1,적 필드 유닛에게 HP 데미지,passive,,,all_enemies,damage,HP damage=슬롯 유닛 DP;대상 수=슬롯 유닛 DP,instant,medium,대상 수 및 피해량 모두 DP 수치
+X00906,1,동일한 유닛 1을 아군 필드 다음 위치에 소환,passive,슬롯 유닛이 리자드 종족,,next_ally_field_unit,create_card,슬롯 유닛 복사 1장,instant,high,
+X00906,2,슬롯 리자드 종족 유닛에게 중급불안정 상태 2턴간 부여,passive,슬롯 유닛이 리자드 종족,,self,apply_status,status=중급불안정;n_turns=2,high,
+X00907,1,자신의 이름수-1만큼 공방체 증가,passive,슬롯 유닛이 숲 속성 장비 또는 마법 능력,,self,modify_stats,ap=+(이름 글자 수-1);dp=+(이름 글자 수-1);hp=+(이름 글자 수-1),persistent,medium,세 능력치 동일 수치
+X00907,2,데스상태 1턴간 부여,passive,슬롯 유닛이 숲 속성 장비 또는 마법 능력,,self,apply_status,status=데스;n_turns=1,high,
+X00908,1,적 필드 유닛에게 HP데미지,passive,슬롯 유닛이 드루이드 소속,,all_enemies,damage,HP damage=적 핸드 드루이드 소속 유닛 카드 수;대상 수=인첸트 유지턴,medium,대상별 데미지 수치는 적 핸드 드루이드 수
+X00909,1,적 필드 마법 1 파괴,passive,슬롯 유닛이 금속 속성 장비 능력; 적 필드 마법 1 레벨 < 슬롯 유닛 레벨 절반(올림),,other,destroy,적 필드 마법 1,instant,high,
+X00909,2,다음턴 적군 생성 무소울 증가,passive,슬롯 유닛이 금속 속성 장비 능력; 적 필드 마법 1 레벨 < 슬롯 유닛 레벨 절반(올림),,enemy_player,generate_soul,무소울=+파괴된 마법 레벨;when=next_turn,instant,high,
+X00910,1,슬롯 유닛 공방체+1,passive,슬롯 카드가 금속 유닛,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
+X00910,2,적 필드 유닛1 AP,DP 각각 2 감소,passive,슬롯 카드가 금속 마법,,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,persistent,high,
+X00911,1,적 슬롯 1,2에 위치한 유닛에게 HP 데미지,passive,슬롯 유닛이 장비 능력,,enemy_field_unit_1,damage,HP damage=아군 핸드 헬시리온 소속 유닛 1의 레벨,instant,medium,두 슬롯 각각 적용
+X00911,2,적 슬롯 1,2에 위치한 유닛에게 HP 데미지,passive,슬롯 유닛이 장비 능력,,enemy_field_unit_2,damage,HP damage=아군 핸드 헬시리온 소속 유닛 1의 레벨,instant,medium,
+X00912,1,슬롯 유닛 공체 코인 수치가 이름수만큼 영구히 증가,passive,,,self,modify_stats,AP coin=+(이름 글자 수);HP coin=+(이름 글자 수),permanent,medium,코인 수치 변동
+X00912,2,코인 갯수를 모두 1개로 변경,passive,,,self,other,AP·HP 코인 개수=1,permanent,medium,코인 개수 조작
+X00913,1,아내의기도 카드로 교체,passive,슬롯 마법 카드 레벨 ≤ 적 필드 빛 속성 유닛 수,,self,transform_card,아내의기도,instant,medium,원문 줄바꿈으로 카드명 분절됨
+X00913,2,슬롯 카드 행동불능,passive,슬롯 카드가 유닛; 레벨 ≤ 적 필드 빛 속성 유닛 수,,self,apply_status,status=행동불능,instant,high,
+X00913,3,아군 다음턴 생성 무소울 증가,passive,,,own_player,generate_soul,무소울=+슬롯 카드 레벨;when=next_turn,instant,high,
+X00914,1,행운의증표로 교체,passive,슬롯 카드가 유닛; 슬롯 카드가 빛 유소울 보유,,self,transform_card,행운의증표,instant,high,
+X00914,2,아군 필드 맨 뒤에 골든램 카드 소환,passive,슬롯 카드가 유닛; 슬롯 카드가 빛 유소울 보유,,last_ally_field_unit,create_card,골든램 1장,instant,high,
+X00915,1,아군 적군 필드 유닛 전체 파괴,passive,슬롯 카드가 마법; 적 핸드 카드 수 ≥ 파괴할 유닛 수,,all_units,destroy,,instant,medium,적 핸드 카드 부족 시 파괴 효과 미발동
+X00915,2,파괴된 만큼 적 핸드카드 소각,passive,슬롯 카드가 마법; 적 핸드 카드 수 ≥ 파괴할 유닛 수,,other,other,적 핸드 카드 소각 수=파괴된 유닛 수,instant,medium,소각은 허용 operation에 없음
+X00915,3,파괴된 아군 유닛수 만큼 아군 LP증가,passive,슬롯 카드가 마법; 적 핸드 카드 수 ≥ 파괴할 유닛 수,,own_player,other,LP=+파괴된 아군 유닛 수,instant,medium,LP 변경은 허용 operation에 없음
+X00916,1,슬롯 스피릿 종족 유닛 파괴,passive,슬롯 유닛이 스피릿 종족,,self,destroy,,instant,high,
+X00916,2,아군 필드 다음 위치에 스피릿 유닛 최대 2장 소환,passive,슬롯 유닛이 스피릿 종족,,next_ally_field_unit,create_card,count=min(2,아군 핸드 카드 수);ap=아군 핸드 카드 수;hp=아군 핸드 카드 수;level=파괴된 유닛 레벨 절반(올림);coins=all_plus,instant,medium,복합; 소환 유닛 능력치·레벨 설정
+X00917,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00917,2,적 필드 유닛은 무소울 수 만큼 AP/HP감소,passive,,,all_enemies,modify_stats,ap=-(슬롯 유닛 무소울 수);hp=-(슬롯 유닛 무소울 수),persistent,medium,대상 수=슬롯 유닛 유소울 수
+X00917,3,아군 필드 유닛 전체는 슬롯유닛의 무소울 수만큼 AP감소,passive,,,all_allies,modify_stats,ap=-(슬롯 유닛 무소울 수),persistent,high,
+X00918,1,자신의 이름 수만큼 AP증가,passive,슬롯 유닛이 뮤턴트 종족,,self,modify_stats,ap=+(이름 글자 수),persistent,high,
+X00918,2,아군 핸드 빈공간 1에 오르고 카드 1 생성,passive,슬롯 유닛이 뮤턴트 종족,,ally_hand_unit_one,create_card,오르고 1장,instant,medium,오르그 카드 설명을 카드명으로 확인해야 함
+X00919,1,아군 다음턴 생성 무소울 증가,passive,슬롯 유닛이 물 속성,,own_player,generate_soul,무소울=+슬롯 유닛 유소울 수;when=next_turn,instant,high,
+X00919,2,적 다음턴 생성 무소울 감소,passive,슬롯 유닛이 물 속성,,enemy_player,generate_soul,무소울=-(슬롯 유닛 무소울 수);when=next_turn,instant,high,
+X00920,1,슬롯 유닛 유지비 1 영구히 제거,passive,슬롯 유닛이 파이레트 소속,,self,other,유지비=-1,permanent,medium,유지비 조작은 허용 operation에 없음
+X00920,2,아군 필드 맨 뒤에 맘몬 유닛 1 소환,passive,슬롯 유닛이 파이레트 소속,,last_ally_field_unit,create_card,맘몬 1장,instant,high,
+X00920,3,해당 인첸트 다음 슬롯으로 이동,passive,슬롯 유닛이 파이레트 소속,,next_ally_field_unit,move_card,해룡섬의마을 인첸트→다음 슬롯,instant,high,
