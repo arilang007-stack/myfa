@@ -72,3 +72,16 @@
 - 복합 효과는 confidence=medium 및 note=복합 또는 구체적 불확실 사유 기록. X00388은 원문 잘림으로 unknown 처리
 - 결과 브랜치: chatgpt-workspace
 - 다음 범위: 사용자 검토 대기 (X00401 이후 진행 금지)
+
+
+- 작업 범위: X00401–X00500 (100개)
+- 결과 파일: data/effects/result_X00401_X00500.csv
+- 분류 행 수: 214
+- other/unknown: 3 (1.40%)
+- medium: 97
+- 자체 점검: Python 미실행. JavaScript로 CSV 12열, 100개 effect_id 누락 없음, 허용 trigger/target/operation, source_span 원문 포함 여부 확인. 오류 0건.
+- 복합 효과는 confidence=medium 및 note에 복합/불확실 사유 기록. 질문 목록은 결과 CSV 끝에 첨부.
+- 상태: 제출, 사용자 검토 대기
+- 날짜: 2026-12-06
+- 결과 브랜치: chatgpt-workspace (main 수정 없음)
+- 다음 범위: 사용자 검토 승인 후 진행
