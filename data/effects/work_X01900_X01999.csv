@@ -121,12 +121,12 @@ X01927,1,0 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equip
 X01927,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01927,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01927,4,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,
-X01927,5,적군이 아군보다 이하 레벨인 경우 상대 AP로 인한 데미지를 1 덜 받는다,on_defend,적 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,medium,상대 AP로 인한 피해 1 감소
+X01927,5,적군이 아군보다 이하 레벨인 경우 상대 AP로 인한 데미지를 1 덜 받는 다.,on_defend,적 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,medium,상대 AP로 인한 피해 1 감소
 X01928,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X01928,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01929,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
 X01929,2,용의권능기술부여,passive,,,equipped_unit,grant_skill,skill=용의권능,while_equipped,high,
-X01929,3,"적 1 파괴시, 적 필드 행동가능 다음 유닛 1은 행동불능",적 유닛 1 파괴,next_enemy_field_unit,,apply_status,status=행동불능;count=1,persistent,medium,적 필드에서 행동가능한 다음 유닛 1체,
+X01929,3,"적군 1 파괴시, 적 필드 행동가능 다음 유닛 1은 행동불능",on_kill,적군 1 파괴시,,next_enemy_field_unit,apply_status,status=행동불능;count=1,persistent,medium,적 필드에서 행동가능한 다음 유닛 1체
 X01929,4,마일리지상점이동,passive,,,equipped_unit,none,,,high,
 X01929,5,DP+1,passive,상성카드=용인,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
 X01929,6,상성카드 : 용인,passive,,,equipped_unit,none,,,high,
@@ -250,7 +250,7 @@ X01963,4,AP/HP+2,passive,상성카드=왕가의조언자,,equipped_unit,modify_s
 X01963,5,상성카드 : 왕가의조언자,passive,,,equipped_unit,none,,,high,
 X01964,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X01964,2,은사의가르침기술부여,passive,,,equipped_unit,grant_skill,skill=은사의가르침,while_equipped,high,
-X01964,3,"적 1파괴시, 아군 핸드 유닛 1에게 카네이션(아이템)을 장착한다",on_kill,적 유닛 1 파괴,,ally_hand_unit_one,equip_card,card=카네이션;type=아이템,instant,medium,아군 핸드 유닛 1체에 카네이션 장착
+X01964,3,"적 1파괴시, 아군 핸드 유닛 1에게 ""카네이션(아이템)""을 장착한다.",on_kill,적 유닛 1 파괴,,ally_hand_unit_one,equip_card,card=카네이션;type=아이템,instant,medium,아군 핸드 유닛 1체에 카네이션 장착
 X01965,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X01965,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
 X01965,3,AC-1,passive,,,equipped_unit,other,AC=-1,while_equipped,low,AC 의미 미확정
@@ -283,15 +283,15 @@ X01971,2,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 �
 X01972,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01972,2,=3,passive,,,equipped_unit,set_stats,dp=3,while_equipped,high,
 X01972,3,용의서약기술부여,passive,,,equipped_unit,grant_skill,skill=용의서약,while_equipped,high,
-X01972,4,"자신 파괴시, 적군 행동가능 다음 유닛 1의 AP=0",자신 파괴,next_enemy_field_unit,,set_stats,ap=0,instant,medium,적 필드 행동가능 다음 유닛 1체,
+X01972,4,"자신 파괴시, 적군 행동가능 다음 유닛 1의 AP=0",on_destroy,자신 파괴,,next_enemy_field_unit,set_stats,ap=0,instant,medium,적 필드 행동가능 다음 유닛 1체
 X01972,5,AP+1,passive,상성카드=용인,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01972,6,상성카드 : 용인,passive,,,equipped_unit,none,,,high,
 X01973,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X01973,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01973,3,용의권능,passive,,,equipped_unit,grant_skill,skill=용의권능,while_equipped,high,
 X01973,4,용의서약,passive,,,equipped_unit,grant_skill,skill=용의서약,while_equipped,high,
-X01973,5,"적 1 파괴시, 적 필드 행동가능 다음 유닛 1은 행동불능",적 유닛 1 파괴,next_enemy_field_unit,,apply_status,status=행동불능;count=1,persistent,medium,적 필드 행동가능 다음 유닛 1체,
-X01973,6,"자신 파괴시, 적군 행동가능 다음 유닛 1의 AP=0",자신 파괴,next_enemy_field_unit,,set_stats,ap=0,instant,medium,적 필드 행동가능 다음 유닛 1체,
+X01973,5,"적 1 파괴시, 적 필드 행동가능 다음 유닛 1은 행동불능",on_kill,적 유닛 1 파괴,,next_enemy_field_unit,apply_status,status=행동불능;count=1,persistent,medium,적 필드 행동가능 다음 유닛 1체
+X01973,6,"자신 파괴시, 적군 행동가능 다음 유닛 1의 AP=0",on_destroy,자신 파괴,,next_enemy_field_unit,set_stats,ap=0,instant,medium,적 필드 행동가능 다음 유닛 1체
 X01973,7,HP+1,passive,상성카드=용인,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01973,8,상성카드 : 용인,passive,,,equipped_unit,none,,,high,
 X01974,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
@@ -326,7 +326,7 @@ X01980,6,HC-1,passive,상성카드=예비신부,,equipped_unit,other,HC=-1,while
 X01980,7,상성카드 : 예비신부,passive,,,equipped_unit,none,,,high,
 X01981,1,+1 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+3,while_equipped,high,
 X01981,2,증오능력부여,passive,,,equipped_unit,grant_skill,skill=증오능력,while_equipped,high,
-X01981,3,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,자신 파괴,next_enemy_field_unit,,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,적 필드 다음 유닛 1체의 능력치 감소,
+X01981,3,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,자신 파괴,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,적 필드 다음 유닛 1체의 능력치 감소
 X01982,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X01982,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01982,3,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
@@ -382,7 +382,7 @@ X01997,2,DC-2,passive,,,equipped_unit,other,DC=-2,while_equipped,low,DC 의미 �
 X01998,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X01998,2,HC+2,passive,,,equipped_unit,other,HC=+2,while_equipped,low,HC 의미 미확정
 X01998,3,자폭공격기술부여,passive,,,equipped_unit,grant_skill,skill=자폭공격,while_equipped,high,
-X01998,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
+X01998,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
 X01998,5,공격후 소멸,on_attack,자폭공격 발동,,self,destroy,,instant,medium,공격 후 자신 파괴
 X01999,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X01999,2,AC+2,passive,,,equipped_unit,other,AC=+2,while_equipped,low,AC 의미 미확정
