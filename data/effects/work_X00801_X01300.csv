@@ -718,3 +718,35 @@ X01138,1,슬롯 유닛을 적 핸드 유닛으로 복사 교체,passive,슬롯 �
 X01139,1,슬롯 마법 파괴,passive,,,self,destroy,,instant,high,
 X01139,2,파괴된 마법 레벨 절반(올림)만큼 좀비의습격 마법 아군 필드 다음 위치에 소환,passive,슬롯 마법 파괴 성공,,next_ally_field_unit,create_card,count=파괴된 마법 레벨 절반 올림;card=좀비의습격,instant,high,
 X01140,1,적 필드 유닛1 파괴,passive,abs(슬롯 유닛 레벨-인첸트 유지턴)≥적 필드 유닛1 이름 글자 수,,enemy_field_unit_1,destroy,,instant,high,
+X01141,1,슬롯 유닛 DP에 고정기호 영구 부여,passive,슬롯 유닛 이름 6글자; DP에 기호 없음,,self,other,symbol=고정 on DP,permanent,medium,기호 조작
+X01141,2,슬롯 유닛 AP/HP를 인첸트 유지턴+1만큼 증가,passive,슬롯 유닛 이름 6글자; DP에 기호 없음,,self,modify_stats,ap=+(인첸트 유지턴+1);hp=+(인첸트 유지턴+1),persistent,high,
+X01142,1,슬롯 유닛 HP 데미지,passive,,,self,damage,HP damage=인첸트 유지턴,instant,high,
+X01142,2,슬롯 유닛 유지비를 인첸트 유지턴만큼 제거,passive,,,self,other,유지비=-(인첸트 유지턴),permanent,medium,유지비 조작
+X01143,1,적 핸드 유닛1을 아군 필드 다음 위치에 복사 소환,passive,슬롯 물속성 마법과 레벨 동일한 적 핸드 유닛 존재; 아군 필드 유닛 전부 머메이드 아님,,next_ally_field_unit,create_card,적 핸드 유닛 복사 1장,instant,medium,복사 생성
+X01143,2,적 핸드 마법 또는 유닛1을 아군 필드 다음 위치에 복사 소환,passive,아군 필드 유닛 전체 머메이드; 슬롯 물속성 마법 레벨 이상인 적 핸드 마법·유닛 존재,,next_ally_field_unit,create_card,조건에 맞는 적 핸드 카드 복사 1장,instant,medium,대상 선택 기준 불명
+X01144,1,슬롯 유닛 AP를 0으로 설정,passive,슬롯 유닛 HP 짝수,,self,set_stats,ap=0,persistent,high,
+X01145,1,슬롯 유닛 공방체 2 증가,passive,슬롯 유닛과 적 필드 유닛1 능력 동일,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,high,
+X01145,2,슬롯 유닛 공방체 1 감소,passive,슬롯 유닛과 적 필드 유닛1 능력 다름,,self,modify_stats,ap=-1;dp=-1;hp=-1,persistent,high,
+X01146,1,슬롯 숲속성 마법을 핸드로 이동,passive,슬롯 카드가 숲 속성 마법,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드,instant,high,
+X01146,2,아군 백필드 푸른초원 지형1을 고대의정글로 교체,passive,슬롯 카드가 숲 속성 마법; 푸른초원 존재,,other,transform_card,아군 백필드 푸른초원1→고대의정글,instant,high,푸른초원 없어도 핸드 이동은 적용
+X01147,1,슬롯 유닛 HP 2 증가,passive,슬롯 유닛이 머시너리 소속,,self,modify_stats,hp=+2,persistent,high,
+X01147,2,슬롯 유닛 소속을 머시너리로 영구 변경,passive,슬롯 유닛이 머시너리 소속 아님,,self,other,소속=머시너리,permanent,medium,소속 변경
+X01148,1,슬롯 유닛 속박 상태 3턴 부여,passive,슬롯 유닛이 마법 능력,,self,apply_status,status=속박;n_turns=3,high,
+X01149,1,슬롯 카드와 동일 레벨인 아군 핸드 마법·인첸트 카드1 소각,passive,,,other,other,아군 핸드 마법·인첸트 카드1 소각;level=슬롯 카드 레벨,instant,medium,소각은 허용 operation에 없음
+X01150,1,슬롯 대지 속성 마법 파괴,passive,슬롯 카드가 대지 속성 마법,,self,destroy,,instant,high,
+X01150,2,파괴된 마법 레벨 절반(올림)만큼 아군 백필드 빈공간에 메마른대지 소환,passive,슬롯 카드가 대지 속성 마법,,other,create_card,count=파괴된 마법 레벨 절반 올림;card=메마른대지;location=아군 백필드 빈공간,instant,high,
+X01151,1,슬롯 유닛 장착 아이템을 핸드로 이동,passive,슬롯 유닛이 아이템 장착,,ally_hand_unit_one,move_card,장착 아이템→아군 핸드,instant,high,
+X01151,2,슬롯 유닛을 천상의기사로 교체,passive,슬롯 유닛이 아이템 장착,,self,transform_card,천상의기사;ap=hp=인첸트 유지턴,instant,medium,복합; 능력치 영구 증가
+X01152,1,슬롯 빛속성 카드를 적 핸드 마법1과 동일하게 복사 교체,passive,슬롯 카드가 빛 속성; 적 핸드 마법 존재,,self,transform_card,적 핸드 마법1 복사,instant,medium,복사 교체
+X01153,1,슬롯 유닛 AP/HP 3 증가,passive,슬롯 유닛이 저주공격 기술,,self,modify_stats,ap=+3;hp=+3,persistent,high,
+X01153,2,슬롯 유닛에게 저주공격 기술 영구 부여,passive,슬롯 유닛이 저주공격 기술 아님,,self,other,ability=저주공격,permanent,medium,특수능력 부여
+X01154,1,슬롯 유닛을 위치캣으로 교체,passive,슬롯 유닛에게 상태 부여됨,,self,transform_card,위치캣,instant,high,
+X01155,1,2레벨 이상 슬롯 유닛을 루비목걸이 장착 메이의수호병으로 교체,passive,슬롯 유닛 레벨≥2,,self,transform_card,메이의수호병;item=루비목걸이,instant,high,
+X01156,1,슬롯 유닛 HP를 1로 설정,passive,슬롯 유닛 HP≥50,,self,set_stats,hp=1,persistent,high,
+X01157,1,슬롯 유닛 파괴,passive,슬롯 유닛 HP 짝수,,self,destroy,,instant,high,
+X01157,2,슬롯 유닛 AP/HP 3 증가,passive,슬롯 유닛 HP 홀수,,self,modify_stats,ap=+3;hp=+3,persistent,high,
+X01158,1,슬롯 유닛과 능력이 동일한 아군 핸드 유닛 전체 유지비 영구 2 증가,passive,,,all_ally_hand_units,other,유지비=+2,permanent,medium,유지비 조작
+X01159,1,슬롯 유닛 장착 아이템 파괴,passive,,,self,other,장착 아이템 파괴,instant,medium,아이템 파괴
+X01159,2,파괴된 아이템 이름 수가 공체 수치인 독두꺼비를 아군 필드 맨 뒤 소환,passive,,,last_ally_field_unit,create_card,독두꺼비 1장;ap=hp=파괴 아이템 이름 글자 수,instant,medium,복합; 공체 수치 설정
+X01160,1,슬롯 숲속성 유닛 코인 전체 제거,passive,슬롯 유닛이 숲 속성,,self,other,코인 전체 제거,permanent,medium,코인 제거
+X01160,2,제거한 코인 수만큼 슬롯 유닛 AP/HP 증가,passive,슬롯 유닛이 숲 속성,,self,modify_stats,ap=+제거한 코인 수;hp=+제거한 코인 수,persistent,high,
