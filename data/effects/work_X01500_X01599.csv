@@ -204,7 +204,7 @@ X01551,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버�
 X01552,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
 X01552,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01552,3,집단공격기술,passive,,,equipped_unit,grant_skill,skill=집단공격,while_equipped,high,
-X01552,4,공격시 아군 필드에 동일한 유니트가 있으면 그 수만큼 AP 상승,on_attack,아군 필드에 동일한 유닛이 있음,,self,modify_stats,ap=+(동일 유닛 수),this_attack,medium,동일 유닛 수의 자신 포함 여부는 원문만으로 불명
+X01552,4,공격시 아군 필드에 동일한 유니트가 있으면 그 수만큼 AP 상승,on_attack,아군 필드에 동일한 유닛이 있음,,self,modify_stats,ap=+(동일 유닛 수),this_attack,medium,동일 유닛 수 산정에 장착 유닛 자신을 포함하는지 원문만으로 불명
 X01553,1,=5,passive,,,equipped_unit,set_stats,ap=5,while_equipped,high,
 X01553,2,-2,passive,,,equipped_unit,modify_stats,dp=-2,while_equipped,high,
 X01553,3,=4,passive,,,equipped_unit,set_stats,hp=4,while_equipped,high,
@@ -389,3 +389,8 @@ X01599,1,=6,passive,,,equipped_unit,set_stats,ap=6,while_equipped,high,
 X01599,2,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01599,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01599,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,듀얼 유닛 또는 아이템 카드가 핸드에서 소각장으로 버려짐,,own_player,generate_soul,type=소환 소울에 구성된 유소울;count=속성별 1,instant,medium,
+# 확인 필요: C, AC, DC, HC 기호의 정확한 의미 (X01517, X01525, X01526, X01546, X01554, X01557, X01558, X01566, X01584, X01588, X01596).
+# 확인 필요: X01566의 효과문 상태명 '콜랜상태'와 능력_규칙설명 '클랜상태' 표기 불일치.
+# 확인 필요: X01552 집단공격의 동일 유닛 수에 장착 유닛 자신이 포함되는지.
+# 확인 필요: X01593 기술봉쇄의 '일반기술'이 일반공격과 동일한 기술인지.
+# 확인 필요: X01597의 '소멸'이 엔진에서 파괴와 동일하게 처리되는지.
