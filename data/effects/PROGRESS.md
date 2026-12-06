@@ -263,3 +263,17 @@
 - 상태: 1차 분류 제출, 사용자 검토 대기. 일부 복합 효과의 처리 순서·세부 산식 확인 필요.
 - 날짜: 2026-12-06
 - 브랜치: chatgpt-workspace (main 수정 없음)
+
+## X00801–X01300 재검토 및 1차 수정 (2026-12-06)
+- 결과 파일: `data/effects/result_X00801_X01300.csv`
+- 작업 브랜치: `chatgpt-workspace` (main 수정 없음)
+- 원본: main의 `effects_unique.csv`; 분류 기준: main의 마스터 지시서, 작업시작 안내, 분류 가이드 및 pilot 예시 재확인
+- 재분류/수정: 허용 operation에 있는 `grant_skill`, `replace_skill`, `equip_rule`, `modify_upkeep`, `modify_coin`, `remove_symbol`, `flip_symbol`, `change_affiliation`, `destroy` 등을 원문 의미에 맞게 적용. 단순 기호 부여는 `flip_symbol`이 아니라 허용 operation에 대응값이 없어 `other` 유지.
+- target 수정: 명시적 적/아군 핸드 유닛, 맨 앞/맨 뒤/다음 슬롯, 소각장 대상 등을 원문에서 확인해 허용 target으로 수정. 핸드의 마법·아이템·일반 카드처럼 유닛이 아닌 카드는 `ally_hand_unit_one`/`enemy_hand_unit_one`로 잘못 분류하지 않고 `other`로 복구.
+- 복합 효과 분리: X00852, X00963, X01174, X01279 및 X01294–X01298/X01300 등 복합 동작을 별도 행으로 분리. 양 진영 대상은 `all_allies`/`all_enemies` 또는 플레이어별 target으로 분리.
+- 수정 후 데이터 행: 1,089행 / effect_id 500개 전부 포함.
+- 자체 점검: JavaScript CSV 파서로 헤더 및 모든 데이터 행 12열, 범위 ID 누락 없음, 허용 enum 오류 0건, source_span 원문 포함 불일치 0건 확인. Python 검증 미실행.
+- other/unknown: trigger 0, target 131, operation 90. 하나 이상의 분류 열에 other/unknown이 있는 행은 199/1,089 (18.27%)로 10% 기준을 아직 충족하지 못함. 허용 목록에 없는 카드 구역·턴/유지턴·LP·소울 종류 변환·종족 변경 등의 후보를 결과 CSV 끝 질문 목록에 기록.
+- confidence=medium: 447행.
+- 상태: 1차 재검토 수정 제출. 10% 기준 및 허용값 추가 후보에 대한 사용자 확인이 필요한 미완료 상태이며 승인본 아님.
+- CSV 수정 커밋: `bac3247e63998611213f4d4a7a616bd596c8360c`
