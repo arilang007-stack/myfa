@@ -58,7 +58,7 @@ X01914,4,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에
 X01915,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
 X01915,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01915,3,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정
-X01916,1,+2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X01916,1,+2 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
 X01916,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X01916,3,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정
 X01916,4,AP/HP+1,passive,"상성카드=용대학생, 용수험생",,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
@@ -75,10 +75,9 @@ X01918,3,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공�
 X01918,4,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 추가 데미지
 X01918,5,"AP+1,HP+1",passive,상성카드=히드라,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
 X01918,6,상성카드 : 히드라,passive,,,equipped_unit,none,,,high,
-X01919,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01919,1,+1 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
 X01919,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
-X01919,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
-X01919,4,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
-X01919,5,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
-X01919,6,"AP+1,HP+1",passive,상성카드=시서펜트,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
-X01919,7,상성카드 : 시서펜트,passive,,,equipped_unit,none,,,high,
+X01919,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01919,4,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01919,5,"AP+1,HP+1",passive,상성카드=시서펜트,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
+X01919,6,상성카드 : 시서펜트,passive,,,equipped_unit,none,,,high,
