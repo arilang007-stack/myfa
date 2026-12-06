@@ -1,11 +1,11 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X02500,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
-X02500,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02500,2,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02500,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
 X02500,4,글리터윈드,passive,,,equipped_unit,grant_skill,skill=글리터윈드,while_equipped,medium,아이템 장착 중 기술 부여
 X02500,5,적군 핸드 1번 카드의 속성에 따라 아군 필드 다음 위치에 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,"by_enemy_hand_card_1_attribute=암,불,물,대지:악령퇴치자B(●●●○○;기선제압;2+3C2/0=C1/6+C1);숲,금속,빛,무:빛의무녀(●●○○;3+2C2/0/6)",instant,medium,글리터윈드 효과; 다음 위치 소환
 X02501,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
-X02501,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
+X02501,2,AC+2,passive,,,equipped_unit,other,AC=+2,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02501,3,중급생명회복 상태를 무한턴 부여,on_equip,장착 유닛 속성=무; 소속=위치,,equipped_unit,apply_status,status=중급생명회복,permanent,medium,'위치 소속'을 소속값으로 해석했으나 정확한 분류 기준은 확인 필요
 X02501,4,중급생명회복 상태(HP+2),passive,중급생명회복 상태 보유,,equipped_unit,modify_stats,hp=+2,permanent,high,중급생명회복 상태 효과
 X02502,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
@@ -24,7 +24,7 @@ X02505,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 �
 X02505,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=그레미어,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
 X02505,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02506,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
-X02506,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,능력치 약어 의미 미확정
+X02506,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02506,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
 X02506,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
 X02506,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
@@ -42,7 +42,7 @@ X02507,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 �
 X02507,8,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=머메이드,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
 X02507,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02508,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
-X02508,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,능력치 약어 의미 미확정
+X02508,2,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02508,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
 X02508,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
 X02508,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
@@ -59,7 +59,7 @@ X02509,6,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 �
 X02509,7,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=머시너리,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
 X02509,8,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02510,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02510,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,능력치 약어 의미 미확정
+X02510,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02510,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
 X02510,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
 X02510,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
@@ -80,32 +80,32 @@ X02512,2,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 �
 X02512,3,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=아티팩트,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02512,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02513,1,+2 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+2,while_equipped,high,
-X02513,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02513,2,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02513,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=데몬,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02513,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=데몬,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02513,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02514,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
-X02514,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02514,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02514,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=스피릿,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02514,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=스피릿,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02514,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02515,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02515,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02515,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02515,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=버그,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02515,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=버그,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02515,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02516,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02516,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
+X02516,2,AC+2,passive,,,equipped_unit,other,AC=+2,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02516,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=애니멀,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02516,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=애니멀,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02516,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02517,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
-X02517,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02517,2,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02517,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=비스트,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02517,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=비스트,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02517,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02518,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
-X02518,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
+X02518,2,AC-1,passive,,,equipped_unit,other,AC=-1,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02518,3,"하향, 고정기호를 영구제거한후",on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02518,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02518,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
@@ -118,7 +118,7 @@ X02520,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while
 X02520,2,수집능력,passive,,,equipped_unit,grant_skill,skill=수집능력,while_equipped,medium,아이템 장착 중 기술 부여
 X02520,3,공격시 코인 앞 면이 뜬 개수와 일치하는 레벨의 적 핸드카드를 아군핸드로 복사,on_attack,,,enemy_hand_card_one,create_card,copy=적 핸드 카드;condition=카드 레벨=이번 공격 코인 앞면 수;destination=ally_hand,instant,medium,수집능력 효과; 조건에 맞는 카드가 여러 장일 때 선택 규칙은 원문에 없음
 X02521,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
-X02521,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02521,2,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02521,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=그레미어,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02521,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=그레미어,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02521,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
@@ -141,7 +141,7 @@ X02524,4,숲잠입 상태를 3턴 부여한다,on_equip,아군 필드 유닛이 
 X02524,5,아군 백필드 가을의물든숲 수만큼 AP/HP 증가,passive,숲잠입상태 보유,,self,modify_stats,ap=+아군 백필드 가을의물든숲 수;hp=+아군 백필드 가을의물든숲 수,n_turns:3,high,숲잠입 상태 효과
 X02524,6,장거리공격 부여,passive,숲잠입상태 보유,,equipped_unit,grant_skill,skill=장거리공격,n_turns:3,high,숲잠입 상태 효과
 X02525,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
-X02525,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02525,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02525,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=블라토브,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02525,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=블라토브,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02525,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
@@ -150,7 +150,7 @@ X02526,2,"하향, 고정 기호를 영구제거 후",on_equip,장착 유닛 종�
 X02526,3,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=미어캣,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02526,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02527,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
-X02527,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02527,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02527,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=마르힐라,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02527,4,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=마르힐라,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02527,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
@@ -182,9 +182,9 @@ X02533,4,HP 1 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equippe
 X02533,5,자신 4레벨 이상이면 원본에서 유지비 1 감소,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_upkeep,upkeep=-1,n_turns:4,low,글로리어스 상태; 원본 유지비 변경
 X02533,6,AP 1 증가,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_stats,ap=+1,n_turns:4,high,글로리어스 상태
 X02534,1,+2 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
-X02534,2,C+1,on_equip,상성카드=흉성의군주,,equipped_unit,modify_stats,C=+1,while_equipped,low,용의조각상 상성효과; C 의미 미확정
+X02534,2,C+1,on_equip,상성카드=흉성의군주,,equipped_unit,other,C=+1,while_equipped,low,용의조각상 상성효과; C 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02535,1,+3 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+3,while_equipped,high,
-X02535,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02535,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02535,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02535,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
 X02535,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
@@ -195,7 +195,7 @@ X02535,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end
 X02535,10,강한키스멧 기술 부여,on_equip,상성카드=잊혀진자,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
 X02535,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
 X02536,1,+3 / -1 / +5,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+5,while_equipped,high,
-X02536,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02536,2,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02536,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02536,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
 X02536,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
@@ -237,7 +237,7 @@ X02539,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end
 X02539,9,강한키스멧 기술 부여,on_equip,상성카드=마드모아젤,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
 X02539,10,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
 X02540,1,+4 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+4,while_equipped,high,
-X02540,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02540,2,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02540,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02540,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
 X02540,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
@@ -248,7 +248,7 @@ X02540,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end
 X02540,10,강한키스멧 기술 부여,on_equip,상성카드=지저의용,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
 X02540,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
 X02541,1,+4 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=2;hp=+2,while_equipped,high,
-X02541,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02541,2,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02541,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02541,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
 X02541,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
@@ -266,7 +266,7 @@ X02546,1,+6 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+6;dp=0;hp=+2,whil
 X02547,1,+1 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+2,while_equipped,high,
 X02547,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
 X02548,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
-X02548,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02548,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02549,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02549,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
 X02549,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=unknown;pool=unknown,permanent,low,변이상태가 지속되는 매 턴 변이; 마지막 턴 종료 후에도 최종 변이 카드 유지. 변이 대상 카드 풀/선택 방식은 원문에 없음
@@ -280,14 +280,14 @@ X02552,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_e
 X02552,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
 X02552,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=unknown;pool=unknown,permanent,low,변이상태가 지속되는 매 턴 변이; 마지막 턴 종료 후에도 최종 변이 카드 유지. 변이 대상 카드 풀/선택 방식은 원문에 없음
 X02553,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
-X02553,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02553,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02553,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02553,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
 X02554,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
 X02554,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02554,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
 X02555,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
-X02555,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02555,2,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존
 X02555,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
 X02555,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
 X02556,1,=8 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=8;dp=0;hp=+2,while_equipped,high,
