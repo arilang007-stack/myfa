@@ -251,7 +251,7 @@ X02479,3,궁극의무기기술부여,passive,,,equipped_unit,grant_skill,skill=�
 X02479,4,적 핸드 카드 1을 적 덱 맨 위로 올린 후,on_attack,AP ≥ 1,,enemy_hand_card_one,move_card,to=enemy_deck_top;count=1,instant,high,궁극의무기 효과
 X02479,5,남은 적 핸드 카드 수만큼 자신의 AP를 증가시켜 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+남은 적 핸드 카드 수,this_attack,high,궁극의무기 효과
 X02479,6,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,,,equipped_unit,apply_status,status=응축상태,n_turns:2,high,아이템빌드업(응축부여)
-X02479,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,,,equipped_unit,convert_soul,from=유지비;to=유소울;count=1,while_equipped,high,응축상태 효과; 장착 턴에 1턴이 이미 적용됨
+X02479,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,,,equipped_unit,convert_soul,from=유지비;to=유소울;count=1,n_turns:2,high,응축상태 효과; 장착 턴에 1턴이 이미 적용됨
 X02479,8,HC+1,on_equip,상성카드=전쟁의여신,,equipped_unit,modify_stats,HC=+1,while_equipped,low,상성효과; HC 의미 미확정
 X02480,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02480,2,디바이드어택,passive,,,equipped_unit,grant_skill,skill=디바이드어택,while_equipped,medium,아이템 장착 중 기술 부여
