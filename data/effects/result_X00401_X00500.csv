@@ -1,5 +1,4 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00401,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0;hp=1,persistent,high,
 X00401,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화 공통 규칙
 X00402,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,persistent,high,
