@@ -14,10 +14,8 @@ X01703,1,=6 / =0 / =5,passive,,,equipped_unit,set_stats,ap=6;dp=0;hp=5,while_equ
 X01703,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
 X01704,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
 X01704,2,석화공격기술부여,passive,,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,
-X01704,3,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,AP 설정과 DP 증가는 서로 다른 연산이므로 별도 행 추가 예정
-X01704,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 서로 다른 연산이므로 별도 행 추가 예정
-X01704,5,AP=0,on_attack,AP ≥ 1,,opponent,modify_stats,ap=0,persistent,medium,AP 설정과 DP 증가는 서로 다른 연산이므로 별도 행 추가 예정
-X01704,6,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 서로 다른 연산이므로 별도 행 추가 예정
+X01704,3,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,
+X01704,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,
 X01705,1,+3 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
 X01705,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01706,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
@@ -36,17 +34,16 @@ X01709,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while
 X01709,2,주문봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=주문봉쇄,while_equipped,high,
 X01709,3,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 마법,,opponent,set_stats,ap=0;dp=0,persistent,high,
 X01709,4,HP+3,passive,상성카드=그레이엄,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,
-X01709,5,AC-1,passive,상성카드=그레이엄,,,equipped_unit,other,AC=-1,while_equipped,low
+X01709,5,AC-1,passive,상성카드=그레이엄,,equipped_unit,other,AC=-1,while_equipped,low,AC 의미 미확정
 X01709,6,상성카드 : 그레이엄,passive,상성카드=그레이엄,,equipped_unit,none,,,high,
 X01710,1,+4 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+1,while_equipped,high,
 X01710,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
 X01711,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X01711,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
-X01711,3,"AP+1 : 댄서, 댄싱퀸",passive,"상성카드=댄서, 댄싱퀸",,,equipped_unit,modify_stats,ap=+1,while_equipped,
-X01711,4,DP+1,passive,,,equipped_unit,modify_stats,dp=+1,while_equipped,medium,
-X01711,5,DP+1,passive,상성카드=집시,,,equipped_unit,modify_stats,dp=+1,while_equipped,
-X01711,6,코인확률+5%,passive,상성카드=집시,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
-X01711,7,"상성카드 : 댄서, 댄싱퀸, 집시",passive,,,equipped_unit,none,,,high,
+X01711,3,"AP+1 : 댄서, 댄싱퀸",passive,"상성카드=댄서, 댄싱퀸",,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01711,4,DP+1 : 집시,passive,상성카드=집시,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
+X01711,5,코인확률+5%,passive,상성카드=집시,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01711,6,"상성카드 : 댄서, 댄싱퀸, 집시",passive,,,equipped_unit,none,,,high,
 X01712,1,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
 X01712,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01712,3,재생능력부여,passive,,,equipped_unit,grant_skill,skill=재생능력,while_equipped,high,
@@ -76,10 +73,8 @@ X01718,2,재생능력부여,passive,,,equipped_unit,grant_skill,skill=재생능�
 X01718,3,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
 X01719,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
 X01719,2,석화공격기술부여,passive,,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,
-X01719,3,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 동작
-X01719,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,DP 증가는 별도 동작
-X01719,5,AP=0,on_attack,AP ≥ 1,,opponent,modify_stats,ap=0,persistent,medium,AP 설정과 DP 증가는 분리
-X01719,6,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 분리
+X01719,3,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,
+X01719,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,
 X01720,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
 X01720,2,순화능력부여,passive,,,equipped_unit,grant_skill,skill=순화능력,while_equipped,high,
 X01720,3,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,persistent,high,
