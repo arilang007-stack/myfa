@@ -344,3 +344,11 @@
 - 검사 7 other+unknown 비율: 실패(4/36=11.11%; X00609 operation 2행, X00610 target 1행, X00619 target 1행).
 - 검사 8 원문 외 효과 여부: 미완료(X00610 피해 대상·단계별 산식, X00619 다음 위치 카드 target 의미 확인 필요; 해당 항목 확인 후 재검토).
 - 현재 상태: 정식 `result_*.csv` 승격 금지. 사용자 확인 및 마스터 enum/duration 충돌 해소 전까지 work 파일 유지.
+
+
+## X00610 불의회오리 효과 사용자 확인 반영 (2026-12-06)
+- 사용자 확인: 불의회오리는 내 첫 번째 슬롯에 장착하고 내 슬롯 유닛부터 방체 6단계별 피해를 적용한다.
+- 사용자 예시: DP/HP 8인 슬롯 유닛은 DP가 2 감소하고 HP가 4 남으며, 불의회오리 카드는 남은 HP 번호와 같은 상대 필드 슬롯로 이동한다(예: HP 4 → 상대 4번 슬롯).
+- `work_X00601_X00620.csv`의 X00610 effect_no=1 target을 `unknown`에서 `slot_unit`으로 수정하고 confidence를 `high`로 변경. effect_no=2 목적지를 상대 필드 슬롯로 명확화하고 confidence를 `high`로 변경.
+- 예시 이외의 방체 6단계별 세부 피해 산식은 미확정으로 유지. 기존 검사 4(duration), 7(other/unknown 비율) 실패는 여전히 남아 있어 정식 result 승격 금지.
+- 브랜치: `chatgpt-workspace`; `main` 수정 없음.
