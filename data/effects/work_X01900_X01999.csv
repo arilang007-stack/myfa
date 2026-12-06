@@ -1,0 +1,84 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01900,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
+X01900,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
+X01900,3,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,high,
+X01900,4,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 추가 데미지
+X01901,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X01901,2,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 의미 미확정
+X01902,1,+2 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,
+X01902,2,=6,passive,,,equipped_unit,set_stats,hp=6,while_equipped,high,
+X01903,1,+2,passive,,,equipped_unit,modify_stats,ap=+2,while_equipped,high,
+X01903,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
+X01903,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01903,4,포밍트랜스 기술 부여,passive,상성카드=타락한군주,,equipped_unit,grant_skill,skill=포밍트랜스,while_equipped,medium,상성 효과로 기술 부여
+X01903,5,상성카드 : 타락한군주,passive,,,equipped_unit,none,,,high,
+X01904,1,+2 / ▲1 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=▲1;hp=+3,while_equipped,high,
+X01904,2,AP/DP/HP+1,passive,상성카드=메탈팬더N; 태엽장치 장착,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X01904,3,C+1,passive,상성카드=메탈팬더N; 태엽장치 장착,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정
+X01904,4,상성카드 : 메탈팬더N,passive,,,equipped_unit,none,,,high,
+X01905,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01905,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
+X01905,3,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01905,4,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01905,5,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,용맹공격은 추가 데미지
+X01906,1,+5,passive,,,equipped_unit,set_stats,ap=5,while_equipped,high,
+X01906,2,=4,passive,,,equipped_unit,set_stats,hp=4,while_equipped,high,
+X01906,3,장거리공격기술부여,passive,,,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,
+X01906,4,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
+X01907,1,-2 / -2 / 0,passive,,,equipped_unit,modify_stats,ap=-2;dp=-2;hp=0,while_equipped,high,
+X01907,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01908,1,+3,passive,,,equipped_unit,modify_stats,ap=+3,while_equipped,high,
+X01908,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
+X01908,3,-2,passive,,,equipped_unit,modify_stats,hp=-2,while_equipped,high,
+X01908,4,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01908,5,저주공격기술부여,passive,,,equipped_unit,grant_skill,skill=저주공격,while_equipped,high,
+X01908,6,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,persistent,high,
+X01909,1,▲3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=▲3;dp=0;hp=+1,while_equipped,high,
+X01909,2,화염공격기술부여,passive,,,equipped_unit,grant_skill,skill=화염공격,while_equipped,high,
+X01909,3,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; 공격이 DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,persistent,medium,DP에 막히면 효과 무효
+X01910,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,
+X01910,2,=7,passive,,,equipped_unit,set_stats,hp=7,while_equipped,high,
+X01910,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01910,4,AP/DP/HP+1,passive,상성카드=사이클론그릭N; 아쿠아러그 장착,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X01910,5,상성카드 : 사이클론그릭N,passive,,,equipped_unit,none,,,high,
+X01911,1,+1 / ▼3 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=▼3;hp=+1,while_equipped,high,
+X01911,2,관통공격기술부여,passive,,,equipped_unit,grant_skill,skill=관통공격,while_equipped,high,
+X01911,3,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP ≥ 1,,opponent,pierce_dp,,persistent,medium,DP 감소량이 원문에 없어 수치 미기재
+X01912,1,+2 / -2 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=-2;hp=+3,while_equipped,high,
+X01912,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01912,3,장거리공격기술부여,passive,,,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,
+X01912,4,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
+X01913,1,0 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=0,while_equipped,high,
+X01913,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
+X01913,3,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정
+X01914,1,=0 / =0,passive,,,equipped_unit,set_stats,ap=0;dp=0,while_equipped,high,
+X01914,2,+5,passive,,,equipped_unit,modify_stats,hp=+5,while_equipped,high,
+X01914,3,솔생성능력부여,passive,,,equipped_unit,grant_skill,skill=솔생성,while_equipped,high,
+X01914,4,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,자신의 속성 소울=1;when=next_turn,instant,high,다음 턴에 속성 소울 생성
+X01915,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
+X01915,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01915,3,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정
+X01916,1,+2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X01916,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X01916,3,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정
+X01916,4,AP/HP+1,passive,"상성카드=용대학생, 용수험생",,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
+X01916,5,"상성카드 : 용대학생, 용수험생",passive,,,equipped_unit,none,,,high,
+X01917,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,high,
+X01917,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
+X01917,3,저주공격기술부여,passive,,,equipped_unit,grant_skill,skill=저주공격,while_equipped,high,
+X01917,4,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,persistent,high,
+X01917,5,"AP+1,HP+1",passive,상성카드=본드래곤,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
+X01917,6,상성카드 : 본드래곤,passive,,,equipped_unit,none,,,high,
+X01918,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X01918,2,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 의미 미확정
+X01918,3,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,high,
+X01918,4,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 추가 데미지
+X01918,5,"AP+1,HP+1",passive,상성카드=히드라,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
+X01918,6,상성카드 : 히드라,passive,,,equipped_unit,none,,,high,
+X01919,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01919,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01919,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01919,4,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01919,5,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01919,6,"AP+1,HP+1",passive,상성카드=시서펜트,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
+X01919,7,상성카드 : 시서펜트,passive,,,equipped_unit,none,,,high,
