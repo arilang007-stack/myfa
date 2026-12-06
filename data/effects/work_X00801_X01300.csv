@@ -783,3 +783,38 @@ X01179,2,슬롯 마법 아군 핸드 빈공간으로 이동,passive,,,ally_hand_
 X01179,3,감소된 레벨만큼 아군 다음턴 생성 무소울 증가,passive,,,own_player,generate_soul,무소울=+감소된 레벨;when=next_turn,instant,high,
 X01180,1,슬롯 플랜트 종족 유닛 체력 증가,passive,슬롯 유닛이 플랜트 종족,,self,modify_stats,hp=+abs(슬롯 유닛 이름 글자 수-아군 핸드 카드1 이름 글자 수),persistent,medium,핸드 카드1 이름 길이 기준
 X01180,2,광분공격 기술 부여,passive,슬롯 유닛이 플랜트 종족,,self,other,ability=광분공격,permanent,medium,특수능력 부여
+X01181,1,슬롯 3레벨 이상 유닛에게 요정의날개 아이템 장착,passive,슬롯 유닛 레벨≥3,,self,other,item=요정의날개,while_equipped,high,
+X01181,2,장착된 유닛 유소울 수만큼 적 다음턴 생성 무소울 증가,passive,슬롯 유닛 레벨≥3,,enemy_player,generate_soul,무소울=+요정의날개 장착 유닛 유소울 수;when=next_turn,instant,high,
+X01182,1,슬롯 유닛 유지비 1 제거,passive,슬롯 유닛이 아이템 장착,,self,other,유지비=-1,permanent,medium,유지비 조작
+X01183,1,슬롯 장비 유닛 소속을 솔져로 변경,passive,슬롯 유닛이 장비 유닛,,self,other,faction=솔져,permanent,medium,소속 변경
+X01183,2,속박상태 1턴 부여,passive,슬롯 유닛이 장비 유닛,,self,apply_status,status=속박;n_turns=1,high,
+X01183,3,중급생명회복 상태 1턴 부여,passive,슬롯 유닛이 장비 유닛이 아님,,self,apply_status,status=중급생명회복;n_turns=1,high,
+X01184,1,슬롯 유닛을 낙타기사단으로 교체,passive,,,self,transform_card,낙타기사단;status=하급강화;n_turns=슬롯 유닛 레벨,instant,medium,복합; 교체 및 상태 부여
+X01185,1,다음턴 아군 생성 무소울 1 감소,passive,슬롯 카드가 유닛,,own_player,generate_soul,무소울=-1;when=next_turn,instant,high,
+X01185,2,다음턴 적군 생성 무소울 1 증가,passive,슬롯 카드가 유닛이 아님,,enemy_player,generate_soul,무소울=+1;when=next_turn,instant,high,
+X01186,1,공방체 고정기호 및 하향 고정기호 제거,passive,슬롯 유닛이 유니콘 종족,,self,other,AP·DP·HP 고정 및 하향 고정 기호 제거,permanent,medium,기호 조작
+X01186,2,슬롯 유닛 AP/HP+1,passive,슬롯 유닛이 유니콘 종족,,self,modify_stats,ap=+1;hp=+1,permanent,high,
+X01187,1,슬롯 마법 아군 핸드 빈공간으로 이동,passive,슬롯 마법 등급이 유니크·레전드·시크릿 아님,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈공간,instant,high,
+X01187,2,이동한 마법과 동일한 카드 아군 덱 맨 위에 생성,passive,슬롯 마법 등급이 유니크·레전드·시크릿 아님,,other,create_card,이동한 마법 복사 1장;location=아군 덱 맨 위,instant,high,
+X01188,1,슬롯 마법 레벨을 1로 감소,passive,,,self,modify_level,level=1,permanent,high,
+X01188,2,감소된 레벨만큼 아군 소각장 유닛 제거,passive,아군 소각장 유닛 수≥감소된 레벨,,other,other,아군 소각장 유닛 제거 수=감소된 레벨,instant,medium,소각장 유닛 제거
+X01189,1,슬롯 카드 이름 수만큼 아군 소각장 유닛을 적 소각장 맨 위로 이동,passive,,,other,move_card,count=슬롯 카드 이름 글자 수;아군 소각장→적 소각장 맨 위,instant,medium,복수 카드 이동
+X01190,1,슬롯 유닛 장착 아이템 파괴,passive,슬롯 유닛이 아이템 장착,,self,other,장착 아이템 파괴,instant,medium,아이템 파괴
+X01190,2,켈베로스발톱 아이템 장착,passive,슬롯 유닛이 아이템 장착,,self,other,item=켈베로스발톱;item HP=+3,while_equipped,medium,복합; 아이템 생성·장착 및 체력 수치 수정
+X01191,1,슬롯 유닛에게 스피릿링크 방어기술 영구 부여,passive,슬롯 유닛이 스피릿링크 기술 없음,,self,other,ability=스피릿링크,permanent,medium,특수능력 부여
+X01191,2,슬롯 유닛 소환소울을 NCS로 변경 후 적 핸드 빈공간으로 이동,passive,슬롯 유닛이 이미 스피릿링크 방어기술,,enemy_hand_unit_one,move_card,슬롯 유닛→적 핸드 빈공간;소환소울=모두 NCS,instant,medium,복합; 소울 변경 후 이동
+X01192,1,슬롯 유닛 프리즈 상태 2턴 부여,passive,슬롯 유닛에게 프리즈 상태 없음,,self,apply_status,status=프리즈;n_turns=2,high,
+X01192,2,슬롯 유닛 행동불능,passive,슬롯 유닛에게 프리즈 상태 있음,,self,apply_status,status=행동불능,instant,high,
+X01193,1,해적선깃발 아이템 장착,passive,적 핸드 수 짝수; 슬롯 유닛 파이레이트 소속,,self,other,item=해적선깃발,while_equipped,high,
+X01193,2,작살 아이템 장착,passive,적 핸드 수 홀수; 슬롯 유닛 파이레이트 소속,,self,other,item=작살,while_equipped,high,
+X01194,1,마력강화 상태 2턴 부여,passive,슬롯 유닛 캣 종족 또는 콜렉터 소속,,self,apply_status,status=마력강화;n_turns=2,high,
+X01195,1,슬롯 유닛 AP/HP 감소,passive,슬롯 카드가 유닛,,self,modify_stats,ap=-(적 백필드 가을의물든숲 지형 수);hp=-(적 백필드 가을의물든숲 지형 수),persistent,high,
+X01196,1,슬롯 유닛 장거리공격 기술 영구 부여,passive,슬롯 유닛에게 장거리공격 기술 없음,,self,other,ability=장거리공격,permanent,medium,특수능력 부여
+X01196,2,슬롯 유닛 포인트블랭크 공격 기술 영구 부여,passive,슬롯 유닛에게 장거리공격 기술 있음,,self,other,ability=포인트블랭크,permanent,medium,특수능력 추가
+X01197,1,아이템 미장착 슬롯 유닛에게 제스터캡 장착,passive,슬롯 유닛 아이템 미장착,,self,other,item=제스터캡,while_equipped,high,
+X01198,1,슬롯 놀 종족 유닛에게 솔감소 공격기술 영구 부여,passive,슬롯 유닛이 놀 종족,,self,other,ability=솔감소,permanent,medium,특수능력 부여
+X01198,2,슬롯 놀 종족 유닛 AP/HP 영구 증가,passive,슬롯 유닛이 놀 종족,,self,modify_stats,ap=+적 핸드 빈공간 수;hp=+적 핸드 빈공간 수,permanent,high,
+X01199,1,다음 턴 턴수와 적 생성 무소울 증가,passive,슬롯 카드 이름 수≤4,,game,modify_turn,turns=+슬롯 카드 이름 수;when=next_turn,instant,high,
+X01199,2,적 다음턴 생성 무소울 증가,passive,슬롯 카드 이름 수≤4,,enemy_player,generate_soul,무소울=+슬롯 카드 이름 수;when=next_turn,instant,high,
+X01200,1,슬롯 유닛을 농민으로 교체,passive,슬롯 유닛 유지비 또는 유소울 없음,,self,transform_card,농민,instant,high,에피소드 농민만
+X01200,2,슬롯 농민 유지비 영구 3 증가,passive,슬롯 유닛이 에피소드 농민,,self,other,유지비=+3,permanent,medium,유지비 조작
