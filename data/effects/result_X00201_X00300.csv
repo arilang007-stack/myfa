@@ -52,7 +52,7 @@ X00216,2,"상태해제시 적군 필드 마법카드 레벨합 절반(올림)만
 X00216,3,"☆섀도우(마력폭발부여), ○ : 자신 파괴시 적군 핸드/필드 마법수와 자신의 레벨합 만큼 적 유닛 전체에게 각각 공방체 단계별 데미지.",activated,,소울 1,all_enemies,deal_damage,각 유닛 공방체 단계별 데미지=적 핸드·필드 마법 수+자신 레벨,instant,medium,복합
 X00217,1,★ 기력보조 : 자신파괴시 아군 필드 유닛 중 공/체 수치가 5이하인 수치가 있는 유닛1의 공체를 2배로 변경한다.,on_destroy,아군 필드 유닛의 AP 또는 HP ≤5,,ally_field_unit_1,modify_stats,공체를 2배로 변경,persistent,medium,복합
 X00218,1,★ 과도한마력 : 자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,,,enemy_hand_unit_one,modify_upkeep,적 핸드 디스펠 타입 마법 전체 무소울=+2,persistent,high,
-X00219,1,★ 계승된힘 : 자신 파괴시 아군 필드 유닛 전체 킬수 총합 만큼 자신을 제외한 아군 필드 유닛 전체의 공체를 영구 증가(최대5)시킨다.,on_destroy,,,all_allies,modify_stats,"자신 제외 ap=+min(아군 필드 전체 킬수 합,5);hp=+min(아군 필드 전체 킬수 합,5)",permanent,medium,복합
+X00219,1,★ 계승된힘  : 자신 파괴시 아군 필드 유닛 전체 킬수 총합 만큼 자신을 제외한 아군 필드 유닛 전체의 공체를 영구 증가(최대5)시킨다.,on_destroy,,,all_allies,modify_stats,"자신 제외 ap=+min(아군 필드 전체 킬수 합,5);hp=+min(아군 필드 전체 킬수 합,5)",permanent,medium,복합
 X00219,2,상태 발동시 자신의 킬수를 1 증가시킨 후 자신의 킬수가 3이상이면 자신의 공체를 영구히 1 증가시킨다.,on_status_start,,,self,modify_stats,킬수=+1; 킬수≥3이면 ap=+1;hp=+1,permanent,medium,복합
 X00220,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,medium,아이템 AP/DP/HP 순서
 X00221,1,0 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=0,while_equipped,medium,아이템 능력치
@@ -174,5 +174,5 @@ X00297,1,상성효과 : AP+1.,passive,,,self,modify_stats,ap=+1,while_on_field,m
 X00297,2,상성카드 : 스켈톤몸통.,passive,,,self,none,,,high,상성카드 정보
 X00298,1,상성카드 : 디페퍼스족쇄,passive,,,self,none,,,high,상성카드 정보
 X00299,1,상성효과 : DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,상성 발동 조건 세부 원문 없음
-X00299,2,"상성카드 : 얼음수정구 / 상성유니트 : 얼음거인, 아이스와쳐, 아이스엑서",passive,,,self,none,,,high,상성 대상 정보
+X00299,2,"상성아이템 : 얼음수정구 / 상성유니트 : 얼음거인, 아이스와쳐, 아이스엑서",passive,,,self,none,,,high,상성 대상 정보
 X00300,1,상성카드 : 윙드레스,passive,,,self,none,,,high,상성카드 정보
