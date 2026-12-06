@@ -137,3 +137,46 @@ X00859,1,광폭화 상태 2턴 부여,passive,슬롯 유닛이 암흑 속성,,se
 X00859,2,인첸트 없는 아군 필드 다음 위치 슬롯에 불길한달 인첸트 복사 생성,passive,슬롯 유닛이 암흑 속성; 아군 다음 위치 슬롯에 인첸트 없음,,next_ally_field_unit,create_card,불길한달 인첸트 복사 1장,instant,high,
 X00860,1,하급 중독 상태 3턴 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=하급중독;n_turns=3,high,
 X00860,2,아군 필드 다음 위치 슬롯으로 오염된늪 인첸트 이동,passive,슬롯 카드가 마법,,next_ally_field_unit,move_card,오염된늪 인첸트→아군 다음 슬롯,instant,high,
+X00861,1,업화 상태 3턴 부여,passive,,,self,apply_status,status=업화;n_turns=3,high,
+X00861,2,누명 상태 3턴 부여,passive,,,self,apply_status,status=누명;n_turns=3,high,
+X00861,3,아군 필드 다음 위치 슬롯에 화염의강 인첸트 복사 생성,passive,아군 필드 다음 위치 슬롯에 인첸트 카드가 없음,,next_ally_field_unit,create_card,화염의강 인첸트 복사 1장,instant,high,
+X00862,1,슬롯 불 속성 유닛 파괴,passive,슬롯 유닛이 불 속성,,self,destroy,,instant,high,
+X00862,2,파괴된 유닛의 필수 만큼 아군 필드 다음 위치에 마그마애쉬 카드 소환,passive,슬롯 유닛이 불 속성,,next_ally_field_unit,create_card,count=파괴된 유닛의 필수 수치;card=마그마애쉬,instant,medium,원문 '필수' 의미 불명확
+X00863,1,게임 턴 수 증가,passive,슬롯 유닛이 마법 능력,,game,modify_turn,turns=슬롯 유닛 레벨 절반(올림),instant,medium,게임 턴 증가량 적용 시점은 상태 설명에 다음 소울 코스트로 기재
+X00863,2,미스틱 상태 3턴간 부여,passive,슬롯 유닛이 마법 능력,,self,apply_status,status=미스틱;n_turns=3,high,
+X00864,1,하급강화 상태 3턴간 부여,passive,슬롯 유닛이 물 속성,,self,apply_status,status=하급강화;n_turns=3,high,원문 줄바꿈으로 '하급강 / 화상태' 분절
+X00864,2,중급생명회복 상태 3턴간 부여,passive,슬롯 유닛이 물 속성,,self,apply_status,status=중급생명회복;n_turns=3,high,
+X00864,3,침수지대 인첸트를 적 2번 슬롯으로 이동,passive,슬롯 유닛이 물 속성,,other,move_card,침수지대 인첸트→적 2번 슬롯,instant,high,
+X00864,4,질식상태 2턴 부여,passive,슬롯 유닛이 물 속성이 아님,,self,apply_status,status=질식;n_turns=2,high,
+X00864,5,침수지대 인첸트 아군 다음 슬롯으로 복사생성,passive,슬롯 유닛이 물 속성이 아님,,next_ally_field_unit,create_card,침수지대 인첸트 복사 1장,instant,high,
+X00865,1,적 필드 유닛은 하급 중독상태 1턴 부여,passive,슬롯 카드가 마법,,all_enemies,apply_status,status=하급중독;n_turns=1,high,대상 수=인첸트 유지턴 수
+X00865,2,아군 필드 유닛에게 중급생명회복 상태 1턴 부여,passive,슬롯 카드가 유닛,,all_allies,apply_status,status=중급생명회복;n_turns=1,high,대상 수=인첸트 유지턴 수
+X00866,1,아군 필드 유닛은 공체 증가,passive,슬롯 카드가 유닛,,all_allies,modify_stats,ap=+(인첸트 유지턴);hp=+(인첸트 유지턴),persistent,medium,대상 수=아군 필드 카드 수+1-인첸트 유지턴
+X00867,1,아이언실드 상태 3턴간 부여,passive,슬롯 유닛이 금속 속성·마법 능력·상태 없음,,self,apply_status,status=아이언실드;n_turns=3,high,
+X00867,2,써클게이트 인첸트를 아군 다음 슬롯으로 이동,passive,슬롯 유닛이 금속 속성·마법 능력·상태 없음,,next_ally_field_unit,move_card,써클게이트 인첸트→아군 다음 슬롯,instant,high,
+X00868,1,강철덫 인첸트 아래 위치한 모든 인첸트 파괴,passive,슬롯 카드가 유닛,,other,destroy,강철덫 아래의 모든 인첸트,instant,high,
+X00868,2,적 필드 유닛1의 HP감소,passive,슬롯 카드가 유닛,,enemy_field_unit_1,modify_stats,hp=-(파괴된 인첸트 유지턴 수 합),persistent,medium,
+X00868,3,강철덫 인첸트 적 필드 슬롯 1로 이동,passive,슬롯 카드가 유닛,,other,move_card,강철덫 인첸트→적 필드 슬롯 1,instant,high,
+X00869,1,슬롯 카드가 유닛이면 파괴,passive,슬롯 카드가 유닛; 인첸트 유지턴 ≠ 1,,self,destroy,,instant,high,
+X00869,2,돌무덤 인첸트를 적 필드 슬롯 1,2에 복사생성,passive,슬롯 카드가 유닛; 인첸트 유지턴 ≠ 1,,other,create_card,돌무덤 복사 2장;위치=적 필드 슬롯 1,2,instant,medium,두 슬롯 각각 생성
+X00870,1,지정된 상태 중 하나를 무작위로 3턴간 부여,passive,슬롯 유닛이 대지 속성,,self,apply_status,status=random(중급강화|코인증여|중급행운|훈련);n_turns=3,medium,복합;4개 상태 중 1개 무작위
+X00870,2,해당 인첸트를 슬롯 양쪽으로 복사 생성,passive,슬롯 유닛이 대지 속성,,other,create_card,고대유적지 인첸트 복사 2장;위치=현재 슬롯 양쪽,instant,medium,복합;좌우 슬롯에 각각 복사
+X00871,1,조건에 맞는 아군 적군 필드 유닛 전체 파괴,passive,유닛 레벨 ≥ (디바인파운턴 유지턴-슬롯 카드 레벨); 차이>0,,all_units,destroy,,instant,medium,유지턴과 슬롯 레벨 차이 0 또는 음수면 발동 안 함
+X00872,1,적 핸드 마법카드 1을 적 필드 맨 앞에 소환,passive,슬롯 마법 카드 레벨+인첸트 유지턴 이하인 적 핸드 마법,,other,create_card,조건에 맞는 적 핸드 마법 1장→적 필드 맨 앞,instant,medium,조건을 만족하는 카드가 여러 장일 때 선택 기준 불명
+X00873,1,하급 행운 상태 부여된 레이스 유닛 카드로 교체,passive,슬롯 카드가 마법,,self,transform_card,레이스;status=하급행운;n_turns=3,instant,high,
+X00873,2,유령의서재 인첸트 카드를 적군 필드 슬롯 1로 이동,passive,슬롯 카드가 유닛,,other,move_card,유령의서재 인첸트→적군 필드 슬롯 1,instant,high,
+X00874,1,흡혈공격 능력 부여,passive,슬롯 유닛이 암흑 속성·일반공격 능력,,self,other,ability=흡혈공격,permanent,medium,특수능력 부여
+X00874,2,격노 능력 부여,passive,슬롯 유닛이 암흑 속성·일반공격 능력,,self,other,ability=격노,permanent,medium,특수능력 부여
+X00874,3,공체+1,passive,슬롯 유닛이 암흑 속성·일반공격 능력,,self,modify_stats,ap=+1;hp=+1,permanent,high,
+X00875,1,슬롯 마법 카드를 아군 핸드 빈 공간으로 이동,passive,슬롯 카드가 마법,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈 공간,instant,high,
+X00875,2,불의정령을 아군 필드 다음 위치에 소환,passive,슬롯 카드가 마법,,next_ally_field_unit,create_card,불의정령 1장;ap=이동 마법 레벨+인첸트 유지턴;hp=이동 마법 레벨+인첸트 유지턴,instant,medium,공체 값 영구 설정; 카드 설명에 수치 변수 표기
+X00875,3,엘레멘탈램프 인첸트를 다음 슬롯으로 이동,passive,슬롯 카드가 마법,,next_ally_field_unit,move_card,엘레멘탈램프 인첸트→다음 슬롯,instant,high,
+X00876,1,적 필드 유닛 1 HP데미지,passive,슬롯 카드가 마법,,enemy_field_unit_1,damage,HP damage=인첸트 유지턴+1,instant,high,
+X00876,2,슬롯 유닛 AP증가,passive,슬롯 카드가 유닛,,self,modify_stats,ap=+(인첸트 유지턴+1),persistent,high,
+X00877,1,미스틱상태 부여,passive,슬롯 유닛 소속이 미스트캐슬,,self,apply_status,status=미스틱;n_turns=인첸트 유지턴+1,high,
+X00877,2,호수의안개 인첸트를 다음 슬롯으로 이동,passive,슬롯 유닛 소속이 미스트캐슬,,next_ally_field_unit,move_card,호수의안개 인첸트→다음 슬롯,instant,high,
+X00878,1,슬롯 유닛 행동불능,passive,슬롯 유닛이 물 속성,,self,apply_status,status=행동불능,instant,high,
+X00878,2,해당 유닛의 무소울 전체를 영구히 제거,passive,슬롯 유닛이 물 속성,,self,other,무소울 전체 제거,permanent,medium,자원 제거는 허용 operation에 없어 other
+X00879,1,플라워소드 장착,passive,슬롯 카드가 숲 속성 장비 유닛,,self,other,플라워소드 장착,while_equipped,high,
+X00879,2,수색대초소 인첸트를 아군 필드 다음 슬롯으로 이동,passive,슬롯 카드가 숲 속성 장비 유닛,,next_ally_field_unit,move_card,수색대초소 인첸트→아군 다음 슬롯,instant,high,
+X00880,1,슬롯 유닛을 버터플라이맨으로 교체,passive,아군 1번 슬롯에 인첸트 카드 존재,,self,transform_card,버터플라이맨,instant,high,
