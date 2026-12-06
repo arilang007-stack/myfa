@@ -1,0 +1,74 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02100,1,=3 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=3;dp=2;hp=+2,while_equipped,high,
+X02101,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02101,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02101,3,일격필살기술부여,passive,,,equipped_unit,grant_skill,일격필살,while_equipped,medium,아이템 장착 중 기술 부여
+X02101,4,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1,,opponent,destroy,,instant,medium,일격필살 기술 효과
+X02102,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X02102,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02102,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02102,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압 기술 효과
+X02103,1,0 / =1 / +1,passive,,,equipped_unit,modify_stats,dp=1;hp=+1,while_equipped,high,
+X02103,2,야수조련기술부여,passive,,,equipped_unit,grant_skill,야수조련,while_equipped,medium,아이템 장착 중 기술 부여
+X02103,3,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0",on_attack,AP ≥ 1; 상대=야수,,opponent,set_stats,ap=0;dp=0,persistent,high,야수조련 기술 효과
+X02103,4,DP/HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성효과
+X02104,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
+X02104,2,연합공격기술부여,passive,,,equipped_unit,grant_skill,연합공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02104,3,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 아군 유닛 수,this_attack,medium,연합공격 기술 효과
+X02105,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
+X02105,2,혼란공격기술부여,passive,,,equipped_unit,grant_skill,혼란공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02105,3,상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,persistent,high,혼란공격 기술 효과
+X02106,1,=4 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=4;dp=▲2;hp=0,while_equipped,high,
+X02106,2,유니콘수험생에게 HP+2 효과를,passive,상성카드=유니콘수험생,,ally_field_unit_3,modify_stats,hp=+2,persistent,medium,상성효과; 대상 순서/범위 추가 확인 필요
+X02106,3,유니콘대학생에겐 AP/HP+1의 효과를 줍니다,passive,상성카드=유니콘대학생,,ally_field_unit_3,modify_stats,ap=+1;hp=+1,persistent,medium,상성효과; 대상 순서/범위 추가 확인 필요
+X02107,1,+2 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,
+X02107,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,방어무시,while_equipped,medium,아이템 장착 중 기술 부여
+X02107,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시 기술 효과
+X02107,4,HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성효과
+X02108,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02108,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02108,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02108,4,화염공격기술부여,passive,,,equipped_unit,grant_skill,화염공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02108,5,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,화염공격 기술 효과
+X02108,6,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,,opponent,modify_stats,hp=-1,persistent,high,화염공격 기술 효과
+X02109,1,+1 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02109,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02109,3,DP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,dp=+1,while_equipped,medium,상성효과
+X02110,1,0 / =2 / +1,passive,,,equipped_unit,modify_stats,dp=2;hp=+1,while_equipped,high,
+X02110,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02110,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02110,4,HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성효과
+X02111,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02111,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02111,3,AP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,ap=+1,while_equipped,medium,상성효과
+X02112,1,0 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_equipped,high,
+X02112,2,DP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,dp=+1,while_equipped,medium,상성효과
+X02113,1,0 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=▲2;hp=0,while_equipped,high,
+X02113,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02113,3,HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성효과
+X02114,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02114,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,방어무시,while_equipped,medium,아이템 장착 중 기술 부여
+X02114,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시 기술 효과
+X02114,4,"소교에게 AP+1, HP+1 효과를 줍니다",passive,상성카드=소교,,ally_field_unit_3,modify_stats,ap=+1;hp=+1,persistent,medium,상성효과
+X02115,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02115,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
+X02115,3,컨슘공격기술부여,passive,,,equipped_unit,grant_skill,컨슘공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02115,4,Lv2 이하의 적 파괴시,on_attack,AP ≥ 1; 적 레벨 ≤ 2,,opponent,destroy,,instant,medium,컨슘공격 기술 효과
+X02115,5,상대 유닛 HP 흡수,on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+(흡수량 미기재),persistent,low,흡수 수치 및 대상 기준 원문 불명
+X02116,1,+1 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=-1;hp=+2,while_equipped,high,
+X02116,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02116,3,방어이용기술부여,passive,,,equipped_unit,grant_skill,방어이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02116,4,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용 기술 효과
+X02116,5,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용 기술 효과
+X02116,6,HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성효과
+X02116,7,+10%,passive,상성카드=자일커맨더,,own_player,modify_coin,coin_rate=+10%,persistent,medium,상성효과
+X02117,1,0 / =2 / +2,passive,,,equipped_unit,modify_stats,dp=2;hp=+2,while_equipped,high,
+X02117,2,AP/HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과
+X02118,1,+2 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02118,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02118,3,방어무시기술부여,passive,,,equipped_unit,grant_skill,방어무시,while_equipped,medium,아이템 장착 중 기술 부여
+X02118,4,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시 기술 효과
+X02118,5,AP/HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과
+X02119,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02119,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02119,3,AP/HP+1,passive,상성 조건 충족,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과
