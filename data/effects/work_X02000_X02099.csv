@@ -20,7 +20,7 @@ X02005,3,화염공격기술부여,passive,,,equipped_unit,grant_skill,skill=화�
 X02005,4,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; 공격이 DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,persistent,medium,DP에 막히면 효과 무효
 X02006,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
 X02006,2,공격이용기술부여,passive,,,equipped_unit,grant_skill,skill=공격이용,while_equipped,high,
-X02006,3,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,AP ≥ 1,,opponent,modify_stats,"ap=-(상대 AP/2, 올림)",persistent,medium,공격이용 능력
+X02006,3,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,AP ≥ 1,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",persistent,medium,공격이용 능력
 X02006,4,감소된 수치만큼 자신의 AP에 더한다,on_attack,AP ≥ 1; 상대 AP 감소량,,self,modify_stats,ap=+(감소한 수치),this_attack,medium,자신의 AP 증가분은 전투 종료 후 복구
 X02006,5,AP/HP+2,passive,상성유닛=검과지팡이,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
 X02006,6,-10%,passive,상성유닛=검과지팡이,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
@@ -49,7 +49,7 @@ X02012,4,상성카드 : 뱀파이어로드,passive,,,equipped_unit,none,,,high,
 X02013,1,+1 / ▼2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=▼2;hp=+1,while_equipped,high,
 X02013,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 약어 의미 미확정. 원문 수치만 보존.
 X02013,3,HP+1,passive,상성카드=플레임가드,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
-X02013,4,+10%,passive,,,own_player,modify_coin,coin_rate=상성카드=플레임가드,while_equipped,high,
+X02013,4,+10%,passive,상성카드=플레임가드,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02013,5,상성카드 : 플레임가드,passive,,,equipped_unit,none,,,high,
 X02014,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02014,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
@@ -62,13 +62,13 @@ X02015,3,상성카드 : 생존자,passive,,,equipped_unit,none,,,high,
 X02016,1,+1 / =0 / +3,passive,,,equipped_unit,modify_stats,ap=+1;hp=+3,while_equipped,high,
 X02016,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X02016,3,AP+1,passive,상성카드=성주의아들,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
-X02016,4,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 약어 의미 미확정. 원문 수치만 보존.
+X02016,4,AC+1,passive,상성카드=성주의아들,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 약어 의미 미확정. 원문 수치만 보존.
 X02016,5,상성카드 : 성주의아들,passive,,,equipped_unit,none,,,high,
 X02017,1,+2 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
 X02017,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X02017,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02017,4,DP+1,passive,상성카드=미어캣연락병,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
-X02017,5,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
+X02017,5,HC-1,passive,상성카드=미어캣연락병,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
 X02017,6,상성카드 : 미어캣연락병,passive,,,equipped_unit,none,,,high,
 X02018,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X02018,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
@@ -174,7 +174,7 @@ X02043,2,=3,passive,,,equipped_unit,set_stats,dp=3,while_equipped,high,
 X02043,3,무기봉쇄공격부여,passive,,,equipped_unit,grant_skill,skill=무기봉쇄,while_equipped,high,
 X02043,4,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,persistent,high,
 X02043,5,AP/HP+2,passive,상성유닛=검과지팡이,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
-X02043,6,-10%,passive,,,own_player,modify_coin,coin_rate=상성유닛=검과지팡이,while_equipped,high,
+X02043,6,-10%,passive,상성유닛=검과지팡이,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
 X02043,7,상성유닛 : 검과지팡이,passive,,,equipped_unit,none,,,high,
 X02044,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X02044,2,숲의수호기술부여,passive,,,equipped_unit,grant_skill,skill=숲의수호,while_equipped,high,
@@ -194,14 +194,14 @@ X02048,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
 X02048,3,시체먹기기술부여,passive,,,equipped_unit,grant_skill,skill=시체먹기,while_equipped,high,
 X02048,4,"적 1파괴시, 자신 HP +2",on_kill,적 유닛 1 파괴,,self,modify_stats,hp=+2,persistent,high,
 X02048,5,"AP+1, HP+2",passive,상성카드=불사의에브릭,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,
-X02048,6,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
+X02048,6,HC-1,passive,상성카드=불사의에브릭,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
 X02048,7,상성카드 : 불사의에브릭,passive,,,equipped_unit,none,,,high,
 X02049,1,+3 / ▼1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=▼1;hp=+1,while_equipped,high,
 X02049,2,기술봉쇄공격부여,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,
 X02049,3,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,persistent,high,
-X02049,4,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
-X02049,5,HP+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
-X02049,6,+10%,passive,,,own_player,modify_coin,coin_rate=상성카드=왕녀브륜힐트,while_equipped,high,
+X02049,4,HC+1,passive,상성카드=왕녀브륜힐트,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
+X02049,5,HP+1,passive,상성카드=왕녀브륜힐트,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X02049,6,+10%,passive,상성카드=왕녀브륜힐트,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02049,7,상성카드 : 왕녀브륜힐트,passive,,,equipped_unit,none,,,high,
 X02050,1,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X02050,2,+3,passive,,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
@@ -210,7 +210,7 @@ X02051,1,-3 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=-3;dp=0;hp=+4,while
 X02051,2,공격복제기술부여,passive,,,equipped_unit,grant_skill,skill=공격복제,while_equipped,high,
 X02051,3,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=상대 AP,this_attack,high,
 X02052,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
-X02052,2,기술간파공격부여,passive,,,equipped_unit,grant_skill,skill=기술간파공격,while_equipped,high,
+X02052,2,기술간파공격부여,passive,,,equipped_unit,grant_skill,skill=기술간파,while_equipped,high,
 X02052,3,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,persistent,high,
 X02052,4,"AP+3, DP/HP+1",passive,상성유닛=작은성주,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
 X02052,5,상성유닛 : 작은성주,passive,,,equipped_unit,none,,,high,
@@ -234,7 +234,7 @@ X02057,4,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가",on_attack,
 X02058,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02058,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02058,3,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 약어 의미 미확정. 원문 수치만 보존.
-X02059,1,+3 / =1 / +3,passive,,,equipped_unit,set_stats,ap=3;hp=3,while_equipped,high,
+X02059,1,+3 / =1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;hp=+3,while_equipped,high,
 X02059,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X02059,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,
 X02059,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,medium,방어 중 받는 피해 1 감소
