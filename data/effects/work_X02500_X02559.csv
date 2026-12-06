@@ -1,0 +1,131 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02500,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02500,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02500,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02500,4,글리터윈드,passive,,,equipped_unit,grant_skill,skill=글리터윈드,while_equipped,medium,아이템 장착 중 기술 부여
+X02500,5,적군 핸드 1번 카드의 속성에 따라 아군 필드 다음 위치에 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,by_enemy_hand_card_1_attribute=암|불|물|대지:악령퇴치자B(●●●○○;기선제압;2+3C2/0=C1/6+C1)|숲|금속|빛|무:빛의무녀(●●○○;3+2C2/0/6),instant,medium,글리터윈드 효과; 다음 위치 소환
+X02501,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
+X02501,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
+X02501,3,중급생명회복 상태를 무한턴 부여,on_equip,장착 유닛 속성=무; 소속=위치,,equipped_unit,apply_status,status=중급생명회복,permanent,high,아이템빌드업
+X02501,4,중급생명회복 상태(HP+2),passive,중급생명회복 상태 보유,,equipped_unit,modify_stats,hp=+2,permanent,high,중급생명회복 상태 효과
+X02502,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02502,2,환상폭발기술,passive,,,equipped_unit,grant_skill,skill=환상폭발,while_equipped,medium,아이템 장착 중 기술 부여
+X02502,3,상대가 상태보유 유닛이면 파괴,on_destroy,자신 파괴; 상대가 상태 보유 유닛,,opponent,destroy,,instant,high,환상폭발 효과
+X02503,1,+3 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
+X02504,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02504,2,헌신방어기술,passive,,,equipped_unit,grant_skill,skill=헌신방어,while_equipped,medium,아이템 장착 중 기술 부여
+X02504,3,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,헌신방어 효과; 다음 위치 유닛
+X02505,1,+2 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+2,while_equipped,high,
+X02505,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02505,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02505,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02505,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02505,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02505,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=그레미어,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02505,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=그레미어,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02505,9,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02505,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02505,11,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02506,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02506,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,능력치 약어 의미 미확정
+X02506,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02506,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02506,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02506,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02506,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=로드,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02506,8,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=로드,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02506,9,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02506,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02506,11,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02507,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02507,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02507,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02507,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02507,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02507,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02507,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=머메이드,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02507,8,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=머메이드,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02507,9,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02507,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02507,11,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02508,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02508,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,능력치 약어 의미 미확정
+X02508,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02508,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02508,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02508,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02508,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=레인져,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02508,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=레인져,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02508,9,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02508,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02508,11,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02509,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02509,2,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02509,3,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02509,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02509,5,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02509,6,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=머시너리,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02509,7,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=머시너리,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02509,8,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02509,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02509,10,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02510,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02510,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,능력치 약어 의미 미확정
+X02510,3,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02510,4,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02510,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02510,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02510,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=브로커,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02510,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=브로커,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02510,9,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02510,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02510,11,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02511,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02511,2,기술봉쇄능력,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02511,3,자이언트킬링,passive,,,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02511,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02511,5,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,,opponent,destroy,,instant,high,자이언트킬링 효과
+X02511,6,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=프리스트,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02511,7,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=프리스트,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02511,8,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02511,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02511,10,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02512,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
+X02512,2,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=아티팩트,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02512,3,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=아티팩트,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02512,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02513,1,+2 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+2,while_equipped,high,
+X02513,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02513,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=데몬,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02513,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=데몬,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02513,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02514,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
+X02514,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
+X02514,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=스피릿,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02514,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=스피릿,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02514,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02515,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02515,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02515,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=버그,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02515,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=버그,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02515,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02516,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02516,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
+X02516,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=애니멀,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02516,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=애니멀,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02516,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02517,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X02517,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02517,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=비스트,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02517,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=비스트,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
+X02517,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02518,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02518,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
+X02518,3,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02518,4,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
+X02518,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02519,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02519,2,해당 아이템 장착시 팡팡/중급팡팡/상급팡팡 상태 중 랜덤한 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,random_one=팡팡상태|중급팡팡상태|상급팡팡상태,n_turns:1,medium,팡팡 큐브 아이템빌드업; 3개 중 무작위 1개
+X02519,3,"상태해제시, 아군 필드 맨 뒤에 청개구리 소환",on_status_end,상태=팡팡상태,,ally_empty_slot,create_card,card=청개구리;position=ally_field_back,instant,high,하급팡팡 상태 해제 효과
+X02519,4,"상태해제시, 아군 필드 맨 뒤에 하급팡팡 상태가 2턴간 부여되어 있는 마법다람쥐 소환",on_status_end,상태=중급팡팡상태,,ally_empty_slot,create_card,card=마법다람쥐;position=ally_field_back;status=하급팡팡상태;n_turns:2,instant,high,중급팡팡 상태 해제 효과
+X02519,5,"상태해제시, 아군 필드 맨 뒤에 중급팡팡 상태가 2턴간 부여되어 있는 거대북극곰 소환",on_status_end,상태=상급팡팡상태,,ally_empty_slot,create_card,card=거대북극곰;position=ally_field_back;status=중급팡팡상태;n_turns:2,instant,high,상급팡팡 상태 해제 효과
