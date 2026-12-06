@@ -137,7 +137,7 @@ X02342,2,"아이템 장착시, 아군 백필드 맨뒤 프리지형1을 차원�
 X02343,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02343,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
 X02343,3,연쇄폭발 공격기술 영구 부여,on_equip,장착 유닛이 자폭공격 기술 보유,,equipped_unit,replace_skill,skill=연쇄폭발,permanent,medium,아이템빌드업 특수능력 영구 변경
-X02343,4,적 필드 유닛1부터 최대 3까지 방체 단계별 데미지,on_attack,AP ≥ 1,,all_enemies,deal_damage,damage=AP+DP+HP;max_targets=3;order=front_to_back;mode=방체단계별,instant,medium,연쇄폭발 효과; 단계별 산식 상세는 원문만으로 불명확
+X02343,4,자신의 AP/DP/HP를 모두 더해서 적 필드 유닛1부터 최대 3까지 방체 단계별 데미지,on_attack,,,all_enemies,deal_damage,damage=AP+DP+HP;max_targets=3;order=front_to_back;mode=방체단계별,instant,medium,연쇄폭발 효과; 단계별 산식 상세는 원문만으로 불명확
 X02343,5,후 소멸한다,on_attack,공격 후,,self,destroy,,instant,high,연쇄폭발 효과
 X02344,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
 X02344,2,화염확산 공격기술 영구 부여,on_equip,장착 유닛이 화염공격 기술 보유,,equipped_unit,replace_skill,skill=화염확산,permanent,medium,아이템빌드업 특수능력 영구 변경
