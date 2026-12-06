@@ -399,3 +399,52 @@ X00979,1,슬롯 유닛 행동불능,passive,슬롯 유닛 레벨 ≤ 절망의�
 X00980,1,슬롯 리빙 소속 유닛 파괴,passive,슬롯 카드가 리빙 소속 유닛,,self,destroy,,instant,high,
 X00980,2,핸드 리빙 소속 유닛1 소각,passive,슬롯 카드가 리빙 소속 유닛,,other,other,아군 핸드 리빙 소속 유닛1 소각,instant,medium,소각은 허용 operation에 없음
 X00980,3,듀클레이터 유닛1 아군 필드 다음 위치 소환,passive,슬롯 카드가 리빙 소속 유닛,,next_ally_field_unit,create_card,듀클레이터 1장;ap=hp=슬롯 유닛 레벨+소각 유닛 레벨;status=고갈;n_turns=2,instant,medium,복합; 공체 합계 영구 보유
+X00981,1,1레벨 에피소드 대지속성 아이템 무작위 장착,passive,슬롯 카드가 유닛,,self,other,item=random(에피소드 대지속성 1레벨),while_equipped,medium,대상 아이템은 에피소드 1~15의 1레벨
+X00981,2,장착 아이템 이름수-1만큼 적군 다음턴 생성 무소울 증가,passive,슬롯 카드가 유닛,,enemy_player,generate_soul,무소울=+(장착 아이템 이름 글자 수-1);when=next_turn,instant,high,
+X00982,1,고정과 하향기호 모두 제거,passive,슬롯 카드가 사막왕국 소속 유닛,,self,other,고정·하향 기호 제거,instant,medium,기호 제거
+X00982,2,짝수 레벨은 상급 강화상태 2턴 부여,passive,슬롯 카드가 사막왕국 소속 유닛; 레벨 짝수,,self,apply_status,status=상급강화;n_turns=2,high,
+X00982,3,홀수 레벨은 중급 강화상태 2턴 부여,passive,슬롯 카드가 사막왕국 소속 유닛; 레벨 홀수,,self,apply_status,status=중급강화;n_turns=2,high,
+X00983,1,자신의 무소울 전체 영구 제거,passive,슬롯 카드가 빛 유소울 보유 유닛,,self,other,무소울 전체 제거,permanent,medium,자원 제거는 허용 operation에 없음
+X00983,2,제거된 무소울만큼 적 필드유닛1 AP 감소,passive,슬롯 카드가 빛 유소울 보유 유닛,,enemy_field_unit_1,modify_stats,ap=-(제거된 무소울 수),persistent,high,
+X00984,1,자신의 이름수만큼 공체 증가,passive,슬롯 카드가 노블 소속 유닛,,self,modify_stats,ap=+(이름 글자 수);hp=+(이름 글자 수),permanent,high,
+X00984,2,코인기호를 모두 +로 변경,passive,슬롯 카드가 노블 소속 유닛,,self,other,코인 기호 전체→+,permanent,medium,기호 조작
+X00984,3,데스상태 1턴 부여,passive,슬롯 카드가 노블 소속 유닛,,self,apply_status,status=데스;n_turns=1,high,
+X00985,1,슬롯 암흑 속성 마법 파괴,passive,슬롯 카드가 암흑 속성 마법; 아군 핸드 카드 1장 이상,,self,destroy,,instant,high,
+X00985,2,아군 핸드카드1 소각,passive,슬롯 카드가 암흑 속성 마법; 아군 핸드 카드 1장 이상,,other,other,아군 핸드 카드 1장 소각,instant,medium,소각은 허용 operation에 없음
+X00985,3,하이브좀비 카드를 아군 필드 빈 공간에 소환,passive,슬롯 카드가 암흑 속성 마법; 아군 핸드 카드 1장 이상,,all_ally_empty_slots,create_card,하이브좀비;ap=hp=소각 카드 레벨 절반 올림+인첸트 남은 유지턴;status=행동불능,instant,medium,복합; 빈 슬롯마다 소환
+X00986,1,슬롯 마법 레벨 증가,passive,슬롯 카드가 마법,,self,modify_level,level=+(인첸트 유지턴+1),permanent,high,
+X00986,2,슬롯 유닛 AP/DP 감소,passive,슬롯 카드가 유닛,,self,modify_stats,ap=-(인첸트 유지턴+1);dp=-(인첸트 유지턴+1),persistent,high,
+X00987,1,파이어볼 또는 파이어애로우 카드1 소환,passive,슬롯 카드가 불 속성 마법; 레벨≥3이면 파이어볼, 레벨<3이면 파이어애로우,,all_ally_empty_slots,create_card,해당 카드 1장;status=행동불능,instant,medium,카드 선택은 레벨 조건
+X00988,1,슬롯 유닛 공체 감소,passive,슬롯 카드가 유닛,,self,modify_stats,ap=-(아군 핸드 카드 수);hp=-(아군 핸드 카드 수),persistent,high,
+X00988,2,적 필드 유닛1 공체 감소,passive,슬롯 카드가 마법,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 카드 수);hp=-(아군 핸드 카드 수),persistent,high,
+X00989,1,슬롯 유닛 아군 핸드 빈공간으로 이동,passive,슬롯 카드가 유닛; 레벨≤2,,ally_hand_unit_one,move_card,슬롯 유닛→아군 핸드 빈공간,instant,high,
+X00989,2,슬롯 유닛 행동불능,passive,슬롯 카드가 유닛; 레벨 3~4,,self,apply_status,status=행동불능,instant,high,
+X00989,3,적군 다음턴 생성 무소울 증가,passive,슬롯 카드가 유닛; 레벨≥5,,enemy_player,generate_soul,무소울=+슬롯 유닛 레벨;when=next_turn,instant,high,
+X00990,1,아군 필드 유닛 전체 공방체+1,passive,슬롯 카드가 유닛; 아군 필드 유닛 레벨≤슬롯 유닛 레벨,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
+X00990,2,빙결공격능력을 1턴간 부여,passive,슬롯 카드가 유닛; 아군 필드 유닛 레벨≤슬롯 유닛 레벨,,all_allies,other,ability=빙결공격;n_turns=1,medium,특수능력 부여
+X00991,1,트리언트 유닛1 아군 필드 다음 위치에 소환,passive,슬롯 카드가 플랜트 종족 유닛,,next_ally_field_unit,create_card,트리언트 1장;ap=hp=슬롯 유닛 AC;level=슬롯 유닛 HC,instant,medium,복합; 레벨은 숲 소울
+X00991,2,슬롯 유닛 코인 2개 영구 제거,passive,슬롯 카드가 플랜트 종족 유닛,,self,other,코인 2개 제거,permanent,medium,코인 제거
+X00992,1,메이플러 카드로 교체,passive,슬롯 카드가 마법,,self,transform_card,메이플러,instant,high,
+X00992,2,숲의시작 인챈트를 위치한 필드 슬롯 이전 슬롯으로 이동,passive,슬롯 카드가 마법; 메이플러 교체 실패,,previous_ally_field_unit,move_card,숲의시작 인첸트→이전 필드 슬롯,instant,high,
+X00993,1,슬롯 카드 파괴,passive,,,self,destroy,,instant,high,
+X00993,2,파괴된 카드 레벨+1만큼 아군 다음턴 생성 무소울 증가,passive,,,own_player,generate_soul,무소울=+(파괴된 카드 레벨+1);when=next_turn,instant,high,
+X00993,3,방치된저택 인챈트 아군 필드 다음 위치 슬롯으로 이동,passive,효과 성공,,next_ally_field_unit,move_card,방치된저택 인첸트→아군 필드 다음 위치,instant,high,
+X00994,1,무도회가면 카드 1 생성,passive,슬롯 카드가 마법,,ally_hand_unit_one,create_card,무도회가면 1장,instant,high,
+X00994,2,무도회장입구 인챈트 즉시 파괴,passive,슬롯 카드가 마법; 카드 생성 실패,,self,destroy,,instant,high,
+X00995,1,슬롯 장비 유닛 C+1,passive,슬롯 카드가 장비 유닛,,self,modify_stats,coin=C+1,persistent,medium,코인 기호/수치 조작
+X00995,2,궁밖풍경 인첸트 다음 슬롯으로 이동,passive,슬롯 카드가 장비 유닛,,next_ally_field_unit,move_card,궁밖풍경 인첸트→아군 필드 다음 위치,instant,high,
+X00995,3,슬롯 카드 특정 유닛으로 교체,passive,슬롯 카드가 장비 이외 능력 유닛 또는 마법,,self,transform_card,슬롯 번호 1·2=낙타기사단;3·4=의문의기사단;5=전갈기사단;소울=모두 유소울,instant,medium,슬롯 위치별 유닛 및 소울 변환
+X00996,1,1레벨 Common 대지 아이템 무작위 장착,passive,슬롯 카드가 대지 속성 유닛,,self,other,item=random(1레벨 Common 대지 아이템),while_equipped,medium,
+X00996,2,동일 아이템을 적군 필드 최고레벨 유닛에게 장착,passive,슬롯 카드가 대지 속성 유닛,,enemy_field_unit_highest,other,item=동일한 아이템,while_equipped,medium,최고레벨 동률 시 대상 불명
+X00997,1,하급 생명회복 상태 부여,passive,슬롯 유닛이 빛 속성; 생명회복 상태 없음,,self,apply_status,status=하급생명회복;n_turns=빛 유소울+1,high,
+X00997,2,하급 상태를 중급으로 교체,passive,슬롯 유닛이 빛 속성; 하급 생명회복 상태 보유,,self,apply_status,status=중급생명회복,high,
+X00997,3,중급 상태를 상급으로 교체,passive,슬롯 유닛이 빛 속성; 중급 생명회복 상태 보유,,self,apply_status,status=상급생명회복,high,
+X00997,4,상급 상태 지속턴을 인첸트 유지턴 수만큼 증가,passive,슬롯 유닛이 빛 속성; 상급 생명회복 상태 보유,,self,modify_duration,duration=+(인첸트 유지턴),permanent,medium,상태 지속시간 연장
+X00998,1,슬롯 유닛 적군 필드 빈공간으로 행동불능 이동,passive,슬롯 유닛이 아이템 장착,,other,move_card,슬롯 유닛→적군 필드 빈공간;status=행동불능,instant,high,
+X00998,2,이동한 유닛 이름수만큼 적 필드 유닛 전체 AP 감소,passive,슬롯 유닛이 아이템 장착,,all_enemies,modify_stats,ap=-(이동한 유닛 이름 글자 수),persistent,high,
+X00998,3,배달장소 인챈트를 적 필드 슬롯 1번으로 이동,passive,슬롯 유닛이 아이템 장착,,enemy_field_unit_1,move_card,배달장소 인첸트→적 필드 슬롯 1,instant,high,
+X00999,1,아군 적군 필드 맨 뒤에 동일한 유닛 복사 생성,passive,슬롯 유닛이 위치 소속; 레벨≤3,,last_ally_field_unit,create_card,슬롯 유닛 복사;소울=모두 암흑,instant,medium,아군 필드 생성
+X00999,2,아군 적군 필드 맨 뒤에 동일한 유닛 복사 생성,passive,슬롯 유닛이 위치 소속; 레벨≤3,,last_enemy_field_unit,create_card,슬롯 유닛 복사;소울=모두 무소울,instant,medium,적군 필드 생성
+X01000,1,중급 저주 상태 2턴 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=중급저주;n_turns=2,high,
+X01000,2,숨겨진입구 인챈트 아군필드 다음위치 슬롯으로 이동,passive,슬롯 카드가 유닛; 3번 슬롯에서 발동하지 않음,,next_ally_field_unit,move_card,숨겨진입구 인첸트→아군 필드 다음 위치,instant,medium,3슬롯 발동 시 카드 교체로 처리
+X01000,3,슬롯 유닛을 다크스폰으로 교체,passive,슬롯 카드가 유닛; 3번 슬롯에서 발동,,self,transform_card,다크스폰,instant,high,
