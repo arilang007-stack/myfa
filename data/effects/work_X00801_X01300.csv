@@ -180,3 +180,47 @@ X00878,2,해당 유닛의 무소울 전체를 영구히 제거,passive,슬롯 �
 X00879,1,플라워소드 장착,passive,슬롯 카드가 숲 속성 장비 유닛,,self,other,플라워소드 장착,while_equipped,high,
 X00879,2,수색대초소 인첸트를 아군 필드 다음 슬롯으로 이동,passive,슬롯 카드가 숲 속성 장비 유닛,,next_ally_field_unit,move_card,수색대초소 인첸트→아군 다음 슬롯,instant,high,
 X00880,1,슬롯 유닛을 버터플라이맨으로 교체,passive,아군 1번 슬롯에 인첸트 카드 존재,,self,transform_card,버터플라이맨,instant,high,
+X00881,1,만취상태 부여,passive,,,self,apply_status,status=만취;n_turns=인첸트 유지턴,high,
+X00881,2,난장판 인첸트 적 필드 슬롯번호+1로 이동,passive,,,other,move_card,난장판 인첸트→현재 슬롯 번호+1에 해당하는 적 필드 슬롯,instant,medium,대상 슬롯 번호 범위 처리 불명
+X00882,1,슬롯 유닛이 장착한 아이템 공체 수치 영구히 2 증가,passive,,,self,modify_stats,장착 아이템 ap=+2;hp=+2,permanent,high,아이템 자체 능력치 수정
+X00883,1,슬롯 유닛 DP 감소,passive,슬롯 유닛이 대지 속성,,self,modify_stats,dp=-(슬롯 유닛 유소울 수),persistent,high,
+X00883,2,자신의 유소울을 무소울로 변경,passive,슬롯 유닛이 대지 속성,,self,other,유소울 전체→무소울,permanent,medium,복합; 자원 종류 변경은 허용 operation에 없음
+X00883,3,무소울을 대지속성 유소울로 영구히 변경,passive,슬롯 유닛이 대지 속성,,self,other,무소울 전체→대지 유소울;듀얼소울은 무소울 1개로 변경,permanent,medium,복합; 듀얼소울 예외 포함
+X00884,1,슬롯 카드가 대지속성 장비 유닛이면 케이브콩 유닛으로 교체,passive,슬롯 카드가 대지 속성 장비 유닛,,self,transform_card,케이브콩,instant,high,
+X00885,1,아군 필드 카드1 파괴,passive,슬롯 카드 레벨+인첸트 유지턴 홀수,,ally_field_unit_1,destroy,,instant,medium,대상 카드 종류 불문
+X00885,2,적군 필드 카드 1 파괴,passive,슬롯 카드 레벨+인첸트 유지턴 짝수,,enemy_field_unit_1,destroy,,instant,medium,대상 카드 종류 불문
+X00886,1,공체 코인을 +로 변경,passive,슬롯 유닛 소속이 가드,,self,other,AP·HP 코인 기호를 +로 변경,permanent,medium,복합; 기호 조작
+X00886,2,공체+1,passive,슬롯 유닛 소속이 가드,,self,modify_stats,ap=+1;hp=+1,permanent,high,
+X00886,3,구름동상 인첸트 카드를 다음 슬롯으로 이동,passive,슬롯 유닛 소속이 가드,,next_ally_field_unit,move_card,구름동상 인첸트→다음 슬롯,instant,high,
+X00887,1,슬롯 유닛 HP 감소,passive,슬롯 카드가 유닛,,self,modify_stats,hp=-(인첸트 유지턴+2),persistent,high,
+X00887,2,적 필드 유닛1 AP 감소,passive,슬롯 카드가 마법,,enemy_field_unit_1,modify_stats,ap=-(인첸트 유지턴),persistent,high,
+X00888,1,적 필드 유닛에게 야수화 상태 부여,passive,슬롯 유닛 소속이 위치,,all_enemies,apply_status,status=야수화;n_turns=인첸트 유지턴,medium,대상 수=인첸트 유지턴+1; 능력 변경 상태
+X00889,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00889,2,슬롯 유닛 유지비만큼 아군 핸드 카드 소각,passive,,,other,other,아군 핸드 카드 소각 수=슬롯 유닛 유지비,instant,medium,소각은 허용 operation에 없음
+X00889,3,소각된 카드 수만큼 저주의문신 카드 소환,passive,,,other,create_card,count=소각된 카드 수;card=저주의문신;위치=아군 필드 빈 공간 맨 앞,instant,medium,복합; 소환 카드 고유효과는 별도 effect
+X00890,1,아군 다음턴 생성 무소울 증가,passive,,,own_player,generate_soul,무소울=+슬롯 유닛 유지비;when=next_turn,instant,high,
+X00890,2,적 다음턴 생성 무소울 감소,passive,,,enemy_player,generate_soul,무소울=-(슬롯 유닛 유지비 절반 올림);when=next_turn,instant,high,
+X00891,1,해룡의이빨 장착,passive,슬롯 유닛이 야수 능력; 슬롯 유닛 레벨과 현재 턴 홀짝 동일,,self,other,해룡의이빨 장착,while_equipped,high,
+X00891,2,게임 턴 수 증가,passive,슬롯 유닛이 야수 능력; 슬롯 유닛 레벨과 현재 턴 홀짝 다름,,game,modify_turn,turns=슬롯 유닛 레벨+1,instant,high,
+X00892,1,적 필드 유닛에게 일반공격 부여,passive,슬롯 유닛이 아군·적군 필드 최고 레벨; 최고 레벨 유닛이 1개뿐; 적 유닛 레벨 ≤ 인첸트 유지턴,,all_enemies,other,ability=일반공격,permanent,medium,복합 조건; 최고 레벨 동률이면 발동하지 않음
+X00892,2,슬롯 유닛 DP+1,passive,슬롯 유닛이 아군·적군 필드 최고 레벨; 최고 레벨 유닛이 1개뿐,,self,modify_stats,dp=+1,permanent,high,
+X00893,1,하급분노 상태 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=하급분노;n_turns=인첸트 유지턴+1,high,
+X00893,2,적 필드 유닛에게 하급중독 상태 부여,passive,슬롯 카드가 마법,,all_enemies,apply_status,status=하급중독;n_turns=인첸트 유지턴+1,medium,대상 수=슬롯 마법 레벨
+X00894,1,유지비 영구적으로 2 증가,passive,슬롯 유닛 종족이 엘프,,self,other,유지비=+2,permanent,medium,유지비 수정은 허용 operation에 없음
+X00894,2,생성 무소울이 1인 아군 백필드 지형 1의 생성 무소울 영구히 1 증가,passive,슬롯 유닛 종족이 엘프; 아군 백필드 지형 생성 무소울=1,,other,other,지형 생성 무소울=+1,permanent,medium,지형 대상 선택 기준 불명
+X00895,1,임페리얼드럼 장착,passive,슬롯 유닛이 특수능력 보유,,self,other,임페리얼드럼 장착,while_equipped,high,
+X00895,2,아군필드 유닛 1,2의 공체가 장착 아이템 레벨만큼 감소,passive,슬롯 유닛이 특수능력 보유,,ally_field_unit_1,modify_stats,ap=-(임페리얼드럼 레벨);hp=-(임페리얼드럼 레벨),persistent,medium,대상 1·2 각각 적용
+X00895,3,아군필드 유닛 1,2의 공체가 장착 아이템 레벨만큼 감소,passive,슬롯 유닛이 특수능력 보유,,ally_field_unit_2,modify_stats,ap=-(임페리얼드럼 레벨);hp=-(임페리얼드럼 레벨),persistent,medium,
+X00896,1,아군 필드 유닛 1 공방체 감소,passive,슬롯 카드가 마법,,ally_field_unit_1,modify_stats,ap=-(슬롯 마법 레벨);dp=-(슬롯 마법 레벨);hp=-(슬롯 마법 레벨),persistent,high,
+X00896,2,적 필드 유닛 1 공방 감소,passive,슬롯 카드가 유닛,,enemy_field_unit_1,modify_stats,ap=-(슬롯 유닛 레벨);dp=-(슬롯 유닛 레벨),persistent,high,
+X00897,1,슬롯 카드가 유닛이면 DP 증가,passive,슬롯 카드가 유닛,,self,modify_stats,dp=+인첸트 유지턴,persistent,high,
+X00897,2,AP,HP 증가,passive,슬롯 카드가 유닛,,self,modify_stats,ap=+(인첸트 유지턴x2);hp=+(인첸트 유지턴x2),persistent,high,
+X00898,1,훈련상태 부여,passive,슬롯 유닛 소속이 사막왕국,,self,apply_status,status=훈련;n_turns=인첸트 유지턴+1,high,
+X00898,2,코인증여 상태 부여,passive,슬롯 유닛 소속이 사막왕국,,self,apply_status,status=코인증여;n_turns=인첸트 유지턴+1,high,
+X00898,3,적 필드 유닛 1 AP/DP 감소,passive,슬롯 유닛 소속이 사막왕국,,enemy_field_unit_1,modify_stats,ap=-(인첸트 유지턴+1);dp=-(인첸트 유지턴+1),persistent,high,
+X00898,4,알함브라를 아군 필드 2번 슬롯으로 이동,passive,슬롯 유닛 소속이 사막왕국,,ally_field_unit_2,move_card,알함브라 인첸트→아군 필드 2번 슬롯,instant,high,이동 직후에는 효과 재발동하지 않음
+X00899,1,속박상태 1턴 부여,passive,슬롯 유닛 레벨 ≤ 예배당 인첸트 유지턴,,self,apply_status,status=속박;n_turns=1,high,
+X00899,2,슬롯 유닛 적 필드 맨 앞으로 이동,passive,슬롯 유닛 레벨 ≤ 예배당 인첸트 유지턴,,enemy_field_unit_1,move_card,슬롯 유닛→적 필드 맨 앞,instant,high,
+X00899,3,예배당 인첸트를 적 슬롯1로 이동,passive,슬롯 유닛 레벨 > 예배당 인첸트 유지턴,,other,move_card,예배당 인첸트→적 슬롯 1,instant,high,
+X00900,1,적 필드 유닛1 DP 감소,passive,슬롯 카드가 마법,,enemy_field_unit_1,modify_stats,dp=-(슬롯 마법 레벨),persistent,high,
+X00900,2,적 필드 유닛 1 HP 데미지,passive,슬롯 카드가 유닛,,enemy_field_unit_1,damage,HP damage=슬롯 유닛 유지비,instant,high,
