@@ -63,10 +63,10 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 
 | 열 | 허용 값 |
 | --- | --- |
-| trigger | on_attack (공격시), on_defend (방어시), on_damaged (피해를 받을 때), on_destroy (자신 파괴시), on_kill (적 파괴시), on_summon (소환시), on_equip (장착시), on_discard (핸드에서 버릴 때), turn_start, turn_end, activated (섀도우스킬·LP 사용 등 직접 쓰는 능력), passive (상시), other, unknown |
-| target | self (자신. 아이템이면 장착 유닛), opponent (지금 싸우는 상대 유닛), next_enemy_field_unit (적 필드 다음 유닛), next_ally_field_unit (아군 필드 다음 유닛), ally_hand_unit_one, enemy_hand_unit_one, all_allies, all_enemies, equipped_unit (아이템 장착 유닛), own_player (자신 플레이어: 소울·덱 등), enemy_player, other, unknown |
-| operation | modify_stats (AP/DP/HP 증감, 예: ap=+1;dp=-1), set_stats (값으로 설정, 예: ap=0;hp=1), swap_stats (예: ap<->hp), set_attack_power (공격 수치 자체를 바꿈, 예: AP+DP), add_bonus_damage (추가데미지), ignore_dp (DP 무시 직접공격), pierce_dp (DP도 깎음), no_counterattack (반격 안 받음), reduce_damage_taken (받는 피해 감소), reset_stats (능력치 원래대로), destroy, generate_soul, modify_coin, modify_upkeep (유닛의 무소울·유지비), apply_status, grant_skill (기술 부여), replace_skill (기술을 바꿈), remove_ability, flip_symbol (기호 반전), remove_symbol, change_affiliation (소속 변경), equip_rule, summon_rule, deck_rule, none (게임 효과 없음: 획득처·글자수 등 정보), other, unknown |
-| duration | this_attack (이번 공격만), instant (즉시, 남는 상태 없음), persistent (원래대로 회복 전까지 유지), permanent (원문에 '영구'), n_turns:N (예: n_turns:3), while_equipped, while_on_field, 빈칸 (지속 개념 없음) |
+| trigger | on_attack (공격시), on_status_start (상태 발동시), on_status_end (상태 해제시), on_soul_cost (소울코스트시), on_defend (방어시), on_damaged (피해를 받을 때), on_destroy (자신 파괴시), on_kill (적 파괴시), on_summon (소환시), on_equip (장착시), on_discard (핸드에서 버릴 때), turn_start, turn_end, activated (섀도우스킬·LP 사용 등 직접 쓰는 능력), passive (상시), other, unknown |
+| target | last_enemy_field_unit (적 필드 맨 뒤 유닛), last_ally_field_unit (아군 필드 맨 뒤 유닛), enemy_field_unit_1, enemy_field_unit_2, ally_field_unit_1, ally_field_unit_2, ally_hand_all (아군 핸드 전체), slot_enchant (슬롯의 인첸트), ally_discard_pile (아군 소각장), enemy_discard_pile (적 소각장), self (자신. 아이템이면 장착 유닛), opponent (지금 싸우는 상대 유닛), next_enemy_field_unit (적 필드 다음 유닛), next_ally_field_unit (아군 필드 다음 유닛), ally_hand_unit_one, enemy_hand_unit_one, all_allies, all_enemies, equipped_unit (아이템 장착 유닛), own_player (자신 플레이어: 소울·덱 등), enemy_player, other, unknown |
+| operation | remove_status (상태 제거), deal_damage (직접 데미지), modify_level (레벨 증감), transform_card (카드 교체·변경), move_card (카드 이동), create_card (카드 생성·소환), modify_stats (AP/DP/HP 증감, 예: ap=+1;dp=-1), set_stats (값으로 설정, 예: ap=0;hp=1), swap_stats (예: ap<->hp), set_attack_power (공격 수치 자체를 바꿈, 예: AP+DP), add_bonus_damage (추가데미지), ignore_dp (DP 무시 직접공격), pierce_dp (DP도 깎음), no_counterattack (반격 안 받음), reduce_damage_taken (받는 피해 감소), reset_stats (능력치 원래대로), destroy, generate_soul, modify_coin, modify_upkeep (유닛의 무소울·유지비), apply_status, grant_skill (기술 부여), replace_skill (기술을 바꿈), remove_ability, flip_symbol (기호 반전), remove_symbol, change_affiliation (소속 변경), equip_rule, summon_rule, deck_rule, none (게임 효과 없음: 획득처·글자수 등 정보), other, unknown |
+| duration | this_attack (이번 공격·방어 전투가 끝나면 원래대로), instant (즉시, 남는 상태 없음), persistent (상대에게 건 효과처럼 원래대로 회복 전까지 남는 것), permanent (원문에 '영구'), n_turns:N (예: n_turns:3), while_equipped, while_on_field, 빈칸 (지속 개념 없음) |
 
 ### 분류 규칙
 
@@ -75,7 +75,9 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 3. 원문에 없는 수치나 대상을 추측해서 채우지 마세요. 원문이 애매하면 unknown으로 두고 note에 이유를 적어 주세요.
 4. 상태이상은 operation=apply_status로 쓰고, value에 status=원문 이름을 적어요 (예: status=하급중독). 상태의 뜻이 원문에 있으면 note에 짧게 적어 주세요.
 5. 아이템의 "+1 / 0 / +2" 같은 수치는 AP/DP/HP 순서로 보고 target=equipped_unit, operation=modify_stats, duration=while_equipped로 써요.
-6. confidence는 원문만 보고 확실하면 high, 해석이 조금 필요하면 medium, 추측이 섞였으면 low예요. 효과마다 따로 판단해 주세요.
+6. **전투 뒤 능력치 규칙**: 공격·방어하면서 자신(target=self)에게 건 수치 변화(용맹공격, 재생, 흡혈 등)는 전투가 끝나면 원래대로 돌아오므로 duration=this_attack으로 써요. 상대에게 건 효과는 persistent, 원문에 '영구'가 있으면 permanent예요. 용맹공격은 AP 변경이 아니라 target=opponent, operation=add_bonus_damage, value=1이에요.
+7. **소환 위치**: '다음 위치에 소환'은 마법이 놓인 칸 바로 뒤(그 자리 카드의 행동상태를 물려받음), '맨 뒤에 소환'은 마지막 카드 뒤(항상 행동 가능)예요. 효과문에 어느 쪽인지 적혀 있으면 note에 '다음 위치' 또는 '맨 뒤'를 적어 주세요. 소환 후 '행동불능'이면 다음 턴부터 사용 가능해요.
+8. confidence는 원문만 보고 확실하면 high, 해석이 조금 필요하면 medium, 추측이 섞였으면 low예요. 효과마다 따로 판단해 주세요.
 
 원작에만 있는 개념(슬롯 유닛, 백필드 지형, ▲기호, 무소울 등)이 허용 값에 없으면 other로 쓰세요. 그리고 결과 끝 질문 목록에 "허용 값 추가 후보: 용어 / 추정한 뜻 / 나온 effect_id" 형식으로 모아 주세요.
 

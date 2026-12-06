@@ -1,6 +1,6 @@
 ﻿effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00001,1,일반공격,passive,,,self,none,,,high,특수기술 없는 기본 공격
-X00002,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,이번 공격에만 적용되는지 원문만으로는 불명
+X00002,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,이번 공격에만 적용되는지 원문만으로는 불명 용맹공격=추가 1데미지(AP 자체 변경 아님)
 X00003,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
 X00004,1,1LP가 있는 경우 핸드에 있는 해당지형을 더블클릭하여 소울을 확보할 수 있습니다,activated,핸드에 있을 때,1LP,own_player,generate_soul,지형의 생성소울,instant,medium,지형 공통 규칙. 생성 소울은 cards_full.csv의 생성소울 열 참고
 X00005,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP ≥ 1,,opponent,pierce_dp,,persistent,medium,DP를 얼마나 깎는지(받은 데미지만큼?) 원문 불명
@@ -8,23 +8,23 @@ X00006,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,sel
 X00007,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,medium,영구인지 불명
 X00008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,이번 공격에만 적용되는지 불명
 X00009,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,데미지 계산 전/후 적용 순서 확인 필요
-X00010,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,persistent,high,
+X00010,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
 X00011,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,persistent,high,
 X00012,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
 X00012,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
 X00013,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
 X00014,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,persistent,high,
 X00014,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,,,opponent,add_bonus_damage,자신의 감소한 HP,this_attack,high,
-X00015,1,AP 1 감소후,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,persistent,medium,감소가 공격 후에도 남는지 불명
+X00015,1,AP 1 감소후,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,medium,감소가 공격 후에도 남는지 불명
 X00015,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,
-X00016,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",persistent,high,최대치 제한 없이 더하는 것으로 보임
+X00016,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",this_attack,high,최대치 제한 없이 더하는 것으로 보임
 X00017,1,상대는 AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,high,
 X00017,2,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,high,
 X00018,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,persistent,high,
 X00019,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,persistent,high,데미지 전/후 순서 확인 필요
 X00020,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=1;when=next_turn,instant,high,
 X00021,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,persistent,high,
-X00022,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,persistent,high,
+X00022,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,
 X00023,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,medium,'아군'을 자신으로 해석
 X00024,1,"AP 1이상으로 공격시, 적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 상대가 상태보유 유닛,,opponent,set_stats,ap=0;dp=0;hp=1,persistent,high,
 X00025,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,persistent,high,
@@ -50,7 +50,7 @@ X00041,2,공격후 소멸,on_attack,공격 후,,self,destroy,,instant,high,'소�
 X00042,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,persistent,high,
 X00043,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,persistent,high,
 X00044,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
-X00045,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,persistent,high,
+X00045,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
 X00046,1,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소",on_defend,,,self,reduce_damage_taken,아군 필드의 같은 종족 유닛 수(자신 제외),this_attack,medium,'필드 유닛'이 아군만인지 불명
 X00047,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,medium,AP/DP/HP 순서로 가정
 X00048,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,medium,AP/DP/HP 순서로 가정
@@ -72,7 +72,7 @@ X00063,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,
 X00064,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP ≥ 1; 상대가 야수; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,persistent,high,
 X00065,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,persistent,high,X00018과 같은 효과(문구만 다름)
 X00066,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,medium,AP/DP/HP 순서로 가정
-X00067,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 HP증가. (자신제외)",on_attack,AP ≥ 1,,self,modify_stats,"hp=+(아군 필드의 같은 능력 유닛 수, 자신 제외)",persistent,high,
+X00067,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 HP증가. (자신제외)",on_attack,AP ≥ 1,,self,modify_stats,"hp=+(아군 필드의 같은 능력 유닛 수, 자신 제외)",this_attack,high,
 X00068,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,persistent,medium,DP기호(▲ 등)의 의미는 용어 사전에서 확인 필요
 X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,,,opponent,modify_upkeep,무소울=+1,permanent,low,유닛의 '무소울'이 유지비를 뜻하는지 확인 필요
 X00069,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=포비든소울,permanent,high,포비든소울 상태 정의는 용어 사전으로
@@ -81,24 +81,24 @@ X00071,1,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destr
 X00072,1,자신에게 봉인 공격기술을 부여한다,activated,섀도우스킬,○,self,grant_skill,skill=봉인,,medium,비용 기호 ○의 의미 확인 필요
 X00072,2,"AP 1 이상 공격시, 상대의 기술을 일반공격으로 변경하고",on_attack,AP ≥ 1; 봉인 기술 보유,,opponent,replace_skill,skill=일반공격,persistent,high,
 X00072,3,능력을 영구히 제거한다,on_attack,AP ≥ 1; 봉인 기술 보유,,opponent,remove_ability,섀도우·히어로·강화능력·상태부여 등,permanent,high,
-X00073,1,"공격시, 자신의 AP가 자신 레벨 수치보다 낮다면 자신의 AP를 자신의 레벨 수치만큼 증가시키고",on_attack,자신 AP < 자신 레벨,,self,modify_stats,ap=+(자신 레벨),persistent,medium,'레벨 수치만큼 증가'인지 '레벨 수치로 설정'인지 애매
-X00073,2,자신의 HP를 자신의 유지비만큼 증가시킨 후,on_attack,자신 AP < 자신 레벨,,self,modify_stats,hp=+(자신 유지비),persistent,high,
+X00073,1,"공격시, 자신의 AP가 자신 레벨 수치보다 낮다면 자신의 AP를 자신의 레벨 수치만큼 증가시키고",on_attack,자신 AP < 자신 레벨,,self,modify_stats,ap=+(자신 레벨),this_attack,medium,'레벨 수치만큼 증가'인지 '레벨 수치로 설정'인지 애매
+X00073,2,자신의 HP를 자신의 유지비만큼 증가시킨 후,on_attack,자신 AP < 자신 레벨,,self,modify_stats,hp=+(자신 유지비),this_attack,high,
 X00073,3,증가수치만큼 추가데미지,on_attack,자신 AP < 자신 레벨,,opponent,add_bonus_damage,증가한 수치(AP+HP 증가분?),this_attack,low,어느 증가분을 더하는지 불명
 X00073,4,자신에게 운명의끈 방어기술을 추가로 부여한다,activated,섀도우스킬,○○,self,grant_skill,skill=운명의끈,,medium,
 X00073,5,"자신 파괴시, 파괴시킨 상대의 덱포인트가 60이상이면 함께 파괴한다",on_destroy,상대 덱포인트 ≥ 60,,opponent,destroy,,instant,high,
 X00074,1,공격시 AP가 HP가 되고,on_attack,,,self,set_stats,hp=AP,persistent,medium,HP로 설정인지 더하기인지 애매
 X00074,2,AP=0 이 된다,on_attack,,,self,set_stats,ap=0,persistent,high,
 X00075,1,AP1 이상으로 공격시 자신의 AP와 HP를 바꾼다,on_attack,AP ≥ 1,,self,swap_stats,ap<->hp,persistent,high,
-X00076,1,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가",on_attack,AP ≥ 1,,self,modify_stats,hp=+(상대 DP),persistent,high,
+X00076,1,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가",on_attack,AP ≥ 1,,self,modify_stats,hp=+(상대 DP),this_attack,high,
 X00077,1,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,,self,set_attack_power,현재 턴 수의 1의 자리,this_attack,high,
 X00078,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,결계해제상태가 없는 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
 X00078,2,"해당 유닛은 필드 소환시, 결계해제상태가 3턴간 부여됩니다",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
 X00079,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,+1,persistent,high,
-X00080,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,persistent,medium,이번 공격에만 적용되는지 불명
+X00080,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,이번 공격에만 적용되는지 불명
 X00081,1,3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다,passive,,,self,equip_rule,아이템 착용 제한 없음,,high,3차 강화 카드 공통 규칙
 X00081,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,passive,아이템 레벨 < 자신 레벨,,self,equip_rule,장착 소울 비용 0,,high,3차 강화 카드 공통 규칙
 X00082,1,공격시 자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,"ap=-(자신 AP÷2, 올림)",persistent,high,
-X00082,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,ap=+(감소된 수치),persistent,high,
+X00082,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,ap=+(감소된 수치),this_attack,high,
 X00083,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,,,self,equip_rule,아이템 착용 제한 없음,,high,X00081과 같은 규칙
 X00083,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,passive,아이템 레벨 < 자신 레벨,,self,equip_rule,장착 소울 비용 0,,high,
 X00084,1,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP ≥ 1,,all_allies,reset_stats,자신 제외,instant,medium,필드만인지 핸드 포함인지 불명
