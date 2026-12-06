@@ -141,8 +141,7 @@ X00466,1,"적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사�
 X00466,2,"상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,,self,other,유소울 또는 NCS소울 1 제거 → 무소울 1로 전환,instant,medium,"복합; 사용자 확정: 유소울 또는 NCS소울 1개를 제거해 무소울 1개로 전환. 효과 내용은 확정, 두 자원 중 제거 우선순위만 미확정"
 X00466,3,"상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,,self,modify_upkeep,유지비=+1,instant,medium,복합; 유지비 1 증가
 X00466,4,"상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,,self,modify_stats,dp=-1,instant,medium,복합; DP 1 감소
-X00466,3,"상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,,self,modify_stats,dp=-1,instant,high,
-X00466,4,"자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,자신 파괴; 아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨,instant,medium,레벨 변경은 영구가 아니며 필드 소환 후 다음턴 소울코스트시 복귀
+X00466,5,"자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,자신 파괴; 아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨,instant,medium,레벨 변경은 영구가 아니며 필드 소환 후 다음턴 소울코스트시 복귀
 X00467,1,"AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
 X00467,2,"AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,상대의 감소한 HP,this_attack,medium,추가데미지의 실제 계산 대상 확인 필요
 X00468,1,해당 유닛은 핸드에서 필드로 직접 소환시 하급저주 상태가 2턴간 부여됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=하급저주,n_turns:2,high,
