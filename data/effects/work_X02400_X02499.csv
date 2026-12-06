@@ -126,7 +126,7 @@ X02442,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다
 X02443,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
 X02443,2,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02443,3,상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,조롱공격 효과
-X02443,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,상대의 감소한 HP,this_attack,medium,조롱공격 효과; 감소한 HP의 산출 시점은 원문에 없음
+X02443,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대의 감소한 HP,this_attack,medium,조롱공격 효과; 감소한 HP의 산출 시점은 원문에 없음
 X02444,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
 X02444,2,화염공격기술부여,passive,,,equipped_unit,grant_skill,skill=화염공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02444,3,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,화염공격 효과
