@@ -183,3 +183,78 @@ X02533,5,자신 4레벨 이상이면 원본에서 유지비 1 감소,passive,글
 X02533,6,AP 1 증가,passive,글로리어스상태 보유; 레벨 ≥ 4,,equipped_unit,modify_stats,ap=+1,n_turns:4,high,글로리어스 상태
 X02534,1,+2 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
 X02534,2,C+1,on_equip,상성카드=흉성의군주,,equipped_unit,modify_stats,C=+1,while_equipped,low,용의조각상 상성효과; C 의미 미확정
+X02535,1,+3 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+3,while_equipped,high,
+X02535,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02535,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02535,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02535,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02535,6,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02535,7,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02535,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02535,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02535,10,강한키스멧 기술 부여,on_equip,상성카드=잊혀진자,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02535,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02536,1,+3 / -1 / +5,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+5,while_equipped,high,
+X02536,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
+X02536,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02536,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02536,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02536,6,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02536,7,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02536,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02536,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02536,10,강한키스멧 기술 부여,on_equip,상성카드=분노의화신,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02536,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02537,1,+3 / =3 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=3;hp=+2,while_equipped,high,
+X02537,2,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02537,3,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02537,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02537,5,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02537,6,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02537,7,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02537,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02537,9,강한키스멧 기술 부여,on_equip,상성카드=수호의자매,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02537,10,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02538,1,+2 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
+X02538,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02538,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02538,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02538,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02538,6,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02538,7,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02538,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02538,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02538,10,강한키스멧 기술 부여,on_equip,상성카드=아크드루이드,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02538,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02539,1,+2 / +1 / =9,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=9,while_equipped,high,
+X02539,2,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02539,3,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02539,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02539,5,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02539,6,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02539,7,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02539,8,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02539,9,강한키스멧 기술 부여,on_equip,상성카드=마드모아젤,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02539,10,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02540,1,+4 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+4,while_equipped,high,
+X02540,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02540,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02540,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02540,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02540,6,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02540,7,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02540,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02540,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02540,10,강한키스멧 기술 부여,on_equip,상성카드=지저의용,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02540,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02541,1,+4 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=2;hp=+2,while_equipped,high,
+X02541,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02541,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02541,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
+X02541,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02541,6,열사상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02541,7,데스상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
+X02541,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
+X02541,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
+X02541,10,강한키스멧 기술 부여,on_equip,상성카드=트윙클단장,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
+X02541,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
