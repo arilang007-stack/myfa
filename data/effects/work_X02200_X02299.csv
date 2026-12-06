@@ -37,7 +37,7 @@ X02209,3,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 
 X02209,4,AP/HP+2,passive,상성카드=장학생안젤라,,other,modify_stats,ap=+2;hp=+2,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
 X02210,1,+4 / -2 / +4,passive,,,equipped_unit,modify_stats,ap=+4;dp=-2;hp=+4,while_equipped,high,
 X02210,2,강한공포기술부여,passive,,,equipped_unit,grant_skill,강한공포,while_equipped,medium,아이템 장착 중 기술 부여
-X02210,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,high,강한공포 효과
+X02210,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,high,강한공포 기술 효과; AP 증가는 자신의 공격 능력치 변화로 분류
 X02210,4,"데스솔콜렉터N _ AP+3, HP+2",passive,스컬오닉스 장착; 대상=데스솔콜렉터N,,other,modify_stats,ap=+3;hp=+2,while_equipped,medium,상성효과; 지정 카드 대상
 X02211,1,+2 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=2;hp=0,while_equipped,high,
 X02211,2,흡혈공격기술부여,passive,,,equipped_unit,grant_skill,흡혈공격,while_equipped,medium,아이템 장착 중 기술 부여
@@ -119,9 +119,9 @@ X02235,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC �
 X02235,3,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X02235,4,AP/HP+1,passive,상성카드=제독,,other,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
 X02235,5,HC+1,passive,상성카드=제독,,other,modify_stats,HC=+1,while_equipped,low,상성 지정 카드 대상; HC 의미 미확정
-X02236,1,=6 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=6;dp=0;hp=+1,while_equipped,high,
-X02236,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
-X02236,3,"☆ 상성효과 : 고대숲메뚜기. / ☆ 상성카드 : HP+1, C+1",passive,상성 정보 필드 역전 가능성,,,other,unknown,,while_equipped,low
+X02236,1,=6 / 0 / +1,passive,,,other,unknown,ap=6;dp=0;hp=+1,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
+X02236,2,+10%,passive,,,other,unknown,coin_rate=+10%,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
+X02236,3,"☆ 상성효과 : 고대숲메뚜기. / ☆ 상성카드 : HP+1, C+1",passive,상성 정보 필드 역전 가능성,,other,unknown,unknown,,while_equipped,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
 X02237,1,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=2;hp=+2,while_equipped,high,
 X02237,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
 X02237,3,AP/HP+1,passive,상성카드=소드댄서,,other,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
