@@ -124,7 +124,7 @@ X02339,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공�
 X02339,4,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 종족=유니콘,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향 및 고정 기호 제거
 X02339,5,스피시즈상태 3턴 부여,on_equip,장착 유닛 종족=유니콘,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
 X02339,6,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 능력치 표; 동일 종족 수에 따라 단계별 적용
-X02340,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,n_turns:4,high,
+X02340,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X02340,2,"하향, 고정 기호를 영구 제거",on_equip,장착 유닛 종족=에카마엘,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02340,3,스피시즈상태 4턴 부여,on_equip,장착 유닛 종족=에카마엘,,equipped_unit,apply_status,status=스피시즈상태,n_turns:4,high,아이템빌드업
 X02340,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:4,medium,스피시즈상태 인원수별 능력치 표
@@ -137,9 +137,8 @@ X02342,2,"아이템 장착시, 아군 백필드 맨뒤 프리지형1을 차원�
 X02343,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02343,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
 X02343,3,연쇄폭발 공격기술 영구 부여,on_equip,장착 유닛이 자폭공격 기술 보유,,equipped_unit,replace_skill,skill=연쇄폭발,permanent,medium,아이템빌드업 특수능력 영구 변경
-X02343,4,자신의 AP/DP/HP를 모두 더해서,on_attack,AP ≥ 1,,self,set_attack_power,AP=AP+DP+HP,this_attack,high,연쇄폭발 효과
-X02343,5,적 필드 유닛1부터 최대 3까지 방체 단계별 데미지,on_attack,AP ≥ 1,,all_enemies,deal_damage,damage=AP+DP+HP;max_targets=3;order=front_to_back;mode=방체단계별,instant,medium,연쇄폭발 효과; 단계별 산식 상세는 원문만으로 불명확
-X02343,6,후 소멸한다,on_attack,공격 후,,self,destroy,,instant,high,연쇄폭발 효과
+X02343,4,적 필드 유닛1부터 최대 3까지 방체 단계별 데미지,on_attack,AP ≥ 1,,all_enemies,deal_damage,damage=AP+DP+HP;max_targets=3;order=front_to_back;mode=방체단계별,instant,medium,연쇄폭발 효과; 단계별 산식 상세는 원문만으로 불명확
+X02343,5,후 소멸한다,on_attack,공격 후,,self,destroy,,instant,high,연쇄폭발 효과
 X02344,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
 X02344,2,화염확산 공격기술 영구 부여,on_equip,장착 유닛이 화염공격 기술 보유,,equipped_unit,replace_skill,skill=화염확산,permanent,medium,아이템빌드업 특수능력 영구 변경
 X02344,3,상대 DP-2,on_attack,AP ≥ 1; 상대에게 킨들링 상태 없음,,opponent,modify_stats,dp=-2,persistent,high,화염확산 효과
@@ -307,15 +306,15 @@ X02392,3,상대의 DP도 깎는다,on_attack,AP ≥ 1,,opponent,pierce_dp,,persi
 X02393,1,+4 / =1 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=1;hp=0,while_equipped,high,
 X02393,2,헌신방어기술부여,passive,,,equipped_unit,grant_skill,skill=헌신방어,while_equipped,medium,아이템 장착 중 기술 부여
 X02393,3,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,헌신방어 효과
-X02394,2,"AP+1 / HP+1, HC-1",on_equip,상성카드=타락천사(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;HC=-1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
-X02395,2,"AP+1 /HP+1, DC-1",on_equip,상성카드=아크데빌(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;DC=-1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
-X02396,2,AP+1 / HP+2,on_equip,상성카드=타이탄(EP3),,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
-X02397,2,"AP+1 / HP+1, AC+1",on_equip,상성카드=엘더엘프(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;AC=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
-X02398,2,AP+2 / HP+1,on_equip,상성카드=실버드래곤(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
-X02399,2,AP+2 / HP+1,on_equip,상성카드=라(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02394,1,+3 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=0,while_equipped,high,
+X02394,2,"AP+1 / HP+1, HC-1",on_equip,상성카드=타락천사(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;HC=-1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02395,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X02395,2,"AP+1 /HP+1, DC-1",on_equip,상성카드=아크데빌(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;DC=-1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02396,1,+2 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=1;hp=+1,while_equipped,high,
+X02396,2,AP+1 / HP+2,on_equip,상성카드=타이탄(EP3),,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02397,1,0 / ▲1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=▲1;hp=+2,while_equipped,high,
+X02397,2,"AP+1 / HP+1, AC+1",on_equip,상성카드=엘더엘프(EP3),,equipped_unit,modify_stats,ap=+1;hp=+1;AC=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02398,1,+1 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+2,while_equipped,high,
+X02398,2,AP+2 / HP+1,on_equip,상성카드=실버드래곤(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02399,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X02399,2,AP+2 / HP+1,on_equip,상성카드=라(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
