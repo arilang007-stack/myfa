@@ -358,3 +358,44 @@ X00960,1,슬롯 유닛 AP/HP+1,passive,슬롯 유닛이 마법 능력,,self,modi
 X00960,2,데모닉포탈 레벨 1 증가 후 다음 슬롯 이동,passive,슬롯 유닛이 마법 능력,,next_ally_field_unit,move_card,데모닉포탈 레벨=+1;이동→다음 슬롯,instant,medium,복합; 레벨 증가 및 이동
 X00960,3,디브래비티맨 유닛1 아군 필드 맨 앞 소환,passive,슬롯 유닛이 마법 능력이 아님,,first_ally_field_unit,create_card,디브래비티맨 1장;level=데모닉포탈 레벨;ap=hp=데모닉포탈 레벨,instant,medium,5슬롯 소환 시 슬롯 유닛 교체; 레벨은 불 소울
 X00960,4,데모닉포탈 인첸트 파괴,passive,슬롯 유닛이 마법 능력이 아님,,self,destroy,,instant,high,
+X00961,1,슬롯 카드 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X00961,2,행동불능된 카드 레벨만큼 아군 다음턴 생성소울 증가,passive,,,own_player,generate_soul,생성소울=+행동불능 카드 레벨;when=next_turn,instant,high,
+X00962,1,슬롯 유닛 행동불능,passive,슬롯 유닛에게 하급·중급·상급 빙결 상태가 걸려 있음,,self,apply_status,status=행동불능,instant,high,
+X00962,2,하급빙결 상태 3턴 부여,passive,슬롯 유닛에게 빙결 상태가 없음,,self,apply_status,status=하급빙결;n_turns=3,high,
+X00963,1,아군 필드 유닛 AP+2,passive,슬롯 카드가 유닛,,all_allies,modify_stats,ap=+2,persistent,high,대상 수=인첸트 남은 유지턴
+X00963,2,아군 필드 유닛에게 환상봉인 기술 부여,passive,슬롯 카드가 유닛,,all_allies,other,ability=환상봉인,permanent,medium,대상 수=인첸트 남은 유지턴
+X00963,3,적 필드 AP 기호 없는 유닛 ▼AP 및 공체약화 기술 부여,passive,슬롯 카드가 유닛; 대상 유닛 AP에 기호 없음,,all_enemies,other,symbol=▼ on AP;ability=공체약화,permanent,medium,복합; 대상 수=인첸트 남은 유지턴
+X00964,1,공방체 하향 및 고정기호 모두 영구 제거,passive,슬롯 유닛이 머슈룸 종족,,self,other,AP·DP·HP 하향 및 고정기호 제거,permanent,medium,복합; 기호 제거와 능력치 하향 제거
+X00964,2,중급광폭화 상태 3턴 부여,passive,슬롯 유닛이 머슈룸 종족,,self,apply_status,status=중급광폭화;n_turns=3,high,
+X00965,1,같은 종족 아군 필드 유닛 AP 증가,passive,슬롯 카드가 유닛; 대상 종족=슬롯 유닛 종족,,all_allies,modify_stats,ap=+(인첸트 남은 유지턴x2),persistent,medium,복합; 대상 종족 기준
+X00965,2,같은 소속 아군 필드 유닛 HP 증가,passive,슬롯 카드가 유닛; 대상 소속=슬롯 유닛 소속,,all_allies,modify_stats,hp=+(인첸트 남은 유지턴x2),persistent,medium,증가량 문구가 생략되어 같은 유지턴 배수로 추정하지 않음
+X00966,1,슬롯 유닛 행동불능,passive,슬롯 카드가 유닛; 유지비 없음,,self,apply_status,status=행동불능,instant,high,
+X00966,2,자신의 레벨을 모두 영구히 무소울로 변경,passive,슬롯 카드가 유닛; 유지비 없음,,self,other,레벨 전체→무소울,permanent,medium,복합; 자원 종류 변환
+X00966,3,무너진탑 인챈트를 아군 필드 다음 위치 슬롯으로 이동,passive,슬롯 카드가 유닛; 유지비 있음,,next_ally_field_unit,move_card,무너진탑 인챈트→아군 필드 다음 위치,instant,high,
+X00967,1,슬롯 유닛과 같은 능력의 아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착,passive,,,all_units,other,item=켄의룬,while_equipped,medium,복합; 대상 유닛 각자에게 장착
+X00967,2,각자 자신 필드에 장착한 켄의룬 아이템 수만큼 다음턴 생성 무소울 증가,passive,,,all_players,generate_soul,무소울=+자기 필드 켄의룬 아이템 수;when=next_turn,instant,medium,아군·적군 양쪽 플레이어 적용
+X00968,1,아군 필드 유닛1 AP/HP 감소,passive,슬롯 카드가 마법,,ally_field_unit_1,modify_stats,ap=-(슬롯 마법 레벨);hp=-(슬롯 마법 레벨),persistent,high,
+X00969,1,유소울과 무소울 수 차이만큼 아군 핸드카드 소각,passive,슬롯 카드가 유닛,,other,other,아군 핸드 카드 소각 수=abs(유소울 수-무소울 수),instant,medium,소각은 허용 operation에 없음
+X00969,2,소각한 아군 핸드 카드 수만큼 아군 다음턴 생성 무소울 증가,passive,슬롯 카드가 유닛,,own_player,generate_soul,무소울=+소각된 카드 수;when=next_turn,instant,high,
+X00970,1,기다림의장소 인챈트 아군 필드 다음 위치 슬롯으로 이동,passive,슬롯에 카드가 있음,,next_ally_field_unit,move_card,기다림의장소 인챈트→아군 필드 다음 위치,instant,high,
+X00970,2,아군 다음턴 생성 무소울 증가 후 인첸트 파괴,passive,슬롯에 카드가 없음,,own_player,generate_soul,무소울=+(현재 인첸트 슬롯 번호x2);when=next_turn,instant,medium,복합; 발동 후 인첸트 파괴
+X00970,3,기다림의장소 인첸트 파괴,passive,슬롯에 카드가 없음; 소울 증가 효과 발동 후,,self,destroy,,instant,high,
+X00971,1,적군 필드 아이템 미장착 유닛1에게 저주과 카드 장착,passive,슬롯 카드가 마법,,enemy_field_unit_1,other,item=저주과,while_equipped,high,
+X00971,2,아군 필드 아이템 미장착 유닛1에게 저주과 카드 장착,passive,슬롯 카드가 유닛,,ally_field_unit_1,other,item=저주과,while_equipped,high,
+X00972,1,슬롯 암흑 속성 유닛을 능력에 따라 지정 유닛으로 교체,passive,슬롯 카드가 암흑 속성 유닛,,self,transform_card,마법능력→스컬섀플린;장비능력→스컬창병;야수능력→스켈톤베어;만능능력→스컬윙매지션,instant,medium,능력 유형별 변환
+X00973,1,슬롯 마법카드 아군 핸드 빈공간으로 이동,passive,슬롯 카드가 마법,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈공간,instant,high,
+X00973,2,라바뮤턴트 카드를 아군 필드 다음 위치에 소환,passive,슬롯 카드가 마법,,next_ally_field_unit,create_card,라바뮤턴트 1장;ap=hp=이동한 마법 레벨,instant,high,공체 수치는 영구 보유
+X00974,1,슬롯 유닛에게 HP 데미지,passive,슬롯 카드가 유닛,,self,damage,HP damage=전투턴 일의 자리-인첸트 유지턴,instant,medium,수치가 0 또는 음수일 때 처리 불명
+X00974,2,적 필드 맨 뒤 유닛1에게 HP 데미지,passive,슬롯 카드가 마법,,enemy_field_unit_last,damage,HP damage=전투턴 일의 자리-인첸트 유지턴,instant,medium,도움말 문구로 데미지 산식 동일 확인
+X00975,1,중급빙결 상태 2턴간 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=중급빙결;n_turns=2,high,
+X00975,2,슬롯 마법 레벨 2 증가,passive,슬롯 카드가 마법,,self,modify_level,level=+2,permanent,high,
+X00975,3,설산마을 인첸트 카드를 아군 필드 이전 슬롯으로 이동,passive,,,previous_ally_field_unit,move_card,설산마을 인첸트→아군 이전 슬롯,instant,high,
+X00976,1,슬롯 유닛 체력 증가,passive,슬롯 카드가 유닛,,self,modify_stats,hp=+abs(이름 글자 수-슬롯 유닛 레벨),permanent,high,
+X00976,2,해안도시동상 인챈트를 아군필드 이전 슬롯으로 이동,passive,,,previous_ally_field_unit,move_card,해안도시동상 인챈트→아군 이전 슬롯,instant,high,
+X00977,1,슬롯 유닛 유지비 전체 영구 제거,passive,슬롯 카드가 숲 속성 유닛,,self,other,유지비 전체 제거,permanent,medium,유지비 조작
+X00977,2,제거된 무소울만큼 AP 증가,passive,슬롯 카드가 숲 속성 유닛,,self,modify_stats,ap=+제거된 무소울 수,persistent,high,
+X00978,1,중급강화 상태 부여,passive,슬롯 유닛이 레인져 소속,,self,apply_status,status=중급강화;n_turns=인첸트 남은 유지턴,high,
+X00979,1,슬롯 유닛 행동불능,passive,슬롯 유닛 레벨 ≤ 절망의요새 인첸트 유지턴+1,,self,apply_status,status=행동불능,instant,high,
+X00980,1,슬롯 리빙 소속 유닛 파괴,passive,슬롯 카드가 리빙 소속 유닛,,self,destroy,,instant,high,
+X00980,2,핸드 리빙 소속 유닛1 소각,passive,슬롯 카드가 리빙 소속 유닛,,other,other,아군 핸드 리빙 소속 유닛1 소각,instant,medium,소각은 허용 operation에 없음
+X00980,3,듀클레이터 유닛1 아군 필드 다음 위치 소환,passive,슬롯 카드가 리빙 소속 유닛,,next_ally_field_unit,create_card,듀클레이터 1장;ap=hp=슬롯 유닛 레벨+소각 유닛 레벨;status=고갈;n_turns=2,instant,medium,복합; 공체 합계 영구 보유
