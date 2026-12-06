@@ -161,9 +161,6 @@ X02617,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아�
 X02618,1,▲7 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=▲7;dp=0;hp=+1,while_equipped,medium,AP 상향 고정 기호
 X02618,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
 X02618,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
-X02619,1,+1 / ▲1 / 0 C+1 +5%,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=0;coin=+1,while_equipped,low,여러 수치/코인 표기가 연속되어 개별 의미 불확실
-X02619,2,C+1,on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,other,C=+1,n_turns:2,low,C 표기 의미 미확정
-X02619,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
 X02620,1,+1 / +1 / +1 AC+1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,low,AC 표기 의미 미확정
 X02620,2,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
 X02620,3,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
@@ -297,10 +294,10 @@ X02653,3,AP/HP+2,on_status_start,중급 스트렝스 상태 유지 중,,self,mod
 X02653,4,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,
 X02654,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X02654,2,베개의화신 : 자신 파괴시 아군 필드 맨뒤에 1레벨 NCS소울이고 스텟이 감소한 발락사스 1을 행동불능으로 소환,on_destroy,,,last_ally_field_unit,create_card,card=발락사스;level=1;cost=NCS소울;stats=감소;status=행동불능,instant,medium,감소된 능력치의 정확한 수치는 원문에 없음
-X02655,1,+3 / 0 / +1 HC-1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
+X02655,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
 X02655,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,
 X02655,3,AP/HP+1,passive,상성카드 심마의주인,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과가 발생하는 구체적 조건은 자료에 없음
-X02656,1,+1 / 0 / +2 DC-1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,low,DC 표기 의미 미확정
+X02656,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,low,DC 표기 의미 미확정
 X02656,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,
 X02656,3,AP/HP+1,passive,상성카드 코어버닝골렘,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과 발동 조건 미상
 X02657,1,+2 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=▲2;hp=0,while_equipped,medium,DP 상향 기호
@@ -349,8 +346,6 @@ X02655,4,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 표기 �
 X02656,4,DC-1,passive,,,equipped_unit,other,DC=-1,while_equipped,low,DC 표기 의미 미확정
 X02614,4,-10%,passive,,,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,medium,
 X02617,4,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
-X02619,4,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,
-X02619,5,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,
 X02624,4,-10%,passive,,,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,medium,
 X02626,5,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
 X02642,5,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
@@ -372,3 +367,8 @@ X02650,5,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 �
 X02651,6,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
 X02652,6,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
 X02653,5,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02619,1,+1 / ▲1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=0,while_equipped,medium,
+X02619,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 표기 의미 미확정
+X02619,3,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,
+X02619,4,"장착시, 장착한 유닛이 덱포인트 / 25 이하 에피소드 유닛이면 검의 / 부름 상태를 2턴간 부여한다",on_equip,덱포인트 25 이하 에피소드 유닛,,equipped_unit,apply_status,status=검의부름,n_turns:2,high,
+X02619,5,"상태 해제시, 상태가 부여된 유닛의 속성에 따라 아군 필드 빈공간에 2레벨 유닛을 소환한다",on_status_end,검의부름 상태 해제,,ally_empty_slot,create_card,level=2;unit=속성별 지정 유닛,instant,medium,
