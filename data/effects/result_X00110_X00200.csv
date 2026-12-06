@@ -1,0 +1,314 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00110,1,튜터능력,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00110,2,"방어시, 아군 핸드 슬롯1번 카드가 유닛이면, 공격한 유닛의 특수기술을 영구히 부여한다. (공격기술,방어기술 함께 부여)",on_defend,,,ally_hand_unit_one,grant_skill,,permanent,medium,
+X00111,1,환상훔치기,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00111,2,"AP1 이상 공격시, 적 유닛의 상태1을 제거 후 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여(일부 상태는 효과가 정상적으로 적용되지 않을 수 있습니다)",on_attack,AP ≥ 1,,self,modify_upkeep,,this_attack,medium,
+X00112,1,환상훔치기,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00112,2,"AP1 이상 공격시, 공격당한 유닛의 상태1을 영구히 제거하고 제거한 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여한다.",on_attack,AP ≥ 1,,self,modify_upkeep,,permanent,medium,
+X00113,1,마일리지상점이동,passive,,,self,none,,,high,
+X00113,2,코스튬파티,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00113,3,"적 1파괴시, 아군 필드 유닛 전체 보유 무소울 1이 자신속성 유소울로 영구변경.(NCS 소울 보유 유닛의 경우 유지비가 먼저 변경된 후 NCS 소울이 변경됩니다.)",on_kill,,,all_allies,modify_upkeep,,permanent,medium,
+X00113,4,2차 강화 유닛 특징,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00113,5,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,,,self,generate_soul,type=속성 소울;count=1;when=next_turn,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00114,1,마일리지상점이동,passive,,,self,none,,,high,
+X00114,2,윈터파티,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00114,3,"적 1파괴시, 아군 필드 유닛 전체 레벨1 영구 증가. (속성 유소울 증가)",on_kill,,,all_allies,modify_level,원문 기준,permanent,medium,
+X00114,4,2차 강화 유닛 특징,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00114,5,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,,,self,generate_soul,type=속성 소울;count=1;when=next_turn,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00115,1,비전이터,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00115,2,"AP1 이상 공격 시, 상대 유닛의 상태 보유 수에 따라 효과 발동",on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00115,3,상태 1개 : 해당 유닛 일반공격 부여 후 적 필드 맨 뒤로 행동불능으로 이동,passive,,,last_enemy_field_unit,move_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요; 행동불능 상태 포함; 맨 뒤 위치
+X00115,4,상태 2개 : 해당 유닛 적 덱 맨 위로 이동.,passive,,,self,move_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00115,5,상태 3개 : 해당 유닛 파괴,passive,,,self,destroy,대상 유닛,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00116,1,결계해제,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00116,2,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,medium,
+X00116,3,"해당 유닛은 필드 소환시, 결계해제상태가 3턴간 부여됩니다.",on_summon,,,self,create_card,,n_turns:3,medium,
+X00116,4,"결계해제상태 : 인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다.",passive,,,slot_enchant,destroy,대상 유닛,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00117,1,연합방어,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00117,2,"AP 1이상으로 공격 시, 아군 필드 내 자신과 동일한 능력의 유닛수만큼 HP가 증가 (자신제외)",on_attack,AP ≥ 1,,self,other,,this_attack,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00118,1,씰브레이커,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00118,2,"자신 파괴시, 적 필드 슬롯의 인첸트1 파괴.",on_destroy,,,slot_enchant,destroy,대상 유닛,instant,medium,
+X00119,1,마일리지상점이동,passive,,,self,none,,,high,
+X00119,2,코인버스트,passive,,,self,modify_coin,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00119,3,"AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP ≥ 1,,opponent,modify_coin,,persistent,medium,
+X00119,4,※ 2010년 여름 대박부스터 관련 이벤트 유닛입니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00120,1,마일리지상점이동,passive,,,self,none,,,high,
+X00120,2,코인버스트,passive,,,self,modify_coin,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00120,3,"AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP ≥ 1,,opponent,modify_coin,,persistent,medium,
+X00120,4,소울번,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00120,5,"자신 파괴시, 자신의 유지비와 동일한 레벨의 적군 필드 유닛 전체 파괴.",on_destroy,,,all_enemies,destroy,조건에 맞는 전체 유닛,instant,medium,
+X00121,1,코인디펜스,passive,,,self,modify_coin,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00121,2,"방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소.",on_defend,,,self,reduce_damage_taken,,this_attack,medium,
+X00122,1,마일리지상점이동,passive,,,self,none,,,high,
+X00122,2,소울익스플로,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00122,3,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,,,all_enemies,grant_skill,,persistent,medium,
+X00122,4,※ 2010년 여름 대박 부스터 이벤트 카드.,passive,,,self,none,,,high,
+X00123,1,마일리지상점이동,passive,,,self,none,,,high,
+X00123,2,뫼비우스,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00123,3,"AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소.",on_attack,AP ≥ 1,,all_enemies,modify_stats,,persistent,medium,
+X00123,4,소울익스플로,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00123,5,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,,,all_enemies,grant_skill,,persistent,medium,
+X00124,1,리바이브,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00124,2,"자신 파괴시, 자신의 유지비1을 영구히 자신의 속성 유소울로 변경하여 아군 핸드 빈공간1에 재생성. (유지비 없으면 재생성 되지 않음)",on_destroy,,,own_player,modify_upkeep,,permanent,medium,
+X00124,3,"▶ 파괴 후 해당 유닛이 변경된 능력치로 핸드에 재생성되고, 필드에 소환된 이후에는 다음 턴에 일시적으로 변경된 능력치가 초기화됩니다.",passive,,,self,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00124,4,▶ 상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가.,passive,,,opponent,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00125,1,마일리지상점이동,passive,,,self,none,,,high,
+X00125,2,"코인버스트 : AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP ≥ 1,,opponent,modify_coin,,persistent,medium,
+X00125,3,"소울번 : 자신 파괴시, 자신의 유지비와 동일한 레벨의 적군 필드 유닛 전체 파괴.",on_destroy,,,own_player,destroy,조건에 맞는 전체 유닛,instant,medium,
+X00125,4,★ 상태부여형 섀도우오라 : ○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,passive,,,opponent,apply_status,status=망각,n_turns:1,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00126,1,마일리지상점이동,passive,,,self,none,,,high,
+X00126,2,"코인버스트 : AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP ≥ 1,,opponent,modify_coin,,persistent,medium,
+X00126,3,"소울번 : 자신 파괴시, 자신의 유지비와 동일한 레벨의 적군 필드 유닛 전체 파괴.",on_destroy,,,own_player,destroy,조건에 맞는 전체 유닛,instant,medium,
+X00126,4,"★ 소환소울감소형 섀도우오라 : ○○ 아군 핸드 유닛과 아이템 카드의 소환소울을 모두 1소울 감소(무소울부터, 최소 1소울)",passive,,,ally_hand_all,modify_upkeep,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00127,1,마일리지상점이동,passive,,,self,none,,,high,
+X00127,2,"코인버스트 : AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP ≥ 1,,opponent,modify_coin,,persistent,medium,
+X00127,3,"소울번 : 자신 파괴시, 자신의 유지비와 동일한 레벨의 적군 필드 유닛 전체 파괴.",on_destroy,,,own_player,destroy,조건에 맞는 전체 유닛,instant,medium,
+X00127,4,"★ 소각장소환형 섀도우오라 : ○○○ 아군 소각장 임의의 카드 5장을 소각하고, 유니크,이카젠 등급이 아닌 유닛이나 마법카드 중 임의의 한장을 필드 다 음 위치에 소환 후 아군핸드카드1 소각.",passive,,,ally_discard_pile,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00127,5,※ 5장을 소각 후 소환할만한 카드가 없을 경우나 소각할 핸드카드가 부족한 경우에는 소각장만 소각되고 아무 효과가 없습니다.,passive,,,ally_discard_pile,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00128,1,마일리지상점이동,passive,,,self,none,,,high,
+X00128,2,"뫼비우스 : AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소.",on_attack,AP ≥ 1,,all_enemies,modify_stats,,persistent,medium,
+X00128,3,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,,,all_enemies,grant_skill,,persistent,medium,
+X00128,4,"소환소울감소형 섀도우오라 : ○○ 아군 핸드 유닛과 아이템 카드의 소환소울을 모두 1소울 감소(무소울부터, 최소 1소울)",passive,,,ally_hand_all,modify_upkeep,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00129,1,마일리지상점이동,passive,,,self,none,,,high,
+X00129,2,"뫼비우스 : AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소.",on_attack,AP ≥ 1,,all_enemies,modify_stats,,persistent,medium,
+X00129,3,"소울익스플로 : 자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,,,all_enemies,grant_skill,,persistent,medium,
+X00129,4,"소각장소환형 섀도우오라 : ○○○ 아군 소각장 임의의 카드 5장을 소각하고, 유니크,이카젠 등급이 아닌 유닛이나 마법카드 중 임의의 한장을 필드 다 음 위치에 소환 후 아군핸드카드1 소각.",passive,,,ally_discard_pile,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00129,5,※5장을 소각 후 소환할만한 카드가 없을 경우나 소각할 핸드카드가 부족한 경우에는 소각장만 소각되고 아무 효과가 없습니다.,passive,,,ally_discard_pile,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00130,1,소울퓨리,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00130,2,"AP1 이상 공격시, 적 유닛과의 레벨 차이만큼 공체 증가.",on_attack,AP ≥ 1,,opponent,modify_level,원문 기준,persistent,medium,
+X00131,1,※ 해당 유닛은 핸드에서 필드로 소환될 때 중급스트랭스 상태가 1턴간 부여됩니다.,on_summon,,,self,create_card,,n_turns:1,medium,
+X00131,2,☆ 중급스트랭스 상태 : AP+2/HP+2.,passive,,,self,modify_stats,ap=+2;hp=+2,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00131,3,☆ 섀도우 스킬: 능력분쇄 공격기술 1턴간 부여.비용: 1속성 소울.,passive,,,self,grant_skill,,n_turns:1,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00131,4,"★ 능력분쇄 : AP 1 이상 공격시, 적 유닛 능력이 자신과 같으면 일반공격으로 변경후 즉시 파괴.",on_attack,AP ≥ 1,,opponent,replace_skill,,persistent,medium,
+X00131,5,☆ 섀도우 쉬프트: 자신의 능력을 아군 핸드유닛1번과 동일한 능력으로 영구변경.비용: 1속성 소울.,passive,,,self,other,,permanent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00131,6,☆ 섀도우 오라: 자신과 같은 능력의 아군 필드 유닛 전체 각각 공방체+1.비용: 2속성 소울.,passive,,,all_allies,modify_stats,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00132,1,에카마엘 유닛 (챕터),passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00132,2,"해당 에카마엘 유닛은 1~3 챕터 유닛 중 같은 레벨, 같은 속성의 유닛으로 랜덤하게 덱에 구성됩니다. (랭크카드 포함, 이벤트등급 제외) 에카마엘 유닛은 백필드의 에카마엘 지형 갯수에 따라 능력치에 보너스를 받습니다.(일부 카드는 제외되어 있습니다)",passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00132,3,하급에카마엘상태,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00132,4,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",passive,,,self,modify_stats,ap=+1;hp=+1,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00133,1,마일리지상점이동,passive,,,self,none,,,high,
+X00133,2,※ 2010년 겨울 대박 부스터 이벤트 카드.,passive,,,self,none,,,high,
+X00134,1,랭크제압,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00134,2,"AP1 이상 공격시, 상대 유닛이 C랭크 이상이면 적 유닛은 =0",on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00134,3,=0,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00134,4,=1.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00135,1,★ 돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00136,1,병사모집,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00136,2,"AP1 이상 공격시, 아군 핸드 유닛1의 소속을 영구히 자신과 동일하게 변경한다.",on_attack,AP ≥ 1,,ally_hand_unit_one,change_affiliation,,permanent,medium,
+X00137,1,플래툰어택,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00137,2,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,ally_hand_all,modify_stats,hp=+1,persistent,medium,
+X00138,1,환상봉인,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00138,2,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1,,opponent,set_stats,dp=+0,persistent,medium,
+X00138,3,희생봉인,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00138,4,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동.(상대 풀필드시 발동무효.)",on_destroy,,,opponent,move_card,,instant,medium,행동불능 상태 포함; 맨 뒤 위치
+X00139,1,"크리티컬히트 : AP1 이상 공격시, 상대 유닛의 방체합이 자신의 방체합보다 높은 경우 자신의 유지비만큼 상대 유닛의 공체 감소.",on_attack,AP ≥ 1,,opponent,modify_upkeep,,persistent,medium,
+X00139,2,2차 강화 유닛 특징,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00139,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,,,self,generate_soul,type=속성 소울;count=1;when=next_turn,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00140,1,"고대의태동 : AP1 이상 공격시 아군 핸드에 위치한 에피소드 1~3 카드의 레벨 1 감소(지형 제외, 무소울부터, 최소 1레벨)",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_upkeep,,persistent,medium,
+X00140,2,"레벨쉬프트 : 자신 파괴시, 아군 핸드 카드 전체 레벨 1 감소(지형제외, 무소울부터, 최소 1레벨)",on_destroy,,,ally_hand_all,modify_upkeep,,persistent,medium,
+X00141,1,마일리지상점이동,passive,,,self,none,,,high,
+X00141,2,장거리공격,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00141,3,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP ≥ 1,,opponent,no_counterattack,,persistent,medium,
+X00142,1,마일리지상점이동,passive,,,self,none,,,high,
+X00142,2,포인트블랭크,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00142,3,"AP2 이상 공격시, 공격 이후 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP ≥ 2,,self,no_counterattack,,this_attack,medium,
+X00142,4,"(DP가 0이하까지 감소될 수 있고, 공격시 상대 DP에 막히면 반격받게 됩니다.)",passive,,,opponent,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00143,1,"리버스어택 : AP1 이상 공격시, 상대 유닛이 ▲,* 기호가 있을 경우 해당 기호를 ▼로 영구히 교체하고, ▼기호가 있을 경우 해당 수치를 2 감소시킨 후 공격한다.",on_attack,AP ≥ 1,,opponent,flip_symbol,,permanent,medium,
+X00143,2,▶ 해당 유닛은 소환시 리멤브런스 상태가 3턴간 부여됩니다.,on_summon,,,self,create_card,,n_turns:3,medium,
+X00143,3,"★ 리멤브런스 상태 : 해당 상태의 남은 턴 수로 최대 3만큼 공/체가 증가하고, 상태 해제시 소멸된다. (무한턴일 경우, 3턴으로 적용).",on_status_end,,,self,other,,n_turns:3,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00143,4,"☆ 섀도우오라(아이템변환) ● : 자신을 파괴한 후, 동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성한다.",passive,,,ally_hand_unit_one,create_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00143,5,"▶생성 아이템은 만능,+3",passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00143,6,0,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00143,7,+3 의 능력치를 가지고 있습니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00144,1,마일리지상점이동,passive,,,self,none,,,high,
+X00144,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,,persistent,medium,
+X00144,3,☆ 섀도우 오라(●●): 적 필드 솔감소기술이 아닌 특수기술 보유 유닛1에게 솔감소기술을 부여한다.,passive,,,opponent,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00144,4,"▶ 솔감소 : AP1이상 공격 시, 다음 턴 아군 생성 무소울 1 감소.",on_attack,AP ≥ 1,,self,modify_upkeep,,this_attack,medium,
+X00145,1,마일리지상점이동,passive,,,self,none,,,high,
+X00145,2,"탈렌티움소드 : 적 1 파괴시, 자신에게 탈렌티움(+3/0/+3) 아이템을 장착시킨 후 자신의 공격기술을 영구히 일반공격으로 변경한다.",on_kill,,,equipped_unit,grant_skill,skill=일반공격,permanent,medium,
+X00145,3,"★ 섀도우오라(촉매) ●● : 자신이 장착한 탈렌티움 아이템을 파괴한 후, AP/HP 3 영구 증가",passive,,,equipped_unit,modify_stats,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00146,1,마일리지상점이동,passive,,,self,none,,,high,
+X00146,2,"그림자감지 : 공격시, 섀도우 능력 보유 유닛에게 2 추가데미지.",passive,,,self,add_bonus_damage,2,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00146,3,▶ 해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00146,4,★ 1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,,,ally_discard_pile,generate_soul,원문 소울 생성,,medium,
+X00147,1,마일리지상점이동,passive,,,self,none,,,high,
+X00147,2,"솔감소 : AP1 이상 공격시, 아군 다음턴 생성 무소울1 감소.",on_attack,AP ≥ 1,,self,modify_upkeep,,this_attack,medium,
+X00147,3,"기술차단 : 자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,,,opponent,grant_skill,,n_turns:2,medium,
+X00147,4,"★ 중급망각상태 : 일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",passive,,,self,modify_coin,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00147,5,▶ 3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00147,6,▶ 3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,equipped_unit,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00148,1,"★ 파인드코어 : 적 1 파괴시, 동일한 이름의 S랭크 유닛으로 교체한다.▶해당 기술은 유닛의 고유기술로서 마법으로 기술이 복제되지 않습니다.",on_kill,,,self,destroy,대상 유닛,instant,medium,
+X00149,1,★ 세이크리드 오라 : 해당 유닛에게 매턴 갱신되는 세이크리드 상태 부여.,passive,,,self,apply_status,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00149,2,"★ 세이크리드 상태 : 아군 핸드 자신의 속성과 동일한 유닛, 아이템 수 +1만큼 AP/HP 증가.※ 자신과 같은 속성의 유닛이나 아이템이 없으면 발동하지 않습니다.※ 매턴 시작시 효과를 얻으므로 핸드에서 처음 필드로 올려질 때는 적용되지 않습니다.",passive,,,ally_hand_unit_one,modify_stats,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00149,3,★ 섀도우스킬(○) : 기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),passive,,,self,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00150,1,"기호파괴 : AP 1 이상 공격시, 상대의 AP/DP에 있는 ▲ 기호를 영구히 제거한다.",on_attack,AP ≥ 1,,opponent,remove_symbol,,permanent,medium,
+X00150,2,▶ 해당 유닛은 소환시 포비든소울 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,create_card,,instant,medium,
+X00150,3,"★ 포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",passive,,,self,generate_soul,원문 소울 생성,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00151,1,마일리지상점이동,passive,,,self,none,,,high,
+X00151,2,※ 카드변환소에서 다른 속성으로 특별변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00152,1,"★ 소울링어택 : AP 1 이상 공격시, 자신의 유소울 수 절반(올림)만큼 상대 유닛에게 추가 데미지를 주고, 자신의 유지비 수만큼 적 필드 다음 유닛 1에게 HP 데미지.",on_attack,AP ≥ 1,,own_player,add_bonus_damage,원문 수치/산식,persistent,medium,
+X00152,2,"★ 소울링디펜스 : 자신 파괴시, 자신의 유소울 수만큼 상대 유닛의 AP/HP를 감소시키고, 자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다.▶ 해당 유닛은 소환시 소울링 상태가 무한턴 부여되서 소환됩니다.",on_destroy,,,own_player,modify_stats,,persistent,medium,
+X00152,3,"★ 소울링 상태 : 소울코스트시, 덱 일의자리 수가 홀수면 자신의 유지비를 1, 짝수면 자신의 유소울을 1 영구히 증가시킨다.(5레벨이상에서 발동시, 자신의 덱 일의자리 수가 홀수면 자신의 유지비 1을 유소울로 변경하고, 짝수면 자신의 유소울 1을 유지비로 변경)",on_soul_cost,,,own_player,modify_upkeep,,permanent,medium,
+X00153,1,"★ 랭크제압 : AP 1 이상 공격시, 상대 유닛이 C랭크 이상이면 적 유닛은 =0",on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00153,2,=0,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00153,3,=1.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00153,4,★ 기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다..▶ 해당 카드는 2차 강화능력을 가지고 있습니다.▶ 2차강화능력 : 소울코스트시 해당 유닛의 속성 유소울 1과 무소울1 생성.,on_soul_cost,,,self,generate_soul,원문 소울 생성,,medium,
+X00154,1,마일리지상점이동,passive,,,self,none,,,high,
+X00154,2,▶ 해당 유닛은 소환시 프리퍼레이션 상태가 4턴 부여되어 소환됩니다.,on_summon,,,self,create_card,,n_turns:4,medium,
+X00154,3,(게임내 특이사항과 일치하지 않았던 홈페이지 오타 수정 6/19 16:00),passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,4,"★ 프리퍼레이션 : 상태 턴수가 3 이상이면 ap/hp +1, 기술봉쇄 공격기술 부여, 상태 턴수가 2 이하이면 ap/hp +2, 기술봉쇄 공격기술 부여, 상태 해제시 자신에게 어벤져 공격기술 영구 부여.",on_status_end,,,self,grant_skill,,permanent,medium,
+X00154,5,"★ 어벤저 : AP 1 이상 공격시, 자신의 킬수가 2 이상이고, 상대를 파괴하지 못하면 상대를 지정된 유닛으로 교체.",on_attack,AP ≥ 1,,opponent,destroy,대상 유닛,persistent,medium,
+X00154,6,카쉬톨 : 나이트메어,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,7,딜리엄 : 메두사,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,8,머메이드퀸 : 블루머메이드,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,9,요정여왕 : 버서크울프,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,10,공녀의기사 : 와일드엘리펀,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,11,데어의지배자 : 라이번,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00154,12,축복의천사 : 천상의기사,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00155,1,마일리지상점이동,passive,,,self,none,,,high,
+X00155,2,"적성자 : 공격시, 자신의 장착 아이템이 탈렌티움이면 AP/HP+4, 탈렌티움이 아니면 아이템 이름수 절반(올림)만큼 AP/HP 증가.",passive,,,equipped_unit,modify_stats,hp=+4,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00155,3,"★ 섀도우오라(적성인자) : ●●● - 자신이 아이템을 장착하고 있지 않으면 자신에게 고갈 상태를 2턴간 부여한 후, AP/HP+2(연속사용시 1소울 증가).",activated,,,equipped_unit,modify_stats,hp=+2,n_turns:2,medium,
+X00155,4,★ 고갈상태 : 상태 해제시 아이템 미착용인 경우 파괴,on_status_end,,,self,destroy,대상 유닛,,medium,
+X00156,1,★ 기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00157,1,"★ 약탈공격 : AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,원문 수치/산식,persistent,medium,
+X00158,1,★ 기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00158,2,"★ 차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).▶ 소환시 차원봉쇄(홀) 상태가 1턴 부여후 해제됩니다.",on_destroy,,,enemy_hand_unit_one,move_card,,n_turns:1,medium,
+X00158,3,"★ 차원봉쇄(홀) 상태 : 상태 해제시, 적 필드에 위치한 홀수레벨 마법1을 1레벨 감소시켜 적 핸드 빈공간으로 이동시킨후 이동한 마법의 레벨 절반(올림)만큼 자신의 hp를 감소시킨다. 상태해제시 아군 백필드 생성 유소울이 2종류 이상이면 효과없음.",on_status_end,,,enemy_hand_unit_one,modify_level,원문 기준,,medium,
+X00159,1,★ 기술파괴 : AP1 이상 공격시 상대 특수기술을 일반공격으로 변경후 상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지(해당 기술은 균형의수호자 방어기술을 제외한 모든 방어기술보다 먼저 발동합니다).,on_attack,AP ≥ 1,,opponent,add_bonus_damage,원문 수치/산식,persistent,medium,
+X00159,2,"★ 차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).▶ 소환시 차원봉쇄(짝) 상태가 1턴 부여후 해제됩니다.",on_destroy,,,enemy_hand_unit_one,move_card,,n_turns:1,medium,
+X00159,3,"★ 차원봉쇄(짝) 상태 : 상태 해제시, 적 필드에 위치한 짝수레벨 마법1을 1레벨 감소시켜 적 핸드 빈공간으로 이동시킨후 이동한 마법의 레벨 절반(올림)만큼 자신의 hp를 감소시킨다. 상태해제시 아군 백필드 생성 유소울이 2종류 이상이면 효과없음.",on_status_end,,,enemy_hand_unit_one,modify_level,원문 기준,,medium,
+X00159,4,"☆ 섀도우 오라(●●): 적 필드 솔감소기술이 아닌 특수기술 보유 유닛에게 솔감소기술을 부여한다.▶ 솔감소 : AP1이상 공격 시, 다음 턴 아군 생성 무소울 1 감소.",on_attack,AP ≥ 1,,opponent,grant_skill,,persistent,medium,
+X00160,1,마일리지상점이동,passive,,,self,none,,,high,
+X00160,2,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다.",on_destroy,,,enemy_hand_unit_one,move_card,,instant,medium,
+X00160,3,(적 핸드 빈공간 부족시 이동하지 않는다),passive,,,enemy_hand_unit_one,move_card,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00161,1,"★ 디토네이트 : 자신 파괴시, 아군 핸드 슬롯1의 카드는 속성에 맞는 디스펠 카드로 변경.암흑 - 매직블랙홀.불 - 파이어플래쉬.물 - 스펠카운터.숲 - 이그조스트리.금속 - 성직자암살.대지 - 회오리장막.빛 - 천계의심판.▶ 5차강화능력 : 5차 강화 카드를 프론트 필드에 소환하면 소환시와 이후 매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 영구히 변경.",on_destroy,,,ally_hand_unit_one,transform_card,,permanent,medium,
+X00162,1,"방어자세 : 방어시, 상대의 덱포인트가 60 이상이면 상대에게 스턴상태 2턴부여",on_defend,,,opponent,apply_status,status=스턴,n_turns:2,medium,
+X00162,2,★ 스턴 상태 : AP -2,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00162,3,DP -1,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00162,4,"HP -2, 혼란공격기술부여.",passive,,,self,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00163,1,"오블리비언 : AP 1 이상 공격시, 상대에게 중급망각상태 2턴간 부여",on_attack,AP ≥ 1,,opponent,apply_status,status=중급망각,n_turns:2,medium,
+X00163,2,"★ 중급망각상태 : 일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",passive,,,self,modify_coin,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00163,3,"혼의정수 : 상대가 자신이 보유한 혼의정수 상태 턴수이하 레벨이면 받는 데미지 2 감소, 아니면 1 감소",passive,,,opponent,reduce_damage_taken,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00163,4,▶해당 유닛은 소환시 혼의정수 상태가 1턴간 부여되어 소환됩니다. (필드 소환 직후 0턴으로 적용되어 다음턴 상태해제 후 소울코스트시 무소울 생성 없음.),on_summon,,,self,create_card,,n_turns:1,medium,
+X00163,5,★ 혼의정수상태 : 소울코스트시 1 무소울 생성.,on_soul_cost,,,self,generate_soul,원문 소울 생성,,medium,
+X00163,6,"★ 섀도우스킬 : ○○, 자신이 보유한 혼의정수 상태 유지턴을 1턴 증가시키고, 혼의정수 상태가 없으면 유지턴이 2턴인 혼의정수 상태를 부여",passive,,,self,apply_status,,n_turns:1,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00164,1,마일리지상점이동,passive,,,self,none,,,high,
+X00164,2,공격흡수 : 공격 전에 상대 유닛의 AP를 1 영구히 감소시키고(최소1) 상대 유닛이 자신 레벨 미만이면 자신의 AP를 영구히 1 증가시킨다.,passive,,,self,modify_level,원문 기준,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00164,3,생명흡수 : 방어 전에 상대 유닛의 HP를 1 영구히 감소시키고(최소1) 상대 유닛이 자신 레벨 미만이면 자신의 HP를 영구히 1 증가시킨다.,passive,,,self,modify_level,원문 기준,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00165,1,마일리지상점이동,passive,,,self,none,,,high,
+X00165,2,② 카드변환소에서 변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00165,3,"강한격노 : 방어시, 자신의 HP가 깎인 수치만큼 AP를 상승시킨 후 상대의 유소울 절반(내림)만큼 자신의 HP를 증가시킨다.",on_defend,,,self,other,,this_attack,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00166,1,"★ 코스튬체인지(고유기술) : 적 1 파괴시, 자신의 일러스트를 지정된 일러스트로 교체하고 아이템을 장착하지 않은 아군 행동 가능한 다음 유닛 1에게 지정된 아이템 중 하나를 장착시킨 후, 방어기술을 유지한채 자신의 공격기술을 코스튬리턴으로 영구히 변경한다.▶ 지정된 아이템 : 블러드본랜스, 루비소드, 레드아이스링, 네추럴링, 생명의물약, 번개의모래, 그리핀석상.",on_kill,,,equipped_unit,grant_skill,,permanent,medium,
+X00166,2,"★ 코스튬리턴 : 적 1 파괴시, 자신의 일러스트를 지정된 일러스트로 교체하고 행동가능한 적 다음 유닛 1에게 ""저주받은단검""을 장착시킨 후, 방어기술을 유지한채 자신의 기술을 코스튬체인지로 영구히 변경한다.",on_kill,,,next_enemy_field_unit,grant_skill,,permanent,medium,
+X00166,3,★ 저주받은단검 : -3,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00166,4,-1,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00166,5,-3.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00166,6,"★ 콜드윈터 : 자신 파괴시, 자신 레벨이 4레벨 이하이면 상대에게 동사 상태를 1턴간 부여하고, 자신 레벨이 5레벨 이상이면 상대에게 동사 상태를 2턴간 부여한다.",on_destroy,,,opponent,apply_status,,n_turns:1,medium,
+X00166,7,"★ 동사 상태 : 소울 코스트시, 자신의 유소울이나 NCS소울을 1 제거하고(최소1레벨) 유지비를 1 증가시킨 후 AP-2.",passive,,,own_player,modify_stats,ap=-2,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00167,1,마일리지상점이동,passive,,,self,none,,,high,
+X00167,2,② 카드변환소에서 변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00167,3,"거인제압 : AP 1 이상 공격시, 상대의 방체합이 상대의 레벨 +5 이상이면 AP,DP=0, HP=1로 변경한다.",on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00167,4,"콜드윈터 : 자신 파괴시, 자신 레벨이 4레벨 이하이면 상대에게 동사 상태를 1턴간 부여하고, 자신 레벨이 5레벨 이상이면 상대에게 동사 상태를 2턴간 부여한다.",on_destroy,,,opponent,apply_status,,n_turns:1,medium,
+X00167,5,"★ 동사 상태 : 소울 코스트시, 자신의 유소울이나 NCS소울을 1 제거하고(최소 1레벨) 유지비를 1 증가시킨 후 AP-2.",passive,,,own_player,modify_stats,ap=-2,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00167,6,▶ 해당 유닛은 소환시 포비든소울 상태가 무한턴 부여됩니다.,on_summon,,,self,create_card,,instant,medium,
+X00167,7,"★ 포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",passive,,,self,generate_soul,원문 소울 생성,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00168,1,"★ 에피소드링크 : 자신 파괴시, 아군 핸드 에피소드1~15 카드 1의 레벨을 2 감소시킨다. (카드레벨 최소 1까지 감소하며, 유지비부터 감소).",on_destroy,,,ally_hand_unit_one,modify_upkeep,,persistent,medium,
+X00169,1,"★ 소울링어택 : AP 1 이상 공격시, 자신의 유소울 수 절반(올림)만큼 상대 유닛에게 추가 데미지를 주고, 자신의 유지비 수만큼 적 필드 다음 유닛 1에게 HP 데미지.",on_attack,AP ≥ 1,,own_player,add_bonus_damage,원문 수치/산식,persistent,medium,
+X00169,2,"★ 소울링디펜스 : 자신 파괴시, 자신의 유소울 수만큼 상대 유닛의 AP/HP를 감소시키고, 자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다.▶ 해당 유닛은 소환시 소울링 상태가 무한턴 부여되서 소환됩니다.",on_destroy,,,own_player,modify_stats,,persistent,medium,
+X00169,3,"★ 소울링 상태 : 소울코스트시, 덱 일의자리 수가 홀수면 자신의 유지비를 1, 짝수면 자신의 유소울을 1 영구히 증가시킨다.(5레벨이상에서 발동시, 자신의 덱 일의자리 수가 홀수면 자신의 유지비 1을 유소울로 변경하고, 짝수면 자신의 유소울 1을 유지비로 변경)..",on_soul_cost,,,own_player,modify_upkeep,,permanent,medium,
+X00169,4,☆ 섀도우쉬프트(유지비제거) ●● : 자신의 유지비 1을 영구히 제거. (유지비가 1 남을 때까지 사용가능).,passive,,,self,modify_upkeep,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00169,5,☆ 섀도우오라(상태제거) ●● - 적군 필드 상태 있는 유닛1의 모든 상태를 제거한다.,passive,,,self,remove_status,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00170,1,"★ 섀도우스킬 : ○○ - 사용시, 자신에게 영구히 기술제거 방어기술 부여.",activated,,,self,grant_skill,,permanent,medium,
+X00170,2,"★ 기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,,,opponent,replace_skill,,permanent,medium,
+X00171,1,마일리지상점이동,passive,,,self,none,,,high,
+X00171,2,② 카드변환소에서 변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00171,3,공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,passive,,,self,modify_stats,ap=+1,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00171,4,"위압방어 : 방어시, 상대의 레벨 수치가 자신의 레벨 수치 이하이고 상대의 덱포인트가 12 이상이면, 상대의 특수기술을 일반공격으로 변경하고 방어시 데미지를 1 감소시킨다.",on_defend,,,opponent,reduce_damage_taken,,persistent,medium,
+X00171,5,※위압방어는 기술봉쇄보다 나중에 발동합니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00172,1,마일리지상점이동,passive,,,self,none,,,high,
+X00172,2,② 카드변환소에서 변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00172,3,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,opponent,modify_upkeep,,permanent,medium,
+X00172,4,▶ 해당 유닛은 필드 소환시 고갈상태가 3턴간 부여됩니다.,on_summon,,,self,create_card,,n_turns:3,medium,
+X00172,5,★ 고갈상태 : 상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,,,self,destroy,대상 유닛,,medium,
+X00173,1,"★ 네임드어택 : AP 1 이상 공격시, 상대 이름 수 절반(내림)만큼 추가데미지를 준다..▶ 해당 유닛은 네임드파워 상태가 4턴간 부여되어 소환됩니다.▶ 네임드파워 : 상태 발동시, 자신의 이름 수 절반(내림)만큼 HP가 증가하고 상태 해제시, 자신의 이름이 속성에 따라 영구히 변경된 후 이름수 절반(내림)만큼 AP/HP가 영구히 증가한다.<속성에 따른 이름>.◆ 암흑 : 로드메로웰리.◆ 불 : 로드파휴비트.◆ 물 : 로드시아나크.◆ 숲 : 로드웨이그피.◆ 금속 : 로드세베리프.◆ 대지 : 로드다위로알.◆ 빛 : 로드아리베프..",on_attack,AP ≥ 1,,opponent,modify_stats,,permanent,medium,
+X00174,1,"★ 드래곤브레스 : 적 1 파괴시, 자신에게 기술봉쇄",on_kill,,,self,destroy,대상 유닛,instant,medium,
+X00174,2,"디토네이트 기술이 부여된 용의숨결을 장착시키고, 파괴한 적의 레벨이 자신 레벨이상이면 장착시키는 기술봉쇄/디토네이트가 부여된 용의숨결 아이템의 AP/HP수치를 영구히 1 증가시킨다..▶ 해당 유닛은 그로우쉬프트 상태가 3턴간 부여되어 소환되며, 섀도우쉬프트(종족소속변경)을 가지고 있습니다.",passive,,,equipped_unit,modify_stats,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00174,3,"★ 그로우쉬프트 : 상태 해제시, 상태 부여된 유닛의 유지비와 AP/DP/HP를 영구히 1씩 증가시킨다.",on_status_end,,,self,modify_stats,,permanent,medium,
+X00174,4,★ 섀도우쉬프트 : ○ - 자신의 종족과 소속을 아군 핸드 유닛1의 종족과 소속으로 영구히 변경,passive,,,ally_hand_unit_one,change_affiliation,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00175,1,"★ 드래곤메모리 : 적 1 파괴시, 아군 핸드 슬롯 1에 상대 파괴 후 자신이 보유한 킬 수에 따라 지정된 카드 1을 생성한다.1~2킬 : 1레벨 용의심장.3킬 : 고대의소환술.4킬 : 용의약속.5킬 : 에인션트파워.6킬이상 : 붉은용의숨결..",on_kill,,,ally_hand_unit_one,create_card,,instant,medium,
+X00175,2,"★ 피어프레셔 : 방어시, 상대의 레벨이 자신레벨 절반(올림) 미만이고 상대의 덱포인트가 15이상이면 상대의 기술을 일반공격/일반방어기술로 변경한 후 공격을 받는다.(기술봉쇄보다 나중에 발동)..▶ 해당 유닛은 섀도우쉬프트(종족소속변경)을 가지고 있습니다.",on_defend,,,opponent,change_affiliation,,persistent,medium,
+X00175,3,★ 섀도우쉬프트 : ○ - 자신의 종족과 소속을 아군 핸드 유닛1의 종족과 소속으로 영구히 변경,passive,,,ally_hand_unit_one,change_affiliation,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00176,1,"★ 진두지휘 :  AP 1이상 공격시, 자신을 제외한 아군 핸드와 필드 동일 소속 유닛 수 절반(올림)만큼 자신의 AP/HP를 증가시킨다..▶ 해당 유닛을 필드에 올리면 의기만천 상태가 바로 발동됩니다.▶ 의기만천 : 상태 해제시, 자신을 제외한 아군 필드 자신과 동일한 소속 유닛은 덱포인트가 40이상이면 AP/HP+2, 40미만이면 AP/HP+3 아군 필드 자신과 동일하지 않은 소속의 유닛은 덱포인트 40 이상이면 AP/HP+1, 40 미만이면 AP/HP+2",on_attack,AP ≥ 1,,self,modify_stats,hp=+2,this_attack,medium,
+X00177,1,"★ 레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다. (상태는 바로 발동하지 않음)..",on_kill,,,next_enemy_field_unit,apply_status,status=중급열사,n_turns:2,medium,다음 위치 소환
+X00177,2,"★ 홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다. (무속성은 NCS소울)..※ 레벨 변경은 영구 변경이 아니므로 필드 소환 후 다음턴 소울코스트시 돌아감..▶ 해당 유닛은 소환시 스타폴 상태가 발동됩니다..",on_destroy,,,ally_hand_unit_one,modify_level,원문 기준,permanent,medium,
+X00177,3,"☆ 스타폴 : 상태 해제시, 적 필드 슬롯 1에 스타폴 인첸트를 장착시킨다.▶ 스타폴(인첸트) : ⓝⓝ, 해당 슬롯 카드가 유닛이면 유지비 1 영구 증가, 해당 슬롯 카드가 마법이면 레벨 2 증가.",on_status_end,,,slot_enchant,modify_upkeep,,permanent,medium,
+X00178,1,"★ 전주곡 : 자신 파괴시, 자신을 파괴시킨 상대 유닛에게 유지비가 없으면 함께 파괴한다..▶ 해당 유닛은 로스트랜드 섀도우펌핑을 보유하고 있습니다.▶ 로스트랜드(섀도우펌핑) : ●+●●●, 아군 백필드의 [죽음의보루, 펜터론의방, 왕궁폐허, 숲의경계, 세알성당, 동트는사막, 공성기지] 수 절반(내림)만큼 자신의 HP를 증가시킨다(최대 2).",on_destroy,,,self,modify_upkeep,,persistent,medium,
+X00179,1,"▶ 해당 유닛은 무력화 섀도우스킬을 가지고 있습니다.▶ 무력화(섀도우스킬) : ○, 자신에게 기술봉쇄/씰브레이커를 부여한다.",passive,,,self,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00179,2,★ 기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00179,3,"★ 씰브레이커 : 자신 파괴시, 적 필드 슬롯의 인첸트1 파괴.",on_destroy,,,slot_enchant,destroy,대상 유닛,instant,medium,
+X00180,1,마일리지상점이동,passive,,,self,none,,,high,
+X00180,2,"거인제압 : AP 1 이상 공격시, 상대의 방체합이 상대의 레벨 +5 이상이면 AP,DP=0, HP=1로 변경한다.",on_attack,AP ≥ 1,,opponent,other,,persistent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00180,3,"스킬커넥션 : 자신 파괴시, 자신을 제외한 아군 필드 랜드커넥션 방어기술을 보유한 유닛 1의 방어기술을 삭제한 후 자신의 상태를 모두 제거하고 아군 필드 맨 뒤에 행동가능으로 재생성하고 아군 핸드 카드 수만큼 AP/HP를 증가시킨다.",on_destroy,,,last_ally_field_unit,modify_stats,,persistent,medium,맨 뒤 위치
+X00180,4,▶ 해당 유닛은 랜드커넥트 상태가 바로 부여되며 해제됩니다.,passive,,,self,apply_status,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00180,5,"▶ 랜드커넥트 상태 : 상태 해제시, 아군 필드 자신을 제외한 방어기술이 없는 유닛 전체에게 랜드커넥션 방어기술을 영구히 추가 부여한다.",on_status_end,,,self,grant_skill,,permanent,medium,
+X00180,6,"★ 랜드커넥션 : 방어시, 아군 백필드 지형의 1/5(내림)만큼 데미지 수치가 감소하고, 자신 파괴시 자신의 덱포인트가 30이상 70미만이면 아군 백필드 LP=0 지형 1을 파괴한 후 자신을 아군 필드 맨 뒤에 행동불능으로 재생성한다.",on_defend,,,last_ally_field_unit,reduce_damage_taken,,persistent,medium,행동불능 상태 포함; 맨 뒤 위치
+X00181,1,"★ 소울이용 : AP 1 이상 공격시, 자신의 무소울 수 만큼 추가데미지를 준 후 상대가 파괴되면 자신의 무소울 1을 자신 속성의 유소울 1로 교체한다..",on_attack,AP ≥ 1,,own_player,add_bonus_damage,원문 수치/산식,persistent,medium,
+X00181,2,"★ 죄의무게 : 자신 파괴시, 적 필드 유닛 전체에게 하급중독상태를 2턴간 부여한다.",on_destroy,,,all_enemies,apply_status,status=하급중독,n_turns:2,medium,
+X00181,3,"★ 하급중독상태 : AP-1, DP-1, HP-1",passive,,,self,modify_stats,ap=-1;dp=-1;hp=-1,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00182,1,▶ 해당 유닛은 섀도우쉬프트(능력변경)과 섀도우오라(동종화)를 가지고 있습니다.▶ 섀도우쉬프트(능력변경) : ● - 자신의 능력을 아군 핸드 유닛 1의 능력과 동일하게 변경한다.▶ 섀도우펌핑(동종화) : ○○○ - 아군 핸드 유닛 1의 능력에 따라 자신에게 지정된 상태 중 하나를 부여한다. 마법 : 마법 오오라 상태 - 아군 필드 마법 능력 유닛 수만큼 공체 증가(자신포함).장비 : 장비 오오라 상태 - 아군 필드 장비 능력 유닛 수만큼 공체 증가(자신포함).야수 : 야수 오오라 상태 - 아군 필드 야수 능력 유닛 수만큼 공체 증가(자신포함).만능 : 중급 강화 상태(+2,passive,,,self,apply_status,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00182,2,+1,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00182,3,+2),passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00183,1,마일리지상점이동,passive,,,self,none,,,high,
+X00183,2,"야생의해방 : AP 1 이상 공격시, 적 필드 맨 뒤 유닛 1에게 와일드니스 상태를 무한턴 부여한다.",on_attack,AP ≥ 1,,last_enemy_field_unit,apply_status,,persistent,medium,맨 뒤 위치
+X00183,3,"▶ 와일드니스 상태 : 상태 발동시, 자신을 제외한 아군 필드유닛 수만큼 AP/HP가 감소하고, 아군 필드유닛이 자신뿐일 경우 AP/DP를 1 증가시킨다.",on_status_start,,,self,modify_stats,,,medium,
+X00183,4,▶ 해당 유닛은 소환시 테이밍 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,create_card,,instant,medium,
+X00183,5,"▶ 테이밍상태 : 자신을 제외한 아군 필드 유닛 수만큼 AP/HP증가, 아군 필드유닛이 자신뿐일 경우 AP/DP=0.",passive,,,self,set_stats,dp=+0,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00184,1,"▶ 해당 유닛은 핸드에서 필드로 직접 소환시 코러스 상태가 무한턴 부여됩니다.▶ 코러스 상태 : 상태 발동시, 아군 필드 자신을 제외한 동일한 번호를 보유한 유닛 수에 따라 효과가 발동한다.1 : AP+1.2 : AP/HP+1, 기술제거 방어기술 추가부여.3 이상 : AP/HP+3, 환상폭발 방어기술 추가부여",on_summon,,,self,modify_stats,ap=+1;hp=+1,persistent,medium,
+X00185,1,☆ 해당 유닛은 섀도우스킬(영체화)를 가지고 있습니다.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00185,2,▶ 섀도우스킬(영체화) : ○ -,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00185,3,"발동시, 자신에게 방어무시를 영구히 부여하고, 이미 방어무시면 방어이용을 영구히 부여한다.",activated,,,self,other,,permanent,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00185,4,★ 방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,passive,,,opponent,ignore_dp,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00185,5,★ 방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP ≥ 1,,self,ignore_dp,,this_attack,medium,
+X00186,1,마일리지상점이동,passive,,,self,none,,,high,
+X00186,2,② 카드변환소에서 변환 가능 ◆ 카드변환소,passive,,,self,none,,,high,
+X00186,3,"뫼비우스 : AP 1 이상 공격시, 적 필드 특수능력 유닛 전체의 AP/DP/HP를 자신의 유지비 만큼 각각 감소시킨다.",on_attack,AP ≥ 1,,all_enemies,modify_stats,,persistent,medium,
+X00186,4,"소울번 : 자신 파괴시, 자신의 유지비와 동일한 레벨 수치를 가진 적 필드 유닛 전체를 파괴힌다.",on_destroy,,,own_player,destroy,조건에 맞는 전체 유닛,instant,medium,
+X00186,5,▶ 해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다.,on_summon,,,self,create_card,,n_turns:2,medium,
+X00186,6,★ 열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,,,own_player,modify_upkeep,,,medium,
+X00187,1,"★ 랜덤어택 : 공격시 자신의 능력을 장비/마법/야수 중 하나로 랜덤하게 변경하고, 공격 당한 적 유닛이 변경된 능력과 동일한 능력이면 적 유닛에게 스턴상태를 2턴간 부여.▶ 스턴 상태 : AP -2",passive,,,self,apply_status,status=스턴,n_turns:2,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00187,2,DP -1,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00187,3,"HP -2, 혼란공격기술부여.",passive,,,self,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00188,1,"★ 랜덤어택 : 공격시 자신의 능력을 장비/마법/야수 중 하나로 랜덤하게 변경하고, 공격 당한 적 유닛이 변경된 능력과 동일한 능력이면 적 유닛에게 스턴상태를 2턴간 부여.▶ 스턴 상태 : AP -2",passive,,,self,apply_status,status=스턴,n_turns:2,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00188,2,DP -1,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00188,3,"HP -2, 혼란공격기술부여.",passive,,,self,grant_skill,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00188,4,★ 기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.▶ 해당 카드는 1차 강화능력을 가지고 있습니다.▶ 1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,,,ally_discard_pile,generate_soul,원문 소울 생성,,medium,
+X00189,1,"★ 운명개척 : 공격시 아군 핸드, 필드 유닛 전체 AP1 증가.",passive,,,ally_hand_all,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00189,2,★ 미스테리스톤 : 자신 파괴시 아군 필드 맨뒤 아이템 미장착 유닛에게 미스릴(+2,on_destroy,,,equipped_unit,destroy,대상 유닛,instant,medium,
+X00189,3,0,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00189,4,"+2)장착, 적군 필드 맨뒤 아이템 미장착 유닛에게 능력치가 -로 변경된 미스릴장착.▶ 섀도우펌핑 ○○ :  AP/HP +1.▷ 해당 유닛은 소환시 완벽한위장 상태가 바로 발동됩니다.",on_summon,,,equipped_unit,modify_stats,hp=+1,persistent,medium,
+X00189,5,★ 완벽한위장 : 소환시 상태 해제와 함께 발동하며 아군 필드 유닛 중 가장 다수가 보유한 종족 소속으로 변경된다. (아군 필드 유닛이 보유한 종족 소속이 전부 같은 수이면 아군 필드 가장 앞 유닛의 종족 소속을 따름),on_summon,,,self,change_affiliation,,persistent,medium,
+X00190,1,★ 마인드컨트롤 : 자신 파괴시 상대 유닛이 보유한 모든 상태 제거 후 속박 상태를 1턴간 부여한다.▶ 소환시 인커리지 상태가 4턴 부여되어 소환.,on_destroy,,,opponent,create_card,,n_turns:1,medium,
+X00190,2,★ 인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00191,1,★ 소녀의장난감 : 자신 파괴시 아군 필드 다음 유닛에게 능력치가 변경된 탈렌티움(+1,on_destroy,,,next_ally_field_unit,destroy,대상 유닛,instant,medium,
+X00191,2,0,passive,,,self,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00191,3,+2)을 장착.※ 대상이 되는 유닛이 아이템을 장착하고 있으면 효과가 발동하지 않습니다.,passive,,,equipped_unit,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00192,1,"★ 소울이용 : AP 1 이상 공격시, 자신 무소울 수 만큼 AP에 더해서 공격 후 적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체.",on_attack,AP ≥ 1,,own_player,modify_upkeep,,permanent,medium,
+X00192,2,"★ 리바이브 : 자신 파괴시, 자신의 유지비1을 영구히 자신의 속성 유소울로 변경하여 아군 핸드 빈공간1에 재생성 (유지비 없으면 재생성 되지 않음).▶ 파괴 후 재생성(능력치,아이템수치,상태가 유지)되고, 필드에 소환된 이후에는 다음 턴에 일시적으로 변동된 능력치만 초기화됩니다.▶ 상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가.",on_destroy,,,own_player,modify_upkeep,,permanent,medium,
+X00193,1,"★ 복수의의지 : 자신 파괴시 아군 필드 맨 뒤에 적장목베기 마법 1을 행동불능으로 소환한다.● 적장목베기, ○○: 아군 전체 유니트의 AP/DP/HP를 +1한다.",on_destroy,,,last_ally_field_unit,modify_stats,,persistent,medium,행동불능 상태 포함; 맨 뒤 위치
+X00193,2,"☆ 섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음), - 비용: 1속성 소울(사용할때마다 1소울 추가).",passive,,,self,modify_upkeep,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00194,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""용의위압"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,create_card,,instant,medium,
+X00194,2,"☆ 용의위압 : 자신의 레벨 절반(내림)이하의 레벨인 적 필드 유닛에게 일반공격 부여후, 자신의 무소울 이하 레벨의 적 유닛의 AP,DP를 자신의 유소울 만큼 감소시킨다.",passive,,,own_player,modify_upkeep,,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00194,3,"★ 컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,,,opponent,destroy,대상 유닛,instant,medium,
+X00194,4,★ 섀도우쉬프트 : ○ - 자신의 종족과 소속을 아군 핸드 유닛1의 종족과 소속으로 영구히 변경.,passive,,,ally_hand_unit_one,change_affiliation,,permanent,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00195,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""캔드흡수"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,create_card,,instant,medium,
+X00195,2,☆ 켄드흡수 : 아군 핸드 카드를 최대 2장까지 소각합니다.,passive,,,ally_hand_unit_one,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
+X00195,3,"★ 섀도우스킬 : ○ - 사용시, 자신에게 영구히 기술제거 방어기술 부여.",activated,,,self,grant_skill,,permanent,medium,
+X00195,4,"★ 기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.▶ 해당 카드는 1차 강화능력을 가지고 있습니다.◈ 1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.",on_defend,,,ally_discard_pile,modify_upkeep,,permanent,medium,
+X00196,1,"게인소울(섀도우스킬) : ○, 자신에게 솔생성 기술을 부여한다.",passive,,,self,generate_soul,원문 소울 생성,,low,상시/규칙 설명으로 해석; 발동 시점은 원문 확인 필요
+X00196,2,솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP ≥ 1,,self,generate_soul,type=속성 소울;count=1;when=next_turn,this_attack,medium,
+X00197,1,"★ 영혼의사슬 : 자신 파괴시, 아군 소각장 맨 위에 위치한 유닛을 최대 2개의 유닛을 아군 핸드 빈공간으로 이동시킨다.",on_destroy,,,ally_discard_pile,move_card,,instant,medium,
+X00198,1,"※ 해당 유닛은 필드 소환시 마이너 상태가 3턴간 부여됩니다.▶ 마이너 상태 : 상태 해제시 자신에게 곡괭이(○,+1/0/+2)를 장착합니다.",on_summon,,,self,create_card,,n_turns:3,medium,
+X00199,1,★ 서브캔드파워 : AP1이상 공격시 아군 핸드지형 수 만큼 자신의 AP/HP를 증가시킨 후 공격한다.,on_attack,AP ≥ 1,,self,modify_stats,,this_attack,medium,
+X00199,2,"★ 켄드스토커 : 자신 파괴시 적군 핸드 카드 1을 파괴한다.▶섀도우오라(인부모집),● : 아군 핸드 지형 카드 1을 곡괭이(○,+1/0/+2)로 변경한다.",on_destroy,,,ally_hand_unit_one,transform_card,,persistent,medium,
+X00200,1,"★ 솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마력고갈"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_attack,AP ≥ 1,,self,create_card,,this_attack,medium,
+X00200,2,☆ 마력고갈 : 아군 핸드 마법1을 소각한다.,passive,,,ally_hand_unit_one,other,,,low,효과 동작을 허용 operation으로 확정하기 어려움
