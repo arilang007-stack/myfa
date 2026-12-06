@@ -311,7 +311,7 @@ X01875,6,상성카드 : 허밍세이렌N,passive,,,equipped_unit,none,,,high,
 X01876,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X01876,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
 X01876,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
-X01876,4,+3 / 0 / +2,passive,상성카드=래빗시프,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X01876,4,HP+3,passive,상성카드=래빗시프,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
 X01876,5,AC-1,passive,상성카드=래빗시프,,equipped_unit,other,AC=-1,while_equipped,low,AC 의미 미확정
 X01876,6,상성카드 : 래빗시프,passive,,,equipped_unit,none,,,high,
 X01877,1,+2,passive,,,equipped_unit,modify_stats,ap=+2,while_equipped,high,
