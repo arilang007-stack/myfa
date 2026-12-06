@@ -28,3 +28,30 @@ X02568,3,스피시즈 상태를 3턴 부여,on_equip,라이칸스롭 종족 유�
 X02569,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
 X02569,2,"하향, 고정 기호를 영구히 제거한",on_equip,뮤턴트 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
 X02569,3,스피시즈 상태를 3턴 부여,on_equip,뮤턴트 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
+X02570,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
+X02570,2,AC+1,passive,,,equipped_unit,modify_coin,AC=+1,while_equipped,low,AC 약어 의미 미확정
+X02570,3,고정 기호를 영구히 제거한,on_equip,위자드 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
+X02570,4,클랜 상태를 3턴 부여,on_equip,위자드 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
+X02571,1,+1 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+3,while_equipped,high,
+X02571,2,고정 기호를 영구히 제거한 후,on_equip,엘프 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
+X02571,3,스피시즈 상태를 3턴 부여,on_equip,엘프 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
+X02572,1,0 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+4,while_equipped,high,
+X02572,2,고정 기호를 영구히 제거한 후,on_equip,길단 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
+X02572,3,클랜 상태를 3턴 부여,on_equip,길단 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
+X02573,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02573,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X02573,3,고정 기호를 영구히 제거한 / 후 클랜 상태를 3턴 부여,on_equip,사막왕국 소속 유닛 장착시,,equipped_unit,other,"symbols=▼,★ 제거;status=클랜;n_turns=3",permanent,medium,두 효과를 분리할 source span이 이어져 있어 복합 동작으로 보류
+X02574,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02574,2,AC-2,passive,,,equipped_unit,modify_coin,AC=-2,while_equipped,low,AC 약어 의미 미확정
+X02574,3,고정 기호를 영구히 제거한 / 후 클랜 상태를 3턴 부여,on_equip,트윙클 소속 유닛 장착시,,equipped_unit,other,"symbols=▼,★ 제거;status=클랜;n_turns=3",permanent,medium,복합 동작 보류
+X02575,1,=2 / ▼1 / =2,passive,,,equipped_unit,set_stats,ap=2;dp=▼1;hp=2,while_equipped,medium,DP ▼ 기호의 적용 세부는 원문만으로 미확정
+X02575,2,흡혈공격 : AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1,,self,modify_stats,"hp=+(상대에게 준 HP 데미지x50%, 올림)",this_attack,high,
+X02576,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02576,2,"자신 파괴시, 자신 킬수만큼의 적군 핸드 카드를 성탄절선물 카드로 교체",on_destroy,,,enemy_hand_all,transform_card,card=성탄절선물;count=자신 킬수,instant,medium,교체 대상의 선택 순서는 원문에 없음
+X02577,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
+X02577,2,"하향, 고정 기호를 영구히 제거 후 클랜상태 3턴 부여",on_equip,위나라 소속 유닛 장착시,,equipped_unit,other,"symbols=▼,★ 제거;status=클랜;n_turns=3",permanent,medium,"복합 동작, 세부 행 분리 source span 부족"
+X02578,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X02578,2,"하향, 고정 기호를 영구히 제거 후 클랜상태 3턴 부여",on_equip,위나라 소속 유닛 장착시,,equipped_unit,other,"symbols=▼,★ 제거;status=클랜;n_turns=3",permanent,medium,"복합 동작, 세부 행 분리 source span 부족"
+X02579,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,high,
+X02579,2,DC+1,passive,,,equipped_unit,modify_coin,DC=+1,while_equipped,low,DC 약어 의미 미확정
+X02579,3,"하향, 고정 기호를 영구히 제거 후 클랜상태를 3턴간 부여한다",on_equip,오나라 소속 유닛 장착시,,equipped_unit,other,"symbols=▼,★ 제거;status=클랜;n_turns=3",permanent,medium,복합 동작 보류
