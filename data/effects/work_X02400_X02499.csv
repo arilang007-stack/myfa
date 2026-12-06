@@ -111,3 +111,65 @@ X02438,3,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_at
 X02439,1,-1 / ▲2 / +2,passive,,,equipped_unit,modify_stats,ap=-1;dp=▲2;hp=+2,while_equipped,high,
 X02439,2,재생능력부여,passive,,,equipped_unit,grant_skill,skill=재생능력,while_equipped,medium,아이템 장착 중 기술 부여
 X02439,3,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력 효과
+X02440,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X02440,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02440,3,연합공격기술부여,passive,,,equipped_unit,grant_skill,skill=연합공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02440,4,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 아군 필드 유닛 수,this_attack,medium,연합공격 효과; 자신 포함 여부 원문 불명
+X02441,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02441,2,C+2,passive,,,equipped_unit,modify_stats,C=+2,while_equipped,low,C 의미 미확정
+X02441,3,약탈공격기술부여,passive,,,equipped_unit,grant_skill,skill=약탈공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02441,4,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,약탈공격; 사용자 확정 규칙 X00410의 코인 차이 절댓값 적용
+X02442,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02442,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02442,3,실드어택기술부여,passive,,,equipped_unit,grant_skill,skill=실드어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02442,4,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,자신과 상대의 DP 차이,this_attack,medium,실드어택 효과; 차이의 부호·절댓값 여부 미확정
+X02443,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
+X02443,2,조롱공격기술부여,passive,,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02443,3,상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,조롱공격 효과
+X02443,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,상대의 감소한 HP,this_attack,medium,조롱공격 효과; 감소한 HP의 산출 시점은 원문에 없음
+X02444,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
+X02444,2,화염공격기술부여,passive,,,equipped_unit,grant_skill,skill=화염공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02444,3,상대는 DP-1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1,persistent,high,화염공격 효과
+X02444,4,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,,opponent,modify_stats,hp=-1,persistent,high,화염공격 효과
+X02445,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
+X02445,2,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02445,3,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격 효과; AP 자체 증가
+X02446,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02446,2,솔생성능력부여,passive,,,equipped_unit,grant_skill,skill=솔생성,while_equipped,medium,아이템 장착 중 기술 부여
+X02446,3,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=1;when=next_turn,instant,high,솔생성 효과
+X02447,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02447,2,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02447,3,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,마스터 규칙: 용맹공격은 추가 데미지 +1
+X02448,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X02448,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02449,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02449,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
+X02449,3,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
+X02450,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
+X02450,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
+X02451,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02451,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02452,1,+1 / ▲1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=0,while_equipped,high,
+X02452,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02452,3,혼란공격기술부여,passive,,,equipped_unit,grant_skill,skill=혼란공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02453,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02453,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
+X02453,3,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02453,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02454,1,+1 / ▲1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=0,while_equipped,high,
+X02454,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02455,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
+X02455,2,기술간파공격부여,passive,,,equipped_unit,grant_skill,skill=기술간파,while_equipped,medium,아이템 장착 중 기술 부여
+X02455,3,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,persistent,high,기술간파 효과
+X02456,1,+4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
+X02456,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,medium,아이템 장착 중 기술 부여
+X02456,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시 효과
+X02457,1,0 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+2,while_equipped,high,
+X02457,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
+X02458,1,0 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+3,while_equipped,high,
+X02458,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02459,1,+3 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
+X02459,2,치명공격기술부여,passive,,,equipped_unit,grant_skill,skill=치명공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02459,3,상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,치명공격 효과
+X02460,1,0 / ▲2 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=▲2;hp=+3,while_equipped,high,
+X02460,2,젠에 장작시 AP+1,on_equip,장착 유닛=젠,,equipped_unit,modify_stats,ap=+1,while_equipped,medium,상성효과; 원문에 상성카드 별도 필드 없음
