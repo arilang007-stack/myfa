@@ -318,3 +318,8 @@ X02398,1,+1 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+2,whil
 X02398,2,AP+2 / HP+1,on_equip,상성카드=실버드래곤(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
 X02399,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02399,2,AP+2 / HP+1,on_equip,상성카드=라(EP3),,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,low,지정 카드 장착 상성효과; 약어 HC/DC/AC 의미 미확정
+# 확인 필요: X02311의 '행동가능한 다음 위치 유닛'이 공격받은 적의 다음 슬롯을 뜻하는지 세부 탐색 기준은 원문만으로 확정되지 않음.
+# 확인 필요: X02312–X02318, X02340의 레벨별 마법 '유닛 앞' 소환 시 빈 슬롯 선택 및 슬롯 부족 시 처리 방식은 원문만으로 확정되지 않음.
+# 확인 필요: X02343 연쇄폭발의 방체 단계별 피해 산식은 총 AP+DP+HP 외 세부 계산이 원문에 없어 확정되지 않음.
+# 확인 필요: C/AC/HC/DC 표기의 게임 내 의미는 미확정. 관련 effect_id: X02303, X02304, X02312, X02313, X02314, X02317, X02319, X02324, X02326, X02333, X02335, X02337, X02343, X02350, X02358, X02367, X02394–X02397.
+# 확인 필요: X02364/X02392 관통공격의 DP 감소량은 원문에 구체 수치가 없음.
