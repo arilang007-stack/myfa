@@ -20,8 +20,8 @@ X02307,3,아군필드 다음위치에 모두 물 유소울인 풍생수1 소환,
 X02307,4,적군필드 다음위치에 모두 무소울인 풍생수1 소환,on_destroy,자신 파괴,,next_enemy_field_unit,create_card,card=풍생수1;souls=all_colorless,instant,medium,바다의지원 효과; 다음 위치 소환
 X02308,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X02308,2,숲의분노능력부여,passive,,,equipped_unit,grant_skill,숲의분노,while_equipped,medium,아이템 장착 중 기술 부여
-X02308,3,아군 백필드 지형이 적 백필드 지형보다 적다면,on_destroy,자신 파괴; 아군 백필드 지형 수 < 적 백필드 지형 수,,enemy_backfield_terrain,destroy,,instant,medium,숲의분노 효과; 적 백필드 지형 1개 파괴
-X02308,4,적 백필드 지형1 파괴 후 아군 백필드 빈공간1에 넝쿨숲 생성,on_destroy,자신 파괴; 아군 백필드 지형 수 < 적 백필드 지형 수,,ally_backfield_terrain,create_card,card=넝쿨숲;count=1,instant,high,숲의분노 효과; 아군 백필드 빈 공간에 생성
+X02308,3,적 백필드 지형1 파괴,on_destroy,자신 파괴; 아군 백필드 지형 수 < 적 백필드 지형 수,,enemy_backfield_terrain,destroy,,instant,medium,숲의분노 효과; 적 백필드 지형 1개 파괴
+X02308,4,아군 백필드 빈공간1에 넝쿨숲 생성,on_destroy,자신 파괴; 아군 백필드 지형 수 < 적 백필드 지형 수,,ally_backfield_terrain,create_card,card=넝쿨숲;count=1,instant,high,숲의분노 효과; 아군 백필드 빈 공간에 생성
 X02309,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X02309,2,코인약탈능력부여,passive,,,equipped_unit,grant_skill,코인약탈,while_equipped,medium,아이템 장착 중 기술 부여
 X02309,3,자신의 코인 수 1이 영구히 증가한다,on_kill,적 1 파괴,,own_player,modify_coin,coin_count=+1,permanent,high,코인약탈 효과
