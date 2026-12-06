@@ -324,3 +324,108 @@ X01878,1,+3 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+2,whi
 X01879,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
 X01879,2,기선제압능력부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,
 X01879,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,medium,방어 중 받는 피해 1 감소
+X01880,1,▲4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=▲4;dp=0;hp=+2,while_equipped,high,
+X01880,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X01881,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X01881,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01881,3,흡혈공격기술부여,passive,,,equipped_unit,grant_skill,skill=흡혈공격,while_equipped,high,
+X01881,4,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 상대에게 준 HP 데미지,,self,modify_stats,"hp=+(준 HP 데미지의 50%, 올림)",this_attack,medium,흡혈 회복량은 전투 중 임시 증가로 기록
+X01882,1,+1 / ▲2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲2;hp=+1,while_equipped,high,
+X01883,1,+2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0,while_equipped,high,
+X01883,2,=7,passive,,,equipped_unit,set_stats,hp=7,while_equipped,high,
+X01884,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
+X01884,2,강한공포기술부여,passive,,,equipped_unit,grant_skill,skill=강한공포,while_equipped,high,
+X01884,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,medium,강한공포는 추가 데미지
+X01884,4,"AP+4, HP+1",passive,상성카드=워락커맨더N; 데슬 장착,,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,
+X01884,5,상성카드 : 워락커맨더N,passive,,,equipped_unit,none,,,high,
+X01885,1,+5,passive,,,equipped_unit,modify_stats,ap=+5,while_equipped,high,
+X01885,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01885,3,HP+4,passive,상성카드=태세킬러N; 모래채찍 장착,,equipped_unit,modify_stats,hp=+4,while_equipped,high,
+X01885,4,상성카드 : 태세킬러N,passive,,,equipped_unit,none,,,high,
+X01886,1,=6,passive,,,equipped_unit,set_stats,ap=6,while_equipped,high,
+X01886,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01886,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01886,4,약화공격기술부여,passive,,,equipped_unit,grant_skill,skill=약화공격,while_equipped,high,
+X01886,5,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,persistent,high,
+X01886,6,HP+3,passive,상성카드=블레이드호크N; 황금새장 장착,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X01886,7,+10%,passive,,,own_player,modify_coin,coin_rate=상성카드=블레이드호크N; 황금새장 장착,while_equipped,high,
+X01886,8,상성카드 : 블레이드호크N,passive,,,equipped_unit,none,,,high,
+X01887,1,+2 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,
+X01887,2,+10%,passive,,,own_player,modify_coin,coin_rate=undefined,while_equipped,high,
+X01887,3,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01887,4,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01887,5,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01887,6,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01887,7,HP+1,passive,상성카드=패황,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01888,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
+X01888,2,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정
+X01888,3,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01888,4,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01888,5,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01888,6,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01888,7,AP+1,passive,상성카드=패황,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01889,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
+X01889,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01889,3,강한공포기술부여,passive,,,equipped_unit,grant_skill,skill=강한공포,while_equipped,high,
+X01889,4,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,medium,강한공포는 추가 데미지
+X01889,5,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01889,6,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01889,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01889,8,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01889,9,HP+1,passive,상성카드=패황,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01890,1,+1 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+3,while_equipped,high,
+X01890,2,장거리공격기술부여,passive,,,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,
+X01890,3,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
+X01890,4,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01890,5,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01890,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01890,7,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01890,8,DP+1,passive,상성카드=패황,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
+X01891,1,0 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+2,while_equipped,high,
+X01891,2,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01891,3,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01891,4,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01891,5,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01891,6,AP+1,passive,상성카드=패황,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01892,1,+1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+1,while_equipped,high,
+X01892,2,+5%,passive,,,own_player,modify_coin,coin_rate=undefined,while_equipped,high,
+X01892,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,
+X01892,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,medium,방어 중 받는 피해 1 감소
+X01892,5,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01892,6,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01892,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01892,8,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01892,9,AP+1,passive,상성카드=패황,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01893,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
+X01893,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정
+X01893,3,마일리지상점이동,passive,,,equipped_unit,none,,,high,
+X01893,4,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,아이템 장착,,equipped_unit,apply_status,status=응축상태,n_turns:2,medium,아이템 장착 턴에 1턴 적용
+X01893,5,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 유지 중,,self,convert_soul,from=유지비;to=유소울;count=1,instant,medium,장착 턴이 1턴으로 계산되어 다음 턴 유지비 1개만 유소울로 전환
+X01893,6,상성카드 : 패황,passive,,,equipped_unit,none,,,high,
+X01893,7,DP+1,passive,상성카드=패황,,equipped_unit,modify_stats,dp=+1,while_equipped,high,
+X01894,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X01894,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
+X01895,1,+2,passive,,,equipped_unit,modify_stats,ap=+2,while_equipped,high,
+X01895,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
+X01895,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X01895,4,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X01895,5,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01895,6,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,high,
+X01895,7,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 추가 데미지
+X01896,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X01896,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01896,3,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01896,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,용맹공격은 추가 데미지
+X01897,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,
+X01897,2,+1 / +1,passive,,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,high,
+X01897,3,희생공격기술부여,passive,,,equipped_unit,grant_skill,skill=희생공격,while_equipped,high,
+X01897,4,AP1 이상으로 공격시 자신의 HP=1,on_attack,AP ≥ 1,,self,set_stats,hp=1,this_attack,high,
+X01897,5,"감소한만큼 다음 아군의 AP,HP에 더한다",on_attack,AP ≥ 1; 자신의 HP 감소,,next_ally_field_unit,modify_stats,ap=+(감소한 HP);hp=+(감소한 HP),persistent,medium,자신 HP 감소량만큼 다음 아군 능력치 증가
+X01898,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X01898,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01898,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01899,1,+5,passive,,,equipped_unit,modify_stats,ap=+5,while_equipped,high,
+X01899,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X01899,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01899,4,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X01899,5,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
