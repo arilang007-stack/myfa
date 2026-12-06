@@ -1,0 +1,39 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02000,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
+X02000,2,DC+2,passive,,,equipped_unit,modify_stats,DC=+2,while_equipped,low,DC 약어 의미 미확정. 원문 수치만 보존.
+X02001,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02001,2,AC-2,passive,,,equipped_unit,modify_stats,AC=-2,while_equipped,low,AC 약어 의미 미확정. 원문 수치만 보존.
+X02002,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02002,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X02002,3,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
+X02003,1,+2 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X02003,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X02003,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02003,4,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 약어 의미 미확정. 원문 수치만 보존.
+X02003,5,ap/hp+1,passive,상성카드=리자드대학생,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 규칙 하단 참조
+X02003,6,hp+2,passive,상성카드=리자드수험생,,equipped_unit,modify_stats,hp=+2,while_equipped,medium,상성 규칙 하단 참조
+X02004,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02004,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
+X02005,1,=9 / =1,passive,,,equipped_unit,set_stats,ap=9;dp=1,while_equipped,high,
+X02005,2,-1,passive,,,equipped_unit,modify_stats,hp=-1,while_equipped,high,
+X02005,3,화염공격기술부여,passive,,,equipped_unit,grant_skill,skill=화염공격,while_equipped,high,
+X02005,4,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; 공격이 DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,persistent,medium,DP에 막히면 효과 무효
+X02006,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02006,2,공격이용기술부여,passive,,,equipped_unit,grant_skill,skill=공격이용,while_equipped,high,
+X02006,3,상대의 AP 수치 반만큼(올림) 적 AP를 감소시키고,on_attack,AP ≥ 1,,opponent,modify_stats,"ap=-(상대 AP/2, 올림)",persistent,medium,공격이용 능력
+X02006,4,감소된 수치만큼 자신의 AP에 더한다,on_attack,AP ≥ 1; 상대 AP 감소량,,self,modify_stats,ap=+(감소한 수치),this_attack,medium,자신의 AP 증가분은 전투 종료 후 복구
+X02006,5,AP/HP+2,passive,상성유닛=검과지팡이,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X02006,6,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02006,7,상성유닛 : 검과지팡이,passive,,,equipped_unit,none,,,high,
+X02007,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X02007,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X02007,3,방어이용기술부여,passive,,,equipped_unit,grant_skill,skill=방어이용,while_equipped,high,
+X02007,4,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
+X02007,5,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X02008,1,+1 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=0,while_equipped,high,
+X02008,2,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,
+X02008,3,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
+X02009,1,=3,passive,,,equipped_unit,set_stats,ap=3,while_equipped,high,
+X02009,2,=6,passive,,,equipped_unit,set_stats,hp=6,while_equipped,high,
+X02009,3,혼란공격기술부여,passive,,,equipped_unit,grant_skill,skill=혼란공격,while_equipped,high,
+X02009,4,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,persistent,high,
