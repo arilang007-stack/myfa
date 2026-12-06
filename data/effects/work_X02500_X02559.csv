@@ -106,7 +106,7 @@ X02517,4,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=비스트
 X02517,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02518,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02518,2,AC-1,passive,,,equipped_unit,modify_stats,AC=-1,while_equipped,low,AC 의미 미확정
-X02518,3,"하향, 고정기호를 영구제거한 후",on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02518,3,"하향, 고정기호를 영구제거한후",on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02518,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=빛바람용병단,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
 X02518,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
 X02519,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
