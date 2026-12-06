@@ -104,7 +104,7 @@ X02131,1,+1 / =1 / =5,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=5,while
 X02131,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02132,1,0 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_equipped,high,
 X02132,2,야누스기술부여,passive,,,equipped_unit,grant_skill,야누스,while_equipped,medium,아이템 장착 중 기술 부여
-X02132,3,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,,opponent,set_attack_power,AP=적 핸드 카드 수,this_attack,medium,야누스 기술 효과
+X02132,3,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,,self,set_attack_power,AP=적 핸드 카드 수,this_attack,medium,야누스 기술 효과
 X02132,4,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,,self,set_stats,hp=아군 핸드 카드 수,instant,medium,야누스 기술 효과
 X02132,5,HP+1,passive,상성카드=야누스,,other,modify_stats,hp=+1,while_equipped,medium,상성효과; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
 X02133,1,▼6 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=▼6;dp=0;hp=+1,while_equipped,high,
@@ -238,7 +238,7 @@ X02167,4,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attac
 X02168,1,0 / 0 / =7,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=7,while_equipped,high,
 X02168,2,-5%,passive,,,own_player,modify_coin,coin_rate=-5%,while_equipped,high,
 X02168,3,타임어택기술부여,passive,,,equipped_unit,grant_skill,타임어택,while_equipped,medium,아이템 장착 중 기술 부여
-X02168,4,Turn의 1의 자리수로 상대를 공격한다,on_attack,AP ≥ 1,,opponent,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,타임어택 기술 효과; Turn의 기준 불명
+X02168,4,Turn의 1의 자리수로 상대를 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,타임어택 기술 효과; Turn의 기준 불명
 X02169,1,=9 / =0 / 0,passive,,,equipped_unit,modify_stats,ap=9;dp=0;hp=0,while_equipped,high,
 X02170,1,=5 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=5;dp=0;hp=0,while_equipped,high,
 X02170,2,화염공격기술부여,passive,,,equipped_unit,grant_skill,화염공격,while_equipped,medium,아이템 장착 중 기술 부여
@@ -255,7 +255,7 @@ X02173,1,=7 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=7;dp=0;hp=+3,while_
 X02173,2,"영주N _ HP+3, AC+2",passive,쌍두철퇴 장착; 대상=영주N,,other,modify_stats,hp=+3;AC=+2,while_equipped,low,상성효과; AC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
 X02174,1,0 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=1;hp=+1,while_equipped,high,
 X02174,2,타임어택기술부여,passive,,,equipped_unit,grant_skill,타임어택,while_equipped,medium,아이템 장착 중 기술 부여
-X02174,3,Turn의 1의 자리수로 상대를 공격한다,on_attack,AP ≥ 1,,opponent,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,타임어택 기술 효과; Turn의 기준 불명
+X02174,3,Turn의 1의 자리수로 상대를 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,타임어택 기술 효과; Turn의 기준 불명
 X02175,1,0 / 0 / =8,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=8,while_equipped,high,
 X02175,2,용맹공격기술부여,passive,,,equipped_unit,grant_skill,용맹공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02175,3,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격은 AP 변경이 아닌 추가 데미지
@@ -306,7 +306,7 @@ X02190,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,o
 X02191,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
 X02191,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
 X02191,3,소울트렌스기술부여,passive,,,equipped_unit,grant_skill,소울트렌스,while_equipped,medium,아이템 장착 중 기술 부여
-X02191,4,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,opponent,set_attack_power,AP=AP+상대 무소울 수,this_attack,medium,소울트렌스 효과
+X02191,4,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,AP=AP+상대 무소울 수,this_attack,medium,소울트렌스 효과
 X02191,5,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,,,equipped_unit,apply_status,status=응축,n_turns:2,high,아이템빌드업 응축부여
 X02191,6,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태 보유,,self,convert_soul,from=유지비 1;to=유소울 1,instant,high,응축상태 효과
 X02192,1,+1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+1,while_equipped,high,
