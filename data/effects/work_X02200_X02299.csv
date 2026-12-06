@@ -227,3 +227,65 @@ X02279,1,0 / ▲3 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=▲3;hp=0,whi
 X02279,2,기술간파능력부여,passive,,,equipped_unit,grant_skill,기술간파,while_equipped,medium,아이템 장착 중 기술 부여
 X02279,3,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,persistent,high,기술간파 효과
 X02279,4,"허밍세이렌N -> AP/HP+1, C+1",passive,인어의보석 장착; 대상=허밍세이렌N,,other,modify_stats,ap=+1;hp=+1;C=+1,while_equipped,low,상성효과; C 의미 미확정
+X02280,1,-3 / =2 / +3,passive,,,equipped_unit,modify_stats,ap=-3;dp=2;hp=+3,while_equipped,high,
+X02280,2,석화공격기술부여,passive,,,equipped_unit,grant_skill,석화공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02280,3,상대는 AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,high,석화공격 효과
+X02280,4,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,high,석화공격 효과
+X02281,1,-1 / =1 / =7,passive,,,equipped_unit,modify_stats,ap=-1;dp=1;hp=7,while_equipped,high,
+X02282,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
+X02282,2,공격복제기술부여,passive,,,equipped_unit,grant_skill,공격복제,while_equipped,medium,아이템 장착 중 기술 부여
+X02282,3,상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=상대 AP,this_attack,high,공격복제 효과
+X02283,1,+3 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
+X02283,2,분기공격기술부여,passive,,,equipped_unit,grant_skill,분기공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02283,3,"상대 유닛이 DP1이상이면, AP+2",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2,this_attack,high,분기공격 효과
+X02283,4,HP+1,on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,hp=+1,this_attack,high,분기공격 효과
+X02284,1,+2 / +3 / -1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+3;hp=-1,while_equipped,high,
+X02284,2,"이블크로우N _ AP/HP+2, DC-1",passive,마녀의비약 장착; 대상=이블크로우N,,other,modify_stats,ap=+2;hp=+2;DC=-1,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02285,1,▲8 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=▲8;dp=0;hp=0,while_equipped,high,
+X02285,2,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02285,3,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,persistent,high,기술봉쇄 효과
+X02286,1,=7 / -1 / =7,passive,,,equipped_unit,modify_stats,ap=7;dp=-1;hp=7,while_equipped,high,
+X02287,1,=6 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=6;dp=0;hp=+1,while_equipped,high,
+X02287,2,광분공격기술부여,passive,,,equipped_unit,grant_skill,광분공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02287,3,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격 효과
+X02287,4,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격 효과
+X02287,5,"메탈팬더N _ DP+1, HP+3",passive,각성의열매 장착; 대상=메탈팬더N,,other,modify_stats,dp=+1;hp=+3,while_equipped,medium,상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02288,1,=7 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=7;dp=0;hp=+1,while_equipped,high,
+X02288,2,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
+X02288,3,장거리공격기술부여,passive,,,equipped_unit,grant_skill,장거리공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02288,4,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격 효과
+X02289,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
+X02289,2,분기공격기술부여,passive,,,equipped_unit,grant_skill,분기공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02289,3,"상대 유닛이 DP1이상이면, AP+2",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2,this_attack,high,분기공격 효과
+X02289,4,HP+1,on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,hp=+1,this_attack,high,분기공격 효과
+X02290,1,+3 / -2 / +4,passive,,,equipped_unit,modify_stats,ap=+3;dp=-2;hp=+4,while_equipped,high,
+X02290,2,기술간파능력부여,passive,,,equipped_unit,grant_skill,기술간파,while_equipped,medium,아이템 장착 중 기술 부여
+X02290,3,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,persistent,high,기술간파 효과
+X02291,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02291,2,혼령매료능력부여,passive,,,equipped_unit,grant_skill,혼령매료,while_equipped,medium,아이템 장착 중 기술 부여
+X02291,3,상대에게 데미지를 주지 못한 경우 상대 유닛에 속박상태1턴,on_attack,공격 후 상대에게 데미지를 주지 못함,,opponent,apply_status,status=속박,n_turns:1,high,혼령매료 효과
+X02291,4,일반공격기술을 부여해,on_attack,공격 후 상대에게 데미지를 주지 못함,,opponent,grant_skill,일반공격,persistent,high,혼령매료 효과
+X02291,5,아군 필드 맨뒤로 이동,on_attack,공격 후 상대에게 데미지를 주지 못함,,opponent,move_card,to=ally_field_last,instant,high,혼령매료 효과; 상대 유닛을 아군 필드 맨뒤로 이동
+X02292,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02292,2,파이어송능력부여,passive,,,equipped_unit,grant_skill,파이어송,while_equipped,medium,아이템 장착 중 기술 부여
+X02292,3,행동가능한 아군 필드 다음 유닛1에게 하급분노 상태 3턴간 부여,on_kill,적 1 파괴; 대상이 행동 가능,,next_ally_field_unit,apply_status,status=하급분노,n_turns:3,high,파이어송 효과
+X02293,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02293,2,빙결공격기술부여,passive,,,equipped_unit,grant_skill,빙결공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02293,3,상대 유닛에게 빙결상태 2턴간 부여,on_attack,AP ≥ 1; 상대에게 빙결상태 없음,,opponent,apply_status,status=빙결,n_turns:2,high,빙결공격 효과
+X02293,4,이미 상대에게 빙결상태가 부여되어 있는 경우 상위 빙결상태를 2턴간 부여,on_attack,AP ≥ 1; 상대에게 이미 빙결상태 있음,,opponent,apply_status,status=상위빙결,n_turns:2,medium,상위 빙결 단계의 세부 등급은 note에 남김
+X02294,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02294,2,숲의연합능력부여,passive,,,equipped_unit,grant_skill,숲의연합,while_equipped,medium,아이템 장착 중 기술 부여
+X02294,3,자신제외한 아군필드 숲 속성 유닛수 만큼 자신의 AP/HP 증가 후 공격,on_attack,AP ≥ 1,,self,modify_stats,ap=+(아군 숲 속성 유닛 수);hp=+(아군 숲 속성 유닛 수),this_attack,medium,숲의연합 효과; 자신 제외 수를 기준으로 함
+X02295,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02295,2,코인이용능력부여,passive,,,equipped_unit,grant_skill,코인이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02295,3,자신 코인 앞면 수 만큼 자신의 AP/HP 증가 후 공격,on_attack,AP ≥ 1,,self,modify_stats,ap=+(자신 코인 앞면 수);hp=+(자신 코인 앞면 수),this_attack,high,코인이용 효과
+X02296,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02296,2,소울증오능력부여,passive,,,equipped_unit,grant_skill,소울증오,while_equipped,medium,아이템 장착 중 기술 부여
+X02296,3,상대 유닛 유소울이 없거나 무소울이 없는 유닛일 경우 파괴,on_attack,AP ≥ 1; 상대 유닛이 유소울 또는 무소울 중 하나 이상 없음,,opponent,destroy,,instant,high,소울증오 효과
+X02297,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X02297,2,소울이용능력부여,passive,,,equipped_unit,grant_skill,소울이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02297,3,자신 무소울 수 만큼 AP에 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,AP=AP+자신 무소울 수,this_attack,medium,소울이용 효과
+X02297,4,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체,on_kill,적 유닛 파괴,,own_player,convert_soul,from=무소울 1;to=자신 속성 유소울 1,permanent,high,소울이용 효과
+X02298,1,-3 / ★2 / +2,passive,,,equipped_unit,modify_stats,ap=-3;dp=★2;hp=+2,while_equipped,high,
+X02298,2,AC-2,passive,,,equipped_unit,modify_stats,AC=-2,while_equipped,low,AC 의미 미확정
+X02299,1,0 / -2 / =8,passive,,,equipped_unit,modify_stats,ap=0;dp=-2;hp=8,while_equipped,high,
