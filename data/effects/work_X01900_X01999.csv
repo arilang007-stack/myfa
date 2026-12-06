@@ -317,3 +317,76 @@ X01978,3,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_att
 X01979,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01979,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01979,3,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정
+X01980,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
+X01980,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01980,3,순화능력부여,passive,,,equipped_unit,grant_skill,skill=순화능력,while_equipped,high,
+X01980,4,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01980,5,AP/DP/HP+1,passive,상성카드=예비신부,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X01980,6,HC-1,passive,상성카드=예비신부,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
+X01980,7,상성카드 : 예비신부,passive,,,equipped_unit,none,,,high,
+X01981,1,+1 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+3,while_equipped,high,
+X01981,2,증오능력부여,passive,,,equipped_unit,grant_skill,skill=증오능력,while_equipped,high,
+X01981,3,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,자신 파괴,next_enemy_field_unit,,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,적 필드 다음 유닛 1체의 능력치 감소,
+X01982,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
+X01982,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01982,3,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01983,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
+X01983,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01983,3,기술간파공격부여,passive,,,equipped_unit,grant_skill,skill=기술간파공격,while_equipped,high,
+X01983,4,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01983,5,포밍트랜스 기술 부여,passive,상성카드=북해의왕,,equipped_unit,grant_skill,skill=포밍트랜스,while_equipped,medium,상성 효과로 기술 부여
+X01983,6,상성카드 : 북해의왕,passive,,,equipped_unit,none,,,high,
+X01984,1,+1 / ▲1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=+2,while_equipped,high,
+X01984,2,야수조련기술부여,passive,,,equipped_unit,grant_skill,skill=야수조련,while_equipped,high,
+X01984,3,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01985,1,0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0,while_equipped,high,
+X01985,2,=8,passive,,,equipped_unit,set_stats,hp=8,while_equipped,high,
+X01985,3,DC+1,passive,,,equipped_unit,other,DC=+1,while_equipped,low,DC 의미 미확정
+X01986,1,-2 / +2 / +3,passive,,,equipped_unit,modify_stats,ap=-2;dp=+2;hp=+3,while_equipped,high,
+X01986,2,포밍트랜스 기술 부여,passive,상성아이템=미라쥐골렘,,equipped_unit,grant_skill,skill=포밍트랜스,while_equipped,medium,상성 아이템 미라쥐골렘 조건
+X01986,3,상성아이템 : 미라쥐골렘,passive,,,equipped_unit,none,,,high,
+X01987,1,▲5 / ▲0 / +1,passive,,,equipped_unit,modify_stats,ap=▲5;dp=▲0;hp=+1,while_equipped,high,
+X01988,1,+6 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+6;dp=+1;hp=0,while_equipped,high,
+X01989,1,+4 / -2 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=-2;hp=0,while_equipped,high,
+X01989,2,HC+1,passive,,,equipped_unit,other,HC=+1,while_equipped,low,HC 의미 미확정
+X01989,3,장거리공격기술부여,passive,,,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,
+X01989,4,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,
+X01990,1,+3,passive,,,equipped_unit,modify_stats,ap=+3,while_equipped,high,
+X01990,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X01990,3,=5,passive,,,equipped_unit,set_stats,hp=5,while_equipped,high,
+X01991,1,=6,passive,,,equipped_unit,set_stats,ap=6,while_equipped,high,
+X01991,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01992,1,+1 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=0,while_equipped,high,
+X01992,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01992,3,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 의미 미확정
+X01992,4,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,
+X01992,5,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X01993,1,0 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=0,while_equipped,high,
+X01993,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 의미 미확정
+X01994,1,▲3 / ▼1,passive,,,equipped_unit,modify_stats,ap=▲3;dp=▼1,while_equipped,high,
+X01994,2,=4,passive,,,equipped_unit,set_stats,hp=4,while_equipped,high,
+X01994,3,순화능력부여,passive,,,equipped_unit,grant_skill,skill=순화능력,while_equipped,high,
+X01994,4,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,persistent,high,
+X01995,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
+X01995,2,AP+2/HP+1,passive,상성카드=아씨,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X01995,3,상성카드 : 아씨,passive,,,equipped_unit,none,,,high,
+X01996,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X01996,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
+X01996,3,흡혈공격기술부여,passive,,,equipped_unit,grant_skill,skill=흡혈공격,while_equipped,high,
+X01996,4,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 상대에게 준 HP 데미지,,self,modify_stats,"hp=+(준 HP 데미지의 50%, 올림)",this_attack,medium,흡혈 회복량은 전투 중 임시 증가로 기록
+X01996,5,AP/HP+2,passive,상성카드=호러브링거N; 검은망토 장착,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X01996,6,DC-1,passive,상성카드=호러브링거N; 검은망토 장착,,equipped_unit,other,DC=-1,while_equipped,low,DC 의미 미확정
+X01996,7,"상성카드 : 호러브링거N, 검은망토",passive,,,equipped_unit,none,,,high,
+X01997,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
+X01997,2,DC-2,passive,,,equipped_unit,other,DC=-2,while_equipped,low,DC 의미 미확정
+X01998,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X01998,2,HC+2,passive,,,equipped_unit,other,HC=+2,while_equipped,low,HC 의미 미확정
+X01998,3,자폭공격기술부여,passive,,,equipped_unit,grant_skill,skill=자폭공격,while_equipped,high,
+X01998,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+DP+HP,this_attack,medium,자폭공격의 공격력 산식
+X01998,5,공격후 소멸,on_attack,자폭공격 발동,,self,destroy,,instant,medium,공격 후 자신 파괴
+X01999,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
+X01999,2,AC+2,passive,,,equipped_unit,other,AC=+2,while_equipped,low,AC 의미 미확정
+X01999,3,일반공격기술부여,passive,,,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,
+X01999,4,AP/HP+2,passive,상성카드=멀리보는로이,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X01999,5,+10%,passive,상성카드=멀리보는로이,,own_player,modify_coin,coin_rate=+10%,while_equipped,low,원문은 +10%만 표기되어 코인확률 증가로 잠정 해석
+X01999,6,상성카드 : 멀리보는로이,passive,,,equipped_unit,none,,,high,
