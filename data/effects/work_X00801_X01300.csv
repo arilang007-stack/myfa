@@ -690,3 +690,31 @@ X01117,2,슬롯 유닛 하급저주 상태 3턴 부여,passive,슬롯 유닛이 
 X01118,1,슬롯 유닛 AP를 아군 백필드 꽃밭 수만큼 증가,passive,,,self,modify_stats,ap=+아군 백필드 꽃밭 수,persistent,high,
 X01119,1,슬롯 유닛 공방체 모두 하향기호 부여,passive,슬롯 유닛에게 상태 부여됨,,self,other,symbol=하향 on AP/DP/HP,permanent,medium,복합; 이미 기호가 있는 능력치는 제외
 X01120,1,적 필드 유닛1 HP 감소,passive,슬롯 유닛이 돌진공격 기술 보유,,enemy_field_unit_1,modify_stats,hp=-(슬롯 유닛 DP),persistent,high,
+X01121,1,천벌 상태 1턴 부여,passive,슬롯 유닛에게 상태 없음,,self,apply_status,status=천벌;n_turns=1,high,
+X01121,2,천벌 상태 3턴 부여,passive,슬롯 유닛에게 상태 있음,,self,apply_status,status=천벌;n_turns=3,high,
+X01122,1,아군 핸드 빈공간에 동일 아이템 장착한 오크 유닛 생성,passive,슬롯 대지 속성 유닛이 아이템 장착,,ally_hand_unit_one,create_card,오크 1장;item=슬롯 유닛 장착 아이템,instant,medium,복합; 유닛 생성과 아이템 복제 장착
+X01123,1,슬롯 마법 카드와 동일 레벨인 아군 핸드 카드1 소각,passive,,,other,other,아군 핸드 카드1 소각;level=슬롯 마법 레벨,instant,medium,소각은 허용 operation에 없음
+X01124,1,적 필드 유닛1에게 속죄 상태 2턴 부여,passive,슬롯 프리스트 소속 유닛 레벨=적 필드 유닛 레벨,,enemy_field_unit_1,apply_status,status=속죄;n_turns=2,high,
+X01124,2,해당 인챈트를 앞 슬롯으로 이동,passive,,,previous_ally_field_unit,move_card,대성당 인첸트→앞 슬롯,instant,high,
+X01125,1,슬롯 유닛 이외 아군 필드에서 동일 레벨 유닛 모두 파괴,passive,인첸트 유지턴=0,,all_allies,destroy,슬롯 유닛 제외;level=슬롯 유닛 레벨,instant,high,
+X01126,1,슬롯 유닛 유지비를 유소울 수만큼 영구 증가,passive,슬롯 유닛 유소울>유지비,,self,other,유지비=유소울 수치로 증가,permanent,medium,유지비 변경
+X01127,1,아군 핸드 불속성 유닛1을 슬롯 마법과 동일한 카드로 교체,passive,슬롯 마법이 유니크 등급 아님,,ally_hand_unit_1,transform_card,슬롯 마법과 동일한 카드,instant,high,
+X01128,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X01128,2,킬 수+1만큼 아군 핸드 빈공간에 시리얼킬러 생성,passive,,,ally_hand_unit_one,create_card,count=슬롯 유닛 킬 수+1;card=시리얼킬러,instant,medium,복수 생성
+X01129,1,슬롯 유닛 파괴,passive,슬롯 유닛 DP>인첸트 유지턴,,self,destroy,,instant,high,
+X01130,1,다음 턴 수 증가,passive,슬롯 카드가 유닛,,game,modify_turn,turns=+인첸트 유지턴;when=next_turn,instant,high,
+X01131,1,슬롯 숲속성 유닛 행동불능,passive,슬롯 유닛이 숲 속성,,self,apply_status,status=행동불능,instant,high,
+X01131,2,아군 다음턴 생성 숲소울 증가,passive,슬롯 유닛이 숲 속성,,own_player,generate_soul,숲 소울=+슬롯 유닛 레벨;when=next_turn,instant,high,
+X01132,1,적 필드 최고 레벨 유닛1에게 방체 단계별 데미지,passive,적 필드 유닛 중 최고 레벨; 슬롯 유닛 체력코인 수≥대상 레벨,,enemy_field_unit_highest,damage,방체 단계별 damage=슬롯 유닛 AP,instant,medium,데미지 산식/단계 규칙 원문만으로 불명
+X01133,1,슬롯 유닛 AP/HP 증가,passive,슬롯 유닛 레벨>장착 아이템 레벨,,self,modify_stats,ap=+아이템 레벨;hp=+아이템 레벨,persistent,high,
+X01134,1,슬롯 유닛 파괴,passive,아군 필드 유닛 3장 이상; 슬롯 유닛 레벨=아군 필드 최저 또는 최고 레벨,,self,destroy,,instant,high,최저/최고 동률 포함 여부 불명
+X01135,1,슬롯 유닛 하급블라인드 상태 3턴 부여,passive,,,self,apply_status,status=하급블라인드;n_turns=3,high,
+X01135,2,슬롯 유닛 고갈 상태 3턴 부여,passive,,,self,apply_status,status=고갈;n_turns=3,high,
+X01135,3,슬롯 유닛 파괴,passive,슬롯 유닛에게 이미 고갈상태 부여,,self,destroy,,instant,high,
+X01136,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,
+X01137,1,슬롯 유닛 파괴,passive,슬롯 유닛 유지비 없음,,self,destroy,,instant,high,
+X01137,2,파괴된 유닛 유소울만큼 적 다음턴 생성 무소울 증가,passive,슬롯 유닛 유지비 없음,,enemy_player,generate_soul,무소울=+파괴된 유닛 유소울 수;when=next_turn,instant,high,
+X01138,1,슬롯 유닛을 적 핸드 유닛으로 복사 교체,passive,슬롯 유닛 레벨<적 핸드 유닛1 레벨,,self,transform_card,적 핸드 유닛1 복사;아이템·상태 포함,instant,medium,복합; 카드 복사 및 교체
+X01139,1,슬롯 마법 파괴,passive,,,self,destroy,,instant,high,
+X01139,2,파괴된 마법 레벨 절반(올림)만큼 좀비의습격 마법 아군 필드 다음 위치에 소환,passive,슬롯 마법 파괴 성공,,next_ally_field_unit,create_card,count=파괴된 마법 레벨 절반 올림;card=좀비의습격,instant,high,
+X01140,1,적 필드 유닛1 파괴,passive,abs(슬롯 유닛 레벨-인첸트 유지턴)≥적 필드 유닛1 이름 글자 수,,enemy_field_unit_1,destroy,,instant,high,
