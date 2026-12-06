@@ -537,3 +537,40 @@ X01039,3,아군 핸드 카드 수만큼 공방 증가,passive,슬롯 카드가 �
 X01039,4,순화공격기술 영구 부여,passive,슬롯 카드가 프리스트 소속 유닛,,self,other,ability=순화공격,permanent,medium,특수능력 부여
 X01040,1,자신의 빛 소울만큼 AP/HP 증가,passive,슬롯 카드가 3레벨 이상 마법 능력 유닛,,self,modify_stats,ap=+(자신의 빛 소울);hp=+(자신의 빛 소울),persistent,high,
 X01040,2,아군 핸드 카드 1을 라이트닝볼트로 교체,passive,슬롯 카드가 3레벨 이상 마법 능력 유닛; 핸드 카드가 지형 아님,,ally_hand_unit_one,transform_card,라이트닝볼트;발동비용=교체 전 카드 레벨/소울 유지,instant,medium,교체 카드 레벨 유지
+X01041,1,아군 소각장에 고스트 카드 생성,passive,슬롯 유닛이 네크로멘서,,other,create_card,count=슬롯 유닛 레벨 절반 올림;card=고스트;location=아군 소각장,instant,high,
+X01041,2,생성된 카드 수 이하 레벨인 아군 핸드 네크로멘서 유닛을 아군 필드 맨 뒤 이동,passive,슬롯 유닛이 네크로멘서; 핸드 네크로멘서 레벨≤생성 카드 수,,last_ally_field_unit,move_card,아군 핸드 네크로멘서 유닛→아군 필드 맨 뒤,instant,medium,대상 여러 장일 때 순서 불명
+X01042,1,아군 소각장에 일반SP 카드 3장 생성,passive,슬롯 유닛이 브로커·갬블러 소속; 일반SP 아이템 장착,,other,create_card,count=3;card=일반SP;location=아군 소각장,instant,high,
+X01042,2,일반SP 카드 장착,passive,슬롯 유닛이 브로커·갬블러 소속; 일반SP 아이템 미장착,,self,other,item=일반SP,while_equipped,high,
+X01043,1,적 필드 유닛1,2 HP 데미지,passive,슬롯 유닛이 불 속성 장비 유닛,,enemy_field_unit_1,damage,HP damage=abs(슬롯 유닛 유지비-인첸트 유지턴),instant,medium,두 대상 각각 적용
+X01043,2,적 필드 유닛1,2 HP 데미지,passive,슬롯 유닛이 불 속성 장비 유닛,,enemy_field_unit_2,damage,HP damage=abs(슬롯 유닛 유지비-인첸트 유지턴),instant,medium,
+X01043,3,인챈트를 앞슬롯으로 이동,passive,슬롯 유닛이 불 속성 장비 유닛,,previous_ally_field_unit,move_card,헬리오스 인첸트→앞 슬롯,instant,high,
+X01044,1,슬롯 유닛 방체 감소,passive,,,self,modify_stats,dp=-(인첸트 유지턴+1);hp=-(인첸트 유지턴+1),persistent,high,
+X01044,2,해당 인챈트 앞 슬롯으로 이동,passive,,,previous_ally_field_unit,move_card,화산재 인첸트→앞 슬롯,instant,high,
+X01045,1,슬롯 물속성 야수 유닛과 아군 핸드 물속성 야수 유닛1 교체,passive,슬롯 물속성 야수 유닛 및 핸드 물속성 야수 유닛 존재,,self,transform_card,슬롯 유닛↔아군 핸드 물속성 야수 유닛1,instant,medium,양 위치 카드 교체
+X01045,2,교체 전 핸드 유닛 레벨이 낮으면 적 필드 유닛1 공체 감소,passive,핸드 유닛 레벨 < 슬롯 유닛 레벨,,enemy_field_unit_1,modify_stats,ap=-(레벨 차이);hp=-(레벨 차이),persistent,high,
+X01046,1,적 필드 유닛1 AP와 DP를 0으로 설정,passive,슬롯 물속성 유닛보다 AP가 높은 적 필드 유닛,,enemy_field_unit_1,set_stats,ap=0;dp=0,persistent,high,
+X01047,1,치명공격을 영구히 부여,passive,슬롯 유닛이 숲 속성 야수 유닛,,self,other,ability=치명공격,permanent,medium,특수능력 부여
+X01047,2,슬롯 유닛 아군 필드 숲 속성 야수 유닛 수만큼 공체 증가,passive,슬롯 유닛이 숲 속성 야수 유닛,,self,modify_stats,ap=+(아군 필드 숲 속성 야수능력 유닛 수);hp=+(아군 필드 숲 속성 야수능력 유닛 수),persistent,medium,
+X01048,1,슬롯 유닛 AP만큼 AP 증가,passive,,,self,modify_stats,ap=+(변경 전 AP),persistent,high,
+X01048,2,증가된 수치만큼 DP 감소,passive,,,self,modify_stats,dp=-(증가된 AP 수치),persistent,high,
+X01049,1,적 필드 유닛1 HP 데미지,passive,슬롯 유닛이 브로커·콜렉터 소속; 아군 소각장 SP·보석 카드 수>10,,enemy_field_unit_1,damage,HP damage=아군 소각장 SP·보석 카드 수-10,instant,high,
+X01050,1,슬롯 유닛 AP/HP 증가,passive,슬롯 유닛이 금속 속성,,self,modify_stats,ap=+(아군 핸드 아이템 수+1);hp=+(아군 핸드 아이템 수+1),persistent,high,
+X01051,1,적 필드 유닛1 HP 데미지,passive,슬롯 유닛이 대지 자이언트 종족,,enemy_field_unit_1,damage,HP damage=슬롯 유닛 무소울 수,instant,high,
+X01051,2,슬롯 유닛 무소울 1개 삭제,passive,슬롯 유닛이 대지 자이언트 종족,,self,other,무소울 1개 제거,instant,medium,자원 제거
+X01052,1,아군 LP 증가,passive,슬롯 유닛이 대지 속성,,own_player,other,LP=+아군 백필드 오아시스 지형 수 절반 올림,instant,medium,LP 변경은 허용 operation에 없음
+X01052,2,다음 턴 대지소울 증가,passive,슬롯 유닛이 대지 속성,,own_player,generate_soul,대지 소울=+1;when=next_turn,instant,high,
+X01052,3,턴 증가,passive,슬롯 유닛이 대지 속성,,game,modify_turn,turns=+1;when=next_turn,instant,medium,턴 조작
+X01053,1,슬롯 유닛과 적 필드 유닛1,2에게 입학추천서 장착,passive,슬롯 카드가 유닛; 적 필드에 마법학교 소속 유닛만 존재; 적 소각장에 마법따라하기 없음,,self,other,item=입학추천서,while_equipped,medium,아군 슬롯 유닛 장착
+X01053,2,슬롯 유닛과 적 필드 유닛1,2에게 입학추천서 장착,passive,슬롯 카드가 유닛; 적 필드에 마법학교 소속 유닛만 존재; 적 소각장에 마법따라하기 없음,,enemy_field_unit_1,other,item=입학추천서,while_equipped,medium,
+X01053,3,슬롯 유닛과 적 필드 유닛1,2에게 입학추천서 장착,passive,슬롯 카드가 유닛; 적 필드에 마법학교 소속 유닛만 존재; 적 소각장에 마법따라하기 없음,,enemy_field_unit_2,other,item=입학추천서,while_equipped,medium,
+X01054,1,슬롯 버드 종족 유닛1에게 서먼빅버드 방어기술 영구 부여,passive,슬롯 버드 종족 유닛,,self,other,ability=서먼빅버드,permanent,medium,방어기술 부여
+X01055,1,아군 필드 라이칸스롭 종족 유닛 전체 광분공격 기술 부여,passive,슬롯 카드가 마법,,all_allies,other,ability=광분공격,permanent,medium,대상 종족 제한
+X01056,1,슬롯 암흑 속성 유닛 AP/HP+2,passive,슬롯 카드가 암흑 속성 유닛,,self,modify_stats,ap=+2;hp=+2,persistent,high,
+X01056,2,아군 백필드 묘지 지형1을 죽음의대지로 교체,passive,슬롯 카드가 암흑 속성 유닛,,other,transform_card,아군 백필드 묘지 지형1→죽음의대지,instant,high,
+X01057,1,슬롯 야수능력 유닛 AP를 0으로 설정,passive,슬롯 유닛이 야수 능력,,self,set_stats,ap=0,persistent,high,
+X01057,2,변경한 수치만큼 슬롯 유닛 HP 증가(최대 5),passive,슬롯 유닛이 야수 능력,,self,modify_stats,hp=+abs(변경 전 AP);max=5,persistent,medium,변경한 AP 절대값 기반
+X01058,1,아군 핸드 빈공간에 폭탄화살 아이템1 생성,passive,슬롯 유닛이 폭탄화살 아이템 장착,,ally_hand_unit_one,create_card,폭탄화살 아이템 1장,instant,high,
+X01059,1,슬롯 물 속성 유닛 체력을 7로 설정,passive,슬롯 유닛이 물 속성; AP=0,,self,set_stats,hp=7,persistent,high,
+X01060,1,아군 필드 유닛1 AP/DP+2,passive,슬롯 카드가 마법,,ally_field_unit_1,modify_stats,ap=+2;dp=+2,persistent,high,
+X01060,2,슬롯 카드가 유닛이면 한파 상태 3턴 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=한파;n_turns=3,high,
+X01060,3,겨울계단 인첸트 적 1번 슬롯으로 이동,passive,슬롯 카드가 유닛,,enemy_field_unit_1,move_card,겨울계단 인첸트→적 필드 1번 슬롯,instant,high,
