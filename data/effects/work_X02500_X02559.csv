@@ -3,7 +3,7 @@ X02500,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while
 X02500,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
 X02500,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
 X02500,4,글리터윈드,passive,,,equipped_unit,grant_skill,skill=글리터윈드,while_equipped,medium,아이템 장착 중 기술 부여
-X02500,5,적군 핸드 1번 카드의 속성에 따라 아군 필드 다음 위치에 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,by_enemy_hand_card_1_attribute=암|불|물|대지:악령퇴치자B(●●●○○;기선제압;2+3C2/0=C1/6+C1)|숲|금속|빛|무:빛의무녀(●●○○;3+2C2/0/6),instant,medium,글리터윈드 효과; 다음 위치 소환
+X02500,5,적군 핸드 1번 카드의 속성에 따라 아군 필드 다음 위치에 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,"by_enemy_hand_card_1_attribute=암,불,물,대지:악령퇴치자B(●●●○○;기선제압;2+3C2/0=C1/6+C1);숲,금속,빛,무:빛의무녀(●●○○;3+2C2/0/6)",instant,medium,글리터윈드 효과; 다음 위치 소환
 X02501,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X02501,2,AC+2,passive,,,equipped_unit,modify_stats,AC=+2,while_equipped,low,AC 의미 미확정
 X02501,3,중급생명회복 상태를 무한턴 부여,on_equip,장착 유닛 속성=무; 소속=위치,,equipped_unit,apply_status,status=중급생명회복,permanent,medium,'위치 소속'을 소속값으로 해석했으나 정확한 분류 기준은 확인 필요
@@ -187,7 +187,7 @@ X02535,1,+3 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+3,whi
 X02535,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
 X02535,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02535,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02535,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02535,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02535,6,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02535,7,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02535,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -198,7 +198,7 @@ X02536,1,+3 / -1 / +5,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+5,whi
 X02536,2,DC-1,passive,,,equipped_unit,modify_stats,DC=-1,while_equipped,low,DC 의미 미확정
 X02536,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02536,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02536,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02536,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02536,6,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02536,7,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02536,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -208,7 +208,7 @@ X02536,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,o
 X02537,1,+3 / =3 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=3;hp=+2,while_equipped,high,
 X02537,2,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02537,3,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02537,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02537,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02537,5,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02537,6,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02537,7,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -219,7 +219,7 @@ X02538,1,+2 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,whi
 X02538,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
 X02538,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02538,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02538,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02538,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02538,6,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02538,7,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02538,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -229,7 +229,7 @@ X02538,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,o
 X02539,1,+2 / +1 / =9,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=9,while_equipped,high,
 X02539,2,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02539,3,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02539,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02539,4,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02539,5,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02539,6,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02539,7,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -240,7 +240,7 @@ X02540,1,+4 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+4,while
 X02540,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
 X02540,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02540,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02540,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02540,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02540,6,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02540,7,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02540,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
@@ -251,7 +251,7 @@ X02541,1,+4 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=2;hp=+2,whil
 X02541,2,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 의미 미확정
 X02541,3,카르마어택,passive,,,equipped_unit,grant_skill,skill=카르마어택,while_equipped,medium,아이템 장착 중 기술 부여
 X02541,4,적 필드 유닛 1 파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴,,self,apply_status,status=카르마상태,n_turns:1,high,카르마어택 효과; 적을 처치할 때마다 1턴 추가
-X02541,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",this_attack,medium,카르마상태 단계표; 원문 6턴/7턴 경계의 'AP/DP/HP-27턴' 표기가 붙어 있어 분리 해석에 불확실성
+X02541,5,카르마상태 : 매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,turn_start,카르마상태 보유,,self,modify_stats,"by_remaining_turns=1:ap=-1|2:ap=-1,dp=-1|3:ap=-1,dp=-1,hp=-1|4:ap=-2,dp=-1,hp=-1|5:ap=-2,dp=-2,hp=-1|6:ap=-2,dp=-2,hp=-2|7:ap=-3,dp=-2,hp=-2|8:ap=-3,dp=-3,hp=-2|9+:ap=-3,dp=-3,hp=-3",persistent,medium,카르마상태 남은 턴에 따른 단계별 능력치 감소; 감소값이 상태 종료 후 회복되는지는 원문에 없음; 6턴/7턴 경계 표기 불명확
 X02541,6,열사 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=열사상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02541,7,데스 상태,on_equip,장착 유닛이 3차강화능력 보유,,equipped_unit,apply_status,status=데스상태,n_turns:3,high,아이템빌드업(3차강화 페널티)
 X02541,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_soul_cost,열사상태 보유,,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,열사상태 효과
