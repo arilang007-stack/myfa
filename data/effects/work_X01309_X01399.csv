@@ -259,3 +259,4 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 "X01399","4","DP+1","on_attack","AP ≥ 1","","opponent","modify_stats","dp=+1","persistent","high","석화공격; DP 증가"
 "X01338","2","=4 / -1 / =4","passive","","","equipped_unit","set_stats","ap=4;hp=4","while_equipped","high","AP와 HP 고정; DP-1은 별도 행"
 "X01372","2","=6 / +1 / +1","passive","","","equipped_unit","modify_stats","dp=+1;hp=+1","while_equipped","high","DP와 HP 증가; AP=6은 별도 행"
+"X01319","2","+10%","passive","","","equipped_unit","modify_coin","coin_rate=+10%","while_equipped","high",""
