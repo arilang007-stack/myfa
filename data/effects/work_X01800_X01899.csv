@@ -6,7 +6,7 @@ X01801,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01801,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
 X01801,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01801,4,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
-X01802,1,=1,passive,,,equipped_unit,modify_stats,dp=1,while_equipped,high,
+X01802,1,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01802,2,+3,passive,,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
 X01802,3,치명공격기술부여,passive,,,equipped_unit,grant_skill,skill=치명공격,while_equipped,high,
 X01802,4,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,persistent,high,
@@ -56,11 +56,11 @@ X01812,3,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 �
 X01812,4,DP+1,passive,"상성카드=다크템플러, 다크뮤턴트",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
 X01812,5,"상성카드 : 다크템플러, 다크뮤턴트",passive,,,equipped_unit,none,,,high,
 X01812,6,"하향,고정기호 영구제거",on_equip,클레제스츄악 소속 유닛 장착,,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,
-X01812,7,클랜상태 3턴 부여,on_equip,클레제스츄악 소속 유닛 장착,,equipped_unit,apply_status,status=클랜상태,n_turns:3,medium,클랜상태: 아군 필드·핸드에서 자신과 같은 소속인 유닛 수(자신 포함)에 따라 능력치 증가. 유닛 1~10명 기준 AP/DP/HP: 1 AP+1; 2 AP+1 HP+1; 3 AP+1 DP+1 HP+1; 4 AP+2 DP+1 HP+1; 5 AP+2 DP+1 HP+2; 6 AP+2 DP+2 HP+2; 7 AP+3 DP+2 HP+2; 8 AP+3 DP+2 HP+3; 9 AP+3 DP+3 HP+3; 10 AP+4 DP+3 HP+3.
+X01812,7,클랜상태 3턴 부여,on_equip,클레제스츄악 소속 유닛 장착,,equipped_unit,apply_status,status=클랜상태,n_turns:3,medium,"원문은 클랜상태 3턴 부여와 별도로 능력치 증가 범위를 AP+1~AP+4, DP+3, HP+3으로만 요약. 세부 인원별 산식은 미확정."
 X01813,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
 X01813,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01813,3,컨슘공격기술부여,passive,,,equipped_unit,grant_skill,skill=컨슘,while_equipped,high,
-X01813,4,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_attack,적 레벨 ≤ 2,,self,modify_stats,hp=+상대 유닛 HP,persistent,medium,파괴된 적 유닛의 HP를 흡수
+X01813,4,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+상대 유닛 HP,persistent,medium,파괴된 적 유닛의 HP를 흡수
 X01813,5,"DP+1 : 데몬, 그레이터데몬",passive,"상성카드=데몬, 그레이터데몬",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
 X01813,6,AP+1 HP+2 : 데몬하운드,passive,상성카드=데몬하운드,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,
 X01813,7,"상성카드 : 데몬, 그레이터데몬, 데몬하운드",passive,,,equipped_unit,none,,,high,
@@ -81,7 +81,7 @@ X01816,3,"AP1이상으로 공격시, 적 유니트 코인이 모두 앞 면이�
 X01816,4,DP+1,passive,"상성카드=텔레콥터, 싸울아비, 아이언리자드",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
 X01816,5,"상성카드 : 텔레콥터, 싸울아비, 아이언리자드",passive,,,equipped_unit,none,,,high,
 X01816,6,"하향,고정기호 영구제거",on_equip,크리처 종족 소속 유닛 장착,,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,
-X01816,7,스피시즈상태 3턴 부여,on_equip,크리처 종족 소속 유닛 장착,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,medium,스피시즈상태: 아군 필드·핸드에서 자신과 같은 종족인 유닛 수(자신 포함)에 따라 능력치 증가. 유닛 1~10명 기준 AP/DP/HP: 1 AP+1; 2 AP+1 HP+1; 3 AP+1 DP+1 HP+1; 4 AP+2 DP+1 HP+1; 5 AP+2 DP+1 HP+2; 6 AP+2 DP+2 HP+2; 7 AP+3 DP+2 HP+2; 8 AP+3 DP+2 HP+3; 9 AP+3 DP+3 HP+3; 10 AP+4 DP+3 HP+3.
+X01816,7,스피시즈상태 3턴 부여,on_equip,크리처 종족 소속 유닛 장착,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,medium,"원문은 스피시즈상태 3턴 부여와 별도로 능력치 증가 범위를 AP+1~AP+4, DP+3, HP+3으로만 요약. 세부 인원별 산식은 미확정."
 X01817,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X01817,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
 X01817,3,분기공격기술부여,passive,,,equipped_unit,grant_skill,skill=분기공격,while_equipped,high,
@@ -90,7 +90,7 @@ X01817,5,DP+1,passive,"상성카드=비네, 분양, 타란튤레이디",,equippe
 X01817,6,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01817,7,"상성카드 : 비네, 분양, 타란튤레이디",passive,,,equipped_unit,none,,,high,
 X01817,8,"하향,고정기호 영구제거",on_equip,샌드 소속 유닛 장착,,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,
-X01817,9,클랜상태 3턴 부여,on_equip,샌드 소속 유닛 장착,,equipped_unit,apply_status,status=클랜상태,n_turns:3,medium,클랜상태: 아군 필드·핸드에서 자신과 같은 소속인 유닛 수(자신 포함)에 따라 능력치 증가. 유닛 1~10명 기준 AP/DP/HP: 1 AP+1; 2 AP+1 HP+1; 3 AP+1 DP+1 HP+1; 4 AP+2 DP+1 HP+1; 5 AP+2 DP+1 HP+2; 6 AP+2 DP+2 HP+2; 7 AP+3 DP+2 HP+2; 8 AP+3 DP+2 HP+3; 9 AP+3 DP+3 HP+3; 10 AP+4 DP+3 HP+3.
+X01817,9,클랜상태 3턴 부여,on_equip,샌드 소속 유닛 장착,,equipped_unit,apply_status,status=클랜상태,n_turns:3,medium,"원문은 클랜상태 3턴 부여와 별도로 능력치 증가 범위를 AP+1~AP+4, DP+3, HP+3으로만 요약. 세부 인원별 산식은 미확정."
 X01818,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
 X01818,2,타임어택기술부여,passive,,,equipped_unit,grant_skill,skill=타임어택,while_equipped,high,
 X01818,3,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,,self,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,
