@@ -966,3 +966,48 @@ X01259,1,슬롯 숲속성 유닛 신록의축복 상태 부여,passive,슬롯 �
 X01260,1,적 핸드 아이템 카드1을 변경된 본스피어 유닛으로 교체,passive,적 핸드 아이템 카드 존재,,enemy_hand_unit_1,transform_card,변경된 본스피어;소울=모두 금속,instant,medium,아이템이 없으면 발동 안 함
 X01260,2,슬롯 카드를 본스피어 원본으로 교체,passive,적 핸드 아이템 카드 존재,,self,transform_card,본스피어 원본,instant,high,
 X01260,3,슬롯 카드 행동불능,passive,적 핸드 아이템 카드 존재,,self,apply_status,status=행동불능,instant,high,
+X01261,1,슬롯 유닛에게 열사 상태와 모래지옥 상태 인첸트 유지턴만큼 부여,passive,,,self,apply_status,status=열사+모래지옥;n_turns=인첸트 유지턴,medium,복합; 상태 2종 동시 부여
+X01261,2,인첸트를 다음 슬롯으로 이동,passive,,,next_ally_field_unit,move_card,결사의전장 인첸트→다음 슬롯,instant,high,
+X01262,1,적 핸드 유닛 전체 레벨을 자신의 이름 수로 변경,passive,슬롯 유닛이 마르힐라 소속,,all_enemy_hand_units,set_stats,level=각 카드 자신의 이름 글자 수,permanent,medium,복합; 핸드 유닛별 개별 이름 길이
+X01262,2,레벨 변경된 유닛 수+1만큼 슬롯 유닛 AP/HP 증가,passive,슬롯 유닛이 마르힐라 소속,,self,modify_stats,ap=+(레벨 변경 유닛 수+1);hp=+(레벨 변경 유닛 수+1),persistent,high,
+X01263,1,슬롯 유닛 유지비 1을 속성 유소울로 영구 변경,passive,,,self,other,유지비 1→슬롯 유닛 속성 유소울,permanent,medium,자원 유형 변환
+X01264,1,슬롯 유닛을 에르티마엘로 교체,passive,적 필드 마법 카드 존재,,self,transform_card,에르티마엘,instant,high,
+X01265,1,적 필드 유닛1 HP 데미지,passive,슬롯 카드가 마법,,enemy_field_unit_1,damage,HP damage=슬롯 마법 레벨,instant,high,
+X01265,2,슬롯 듀얼속성 유닛 AP/HP 증가,passive,슬롯 카드가 듀얼 속성 유닛,,self,modify_stats,ap=+(인첸트 유지턴+2);hp=+(인첸트 유지턴+2),persistent,high,
+X01265,3,예상치못한힘 시점을 공격턴으로 변경,passive,슬롯 카드가 듀얼 속성 유닛,,self,other,trigger=공격턴,permanent,medium,발동 시점 변경
+X01266,1,슬롯 터틀 종족 유닛을 심해의주인으로 교체,passive,슬롯 유닛이 터틀 종족,,self,transform_card,심해의주인;ap=hp=min(3,심해 이름 포함 카드 수),instant,medium,복합; 능력치 영구 증가
+X01267,1,슬롯 유닛 종족을 라이칸스롭으로 영구 변경,passive,슬롯 유닛이 라이칸스롭 종족 아님,,self,other,race=라이칸스롭,permanent,medium,종족 변경
+X01267,2,슬롯 유닛 폭주 상태 1턴 부여,passive,슬롯 유닛이 라이칸스롭 종족 아님,,self,apply_status,status=폭주;n_turns=1,high,
+X01267,3,슬롯 유닛 스피시즈 상태 3턴 부여,passive,슬롯 유닛이 라이칸스롭 종족,,self,apply_status,status=스피시즈;n_turns=3,high,
+X01268,1,적 필드 유닛1 HP 데미지,passive,슬롯 카드가 유닛,,enemy_field_unit_1,damage,HP damage=아군 백필드 요새 이름 포함 지형 수,instant,high,
+X01268,2,아군 백필드 지형1을 아군 핸드 빈공간으로 이동,passive,슬롯 카드가 유닛,,ally_hand_unit_one,move_card,아군 백필드 지형1→아군 핸드 빈공간,instant,high,
+X01268,3,다음턴 생성 무소울 1 증가,passive,슬롯 유닛이 암흑 또는 대지 속성,,own_player,generate_soul,무소울=+1;when=next_turn,instant,high,
+X01269,1,슬롯 유닛 코인 수 증가,passive,슬롯 유닛이 대지 속성; 코인 수=1; 최대 코인 수치≤3,,self,other,코인 수=+2,permanent,medium,코인 수 조작
+X01269,2,슬롯 유닛 코인 수 1 증가,passive,슬롯 유닛이 대지 속성; 최대 코인 수치≥4,,self,other,코인 수=+1,permanent,medium,코인 수 조작
+X01269,3,슬롯 유닛이 아이템 장착 시 AP/HP 1 증가,passive,슬롯 유닛이 아이템 장착,,self,modify_stats,ap=+1;hp=+1,persistent,high,
+X01270,1,무속성 슬롯 유닛을 에르티마엘로 교체,passive,슬롯 유닛이 무속성,,self,transform_card,에르티마엘,instant,high,
+X01270,2,슬롯 유닛을 무속성으로 영구 변경,passive,슬롯 유닛이 무속성이 아님,,self,other,속성=무속성,permanent,medium,속성 변경
+X01270,3,슬롯 유닛 행동불능,passive,슬롯 유닛이 무속성이 아님,,self,apply_status,status=행동불능,instant,high,
+X01271,1,적 다음턴 생성 무소울 2 증가,passive,슬롯 카드가 마법,,enemy_player,generate_soul,무소울=+2;when=next_turn,instant,high,
+X01271,2,적 다음턴 생성 무소울 1 증가,passive,슬롯 카드가 유닛,,enemy_player,generate_soul,무소울=+1;when=next_turn,instant,high,
+X01272,1,아군 필드 맨 뒤 메리오트 유닛1 행동불능 소환,passive,슬롯 유닛이 아티팩트 종족,,last_ally_field_unit,create_card,메리오트 1장;status=행동불능,instant,high,
+X01272,2,슬롯 유닛 종족 아티팩트로 영구 변경,passive,슬롯 유닛이 아티팩트 종족 아님,,self,other,race=아티팩트,permanent,medium,종족 변경
+X01272,3,슬롯 유닛 AP/HP 1 증가,passive,슬롯 유닛이 아티팩트 종족 아님,,self,modify_stats,ap=+1;hp=+1,persistent,high,
+X01273,1,아군 백필드 맨 뒤 불지옥의계곡 지형1 생성,passive,슬롯 카드가 산불 또는 불의산,,other,create_card,불지옥의계곡 1장;location=아군 백필드 맨 뒤,instant,high,
+X01273,2,슬롯 데몬 종족 유닛 AP/HP 1 증가,passive,슬롯 유닛이 데몬 종족,,self,modify_stats,ap=+1;hp=+1,persistent,high,
+X01274,1,아군 필드 맨 뒤와 아군 핸드 빈공간에 윈드메이커A 소환,passive,슬롯 카드가 일루젼 종족 마법,,last_ally_field_unit,create_card,윈드메이커A 1장,instant,medium,복수 위치 소환
+X01274,2,아군 필드 맨 뒤와 아군 핸드 빈공간에 윈드메이커A 소환,passive,슬롯 카드가 일루젼 종족 마법,,ally_hand_unit_one,create_card,윈드메이커A 1장,instant,medium,
+X01275,1,슬롯 플랜트 종족 유닛을 광분공격 영구 부여된 빈으로 교체,passive,슬롯 카드가 플랜트 종족 유닛,,self,transform_card,빈;ability=광분공격,instant,medium,복합; 카드 교체와 능력 부여
+X01275,2,슬롯 플랜트 종족 마법을 빈로드로 교체,passive,슬롯 카드가 플랜트 종족 마법,,self,transform_card,빈로드;유지비=-2,instant,medium,복합; 변환 카드 유지비 변경
+X01276,1,슬롯 마법을 아군 덱 맨 뒤로 이동 및 레벨 1 증가,passive,슬롯 레벨≤적 핸드 아이템 수; 슬롯 카드가 마법,,other,move_card,슬롯 마법→아군 덱 맨 뒤;level=+1,instant,medium,복합; 덱 이동과 레벨 증가
+X01276,2,슬롯 유닛을 NCS 소울로 적 핸드 빈공간 이동,passive,슬롯 레벨≤적 핸드 아이템 수; 슬롯 카드가 유닛,,enemy_hand_unit_one,move_card,슬롯 유닛→적 핸드 빈공간;소울=모두 NCS,instant,medium,복합; 소울 변경 및 이동
+X01277,1,아군 핸드 카드1을 레벨 1 증가한 슬롯 카드로 교체,passive,아군 슬롯1에 비스트아이 인첸트 존재,,ally_hand_unit_1,transform_card,슬롯 카드와 동일한 카드;level=+1,instant,medium,카드 복사 후 레벨 증가
+X01277,2,슬롯 카드 파괴,passive,아군 슬롯1에 비스트아이 인첸트 존재,,self,destroy,,instant,high,
+X01277,3,비스트아이 인첸트 유지턴 3 이상이면 유지턴 1 감소,passive,아군 슬롯1 비스트아이 유지턴≥3,,other,modify_duration,duration=-1,instant,medium,다른 인첸트 지속턴 조정
+X01278,1,슬롯 유닛 소속을 트윙클로 영구 변경,passive,슬롯 유닛이 트윙클 소속 아님,,self,other,faction=트윙클,permanent,medium,소속 변경
+X01278,2,적 필드 맨 뒤 유닛1 HP 데미지,passive,슬롯 유닛이 트윙클 소속,,enemy_field_unit_last,damage,HP damage=슬롯 유닛 AP 절반 내림,instant,high,
+X01279,1,슬롯 유닛 AP/HP 3 감소,passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 1장,,self,modify_stats,ap=-3;hp=-3,persistent,high,
+X01279,2,슬롯 유닛 공격기술을 솔감소로 변경,passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 2장,,self,other,ability=솔감소;replace=기존 공격기술,permanent,medium,특수능력 변경
+X01279,3,슬롯 유닛 AP/HP 3 감소 및 공격기술 솔감소 변경,passive,슬롯 유닛에게 적 필드 다크로어 소속 유닛 3장 이상,,self,other,ap=-3;hp=-3;ability=솔감소,permanent,medium,복합; 1·2 조건 효과 동시
+X01280,1,슬롯 연합국 소속 유닛 유지비 영구 1 삭제,passive,슬롯 유닛 덱포인트≤5,,self,other,유지비=-1,permanent,medium,유지비 조작
+X01280,2,아군 필드 맨 뒤에 슬롯 유닛 복사 행동불능 생성,passive,슬롯 유닛 덱포인트≤5,,last_ally_field_unit,create_card,슬롯 유닛 복사 1장;status=행동불능,instant,medium,복사 생성
