@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02560,1,=0 / +1 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+4,while_equipped,high,
+X02560,2,매료공격 : 공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못한 경우,,opponent,set_stats,ap=0,persistent,high,
+X02561,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
+X02561,2,C+1,passive,,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,C 표기를 코인 수치로 해석
+X02561,3,"기술무력화 : AP1 이상 공격시, 상대 유닛이 특수능력을 보유하고 있다면 일반공격으로 변경 후 AP/DP=0",on_attack,AP ≥ 1; 상대가 특수능력 보유,,opponent,replace_skill,skill=일반공격;ap=0;dp=0,persistent,high,
+X02562,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
+X02562,2,DC-1,passive,,,equipped_unit,modify_coin,DC=-1,while_equipped,low,DC 약어 의미 미확정
+X02562,3,"킬링어택 : AP 1 이상 공격시, 자신의 AP/HP를 자신의 킬수+1만큼 최대 4까지 증가시킨",on_attack,AP ≥ 1,,self,modify_stats,"ap=+(킬수+1, 최대4);hp=+(킬수+1, 최대4)",this_attack,medium,
+X02562,4,킬수+1,on_attack,AP ≥ 1,,self,other,킬수=+1,instant,medium,킬 수 조작 operation 부재
+X02563,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
+X02563,2,+15%,passive,,,equipped_unit,modify_coin,coin_rate=+15%,while_equipped,medium,
+X02563,3,"정령부활 : 자신 파괴시, 자신을 영구히 일반공격으로 변경하여 아군 덱 맨 위에 재생성한다",on_destroy,,,self,transform_card,skill=일반공격;location=아군 덱 맨 위;create=동일 카드,permanent,medium,복합 효과
+X02564,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
+X02564,2,"자신 파괴시, 아군 덱 맨 위에 ""꽃밭""을 1 생성한 후",on_destroy,,,own_player,create_card,card=꽃밭;count=1;location=덱 맨 위,instant,high,
+X02564,3,적 백필드 LP=0인 지형 1을 파괴한다,on_destroy,꽃밭 생성 후,,enemy_backfield_terrain,destroy,count=1;condition=LP=0,instant,high,
+X02565,1,=10 / =1 / =10,passive,,,equipped_unit,set_stats,ap=10;dp=1;hp=10,while_equipped,high,
+X02565,2,"투척공격 : 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_destroy,적 1 파괴시,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,
+X02566,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02566,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X02566,3,"더블소울 : AP1 이상 공격시, 아군 다음턴 생성 소울 +2",on_attack,AP ≥ 1,,own_player,generate_soul,count=2;when=아군 다음 턴,instant,high,속성 미기재
+X02567,1,+1 / ▲1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=▲1;hp=+1,while_equipped,medium,
+X02567,2,"재회의약속 : 적 1 파괴시, 적 다음 행동가능 유닛 1의 유소울 1을 유지비로 교체하고",on_kill,적 1 파괴시,,next_enemy_field_unit,convert_soul,from=유소울1;to=유지비1,permanent,medium,
+X02567,3,솔생성 기술을 부여한다,on_kill,적 1 파괴시,,next_enemy_field_unit,grant_skill,skill=솔생성,permanent,high,
+X02568,1,-1 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=-1;dp=+1;hp=+3,while_equipped,high,
+X02568,2,"하향, 고정 기호를 영구히 제거한",on_equip,라이칸스롭 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
+X02568,3,스피시즈 상태를 3턴 부여,on_equip,라이칸스롭 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
+X02569,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
+X02569,2,"하향, 고정 기호를 영구히 제거한",on_equip,뮤턴트 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,high,
+X02569,3,스피시즈 상태를 3턴 부여,on_equip,뮤턴트 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
