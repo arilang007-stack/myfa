@@ -356,5 +356,5 @@ X02498,3,타임리커버,passive,,,equipped_unit,grant_skill,skill=타임리커�
 X02498,4,아군 소각장에 아이템이 존재하면 아군 필드 다음위치에 수리도구를 장착한 클락아울 소환,on_destroy,자신 파괴; 아군 소각장에 아이템 존재,,next_ally_field_unit,create_card,"card=클락아울;equip=수리도구;수리도구=●●●,+2/0/0,HC+2;클락아울=●○,1+1C3/1/4+C1",instant,medium,타임리커버 효과; 다음 위치 소환
 X02499,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02499,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
-X02499,3,어스쇼크,passive,,,equipped_unit,grant_skill,skill=어스쇼크,while_equipped,medium,아이템 장착 중 기술 부여
-X02499,4,아군의 LP 수치에 따라 아군 필드 다음위치에 샌드소속 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,by_LP=0:바위정령C(●●;석화공격;1+4C1/3-3C1/1+C1)|1:언더데저트(●○○;컨슘;1+C5/2/4)|2:어스킹(●○○○;4+2C2/0+C2/5+C2)|3+:샌드스태츄(●●○○○;4+C4/*2/4+C5),instant,medium,어스쇼크 효과; 아군 LP 수치별 소환 카드
+X02499,3,머스쇼크,passive,,,equipped_unit,grant_skill,skill=머스쇼크,while_equipped,low,효과문은 머스쇼크, 능력_규칙설명은 어스쇼크로 표기 불일치
+X02499,4,아군의 LP 수치에 따라 아군 필드 다음위치에 샌드소속 유닛을 소환,on_destroy,자신 파괴,,next_ally_field_unit,create_card,by_LP=0:바위정령C(●●;석화공격;1+4C1/3-3C1/1+C1)|1:언더데저트(●○○;컨슘;1+C5/2/4)|2:어스킹(●○○○;4+2C2/0+C2/5+C2)|3+:샌드스태츄(●●○○○;4+C4/*2/4+C5),instant,medium,능력_규칙설명은 어스쇼크로 표기; 효과문 기술명 머스쇼크와 불일치; 아군 LP 수치별 소환 카드
