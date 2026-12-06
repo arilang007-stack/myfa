@@ -105,7 +105,7 @@ X01726,3,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌�
 X01726,4,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
 X01726,5,HP+1.,passive,"상성카드=아라베스크, 록바르, 모래가재",,equipped_unit,modify_stats,hp=+1,while_equipped,high,
 X01726,6,DP+1,passive,"상성카드=모래지네, 모래사자",,equipped_unit,modify_stats,dp=+1,while_equipped,high,
-X01726,7,"+10% / ☆ 상성카드 : 모래지네, 모래사자.",passive,"상성카드=모래지네, 모래사자",,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성 조건부 +10%
+X01726,7,+10%,passive,"상성카드=모래지네, 모래사자",,own_player,modify_coin,coin_rate=+10%,while_equipped,medium,상성 효과의 코인확률 증가
 X01727,1,-1 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+2;hp=+1,while_equipped,high,
 X01727,2,은폐능력기술부여,passive,,,equipped_unit,grant_skill,skill=은폐능력,while_equipped,high,
 X01727,3,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,medium,"원문 효과명은 은폐능력, 규칙 설명은 은폐공격"
@@ -209,7 +209,7 @@ X01749,4,홀리오오라,passive,,,equipped_unit,grant_skill,skill=홀리오오�
 X01749,5,방어시 적군 유닛의 AP가 자신 방/체 합 1/2 이하(내림)일경우에는 데미지를 입지 않는다,on_defend,적군 AP ≤ floor((자신 DP+HP)/2),,self,reduce_damage_taken,damage=0,this_attack,medium,조건 충족 시 받는 피해를 0으로 처리
 X01750,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X01750,2,공포공격기술부여,passive,,,equipped_unit,grant_skill,skill=공포공격,while_equipped,high,
-X01750,3,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,medium,공포공격은 추가 데미지
+X01750,3,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,high,원문이 자신의 AP+1 증가로 명시함. 용맹공격의 추가 데미지 규칙을 공포공격에 적용하지 않음
 X01751,1,+2 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,
 X01751,2,광분공격기술부여,passive,,,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,
 X01751,3,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,medium,
