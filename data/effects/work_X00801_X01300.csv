@@ -267,3 +267,42 @@ X00919,2,적 다음턴 생성 무소울 감소,passive,슬롯 유닛이 물 속�
 X00920,1,슬롯 유닛 유지비 1 영구히 제거,passive,슬롯 유닛이 파이레트 소속,,self,other,유지비=-1,permanent,medium,유지비 조작은 허용 operation에 없음
 X00920,2,아군 필드 맨 뒤에 맘몬 유닛 1 소환,passive,슬롯 유닛이 파이레트 소속,,last_ally_field_unit,create_card,맘몬 1장,instant,high,
 X00920,3,해당 인첸트 다음 슬롯으로 이동,passive,슬롯 유닛이 파이레트 소속,,next_ally_field_unit,move_card,해룡섬의마을 인첸트→다음 슬롯,instant,high,
+X00921,1,동일한 유닛 1 복사 생성,passive,슬롯 유닛이 숲 속성; 등급이 프리커먼·언커먼,,next_ally_field_unit,create_card,슬롯 유닛 복사 1장,instant,high,복사 유닛은 다른 인첸트 능력치 변동 영향 없음
+X00921,2,아군 다음턴 생성 무소울 감소,passive,슬롯 유닛이 숲 속성; 등급이 프리커먼·언커먼,,own_player,generate_soul,무소울=-(복사된 유닛 레벨 절반 내림);when=next_turn,instant,high,
+X00922,1,광폭화 상태 2턴간 부여,passive,슬롯 유닛이 독 종족,,self,apply_status,status=광폭화;n_turns=2,high,
+X00922,2,슬롯 유닛 핸드 빈공간 1로 이동,passive,슬롯 유닛이 독 종족,,ally_hand_unit_one,move_card,슬롯 유닛→아군 핸드 빈공간 1,instant,high,
+X00922,3,적 필드 유닛 AP/DP 감소,passive,슬롯 유닛이 독 종족,,all_enemies,modify_stats,ap=-(아군 필드 독 종족 유닛 수);dp=-(아군 필드 독 종족 유닛 수),persistent,medium,대상 수=슬롯 유닛 레벨 절반 올림
+X00923,1,적군 핸드 아이템 카드1을 소환소울 모두 NCS이고 해당 아이템 카드와 동일 레벨인 슬롯 유닛으로 변경,passive,슬롯 카드가 유닛,,self,transform_card,적 핸드 아이템 1;소환소울=모두 NCS;level=아이템 레벨,instant,medium,변환된 카드 소속 및 아이템 소유권 처리 불명
+X00924,1,적 필드 유닛1 파괴,passive,슬롯 유닛이 길단 소속·아이템 장착; 장착 아이템 레벨 ≥ 적 필드 유닛 레벨,,enemy_field_unit_1,destroy,,instant,high,
+X00925,1,슬롯 카드 파괴,passive,,,self,destroy,,instant,high,
+X00925,2,바위정령(N) 카드 소환,passive,,,next_ally_field_unit,create_card,count=슬롯 카드 레벨 절반 올림;card=바위정령(N);ap=hp=아군 백필드 바위지대 수+1(최대 6),instant,medium,복합; 생성 유닛 공체 설정
+X00926,1,슬롯 유닛 핸드 빈공간 1로 이동,passive,슬롯 유닛이 샌드 소속,,ally_hand_unit_one,move_card,슬롯 유닛→아군 핸드 빈공간 1,instant,high,
+X00926,2,적 필드 유닛 1에게 데스상태 1턴 부여,passive,슬롯 유닛이 샌드 소속; 적 필드 유닛 레벨 ≤ 슬롯 유닛 코인 수,,enemy_field_unit_1,apply_status,status=데스;n_turns=1,high,
+X00926,3,해당 적 유닛 아군 필드 맨 앞으로 이동,passive,슬롯 유닛이 샌드 소속; 적 필드 유닛 레벨 ≤ 슬롯 유닛 코인 수,,first_ally_field_unit,move_card,적 필드 유닛 1→아군 필드 맨 앞,instant,high,
+X00927,1,슬롯 카드 파괴,passive,,,self,destroy,,instant,high,
+X00927,2,이름 수가 파괴된 카드 레벨과 같은 적 필드 카드 아군 필드 맨 뒤로 행동불능 상태로 이동,passive,적 필드 카드 이름 글자 수=파괴된 카드 레벨,,last_ally_field_unit,move_card,적 필드 카드→아군 필드 맨 뒤;status=행동불능,instant,medium,대상 카드 종류 제한 없음
+X00927,3,와인바 인첸트를 적 필드 슬롯1로 이동,passive,대상 카드 이동 성공,,enemy_field_unit_1,move_card,와인바 인첸트→적 필드 슬롯 1,instant,high,
+X00928,1,슬롯 유닛 행동불능,passive,슬롯 유닛이 가드 소속,,self,apply_status,status=행동불능,instant,high,
+X00928,2,슬롯 가드 소속 유닛 레벨 미만인 적 필드유닛1 파괴,passive,슬롯 유닛이 가드 소속; 적 필드 유닛 레벨 < 슬롯 유닛 레벨,,enemy_field_unit_1,destroy,,instant,high,
+X00929,1,슬롯 유닛 행동불능,passive,슬롯 유닛이 위치 소속,,self,apply_status,status=행동불능,instant,high,
+X00929,2,위치캣을 아군필드 다음 위치 소환,passive,슬롯 유닛이 위치 소속,,next_ally_field_unit,create_card,위치캣 1장;ap=아군·적군 핸드 빈공간 수;hp=아군·적군 핸드 빈공간 수,instant,medium,복합; 공체값 설정
+X00930,1,레벨만큼 아군 소각장에 죽음의늪 카드 생성,passive,슬롯 유닛이 암흑 속성,,other,create_card,count=슬롯 유닛 레벨;card=죽음의늪;location=아군 소각장,instant,high,
+X00930,2,적 다음턴 생성 무소울 증가,passive,슬롯 유닛이 암흑 속성,,enemy_player,generate_soul,무소울=+인첸트 유지턴;when=next_turn,instant,high,
+X00931,1,화염공격 기술을 일반공격으로 영구 변경,passive,슬롯 유닛이 화염공격 기술 보유,,self,other,ability=일반공격;replace=화염공격,permanent,medium,특수능력 변경
+X00931,2,피닉스 카드 다음 위치 소환,passive,슬롯 유닛이 화염공격 기술 보유,,next_ally_field_unit,create_card,피닉스 1장,instant,high,
+X00932,1,슬롯 유닛 유지비만큼 아군 핸드카드 소각,passive,슬롯 유닛이 뮤턴트 종족,,other,other,아군 핸드 카드 소각 수=슬롯 유닛 유지비,instant,medium,소각은 허용 operation에 없음
+X00932,2,소각된 카드 수 미만 레벨인 적 필드 유닛을 아군 필드 맨 뒤로 순서대로 이동,passive,슬롯 유닛이 뮤턴트 종족; 적 필드 유닛 레벨 < 소각된 아군 핸드 카드 수,,last_ally_field_unit,move_card,조건에 맞는 적 필드 유닛을 앞에서부터 아군 필드 맨 뒤로 순차 이동,instant,medium,복수 유닛 이동; 대상 선택 순서 명시
+X00933,1,상급강화 상태 부여,passive,슬롯 유닛 랭크 C,,self,apply_status,status=상급강화;n_turns=인첸트 남은 유지턴+1,high,
+X00933,2,중급강화 상태 부여,passive,슬롯 유닛 랭크 B,,self,apply_status,status=중급강화;n_turns=인첸트 남은 유지턴+1,high,
+X00933,3,하급강화 상태 부여,passive,슬롯 유닛 랭크 A,,self,apply_status,status=하급강화;n_turns=인첸트 남은 유지턴+1,high,
+X00934,1,슬롯 펭귄 종족 유닛 파괴,passive,슬롯 유닛이 펭귄 종족,,self,destroy,,instant,high,
+X00934,2,큐브크래쉬 카드 다음 위치 소환,passive,슬롯 유닛이 펭귄 종족,,next_ally_field_unit,create_card,count=abs(파괴된 펭귄 유닛 레벨-인첸트 유지턴);card=큐브크래쉬,instant,medium,수량 산식의 부호 처리 명시 없음
+X00935,1,적군 필드 맨 앞에 슬롯 마법 유소울만큼 사성구 생성,passive,슬롯 카드가 마법,,other,create_card,count=슬롯 마법 유소울 수;card=사성구;location=적군 필드 맨 앞,instant,medium,생성물 사성구의 데이터 타입 확인 필요
+X00935,2,아군 유닛에게 더블디펜스 기술 부여,passive,슬롯 카드가 마법,,all_allies,other,ability=더블디펜스,permanent,medium,대상 수=슬롯 마법 레벨
+X00936,1,광분공격으로 영구 변경,passive,슬롯 유닛이 치명공격 기술 보유,,self,other,ability=광분공격;replace=치명공격,permanent,medium,특수능력 변경
+X00936,2,적 필드 최고레벨 유닛 1에게 고독상태 2턴 부여,passive,슬롯 유닛이 치명공격 기술 보유,,enemy_field_unit_highest,apply_status,status=고독;n_turns=2,medium,최고 레벨 동률일 때 대상 선정 불명
+X00937,1,적 핸드 야수 능력 유닛 1에게 야수고삐 장착 후 적 필드 맨 앞 소환,passive,슬롯 유닛이 장비·마법 능력; 적 핸드 야수 능력 유닛 레벨 ≤ 슬롯 유닛 레벨,,enemy_field_unit_1,create_card,적 핸드 야수 능력 유닛 1;item=야수고삐;location=적 필드 맨 앞,instant,medium,소환과 아이템 장착 결합
+X00938,1,적 필드 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동,passive,슬롯 유닛이 강철화 능력; 적 필드 유닛 레벨 ≤ 슬롯 유닛 코인 개수,,last_ally_field_unit,move_card,적 필드 유닛 1→아군 필드 맨 뒤;status=행동불능,instant,high,
+X00939,1,소환소울이 모두 NCS소울인 슬롯 마법 카드 적 핸드 빈공간에 복사 생성,passive,슬롯 카드가 마법,,enemy_hand_unit_one,create_card,슬롯 마법 복사 1장;소환소울=모두 NCS,instant,medium,적 핸드 빈공간에 생성
+X00940,1,슬롯 대지 유닛 공방체 증가,passive,슬롯 유닛이 대지 속성,,self,modify_stats,ap=+(태고의유적 슬롯 번호);dp=+(태고의유적 슬롯 번호);hp=+(태고의유적 슬롯 번호),permanent,high,
+X00940,2,태고의유적 인첸트 다음 슬롯으로 이동,passive,슬롯 유닛이 대지 속성,,next_ally_field_unit,move_card,태고의유적 인첸트→다음 슬롯,instant,high,
