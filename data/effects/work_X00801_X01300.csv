@@ -659,3 +659,34 @@ X01098,2,슬롯 유닛 유지비 1 증가,passive,슬롯 카드가 암흑속성 
 X01099,1,슬롯 야수 유닛을 레드해츨링으로 교체,passive,적 남은 소울 홀수; 슬롯 카드가 야수 유닛,,self,transform_card,레드해츨링;status=중급분노;n_turns=3,instant,high,
 X01099,2,슬롯 야수 유닛을 레드해츨링으로 교체,passive,적 남은 소울 짝수; 슬롯 카드가 야수 유닛,,self,transform_card,레드해츨링;status=하급분노;n_turns=3,instant,high,
 X01100,1,슬롯 유닛 공방체 있는 모든 기호 영구 제거,passive,,,self,other,AP·DP·HP 모든 기호 제거,permanent,medium,기호 조작
+X01101,1,하급빙결 상태 2턴 부여,passive,슬롯 유닛에게 상태 없음,,self,apply_status,status=하급빙결;n_turns=2,high,
+X01101,2,슬롯 유닛 모든 상태 제거,passive,슬롯 유닛에게 상태 있음,,self,remove_status,보유 상태 전체,instant,high,
+X01101,3,슬롯 유닛 AP/HP-2,passive,슬롯 유닛에게 상태 있음,,self,modify_stats,ap=-2;hp=-2,persistent,high,
+X01102,1,슬롯 물속성 장비 유닛 AP/HP+2,passive,슬롯 유닛이 물 속성 장비 유닛,,self,modify_stats,ap=+2;hp=+2,persistent,high,
+X01102,2,슬롯 유닛 유지비 1 제거,passive,슬롯 유닛이 물 속성 장비 유닛,,self,other,유지비=-1,permanent,medium,유지비 조작
+X01103,1,하급중독 상태 2턴 부여,passive,슬롯 유닛에게 상태 없음,,self,apply_status,status=하급중독;n_turns=2,high,
+X01103,2,중급중독 상태 2턴 부여,passive,슬롯 유닛에게 상태 있음,,self,apply_status,status=중급중독;n_turns=2,high,
+X01104,1,아군 백필드 푸른초원1을 꽃밭으로 교체,passive,슬롯 카드가 숲 속성 유닛; 아군 백필드 푸른초원 존재,,other,transform_card,푸른초원1→꽃밭,instant,high,
+X01104,2,슬롯 유닛 유지비 1 증가,passive,슬롯 카드가 숲 속성 유닛; 아군 백필드 푸른초원 없음,,self,other,유지비=+1,permanent,medium,원문은 지형이 없으면 유지비 증가 없음
+X01105,1,슬롯 유닛에게 자폭공격기술 부여,passive,슬롯 유닛 AP에 기호 존재,,self,other,ability=자폭공격,permanent,medium,특수능력 부여
+X01106,1,슬롯 유닛에게 타임어택 기술 영구 부여,passive,,,self,other,ability=타임어택,permanent,medium,특수능력 부여
+X01106,2,슬롯 유닛 HP+3,passive,,,self,modify_stats,hp=+3,persistent,high,
+X01107,1,적군 LP 증가,passive,슬롯 카드가 마법,,enemy_player,other,LP=+슬롯 마법 레벨,instant,medium,LP 조작
+X01108,1,슬롯 유닛 AP/HP 증가,passive,,,self,modify_stats,ap=+(6-이름 글자 수);hp=+(6-이름 글자 수),persistent,high,
+X01109,1,천공의섬사서로 교체,passive,슬롯 유닛 아이템 미장착,,self,transform_card,천공의섬사서,instant,high,
+X01109,2,살리만으로 교체,passive,슬롯 유닛 아이템 장착,,self,transform_card,살리만,instant,high,
+X01110,1,슬롯 버드 종족 유닛 AP 증가,passive,슬롯 유닛이 버드 종족,,self,modify_stats,ap=+아군 핸드 카드 수,persistent,high,
+X01110,2,슬롯 버드 종족 유닛 HP 증가,passive,슬롯 유닛이 버드 종족,,self,modify_stats,hp=+아군 핸드 빈공간 수,persistent,high,
+X01111,1,아군 필드 맨 뒤 유닛 AP/HP 감소,passive,슬롯 유닛 HP≤50,,last_ally_field_unit,modify_stats,ap=-(슬롯 유닛 HP);hp=-(슬롯 유닛 HP),persistent,high,
+X01112,1,슬롯 유닛 기술을 집단약화 기술로 영구 변경,passive,슬롯 유닛이 노화공격 또는 약화공격 기술 보유,,self,other,ability=집단약화;replace=기존 기술,permanent,medium,특수능력 변경
+X01113,1,슬롯 불속성 장비 유닛 화염무기 상태 3턴 부여,passive,슬롯 유닛이 불 속성 장비 유닛,,self,apply_status,status=화염무기;n_turns=3,high,
+X01114,1,슬롯 유닛 부여 상태 모두 제거,passive,,,self,remove_status,보유 상태 전체,instant,high,
+X01114,2,슬롯 유닛에게 유소울 수치만큼 HP 데미지,passive,슬롯 유닛에게 상태가 있음,,self,damage,HP damage=슬롯 유닛 유소울 수,instant,high,상태 없으면 데미지 없음
+X01115,1,슬롯 유닛 AP를 0으로 변경,passive,슬롯 유닛 HP≥50,,self,set_stats,ap=0,persistent,high,
+X01116,1,슬롯 유닛 종족을 머메이드로 영구 변경,passive,슬롯 유닛이 머메이드 종족이 아님,,self,other,race=머메이드,permanent,medium,종족 변경
+X01116,2,슬롯 유닛 AP 2 증가,passive,슬롯 유닛이 머메이드 종족,,self,modify_stats,ap=+2,persistent,high,
+X01117,1,적 필드 유닛1 AP/HP 감소,passive,슬롯 유닛이 숲 속성,,enemy_field_unit_1,modify_stats,ap=-(슬롯 유닛 코인 수);hp=-(슬롯 유닛 코인 수),persistent,high,
+X01117,2,슬롯 유닛 하급저주 상태 3턴 부여,passive,슬롯 유닛이 숲 속성,,self,apply_status,status=하급저주;n_turns=3,high,
+X01118,1,슬롯 유닛 AP를 아군 백필드 꽃밭 수만큼 증가,passive,,,self,modify_stats,ap=+아군 백필드 꽃밭 수,persistent,high,
+X01119,1,슬롯 유닛 공방체 모두 하향기호 부여,passive,슬롯 유닛에게 상태 부여됨,,self,other,symbol=하향 on AP/DP/HP,permanent,medium,복합; 이미 기호가 있는 능력치는 제외
+X01120,1,적 필드 유닛1 HP 감소,passive,슬롯 유닛이 돌진공격 기술 보유,,enemy_field_unit_1,modify_stats,hp=-(슬롯 유닛 DP),persistent,high,
