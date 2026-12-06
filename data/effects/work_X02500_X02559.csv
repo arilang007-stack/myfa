@@ -121,7 +121,7 @@ X02521,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while
 X02521,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
 X02521,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=그레미어,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02521,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=그레미어,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
-X02521,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02521,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
 X02522,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02522,2,"하향, 고정 기호를 영구 제거 후",on_equip,아군 필드 유닛이 모두 로그 소속,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02522,3,돌연변이 상태를 2턴 부여한다,on_equip,아군 필드 유닛이 모두 로그 소속,,equipped_unit,apply_status,status=돌연변이상태,n_turns:2,high,아이템빌드업
@@ -136,7 +136,7 @@ X02523,6,고정/하향기호 삭제,passive,약탈상태 보유,,self,remove_sym
 X02523,7,"-,= 기호 코인을 전부 +로 변경",passive,약탈상태 보유,,self,flip_symbol,"from=-,=;to=+",n_turns:2,high,약탈상태 효과
 X02524,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02524,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
-X02524,3,"하향, 고정 기호를 영구 제거한 후",on_equip,아군 필드 유닛이 모두 레인져 소속,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업
+X02524,3,"하향, 고정 기호를 영구 제거 후",on_equip,아군 필드 유닛이 모두 레인져 소속,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업
 X02524,4,숲잠입 상태를 3턴 부여한다,on_equip,아군 필드 유닛이 모두 레인져 소속,,equipped_unit,apply_status,status=숲잠입상태,n_turns:3,high,아이템빌드업
 X02524,5,아군 백필드 가을의물든숲 수만큼 AP/HP 증가,passive,숲잠입상태 보유,,self,modify_stats,ap=+아군 백필드 가을의물든숲 수;hp=+아군 백필드 가을의물든숲 수,n_turns:3,high,숲잠입 상태 효과
 X02524,6,장거리공격 부여,passive,숲잠입상태 보유,,equipped_unit,grant_skill,skill=장거리공격,n_turns:3,high,숲잠입 상태 효과
@@ -144,16 +144,16 @@ X02525,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_e
 X02525,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
 X02525,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=블라토브,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02525,4,클랜상태 3턴 부여,on_equip,장착 유닛 소속=블라토브,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
-X02525,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02525,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
 X02526,1,0 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_equipped,high,
-X02526,2,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 종족=미어캣,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02526,2,"하향, 고정 기호를 영구제거 후",on_equip,장착 유닛 종족=미어캣,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02526,3,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=미어캣,,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업
-X02526,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02526,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02527,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
 X02527,2,AC+1,passive,,,equipped_unit,modify_stats,AC=+1,while_equipped,low,AC 의미 미확정
 X02527,3,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 소속=마르힐라,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02527,4,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=마르힐라,,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업
-X02527,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
+X02527,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,클랜상태 보유,,self,modify_stats,"count=동일소속 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,클랜상태 인원수별 능력치 표
 X02528,1,+1 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+4,while_equipped,high,
 X02528,2,하급 스트렝스 상태 무한턴 부여,on_equip,장착 유닛 속성=무,,equipped_unit,apply_status,status=하급스트렝스상태,permanent,high,아이템빌드업
 X02528,3,"AP +1, HP +1",passive,하급스트렝스상태 보유,,self,modify_stats,ap=+1;hp=+1,permanent,high,하급 스트렝스 상태 효과
@@ -164,11 +164,11 @@ X02529,4,"아군 핸드, 필드 동일기술 보유유닛 수만큼 공체 증�
 X02530,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
 X02530,2,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 종족=아바타,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02530,3,스피시즈 상태 4턴부여,on_equip,장착 유닛 종족=아바타,,equipped_unit,apply_status,status=스피시즈상태,n_turns:4,high,아이템빌드업
-X02530,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02530,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02531,1,+4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
 X02531,2,"하향, 고정 기호를 영구 제거 후",on_equip,장착 유닛 종족=휴먼,,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
 X02531,3,스피시즈 상태 4턴부여,on_equip,장착 유닛 종족=휴먼,,equipped_unit,apply_status,status=스피시즈상태,n_turns:4,high,아이템빌드업
-X02531,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
+X02531,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가 (자신도 숫자에 포함)",passive,스피시즈상태 보유,,self,modify_stats,"count=동일종족 아군 필드+핸드 유닛(자신 포함);table=1:AP+1|2:AP+1,HP+1|3:AP+1,DP+1,HP+1|4:AP+2,DP+1,HP+1|5:AP+2,DP+1,HP+2|6:AP+2,DP+2,HP+2|7:AP+3,DP+2,HP+2|8:AP+3,DP+2,HP+3|9:AP+3,DP+3,HP+3|10:AP+4,DP+3,HP+3",n_turns:3,medium,스피시즈상태 인원수별 능력치 표
 X02532,1,+4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=+2,while_equipped,high,
 X02532,2,글로리어스 상태를 4턴간 부여한다,on_equip,장착 유닛의 아티스트=SD,,equipped_unit,apply_status,status=글로리어스상태,n_turns:4,high,아이템빌드업
 X02532,3,자신 3레벨 이하면 원본에서 유소울(무속성이면 NCS) 2 증가,passive,글로리어스상태 보유; 레벨 ≤ 3,,equipped_unit,modify_upkeep,soul_cost=+2;type=자신 속성 유소울;무속성=NCS소울,n_turns:4,low,글로리어스 상태; '원본에서 유소울 증가'의 엔진 적용 필드 미확정
