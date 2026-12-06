@@ -185,3 +185,14 @@
 - 지침 확인: effect_classification_guide.md 재확인. CHATGPT_작업시작.md 및 CHATGPT_마스터지시서.md는 data/effects 경로에서 404로 조회되지 않아 확인하지 못함.
 - 상태: chatgpt-workspace 브랜치 제출, main 수정 없음. 사용자 검토 대기.
 - 날짜: 2026-12-06
+
+
+- 작업 범위: X00601–X00610 (10개 ID, X00601–X00700 요청 범위의 1차 분할)
+- 결과 파일: data/effects/result_X00601_X00610.csv
+- 분류 행 수: 24
+- 상태: 1차 분류 제출, 사용자 검토 대기. 전체 요청 범위 X00601–X00700은 미완료.
+- 분류 원칙: 원문 효과문 및 능력_규칙설명 확인. 복합 효과는 confidence=medium 및 note에 "복합" 표기.
+- 자체 점검: Python 미실행. CSV 파서 점검은 다음 단계에서 진행 예정.
+- 지침 확인: data/effects/CHATGPT_작업시작.md, data/effects/effect_classification_guide.md, pilot_X00001-X00100.csv, PROGRESS.md 확인. 마스터 지시서도 확인.
+- 결과 브랜치: chatgpt-workspace (main 수정 없음)
+- 날짜: 2026-12-06
