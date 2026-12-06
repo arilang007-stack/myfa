@@ -163,7 +163,7 @@ X01741,3,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방�
 X01741,4,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
 X01742,1,+1 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
 X01742,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
-X01742,3,+15%,passive,,,own_player,modify_coin,coin_rate=undefined,while_equipped,high,
+X01742,3,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
 X01742,4,"레이디비앙카에게 AP+2, HP+1 효과를 줍니다",passive,상성카드=레이디비앙카,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
 X01742,5,상성유닛 : 레이디비앙카,passive,상성카드=레이디비앙카,,equipped_unit,none,,,high,
 X01743,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
@@ -198,8 +198,8 @@ X01748,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01748,2,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01748,3,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01748,4,석화공격,passive,,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,
-X01748,5,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 행
-X01748,6,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 별도 행
+X01748,5,AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,medium,DP 증가는 별도 행
+X01748,6,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,medium,AP 설정과 DP 증가는 별도 행
 X01748,7,레벨링프레셔,passive,,,equipped_unit,grant_skill,skill=레벨링프레셔,while_equipped,high,
 X01748,8,자신 레벨이 적군보다 높을 경우 해당 레벨 차이만큼 데미지를 덜 받는다,on_defend,자신 레벨 > 적군 레벨,,self,reduce_damage_taken,damage=자신 레벨-적군 레벨,this_attack,medium,방어 중 피해 감소
 X01749,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
@@ -227,8 +227,7 @@ X01753,3,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,
 X01754,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X01754,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X01754,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
-X01754,4,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
-X01754,5,+10%,passive,,,own_player,modify_coin,coin_rate=undefined,while_equipped,high,
+X01754,4,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
 X01755,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,
 X01755,2,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
 X01756,1,+2 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+4,while_equipped,high,
