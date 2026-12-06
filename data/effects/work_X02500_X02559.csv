@@ -258,3 +258,50 @@ X02541,8,소울코스트시 자신의 유소울 1개를 무소울로 교체,on_s
 X02541,9,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,,self,destroy,,instant,high,데스상태 효과; 이로 인해 파괴되면 보유한 모든 상태도 소멸
 X02541,10,강한키스멧 기술 부여,on_equip,상성카드=트윙클단장,,equipped_unit,grant_skill,skill=강한키스멧,while_equipped,medium,상성효과; 규칙 설명의 기술명은 강한키스맷으로 표기
 X02541,11,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,적 유닛 파괴; 강한키스멧 보유,,self,apply_status,status=키스멧상태,n_turns:3,high,강한키스멧 효과
+X02542,1,+4 / 0 / =7,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=7,while_equipped,high,
+X02543,1,=9 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=9;dp=+1;hp=+1,while_equipped,high,
+X02544,1,=6 / =1 / =6,passive,,,equipped_unit,modify_stats,ap=6;dp=1;hp=6,while_equipped,high,
+X02545,1,▲5 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=▲5;dp=+1;hp=+2,while_equipped,high,
+X02546,1,+6 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+6;dp=0;hp=+2,while_equipped,high,
+X02547,1,+1 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+2,while_equipped,high,
+X02547,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,medium,+% 적용 항목은 원문에 명시되지 않아 코인 확률로 해석한 임시 분류
+X02548,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
+X02548,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
+X02549,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
+X02549,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
+X02549,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=random;pool=unknown,permanent,low,변이상태 효과; 변이 대상 카드 풀은 원문에 없음
+X02549,4,변이 상태의 마지막 턴이 끝나면 마지막 턴에 변이된 카드로 계속 유지됩니다,on_status_end,상태=변이상태,,self,none,,instant,high,마지막 변이 카드로 유지되며 원래 카드로 복귀하지 않음
+X02550,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
+X02550,2,종족,on_equip,,,equipped_unit,change_race,race=에카마엘,permanent,high,중급 에카마엘 빌드업
+X02550,3,소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_affiliation,affiliation=에카마엘,permanent,high,중급 에카마엘 빌드업
+X02550,4,중급 에카마엘 상태를 무한턴 부여한다,on_equip,,,equipped_unit,apply_status,status=중급에카마엘,permanent,high,아이템빌드업
+X02550,5,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1, 짝수일 경우 AP+1, HP+3",passive,중급에카마엘 상태 보유,,equipped_unit,modify_stats,if(에카마엘 지형 수 홀수):ap=+3;hp=+1|if(짝수):ap=+1;hp=+3,permanent,high,중급에카마엘 상태 효과
+X02551,1,+2 / ▼1 / =6,passive,,,equipped_unit,modify_stats,ap=+2;dp=▼1;hp=6,while_equipped,high,
+X02552,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,
+X02552,2,변이 상태를 1턴간 부여,on_equip,,,equipped_unit,apply_status,status=변이상태,n_turns:1,high,아이템빌드업
+X02552,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,turn_start,변이상태 보유,,self,transform_card,to=다른 유니트 카드;selection=random;pool=unknown,permanent,low,변이상태 효과; 변이 대상 카드 풀은 원문에 없음
+X02552,4,변이 상태의 마지막 턴이 끝나면 마지막 턴에 변이된 카드로 계속 유지됩니다,on_status_end,상태=변이상태,,self,none,,instant,high,마지막 변이 카드로 유지되며 원래 카드로 복귀하지 않음
+X02553,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
+X02553,2,HC-1,passive,,,equipped_unit,modify_stats,HC=-1,while_equipped,low,HC 의미 미확정
+X02553,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02553,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02554,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
+X02554,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02554,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02555,1,0 / +2 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,
+X02555,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC 의미 미확정
+X02555,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02555,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02556,1,=8 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=8;dp=0;hp=+2,while_equipped,high,
+X02556,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02556,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02557,1,+3 / -1 / +4,passive,,,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+4,while_equipped,high,
+X02557,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02557,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02558,1,0 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=+2,while_equipped,high,
+X02558,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02558,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
+X02559,1,0 / =3 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=3;hp=+1,while_equipped,high,
+X02559,2,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,medium,+% 적용 항목은 원문에 명시되지 않아 코인 확률로 해석한 임시 분류
+X02559,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02559,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,자신의 핸드에서 소각장으로 이동,,own_player,generate_soul,type=카드 소환 소울 구성 유소울;count=속성별 각 1,instant,medium,아이템 카드 공통 1차 강화 규칙; 해당 카드의 소환 소울 구성은 별도 카드 DB 대조 필요
