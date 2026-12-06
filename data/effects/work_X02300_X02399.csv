@@ -34,25 +34,25 @@ X02311,3,공격받은 적 유닛의 킬 수 만큼 행동가능한 다음 위치
 X02312,1,+1 / +2 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+2,while_equipped,high,
 X02312,2,C-1,passive,,,equipped_unit,modify_stats,C=-1,while_equipped,low,C 의미 미확정
 X02312,3,-10%,passive,,,own_player,modify_coin,coin_rate=-10%,while_equipped,high,
-X02312,4,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=데스노트;Lv3-4=마왕강림;Lv5+=소울드레인;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02312,4,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=데스노트;Lv3-4=마왕강림;Lv5+=소울드레인;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02313,1,+3 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,
 X02313,2,DC-2,passive,,,equipped_unit,modify_stats,DC=-2,while_equipped,low,DC 의미 미확정
 X02313,3,+5%,passive,,,own_player,modify_coin,coin_rate=+5%,while_equipped,high,
-X02313,4,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=마신소환의식;Lv3-4=마그마트랩;Lv5+=저주의문신;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02313,4,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=마신소환의식;Lv3-4=마그마트랩;Lv5+=저주의문신;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02314,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X02314,2,C+1,passive,,,equipped_unit,modify_stats,C=+1,while_equipped,low,C 의미 미확정
-X02314,3,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=티니아의축복;Lv3-4=마나플러싱;Lv5+=본성의힘;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02314,3,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=티니아의축복;Lv3-4=마나플러싱;Lv5+=본성의힘;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02315,1,+1 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+4,while_equipped,high,
 X02315,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
-X02315,3,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=하이딩어택;Lv3-4=기습공격;Lv5+=비틀그루핑;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02315,3,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=하이딩어택;Lv3-4=기습공격;Lv5+=비틀그루핑;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02316,1,0 / +1 / +4,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+4,while_equipped,high,
-X02316,2,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=승패의갈림길;Lv3-4=징집;Lv5+=아이언월;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02316,2,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=승패의갈림길;Lv3-4=징집;Lv5+=아이언월;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02317,1,+1 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=+1,while_equipped,high,
 X02317,2,C+2,passive,,,equipped_unit,modify_stats,C=+2,while_equipped,low,C 의미 미확정
-X02317,3,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=대지정령소환;Lv3-4=리버힐;Lv5+=종말의시간;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02317,3,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=대지정령소환;Lv3-4=리버힐;Lv5+=종말의시간;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02318,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
 X02318,2,+20%,passive,,,own_player,modify_coin,coin_rate=+20%,while_equipped,high,
-X02318,3,아이템 장착시 장착유닛의 레벨에따라 특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=신의벌;Lv3-4=홀리월;Lv5+=마나베리어;position=장착유닛 앞,instant,medium,레벨별 마법 소환
+X02318,3,특정마법을 유닛 앞에 소환,on_equip,장착 유닛 레벨에 따라,,ally_empty_slot,create_card,Lv1-2=신의벌;Lv3-4=홀리월;Lv5+=마나베리어;position=장착유닛 앞,instant,medium,레벨별 마법 소환
 X02319,1,=7 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=7;dp=+1;hp=+1,while_equipped,high,
 X02319,2,HC-2,passive,,,equipped_unit,modify_stats,HC=-2,while_equipped,low,HC 의미 미확정
 X02319,3,-20%,passive,,,own_player,modify_coin,coin_rate=-20%,while_equipped,high,
@@ -159,7 +159,7 @@ X02348,2,포인트블랭크 공격기술 영구 부여,on_equip,장착 유닛이
 X02348,3,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고,on_attack,AP ≥ 2; 공격이 DP에 막히지 않음,,opponent,modify_stats,dp=-자신 AP,persistent,high,포인트블랭크 효과; DP는 0 이하까지 감소 가능
 X02348,4,반격받지 않는다,on_attack,AP ≥ 2; 공격이 DP에 막히지 않음,,opponent,no_counterattack,,this_attack,high,포인트블랭크 효과
 X02349,1,+3 / ▼2 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=▼2;hp=+1,while_equipped,high,
-X02349,2,블레스 공격기술 영구 부여,on_equip,장착 유닛이 어택브레스 또는 디펜브레스 보유,,equipped_unit,replace_skill,skill=블레스,permanent,medium,아이템빌드업 특수능력 영구 변경
+X02349,2,블레스 공격기,on_equip,장착 유닛이 어택브레스 또는 디펜브레스 보유,,equipped_unit,replace_skill,skill=블레스,permanent,medium,원문 줄바꿈/구분자 분리: '블레스 공격기 / 술 영구 부여'를 블레스 기술 영구 부여로 해석
 X02349,3,아군핸드 유닛1 공방체+1,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,블레스 효과
 X02350,1,+3 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+3,while_equipped,high,
 X02350,2,수험생의휴지 → 몽키수험생 : HP+1,passive,상성카드=몽키수험생,,other,modify_stats,hp=+1,while_equipped,medium,상성 지정 카드 대상
