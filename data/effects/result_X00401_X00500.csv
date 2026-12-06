@@ -206,10 +206,10 @@ X00492,2,"★ 강철화 : AP2 이상으로 공격시 자신의 AP-2, DP/HP+1.",p
 X00492,3,"AP2 이상으로 공격시 자신의 AP-2, DP/HP+1.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화 기술
 X00493,1,슬롯 유닛의 코인을 +50%,passive,,,slot_enchant,modify_coin,coin_rate=+50%,while_on_field,high,
 X00494,1,슬롯 유닛의 유소울수만큼 / 아군 다음턴 빛소울 증가.,passive,,,own_player,generate_soul,type=빛 유소울;count=슬롯 유닛 유소울 수;when=아군 다음턴,instant,high,
-X00495,1,슬롯 유닛 행동불능,passive,,,other,apply_status,status=행동불능,instant,high,슬롯 유닛을 먼저 행동불능 처리한 뒤 적 필드 피해 효과 실행
+X00495,1,슬롯 유닛 행동불능,passive,,,self,apply_status,status=행동불능,instant,high,슬롯 유닛을 먼저 행동불능 처리한 뒤 적 필드 피해 효과 실행
 X00495,2,"슬롯 유닛 행동불능 후 해 / 당 유닛 유소울 수로 적군 / 필드 유닛 1,2 HP데미지.",passive,,,enemy_field_unit_1,deal_damage,슬롯 유닛 유소울 수,instant,medium,행동불능 선처리 후 피해; 적군 필드 유닛 1번에 개별 적용; 대상이 없으면 생략
 X00495,3,"슬롯 유닛 행동불능 후 해 / 당 유닛 유소울 수로 적군 / 필드 유닛 1,2 HP데미지.",passive,,,enemy_field_unit_2,deal_damage,슬롯 유닛 유소울 수,instant,medium,행동불능 선처리 후 피해; 적군 필드 유닛 2번에 개별 적용; 대상이 없으면 생략
-X00496,1,슬롯 유닛과 이름수가 같 / 은 적 필드 유닛 1은 AP / 와 HP가 3씩 감소한다.,passive,적 필드 유닛 이름 글자 수 = 슬롯 유닛 이름 글자 수,,other,modify_stats,ap=-3;hp=-3,persistent,medium,이름수는 카드 이름의 실제 글자 수; 조건을 만족하는 유닛이 여러 개면 별도 지정이 없으므로 필드 앞쪽 첫 1개에 적용
+X00496,1,슬롯 유닛과 이름수가 같 / 은 적 필드 유닛 1은 AP / 와 HP가 3씩 감소한다.,passive,적 필드 유닛 이름 글자 수 = 슬롯 유닛 이름 글자 수,,enemy_field_unit_1,modify_stats,ap=-3;hp=-3,persistent,medium,이름수는 카드 이름의 실제 글자 수; 조건을 만족하는 유닛이 여러 개면 별도 지정이 없으므로 필드 앞쪽 첫 1개에 적용
 X00497,1,슬롯 유닛과 이름수나 레 / 벨이 같은 적 필드 마법1을 / 적 핸드 빈공간 1로 이동.,passive,이름수 또는 레벨이 슬롯 유닛과 동일; 적 필드 마법 카드,,other,move_card,적 핸드 빈공간으로 이동,instant,medium,적 필드에서 조건에 맞는 첫 번째 마법 카드를 탐색; 특정 고정 슬롯이 아님; 적 핸드 빈 공간이 없으면 이동 실패
 X00498,1,"슬롯 유닛과 같은 능력의 / 아군 핸드, 필드 유닛은 / AP/HP +1.",passive,슬롯 유닛과 같은 능력,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,복합; 핸드·필드 유닛 전체 대상
 X00499,1,슬롯유닛이 아이템 미장착 / 유닛이면 랜덤한 아이템 / 카드를 장착한다.,passive,슬롯 유닛이 아이템 미장착 유닛,,slot_enchant,equip_rule,랜덤 아이템 카드 장착,instant,high,
