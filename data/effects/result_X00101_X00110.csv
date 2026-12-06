@@ -1,6 +1,6 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00101,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,아이템 기본 능력치 보너스
-X00101,2,"아이템 장착시, 장착한 유닛에게 세력 상태를 3턴간 부여한다",on_equip,,,equipped_unit,apply_status,status=세력,n_turns:3,high,
+X00101,2,"아이템 장착시, 장착한 유닛에게 / 세력 상태를 3턴간 부여한다",on_equip,,,equipped_unit,apply_status,status=세력,n_turns:3,high,
 X00101,3,아군 핸드필드에 위치한 자신과 동일한 속성 카드 수 절반(내림)만큼 자신의 AP/HP를 각각 증가시키고,on_status_start,세력 상태 발동 시; 자신의 덱포인트 < 30,,self,modify_stats,"ap=+(동일 속성 아군 핸드필드 카드 수÷2, 내림);hp=+(동일 속성 아군 핸드필드 카드 수÷2, 내림)",while_on_field,medium,덱포인트 30 이상이면 증가수치 각각 1 감소
 X00101,4,자신에게 세력지원 방어기술을 추가로 부여한다,on_status_start,세력 상태 발동 시,,self,grant_skill,skill=세력지원(방어기술),while_on_field,high,
 X00101,5,"자신 파괴시, 아군 핸드필드에 위치한 자신과 동일한 속성 유닛 전체의 AP/HP를 1 증가시킨다",on_destroy,,,all_allies,modify_stats,ap=+1;hp=+1,persistent,high,동일 속성 및 핸드필드 위치 유닛으로 대상 제한
