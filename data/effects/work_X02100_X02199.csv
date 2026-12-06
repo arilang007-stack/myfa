@@ -77,7 +77,7 @@ X02120,2,DC+1,passive,,,equipped_unit,modify_stats,DC=+1,while_equipped,low,DC �
 X02120,3,AP+1/HP+2,passive,상성카드 조건 충족,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,상성효과
 X02121,1,+1 / =1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=1;hp=0,while_equipped,high,
 X02121,2,+15%,passive,,,own_player,modify_coin,coin_rate=+15%,while_equipped,high,
-X02121,3,홀리그리핀 / DP+2,passive,상성카드=홀리그리핀,,ally_field_unit_3,modify_stats,dp=+2,while_on_field,medium,상성효과; 정확한 대상 탐색 기준 미확정
+X02121,3,홀리그리핀에게 DP+2효과를 줍니다,passive,상성카드=홀리그리핀,,ally_field_unit_3,modify_stats,dp=+2,while_on_field,medium,상성효과; 정확한 대상 탐색 기준 미확정
 X02122,1,=4 / 0 / =4,passive,,,equipped_unit,modify_stats,ap=4;dp=0;hp=4,while_equipped,high,
 X02122,2,일반공격기술부여,passive,,,equipped_unit,grant_skill,일반공격,while_equipped,medium,아이템 장착 중 기술 부여
 X02122,3,대교에게 AP/HP+1,passive,상성카드=대교,,ally_field_unit_3,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
