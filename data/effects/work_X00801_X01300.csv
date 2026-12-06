@@ -750,3 +750,36 @@ X01159,1,슬롯 유닛 장착 아이템 파괴,passive,,,self,other,장착 아�
 X01159,2,파괴된 아이템 이름 수가 공체 수치인 독두꺼비를 아군 필드 맨 뒤 소환,passive,,,last_ally_field_unit,create_card,독두꺼비 1장;ap=hp=파괴 아이템 이름 글자 수,instant,medium,복합; 공체 수치 설정
 X01160,1,슬롯 숲속성 유닛 코인 전체 제거,passive,슬롯 유닛이 숲 속성,,self,other,코인 전체 제거,permanent,medium,코인 제거
 X01160,2,제거한 코인 수만큼 슬롯 유닛 AP/HP 증가,passive,슬롯 유닛이 숲 속성,,self,modify_stats,ap=+제거한 코인 수;hp=+제거한 코인 수,persistent,high,
+X01161,1,슬롯 유닛 유지비를 장착 아이템 레벨만큼 영구 제거,passive,슬롯 유닛이 아이템 장착,,self,other,유지비=-(장착 아이템 레벨);최소 유지비 1,permanent,medium,유지비 조작
+X01162,1,슬롯 유닛에게 HP 데미지,passive,,,self,damage,HP damage=abs(슬롯 유닛 레벨-유지비),instant,high,
+X01163,1,슬롯 유닛 ▲,★ 기호 영구 제거,passive,슬롯 유닛에게 ▲ 또는 ★ 기호 존재,,self,other,▲·★ 기호 제거,permanent,medium,기호 조작
+X01163,2,해당 인챈트를 적 1번 슬롯으로 이동,passive,슬롯 유닛에게 ▲ 또는 ★ 기호 존재,,enemy_field_unit_1,move_card,석양의신기루 인첸트→적 1번 슬롯,instant,high,
+X01164,1,아군 적군 필드 유닛 전체 자폭공격기술 부여,passive,인첸트 카드 유지턴=0,,all_units,other,ability=자폭공격,permanent,medium,복합; 양 진영 전체 대상
+X01165,1,슬롯 유닛을 순수한영혼으로 교체,passive,,,self,transform_card,순수한영혼,instant,high,
+X01165,2,슬롯 유닛보다 높은 레벨인 적 필드 유닛1을 순수한영혼으로 교체,passive,적 필드 유닛 레벨>슬롯 유닛 레벨,,enemy_field_unit_1,transform_card,순수한영혼,instant,high,
+X01166,1,슬롯 야수유닛에게 적 필드 유닛1 능력에 따른 공격기술과 방어기술 영구 부여,passive,슬롯 카드가 야수 유닛,,self,other,ability=적 필드 유닛1 능력에 따른 공격·방어 기술,permanent,medium,복합; 상대 능력 기준 기술 선택
+X01167,1,슬롯 위 소속 유닛 AP/HP 3 증가,passive,슬롯 유닛이 위 소속,,self,modify_stats,ap=+3;hp=+3,persistent,high,
+X01167,2,슬롯 유닛 AP에 고정 기호 부여,passive,슬롯 유닛이 위 소속,,self,other,symbol=고정 on AP,permanent,medium,기호 조작
+X01168,1,아군 핸드 빈공간에 맹덕신서 1 생성,passive,슬롯 유닛이 위 소속; 아이템 장착,,ally_hand_unit_one,create_card,맹덕신서 1장,instant,high,
+X01169,1,슬롯 오 소속 유닛 행동불능,passive,슬롯 유닛이 오 소속,,self,apply_status,status=행동불능,instant,high,
+X01169,2,아군 핸드 빈공간에 슬롯 유닛과 동일한 원본 유닛 2 생성,passive,슬롯 유닛이 오 소속,,ally_hand_unit_one,create_card,count=2;card=슬롯 유닛 원본 복사,instant,medium,복사 유닛 원본 유지
+X01170,1,아군 핸드 사모 아이템1 레벨 1 감소,passive,슬롯 유닛이 촉 소속,,ally_hand_unit_1,modify_level,level=-1,permanent,high,
+X01170,2,아군 핸드 빈공간에 사모 아이템 복사 생성,passive,슬롯 유닛이 촉 소속,,ally_hand_unit_one,create_card,사모 아이템 복사 1장,instant,high,
+X01171,1,슬롯 유닛 장착 아이템 공체 수치 영구 1 증가,passive,슬롯 유닛이 촉 소속,,self,modify_stats,item AP=+1;item HP=+1,permanent,medium,아이템 수치 변경
+X01172,1,슬롯 군웅 소속 유닛 AP에 ▲기호 부여,passive,슬롯 유닛이 군웅 소속,,self,other,symbol=▲ on AP,permanent,medium,기호 조작
+X01172,2,슬롯 유닛 코인 수 2 증가,passive,슬롯 유닛이 군웅 소속,,self,other,coin count=+2,permanent,medium,코인 수 조작
+X01173,1,슬롯 오 소속 유닛 파괴,passive,슬롯 유닛이 오 소속,,self,destroy,,instant,high,
+X01173,2,아군 백필드 빈공간에 곤륜 1 소환,passive,슬롯 유닛이 오 소속,,other,create_card,곤륜 1장;location=아군 백필드 빈공간,instant,high,
+X01174,1,슬롯 유닛 소속을 조커로 변경,passive,슬롯 유닛이 조커 소속 아님,,self,other,faction=조커,permanent,medium,소속 변경
+X01174,2,조롱공격 부여 및 C-1,passive,슬롯 유닛이 조커 소속,,self,other,ability=조롱공격;coin=C-1,permanent,medium,복합; 특수능력 및 코인 변경
+X01175,1,슬롯 유닛 상태 모두 제거,passive,슬롯 유닛에게 상태 부여됨,,self,remove_status,보유 상태 전체,instant,high,
+X01175,2,데스 상태 2턴 부여,passive,슬롯 유닛에게 상태 부여됨,,self,apply_status,status=데스;n_turns=2,high,
+X01176,1,슬롯 유닛과 HP 수치가 같은 아군 필드 유닛1 함께 파괴,passive,슬롯 유닛과 HP가 같은 아군 필드 유닛 존재,,self,destroy,,instant,high,
+X01176,2,슬롯 유닛과 HP 수치가 같은 아군 필드 유닛1 함께 파괴,passive,슬롯 유닛과 HP가 같은 아군 필드 유닛 존재,,ally_field_unit_1,destroy,,instant,high,
+X01177,1,슬롯 카드와 동일한 카드 아군 소각장에 1 복사 생성,passive,,,other,create_card,슬롯 카드 복사 1장;location=아군 소각장,instant,high,
+X01178,1,슬롯 야수능력 유닛을 바다의주인N으로 교체,passive,슬롯 유닛 레벨≥2; 야수 능력,,self,transform_card,바다의주인N;status=중급강화+열사;n_turns=3,instant,medium,복합; 상태 2종 동시 부여
+X01179,1,슬롯 마법 레벨 절반(올림)으로 감소,passive,,,self,modify_level,level=현재 레벨 절반 올림,permanent,high,
+X01179,2,슬롯 마법 아군 핸드 빈공간으로 이동,passive,,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈공간,instant,high,
+X01179,3,감소된 레벨만큼 아군 다음턴 생성 무소울 증가,passive,,,own_player,generate_soul,무소울=+감소된 레벨;when=next_turn,instant,high,
+X01180,1,슬롯 플랜트 종족 유닛 체력 증가,passive,슬롯 유닛이 플랜트 종족,,self,modify_stats,hp=+abs(슬롯 유닛 이름 글자 수-아군 핸드 카드1 이름 글자 수),persistent,medium,핸드 카드1 이름 길이 기준
+X01180,2,광분공격 기술 부여,passive,슬롯 유닛이 플랜트 종족,,self,other,ability=광분공격,permanent,medium,특수능력 부여
