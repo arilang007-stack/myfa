@@ -448,3 +448,46 @@ X00999,2,아군 적군 필드 맨 뒤에 동일한 유닛 복사 생성,passive,
 X01000,1,중급 저주 상태 2턴 부여,passive,슬롯 카드가 유닛,,self,apply_status,status=중급저주;n_turns=2,high,
 X01000,2,숨겨진입구 인챈트 아군필드 다음위치 슬롯으로 이동,passive,슬롯 카드가 유닛; 3번 슬롯에서 발동하지 않음,,next_ally_field_unit,move_card,숨겨진입구 인첸트→아군 필드 다음 위치,instant,medium,3슬롯 발동 시 카드 교체로 처리
 X01000,3,슬롯 유닛을 다크스폰으로 교체,passive,슬롯 카드가 유닛; 3번 슬롯에서 발동,,self,transform_card,다크스폰,instant,high,
+X01001,1,슬롯 카드의 레벨만큼 적 소각장 카드 삭제,passive,슬롯 카드가 유닛,,other,other,적 소각장 카드 삭제 수=슬롯 카드 레벨,instant,medium,소각장 삭제는 허용 operation에 없음
+X01001,2,슬롯 카드 행동불능,passive,슬롯 카드가 유닛,,self,apply_status,status=행동불능,instant,high,
+X01001,3,납치장소 인챈트 아군 필드 이전 위치 슬롯으로 이동,passive,슬롯 카드가 유닛; 삭제 실패,,previous_ally_field_unit,move_card,납치장소 인첸트→아군 필드 이전 위치,instant,high,
+X01002,1,슬롯 카드 레벨 영구히 1 감소,passive,슬롯 카드가 불 속성,,self,modify_level,level=-1,permanent,high,
+X01002,2,슬롯 카드 아군 핸드 빈 공간으로 이동,passive,슬롯 카드가 불 속성,,ally_hand_unit_one,move_card,슬롯 카드→아군 핸드 빈 공간,instant,high,
+X01002,3,이동한 카드 레벨 절반(올림)만큼 아군 필드 유닛 전체 공체 증가,passive,슬롯 카드가 불 속성,,all_allies,modify_stats,ap=+(이동 카드 레벨 절반 올림);hp=+(이동 카드 레벨 절반 올림),persistent,medium,복합; 공체 증가
+X01003,1,약탈상태 부여,passive,슬롯 유닛이 물 속성 장비 능력,,self,apply_status,status=약탈;n_turns=인첸트 유지턴,high,
+X01004,1,슬롯 물 속성 마법 카드 파괴,passive,슬롯 카드가 물 속성 마법,,self,destroy,,instant,high,
+X01004,2,아군 필드 물 속성 유닛1,2와 적 필드 유닛1에게 해적선깃발 아이템 장착,passive,슬롯 카드가 물 속성 마법,,other,other,item=해적선깃발;targets=아군 물 속성 유닛 1,2 및 적 필드 유닛1,while_equipped,medium,복합; 세 대상에 각각 아이템 장착
+X01005,1,슬롯 유닛과 동일 능력의 아군 적군 필드 유닛 전체 행동불능,passive,슬롯 카드가 숲 속성 유닛,,all_units,apply_status,status=행동불능,instant,medium,능력 일치 대상만
+X01005,2,행동불능된 아군 적군 필드 유닛 수만큼 아군 다음턴 생성 무소울 증가,passive,슬롯 카드가 숲 속성 유닛,,own_player,generate_soul,무소울=+행동불능된 아군 유닛 수;when=next_turn,instant,high,
+X01005,3,행동불능된 아군 적군 필드 유닛 수만큼 적군 다음턴 생성 무소울 증가,passive,슬롯 카드가 숲 속성 유닛,,enemy_player,generate_soul,무소울=+행동불능된 적군 유닛 수;when=next_turn,instant,high,
+X01006,1,슬롯 숲 속성 마법 아군 핸드 빈공간으로 이동,passive,슬롯 카드가 숲 속성 마법,,ally_hand_unit_one,move_card,슬롯 마법→아군 핸드 빈공간,instant,high,
+X01006,2,이동한 마법 레벨 이하인 적 필드 유닛 AP/DP=0,passive,슬롯 카드가 숲 속성 마법,,all_enemies, set_stats,ap=0;dp=0,permanent,medium,대상은 이동한 마법 레벨 이하
+X01006,3,아군 필드 숲 속성 유닛 AP=0; DP=3,passive,슬롯 카드가 숲 속성 마법,,all_allies,set_stats,ap=0;dp=3,permanent,medium,숲 속성 유닛 대상
+X01007,1,슬롯 금속 카드 파괴,passive,슬롯 카드가 금속,,self,destroy,,instant,high,
+X01007,2,파괴된 카드 레벨과 이름수 합만큼 아군 다음턴 무소울 생성,passive,슬롯 카드가 금속,,own_player,generate_soul,무소울=+(파괴 카드 레벨+이름 글자 수);when=next_turn,instant,high,
+X01008,1,능력에 따라 지정된 상태 3턴 부여,passive,슬롯 카드가 유닛; 장비능력,,self,apply_status,status=상급생명회복;n_turns=3,high,
+X01008,2,능력에 따라 지정된 상태 3턴 부여,passive,슬롯 카드가 유닛; 마법능력,,self,apply_status,status=중급강화;n_turns=3,high,
+X01008,3,능력에 따라 지정된 상태 3턴 부여,passive,슬롯 카드가 유닛; 야수능력,,self,apply_status,status=하급중독;n_turns=3,high,
+X01008,4,신전내부 인첸트 적 필드 2번 슬롯으로 이동,passive,슬롯 카드가 유닛; 장비·마법·야수 능력,,enemy_field_unit_2,move_card,신전내부 인첸트→적 필드 2번 슬롯,instant,high,
+X01009,1,슬롯 유닛 공방체+1,passive,슬롯 카드가 유닛,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
+X01009,2,슬롯 마법 파괴,passive,슬롯 카드가 마법,,self,destroy,,instant,high,
+X01009,3,파괴된 마법 레벨과 홀짝이 같은 아군 적군 필드 유닛 행동불능,passive,슬롯 카드가 마법; 유닛 레벨과 파괴된 마법 레벨 홀짝 동일,,all_units,apply_status,status=행동불능,instant,medium,대상 유닛 레벨 조건
+X01010,1,부여된 상태 모두 제거,passive,슬롯 카드가 유닛,,self,remove_status,보유 상태 전체,instant,high,
+X01010,2,제거된 상태 수만큼 아군 필드 유닛 전체 공체 증가,passive,슬롯 카드가 유닛,,all_allies,modify_stats,ap=+(제거 상태 수);hp=+(제거 상태 수),persistent,medium,복합; 상태 제거 수 연동
+X01011,1,아군 적군 핸드 카드 교체,passive,슬롯 카드가 마법,,other,transform_card,앞에서부터 마법 레벨 절반 올림 수만큼 양측 핸드 카드→페메즈의조언;소울=모두 NCS,instant,medium,복합; 아군·적군 핸드에서 순서대로
+X01012,1,슬롯 카드 파괴,passive,,,self,destroy,,instant,high,
+X01012,2,배틀프리스트N 유닛 소환,passive,,,all_ally_empty_slots,create_card,count=파괴된 카드 레벨 절반 올림;card=배틀프리스트N,instant,high,
+X01012,3,소환된 유닛 수×5 만큼 아군 소각장 카드 소각,passive,,,other,other,아군 소각장 삭제 수=소환된 유닛 수x5,instant,medium,소각장 카드 삭제 동작
+X01013,1,다크펜던트를 장착한 해골마법사 유닛으로 교체,passive,슬롯 유닛이 암흑 속성,,self,transform_card,해골마법사;item=다크펜던트,instant,high,
+X01014,1,데스와이번 유닛으로 교체,passive,슬롯 유닛이 암흑 속성 마법 유닛; 아군 백필드 지형 1 파괴 가능,,self,transform_card,데스와이번;level=현재 턴 십의자리+1;소울=모두 암흑,instant,medium,복합; 레벨·소울 설정
+X01014,2,아군 백필드 지형1 파괴,passive,슬롯 유닛이 암흑 속성 마법 유닛,,other,destroy,아군 백필드 지형 1,instant,high,
+X01015,1,적 필드 유닛1 HP 감소,passive,슬롯 유닛이 불 속성 장비 유닛,,enemy_field_unit_1,modify_stats,hp=-(슬롯 유닛 유지비),persistent,high,
+X01016,1,슬롯 유닛을 지정 마법카드로 교체,passive,슬롯 유닛이 불 속성 마법 유닛,,self,transform_card,레벨1~2=파이어볼;3~4=파이어링;5+=불소나기;status=행동불능,instant,medium,레벨 구간별 카드 변환
+X01017,1,슬롯 유닛 행동불능,passive,슬롯 유닛이 위자드 소속,,self,apply_status,status=행동불능,instant,high,
+X01017,2,아군 필드 위자드 소속 유닛 전체 AP 증가,passive,슬롯 유닛이 위자드 소속,,all_allies,modify_stats,ap=+(슬롯 유닛 레벨),persistent,high,
+X01018,1,아군 필드 유닛1 AP/DP 감소,passive,슬롯 마법 카드,,ally_field_unit_1,modify_stats,ap=-(슬롯 마법 레벨);dp=-(슬롯 마법 레벨),persistent,high,
+X01018,2,아군 필드 유닛2 AP 감소,passive,슬롯 마법 카드,,ally_field_unit_2,modify_stats,ap=-(슬롯 마법 레벨),persistent,high,
+X01019,1,슬롯 버드 종족 유닛 아군 핸드 빈공간으로 이동,passive,슬롯 유닛이 버드 종족,,ally_hand_unit_one,move_card,슬롯 유닛→아군 핸드 빈공간,instant,high,
+X01019,2,해칭박버드 유닛 아군 필드 맨 앞 소환,passive,슬롯 유닛이 버드 종족,,first_ally_field_unit,create_card,해칭박버드 1장,instant,high,
+X01020,1,슬롯 숲속성 유닛 코인 기호를 +로 영구 변경,passive,슬롯 카드가 숲 속성 유닛,,self,other,=·× 코인 기호→+,permanent,medium,복합; 기호 조작
+X01020,2,솔생성 공격기술 영구 부여,passive,슬롯 카드가 숲 속성 유닛,,self,other,ability=솔생성,permanent,medium,특수능력 부여
