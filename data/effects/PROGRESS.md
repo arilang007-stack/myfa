@@ -155,7 +155,7 @@
 - medium: 74
 - low: 1
 - 자체 점검: Python 미실행. JavaScript quote-aware CSV 파싱으로 입력 ID 100개 전부 포함, 12열 고정, 허용 trigger/target/operation/duration, other/unknown 10% 이하 확인.
-- source_span: 각 행에 해당 effect_id의 원본 효과문 전체를 글자 그대로 복사(괄호 포함). 복합 효과는 가능한 별도 행으로 분리.
+- source_span: 각 행에 해당 effect_id의 원본 효과문 전체를 글자 그대로 복사(괄호 포함). 재검증 결과 원문 불일치 0건. 복합 효과는 가능한 별도 행으로 분리.
 - 불확실 항목:
 - X00508: 적 필드 3번 슬롯 대상은 전용 target 값이 없어 other로 분류했습니다.
 - X00514: 적 핸드의 종류가 같은 카드 전체에 적용되는지, 최대 대상 수가 별도 있는지 확인이 필요합니다.
