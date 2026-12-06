@@ -401,7 +401,7 @@ X01797,1,▲3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=▲3;dp=+1;hp=+1
 X01798,1,+1 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,
 X01798,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X01798,3,매직인크리스부여,passive,,,equipped_unit,grant_skill,skill=매직인크리스,while_equipped,high,
-X01798,4,적1 파괴시 상대 핸드 마법의 소환소울을 1 무소울 증가시킨다,on_kill,적 1 파괴; 상대 핸드의 마법,,other,other,magic_summon_soul=+1;type=무소울,persistent,medium,상대 핸드의 마법 카드 전체의 소환 소울을 무소울 1 증가. 대응 operation enum 없음
+X01798,4,상대 핸드 마법의 소환소울을 1 무소울 증가시킨다,on_kill,적 1 파괴; 상대 핸드의 마법,,other,other,magic_summon_soul=+1;type=무소울,persistent,medium,적 1 파괴 시 발동. 상대 핸드의 마법 카드 소환소울을 무소울 1 증가시키는 동작이며 전용 operation enum이 없어 other로 보류
 X01799,1,-1 / +3 / +1,passive,,,equipped_unit,modify_stats,ap=-1;dp=+3;hp=+1,while_equipped,high,
 X01799,2,HC-1,passive,,,equipped_unit,other,HC=-1,while_equipped,low,HC 의미 미확정
 X01760,1,▲4 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=▲4;dp=▲2;hp=0,while_equipped,high,
