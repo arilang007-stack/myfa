@@ -113,7 +113,7 @@ X02027,2,타임어택기술부여,passive,,,equipped_unit,grant_skill,skill=타�
 X02027,3,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,,self,set_attack_power,AP=Turn의 1의 자리수,this_attack,medium,
 X02028,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
 X02028,2,솔생성능력부여,passive,,,equipped_unit,grant_skill,skill=솔생성,while_equipped,high,
-X02028,3,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,자신의 속성 소울=1;when=next_turn,instant,high,다음 턴에 속성 소울 생성
+X02028,3,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신의 속성;count=1;when=next_turn,instant,high,다음 턴에 속성 소울 생성
 X02029,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02029,2,기술봉쇄공격부여,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,
 X02029,3,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,persistent,high,
@@ -122,7 +122,7 @@ X02030,1,+1 / 0 / =4,passive,,,equipped_unit,modify_stats,ap=+1;dp=0,while_equip
 X02030,2,=4,passive,,,equipped_unit,set_stats,hp=4,while_equipped,high,
 X02030,3,HC+1,passive,,,equipped_unit,modify_stats,HC=+1,while_equipped,low,HC 약어 의미 미확정. 원문 수치만 보존.
 X02030,4,연합공격기술부여,passive,,,equipped_unit,grant_skill,skill=연합공격,while_equipped,high,
-X02030,5,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 유닛 수,this_attack,medium,자신과 동일한 능력의 아군 유닛 수만큼 추가 데미지
+X02030,5,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 유닛 수,this_attack,medium,동일한 능력 유닛 수만큼 추가 데미지. 자신 포함 여부는 원문만으로 불명.
 X02031,1,=7 / 0 / =7,passive,,,equipped_unit,set_stats,ap=7;hp=7,while_equipped,high,
 X02032,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
 X02032,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
