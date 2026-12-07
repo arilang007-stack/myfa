@@ -2240,3 +2240,21 @@
 - 의미 확정된 149행만 정식 master 반영. master 6997행/2474 IDs → 7146행/2573 IDs.
 - 다음 작업 지점 X04260–X04359. 전체 승인 범위 X04060–X04559 안에서 계속 진행.
 - 작업 브랜치 chatgpt-workspace만 수정, main 읽기 전용.
+
+
+## X04260–X04359 3차 내부 배치 완료 (2026-12-08)
+- 원문 효과 ID 100/100 분석, 전체 동작 행 159개.
+- 필수 검사 통과:
+  1. 승인 범위 ID 100개 전체 포함, 누락/범위 밖 ID 0.
+  2. 헤더 일치 및 12열 오류 0.
+  3. trigger/target/operation 허용값 위반 0.
+  4. duration 형식 위반 0, none 외 빈 duration 0.
+  5. source_span 원문 대조 불일치 0, effect_id 내 source_span 중복 0, 35자 초과 원문 전체 복사 0.
+  6. other/unknown 포함 행 15/159=9.43%, 10% 이하. operation other/unknown 1행.
+  7. effect_id+effect_no 중복 0, effect_no 순번 오류 0, 기존 master 키 충돌 0.
+  8. 원문 100개와 분류 159행 수동 의미 검토 완료.
+- 결과 CSV result_X04260_X04359.csv 159행 저장.
+- low confidence 1행 X04270-1은 정식 master에서 제외하고 review_X04260_X04359.md에 보류. 나머지 158행 정식 master에 반영.
+- master 7146행/2573 IDs → 7304행/2672 IDs.
+- 다음 작업 지점 X04360–X04459. 전체 승인 범위 X04060–X04559 안에서 계속 진행.
+- 작업 브랜치 chatgpt-workspace만 수정, main 읽기 전용.
