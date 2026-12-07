@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03460,1,적군 맨 뒤 유닛이 lv 5 이상이면 순수한영혼으로 교체한다,activated,적군 맨 뒤 유닛 레벨≥5,,last_enemy_field_unit,transform_card,card=순수한영혼,persistent,high,
+X03461,1,필드 아군 마법능력 유닛 1의 Lv만큼 적군 유닛 1에게 HP 데미지를 준다,activated,,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 마법능력 유닛1 레벨,instant,high,
+X03462,1,아이템 미착용 적 유닛 각각 자신의 킬수x2만큼 AP/HP를 감소 시킨후,activated,아이템 미착용,,all_enemies,modify_stats,ap/hp=-(각 대상 자신의 킬 수×2),instant,high,
+X03462,2,적 킬수 = 0,activated,앞 단계 효과 적용 후,,all_enemies,set_stats,kill=0;target=아이템 미착용 적 유닛,instant,high,
+X03463,1,적 마법1 다음 유닛1 파괴,activated,,,next_enemy_field_unit,destroy,,instant,high,적 필드 마법1 다음 위치의 적 유닛1
+X03463,2,"아군 핸드에 ""사신"" 이름이 포함된 마법이 존재하면 적 필드 마법은 아군 핸드 유닛1의 레벨 홀짝에 따라 사신홀수베기 또는 사신짝수베기로 변경",activated,아군 핸드에 이름에 사신이 포함된 마법 존재; 아군 핸드 유닛1 레벨 홀짝,,slot_card,transform_card,card=레벨 홀짝에 따라 사신홀수베기 또는 사신짝수베기;target=적 필드 마법1,persistent,medium,"능력 규칙 설명의 예시: 핸드 유닛1 레벨 1이면 사신짝수베기, 2이면 사신홀수베기"
+X03463,3,아군 핸드 카드1 파괴,activated,앞 단계 조건 충족,,,ally_hand_card_one,destroy,target=아군 핸드 카드1,instant,medium
+X03464,1,아군 필드 빈공간만큼 아군 소각장 카드 삭제,activated,,,ally_discard_pile,discard_card,count=아군 필드 빈 공간 수;from=아군 소각장 카드,instant,high,
+X03464,2,삭제 수로 아군 필드 유닛 전체 AP/HP 증가한다,activated,앞 단계에서 실제 삭제한 카드 수,,all_allies,modify_stats,ap/hp=+실제 삭제 수,persistent,high,
+X03465,1,턴의 일의 자리와 같은 lv 인 적군 유닛 전체는 어떨트베이비로 교체된다,activated,적군 유닛 레벨=현재 턴 수의 일의 자리 숫자,,all_enemies,transform_card,card=어덜트베이비,persistent,high,
+X03466,1,적 아이템미착용 유닛은 각각 DP의 2배만큼 각각 DP/HP 가 감소한다,activated,아이템 미착용,,all_enemies,modify_stats,dp/hp=-(각 대상 자신의 DP×2),instant,high,
+X03467,1,아군 유닛 전체 적군 킬수의 총 합만큼 AP가 상승한다,activated,,,all_allies,modify_stats,ap=+(적군 필드 전체 킬 수 합),persistent,high,
+X03468,1,적 유닛 전체 각각 자신의 킬수만큼 AP/DP 감소,activated,,,all_enemies,modify_stats,ap/dp=-(각 대상 자신의 킬 수),instant,high,
+X03469,1,아군 필드 빈공간만큼 다음 위치에 눈보라를 생성,activated,,,ally_empty_slot,create_card,card=눈보라;count=아군 필드 빈 공간 수;destination=각 빈 공간의 다음 위치,instant,medium,생성 위치가 각 빈 슬롯인지 그 뒤인지 원문만으로 다소 불명확
+X03470,1,적군 백필드 6~10번째 지형 중 맨뒤 지형 두 장은 파도지대로 변환,activated,적군 백필드 6~10번째 지형 중 뒤쪽 2장,,enemy_backfield_terrain,transform_card,card=파도지대;count=2;scope=6~10번째 지형 중 맨 뒤 2장,persistent,high,
+X03471,1,적군 전체 유닛은 각각 lv 이 각각의 AP로 되고,activated,,,all_enemies,set_stats,ap=각 대상 자신의 레벨,persistent,high,
+X03471,2,* 부여,activated,,,all_enemies,set_symbol,ap_symbol=*,persistent,medium,* 기호가 AP에 부여되는 것으로 해석
+X03472,1,아군 야수 능력수만큼 야수 능력 유닛 DP 증가,activated,,,all_allies,modify_stats,dp=+(아군 야수 능력 보유 유닛 수);condition=야수 능력 보유,persistent,high,
+X03472,2,돌진공격기술을 부여한다,activated,앞 단계의 야수 능력 유닛,,all_allies,grant_skill,skill=돌진공격;condition=야수 능력 보유,persistent,high,
+X03473,1,적군 유닛중 같은 유닛이 2장 이상이면 해당유닛 1을 제외한 동일 유닛 모두 파괴,activated,동일한 유닛 카드가 적군 필드에 2장 이상,,all_enemies,destroy,targets=중복된 동일 유닛 중 1장을 제외한 나머지,instant,medium,어느 한 장을 남길지 선택 순서가 원문에 없음
+X03474,1,아군 맨 앞 지형 핸드로 이동,activated,,,ally_backfield_terrain,move_card,count=1;from=아군 백필드 맨 앞 지형;to=아군 핸드,instant,high,
+X03474,2,아군 LP 3 증가,activated,,,own_player,modify_lp,lp=+3,instant,high,LP는 Land Point
+X03475,1,아군 아이템 착용 유닛은 행동가능 상태가 된다,activated,아이템 착용,,all_allies,remove_status,status=행동불능,instant,medium,행동가능 상태를 행동불능 상태 제거로 표현
+X03476,1,아군 핸드아이템 한장 파괴,activated,,,ally_hand_card_one,destroy,target=아군 핸드 아이템 카드1,instant,high,
+X03476,2,아군 유니트에게 롱소드를 장착시킨다,activated,,,other,equip_card,card=롱소드;target=아군 유닛,while_equipped,low,장착 대상 유닛의 선택 규칙이 원문에 없음
+X03477,1,아군 적군 필드 각각 비교하여 코인이 적은 쪽은 행동불능이된다,activated,,,other,apply_status,status=행동불능;condition=양측 필드 코인 수 비교 후 코인이 적은 진영,persistent,low,진영별 코인 합계인지 각 유닛별 비교인지 불명확
+X03478,1,아군 아이템 장착 유니트는 HP에 *를 부여한다,activated,아이템 장착,,all_allies,set_symbol,hp_symbol=*,persistent,high,
+X03479,1,적군 유닛 전체 lv 2 증가,activated,,,all_enemies,modify_level,level=+2,persistent,high,
+X03479,2,AP 2 / DP 1 감소,activated,,,all_enemies,modify_stats,ap=-2;dp=-1,persistent,high,
