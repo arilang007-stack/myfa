@@ -75,8 +75,8 @@ X04309,1,"아군 필드 유닛 1이 아이템을 장착하지 않았고, AP가 �
 X04309,2,장착된 아이템을 아군 유닛 1에게 이동한다.,activated,앞 단계 조건 충족,,equipped_unit,move_card,source=적군 필드 아이템 장착 유닛1의 아이템;destination=아군 필드 유닛1,instant,high,조건 충족 시 적군 필드 아이템 장착 유닛1의 아이템을 아군 필드 유닛1로 이동.
 X04310,1,아군 백필드 맨 뒤 지형1파괴.,activated,,,ally_backfield_terrain,destroy,selection=아군 백필드 맨 뒤 지형1,instant,high,아군 백필드 맨 뒤 지형1 파괴.
 X04310,2,파괴된 지형 이름수와 동일한 이름수의 핸드 유닛1을 필드 맨 뒤에행동가능으로 소환.,activated,아군 핸드 유닛 이름 글자 수=파괴된 지형 이름 글자 수,,last_ally_field_unit,move_card,source=조건에 맞는 아군 핸드 유닛1;destination=아군 필드 맨 뒤;status=행동가능,instant,high,파괴한 지형의 이름 글자 수와 같은 아군 핸드 유닛1을 필드 맨 뒤에 행동 가능한 상태로 이동.
-X04311,1,"적 필드 유닛 1, 2의 AP가턴의 일의 자리 이하이고,",activated,적군 필드 유닛1·2 AP≤턴 일의 자리 수,,enemy_field_unit_1,destroy,target=적군 필드 유닛1,instant,high,적군 필드 유닛1·2의 AP가 턴 일의 자리 이하인 조건을 만족하면 첫 번째 유닛 파괴.
-X04311,2,DP가 턴의 십의 자리 이하이면 파괴된다.,activated,적군 필드 유닛1·2 DP≤턴 십의 자리 수;앞 단계 AP 조건 충족,,enemy_field_unit_2,destroy,target=적군 필드 유닛2,instant,high,적군 필드 유닛1·2의 DP가 턴 십의 자리 이하이면 두 번째 유닛 파괴.
+X04311,1,"적 필드 유닛 1, 2의 AP가턴의 일의 자리 이하이고,",activated,적군 필드 유닛1·2 AP≤턴 일의 자리 수;적군 필드 유닛1·2 DP≤턴 십의 자리 수,,enemy_field_unit_1,destroy,target=적군 필드 유닛1,instant,high,적군 필드 유닛1·2의 AP가 턴 일의 자리 이하인 조건을 만족하면 첫 번째 유닛 파괴.
+X04311,2,DP가 턴의 십의 자리 이하이면 파괴된다.,activated,적군 필드 유닛1·2 AP≤턴 일의 자리 수;적군 필드 유닛1·2 DP≤턴 십의 자리 수,,enemy_field_unit_2,destroy,target=적군 필드 유닛2,instant,high,적군 필드 유닛1·2의 DP가 턴 십의 자리 이하이면 두 번째 유닛 파괴.
 X04312,1,"아군 백필드 지형수가 적백필드 지형수보다 적을경우, 그 차이만큼 아군LP가 증가하고",activated,아군 백필드 지형 수<적군 백필드 지형 수,,own_player,modify_lp,lp=+(적군 백필드 지형 수-아군 백필드 지형 수),instant,high,아군 백필드 지형 수가 적으면 차이만큼 아군 LP 증가.
 X04312,2,아군 핸드카드 1을 기암절벽으로 교체한다.,activated,아군 백필드 지형 수<적군 백필드 지형 수,,ally_hand_card_one,transform_card,replacement=기암절벽,instant,high,같은 조건에서 아군 핸드 카드1을 기암절벽으로 교체.
 X04313,1,아군 짝수번째 유닛과,activated,,,all_allies,apply_status,status=행동불능;filter=아군 필드 짝수번째 유닛,n_turns:1,high,아군 필드 짝수 번째 유닛 전체 행동불능.
