@@ -6374,6 +6374,7 @@ X03804,2,짝수면 / 적군 전체 코인 50% 감소.,activated,아군·적군 �
 X03805,1,각자의 소각장 / 맨 아래부터의 마법 카드 / 와차례대로 교체된다.,activated,아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응,,other,other,action=각 진영 핸드 지형 카드를 해당 진영 소각장 맨 아래부터 마법 카드와 교체,instant,low,"교체가 카드 이동/서로 교환 중 어느 방식인지, 소각장 마법이 없거나 수가 부족할 때 처리 불명확"
 X03806,1,아군 유닛 전체 레벨 합으 / 로 적군 첫번째 유닛부터 / 공/방/체 단계별 데미지.,activated,피해량=아군 필드 유닛 전체 레벨 합;적군 1부터 순서대로,,all_enemies,deal_damage,damage=아군 필드 유닛 레벨 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해의 세부 산식 및 중단 조건은 원문에 없음
 X03806,2,아군 유닛 각각 자신 속성 / 의 1레벨이 된다.,activated,아군 필드 유닛 전체,,all_allies,modify_level,level=1;affiliation=각 유닛 자신의 속성,persistent,low,레벨을 1로 설정하는 것 외에 카드 자체/종족 변경 여부는 불명확
+X03807,1,HP에 +부여,activated,아군 필드 맨 뒤 유닛의 킬 수=해당 유닛 레벨,,last_ally_field_unit,modify_stats,hp=+,persistent,low,HP 증가 동작은 명시되어 있으나 증가 수치는 원문에 없음
 X03808,1,자신 핸드의 유닛 수만큼 / HP가 감소한다.,activated,각 유닛 소유자의 핸드 유닛 수,,other,modify_stats,hp=-(각 소유자 핸드 유닛 수),persistent,medium,아군·적군 필드 전체에 각 소유자의 핸드 유닛 수를 적용
 X03809,1,"적 필드 최고 레벨 유닛1 / 이 7레벨 이상이면 스켈 / 톤으로 교체,",activated,적군 필드 최고 레벨 유닛 1의 레벨≥7,,enemy_field_unit_1,transform_card,card=스켈톤,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
 X03809,2,6레벨 이하 / 면 그레이브가드로 교체.,activated,적군 필드 최고 레벨 유닛 1의 레벨≤6,,enemy_field_unit_1,transform_card,card=그레이브가드,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
