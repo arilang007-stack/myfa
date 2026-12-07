@@ -21,15 +21,16 @@ X03847,1,아군 백필드 지형을 2개까 / 지 파괴한 후,activated,아군
 X03847,2,파괴한 지형 / 의 이름수 합 +2만큼 적 필 / 드 유닛 1부터 방체 단계별 / 데미지를 준다.,activated,피해량=파괴한 아군 지형 이름 글자 수 합+2;적군 1부터,,all_enemies,deal_damage,damage=파괴한 지형 이름수 합+2;order=DP→HP;start=적군 1,instant,medium,파괴한 지형이 0장일 때 피해량 2로 보는지 원문만으로 확정 불가
 X03848,1,"적군 1,2 유닛 AP와 HP의 / 차이가 1이하인 유닛은 / AP=0이 되고",activated,적군 필드 유닛 1·2;abs(AP-HP)≤1,,other,set_stats,ap=0,persistent,medium,공격력과 체력 차이는 절댓값으로 해석
 X03848,2,차이가 2이 / 상인 유닛은 AP/2가 된다.,activated,적군 필드 유닛 1·2;abs(AP-HP)≥2,,other,set_stats,ap=floor(현재 AP/2),persistent,medium,공격력과 체력 차이는 절댓값으로 해석;AP/2의 소수 처리 원문 미기재
-X03849,1,적군 일반공격기술인 유니 / 트에게 자폭공격기술 부여.,activated,적군 필드 일반공격 기술 보유 유닛 전체,,all_enemies,grant_skill,skill=자폭공격,persistent,high,
-X03850,1,아군 필드 유닛이 2이상일 / 때 적 필드 맨 뒤 유닛1을 / 파괴한다.,activated,아군 필드 유닛 수≥2,,last_enemy_field_unit,destroy,,instant,high,
-X03851,1,아군 장비/마법 유니트 1 / 에게 변이 상태를 부여한다 / (아이템 유지),activated,아군 필드 장비/마법 능력 유닛 1,,ally_field_unit_1,apply_status,status=변이;item=유지,n_turns:1,medium,"상태 기간이 별도 수치로 명시되지 않아 사용자 기본 규칙 1턴 적용;상태 설명에 따라 턴마다 다른 유닛 카드로 변이, 종료 후 마지막 변이 유지"
-X03852,1,아군과 적군 필드 유닛수의 / 합으로 아군 적군 핸드 / 유닛 전체 HP 데미지.,activated,피해량=아군·적군 필드 유닛 수 합,,other,deal_damage,hp_damage=아군·적군 필드 유닛 수 합;target=양 진영 핸드 유닛 전체,instant,medium,아군·적군 핸드 유닛 전체 대상
-X03853,1,"아군 적군 7,8 lv 모두 파괴.",activated,양 진영 필드 유닛 중 레벨 7 또는 8,,other,destroy,"condition=level in {7,8}",instant,high,
-X03854,1,"적군 야수 유닛의 수만큼 / 아군 맨 뒤에 ""함정"" 생성.",activated,생성 수=적군 필드 야수 능력 유닛 수,,own_player,create_card,card=함정;count=적군 야수 유닛 수;destination=아군 필드 맨 뒤,instant,high,맨 뒤 소환
-X03855,1,"아군 1을 제외한 아군 유니 / 트의 DP합으로 적군 1, 2의 / 공/방을 감소시킨다.",activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합;대상=적군 필드 유닛 1·2,,other,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
-X03856,1,적군 필드에 유니트가 둘 / 이상 존재하면 적 최고레벨 / 유니트를 덱으로 보낸다.,activated,적군 필드 유닛 수≥2;최고 레벨 동률이면 앞쪽 우선,,enemy_field_unit_1,move_card,destination=적군 덱,instant,high,
+X03849,1,자폭공격기술 부여.,activated,적군 필드 일반공격 기술 보유 유닛 전체,,all_enemies,grant_skill,skill=자폭공격,persistent,high,
+X03850,1,적 필드 맨 뒤 유닛1을 / 파괴한다.,activated,아군 필드 유닛 수≥2,,last_enemy_field_unit,destroy,,instant,high,
+X03851,1,변이 상태를 부여한다 / (아이템 유지),activated,아군 필드 장비/마법 능력 유닛 1,,ally_field_unit_1,apply_status,status=변이;item=유지,n_turns:1,medium,"상태 기간이 별도 수치로 명시되지 않아 사용자 기본 규칙 1턴 적용;상태 설명에 따라 턴마다 다른 유닛 카드로 변이, 종료 후 마지막 변이 유지"
+X03852,1,유닛 전체 HP 데미지.,activated,피해량=아군·적군 필드 유닛 수 합,,other,deal_damage,hp_damage=아군·적군 필드 유닛 수 합;target=양 진영 핸드 유닛 전체,instant,medium,아군·적군 핸드 유닛 전체 대상
+X03853,1,"7,8 lv 모두 파괴.",activated,양 진영 필드 유닛 중 레벨 7 또는 8,,other,destroy,"condition=level in {7,8}",instant,high,
+X03854,1,"아군 맨 뒤에 ""함정"" 생성.",activated,생성 수=적군 필드 야수 능력 유닛 수,,own_player,create_card,card=함정;count=적군 야수 유닛 수;destination=아군 필드 맨 뒤,instant,high,맨 뒤 소환
+X03855,1,"적군 1,",activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_1,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
+X03855,2,2의 / 공/방을 감소시킨다.,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_2,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
+X03856,1,적 최고레벨 / 유니트를 덱으로 보낸다.,activated,적군 필드 유닛 수≥2;최고 레벨 동률이면 앞쪽 우선,,all_enemies,move_card,destination=적군 덱,instant,high,
 X03857,1,적 장비 유니트 AP=*0,activated,적군 필드 장비 능력 유닛 전체,,all_enemies,other,ap=*0,persistent,low,원문 '*0'의 별표 의미가 불명확하여 수치 0 설정으로 확정하지 않음
-X03858,1,행동불능된 아군적군 유니 / 트 중 코인이 뜨지 않은 / 유닛은 모두 파괴된다.,activated,양 진영 필드 유닛 중 행동불능 상태이고 코인이 뜨지 않은 유닛,,other,destroy,,instant,high,
-X03859,1,아군 핸드 유닛 1의 AP로 / 적군 필드 유닛 1 AP/HP / 감소.,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 유닛 1 AP),persistent,high,
-X03859,2,아군 핸드 유닛 1의 AP로 / 적군 필드 유닛 1 AP/HP / 감소.,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-(아군 핸드 유닛 1 AP),persistent,high,
+X03858,1,코인이 뜨지 않은 / 유닛은 모두 파괴된다.,activated,양 진영 필드 유닛 중 행동불능 상태이고 코인이 뜨지 않은 유닛,,other,destroy,,instant,high,
+X03859,1,적군 필드 유닛 1 AP,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 유닛 1 AP),persistent,high,
+X03859,2,HP / 감소.,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-(아군 핸드 유닛 1 AP),persistent,high,
