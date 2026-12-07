@@ -9,7 +9,7 @@ X04003,1,"남은 암흑 소울만큼 아군 / 유닛 1,",activated,증가량=아
 X04003,2,2 AP 증가.,activated,증가량=아군 남은 암흑 소울,,ally_field_unit_2,modify_stats,ap=+(아군 남은 암흑 소울),persistent,medium,
 X04003,3,"적군 남은 무소울만큼 적군 / 유닛 1,",activated,감소량=적군 남은 무소울,,enemy_field_unit_1,modify_stats,hp=-(적군 남은 무소울),persistent,medium,적군 유닛 1·2 각각 적용
 X04003,4,2 HP 감소,activated,감소량=적군 남은 무소울,,enemy_field_unit_2,modify_stats,hp=-(적군 남은 무소울),persistent,medium,
-X04004,1,"적군 1, 3, 5번 필드에 있는 / 유니트 카드는 각각 슬롯번 / 호의 2배 데미지를 받는다.",activated,적군 슬롯 1·3·5 유닛;피해량=각 슬롯 번호×2,,slot_unit,deal_damage,damage=slot_number×2;slots=1,3,5,instant,high,슬롯 번호별 개별 피해
+X04004,1,"적군 1, 3, 5번 필드에 있는 / 유니트 카드는 각각 슬롯번 / 호의 2배 데미지를 받는다.",activated,적군 슬롯 1·3·5 유닛;피해량=각 슬롯 번호×2,,slot_unit,deal_damage,"damage=slot_number×2;slots=1,3,5",instant,high,슬롯 번호별 개별 피해
 X04004,2,해당 유니트는 DP=0.,activated,앞 단계 슬롯 1·3·5 유닛,,slot_unit,set_stats,"dp=0;slots=1,3,5",persistent,high,
 X04006,1,아이템 착용한 아군 유닛1 / Lv과 아이템 Lv을 더한 수 / 치로 적 1부터 방체 단계별 / 데미지.,activated,아군 필드 유닛 1 아이템 장착;피해량=유닛 레벨+아이템 레벨,,enemy_field_unit_1,deal_damage,damage=아군 유닛 레벨+장착 아이템 레벨;order=DP→HP,instant,high,
 X04006,2,해당 아이템 파괴.,activated,앞 단계 아군 필드 유닛 1의 장착 아이템,,equipped_unit,destroy,,instant,high,
