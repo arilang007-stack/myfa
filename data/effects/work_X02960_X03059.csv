@@ -61,3 +61,38 @@ X02996,1,아군핸드 빈공간에 진흙 / 거인상 카드를 소환한다.,ac
 X02997,1,아군 유닛수만큼 다음턴에 / 금속소울을 생성한다.,turn_start,다음 턴,,own_player,generate_soul,type=금속소울;count=아군 유닛 수;when=next_turn,instant,high,금속소울 1개는 금속유소울 1 + 무소울 1 생성
 X02998,1,적군 야수 유닛수만큼 아군 / 남은 공간에 퓨리울프 소환,activated,적군 야수 유닛 수; 아군 필드 빈 공간,,ally_empty_slot,create_card,"card=퓨리울프;count=min(적군 야수 유닛 수, 아군 필드 빈 공간 수)",instant,high,행동불능된 카드 앞에 소환 마법이 있으면 소환 유닛도 행동불능
 X02999,1,"적군 1의 AP =1 , HP = 1.",activated,,,enemy_field_unit_1,set_stats,ap=1;hp=1,permanent,high,
+X03000,1,아군 필드 유닛 1이 에피소 / 드 슬라임이면,activated,아군 유닛 1이 에피소드 슬라임,,ally_empty_slot,create_card,card=아군 필드 유닛 1 복사본;count=아군 필드 빈 공간 수,instant,medium,능력 규칙 설명: 슬라임은 에피소드 슬라임만 적용
+X03000,2,아군 필드 빈 / 공간 전체에 복사하여 생성,activated,아군 유닛 1이 에피소드 슬라임,,ally_empty_slot,create_card,card=에피소드 슬라임 복사본;count=모든 빈 공간,instant,medium,복사 대상의 장착 아이템이 있으면 복사본의 장착 아이템을 아쿠아봄으로 변경
+X03000,3,"대상이 에피소드 슬라임 / 아니고 4레벨이하 슬라임종 / 족이면 소환수 1,2로 변경",activated,대상이 에피소드 슬라임이 아닌 4레벨 이하 슬라임 종족,,other,other,"소환수 1,2로 변경; 상세 적용 규칙 불명",instant,low,원문 안내와 능력 규칙 설명(에피소드 슬라임만 적용)이 서로 달라 보류
+X03000,4,(장착아이템 아쿠아봉교체),activated,복사 대상에 장착 아이템이 있음,,ally_empty_slot,equip_card,card=아쿠아봄,while_equipped,medium,복사되는 유닛의 장착 아이템을 아쿠아봄으로 변경
+X03001,1,아군 야수 능력 유니트에게 / 광분 공격 기술을 부여한다,activated,야수능력,,all_allies,grant_skill,skill=광분공격,persistent,high,"광분공격: 공격 시 자신의 HP=1, 감소한 HP가 AP에 더해짐"
+X03002,1,상대 필드 빈공간이 3칸 이 / 상이면 상대 필드에 산불 / 카드를 1장 소환한다.,activated,상대 필드 빈 공간 ≥ 3,,enemy_empty_slot,create_card,card=산불;count=1,instant,high,산불 카드 자체의 후속 효과는 해당 카드의 고유 효과로 별도 분류
+X03003,1,적군보다 아군수가 많으면 / 적군 1 이 파괴된다.,activated,아군 유닛 수 > 적군 유닛 수,,enemy_field_unit_1,destroy,count=1,instant,high,
+X03004,1,아군 각 유니트의 보유코인 / 을 각자 AP에 더한후,activated,,,all_allies,modify_stats,ap=+(각 유닛의 보유 코인 수),permanent,medium,
+X03004,2,+ 을 / 부여한다.,activated,,,all_allies,set_symbol,ap=+,permanent,medium,+ 기호가 AP에 부여되는 것으로 해석
+X03005,1,적군 유닛 1의 공방체를 / 2로 나눈다.(홀수시 올림),activated,,,enemy_field_unit_1,set_stats,ap=ceil(AP/2);dp=ceil(DP/2);hp=ceil(HP/2),permanent,high,
+X03006,1,DP 1 이상인 아군유니트에 / 돌진공격기술을 부여한다.,activated,DP ≥ 1,,all_allies,grant_skill,skill=돌진공격,persistent,high,돌진공격: 공격 시 자신의 DP를 AP에 더해 공격
+X03007,1,적군의 다음턴 소울 생성을 / 모두 물소울로 바꾼다.,activated,적군 다음 턴 소울 생성,,enemy_player,convert_soul,from=다음 턴 생성 소울;to=물소울,instant,medium,능력 규칙 설명: 마법 발동 후 상대의 2차 강화능력(소울 생성)은 발동하지 않음
+X03008,1,"적군 1의 AP, HP는 아군 / 적군 남은 빈공간만큼 감소",activated,,,enemy_field_unit_1,modify_stats,ap=-(아군·적군 필드 빈 공간 수);hp=-(아군·적군 필드 빈 공간 수),persistent,medium,
+X03009,1,DP 1 이상인 적 유닛 DP는 / 00이 된 후,activated,DP ≥ 1,,all_enemies,set_stats,dp=0,permanent,medium,DP에 * 또는 ▲ 기호가 있으면 DP 감소 효과가 적용되지 않음
+X03009,2,감소된만큼 HP-,activated,DP ≥ 1; DP 감소량,,all_enemies,deal_damage,hp=기존 DP와 0의 차이,instant,medium,능력 규칙 설명: DP에 * 또는 ▲가 있어도 DP 수치와 0의 차이만큼 HP 데미지는 적용
+X03010,1,적군 필드의 빈공간만큼 / 적군 HP가 감소한다.,activated,,,all_enemies,deal_damage,hp=적군 필드 빈 공간 수,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
+X03011,1,아군 유닛 전체에 DP= +2,activated,,,all_allies,modify_stats,dp=+2,permanent,high,
+X03011,2,AP= * 이 부여된다.,activated,,,all_allies,set_symbol,ap=*,permanent,high,* 부여 시 외부 요인으로 능력치 변동 없음
+X03012,1,아군 3lv 이하 장비 1에게,activated,장비능력; 레벨 ≤ 3,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,permanent,high,
+X03012,2,"공방체+1 , 코인+1 , 레벨+1",activated,장비능력; 레벨 ≤ 3,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,permanent,medium,능력치 증가를 한 행으로 통합해 표현 필요
+X03012,3,코인+1,activated,장비능력; 레벨 ≤ 3,,ally_field_unit_1,modify_coin,coin_count=+1,permanent,high,
+X03012,4,레벨+1,activated,장비능력; 레벨 ≤ 3,,ally_field_unit_1,modify_level,level=+1,permanent,high,
+X03013,1,적 1 HP -3,activated,,,enemy_field_unit_1,modify_stats,hp=-3,persistent,medium,원문에 직접 HP 데미지 설명 없음
+X03013,2,적 2 HP -1,activated,,,enemy_field_unit_2,modify_stats,hp=-1,persistent,medium,
+X03014,1,아군 남은 물소울로 적전체 / DP를 감소시킨다.,activated,아군 남은 물소울 수,,all_enemies,modify_stats,dp=-(아군 남은 물소울 수),persistent,medium,
+X03014,2,발동 후 남은 물소울 전부 제거.,activated,,,own_player,remove_soul,type=물소울;count=남은 물소울 전체,instant,high,
+X03015,1,적군유니트는 자신의 코인 / 수만큼 공방체 - 코인으로 / 변화한다.,activated,,,all_enemies,modify_stats,ap=-(각 유닛의 코인 수);dp=-(각 유닛의 코인 수);hp=-(각 유닛의 코인 수),persistent,medium,각 대상 자신의 코인 수를 기준으로 감소
+X03016,1,"적군의 1, 2 유니트 중 AP / 가 낮은 쪽이 파괴된다.",activated,적군 유닛 1 AP < 적군 유닛 2 AP,,enemy_field_unit_1,destroy,count=1,instant,high,AP가 같으면 효과 없음
+X03016,2,"적군의 1, 2 유니트 중 AP / 가 낮은 쪽이 파괴된다.",activated,적군 유닛 2 AP < 적군 유닛 1 AP,,enemy_field_unit_2,destroy,count=1,instant,high,AP가 같으면 효과 없음
+X03017,1,적군 맨마지막 유니트 1을 / 상대 핸드로 돌려보낸다.,activated,적 핸드 빈 공간 있음,,last_enemy_field_unit,move_card,destination=enemy_hand,instant,high,
+X03017,2,아이템은 소각장으로 간다.,activated,앞 행 카드에 장착 아이템이 있음,,last_enemy_field_unit,other,remove_equipped_items=discard_pile,instant,medium,아이템을 소각장으로 이동하는 전용 operation 없음
+X03017,3,상대 핸드 빈공간이 없으면 적 필드 맨 뒤 유닛 파괴.,activated,적 핸드 빈 공간 없음,,last_enemy_field_unit,destroy,count=1,instant,high,
+X03018,1,아군 유닛1 이 아이템 / 미장착인경우 레벨이 10이 / 된다,activated,아이템 미장착,,ally_field_unit_1,modify_level,level=10,permanent,high,레벨을 10으로 설정
+X03019,1,아군지형1을 파괴하고,activated,,,ally_backfield_terrain,destroy,count=1,instant,high,
+X03019,2,적군지형1을 파괴한다,activated,,,enemy_backfield_terrain,destroy,count=1,instant,high,
