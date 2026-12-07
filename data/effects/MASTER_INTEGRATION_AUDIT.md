@@ -119,3 +119,14 @@
 - X04058 얼음폭포: DP/HP 하향 고정은 ▼ 부여로 기록하며, 상승 불가·유지 또는 하락 가능 규칙을 명시. confidence=high.
 - X04043의 원문 하이픈(-)은 ▲/▼/*와 동일한 기호라고 사용자 확인되지 않아 변경하지 않았다.
 - 카드명·효과명·원문·source_span은 변경하지 않았다. 수정 대상은 effects_master.csv의 분류/해석 필드와 note/confidence뿐이다.
+
+
+## 신규 승인 범위 X04060–X04159 1차 배치 통합 (2026-12-08)
+- 사용자 승인 범위 X04060–X04559 중 첫 100개 X04060–X04159를 분석했다. 원문 ID 100개 모두 마법 카드.
+- 결과 CSV 186행. 헤더/12열, 범위 커버리지, enum, duration, source_span, 중복 span, effect_no 연속 순번, 원문 수동 검토 등 필수 검사를 통과했다.
+- source_span 불일치 0, 동일 effect_id 내 source_span 중복 0, 긴 원문 전체 복사 0.
+- other/unknown 포함 행 18/186=9.68%; operation=other 2행. 10% 상한 이내.
+- effect_id+effect_no 중복 0, 기존 master 키 충돌 0.
+- low confidence 4행은 의미 불확정으로 master 반영 보류: X04067-1, X04082-3, X04100-1, X04159-2. 세부 사유는 review_X04060_X04159.md.
+- 나머지 182행만 master에 추가. master 기존 6,815행/2,376 IDs에서 6997행/2474 IDs로 변경.
+- 원문 effects_unique.csv 및 main은 읽기만 했다. 모든 변경은 chatgpt-workspace에서만 수행.
