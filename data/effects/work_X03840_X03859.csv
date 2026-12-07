@@ -28,7 +28,7 @@ X03852,1,유닛 전체 HP 데미지.,activated,피해량=아군·적군 필드 �
 X03853,1,"7,8 lv 모두 파괴.",activated,양 진영 필드 유닛 중 레벨 7 또는 8,,other,destroy,"condition=level in {7,8}",instant,high,
 X03854,1,"아군 맨 뒤에 ""함정"" 생성.",activated,생성 수=적군 필드 야수 능력 유닛 수,,own_player,create_card,card=함정;count=적군 야수 유닛 수;destination=아군 필드 맨 뒤,instant,high,맨 뒤 소환
 X03855,1,"적군 1,",activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_1,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
-X03855,2,2의 / 공/방을 감소시킨다.,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_2,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
+X03855,2,2의 / 공/방을 감소시킨다.,activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_2,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
 X03856,1,적 최고레벨 / 유니트를 덱으로 보낸다.,activated,적군 필드 유닛 수≥2;최고 레벨 동률이면 앞쪽 우선,,all_enemies,move_card,destination=적군 덱,instant,high,
 X03857,1,적 장비 유니트 AP=*0,activated,적군 필드 장비 능력 유닛 전체,,all_enemies,other,ap=*0,persistent,low,원문 '*0'의 별표 의미가 불명확하여 수치 0 설정으로 확정하지 않음
 X03858,1,코인이 뜨지 않은 / 유닛은 모두 파괴된다.,activated,양 진영 필드 유닛 중 행동불능 상태이고 코인이 뜨지 않은 유닛,,other,destroy,,instant,high,
