@@ -70,13 +70,13 @@ X03502,2,적군 1의 HP는 감소한다.,activated,,,enemy_field_unit_1,modify_s
 X03503,1,아 / 군 적군 필드 유닛 전체와,activated,아군·적군 핸드 카드 수 합 + 아군 지형 수=8,,other,destroy,sides=아군·적군 필드 유닛 전체;action=destroy,instant,medium,조건 충족 시 아군·적군 필드 유닛 전체 파괴. 히어로 발동 시 조건은 부가설명에 따라 8 이상으로 별도 변경
 X03503,2,아군 핸드지형 모두 파괴.,activated,앞 단계 조건 충족,,ally_hand_card_one,destroy,target=아군 핸드 지형 전체,instant,medium,target 값은 카드 1장 단위이므로 전체 범위는 value로 명시
 X03504,1,적은 / 수 이하 레벨인 적군 유닛 / 을 모두 파괴한다.,activated,"적군 유닛 레벨 ≤ min(아군 필드 빈 공간 수, 아군 필드 카드 수)",,all_enemies,destroy,condition=레벨이 위 기준 이하인 적군 유닛 전체,instant,medium,빈 공간 수와 필드 카드 수 중 적은 값을 기준으로 해석
-X03505,1,아군 적군 유닛은 행동불능 / 된다.,activated,적군 필드 유닛 수 < 아군 핸드 유닛 수,,other,apply_status,status=행동불능;sides=아군·적군 필드 유닛 전체,,medium,조건 충족 시 양 진영 필드 유닛 전체 행동불능. 원문에 지속 턴 수가 없어 duration 미확정
+X03505,1,아군 적군 유닛은 행동불능 / 된다.,activated,적군 필드 유닛 수 < 아군 핸드 유닛 수,,other,apply_status,status=행동불능;sides=아군·적군 필드 유닛 전체,n_turns:1,medium,조건 충족 시 양 진영 필드 유닛 전체 행동불능. 원문에 지속 턴 수가 별도 표기되지 않아 사용자 확정 규칙에 따라 해당 턴만 적용
 X03506,1,효과와 / 일러만 복사한다.,activated,,,ally_hand_card_one,transform_card,copy_from=적군 핸드 마법1;copy=효과·일러;preserve=아군 핸드 마법1의 카드,persistent,medium,복사 후 카드 종류·이름·나머지 속성의 처리 방식은 원문에 없음
 X03507,1,"""낙석"" / 을 소환한다.",activated,,,ally_empty_slot,create_card,card=낙석;count=아군 필드 빈 공간 수;destination=아군 필드 빈 공간,instant,high,
 X03508,1,아군 1을 맨 뒤로 보낸 후,activated,,,ally_field_unit_1,move_card,from=아군 필드 유닛1;to=아군 필드 맨 뒤,instant,high,
 X03508,2,행동가능이 되며,activated,앞 단계에서 맨 뒤로 이동,,ally_field_unit_1,remove_status,status=행동불능,instant,high,행동 가능 상태로 전환
 X03508,3,넘어간 유 / 닛수만큼 AP 증가.,activated,앞 단계에서 이동한 유닛,,ally_field_unit_1,modify_stats,ap=+(이동 과정에서 넘어간 유닛 수),persistent,high,
-X03508,4,아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속 턴 수는 원문에 미기재
+X03508,4,아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,n_turns:1,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속시간이 원문에 별도 표기되지 않아 사용자 확정 공통 규칙에 따라 해당 턴만 적용
 X03509,1,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,other,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);ally_order=뒤에서부터;enemy_order=앞에서부터;stats=신선 능력치",persistent,low,양 진영에서 적은 유닛 수만큼 신선 능력치 적용. 신선 능력치의 구체 AP/DP/HP 수치는 원문에 없음
 X03509,2,그 수만큼 턴증가.,activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,
 X03510,1,유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,persistent,medium,아군 핸드 첫 빈 공간의 슬롯 번호를 적군 필드 슬롯에 대응
@@ -111,13 +111,13 @@ X03531,2,"""코크레이디"" / 2 유닛을 맨 뒤에 소환",activated,앞 단
 X03532,1,"이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,other,transform_card,sides=아군·적군 필드 유닛;condition=비교 대상 유닛과 이름 글자 수 동일;card=순수한영혼,persistent,low,양 진영 각각 이름수가 같은 유닛을 교체. 대응 기준이 슬롯 순서인지 전체 유닛 간 매칭인지 원문만으로 확정 불가
 X03533,1,적군에게 물리데미지,activated,,,all_enemies,deal_damage,count=아군 핸드 빈 공간 수;damage=적군 필드 유닛1 이름 글자 수;type=물리,instant,medium,대상 적군 유닛의 선택 순서는 공통 규칙에 따라 앞쪽부터
 X03534,1,적 남은 무솔이 1개 이하면 / 적 맨 뒤 유닛 파괴.,activated,적군 남은 무소울≤1,,last_enemy_field_unit,destroy,,instant,high,
-X03534,2,2개 이 / 상이면 아군 맨 뒤 유닛 행 / 동불능(필드 아군 존재시),activated,적군 남은 무소울≥2;아군 필드 유닛 존재,,last_ally_field_unit,apply_status,status=행동불능,,medium,지속시간은 원문에 없음. 숫자를 추정하지 않고 공란으로 보류
+X03534,2,2개 이 / 상이면 아군 맨 뒤 유닛 행 / 동불능(필드 아군 존재시),activated,적군 남은 무소울≥2;아군 필드 유닛 존재,,last_ally_field_unit,apply_status,status=행동불능,n_turns:1,medium,지속시간은 원문에 없음. 숫자를 추정하지 않고 공란으로 보류
 X03535,1,"킬수가 적 1, 2, 3의 / -DP가 된다.",activated,킬 수가 있는 적군 유닛1,,all_enemies,set_stats,kill=-(적군 유닛1·2·3의 DP),persistent,low,적 유닛1의 킬 수를 적 유닛1·2·3의 DP와 연결해 킬 수로 설정하는 것으로 잠정 해석. 산식의 방향·각 대상 대응 관계가 불명확
 X03536,1,적 소각장 킬 / 수가 가장 높은 유닛으로 / 교체한다.,activated,,,all_allies,transform_card,replace=아군 필드 최고 킬 유닛;with=적 소각장 최고 킬 유닛,instant,medium,최고 킬 동률 시 앞쪽/맨 위 선택 여부 미확정
 X03537,1,적 1의 HP가 홀수면 그 수 / 만큼 적군 DP 감소,activated,적군 필드 유닛1 HP가 홀수,,all_enemies,modify_stats,dp=-(적군 필드 유닛1의 HP),persistent,high,
 X03537,2,적 1의 / HP가 짝수면 그 수만큼 적 / 군 AP 감소,activated,적군 필드 유닛1 HP가 짝수,,all_enemies,modify_stats,ap=-(적군 필드 유닛1의 HP),persistent,high,
 X03538,1,"아군 유닛 1, 2, 3 / AP 증가시킨다.",activated,,,all_allies,modify_stats,ap=+(적군 핸드 첫 번째 카드 레벨);slots=아군 필드 유닛1·2·3,persistent,high,아군 필드 유닛 1·2·3에 동일한 AP 증가 적용
-X03539,1,HP가 AP 보다 높으면 행동 / 불능 상태로,activated,적군 필드에서 이름 글자 수가 가장 긴 유닛;HP>AP,,all_enemies,apply_status,status=행동불능;target=이름이 가장 긴 적군 유닛1,,medium,적군 필드에서 이름 글자 수가 가장 긴 유닛1의 HP가 AP보다 높으면 행동불능 부여. 지속시간은 원문에 없음
+X03539,1,HP가 AP 보다 높으면 행동 / 불능 상태로,activated,적군 필드에서 이름 글자 수가 가장 긴 유닛;HP>AP,,all_enemies,apply_status,status=행동불능;target=이름이 가장 긴 적군 유닛1,n_turns:1,medium,적군 필드에서 이름 글자 수가 가장 긴 유닛1의 HP가 AP보다 높으면 행동불능 부여. 지속시간은 원문에 없음
 X03539,2,아군 필드 맨 / 뒤로 이동.,activated,앞 단계 행동불능 부여 후,,all_enemies,move_card,from=이름이 가장 긴 적군 유닛1;to=아군 필드 맨 뒤,instant,low,앞 단계에서 행동불능이 된 이름이 가장 긴 적군 유닛을 아군 필드 맨 뒤로 이동. 소유권 변경/이동 처리 세부는 미확정
 X03540,1,적 핸드 공격턴 마법 모두 / 방어턴 마법으로 시점변경 / 되고,activated,,,other,other,target=적 핸드 공격턴 마법 전체;timing=방어턴으로 변경,persistent,medium,적 핸드의 공격턴 마법 전체를 방어턴 마법으로 시점 변경. 전용 operation이 없어 other로 보류
 X03540,2,무소울 1개씩 증가.,activated,앞 단계의 시점 변경 대상,,other,other,무소울=+1;target=앞 단계에서 시점 변경한 마법 각각,persistent,medium,"시점 변경된 마법별 무소울 증가로 읽히나, 카드 비용·유지비·플레이어 자원 중 무엇인지 원문만으로 확정 불가. modify_upkeep로 확정하지 않음"
@@ -129,7 +129,7 @@ X03543,1,"아군 적군 유닛 각자 자신 / 의 유소울만큼 무소울이 
 X03543,2,증가된 무소울수만 / 큼 다음턴 무소울 감소.,turn_start,다음 턴 소울코스트 전,,other,modify_upkeep,upkeep=-(앞 단계에서 증가한 무소울 합);players=아군·적군;when=다음 턴 소울코스트 전,instant,medium,"효과문은 다음 턴 무소울 감소, 부가설명은 레벨 원상복구로 설명하여 실행 자원·복구 시점 불일치"
 X03544,1,아군 적군 2레벨 이하 유닛 / AP는 +3하고,activated,양 진영 유닛 레벨≤2,,other,modify_stats,sides=아군·적군 필드 유닛;condition=레벨≤2;ap=+3,persistent,high,
 X03544,2,3레벨 이상 / 유닛 AP -2 한다.,activated,양 진영 유닛 레벨≥3,,other,modify_stats,sides=아군·적군 필드 유닛;condition=레벨≥3;ap=-2,persistent,high,
-X03545,1,적 필드 6레벨이하 특수기 / 술 보유 유닛은 행동불능.,activated,아군 백필드 생성 유소울이 모두 금속소울이면 적 필드 레벨≤6 특수기술 보유 유닛; 아니면 레벨≤4 특수기술 보유 유닛,,all_enemies,apply_status,status=행동불능;condition=레벨≤6 및 특수기술 보유,,medium,금속 순속성 충족 여부에 따라 대상 레벨 한계가 6 또는 4로 변경. 행동불능 지속시간은 원문에 없음
+X03545,1,적 필드 6레벨이하 특수기 / 술 보유 유닛은 행동불능.,activated,아군 백필드 생성 유소울이 모두 금속소울이면 적 필드 레벨≤6 특수기술 보유 유닛; 아니면 레벨≤4 특수기술 보유 유닛,,all_enemies,apply_status,status=행동불능;condition=레벨≤6 및 특수기술 보유,n_turns:1,medium,금속 순속성 충족 여부에 따라 대상 레벨 한계가 6 또는 4로 변경. 행동불능 지속시간은 원문에 없음
 X03546,1,아군과 적군의 킬수를 모두 / 합한 후 킬수가 높은 쪽 최 / 고렙 유닛은 핸드로 이동.,activated,아군·적군 필드 중 킬 수 보유 유닛 1개 이상;아군 필드 유닛 1개 이상,,other,move_card,condition=총 킬 수가 높은 진영;target=해당 진영 최고 레벨 유닛;to=소유자 핸드,instant,medium,양 진영 총 킬 수를 비교해 킬 수가 높은 진영의 최고 레벨 유닛을 소유자 핸드로 이동. 동률 처리 미확정; 부가설명의 아군 필드 유닛 1개 이상 조건 유지
 X03547,1,필드 유닛 1에 장착한다.,activated,,,ally_field_unit_1,equip_card,card=적 핸드 아이템 복사본;source=적 핸드 아이템,while_equipped,medium,적 핸드 아이템을 복사해 아군 필드 유닛1에 장착. 복사할 아이템 선택 순서 및 원본 보존 여부는 미기재
 X03548,1,남은 무 / 소울과 이름 수가 일치하는 / 적 필드 유닛을 모두 소멸,activated,아군 백필드 생성 유소울이 모두 대지소울;적 필드 유닛 이름 글자 수=적 남은 무소울 수,,all_enemies,move_card,from=조건을 만족하는 적 필드 유닛 전체;to=적 소각장,instant,medium,"아군 백필드 생성 유소울이 모두 대지속성일 때, 이름 글자 수가 적 남은 무소울 수와 같은 적 필드 유닛 전체를 소각장으로 이동"
@@ -140,7 +140,7 @@ X03551,1,"적 필드마법 1을 파괴 후,",activated,,,slot_card,destroy,targe
 X03551,2,"적 필드 다음 위치에 ""저스 / 티스""1을 소환.",activated,앞 단계 적 필드 마법1 파괴 후,,next_enemy_field_unit,create_card,card=저스티스;count=1;destination=적 필드 다음 위치,instant,high,저스티스 카드 자체의 별도 능력 설명은 이 효과에 추가 동작으로 합치지 않음
 X03552,1,이름수만큼 아군 / 1의 AP와 HP가 증가한다.,activated,적군 필드 유닛1 능력이 마법 또는 야수,,ally_field_unit_1,modify_stats,ap=+(적군 필드 유닛1 이름 글자 수);hp=+(적군 필드 유닛1 이름 글자 수),persistent,high,
 X03553,1,"적 핸드 유닛카드는 / AP=1 , HP=1이 된다.",activated,,,other,set_stats,count=적군 핸드 마법 카드 수;target=적군 핸드 유닛 앞쪽부터 해당 수만큼;ap=1;hp=1,persistent,medium,적 핸드 마법 카드 수만큼 적 핸드 유닛을 앞쪽부터 골라 AP/HP를 각각 1로 설정
-X03554,1,아군 핸드 유닛 1 데스상 / 태 부여 후,activated,,,ally_hand_unit_one,apply_status,status=데스,,medium,데스 상태의 지속시간은 원문에 없음
+X03554,1,아군 핸드 유닛 1 데스상 / 태 부여 후,activated,,,ally_hand_unit_one,apply_status,status=데스,n_turns:1,medium,데스 상태의 지속시간은 원문에 없음
 X03554,2,해당 카드 AP / 이하인 적군 소각장 마법 / 1을 다음 위치에 소환,activated,적군 소각장 마법 레벨≤아군 핸드 유닛1 AP,,next_ally_field_unit,create_card,card=조건을 만족하는 적군 소각장 마법1;destination=아군 필드 다음 위치,instant,low,'해당 카드'는 앞 단계 아군 핸드 유닛1로 해석. 적군 소각장 마법의 구체 선택·소유권 이전 규칙 미확정
 X03555,1,이름수가 크면 파괴한다.,activated,적군 필드 유닛1 이름 글자 수 > 레벨,,enemy_field_unit_1,destroy,,instant,high,
 X03556,1,적지 / 형을 아군 백필드로 이동,activated,아군 무소울 생산 수 > 적군 지형 수,,enemy_backfield_terrain,move_card,count=아군 무소울 생산 수-적군 지형 수;from=적군 지형;to=아군 백필드,instant,medium,무소울 생산 수와 적군 지형 수의 비교는 원문 그대로. 이동할 적군 지형 선택 순서는 미기재
