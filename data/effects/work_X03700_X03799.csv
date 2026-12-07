@@ -45,7 +45,7 @@ X03727,1,슬롯의 적군 유닛은 행동불 / 능된다.,activated,슬롯 번�
 X03728,1,적 킬수가 있는 유닛 1의 / 킬수 2당 버서커 하나를 / 다음 위치에 소환하고,activated,소환 수=적군 유닛 1의 킬 수/2,,own_player,create_card,card=버서커;count=적군 유닛 1 킬 수/2;destination=다음 위치,instant,medium,킬 수가 홀수일 때 소수 처리 기준은 원문에 없음
 X03728,2,적군 맨 뒤 파이어웜 생성.,activated,앞 단계 소환 후,,enemy_player,create_card,card=파이어웜;destination=적군 필드 맨 뒤,instant,high,
 X03729,1,아군 적군 남은 소울로 / 아군 적군 전체 AP 감소.,activated,감소량=각 진영 자신의 남은 소울 수,,other,modify_stats,ally_ap=-(아군 남은 소울);enemy_ap=-(적군 남은 소울),persistent,medium,양 진영 각각 자신의 남은 소울 수만큼 AP 감소
-X03730,1,적군 핸드 첫번째 유닛으로 교체,activated,교체 대상 레벨=각 진영 필드 빈 공간 수;아군·적군 필드 대상과 적군 핸드 첫 유닛,,other,transform_card,card=해당 진영/적군 핸드 첫번째 유닛,persistent,low,교체되는 필드 유닛의 진영별 대응 관계가 원문만으로 불명확
+X03730,1,핸드 첫번째 유닛으로 교체,activated,교체 대상 레벨=각 진영 필드 빈 공간 수;아군·적군 필드 대상과 적군 핸드 첫 유닛,,other,transform_card,card=해당 진영/적군 핸드 첫번째 유닛,persistent,low,교체되는 필드 유닛의 진영별 대응 관계가 원문만으로 불명확
 X03731,1,AP 증가 및=DP가 된다.,activated,아군 필드 펭귄 종족 유닛 수,,all_allies,modify_stats,ap=+(아군 필드 펭귄 종족 유닛 수);dp=동일 수치로 설정,persistent,medium,'=DP'가 DP 설정값을 의미하는지 원문 표기 유지
 X03732,1,적군 핸드 최고 레벨 / 유닛으로 교체.,activated,적군 핸드 유닛 중 최고 레벨,,ally_field_unit_1,transform_card,card=적군 핸드 최고 레벨 유닛,persistent,medium,아군 필드 아이템 장착 유닛 1 대상
 X03733,1,아군 유닛 1로 변경한다.,activated,적군 유닛 1과 아군 유닛 1의 능력이 다름,,enemy_field_unit_1,transform_card,card=아군 필드 유닛 1,persistent,high,
@@ -108,8 +108,8 @@ X03772,1,필드 전체 흡혈공격 유닛수 / 로 흡혈공격능력이 아닌
 X03772,2,흡혈공격능력 유닛들에게 / 는 1/2만큼 HP 상승.,activated,증가량=앞 단계 피해량의 1/2,,other,modify_stats,hp=+(흡혈공격 유닛 수/2),persistent,low,절반의 소수 처리 방식은 원문에 없음
 X03773,1,드림워터 상태를 3턴간 부 / 여한다.,activated,아군 필드 유닛 전체,,all_allies,apply_status,status=드림워터;장비=AP+3;마법=DP+3;야수=HP+3,n_turns:3,high,부가설명에 종족/종류별 수치 및 지속기간 명시
 X03774,1,하급블라인드 / 상태를 부여한다.,activated,적군 핸드 및 필드 유닛 전체,,other,apply_status,status=하급블라인드;ap=-2,n_turns:3,high,부가설명: AP-2
-X03775,1,"아군 핸드 유닛 기술을 아 / 군 필드 유닛 1,2에 부여.",activated,아군 핸드 유닛의 기술 전체,,ally_field_unit_1,grant_skill,skill=아군 핸드 유닛 기술,persistent,medium,아군 필드 유닛 1에 부여
-X03775,2,"아군 핸드 유닛 기술을 아 / 군 필드 유닛 1,2에 부여.",activated,아군 핸드 유닛의 기술 전체,,ally_field_unit_2,grant_skill,skill=아군 핸드 유닛 기술,persistent,medium,아군 필드 유닛 2에 부여
+X03775,1,"아 / 군 필드 유닛 1,",activated,아군 핸드 유닛의 기술 전체,,ally_field_unit_1,grant_skill,skill=아군 핸드 유닛 기술,persistent,medium,아군 필드 유닛 1에 부여
+X03775,2,2에 부여.,activated,아군 핸드 유닛의 기술 전체,,ally_field_unit_2,grant_skill,skill=아군 핸드 유닛 기술,persistent,medium,아군 필드 유닛 2에 부여
 X03775,3,핸드 유닛 1은 일반기술이 / 된다.,activated,아군 핸드 유닛 1,,ally_hand_unit_one,replace_skill,skill=일반기술,persistent,high,
 X03776,1,"아군필드 숲속성 유닛 1, / 2, 3의 AP합으로 적 필드 / 유닛 1부터 공방체 단계별 / 데미지를 준다.",activated,피해량=아군 필드 숲속성 유닛 1·2·3의 AP 합;적군 필드 유닛 1부터,,all_enemies,deal_damage,damage=아군 숲속성 유닛 1·2·3 AP 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해 세부 산식은 원문에 없음
 X03776,2,◇디스인첸트 카드.,activated,디스인첸트 카드가 필드에 존재;발동 페이즈=인첸트 발동 페이즈,,slot_enchant,destroy,count=디스인첸트 카드 수;target=양 진영 첫번째 인첸트부터 순서대로,instant,medium,부가설명: 디스인첸트 카드 1장당 아군·적군 필드 각각 첫 인첸트 1장 파괴;trigger=turn_start로 근사
