@@ -5,12 +5,12 @@ X03981,1,"턴 십의 자리수로 아군전체 / HP감소.","activated","감소�
 X03981,2,"턴 일의 자리수로 / 적군 필드 유닛 1부터 AP / 단계별 감소.","activated","감소량=현재 턴 일의 자리수",,enemy_field_unit_1,modify_stats,ap=-(턴 일의 자리수);targets=적군 앞쪽부터,persistent,medium,대상 수와 순차 적용 범위 미기재
 X03982,1,"아군 핸드에 킬수 1 이상인 / 유닛 존재시 적 소각장 수 / 로 적군 필드 유닛1부터 / 방/체 단계별 데미지.","activated","아군 핸드에 킬 수≥1인 유닛 존재;피해량=적군 소각장 카드 수",,enemy_field_unit_1,deal_damage,damage=적군 소각장 카드 수;order=DP→HP,instant,high,앞쪽 유닛부터 순차 적용
 X03982,2,"적군 / 소각장 모두 소각.","activated","적군 소각장 카드 전체",,enemy_discard_pile,discard_card,count=all;from=적군 소각장,instant,high,
-X03983,1,"양쪽 남은 무소울 합 이하 / 레벨인 양쪽 필드 유닛은 / 행동불능상태가 된다.","activated","대상 레벨≤아군+적군 남은 무소울 합",,all_allies,apply_status,status=행동불능,n_turns:1,medium,양 진영을 별도 행으로 분리
+X03983,1,행동불능상태가 된다.,"activated","대상 레벨≤아군+적군 남은 무소울 합",,all_allies,apply_status,status=행동불능,n_turns:1,medium,양 진영을 별도 행으로 분리
 X03983,2,"양쪽 남은 무소울 합 이하 / 레벨인 양쪽 필드 유닛은 / 행동불능상태가 된다.","activated","대상 레벨≤아군+적군 남은 무소울 합",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,
 X03984,1,"아군 필드 유닛 1 파괴.","activated","아군 필드 유닛 1",,ally_field_unit_1,destroy,,instant,high,
-X03984,2,"파괴된 유닛의 HP 수로 / 적 필드유닛 1,2,3 AP감소","activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_1,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,적군 유닛 1·2·3 각각 적용
-X03984,3,"파괴된 유닛의 HP 수로 / 적 필드유닛 1,2,3 AP감소","activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_2,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
-X03984,4,"파괴된 유닛의 HP 수로 / 적 필드유닛 1,2,3 AP감소","activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_3,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
+X03984,2,적 필드유닛 1,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_1,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,적군 유닛 1·2·3 각각 적용
+X03984,3,2,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_2,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
+X03984,4,3 AP감소,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_3,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
 X03985,1,"적군 필드 유닛 1의 AP가 / 아군 필드 유닛 1의 AP가 / 되고","activated","대상=적군 필드 유닛 1;설정값=아군 필드 유닛 1 AP",,enemy_field_unit_1,set_stats,ap=아군 필드 유닛 1 AP,persistent,medium,
 X03985,2,"AP=0","activated","AP를 0으로 만드는 대상이 원문상 불명확",,other,set_stats,ap=0,persistent,low,AP=0 적용 대상 불명확
 X03986,1,"아군 필드 유닛 전체와 아 / 군만큼의 적 유닛에게 변이 / 상태 2턴 부여(다음턴발동)","turn_start","다음 턴 발동;아군 필드 유닛 전체 및 그 수만큼 적군 유닛",,all_allies,apply_status,status=변이;n_turns=2,n_turns:2,medium,적군 대상은 아군 유닛 수만큼 앞쪽부터 선택
@@ -29,13 +29,13 @@ X03992,1,"아군 백필드 절벽의요새 1 / 파괴.","activated","아군 백�
 X03992,2,"아군 핸드 5Lv 이하 / 장비유닛 1에게 전투식량 / 장착하여 필드 다음위치에 / 소환한다.","activated","아군 핸드 장비 능력 유닛 1;레벨≤5",,ally_hand_unit_one,equip_card,card=전투식량,instant,medium,장착 후 다음 위치 소환 단계와 분리
 X03992,3,"필드 다음위치에 / 소환한다.","activated","앞 단계에서 전투식량을 장착한 유닛",,own_player,create_card,destination=아군 필드 다음 위치,instant,medium,다음 위치 소환
 X03993,1,"양쪽 필드 유닛을 일대일로 / 비교하여 다른 능력이면 / 행동불능이 된다.","activated","대응 슬롯 아군·적군 유닛의 능력치가 서로 다름",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,능력치 비교 기준 및 양쪽 모두 상태 부여 여부 미확정
-X03994,1,"아군 핸드 아이템은 해당 / 아이템 능력수치가 적용된 / 글레디에이터로 교체한다.","activated","아군 핸드 아이템 카드 전체",,ally_hand_all,transform_card,card=글레디에이터;stats=해당 아이템 능력 수치,instant,medium,아이템별 능력 수치의 적용 항목 세부 미확정
+X03994,1,글레디에이터로 교체한다.,"activated","아군 핸드 아이템 카드 전체",,ally_hand_all,transform_card,card=글레디에이터;stats=해당 아이템 능력 수치,instant,medium,아이템별 능력 수치의 적용 항목 세부 미확정
 X03995,1,"적군 핸드 첫번째 유닛이나 / 마법카드 1을 아군 필드 / 다음 위치 소환.","activated","적군 핸드 첫 번째 유닛 또는 마법 카드 1",,enemy_hand_card_one,create_card,destination=아군 필드 다음 위치,instant,high,다음 위치 소환
 X03995,2,"아군 핸드 / 첫번째 유닛이나 마법카드 / 1이 NCS로 적군 핸드 이동","activated","아군 핸드 첫 번째 유닛 또는 마법 카드 1",,ally_hand_card_one,move_card,destination=적군 핸드;resource=NCS,instant,medium,NCS 변환과 이동을 함께 기록
 X03996,1,"샌드 소속 아군 필드 유닛 / 만큼 적필드 유닛 HP 감소.","activated","감소량=샌드 소속 아군 필드 유닛 수",,all_enemies,modify_stats,hp=-(샌드 소속 아군 필드 유닛 수),persistent,high,
 X03996,2,"코인를 x5%씩 감소.","activated","감소량=5%씩;대상=적군 필드 유닛 전체",,all_enemies,modify_coin,coin=-5%,persistent,medium,퍼센트 감소의 기준값 미기재
-X03997,1,"양 필드 최고레벨 야수능력 / 유닛을 비교하여 적군 유닛 / 유지비가 아군 유닛 유지비 / 이하면 파괴한다.","activated","양 진영 최고 레벨 야수 능력 유닛 비교;적군 유지비≤아군 유지비",,other,destroy,target=적군 최고 레벨 야수 능력 유닛,instant,medium,최고 레벨 대상 선택 enum 부재
-X03998,1,"아군 필드 유닛 전체 빛소 / 울의 합이 아군 필드 유닛 1 / 의 공/체가 된다.","activated","설정값=아군 필드 전체 빛소울 합;대상=아군 필드 유닛 1",,ally_field_unit_1,set_stats,ap=아군 필드 빛소울 합;hp=아군 필드 빛소울 합,persistent,medium,
-X03999,1,"아군 핸드 빛속성 아이템1 / 이름수로 적군 필드 유닛 / 1,2,3의 DP 감소.","activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_1,modify_stats,dp=-(아이템 이름수),persistent,medium,적군 1·2·3 각각 적용
-X03999,2,"아군 핸드 빛속성 아이템1 / 이름수로 적군 필드 유닛 / 1,2,3의 DP 감소.","activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_2,modify_stats,dp=-(아이템 이름수),persistent,medium,
-X03999,3,"아군 핸드 빛속성 아이템1 / 이름수로 적군 필드 유닛 / 1,2,3의 DP 감소.","activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_3,modify_stats,dp=-(아이템 이름수),persistent,medium,
+X03997,1,이하면 파괴한다.,"activated","양 진영 최고 레벨 야수 능력 유닛 비교;적군 유지비≤아군 유지비",,other,destroy,target=적군 최고 레벨 야수 능력 유닛,instant,medium,최고 레벨 대상 선택 enum 부재
+X03998,1,공/체가 된다.,"activated","설정값=아군 필드 전체 빛소울 합;대상=아군 필드 유닛 1",,ally_field_unit_1,set_stats,ap=아군 필드 빛소울 합;hp=아군 필드 빛소울 합,persistent,medium,
+X03999,1,유닛 / 1,,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_1,modify_stats,dp=-(아이템 이름수),persistent,medium,적군 1·2·3 각각 적용
+X03999,2,2,,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_2,modify_stats,dp=-(아이템 이름수),persistent,medium,
+X03999,3,3의 DP 감소.,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_3,modify_stats,dp=-(아이템 이름수),persistent,medium,
