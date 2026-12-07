@@ -52,22 +52,22 @@ X03402,1,아군 핸드 마법 유닛 1의 / AP로 적군 맨앞부터 HP에 / �
 X03403,1,아군 유닛 1의 킬수 로 적 / 유닛 1에게 HP 에 데미지,activated,,,enemy_field_unit_1,deal_damage,hp=아군 유닛1 킬 수,instant,high,
 X03404,1,아군 필드 빈공간 수만큼 / 의 적군 유닛 각각 유지비 / 로 각각 HP감소 AP증가,activated,,,all_enemies,modify_stats,count=아군 필드 빈 공간 수;hp=-(각 대상 유지비);ap=+(각 대상 유지비),persistent,medium,대상 선정 순서 미기재
 X03405,1,아군 핸드 빈공간 수의 / 적군 유닛에게 적군 핸드 / 빈공간 수로 HP 데미지,activated,,,all_enemies,deal_damage,count=아군 핸드 빈 공간 수;hp=적군 핸드 빈 공간 수,instant,medium,
-X03406,1,"아군 1,2 lv 유닛 전체 행동 / 불능후 HP =* 부여, 행동 / 불능 수 만큼 나머지 아군 / 유닛 전체 AP 증가",activated,아군 유닛 레벨 1 또는 2,,other,apply_status,status=행동불능;hp_symbol=*;ap_bonus=행동불능 대상 수;target=나머지 아군 유닛,persistent,medium,* 기호 효과 의미는 별도 규칙 필요
+X03406,1,"아군 1,2 lv 유닛 전체 행동 / 불능",activated,아군 유닛 레벨 1 또는 2,,other,apply_status,status=행동불능;hp_symbol=*;ap_bonus=행동불능 대상 수;target=나머지 아군 유닛,persistent,medium,* 기호 효과 의미는 별도 규칙 필요
 X03407,1,아군 유닛 1과 다른 능력의 / 아군 적군 유닛수로 다른 / 능력 아군 적군 유닛 전체 / HP 데미지,activated,,,other,deal_damage,hp=아군 유닛1과 다른 능력인 양측 유닛 수;targets=능력 다른 아군·적군 유닛,instant,low,아군 유닛1과 비교하는 기준 및 진영별 카운트 불명확
 X03408,1,아군 유닛 전체 자신의 / 유지비 만큼 각각 HP 증가,activated,,,all_allies,modify_stats,hp=+(각 유닛 자신의 유지비),persistent,high,
-X03409,1,아군 유닛수만큼 적군 무덤 / 유닛 소각후 소각수만큼 / 아군 유닛전체 lv 증가,activated,,,enemy_discard_pile,destroy,count=아군 필드 유닛 수;target=유닛,instant,high,
-X03409,2,아군 유닛수만큼 적군 무덤 / 유닛 소각후 소각수만큼 / 아군 유닛전체 lv 증가,activated,,,all_allies,modify_level,level=+(실제 소각 수),persistent,high,
+X03409,1,아군 유닛수만큼 적군 무덤 / 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 유닛 수;from=적군 소각장 유닛,instant,high,
+X03409,2,소각후 소각수만큼 / 아군 유닛전체 lv 증가,activated,,,all_allies,modify_level,level=+실제 소각 수,persistent,high,
 X03410,1,아군 유닛 전체 lv 의 합이 / 적군 유닛 전체 lv 의 합 / 보다크면 적군 유닛 1 파괴,activated,아군 필드 전체 레벨 합 > 적군 필드 전체 레벨 합,,enemy_field_unit_1,destroy,,instant,high,
 X03411,1,아군 핸드 지형수 만큼 / 아군 유닛 전체 HP 증가,activated,,,all_allies,modify_stats,hp=+(아군 핸드 지형 수),persistent,high,
-X03412,1,아군 장비 유닛 1 파괴후 / 장비유닛의 이름 수로 / 적군 전체 AP 감소,activated,,,other,destroy,first=아군 장비 유닛1;then=적군 전체 AP 감소량=파괴된 장비 유닛 이름 글자 수,instant,medium,파괴와 AP 감소를 분리한 복합 효과
+X03412,1,아군 장비 유닛 1 파괴후,activated,,,other,destroy,target=아군 장비 유닛1,instant,medium,파괴와 AP 감소를 분리한 복합 효과
 X03413,1,적군 유닛 전체 각각 코인 / 수로 각각 HP 데미지,activated,,,all_enemies,deal_damage,hp=각 대상 자신의 코인 수,instant,high,
-X03414,1,아군 핸드 야수 유닛 1파괴 / 파괴된 유닛 lv 2 당 필드 / 유닛 1에 사자의가죽 장착,activated,,,ally_hand_unit_one,destroy,condition=야수 능력 유닛,instant,high,
-X03414,2,아군 핸드 야수 유닛 1파괴 / 파괴된 유닛 lv 2 당 필드 / 유닛 1에 사자의가죽 장착,activated,앞 단계 파괴 성공,,ally_field_unit_1,equip_rule,item=사자의가죽;count=floor(파괴된 유닛 레벨/2),while_equipped,high,
+X03414,1,아군 핸드 야수 유닛 1파괴,activated,,,ally_hand_unit_one,discard_card,count=1;from=아군 핸드 야수 유닛,instant,high,
+X03414,2,파괴된 유닛 lv 2 당 필드 / 유닛 1에 사자의가죽 장착,activated,앞 단계 파괴 성공,,ally_field_unit_1,equip_card,card=사자의가죽;target=필드 유닛1;count=floor(파괴 유닛 레벨/2),while_equipped,high,
 X03415,1,공 / 방 / 체 합이 12 이상 / 적군 유닛 전체 행동불능,activated,적 유닛 AP+DP+HP ≥ 12,,all_enemies,apply_status,status=행동불능,persistent,high,
-X03416,1,적군 유닛 1의 lv 이 아군 / 유닛 1의 코인수 이하 이면 / 아군 필드 맨뒤로 적군 1 / 이동후 lv 만큼 아군1 코인 / 감소,activated,적군 유닛1 레벨 ≤ 아군 유닛1 코인 수,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;then=아군 유닛1 코인 감소량=이동 유닛 레벨,instant,medium,이동과 코인 감소를 분리할 수 있음
-X03417,1,아군 핸드 카드 1 파괴후 / 다음턴 아군 빛소울 4개 / 생성,activated,,,ally_hand_all,destroy,count=1;target=아군 핸드 카드1;then=다음턴 빛소울+4,instant,high,
+X03416,1,적군 유닛 1의 lv 이 아군 / 유닛 1의 코인수 이하 이면 / 아군 필드 맨뒤로 적군 1 / 이동,activated,적군 유닛1 레벨 ≤ 아군 유닛1 코인 수,,enemy_field_unit_1,move_card,source=적군 필드 유닛1;destination=아군 필드 맨 뒤,instant,medium,이동과 코인 감소를 분리할 수 있음
+X03417,1,아군 핸드 카드 1 파괴후,activated,,,ally_hand_all,discard_card,count=1;from=아군 핸드 카드,instant,high,
 X03418,1,"준비턴에 남은 빛 소울 / 이하 lv 인 적군 맨앞, 맨뒤 / 유닛을 적군 핸드로 이동 / 적유닛 하나면 발동 안됨",other,준비턴; 적군 유닛 레벨 ≤ 남은 빛 소울,,other,move_card,targets=적군 맨 앞·맨 뒤 유닛;destination=적군 핸드,instant,high,적군 유닛이 하나면 발동하지 않음
-X03419,1,아군 전체 유닛의 유소울 / 합으로 전투던 빛소울생성,on_soul_cost,,,own_player,generate_soul,light_soul=아군 전체 유닛의 유소울 합;timing=전투턴,instant,medium,원문 전투던 오기 가능
+X03419,1,아군 전체 유닛의 유소울 / 합으로 전투던 빛소울생성,on_soul_cost,,,own_player,generate_soul,light_soul=아군 전체 유닛 유소울 합;when=전투턴,instant,medium,원문 전투던 오기 가능
 X03420,1,아군소각장 5레벨이하 유닛 / 1 삭제후 해당 유닛 공체로 / 아군필드 유닛1 공체 증가. / / 아군 핸드필드 유닛 모두 / 네크로멘서 소속이면 아군 / 필드 빈공간수로 레벨 변경 / 하여 맨뒤 행동불능 재생성,activated,아군 소각장 유닛 레벨 ≤ 5,,ally_field_unit_1,modify_stats,ap/hp=+(소각한 소각장 유닛의 AP/HP),persistent,high,
 X03420,2,아군소각장 5레벨이하 유닛 / 1 삭제후 해당 유닛 공체로 / 아군필드 유닛1 공체 증가. / / 아군 핸드필드 유닛 모두 / 네크로멘서 소속이면 아군 / 필드 빈공간수로 레벨 변경 / 하여 맨뒤 행동불능 재생성,activated,아군 핸드·필드 유닛 전체 네크로멘서 능력,,other,create_card,card=소각된 유닛;level=아군 필드 빈 공간 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,규칙 설명: 3레벨 이외 발동 시 재생성 없음
 X03421,1,아군 유니트만큼의 아군 / 적군 각각 자신의 이름수로 / 자신의 DP를 깎는다.,activated,,,other,modify_stats,dp=-(각 유닛 자신의 카드 이름 글자 수);count=아군 유닛 수;targets=양측 유닛,persistent,medium,적군 수가 아군보다 적으면 적군 수만큼의 아군에게만 DP 감소
