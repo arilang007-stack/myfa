@@ -23,8 +23,8 @@ X03872,1,"적군 유닛 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1
 X03872,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
 X03872,3,3 에게 / 질식상태 부여.,activated,적군 필드 유닛 3,,enemy_field_unit_3,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
 X03873,1,AP와 DP=0,activated,적군 필드 유닛 레벨≥6,,all_enemies,set_stats,ap=0;dp=0,persistent,high,
-X03874,1,"적 1,",activated,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
-X03874,2,"2,",activated,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,1,"적 1,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,2,"2,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
 X03874,3,3 AP/HP / 감소시킨다.,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_3,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
 X03875,1,"아군 1,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_1,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
 X03875,2,"2,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_2,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
