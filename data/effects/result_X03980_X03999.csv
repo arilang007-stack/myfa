@@ -6,7 +6,7 @@ X03981,2,"턴 일의 자리수로 / 적군 필드 유닛 1부터 AP / 단계별 
 X03982,1,"아군 핸드에 킬수 1 이상인 / 유닛 존재시 적 소각장 수 / 로 적군 필드 유닛1부터 / 방/체 단계별 데미지.","activated","아군 핸드에 킬 수≥1인 유닛 존재;피해량=적군 소각장 카드 수",,enemy_field_unit_1,deal_damage,damage=적군 소각장 카드 수;order=DP→HP,instant,high,앞쪽 유닛부터 순차 적용
 X03982,2,"적군 / 소각장 모두 소각.","activated","적군 소각장 카드 전체",,enemy_discard_pile,discard_card,count=all;from=적군 소각장,instant,high,
 X03983,1,행동불능상태가 된다.,"activated","대상 레벨≤아군+적군 남은 무소울 합",,all_allies,apply_status,status=행동불능,n_turns:1,medium,양 진영을 별도 행으로 분리
-X03983,2,"양쪽 남은 무소울 합 이하 / 레벨인 양쪽 필드 유닛은 / 행동불능상태가 된다.","activated","대상 레벨≤아군+적군 남은 무소울 합",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,
+X03983,2,"양쪽 필드 유닛은 / 행동불능상태가 된다.","activated","대상 레벨≤아군+적군 남은 무소울 합",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,
 X03984,1,"아군 필드 유닛 1 파괴.","activated","아군 필드 유닛 1",,ally_field_unit_1,destroy,,instant,high,
 X03984,2,적 필드유닛 1,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_1,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,적군 유닛 1·2·3 각각 적용
 X03984,3,2,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_2,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
