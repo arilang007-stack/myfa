@@ -17,7 +17,7 @@ X03830,2,아군 필드 유닛 전 / 체의 AP에 아군 필드 최저 / 랩 유�
 X03831,1,아군 유닛은 각각 레벨만큼 / AP 상승.,activated,각 아군 필드 유닛 자신의 레벨,,all_allies,modify_stats,ap=+(각 대상 레벨),persistent,high,
 X03832,1,적 유닛 중 특수기술을 보 / 유한 유닛은 맨 뒤로 이동.,activated,적군 필드 특수기술 보유 유닛 전체,,all_enemies,move_card,destination=적군 필드 맨 뒤,instant,medium,여러 대상의 이동 순서가 원문에 명시되지 않음
 X03833,1,아군 전체 DP 합만큼 적군 / 각각의 DP 감소.,activated,감소량=아군 필드 전체 DP 합,,all_enemies,modify_stats,dp=-(아군 필드 DP 합),persistent,high,
-X03834,1,적군 필드 최고 레벨 유닛 / 적 핸드 최저 레벨 유닛을 / 서로 교체한다.,activated,적군 필드 최고 레벨 유닛 1과 적군 핸드 최저 레벨 유닛 1,,other,other,action=적군 필드 최고 레벨 유닛과 적군 핸드 최저 레벨 유닛 교체,instant,medium,교체 대상이 필드/핸드 간 카드 교환으로 해석; 동률은 앞쪽 우선
+X03834,1,적군 필드 최고 레벨 유닛 / 적 핸드 최저 레벨 유닛을 / 서로 교체한다.,activated,적군 필드 최고 레벨 유닛 1과 적군 핸드 최저 레벨 유닛 1,,enemy_field_unit_1,transform_card,card=적군 핸드 최저 레벨 유닛 1;replace=적군 핸드 해당 카드,instant,medium,적군 필드 최고 레벨 유닛과 적군 핸드 최저 레벨 유닛을 서로 교체하는 동작으로 분류;정확한 양방향 이동 구현은 검토 필요
 X03835,1,"아군 1,",activated,증가량=아군 핸드 빈 공간 수;아군 필드 유닛 1,,ally_field_unit_1,modify_stats,ap=+(아군 핸드 빈 공간 수);dp=+(아군 핸드 빈 공간 수),persistent,high,
 X03835,2,2 유닛은 핸드 빈공 / 간수만큼 AP/DP 상승.,activated,증가량=아군 핸드 빈 공간 수;아군 필드 유닛 2,,ally_field_unit_2,modify_stats,ap=+(아군 핸드 빈 공간 수);dp=+(아군 핸드 빈 공간 수),persistent,high,
 X03836,1,아군 장비/야수 능력인 / 유닛은 HP +3.,activated,아군 필드 장비 또는 야수 능력 유닛,,all_allies,modify_stats,hp=+3,persistent,high,
