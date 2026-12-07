@@ -15,7 +15,7 @@ X03948,1,핸드 빈공간 수만큼 공방이 / 감소된다.,activated,대상 �
 X03949,1,"아군 1의 코인을 1개 감소,","activated","아군 필드 유닛 1",,ally_field_unit_1,modify_coin,coin=-1,instant,high,
 X03949,2,"적군 1의 코인을 1개 증가,","activated","적군 필드 유닛 1",,enemy_field_unit_1,modify_coin,coin=+1,instant,high,
 X03949,3,"적군 1의 AP 절반만큼 적군 / 맨 뒤의 유닛 AP/HP 감소.",activated,감소량=적군 유닛 1 AP/2;대상=적군 필드 맨 뒤 유닛,,last_enemy_field_unit,modify_stats,ap=-(적군 유닛 1 AP/2);hp=-(적군 유닛 1 AP/2),persistent,medium,절반의 소수 처리 미확정
-X03950,1,아군 Lv 1,,activated,아군 레벨 1 유닛;해당 슬롯 백필드 지형 이름 수,,ally_field_unit_1,set_stats,ap=지형 이름수;hp=지형 이름수,persistent,medium,레벨 1 유닛의 슬롯 선택 방식 미확정
+X03950,1,"아군 Lv 1,",activated,아군 레벨 1 유닛;해당 슬롯 백필드 지형 이름 수,,ally_field_unit_1,set_stats,ap=지형 이름수;hp=지형 이름수,persistent,medium,레벨 1 유닛의 슬롯 선택 방식 미확정
 X03950,2,2 유닛은 각각 / 슬롯 번호와 백필드와 비교 / 하여 백필드 지형 이름수가 / 공/체가 된다.,activated,아군 레벨 2 유닛;해당 슬롯 백필드 지형 이름 수,,ally_field_unit_2,set_stats,ap=지형 이름수;hp=지형 이름수,persistent,medium,레벨별 대상 슬롯 선택 방식 미확정
 X03951,1,AP/DP가 감소한다.,activated,아군 덱 수>적군 덱 수;감소량=덱 수 차이,,enemy_field_unit_1,modify_stats,ap=-(덱 수 차이);dp=-(덱 수 차이),persistent,medium,적군 1·2 각각 적용 여부 미확정
 X03952,1,"적군 1에게 허약 상태를 / 부여한다.(3턴)","activated","적군 필드 유닛 1",,enemy_field_unit_1,apply_status,status=허약,n_turns:3,high,부가설명: 받는 데미지 2배;단계별 데미지는 적용 제외
