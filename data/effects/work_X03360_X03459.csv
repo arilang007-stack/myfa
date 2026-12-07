@@ -58,7 +58,7 @@ X03398,1,아군 유닛 전체 각각의 카드이름수가 공/체가 된다,act
 X03399,1,아군 핸드 빈공간만큼의 적 AP를,activated,,,other,other,"원문에서 적 AP 감소량, 소각 대상 소각장 및 소각 수의 연결 관계 불명확",instant,low,하나의 복합 문장으로 동작 간 수량 관계와 대상이 명확하지 않아 보류
 X03400,1,아군 필드카드수 만큼 적군 무덤 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 카드 수;from=적군 소각장 유닛,instant,high,
 X03400,2,소각 수 x 10% 만큼 아군 유닛 전체 코인확률 증가,activated,앞 단계에서 실제 소각한 수,,all_allies,modify_coin,coin_probability=+(실제 소각 수×10%),persistent,high,
-X03401,1,아군 적군 필드아이템수로 적군 유닛 전체 공/방 감소,activated,,,all_enemies,modify_stats,ap/dp=-(아군·적군 필드 아이템 수 합),instant,low,"양측 필드 아이템 수를 합산하는지, 각각 다른 방식으로 적용하는지 원문만으로 불명확"
+X03401,1,아군 적군 필드아이템수로 적군 유닛 전체 공/방 감소,activated,,,all_enemies,modify_stats,ap/dp=-(아군·적군 필드 아이템 수 합),instant,medium,"원문은 양측 필드 아이템 수를 기준으로 적군 전체의 AP/DP를 감소시킨다고 명시. 양측 필드에 존재하는 아이템 장수를 합산하는 해석. 각 적군 유닛에 동일한 합계 감소 적용"
 X03402,1,아군 핸드 마법 유닛 1의 AP로 적군 맨앞부터 HP에 단계별 데미지,activated,,,all_enemies,deal_damage,damage=아군 핸드 마법 유닛1 AP;target_order=적군 맨 앞부터;type=HP 단계별,instant,medium,단계별 피해 산식 및 다음 대상 이월 규칙은 별도 규칙 확인 필요
 X03402,2,핸드 마법 유닛 1 파괴,activated,,,ally_hand_unit_one,destroy,target=아군 핸드 마법 유닛1,instant,high,피해 적용 후 파괴
 X03403,1,아군 유닛 1의 킬수 로 적 유닛 1에게 HP 에 데미지,activated,,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 유닛1 킬 수,instant,high,
