@@ -126,23 +126,29 @@ X03438,2,후 아군1 순수한영혼 교체,activated,앞 단계 물리 피해 �
 X03438,3,"아군 핸드필드에 아크엔젤, 발드르 존재시 세라핌으로 교체",activated,아군 핸드 또는 필드에 아크엔젤·발드르 존재,,other,transform_card,card=세라핌;targets=아크엔젤 및 발드르,persistent,medium,아크엔젤·발드르 각각 어느 영역에서 교체되는지 원문은 핸드·필드로만 묶어 설명
 X03439,1,아군 유닛 전체 코인이 사라지고,activated,,,all_allies,modify_coin,coin=0,instant,high,
 X03439,2,각각의 코인수만큼 아군 유닛 AP 증가,activated,앞 단계에서 제거되기 전 각 유닛의 코인 수,,all_allies,modify_stats,ap=+(각 유닛의 기존 코인 수),persistent,high,코인 제거 전 수치를 사용
-X03440,1,적군 킬수가 1이상인 유닛 / 은 킬수가 각각의 AP가 된 / 후 AP에 + 을 부여한다.,activated,적군 유닛 킬 수 ≥ 1,,all_enemies,set_stats,ap=킬 수;ap_symbol=+,persistent,medium,
-X03441,1,"적군 남은 무소울이 0이면 / ""아머해츨링""을 다음위치에 / 소환하고 1이상이면 ""프리 / 즘드래곤""을 다음 위치에 / 소환한다.",activated,적군 남은 무소울=0 또는 ≥1,,other,create_card,"card=0이면 아머해츨링, 1 이상이면 프리즘드래곤;destination=다음 위치",instant,high,
-X03442,1,적군 lv 6 이상 유닛의 / 코인기호를 = 으로 바꾼다.,activated,적군 유닛 레벨 ≥ 6,,all_enemies,set_symbol,coin_symbol==;condition=적군 유닛 레벨≥6,persistent,high,
-X03443,1,적군 유닛 전체 각각의 / 코인수 만큼 AP와 DP를 / 감소시킨다.,activated,,,all_enemies,modify_stats,ap=-(각 대상 코인 수);dp=-(각 대상 코인 수),persistent,high,
-X03444,1,아군 유닛 전체 코인수만큼 / 적군 소각장 유닛을 아군 / 소각장으로 이동,activated,,,other,move_card,count=아군 전체 코인 수;source=적군 소각장 유닛;destination=아군 소각장,instant,medium,
-X03445,1,"아군 lv 1, 2 유닛 1의 글자 / 수와 동일한 적군 1과 아군 / 1을 파괴한다.",activated,아군 유닛 레벨 1 또는 2; 적군 유닛1 이름 글자 수=아군 유닛1 이름 글자 수,,other,destroy,targets=적군 필드 유닛1;아군 필드 유닛1,instant,medium,
-X03446,1,아군 유닛 1의 킬수가 아 / 군의 LP가 된 후,activated,,,other,modify_lp,lp=아군 유닛1의 킬 수,instant,high,LP는 Land Point
-X03447,1,아군 행동 가능한 유닛1의 / AP/DP/HP는 핸드 유닛1 / 과 같아진다.,activated,아군 필드 유닛1 행동 가능,,ally_field_unit_1,set_stats,ap/dp/hp=아군 핸드 유닛1의 AP/DP/HP,persistent,high,
-X03448,1,"적군 핸드 마법 1을 레벨과 / 속성, 시점은 유지한 채로 "" / 매직얼터""카드로 변경한다.",activated,,,enemy_hand_unit_one,transform_card,card=매직얼터;preserve=레벨·속성·시점,persistent,high,
-X03449,1,"적 필드 장비/야수 능력 중 / HP가 6보다 높은 유닛은, / 자신 AP로 자신에게 HP데 / 미지를 준다.",activated,장비 또는 야수 능력; HP > 6,,all_enemies,deal_damage,hp_damage=자신 AP;target=self,instant,high,
-X03450,1,아이템 미착용 적군 유닛 / 은 자신의 이름수의 절반 / 만큼 HP를 깎는다.,activated,아이템 미착용,,all_enemies,modify_stats,hp=-floor(카드 이름 글자 수/2),instant,high,
-X03451,1,적군 유닛 중 AP 6 이상은 / DP가 HP가 되고 AP가 DP / 가 되고 HP가 AP가 된다.,activated,적군 유닛 AP ≥ 6,,all_enemies,swap_stats,ap→dp;dp→hp;hp→ap,persistent,high,
-X03452,1,적군 유닛 중 유지비가 3개 / 이상인 유닛의 AP/HP를 / 아군수만큼 깎는다.,activated,적군 유닛 유지비 ≥ 3,,all_enemies,modify_stats,ap=-(아군 유닛 수);hp=-(아군 유닛 수),persistent,high,
-X03453,1,적군 유니트 중 HP가 AP보 / 다 큰 유닛은 자신의 AP로 / HP를 깎는다.,activated,적군 유닛 HP > AP,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),instant,high,
-X03454,1,적군 필드마법 1 파괴.,activated,적 필드 마법1 파괴 실패,,enemy_field_unit_1,destroy,target=적군 필드 마법1,instant,medium,디스인첸트 카드 상호작용으로 파괴 성공 판정이 달라질 수 있음
-X03455,1,적군 장비/마법 능력 중 / HP가 AP보다 큰 유닛은 / 자신 레벨로 HP를 깎는다.,activated,적군 장비 또는 마법 능력; HP > AP,,all_enemies,modify_stats,hp=-(각 대상 레벨),instant,high,
-X03456,1,"적군 유닛 1, 2의 코인수를 / 1로 줄이고 줄어든 코인수 / 만큼 아군 1의 HP가 증가 / 한다.",activated,,,other,modify_stats,enemy1.coin=1;enemy2.coin=1;ally1.hp=+(적군1·2에서 감소한 코인 수 합),persistent,medium,
-X03457,1,lv 4 이상의 유닛 중 HP가 / AP보다 큰 적군 유닛은 / 행동불능된다.,activated,적군 유닛 레벨 ≥ 4; HP > AP,,all_enemies,apply_status,status=행동불능,persistent,high,
-X03458,1,적군 아이템 착용 유닛 / 존재시 아이템 미착용 유닛 / 은 AP = 0 이 된다.,activated,적군 아이템 착용 유닛 존재; 대상은 아이템 미착용,,all_enemies,set_stats,ap=0;target=아이템 미착용 적군 유닛,persistent,high,
-X03459,1,AP와 DP의 합이 HP이하인 / 적군 유닛은 아군 남은 LP / 만큼 공/방/체가 깎인다. / LP=0,activated,적군 AP+DP ≤ HP,,all_enemies,modify_stats,condition=적군 AP+DP≤HP;ap/dp/hp=-(아군 남은 LP),persistent,high,LP=Land Point; LP=0이면 감소량 0
+X03440,1,적군 킬수가 1이상인 유닛은 킬수가 각각의 AP가 된,activated,,,all_enemies,set_stats,ap=각 대상 자신의 킬 수;condition=킬 수≥1,persistent,high,
+X03440,2,AP에 + 을 부여한다,activated,앞 단계에서 AP 설정한 적군 유닛,,all_enemies,set_symbol,ap_symbol=+;condition=킬 수≥1,persistent,high,
+X03441,1,"적군 남은 무소울이 0이면 ""아머해츨링""을 다음위치에 소환한다",activated,적군 남은 무소울=0,,other,create_card,card=아머해츨링;destination=다음 위치,instant,high,다음 위치 소환
+X03441,2,"1이상이면 ""프리즘드래곤""을 다음 위치에 소환한다",activated,적군 남은 무소울≥1,,other,create_card,card=프리즘드래곤;destination=다음 위치,instant,high,다음 위치 소환
+X03442,1,적군 lv 6 이상 유닛의 코인기호를 = 으로 바꾼다,activated,적군 유닛 레벨≥6,,all_enemies,set_symbol,coin_symbol==,permanent,high,
+X03443,1,적군 유닛 전체 각각의 코인수 만큼 AP와 DP를 감소시킨다,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 코인 수);dp=-(각 대상 자신의 코인 수),instant,high,
+X03444,1,아군 유닛 전체 코인수만큼 적군 소각장 유닛을 아군 소각장으로 이동,activated,,,other,move_card,count=아군 전체 유닛 코인 수 합;from=적군 소각장 유닛;to=아군 소각장,instant,medium,적군 소각장에서 어느 위치부터 이동하는지 원문에 없음
+X03444,2,아군 유닛 전체 코인 감소,activated,,,all_allies,modify_coin,coin=0,instant,high,코인 수 전체 감소. 원문에 감소량이 명시되지 않아 0으로 설정하는 동작으로 해석
+X03445,1,"아군 lv 1, 2 유닛 1의 글자수와 동일한 적군 1과 아군 1을 파괴한다",activated,아군 유닛1 레벨=1 또는 2; 이름 글자 수 조건,,,destroy,targets=적군 필드 유닛1 및 아군 필드 유닛1,instant,low,이름 글자 수 비교가 어느 카드들 사이에서 성립해야 하는지 원문만으로 불명확
+X03446,1,아군 유닛 1의 킬수가 아군의 LP가 된 후,activated,,,own_player,modify_lp,lp=아군 필드 유닛1의 킬 수,instant,high,LP는 Land Point
+X03446,2,킬수=0,activated,LP 변경 후,,ally_field_unit_1,modify_stats,kill=0,instant,high,
+X03447,1,아군 행동 가능한 유닛1의 AP/DP/HP는 핸드 유닛1과 같아진다,activated,아군 필드 유닛1 행동 가능,,,set_stats,ap/dp/hp=아군 핸드 유닛1의 AP/DP/HP,permanent,high,대상은 아군 필드 유닛1
+X03448,1,"적군 핸드 마법 1을 레벨과 속성, 시점은 유지한 채로 ""매직얼터""카드로 변경한다",activated,,,enemy_hand_card_one,transform_card,card=매직얼터;preserve=레벨·속성·시점,persistent,high,
+X03449,1,"적 필드 장비/야수 능력 중 HP가 6보다 높은 유닛은, 자신 AP로 자신에게 HP데미지를 준다",activated,적군 유닛이 장비 또는 야수 능력 보유; HP>6,,all_enemies,deal_damage,damage=각 대상 자신의 AP;target=self,instant,high,
+X03450,1,아이템 미착용 적군 유닛은 자신의 이름수의 절반만큼 HP를 깎는다,activated,아이템 미착용,,all_enemies,modify_stats,hp=-floor(각 대상 카드 이름 글자 수/2),instant,high,능력 규칙 설명: 이름 수 절반의 내림수치
+X03451,1,적군 유닛 중 AP 6 이상은 DP가 HP가 되고 AP가 DP가 되고 HP가 AP가 된다,activated,적군 유닛 AP≥6,,all_enemies,swap_stats,ap→dp;dp→hp;hp→ap,permanent,high,
+X03452,1,적군 유닛 중 유지비가 3개 이상인 유닛의 AP/HP를 아군수만큼 깎는다,activated,적군 유닛 유지비≥3,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수);hp=-(아군 필드 유닛 수),instant,high,
+X03453,1,적군 유니트 중 HP가 AP보다 큰 유닛은 자신의 AP로 HP를 깎는다,activated,적군 유닛 HP>AP,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),instant,high,
+X03454,1,적군 필드마법 1 파괴,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,
+X03454,2,실패시 아군 핸드 아이템 카드 1을 파괴하고 핸드에 재생성,activated,적 필드 마법1 파괴 실패,,,ally_hand_card_one,transform_card,destroy=아군 핸드 아이템 카드1;recreate=아군 핸드,instant,medium
+X03455,1,적군 장비/마법 능력 중 HP가 AP보다 큰 유닛은 자신 레벨로 HP를 깎는다,activated,적군 유닛이 장비 또는 마법 능력 보유; HP>AP,,all_enemies,modify_stats,hp=-(각 대상 자신의 레벨),instant,high,
+X03456,1,"적군 유닛 1, 2의 코인수를 1로 줄이고",activated,,,other,modify_coin,enemy_unit_1.coin=1;enemy_unit_2.coin=1,permanent,high,
+X03456,2,줄어든 코인수만큼 아군 1의 HP가 증가한다,activated,앞 단계에서 실제로 감소한 양,,ally_field_unit_1,modify_stats,hp=+(적군 유닛1·2에서 감소한 코인 수 합),permanent,high,
+X03457,1,lv 4 이상의 유닛 중 HP가 AP보다 큰 적군 유닛은 행동불능된다,activated,적군 유닛 레벨≥4; HP>AP,,all_enemies,apply_status,status=행동불능,persistent,high,
+X03458,1,적군 아이템 착용 유닛 존재시 아이템 미착용 유닛은 AP = 0 이 된다,activated,적군 필드에 아이템 착용 유닛 존재; 대상은 아이템 미착용,,all_enemies,set_stats,ap=0;target=아이템 미착용 적군 유닛,persistent,high,
+X03459,1,AP와 DP의 합이 HP이하인 적군 유닛은 아군 남은 LP 만큼 공/방/체가 깎인다,activated,적군 AP+DP≤HP,,all_enemies,modify_stats,ap/dp/hp=-(아군 남은 LP),instant,high,LP=Land Point; LP=0이면 감소량 0
