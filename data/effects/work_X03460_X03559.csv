@@ -29,8 +29,7 @@ X03478,1,HP에 *를 부여한다.,activated,아군 아이템 장착 유닛,,all_
 X03479,1,적군 유닛 전체 lv 2 증가,activated,,,all_enemies,modify_level,level=+2,persistent,high,
 X03479,2,AP 2 / DP 1 감소,activated,앞 단계 레벨 증가 적용 후,,all_enemies,modify_stats,ap=-2;dp=-1,persistent,high,
 X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계별 감소",activated,아이템 미착용 유닛,,other,modify_stats,sides=아군·적군;count=각각 상대 진영 유닛 수;stats=AP/DP/HP;method=단계별 감소;order=AP→DP→HP,persistent,low,"사용자 확인: 단계별 감소는 AP부터 시작해 DP, HP 순서로 진행. 각 진영의 유닛 수를 기준으로 감소하나 세부 산식은 원문에 추가 설명 없음"
-X03481,1,아군 적군 아이템 미착용 / 유니트는,activated,아이템 미착용 아군 유닛,,all_allies,set_stats,dp=각 대상 자신의 AP,persistent,high,아군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
-X03481,2,DP가 각각의 AP / 가 된다.,activated,아이템 미착용 적군 유닛,,all_enemies,set_stats,dp=각 대상 자신의 AP,persistent,high,적군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
+X03481,1,DP가 각각의 AP / 가 된다.,activated,아군·적군 아이템 미착용 유닛,,other,set_stats,양 진영 각 대상의 DP=자신의 AP,persistent,high,아군과 적군의 아이템 미착용 유닛 각각에 적용되는 하나의 설정 효과로 통합
 X03482,1,"아군 1, 2의 AP 증가",activated,,,all_allies,modify_stats,ap=+(적군 필드 유닛1 카드 이름 글자 수);slots=아군 필드 유닛1·2,persistent,medium,아군 필드 유닛 1·2에 동일 수치 적용. 이름수는 카드 이름 글자 수
 X03483,1,적 빈공간수만큼의 적군에 / 게 아군 빈공간수만큼 데미 / 지주고,activated,,,all_enemies,deal_damage,count=적 필드 빈 공간 수;damage=아군 필드 빈 공간 수,instant,medium,사용자 확인: 적 필드 빈 공간 수만큼 적군 유닛에게 각각 아군 필드 빈 공간 수만큼 피해를 적용
 X03483,2,아군 빈공간수만큼 / 의 아군에게 적 빈공간수만 / 큼 데미지,activated,,,all_allies,deal_damage,count=아군 필드 빈 공간 수;damage=적 필드 빈 공간 수,instant,medium,사용자 확인: 아군 필드 빈 공간 수만큼 아군 유닛에게 각각 적 필드 빈 공간 수만큼 피해를 적용
@@ -41,7 +40,8 @@ X03485,2,모두 소멸.,on_defend,아군·적군 필드 카드 수 합의 일의
 X03486,1,"적 필드 맨뒤 유닛1 / 일반공격,",on_attack,,,last_enemy_field_unit,replace_skill,skill=일반공격,persistent,medium,적 필드 맨 뒤 유닛1의 특수기술을 일반공격으로 변경
 X03486,2,*0/*0/▼1 변경,on_attack,,,last_enemy_field_unit,set_symbol,ap=*;dp=*;hp=▼1,persistent,medium,AP/DP/HP 순서로 *0/*0/▼1 기호·수치 변경. 복합 기호 조작
 X03486,3,하여 덱 이동,on_attack,,,last_enemy_field_unit,move_card,from=적 필드 맨 뒤 유닛;to=소유자 덱,instant,high,
-X03486,4,방어시 순속 / 성 조건 충족하면 적 필드 / 유닛1 공체로 적 필드 유닛 / 전체 공체 변경후 AP 고정.,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,set_stats,ap/dp/hp=적 필드 유닛1의 AP/DP/HP;then=AP 고정,persistent,low,공체 변경 후 AP 고정의 정확한 처리 순서·고정 방식이 불명확
+X03486,4,적 필드 / 유닛1 공체로 적 필드 유닛 / 전체 공체 변경,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,set_stats,ap/hp=적 필드 유닛1의 AP/HP,persistent,medium,'공체'는 AP/HP로 해석. DP는 포함하지 않음
+X03486,5,후 AP 고정.,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,other,AP 고정,persistent,low,공체 변경 뒤 AP 고정 동작. 고정의 내부 구현·기호 표현은 원문만으로 특정할 수 없어 보류
 X03487,1,"적 / 1,2에게 HP데미지.",on_attack,,,all_enemies,deal_damage,hp_damage=ceil(아군 필드 유닛 전체 AP 합/2);count=적 필드 앞쪽 2개,instant,high,적 필드 앞쪽 유닛 1·2에 각각 HP 직접 데미지
 X03487,2,방어시 / 순속성 조건 충족하면 아군 / 필드유닛 수만큼 적 필드유 / 닛 전체 공방체 각각 감소.,on_defend,아군 백필드 생성 유소울이 모두 숲소울,,all_enemies,modify_stats,ap/dp/hp=-(아군 필드 유닛 수),persistent,high,
 X03488,1,공격시 순속성 조건을 충족 / 하면 아군 필드유닛1의 AP / 만큼 적 1부터 방체 단계별 / 데미지를 주고,on_attack,아군 백필드 생성 유소울이 모두 금속소울,,enemy_field_unit_1,deal_damage,damage=아군 필드 유닛1의 AP;method=방체 단계별,instant,medium,방체 단계별 데미지 규칙에 따라 DP에 따른 감소폭 가감
