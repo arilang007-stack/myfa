@@ -190,31 +190,31 @@ X02839,1,소울코스트시 빛유소울 1을 소각한 후,on_soul_cost,,,own_p
 X02839,2,골드랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=골드랜드;value=+1,permanent,medium,히어로 포인트 전용 operation enum 없음; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02839,3,아군 골드랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,골드랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02840,1,아군 백필드 생성 유소울이 모두 암흑소울이면 다음턴에 암흑소울을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,own_player,generate_soul,type=암흑유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02840,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02840,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02840,3,아군 LP를 1 감소시킨 후,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02840,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02841,1,아군 백필드 생성 유소울이 모두 / 불소울이면 다음턴에 불소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 불유소울,,own_player,generate_soul,type=불유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02841,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02841,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02841,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 불유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02841,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 불유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02842,1,아군 백필드 생성 유소울이 모두 / 물소울이면 다음턴에 물소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 물유소울,,own_player,generate_soul,type=물유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02842,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02842,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02842,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 물유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02842,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 물유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02843,1,아군 백필드 생성 유소울이 모두 / 숲소울이면 다음턴에 숲소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 숲유소울,,own_player,generate_soul,type=숲유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02843,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02843,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02843,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 숲유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02843,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 숲유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02844,1,아군 백필드 생성 유소울이 모두 / 금속소울이면 다음턴에 금속소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,generate_soul,type=금속유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02844,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02844,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02844,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02844,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 금속유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02845,1,아군 백필드 생성 유소울이 모두 / 대지소울이면 다음턴에 대지소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,generate_soul,type=대지유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02845,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02845,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02845,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02845,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 대지유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02846,1,아군 백필드 생성 유소울이 모두 / 빛소울이면 다음턴에 빛소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 빛유소울,,own_player,generate_soul,type=빛유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02846,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,low,원문은 '아군 라이프-1'로 표기; LP(지형 놓기 포인트)와 동일 자원인지 미확정; 허용 값 추가 후보: modify_life
+X02846,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,능력 규칙설명에 LP를 1 감소시킨다고 명시; 아군 라이프는 최소 1까지 감소
 X02846,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 빛유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02846,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 빛유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02847,1,"소울코스트시 아군 백필드 생성 / 유소울이 없으면,",on_soul_cost,아군 백필드 생성 유소울 없음,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 무속성 유닛 1 대상
