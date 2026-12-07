@@ -2100,3 +2100,14 @@
 - 브랜치 chatgpt-workspace만 수정. main 읽기 전용.
 
 - CSV 직렬화 수정 및 최종 재검증 (2026-12-07): X04040–X04059 작업본/결과본을 다시 저장하고 GitHub 재조회. 최종 32행, 헤더·12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류/공란 0, source_span 원문 불일치 0, 긴 전체 원문 span 0, 동일 ID 중복 span 0, operation other/unknown 1/32(3.13%), effect_no 순번 오류 0. 작업본과 결과본 SHA 동일. 최종 CSV 직렬화 검증 이후에만 이 배치를 완료 처리.
+
+
+
+## X03880–X03899 결과 파일 생성 및 최종 재검증 (2026-12-08)
+- 기존 work_X03880_X03899.csv 31개 동작 행을 원문 effects_unique.csv(main)와 다시 대조했다.
+- CSV 결과 파일 data/effects/result_X03880_X03899.csv를 생성. work/result 내용 동일.
+- 8개 검사 실제 재실행: 1) 헤더/12열 통과(31/31), 2) ID 20/20·누락 0·범위 밖 0, 3) trigger/target/operation enum 오류 0, 4) duration 형식 오류·공란 0, 5) source_span 원문 불일치 0, 6) 긴 전체 원문 span 0·동일 ID 중복 span 0, 7) operation other/unknown 0/31(0.00%), 8) 원문 20개 및 31개 동작 행 의미 대조 재확인.
+- 추가 검사: effect_no 순번 오류 0. target=other 4행(X03884, X03886, X03888, X03891)은 유지하며 operation other/unknown 집계와 혼동하지 않도록 검수 문서에 명시.
+- confidence: high 14, medium 15, low 2. 미확정 항목은 기존 note 그대로 유지.
+- result 파일 및 PROGRESS.md 저장 후 GitHub 재조회 확인 완료. 브랜치 chatgpt-workspace, main 읽기 전용.
+- 승인 범위 X03560–X04059 안의 누락 배치 X03880–X03899 보완 완료. 전체 범위 X04059는 넘지 않음.
