@@ -14,7 +14,7 @@ X03828,1,아군 1의 킬수를 0으로 변경 / 후,activated,아군 필드 유�
 X03828,2,변경된 킬수 1마다 솔져1 / 을 다음 위치에 생성.,activated,생성 수=앞 단계에서 0으로 변경된 킬 수,,own_player,create_card,card=솔져;count=초기 킬 수;destination=다음 위치,instant,high,다음 위치 소환
 X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,other,ap=*0,persistent,low,원문 '*0'의 별표 기호 의미가 불명확하여 AP를 0으로 설정한다고 확정하지 않음
 X03829,2,감소수/ / 나머지 아군수(올림)로 아 / 군 전체 AP 상승.,activated,아군 필드 유닛 수≥2;증가량=맨 뒤 유닛의 AP 감소량/나머지 아군 유닛 수(올림),,all_allies,modify_stats,ap=+ceil(감소량/나머지 아군 유닛 수),persistent,low,맨 뒤 유닛의 AP 감소량 산출 기준 및 나머지 유닛 수에서 맨 뒤 포함 여부 불명확
-X03830,2,아군 필드 유닛 전 / 체의 AP에 아군 필드 최저 / 랩 유닛1의 AP를 더한다.,activated,조건=아군 최고 레벨<적군 최고 레벨;증가량=아군 최저 레벨 유닛 1 AP,,all_allies,modify_stats,ap=+(아군 최저 레벨 유닛 1 AP),persistent,high,최저 레벨 동률이면 앞쪽 유닛 우선
+X03830,1,아군 필드 유닛 전 / 체의 AP에 아군 필드 최저 / 랩 유닛1의 AP를 더한다.,activated,조건=아군 최고 레벨<적군 최고 레벨;증가량=아군 최저 레벨 유닛 1 AP,,all_allies,modify_stats,ap=+(아군 최저 레벨 유닛 1 AP),persistent,high,최저 레벨 동률이면 앞쪽 유닛 우선
 X03831,1,각각 레벨만큼 / AP 상승.,activated,각 아군 필드 유닛 자신의 레벨,,all_allies,modify_stats,ap=+(각 대상 레벨),persistent,high,
 X03832,1,맨 뒤로 이동.,activated,적군 필드 특수기술 보유 유닛 전체,,all_enemies,move_card,destination=적군 필드 맨 뒤,instant,medium,여러 대상의 이동 순서가 원문에 명시되지 않음
 X03833,1,DP 감소.,activated,감소량=아군 필드 전체 DP 합,,all_enemies,modify_stats,dp=-(아군 필드 DP 합),persistent,high,
