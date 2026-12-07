@@ -86,3 +86,45 @@ X03209,2,해당유닛은 소멸,activated,위 교체 대상 유닛,,all_allies,d
 X03209,3,행동불능된 유닛도 발동,activated,행동불능 상태 가능,,all_allies,other,activation=행동불능 유닛에도 적용,instant,high,발동 조건 설명
 X03209,4,"적 1,2 HP 2 데미지.",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2",instant,high,파이어애로우 특수기술
 X03209,5,"적 1,2,3 HP 2 데미지.",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,high,파이어볼 특수기술
+X03210,1,"필드의 아군,적군1,2 lv 유닛은 원래의 능력으로 각각 상대핸드에 이동된다.",activated,,,other,move_card,"targets=아군·적군 필드 레벨 유닛1,2;destination=상대 핸드;restore=원래 능력",instant,medium,진영별 대상 구분은 원문 기준
+X03211,1,아군 생성 유소울이 모두 물 소울이면,activated,아군 생성 유소울이 모두 물소울,,own_player,other,condition=생성 유소울 전체 물소울,instant,high,백필드 생성 유소울 확인
+X03211,2,아군 필드 유닛 1의 레벨 이하인 적 필드마법 1을 적 핸드 빈 공간으로 이동시킨다.,activated,마법 레벨 ≤ 아군 필드 유닛1 레벨; 적 핸드 빈 공간 존재,,enemy_field_unit_1,move_card,destination=적 핸드 빈 공간,instant,high,적 필드 마법1 대상
+X03212,1,아군 필드 머메이드 종족 유닛 전체의 HP합 이하 HP인 적 필드유닛 전체 AP=0.,activated,적 유닛 HP ≤ 아군 머메이드 HP 합,,all_enemies,set_stats,ap=0,persistent,high,
+X03213,1,아군 핸드 빈공간수만큼 적 핸드 아이템을 숲소울로 변경한 후,activated,적 핸드 아이템 존재,,enemy_hand_unit_one,transform_card,card=숲소울;count=아군 핸드 빈 공간 수,instant,medium,
+X03213,2,아군 핸드 빈공간으로 이동시킨다.,activated,적 핸드 아이템 존재,,ally_hand_all,move_card,destination=아군 핸드 빈 공간,instant,high,변경된 숲소울을 이동
+X03214,1,적군 유닛 공/방/체 합이 13 이상인 유닛의 AP=*0,activated,AP+DP+HP ≥ 13,,all_enemies,set_stats,ap=*0,persistent,high,
+X03214,2,DP =0 이 된다.,activated,AP+DP+HP ≥ 13,,all_enemies,set_stats,dp=0,persistent,high,
+X03215,1,아군 필드 장비유닛1의 AP만큼 적 필드 맨앞 맨뒤 유닛에게 방체 단계별 데미지,activated,아군 필드 장비능력 유닛 존재,,other,deal_damage,amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별,instant,medium,
+X03215,2,해당 유닛1이 금속 속성 유닛이 아니면 데미지 수치를 절반(올림)으로 줄인다.,activated,첫 장비능력 유닛이 금속 속성 아님,,other,other,damage=ceil(기본 데미지/2),instant,high,
+X03216,1,"아군 장비 1,2레벨 유닛중 킬수가 1 이상인 유닛을 """"베테랑솔져""""로 교체",activated,장비능력; 레벨 1 또는 2; 킬 수 ≥ 1,,all_allies,transform_card,card=베테랑솔져,persistent,high,
+X03217,1,적군 전체는 아군유닛 1과 같은 종류의 능력이 된다.,activated,,,all_enemies,change_affiliation,ability=아군 유닛1의 능력 종류,persistent,high,능력 종류: 장비·마법·야수·만능
+X03218,1,아군 유닛 1의 공방체를 적군 맨앞 맨뒤 유닛에게 부여한다.,activated,,,other,set_stats,stats=아군 유닛1의 AP/DP/HP;targets=적 맨앞·맨뒤,persistent,high,부여는 동일하게 변경
+X03219,1,게임턴이 4턴이 증가된다.,activated,,,own_player,other,game_turn=+4,instant,high,다음 턴에 적용
+X03220,1,적군 AP 5 이하 AP=*0,activated,적군 AP ≤ 5,,all_enemies,set_stats,ap=*0,persistent,high,
+X03220,2,DP +2,activated,적군 AP ≤ 5,,all_enemies,modify_stats,dp=+2,persistent,high,
+X03221,1,적군 모든 유닛 자신의 킬수 만큼 HP 감소,activated,,,all_enemies,modify_stats,hp=-(각 유닛 자신의 킬 수),persistent,high,
+X03222,1,남은 빛소울과 같은lv인 아군핸드유닛 전체는 프론트 필드로 이동된다.,activated,유닛 레벨=남은 빛소울,,ally_hand_all,move_card,destination=아군 프론트 필드,instant,high,
+X03223,1,"아군, 적군소각장의 유닛은 모두 소멸된다.",activated,,,other,other,discard_pile_units=아군·적군 전체 제거,instant,high,소각장 유닛 카드 제거; 전용 operation 없음
+X03224,1,적군 유닛중 가장 높은 AP만큼 아군 적군 전체 물리 데미지를 준다.,activated,,,other,deal_damage,damage=적군 최고 AP;type=physical;targets=아군·적군 전체,instant,high,DP에 따라 피해 가감
+X03225,1,적 필드 유닛 전체 HP 1 데미지,activated,,,all_enemies,deal_damage,hp=1,instant,high,
+X03225,2,아군 필드 빈공간 만큼의 파이어볼을 아군 필드 다음 위치에 소환한다.,activated,,,other,create_card,card=파이어볼;count=아군 필드 빈 공간 수;position=아군 필드 다음 위치,instant,high,
+X03225,3,"적군 필드 유닛 1,2,3 HP 2 데미지.",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,high,파이어볼 특수기술
+X03226,1,적군 마법 1을 아군 필드 다음 위치에 행동가능으로 이동,activated,,,enemy_field_unit_1,move_card,destination=아군 필드 다음 위치;action_state=행동가능,instant,high,
+X03226,2,해당 마법 레벨 절반만큼 아군 다음턴 무솔 감소. (내림),turn_start,,,own_player,generate_soul,neutral_soul=-(floor(이동 마법 레벨/2)),instant,high,
+X03227,1,아군 핸드 유닛1 파괴후,activated,,,ally_hand_unit_one,destroy,,instant,high,
+X03227,2,아군 유닛 전체에게 해당 유닛의 공/체 특수기술 부여,activated,,,all_allies,grant_skill,stats=파괴된 유닛 AP/HP;skills=파괴된 유닛 특수기술,persistent,medium,
+X03227,3,파괴된 유닛의 공체만큼 아군 필드 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,ap=+파괴된 유닛 AP;hp=+파괴된 유닛 HP,persistent,high,규칙 설명
+X03228,1,아군 필드 유닛1의 레벨 이상인 적 필드 최고 레벨 유닛1을 파괴,activated,적 최고 레벨 ≥ 아군 필드 유닛1 레벨,,enemy_field_unit_1,destroy,,instant,high,
+X03228,2,아군이 3 이상 생성하는 유소울 수만큼 아군 필드 유닛1의 유지비를 영구히 증가,activated,아군 생성 유소울 종류 수 ≥ 3,,ally_field_unit_1,modify_upkeep,upkeep=+아군 생성 유소울 종류 수,permanent,high,
+X03228,3,아군 필드 유닛1을 아군 핸드 빈공간에 이동한다.,activated,,,ally_field_unit_1,move_card,destination=아군 핸드 빈 공간,instant,high,핸드가 꽉 차면 소각장 이동 규칙이 설명에 있음
+X03229,1,아군 생성 유소울이 모두 대지소울이면 적 필드 유닛1부터 방체 단계별 12 데미지.,activated,아군 생성 유소울이 모두 대지소울,,all_enemies,deal_damage,damage=12;type=방체 단계별;target=적 필드 유닛1부터,instant,high,
+X03229,2,아군 생성 유소울이 모두 대지소울이 아니면 데미지수치 2 감소.,activated,아군 생성 유소울 중 대지소울이 아닌 종류 존재,,all_enemies,deal_damage,damage=10;type=방체 단계별,instant,high,
+X03230,1,아군 필드 빛속성 유닛 1 아군 핸드로 이동 후,activated,,,ally_field_unit_1,move_card,condition=빛속성;destination=아군 핸드,instant,high,
+X03230,2,아군 적군 소각장 맨위의 유닛 1을 아군 필드 맨 뒤 AP/HP 1 증가시켜 소환,activated,,,other,create_card,card=소각장 맨 위 유닛;source=아군 또는 적군 소각장;position=아군 필드 맨 뒤;ap=+1;hp=+1,instant,low,아군/적군 소각장 중 선택 규칙 불명확
+X03231,1,아군 프론트 필드 유닛을 맨뒤부터 핸드 빈공간만큼 핸드로 이동시키고,activated,,,ally_hand_all,move_card,count=아군 핸드 빈 공간 수;order=필드 맨뒤부터;destination=아군 핸드,instant,high,
+X03231,2,이동수 만큼 적군행동불능이 된다.,activated,아군 필드에서 핸드로 이동한 수만큼,,all_enemies,apply_status,status=행동불능;count=이동 수,persistent,high,
+X03232,1,적군 소각장 유닛을 5장까지 소각 시키고,activated,,,enemy_discard_pile,other,count=최대 5;action=소각,instant,high,소각장 카드 제거; 전용 operation 없음
+X03232,2,소각 수만큼 다음턴 금속소울생성,turn_start,,,own_player,generate_soul,metal_soul=소각 수,instant,high,
+X03233,1,"아군 야수 유닛1의 코인 수로 상대 유닛 1,2 각각 방/체 단계별 데미지",activated,,,other,deal_damage,"damage=아군 야수1 코인 수;type=방체 단계별;targets=적 유닛1,2",instant,high,
+X03233,2,아군 야수 1 코인 = 0,activated,,,ally_field_unit_1,modify_coin,coin=0,instant,high,
+X03234,1,"아군 유닛수만큼 아군,적군 AP를 각각 비교후 AP높은 유닛 행동불능",activated,,,other,apply_status,status=행동불능;comparison=아군·적군 유닛 대응 비교;count=아군 유닛 수,persistent,medium,각 비교에서 AP가 높은 쪽 대상
