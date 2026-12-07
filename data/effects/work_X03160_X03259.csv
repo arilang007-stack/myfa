@@ -1,0 +1,40 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03160,1,아군 유닛 1 파괴,activated,,,ally_field_unit_1,destroy,,instant,high,
+X03160,2,"적군 유닛 1, 2는 행동불능",activated,,,other,apply_status,status=행동불능,persistent,high,적군 유닛 1·2 각각
+X03161,1,아군 소각장의 유닛 수만큼 상대 소각장 카드를 위에서 부터 소각시킨다.,activated,,,enemy_discard_pile,other,count=아군 소각장 유닛 수만큼 소각,instant,medium,소각장 카드 제거; 전용 operation 없음
+X03162,1,적군1의 공/방/체 를 합해 짝수이면 적군1 파괴,activated,적군 유닛 1 존재,,enemy_field_unit_1,destroy,condition=AP+DP+HP 합 짝수,instant,high,
+X03162,2,홀수이면 아군1 파괴,activated,아군·적군 유닛 1 존재,,ally_field_unit_1,destroy,condition=적군1 AP+DP+HP 합 홀수,instant,high,
+X03163,1,아군 맨 앞 유닛이 장착한 아이템 Lv 이하 적1 HP를 아군 1의 AP만큼 감소,activated,적1 아이템 Lv ≤ 아군 맨 앞 유닛 장착 아이템 Lv,,enemy_field_unit_1,deal_damage,hp=아군 유닛1 AP,instant,low,레벨 비교의 정확한 기준은 원문 표현 그대로 보류
+X03164,1,아군 마법능력 유닛 수만큼 맨 뒤에 파이어볼 카드소환,activated,,,other,create_card,card=파이어볼;count=아군 마법능력 유닛 수,instant,high,맨 뒤 소환
+X03164,2,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,medium,파이어볼 특수기술
+X03165,1,"적유닛 1,2의 HP- 아군 LP",activated,,,other,modify_stats,"hp=-(아군 LP);targets=적 유닛 1,2",instant,medium,
+X03165,2,다음턴 LP=0,turn_start,,,own_player,set_stats,LP=0,instant,high,다음 턴 아군 LP
+X03166,1,적군 유닛 전체의 위치가 좌우 대칭으로 바뀐다.,activated,,,all_enemies,move_card,position=좌우 대칭,instant,high,
+X03166,2,행동 상태는 그대로 유지.,activated,,,all_enemies,other,action_state=유지,persistent,high,이동 후 행동 상태 보존
+X03167,1,아군 필드 에피소드 슬라임 존재시 적 필드 유닛 전체의 코인을 ×C2/×C2/×C2 로 변경한다.,activated,아군 필드 에피소드 슬라임 존재,,all_enemies,modify_coin,coin=×C2/×C2/×C2,persistent,medium,
+X03168,1,특수기술을 가진 적군 유닛 전체에 혼란기술을 부여.,activated,특수기술 보유,,all_enemies,grant_skill,skill=혼란공격,persistent,high,
+X03168,2,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,passive,AP ≥ 1; 공격시,,opponent,swap_stats,ap<->hp,this_attack,high,혼란공격 설명
+X03169,1,아군 치명기술 보유 유닛수 만큼의 적군은 =1/0/=1.,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수,persistent,low,대상 선정·대상 수 기준 불명확
+X03169,2,AP1 이상으로 공격시 상대의 HP=1.,passive,AP ≥ 1; 공격시,,opponent,set_stats,hp=1,this_attack,high,치명공격 설명
+X03170,1,적 유닛1을 HP=1로 핸드에 보내고,activated,,,enemy_field_unit_1,move_card,hp=1;destination=enemy_hand,instant,high,
+X03170,2,해당 자리에 퓨리 울프 행동불능으로 소환,activated,,,other,create_card,card=퓨리울프;position=대상 자리;status=행동불능,instant,high,
+X03171,1,"아군 마법능력 1을 유니트 """"트리언트""""로 교체한다.",activated,아군 마법능력 유닛 1,,ally_field_unit_1,transform_card,card=트리언트,persistent,high,기존 장착 아이템 유지
+X03172,1,아군1이 장착한 아이템이 아군2에게 장착.,activated,,,ally_field_unit_2,move_card,item=아군1 장착 아이템;destination=아군2 장착,instant,high,
+X03172,2,아군1의 아이템은 파괴.,activated,,,ally_field_unit_1,destroy,item=장착 아이템,instant,high,
+X03173,1,아군 프론트 필드 남은 공간만큼 LP가 증가된다.,activated,,,own_player,other,LP=+아군 프론트 필드 남은 공간 수,instant,high,LP는 Land Point이며 히어로 포인트와 별개
+X03174,1,아군1 적군 빈필드에 이동,activated,적군 필드 빈 공간 존재,,ally_field_unit_1,move_card,destination=적군 빈 필드,instant,high,
+X03174,2,이동된 유닛의 AP절반만큼 적군 전체 HP 감소.(올림),activated,아군1이 이동한 경우,,all_enemies,deal_damage,hp=ceil(이동 유닛 AP/2),instant,high,이동된 아군 유닛 제외
+X03175,1,남은 대지소울 이하 레벨인 적군의 공/방/체 ▼부여,activated,적군 레벨 ≤ 남은 대지소울,,all_enemies,other,symbol=▼;stats=AP/DP/HP,persistent,medium,▼ 기호 부여; 전용 operation 없음
+X03176,1,마법 발동 턴수가 다음턴의 대지소울이 된다,activated,,,own_player,generate_soul,earth_soul=마법 발동 턴수;when=다음 턴,instant,medium,다음 턴 소울코스트 시 생성
+X03177,1,적군전체 코인확률이 필드 번호 ×10 만큼 감소한다.,activated,,,all_enemies,modify_coin,coin_probability=-(각 유닛 슬롯 번호×10%),persistent,high,
+X03178,1,아군유닛1 코인수 만큼 아군유닛1 ▼DP 이 된다.,activated,,,ally_field_unit_1,other,DP_symbol=▼;value=아군 유닛1 코인 수,persistent,medium,▼DP 부여
+X03179,1,아군초기덱수 - 현재 덱 수 만큼 적군 장비/마법/만능 능력 유닛 공/방을 단계별로 감소시킨다.,activated,,,all_enemies,other,amount=아군 초기 덱 수-현재 덱 수;stats=AP/DP;abilities=장비/마법/만능,instant,low,단계별 감소 산식 불명; 야수 제외
+X03180,1,"아군 마법능력 유닛에게 """"글래스소드""""를 장착",activated,,,all_allies,equip_rule,item=글래스소드;target=마법능력 유닛,while_equipped,high,
+X03180,2,그수 만큼 다음턴 무소울 감소,turn_start,,,own_player,generate_soul,neutral_soul=-(장착된 글래스소드 수),instant,medium,
+X03180,3,방어무시,passive,공격시,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,글래스소드 특수기술
+X03181,1,아군 적군의 유닛 lv 합이 같으면 아군 1과 적 유닛 모두 그림자인간으로 교체.,activated,아군·적군 유닛 레벨 합 동일,,other,transform_card,card=그림자인간;targets=아군1 및 적군 유닛 전체,persistent,high,
+X03182,1,아군 필드 야수 제외 유닛 x2만큼 아군 소각장 카드 삭제,activated,,,ally_discard_pile,other,count=아군 필드 비야수 유닛 수×2;action=소각장 카드 삭제,instant,medium,소각장 카드 제거; 전용 operation 없음
+X03182,2,해당 유닛 광분공격 기술의 웨어울프 교체.,activated,소각장 삭제 조건 충족,,all_allies,transform_card,card=웨어울프;skill=광분공격;target=야수 제외 유닛,persistent,medium,교체 가능한 수만큼
+X03182,3,"아군 필드 라오, 라오스크 존재시 교체 유닛 수만큼 아군핸드 웨어울프생성",activated,아군 필드 라오 또는 라오스크 존재,,ally_hand_all,create_card,card=웨어울프;count=교체 유닛 수,instant,high,
+X03183,1,아군 소각장과 적군 소각장이 바뀐다.,activated,,,other,other,swap=아군 소각장<->적군 소각장,instant,high,전용 operation 없음
+X03184,1,아군 각각 자신의 킬 수만큼 AP/DP/HP 가 상승한다.,activated,,,all_allies,modify_stats,ap=+자신의 킬 수;dp=+자신의 킬 수;hp=+자신의 킬 수,persistent,high,
