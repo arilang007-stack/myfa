@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04060,1,숲 지형 3장당,activated,,,ally_backfield_terrain,create_card,card=숲도깨비;count=floor(숲 지형 수/3);requires=도깨비방망이 장착;position=next,instant,medium,아군 백필드 숲 지형 3장당 도깨비방망이를 장착한 숲도깨비를 다음 위치에 소환. 조건을 만족하는 장수만큼 생성하는 것으로 해석.
+X04060,2,소환수만큼 다음턴 무소울 감소,activated,,,own_player,modify_upkeep,neutral_soul_cost=-소환 수;when=next_turn,instant,high,소환한 수만큼 다음 턴 무소울 비용 감소.
+X04061,1,아군 필드 유닛1은 적군 남은 소울이 없으면 적군 핸드 최고 레벨로 교체.,activated,적군 남은 소울=0,,ally_field_unit_1,transform_card,replacement=적군 핸드 최고 레벨 카드,instant,medium,교체될 카드가 적군 핸드에서 제거되는지 등은 원문에 없음.
+X04061,2,남은 소울이 있으면 적군 핸드 최저 레벨로 교체.,activated,적군 남은 소울>0,,ally_field_unit_1,transform_card,replacement=적군 핸드 최저 레벨 카드,instant,medium,교체될 카드가 적군 핸드에서 제거되는지 등은 원문에 없음.
+X04062,1,아군 장비 유닛 수가 적군 유닛보다 많으면 적군1 파괴.,activated,아군 장비 유닛 수>적군 필드 유닛 수,,enemy_field_unit_1,destroy,,instant,high,수 비교 결과가 많을 때 적군 첫 번째 유닛 파괴.
+X04062,2,적군 유닛보다 적으면 아군1 파괴.,activated,아군 장비 유닛 수<적군 필드 유닛 수,,ally_field_unit_1,destroy,,instant,high,수 비교 결과가 적을 때 아군 첫 번째 유닛 파괴.
+X04063,1,적군 핸드 마법 전체 파괴.,activated,,,other,destroy,대상=적군 핸드 마법 카드 전체,instant,medium,마법 카드 전체가 대상이나 전용 target 값이 없어 other 사용.
+X04063,2,파괴 수 절반 만큼 아군 백필드 지형 파괴.,activated,,,ally_backfield_terrain,destroy,count=ceil(파괴된 적군 핸드 마법 수/2),instant,high,앞 단계에서 파괴된 마법 카드 수의 절반을 올림 처리.
+X04064,1,아군 남은 금속 소울1당 아군 금속 장비 유닛을 싸울아비로 교체.,activated,,,all_allies,transform_card,filter=금속 속성 장비 능력 유닛;replacement=싸울아비;count=남은 금속 소울,instant,medium,남은 금속 소울 1당 해당 조건의 아군 유닛 1개를 교체. 대상 선택 순서는 앞쪽 우선 규칙.
+X04065,1,"아군 LP 1 증가,",activated,,,own_player,modify_lp,lp=+1,instant,high,LP는 Land Point이며 라이프와 별도 자원.
+X04065,2,다음턴 금속 소울 2 증가.,activated,,,own_player,generate_soul,type=금속 유소울;count=2;when=next_turn,instant,high,다음 턴 금속 유소울 2개 생성.
+X04066,1,"적군 1부터 차례대로 4, 3, 2, 1턴간 허약상태 부여.",activated,,,all_enemies,apply_status,"status=허약;turns_by_order=4,3,2,1",n_turns:4,medium,적군 앞쪽부터 순서대로 4·3·2·1턴. 상태 설명상 받는 데미지 2배이며 단계별 데미지는 허약 적용 제외. 개별 대상별 지속시간을 단일 행 duration으로 표현하기 어려워 note에 순서 기록.
+X04067,1,적군 지형1의 이름 수와 같은 적군 지형 수만큼 적군 다음턴 무소울 감소.,activated,,,enemy_player,modify_upkeep,neutral_soul_cost=-적군 지형1의 이름 글자 수와 같은 적군 지형 수;when=next_turn,instant,low,"적군 지형1의 이름 글자 수와 같은 이름 수를 가진 적군 지형 수를 세는지, 이름 글자 수와 같은 장수의 적군 지형을 뜻하는지 문장 구조가 모호함."
+X04068,1,아군 필드 유닛 수만큼 적군 핸드 유닛은 적군 소각장 맨 아래 유닛부터 차례대로 교체.,activated,교체 수=아군 필드 유닛 수,,enemy_hand_unit_one,transform_card,replacement=적군 소각장 맨 아래부터 순서대로 유닛 카드;count=아군 필드 유닛 수,instant,medium,대상은 적군 핸드 유닛이며 소각장 맨 아래부터 순서대로 교체. 실제 소각장 카드 이동/복사 여부는 미확정.
+X04069,1,아군 필드 빈 공간만큼 신의외침 소환.,activated,,,ally_empty_slot,create_card,card=신의외침;count=아군 필드 빈 공간 수;position=next,instant,high,아군 필드 빈 칸 수만큼 생성.
+X04070,1,아군 핸드 유닛1파괴.,activated,,,ally_hand_unit_one,destroy,,instant,high,아군 핸드 유닛 1장 파괴.
+X04070,2,파괴된 레벨 수만큼 아군 필드 맨 뒤 신선 소환.,activated,,,last_ally_field_unit,create_card,card=신선;count=파괴된 유닛의 레벨;position=last,instant,high,파괴한 유닛 레벨만큼 맨 뒤에 소환.
+X04071,1,"아군, 적군 필드 카드 수의 합이 7이고, 아군 백필드 지형 수도 7이면 적군 카드 전체 홀리레인으로 교체.",activated,아군·적군 필드 카드 수 합=7;아군 백필드 지형 수=7,,other,transform_card,target=적군 필드 카드 전체;replacement=홀리레인,instant,medium,필드의 카드 종류 전체가 대상이므로 target=other. 유닛 전용 교체로 한정하지 않음.
+X04072,1,아군 핸드 유니트 1을 다음 위치에 소환,activated,,,ally_hand_unit_one,create_card,position=next,instant,high,핸드 유닛을 필드 다음 위치에 소환.
+X04072,2,4턴간 데스상태 부여.,activated,,,ally_field_unit_1,apply_status,status=데스,n_turns:4,high,"소환된 유닛에게 데스 상태 4턴. 상태 해제 시 해당 유닛 소멸, 보유 상태도 함께 소멸(규칙 설명)."
+X04073,1,아군 적군 필드 각각 킬 수를 합하여 적은 쪽의 필드 유니트 1을 파괴한다.,activated,아군·적군 필드 킬 수 합산 후 킬 수가 적은 진영 판정;아군 유닛 2 이상,,other,destroy,target=킬 수 합이 적은 진영의 필드 유닛 1,instant,low,"킬 수를 진영별로 합산하는지, 유닛별 킬 수를 비교하는지 문장이 불명확. 아군 유닛 2 이상 조건은 다음 문구에서 확인."
+X04074,1,아군 백필드 죽음의늪 지형 수번째 슬롯에 해당하는 적 유닛은 해당 유닛의 Lv만큼 HP 감소,activated,,,other,modify_stats,hp=-대상 유닛 Lv;target=죽음의늪 지형 수와 같은 슬롯의 적 유닛,persistent,medium,슬롯 번호를 지형 장수로 특정. target enum에 해당 슬롯 위치 지정이 없어 other.
+X04074,2,행동불능.,activated,,,other,apply_status,status=행동불능;target=앞 단계의 적 유닛,n_turns:1,high,행동불능 지속시간 별도 표기 없어 해당 턴만 적용.
+X04075,1,적군 필드 최저 레벨 유닛 1은 파괴된다.,activated,,,all_enemies,destroy,selection=최저 레벨 유닛 1,instant,high,최저 레벨 적군 유닛 1개 파괴.
+X04076,1,"필드에 아군과 적군 유닛 수의 합이 5이면, 아군 적군 유닛 전체 HP -5.",activated,아군·적군 필드 유닛 수 합=5,,other,modify_stats,hp=-5;scope=아군·적군 필드 유닛 전체,persistent,high,양 진영 전체 유닛이 대상.
+X04077,1,아군 조롱공격 유닛과 마주보는 적 유닛의 유지비를 아군에게 각각 이동시키고,activated,,,other,modify_upkeep,move=마주보는 적 유닛의 유지비→아군;minimum_level=1,persistent,medium,조롱공격 유닛과 마주보는 적 유닛별 유지비를 아군으로 이전. 최소 1레벨 조건의 정확한 적용 대상은 다음 효과 구절과 연결해 재검토 필요.
+X04077,2,적군 유지비 감소한 수만큼 HP데미지.,activated,,,all_enemies,deal_damage,hp_damage=적군 유지비 감소량,instant,medium,앞 단계에서 감소한 적군 유지비 수치만큼 HP 데미지.
+X04078,1,"아군, 적군 필드 유닛1은 각자 필드 2번째에 위치한 유닛으로 복사된다.",activated,,,other,transform_card,scope=아군·적군 필드 유닛1;copy=각자 자기 진영 필드 2번째 유닛,instant,medium,아군과 적군의 첫 번째 유닛을 각각 자기 진영 두 번째 유닛의 복사본으로 교체. 복사된 유닛 유지.
+X04078,2,복사된 유닛으로 유지.,activated,,,other,transform_card,duration=복사된 유닛 유지,permanent,high,복사된 유닛 형태가 유지된다는 문구. 실제 별도 효과 행보다는 앞 행의 지속 설명일 수 있어 분리 여부 재검토 필요.
