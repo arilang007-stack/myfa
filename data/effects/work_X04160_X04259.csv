@@ -61,8 +61,8 @@ X04198,2,"아군 필드실버드래곤 존재시, 야수전체 강철심장 장�
 X04198,3,강철심장이식1 핸드 재생성.,activated,아군 필드 실버드래곤 존재,,own_player,create_card,card=강철심장이식;count=1;destination=아군 핸드,instant,high,실버드래곤 조건 충족 시 강철심장이식 카드 1장을 아군 핸드에 재생성.
 X04199,1,아군 핸드 카드수와 동일한 레벨의 아군 필드 유닛의 HP에 *를 부여한다.,activated,아군 필드 유닛 Lv=아군 핸드 카드 수,,all_allies,set_symbol,hp=*;filter=아군 핸드 카드 수와 레벨이 같은 유닛,persistent,high,아군 핸드 카드 수와 레벨이 같은 아군 필드 유닛의 HP에 고정(*) 기호 부여.
 X04200,1,아군 자신의 핸드 아이템 수만큼 LP가 증가한다.,activated,,,own_player,modify_lp,lp=+아군 핸드 아이템 카드 수,instant,high,아군 핸드 아이템 카드 수만큼 LP 증가.
-X04201,1,"적군 1,2 자신의 HP 수치만큼 공방체 단계별 감소.",activated,,,enemy_field_unit_1,deal_damage,damage=적군 유닛1 자신의 HP;order=AP→DP→HP,instant,medium,적군 첫 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
-X04201,2,"적군 1,2 자신의 HP 수치만큼 공방체 단계별 감소.",activated,,,enemy_field_unit_2,deal_damage,damage=적군 유닛2 자신의 HP;order=AP→DP→HP,instant,medium,적군 두 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
+X04201,1,"적군 1,2 자신의 HP 수치만큼",activated,,,enemy_field_unit_1,deal_damage,damage=적군 유닛1 자신의 HP;order=AP→DP→HP,instant,medium,적군 첫 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
+X04201,2,공방체 단계별 감소.,activated,,,enemy_field_unit_2,deal_damage,damage=적군 유닛2 자신의 HP;order=AP→DP→HP,instant,medium,적군 두 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
 X04202,1,적군 핸드 지형은 LP=2가 된다.,activated,,,other,set_stats,lp=2;target=적군 핸드 지형 카드 전체,persistent,medium,적군 핸드의 지형 카드 전체 LP를 2로 설정. LP가 카드의 지형 속성인지 플레이어 LP인지 원문만으로는 상세 불명.
 X04203,1,적군 유닛 AP가 가장 작은 유닛 1이 AP 30이하이면 파괴한다.,activated,적군 필드 최저 AP 유닛 AP≤30,,all_enemies,destroy,selection=AP가 가장 작은 적군 필드 유닛 1,instant,high,적군 필드에서 AP가 가장 낮은 유닛 1개의 AP가 30 이하이면 파괴.
 X04204,1,아군적군 필드 유닛 모두 파괴.,activated,적군 남은 무소울 수=아군 핸드 빈 공간 수,,other,destroy,target=아군·적군 필드 유닛 전체,instant,high,조건을 만족하면 양 진영 필드 유닛 전체 파괴.
