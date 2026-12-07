@@ -1,10 +1,10 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X03460,1,순수한영혼으로 / 교체한다,activated,적군 맨 뒤 유닛 레벨 ≥ 5,,last_enemy_field_unit,transform_card,card=순수한영혼,instant,high,
+X03460,1,순수한영혼으로 / 교체한다,activated,적군 맨 뒤 유닛 레벨 ≥ 5,,last_enemy_field_unit,transform_card,card=순수한영혼,persistent,high,카드 교체 결과가 필드에 남으므로 persistent
 X03461,1,적군 유닛 1에 / 게 HP 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 마법능력 유닛1의 레벨,instant,high,
 X03462,1,각각 자신의 킬수x2만큼 / AP/HP를 감소 시킨후,activated,아이템 미착용 적군 유닛,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수×2);hp=-(각 대상 자신의 킬 수×2),persistent,high,
-X03462,2,적 킬수 = 0,activated,앞 단계 능력치 감소 적용 후,,all_enemies,set_stats,kill=0,persistent,high,
+X03462,2,적 킬수 = 0,activated,앞 단계 능력치 감소 적용 후,,other,other,적 킬수=0,persistent,low,'적 킬수'가 적 플레이어의 누적 킬수인지 적 필드 유닛별 킬수인지 원문만으로 확정할 수 없어 대상·실행 방식을 보류
 X03463,1,적 마법1 다음 유닛1 파괴.,activated,,,next_enemy_field_unit,destroy,,instant,high,적 필드 마법1의 다음 위치 유닛을 파괴
-X03463,2,사신홀수 / 짝수베기 교체후,activated,발동 후 아군 핸드에 이름에 '사신'이 포함된 마법 존재; 아군 핸드 유닛1 레벨 홀짝 조건,,slot_card,transform_card,card=사신홀수베기 또는 사신짝수베기;target=적 필드 마법1,instant,medium,"복합. 능력_규칙설명에 따르면 아군 핸드 유닛1 레벨이 홀수면 사신짝수베기, 짝수면 사신홀수베기로 변경. 적 필드 마법1이 대상이라는 규칙 설명을 적용"
+X03463,2,사신홀수 / 짝수베기 교체후,activated,발동 후 아군 핸드에 이름에 '사신'이 포함된 마법 존재; 아군 핸드 유닛1 레벨 홀짝 조건,,slot_card,transform_card,card=사신홀수베기 또는 사신짝수베기;target=적 필드 마법1,persistent,medium,"복합. 능력_규칙설명에 따르면 아군 핸드 유닛1 레벨이 홀수면 사신짝수베기, 짝수면 사신홀수베기로 변경. 적 필드 마법1이 대상이며 카드 교체 결과가 유지됨"
 X03463,3,아군 핸드 / 카드1 파괴.,activated,앞 단계의 사신 마법 존재 조건 충족 후,,ally_hand_card_one,destroy,target=아군 핸드 카드1,instant,medium,복합. 조건 분기 후 아군 핸드 카드1 파괴
 X03464,1,아군 필드 빈공간만큼 아군 / 소각장 카드 삭제.,activated,,,ally_discard_pile,discard_card,count=아군 필드 빈 공간 수;from=아군 소각장,instant,high,
 X03464,2,삭제 수 / 로 아군 필드 유닛 전체 / 전체 AP/HP 증가한다.,activated,앞 단계에서 실제 삭제한 카드 수,,all_allies,modify_stats,ap=+실제 삭제 수;hp=+실제 삭제 수,persistent,high,
@@ -12,8 +12,8 @@ X03465,1,어떨 / 트베이비로 교체된다.,activated,적군 유닛 레벨=�
 X03466,1,각각 DP의 2배만큼 각각 / DP/HP 가 감소한다.,activated,아이템 미착용 적군 유닛,,all_enemies,modify_stats,dp=-(각 대상 자신의 DP×2);hp=-(각 대상 자신의 DP×2),persistent,medium,복합. 각 대상 자신의 DP를 기준으로 DP와 HP를 각각 감소시키는 해석
 X03467,1,적군 킬수 / 의 총 합만큼 AP가 상승한 / 다.,activated,,,all_allies,modify_stats,ap=+(적군 필드 유닛 킬 수 합),persistent,high,
 X03468,1,각각 자신의 / 킬수만큼 AP/DP 감소,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수);dp=-(각 대상 자신의 킬 수),persistent,high,
-X03469,1,다음 / 위치에 눈보라를 생성.,activated,,,next_ally_field_unit,create_card,card=눈보라;count=아군 필드 빈 공간 수;destination=다음 위치,instant,medium,복합. 빈 공간 수만큼 생성하며 소환 위치는 다음 위치
-X03470,1,6~10번째 지 / 형 중 맨뒤 지형 두 장은 파 / 도지대로 변환,activated,,,enemy_backfield_terrain,transform_card,card=파도지대;count=2;from=6~10번째 지형 중 맨 뒤 2장,permanent,medium,복합. 대상 범위는 적군 백필드 6~10번째 지형 중 뒤쪽 두 장
+X03469,1,다음 / 위치에 눈보라를 생성.,activated,,,ally_empty_slot,create_card,card=눈보라;count=아군 필드 빈 공간 수;destination=다음 위치,instant,medium,"복합. 아군 필드 빈 공간 수만큼 눈보라 생성. 생성 위치는 원문에 명시된 다음 위치이며, target은 빈 슬롯으로 구분"
+X03470,1,6~10번째 지 / 형 중 맨뒤 지형 두 장은 파 / 도지대로 변환,activated,,,enemy_backfield_terrain,transform_card,card=파도지대;count=2;from=6~10번째 지형 중 맨 뒤 2장,persistent,medium,복합. 적군 백필드 6~10번째 지형 중 맨 뒤 2장을 파도지대로 변환. 변환 상태가 남으므로 persistent
 X03471,1,lv 이 각각의 AP 로 되고,activated,,,all_enemies,set_stats,ap=각 대상 자신의 레벨,persistent,high,
 X03471,2,* 부여,activated,앞 단계에서 AP를 레벨로 설정한 적군 유닛,,all_enemies,set_symbol,ap=*,persistent,medium,복합. *가 AP에 부여되는 것으로 해석했으나 기호의 구체적 엔진 의미는 공통 규칙에 따름
 X03472,1,아군 야수 능력수만큼 야수 / 능력 유닛 DP 증가한 후,activated,,,all_allies,modify_stats,dp=+(아군 필드 야수 능력 보유 유닛 수);condition=야수 능력 보유,persistent,medium,복합. 야수 능력 보유 유닛 각각에 야수 능력 보유 수만큼 DP 증가
