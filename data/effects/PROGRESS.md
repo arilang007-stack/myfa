@@ -1360,3 +1360,20 @@
 - X02832(에카마엘 대상 규칙) 및 X02848(세부 동작 원문 미기재)은 여전히 `other`로 보류한다.
 - operation 허용값 검사 기준에서 `other+unknown`은 2/257행(0.78%)으로 10% 이하가 되었다. 단, 이는 검사 7의 분류 비율만 통과한 것이며, 배치 전체 8개 검사 완료 또는 정식 결과 승격을 의미하지 않는다.
 - 다음 단계: CSV 12열·ID 범위·허용 enum·duration·source_span 및 원문 의미를 다시 전수 검사한 뒤, 8개 검사 결과를 기록한다. 모든 검사 통과 후 `result_X02760_X02859.csv`로 정식 승격한다.
+
+## X02760–X02859 최종 재검수 및 정식 결과 승격 (2026-12-07)
+- 사용자 승인에 따라 MASTER_INSTRUCTIONS.md 및 effect_classification_guide.md의 operation 허용값에 `modify_life`, `modify_hero_point`, `remove_hero_counter`가 추가된 상태를 기준으로 최종 검수했다. main 원문은 읽기 전용.
+- 최종 작업 CSV: `data/effects/work_X02760_X02859.csv` (257개 데이터 행, 100개 effect_id). 기존 중간 파일 보존.
+- 최종 검사 8개:
+  1. 헤더 및 12열: 통과 (257/257)
+  2. ID 범위: 통과 (100/100, 누락 0, 범위 밖 0)
+  3. trigger/target/operation: 통과 (가이드 및 마스터 8장 추가 허용값 포함, 오류 0)
+  4. duration: 통과 (none 외 공란 0, 허용 형식 오류 0)
+  5. source_span 원문 대조: 통과 (불일치 0)
+  6. source_span 전체 원문 복사/동일 ID 중복: 통과 (동일 ID 중복 0; X02803은 짧은 단일 정보 문구 예외 1건)
+  7. other+unknown: 통과 (2/257 = 0.78%)
+  8. 원문 100개와 분류 행 의미 전수 대조: 통과. 기존 전수 대조 결과를 재확인했으며 새 operation 25행은 기존에 사용자 확정된 의미를 그대로 반영했고 수치·대상·조건을 추가하지 않았다.
+- operation 변경: modify_life 7행, modify_hero_point 11행, remove_hero_counter 7행. X02832 및 X02848은 other로 보류.
+- 신뢰도: medium 75행, low 28행. 미해결: X02832 에카마엘 대상 규칙, X02848 에카마엘 세부 효과.
+- 정식 결과: `data/effects/result_X02760_X02859.csv` 생성. work 파일은 중간 작업물로 보존. CSV 말미에 미해결 질문 2건을 주석으로 기록.
+- 다음 재개 지점: X02860–X02959. 전체 사용자 승인 범위 X02560–X03059 내에서 계속한다. main 수정 없음.
