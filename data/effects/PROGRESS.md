@@ -1351,3 +1351,12 @@
 - 정식 결과 파일 `result_X02760_X02859.csv`는 만들지 않았다. 검사 7 미통과이므로 이 배치는 **검증 기록이 완료된 초안**이며, 8개 전체 통과 배치로 표시하지 않는다.
 - 허용 operation enum과 마스터/가이드는 사용자 승인 없이 변경하지 않았다. main은 읽기 전용.
 - 다음 재개 대상은 승인 범위 안의 X02860–X02959로 유지하되, 검사 7 미통과 사실을 승격·완료로 오인하지 않는다.
+
+
+## X02760–X02859 operation 허용값 병목 해소 (2026-12-07)
+- 사용자 승인에 따라 `chatgpt-workspace`의 MASTER_INSTRUCTIONS.md 및 effect_classification_guide.md에 `modify_life`, `modify_hero_point`, `remove_hero_counter`를 정식 허용값으로 추가했다. `main`은 읽기 전용이며 수정하지 않았다.
+- `work_X02760_X02859.csv`에서 기존 `other`였던 25개 행을 의미에 맞게 변경: `modify_hero_point` 11행(X02833–X02839, X02856–X02859), `modify_life` 7행(X02840–X02846), `remove_hero_counter` 7행(X02849–X02855).
+- 기존 사용자 확정 의미와 value는 유지했다. LP(Land Point)와 플레이어 라이프는 별도 자원으로 구분한다.
+- X02832(에카마엘 대상 규칙) 및 X02848(세부 동작 원문 미기재)은 여전히 `other`로 보류한다.
+- operation 허용값 검사 기준에서 `other+unknown`은 2/257행(0.78%)으로 10% 이하가 되었다. 단, 이는 검사 7의 분류 비율만 통과한 것이며, 배치 전체 8개 검사 완료 또는 정식 결과 승격을 의미하지 않는다.
+- 다음 단계: CSV 12열·ID 범위·허용 enum·duration·source_span 및 원문 의미를 다시 전수 검사한 뒤, 8개 검사 결과를 기록한다. 모든 검사 통과 후 `result_X02760_X02859.csv`로 정식 승격한다.
