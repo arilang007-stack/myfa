@@ -111,7 +111,7 @@ X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemie
 X03329,2,체력에 / ▼ 기호를 부여한다,activated,,,all_enemies,flip_symbol,stat=HP;symbol=▼,persistent,high,
 X03330,1,"적군 1,2 lv 유닛1을 아군 / 맨뒤로 이동",activated,적 유닛 레벨 1 또는 2,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤,instant,medium,
 X03330,2,이동후 공방체 +1,activated,위 이동 성공,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
-X03330,3,해당유닛 lv만큼 다음턴 아군무소울 감소 적군 증가,turn_start,,,other,generate_soul,own_neutral_soul=-(이동 유닛 레벨);enemy_neutral_soul=+(이동 유닛 레벨),instant,high,
+X03330,3,해당유닛 lv만큼 다음턴 / 아군무소을 감소 적군 증가,turn_start,,,other,generate_soul,own_neutral_soul=-(이동 유닛 레벨);enemy_neutral_soul=+(이동 유닛 레벨),instant,high,
 X03331,1,적군 야수 능력 HP-3,activated,,,all_enemies,modify_stats,hp=-3;target_ability=야수,persistent,high,
 X03331,2,그 외 적군 HP-1,activated,,,all_enemies,modify_stats,hp=-1;target_ability=야수 제외,persistent,high,
 X03331,3,"남은 숲유솔 5개 이상이면 / 아군핸드 ""깊은함정"" 생성",activated,남은 숲유소울 ≥ 5,,ally_hand_all,create_card,card=깊은함정;count=1,instant,high,무소울 조건 없음
