@@ -50,7 +50,7 @@ X03393,1,코인수 만큼 각각 공/방/체 감소,activated,아이템 레벨 >
 X03394,1,"아군 1 을 ""스톤골렘""으로 교체한다",activated,,,ally_field_unit_1,transform_card,card=스톤골렘,persistent,high,
 X03395,1,아군1이 적군 맨뒤로 이동,activated,,,ally_field_unit_1,move_card,destination=적군 필드 맨 뒤,instant,high,
 X03395,2,적군1이 아군 맨뒤로 이동,activated,,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤,instant,high,
-X03396,1,아군적군 빈공간수 만큼 적군 무덤유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군·적군 필드 빈 공간 수 합;from=적군 소각장 유닛,instant,low,"아군과 적군 빈 공간 수를 합산하는지, 각각의 빈 공간 수를 적용하는지 표현이 모호함"
+X03396,1,아군적군 빈공간수 만큼 적군 무덤유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 빈 공간 수+적군 필드 빈 공간 수;from=적군 소각장 유닛,instant,medium,"원문 표현상 아군과 적군 양쪽 필드의 빈 공간 수를 합산한 장수만큼 적군 소각장 유닛을 소각하는 것으로 해석"
 X03396,2,그수 이하 lv 의 아군핸드유닛 1 필드 맨뒤로 소환한다,activated,아군 핸드 유닛 레벨 ≤ 실제 소각 수,,ally_hand_unit_one,create_card,card=아군 핸드 유닛1;destination=아군 필드 맨 뒤,instant,medium,소환할 핸드 유닛이 여러 장일 때 선택 기준 불명확
 X03397,1,아군 1 파괴후,activated,,,ally_field_unit_1,destroy,,instant,high,
 X03397,2,아군1 능력과 같은 능력인 아군 적군 전체 유니트를 파괴한다,activated,아군 유닛1의 능력과 동일한 능력 보유,,other,destroy,targets=아군·적군 중 아군 유닛1과 같은 능력인 유닛 전체,instant,medium,비교 기준이 되는 아군 유닛1이 앞 단계에서 파괴된 뒤에도 능력 정보를 참조하는 것으로 읽히나 처리 방식은 불명확
@@ -67,7 +67,7 @@ X03405,1,아군 핸드 빈공간 수의 적군 유닛에게 적군 핸드 빈공
 X03406,1,"아군 1,2 lv 유닛 전체 행동불능",activated,레벨 1 또는 2인 아군 유닛,,all_allies,apply_status,status=행동불능;condition=레벨 1 또는 2,persistent,high,
 X03406,2,HP =* 부여,activated,앞 단계에서 행동불능 처리된 아군 유닛,,all_allies,set_symbol,hp=*;condition=레벨 1 또는 2,persistent,low,HP=* 기호의 게임 내 의미 불명확
 X03406,3,행동불능 수 만큼 나머지 아군 유닛 전체 AP 증가,activated,앞 단계에서 행동불능 처리된 유닛 수,,all_allies,modify_stats,ap=+(행동불능 처리된 유닛 수);exclude=앞 단계 대상,persistent,high,
-X03407,1,다른 능력 아군 적군 유닛 전체 HP 데미지,activated,,,other,deal_damage,damage=아군 유닛1과 다른 능력인 양측 유닛 수;targets=아군 유닛1과 다른 능력의 아군·적군 유닛,instant,low,비교할 능력의 범위 및 수량 집계 방식 불명확
+X03407,1,다른 능력 아군 적군 유닛 전체 HP 데미지,activated,,,other,deal_damage,damage=아군 유닛1과 다른 능력인 아군·적군 유닛 수;targets=아군 유닛1과 다른 능력의 아군·적군 유닛 전체,instant,medium,"원문 구조상 아군 유닛1과 능력이 다른 양측 유닛 수를 피해량으로 삼고, 그 조건에 해당하는 양측 유닛 전체에 HP 피해를 적용하는 해석. 세부 능력 비교 기준은 추가 확인 여지 있음"
 X03408,1,아군 유닛 전체 자신의 유지비 만큼 각각 HP 증가,activated,,,all_allies,modify_stats,hp=+(각 유닛 자신의 유지비),instant,high,
 X03409,1,아군 유닛수만큼 적군 무덤 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 유닛 수;from=적군 소각장 유닛,instant,high,
 X03409,2,소각수만큼 아군 유닛전체 lv 증가,activated,앞 단계에서 실제 소각한 수,,all_allies,modify_level,level=+실제 소각 수,permanent,high,
