@@ -1,11 +1,11 @@
 "effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
-X03820,1,아군 핸드와 필드 마법 / 유닛 전체 장거리공격기술 / 부여한다.,activated,아군 핸드·필드의 마법 능력 유닛 전체,,other,grant_skill,skill=장거리공격,persistent,high,아군 핸드와 필드에 걸친 대상
+X03820,1,장거리공격기술 / 부여한다.,activated,아군 핸드·필드의 마법 능력 유닛 전체,,other,grant_skill,skill=장거리공격,persistent,high,아군 핸드와 필드에 걸친 대상
 X03821,1,적군에 각각 0 까지 AP-4.,activated,각 적군 유닛 AP를 4 감소시키되 0에서 제한,,all_enemies,modify_stats,ap=-4;min=0,persistent,high,
 X03821,2,남는 수치는 아군 첫 유닛 / 부터 대응하여 방체 단계 / 데미지.,activated,앞 단계에서 0 제한으로 적용되지 못한 AP 감소량,,all_allies,deal_damage,damage=적군 AP 감소 잔여량;order=DP→HP;start=아군 1,instant,low,잔여량 집계 방식 및 방체 단계별 산식 미확정
-X03822,1,아군 필드 유닛 1의 공체와 / 적군 맨 뒤 유닛의 공체를 / 바꾼다.,activated,아군 필드 유닛 1과 적군 필드 맨 뒤 유닛,,other,swap_stats,ally_ap<->enemy_ap;ally_hp<->enemy_hp,persistent,high,두 유닛의 AP와 HP를 서로 교환
-X03823,1,아군 핸드와 필드의 야수 / 능력 유닛수로 적군 맨 뒤 / 유닛 HP 데미지.,activated,피해량=아군 핸드·필드 야수 능력 유닛 수,,last_enemy_field_unit,deal_damage,hp_damage=아군 핸드·필드 야수 능력 유닛 수,instant,high,
-X03824,1,아군 적군 각자 남은 소울 / 이하의 핸드 마법 1을 행동 / 불능 상태로 맨 뒤로 이동,activated,아군·적군 각자 남은 소울 이하 레벨의 핸드 마법 1장,,other,move_card,destination=각 진영 핸드 맨 뒤;status=행동불능,instant,medium,각 진영에서 각각 조건에 맞는 마법 1장을 선택;행동불능 상태를 유지한 채 핸드 맨 뒤로 이동하는 것으로 해석
-X03825,1,아군 1의 AP를 적군 수로 / 나누어 적군 각각에 데미지,activated,피해량=아군 필드 유닛 1 AP/적군 필드 유닛 수,,all_enemies,deal_damage,hp_damage=floor(아군 유닛 1 AP/적군 필드 유닛 수),instant,high,부가설명에 HP 데미지 및 내림 처리 명시
+X03822,1,공체를 / 바꾼다.,activated,아군 필드 유닛 1과 적군 필드 맨 뒤 유닛,,other,swap_stats,ally_ap<->enemy_ap;ally_hp<->enemy_hp,persistent,high,두 유닛의 AP와 HP를 서로 교환
+X03823,1,유닛 HP 데미지.,activated,피해량=아군 핸드·필드 야수 능력 유닛 수,,last_enemy_field_unit,deal_damage,hp_damage=아군 핸드·필드 야수 능력 유닛 수,instant,high,
+X03824,1,행동 / 불능 상태로 맨 뒤로 이동,activated,아군·적군 각자 남은 소울 이하 레벨의 핸드 마법 1장,,other,move_card,destination=각 진영 핸드 맨 뒤;status=행동불능,instant,medium,각 진영에서 각각 조건에 맞는 마법 1장을 선택;행동불능 상태를 유지한 채 핸드 맨 뒤로 이동하는 것으로 해석
+X03825,1,나누어 적군 각각에 데미지,activated,피해량=아군 필드 유닛 1 AP/적군 필드 유닛 수,,all_enemies,deal_damage,hp_damage=floor(아군 유닛 1 AP/적군 필드 유닛 수),instant,high,부가설명에 HP 데미지 및 내림 처리 명시
 X03826,1,아군 핸드 유닛 공방체가 / 적군 핸드 유닛 DP 합만큼 / 상승한다.,activated,증가량=적군 핸드 유닛 전체 DP 합,,ally_hand_all,modify_stats,ap=+(적군 핸드 DP 합);dp=+(적군 핸드 DP 합);hp=+(적군 핸드 DP 합),persistent,high,
 X03826,2,적군 핸드 DP=0,activated,적군 핸드 유닛 전체,,other,set_stats,dp=0,persistent,high,
 X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(아군 남은 LP/2),,other,create_card,card=각 진영 자신의 백필드 맨 뒤 지형;count=ceil(각자 남은 LP/2);destination=각자 백필드 맨 뒤,instant,low,양 진영 각각 자기 LP 기준으로 지형 생성/소환;지형 카드 출처와 생성 방식은 원문에 명시되지 않음
@@ -14,17 +14,17 @@ X03828,2,변경된 킬수 1마다 솔져1 / 을 다음 위치에 생성.,activat
 X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,other,ap=*0,persistent,low,원문 '*0'의 별표 기호 의미가 불명확하여 AP를 0으로 설정한다고 확정하지 않음
 X03829,2,감소수/ / 나머지 아군수(올림)로 아 / 군 전체 AP 상승.,activated,아군 필드 유닛 수≥2;증가량=맨 뒤 유닛의 AP 감소량/나머지 아군 유닛 수(올림),,all_allies,modify_stats,ap=+ceil(감소량/나머지 아군 유닛 수),persistent,low,맨 뒤 유닛의 AP 감소량 산출 기준 및 나머지 유닛 수에서 맨 뒤 포함 여부 불명확
 X03830,2,아군 필드 유닛 전 / 체의 AP에 아군 필드 최저 / 랩 유닛1의 AP를 더한다.,activated,조건=아군 최고 레벨<적군 최고 레벨;증가량=아군 최저 레벨 유닛 1 AP,,all_allies,modify_stats,ap=+(아군 최저 레벨 유닛 1 AP),persistent,high,최저 레벨 동률이면 앞쪽 유닛 우선
-X03831,1,아군 유닛은 각각 레벨만큼 / AP 상승.,activated,각 아군 필드 유닛 자신의 레벨,,all_allies,modify_stats,ap=+(각 대상 레벨),persistent,high,
-X03832,1,적 유닛 중 특수기술을 보 / 유한 유닛은 맨 뒤로 이동.,activated,적군 필드 특수기술 보유 유닛 전체,,all_enemies,move_card,destination=적군 필드 맨 뒤,instant,medium,여러 대상의 이동 순서가 원문에 명시되지 않음
-X03833,1,아군 전체 DP 합만큼 적군 / 각각의 DP 감소.,activated,감소량=아군 필드 전체 DP 합,,all_enemies,modify_stats,dp=-(아군 필드 DP 합),persistent,high,
-X03834,1,적군 필드 최고 레벨 유닛 / 적 핸드 최저 레벨 유닛을 / 서로 교체한다.,activated,적군 필드 최고 레벨 유닛 1과 적군 핸드 최저 레벨 유닛 1,,enemy_field_unit_1,transform_card,card=적군 핸드 최저 레벨 유닛 1;replace=적군 핸드 해당 카드,instant,medium,적군 필드 최고 레벨 유닛과 적군 핸드 최저 레벨 유닛을 서로 교체하는 동작으로 분류;정확한 양방향 이동 구현은 검토 필요
+X03831,1,각각 레벨만큼 / AP 상승.,activated,각 아군 필드 유닛 자신의 레벨,,all_allies,modify_stats,ap=+(각 대상 레벨),persistent,high,
+X03832,1,맨 뒤로 이동.,activated,적군 필드 특수기술 보유 유닛 전체,,all_enemies,move_card,destination=적군 필드 맨 뒤,instant,medium,여러 대상의 이동 순서가 원문에 명시되지 않음
+X03833,1,DP 감소.,activated,감소량=아군 필드 전체 DP 합,,all_enemies,modify_stats,dp=-(아군 필드 DP 합),persistent,high,
+X03834,1,서로 교체한다.,activated,적군 필드 최고 레벨 유닛 1과 적군 핸드 최저 레벨 유닛 1,,enemy_field_unit_1,transform_card,card=적군 핸드 최저 레벨 유닛 1;replace=적군 핸드 해당 카드,instant,medium,적군 필드 최고 레벨 유닛과 적군 핸드 최저 레벨 유닛을 서로 교체하는 동작으로 분류;정확한 양방향 이동 구현은 검토 필요
 X03835,1,"아군 1,",activated,증가량=아군 핸드 빈 공간 수;아군 필드 유닛 1,,ally_field_unit_1,modify_stats,ap=+(아군 핸드 빈 공간 수);dp=+(아군 핸드 빈 공간 수),persistent,high,
 X03835,2,2 유닛은 핸드 빈공 / 간수만큼 AP/DP 상승.,activated,증가량=아군 핸드 빈 공간 수;아군 필드 유닛 2,,ally_field_unit_2,modify_stats,ap=+(아군 핸드 빈 공간 수);dp=+(아군 핸드 빈 공간 수),persistent,high,
-X03836,1,아군 장비/야수 능력인 / 유닛은 HP +3.,activated,아군 필드 장비 또는 야수 능력 유닛,,all_allies,modify_stats,hp=+3,persistent,high,
+X03836,1,HP +3.,activated,아군 필드 장비 또는 야수 능력 유닛,,all_allies,modify_stats,hp=+3,persistent,high,
 X03837,1,"적군 유닛 1,",activated,적군 필드 유닛 1의 레벨≤6,,enemy_field_unit_1,apply_status,status=데스,n_turns:1,high,지속시간 별도 표기 없음: 해당 턴만 적용
 X03837,2,2가 Lv 6 / 이하이면 데스 상태를 / 부여한다.,activated,적군 필드 유닛 2의 레벨≤6,,enemy_field_unit_2,apply_status,status=데스,n_turns:1,high,지속시간 별도 표기 없음: 해당 턴만 적용
 X03838,1,"적군 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=지옥의불꽃;initial_hp_damage=상태 적용 턴 수;turn_damage_growth=+1,n_turns:1,medium,"부가설명: 최초 부여시 적용 턴수만큼 HP 감소, 지속 턴 동안 데미지 1씩 증가;지속시간 별도 표기 없어 1턴 기본값"
 X03838,2,2에게 지옥의 불꽃 / 상태를 부여한다.,activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=지옥의불꽃;initial_hp_damage=상태 적용 턴 수;turn_damage_growth=+1,n_turns:1,medium,"부가설명: 최초 부여시 적용 턴수만큼 HP 감소, 지속 턴 동안 데미지 1씩 증가;지속시간 별도 표기 없어 1턴 기본값"
 X03839,1,"적 필드 유닛1,",activated,적군 필드 유닛 1;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_1,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),persistent,high,부가설명에 소수점 이하 올림 처리 명시
 X03839,2,2의 공체를 / 적 필드 빈공간 수로 나눔.,activated,적군 필드 유닛 2;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_2,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),persistent,high,부가설명에 소수점 이하 올림 처리 명시
-X03827,2,LP=0.,activated,아군·적군 각자의 LP,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정
+X03827,2,LP=0.,activated,아군·적군 각자의 LP,,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정
