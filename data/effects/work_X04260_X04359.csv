@@ -1,0 +1,29 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04260,1,이름수가 동일한 핸드 카드는 해당 지형카드로 교체.,activated,,,other,transform_card,scope=아군·적군 각 진영;match=각 진영 백필드 맨 뒤 지형 카드와 이름 글자 수가 같은 자기 핸드 카드;replacement=해당 지형 카드,instant,medium,양 진영 각각 자기 백필드 맨 뒤 지형과 이름 글자 수가 같은 핸드 카드를 해당 지형으로 교체.
+X04261,1,요정의도시수만큼 아군 필드 숲 마법유닛 AP와 HP가 증가한다.,activated,,,all_allies,modify_stats,ap=+아군 백필드 요정의도시 지형 수;hp=+아군 백필드 요정의도시 지형 수;filter=숲 속성 마법 능력 유닛,persistent,high,아군 백필드 요정의도시 수만큼 아군 필드 숲 속성 마법 유닛의 AP와 HP 증가.
+X04262,1,아군 필드 유닛 1의능력으로 교체.,activated,,,all_enemies,replace_skill,skill=아군 필드 유닛1의 능력,persistent,medium,적군 필드 유닛 전체의 능력을 아군 필드 유닛1의 능력으로 교체. 능력 전체인지 특수능력만인지 분류 가이드상 replace_skill로 잠정 기록.
+X04263,1,아군 적군 핸드 유닛을 상대 소각장 아이템 카드로맨 위부터 차례대로 교체.,activated,,,other,transform_card,target=양 진영 핸드 유닛;source=상대 소각장 아이템 카드 맨 위부터 순서대로;neutral_soul_cost=true,instant,medium,"아군 핸드 유닛은 적군 소각장 아이템으로, 적군 핸드 유닛은 아군 소각장 아이템으로 순서대로 교체. 교체 아이템은 무소울로 변경."
+X04263,2,해당 아이템 카드는 무소울로 변경된다.,activated,,,other,modify_upkeep,neutral_soul_cost=0;target=앞 단계에서 교체된 아이템 카드,persistent,high,소각장에서 가져와 교체한 아이템 카드의 무소울 비용을 0으로 설정.
+X04264,1,적 백필드 지형 1 파괴.,activated,,,enemy_backfield_terrain,destroy,selection=적군 백필드 지형1,instant,high,적군 백필드 지형1 파괴.
+X04264,2,파괴된 지형의 필요LP만큼적 필드 맨 뒤에 산적을 소환한다.,activated,앞 단계에서 파괴한 지형의 필요 LP,,last_enemy_field_unit,create_card,card=산적;count=파괴된 지형의 필요 LP;position=적군 필드 맨 뒤,instant,high,파괴한 적군 백필드 지형의 필요 LP만큼 적군 필드 맨 뒤에 산적 소환.
+X04265,1,유지비와 코인 수의 차이만큼 각각 HP데미지.,activated,,,all_enemies,deal_damage,hp_damage=각 적군 유닛의 유지비와 코인 수의 차이,instant,medium,적군 필드 유닛 각각에게 자기 유지비와 코인 수의 차이만큼 HP 피해. 절댓값 적용 여부는 원문에 없음.
+X04266,1,"적 필드 유닛 2를 1의 자리로 이동하고,",activated,,,enemy_field_unit_2,move_card,destination=적군 필드 1번 위치,instant,high,적군 필드 유닛2를 첫 번째 위치로 이동.
+X04266,2,레벨 차이만큼 각각 HP데미지,activated,앞 단계 이동한 유닛과 기존 유닛1의 레벨 차이,,enemy_field_unit_1,deal_damage,hp_damage=이동한 유닛2와 기존 유닛1의 레벨 차이;target=두 유닛 각각,instant,medium,위치 이동 전 유닛1과 유닛2 각각에게 두 유닛의 레벨 차이만큼 HP 피해.
+X04267,1,"아군 필드 유닛 1파괴,",activated,,,ally_field_unit_1,destroy,,instant,high,아군 필드 유닛1 파괴.
+X04267,2,적핸드 최고레벨 카드 1은소환 소울이 무소울로 변경되어 아군 핸드로 이동,activated,,,enemy_hand_card_one,move_card,selection=적군 핸드 최고 레벨 카드1;neutral_soul_cost=0;destination=아군 핸드,instant,high,적군 핸드 최고 레벨 카드1의 소환 소울을 무소울로 바꾸고 아군 핸드로 이동.
+X04268,1,"아군 필드 유닛 전체의 AP는 0이 되고,",activated,,,all_allies,set_stats,ap=0,persistent,high,아군 필드 유닛 전체 AP를 0으로 설정.
+X04268,2,공격코인 수는 5개가 된다.,activated,,,all_allies,modify_coin,attack_coin_count=5,persistent,high,아군 필드 유닛 전체의 공격 코인 수를 5개로 설정.
+X04269,1,아군 핸드 유닛 1의 무소울을 영구히 유소울로 교체한다.,activated,,,ally_hand_unit_one,convert_soul,neutral_soul=colored_soul;attribute=대상 유닛 속성,permanent,medium,아군 핸드 유닛1의 무소울 비용을 해당 유닛 속성의 유소울 비용으로 영구 전환.
+X04270,1,아군 적군 필드 유닛 1과핸드 유닛 1의 이름수가같으면 필드 다음 위치에행동불능으로 소환,activated,아군·적군 필드 유닛1과 각자 핸드 유닛1의 이름 글자 수가 일치,,next_ally_field_unit,create_card,card=이름 조건을 만족한 핸드 유닛;position=next;status=행동불능,instant,low,"양 진영의 필드 유닛1과 핸드 유닛1 중 어느 쪽 이름을 서로 비교하는지, 어느 진영 필드에 소환하는지 원문만으로 확정하기 어려움."
+X04271,1,"적 핸드 수와 턴 일의 자리의 차이로 적 필드 유닛1,2 방체 단계별 데미지",activated,,,enemy_field_unit_1,deal_damage,"damage=abs(적 핸드 카드 수-턴 일의 자리 수);order=DP→HP;target=적군 필드 유닛1,2",instant,medium,적 핸드 카드 수와 현재 턴 일의 자리 수의 차이만큼 적군 필드 유닛1·2에 각각 방체 단계별 피해.
+X04272,1,아군 백필드 에카마엘 지형 수로 적 전체 방체 단계별 데미지. (최대 5),activated,,,all_enemies,deal_damage,"damage=min(아군 백필드 에카마엘 지형 수,5);order=DP→HP",instant,high,"아군 백필드 에카마엘 지형 수만큼, 최대 5까지 적군 전체에 방체 단계별 피해."
+X04273,1,무소울이4이상인 유닛 전체는 아포칼리움으로 교체,activated,적군 필드 유닛 무소울 비용≥4,,all_enemies,transform_card,replacement=아포칼리움;filter=무소울 비용 4 이상,instant,high,무소울 비용이 4 이상인 적군 필드 유닛 전체를 아포칼리움으로 교체.
+X04274,1,"아군 필드 유닛 1, 2, 3의레벨합과 레벨이 같은 적필드 유닛 전체 파괴.",activated,아군 필드 유닛 수≥3;적군 유닛 Lv=아군 필드 유닛1·2·3 레벨 합,,all_enemies,destroy,selection=레벨이 아군 필드 앞번호 유닛1·2·3 레벨 합과 같은 적군 필드 유닛 전체,instant,high,아군 필드 유닛이 3개 이상이면 앞번호 1·2·3의 레벨 합과 같은 적군 필드 유닛 전체 파괴. 아군 필드 4개 이상이어도 1~3번만 합산.
+X04275,1,"1~2레벨:본콜렉터,",activated,아군 필드 스켈톤 종족 유닛 Lv=1~2,,all_allies,transform_card,replacement=본콜렉터;filter=스켈톤 종족 유닛,instant,high,아군 필드 스켈톤 종족 유닛 중 1~2레벨을 본콜렉터로 교체.
+X04275,2,"3~4레벨:본후커,",activated,아군 필드 스켈톤 종족 유닛 Lv=3~4,,all_allies,transform_card,replacement=본후커;filter=스켈톤 종족 유닛,instant,high,아군 필드 스켈톤 종족 유닛 중 3~4레벨을 본후커로 교체.
+X04275,3,5레벨 이상:본맘모스,activated,아군 필드 스켈톤 종족 유닛 Lv≥5,,all_allies,transform_card,replacement=본맘모스;filter=스켈톤 종족 유닛,instant,high,아군 필드 스켈톤 종족 유닛 중 5레벨 이상을 본맘모스로 교체.
+X04276,1,적필드 HP 홀수 유닛 HP-3,activated,적군 필드 유닛 HP 홀수,,all_enemies,modify_stats,hp=-3;filter=HP 홀수,persistent,high,HP가 홀수인 적군 필드 유닛 HP 3 감소.
+X04276,2,적필드 HP 짝수 유닛 HP-1,activated,적군 필드 유닛 HP 짝수,,all_enemies,modify_stats,hp=-1;filter=HP 짝수,persistent,high,HP가 짝수인 적군 필드 유닛 HP 1 감소.
+X04277,1,"적 필드 유닛 앞에서부터순서대로 2,1,2,1,2의 HP데미지를 준다.",activated,,,enemy_field_unit_1,deal_damage,"hp_damage_sequence=2,1,2,1,2;order=front_to_back",instant,high,"적군 필드 유닛 앞에서부터 순서대로 HP 피해 2,1,2,1,2 적용."
+X04278,1,이름수가 동일한 적군 핸드 카드는 모두 파괴,activated,적군 핸드 카드 이름 글자 수=적군 필드 마법카드1 이름 글자 수,,enemy_player,destroy,target=적군 핸드 카드 전체;filter=이름 글자 수가 적군 필드 마법1과 동일,instant,high,적군 필드 마법 카드1과 이름 글자 수가 같은 적군 핸드 카드 전체 파괴.
+X04279,1,아군적군 해당 유닛은 행동불능,activated,아군 필드 유닛1 유소울 수=적군 필드 유닛1 유소울 수,,other,apply_status,status=행동불능;target=아군 필드 유닛1 및 적군 필드 유닛1,n_turns:1,high,아군과 적군 필드 유닛1의 유소울 수가 같으면 양쪽 해당 유닛 모두 행동불능.
