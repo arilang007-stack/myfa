@@ -1,0 +1,31 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04160,1,아군 다음턴 소울 생성.,activated,,,own_player,generate_soul,type=적군 필드 유닛이 가진 유소울과 동일한 속성 소울;count=적군 필드 유닛의 유소울 수 합;when=next_turn,instant,medium,적군 필드 유닛이 가진 유소울의 종류와 수량을 기준으로 아군 다음 턴 소울 생성. 여러 속성 유소울의 개별 합산으로 해석.
+X04161,1,공격코인이 xC30이 된다.,activated,,,all_allies,modify_coin,attack_coin=xC30;filter=아군 빛 속성 유닛,persistent,low,xC30의 정확한 코인 표기/수치 의미가 원문만으로 해석되지 않아 표기를 그대로 보존.
+X04162,1,"x코인이 있는 유닛의 코인률은 20%상승하고,",activated,아군 필드 빛속성 유닛 중 x코인 보유,,all_allies,modify_coin,coin_rate=+20%;filter=x코인 보유 빛 속성 유닛,persistent,high,조건에 맞는 아군 빛 속성 유닛의 코인 확률 20% 증가.
+X04162,2,적군 필드 x코인이 있는 유닛의 코인률은 20% 감소한다.,activated,적군 필드 x코인 보유 유닛,,all_enemies,modify_coin,coin_rate=-20%;filter=x코인 보유 유닛,persistent,high,x코인을 보유한 적군 필드 유닛의 코인 확률 20% 감소.
+X04163,1,"랜덤한 드래곤종족 야수 유닛 1을, 아군 필드 다음 위치에 소환한다.",activated,,,next_ally_field_unit,create_card,card=random_dragon_beast;position=next;pool_limit=2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛,instant,high,특수 설명에 따라 2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛만 소환 후보.
+X04164,1,적군 마법1을 파괴한다.,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 카드 파괴.
+X04164,2,체력에 -C1을부여한다.,activated,앞 단계의 적군 마법 파괴 성공,,other,other,target_count=적군 필드 마법1의 레벨;effect=적 유닛 HP에 -C1 부여,persistent,low,-C1이 HP에 부여되는 코인/기호/수치 중 무엇인지 원문만으로 판별되지 않아 원문 표현을 보존.
+X04164,3,실패시 적군 수만큼의 아군 유닛은 AP-1.,activated,적군 필드 마법1 파괴 실패,,all_allies,modify_stats,ap=-1;target_count=적군 유닛 수,persistent,medium,마법 파괴 실패 시 적군 유닛 수만큼 아군 유닛의 AP를 각각 1 감소.
+X04164,4,디스인첸트 카드 수만큼 아군적군 필드 각각의 첫번째 인첸트부터 순서대로 인첸트 카드가 파괴됩니다.,passive,,,self,deck_rule,rule=필드에 존재하면 인첸트 발동 페이즈에 디스인첸트 카드 수만큼 양 진영 첫 번째 인첸트부터 순서대로 파괴,while_on_field,high,특수 규칙 설명에 따른 디스인첸트 카드의 필드 지속 규칙.
+X04165,1,자신의 이름 수가 HP가 된다.,activated,적군 HP>적군 AP,,all_enemies,set_stats,hp=각 대상 유닛 이름 글자 수;filter=HP가 AP보다 큰 적군 유닛,persistent,high,조건을 만족하는 적군 유닛 각각의 HP를 자기 이름 글자 수로 설정.
+X04166,1,적 뒤부터 방체 단계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage=아군 백필드에서 이름에 '죽음'이 포함된 지형 수;order=DP→HP;direction=back_to_front,instant,medium,이름에 '죽음'이 포함된 아군 백필드 지형 수만큼 적군 맨 뒤부터 방체 단계별 피해.
+X04166,2,"절반만큼(내림)의 지형은""묘지""로 교체한다.",activated,,,ally_backfield_terrain,transform_card,replacement=묘지;count=floor(이름에 '죽음'이 포함된 아군 백필드 지형 수/2),instant,medium,조건에 해당하는 지형 수의 절반(내림)만큼 해당 지형을 묘지로 교체. 대상 지형 선택 순서는 원문에 없음.
+X04167,1,남은 수치만큼 적군 1부터 HP 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 백필드 물속성 지형 수-적군 필드 유닛 전체의 양수 DP 합;order=HP 단계별;start=적군1,instant,medium,물속성 지형 수에서 적군 전체 +DP 합을 뺀 잔여량을 피해량으로 사용. 결과가 음수일 때 처리 방식은 미확정.
+X04168,1,핸드 지형은 모두 파괴된다.,activated,,,other,destroy,target=아군·적군 핸드의 지형 카드 전체,instant,high,양 진영 핸드의 지형 카드 전체 파괴.
+X04169,1,같은 수만큼 적군 유닛 전체 HP데미지.,activated,,,all_enemies,deal_damage,hp_damage=아군 백필드 지형과 아군 필드 유닛의 이름 글자 수가 일치하는 대응 쌍의 수,instant,medium,아군 백필드 지형과 아군 필드 유닛을 각각 비교해 이름 글자 수가 같은 쌍의 수만큼 적군 전체 HP 피해.
+X04170,1,빈 공간 수를 전부 합한 수와 레벨이 동일한 적군 유닛1 파괴.,activated,아군 필드·백필드·핸드 빈 공간 수가 모두 서로 다름(0 포함);적군 유닛1 Lv=세 영역 빈 공간 수 합,,enemy_field_unit_1,destroy,,instant,"아군 필드·백필드·핸드의 빈 공간 수가 모두 다를 때, 세 빈 공간 수의 합과 레벨이 같은 적군 첫 번째 유닛 파괴."
+X04171,1,"아군 유닛 1의 물소울 수만큼 적군 1은 AP,",activated,,,enemy_field_unit_1,modify_stats,ap=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 첫 번째 유닛 AP 감소.
+X04171,2,"적군 2는 DP,",activated,,,enemy_field_unit_2,modify_stats,dp=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 두 번째 유닛 DP 감소.
+X04171,3,적군 3은 HP 감소.,activated,,,enemy_field_unit_3,modify_stats,hp=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 세 번째 유닛 HP 감소.
+X04172,1,"적군 유닛 전체에게 3턴간 ""불안정"" 상태를 부여한다.",activated,,,all_enemies,apply_status,status=불안정,n_turns:3,high,불안정 상태는 AP와 HP가 1~7 사이에서 무작위로 변경.
+X04173,1,아군 필드 최고 레벨 유닛 이상의 레벨을 가진 적군 필드 유닛 전체는 AP=0.,activated,적군 유닛 Lv≥아군 필드 최고 레벨,,all_enemies,set_stats,ap=0;filter=아군 필드 최고 레벨 이상인 적군 유닛,persistent,high,조건을 만족하는 적군 필드 유닛 전체 AP를 0으로 설정.
+X04174,1,아군 필드 숲속성 유닛 수의 절반만큼(올림) 적군 백필드 지형은 맨 앞부터 요정의 숲으로 교체.,activated,,,enemy_backfield_terrain,transform_card,replacement=요정의 숲;count=ceil(아군 필드 숲속성 유닛 수/2);order=front_to_back,instant,high,아군 필드 숲속성 유닛 수 절반(올림)만큼 적군 백필드 앞쪽부터 요정의 숲으로 교체.
+X04175,1,치명공격 기술을 부여한다.,activated,,,all_allies,grant_skill,skill=치명공격;filter=아군 필드 숲속성 유닛,persistent,high,아군 필드 숲속성 유닛 전체에 치명공격 기술 부여.
+X04176,1,레벨이 동일한 적군 유닛 1은 행동불능.,activated,적군 유닛 Lv=아군 필드 최고 레벨,,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 최고 레벨과 같은 레벨인 적군 유닛 1에게 행동불능.
+X04177,1,코인 수가 이름 수 이상인 유닛은 모두 파괴된다.,activated,적군 유닛 코인 수≥자신의 이름 글자 수,,all_enemies,destroy,selection=코인 수가 자기 이름 글자 수 이상인 적군 유닛 전체,instant,high,조건을 만족하는 적군 필드 유닛 전체 파괴.
+X04178,1,"아군 장비 유닛 전체 ""강철제련"" 상태를 4턴간 부여.",activated,,,all_allies,apply_status,status=강철제련;ap_bonus=아군 핸드 아이템 수×2,n_turns:4,high,강철제련 상태는 아군 핸드 아이템 수의 2배만큼 AP 증가.
+X04179,1,적군 필드마법 1을 파괴.,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 카드 파괴.
+X04179,2,성공시 아군 필드유닛 전체 코인 1 증가.,activated,앞 단계의 적군 필드 마법 파괴 성공,,all_allies,modify_coin,coin=+1,persistent,high,마법 파괴 성공 시 아군 필드 유닛 전체 코인 1개 증가.
+X04179,3,"실패시 지형이 아닌 아군 핸드카드 1을 ""모래언덕""으로 교체.",activated,앞 단계의 적군 필드 마법 파괴 실패;아군 핸드 카드1이 지형이 아님,,ally_hand_card_one,transform_card,replacement=모래언덕,instant,high,파괴 실패 시 아군 핸드 첫 번째 비지형 카드 1장을 모래언덕으로 교체.
+X04179,4,디스인첸트 카드 수만큼 아군적군 필드 각각의 첫번째 인첸트부터 순서대로 인첸트 카드가 파괴됩니다.,passive,,,self,deck_rule,rule=필드에 존재하면 인첸트 발동 페이즈에 디스인첸트 카드 수만큼 양 진영 첫 번째 인첸트부터 순서대로 파괴,while_on_field,high,특수 규칙 설명에 따른 디스인첸트 카드의 필드 지속 규칙.
