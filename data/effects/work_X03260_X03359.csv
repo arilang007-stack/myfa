@@ -8,7 +8,7 @@ X03262,1,아군 유닛1의 킬수 이하인 / AP를 가진 적군유닛 전체 /
 X03263,1,"아군 핸드의 유닛수만큼 / 아군, 적군 핸드 유닛은 / 소멸된다",activated,,,other,destroy,count=아군 핸드 유닛 수;targets=아군·적군 핸드 유닛,instant,high,
 X03264,1,아군 AP 4이하유닛 AP는 / APx2,activated,아군 AP ≤ 4,,all_allies,modify_stats,ap=AP×2,persistent,high,
 X03264,2,AP 5 이상 유닛 AP / 는 AP /2 가 된다,activated,아군 AP ≥ 5,,all_allies,modify_stats,ap=floor(AP/2),persistent,high,
-X03265,1,적군 프론트 필드의 아이템 / 을 모두 적군 핸드로 이동,activated,,,enemy_hand_all,move_card,items=적군 프론트 필드 전체;destination=적군 핸드,instant,high,
+X03265,1,적군 프론트 필드의 아이템 / 을 모두 적군 핸드로 이동,activated,,,other,move_card,items=적군 프론트 필드 전체;destination=적군 핸드,instant,high,
 X03266,1,적군 3레벨 이하 유닛 1의 / HP 가 적군 유닛 전체 HP / 가 된다,activated,대상 유닛 레벨 ≤ 3,,enemy_field_unit_1,set_stats,hp=적군 필드 유닛 전체 HP 합,persistent,medium,
 X03267,1,"적군 유닛 1,2 자신의 lv / 만큼 각각 AP가 감소된 후",activated,,,other,modify_stats,"ap=-(각 대상 자신의 레벨);targets=적 유닛1,2",persistent,high,
 X03267,2,고정된다,activated,,,other,other,"stats_lock=true;targets=적 유닛1,2",persistent,high,* 기호는 외부 요인에 의한 능력치 변동 불가
@@ -88,7 +88,7 @@ X03313,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다",passive,
 X03314,1,아군 아이템 착용 유닛 / 코인 확률 30% 증가한다,activated,아이템 착용,,all_allies,modify_coin,coin_probability=+30%,persistent,high,
 X03315,1,"아군,적군유닛 같은수만큼 / 각각 AP로 각각 물리 / 데미지를 준다",activated,,,other,deal_damage,damage=각 진영 유닛 AP;type=physical;count=min(아군·적군 유닛 수),instant,low,공격 주체와 상대 대상의 일대일 배분 방식 불명확
 X03316,1,턴의 일의자리수로 / 적군 전체의 공방을 각각 / 단계별 감소시킨다,activated,,,all_enemies,deal_damage,damage=턴 수 일의 자리 숫자;stats=AP/DP;type=단계별,instant,high,
-X03317,1,지형의 소환조건이 LP2 / 이상인 적군 지형은 / 적군핸드로 이동된다,activated,적 지형 소환 LP 조건 ≥ 2,,enemy_hand_all,move_card,target=적군 백필드 지형;destination=적 핸드,instant,high,LP는 Land Point
+X03317,1,지형의 소환조건이 LP2 / 이상인 적군 지형은 / 적군핸드로 이동된다,activated,적 지형 소환 LP 조건 ≥ 2,,other,move_card,target=적군 백필드 지형;destination=적 핸드,instant,high,LP는 Land Point
 X03318,1,"적군 전체 AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,persistent,high,
 X03318,2,아군 LP 2 감소,activated,,,own_player,other,LP=-2,instant,high,LP는 Land Point
 X03318,3,"아군 / 핸드에 ""모래늪"" 카드 생성",activated,,,ally_hand_all,create_card,card=모래늪;count=1,instant,high,
@@ -153,3 +153,5 @@ X03357,2,아군 / 필드 유닛에 아쿠아마린 / 장착한다,activated,,,al
 X03358,1,아군 1 lv 이하 lv 인 적군 1 / 과 아군 1을 교체한다,activated,적군1 레벨 ≤ 아군1 레벨,,other,swap_stats,card_position=아군 유닛1<->적군 유닛1,instant,low,카드 자체의 자리/교체인지 능력치 교환인지 원문만으로 불명확
 X03359,1,적군 소각장 유닛 절반소각,activated,,,enemy_discard_pile,destroy,count=floor(적군 소각장 유닛 수/2);order=맨 위부터,instant,high,
 X03359,2,"소각유닛 3장당 ""늑대가면+ / 스월"" 아군 필드 맨뒤 소환",activated,,,other,create_card,card=늑대가면+스월;count=floor(소각 유닛 수/3);destination=아군 필드 맨 뒤,instant,medium,
+X03334,1,아군 핸드 지형1을 적군 핸드로 이동,activated,,,other,move_card,card=아군 핸드 지형1;destination=적군 핸드,instant,high,적 핸드 빈 공간 필요
+X03334,2,적군 전체의 코인을 없앤다.,activated,,,all_enemies,modify_coin,coin=0,instant,high,
