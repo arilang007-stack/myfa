@@ -2064,3 +2064,14 @@
 - 검수 기록: data/effects/review_X03980_X03999.md.
 - 다음 재개 지점: X04000–X04019. 전체 승인 범위 X03560–X04059 이내.
 - 브랜치 chatgpt-workspace, main 읽기 전용.
+
+
+## X04000–X04019 원문 분류 및 8개 필수 검사 완료 (2026-12-07)
+- 범위: X04000–X04019, 20개 effect_id. 원본 마법 카드 구간, 인첸트 제외 0.
+- 작업/결과 CSV: work_X04000_X04019.csv 및 result_X04000_X04019.csv, 37개 행. 내용 동일.
+- 8개 검사: 1) 헤더/12열 37/37, 2) ID 20/20·누락/범위 밖 0, 3) enum 오류 0, 4) duration 오류/공란 0, 5) source_span 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 0/37 (0.00%), 8) 원문 20개 및 37개 행 의미 대조 완료.
+- 추가 검사: effect_no 순번 오류 0, confidence high 21/medium 16/low 0.
+- 미확정: X04000–X04001, X04003–X04005, X04008–X04010, X04014–X04015, X04019. 세부는 review 및 CSV note 참조.
+- 검수 기록: data/effects/review_X04000_X04019.md.
+- 다음 재개 지점: X04020–X04039. 전체 승인 범위 X03560–X04059 이내.
+- 브랜치 chatgpt-workspace, main 읽기 전용.
