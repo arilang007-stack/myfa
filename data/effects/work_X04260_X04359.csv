@@ -93,3 +93,33 @@ X04318,1,"아군 필드 에카마엘 유닛수 +1만큼 적 필드 유닛전체 
 X04318,2,아군 필드 에카마엘유닛수x2만큼 적 필드 유닛 전체 각각 AP 감소.,activated,,,all_enemies,modify_stats,ap=-(아군 필드 에카마엘 유닛 수×2),persistent,high,아군 필드 에카마엘 유닛 수×2만큼 적군 필드 유닛 전체 AP 감소.
 X04319,1,아군 필드 에카마엘 유닛수만큼 아군 필드 에카마엘 유닛 전체 AP/DP/HP증가.,activated,,,all_allies,modify_stats,ap=+아군 필드 에카마엘 유닛 수;dp=+아군 필드 에카마엘 유닛 수;hp=+아군 필드 에카마엘 유닛 수;filter=에카마엘 유닛,persistent,high,아군 필드 에카마엘 유닛 전체 AP/DP/HP를 에카마엘 유닛 수만큼 증가.
 X04319,2,해당 수치 절반(올림)만큼 적 필드 유닛 전체 AP/DP/HP 감소.,activated,,,all_enemies,modify_stats,ap=-ceil(아군 필드 에카마엘 유닛 수/2);dp=-ceil(아군 필드 에카마엘 유닛 수/2);hp=-ceil(아군 필드 에카마엘 유닛 수/2),persistent,high,아군 에카마엘 유닛 수 절반(올림)만큼 적군 필드 유닛 전체 AP/DP/HP 감소.
+X04320,1,"아군 핸드 아이템 1을 파괴하고,",activated,,,ally_hand_card_one,destroy,filter=아이템 카드,instant,high,아군 핸드 아이템1 파괴.
+X04320,2,파괴된 아이템 레벨 이상인 아군 필드 에카마엘 유닛 전체에게 장착.,activated,아군 필드 에카마엘 유닛 Lv≥파괴된 아이템 Lv,,all_allies,equip_card,card=파괴된 아이템1;filter=에카마엘 유닛;level≥아이템 레벨,while_equipped,high,파괴된 아이템 레벨 이상인 아군 필드 에카마엘 유닛 전체에 해당 아이템 장착.
+X04321,1,"코인 수가 1 증가하고,코인확률이 50% 증가한다.",activated,,,all_allies,modify_coin,coin=+1;coin_rate=+50%;filter=에카마엘 유닛,persistent,high,아군 필드 에카마엘 유닛 전체 코인 수 1 및 코인 확률 50% 증가.
+X04322,1,"아군 필드 에카마엘 유닛수가 적 필드 유닛 수 미만이면,",activated,아군 필드 에카마엘 유닛 수<적군 필드 유닛 수,,all_enemies,transform_card,replacement=에르티마엘;selection=적군 최고 레벨 유닛1,instant,high,아군 에카마엘 유닛 수가 적군 필드 유닛 수보다 적으면 적군 최고 레벨 유닛1을 에르티마엘로 교체.
+X04323,1,아군 필드 최고레벨 유닛의 레벨로 적 필드 최고레벨 유닛 데미지.,activated,,,all_enemies,deal_damage,hp_damage=아군 필드 최고 레벨 유닛 Lv;target=적군 필드 최고 레벨 유닛,instant,high,아군 필드 최고 레벨 유닛의 레벨만큼 적군 필드 최고 레벨 유닛에게 피해.
+X04323,2,아군 소각장으로 이동.,activated,적군 최고 레벨 유닛 HP≤아군 최고 레벨 유닛 Lv,,enemy_field_unit_1,move_card,destination=아군 소각장;selection=적군 최고 레벨 유닛,instant,high,피해 후 적군 최고 레벨 유닛의 HP가 아군 최고 레벨 유닛 레벨 이하이면 아군 소각장으로 이동.
+X04324,1,"홀수턴 아군 필드 유닛 코인확률 50% 증가,",activated,턴 수 홀수,,all_allies,modify_coin,coin_rate=+50%,persistent,high,홀수 턴에 아군 필드 유닛 전체 코인 확률 50% 증가.
+X04324,2,짝수턴아군 필드 유닛 코인확률50% 감소.,activated,턴 수 짝수,,all_allies,modify_coin,coin_rate=-50%,persistent,high,짝수 턴에 아군 필드 유닛 전체 코인 확률 50% 감소.
+X04325,1,"아군 적군 필드 유닛 총킬수 합을 비교하여 큰쪽은 킬수 만큼 AP+/HP+,",activated,아군 킬 수>적군 킬 수,,all_allies,modify_stats,ap=+아군 총 킬 수;hp=+아군 총 킬 수,persistent,high,아군 킬 수 합이 더 크면 아군 필드 유닛 전체 AP와 HP를 아군 총 킬 수만큼 증가.
+X04325,2,작은 쪽은 그 수만큼 AP-/HP-. 킬수가 0이면 무효,activated,적군 킬 수>아군 킬 수;비교 킬 수>0,,all_enemies,modify_stats,ap=-적군 총 킬 수;hp=-적군 총 킬 수,persistent,high,적군 킬 수 합이 더 크면 적군 필드 유닛 전체 AP와 HP를 적군 총 킬 수만큼 감소. 킬 수가 0이면 무효.
+X04326,1,아군 필드 유닛 1 행동불능후,activated,,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 유닛1 행동불능.
+X04326,2,레벨 차이가 1인 적전체 파괴,activated,적군 필드 유닛 Lv와 행동불능된 아군 유닛1 Lv 차이=1,,all_enemies,destroy,filter=행동불능된 아군 유닛1과 레벨 차이가 1인 적군 유닛 전체,instant,high,행동불능된 아군 유닛1과 레벨 차이가 1인 적군 유닛 전체 파괴.
+X04326,3,"행불된 유닛이 스렌,계약의복수자,에런,플레임댄서면 적 파괴",activated,"행동불능된 아군 유닛1 카드명∈{스렌,계약의복수자,에런,플레임댄서}",,all_enemies,destroy,selection=적군 필드 유닛 전체,instant,high,행동불능된 아군 유닛1이 특수 설명의 네 카드 중 하나이면 적군 필드 유닛 전체 파괴.
+X04327,1,아군 필드 최고레벨 유닛의 무소울×불유소울의 값으로 적 필드 유닛 1부터공방체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=아군 최고 레벨 유닛 무소울 수×불 유소울 수;order=AP→DP→HP;start=적군1,instant,medium,아군 필드 최고 레벨 유닛의 무소울 수와 남은 불 유소울 수의 곱만큼 적군 첫 번째부터 공방체 단계 피해.
+X04328,1,적군 핸드 유닛의 AP와 HP는 절반으로 감소(올림),activated,,,enemy_hand_all,modify_stats,ap=ceil(기존 AP/2);hp=ceil(기존 HP/2),persistent,high,적군 핸드 유닛 전체 AP와 HP를 각각 절반으로 줄이고 올림 처리.
+X04328,2,코인은 하나 감소한다.,activated,,,enemy_hand_all,modify_coin,coin=-1,persistent,high,적군 핸드 유닛 전체 코인 수 1 감소.
+X04329,1,"적군 소각장 맨 위 카드1, 2를 NCS소울로 아군 핸드로 가져온다.",activated,아군 핸드 빈 공간≥2,,ally_hand_all,move_card,source=적군 소각장 맨 위 카드1·2;destination=아군 핸드;count=2;soul=NCS,instant,high,적군 소각장 맨 위 카드 1·2를 NCS 소울로 아군 핸드에 이동. 핸드 빈 공간 2개 이상 필요.
+X04330,1,아군필드 리자드종족 유닛전체에게 푸른산호뿔 카드를 장착한다.,activated,,,all_allies,equip_card,card=푸른산호뿔;filter=리자드 종족 유닛,while_equipped,high,"아군 필드 리자드 종족 유닛 전체에 푸른산호뿔 장착. 아이템 효과: 일반공격, AP+1, DP+0, HP+4, 코인률-5%."
+X04331,1,"아군 핸드 LP=1 지형 전체는 LP=0 이 되고,",activated,,,ally_hand_all,set_stats,lp=0;filter=지형 카드 LP=1,persistent,high,아군 핸드에서 LP가 1인 지형 카드 전체 LP를 0으로 설정.
+X04331,2,적군 핸드 지형 전체는 LP=1이 된다.,activated,,,enemy_player,set_stats,lp=1;target=적군 핸드 지형 카드 전체,persistent,high,적군 핸드 지형 카드 전체 LP를 1로 설정.
+X04332,1,"아군 적군 핸드 카드 1,2를 넝쿨숲 카드로 교체.",activated,,,other,transform_card,target=아군·적군 핸드 카드1·2;replacement=넝쿨숲,instant,high,양 진영 핸드 카드1과 2를 넝쿨숲으로 교체.
+X04332,2,아군 핸드 필드 유닛이전부 플랜트 종족이면 지형 교체 후 아군 핸드 빈공간에 넝쿨단검을 장착한 빈1을 생성.,activated,아군 핸드·필드 유닛 전체가 플랜트 종족;아군 필드 플랜트 유닛≥1,,own_player,create_card,card=빈;count=1;destination=아군 핸드 빈 공간;equip=넝쿨단검,instant,high,조건 충족 시 넝쿨단검을 장착한 빈 1장을 아군 핸드 빈 공간에 생성.
+X04333,1,적 필드 최고레벨 유닛1과아군 핸드유닛 1의 공방체수치와 특능을 서로 교체,activated,,,other,swap_stats,"swap=적군 필드 최고 레벨 유닛1↔아군 핸드 유닛1;stats=AP,DP,HP",persistent,high,적군 필드 최고 레벨 유닛1과 아군 핸드 유닛1의 AP/DP/HP를 서로 교환.
+X04333,2,특능을 서로 교체,activated,,,other,other,swap=적군 필드 최고 레벨 유닛1↔아군 핸드 유닛1;special_abilities=true,persistent,medium,특수능력 교환 전용 operation이 없어 other로 기록.
+X04334,1,"아군 필드 유닛 중 자신의이름수와 레벨이 일치하는유닛은 AP×2, HP×2",activated,아군 필드 유닛 이름 글자 수=자신의 Lv,,all_allies,modify_stats,ap=×2;hp=×2;filter=이름 글자 수와 레벨이 같은 유닛,persistent,high,아군 필드에서 자기 이름 글자 수와 레벨이 같은 유닛 AP와 HP를 각각 2배로 설정.
+X04335,1,아군 필드 일반공격 기술유닛 전체에게 아군 핸드유닛1의 공격/방어기술을영구히 부여한다.,activated,,,all_allies,grant_skill,skills=아군 핸드 유닛1의 공격·방어 기술;filter=일반공격 기술 보유 유닛,permanent,high,아군 필드 일반공격 기술 유닛 전체에 아군 핸드 유닛1의 공격/방어 기술을 영구 부여.
+X04336,1,적 남은 소울과 DP수치가같은 적군 필드 유닛 전체파괴.,activated,적군 필드 유닛 DP=적군 남은 소울 수,,all_enemies,destroy,selection=DP와 적군 남은 소울 수가 같은 유닛 전체,instant,high,적군 남은 소울 수와 DP가 같은 적군 필드 유닛 전체 파괴.
+X04337,1,아군 필드 유닛 적 필드유닛 1의 레벨만큼 AP증가하고 유소울만큼 HP 증가.,activated,,,all_allies,modify_stats,ap=+적군 필드 유닛1 Lv;hp=+각 아군 유닛의 유소울 수,persistent,medium,"아군 필드 유닛 전체 AP를 적군 필드 유닛1 레벨만큼, HP를 각 유닛 자신의 유소울 수만큼 증가."
+X04338,1,아군 필드 유닛 전체와 적핸드 유닛 전체에게 랜덤한 아이템을 장착시킨다.,activated,,,other,equip_card,target=아군 필드 유닛 전체 및 적군 핸드 유닛 전체;item=random;pool_limit=해당 마법 발매 이전에 발매된 아이템,while_equipped,high,아군 필드 유닛 전체와 적군 핸드 유닛 전체에 무작위 아이템 장착. 후보는 해당 마법 발매 이전에 발매된 아이템으로 제한.
+X04339,1,아군 필드 유닛 수와 적필드 유닛 수에 해당하는레벨의 적 핸드 카드 모두파괴.,activated,적군 핸드 카드 Lv=아군 필드 유닛 수+적군 필드 유닛 수,,enemy_player,destroy,target=적군 핸드 카드 전체;filter=레벨이 양 진영 필드 유닛 수 합과 동일,instant,high,양 진영 필드 유닛 수 합과 레벨이 같은 적군 핸드 카드 전체 파괴.
