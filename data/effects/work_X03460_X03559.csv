@@ -106,3 +106,34 @@ X03518,2,필드 모든 카드에서 마법수 / 가 유닛수 이상이면 모�
 X03519,1,적군 핸드 유닛의 레벨 1씩 / 올리고,activated,,,enemy_hand_unit_one,modify_level,level=+1;target=적군 핸드 유닛 전체,persistent,medium,적군 핸드 유닛 전체에 각각 레벨 +1로 해석
 X03519,2,올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,앞 단계에서 실제 증가한 레벨 합,,own_player,generate_soul,soul=무소울;count=앞 단계에서 증가한 레벨 합;when=다음 턴,instant,medium,다음 턴 생성 무소울 증가로 기록
 X03519,3,올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,앞 단계에서 실제 증가한 레벨 합,,enemy_player,generate_soul,soul=무소울;count=앞 단계에서 증가한 레벨 합;when=다음 턴,instant,medium,
+X03520,1,"아군 적군 필드 유닛 수를 / 비교하여, 아군 필드유닛 / 수가 적 필드 유닛 수보다 / 많으면 차이만큼 적 핸드 / 유닛을 적 필드 맨뒤 소환.",activated,아군 필드 유닛 수 > 적군 필드 유닛 수,,enemy_hand_unit_one,create_card,count=아군 필드 유닛 수-적군 필드 유닛 수;from=적군 핸드 유닛;destination=적 필드 맨 뒤,instant,medium,적 핸드 유닛을 적 필드 맨 뒤로 소환하는 것으로 해석. 구체적 핸드 유닛 선택 순서는 미기재
+X03521,1,적 필드 유닛 최고 레벨과 / 최저 레벨의 차가 4이상이 / 면 최고 레벨 유닛을 최저 / 레벨유닛으로 교체.,activated,적 필드 최고 레벨-최저 레벨 ≥ 4,,all_enemies,transform_card,replace=적 필드 최고 레벨 유닛;with=적 필드 최저 레벨 유닛,persistent,medium,최고 레벨 유닛이 여러 개일 때 대상 선택 규칙은 공통 앞쪽 우선 적용
+X03522,1,아군 핸드 카드 전체 레벨 / 1씩 감소. (유소울부터),activated,아군 핸드 지형 카드 제외,,ally_hand_all,modify_level,level=-1;resource_order=유소울 우선,persistent,medium,지형 카드는 능력 규칙설명에 따라 제외. 유소울부터 감소
+X03522,2,아군 핸드 두번째에 / 위치한 숲카드 허물벗기 교 / 체후,activated,아군 백필드 생성 유소울이 모두 숲소울;아군 핸드 두 번째 카드가 숲 카드,,ally_hand_card_one,transform_card,card=허물벗기;target=아군 핸드 두 번째 카드,instant,medium,능력 규칙설명에 따라 슬롯 번호와 무관하게 핸드에서 두 번째 카드. 교체 실패 시 다음 턴 소울 생성도 발생하지 않음
+X03522,3,다음턴 생성 숲소울+1,activated,앞 단계 카드 교체 성공,,own_player,generate_soul,soul=숲소울;count=+1;when=다음 턴,instant,high,
+X03523,1,적군 마법 카드의 레벨로 / 모든 적군 유닛의 공/방/체 / 를 나눈다.,activated,,,all_enemies,set_stats,ap=각 대상 AP/적군 필드 마법 카드 레벨;dp=각 대상 DP/적군 필드 마법 카드 레벨;hp=각 대상 HP/적군 필드 마법 카드 레벨,persistent,medium,기준이 되는 적군 마법 카드가 여러 장일 때 선택 규칙은 원문에 없음
+X03524,1,적군 각자 자신의 레벨만큼 / 공/방을 각각 깎는다. / (최대 0까지),activated,,,all_enemies,modify_stats,"ap=max(0,각 대상 AP-각 대상 레벨);dp=max(0,각 대상 DP-각 대상 레벨)",persistent,high,
+X03525,1,"적군 1,2 Lv 유닛은 자신의 / AP로 HP를 깎는다.",activated,적군 레벨 1 또는 2,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,"'1,2 Lv'를 레벨 1 또는 2인 적군 유닛으로 해석"
+X03526,1,금속 속성이 아닌 아군 소 / 각장 맨위 유닛1 유소울을 / 금속소울로 변경하여,activated,아군 소각장 맨 위 유닛의 속성이 금속이 아님,,ally_discard_pile,convert_soul,from=해당 유닛의 유소울;to=금속소울,instant,medium,유닛 자체의 유소울 속성을 금속소울로 변경하는 것으로 해석
+X03526,2,아군 핸드 빈공간에 이동시킨후,activated,앞 단계 소울 변경 성공,,ally_discard_pile,move_card,from=아군 소각장 맨 위 유닛1;to=아군 핸드 빈 공간,instant,high,
+X03526,3,이동한 유닛의 유지비만큼 / 아군 다음턴 생성 무소울 / 을 최대3까지 증가시킨다.,activated,앞 단계에서 이동한 유닛 존재,,own_player,generate_soul,"soul=무소울;count=min(이동한 유닛 유지비,3);when=다음 턴",instant,high,
+X03527,1,턴수 끝자리와 글자수가 / 같은 적군을 파괴한다.,activated,적군 카드 이름 글자 수=현재 턴 수의 일의 자리,,all_enemies,destroy,condition=이름 글자 수가 턴 수 일의 자리와 같음,instant,high,
+X03528,1,아군적군의 지형수에서 / 아군적군 핸드 카드수의 차 / 이로 적군 1부터 순서대로 / 단계별 AP 감소,activated,,,all_enemies,modify_stats,ap=-(아군·적군 지형 수 합과 아군·적군 핸드 카드 수 합의 차);order=적군 필드1부터;method=단계별,persistent,low,지형 수와 핸드 카드 수의 차를 산식으로 해석했으나 절댓값/부호 및 감소 적용 범위가 미확정
+X03529,1,상대 핸드의 모든 유니트 / AP에 *를 부여한다.,activated,,,other,set_symbol,ap=*;target=적군 핸드 유닛 전체,persistent,medium,허용 target에 enemy_hand_all이 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체
+X03530,1,"아군적군 필드 유닛의 합이 / 7일 경우 아군 필드, 핸드 / 유닛 코인 확률 50% 증가",activated,아군·적군 필드 유닛 수 합=7,,all_allies,modify_coin,coin_probability=+50%;target=아군 필드 및 핸드 유닛,persistent,medium,필드/핸드 유닛의 코인 확률 증가. 적군 유닛은 대상 아님
+X03531,1,아군 백필드 천공의성을 / 1장 파괴하고,activated,,,ally_backfield_terrain,destroy,card=천공의성;count=1,instant,high,
+X03531,2,"""코크레이디"" / 2 유닛을 맨 뒤에 소환",activated,앞 단계 천공의성 파괴 성공,,ally_field_unit_1,create_card,card=코크레이디;count=2;destination=아군 필드 맨 뒤,instant,medium,맨 뒤 소환은 항상 행동 가능. target은 아군 필드 맨 뒤 위치로 대표 기록
+X03532,1,"아군 적군 각각 비교하여 / 이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,all_allies,transform_card,card=순수한영혼;condition=대응 적군 유닛과 이름 글자 수 동일,persistent,low,진영별 대응 방식(슬롯 번호별인지 이름수별 전체 매칭인지)이 미확정
+X03532,2,"아군 적군 각각 비교하여 / 이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,all_enemies,transform_card,card=순수한영혼;condition=대응 아군 유닛과 이름 글자 수 동일,persistent,low,진영별 대응 방식 미확정
+X03533,1,적군 1의 이름수로 아군 / 핸드 빈공간 수만큼의 / 적군에게 물리데미지,activated,,,all_enemies,deal_damage,count=아군 핸드 빈 공간 수;damage=적군 필드 유닛1 이름 글자 수;type=물리,instant,medium,대상 적군 유닛의 선택 순서는 공통 규칙에 따라 앞쪽부터
+X03534,1,적 남은 무솔이 1개 이하면 / 적 맨 뒤 유닛 파괴.,activated,적군 남은 무소울≤1,,last_enemy_field_unit,destroy,,instant,high,
+X03534,2,2개 이 / 상이면 아군 맨 뒤 유닛 행 / 동불능(필드 아군 존재시),activated,적군 남은 무소울≥2;아군 필드 유닛 존재,,last_ally_field_unit,apply_status,status=행동불능,,medium,지속시간은 원문에 없음. 숫자를 추정하지 않고 공란으로 보류
+X03535,1,"킬수가 있는 적 유닛 1의 / 킬수가 적 1, 2, 3의 / -DP가 된다.",activated,킬 수가 있는 적군 유닛1,,all_enemies,set_stats,kill=-(적군 유닛1·2·3의 DP),persistent,low,킬 수를 적군 유닛 1·2·3의 음수 DP로 설정하는 해석. 대상/산식의 정확한 대응 관계가 불명확
+X03536,1,아군 필드 킬수가 가장 / 높은 유닛을 적 소각장 킬 / 수가 가장 높은 유닛으로 / 교체한다.,activated,,,all_allies,transform_card,replace=아군 필드 최고 킬 유닛;with=적 소각장 최고 킬 유닛,instant,medium,최고 킬 동률 시 앞쪽/맨 위 선택 여부 미확정
+X03537,1,적 1의 HP가 홀수면 그 수 / 만큼 적군 DP 감소,activated,적군 필드 유닛1 HP가 홀수,,all_enemies,modify_stats,dp=-(적군 필드 유닛1의 HP),persistent,high,
+X03537,2,적 1의 / HP가 짝수면 그 수만큼 적 / 군 AP 감소,activated,적군 필드 유닛1 HP가 짝수,,all_enemies,modify_stats,ap=-(적군 필드 유닛1의 HP),persistent,high,
+X03538,1,"적군 핸드 첫번째 카드의 / 레벨만큼 아군 유닛 1, 2, 3 / AP 증가시킨다.",activated,,,ally_field_unit_1,modify_stats,ap=+(적군 핸드 첫 번째 카드 레벨),persistent,high,
+X03538,2,"적군 핸드 첫번째 카드의 / 레벨만큼 아군 유닛 1, 2, 3 / AP 증가시킨다.",activated,,,ally_field_unit_2,modify_stats,ap=+(적군 핸드 첫 번째 카드 레벨),persistent,high,
+X03538,3,"적군 핸드 첫번째 카드의 / 레벨만큼 아군 유닛 1, 2, 3 / AP 증가시킨다.",activated,,,ally_field_unit_3,modify_stats,ap=+(적군 핸드 첫 번째 카드 레벨),persistent,high,
+X03539,1,적 이름이 가장 긴 유닛 1 / HP가 AP 보다 높으면 행동 / 불능 상태로,activated,적군 필드에서 이름 글자 수가 가장 긴 유닛;HP>AP,,all_enemies,apply_status,status=행동불능;target=이름이 가장 긴 적군 유닛1,,medium,행동불능 지속시간은 원문에 없음
+X03539,2,아군 필드 맨 / 뒤로 이동.,activated,앞 단계 행동불능 부여 후,,last_enemy_field_unit,move_card,from=이름이 가장 긴 적군 유닛1;to=아군 필드 맨 뒤,instant,low,적군 유닛을 아군 필드로 이동하는 소유권 변경/이동 처리 세부는 원문에 없음
