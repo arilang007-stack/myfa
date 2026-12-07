@@ -24,7 +24,7 @@ X03474,2,아군 LP 3 증가,activated,앞 단계 지형 이동 후,,own_player,m
 X03475,1,행동가능 상태가 된다.,activated,아군 아이템 착용 유닛,,all_allies,remove_status,status=행동불능,instant,high,행동불능 상태를 해제해 행동 가능 상태로 전환
 X03476,1,아군 핸드아이템 한장 파괴,activated,,,ally_hand_card_one,destroy,target=아군 핸드 아이템 카드1,instant,high,
 X03476,2,아군 유니트에게 롱소 / 드를 장착시킨다.,activated,앞 단계에서 핸드 아이템 파괴 후,,ally_field_unit_1,equip_card,card=롱소드,while_equipped,medium,대상 유닛 번호가 지정되지 않아 공통 규칙에 따라 아군 필드 앞쪽 유닛을 대상으로 기록
-X03477,1,코인이 적은 쪽은 / 행동불능이된다.,activated,아군·적군 필드 코인 합계 비교; 코인이 더 적은 진영,,other,apply_status,status=행동불능;target=코인 합계가 적은 진영의 필드 유닛 전체,persistent,medium,복합. 코인 합산 기준 및 동률일 때 처리 방식은 원문에 없어 미확정
+X03477,1,코인이 적은 쪽은 / 행동불능이된다.,activated,아군·적군 필드 코인 합계 비교; 코인이 더 적은 진영,,other,apply_status,status=행동불능;target=코인 합계가 적은 진영의 필드 유닛 전체,n_turns:1,medium,복합. 코인 합산 기준 및 동률일 때 처리 방식은 원문에 없어 미확정. 행동불능 지속시간은 원문에 별도 표기되지 않아 사용자 확정 규칙에 따라 해당 턴만 적용
 X03478,1,HP에 *를 부여한다.,activated,아군 아이템 장착 유닛,,all_allies,set_symbol,hp=*,persistent,medium,복합. HP에 * 기호를 부여
 X03479,1,적군 유닛 전체 lv 2 증가,activated,,,all_enemies,modify_level,level=+2,persistent,high,
 X03479,2,AP 2 / DP 1 감소,activated,앞 단계 레벨 증가 적용 후,,all_enemies,modify_stats,ap=-2;dp=-1,persistent,high,
