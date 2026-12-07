@@ -36,8 +36,7 @@ X02870,2,적군 유닛 3 HP-2,activated,,,enemy_field_unit_3,modify_stats,hp=-2,
 X02871,1,아군 지형 하나 파괴,activated,,,ally_backfield_terrain,destroy,count=1,instant,high,
 X02871,2,적군 전체 HP-3,activated,,,all_enemies,modify_stats,hp=-3,persistent,medium,원문에 직접 HP 데미지 설명 없음
 X02872,1,"아군 1, 2 레벨 파괴 후",activated,레벨 1 또는 2,,all_allies,destroy,count=해당 조건 충족 유닛 전체,instant,medium,파괴는 카드 소각장 이동; HP=0 처리로 ▲*HP는 파괴되지 않음
-X02872,2,"1, 2 레벨 수만큼 아군에게",activated,파괴한 레벨 1·2 유닛 수만큼,,all_allies,modify_stats,ap=+(파괴 유닛 수×2);hp=+(파괴 유닛 수×3),permanent,medium,
-X02872,3,"AP+2, HP+3씩 상승한다",activated,파괴한 레벨 1·2 유닛 수만큼,,all_allies,modify_stats,ap=+2;hp=+3,permanent,medium,단위 효과 표현. 실제 누적 횟수는 앞 행 조건 수량에 따름
+X02872,2,"1, 2 레벨 수만큼 아군에게 / AP+2, HP+3씩 상승한다.",activated,파괴한 레벨 1·2 유닛 수만큼,,all_allies,modify_stats,ap=+2;hp=+3;repeat=파괴한 레벨 1·2 유닛 수,permanent,medium,"파괴된 레벨 1·2 유닛 수만큼 아군에게 AP+2, HP+3을 반복 적용"
 X02873,1,적군 필드유닛 전체 HP-4,activated,,,all_enemies,deal_damage,hp=4,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
 X02874,1,"DP, HP-1",activated,,,all_enemies,modify_stats,dp=-1;hp=-1,persistent,medium,HP 감소가 직접 데미지인지 능력치 감소인지는 원문 설명 없음
 X02875,1,DP+2,activated,,,ally_field_unit_1,modify_stats,dp=+2,permanent,high,
@@ -58,7 +57,7 @@ X02886,1,적군 AP 3 이하,activated,AP ≤ 3,,all_enemies,set_symbol,ap=*0,per
 X02886,2,DP+1,activated,AP ≤ 3,,all_enemies,modify_stats,dp=+1,permanent,high,
 X02887,1,아군 백필드 지형수/2 만큼 / (내림) 적군 유닛 전체의 / HP 감소,activated,,,all_enemies,deal_damage,hp=floor(아군 백필드 지형 수/2),instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
 X02888,1,"AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,HP 감소가 직접 데미지인지 능력치 감소인지 원문 설명 없음
-X02889,1,"아군, 적군 필드의 2레벨 / 이하 유닛은 모두 파괴.",activated,레벨 ≤ 2,,all_allies,destroy,count=all_matching,instant,high,적군에도 동일 적용; 파괴는 소각장 이동
+X02889,1,"아군,",activated,레벨 ≤ 2,,all_allies,destroy,count=all_matching,instant,high,적군에도 동일 적용; 파괴는 소각장 이동
 X02890,1,AP+2,activated,장비능력,,all_allies,modify_stats,ap=+2,permanent,high,
 X02891,1,아군 적군 홀수레벨 HP-,activated,레벨 홀수,,all_allies,deal_damage,hp=레벨,instant,medium,
 X02891,2,레벨만큼 데미지,activated,레벨 홀수,,all_enemies,deal_damage,hp=레벨,instant,medium,
@@ -101,7 +100,7 @@ X02916,2,HP= * 이 부여된다.,activated,야수능력,,all_allies,set_symbol,h
 X02917,1,아군 백필드 빈공간수로 / 다음턴 대지 소울을 생성.,activated,다음 턴,,own_player,generate_soul,type=대지소울;count=아군 백필드 빈 공간 수;when=next_turn,instant,high,대지소울은 대지유소울 + 대지무소울
 X02918,1,아군 지형수보다 높은 레벨 / 적군 유니트는 모두 파괴,activated,적군 레벨 > 아군 지형 수,,all_enemies,destroy,count=all_matching,instant,high,파괴는 카드 소각장 이동
 X02919,1,서로교환한다.,activated,,,other,other,swap=아군 유닛 1↔적군 유닛 1,instant,low,서로교환의 슬롯 이동·행동 상태 처리 규칙이 원문에 없음
-X02920,2,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 장비능력 유닛 수 ≥ 1; 적 마법능력,,enemy_field_unit_1,destroy,count=1,instant,high,마법능력 유닛 1 대상
+X02920,1,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 장비능력 유닛 수 ≥ 1; 적 마법능력,,enemy_field_unit_1,destroy,count=1,instant,high,마법능력 유닛 1 대상
 X02921,1,아군야수하나파괴 후,activated,야수능력,,ally_field_unit_1,destroy,count=1,instant,high,
 X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,공방체 증가 및 특수기술 부여,persistent,low,증가 수치와 부여할 특수기술이 원문에 특정되지 않음; 규칙 설명의 '부여: 대상과 동일하게 변경'이 무엇을 가리키는지 추가 확인 필요
 X02922,1,소각장에 있는 유니트수가 / 다음턴 무소울로 생성된다.,turn_start,다음 턴; 소각장 유닛 수,,own_player,generate_soul,type=무소울;count=소각장 유닛 수;when=next_turn,instant,high,
@@ -169,3 +168,4 @@ X02959,1,아군 시체 2장씩 소각후,activated,아군 시체 2장당,,ally_d
 X02959,2,데드워커 1장을 적군 필드,activated,아군 시체 2장 소각당 1장,,enemy_field_unit_1,create_card,card=데드워커;count=1;position=맨 뒤,instant,medium,적군 필드 맨 뒤부터 아군 필드 맨 뒤와 번갈아 소환
 X02959,3,와 아군 필드의 맨 뒤부터,activated,아군 시체 2장 소각당 1장,,ally_field_unit_1,create_card,card=데드워커;count=1;position=맨 뒤,instant,medium,적군 필드와 아군 필드 맨 뒤부터 1장씩 번갈아 소환; 행동불능된 카드 앞에 소환 마법이 있으면 소환 유닛도 행동불능
 X02929,2,"아군,적군 모든 유니트가 / 파괴된다.",activated,게임 13턴째 사용,,all_enemies,destroy,count=all,instant,high,아군 유닛에도 동일 적용
+X02889,2,적군 필드의 2레벨 / 이하 유닛은 모두 파괴.,activated,레벨 ≤ 2,,all_enemies,destroy,count=all_matching,instant,high,아군 유닛에도 동일 적용
