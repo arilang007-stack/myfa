@@ -87,30 +87,45 @@ X03417,1,아군 핸드 카드 1 파괴,activated,,,ally_hand_card_one,destroy,ta
 X03417,2,다음턴 아군 빛소울 4개 생성,activated,앞 단계 발동 후 다음 턴,,own_player,generate_soul,light_soul=4;when=next_turn,instant,high,
 X03418,1,"준비턴에 남은 빛 소울 이하 lv 인 적군 맨앞, 맨뒤 유닛을 적군 핸드로 이동",activated,준비턴; 적군 유닛 레벨 ≤ 남은 빛 소울; 적군 유닛 수 ≥ 2,,other,move_card,targets=적군 맨 앞 및 맨 뒤 유닛;destination=적군 핸드,instant,high,적군 유닛이 하나면 발동하지 않음
 X03419,1,아군 전체 유닛의 유소울 합으로 전투던 빛소울생성,activated,,,own_player,generate_soul,light_soul=아군 전체 유닛의 유소울 합;when=전투턴,instant,medium,원문 '전투던' 표기는 오기 가능성이 있으나 임의 수정하지 않음
-X03420,1,아군소각장 5레벨이하 유닛 / 1 삭제후 해당 유닛 공체로 / 아군필드 유닛1 공체 증가.,activated,아군 소각장 유닛 레벨 ≤ 5,,ally_field_unit_1,modify_stats,target=아군 필드 유닛1;ap/hp=+(소각된 유닛의 AP/HP),persistent,high,
-X03420,2,아군 핸드필드 유닛 모두 / 네크로멘서 소속이면 아군 / 필드 빈공간수로 레벨 변경 / 하여 맨뒤 행동불능 재생성,activated,아군 핸드·필드 유닛 전체 네크로멘서 능력,,other,create_card,copy=소각된 소각장 유닛;level=아군 필드 빈 공간 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,규칙 설명: 3레벨 이외 발동 시 재생성 없음
-X03421,1,아군 유니트만큼의 아군 / 적군 각각 자신의 이름수로 / 자신의 DP를 깎는다.,activated,,,other,modify_stats,dp=-(각 유닛 자신의 카드 이름 글자 수);count=아군 유닛 수;targets=양측 유닛,persistent,medium,능력 설명에 적군 유닛 수가 아군보다 적을 때 감소 대상 아군 수를 적군 수로 제한한다고 명시. 각 진영에서 실제 대상 수·순서 기준은 추가 확인 필요
-X03422,1,아군 유닛 전체 킬수x2만큼 / 아군 소각장 맨위 좀비를 / 추가한다.,activated,,,ally_discard_pile,create_card,card=좀비;count=아군 전체 킬 수 합×2;destination=아군 소각장 맨 위,instant,high,
-X03423,1,아군 유닛 전체 유지비의 / 합으로 적군 유닛 1부터 / 방체 단계별 데미지,activated,,,all_enemies,deal_damage,damage=아군 유닛 전체 유지비 합;type=방체 단계별;order=적군 유닛1부터,instant,high,
-X03424,1,적 필드마법 1파괴.,activated,적 필드 마법1 파괴 실패; 남은 불소울 ≥ 2,,enemy_field_unit_1,destroy,target=적군 필드 마법1,instant,medium,디스인첸트 카드 상호작용으로 파괴 성공 판정이 달라질 수 있음
-X03425,1,아군 필드 빈공간수만큼 적 / 소각장 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 빈 공간 수;from=적군 소각장 유닛,instant,high,
-X03425,2,소각 후 소각 / 수만큼 아군 유닛 전체 AP / 가 증가한다.,activated,,,all_allies,modify_stats,target=아군 유닛 전체;ap=+실제 소각 수,persistent,high,
-X03426,1,적군 카드 이름수가 짝수인 / 유니트는 이름수만큼 AP를 / 깎고 홀수인 유니트는 이름 / 수만큼 HP를 깎는다.,activated,,,all_enemies,modify_stats,even_name_length:ap=-글자 수;odd_name_length:hp=-글자 수,instant,high,
-X03427,1,적군 필드마법 1파괴.,activated,적 필드 마법1 파괴 실패; 남은 물소울 ≥ 3,,enemy_field_unit_1,destroy,target=적군 필드 마법1,instant,medium,디스인첸트 카드 상호작용으로 파괴 성공 판정이 달라질 수 있음
-X03428,1,아군 적군 아이템 미착용 / 유니트는 각자 AP의 반만 / 큼 DP가 감소된다.,activated,아이템 미착용,,other,modify_stats,dp=-floor(각 대상 AP/2);targets=양측 아이템 미착용 유닛,persistent,high,
-X03429,1,"아군 필드 유닛 1,2의 레벨 / 합이하인 레벨의 핸드 숲속 / 성 유닛1 복사하여 아군 필 / 드 맨 뒤에 소환된다.",activated,유닛 레벨 ≤ 아군 필드 유닛1·2 레벨 합; 핸드 숲속성 유닛,,other,create_card,copy=아군 핸드 숲속성 유닛1;destination=아군 필드 맨 뒤,instant,high,유니크·시크릿·프라이즈 등급 및 C랭크 이상 카드 제외; 핸드 상태/장착도 복사
-X03430,1,아군 유닛 전체 각각 자신 / 레벨의 반만큼 각각 HP가 / 증가한다.,activated,,,all_allies,modify_stats,hp=+floor(각 유닛 자신의 레벨/2),persistent,high,
-X03431,1,아군 남은 빈공간수 이하 / lv 인 적군 야수유닛 1을 / 아군 필드 맨뒤에 이동시 / 킨다.,activated,적 야수 유닛 레벨 ≤ 아군 필드 빈 공간 수,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;target_ability=야수,instant,high,
-X03432,1,적군 유닛 1을 파괴하고,activated,,,other,destroy,target=적군 필드 유닛1,instant,high,
-X03433,1,"적군 유니트의 공 / 방 / 체 / 합이 15이상이면 AP =1, / HP =1 이 된다.",activated,적 유닛 AP+DP+HP ≥ 15,,all_enemies,set_stats,ap=1;hp=1,persistent,high,
-X03434,1,아군 유닛 3 AP+20이 되고,activated,,,other,modify_stats,target=아군 필드 유닛3;ap=+20,persistent,high,
-X03435,1,아군 필드 4렙이하 유닛을 / 적군 필드 유닛과 순서대 / 로 비교하여 다른 능력이 / 면 둘다 지니로 교체.,activated,아군 유닛 레벨 ≤ 4; 대응 적 유닛과 능력 다름,,other,transform_card,card=지니;targets=조건을 만족하는 아군·적군 유닛 쌍,persistent,medium,
-X03436,1,적군 마법 1 글자수로 적 / 유닛에게 각각 방/체 단계 / 별 데미지.,activated,,,all_enemies,deal_damage,damage=적 필드 마법1 카드 이름 글자 수;type=방체 단계별;on_failure=매직리플렉팅을 적군 핸드로 이동,instant,medium,
-X03437,1,아군 유닛수만큼의 적군 / hp -1,activated,,,all_enemies,modify_stats,hp=-1;count=아군 유닛 수;target=적군 유닛,instant,high,
-X03437,2,그수만큼 적군 소각 / 장유닛 맨위부터 모래언덕 / 으로 교체한다.,activated,,,enemy_discard_pile,transform_card,source=적군 소각장 유닛 맨 위부터;card=모래언덕;count=아군 유닛 수,instant,high,
-X03438,1,아군 필드 빈공간수만큼의 / 적 필드 유닛에게 아군 필 / 드 유닛1의 HP로 각각 물 / 리데미지,activated,,,all_enemies,deal_damage,count=아군 필드 빈 공간 수;damage=아군 유닛1 HP;type=physical;then=아군 유닛1을 순수한영혼으로 교체,instant,medium,
-X03438,2,후 아군1 순수한 / 영혼 교체.,activated,아군 핸드·필드에 아크엔젤 및 발드르 존재,,other,transform_card,card=세라핌;targets=아크엔젤·발드르,instant,medium,
-X03439,1,아군 유닛 전체 코인이 / 사라지고,activated,,,all_allies,modify_coin,coin=0;target=아군 유닛 전체,persistent,high,
+X03420,1,아군소각장 5레벨이하 유닛 1 삭제,activated,,,ally_discard_pile,discard_card,count=1;from=아군 소각장;condition=유닛 레벨≤5,instant,high,
+X03420,2,해당 유닛 공체로 아군필드 유닛1 공체 증가,activated,앞 단계에서 삭제한 유닛 레벨 ≤ 5,,ally_field_unit_1,modify_stats,ap=+(삭제한 유닛 AP);hp=+(삭제한 유닛 HP),permanent,high,
+X03420,3,아군 핸드필드 유닛 모두 네크로멘서 소속이면 아군 필드 빈공간수로 레벨 변경하여 맨뒤 행동불능 재생성,activated,아군 핸드·필드 유닛 모두 네크로멘서 소속; 발동 시 삭제 대상 유닛 레벨=3,,other,create_card,copy=앞 단계에서 삭제한 소각장 유닛;level=아군 필드 빈 공간 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,능력 규칙 설명: 3레벨 이외 발동 시 재생성 없음. 소각장 카드 삭제와 재생성은 조건부
+X03421,1,아군 유니트만큼의 아군 각각 자신의 이름수로 자신의 DP를 깎는다,activated,,,all_allies,modify_stats,"count=min(아군 유닛 수,적군 유닛 수);dp=-(각 대상 자신의 카드 이름 글자 수)",instant,medium,능력 규칙 설명: 적군 필드 유닛 수가 아군보다 적으면 그 수만큼의 아군에게만 적용
+X03421,2,적군 각각 자신의 이름수로 자신의 DP를 깎는다,activated,,,all_enemies,modify_stats,count=아군 필드 유닛 수;dp=-(각 대상 자신의 카드 이름 글자 수),instant,medium,원문은 아군 유닛 수만큼 적군 각각에게 적용. 적군 대상 수가 부족한 경우 존재하는 대상만 적용
+X03422,1,아군 유닛 전체 킬수x2만큼 아군 소각장 맨위 좀비를 추가한다,activated,,,ally_discard_pile,create_card,card=좀비;count=아군 전체 유닛 킬 수 합×2;destination=아군 소각장 맨 위,instant,high,
+X03423,1,아군 유닛 전체 유지비의 합으로 적군 유닛 1부터 방체 단계별 데미지,activated,,,all_enemies,deal_damage,damage=아군 전체 유닛 유지비 합;type=방체 단계별;order=적군 유닛1부터,instant,medium,단계별 피해 산식은 원문에 추가 설명 없음
+X03424,1,적 필드마법 1파괴,activated,,,slot_card,destroy,target=적 필드 마법1,instant,high,
+X03424,2,실패시 아군 남은 불소울이 2개 이상이면 소각 후,activated,,,other,other,condition=적 필드 마법 파괴 실패;아군 남은 불소울≥2;후속 소각 처리,instant,low,'소각'의 대상 및 소각 방식이 이 문장만으로 불명확. 디스인첸트 규칙 설명에 따라 파괴 성공 판정 예외가 있음
+X03424,3,아군 필드 유닛1 파괴,activated,,,ally_field_unit_1,destroy,target=아군 필드 유닛1,instant,medium,앞 단계 실패 후 조건부 후속 효과
+X03424,4,핸드 재생성,activated,,,other,create_card,destination=아군 핸드;source=불명확,instant,low,재생성할 카드가 원문에 특정되지 않음
+X03425,1,아군 필드 빈공간수만큼 적 소각장 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 빈 공간 수;from=적군 소각장 유닛,instant,high,
+X03425,2,소각 수만큼 아군 유닛 전체 AP가 증가한다,activated,앞 단계에서 실제 소각한 수,,all_allies,modify_stats,ap=+실제 소각 수,persistent,high,
+X03426,1,적군 카드 이름수가 짝수인 유니트는 이름수만큼 AP를 깎고,activated,,,all_enemies,modify_stats,ap=-(각 대상 카드 이름 글자 수);condition=카드 이름 글자 수 짝수,instant,high,
+X03426,2,홀수인 유니트는 이름수만큼 HP를 깎는다,activated,카드 이름 글자 수 홀수,,all_enemies,modify_stats,hp=-(각 대상 카드 이름 글자 수);condition=카드 이름 글자 수 홀수,instant,high,
+X03427,1,적군 필드마법 1파괴,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,
+X03427,2,실패시 남은 물소울 3개 이상이면 물소울과 지형 1파괴,activated,적 필드 마법 파괴 실패; 남은 물소울 ≥ 3,,other,remove_soul,soul=물소울;count=원문상 불명확,instant,low,원문은 물소울과 지형 1을 파괴한다고 하지만 제거되는 물소울 수량은 특정하지 않음
+X03427,3,지형 1파괴,activated,앞 단계 조건 충족,,ally_backfield_terrain,destroy,count=1;target=아군 백필드 지형1,instant,high,능력 규칙 설명에 재생성시 아군 백필드 지형1을 파괴한다고 명시
+X03427,4,아군 핸드에 재생성,activated,앞 단계 조건 충족,,,create_card,destination=아군 핸드;source=원문에서 카드 미특정,instant,low,재생성되는 카드가 원문에서 특정되지 않음. 디스인첸트 성공 판정 예외 설명 존재
+X03428,1,아군 적군 아이템 미착용 유니트는 각자 AP의 반만큼 DP가 감소된다,activated,아이템 미착용,,other,modify_stats,dp=-floor(각 대상 자신의 AP/2);targets=양측 아이템 미착용 유닛,instant,medium,반 수치의 소수 처리 규칙은 원문에 없음
+X03429,1,"아군 필드 유닛 1,2의 레벨 합이하인 레벨의 핸드 숲속성 유닛1 복사하여 아군 필드 맨 뒤에 소환된다",activated,핸드 숲속성 유닛 레벨 ≤ 아군 필드 유닛1·2 레벨 합,,ally_hand_unit_one,create_card,copy=아군 핸드 숲속성 유닛1;destination=아군 필드 맨 뒤,instant,high,유니크·시크릿·프라이즈 등급 및 C랭크 이상 제외. 핸드 유닛에 장착 아이템·상태가 있으면 함께 복사
+X03430,1,아군 유닛 전체 각각 자신 레벨의 반만큼 각각 HP가 증가한다,activated,,,all_allies,modify_stats,hp=+floor(각 유닛 자신의 레벨/2),instant,medium,규칙 설명에 반올림/내림이 명시되지 않아 산식은 미확정
+X03431,1,아군 남은 빈공간수 이하 lv 인 적군 야수유닛 1을 아군 필드 맨뒤에 이동시킨다,activated,적군 야수 유닛 레벨 ≤ 아군 필드 빈 공간 수,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;condition=야수 능력 보유,instant,high,
+X03432,1,적군 유닛 1을 파괴하고,activated,,,enemy_field_unit_1,destroy,,instant,high,
+X03432,2,아군 핸드 카드 1을 파괴한다,activated,,,ally_hand_card_one,destroy,target=아군 핸드 카드1,instant,high,
+X03433,1,"적군 유니트의 공 / 방 / 체 합이 15이상이면 AP =1, HP =1 이 된다",activated,적군 유닛 AP+DP+HP ≥ 15,,all_enemies,set_stats,ap=1;hp=1,persistent,high,
+X03434,1,아군 유닛 3 AP+20이 되고,activated,,,ally_field_unit_3,modify_stats,ap=+20,persistent,high,
+X03434,2,적군 유닛 3 HP-20이 된다,activated,,,enemy_field_unit_3,modify_stats,hp=-20,persistent,high,
+X03435,1,아군 필드 4렙이하 유닛을 적군 필드 유닛과 순서대로 비교하여 다른 능력이면 둘다 지니로 교체,activated,아군 유닛 레벨≤4; 대응 적군 유닛과 능력 다름,,ally_field_unit_1,transform_card,card=지니;pairing=필드 순서대로 대응되는 적군 유닛과 쌍으로 판정,persistent,medium,대응 쌍이 없는 슬롯 처리 방식 불명확
+X03435,2,둘다 지니로 교체,activated,앞 단계 조건 충족,,enemy_field_unit_1,transform_card,card=지니;pairing=필드 순서대로 대응되는 아군 유닛,persistent,medium,아군·적군 대응 유닛 쌍 모두 교체
+X03436,1,적군 마법 1 글자수로 적 유닛에게 각각 방/체 단계별 데미지,activated,,,all_enemies,deal_damage,damage=적군 필드 마법1 카드 이름 글자 수;type=방체 단계별,instant,medium,단계별 피해 산식은 원문에 없음
+X03436,2,"실패시 ""매직리플렉팅"" 적군 핸드로 이동",activated,앞 단계의 단계별 데미지 실패,,,move_card,card=매직리플렉팅;destination=적군 핸드,instant,high,
+X03437,1,아군 유닛수만큼의 적군 hp -1,activated,,,all_enemies,modify_stats,count=아군 필드 유닛 수;hp=-1,instant,high,적군 유닛 앞쪽부터 아군 유닛 수만큼 대상
+X03437,2,그수만큼 적군 소각장유닛 맨위부터 모래언덕으로 교체한다,activated,,,enemy_discard_pile,transform_card,count=아군 필드 유닛 수;from=적군 소각장 맨 위부터;card=모래언덕,instant,high,
+X03438,1,아군 필드 빈공간수만큼의 적 필드 유닛에게 아군 필드 유닛1의 HP로 각각 물리데미지,activated,,,all_enemies,deal_damage,count=아군 필드 빈 공간 수;damage=아군 필드 유닛1 HP;type=physical,instant,medium,대상 선정은 적군 필드 앞쪽부터로 공통 규칙 적용
+X03438,2,후 아군1 순수한영혼 교체,activated,앞 단계 물리 피해 적용 후,,ally_field_unit_1,transform_card,card=순수한영혼,persistent,high,
+X03438,3,"아군 핸드필드에 아크엔젤, 발드르 존재시 세라핌으로 교체",activated,아군 핸드 또는 필드에 아크엔젤·발드르 존재,,other,transform_card,card=세라핌;targets=아크엔젤 및 발드르,persistent,medium,아크엔젤·발드르 각각 어느 영역에서 교체되는지 원문은 핸드·필드로만 묶어 설명
+X03439,1,아군 유닛 전체 코인이 사라지고,activated,,,all_allies,modify_coin,coin=0,instant,high,
+X03439,2,각각의 코인수만큼 아군 유닛 AP 증가,activated,앞 단계에서 제거되기 전 각 유닛의 코인 수,,all_allies,modify_stats,ap=+(각 유닛의 기존 코인 수),persistent,high,코인 제거 전 수치를 사용
 X03440,1,적군 킬수가 1이상인 유닛 / 은 킬수가 각각의 AP가 된 / 후 AP에 + 을 부여한다.,activated,적군 유닛 킬 수 ≥ 1,,all_enemies,set_stats,ap=킬 수;ap_symbol=+,persistent,medium,
 X03441,1,"적군 남은 무소울이 0이면 / ""아머해츨링""을 다음위치에 / 소환하고 1이상이면 ""프리 / 즘드래곤""을 다음 위치에 / 소환한다.",activated,적군 남은 무소울=0 또는 ≥1,,other,create_card,"card=0이면 아머해츨링, 1 이상이면 프리즘드래곤;destination=다음 위치",instant,high,
 X03442,1,적군 lv 6 이상 유닛의 / 코인기호를 = 으로 바꾼다.,activated,적군 유닛 레벨 ≥ 6,,all_enemies,set_symbol,coin_symbol==;condition=적군 유닛 레벨≥6,persistent,high,
