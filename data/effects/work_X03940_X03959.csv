@@ -24,7 +24,7 @@ X03953,2,"파괴된 유닛 / 다음 유닛들은 행동불능.",activated,앞 �
 X03953,3,"아군 지형 1 파괴.",activated,아군 지형 1,,ally_backfield_terrain,destroy,,instant,medium,대상 지형의 슬롯 선택 기준 미확정
 X03954,1,"아군 백필드의 대협곡 카드 / 1을 기암절벽 카드로 교체.",activated,아군 백필드 대협곡 카드 1,,ally_backfield_terrain,transform_card,card=기암절벽,instant,high,
 X03955,1,유닛 1의 AP가 된다.,activated,설정값=아군 유닛 레벨 합;대상=아군 최저 AP 유닛 1,,other,set_stats,ap=아군 유닛 레벨 합,permanent,medium,최저 AP 대상 선택은 target enum으로 정확히 표현 불가
-X03956,1,유닛 1,2에게 부여한다.,activated,원본=적군 필드 최고 레벨 유닛;대상=아군 핸드 유닛 1·2,,other,set_stats,ap=원본 AP;dp=원본 DP;hp=원본 HP;coin=원본 코인,persistent,medium,아군 핸드 유닛 1·2 및 최고 레벨 원본 대상 선택 표현 미흡
+X03956,1,"유닛 1,2에게 부여한다.",activated,원본=적군 필드 최고 레벨 유닛;대상=아군 핸드 유닛 1·2,,other,set_stats,ap=원본 AP;dp=원본 DP;hp=원본 HP;coin=원본 코인,persistent,medium,아군 핸드 유닛 1·2 및 최고 레벨 원본 대상 선택 표현 미흡
 X03957,1,물리 데미지.,activated,피해량=아군 필드 유닛 1 장착 아이템 레벨;대상=적군 최고 레벨 유닛 1,,other,deal_damage,damage=장착 아이템 레벨;type=물리,instant,medium,적 최고 레벨 대상 선택 enum 부재
 X03958,1,다음턴 빛소울 추가.,activated,아군 남은 빛소울≤3;증가량=남은 빛소울×2;다음 턴,,own_player,generate_soul,light_soul=+(남은 빛소울×2);when=next_turn,instant,high,
 X03959,1,"적 소각장 최대 20장 제거.","activated","적군 소각장 최대 20장",,enemy_discard_pile,other,operation=소각장 카드 제거;count≤20,instant,low,소각장 카드 제거 전용 operation 없음
