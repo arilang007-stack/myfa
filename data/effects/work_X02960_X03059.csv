@@ -138,3 +138,37 @@ X03039,1,"적군유니트 1, 2의 / AP=0",activated,,,enemy_field_unit_1,set_sta
 X03039,2,"적군유니트 1, 2의 / AP=0",activated,,,enemy_field_unit_2,set_stats,ap=0,permanent,high,
 X03039,3,HP-2 를 한다.,activated,,,enemy_field_unit_1,modify_stats,hp=-2,persistent,medium,원문에 직접 HP 데미지 설명 없음
 X03039,4,HP-2 를 한다.,activated,,,enemy_field_unit_2,modify_stats,hp=-2,persistent,medium,
+X03040,1,"소각장 맨 위의 유닛 1을 아 / 군 필드 맨 뒤에 소환하고,",activated,아군 소각장 맨 위 카드가 유닛,,ally_empty_slot,move_card,from=아군 소각장 맨 위;destination=아군 필드 맨 뒤;count=1,instant,high,능력 규칙 설명: 아군 필드 맨 뒤에 행동 가능으로 소환
+X03040,2,소환 유닛이 빛 속성이면 / 소환 유닛의 AP/HP 2 증가.,activated,소환 유닛이 빛 속성,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,permanent,high,
+X03041,1,남은 무소울만큼 / 적군 1에게 데미지를 준다.,activated,아군 남은 무소울 수,,enemy_field_unit_1,deal_damage,hp=아군 남은 무소울 수,instant,medium,발동 후 남은 무소울 전부 제거
+X03041,2,발동 후 남은 무소울 전부 제거.,activated,,,own_player,remove_soul,type=무소울;count=남은 무소울 전체,instant,high,
+X03042,1,속성소울창 각 유소울+2 / 전체소울창 소울+1,turn_start,다음 턴,,own_player,generate_soul,각 7속성 유소울 +2; 무소울 +1;when=next_turn,instant,high,능력 규칙 설명: 다음 턴 7속성 유소울 2개씩 및 무소울 1개 생성
+X03043,1,적군의 야수능력 유니트는 / 모두 장비능력으로 변한다.,activated,야수능력,,all_enemies,change_race,from=야수능력;to=장비능력,permanent,high,
+X03044,1,"아군1의 기술과 코인수치를 / 아군 2,3 에게 부여한다.",activated,,,ally_field_unit_2,replace_skill,skill=아군 유닛 1의 특수기술,permanent,high,
+X03044,2,"아군1의 기술과 코인수치를 / 아군 2,3 에게 부여한다.",activated,,,ally_field_unit_3,replace_skill,skill=아군 유닛 1의 특수기술,permanent,high,
+X03044,3,"아군1의 기술과 코인수치를 / 아군 2,3 에게 부여한다.",activated,,,ally_field_unit_2,modify_coin,coin_count=아군 유닛 1과 동일,permanent,medium,코인 수치를 동일하게 설정
+X03044,4,"아군1의 기술과 코인수치를 / 아군 2,3 에게 부여한다.",activated,,,ally_field_unit_3,modify_coin,coin_count=아군 유닛 1과 동일,permanent,medium,코인 수치를 동일하게 설정
+X03045,1,아군1의 장착아이템이 아이 / 템을 장착하지 않은 아군2 / 에게 생성된다.,activated,아군 유닛 2 아이템 미장착,,ally_field_unit_2,equip_card,card=아군 유닛 1의 장착 아이템 복사본,while_equipped,medium,
+X03046,1,아군 1의 레벨이 적 전체 / 레벨이 된다.,activated,,,ally_field_unit_1,other,level=적군 전체 레벨과 동일,permanent,low,적군 전체 레벨이 여러 값일 때 단일 아군 유닛 레벨을 어떻게 정하는지 원문만으로 불명
+X03046,2,적군은 자신 / 의 속성 소울로만 채워진다,activated,,,enemy_player,other,enemy_soul_pool=자신의 속성 소울만,permanent,low,소울창의 속성 소울 제한인지 다른 상태인지 세부 규칙 미확정
+X03047,1,준비턴에 남은 암흑 소울과 / 같은 레벨의 아군과 적군의 / 모든 유닛 소멸,activated,유닛 레벨=준비턴 잔여 암흑소울 수,,all_allies,destroy,count=all_matching,instant,high,능력 규칙 설명: 소멸은 해당 카드를 소각장으로 이동
+X03047,2,준비턴에 남은 암흑 소울과 / 같은 레벨의 아군과 적군의 / 모든 유닛 소멸,activated,유닛 레벨=준비턴 잔여 암흑소울 수,,all_enemies,destroy,count=all_matching,instant,high,
+X03048,1,아이템 착용한 필드유닛 / 착용 아이템 레벨만큼 아군 / AP/HP+,activated,아이템 착용,,all_allies,modify_stats,ap=+(착용 아이템 레벨);hp=+(착용 아이템 레벨),permanent,medium,
+X03048,2,아이템 착용한 필드유닛 / 착용 아이템 레벨만큼 아군 / AP/HP+,activated,아이템 착용,,all_enemies,modify_stats,ap=-(착용 아이템 레벨);hp=-(착용 아이템 레벨),persistent,medium,원문은 적군 AP/HP 감소를 다음 구절에서 설명
+X03049,1,아군 마법능력 유닛1 파괴.,activated,마법능력,,ally_field_unit_1,destroy,count=1,instant,high,
+X03049,2,"파괴된 유닛의 레벨 이하인 / 적군은 AP=+0,",activated,적군 레벨 ≤ 파괴된 아군 유닛 레벨,,all_enemies,set_symbol,ap=+0,permanent,medium,능력 규칙 설명의 * 기호 안내는 있으나 +0 기호의 구체 의미는 확인 필요
+X03049,3,DP+1,activated,적군 레벨 ≤ 파괴된 아군 유닛 레벨,,all_enemies,modify_stats,dp=+1,permanent,high,
+X03050,1,핸드 아이템 수 이하 레벨 / 인 적군 유닛은 소멸.,activated,적군 레벨 ≤ 아군 핸드 아이템 수,,all_enemies,destroy,count=all_matching,instant,medium,소멸은 해당 카드 소각장 이동으로 처리되는지 확인 필요
+X03051,1,아군 유닛 1 행동가능 / 상태로 맨 뒤 이동.,activated,,,ally_field_unit_1,move_card,destination=아군 필드 맨 뒤;action=가능,instant,high,
+X03052,1,상대의 첫번째 마법을 행동 / 불능상태로 맨 뒤 이동,activated,상대 첫번째 마법,,enemy_field_unit_1,move_card,destination=상대 필드 맨 뒤,instant,high,배틀필드 내 마법에도 적용
+X03052,2,상대의 첫번째 마법을 행동 / 불능상태로 맨 뒤 이동,activated,상대 첫번째 마법,,enemy_field_unit_1,other,action=불능,instant,medium,행동불능 상태 부여 operation이 허용 목록에 없음
+X03053,1,적군 유니트 전체 AP-1,activated,,,all_enemies,modify_stats,ap=-1,persistent,high,
+X03053,2,"아군 유니트 전체 AP, HP+1",activated,,,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,
+X03054,1,붙어 있는 아군 유닛 둘이 / 동일 유닛이면 동일 유닛 / 하나를 맨 뒤에 소환한다.,activated,인접한 아군 유닛 2장이 동일 유닛,,ally_empty_slot,create_card,card=두번째 위치 유닛 복사본;count=1;position=맨 뒤,instant,high,능력 규칙 설명: 두번째 위치 유닛을 기준으로 복사하며 아이템 등도 복사
+X03055,1,아군 필드에 유닛이 없으면 / 상대 유닛 하나 파괴.,activated,아군 필드 유닛 수=0,,enemy_field_unit_1,destroy,count=1,instant,high,
+X03056,1,"필드 아군 유닛 모두 소멸,",activated,,,all_allies,destroy,count=all,instant,high,능력 규칙 설명: 소멸은 해당 카드 소각장 이동
+X03056,2,소각장 맨 아래부터 소멸한 / 유니트 수만큼 필드로 소환,activated,앞 행에서 소멸한 유닛 수,,ally_field_unit_1,move_card,from=아군 소각장 맨 아래부터;count=소멸 유닛 수;destination=아군 필드,instant,medium,소각장 맨 아래가 첫 번째 파괴된 유닛
+X03057,1,아군 적군 아이템 착용 유 / 닛수만큼 적군 전체 데미지,activated,아군·적군 아이템 착용 유닛 수,,all_enemies,deal_damage,hp=아군·적군 아이템 착용 유닛 수,instant,high,능력 규칙 설명: 양 진영 아이템 장착 유닛 수만큼 HP 데미지
+X03058,1,상대 유니트는 자신의 / 유소울 수만큼 AP 감소,activated,,,all_enemies,modify_stats,ap=-(각 적군 유닛 자신의 유소울 수),persistent,medium,
+X03059,1,"아군 핸드 지형수만큼 다 / 음 위치에 ""머드크립터""를 / 소환 후",activated,아군 핸드 지형 수,,ally_empty_slot,create_card,card=머드크립터;count=아군 핸드 지형 수;position=next_location,instant,high,다음 위치 소환은 해당 위치 카드의 행동 상태를 물려받음
+X03059,2,핸드 지형 1 파괴.,activated,,,ally_hand_card_one,discard_card,count=1;type=지형,instant,high,핸드 지형 카드 1장 소각
