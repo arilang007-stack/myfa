@@ -136,16 +136,16 @@ X04133,1,HP가 가장 큰 유닛의 HP만큼 적 1부터 방체 단계별 데미
 X04134,1,"아군 핸드 마법이나 유닛 카드 1을 파괴,",activated,,,ally_hand_card_one,destroy,filter=마법 또는 유닛 카드,instant,high,아군 핸드의 마법 또는 유닛 카드 1장 파괴.
 X04134,2,파괴된 카드와 이름수 같은 적군 핸드 카드 모두 파괴.,activated,적군 핸드 카드 이름 글자 수=파괴한 아군 카드 이름 글자 수,,other,destroy,target=이름 글자 수가 일치하는 적군 핸드 카드 전체,instant,high,파괴한 아군 카드와 이름 글자 수가 같은 적군 핸드 카드를 모두 파괴.
 X04135,1,"적군 1,",activated,,,enemy_field_unit_1,modify_stats,ap=-4,persistent,high,적군 첫 번째 유닛 AP 4 감소.
-X04135,2,하급행운상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,"status=하급행운;target=적군 필드 유닛1,2,3",n_turns:3,high,대상 세 유닛에게 하급행운 상태 3턴. 상태 설명상 코인 확률 20% 증가.
 X04135,2,"2,",activated,,,enemy_field_unit_2,modify_stats,ap=-4,persistent,high,적군 두 번째 유닛 AP 4 감소.
 X04135,3,"3의 AP를 4만큼 감소하고,",activated,,,enemy_field_unit_3,modify_stats,ap=-4,persistent,high,적군 세 번째 유닛 AP 4 감소.
+X04135,4,하급행운상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,"status=하급행운;target=적군 필드 유닛1,2,3",n_turns:3,high,대상 세 유닛에게 하급행운 상태 3턴. 상태 설명상 코인 확률 20% 증가.
 X04136,1,적군 1의 AP가 5 이하이면 파괴된다.,activated,적군 필드 유닛1 AP≤5,,enemy_field_unit_1,destroy,,instant,high,적군 첫 번째 유닛의 AP가 5 이하이면 파괴.
 X04137,1,"적군 1,",activated,,,enemy_field_unit_1,modify_stats,hp=-3,persistent,high,적군 첫 번째 유닛 HP 3 감소.
 X04137,2,2는 HP-3,activated,,,enemy_field_unit_2,modify_stats,hp=-3,persistent,high,적군 두 번째 유닛 HP 3 감소.
 X04138,1,적군 필드 유닛 중 가장 높은 유닛의 AP가 된다.,activated,,,all_allies,set_stats,ap=적군 필드 최고 AP,persistent,high,아군 필드 유닛 전체 AP를 적군 필드 최고 AP로 설정.
 X04139,1,"적 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 야수 유닛 수,instant,high,아군 필드 야수 수만큼 적군 첫 번째 유닛에게 HP 피해.
-X04139,2,아군 유닛 전체 AP+1,activated,,,all_allies,modify_stats,ap=+1,persistent,high,아군 필드 유닛 전체 AP 1 증가.
 X04139,2,2 HP 데미지.,activated,,,enemy_field_unit_2,deal_damage,hp_damage=아군 필드 야수 유닛 수,instant,high,아군 필드 야수 수만큼 적군 두 번째 유닛에게 HP 피해.
+X04139,3,아군 유닛 전체 AP+1,activated,,,all_allies,modify_stats,ap=+1,persistent,high,아군 필드 유닛 전체 AP 1 증가.
 X04140,1,"적군 1,",activated,,,enemy_field_unit_1,modify_stats,ap=-아군 핸드 카드 수,persistent,high,아군 핸드 카드 수만큼 적군 첫 번째 유닛 AP 감소.
 X04140,2,2는 아군 핸드 카드 수만큼 AP가 감소한다.,activated,,,enemy_field_unit_2,modify_stats,ap=-아군 핸드 카드 수,persistent,high,아군 핸드 카드 수만큼 적군 두 번째 유닛 AP 감소.
 X04141,1,아이템의 공방체 수치,activated,아군 필드 아이템 장착 유닛,,all_allies,modify_stats,ap=+아이템 AP;dp=+아이템 DP;hp=+아이템 HP;apply_to=유닛 기본능력치,permanent,medium,아이템 수치를 유닛의 기본 능력치에 반영. 능력치 변경 관련 상태 보유 유닛도 기본능력치에 적용한 뒤 능력치 변경.
