@@ -9,7 +9,7 @@ X03804,2,짝수면 / 적군 전체 코인 50% 감소.,activated,아군·적군 �
 X03805,1,아군과 적군 핸드의 지형 / 카드 전체 각자의 소각장 / 맨 아래부터의 마법 카드 / 와차례대로 교체된다.,activated,아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응,,other,other,action=각 진영 핸드 지형 카드를 해당 진영 소각장 맨 아래부터 마법 카드와 교체,instant,low,"교체가 카드 이동/서로 교환 중 어느 방식인지, 소각장 마법이 없거나 수가 부족할 때 처리 불명확"
 X03806,1,아군 유닛 전체 레벨 합으 / 로 적군 첫번째 유닛부터 / 공/방/체 단계별 데미지.,activated,피해량=아군 필드 유닛 전체 레벨 합;적군 1부터 순서대로,,all_enemies,deal_damage,damage=아군 필드 유닛 레벨 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해의 세부 산식 및 중단 조건은 원문에 없음
 X03806,2,아군 유닛 각각 자신 속성 / 의 1레벨이 된다.,activated,아군 필드 유닛 전체,,all_allies,modify_level,level=1;affiliation=각 유닛 자신의 속성,persistent,low,레벨을 1로 설정하는 것 외에 카드 자체/종족 변경 여부는 불명확
-X03807,1,아군 맨 뒤 유닛의 킬수와 / 레벨이 같으면 HP에 +부여,activated,아군 필드 맨 뒤 유닛의 킬 수=해당 유닛 레벨,,last_ally_field_unit,other,hp=+;amount=원문에 수치 없음,persistent,low,HP 증가 수치가 원문에 명시되지 않음
+X03807,1,아군 맨 뒤 유닛의 킬수와 / 레벨이 같으면 HP에 +부여,activated,아군 필드 맨 뒤 유닛의 킬 수=해당 유닛 레벨,,last_ally_field_unit,modify_stats,hp=+,persistent,low,HP 증가 동작은 명시되어 있으나 증가 수치는 원문에 없음
 X03808,1,필드의 모든 유닛은 / 자신 핸드의 유닛 수만큼 / HP가 감소한다.,activated,각 유닛 소유자의 핸드 유닛 수,,other,modify_stats,hp=-(각 소유자 핸드 유닛 수),persistent,medium,아군·적군 필드 전체에 각 소유자의 핸드 유닛 수를 적용
 X03809,1,"적 필드 최고 레벨 유닛1 / 이 7레벨 이상이면 스켈 / 톤으로 교체,",activated,적군 필드 최고 레벨 유닛 1의 레벨≥7,,enemy_field_unit_1,transform_card,card=스켈톤,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
 X03809,2,6레벨 이하 / 면 그레이브가드로 교체.,activated,적군 필드 최고 레벨 유닛 1의 레벨≤6,,enemy_field_unit_1,transform_card,card=그레이브가드,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
@@ -29,7 +29,7 @@ X03815,2,감소 수치만큼 아군 핸 / 드와 필드 유닛 전체의 AP / HP
 X03816,1,아군 필드 전체 유닛의 - / 코인을 제거하고,activated,아군 필드 전체 유닛의 음수 코인,,all_allies,modify_coin,coin_symbol=remove_negative,instant,medium,음수 코인 기호만 제거하는 것으로 해석
 X03816,2,다음 / 위치에 다크조커 1 생성.,activated,음수 코인이 제거된 경우,,own_player,create_card,card=다크조커;destination=다음 위치,instant,high,음수 코인 제거 시에만 발동;다음 위치 소환
 X03817,1,적군 마법 1을 필드 맨뒤로 / 이동시키고,activated,적군 필드 마법 1,,slot_card,move_card,destination=적군 필드 맨 뒤,instant,medium,대상이 적군 필드 마법 1로 제한됨
-X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,other,action=필드 마법 1과 적군 핸드 유닛 1 교체,instant,low,교체 후 각 카드의 위치/종류 처리 방식 불명확
+X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,transform_card,card=적군 핸드 유닛 1;replace=적군 필드 마법 1,instant,low,필드 마법 1과 핸드 유닛 1을 교체하는 것으로 분류;두 카드의 위치 처리 세부 방식은 미확정
 X03818,1,적군 필드 유닛 전체에게 / 3턴 동안 중급저주상태 / 를 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=중급저주;coin_probability=-30%,n_turns:3,high,부가설명: 코인확률 30퍼센트 감소
 X03819,1,적 필드 2레벨 이하 유닛1 / 파괴 후,activated,적군 필드 유닛 1의 레벨≤2,,enemy_field_unit_1,destroy,,instant,high,
 X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,,instant,low,'다음 유닛'의 슬롯 재지정 및 비교 기준 레벨은 원문상 모호
