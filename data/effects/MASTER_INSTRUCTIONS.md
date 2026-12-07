@@ -88,6 +88,9 @@ operation:
 - `set_symbol` 기호(▲▼★*) 부여 (value 예: `dp=▲`)
 - `change_race` 종족·소속 변경 (`change_affiliation`과 같은 뜻이면 이쪽도 가능)
 - `equip_card` 카드를 유닛에 장착시킴 (value에 카드 이름)
+- `modify_life` 플레이어 라이프 증감 (value 예: `life=-1`; LP와 별도 자원)
+- `modify_hero_point` 지정 히어로 포인트 증감 (value 예: `hero_point=블랙랜드;value=+1`)
+- `remove_hero_counter` 지정 플레이어의 히어로 카운터 삭제 (value 예: `hero_counter=0;count=all`)
 target:
 - `slot_unit` 슬롯의 유닛, `slot_card` 슬롯의 카드(유닛·마법·인첸트)
 - `enemy_field_unit_3`, `ally_field_unit_3` (필요하면 4, 5도 같은 형식)
