@@ -1,4 +1,11 @@
 "effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
+X03809,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 암흑소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03810,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 불소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03811,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 물소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03812,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 숲소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03813,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 금속소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03814,4,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 대지소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
+X03815,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 빛소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;destination=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용
 X03820,1,장거리공격기술 / 부여한다.,activated,아군 핸드·필드의 마법 능력 유닛 전체,,other,grant_skill,skill=장거리공격,persistent,high,아군 핸드와 필드에 걸친 대상
 X03821,1,적군에 각각 0 까지 AP-4.,activated,각 적군 유닛 AP를 4 감소시키되 0에서 제한,,all_enemies,modify_stats,ap=-4;min=0,persistent,high,
 X03821,2,남는 수치는 아군 첫 유닛 / 부터 대응하여 방체 단계 / 데미지.,activated,앞 단계에서 0 제한으로 적용되지 못한 AP 감소량,,all_allies,deal_damage,damage=적군 AP 감소 잔여량;order=DP→HP;start=아군 1,instant,low,잔여량 집계 방식 및 방체 단계별 산식 미확정
@@ -9,6 +16,7 @@ X03825,1,나누어 적군 각각에 데미지,activated,피해량=아군 필드 
 X03826,1,아군 핸드 유닛 공방체가 / 적군 핸드 유닛 DP 합만큼 / 상승한다.,activated,증가량=적군 핸드 유닛 전체 DP 합,,ally_hand_all,modify_stats,ap=+(적군 핸드 DP 합);dp=+(적군 핸드 DP 합);hp=+(적군 핸드 DP 합),persistent,high,
 X03826,2,적군 핸드 DP=0,activated,적군 핸드 유닛 전체,,other,set_stats,dp=0,persistent,high,
 X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(아군 남은 LP/2),,other,create_card,card=각 진영 자신의 백필드 맨 뒤 지형;count=ceil(각자 남은 LP/2);destination=각자 백필드 맨 뒤,instant,low,양 진영 각각 자기 LP 기준으로 지형 생성/소환;지형 카드 출처와 생성 방식은 원문에 명시되지 않음
+X03827,2,LP=0.,activated,아군·적군 각자의 LP,,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정
 X03828,1,아군 1의 킬수를 0으로 변경 / 후,activated,아군 필드 유닛 1,,ally_field_unit_1,other,kill_count=0,instant,medium,킬 수 설정 전용 operation이 없어 other
 X03828,2,변경된 킬수 1마다 솔져1 / 을 다음 위치에 생성.,activated,생성 수=앞 단계에서 0으로 변경된 킬 수,,own_player,create_card,card=솔져;count=초기 킬 수;destination=다음 위치,instant,high,다음 위치 소환
 X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,other,ap=*0,persistent,low,원문 '*0'의 별표 기호 의미가 불명확하여 AP를 0으로 설정한다고 확정하지 않음
@@ -27,4 +35,3 @@ X03838,1,"적군 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_
 X03838,2,2에게 지옥의 불꽃 / 상태를 부여한다.,activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=지옥의불꽃;initial_hp_damage=상태 적용 턴 수;turn_damage_growth=+1,n_turns:1,medium,"부가설명: 최초 부여시 적용 턴수만큼 HP 감소, 지속 턴 동안 데미지 1씩 증가;지속시간 별도 표기 없어 1턴 기본값"
 X03839,1,"적 필드 유닛1,",activated,적군 필드 유닛 1;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_1,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),persistent,high,부가설명에 소수점 이하 올림 처리 명시
 X03839,2,2의 공체를 / 적 필드 빈공간 수로 나눔.,activated,적군 필드 유닛 2;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_2,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),persistent,high,부가설명에 소수점 이하 올림 처리 명시
-X03827,2,LP=0.,activated,아군·적군 각자의 LP,,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정
