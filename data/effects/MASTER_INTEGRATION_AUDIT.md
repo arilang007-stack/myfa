@@ -140,3 +140,13 @@
 - 결과 CSV 153행 저장, low 4행 제외한 149행만 master에 통합.
 - master 6997행/2474 IDs에서 7146행/2573 IDs로 변경.
 - main 원문은 읽기만 했으며 모든 수정은 chatgpt-workspace에서만 수행.
+
+
+## X04260–X04359 3차 내부 배치 통합 (2026-12-08)
+- 원문 효과 ID 100개 분석, 동작 행 159개. 모든 원문 source_span 대조 통과.
+- 12열, enum, duration, ID 커버리지, source_span 중복/전체 원문 복사, effect_no 순번, master 충돌 검사 모두 통과.
+- other/unknown 포함 15/159=9.43%, 기준 10% 이하. operation other/unknown 1행.
+- low confidence 1행 X04270-1은 master 제외, 검토서 review_X04260_X04359.md에 기록.
+- 결과 CSV 159행 저장, low 1행을 제외한 158행만 정식 master에 통합.
+- master 7146행/2573 IDs에서 7304행/2672 IDs로 변경.
+- main 원문은 읽기만 했으며 모든 수정은 chatgpt-workspace에서만 수행.
