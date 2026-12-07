@@ -97,7 +97,7 @@ X03214,2,DP =0 이 된다,activated,AP+DP+HP ≥ 13,,all_enemies,set_stats,dp=0,
 X03215,1,아군 필드 장비유닛1의 AP / 만큼 적 필드 맨앞 맨뒤 유 / 닛에게 방체 단계별 데미지,activated,아군 필드 장비능력 유닛 존재,,other,deal_damage,amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별,instant,medium,
 X03215,2,해당 유닛1이 금속 속성 / 유닛이 아니면 데미지 수치 / 를 절반(올림)으로 줄인다,activated,첫 장비능력 유닛이 금속 속성 아님,,other,other,damage=ceil(기본 데미지/2),instant,high,
 X03216,1,"아군 장비 1,2레벨 유닛중 / 킬수가 1 이상인 유닛을 / ""베테랑솔져""로 교체",activated,장비능력; 레벨 1 또는 2; 킬 수 ≥ 1,,all_allies,transform_card,card=베테랑솔져,persistent,high,
-X03217,1,적군 전체는 아군유닛 1과 / 같은 종류의 능력이 된다,activated,,,all_enemies,change_affiliation,ability=아군 유닛1의 능력 종류,persistent,high,능력 종류: 장비·마법·야수·만능
+X03217,1,적군 전체는 아군유닛 1과 / 같은 종류의 능력이 된다,activated,,,all_enemies,other,ability=아군 유닛1의 능력 종류,persistent,high,능력 종류(장비·마법·야수·만능) 변경이며 소속 변경과 달라 other로 분류
 X03218,1,아군 유닛 1의 공방체를 / 적군 맨앞 맨뒤 유닛에게 / 부여한다,activated,,,other,set_stats,stats=아군 유닛1의 AP/DP/HP;targets=적 맨앞·맨뒤,persistent,high,부여는 동일하게 변경
 X03219,1,게임턴이 4턴이 증가된다,activated,,,own_player,other,game_turn=+4,instant,high,다음 턴에 적용
 X03220,1,적군 AP 5 이하 / AP=*0,activated,적군 AP ≤ 5,,all_enemies,set_stats,ap=*0,persistent,high,
@@ -141,7 +141,6 @@ X03240,1,야수를 제외한 적군 1부터 / 남은 불소울만큼의 방/체 
 X03241,1,아군 / 적군 유닛 전체 / 킬수가 2배가 된다,activated,,,other,other,kill_count=각 유닛 현재 킬 수×2;targets=아군·적군 전체,persistent,high,
 X03242,1,아군 백필드 생성 유소울이 / 모두 불소울이면,activated,아군 백필드 생성 유소울이 모두 불소울,,own_player,other,condition=생성 유소울 전체 불소울,instant,high,
 X03242,2,"아군 필드 / 유닛1의 AP이하 레벨인 적 / 필드 마법1을 ""파이어볼""로 / 교체한다",activated,적 마법 레벨 ≤ 아군 필드 유닛1 AP,,enemy_field_unit_1,transform_card,card=파이어볼,persistent,medium,대상은 적 필드 마법1
-X03242,3,"적 필드 유닛 1,2,3 HP 2 데미지.",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,high,파이어볼 특수기술
 X03243,1,아군 유닛 전체 킬수 만큼 / 다음턴에 빛소울 생성,turn_start,,,own_player,generate_soul,light_soul=아군 전체 킬 수 합,instant,high,
 X03243,2,아군 킬수를 0으로 변경,activated,,,all_allies,set_stats,kill_count=0,instant,high,
 X03244,1,아군 유닛 3 HP+1,activated,,,other,modify_stats,hp=+1,persistent,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류
