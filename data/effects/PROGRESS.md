@@ -1294,3 +1294,9 @@
 - 사용자 확인 후보: `modify_life`(라이프 증감), `modify_hero_point`(히어로 포인트 증감), `remove_hero_counter`(히어로 카운터 삭제). 이 세 값을 허용 목록에 추가하면 현재 32개 other/unknown 중 25개가 구체 operation으로 분류되어 7/258(2.71%)가 된다. 사용자 승인 전 MASTER_INSTRUCTIONS.md와 가이드는 변경하지 않는다.
 - 검사 8: 원문 100개와 분류 행을 전수 대조하는 중 명백한 원문 밖 효과(X02794 행 3)를 삭제했고, 나머지 미확정 용어·발동 시점은 질문 목록/low·medium note로 보존. 최종 완료 판정은 operation 허용값 문제 해결 후 재실행한다.
 - 현재 상태: 초안 유지, 정식 결과 승격 금지. 다음 재개: 사용자 operation 후보 승인 여부 확인 후 허용 목록 갱신 또는 대체 분류, 필수 검사 8개 최종 재실행.
+
+
+## X02760–X02859 검사 수치 정정 (2026-12-07)
+- 직전 진행 기록의 other+unknown 수치 서술을 정정한다. 실제 CSV의 operation 필드 기준 값은 **26/258행(10.08%)**이며, 32행이 아니다. 32는 target/operation을 함께 집계한 임시 검사치였으므로 마스터의 operation 비율 판단에 사용하지 않는다.
+- 26행의 구성: modify_hero_point 후보 11행, modify_life 후보 7행, remove_hero_counter 후보 7행, 원문 세부 동작이 없는 X02848 other 1행.
+- 세 후보 operation을 사용자 승인 후 허용 목록에 추가하면 other는 X02848 1행만 남아 1/258(0.39%)가 된다. 승인 전에는 operation enum과 마스터 지시서를 변경하지 않는다.
