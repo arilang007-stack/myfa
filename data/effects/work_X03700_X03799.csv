@@ -69,8 +69,8 @@ X03745,1,핸드 1로 / 교체시킨다.,activated,아군 핸드 1의 카드 종�
 X03746,1,아군핸드 7레벨 이하 마법 / 1파괴.,activated,아군 핸드의 레벨 7 이하 마법 1장,,ally_hand_card_one,discard_card,count=1;card_type=마법;level≤7;from=아군 핸드,instant,high,
 X03746,2,적 1부터 파괴된 / 마법 레벨로 데미지. 다음 / 적부터 데미지 1씩 감소.,activated,피해 시작=적군 필드 1;초기 피해량=파괴한 마법 레벨;이후 적마다 1씩 감소,,all_enemies,deal_damage,hp_damage=파괴한 마법 레벨;step_decrease=1;start=적군 필드 1,instant,medium,부가설명에 적군 전체 대상이라고 명시
 X03747,1,발동 카드 레벨만큼 다음 / 턴 무소울 생성하고,activated,생성량=발동 카드 레벨,,own_player,generate_soul,no_soul=+발동 카드 레벨;when=next_turn,instant,high,
-X03747,2,1레벨 증가하고,카드 레벨과 필드 카드 수의 홀짝이 같음,,,own_player,modify_level,level=+1,instant,medium,발동한 마법 카드 자신의 레벨 증가
-X03747,3,아군 핸드로 돌아온다.,앞 단계 레벨 증가 완료,,,own_player,move_card,card=발동한 마법;destination=아군 핸드,instant,medium,발동한 마법을 아군 핸드로 이동
+X03747,2,1레벨 증가하고,activated,카드 레벨과 필드 카드 수의 홀짝이 같음,,own_player,modify_level,level=+1,instant,medium,발동한 마법 카드 자신의 레벨 증가
+X03747,3,아군 핸드로 돌아온다.,activated,앞 단계 레벨 증가 완료,,own_player,move_card,card=발동한 마법;destination=아군 핸드,instant,medium,발동한 마법을 아군 핸드로 이동
 X03748,1,아군 필드 유닛 AP / 가 된다.(내림 처리),activated,설정값=floor(적 필드 AP 합/적 필드 유닛 수),,all_allies,set_stats,ap=floor(적 필드 AP 합/적 필드 유닛 수),persistent,high,내림 처리 원문 명시
 X03749,1,적군 수로 적군 장비/마법 / 유닛 데미지.,activated,피해량=적군 유닛 수,,all_enemies,deal_damage,hp_damage=적군 유닛 수;target_condition=적군 장비/마법 능력 유닛,instant,low,'적군 수'의 집계 대상과 피해 적용 대상 수가 불명확
 X03750,1,HP가 된다(올림처리),activated,"설정값=아군 필드 전체 유닛의 (HP+DP) 평균, 올림",,all_allies,set_stats,hp=ceil(평균(각 유닛 HP+DP)),persistent,low,평균의 분모 및 전체 HP 적용 범위는 원문에 추가 설명이 없음
