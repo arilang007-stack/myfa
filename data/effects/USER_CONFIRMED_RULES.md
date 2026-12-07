@@ -161,3 +161,13 @@
 - 적용 범위: X02833–X02839, X02840–X02846, X02849–X02855, X02856–X02859의 해당 효과 행.
 - 분류 처리: 현재 마스터/가이드의 허용 operation에 전용 값이 없으므로 CSV operation은 기존대로 other로 유지하고 note에 의미 확정을 기록한다. operation enum, MASTER_INSTRUCTIONS.md 및 effect_classification_guide.md는 변경하지 않는다.
 - 근거: 2026-12-07 사용자 직접 확인(A/A/A).
+
+
+## X02760–X02859 전용 operation 허용값 확정 (2026-12-07)
+- 사용자 승인에 따라 아래 세 operation을 `chatgpt-workspace`의 MASTER_INSTRUCTIONS.md 및 effect_classification_guide.md 허용값에 추가했다. `main`은 수정하지 않는다.
+- `modify_life`: 플레이어 라이프 증감. LP(Land Point)와 별도 자원이며 value는 `life=+N` 또는 `life=-N` 형식.
+- `modify_hero_point`: 지정 히어로 포인트 증감. value는 `hero_point=랜드명;value=+N` 또는 `-N` 형식.
+- `remove_hero_counter`: 지정 플레이어의 히어로 카운터 삭제. 전체 삭제는 `hero_counter=0;count=all` 형식.
+- 이 확정으로 이전의 '전용 operation 허용 전까지 other로 보류' 규칙은 본 세 operation에 한해 더 이상 적용하지 않는다.
+- 적용 범위: `work_X02760_X02859.csv`의 X02833–X02839, X02840–X02846, X02849–X02855, X02856–X02859. X02832와 X02848은 별도 미확정으로 유지한다.
+- 근거: 2026-12-07 사용자 명시 승인 및 기존 A/A/A 의미 확정.
