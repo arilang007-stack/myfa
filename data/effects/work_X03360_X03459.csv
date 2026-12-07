@@ -25,7 +25,7 @@ X03379,1,적 필드 마법 1의 레벨만큼 / 아군 소각장 카드 소각,ac
 X03379,2,적 필드 마법1 파괴.,activated,소각 수행 후,,enemy_field_unit_1,destroy,,instant,high,
 X03380,1,적군 아이템장착 유닛 전체 / 각각의 아이템 lv 로 각각 / 공/방 감소시킨다,activated,아이템 장착,,all_enemies,modify_stats,ap=-장착 아이템 레벨;dp=-장착 아이템 레벨,persistent,high,
 X03381,1,적군마법 1 lv 이하 lv 인 / 적군유닛 전체파괴,activated,적 유닛 레벨 ≤ 적 필드 마법1 레벨,,all_enemies,destroy,,instant,high,
-X03381,2,파괴수 / 만큼 다음턴 무소울 감소,turn_start,,,enemy_player,modify_soul,neutral_soul=-(실제 파괴 유닛 수);when=다음턴,instant,high,
+X03381,2,파괴수 / 만큼 다음턴 무소울 감소,turn_start,,,enemy_player,generate_soul,neutral_soul=-(앞 단계에서 파괴된 유닛 수);when=다음턴,instant,medium,다음 턴 무소울 감소로 기록. 감소 상한·음수 처리 규칙은 원문만으로 불명확
 X03382,1,적군 유닛1의 HP 만큼 / 아군 유닛1의 HP 증가한다,activated,,,ally_field_unit_1,modify_stats,hp=+적군 유닛1의 현재 HP,persistent,high,
 X03383,1,"아군 전체AP 를 아군1 AP / 에 더하고 아군 나머지유닛 / 행동불능, 적군 전체 DP를 / 적군1DP 에 더한다",activated,,,other,modify_stats,ally1.ap=아군 전체 AP 합;other_allies.status=행동불능;enemy1.dp=적군 전체 DP 합,persistent,medium,
 X03384,1,"아군은 핸드 수로, 적군은 / 핸드 빈 공간 수로 자신의 / 소각장 카드 5장당 소각장 / 맨위 카드 1을 자신 덱 맨 / 위로 이동하고, 4장 소각.",activated,,,other,move_card,per=소각장 카드 5장당;move=소각장 맨 위→자신 덱 맨 위;discard=4장,instant,low,이동 수 산정 기준(핸드 수/빈 공간 수)과 4장 소각의 주체·횟수 불명확
