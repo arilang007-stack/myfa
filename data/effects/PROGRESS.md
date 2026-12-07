@@ -2111,3 +2111,14 @@
 - confidence: high 14, medium 15, low 2. 미확정 항목은 기존 note 그대로 유지.
 - result 파일 및 PROGRESS.md 저장 후 GitHub 재조회 확인 완료. 브랜치 chatgpt-workspace, main 읽기 전용.
 - 승인 범위 X03560–X04059 안의 누락 배치 X03880–X03899 보완 완료. 전체 범위 X04059는 넘지 않음.
+
+
+## 정식 효과 DB 1차 통합 및 보류 분리 (2026-12-08)
+- chatgpt-workspace에 data/effects/effects_master.csv 생성. main은 읽기 전용.
+- 통합 출처: X01309–X03059 결과 CSV 18개 + X03360–X04059 결과 CSV 19개. 원본 결과 6,896행, 2,451개 effect_id.
+- 원문 source_span 전수 대조에서 긴 다중행 원문 전체를 source_span으로 복사한 107개 effect_id(113행)를 발견하여 해당 ID 전체를 master에서 보류했다. 짧은 AP/DP/HP 수치줄 및 짧은 단일행 메타데이터 예외는 유지.
+- master 생성 결과: 6783행, 2344개 effect_id. 중복 키 0, 상충 키 0, 원문 누락 ID 0, 인챈트 0, enum 오류 0, duration 오류/공란 0, source_span 불일치 0, 긴 전체 원문 span 0, 동일 ID span 중복 0, effect_no 순번 오류 0, other/unknown 184/6783 (2.71%).
+- X02670#4 및 X02671#2의 상태 duration 공란은 사용자 확정 공통 규칙에 따라 master에서 n_turns:1로 보정. 원본 result 파일은 변경하지 않음.
+- 보류 ID 전체 목록 및 상세 근거: MASTER_INTEGRATION_AUDIT.md. 기존 result/work, 원본, 검수 기록은 삭제·수정하지 않음.
+- 별도 보류: X00001–X00100 pilot(참조용), X00101–X00487(과거 감사 오류), X00488–X01308(인챈트 임시 제외), X03060–X03359(정식 result 부재).
+- 상태: 1차 master 부분 통합. 전체 effect_id 완전 통합은 위 보류 범위 재검수 후 진행.
