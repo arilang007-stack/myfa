@@ -40,3 +40,40 @@ X03283,1,아군 유닛전체 HP 1 감소,activated,,,all_allies,modify_stats,hp=
 X03283,2,아군 유닛 전체 다음턴 유지비는 없음,turn_start,,,all_allies,modify_upkeep,upkeep=0,instant,high,다음 턴
 X03284,1,턴 첫째자리가 1-5면 적군 해당 필드의 유니트 HP-6.,activated,턴 첫째자리 숫자 1~5,,all_enemies,modify_stats,hp=-6;target=해당 필드 번호,instant,medium,
 X03284,2,6-0인 경우(자리수-5)로 해당 필드의 아군 AP+6,activated,턴 첫째자리 숫자 6~0,,all_allies,modify_stats,ap=+6;target=해당 필드 번호;formula=자리수-5,instant,low,원문 '6-0' 범위 의미 불명확
+X03285,1,아군 유닛 전체 각각 코인 수 X 10 만큼 각각 코인확률 상승,activated,,,all_allies,modify_coin,coin_probability=+(각 유닛 코인 수×10%),persistent,high,
+X03286,1,상대 필드 마법 카드 존재시 적 유닛 전체 행동불능.,activated,상대 필드에 마법 카드 존재,,all_enemies,apply_status,status=행동불능,persistent,high,
+X03287,1,적군전체 DP -1 / HP -1,activated,,,all_enemies,modify_stats,dp=-1;hp=-1,persistent,high,
+X03287,2,"8턴이하일 경우 핸드에 """"롱볼리자드"""" 카드1장 생성",activated,턴 ≤ 8,,ally_hand_all,create_card,card=롱볼리자드;count=1,instant,high,
+X03288,1,핸드카드를 소각장 맨아래로 이동시킨후 소각장 맨위부터 마법을 제외한 카드를 핸드로 이동,activated,,,other,move_card,hand_cards=아군 핸드 전체→아군 소각장 맨 아래;discard_top=마법 제외 카드를 핸드로,instant,medium,
+X03289,1,적군 백필드의 지형수보다 lv 높은 적군 유닛 전체 파괴된다.,activated,적 유닛 레벨 > 적군 백필드 지형 수,,all_enemies,destroy,,instant,high,
+X03290,1,"아군 1,2,3 유닛의 lv합 이상인 적군유닛전체 행동불능",activated,"아군 유닛 1,2,3 존재; 적 유닛 레벨 ≥ 아군 1·2·3 레벨 합",,all_enemies,apply_status,status=행동불능,persistent,high,
+X03291,1,상대 핸드의 지형수만큼 아군유닛 AP/DP/HP 상승한다.,activated,,,all_allies,modify_stats,ap=+상대 핸드 지형 수;dp=+상대 핸드 지형 수;hp=+상대 핸드 지형 수,persistent,high,
+X03292,1,아군 유닛수 X 10% 만큼 아군 유닛 전체 코인확률 상승,activated,,,all_allies,modify_coin,coin_probability=+(아군 유닛 수×10%),persistent,high,
+X03293,1,아군 핸드에 아이템 존재시,activated,아군 핸드에 아이템 존재,,own_player,other,condition=아군 핸드 아이템 존재,instant,high,조건은 다음 두 LP 처리에 적용
+X03293,2,상대 전투턴 LP 0까지 감소,activated,아군 핸드에 아이템 존재,,enemy_player,other,LP=0;timing=전투턴,instant,high,LP는 Land Point
+X03293,3,감소된만큼 아군 LP 증가,activated,아군 핸드에 아이템 존재,,own_player,other,LP=+(상대 LP 감소량),instant,high,LP는 Land Point
+X03294,1,적군 1의 코인을 모두감소,activated,,,enemy_field_unit_1,modify_coin,coin=0,instant,high,
+X03294,2,감소된 만큼 아군1 코인 증가,activated,,,ally_field_unit_1,modify_coin,coin=+(적군1 감소 코인 수),instant,high,
+X03295,1,"상대 핸드의 지형수만큼 아군, 적군 유닛은 행동불능이 된다.",activated,,,other,apply_status,status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛,persistent,high,
+X03296,1,아군 소각장에 있는 지형을 소각시키고,activated,,,ally_discard_pile,destroy,target=지형 카드 전체,instant,high,
+X03296,2,그 수만큼 아군 LP 증가시킨다.,activated,,,own_player,other,LP=+소각된 지형 수,instant,high,LP는 Land Point
+X03297,1,아군 적군 핸드의 아이템과 아이템 장착한 유닛은 모두 모래언덕으로 교체.,activated,,,other,transform_card,card=모래언덕;targets=양측 핸드 아이템 및 핸드의 아이템 장착 유닛,persistent,medium,규칙 설명상 핸드의 아이템과 핸드에 장착된 아이템만 대상
+X03298,1,"준비턴에 남은 빛 소울과 같은 레벨의 적군 유닛 """"체인라이트닝""""카드로 교체",other,준비턴; 유닛 레벨=남은 빛소울,,all_enemies,transform_card,card=체인라이트닝,persistent,high,
+X03299,1,적군 소각장에 유닛이 없는 경우 적군 유닛1 파괴,activated,적군 소각장 유닛 없음,,enemy_field_unit_1,destroy,,instant,high,
+X03300,1,적핸드왼쪽유닛1 아군핸드로 이동,activated,,,enemy_hand_unit_one,move_card,source=적 핸드 맨 왼쪽 유닛;destination=아군 핸드,instant,high,
+X03300,2,적 유닛lv 만큼 적 무소울 증가,activated,,,enemy_player,generate_soul,neutral_soul=+이동 유닛 레벨,instant,high,
+X03300,3,유소울만큼 아군 유속성소울창 증가,activated,,,own_player,generate_soul,colored_soul=이동 유닛의 유소울 수,instant,medium,
+X03301,1,아군 백필드 지형1 파괴,activated,,,other,destroy,target=아군 백필드 지형1,instant,high,
+X03301,2,아군무덤 맨위 최고lv 유닛 행동가능 상태로 필드 맨뒤에 소환한다.,activated,,,other,create_card,card=아군 소각장 맨 위 최고 레벨 유닛;destination=아군 필드 맨 뒤;action_state=행동가능,instant,high,
+X03302,1,아군 핸드유닛1의 lv과 같은 lv의 적군 필드 유닛1 같이 파괴한다.,activated,대상 적군 유닛 레벨=아군 핸드 유닛1 레벨,,other,destroy,targets=아군 핸드 유닛1;적군 필드 유닛1,instant,high,
+X03303,1,아군 유닛 유지비 합만큼 아군 소각장 유닛 소각후,activated,,,ally_discard_pile,destroy,count=아군 필드 유지비 합;target=유닛,instant,high,
+X03303,2,다음턴 무소울 추가 생성,turn_start,,,own_player,generate_soul,neutral_soul=아군 유닛 유지비 합,instant,high,
+X03304,1,아군 유닛1 소멸후,activated,,,ally_field_unit_1,destroy,,instant,high,
+X03304,2,아군 소각장 맨위 마법 카드 1을 행동불능상태로 맨뒤 소환,activated,,,other,create_card,card=아군 소각장 맨 위 마법;destination=아군 필드 맨 뒤;status=행동불능,instant,high,
+X03305,1,아군 장비유닛 수만큼 상대 전투턴 LP 감소 (LP = 0 까지),on_soul_cost,,,enemy_player,other,LP=-(아군 장비능력 유닛 수);minimum=0;timing=전투턴,instant,high,LP는 Land Point
+X03306,1,적군 맨뒤 유닛 1의 유지비 만큼 아군 유닛 전체 AP/HP 증가,activated,,,all_allies,modify_stats,ap=+적군 맨 뒤 유닛 유지비;hp=+적군 맨 뒤 유닛 유지비,persistent,high,
+X03307,1,아군 필드 모든 마법 행동불능 시킨다.,activated,,,all_allies,apply_status,status=행동불능;target=아군 필드 마법 카드,persistent,high,
+X03308,1,아군 필드 마법 유닛1 소멸,activated,,,ally_field_unit_1,destroy,,instant,high,대상은 아군 필드 마법 능력 유닛1
+X03308,2,적군 핸드 맨오른쪽 유닛1과 같은 유닛으로 복사,activated,,,ally_field_unit_1,transform_card,card=적군 핸드 맨 오른쪽 유닛 복사,persistent,high,원본 유닛 상태로 복사
+X03309,1,아군 유닛 전체 턴의 일의 자리 수는 HP가 되고,activated,,,all_allies,set_stats,hp=턴 수 일의 자리 숫자,persistent,high,
+X03309,2,턴의 십의자리수는 DP에 더한다,activated,,,all_allies,modify_stats,dp=+턴 수 십의 자리 숫자,persistent,high,
