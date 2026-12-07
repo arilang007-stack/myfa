@@ -101,3 +101,39 @@ X02916,2,HP= * 이 부여된다.,activated,야수능력,,all_allies,set_symbol,h
 X02917,1,아군 백필드 빈공간수로 / 다음턴 대지 소울을 생성.,activated,다음 턴,,own_player,generate_soul,type=대지소울;count=아군 백필드 빈 공간 수;when=next_turn,instant,high,대지소울은 대지유소울 + 대지무소울
 X02918,1,아군 지형수보다 높은 레벨 / 적군 유니트는 모두 파괴,activated,적군 레벨 > 아군 지형 수,,all_enemies,destroy,count=all_matching,instant,high,파괴는 카드 소각장 이동
 X02919,1,아군유닛 1과 적군유닛 1을 / 서로교환한다.,activated,,,other,other,swap=아군 유닛 1↔적군 유닛 1,instant,low,서로교환의 슬롯 이동·행동 상태 처리 규칙이 원문에 없음
+X02920,1,아군 장비능력 유니트가 1 / 이상이면,activated,아군 장비능력 유닛 수 ≥ 1,,own_player,none,condition=아군 장비능력 유닛 수≥1,instant,high,조건 행
+X02920,2,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 장비능력 유닛 수 ≥ 1; 적 마법능력,,enemy_field_unit_1,destroy,count=1,instant,high,마법능력 유닛 1 대상
+X02921,1,아군야수하나파괴 후,activated,야수능력,,ally_field_unit_1,destroy,count=1,instant,high,
+X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,공방체 증가 및 특수기술 부여,persistent,low,증가 수치와 부여할 특수기술이 원문에 특정되지 않음; 규칙 설명의 '부여: 대상과 동일하게 변경'이 무엇을 가리키는지 추가 확인 필요
+X02922,1,소각장에 있는 유니트수가 / 다음턴 무소울로 생성된다.,turn_start,다음 턴; 소각장 유닛 수,,own_player,generate_soul,type=무소울;count=소각장 유닛 수;when=next_turn,instant,high,
+X02922,2,소각장 유니트는 사라진다.,turn_start,다음 턴 소울 생성 처리 시,,ally_discard_pile,other,remove_from_discard=unit_cards,instant,low,소각장 유닛 제거 동작은 원문에 명시되나 전용 operation 없음
+X02923,1,아이템을 착용한 적군의 / 유니트는 자신의 AP만큼 / HP에 데미지를 입는다.,activated,아이템 착용,,all_enemies,deal_damage,hp=대상 자신의 AP,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
+X02924,1,아군의 장비능력은 자신의 / DP를 AP에 더한다.,activated,장비능력,,all_allies,set_attack_power,AP=AP+자신의 DP,permanent,high,
+X02925,1,아군 유니트가 모두 소멸되 / 고,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,low,소멸은 일반 파괴와 동일한지 원문 설명에 없음
+X02925,2,소멸된 유니트 수만큼 / 스켈론이 소환된다.,activated,소멸한 아군 유닛 수만큼,,ally_empty_slot,create_card,card=스켈톤;count=소멸 유닛 수,instant,medium,"소환 위치는 원문에 명시되지 않음; 원문 능력 표기는 '스켈톤', 설명의 카드 이름은 '스켈톤'"
+X02926,1,상대 유니트 전체의 AP와 / DP에 *을 부여한다.,activated,,,all_enemies,set_symbol,ap=*;dp=*,permanent,high,* 부여 시 외부 요인으로 능력치 변동 없음
+X02927,1,HP6 이상인 적 필드 유닛 / 전체 ap=*0 후,activated,HP ≥ 6,,all_enemies,set_symbol,ap=*0,permanent,high,* 부여 시 외부 요인으로 능력치 변동 없음
+X02927,2,변동된 수 / 치의 절반(내림)만큼 대상 / 유닛에게 HP 데미지.,activated,HP ≥ 6; AP 기호 변경 후,,all_enemies,deal_damage,hp=floor(변동된 AP 수치/2),instant,low,'변동된 수치'가 AP의 기존 수치인지 다른 값인지 원문만으로 확정 불가
+X02928,1,적군 유니트 전체는 코인이 / C1 이 되고,activated,,,all_enemies,modify_coin,coin=C1,permanent,high,
+X02928,2,코인확률 10% / 감소시킨다.,activated,,,all_enemies,modify_coin,coin_probability=-10%,persistent,medium,
+X02929,1,"13턴째에 사용하면 / 아군,적군 모든 유니트가 / 파괴된다.",activated,게임 13턴째 사용,,all_allies,destroy,count=all,instant,high,적군 유닛에도 동일 적용
+X02930,1,적군의 마법능력 유니트는 / 자신의 AP만큼 HP에 데미 / 지를 받는다.,activated,마법능력,,all_enemies,deal_damage,hp=대상 자신의 AP,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP에 직접 데미지
+X02931,1,"아군 필드 장비 유닛 전체, / HP=1.",activated,장비능력,,all_allies,set_stats,hp=1,permanent,high,
+X02931,2,자신 감소된 HP만큼 / AP가 증가한다.,activated,장비능력; HP를 1로 설정한 후,,all_allies,modify_stats,ap=+(변경 전 HP-1),permanent,medium,감소된 HP의 산식은 변경 전 HP와 설정 후 HP의 차이로 해석
+X02932,1,"아군 LP가 홀수면 다음턴 / 암흑 소울 2개 생성하고,",turn_start,아군 LP 홀수; LP ≠ 0; 다음 턴,,own_player,generate_soul,type=암흑소울;count=2;when=next_turn,instant,high,
+X02932,2,짝수면 다음턴 4개 생성.,turn_start,아군 LP 짝수; LP ≠ 0; 다음 턴,,own_player,generate_soul,type=암흑소울;count=4;when=next_turn,instant,high,
+X02932,3,LP가 0 이면 생성안함.,turn_start,아군 LP=0,,own_player,none,soul_generation=0,instant,high,생성 없음 조건
+X02933,1,아군 적군의 짝수레벨에게 / 레벨만큼의 데미지를 준다.,activated,레벨 홀수,,all_allies,deal_damage,hp=레벨,instant,medium,원문은 '짝수레벨'로 표기되어 있으므로 condition은 짝수로 바로잡아야 함
+X02933,2,아군 적군의 짝수레벨에게 / 레벨만큼의 데미지를 준다.,activated,레벨 짝수,,all_enemies,deal_damage,hp=레벨,instant,medium,
+X02934,1,적군과 아군 유니트 전체의 / AP를 0으로 만든다.,activated,,,all_allies,set_stats,ap=0,permanent,high,적군에도 동일 적용
+X02934,2,적군과 아군 유니트 전체의 / AP를 0으로 만든다.,activated,,,all_enemies,set_stats,ap=0,permanent,high,
+X02935,1,"적군 유니트 1, 2의 HP를 / 2 감소시킨다.",activated,,,enemy_field_unit_1,deal_damage,hp=2,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
+X02935,2,"적군 유니트 1, 2의 HP를 / 2 감소시킨다.",activated,,,enemy_field_unit_2,deal_damage,hp=2,instant,high,
+X02936,1,적군 야수능력 유니트의 / AP와 HP를 2 감소시킨다.,activated,야수능력,,all_enemies,modify_stats,ap=-2;hp=-2,persistent,medium,HP 감소가 직접 데미지인지 능력치 감소인지 원문 설명 없음
+X02937,1,적군아군의 모든 유니트는 / 야수 유닛 수만큼 아군과 / 적군의 HP감소.,activated,,,all_allies,deal_damage,hp=-(아군·적군 야수 유닛 수),instant,medium,능력 규칙 설명: HP 감소는 DP와 관계없이 직접 적용
+X02937,2,적군아군의 모든 유니트는 / 야수 유닛 수만큼 아군과 / 적군의 HP감소.,activated,,,all_enemies,deal_damage,hp=-(아군·적군 야수 유닛 수),instant,medium,
+X02938,1,아군 핸드 유닛 1 소멸시킨,activated,,,ally_hand_unit_one,other,remove_from_hand=소멸,instant,low,소멸은 파괴·소각과 별도 동작인지 원문만으로 확정 불가
+X02938,2,후 남은 아군 핸드 카드 수 / 만큼 적 전체 HP 데미지를 / 준 후,activated,아군 핸드 유닛 1 소멸 후,,all_enemies,deal_damage,hp=남은 아군 핸드 카드 수,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
+X02938,3,"소멸 카드 3레벨 이상 / 이면 아군 필드 아이템을 / 장착하지 않은 유닛 1에게 / ""스켈톤몸통"" 아이템 장착",activated,소멸시킨 핸드 유닛 레벨 ≥ 3; 아이템 미장착,,ally_field_unit_1,equip_card,card=스켈톤몸통,while_equipped,medium,
+X02939,1,"적 필드유닛 1, HP-2",activated,,,enemy_field_unit_1,deal_damage,hp=2,instant,medium,원문에 HP 직접 데미지 설명 없음
+X02939,2,"아군 필드유닛 1, DP+1",activated,,,ally_field_unit_1,modify_stats,dp=+1,permanent,high,
