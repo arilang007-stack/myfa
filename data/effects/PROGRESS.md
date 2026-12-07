@@ -2136,3 +2136,8 @@
 - 대상: X03721, X03740, X03749, X03764. 원문 일부 구절로 source_span을 교정하고 기존 분류·confidence·note를 보존했다.
 - master에 4행/4 effect_id 추가. 재조회 기준 6,792행, 2,353개 effect_id, 보류 98 effect_id / 104행.
 - X03749는 해석 불확실성을 유지해 low confidence와 note를 보존했다. 다른 행도 카드명·효과명·원문 텍스트 변경 없음.
+
+
+## 정식 DB 보류 항목 3차 재심사 (2026-12-08)
+- X03807 킬링콜렉션: source_span을 `HP에 +부여`로 교정해 master에 복귀. HP 증가량이 원문에 없는 불확실성은 low confidence와 기존 note로 보존.
+- master 반영 후 행 수 6,793, 고유 effect_id 2,354, 보류 97 effect_id / 103행.
