@@ -1,8 +1,8 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X02660,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
-X02660,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
-X02660,3,AP/HP+1,passive,상성카드 대지의사생아,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 발동 시점 미기재
-X02660,4,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 약어 의미 미확정
+X02660,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 약어 의미 미확정
+X02660,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02660,4,AP/HP+1,passive,상성카드 대지의사생아,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 발동 시점 미기재
 X02661,1,0 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,
 X02661,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
 X02661,3,AP/HP+1,passive,상성카드 성지개척자,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 발동 시점 미기재
@@ -120,38 +120,39 @@ X02713,3,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1,,opponent,add_bon
 X02714,1,+1 / =1 / +2,passive,,,equipped_unit,set_stats,ap=+1;dp=1;hp=+2,while_equipped,high,fixed stat value
 X02714,2,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,persistent,high,
 X02715,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
-X02715,2,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,persistent,high,
+X02715,2,상대는 AP=0,on_attack,AP ≥ 1,,opponent,set_stats,ap=0,persistent,high,
+X02715,3,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,persistent,high,
 X02716,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,
 X02716,2,AP 1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,상대AP,this_attack,high,
 X02717,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,
 X02718,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
-X02718,2,장착시 적필드 최고레벨 유닛 1 공체 절반(올림) 나눔,on_equip,적 필드 최고레벨 유닛,,enemy_field_unit_1,modify_stats,ap=-ceil(AP/2);hp=-ceil(HP/2),persistent,low,공체 절반 나눔의 산식/감소와 분배 구분 미확정
-X02718,3,"AP+1,HP+1",passive,상성카드 배합술사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02718,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02718,2,장착시 적필드 최고레벨 유닛 1 공체 절반(올림) 나눔,on_equip,적 필드 최고레벨 유닛,,enemy_field_unit_1,modify_stats,공체 절반(올림) 나눔,persistent,low,공체를 절반(올림)으로 나누는 구체 산식·감소량/분배 방식은 원문만으로 확정 불가
+X02718,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02718,4,"AP+1,HP+1",passive,상성카드 배합술사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02719,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02719,2,장착시 적 필드 최고레벨 유닛1 AP만큼 DP를 감소,on_equip,적 필드 최고레벨 유닛,,enemy_field_unit_1,modify_stats,dp=-(장착 유닛 AP),persistent,medium,
-X02719,3,"AP+1,HP+1",passive,상성카드 악마요리사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02719,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02719,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02719,4,"AP+1,HP+1",passive,상성카드 악마요리사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02720,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02720,2,장착시 적 필드 최고레벨 유닛1 유소울을 전부 유지비로 변경,on_equip,적 필드 최고레벨 유닛,,enemy_field_unit_1,modify_upkeep,유소울 전부를 유지비로 변경,persistent,medium,변환 후 유지비 산식 미기재
-X02720,3,"AP+1,HP+1",passive,상성카드 거북요리사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02720,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02720,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02720,4,"AP+1,HP+1",passive,상성카드 거북요리사,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02721,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02721,2,"장착시 아군 필드 1,2레벨 유닛 전체 AP/HP 2증가",on_equip,아군 필드 1·2레벨 유닛,,all_allies,modify_stats,ap=+2;hp=+2,persistent,high,
-X02721,3,"AP+1,HP+1",passive,상성카드 신록의무녀,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02721,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02721,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02721,4,"AP+1,HP+1",passive,상성카드 신록의무녀,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02722,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02722,2,장착시 아군 핸드 필드 유닛 1 각각 AP 3증가,on_equip,아군 핸드 필드 유닛 1,,other,modify_stats,ally_hand_unit_one.ap=+3;ally_field_unit_1.ap=+3,persistent,medium,두 대상이 한 구절에 함께 기재되어 하나의 행으로 기록
-X02722,3,"AP+1,HP+1",passive,상성카드 파동학자,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02722,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02722,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02722,4,"AP+1,HP+1",passive,상성카드 파동학자,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02723,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02723,2,장착시 장착 유닛 방어력 2증가,on_equip,,,equipped_unit,modify_stats,dp=+2,persistent,high,
-X02723,3,"AP+1,HP+1",passive,상성카드 주류창고지기,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02723,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02723,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02723,4,"AP+1,HP+1",passive,상성카드 주류창고지기,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02724,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02724,2,장착시 적 필드 최고 레벨 유닛 1 자신 레벨만큼 AP감소,on_equip,적 필드 최고레벨 유닛,,enemy_field_unit_1,modify_stats,ap=-(장착 유닛 레벨),persistent,medium,
-X02724,3,"AP+1,HP+1",passive,상성카드 은혜의신관,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
-X02724,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02724,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02724,4,"AP+1,HP+1",passive,상성카드 은혜의신관,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02725,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
 X02725,2,"장착시 아군 필드 유닛 전체 AP-1,HP+1",on_equip,,,all_allies,modify_stats,ap=-1;hp=+1,persistent,high,
 X02726,1,+2 / -1 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+2,while_equipped,high,
@@ -175,7 +176,7 @@ X02734,2,장착시 장착 유닛의 AP를 두배로증가,on_equip,,,equipped_un
 X02734,3,"AP와 HP, 레벨을 두배로",on_equip,장착 유닛이 다크트루퍼,,equipped_unit,modify_stats,ap=AP_before_equip*2;hp=HP_before_equip*2,n_turns:1,medium,장착 전 AP/HP 기준
 X02734,4,레벨을 두배로 증가,on_equip,장착 유닛이 다크트루퍼,,equipped_unit,modify_level,level=level_before_equip*2,n_turns:1,medium,장착 전 레벨 기준
 X02735,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02735,2,유소울을 1까,on_equip,,,equipped_unit,remove_soul,유소울을 1개까지 제거,instant,medium,제거한 유소울 수만큼 어둠기사 소환
+X02735,2,유소울을 1까,on_equip,,,equipped_unit,remove_soul,남은 유소울이 1개가 될 때까지 제거,instant,medium,제거한 유소울 수만큼 어둠기사 소환
 X02735,3,제거수만큼 어둠기사,on_equip,장착 유닛의 유소울 제거,,ally_empty_slot,create_card,card=어둠기사;count=제거한 유소울 수;destination=아군 필드 빈공간,instant,medium,소환 카드 비용 ●● 의미 미확정
 X02735,4,장착 유닛이 다크트루퍼면 아군필드 빈공간 전체에 어둠기사 소환,on_equip,장착 유닛이 다크트루퍼,,ally_empty_slot,create_card,card=어둠기사;count=모든 빈공간,instant,medium,
 X02736,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
@@ -183,29 +184,29 @@ X02736,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 갬블러 
 X02736,3,클랜 상태 3턴간부여,on_equip,아군 필드 갬블러 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
 X02736,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02737,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,
-X02737,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 엘레멘탈 종속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
-X02737,3,스피시즈 상태 3턴간부여,on_equip,아군 필드 엘레멘탈 종속 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
-X02737,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
-X02737,5,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,
+X02737,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,
+X02737,3,"▼,★기호를 영구히제거후",on_equip,아군 필드 엘레멘탈 종속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
+X02737,4,스피시즈 상태 3턴간부여,on_equip,아군 필드 엘레멘탈 종속 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
+X02737,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02738,1,+1 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,
-X02738,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 물도다 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
-X02738,3,클랜 상태 3턴간부여,on_equip,아군 필드 물도다 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02738,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
-X02738,5,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X02738,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X02738,3,"▼,★기호를 영구히제거후",on_equip,아군 필드 물도다 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
+X02738,4,클랜 상태 3턴간부여,on_equip,아군 필드 물도다 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
+X02738,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02739,1,+4 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+4;dp=0;hp=0,while_equipped,high,
 X02739,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 프로그 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
 X02739,3,스피시즈 상태 3턴간부여,on_equip,아군 필드 프로그 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
 X02739,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",on_status_start,스피시즈 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02740,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,
-X02740,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 놋트 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
-X02740,3,클랜 상태 3턴간부여,on_equip,아군 필드 놋트 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02740,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
-X02740,5,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 약어 의미 미확정
+X02740,2,AC+1,passive,,,equipped_unit,other,AC=+1,while_equipped,low,AC 약어 의미 미확정
+X02740,3,"▼,★기호를 영구히제거후",on_equip,아군 필드 놋트 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
+X02740,4,클랜 상태 3턴간부여,on_equip,아군 필드 놋트 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
+X02740,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02741,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
-X02741,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 라티노반 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
-X02741,3,클랜 상태 3턴간부여,on_equip,아군 필드 라티노반 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
-X02741,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
-X02741,5,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 약어 의미 미확정
+X02741,2,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,C 약어 의미 미확정
+X02741,3,"▼,★기호를 영구히제거후",on_equip,아군 필드 라티노반 소속 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
+X02741,4,클랜 상태 3턴간부여,on_equip,아군 필드 라티노반 소속 유닛 장착시,,equipped_unit,apply_status,status=클랜,n_turns:3,high,
+X02741,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",on_status_start,클랜 상태 유지 중,,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,자신 포함; 재계산 시점 미기재
 X02742,1,▲6 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=▲6;dp=0;hp=0,while_equipped,medium,
 X02742,2,"▼,★기호를 영구히제거후",on_equip,아군 필드 버드 종족 유닛 장착시,,equipped_unit,remove_symbol,"symbols=▼,★",permanent,medium,기호 제거 후 상태 부여
 X02742,3,스피시즈 상태 3턴간부여,on_equip,아군 필드 버드 종족 유닛 장착시,,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,
