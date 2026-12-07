@@ -1,21 +1,20 @@
 "effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
-X03880,1,"아군 금속 속성 유닛 1, 2, / 3의 HP와 AP를 비교하여 / 높은쪽을 낮은쪽으로 복사.",activated,아군 필드 금속 속성 유닛 1·2·3 각각의 AP와 HP 비교,,all_allies,set_stats,"ap=max(현재 AP,현재 HP);hp=max(현재 AP,현재 HP)",persistent,medium,각 유닛 내부에서 AP와 HP 중 높은 수치를 낮은 능력치에 복사하는 것으로 해석
-X03881,1,"적군 유닛 1, 2는 서로의 / AP로 방체 단계별 데미지",activated,적군 필드 유닛 2의 AP를 피해량으로 사용,,enemy_field_unit_1,deal_damage,damage=적군 유닛 2 AP;order=DP→HP,instant,medium,서로의 AP를 상대에게 적용
-X03881,2,"적군 유닛 1, 2는 서로의 / AP로 방체 단계별 데미지",activated,적군 필드 유닛 1의 AP를 피해량으로 사용,,enemy_field_unit_2,deal_damage,damage=적군 유닛 1 AP;order=DP→HP,instant,medium,서로의 AP를 상대에게 적용
+X03880,1,높은쪽을 낮은쪽으로 복사.,activated,아군 필드 금속 속성 유닛 1·2·3 각각의 AP와 HP 비교,,all_allies,set_stats,"ap=max(현재 AP,현재 HP);hp=max(현재 AP,현재 HP)",persistent,medium,각 유닛 내부에서 AP와 HP 중 높은 수치를 낮은 능력치에 복사하는 것으로 해석
+X03881,1,"적군 유닛 1,",activated,적군 필드 유닛 2의 AP를 피해량으로 사용,,enemy_field_unit_1,deal_damage,damage=적군 유닛 2 AP;order=DP→HP,instant,medium,서로의 AP를 상대에게 적용
+X03881,2,2는 서로의 / AP로 방체 단계별 데미지,activated,적군 필드 유닛 1의 AP를 피해량으로 사용,,enemy_field_unit_2,deal_damage,damage=적군 유닛 1 AP;order=DP→HP,instant,medium,서로의 AP를 상대에게 적용
 X03882,1,Lv이 동일한 적 필드 유닛 / 모두 파괴,activated,적군 필드 유닛 레벨=아군 백필드 빈 공간 수,,all_enemies,destroy,,instant,high,
 X03883,1,"적 남은 유소울 4개당 1씩 / 아군 다음턴 무소울 증가,",activated,"생성량=floor(적군 남은 유소울 수/4),최대 10",,own_player,generate_soul,"no_soul=+min(10,floor(적 남은 유소울/4));when=next_turn",instant,medium,'사용 상대솔 감소'의 정확한 의미는 별도 미확정
 X03883,2,적군 다음턴 무소울 감소.,activated,"감소량=floor(적군 남은 유소울 수/4),최대 10",,enemy_player,generate_soul,"no_soul=-min(10,floor(적 남은 유소울/4));when=next_turn",instant,medium,'사용 상대솔 감소'의 정확한 의미는 별도 미확정
-X03884,1,아군 맨 뒤가 빛속성 유닛 / 이면 해당 유닛의 AP로 적 / 최고렙 유닛 1에게 방체 단 / 계별 데미지.,activated,아군 필드 맨 뒤 유닛이 빛속성;피해량=해당 유닛 AP,,enemy_field_unit_1,deal_damage,damage=아군 맨 뒤 빛속성 유닛 AP;order=DP→HP,instant,medium,대상은 적군 최고 레벨 유닛 1;동률이면 앞쪽 우선
-X03885,1,적군 필드 슬롯과 백필드를 / 1:1로 비교하여 서로 카드 / 이름수가 일치하면 해당 슬 / 롯의 지형 카드를 적군 덱 / 으로 이동시킨다.,activated,각 적군 필드 슬롯과 대응 백필드 지형의 카드 이름 글자 수가 일치,,enemy_backfield_terrain,move_card,destination=적군 덱;condition=대응 슬롯 카드 이름수 일치,instant,medium,필드 슬롯과 백필드 지형의 1:1 대응
-X03886,1,아군 적군 장비/마법능력 / 유닛에게 야수화 상태를 3턴 / 간 부여한다.,activated,양 진영 필드 장비/마법 능력 유닛 전체,,other,apply_status,status=야수화;ability=야수능력으로 변경,n_turns:3,high,부가설명: 야수능력으로 변경
+X03884,1,방체 단 / 계별 데미지.,activated,아군 필드 맨 뒤 유닛이 빛속성;피해량=해당 유닛 AP,,enemy_field_unit_1,deal_damage,damage=아군 맨 뒤 빛속성 유닛 AP;order=DP→HP,instant,medium,대상은 적군 최고 레벨 유닛 1;동률이면 앞쪽 우선
+X03885,1,이름수가 일치하면 해당 슬 / 롯의 지형 카드를 적군 덱 / 으로 이동시킨다.,activated,각 적군 필드 슬롯과 대응 백필드 지형의 카드 이름 글자 수가 일치,,enemy_backfield_terrain,move_card,destination=적군 덱;condition=대응 슬롯 카드 이름수 일치,instant,medium,필드 슬롯과 백필드 지형의 1:1 대응
+X03886,1,야수화 상태를 3턴 / 간 부여한다.,activated,양 진영 필드 장비/마법 능력 유닛 전체,,other,apply_status,status=야수화;ability=야수능력으로 변경,n_turns:3,high,부가설명: 야수능력으로 변경
 X03887,1,아군 핸드 1 파괴 후,activated,아군 핸드 카드 1,,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,
 X03887,2,조건에 따라 Lv1 또는 / Lv6 유닛을 다음 위치에 / 소환시킨다.,activated,비공개 소환 조건에 따라 레벨 1 또는 6,,own_player,create_card,card=유닛;level=1 or 6;destination=다음 위치,instant,low,부가설명에서 소환 조건이 비공개라고 명시;카드 종류/선택 조건 추측 금지
-X03888,1,아군 적군 각자 (가장 많은 / 속성 지형수 - 다음으로 많 / 은 속성 지형수)/3 으로 스 / 켈톤을 다음 위치에 소환,activated,아군 백필드에서 최다 속성 지형 수와 차순위 지형 수의 차이/3,,own_player,create_card,card=스켈톤;count=(최다 속성 지형 수-차순위 속성 지형 수)/3;destination=다음 위치,instant,low,소환 수의 소수 처리 및 동률 속성 처리 미확정
-X03888,2,아군 적군 각자 (가장 많은 / 속성 지형수 - 다음으로 많 / 은 속성 지형수)/3 으로 스 / 켈톤을 다음 위치에 소환,activated,적군 백필드에서 최다 속성 지형 수와 차순위 지형 수의 차이/3,,enemy_player,create_card,card=스켈톤;count=(최다 속성 지형 수-차순위 속성 지형 수)/3;destination=다음 위치,instant,low,소환 수의 소수 처리 및 동률 속성 처리 미확정
-X03889,1,적군 소각장의 6렙 이하인 / 최고 레벨 1을 다음 위치에 / 데스상태로 소환,activated,적군 소각장 카드 중 레벨≤6;그중 최고 레벨 1,,own_player,create_card,card=적군 소각장 최고 레벨 6 이하 유닛 1;destination=아군 필드 다음 위치;status=데스,instant,medium,최고 레벨 동률이면 앞쪽 우선;다음 위치 소환
-X03890,1,"아군 필드 유닛 전체 적과 / 1:1로 비교하여 적 유닛의 / 능력치(공방체,특능,레벨) / 로 변화된다.",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,set_stats,ap=대응 적군 AP;dp=대응 적군 DP;hp=대응 적군 HP,persistent,medium,각 슬롯 1:1 대응
-X03890,2,"능력치(공방체,특능,레벨) / 로 변화된다.",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,replace_skill,skill=대응 적군 유닛 특수능력,persistent,medium,특수능력이 여러 개일 때 복수 교체 여부 미확정
-X03890,3,"능력치(공방체,특능,레벨) / 로 변화된다.",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,modify_level,level=대응 적군 유닛 레벨,persistent,medium,
+X03888,1,스 / 켈톤을 다음 위치에 소환,아군·적군 각자 자기 백필드의 최다 속성 지형 수와 차순위 지형 수 차이/3,other,create_card,card=스켈톤;count=(최다 속성 지형 수-차순위 속성 지형 수)/3;destination=각자 다음 위치,instant,low,양 진영 각각 자신의 백필드 기준;소환 수의 소수 처리 및 동률 속성 처리 미확정
+X03889,1,데스상태로 소환,activated,적군 소각장 카드 중 레벨≤6;그중 최고 레벨 1,,own_player,create_card,card=적군 소각장 최고 레벨 6 이하 유닛 1;destination=아군 필드 다음 위치;status=데스,instant,medium,최고 레벨 동률이면 앞쪽 우선;다음 위치 소환
+X03890,1,"공방체,",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,set_stats,ap=대응 적군 AP;dp=대응 적군 DP;hp=대응 적군 HP,persistent,medium,각 슬롯 1:1 대응
+X03890,2,"특능,",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,replace_skill,skill=대응 적군 유닛 특수능력,persistent,medium,특수능력이 여러 개일 때 복수 교체 여부 미확정
+X03890,3,레벨) / 로 변화된다.,activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,modify_level,level=대응 적군 유닛 레벨,persistent,medium,
 X03891,1,"아군 핸드 유닛 2이상이면 / 아군 필드 핸드 유닛 모두 / 파괴,",activated,아군 핸드 유닛 수≥2;대상=아군 필드 및 핸드 유닛 전체,,other,destroy,,instant,high,
 X03891,2,적군 필드 유닛 파괴,activated,아군 핸드 유닛 수≥2;대상=적군 필드 유닛 전체,,all_enemies,destroy,,instant,high,
 X03892,1,"아군1의 코인 수와 적군 카 / 드 수가 일치하면,아군전체 / 코인제거,",activated,아군 필드 유닛 1 코인 수=적군 필드 카드 수,,all_allies,modify_coin,coin=0,instant,high,
@@ -26,8 +25,8 @@ X03894,1,"적군필드 유닛 수가 2 이하 / 면 그수만큼 아군 필드�
 X03894,2,3 이상이면 / 해적선장 1 소환.,activated,적군 필드 유닛 수≥3,,own_player,create_card,card=해적선장;count=1;destination=아군 필드,instant,high,
 X03895,1,적군 유닛 전체 자신의 / 무소울수 만큼 AP 감소 후,activated,각 적군 유닛 자신의 무소울 수,,all_enemies,modify_stats,ap=-(각 대상 자신의 무소울 수),persistent,high,
 X03895,2,하향고정 부여.,activated,앞 단계 AP 감소를 받은 적군 유닛 전체,,all_enemies,apply_status,status=하향고정,n_turns:1,medium,지속시간 별도 표기 없음: 사용자 기본 규칙 1턴 적용
-X03896,1,아군 필드 물속성 유닛 1 / 물소울 수가 DP가 된다.,activated,아군 필드 물속성 유닛 1의 물소울 수,,ally_field_unit_1,set_stats,dp=해당 유닛 물소울 수,persistent,high,
-X03897,1,"적군 필드 유닛 중 첫번째 / 야수능력 유닛의 AP로, / 적 장비/마법 유닛의 HP / 감소",activated,피해량=적군 필드 앞쪽 첫 야수 능력 유닛 AP;대상=적군 장비/마법 능력 유닛,,all_enemies,modify_stats,hp=-(적군 첫 야수 능력 유닛 AP),persistent,high,
+X03896,1,물소울 수가 DP가 된다.,activated,아군 필드 물속성 유닛 1의 물소울 수,,ally_field_unit_1,set_stats,dp=해당 유닛 물소울 수,persistent,high,
+X03897,1,적 장비/마법 유닛의 HP / 감소,activated,피해량=적군 필드 앞쪽 첫 야수 능력 유닛 AP;대상=적군 장비/마법 능력 유닛,,all_enemies,modify_stats,hp=-(적군 첫 야수 능력 유닛 AP),persistent,high,
 X03898,1,"아군 숲지형수 /2 만큼의 / 아군 유닛은 HP+2,",activated,대상 수=아군 숲 지형 수/2,,all_allies,modify_stats,hp=+2;count=아군 숲 지형 수/2,persistent,medium,나눗셈 소수 처리 및 대상 선택 순서 미확정
 X03898,2,아군 숲지형수 /2 만큼 / 적군 유닛 1은 AP감소.,activated,감소량=아군 숲 지형 수/2,,enemy_field_unit_1,modify_stats,ap=-(아군 숲 지형 수/2),persistent,medium,나눗셈 소수 처리 미확정
-X03899,1,아군 백필드의 가로수 수만 / 큼 아군 장비 유닛 DP 상승,activated,증가량=아군 백필드 가로수 수;대상=아군 필드 장비 능력 유닛 전체,,all_allies,modify_stats,dp=+(아군 백필드 가로수 수),persistent,high,
+X03899,1,장비 유닛 DP 상승,activated,증가량=아군 백필드 가로수 수;대상=아군 필드 장비 능력 유닛 전체,,all_allies,modify_stats,dp=+(아군 백필드 가로수 수),persistent,high,
