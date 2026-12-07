@@ -142,9 +142,10 @@ X02721,2,"장착시 아군 필드 1,2레벨 유닛 전체 AP/HP 2증가",on_equi
 X02721,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
 X02721,4,"AP+1,HP+1",passive,상성카드 신록의무녀,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02722,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
-X02722,2,장착시 아군 핸드 필드 유닛 1 각각 AP 3증가,on_equip,아군 핸드 필드 유닛 1,,other,modify_stats,ally_hand_unit_one.ap=+3;ally_field_unit_1.ap=+3,persistent,medium,두 대상이 한 구절에 함께 기재되어 하나의 행으로 기록
-X02722,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
-X02722,4,"AP+1,HP+1",passive,상성카드 파동학자,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
+X02722,2,아군 핸드,on_equip,아군 핸드 유닛 1,,ally_hand_unit_one,modify_stats,ap=+3,persistent,medium,핸드 유닛 AP+3
+X02722,3,필드 유닛 1,on_equip,아군 필드 유닛 1,,ally_field_unit_1,modify_stats,ap=+3,persistent,medium,필드 유닛 AP+3
+X02722,4,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02722,5,"AP+1,HP+1",passive,상성카드 파동학자,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,상성 적용 시점 미기재
 X02723,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02723,2,장착시 장착 유닛 방어력 2증가,on_equip,,,equipped_unit,modify_stats,dp=+2,persistent,high,
 X02723,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
