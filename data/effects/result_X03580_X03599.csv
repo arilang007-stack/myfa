@@ -1,0 +1,27 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03580,1,"아군 소각장 맨위 유닛 1 / 을 소각",activated,,,ally_discard_pile,discard_card,count=1;from=top;card_type=unit,instant,high,
+X03580,2,"레벨이 아군 필드 유닛 전 / 체의 레벨이 된다.",activated,앞 단계에서 소각한 유닛의 레벨,,all_allies,set_stats,level=소각한 유닛의 레벨,persistent,high,아군 필드 유닛 전체의 레벨을 같은 값으로 설정
+X03580,3,"소울은 / 모두 불유소울로 변경.",activated,,,own_player,convert_soul,from=all;to=불유소울,instant,medium,소울 종류를 불유소울로 통일
+X03581,1,"턴 일의 자리수에서 자신 AP를 뺀 / 수가 각각의 AP가 된다.",activated,현재 AP가 턴 일의 자리수보다 낮은 필드 유닛,,other,set_stats,ap=(턴 일의 자리수-자신 AP),persistent,medium,아군·적군 필드 유닛 전체 중 조건을 만족하는 대상
+X03582,1,"아군 필드 빈공간수에 해당 / 하는 적 필드 슬롯의 카드 / 를 행동불능시킨다.",activated,적 필드 슬롯 번호=아군 필드 빈 공간 수,,slot_card,apply_status,status=행동불능,n_turns:1,medium,해당 슬롯의 카드에 상태 부여
+X03583,1,"적군 핸드 / 빈공간수가 HP가 된다.",activated,,,other,set_stats,hp=적군 핸드 빈 공간 수,persistent,medium,적군 핸드 유닛 전체의 HP 설정으로 해석했으나 대상 선택은 원문에 별도 설명 없음
+X03584,1,"각각의 AP로 HP를 / 깍는다.",activated,적군 유닛의 AP 또는 DP에 기호가 있음,,all_enemies,modify_stats,hp=-(자신 AP),persistent,high,
+X03585,1,"적은 쪽 수치로 / 맞춘다.",activated,각 적군 유닛의 AP와 HP 중 낮은 값,,all_enemies,set_stats,ap=MIN(현재 AP,현재 HP);hp=MIN(현재 AP,현재 HP),persistent,high,각 대상의 AP와 HP를 더 낮은 쪽 수치로 통일
+X03586,1,"6~10 열의 지형을 1:1로 / 각각 서로 교체한다.",activated,아군·적군 백필드 지형 6~10열의 대응 슬롯,,other,move_card,action=양 진영 동일 열 지형 1:1 교환;columns=6-10,instant,medium,대응 열 지형끼리 교환하는 슬롯 동작은 target/operation에 전용 값이 없어 other
+X03587,1,"남은 무소울수가 짝수면 / 필드 장비/마법 유닛 행 / 동불능",activated,남은 무소울 수가 짝수; 0이면 발동하지 않음,,other,apply_status,status=행동불능;unit_type=장비 또는 마법,n_turns:1,medium,양 진영 필드의 장비/마법 유닛 대상
+X03587,2,"홀수면 필드 장비/ / 야수 행동불능.",activated,남은 무소울 수가 홀수,,other,apply_status,status=행동불능;unit_type=장비 또는 야수,n_turns:1,medium,양 진영 필드의 장비/야수 유닛 대상
+X03588,1,"적 핸드 유닛 1을 / 아군필드 맨 뒤에 행불 / 로 이동",activated,적 핸드 유닛 1 레벨 < 아군 필드 유닛 1 레벨,,enemy_hand_unit_one,move_card,destination=아군 필드 맨 뒤;status=행동불능,instant,medium,조건 충족 시 적 핸드 유닛을 아군 필드 맨 뒤로 이동
+X03588,2,"아군 1도 행불.",activated,앞 단계 조건 충족,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,
+X03589,1,"아군 핸드 빈공간수 만큼의 / 적군 핸드 유닛 공/방/체를 / 2로 나눈다.",activated,대상 수=아군 핸드 빈 공간 수,,other,modify_stats,ap=÷2;dp=÷2;hp=÷2;count=아군 핸드 빈 공간 수,persistent,low,나눗셈의 소수 처리와 적 핸드 대상 선택 순서는 원문에 없음
+X03590,1,"아군 핸드 빈공간수와 핸드 / 카드수에 해당되는 레벨의 / 적군 유닛은 행동불능된다.",activated,적군 유닛 레벨=아군 핸드 빈 공간 수+아군 핸드 카드 수,,all_enemies,apply_status,status=행동불능,n_turns:1,high,
+X03591,1,"적군 유닛 HP의 합에서 AP / 의 합을 뺀 후 나오는 수가 / 양수일 경우 그 수로 적 1 / 부터 HP 단계별 데미지",activated,적군 전체 HP 합-AP 합 > 0,,enemy_field_unit_1,deal_damage,hp_damage=적군 전체 HP 합-AP 합;order=HP;start=적군 필드 유닛 1,instant,medium,적군 필드 유닛 1부터 단계별로 적용하는 대상 진행 방식은 원문 외 추정하지 않음
+X03592,1,"아군 유닛 1에 적 핸드 마법1 을 / 복사(유닛상태로행동결정)",activated,아군 필드 유닛 1 레벨 > 적군 핸드 마법 1 레벨,,ally_field_unit_1,other,action=적군 핸드 마법 1 복사;state=유닛;action_order=복사 시점에 결정,persistent,low,마법을 유닛 상태로 복사한다는 동작의 내부 구현 방식이 허용 operation에 없어 other
+X03593,1,"자신의 레벨로 데미 / 지를 입는다.",activated,적군 유닛의 HP > AP,,all_enemies,deal_damage,hp_damage=각 대상 자신의 레벨,instant,high,
+X03594,1,"적 필드 유닛 DP합만큼 아 / 군 필드 유닛 전체 HP증가",activated,아군 핸드 및 필드 유닛이 모두 가드이면 HP 증가량 +2,,all_allies,modify_stats,hp=+(적 필드 유닛 전체 DP 합);bonus=+2 if all ally hand+field units are guard,persistent,medium,가드 조건은 원문 괄호 설명에 따라 HP 증가량에만 적용
+X03594,2,"후 적 전체 DP=0.",activated,,,all_enemies,set_stats,dp=0,persistent,high,
+X03595,1,"아군 적군 핸드 마법 숫자 / 로 적군 유닛 전체 AP 감소",activated,감소량=아군 핸드 마법 수+적군 핸드 마법 수,,all_enemies,modify_stats,ap=-(아군·적군 핸드 마법 수 합),persistent,high,
+X03596,1,"적군 유닛 전체는 자신의 / LV 이 ▼HP가 된다.",activated,,,all_enemies,set_stats,hp=자신의 레벨;hp_symbol=▼,persistent,low,레벨을 HP 값으로 설정하고 HP에 ▼ 기호를 부여하는 것으로 해석했으나 기호·값의 적용 순서는 원문에 설명 없음
+X03597,1,"적군 소각장 맨 위 유닛의 / HP가 아군 1,2의 AP/HP가 / 된다.",activated,,,other,set_stats,ally_unit_1_and_2.ap=적군 소각장 맨 위 유닛 HP;ally_unit_1_and_2.hp=적군 소각장 맨 위 유닛 HP,persistent,medium,아군 필드 유닛 1·2의 AP와 HP를 같은 값으로 설정
+X03598,1,"적군 1의 코인수로 적군 1 / HP 감소.",activated,감소량=적군 필드 유닛 1의 코인 수,,enemy_field_unit_1,modify_stats,hp=-(자신의 코인 수),persistent,high,
+X03598,2,"아군 1 AP 증가.",activated,증가량=앞 단계에서 사용한 적군 필드 유닛 1의 코인 수,,ally_field_unit_1,modify_stats,ap=+(적군 필드 유닛 1의 코인 수),persistent,high,
+X03599,1,"턴의 1의 자리와 HP가 동 / 일한 아군 유닛은 HPx2",activated,아군 유닛의 HP=턴 일의 자리 수,,all_allies,modify_stats,hp=현재 HP×2,persistent,high,
