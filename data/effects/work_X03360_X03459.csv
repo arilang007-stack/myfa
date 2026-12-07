@@ -1,28 +1,33 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X03360,1,"적군 백필드 맨 뒤 지형 / 1, 2를 적군 핸드로 이동",activated,,,other,move_card,"count=2;source=적군 백필드 맨 뒤 지형1,2;destination=적군 핸드",instant,high,
+X03360,1,"적군 백필드 맨 뒤 지형 1, 2를 적군 핸드로 이동",activated,,,other,move_card,"count=2;from=적군 백필드 맨 뒤 지형 1, 2;to=적군 핸드",instant,medium,대상은 지형 카드이며 일반 유닛 대상 enum에 맞지 않아 other 유지
 X03360,2,적군 LP +2,activated,,,enemy_player,modify_lp,lp=+2,instant,high,LP는 Land Point
-X03361,1,적 필드 마법1의 레벨이 아 / 군 필드 유닛 1의 레벨+1 / 이하면 파괴,activated,적 마법1 레벨 ≤ 아군 유닛1 레벨+1,,enemy_field_unit_1,destroy,,instant,high,
-X03361,2,파괴 마 / 법 레벨만큼 아군 필드 유 / 닛 1의 HP를 감소시킨다.,activated,앞 단계 파괴 성공,,ally_field_unit_1,modify_stats,hp=-(파괴한 적 마법의 레벨),instant,high,
-X03362,1,아이템 장착 적군유닛 전체 / 각각 아이템의 가장 높은 / 수치로 각각 공/방/체 감소,activated,아이템 장착,,all_enemies,modify_stats,ap/dp/hp=각 장착 아이템의 가장 높은 수치만큼 감소,persistent,medium,아이템의 최고 수치가 어느 스탯 기준인지 불명확
-X03363,1,전체 유닛수만큼 적군 무덤 / 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=양측 필드 전체 유닛 수;from=적군 소각장 유닛,instant,high,
-X03363,2,소각후 소각수만큼 적 / 무덤맨위 롱소드 생성한다.,activated,,,enemy_discard_pile,create_card,card=롱소드;count=실제 소각 수;destination=적군 소각장 맨 위,instant,high,
-X03364,1,아군 유닛1의 코인수를 / 아군전체 코인수로 변경,activated,,,ally_field_unit_1,set_stats,coin=아군 필드 전체 코인 수,persistent,high,
-X03365,1,아군 각각의 특수기술을 / 적군 각각의 특수기술과 / 교체한다.(일반공격 포함),activated,,,other,replace_skill,scope=아군·적군 각각의 특수기술 교환;include=일반공격,persistent,medium,양측 유닛의 대응 순서와 일반공격 포함은 원문에 명시
-X03366,1,"아군지형수가 많을 경우 아 / 군지형수와 적군지형수 차 / 이로 적군전체 HP감소, LP / =1이상 지형만 적용",activated,아군 지형 수 > 적군 지형 수,,all_enemies,modify_stats,hp=-(아군 지형 수-적군 지형 수);eligible=LP 1 이상 지형,instant,high,지형 조건의 LP는 Land Point
-X03367,1,적군 유닛1의 lv 만큼 / 적군 유닛1 제외한 적전체 / HP 감소시킨다.,activated,,,all_enemies,modify_stats,hp=-(적군 유닛1 레벨);exclude=적군 유닛1,instant,high,
-X03368,1,노바 발동시 필드의 슬롯 / 번호로 적군 전체 HP 감소,activated,,,all_enemies,modify_stats,hp=-(각 유닛의 필드 슬롯 번호),instant,medium,
-X03369,1,적군 필드 마법1을 상대 / 핸드 마법1과 교체한다.,activated,,,other,move_card,swap=적군 필드 마법1↔적군 핸드 마법1,instant,medium,카드 교환. 슬롯의 점유·카드의 시점 유지 여부는 원문만으로 불명확
-X03370,1,"아이템 장착 적군유닛을 / ""순수한영혼""으로 교체한다",activated,아이템 장착,,all_enemies,transform_card,card=순수한영혼,persistent,high,
-X03371,1,적군 유닛 전체 각각의 DP / 만큼 적군 각각 AP감소,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 DP),persistent,high,
-X03372,1,아군 유닛 전체 각각 자신의 / 킬수만큼 레벨 상승.,activated,,,all_allies,modify_level,level=+(각 유닛 자신의 킬 수),persistent,high,
-X03373,1,턴의 일의자리수만큼 / 아군유닛 1의 AP가 증가,activated,,,ally_field_unit_1,modify_stats,ap=+(턴 수 일의 자리 숫자),persistent,high,
-X03374,1,야수제외 아군 유닛 전체 / 야수화 상태 3턴간 부여후,activated,야수 능력 제외,,all_allies,apply_status,status=야수화,n_turns:3,high,규칙 설명: 야수 능력으로 변경
-X03375,1,"아군 마법 유닛수만큼 아군 / 유닛1 DP 증가,AP 감소",activated,,,ally_field_unit_1,modify_stats,dp=+아군 마법 유닛 수;ap=-아군 마법 유닛 수,persistent,high,
-X03376,1,아군 LP와 적군 LP를 / 교환한다.,activated,,,other,modify_lp,lp=아군↔적군,instant,high,LP는 Land Point
-X03377,1,아군 유닛 전체 자신의 / 필드번호만큼 AP 증가,activated,,,all_allies,modify_stats,ap=+(각 유닛의 필드 슬롯 번호),persistent,high,
-X03378,1,아군 필드 유닛1 HP이하인 / 적 핸드 마법1을 아군 필드 / 맨 뒤에 행동불능으로 이동 / 후 아군 필드 유닛1 파괴.,activated,적 핸드 마법1 HP ≤ 아군 필드 유닛1 HP; 이동 가능,,other,move_card,source=적 핸드 마법1;destination=아군 필드 맨 뒤;status=행동불능;then_destroy=아군 유닛1,instant,medium,원문 조건상 적 핸드 마법 이동이 없거나 아군 핸드/필드 모두 조커소속이면 파괴되지 않음
-X03379,1,적 필드 마법 1의 레벨만큼 / 아군 소각장 카드 소각,activated,,,ally_discard_pile,discard_card,count=적 필드 마법1 레벨;from=아군 소각장 맨 위부터,instant,high,
-X03379,2,적 필드 마법1 파괴.,activated,소각 수행 후,,enemy_field_unit_1,destroy,,instant,high,
+X03361,1,적 필드 마법1의 레벨이 아군 필드 유닛 1의 레벨+1 이하면 파괴한 후,activated,적 필드 마법1 레벨 ≤ 아군 필드 유닛1 레벨+1,,slot_card,destroy,target=적 필드 마법1,instant,medium,slot_card로 마법 카드를 지정. 조건 충족 시 파괴
+X03361,2,파괴 마법 레벨만큼 아군 필드 유닛 1의 HP를 감소시킨다,activated,앞 단계에서 적 필드 마법 파괴 성공,,ally_field_unit_1,modify_stats,hp=-(파괴한 적 필드 마법 레벨),instant,high,선행 파괴 성공 후 적용
+X03362,1,아이템 장착 적군유닛 전체 각각 아이템의 가장 높은 수치로 각각 공/방/체 감소,activated,아이템 장착 적군 유닛,,all_enemies,modify_stats,ap/dp/hp=각 유닛 장착 아이템의 가장 높은 수치만큼 감소,instant,low,"최고 수치가 아이템의 AP/DP/HP 중 최댓값인지, 각 스탯별 최고값인지 원문만으로 불명확"
+X03363,1,전체 유닛수만큼 적군 무덤 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군·적군 필드 전체 유닛 수;from=적군 소각장 유닛,instant,high,
+X03363,2,소각수만큼 적 무덤 맨 위 롱소드 생성한다,activated,앞 단계에서 실제 소각한 수,,enemy_discard_pile,create_card,card=롱소드;count=실제 소각 수;destination=적군 소각장 맨 위,instant,high,
+X03364,1,아군 유닛1의 코인수를 아군전체 코인수로 변경,activated,,,ally_field_unit_1,set_stats,coin=아군 필드 전체 유닛의 코인 수 합,persistent,high,
+X03365,1,아군 각각의 특수기술을 적군 각각의 특수기술과 교체한다,activated,,,other,replace_skill,scope=아군·적군 각 유닛의 특수기술 상호 교체,persistent,medium,각각의 대응 순서·양측 유닛 수가 다를 때 처리 방식 불명확
+X03365,2,(일반공격 포함),activated,,,other,replace_skill,include=일반공격,persistent,high,일반공격도 교체 대상에 포함된다는 원문 보충 구절
+X03366,1,아군지형수가 많을 경우 아군지형수와 적군지형수 차이로 적군전체 HP감소,activated,아군 지형 수 > 적군 지형 수,,all_enemies,modify_stats,hp=-(아군 지형 수-적군 지형 수),instant,high,
+X03366,2,LP=1이상 지형만 적용,activated,지형 수 계산 시 LP ≥ 1,,ally_backfield_terrain,other,eligible=LP 1 이상인 지형만 지형 수에 포함,instant,medium,지형 집계 조건. enemy 지형도 같은 제한인지 문장만으로는 확정 어려움
+X03367,1,적군 유닛1의 lv 만큼 적군 유닛1 제외한 적전체 HP 감소시킨다,activated,,,all_enemies,modify_stats,hp=-(적군 유닛1 레벨);exclude=적군 유닛1,instant,high,
+X03368,1,노바 발동시,activated,노바 발동,,game,none,,instant,medium,발동 조건을 나타내는 구절이며 독립 동작은 아님
+X03368,2,필드의 슬롯 번호로 적군 전체 HP 감소,activated,노바 발동,,all_enemies,modify_stats,hp=-(각 대상의 필드 슬롯 번호),instant,medium,각 적 유닛별 슬롯 번호를 적용하는 것으로 해석
+X03369,1,적군 필드 마법1을 상대 핸드 마법1과 교체한다,activated,,,other,move_card,swap=적군 필드 마법1↔적군 핸드 마법1,instant,medium,필드 슬롯과 핸드 카드의 교체 세부 처리 규칙은 미확정
+X03370,1,"아이템 장착 적군유닛을 ""순수한영혼""으로 교체한다",activated,아이템 장착 적군 유닛,,all_enemies,transform_card,card=순수한영혼,persistent,high,
+X03371,1,적군 유닛 전체 각각의 DP 만큼 적군 각각 AP감소,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 DP),instant,high,
+X03372,1,아군 유닛 전체 각각 자신의 킬수만큼 레벨 상승,activated,,,all_allies,modify_level,level=+(각 유닛 자신의 킬 수),permanent,high,
+X03373,1,턴의 일의자리수만큼 아군유닛 1의 AP가 증가,activated,,,ally_field_unit_1,modify_stats,ap=+(현재 턴 수의 일의 자리 숫자),instant,high,
+X03374,1,야수제외 아군 유닛 전체 야수화 상태 3턴간 부여,activated,야수 능력이 없는 아군 유닛,,all_allies,apply_status,status=야수화,n_turns:3,high,능력 규칙 설명: 야수 능력으로 변경
+X03374,2,AP 1 증가,activated,야수화 상태 부여 후,,all_allies,modify_stats,ap=+1,persistent,medium,증가 대상은 앞 문장의 야수화 대상인 아군 유닛으로 해석
+X03375,1,"아군 마법 유닛수만큼 아군 유닛1 DP 증가,AP 감소",activated,,,ally_field_unit_1,modify_stats,dp=+아군 필드 마법 유닛 수;ap=-아군 필드 마법 유닛 수,persistent,high,
+X03376,1,아군 LP와 적군 LP를 교환한다,activated,,,other,swap_stats,ally_lp↔enemy_lp,instant,high,LP는 Land Point이며 플레이어 라이프와 구분
+X03377,1,아군 유닛 전체 자신의 필드번호만큼 AP 증가,activated,,,all_allies,modify_stats,ap=+(각 대상의 필드 슬롯 번호),persistent,high,
+X03378,1,아군 필드 유닛1 HP이하인 적 핸드 마법1을 아군 필드 맨 뒤에 행동불능으로 이동,activated,적 핸드 마법1 레벨 ≤ 아군 필드 유닛1 HP,,enemy_hand_card_one,move_card,destination=아군 필드 맨 뒤;status=행동불능,instant,medium,핸드 마법 이동. 필드 배치 시 행동불능 부여
+X03378,2,아군 필드 유닛1 파괴,activated,적 핸드 마법 이동 성공; 아군 핸드/필드가 모두 조커 소속인 경우 제외,,ally_field_unit_1,destroy,,instant,medium,원문은 적 핸드 마법 이동이 없거나 아군 핸드/필드가 모두 조커 소속이면 파괴되지 않는다고 명시
+X03379,1,적 필드 마법 1의 레벨만큼 아군 소각장 카드 소각,activated,,,ally_discard_pile,discard_card,count=적 필드 마법1 레벨;from=아군 소각장 맨 위부터,instant,high,능력 규칙 설명에 소각장 위에서부터 소각한다고 명시
+X03379,2,적 필드 마법1 파괴,activated,앞 단계 소각 처리 후,,slot_card,destroy,target=적 필드 마법1,instant,high,
 X03380,1,적군 아이템장착 유닛 전체 / 각각의 아이템 lv 로 각각 / 공/방 감소시킨다,activated,아이템 장착,,all_enemies,modify_stats,ap=-장착 아이템 레벨;dp=-장착 아이템 레벨,persistent,high,
 X03381,1,적군마법 1 lv 이하 lv 인 / 적군유닛 전체파괴,activated,적 유닛 레벨 ≤ 적 필드 마법1 레벨,,all_enemies,destroy,,instant,high,
 X03381,2,파괴수 / 만큼 다음턴 무소울 감소,turn_start,,,enemy_player,generate_soul,neutral_soul=-(앞 단계에서 파괴된 유닛 수);when=다음턴,instant,medium,다음 턴 무소울 감소로 기록. 감소 상한·음수 처리 규칙은 원문만으로 불명확
