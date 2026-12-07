@@ -63,22 +63,22 @@ X03497,1,"아군 / 필드 야수 1,2레벨 유닛을",activated,남은 물소울
 X03497,2,수륙지느러미 장착한 수륙 / 유닛으로 교체한다.,activated,앞 단계 변환 대상,,all_allies,equip_card,card=수륙지느러미;count=앞 단계에서 변환한 유닛 수,while_equipped,medium,변환한 유닛에 수륙지느러미 장착. 효과문 표기 '수륙지느러미'와 규칙 설명 표기 '수룡지느러미' 불일치 보존
 X03498,1,적 유닛 각자 HP로 다음 / 필드 유닛의 AP를 깎는다.,activated,,,next_enemy_field_unit,modify_stats,ap=-(앞선 적 유닛 자신의 HP),persistent,low,"각 적 유닛의 HP를 다음 필드 유닛 AP 감소량으로 사용하는 연쇄 효과로 잠정 해석. 다음 대상이 다음 적군 유닛인지, 진영을 넘어 다음 필드 유닛인지 미확정"
 X03499,1,아군 유닛의 코인이 뜬 수 / 로 적 전체 AP/DP/HP를 / 깎는다.,activated,,,all_enemies,modify_stats,ap/dp/hp=-(아군 필드 유닛의 표시 코인 수 합),persistent,medium,'아군 유닛의 코인이 뜬 수'를 감소량으로 기록. 코인이 뜬 횟수/표시 코인 수/코인이 발생한 유닛 수 중 어느 값인지 원문만으로 확정 불가
-X03500,1,아군 적군 필드 빈공간수가 / 자신의 공/체가 된다.,activated,적군 유닛 레벨 > 양 진영 필드 빈 공간 수 합,,all_enemies,set_stats,ap=양 진영 필드 빈 공간 수 합;hp=양 진영 필드 빈 공간 수 합,persistent,medium,레벨 조건을 만족한 적군 유닛의 AP/HP를 양 진영 필드 빈 공간 수 합으로 설정
-X03501,1,"""만년설삼"" 을 / 장착시킨다.",activated,아군 유닛 레벨 < 적군 필드 유닛2 레벨,,all_allies,equip_card,card=만년설삼;condition=레벨 조건 충족,while_equipped,medium,적군 필드 유닛2보다 레벨이 낮은 아군 유닛에 장착
+X03500,1,아군 적군 필드 빈공간수의 / 합보다 높은 lv의 적 유닛은 / 아군 적군 필드 빈공간수가 / 자신의 공/체가 된다.,activated,적군 유닛 레벨 > 양 진영 필드 빈 공간 수 합,,all_enemies,set_stats,ap=양 진영 필드 빈 공간 수 합;hp=양 진영 필드 빈 공간 수 합,persistent,medium,레벨 조건을 만족한 적군 유닛의 AP/HP를 양 진영 필드 빈 공간 수 합으로 설정
+X03501,1,"적군 2의 lv 미만인 아군 / 유닛에게 ""만년설삼"" 을 / 장착시킨다.",activated,아군 유닛 레벨 < 적군 필드 유닛2 레벨,,all_allies,equip_card,card=만년설삼;condition=레벨 조건 충족,while_equipped,medium,적군 필드 유닛2보다 레벨이 낮은 아군 유닛에 장착
 X03502,1,"""가로수""의 수만큼 / 아군 1의 HP는 증가하고",activated,,,ally_field_unit_1,modify_stats,hp=+(아군 필드 가로수 수),persistent,high,
 X03502,2,적군 1의 HP는 감소한다.,activated,,,enemy_field_unit_1,modify_stats,hp=-(아군 필드 가로수 수),persistent,high,
-X03503,1,아 / 군 적군 필드 유닛 전체와,activated,아군·적군 핸드 카드 수 합 + 아군 지형 수=8,,other,destroy,sides=아군·적군 필드 유닛 전체;action=destroy,instant,medium,조건 충족 시 아군·적군 필드 유닛 전체 파괴. 히어로 발동 시 조건은 부가설명에 따라 8 이상으로 별도 변경
-X03503,2,아군 핸드지형 모두 파괴.,activated,앞 단계 조건 충족,,ally_hand_card_one,destroy,target=아군 핸드 지형 전체,instant,medium,target 값은 카드 1장 단위이므로 전체 범위는 value로 명시
-X03504,1,적은 / 수 이하 레벨인 적군 유닛 / 을 모두 파괴한다.,activated,"적군 유닛 레벨 ≤ min(아군 필드 빈 공간 수, 아군 필드 카드 수)",,all_enemies,destroy,condition=레벨이 위 기준 이하인 적군 유닛 전체,instant,medium,빈 공간 수와 필드 카드 수 중 적은 값을 기준으로 해석
-X03505,1,아군 적군 유닛은 행동불능 / 된다.,activated,적군 필드 유닛 수 < 아군 핸드 유닛 수,,other,apply_status,status=행동불능;sides=아군·적군 필드 유닛 전체,n_turns:1,medium,조건 충족 시 양 진영 필드 유닛 전체 행동불능. 원문에 지속 턴 수가 별도 표기되지 않아 사용자 확정 규칙에 따라 해당 턴만 적용
-X03506,1,효과와 / 일러만 복사한다.,activated,,,ally_hand_card_one,transform_card,copy_from=적군 핸드 마법1;copy=효과·일러;preserve=아군 핸드 마법1의 카드,persistent,medium,복사 후 카드 종류·이름·나머지 속성의 처리 방식은 원문에 없음
-X03507,1,"""낙석"" / 을 소환한다.",activated,,,ally_empty_slot,create_card,card=낙석;count=아군 필드 빈 공간 수;destination=아군 필드 빈 공간,instant,high,
-X03508,1,아군 1을 맨 뒤로 보낸 후,activated,,,ally_field_unit_1,move_card,from=아군 필드 유닛1;to=아군 필드 맨 뒤,instant,high,
-X03508,2,행동가능이 되며,activated,앞 단계에서 맨 뒤로 이동,,ally_field_unit_1,remove_status,status=행동불능,instant,high,행동 가능 상태로 전환
-X03508,3,넘어간 유 / 닛수만큼 AP 증가.,activated,앞 단계에서 이동한 유닛,,ally_field_unit_1,modify_stats,ap=+(이동 과정에서 넘어간 유닛 수),persistent,high,
-X03508,4,아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,n_turns:1,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속시간이 원문에 별도 표기되지 않아 사용자 확정 공통 규칙에 따라 해당 턴만 적용
-X03509,1,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,other,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);ally_order=뒤에서부터;enemy_order=앞에서부터;stats=신선 능력치",persistent,low,양 진영에서 적은 유닛 수만큼 신선 능력치 적용. 신선 능력치의 구체 AP/DP/HP 수치는 원문에 없음
-X03509,2,그 수만큼 턴증가.,activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,
+X03503,1,"아군 적군 핸드 카드수 합 / 과 아군 지형이 8이면, 아 / 군 적군 필드 유닛 전체와 / 아군 핸드지형 모두 파괴.",activated,아군·적군 핸드 카드 수 합 + 아군 지형 수=8,,other,destroy,sides=아군·적군 필드 유닛 전체;action=destroy,instant,medium,조건 충족 시 아군·적군 필드 유닛 전체 파괴. 히어로 발동 시 조건은 부가설명에 따라 8 이상으로 별도 변경
+X03503,2,"아군 적군 핸드 카드수 합 / 과 아군 지형이 8이면, 아 / 군 적군 필드 유닛 전체와 / 아군 핸드지형 모두 파괴.",activated,앞 단계 조건 충족,,ally_hand_card_one,destroy,target=아군 핸드 지형 전체,instant,medium,target 값은 카드 1장 단위이므로 전체 범위는 value로 명시
+X03504,1,아군 필드 빈공간과 아군 / 필드 카드를 비교 후 적은 / 수 이하 레벨인 적군 유닛 / 을 모두 파괴한다.,activated,"적군 유닛 레벨 ≤ min(아군 필드 빈 공간 수, 아군 필드 카드 수)",,all_enemies,destroy,condition=레벨이 위 기준 이하인 적군 유닛 전체,instant,medium,빈 공간 수와 필드 카드 수 중 적은 값을 기준으로 해석
+X03505,1,적군 필드 유닛수가 아군 / 핸드 유닛수보다 적으면 / 아군 적군 유닛은 행동불능 / 된다.,activated,적군 필드 유닛 수 < 아군 핸드 유닛 수,,other,apply_status,status=행동불능;sides=아군·적군 필드 유닛 전체,n_turns:1,medium,조건 충족 시 양 진영 필드 유닛 전체 행동불능. 원문에 지속 턴 수가 별도 표기되지 않아 사용자 확정 규칙에 따라 해당 턴만 적용
+X03506,1,적군 핸드 1의 마법을 아군 / 핸드 1의 마법으로 효과와 / 일러만 복사한다.,activated,,,ally_hand_card_one,transform_card,copy_from=적군 핸드 마법1;copy=효과·일러;preserve=아군 핸드 마법1의 카드,persistent,medium,적군 핸드 1의 마법에서 효과와 일러만 아군 핸드 1의 마법에 복사. 복사 대상 카드의 이름·종류·비용 등 나머지 정보는 원래 카드 정보 유지로 기록
+X03507,1,"아군 필드 빈공간에 ""낙석"" / 을 소환한다.",activated,,,ally_empty_slot,create_card,card=낙석;count=아군 필드 빈 공간 수;destination=아군 필드 빈 공간,instant,high,
+X03508,1,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 유 / 닛수만큼 AP 증가. 아군 1 / 넘어간 유닛 전체 행동불능,activated,,,ally_field_unit_1,move_card,from=아군 필드 유닛1;to=아군 필드 맨 뒤,instant,high,
+X03508,2,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 유 / 닛수만큼 AP 증가. 아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 맨 뒤로 이동,,ally_field_unit_1,remove_status,status=행동불능,instant,high,행동 가능 상태로 전환
+X03508,3,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 유 / 닛수만큼 AP 증가. 아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛,,ally_field_unit_1,modify_stats,ap=+(이동 과정에서 넘어간 유닛 수),persistent,high,
+X03508,4,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 유 / 닛수만큼 AP 증가. 아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,n_turns:1,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속시간이 원문에 별도 표기되지 않아 사용자 확정 공통 규칙에 따라 해당 턴만 적용
+X03509,1,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고 그 수만큼 턴증가.",activated,,,other,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);ally_order=뒤에서부터;enemy_order=앞에서부터;stats=신선 능력치",persistent,low,양 진영에서 적은 유닛 수만큼 신선 능력치 적용. 신선 능력치의 구체 AP/DP/HP 수치는 원문에 없음
+X03509,2,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고 그 수만큼 턴증가.",activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,"양 진영에서 적은 유닛 수만큼 턴을 증가시키는 것으로 원문 그대로 기록. 여기서 턴이 게임 전체 턴 수인지, 효과 지속 턴인지 불명확"
 X03510,1,유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,persistent,medium,아군 핸드 첫 빈 공간의 슬롯 번호를 적군 필드 슬롯에 대응
 X03511,1,자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석
 X03512,1,아군 유닛수만큼 적군 AP / 감소하고,activated,,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수),persistent,high,
