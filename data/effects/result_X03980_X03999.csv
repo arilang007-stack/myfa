@@ -8,8 +8,8 @@ X03982,2,"적군 / 소각장 모두 소각.","activated","적군 소각장 카�
 X03983,1,행동불능상태가 된다.,"activated","대상 레벨≤아군+적군 남은 무소울 합",,all_allies,apply_status,status=행동불능,n_turns:1,medium,양 진영을 별도 행으로 분리
 X03983,2,"양쪽 필드 유닛은 / 행동불능상태가 된다.","activated","대상 레벨≤아군+적군 남은 무소울 합",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,
 X03984,1,"아군 필드 유닛 1 파괴.","activated","아군 필드 유닛 1",,ally_field_unit_1,destroy,,instant,high,
-X03984,2,적 필드유닛 1,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_1,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,적군 유닛 1·2·3 각각 적용
-X03984,3,2,,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_2,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
+X03984,2,"적 필드유닛 1,",activated,"감소량=파괴된 아군 유닛 HP",,enemy_field_unit_1,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,적군 유닛 1·2·3 각각 적용
+X03984,3,"2,",activated,"감소량=파괴된 아군 유닛 HP",,enemy_field_unit_2,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
 X03984,4,3 AP감소,"activated","감소량=파괴된 아군 유닛 HP",,enemy_field_unit_3,modify_stats,ap=-(파괴된 아군 유닛 HP),persistent,medium,
 X03985,1,"적군 필드 유닛 1의 AP가 / 아군 필드 유닛 1의 AP가 / 되고","activated","대상=적군 필드 유닛 1;설정값=아군 필드 유닛 1 AP",,enemy_field_unit_1,set_stats,ap=아군 필드 유닛 1 AP,persistent,medium,
 X03985,2,"AP=0","activated","AP를 0으로 만드는 대상이 원문상 불명확",,other,set_stats,ap=0,persistent,low,AP=0 적용 대상 불명확
@@ -36,6 +36,6 @@ X03996,1,"샌드 소속 아군 필드 유닛 / 만큼 적필드 유닛 HP 감소
 X03996,2,"코인를 x5%씩 감소.","activated","감소량=5%씩;대상=적군 필드 유닛 전체",,all_enemies,modify_coin,coin=-5%,persistent,medium,퍼센트 감소의 기준값 미기재
 X03997,1,이하면 파괴한다.,"activated","양 진영 최고 레벨 야수 능력 유닛 비교;적군 유지비≤아군 유지비",,other,destroy,target=적군 최고 레벨 야수 능력 유닛,instant,medium,최고 레벨 대상 선택 enum 부재
 X03998,1,공/체가 된다.,"activated","설정값=아군 필드 전체 빛소울 합;대상=아군 필드 유닛 1",,ally_field_unit_1,set_stats,ap=아군 필드 빛소울 합;hp=아군 필드 빛소울 합,persistent,medium,
-X03999,1,유닛 / 1,,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_1,modify_stats,dp=-(아이템 이름수),persistent,medium,적군 1·2·3 각각 적용
-X03999,2,2,,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_2,modify_stats,dp=-(아이템 이름수),persistent,medium,
+X03999,1,"유닛 / 1,",activated,"감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_1,modify_stats,dp=-(아이템 이름수),persistent,medium,적군 1·2·3 각각 적용
+X03999,2,"2,",activated,"감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_2,modify_stats,dp=-(아이템 이름수),persistent,medium,
 X03999,3,3의 DP 감소.,"activated","감소량=아군 핸드 빛속성 아이템 1 이름 글자 수",,enemy_field_unit_3,modify_stats,dp=-(아이템 이름수),persistent,medium,
