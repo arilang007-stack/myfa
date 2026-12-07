@@ -103,25 +103,25 @@ X02809,1,LP 소모 없이 대지 유소울1과 무소울3이 있다면 백필드
 X02809,2,대지 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,대지유소울=2;무소울1,while_on_field,high,
 X02810,1,LP 소모 없이 빛 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,빛 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;destination=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
 X02810,2,빛 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,빛유소울=2;무소울1,while_on_field,high,
-X02811,1,아군핸드 암흑속성 유닛 1과 종족이 동일한 아군필드 암흑유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 암흑속성 유닛 1; 동일 종족,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02811,1,아군핸드 암흑속성 유닛 1과 종족이 동일한 아군필드 암흑유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 암흑속성 유닛 1; 동일 종족,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02811,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02811,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02812,1,아군핸드 불속성 유닛 1과 종족이 동일한 아군필드 불유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 불속성 유닛 1; 동일 종족,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02812,1,아군핸드 불속성 유닛 1과 종족이 동일한 아군필드 불유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 불속성 유닛 1; 동일 종족,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02812,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02812,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02813,1,아군핸드 물속성 유닛 1과 종족이 동일한 아군필드 물유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 물속성 유닛 1; 동일 종족,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02813,1,아군핸드 물속성 유닛 1과 종족이 동일한 아군필드 물유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 물속성 유닛 1; 동일 종족,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02813,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02813,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02814,1,아군핸드 숲속성 유닛 1과 종족이 동일한 아군필드 숲유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 숲속성 유닛 1; 동일 종족,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02814,1,아군핸드 숲속성 유닛 1과 종족이 동일한 아군필드 숲유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 숲속성 유닛 1; 동일 종족,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02814,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02814,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02815,1,아군핸드 금속속성 유닛 1과 소속이 동일한 아군필드 금속유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 금속속성 유닛 1; 동일 소속,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02815,1,아군핸드 금속속성 유닛 1과 소속이 동일한 아군필드 금속유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 금속속성 유닛 1; 동일 소속,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02815,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02815,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02816,1,아군핸드 대지속성 유닛 1과 종족이 동일한 아군필드 대지유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 대지속성 유닛 1; 동일 종족,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02816,1,아군핸드 대지속성 유닛 1과 종족이 동일한 아군필드 대지유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 대지속성 유닛 1; 동일 종족,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02816,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02816,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
-X02817,1,아군핸드 빛속성 유닛 1과 소속이 동일한 아군필드 빛유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 빛속성 유닛 1; 동일 소속,,all_allies,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준
+X02817,1,아군핸드 빛속성 유닛 1과 소속이 동일한 아군필드 빛유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 빛속성 유닛 1; 동일 소속,,other,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 핸드 유닛 기준; 대상은 아군 핸드의 지정 속성 유닛 1과 종족/소속이 같은 아군 필드 유닛 전체로 한정; all_allies 전체로 확대하지 않음
 X02817,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02817,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02818,1,"암흑유소울2, 대지유소울1, 무소울2",passive,,,own_player,generate_soul,암흑유소울2;대지유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
