@@ -58,17 +58,22 @@ X02787,2,1무소울+2유소울(불1+빛1)을 얻을 수 있는 듀얼지형입�
 X02788,1,소울 코스트마다 암흑 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=암흑유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02788,2,"아군 암흑 유닛 1, 2, 3 체력 -코인이 각각 하나씩 감소된다",on_soul_cost,"아군 암흑 유닛 1,2,3",,all_allies,other,체력-코인 각각 -1,persistent,low,체력-코인 용어 의미 미확정
 X02789,1,소울 코스트마다 불 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=불유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02789,2,"아군 불속성 유닛 1, 2는 AP+1",turn_start,"공격턴;아군 불속성 유닛 1,2",,all_allies,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02789,2,아군 불속성 유닛 1,turn_start,,,ally_field_unit_1,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02789,3,2는 AP+1.,turn_start,,,ally_field_unit_2,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02790,1,소울 코스트마다 물 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=물유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02790,2,"적군 유닛 1, 2는 AP-1",turn_start,"공격턴;적군 유닛 1,2",,all_enemies,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02790,2,적군 유닛 1,turn_start,,,enemy_field_unit_1,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02790,3,2는 AP-1.,turn_start,,,enemy_field_unit_2,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02791,1,소울 코스트마다 숲 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=숲유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02791,2,"아군 숲속성 유닛 1, 2는 HP+1",turn_start,"공격턴;아군 숲속성 유닛 1,2",,all_allies,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02791,2,아군 숲속성 유닛 1,turn_start,,,ally_field_unit_1,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02791,3,2는 HP+1.,turn_start,,,ally_field_unit_2,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02792,1,소울 코스트마다 금속 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=금속유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02792,2,"적군 유닛 1의 AP, DP-1",turn_start,공격턴;적군 유닛 1,,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02793,1,소울 코스트마다 대지 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=대지유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02793,2,아군 대지 유닛 1의 코인수는 1증가,turn_start,아군 대지 유닛 1,,ally_field_unit_1,modify_coin,coin_count=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02794,1,소울 코스트마다 빛 유소울 1을 소각하고,on_soul_cost,,,own_player,remove_soul,type=빛유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02794,2,"아군 빛속성 유닛 1, 2, 3 코인율+10%",turn_start,"아군 빛속성 유닛 1,2,3",,all_allies,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; -코인만 보유하면 -10%
+X02794,2,아군 빛속성 유닛 1,turn_start,,,ally_field_unit_1,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02794,3,2,turn_start,,,ally_field_unit_2,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02794,4,3 코인율+10%,turn_start,,,ally_field_unit_3,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02795,1,8주년 이벤트의 미션1을 완료하면 받을 수 있습니다,passive,,,self,none,,,high,획득 조건 정보
 X02796,1,"암흑유소울2, 불유소울1, 무소울2",passive,,,own_player,generate_soul,암흑유소울2;불유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
 X02797,1,"불유소울2, 물유소울1, 무소울2",passive,,,own_player,generate_soul,불유소울2;물유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
@@ -121,30 +126,35 @@ X02822,1,"금속유소울2, 빛유소울1, 무소울2",passive,,,own_player,gene
 X02823,1,"대지유소울2, 물유소울1, 무소울2",passive,,,own_player,generate_soul,대지유소울2;물유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
 X02824,1,"빛유소울2, 숲유소울1, 무소울2",passive,,,own_player,generate_soul,빛유소울2;숲유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
 X02825,1,소울코스트시 암흑유소울 1 소각,on_soul_cost,,,own_player,remove_soul,type=암흑유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02825,2,아군 암흑유닛 1의 공격-코인 1감소,turn_start,공격턴;아군 암흑유닛 1,,ally_field_unit_1,other,공격-코인=-1,persistent,low,공격-코인 용어 의미 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02825,3,"아군 암흑유닛 1,2의 체력-코인 1 감소",turn_start,"방어턴;아군 암흑유닛 1,2",,all_allies,other,체력-코인=-1,persistent,low,체력-코인 용어 의미 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02825,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
-X02825,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
+X02825,2,아군 암흑유닛 1의 공격-코인 1감소,on_attack,,,ally_field_unit_1,other,공격-코인=-1,persistent,low,공격-코인 용어 의미 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02825,3,아군 암흑유닛 1,on_defend,,,ally_field_unit_1,other,체력-코인=-1,persistent,low,체력-코인 용어 의미 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02825,4,2의 체력-코인 1 감소,on_defend,,,ally_field_unit_2,other,체력-코인=-1,persistent,low,체력-코인 용어 의미 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02825,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02825,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02826,1,소울코스트시 불유소울 1을 소각,on_soul_cost,,,own_player,remove_soul,type=불유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02826,2,"불속성 유닛 1,2의 AP+1",turn_start,"공격턴;아군 불속성 유닛 1,2",,all_allies,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02826,3,불속성 유닛 1의 DP+1,turn_start,방어턴;아군 불속성 유닛 1,,ally_field_unit_1,modify_stats,dp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02826,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
-X02826,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
+X02826,2,불속성 유닛 1,on_attack,,,ally_field_unit_1,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02826,3,2의 AP+1.,on_attack,,,ally_field_unit_2,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02826,4,불속성 유닛 1의 DP+1,on_defend,,,ally_field_unit_1,modify_stats,dp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02826,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02826,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02827,1,소울코스트시 물유소울 1을 소각,on_soul_cost,,,own_player,remove_soul,type=물유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02827,2,적 필드 유닛 1의 DP-1,turn_start,공격턴;적 필드 유닛 1,,enemy_field_unit_1,modify_stats,dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02827,3,"적 필드 유닛 1,2의 AP-1",turn_start,"방어턴;적 필드 유닛 1,2",,all_enemies,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02827,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
-X02827,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
+X02827,2,적 필드 유닛 1의 DP-1,on_attack,,,enemy_field_unit_1,modify_stats,dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02827,3,적 필드 유닛 1,on_defend,,,enemy_field_unit_1,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02827,4,2의 AP-1.,on_defend,,,enemy_field_unit_2,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02827,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02827,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02828,1,소울코스트시 숲유소울 1을 소각,on_soul_cost,,,own_player,remove_soul,type=숲유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02828,2,아군 숲속성 유닛 1의 AP+1,turn_start,공격턴;아군 숲속성 유닛 1,,ally_field_unit_1,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02828,3,"아군 숲속성 유닛 1,2의 HP+1",turn_start,"방어턴;아군 숲속성 유닛 1,2",,all_allies,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02828,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
-X02828,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
+X02828,2,아군 숲속성 유닛 1의 AP+1,on_attack,,,ally_field_unit_1,modify_stats,ap=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02828,3,아군 숲속성 유닛 1,on_defend,,,ally_field_unit_1,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02828,4,2의 HP+1.,on_defend,,,ally_field_unit_2,modify_stats,hp=+1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02828,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02828,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02829,1,소울코스트시 금속유소울 1 소각,on_soul_cost,,,own_player,remove_soul,type=금속유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02829,2,"적 필드 유닛 1,2의 DP-1",turn_start,"공격턴;적 필드 유닛 1,2",,all_enemies,modify_stats,dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02829,3,적 필드 유닛 1의 AP-1,turn_start,방어턴;적 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02829,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
-X02829,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
+X02829,2,적 필드 유닛 1,on_attack,,,enemy_field_unit_1,modify_stats,dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02829,3,2의 DP-1.,on_attack,,,enemy_field_unit_2,modify_stats,dp=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02829,4,적 필드 유닛 1의 AP-1,on_defend,,,enemy_field_unit_1,modify_stats,ap=-1,persistent,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02829,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02829,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02830,1,소울코스트시 대지유소울 1 소각,on_soul_cost,,,own_player,remove_soul,type=대지유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02830,2,"아군 필드 대지속성 유닛 1의 +코인인 AC, HC+1",on_soul_cost,아군 필드 대지속성 유닛 1,,ally_field_unit_1,other,AC=+1;HC=+1,persistent,low,AC/HC 뜻 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02830,3,"코인수치가1이면 AC, HC+2",on_soul_cost,아군 필드 대지속성 유닛 1; 코인수치=1,,ally_field_unit_1,other,AC=+2;HC=+2,persistent,low,AC/HC 뜻 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
@@ -210,7 +220,7 @@ X02847,2,"소울코스트시 아군 백필드 생성 / 유소울이 없으면,",
 X02847,3,아군 LP가 / 5이상이고 남은 LP가 1이상이 / 면 LP를 1 감소시킨 후,on_soul_cost,아군 LP ≥ 5; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,
 X02848,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
 X02848,2,"2LP와 2무소울을 소모하여, 백필드에 소환할 수 있는 특수지형입니다",activated,백필드에 소환시,2LP+2무소울,ally_backfield_terrain,summon_rule,destination=백필드,instant,high,
-X02848,3,에카마엘과 관련하여 특별한 효과를 발휘합니다,passive,,,ally_backfield_terrain,none,,while_on_field,low,세부 효과가 원문에 설명되지 않음
+X02848,3,에카마엘과 관련하여 특별한 효과를 발휘합니다,passive,,,ally_backfield_terrain,other,에카마엘 관련 특수 효과(세부 동작 미기재),while_on_field,low,원문은 특별한 효과가 있다고 명시하지만 구체 동작을 설명하지 않음
 X02849,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,히어로 카운터 삭제 operation enum 없음
 X02849,2,암흑 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=암흑유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02850,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,히어로 카운터 삭제 operation enum 없음
