@@ -1,0 +1,36 @@
+"effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
+X03800,1,레벨 차이만큼 아군 유닛 / 각각의 AP 증가.,activated,비교 대상=적군 필드 유닛 1,,all_allies,modify_stats,ap=레벨 차이,persistent,medium,레벨 차이의 부호 및 적군 1보다 높은 아군의 처리 방식은 원문에 없음
+X03801,1,"적군 전체 자신의 슬롯수로 / DP 감소,",activated,각 적군 유닛 자신의 슬롯 번호,,all_enemies,modify_stats,dp=-(각 대상 슬롯 번호),persistent,high,
+X03801,2,아군 전체 자신의 / 슬롯수로 DP 증가.,activated,각 아군 유닛 자신의 슬롯 번호,,all_allies,modify_stats,dp=+(각 대상 슬롯 번호),persistent,high,
+X03802,1,행동불능상태가 된다.,activated,적군 필드 맨 뒤 유닛,,last_enemy_field_unit,apply_status,status=행동불능,n_turns:1,high,지속시간 별도 표기 없음: 해당 턴만 적용
+X03803,1,3Lv 이상의 / 유닛수로 적군 전체 공방체 / 를 나눈다.(올림),activated,나눗셈 기준=적군 필드 3레벨 이상 유닛 수,,all_enemies,set_stats,ap=ceil(현재 AP/3레벨 이상 유닛 수);dp=ceil(현재 DP/3레벨 이상 유닛 수);hp=ceil(현재 HP/3레벨 이상 유닛 수),persistent,medium,각 유닛 공방체를 해당 유닛 수로 나누는 것으로 해석
+X03804,1,"아군적군 필드 유닛 전체의 / 합이 홀수면 아군 전체 / 코인 50% 증가,",activated,아군·적군 필드 유닛 수 합이 홀수,,all_allies,modify_coin,coin=+50%,persistent,low,코인 수 자체의 50%인지 코인 확률인지 원문만으로 불명확
+X03804,2,짝수면 / 적군 전체 코인 50% 감소.,activated,아군·적군 필드 유닛 수 합이 짝수,,all_enemies,modify_coin,coin=-50%,persistent,low,코인 수 자체의 50%인지 코인 확률인지 원문만으로 불명확
+X03805,1,각자의 소각장 / 맨 아래부터의 마법 카드 / 와차례대로 교체된다.,activated,아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응,,other,other,action=각 진영 핸드 지형 카드를 해당 진영 소각장 맨 아래부터 마법 카드와 교체,instant,low,"교체가 카드 이동/서로 교환 중 어느 방식인지, 소각장 마법이 없거나 수가 부족할 때 처리 불명확"
+X03806,1,아군 유닛 전체 레벨 합으 / 로 적군 첫번째 유닛부터 / 공/방/체 단계별 데미지.,activated,피해량=아군 필드 유닛 전체 레벨 합;적군 1부터 순서대로,,all_enemies,deal_damage,damage=아군 필드 유닛 레벨 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해의 세부 산식 및 중단 조건은 원문에 없음
+X03806,2,아군 유닛 각각 자신 속성 / 의 1레벨이 된다.,activated,아군 필드 유닛 전체,,all_allies,modify_level,level=1;affiliation=각 유닛 자신의 속성,persistent,low,레벨을 1로 설정하는 것 외에 카드 자체/종족 변경 여부는 불명확
+X03807,1,아군 맨 뒤 유닛의 킬수와 / 레벨이 같으면 HP에 +부여,activated,아군 필드 맨 뒤 유닛의 킬 수=해당 유닛 레벨,,last_ally_field_unit,modify_stats,hp=+,persistent,low,HP 증가 동작은 명시되어 있으나 증가 수치는 원문에 없음
+X03808,1,자신 핸드의 유닛 수만큼 / HP가 감소한다.,activated,각 유닛 소유자의 핸드 유닛 수,,other,modify_stats,hp=-(각 소유자 핸드 유닛 수),persistent,medium,아군·적군 필드 전체에 각 소유자의 핸드 유닛 수를 적용
+X03809,1,"적 필드 최고 레벨 유닛1 / 이 7레벨 이상이면 스켈 / 톤으로 교체,",activated,적군 필드 최고 레벨 유닛 1의 레벨≥7,,enemy_field_unit_1,transform_card,card=스켈톤,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
+X03809,2,6레벨 이하 / 면 그레이브가드로 교체.,activated,적군 필드 최고 레벨 유닛 1의 레벨≤6,,enemy_field_unit_1,transform_card,card=그레이브가드,persistent,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선
+X03810,1,적 필드 유닛 수x2만큼 아 / 군 필드 유닛1의 AP / HP가 / 증가하고,activated,증가량=적군 필드 유닛 수×2,,ally_field_unit_1,modify_stats,ap=+(적군 필드 유닛 수×2);hp=+(적군 필드 유닛 수×2),persistent,high,
+X03810,2,적 필드 유닛 전 / 체 각각 HP 2 데미지.,activated,적군 필드 유닛 전체,,all_enemies,deal_damage,hp_damage=2,instant,high,
+X03811,1,적 필드 빈공간이 2이상이 / 면 적 필드 유닛1을 덱으로 / 보내고,activated,적군 필드 빈 공간 수≥2,,enemy_field_unit_1,move_card,destination=적군 덱,instant,high,
+X03811,2,"아군 필드 다음 위 / 치에 ""환상용소환""을 생성.",activated,적군 필드 빈 공간 수≥2,,own_player,create_card,card=환상용소환;destination=아군 필드 다음 위치,instant,high,다음 위치 소환
+X03812,1,적 필드 유닛 전체 각각 자 / 신의 이름수와 이름부족수 / (6-이름수) 중 큰 수치만큼 / AP 감소 후,activated,"감소량=max(각 유닛 이름 글자 수, 6-각 유닛 이름 글자 수)",,all_enemies,modify_stats,"ap=-max(이름수,6-이름수)",persistent,medium,
+X03812,2,감소 수치 절반 / (올림)만큼 DP도 감소.,activated,"감소량=앞 단계 AP 감소량의 절반, 올림",,all_enemies,modify_stats,dp=-ceil(AP 감소량/2),persistent,high,
+X03813,1,아군 필드 유닛1 AP만큼 적 / 필드 유닛1에게 HP 데미지.,activated,피해량=아군 필드 유닛 1의 AP,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 유닛 1 AP,instant,high,
+X03813,2,아군 필드 유닛2 AP만큼 적 / 필드 유닛2에게 HP 데미지.,activated,피해량=아군 필드 유닛 2의 AP,,enemy_field_unit_2,deal_damage,hp_damage=아군 필드 유닛 2 AP,instant,high,
+X03814,1,"적 필드 유닛1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,destroy,,instant,high,아군 최고 레벨 유닛과 동시에 파괴
+X03814,2,2와,activated,적군 필드 유닛 2,,enemy_field_unit_2,destroy,,instant,high,아군 최고 레벨 유닛과 동시에 파괴
+X03814,3,아군 필 / 드 최고레벨 유닛1을 함께 / 파괴한다.,activated,아군 필드 최고 레벨 유닛 1,,ally_field_unit_1,destroy,,instant,high,적군 1·2와 동시에 파괴; 최고 레벨 동률이면 앞쪽 우선
+X03815,1,적 필드 최고 AP 유닛1의 / AP를 절반(올림)으로 감소 / 후,activated,적군 필드 최고 AP 유닛 1,,enemy_field_unit_1,set_stats,ap=ceil(현재 AP/2),persistent,high,최고 AP 동률이면 앞쪽 유닛 우선
+X03815,2,감소 수치만큼 아군 핸 / 드와 필드 유닛 전체의 AP / HP를 증가.,activated,증가량=앞 단계에서 감소한 AP 수치,,other,modify_stats,ap=+(감소한 AP 수치);hp=+(감소한 AP 수치),persistent,medium,아군 핸드·필드 유닛 전체 대상
+X03816,1,아군 필드 전체 유닛의 - / 코인을 제거하고,activated,아군 필드 전체 유닛의 음수 코인,,all_allies,modify_coin,coin_symbol=remove_negative,instant,medium,음수 코인 기호만 제거하는 것으로 해석
+X03816,2,다음 / 위치에 다크조커 1 생성.,activated,음수 코인이 제거된 경우,,own_player,create_card,card=다크조커;destination=다음 위치,instant,high,음수 코인 제거 시에만 발동;다음 위치 소환
+X03817,1,적군 마법 1을 필드 맨뒤로 / 이동시키고,activated,적군 필드 마법 1,,slot_card,move_card,destination=적군 필드 맨 뒤,instant,medium,대상이 적군 필드 마법 1로 제한됨
+X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,transform_card,card=적군 핸드 유닛 1;replace=적군 필드 마법 1,instant,low,필드 마법 1과 핸드 유닛 1을 교체하는 것으로 분류;두 카드의 위치 처리 세부 방식은 미확정
+X03818,1,3턴 동안 중급저주상태 / 를 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=중급저주;coin_probability=-30%,n_turns:3,high,부가설명: 코인확률 30퍼센트 감소
+X03819,1,적 필드 2레벨 이하 유닛1 / 파괴 후,activated,적군 필드 유닛 1의 레벨≤2,,enemy_field_unit_1,destroy,,instant,high,
+X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,,instant,low,'다음 유닛'의 슬롯 재지정 및 비교 기준 레벨은 원문상 모호
+X03819,3,파괴수만큼 아군 킬수 증가,activated,증가량=이번 효과로 파괴한 적군 유닛 수,,other,other,kill_count=+(파괴한 적군 유닛 수),instant,low,킬 수 증가가 아군 필드 유닛별인지 플레이어 집계인지 불명확
