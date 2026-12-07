@@ -28,7 +28,7 @@ X03477,1,코인이 적은 쪽은 / 행동불능이된다.,activated,아군·적�
 X03478,1,HP에 *를 부여한다.,activated,아군 아이템 장착 유닛,,all_allies,set_symbol,hp=*,persistent,medium,복합. HP에 * 기호를 부여
 X03479,1,적군 유닛 전체 lv 2 증가,activated,,,all_enemies,modify_level,level=+2,persistent,high,
 X03479,2,AP 2 / DP 1 감소,activated,앞 단계 레벨 증가 적용 후,,all_enemies,modify_stats,ap=-2;dp=-1,persistent,high,
-X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계별 감소",activated,아이템 미착용 유닛,,other,modify_stats,sides=아군·적군;count=각각 상대 진영 유닛 수;stats=AP/DP/HP;method=단계별 감소,persistent,low,"양 진영의 대상 수와 감소량 대응 관계, 단계별 감소의 세부 산식이 원문만으로 확정되지 않음"
+X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계별 감소",activated,아이템 미착용 유닛,,other,modify_stats,sides=아군·적군;count=각각 상대 진영 유닛 수;stats=AP/DP/HP;method=단계별 감소;order=AP→DP→HP,persistent,low,"사용자 확인: 단계별 감소는 AP부터 시작해 DP, HP 순서로 진행. 각 진영의 유닛 수를 기준으로 감소하나 세부 산식은 원문에 추가 설명 없음"
 X03481,1,아군 적군 아이템 미착용 / 유니트는,activated,아이템 미착용 아군 유닛,,all_allies,set_stats,dp=각 대상 자신의 AP,persistent,high,아군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
 X03481,2,DP가 각각의 AP / 가 된다.,activated,아이템 미착용 적군 유닛,,all_enemies,set_stats,dp=각 대상 자신의 AP,persistent,high,적군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
 X03482,1,"아군 1, 2의 AP 증가",activated,,,all_allies,modify_stats,ap=+(적군 필드 유닛1 카드 이름 글자 수);slots=아군 필드 유닛1·2,persistent,medium,아군 필드 유닛 1·2에 동일 수치 적용. 이름수는 카드 이름 글자 수
