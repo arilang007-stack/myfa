@@ -65,7 +65,7 @@ X03403,1,아군 유닛 1의 킬수 로 적 유닛 1에게 HP 에 데미지,activ
 X03404,1,아군 필드 빈공간 수만큼의 적군 유닛 각각 유지비로 각각 HP감소 AP증가,activated,,,all_enemies,modify_stats,count=아군 필드 빈 공간 수;hp=-(각 대상 유지비);ap=+(각 대상 유지비),instant,medium,"대상 수가 빈 공간 수로 제한되는지, 선택 순서는 불명확"
 X03405,1,아군 핸드 빈공간 수의 적군 유닛에게 적군 핸드 빈공간 수로 HP 데미지,activated,,,all_enemies,deal_damage,count=아군 핸드 빈 공간 수;hp_damage=적군 핸드 빈 공간 수,instant,medium,대상 수 제한 및 대상 선정 순서 미기재
 X03406,1,"아군 1,2 lv 유닛 전체 행동불능",activated,레벨 1 또는 2인 아군 유닛,,all_allies,apply_status,status=행동불능;condition=레벨 1 또는 2,persistent,high,
-X03406,2,HP =* 부여,activated,앞 단계에서 행동불능 처리된 아군 유닛,,all_allies,set_symbol,hp=*;condition=레벨 1 또는 2,persistent,low,HP=* 기호의 게임 내 의미 불명확
+X03406,2,HP =* 부여,activated,앞 단계에서 행동불능 처리된 아군 유닛,,all_allies,set_symbol,hp=*;condition=레벨 1 또는 2,persistent,medium,"* 기호가 부여된 능력치는 외부 요인으로 변동하지 않음. 공통 규칙 설명이 있는 다른 카드 원문(X02886 등)과 대조 확인. 기호 부여 효과이므로 복합 효과 기준에 따라 medium"
 X03406,3,행동불능 수 만큼 나머지 아군 유닛 전체 AP 증가,activated,앞 단계에서 행동불능 처리된 유닛 수,,all_allies,modify_stats,ap=+(행동불능 처리된 유닛 수);exclude=앞 단계 대상,persistent,high,
 X03407,1,다른 능력 아군 적군 유닛 전체 HP 데미지,activated,,,other,deal_damage,damage=아군 유닛1과 다른 능력인 아군·적군 유닛 수;targets=아군 유닛1과 다른 능력의 아군·적군 유닛 전체,instant,medium,"원문 구조상 아군 유닛1과 능력이 다른 양측 유닛 수를 피해량으로 삼고, 그 조건에 해당하는 양측 유닛 전체에 HP 피해를 적용하는 해석. 세부 능력 비교 기준은 추가 확인 여지 있음"
 X03408,1,아군 유닛 전체 자신의 유지비 만큼 각각 HP 증가,activated,,,all_allies,modify_stats,hp=+(각 유닛 자신의 유지비),instant,high,
