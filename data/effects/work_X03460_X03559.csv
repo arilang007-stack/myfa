@@ -122,7 +122,7 @@ X03539,2,아군 필드 맨 / 뒤로 이동.,activated,앞 단계 행동불능 �
 X03540,1,적 핸드 공격턴 마법 모두 / 방어턴 마법으로 시점변경 / 되고,activated,,,other,other,target=적 핸드 공격턴 마법 전체;timing=방어턴으로 변경,persistent,medium,적 핸드의 공격턴 마법 전체를 방어턴 마법으로 시점 변경. 전용 operation이 없어 other로 보류
 X03540,2,무소울 1개씩 증가.,activated,앞 단계의 시점 변경 대상,,other,other,무소울=+1;target=앞 단계에서 시점 변경한 마법 각각,persistent,medium,"시점 변경된 마법별 무소울 증가로 읽히나, 카드 비용·유지비·플레이어 자원 중 무엇인지 원문만으로 확정 불가. modify_upkeep로 확정하지 않음"
 X03541,1,아군 1 AP/HP 증가,activated,,,ally_field_unit_1,modify_stats,ap=+(적 필드 마법1 이름 글자 수);hp=+(적 필드 마법1 이름 글자 수),persistent,high,
-X03542,1,아군 핸드 카드수 이상 레 / 벨 적 핸드 유닛은 AP=*0/ / HP=1,activated,적 핸드 유닛 레벨 ≥ 아군 핸드 카드 수,,enemy_hand_unit_one,set_stats,ap=*0;hp=1;target=조건을 만족하는 적 핸드 유닛 전체,persistent,medium,AP=*0의 기호와 수치 조합은 원문 그대로 보존
+X03542,1,아군 핸드 카드수 이상 레 / 벨 적 핸드 유닛은 AP=*0/ / HP=1,activated,적 핸드 유닛 레벨 ≥ 아군 핸드 카드 수,,other,set_stats,ap=*0;hp=1;target=조건을 만족하는 적 핸드 유닛 전체,persistent,medium,조건을 만족하는 적 핸드 유닛 전체에 AP=*0 및 HP=1 적용. 허용 target에 적 핸드 유닛 전체 값이 없어 other 사용; AP=*0 표기는 원문 그대로 보존
 X03542,2,1레벨 증가 후,activated,적군 핸드 유닛 없음,,other,modify_level,level=+1;target=원문에서 주어 생략,persistent,medium,적 핸드에 유닛이 없을 때 어떤 카드의 레벨을 올리는지 원문에서 주어가 생략되어 미확정
 X03542,3,아군 핸 / 드 1번 슬롯으로 이동.,activated,적군 핸드 유닛 없음;앞 단계 레벨 증가 후,,other,move_card,from=앞 단계에서 레벨 증가한 카드(대상 미확정);to=아군 핸드 1번 슬롯,instant,low,이동 대상 카드가 원문상 명확하지 않아 보류
 X03543,1,"아군 적군 유닛 각자 자신 / 의 유소울만큼 무소울이 증 / 가하고,",activated,,,other,modify_upkeep,upkeep=+(각 유닛 자신의 유소울 수);sides=아군·적군 필드 유닛,persistent,medium,유닛별 자신의 유소울 수만큼 무소울 증가로 잠정 해석. 부가설명은 증가된 레벨이 다음 턴 소울코스트 전에 원상복구된다고 적어 효과문과 자원 용어가 불일치
