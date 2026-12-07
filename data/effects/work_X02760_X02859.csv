@@ -168,52 +168,52 @@ X02830,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_so
 X02830,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02832,1,에카마엘 지형은 에카마엘 상태나 마법의 대상이 됩니다,passive,,,ally_backfield_terrain,other,에카마엘 상태 또는 마법의 대상 지정 가능,while_on_field,medium,에카마엘 지형의 대상 지정 규칙으로 게임 내 유효 대상 범위를 변경; 기존 세부 operation enum 없음
 X02833,1,소울코스트시 암흑유소울 1 소각한 후,on_soul_cost,,,own_player,remove_soul,type=암흑유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02833,2,블랙랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=블랙랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02833,2,블랙랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=블랙랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02833,3,아군 블랙랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,블랙랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02834,1,소울코스트시 불유소울 1을 소각한 후,on_soul_cost,,,own_player,remove_soul,type=불유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02834,2,레드랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=레드랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02834,2,레드랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=레드랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02834,3,아군 레드랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,레드랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02835,1,소울코스트시 물유소울 1을 소각한 후,on_soul_cost,,,own_player,remove_soul,type=물유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02835,2,블루랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=블루랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02835,2,블루랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=블루랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02835,3,아군 블루랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,블루랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02836,1,소울코스트시 숲유소울 1을 소각한 후,on_soul_cost,,,own_player,remove_soul,type=숲유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02836,2,그린랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=그린랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02836,2,그린랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=그린랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02836,3,아군 그린랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,그린랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02837,1,소울코스트시 금속유소울 1 소각한 후,on_soul_cost,,,own_player,remove_soul,type=금속유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02837,2,실버랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=실버랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02837,2,실버랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=실버랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02837,3,아군 실버랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,실버랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02838,1,소울코스트시 대지유소울 1 소각한 후,on_soul_cost,,,own_player,remove_soul,type=대지유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02838,2,브라운랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=브라운랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02838,2,브라운랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=브라운랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02838,3,아군 브라운랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,브라운랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02839,1,소울코스트시 빛유소울 1을 소각한 후,on_soul_cost,,,own_player,remove_soul,type=빛유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02839,2,골드랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=골드랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02839,2,골드랜드 히어로 포인트를 1 증가시킨다,on_soul_cost,,,own_player,other,hero_point=골드랜드;value=+1,permanent,medium,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02839,3,아군 골드랜드 히어로 포인트 30이면 자신을 생성 무소울이 1인 일반지형으로 변경한다,on_soul_cost,골드랜드 히어로 포인트=30,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,히어로 포인트 30 도달 시 전환; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02840,1,아군 백필드 생성 유소울이 모두 암흑소울이면 다음턴에 암흑소울을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,own_player,generate_soul,type=암흑유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02840,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02840,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02840,3,아군 LP를 1 감소시킨 후,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02840,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 암흑유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02841,1,아군 백필드 생성 유소울이 모두 / 불소울이면 다음턴에 불소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 불유소울,,own_player,generate_soul,type=불유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02841,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02841,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02841,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 불유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02841,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 불유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02842,1,아군 백필드 생성 유소울이 모두 / 물소울이면 다음턴에 물소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 물유소울,,own_player,generate_soul,type=물유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02842,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02842,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02842,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 물유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02842,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 물유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02843,1,아군 백필드 생성 유소울이 모두 / 숲소울이면 다음턴에 숲소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 숲유소울,,own_player,generate_soul,type=숲유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02843,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02843,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02843,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 숲유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02843,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 숲유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02844,1,아군 백필드 생성 유소울이 모두 / 금속소울이면 다음턴에 금속소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,generate_soul,type=금속유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02844,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02844,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02844,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02844,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 금속유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02845,1,아군 백필드 생성 유소울이 모두 / 대지소울이면 다음턴에 대지소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,generate_soul,type=대지유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02845,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02845,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02845,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02845,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 대지유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02846,1,아군 백필드 생성 유소울이 모두 / 빛소울이면 다음턴에 빛소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 빛유소울,,own_player,generate_soul,type=빛유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02846,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류.
+X02846,2,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,other,life=-1,instant,medium,실제 플레이어 라이프 감소이며 LP(Land Point)와 별개 자원. modify_life 허용값 후보로 주석 보류. 사용자 확정: 플레이어 라이프 -1이며 LP(Land Point)와 별개 자원임.
 X02846,3,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 빛유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02846,4,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 빛유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
 X02847,1,아군 필드 무 / 속성 유닛 1인 AP/HP 1 증가.,on_soul_cost,아군 백필드 생성 유소울 없음,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음; 무속성 유닛 1 대상
@@ -222,37 +222,37 @@ X02847,3,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 LP 
 X02848,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
 X02848,2,"2LP와 2무소울을 소모하여, 백필드에 소환할 수 있는 특수지형입니다",activated,백필드에 소환시,2LP+2무소울,ally_backfield_terrain,summon_rule,destination=백필드,instant,high,
 X02848,3,에카마엘과 관련하여 특별한 효과를 발휘합니다,passive,,,ally_backfield_terrain,other,에카마엘 관련 특수 효과(세부 동작 미기재),while_on_field,low,원문은 특별한 효과가 있다고만 명시하고 세부 동작은 설명하지 않음. 추측하지 않고 주석 보류.
-X02849,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02849,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02849,2,암흑 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=암흑유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02850,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02850,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02850,2,불 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=불유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02851,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02851,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02851,2,물 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=물유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02852,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02852,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02852,2,숲 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=숲유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02853,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02853,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02853,2,금속 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=금속유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02854,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02854,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02854,2,대지 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=대지유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02855,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류.
+X02855,1,발동시 상대가 보유한 히어로 카운터를 모두 삭제한 후,activated,,,enemy_player,other,hero_counter=0;count=all,instant,low,상대 히어로 카운터 전체 삭제. 전용 operation remove_hero_counter 허용값 후보로 주석 보류. 사용자 확정: 상대가 보유한 종류와 관계없는 모든 히어로 카운터를 삭제함.
 X02855,2,빛 유소울 2만 생성하는 지형으로 교체한다,activated,,,ally_backfield_terrain,transform_card,card=소울 생성 지형;generate_soul=빛유소울2,permanent,medium,변환 후 매직랜드 기능 삭제; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02856,1,"아군 필드 유닛 1,",unknown,발동 시점 원문 미기재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,low,다크아레아(3카운터); 발동 시점 미기재
 X02856,2,2의 AP/HP를 / 1증가시키고,unknown,발동 시점 원문 미기재,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,persistent,low,다크아레아(3카운터); 발동 시점 미기재
-X02856,3,다크아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=다크아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02856,3,다크아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=다크아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02856,4,아군 Lp를 1감소시키고,unknown,아군 남은 LP ≥ 1; area counter=3,,own_player,modify_lp,lp=-1,instant,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02856,5,아군 백필드 [스컬시티]1을 [해골도시]1로 변경시킨다,unknown,아군 남은 LP ≥ 1; area counter=3,,ally_backfield_terrain,transform_card,from=[스컬시티]1;to=[해골도시]1,permanent,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02857,1,"아군 필드 유닛 1,",unknown,발동 시점 원문 미기재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,low,파이어아레아(3카운터); 발동 시점 미기재
 X02857,2,2의 AP/HP를 / 1증가시키고,unknown,발동 시점 원문 미기재,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,persistent,low,파이어아레아(3카운터); 발동 시점 미기재
-X02857,3,파이어아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=파이어아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02857,3,파이어아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=파이어아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02857,4,아군 Lp를 1감소시키고,unknown,아군 남은 LP ≥ 1; area counter=3,,own_player,modify_lp,lp=-1,instant,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02857,5,아군 백필드 [강자의왕국]1을 [고블린왕국]1로 변경시킨다,unknown,아군 남은 LP ≥ 1; area counter=3,,ally_backfield_terrain,transform_card,from=[강자의왕국]1;to=[고블린왕국]1,permanent,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02858,1,"아군 필드 유닛 1,",unknown,발동 시점 원문 미기재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,low,워터아레아(3카운터); 발동 시점 미기재
 X02858,2,2의 AP/HP를 / 1증가시키고,unknown,발동 시점 원문 미기재,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,persistent,low,워터아레아(3카운터); 발동 시점 미기재
-X02858,3,워터아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=워터아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02858,3,워터아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=워터아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02858,4,아군 Lp를 1감소시키고,unknown,아군 남은 LP ≥ 1; area counter=3,,own_player,modify_lp,lp=-1,instant,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02858,5,아군 백필드 [생환의도시]1을 [갑골위문명]1로 변경시킨다,unknown,아군 남은 LP ≥ 1; area counter=3,,ally_backfield_terrain,transform_card,from=[생환의도시]1;to=[갑골위문명]1,permanent,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02859,1,"아군 필드 유닛 1,",unknown,발동 시점 원문 미기재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,persistent,low,포레스아레아(3카운터); 발동 시점 미기재
 X02859,2,2의 AP/HP를 / 1증가시키고,unknown,발동 시점 원문 미기재,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,persistent,low,포레스아레아(3카운터); 발동 시점 미기재
-X02859,3,포레스아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=포레스아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류.
+X02859,3,포레스아레아 히어로 / 포인트를 1증가시킨다,unknown,발동 시점 원문 미기재,,own_player,other,hero_point=포레스아레아;value=+1,permanent,low,히어로 포인트 증감 효과는 원문에 명시됨. 전용 operation modify_hero_point 허용값 후보로 주석 보류. 사용자 확정: 히어로 포인트는 별도 수치이며 해당 히어로 포인트 +1 효과임.
 X02859,4,아군 Lp를 1감소시키고,unknown,아군 남은 LP ≥ 1; area counter=3,,own_player,modify_lp,lp=-1,instant,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
 X02859,5,아군 백필드 [숲의안식처]1을 [세계수의그늘]1로 변경시킨다,unknown,아군 남은 LP ≥ 1; area counter=3,,ally_backfield_terrain,transform_card,from=[숲의안식처]1;to=[세계수의그늘]1,permanent,medium,3카운터 발동 조건은 지형의 괄호 표기에서 해석
