@@ -10,7 +10,7 @@ X03885,1,이름수가 일치하면 해당 슬 / 롯의 지형 카드를 적군 �
 X03886,1,야수화 상태를 3턴 / 간 부여한다.,activated,양 진영 필드 장비/마법 능력 유닛 전체,,other,apply_status,status=야수화;ability=야수능력으로 변경,n_turns:3,high,부가설명: 야수능력으로 변경
 X03887,1,아군 핸드 1 파괴 후,activated,아군 핸드 카드 1,,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,
 X03887,2,조건에 따라 Lv1 또는 / Lv6 유닛을 다음 위치에 / 소환시킨다.,activated,비공개 소환 조건에 따라 레벨 1 또는 6,,own_player,create_card,card=유닛;level=1 or 6;destination=다음 위치,instant,low,부가설명에서 소환 조건이 비공개라고 명시;카드 종류/선택 조건 추측 금지
-X03888,1,스 / 켈톤을 다음 위치에 소환,아군·적군 각자 자기 백필드의 최다 속성 지형 수와 차순위 지형 수 차이/3,other,create_card,card=스켈톤;count=(최다 속성 지형 수-차순위 속성 지형 수)/3;destination=각자 다음 위치,instant,low,양 진영 각각 자신의 백필드 기준;소환 수의 소수 처리 및 동률 속성 처리 미확정
+X03888,1,스 / 켈톤을 다음 위치에 소환,activated,아군·적군 각자 자기 백필드의 최다 속성 지형 수와 차순위 지형 수 차이/3,,other,create_card,card=스켈톤;count=(최다 속성 지형 수-차순위 속성 지형 수)/3;destination=각자 다음 위치,instant,low,양 진영 각각 자신의 백필드 기준;소환 수의 소수 처리 및 동률 속성 처리 미확정
 X03889,1,데스상태로 소환,activated,적군 소각장 카드 중 레벨≤6;그중 최고 레벨 1,,own_player,create_card,card=적군 소각장 최고 레벨 6 이하 유닛 1;destination=아군 필드 다음 위치;status=데스,instant,medium,최고 레벨 동률이면 앞쪽 우선;다음 위치 소환
 X03890,1,"공방체,",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,set_stats,ap=대응 적군 AP;dp=대응 적군 DP;hp=대응 적군 HP,persistent,medium,각 슬롯 1:1 대응
 X03890,2,"특능,",activated,아군 필드 유닛과 같은 슬롯의 적군 유닛,,all_allies,replace_skill,skill=대응 적군 유닛 특수능력,persistent,medium,특수능력이 여러 개일 때 복수 교체 여부 미확정
