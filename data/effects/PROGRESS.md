@@ -2075,3 +2075,15 @@
 - 검수 기록: data/effects/review_X04000_X04019.md.
 - 다음 재개 지점: X04020–X04039. 전체 승인 범위 X03560–X04059 이내.
 - 브랜치 chatgpt-workspace, main 읽기 전용.
+
+## X04020–X04039 원문 의미 분류 및 8개 필수 검사 완료 (2026-12-07)
+- 승인 전체 범위 X03560–X04059 안의 다음 배치 X04020–X04039.
+- 원본 main effects_unique.csv 기준 카드 종류 20/20 마법, 인챈트 임시 제외 0.
+- 작업/결과 파일: data/effects/work_X04020_X04039.csv 및 data/effects/result_X04020_X04039.csv (33개 동작 행). 상세 검수: data/effects/review_X04020_X04039.md.
+- 필수 8개 검사: 1) 헤더·12열 33/33 통과, 2) ID 20/20·누락 0·범위 밖 0, 3) enum 오류 0, 4) duration 형식 오류·공란 0, 5) source_span 원문 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 2/33 (6.06%), 8) 원문 20개 및 33개 동작 행 의미 전수 대조 완료.
+- 추가 검사: effect_no 순번 오류 0. confidence high 16 / medium 14 / low 3.
+- 미확정: X04021 DP/HP 단계별 피해 처리 순서, X04023 '착용' 의미, X04026 HP 증가 반복 단위, X04034 DP 감소량, X04036–X04037 양 진영 target 표현, X04039 필드·핸드 통합 대상. 상세는 review 문서 및 CSV note 참조.
+- 허용값 추가 후보: 킬 카운터 설정 operation(X04024), 양 진영 필드 유닛 전체 target(X04028/X04036/X04037), 필드·핸드 통합 target(X04039).
+- 정식 effects_master.csv에는 미반영. 기존 통합 계획에 따라 검수된 배치 CSV만 저장.
+- 다음 재개 지점: X04040–X04059. 전체 승인 종료 X04059를 넘지 않는다.
+- 브랜치 chatgpt-workspace만 수정. main 읽기 전용.
