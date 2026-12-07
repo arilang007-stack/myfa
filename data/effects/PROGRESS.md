@@ -2098,3 +2098,5 @@
 - 정식 effects_master.csv에는 미반영. 기존 통합 계획에 따라 검수된 배치 CSV만 저장.
 - 승인 전체 범위 X03560–X04059 완료. 다음은 새 승인 범위 없이 진행하지 않는다.
 - 브랜치 chatgpt-workspace만 수정. main 읽기 전용.
+
+- CSV 직렬화 수정 및 최종 재검증 (2026-12-07): X04040–X04059 작업본/결과본을 다시 저장하고 GitHub 재조회. 최종 32행, 헤더·12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류/공란 0, source_span 원문 불일치 0, 긴 전체 원문 span 0, 동일 ID 중복 span 0, operation other/unknown 1/32(3.13%), effect_no 순번 오류 0. 작업본과 결과본 SHA 동일. 최종 CSV 직렬화 검증 이후에만 이 배치를 완료 처리.
