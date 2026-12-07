@@ -101,7 +101,7 @@
 - X03937: 아군 필드 마법 유닛 DP=*3, 영구 지속 문구가 없어 이번 턴만 적용.
 - X03978: 각 진영 핸드 첫 번째 마법 카드의 무소울 비용만 1로 설정하고 유소울 비용은 유지.
 - X03993: 양쪽 필드 대응 슬롯 유닛을 1:1 비교, 능력치가 다르면 양쪽 유닛 모두 행동불능.
-- 원문 main의 effects_unique.csv와 source_span 7건을 대조했다. 카드명·효과명·원문 텍스트는 변경하지 않았다.
+- 원문 main의 effects_unique.csv와 source_span 7건을 대조했다. X03626 source_span은 원문 전체 복사가 되지 않도록 `코인을 각각 1:1`로 제한했다. 카드명·효과명·원문 텍스트는 변경하지 않았다.
 - 정식 master에 7행/7 effect_id 추가. 이전 6,808행/2,369 effect_id에서 6,815행/2,376 effect_id로 변경. master 전체 12열 및 effect_id+effect_no 중복 0 확인 후 GitHub 재조회한다.
 - 코인 수 교환 및 무소울 비용 변경은 전용 허용 operation이 없어 other로 유지하고 세부 의미를 value/note에 명시했다. 허용 enum은 임의 변경하지 않았다.
 - 브랜치 chatgpt-workspace만 수정, main 읽기 전용.
