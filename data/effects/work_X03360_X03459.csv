@@ -95,7 +95,7 @@ X03423,1,아군 유닛 전체 유지비의 합으로 적군 유닛 1부터 방�
 X03424,1,적 필드마법 1파괴,activated,,,slot_card,destroy,target=적 필드 마법1,instant,high,
 X03424,2,실패시 아군 남은 불소울이 2개 이상이면 소각 후,activated,적 필드 마법 파괴 실패;아군 남은 불소울≥2,,own_player,remove_soul,soul=불소울;count=남은 불소울 전부,instant,medium,"카드 이미지 문구와 X03770의 '남은 불소울을 소각' 표현을 대조해 남은 불소울 전체 제거로 해석. 디스인첸트 재생성 예외가 적용되면 마법 성공 판정"
 X03424,3,아군 필드 유닛 1파괴,activated,,,ally_field_unit_1,destroy,target=아군 필드 유닛1,instant,medium,앞 단계 실패 후 조건부 후속 효과
-X03424,4,핸드 재생성,activated,,,other,create_card,destination=아군 핸드;source=불명확,instant,low,재생성할 카드가 원문에 특정되지 않음
+X03424,4,핸드 재생성,activated,,,own_player,create_card,card=파이어플래쉬;destination=아군 핸드,instant,medium,"사용자 확인: 실패 분기에서 아군 핸드에 재생성되는 카드는 파이어플래쉬 카드 자신"
 X03425,1,아군 필드 빈공간수만큼 적 소각장 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=아군 필드 빈 공간 수;from=적군 소각장 유닛,instant,high,
 X03425,2,소각 수만큼 아군 유닛 전체 AP가 증가한다,activated,앞 단계에서 실제 소각한 수,,all_allies,modify_stats,ap=+실제 소각 수,persistent,high,
 X03426,1,적군 카드 이름수가 짝수인 유니트는 이름수만큼 AP를 깎고,activated,,,all_enemies,modify_stats,ap=-(각 대상 카드 이름 글자 수);condition=카드 이름 글자 수 짝수,instant,high,
