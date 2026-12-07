@@ -2,7 +2,7 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 X02831,1,"아군 필드 빛속성 유닛 1,",on_soul_cost,아군 빛속성 유닛 1,,ally_field_unit_1,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02831,2,"2,",on_soul_cost,아군 빛속성 유닛 2,,ally_field_unit_2,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02831,3,3의 코인율 +10%.,on_soul_cost,아군 빛속성 유닛 3,,ally_field_unit_3,modify_coin,coin_rate=+10%,persistent,medium,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02831,4,대상 유닛이 -코인만 보유한 경우 코인율 -10%.,on_soul_cost,"아군 빛속성 유닛 1,2,3; -코인만 보유",,all_allies,modify_coin,coin_rate=-10%,persistent,medium,조건에 맞는 대상에 코인율 감소 적용; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02831,4,대상 유닛이 -코인만 보유한 경우 코인율 -10%.,on_soul_cost,"아군 빛속성 유닛 1,2,3; -코인만 보유",,other,modify_coin,coin_rate=-10%,persistent,medium,"대상은 앞서 지정된 아군 빛속성 유닛 1,2,3 중 -코인만 보유한 유닛으로 한정. all_allies로 확대하지 않음; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음"
 X02760,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,destination=백필드,instant,high,
 X02760,2,1무소울+2유소울(숲1+금속1)을 얻을 수 있는 듀얼지형입니다,passive,,,own_player,generate_soul,무소울1;숲유소울1;금속유소울1,while_on_field,high,
 X02761,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,destination=백필드,instant,high,
@@ -162,7 +162,7 @@ X02829,4,적 필드 유닛 1의 AP-1,on_defend,,,enemy_field_unit_1,modify_stats
 X02829,5,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
 X02829,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
 X02830,1,소울코스트시 대지유소울 1 소각,on_soul_cost,,,own_player,remove_soul,type=대지유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02830,2,"아군 필드 대지속성 유닛 1의 +코인인 AC, HC+1",on_soul_cost,아군 필드 대지속성 유닛 1,,ally_field_unit_1,modify_coin,AC=+1;HC=+1,persistent,low,AC/HC 뜻 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02830,2,"아군 필드 대지속성 유닛 1의 +코인인 AC, HC+1",on_soul_cost,아군 필드 대지속성 유닛 1; 코인수치 ≠ 1,,ally_field_unit_1,modify_coin,AC=+1;HC=+1,persistent,low,AC/HC 뜻 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02830,3,"코인수치가1이면 AC, HC+2",on_soul_cost,아군 필드 대지속성 유닛 1; 코인수치=1,,ally_field_unit_1,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 뜻 미확정; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02830,4,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
 X02830,5,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,high,변환 후 매직랜드 효과 종료
