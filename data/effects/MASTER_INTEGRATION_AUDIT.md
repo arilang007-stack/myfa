@@ -130,3 +130,13 @@
 - low confidence 4행은 의미 불확정으로 master 반영 보류: X04067-1, X04082-3, X04100-1, X04159-2. 세부 사유는 review_X04060_X04159.md.
 - 나머지 182행만 master에 추가. master 기존 6,815행/2,376 IDs에서 6997행/2474 IDs로 변경.
 - 원문 effects_unique.csv 및 main은 읽기만 했다. 모든 변경은 chatgpt-workspace에서만 수행.
+
+
+## X04160–X04259 2차 내부 배치 통합 (2026-12-08)
+- 원문 마법 효과 ID 100개 전부 분석, 153개 동작 행 작성. 100개 모두 마법 카드.
+- 검수: 12열/헤더, 범위 커버리지, enum, duration, source_span 원문 일치, source_span 중복, 긴 원문 복사, effect_no 연속 순번, master 충돌 검사 모두 통과.
+- other/unknown 포함 10/153=6.54%; operation other/unknown 2행으로 기준 이내.
+- low confidence 4행은 보류: X04161-1, X04164-2, X04251-1, X04251-2. X04251-3은 독립적으로 확정되어 반영. 상세 사유 review_X04160_X04259.md.
+- 결과 CSV 153행 저장, low 4행 제외한 149행만 master에 통합.
+- master 6997행/2474 IDs에서 7146행/2573 IDs로 변경.
+- main 원문은 읽기만 했으며 모든 수정은 chatgpt-workspace에서만 수행.
