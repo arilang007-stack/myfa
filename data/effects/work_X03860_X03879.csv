@@ -5,7 +5,7 @@ X03862,1,"적 필드 유닛1,",activated,감소량=적 필드 맨 뒤 유닛 HP,
 X03862,2,2 AP 감소.,activated,감소량=적 필드 맨 뒤 유닛 HP,,enemy_field_unit_2,modify_stats,ap=-(적 필드 맨 뒤 유닛 HP),persistent,high,
 X03862,3,▶ 1 : 상급생명회복,activated,아군 필드 프리스트 소속 유닛 수=1,,all_allies,apply_status,status=상급생명회복,n_turns:3,high,프리스트 소속 유닛 전체 대상
 X03862,4,2이상 : 중급생명회복,activated,아군 필드 프리스트 소속 유닛 수≥2,,all_allies,apply_status,status=중급생명회복,n_turns:3,high,프리스트 소속 유닛 전체 대상
-X03863,1,아군 적군 핸드 빈공간수로 / 이름수가 가장 긴 적 유닛 / 전체 HP 데미지.,activated,피해량=아군·적군 핸드 빈 공간 수 합;대상=이름 글자 수가 가장 긴 적군 유닛 전체,,all_enemies,deal_damage,hp_damage=아군·적군 핸드 빈 공간 수 합,instant,high,이름수 동률인 적군 유닛 모두 대상
+X03863,1,이름수가 가장 긴 적 유닛 / 전체 HP 데미지.,activated,피해량=아군·적군 핸드 빈 공간 수 합;대상=이름 글자 수가 가장 긴 적군 유닛 전체,,all_enemies,deal_damage,hp_damage=아군·적군 핸드 빈 공간 수 합,instant,high,이름수 동률인 적군 유닛 모두 대상
 X03864,1,AP=0.,activated,대상=아군 필드 마법 능력 유닛과 같은 슬롯의 적군 유닛,,all_enemies,set_stats,ap=0,persistent,high,
 X03865,1,적군 유니트 1의 HP-1,activated,적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-1,persistent,high,
 X03866,1,아군 암흑지형 5장당 1의 / 적 유닛에게 데스상태 부여,activated,대상 수=floor(아군 암흑 지형 수/5);적군 필드 앞쪽부터,,all_enemies,apply_status,status=데스;count=floor(아군 암흑 지형 수/5),n_turns:1,medium,지속시간 별도 표기 없음: 사용자 기본 규칙 1턴 적용
@@ -23,13 +23,13 @@ X03872,1,"적군 유닛 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1
 X03872,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
 X03872,3,3 에게 / 질식상태 부여.,activated,적군 필드 유닛 3,,enemy_field_unit_3,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
 X03873,1,AP와 DP=0,activated,적군 필드 유닛 레벨≥6,,all_enemies,set_stats,ap=0;dp=0,persistent,high,
-X03874,1,"적 1,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
-X03874,2,"2,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
-X03874,3,3 AP/HP / 감소시킨다.,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_3,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,1,"적 1,",activated,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,2,"2,",activated,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,3,3 AP/HP / 감소시킨다.,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_3,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
 X03875,1,"아군 1,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_1,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
 X03875,2,"2,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_2,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
 X03875,3,3 AP/HP 증가,activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_3,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
 X03876,1,DP는 AP로 각각 이전된다.,activated,아군 필드 마법 능력 유닛 전체,,all_allies,swap_stats,ap->hp;hp->dp;dp->ap,persistent,high,세 능력치를 순환 교환
-X03877,1,아군 아이템 장착 유닛과 / 대칭한 적군 유닛이 아이템 / 미장착시 각각 아군 아이템 / 레벨로 공방체 데미지,activated,대칭 슬롯의 적군 유닛이 아이템 미장착;피해량=대응 아군 아이템 레벨,,all_enemies,deal_damage,damage=대칭 아군 유닛 장착 아이템 레벨;order=AP→DP→HP,instant,medium,아군 아이템 장착 유닛과 같은 슬롯의 적군 유닛을 대상으로 해석
+X03877,1,아이템 레벨로 공방체 데미지,activated,대칭 슬롯의 적군 유닛이 아이템 미장착;피해량=대응 아군 아이템 레벨,,all_enemies,deal_damage,damage=대칭 아군 유닛 장착 아이템 레벨;order=AP→DP→HP,instant,medium,아군 아이템 장착 유닛과 같은 슬롯의 적군 유닛을 대상으로 해석
 X03878,1,스퀘어맨 으로 교체한다.,activated,적군 남은 유소울 종류 수>아군 남은 유소울 종류 수,,enemy_field_unit_1,transform_card,card=스퀘어맨,persistent,high,
 X03879,1,적군 유닛 1 HP 데미지.,activated,피해량=floor(아군 필드 유닛 1 AP/2)+floor? (아군 필드 유닛 1 HP/2),,enemy_field_unit_1,deal_damage,hp_damage=floor((아군 유닛 1 AP+아군 유닛 1 HP)/2),instant,medium,AP와 HP 합계의 절반을 내림 처리하는 것으로 해석
