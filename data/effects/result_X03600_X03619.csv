@@ -1,31 +1,33 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X03600,1,"적군 핸드의 빈공간 수만큼 / 데미지를 준다.",activated,,,last_enemy_field_unit,deal_damage,hp_damage=아군+적군 핸드 빈 공간 수,instant,medium,
-X03601,1,"아군적군 유닛 각각의 코인 / 이 없어지고",activated,,,other,modify_coin,coin=0,instant,medium,아군·적군 필드 유닛 각각의 코인을 제거
-X03601,2,"없어진 코인수 / 만큼 각각 DP가 감소된다.",activated,감소량=각 유닛 자신이 잃은 코인 수,,other,modify_stats,dp=-(각 대상의 제거된 코인 수),persistent,high,
+X03600,1,적군 핸드의 빈공간 수만큼 / 데미지를 준다.,activated,,,last_enemy_field_unit,deal_damage,hp_damage=아군+적군 핸드 빈 공간 수,instant,medium,
+X03601,1,아군적군 유닛 각각의 코인 / 이 없어지고,activated,,,other,modify_coin,coin=0,instant,medium,아군·적군 필드 유닛 각각의 코인을 제거
+X03601,2,없어진 코인수 / 만큼 각각 DP가 감소된다.,activated,감소량=각 유닛 자신이 잃은 코인 수,,other,modify_stats,dp=-(각 대상의 제거된 코인 수),persistent,high,
 X03602,1,"적군1 코인=0,",activated,,,enemy_field_unit_1,modify_coin,coin=0,instant,high,
-X03602,2,"수만큼 아군적군 다음턴 / 무소울 생성.",activated,생성량=앞 단계에서 제거한 적군 유닛 1의 코인 수,,other,generate_soul,no_soul=제거된 코인 수;when=next_turn;scope=양 진영,instant,medium,양 플레이어의 다음 턴 무소울 생성
-X03603,1,"1,2의 AP를 증가시킨다.",activated,증가량=적군 필드 전체 DP 합,,other,modify_stats,ap=+(적군 필드 전체 DP 합);target=아군 필드 유닛 1·2,persistent,high,아군 필드 유닛 1과 2의 AP를 같은 양만큼 증가
-X03604,1,"아군 1을 파괴한 후",activated,,,ally_field_unit_1,destroy,,instant,high,
-X03604,2,"아군1 / 의 DP와 같은 적군 유닛 1 / 을 아군 1의 자리에 이동시 / 킨다. 실패시 파괴.",activated,적군 유닛 1의 DP=파괴된 아군 유닛 1의 DP,,enemy_field_unit_1,move_card,destination=파괴된 아군 유닛 1의 슬롯,instant,low,실패 시 파괴되는 대상과 실패 판정의 세부 조건은 원문만으로 확정 불가
-X03605,1,"아군 적군 남은 소울 합이 / 짝수면 남은 소울합으로 적 / 전체 유닛 각각의 공/방/체 / 를 차례대로 감소시키고",activated,아군·적군 남은 소울 합이 짝수,,all_enemies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,persistent,medium,짝수 분기
-X03605,2,"홀 / 수면 아군에게 적용시킨다.",activated,아군·적군 남은 소울 합이 홀수,,all_allies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,persistent,medium,홀수 분기
-X03606,1,"필드 유 / 닛수가 각각 상대방 핸드 / 유닛 1의 레벨수가 된다.",activated,,,other,other,ally_field_unit_count=enemy_hand_unit_1.level;enemy_field_unit_count=ally_hand_unit_1.level,persistent,low,필드 유닛 수 자체를 바꾸는 실행 방식이 허용 operation에 없어 other로 보류
-X03607,1,"은 지옥행인으로 교체",activated,적군 유닛의 킬 수 > 0; HP > AP,,all_enemies,transform_card,card=지옥행인,persistent,high,능력_규칙설명에 제시된 지옥행인 원본 능력 수치와 별개로 카드 교체만 기록
-X03608,1,"데미지 / 주고",activated,적군 남은 소울=0,,other,deal_damage,damage_amount=원문 미기재,instant,low,피해 대상과 피해량이 원문에 없어 보류
-X03608,2,"레벨1 증가 후",activated,적군 남은 소울=0,,other,modify_level,level=+1,instant,low,레벨 증가 대상이 원문에 없어 보류
-X03608,3,"핸드에 / 복사.",activated,적군 남은 소울=0,,own_player,create_card,card=원본 카드;destination=hand;count=1,instant,low,복사되는 카드의 구체적 대상이 원문에 없어 원본 카드로 보류
-X03608,4,"적 남은 솔 있으면 레 / 벨수만큼의 적 유닛에게 레 / 벨수로 데미지. 적 2부터 / 데미지가 1씩 감소한다.",activated,적군 남은 소울 > 0,,enemy_field_unit_1,deal_damage,count=레벨 수;initial_damage=레벨 수;from_enemy_2_damage_step=-1,instant,low,기준이 되는 레벨의 주체와 피해량 하한은 원문에 명시되지 않음
-X03609,1,"HP 가장 높은 유닛 / 을 맨 앞으로 이동시킨다.",activated,적 필드 유닛 중 HP 최고,,all_enemies,move_card,destination=enemy_field_front,instant,high,최고 HP 동률이면 공통 대상 선택 규칙에 따라 앞쪽 우선
-X03610,1,"아군 핸드 마법수만큼 적 / 핸드 마법 무소울이 증가.",activated,증가량=아군 핸드 마법 수,,other,other,target=적 핸드 마법 전체;no_soul_cost=+아군 핸드 마법 수,persistent,medium,핸드 마법의 발동 무소울 비용 변경 전용 operation이 없어 other로 기록
-X03610,2,"적 핸드 마법수만큼 아군 / 핸드 마법 유소울 감소",activated,감소량=적 핸드 마법 수,,other,other,target=아군 핸드 마법 전체;elemental_soul_cost=-(적 핸드 마법 수),persistent,medium,카드별 속성 유소울이 감소한다는 부가설명 반영
-X03611,1,"유닛의 공/체에 복사한다.",activated,아군 유닛 레벨 < 적 핸드 유닛 최고 레벨,,all_allies,set_stats,ap=적 핸드 유닛 최고 레벨;hp=적 핸드 유닛 최고 레벨,persistent,high,조건을 만족하는 아군 필드 유닛의 AP와 HP를 같은 레벨 값으로 설정
-X03612,1,"AP를 각각 서로 바꾼다.",activated,교환 대상 수=아군 필드 유닛 수,,all_enemies,swap_stats,ap=대상 적군 유닛들끼리 서로 교환,persistent,low,어떤 순서로 어느 적군 유닛을 짝지어 교환하는지는 원문에 없음
-X03613,1,"적 장비/야수는 아군 적군 / 핸드 빈공간수만큼 데미지 / 를 입고",activated,장비 또는 야수 능력,,all_enemies,deal_damage,hp_damage=아군+적군 핸드 빈 공간 수,instant,medium,적군 장비/야수 유닛 대상
-X03613,2,"행동불능 상태가 / 된다.",activated,앞 단계 대상,,all_enemies,apply_status,status=행동불능,n_turns:1,medium,앞 단계의 적군 장비/야수 유닛에 상태 부여
-X03614,1,"아군 적군 유닛 모두 파괴.",activated,아군·적군 남은 소울 합=턴 일의 자리 수,,other,destroy,scope=아군·적군 필드 유닛 전체,instant,high,
-X03615,1,"아군 필드 카드수로 적 유 / 닛 1에 데미지를 주고",activated,피해량=아군 필드 카드 수,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 카드 수,instant,high,
-X03615,2,"아군 / 필드 빈공간수로 적 유닛 2 / 에 데미지를 준다.",activated,피해량=아군 필드 빈 공간 수,,enemy_field_unit_2,deal_damage,hp_damage=아군 필드 빈 공간 수,instant,high,
-X03616,1,"로 앞 유닛 HP를 깍는다.",activated,각 적군 유닛의 AP,,other,deal_damage,hp_damage=각 적군 유닛 자신의 AP;recipient=바로 앞 적군 필드 유닛,instant,low,각 유닛의 앞 유닛을 피해 대상으로 연결하는 규칙이 원문에 상세히 설명되지 않음
-X03617,1,"적군 / 유닛은 적 핸드 카드수만큼 / HP 데미지",activated,대상 슬롯 번호=아군 핸드 빈 공간 수 또는 아군 핸드 카드 수,,other,deal_damage,hp_damage=적군 핸드 카드 수;slots=아군 핸드 빈 공간 수 및 핸드 카드 수,instant,medium,서로 다른 두 슬롯 값이 같을 경우 중복 처리 여부는 원문에 없음
-X03618,1,"공/방/체에 기 / 호가 있으면 각자 코인수 / 만큼 AP/HP 감소시킨다.",activated,적군 유닛의 AP·DP·HP 중 하나 이상에 기호가 있음,,all_enemies,modify_stats,ap=-(자신의 코인 수);hp=-(자신의 코인 수),persistent,high,각 대상 자신의 코인 수만큼 AP와 HP 감소
-X03619,1,"적 이름수합으로 적 1부터 / 방/체 단계별 데미지",activated,대상 수=아군 필드 빈 공간 수,,enemy_field_unit_1,deal_damage,dp_hp_damage=대상 적군 유닛 이름 글자 수 합;order=DP→HP;count=아군 필드 빈 공간 수,instant,low,적 이름 수의 집계 대상과 단계별 피해 진행 순서는 원문에 추가 설명이 없어 보류
+X03602,2,수만큼 아군적군 다음턴 / 무소울 생성.,activated,생성량=앞 단계에서 제거한 적군 유닛 1의 코인 수,,other,generate_soul,no_soul=제거된 코인 수;when=next_turn;scope=양 진영,instant,medium,양 플레이어의 다음 턴 무소울 생성
+X03603,1,"아군 / 1,",activated,증가량=적군 필드 전체 DP 합,,ally_field_unit_1,modify_stats,ap=+(적군 필드 전체 DP 합),persistent,high,아군 필드 유닛 1의 AP 증가
+X03603,2,2의 AP를 증가시킨다.,activated,증가량=적군 필드 전체 DP 합,,ally_field_unit_2,modify_stats,ap=+(적군 필드 전체 DP 합),persistent,high,아군 필드 유닛 2의 AP 증가
+X03604,1,아군 1을 파괴한 후,activated,,,ally_field_unit_1,destroy,,instant,high,
+X03604,2,아군1 / 의 DP와 같은 적군 유닛 1 / 을 아군 1의 자리에 이동시 / 킨다.,activated,적군 유닛 1의 DP=파괴된 아군 유닛 1의 DP,,enemy_field_unit_1,move_card,destination=파괴된 아군 유닛 1의 슬롯,instant,low,이동 실패 조건의 구체적 판정은 원문에 없음
+X03604,3,실패시 파괴.,activated,앞 단계 이동 실패,,enemy_field_unit_1,destroy,,instant,medium,이동에 실패한 적군 유닛 1을 파괴하는 것으로 분리
+X03605,1,아군 적군 남은 소울 합이 / 짝수면 남은 소울합으로 적 / 전체 유닛 각각의 공/방/체 / 를 차례대로 감소시키고,activated,아군·적군 남은 소울 합이 짝수,,all_enemies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,persistent,medium,짝수 분기
+X03605,2,홀 / 수면 아군에게 적용시킨다.,activated,아군·적군 남은 소울 합이 홀수,,all_allies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,persistent,medium,홀수 분기
+X03606,1,필드 유 / 닛수가 각각 상대방 핸드 / 유닛 1의 레벨수가 된다.,activated,,,other,other,ally_field_unit_count=enemy_hand_unit_1.level;enemy_field_unit_count=ally_hand_unit_1.level,persistent,low,필드 유닛 수 자체를 바꾸는 실행 방식이 허용 operation에 없어 other로 보류
+X03607,1,은 지옥행인으로 교체,activated,적군 유닛의 킬 수 > 0; HP > AP,,all_enemies,transform_card,card=지옥행인,persistent,high,능력_규칙설명에 제시된 지옥행인 원본 능력 수치와 별개로 카드 교체만 기록
+X03608,1,데미지 / 주고,activated,적군 남은 소울=0,,other,deal_damage,damage_amount=원문 미기재,instant,low,피해 대상과 피해량이 원문에 없어 보류
+X03608,2,레벨1 증가 후,activated,적군 남은 소울=0,,other,modify_level,level=+1,instant,low,레벨 증가 대상이 원문에 없어 보류
+X03608,3,핸드에 / 복사.,activated,적군 남은 소울=0,,own_player,create_card,card=원본 카드;destination=hand;count=1,instant,low,복사되는 카드의 구체적 대상이 원문에 없어 원본 카드로 보류
+X03608,4,적 남은 솔 있으면 레 / 벨수만큼의 적 유닛에게 레 / 벨수로 데미지. 적 2부터 / 데미지가 1씩 감소한다.,activated,적군 남은 소울 > 0,,enemy_field_unit_1,deal_damage,count=레벨 수;initial_damage=레벨 수;from_enemy_2_damage_step=-1,instant,low,기준이 되는 레벨의 주체와 피해량 하한은 원문에 명시되지 않음
+X03609,1,HP 가장 높은 유닛 / 을 맨 앞으로 이동시킨다.,activated,적 필드 유닛 중 HP 최고,,all_enemies,move_card,destination=enemy_field_front,instant,high,최고 HP 동률이면 공통 대상 선택 규칙에 따라 앞쪽 우선
+X03610,1,아군 핸드 마법수만큼 적 / 핸드 마법 무소울이 증가.,activated,증가량=아군 핸드 마법 수,,enemy_player,other,target=적 핸드 마법 전체;no_soul_cost=+아군 핸드 마법 수,persistent,medium,핸드 마법의 발동 무소울 비용 변경 전용 operation이 없어 other로 기록
+X03610,2,적 핸드 마법수만큼 아군 / 핸드 마법 유소울 감소,activated,감소량=적 핸드 마법 수,,own_player,other,target=아군 핸드 마법 전체;elemental_soul_cost=-(적 핸드 마법 수),persistent,medium,카드별 속성 유소울이 감소한다는 부가설명 반영
+X03611,1,유닛의 공/체에 복사한다.,activated,아군 유닛 레벨 < 적 핸드 유닛 최고 레벨,,all_allies,set_stats,ap=적 핸드 유닛 최고 레벨;hp=적 핸드 유닛 최고 레벨,persistent,high,조건을 만족하는 아군 필드 유닛의 AP와 HP를 같은 레벨 값으로 설정
+X03612,1,AP를 각각 서로 바꾼다.,activated,교환 대상 수=아군 필드 유닛 수,,all_enemies,swap_stats,count=아군 필드 유닛 수;ap=선택된 적군 유닛끼리 서로 교환,persistent,low,어떤 순서로 어느 적군 유닛을 짝지어 교환하는지는 원문에 없음
+X03613,1,적 장비/야수는 아군 적군 / 핸드 빈공간수만큼 데미지 / 를 입고,activated,대상=적군 장비/야수 유닛,,all_enemies,deal_damage,hp_damage=아군+적군 핸드 빈 공간 수,instant,medium,적군 장비/야수 유닛 대상
+X03613,2,행동불능 상태가 / 된다.,activated,앞 단계 대상,,all_enemies,apply_status,status=행동불능,n_turns:1,medium,앞 단계의 적군 장비/야수 유닛에 상태 부여
+X03614,1,아군 적군 유닛 모두 파괴.,activated,아군·적군 남은 소울 합=턴 일의 자리 수,,other,destroy,scope=아군·적군 필드 유닛 전체,instant,high,
+X03615,1,아군 필드 카드수로 적 유 / 닛 1에 데미지를 주고,activated,피해량=아군 필드 카드 수,,enemy_field_unit_1,deal_damage,hp_damage=아군 필드 카드 수,instant,high,
+X03615,2,아군 / 필드 빈공간수로 적 유닛 2 / 에 데미지를 준다.,activated,피해량=아군 필드 빈 공간 수,,enemy_field_unit_2,deal_damage,hp_damage=아군 필드 빈 공간 수,instant,high,
+X03616,1,로 앞 유닛 HP를 깍는다.,activated,각 적군 유닛의 AP,,other,deal_damage,hp_damage=각 적군 유닛 자신의 AP;recipient=바로 앞 적군 필드 유닛,instant,low,각 유닛의 앞 유닛을 피해 대상으로 연결하는 규칙이 원문에 상세히 설명되지 않음
+X03617,1,적군 / 유닛은 적 핸드 카드수만큼 / HP 데미지,activated,대상 슬롯 번호=아군 핸드 빈 공간 수 또는 아군 핸드 카드 수,,slot_unit,deal_damage,side=적군;hp_damage=적 핸드 카드 수;slots=아군 핸드 빈 공간 수 및 핸드 카드 수,instant,medium,서로 다른 두 슬롯 값이 같을 경우 중복 처리 여부는 원문에 없음
+X03618,1,공/방/체에 기 / 호가 있으면 각자 코인수 / 만큼 AP/HP 감소시킨다.,activated,적군 유닛의 AP·DP·HP 중 하나 이상에 기호가 있음,,all_enemies,modify_stats,ap=-(자신의 코인 수);hp=-(자신의 코인 수),persistent,high,각 대상 자신의 코인 수만큼 AP와 HP 감소
+X03619,1,적 이름수합으로 적 1부터 / 방/체 단계별 데미지,activated,대상 수=아군 필드 빈 공간 수,,all_enemies,deal_damage,damage=적 이름수 합;order=DP→HP;count=아군 필드 빈 공간 수,instant,low,적 이름 수의 집계 대상과 단계별 피해 진행 순서는 원문에 추가 설명이 없어 보류
