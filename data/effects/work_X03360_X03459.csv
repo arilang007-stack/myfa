@@ -11,7 +11,7 @@ X03365,1,아군 각각의 특수기술을 적군 각각의 특수기술과 교�
 X03366,1,아군지형수가 많을 경우 아군지형수와 적군지형수 차이로 적군전체 HP감소,activated,아군 지형 수 > 적군 지형 수,,all_enemies,modify_stats,hp=-(아군 지형 수-적군 지형 수),instant,high,
 X03366,2,LP=1이상 지형만 적용,activated,지형 수 계산 시 LP ≥ 1,,ally_backfield_terrain,other,eligible=LP 1 이상인 지형만 지형 수에 포함,instant,medium,지형 집계 조건. enemy 지형도 같은 제한인지 문장만으로는 확정 어려움
 X03367,1,적군 유닛1의 lv 만큼 적군 유닛1 제외한 적전체 HP 감소시킨다,activated,,,all_enemies,modify_stats,hp=-(적군 유닛1 레벨);exclude=적군 유닛1,instant,high,
-X03368,2,필드의 슬롯 번호로 적군 전체 HP 감소,activated,노바 발동,,all_enemies,modify_stats,hp=-(각 대상의 필드 슬롯 번호),instant,medium,각 적 유닛별 슬롯 번호를 적용하는 것으로 해석
+X03368,1,필드의 슬롯 번호로 적군 전체 HP 감소,activated,노바 발동,,all_enemies,modify_stats,hp=-(각 대상의 필드 슬롯 번호),instant,medium,각 적 유닛별 슬롯 번호를 적용하는 것으로 해석
 X03369,1,적군 필드 마법1을 상대 핸드 마법1과 교체한다,activated,,,other,move_card,swap=적군 필드 마법1↔적군 핸드 마법1,instant,medium,필드 슬롯과 핸드 카드의 교체 세부 처리 규칙은 미확정
 X03370,1,"아이템 장착 적군유닛을 ""순수한영혼""으로 교체한다",activated,아이템 장착 적군 유닛,,all_enemies,transform_card,card=순수한영혼,persistent,high,
 X03371,1,적군 유닛 전체 각각의 DP 만큼 적군 각각 AP감소,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 DP),instant,high,
