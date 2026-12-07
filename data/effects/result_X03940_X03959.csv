@@ -1,0 +1,31 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03940,1,"아군 필드 유닛의 체력코인 / (HC) 기호를 +로 변경한다.",activated,아군 필드 유닛 전체,,all_allies,flip_symbol,stat=HC;symbol=+,permanent,high,
+X03941,1,"아군 필드 유닛 전체 DP=0",activated,아군 필드 유닛 전체,,all_allies,set_stats,dp=0,persistent,high,
+X03941,2,"감소된 수만큼 적군 1,2 / 방체 단계별 데미지.",activated,피해량=앞 단계에서 감소한 아군 전체 DP 합,,enemy_field_unit_1,deal_damage,damage=감소된 DP 합;order=DP→HP;targets=적군 1,2,instant,medium,적군 1·2 각각 적용 여부 및 피해 분배 방식 미확정
+X03942,1,"아군 필드 유닛 1 파괴.","activated","아군 필드 유닛 1",,ally_field_unit_1,destroy,,instant,high,
+X03942,2,"파괴 유닛 AP로 적군 1,2,3 / 각각 공방체 단계별 데미지",activated,피해량=파괴된 아군 유닛 AP,,enemy_field_unit_1,deal_damage,damage=파괴된 아군 유닛 AP;order=AP→DP→HP;targets=적군 1,2,3,instant,medium,적군 1·2·3 각각 동일 피해 적용으로 해석
+X03943,1,"적군 전체 각자 킬수 x2 / 만큼 3턴간 AP 감소.",activated,각 적군 유닛별 감소량=해당 유닛 킬 수×2,,all_enemies,modify_stats,ap=-(각 대상 킬 수×2),n_turns:3,high,
+X03944,1,"아군 핸드 카드 1의 이름과 / 적군 맨앞 혹은 맨뒤 유닛 / 중 이름 수가 일치하면, 해 / 당 적군 1과 핸드카드 파괴",activated,아군 핸드 카드 1 이름 글자 수=적군 맨앞 또는 맨뒤 유닛 이름 글자 수,,other,destroy,target=일치한 적군 유닛 및 아군 핸드 카드 1,instant,medium,두 위치 중 어느 쪽을 우선 선택하는지 미확정
+X03945,1,"아군적군 전체 각각 자신의 / 슬롯 번호에 해당하는 백필 / 드 지형과 속성 비교 후 속 / 성이 서로 다를시 HP-3.",activated,각 유닛의 슬롯 번호 백필드 지형 속성이 유닛 속성과 다름,,all_allies,modify_stats,hp=-3,persistent,medium,아군 유닛별 비교
+X03945,2,"아군적군 전체 각각 자신의 / 슬롯 번호에 해당하는 백필 / 드 지형과 속성 비교 후 속 / 성이 서로 다를시 HP-3.",activated,각 유닛의 슬롯 번호 백필드 지형 속성이 유닛 속성과 다름,,all_enemies,modify_stats,hp=-3,persistent,medium,적군 유닛별 비교
+X03946,1,"아군 필드 유닛 1,2의 AP / 코인 기호를 x 로 변경한다",activated,아군 필드 유닛 1·2,,ally_field_unit_1,flip_symbol,stat=AP;symbol=x,permanent,medium,아군 유닛 1·2에 각각 적용되는지 확인 필요;대상 2는 별도 행 분리 필요
+X03947,1,"적 핸드유닛 1과 적 필드 / 유닛 1에게 회피 상태 1턴 / 간 부여.",activated,적군 핸드 유닛 1,,enemy_hand_unit_one,apply_status,status=회피,n_turns:1,high,
+X03947,2,"적 핸드유닛 1과 적 필드 / 유닛 1에게 회피 상태 1턴 / 간 부여.",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=회피,n_turns:1,high,
+X03948,1,"아군 핸드 첫번째 빈공간과 / 일치하는 슬롯의 적 유닛은 / 핸드 빈공간 수만큼 공방이 / 감소된다.",activated,대상 슬롯=아군 핸드 첫 번째 빈 공간 번호;감소량=아군 핸드 빈 공간 수,,other,modify_stats,ap=-(아군 핸드 빈 공간 수);dp=-(아군 핸드 빈 공간 수),persistent,medium,슬롯 번호로 대상 선택하는 target enum 부재
+X03949,1,"아군 1의 코인을 1개 감소,","activated","아군 필드 유닛 1",,ally_field_unit_1,modify_coin,coin=-1,instant,high,
+X03949,2,"적군 1의 코인을 1개 증가,","activated","적군 필드 유닛 1",,enemy_field_unit_1,modify_coin,coin=+1,instant,high,
+X03949,3,"적군 1의 AP 절반만큼 적군 / 맨 뒤의 유닛 AP/HP 감소.",activated,감소량=적군 유닛 1 AP/2;대상=적군 필드 맨 뒤 유닛,,last_enemy_field_unit,modify_stats,ap=-(적군 유닛 1 AP/2);hp=-(적군 유닛 1 AP/2),persistent,medium,절반의 소수 처리 미확정
+X03950,1,"아군 Lv 1,2 유닛은 각각 / 슬롯 번호와 백필드와 비교 / 하여 백필드 지형 이름수가 / 공/체가 된다.",activated,아군 레벨 1 유닛;해당 슬롯 백필드 지형 이름 수,,ally_field_unit_1,set_stats,ap=지형 이름수;hp=지형 이름수,persistent,medium,레벨 1 유닛의 슬롯 선택 방식 미확정
+X03950,2,"아군 Lv 1,2 유닛은 각각 / 슬롯 번호와 백필드와 비교 / 하여 백필드 지형 이름수가 / 공/체가 된다.",activated,아군 레벨 2 유닛;해당 슬롯 백필드 지형 이름 수,,ally_field_unit_2,set_stats,ap=지형 이름수;hp=지형 이름수,persistent,medium,레벨별 대상 슬롯 선택 방식 미확정
+X03951,1,"아군과 적군의 덱 수를 / 비교하여 아군 덱수가 많은 / 경우 그 차이로 적 1, 2의 / AP/DP가 감소한다.",activated,아군 덱 수>적군 덱 수;감소량=덱 수 차이,,enemy_field_unit_1,modify_stats,ap=-(덱 수 차이);dp=-(덱 수 차이),persistent,medium,적군 1·2 각각 적용 여부 미확정
+X03952,1,"적군 1에게 허약 상태를 / 부여한다.(3턴)","activated","적군 필드 유닛 1",,enemy_field_unit_1,apply_status,status=허약,n_turns:3,high,부가설명: 받는 데미지 2배;단계별 데미지는 적용 제외
+X03953,1,"적군 필드 유닛 중 세번째 / 유닛 파괴,","activated","적군 필드 세 번째 유닛",,enemy_field_unit_3,destroy,,instant,high,
+X03953,2,"파괴된 유닛 / 다음 유닛들은 행동불능.",activated,앞 단계 파괴 유닛 다음 위치의 적군 유닛들,,next_enemy_field_unit,apply_status,status=행동불능,n_turns:1,medium,복수의 다음 유닛을 대상으로 함
+X03953,3,"아군 지형 1 파괴.",activated,아군 지형 1,,ally_backfield_terrain,destroy,,instant,medium,대상 지형의 슬롯 선택 기준 미확정
+X03954,1,"아군 백필드의 대협곡 카드 / 1을 기암절벽 카드로 교체.",activated,아군 백필드 대협곡 카드 1,,ally_backfield_terrain,transform_card,card=기암절벽,instant,high,
+X03955,1,"아군 유닛 레벨의 합이 / 아군 가장 낮은 AP를 가진 / 유닛 1의 AP가 된다.",activated,설정값=아군 유닛 레벨 합;대상=아군 최저 AP 유닛 1,,other,set_stats,ap=아군 유닛 레벨 합,permanent,medium,최저 AP 대상 선택은 target enum으로 정확히 표현 불가
+X03956,1,"적군 필드 최고레벨 유닛의 / 공/방/체/코인을 아군 핸드 / 유닛 1,2에게 부여한다.",activated,원본=적군 필드 최고 레벨 유닛;대상=아군 핸드 유닛 1·2,,other,set_stats,ap=원본 AP;dp=원본 DP;hp=원본 HP;coin=원본 코인,persistent,medium,아군 핸드 유닛 1·2 및 최고 레벨 원본 대상 선택 표현 미흡
+X03957,1,"아군 아이템 장착 유닛 1의 / 아이템 레벨 수로 적군 최 / 고 레벨 1에게 물리 데미지.",activated,피해량=아군 필드 유닛 1 장착 아이템 레벨;대상=적군 최고 레벨 유닛 1,,other,deal_damage,damage=장착 아이템 레벨;type=물리,instant,medium,적 최고 레벨 대상 선택 enum 부재
+X03958,1,"아군 남은 빛소울이 3 이하 / 면 남은 빛소울 x2 만큼 / 다음턴 빛소울 추가.",activated,아군 남은 빛소울≤3;증가량=남은 빛소울×2;다음 턴,,own_player,generate_soul,light_soul=+(남은 빛소울×2);when=next_turn,instant,high,
+X03959,1,"적 소각장 최대 20장 제거.","activated","적군 소각장 최대 20장",,enemy_discard_pile,other,operation=소각장 카드 제거;count≤20,instant,low,소각장 카드 제거 전용 operation 없음
+X03959,2,"제거 수만큼 적군 유닛 앞 / 부터 공방체 단계별 데미 / 지를 준다.",activated,피해량=제거된 적군 소각장 카드 수;대상=적군 필드 앞쪽부터,,enemy_field_unit_1,deal_damage,damage=제거 수;order=AP→DP→HP,instant,medium,여러 대상에 순차 적용
