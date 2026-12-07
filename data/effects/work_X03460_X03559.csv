@@ -32,8 +32,8 @@ X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계�
 X03481,1,아군 적군 아이템 미착용 / 유니트는,activated,아이템 미착용 아군 유닛,,all_allies,set_stats,dp=각 대상 자신의 AP,persistent,high,아군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
 X03481,2,DP가 각각의 AP / 가 된다.,activated,아이템 미착용 적군 유닛,,all_enemies,set_stats,dp=각 대상 자신의 AP,persistent,high,적군 아이템 미착용 유닛 각각의 DP를 자신의 AP로 설정
 X03482,1,"아군 1, 2의 AP 증가",activated,,,all_allies,modify_stats,ap=+(적군 필드 유닛1 카드 이름 글자 수);slots=아군 필드 유닛1·2,persistent,medium,아군 필드 유닛 1·2에 동일 수치 적용. 이름수는 카드 이름 글자 수
-X03483,1,적 빈공간수만큼의 적군에 / 게 아군 빈공간수만큼 데미 / 지주고,activated,,,all_enemies,deal_damage,count=적 필드 빈 공간 수;damage=아군 필드 빈 공간 수,instant,medium,데미지의 세부 적용 방식은 원문에 없어 일반 damage로 기록
-X03483,2,아군 빈공간수만큼 / 의 아군에게 적 빈공간수만 / 큼 데미지,activated,,,all_allies,deal_damage,count=아군 필드 빈 공간 수;damage=적 필드 빈 공간 수,instant,medium,
+X03483,1,적 빈공간수만큼의 적군에 / 게 아군 빈공간수만큼 데미 / 지주고,activated,,,all_enemies,deal_damage,count=적 필드 빈 공간 수;damage=아군 필드 빈 공간 수,instant,medium,사용자 확인: 적 필드 빈 공간 수만큼 적군 유닛에게 각각 아군 필드 빈 공간 수만큼 피해를 적용
+X03483,2,아군 빈공간수만큼 / 의 아군에게 적 빈공간수만 / 큼 데미지,activated,,,all_allies,deal_damage,count=아군 필드 빈 공간 수;damage=적 필드 빈 공간 수,instant,medium,"사용자 확인: 아군 필드 빈 공간 수만큼 아군 유닛에게 각각 적 필드 빈 공간 수만큼 피해를 적용"
 X03484,1,공격시 핸드 슬롯번호와 카 / 드레벨 일치수x1.5(올림) / 만큼 적 전체 HP 데미지.,on_attack,,,all_enemies,deal_damage,hp_damage=ceil(핸드 슬롯 번호와 카드 레벨 일치 수×1.5),instant,high,"능력 규칙설명에 따라 HP 데미지는 DP와 관계없이 HP 감소. 지형은 0레벨, 카드의 영구 레벨 기준"
 X03484,2,방어시 순속성 조건 충족시 / 핸드슬롯번호와 카드 레벨 / 이 일치하는수만큼 아군 필 / 드 유닛 전체 DP/HP 증가.,on_defend,아군 백필드 생성 유소울이 모두 암흑소울,,all_allies,modify_stats,dp=+(핸드 슬롯 번호와 카드 레벨 일치 수);hp=+(핸드 슬롯 번호와 카드 레벨 일치 수),persistent,high,
 X03485,1,공격시 순속성 조건 충족하 / 면 아군 적군 핸드 카드 종 / 류수+1만큼 적 전체 HP 데 / 미지 (최대 5),on_attack,아군 백필드 생성 유소울이 모두 불소울,,all_enemies,deal_damage,"hp_damage=min(아군·적군 핸드 카드 종류 수+1,5)",instant,medium,카드 종류 수의 산정 단위는 원문상 종류별 고유 분류로 읽음
