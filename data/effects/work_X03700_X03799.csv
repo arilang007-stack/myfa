@@ -55,9 +55,9 @@ X03735,2,아군 맨 뒤 / 에 나이트 1 소환.,activated,앞 단계 아이템
 X03736,1,적 전체 코인수가 홀수면 / 적 전체 자신의 코인수만큼 / 공방체에 마이너스 코인 부 / 여.,activated,적군 전체 코인 수 합이 홀수,,all_enemies,modify_coin,coin_symbol=negative;count=각 유닛 자신의 코인 수;scope=AP/DP/HP,persistent,medium,
 X03736,2,짝수면 적군 코인 제거.,activated,적군 전체 코인 수 합이 짝수,,all_enemies,modify_coin,coin=0,instant,high,
 X03737,1,일만sp / 가 장착된다.,activated,대상=양 진영 핸드의 아이템 미장착 유닛,,other,equip_card,card=일만sp,while_equipped,low,'일만sp' 원문 카드명/표기 그대로 보존
-X03738,1,"적 1, 2, 3에게 물리데미지 / 3을 준다.",activated,"대상=적군 필드 유닛 1,2,3",,other,deal_damage,physical_damage=3,instant,high,
+X03738,1,"적 1, 2, 3에게 물리데미지 / 3을 준다.",activated,"대상=적군 필드 유닛 1,2,3",,all_enemies,deal_damage,physical_damage=3,instant,high,
 X03739,1,행동 불능으로 필드에 올림,activated,아군 핸드 유닛 이름 글자 수=턴 일의 자리 수,,ally_hand_unit_one,move_card,destination=아군 필드;status=행동불능,instant,medium,대상 유닛을 행동불능 상태로 필드에 이동
-X03740,1,적 1의 코인수가 아군 전체 / 코인수가 된다.,activated,적군 필드 유닛 1의 코인 수,,all_allies,set_stats,coin=적군 유닛 1 코인 수,persistent,low,아군 전체 코인 수를 적군 유닛 1 코인 수로 설정하는 전용 처리 불명확
+X03740,1,적 1의 코인수가 아군 전체 / 코인수가 된다.,activated,적군 필드 유닛 1의 코인 수,,enemy_field_unit_1,modify_coin,coin=아군 전체 코인 수,persistent,medium,적군 유닛 1의 코인 수를 아군 전체 코인 수로 설정
 X03741,1,필드 장비 마법 능력 중 킬수 / 가 없는 유닛에게는 입실론 / 소드 장착하고,activated,대상=필드 장비/마법 능력 유닛 중 킬 수 없음,,all_allies,equip_card,card=입실론소드,while_equipped,medium,양 진영 필드인지 문구상 '필드'만으로 진영 미확정
 X03741,2,킬수가 있는 / 유닛에게는 본소드를 장착.,activated,대상=필드 장비/마법 능력 유닛 중 킬 수 있음,,all_allies,equip_card,card=본소드,while_equipped,medium,양 진영 필드인지 문구상 '필드'만으로 진영 미확정
 X03742,1,필드 유닛의 DP / 를 깎는다.,activated,감소량=양 진영 핸드 특수기술 보유 유닛 수;대상은 마법 능력 제외,,other,modify_stats,dp=-(아군·적군 핸드 특수기술 보유 유닛 수),persistent,medium,필드 대상의 양 진영 적용
@@ -69,7 +69,8 @@ X03745,1,핸드 1로 / 교체시킨다.,activated,아군 핸드 1의 카드 종�
 X03746,1,아군핸드 7레벨 이하 마법 / 1파괴.,activated,아군 핸드의 레벨 7 이하 마법 1장,,ally_hand_card_one,discard_card,count=1;card_type=마법;level≤7;from=아군 핸드,instant,high,
 X03746,2,적 1부터 파괴된 / 마법 레벨로 데미지. 다음 / 적부터 데미지 1씩 감소.,activated,피해 시작=적군 필드 1;초기 피해량=파괴한 마법 레벨;이후 적마다 1씩 감소,,all_enemies,deal_damage,hp_damage=파괴한 마법 레벨;step_decrease=1;start=적군 필드 1,instant,medium,부가설명에 적군 전체 대상이라고 명시
 X03747,1,발동 카드 레벨만큼 다음 / 턴 무소울 생성하고,activated,생성량=발동 카드 레벨,,own_player,generate_soul,no_soul=+발동 카드 레벨;when=next_turn,instant,high,
-X03747,2,카드 / 레벨과 필드 카드수 홀짝 / 이 같으면 1레벨 증가하고 / 아군 핸드로 돌아온다.,activated,발동 카드 레벨과 필드 카드 수의 홀짝이 같음,,own_player,move_card,card=발동한 마법;level=+1;destination=아군 핸드,instant,medium,레벨 증가와 핸드 이동을 하나의 카드 상태 변경으로 기록
+X03747,2,1레벨 증가하고,카드 레벨과 필드 카드 수의 홀짝이 같음,,,own_player,modify_level,level=+1,instant,medium,발동한 마법 카드 자신의 레벨 증가
+X03747,3,아군 핸드로 돌아온다.,앞 단계 레벨 증가 완료,,,own_player,move_card,card=발동한 마법;destination=아군 핸드,instant,medium,발동한 마법을 아군 핸드로 이동
 X03748,1,아군 필드 유닛 AP / 가 된다.(내림 처리),activated,설정값=floor(적 필드 AP 합/적 필드 유닛 수),,all_allies,set_stats,ap=floor(적 필드 AP 합/적 필드 유닛 수),persistent,high,내림 처리 원문 명시
 X03749,1,적군 수로 적군 장비/마법 / 유닛 데미지.,activated,피해량=적군 유닛 수,,all_enemies,deal_damage,hp_damage=적군 유닛 수;target_condition=적군 장비/마법 능력 유닛,instant,low,'적군 수'의 집계 대상과 피해 적용 대상 수가 불명확
 X03750,1,HP가 된다(올림처리),activated,"설정값=아군 필드 전체 유닛의 (HP+DP) 평균, 올림",,all_allies,set_stats,hp=ceil(평균(각 유닛 HP+DP)),persistent,low,평균의 분모 및 전체 HP 적용 범위는 원문에 추가 설명이 없음
@@ -112,7 +113,7 @@ X03775,1,"아 / 군 필드 유닛 1,",activated,아군 핸드 유닛의 기술 �
 X03775,2,2에 부여.,activated,아군 핸드 유닛의 기술 전체,,ally_field_unit_2,grant_skill,skill=아군 핸드 유닛 기술,persistent,medium,아군 필드 유닛 2에 부여
 X03775,3,핸드 유닛 1은 일반기술이 / 된다.,activated,아군 핸드 유닛 1,,ally_hand_unit_one,replace_skill,skill=일반기술,persistent,high,
 X03776,1,"아군필드 숲속성 유닛 1, / 2, 3의 AP합으로 적 필드 / 유닛 1부터 공방체 단계별 / 데미지를 준다.",activated,피해량=아군 필드 숲속성 유닛 1·2·3의 AP 합;적군 필드 유닛 1부터,,all_enemies,deal_damage,damage=아군 숲속성 유닛 1·2·3 AP 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해 세부 산식은 원문에 없음
-X03776,2,◇디스인첸트 카드.,activated,디스인첸트 카드가 필드에 존재;발동 페이즈=인첸트 발동 페이즈,,slot_enchant,destroy,count=디스인첸트 카드 수;target=양 진영 첫번째 인첸트부터 순서대로,instant,medium,부가설명: 디스인첸트 카드 1장당 아군·적군 필드 각각 첫 인첸트 1장 파괴;trigger=turn_start로 근사
+X03776,2,◇디스인첸트 카드.,turn_start,디스인첸트 카드가 필드에 존재;발동 페이즈=인첸트 발동 페이즈,,slot_enchant,destroy,count=디스인첸트 카드 수;target=양 진영 첫번째 인첸트부터 순서대로,instant,medium,부가설명: 디스인첸트 카드 1장당 아군·적군 필드 각각 첫 인첸트 1장 파괴;인첸트 발동 페이즈를 turn_start로 근사
 X03777,1,하급중독 상태를 부여 / 한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=하급중독;ap=-1;dp=-1;hp=-1,n_turns:3,high,부가설명 수치 반영
 X03778,1,아군 적군 필드 유닛에게 / 솔생성 능력을 부여한다.,activated,아군·적군 필드 유닛 전체,,other,grant_skill,skill=솔생성,persistent,medium,양 진영 필드 전체 대상
 X03779,1,적군 맨뒤 유닛 AP로 적군 / 맨 앞 유닛부터 단계별로 / AP 감소.,activated,감소량=적군 맨 뒤 유닛 AP;적군 맨 앞부터 순서대로,,all_enemies,modify_stats,ap=-(적군 맨 뒤 유닛 AP);order=앞쪽부터,persistent,medium,단계별 감소의 중단 조건은 원문에 없음
@@ -131,13 +132,13 @@ X03787,1,"적, 아군 유닛은 덱으 / 로 보낸다.",activated,각 진영의
 X03788,1,해당하는 / 적 유닛에게 턴 일의 자리 / 수로 HP를 감소시킨다.,activated,대상 순번=현재 턴 수;피해량=턴 일의 자리 수,,slot_unit,modify_stats,side=적군;hp=-(턴 일의 자리 수),persistent,medium,적군 필드 첫 번째부터 순서대로 센 슬롯 대상
 X03789,1,짝수는 절반이 된다.,activated,각 적군 유닛의 AP 또는 HP가 짝수,,all_enemies,set_stats,ap=짝수인 경우 현재 AP/2;hp=짝수인 경우 현재 HP/2,persistent,medium,홀수인 능력치는 변경하지 않음
 X03790,1,아군 필드 맨 뒤 소환한다.,activated,선택 순번=아군 남은 소울 수;선택 유닛 레벨≤5,,own_player,create_card,card=적군 소각장 해당 순번 유닛;destination=아군 필드 맨 뒤,instant,medium,소각장 맨 위부터 순번 계산
-X03791,1,아군 1의 킬수를 적 전체 각 / 각 킬수에 더한 후,activated,아군 필드 유닛 1의 킬 수,,all_enemies,modify_stats,kill_count=+(아군 유닛 1 킬 수),persistent,medium,적군 전체 유닛 각각의 킬 수에 더함
+X03791,1,아군 1의 킬수를 적 전체 각 / 각 킬수에 더한 후,activated,아군 필드 유닛 1의 킬 수,,all_enemies,other,kill_count=+(아군 유닛 1 킬 수),persistent,medium,킬 수를 증가시키는 전용 operation이 없어 other로 보류
 X03791,2,적 전체 / 자신의 킬수만큼 AP감소.,activated,감소량=각 적군 유닛 자신의 킬 수,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수),persistent,high,
 X03792,1,아군과 적군 핸드의 마법 / 카드수로 아군 적군 필드 / 유닛 전체 HP 데미지.,activated,피해량=각 진영 자신의 핸드 마법 카드 수;대상=각 진영 필드 전체,,other,deal_damage,hp_damage=각 진영 자신의 핸드 마법 카드 수;scope=양 진영 필드 전체,instant,medium,아군·적군 각자 자신의 핸드 마법 수를 기준으로 해석
 X03792,2,아 / 군 핸드 마법 레벨 1 증가,activated,아군 핸드 마법 카드,,ally_hand_card_one,modify_level,level=+1;cost=유소울,instant,medium,부가설명에 레벨 증가는 유소울로 한다고 명시
 X03793,1,"적군 / 유닛 1,2의 레벨 비교 후",activated,아군 유닛 1 레벨과 비교;적군 유닛 1 레벨이 낮음,,enemy_field_unit_1,modify_stats,ap=-(아군 유닛 1 레벨-적군 유닛 1 레벨),persistent,high,
 X03793,2,낮 / 은 레벨인 적군 유닛은 차 / 이만큼 AP가 감소된다.,activated,아군 유닛 1 레벨과 비교;적군 유닛 2 레벨이 낮음,,enemy_field_unit_2,modify_stats,ap=-(아군 유닛 1 레벨-적군 유닛 2 레벨),persistent,high,
-X03794,1,적군 필드 유닛수로 적군 / 필드 유닛 전체 HP를 나눈 / 다.(올림),activated,설정값=ceil(적군 필드 HP 합/적군 필드 유닛 수),,all_enemies,set_stats,hp=ceil(적군 필드 HP 합/적군 필드 유닛 수),persistent,high,
+X03794,1,적군 필드 유닛수로 적군 / 필드 유닛 전체 HP를 나눈 / 다.(올림),activated,설정값=ceil(적군 필드 HP 합/적군 필드 유닛 수),,all_enemies,set_stats,hp=ceil(현재 각 적군 유닛 HP/적군 필드 유닛 수),persistent,high,각 적군 유닛의 HP를 적군 필드 유닛 수로 나누고 올림
 X03794,2,그 후 적군 유닛 / 수만큼 적군 전체 DP 상승,activated,증가량=적군 필드 유닛 수,,all_enemies,modify_stats,dp=+(적군 필드 유닛 수),persistent,high,
 X03795,1,아군 핸드 카드와 마주보는 / 적 핸드 카드가 마법이면 / 파괴하고,activated,아군 핸드와 같은 위치의 적 핸드 카드가 마법,,enemy_hand_card_one,discard_card,count=1;from=적 핸드;condition=아군 핸드 대응 카드와 같은 슬롯,instant,medium,대응 슬롯의 적 카드만 마법이면 파괴
 X03795,2,아군 핸드 카드는 / 무조건 모두 파괴된다.,activated,아군 핸드 전체,,ally_hand_all,discard_card,count=all;from=아군 핸드,instant,high,
