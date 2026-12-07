@@ -110,7 +110,7 @@ X03026,1,다음 위치에 소환한다,activated,레벨 1 또는 2; 아군 필�
 X03027,1,아군 유니트의 수 x2만큼 / 불소울을 전투턴에 생성 / 한다.,activated,전투 턴,,own_player,generate_soul,type=불소울;count=아군 유닛 수×2;when=전투턴,instant,high,전투 턴에만 생성
 X03028,1,아군 유니트 전체는 자신의 / 속성으로 레벨에 유소울 +2,activated,,,all_allies,modify_level,level=+2;attribute=각 유닛 자신의 속성,permanent,high,능력 규칙 설명: 해당 카드와 동일한 속성(카드 테두리 속성)으로 레벨 증가
 X03029,1,아군 스톤골렘 수만큼의 적 / 군 HP-3,activated,아군 스톤골렘 수,,all_enemies,deal_damage,hp=아군 스톤골렘 수×3,instant,high,아군 필드에 스톤골렘이 없으면 발동하지 않음
-X03029,2,스톤골렘 DP=0,activated,아군 스톤골렘,,all_allies,set_stats,dp=0,permanent,high,
+X03029,2,스톤골렘 DP=0,activated,스톤골렘,,all_allies,set_stats,dp=0,permanent,high,
 X03030,1,아군마법 모두 소멸.,activated,,,all_allies,destroy,type=마법;count=all,instant,high,소멸은 해당 카드 소각장 이동
 X03030,2,"Lv1,2 / 마법소멸시 지니1,",activated,파괴된 아군 마법 레벨 1 또는 2,,ally_empty_slot,create_card,card=지니1;count=파괴된 레벨 1·2 마법 수;position=맨 뒤,instant,high,"맨 뒤 소환, 행동 가능"
 X03030,3,Lv3이상 / 마법은 지니2 맨 뒤에소환,activated,파괴된 아군 마법 레벨 ≥ 3,,ally_empty_slot,create_card,card=지니2;count=파괴된 레벨 3 이상 마법 수;position=맨 뒤,instant,high,"맨 뒤 소환, 행동 가능"
@@ -122,7 +122,7 @@ X03034,1,6~10번째 지형 수만큼의 / 적군에 HP-4,activated,6~10번째 �
 X03034,2,지형1파괴,activated,,,other,other,지형 1장 파괴,instant,low,파괴할 지형의 진영·선택 규칙이 원문에 없음
 X03035,1,"아군필드 ""넝쿨숲"" 1 파괴",activated,,,ally_backfield_terrain,destroy,card=넝쿨숲;count=1,instant,high,
 X03035,2,"아군유닛 수만큼 다음 위치 / 에 ""빈+야수고삐"" 소환",activated,아군 유닛 수,,ally_empty_slot,create_card,card=빈;count=아군 유닛 수;position=next_location,instant,high,다음 위치 소환은 행동 상태를 물려받음
-X03035,3,"""빈+야수고삐"" 소환",activated,앞 행에서 소환한 빈,,ally_empty_slot,equip_card,card=야수고삐,while_equipped,medium,야수고삐 아이템을 소환된 빈에 장착
+X03035,3,"""빈+야수고삐"" 소환",activated,방금 소환한 빈,,all_allies,equip_card,card=야수고삐,while_equipped,medium,소환된 빈 전체에 야수고삐 장착
 X03036,1,아군 유니트 전체의 코인이 / +2 되고,activated,,,all_allies,modify_coin,coin_count=+2,permanent,high,
 X03036,2,코인 기호는 모두 / +로 변환된다.,activated,,,all_allies,modify_coin,coin_symbol=+,permanent,high,
 X03037,1,"""스톤골렘+골렘의심장""을",activated,,,ally_empty_slot,create_card,card=스톤골렘;count=1;position=next_location,instant,medium,골렘의심장은 스톤골렘에 부여되는 카드로 처리
@@ -136,7 +136,7 @@ X03039,2,AP=0,activated,,,enemy_field_unit_2,set_stats,ap=0,permanent,high,
 X03039,3,HP-2,activated,,,enemy_field_unit_1,modify_stats,hp=-2,persistent,medium,원문에 직접 HP 데미지 설명 없음
 X03039,4,를 한다.,activated,,,enemy_field_unit_2,modify_stats,hp=-2,persistent,medium,
 X03040,1,"소각장 맨 위의 유닛 1을 아 / 군 필드 맨 뒤에 소환하고,",activated,아군 소각장 맨 위 카드가 유닛,,ally_empty_slot,move_card,from=아군 소각장 맨 위;destination=아군 필드 맨 뒤;count=1,instant,high,능력 규칙 설명: 아군 필드 맨 뒤에 행동 가능으로 소환
-X03040,2,소환 유닛이 빛 속성이면 / 소환 유닛의 AP/HP 2 증가.,activated,소환 유닛이 빛 속성,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,permanent,high,
+X03040,2,소환 유닛이 빛 속성이면 / 소환 유닛의 AP/HP 2 증가.,activated,앞 행에서 소환한 유닛이 빛 속성,,other,modify_stats,ap=+2;hp=+2,permanent,high,소환된 유닛 자체에 AP/HP +2; 대상은 새로 소환된 유닛
 X03041,1,남은 무소울만큼 / 적군 1에게 데미지를 준다.,activated,아군 남은 무소울 수,,enemy_field_unit_1,deal_damage,hp=아군 남은 무소울 수,instant,medium,발동 후 남은 무소울 전부 제거
 X03041,2,발동 후 남은 무소울 전부 제거.,activated,,,own_player,remove_soul,type=무소울;count=남은 무소울 전체,instant,high,
 X03042,1,속성소울창 각 유소울+2 / 전체소울창 소울+1,turn_start,다음 턴,,own_player,generate_soul,각 7속성 유소울 +2; 무소울 +1;when=next_turn,instant,high,능력 규칙 설명: 다음 턴 7속성 유소울 2개씩 및 무소울 1개 생성
@@ -164,7 +164,7 @@ X03053,2,"아군 유니트 전체 AP, HP+1",activated,,,all_allies,modify_stats,
 X03054,1,붙어 있는 아군 유닛 둘이 / 동일 유닛이면 동일 유닛 / 하나를 맨 뒤에 소환한다.,activated,인접한 아군 유닛 2장이 동일 유닛,,ally_empty_slot,create_card,card=두번째 위치 유닛 복사본;count=1;position=맨 뒤,instant,high,능력 규칙 설명: 두번째 위치 유닛을 기준으로 복사하며 아이템 등도 복사
 X03055,1,아군 필드에 유닛이 없으면 / 상대 유닛 하나 파괴.,activated,아군 필드 유닛 수=0,,enemy_field_unit_1,destroy,count=1,instant,high,
 X03056,1,"필드 아군 유닛 모두 소멸,",activated,,,all_allies,destroy,count=all,instant,high,능력 규칙 설명: 소멸은 해당 카드 소각장 이동
-X03056,2,소각장 맨 아래부터 소멸한 / 유니트 수만큼 필드로 소환,activated,앞 행에서 소멸한 유닛 수,,ally_field_unit_1,move_card,from=아군 소각장 맨 아래부터;count=소멸 유닛 수;destination=아군 필드,instant,medium,소각장 맨 아래가 첫 번째 파괴된 유닛
+X03056,2,소각장 맨 아래부터 소멸한 / 유니트 수만큼 필드로 소환,activated,앞 행에서 소멸한 유닛 수,,ally_empty_slot,move_card,from=아군 소각장 맨 아래부터;count=소멸 유닛 수;destination=아군 필드,instant,medium,소각장 맨 아래가 첫 번째 파괴된 유닛
 X03057,1,아군 적군 아이템 착용 유 / 닛수만큼 적군 전체 데미지,activated,아군·적군 아이템 착용 유닛 수,,all_enemies,deal_damage,hp=아군·적군 아이템 착용 유닛 수,instant,high,능력 규칙 설명: 양 진영 아이템 장착 유닛 수만큼 HP 데미지
 X03058,1,AP 감소,activated,,,all_enemies,modify_stats,ap=-(각 적군 유닛 자신의 유소울 수),persistent,medium,
 X03059,1,"아군 핸드 지형수만큼 다 / 음 위치에 ""머드크립터""를 / 소환 후",activated,아군 핸드 지형 수,,ally_empty_slot,create_card,card=머드크립터;count=아군 핸드 지형 수;position=next_location,instant,high,다음 위치 소환은 해당 위치 카드의 행동 상태를 물려받음
