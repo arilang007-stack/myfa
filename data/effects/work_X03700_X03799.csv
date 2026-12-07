@@ -56,8 +56,8 @@ X03735,2,아군 맨 뒤 / 에 나이트 1 소환.,activated,앞 단계 아이템
 X03736,1,적 전체 코인수가 홀수면 / 적 전체 자신의 코인수만큼 / 공방체에 마이너스 코인 부 / 여.,activated,적군 전체 코인 수 합이 홀수,,all_enemies,modify_coin,coin_symbol=negative;count=각 유닛 자신의 코인 수;scope=AP/DP/HP,persistent,medium,
 X03736,2,짝수면 적군 코인 제거.,activated,적군 전체 코인 수 합이 짝수,,all_enemies,modify_coin,coin=0,instant,high,
 X03737,1,일만sp / 가 장착된다.,activated,대상=양 진영 핸드의 아이템 미장착 유닛,,other,equip_card,card=일만sp,while_equipped,low,'일만sp' 원문 카드명/표기 그대로 보존
-X03738,1,3에게 물리데미지 / 3을 준다.,activated,적군 필드 유닛 1,,enemy_field_unit_1,deal_damage,physical_damage=3,instant,high,적군 1번 슬롯 대상
-X03738,2,3에게 물리데미지 / 3을 준다.,activated,적군 필드 유닛 2,,enemy_field_unit_2,deal_damage,physical_damage=3,instant,high,적군 2번 슬롯 대상
+X03738,1,"적 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,deal_damage,physical_damage=3,instant,high,적군 1번 슬롯 대상
+X03738,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,deal_damage,physical_damage=3,instant,high,적군 2번 슬롯 대상
 X03738,3,3에게 물리데미지 / 3을 준다.,activated,적군 필드 유닛 3,,enemy_field_unit_3,deal_damage,physical_damage=3,instant,high,적군 3번 슬롯 대상
 X03739,1,행동 불능으로 필드에 올림,activated,아군 핸드 유닛 이름 글자 수=턴 일의 자리 수,,ally_hand_unit_one,move_card,destination=아군 필드;status=행동불능,instant,medium,대상 유닛을 행동불능 상태로 필드에 이동
 X03740,1,적 1의 코인수가 아군 전체 / 코인수가 된다.,activated,적군 필드 유닛 1의 코인 수,,enemy_field_unit_1,modify_coin,coin=아군 전체 코인 수,persistent,medium,적군 유닛 1의 코인 수를 아군 전체 코인 수로 설정
