@@ -77,3 +77,43 @@ X03308,1,아군 필드 마법 유닛1 소멸,activated,,,ally_field_unit_1,destr
 X03308,2,적군 핸드 맨오른쪽 유닛1과 같은 유닛으로 복사,activated,,,ally_field_unit_1,transform_card,card=적군 핸드 맨 오른쪽 유닛 복사,persistent,high,원본 유닛 상태로 복사
 X03309,1,아군 유닛 전체 턴의 일의 자리 수는 HP가 되고,activated,,,all_allies,set_stats,hp=턴 수 일의 자리 숫자,persistent,high,
 X03309,2,턴의 십의자리수는 DP에 더한다,activated,,,all_allies,modify_stats,dp=+턴 수 십의 자리 숫자,persistent,high,
+X03310,1,"아군 백필드 """"버섯숲"""" 존재시 백필드에 버섯숲 2 생성",activated,아군 백필드에 버섯숲 존재,,other,create_card,card=버섯숲;count=2;destination=아군 백필드,instant,high,버섯숲 지형 번호를 가진 카드가 조건
+X03310,2,발동후 아군 필드유닛이 모두 머슈룸 종족이면,activated,아군 필드 유닛 전체가 머슈룸 종족,,own_player,other,condition=아군 필드 유닛 전체 머슈룸 종족,instant,high,
+X03310,3,"생성된 버섯숲 수만큼의 적 필드 유닛을 """"머슈룸킹""""으로 교체한다.",activated,아군 필드 유닛 전체가 머슈룸 종족,,all_enemies,transform_card,card=머슈룸킹;count=생성된 버섯숲 수,persistent,high,
+X03311,1,AP 1 이하 인 아군 유닛 전체 서먼빅버드기술 부여,activated,아군 AP ≤ 1,,all_allies,grant_skill,skill=서먼빅버드;target=AP 1 이하,persistent,high,
+X03311,2,자신 소멸시 다음 위치에 빅버드 카드를 1장 생성한다.,on_destroy,,,other,create_card,card=빅버드;count=1;position=다음 위치,instant,high,서먼빅버드 방어기술 설명
+X03312,1,적군 유닛 전체에게 야수능력을 부여한다.,activated,,,all_enemies,change_affiliation,ability=야수,persistent,medium,능력 종류 변경이며 소속 변경과 구별 필요
+X03313,1,AP가 아군 유닛수 이하인 아군 유닛에게 광분공격기술 부여,activated,아군 AP ≤ 아군 유닛 수,,all_allies,grant_skill,skill=광분공격,persistent,high,
+X03313,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",passive,공격시,,self,set_stats,hp=1;ap=+(공격 전 HP-1),this_attack,high,광분공격 설명
+X03314,1,아군 아이템 착용 유닛 코인 확률 30% 증가한다.,activated,아이템 착용,,all_allies,modify_coin,coin_probability=+30%,persistent,high,
+X03315,1,"아군,적군유닛 같은수만큼 각각 AP로 각각 물리 데미지를 준다.",activated,,,other,deal_damage,damage=각 진영 유닛 AP;type=physical;count=min(아군·적군 유닛 수),instant,low,공격 주체와 상대 대상의 일대일 배분 방식 불명확
+X03316,1,턴의 일의자리수로 적군 전체의 공방을 각각 단계별 감소시킨다.,activated,,,all_enemies,deal_damage,damage=턴 수 일의 자리 숫자;stats=AP/DP;type=단계별,instant,high,
+X03317,1,지형의 소환조건이 LP2 이상인 적군 지형은 적군핸드로 이동된다.,activated,적 지형 소환 LP 조건 ≥ 2,,enemy_hand_all,move_card,target=적군 백필드 지형;destination=적 핸드,instant,high,LP는 Land Point
+X03318,1,"적군 전체 AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,persistent,high,
+X03318,2,아군 LP 2 감소,activated,,,own_player,other,LP=-2,instant,high,LP는 Land Point
+X03318,3,"아군 핸드에 """"모래늪"""" 카드 생성",activated,,,ally_hand_all,create_card,card=모래늪;count=1,instant,high,
+X03319,1,턴수보다 lv 높은 적군 유닛 모두 파괴한다.,activated,적 유닛 레벨 > 현재 턴 수,,all_enemies,destroy,,instant,high,
+X03320,1,준비턴에 남은 빛 소울만큼 적군 전체 lv 에 무소울증가,other,준비턴,,all_enemies,modify_upkeep,upkeep=+남은 빛소울 수,persistent,medium,레벨에 부과되는 무소울 비용 증가로 해석
+X03320,2,아군 전체 lv 에 무소울감소,other,준비턴,,all_allies,modify_upkeep,upkeep=-남은 빛소울 수,persistent,medium,레벨에 부과되는 무소울 비용 감소로 해석
+X03321,1,아군 1 HP=1 이 되고,activated,,,ally_field_unit_1,set_stats,hp=1,instant,high,
+X03321,2,"감소된수치만큼 적군유닛 1,2,3 각각 방/체 단계별데미지",activated,,,other,deal_damage,"damage=아군1 감소 HP;type=방체 단계별;targets=적 유닛1,2,3",instant,high,
+X03322,1,적군 핸드 필드의 유닛 전체를 맨 앞부터 아군 소각장 맨위로 복사한다.,activated,,,ally_discard_pile,create_card,copy=적군 핸드·필드 유닛 전체;destination=아군 소각장 맨 위;order=맨 앞부터,instant,medium,복사 생성으로 처리
+X03323,1,아군 전체 유닛 각각의 HP 수치가 각각의 AP가 된다.,activated,,,all_allies,set_stats,ap=현재 HP,persistent,high,
+X03324,1,적 핸드 아이템 전체 복사하여,activated,,,ally_hand_all,create_card,copy=적 핸드 아이템 전체,instant,high,
+X03324,2,해당 아이템을 장착한 스켈톤을 필드 맨 뒤에 소환한다.,activated,,,other,create_card,card=스켈톤;equip=복사한 적 핸드 아이템;position=아군 필드 맨 뒤,instant,high,
+X03325,1,턴의 일의자리수와 같은 lv 의 적군 유닛 전체의 공방체 =1/=1/=1 이 된다.,activated,적 유닛 레벨=턴 수 일의 자리 숫자,,all_enemies,set_stats,ap=1;dp=1;hp=1,persistent,high,
+X03326,1,아군 1의 공방체 각각으로 적군 1의 공방체를 각각 감소시킨다.,activated,,,enemy_field_unit_1,modify_stats,ap=-(아군1 AP);dp=-(아군1 DP);hp=-(아군1 HP),persistent,medium,
+X03327,1,아군 전체 유닛의 각각의 공격코인을 각각의 방/체 코인으로 이동시킨다.,activated,,,all_allies,other,coin_transfer=공격 코인→방어/체력 코인,instant,low,코인 배열 이동은 허용 operation에 직접 대응값 없음
+X03328,1,아군 소각장 아이템 2장 소각후,activated,,,ally_discard_pile,destroy,count=아이템 2장,instant,high,
+X03328,2,아군 전체 유닛 방체+1,activated,,,all_allies,modify_stats,dp=+1;hp=+1,persistent,high,
+X03328,3,코인확률 +15%,activated,,,all_allies,modify_coin,coin_probability=+15%,persistent,high,
+X03329,1,적군 유닛 전체 DP 에 - 기호를 부여,activated,,,all_enemies,flip_symbol,stat=DP;symbol=-,persistent,medium,
+X03329,2,체력에 ▼ 기호를 부여한다.,activated,,,all_enemies,flip_symbol,stat=HP;symbol=▼,persistent,high,
+X03330,1,"적군 1,2 lv 유닛1을 아군 맨뒤로 이동",activated,적 유닛 레벨 1 또는 2,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤,instant,medium,
+X03330,2,이동후 공방체 +1,activated,위 이동 성공,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,
+X03330,3,해당유닛 lv만큼 다음턴 아군무소울 감소 적군 증가,turn_start,,,other,generate_soul,own_neutral_soul=-(이동 유닛 레벨);enemy_neutral_soul=+(이동 유닛 레벨),instant,high,
+X03331,1,적군 야수 능력 HP-3,activated,,,all_enemies,modify_stats,hp=-3;target_ability=야수,persistent,high,
+X03331,2,그 외 적군 HP-1,activated,,,all_enemies,modify_stats,hp=-1;target_ability=야수 제외,persistent,high,
+X03331,3,"남은 숲유솔 5개 이상이면 아군핸드 """"깊은함정"""" 생성",activated,남은 숲유소울 ≥ 5,,ally_hand_all,create_card,card=깊은함정;count=1,instant,high,무소울 조건 없음
+X03332,1,아군 1의 AP 와 적군1의 HP를 교체한다.,activated,,,other,swap_stats,ally1.ap<->enemy1.hp,persistent,high,
+X03333,1,아군 전체 유닛 자신과 다른 능력의 유닛수만큼 각각 AP HP 증가한다.,activated,,,all_allies,modify_stats,ap=+자신과 다른 능력의 아군 유닛 수;hp=+자신과 다른 능력의 아군 유닛 수,persistent,high,
