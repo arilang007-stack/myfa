@@ -117,3 +117,39 @@ X03331,2,그 외 적군 HP-1,activated,,,all_enemies,modify_stats,hp=-1;target_a
 X03331,3,"남은 숲유솔 5개 이상이면 아군핸드 """"깊은함정"""" 생성",activated,남은 숲유소울 ≥ 5,,ally_hand_all,create_card,card=깊은함정;count=1,instant,high,무소울 조건 없음
 X03332,1,아군 1의 AP 와 적군1의 HP를 교체한다.,activated,,,other,swap_stats,ally1.ap<->enemy1.hp,persistent,high,
 X03333,1,아군 전체 유닛 자신과 다른 능력의 유닛수만큼 각각 AP HP 증가한다.,activated,,,all_allies,modify_stats,ap=+자신과 다른 능력의 아군 유닛 수;hp=+자신과 다른 능력의 아군 유닛 수,persistent,high,
+X03335,1,상대 소각장 맨위 아이템 1을 아군 필드유닛 1에게 장착한다.,activated,,,ally_field_unit_1,equip_rule,item=상대 소각장 맨 위 아이템1,while_equipped,high,소각장 아이템은 원래 능력치로 이용(기호 제외)
+X03336,1,"아군 1,2lv 유닛수 /2 만큼 (내림) 적군 맨앞 유닛부터 적군 핸드로 이동시킨다.",activated,적 핸드 빈 공간 존재,,enemy_field_unit_1,move_card,count=floor(아군 1·2레벨 유닛 수/2);order=적군 맨앞부터;destination=적 핸드,instant,medium,
+X03337,1,"적군 필드, 핸드 유닛 같은 수만큼 적군핸드 맨앞 유닛을 적군 필드로, 적 필드 유닛을 핸드로 각각 이동",activated,,,other,move_card,count=적 필드·핸드 유닛 수 중 같은 수;swap=적 핸드 맨앞 유닛↔적 필드 유닛,instant,low,대상 수와 대응 순서 불명확
+X03338,1,적 필드마법 1의 레벨 절반 (내림)만큼 아군 백필드 대지속성 지형 파괴 후,activated,아군 백필드 대지속성 지형 수 충분,,other,destroy,count=floor(적 필드 마법1 레벨/2);target=아군 백필드 대지속성 지형,instant,high,
+X03338,2,적 필드 마법1을 파괴.,activated,아군 백필드 대지속성 지형 수 충분,,enemy_field_unit_1,destroy,target=적 필드 마법1,instant,high,
+X03339,1,아군 지형수보다 적군 지형수가 많을때 (적군지형수-아군 지형수) 만큼 적군 다음턴 무소을 감소시킨다.,turn_start,적군 지형 수 > 아군 지형 수,,enemy_player,generate_soul,neutral_soul=-(적군 지형 수-아군 지형 수),instant,high,
+X03340,1,아군 적군 LP + 2,activated,,,other,other,LP=아군+2;적군+2,instant,high,LP는 Land Point
+X03341,1,상대 남은 소울만큼 아군 다음턴 빛소울 생성,turn_start,,,own_player,generate_soul,light_soul=상대 남은 무소울 수,instant,high,규칙 설명상 상대 남은 무소울 기준
+X03342,1,적군 유닛 1의 카드이름수 만큼 적군1 방/체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=적군 유닛1 카드 이름 글자 수;type=방체 단계별,instant,high,
+X03343,1,아군 필드 유닛 전체 적군과 일대일로 능력을 비교 후 다른능력인 경우 교체,activated,아군·적군 필드 유닛 일대일 대응,,other,other,ability_swap=능력이 서로 다를 때 교체,persistent,low,능력 종류 교환; 전용 operation 없음
+X03344,1,아군 백필드 생성 유소울이 모두 불소울이면 적 필드 유닛 전체에게 각각 방체 단계별 데미지 4.,activated,아군 백필드 생성 유소울 전체가 불소울,,all_enemies,deal_damage,damage=4;type=방체 단계별,instant,high,
+X03344,2,아군 남은 무소울이 적 남은 무소울보다 많으면 데미지 수치 +1,activated,아군 남은 무소울 > 적 남은 무소울,,all_enemies,add_bonus_damage,damage=+1,instant,high,
+X03345,1,"아군, 적군 필드 전체 유닛 각각의 핸드 유닛 1로 복사",activated,,,other,create_card,copy=각 진영 필드 유닛;destination=각 진영 핸드 유닛1,instant,medium,
+X03345,2,후 각각 핸드 유닛1 소각.,activated,,,other,destroy,target=각 진영 핸드 유닛1,instant,high,복사된 유닛을 포함해 핸드 유닛1 소각
+X03346,1,아군 적군 필드 유닛을 서로 비교하여 유닛 수가 같거나 적은 수치의 2배만큼 적 필드 유닛 전체에게 각각 HP 데미지,activated,,,all_enemies,deal_damage,"hp=2×min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,
+X03346,2,적 필드 유닛 수가 3이상이면 아군 LP를 1 감소시킨다.,activated,적 필드 유닛 수 ≥ 3,,own_player,other,LP=-1,instant,high,LP는 Land Point
+X03347,1,아군필드유닛전체를 아군 핸드 왼쪽 유닛부터 각각 이동,activated,,,ally_hand_all,move_card,targets=아군 필드 유닛 전체;destination=아군 핸드;order=왼쪽부터,instant,high,
+X03347,2,이동된 필드 유닛 공/체 1씩 증가시킨다.,activated,,,ally_hand_all,modify_stats,ap=+1;hp=+1,persistent,high,
+X03348,1,적 필드 유닛 수만큼 적 필드 유닛 전체 공방체를 각각 감소시키고,activated,,,all_enemies,modify_stats,ap=-(적 필드 유닛 수);dp=-(적 필드 유닛 수);hp=-(적 필드 유닛 수),persistent,high,
+X03348,2,마법 발동시 아군 백필드 지형수가 8이상이면 LP를 1 감소시킨다.,activated,아군 백필드 지형 수 ≥ 8,,own_player,other,LP=-1,instant,high,LP는 Land Point
+X03349,1,적필드 유닛수x4만큼 아군 무덤 빛속성 카드를 소각,activated,,,ally_discard_pile,destroy,count=적 필드 유닛 수×4;target=빛속성 카드,instant,high,
+X03349,2,적필드 유닛수만큼 적 무덤 맨 위 유닛을 아군 필드 맨뒤에 행동가능 소환.,activated,,,other,create_card,count=적 필드 유닛 수;source=적 소각장 맨 위 유닛;destination=아군 필드 맨 뒤;action_state=행동가능,instant,high,소각장 빛속성 카드 부족 시 실제 소각 수에 따라 소환 수 조정
+X03350,1,아군 핸드 유닛 전체를 아군 소각장 맨아래로 차례로 복사한다.,activated,,,ally_discard_pile,create_card,copy=아군 핸드 유닛 전체;destination=아군 소각장 맨 아래;order=순서대로,instant,high,
+X03351,1,아군무덤수 - 적군무덤수 만큼 아군 무덤맨위 소각후,activated,,,ally_discard_pile,destroy,count=아군 소각장 수-적군 소각장 수;order=맨 위부터,instant,medium,아군 소각장 수가 더 큰 경우
+X03351,2,아군 전체 AP 증가한다.,activated,,,all_allies,modify_stats,ap=+소각한 유닛 수,persistent,medium,증가량은 소각된 수와 연동되는 것으로 해석
+X03352,1,"적군 lv 5 이상의 유닛 1 앞 데스핸드 1, 맨뒤 데스푸 1 소환",activated,적군 유닛 레벨 ≥ 5; 적 필드 빈 공간 2 이상,,other,create_card,"cards=데스핸드,데스푸;positions=대상 앞,적군 맨 뒤",instant,high,
+X03352,2,해당유닛 1 파괴.,activated,위 소환 성공,,enemy_field_unit_1,destroy,,instant,high,
+X03353,1,적군 유닛 1의 HP로 적군 맨뒤부터 HP 단계별데미지,activated,,,all_enemies,deal_damage,damage=적군 유닛1 HP;type=HP 단계별;order=적군 맨 뒤부터,instant,medium,
+X03354,1,자신의 유소울 보다 유지비가 많거나 같은 적군유닛 행동불능,activated,적군 유닛 유지비 ≥ 아군 유소울 수,,all_enemies,apply_status,status=행동불능,persistent,medium,자신의 유소울의 기준 범위 불명확
+X03355,1,아이템 장착 적군 유닛중 유닛의 lv 보다 아이템 lv이 큰 유닛은 파괴한다.,activated,장착 아이템 레벨 > 유닛 레벨,,all_enemies,destroy,,instant,high,
+X03356,1,준비턴에 남은 물 소울과 같은 레벨의 적군 행동불능,other,준비턴; 적군 유닛 레벨=남은 물소울,,all_enemies,apply_status,status=행동불능,persistent,high,
+X03357,1,아군 소각장 마법카드 3장당 마법카드 소각후,activated,,,ally_discard_pile,destroy,count=아군 소각장 마법 카드 3장 단위,instant,medium,
+X03357,2,아군 필드 유닛에 아쿠아마린 장착한다.,activated,,,all_allies,equip_rule,item=아쿠아마린,while_equipped,high,
+X03358,1,아군 1 lv 이하 lv 인 적군 1과 아군 1을 교체한다.,activated,적군1 레벨 ≤ 아군1 레벨,,other,swap_stats,card_position=아군 유닛1<->적군 유닛1,instant,low,카드 자체의 자리/교체인지 능력치 교환인지 원문만으로 불명확
+X03359,1,적군 소각장 유닛 절반소각,activated,,,enemy_discard_pile,destroy,count=floor(적군 소각장 유닛 수/2);order=맨 위부터,instant,high,
+X03359,2,"소각유닛 3장당 """"늑대가면+스월"""" 아군 필드 맨뒤 소환",activated,,,other,create_card,card=늑대가면+스월;count=floor(소각 유닛 수/3);destination=아군 필드 맨 뒤,instant,medium,
