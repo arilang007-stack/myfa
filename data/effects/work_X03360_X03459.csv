@@ -1,22 +1,22 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X03360,1,"적군 백필드 맨 뒤 지형 / 1, 2를 적군 핸드로 이동 / 시킨후 적군 LP +2",activated,,,other,move_card,"count=2;source=적군 백필드 맨 뒤 지형1,2;destination=적군 핸드",instant,high,
-X03360,2,"적군 백필드 맨 뒤 지형 / 1, 2를 적군 핸드로 이동 / 시킨후 적군 LP +2",activated,,,enemy_player,other,LP=+2,instant,high,LP는 Land Point
-X03361,1,"적 필드 마법1의 레벨이 아 / 군 필드 유닛 1의 레벨+1 / 이하면 파괴한 후, 파괴 마 / 법 레벨만큼 아군 필드 유 / 닛 1의 HP를 감소시킨다.",activated,적 마법1 레벨 ≤ 아군 유닛1 레벨+1,,enemy_field_unit_1,destroy,,instant,high,
-X03361,2,"적 필드 마법1의 레벨이 아 / 군 필드 유닛 1의 레벨+1 / 이하면 파괴한 후, 파괴 마 / 법 레벨만큼 아군 필드 유 / 닛 1의 HP를 감소시킨다.",activated,앞 단계 파괴 성공,,ally_field_unit_1,modify_stats,hp=-(파괴한 적 마법의 레벨),instant,high,
+X03360,1,"적군 백필드 맨 뒤 지형 / 1, 2를 적군 핸드로 이동",activated,,,other,move_card,"count=2;source=적군 백필드 맨 뒤 지형1,2;destination=적군 핸드",instant,high,
+X03360,2,적군 LP +2,activated,,,enemy_player,modify_lp,lp=+2,instant,high,LP는 Land Point
+X03361,1,적 필드 마법1의 레벨이 아 / 군 필드 유닛 1의 레벨+1 / 이하면 파괴,activated,적 마법1 레벨 ≤ 아군 유닛1 레벨+1,,enemy_field_unit_1,destroy,,instant,high,
+X03361,2,파괴 마 / 법 레벨만큼 아군 필드 유 / 닛 1의 HP를 감소시킨다.,activated,앞 단계 파괴 성공,,ally_field_unit_1,modify_stats,hp=-(파괴한 적 마법의 레벨),instant,high,
 X03362,1,아이템 장착 적군유닛 전체 / 각각 아이템의 가장 높은 / 수치로 각각 공/방/체 감소,activated,아이템 장착,,all_enemies,modify_stats,ap/dp/hp=각 장착 아이템의 가장 높은 수치만큼 감소,persistent,medium,아이템의 최고 수치가 어느 스탯 기준인지 불명확
-X03363,1,전체 유닛수만큼 적군 무덤 / 유닛 소각후 소각수만큼 적 / 무덤맨위 롱소드 생성한다.,activated,,,enemy_discard_pile,destroy,count=양측 필드 전체 유닛 수;target=유닛,instant,high,
-X03363,2,전체 유닛수만큼 적군 무덤 / 유닛 소각후 소각수만큼 적 / 무덤맨위 롱소드 생성한다.,activated,,,enemy_discard_pile,create_card,card=롱소드;count=실제 소각 수;destination=적군 소각장 맨 위,instant,high,
+X03363,1,전체 유닛수만큼 적군 무덤 / 유닛 소각,activated,,,enemy_discard_pile,discard_card,count=양측 필드 전체 유닛 수;from=적군 소각장 유닛,instant,high,
+X03363,2,소각후 소각수만큼 적 / 무덤맨위 롱소드 생성한다.,activated,,,enemy_discard_pile,create_card,card=롱소드;count=실제 소각 수;destination=적군 소각장 맨 위,instant,high,
 X03364,1,아군 유닛1의 코인수를 / 아군전체 코인수로 변경,activated,,,ally_field_unit_1,set_stats,coin=아군 필드 전체 코인 수,persistent,high,
-X03365,1,아군 각각의 특수기술을 / 적군 각각의 특수기술과 / 교체한다.(일반공격 포함),activated,,,other,other,special_skills=아군·적군 각 유닛 대응 교환;include=일반공격,persistent,low,특수기술 교환을 나타내는 operation 부재
+X03365,1,아군 각각의 특수기술을 / 적군 각각의 특수기술과 / 교체한다.(일반공격 포함),activated,,,other,replace_skill,scope=아군·적군 각각의 특수기술 교환;include=일반공격,persistent,medium,양측 유닛의 대응 순서와 일반공격 포함은 원문에 명시
 X03366,1,"아군지형수가 많을 경우 아 / 군지형수와 적군지형수 차 / 이로 적군전체 HP감소, LP / =1이상 지형만 적용",activated,아군 지형 수 > 적군 지형 수,,all_enemies,modify_stats,hp=-(아군 지형 수-적군 지형 수);eligible=LP 1 이상 지형,instant,high,지형 조건의 LP는 Land Point
 X03367,1,적군 유닛1의 lv 만큼 / 적군 유닛1 제외한 적전체 / HP 감소시킨다.,activated,,,all_enemies,modify_stats,hp=-(적군 유닛1 레벨);exclude=적군 유닛1,instant,high,
 X03368,1,노바 발동시 필드의 슬롯 / 번호로 적군 전체 HP 감소,activated,,,all_enemies,modify_stats,hp=-(각 유닛의 필드 슬롯 번호),instant,medium,
-X03369,1,적군 필드 마법1을 상대 / 핸드 마법1과 교체한다.,activated,,,other,swap_stats,card=적군 필드 마법1↔적군 핸드 마법1,instant,low,카드 교체이며 능력치 교환 operation은 부정확
+X03369,1,적군 필드 마법1을 상대 / 핸드 마법1과 교체한다.,activated,,,other,move_card,swap=적군 필드 마법1↔적군 핸드 마법1,instant,medium,카드 교환. 슬롯의 점유·카드의 시점 유지 여부는 원문만으로 불명확
 X03370,1,"아이템 장착 적군유닛을 / ""순수한영혼""으로 교체한다",activated,아이템 장착,,all_enemies,transform_card,card=순수한영혼,persistent,high,
 X03371,1,적군 유닛 전체 각각의 DP / 만큼 적군 각각 AP감소,activated,,,all_enemies,modify_stats,ap=-(각 대상 자신의 DP),persistent,high,
 X03372,1,아군 유닛 전체 각각 자신의 / 킬수만큼 레벨 상승.,activated,,,all_allies,modify_level,level=+(각 유닛 자신의 킬 수),persistent,high,
 X03373,1,턴의 일의자리수만큼 / 아군유닛 1의 AP가 증가,activated,,,ally_field_unit_1,modify_stats,ap=+(턴 수 일의 자리 숫자),persistent,high,
-X03374,1,야수제외 아군 유닛 전체 / 야수화 상태 3턴간 부여후 / AP 1 증가,activated,야수 능력 제외,,all_allies,grant_skill,skill=야수;ap=+1;n_turns=3,n_turns:3,high,규칙 설명: 야수 능력으로 변경
+X03374,1,야수제외 아군 유닛 전체 / 야수화 상태 3턴간 부여후,activated,야수 능력 제외,,all_allies,apply_status,status=야수화,n_turns:3,high,규칙 설명: 야수 능력으로 변경
 X03375,1,"아군 마법 유닛수만큼 아군 / 유닛1 DP 증가,AP 감소",activated,,,ally_field_unit_1,modify_stats,dp=+아군 마법 유닛 수;ap=-아군 마법 유닛 수,persistent,high,
 X03376,1,아군 LP와 적군 LP를 / 교환한다.,activated,,,other,other,LP=아군↔적군,instant,high,LP는 Land Point
 X03377,1,아군 유닛 전체 자신의 / 필드번호만큼 AP 증가,activated,,,all_allies,modify_stats,ap=+(각 유닛의 필드 슬롯 번호),persistent,high,
