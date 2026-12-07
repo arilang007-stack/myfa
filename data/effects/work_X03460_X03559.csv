@@ -88,7 +88,7 @@ X03508,3,넘어간 유 / 닛수만큼 AP 증가.,activated,앞 단계에서 이�
 X03508,4,아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,persistent,medium,상태 지속시간은 원문에 미기재
 X03509,1,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,all_allies,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);from=아군 필드 뒤쪽부터;stats=신선 능력치",persistent,low,'신선 능력치'의 구체적인 AP/DP/HP 수치가 원문에 없어 실행값 미확정
 X03509,2,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,all_enemies,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);from=적군 필드 앞쪽부터;stats=신선 능력치",persistent,low,'신선 능력치'의 구체적인 AP/DP/HP 수치가 원문에 없어 실행값 미확정
-X03509,3,그 수만큼 턴증가.,activated,,,game,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,
+X03509,3,그 수만큼 턴증가.,activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,
 X03510,1,아군 핸드 첫번째 빈공간의 / 수에 위치해 있는 적군 / 유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,persistent,medium,아군 핸드 첫 빈 공간의 슬롯 번호를 적군 필드 슬롯에 대응
 X03511,1,적군 장비 유닛은 자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석
 X03512,1,아군 유닛수만큼 적군 AP / 감소하고,activated,,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수),persistent,high,
