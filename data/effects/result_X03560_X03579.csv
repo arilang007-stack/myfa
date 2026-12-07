@@ -1,5 +1,5 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X03560,1,카드를 소울만 유지한 채 / ""매직베터""로 교체한다.,activated,적군 핸드의 지형 제외 카드 중 최고 레벨,,enemy_hand_card_one,transform_card,card=매직베터;preserve=soul_only,persistent,medium,최고 레벨 동률 시 선택 기준은 원문에 없음
+X03560,1,"카드를 소울만 유지한 채 / ""매직베터""로 교체한다.",activated,적군 핸드의 지형 제외 카드 중 최고 레벨,,enemy_hand_card_one,transform_card,card=매직베터;preserve=soul_only,persistent,medium,최고 레벨 동률 시 선택 기준은 원문에 없음
 X03561,1,AP를 최대 0까지 감소.,activated,특수기술 보유 유닛 전체의 수만큼; AP는 0 미만으로 내려가지 않음,,all_enemies,modify_stats,ap=-(아군+적군 필드 특수기술 보유 유닛 수);min_ap=0,persistent,medium,적 필드의 특수기술 보유 유닛 전체가 대상
 X03562,1,아군 유닛 1 DP를 증가,activated,증가량=적군 필드 빈 공간 수,,ally_field_unit_1,modify_stats,dp=+(적군 필드 빈 공간 수),persistent,high,
 X03562,2,시키고 재생능력부여.,activated,,,ally_field_unit_1,grant_skill,skill=재생,persistent,high,
