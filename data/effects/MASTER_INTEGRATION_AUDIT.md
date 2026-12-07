@@ -105,3 +105,17 @@
 - 정식 master에 7행/7 effect_id 추가. 이전 6,808행/2,369 effect_id에서 6,815행/2,376 effect_id로 변경. master 전체 12열 및 effect_id+effect_no 중복 0 확인 후 GitHub 재조회한다.
 - 코인 수 교환 및 무소울 비용 변경은 전용 허용 operation이 없어 other로 유지하고 세부 의미를 value/note에 명시했다. 허용 enum은 임의 변경하지 않았다.
 - 브랜치 chatgpt-workspace만 수정, main 읽기 전용.
+
+
+## 사용자 확정 능력치 기호 규칙의 기존 행 소급 적용 (2026-12-08)
+- 사용자 확정: ▲는 상승 가능/하락 불가, ▼는 상승 불가/하락 가능, *는 수치 고정.
+- 해당 규칙을 X03560–X04059의 기존 master 행 중 기호 의미를 불명확 사유로 낮은 confidence 또는 other 처리했던 행에 소급 적용했다.
+- X03596 서클온레벨: 적군 각 유닛 HP를 자기 Lv로 설정하고 ▼ 부여. 기호 의미를 반영해 confidence=high.
+- X03714 샤인블라인드: 대상 적군 유닛 AP를 적 핸드 카드 수로 설정하고 *로 고정. confidence=high.
+- X03829 힘의부여: 맨 뒤 아군 유닛 AP=*0으로 확정, operation=set_stats. 후속 전체 아군 AP 상승에서도 고정 AP는 변하지 않는다는 규칙을 note에 명시. 두 번째 행의 나눗셈 기준 불확실성은 low 유지.
+- X03841 일당백: 앞 단계 AP 감소 후 * 부여는 감소된 AP를 고정하는 동작으로 확정. 두 번째 행 confidence=high. 첫 행의 HP 차이 절댓값 불확실성은 low 유지.
+- X03857 녹슨무기고: 적 장비 유닛 AP=*0으로 확정, operation=set_stats, confidence=high.
+- X03970 그물사냥: AP=*0 유지, DP/HP ▼ 부여를 set_symbol로 명확화하고 persistent 처리. 기호 의미 확정으로 confidence=high.
+- X04058 얼음폭포: DP/HP 하향 고정은 ▼ 부여로 기록하며, 상승 불가·유지 또는 하락 가능 규칙을 명시. confidence=high.
+- X04043의 원문 하이픈(-)은 ▲/▼/*와 동일한 기호라고 사용자 확인되지 않아 변경하지 않았다.
+- 카드명·효과명·원문·source_span은 변경하지 않았다. 수정 대상은 effects_master.csv의 분류/해석 필드와 note/confidence뿐이다.
