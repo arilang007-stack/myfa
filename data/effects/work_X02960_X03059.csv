@@ -96,3 +96,33 @@ X03017,3,상대 핸드 빈공간이 없으면 적 필드 맨 뒤 유닛 파괴.,
 X03018,1,아군 유닛1 이 아이템 / 미장착인경우 레벨이 10이 / 된다,activated,아이템 미장착,,ally_field_unit_1,modify_level,level=10,permanent,high,레벨을 10으로 설정
 X03019,1,아군지형1을 파괴하고,activated,,,ally_backfield_terrain,destroy,count=1,instant,high,
 X03019,2,적군지형1을 파괴한다,activated,,,enemy_backfield_terrain,destroy,count=1,instant,high,
+X03020,1,아군 장착 아이템 소멸.,activated,,,all_allies,other,remove_equipped_items=all;mode=소멸,instant,low,소멸은 원문에 명시되나 아이템의 정확한 이동·삭제 처리 불명
+X03020,2,아군 백필드 LP=1 / 지형을 고대의정글로 교체.,activated,아군 백필드 LP=1 지형,,ally_backfield_terrain,transform_card,to=고대의정글,permanent,high,
+X03021,1,전투 후 Soul Cost시 아군 / 적군 전체유닛 유지비용을 / 2배로 지불하게 된다.,on_soul_cost,전투 후 소울코스트,,all_allies,modify_upkeep,upkeep_payment=×2,instant,high,중복 효과 처리 안 됨
+X03021,2,전투 후 Soul Cost시 아군 / 적군 전체유닛 유지비용을 / 2배로 지불하게 된다.,on_soul_cost,전투 후 소울코스트,,all_enemies,modify_upkeep,upkeep_payment=×2,instant,high,중복 효과 처리 안 됨
+X03022,1,"아군 장비, 마법 1유닛의 / 기술,AP,코인수를 아군 / 야수전체에게 부여한다.",activated,장비 또는 마법 능력,,all_allies,replace_skill,skill=아군 장비·마법 유닛 1의 특수기술,permanent,medium,대상 아군 야수 유닛 전체
+X03022,2,"아군 장비, 마법 1유닛의 / 기술,AP,코인수를 아군 / 야수전체에게 부여한다.",activated,장비 또는 마법 능력,,all_allies,set_stats,ap=아군 장비·마법 유닛 1의 AP,permanent,medium,
+X03022,3,"아군 장비, 마법 1유닛의 / 기술,AP,코인수를 아군 / 야수전체에게 부여한다.",activated,장비 또는 마법 능력,,all_allies,modify_coin,coin_count=아군 장비·마법 유닛 1의 코인 수,permanent,medium,능력 규칙 설명: 대상 야수 유닛 전체가 해당 유닛과 동일 AP·코인·특수기술이 됨
+X03023,1,아군 금속지형 수 만큼 농민을 / 다음 위치에 소환,activated,아군 금속지형 수,,ally_empty_slot,create_card,card=농민;count=아군 금속지형 수;position=next_location,instant,high,다음 위치 소환은 해당 위치 카드의 행동 상태를 물려받음
+X03023,2,금속지형을 메마른대지로 / 변화시킨다.,activated,아군 금속지형,,ally_backfield_terrain,transform_card,from=금속지형;to=메마른대지,permanent,high,교체된 지형 카드는 소각장 이동
+X03024,1,아군유닛 아이템 모두 파괴.,activated,,,all_allies,destroy,target=equipped_items;count=all,instant,high,파괴된 아이템 수를 다음 효과에 사용
+X03024,2,파괴된 아이템 수만큼 다음 / 위치에 아이언골렘 소환.,activated,파괴된 아이템 수,,ally_empty_slot,create_card,card=아이언골렘;count=파괴된 아이템 수;position=next_location,instant,high,다음 위치 소환은 해당 위치 카드의 행동 상태를 물려받음
+X03025,1,아군 필드 빈공간당 3장의 / 아군 소각장 카드를 삭제한 / 후,activated,아군 필드 빈 공간 수×3장,,ally_discard_pile,discard_card,count=아군 필드 빈 공간 수×3;from=아군 소각장,instant,high,소각장 카드가 부족하면 소환하지 않음
+X03025,2,아군 필드 빈공간 수만 / 큼 무소울을 가지는 스컬기 / 마병을 다음 위치에 소환.,activated,아군 필드 빈 공간 수; 소각장 카드가 충분함,,ally_empty_slot,create_card,card=스컬기마병;count=아군 필드 빈 공간 수;무소울=빈 공간 수;position=next_location,instant,high,능력 규칙 설명: 소각장 카드 부족 시 소환 안 됨; 다음 위치 소환은 행동 상태를 물려받음
+X03026,1,"핸드의 1,2레벨 유니트를 / 아군 필드의 빈 공간만큼 / 다음 위치에 소환한다.",activated,레벨 1 또는 2; 아군 필드 빈 공간 수,,ally_empty_slot,create_card,card=아군 핸드의 레벨 1·2 유닛;count=아군 필드 빈 공간 수;position=next_location,instant,medium,핸드 대상 선택 순서는 원문에 명시되지 않음
+X03027,1,아군 유니트의 수 x2만큼 / 불소울을 전투턴에 생성 / 한다.,activated,전투 턴,,own_player,generate_soul,type=불소울;count=아군 유닛 수×2;when=전투턴,instant,high,전투 턴에만 생성
+X03028,1,아군 유니트 전체는 자신의 / 속성으로 레벨에 유소울 +2,activated,,,all_allies,modify_level,level=+2;attribute=각 유닛 자신의 속성,permanent,high,능력 규칙 설명: 해당 카드와 동일한 속성(카드 테두리 속성)으로 레벨 증가
+X03029,1,아군 스톤골렘 수만큼의 적 / 군 HP-3,activated,아군 스톤골렘 수,,all_enemies,deal_damage,hp=아군 스톤골렘 수×3,instant,high,아군 필드에 스톤골렘이 없으면 발동하지 않음
+X03029,2,스톤골렘 DP=0,activated,아군 스톤골렘,,all_allies,set_stats,dp=0,permanent,high,
+X03030,1,아군마법 모두 소멸.,activated,,,all_allies,destroy,type=마법;count=all,instant,high,소멸은 해당 카드 소각장 이동
+X03030,2,"Lv1,2 / 마법소멸시 지니1,",activated,파괴된 아군 마법 레벨 1 또는 2,,ally_empty_slot,create_card,card=지니1;count=파괴된 레벨 1·2 마법 수;position=맨 뒤,instant,high,"맨 뒤 소환, 행동 가능"
+X03030,3,Lv3이상 / 마법은 지니2 맨 뒤에소환,activated,파괴된 아군 마법 레벨 ≥ 3,,ally_empty_slot,create_card,card=지니2;count=파괴된 레벨 3 이상 마법 수;position=맨 뒤,instant,high,"맨 뒤 소환, 행동 가능"
+X03031,1,상대덱 맨위로 모래언덕을 / 아군 프론트필드 남은 공간 / 수만큼 추가한다.,activated,,,enemy_player,deck_rule,add_to_top=모래언덕;count=아군 프론트필드 빈 공간 수,instant,high,
+X03032,1,아군 장비 능력 유니트는 / =6 / =1 / =6 이 된다.,activated,장비능력,,all_allies,set_stats,ap=6;dp=1;hp=6,permanent,high,
+X03033,1,"적군 유니트 둘에게 / DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_1,modify_stats,dp=-3;hp=-2,persistent,medium,"능력 규칙 설명: 적 필드 유닛 1, 2에 적용"
+X03033,2,"DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_2,modify_stats,dp=-3;hp=-2,persistent,medium,
+X03034,1,6~10번째 지형 수만큼의 / 적군에 HP-4,activated,6~10번째 지형 수만큼,,all_enemies,modify_stats,hp=-4;count=6~10번째 지형 수,persistent,low,적용 대상 선택 순서와 HP 감소가 직접 데미지인지는 원문에 설명 없음
+X03034,2,지형1파괴,activated,,,other,other,지형 1장 파괴,instant,low,파괴할 지형의 진영·선택 규칙이 원문에 없음
+X03035,1,"아군필드 ""넝쿨숲"" 1 파괴",activated,,,ally_backfield_terrain,destroy,card=넝쿨숲;count=1,instant,high,
+X03035,2,"아군유닛 수만큼 다음 위치 / 에 ""빈+야수고삐"" 소환",activated,아군 유닛 수,,ally_empty_slot,create_card,card=빈;count=아군 유닛 수;position=next_location,instant,high,다음 위치 소환은 행동 상태를 물려받음
+X03035,3,"""빈+야수고삐"" 소환",activated,앞 행에서 소환한 빈,,ally_empty_slot,equip_card,card=야수고삐,while_equipped,medium,야수고삐 아이템을 소환된 빈에 장착
