@@ -1,0 +1,42 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03260,1,아군 필드 유닛당 3장씩 아군 소각장 카드를 삭제하고,activated,,,ally_discard_pile,destroy,count=아군 필드 유닛 수×3,instant,high,
+X03260,2,아군 필드 유닛을 상급강화 상태가 2턴간 부여된 네크로멘서로 교체.,activated,,,all_allies,transform_card,card=네크로멘서;status=상급강화;n_turns=2,persistent,high,
+X03260,3,"AP/DP/HP+1, 코인+1, 코인확률+10%.",on_summon,,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:2,high,네크로멘서 상급강화 상태의 능력치 효과
+X03260,4,"코인+1, 코인확률+10%.",on_summon,,,self,modify_coin,coin=+1;coin_probability=+10%,n_turns:2,high,네크로멘서 상급강화 상태
+X03261,1,"아군 소각장에 위치한 지형 카드 수 +2만큼의 """"스켈톤"""" 유닛을 아군 소각장 맨 위에 생성한다.",activated,,,ally_discard_pile,create_card,card=스켈톤;count=아군 소각장 지형 수+2;destination=아군 소각장 맨 위,instant,high,
+X03262,1,아군 유닛1의 킬수 이하인 AP를 가진 적군유닛 전체를 행동불능시킨다.,activated,적 유닛 AP ≤ 아군 유닛1 킬 수,,all_enemies,apply_status,status=행동불능,persistent,high,
+X03263,1,"아군 핸드의 유닛수만큼 아군, 적군 핸드 유닛은 소멸된다.",activated,,,other,destroy,count=아군 핸드 유닛 수;targets=아군·적군 핸드 유닛,instant,high,
+X03264,1,아군 AP 4이하유닛 AP는 APx2,activated,아군 AP ≤ 4,,all_allies,modify_stats,ap=AP×2,persistent,high,
+X03264,2,AP 5 이상 유닛 AP는 AP /2 가 된다,activated,아군 AP ≥ 5,,all_allies,modify_stats,ap=floor(AP/2),persistent,high,
+X03265,1,적군 프론트 필드의 아이템을 모두 적군 핸드로 이동.,activated,,,enemy_hand_all,move_card,items=적군 프론트 필드 전체;destination=적군 핸드,instant,high,
+X03266,1,적군 3레벨 이하 유닛 1의 HP 가 적군 유닛 전체 HP가 된다.,activated,대상 유닛 레벨 ≤ 3,,enemy_field_unit_1,set_stats,hp=적군 필드 유닛 전체 HP 합,persistent,medium,
+X03267,1,"적군 유닛 1,2 자신의 lv 만큼 각각 AP가 감소된 후",activated,,,other,modify_stats,"ap=-(각 대상 자신의 레벨);targets=적 유닛1,2",persistent,high,
+X03267,2,고정된다.,activated,,,other,other,"stats_lock=true;targets=적 유닛1,2",persistent,high,* 기호는 외부 요인에 의한 능력치 변동 불가
+X03268,1,아군핸드 아이템 수 이하 lv 인 아군적군 유닛은 행동불능,activated,유닛 레벨 ≤ 아군 핸드 아이템 수,,other,apply_status,status=행동불능;targets=아군·적군 필드 유닛,persistent,high,
+X03269,1,"적군 유닛 1,2,3 AP,DP =0",activated,,,other,set_stats,"ap=0;dp=0;targets=적 유닛1,2,3",persistent,high,
+X03269,2,AP DP 감소수치 만큼 HP가 증가한다.,activated,,,other,modify_stats,"hp=+(감소한 AP+DP 합);targets=적 유닛1,2,3",persistent,high,
+X03270,1,아군 적군 유닛의 합 이하 lv의 적군 핸드 마법을 아군 필드 빈공간 수만큼 소멸,activated,마법 레벨 ≤ 아군·적군 필드 유닛 수 합,,enemy_hand_unit_one,destroy,count=아군 필드 빈 공간 수;target=적 핸드 마법,instant,medium,
+X03271,1,핸드 아이템 1을 파괴한 후,activated,,,own_player,destroy,item=아군 핸드 아이템1,instant,high,
+X03271,2,그 자리에 적 마법 1을 금속 소울로 바꾼 후 이동.,activated,,,enemy_field_unit_1,transform_card,card=금속소울;source=적 마법1;destination=아군 핸드,instant,low,핸드 아이템이 있던 자리의 의미가 불명확
+X03272,1,아군 핸드 아이템 파괴,activated,,,own_player,destroy,items=아군 핸드 아이템 전체,instant,high,
+X03272,2,파괴수만큼 소각장 맨위 유닛 핸드로 소환,activated,,,ally_hand_all,move_card,count=파괴된 아이템 수;source=아군 소각장 맨 위 유닛;destination=아군 핸드,instant,high,
+X03273,1,적군 유닛 자신의 유지비 만큼 각각 자신의 AP DP 감소 시킨다.,activated,,,all_enemies,modify_stats,ap=-(각 유닛 유지비);dp=-(각 유닛 유지비),persistent,high,
+X03274,1,아군 백필드 대지지형1을 상대 덱위로 이동후,activated,,,own_player,move_card,card=아군 백필드 대지지형1;destination=적군 덱 맨 위,instant,high,
+X03274,2,적군 유닛 1 파괴,activated,,,enemy_field_unit_1,destroy,,instant,high,
+X03275,1,상대핸드의 지형수 만큼의 적군 유닛에게 상대핸드 지형수만큼 HP 감소시킨다,activated,,,all_enemies,modify_stats,hp=-(적군 핸드 지형 수);count=적군 핸드 지형 수,persistent,high,
+X03276,1,턴의 첫째자리수 만큼 아군 적군 유닛 lv 이 된다.,activated,,,other,modify_level,level=턴 수 첫째자리 숫자;targets=아군·적군 전체 유닛,persistent,high,규칙 설명: 변경되는 레벨은 모두 유소울
+X03277,1,남은 무소울 만큼 아군 유닛 전체 코인 개수 증가,activated,,,all_allies,modify_coin,coin=+남은 무소울 수,persistent,high,
+X03278,1,"아군, 적군 모든 유닛 공/방/체를 더한뒤 유닛수 만큼 공/방/체에 각각 분배한다.",activated,,,other,set_stats,stats=양측 전체 AP·DP·HP 합을 전체 유닛 수로 분배,persistent,low,분배 방식이 균등 설정인지 개별 증가인지 불명확
+X03279,1,아군 마법유닛 수만큼 아군 핸드의 지형은 천공의과수원이 된다.,activated,,,ally_hand_all,transform_card,card=천공의과수원;count=아군 마법 유닛 수;target=아군 핸드 지형,persistent,high,
+X03279,2,마법유닛은 소멸,activated,,,all_allies,destroy,target=아군 마법 능력 유닛,instant,high,
+X03280,1,적군 유닛 1 HP -3,activated,,,enemy_field_unit_1,modify_stats,hp=-3,persistent,high,
+X03280,2,아군 소각장 유닛 4장 소각,activated,,,ally_discard_pile,destroy,count=4;target=유닛,instant,high,
+X03280,3,"핸드 """"끊임없는공격"""" 카드 1장 생성",activated,,,ally_hand_all,create_card,card=끊임없는공격;count=1,instant,high,
+X03281,1,자폭공격기술 보유 유닛의 공1/방1/체2 증가,activated,자폭공격기술 보유,,all_allies,modify_stats,ap=+1;dp=+1;hp=+2,persistent,high,
+X03281,2,코인확률 +20% 한다.,activated,자폭공격기술 보유,,all_allies,modify_coin,coin_probability=+20%,persistent,high,
+X03282,1,아군 소각장 유닛 2장당 LP 1씩 증가,activated,,,own_player,other,LP=+(아군 소각장 유닛 수/2),instant,high,LP는 Land Point
+X03282,2,증가된만큼의 소각장 유닛은 소각,activated,,,ally_discard_pile,destroy,count=LP 증가량×2;target=유닛,instant,high,규칙 설명: 소각되는 유닛은 LP 증가의 두 배
+X03283,1,아군 유닛전체 HP 1 감소,activated,,,all_allies,modify_stats,hp=-1,instant,high,
+X03283,2,아군 유닛 전체 다음턴 유지비는 없음,turn_start,,,all_allies,modify_upkeep,upkeep=0,instant,high,다음 턴
+X03284,1,턴 첫째자리가 1-5면 적군 해당 필드의 유니트 HP-6.,activated,턴 첫째자리 숫자 1~5,,all_enemies,modify_stats,hp=-6;target=해당 필드 번호,instant,medium,
+X03284,2,6-0인 경우(자리수-5)로 해당 필드의 아군 AP+6,activated,턴 첫째자리 숫자 6~0,,all_allies,modify_stats,ap=+6;target=해당 필드 번호;formula=자리수-5,instant,low,원문 '6-0' 범위 의미 불명확
