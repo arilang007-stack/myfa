@@ -195,11 +195,11 @@ X02843,3,아군 백필드 생성 유소울이 모두 / 숲소울이면 다음턴
 X02843,4,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 숲유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02844,1,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,다음 턴 생성 후 LP 감소
 X02844,2,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 금속유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
-X02844,3,아군 백필드 생성 유소울이 모두 / 금속소울이면 다음턴에 금속소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,generate_soul,type=금속유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02844,3,아군 백필드 생성 유소울이 모두 / 금속소울이면 다음턴에 금속소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,generate_soul,type=금속유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02844,4,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 금속유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02845,1,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,다음 턴 생성 후 LP 감소
 X02845,2,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 대지유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
-X02845,3,아군 백필드 생성 유소울이 모두 / 대지소울이면 다음턴에 대지소울을 / 2소울 생성,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,generate_soul,type=대지유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02845,3,아군 백필드 생성 유소울이 모두 / 대지소울이면 다음턴에 대지소울 / 을 2소울 생성,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,generate_soul,type=대지유소울;count=2;when=next_turn,instant,medium,다음 턴 생성 조건; 매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02845,4,아군 LP를 1 감소시킨 / 후,passive,아군 백필드 생성 유소울이 모두 대지유소울,,own_player,modify_lp,lp=-1,instant,medium,발동 후 LP 감소; LP가 0이면 다음 턴 생성 LP=0
 X02846,1,아군 라이프-1,turn_start,다음 턴 소울 생성 후,,own_player,modify_lp,lp=-1,instant,medium,다음 턴 생성 후 LP 감소
 X02846,2,자신을 생성 무소울이 1인 일반지형으로 변경한다,passive,아군 백필드 생성 유소울이 모두 빛유소울,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,permanent,medium,발동 후 매직랜드에서 일반지형으로 변환
