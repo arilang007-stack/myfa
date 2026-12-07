@@ -27,3 +27,34 @@ X04276,2,적필드 HP 짝수 유닛 HP-1,activated,적군 필드 유닛 HP 짝�
 X04277,1,"적 필드 유닛 앞에서부터순서대로 2,1,2,1,2의 HP데미지를 준다.",activated,,,enemy_field_unit_1,deal_damage,"hp_damage_sequence=2,1,2,1,2;order=front_to_back",instant,high,"적군 필드 유닛 앞에서부터 순서대로 HP 피해 2,1,2,1,2 적용."
 X04278,1,이름수가 동일한 적군 핸드 카드는 모두 파괴,activated,적군 핸드 카드 이름 글자 수=적군 필드 마법카드1 이름 글자 수,,enemy_player,destroy,target=적군 핸드 카드 전체;filter=이름 글자 수가 적군 필드 마법1과 동일,instant,high,적군 필드 마법 카드1과 이름 글자 수가 같은 적군 핸드 카드 전체 파괴.
 X04279,1,아군적군 해당 유닛은 행동불능,activated,아군 필드 유닛1 유소울 수=적군 필드 유닛1 유소울 수,,other,apply_status,status=행동불능;target=아군 필드 유닛1 및 적군 필드 유닛1,n_turns:1,high,아군과 적군 필드 유닛1의 유소울 수가 같으면 양쪽 해당 유닛 모두 행동불능.
+X04280,1,아군 행동가능 필드유닛 1덱으로 이동.,activated,아군 필드 행동 가능 유닛,,ally_field_unit_1,move_card,destination=아군 덱,instant,high,아군 행동 가능한 필드 유닛1을 아군 덱으로 이동.
+X04280,2,"해당 유닛유소울만큼 적 1데미지,",activated,,,enemy_field_unit_1,deal_damage,hp_damage=이동한 아군 유닛1의 유소울 수,instant,high,이동한 유닛의 유소울 수만큼 적군 필드 유닛1에 HP 피해.
+X04280,3,무소울만큼 적 2데미지.,activated,,,enemy_field_unit_2,deal_damage,hp_damage=이동한 아군 유닛1의 무소울 수,instant,high,이동한 유닛의 무소울 수만큼 적군 필드 유닛2에 HP 피해.
+X04281,1,이름수와 능력이 같은 적군 필드유닛은,activated,적군 필드 유닛 이름 글자 수 및 능력=아군 핸드 유닛1,,all_enemies,transform_card,replacement=아군 핸드 유닛1;filter=이름 글자 수와 능력이 모두 일치,instant,high,아군 핸드 유닛1과 이름 글자 수 및 능력이 같은 적군 필드 유닛 전체를 해당 아군 핸드 유닛으로 교체.
+X04282,1,적 필드 마법 1이 아군 핸드 유닛수 x2 이하 레벨일경우 파괴.,activated,적군 필드 마법1 Lv≤아군 핸드 유닛 수×2,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 레벨이 아군 핸드 유닛 수의 2배 이하이면 파괴.
+X04283,1,"아군 핸드 야수 1의 AP를아군 필드 장비,마법 유닛전체의 AP에 더한다.",activated,,,all_allies,modify_stats,ap=+아군 핸드 야수 유닛1 AP;filter=아군 필드 장비 또는 마법 능력 유닛,persistent,high,아군 핸드 야수 유닛1의 AP를 아군 필드 장비·마법 능력 유닛 전체 AP에 각각 더함.
+X04284,1,"아군 핸드 야수 유닛 1 파괴,",activated,,,ally_hand_unit_one,destroy,filter=야수 종족,instant,high,아군 핸드 야수 유닛1 파괴.
+X04284,2,파괴된 유닛의 무소울수만큼 아군 필드 장비 유닛1 AP와 DP가 증가한다.,activated,앞 단계에서 파괴한 야수 유닛의 무소울 수,,ally_field_unit_1,modify_stats,ap=+파괴된 유닛 무소울 수;dp=+파괴된 유닛 무소울 수;filter=장비 능력 유닛,persistent,high,파괴된 아군 핸드 야수의 무소울 수만큼 아군 필드 장비 유닛1의 AP와 DP 증가.
+X04285,1,아군 적군 핸드유닛 1파괴후,activated,,,other,destroy,target=아군 핸드 유닛1 및 적군 핸드 유닛1,instant,high,아군과 적군 핸드 유닛1을 각각 파괴.
+X04285,2,파괴된 유닛의 레벨차이로 적필드 유닛 1데미지,activated,앞 단계에서 파괴한 아군·적군 핸드 유닛의 레벨 차이,,enemy_field_unit_1,deal_damage,hp_damage=파괴된 두 유닛의 레벨 차이,instant,medium,파괴한 아군·적군 핸드 유닛의 레벨 차이만큼 적군 필드 유닛1에 HP 피해. 절댓값 여부는 원문에 없음.
+X04286,1,"적필드 5레벨이하 유닛중무소울이 유소울보다 많은유닛 전체는, 자신의 레벨만큼 각각 공방체 감소",activated,적군 필드 유닛 Lv≤5;무소울 수>유소울 수,,all_enemies,modify_stats,ap=-각 대상 유닛 Lv;dp=-각 대상 유닛 Lv;hp=-각 대상 유닛 Lv;filter=조건 충족 유닛,persistent,high,5레벨 이하이며 무소울 수가 유소울 수보다 많은 적군 유닛 각각의 AP/DP/HP를 자기 레벨만큼 감소.
+X04287,1,적 백필드 지형수와 같은레벨의 아군 장비 유닛1을아군 필드 맨뒤 소환,activated,아군 핸드 장비 유닛1 Lv=적군 백필드 지형 수,,last_ally_field_unit,move_card,source=아군 핸드 장비 유닛1;destination=아군 필드 맨 뒤,instant,high,적군 백필드 지형 수와 레벨이 같은 아군 핸드 장비 유닛1을 아군 필드 맨 뒤로 이동.
+X04288,1,적 마법 1이 아군 LP * 2이하 레벨이면 파괴.,activated,적군 필드 마법1 Lv≤아군 LP×2,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 마법1 레벨이 아군 LP의 2배 이하이면 파괴.
+X04288,2,LP=0,activated,앞 단계의 적군 마법 파괴 성공,,enemy_player,modify_lp,lp=0,instant,high,조건을 만족해 마법 파괴에 성공하면 적군 LP를 0으로 설정.
+X04289,1,적 필드 6레벨 이상 야수유닛 모두 파괴.,activated,적군 필드 야수 유닛 Lv≥6,,all_enemies,destroy,filter=야수 종족;level≥6,instant,high,적군 필드 6레벨 이상 야수 유닛 전체 파괴.
+X04289,2,파괴된수만큼 적 핸드 빈공간에메마른대지 생성.,activated,앞 단계에서 파괴한 야수 유닛 수,,enemy_player,create_card,card=메마른대지;count=파괴된 야수 유닛 수;destination=적군 핸드 빈 공간,instant,high,파괴된 적군 야수 유닛 수만큼 메마른대지를 적군 핸드 빈 공간에 생성.
+X04290,1,"적 필드 1번 유닛 맨뒤로이동 후,",activated,,,enemy_field_unit_1,move_card,destination=적군 필드 맨 뒤,instant,high,적군 필드 유닛1을 맨 뒤로 이동.
+X04290,2,이동한 수만큼적 전체 AP 감소.,activated,앞 단계에서 유닛을 이동한 거리,,all_enemies,modify_stats,ap=-이동한 필드 위치 수,persistent,medium,유닛1을 맨 뒤로 이동한 위치 수만큼 적군 필드 전체 AP 감소. 이동 거리 산정 방식은 미확정.
+X04291,1,적 핸드 유닛 1의 레벨만큼 적 필드 유닛 HP데미지,activated,,,all_enemies,deal_damage,hp_damage=적군 핸드 유닛1 Lv,instant,high,적군 핸드 유닛1의 레벨만큼 적군 필드 유닛 전체 HP 피해.
+X04291,2,적 핸드 유닛 1 적 필드맨뒤에 소환.,activated,,,last_enemy_field_unit,move_card,source=적군 핸드 유닛1;destination=적군 필드 맨 뒤,instant,high,적군 핸드 유닛1을 적군 필드 맨 뒤로 이동.
+X04292,1,아군필드 유닛 1은 자신레벨이하 적핸드 마법1로교체된다.,activated,적군 핸드 마법1 Lv≤아군 필드 유닛1 Lv,,ally_field_unit_1,transform_card,replacement=적군 핸드 마법1,instant,high,아군 필드 유닛1을 적군 핸드 마법1로 교체. 적군 핸드 마법 레벨은 해당 아군 유닛 레벨 이하.
+X04293,1,적필드 유닛중 AP가 자신레벨 이하인 적 전체는공방체 -2,activated,적군 필드 유닛 AP≤자신의 Lv,,all_enemies,modify_stats,ap=-2;dp=-2;hp=-2,persistent,high,AP가 자기 레벨 이하인 적군 필드 유닛 전체 AP/DP/HP 2 감소.
+X04294,1,"아군적군 핸드필드 무속성1,2 레벨 유닛을 제외한 카드 전체는 유소울/NCS소울은 유지비로, 유지비는 유소울/NCS소울로 영구교체.",activated,무속성 1~2레벨 유닛 제외,,other,convert_soul,scope=아군·적군 핸드 및 필드의 모든 카드;colored_soul_and_NCS=neutral_soul_cost;neutral_soul_cost=colored_soul_and_NCS,permanent,medium,양 진영 핸드·필드에서 무속성 1~2레벨 유닛을 제외한 카드 전체의 유소울/NCS소울과 유지비를 서로 영구 교환.
+X04295,1,"아군 필드 최고레벨 야수1의 AP에서 아군, 적군 필드 유닛 수를 뺀 값으로적 필드 유닛 전체 방체단계별 데미지.",activated,,,all_enemies,deal_damage,damage=아군 최고 레벨 야수1 AP-(아군 필드 유닛 수+적군 필드 유닛 수);order=DP→HP,instant,medium,아군 최고 레벨 야수 유닛1 AP에서 양 진영 필드 유닛 수 합을 뺀 값만큼 적군 전체에 방체 단계 피해. 음수 결과 처리 미확정.
+X04296,1,"적 필드 유닛 1의 AP는 적필드 유닛 2의 DP와 동일해지고,",activated,,,enemy_field_unit_1,set_stats,ap=적군 필드 유닛2 DP,persistent,high,적군 필드 유닛1 AP를 적군 필드 유닛2 DP와 같게 설정.
+X04296,2,적 필드 유닛 2의AP는 적 필드 유닛 1의 DP와 동일해진다.,activated,,,enemy_field_unit_2,set_stats,ap=적군 필드 유닛1 DP,persistent,high,적군 필드 유닛2 AP를 적군 필드 유닛1 DP와 같게 설정.
+X04297,1,"아군 필드 유닛 1,2를 파괴하고",activated,,,other,destroy,target=아군 필드 유닛1 및 2,instant,high,아군 필드 유닛1과 2 파괴.
+X04297,2,파괴된 유닛 레벨합으로 적 핸드 유닛 1부터 HP 단계별 데미지.,activated,앞 단계에서 파괴한 아군 유닛의 레벨 합,,enemy_hand_unit_one,deal_damage,hp_damage=파괴된 아군 유닛 레벨 합;order=HP 단계별;start=적군 핸드 유닛1,instant,high,파괴된 아군 유닛 레벨 합만큼 적군 핸드 유닛1부터 HP 단계별 피해.
+X04297,3,파괴된 유닛 레벨합 이하 적필드 유닛 전체 행동불능.,activated,적군 필드 유닛 Lv≤파괴된 아군 유닛 레벨 합,,all_enemies,apply_status,status=행동불능;filter=레벨이 파괴된 유닛 레벨 합 이하,n_turns:1,high,파괴된 아군 유닛 레벨 합 이하 레벨인 적군 필드 유닛 전체 행동불능.
+X04298,1,아군 필드 유닛수와 아군남은 무소울수가 일치하면적 최고레벨 유닛 1 파괴.,activated,아군 필드 유닛 수=아군 남은 무소울 수,,all_enemies,destroy,selection=적군 필드 최고 레벨 유닛1,instant,high,아군 필드 유닛 수와 남은 무소울 수가 같으면 적군 필드 최고 레벨 유닛1 파괴.
+X04299,1,적 백필드 지형수에서 아군 백필드 지형을 뺀 수만큼 아군 소각장 맨 밑에서부터 물속성 지형 카드 아군 백필드 빈공간에 소환.,activated,적군 백필드 지형 수>아군 백필드 지형 수,,ally_backfield_terrain,create_card,card=아군 소각장 맨 아래부터 물속성 지형 카드;count=적군 백필드 지형 수-아군 백필드 지형 수;destination=아군 백필드 빈 공간,instant,medium,적군 백필드 지형 수에서 아군 백필드 지형 수를 뺀 수만큼 아군 소각장 맨 아래부터 물속성 지형 카드를 아군 백필드 빈 공간에 생성.
