@@ -46,3 +46,31 @@ X02877,1,"아군, 적군 전체 HP-",activated,,,all_allies,modify_stats,hp=-(�
 X02877,2,"아군, 적군 전체 HP-",activated,,,all_enemies,deal_damage,hp=(전투 필드 10칸 중 양쪽 모두 빈 공간 수),instant,medium,
 X02878,1,아군 전체의 HP에 준비턴 / 에 남은 무소울을 더한다,activated,,,all_allies,modify_stats,hp=+(준비턴에 남은 무소울 수),permanent,medium,무소울 잔량을 계산하는 정확한 시점은 원문에 구체적으로 적혀 있지 않음
 X02879,1,"적군 장비, 마법, 만능 / 능력은 AP=1 , HP=1 / 야수능력 제외",activated,야수능력 제외; 장비·마법·만능 능력,,all_enemies,set_stats,ap=1;hp=1,persistent,high,
+X02880,1,"적군 하나 AP, DP-3",activated,,,enemy_field_unit_1,modify_stats,ap=-3;dp=-3,persistent,high,
+X02881,1,적군 야수 능력 HP-3,activated,야수능력,,all_enemies,modify_stats,hp=-3,persistent,medium,직접 데미지인지 능력치 감소인지 원문 설명 없음
+X02881,2,그 외 적군 HP-1,activated,야수능력 제외,,all_enemies,modify_stats,hp=-1,persistent,medium,
+X02882,1,다음턴 적군의 생성소울을 / 2 감소시킨다.,activated,,,enemy_player,other,next_turn_generated_soul=-2,instant,medium,능력 규칙 설명은 다음턴 생성 무소울 감소라고 명시. 전용 operation 없음
+X02883,1,첫째아군야수에 아군야수 / 수만큼 AP+,activated,야수능력,,ally_field_unit_1,modify_stats,ap=+(아군 야수 유닛 수),permanent,medium,
+X02883,2,그뒤로 -1씩 / AP 증가,activated,야수능력; 첫째 이후 순서대로,,all_allies,modify_stats,각 다음 야수 유닛 AP 증가량은 직전보다 1씩 감소,permanent,low,대상별 적용 수치 산식의 하한·대상 범위는 원문에 없음
+X02884,1,첫번째 아군의 특수기술을 / 적군전체에게 부여한다,activated,,,all_enemies,grant_skill,skill=첫번째 아군 유닛의 특수기술,persistent,medium,첫번째 아군 유닛의 기술을 복사해 적 전체에 부여
+X02885,1,아군 야수 능력 HP+2,activated,야수능력,,all_allies,modify_stats,hp=+2,permanent,high,
+X02886,1,적군 AP 3 이하,activated,AP ≤ 3,,all_enemies,set_symbol,ap=*0,permanent,high,능력 규칙 설명: * 부여 시 외부 요인으로 능력치 변동 없음
+X02886,2,DP+1,activated,AP ≤ 3,,all_enemies,modify_stats,dp=+1,permanent,high,
+X02887,1,아군 백필드 지형수/2 만큼 / (내림) 적군 유닛 전체의 / HP 감소,activated,,,all_enemies,deal_damage,hp=floor(아군 백필드 지형 수/2),instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
+X02888,1,"적군 전체 AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,persistent,medium,HP 감소가 직접 데미지인지 능력치 감소인지 원문 설명 없음
+X02889,1,"아군, 적군 필드의 2레벨 / 이하 유닛은 모두 파괴.",activated,레벨 ≤ 2,,all_allies,destroy,count=all_matching,instant,high,적군에도 동일 적용; 파괴는 소각장 이동
+X02890,1,아군 장비능력 AP+2,activated,장비능력,,all_allies,modify_stats,ap=+2,permanent,high,
+X02891,1,아군 적군 홀수레벨 HP-,activated,레벨 홀수,,all_allies,deal_damage,hp=레벨,instant,medium,
+X02891,2,아군 적군 홀수레벨 HP-,activated,레벨 홀수,,all_enemies,deal_damage,hp=레벨,instant,medium,
+X02892,1,아군 필드 2레벨이하 유닛 / AP/HP를 2배 증가시키고,activated,아군 남은 숲소울 수 + 1만큼의 대상 수; 레벨 ≤ 2,,all_allies,modify_stats,ap=×2;hp=×2,permanent,medium,대상 수가 아군 남은 숲소울+1로 제한됨
+X02892,2,아군 전체가 2레벨이하면 / 마법대상을 1 증가시킨다,activated,아군 전체 레벨 ≤ 2,,self,other,spell_target_count=+1,instant,low,마법 대상 수 조정 operation이 허용 목록에 없음
+X02892,3,아군 필드 2레벨이하 유닛 전체에게 거대화 상태를 2턴간 부여한다.,activated,라플레시아 히어로 능력 발동으로 효과 교체; 레벨 ≤ 2,,all_allies,apply_status,status=거대화;n_turns:2,n_turns:2,medium,"변경 효과: 거대화 상태는 레벨+3, AP×2, HP×2"
+X02893,1,"아군 유니트 전체 HP-1,",activated,,,all_allies,modify_stats,hp=-1,persistent,medium,
+X02893,2,아군 전체 아군수만큼 / DP가 상승한다.,activated,,,all_allies,modify_stats,dp=+(아군 유닛 수),permanent,medium,
+X02894,1,적군 전체 유닛에게 물리 / 데미지 2를 준다.,activated,,,all_enemies,deal_damage,physical_damage=2,instant,high,능력 규칙 설명: 물리데미지는 DP 수치에 따라 데미지 가감
+X02895,1,"적군 전체 아이템 착용 유닛 / AP=0, DP=0",activated,아이템 착용,,all_enemies,set_stats,ap=0;dp=0,persistent,high,
+X02896,1,아군전체에 AP+1을 하고,activated,,,all_allies,modify_stats,ap=+1,permanent,high,
+X02896,2,관통공격기술을 부여한다.,activated,,,all_allies,grant_skill,skill=관통공격,persistent,high,기술 설명: 공격 시 공격한 AP만큼 상대 DP 감소
+X02897,1,준비턴에 남은 무 소울 수 / 만큼이 아군의 DP가 된다.,activated,,,all_allies,set_stats,dp=준비턴에 남은 무소울 수,permanent,medium,각 아군 유닛의 DP를 해당 수치로 설정하는 것으로 해석
+X02898,1,아군 마법 능력 유니트의 / HP에 * 을 부여하여 파괴되 / 지 않게 한다.,activated,마법능력,,all_allies,set_symbol,hp=*,permanent,high,능력 규칙 설명: * 부여 시 외부 요인으로 능력치 변동 없음; HP=0 처리로 파괴되지 않음
+X02899,1,지형이 2개 이상 있을 때 / 사용한 다음턴에 물 속성 / 소울 수를 3개 추가 생성,activated,지형 ≥ 2; 다음 턴,,own_player,generate_soul,type=물소울;count=3;when=next_turn,instant,high,물소울 1개는 물유소울 1 + 무소울 1 생성
