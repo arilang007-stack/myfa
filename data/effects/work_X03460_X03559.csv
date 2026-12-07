@@ -79,18 +79,18 @@ X03508,3,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 �
 X03508,4,아군 1을 맨 뒤로 보낸 후 / 행동가능이 되며 넘어간 유 / 닛수만큼 AP 증가. 아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,n_turns:1,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속시간이 원문에 별도 표기되지 않아 사용자 확정 공통 규칙에 따라 해당 턴만 적용
 X03509,1,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고 그 수만큼 턴증가.",activated,,,other,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);ally_order=뒤에서부터;enemy_order=앞에서부터;stats=신선 능력치",persistent,low,양 진영에서 적은 유닛 수만큼 신선 능력치 적용. 신선 능력치의 구체 AP/DP/HP 수치는 원문에 없음
 X03509,2,"아군 적군 적은 유닛수만큼 / 아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고 그 수만큼 턴증가.",activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,"양 진영에서 적은 유닛 수만큼 턴을 증가시키는 것으로 원문 그대로 기록. 여기서 턴이 게임 전체 턴 수인지, 효과 지속 턴인지 불명확"
-X03510,1,유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,persistent,medium,아군 핸드 첫 빈 공간의 슬롯 번호를 적군 필드 슬롯에 대응
-X03511,1,자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석
-X03512,1,아군 유닛수만큼 적군 AP / 감소하고,activated,,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수),persistent,high,
-X03512,2,적군 유닛수만큼 / 아군 DP 감소한다.,activated,,,all_allies,modify_stats,dp=-(적군 필드 유닛 수),persistent,high,
-X03513,1,"유닛은 / ""어덜트베이비""로 교체",activated,적군 유닛 이름 글자 수=적군 핸드 유닛1 이름 글자 수,,all_enemies,transform_card,card=어덜트베이비,persistent,high,
-X03514,1,공/방/체를 깎는다.,activated,양 진영 필드에서 동일 레벨 유닛이 2장 이상,,other,modify_stats,sides=아군·적군 필드;condition=동일 레벨 유닛이 2장 이상;ap/dp/hp=-(각 대상 자신의 이름 글자 수),persistent,medium,조건을 만족하는 양 진영 유닛 각각에 자신의 이름 글자 수만큼 공/방/체 감소
-X03515,1,자폭공격 / 기술로 변경된다.,activated,적군 핸드의 특수기술 보유 유닛,,other,replace_skill,skill=자폭공격;target=적군 핸드의 특수기술 보유 유닛 전체,persistent,medium,허용 target에 적군 핸드 유닛 전체가 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체
-X03516,1,"유닛1,2,3에게 ""악마의아뮬 / 렛""을 장착시킨다.",activated,카드 이름 글자 수=6;아이템 미착용,,all_allies,equip_card,card=악마의아뮬렛;slots=아군 필드 유닛1·2·3;condition=이름 글자 수 6;아이템 미착용,while_equipped,high,원문 괄호에 따라 이미 아이템을 장착한 유닛은 제외
-X03517,1,아군 / 전체의 AP가 된다.,activated,,,all_allies,set_stats,ap=아군 필드 유닛2의 레벨,persistent,high,
-X03518,1,필드 카드는 소멸된다.,activated,양 진영 필드 마법 카드 수 ≥ 양 진영 필드 유닛 수,,other,move_card,condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장,instant,medium,조건 충족 시 양 진영 필드의 모든 카드를 각 소유자 소각장으로 이동
-X03519,1,적군 핸드 유닛의 레벨 1씩 / 올리고,activated,,,other,modify_level,level=+1;target=적군 핸드 유닛 전체,persistent,medium,적군 핸드 유닛 전체의 레벨을 각각 1 증가
-X03519,2,올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,앞 단계에서 실제 증가한 레벨 합,,other,generate_soul,soul=무소울;count=실제로 증가한 레벨 합;players=아군·적군;when=다음 턴,instant,medium,앞 단계에서 실제 증가한 레벨 합만큼 아군과 적군의 다음 턴 생성 무소울 증가
+X03510,1,아군 핸드 첫번째 빈공간의 / 수에 위치해 있는 적군 / 유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,persistent,medium,아군 핸드에서 첫 번째 빈 슬롯의 번호와 같은 적군 필드 슬롯의 유닛1을 대상으로 HP -5. 슬롯 번호 대응으로 해석
+X03511,1,적군 장비 유닛은 자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석
+X03512,1,아군 유닛수만큼 적군 AP / 감소하고 적군 유닛수만큼 / 아군 DP 감소한다.,activated,,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수),persistent,high,
+X03512,2,아군 유닛수만큼 적군 AP / 감소하고 적군 유닛수만큼 / 아군 DP 감소한다.,activated,,,all_allies,modify_stats,dp=-(적군 필드 유닛 수),persistent,high,
+X03513,1,"적핸드 첫번째 유닛의 이름 / 수와 같은 적군 유닛은 / ""어덜트베이비""로 교체",activated,적군 유닛 이름 글자 수=적군 핸드 유닛1 이름 글자 수,,all_enemies,transform_card,card=어덜트베이비,persistent,high,
+X03514,1,아군적군 필드 유닛 중 각 / 각 동일한 레벨이 2장 이상 / 이면 해당 유닛 자신의 이 / 름수로 공/방/체를 깎는다.,activated,양 진영 필드에서 동일 레벨 유닛이 2장 이상,,other,modify_stats,sides=아군·적군 필드;condition=동일 레벨 유닛이 2장 이상;ap/dp/hp=-(각 대상 자신의 이름 글자 수),persistent,medium,조건을 만족하는 양 진영 유닛 각각에 자신의 이름 글자 수만큼 공/방/체 감소
+X03515,1,상대 핸드의 특수기술을 / 보유한 유니트는 자폭공격 / 기술로 변경된다.,activated,적군 핸드의 특수기술 보유 유닛,,other,replace_skill,skill=자폭공격;target=적군 핸드의 특수기술 보유 유닛 전체,persistent,medium,허용 target에 적군 핸드 유닛 전체가 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체
+X03516,1,"아군 필드 이름 수가 6자인 / 유닛1,2,3에게 ""악마의아뮬 / 렛""을 장착시킨다. / (이미 아이템이 장착된 유 / 닛에게는 효과 없음.)",activated,카드 이름 글자 수=6;아이템 미착용,,all_allies,equip_card,card=악마의아뮬렛;slots=아군 필드 유닛1·2·3;condition=이름 글자 수 6;아이템 미착용,while_equipped,high,원문 괄호에 따라 이미 아이템을 장착한 유닛은 제외
+X03517,1,아군 2의 레벨이 아군 / 전체의 AP가 된다.,activated,,,all_allies,set_stats,ap=아군 필드 유닛2의 레벨,persistent,high,
+X03518,1,필드 모든 카드에서 마법수 / 가 유닛수 이상이면 모든 / 필드 카드는 소멸된다.,activated,양 진영 필드 마법 카드 수 ≥ 양 진영 필드 유닛 수,,other,move_card,condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장,instant,medium,양 진영 필드 마법 카드 수가 양 진영 필드 유닛 수 이상이면 양 진영 필드의 모든 카드를 소유자별 소각장으로 이동. '소멸'은 공통 규칙에 따른 소각장 이동
+X03519,1,적군 핸드 유닛의 레벨 1씩 / 올리고 올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,,,other,modify_level,level=+1;target=적군 핸드 유닛 전체,persistent,medium,적군 핸드 유닛 전체의 레벨을 각각 1 증가
+X03519,2,적군 핸드 유닛의 레벨 1씩 / 올리고 올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,앞 단계에서 실제 증가한 레벨 합,,other,generate_soul,soul=무소울;count=실제로 증가한 레벨 합;players=아군·적군;when=다음 턴,instant,medium,앞 단계에서 실제 증가한 레벨 합만큼 아군과 적군의 다음 턴 생성 무소울 증가
 X03520,1,아군 필드유닛 / 수가 적 필드 유닛 수보다 / 많으면 차이만큼 적 핸드 / 유닛을 적 필드 맨뒤 소환.,activated,아군 필드 유닛 수 > 적군 필드 유닛 수,,other,create_card,count=아군 필드 유닛 수-적군 필드 유닛 수;from=적군 핸드 유닛;destination=적 필드 맨 뒤,instant,medium,차이만큼 적 핸드 유닛을 적 필드 맨 뒤로 소환. 여러 장 선택 시 핸드 내 선택 순서는 원문에 없음
 X03521,1,차가 4이상이 / 면 최고 레벨 유닛을 최저 / 레벨유닛으로 교체.,activated,적 필드 최고 레벨-최저 레벨 ≥ 4,,all_enemies,transform_card,replace=적 필드 최고 레벨 유닛;with=적 필드 최저 레벨 유닛,persistent,medium,최고 레벨 유닛이 여러 개일 때 대상 선택 규칙은 공통 앞쪽 우선 적용
 X03522,1,아군 핸드 카드 전체 레벨 / 1씩 감소. (유소울부터),activated,아군 핸드 지형 카드 제외,,ally_hand_all,modify_level,level=-1;resource_order=유소울 우선,persistent,medium,지형 카드는 능력 규칙설명에 따라 제외. 유소울부터 감소
