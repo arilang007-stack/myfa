@@ -32,8 +32,8 @@ X03939,1,리치로 교체된다.,activated,대상=아군 필드 최고·최저 �
 X03925,1,아군 소각장 지형을 소각.,activated,아군 소각장 지형 카드 전체,,ally_discard_pile,other,operation=지형 소각,instant,low,허용 operation에 소각장 카드 소각 전용 값 없음
 X03925,2,소각된 지형 수로,activated,증가량=소각된 지형 수,,ally_field_unit_1,modify_stats,ap=+(소각된 지형 수);hp=+(소각된 지형 수),persistent,medium,아군 유닛 1에 적용
 X03925,3,"아군 1,2 / AP/HP 상승.",activated,증가량=소각된 지형 수,,ally_field_unit_2,modify_stats,ap=+(소각된 지형 수);hp=+(소각된 지형 수),persistent,medium,아군 유닛 2에 적용
-X03934,1,"아군 적군 핸드 유닛 1의 / 레벨은 아군 백필드 빈공간 / +1,",activated,레벨=아군 백필드 빈 공간 수+1,,ally_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1,instant,medium,아군 핸드 유닛 1
-X03934,2,"아군 적군 핸드 유닛 1의 / 레벨은 아군 백필드 빈공간 / +1,",activated,레벨=아군 백필드 빈 공간 수+1,,enemy_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1,instant,medium,적군 핸드 유닛 1
+X03934,1,아군,activated,레벨=아군 백필드 빈 공간 수+1,,ally_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1,instant,medium,아군 핸드 유닛 1
+X03934,2,"적군 핸드 유닛 1의 / 레벨은 아군 백필드 빈공간 / +1,",activated,레벨=아군 백필드 빈 공간 수+1,,enemy_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1,instant,medium,적군 핸드 유닛 1
 X03934,3,자신 속성의 유소울로 / 변화한다.,activated,대상=양쪽 핸드 유닛 1,,other,transform_card,resource=자신 속성 유소울,instant,low,유닛 카드가 속성 유소울로 변환되는 구체적 방식 미확정
 X03935,1,아군 소각장 맨 뒤 유닛 1,activated,아군 소각장 맨 뒤 유닛 1,,ally_discard_pile,create_card,destination=적군 필드 맨 뒤;count=1,instant,medium,소각장 카드의 필드 소환
 X03935,2,아군 필드 유닛 1을 적 / 군 필드 맨 뒤에 소환.,activated,아군 필드 유닛 1,,ally_field_unit_1,move_card,destination=적군 필드 맨 뒤,instant,high,필드 유닛 이동
