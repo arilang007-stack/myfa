@@ -1,0 +1,3 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06180","1","아군 핸드와 필드에 위치한 유닛 / 중 자신의 이름수와 레벨이 일치 / 하는 유닛 수만큼의 적 필드 유닛 / AP/HP를 절반(내림)으로 변경.","activated","","","enemy_field_unit_1","set_stats","아군 핸드/필드 유닛 중 이름 수와 레벨이 일치하는 유닛 수만큼 적 필드 유닛 AP/HP를 절반 내림으로 설정","instant","high","규칙에 따라 변경된 레벨은 유소울로만 구성됨."
+"X06180","2","※ 발동시 아군 소각장에 ""의기투 / 합"" 있으면 아군 핸드 유닛1 레벨 / 을 이름수와 동일하게 영구 변경.","activated","","","ally_hand_card_one","modify_level","발동 시 아군 소각장 의기투합 존재하면 아군 핸드 유닛1 레벨을 이름 수와 동일하게 영구 변경","permanent","high","규칙에 따라 변경된 레벨은 유소울로만 구성됨."
