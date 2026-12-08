@@ -1,0 +1,5 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06000","1","아군 백필드 생성 소울이 모두 금 / 속소울이고 아군 핸드1이 유닛이 / 면, 해당 카드 소각후 아군 필드 / 아이템미장착 야수1에 ""투석기""","activated","","","ally_field_unit_1","discard_card","아군 백필드 생성 소울이 모두 금속속성이고 핸드1이 유닛이면 해당 핸드 카드 소각","instant","high","두 핸드 카드 유형에 따른 분기 효과를 별도 행으로 분리."
+"X06000","2","아이템미장착 야수1에 ""투석기"" / 장착. 아군 핸드1이 아이템이면","activated","","","equipped_unit","equip_card","첫 분기에서 아군 필드 아이템 미장착 야수1에 투석기 장착","while_equipped","high","두 핸드 카드 유형에 따른 분기 효과를 별도 행으로 분리."
+"X06000","3","장착. 아군 핸드1이 아이템이면 / 해당 카드를 ""숲공의광부N""으로","activated","","","ally_hand_card_one","transform_card","아군 백필드 생성 소울이 모두 금속속성이고 핸드1이 아이템이면 해당 카드를 숲공의광부N으로 교체","instant","high","두 핸드 카드 유형에 따른 분기 효과를 별도 행으로 분리."
+"X06000","4","교체후, 아군 필드 아이템미장착 / 야수1에게 ""코끼리전투탑"" 장착","activated","","","equipped_unit","equip_card","두 번째 분기에서 아군 필드 아이템 미장착 야수1에 코끼리전투탑 장착","while_equipped","high","두 핸드 카드 유형에 따른 분기 효과를 별도 행으로 분리."
