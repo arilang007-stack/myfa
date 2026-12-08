@@ -45,8 +45,8 @@ X06136,1,"아군 필드 머메이드 종족 유닛 / 1,",activated,인어의연�
 X06136,2,"2,",activated,머메이드 종족 유닛 1·2·3; 인어의연주 존재,,ally_field_unit_2,apply_status,"status=중급강화;turns=min(mermaid_music_count+2,4)",n_turns:4,low,두 번째 대상
 X06136,3,"3에게 부여한 후,",activated,머메이드 종족 유닛 1·2·3; 인어의연주 존재,,ally_field_unit_3,apply_status,"status=중급강화;turns=min(mermaid_music_count+2,4)",n_turns:4,low,세 번째 대상; target 허용값 확장 필요 여부 확인
 X06136,4,"아군 소각장에 위치한 ""인어의연주"" 1을 아군 / 덱 맨 위로 이동시킨다.",activated,인어의연주 카드 존재,,ally_discard_pile,move_card,card=인어의연주;destination=ally_deck_top,instant,medium,
-X06137,1,아군 필드 레인저 소속 유 / 닛 1과 적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,아군 필드 유닛 모두 레인저; 아군 필드 유닛 1 이상,,ally_field_unit_1,destroy,selection=레인저 소속;count=1,instant,medium,아군 레인저 유닛
-X06137,2,적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,아군 필드 유닛 모두 레인저; 아군 필드 유닛 1 이상,,enemy_field_unit_1,destroy,selection=highest_hp;tie=frontmost;count=1,instant,medium,적 최고 HP 유닛
+X06137,1,아군 필드 레인저 소속 유 / 닛 1과 적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,아군 필드 유닛 모두 레인저; 아군 필드 유닛 1 이상,,slot_unit,destroy,selection=레인저 소속;count=1,instant,medium,아군 레인저 유닛
+X06137,2,적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,아군 필드 유닛 모두 레인저; 아군 필드 유닛 1 이상,,slot_unit,destroy,selection=highest_hp;tie=frontmost;count=1,instant,medium,적 최고 HP 유닛
 X06137,3,소멸된 / 유닛의 레벨 차이(절대값)가 2이 / 하면 아군 핸드 빈공간 1에,activated,아군 필드 유닛 모두 레인저; 아군 필드 유닛 1 이상,,ally_empty_slot,create_card,card=가을의물든숲;count=1;destination=ally_hand,instant,high,사용자 확정 절댓값 규칙
 X06138,1,"아군 필드 유닛 / 1,",activated,아군 필드 유닛 모두 크리처; 대상 유닛 유지비 보유,,ally_field_unit_1,grant_skill,skill=2차강화능력,permanent,medium,소울코스트 시 해당 유닛의 속성 유소울 1과 무소울 1 생성
 X06138,2,2에게 2차강화능력 영구 부여.,activated,아군 필드 유닛 모두 크리처; 대상 유닛 유지비 보유,,ally_field_unit_2,grant_skill,skill=2차강화능력,permanent,medium,두 번째 대상
@@ -56,9 +56,9 @@ X06138,5,기술 제거.,activated,아군 핸드에 디페퍼스족쇄 있음,,al
 X06139,1,"아군 필드 비스트 유 / 닛 1,",activated,아군 핸드/필드 유닛 모두 비스트,,ally_field_unit_1,apply_status,status=중급광폭화,n_turns:2,medium,킬 수에 따라 AP/HP 증가 및 광분공격 부여
 X06139,2,2에게 중급광폭화 상태를 2 / 턴간 부여한다.,activated,아군 핸드/필드 유닛 모두 비스트,,ally_field_unit_2,apply_status,status=중급광폭화,n_turns:2,medium,두 번째 대상
 X06139,3,"아군 핸드 ""괴수포효"" 전체 레벨 1 감소.(최소 2레벨)",activated,발동 후; 앞의 효과가 발동하지 않아도 적용,,ally_hand_all,modify_level,card=괴수포효;level=-1;minimum=2,n_turns:1,medium,특수기술에 따라 선행 효과 성공 여부와 독립
-X06140,1,적 핸드 맨 뒤 유닛 1을 / NCS소울 가드소속으로 변경해,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,enemy_hand_unit_one,convert_soul,to=NCS,instant,medium,적 핸드 맨 뒤 유닛
-X06140,2,소속 변경은 영구히 변경됨,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,enemy_hand_unit_one,change_affiliation,affiliation=가드,permanent,medium,소속 변경은 영구
-X06140,3,아군 핸드 유닛 1과 서로 교체하고,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,enemy_hand_unit_one,other,swap_with=ally_hand_unit_one;exchange_card_locations=true,instant,low,카드 교환 동작. swap_stats는 능력치 교환이므로 사용하지 않음; 전용 swap_cards operation 후보.
+X06140,1,적 핸드 맨 뒤 유닛 1을 / NCS소울 가드소속으로 변경해,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,other,convert_soul,to=NCS,instant,medium,적 핸드 맨 뒤 유닛
+X06140,2,소속 변경은 영구히 변경됨,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,other,change_affiliation,affiliation=가드,permanent,medium,소속 변경은 영구
+X06140,3,아군 핸드 유닛 1과 서로 교체하고,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,other,other,swap_with=ally_hand_unit_one;exchange_card_locations=true,instant,low,카드 교환 동작. swap_stats는 능력치 교환이므로 사용하지 않음; 전용 swap_cards operation 후보.
 X06140,4,"아군 필드 가드 소속 유닛 / 1,",activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,ally_field_unit_1,modify_stats,ap=+moved_unit_name_length;hp=+moved_unit_name_length,n_turns:1,medium,첫 번째 아군 가드 유닛
 X06140,5,2의 AP/HP를 각각 증가시킨다.,activated,아군 핸드/필드 유닛 모두 가드; 조건 충족,,ally_field_unit_2,modify_stats,ap=+moved_unit_name_length;hp=+moved_unit_name_length,n_turns:1,medium,두 번째 아군 가드 유닛
 X06140,6,실패시 다음턴 아군 빛소울+1,turn_start,발동 실패,,own_player,generate_soul,light_soul=+1,instant,low,실패 조건의 정확한 판정 불명확
