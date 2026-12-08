@@ -90,3 +90,4 @@
 - master 현재 재조회: 7,334행 / 2,688개 effect_id. 승인 범위 포함: 312개 ID / 519행.
 - 500개 범위 전체 confidence: high 678, medium 158, low 12. other/unknown 76/848(8.96%).
 - 미통합 188개 ID는 미확정 의미를 임의로 채우지 않고 work/review 자료에 보존한다.
+NaN
