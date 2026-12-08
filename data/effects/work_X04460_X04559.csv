@@ -45,7 +45,7 @@ X04488,1,"적 필드 맨 뒤 유닛의 유소울수가 같으면, 아군 핸드�
 X04489,1,"-기호는 =기호로, =기호는 +기호로 영구 변경",activated,아군 핸드 금속 아이템 레벨≤4;수치≠0,,own_player,set_symbol,symbol_mapping=-→=;=→+;filter=아군 핸드 4레벨 이하 금속 아이템;exclude=수치 0,permanent,high,4레벨 이하 금속 아이템의 기호를 한 단계 상향. 수치 0은 변경하지 않음.
 X04490,1,"적 핸드, 필드 카드1 소멸.",activated,적 핸드 또는 필드 카드 레벨=아군 핸드 아이템1 레벨,,enemy_player,destroy,count=1;zone=적군 핸드 또는 필드,instant,medium,동일 레벨 적 카드1 소멸. 핸드/필드 중 대상 선택 방식은 불명.
 X04491,1,아군 필드 유닛1과 적 필드 맨뒤 유닛 행동불능 후,activated,,,slot_unit,apply_status,"status=행동불능;targets=아군 필드 유닛1, 적군 필드 맨 뒤 유닛",n_turns:1,high,양측 지정 유닛 행동불능.
-X04491,2,행동불능된 유닛 레벨 차이만큼 적 전체 공방체 단계별데미지.,activated,앞 단계 행동불능 유닛 레벨 차이,,all_enemies,deal_damage,damage=abs(아군 유닛1 레벨-적군 맨 뒤 유닛 레벨);target=적군 전체;order=AP→DP→HP,instant,medium,행동불능된 두 유닛 레벨 차이만큼 적군 전체 공방체 단계 피해.
+X04491,2,행동불능된 유닛 레벨 차이만큼 적 전체 공방체 단계별데미지.,activated,앞 단계 행동불능 유닛 레벨 차이,,all_enemies,deal_damage,damage=abs(아군 유닛1 레벨-적군 맨 뒤 유닛 레벨);target=적군 전체;order=AP→DP→HP,instant,high,행동불능된 아군 필드 유닛1과 적군 필드 맨 뒤 유닛의 레벨 차이의 절댓값만큼 적군 전체에 AP→DP→HP 순서로 단계별 피해를 준다.
 X04492,1,회피상태 1턴간 부여하여 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,create_card,card=지저습격;count=1;ap=아군 백필드 지형 수;hp=아군 LP;status=회피;duration=1턴;position=next,n_turns:1,high,지저습격을 임시 능력치로 생성하고 1턴 회피 부여. 회피 상태는 소울코스트 시 덱으로 이동.
 X04493,1,아군 핸드 카드 1을 덱으로 이동 후,activated,적 필드 카드 이름 글자 수=아군 핸드 카드1 이름 글자 수,,own_player,move_card,source=아군 핸드 카드1;destination=아군 덱,instant,high,"아군 핸드 카드1을 아군 덱으로 이동한 뒤, 그 카드와 이름 글자 수가 같은 적군 필드 카드 중 앞쪽 첫 번째를 적군 핸드로 이동한다."
 X04494,1,아군 핸드 카드 - 아군 필드 유닛수만큼 HP데미지.,activated,,,all_enemies,deal_damage,target_count=아군 핸드 카드 수-아군 필드 유닛 수;hp_damage=동일한 차이,instant,low,핸드 카드 수와 필드 유닛 수의 차이를 대상 수와 피해량에 동일 적용. 음수일 때 처리 불명.
@@ -84,7 +84,7 @@ X04517,2,AP감소.,activated,,,ally_hand_all,modify_stats,ap=-적군 필드 유�
 X04518,1,각각 아군 핸드 금속 카드의 레벨만큼 공방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,target_count=아군 남은 금속 소울 수;damage=해당 슬롯 아군 핸드 금속 카드 레벨;order=AP→DP→HP;matching=슬롯번호,instant,high,적군 슬롯과 같은 슬롯의 아군 핸드 카드 레벨만큼 해당 적 유닛에게 피해. 보충 설명 기준.
 X04519,1,아군 필드 유닛1 행동불능.,activated,,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 유닛1 행동불능.
 X04519,2,"해당 유닛의 AP만큼 AP감소, HP만큼 HP감소.",activated,적군 필드 유닛 레벨=아군 필드 유닛1 레벨,,all_enemies,modify_stats,ap=-아군 필드 유닛1 AP;hp=-아군 필드 유닛1 HP;filter=동일 레벨 적군 필드 유닛,n_turns:1,high,동일 레벨 적군 전체 AP·HP를 아군 유닛1의 해당 수치만큼 감소.
-X04520,1,그 차이만큼 아군 필드 유닛 각각 AP증가.,activated,,,all_allies,modify_stats,ap=abs(적군 필드 유닛1 HP-각 아군 필드 유닛 HP),n_turns:1,medium,적군 필드 유닛1 HP와 각 아군 필드 유닛 HP 차이만큼 AP 증가. 증가량 부호/음수일 때 처리 미확정.
+X04520,1,그 차이만큼 아군 필드 유닛 각각 AP증가.,activated,,,all_allies,modify_stats,ap=abs(적군 필드 유닛1 HP-각 아군 필드 유닛 HP),n_turns:1,high,적군 필드 유닛1의 HP와 각 아군 필드 유닛 HP 차이의 절댓값만큼 각 아군 필드 유닛의 AP를 증가시킨다. 차이의 방향과 무관하게 증가량은 0 이상이다.
 X04521,1,HP가 같은 적 필드 유닛1 파괴.,activated,적군 필드 유닛 HP=아군 핸드 카드 레벨 합,,enemy_field_unit_1,destroy,,instant,high,HP가 아군 핸드 카드 레벨 합과 같은 적군 유닛1 파괴.
 X04522,1,"아군 필드 유닛의 AP는 각각 마주보는 적 필드 유닛의 AP와 같아지고,",activated,,,all_allies,set_stats,ap=마주보는 적군 필드 유닛 AP;matching=슬롯별,n_turns:1,high,각 아군 유닛 AP를 마주보는 적군 유닛 AP로 설정.
 X04522,2,변경된 수치만큼 적 필드 유닛 각각 HP데미지.,activated,앞 단계에서 변경된 AP 수치,,all_enemies,deal_damage,hp_damage=각 아군 유닛 AP 변경량;matching=마주보는 슬롯,instant,high,AP 변경량만큼 마주보는 적군 유닛 HP 피해.
