@@ -25,7 +25,7 @@ X06147,2,"아군 필드 유닛 전체 AP/HP+3, 코인율+20%",activated,아군 �
 X06147,3,코인율+20%,activated,아군 필드 유니콘 존재; 핸드/필드 전체 유니콘 아님,,all_allies,modify_coin,coin_rate=+20%,n_turns:1,medium,
 X06147,4,아군 필드 유닛 전체 AP/HP+4,activated,아군 핸드/필드 유닛 모두 유니콘,,all_allies,modify_stats,ap=+4;hp=+4,n_turns:1,medium,필드 유닛 전체; 기본 AP/HP+3 분기 대체
 X06147,5,아군 핸드 유닛 / 전체 AP/HP+1로 마법효과 변경.,activated,아군 핸드/필드 유닛 모두 유니콘,,ally_hand_all,modify_stats,ap=+1;hp=+1,n_turns:1,medium,핸드 유닛 전체
-X06147,6,핸드 / 필드 유닛 모두에 적용됩니다.,activated,아군 필드 유니콘 종족 존재,,ally_hand_all,remove_symbol,"symbol=▼,★",permanent,medium,특수기술 설명에 따라 핸드 유닛 전체에도 적용
+X06147,6,핸드 / 필드 유닛 모두에 적용되고,activated,아군 필드 유니콘 종족 존재,,ally_hand_all,remove_symbol,"symbol=▼,★",permanent,medium,특수기술 설명에 따라 핸드 유닛 전체에도 적용
 X06148,1,적 필드 카드 이름수 종류 +1만큼 / 다음턴 아군 생성 무소울을 증가 / 시키고,turn_start,항상,,own_player,generate_soul,colorless_soul=+(distinct_character_count(enemy_field_card_names)+1),instant,medium,다음 턴 생성 무소울; 영문자 2개=1글자
 X06148,2,"발동시 턴의 일의자리가 / 0,1,9면 추가로 적 필드 카드 이 / 름수 종류 -1만큼 적 다음턴 생성 / 무소울을 감소시킨다.",turn_start,"현재 턴 일의 자리=0,1,9",,enemy_player,generate_soul,colorless_soul=-(distinct_character_count(enemy_field_card_names)-1),instant,low,결과가 음수/0일 때 처리 방식 미확정
 X06149,1,"적필드 세번째 유닛을 ""데스애쉬"" / 로 교체하고",activated,적 필드 세 번째 유닛 존재,,enemy_field_unit_3,transform_card,to=데스애쉬,instant,medium,
