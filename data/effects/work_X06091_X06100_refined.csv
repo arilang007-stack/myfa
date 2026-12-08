@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06091,1,"아군 필드 다음 위치에 ""윈드메이 / 커"" 유닛을 ●●으로 소환한다.",activated,,,next_ally_field_unit,create_card,"card=윈드메이커;count=min(하급/중급/상급 빙결상태 적 유닛 수,2);position=다음 위치;cost=●●",instant,medium,"빙결 상태 부여 적 필드 유닛 수만큼, 최대 2"
+X06091,2,"소환되는 ""윈드메이커""에게 / 추가로 ""아쿠아마린""을 장착한다.",activated,,,equipped_unit,equip_card,card=아쿠아마린,instant,high,아군 핸드 마법1이 스노우더스트 또는 아이스프레셔일 때
+X06092,1,"유닛 1 ""가시풀"" 장착하고",activated,,,enemy_field_unit_1,equip_card,card=가시풀,instant,medium,아군 핸드/필드 플랜트 종족 유닛 이름 종류 수보다 레벨이 낮은 적 유닛 중 공방체 합 최고
+X06092,2,종족을 / 플랜트로 영구변경하며,activated,,,enemy_field_unit_1,change_race,race=플랜트,permanent,high,앞 행과 동일 대상
+X06092,3,아군 필드 / 맨뒤에 행동가능으로 이동시킨다.,activated,,,enemy_field_unit_1,move_card,destination=아군 필드 맨뒤;action=가능,instant,high,앞 행과 동일 대상
+X06092,4,가시풀의 일반공격 부여를 제거,activated,,,equipped_unit,remove_ability,ability=가시풀 부여 일반공격,permanent,medium,플랜트 이름 종류 수≥5
+X06092,5,가시풀의 AP/HP 증가 수치를 1 증가시킨다,activated,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,플랜트 이름 종류 수≥6. 가시풀 아이템 자체 수치 증가
+X06093,1,적 필 / 드 유닛에게 턴의 일의자리 수만 / 큼 각각 방체 단계별 데미지 후,activated,,,enemy_field_unit_1,deal_damage,target_count=floor(아군 핸드/필드 블라토브 소속 유닛 수/2);damage_steps=게임 턴 일의자리 수;mode=방체 단계별,instant,medium,적 필드 앞쪽부터 대상 수만큼
+X06093,2,아군 핸 / 드 빈공간에 타임매직을 재생성.,activated,,,own_player,create_card,card=타임매직;count=1;destination=아군 핸드 빈 공간,instant,high,게임 턴 일의자리 수=4
+X06094,1,"적 최고 / 레벨 유닛1에게 방체 단계별 데미 / 지를 준 후,",activated,,,enemy_field_unit_1,deal_damage,damage_steps=아군 핸드/필드 유닛 전체 유지비 합;mode=방체 단계별;filter=적 최고레벨 유닛,instant,medium,아군 핸드/필드 유닛 전체 자이언트 종족 조건
+X06094,2,"아군 필드 아이템 미 / 장착 3레벨이하 유닛1에게 ""거인 / 의곤봉"",",activated,,,ally_field_unit_1,equip_card,card=거인의곤봉;filter=아이템 미장착;level≤3,instant,medium,아군 핸드/필드 유닛 전체 자이언트 종족 조건
+X06094,3,"4레벨 이상 유닛 1에게 / ""거인의팔찌""를 장착시킨다.",activated,,,ally_field_unit_1,equip_card,card=거인의팔찌;filter=level≥4,instant,medium,아군 핸드/필드 유닛 전체 자이언트 종족 조건
+X06095,1,"적 소각장에 위치한 / 마법1을 아군 덱 맨 위에 NCS소 / 울로 이동시킨 후,",activated,,,enemy_discard_pile,move_card,card_type=마법;count=1;destination=아군 덱 맨 위;soul=NCS,instant,medium,아군 핸드/필드 유닛 전체 트윈클 소속 조건. rules에는 트윙클 표기
+X06095,2,"이동한 카드의 / 이름 수만큼 적 필드 유닛 1,",activated,,,enemy_field_unit_1,modify_stats,ap/hp=-(이동한 마법 카드 이름 글자 수),n_turns:1,medium,적 필드 유닛1
+X06095,3,2의 / AP/HP를 각각 감소시킨다.,activated,,,enemy_field_unit_2,modify_stats,ap/hp=-(이동한 마법 카드 이름 글자 수),n_turns:1,medium,적 필드 유닛2
+X06096,1,"아군 필드 맨 뒤에 / ""워치타워"" 마법 1의 유소울을 1 / 증가시켜 행동불능으로 재생성.",activated,,,last_ally_field_unit,create_card,card=워치타워;count=1;position=맨뒤;soul=+1;status=행동불능,instant,medium,발동 레벨=1
+X06096,2,적필드 유닛1 / 의 AP/HP를 적핸드 카드수 +1만 / 큼 감소시킨다.,activated,,,enemy_field_unit_1,modify_stats,ap/hp=-(적 핸드 카드 수+1),n_turns:1,medium,발동 레벨≥2; 이 레벨에서는 재생성하지 않음
+X06097,1,"아군 필드 맨 뒤에 / ""전투막사"" 마법 1의 유소울을 1 / 증가시켜 행동불능으로 재생성.",activated,,,last_ally_field_unit,create_card,card=전투막사;count=1;position=맨뒤;soul=+1;status=행동불능,instant,medium,발동 레벨=1
+X06097,2,적필드 유닛1 / 에게 영구히 자폭공격을 부여한후,activated,,,enemy_field_unit_1,grant_skill,skill=자폭공격,permanent,high,발동 레벨≥2; 자폭공격은 자신의 AP/DP/HP 합으로 공격 후 자신 파괴
+X06097,3,해당 유닛의 AP/DP/HP를 절반 / (내림)으로 변경한다.,activated,,,enemy_field_unit_1,set_stats,ap/dp/hp=floor(기존 각 수치/2),n_turns:1,medium,발동 레벨≥2
+X06098,1,"아군 필드 맨 뒤에 / ""멘탈타워"" 마법 1의 유소울을 1 / 증가시켜 행동불능으로 재생성.",activated,,,last_ally_field_unit,create_card,card=멘탈타워;count=1;position=맨뒤;soul=+1;status=행동불능,instant,medium,발동 레벨=1
+X06098,2,아군 필드 유 / 닛 1의 DP를 적 핸드 빈공간 수 / 치와 동일하게 변경하고,activated,,,ally_field_unit_1,set_stats,dp=적 핸드 빈공간 수,n_turns:1,medium,발동 레벨≥2
+X06098,3,아군 필 / 드 유닛 1의 HP를 적 핸드 카드 / 수의 절반(올림)만큼 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,hp=+ceil(적 핸드 카드 수/2),n_turns:1,medium,발동 레벨≥2
+X06099,1,"아군 필드 맨 뒤에 / ""풍차"" 마법 1의 유소울을 1증가 / 시켜 행동불능으로 재생성.",activated,,,last_ally_field_unit,create_card,card=풍차;count=1;position=맨뒤;soul=+1;status=행동불능,instant,medium,발동 레벨=1
+X06099,2,"적 필드 유닛 / 1,2,3에게 일반공격기술을 부여한",activated,,,enemy_field_unit_1,grant_skill,skill=일반공격기술;target_count=3,n_turns:1,high,발동 레벨≥2; 적 필드 유닛1·2·3
+X06099,3,후 AP를 2 감소시킨다.,activated,,,enemy_field_unit_1,modify_stats,ap=-2;target_count=3,n_turns:1,high,앞 행과 동일 대상
+X06100,1,"아군 필드 맨 뒤에 / ""아케인타워"" 마법 1의 유소울을 / 1 증가시켜 행동불능으로 재생성.",activated,,,last_ally_field_unit,create_card,card=아케인타워;count=1;position=맨뒤;soul=+1;status=행동불능,instant,medium,발동 레벨=1
+X06100,2,적 필드 맨 뒤 / 유닛 1의 모든 기호를 제거한 후,activated,,,last_enemy_field_unit,remove_symbol,symbol=all,permanent,medium,발동 레벨≥2
+X06100,3,"AP/DP=*0, HP=1로 변경시킨다.",activated,,,last_enemy_field_unit,set_stats,ap=0;dp=0;ap_symbol=*;dp_symbol=*;hp=1,n_turns:1,medium,"앞 행 대상의 AP/DP를 *0 고정, HP=1"
