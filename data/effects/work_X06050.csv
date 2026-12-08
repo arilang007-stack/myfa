@@ -1,0 +1,3 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06050","1","적 필드 3레벨이하 마법1 파괴 후 / 파괴한 마법 카드1의 레벨 수치만 / 큼 적 필드 유닛1의 AP/DP/HP를 / 나눈다. (내림)","activated","","","enemy_field_unit_1","destroy","적 필드 3레벨 이하 마법1 파괴 후 파괴한 마법 레벨 수치만큼 적 필드 유닛1 AP/DP/HP를 나눔(내림)","instant","high","실패 조건은 rules에 명시된 3레벨 이하 적 마법 부재."
+"X06050","2","※ 실패시, 아군 적군 핸드 빈공 / 간 수 절반(내림)만큼 다음턴 아 / 군 생성 물소울을 증가시킨다.","activated","","","own_player","generate_soul","실패 시 양측 핸드 빈공간 수 절반 내림만큼 다음 턴 아군 생성 물소울 증가","n_turns:1","high","실패 조건은 rules에 명시된 3레벨 이하 적 마법 부재."
