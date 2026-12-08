@@ -109,3 +109,10 @@
 - master 최종 재조회: 7611행 / 2847개 effect_id. X04060–X04559 범위 포함은 471개 ID / 796행이며, 미통합은 29개 ID.
 - 승인 범위 500개 전체 confidence: high 693, medium 143, low 12. other/unknown 76/848(8.96%).
 - 기존 work/result/review 원본은 보존했고 main은 수정하지 않았다.
+
+
+## 미통합 항목 재심사 2차 (2026-12-08)
+- X04517, X04535, X04542의 명확한 동작 3개 ID / 7개 행을 high로 확정해 master에 추가했다. 허용 enum에 없는 복합 대상/지형 수치 변경은 other와 구체 note로 보존했다.
+- master 재조회 후: 7618행 / 2850개 ID. X04060–X04559 범위 포함 474개 ID / 803행, 미통합 26개 ID.
+- 500개 범위 confidence: high 696, medium 140, low 12. other/unknown 76/848(8.96%).
+- 사용자 판단이 필요한 항목은 기존 medium/low로 유지했다. main 변경 없음.
