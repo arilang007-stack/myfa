@@ -25,10 +25,10 @@ X06077,2,"아군 핸드 ""마녀양성"", / ""역병의실험"",""마녀의실�
 X06078,1,적 필드 맨 뒤 유닛1에게 아 / 군 필드 맨뒤 로그 소속 유닛 1의 / AP+1만큼 방체 단계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage_steps=아군 필드 맨뒤 로그 유닛 AP+1;mode=방체 단계별,instant,medium,아군 필드 유닛 전체 로그 소속 조건
 X06078,2,"아군 소각장 ""극적인탈 / 출"" 1 삭제후",activated,,,ally_discard_pile,discard_card,card=극적인탈출;count=1,instant,high,
 X06078,3,"아군 필드 다음 위 / 치에 ●레벨인 ""릭시아"" 1 소환.",activated,,,next_ally_field_unit,create_card,card=릭시아;level=●;count=1;position=다음 위치,instant,medium,●레벨의 의미·환산 미확정
-X06079,1,"적 필드 유닛에게 / 순서대로 4,",activated,,,enemy_field_unit_1,deal_damage,hp=4,instant,high,아군 핸드/필드 유닛 전체 드래곤 종족 조건
-X06079,2,"3,",activated,,,enemy_field_unit_2,deal_damage,hp=3,instant,high,순서대로 두 번째 적 필드 유닛
-X06079,3,2 HP 데미지.,activated,,,enemy_field_unit_3,deal_damage,hp=2,instant,high,순서대로 세 번째 적 필드 유닛
-X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,activated,,,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,permanent,high,발동 후 추가 효과
+X06079,1,"적 필드 유닛에게 / 순서대로 4,",activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_1,deal_damage,hp=4,instant,high,아군 핸드/필드 유닛 전체 드래곤 종족 조건
+X06079,2,"3,",activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_2,deal_damage,hp=3,instant,high,순서대로 두 번째 적 필드 유닛
+X06079,3,2 HP 데미지.,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_3,deal_damage,hp=2,instant,high,순서대로 세 번째 적 필드 유닛
+X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,permanent,high,발동 후 추가 효과
 X06080,1,"적 필드 맨 뒤 유닛 1,",activated,,,other,deal_damage,damage_steps=1.5×아군 핸드/필드 유닛 전체 유지비 합;mode=공방체 단계별;target_position=적 필드 맨뒤 1,instant,medium,아군 핸드/필드 유닛 전체 위자드 소속 조건
 X06080,2,2에게 각각 / 공방체 단계별 데미지를 준다.,activated,,,other,deal_damage,damage_steps=1.5×아군 핸드/필드 유닛 전체 유지비 합;mode=공방체 단계별;target_position=적 필드 맨뒤 2,instant,medium,아군 핸드/필드 유닛 전체 위자드 소속 조건
 X06080,3,아군 핸드의 유지비 3 / 이상 위자드 소속 유닛 전체의 유 / 지비를 영구히 1씩 감소시킨다.,activated,,,ally_hand_all,modify_upkeep,upkeep=-1;filter=위자드;current_upkeep≥3,permanent,high,발동 후 추가 효과
