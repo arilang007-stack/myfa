@@ -80,7 +80,7 @@ X04515,1,적 남은 유소울을 전부 소각하고,activated,,,enemy_player,re
 X04515,2,소각한 유소울만큼 아군 숲소울 증가.,activated,앞 단계에서 소각된 적 유소울 수,,own_player,generate_soul,type=숲;count=소각된 적 유소울 수,instant,high,소각한 적 유소울 수만큼 아군 숲소울 증가.
 X04516,1,적 핸드 카드 1과 종류가 같은 아군 핸드 카드 1을 필드에 소환.,activated,아군 핸드에 적 핸드 카드1과 같은 종류의 카드 존재,,own_player,move_card,source=적 핸드 카드1과 같은 종류의 아군 핸드 카드1;destination=카드 종류별 지정 영역,instant,high,"카드 종류별 소환 위치는 보충 규칙 설명에 따름. 아이템은 아군 필드 유닛1에 장착, 지형은 백필드 빈 공간에 배치."
 X04517,1,아군 핸드 유닛 수만큼 적 필드 유닛 전체 AP/DP감소 후,activated,,,all_enemies,modify_stats,ap=-아군 핸드 유닛 수;dp=-아군 핸드 유닛 수,n_turns:1,high,아군 핸드 유닛 수만큼 적군 필드 전체 AP·DP 감소.
-X04517,2,아군 핸드 유닛 전체 적 필드 유닛만큼 AP감소.,activated,,,own_player,modify_stats,ap=-적군 필드 유닛 수,n_turns:1,medium,아군 핸드 유닛 전체 AP를 적군 필드 유닛 수만큼 감소.
+X04517,2,AP감소.,activated,,,other,modify_stats,ap=-적군 필드 유닛 수,n_turns:1,high,아군 핸드 유닛 전체의 AP를 적군 필드 유닛 수만큼 감소한다. 아군 핸드 유닛 전체 전용 target 값이 없어 other로 기록.
 X04518,1,각각 아군 핸드 금속 카드의 레벨만큼 공방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,target_count=아군 남은 금속 소울 수;damage=해당 슬롯 아군 핸드 금속 카드 레벨;order=AP→DP→HP;matching=슬롯번호,instant,high,적군 슬롯과 같은 슬롯의 아군 핸드 카드 레벨만큼 해당 적 유닛에게 피해. 보충 설명 기준.
 X04519,1,아군 필드 유닛1 행동불능.,activated,,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 유닛1 행동불능.
 X04519,2,"해당 유닛의 AP만큼 AP감소, HP만큼 HP감소.",activated,적군 필드 유닛 레벨=아군 필드 유닛1 레벨,,all_enemies,modify_stats,ap=-아군 필드 유닛1 AP;hp=-아군 필드 유닛1 HP;filter=동일 레벨 적군 필드 유닛,n_turns:1,high,동일 레벨 적군 전체 AP·HP를 아군 유닛1의 해당 수치만큼 감소.
@@ -112,7 +112,7 @@ X04533,2,감소한 수치만큼 자신 공체 증가.,activated,앞 단계에서
 X04534,1,"적군핸드 아이템1파괴,",activated,적군 핸드 아이템1 존재,,enemy_hand_card_one,destroy,target=적군 핸드 아이템1,instant,high,적군 핸드 아이템1 파괴.
 X04534,2,실패시 해당카드 유소울만큼 소환 유소울이 증가 후 아군핸드 빈공간1에 재생성.,activated,앞 단계 파괴 실패;아군 핸드 빈 공간1,,own_player,create_card,card=영혼결속;level=기존 레벨+해당 카드 유소울 수;increase_soul=유소울;destination=아군 핸드 빈 공간1,instant,medium,파괴 실패 시 해당 카드 유소울 수만큼 소환 유소울을 늘려 재생성.
 X04534,3,"4레벨 이상 발동시 레벨미만의 적핸드카드 1,2파괴.",activated,이 마법 레벨≥4,,enemy_hand_card_one,destroy,target=이 마법 레벨 미만의 적군 핸드 카드1·2,instant,high,4레벨 이상 발동 시 마법 레벨 미만의 적 핸드 카드1·2 파괴.
-X04535,1,"아군 LP의 절반(내림)만큼 적 필드 카드를 최대 2까지 파괴하고,",activated,아군 백필드에 이름에 용암 포함 지형 존재;지형 파괴 및 LP 비용 충족,,enemy_player,destroy,"count=min(floor(아군 LP/2),2)",instant,medium,아군 LP 절반 내림만큼 적 필드 카드 최대 2개 파괴. 용암 지형과 지형 파괴·LP 비용 조건을 충족해야 함.
+X04535,1,아군 LP의 절반(내림)만큼,activated,아군 백필드에 이름에 용암 포함 지형 존재;지형 파괴 및 LP 비용 충족,,enemy_player,destroy,"count=min(floor(아군 LP/2),2)",instant,high,"아군 LP의 절반(내림)만큼, 최대 2장의 적군 필드 카드를 파괴한다. 아군 백필드에 이름에 '용암'이 포함된 지형이 있어야 하며, 지형 파괴와 LP 비용을 감당할 수 없으면 적 카드 파괴도 발생하지 않는다."
 X04535,2,"아군 백필드 ""용암"" 이름이 포함된 지형을 제거하고",activated,앞 단계 파괴 성공,,ally_backfield_terrain,other,count=파괴된 적 카드 수;filter=아군 백필드 이름에 용암 포함 지형,instant,high,파괴된 수만큼 용암 포함 지형 제거. 전용 terrain removal operation이 없어 other.
 X04536,1,"아군 필드 휴먼 유닛1,2 피닉스소드 장착.",activated,적군 필드 비스트 종족 유닛 존재,,all_allies,equip_card,card=피닉스소드;target=아군 필드 휴먼 종족 유닛1·2,while_equipped,high,적군 필드에 비스트가 있으면 아군 휴먼 유닛1·2에 피닉스소드 장착.
 X04536,2,없으면 피닉스보우 장착.,activated,적군 필드 비스트 종족 유닛 없음,,all_allies,equip_card,card=피닉스보우;target=아군 필드 휴먼 종족 유닛1·2,while_equipped,high,적군 필드에 비스트가 없으면 아군 휴먼 유닛1·2에 피닉스보우 장착.
@@ -124,7 +124,7 @@ X04539,2,아군 핸드 카드수X10%로 코인확률 증가.,activated,,,all_all
 X04540,1,아군 필드 유닛1부터 HP=8,activated,적군 필드 유닛 HP=1,,all_allies,set_stats,hp=8;count=적군 필드 HP=1인 유닛 수;selection=아군 필드 앞에서부터,n_turns:1,high,적군 HP 1 유닛 수만큼 아군 필드 유닛1부터 HP를 8로 설정.
 X04541,1,아군적군 핸드 필드 4레벨 이상 마법카드 전체 파괴.,activated,마법 카드 레벨≥4,,other,destroy,target=아군·적군 핸드·필드 마법 카드 전체,instant,high,아군·적군 핸드와 필드의 4레벨 이상 마법 카드 전체 파괴. 양 진영 전체를 가리키는 target 허용값이 없어 other.
 X04542,1,"아군 핸드 숲속성 지형1은 생성 무소울이 아군 필드 빈공간만큼 증가하고,",activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,other,soul_generation=+아군 필드 빈 공간 수;target=아군 핸드 첫번째 숲속성 지형,n_turns:1,high,아군 핸드 첫 숲속성 지형의 생성 무소울 증가. 지형 수치 변경 전용 operation이 없어 other.
-X04542,2,필요 LP가 적 필드 유닛 +1만큼 증가한다.,activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,other,required_lp=+적군 필드 유닛 수+1,n_turns:1,medium,해당 지형의 필요 LP 증가. 지형 수치 변경 전용 operation이 없어 other.
+X04542,2,증가한다.,activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,other,required_lp=+적군 필드 유닛 수+1,n_turns:1,high,아군 핸드 첫 번째 숲속성 지형의 필요 LP를 적군 필드 유닛 수+1만큼 증가시킨다. 필요 LP 변경 전용 operation이 없어 other로 기록.
 X04543,1,"아군 필드 독종족 유닛 AP/HP +2,",activated,아군 필드 독 종족 유닛 1개 이상 필요,,all_allies,modify_stats,ap=+2;hp=+2;filter=아군 필드 독 종족 유닛,n_turns:1,high,아군 필드 독 종족 유닛 전체 AP·HP 2 증가.
 X04543,2,적 필드 독종족 아닌 유닛은 AP/HP -1.,activated,아군 필드 독 종족 유닛 1개 이상 필요,,all_enemies,modify_stats,ap=-1;hp=-1;filter=적군 필드 독 종족이 아닌 유닛,n_turns:1,high,적군 필드 독 종족이 아닌 유닛 AP·HP 1 감소.
 X04544,1,아군 적군 각각 핸드 최고레벨 유닛 1을,activated,,,last_ally_field_unit,move_card,source=아군 핸드 최고 레벨 유닛1;destination=아군 필드 맨 뒤;status=행동가능,instant,high,아군 핸드 최고 레벨 유닛1을 아군 필드 맨 뒤 행동 가능 소환.
