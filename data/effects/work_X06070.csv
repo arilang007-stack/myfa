@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06070","1","적 필드 두번째 유닛을 적 덱 맨 / 위로 이동시키고 이동한 유닛 레 / 벨 이하인 아군 핸드 크룩스교국 / 소속 유닛 1을 아군 필드 맨 뒤에 / 행동가능으로 소환한다.","activated","","","other","move_card","적 필드 두번째 유닛을 적 덱 맨위로 이동","instant","high","효과문 중심 분리. enemy_deck 대상은 기존 target enum에 없어 other로 보존."
+"X06070","2","벨 이하인 아군 핸드 크룩스교국 / 소속 유닛 1을 아군 필드 맨 뒤에 / 행동가능으로 소환한다.","activated","","","ally_field_unit_4","summon_rule","이동한 유닛 레벨 이하인 아군 핸드 크룩스교국 유닛1을 맨뒤 행동가능 소환","instant","high","효과문 중심 분리. enemy_deck 대상은 기존 target enum에 없어 other로 보존."
+"X06070","3","※ 아군 핸드 / 필드 유닛이 모두 / 크룩스교국 소속이면 이동한 유닛 / 의 레벨+3이하로 핸드 대상 확대.","activated","","","ally_field_unit_4","summon_rule","아군 핸드/필드 전원 크룩스교국이면 소환 대상 레벨 범위를 이동한 유닛 레벨+3 이하로 확대","instant","high","효과문 중심 분리. enemy_deck 대상은 기존 target enum에 없어 other로 보존."
