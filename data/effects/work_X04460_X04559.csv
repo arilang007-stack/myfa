@@ -96,7 +96,7 @@ X04525,2,아군 핸드 유닛1이 뱀파이어종족이면 뱀파릭피어로 �
 X04526,1,"아군 필드 조커소속 유닛1을 아군 핸드 빈 공간1로 이동 후,",activated,아군 핸드 빈 공간 존재,,own_player,move_card,source=아군 필드 조커 소속 유닛1;destination=아군 핸드 빈 공간1,instant,high,아군 필드 조커 소속 유닛1을 핸드 빈 공간으로 이동.
 X04526,2,적 필드 유닛1 속박상태 1턴간 부여하여 아군 필드 다음 위치 이동,activated,,,next_ally_field_unit,move_card,source=적군 필드 유닛1;destination=아군 필드 다음 위치;status=속박;duration=1턴,n_turns:1,high,적군 필드 유닛1에 속박 1턴을 부여해 아군 필드 다음 위치로 이동.
 X04527,1,일루전트렌스 기술을 영구히 부여.,activated,,,all_allies,grant_skill,skill=일루젼트렌스;filter=아군 필드 일루전 종족 유닛,permanent,high,효과문 원문 표기는 일루전트렌스. 보충 규칙 설명의 기술명 표기는 일루젼트렌스이므로 기술명 value는 규칙 설명 표기를 보존하고 원문 표기 차이를 note에 기록.
-X04528,1,"적 필드 유닛 1에게 방체 단계별 데미지를 주고,",activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 독 종족 유닛1 AP;order=DP→HP;target=적군 필드 유닛1,instant,high,아군 필드 독 종족 유닛1 AP만큼 적군 유닛1 방체 단계 피해.
+X04528,1,"아군 필드 독종족 유닛 1의 AP로 적 필드 유닛 1에게,",activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 독 종족 유닛1 AP;order=DP→HP;target=적군 필드 유닛1,instant,high,아군 필드 독 종족 유닛1 AP만큼 적군 유닛1 방체 단계 피해.
 X04528,2,"아군 핸드 독종족 유닛1의 AP로 적 필드 맨 뒤 유닛1에게 방체 단계별 데미지를 주고,",activated,,,last_enemy_field_unit,deal_damage,damage=아군 핸드 독 종족 유닛1 AP;order=DP→HP;target=적군 필드 맨 뒤 유닛,instant,high,아군 핸드 독 종족 유닛1 AP만큼 적군 맨 뒤 유닛 방체 단계 피해.
 X04528,3,아군 핸드 독종족 유닛1의 AP=0.,activated,,,ally_hand_card_one,set_stats,ap=0;target=아군 핸드 독 종족 유닛1,instant,high,아군 핸드 독 종족 유닛1 AP를 0으로 설정.
 X04529,1,"아군 필드 크리처 종족 유닛은 AP=7, HP=7",activated,,,all_allies,set_stats,ap=7;hp=7;filter=아군 필드 크리처 종족 유닛,permanent,high,아군 필드 크리처 종족 유닛 전체 AP와 HP를 7로 설정.
