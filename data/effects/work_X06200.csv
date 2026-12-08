@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06200","1","아군 필드 다음위치에 ""산타의썰 / 매""를 장착한 ""펭귄산타"" 1을 소","activated","","","ally_field_unit_4","summon_rule","아군 필드 다음 위치에 산타의썰매 장착 펭귄산타1 소환","while_equipped","high","rules에 따라 핸드 카드 레벨은 유지비부터 감소."
+"X06200","2","환한후 아군 핸드의 유닛 또는 아 / 이템 1의 레벨을 영구히 2 감소.","activated","","","ally_hand_card_one","modify_level","아군 핸드 유닛 또는 아이템1 레벨 영구 -2(유소울부터 감소)","permanent","high","rules에 따라 핸드 카드 레벨은 유지비부터 감소."
+"X06200","3","※ 발동시, 아군 핸드 카드 1이 / ""성탄절선물""이면 ""마법눈사람"", / ""마법눈덩이""이면 ""눈사람여왕"" / 으로 교체한다. (모두 NCS소울)","activated","","","ally_hand_card_one","transform_card","발동 시 핸드 카드1이 성탄절선물이면 마법눈사람, 마법눈덩이면 눈사람여왕으로 NCS소울 교체","instant","high","rules에 따라 핸드 카드 레벨은 유지비부터 감소."
