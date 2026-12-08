@@ -1,0 +1,58 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X05881,1,매직블랙홀,activated,,,ally_discard_pile,discard_card,count=1;card=매직블랙홀,instant,high,
+X05881,2,블랙홀,activated,,,ally_discard_pile,discard_card,count=1;card=블랙홀,instant,high,
+X05881,3,아군핸드 슬롯1의 카드를,activated,,,ally_hand_card_one,transform_card,to=NCS소울의 블랙홀;slot=1,instant,medium,
+X05881,4,적 필드 카드1 파괴한다.,activated,아군 핸드 슬롯1이 비어 있을 때,,enemy_field_unit_1,destroy,slot=1,instant,high,
+X05882,1,적 필드 유닛 전체 HP 1 데미지.,activated,,,all_enemies,deal_damage,hp=1,instant,high,
+X05882,2,마법1을 삭제한후,activated,,,ally_discard_pile,discard_card,count=1;card=파이어볼,instant,high,
+X05882,3,아군 필드 다음 위치에,activated,,,next_ally_field_unit,create_card,card=파이어볼;type=마법,instant,high,다음 위치 소환
+X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
+X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,medium,
+X05884,1,적 핸드 맨뒤 유닛1을,activated,,,enemy_hand_unit_one,transform_card,to=마법개구리;cost=NCS,instant,high,
+X05884,2,[장비/마법]능력이면,activated,교체 전 유닛 능력=장비/마법,,next_ally_field_unit,create_card,card=통나무함정;count=남은 무소울,instant,medium,다음 위치 소환
+X05884,3,[야수/만능]능력이면,activated,교체 전 유닛 능력=야수/만능,,next_ally_field_unit,create_card,card=함정;count=남은 무소울,instant,medium,다음 위치 소환
+X05885,1,"상태를 3턴간 부여하고,",activated,,,last_ally_field_unit,apply_status,status=파소에연금술,n_turns:3,high,
+X05885,2,상태효과 즉시 발동.,activated,,,last_ally_field_unit,apply_status,status=파소에연금술;activate_immediately=true,instant,high,
+X05885,3,1레벨 증가후,activated,남은 무소울≥1;마법 레벨<4,,self,modify_level,level=+1,instant,high,
+X05885,4,아군 필드 맨뒤 행동불능 재생성.,activated,남은 무소울≥1;마법 레벨<4,,last_ally_field_unit,create_card,card=이 마법;level=+1;state=행동불능,instant,medium,맨 뒤 재생성
+X05886,1,"아이템 장착 후,",activated,,,slot_unit,equip_card,card=모래시계;slot=아군 핸드 빈공간 수에 대응하는 적 필드 슬롯,instant,medium,
+X05886,2,"[낮으면] 데스, 스턴상태를 1턴 부여.",activated,유닛 레벨<아이템 레벨,,slot_unit,apply_status,status=데스;status=스턴,n_turns:1,high,
+X05886,3,[높으 / 면] 아군 핸드 빈 공간에 ncs소 / 울로 이동.,activated,유닛 레벨>아이템 레벨,,ally_hand_card_one,move_card,from=대상 유닛;cost=NCS,instant,medium,
+X05886,4,[같으면] 행동불능.,activated,유닛 레벨=아이템 레벨,,slot_unit,apply_status,status=행동불능,n_turns:1,high,
+X05887,1,지정된 아이템 중 하나,activated,아이템 미장착 아군 필드 맨뒤 유닛,,last_ally_field_unit,equip_card,"card=random(빅터소드,크라우드로드,황금사과,헤일로)",instant,high,
+X05887,2,HP 3 데미지.,activated,장착 아이템의 대상 능력과 일치하는 적 유닛,,all_enemies,deal_damage,hp=3,instant,high,
+X05888,1,지정된 10종류의 유 / 닛 중 1을,activated,,,next_ally_field_unit,create_card,card=조건별 지정 10종 중 1;count=1;state=행동가능,instant,medium,조건별 10종 매핑 근거 미제공
+X05888,2,유지비 영구히 1 감소.,activated,적 필드 유닛 수≥2,,next_ally_field_unit,modify_upkeep,upkeep=-1,permanent,high,
+X05889,1,스턴상태와 추락,activated,아이템 카드 존재;대상 HP≥6,,enemy_field_unit_1,apply_status,status=스턴;status=추락,n_turns:1,high,
+X05889,2,마법 대 / 상을 1 증가시킨다.,activated,적 핸드/필드/소각장 아이템 카드 없음,,self,modify_stats,spell_target=+1,n_turns:1,medium,마법 대상의 범위 미확정
+X05890,1,불길한 / 돌,activated,동일 카드번호 유닛 2기 이상,,enemy_field_unit_1,equip_card,card=불길한돌,instant,medium,
+X05890,2,중급 / 중독 상태를 2턴간 부여한다.,activated,,,enemy_field_unit_1,apply_status,status=중급중독,n_turns:2,high,
+X05890,3,친구만들기,activated,,,ally_discard_pile,discard_card,count=친구만들기 마법 수;card=친구만들기,instant,high,
+X05890,4,아군 필드 유 / 닛1부터 차례대로 장착시킨다.,activated,아군 소각장 오닉스 대상;앞에서부터,,ally_field_unit_1,equip_card,card=오닉스;count=친구만들기 마법 수;order=앞에서부터,instant,medium,
+X05891,1,"유닛 1,2를",activated,"아군 필드 좀비 유닛 1,2",,ally_field_unit_1,transform_card,to=마스터좀비;ap=+(소각장 좀비 수/2 내림);hp=+(소각장 좀비 수/2 내림),permanent,medium,대상 2기 각각 적용
+X05891,2,절반(올림)만큼 맨 위부터 삭제.,activated,,,ally_discard_pile,discard_card,count=소각장 좀비 유닛 수/2 올림;from=맨 위,instant,high,
+X05892,1,공격기술을 부여한다.,activated,,,all_allies,grant_skill,skill=괴수봉인,n_turns:1,medium,
+X05892,2,아군 필드 유닛 전체 AP 2 증가.,activated,비율로 소속 유닛 존재,,all_allies,modify_stats,ap=+2,n_turns:1,high,
+X05893,1,HP 8 이하인 유닛,activated,HP≤8,,enemy_field_unit_1,modify_stats,ap=-5;hp=-5,n_turns:1,high,
+X05893,2,HP 9 이상인 유닛,activated,HP≥9,,enemy_field_unit_1,modify_stats,ap=-5;hp=-5,permanent,high,
+X05894,1,"아군 필드 유 / 닛1을 파괴 후,",activated,레벨 1 또는 2,,ally_field_unit_1,destroy,slot=1,instant,high,
+X05894,2,최고 킬 / 수를 가진 유닛 전체의 AP/HP를,activated,최고 킬 수 동률 전체,,all_enemies,modify_stats,ap=-(각자 킬수x2);hp=-(각자 킬수x2),n_turns:1,medium,
+X05894,3,아군 필드 유닛 전 / 체의 AP/HP를 3 증가.,activated,파괴된 아군 유닛이 슬라임 종족,,all_allies,modify_stats,ap=+3;hp=+3,n_turns:1,high,
+X05895,1,섀도우 / 능력을 영구히 제거한 후,activated,적 핸드/필드 전체,,other,remove_ability,ability=섀도우;target=적 핸드/필드 유닛 전체,permanent,medium,허용 target에 핸드+필드 복합 대상 없음
+X05895,2,중급강화 상태 / 를 1턴간 부여한다.,activated,,,all_allies,apply_status,status=중급강화,n_turns:1,high,
+X05895,3,제거된 유닛 수만큼 중급 / 강화상태의 부여턴 수 증가.,activated,,,all_allies,modify_stats,status_duration=+(섀도우 제거 유닛 수),n_turns:1,medium,
+X05896,1,하급중독상태를 부여하고,activated,대상 수=백필드 버섯숲 수,,all_enemies,apply_status,status=하급중독;turns=아군 머슈룸 유닛 수,n_turns:1,medium,
+X05896,2,상위 상태 부여.,activated,이미 중독상태인 대상,,all_enemies,apply_status,status=중독 상위 상태,n_turns:1,low,상위 상태명 미기재
+X05896,3,버섯증 / 식,activated,,,ally_discard_pile,discard_card,count=1;card=버섯증식,instant,high,
+X05896,4,광분의열매,activated,,,ally_field_unit_1,equip_card,"card=광분의열매;targets=머슈룸 유닛 1,2;exclude=아이템 장착 유닛",instant,medium,
+X05897,1,유지비를 3 증 / 가시킨 후,activated,"유지비 없음;HP≥5;대상 유닛 1,2,3",,all_enemies,modify_upkeep,upkeep=+3,n_turns:1,high,일시적 증가
+X05897,2,만큼 HP 데미지(최소1)를 준다.,activated,,,all_enemies,deal_damage,"hp=max(1,자신의 유지비+자신의 유소울/2 내림)",instant,medium,
+X05898,1,DP를 -1 변경 후,activated,,,enemy_field_unit_1,modify_stats,dp=-1;count=아군 소각장 풀어택 마법 수,n_turns:1,high,
+X05898,2,소각장에 위치한 유닛을 삭제하고,activated,,,enemy_discard_pile,discard_card,count=아군+적군 필드 유닛 수;from=맨 위 유닛,instant,high,
+X05898,3,삭제한 유닛 수만큼 적 필드 유닛,activated,단계별 데미지 산식 미확정,,enemy_field_unit_1,deal_damage,count=삭제한 유닛 수;방체 단계별 데미지;order=앞에서부터,instant,medium,
+X05899,1,아군 필드 유닛 1을 행동 / 불능시킨 후,activated,양쪽 필드 카드 레벨 합 동일,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,
+X05899,2,"적 필드 카드 1,2를 / 파괴한다.",activated,양쪽 필드 카드 레벨 합 동일,,slot_card,destroy,"slots=적 필드 카드 1,2",instant,high,
+X05900,1,HP 데미지 / 후 마이너스 코인 수 1 증가.,activated,발동턴 수 짝수;마이너스 코인 보유,,all_enemies,deal_damage,hp=각 유닛 자신의 최다 마이너스 코인 수,instant,high,
+X05900,2,마이너스 코인 수 1 증가.,activated,발동턴 수 짝수,,all_enemies,modify_coin,coin=negative;+1,n_turns:1,medium,
+X05900,3,AP를 각각 자신의 코인 수만큼 / 증가시킨 후,activated,발동턴 수 홀수;플러스 코인만 보유,,all_allies,modify_stats,ap=+(각 유닛 자신의 플러스 코인 수),n_turns:1,high,
+X05900,4,코인 수 1 증가.,activated,발동턴 수 홀수,,all_allies,modify_coin,coin=positive;+1,n_turns:1,medium,
