@@ -2458,3 +2458,13 @@
 - medium/low가 포함된 X05863, X05864, X05867, X05871, X05872, X05873은 전체 행을 보류했다.
 - master 재조회: 7,713행 / 2,893개 고유 effect_id, effect_id+effect_no 중복 0, 최대 ID X05880. SHA `2b703866d4dc2afdab815cf2820287bb5f31ce1c`.
 - 다음 신규 작업 지점: X05881 (원본 main X05901). main 읽기 전용.
+
+
+## X05881–X05900 신규 효과 분류 및 8개 검사 (2026-12-08)
+- 원본 main X05901–X05920을 작업 ID X05881–X05900으로 매핑해 20개 마법 효과를 분류했다.
+- 작업본: `data/effects/work_X05881_X05900.csv` (57개 동작 행, 20개 ID).
+- 8개 검사: (1) 헤더/12열 통과, (2) ID 20/20·누락 0·범위 밖 0, (3) enum 오류 0, (4) duration 오류 0, (5) source_span 원문 불일치 0, (6) 원문 전체 복사 0·동일 ID span 중복 0, (7) other/unknown 1/57=1.75%, (8) 원문·규칙설명·특수기술 의미 전수 대조 완료.
+- confidence: high 25 / medium 30 / low 2. high-only 4개 ID / 9행(X05882, X05887, X05893, X05899)을 master에 통합. 나머지 16개 ID는 일부 medium/low 행이 있어 전체 보류.
+- master 재조회 검증: 7722행 / 2897개 고유 effect_id, effect_id+effect_no 중복 0개.
+- 세부 보류 사유 및 분류는 `data/effects/session_log_20261208_X05881.md` 참조.
+- 다음 신규 작업 지점: X05901 (원본 main X05921). main 읽기 전용.
