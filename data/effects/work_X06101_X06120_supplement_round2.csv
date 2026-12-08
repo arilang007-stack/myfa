@@ -4,7 +4,7 @@ X06101,4,행동불능으로 재생성.,activated,레벨=1,,last_ally_field_unit,
 X06101,5,적필드 마법이 / 존재하면 적필드 맨앞 맨뒤 유닛 1,activated,레벨≥2; 적 필드 마법 존재,,unknown,apply_status,status=행동불능,instant,low,맨앞·맨뒤 대상 수/선택 규칙 불명확
 X06101,6,영구히 유지비 / 1 증가.,activated,레벨≥2; 적 필드 마법 존재,,unknown,modify_upkeep,유지비=+1,permanent,medium,앞 문장과 동일 대상이나 대상 인덱스 미확정
 X06101,7,적 핸 / 드 마법 1의 레벨을 2 증가시킨다.,activated,레벨≥2; 적 필드 마법 없음,,enemy_hand_unit_one,modify_level,level=+2,instant,medium,대상이 마법 카드이므로 허용 target에 정확한 값 없어 other 검토
-X06102,3,아군 필드 아이 / 템 장착유닛 1의 AP/HP 4 증가후,activated,레벨≥2,,equipped_unit,modify_stats,ap=+4;hp=+4,n_turns:1,high,원문 기본 지속기간 규칙 적용
+X06102,3,아군필드 아이 / 템 장착유닛 1의 AP/HP 4 증가후,activated,레벨≥2,,equipped_unit,modify_stats,ap=+4;hp=+4,n_turns:1,high,원문 기본 지속기간 규칙 적용
 X06102,4,레벨 절반(올림)인 / NCS소울로 변경하여 이동시킨다.,activated,레벨≥2,,slot_enchant,transform_card,soul=NCS;level=ceil(level/2);destination=ally_hand_empty_slot,instant,low,아이템의 이동 전후 카드 유형/레벨 처리 상세 불명확
 X06103,3,"이동한 유닛 이름수 절반(내림) / 만큼 적 필드 맨앞, 맨뒤 유닛의",activated,이동 성공,,enemy_field_unit_1,modify_stats,ap/hp=-floor(moved_unit_name_length/2),n_turns:1,medium,맨앞 대상; 맨뒤 대상 별도 행 필요
 X06103,4,"이동한 유닛 이름수 절반(내림) / 만큼 적 필드 맨앞, 맨뒤 유닛의",activated,이동 성공,,enemy_field_unit_2,modify_stats,ap/hp=-floor(moved_unit_name_length/2),n_turns:1,medium,맨뒤 대상; 맨앞 대상 별도 행
@@ -28,7 +28,7 @@ X06110,4,"교체 지형과 속 / 성이 동일한 아군 유닛1 상급스트 / 
 X06110,5,"아군 필드에 빛소울이 / 포함된 듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1 증가시킨다.",activated,발동 후; 빛소울 포함 듀얼 유닛,,all_allies,modify_stats,ap=+1;hp=+1,permanent,medium,유닛 대상
 X06110,6,"아군 필드에 빛소울이 / 포함된 듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1 증가시킨다.",activated,발동 후; 빛소울 포함 듀얼 아이템,,equipped_unit,modify_stats,ap=+1;hp=+1,permanent,medium,아이템 대상
 X06111,4,"아군 핸드 네크로멘서 소속 유닛 / 수만큼 AP/HP가 영구 증가한 """"섀 / 도우멘서"""" 1을 다음 위치에 소환.",activated,,,next_ally_field_unit,modify_stats,ap/hp=+hand_necromancer_unit_count,permanent,medium,소환 카드에 적용되는 증가량; 핸드 유닛이 없어도 발동 가능
-X06111,5,"아군 소각장에 """"섀도우멘서""""를 5장 생성.",activated,아군 소각장에 불사의주문 존재,,ally_discard_pile,create_card,card=섀도우멘서;count=5,instant,high,적 최고레벨 유닛 능력치 감소 후 생성
+X06111,5,"아군 소 / 각장에 """"섀도우멘서""""를 5장 생성.",activated,아군 소각장에 불사의주문 존재,,ally_discard_pile,create_card,card=섀도우멘서;count=5,instant,high,적 최고레벨 유닛 능력치 감소 후 생성
 X06112,3,"적 필드 유닛 / 1,2,3에게 화염상태를 3턴간 부 / 여한 후",activated,아군 핸드 또는 필드에 비슐로 소속 유닛 1 이상,,enemy_field_unit_2,apply_status,status=화염,n_turns:3,high,두 번째 대상; 상태 파생 능력치 감소는 규칙 설명 참조
 X06112,4,"적 필드 유닛 / 1,2,3에게 화염상태를 3턴간 부 / 여한 후",activated,아군 핸드 또는 필드에 비슐로 소속 유닛 1 이상,,other,apply_status,status=화염,n_turns:3,high,세 번째 대상; 상태 파생 능력치 감소는 규칙 설명 참조; 세 번째 대상은 허용 target에 없어 other로 표기
 X06113,3,"""""퀵드로우"""" 또는 """"추격자의무장"""" / 1의 레벨을 1 감소시켜 아군 덱 / 맨 위로 이동시킨다",activated,,,ally_discard_pile,modify_level,level=-1;card=퀵드로우 OR 추격자의무장,instant,medium,이동과 분리
