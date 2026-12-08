@@ -8,7 +8,7 @@ X04364,1,"적 핸드 마법카드 전체, 적 덱 맨 밑으로 이동,",activat
 X04364,2,"아군 핸드 마법카드 전체, 아군 덱 맨 위로 이동.",activated,,,own_player,move_card,target=아군 핸드 마법 카드 전체;destination=아군 덱 맨 위,instant,high,아군 핸드 마법 카드 전체를 아군 덱 맨 위로 이동.
 X04365,1,적 필드 유닛 전체 HP 데미지.,activated,,,all_enemies,deal_damage,hp_damage=아군 필드 최고 DP 절댓값-적군 필드 최고 DP 절댓값,instant,medium,아군 최고 DP 절댓값에서 적군 최고 DP 절댓값을 뺀 차이만큼 적군 필드 유닛 전체 HP 피해. 음수 결과 처리 미확정.
 X04366,1,"AP는 모두 9로 증가하고,",activated,,,all_enemies,set_stats,ap=9;target=적군 필드 AP 최고 유닛,n_turns:1,high,적군 필드 AP가 가장 높은 유닛의 AP를 9로 설정.
-X04366,2,증가치만큼 해당 유닛을 제외한 적 필드유닛 전체 공방체 단계별 감소.,activated,앞 단계에서 증가한 AP 수치=9-기존 AP,,all_enemies,modify_stats,ap/dp/hp=-(9-기존 AP);exclude=앞 단계 대상,n_turns:1,medium,AP 증가량만큼 해당 유닛을 제외한 적군 필드 유닛 전체 AP/DP/HP 감소.
+X04366,2,공방체 단계별 감소.,activated,앞 단계에서 증가한 AP 수치=9-기존 AP,,all_enemies,modify_stats,ap/dp/hp=-(9-기존 AP);exclude=앞 단계 대상,n_turns:1,high,"증가량은 9-기존 AP이며, 앞 단계에서 AP를 9로 설정한 최고 AP 유닛은 제외한다. 나머지 적군 필드 유닛 전체의 AP/DP/HP를 그 증가량만큼 감소."
 X04367,1,적 필드 유닛 1부터 방체 단계별 데미지(-AP는=0),activated,,,enemy_field_unit_1,deal_damage,"damage=max(아군 필드 맨 뒤 유닛 AP-적군 필드 맨 앞 유닛 AP,0);order=DP→HP;start=적군1",instant,high,아군 필드 맨 뒤 유닛 AP에서 적군 필드 맨 앞 유닛 AP를 뺀 값만큼 적군 첫 번째부터 방체 단계 피해. 음수는 0.
 X04368,1,HP의 1/2(내림)로 공방이 감소한다.,activated,,,all_enemies,modify_stats,ap=-floor(각 대상 HP/2);dp=-floor(각 대상 HP/2),n_turns:1,high,적군 필드 유닛 각각의 AP와 DP를 자기 HP의 절반(내림)만큼 감소.
 X04369,1,아군 핸드+필드 장비 유닛수만큼 AP 감소,activated,,,enemy_field_unit_3,modify_stats,ap=-(아군 핸드+필드 장비 유닛 수);target=적군 필드 유닛1·2·3,n_turns:1,high,적군 필드 유닛1·2·3의 AP를 아군 핸드+필드 장비 유닛 수만큼 감소.
@@ -121,7 +121,7 @@ X04423,1,"적 필드 유닛 1이 킬수가 없으면 파괴,",activated,적군 �
 X04423,2,실패시 아군 필드 유닛 1 파괴.,activated,적군 필드 유닛1 킬 수>0;아군 필드 유닛1 이상 필요,,ally_field_unit_1,destroy,,instant,high,첫 조건 실패 시 아군 필드 유닛1 파괴.
 X04424,1,"적 필드 유닛 전체는 코인수가 0이 되고,",activated,적군 유닛 코인 수≤아군 핸드 아이템1 레벨,,all_enemies,modify_coin,coin_count=0;filter=조건을 만족하는 적군 필드 유닛,instant,high,조건에 맞는 적군 유닛 전체의 코인 수를 0으로.
 X04424,2,감소된 코인수만큼 아군 필드 유닛 1의 코인수 증가(최대5).,activated,앞 단계에서 제거된 코인 수,,ally_field_unit_1,modify_coin,coin_count=+제거된 코인 수;max=5,n_turns:1,high,"제거된 코인 수만큼 아군 필드 유닛1의 코인 수 증가, 최대 5."
-X04425,1,적 필드 유닛수가 아군 필드 유닛의 DP가 된다.,activated,,,all_allies,set_stats,dp=적군 필드 유닛 수;target=아군 필드 유닛 전체,n_turns:1,medium,아군 필드 유닛의 DP를 적군 필드 유닛 수로 설정. 원문 단수·복수 표현은 다소 모호.
+X04425,1,적 필드 유닛수가 아군 필드 유닛의 DP가 된다.,activated,,,all_allies,set_stats,dp=적군 필드 유닛 수;target=아군 필드 유닛 전체,n_turns:1,high,적군 필드 유닛 수를 아군 필드 유닛 전체의 DP로 설정한다. 원문 복수 표현에 따라 아군 필드 전체 대상.
 X04426,1,해당 마법 레벨과 같은 적 필드 유닛 1을 해당 마법으로 교체(행동불능).,activated,적군 필드 유닛 레벨=이 마법 레벨,,enemy_field_unit_1,transform_card,replacement=이 마법;status=행동불능,instant,high,동일 레벨 적군 필드 유닛1을 이 마법으로 교체.
 X04426,2,실패시 1소울 증가하여 아군 핸드 빈공간에 재생성.,activated,앞 단계 교체 실패;아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=이 마법;destination=아군 핸드 빈 공간;cost_change=소울 1 증가,instant,low,실패시 원문은 '1소울 증가'. 레벨 +1로 단정하지 않고 소울 비용 변경으로 보류.
 X04427,1,"아군 핸드 유닛 1파괴,",activated,아군 핸드 유닛 1 존재,,ally_hand_card_one,destroy,,instant,high,아군 핸드 유닛1 파괴.
@@ -159,7 +159,7 @@ X04443,1,숲의보호 기술 부여한후,activated,아군 필드 유닛 전체�
 X04443,2,AP/DP/HP +1.,activated,아군 필드 유닛 전체가 숲속성 유닛,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,조건 충족 시 아군 필드 전체 공방체 각각 1 증가.
 X04444,1,유소울과 무소울의 차이만큼 공방체 각각 감소.,activated,,,all_enemies,modify_stats,ap/dp/hp=-(abs(각 유닛의 유소울 수-무소울 수)),n_turns:1,medium,각 적군 유닛의 유소울 수와 무소울 수 차이의 절댓값만큼 AP·DP·HP 감소. '차이'의 부호 해석은 확정 근거가 없어 절댓값 적용은 보류 해석.
 X04445,1,적 필드의 배치를 좌우대칭으로 바꾼다.,activated,,,all_enemies,other,pattern=좌우대칭;preserve_action_state=true,instant,high,적 필드 배치를 좌우대칭으로 재배열. 전용 operation이 없어 other.
-X04446,1,아군 필드 유닛1과 코인수와 능력이 같은 적 필드 유닛1을 서로 교환.,activated,적군 필드 유닛1의 코인 수와 능력이 아군 필드 유닛1과 동일,,slot_unit,other,units=아군 필드 유닛1↔조건에 맞는 적군 필드 유닛1;preserve_action_state=true,instant,medium,양 진영 유닛 교환. 전용 operation이 없어 other.
+X04446,1,유닛1을 서로 교환.,activated,적군 필드 유닛1의 코인 수와 능력이 아군 필드 유닛1과 동일,,slot_unit,other,units=아군 필드 유닛1↔조건에 맞는 적군 필드 유닛1;preserve_action_state=true,instant,high,아군 필드 유닛1과 코인 수·능력이 모두 같은 적군 필드 유닛1을 서로 교환하고 행동 상태를 유지한다. 유닛 교환 전용 operation이 없어 other로 기록.
 X04447,1,아군이 많으면 그 차이만큼 아군 유닛 전체 AP증가.,activated,아군 필드 유닛1 코인 수>적군 필드 유닛1 코인 수,,all_allies,modify_stats,ap=아군1·적군1 코인 수 차이,n_turns:1,high,아군1 코인 수가 많으면 차이만큼 아군 필드 전체 AP 증가.
 X04447,2,적군이 많으면 그 차이만큼 적 전체 HP감소.,activated,적군 필드 유닛1 코인 수>아군 필드 유닛1 코인 수,,all_enemies,modify_stats,hp=-(적군1·아군1 코인 수 차이),n_turns:1,high,적군1 코인 수가 많으면 차이만큼 적군 필드 전체 HP 감소.
 X04448,1,"5번, 10번 지형은 영구히 무소울 1을 추가로 생성한다.",activated,아군 백필드 지형 전체가 대지 속성,,ally_backfield_terrain,other,target=아군 백필드 5번·10번 지형;extra_soul=무소울 1;max=9;permanent=true,permanent,high,지형의 무소울 생성량을 영구 증가. 전용 modify_terrain operation이 없어 other.
