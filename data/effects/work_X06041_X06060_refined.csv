@@ -14,7 +14,7 @@ X06046,1,전체 각각 DP-1,activated,,,other,modify_stats,dp=-1;scope=아군 �
 X06046,2,"AP,DP,HP의 상향, 고정기호를 모 / 두 영구제거",activated,,,other,remove_symbol,scope=적 핸드/필드 유닛;symbols=▲;*;count=DP 감소 골렘 수,permanent,medium,▲와 *만 제거하며 ▼는 제거하지 않음
 X06046,3,후 일반공격 부여.,activated,,,other,grant_skill,skill=일반공격;scope=앞 행과 동일한 적 핸드/필드 유닛,n_turns:1,medium,앞 행과 동일 대상
 X06047,1,"아군 백필드 ""성당내부"" 1을 / 파괴하고",activated,,,ally_backfield_terrain,destroy,terrain=성당내부;count=1,instant,high,아군 필드 유닛 전체가 엔젤 종족일 때
-X06047,2,"""엔 / 젤나이트"" 유닛 1을 소환한다.",activated,,,next_ally_field_unit,create_card,card=엔젤나이트;position=다음 위치,instant,medium,다음 위치 소환. 행동 상태는 해당 위치 카드 상태 승계
+X06047,2,아군 필드 다음 위치에,activated,,,next_ally_field_unit,create_card,card=엔젤나이트;position=다음 위치,instant,medium,다음 위치 소환. 행동 상태는 해당 위치 카드 상태 승계
 X06047,3,디바인 상태가 4턴간 부여된,activated,,,next_ally_field_unit,apply_status,status=디바인,n_turns:4,medium,소환된 엔젤나이트에 HP *기호 및 디바인디펜스 기술 부여
 X06048,1,적 필드 3레벨이하 마법1 파괴 후,activated,,,slot_card,destroy,card_type=마법;level≤3;count=1,instant,high,실패: 적 필드에 3레벨 이하 마법 없음
 X06048,2,파괴한 마법카드의 레벨과 홀짝이 / 다른 적 필드 유닛 전체에게 파괴 / 한 마법 레벨+1만큼 각각 방체 단 / 계별 데미지를 준다.,activated,,,all_enemies,deal_damage,damage_steps=파괴한 마법 레벨+1;mode=방체 단계별,instant,medium,파괴 마법과 레벨 홀짝이 다른 유닛만
