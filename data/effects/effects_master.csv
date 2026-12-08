@@ -7737,3 +7737,4 @@ X06079,3,2 HP 데미지.,activated,아군 핸드/필드 유닛 전체 드래곤 
 X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,permanent,high,발동 후 추가 효과
 X06151,1,아군 백필드 지형 수가 적 백필드 / 지형 수 미만이면 적 보유 LP를 / 1 감소시키고,activated,아군 백필드 지형 수<적 백필드 지형 수,,enemy_player,modify_lp,lp=-1,instant,high,LP는 Land Point
 X06151,2,아군 보유 LP를 1 / 증가시킨다.,activated,아군 백필드 지형 수<적 백필드 지형 수,,own_player,modify_lp,lp=+1,instant,high,
+X06216,1,적 필드 50 덱포인트 이상인 마법 / 1을 파괴한다.,activated,적 필드 마법 카드1 덱포인트≥50,,slot_card,destroy,target=enemy_field_magic_one,instant,high,디스인첸트 카드: 인첸트 페이즈에 양 진영 첫 인첸트부터 파괴
