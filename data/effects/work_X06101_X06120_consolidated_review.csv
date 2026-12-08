@@ -11,7 +11,7 @@ X06102,3,레벨 절반(올림)인 NCS소울로 변경하여,activated,레벨≥2
 X06102,4,레벨 절반(올림)인,activated,레벨≥2,,slot_card,modify_level,level=ceil(level/2),instant,medium,이동 대상 아이템 레벨 변경
 X06103,1,랜덤한 위치의 적 필드 유닛 1을 적 핸드 빈공간으로 이동시킨 후,activated,,,enemy_field_unit_1,move_card,destination=enemy_hand_empty_slot;selection=random,instant,medium,랜덤 위치의 적 유닛 1장
 X06103,2,이동한 유닛 이름수 절반(내림),activated,이동 성공,,enemy_field_unit_1,modify_stats,ap=-floor(moved_unit_name_length/2);hp=-floor(moved_unit_name_length/2),n_turns:1,medium,적 필드 맨앞 유닛
-X06103,3,"적 필드 맨앞, 맨뒤 유닛의",activated,이동 성공,,enemy_field_unit_2,modify_stats,ap=-floor(moved_unit_name_length/2);hp=-floor(moved_unit_name_length/2),n_turns:1,medium,적 필드 맨뒤 유닛; source 구절 분리 검수 필요
+X06103,3,"적 필드 맨앞, 맨뒤 유닛의",activated,이동 성공,,last_enemy_field_unit,modify_stats,ap=-floor(moved_unit_name_length/2);hp=-floor(moved_unit_name_length/2),n_turns:1,medium,적 필드 맨뒤 유닛; source 구절 분리 검수 필요
 X06104,1,아군 핸드필드 듀얼카드가 있거나,activated,듀얼 카드 보유 또는 핸드·필드 유닛 모두 클레제스츄악 소속; 필드 유닛 1 이상,,own_player,none,condition=듀얼 카드 또는 소속 조건,,medium,듀얼 카드 카운트에서 지형 제외
 X06104,2,"""프라이트너"" 소환후",activated,조건 충족,,next_ally_field_unit,create_card,card=프라이트너;count=ceil(enemy_field_unit_count/2);position=next,instant,medium,다음 위치 소환; 소환 유닛은 듀얼 영구 공체 보너스 제외
 X06104,3,소환수×2만큼 적필드 유닛1의 AP/HP 감소.,activated,조건 충족,,enemy_field_unit_1,modify_stats,ap=-2*summon_count;hp=-2*summon_count,n_turns:1,medium,적 필드 유닛1 대상
@@ -72,8 +72,7 @@ X06116,2,"일반공격으로 변경 / 하고,",activated,적 필드 유닛 DP≥
 X06116,3,"포인트 60이상 유닛의 ▲,* 기호 / 를 모두 제거하고",activated,아군 필드 DP60 이상 유닛 없음; 적 필드 DP≥60,,all_enemies,remove_symbol,"symbol=▲,*;filter=DP≥60",n_turns:1,medium,
 X06116,4,AP/DP/HP 수 / 치를 절반(내림)으로 변경한다.,activated,아군 필드 DP60 이상 유닛 없음; 적 필드 DP≥60,,all_enemies,set_stats,ap=floor(current_ap/2);dp=floor(current_dp/2);hp=floor(current_hp/2);filter=DP≥60,n_turns:1,medium,
 X06117,1,"아군 백필드 ""망각의숲"" / 지형 카드를 ""묘지"" 카드로 교체",activated,아군 백필드 망각의숲 지형 수가 필요량 이상,,ally_backfield_terrain,transform_card,from=망각의숲;to=묘지;count=floor(enemy_magic_name_length/2),instant,medium,지형 부족 시 발동하지 않음
-X06117,2,"적 필드 마법 1을 ""라이프 / 드레인""으로 교체한다.",activated,망각의숲 지형 교체 성공,,slot_card,transform_card,to=라이프드레인;card_type=마법,instant,medium,적 필드 마법 target은 slot_card
-X06117,3,"라이프드레인: 적군1 HP-2, 아군1 HP+2.",passive,라이프드레인 카드 효과,,other,other,적 유닛1 HP=-2; 아군 유닛1 HP=+2,while_on_field,low,변환 카드 자체의 규칙 설명; 본 마법의 직접 효과가 아닌 파생 규칙
+X06117,2,"적 필드 마법 1을 ""라이프 / 드레인""으로 교체한다.",activated,망각의숲 지형 교체 성공,,slot_card,transform_card,to=라이프드레인;card_type=마법,instant,medium,"적 필드 마법 카드 교체. 교체 후 라이프드레인 카드 자체의 능력(적군1 HP-2, 아군1 HP+2)은 별도 카드 규칙으로 관리하며 이 마법의 직접 효과 행으로 중복 기록하지 않음."
 X06118,1,"아군 핸드 카드 1을 ""더블파이어"" / 카드로 교체한 후",activated,핸드 카드1이 헬크로스/드래곤브레스가 아닌 경우,,ally_hand_card_one,transform_card,to=더블파이어,instant,medium,예외 카드 분기 별도
 X06118,2,"""헬크로스""이면 ""불꽃의자매"",",activated,핸드 카드1=헬크로스,,ally_hand_card_one,transform_card,to=불꽃의자매,instant,medium,
 X06118,3,"""드래곤브레스""면 ""프라티누스""로 / 교체한 후",activated,핸드 카드1=드래곤브레스,,ally_hand_card_one,transform_card,to=프라티누스,instant,medium,
