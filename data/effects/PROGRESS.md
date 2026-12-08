@@ -2451,3 +2451,10 @@
 - medium/low 포함 ID는 정식 master에 넣지 않는다. high-only ID는 별도 통합 대조한다.
 - GitHub 저장·재조회 검증 완료. CSV SHA: `b38d49ebcd73c1a287f28a284c85d8176b4d04f5`.
 - 다음 신규 작업 지점: X05881 (원본 main X05901).
+
+
+## X05861–X05880 고신뢰도 ID 정식 master 통합 (2026-12-08)
+- 모든 행이 high인 ID만 선별해 14개 ID / 29행을 `effects_master.csv`에 추가했다: X05861, X05862, X05865, X05866, X05868, X05869, X05870, X05874, X05875, X05876, X05877, X05878, X05879, X05880.
+- medium/low가 포함된 X05863, X05864, X05867, X05871, X05872, X05873은 전체 행을 보류했다.
+- master 재조회: 7,713행 / 2,893개 고유 effect_id, effect_id+effect_no 중복 0, 최대 ID X05880. SHA `2b703866d4dc2afdab815cf2820287bb5f31ce1c`.
+- 다음 신규 작업 지점: X05881 (원본 main X05901). main 읽기 전용.
