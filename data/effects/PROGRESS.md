@@ -2621,3 +2621,6 @@
 - 검사 1–7 통과: 헤더/12열 오류 0, ID 누락·초과 0, enum 오류 0, duration 오류 0, source_span 불일치 0, 원문 전체 복사 0, 동일 ID 중복 span 0, other/unknown 3/33=9.09%.
 - 검사 8 수동 의미 검수 완료: 효과문·rules·special 카드별 시나리오 대조. confidence high 10 / medium 22 / low 1. 세부 보류 사유는 `session_log_20261208_X06071.md`.
 - Master 후보: X06079. medium/low ID는 통째로 보류.
+
+- 고신뢰도 ID Master 통합: X06079의 4행은 전부 high이며 고유 키 충돌 0으로 `effects_master.csv`에 추가. 나머지 9개 ID는 medium/low가 있어 전체 보류.
+- Master 저장 후 재조회: 7736행 / 2902개 고유 effect_id / effect_id+effect_no 중복 0 / 12열 오류 0 / X06079 4행 확인. SHA `d17c953c761a26478dce1e83d94ef87e7a2c0e56`.
