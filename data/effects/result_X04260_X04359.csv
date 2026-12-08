@@ -14,7 +14,7 @@ X04267,2,적핸드 최고레벨 카드 1은소환 소울이 무소울로 변경�
 X04268,1,"아군 필드 유닛 전체의 AP는 0이 되고,",activated,,,all_allies,set_stats,ap=0,persistent,high,아군 필드 유닛 전체 AP를 0으로 설정.
 X04268,2,공격코인 수는 5개가 된다.,activated,,,all_allies,modify_coin,attack_coin_count=5,persistent,high,아군 필드 유닛 전체의 공격 코인 수를 5개로 설정.
 X04269,1,아군 핸드 유닛 1의 무소울을 영구히 유소울로 교체한다.,activated,,,ally_hand_unit_one,convert_soul,neutral_soul=colored_soul;attribute=대상 유닛 속성,permanent,medium,아군 핸드 유닛1의 무소울 비용을 해당 유닛 속성의 유소울 비용으로 영구 전환.
-X04270,1,이름수가같으면 필드 다음 위치에행동불능으로 소환,activated,아군·적군 필드 유닛1과 각자 핸드 유닛1의 이름 글자 수가 일치,,next_ally_field_unit,create_card,card=이름 조건을 만족한 핸드 유닛;position=next;status=행동불능,instant,low,"양 진영의 필드 유닛1과 핸드 유닛1 중 어느 쪽 이름을 서로 비교하는지, 어느 진영 필드에 소환하는지 원문만으로 확정하기 어려움."
+X04270,1,이름수가같으면 필드 다음 위치에행동불능으로 소환,activated,"(적군 필드 유닛1 이름 글자 수=아군 핸드 유닛1 이름 글자 수) OR (아군 필드 유닛1 이름 글자 수=아군 핸드 유닛1 이름 글자 수)",,next_ally_field_unit,create_card,card=아군 핸드 유닛1;position=next;status=행동불능;status_duration=이번 턴,n_turns:1,high,사용자 확정: 적군 필드 유닛1 또는 아군 필드 유닛1의 이름 글자 수가 아군 핸드 유닛1과 같으면 소환. OR 조건이며 행동불능은 기본 지속 규칙에 따라 이번 턴만 적용.
 X04271,1,"적 필드 유닛1,2 방체 단계별 데미지",activated,,,enemy_field_unit_1,deal_damage,"damage=abs(적 핸드 카드 수-턴 일의 자리 수);order=DP→HP;target=적군 필드 유닛1,2",instant,medium,적 핸드 카드 수와 현재 턴 일의 자리 수의 차이만큼 적군 필드 유닛1·2에 각각 방체 단계별 피해.
 X04272,1,적 전체 방체 단계별 데미지.,activated,,,all_enemies,deal_damage,"damage=min(아군 백필드 에카마엘 지형 수,5);order=DP→HP",instant,high,"아군 백필드 에카마엘 지형 수만큼, 최대 5까지 적군 전체에 방체 단계별 피해."
 X04273,1,무소울이4이상인 유닛 전체는 아포칼리움으로 교체,activated,적군 필드 유닛 무소울 비용≥4,,all_enemies,transform_card,replacement=아포칼리움;filter=무소울 비용 4 이상,instant,high,무소울 비용이 4 이상인 적군 필드 유닛 전체를 아포칼리움으로 교체.
