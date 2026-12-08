@@ -6830,7 +6830,7 @@ X04066,2,"3,",activated,,,enemy_field_unit_2,apply_status,status=허약,n_turns:
 X04066,3,"2,",activated,,,enemy_field_unit_3,apply_status,status=허약,n_turns:2,medium,세 번째 적군 유닛에 허약 2턴.
 X04066,4,1턴간 허약상태 부여.,activated,,,enemy_field_unit_4,apply_status,status=허약,n_turns:1,medium,네 번째 적군 유닛에 허약 1턴.
 X04067,1,다음턴 무소울 감소.,activated,,,enemy_player,modify_upkeep,neutral_soul_cost=-적군 지형1 이름 글자 수;when=next_turn,instant,high,사용자 확정: 적군 지형1 카드 이름의 글자 수를 기준으로 적군 다음 턴 무소울을 감소.
-X04100,1,DP와 무소울의 차이만큼 HP감소.,activated,,,all_enemies,modify_stats,hp=-abs(각 적군 유닛 DP-무소울 수),instant,high,사용자 확정: DP와 무소울 수 차이의 절댓값만큼 적군 유닛 전체 HP 감소.
+X04100,1,DP와 무소울의 차이만큼 HP감소.,activated,,,all_enemies,modify_stats,hp=-abs(각 적군 유닛 DP-무소울 수),n_turns:1,high,사용자 확정: DP와 무소울 수 차이의 절댓값만큼 적군 유닛 전체 HP 감소.
 X04161,1,공격코인이 xC30이 된다.,activated,,,all_allies,modify_coin,attack_coin=xC3;filter=아군 빛 속성 유닛,n_turns:1,high,원본 DB의 OCR source_span은 xC30이나 사용자가 실제 카드 표기는 xC3이라고 정정함. 실행값은 xC3이며 이번 턴만 적용.
 X04270,1,이름수가같으면 필드 다음 위치에행동불능으로 소환,activated,"(적군 필드 유닛1 이름 글자 수=아군 핸드 유닛1 이름 글자 수) OR (아군 필드 유닛1 이름 글자 수=아군 핸드 유닛1 이름 글자 수)",,next_ally_field_unit,create_card,card=아군 핸드 유닛1;position=next;status=행동불능;status_duration=이번 턴,n_turns:1,high,사용자 확정: 적군 필드 유닛1 또는 아군 필드 유닛1의 이름 글자 수가 아군 핸드 유닛1과 같으면 소환. OR 조건이며 행동불능은 이번 턴만 적용.
 X04068,1,소각장 맨 아래 유닛부터 차례대로 교체.,activated,교체 수=아군 필드 유닛 수,,other,transform_card,target=적군 핸드 유닛;replacement=적군 소각장 맨 아래부터 순서대로 유닛 카드;count=아군 필드 유닛 수,instant,medium,대상은 적군 핸드 유닛이며 소각장 맨 아래부터 순서대로 교체. 실제 소각장 카드 이동/복사 여부는 미확정.
