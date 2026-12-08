@@ -1,73 +1,73 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X04160,1,아군 다음턴 소울 생성.,activated,,,own_player,generate_soul,type=적군 필드 유닛이 가진 유소울과 동일한 속성 소울;count=적군 필드 유닛의 유소울 수 합;when=next_turn,instant,medium,적군 필드 유닛이 가진 유소울의 종류와 수량을 기준으로 아군 다음 턴 소울 생성. 여러 속성 유소울의 개별 합산으로 해석.
 X04161,1,공격코인이 xC30이 된다.,activated,,,all_allies,modify_coin,attack_coin=xC3;filter=아군 빛 속성 유닛,n_turns:1,high,원본 DB의 OCR source_span은 xC30이나 사용자가 실제 카드 표기는 xC3이라고 정정함. 실행값은 xC3이며 이번 턴만 적용.
-X04162,1,"x코인이 있는 유닛의 코인률은 20%상승하고,",activated,아군 필드 빛속성 유닛 중 x코인 보유,,all_allies,modify_coin,coin_rate=+20%;filter=x코인 보유 빛 속성 유닛,persistent,high,조건에 맞는 아군 빛 속성 유닛의 코인 확률 20% 증가.
-X04162,2,적군 필드 x코인이 있는 유닛의 코인률은 20% 감소한다.,activated,적군 필드 x코인 보유 유닛,,all_enemies,modify_coin,coin_rate=-20%;filter=x코인 보유 유닛,persistent,high,x코인을 보유한 적군 필드 유닛의 코인 확률 20% 감소.
+X04162,1,"x코인이 있는 유닛의 코인률은 20%상승하고,",activated,아군 필드 빛속성 유닛 중 x코인 보유,,all_allies,modify_coin,coin_rate=+20%;filter=x코인 보유 빛 속성 유닛,n_turns:1,high,조건에 맞는 아군 빛 속성 유닛의 코인 확률 20% 증가.
+X04162,2,적군 필드 x코인이 있는 유닛의 코인률은 20% 감소한다.,activated,적군 필드 x코인 보유 유닛,,all_enemies,modify_coin,coin_rate=-20%;filter=x코인 보유 유닛,n_turns:1,high,x코인을 보유한 적군 필드 유닛의 코인 확률 20% 감소.
 X04163,1,랜덤한 드래곤종족 야수 유닛 1을,activated,,,next_ally_field_unit,create_card,card=random_dragon_beast;position=next;pool_limit=2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛,instant,high,특수 설명에 따라 2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛만 소환 후보.
 X04164,1,적군 마법1을 파괴한다.,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 카드 파괴.
-X04164,2,체력에 -C1을부여한다.,activated,앞 단계의 적군 마법 파괴 성공,,all_enemies,other,target_count=적군 필드 마법1의 레벨;effect=적 유닛 HP에 -C1 부여,persistent,low,-C1이 HP에 부여되는 코인/기호/수치 중 무엇인지 원문만으로 판별되지 않아 원문 표현을 보존.
-X04164,3,실패시 적군 수만큼의 아군 유닛은 AP-1.,activated,적군 필드 마법1 파괴 실패,,all_allies,modify_stats,ap=-1;target_count=적군 유닛 수,persistent,medium,마법 파괴 실패 시 적군 유닛 수만큼 아군 유닛의 AP를 각각 1 감소.
+X04164,2,체력에 -C1을부여한다.,activated,앞 단계의 적군 마법 파괴 성공,,all_enemies,other,target_count=적군 필드 마법1의 레벨;effect=적 유닛 HP에 -C1 부여,n_turns:1,low,-C1이 HP에 부여되는 코인/기호/수치 중 무엇인지 원문만으로 판별되지 않아 원문 표현을 보존.
+X04164,3,실패시 적군 수만큼의 아군 유닛은 AP-1.,activated,적군 필드 마법1 파괴 실패,,all_allies,modify_stats,ap=-1;target_count=적군 유닛 수,n_turns:1,medium,마법 파괴 실패 시 적군 유닛 수만큼 아군 유닛의 AP를 각각 1 감소.
 X04164,4,디스인첸트 카드 수만큼 아군적군 필드 각각의 첫번째 인첸트부터 순서대로 인첸트 카드가 파괴됩니다.,passive,,,self,deck_rule,rule=필드에 존재하면 인첸트 발동 페이즈에 디스인첸트 카드 수만큼 양 진영 첫 번째 인첸트부터 순서대로 파괴,while_on_field,high,특수 규칙 설명에 따른 디스인첸트 카드의 필드 지속 규칙.
-X04165,1,자신의 이름 수가 HP가 된다.,activated,적군 HP>적군 AP,,all_enemies,set_stats,hp=각 대상 유닛 이름 글자 수;filter=HP가 AP보다 큰 적군 유닛,persistent,high,조건을 만족하는 적군 유닛 각각의 HP를 자기 이름 글자 수로 설정.
+X04165,1,자신의 이름 수가 HP가 된다.,activated,적군 HP>적군 AP,,all_enemies,set_stats,hp=각 대상 유닛 이름 글자 수;filter=HP가 AP보다 큰 적군 유닛,n_turns:1,high,조건을 만족하는 적군 유닛 각각의 HP를 자기 이름 글자 수로 설정.
 X04166,1,적 뒤부터 방체 단계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage=아군 백필드에서 이름에 '죽음'이 포함된 지형 수;order=DP→HP;direction=back_to_front,instant,medium,이름에 '죽음'이 포함된 아군 백필드 지형 수만큼 적군 맨 뒤부터 방체 단계별 피해.
 X04166,2,"절반만큼(내림)의 지형은""묘지""로 교체한다.",activated,,,ally_backfield_terrain,transform_card,replacement=묘지;count=floor(이름에 '죽음'이 포함된 아군 백필드 지형 수/2),instant,medium,조건에 해당하는 지형 수의 절반(내림)만큼 해당 지형을 묘지로 교체. 대상 지형 선택 순서는 원문에 없음.
 X04167,1,남은 수치만큼 적군 1부터 HP 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 백필드 물속성 지형 수-적군 필드 유닛 전체의 양수 DP 합;order=HP 단계별;start=적군1,instant,medium,물속성 지형 수에서 적군 전체 +DP 합을 뺀 잔여량을 피해량으로 사용. 결과가 음수일 때 처리 방식은 미확정.
 X04168,1,핸드 지형은 모두 파괴된다.,activated,,,other,destroy,target=아군·적군 핸드의 지형 카드 전체,instant,high,양 진영 핸드의 지형 카드 전체 파괴.
 X04169,1,같은 수만큼 적군 유닛 전체 HP데미지.,activated,,,all_enemies,deal_damage,hp_damage=아군 백필드 지형과 아군 필드 유닛의 이름 글자 수가 일치하는 대응 쌍의 수,instant,medium,아군 백필드 지형과 아군 필드 유닛을 각각 비교해 이름 글자 수가 같은 쌍의 수만큼 적군 전체 HP 피해.
 X04170,1,레벨이 동일한 적군 유닛1 파괴.,activated,아군 필드·백필드·핸드 빈 공간 수가 모두 서로 다름(0 포함);적군 유닛1 Lv=세 영역 빈 공간 수 합,,enemy_field_unit_1,destroy,,instant,high,"아군 필드·백필드·핸드의 빈 공간 수가 모두 다를 때, 세 빈 공간 수의 합과 레벨이 같은 적군 첫 번째 유닛 파괴."
-X04171,1,"아군 유닛 1의 물소울 수만큼 적군 1은 AP,",activated,,,enemy_field_unit_1,modify_stats,ap=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 첫 번째 유닛 AP 감소.
-X04171,2,"적군 2는 DP,",activated,,,enemy_field_unit_2,modify_stats,dp=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 두 번째 유닛 DP 감소.
-X04171,3,적군 3은 HP 감소.,activated,,,enemy_field_unit_3,modify_stats,hp=-아군 유닛1의 물소울 수,persistent,high,아군 첫 번째 유닛의 물소울 수만큼 적군 세 번째 유닛 HP 감소.
+X04171,1,"아군 유닛 1의 물소울 수만큼 적군 1은 AP,",activated,,,enemy_field_unit_1,modify_stats,ap=-아군 유닛1의 물소울 수,n_turns:1,high,아군 첫 번째 유닛의 물소울 수만큼 적군 첫 번째 유닛 AP 감소.
+X04171,2,"적군 2는 DP,",activated,,,enemy_field_unit_2,modify_stats,dp=-아군 유닛1의 물소울 수,n_turns:1,high,아군 첫 번째 유닛의 물소울 수만큼 적군 두 번째 유닛 DP 감소.
+X04171,3,적군 3은 HP 감소.,activated,,,enemy_field_unit_3,modify_stats,hp=-아군 유닛1의 물소울 수,n_turns:1,high,아군 첫 번째 유닛의 물소울 수만큼 적군 세 번째 유닛 HP 감소.
 X04172,1,"적군 유닛 전체에게 3턴간 ""불안정"" 상태를 부여한다.",activated,,,all_enemies,apply_status,status=불안정,n_turns:3,high,불안정 상태는 AP와 HP가 1~7 사이에서 무작위로 변경.
-X04173,1,적군 필드 유닛 전체는 AP=0.,activated,적군 유닛 Lv≥아군 필드 최고 레벨,,all_enemies,set_stats,ap=0;filter=아군 필드 최고 레벨 이상인 적군 유닛,persistent,high,조건을 만족하는 적군 필드 유닛 전체 AP를 0으로 설정.
+X04173,1,적군 필드 유닛 전체는 AP=0.,activated,적군 유닛 Lv≥아군 필드 최고 레벨,,all_enemies,set_stats,ap=0;filter=아군 필드 최고 레벨 이상인 적군 유닛,n_turns:1,high,조건을 만족하는 적군 필드 유닛 전체 AP를 0으로 설정.
 X04174,1,적군 백필드 지형은 맨 앞부터 요정의 숲으로 교체.,activated,,,enemy_backfield_terrain,transform_card,replacement=요정의 숲;count=ceil(아군 필드 숲속성 유닛 수/2);order=front_to_back,instant,high,아군 필드 숲속성 유닛 수 절반(올림)만큼 적군 백필드 앞쪽부터 요정의 숲으로 교체.
-X04175,1,치명공격 기술을 부여한다.,activated,,,all_allies,grant_skill,skill=치명공격;filter=아군 필드 숲속성 유닛,persistent,high,아군 필드 숲속성 유닛 전체에 치명공격 기술 부여.
+X04175,1,치명공격 기술을 부여한다.,activated,,,all_allies,grant_skill,skill=치명공격;filter=아군 필드 숲속성 유닛,n_turns:1,high,아군 필드 숲속성 유닛 전체에 치명공격 기술 부여.
 X04176,1,레벨이 동일한 적군 유닛 1은 행동불능.,activated,적군 유닛 Lv=아군 필드 최고 레벨,,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 최고 레벨과 같은 레벨인 적군 유닛 1에게 행동불능.
 X04177,1,코인 수가 이름 수 이상인 유닛은 모두 파괴된다.,activated,적군 유닛 코인 수≥자신의 이름 글자 수,,all_enemies,destroy,selection=코인 수가 자기 이름 글자 수 이상인 적군 유닛 전체,instant,high,조건을 만족하는 적군 필드 유닛 전체 파괴.
 X04178,1,"아군 장비 유닛 전체 ""강철제련"" 상태를 4턴간 부여.",activated,,,all_allies,apply_status,status=강철제련;ap_bonus=아군 핸드 아이템 수×2,n_turns:4,high,강철제련 상태는 아군 핸드 아이템 수의 2배만큼 AP 증가.
 X04179,1,적군 필드마법 1을 파괴.,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 카드 파괴.
-X04179,2,성공시 아군 필드유닛 전체 코인 1 증가.,activated,앞 단계의 적군 필드 마법 파괴 성공,,all_allies,modify_coin,coin=+1,persistent,high,마법 파괴 성공 시 아군 필드 유닛 전체 코인 1개 증가.
+X04179,2,성공시 아군 필드유닛 전체 코인 1 증가.,activated,앞 단계의 적군 필드 마법 파괴 성공,,all_allies,modify_coin,coin=+1,n_turns:1,high,마법 파괴 성공 시 아군 필드 유닛 전체 코인 1개 증가.
 X04179,3,"실패시 지형이 아닌 아군 핸드카드 1을 ""모래언덕""으로 교체.",activated,앞 단계의 적군 필드 마법 파괴 실패;아군 핸드 카드1이 지형이 아님,,ally_hand_card_one,transform_card,replacement=모래언덕,instant,high,파괴 실패 시 아군 핸드 첫 번째 비지형 카드 1장을 모래언덕으로 교체.
 X04179,4,디스인첸트 카드 수만큼 아군적군 필드 각각의 첫번째 인첸트부터 순서대로 인첸트 카드가 파괴됩니다.,passive,,,self,deck_rule,rule=필드에 존재하면 인첸트 발동 페이즈에 디스인첸트 카드 수만큼 양 진영 첫 번째 인첸트부터 순서대로 파괴,while_on_field,high,특수 규칙 설명에 따른 디스인첸트 카드의 필드 지속 규칙.
-X04180,1,아이템 착용 유닛 수 x2만큼 적군 아이템 미착용 유닛은 공/방 감소.,activated,,,all_enemies,modify_stats,ap=-(아군 필드 아이템 착용 유닛 수×2);dp=-(아군 필드 아이템 착용 유닛 수×2);filter=적군 아이템 미착용 유닛,persistent,high,아군 필드 아이템 착용 유닛 수의 2배만큼 적군 아이템 미착용 유닛의 AP와 DP 각각 감소.
+X04180,1,아이템 착용 유닛 수 x2만큼 적군 아이템 미착용 유닛은 공/방 감소.,activated,,,all_enemies,modify_stats,ap=-(아군 필드 아이템 착용 유닛 수×2);dp=-(아군 필드 아이템 착용 유닛 수×2);filter=적군 아이템 미착용 유닛,n_turns:1,high,아군 필드 아이템 착용 유닛 수의 2배만큼 적군 아이템 미착용 유닛의 AP와 DP 각각 감소.
 X04181,1,"아군 필드 최고레벨 유닛 1을 파괴하고,",activated,,,all_allies,destroy,selection=아군 필드 최고 레벨 유닛 1,instant,high,아군 필드 최고 레벨 유닛 1개 파괴.
 X04181,2,"아군 백필드 빈 공간 맨뒤에 ""바위지대"" 1생성.",activated,,,ally_backfield_terrain,create_card,card=바위지대;count=1;position=backmost_empty,instant,high,아군 백필드의 맨 뒤 빈 공간에 바위지대 1장 생성.
 X04182,1,적군 1부터 HP 단계별 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,damage=적군 필드 유닛 전체의 증가된 AP/DP/HP 수치 합;order=HP 단계별;start=적군1,instant,medium,적군 유닛의 AP/DP/HP 중 기본값보다 증가된 부분만 합산한 수치를 피해량으로 사용. 증가분 산출 기준은 원문에 없음.
-X04183,1,"아군 필드 유닛중 유니콘 종족유닛이 존재하면, 아군 필드 유닛 전체 AP/HP+3,",activated,아군 필드 유니콘 종족 유닛 존재,,all_allies,modify_stats,ap=+3;hp=+3,persistent,high,유니콘 종족 유닛이 아군 필드에 하나 이상 있으면 아군 필드 유닛 전체 AP와 HP 3 증가.
-X04183,2,코인률 20% 증가.,activated,아군 필드 유니콘 종족 유닛 존재,,all_allies,modify_coin,coin_rate=+20%,persistent,high,같은 조건에서 아군 필드 유닛 전체 코인 확률 20% 증가.
+X04183,1,"아군 필드 유닛중 유니콘 종족유닛이 존재하면, 아군 필드 유닛 전체 AP/HP+3,",activated,아군 필드 유니콘 종족 유닛 존재,,all_allies,modify_stats,ap=+3;hp=+3,n_turns:1,high,유니콘 종족 유닛이 아군 필드에 하나 이상 있으면 아군 필드 유닛 전체 AP와 HP 3 증가.
+X04183,2,코인률 20% 증가.,activated,아군 필드 유니콘 종족 유닛 존재,,all_allies,modify_coin,coin_rate=+20%,n_turns:1,high,같은 조건에서 아군 필드 유닛 전체 코인 확률 20% 증가.
 X04184,1,"아군 필드 최고 레벨 유닛 1을 파괴하고,",activated,,,all_allies,destroy,selection=아군 필드 최고 레벨 유닛 1,instant,high,아군 필드 최고 레벨 유닛 1개 파괴.
 X04184,2,"필드 다음 위치 빈 공간만큼""위스프""를 소환한다.",activated,,,next_ally_field_unit,create_card,card=위스프;count=필드 다음 위치의 빈 공간 수;position=next,instant,medium,다음 위치의 빈 공간 수만큼 위스프 소환. 빈 공간의 범위가 다음 위치 이후인지 필드 전체인지 원문만으로 불명확.
-X04185,1,"아군 필드유닛 1,2는 아군 핸드 유닛 수만큼 AP가 상승하고,",activated,,,all_allies,modify_stats,"ap=+아군 핸드 유닛 수;target=아군 필드 유닛1,2",persistent,high,아군 필드 유닛1과 2의 AP를 아군 핸드 유닛 수만큼 각각 증가.
-X04185,2,아군핸드 마법 수만큼 DP가 상승한다.,activated,,,all_allies,modify_stats,"dp=+아군 핸드 마법 카드 수;target=아군 필드 유닛1,2",persistent,high,아군 필드 유닛1과 2의 DP를 아군 핸드 마법 카드 수만큼 각각 증가.
+X04185,1,"아군 필드유닛 1,2는 아군 핸드 유닛 수만큼 AP가 상승하고,",activated,,,all_allies,modify_stats,"ap=+아군 핸드 유닛 수;target=아군 필드 유닛1,2",n_turns:1,high,아군 필드 유닛1과 2의 AP를 아군 핸드 유닛 수만큼 각각 증가.
+X04185,2,아군핸드 마법 수만큼 DP가 상승한다.,activated,,,all_allies,modify_stats,"dp=+아군 핸드 마법 카드 수;target=아군 필드 유닛1,2",n_turns:1,high,아군 필드 유닛1과 2의 DP를 아군 핸드 마법 카드 수만큼 각각 증가.
 X04186,1,"아군 핸드 유닛 1,2 2턴간 데스상태 부여 후,",activated,,,ally_hand_all,apply_status,"status=데스;target=아군 핸드 유닛1,2",n_turns:2,high,아군 핸드 유닛1과 2에 데스 상태 2턴. 상태 해제 시 대상 유닛 소멸 및 보유 상태도 함께 소멸.
 X04186,2,해당 수만큼의 적군 필드 유닛 2턴간 데스상태 부여한다.,activated,앞 단계의 아군 핸드 유닛 수=2,,all_enemies,apply_status,status=데스;count=2;selection=적군 필드 앞쪽부터,n_turns:2,high,아군 핸드 유닛 수만큼 적군 필드 앞쪽 유닛 2개에 데스 상태 2턴.
-X04187,1,"공방체 수치가 1씩 감소하고,(수치가 0이하이면 감소없음)",activated,,,all_allies,modify_stats,ap=-1;dp=-1;hp=-1;filter=야수 능력 유닛;minimum=0,persistent,high,아군 필드 야수 유닛의 AP/DP/HP를 각각 1 감소시키되 0 이하로는 감소하지 않음.
+X04187,1,"공방체 수치가 1씩 감소하고,(수치가 0이하이면 감소없음)",activated,,,all_allies,modify_stats,ap=-1;dp=-1;hp=-1;filter=야수 능력 유닛;minimum=0,n_turns:1,high,아군 필드 야수 유닛의 AP/DP/HP를 각각 1 감소시키되 0 이하로는 감소하지 않음.
 X04187,2,감소된 수치의 합만큼적 필드 유닛 맨 뒤부터 HP단계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage=앞 단계에서 실제 감소한 AP/DP/HP 수치 합;order=HP 단계별;direction=back_to_front,instant,medium,앞 단계에서 실제로 감소한 능력치 수치 합만큼 적군 맨 뒤부터 HP 단계별 피해.
-X04188,1,공방체와,activated,적군 필드 유닛1 이름 글자 수=아군 핸드 암흑 속성 유닛1 이름 글자 수,,enemy_field_unit_1,swap_stats,"swap=AP,DP,HP;other=아군 핸드 암흑 속성 유닛1",persistent,medium,이름 글자 수가 같은 적군 필드 유닛1과 아군 핸드 암흑 속성 유닛1의 AP/DP/HP 교환.
-X04188,2,특수능력을 교환한다.,activated,앞 단계의 이름 조건 충족,,enemy_field_unit_1,other,operation=특수능력 교환;targets=아군 핸드 암흑 속성 유닛1 및 적군 필드 유닛1,persistent,medium,특수능력 교환 전용 operation이 없어 other로 기록.
-X04189,1,자신의 HP수치가 DP수치로 변경된다.,activated,적군 필드 유닛 AP<자신의 Lv,,all_enemies,set_stats,hp=각 대상 유닛의 DP;filter=AP<자신의 레벨,persistent,high,조건을 만족하는 적군 필드 유닛 각각의 HP를 자기 DP 수치로 설정.
+X04188,1,공방체와,activated,적군 필드 유닛1 이름 글자 수=아군 핸드 암흑 속성 유닛1 이름 글자 수,,enemy_field_unit_1,swap_stats,"swap=AP,DP,HP;other=아군 핸드 암흑 속성 유닛1",n_turns:1,medium,이름 글자 수가 같은 적군 필드 유닛1과 아군 핸드 암흑 속성 유닛1의 AP/DP/HP 교환.
+X04188,2,특수능력을 교환한다.,activated,앞 단계의 이름 조건 충족,,enemy_field_unit_1,other,operation=특수능력 교환;targets=아군 핸드 암흑 속성 유닛1 및 적군 필드 유닛1,n_turns:1,medium,특수능력 교환 전용 operation이 없어 other로 기록.
+X04189,1,자신의 HP수치가 DP수치로 변경된다.,activated,적군 필드 유닛 AP<자신의 Lv,,all_enemies,set_stats,hp=각 대상 유닛의 DP;filter=AP<자신의 레벨,n_turns:1,high,조건을 만족하는 적군 필드 유닛 각각의 HP를 자기 DP 수치로 설정.
 X04190,1,아이템 레벨 X 2만큼 아군 전투턴 불소울을 생성한다.,activated,,,own_player,generate_soul,type=불 유소울;count=아군 불속성 아이템 착용 유닛1의 아이템 Lv×2;when=아군 전투턴,instant,high,아군 필드 불속성 아이템 착용 유닛1의 장착 아이템 레벨 2배만큼 아군 전투 턴에 불 유소울 생성.
-X04191,1,"자신의 DP를 AP, HP에 각각 더한다.",activated,,,ally_field_unit_1,modify_stats,ap=+자신의 DP;hp=+자신의 DP,persistent,high,아군 필드 유닛1의 DP를 자기 AP와 HP에 각각 더함.
+X04191,1,"자신의 DP를 AP, HP에 각각 더한다.",activated,,,ally_field_unit_1,modify_stats,ap=+자신의 DP;hp=+자신의 DP,n_turns:1,high,아군 필드 유닛1의 DP를 자기 AP와 HP에 각각 더함.
 X04192,1,아군 물속성 핸드 유닛을 최대 2까지,activated,아군 핸드 물속성 유닛 Lv≤아군 핸드 마법1 Lv;최대 2장,,ally_hand_unit_one,move_card,from=아군 핸드 물속성 유닛;count=최대 2;destination=아군 필드 다음 위치;order=핸드 순서,instant,medium,조건을 만족하는 물속성 핸드 유닛 최대 2장을 필드 다음 위치에 순서대로 이동.
 X04193,1,적 1부터 공방체 단계별 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 핸드 야수 유닛의 유소울 수 합;order=AP→DP→HP;start=적군1,instant,high,아군 핸드 야수 유닛들의 유소울 수 합만큼 적군 첫 번째 유닛부터 공방체 단계별 피해.
 X04194,1,"아군 핸드,",activated,,,ally_hand_all,apply_status,status=하급행운;filter=펭귄 종족 유닛,n_turns:3,high,아군 핸드의 펭귄 종족 유닛에 하급행운 상태 3턴.
 X04194,2,"필드 펭귄종족 유닛 전체, 3턴간 하급행운 상태를 부여한다.",activated,,,all_allies,apply_status,status=하급행운;filter=펭귄 종족 유닛,n_turns:3,high,아군 필드의 펭귄 종족 유닛 전체에 하급행운 상태 3턴. 상태 설명상 코인 확률 20% 증가.
 X04195,1,"적 백필드 빈공간에 넝쿨숲 카드를 생성,",activated,,,enemy_backfield_terrain,create_card,card=넝쿨숲;count=적군 필드 유닛 수;destination=적군 백필드 빈 공간,instant,high,적군 필드 유닛 수만큼 적군 백필드 빈 공간에 넝쿨숲 생성.
 X04195,2,생성된 수만큼 적 필드 유닛은 파괴한다.,activated,,,all_enemies,destroy,count=앞 단계에서 생성한 넝쿨숲 수;selection=적군 필드 앞쪽부터,instant,high,생성한 넝쿨숲 수만큼 적군 필드 유닛을 앞쪽부터 파괴.
-X04196,1,"적군 필드 최고레벨 야수 유닛 1의 공,체를 각각 더한다.",activated,,,all_allies,modify_stats,ap=+적군 최고 레벨 야수 유닛1 AP;hp=+적군 최고 레벨 야수 유닛1 HP;target=아군 최저 레벨 야수 유닛1,persistent,high,적군 최고 레벨 야수 유닛1의 AP와 HP를 아군 최저 레벨 야수 유닛1의 AP와 HP에 각각 더함.
+X04196,1,"적군 필드 최고레벨 야수 유닛 1의 공,체를 각각 더한다.",activated,,,all_allies,modify_stats,ap=+적군 최고 레벨 야수 유닛1 AP;hp=+적군 최고 레벨 야수 유닛1 HP;target=아군 최저 레벨 야수 유닛1,n_turns:1,high,적군 최고 레벨 야수 유닛1의 AP와 HP를 아군 최저 레벨 야수 유닛1의 AP와 HP에 각각 더함.
 X04197,1,위치를 서로 바꾼다.,activated,아군 필드 유닛 Lv≤3;아군 핸드 유닛 Lv≥5,,ally_field_unit_1,move_card,swap=아군 필드 유닛1 위치↔아군 핸드 유닛1 위치,instant,medium,필드의 3레벨 이하 유닛1과 핸드의 5레벨 이상 유닛1의 위치를 서로 교환.
 X04198,1,아군 필드 최저 레벨과 최고 레벨 야수 유닛에게 강철심장 장착.,activated,,,all_allies,equip_card,card=강철심장;filter=아군 필드 최저 레벨 및 최고 레벨 야수 유닛,while_equipped,high,"아군 필드 최저·최고 레벨 야수 유닛에 강철심장 장착. 강철심장 자체 효과는 AP+2, HP+2이며 실버드래곤/아머리노 상성 시 HP+1."
 X04198,2,"아군 필드실버드래곤 존재시, 야수전체 강철심장 장착 후",activated,아군 필드 실버드래곤 존재,,all_allies,equip_card,card=강철심장;filter=아군 필드 야수 유닛 전체,while_equipped,high,실버드래곤이 아군 필드에 있으면 아군 필드 야수 전체에 강철심장 장착.
 X04198,3,강철심장이식1 핸드 재생성.,activated,아군 필드 실버드래곤 존재,,own_player,create_card,card=강철심장이식;count=1;destination=아군 핸드,instant,high,실버드래곤 조건 충족 시 강철심장이식 카드 1장을 아군 핸드에 재생성.
-X04199,1,HP에 *를 부여한다.,activated,아군 필드 유닛 Lv=아군 핸드 카드 수,,all_allies,set_symbol,hp=*;filter=아군 핸드 카드 수와 레벨이 같은 유닛,persistent,high,아군 핸드 카드 수와 레벨이 같은 아군 필드 유닛의 HP에 고정(*) 기호 부여.
+X04199,1,HP에 *를 부여한다.,activated,아군 필드 유닛 Lv=아군 핸드 카드 수,,all_allies,set_symbol,hp=*;filter=아군 핸드 카드 수와 레벨이 같은 유닛,n_turns:1,high,아군 핸드 카드 수와 레벨이 같은 아군 필드 유닛의 HP에 고정(*) 기호 부여.
 X04200,1,아군 자신의 핸드 아이템 수만큼 LP가 증가한다.,activated,,,own_player,modify_lp,lp=+아군 핸드 아이템 카드 수,instant,high,아군 핸드 아이템 카드 수만큼 LP 증가.
 X04201,1,"적군 1,2 자신의 HP 수치만큼",activated,,,enemy_field_unit_1,deal_damage,damage=적군 유닛1 자신의 HP;order=AP→DP→HP,instant,medium,적군 첫 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
 X04201,2,공방체 단계별 감소.,activated,,,enemy_field_unit_2,deal_damage,damage=적군 유닛2 자신의 HP;order=AP→DP→HP,instant,medium,적군 두 번째 유닛의 HP 수치만큼 자기 자신에게 공방체 단계별 피해.
-X04202,1,적군 핸드 지형은 LP=2가 된다.,activated,,,enemy_player,set_stats,lp=2;target=적군 핸드 지형 카드 전체,persistent,medium,적군 핸드의 지형 카드 전체 LP를 2로 설정. LP가 카드의 지형 속성인지 플레이어 LP인지 원문만으로는 상세 불명.
+X04202,1,적군 핸드 지형은 LP=2가 된다.,activated,,,enemy_player,set_stats,lp=2;target=적군 핸드 지형 카드 전체,n_turns:1,medium,적군 핸드의 지형 카드 전체 LP를 2로 설정. LP가 카드의 지형 속성인지 플레이어 LP인지 원문만으로는 상세 불명.
 X04203,1,AP가 가장 작은 유닛 1이 AP 30이하이면 파괴한다.,activated,적군 필드 최저 AP 유닛 AP≤30,,all_enemies,destroy,selection=AP가 가장 작은 적군 필드 유닛 1,instant,high,적군 필드에서 AP가 가장 낮은 유닛 1개의 AP가 30 이하이면 파괴.
 X04204,1,아군적군 필드 유닛 모두 파괴.,activated,적군 남은 무소울 수=아군 핸드 빈 공간 수,,other,destroy,target=아군·적군 필드 유닛 전체,instant,high,조건을 만족하면 양 진영 필드 유닛 전체 파괴.
 X04205,1,상태가 걸려 있는 유닛 전체 1턴간 데스상태를 부여한다.,activated,,,other,apply_status,status=데스;filter=아군·적군 필드 상태 보유 유닛 전체,n_turns:1,high,양 진영 필드에서 상태를 보유한 유닛 전체에 데스 상태 1턴. 데스 해제 시 유닛 소멸.
-X04206,1,적 핸드 유닛 무소울이 1씩 증가된다.,activated,적군 LP<아군 LP,,enemy_player,modify_upkeep,neutral_soul_cost=+1;target=적군 핸드 유닛 전체,persistent,high,적군 LP가 아군보다 낮으면 적군 핸드 유닛 전체의 무소울 비용 1 증가.
+X04206,1,적 핸드 유닛 무소울이 1씩 증가된다.,activated,적군 LP<아군 LP,,enemy_player,modify_upkeep,neutral_soul_cost=+1;target=적군 핸드 유닛 전체,n_turns:1,high,적군 LP가 아군보다 낮으면 적군 핸드 유닛 전체의 무소울 비용 1 증가.
 X04207,1,적 필드 유닛은 빈공간만큼 적 핸드로 이동한다.,activated,적군 필드 유닛 Lv≤적군 핸드 빈 공간 수,,all_enemies,move_card,count=적군 핸드 빈 공간 수;destination=적군 핸드;selection=조건을 만족하는 적군 필드 유닛 앞쪽부터,instant,medium,적 핸드 빈 공간 수 이하의 레벨을 가진 적군 필드 유닛을 빈 공간 수만큼 앞쪽부터 핸드로 이동.
 X04208,1,아군 필드 빈공간만큼 다음 위치 좀비를 소환한다.,activated,적군 필드 첫 번째 마법 Lv=2,,next_ally_field_unit,create_card,card=좀비;count=아군 필드 빈 공간 수;position=next,instant,high,조건을 만족하면 아군 필드 빈 공간 수만큼 좀비를 다음 위치에 소환.
 X04209,1,"아군 필드 위치소속 유닛수만큼 적 필드유닛 1부터마법이면 ""마녀""로,",activated,대상 수=아군 필드 위치 소속 유닛 수;대상 적군 유닛 능력=마법,,all_enemies,transform_card,replacement=마녀;count=아군 위치 소속 유닛 수;order=front_to_back;filter=마법 능력 유닛,instant,high,아군 위치 소속 유닛 수만큼 적군 앞쪽부터 처리하며 마법 능력 유닛은 마녀로 교체.
@@ -75,10 +75,10 @@ X04209,2,"야수면 ""위치플라이""로 교체.",activated,대상 수=아군 
 X04210,1,적군 맨 앞부터 아군 유닛 레벨합만큼방체 단계 데미지.,activated,아군·적군 필드에 행동 가능한 유닛 없음,,enemy_field_unit_1,deal_damage,damage=아군 필드 유닛 레벨 합;order=DP→HP;start=적군 맨 앞,instant,high,양 진영 모두 행동 가능한 유닛이 없을 때 아군 필드 유닛 레벨 합만큼 적군 맨 앞부터 방체 단계 피해.
 X04211,1,두유닛의 공방체 합이 21이상이면 둘 다 파괴.,activated,대응 슬롯의 아군·적군 유닛 AP+DP+HP 합≥21,,other,destroy,target=조건을 만족하는 대응 슬롯의 아군·적군 유닛 쌍 전체,instant,medium,양 진영 필드 유닛을 슬롯 순서대로 대응 비교. 한 쌍의 AP+DP+HP 합이 21 이상이면 해당 쌍의 양쪽 유닛 파괴.
 X04212,1,적 1부터 방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 불속성 유닛의 DP에 있는 음수 코인 수 합;order=DP→HP;start=적군1,instant,medium,아군 불속성 유닛 DP의 음수 코인 수를 합산해 적군 첫 번째부터 방체 단계 피해. 음수 코인 수 산식은 원문만으로 상세 불명.
-X04213,1,아군 필드 유닛 전체에게일격필살 기술을 부여하고,activated,,,all_allies,grant_skill,skill=일격필살,persistent,high,아군 필드 유닛 전체에 일격필살 기술 부여.
-X04213,2,적 필드 유닛의 코인확률은아군 필드 유닛 수×5%만큼증가한다.,activated,,,all_enemies,modify_coin,coin_rate=+(아군 필드 유닛 수×5%),persistent,high,적군 필드 유닛 전체 코인 확률을 아군 필드 유닛 수×5%만큼 증가.
+X04213,1,아군 필드 유닛 전체에게일격필살 기술을 부여하고,activated,,,all_allies,grant_skill,skill=일격필살,n_turns:1,high,아군 필드 유닛 전체에 일격필살 기술 부여.
+X04213,2,적 필드 유닛의 코인확률은아군 필드 유닛 수×5%만큼증가한다.,activated,,,all_enemies,modify_coin,coin_rate=+(아군 필드 유닛 수×5%),n_turns:1,high,적군 필드 유닛 전체 코인 확률을 아군 필드 유닛 수×5%만큼 증가.
 X04214,1,적군 필드 유닛은모두 파괴된다.,activated,적군 유닛 Lv=아군 LP 또는 적군 LP,,all_enemies,destroy,selection=레벨이 아군 또는 적군 LP와 같은 적군 필드 유닛 전체,instant,high,적군 필드 유닛 중 레벨이 아군 LP 또는 적군 LP와 같은 유닛 전체 파괴.
-X04215,1,아군 핸드 유닛과 마법 전체의 유소울을 NCS로 변경한다.,activated,,,ally_hand_all,convert_soul,target=아군 핸드 유닛 및 마법 카드 전체;colored_soul=NCS,persistent,high,아군 핸드의 유닛과 마법 카드에 있는 유소울을 NCS로 변경.
+X04215,1,아군 핸드 유닛과 마법 전체의 유소울을 NCS로 변경한다.,activated,,,ally_hand_all,convert_soul,target=아군 핸드 유닛 및 마법 카드 전체;colored_soul=NCS,n_turns:1,high,아군 핸드의 유닛과 마법 카드에 있는 유소울을 NCS로 변경.
 X04216,1,아군 필드 유닛 전체에게2턴간 불안정상태를 부여한다.,activated,,,all_allies,apply_status,status=불안정,n_turns:2,high,불안정 상태는 AP와 HP가 1~7 사이에서 무작위로 변경.
 X04217,1,"적 핸드유닛 전체""마법개구리""카드로 교체.",activated,아군 필드 프로그 종족 유닛 존재;적군 핸드 유닛 Lv 홀짝=아군 프로그 유닛1 Lv 홀짝,,enemy_player,transform_card,target=조건을 만족하는 적군 핸드 유닛 전체;replacement=마법개구리,instant,high,아군 필드 프로그 종족 유닛1의 레벨 홀짝과 같은 적군 핸드 유닛 전체를 마법개구리로 교체.
 X04218,1,"아군 핸드,",activated,,,ally_hand_all,remove_status,status=all;filter=아군 핸드 유닛,instant,high,아군 핸드 유닛에게 걸린 모든 상태 해제.
@@ -90,10 +90,10 @@ X04222,1,"유닛중, 유닛과 착용한 아이템의 속성이 다르면 파괴
 X04222,2,파괴된 숫자만큼 아군다음 턴 무소울 감소.,activated,앞 단계에서 파괴한 적군 유닛 수,,own_player,modify_upkeep,neutral_soul_cost=-파괴된 적군 유닛 수;when=next_turn,instant,high,앞 단계에서 파괴된 적군 유닛 수만큼 아군 다음 턴 무소울 감소.
 X04223,1,적필드 유닛 1을 파괴한다.,activated,적군 필드 유닛1 Lv=아군 필드 유닛1·2 Lv 합,,enemy_field_unit_1,destroy,,instant,high,아군 필드 유닛1과 2의 레벨 합과 레벨이 같은 적군 필드 유닛1 파괴.
 X04224,1,아군 필드 다음 위치에모래지옥을 소환한다.,activated,,,next_ally_field_unit,create_card,card=모래지옥;count=아군 핸드 샌드 소속 유닛 수;position=next,instant,high,아군 핸드의 샌드 소속 유닛 수만큼 모래지옥을 다음 위치에 소환.
-X04225,1,해당유닛 수 만큼 각각 공체가증가한다.,activated,AP·DP·HP 모두 코인 보유;각 능력치의 코인 수 동일,,all_allies,modify_stats,ap=+조건 충족 아군 유닛 수;hp=+조건 충족 아군 유닛 수;filter=조건 충족 유닛,persistent,medium,AP/DP/HP 모두 코인이 있고 각 코인 수가 같은 아군 유닛의 수만큼 해당 조건 유닛들의 AP와 HP 증가.
+X04225,1,해당유닛 수 만큼 각각 공체가증가한다.,activated,AP·DP·HP 모두 코인 보유;각 능력치의 코인 수 동일,,all_allies,modify_stats,ap=+조건 충족 아군 유닛 수;hp=+조건 충족 아군 유닛 수;filter=조건 충족 유닛,n_turns:1,medium,AP/DP/HP 모두 코인이 있고 각 코인 수가 같은 아군 유닛의 수만큼 해당 조건 유닛들의 AP와 HP 증가.
 X04226,1,"앞부터 유닛 1,",activated,아군 필드 유닛 수≥3,,ally_field_unit_1,destroy,,instant,high,아군 필드 유닛이 3개 이상이면 앞쪽 첫 번째 유닛 파괴.
 X04226,2,2를 파괴하고,activated,아군 필드 유닛 수≥3,,ally_field_unit_2,destroy,,instant,high,아군 필드 유닛이 3개 이상이면 앞쪽 두 번째 유닛 파괴.
-X04226,3,3번째 유닛의 HP에*기호를 부여한다(유닛 3미만이면 효과 없음),activated,아군 필드 유닛 수≥3,,ally_field_unit_3,set_symbol,hp=*,persistent,high,아군 필드 유닛이 3개 이상일 때 세 번째 유닛 HP를 * 기호로 고정.
+X04226,3,3번째 유닛의 HP에*기호를 부여한다(유닛 3미만이면 효과 없음),activated,아군 필드 유닛 수≥3,,ally_field_unit_3,set_symbol,hp=*,n_turns:1,high,아군 필드 유닛이 3개 이상일 때 세 번째 유닛 HP를 * 기호로 고정.
 X04227,1,적군 필드 유닛 중 DP에▲나 *기호가 들어간 유닛은 모두 행동불능.,activated,적군 필드 유닛 DP 기호에 ▲ 또는 * 포함,,all_enemies,apply_status,status=행동불능;filter=DP에 ▲ 또는 * 기호 보유,n_turns:1,high,DP에 상승 가능(▲) 또는 고정(*) 기호가 있는 적군 유닛 전체 행동불능.
 X04227,2,HP에▲나 *기호가 들어간 유닛은 모두 소멸.,activated,적군 필드 유닛 HP 기호에 ▲ 또는 * 포함,,all_enemies,destroy,filter=HP에 ▲ 또는 * 기호 보유,instant,high,HP에 ▲ 또는 고정(*) 기호가 있는 적군 유닛 전체 소멸.
 X04228,1,적군 필드3레벨 이상 장비/마법 유닛 1을 교체한다.,activated,아군 야수 Lv≥3;적군 장비 또는 마법 능력 유닛 Lv≥3,,other,move_card,swap=아군 필드 3레벨 이상 야수 유닛1↔적군 필드 3레벨 이상 장비/마법 유닛1,instant,medium,조건을 만족하는 아군 야수 유닛과 적군 장비/마법 유닛의 위치를 서로 교환.
@@ -105,40 +105,40 @@ X04231,1,AP코인과 DP코인의합만큼 HP데미지.,activated,HP 코인 수=0
 X04232,1,적 유닛 전체 해당 마법카드 레벨만큼 HP데미지.,activated,,,all_enemies,deal_damage,hp_damage=해당 마법 카드 레벨,instant,high,적군 필드 유닛 전체에 해당 마법 카드 레벨만큼 HP 피해.
 X04232,2,아군 마법 카드 레벨만큼 다음턴 무소울 감소.,activated,,,own_player,modify_upkeep,neutral_soul_cost=-아군 마법 카드 레벨 합;when=next_turn,instant,medium,아군 마법 카드 레벨만큼 다음 턴 무소울 감소. 레벨 합산 대상이 모든 아군 마법 카드인지 발동 마법인지 불명확.
 X04232,3,1레벨일 경우 아군 필드 빈 공간 수를 레벨로 하여 필드맨 뒤에 행불로 생성.,activated,해당 마법 카드 Lv=1,,last_ally_field_unit,create_card,card=해당 마법 카드의 복사본;level=아군 필드 빈 공간 수;position=last;status=행동불능,instant,high,발동 마법이 1레벨이면 아군 필드 빈 공간 수를 새 카드 레벨로 하여 맨 뒤에 행동불능 상태로 생성.
-X04233,1,"적 필드 유닛 전체 HP=적핸드 수, AP=아군핸드 수.",activated,,,all_enemies,set_stats,hp=적군 핸드 카드 수;ap=아군 핸드 카드 수,persistent,high,"적군 필드 유닛 전체 HP를 적군 핸드 카드 수, AP를 아군 핸드 카드 수로 설정."
-X04234,1,아군 핸드 마법카드 1의레벨만큼 아군 필드 유닛전체 AP 증가 후,activated,,,all_allies,modify_stats,ap=+아군 핸드 마법카드1 Lv,persistent,high,아군 핸드 첫 번째 마법 카드의 레벨만큼 아군 필드 유닛 전체 AP 증가.
-X04234,2,해당 핸드 마법카드 1의 무소울이1 증가한다.,activated,,,ally_hand_card_one,modify_upkeep,neutral_soul_cost=+1,persistent,high,앞 단계에서 사용한 아군 핸드 마법 카드1의 무소울 비용 1 증가.
-X04235,1,"적 필드 유닛 1,2중 아군핸드유닛 1의 레벨이상인유닛의 공방체를 아군 핸드유닛1과 동일하게 변경하고",activated,적군 필드 유닛 Lv≥아군 핸드 유닛1 Lv,,all_enemies,set_stats,"ap/dp/hp=아군 핸드 유닛1의 AP/DP/HP;target=적군 필드 유닛1,2 중 조건 충족 유닛",persistent,medium,적군 필드 유닛1·2 중 아군 핸드 유닛1 레벨 이상인 유닛의 AP/DP/HP를 아군 핸드 유닛1과 동일하게 설정.
+X04233,1,"적 필드 유닛 전체 HP=적핸드 수, AP=아군핸드 수.",activated,,,all_enemies,set_stats,hp=적군 핸드 카드 수;ap=아군 핸드 카드 수,n_turns:1,high,"적군 필드 유닛 전체 HP를 적군 핸드 카드 수, AP를 아군 핸드 카드 수로 설정."
+X04234,1,아군 핸드 마법카드 1의레벨만큼 아군 필드 유닛전체 AP 증가 후,activated,,,all_allies,modify_stats,ap=+아군 핸드 마법카드1 Lv,n_turns:1,high,아군 핸드 첫 번째 마법 카드의 레벨만큼 아군 필드 유닛 전체 AP 증가.
+X04234,2,해당 핸드 마법카드 1의 무소울이1 증가한다.,activated,,,ally_hand_card_one,modify_upkeep,neutral_soul_cost=+1,n_turns:1,high,앞 단계에서 사용한 아군 핸드 마법 카드1의 무소울 비용 1 증가.
+X04235,1,"적 필드 유닛 1,2중 아군핸드유닛 1의 레벨이상인유닛의 공방체를 아군 핸드유닛1과 동일하게 변경하고",activated,적군 필드 유닛 Lv≥아군 핸드 유닛1 Lv,,all_enemies,set_stats,"ap/dp/hp=아군 핸드 유닛1의 AP/DP/HP;target=적군 필드 유닛1,2 중 조건 충족 유닛",n_turns:1,medium,적군 필드 유닛1·2 중 아군 핸드 유닛1 레벨 이상인 유닛의 AP/DP/HP를 아군 핸드 유닛1과 동일하게 설정.
 X04235,2,아군 필드 펭귄 종족 유닛1에게 펭귄깃발 장착.,activated,아군 필드 펭귄 종족 유닛1이 아이템 미장착,,ally_field_unit_1,equip_card,card=펭귄깃발,while_equipped,high,"아군 필드 펭귄 종족 유닛1에 펭귄깃발 장착. 이미 아이템이 장착되어 있으면 장착하지 않음. 아이템 자체는 AP+1, DP+0, HP+2, 코인률+5%, AC+1."
 X04236,1,적은수로 HP데미지(0 이하는제외),activated,"적군 필드 유닛 AP와 HP 홀짝 다름;min(AP,HP)>0",,all_enemies,deal_damage,"hp_damage=min(각 대상 유닛 AP,HP);filter=AP·HP 홀짝이 다르고 작은 수>0",instant,high,조건을 만족하는 적군 유닛 각각에게 AP와 HP 중 작은 수만큼 HP 피해. 0 이하는 제외.
 X04237,1,특수능력을 아군 필드 유닛 전체와 착용 아이템에 영구 부여 후,activated,,,all_allies,grant_skill,skill=적군 핸드 유닛1의 특수능력;apply_to=아군 필드 유닛 및 착용 아이템,permanent,medium,적군 핸드 유닛1의 특수능력을 아군 필드 유닛 전체와 장착 아이템에 영구 부여.
-X04237,2,AP+1,activated,,,all_allies,modify_stats,ap=+1,persistent,high,특수능력 부여 후 아군 필드 유닛 전체 AP 1 증가.
+X04237,2,AP+1,activated,,,all_allies,modify_stats,ap=+1,n_turns:1,high,특수능력 부여 후 아군 필드 유닛 전체 AP 1 증가.
 X04238,1,"아군 필드 유닛 종류 수+1로 적 1,",activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 유닛 종류 수+1;order=DP→HP,instant,high,아군 필드 유닛 종류 수에 1을 더한 피해량을 적군 첫 번째 유닛에게 방체 단계별 적용.
 X04238,2,2 방체 단계별 데미지,activated,,,enemy_field_unit_2,deal_damage,damage=아군 필드 유닛 종류 수+1;order=DP→HP,instant,high,아군 필드 유닛 종류 수에 1을 더한 피해량을 적군 두 번째 유닛에게 방체 단계별 적용.
 X04238,3,아군 필드유닛 종류 수가 3이면 행동불능으로 아군 필드 맨뒤 재생성.,activated,아군 필드 유닛 종류 수=3,,last_ally_field_unit,create_card,card=아군 필드 유닛의 복사본;position=last;status=행동불능,instant,medium,아군 필드 유닛 종류가 3개이면 아군 필드 유닛을 맨 뒤에 행동불능 상태로 재생성. 어떤 유닛을 복사하는지 원문만으로 특정되지 않음.
 X04239,1,적 유소울이 있는 백필드지형 1의 유소울을 없애고,activated,적군 백필드 지형 중 유소울 보유,,enemy_backfield_terrain,remove_soul,target=유소울이 있는 적군 백필드 지형1;count=해당 지형의 유소울 전체,instant,high,유소울을 보유한 적군 백필드 지형1에서 유소울 전체 제거.
 X04239,2,사라진 유소울만큼 아군다음 턴 무소울 생성.,activated,앞 단계에서 제거한 유소울 수,,own_player,generate_soul,type=무소울;count=앞 단계에서 제거한 유소울 수;when=next_turn,instant,high,적군 백필드 지형에서 제거한 유소울 수만큼 아군 다음 턴 무소울 생성.
-X04240,1,해당 속성 유소울로 2레벨 증가.,activated,적군 필드 유닛 Lv≥5,,all_enemies,modify_level,level=+2;soul_type=각 대상 유닛의 속성 유소울,persistent,high,레벨 5 이상인 적군 필드 유닛은 각자 해당 속성 유소울을 사용해 레벨 2 증가.
-X04240,2,5레벨 미만 유닛은 2레벨 감소(최소 1레벨),activated,적군 필드 유닛 Lv<5,,all_enemies,modify_level,level=-2;minimum_level=1,persistent,high,레벨 5 미만인 적군 필드 유닛은 레벨 2 감소하되 최소 레벨 1 유지.
-X04241,1,적 핸드 카드 수와 아군핸드 카드 수의 차이가 적필드 유닛 전체의 HP가 된다.,activated,아군 핸드 카드 수≠적군 핸드 카드 수,,all_enemies,set_stats,hp=abs(적군 핸드 카드 수-아군 핸드 카드 수),persistent,high,아군과 적군 핸드 카드 수 차이의 절댓값을 적군 필드 유닛 전체 HP로 설정. 핸드 카드 수가 같으면 효과 없음.
+X04240,1,해당 속성 유소울로 2레벨 증가.,activated,적군 필드 유닛 Lv≥5,,all_enemies,modify_level,level=+2;soul_type=각 대상 유닛의 속성 유소울,n_turns:1,high,레벨 5 이상인 적군 필드 유닛은 각자 해당 속성 유소울을 사용해 레벨 2 증가.
+X04240,2,5레벨 미만 유닛은 2레벨 감소(최소 1레벨),activated,적군 필드 유닛 Lv<5,,all_enemies,modify_level,level=-2;minimum_level=1,n_turns:1,high,레벨 5 미만인 적군 필드 유닛은 레벨 2 감소하되 최소 레벨 1 유지.
+X04241,1,적 핸드 카드 수와 아군핸드 카드 수의 차이가 적필드 유닛 전체의 HP가 된다.,activated,아군 핸드 카드 수≠적군 핸드 카드 수,,all_enemies,set_stats,hp=abs(적군 핸드 카드 수-아군 핸드 카드 수),n_turns:1,high,아군과 적군 핸드 카드 수 차이의 절댓값을 적군 필드 유닛 전체 HP로 설정. 핸드 카드 수가 같으면 효과 없음.
 X04242,1,적1부터 방체 단계 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=(아군 필드 유닛1 AP+적군 필드 유닛1 AP)의 일의 자리;order=DP→HP;start=적군1,instant,high,아군과 적군 필드 유닛1 AP 합의 일의 자리 수만큼 적군 첫 번째부터 방체 단계 피해.
 X04243,1,적군 필드 유닛전체에게 각각 공방체 단계별 7의 데미지를 준다.,activated,아군·적군 핸드 및 필드의 장비 유닛 수 합≥7,,all_enemies,deal_damage,damage=7;order=AP→DP→HP;apply_each=true,instant,high,양 진영 핸드와 필드의 장비 유닛 수 합이 7 이상이면 적군 필드 유닛 각각에 공방체 단계별 피해 7.
 X04244,1,"아군 핸드 최단 이름 유닛1과 적 필드 최장 이름 유닛1을 교환 후,",activated,,,ally_hand_unit_one,move_card,swap=아군 핸드 이름이 가장 짧은 유닛1↔적군 필드 이름이 가장 긴 유닛1,instant,high,아군 핸드에서 이름이 가장 짧은 유닛과 적군 필드에서 이름이 가장 긴 유닛의 위치를 교환.
-X04244,2,이름 수 차이로 나머지 적 필드 유닛 전체 공방 감소.,activated,,,all_enemies,modify_stats,ap=-(교환된 두 유닛 이름 글자 수 차이);dp=-(교환된 두 유닛 이름 글자 수 차이);exclude=교환으로 이동한 적군 유닛,persistent,high,교환된 두 유닛의 이름 글자 수 차이만큼 나머지 적군 필드 유닛 전체 AP와 DP 감소.
+X04244,2,이름 수 차이로 나머지 적 필드 유닛 전체 공방 감소.,activated,,,all_enemies,modify_stats,ap=-(교환된 두 유닛 이름 글자 수 차이);dp=-(교환된 두 유닛 이름 글자 수 차이);exclude=교환으로 이동한 적군 유닛,n_turns:1,high,교환된 두 유닛의 이름 글자 수 차이만큼 나머지 적군 필드 유닛 전체 AP와 DP 감소.
 X04244,3,가져온 유닛유소울과 동일 속성 소울로아군 다음턴 생성소울증가.,activated,,,own_player,generate_soul,type=가져온 유닛의 유소울 속성;count=가져온 유닛의 유소울+무소울 수;when=next_turn,instant,medium,가져온 유닛의 유소울과 같은 속성 소울을 다음 턴 생성량에 추가. 보충 설명에 따라 속성 소울 수는 유소울+무소울 합으로 해석.
-X04245,1,적 필드 유닛이 2마리 이상이고 모두 같은 종류의유닛일 경우,activated,적군 필드 유닛 수≥2;모든 적군 필드 유닛 종류 동일,,all_enemies,set_stats,ap=적군 필드 빈 공간 수;hp=적군 필드 빈 공간 수,persistent,high,적군 필드 유닛이 2개 이상이고 모두 같은 종류일 때 적군 전체 AP와 HP를 적군 필드 빈 공간 수로 설정.
-X04245,2,"적 전체 AP,HP는 적 필드 빈 공간 수가 된다.",activated,적군 필드 유닛 수≥2;모든 적군 필드 유닛 종류 동일,,all_enemies,set_stats,ap=적군 필드 빈 공간 수;hp=적군 필드 빈 공간 수,persistent,high,같은 종류 조건이 충족되면 적군 전체 AP와 HP를 적군 필드 빈 공간 수로 설정.
+X04245,1,적 필드 유닛이 2마리 이상이고 모두 같은 종류의유닛일 경우,activated,적군 필드 유닛 수≥2;모든 적군 필드 유닛 종류 동일,,all_enemies,set_stats,ap=적군 필드 빈 공간 수;hp=적군 필드 빈 공간 수,n_turns:1,high,적군 필드 유닛이 2개 이상이고 모두 같은 종류일 때 적군 전체 AP와 HP를 적군 필드 빈 공간 수로 설정.
+X04245,2,"적 전체 AP,HP는 적 필드 빈 공간 수가 된다.",activated,적군 필드 유닛 수≥2;모든 적군 필드 유닛 종류 동일,,all_enemies,set_stats,ap=적군 필드 빈 공간 수;hp=적군 필드 빈 공간 수,n_turns:1,high,같은 종류 조건이 충족되면 적군 전체 AP와 HP를 적군 필드 빈 공간 수로 설정.
 X04246,1,아군 필드 아이템 착용 유닛 1의 아이템을 파괴하고,activated,,,equipped_unit,destroy,target=아군 필드 아이템 착용 유닛1의 장착 아이템,instant,high,아군 필드 첫 번째 아이템 착용 유닛의 장착 아이템 파괴.
 X04246,2,적 핸드 최고 레벨 카드 1은 소멸된다.,activated,,,enemy_hand_card_one,destroy,selection=적군 핸드 최고 레벨 카드1,instant,high,적군 핸드에서 최고 레벨 카드 1장 소멸.
 X04247,1,적 핸드 유닛 1이 야수가아니면 유소울을 빛소울로변경하여 아군 핸드로 이동,activated,적군 핸드 유닛1이 야수 종족이 아님,,enemy_hand_unit_one,convert_soul,colored_soul=빛소울;source=적군 핸드 유닛1,instant,high,적군 핸드 유닛1의 유소울을 빛소울로 바꾼 뒤 아군 핸드로 이동.
 X04247,2,야수면 해당 마법 적 핸드에 무소울로 생성.,activated,적군 핸드 유닛1이 야수 종족,,enemy_player,create_card,card=개종;neutral_soul_cost=해당 마법의 레벨;destination=적군 핸드,instant,medium,적군 핸드 유닛1이 야수이면 이 마법을 무소울 비용으로 적군 핸드에 생성.
-X04248,1,이름수가 같은 카드수만큼 아군 필드 유닛전체 공방체 각각 증가,activated,,,all_allies,modify_stats,ap=+이름 글자 수가 같은 대응 카드 수;dp=+이름 글자 수가 같은 대응 카드 수;hp=+이름 글자 수가 같은 대응 카드 수,persistent,medium,아군 필드 유닛과 아군 핸드 카드를 순서대로 비교해 이름 글자 수가 같은 대응 쌍 수만큼 아군 필드 유닛 전체 AP/DP/HP 증가.
-X04249,1,"아군 필드 유닛의 AP가 최대 0까지 3씩 감소하고,",activated,,,all_allies,modify_stats,ap=-3;minimum_ap=0;repeat_until=0,persistent,high,아군 필드 유닛 전체 AP를 0이 될 때까지 3씩 감소.
+X04248,1,이름수가 같은 카드수만큼 아군 필드 유닛전체 공방체 각각 증가,activated,,,all_allies,modify_stats,ap=+이름 글자 수가 같은 대응 카드 수;dp=+이름 글자 수가 같은 대응 카드 수;hp=+이름 글자 수가 같은 대응 카드 수,n_turns:1,medium,아군 필드 유닛과 아군 핸드 카드를 순서대로 비교해 이름 글자 수가 같은 대응 쌍 수만큼 아군 필드 유닛 전체 AP/DP/HP 증가.
+X04249,1,"아군 필드 유닛의 AP가 최대 0까지 3씩 감소하고,",activated,,,all_allies,modify_stats,ap=-3;minimum_ap=0;repeat_until=0,n_turns:1,high,아군 필드 유닛 전체 AP를 0이 될 때까지 3씩 감소.
 X04249,2,감소된 수치의 합만큼 적필드 최고레벨 유닛 1에게방체 단계별 데미지.,activated,,,all_enemies,deal_damage,damage=앞 단계에서 실제 감소한 아군 AP 수치 합;target=적군 필드 최고 레벨 유닛1;order=DP→HP,instant,high,아군 AP 감소량 합만큼 적군 필드 최고 레벨 유닛1에게 방체 단계별 피해.
 X04250,1,적군 핸드 빈 공간 수로아군 다음턴 물소울 생성한다.,activated,,,own_player,generate_soul,type=물 유소울;count=적군 핸드 빈 공간 수;when=next_turn,instant,high,적군 핸드 빈 공간 수만큼 아군 다음 턴 물 유소울 생성.
-X04251,1,"삼각형 유닛이면 HP+3, AP-3.",activated,적군 필드 유닛이 삼각형 유닛,,all_enemies,modify_stats,hp=+3;ap=-3;filter=삼각형 유닛,persistent,low,삼각형/역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.
-X04251,2,"역삼각형 유닛이면 HP-3, AP+3",activated,적군 필드 유닛이 역삼각형 유닛,,all_enemies,modify_stats,hp=-3;ap=+3;filter=역삼각형 유닛,persistent,low,역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.
-X04251,3,"공체 같으면 AP-3, HP-3",activated,적군 필드 유닛 AP=HP,,all_enemies,modify_stats,ap=-3;hp=-3,persistent,high,적군 필드 유닛의 AP와 HP가 같으면 AP와 HP 각각 3 감소.
+X04251,1,"삼각형 유닛이면 HP+3, AP-3.",activated,적군 필드 유닛이 삼각형 유닛,,all_enemies,modify_stats,hp=+3;ap=-3;filter=삼각형 유닛,n_turns:1,low,삼각형/역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.
+X04251,2,"역삼각형 유닛이면 HP-3, AP+3",activated,적군 필드 유닛이 역삼각형 유닛,,all_enemies,modify_stats,hp=-3;ap=+3;filter=역삼각형 유닛,n_turns:1,low,역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.
+X04251,3,"공체 같으면 AP-3, HP-3",activated,적군 필드 유닛 AP=HP,,all_enemies,modify_stats,ap=-3;hp=-3,n_turns:1,high,적군 필드 유닛의 AP와 HP가 같으면 AP와 HP 각각 3 감소.
 X04252,1,적 소각장 일의 자리만큼적 소각장 카드 소각하고,activated,,,enemy_discard_pile,discard_card,count=적군 소각장 카드 수의 일의 자리 숫자;selection=소각장 맨 위부터,instant,high,적군 소각장 카드 수의 일의 자리 수만큼 맨 위부터 소각.
 X04252,2,소각한 수로 적 1부터 공방체 단계별 데미지.,activated,앞 단계에서 소각한 카드 수,,enemy_field_unit_1,deal_damage,damage=앞 단계에서 소각한 카드 수;order=AP→DP→HP;start=적군1,instant,high,소각한 카드 수만큼 적군 첫 번째부터 공방체 단계별 피해.
 X04253,1,적 필드 맨 뒤 유닛 1을적 핸드 최저 레벨 유닛1로 교체.,activated,,,last_enemy_field_unit,transform_card,replacement=적군 핸드 최저 레벨 유닛1,instant,high,적군 필드 맨 뒤 유닛을 적군 핸드 최저 레벨 유닛1로 교체.
