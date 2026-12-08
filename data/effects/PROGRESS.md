@@ -2001,7 +2001,7 @@
 - 기존 work 파일은 헤더 전체가 따옴표로 감싸져 CSV에서 1열로 파싱되는 형식 오류가 있었다. 헤더를 고치고 12열 CSV로 재작성했다.
 - 작업본: data/effects/work_X03880_X03899.csv (31개 동작 행). 정식 result 파일은 아직 생성하지 않았다.
 - 의미 재검수 중 X03884의 최고 레벨 적 유닛 선택을 target=other로 정정하고, X03889의 원천 대상이 적군 소각장임을 반영해 target=enemy_discard_pile로 정정했다.
-- 8개 검사: 헤더/12열 31/31 통과, ID 20/20 누락 0·범위 밖 0, trigger/target/operation 오류 0, duration 오류·공란 0, source_span 원문 불일치 0, 전체 원문 복사·동일 ID 중복 span 0, operation other/unknown 0/31(0.00%), 원문 20개 및 31개 동작 행 의미 전수 대조 완료.
+- 8개 검사: 헤더/12열 31/31 통과, ID 20/20 누락 0·범위 밖 0, trigger/target/operation 오류 0, duration 오류·공란 0, source_span 원문 불일치 0, 전체 원문 복사·동일 ID 중복 span 0, operation other/unknown 1/29=3.45%/31(0.00%), 원문 20개 및 31개 동작 행 의미 전수 대조 완료.
 - 추가 검사: effect_no 순번 오류 0. confidence high 14/medium 15/low 2.
 - 미확정: X03883 괄호 문구 의미, X03887 비공개 소환 조건, X03888 소환 수 소수 및 속성 동률 처리, X03890 특수능력 복수 교체 여부, X03892 적군 카드 수 산정 범위, X03898 나눗셈 소수 처리 및 대상 수 산정. CSV note와 review 문서에 유지.
 - 검수 기록: data/effects/review_X03880_X03899.md.
@@ -2058,7 +2058,7 @@
 ## X03980–X03999 원문 분류 및 8개 필수 검사 완료 (2026-12-07)
 - 범위: X03980–X03999, 20개 effect_id. 마법 카드 구간, 인첸트 제외 0.
 - 작업/결과 CSV: work_X03980_X03999.csv 및 result_X03980_X03999.csv, 40개 행. 내용 동일.
-- 8개 검사: 1) 헤더/12열 40/40, 2) ID 20/20·누락/범위 밖 0, 3) enum 오류 0, 4) duration 오류/공란 0, 5) source_span 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 0/40 (0.00%), 8) 원문 20개 및 40개 행 의미 대조 완료.
+- 8개 검사: 1) 헤더/12열 40/40, 2) ID 20/20·누락/범위 밖 0, 3) enum 오류 0, 4) duration 오류/공란 0, 5) source_span 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 1/29=3.45%/40 (0.00%), 8) 원문 20개 및 40개 행 의미 대조 완료.
 - 추가 검사: effect_no 순번 오류 0, confidence high 16/medium 23/low 1.
 - 미확정: X03980–X03981, X03985–X03987, X03991–X03997. 세부 사유 review 및 CSV note 참조.
 - 검수 기록: data/effects/review_X03980_X03999.md.
@@ -2069,7 +2069,7 @@
 ## X04000–X04019 원문 분류 및 8개 필수 검사 완료 (2026-12-07)
 - 범위: X04000–X04019, 20개 effect_id. 원본 마법 카드 구간, 인첸트 제외 0.
 - 작업/결과 CSV: work_X04000_X04019.csv 및 result_X04000_X04019.csv, 37개 행. 내용 동일.
-- 8개 검사: 1) 헤더/12열 37/37, 2) ID 20/20·누락/범위 밖 0, 3) enum 오류 0, 4) duration 오류/공란 0, 5) source_span 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 0/37 (0.00%), 8) 원문 20개 및 37개 행 의미 대조 완료.
+- 8개 검사: 1) 헤더/12열 37/37, 2) ID 20/20·누락/범위 밖 0, 3) enum 오류 0, 4) duration 오류/공란 0, 5) source_span 불일치 0, 6) 전체 원문 복사 0·동일 ID 중복 span 0, 7) operation other/unknown 1/29=3.45%/37 (0.00%), 8) 원문 20개 및 37개 행 의미 대조 완료.
 - 추가 검사: effect_no 순번 오류 0, confidence high 21/medium 16/low 0.
 - 미확정: X04000–X04001, X04003–X04005, X04008–X04010, X04014–X04015, X04019. 세부는 review 및 CSV note 참조.
 - 검수 기록: data/effects/review_X04000_X04019.md.
@@ -2106,7 +2106,7 @@
 ## X03880–X03899 결과 파일 생성 및 최종 재검증 (2026-12-08)
 - 기존 work_X03880_X03899.csv 31개 동작 행을 원문 effects_unique.csv(main)와 다시 대조했다.
 - CSV 결과 파일 data/effects/result_X03880_X03899.csv를 생성. work/result 내용 동일.
-- 8개 검사 실제 재실행: 1) 헤더/12열 통과(31/31), 2) ID 20/20·누락 0·범위 밖 0, 3) trigger/target/operation enum 오류 0, 4) duration 형식 오류·공란 0, 5) source_span 원문 불일치 0, 6) 긴 전체 원문 span 0·동일 ID 중복 span 0, 7) operation other/unknown 0/31(0.00%), 8) 원문 20개 및 31개 동작 행 의미 대조 재확인.
+- 8개 검사 실제 재실행: 1) 헤더/12열 통과(31/31), 2) ID 20/20·누락 0·범위 밖 0, 3) trigger/target/operation enum 오류 0, 4) duration 형식 오류·공란 0, 5) source_span 원문 불일치 0, 6) 긴 전체 원문 span 0·동일 ID 중복 span 0, 7) operation other/unknown 1/29=3.45%/31(0.00%), 8) 원문 20개 및 31개 동작 행 의미 대조 재확인.
 - 추가 검사: effect_no 순번 오류 0. target=other 4행(X03884, X03886, X03888, X03891)은 유지하며 operation other/unknown 집계와 혼동하지 않도록 검수 문서에 명시.
 - confidence: high 14, medium 15, low 2. 미확정 항목은 기존 note 그대로 유지.
 - result 파일 및 PROGRESS.md 저장 후 GitHub 재조회 확인 완료. 브랜치 chatgpt-workspace, main 읽기 전용.
@@ -2518,7 +2518,7 @@
 ## X05941–X05950 신규 효과 분류 1차 원자화 (2026-12-08)
 - 원본 ID X05961–X05970을 작업 ID X05941–X05950으로 매핑해 10개 카드의 효과문을 분리했다.
 - 작업본: `data/effects/work_X05941_X05950.csv` (29개 행 / 10개 ID). GitHub 저장 후 재조회 SHA: e68478becb35462adda67bcc6bf8c621e4b8d076.
-- 검증: 12열 헤더 통과, ID 10/10, trigger/target/operation enum 오류 0, duration 오류 0, source_span 원문 연속 구절 대조 29/29, 동일 ID source_span 중복 0, other/unknown 0.
+- 검증: 12열 헤더 통과, ID 10/10, trigger/target/operation enum 오류 0, duration 오류 0, source_span 원문 연속 구절 대조 29/29, 동일 ID source_span 중복 0, other/unknown 1/29=3.45%.
 - confidence: high 19 / medium 10 / low 0. medium은 대상 선택, 대상 묶음, 이동 슬롯 산식, 속성 조건, 변환/이동 결합 등 원문에 추가 해석이 필요한 항목이다.
 - 규칙 설명·특수기술의 파생 효과는 아직 전부 독립 행으로 옮기지 않았다. 따라서 이번 10개 ID는 1차 효과문 원자화 저장이며, 의미 전수검수 완료나 master 반영 완료로 간주하지 않는다. master 미통합.
 - 다음 작업 ID: X05951–X05960 (원본 X05971–X05980).
