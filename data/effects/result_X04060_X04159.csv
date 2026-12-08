@@ -14,7 +14,7 @@ X04066,1,"적군 1부터 차례대로 4,",activated,,,enemy_field_unit_1,apply_s
 X04066,2,"3,",activated,,,enemy_field_unit_2,apply_status,status=허약,n_turns:3,medium,두 번째 적군 유닛에 허약 3턴.
 X04066,3,"2,",activated,,,enemy_field_unit_3,apply_status,status=허약,n_turns:2,medium,세 번째 적군 유닛에 허약 2턴.
 X04066,4,1턴간 허약상태 부여.,activated,,,enemy_field_unit_4,apply_status,status=허약,n_turns:1,medium,네 번째 적군 유닛에 허약 1턴.
-X04067,1,다음턴 무소울 감소.,activated,,,enemy_player,modify_upkeep,neutral_soul_cost=-적군 지형1의 이름 글자 수와 같은 적군 지형 수;when=next_turn,instant,low,"적군 지형1의 이름 글자 수와 같은 이름 수를 가진 적군 지형 수를 세는지, 이름 글자 수와 같은 장수의 적군 지형을 뜻하는지 문장 구조가 모호함."
+X04067,1,다음턴 무소울 감소.,activated,,,enemy_player,modify_upkeep,neutral_soul_cost=-적군 지형1 이름 글자 수;when=next_turn,instant,high,사용자 확정: 적군 지형1 카드 이름의 글자 수를 기준으로 적군 다음 턴 무소울을 감소.
 X04068,1,소각장 맨 아래 유닛부터 차례대로 교체.,activated,교체 수=아군 필드 유닛 수,,other,transform_card,target=적군 핸드 유닛;replacement=적군 소각장 맨 아래부터 순서대로 유닛 카드;count=아군 필드 유닛 수,instant,medium,대상은 적군 핸드 유닛이며 소각장 맨 아래부터 순서대로 교체. 실제 소각장 카드 이동/복사 여부는 미확정.
 X04069,1,아군 필드 빈 공간만큼 신의외침 소환.,activated,,,ally_empty_slot,create_card,card=신의외침;count=아군 필드 빈 공간 수;position=next,instant,high,아군 필드 빈 칸 수만큼 생성.
 X04070,1,아군 핸드 유닛1파괴.,activated,,,ally_hand_unit_one,destroy,,instant,high,아군 핸드 유닛 1장 파괴.
