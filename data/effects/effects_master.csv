@@ -7735,3 +7735,5 @@ X06079,1,"적 필드 유닛에게 / 순서대로 4,",activated,아군 핸드/필
 X06079,2,"3,",activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_2,deal_damage,hp=3,instant,high,순서대로 두 번째 적 필드 유닛
 X06079,3,2 HP 데미지.,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_3,deal_damage,hp=2,instant,high,순서대로 세 번째 적 필드 유닛
 X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,permanent,high,발동 후 추가 효과
+X06151,1,아군 백필드 지형 수가 적 백필드 / 지형 수 미만이면 적 보유 LP를 / 1 감소시키고,activated,아군 백필드 지형 수<적 백필드 지형 수,,enemy_player,modify_lp,lp=-1,instant,high,LP는 Land Point
+X06151,2,아군 보유 LP를 1 / 증가시킨다.,activated,아군 백필드 지형 수<적 백필드 지형 수,,own_player,modify_lp,lp=+1,instant,high,
