@@ -1,14 +1,14 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X06071,1,"아군 소각장 3레벨이하의 아이템 / (시크릿,유니크,레전드제외)을 아 / 군 필드 아이템 미장착 크룩스교 / 국 소속 유닛에게 순서대로 장착.",activated,,,ally_discard_pile,equip_card,filter=아이템;level≤3;exclude=시크릿/유니크/레전드;target=아군 필드 아이템 미장착 크룩스교국 유닛;order=순서대로,instant,medium,대상과 아이템을 순서대로 대응
-X06071,2,"아이템을 장착하지 않고, 공 / 체 수치를 영구히 3 증가시킨다.",activated,,,ally_field_unit_1,modify_stats,ap=+3;hp=+3,permanent,medium,대상 크룩스교국 유닛이 탈렌티움각성 상태이면 아이템 대신 AP/HP 증가
-X06071,3,해당 아이템의 특수기술을 모두 영구히 제거,activated,,,equipped_unit,remove_ability,ability=장착 아이템이 부여한 특수기술;count=all,permanent,medium,특수기술 부여 아이템 장착 시 다음 턴 특수기술 변경 방지
+X06071,1,"아군 소각장 3레벨이하의 아이템 / (시크릿,유니크,레전드제외)을 아 / 군 필드 아이템 미장착 크룩스교 / 국 소속 유닛에게 순서대로 장착.",activated,,,all_allies,equip_card,from=아군 소각장;filter=3레벨 이하 아이템;exclude=시크릿/유니크/레전드;target=아이템 미장착 크룩스교국 유닛;order=순서대로,instant,medium,대상과 아이템을 순서대로 대응
+X06071,2,"아이템을 장착하지 않고, 공 / 체 수치를 영구히 3 증가시킨다.",activated,대상 크룩스교국 유닛이 탈렌티움각성 상태,,all_allies,modify_stats,ap=+3;hp=+3;filter=아이템 미장착 크룩스교국 유닛,permanent,medium,대상 크룩스교국 유닛이 탈렌티움각성 상태이면 아이템 대신 AP/HP 증가
+X06071,3,해당 아이템의 특수기술을 모두 영구히 제거,activated,장착 아이템이 특수기술을 부여하는 경우,,equipped_unit,remove_ability,ability=장착 아이템이 부여한 특수기술;count=all,permanent,medium,특수기술 부여 아이템 장착 시 다음 턴 특수기술 변경 방지
 X06072,1,적 필드 AP 3이상 유닛 / 전체 AP에 ▼기호 강제 부여하고,activated,,,all_enemies,set_symbol,ap=▼;filter=AP≥3,n_turns:1,medium,아군 핸드/필드 유닛 전체 다크로어 소속 조건
 X06072,2,"부여 유닛 수만큼 아군 필드 맨뒤 / 에 ""다섯번째별"" 행동가능 소환.",activated,,,last_ally_field_unit,create_card,card=다섯번째별;count=AP▼ 부여 유닛 수;position=맨뒤;action=가능,instant,medium,아군 핸드/필드 유닛 전체 다크로어 소속 조건
 X06072,3,아군 핸드의 다크로어 / 소속 마법 또는 인첸트 카드 1의 / 레벨을 1 감소시킨다. (최소 2),activated,,,ally_hand_card_one,modify_level,level=-1;filter=다크로어 소속 마법/인첸트;min_level=2,n_turns:1,medium,발동 후 추가 효과
-X06073,1,"아군 필드 다크로어 소속 유닛1에 / 게 ""탈렌티움""아이템을 장착하고",activated,,,ally_field_unit_1,equip_card,card=탈렌티움,instant,high,
-X06073,2,"대상 유닛에게 이미 ""탈렌티움""이 / 장착된 경우 아군 필드와 핸드에 / 위치한 아이템 미장착 유닛1에게 / 각각 ""탈렌티움""을 장착시킨다.",activated,,,other,equip_card,card=탈렌티움;scope=아군 필드/핸드 아이템 미장착 유닛;each=1,instant,low,대상 유닛이 이미 탈렌티움 장착 시. 각각의 대상 선택·장착 수 산정이 불명확
-X06074,1,"아군 필드 연합국 소속 유닛 수만 / 큼의 적군 필드 유닛 중, 홀수 레 / 벨 유닛을 클라시에로 교체하고,",activated,,,enemy_field_unit_1,transform_card,target_count=아군 필드 연합국 유닛 수;filter=홀수 레벨;replace=클라시에,instant,medium,앞쪽 적 필드 유닛부터. rules 카드명은 글라시에로 표기되어 원문 불일치
-X06074,2,짝수레벨 유닛은 행동불능시킨다.,activated,,,enemy_field_unit_1,apply_status,status=행동불능;target_count=아군 필드 연합국 유닛 수;filter=짝수 레벨,n_turns:1,medium,앞쪽 적 필드 유닛부터
+X06073,1,"아군 필드 다크로어 소속 유닛1에 / 게 ""탈렌티움""아이템을 장착하고",activated,아군 필드 다크로어 소속 유닛1,,ally_field_unit_1,equip_card,card=탈렌티움,instant,high,
+X06073,2,"대상 유닛에게 이미 ""탈렌티움""이 / 장착된 경우 아군 필드와 핸드에 / 위치한 아이템 미장착 유닛1에게 / 각각 ""탈렌티움""을 장착시킨다.",activated,첫 대상 유닛에게 이미 탈렌티움이 장착된 경우,,other,equip_card,card=탈렌티움;scope=아군 필드/핸드 아이템 미장착 유닛;each=1,instant,low,대상 유닛이 이미 탈렌티움 장착 시. 각각의 대상 선택·장착 수 산정이 불명확
+X06074,1,"아군 필드 연합국 소속 유닛 수만 / 큼의 적군 필드 유닛 중, 홀수 레 / 벨 유닛을 클라시에로 교체하고,",activated,,,all_enemies,transform_card,target_count=아군 필드 연합국 유닛 수;filter=홀수 레벨;replace=클라시에,instant,medium,앞쪽 적 필드 유닛부터. rules 카드명은 글라시에로 표기되어 원문 불일치
+X06074,2,짝수레벨 유닛은 행동불능시킨다.,activated,,,all_enemies,apply_status,status=행동불능;target_count=아군 필드 연합국 유닛 수;filter=짝수 레벨,n_turns:1,medium,앞쪽 적 필드 유닛부터
 X06074,3,"아군 소각장 ""리니아의 / 세계""마법을 모두 제거하고",activated,,,ally_discard_pile,discard_card,card=리니아의세계;count=all,instant,high,발동 후 추가 효과
 X06074,4,제거 / 수만큼 다음턴 생성 무소울 증가.,activated,,,own_player,generate_soul,attribute=무;amount=제거한 리니아의세계 수;when=next_turn,n_turns:1,high,
 X06075,1,"""라이즈업"" 상태를 2턴간 추 / 가로 부여한다.",activated,,,ally_field_unit_1,apply_status,status=라이즈업;target_count=2;filter=연합국,n_turns:2,high,아군 필드 연합국 유닛1·2
@@ -21,7 +21,7 @@ X06076,3,2와,activated,,,ally_field_unit_2,deal_damage,damage_steps=교체한 �
 X06076,4,"적 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,damage_steps=교체한 카드 레벨;mode=방체 단계별,instant,medium,적 필드 유닛1
 X06076,5,2 / 에게 각각 방체 단계별 데미지.,activated,,,enemy_field_unit_2,deal_damage,damage_steps=교체한 카드 레벨;mode=방체 단계별,instant,medium,적 필드 유닛2
 X06077,1,"아군 필드 야수 종족 / 유닛 1을 적 필드 시크릿, 에픽, / 레전드 등급 유닛 1로 교체한다.",activated,,,ally_field_unit_1,transform_card,replace=적 필드 시크릿/에픽/레전드 등급 유닛1,instant,medium,아군 핸드/필드 유닛 전체 위치 소속 조건; 교체할 적 유닛 선택 기준 미확정
-X06077,2,"아군 핸드 ""마녀양성"", / ""역병의실험"",""마녀의실험"" 전체 / 의 레벨을 1 감소. (최소 2레벨)",activated,,,ally_hand_all,modify_level,filter=마녀양성/역병의실험/마녀의실험;level=-1;min_level=2,n_turns:1,medium,실패 분기. 지정 카드 전체
+X06077,2,"아군 핸드 ""마녀양성"", / ""역병의실험"",""마녀의실험"" 전체 / 의 레벨을 1 감소. (최소 2레벨)",activated,발동 실패,,ally_hand_all,modify_level,filter=마녀양성/역병의실험/마녀의실험;level=-1;min_level=2,n_turns:1,medium,실패 분기. 지정 카드 전체
 X06078,1,적 필드 맨 뒤 유닛1에게 아 / 군 필드 맨뒤 로그 소속 유닛 1의 / AP+1만큼 방체 단계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage_steps=아군 필드 맨뒤 로그 유닛 AP+1;mode=방체 단계별,instant,medium,아군 필드 유닛 전체 로그 소속 조건
 X06078,2,"아군 소각장 ""극적인탈 / 출"" 1 삭제후",activated,,,ally_discard_pile,discard_card,card=극적인탈출;count=1,instant,high,
 X06078,3,"아군 필드 다음 위 / 치에 ●레벨인 ""릭시아"" 1 소환.",activated,,,next_ally_field_unit,create_card,card=릭시아;level=●;count=1;position=다음 위치,instant,medium,●레벨의 의미·환산 미확정
