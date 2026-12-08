@@ -100,3 +100,12 @@
 - 승인 범위 전체 작업본 848행의 confidence: high 693, medium 143, low 12. other/unknown은 76/848(8.96%).
 - 미확정 산식·기호·소울 비용 해석은 임의 확정하지 않고 기존 review의 medium/low 상태로 보존한다.
 - GitHub 재조회 검증: 완료. main 변경 없음.
+
+
+## high-confidence ID 부분 통합 (2026-12-08)
+- X04360–X04459: high-only 71개 ID / 136행을 master에 추가.
+- X04460–X04559: high-only 74개 ID / 120행을 master에 추가.
+- 합계 145개 ID / 256행 추가. medium/low가 하나라도 포함된 ID는 해당 ID의 모든 행을 계속 보류했다.
+- master 최종 재조회: 7611행 / 2847개 effect_id. X04060–X04559 범위 포함은 471개 ID / 796행이며, 미통합은 29개 ID.
+- 승인 범위 500개 전체 confidence: high 693, medium 143, low 12. other/unknown 76/848(8.96%).
+- 기존 work/result/review 원본은 보존했고 main은 수정하지 않았다.
