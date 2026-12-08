@@ -2399,3 +2399,8 @@
 - 2개 ID / 2행을 master에 추가. 재조회 후 7620행 / 2852개 ID. 승인 범위 master 포함 476개 ID / 805행, 미통합 24개 ID.
 - 500개 범위 confidence: high 698, medium 138, low 12. other/unknown 76/848(8.96%).
 - source_span 두 행 교정 및 원문 대조 완료. main 읽기 전용.
+
+
+## X04517 target enum 보정 (2026-12-08)
+- X04517#2의 대상은 아군 핸드 전체 중 유닛이므로 target=ally_hand_all + filter=아군 핸드 유닛으로 수정했다. other로 회피하지 않고 기존 허용값을 사용.
+- work와 master 양쪽 행을 동일하게 수정하고 재조회 검증했다. X04460–X04559 other/unknown 16/164(9.76%), 10% 이하.
