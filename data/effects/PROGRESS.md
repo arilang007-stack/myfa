@@ -2372,3 +2372,14 @@
 - 500개 승인 범위 confidence: high 693, medium 143, low 12. other/unknown 76/848(8.96%).
 - 사용자 판단이 필요한 산식 부호·기호 T·소울 비용/레벨 관계·집계 범위 등은 임의 확정하지 않고 review 문서에 남겼다.
 - GitHub 저장 및 재조회 검증 완료. 이 1차 재심사는 완료로 처리한다. 다음 작업은 남은 174개 미통합 ID 중 사용자 규칙으로 더 해결 가능한 항목을 재심사한다.
+
+
+## X04360–X04559 high-only ID 정식 master 통합 (2026-12-08)
+- 두 work 배치의 200개 ID를 effect_id별로 묶어 재확인했다. 모든 행이 high인 ID만 선별하고, 한 행이라도 medium/low인 ID는 전체 행을 master에서 보류했다.
+- X04360–X04459: 71개 ID / 136행 추가.
+- X04460–X04559: 74개 ID / 120행 추가.
+- 합계 145개 ID / 256행을 effects_master.csv에 통합했다. 기존 master 키와 충돌 0.
+- master 재조회 후 7611행 / 2847개 ID. X04060–X04559 범위 master 포함 471개 ID / 796행, 미통합 29개 ID.
+- 미통합 29개 ID는 medium/low confidence가 남은 항목이며 사용자 확인 또는 추가 근거 없이 승격하지 않는다.
+- 500개 범위 confidence: high 693, medium 143, low 12. other/unknown 76/848(8.96%).
+- 작업본·검수 기록·기존 파일은 보존, main 읽기 전용.
