@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06020","1","아군소각장 NCS소울없는 유닛 1 / 다음위치 행불소환후 소환유닛 레 / 벨절반(내림)만큼 아군 백필드 무 / 속성아닌지형 가뭄든황무지 교체","activated","","","ally_field_unit_4","summon_rule","아군 소각장 NCS소울 없는 유닛1을 다음 위치에 행동불능 소환 후 레벨 절반 내림만큼 아군 백필드 무속성 아닌 지형을 가뭄든황무지로 교체","instant","medium","rules의 지형 교체 수 부족 시 소환 취소 조건은 후속 검수 대상으로 남김."
+"X06020","2","※ 발동시 아군 필드 듀얼카드 존 / 재하면 행동가능 소환. 소환 유닛","activated","","","ally_field_unit_4","summon_rule","아군 필드 듀얼카드 존재 시 소환 유닛을 행동가능으로 변경","instant","high","rules의 지형 교체 수 부족 시 소환 취소 조건은 후속 검수 대상으로 남김."
+"X06020","3","재하면 행동가능 소환. 소환 유닛 / AP/HP 적 필드 유닛 수만큼 증가","activated","","","ally_field_unit_4","modify_stats","소환 유닛 AP/HP를 적 필드 유닛 수만큼 증가","instant","high","rules의 지형 교체 수 부족 시 소환 취소 조건은 후속 검수 대상으로 남김."
