@@ -2328,3 +2328,13 @@
 - 검수 기록: `data/effects/review_X04360_X04459.md`; 감사 문서 `data/effects/audit_X04060_X04559_integrity.md` 갱신.
 - DB_INTEGRATION_PLAN 4장(미검수/불확실 데이터 master 미반영)에 따라 effects_master.csv에는 아직 넣지 않음. work 파일 보존.
 - 다음 재개 지점: 승인 범위 내 다음 배치 X04460–X04559. main 읽기 전용, 모든 작업은 chatgpt-workspace.
+
+
+## X04460–X04559 의미 검수 및 8개 필수 검사 (2026-12-08)
+- 임시 작업본: `data/effects/work_X04460_X04559.csv` (164행, 100개 ID, 전부 마법 카드).
+- 100개 카드의 효과문·능력_규칙설명·특수기술을 직접 대조하고 복합 동작을 분리했다. X04467, X04516, X04528 등 source_span/분기 오류를 수정했다.
+- 8개 검사 결과: (1) 헤더/12열 통과, (2) ID 누락 0·범위 밖 0, (3) trigger/target/operation 오류 0, (4) duration 오류 0, (5) source_span 원문 대조 오류 0, (6) 긴 원문 전체 복사 0·동일 ID span 중복 0, (7) other/unknown 16/164=9.76%, (8) 원문·규칙 설명·특수기술 의미 전수 대조 완료.
+- confidence: high 136행, medium 26행, low 2행. low: X04494#1, X04532#1. medium 항목 및 other 처리 사유는 review 문서에 전부 기록.
+- 검수 기록: `data/effects/review_X04460_X04559.md`; 통합 감사 `data/effects/audit_X04060_X04559_integrity.md` 최종 수치로 재작성.
+- DB_INTEGRATION_PLAN 4장에 따라 medium/low 미확정 행이 남은 이 배치는 effects_master.csv에 넣지 않았다. work 파일 보존.
+- 승인 범위 X04060–X04559의 작업본 작성 및 마지막 200개 의미 검수 완료. 다음 작업은 master 미포함 result ID 4개 및 medium/low 확인 후 통합이며, 신규 effect_id 범위는 사용자 추가 승인 전까지 확장하지 않는다.
