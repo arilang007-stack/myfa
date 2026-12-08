@@ -2346,3 +2346,12 @@
 - `effects_master.csv`에 4행을 추가했다. 이 범위의 master 포함은 296개 ID/489행에서 300개 ID/493행으로 증가했다(최종 재조회 검증 예정).
 - 새 공통 규칙: 지속기간 별도 지정이 없는 효과는 유닛·마법 구분 없이 사용한 턴에만 적용한다. 명시된 지속기간/영구 표기는 유지한다. 즉시 처리되는 일회성 동작은 instant로 둔다.
 - 다음 작업: master와 기존 result/work 전반에서 새 지속기간 기본 규칙과 충돌하는 duration을 식별하고, 우선 승인 범위 X04060–X04559 내 미통합 200개 ID의 보류 사유를 순차 재검토한다. 원문에 없는 지속기간을 임의로 만들지 않는다.
+
+
+## 공통 지속기간 기본값 소급 적용 (2026-12-08)
+- 사용자 확정: 별도 지속기간이 없는 효과는 유닛·마법 구분 없이 사용 턴까지만 적용한다. `MASTER_INSTRUCTIONS.md`, `effect_classification_guide.md`, `USER_CONFIRMED_RULES.md`에 반영했다.
+- 승인 범위 X04060–X04559의 기존 지속형 효과를 재검토했다. 3개 result 배치에서 164행, master에서 159행, 미통합 work에서 7행의 `persistent`를 `n_turns:1`로 수정했다. 결과 CSV와 master 간 중복·보류 행도 일치하도록 각각 수정했다.
+- X04476#1은 적군 핸드 마법 카드 수만큼 유지턴이 명시된 동적 지속 효과이므로 `persistent`를 유지하고 산식을 value에 보존했다.
+- 범위 결과 재검증: 848행/500개 ID, ID 누락 0, 12열 오류 0, effect_id+effect_no 중복 0, source_span 원문 불일치 0(줄바꿈/공백 정규화), duration 형식 오류 0, other/unknown 76/848=8.96%, confidence high 664 / medium 172 / low 12. 미지속기간 효과 중 persistent 잔존은 동적 X04476#1 1행뿐.
+- 현재 master 전체는 7,308행/2,676개 effect_id. 이 승인 범위에서 master 포함은 300개 ID/493행. master 전체에서 이번 범위 밖의 기존 persistent 943행은 새 공통 규칙에 따른 소급 검토가 남아 있다.
+- 다음 작업: 승인 범위 내 미통합 200개 ID(X04360–X04559)의 medium/low 항목을 재검토해 사용자 확정 규칙으로 해결 가능한 항목부터 master에 반영한다. 불확실한 항목만 사용자에게 묻는다.
