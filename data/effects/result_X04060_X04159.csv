@@ -121,7 +121,7 @@ X04123,1,펭귄메달을 장착한상태로 아군필드 다음 위치에 소환
 X04124,1,"아군 핸드 숲속성의 지형을모두 소각하고,",activated,,,own_player,discard_card,count=all;from=아군 핸드;filter=숲 속성 지형 카드,instant,high,아군 핸드의 숲 속성 지형 카드 전체 소각.
 X04124,2,"소각된 수만큼 아군필드 다음 위치에""트리언트"" 소환",activated,,,next_ally_field_unit,create_card,card=트리언트;count=소각한 숲 속성 지형 수;position=next,instant,high,소각한 지형 카드 수만큼 트리언트를 다음 위치에 소환.
 X04125,1,마주보는 적군 유닛 1의AP/HP는 1이 된다.,activated,아군 필드 숲속성 마법 유닛1과 마주보는 적군 유닛1,,enemy_field_unit_1,set_stats,ap=1;hp=1,n_turns:1,high,조건에 해당하는 적군 첫 번째 유닛의 AP와 HP만 1로 설정. 아군 숲속성 마법 유닛의 AP/HP는 변경하지 않음.
-X04126,1,아군필드 야수 유닛에게 하급생명회복상태를 무한턴으로 부여한다.,activated,,,all_allies,apply_status,status=하급생명회복,permanent,high,하급생명회복 상태는 HP+1. 무한턴은 영구 지속으로 처리.
+X04126,1,아군필드 야수 유닛에게 하급생명회복상태를 무한턴으로 부여한다.,activated,,,all_allies,apply_status,status=하급생명회복,persistent,high,하급생명회복 상태는 HP+1. 무한턴은 영구 지속으로 처리.
 X04127,1,아군 필드 유닛의 AP/HP가 증가된다.,activated,,,all_allies,modify_stats,ap=+아군 핸드 빈 공간 수;hp=+아군 핸드 빈 공간 수,n_turns:1,high,아군 핸드 빈 공간 수만큼 아군 필드 유닛 전체 AP와 HP 증가.
 X04128,1,아이템은 모두 아군 핸드 아이템 1로 교체된다.,activated,,,other,transform_card,target=아군·적군 필드의 아이템 장착 유닛;replacement=아군 핸드 아이템1,instant,medium,양 진영의 아이템 장착 유닛이 대상. 모든 아이템을 같은 아군 핸드 아이템 1로 교체하는 것으로 해석.
 X04129,1,"아군, 적군 필드에 아이템 미착용 유닛은 HP-2.",activated,,,other,modify_stats,hp=-2;target=아군·적군 필드의 아이템 미착용 유닛,n_turns:1,high,양 진영 필드에서 아이템을 장착하지 않은 유닛의 HP를 2 감소.
@@ -148,10 +148,10 @@ X04139,2,2 HP 데미지.,activated,,,enemy_field_unit_2,deal_damage,hp_damage=�
 X04139,3,아군 유닛 전체 AP+1,activated,,,all_allies,modify_stats,ap=+1,n_turns:1,high,아군 필드 유닛 전체 AP 1 증가.
 X04140,1,"적군 1,",activated,,,enemy_field_unit_1,modify_stats,ap=-아군 핸드 카드 수,n_turns:1,high,아군 핸드 카드 수만큼 적군 첫 번째 유닛 AP 감소.
 X04140,2,2는 아군 핸드 카드 수만큼 AP가 감소한다.,activated,,,enemy_field_unit_2,modify_stats,ap=-아군 핸드 카드 수,n_turns:1,high,아군 핸드 카드 수만큼 적군 두 번째 유닛 AP 감소.
-X04141,1,아이템의 공방체 수치,activated,아군 필드 아이템 장착 유닛,,all_allies,modify_stats,ap=+아이템 AP;dp=+아이템 DP;hp=+아이템 HP;apply_to=유닛 기본능력치,permanent,medium,아이템 수치를 유닛의 기본 능력치에 반영. 능력치 변경 관련 상태 보유 유닛도 기본능력치에 적용한 뒤 능력치 변경.
-X04141,2,코인 수,activated,아군 필드 아이템 장착 유닛,,all_allies,modify_coin,coin=+장착 아이템의 코인 수;filter=아이템 장착 유닛,permanent,high,장착 아이템의 코인 수를 유닛에 흡수.
-X04141,3,특수능력을 흡수하고,activated,아군 필드 아이템 장착 유닛,,all_allies,other,operation=장착 아이템의 특수능력을 유닛에게 흡수,permanent,medium,아이템 특수능력을 유닛 능력으로 흡수. 전용 흡수 operation이 없어 other.
-X04141,4,아이템 착용 가능 상태가 된다.,activated,아군 필드 아이템 장착 유닛,,all_allies,equip_rule,rule=아이템 착용 가능 상태,permanent,high,아이템 착용 가능 상태 부여.
+X04141,1,아이템의 공방체 수치,activated,아군 필드 아이템 장착 유닛,,all_allies,modify_stats,ap=+아이템 AP;dp=+아이템 DP;hp=+아이템 HP;apply_to=유닛 기본능력치,n_turns:1,medium,아이템 수치를 유닛의 기본 능력치에 반영. 능력치 변경 관련 상태 보유 유닛도 기본능력치에 적용한 뒤 능력치 변경.
+X04141,2,코인 수,activated,아군 필드 아이템 장착 유닛,,all_allies,modify_coin,coin=+장착 아이템의 코인 수;filter=아이템 장착 유닛,n_turns:1,high,장착 아이템의 코인 수를 유닛에 흡수.
+X04141,3,특수능력을 흡수하고,activated,아군 필드 아이템 장착 유닛,,all_allies,other,operation=장착 아이템의 특수능력을 유닛에게 흡수,n_turns:1,medium,아이템 특수능력을 유닛 능력으로 흡수. 전용 흡수 operation이 없어 other.
+X04141,4,아이템 착용 가능 상태가 된다.,activated,아군 필드 아이템 장착 유닛,,all_allies,equip_rule,rule=아이템 착용 가능 상태,n_turns:1,high,아이템 착용 가능 상태 부여.
 X04142,1,아군 필드 유닛 유지비 합으로 적군 유닛1에 데미지.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 유닛 유지비 합,instant,high,아군 필드 유닛의 유지비 합만큼 적군 첫 번째 유닛에 피해.
 X04142,2,아군 유닛 각자 유지비만큼 AP증가.,activated,,,all_allies,modify_stats,ap=+각 유닛 자신의 유지비,n_turns:1,high,아군 각 유닛의 AP를 자기 유지비만큼 증가.
 X04143,1,턴수를 HP로 나눈 나머지가 0인 적군 유닛은 파괴.,activated,현재 턴 수 mod 적군 유닛 HP=0,,all_enemies,destroy,selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체,instant,medium,조건을 만족하는 적군 필드 유닛 전체 파괴. HP가 0인 유닛의 나눗셈 처리 규칙은 별도 확인 필요.
