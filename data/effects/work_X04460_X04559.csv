@@ -1,3 +1,4 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X04460,1,아군 백필드 바닷속풍경 절반(내림) 아군 필드 맨 뒤에 폭풍우 카드를 소환,activated,,,last_ally_field_unit,create_card,card=폭풍우;count=floor(아군 백필드 바닷속풍경 수/2);position=맨 뒤,instant,high,바닷속풍경 수 절반 내림만큼 폭풍우 소환.
 X04460,2,소환수만큼 백필드 바닷속풍경을 파도지대로 교체.,activated,앞 단계 소환 수,,ally_backfield_terrain,transform_card,replacement=파도지대;count=앞 단계 소환 수;source=아군 백필드 바닷속풍경,instant,high,소환한 수만큼 바닷속풍경을 파도지대로 교체.
 X04461,1,적 필드 최고레벨 유닛1을 적 필드 마법 1로 교체.,activated,,,enemy_field_unit_1,transform_card,replacement=적 필드 마법1;target=적 필드 최고 레벨 유닛1,instant,medium,적 필드 최고 레벨 유닛을 적 필드 마법1로 교체. 마법의 세부 선택 기준 미상.
