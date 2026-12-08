@@ -7731,3 +7731,7 @@ X06049,3,2에게 각각 HP 데미 / 지를 준다.,activated,,,enemy_field_unit_
 X06049,4,"아군 핸드 빈 공간에 / ""파이어볼""을 1 생성한다.",activated,,,own_player,create_card,card=파이어볼;count=1;destination=아군 핸드 빈 공간,instant,high,실패 분기
 X06057,1,적 필드 유닛 전체의 기술을 영구 / 히 일반공격기술로 변경시키고,activated,,,all_enemies,replace_skill,skill=일반공격기술,permanent,high,
 X06057,2,변경된 유닛 전체 HP 1 감소.,activated,,,all_enemies,modify_stats,hp=-1,instant,high,앞 행에서 기술 변경된 유닛 전체
+X06079,1,"적 필드 유닛에게 / 순서대로 4,",activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_1,deal_damage,hp=4,instant,high,아군 핸드/필드 유닛 전체 드래곤 종족 조건
+X06079,2,"3,",activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_2,deal_damage,hp=3,instant,high,순서대로 두 번째 적 필드 유닛
+X06079,3,2 HP 데미지.,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,enemy_field_unit_3,deal_damage,hp=2,instant,high,순서대로 세 번째 적 필드 유닛
+X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,activated,아군 핸드/필드 유닛 전체 드래곤 종족,,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,permanent,high,발동 후 추가 효과
