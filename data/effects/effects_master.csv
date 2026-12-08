@@ -7725,3 +7725,9 @@ X05903,1,전체 AP/DP/HP를 영구히 1/0/1 수치로 변경한 후,activated,,,
 X05903,2,열사상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,status=열사상태,n_turns:3,high,
 X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
 X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,high,랜덤 속성으로 소환된 뮤즈에라토와 동일 속성인 적 필드 카드1 파괴; 원문 명시 및 앞쪽 우선 규칙 적용
+X06049,1,적 필드 3레벨이하 마법1 파괴 후,activated,,,slot_card,destroy,card_type=마법;level≤3;count=1,instant,high,실패: 적 필드에 3레벨 이하 마법 없음
+X06049,2,"적 / 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,hp=파괴한 마법 카드 레벨,instant,high,
+X06049,3,2에게 각각 HP 데미 / 지를 준다.,activated,,,enemy_field_unit_2,deal_damage,hp=파괴한 마법 카드 레벨,instant,high,
+X06049,4,"아군 핸드 빈 공간에 / ""파이어볼""을 1 생성한다.",activated,,,own_player,create_card,card=파이어볼;count=1;destination=아군 핸드 빈 공간,instant,high,실패 분기
+X06057,1,적 필드 유닛 전체의 기술을 영구 / 히 일반공격기술로 변경시키고,activated,,,all_enemies,replace_skill,skill=일반공격기술,permanent,high,
+X06057,2,변경된 유닛 전체 HP 1 감소.,activated,,,all_enemies,modify_stats,hp=-1,instant,high,앞 행에서 기술 변경된 유닛 전체
