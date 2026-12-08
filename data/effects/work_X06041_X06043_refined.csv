@@ -1,8 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X06041,1,"아군 핸드 또는 필드에 ""저주과"" 아이템 존재시",activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,remove_symbol,아이템을 장착하지 않은 최고 유지비 적 필드 유닛1의 기호 제거,permanent,medium,최고 유지비 동률 시 앞쪽 우선 규칙 적용 가능. 실제 선택 대상 조건을 포함.
-X06041,2,적 필드 아이템을 장착하지 않은 최고 유지비 보유 유닛1의 기호를 영구히 제거한 후,activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,equip_card,저주과,instant,medium,장착 대상은 앞 행에서 선택한 동일 유닛. 아이템 장착 효과.
-X06041,3,"""저주과"" 아이템을 장착시키고",activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,apply_status,status=행동불능,instant,medium,행동불능 적용. 원문에 별도 턴 수가 없으므로 사용 턴 기준.
-X06041,4,행동불능시킨다.,activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,none,,instant,low,앞선 작업 행과 결합된 문장 분절 검수 필요. 이 행은 중복 동작이 될 수 있어 최종 CSV 반영 보류.
+X06041,2,적 필드 아이템을 장착하지 않은 최고 유지비 보유 유닛1의 기호를 영구히 제거한 후,activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,equip_card,저주과,instant,medium,장착 대상은 앞 행에서 선택한 동일 유닛.
+X06041,3,"""저주과"" 아이템을 장착시키고",activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,apply_status,status=행동불능,instant,medium,행동불능 적용. 별도 턴 수가 없으므로 사용 턴 기준.
 X06042,1,아군 필드 HP가 7이하이고,activated,아군 필드 HP ≤ 7,,ally_field_unit_1,unknown,,instant,low,HP가 플레이어 LP인지 필드 유닛 HP 조건인지 원문만으로 특정 불가.
 X06042,2,아이템을 장착한 아티팩트 종족 유닛1에게 거대화 상태를 3턴간 부여.,activated,아군 필드 HP ≤ 7; 아이템 장착; 아티팩트 종족,,ally_field_unit_1,apply_status,status=거대화,n_turns:3,medium,"거대화 정의: 레벨+3, AP×2, HP×2. 상태 내부효과는 별도 파생행 보강 필요."
 X06043,1,적 필드 유닛 1에게 아군 필드 리자드 종족 유닛 중 최대 유지비를 가진 유닛1의 유지비x2 만큼 HP 데미지,activated,아군 필드 리자드 종족 유닛 존재,,enemy_field_unit_1,deal_damage,hp=아군 필드 리자드 최고 유지비 유닛 유지비×2,instant,medium,최고 유지비 동률 대상 선택은 앞쪽 우선 규칙 검토.
