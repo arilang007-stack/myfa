@@ -2441,3 +2441,13 @@
 - 합계 24개 ID / 60행을 `effects_master.csv`에 추가. 기존 키 충돌 0, 신규 키 중복 0.
 - master 저장 후 재조회: 7,684행 / 2,879개 고유 effect_id, 헤더 12열, effect_id+effect_no 중복 0, 최대 ID X05860. master SHA `126f62570686695f48cf039ed24722ee18698e88`.
 - 다음 신규 작업 지점: X05861 (원본 main X05881). main 읽기 전용.
+
+
+## X05861–X05880 신규 효과 분류 및 8개 검사 (2026-12-08)
+- 원본 main X05881–X05900을 작업 ID X05861–X05880으로 매핑해 20개 비인챈트(전부 마법) 효과를 분류했다.
+- 작업본: `data/effects/work_X05861_X05880.csv` (44개 동작 행, 20개 ID).
+- 8개 검사: (1) 헤더/12열 통과, (2) ID 20/20·누락 0·범위 밖 0, (3) enum 오류 0, (4) duration 오류 0, (5) source_span 원문 불일치 0, (6) 동일 ID span 중복 0·원문 전체 복사 0, (7) other/unknown 4/44=9.09%, (8) 효과문·능력_규칙설명·특수기술 의미 전수 대조 완료.
+- confidence: high 34 / medium 8 / low 2. 보류 ID: X05863, X05864, X05867, X05871, X05872, X05873. 상세 사유는 `session_log_20261208_X05861.md`.
+- medium/low 포함 ID는 정식 master에 넣지 않는다. high-only ID는 별도 통합 대조한다.
+- GitHub 저장·재조회 검증 완료. CSV SHA: `b38d49ebcd73c1a287f28a284c85d8176b4d04f5`.
+- 다음 신규 작업 지점: X05881 (원본 main X05901).
