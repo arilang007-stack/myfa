@@ -26,7 +26,8 @@ X06167,4,하여 아군 덱 맨 위에 재생성한다,activated,아군 핸드 �
 X06167,5,"3레벨이하 금속속 / 성 유닛1을 각각 ""메탈프릭S""로 / 교체하고,",activated,아군 핸드 금속속성 유닛 레벨≤3,,ally_hand_all,transform_card,to=메탈프릭S;scope=eligible_hand_metal_units,instant,medium,핸드 유닛 분기
 X06168,1,"아군 필드 맨 뒤 놀종족 유닛 1의 / 코인 수만큼 적 필드 유닛 1, 2의 / AP/HP를 감소시키고",activated,아군 필드 맨뒤 놀 종족 유닛1의 코인 수,,enemy_field_unit_1,modify_stats,ap=-ally_last_goblin_coin_count;hp=-ally_last_goblin_coin_count,n_turns:1,medium,
 X06168,2,2의 / AP/HP를 감소시키고,activated,아군 필드 맨뒤 놀 종족 유닛1의 코인 수,,enemy_field_unit_2,modify_stats,ap=-ally_last_goblin_coin_count;hp=-ally_last_goblin_coin_count,n_turns:1,medium,
-X06168,3,아군 필드 / 맨 뒤 놀종족 유닛 1의 AP/HP와 / 코인수치를 영구히 1 증가시킨다.,activated,아군 필드 맨뒤 놀 종족 유닛1,,last_ally_field_unit,modify_stats,ap=+1;hp=+1;coin=+1,permanent,medium,
+X06168,3,아군 필드 / 맨 뒤 놀종족 유닛 1의 AP/HP와,activated,아군 필드 맨뒤 놀 종족 유닛1,,last_ally_field_unit,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06168,4,코인수치를 영구히 1 증가시킨다.,activated,아군 필드 맨뒤 놀 종족 유닛1,,last_ally_field_unit,modify_coin,coin=+1,permanent,medium,놀종족 유닛1의 코인 수치 증가
 X06169,1,아군 필드 마법학교 소속 유닛1에 / 게 범인지목 기술을 영구 부여.,activated,아군 필드 마법학교 소속 유닛1,,ally_field_unit_1,grant_skill,skill=범인지목,permanent,medium,AP≥1 공격 시 상대 이름수≥레벨이면 마법학교 소속 변경 후 아군 빈 필드로 행동불능 이동
 X06169,2,"아군핸드에 ""수사진행"" / 또는 ""연기연습""이 존재하면 해당 / 카드 1을 ""탐정조수""로 교체한 후",activated,아군 핸드에 수사진행 또는 연기연습 존재,,ally_hand_card_one,transform_card,to=탐정조수;from=수사진행 OR 연기연습,instant,medium,
 X06169,3,적 필드 최고HP 유닛1의 HP를 1 / 로 변경하며,activated,앞 변환 성공,,enemy_field_unit_1,set_stats,hp=1;selection=highest_hp,n_turns:1,medium,
@@ -55,5 +56,5 @@ X06179,2,자 / 신의 핸드 빈공간만큼 증가시킨후,activated,적 핸�
 X06179,3,아군 핸드와 필 / 드의 스피릿 종족 유닛1의 유지비,activated,아군 필드 유닛 모두 스피릿 종족,,ally_hand_unit_one,modify_upkeep,upkeep=-1,permanent,medium,아군 핸드 스피릿 종족 유닛1 유지비 영구 감소
 X06179,4,필 / 드의 스피릿 종족 유닛1의 유지비 / 를 각각 1씩 영구히 감소시킨다.,activated,아군 필드 유닛 모두 스피릿 종족,,ally_field_unit_1,modify_upkeep,upkeep=-1,permanent,medium,아군 필드 스피릿 종족 유닛1 유지비 영구 감소
 X06179,5,하면 적 필드 카드 1을 소멸.,activated,증가 후 양 진영 남은 무소울 동일,,slot_card,destroy,target=enemy_field_card_one,instant,medium,
-X06180,1,아군 핸드와 필드에 위치한 유닛 / 중 자신의 이름수와 레벨이 일치 / 하는 유닛 수만큼의 적 필드 유닛 / AP/HP를 절반(내림)으로 변경.,activated,아군 핸드/필드 유닛 중 이름수=레벨인 유닛 수,,slot_unit,set_stats,ap=floor(current_ap/2);hp=floor(current_hp/2);count=matching_ally_unit_count,n_turns:1,medium,
+X06180,1,아군 핸드와 필드에 위치한 유닛 / 중 자신의 이름수와 레벨이 일치 / 하는 유닛 수만큼의 적 필드 유닛 / AP/HP를 절반(내림)으로 변경.,activated,아군 핸드/필드 유닛 중 이름수=레벨인 유닛 수,,slot_unit,set_stats,ap=floor(current_ap/2);hp=floor(current_hp/2);count=matching_ally_unit_count,n_turns:1,medium,이름수=레벨인 아군 핸드/필드 유닛 수만큼 적 필드 앞쪽부터 적용
 X06180,2,"아군 소각장에 ""의기투 / 합"" 있으면 아군 핸드 유닛1 레벨 / 을 이름수와 동일하게 영구 변경.",activated,아군 소각장 의기투합 존재,,ally_hand_unit_one,modify_level,level=set(card_name_length);soul_type=유소울,permanent,medium,변경된 레벨은 유소울로만 구성
