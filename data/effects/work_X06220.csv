@@ -1,0 +1,3 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06220","1","아군 필드 유닛이 모두 위나라 소 / 속이면 적 핸드 유닛 1의 HP수치 / 2배만큼 (최대12) 적 필드 유닛 1 / 부터 HP 단계별 데미지를 준다.","activated","","","enemy_field_unit_1","deal_damage","아군 필드 전원 위나라 소속이면 적 핸드 유닛1 HP×2(최대12)만큼 적 필드 유닛1부터 HP 단계별 데미지","instant","high","효과문 중심 분리. 아군 필드 전원 위나라 조건은 기본 효과에 적용."
+"X06220","2","※ 발동시 적 핸드에 유닛이 있고 / 데미지 수치가 6 이하면 ""헌제의 / 밀서""를 1레벨 감소시켜 아군 핸 / 드 빈공간에 재생성한다.","activated","","","ally_hand_card_one","modify_level","발동 시 적 핸드 유닛 존재하고 데미지 수치가 6 이하이면 헌제의밀서 레벨-1 후 아군 핸드 빈공간 재생성","instant","high","효과문 중심 분리. 아군 필드 전원 위나라 조건은 기본 효과에 적용."
