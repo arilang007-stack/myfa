@@ -1,6 +1,6 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X04160,1,아군 다음턴 소울 생성.,activated,,,own_player,generate_soul,type=적군 필드 유닛이 가진 유소울과 동일한 속성 소울;count=적군 필드 유닛의 유소울 수 합;when=next_turn,instant,medium,적군 필드 유닛이 가진 유소울의 종류와 수량을 기준으로 아군 다음 턴 소울 생성. 여러 속성 유소울의 개별 합산으로 해석.
-X04161,1,공격코인이 xC30이 된다.,activated,,,all_allies,modify_coin,attack_coin=xC30;filter=아군 빛 속성 유닛,persistent,low,xC30의 정확한 코인 표기/수치 의미가 원문만으로 해석되지 않아 표기를 그대로 보존.
+X04161,1,공격코인이 xC3이 된다.,activated,,,all_allies,modify_coin,attack_coin=xC3;filter=아군 빛 속성 유닛,n_turns:1,high,사용자 정정 원문은 xC3이며 공격코인 변경은 이번 턴에만 적용.
 X04162,1,"x코인이 있는 유닛의 코인률은 20%상승하고,",activated,아군 필드 빛속성 유닛 중 x코인 보유,,all_allies,modify_coin,coin_rate=+20%;filter=x코인 보유 빛 속성 유닛,persistent,high,조건에 맞는 아군 빛 속성 유닛의 코인 확률 20% 증가.
 X04162,2,적군 필드 x코인이 있는 유닛의 코인률은 20% 감소한다.,activated,적군 필드 x코인 보유 유닛,,all_enemies,modify_coin,coin_rate=-20%;filter=x코인 보유 유닛,persistent,high,x코인을 보유한 적군 필드 유닛의 코인 확률 20% 감소.
 X04163,1,랜덤한 드래곤종족 야수 유닛 1을,activated,,,next_ally_field_unit,create_card,card=random_dragon_beast;position=next;pool_limit=2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛,instant,high,특수 설명에 따라 2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛만 소환 후보.
