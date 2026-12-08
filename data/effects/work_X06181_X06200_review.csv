@@ -55,12 +55,10 @@ X06197,3,아군 필드 유닛이 모두 / 연합국 소속이면 교체시 추�
 X06198,1,아군 필드 연합국 소속 유닛 1과 / 적 필드 최고 HP 유닛의 HP 수치 / 를 서로 바꾸고,activated,아군 필드 연합국 유닛1; 적 필드 최고 HP 유닛,,ally_field_unit_1,swap_stats,"hp=swap(ally_field_unit_1,enemy_highest_hp_unit)",instant,medium,
 X06198,2,변경 전 아군 유 / 닛의 HP가 3 이하이면 HP를 교체 / 한 적필드 유닛의 소속을 크룩스 / 교국으로 영구 변경하여 적 필드 / 맨 앞으로 이동시킨다.,activated,교체 전 아군 유닛 HP≤3,,slot_unit,change_affiliation,affiliation=크룩스교국,permanent,medium,
 X06198,3,적 필드 / 맨 앞으로 이동시킨다.,activated,교체 전 아군 유닛 HP≤3,,slot_unit,move_card,destination=enemy_field_front,instant,medium,
-X06199,1,아군 적군 필드에 위치한 유닛 전 / 체의 기술을 일반공격으로 영구히 / 변경후,activated,아군·적군 필드 유닛 전체,,other,replace_skill,skill=일반공격,permanent,medium,양 진영 전체
-X06199,2,대상 유닛이 보유하고 있 / 는 모든 능력도 영구히 제거한다.,activated,아군·적군 필드 유닛 전체,,other,remove_ability,ability=all,permanent,medium,섀도우·상태부여 능력 포함; 이미 부여된 상태는 제거되지 않음
-X06199,3,아군 적군 필드에 위치한,activated,아군 필드 유닛 전체,,all_allies,replace_skill,skill=일반공격,permanent,medium,아군 진영
-X06199,4,유닛 전체의 기술을 일반공격으로 영구히 변경후,activated,적 필드 유닛 전체,,all_enemies,replace_skill,skill=일반공격,permanent,medium,적 진영
-X06199,5,대상 유닛이 보유하고 있 / 는 모든 능력도,activated,아군 필드 유닛 전체,,all_allies,remove_ability,ability=all,permanent,medium,이미 부여된 상태는 제거되지 않음
-X06199,6,영구히 제거한다.,activated,적 필드 유닛 전체,,all_enemies,remove_ability,ability=all,permanent,medium,이미 부여된 상태는 제거되지 않음
+X06199,1,아군 적군 필드에 위치한,activated,아군 필드 유닛 전체,,all_allies,replace_skill,skill=일반공격,permanent,medium,아군 진영
+X06199,2,유닛 전체의 기술을 일반공격으로 영구히 변경후,activated,적 필드 유닛 전체,,all_enemies,replace_skill,skill=일반공격,permanent,medium,적 진영
+X06199,3,대상 유닛이 보유하고 있 / 는 모든 능력도,activated,아군 필드 유닛 전체,,all_allies,remove_ability,ability=all,permanent,medium,이미 부여된 상태는 제거되지 않음
+X06199,4,영구히 제거한다.,activated,적 필드 유닛 전체,,all_enemies,remove_ability,ability=all,permanent,medium,이미 부여된 상태는 제거되지 않음
 X06200,1,"아군 필드 다음위치에 ""산타의썰 / 매""를 장착한 ""펭귄산타"" 1을 소 / 환한후",activated,아군 필드 다음 위치,,next_ally_field_unit,create_card,card=펭귄산타;position=next;equip=산타의썰매,instant,medium,
 X06200,2,아군 핸드의 유닛 또는 아 / 이템 1의 레벨을 영구히 2 감소.,activated,아군 핸드 유닛 또는 아이템1,,ally_hand_card_one,modify_level,level=-2;minimum=1,permanent,medium,유지비부터 감소
 X06200,3,"아군 핸드 카드 1이 ""성탄절선물""이면 ""마법눈사람"",",activated,아군 핸드 카드1=성탄절선물,,ally_hand_card_one,transform_card,to=마법눈사람;soul=NCS,instant,medium,
