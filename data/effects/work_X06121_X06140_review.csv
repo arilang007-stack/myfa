@@ -1,0 +1,71 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06121,1,"""뫼비우스의띠""로 교체",activated,아군 핸드 금속속성 아이템 1,,ally_hand_card_one,transform_card,to=뫼비우스의띠,instant,high,
+X06121,2,아군 소각장에 위치한 금속 / 속성 유닛 1을 아군 필드 맨 뒤에,activated,아군 소각장 금속속성 유닛 1,,ally_discard_pile,move_card,destination=last_ally_field_unit;action_state=ready,instant,medium,맨 뒤로 이동하며 행동가능 상태
+X06122,1,"""대협곡""을 최대 2개 / 까지 파괴한 후",activated,,,ally_backfield_terrain,destroy,card=대협곡;count=max_2,instant,high,
+X06122,2,파괴된 지형수만 / 큼의 적 필드 유닛을 소멸시키고,activated,파괴된 대협곡 수만큼,,all_enemies,destroy,count=destroyed_terrain_count;selection=front_to_back,instant,medium,파괴된 지형 수에 비례
+X06122,3,"아군 소각장에 위치한 ""데미라""1 / 을 아군 필드 맨 뒤에 행동가능으 / 로 이동시킨다.",activated,대협곡 1장 이상 파괴,,ally_discard_pile,move_card,card=데미라;destination=last_ally_field_unit;action_state=ready,instant,low,효과문 카드명 데미라와 능력 규칙설명 테미란 표기가 다름. 원문 이름을 유지
+X06123,1,"적필드 특수기술 보유유닛 1,2,3 / 의 모든 기호를 제거하고",activated,적 필드 특수기술 보유 유닛 1·2·3,,all_enemies,remove_symbol,symbol=all,n_turns:1,medium,대상은 특수기술 보유 유닛 1~3으로 제한
+X06123,2,"AP-2, / DP-1, HP-2",activated,적 필드 특수기술 보유 유닛 1·2·3,,all_enemies,modify_stats,ap=-2;dp=-1;hp=-2,n_turns:1,medium,
+X06123,3,해당 유닛에게 / 솔생성 기술 부여한다.,activated,적 필드 특수기술 보유 유닛 1·2·3,,all_enemies,grant_skill,skill=솔생성,permanent,medium,솔생성 기술 설명: AP 1 이상 공격 시 자신의 속성 소울 1개를 다음 턴에 추가
+X06124,1,"매료공격,기술간파,환상봉인,환상 / 제어,순환공격,석화공격 기술을 / 보유한 적 필드 유닛 전체에게 중 / 급망각상태를 2턴간 부여한 후",activated,열거된 6개 기술 중 하나 이상 보유,,all_enemies,apply_status,status=중급망각,n_turns:2,medium,"중급망각: 일반공격 기술 부여, -코인 1 증가, 나머지 코인 1 감소"
+X06124,2,상태 부여 수 절반(올림)만큼 해당 / 유닛의 AP/DP/HP를 감소시킨다.,activated,중급망각 부여 대상,,all_enemies,modify_stats,ap=-ceil(status_target_count/2);dp=-ceil(status_target_count/2);hp=-ceil(status_target_count/2),n_turns:1,low,상태 부여 수가 대상 유닛 수인지 별도 상태 수인지 산식 의미 확인 필요
+X06125,1,턴수가 13턴 미만이면 아군 소각 / 장에 묘지 지형을 4장 생성하고,activated,게임 턴<13,,ally_discard_pile,create_card,card=묘지;count=4,instant,medium,소각장 생성
+X06125,2,"턴수가 13턴이면 아군 백필드에 "" / 묘지"" 지형을 최대 4장까지 소환,",activated,게임 턴=13,,ally_backfield_terrain,create_card,"card=묘지;count=min(4,empty_terrain_slots)",instant,medium,"백필드 빈 슬롯 수만큼, 최대 4"
+X06125,3,턴수가 13턴 초과면 아군 핸드 빈 / 공간에 묘지 지형을 최대 4장까지 / 생성한다.,activated,게임 턴>13,,ally_empty_slot,create_card,"card=묘지;count=min(4,ally_hand_empty_slots);destination=ally_hand",instant,medium,"핸드 빈 공간 수만큼, 최대 4"
+X06126,1,아군 백필드 생성 유소울이 모두 / 불휴소울이면,activated,아군 백필드 지형의 생성 유소울이 모두 불속성,,own_player,none,condition=모든 백필드 생성 유소울 불속성,,low,특수기술은 모두 불이 아니면 발동하지 않는다고 명시
+X06126,2,적보유 LP의 1/3 / (내림)만큼 적 백필드 지형을 최 / 대 2장까지 파괴한다.,activated,모든 아군 백필드 생성 유소울이 불속성,,enemy_backfield_terrain,destroy,"count=min(2,floor(enemy_LP/3))",instant,medium,LP는 Land Point이며 라이프와 구별
+X06126,3,"실패시 아군 핸드 빈 공간에 ""용암동굴입구"" 1을 생성한다.",activated,파괴 효과 실패,,ally_empty_slot,create_card,card=용암동굴입구;count=1;destination=ally_hand,instant,low,실패의 정의 및 LP 부족/대상 부족 중 어느 경우인지 불명확
+X06127,1,적 핸드에 위치한 스페셜 등급 마 / 법 1을 아군 필드 다음 위치에 행 / 동가능으로 이동시킨다.,activated,적 핸드 스페셜 등급 마법 1,,enemy_hand_card_one,move_card,destination=next_ally_field_unit;action_state=ready,instant,medium,다음 위치 이동; 행동가능 상태
+X06127,2,실패시 다음턴 생성 물소울을 / 1 증가시킨다.,turn_start,직전 턴 환상출현 실패,,own_player,generate_soul,water_soul=+1,instant,medium,다음 턴 생성 물소울 +1
+X06128,1,"아군 소각장에 위치한 ""웜의분노"" / 를 1장 삭제하고",activated,,,ally_discard_pile,discard_card,card=웜의분노;count=1;from=아군 소각장,instant,high,
+X06128,2,적 필드 유닛 1,activated,,,enemy_field_unit_1,deal_damage,hp=4,instant,high,
+X06128,3,",2,",activated,,,enemy_field_unit_2,deal_damage,hp=4,instant,medium,두 번째 적 필드 유닛
+X06128,4,3에게 각각 HP 4 데미지.,activated,,,enemy_field_unit_3,deal_damage,hp=4,instant,medium,세 번째 적 필드 유닛
+X06128,5,아군 필드 그린웜성장 / 상태가 없는 최저레벨 웜종족 유 / 닛 1에게 그린웜성장 상태를 3턴 / 간 부여한다.,activated,아군 필드 웜 종족; 그린웜성장 상태 없음; 최저레벨,,ally_field_unit_1,apply_status,status=그린웜성장,n_turns:3,medium,"동률 대상은 앞쪽 우선; 상태 해제 시 포레스트웜 교체, 상태 턴수만큼(최대3) AP/HP 증가"
+X06129,1,적 소각장에 위치한 아이템을 턴 / 의 십의자리수+1 만큼 아군 핸드 / 빈공간에 NCS소울로 이동시킨다.,activated,적 소각장 아이템 존재,,enemy_discard_pile,move_card,count=turn_tens_digit+1;destination=ally_hand_empty_slot;soul=NCS,instant,medium,아이템을 NCS소울로 변환해 이동
+X06129,2,"적 소각장에 아이템이 없는 경 / 우 적 소각장에 영구 3레벨인 ""코 / 끼리전투탑"" 을 턴의 십의 자리수 / +1만큼 생성한다.",activated,적 소각장 아이템 없음,,enemy_discard_pile,create_card,card=코끼리전투탑;level=3;count=turn_tens_digit+1,permanent,medium,영구 3레벨
+X06130,1,"아군 필드에 자이언트 종족 유닛 / 존재시, 적 필드 최고레벨 유닛1 / 을 적 필드 맨 앞으로 이동시킨후",activated,아군 필드 자이언트 유닛 존재; 적 필드 최고레벨,,enemy_field_unit_1,move_card,destination=enemy_field_front;selection=highest_level;tie=frontmost,instant,medium,최고레벨 동률이면 앞쪽 우선
+X06130,2,이동한 유닛의 레벨 절반(올림)만 / 큼 아군 다음턴 생성 대지소울을 / 증가시킨다.,turn_start,직전 효과로 유닛 이동 성공,,own_player,generate_soul,earth_soul=+ceil(moved_unit_level/2),instant,medium,다음 턴 생성 대지소울
+X06131,1,아군 핸드/필드 유닛이 모두 마르 / 힐라 소속이면,activated,아군 핸드/필드 유닛 모두 마르힐라 소속,,own_player,none,condition=핸드·필드 유닛 모두 마르힐라,,medium,
+X06131,2,적 필드 유닛 전체 자신의 이름 수 - 레벨 수치만큼 각각 방체 단계별 데미지를 주고,activated,조건 충족,,all_enemies,deal_damage,damage=card_name_length-card_level;method=방체단계별,instant,low,이름수-레벨이 음수일 때 처리 방식 불명확
+X06131,3,이름 수와 레벨이 같은 유닛 전체 / 을 적 핸드 빈공간에 이동시킨다.,activated,적 필드 유닛 이름 글자수=레벨,,all_enemies,move_card,destination=enemy_hand_empty_slot,instant,medium,조건을 만족하는 모든 유닛 이동
+X06132,1,"적 필드 ""송편"" 아이템 장착 유닛 / 1을 파괴하고,",activated,적 필드 송편 장착 유닛 1,,enemy_field_unit_1,destroy,condition=equipped_item:송편,instant,medium,
+X06132,2,"아군 적군 필드 맨 / 뒤에 위치한 아이템 미장착 유닛1 / 에게 각각 ""송편"" 아이템을 장착.",activated,아군/적군 필드 맨 뒤 유닛이 아이템 미장착,,last_ally_field_unit,equip_card,card=송편,instant,medium,아군 맨 뒤 유닛
+X06132,3,"아군 적군 필드 맨 / 뒤에 위치한 아이템 미장착 유닛1 / 에게 각각 ""송편"" 아이템을 장착.",activated,아군/적군 필드 맨 뒤 유닛이 아이템 미장착,,last_enemy_field_unit,equip_card,card=송편,instant,medium,적군 맨 뒤 유닛
+X06132,4,"아군 핸드 빈공간이 3 / 이상이면 아군 덱위에 ""송편대접"" / 1 재생성.",activated,아군 핸드 빈공간≥3,,own_player,create_card,card=송편대접;count=1;destination=ally_deck_top,instant,low,유닛 파괴 시 레벨+1 문구의 적용 대상·시점 확인 필요
+X06133,1,"아군 필드 2레벨이상 유닛1을 ""달 / 토끼""로 교체하고,",activated,아군 필드 유닛 레벨≥2,,ally_field_unit_1,transform_card,to=달토끼,instant,medium,
+X06133,2,"아군 적군 백 / 필드 지형 1을 ""소원의달""로 교체",activated,,,ally_backfield_terrain,transform_card,to=소원의달,instant,medium,아군 백필드 지형 1
+X06133,3,"아군 적군 백 / 필드 지형 1을 ""소원의달""로 교체",activated,,,enemy_backfield_terrain,transform_card,to=소원의달,instant,medium,적군 백필드 지형 1
+X06134,1,아군 핸드/필드 유닛이 모두 네크 / 로멘서 소속이면,activated,아군 핸드/필드 유닛 모두 네크로멘서 소속; 아군 필드 유닛 1 이상,,own_player,none,condition=네크로멘서 소속 조건,,medium,
+X06134,2,"적 소각장 유닛1 / 을 아군 필드 맨뒤에 이동시킨후,",activated,조건 충족,,enemy_discard_pile,move_card,destination=last_ally_field_unit,instant,medium,
+X06134,3,이동 유닛의 유지비 절반(내림)만 / 큼 다음턴 아군 생성 무소울 증가,turn_start,유닛 이동 성공,,own_player,generate_soul,colorless_soul=+floor(moved_unit_upkeep/2),instant,low,이동 유닛 유지비 산정 기준 확인 필요
+X06134,4,이동 유닛의 유소울 절반(내림)만 / 큼 다음턴 적 생성 무소울 증가.,turn_start,유닛 이동 성공,,enemy_player,generate_soul,colorless_soul=+floor(moved_unit_soul/2),instant,low,유소울을 무소울 생성량으로 환산하는 산식
+X06134,5,암흑속성의 네크로멘서 소속으로 영구 변경,activated,이동한 유닛,,last_ally_field_unit,change_affiliation,attribute=암흑;affiliation=네크로멘서,permanent,medium,특수기술의 이동 유닛 영구 변경 규칙
+X06135,1,아군 핸드/필드 유닛이 모두 드래 / 곤 종족 유닛이고,activated,아군 핸드/필드 유닛 모두 드래곤 종족,,own_player,none,condition=핸드·필드 유닛 모두 드래곤,,medium,
+X06135,2,아군 필드에 난폭한비행 마법이 존재하지 않으면,activated,아군 필드에 이 마법을 제외한 난폭한비행 마법 없음,,own_player,none,condition=중복 마법 없음,,medium,특수기술 조건을 함께 적용
+X06135,3,적 필드 유닛 1에게 HP 8 데미지를 주고,activated,조건 충족,,enemy_field_unit_1,deal_damage,hp=8,instant,medium,
+X06135,4,적이 파괴되면 남은 데 / 미지를 적 필드 유닛 2에게 준다.,activated,적 필드 유닛1 파괴; 잔여 데미지>0,,enemy_field_unit_2,deal_damage,hp=remaining_damage_after_destroy,instant,low,잔여 데미지 계산 및 피해 단계는 실행 규칙으로 검증 필요
+X06136,1,아군 핸드/필드/소각장의 인어 / 의연주 카드 수 +2만큼(최대 4) / 의 유지턴을 가진 중급강화상태,activated,인어의연주 카드가 핸드/필드/소각장 중 하나 이상 존재,,ally_field_unit_1,apply_status,"status=중급강화;turns=min(mermaid_music_count+2,4)",n_turns:4,low,"유지턴 동적 산식, duration 필드는 상한값만 기록; 실제 계산은 value 참조"
+X06136,2,"아군 필드 머메이드 종족 유닛 / 1,2,3에게 부여한 후",activated,머메이드 종족 유닛 1·2·3; 인어의연주 존재,,ally_field_unit_2,apply_status,"status=중급강화;turns=min(mermaid_music_count+2,4)",n_turns:4,low,두 번째 대상
+X06136,3,"아군 필드 머메이드 종족 유닛 / 1,2,3에게 부여한 후",activated,머메이드 종족 유닛 1·2·3; 인어의연주 존재,,ally_field_unit_3,apply_status,"status=중급강화;turns=min(mermaid_music_count+2,4)",n_turns:4,low,세 번째 대상; target 허용값 확장 필요 여부 확인
+X06136,4,"아군 소각장에 위치한 ""인어의연주"" 1을 아군 / 덱 맨 위로 이동시킨다.",activated,인어의연주 카드 존재,,ally_discard_pile,move_card,card=인어의연주;destination=ally_deck_top,instant,medium,
+X06137,1,아군 필드 유닛이 모두 레인저 소 / 속이면,activated,아군 필드 유닛 모두 레인저; 필드 유닛 1 이상,,own_player,none,condition=모든 아군 필드 유닛 레인저,,medium,
+X06137,2,아군 필드 레인저 소속 유 / 닛 1과 적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,조건 충족,,ally_field_unit_1,destroy,selection=레인저 소속;count=1,instant,medium,아군 레인저 유닛
+X06137,3,적 필드 최고 HP 보유 유 / 닛 1을 함께 소멸시키고,activated,조건 충족,,enemy_field_unit_1,destroy,selection=highest_hp;tie=frontmost;count=1,instant,medium,적 최고 HP 유닛
+X06137,4,소멸된 / 유닛의 레벨 차이(절대값)가 2이 / 하면 아군 핸드 빈공간 1에,activated,소멸된 두 유닛 레벨 차이 절대값=2,,ally_empty_slot,create_card,card=가을의물든숲;count=1;destination=ally_hand,instant,high,사용자 확정 절댓값 규칙
+X06138,1,"아군 필드유닛 모두 크리처종족이 / 면 유지비 보유한 아군 필드 유닛 / 1,2에게 2차강화능력 영구 부여.",activated,아군 필드 유닛 모두 크리처; 대상 유닛 유지비 보유,,ally_field_unit_1,grant_skill,skill=2차강화능력,permanent,medium,소울코스트 시 해당 유닛의 속성 유소울 1과 무소울 1 생성
+X06138,2,"아군 필드유닛 모두 크리처종족이 / 면 유지비 보유한 아군 필드 유닛 / 1,2에게 2차강화능력 영구 부여.",activated,아군 필드 유닛 모두 크리처; 대상 유닛 유지비 보유,,ally_field_unit_2,grant_skill,skill=2차강화능력,permanent,medium,두 번째 대상
+X06138,3,"아군 핸드에 ""디페퍼스족쇄"" 없으면 소각장 ""디페퍼스족 / 쇄""1을 아군 핸드 빈공간에 이동시키고",activated,아군 핸드에 디페퍼스족쇄 없음,,ally_discard_pile,move_card,card=디페퍼스족쇄;destination=ally_hand_empty_slot,instant,medium,특수기술상 크리처 유닛이 없어도 디페퍼스 관련 효과는 발동
+X06138,4,"있으면 해당 아이템1의 / AP/HP 수치 영구+3, 기술 제거.",activated,아군 핸드에 디페퍼스족쇄 있음,,ally_hand_card_one,modify_stats,ap=+3;hp=+3,permanent,medium,핸드의 해당 아이템
+X06138,5,기술 제거.,activated,아군 핸드에 디페퍼스족쇄 있음,,ally_hand_card_one,remove_ability,ability=all_skills,permanent,medium,아이템 기술 제거
+X06139,1,아군 핸드/필드 유닛이 모두 비스트 종족이면,activated,아군 핸드/필드 유닛 모두 비스트,,own_player,none,condition=핸드·필드 유닛 모두 비스트,,medium,
+X06139,2,"아군 필드 비스트 유 / 닛 1,2에게 중급광폭화 상태를 2 / 턴간 부여한다.",activated,조건 충족,,ally_field_unit_1,apply_status,status=중급광폭화,n_turns:2,medium,킬 수에 따라 AP/HP 증가 및 광분공격 부여
+X06139,3,"아군 필드 비스트 유 / 닛 1,2에게 중급광폭화 상태를 2 / 턴간 부여한다.",activated,조건 충족,,ally_field_unit_2,apply_status,status=중급광폭화,n_turns:2,medium,두 번째 대상
+X06139,4,"아군 핸드 ""괴수포효"" 전체 레벨 1 감소.(최소 2레벨)",activated,발동 후; 앞의 효과가 발동하지 않아도 적용,,ally_hand_all,modify_level,card=괴수포효;level=-1;minimum=2,n_turns:1,medium,특수기술에 따라 선행 효과 성공 여부와 독립
+X06140,1,아군 핸드/필드 유닛이 모두 가드 / 소속이면,activated,아군 핸드/필드 유닛 모두 가드,,own_player,none,condition=핸드·필드 유닛 모두 가드,,medium,
+X06140,2,적 핸드 맨 뒤 유닛 1을 / NCS소울 가드소속으로 변경해,activated,조건 충족,,enemy_hand_unit_one,convert_soul,to=NCS,instant,medium,적 핸드 맨 뒤 유닛
+X06140,3,NCS소울 가드소속으로 변경해,activated,조건 충족,,enemy_hand_unit_one,change_affiliation,affiliation=가드,permanent,medium,소속 변경은 영구
+X06140,4,아군 핸드 유닛 1과 서로 교체하고,activated,조건 충족,,enemy_hand_unit_one,swap_stats,swap=적 핸드 맨뒤 유닛;with=아군 핸드 유닛1,instant,low,서로 교체는 카드 이동/교환 전용 operation 후보; swap_stats는 의미가 달라 재검토 필요
+X06140,5,"아군 핸드로 교체된 유닛의 이름 / 수만큼 아군 필드 가드 소속 유닛 / 1,2의 AP/HP를 각각 증가시킨다.",activated,교체 성공,,ally_field_unit_1,modify_stats,ap=+moved_unit_name_length;hp=+moved_unit_name_length,n_turns:1,medium,첫 번째 아군 가드 유닛
+X06140,6,"아군 핸드로 교체된 유닛의 이름 / 수만큼 아군 필드 가드 소속 유닛 / 1,2의 AP/HP를 각각 증가시킨다.",activated,교체 성공,,ally_field_unit_2,modify_stats,ap=+moved_unit_name_length;hp=+moved_unit_name_length,n_turns:1,medium,두 번째 아군 가드 유닛
+X06140,7,실패시 다음턴 아군 빛소울+1,turn_start,직전 발동 실패,,own_player,generate_soul,light_soul=+1,instant,low,실패 조건의 정확한 판정 불명확
