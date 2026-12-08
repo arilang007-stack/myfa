@@ -2605,3 +2605,11 @@
 
 - 정밀 검수 후 Master 통합: 모든 행이 high인 X06049(4행), X06057(2행)만 `effects_master.csv`에 추가. medium/low가 포함된 나머지 18개 ID는 통째로 보류. 고유 키 충돌 0, 기존 master 중복 0.
 - Master 저장 후 재조회: 7732행 / 2901개 고유 effect_id / effect_id+effect_no 중복 0 / 12열 오류 0. 새로 통합한 ID 2개·6행 확인. SHA `0636b0b09174aaed76c61b6029ef8b008c03f779`.
+
+
+## X06061–X06070 정밀 분류 및 8개 검사 (2026-12-08)
+- 원본 main X06081–X06090, 작업 ID X06061–X06070. 카드 종류 10/10 마법.
+- 작업본 `data/effects/work_X06061_X06070_refined.csv`: 30행 / 10 IDs. 저장 후 재조회 SHA `eb8bbf69b103a63890e1ce61754ec9e2c4362de1`.
+- 검사 1–7 통과: 헤더/12열 오류 0, ID 누락·초과 0, enum 오류 0, duration 오류 0, source_span 불일치 0, 원문 전체 복사 0, 동일 ID 중복 span 0, other/unknown 2/30=6.67%.
+- 검사 8 수동 의미 검수 완료: 효과문·rules·special을 카드별 시나리오로 대조. confidence high 11 / medium 18 / low 1. 세부 테스트 및 미확정 사항은 `session_log_20261208_X06061.md`.
+- 모든 ID에 medium/low가 남아 Master 미통합. 다음 작업 ID X06071.
