@@ -1,0 +1,3 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06170","1","아군 백필드 생성 유소울이 모두 / 암흑이고 아군 남은 무소울 홀짝 / 과 적 핸드 유닛1 레벨의 홀짝이 / 다른 경우 아군 라이프를 2 증가.","activated","","","own_player","modify_lp","아군 백필드 생성 유소울이 모두 암흑이고 아군 남은 무소울 홀짝이 적 핸드 유닛1 레벨 홀짝과 다르면 아군 LP+2","instant","high","실패 분기 조건은 rules에 따라 홀짝 일치 또는 적 핸드 유닛 부재."
+"X06170","2","※ 실패시 아군 필드 맨 뒤에 ""조 / 커의조롱""1을 행동불능으로 소환.","activated","","","ally_field_unit_4","summon_rule","실패 시 아군 필드 맨뒤에 조커의조롱1 행동불능 소환","instant","high","실패 분기 조건은 rules에 따라 홀짝 일치 또는 적 핸드 유닛 부재."
