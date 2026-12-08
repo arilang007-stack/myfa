@@ -1,0 +1,5 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06110","1","아군 백필드 지형1 랜덤한 에카마 / 엘 지형 교체 후, 교체 지형과 속","activated","","","ally_backfield_terrain","transform_card","아군 백필드 지형1을 랜덤 에카마엘 지형으로 교체","instant","high","효과문과 rules의 상태별 수치를 분리해 기록."
+"X06110","2","엘 지형 교체 후, 교체 지형과 속 / 성이 동일한 아군 유닛1 상급스트 / 랭스, 중급강화 3턴 부여, 속성이 / 다른 아군 전체 중급강화 3턴부여","activated","","","ally_field_unit_1","apply_status","교체 지형과 속성이 같은 아군 유닛1에 상급스트랭스 및 중급강화 3턴 부여","n_turns:3","high","효과문과 rules의 상태별 수치를 분리해 기록."
+"X06110","3","랭스, 중급강화 3턴 부여, 속성이 / 다른 아군 전체 중급강화 3턴부여","activated","","","all_allies","apply_status","교체 지형과 속성이 다른 아군 전체에 중급강화 3턴 부여","n_turns:3","high","효과문과 rules의 상태별 수치를 분리해 기록."
+"X06110","4","※ 발동 후 아군 필드에 빛소울이 / 포함된 듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1 증가시킨다.","activated","","","ally_field_unit_1","modify_stats","발동 후 아군 필드 빛소울 포함 듀얼 유닛1 및 듀얼 아이템1 AP/HP 영구 +1","permanent","high","효과문과 rules의 상태별 수치를 분리해 기록."
