@@ -2602,3 +2602,6 @@
 - 다음: 20개 전체의 rules/special 파생 효과와 성공·실패 경계 시나리오를 다시 대조하고, 통과 전까지 Master에 반영하지 않는다.
 
 - X06047 source_span 재보정: 서로 떨어진 문구를 한 span으로 합치지 않고, 소환 위치 근거는 연속 원문 구절 `아군 필드 다음 위치에`로 한정. 전체 재검사: 53행/20 IDs, 12열 오류 0, ID 누락·초과 0, enum 오류 0, duration 오류 0, source_span 불일치 0, 원문 전체 복사 0, 중복 span 0, other/unknown 5/53=9.43%. 저장·재조회 SHA `9751bda5301572e03e410504e0b0c42ef44373df`.
+
+- 정밀 검수 후 Master 통합: 모든 행이 high인 X06049(4행), X06057(2행)만 `effects_master.csv`에 추가. medium/low가 포함된 나머지 18개 ID는 통째로 보류. 고유 키 충돌 0, 기존 master 중복 0.
+- Master 저장 후 재조회: 7732행 / 2901개 고유 effect_id / effect_id+effect_no 중복 0 / 12열 오류 0. 새로 통합한 ID 2개·6행 확인. SHA `0636b0b09174aaed76c61b6029ef8b008c03f779`.
