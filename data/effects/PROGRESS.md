@@ -2545,3 +2545,12 @@
 - 작업 브랜치 `chatgpt-workspace`만 수정했다. `main`은 수정·병합하지 않았다.
 - 상세 파일 목록은 `data/effects/work_X05921_X05940.csv`부터 `data/effects/work_X06220.csv`까지 49개 파일을 기준으로 한다.
 - 다음 단계: 300개 범위의 medium/low 및 규칙 파생효과 재검수. 새 300개 범위로 넘어가기 전에 현재 300개를 실행 규칙 수준으로 보강한다.
+
+
+## X05981–X06000 효과문 1차 원자화 저장 (2026-12-08)
+- 원본 ID X06001–X06020, 작업 ID X05981–X06000: 20/20개 확인.
+- 작업 파일 `data/effects/work_X05981_X06000.csv`: 44행. 저장 후 재조회 SHA 138344b727e6676d6a6f6c6cf75533f3e182bd9c.
+- 검증: CSV 12열, ID 20개, trigger/target/operation enum 오류 0, duration 오류 0, 동일 ID source_span 중복 0. X05986은 kill 증가와 상태 부여를 별도 원문 구절로 재분절했다.
+- confidence: high 32 / medium 12 / low 0; other/unknown 0/44.
+- 규칙 설명에 있는 상태 정의·파생 기술·소환 후속효과의 완전 분리는 미완료. 의미 전수검수 완료로 보지 않으며 master 미통합.
+- 다음 작업 ID: X06001–X06020 (원본 X06021–X06040).
