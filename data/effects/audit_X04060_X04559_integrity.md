@@ -116,3 +116,10 @@
 - master 재조회 후: 7618행 / 2850개 ID. X04060–X04559 범위 포함 474개 ID / 803행, 미통합 26개 ID.
 - 500개 범위 confidence: high 696, medium 140, low 12. other/unknown 76/848(8.96%).
 - 사용자 판단이 필요한 항목은 기존 medium/low로 유지했다. main 변경 없음.
+
+
+## 미통합 항목 재심사 3차 (2026-12-08)
+- X04390, X04431의 조건 및 대상 해석을 원문 문장 구조와 대상 순서 규칙으로 확정해 2개 ID / 2행을 master에 추가했다.
+- master 재조회 후: 7620행 / 2852개 effect_id. X04060–X04559 범위 포함 476개 ID / 805행, 미통합 24개 ID.
+- 500개 범위 confidence: high 698, medium 138, low 12. other/unknown 76/848(8.96%).
+- main 변경 없음.
