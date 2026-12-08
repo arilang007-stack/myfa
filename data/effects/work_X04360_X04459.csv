@@ -2,17 +2,17 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 X04360,1,아군 적군 필드 유닛의 합이 3이하면 전체 행동불능,activated,아군·적군 필드 유닛 수 합≤3,,other,apply_status,status=행동불능;target=양 진영 필드 유닛 전체,n_turns:1,high,양 진영 필드 유닛 전체가 대상. 현재 target 허용값에 양 진영 전체가 없어 other로 보존.
 X04361,1,적 필드 장비 유닛 1 파괴.,activated,아군 필드 야수 유닛 수>적군 필드 장비 유닛 수,,enemy_field_unit_1,destroy,filter=장비 능력 유닛,instant,high,아군 필드 야수 유닛 수가 적군 장비 유닛 수보다 많으면 적군 필드 장비 유닛1 파괴.
 X04362,1,공체가 같은 유닛 1 파괴.,activated,적군 필드 유닛 중 AP=HP인 유닛,,enemy_field_unit_1,destroy,selection=AP와 HP가 같은 적군 필드 유닛 1,instant,high,적군 필드 유닛1의 AP와 HP가 같으면 파괴.
-X04363,1,핸드카드1의 레벨을 교체.,activated,아군·적군 핸드 카드1이 지형이 아님,,other,modify_level,swap_level=아군 핸드 카드1↔적군 핸드 카드1,persistent,high,아군과 적군 핸드의 첫 비지형 카드 레벨을 서로 교환.
-X04363,2,소울은 모두 유소울.,activated,,,other,convert_soul,target=앞 단계에서 교환한 양쪽 핸드 카드;neutral_soul=colored_soul,persistent,high,앞 단계에서 교환한 양쪽 핸드 카드의 무소울을 해당 카드 속성 유소울로 변경.
+X04363,1,핸드카드1의 레벨을 교체.,activated,아군·적군 핸드 카드1이 지형이 아님,,other,modify_level,swap_level=아군 핸드 카드1↔적군 핸드 카드1,n_turns:1,high,아군과 적군 핸드의 첫 비지형 카드 레벨을 서로 교환.
+X04363,2,소울은 모두 유소울.,activated,,,other,convert_soul,target=앞 단계에서 교환한 양쪽 핸드 카드;neutral_soul=colored_soul,n_turns:1,high,앞 단계에서 교환한 양쪽 핸드 카드의 무소울을 해당 카드 속성 유소울로 변경.
 X04364,1,"적 핸드 마법카드 전체, 적 덱 맨 밑으로 이동,",activated,,,enemy_player,move_card,target=적군 핸드 마법 카드 전체;destination=적군 덱 맨 아래,instant,high,적군 핸드 마법 카드 전체를 적군 덱 맨 아래로 이동.
 X04364,2,"아군 핸드 마법카드 전체, 아군 덱 맨 위로 이동.",activated,,,own_player,move_card,target=아군 핸드 마법 카드 전체;destination=아군 덱 맨 위,instant,high,아군 핸드 마법 카드 전체를 아군 덱 맨 위로 이동.
 X04365,1,적 필드 유닛 전체 HP 데미지.,activated,,,all_enemies,deal_damage,hp_damage=아군 필드 최고 DP 절댓값-적군 필드 최고 DP 절댓값,instant,medium,아군 최고 DP 절댓값에서 적군 최고 DP 절댓값을 뺀 차이만큼 적군 필드 유닛 전체 HP 피해. 음수 결과 처리 미확정.
-X04366,1,"AP는 모두 9로 증가하고,",activated,,,all_enemies,set_stats,ap=9;target=적군 필드 AP 최고 유닛,persistent,high,적군 필드 AP가 가장 높은 유닛의 AP를 9로 설정.
-X04366,2,증가치만큼 해당 유닛을 제외한 적 필드유닛 전체 공방체 단계별 감소.,activated,앞 단계에서 증가한 AP 수치=9-기존 AP,,all_enemies,modify_stats,ap/dp/hp=-(9-기존 AP);exclude=앞 단계 대상,persistent,medium,AP 증가량만큼 해당 유닛을 제외한 적군 필드 유닛 전체 AP/DP/HP 감소.
+X04366,1,"AP는 모두 9로 증가하고,",activated,,,all_enemies,set_stats,ap=9;target=적군 필드 AP 최고 유닛,n_turns:1,high,적군 필드 AP가 가장 높은 유닛의 AP를 9로 설정.
+X04366,2,증가치만큼 해당 유닛을 제외한 적 필드유닛 전체 공방체 단계별 감소.,activated,앞 단계에서 증가한 AP 수치=9-기존 AP,,all_enemies,modify_stats,ap/dp/hp=-(9-기존 AP);exclude=앞 단계 대상,n_turns:1,medium,AP 증가량만큼 해당 유닛을 제외한 적군 필드 유닛 전체 AP/DP/HP 감소.
 X04367,1,적 필드 유닛 1부터 방체 단계별 데미지(-AP는=0),activated,,,enemy_field_unit_1,deal_damage,"damage=max(아군 필드 맨 뒤 유닛 AP-적군 필드 맨 앞 유닛 AP,0);order=DP→HP;start=적군1",instant,high,아군 필드 맨 뒤 유닛 AP에서 적군 필드 맨 앞 유닛 AP를 뺀 값만큼 적군 첫 번째부터 방체 단계 피해. 음수는 0.
-X04368,1,HP의 1/2(내림)로 공방이 감소한다.,activated,,,all_enemies,modify_stats,ap=-floor(각 대상 HP/2);dp=-floor(각 대상 HP/2),persistent,high,적군 필드 유닛 각각의 AP와 DP를 자기 HP의 절반(내림)만큼 감소.
-X04369,1,아군 핸드+필드 장비 유닛수만큼 AP 감소,activated,,,enemy_field_unit_3,modify_stats,ap=-(아군 핸드+필드 장비 유닛 수);target=적군 필드 유닛1·2·3,persistent,high,적군 필드 유닛1·2·3의 AP를 아군 핸드+필드 장비 유닛 수만큼 감소.
-X04369,2,아군 핸드+필드 마법 유닛수만큼 DP 감소.,activated,,,enemy_field_unit_3,modify_stats,dp=-(아군 핸드+필드 마법 유닛 수);target=적군 필드 유닛1·2·3,persistent,high,적군 필드 유닛1·2·3의 DP를 아군 핸드+필드 마법 유닛 수만큼 감소.
+X04368,1,HP의 1/2(내림)로 공방이 감소한다.,activated,,,all_enemies,modify_stats,ap=-floor(각 대상 HP/2);dp=-floor(각 대상 HP/2),n_turns:1,high,적군 필드 유닛 각각의 AP와 DP를 자기 HP의 절반(내림)만큼 감소.
+X04369,1,아군 핸드+필드 장비 유닛수만큼 AP 감소,activated,,,enemy_field_unit_3,modify_stats,ap=-(아군 핸드+필드 장비 유닛 수);target=적군 필드 유닛1·2·3,n_turns:1,high,적군 필드 유닛1·2·3의 AP를 아군 핸드+필드 장비 유닛 수만큼 감소.
+X04369,2,아군 핸드+필드 마법 유닛수만큼 DP 감소.,activated,,,enemy_field_unit_3,modify_stats,dp=-(아군 핸드+필드 마법 유닛 수);target=적군 필드 유닛1·2·3,n_turns:1,high,적군 필드 유닛1·2·3의 DP를 아군 핸드+필드 마법 유닛 수만큼 감소.
 X04370,1,코인 수 차로 적 필드 유닛 전체 방체 단계별 데미지.,activated,,,all_enemies,deal_damage,damage=아군 필드 최고 코인 수-아군 필드 최저 코인 수;order=DP→HP,instant,high,아군 필드 코인 수 최댓값과 최솟값의 차이만큼 적군 필드 유닛 전체에 방체 단계 피해.
 X04371,1,아군 백필드 바위지대 수만큼 물리데미지.,activated,적군 필드 유닛 AP+DP≤HP,,all_enemies,deal_damage,damage=아군 백필드 바위지대 수;damage_type=물리;filter=AP+DP≤HP,instant,high,AP와 DP 합이 HP 이하인 적군 필드 유닛에게 아군 백필드 바위지대 수만큼 물리 피해.
 X04372,1,그 차이만큼 적 유닛에게 방체단계별 데미지를 준다.,activated,,,all_enemies,deal_damage,damage=abs(아군 필드 빛 유닛의 빛 유소울 수-대응 적군 필드 유닛 DP);order=DP→HP;matching=slot_1_to_1,instant,medium,아군 필드 빛 유닛의 빛 유소울 수와 대응 슬롯 적군 유닛 DP를 1:1 비교. 차이의 부호 처리와 대상 슬롯 불일치는 보류.
