@@ -7,7 +7,7 @@ X05882,1,적 필드 유닛 전체 HP 1 데미지.,activated,,,all_enemies,deal_d
 X05882,2,마법1을 삭제한후,activated,,,ally_discard_pile,discard_card,count=1;card=파이어볼,instant,high,
 X05882,3,아군 필드 다음 위치에,activated,,,next_ally_field_unit,create_card,card=파이어볼;type=마법,instant,high,다음 위치 소환
 X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
-X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,medium,
+X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,high,랜덤 속성으로 소환된 뮤즈에라토와 동일 속성인 적 필드 카드1 파괴; 원문 명시 및 앞쪽 우선 규칙 적용
 X05884,1,적 핸드 맨뒤 유닛1을,activated,,,enemy_hand_unit_one,transform_card,to=마법개구리;cost=NCS,instant,high,
 X05884,2,[장비/마법]능력이면,activated,교체 전 유닛 능력=장비/마법,,next_ally_field_unit,create_card,card=통나무함정;count=남은 무소울,instant,medium,다음 위치 소환
 X05884,3,[야수/만능]능력이면,activated,교체 전 유닛 능력=야수/만능,,next_ally_field_unit,create_card,card=함정;count=남은 무소울,instant,medium,다음 위치 소환
