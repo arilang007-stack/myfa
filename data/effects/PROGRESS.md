@@ -2757,3 +2757,11 @@
 - Master 반영 후 7739행, 12열 오류 0, 중복 key 0, X06216 행 1.
 - 상세 감사: `data/effects/audit_X06201_X06220_round1.md`.
 - 승인 범위 X06041–X06240 중 신규/재검수 진행 180/200개. 다음 작업 ID X06221 (원문 main X06241). main 읽기 전용.
+
+## X06221–X06240 원자 효과 검토 및 200개 범위 완료 (2026-12-09)
+- 원문 main X06241–X06260, 작업 ID X06221–X06240. 카드 종류 마법 20/20.
+- 작업본 `data/effects/work_X06221_X06240_review.csv`: 60행 / 20 IDs.
+- 8개 검사: 헤더 정확, 12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 60/60·전체 원문 복사 0·동일 ID 중복 span 0, other/unknown 2/60=3.33%, 의미 전수 대조 완료.
+- confidence medium 57 / low 3 / high 0. Master 통합 0행.
+- 상세 감사: `data/effects/audit_X06221_X06240_round1.md`.
+- 사용자 승인 200개 범위 X06041–X06240 전체 200/200개 완료. Master 상태: 7739행, 12열 오류 0, 중복 key 0. high-only ID만 단계별로 통합했으며 미확정 효과는 작업본에 보류.
