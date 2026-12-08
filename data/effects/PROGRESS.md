@@ -2295,3 +2295,16 @@
 - 예외/저신뢰: X04464 HP 수치를 적 유닛 공방체 전체에 적용하는 해석, X04494 차이값이 음수일 때 처리, X04520 AP 증가량의 부호, X04532의 '4인 수' 대상 필드, X04538 종족·소속 수 집계 방식 등은 confidence를 낮추거나 note에 불명확성을 남김.
 - 주의: 이 파일은 실행 DB 초안이며, 효과 실행 의미 검수와 DB_INTEGRATION_PLAN의 9장 8개 필수 검사를 통과하기 전 정식 master/result에 병합하지 않는다.
 - 다음 작업 지점: X04560 이후 원본 ID 범위 확인. 승인된 500개 묶음 X04060–X04559는 이로써 작업본 생성이 끝났으며, 이후에는 해당 범위 통합 검수·예외 정리 진행.
+
+
+## X04060–X04559 통합 무결성 1차 감사 (2026-12-08)
+- 감사 문서: data/effects/audit_X04060_X04559_integrity.md
+- 원본 main effects_unique.csv 기준 승인 ID 500/500, 카드 종류 마법 500/500.
+- 기존 result/work 5개 파일: 총 846행, 500개 ID 누락 0, 12열 오류 0, effect_id+effect_no 중복 0, effect_no 순번 오류 0.
+- source_span 엄격 대조(원문에서 줄바꿈 구분자 ` / `만 제거, 일반 공백은 보존) 결과 240행 불일치. 기존 result 3개 배치 20행, work 초안 2개 배치 220행.
+- source_span 원문 전체 복사(35자 초과) 5행, 동일 ID 내 중복 source_span 5개 그룹, duration 형식 오류 1행(X04476#1: n_turns:variable).
+- other/unknown 포함 47/846행(5.56%), low confidence 12행.
+- X04430#1 source_span의 OCR 줄바꿈 결합 오류를 원문 기준으로 수정. work_X04360_X04459.csv 재조회 확인. 커밋 a24bd17ea1a28a2d9acd7de8260193cb617be1b1.
+- master는 500개 중 296개 ID/489행 포함. 기존 result 배치 중 master 미포함 ID는 X04067, X04100, X04161, X04270. X04360–X04559의 200개 ID는 아직 work 초안 상태로 master 미반영.
+- 의미 전수 검토(마스터 지시서 9장 8번)는 두 work 배치에 대해 완료 증거가 없고, strict source_span/동일 span/duration 검사도 미통과이므로 정식 통합 보류.
+- 다음 작업: 원문 불일치 span 및 중복 span을 동작별로 교정하고, X04476 동적 유지턴 duration을 임의 수치로 바꾸지 않고 해결한 뒤 각 100개 배치별 8개 검사를 재실행. main 읽기 전용 유지.
