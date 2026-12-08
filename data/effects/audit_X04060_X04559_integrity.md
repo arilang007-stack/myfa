@@ -123,3 +123,8 @@
 - master 재조회 후: 7620행 / 2852개 effect_id. X04060–X04559 범위 포함 476개 ID / 805행, 미통합 24개 ID.
 - 500개 범위 confidence: high 698, medium 138, low 12. other/unknown 76/848(8.96%).
 - main 변경 없음.
+
+
+## target enum 보정 후 재검증 (2026-12-08)
+- X04517#2의 target을 other에서 ally_hand_all로 바꾸고 유닛 필터를 value에 명시했다. 대상 의미는 동일하며 허용 enum을 우선 적용했다.
+- X04460–X04559 other/unknown은 16/164(9.76%)로 10% 이하를 회복했다. master의 해당 행도 동일하게 수정했다.
