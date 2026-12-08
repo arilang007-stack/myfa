@@ -2613,3 +2613,11 @@
 - 검사 1–7 통과: 헤더/12열 오류 0, ID 누락·초과 0, enum 오류 0, duration 오류 0, source_span 불일치 0, 원문 전체 복사 0, 동일 ID 중복 span 0, other/unknown 2/30=6.67%.
 - 검사 8 수동 의미 검수 완료: 효과문·rules·special을 카드별 시나리오로 대조. confidence high 11 / medium 18 / low 1. 세부 테스트 및 미확정 사항은 `session_log_20261208_X06061.md`.
 - 모든 ID에 medium/low가 남아 Master 미통합. 다음 작업 ID X06071.
+
+
+## X06071–X06080 정밀 분류 및 8개 검사 (2026-12-08)
+- 원본 main X06091–X06100, 작업 ID X06071–X06080. 카드 종류 10/10 마법.
+- 작업본 `data/effects/work_X06071_X06080_refined.csv`: 33행 / 10 IDs. 저장 후 재조회 SHA `07ad68a3629a60912b024502d03381fffaa6b767`.
+- 검사 1–7 통과: 헤더/12열 오류 0, ID 누락·초과 0, enum 오류 0, duration 오류 0, source_span 불일치 0, 원문 전체 복사 0, 동일 ID 중복 span 0, other/unknown 3/33=9.09%.
+- 검사 8 수동 의미 검수 완료: 효과문·rules·special 카드별 시나리오 대조. confidence high 10 / medium 22 / low 1. 세부 보류 사유는 `session_log_20261208_X06071.md`.
+- Master 후보: X06079. medium/low ID는 통째로 보류.
