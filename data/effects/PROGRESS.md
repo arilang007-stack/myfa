@@ -2706,3 +2706,12 @@
 - confidence: high 1 / medium 71 / low 14. 모든 ID에 medium/low가 포함되어 high-only ID 0개, Master 통합 0행.
 - 상세 감사: `data/effects/audit_X06101_X06120_round4_consolidated.md`.
 - 저장·재조회 확인 후 다음 신규 작업 지점은 X06121 (원문 main X06141). 전체 사용자 승인 범위 X06041–X06240 내에서 계속한다. main 읽기 전용.
+
+## X06121–X06140 원자 효과 검토 및 8개 검사 (2026-12-09)
+- 원문 main X06141–X06160, 작업 ID X06121–X06140. 카드 종류 마법 20/20.
+- 작업본 `data/effects/work_X06121_X06140_review.csv`: 63행 / 20 IDs.
+- 검사 1–8: 헤더 정확, 12열 오류 0, ID 20/20·누락/범위 밖 0, trigger/target/operation/confidence enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 63/63·전체 원문 복사 0·동일 ID 중복 span 0, other/unknown 3/63=4.76%, 효과문·능력규칙·특수기술 의미 검토 완료.
+- confidence high 5 / medium 45 / low 13. 전 ID에 medium/low가 포함되어 high-only ID 0개; Master 통합 0행.
+- 잔여 low: X06122 카드명 데미라/테미란 불일치, X06124 상태 부여 수 산식, X06126 실패 조건, X06132 파괴 시 레벨+1, X06134 다음턴 무소울 환산, X06135 잔여 피해, X06136 동적 지속턴, X06140 핸드 카드 교환·대상 선택 등.
+- 상세 감사: `data/effects/audit_X06121_X06140_round1.md`.
+- 저장·재조회 후 다음 작업 ID X06141 (원문 main X06161). 승인 범위 X06041–X06240 내에서 계속. main 읽기 전용.
