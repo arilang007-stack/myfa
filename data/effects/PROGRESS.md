@@ -2698,3 +2698,11 @@
 - 대표 미해결: X06101 유소울 변경 operation, X06102 아이템 소울/레벨 변환 target, X06106 슬롯 번호 기반 교체 target, X06107 능력 유형별 대상 선택, X06114 조건 충돌, X06117 적 필드 마법 target, X06120 실패 분기.
 - 정식 통합 CSV 생성 및 Master 반영은 하지 않음. 다음 재개 지점: round-3 감사 지시를 반영한 원자 효과 통합 검토 CSV 작성.
 - 브랜치: `chatgpt-workspace`; main 읽기 전용.
+
+## X06101–X06120 통합 원자효과 검토 CSV 4차 저장 및 8개 검사 (2026-12-09)
+- 신규 검토본: `data/effects/work_X06101_X06120_consolidated_review.csv` (86행 / 20개 ID). 기존 refined 49행 및 supplement 44행은 보존.
+- 20개 ID 원문은 main X06121–X06140이며 카드 종류 마법 20/20.
+- 8개 필수 검사: 헤더 통과, 12열 오류 0, ID 20/20·누락 0·범위 밖 0, trigger/target/operation/confidence enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 86/86 일치·원문 전체 복사 0·동일 ID 중복 span 0, other/unknown 5/86=5.81%, 의미 전수 대조 완료(미확정은 low/medium note 유지).
+- confidence: high 1 / medium 71 / low 14. 모든 ID에 medium/low가 포함되어 high-only ID 0개, Master 통합 0행.
+- 상세 감사: `data/effects/audit_X06101_X06120_round4_consolidated.md`.
+- 저장·재조회 확인 후 다음 신규 작업 지점은 X06121 (원문 main X06141). 전체 사용자 승인 범위 X06041–X06240 내에서 계속한다. main 읽기 전용.
