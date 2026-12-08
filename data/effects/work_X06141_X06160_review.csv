@@ -4,17 +4,17 @@ X06141,2,레벨이 감소된 카드 수만큼 적 필 / 드 유닛 1의 AP/HP를
 X06142,1,아군 필드 고블린 종족 유닛1에게 / 광폭화 상태를 2턴간 부여하고,activated,아군 필드 고블린 유닛 1,,ally_field_unit_1,apply_status,status=광폭화,n_turns:2,medium,광폭화: 자신의 kill+2로 AP/HP 증가; kill 0이어도 +효과 부여
 X06142,2,"적 필드 유닛 중 ""술통폭탄""을 장 / 착한 유닛이 있으면 적 핸드 카드 / 1을 소각 후",activated,적 필드에 술통폭탄 장착 유닛 존재,,enemy_hand_card_one,discard_card,count=1;from=enemy_hand,instant,medium,
 X06142,3,광폭화 상태 부 / 여 대상 +1.,activated,술통폭탄 장착 유닛 존재,,ally_field_unit_2,apply_status,status=광폭화,n_turns:2,low,추가 대상의 구체 선택 순서 불명확
-X06142,4,술통폭탄의 기술이 자폭공격이 / 면 광폭화 상태 유지 턴 수 +1.,activated,적 필드 장착 술통폭탄의 기술=자폭공격,,ally_field_unit_1,apply_status,status=광폭화,n_turns:3,medium,기존 2턴에서 1턴 증가
+X06142,4,"""술통폭탄""의 기술이 자폭공격이 / 면 광폭화 상태 유지 턴 수 +1.",activated,적 필드 장착 술통폭탄의 기술=자폭공격,,ally_field_unit_1,apply_status,status=광폭화,n_turns:3,medium,기존 2턴에서 1턴 증가
 X06143,1,아군 핸드 또는 필드에 아스크긴 / 소속 유닛이 존재하면,activated,아군 핸드 또는 필드 아스크긴 유닛 존재,,ally_discard_pile,apply_status,status=중급아스크긴,n_turns:3,medium,아스크긴 소속 대상이면 덱 십의자리수+1만큼 AP/HP 증가 및 +코인 1
 X06143,2,"아군 소각장에 위치한 ""아스크긴""유닛 1에 / 게 중급아스크긴 상태를 3턴간 부 / 여하여 아군 필드 맨뒤에 행동 가 / 능으로 이동시킨 후",activated,상태 부여 후,,ally_discard_pile,move_card,destination=last_ally_field_unit;action_state=ready,instant,medium,"맨 뒤 이동, 행동가능"
 X06143,3,"아군 덱 맨 위 / 에 ""라로이에디케""1을 생성한다.",activated,아군 덱 십의자리≤2,,own_player,create_card,card=라로이에디케;count=1;destination=ally_deck_top,instant,medium,소환 후 응축상태 3턴은 라로이에디케 카드 규칙
-X06144,1,"아군 핸드 독종족 유닛1,2의 AP / 에 ▲기호를 영구히 부여한다.",activated,아군 핸드 독 종족 유닛 1,,ally_hand_unit_one,set_symbol,ap=▲,permanent,medium,고정기호 ▼ 또는 하향기호 ★가 있으면 ▲로 변경
-X06144,2,"아군 핸드 독종족 유닛1,2의 AP / 에 ▲기호를 영구히 부여한다.",activated,아군 핸드 독 종족 유닛 2,,other,set_symbol,ap=▲,permanent,low,핸드 유닛 두 번째 대상 target 전용값 후보
+X06144,1,"아군 핸드 독종족 유닛1,",activated,아군 핸드 독 종족 유닛 1,,ally_hand_unit_one,set_symbol,ap=▲,permanent,medium,고정기호 ▼ 또는 하향기호 ★가 있으면 ▲로 변경
+X06144,2,2의 AP / 에 ▲기호를 영구히 부여한다.,activated,아군 핸드 독 종족 유닛 2,,other,set_symbol,ap=▲,permanent,low,핸드 유닛 두 번째 대상 target 전용값 후보
 X06144,3,"아군 소각장에 위치한 ""울프트래핑""을 모두 삭제한후",activated,아군 소각장 울프트래핑 전체,,ally_discard_pile,discard_card,card=울프트래핑;count=all;from=ally_discard_pile,instant,medium,
 X06144,4,적 / 핸드 마법 1을 아군 필드 다음 위 / 치에 행동가능으로 이동시킨다.,activated,아군 소각장에 울프트래핑 존재,,enemy_hand_card_one,move_card,destination=next_ally_field_unit;action_state=ready,instant,medium,울프트래핑이 소각장에 없으면 이동 효과 미발동
 X06145,1,아군 핸드 칭고르 소속 유닛 1을 / 아군 필드 맨 뒤에 행동불능으로 / 이동시키고,activated,아군 핸드 칭고르 소속 유닛 1,,ally_hand_unit_one,move_card,destination=last_ally_field_unit;action_state=disabled,instant,medium,"맨 뒤 이동, 행동불능"
-X06145,2,"아군 필드 유닛 1,2에 / 게 아군 핸드/필드 칭고르 소속 유 / 닛의 종족 종류수만큼의 유지턴 / 을 가지는 클랜 상태를 부여한다.",activated,아군 필드 유닛 1,,ally_field_unit_1,apply_status,status=클랜;turns=distinct_race_count(ally_hand_field_cingor),n_turns:1,low,유지턴 동적 산식; value 산식 우선
-X06145,3,"아군 필드 유닛 1,2에 / 게 아군 핸드/필드 칭고르 소속 유 / 닛의 종족 종류수만큼의 유지턴 / 을 가지는 클랜 상태를 부여한다.",activated,아군 필드 유닛 2,,ally_field_unit_2,apply_status,status=클랜;turns=distinct_race_count(ally_hand_field_cingor),n_turns:1,low,유지턴 동적 산식; 이동 성공 여부와 무관하게 부여
+X06145,2,"아군 필드 유닛 1,",activated,아군 필드 유닛 1,,ally_field_unit_1,apply_status,status=클랜;turns=distinct_race_count(ally_hand_field_cingor),n_turns:1,low,유지턴 동적 산식; value 산식 우선
+X06145,3,2에 / 게 아군 핸드/필드 칭고르 소속 유 / 닛의 종족 종류수만큼의 유지턴 / 을 가지는 클랜 상태를 부여한다.,activated,아군 필드 유닛 2,,ally_field_unit_2,apply_status,status=클랜;turns=distinct_race_count(ally_hand_field_cingor),n_turns:1,low,유지턴 동적 산식; 이동 성공 여부와 무관하게 부여
 X06146,1,"아군 소각장에 위치한 ""모래지옥"" / 마법 1을 삭제한 후",activated,아군 소각장에 모래지옥 존재,,ally_discard_pile,discard_card,card=모래지옥;count=1,instant,high,
 X06146,2,"적 필드 유닛 / 1,2,3의 AP/DP/HP를 3 감소시키 / 고",activated,적 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-3;dp=-3;hp=-3,n_turns:1,medium,
 X06146,3,"2,3의 AP/DP/HP를 3 감소시키 / 고",activated,적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-3;dp=-3;hp=-3,n_turns:1,medium,
@@ -25,6 +25,7 @@ X06147,2,"아군 필드 유닛 전체 AP/HP+3, 코인율+20%",activated,아군 �
 X06147,3,코인율+20%,activated,아군 필드 유니콘 존재; 핸드/필드 전체 유니콘 아님,,all_allies,modify_coin,coin_rate=+20%,n_turns:1,medium,
 X06147,4,아군 필드 유닛 전체 AP/HP+4,activated,아군 핸드/필드 유닛 모두 유니콘,,all_allies,modify_stats,ap=+4;hp=+4,n_turns:1,medium,필드 유닛 전체; 기본 AP/HP+3 분기 대체
 X06147,5,아군 핸드 유닛 / 전체 AP/HP+1로 마법효과 변경.,activated,아군 핸드/필드 유닛 모두 유니콘,,ally_hand_all,modify_stats,ap=+1;hp=+1,n_turns:1,medium,핸드 유닛 전체
+X06147,6,핸드 / 필드 유닛 모두에 적용됩니다.,activated,아군 필드 유니콘 종족 존재,,ally_hand_all,remove_symbol,"symbol=▼,★",permanent,medium,특수기술 설명에 따라 핸드 유닛 전체에도 적용
 X06148,1,적 필드 카드 이름수 종류 +1만큼 / 다음턴 아군 생성 무소울을 증가 / 시키고,turn_start,항상,,own_player,generate_soul,colorless_soul=+(distinct_character_count(enemy_field_card_names)+1),instant,medium,다음 턴 생성 무소울; 영문자 2개=1글자
 X06148,2,"발동시 턴의 일의자리가 / 0,1,9면 추가로 적 필드 카드 이 / 름수 종류 -1만큼 적 다음턴 생성 / 무소울을 감소시킨다.",turn_start,"현재 턴 일의 자리=0,1,9",,enemy_player,generate_soul,colorless_soul=-(distinct_character_count(enemy_field_card_names)-1),instant,low,결과가 음수/0일 때 처리 방식 미확정
 X06149,1,"적필드 세번째 유닛을 ""데스애쉬"" / 로 교체하고",activated,적 필드 세 번째 유닛 존재,,enemy_field_unit_3,transform_card,to=데스애쉬,instant,medium,
@@ -40,11 +41,11 @@ X06152,4,"적 필드 유닛 수가 3이상이면 중급스트렝스 상태가 3�
 X06153,1,적 백필드 지형 1을 적 핸드 빈공 / 간으로 이동시킨 후,activated,적 백필드 지형 1,,enemy_backfield_terrain,move_card,destination=enemy_hand_empty_slot,instant,medium,
 X06153,2,이동한 지형 / 의 이름부족수만큼 적 필드 유닛 / 1에게 HP 데미지를 주고,activated,이동한 지형의 이름부족수,,enemy_field_unit_1,deal_damage,hp=terrain_name_deficiency,instant,low,이름부족수 산식 미확정
 X06153,3,이동한 지형의 이름수만큼 적 필드 유닛 / 2에게 방체 단계별 데미지를 준다.,activated,이동한 지형 이름수,,enemy_field_unit_2,deal_damage,damage=terrain_name_length;method=방체단계별,instant,medium,
-X06154,1,"아군 필드 유닛 1,2의 AP/HP를 / 영구히 1 증가시킨 후",activated,아군 필드 유닛 수≥2,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
-X06154,2,"아군 필드 유닛 1,2의 AP/HP를 / 영구히 1 증가시킨 후",activated,아군 필드 유닛 수≥2,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06154,1,"아군 필드 유닛 1,",activated,아군 필드 유닛 수≥2,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06154,2,2의 AP/HP를 / 영구히 1 증가시킨 후,activated,아군 필드 유닛 수≥2,,ally_field_unit_2,modify_stats,ap=+1;hp=+1,permanent,medium,
 X06154,3,광분공격기 / 술을 영구히 부여한다.,activated,아군 필드 유닛 수≥2,,ally_field_unit_1,grant_skill,skill=광분공격,permanent,medium,
 X06154,4,아군 필드 유닛 1의 AP/HP / 를 영구히 3 증가시킨 후,activated,아군 필드 유닛 수=1,,ally_field_unit_1,modify_stats,ap=+3;hp=+3,permanent,medium,단일 유닛 분기; 기본 +1 효과 대체
-X06154,5,광분 / 격기술을 영구히 부여한다.,activated,아군 필드 유닛 수=1,,ally_field_unit_1,grant_skill,skill=광분공격,permanent,medium,
+X06154,5,광분공 / 격기술을 영구히 부여한다.,activated,아군 필드 유닛 수=1,,ally_field_unit_1,grant_skill,skill=광분공격,permanent,medium,
 X06155,1,적 소각장에 위치한 유닛을 5장까 / 지 삭제한 후,activated,적 소각장 유닛 존재,,enemy_discard_pile,discard_card,"count=min(5,enemy_discard_unit_count);from=enemy_discard_pile",instant,medium,
 X06155,2,적 소각장에서 삭제 / 한 유닛 수와 아군 필드 빈공간 / 수의 합만큼 적 필드 맨 뒤 유닛1 / 에게 HP 데미지를 준다.,activated,앞 효과 후,,last_enemy_field_unit,deal_damage,hp=deleted_enemy_units+ally_field_empty_slots,instant,medium,
 X06156,1,적 필드 맨뒤 유닛1 레벨 절반(올 / 림)만큼 아군 소각장 유닛 삭제후,activated,아군 소각장 유닛 수≥ceil(enemy_last_unit_level/2),,ally_discard_pile,discard_card,count=ceil(enemy_last_unit_level/2);from=ally_discard_pile,instant,medium,소각장 부족 시 발동하지 않음
