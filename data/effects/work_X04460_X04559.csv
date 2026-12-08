@@ -80,7 +80,7 @@ X04515,1,적 남은 유소울을 전부 소각하고,activated,,,enemy_player,re
 X04515,2,소각한 유소울만큼 아군 숲소울 증가.,activated,앞 단계에서 소각된 적 유소울 수,,own_player,generate_soul,type=숲;count=소각된 적 유소울 수,instant,high,소각한 적 유소울 수만큼 아군 숲소울 증가.
 X04516,1,적 핸드 카드 1과 종류가 같은 아군 핸드 카드 1을 필드에 소환.,activated,아군 핸드에 적 핸드 카드1과 같은 종류의 카드 존재,,own_player,move_card,source=적 핸드 카드1과 같은 종류의 아군 핸드 카드1;destination=카드 종류별 지정 영역,instant,high,"카드 종류별 소환 위치는 보충 규칙 설명에 따름. 아이템은 아군 필드 유닛1에 장착, 지형은 백필드 빈 공간에 배치."
 X04517,1,아군 핸드 유닛 수만큼 적 필드 유닛 전체 AP/DP감소 후,activated,,,all_enemies,modify_stats,ap=-아군 핸드 유닛 수;dp=-아군 핸드 유닛 수,n_turns:1,high,아군 핸드 유닛 수만큼 적군 필드 전체 AP·DP 감소.
-X04517,2,AP감소.,activated,,,other,modify_stats,ap=-적군 필드 유닛 수,n_turns:1,high,아군 핸드 유닛 전체의 AP를 적군 필드 유닛 수만큼 감소한다. 아군 핸드 유닛 전체 전용 target 값이 없어 other로 기록.
+X04517,2,AP감소.,activated,,,ally_hand_all,modify_stats,ap=-적군 필드 유닛 수;filter=아군 핸드 유닛,n_turns:1,high,아군 핸드 전체 중 유닛 카드만 AP를 적군 필드 유닛 수만큼 감소한다. ally_hand_all에 유닛 필터를 적용해 범위를 정확히 표현한다.
 X04518,1,각각 아군 핸드 금속 카드의 레벨만큼 공방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,target_count=아군 남은 금속 소울 수;damage=해당 슬롯 아군 핸드 금속 카드 레벨;order=AP→DP→HP;matching=슬롯번호,instant,high,적군 슬롯과 같은 슬롯의 아군 핸드 카드 레벨만큼 해당 적 유닛에게 피해. 보충 설명 기준.
 X04519,1,아군 필드 유닛1 행동불능.,activated,,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 유닛1 행동불능.
 X04519,2,"해당 유닛의 AP만큼 AP감소, HP만큼 HP감소.",activated,적군 필드 유닛 레벨=아군 필드 유닛1 레벨,,all_enemies,modify_stats,ap=-아군 필드 유닛1 AP;hp=-아군 필드 유닛1 HP;filter=동일 레벨 적군 필드 유닛,n_turns:1,high,동일 레벨 적군 전체 AP·HP를 아군 유닛1의 해당 수치만큼 감소.
