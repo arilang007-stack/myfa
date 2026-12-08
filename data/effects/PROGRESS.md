@@ -2554,3 +2554,12 @@
 - confidence: high 32 / medium 12 / low 0; other/unknown 0/44.
 - 규칙 설명에 있는 상태 정의·파생 기술·소환 후속효과의 완전 분리는 미완료. 의미 전수검수 완료로 보지 않으며 master 미통합.
 - 다음 작업 ID: X06001–X06020 (원본 X06021–X06040).
+
+
+## X06001–X06020 효과문 1차 원자화 저장 (2026-12-08)
+- 원본 ID X06021–X06040, 작업 ID X06001–X06020: 20/20개 확인.
+- 작업 파일 `data/effects/work_X06001_X06020.csv`: 48행. 저장 후 재조회 SHA 8bb54a81de05b6e4e64d581b578215e4ecaa6970.
+- 검증: CSV 12열, ID 20개, trigger/target/operation enum 오류 0, duration 오류 0, 동일 ID source_span 중복 0. 원문 효과문 연속 구절 대조 48/48.
+- confidence: high 41 / medium 7 / low 0; other/unknown 0/48.
+- rules의 기술 정의·상태 내부효과·특수기술과 조건별 대상 선정은 후속 의미 검수 대상. 의미 전수검수 완료로 보지 않으며 master 미통합.
+- 현재 300개 범위 중 X05921–X06020까지 100/300개 작업 ID가 1차 분류 파일에 반영됨. 다음 작업 ID X06021–X06040 (원본 X06041–X06060).
