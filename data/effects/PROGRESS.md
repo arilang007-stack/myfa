@@ -2383,3 +2383,11 @@
 - 미통합 29개 ID는 medium/low confidence가 남은 항목이며 사용자 확인 또는 추가 근거 없이 승격하지 않는다.
 - 500개 범위 confidence: high 693, medium 143, low 12. other/unknown 76/848(8.96%).
 - 작업본·검수 기록·기존 파일은 보존, main 읽기 전용.
+
+
+## X04360–X04559 미통합 항목 재심사 2차 (2026-12-08)
+- X04517#2, X04535#1, X04542#2의 의미를 원문·보충 설명·누적 사용자 규칙으로 재검토해 high로 확정했다. X04517의 핸드 유닛 전체 target 및 X04542의 필요 LP 변경은 전용 enum이 없어 other로 유지하고 note에 정확한 대상을 기록했다.
+- 3개 ID / 7개 행을 effects_master.csv에 추가. master 재조회 후 7618행 / 2850개 ID.
+- X04060–X04559 범위 master 포함 474개 ID / 803행, 미통합 26개 ID.
+- 승인 범위 500개 confidence: high 696, medium 140, low 12. other/unknown 76/848(8.96%).
+- source_span은 수정한 3행 모두 원문 구절 대조 완료. 기존 결과·검수 파일 보존, main 읽기 전용.
