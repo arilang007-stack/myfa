@@ -49,11 +49,11 @@ X06236,3,마법 발동후 아군 백필드 지형1 파괴.,activated,계정 레�
 X06237,1,아군 핸드/필드의 대지속성 유닛 / 수만큼인 적 필드 유닛을 일반공 / 격기술로 변경하고 각각 적 필드 / 유닛 수만큼 AP/DP/HP 감소 후,activated,아군 핸드/필드 대지속성 유닛 수=N; 적 필드 유닛 수=M,,all_enemies,replace_skill,skill=일반공격;target_count=N,permanent,medium,
 X06237,2,각각 적 필드 / 유닛 수만큼 AP/DP/HP 감소 후,activated,적 필드 유닛 수=M; 앞 대상,,all_enemies,modify_stats,ap=-M;dp=-M;hp=-M;target_count=N,n_turns:1,medium,
 X06237,3,"아군필드 대지속성 유닛1의 AP, / HP를 적 필드 유닛 수만큼 증가.",activated,아군 필드 대지속성 유닛1; 적 필드 유닛 수=M,,ally_field_unit_1,modify_stats,ap=+M;hp=+M,n_turns:1,medium,
-X06237,4,"※ 마법 발동 여부와는 관계 없이, 사용된 후 레벨조건을 충족하고 있다면 지형이 파괴됩니다.",activated,계정 레벨≥51; 사용 후,,ally_backfield_terrain,destroy,count=1,instant,medium,
-X06238,1,아군 핸드/필드 빛속성 카드 수 / 이하의 레벨인 적 필드 마법1을 / 파괴시키고,activated,적 필드 마법1 레벨≤아군 핸드/필드 빛속성 카드 수,,enemy_field_magic_one,destroy,count=1,instant,medium,
+X06237,4,사용된 후 레벨조건을 충족하고 있다면 지형이 파괴됩니다.,activated,계정 레벨≥51; 사용 후,,ally_backfield_terrain,destroy,count=1,instant,medium,
+X06238,1,아군 핸드/필드 빛속성 카드 수 / 이하의 레벨인 적 필드 마법1을 / 파괴시키고,activated,적 필드 마법1 레벨≤아군 핸드/필드 빛속성 카드 수,,slot_card,destroy,target=enemy_field_magic_one;count=1,instant,medium,
 X06238,2,파괴한 마법의 레벨 / 이상인 적 필드 유닛들을 행동불 / 능시킨 후,activated,적 필드 유닛 레벨≥파괴한 마법 레벨,,all_enemies,apply_status,status=행동불능;filter=level>=destroyed_magic_level,n_turns:1,medium,
 X06238,3,행동불능 유닛수만큼 / 아군 다음턴 생성 빛소울을 증가.,turn_start,행동불능 처리된 적 유닛 수=N,,own_player,generate_soul,light_soul=+N,instant,medium,다음 턴 생성 빛소울
-X06238,4,"※ 마법 발동 여부와는 관계 없이, 사용된 후 레벨조건을 충족하고 있다면 지형이 파괴됩니다.",activated,계정 레벨≥51; 사용 후,,ally_backfield_terrain,destroy,count=1,instant,medium,
+X06238,4,사용된 후 레벨조건을 충족하고 있다면 지형이 파괴됩니다.,activated,계정 레벨≥51; 사용 후,,ally_backfield_terrain,destroy,count=1,instant,medium,
 X06239,1,"아군 백필드 지형 수와 적 백필드 / 지형 수를 비교하여, 다르면 아군 / 필드 다음위치에 마스터링 장착한 / 라데프트1 소환.",activated,아군 백필드 지형 수≠적 백필드 지형 수,,next_ally_field_unit,create_card,card=라데프트;position=next;equip=마스터링,instant,medium,
 X06239,2,같으면 아군필드 / 다음위치에 마스터링 장착한 잉그 / 롯테 1을 소환한후,activated,아군 백필드 지형 수=적 백필드 지형 수,,next_ally_field_unit,create_card,card=잉그롯테;position=next;equip=마스터링,instant,medium,
 X06239,3,아군 핸드카드 / 1을 1레벨 감소한 추격으로 교체.,activated,아군 백필드 지형 수=적 백필드 지형 수,,ally_hand_card_one,transform_card,to=추격;level=-1,instant,medium,4레벨 이외 발동 시 재생성되지 않음
