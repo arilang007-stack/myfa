@@ -2513,3 +2513,12 @@
 - 원문 source_span 전체 대조는 47/47 통과. X05921 규칙 설명에서 가져온 구간의 출처 오류를 수정했다.
 - master 미통합. enum/duration/중복/other 비율/의미 전수 검수는 전체 CSV 대상으로 계속 진행해야 한다.
 - 최신 상세 기록: `data/effects/session_log_20261208_X05921.md`.
+
+
+## X05941–X05950 신규 효과 분류 1차 원자화 (2026-12-08)
+- 원본 ID X05961–X05970을 작업 ID X05941–X05950으로 매핑해 10개 카드의 효과문을 분리했다.
+- 작업본: `data/effects/work_X05941_X05950.csv` (29개 행 / 10개 ID). GitHub 저장 후 재조회 SHA: e68478becb35462adda67bcc6bf8c621e4b8d076.
+- 검증: 12열 헤더 통과, ID 10/10, trigger/target/operation enum 오류 0, duration 오류 0, source_span 원문 연속 구절 대조 29/29, 동일 ID source_span 중복 0, other/unknown 0.
+- confidence: high 19 / medium 10 / low 0. medium은 대상 선택, 대상 묶음, 이동 슬롯 산식, 속성 조건, 변환/이동 결합 등 원문에 추가 해석이 필요한 항목이다.
+- 규칙 설명·특수기술의 파생 효과는 아직 전부 독립 행으로 옮기지 않았다. 따라서 이번 10개 ID는 1차 효과문 원자화 저장이며, 의미 전수검수 완료나 master 반영 완료로 간주하지 않는다. master 미통합.
+- 다음 작업 ID: X05951–X05960 (원본 X05971–X05980).
