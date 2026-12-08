@@ -2318,3 +2318,13 @@
 - 정정된 원문 전체 복사(35자 초과) 8행, 동일 ID 내 source_span 중복 5개 그룹, duration 오류 1행(X04476#1: n_turns:variable). 기타 수치(ID 500/500, 총 846행, 12열 오류 0, effect_id+effect_no 중복 0, effect_no 순번 오류 0, other/unknown 47/846, low 12)는 동일.
 - master의 해당 범위 296개 ID/489행, source_span 엄격 대조 불일치 0. 감사 문서 data/effects/audit_X04060_X04559_integrity.md를 정정 저장했다.
 - 따라서 이전 기록의 source_span 불일치 240/241행 및 master 20행 불일치 수치는 잘못된 검사 방식에 따른 오집계이며, 이 정정 기록을 최종 기준으로 삼는다.
+
+
+## X04360–X04459 의미 검수 및 8개 필수 검사 (2026-12-08)
+- 임시 작업본: `data/effects/work_X04360_X04459.csv` (186행, 100개 ID, 전부 마법 카드).
+- 원문 효과문·능력_규칙설명·특수기술을 전부 대조하고, 조건 전용 none 행을 동작 행에 병합, 복합 효과를 개별 행으로 분리, source_span을 각 동작 구절로 축약했다.
+- 8개 검사 결과: (1) 헤더/12열 통과, (2) ID 누락 0·범위 밖 0, (3) trigger/target/operation 오류 0, (4) duration 오류 0, (5) source_span 원문 대조 오류 0, (6) 긴 원문 전체 복사 0·동일 ID span 중복 0, (7) other/unknown 17/186=9.14%, (8) 원문·규칙 설명·특수기술 의미 전수 대조 완료.
+- confidence: high 154행, medium 27행, low 5행. other/unknown 17행. low: X04407#2, X04426#2, X04436#1~2, X04451#1. medium 항목 및 사유는 review 문서에 전부 기록.
+- 검수 기록: `data/effects/review_X04360_X04459.md`; 감사 문서 `data/effects/audit_X04060_X04559_integrity.md` 갱신.
+- DB_INTEGRATION_PLAN 4장(미검수/불확실 데이터 master 미반영)에 따라 effects_master.csv에는 아직 넣지 않음. work 파일 보존.
+- 다음 재개 지점: 승인 범위 내 다음 배치 X04460–X04559. main 읽기 전용, 모든 작업은 chatgpt-workspace.
