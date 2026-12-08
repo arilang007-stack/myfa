@@ -1,0 +1,89 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06101,1,"아군 필드 맨 뒤에 ""금광"" 마법 1",activated,레벨=1,,ally_empty_slot,create_card,card=금광;position=last,instant,medium,맨 뒤 생성
+X06101,2,유소울을 1증가,activated,레벨=1,,last_ally_field_unit,other,유소울 비용=+1,instant,low,카드 유소울 비용 변경 전용 operation 부재; modify_upkeep로 오분류하지 않음
+X06101,3,행동불능으로 재생성.,activated,레벨=1,,last_ally_field_unit,apply_status,status=행동불능,n_turns:1,medium,재생성된 금광에 적용
+X06101,4,적필드 마법이 존재하면 적필드 맨앞 맨뒤 유닛 1,activated,레벨≥2; 적 필드 마법 존재,,other,apply_status,status=행동불능,n_turns:1,low,맨앞/맨뒤 표현의 대상 선택 규칙 불명확
+X06101,5,영구히 유지비 1 증가.,activated,레벨≥2; 적 필드 마법 존재,,other,modify_upkeep,유지비=+1,permanent,low,앞 행과 같은 대상인지 인덱스 불명확
+X06101,6,적 핸드 마법 1의 레벨을 2 증가시킨다.,activated,레벨≥2; 적 필드 마법 없음,,enemy_hand_card_one,modify_level,level=+2,n_turns:1,medium,마법 카드이므로 hand_unit target 사용 금지
+X06102,1,아군 필드 아이템 장착유닛 1의 AP/HP 4 증가,activated,레벨≥2,,equipped_unit,modify_stats,ap=+4;hp=+4,n_turns:1,high,장착 유닛 대상
+X06102,2,적 필드 장착된 아이템 1을 아군 핸드 빈공간에,activated,레벨≥2,,slot_card,move_card,destination=ally_hand_empty_slot,instant,medium,장착 아이템 카드 이동
+X06102,3,레벨 절반(올림)인 NCS소울로 변경하여,activated,레벨≥2,,slot_card,convert_soul,from=기존 소울;to=NCS,instant,low,아이템 카드의 소환 소울 변환 의미 및 카드 대상 확인 필요
+X06102,4,레벨 절반(올림)인,activated,레벨≥2,,slot_card,modify_level,level=ceil(level/2),instant,medium,이동 대상 아이템 레벨 변경
+X06103,1,랜덤한 위치의 적 필드 유닛 1을 적 핸드 빈공간으로 이동시킨 후,activated,,,enemy_field_unit_1,move_card,destination=enemy_hand_empty_slot;selection=random,instant,medium,랜덤 위치의 적 유닛 1장
+X06103,2,이동한 유닛 이름수 절반(내림),activated,이동 성공,,enemy_field_unit_1,modify_stats,ap=-floor(moved_unit_name_length/2);hp=-floor(moved_unit_name_length/2),n_turns:1,medium,적 필드 맨앞 유닛
+X06103,3,"적 필드 맨앞, 맨뒤 유닛의",activated,이동 성공,,enemy_field_unit_2,modify_stats,ap=-floor(moved_unit_name_length/2);hp=-floor(moved_unit_name_length/2),n_turns:1,medium,적 필드 맨뒤 유닛; source 구절 분리 검수 필요
+X06104,1,아군 핸드필드 듀얼카드가 있거나,activated,듀얼 카드 보유 또는 핸드·필드 유닛 모두 클레제스츄악 소속; 필드 유닛 1 이상,,own_player,none,condition=듀얼 카드 또는 소속 조건,,medium,듀얼 카드 카운트에서 지형 제외
+X06104,2,적필드 유닛수 절반(올림)만큼 아군 필드 다음 위치에 프라이트너 소환후,activated,조건 충족,,next_ally_field_unit,create_card,card=프라이트너;count=ceil(enemy_field_unit_count/2);position=next,instant,medium,다음 위치 소환; 소환 유닛은 듀얼 영구 공체 보너스 제외
+X06104,3,소환수×2만큼 적필드 유닛1의 AP/HP 감소.,activated,조건 충족,,enemy_field_unit_1,modify_stats,ap=-2*summon_count;hp=-2*summon_count,n_turns:1,medium,적 필드 유닛1 대상
+X06105,1,아군 백필드 지형 1 랜덤한 에카마엘 지형 교체후,activated,,,ally_backfield_terrain,transform_card,to=random_ekamael_terrain;selection=random,instant,medium,
+X06105,2,교체 지형과 동일 속성/무속성인 유닛 전체의 AP/HP를 3으로 나눔(내림),activated,적 유닛 속성이 교체 지형과 같거나 무속성,,all_enemies,set_stats,ap=floor(current_ap/3);hp=floor(current_hp/3),n_turns:1,medium,
+X06105,3,속성이 다른 유닛 전체의 AP/HP를 2로 나눔(내림).,activated,적 유닛 속성이 교체 지형과 다름,,all_enemies,set_stats,ap=floor(current_ap/2);hp=floor(current_hp/2),n_turns:1,medium,
+X06106,1,아군 핸드 또는 필드에 지형을 제외한 듀얼카드 존재시,activated,핸드 또는 필드에 지형 제외 듀얼 카드 존재,,own_player,none,condition=지형 제외 듀얼 카드 존재,,medium,
+X06106,2,아군 핸드 빈공간 수에 해당하는 슬롯에 위치한 적필드 유닛을,activated,조건 충족; 슬롯 번호=아군 핸드 빈공간 수,,slot_unit,transform_card,to=아쿠아스웜,instant,low,대상 슬롯이 빈공간 수와 일치하는 슬롯 유닛
+X06106,3,속박상태 1턴 부여된 아쿠아스웜 교체,activated,교체 성공,,slot_unit,apply_status,status=속박,n_turns:1,medium,속박상태 후속 이동은 상태 규칙으로 별도 구현
+X06106,4,물소울이 포함된 듀얼유닛1,activated,발동 후; 물소울 포함 듀얼 유닛 1,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06106,5,물소울이 포함된 듀얼아이템1의 AP/HP를 영구히 1 증가시킨다.,activated,발동 후; 물소울 포함 듀얼 아이템 1,,slot_card,modify_stats,ap=+1;hp=+1,permanent,low,아이템 카드 자체 수치인지 장착 유닛 수치인지 추가 확인 필요
+X06107,1,장비,activated,적 필드 유닛 중 장비 능력인 유닛 1,,enemy_field_unit_1,deal_damage,hp=4,instant,medium,능력 유형별 1개체; 대상 선택은 유형별 앞쪽 우선
+X06107,2,마법,activated,적 필드 유닛 중 마법 능력인 유닛 1,,enemy_field_unit_1,deal_damage,hp=4,instant,medium,능력 유형별 1개체; 대상 선택은 유형별 앞쪽 우선
+X06107,3,야수,activated,적 필드 유닛 중 야수 능력인 유닛 1,,enemy_field_unit_1,deal_damage,hp=4,instant,medium,능력 유형별 1개체; 대상 선택은 유형별 앞쪽 우선
+X06107,4,만능,activated,적 필드 유닛 중 만능 능력인 유닛 1,,enemy_field_unit_1,deal_damage,hp=4,instant,medium,능력 유형별 1개체; 대상 선택은 유형별 앞쪽 우선
+X06107,5,숲소울이 포함된 듀얼유닛1,activated,발동 후; 숲소울 포함 듀얼 유닛 1,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06107,6,숲소울이 포함된 듀얼아이템1의 AP/HP를 영구히 1 증가시킨다.,activated,발동 후; 숲소울 포함 듀얼 아이템 1,,slot_card,modify_stats,ap=+1;hp=+1,permanent,low,아이템 카드 자체/장착 유닛 대상 확인 필요
+X06108,1,적 백필드 지형1과 이름수 홀짝이 같은 아군 필드 유닛 전체 AP/HP 적 백필드 지형1의 이름수만큼 증가,activated,이름수 홀짝 일치,,all_allies,modify_stats,ap=+terrain_name_length;hp=+terrain_name_length,n_turns:1,medium,해당 턴 적용
+X06108,2,홀짝이 같은 유닛 없으면 적 백필드 지형1 적 덱 맨 위로 이동,activated,이름수 홀짝 일치 유닛 없음,,enemy_backfield_terrain,move_card,destination=enemy_deck_top,instant,medium,
+X06108,3,금속소울이 포함된 듀얼유닛1,activated,발동 후; 금속소울 포함 듀얼 유닛 1,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06108,4,금속소울이 포함된 듀얼아이템1의 AP/HP를 영구히 1 증가.,activated,발동 후; 금속소울 포함 듀얼 아이템 1,,slot_card,modify_stats,ap=+1;hp=+1,permanent,low,아이템 카드 자체/장착 유닛 대상 확인 필요
+X06109,1,적 필드 맨뒤에 속박상태 1턴 부여된 골든미이라 소환한 후,activated,아군 핸드 또는 필드에 지형 제외 듀얼 카드 존재,,last_enemy_field_unit,create_card,card=골든미이라;position=last,instant,medium,맨 뒤 소환
+X06109,2,속박상태 1턴 부여된,activated,소환 성공,,last_enemy_field_unit,apply_status,status=속박,n_turns:1,medium,
+X06109,3,소환 슬롯번호로 적 필드 유닛 전체 HP데미지.,activated,소환 성공,,all_enemies,deal_damage,hp=summon_slot_number,instant,medium,적 필드에 소환된 골든미이라도 피해 대상
+X06109,4,대지소울이 포함된 듀얼유닛1,activated,발동 후; 대지소울 포함 듀얼 유닛 1,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06109,5,대지소울이 포함된 듀얼아이템1의 AP/HP를 영구히 1 증가.,activated,발동 후; 대지소울 포함 듀얼 아이템 1,,slot_card,modify_stats,ap=+1;hp=+1,permanent,low,아이템 카드 자체/장착 유닛 대상 확인 필요
+X06110,1,아군 백필드 지형1 랜덤한 에카마엘 지형 교체 후,activated,,,ally_backfield_terrain,transform_card,to=random_ekamael_terrain;selection=random,instant,medium,
+X06110,2,교체 지형과 속성이 동일한 아군 유닛1 상급스트랭스,activated,교체 지형과 속성 동일,,ally_field_unit_1,apply_status,status=상급스트랭스,n_turns:1,medium,상급스트랭스는 AP+3 HP+3; 기본 턴 지속
+X06110,3,교체 지형과 속성이 동일한 아군 유닛1 중급강화 3턴 부여,activated,교체 지형과 속성 동일,,ally_field_unit_1,apply_status,status=중급강화,n_turns:3,medium,중급강화 AP/HP+2 DP+1
+X06110,4,속성이 다른 아군 전체 중급강화 3턴부여,activated,교체 지형과 속성 다름,,all_allies,apply_status,status=중급강화,n_turns:3,medium,
+X06110,5,빛소울이 포함된 듀얼유닛1,activated,발동 후; 빛소울 포함 듀얼 유닛 1,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06110,6,빛소울이 포함된 듀얼아이템1의 AP/HP를 영구히 1 증가시킨다.,activated,발동 후; 빛소울 포함 듀얼 아이템 1,,slot_card,modify_stats,ap=+1;hp=+1,permanent,low,아이템 카드 자체/장착 유닛 대상 확인 필요
+X06111,1,아군 핸드 네크로멘서 소속 유닛 수만큼 AP/HP가 영구 증가한 섀도우멘서 1을 다음 위치에 소환.,activated,,,next_ally_field_unit,create_card,card=섀도우멘서;position=next,instant,medium,핸드 네크로멘서 유닛이 없어도 발동 가능
+X06111,2,아군 핸드 네크로멘서 소속 유닛 수만큼 AP/HP가 영구 증가한,activated,소환된 섀도우멘서,,next_ally_field_unit,modify_stats,ap=+hand_necromancer_unit_count;hp=+hand_necromancer_unit_count,permanent,medium,생성된 카드 자체 능력치
+X06111,3,아군 소각장에 불사의주문 존재시 소환 유닛의 HP 수치만큼 적 필드 최고레벨 유닛1의 AP/HP를 감소시킨 후,activated,아군 소각장에 불사의주문 존재,,enemy_field_unit_1,modify_stats,ap=-summoned_unit_hp;hp=-summoned_unit_hp,n_turns:1,medium,최고레벨 동률이면 앞쪽 유닛 우선; 감소량 참조 시점 검증 필요
+X06111,4,아군 소각장에 섀도우멘서를 5장 생성.,activated,아군 소각장에 불사의주문 존재,,ally_discard_pile,create_card,card=섀도우멘서;count=5,instant,medium,앞선 능력치 감소 후 생성
+X06112,1,아군 핸드 또는 필드에 비슐로 소속 유닛 1 이상 필요.,activated,아군 핸드 또는 필드에 비슐로 유닛 1 이상,,own_player,none,condition=비슐로 소속 유닛 1 이상,,medium,특수기술 조건을 효과문보다 우선 적용
+X06112,2,적 필드 유닛 1에게 화염상태를 3턴간 부여,activated,비슐로 소속 유닛 조건 충족,,enemy_field_unit_1,apply_status,status=화염,n_turns:3,medium,화염상태 파생 능력치 감소는 상태 규칙 DB에 보존
+X06112,3,적 필드 유닛 2에게 화염상태를 3턴간 부여,activated,비슐로 소속 유닛 조건 충족,,enemy_field_unit_2,apply_status,status=화염,n_turns:3,medium,화염상태 파생 능력치 감소는 상태 규칙 DB에 보존
+X06112,4,적 필드 유닛 3에게 화염상태를 3턴간 부여,activated,비슐로 소속 유닛 조건 충족,,enemy_field_unit_3,apply_status,status=화염,n_turns:3,medium,화염상태 파생 능력치 감소는 상태 규칙 DB에 보존
+X06112,5,적 소각장 맨 위에 용암폭포 카드를 1 생성시킨다.,activated,비슐로 소속 유닛 조건 충족,,enemy_discard_pile,create_card,card=용암폭포;count=1;position=top,instant,medium,
+X06113,1,아군 핸드 카드1의 레벨과 동일한 슬롯에 위치한 적 필드 유닛1에게,activated,슬롯 번호=아군 핸드 카드1 레벨,,slot_unit,deal_damage,damage=ally_ranger_unit1_AP;method=방체단계별,instant,medium,일반 지형 카드 레벨은 1
+X06113,2,아군 필드 레인저 소속 유닛 1의 AP만큼 방체 단계별 데미지.,activated,슬롯 번호 조건 충족,,slot_unit,deal_damage,damage=ally_ranger_unit1_AP;method=방체단계별,instant,low,앞 행과 한 동작의 근거 구절이 겹침; source_span 분리 재확인 필요
+X06113,3,아군 소각장에 위치한 퀵드로우 또는 추격자의무장 1의 레벨을 1 감소시켜,activated,,,ally_discard_pile,modify_level,level=-1;card=퀵드로우 OR 추격자의무장,instant,medium,
+X06113,4,아군 덱 맨 위로 이동시킨다.,activated,레벨 감소 후,,ally_discard_pile,move_card,destination=ally_deck_top,instant,medium,
+X06114,1,아군 필드 유닛이 모두 머시너리 소속이면,activated,본문 조건: 아군 필드 유닛 모두 머시너리; 특수기술 조건과 충돌,,own_player,none,condition=모든 아군 필드 유닛 머시너리,,low,특수기술은 핸드 또는 필드 머시너리 유닛 1 이상이라고 기재; 충돌 보류
+X06114,2,아군 핸드필드 유닛 전체의 ▼기호를 영구히 제거하고,activated,조건 충족,,all_allies,remove_symbol,symbol=▼,permanent,medium,
+X06114,3,아이템을 장착하지 않은 머시너리 소속 유닛 1에게 님블레이피어 장착하고,activated,조건 충족; 아이템 미장착 머시너리,,ally_field_unit_1,equip_card,card=님블레이피어,instant,medium,
+X06114,4,아이템을 장착하지 않은 머시너리 소속 유닛 2에게 님블레이피어 장착하고,activated,조건 충족; 아이템 미장착 머시너리,,ally_field_unit_2,equip_card,card=님블레이피어,instant,medium,
+X06114,5,아군 핸드 아이템 1의 AP/HP 수치를 영구히 1 증가시키고,activated,조건 충족,,ally_hand_card_one,modify_stats,ap=+1;hp=+1,permanent,medium,
+X06114,6,아군 핸드 아이템 2의 AP/HP 수치를 영구히 1 증가시킨다.,activated,조건 충족,,other,modify_stats,ap=+1;hp=+1,permanent,low,핸드 카드 2번 target 허용값 부재; ally_hand_card_two 허용값 후보
+X06115,1,아군 핸드/필드 유닛이 모두 비스트 종족이면,activated,아군 핸드/필드 유닛 모두 비스트,,own_player,none,condition=핸드·필드 유닛 모두 비스트,,medium,
+X06115,2,아군 필드 비스트 종족 유닛 1에게 레벨에 따른 아이템을 장착시킨다.,activated,레벨 1~3이면 사자의가죽; 레벨 4~6이면 미라쥐젬,,ally_field_unit_1,equip_card,item=레벨별(1~3 사자의가죽;4~6 미라쥐젬),instant,medium,
+X06115,3,아군 필드 비스트 종족 유닛 2에게 레벨에 따른 아이템을 장착시킨다.,activated,레벨 1~3이면 사자의가죽; 레벨 4~6이면 미라쥐젬,,ally_field_unit_2,equip_card,item=레벨별(1~3 사자의가죽;4~6 미라쥐젬),instant,medium,
+X06115,4,아군 소각장의 괴수협공 또는 괴수포효 1 제거 후,activated,조건 충족,,ally_discard_pile,discard_card,count=1;card=괴수협공 OR 괴수포효;from=아군 소각장,instant,medium,
+X06115,5,아군 핸드 2레벨 이상 비스트 종족 유닛1을 포가튼으로 교체.,activated,핸드 유닛 레벨≥2; 비스트 종족,,ally_hand_unit_one,transform_card,to=포가튼,instant,medium,
+X06116,1,덱포인트 60 이상인 적 필드 유닛 1의 기술을 일반공격으로 변경,activated,적 필드 유닛 DP≥60,,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,
+X06116,2,덱포인트 60 이상인 적 필드 유닛 2의 기술을 일반공격으로 변경,activated,적 필드 유닛 DP≥60,,enemy_field_unit_2,replace_skill,skill=일반공격,n_turns:1,medium,
+X06116,3,"아군 필드에 덱포인트 60 이상 유닛이 없으면 적 필드 DP60 이상 유닛의 ▲,* 기호를 모두 제거하고",activated,아군 필드 DP60 이상 유닛 없음; 적 필드 DP≥60,,all_enemies,remove_symbol,"symbol=▲,*;filter=DP≥60",n_turns:1,medium,
+X06116,4,적 필드 DP60 이상 유닛의 AP/DP/HP 수치를 절반(내림)으로 변경한다.,activated,아군 필드 DP60 이상 유닛 없음; 적 필드 DP≥60,,all_enemies,set_stats,ap=floor(current_ap/2);dp=floor(current_dp/2);hp=floor(current_hp/2);filter=DP≥60,n_turns:1,medium,
+X06117,1,적 필드 마법 1의 이름수 절반(내림)만큼 아군 백필드 망각의숲 지형 카드를 묘지 카드로 교체,activated,아군 백필드 망각의숲 지형 수가 필요량 이상,,ally_backfield_terrain,transform_card,from=망각의숲;to=묘지;count=floor(enemy_magic_name_length/2),instant,medium,지형 부족 시 발동하지 않음
+X06117,2,적 필드 마법 1을 라이프드레인으로 교체한다.,activated,망각의숲 지형 교체 성공,,slot_card,transform_card,to=라이프드레인;card_type=마법,instant,medium,적 필드 마법 target은 slot_card
+X06117,3,"라이프드레인: 적군1 HP-2, 아군1 HP+2.",passive,라이프드레인 카드 효과,,other,other,적 유닛1 HP=-2; 아군 유닛1 HP=+2,while_on_field,low,변환 카드 자체의 규칙 설명; 본 마법의 직접 효과가 아닌 파생 규칙
+X06118,1,아군 핸드 카드 1을 더블파이어 카드로 교체한 후,activated,핸드 카드1이 헬크로스/드래곤브레스가 아닌 경우,,ally_hand_card_one,transform_card,to=더블파이어,instant,medium,예외 카드 분기 별도
+X06118,2,아군 핸드 카드 1이 헬크로스이면 불꽃의자매로 교체,activated,핸드 카드1=헬크로스,,ally_hand_card_one,transform_card,to=불꽃의자매,instant,medium,
+X06118,3,드래곤브레스면 프라티누스로 교체,activated,핸드 카드1=드래곤브레스,,ally_hand_card_one,transform_card,to=프라티누스,instant,medium,
+X06118,4,아군 필드 다음 위치에 더블파이어 1을 소환.,activated,핸드 카드 변환 분기 중 하나 성공,,next_ally_field_unit,create_card,card=더블파이어;position=next,instant,medium,공통 소환 효과는 분기별 중복 생성하지 않음
+X06119,1,아군 백필드 바닷속풍경을 2장 파괴한 후,activated,,,ally_backfield_terrain,destroy,card=바닷속풍경;count=2,instant,medium,
+X06119,2,아군 백필드 맨 뒤에 여신의설산 1을 생성하고,activated,바닷속풍경 2장 파괴 후,,ally_backfield_terrain,create_card,card=여신의설산;count=1;position=last,instant,medium,
+X06119,3,아군 필드 3레벨 이상 유닛 1을 티니아N 유닛으로 교체한다.,activated,아군 필드 유닛 레벨≥3; 이름이 티니아/케이티가 아님,,ally_field_unit_1,transform_card,to=티니아N,instant,medium,
+X06119,4,교체되는 유닛이 이미 티니아 또는 케이티이면 유닛 교체 대신 해룡의구슬 장착,activated,교체 대상 이름=티니아 또는 케이티,,ally_field_unit_1,equip_card,card=해룡의구슬,instant,medium,변환 대신 장착
+X06120,1,아군 백필드 지형이 모두 숲속성일 때,activated,아군 백필드 지형 모두 숲속성,,own_player,none,condition=아군 백필드 지형 모두 숲속성,,medium,
+X06120,2,아군 백필드 지형 수보다 HP가 높은 적 필드 유닛 1을 그린맨으로 교체,activated,HP>아군 백필드 지형 수,,enemy_field_unit_1,transform_card,to=그린맨,instant,medium,
+X06120,3,아군 백필드 지형 수보다 HP가 높은 적 필드 유닛 2를 그린맨으로 교체,activated,HP>아군 백필드 지형 수,,enemy_field_unit_2,transform_card,to=그린맨,instant,medium,
+X06120,4,실패시 아군 핸드 지형1의 생성 무소울을 영구히 1 증가시킨다,activated,교체 실패; 실패 조건 정의 미확정,,ally_hand_card_one,other,생성 무소울=+1,permanent,low,modify_upkeep로 분류 금지; 생성 무소울 전용 operation 부재
