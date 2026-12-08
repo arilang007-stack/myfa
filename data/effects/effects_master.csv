@@ -7723,3 +7723,5 @@ X05899,1,아군 필드 유닛 1을 행동 / 불능시킨 후,activated,양쪽 �
 X05899,2,"적 필드 카드 1,2를 / 파괴한다.",activated,양쪽 필드 카드 레벨 합 동일,,slot_card,destroy,"slots=적 필드 카드 1,2",instant,high,
 X05903,1,전체 AP/DP/HP를 영구히 1/0/1 수치로 변경한 후,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;최고킬 동률 전체,permanent,high,
 X05903,2,열사상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,status=열사상태,n_turns:3,high,
+X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
+X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,high,랜덤 속성으로 소환된 뮤즈에라토와 동일 속성인 적 필드 카드1 파괴; 원문 명시 및 앞쪽 우선 규칙 적용
