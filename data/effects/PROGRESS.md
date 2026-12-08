@@ -2715,3 +2715,12 @@
 - 잔여 low: X06122 카드명 데미라/테미란 불일치, X06124 상태 부여 수 산식, X06126 실패 조건, X06132 파괴 시 레벨+1, X06134 다음턴 무소울 환산, X06135 잔여 피해, X06136 동적 지속턴, X06140 핸드 카드 교환·대상 선택 등.
 - 상세 감사: `data/effects/audit_X06121_X06140_round1.md`.
 - 저장·재조회 후 다음 작업 ID X06141 (원문 main X06161). 승인 범위 X06041–X06240 내에서 계속. main 읽기 전용.
+
+## X06141–X06160 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 원문 main X06161–X06180, 작업 ID X06141–X06160. 카드 종류 마법 20/20.
+- 작업본 `data/effects/work_X06141_X06160_review.csv`: 69행 / 20 IDs.
+- 8개 검사: 헤더 정확, 12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 69/69·원문 전체 복사 0·동일 ID 중복 span 0, other/unknown 4/69=5.80%, 의미 전수 대조 완료.
+- confidence high 5 / medium 57 / low 7. high-only ID X06151의 2행만 Master 반영. 나머지 19개 ID는 medium/low가 있어 보류.
+- Master 반영 전 고유 키 충돌 0. 반영 후 전체 Master 7738행, 고유 키 중복 0, 12열 오류 0, 고유 effect_id 2903. X06151 행 2개 포함 확인.
+- 상세 감사: `data/effects/audit_X06141_X06160_round1.md`.
+- 사용자 승인 200개 범위 X06041–X06240 중 신규/재검수 진행 120/200개까지 도달. 다음 작업 ID X06161 (원문 main X06181). main 읽기 전용.
