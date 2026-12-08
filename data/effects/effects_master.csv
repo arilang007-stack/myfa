@@ -7721,3 +7721,5 @@ X05893,1,HP 8 이하인 유닛,activated,HP≤8,,enemy_field_unit_1,modify_stats
 X05893,2,HP 9 이상인 유닛,activated,HP≥9,,enemy_field_unit_1,modify_stats,ap=-5;hp=-5,permanent,high,
 X05899,1,아군 필드 유닛 1을 행동 / 불능시킨 후,activated,양쪽 필드 카드 레벨 합 동일,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,
 X05899,2,"적 필드 카드 1,2를 / 파괴한다.",activated,양쪽 필드 카드 레벨 합 동일,,slot_card,destroy,"slots=적 필드 카드 1,2",instant,high,
+X05903,1,전체 AP/DP/HP를 영구히 1/0/1 수치로 변경한 후,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;최고킬 동률 전체,permanent,high,
+X05903,2,열사상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,status=열사상태,n_turns:3,high,
