@@ -73,7 +73,7 @@ X04098,3,"2를 파괴하고,",activated,아군 핸드 카드 2장 이상,,ally_h
 X04099,1,자신 무덤 맨위 마법이 1소울 증가하여,activated,,,ally_discard_pile,modify_level,level=+1;added_soul=무소울 1,instant,high,아군 소각장 맨 위 마법 카드에 무소울 1을 추가하여 레벨을 1 증가.
 X04099,2,핸드 빈공간 1로 이동.,activated,,,ally_discard_pile,move_card,destination=아군 핸드 빈 공간 1;source=소각장 맨 위 마법,instant,high,앞 단계에서 레벨이 증가한 마법을 아군 핸드 빈 공간으로 이동.
 X04099,3,이동된 마법레벨이 아군 핸드 빈공간 수 이하이면 아군 핸드에 리와인드매직 1을 생성.,activated,이동된 마법 Lv≤아군 핸드 빈 공간 수(리와인드매직 생성 자리 포함),,own_player,create_card,card=리와인드매직;count=1;destination=아군 핸드 빈 공간,instant,high,특수 설명에 따라 이동 후 남은 핸드 빈 공간과 생성 자리까지 조건 계산에 포함.
-X04100,1,DP와 무소울의 차이만큼 HP감소.,activated,,,all_enemies,modify_stats,hp=-(각 적군 유닛 자신의 DP와 무소울 수의 차이),n_turns:1,low,"각 적군 유닛 자신의 DP와 무소울 수 차이로 해석했으나, '자신'이 대상 유닛인지 플레이어인지와 차이의 절댓값 여부가 원문만으로 불명확."
+X04100,1,DP와 무소울의 차이만큼 HP감소.,activated,,,all_enemies,modify_stats,hp=-abs(각 적군 유닛 DP-무소울 수),n_turns:1,high,사용자 확정: DP와 무소울 수 차이의 절댓값만큼 적군 유닛 전체 HP 감소.
 X04101,1,"DP의합만큼, 아군 유닛 전체의HP가 증가된다.",activated,,,all_allies,modify_stats,hp=+(적군 필드 유닛 전체 DP 합),n_turns:1,high,적군 필드 전체 DP 합만큼 아군 필드 유닛 전체 HP 증가.
 X04102,1,"장비유닛 수만큼 장비유닛 AP감소,",activated,,,all_enemies,modify_stats,ap=-(아군·적군 필드 장비 유닛 수);filter=장비 능력 유닛,n_turns:1,medium,장비 유닛 수는 아군·적군 필드 전체를 합산하고 적군 장비 유닛 AP를 그 수만큼 감소.
 X04102,2,"마법유닛 수만큼 마법유닛 DP감소,",activated,,,all_enemies,modify_stats,dp=-(아군·적군 필드 마법 유닛 수);filter=마법 능력 유닛,n_turns:1,medium,아군·적군 필드 마법 유닛 수 합만큼 적군 마법 유닛 DP 감소.
