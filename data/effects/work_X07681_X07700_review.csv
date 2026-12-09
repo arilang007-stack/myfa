@@ -1,0 +1,64 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07681,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,high,
+X07681,2,DC-2,passive,,,self,other,DC=-2,n_turns:1,low,상성 부가효과. DC의 엔진 의미·적용 시점 미확정.
+X07681,3,HP+2,passive,,,self,modify_stats,hp=+2,n_turns:1,medium,상성 부가효과.
+X07682,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공격 중 자신 AP 증가.
+X07682,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,'아군'은 효과 보유자 측으로 해석.
+X07683,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",this_attack,high,
+X07683,2,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어 중 피격,,self,modify_stats,ap=+(감소한 HP),n_turns:1,medium,피격으로 감소한 HP를 AP 증가량으로 사용.
+X07683,3,AP+1,passive,,,self,modify_stats,ap=+1,n_turns:1,medium,헬블레이드S → 제아르 상성효과.
+X07683,4,AP/HP+2,passive,,,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,제아르 → 헬블레이드S 상성효과.
+X07684,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 마법; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07684,2,HC+1,passive,,,self,other,HC=+1,n_turns:1,low,상성효과 HC의 정확한 엔진 의미 미확정.
+X07684,3,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,상성 부가효과.
+X07684,4,코인확률 +10%,passive,,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07685,1,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 소속 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.
+X07685,2,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 엔진 의미 미확정.
+X07685,3,AP+1,passive,,,self,modify_stats,ap=+1,n_turns:1,medium,상성 부가효과.
+X07685,4,HP+2,passive,,,self,modify_stats,hp=+2,n_turns:1,medium,상성 부가효과.
+X07686,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,다음 유닛 대상.
+X07686,2,적군이 아군보다 이하 레벨인 경우 상대 AP로 인한 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨; 상대 AP로 인한 피해,,self,reduce_damage_taken,1,this_attack,medium,AP로 인한 피해에만 적용.
+X07687,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,다음 유닛 대상.
+X07687,2,C+1,passive,,,self,other,C=+1,n_turns:1,low,상성 부가효과 C의 의미 미확정.
+X07687,3,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,상성 부가효과.
+X07688,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,,unknown,other,HP 흡수,instant,low,흡수 수신 대상과 흡수량 산식 미확정. X07626과 같은 원문 유형.
+X07688,2,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 종족 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.
+X07688,3,AP+1,passive,,,self,modify_stats,ap=+1,n_turns:1,medium,포스힐러S → 브루탈엔트 상성효과.
+X07688,4,AP/HP+2,passive,,,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,브루탈엔트 → 포스힐러S 상성효과.
+X07689,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,
+X07689,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,공격 전후 자신의 HP 감소량,this_attack,medium,HP를 1로 설정해 감소한 수치를 추가 데미지로 적용.
+X07689,3,C-1,passive,,,self,other,C=-1,n_turns:1,low,상성효과 C의 의미 미확정.
+X07689,4,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,상성 부가효과.
+X07690,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 장비; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07690,2,HP+2,passive,,,self,modify_stats,hp=+2,n_turns:1,medium,상성 부가효과.
+X07690,3,코인확률 +10%,passive,,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07691,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
+X07691,2,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_damaged,방어 중; 상대가 상태보유 유닛,,self,reduce_damage_taken,2,this_attack,high,
+X07692,1,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 종족 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.
+X07692,2,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,스타시커A → 메니암 상성효과.
+X07692,3,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 의미 미확정.
+X07692,4,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,메니암 → 스타시커A 상성효과.
+X07693,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,
+X07693,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,'아군'은 효과 보유자 측으로 해석.
+X07694,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07694,2,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 의미 미확정.
+X07694,3,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,상성 부가효과.
+X07694,4,코인확률 +10%,passive,,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07695,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07695,2,HC+1,passive,,,self,other,HC=+1,n_turns:1,low,상성효과 HC의 의미 미확정.
+X07695,3,AP+1,passive,,,self,modify_stats,ap=+1,n_turns:1,medium,상성 부가효과.
+X07696,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07696,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,'아군'은 효과 보유자 측으로 해석.
+X07697,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,high,
+X07697,2,브레스상태 무한턴 부여,on_summon,,,self,apply_status,status=브레스상태,persistent,high,
+X07697,3,소울 코스트시 아군 핸드 1번 슬롯에 카드가 있으면 킬수 1 감소 후 해당카드를 모두 무소울로 이루어진 드래곤브레스 카드로 교체,on_soul_cost,아군 핸드 1번 슬롯에 카드 존재; 킬 수 ≥ 1,킬 수 1 감소,ally_hand_card_one,transform_card,card=드래곤브레스; soul=무소울만,instant,medium,'모두 무소울'은 생성 카드의 소울 구성으로 해석.
+X07698,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07698,2,브레스상태 무한턴 부여,on_summon,,,self,apply_status,status=브레스상태,persistent,high,
+X07698,3,소울 코스트시 아군 핸드 1번 슬롯에 카드가 있으면 킬수 1 감소 후 해당카드를 모두 무소울로 이루어진 드래곤브레스 카드로 교체,on_soul_cost,아군 핸드 1번 슬롯에 카드 존재; 킬 수 ≥ 1,킬 수 1 감소,ally_hand_card_one,transform_card,card=드래곤브레스; soul=무소울만,instant,medium,'모두 무소울'은 생성 카드의 소울 구성으로 해석.
+X07699,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지",on_attack,AP ≥ 1; 상대가 일반공격 유닛이 아님,,opponent,add_bonus_damage,1,this_attack,high,
+X07699,2,브레스상태 무한턴 부여,on_summon,,,self,apply_status,status=브레스상태,persistent,high,
+X07699,3,소울 코스트시 아군 핸드 1번 슬롯에 카드가 있으면 킬수 1 감소 후 해당카드를 모두 무소울로 이루어진 드래곤브레스 카드로 교체,on_soul_cost,아군 핸드 1번 슬롯에 카드 존재; 킬 수 ≥ 1,킬 수 1 감소,ally_hand_card_one,transform_card,card=드래곤브레스; soul=무소울만,instant,medium,'모두 무소울'은 생성 카드의 소울 구성으로 해석.
+X07700,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07700,2,스콜라상태 무한턴 부여,on_summon,,,self,apply_status,status=스콜라상태,persistent,high,
+X07700,3,소울코스트시 킬수 1 감소 후 아군 핸드 빈공간에 중급생명회복상태가 3턴간 부여된 매지컬스태프 카드를 소울을 NCS로 바꾸어 생성,on_soul_cost,킬 수 ≥ 1; 아군 핸드 빈 공간 존재,킬 수 1 감소,ally_empty_slot,create_card,card=매지컬스태프; status=중급생명회복(3턴); soul=NCS,instant,medium,생성 카드의 소울을 NCS로 변경. 소환 후 소울코스트 시 금속소울 복귀는 별도 처리.
+X07700,4,소환 후 소울코스트시 매지컬스태프의 소울이 금속소울로 돌아옴,on_soul_cost,매지컬스태프 소환 후,,ally_hand_card_one,transform_card,soul=금속소울,instant,low,소울 복귀가 카드 자체 소울 변경인지 생성 소울의 자원 속성 변경인지 원문만으로 세부 불명.
