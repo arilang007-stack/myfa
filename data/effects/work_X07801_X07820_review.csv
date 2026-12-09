@@ -34,9 +34,9 @@ X07804,8,"태양의정령N → 니뮤 : AP/HP+2, AC+2,",passive,상대 카드=�
 X07804,9,구름의정령 → 태양의정령N : AP/DP/HP+1,passive,상대 카드=구름의정령,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07804,10,"구름의정령 → 태양의정령N : AP/DP/HP+1, C+1,",passive,상대 카드=구름의정령,,self,modify_coin,coin=+1,while_on_field,medium,
 X07804,11,태양신의방패 장착시 : AP/HP+2,on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
-X07804,12,태양신의방패 장착시 : HC+2,on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_coin,HC=+2,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07804,12,"태양신의방패 장착시 : AP/HP+2, HC+2,",on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_coin,HC=+2,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
 X07804,13,민스트럴박스 장착시 : AP+4,on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_stats,ap=+4,while_equipped,high,
-X07804,14,민스트럴박스 장착시 : HC+1,on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_coin,HC=+1,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07804,14,"민스트럴박스 장착시 : AP+4, HC+1.",on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_coin,HC=+1,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
 X07805,1,장착 아이템 삭제 후,activated,,자신 속성 2소울,equipped_unit,other,remove_equipped_items,permanent,low,장착 아이템 제거를 직접 나타내는 전용 operation이 없어 other로 보류.
 X07805,2,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,self,modify_stats,"ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,medium,삭제한 아이템 레벨의 절반을 올림하여 AP와 HP에 영구 가산.
 X07805,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 어딕션 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=어딕션,n_turns:1,high,섀도우오라.
@@ -104,7 +104,7 @@ X07812,3,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군
 X07812,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
 X07812,5,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
 X07812,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
-X07812,7,10개 : 코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07812,7,"10개 : C+2, 코인확률+5%",passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
 X07812,8,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공체 단계표.
 X07812,9,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,
 X07812,10,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,
