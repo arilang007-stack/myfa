@@ -8553,8 +8553,8 @@ X06979,2,"딥블루아이 → 아쿠아아이N : AP+1, HP+3, 코인확률+10%.",
 X06980,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
 X06980,3,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,자신이 받는 상성효과
 X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
-X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
-X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,high,상성효과.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,other,modify_stats,hp=+3,while_on_field,high,낙타기사단 → 왕가의조언자 방향성 상성. 효과 대상은 왕가의조언자.
+X06986,1,HP+2,passive,상성카드=예비신부,,other,modify_stats,hp=+2,while_on_field,high,블래시드 → 예비신부 방향성 상성. 효과 대상은 예비신부.
 X06987,1,아군 소각장 카드 4장 소각,on_kill,,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 1 파괴가 조건. 뒤의 소환보다 먼저 처리.
 X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
 X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
@@ -8571,8 +8571,8 @@ X06995,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를
 X06995,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용의 직접 HP 공격.
 X06995,3,AP/HP+1,passive,상성카드=베리드이모탈,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
 X06999,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
-X06999,2,AP+1,passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
-X06999,3,HP+3,passive,상성카드=아쿠아아이N,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
+X06999,2,AP+1,passive,상성카드=아쿠아아이N,,other,modify_stats,ap=+1,while_on_field,high,딥블루아이 → 아쿠아아이N 방향성 상성. 효과 대상은 아쿠아아이N.
+X06999,3,HP+3,passive,상성카드=아쿠아아이N,,other,modify_stats,hp=+3,while_on_field,high,딥블루아이 → 아쿠아아이N 방향성 상성. 효과 대상은 아쿠아아이N.
 X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격.
 X07000,4,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,상성효과 수신.
 X07002,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여",on_attack,AP≥1;상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
@@ -8600,8 +8600,8 @@ X07016,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_att
 X07016,3,탐욕의갑옷 장착시 HP+1,on_equip,아이템=탐욕의갑옷,,self,modify_stats,hp=+1,while_equipped,high,상성효과.
 X07017,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP≥1,,opponent,pierce_dp,,this_attack,high,관통공격.
 X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택. 적 다음 유닛의 HP 감소.
-X07020,2,AP+3,passive,상성카드=래빗시프,,self,modify_stats,ap=+3,while_on_field,high,상성효과.
-X07020,3,HP+1,passive,상성카드=래빗시프,,self,modify_stats,hp=+1,while_on_field,high,상성효과.
+X07020,2,AP+3,passive,상성카드=래빗시프,,other,modify_stats,ap=+3,while_on_field,high,폭스정찰병 → 래빗시프 방향성 상성. 효과 대상은 래빗시프.
+X07020,3,HP+1,passive,상성카드=래빗시프,,other,modify_stats,hp=+1,while_on_field,high,폭스정찰병 → 래빗시프 방향성 상성. 효과 대상은 래빗시프.
 X07022,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도.
 X07024,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격.
 X07026,2,자신 파괴시 적군 필드 아이템 착용 유닛은 모두 파괴된다,on_destroy,,,all_enemies,destroy,condition=아이템 착용 유닛,instant,high,리턴밸류.
