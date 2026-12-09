@@ -14,11 +14,11 @@ X07186,2,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,�
 X07187,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용; 공격 수치 계산
 X07187,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
 X07187,3,이오레인 → 사냥개 : AP/HP+1,passive,,,opponent,modify_stats,ap=+1;hp=+1,while_on_field,medium,이오레인 → 사냥개 방향 상성
-X07187,4,이오레인 → 사냥개 : DC-3,passive,,,opponent,other,DC=-3,while_on_field,low,이오레인 → 사냥개; DC 엔진 의미 미확정
-X07187,5,이오레인 → 사냥개 : 코인확률+10%,passive,,,opponent,modify_coin,coin_rate=+10%,while_on_field,medium,이오레인 → 사냥개 방향 상성
+X07187,4,DC-3,passive,,,opponent,other,DC=-3,while_on_field,low,이오레인 → 사냥개; DC 엔진 의미 미확정
+X07187,5,"이오레인 → 사냥개 : AP/HP+1, DC-3, 코인확률+10%",passive,,,opponent,modify_coin,coin_rate=+10%,while_on_field,medium,이오레인 → 사냥개 방향 상성
 X07187,6,사냥개 → 이오레인 : AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,사냥개 → 이오레인 방향 상성
-X07187,7,사냥개 → 이오레인 : C+1,passive,,,self,other,C=+1,while_on_field,low,사냥개 → 이오레인; C 엔진 의미 미확정
-X07187,8,사냥개 → 이오레인 : 코인확률+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,사냥개 → 이오레인 방향 상성
+X07187,7,C+1,passive,,,self,other,C=+1,while_on_field,low,사냥개 → 이오레인; C 엔진 의미 미확정
+X07187,8,"사냥개 → 이오레인 : AP/HP+1, C+1, 코인확률+10%",passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,사냥개 → 이오레인 방향 상성
 X07188,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
 X07188,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
 X07188,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,,self,convert_soul,유지비 1개를 유소울로 변환,n_turns:3,medium,응축상태 설명; 상태 지속 중 매 소울코스트에 적용
