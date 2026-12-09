@@ -3813,11 +3813,10 @@
 
 
 ## X08201–X08220 의미 재검수 및 필수 검사 완료 (2026-12-10)
-- 원문 20/20 IDs의 효과문·능력_규칙설명·특수기술을 대조하고 104개 동작 행으로 분리.
-- 결과: high 54, medium 50, low 0; other/unknown 3/104 (2.88%).
-- 8개 검사: 헤더/12열 104/104; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 원문 불일치 0; 전체 span/동일 ID 중복 0; effect_no 연속성 오류 0; 원문 외 효과 생성 0.
-- 작업본 data/effects/work_X08201_X08220_review.csv, 결과 data/effects/result_X08201_X08220.csv, 감사 data/effects/audit_X08201_X08220_round1.md 저장. Master는 100-ID 범위 완료 전이므로 미통합. main 수정 없음.
+- 원문 20/20 IDs의 효과문·능력_규칙설명·특수기술을 대조하고 103개 동작 행으로 분리.
+- 결과: high 53, medium 50, low 0; other/unknown 3/103 (2.91%).
+- 8개 검사: 헤더/12열 103/103; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 원문 불일치 0; 전체 span/동일 ID 중복 0; effect_no 연속성 오류 0; 원문 외 효과 생성 0.
+- X08202 조건절 전용 none 행 제거 및 effect_no 재정렬, X08208 생성 무소울 필드를 generated_neutral_soul로 명확화. 최종 작업본 work_X08201_X08220_review.csv, 결과 result_X08201_X08220.csv, 감사 audit_X08201_X08220_round1.md 저장·재조회 확인.
 - 미확정 해석은 medium으로 보존: X08201, X08202, X08203, X08204, X08205, X08206, X08208, X08210, X08212–X08218의 산식·선택·범위 관련 사항.
+- Master는 X08181–X08280 승인 범위 전체 완료 후 high만 통합. main 수정 없음.
 - 다음 작업: X08221–X08240.
-
-- X08201–X08220 재검증 보완: 조건절만 있는 X08202 none 행 제거, effect_no 재정렬, X08208의 생성 무소울 값을 generated_neutral_soul로 명확화. 최종 103행, 8개 검사 재통과. work/result/audit 재저장 및 재조회 완료.
