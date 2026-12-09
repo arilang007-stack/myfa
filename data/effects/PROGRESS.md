@@ -2865,3 +2865,11 @@
 - Master 반영 후 7911행, 12열 오류 0, 중복 key 0건. 저장 후 재조회 확인.
 - 상세 감사: `data/effects/audit_X06421_X06440_round1.md`.
 - 사용자 승인 범위 X06241–X06440 전체 200/200개 완료. 다음 신규 ID는 X06441이며, 추가 범위 승인은 별도 필요.
+
+
+## X06441–X06445 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 전체 범위 X06441–X06640 중 첫 내부 작업 일부 X06441–X06445 완료. 원문 마법 5/5.
+- 작업본 `data/effects/work_X06441_X06445_review.csv`: 12행 / 5 IDs. confidence high 6 / medium 6 / low 0.
+- 필수 8개 검사: 헤더/12열 오류 0, ID 누락 0·범위 밖 0, enum 오류 0, duration 오류 0, source_span 원문 불일치 0, 동일 ID span/긴 전체 원문 복사/고유 키 중복 0, other/unknown 1/12 (8.33%), 의미 대조 완료.
+- high 6행만 Master 반영, medium 6행은 보류. 상세 `data/effects/audit_X06441_X06445_round1.md`.
+- Master 저장 후 재조회 확인 필요. 다음 ID X06446.
