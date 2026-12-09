@@ -35,9 +35,9 @@ X07690,3,코인확률 +10%,passive,,,self,modify_coin,coin_probability=+10%,n_tu
 X07691,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
 X07691,2,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_damaged,방어 중; 상대가 상태보유 유닛,,self,reduce_damage_taken,2,this_attack,high,
 X07692,1,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 종족 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.
-X07692,2,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,스타시커A → 메니암 상성효과.
+X07692,2,스타시커A -> 메니암 : HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,스타시커A → 메니암 상성효과.
 X07692,3,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 의미 미확정.
-X07692,4,HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,메니암 → 스타시커A 상성효과.
+X07692,4,HP+1.,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,메니암 → 스타시커A 상성효과.
 X07693,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,
 X07693,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,'아군'은 효과 보유자 측으로 해석.
 X07694,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
@@ -60,5 +60,5 @@ X07699,2,브레스상태 무한턴 부여,on_summon,,,self,apply_status,status=�
 X07699,3,소울 코스트시 아군 핸드 1번 슬롯에 카드가 있으면 킬수 1 감소 후 해당카드를 모두 무소울로 이루어진 드래곤브레스 카드로 교체,on_soul_cost,아군 핸드 1번 슬롯에 카드 존재; 킬 수 ≥ 1,킬 수 1 감소,ally_hand_card_one,transform_card,card=드래곤브레스; soul=무소울만,instant,medium,'모두 무소울'은 생성 카드의 소울 구성으로 해석.
 X07700,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07700,2,스콜라상태 무한턴 부여,on_summon,,,self,apply_status,status=스콜라상태,persistent,high,
-X07700,3,소울코스트시 킬수 1 감소 후 아군 핸드 빈공간에 중급생명회복상태가 3턴간 부여된 매지컬스태프 카드를 소울을 NCS로 바꾸어 생성,on_soul_cost,킬 수 ≥ 1; 아군 핸드 빈 공간 존재,킬 수 1 감소,ally_empty_slot,create_card,card=매지컬스태프; status=중급생명회복(3턴); soul=NCS,instant,medium,생성 카드의 소울을 NCS로 변경. 소환 후 소울코스트 시 금속소울 복귀는 별도 처리.
+X07700,3,소울 코스트시 킬수 1 감소 후 아군 핸드 빈공간에 중급생명회복상태가 3턴간 부여된 매지컬스태프 카드를 소울을 NCS로 바꾸어 생성,on_soul_cost,킬 수 ≥ 1; 아군 핸드 빈 공간 존재,킬 수 1 감소,ally_empty_slot,create_card,card=매지컬스태프; status=중급생명회복(3턴); soul=NCS,instant,medium,생성 카드의 소울을 NCS로 변경. 소환 후 소울코스트 시 금속소울 복귀는 별도 처리.
 X07700,4,소환 후 소울코스트시 매지컬스태프의 소울이 금속소울로 돌아옴,on_soul_cost,매지컬스태프 소환 후,,ally_hand_card_one,transform_card,soul=금속소울,instant,low,소울 복귀가 카드 자체 소울 변경인지 생성 소울의 자원 속성 변경인지 원문만으로 세부 불명.
