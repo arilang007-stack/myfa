@@ -3393,3 +3393,9 @@
 - 8개 검사 결과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 전체 원문 복사 0; 중복 span 0; 중복 키 0; effect_no 연속성 오류 0; 미확정 other/unknown 7/96=7.29%(AC/DC/HC 사용자 확정 보존 예외 6행 제외).
 - 상세 감사: `data/effects/audit_X07581_X07600_round1.md`.
 - Master 미통합. 다음 내부 구간 X07601–X07620.
+
+
+## X07601–X07620 신규 분류 1차 작업 (2026-12-09)
+- 원문 X07601–X07620 유닛 20/20 확인. 작업본 `data/effects/work_X07601_X07620_review.csv`: 76행, high 32 / medium 27 / low 17.
+- 필수 8개 검사 통과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 오류 0; other/unknown 5/76=6.58%.
+- 상세 감사: `data/effects/audit_X07601_X07620_round1.md`. Master 미통합. 다음 내부 구간 X07621–X07640.
