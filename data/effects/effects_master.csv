@@ -7803,3 +7803,21 @@ X06318,1,아군 백필드 생성 유소울이 모두 / 불속성이면 적핸드
 X06318,2," 적필드 유닛에게 킨들링 상태 / 를 3턴간 부여하고, 아군 필드 유 /",activated,아군 백필드 생성 유소울이 모두 불,,ally_field_unit_1,modify_stats,"ap=+3;hp=+3;targets=아군 필드 유닛1,2",n_turns:1,high,
 X06318,3," 닛 1,2의 AP/HP를 3 증가시킨 후 / 화염확산기술을 영구히 추가 부여",activated,아군 백필드 생성 유소울이 모두 불,,ally_field_unit_1,grant_skill,"skill=화염확산;targets=아군 필드 유닛1,2",permanent,high,
 X06318,4, / ※ 발동후 아군적군 핸드카드1 레 / 벨홀짝같으면 파이어소울히어로+,activated,효과 발동 후 아군/적군 핸드 카드 1 레벨 홀짝 동일,,own_player,modify_hero_point,hero_point=파이어소울;value=+1,instant,high,
+X06321,1,아군 백필드 생성 유소울 모두 금 / 속속성이면 아군 필드 맨뒤 유닛1 /,activated,아군 백필드 생성 유소울이 모두 금속속성,,last_ally_field_unit,equip_rule,item=용병의망토,while_equipped,high,
+X06321,2," ""용병의망토"" 장착후 (이미 아이 / 템 장착시 공체 영구+2) 아군 필 / 드",activated,아군 백필드 생성 유소울이 모두 금속속성; 아군 필드 맨 뒤 유닛에 이미 아이템 장착,,last_ally_field_unit,modify_stats,ap=+2;hp=+2,permanent,high,아이템 장착 시에는 용병의망토 장착 대신 능력치 증가
+X06321,3, 맨뒤유닛1 유지비+1만큼 적 필 / 드 유닛 전체 AP/HP 감소.(최대3),activated,아군 백필드 생성 유소울이 모두 금속속성,,all_enemies,modify_stats,"ap=-min(3,아군 필드 맨 뒤 유닛 유지비+1);hp=동일 감소",n_turns:1,high,
+X06323,1,아군 백필드 생성 유소울이 모두 / 빛이면 아군 필드,activated,아군 백필드 생성 유소울이 모두 빛,,last_ally_field_unit,equip_rule,item=지정된 랜덤 아이템1;target=아군 필드 맨 뒤 유닛1,while_equipped,high,랜덤 아이템 종류는 특이사항 목록 기준
+X06323,2," 맨뒤 유닛1에게 / 지정된 랜덤 아이템 1을 장착, 에",activated,아군 백필드 생성 유소울이 모두 빛,,last_ally_field_unit,apply_status,status=에그그로잉,n_turns:1,high,상태 해제 시 장착 아이템 종류에 따라 해당 유닛을 빛속성으로 영구 변경해 아군 빈 필드에 소환
+X06323,3, / 그그로잉 상태 1턴 부여 후 적 필 / 드 최고레벨,activated,아군 백필드 생성 유소울이 모두 빛,,enemy_field_unit_1,apply_status,status=행동불능;target=적 필드 최고 레벨 유닛1,n_turns:1,high,
+X06323,4, 유닛1 행동불능 후 / 중급 망각상태를 3턴간 부여한다.,activated,아군 백필드 생성 유소울이 모두 빛,,enemy_field_unit_1,apply_status,status=중급망각;target=적 필드 최고 레벨 유닛1,n_turns:3,high,
+X06325,1,아군 필드 불 속성 유닛 전체의 / AP을 2 증가시키고 DP를 1 감소 / 시킨 후,activated,,,all_allies,modify_stats,ap=+2;dp=-1;filter=아군 필드 불속성 유닛,n_turns:1,high,
+X06325,2, 적 필드 유닛 전체에게 / 아군 필드 불 속성 유닛 수만큼 / 각각 HP 데미지를 준다.,activated,,,all_enemies,deal_damage,hp=아군 필드 불속성 유닛 수,instant,high,각 적 필드 유닛에게 개별 피해
+X06333,1,"적 필드 유닛 1,2의 AP를 ▼0으로 / 변경한 후 각각 HP",activated,,,enemy_field_unit_1,set_stats,"ap=▼0;targets=적 필드 유닛1,2",n_turns:1,high,AP 수치를 0으로 설정하고 하락 기호 부여
+X06333,2," 3 데미지. / ※ 발동시 아군 핸드 또는 필드에 / ""환청""",activated,,,enemy_field_unit_1,deal_damage,"hp=3;targets=적 필드 유닛1,2",instant,high,
+X06333,3, 또는 머메이드 종족 마법 / 카드 존재시 마법 대상을 1증가.,activated,아군 핸드/필드에 환청 또는 머메이드 종족 마법 존재,,enemy_field_unit_1,summon_rule,"target_count=적 필드 대상 1,2에서 1 증가",instant,high,마법 대상 수 +1
+X06335,1,"아군 소각장에 위치한 ""부유방패"" / 1을 삭제한 후 ""타워실드""",activated,,,ally_discard_pile,destroy,card=부유방패 1,instant,high,
+X06335,2," 아이템 / 을 장착한 ""베테랑솔져C""를 아군 / 필드 맨 뒤에 소환",activated,,,last_ally_field_unit,create_card,card=베테랑솔져C;item=타워실드;position=last,instant,high,
+X06335,3, 후 적 핸드필드 / 유닛 전체의 기술을 일반공격으로 / 변경시킨다.,activated,,,all_enemies,replace_skill,skill=일반공격;scope=적 핸드/필드 유닛 전체,n_turns:1,high,
+X06340,1,"아군 백필드 ""용궁"" 지형 수 절반 / (내림)만큼 아군 필드 유닛 전체 / 의",activated,,,all_allies,modify_stats,"ap=+min(4,floor(아군 백필드 용궁 수/2));hp=동일 증가",n_turns:1,high,
+X06340,2," AP/HP를 증가시킨 후(최대4) / 아군 백필드 ""용궁""이 1이상이면 / 아군 다음턴",activated,아군 백필드 용궁≥1,,own_player,generate_soul,water_soul=+2;timing=다음 턴 생성량,instant,high,
+X06340,3," 생성 물소울 2 증가. / ""용궁""이 2이상이면 추가로 아군 / LP를 1 증가시킨다.",activated,아군 백필드 용궁≥2,,own_player,modify_life,life=+1,instant,high,
