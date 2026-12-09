@@ -1,0 +1,22 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07461,1,"자신 파괴시, 아군 남은 무소울 만큼의 유지턴을 지니는 하급 행운상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 행운상태;duration=아군 남은 무소울 수,persistent,medium,동적 지속기간
+X07462,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 강화상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 강화상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간
+X07463,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 저주상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=하급 저주상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간
+X07464,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 질식상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=질식상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,5소울 이상은 지연 적용 예외
+X07465,1,"자신 파괴시, 아군 핸드 슬롯1의 카드는 속성에 맞는 디스펠 카드로 변경.",on_destroy,자신 파괴,,ally_hand_unit_one,transform_card,속성별 디스펠 카드로 변경,instant,medium,
+X07466,1,"AP1 이상 공격시, 아군 필드의 상태보유 유닛의 수 만큼 AP/HP 증가.",on_attack,AP≥1,,self,modify_stats,ap=+(상태 보유 아군 유닛 수);hp=+(상태 보유 아군 유닛 수),this_attack,medium,공격 후 증가
+X07466,2,"방어시, 적 필드의 상태보유 유닛의 수 만큼 받는 전투 데미지 감소.",on_damaged,방어시,,self,reduce_damage_taken,damage=-(상태 보유 적 유닛 수),this_attack,medium,
+X07467,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 무소울 수,this_attack,medium,
+X07468,1,아리아 상태 : 자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경(둘 이상의 속성이 같은 수면 변경 없음),on_status_start,status=아리아,,self,transform_card,최다 생성 속성에 대응하는 스페셜 카드,persistent,medium,동률이면 변경 없음
+X07469,1,"환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 적 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07470,1,"광분공격 : 공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,,,self,set_stats,hp=1,this_attack,high,감소 HP만큼 AP 추가 데미지
+X07471,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1; 상대 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07472,1,방랑시인 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,persistent,high,랭크 안내만 존재
+X07473,1,기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적 레벨≤아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,
+X07474,1,돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,medium,
+X07475,1,"장비숙련 / AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07476,1,멀티어택 : AP 1 이상으로 공격시 적 다음 유닛 HP-1.,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07477,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_unit_one,modify_stats,summon_soul=+2,persistent,medium,대상 카드 소울 비용 증가
+X07478,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_unit_one,modify_stats,summon_soul=+2,persistent,medium,
+X07479,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_unit_one,modify_stats,summon_soul=+2,persistent,medium,
+X07480,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_unit_one,modify_stats,summon_soul=+2,persistent,medium,
