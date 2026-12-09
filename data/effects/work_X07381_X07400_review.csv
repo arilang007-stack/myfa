@@ -35,18 +35,18 @@ X07392,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status
 X07393,1,"AP1이상 공격시, 상대 유닛 DP1이상이면, AP+2/HP+1.",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,공격 중 자기 능력치 변화
 X07393,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
 X07394,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,DP에 막히면 효과 무효
-X07394,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
-X07395,1,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07394,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07395,1,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
 X07395,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,passive,,,self,other,F기호 수치=필드 카드 수 기반,while_on_field,low,기본 카드 수치 공식 설명; F의 정확한 계산 방식 미확정
 X07396,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
-X07396,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07396,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
 X07396,3,공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정.,passive,,,self,other,T기호 수치=소환 턴 일의 자리 기반,while_on_field,low,기본 카드 수치 공식 설명; T의 정확한 계산 방식 미확정
 X07397,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하의 적 파괴,,opponent,other,HP 흡수,instant,low,흡수되는 HP의 수신 대상·산식이 불명확
-X07397,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07397,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
 X07398,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
-X07398,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다..",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,원문 말미 마침표 2개
+X07398,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,원문 말미 마침표 2개
 X07399,1,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성.",on_defend,,,own_player,generate_soul,다음 아군 턴 모든 속성 유소울 +1,instant,medium,다음 턴 생성 효과
-X07399,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07399,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
 X07400,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,damage=+1,this_attack,high,
 X07400,2,라냐는 소환시 불안정상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=불안정상태,persistent,high,
 X07400,3,불안정상태 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.,on_status_start,status=불안정상태,,self,set_stats,ap=1~7;hp=1~7,persistent,medium,AP/HP 무작위 수치; 각 수치 독립 추첨 여부 미확정
