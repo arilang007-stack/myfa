@@ -1,89 +1,166 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X07761,,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 장비,,opponent,add_bonus_damage,2,this_attack,high,
-X07761,,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
-X07761,,유닛1 : AP+1,passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07761,,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
-X07762,,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,특수기술을 일반기술로 전환.
-X07762,,"AP,HP+1",activated,섀도우펌핑 발동,○ ~ ○○○,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑. 원문은 비용 범위만 제시.
-X07762,,페어리콜 or 정령의도움 ○○,activated,섀도우스킬 선택,○○,unknown,other,shadow_skill=페어리콜|정령의도움;selection=택1,instant,low,FAQ 참조 항목으로 스킬의 실제 효과·대상은 원문만으로 특정 불가.
-X07762,,하급강화 or 생명회복 후 영구화,activated,섀도우쉬프트 선택,○○○,unknown,other,choice=하급강화|생명회복;duration=permanent,permanent,low,영구화되는 효과의 구체 내용·대상은 FAQ 근거가 없어 추정하지 않음.
-X07763,,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07763,,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07763,,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07763,,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07763,,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
-X07764,,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술 보유 조건을 특수기술로 한정하지 않음.
-X07764,,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,"●●, +● (연속 사용시 발동비용 1소울 증가)",self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07764,,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07764,,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07764,,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07764,,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
-X07765,,"AP 1 이상 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
-X07765,,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ● (연속사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07765,,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07765,,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07765,,3의 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07765,,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
-X07765,,"데스솔콜렉터N → 나이트라이더 : AP+2, HP+3, AC+1",passive,상성카드=나이트라이더,,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,상성효과.
-X07765,,AC+1,passive,상성카드=나이트라이더,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07765,,"나이트라이더 → 데스솔콜렉터 : AP+2, HP+3, AC+2",passive,상성카드=데스솔콜렉터,,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,상성효과.
-X07765,,AC+2,passive,상성카드=데스솔콜렉터,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07765,,"데스마스크 → 데스솔콜렉터 : AP/HP+2, HC-1",passive,상성카드=데스마스크,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07765,,HC-1,passive,상성카드=데스마스크,,self,other,HC=-1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07765,,데스다이스 → 데스솔콜렉터 : AP/HP+2,passive,상성카드=데스다이스,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07765,,"스컬오닉스 → 데스솔콜렉터 : AP+3, HP+2",passive,상성카드=스컬오닉스,,self,modify_stats,ap=+3;hp=+2,while_on_field,medium,상성효과.
-X07766,,"AP 1 이상으로 공격시 상대는 AP-1, DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
-X07766,,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07766,,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07766,,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07766,,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07766,,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
-X07766,,"그레이위치 → 이블크로우 : AP/HP+2, DP+1, AC+1",passive,상성카드=그레이위치,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
-X07766,,AC+1,passive,상성카드=그레이위치,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07766,,"이블크로우 → 그레이위치 : AP/HP+2, DP+1, AC+1",passive,상성카드=이블크로우,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
-X07766,,이블크로우 → 그레이위치,passive,상성카드=이블크로우,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07766,,"붉은매 → 이블크로우 : AP/HP+2, DP+1, AC+1",passive,상성카드=붉은매,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
-X07766,,붉은매 → 이블크로우,passive,상성카드=붉은매,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07766,,"마녀의비약 장착시 : AP/HP+2, DC-1",passive,아이템 장착=마녀의비약,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
-X07766,,DC-1,passive,아이템 장착=마녀의비약,,equipped_unit,other,DC=-1,while_equipped,low,아이템 장착 부가 수치.
-X07766,,"홍과 장착시 : AP/HP+2, DC-1",passive,아이템 장착=홍과,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
-X07766,,홍과 장착시,passive,아이템 장착=홍과,,equipped_unit,other,DC=-1,while_equipped,low,아이템 장착 부가 수치.
-X07767,,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07767,,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07767,,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07768,,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07768,,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07768,,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07769,,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
-X07769,,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07769,,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07769,,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07769,,"헬크리처 → 카오틱비스트 : AP/DP/HP+1, C+1",passive,상성카드=헬크리처,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
-X07769,,C+1,passive,상성카드=헬크리처,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07769,,"카오틱비스트 → 헬크리처 : AP/DP/HP+1, C+1",passive,상성카드=카오틱비스트,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
-X07769,,카오틱비스트 → 헬크리처,passive,상성카드=카오틱비스트,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07769,,"헬라이언 → 카오틱비스트 : AP/HP+2, AC+1",passive,상성카드=헬라이언,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07769,,AC+1,passive,상성카드=헬라이언,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07769,,"붉은버섯 장착시 : AP/DP+2, DC-5",passive,아이템 장착=붉은버섯,,equipped_unit,modify_stats,ap=+2;dp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
-X07769,,DC-5,passive,아이템 장착=붉은버섯,,equipped_unit,other,DC=-5,while_equipped,low,아이템 장착 부가 수치.
-X07769,,"불의오카리나 장착시 : AP/HP+2, AC+1",passive,아이템 장착=불의오카리나,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
-X07769,,불의오카리나 장착시,passive,아이템 장착=불의오카리나,,equipped_unit,other,AC=+1,while_equipped,low,아이템 장착 부가 수치.
-X07770,,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0,n_turns:1,high,
-X07770,,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,n_turns:1,high,
-X07770,,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07770,,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07770,,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
-X07770,,"루나틱비스트 → 아쿠아아이 : AP/HP+2, HC+2",passive,상성카드=루나틱비스트,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07770,,HC+2,passive,상성카드=루나틱비스트,,self,other,HC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07770,,"아쿠아아이 → 루나틱비스트 : AP/HP+2, AC+2",passive,상성카드=아쿠아아이,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07770,,AC+2,passive,상성카드=아쿠아아이,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07770,,"딥블루아이 → 아쿠아아이 : AP+1, HP+3, 코인확률+10%",passive,상성카드=딥블루아이,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,상성효과.
-X07770,,코인확률+10%,passive,상성카드=딥블루아이,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07761,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 장비,,opponent,add_bonus_damage,2,this_attack,high,
+X07761,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07761,3,유닛1 : AP+1,passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07761,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드 동일 소속 유닛 수(자신 포함)=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 인원수별 공방체.
+X07762,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,특수기술을 일반기술로 전환.
+X07762,2,"AP,HP+1",activated,섀도우펌핑 발동,○ ~ ○○○,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑. 원문은 비용 범위만 제시.
+X07762,3,페어리콜 or 정령의도움 ○○,activated,섀도우스킬 선택,○○,unknown,other,shadow_skill=페어리콜|정령의도움;selection=택1,instant,low,FAQ 참조 항목으로 스킬의 실제 효과·대상은 원문만으로 특정 불가.
+X07762,4,하급강화 or 생명회복 후 영구화,activated,섀도우쉬프트 선택,○○○,unknown,other,choice=하급강화|생명회복;duration=permanent,permanent,low,영구화되는 효과의 구체 내용·대상은 FAQ 근거가 없어 추정하지 않음.
+X07763,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,2,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,3,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,4,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,5,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07764,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술 보유 조건을 특수기술로 한정하지 않음.
+X07764,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,"●●, +● (연속 사용시 발동비용 1소울 증가)",self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07764,3,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07764,4,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07764,5,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07764,6,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07765,1,"AP 1 이상 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07765,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ● (연속사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07765,3,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07765,4,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07765,5,3의 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07765,6,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07765,7,"데스솔콜렉터N → 나이트라이더 : AP+2, HP+3, AC+1",passive,상성카드=나이트라이더,,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,상성효과.
+X07765,8,AC+1,passive,상성카드=나이트라이더,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07765,9,"나이트라이더 → 데스솔콜렉터 : AP+2, HP+3, AC+2",passive,상성카드=데스솔콜렉터,,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,상성효과.
+X07765,10,AC+2,passive,상성카드=데스솔콜렉터,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07765,11,"데스마스크 → 데스솔콜렉터 : AP/HP+2, HC-1",passive,상성카드=데스마스크,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07765,12,HC-1,passive,상성카드=데스마스크,,self,other,HC=-1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07765,13,데스다이스 → 데스솔콜렉터 : AP/HP+2,passive,상성카드=데스다이스,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07765,14,"스컬오닉스 → 데스솔콜렉터 : AP+3, HP+2",passive,상성카드=스컬오닉스,,self,modify_stats,ap=+3;hp=+2,while_on_field,medium,상성효과.
+X07766,1,"AP 1 이상으로 공격시 상대는 AP-1, DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07766,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07766,3,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07766,4,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07766,5,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07766,6,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07766,7,"그레이위치 → 이블크로우 : AP/HP+2, DP+1, AC+1",passive,상성카드=그레이위치,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07766,8,AC+1,passive,상성카드=그레이위치,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07766,9,"이블크로우 → 그레이위치 : AP/HP+2, DP+1, AC+1",passive,상성카드=이블크로우,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07766,10,이블크로우 → 그레이위치,passive,상성카드=이블크로우,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07766,11,"붉은매 → 이블크로우 : AP/HP+2, DP+1, AC+1",passive,상성카드=붉은매,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07766,12,붉은매 → 이블크로우,passive,상성카드=붉은매,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07766,13,"마녀의비약 장착시 : AP/HP+2, DC-1",passive,아이템 장착=마녀의비약,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07766,14,DC-1,passive,아이템 장착=마녀의비약,,equipped_unit,other,DC=-1,while_equipped,low,아이템 장착 부가 수치.
+X07766,15,"홍과 장착시 : AP/HP+2, DC-1",passive,아이템 장착=홍과,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07766,16,홍과 장착시,passive,아이템 장착=홍과,,equipped_unit,other,DC=-1,while_equipped,low,아이템 장착 부가 수치.
+X07767,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07767,2,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07767,3,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07768,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07768,2,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07768,3,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07769,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07769,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07769,3,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07769,4,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07769,5,"헬크리처 → 카오틱비스트 : AP/DP/HP+1, C+1",passive,상성카드=헬크리처,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07769,6,C+1,passive,상성카드=헬크리처,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07769,7,"카오틱비스트 → 헬크리처 : AP/DP/HP+1, C+1",passive,상성카드=카오틱비스트,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07769,8,카오틱비스트 → 헬크리처,passive,상성카드=카오틱비스트,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07769,9,"헬라이언 → 카오틱비스트 : AP/HP+2, AC+1",passive,상성카드=헬라이언,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07769,10,AC+1,passive,상성카드=헬라이언,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07769,11,"붉은버섯 장착시 : AP/DP+2, DC-5",passive,아이템 장착=붉은버섯,,equipped_unit,modify_stats,ap=+2;dp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07769,12,DC-5,passive,아이템 장착=붉은버섯,,equipped_unit,other,DC=-5,while_equipped,low,아이템 장착 부가 수치.
+X07769,13,"불의오카리나 장착시 : AP/HP+2, AC+1",passive,아이템 장착=불의오카리나,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07769,14,불의오카리나 장착시,passive,아이템 장착=불의오카리나,,equipped_unit,other,AC=+1,while_equipped,low,아이템 장착 부가 수치.
+X07770,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0,n_turns:1,high,
+X07770,2,DP+1,on_attack,AP ≥ 1,,opponent,modify_stats,dp=+1,n_turns:1,high,
+X07770,3,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07770,4,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07770,5,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07770,6,"루나틱비스트 → 아쿠아아이 : AP/HP+2, HC+2",passive,상성카드=루나틱비스트,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07770,7,HC+2,passive,상성카드=루나틱비스트,,self,other,HC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07770,8,"아쿠아아이 → 루나틱비스트 : AP/HP+2, AC+2",passive,상성카드=아쿠아아이,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07770,9,AC+2,passive,상성카드=아쿠아아이,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07770,10,"딥블루아이 → 아쿠아아이 : AP+1, HP+3, 코인확률+10%",passive,상성카드=딥블루아이,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,상성효과.
+X07770,11,코인확률+10%,passive,상성카드=딥블루아이,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07771,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07771,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,●●●,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07772,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07772,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,●●●,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07773,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,자신 속성 2소울;반복 사용시 무소울 비용 +1,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. 반복 사용마다 무소울 비용이 1씩 증가.
+X07773,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,3소울,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07773,3,"머메프린세스 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=머메프린세스,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07773,4,C+1,passive,상성카드=머메프린세스,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07773,5,"허밍세이렌 → 머메프린세스 : AP/HP+2, 코인확률+10%",passive,상성카드=허밍세이렌,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07773,6,코인확률+10%,passive,상성카드=허밍세이렌,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07773,7,"엔젤머메이드 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=엔젤머메이드,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07773,8,엔젤머메이드 → 허밍세이렌,passive,상성카드=엔젤머메이드,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07773,9,"허무의반지 장착시 : AP+3, C+1",passive,아이템 장착=허무의반지,,equipped_unit,modify_stats,ap=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07773,10,허무의반지 장착시,passive,아이템 장착=허무의반지,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.
+X07773,11,"인어의보석 장착시 : AP/HP+1, C+1",passive,아이템 장착=인어의보석,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07773,12,인어의보석 장착시,passive,아이템 장착=인어의보석,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.
+X07774,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07774,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07774,3,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,●●●,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07774,4,"물의정령술사 → 선더닛시 : AP/HP+2, DP+1, 코인확률+10%",passive,상성카드=물의정령술사,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07774,5,코인확률+10%,passive,상성카드=물의정령술사,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07774,6,"선더닛시 → 물의정령술사 : AP/HP+2, DP+1, AC+1",passive,상성카드=선더닛시,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07774,7,AC+1,passive,상성카드=선더닛시,,self,other,AC=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07774,8,"케르니아 → 선더닛시 : AP/HP+2, DP+1, 코인확률+10%",passive,상성카드=케르니아,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07774,9,케르니아 → 선더닛시,passive,상성카드=케르니아,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07774,10,"물방울주머니 장착시 : AP+4, 코인확률+10%",passive,아이템 장착=물방울주머니,,equipped_unit,modify_stats,ap=+4,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07774,11,물방울주머니 장착시,passive,아이템 장착=물방울주머니,,equipped_unit,modify_coin,coin_probability=+10%,while_equipped,medium,장착 아이템 부가 수치.
+X07774,12,"낙뢰의망토 장착시 : AP+3, HP+2",passive,아이템 장착=낙뢰의망토,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07775,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07775,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07775,3,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,●,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07775,4,자신 파괴,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07775,5,"스트롱빈N → 쓰론빈 : AP+1, HP+1",passive,상성카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과.
+X07775,6,"쓰론빈 → 스트롱빈N : AP+1, HP+1",passive,상성카드=쓰론빈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과.
+X07776,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07776,2,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,●,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07776,3,자신 소멸,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07776,4,"포레스트노움 → 하쉬롯트 : HP+3, AC+2",passive,상성카드=포레스트노움,,self,modify_stats,hp=+3,while_on_field,medium,상성효과.
+X07776,5,AC+2,passive,상성카드=포레스트노움,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07776,6,"하쉬롯트 → 포레스트노움 : AP/DP/HP+1, 코인확률+10%",passive,상성카드=하쉬롯트,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07776,7,코인확률+10%,passive,상성카드=하쉬롯트,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07776,8,"드루이드헬퍼 → 하쉬롯트 : AP+1, HP+3",passive,상성카드=드루이드헬퍼,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,상성효과.
+X07776,9,"재생의창 장착시 : HP+3, 코인확률+10%",passive,아이템 장착=재생의창,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07776,10,코인확률+10%,passive,아이템 장착=재생의창,,equipped_unit,modify_coin,coin_probability=+10%,while_equipped,medium,장착 아이템 부가 수치.
+X07776,11,"마지막잎새 장착시 : HP+3, AC+2",passive,아이템 장착=마지막잎새,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07776,12,마지막잎새 장착시,passive,아이템 장착=마지막잎새,,equipped_unit,other,AC=+2,while_equipped,low,장착 아이템 부가 수치.
+X07777,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격은 AP 자체 변경이 아닌 추가 피해 +1.
+X07777,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,●● +●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07777,3,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,●,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07777,4,자신 파괴,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07778,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07778,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07778,3,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,●,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07778,4,자신 소멸,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07778,5,"포레스원더러 → 메탈팬더 : AP/HP+2, C+1, 코인확률+10%",passive,상성카드=포레스원더러,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07778,6,C+1,passive,상성카드=포레스원더러,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,7,코인확률+10%,passive,상성카드=포레스원더러,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,8,"메탈팬더 → 포레스원더러 : AP/HP+2, AC+2",passive,상성카드=메탈팬더,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07778,9,AC+2,passive,상성카드=메탈팬더,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,10,"레인져 → 메탈팬더 : AP/HP+2, C+1, 코인확률+10%",passive,상성카드=레인져,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07778,11,레인져 → 메탈팬더,passive,상성카드=레인져,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,12,레인져 → 메탈팬더,passive,상성카드=레인져,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,13,"각성의열매 장착시 : DP+1, HP+3",passive,아이템 장착=각성의열매,,equipped_unit,modify_stats,dp=+1;hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07778,14,"태엽장치 장착시 : AP/DP/HP+1, C+1",passive,아이템 장착=태엽장치,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07778,15,태엽장치 장착시,passive,아이템 장착=태엽장치,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.
+X07779,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07779,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07779,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아군 필드 아이템 장착 유닛 전체,●+●(연속 사용시 1소울 증가),all_allies,modify_stats,ap=+1;hp=+1;filter=아이템 장착 유닛,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07779,4,"정복자 → 워락커맨더 : DP+2, HP+3, AC-1",passive,상성카드=정복자,,self,modify_stats,dp=+2;hp=+3,while_on_field,medium,상성효과.
+X07779,5,AC-1,passive,상성카드=정복자,,self,other,AC=-1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07779,6,"워락커맨더 → 정복자 : AP+4, HP+2",passive,상성카드=워락커맨더,,self,modify_stats,ap=+4;hp=+2,while_on_field,medium,상성효과.
+X07779,7,"퀸메이브 → 워락커맨더 : AP/HP+2, DP+1",passive,상성카드=퀸메이브,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,상성효과.
+X07779,8,"스케일마스터 장착시 : DP+1, HP+3",passive,아이템 장착=스케일마스터,,equipped_unit,modify_stats,dp=+1;hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07779,9,"데슬 장착시 : AP+4, HP+1",passive,아이템 장착=데슬,,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07780,1,"AP 1 이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 장비; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07780,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●(연속 사용시 1소울 증가),self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07780,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아군 필드 아이템 장착 유닛 전체,● + ●(연속 사용시 1소울 증가),all_allies,modify_stats,ap=+1;hp=+1;filter=아이템 장착 유닛,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
