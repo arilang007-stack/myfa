@@ -3752,3 +3752,13 @@
 - other 17행은 X08128 속성 변경 2, X08129–X08135 킬 수 초기화 7 및 C 부가 수치 7, X08140 AC+1 1. C/AC는 사용자 확정에 따라 other/low 유지.
 - 허용 operation 후보: reset_kill_count(킬 수 초기화), change_attribute(속성 변경). MASTER_INSTRUCTIONS.md 허용값에 없어 사용자 확인 대기. 정식 결과 및 Master 통합 보류.
 - 감사 audit_X08121_X08140_round1.md. 다음 범위 X08141 이후는 해당 확인 후 진행.
+
+
+## X08121–X08140 의미 재검수 및 필수 검사 완료 (2026-12-10)
+- 사용자 승인에 따라 `reset_kill_count`(누적 킬 수 0 초기화)와 `change_attribute`(속성 변경)를 허용 operation에 추가했다. 정의는 chatgpt-workspace의 MASTER_INSTRUCTIONS.md 및 effect_classification_guide.md에 반영했으며 main은 읽기 전용.
+- X08128 속성 변경 2행을 change_attribute로, X08129–X08135 킬 수 초기화 7행을 reset_kill_count로 수정했다. C 부가 수치 7행과 X08140 AC+1 1행은 의미 미확정으로 other/low 유지.
+- '무한턴' 표기 상태 8행을 persistent로 바로잡았다.
+- 최종 결과 result_X08121_X08140.csv 및 작업본 work_X08121_X08140_review.csv: 100행 / 20 IDs.
+- 8개 검사: 헤더/12열 100/100; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 불일치 0; 전체 span/중복 span/effect_no 연속성/고유 키 오류 0; other/unknown 0/100=0.00%; 원문 외 효과 0.
+- 신뢰도 high 32, medium 52, low 15. Master 통합은 승인된 X08081–X08180 전체 범위 재검수 완료 후 high 행만 수행한다.
+- 다음 작업: X08141–X08160.
