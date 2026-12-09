@@ -13,6 +13,13 @@ X07942,6,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify
 X07942,7,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 표.
 X07942,8,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 표.
 X07942,9,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 표.
+X07942,10,AC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,AC=+1,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,11,HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,HC=+1,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,12,C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,other,C=+1,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,13,AC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,AC=+2,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,14,HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,HC=+2,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,15,C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,other,C=+2,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,16,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
 X07943,1,게임내 NPC 퀘스트 용병단 입단과 잔당소탕을 통하여 총 2장 획득하실 수 있습니다,other,획득 경로 안내,,other,none,,instant,high,전투 효과가 아닌 NPC 퀘스트 보상 안내. 후속 이벤트 설명은 카드 획득 메타정보.
 X07944,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포.
 X07944,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
@@ -68,10 +75,3 @@ X07959,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,a
 X07960,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 소속 아군 필드 유닛 수(자신 제외),this_attack,high,리더쉽어택.
 X07960,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
 X07960,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=화이트워리어;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
-X07942,10,AC,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,AC=+1,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,11,HC,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,HC=+1,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,12,C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,other,C=+1,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,13,AC,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,AC=+2,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,14,HC,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,HC=+2,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,15,C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,other,C=+2,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,16,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
