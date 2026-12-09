@@ -23,3 +23,7 @@
 - X08051–X08060 고유특능 제한은 별도 효과 행 대신 실제 동작 행의 note에 보존.
 - 재검사 결과: 헤더/12열 71/71; ID 20/20; enum 0; duration 0; source_span 0; 중복 span 0; Master 키 충돌 0; effect_no 연속성 0; other/unknown 2/71=2.82%. 원문 외 효과 생성 0.
 - 의미 재검수 상태: 완료. Master 통합은 전체 100-ID 통합 대조 후 진행.
+
+
+## 최종 분류 신뢰도 집계 (100-ID 통합 전 기준)
+- 최종 작업본 71행: high 63 / medium 8 / low 0. other/unknown 2/71=2.82%.
