@@ -7753,3 +7753,17 @@ X06255,3," / ※51레벨이상 계정 사용시, 마법 / 발동후 아군 백�
 X06258,1,아군 핸드/필드 빛속성 카드 수 / 이하의 레벨인 적 필드 마법1을 /,activated,,,enemy_field_unit_1,destroy,card=적 필드 마법 1;condition=마법 레벨≤아군 핸드/필드 빛속성 카드 수,instant,high,
 X06258,2," 파괴시키고, 파괴한 마법의 레벨 / 이상인 적 필드 유닛들을 행동불",activated,적 필드 마법1 파괴 성공,,all_enemies,apply_status,status=행동불능;condition=유닛 레벨≥파괴 마법 레벨,n_turns:1,high,
 X06258,3, / 능시킨 후 행동불능 유닛수만큼 / 아군 다음턴 생성 빛소울을 증가.,activated,적 필드 마법1 파괴 성공,,own_player,generate_soul,light_soul=+행동불능 적 유닛 수;timing=다음 턴 생성량,instant,high,
+X06264,1,적 핸드 카드 1의 이름수 절반(올 / 림)만큼 AP/HP가 영구히 증가하 / 고 4차강화,activated,적 핸드 카드 1 존재,,ally_field_unit_1,other,summoned_card_stats=ap/hp=ceil(적 핸드 카드 이름 글자 수/2),permanent,high,이후 소환되는 엘라림성벽 유닛의 능력치
+X06264,2," 능력을 보유한 ""엘라 / 림성벽"" 유닛 1을 아군 필드 다음 / 위치에 소환한다.",activated,적 핸드 카드 1 존재,,next_ally_field_unit,create_card,card=엘라림성벽;ap/hp=ceil(적 핸드 카드 이름 글자 수/2);skill=4차강화능력;position=next,instant,high,적 핸드 카드가 없으면 발동되지 않음
+X06267,1,적 필드 유닛 전체에게 아군 백필 / 드 에카마엘지형수(최대5)만큼 각 /,activated,아군 백필드 에카마엘 지형≥1,,all_enemies,deal_damage,damage=아군 백필드 에카마엘 지형 수;max=5;method=방체 단계별,instant,high,
+X06267,2, 각 방체 단계별 데미지를 주고 마 / 법 발동레벨이 4이상이면 아군 소 /,activated,마법 발동 레벨≥4,,ally_discard_pile,destroy,card=디멘션트리거 1,instant,high,아군 소각장 카드 삭제
+X06267,3," 각장 ""디멘션트리거"" 1 삭제후 데 / 미지수치를 1 증가시킨다.(최대6)",activated,마법 발동 레벨≥4,,all_enemies,deal_damage,damage=기본 피해+1;max=6;method=방체 단계별,instant,high,
+X06269,1,"아군 핸드 유닛1을 ""용사의심장"" / 으로 교체한 후 아군 핸드, 필드",activated,,,ally_hand_unit_one,transform_card,to=용사의심장,instant,high,
+X06269,2," / 유닛 수만큼인 AP/HP를 영구히 / 가지고 NCS소울, 무속성으로 영",activated,,,last_ally_field_unit,create_card,card=골든미믹;ap=아군 핸드/필드 유닛 수;hp=아군 핸드/필드 유닛 수;position=last,instant,high,
+X06269,3," / 구히 변경된 ""골든미믹"" 유닛 1을 / 아군 필드 맨 뒤에 소환한다.",activated,,,last_ally_field_unit,other,soul=NCS;attribute=무속성;duration=영구,permanent,high,소환 유닛의 소울·속성 변경
+X06271,1,"아군 핸드 유닛 1을 NCS소울 ""프 /",activated,,,ally_hand_unit_one,transform_card,to=NCS소울 프레야만능키,instant,high,
+X06271,2," 레야만능키""로 교체한 후 아군 필 / 드 유닛 1을",activated,,,ally_field_unit_1,transform_card,to=프레야스타크,instant,high,
+X06271,3," ""프레야스타크""로 교 / 체하고, 아군 적군",activated,,,own_player,destroy,card=아군 백필드 매직랜드 1,instant,high,매직랜드 고유값으로 판별
+X06271,4, 백필드에 위치 / 한 매직랜드 1을 각각 파괴한다.,activated,,,enemy_player,destroy,card=적 백필드 매직랜드 1,instant,high,매직랜드 고유값으로 판별
+X06279,1,아군 핸드 또는 필드에 드래곤 종 / 족 카드가 존재하면 아군 필드 유 / 닛 1의 AP/HP를,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,
+X06279,2, 영구히 1 증가시 / 킨 후 해당 유닛에게 메가브레스 / 공격기술을 영구히 부여한다.,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,grant_skill,skill=메가브레스(공격기술),permanent,high,적 1 파괴 시 적 핸드 유닛 카드 1 소각
