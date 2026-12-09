@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06821,1,상성카드 : 블러드모스 (DP+1),passive,블러드모스 상성 적용,,self,modify_stats,dp=+1,while_on_field,medium,
+X06822,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AP/HP+1. / ☆ 상성카드 : 대장장이.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,value=1,this_attack,high,용맹공격
+X06822,2,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AP/HP+1.,passive,대장장이 상성 적용,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X06823,1,"☆ 상성효과 : AP+1 : 천도복숭아 / HP+1 : 황금사과. / ☆ 상성카드 : 천도복숭아, 황금사과.",passive,천도복숭아 상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,
+X06823,2,☆ 상성효과 : AP+1 : 천도복숭아 / HP+1 : 황금사과.,passive,황금사과 상성 적용,,self,modify_stats,hp=+1,while_on_field,medium,
+X06824,1,"시체부활 / 자신 파괴시, 적군 소각장 맨 위 유닛을 아군 필드 다음 위치에 소환.",on_destroy,자신 파괴,,next_ally_field_unit,move_card,card=적 소각장 맨 위 유닛;destination=아군 필드 다음 위치,instant,high,시체부활
+X06825,1,"블러드스윕 / 자신 파괴시, 자신을 파괴시킨 적군1 파괴. 아군 백필드 지형 1 파괴.",on_destroy,자신 파괴,,enemy_field_unit_1,destroy,count=1,instant,high,블러드스윕
+X06825,2,"자신 파괴시, 자신을 파괴시킨 적군1 파괴. 아군 백필드 지형 1 파괴.",on_destroy,자신 파괴,,ally_backfield_terrain,destroy,count=1,instant,high,블러드스윕
+X06826,1,"기술방어 : 자신 방어시, 상대의 특수기술을 일반공격 기술로 변환. / ★ 기술방어보다 먼저 발동하는 기술 목록 / 기술파괴, 스킬마스터리, 잠재공격, 스킬카피",on_defend,,,opponent,replace_skill,skill=일반공격,this_attack,medium,기술방어. 우선 발동 기술 목록은 note로 보존
+X06827,1,"네추럴서먼 / 적1 파괴시, 해당 유닛 레벨 이하인 아군 핸드유닛1을 복사하여 아군 필드 맨 뒤에 소환.",on_kill,적 유닛1 파괴;복사 대상 아군 핸드 유닛 레벨≤파괴된 적 유닛 레벨,,ally_hand_unit_one,create_card,card=대상 아군 핸드 유닛 복사본;destination=아군 필드 맨 뒤,instant,medium,복사 대상이 여러 장일 때 선택 기준 미확정
+X06828,1,킬스매쉬 / AP 1이상으로 공격시 자신의 KILL수로 적 다음 유닛 1에게 물리 데미지.,on_attack,AP≥1,,next_enemy_field_unit,deal_damage,damage=자신 Kill 수;type=물리,instant,high,킬스매쉬
+X06829,1,"어스브레스 : 자신파괴시, 아군 적군 LP + 대지속성 지형 절반(올림)만큼 적 유닛 1부터 방체 단계별 데미지 (최대 15). / ▶ 스킬 발동 후 LP감소 없음. / ▶ 배틀 필드 유닛은 데미지 대상 제외",on_destroy,자신 파괴,,all_enemies,deal_damage,damage=방체 단계별;count=아군 LP+적군 LP+대지속성 지형 수 절반 올림;max=15,instant,low,LP와 지형 수 결합 산식의 기준 미확정. 배틀 필드 유닛은 대상 제외
+X06830,1,솔블래스트 / AP 1이상으로 공격시 남은 무소울로 적군 다음 유닛 1에게 물리 데미지. 남은 소울 소각.,on_attack,AP≥1,,next_enemy_field_unit,deal_damage,damage=남은 무소울;type=물리,instant,medium,소울 블래스트
+X06830,2,AP 1이상으로 공격시 남은 무소울로 적군 다음 유닛 1에게 물리 데미지. 남은 소울 소각.,on_attack,앞선 피해 처리 후,,own_player,remove_soul,soul=남은 소울 전체,instant,medium,
+X06831,1,☆ 상성효과 : AP+1. / ☆ 상성카드 : 스켈톤몸통. / ▶ 2차 강화 유닛 특징 : 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,passive,스켈톤몸통 상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,
+X06831,2,☆ 상성카드 : 스켈톤몸통. / ▶ 2차 강화 유닛 특징 : 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,turn_start,2차 강화 카드가 필드에 존재;다음 턴부터,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1,while_on_field,medium,지형처럼 매 턴 생성
+X06832,1,상성카드 : 데몬의심장 / 2차 강화 유닛 특징 / 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 존재;다음 턴부터,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1,while_on_field,medium,지형처럼 매 턴 생성
+X06833,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다. / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_attack,AP≥1;상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격
+X06833,2,/ 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,1차 강화 유닛 공통 특징
+X06834,1,상성카드 : 조개갑옷 / 2차 강화 유닛 특징 / 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 존재;다음 턴부터,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1,while_on_field,medium,지형처럼 매 턴 생성
+X06835,1,상성카드 : 실버바인퍼퓸 / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,
+X06836,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다. / 상성카드 : 무도회가면 / 2차 강화 유닛 특징,on_attack,AP≥1,,self,set_attack_power,ap=기존 AP-1;attack_power=2×(기존 AP-1),this_attack,medium,연속공격
+X06836,2,상성카드 : 무도회가면 / 2차 강화 유닛 특징 / 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 존재;다음 턴부터,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1,while_on_field,medium,지형처럼 매 턴 생성
+X06837,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. / 상성카드 : 성배 / 2차 강화 유닛 특징,on_attack,AP≥1;상대 AP≥5,,opponent,set_stats,ap=0;dp=0,this_attack,high,순화능력
+X06837,2,상성카드 : 성배 / 2차 강화 유닛 특징 / 2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 존재;다음 턴부터,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1,while_on_field,medium,지형처럼 매 턴 생성
+X06838,1,상성카드 : 마그마웍 / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,
+X06839,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다. / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.",on_attack,AP≥1;상대가 장비 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,무기봉쇄
+X06839,2,/ 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,
+X06840,1,상성카드 : 머슈룸캡,passive,뮤턴트엔트 상성 적용,,self,modify_stats,coin=+1;hp=+2,while_on_field,medium,
