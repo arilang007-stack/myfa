@@ -3033,3 +3033,11 @@
 - 필수 검사: 12열 27/27; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 0; 의미 대조 완료.
 - Master high 10행 추가, medium/low 보류. 감사 data/effects/audit_X06741_X06760_round1.md.
 - 다음 작업 ID X06761.
+
+
+## X06761–X06780 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 작업 ID X06761–X06780 20/20, 원문 main X06781–X06800. 유닛 기술/상성효과.
+- 작업본 data/effects/work_X06761_X06780_review.csv: 33행. high 14, medium 19, low 0.
+- 필수 검사: 12열 33/33; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 0; 의미 대조 완료.
+- Master high 14행 추가, medium/low 보류. 감사 data/effects/audit_X06761_X06780_round1.md.
+- 다음 작업 ID X06781.
