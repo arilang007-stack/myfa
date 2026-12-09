@@ -1,12 +1,12 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07821,1,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 마법,,opponent,add_bonus_damage,2,this_attack,high,마법숙련.
 X07821,2,이블헌터C → 이블헌터B : HP+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07821,3,"이블헌터C → 이블헌터B : HP+2, AC+2.",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07821,3,"이블헌터C → 이블헌터B : HP+2, AC+2,",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
 X07821,4,이블헌터B → 이블헌터C : HP+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_stats,hp=+1,while_on_field,medium,
 X07821,5,"이블헌터B → 이블헌터C : HP+1, C+1.",passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07822,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격.
 X07822,2,이블헌터C → 이블헌터B : HP+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07822,3,"이블헌터C → 이블헌터B : HP+2, AC+2.",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,
+X07822,3,"이블헌터C → 이블헌터B : HP+2, AC+2,",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,
 X07822,4,이블헌터B → 이블헌터C : HP+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_stats,hp=+1,while_on_field,medium,
 X07822,5,"이블헌터B → 이블헌터C : HP+1, C+1.",passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07823,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
