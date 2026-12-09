@@ -11,7 +11,7 @@ X07663,3,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행�
 X07664,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07665,1,"공격시, 적에게 데미지를 주지 못한 경우 상대 유닛은 영구히 일반공격, 일반방어 기술로 변경",on_attack,상대에게 데미지를 주지 못함,,opponent,replace_skill,skill=일반공격;일반방어,permanent,medium,
 X07665,2,특수능력 보유 유닛의 공격과 방어 특수능력을 상대 유닛의 보유 특수능력으로 변경,on_attack,상대에게 데미지를 주지 못함; 특수능력 보유 유닛,,opponent,other,상대 유닛의 공격·방어 특수능력을 변경,permanent,low,변경 대상이 누구의 특수능력인지 및 복수 기술의 교체 규칙이 불명확
-X07665,3,상대가 방어특수능력만 보유하고 있을 경우(ex:격노)에는 혼령흡수 공격기술은 유지된채 방어특수능력만 추가됩니다(ex:혼령흡수/격노),on_attack,상대가 방어특수능력만 보유,,opponent,grant_skill,상대 방어특수능력 유지 및 혼령흡수 공격기술 추가,permanent,medium,방어특수능력만 보유한 예외
+X07665,3,상대가 방어특수능력만 보유하고 있을 경우(ex:격노)에는 혼령흡수 공격기술은 유지된채 방어특수능력만 추가됩니다(ex:혼령흡수/격노),on_attack,상대가 방어특수능력만 보유,,opponent,grant_skill,skill=혼령흡수(공격),permanent,medium,기존 방어특수능력은 유지하고 혼령흡수 공격기술을 추가
 X07666,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07667,1,"자신 파괴 시, 자신 레벨 이하인 아군 필드 유닛 전체 광폭화 상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨 ≤ 자신 레벨,,all_allies,apply_status,status=광폭화,n_turns:2,high,
 X07668,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
