@@ -3264,3 +3264,13 @@
 - 상세 감사: `data/effects/audit_X07181_X07280_recheck_20261209.md`.
 - 결과 CSV·Master·감사 기록 저장 후 GitHub 재조회 완료: 결과 337행·100 IDs, Master 8,880행·신규 high 121행 누락 0.
 - 승인 범위 종료. 다음 시작 후보 X07281이며, 새 범위 승인 전에는 시작하지 않음.
+
+
+## X07281–X07380 신규 분류·전체 재검수·Master 통합 완료 (2026-12-09)
+- 신규 범위 X07281–X07380, 100/100 IDs. 원문은 main의 effects_unique.csv에서 확인했고 100개 모두 유닛 카드.
+- 내부 작업본 7개를 보존하고 통합 작업본 `data/effects/work_X07281_X07380_review.csv`: 240행 / 100 IDs.
+- confidence: high 164, medium 38, low 38. Master에는 high 164행만 통합했으며 medium/low 76행은 작업본에 보존.
+- 8개 필수 검사: 헤더·12열 240/240; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; effect_no 연속성 오류 0; 미확정 other/unknown 12/240=5.00%(AC/DC/HC/C 사용자 승인 예외 13행 별도 집계).
+- Master 통합 전 8,880행, 신규 high 164행, 기존 키 충돌 0. 통합 후 9,044행.
+- 상세 감사: `data/effects/audit_X07281_X07380_recheck_20261209.md`.
+- 다음 시작 ID X07381.
