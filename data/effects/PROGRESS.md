@@ -3148,3 +3148,11 @@
 - 누적 필수 검사 통과: 12열; ID 60/60; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 14/161 (8.70%); Master 고유 키 충돌 0.
 - Master X07021–X07040 high 19행 추가, medium/low 보류. 상세 감사 data/effects/audit_X07021_X07040_round1.md.
 - 다음 작업 ID X07041. 승인 범위 종료 X07080까지 40 IDs 남음.
+
+
+## X07041–X07060 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 범위 X06981–X07080 중 X07041–X07060 완료. 원문 main X07041–X07060, 카드 종류 유닛 20/20.
+- 작업본 누적 X06981–X07060: 212행. 이번 구간 high 19, medium 25, low 10.
+- 누적 필수 검사 통과: 12열; ID 80/80; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 21/212 (9.91%); Master 고유 키 충돌 0.
+- Master X07041–X07060 high 19행 추가, medium/low 보류. 상세 감사 data/effects/audit_X07041_X07060_round1.md.
+- 다음 작업 ID X07061. 승인 범위 종료 X07080까지 20 IDs 남음.
