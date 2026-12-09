@@ -10,8 +10,8 @@ X08083,2,"사용시, 해당 턴 특정 암흑마법의 소각장 카드 삭제 �
 X08084,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08084,2,"사용시, 해당 턴 발동한 모든 마법은 소각장에 동일 마법 카드 1장을 추가로 생성한다",activated,히어로 능력 카운터 2,,own_player,create_card,card=발동한 동일 마법;destination=아군 소각장;count=1,n_turns:1,medium,해당 턴 발동 마법마다 동일 카드 1장 생성
 X08085,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
-X08085,2,시점을 방턴으로 변경,activated,히어로 능력 카운터 2,,ally_hand_card_one,transform_card,timing=방턴,instant,medium,핸드의 첫 번째 불속성 공턴 마법의 시점을 변경
-X08085,3,1레벨 감소시킨다,activated,히어로 능력 카운터 2,,ally_hand_card_one,modify_level,level=-1,instant,medium,시점 변경과 레벨 감소를 별도 효과로 분리
+X08085,2,시점을 방턴으로 변경,activated,히어로 능력 카운터 2,,ally_hand_card_one,transform_card,timing=방턴,n_turns:1,medium,핸드의 첫 번째 불속성 공턴 마법의 시점을 변경
+X08085,3,1레벨 감소시킨다,activated,히어로 능력 카운터 2,,ally_hand_card_one,modify_level,level=-1,n_turns:1,medium,시점 변경과 레벨 감소를 별도 효과로 분리
 X08086,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08086,2,"사용시, 아군 덱과 핸드에 위치한 모든 파이어볼 마법의 효과를 영구히 ""적 필드 유닛 1, 2, 3 HP-3""으로 변경한다",activated,히어로 능력 카운터 3,,own_player,transform_card,"card=파이어볼;effect=적 필드 유닛 1, 2, 3 HP-3",permanent,medium,아군 덱과 핸드의 모든 파이어볼 마법 효과 변경
 X08087,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
@@ -25,7 +25,7 @@ X08090,2,"자신 파괴시, 자신의 기본 능력으로 아군 덱 맨위에 �
 X08091,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08091,2,"사용시, 핸드 금속 아이템1을 필드 유닛1에게 복사장착한다",activated,히어로 능력 카운터 3,,ally_field_unit_1,equip_card,card=핸드 금속 아이템 1 복사,instant,medium,아군 필드 유닛 1에 복사 장착
 X08092,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
-X08092,2,"사용시, 아군 핸드 금속 아이템 전체를 2레벨, 만능제한으로 변경한다",activated,히어로 능력 카운터 3,,ally_hand_all,transform_card,level=2;restriction=만능제한,instant,medium,
+X08092,2,"사용시, 아군 핸드 금속 아이템 전체를 2레벨, 만능제한으로 변경한다",activated,히어로 능력 카운터 3,,ally_hand_all,transform_card,level=2;restriction=만능제한,n_turns:1,medium,
 X08093,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08093,2,"사용시, 해당 턴 특정 대지마법의 물리데미지 효과가 HP 직접 데미지로 변경된다",activated,히어로 능력 카운터 3,,other,transform_card,damage_type=HP 직접 데미지,n_turns:1,medium,적용 마법은 원문 목록 참조
 X08094,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
@@ -36,7 +36,7 @@ X08095,2,"사용시, 해당 턴 적이 사용하는 특정 마법의 효과를 "
 X08096,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08096,2,아군 소각장 NCS가 없는 맨 위 유닛 1의 유소울 수만큼 아군 빛소울을 소각,activated,히어로 능력 카운터 3,,own_player,remove_soul,type=빛소울;count=대상 유닛의 유소울 수,instant,medium,소울이 부족하면 아래 소환 및 소울 소각 모두 실행되지 않음
 X08096,3,해당 유닛을 아군 필드 맨 앞에 소환,activated,히어로 능력 카운터 3;빛소울 충분,,ally_field_unit_1,move_card,from=아군 소각장 맨 위;to=아군 필드 맨 앞,instant,medium,맨 앞 소환
-X08096,4,아군 다음턴 생성 무소울 1 감소,activated,히어로 능력 카운터 3,,own_player,generate_soul,무소울=-1;when=next_turn,instant,medium,다음 턴 생성 무소울 수량 감소로 분류
+X08096,4,아군 다음턴 생성 무소울 1 감소,activated,히어로 능력 카운터 3,,own_player,generate_soul,무소울=-1;when=next_turn,n_turns:1,medium,다음 턴 생성 무소울 수량 감소로 분류
 X08097,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08097,2,모든 마법 사용시 소각장 3장 소각,other,히어로 능력 발동 후 해당 턴 마법 사용 시,,ally_discard_pile,discard_card,count=3;from=아군 소각장 맨 위,instant,medium,유니크·이카젠 등급 마법 제외 전용 마법사용 trigger가 없어 other로 보존
 X08097,3,동일마법 1 핸드 재생성,other,히어로 능력 발동 후 해당 턴 마법 사용 시,,ally_hand_card_one,create_card,card=사용한 동일 마법;destination=아군 핸드;count=1,instant,medium,유니크·이카젠 등급 마법 제외 전용 마법사용 trigger가 없어 other로 보존
