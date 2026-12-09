@@ -53,3 +53,7 @@ X07580,2,금욕상태 6턴,on_summon,,,self,apply_status,status=금욕,n_turns:6
 X07580,3,하급석화상태 3턴 부여,on_summon,,,self,apply_status,status=하급석화,n_turns:3,medium,
 X07580,4,해당 상태 유닛의 유지비만큼 소울코스트시마다 무소울을 생성,on_soul_cost,status=금욕,,own_player,generate_soul,무소울=유닛 유지비 수,n_turns:6,medium,
 X07580,5,"AP=0, DP+1",on_status_start,status=하급석화,,self,set_stats,ap=0;dp=+1,n_turns:3,medium,
+X07577,2,게르도 → 전투노예S : AP/HP+1,passive,상성 카드=게르도,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07577,3,"게르도 → 전투노예S : AP/HP+1, +10%",passive,상성 카드=게르도,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07577,4,전투노예S → 게르도 : HP+1,passive,상성 카드=게르도,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07577,5,"전투노예S → 게르도 : HP+1, +10%",passive,상성 카드=게르도,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
