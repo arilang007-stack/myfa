@@ -23,7 +23,7 @@ X07388,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status
 X07388,3,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
 X07388,4,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
 X07389,1,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
-X07389,2,후 AP 증가,on_attack,,,self,modify_stats,"ap=+(자신 AP/2, 올림)",this_attack,low,원문에 증가량 명시가 없어 감소량과 같은 값으로 해석한 임시 분류
+X07389,2,후 AP 증가,on_attack,,,self,unknown,,this_attack,low,원문은 '후 AP 증가'로만 기재되어 증가량 미확정
 X07389,3,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
 X07390,1,자신 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,
 X07390,2,감소된 DP+1만큼 HP증가,on_attack,AP ≥ 1,,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,DP 감소량을 기준으로 HP 증가
