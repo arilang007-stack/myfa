@@ -43,3 +43,4 @@ X07527,4,HC+1,passive,상성 카드 적용,,self,modify_coin,hc=+1,while_on_fiel
 X07529,2,C+1,passive,상성 카드=라의분신,,self,modify_coin,c=+1,while_on_field,medium,상성효과
 X07528,2,AC+1,passive,상성 카드=메탈해츨링,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
 X07528,3,AP/HP+1,passive,상성 카드=메탈해츨링,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07540,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
