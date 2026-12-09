@@ -1,0 +1,47 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07161,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X07161,2,"AP+1, HP+2, HC+1",passive,,,opponent,modify_stats,ap=+1;hp=+2;hc=+1,while_on_field,low,상성 방향 마리그→배반의기사; HC 의미 미확정
+X07161,3,"AP+2, HP+1, AC+1",passive,,,self,modify_stats,ap=+2;hp=+1;ac=+1,while_on_field,low,상성 방향 배반의기사→마리그; AC 의미 미확정
+X07162,1,해당 유닛은 필드 소환시 하급강화상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급강화,n_turns:3,high,상태 설명 AP+2
+X07163,1,아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도
+X07163,2,"찰나의승부사에게 AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성효과; 찰나의승부사 대상
+X07163,3,5% 효과를 주고,passive,,,opponent,other,value=+5%,while_on_field,low,상성 퍼센트 효과 종류 미확정
+X07163,4,"찰나의승부사로부터 AP+1, HP+2효과를 받습니다",passive,,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성효과; 찰나의승부사로부터 받는 효과
+X07164,1,상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,this_attack,high,치명공격
+X07164,2,해당 유닛은 필드 소환시 하급석화상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급석화,n_turns:3,high,상태 설명 AP=0;DP+1
+X07165,1,자신의 AP+1,on_attack,자신보다 높거나 같은 레벨을 공격,,self,modify_stats,ap=+1,this_attack,high,용맹공격; 원문이 AP 자체 증가로 명시
+X07165,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,상태 설명 코인 확률 +20%
+X07166,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07166,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07167,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 소속;exclude=self,n_turns:1,high,플래툰어택; 아군 핸드와 필드 대상
+X07167,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07168,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07168,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07169,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07169,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07170,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 종족 정보는 원문에 없음
+X07170,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07170,3,AP+1,passive,,,opponent,modify_stats,ap=+1,while_on_field,medium,상성 방향 힘노틱크리처→기계병사; 도착 카드 대상
+X07170,4,"HP+1, 코인률+10%",passive,,,self,modify_stats,hp=+1;coin_rate=+10%,while_on_field,low,상성 방향 기계병사→힘노틱크리처; 코인률과 HP 적용 대상 재검수
+X07171,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 놀 종족
+X07171,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07172,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 소속;exclude=self,n_turns:1,high,플래툰어택; 노블 소속
+X07172,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07173,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07173,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07174,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07174,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07175,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07175,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07176,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은소속 아군필드유닛수;exclude=self,this_attack,high,리더쉽어택
+X07176,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 소속;exclude=self,while_on_field,medium,리더쉽오라; 위자드 소속
+X07177,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07177,2,"DP/HP+2, C+2",passive,,,opponent,modify_stats,dp=+2;hp=+2;c=+2,while_on_field,low,상성 방향 판타즈믹켈피→더블카라베드N; C 의미 미확정
+X07177,3,"AP/HP+2, C+2",passive,,,self,modify_stats,ap=+2;hp=+2;c=+2,while_on_field,low,상성 방향 더블카라베드N→판타즈믹켈피; C 의미 미확정
+X07178,1,"AP+1, 코인+10%",passive,,,self,modify_stats,ap=+1;coin_rate=+10%,while_on_field,medium,상성효과; 와일드엘프
+X07179,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07179,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=현재APx2,this_attack,medium,연속공격; AP-1 후 계산
+X07179,3,작은성주에게 AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과; 작은성주 대상
+X07179,4,+10%의 효과를 줍니다,passive,,,opponent,other,value=+10%,while_on_field,low,상성 퍼센트 효과 종류 미확정
+X07180,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07180,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 뱀파이어 종족
