@@ -167,3 +167,12 @@
 - 8개 검사: 헤더/12열 645/645; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 공란/오류 0; source_span 원문 불일치 0; 원문 전체 복사/중복 span/중복 키/effect_no 연속성 오류 0; raw other/unknown 10/645=1.55%(아이템 삭제/파괴 8, HP 흡수 1, 파이어볼 실행 방식 1); 원문 외 효과 생성 0.
 - 통합 후 Master 9,670행 / 4,062 IDs. GitHub 재조회 SHA `8f50e2cc31fcfc5fe8610741e41bd9e6ebb75e29`; 추가 high 180행 누락 0·필드 불일치 0, Master 전체 12열 오류 0·고유 키 중복 0.
 - high 후보 operation=other/unknown 0. medium/low는 Master 미반영. 개별 work CSV와 5개 청크 감사 파일, 통합 감사 `audit_X07781_X07880_master_integration_20261209.md` 보존. main 변경 없음.
+
+
+## X07881–X07980 Master 통합 (2026-12-09)
+- 100-ID 작업본 5개 전체 287행 / 100 IDs. 원문 카드 종류 유닛 100/100.
+- 의미 재검수 후 high 150 / medium 124 / low 13. 정책에 따라 high 150행(76 IDs)만 통합하고 medium/low 137행(67 IDs)은 work CSV에 보존.
+- 8개 검사: 헤더/12열 287/287; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 원문 전체 복사/중복 span/중복 키/effect_no 연속성 오류 0; other/unknown 10/287=3.48%; 원문 외 효과 생성 0.
+- Master 대조 전 9,670행/4,062 IDs. 기존 Master와 고유 키 겹침 0, 충돌 0, 작업본 내부 중복 키 0.
+- 통합 후 Master 9,820행/4,138 IDs. GitHub 재조회 SHA 83d65e0dc1e04f8dd8303501396f8b8421e65e93; 추가 high 150행 누락 0·필드 불일치 0·Master 전체 12열 오류 0·고유 키 중복 0.
+- high 후보 operation=other/unknown 0. 개별 work CSV 5개, 개별 audit 5개, 통합 감사 audit_X07881_X07980_master_integration_20261209.md 보존. main 변경 없음.
