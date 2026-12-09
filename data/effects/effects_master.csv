@@ -7738,3 +7738,18 @@ X06079,4,아군 핸드 드래곤 종족 / 유닛 1의 AP/HP 영구히 1 증가,a
 X06151,1,아군 백필드 지형 수가 적 백필드 / 지형 수 미만이면 적 보유 LP를 / 1 감소시키고,activated,아군 백필드 지형 수<적 백필드 지형 수,,enemy_player,modify_lp,lp=-1,instant,high,LP는 Land Point
 X06151,2,아군 보유 LP를 1 / 증가시킨다.,activated,아군 백필드 지형 수<적 백필드 지형 수,,own_player,modify_lp,lp=+1,instant,high,
 X06216,1,적 필드 50 덱포인트 이상인 마법 / 1을 파괴한다.,activated,적 필드 마법 카드1 덱포인트≥50,,slot_card,destroy,target=enemy_field_magic_one,instant,high,디스인첸트 카드: 인첸트 페이즈에 양 진영 첫 인첸트부터 파괴
+X06244,1,아군 필드의 촉나라 소속 유닛 수 / ×1.5배(내림)만큼 적 필드 유닛 / 전체에게 각각 HP,activated,,,all_enemies,deal_damage,hp=아군 촉나라 유닛 수×1.5(내림),instant,high,각 적 필드 유닛에게 개별 적용
+X06244,2, 데미지 후 아군 / 필드 빈공간 수×2만큼 아군 필드 / 유닛 전체 AP/HP를 증가시킨다.,activated,,,all_allies,modify_stats,ap=+아군 필드 빈공간 수×2;hp=+아군 필드 빈공간 수×2,n_turns:1,high,
+X06250,1,아군 필드유닛 모두 오나라 소속 / 이면 아군 백필드,activated,아군 필드 유닛 전체가 오나라 소속; 아군 필드 유닛 1장 이상,,all_enemies,deal_damage,hp=6;count=아군 백필드 곤륜 수,instant,high,적 필드 유닛 중 곤륜 수만큼 대상
+X06250,2," 위치한 ""곤륜"" / 수만큼의 적 필드 유닛에게 HP 6 /",activated,아군 필드 유닛 전체가 오나라 소속,,enemy_field_unit_1,deal_damage,hp=6;count=아군 백필드 곤륜 수,instant,high,
+X06250,3," 데미지 후 아군 백필드 ""곤륜"" 지 / 형 1을 파괴한다.",activated,아군 필드 유닛 전체가 오나라 소속,,own_player,destroy,card=아군 백필드 곤륜 지형 1,instant,high,
+X06251,1,아군 필드의 아이템 미장착 유닛 / 1의 AP에 ▲기호를 영구히,activated,,,ally_field_unit_1,apply_status,symbol=AP▲,permanent,high,▲는 상승 가능·하락 불가 사용자 확정 규칙 적용
+X06251,2, 부여 / 한 후 초콜릿을 장착시킨다. / ※ 발동시 아군 핸드,activated,,,ally_field_unit_1,equip_rule,item=초콜릿,while_equipped,high,
+X06251,3," 또는 필드에 / ""로맨틱페어리"" 가 존재하면 적필 / 드",activated,아군 핸드 또는 필드에 로맨틱페어리 존재,,last_enemy_field_unit,equip_rule,item=초콜릿,while_equipped,high,
+X06251,4," 맨뒤 유닛 1에게도 ""초콜릿""아 / 이템을 장착시키고 행동불능.",activated,아군 핸드 또는 필드에 로맨틱페어리 존재,,last_enemy_field_unit,apply_status,status=행동불능,n_turns:1,high,지속기간 별도 미기재 기본값 적용
+X06255,1,아군필드에 위치한 숲속성 유닛 / 전체의 AP/HP를 아군필드 유닛수 /,activated,,,all_allies,modify_stats,ap=+아군 필드 유닛 수;hp=+아군 필드 유닛 수,n_turns:1,high,대상은 아군 숲속성 유닛 전체
+X06255,2," 만큼 증가시키고, 증가수치+1만큼 / 적 필드 유닛1의 AP/HP 감소.",activated,,,enemy_field_unit_1,modify_stats,ap=-(아군 필드 유닛 수+1);hp=-(아군 필드 유닛 수+1),n_turns:1,high,
+X06255,3," / ※51레벨이상 계정 사용시, 마법 / 발동후 아군 백필드 지형1 파괴.",activated,계정 레벨≥51,,own_player,destroy,card=아군 백필드 지형 1,instant,high,특수 규칙에 따라 마법 발동 여부와 관계없이 사용 후 레벨 조건 충족 시 실행
+X06258,1,아군 핸드/필드 빛속성 카드 수 / 이하의 레벨인 적 필드 마법1을 /,activated,,,enemy_field_unit_1,destroy,card=적 필드 마법 1;condition=마법 레벨≤아군 핸드/필드 빛속성 카드 수,instant,high,
+X06258,2," 파괴시키고, 파괴한 마법의 레벨 / 이상인 적 필드 유닛들을 행동불",activated,적 필드 마법1 파괴 성공,,all_enemies,apply_status,status=행동불능;condition=유닛 레벨≥파괴 마법 레벨,n_turns:1,high,
+X06258,3, / 능시킨 후 행동불능 유닛수만큼 / 아군 다음턴 생성 빛소울을 증가.,activated,적 필드 마법1 파괴 성공,,own_player,generate_soul,light_soul=+행동불능 적 유닛 수;timing=다음 턴 생성량,instant,high,
