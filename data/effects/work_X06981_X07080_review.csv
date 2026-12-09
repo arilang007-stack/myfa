@@ -8,10 +8,8 @@ X06983,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동�
 X06984,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
 X06984,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
 X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
-X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
-X06985,3,DC-1,passive,상성카드=왕가의조언자,,self,other,DC=-1,while_on_field,low,DC의 정확한 효과 의미가 미확정.
-X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,high,상성효과.
-X06986,2,AC+1,passive,상성카드=예비신부,,self,other,AC=+1,while_on_field,low,AC의 정확한 효과 의미가 미확정.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,medium,상성효과. DC-1도 함께 명시되나 DC의 엔진 의미가 미확정이므로 해당 부분은 보류.
+X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,medium,상성효과. AC+1도 함께 명시되나 AC의 엔진 의미가 미확정이므로 해당 부분은 보류.
 X06987,1,아군 소각장 카드 4장 소각,on_kill,,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 1 파괴가 조건. 뒤의 소환보다 먼저 처리.
 X06987,2,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환,on_kill,파괴한 적 레벨 홀수/짝수에 따라 소환 유닛 결정,,next_ally_field_unit,create_card,count=1;odd=마왕의홀 장착 암흑광신도;even=마왕의홀 장착 다크템플러,instant,medium,다음 위치 소환. 소환 유닛 및 장착 아이템은 파괴한 적 레벨의 홀짝으로 결정.
 X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
