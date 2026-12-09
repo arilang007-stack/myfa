@@ -1,12 +1,12 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X08101,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
-X08101,2,"사용시 아군 덱과 핸드에 위치한 모든 석병팔진 마법 효과를 영구히 ""아군 적군 핸드 카드수의 합과 아군 지형이 8이상이면 필드 유닛과 아군 핸드 지형을 모두 파괴한다.""로 변경",activated,히어로 능력 카운터 3,,own_player,transform_card,card=석병팔진;condition=아군·적군 핸드 카드 수 합과 아군 지형 수가 8 이상;effect=필드 유닛 전체 및 아군 핸드 지형 전체 파괴,permanent,medium,조건과 파괴 대상은 변경될 석병팔진 마법 효과의 내용
+X08101,2,"사용시 아군 덱과 핸드에 위치한 모든 석병팔진 마법 효과를 영구히 ""아군 적군 핸드 카드수의 합과 아군 지형이 8이상이면 필드 유닛과 아군 핸드 지형을 모두 파괴한다.""로 변경",activated,히어로 능력 카운터 3,,own_player,transform_card,card=석병팔진;condition=(아군·적군 핸드 카드 수 합 + 아군 지형 수) ≥ 8;effect=필드 유닛 전체 및 아군 핸드 지형 전체 파괴,permanent,medium,조건과 파괴 대상은 변경될 석병팔진 마법 효과의 내용
 X08102,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
 X08102,2,"사용시, 아군 핸드 유닛 1을 소환소울을 유지한 채 샌드웜(에피소드1)으로 변경",activated,히어로 능력 카운터 2,,ally_hand_unit_one,transform_card,card=샌드웜(에피소드1);preserve_summon_soul=true,instant,high,핸드 첫 번째 유닛의 소환 소울 유지
 X08103,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
 X08103,2,아군 핸드에 위치한 유닛 모두 트윙클소속으로 영구히 변경,activated,히어로 능력 카운터 3,,ally_hand_all,change_affiliation,affiliation=트윙클,permanent,high,
 X08103,3,핸드 유닛 1을 프링콘으로,activated,히어로 능력 카운터 3,,ally_hand_unit_one,transform_card,card=프링콘,instant,high,소속을 트윙클로 변경한 뒤 첫 번째 핸드 유닛 교체
-X08103,4,핸드 유닛 2를 게르던으로,activated,히어로 능력 카운터 3,,ally_hand_unit_one,transform_card,card=게르던;hand_position=2,instant,high,두 번째 핸드 유닛 교체
+X08103,4,핸드 유닛 2를 게르던으로,activated,히어로 능력 카운터 3,,other,transform_card,card=게르던;hand_position=2,instant,high,핸드 유닛 2번 대상은 전용 target enum이 없어 other로 보존
 X08104,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파
 X08104,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
 X08104,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""다르마라자""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=라크샤사,,ally_hand_unit_one,transform_card,name=다르마라자,permanent,high,명예의부름 상태의 카드별 이름 변경
@@ -16,7 +16,7 @@ X08105,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,ap
 X08105,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""카오스제너럴""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=카오스로드,,ally_hand_unit_one,transform_card,name=카오스제너럴,permanent,high,명예의부름 상태의 카드별 이름 변경
 X08105,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=카오스제너럴,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
 X08106,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,"ap=-(자신 AP÷2, 올림)",n_turns:1,medium,공격이용; 적 AP 감소량은 자신의 AP 절반을 올림
-X08106,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,"ap=+(자신 AP÷2, 올림)",this_attack,medium,공격이용; 전투 종료 후 자신의 AP 증가는 원상복구
+X08106,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,ap=+(적 AP 감소량),this_attack,medium,공격이용; 전투 종료 후 자신의 AP 증가는 원상복구
 X08106,3,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
 X08106,4,"아군 핸드 유닛 카드 1의 이름을 영구히 ""소울메이즈""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=리퍼헌터,,ally_hand_unit_one,transform_card,name=소울메이즈,permanent,high,명예의부름 상태의 카드별 이름 변경
 X08106,5,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=소울메이즈,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
