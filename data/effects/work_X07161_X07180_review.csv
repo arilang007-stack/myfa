@@ -45,8 +45,8 @@ X07179,3,작은성주에게 AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,
 X07179,4,+10%의 효과를 줍니다,passive,,,opponent,other,value=+10%,while_on_field,low,상성 퍼센트 효과 종류 미확정
 X07180,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
 X07180,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 뱀파이어 종족
-X07161,5,HC+1,passive,,,opponent,other,hc=+1,while_on_field,low,상성효과 HC 의미 미확정
-X07161,6,AC+1,passive,,,self,other,ac=+1,while_on_field,low,상성효과 AC 의미 미확정
+X07161,4,HC+1,passive,,,opponent,other,hc=+1,while_on_field,low,상성효과 HC 의미 미확정
+X07161,5,AC+1,passive,,,self,other,ac=+1,while_on_field,low,상성효과 AC 의미 미확정
 X07170,5,코인률+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성 방향 기계병사→힘노틱크리처
 X07177,4,"판타즈믹켈피 → 더블카라베드N : DP/HP+2, C+2",passive,,,opponent,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
 X07177,5,"더블카라베드N → 판타즈믹켈피 : AP/HP+2, C+2",passive,,,self,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
