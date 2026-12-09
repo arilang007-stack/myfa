@@ -48,6 +48,7 @@ X07198,1,"적 1파괴시, 적 필드 야수 유닛 전체 AP/DP=*0",on_kill,적 
 X07199,1,"적1 파괴시, 자신과",on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,self,equip_card,card=울티밋매터,instant,medium,울티밋플러그; 자신 및 조건을 만족하는 아군 핸드 유닛 1 대상
 X07199,2,아이템을 장착하지 않은 아군 핸드 유닛 1 에게 울티밋매터를 장착,on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,ally_hand_unit_one,equip_card,card=울티밋매터,instant,medium,울티밋플러그
 X07199,3,+1/0/+1,passive,,●●,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,low,울티밋매터 수치줄; +5%의 종류 및 ●● 의미 미확정
-X07199,5,+5%,passive,,,equipped_unit,other,value=+5%,while_equipped,low,울티밋매터 부가 퍼센트의 종류 미확정
+X07199,4,+5%,passive,,,equipped_unit,other,value=+5%,while_equipped,low,울티밋매터 부가 퍼센트의 종류 미확정
+X07199,5,기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,this_attack,medium,울티밋매터에 포함된 기술봉쇄
 X07199,6,"자신 파괴시, 아군 필드 행동가능 다음 금속유닛 1에게 울티밋매터 장착",on_destroy,자신 파괴시; 대상은 행동가능 금속 유닛,,next_ally_field_unit,equip_card,card=울티밋매터,instant,medium,파워트렌스; 다음 금속 유닛
 X07200,1,"적 1파괴시, 적 필드 유닛 전체 AP-2",on_kill,적 1 파괴시,,all_enemies,modify_stats,ap=-2,instant,high,포효공격
