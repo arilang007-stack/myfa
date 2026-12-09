@@ -10,8 +10,8 @@ X07886,2,AP/DP=0,on_attack,AP ≥ 1; 상대 유닛이 특수능력 보유,,oppon
 X07887,1,방어시 적군 유닛 코인 수로 적 전투 유닛 제외 적 전체 데미지를 입힌다,on_defend,적 전투 유닛을 제외한 적 필드 유닛,,other,deal_damage,damage=적 전투 유닛의 코인 수,instant,medium,코인플레어. 대상은 전투 중인 적 유닛을 제외한 적 필드 전체.
 X07888,1,자신lv 이하 상대방 핸드 유닛 1을 아군 필드 다음 위치에 복사,on_destroy,자신을 파괴한 적 유닛 레벨 ≤ 자신 레벨,,next_ally_field_unit,create_card,card=copy(enemy_hand_unit_one);type=unit,instant,medium,에코카피. 복사 대상은 상대 핸드 유닛 1.
 X07889,1,방어시 아군 유닛 자신의 코인 뜬 수만큼 HP가 증가한다,on_defend,아군 필드 유닛의 앞면 코인 수,,self,modify_stats,hp=+(아군 필드 전체 앞면 코인 수),this_attack,medium,포레스트리젠.
-X07890,1,자신 AP만큼 적군 다음 행동할 유니트에 물리데미지,on_destroy,자신을 파괴한 적 유닛 존재,,next_enemy_field_unit,deal_damage,damage=자신 AP;type=physical,instant,medium,크로스카운트. 자신을 파괴한 적 1 파괴 후 다음 행동할 적 유닛에 AP만큼 물리 피해.
-X07890,2,자신을 파괴시킨 적군1 파괴,on_destroy,자신을 파괴한 적 유닛 존재,,opponent,destroy,,instant,high,크로스카운트. 자신을 파괴한 적 유닛 1을 파괴한 뒤 다음 행동할 적 유닛에 AP만큼 물리 피해.
+X07890,1,자신을 파괴시킨 적군1 파괴,on_destroy,자신을 파괴한 적 유닛 존재,,opponent,destroy,,instant,high,크로스카운트. 자신을 파괴한 적 유닛 1을 파괴한 뒤 다음 행동할 적 유닛에 AP만큼 물리 피해.
+X07890,2,자신 AP만큼 적군 다음 행동할 유니트에 물리데미지,on_destroy,자신을 파괴한 적 유닛 존재,,next_enemy_field_unit,deal_damage,damage=자신 AP;type=physical,instant,medium,크로스카운트. 자신을 파괴한 적 1 파괴 후 다음 행동할 적 유닛에 AP만큼 물리 피해.
 X07891,1,"적 1파괴시, 아군과 적군 LP차이만큼 적 필드 행동가능 다음 유닛 1 공방체 감소",on_kill,적 유닛 파괴,,next_enemy_field_unit,modify_stats,ap=-(아군 LP-적군 LP);dp=-(아군 LP-적군 LP);hp=-(아군 LP-적군 LP),n_turns:1,low,퀵샌드어택. LP 차이의 방향/절댓값 여부는 원문만으로 확정하지 않아 식을 보존.
 X07892,1,적전체 코인확률 -20%,on_attack,AP ≥ 1,,all_enemies,modify_coin,coin_rate=-20%,n_turns:1,high,행운훔치기. 적 전체 및 아군 전체 코인확률 변화를 별도 행으로 분리.
 X07892,2,아군전체 코인확률+20%,on_attack,AP ≥ 1,,all_allies,modify_coin,coin_rate=+20%,n_turns:1,high,행운훔치기.
