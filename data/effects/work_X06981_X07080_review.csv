@@ -1,0 +1,49 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06981,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
+X06981,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
+X06982,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
+X06982,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
+X06983,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
+X06983,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
+X06984,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
+X06984,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
+X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
+X06985,3,DC-1,passive,상성카드=왕가의조언자,,self,other,DC=-1,while_on_field,low,DC의 정확한 효과 의미가 미확정.
+X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,high,상성효과.
+X06986,2,AC+1,passive,상성카드=예비신부,,self,other,AC=+1,while_on_field,low,AC의 정확한 효과 의미가 미확정.
+X06987,1,적 1파괴시,on_kill,,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 1 파괴가 조건. 뒤의 소환보다 먼저 처리.
+X06987,2,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환,on_kill,파괴한 적 레벨 홀수/짝수에 따라 소환 유닛 결정,,next_ally_field_unit,create_card,count=1;odd=마왕의홀 장착 암흑광신도;even=마왕의홀 장착 다크템플러,instant,medium,다음 위치 소환. 소환 유닛 및 장착 아이템은 파괴한 적 레벨의 홀짝으로 결정.
+X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
+X06988,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨≤자신 레벨,,other,unknown,카드=파이어볼,instant,low,원문 구절이 불완전하여 파이어볼의 처리(생성·소환·효과 발동)를 확정할 수 없음.
+X06988,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환,on_kill,파괴한 적 유닛 레벨>자신 레벨,,last_ally_field_unit,create_card,card=파이어링;count=1;status=행동불능,instant,medium,맨 뒤 소환. 앞 분기와 구별.
+X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06989,1,적 1파괴시,on_kill,,,enemy_hand_card_one,transform_card,replacement=아군 핸드 카드 1,instant,low,적 핸드 마법 1과 아군 핸드 카드 1의 교체 방식·양쪽 카드 이동 결과가 불명확.
+X06989,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06990,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛,,next_enemy_field_unit,transform_card,card=마법개구리,instant,high,기술명 자연의경고의 발동 조건은 적 1 파괴시. 조건을 만족하는 다음 유닛을 교체.
+X06990,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06991,1,자신의 킬수에 따라 아이템 장착하지 않은 행동 가능한 아군 다음 유닛 아이템 장착,on_kill,적 1 파괴시;자신의 킬 수로 아이템 결정;대상은 아이템 미착용·행동 가능 다음 유닛,,next_ally_field_unit,equip_card,0kill=킬러나이프;1kill=크로스보우;2kill=핼버드;3kill=캐논;4kill=미스릴갑옷;5kill=투석기;6kill=발리스타;7kill+=목조전차,instant,medium,원문에 열거된 킬 수별 장착 아이템을 그대로 기록.
+X06991,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06992,1,턴 일의 자리 수와 백필드 번호 같은 아군 지형 기암절벽으로 교체,on_kill,적 1 파괴시;턴 일의 자리 수=아군 백필드 지형 번호,,ally_backfield_terrain,transform_card,card=기암절벽,instant,medium,턴의 1의 자리와 지형 슬롯 번호가 같은 지형을 교체.
+X06992,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06993,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP≥1;상대 AP≥5;공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력. 별도 지속기간 없음.
+X06993,2,"기술 보유 유닛 파괴시킨 유닛은 ""평화의비둘기"" 카드로 교체",on_kill,파괴 대상이 기술 보유 유닛,,opponent,transform_card,card=평화의비둘기,instant,high,평화의상징. 파괴시킨 상대 유닛을 카드로 교체.
+X06994,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화. 공격 중 자신에게 적용되는 변화.
+X06994,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,,own_player,generate_soul,ncs_soul=+1,instant,high,1차 강화 유닛 공통 특징.
+X06995,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용: 자신의 공격력에 상대 DP를 더함.
+X06995,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용의 직접 HP 공격.
+X06995,3,AP/HP+1,passive,상성카드=베리드이모탈,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
+X06996,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=악령의알→슬레지어→고스트로드,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
+X06996,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
+X06997,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=퓨리솔져→버서커→이블나이트,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
+X06997,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
+X06998,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=물방울정령→미뤼미르→빙검의여신,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
+X06998,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
+X06999,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X06999,2,AP+1,passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
+X06999,3,HP+3,passive,상성카드=아쿠아아이N,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
+X06999,4,코인확률+10%,passive,상성카드=아쿠아아이N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과. 코인확률 증가.
+X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07000,2,멀리보는로이에게 AP/HP+2,passive,상성유닛=멀리보는로이,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,이름으로 지정된 상성 유닛 대상. 허용 target에 이름 지정 전용값이 없어 other로 기록.
+X07000,3,+10%,passive,상성유닛=멀리보는로이,,other,modify_coin,coin_rate=+10%,while_on_field,low,증가 대상 수치의 종류가 원문에 명시되지 않아 +10%만 기록.
+X07000,4,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,상성효과 수신.
