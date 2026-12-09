@@ -69,7 +69,7 @@ X07718,4,코인확률+10%,passive,상성: 이오레인 → 사냥개,,self,modif
 X07718,5,사냥개 → 이오레인 : AP/HP+1,passive,상성: 사냥개 → 이오레인,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07718,6,C+1,passive,상성: 사냥개 → 이오레인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
 X07718,7,"사냥개 → 이오레인 : AP/HP+1, C+1, 코인확률+10%",passive,상성: 사냥개 → 이오레인,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
-X07719,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07719,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07719,2,포저조무너 → 포저허체 : HP+1,passive,상성: 포저조무너 → 포저허체,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07719,3,HC-4,passive,상성: 포저조무너 → 포저허체,,self,other,HC=-4,n_turns:1,low,HC 엔진 의미 미확정.
 X07719,4,포저허체 → 포저조무너 : HP+1,passive,상성: 포저허체 → 포저조무너,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
