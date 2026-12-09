@@ -3073,3 +3073,11 @@
 - Master high 25행 추가, medium/low 보류. Master 기존 키 충돌 0. 상세 감사 `data/effects/audit_X06841_X06860_round1.md`.
 - 미확정: X06848 HC 의미; X06851 AC 의미; X06852 C 표기의 정확한 뜻; X06853 +10%의 적용 수치 및 대상 귀속; X06858 C 표기의 정확한 뜻; X06859 AC 의미.
 - 다음 작업 ID X06861.
+
+## X06861–X06880 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 작업 ID X06861–X06880 20/20, 원문 main X06881–X06900. 유닛 기술·상성·강화 효과.
+- 작업본 `data/effects/work_X06861_X06880_review.csv`: 56행. high 25, medium 30, low 1.
+- 필수 검사: 12열 56/56; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 동일 ID span 중복 0; other/unknown 1/56; 고유 키 중복 0; 의미 대조 완료.
+- Master high 25행 추가, medium/low 보류. Master 기존 키 충돌 0. 상세 감사 `data/effects/audit_X06861_X06880_round1.md`.
+- 미확정: 포비든파워 조건부 수치효과의 세부 적용·갱신 시점; X06869–X06871 만능능력의 실행 엔진 규칙 세부; X06874 전설시리즈 장착 선택·상성 적용 세부; X06880 체력코인 연산 의미.
+- 다음 작업 ID X06881.
