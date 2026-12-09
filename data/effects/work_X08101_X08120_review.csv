@@ -31,7 +31,7 @@ X08108,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""파소에""로 
 X08108,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=파소에,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
 X08109,1,"AP 1이상으로 공격시, 적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어
 X08109,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
-X08109,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""사라센""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=아키하,,ally_hand_unit_one,transform_card,name=사라센,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08109,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""사라센""으로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=아키하,,ally_hand_unit_one,transform_card,name=사라센,permanent,high,명예의부름 상태의 카드별 이름 변경
 X08109,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=사라센,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
 X08110,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 공격 후 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력
 X08110,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
