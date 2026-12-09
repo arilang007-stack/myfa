@@ -29,7 +29,7 @@ X08092,2,"사용시, 아군 핸드 금속 아이템 전체를 2레벨, 만능제
 X08093,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08093,2,"사용시, 해당 턴 특정 대지마법의 물리데미지 효과가 HP 직접 데미지로 변경된다",activated,히어로 능력 카운터 3,,other,transform_card,damage_type=HP 직접 데미지,n_turns:1,medium,적용 마법은 원문 목록 참조
 X08094,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
-X08094,2,"사용시, 아군 필드 유닛의 이름을 모두 ""라""로 영구 변경",activated,히어로 능력 카운터 2,,all_allies,transform_card,name=라,permanent,
+X08094,2,"사용시, 아군 필드 유닛의 이름을 모두 ""라""로 영구 변경",activated,히어로 능력 카운터 2,,all_allies,transform_card,name=라,permanent,high,유닛 이름을 영구히 라로 변경
 X08094,3,HP 1증가시킨다,activated,히어로 능력 카운터 2,,all_allies,modify_stats,hp=+1,n_turns:1,medium,이름 변경만 영구이며 HP+1은 사용자 확정 기본 지속 규칙에 따라 이번 턴 적용
 X08095,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08095,2,"사용시, 해당 턴 적이 사용하는 특정 마법의 효과를 ""적 유닛1 HP-2""로 변경한다",activated,히어로 능력 카운터 3,,enemy_player,transform_card,effect=적 유닛1 HP-2,n_turns:1,medium,적이 해당 턴 사용하는 적용 대상 마법의 효과 변경
