@@ -1,0 +1,41 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06901,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP≥1,,opponent,set_stats,dp=0,n_turns:1,high,방패파괴
+X06902,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06902,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06902,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨<자신 레벨,,self,equip_rule,soul_cost=0,instant,medium,만능능력 장착 비용 규칙
+X06903,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06903,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06903,3,플레임스트링(AC+1 +10%),passive,상성카드=플레임스트링,,self,other,AC=+1;coin_rate=+10%,while_on_field,medium,AC의 의미와 +10% 적용 항목 미확정
+X06904,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP≥1;상대가 야수;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압
+X06905,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X06905,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격의 추가 데미지
+X06906,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP≥1;상대가 마법;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압
+X06907,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06907,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06908,1,"HP+2, 코인확률 -10%.",passive,상성카드=조커카드,,self,modify_stats,hp=+2;coin_rate=-10%,while_on_field,high,상성효과
+X06909,1,스타시커A -> 메니암 : HP+1.,passive,상성카드=스타시커A,,self,modify_stats,hp=+1,while_on_field,high,스타시커A 방향 상성효과
+X06909,2,"매니암 -> 스타시커A : AC+1, HP+1.",passive,상성카드=스타시커A,,self,other,AC=+1;hp=+1,while_on_field,medium,AC 표기의 의미 미확정
+X06910,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06910,2,"세인트라이저 → 추기경N : AP/HP+2,",passive,상성카드=추기경N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,세인트라이저 방향 상성효과
+X06910,3,"추기경N → 세인트라이저 : AP/HP+1, C+1.",passive,상성카드=추기경N,,self,other,ap=+1;hp=+1;C=+1,while_on_field,medium,C 표기의 의미 미확정
+X06911,1,"AP1이상으로 공격시, 적 유닛이 kill 보유 유닛이면 AP,DP=0 만든 후 핸드로 이동.",on_attack,AP≥1;상대가 kill 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,정의의심; 이동 효과와 분리
+X06911,2,"AP,DP=0 만든 후 핸드로 이동.",on_attack,AP≥1;상대가 kill 보유 유닛,,opponent,move_card,destination=enemy_hand,instant,high,정의의심; 핸드 이동
+X06912,1,"AP1이상으로 공격시, 남은 소울수x2만큼 다음 위치에 마법눈덩이 소환.",on_attack,AP≥1,,next_ally_field_unit,create_card,card=마법눈덩이;count=남은 소울 수×2,instant,medium,눈덩이던지기; 다음 위치 소환
+X06913,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,돌진공격
+X06913,2,"래빗워리어 → 래빗시프 : AP+1, HP+2, -10%,",passive,상성카드=래빗시프,,self,modify_stats,ap=+1;hp=+2;coin_rate=-10%,while_on_field,medium,-10%가 코인 확률인지 불명
+X06913,3,래빗시프 → 래빗워리어 : AP/DP+1. C+1.,passive,상성카드=래빗시프,,self,other,ap=+1;dp=+1;C=+1,while_on_field,medium,C 표기의 의미 미확정
+X06914,1,상성카드 : 빅터소드,passive,상성카드=빅터소드,,self,none,,,high,상성카드 정보만 있으며 효과 수치 없음
+X06915,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06915,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06915,3,자신을 제외한 아군 유닛에게 영향을 미칩니다.,passive,,,all_allies,modify_stats,terrain_even:hp=+2;terrain_odd:ap=+2;terrain_full:ap=+1;hp=+1,while_on_field,medium,오오라 능력; 지형 수 조건부
+X06916,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP≥1;상대가 야수;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압
+X06916,2,자신을 제외한 아군 유닛에게 영향을 미칩니다.,passive,,,all_allies,modify_stats,terrain_even:hp=+2;terrain_odd:ap=+2;terrain_full:ap=+1;hp=+1,while_on_field,medium,오오라 능력; 지형 수 조건부
+X06917,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X06917,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격의 추가 데미지
+X06917,3,자신을 제외한 아군 유닛에게 영향을 미칩니다.,passive,,,all_allies,modify_stats,terrain_even:hp=+2;terrain_odd:ap=+2;terrain_full:ap=+1;hp=+1,while_on_field,medium,오오라 능력; 지형 수 조건부
+X06918,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06918,2,자신을 제외한 아군 유닛에게 영향을 미칩니다.,passive,,,all_allies,modify_stats,terrain_even:hp=+2;terrain_odd:ap=+2;terrain_full:ap=+1;hp=+1,while_on_field,medium,오오라 능력; 지형 수 조건부
+X06919,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06919,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06919,3,"HP+2, 코인확률 -10%.",passive,상성카드=조커카드,,self,modify_stats,hp=+2;coin_rate=-10%,while_on_field,high,상성효과
+X06920,1,방어고정.,passive,상성카드=카젤,,self,other,status=방어고정,while_on_field,medium,방어고정의 엔진상 의미 확인 필요
