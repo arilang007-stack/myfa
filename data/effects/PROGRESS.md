@@ -3583,3 +3583,13 @@
 - 검사 8개: 헤더/12열 95/95; ID 20/20, 누락/범위 밖 0; enum 오류 0; duration 공란/오류 0; source_span 원문 불일치 0; 원문 전체 복사 0·동일 ID span 중복 0·고유 키 중복 0·effect_no 연속성 오류 0; other/unknown 1/95=1.05%(X07873 파이어볼 실행 방식); 원문 외 효과 생성 0.
 - 신뢰도 high 38 / medium 39 / low 18. 상세 `audit_X07861_X07880_round1.md`. low는 AC/HC 보조 수치, 애트로피 소울 조건, X07876 이름수, X07879 소환 선택 규칙 등을 포함.
 - X07781–X07880 100-ID 전체 1차 분류 완료. 다음 단계: 100-ID 전체 의미 재검수, Master 대조 및 통합 적합성 검토.
+
+
+## X07781–X07880 100-ID Master 대조·통합 완료 (2026-12-09)
+- 5개 작업본 전체 645행 / 100 IDs. 신뢰도 high 180 / medium 398 / low 67. 원문 카드 종류 유닛 100/100.
+- Master 대조 전 9,490행 / 3,980 IDs. 작업본 내부 키 중복 0, 기존 Master와 동일 키 겹침 0, 충돌 0. 5개 CSV 헤더 모두 Master 헤더와 일치.
+- 8개 검사 집계: 헤더/12열 645/645; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 공란/오류 0; source_span 원문 불일치 0; 원문 전체 복사 0·동일 ID span 중복 0·고유 키 중복 0·effect_no 연속성 오류 0; raw other/unknown 10/645=1.55%(장착 아이템 삭제/파괴 8, X07797 HP 흡수 1, X07873 파이어볼 실행 방식 1); 원문 외 효과 생성 0.
+- Master에는 high 180행(82 IDs)만 통합. medium/low 465행은 Master 미반영, work CSV에 보존. high 후보 operation=other/unknown 0.
+- 통합 후 Master 9,670행 / 4,062 IDs. GitHub 재조회 SHA `8f50e2cc31fcfc5fe8610741e41bd9e6ebb75e29`; 추가 180행 누락 0·필드 불일치 0, Master 전체 12열 오류 0·고유 키 중복 0.
+- 상세 통합 감사 `audit_X07781_X07880_master_integration_20261209.md`, 통합 이력 `MASTER_INTEGRATION_AUDIT.md`. 기존 work CSV 및 5개 개별 audit 보존. main 변경 없음.
+- 다음 시작 ID X07881. 현재 승인 범위 X07781–X07880 종료.
