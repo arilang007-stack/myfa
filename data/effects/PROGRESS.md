@@ -2921,3 +2921,11 @@
 - 필수 8개 검사 통과: 12열, ID 누락/범위 밖 0, enum 0, duration 0, source_span 불일치 0, 긴 전체 원문 복사/동일 ID span/고유 키 중복 0, other/unknown 1/18 (5.56%), 의미 대조 완료.
 - high 17행만 Master 반영, medium/low 1행 보류. 상세 `data/effects/audit_X06536_X06545_round1.md`.
 - 다음 ID X06546.
+
+
+## X06546–X06555 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 범위 X06441–X06640 중 X06546–X06555 완료. 원문 마법 10/10.
+- 작업본 `data/effects/work_X06546_X06555_review.csv`: 21행 / 10 IDs. high 19, medium 2, low 0.
+- 필수 8개 검사 통과: 12열, ID 누락/범위 밖 0, enum 0, duration 0, source_span 불일치 0, 긴 전체 원문 복사/동일 ID span/고유 키 중복 0, other/unknown 1/21 (4.76%), 의미 대조 완료.
+- high 19행만 Master 반영, medium/low 2행 보류. 상세 `data/effects/audit_X06546_X06555_round1.md`.
+- 다음 ID X06556.
