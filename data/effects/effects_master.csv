@@ -8535,3 +8535,20 @@ X06955,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,
 X06956,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,,own_player,generate_soul,elemental_soul=+1;type=자신 속성;when=next_turn,instant,high,솔생성
 X06957,2,"시온에게 AP/DP/HP+1의 효과를 주고,",passive,상성유닛=시온,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 시온에게 주는 상성효과
 X06957,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=시온,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 받는 상성효과
+X06965,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06967,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06968,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06969,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06970,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06971,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06972,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X06973,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP≥1;상대 AP≥5;공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력
+X06974,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화
+X06974,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,high,1차 강화 유닛 공통 특징
+X06975,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06975,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06975,3,AP/HP+1.,passive,상성카드=베리드이모탈,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과
+X06979,1,AP1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제
+X06979,2,"딥블루아이 → 아쿠아아이N : AP+1, HP+3, 코인확률+10%.",passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1;hp=+3;coin_rate=+10%,while_on_field,high,상성효과
+X06980,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06980,3,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,자신이 받는 상성효과
