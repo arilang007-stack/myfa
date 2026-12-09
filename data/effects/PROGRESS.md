@@ -3734,3 +3734,12 @@
 - 신뢰도 high 24, medium 26, low 0. other 2행: X08083 소각장 카드 삭제 조건 제거, X08088 공방체 단계별 데미지 수치 +2.
 - 작업본 work_X08081_X08100_review.csv 및 정식 결과 result_X08081_X08100.csv 저장. 감사 audit_X08081_X08100_round1.md. Master 미통합, main 수정 없음.
 - 다음 시작 ID: X08101.
+
+
+## X08101–X08120 의미 재검수 및 필수 검사 완료 (2026-12-09)
+- 원문 20/20 IDs 의미 재검수 완료. 최종 결과 data/effects/result_X08101_X08120.csv, 74행.
+- 히어로 카운터 증감은 modify_hero_point. 명예의부름 카드별 이름/공체 효과, 에피소드 오라 1~4단계, 삼고초려 속성별 변환, 포인트블랭크의 DP 감소/반격 방지를 분리.
+- 8개 검사: 헤더/12열 74/74; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 불일치 0; 전체 span/중복 span 0; other/unknown 0/74=0.00%; 원문 외 효과 0. effect_no 연속성 오류 0.
+- 신뢰도 high 34, medium 40, low 0. X08103 핸드 유닛 2번 target은 전용 값이 없어 other로 보존. 에피소드 오라 단계별 유닛 수 해석은 medium.
+- 작업본 work_X08101_X08120_review.csv 및 정식 결과 result_X08101_X08120.csv 저장. 감사 audit_X08101_X08120_round1.md. Master 미통합, main 수정 없음.
+- 다음 시작 ID: X08121.
