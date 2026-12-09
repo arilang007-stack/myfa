@@ -8879,3 +8879,167 @@ X07278,3,소환시 히어로 상태 영구 부여 소환,on_summon,,,self,apply_
 X07279,6,소교의춤부채 장착시 : AP/HP+1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,장착 아이템 효과
 X07280,1,상성 카드의 전체 목록은 FAQ에서 상성을 치시면 검색할 수 있는 [게임데이터 - 상성상태 전체목록]에서 확인하실 수 있습니다.,passive,,,self,none,,,high,상성 데이터 안내 문구일 뿐 게임 효과 없음
 X07280,2,크립트좀비의 상성 설명이 잘못 복사되어 있는 것이 확인되어 특이사항 오류를 제거하였습니다.,passive,,,self,none,,,high,원본 데이터 정정 안내 문구일 뿐 게임 효과 없음
+X07281,1,"저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07281,2,해당 유닛은 필드 소환시 데스상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=데스,n_turns:3,high,
+X07281,3,데스 : 상태 해제시 해당 상태가 해제된 유니트는 소멸된다.,on_status_end,status=데스,,self,destroy,,instant,high,데스 상태 해제 시 해당 유닛 소멸
+X07282,1,해당 유닛은 필드 소환시 광폭화상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=광폭화,n_turns:2,high,
+X07283,1,아군 필드위의 모투에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 모투로 특정됨
+X07284,1,해당 유닛은 필드 소환시 불안정상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=불안정,n_turns:3,high,
+X07285,1,아군 필드위의 플라잉피쉬에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 플라잉피쉬로 특정됨
+X07286,1,"야수조련 : AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07286,2,아군 필드위 포레스키퍼에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 포레스키퍼로 특정됨
+X07287,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대가 장비 또는 야수,,opponent,apply_status,status=중급 중독,n_turns:3,high,
+X07287,2,해당 유닛은 필드 소환시 중급중독상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=중급중독,n_turns:3,high,
+X07288,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이는 절댓값
+X07288,2,해당 유닛은 필드 소환시 고갈상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=고갈,n_turns:2,high,
+X07288,3,고갈 : 상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,status=고갈; 아이템 미착용,,self,destroy,,instant,high,
+X07289,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,n_turns:1,high,
+X07289,2,아군 필드 위 리틀웨이텝에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 리틀웨이텝으로 특정됨
+X07290,1,아군 필드위 트리콜리언에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 카드명 트리콜리언으로 특정됨
+X07291,1,해당 유닛은 필드 소환시 열사상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=열사,n_turns:2,high,
+X07292,1,아군 필드위 트릭스터에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 카드명 트릭스터로 특정됨
+X07293,1,"타임어택 / AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다.",on_attack,AP ≥ 1,,opponent,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,high,
+X07293,2,해당 유닛은 필드 소환시 정화상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=정화,n_turns:3,high,
+X07293,3,정화 : 상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체,on_status_end,status=정화,,self,transform_card,card=순수한영혼 유닛,instant,high,
+X07294,1,"강철화 / AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,n_turns:1,high,
+X07294,2,소환시 히어로 상태 영구 부여 소환.,on_summon,,,self,apply_status,status=히어로,permanent,high,
+X07295,1,"자신 파괴시, 행동가능한 적군 필드의 아이템 미장착인 5레벨 이상 유닛1에게 대교의비파를 장착시킵니다.",on_destroy,행동 가능; 아이템 미장착; 레벨 ≥ 5,,other,equip_card,card=대교의비파,instant,high,적 필드의 조건 만족 유닛 1개. 세부 선택 순서는 미기재
+X07295,3,소교 → 대교 : AP/HP+1,passive,상성: 소교 → 대교,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07295,5,대교의비파 장착시 : AP/HP+1,passive,대교의춤부채 장착,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,원문 카드명은 대교의춤부채로 보존
+X07296,1,"예측공격 : AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 적 유닛 AP=0.",on_attack,AP ≥ 1; 자신의 AP와 적 AP의 홀짝 동일,,opponent,set_stats,ap=0,n_turns:1,high,
+X07296,2,소환시 히어로 상태 영구 부여 소환.,on_summon,,,self,apply_status,status=히어로,permanent,high,
+X07297,1,"기술감지 / AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,damage=+1,this_attack,high,
+X07297,2,소환시 히어로 상태 영구 부여 소환.,on_summon,,,self,apply_status,status=히어로,permanent,high,
+X07298,1,겨울요정 카드는 크리스마스 이벤트를 통해 확률적으로 획득 가능했었습니다.,passive,,,self,none,,,high,획득처 안내. 게임 내 효과 없음
+X07299,1,"눈덩이던지기 / AP1이상으로 공격시, 남은 소울수x2만큼 다음 위치에 마법눈덩이 소환.",on_attack,AP ≥ 1,,ally_field_unit_1,create_card,card=마법눈덩이;count=남은 소울 수×2;position=다음 위치,instant,high,
+X07299,2,"눈사람소환 / 자신 파괴시, 아군 소각장 마법눈덩이 카드를 전체 소각하고, 소각된 카드 3장당 마법눈사람 1을(내림) 아군 필드 다음 위치에 행동가능상태로 소환.",on_destroy,,,ally_discard_pile,discard_card,card=마법눈덩이;count=all,instant,high,
+X07299,3,소각된 카드 3장당 마법눈사람 1을(내림) 아군 필드 다음 위치에 행동가능상태로 소환.,on_destroy,소각된 마법눈덩이 수량,,ally_field_unit_1,create_card,card=마법눈사람;count=floor(소각 수/3);position=다음 위치;action=가능,instant,high,
+X07300,1,기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,persistent,high,
+X07300,2,지옥의문지기 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07300,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07301,1,흡혈공격 / AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1; HP 피해 발생,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",instant,high,
+X07301,2,페이시커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07301,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07302,1,"석화공격 / AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07302,2,데드엔드 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07302,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07303,1,돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,
+X07303,2,무 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07303,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07304,1,"약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이는 절댓값
+X07304,2,앤서토커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07304,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07305,2,슈 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07305,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07306,1,"소울트렌스 / AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,high,
+X07306,2,메를린 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=아스지어,persistent,high,
+X07306,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07307,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07307,2,캐리온크로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07308,1,장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP ≥ 1; 상대에게 데미지 발생,,self,no_counterattack,,this_attack,high,
+X07308,2,패러키트는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07309,1,"멀티어택 / AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07309,2,스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07310,1,재생능력 / 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,instant,high,
+X07310,2,만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07311,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07311,2,크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07312,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07312,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
+X07312,3,데저트이글은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07313,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07313,2,펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07315,1,"스포트라이트 / 자신 파괴시, 적 필드에 표적상태가 부여된 유닛이 없을경우, 자신 파괴한 유닛에게 3턴간 표적상태를 부여한다.",on_destroy,적 필드에 표적상태 보유 유닛 없음,,opponent,apply_status,status=표적,n_turns:3,high,자신을 파괴한 적 유닛에 부여
+X07316,1,"가면쓰기 : 적 1파괴시, 야누스가면을 장착한다.",on_kill,적 1 파괴,,self,equip_card,card=야누스가면,instant,high,
+X07318,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07318,2,뱀파이어캣 → 불사의에브릭 : AP+3,passive,상성: 뱀파이어캣 → 불사의에브릭,,other,modify_stats,ap=+3,while_on_field,high,
+X07319,1,방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07321,1,흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1; HP 피해 발생,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",instant,high,
+X07323,1,혼란공격 / AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,n_turns:1,high,
+X07325,1,연속공격 : AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,
+X07326,1,"강철화 / AP 2이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,n_turns:1,high,
+X07328,1,"투척공격 / 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 적 필드 다음 유닛 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07329,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07331,1,"무기봉쇄 / AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07331,2,히로인오라 : 자신 레벨 미만의 아군 필드 유닛은 히어로 상태를 부여(자신제외),passive,아군 유닛 레벨 < 히로인 레벨; 자신 제외,,all_allies,apply_status,status=히어로,while_on_field,high,히로인은 4레벨이며 원문에서 아군 3레벨 이하라고 재확인
+X07332,1,노화공격 : AP 1 이상으로 공격시 상대의 AP-2.,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,n_turns:1,high,
+X07332,2,마녀 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07333,1,공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 공포공격은 AP 자체 증가가 아닌 추가 데미지
+X07333,2,임프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07334,1,"화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07334,2,헬켈베로스 → 임프S : AP +1.,passive,상성: 헬켈베로스 → 임프S,,other,modify_stats,ap=+1,while_on_field,high,대상은 임프S
+X07334,3,임프S → 헬켈베로스 : AP/HP +1.,passive,상성: 임프S → 헬켈베로스,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 헬켈베로스
+X07335,1,상대 DP를 자신 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07335,2,HP를 직접 공격.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
+X07336,1,매료공격 : 공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07336,2,버터플라이맨 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07337,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07337,2,연금술사 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07338,1,"모래요정N → 태세킬러N : AP+3, HP+2",passive,상성: 모래요정N → 태세킬러N,,other,modify_stats,ap=+3;hp=+2,while_on_field,high,
+X07338,3,"태세킬러N → 모래요정N : AP+3, HP+2",passive,상성: 태세킬러N → 모래요정N,,other,modify_stats,ap=+3;hp=+2,while_on_field,high,
+X07339,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07339,2,실프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07340,1,"매료공격 / 공격 시, 상대에게 데미지를 주지 못한 경우에 상대 AP=0",on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07341,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07342,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07343,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07344,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07345,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07346,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07346,2,금사자기사단 → 태양신의전령N : AP/DP/HP+1,passive,상성: 금사자기사단 → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07347,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07348,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07349,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07349,2,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07349,4,경배의단검 장착시 HP+3,on_equip,item=경배의단검,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07350,1,"주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 마법; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07350,2,코인증여상태,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07350,3,하급행운상태,on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07351,1,"시체먹기 / 적 1파괴시, 자신 HP +2",on_kill,적 1 파괴,,self,modify_stats,hp=+2,instant,high,
+X07352,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07353,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07353,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성: 나기니매지션N → 데블코볼드N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07353,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성: 데블코볼드N → 나기니매지션N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07354,1,"화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07355,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07355,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성: 나기니매지션N → 데블코볼드N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07355,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성: 데블코볼드N → 나기니매지션N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07356,1,방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07357,1,기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,high,
+X07358,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07358,2,만드라로즈N → 풀블룸만드라N : AP/HP+1,passive,상성: 만드라로즈N → 풀블룸만드라N,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07358,4,풀블룸만드라N → 만드라로즈N : AP+2,passive,상성: 풀블룸만드라N → 만드라로즈N,,other,modify_stats,ap=+2,while_on_field,high,
+X07359,1,관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,high,
+X07360,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07361,1,연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,
+X07361,2,호크파이터 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07362,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대가 장비 또는 야수,,opponent,apply_status,status=중급 중독,n_turns:3,high,
+X07363,1,"저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07364,1,"화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07364,2,"미니히드라 → 히드라[N] : AP+1, HP+1.",passive,상성: 미니히드라 → 히드라[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07365,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,
+X07365,3,AP+1,passive,상성: 주니어서펜트 → 시서펜트[N],,other,modify_stats,ap=+1,while_on_field,high,
+X07366,1,"환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07366,2,"베이비웜 → 포레스트웜[N] : AP+1, HP+1.",passive,상성: 베이비웜 → 포레스트웜[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07367,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07367,2,용기사지망생 → 드래곤나이트[N] : DP+1.,passive,상성: 용기사지망생 → 드래곤나이트[N],,other,modify_stats,dp=+1,while_on_field,high,
+X07368,2,"샌드웜[N] : AP+1, 10%.",passive,상성: 미니샌드웜 → 샌드웜[N],,other,modify_stats,ap=+1,while_on_field,high,
+X07369,1,순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07369,2,"람히르[N] : AP+1, HP+1.",passive,상성: 리틀람히르 → 람히르[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07371,1,"AP+1, HP+1",passive,상성: 히드라 → 미니히드라,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07372,2,AP+1,passive,상성: 시서펜트 → 주니어서펜트,,other,modify_stats,ap=+1,while_on_field,high,
+X07373,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,instant,high,
+X07373,2,"AP+1, HP+1.",passive,상성: 포레스트웜 → 베이비웜,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07374,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07374,2,DP+1,passive,상성: 드래곤나이트 → 용기사지망생,,other,modify_stats,dp=+1,while_on_field,high,
+X07375,1,"미니샌드웜 → 확장앨범 스폐셜 샌드웜 : AP+1, 10%.",passive,상성: 미니샌드웜 → 확장앨범 스폐셜 샌드웜,,other,modify_stats,ap=+1,while_on_field,high,
+X07376,1,홀리디펜스 : 방어시 상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소합니다.,on_defend,,,self,reduce_damage_taken,damage=상대 공격 유닛의 Kill 수만큼 감소,this_attack,high,
+X07376,2,"리틀람히르 → 확장앨범 스폐셜 람히르 : AP+1, HP+1.",passive,상성: 리틀람히르 → 확장앨범 스폐셜 람히르,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07377,1,"약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이는 절댓값
+X07377,2,티브로는 소환시 하급행운상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=하급행운,persistent,high,
+X07378,1,노화공격 / AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,n_turns:1,high,
+X07378,2,네크로멘서 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07379,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07379,2,루데스 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07380,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07380,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
