@@ -8508,3 +8508,30 @@ X06936,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받�
 X06936,2,포넨 -> 손드터틀 : AP/HP +1,passive,상성유닛=손드터틀,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,포넨 방향 상성효과
 X06936,3,손드터틀 -> 포넨 : AP/HP +1,passive,상성유닛=손드터틀,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,손드터틀 방향 상성효과
 X06939,1,"AP1이상으로 공격시, 적군 DP만큼 아군 HP증가.",on_attack,AP≥1,,self,modify_stats,hp=+(상대 DP),this_attack,high,방어흡수
+X06941,1,"워트롤 → 트롤치프N : AP/HP+2, DP+1.",passive,상성카드=트롤치프N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,워트롤 방향 상성효과
+X06942,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X06942,2,x2 의 AP로 공격한다.,on_attack,AP≥1;앞선 AP 감소 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06942,3,"질풍의검사 → 소드댄서N : AP/HP+2,",passive,상성카드=소드댄서N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,질풍의검사 방향 상성효과
+X06942,4,소드댄서N → 질풍의검사 : AP/HP+2.,passive,상성카드=소드댄서N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,소드댄서N 방향 상성효과
+X06943,1,AP1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제
+X06943,2,DP/HP+1.,passive,상성카드=천공의섬사서,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과
+X06944,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격
+X06945,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP≥1;공격 후,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격
+X06945,2,HP+2.,passive,상성카드=흡혈귀의관,,self,modify_stats,hp=+2,while_on_field,high,상성효과
+X06947,2,계약의복수자로부터 AP+3 효과를 받습니다.,passive,상성유닛=계약의복수자,,self,modify_stats,ap=+3,while_on_field,high,라둔백작이 받는 상성효과
+X06948,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP≥1;공격 후,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격
+X06949,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
+X06949,2,"매직오션일 → 사이클론그릭N : AP/HP+2,",passive,상성카드=사이클론그릭N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,매직오션일 방향 상성효과
+X06949,3,사이클론그릭N → 매직오션일 : HP+3.,passive,상성카드=사이클론그릭N,,self,modify_stats,hp=+3,while_on_field,high,사이클론그릭N 방향 상성효과
+X06950,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X06950,2,x2 의 AP로 공격한다.,on_attack,AP≥1;앞선 AP 감소 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06950,4,바이칼츠 → 부족매사냥꾼 : AP/HP+2,passive,상성카드=부족매사냥꾼,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,바이칼츠 방향 상성효과
+X06951,1,AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP≥1,,opponent,modify_stats,ap=-2,n_turns:1,high,노화공격
+X06952,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,주문봉쇄
+X06953,2,시엘로를 장착하면 AP/HP+1 효과를 받습니다.,on_equip,시엘로 장착,,self,modify_stats,ap=+1;hp=+1,while_equipped,high,상성 아이템 장착 효과
+X06954,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP≥1;상대가 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,야수조련
+X06954,3,드루이드로드를 장착하면 AP/HP+1 효과를 받습니다.,on_equip,드루이드로드 장착,,self,modify_stats,ap=+1;hp=+1,while_equipped,high,상성 아이템 장착 효과
+X06955,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP≥1;상대가 마법;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압
+X06956,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,,own_player,generate_soul,elemental_soul=+1;type=자신 속성;when=next_turn,instant,high,솔생성
+X06957,2,"시온에게 AP/DP/HP+1의 효과를 주고,",passive,상성유닛=시온,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 시온에게 주는 상성효과
+X06957,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=시온,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 받는 상성효과
