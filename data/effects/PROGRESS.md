@@ -3001,3 +3001,11 @@
 - 필수 검사: 12열 55/55; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 1/55 (1.82%); 의미 대조 완료.
 - Master high 4행 추가, medium/low 보류. X06680 원문 잘림은 unknown. 감사 data/effects/audit_X06661_X06680_round1.md.
 - 다음 작업 ID X06681.
+
+
+## X06681–X06700 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 작업 ID X06681–X06700 20/20, 원문 main X06701–X06720.
+- 작업본 data/effects/work_X06681_X06700_review.csv: 52행. high 4, medium 45, low 3.
+- 필수 검사: 12열 52/52; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 0/52 (0.00%); 의미 대조 완료.
+- Master high 4행 추가, medium/low 보류. 상세 감사 data/effects/audit_X06681_X06700_round1.md.
+- 다음 작업 ID X06701.
