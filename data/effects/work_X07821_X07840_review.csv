@@ -1,14 +1,14 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07821,1,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 마법,,opponent,add_bonus_damage,2,this_attack,high,마법숙련.
 X07821,2,이블헌터C → 이블헌터B : HP+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07821,3,이블헌터C → 이블헌터B : AC+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07821,3,"이블헌터C → 이블헌터B : HP+2, AC+2.",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
 X07821,4,이블헌터B → 이블헌터C : HP+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_stats,hp=+1,while_on_field,medium,
-X07821,5,이블헌터B → 이블헌터C : C+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
+X07821,5,"이블헌터B → 이블헌터C : HP+1, C+1.",passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07822,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격.
 X07822,2,이블헌터C → 이블헌터B : HP+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07822,3,이블헌터C → 이블헌터B : AC+2,passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,
+X07822,3,"이블헌터C → 이블헌터B : HP+2, AC+2.",passive,상성 방향=이블헌터C → 이블헌터B,,self,modify_coin,AC=+2,while_on_field,low,
 X07822,4,이블헌터B → 이블헌터C : HP+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_stats,hp=+1,while_on_field,medium,
-X07822,5,이블헌터B → 이블헌터C : C+1,passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
+X07822,5,"이블헌터B → 이블헌터C : HP+1, C+1.",passive,상성 방향=이블헌터B → 이블헌터C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07823,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
 X07823,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
 X07823,3,유닛1 : AP+1,passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태 단계표.
@@ -30,11 +30,11 @@ X07824,6,4~ 5 레벨: 아군 필드 다음 위치에 그렉 유닛 소환,activa
 X07824,7,6레벨 이상: 아군 필드 다음 위치에 처절한결투 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=처절한결투;type=magic,instant,medium,다음 위치 소환.
 X07825,1,상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
 X07825,2,드림이터C → 드림이터B : AP+1,passive,상성 방향=드림이터C → 드림이터B,,self,modify_stats,ap=+1,while_on_field,medium,
-X07825,3,드림이터C → 드림이터B : C+1,passive,상성 방향=드림이터C → 드림이터B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07825,3,"드림이터C → 드림이터B : AP+1, C+1,",passive,상성 방향=드림이터C → 드림이터B,,self,modify_coin,coin=+1,while_on_field,medium,
 X07825,4,드림이터B → 드림이터C : AP/DP/HP+1,passive,상성 방향=드림이터B → 드림이터C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07826,1,적 다음 유닛 HP-1,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택.
 X07826,2,드림이터C → 드림이터B : AP+1,passive,상성 방향=드림이터C → 드림이터B,,self,modify_stats,ap=+1,while_on_field,medium,
-X07826,3,드림이터C → 드림이터B : C+1,passive,상성 방향=드림이터C → 드림이터B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07826,3,"드림이터C → 드림이터B : AP+1, C+1,",passive,상성 방향=드림이터C → 드림이터B,,self,modify_coin,coin=+1,while_on_field,medium,
 X07826,4,드림이터B → 드림이터C : AP/DP/HP+1,passive,상성 방향=드림이터B → 드림이터C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07827,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격.
 X07827,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
@@ -57,16 +57,16 @@ X07828,6,4~ 5 레벨: 아군 필드 다음 위치에 쇼커리자드 유닛 소�
 X07828,7,6레벨 이상: 아군 필드 다음 위치에 표류 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=표류;type=magic,instant,medium,다음 위치 소환.
 X07829,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 아군 필드 유닛 수,this_attack,medium,연합공격. 동일 능력의 구체적 판정 조건은 원문에 정의 없음.
 X07829,2,신록의지도자A -> 리틀독 : AC-2,passive,상성 방향=신록의지도자A -> 리틀독,,self,modify_coin,AC=-2,while_on_field,low,AC 보조 수치 원문 보존.
-X07829,3,"리틀독 -> 신록의지도자A : AC-2, HP+1",passive,상성 방향=리틀독 -> 신록의지도자A,,self,modify_stats,hp=+1,while_on_field,medium,
-X07829,4,"리틀독 -> 신록의지도자A : AC-2, HP+1",passive,상성 방향=리틀독 -> 신록의지도자A,,self,modify_coin,AC=-2,while_on_field,low,AC 보조 수치 원문 보존.
+X07829,3,HP+1,passive,상성 방향=리틀독 -> 신록의지도자A,,self,modify_stats,hp=+1,while_on_field,medium,
+X07829,4,"리틀독 -> 신록의지도자A : AC-2, HP+1.",passive,상성 방향=리틀독 -> 신록의지도자A,,self,modify_coin,AC=-2,while_on_field,low,AC 보조 수치 원문 보존.
 X07830,1,Turn의 1의 자리수로 상대를 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,타임어택.
 X07830,2,정글안내자C → 정글안내자B : AP/DP/HP+1,passive,상성 방향=정글안내자C → 정글안내자B,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07830,3,정글안내자B → 정글안내자C : HP+1,passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_stats,hp=+1,while_on_field,medium,
-X07830,4,정글안내자B → 정글안내자C : C+1,passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_coin,coin=+1,while_on_field,medium,
+X07830,4,"정글안내자B → 정글안내자C : HP+1, C+1.",passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07831,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
 X07831,2,정글안내자C → 정글안내자B : AP/DP/HP+1,passive,상성 방향=정글안내자C → 정글안내자B,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07831,3,정글안내자B → 정글안내자C : HP+1,passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_stats,hp=+1,while_on_field,medium,
-X07831,4,정글안내자B → 정글안내자C : C+1,passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_coin,coin=+1,while_on_field,medium,
+X07831,4,"정글안내자B → 정글안내자C : HP+1, C+1.",passive,상성 방향=정글안내자B → 정글안내자C,,self,modify_coin,coin=+1,while_on_field,medium,
 X07832,1,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 상대가 일반공격 유닛이 아님,,opponent,add_bonus_damage,1,this_attack,high,기술감지.
 X07832,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
 X07832,3,유닛1 : AP+1,passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태 단계표.
@@ -88,11 +88,11 @@ X07833,6,4~ 5 레벨: 아군 필드 다음 위치에 라이노크로스 유닛 �
 X07833,7,6레벨 이상: 아군 필드 다음 위치에 거대화 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=거대화;type=magic,instant,medium,다음 위치 소환.
 X07834,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
 X07834,2,레프트암C → 레프트암B : HP+2,passive,상성 방향=레프트암C → 레프트암B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07834,3,레프트암C → 레프트암B : C+1,passive,상성 방향=레프트암C → 레프트암B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07834,3,"레프트암C → 레프트암B : HP+2, C+1,",passive,상성 방향=레프트암C → 레프트암B,,self,modify_coin,coin=+1,while_on_field,medium,
 X07834,4,레프트암B → 레프트암C : AP/DP/HP+1,passive,상성 방향=레프트암B → 레프트암C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07835,1,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 상대 유닛 코인이 모두 앞면,,opponent,destroy,,instant,medium,일격필살.
 X07835,2,레프트암C → 레프트암B : HP+2,passive,상성 방향=레프트암C → 레프트암B,,self,modify_stats,hp=+2,while_on_field,medium,
-X07835,3,레프트암C → 레프트암B : C+1,passive,상성 방향=레프트암C → 레프트암B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07835,3,"레프트암C → 레프트암B : HP+2, C+1,",passive,상성 방향=레프트암C → 레프트암B,,self,modify_coin,coin=+1,while_on_field,medium,
 X07835,4,레프트암B → 레프트암C : AP/DP/HP+1,passive,상성 방향=레프트암B → 레프트암C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07836,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격.
 X07836,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
@@ -115,14 +115,14 @@ X07837,6,4~ 5 레벨: 아군 필드 다음 위치에 메탈프릭 유닛 소환,
 X07837,7,6레벨 이상: 아군 필드 다음 위치에 괴수제압 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=괴수제압;type=magic,instant,medium,다음 위치 소환.
 X07838,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
 X07838,2,경전의수호자C → 경전의수호자B : DP+1,passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_stats,dp=+1,while_on_field,medium,
-X07838,3,경전의수호자C → 경전의수호자B : C-2,passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_coin,coin=-2,while_on_field,medium,
+X07838,3,"경전의수호자C → 경전의수호자B : DP+1, C-2,",passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_coin,coin=-2,while_on_field,medium,
 X07838,4,경전의수호자B → 경전의수호자C : AP/HP+1,passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
-X07838,5,경전의수호자B → 경전의수호자C : HC-1,passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_coin,HC=-1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07838,5,"경전의수호자B → 경전의수호자C : AP/HP+1, HC-1.",passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_coin,HC=-1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
 X07839,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
 X07839,2,경전의수호자C → 경전의수호자B : DP+1,passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_stats,dp=+1,while_on_field,medium,
-X07839,3,경전의수호자C → 경전의수호자B : C-2,passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_coin,coin=-2,while_on_field,medium,
+X07839,3,"경전의수호자C → 경전의수호자B : DP+1, C-2,",passive,상성 방향=경전의수호자C → 경전의수호자B,,self,modify_coin,coin=-2,while_on_field,medium,
 X07839,4,경전의수호자B → 경전의수호자C : AP/HP+1,passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
-X07839,5,경전의수호자B → 경전의수호자C : HC-1,passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_coin,HC=-1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07839,5,"경전의수호자B → 경전의수호자C : AP/HP+1, HC-1.",passive,상성 방향=경전의수호자B → 경전의수호자C,,self,modify_coin,HC=-1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
 X07840,1,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
 X07840,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
 X07840,3,유닛1 : AP+1,passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태 단계표.
