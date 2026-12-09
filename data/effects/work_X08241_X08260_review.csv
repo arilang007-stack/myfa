@@ -1,0 +1,80 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08241,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08242,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08243,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08241,2,"아군 소각장 콜렉터 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=콜렉터 소속 유닛,instant,medium,
+X08241,3,아군 핸드 빈공간에 재산강탈 생성.,activated,,,other,create_card,card=재산강탈;count=1;destination=아군 핸드 빈공간,instant,high,
+X08241,4,"아군 핸드 브로커,콜렉터 소속 유닛 1 소각 후",activated,재산강탈 사용,,ally_hand_unit_one,discard_card,count=1;filter=브로커 또는 콜렉터 소속,instant,medium,
+X08241,5,소각 유닛과 동일 레벨 적 핸드카드를 모두 1만SP 카드로 교체.,activated,재산강탈 사용,,other,transform_card,cards=적 핸드;condition=소각 유닛과 동일 레벨;replacement=1만SP 카드,instant,medium,적 핸드 전체 중 동일 레벨 카드
+X08242,2,"아군 소각장 미어캣 종족 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=미어캣 종족 유닛,instant,medium,
+X08242,3,아군 핸드 빈공간 1에 진지탈환 생성.,activated,,,other,create_card,card=진지탈환;count=1;destination=아군 핸드 빈공간,instant,high,
+X08242,4,"아군 백필드 모래언덕, 깊은동굴 지형 수 합만큼의 AP를 가진(영구) 미어캣방패병을 아군 필드 빈공간 전체에 소환 후,",activated,진지탈환 사용,,ally_empty_slot,create_card,card=미어캣방패병;count=모든 빈공간;ap=모래언덕+깊은동굴 수;ap_duration=permanent,instant,medium,필드 빈공간 전체 소환
+X08242,5,소환된 유닛 수 절반만큼 아군 백필드 무소울 생성시형을 깊은동굴로 교체.,activated,진지탈환 사용,,ally_backfield_terrain,change_attribute,attribute=깊은동굴;count=소환된 유닛 수/2,instant,medium,절반 수량 올림/내림 미확정; 원문 표기 '무소울 생성시형'
+X08243,2,"아군 소각장 트윙클 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=트윙클 소속 유닛,instant,medium,
+X08243,3,아군 핸드 빈공간 1에 트윙클전송진 생성.,activated,,,other,create_card,card=트윙클전송진;count=1;destination=아군 핸드 빈공간,instant,high,
+X08243,4,아군 필드 트윙클 소속 유닛 전체의 AP 합 절반(내림) 만큼의 레벨 이하인 아군 핸드 트윙클 소속 유닛 1을 아군 필드 빈공간에 복사생성.,activated,트윙클전송진 사용; 핸드 유닛 레벨 ≤ 내림(아군 필드 트윙클 유닛 AP 합/2),,ally_empty_slot,create_card,card=조건에 맞는 아군 핸드 트윙클 유닛 1의 복사;count=1,instant,medium,복사 대상 선택 기준 미확정
+X08244,1,"적 1파괴시, 적 필드 맨 뒤 유닛 1에게 카오스상태 1턴간 부여.",on_kill,적 1 파괴,,last_enemy_field_unit,apply_status,status=카오스,n_turns:1,high,
+X08244,2,매턴 소울코스트 시 킬수가 1 감소되며,on_soul_cost,상태=카오스,,self,other,kill_count=-1,instant,low,킬 수 감소 전용 operation 부재; 허용 값 추가 후보: modify_kill_count
+X08244,3,상태 해제시 킬수가 없으면 파괴.,on_status_end,상태=카오스; 킬 수=0,,self,destroy,,instant,medium,
+X08245,1,"자신의 레벨 이하 적 유닛 1 파괴시, 파이어볼,",on_kill,파괴한 적 레벨 ≤ 자신 레벨,,last_ally_field_unit,create_card,card=파이어볼;count=1;action=불능,instant,medium,맨 뒤 소환
+X08245,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환..,on_kill,파괴한 적 레벨 > 자신 레벨,,last_ally_field_unit,create_card,card=파이어링;count=1;action=불능,instant,medium,맨 뒤 소환
+X08245,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다..,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,high,기선제압
+X08244,4,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,무소울 1,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08244,5,해당 유닛의 공체합이 11~19 일때 무소울 2을 AP/HP+1.,activated,공체합 11~19,무소울 2,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08244,6,해당 유닛의 공체합이 20이상 일때 무소울 3을 지불하여 AP/HP+1.,activated,공체합 ≥ 20,무소울 3,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08245,4,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,무소울 1,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08245,5,해당 유닛의 공체합이 11~19 일때 무소울 2을 AP/HP+1.,activated,공체합 11~19,무소울 2,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08245,6,해당 유닛의 공체합이 20이상 일때 무소울 3을 지불하여 AP/HP+1.,activated,공체합 ≥ 20,무소울 3,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08247,1,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,무소울 1,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08247,2,해당 유닛의 공체합이 11~19 일때 무소울 2을 AP/HP+1.,activated,공체합 11~19,무소울 2,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08247,3,해당 유닛의 공체합이 20이상 일때 무소울 3을 지불하여 AP/HP+1.,activated,공체합 ≥ 20,무소울 3,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08248,1,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,무소울 1,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08248,2,해당 유닛의 공체합이 11~19 일때 무소울 2을 AP/HP+1.,activated,공체합 11~19,무소울 2,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08248,3,해당 유닛의 공체합이 20이상 일때 무소울 3을 지불하여 AP/HP+1.,activated,공체합 ≥ 20,무소울 3,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08246,1,"자신 방어시, 상대의 특수기술을 일반공격 기술로 변환.",on_defend,,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
+X08246,2,해당 유닛은 필드 소환시 하급강화상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=하급강화,persistent,high,하급강화상태: AP+2
+X08246,3,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,무소울 1,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08246,4,해당 유닛의 공체합이 11~19 일때 무소울 2 지불,activated,공체합 11~19,무소울 2,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08246,5,해당 유닛의 공체합이 20이상 일때 무소울 3 지불.,activated,공체합 ≥ 20,무소울 3,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑
+X08247,4,"적1 파괴시, 해당 유닛 레벨 이하인 아군 핸드유닛1을 복사하여 아군 필드 맨 뒤에 소환..",on_kill,적 1 파괴; 아군 핸드 유닛 레벨 ≤ 자신 레벨,,last_ally_field_unit,create_card,card=조건에 맞는 아군 핸드 유닛 1의 복사;count=1,instant,medium,맨 뒤 소환; 복사 대상 선택 기준 미확정
+X08248,4,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,준비턴,,self,set_attack_power,AP+준비턴에 남은 무소울,this_attack,high,
+X08249,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08249,2,"자신 파괴시, 적 백필드 지형 중 유소울을 생성하지 않는 지형 1을 파괴.",on_destroy,,,enemy_backfield_terrain,destroy,,instant,medium,유소울 미생성 지형 1장
+X08250,1,"적 1파괴 시, 적 핸드 유닛 카드 1을 소각한다.",on_kill,적 1 파괴,,enemy_hand_unit_one,discard_card,count=1;from=적 핸드,instant,high,
+X08250,2,사용시마다 AP/HP+2,activated,봉인해제,무소울 3,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,섀도우펌핑 3무소울 비용
+X08251,1,"프리, 커먼, 언커먼 : 1.",on_defend,상대 등급=프리/커먼/언커먼,,self,reduce_damage_taken,damage=1,this_attack,high,시공의단절
+X08251,2,"레어, 스페셜, 이벤트 : 2.",on_defend,상대 등급=레어/스페셜/이벤트,,self,reduce_damage_taken,damage=2,this_attack,high,시공의단절
+X08251,3,"유니크, 시크릿, 에픽 : 3.",on_defend,상대 등급=유니크/시크릿/에픽,,self,reduce_damage_taken,damage=3,this_attack,high,시공의단절
+X08251,4,"유니크, 시크릿, 에픽 등급이 아닌 아군 필드 유닛 전체 AP, HP + 1",passive,유닛 등급이 유니크/시크릿/에픽이 아님,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,레전드오라
+X08252,1,"적1 파괴시, 자신을 제외한 아이템 미장착 유닛1에게 무속성의 할로윈 아이템 카드를 장착시킨다..",on_kill,적 1 파괴; 자신 제외; 아이템 미장착,,next_ally_field_unit,equip_card,card=무속성 할로윈 아이템,while_equipped,medium,아이템 미장착 유닛 1 선택
+X08252,2,할로윈 : 0 / -1 /+3,passive,,,equipped_unit,modify_stats,ap=0;dp=-1;hp=+3,while_equipped,high,장착 아이템 수치
+X08253,1,"적1 파괴시, 자신을 제외한 아이템 미장착 유닛1에게 무속성의 할로윈 아이템 카드를 장착시킨다..",on_kill,적 1 파괴; 자신 제외; 아이템 미장착,,next_ally_field_unit,equip_card,card=무속성 할로윈 아이템,while_equipped,medium,아이템 미장착 유닛 1 선택
+X08253,2,"자신 파괴시, 아군 소각장에 위치한 할로윈 아이템 카드 2장을 소각한 후",on_destroy,,,ally_discard_pile,discard_card,count=2;filter=할로윈 아이템,instant,medium,
+X08253,3,루체르나 원본 카드를 아군 필드 맨 뒤에에 재생성한다..,on_destroy,,,last_ally_field_unit,create_card,card=루체르나 원본 카드;count=1,instant,medium,맨 뒤 재생성
+X08253,4,할로윈 : 0 / -1 /+3,passive,,,equipped_unit,modify_stats,ap=0;dp=-1;hp=+3,while_equipped,high,장착 아이템 수치
+X08254,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08255,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08256,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08257,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08258,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08259,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08260,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08254,2,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
+X08254,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08255,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08256,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08257,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08258,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08259,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08260,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08254,4,이네트 → 폴른나이트 : HP+2,on_attack,상대=폴른나이트; 상성 이네트→폴른나이트,,self,modify_stats,hp=+2,this_attack,low,유닛 상성 표의 적용 주체·시점 미확정
+X08254,5,폴른나이트 → 이네트 : AP/HP+1,on_attack,상대=폴른나이트; 상성 폴른나이트→이네트,,opponent,modify_stats,ap=+1;hp=+1,n_turns:1,low,유닛 상성 표의 적용 주체·시점 미확정
+X08254,6,코인률 -10%,on_attack,상대=폴른나이트; 상성 폴른나이트→이네트,,opponent,modify_coin,coin_rate=-10%,n_turns:1,low,유닛 상성 표의 적용 주체·시점 미확정
+X08255,3,"AP1 이상 공격시, 아군 핸드 유닛1의 AP+3",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+3,n_turns:1,high,블러드어택
+X08256,3,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_damaged,방어 중,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,격노
+X08256,4,심해의주인 → 터틀방패병 : AP+1.,on_attack,상대=터틀방패병; 상성 심해의주인→터틀방패병,,self,modify_stats,ap=+1,this_attack,low,유닛 상성 표의 적용 주체·시점 미확정
+X08256,5,터틀방패병 → 심해의주인 : AP/HP+2.,on_attack,상대=터틀방패병; 상성 터틀방패병→심해의주인,,opponent,modify_stats,ap=+2;hp=+2,n_turns:1,low,유닛 상성 표의 적용 주체·시점 미확정
+X08257,3,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,상대 레벨 ≤ 2,,self,modify_stats,hp=+(파괴한 상대 HP),n_turns:1,low,흡수량 기준(원래 HP/남은 HP) 미확정
+X08258,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=1,this_attack,high,기선제압
+X08259,3,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택
+X08260,3,상대의 DP를 무시하고 HP를 직접 공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
