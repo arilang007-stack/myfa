@@ -33,14 +33,14 @@ X07537,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,s
 X07538,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07528,1,자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격; 용맹공격의 추가 데미지 규칙과 구분
-X07521,3,AC+1,passive,상성 카드 적용,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
-X07522,3,C+1,passive,상성 카드 적용,,self,modify_coin,c=+1,while_on_field,medium,상성효과
-X07524,2,AC+1,passive,상성 카드 적용,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
-X07525,2,DC-1,passive,상성 카드 적용,,self,modify_coin,dc=-1,while_on_field,medium,상성효과
+X07521,3,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07522,3,C+1,passive,상성 카드 적용,,self,other,C+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07524,2,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07525,2,DC-1,passive,상성 카드 적용,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07526,2,+10%,passive,상성 카드 적용,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
-X07527,3,AC+1,passive,상성 카드 적용,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
-X07527,4,HC+1,passive,상성 카드 적용,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
-X07529,2,C+1,passive,상성 카드=라의분신,,self,modify_coin,c=+1,while_on_field,medium,상성효과
-X07528,2,AC+1,passive,상성 카드=메탈해츨링,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07527,3,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07527,4,HC+1,passive,상성 카드 적용,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07529,2,C+1,passive,상성 카드=라의분신,,self,other,C+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07528,2,AC+1,passive,상성 카드=메탈해츨링,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07528,3,AP/HP+1,passive,상성 카드=메탈해츨링,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
 X07540,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
