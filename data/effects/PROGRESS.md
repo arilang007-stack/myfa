@@ -3527,3 +3527,13 @@
 - confidence high 15 / medium 121 / low 30. 미확정: X07762 페어리콜/정령의도움 및 하급강화/생명회복의 FAQ 세부효과·대상·회복량, ● 비용의 정확한 의미.
 - 작업본 data/effects/work_X07761_X07780_review.csv 및 감사 data/effects/audit_X07761_X07780_recheck_20261209.md 저장.
 - X07681–X07780 100-ID 전체 의미 재검수 단계 완료. 다음 단계: 100-ID 전체 Master 대조 및 통합 적합성 검토. main은 계속 읽기 전용.
+
+
+## X07681–X07780 100-ID Master 대조·통합 완료 (2026-12-09)
+- 작업본 5개 전체 525행 / 100 IDs. 신뢰도 high 90 / medium 340 / low 95. 카드 종류는 원문에서 모두 유닛 100/100.
+- Master 대조 전 9,400행 / 3,912 IDs. 작업본 내부 고유 키 중복 0, 기존 Master 키 중복 0, 충돌 0.
+- 8개 검사 집계: 헤더/12열 525/525; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 공란/오류 0; source_span 원문 불일치 0; 원문 전체 복사 0·동일 ID span 중복 0·고유 키 중복 0·effect_no 연속성 오류 0; raw other/unknown 78/525=14.86% 중 AC/DC/HC/C 사용자 확정 보존 예외 71행 제외 미확정 7/525=1.33%; 원문 외 효과 생성 0.
+- Master에는 정책대로 high 90행(68 IDs)만 통합. medium/low 435행은 Master 미반영, work CSV에 보존. high 후보 operation=other/unknown 0.
+- 통합 후 Master 9,490행 / 3,980 IDs. GitHub 재조회 SHA `274e9db9992109546b5bcefa7e4673ef02f8e970`; 추가 90행 누락 0·필드 불일치 0, Master 전체 12열 오류 0·고유 키 중복 0.
+- 상세 감사 `data/effects/audit_X07681_X07780_master_integration_20261209.md`, 통합 이력 `data/effects/MASTER_INTEGRATION_AUDIT.md`. 기존 work CSV 및 개별 audit 파일은 삭제하지 않고 보존. main 변경 없음.
+- 다음 시작 후보 X07781. 현재 승인 범위 X07681–X07780 종료.
