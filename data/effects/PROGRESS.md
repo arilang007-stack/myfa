@@ -3712,3 +3712,16 @@
 - X08061–X08080: 57행, 20/20 IDs. 방어기술 우선순위·상성 대상, 광분공격 HP 설정/추가 데미지 분리, 속박 이동 대상, 고유특능 note를 교정. other/unknown 8/57=14.04%.
 - 세 청크 재검사: 헤더/12열 통과; ID 각 20/20; enum·duration·source_span·중복 span·Master 키 충돌·effect_no 연속성 오류 각 0; 원문 외 효과 생성 0.
 - 100-ID 전체 5개 청크의 의미 재검수 완료. 다음 단계: 5개 작업본을 합쳐 Master와 충돌/중복 대조하고 high만 통합. medium/low는 작업본에 보존. main은 계속 읽기 전용.
+
+
+## X07981–X08080 High 통합 (2026-12-09)
+- 승인 범위 X07981–X08080: 100 IDs, 원문 카드 종류 유닛 100/100.
+- 5개 작업본: 453행 / 100 IDs. 신뢰도 high 337행(97 IDs), medium 86행, low 30행. other/unknown 35/453=7.73%.
+- Master 통합 전 9,820행 / 4,138 IDs. 작업본 내부 effect_id+effect_no 중복 0, Master와 high 키 충돌 0, high 내부 중복 0, header mismatch 0, 원문 source_span 오류 0.
+- 8개 검사 집계: 헤더/12열 453/453; ID 100/100·누락/범위 밖 0; trigger/target/operation enum 오류 0; duration 오류/공란 0; source_span 원문 불일치 0; 동일 ID source_span 중복 0; 고유 키 중복/충돌 0; other/unknown 35/453=7.73%; 원문 외 효과 생성 0.
+- High 중 operation=other/unknown 0. 정책대로 high 337행만 Master에 추가. medium/low 116행은 작업 CSV에 보존하고 Master에는 넣지 않음.
+- 통합 후 Master 10157행 / 4235 IDs. 새 high 337행 누락 0, 필드 불일치 0; Master 전체 12열 오류 0, 고유 키 중복 0.
+- Master blob SHA 4ec4011e8b65081ac7e93c95dbf9f5f367880fa1; 통합 commit 975bb7550604f215b60c6a4fb61a45706f01114d. main은 수정하지 않음.
+- 상세 감사 파일: audit_X07981_X08080_master_integration_20261209.md. 작업 CSV 및 개별 감사 파일 보존.
+
+- 다음 시작 ID: X08081.
