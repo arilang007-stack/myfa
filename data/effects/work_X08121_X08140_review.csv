@@ -89,13 +89,13 @@ X08135,7,2,passive,,,self,set_stats,hp=2,while_on_field,medium,소환 대상 유
 X08135,8,2+2C1 / 1x2C1 / 2,passive,,,self,other,ap=+2C1;dp=x2C1,while_on_field,low,사용자 확정: C 부가 수치는 기본 AP/DP/HP와 별도 행으로 보존; 약어 의미 미확정
 X08136,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
 X08137,1,방어시 상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소합니다,on_defend,,,self,reduce_damage_taken,damage=-(상대 공격 유닛 kill_count),this_attack,medium,홀리디펜스; 상대 공격 유닛의 킬 수만큼 받는 데미지 감소
-X08138,1,루와타 → 샌드스태츄 : AP/HP+2,passive,상성카드=샌드스태츄,,other,modify_stats,modify_stats,ap=+2;hp=+2,while_on_field,카드명으로 지정된 상성 대상
-X08138,2,샌드스태츄 → 루와타 : AP/HP+1,passive,상성카드=루와타,,other,modify_stats,modify_stats,ap=+1;hp=+1,while_on_field,카드명으로 지정된 상성 대상
+X08138,1,루와타 → 샌드스태츄 : AP/HP+2,passive,상성카드=샌드스태츄,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,카드명으로 지정된 상성 대상
+X08138,2,샌드스태츄 → 루와타 : AP/HP+1,passive,상성카드=루와타,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
 X08139,1,"AP1 이상으로 공격시, 공격후 상대에게 랜덤한 아이템을 장착한다",on_attack,AP ≥ 1,,opponent,equip_card,"random_one=산호창,거인의곤봉,붉은이슬,허수아비,모조단검",instant,medium,"랜덤 장착 아이템: 산호창(공격코인=6, 방어코인=0, HP=0, 관통공격 부여); 거인의곤봉(AP+4, DP-1); 붉은이슬(HP=4 고정, 광분공격 부여); 허수아비(AP-1, DP-1, HP+3); 모조단검(AP-2, DP-2, 일반공격 부여)"
 X08140,1,마일리지상점이동,passive,,,self,none,,,,high
 X08140,2,"적 1파괴시, 아군 소각장의 마법눈덩이 1을 제거",on_kill,적 유닛 1 파괴; 아군 소각장에 마법눈덩이 존재,,ally_discard_pile,discard_card,count=1;from=아군 소각장;card=마법눈덩이,instant,high,눈덩이쌓기
 X08140,3,자신의 AP/HP를 영구히 1씩 증가시킨다,on_kill,적 유닛 1 파괴; 마법눈덩이 1 제거 성공,,self,modify_stats,ap=+1;hp=+1,permanent,high,눈덩이쌓기
 X08140,4,"자신 파괴시, 아군 필드 빈공간에 아군 핸드 빈공간만큼 마법눈덩이 카드를 소환한다",on_destroy,아군 필드 빈공간 존재,,ally_empty_slot,create_card,card=마법눈덩이;count=아군 핸드 빈공간 수;destination=아군 필드 빈공간,instant,medium,눈덩이제작
-X08140,5,눈사람병사 → 프로즌레이디 : AP/HP+2,passive,상성카드=프로즌레이디,,other,modify_stats,modify_stats,ap=+2;hp=+2,while_on_field,카드명으로 지정된 상성 대상
-X08140,6,프로즌레이디 → 눈사람병사 : HP+1,passive,상성카드=눈사람병사,,other,modify_stats,modify_stats,hp=+1,while_on_field,카드명으로 지정된 상성 대상
-X08140,7,AC+1,passive,상성카드=눈사람병사,,other,other,other,AC=+1,while_on_field,low
+X08140,5,눈사람병사 → 프로즌레이디 : AP/HP+2,passive,상성카드=프로즌레이디,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,카드명으로 지정된 상성 대상
+X08140,6,프로즌레이디 → 눈사람병사 : HP+1,passive,상성카드=눈사람병사,,other,modify_stats,hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08140,7,AC+1,passive,상성카드=눈사람병사,,other,other,AC=+1,while_on_field,low,"사용자 확정: AC/DC/HC/C 부가 수치는 별도 행, 의미 미확정"
