@@ -19,7 +19,7 @@ X06969,1,"적 1파괴시, 적군 핸드 마법 1은 아군 핸드 카드 1로 �
 X06969,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
 X06970,1,"적 1파괴시, 야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체.",on_kill,적 유닛 1 파괴;다음 행동 가능 적 유닛이 야수가 아님,,next_enemy_field_unit,transform_card,card=마법개구리,instant,medium,자연의경고; 행동 가능한 다음 적 유닛 대상
 X06970,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
-X06971,1,"적 1 파괴시, 자신의 킬수에 따라 아이템 장착하지 않은 행동 가능한 아군 다음 유닛 아이템 장착.",on_kill,적 유닛 1 파괴;장착 아이템 없는 행동 가능 아군 다음 유닛 존재,,next_ally_field_unit,equip_card,item=킬수별 지정 아이템,instant,medium,무적의철갑; 킬 수별 아이템 목록은 원문에 열거
+X06971,1,"적 1 파괴시, 자신의 킬수에 따라 아이템 장착하지 않은 행동 가능한 아군 다음 유닛 아이템 장착.",on_kill,적 유닛 1 파괴;장착 아이템 없는 행동 가능 아군 다음 유닛 존재,,next_ally_field_unit,other,item=킬수별 지정 아이템,instant,medium,무적의철갑; 킬 수별 아이템 목록은 원문에 열거; 허용 operation에 직접 장착 값이 없어 other로 보류
 X06971,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
 X06972,1,턴 일의 자리 수와 백필드 번호 같은 아군 지형 기암절벽으로 교체.,turn_start,턴 일의 자리 수=백필드 지형 번호,,other,transform_card,card=기암절벽;target=아군 백필드 지형,instant,medium,대지의역사; 대상 지형 선택 규칙 세부 미기재
 X06972,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
