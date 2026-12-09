@@ -6,7 +6,7 @@ X07312,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_att
 X07312,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
 X07312,3,데저트이글은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
 X07312,4,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,status=훈련,,self,modify_stats,ap=+(훈련 상태 아군 유닛 수);dp=+(훈련 상태 아군 유닛 수);hp=+(훈련 상태 아군 유닛 수),while_on_field,medium,포함 여부와 갱신 시점은 원문에 별도 설명 없음
-X07313,1,디펜브레스 / AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07313,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
 X07313,2,펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
 X07313,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,status=훈련,,self,modify_stats,ap=+(훈련 상태 아군 유닛 수);dp=+(훈련 상태 아군 유닛 수);hp=+(훈련 상태 아군 유닛 수),while_on_field,medium,포함 여부와 갱신 시점은 원문에 별도 설명 없음
 X07314,1,매직인크리스 / 적1 파괴시 상대 핸드 마법의 소환소울을 1 무소울 증가시킨다.,on_kill,적 1 파괴,,enemy_hand_card_one,other,상대 핸드 마법 소환 소울의 무소울 +1,instant,low,마법 카드 소환 비용 증감 전용 operation 없음; 원문 효과 보존
