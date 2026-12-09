@@ -1,0 +1,42 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07341,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07341,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07341,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07341,4,"할로우만타는 0+2CH/1+CF/H의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 0+2C4/1+C2/4의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,0+2CH/1+CF/H; 예시: 0+2C4/1+C2/4,instant,low,C의 정확한 계산 의미 미확정
+X07342,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07342,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07342,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07342,4,"캐스피드데몬은 ▼8-CF/1-FC2/H+CF의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 ▼8-C2/1-2C2/4+C2의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,▼8-CF/1-FC2/H+CF; 예시: ▼8-C2/1-2C2/4+C2,instant,low,C의 정확한 계산 의미 미확정; ▼ 기호는 원문대로 보존
+X07343,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07343,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07343,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07343,4,"딥블루켈프는 1+FC2/0+CF/H+CH의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 1+2C2/0+C2/4+C4의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,1+FC2/0+CF/H+CH; 예시: 1+2C2/0+C2/4+C4,instant,low,C의 정확한 계산 의미 미확정
+X07344,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07344,2,"F=필드카드수, H=핸드카드수, B=백필드 지형수, 각 조건에 따라 해당 수치 결정",on_summon,,,self,other,F=필드 카드 수; H=핸드 카드 수; B=백필드 지형 수,instant,medium,동적 수치 산식의 공통 설명
+X07344,3,"코알라는 F+CH/0/B의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4, 백필드 카드수가 6이면 2+C4/0/6의 코인을 가지고 소환됩니다.",on_summon,,,self,other,F+CH/0/B; 예시: 2+C4/0/6,instant,low,C의 정확한 계산 의미 미확정
+X07345,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07345,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07345,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07345,4,"피더로스트는 2+HC2/1/3+CF의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+4C2/1/3+C2의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,2+HC2/1/3+CF; 예시: 2+4C2/1/3+C2,instant,low,H/C/F 조합 산식의 의미 미확정
+X07346,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07346,2,금사자기사단 → 태양신의전령N : AP/DP/HP+1,passive,상성: 금사자기사단 → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07346,3,C+1,passive,상성: 금사자기사단 → 태양신의전령N,,other,other,C=+1,while_on_field,low,C의 의미 미확정; 독립 행으로 보존
+X07346,4,코인확률+10%,passive,상성: 금사자기사단 → 태양신의전령N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 태양신의전령N
+X07347,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07347,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07347,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07347,4,"사막거머리는 3+CF/▼1/H+C2의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 3+C2/▼1/4+C2의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,3+CF/▼1/H+C2; 예시: 3+C2/▼1/4+C2,instant,low,F/H/C 조합 산식의 의미 미확정
+X07348,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07348,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07348,3,공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 수치 산식의 전용 operation 없음
+X07348,4,"트윙클호스는 F+FC2/0/H+C1의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+2C2/0/4+C1의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,F+FC2/0/H+C1; 예시: 2+2C2/0/4+C1,instant,low,F/H/C 조합 산식의 의미 미확정
+X07349,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07349,2,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07349,3,코인증여상태 : 유닛의 코인 수가 2개 증가된다.,on_status_start,status=코인증여,,self,modify_coin,coin=+2,n_turns:3,medium,
+X07349,4,"경배의단검 장착시 HP+3, 코인확률+10%",on_equip,item=경배의단검,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07349,5,"경배의단검 장착시 HP+3, 코인확률+10%",on_equip,item=경배의단검,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X07350,1,"주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 마법; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07350,2,"해당 유닛은 필드 소환시 코인증여상태, 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07350,3,"해당 유닛은 필드 소환시 코인증여상태, 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07350,4,코인증여상태 : 유닛의 코인 수가 2개 증가된다.,on_status_start,status=코인증여,,self,modify_coin,coin=+2,n_turns:3,medium,
+X07350,5,하급행운상태 : 코인 확률 20% 증가,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,n_turns:3,medium,
