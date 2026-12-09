@@ -7832,3 +7832,26 @@ X06347,3, / 아군 필드 광분공격기술 유닛 수 / 만큼 광분공격기
 X06347,4," / 구히 1 증가한 ""파이어래빗""을 아 / 군 필드 다음 위치에 소환한다.",activated,,,next_ally_field_unit,modify_stats,hp=+1;filter=두 번째 생성된 파이어래빗,permanent,high,
 X06356,1,"아군 필드 놀 종족 유닛 수×2만 / 큼 적 필드 유닛 1, 2에게 각각 / HP 데미지를",activated,,,enemy_field_unit_1,deal_damage,"hp=아군 필드 놀 종족 유닛 수×2;targets=적 필드 유닛1,2",instant,high,
 X06356,2," 준 후 아군 필드 놀 / 종족 유닛 1, 2,3 에게 코인증여 / 상태를 2턴간 부여한다.",activated,,,ally_field_unit_1,apply_status,"status=코인증여;targets=아군 필드 놀 종족 유닛1,2,3",n_turns:2,high,코인 수 +2
+X06361,1,아군 필드 맨 뒤 유닛 1에게 리크 / 리에이트 공격기술을 영구히 부여 / 한 후 아군,activated,,,last_ally_field_unit,grant_skill,skill=리크리에이트(공격기술),permanent,high,
+X06361,2," 핸드에 아이템 카드가 / 존재하면 적 필드 유닛 1,2 각각 / AP/HP를 3씩 감소시킨다.",activated,아군 핸드에 아이템 카드 존재,,enemy_field_unit_1,modify_stats,"ap=-3;hp=-3;targets=적 필드 유닛1,2",n_turns:1,high,
+X06364,1,"아군 백필드 ""왕궁폐허"" 수만큼의 / 적 필드 유닛의 DP-2,",activated,,,enemy_field_unit_1,modify_stats,dp=-2;hp=-2;count=아군 백필드 왕궁폐허 수,n_turns:1,high,
+X06364,2, HP-2 후 / 일반공격기술을 부여하고 대상 유 / 닛,activated,,,enemy_field_unit_1,grant_skill,skill=일반공격;count=아군 백필드 왕궁폐허 수,n_turns:1,high,
+X06364,3, 수가 2이하이면 일반공격기술 / 대신 솔감소기술을 부여한다.,activated,대상 적 유닛 수≤2,,enemy_field_unit_1,replace_skill,skill=솔감소;instead_of=일반공격;count=대상 유닛 수,n_turns:1,high,솔감소는 아군 다음턴 생성 소울 1 감소
+X06367,1,"아군 백필드 ""동트는사막"" 수 +2 / 이하인 레벨의 적 필드 마법 1을 / 파괴한 후",activated,적 필드 마법1 레벨≤아군 백필드 동트는사막 수+2,,enemy_field_unit_1,destroy,card=적 필드 마법1,instant,high,
+X06367,2, 적 필드 유닛 전체에게 / 파괴한 마법의 레벨만큼 각각 방 / 체 단계별 데미지를 준다.,activated,적 필드 마법 파괴 성공,,all_enemies,deal_damage,damage=파괴한 마법 레벨;method=방체 단계별,instant,high,
+X06369,1,적 백필드에 LP=0 지형이 있으면 / 적 백필드 LP=0인 지형 1을 파괴. / 적 백필드에,activated,적 백필드에 LP=0 지형 존재,,enemy_player,destroy,card=적 백필드 LP=0 지형1,instant,high,
+X06369,2," LP=0 지형이 없으면 / 아군 핸드슬롯 카드 1을 영구히 / 1레벨(NCS)인 ""달토끼""로 교체.",activated,적 백필드에 LP=0 지형 없음,,ally_hand_all,transform_card,card=아군 핸드 슬롯1;to=달토끼;level=1;soul=NCS,permanent,high,
+X06370,1,"아군 필드 유닛 1,2,3에게 코인지 / 원 상태를 4턴간 부여하고,",activated,,,ally_field_unit_1,apply_status,"status=코인지원;targets=아군 필드 유닛1,2,3",n_turns:4,high,
+X06370,2," 하급 / 강화, 하급생명회복 상태를 1턴간 / 부여한 후 아군",activated,,,ally_field_unit_1,apply_status,"status=하급강화;targets=아군 필드 유닛1,2,3",n_turns:1,high,AP+2
+X06370,3, 핸드 슬롯 1에 카 / 드가 존재하면 아군 필드에 맨 뒤 / 에,activated,,,ally_field_unit_1,apply_status,"status=하급생명회복;targets=아군 필드 유닛1,2,3",n_turns:1,high,HP+1
+X06370,4, 위치한 유닛 1에게 방어이용/ / 기선제압 기술을 영구히 부여한다,activated,아군 핸드 슬롯1에 카드 존재,,last_ally_field_unit,grant_skill,skill=방어이용;skill2=기선제압,permanent,high,아군 필드 맨 뒤 유닛
+X06371,1,적 필드 유닛 전체의 AP/DP/HP / 를 각각 1씩 감소시킨 후 아군 핸 / 드나 필드에 위치한,activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X06371,2," ""윈디"" 1의 / AP/HP를 영구 3 증가시킨다. / ※ 발동시 아군 핸드 필드에 ""윈 /",activated,아군 핸드/필드에 윈디 존재,,ally_hand_unit_one,modify_stats,ap=+3;hp=+3;target=윈디,permanent,high,
+X06371,3," 디""가 없으면 소각장에 위치한 / ""윈디"" 1을 아군 필드 맨 뒤에 행 / 동가능으로 이동시킨다.",activated,아군 핸드/필드에 윈디 없음,,ally_discard_pile,move_card,card=윈디1;destination=아군 필드 맨 뒤;action_state=active,instant,high,
+X06373,1,아군 필드 뮤턴트 종족 유닛 1을 / 1레벨(유소울) 증가시켜,activated,,,ally_field_unit_1,modify_level,level=+1;resource=유소울;target=아군 필드 뮤턴트 유닛1,instant,high,
+X06373,2, 아군 핸 / 드 빈공간으로 이동시킨 후 아군 / 필드 다음,activated,,,ally_field_unit_1,move_card,destination=아군 핸드 빈공간;target=변경한 뮤턴트 유닛1,instant,high,
+X06373,3," 위치에 ""청홍의불꽃"" 1 / ""괴력발산"" 1을 차례대로 소환.",activated,,,next_ally_field_unit,create_card,"cards=청홍의불꽃,괴력발산;order=열거 순서;position=next",instant,high,두 마법의 개별 효과는 카드 자체 효과로 별도 구현
+X06375,1,"아군 핸드, 필드 엘프 종족 카드 / 수 절반(올림)이하 레벨의 적 필 / 드 마법 1을",activated,적 필드 마법1 레벨≤ceil(아군 핸드/필드 엘프 종족 카드 수/2),,enemy_field_unit_1,destroy,card=적 필드 마법1,instant,high,
+X06375,2," 파괴한 후 아군 필드 / 엘프종족 유닛 1,2 AP를 파괴한 / 마법의 레벨+1만큼 증가시킨다.",activated,적 필드 마법 파괴 성공,,ally_field_unit_1,modify_stats,"ap=+파괴한 마법 레벨+1;targets=아군 필드 엘프 유닛1,2",n_turns:1,high,
+X06378,1,"아군 핸드, 필드 가드 소속 유닛 / 수 만큼의 ""세인트가디언""을 아군 / 필드 맨 뒤에 행동가능으로 소환.",activated,,,last_ally_field_unit,create_card,card=세인트가디언;count=아군 핸드/필드 가드 소속 유닛 수;position=last;action_state=active,instant,high,
+X06378,2," / ※ 소환되는 유닛 수가 2이하면, / 소환되는 ""세인트가디언""에게 중 / 급생명회복 상태를 2턴간 부여.",activated,소환되는 세인트가디언 수≤2,,last_ally_field_unit,apply_status,status=중급생명회복;targets=소환된 세인트가디언,n_turns:2,high,HP+2
