@@ -7991,3 +7991,18 @@ X06482,4,다음 / 턴 아군 생성 암흑소울 3 증가,activated,"아군 핸�
 X06483,1,"아군 핸드 또는 필드에 ""리라텐위 / 자드"" 존재시, 적 필드 유닛 1에 / 게 HP 5 데미지를 주고,",activated,"아군 핸드 또는 필드에 ""리라텐위자드"" 존재",,enemy_field_unit_1,deal_damage,damage=5;method=HP,instant,high,
 X06483,2,"아군 / 소각장에 위치한 ""블루플레임"" 수 / 만큼 적 필드 유닛 2에게 추가로 / HP 데미지(최대5)를 준다.",activated,"아군 핸드 또는 필드에 ""리라텐위자드"" 존재",,enemy_field_unit_2,deal_damage,"damage=min(아군 소각장 블루플레임 수,5);method=HP",instant,high,
 X06484,1,"아군 핸드 또는 필드에 ""아쿠아스 / 피릿"" 유닛 존재시, 적 필드 유닛 / 1,2,3에게 각각 3 방체 단계별 데 / 미지를 준 후",activated,"아군 핸드 또는 필드에 ""아쿠아스피릿"" 유닛 존재",,all_enemies,deal_damage,"damage=3;method=방체 단계별;targets=적 필드 유닛1,2,3",instant,high,
+X06486,1,"아군 필드 / 유닛 수 합만큼 아군 필드 유닛 / 전체의 AP/HP를 증가시키고,",activated,"아군 핸드 또는 필드에 ""철갑룡"" 또는 ""포식자"" 존재",,all_allies,modify_stats,ap=+아군 필드 유닛 수;hp=+동일 수,n_turns:1,high,
+X06486,2,"아군 필드 ""포식자"" 유닛 1에게 / 블러드밤 방어기술이 추가 부여 / 된 ""드래곤헬름""을 장착한다.",activated,"아군 핸드 또는 필드에 ""철갑룡"" 또는 ""포식자"" 존재",,ally_field_unit_1,equip_rule,item=변경된 드래곤헬름;filter=포식자,while_equipped,high,"기술감지/블러드밤, AP+2, DP▲2, HP+1, 코인확률+5%"
+X06487,2,아군 백필드 지형 1 / 을 파괴한다.,activated,"아군 핸드 또는 필드에 ""루인패트롤"" 존재;앞서 이동한 유닛 존재",,ally_backfield_terrain,destroy,count=1,instant,high,이동 유닛이 없으면 지형 파괴 없음
+X06488,1,"아군 핸드와 필드에 위치하는 ""라 / 일록수자"" 수만큼인 적 필드 유닛 / 을 ""순수한영혼""으로 교체한다.",activated,,,all_enemies,transform_card,to=순수한영혼;count=아군 핸드+필드 라일록수자 수;selection=앞쪽부터,instant,high,
+X06490,1,일반공격 / 기술을 부여하고,activated,,,all_enemies,grant_skill,"skill=일반공격;targets=적 필드 유닛1,2,3",n_turns:1,high,
+X06490,2,각각AP/DP/HP / 을 1씩 감소시킨다.,activated,,,all_enemies,modify_stats,"ap=-1;dp=-1;hp=-1;targets=적 필드 유닛1,2,3",n_turns:1,high,
+X06491,1,턴의 일의자리수보다 HP가 높은 / 적 필드 유닛 1을 파괴한 후,activated,적 필드 유닛1 HP>현재 턴 일의 자리 숫자,,enemy_field_unit_1,destroy,target=적 필드 유닛1,instant,high,
+X06491,2,다음 / 턴 생성 무소울을 1 감소시킨다.,activated,적 필드 유닛1 파괴 성공,,own_player,generate_soul,neutral_soul=-1;timing=next_turn,instant,high,
+X06492,1,"적 필드 유닛 1,2,3에게 각각 아 / 군 핸드 카드 수만큼 방체 단계별 / 데미지를 준 후",activated,,,all_enemies,deal_damage,"damage=아군 핸드 카드 수;method=방체 단계별;targets=적 필드 유닛1,2,3",instant,high,
+X06492,2,"아군 필드 숲속성 / 유닛 1,2,3의 AP/HP를 2 증가.",activated,,,all_allies,modify_stats,"ap=+2;hp=+2;targets=아군 필드 숲속성 유닛1,2,3",n_turns:1,high,
+X06493,1,"적 소각장에 아이템이 존재하면 / 적 필드 유닛 1을 소멸시키고,",activated,적 소각장에 아이템 존재,,enemy_field_unit_1,destroy,target=적 필드 유닛1,instant,high,
+X06493,2,"적 소각장에 아이템이 없으면 / 적 필드 유닛 1에게 ""모조단검""을 / 장착시키고,",activated,적 소각장에 아이템 없음,,enemy_field_unit_1,equip_rule,item=모조단검,while_equipped,high,모조단검은 일반공격기술 부여 및 AP/DP -2
+X06493,3,HP를 1 감소시킨다.,activated,적 소각장에 아이템 없음,,enemy_field_unit_1,modify_stats,hp=-1,n_turns:1,high,
+X06494,2,적 필드 최고 유지비인 유닛 1의 / 유지비를 영구히 1 증가시킨후,activated,적 필드 유닛 2개 이상,,all_enemies,modify_upkeep,upkeep=+1;target=적 필드 최고 유지비 유닛1,permanent,high,적 유닛이 1개만 있으면 본 효과 발동하지 않음
+X06495,2,아군 필드 빛 / 속성 유닛1의 AP/HP를 적 핸드 / 카드 수만큼 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+적 핸드 카드 수;hp=+적 핸드 카드 수;filter=빛속성,n_turns:1,high,
