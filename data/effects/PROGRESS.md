@@ -3274,3 +3274,12 @@
 - Master 통합 전 8,880행, 신규 high 164행, 기존 키 충돌 0. 통합 후 9,044행.
 - 상세 감사: `data/effects/audit_X07281_X07380_recheck_20261209.md`.
 - 다음 시작 ID X07381.
+
+
+## X07381–X07400 신규 분류 1차 작업 (2026-12-09)
+- 승인 범위 X07381–X07480 중 첫 내부 단위 X07381–X07400 20/20 ID 분류.
+- 작업본 data/effects/work_X07381_X07400_review.csv: 51행. 1차 검사상 헤더/12열, ID 20/20, source_span 원문 포함, 중복 span·고유 키 중복, enum/duration 검사 통과.
+- other/unknown 7/51 (13.73%).
+- 상세 기록 data/effects/audit_X07381_X07400_round1.md.
+- 미확정 사항은 감사 기록에 기재. Master 통합은 100-ID 전체 재검수 후 진행.
+- 다음 내부 작업 ID X07401.
