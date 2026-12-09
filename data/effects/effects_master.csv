@@ -7888,3 +7888,25 @@ X06411,2, 아군 핸드 / 카드수와 적 핸드 카드수의 홀짝 / 이 같�
 X06411,3," 상태 3턴간,다르면 / 돌연변이 상태가 없는 유닛 전체 / 에게 돌연변이 상태 2턴간 부여.",activated,아군 핸드 카드 수와 적 핸드 카드 수의 홀짝 다름,,all_allies,apply_status,status=돌연변이;filter=돌연변이 상태가 없는 아군 필드 유닛,n_turns:2,high,
 X06415,1,"아군 핸드/필드에 샌드소속 유닛 / 이 가장 많으면, 아군 필드 유닛1 / 을 HP+3인 샌드클라우드 교체후 /",activated,아군 핸드/필드에서 샌드 소속 유닛 수가 가장 많음(전체의 절반 초과),,ally_field_unit_1,transform_card,to=샌드클라우드;hp=기존+3,instant,high,
 X06415,2, 적필드유닛 전체 AP/HP를 [교체 / 전 유닛 유지비+ 적필드 유닛수 / 절반(올림)] 만큼(최대3)각각감소.,activated,앞 효과 성공,,all_enemies,modify_stats,"ap=-min(3,교체 전 유닛 유지비+ceil(적 필드 유닛 수/2));hp=동일 감소",n_turns:1,high,
+X06426,1,아군 핸드 LP=1 이하인 불속성 지 / 형 1을 아군 백필드 맨 뒤로 이동 /,activated,,,own_player,move_card,card=아군 핸드 LP≤1 불속성 지형1;destination=아군 백필드 맨 뒤,instant,high,지형 이동 실패 여부와 무관하게 피해 발생
+X06426,2, 시키고 적 필드 맨 뒤 유닛1에게 / 아군 백필드지형 수만큼 방체 단 / 계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage=아군 백필드 지형 수;method=방체 단계별,instant,high,
+X06428,1,아군 핸드 / 필드 유닛 수만큼인 / 적 필드 유닛 중 맨 뒤를 제외한 / 적 필드 유닛에게 각각,activated,,,all_enemies,deal_damage,hp=2;target=적 필드 맨 뒤 유닛 제외 전체,instant,high,
+X06428,2," HP 2 데미 / 지를 준 후, 데미지 수치 합만큼 / 적 맨 뒤 유닛 1에게 HP 데미지.",activated,,,last_enemy_field_unit,deal_damage,hp=앞선 대상에게 준 HP 피해 수치 합,instant,high,
+X06430,1,적 필드 유닛 1을 행동불능시키고 / 행동불능된 유닛의 이름,activated,,,enemy_field_unit_1,apply_status,status=행동불능;target=적 필드 유닛1,n_turns:1,high,
+X06430,2, 수만큼 / 적 필드 맨 뒤 유닛 1의 AP/HP를 / 감소시킨다.,activated,,,last_enemy_field_unit,modify_stats,ap=-행동불능된 유닛 이름 글자 수;hp=동일 감소,n_turns:1,high,적 필드 유닛이 1장뿐이면 동일 유닛에 행동불능과 능력치 감소 적용
+X06432,1,"아군 필드 ""콥스컨스트럭"" 1을 행 / 동불능시키거나 아군",activated,아군 필드에 콥스컨스트럭 마법 존재,,ally_field_unit_1,apply_status,status=행동불능;target=아군 필드 콥스컨스트럭1,n_turns:1,high,
+X06432,2," 핸드 ""콥스 / 컨스트럭"" 1을 ""저주신상"" 아이템",activated,아군 핸드에 콥스컨스트럭 마법 존재,,ally_hand_all,transform_card,card=아군 핸드 콥스컨스트럭1;to=저주신상 아이템,instant,high,
+X06432,3, / 으로 교체한 후 아군 필드 맨 뒤 / 에 고갈상태가,activated,아군 필드 또는 핸드에 콥스컨스트럭 마법 존재; 아군 필드 빈공간 존재,,last_ally_field_unit,create_card,"card=좀비;count=최대2, 아군 필드 빈공간 수;position=last;action_state=active",instant,high,
+X06432,4," 2턴 부여된 ""좀비"" / 유닛을 최대2 행동가능으로 소환.",activated,좀비 소환,,last_ally_field_unit,apply_status,status=고갈,n_turns:2,high,
+X06434,1,"아군 필드 일루전 종족 유닛1,2와 / 동일한 유닛을 자폭공격기술을",activated,,,next_ally_field_unit,create_card,"card=아군 필드 일루전 종족 유닛1,2 복사본;skill=자폭공격;count=존재하는 일루전 유닛 수;position=next",instant,high,일루전 유닛이 1장만 있으면 1장만 복사; 필드 빈공간 부족 시 생성 안 함
+X06434,2, 영 / 구 부여하여 아군 필드 다음 위치 / 에 복사 소환한다.,activated,,,next_ally_field_unit,grant_skill,skill=자폭공격;targets=생성된 복사 유닛,permanent,high,
+X06435,1,"아군 필드 위치한 버그 종족 유닛 / 1,2,3의 AP/DP/HP+1 후 증가수 / 치",activated,,,ally_field_unit_1,modify_stats,"ap=+1;dp=+1;hp=+1;targets=아군 필드 버그 종족 유닛1,2,3",n_turns:1,high,기호가 있어도 유닛당 총 3 증가 적용
+X06435,2, 합만큼 적 필드 맨 뒤 유닛1부 / 터 방체 단계별 데미지를 준다. / ※ 발동시 대상에,activated,아군 필드 로드 소속 버그 종족 유닛 존재,,last_enemy_field_unit,deal_damage,damage=능력치 증가 수치 합;method=HP 단계별;target_start=적 필드 맨 뒤 유닛1부터,instant,high,
+X06435,3, 로드 소속인 버 / 그 종족 유닛이 존재하면 데미지 / 형태를 HP 단계별 데미지로 변경.,activated,아군 필드 로드 소속 버그 종족 유닛 없음,,last_enemy_field_unit,deal_damage,damage=능력치 증가 수치 합;method=방체 단계별;target_start=적 필드 맨 뒤 유닛1부터,instant,high,
+X06436,1,"아군 필드 맨 뒤 길단 소속 유닛1 / 의 AP코인수만큼 적 필드 유닛1 / ,2에게",activated,,,enemy_field_unit_1,deal_damage,"hp=아군 필드 맨 뒤 길단 소속 유닛 AP 코인 수;targets=적 필드 유닛1,2",instant,high,
+X06436,2," HP데미지를 주고, 적 필드 / 유닛 1,2 중 파괴되지 않은 유닛 / 이 있으면 적 핸드",activated,"적 필드 유닛1,2 중 파괴되지 않은 유닛 존재",,enemy_hand_unit_one,apply_status,status=중급망각;target=적 핸드 유닛1,n_turns:2,high,"중급망각: 일반공격기술 부여, -코인 1 증가, 나머지 코인 1 감소"
+X06436,3, 유닛 1에게 망 / 각상태를 2턴간 부여하여 적 필드 / 맨뒤에 행동불능으로 이동시킨다.,activated,"적 필드 유닛1,2 중 파괴되지 않은 유닛 존재",,enemy_hand_unit_one,move_card,card=중급망각 부여된 적 핸드 유닛1;destination=적 필드 맨 뒤;action_state=disabled,instant,high,
+X06438,1,"아군 필드/핸드에 평화선언 이름 / 이 포함된 카드 존재시 (필드부터 / 체크, 발동마법 제외) 적 필드 유 / 닛 1,2,3의 AP/HP",activated,아군 필드/핸드에 평화선언 이름 포함 카드 존재(필드 우선; 발동 마법 제외),,enemy_field_unit_1,modify_stats,"ap=-3;hp=-3;targets=적 필드 유닛1,2,3",n_turns:1,high,
+X06438,2," 각각 3 감소. / ※ 발동시 아군 필드에 ""거짓평화 / 선언""이 아닌 평화선언 이름 카드 / 존재시 감소 수치를 7로 변경한다.",activated,아군 필드에 거짓평화선언 아닌 평화선언 이름 카드 존재,,enemy_field_unit_1,modify_stats,"ap=-7;hp=-7;targets=적 필드 유닛1,2,3;replace_previous_value=true",n_turns:1,high,감소 수치를 7로 변경
+X06439,1,"방어턴만 발동. 아군 핸드, 필드, / 소각장에 위치한 ""심마의관"" 수 / x 1.5(올림)",activated,현재 방어턴,,all_enemies,apply_status,status=데스;condition=유닛 레벨≤ceil(아군 핸드/필드/소각장 심마의관 수×1.5),n_turns:1,high,핸드 유닛에 장착된 아이템 수도 집계
+X06439,2, 이하인 레벨의 적 / 필드 유닛에게 데스 상태 1턴 부 / 여 후 적 핸드 빈공간으로 이동.,activated,현재 방어턴; 적 핸드 빈공간 존재,,enemy_hand_unit_one,move_card,card=데스 부여된 적 필드 유닛;destination=적 핸드 빈공간,instant,high,
