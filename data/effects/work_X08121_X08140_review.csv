@@ -76,10 +76,9 @@ X08134,1,"적 1파괴시, 필드 맨 뒤에 드래곤컨슘 상태를 무한턴 
 X08134,2,"소울코스트시 킬 수만큼 AP, HP",on_soul_cost,status=드래곤컨슘,,self,modify_stats,ap=+킬 수;hp=+킬 수,permanent,medium,드래곤컨슘 상태; 킬 수만큼 AP/HP 영구 증가
 X08134,3,레벨(유소울) 영구 증가,on_soul_cost,status=드래곤컨슘,,self,modify_level,level=+킬 수;resource=유소울,permanent,low,레벨 증가와 유소울 표기의 세부 의미는 원문만으로 불명확
 X08134,4,킬 수는 0,on_soul_cost,status=드래곤컨슘,,self,other,kill_count=0,instant,low,킬 수 초기화; 전용 operation 후보 reset_kill_count
-X08134,5,1+C1,passive,,,self,set_stats,ap=1,while_on_field,medium,소환 대상 유닛의 AP 기본값; C 부가 표기는 별도 행
-X08134,6,1+C1,passive,,,self,set_stats,dp=1+C1,while_on_field,medium,소환 대상 유닛의 DP 기본값
-X08134,7,2,passive,,,self,set_stats,hp=2,while_on_field,medium,소환 대상 유닛의 HP 기본값; C 부가 표기는 별도 행
-X08134,8,1+C1 / 1+C1 / 2,passive,,,self,other,ap=+C1;dp=+C1,while_on_field,low,사용자 확정: C 부가 수치는 기본 AP/DP/HP와 별도 행으로 보존; 약어 의미 미확정
+X08134,5,1+C1 / 1+C1,passive,,,self,set_stats,ap=1;dp=1,while_on_field,medium,소환 대상 유닛의 AP/DP 기본값; C 부가 표기는 별도 행
+X08134,6,2,passive,,,self,set_stats,hp=2,while_on_field,medium,소환 대상 유닛의 HP 기본값; C 부가 표기는 별도 행
+X08134,7,1+C1 / 1+C1 / 2,passive,,,self,other,ap=+C1;dp=+C1,while_on_field,low,사용자 확정: C 부가 수치는 기본 AP/DP/HP와 별도 행으로 보존; 약어 의미 미확정
 X08135,1,"적 1파괴시, 필드 맨 뒤에 드래곤컨슘 상태를 무한턴 부여한 속성별 특정 유닛 1을 행동가능으로 소환",on_kill,적 유닛 1 파괴,,last_ally_field_unit,create_card,card=리틀엔젤;status=드래곤컨슘;status_duration=permanent;destination=필드 맨 뒤;action=available,instant,medium,드래곤피어; 맨 뒤에 행동가능으로 소환
 X08135,2,"소울코스트시 킬 수만큼 AP, HP",on_soul_cost,status=드래곤컨슘,,self,modify_stats,ap=+킬 수;hp=+킬 수,permanent,medium,드래곤컨슘 상태; 킬 수만큼 AP/HP 영구 증가
 X08135,3,레벨(유소울) 영구 증가,on_soul_cost,status=드래곤컨슘,,self,modify_level,level=+킬 수;resource=유소울,permanent,low,레벨 증가와 유소울 표기의 세부 의미는 원문만으로 불명확
