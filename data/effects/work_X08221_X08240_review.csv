@@ -1,0 +1,60 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08221,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08221,2,"사용시,아군 물소울이 1만큼 증가하고,",activated,물속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=물;count=1,instant,high,
+X08221,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,물속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체
+X08222,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08222,2,"사용시,아군 숲소울이 1만큼 증가하고,",activated,숲속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=숲;count=1,instant,high,
+X08222,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,숲속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체
+X08223,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08223,2,"사용시,아군 금속소울이 1만큼 증가하고,",activated,금속속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=금속;count=1,instant,high,
+X08223,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,금속속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체
+X08224,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08224,2,"사용시,아군 대지소울이 1만큼 증가하고,",activated,대지속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=대지;count=1,instant,high,
+X08224,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,대지속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체
+X08225,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08225,2,"사용시,아군 빛소울이 1만큼 증가하고,",activated,빛속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=빛;count=1,instant,high,
+X08225,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,빛속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체
+X08226,1,아군 소각장 유닛 카드 3장 삭제 후,on_kill,적 1 파괴,,ally_discard_pile,discard_card,count=3;filter=유닛 카드,instant,medium,소각장 유닛 카드 3장 삭제
+X08226,2,아군 필드 다음 위치에 이블바이블을 착용한 저주의성기사(홀수레벨 파괴시),on_kill,적 1 파괴; 파괴한 적 레벨 홀수,,next_ally_field_unit,create_card,card=저주의성기사;equip=이블바이블;count=1,instant,medium,다음 위치 소환; 생성 유닛의 공방체 수치 원문 별도; 이블바이블 HC-1 의미 미확정
+X08226,3,또는 다크프리스트B(짝수레벨 파괴시) 1을 소환.,on_kill,적 1 파괴; 파괴한 적 레벨 짝수,,next_ally_field_unit,create_card,card=다크프리스트B;equip=이블바이블;count=1,instant,medium,다음 위치 소환; 생성 유닛의 공방체 수치 원문 별도
+X08226,4,이블바이블 : +1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,장착 아이템 수치; HC-1 의미 미확정
+X08227,1,"자신 파괴시, 아군 핸드 카드 1 파괴 후",on_destroy,,,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,
+X08227,2,자신을 파괴시킨 상대 유닛1 파괴.,on_destroy,,,opponent,destroy,,instant,high,자신을 파괴시킨 유닛
+X08228,1,"적 1 파괴시, 아군 핸드카드 1을 NCS소울을 가진 적군 핸드의 마법 또는 인첸트 카드 1로 교체",on_kill,적 1 파괴,,ally_hand_card_one,transform_card,card=적 핸드의 NCS소울 보유 마법 또는 인첸트 카드 1,instant,medium,대상 카드 선택 및 NCS소울 조건의 의미 미확정
+X08229,1,"AP 1 이상 공격시, 상대 유닛의 DP 만큼 적 필드 유닛 전체 AP/DP/HP가 감소한다.",on_attack,AP ≥ 1; 배틀필드 유닛 제외,,all_enemies,modify_stats,ap=-(상대 유닛 DP);dp=-(상대 유닛 DP);hp=-(상대 유닛 DP),n_turns:1,medium,현재 상대 유닛 DP 기준; 배틀필드 유닛 제외
+X08230,1,"AP 1 이상 공격시, 자신의 킬 수 +1로 적군 다음 유닛 1 DP/HP 각각 감소.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,dp=-(자신 킬 수+1);hp=-(자신 킬 수+1),n_turns:1,medium,킬 수+1을 감소량으로 해석
+X08231,1,아군 적군 LP + 대지속성 지형만큼 적 유닛 1부터 최대 15 방체 단계별 데미지,on_destroy,자신 파괴시,,enemy_field_unit_1,deal_damage,damage=아군 LP+적군 LP+대지속성 지형 수;max=15;mode=방체 단계별,instant,low,LP·지형 수 결합 산식과 최대 15의 적용 단위 미확정; 배틀필드 유닛 제외
+X08232,1,"방어시, 아군 핸드 카드 수만큼 AP/HP 증가 후",on_defend,,,self,modify_stats,ap=+(아군 핸드 카드 수);hp=+(아군 핸드 카드 수),this_attack,medium,방어 중 자기 능력치 변화
+X08232,2,재생능력으로 변경.,on_defend,,,self,replace_skill,skill=재생능력,n_turns:1,medium,변경 지속시간 별도 명시 없음
+X08233,1,"AP 1 이상 공격시, 아군 다음 턴 모든 속성 유소울 1개와 무소울 1개를 다음 턴에 추가생성.",on_attack,AP ≥ 1,,own_player,generate_soul,type=모든 속성 유소울;count=각1;무소울=1;when=next_turn,instant,medium,다음 턴 생성
+X08233,2,"방어시, 아군 백필드 지형 속성 종류 수의 절반(내림)만큼 데미지 감소.",on_defend,,,self,reduce_damage_taken,damage=내림(아군 백필드 지형 속성 종류 수/2),this_attack,medium,지형 속성 종류 수 산식
+X08234,1,"AP0 이하 공격시 상대 유닛의 특수기술을 일반공격기술로 영구히 변경하고,",on_attack,AP ≤ 0,,opponent,replace_skill,skill=일반공격기술,permanent,high,
+X08234,2,AP/HP 영구히 3감소.,on_attack,AP ≤ 0,,opponent,modify_stats,ap=-3;hp=-3,permanent,high,
+X08234,3,아군 필드 자신과 같은 종족의 유닛은 AP/HP+1(자신제외).,passive,아군 필드; 자신과 같은 종족; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라
+X08234,4,이네트 → 폴른나이트 : HP+2,on_attack,상대=이네트; 상성 이네트→폴른나이트,,opponent,modify_stats,hp=+2,n_turns:1,low,유닛 상성 표의 적용 주체·발동 시점 미확정
+X08234,5,폴른나이트 → 이네트 : AP/HP+1,on_attack,상대=이네트; 상성 폴른나이트→이네트,,self,modify_stats,ap=+1;hp=+1,this_attack,low,유닛 상성 표의 적용 주체·발동 시점 미확정
+X08234,6,코인률 -10%,on_attack,상대=이네트; 상성 폴른나이트→이네트,,self,modify_coin,coin_rate=-10%,this_attack,low,유닛 상성 표의 적용 주체·발동 시점 미확정
+X08235,1,"AP0 이하 공격시 상대 유닛의 특수기술을 일반공격기술로 영구히 변경하고,",on_attack,AP ≤ 0,,opponent,replace_skill,skill=일반공격기술,permanent,high,
+X08235,2,AP/HP 영구히 3감소.,on_attack,AP ≤ 0,,opponent,modify_stats,ap=-3;hp=-3,permanent,high,
+X08235,3,"아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가,",passive,아군 백필드 지형 수 홀수,,all_allies,modify_coin,coin=+1,while_on_field,medium,오라 보유 유닛 제외; '-코인을 제외한' 원문 표현 해석 미확정
+X08235,4,짝수이면 코인확률 +20%.,passive,아군 백필드 지형 수 짝수,,self,modify_coin,coin_rate=+20%,while_on_field,high,
+X08236,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,n_turns:1,high,관통공격
+X08236,2,가면의배우 → 괴도마르센 : AP/HP+1,on_attack,상대=가면의배우; 상성 가면의배우→괴도마르센,,opponent,modify_stats,ap=+1;hp=+1,n_turns:1,low,유닛 상성 표의 적용 주체·발동 시점 미확정
+X08236,3,괴도마르센 → 가면의배우 : AP/HP+2,on_attack,상대=가면의배우; 상성 괴도마르센→가면의배우,,self,modify_stats,ap=+2;hp=+2,this_attack,low,유닛 상성 표의 적용 주체·발동 시점 미확정
+X08237,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08238,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08239,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08240,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08237,2,"아군 소각장 스켈톤 종족 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=스켈톤 종족 유닛,instant,medium,
+X08237,3,아군 핸드 빈공간 1에 스켈톤그로잉 생성.,activated,,,other,create_card,card=스켈톤그로잉;count=1;destination=아군 핸드 빈공간,instant,high,
+X08237,4,아군 필드 스켈톤 종족 유닛 전체의 공방체 수치를 마스터스켈톤의 능력치인 7/2/6으로 변경한다.,on_summon,스켈톤그로잉 소환; 스켈톤 종족,,all_allies,set_stats,ap=7;dp=2;hp=6,n_turns:1,medium,공방체=AP/DP/HP
+X08238,2,"아군 소각장 로그 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=로그 소속 유닛,instant,medium,
+X08238,3,아군 핸드 빈공간 1에 암살독구매 생성.,activated,,,other,create_card,card=암살독구매;count=1;destination=아군 핸드 빈공간,instant,high,
+X08238,4,"아군 필드 로그 소속 유닛 +1만큼의 적 필드 유닛에게 약점부여 상태를 3턴 부여하고,",on_summon,암살독구매 소환,,all_enemies,apply_status,status=약점부여;count=아군 로그 소속 유닛 수+1;selection=앞쪽부터,n_turns:3,medium,동적 대상 수만큼 적 필드 앞쪽부터
+X08238,5,이미 약점부여 상태가 있다면 공체 4 감소.,on_summon,암살독구매 소환; 이미 약점부여 상태,,all_enemies,modify_stats,ap=-4;hp=-4,n_turns:1,medium,공체=AP/HP
+X08239,2,"아군 소각장 터틀 종족 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=터틀 종족 유닛,instant,medium,
+X08239,3,아군 핸드 빈공간 1에 범핑터틀 생성.,activated,,,other,create_card,card=범핑터틀;count=1;destination=아군 핸드 빈공간,instant,high,
+X08239,4,아군 필드 터틀 종족 유닛 수만큼의 적 필드 유닛에게 스턴상태를 2턴간 부여.,on_summon,범핑터틀 소환,,all_enemies,apply_status,status=스턴;count=아군 터틀 종족 유닛 수;selection=앞쪽부터,n_turns:2,medium,동적 대상 수만큼 적 필드 앞쪽부터
+X08240,2,"아군 소각장 레인저 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=레인저 소속 유닛,instant,medium,
+X08240,3,아군 핸드 빈공간 1에 사냥준비 생성.,activated,,,other,create_card,card=사냥준비;count=1;destination=아군 핸드 빈공간,instant,high,
+X08240,4,아군 필드 레인져 소속 유닛 전체에게 숲잠입상태 2턴 부여.,on_summon,사냥준비 소환; 레인저 소속,,all_allies,apply_status,status=숲잠입,n_turns:2,medium,레인저 소속 유닛 전체
