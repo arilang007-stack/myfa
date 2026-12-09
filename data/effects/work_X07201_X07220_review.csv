@@ -46,48 +46,48 @@ X07214,9,좀비의피 장착시 : AP/HP+2,passive,,,equipped_unit,modify_stats,a
 X07214,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07215,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
 X07215,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,value=감소한 HP,this_attack,high,광분공격; HP 감소량만큼 추가 데미지
-X07215,3,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,라둔백작 → 계약의복수자
-X07215,4,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07215,3,라둔백작 → 계약의복수자 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,라둔백작 → 계약의복수자
+X07215,4,라둔백작 → 계약의복수자 : +10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07215,5,AP+3,passive,,,self,modify_stats,ap=+3,while_on_field,medium,계약의복수자 → 라둔백작
-X07215,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어 → 계약의복수자
-X07215,7,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07215,6,퍼슈어 → 계약의복수자 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어 → 계약의복수자
+X07215,7,퍼슈어 → 계약의복수자 : +10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07215,8,"레바테인 장착시 : AP+3, HP+2",passive,,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,레바테인 장착 효과
 X07215,9,데블소드 장착시 : AP/HP+2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,데블소드 장착 효과
 X07215,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07216,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
-X07216,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,집착의기사 → 검과지팡이
-X07216,3,-10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07216,2,집착의기사 → 검과지팡이 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,집착의기사 → 검과지팡이
+X07216,3,집착의기사 → 검과지팡이 : -10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07216,4,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,medium,검과지팡이 → 집착의기사
 X07216,5,HP+1,passive,,,self,modify_stats,hp=+1,while_on_field,medium,검과지팡이 → 집착의기사
-X07216,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,몰락한기사 → 검과지팡이
-X07216,7,-10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07216,6,몰락한기사 → 검과지팡이 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,몰락한기사 → 검과지팡이
+X07216,7,몰락한기사 → 검과지팡이 : -10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07216,8,"왕가의문장/거래의증거 장착시 : AP/HP+2, -10%",passive,,,equipped_unit,modify_stats,ap=+2;hp=+2;value=-10%,while_equipped,low,장착 효과의 -10% 종류 미확정
 X07216,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07217,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
-X07217,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,래빗파이터 → 멀리보는로이
-X07217,3,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07217,2,래빗파이터 → 멀리보는로이 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,래빗파이터 → 멀리보는로이
+X07217,3,래빗파이터 → 멀리보는로이 : +10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07217,4,AP/DP/HP+1,passive,,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,멀리보는로이 → 래빗파이터
-X07217,5,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,밀렵꾼 → 멀리보는로이
-X07217,6,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07217,5,밀렵꾼 → 멀리보는로이 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,밀렵꾼 → 멀리보는로이
+X07217,6,밀렵꾼 → 멀리보는로이 : 10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07217,7,"여우꼬리뭉치 장착시 : AP/HP+2, 10%",passive,,,equipped_unit,modify_stats,ap=+2;hp=+2;value=10%,while_equipped,low,장착 부가 10% 종류 미확정
 X07217,8,"폭스트롯실드 장착시 : HP+3, 10%",passive,,,equipped_unit,modify_stats,hp=+3;value=10%,while_equipped,low,장착 부가 10% 종류 미확정
 X07217,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07218,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,약탈공격; 차이의 절대값 규칙 적용
-X07218,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,금고지기 → 작은성주
-X07218,3,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07218,2,금고지기 → 작은성주 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,금고지기 → 작은성주
+X07218,3,금고지기 → 작은성주 : 10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07218,4,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,작은성주 → 금고지기
-X07218,5,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,코도르 → 작은성주
-X07218,6,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07218,5,코도르 → 작은성주 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,코도르 → 작은성주
+X07218,6,코도르 → 작은성주 : 10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07218,7,"사슬채찍 장착시 : AP+3, HP+2, 5%",passive,,,equipped_unit,modify_stats,ap=+3;hp=+2;value=5%,while_equipped,low,장착 부가 5% 종류 미확정
 X07218,8,"성문열쇠 장착시 : AP+3, DP/HP+1",passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,medium,성문열쇠 장착 효과
 X07218,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07219,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
-X07219,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,하이파 → 찰나의승부사
-X07219,3,5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07219,2,하이파 → 찰나의승부사 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,하이파 → 찰나의승부사
+X07219,3,하이파 → 찰나의승부사 : 5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07219,4,AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,찰나의승부사 → 하이파
 X07219,5,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,찰나의승부사 → 하이파
-X07219,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,샌디언워리어 → 찰나의승부사
-X07219,7,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07219,6,샌디언워리어 → 찰나의승부사 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,샌디언워리어 → 찰나의승부사
+X07219,7,샌디언워리어 → 찰나의승부사 : 10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07219,8,"세스타스 장착시 : AP+1, HP+2",passive,,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,세스타스 장착 효과
 X07219,9,"모래주머니 장착시 : AP/HP+1, C+1",passive,,,equipped_unit,modify_stats,ap=+1;hp=+1;C=+1,while_equipped,low,C 의미 미확정
 X07219,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
