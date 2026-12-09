@@ -7767,3 +7767,21 @@ X06271,3," ""프레야스타크""로 교 / 체하고, 아군 적군",activated,,
 X06271,4, 백필드에 위치 / 한 매직랜드 1을 각각 파괴한다.,activated,,,enemy_player,destroy,card=적 백필드 매직랜드 1,instant,high,매직랜드 고유값으로 판별
 X06279,1,아군 핸드 또는 필드에 드래곤 종 / 족 카드가 존재하면 아군 필드 유 / 닛 1의 AP/HP를,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,
 X06279,2, 영구히 1 증가시 / 킨 후 해당 유닛에게 메가브레스 / 공격기술을 영구히 부여한다.,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,grant_skill,skill=메가브레스(공격기술),permanent,high,적 1 파괴 시 적 핸드 유닛 카드 1 소각
+X06283,1,"아군 필드에 위자드 소속 유닛이 / 존재하면, 아군 필드 다음 위치에 / 자폭공격이고, 위자드 소속인 불 / 속성 리빙소드를 적 핸드 빈공간 / 수만큼 소환한다.",activated,아군 필드에 위자드 소속 유닛 존재,,next_ally_field_unit,create_card,card=리빙소드;count=적 핸드 빈공간 수;attribute=불;affiliation=위자드;skill=자폭공격;position=next,instant,high,
+X06285,1,"아군 핸드/필드/소각장에 위치한 / ""아침의환영""과 ""환상의얼음성"" / 수만큼의 아군 필드 일루젼 종족 / 유닛에게",activated,아군 핸드/필드/소각장 아침의환영 및 환상의얼음성 수=N,,all_allies,apply_status,status=상급강화;filter=일루젼 종족;count=N;condition=현재 공격턴,n_turns:2,high,"상급강화: AP/DP/HP+1, 코인+1, 코인확률+10%"
+X06285,2," 현재 턴이 공격턴이면 / 상급 강화 상태를 2턴, 현재 턴이 / 방어턴이면 상급 스트렝스 상태를 / 3턴간 부여한다.",activated,아군 핸드/필드/소각장 아침의환영 및 환상의얼음성 수=N,,all_allies,apply_status,status=상급스트렝스;filter=일루젼 종족;count=N;condition=현재 방어턴,n_turns:3,high,상급 스트렝스: AP/HP+3
+X06287,1,"아군 필드 맨 뒤에 ""정글보아뱀"" / 1을 소환하고 아군 필드 유닛이 / 모두 치명공격이면, 아군 필드 유 / 닛",activated,,,last_ally_field_unit,create_card,card=정글보아뱀;position=last,instant,high,아군 필드에 자신을 제외한 마법이 있으면 발동하지 않음
+X06287,2," 전체의 AP를 2, HP를 1 영구 / 히 증가시킨다. / ※ 아군 필드에 자신을 제외한 마 / 법이 존재하면 발동안함.",activated,아군 필드 유닛 전체가 치명공격,,all_allies,modify_stats,ap=+2;hp=+1,permanent,high,아군 필드 유닛 전체
+X06289,1,"아군 핸드 아이템 전체를 이름 수 / 만큼의 공체를 가지고 레벨이 유 / 지된 ""리빙소드""로 영구히",activated,,,ally_hand_all,transform_card,to=리빙소드;stats=AP/HP=아이템 이름 글자 수;level=기존 유지;scope=아군 핸드 아이템 전체,permanent,high,
+X06289,2," 교체하 / 고, 교체된 아이템이 ""리빙하트"" / 면 영구히 AP/HP+2,DP+1. / ※ 발동전",activated,교체된 아이템이 리빙하트,,equipped_unit,modify_stats,ap=+2;hp=+2;dp=+1,permanent,high,리빙하트로 변환된 아이템 장착 유닛에 적용
+X06289,3," 아군 소각장에 ""소울플 / 레이팅""이 3이상 존재하면 아군핸 / 드에 리빙하트 소환후 마법 발동.",activated,발동 전 아군 소각장 소울플레이팅 수≥3,,ally_hand_all,create_card,card=리빙하트;destination=아군 핸드,instant,high,리빙하트 생성 후 마법 발동
+X06297,1,아군 필드 유닛 중 자신의 이름수 / 와 레벨이 일치하는 유닛 전체의 / AP와 HP를 2배로 증가시킨,activated,,,all_allies,modify_stats,ap=×2;hp=×2;filter=자신의 이름 글자 수=자신의 레벨,n_turns:1,high,조건 일치 유닛 전체
+X06297,2," 후 / 아군 필드 AP/HP가 증가된 유닛 / 수+1만큼 적 필드 유닛 1,2에게 / HP 데미지를 준다.",activated,,,enemy_field_unit_1,deal_damage,"hp=AP/HP 증가된 아군 유닛 수+1;targets=적 필드 유닛1,2",instant,high,
+X06298,1,"아군 남은 무소울이 1이상 존재하 / 고 아군 필드 ""린"",""성주의아들"", / ""자크더애로우"", ""작은성주"" 존재 / 시 적 필드",activated,아군 남은 무소울≥1; 아군 필드에 린/성주의아들/자크더애로우/작은성주 존재,,enemy_field_unit_1,apply_status,status=표적;target=적 필드 최고 HP 유닛1,n_turns:1,high,표적 상태는 아군 필드 맨 앞으로 이동
+X06298,2, 최고 HP를 가진 유닛 / 1에게 표적상태를 1턴간 부여한후 / 적 필드 유닛 1에게 아군 핸드 빈 / 공간 수 합만큼 HP 데미지.,activated,아군 남은 무소울≥1; 아군 필드에 지정 유닛 존재,,enemy_field_unit_1,deal_damage,hp=아군 핸드 빈공간 수;target=적 필드 유닛1,instant,high,
+X06299,1,"아군 필드에 자신을 제외한 마법 / 이 없고, 적 필드에 빈공간이 없 / 으면 적 필드 유닛을 모두 파괴. / ※ 실패시 아군",activated,아군 필드에 자신 제외 마법 없음; 적 필드 빈공간 없음,,all_enemies,destroy,target=적 필드 유닛 전체,instant,high,
+X06299,2," 핸드 카드 1을 공 / 격턴으로 변경한 ""벼랑끝버티기"" / 로 교체한다. (공격턴인 벼랑끝 / 버티기 사용시엔 핸드교체 없음)",activated,앞선 조건 실패; 현재 턴이 방어턴,,ally_hand_all,transform_card,to=벼랑끝버티기;turn=공격턴;count=1,instant,high,현재 공격턴 사용 시 핸드 교체 없음
+X06300,1,자신을 제외한 아군 필드 빛속성 / 마법 카드의 레벨합만큼 적 필드,activated,아군 필드 유닛 레벨 합>7,,all_enemies,deal_damage,hp=아군 필드 자신 제외 빛속성 마법 레벨 합,instant,high,
+X06300,2, / 유닛 전체에게 HP 데미지를 준 후 / 아군 필드 마법을 모두,activated,아군 필드 유닛 레벨 합>7,,own_player,destroy,target=아군 필드 마법 전체,instant,high,
+X06300,3, 파괴한다. / ※ 발동시 아군 필드 유닛의 레벨 / 합이 7이하면 마법,activated,아군 필드 유닛 레벨 합≤7,,all_enemies,deal_damage,hp=아군 필드 자신 제외 빛속성 마법 레벨 합,instant,high,
+X06300,4," 파괴 대신 아 / 군 필드 마법 전체를 ""신의외침"" / 으로 교체한다.",activated,아군 필드 유닛 레벨 합≤7,,own_player,transform_card,target=아군 필드 마법 전체;to=신의외침,instant,high,마법 파괴 대신 전체 교체
