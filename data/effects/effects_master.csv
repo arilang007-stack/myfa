@@ -7785,3 +7785,21 @@ X06300,1,자신을 제외한 아군 필드 빛속성 / 마법 카드의 레벨�
 X06300,2, / 유닛 전체에게 HP 데미지를 준 후 / 아군 필드 마법을 모두,activated,아군 필드 유닛 레벨 합>7,,own_player,destroy,target=아군 필드 마법 전체,instant,high,
 X06300,3, 파괴한다. / ※ 발동시 아군 필드 유닛의 레벨 / 합이 7이하면 마법,activated,아군 필드 유닛 레벨 합≤7,,all_enemies,deal_damage,hp=아군 필드 자신 제외 빛속성 마법 레벨 합,instant,high,
 X06300,4," 파괴 대신 아 / 군 필드 마법 전체를 ""신의외침"" / 으로 교체한다.",activated,아군 필드 유닛 레벨 합≤7,,own_player,transform_card,target=아군 필드 마법 전체;to=신의외침,instant,high,마법 파괴 대신 전체 교체
+X06302,1,아군 덱 카드 수와 핸드 카드 수 / 의 합이 13이하면 아군 필드 다음 / 위치와 아군,activated,아군 덱 카드 수+핸드 카드 수≤13,,next_ally_field_unit,create_card,card=다크조커A;count=2;position=next,instant,high,
+X06302,2," 핸드 빈공간에 각각 / ""다크조커A"" 유닛을 2 소환하고, / 아군 덱 카드 수와 핸드",activated,아군 덱 카드 수+핸드 카드 수≤13,,ally_hand_all,create_card,card=다크조커A;count=2;destination=아군 핸드 빈공간,instant,high,
+X06302,3, 카드 수 / 의 합이 13이면 소환되는 유닛의 / AP/HP를 영구히 2 증가시킨다.,activated,아군 덱 카드 수+핸드 카드 수=13,,all_allies,modify_stats,ap=+2;hp=+2;filter=이번 효과로 소환된 다크조커A,permanent,high,
+X06303,1,"아군 백필드 생성 유소울이 모두 / 불이면, 적 필드 슬롯 1,2,3에 위 / 치한 유닛 전체에게 HP 4 데미지 / 를 주고",activated,아군 백필드 생성 유소울이 모두 불,,enemy_field_unit_1,deal_damage,"hp=4;targets=적 필드 슬롯 1,2,3",instant,high,
+X06303,2, 적 필드 데미지 대상 수 / 가 3이면 아군 라이프를 1 감소. / (아군 라이프가 5이하면 라이프가 / 감소하지 않는다.),activated,아군 백필드 생성 유소울이 모두 불; 적 필드 데미지 대상 수=3; 아군 라이프>5,,own_player,modify_life,life=-1,instant,high,아군 라이프 5 이하이면 감소하지 않음
+X06304,1,"아군 백필드 생성 유소울이 모두 / 물이면 적 필드 마법을 모두 행동 / 불능시킨 후,",activated,아군 백필드 생성 유소울이 모두 물,,all_enemies,apply_status,status=행동불능;filter=적 필드 마법 전체,n_turns:1,high,
+X06304,2, 행동불능된 적 마법 / 레벨 합 절반(내림)만큼 적 필드 / 유닛 전체 AP/HP을 각각 감소.,activated,아군 백필드 생성 유소울이 모두 물,,all_enemies,modify_stats,ap=-floor(행동불능 적 마법 레벨 합/2);hp=-floor(행동불능 적 마법 레벨 합/2),n_turns:1,high,적 필드 유닛 전체
+X06306,1,"아군 핸드에 위치한 아이템 1을 / ""적진교란"" 마법으로 교체 후 교 / 체한 아이템의",activated,,,ally_hand_all,transform_card,target=아군 핸드 아이템1;to=적진교란 마법,instant,high,
+X06306,2, 레벨만큼 적 필드 / 유닛 1부터 HP 단계별 데미지. / ※ 발동시 교체한,activated,,,enemy_field_unit_1,deal_damage,hp_damage=교체한 아이템 레벨;method=HP 단계별,instant,high,
+X06306,3, 아이템의 레벨 / 이 6이하면 아이템의 레벨 절반 / (올림)만큼 데미지 수치를 증가.,activated,교체한 아이템 레벨≤6,,enemy_field_unit_1,deal_damage,bonus_damage=ceil(아이템 레벨/2);method=HP 단계별,instant,high,기본 피해에 추가
+X06317,1,아군 백필드 생성 유소울이 모두 / 암흑이면 적 필드 맨 뒤 유닛,activated,아군 백필드 생성 유소울이 모두 암흑,,last_enemy_field_unit,apply_status,"status=데스;targets=적 필드 맨 뒤 유닛 1,2",n_turns:2,high,
+X06317,2," 1,2 / 에게 각각 데스, 중급중독, 중급 / 블라인드 상태를",activated,아군 백필드 생성 유소울이 모두 암흑,,last_enemy_field_unit,apply_status,"status=중급중독;targets=적 필드 맨 뒤 유닛 1,2",n_turns:2,high,중급중독: HP-3
+X06317,3, 2턴간 부여한다. / ※ 발동후 아군 적군 핸드 카드 1 / 의,activated,아군 백필드 생성 유소울이 모두 암흑,,last_enemy_field_unit,apply_status,"status=중급블라인드;targets=적 필드 맨 뒤 유닛 1,2",n_turns:2,high,중급블라인드: AP-4
+X06317,4," 레벨 홀짝이 같으면, 다크소울 / 히어로카운터를 1 증가시킨다.",activated,효과 발동 후 아군/적군 핸드 카드 1 레벨 홀짝 동일,,own_player,modify_hero_point,hero_point=다크소울;value=+1,instant,high,
+X06318,1,아군 백필드 생성 유소울이 모두 / 불속성이면 적핸드 빈공간 수만큼 / 의,activated,아군 백필드 생성 유소울이 모두 불,,all_enemies,apply_status,status=킨들링;count=적 핸드 빈공간 수,n_turns:3,high,킨들링: 상태 유지턴 수만큼 DP/HP 각각 감소
+X06318,2," 적필드 유닛에게 킨들링 상태 / 를 3턴간 부여하고, 아군 필드 유 /",activated,아군 백필드 생성 유소울이 모두 불,,ally_field_unit_1,modify_stats,"ap=+3;hp=+3;targets=아군 필드 유닛1,2",n_turns:1,high,
+X06318,3," 닛 1,2의 AP/HP를 3 증가시킨 후 / 화염확산기술을 영구히 추가 부여",activated,아군 백필드 생성 유소울이 모두 불,,ally_field_unit_1,grant_skill,"skill=화염확산;targets=아군 필드 유닛1,2",permanent,high,
+X06318,4, / ※ 발동후 아군적군 핸드카드1 레 / 벨홀짝같으면 파이어소울히어로+,activated,효과 발동 후 아군/적군 핸드 카드 1 레벨 홀짝 동일,,own_player,modify_hero_point,hero_point=파이어소울;value=+1,instant,high,
