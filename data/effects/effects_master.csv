@@ -8443,3 +8443,22 @@ X06877,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify
 X06877,2,x2 의 AP로 공격한다,on_attack,AP≥1;앞선 AP 감소 처리 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
 X06878,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,주문봉쇄
 X06879,1,"데스유니콘 → 블랙유니콘N : AP/HP+3,",passive,상성카드=블랙유니콘N,,self,modify_stats,ap=+3;hp=+3,while_on_field,high,데스유니콘 방향 상성효과
+X06881,1,"케르니아 → 선더닛시N : AP/HP+2, DP+1, 코인률+10%.",passive,상성카드=선더닛시N,,self,modify_stats,ap=+2;hp=+2;dp=+1;coin_rate=+10%,while_on_field,high,케르니아 방향 상성효과
+X06883,1,상성카드 : 데몬의심장,passive,상성카드=데몬의심장,,self,none,,,high,상성카드 정보만 있으며 효과 수치 없음
+X06884,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격
+X06884,2,"미스트비스트 → 더블카라베드N : AP/HP+2, DP+1.",passive,상성카드=더블카라베드N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,미스트비스트 방향 상성효과
+X06885,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,저주공격
+X06886,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,은폐공격
+X06887,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X06888,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,준비턴,,self,set_attack_power,AP+남은 무소울,this_attack,high,솔버스트
+X06888,2,"천상의은사(AP+1,HP+1)",passive,상성카드=천상의은사,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성카드 효과
+X06889,1,상성효과 : 체력+1,passive,상성카드=아라베스크혼,,self,modify_stats,hp=+1,while_on_field,high,상성효과
+X06890,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP≥1;상대가 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파
+X06891,1,"퀸메이브 → 워락커맨더N : AP/HP+2, DP+1.",passive,상성카드=워락커맨더N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,퀸메이브 방향 상성효과
+X06892,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06894,2,DP/HP+1.,passive,상성카드=데드마크,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과
+X06895,2,"불타는코페쉬를 장착하면 HP+1,코인 +10% 효과를 받습니다.",on_equip,불타는코페쉬 장착,,self,modify_stats,hp=+1;coin_rate=+10%,while_equipped,high,상성 아이템 장착 효과
+X06896,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X06897,2,반격받지 않는다.,on_attack,AP≥2,,self,no_counterattack,,this_attack,high,포인트블랭크
+X06898,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
+X06898,3,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",on_equip,머미스틱 장착,,self,modify_stats,ap=+1;hp=+2,while_equipped,high,상성 아이템 장착 효과; 원문 오탈자 '장학'
