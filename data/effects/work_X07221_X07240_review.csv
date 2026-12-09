@@ -72,11 +72,11 @@ X07237,4,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,불사의�
 X07237,5,HC-2,passive,,,self,other,HC=-2,while_on_field,low,HC 의미 미확정
 X07238,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,this_attack,high,치명공격
 X07238,2,그레이위치 → 이블크로우N : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,그레이위치 → 이블크로우N
-X07238,3,그레이위치 → 이블크로우N : DP+1,passive,,,opponent,modify_stats,dp=+1,while_on_field,medium,그레이위치 → 이블크로우N
-X07238,4,그레이위치 → 이블크로우N : AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07238,3,"그레이위치 → 이블크로우N : AP/HP+2, DP+1",passive,,,opponent,modify_stats,dp=+1,while_on_field,medium,그레이위치 → 이블크로우N
+X07238,4,"그레이위치 → 이블크로우N : AP/HP+2, DP+1, AC+1",passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정
 X07238,5,이블크로우N → 그레이위치 : AP/HP+2,passive,,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,이블크로우N → 그레이위치
-X07238,6,이블크로우N → 그레이위치 : DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,이블크로우N → 그레이위치
-X07238,7,이블크로우N → 그레이위치 : AC+1,passive,,,self,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07238,6,"이블크로우N → 그레이위치 : AP/HP+2, DP+1",passive,,,self,modify_stats,dp=+1,while_on_field,medium,이블크로우N → 그레이위치
+X07238,7,"이블크로우N → 그레이위치 : AP/HP+2, DP+1, AC+1",passive,,,self,other,AC=+1,while_on_field,low,AC 의미 미확정
 X07239,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대를 공격시,,self,set_attack_power,AP+자신DP,this_attack,high,돌진공격
 X07239,2,DP/HP+1,passive,,,opponent,modify_stats,dp=+1;hp=+1,while_on_field,medium,상성효과; 방향이 특정되지 않아 상대 카드 대상으로 기록
 X07240,1,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,비기의전수자 → 일격의승부사
