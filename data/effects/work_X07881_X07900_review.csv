@@ -1,0 +1,24 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07881,1,방어시 적 필드 특수능력 보유 유니트수만큼 AP/HP 증가한다,on_defend,적 필드 특수능력 보유 유닛 수,,self,modify_stats,ap=+(적 필드 특수능력 보유 유닛 수);hp=+(적 필드 특수능력 보유 유닛 수),this_attack,medium,기술흡수.
+X07882,1,"적1 파괴시, 해당 유닛 레벨 이하인 아군 핸드유닛1을 복사하여 아군 필드 맨 뒤에 소환",on_kill,파괴한 적 유닛 레벨 ≥ 복사 대상 아군 핸드 유닛 레벨,,last_ally_field_unit,create_card,card=copy(ally_hand_unit_one);type=unit,instant,medium,네추럴서먼. 아군 핸드 유닛 1 복사 소환.
+X07883,1,자신 레벨 이상의 야수에게 데미지를 주면 그 유닛을 아군 필드 다음 위치로 이동,on_attack,상대가 야수;상대 레벨 ≥ 자신 레벨;공격 피해 발생,,opponent,move_card,destination=아군 필드 다음 위치,instant,medium,드래곤테이밍. 적 야수 유닛을 아군 필드로 이동.
+X07884,1,자신 레벨이 적 보다 높을 경우 해당 레벨 차이만큼 데미지를 감소시킨다,on_defend,자신 레벨 > 공격한 적 유닛 레벨,,self,reduce_damage_taken,damage=자신 레벨-적 레벨,this_attack,medium,레벨링프레셔.
+X07885,1,아군 핸드 마법수로 AP/HP가 증가,on_defend,아군 핸드 마법 카드 수,,self,modify_stats,ap=+(아군 핸드 마법 카드 수);hp=+(아군 핸드 마법 카드 수),this_attack,medium,리플렉션실드.
+X07885,2,재생능력으로 변경,on_defend,,,self,replace_skill,skill=재생능력,permanent,medium,리플렉션실드의 능력 변경.
+X07886,1,상대 유닛이 특수능력을 보유하고 있다면 일반공격으로 변경,on_attack,AP ≥ 1; 상대 유닛이 특수능력 보유,,opponent,replace_skill,skill=일반공격,n_turns:1,high,기술무력화.
+X07886,2,AP/DP=0,on_attack,AP ≥ 1; 상대 유닛이 특수능력 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술무력화.
+X07887,1,방어시 적군 유닛 코인 수로 적 전투 유닛 제외 적 전체 데미지를 입힌다,on_defend,적 전투 유닛을 제외한 적 필드 유닛,,other,deal_damage,damage=적 전투 유닛의 코인 수,instant,medium,코인플레어. 대상은 전투 중인 적 유닛을 제외한 적 필드 전체.
+X07888,1,자신lv 이하 상대방 핸드 유닛 1을 아군 필드 다음 위치에 복사,on_destroy,자신을 파괴한 적 유닛 레벨 ≤ 자신 레벨,,next_ally_field_unit,create_card,card=copy(enemy_hand_unit_one);type=unit,instant,medium,에코카피. 복사 대상은 상대 핸드 유닛 1.
+X07889,1,방어시 아군 유닛 자신의 코인 뜬 수만큼 HP가 증가한다,on_defend,아군 필드 유닛의 앞면 코인 수,,self,modify_stats,hp=+(아군 필드 전체 앞면 코인 수),this_attack,medium,포레스트리젠.
+X07890,1,"자신 파괴시, 자신을 파괴시킨 적군1 파괴. 자신 AP만큼 적군 다음 행동할 유니트에 물리데미지",on_destroy,자신을 파괴한 적 유닛 존재,,next_enemy_field_unit,deal_damage,damage=자신 AP;type=physical,instant,medium,크로스카운트. 자신을 파괴한 적 1 파괴 후 다음 행동할 적 유닛에 AP만큼 물리 피해.
+X07891,1,"적 1파괴시, 아군과 적군 LP차이만큼 적 필드 행동가능 다음 유닛 1 공방체 감소",on_kill,적 유닛 파괴,,next_enemy_field_unit,modify_stats,ap=-(아군 LP-적군 LP);dp=-(아군 LP-적군 LP);hp=-(아군 LP-적군 LP),n_turns:1,low,퀵샌드어택. LP 차이의 방향/절댓값 여부는 원문만으로 확정하지 않아 식을 보존.
+X07892,1,"적전체 코인확률 -20%, 아군전체 코인확률+20%",on_attack,AP ≥ 1,,all_enemies,modify_coin,coin_rate=-20%,n_turns:1,high,행운훔치기. 적 전체 및 아군 전체 코인확률 변화를 별도 행으로 분리.
+X07892,2,아군전체 코인확률+20%,on_attack,AP ≥ 1,,all_allies,modify_coin,coin_rate=+20%,n_turns:1,high,행운훔치기.
+X07893,1,"자신 파괴시, 파괴시킨 유닛이 자신 레벨 미만이면 다음 위치에 해당 카드 생성",on_destroy,자신을 파괴한 적 유닛 레벨 < 자신 레벨,,next_ally_field_unit,create_card,card=copy(자신을 파괴한 적 유닛);type=unit,instant,medium,데스미로잉.
+X07894,1,아군 핸드 유닛1의 AP+3,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+3,n_turns:1,high,블러드어택.
+X07895,1,Turn의 1의자리수 만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,Turn의 1의 자리수,this_attack,high,시간차공격.
+X07896,1,적 필드 행동가능 다음 유닛 AP/DP/HP -2,on_kill,적 유닛 파괴,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2;hp=-2,n_turns:1,high,클리브.
+X07897,1,적 유닛의 유소울 절반(올림) 만큼 공체 증가 후 공격,on_attack,AP ≥ 1,,self,modify_stats,"ap=+(적 유닛 유소울/2, 올림);hp=+(적 유닛 유소울/2, 올림)",this_attack,medium,소울컨슘. 대상은 적 유닛의 유소울 수.
+X07898,1,아군 다음턴 생성 소울 +2,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=count=+2,instant,high,더블소울.
+X07899,1,적군 유닛의 AP가 자신 방/체 합 1/2 이하일경우에는 데미지를 입지 않는다,on_defend,공격한 적 유닛 AP ≤ (자신 DP+HP)/2,,self,reduce_damage_taken,damage=all,this_attack,medium,홀리오오라. 조건 충족 시 해당 방어 피해 전부 무효.
+X07900,1,상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1,,self,modify_stats,"hp=+(상대에게 준 HP 피해/2, 올림)",this_attack,medium,흡혈공격.
