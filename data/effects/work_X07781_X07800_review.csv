@@ -101,7 +101,7 @@ X07796,2,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,
 X07796,3,1턴간 소울회수 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=소울회수,n_turns:1,high,섀도우오라.
 X07796,4,상대를 파괴시키면 다음턴 소울 생성시 소멸유닛의 소환소울 추가,on_kill,상대 유닛 파괴,,own_player,generate_soul,next_turn_soul=+파괴된 유닛의 소환소울,instant,medium,소울회수 기술 설명. 실제 생성 시점은 다음 턴 소울 생성.
 X07797,1,Lv2 이하의 적 파괴시,on_kill,적 유닛 레벨 ≤ 2,,opponent,destroy,,instant,medium,컨슘. 조건 충족 시 적 유닛 파괴.
-X07797,2,상대 유닛 HP 흡수,on_kill,적 유닛 레벨 ≤ 2; 적 유닛 파괴,,self,modify_coin,HP 흡수,instant,low,흡수량·흡수 후 자신의 HP 반영 방식이 원문에 없어 세부 연산 보류.
+X07797,2,상대 유닛 HP 흡수,on_kill,적 유닛 레벨 ≤ 2; 적 유닛 파괴,,self,unknown,HP 흡수,instant,low,흡수량·흡수 후 자신의 HP 반영 방식이 원문에 없어 세부 연산 보류.
 X07797,3,소울코스트시 자신 속성 소울 +1,on_soul_cost,,,own_player,generate_soul,soul=자신속성;count=+1,instant,medium,2차 강화 유닛 특징.
 X07797,4,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
 X07797,5,1턴간 강한 치명 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=강한치명,n_turns:1,high,섀도우오라.
