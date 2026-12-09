@@ -2855,3 +2855,13 @@
 - Master 반영 후 7889행, 12열 오류 0, 중복 key 0건. 저장 후 재조회 확인.
 - 상세 감사: `data/effects/audit_X06401_X06420_round1.md`.
 - 승인 범위 X06241–X06440 중 180/200개 완료. 다음 작업 ID X06421 (원문 main X06421).
+
+
+## X06421–X06440 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 원문 main X06421–X06440, 작업 ID X06421–X06440. 카드 종류 마법 20/20.
+- 작업본 `data/effects/work_X06421_X06440_review.csv`: 49행 / 20 IDs.
+- 8개 필수 검사: 헤더 정확, 12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 49/49 원문 부분문자열 일치·동일 ID 중복 span 0, 고유 키 중복 0, 의미 대조.
+- confidence high 36 / medium 12 / low 1. high-only ID X06426, X06428, X06430, X06432, X06434, X06435, X06436, X06438, X06439의 22행만 Master 반영. 나머지 11개 ID는 medium/low 포함으로 보류.
+- Master 반영 후 7911행, 12열 오류 0, 중복 key 0건. 저장 후 재조회 확인.
+- 상세 감사: `data/effects/audit_X06421_X06440_round1.md`.
+- 사용자 승인 범위 X06241–X06440 전체 200/200개 완료. 다음 신규 ID는 X06441이며, 추가 범위 승인은 별도 필요.
