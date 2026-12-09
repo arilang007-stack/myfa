@@ -3819,3 +3819,5 @@
 - 작업본 data/effects/work_X08201_X08220_review.csv, 결과 data/effects/result_X08201_X08220.csv, 감사 data/effects/audit_X08201_X08220_round1.md 저장. Master는 100-ID 범위 완료 전이므로 미통합. main 수정 없음.
 - 미확정 해석은 medium으로 보존: X08201, X08202, X08203, X08204, X08205, X08206, X08208, X08210, X08212–X08218의 산식·선택·범위 관련 사항.
 - 다음 작업: X08221–X08240.
+
+- X08201–X08220 재검증 보완: 조건절만 있는 X08202 none 행 제거, effect_no 재정렬, X08208의 생성 무소울 값을 generated_neutral_soul로 명확화. 최종 103행, 8개 검사 재통과. work/result/audit 재저장 및 재조회 완료.
