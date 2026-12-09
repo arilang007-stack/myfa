@@ -13,11 +13,11 @@ X07942,6,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify
 X07942,7,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 표.
 X07942,8,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 표.
 X07942,9,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 표.
-X07942,10,AC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,AC=+1,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,11,HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,HC=+1,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,10,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,AC=+1,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,11,AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,HC=+1,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
 X07942,12,C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,other,C=+1,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,13,AC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,AC=+2,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
-X07942,14,HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,HC=+2,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,13,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,AC=+2,persistent,low,AC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,14,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,HC=+2,persistent,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
 X07942,15,C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,other,C=+2,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
 X07942,16,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
 X07943,1,게임내 NPC 퀘스트 용병단 입단과 잔당소탕을 통하여 총 2장 획득하실 수 있습니다,other,획득 경로 안내,,other,none,,instant,high,전투 효과가 아닌 NPC 퀘스트 보상 안내. 후속 이벤트 설명은 카드 획득 메타정보.
