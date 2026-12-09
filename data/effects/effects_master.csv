@@ -7910,3 +7910,9 @@ X06438,1,"아군 필드/핸드에 평화선언 이름 / 이 포함된 카드 존
 X06438,2," 각각 3 감소. / ※ 발동시 아군 필드에 ""거짓평화 / 선언""이 아닌 평화선언 이름 카드 / 존재시 감소 수치를 7로 변경한다.",activated,아군 필드에 거짓평화선언 아닌 평화선언 이름 카드 존재,,enemy_field_unit_1,modify_stats,"ap=-7;hp=-7;targets=적 필드 유닛1,2,3;replace_previous_value=true",n_turns:1,high,감소 수치를 7로 변경
 X06439,1,"방어턴만 발동. 아군 핸드, 필드, / 소각장에 위치한 ""심마의관"" 수 / x 1.5(올림)",activated,현재 방어턴,,all_enemies,apply_status,status=데스;condition=유닛 레벨≤ceil(아군 핸드/필드/소각장 심마의관 수×1.5),n_turns:1,high,핸드 유닛에 장착된 아이템 수도 집계
 X06439,2, 이하인 레벨의 적 / 필드 유닛에게 데스 상태 1턴 부 / 여 후 적 핸드 빈공간으로 이동.,activated,현재 방어턴; 적 핸드 빈공간 존재,,enemy_hand_unit_one,move_card,card=데스 부여된 적 필드 유닛;destination=적 핸드 빈공간,instant,high,
+X06441,1,"""얼음꽃"" 아이템 수 +4만큼 / 적 필드 유닛 1에게 HP 데미지",activated,,,enemy_field_unit_1,deal_damage,damage=아군 핸드/필드/소각장 얼음꽃 수+4;method=HP,instant,high,핸드 유닛에 장착된 얼음꽃도 집계
+X06441,2,"아군 소각장에 ""얼음꽃""이 존 / 재하면 ""얼음꽃"" 1을 삭제하고",activated,아군 소각장에 얼음꽃 존재,,ally_discard_pile,discard_card,card=얼음꽃;count=1,instant,high,
+X06442,1,"아군 핸드 아이템미장착 유닛 1에 / 게 ""신록의악기""를 장착시키고",activated,,,ally_hand_unit_one,equip_rule,item=신록의악기,while_equipped,high,
+X06443,1,"""플레이트아머""의 수 +1만큼 / 인 ""퀵실버"" 유닛을 아군 필드 다 / 음 위치에 소환하고",activated,,,next_ally_field_unit,create_card,card=퀵실버;count=아군 플레이트아머 수+1;position=next,instant,high,다음 위치 소환
+X06444,1,"""괴수봉인석""아이템 수 +1 / 만큼인 적 필드 유닛의 DP/HP를 / 각각 3씩 감소시킨다.",activated,,,all_enemies,modify_stats,dp=-3;hp=-3;count=괴수봉인석 수+1;selection=앞쪽부터,n_turns:1,high,핸드 유닛 장착 아이템도 집계
+X06445,2,장착 수만큼인 적 필 / 드 유닛을 행동불능.,activated,세인트룬 장착 후,,all_enemies,apply_status,status=행동불능;count=실제 장착 수;selection=앞쪽부터,n_turns:1,high,
