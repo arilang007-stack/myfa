@@ -1,0 +1,105 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08201,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08201,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08201,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08202,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08202,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08202,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08203,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08203,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08203,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08204,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08204,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08204,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08205,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08205,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08205,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08206,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08206,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08206,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08207,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08207,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08207,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08208,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08208,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08208,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08209,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08209,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08209,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08210,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08210,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08210,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08211,1,마일리지상점이동,passive,,,self,none,,,high,획득처 정보
+X08211,2,자신의 종족,activated,,1무소울,self,change_race,race=아군핸드 유닛1의 종족,permanent,medium,섀도우쉬프트
+X08211,3,과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,,,self,change_affiliation,affiliation=아군핸드 유닛1의 소속,permanent,medium,섀도우쉬프트
+X08201,4,상대를 파괴시킨 뒤 남은 데미지를 적 필드 다음 유니트에게 준다.,on_kill,,,next_enemy_field_unit,deal_damage,damage=남은 데미지,instant,medium,처치 후 잔여 데미지 전달
+X08202,4,자신 파괴시,on_destroy,,,self,none,,,high,
+X08202,5,"적 핸드카드 중 최고레벨 카드1을 1레벨 감소,",on_destroy,자신 파괴시,,enemy_hand_card_one,modify_level,level=-1;select=최고레벨,n_turns:1,medium,최고레벨 동률 선택 미확정
+X08202,6,NCS로 변경하여,on_destroy,자신 파괴시,,enemy_hand_card_one,change_attribute,attribute=NCS,n_turns:1,medium,NCS 속성 의미 미확정
+X08202,7,아군 핸드 빈공간에 복사생성.,on_destroy,자신 파괴시,,other,create_card,card=변경 대상 카드의 복사;destination=아군 핸드 빈공간,instant,medium,대상 선택·복사 시점 미확정
+X08203,4,상대를 파괴시키면 다음턴 소울 생성시 소멸유닛의 소환소울 추가.,on_kill,,,own_player,generate_soul,soul=소멸 유닛의 소환소울;when=next_turn,instant,medium,소멸 유닛의 소환소울 추가
+X08204,4,"AP1 이상 공격시, 적 행동가능한 다음위치 유닛1의 AP가 아군 남은 무솔과 홀짝이 같으면 AP=0",on_attack,AP ≥ 1; 적 다음 위치 유닛 행동 가능; AP와 남은 무소울의 홀짝 일치,,next_enemy_field_unit,set_stats,ap=0,n_turns:1,medium,홀짝 비교식
+X08205,4,공격시 아군 핸드 필드 유닛 전체 HP+1.,on_attack,,,other,modify_stats,hp=+1,n_turns:1,medium,아군 핸드 및 필드 유닛 전체; target 전용값 없음
+X08206,4,"적 행동가능 다음위치 유닛1 기호없는 곳에 ▼영구부여,",on_kill,적 1 파괴; 자신 킬 수 홀수,,next_enemy_field_unit,set_symbol,symbol=▼;scope=기호 없는 능력치,permanent,medium,홀수 분기; 적용 능력치 범위 미확정
+X08206,5,아군 다음위치 유닛1의 공방 기호 없는곳에 ▲영구부여.,on_kill,적 1 파괴; 자신 킬 수 짝수,,next_ally_field_unit,set_symbol,ap=▲;dp=▲;scope=기호 없는 곳,permanent,medium,짝수 분기; 공방=AP/DP
+X08207,4,"AP2 이상으로 공격시 자신 AP-2,",on_attack,AP ≥ 2,,self,modify_stats,ap=-2,this_attack,high,
+X08207,5,자신제외 아군 필드 유닛 전체 영구히 AP1 상승.,on_attack,AP ≥ 2,,all_allies,modify_stats,ap=+1,permanent,high,
+X08208,4,"적1 파괴시, 자신의 킬수만큼의 LP와 생성무솔을 가지는 메마른대지 카드1을 아군 핸드 빈공간에 생성 (최대 LP, 소울=3)",on_kill,적 1 파괴,,other,create_card,"card=메마른대지;lp=min(킬 수,3);generated_soul=min(킬 수,3);destination=아군 핸드 빈공간",instant,medium,LP와 생성 무소울 각각 최대 3
+X08209,4,상대를 파괴시키면 아군 필드 다음 위치에 낙석 1장이 행동불능으로 소환된다.,on_kill,,,next_ally_field_unit,create_card,card=낙석;count=1;action=불능,instant,high,다음 위치 소환
+X08210,4,킬수+1만큼 아군 필드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 홀수,,all_allies,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,공체=AP/HP
+X08210,5,짝수면 핸드 유닛 전체 공체 증가.,on_attack,AP ≥ 1; 상대 유닛 킬 수 짝수,,ally_hand_all,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,킬 수+1 증가량이 짝수 분기에도 적용되는지 해석
+X08211,4,적군 파괴시 아군 필드 다음 위치에 라이트닝볼트 1장 생성.,on_kill,,,next_ally_field_unit,create_card,card=라이트닝볼트;count=1,instant,high,
+X08212,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08213,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08214,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08215,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08216,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08217,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08218,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08219,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08220,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08212,2,"아군백필드 암흑 지형 수가 홀수이면 사신홀수베기,",activated,암흑속성 히어로 레벨 ≥ 16,3카운터,ally_empty_slot,create_card,card=사신홀수베기;count=1,instant,medium,홀수 지형 분기
+X08212,3,짝수이면 사신짝수베기를 아군 필드 빈공간 1에 소환.,activated,암흑속성 히어로 레벨 ≥ 16; 암흑 지형 수 짝수,3카운터,ally_empty_slot,create_card,card=사신짝수베기;count=1,instant,medium,짝수 지형 분기
+X08212,4,아군 적군 홀수레벨 유닛에게 HP-레벨 만큼 HP 데미지.,on_summon,사신홀수베기 소환; 홀수 레벨,,all_allies,deal_damage,hp_damage=대상 레벨,instant,medium,아군 홀수 레벨
+X08212,5,적군 홀수레벨 유닛에게 HP-레벨 만큼 HP 데미지.,on_summon,사신홀수베기 소환; 홀수 레벨,,all_enemies,deal_damage,hp_damage=대상 레벨,instant,medium,적군 홀수 레벨
+X08212,6,아군 적군 짝수레벨 유닛에게 레벨만큼의 HP 데미지.,on_summon,사신짝수베기 소환; 짝수 레벨,,all_allies,deal_damage,hp_damage=대상 레벨,instant,medium,아군 짝수 레벨
+X08212,7,적군 짝수레벨 유닛에게 레벨만큼의 HP 데미지.,on_summon,사신짝수베기 소환; 짝수 레벨,,all_enemies,deal_damage,hp_damage=대상 레벨,instant,medium,적군 짝수 레벨
+X08213,2,"아군 생성 유소울이 모두 불이면 파이어볼,",activated,불속성 히어로 레벨 ≥ 16; 생성 유소울 모두 불,3카운터,ally_empty_slot,create_card,card=파이어볼;count=1,instant,medium,생성 유소울 속성 조건
+X08213,3,없거나 2종류 이상일 경우 더블파이어를 아군 필드 빈공간 1에 소환.,activated,불속성 히어로 레벨 ≥ 16; 생성 유소울 없음 또는 2종류 이상,3카운터,ally_empty_slot,create_card,card=더블파이어;count=1,instant,medium,생성 유소울 조건
+X08213,4,적군 필드 유닛 1,on_summon,파이어볼 소환,,enemy_field_unit_1,deal_damage,hp_damage=2,instant,high,
+X08213,5,"2,",on_summon,파이어볼 소환,,enemy_field_unit_2,deal_damage,hp_damage=2,instant,high,
+X08213,6,3에게 HP 2 데미지.,on_summon,파이어볼 소환,,enemy_field_unit_3,deal_damage,hp_damage=2,instant,high,
+X08213,7,"적군 필드 유닛 1,2에게 HP 3 데미지.",on_summon,더블파이어 소환,,enemy_field_unit_1,deal_damage,hp_damage=3,instant,high,
+X08213,8,2에게 HP 3 데미지.,on_summon,더블파이어 소환,,enemy_field_unit_2,deal_damage,hp_damage=3,instant,high,
+X08214,2,"아군 백필드 물의근원지 수의 절반(올림) 만큼 아군 필드 유닛 1의 DP를 증가시키고,",activated,물속성 히어로 레벨 ≥ 16,3카운터,ally_field_unit_1,modify_stats,"dp=+(물의근원지 수/2, 올림)",n_turns:1,medium,수량 산식
+X08214,3,프로즌커터를 아군 필드 빈공간 1에 소환한다.,activated,물속성 히어로 레벨 ≥ 16,3카운터,ally_empty_slot,create_card,card=프로즌커터;count=1,instant,high,
+X08214,4,"아군 필드 유닛 1의 DP는 0이 되고,",on_summon,프로즌커터 소환,,ally_field_unit_1,set_stats,dp=0,n_turns:1,high,
+X08214,5,적 필드 유닛 1,on_summon,프로즌커터 소환,,enemy_field_unit_1,modify_stats,ap=-(감소된 DP);hp=-(감소된 DP),n_turns:1,medium,감소된 DP만큼 감소
+X08214,6,2의 AP/HP가 감소한다.,on_summon,프로즌커터 소환,,enemy_field_unit_2,modify_stats,ap=-(감소된 DP);hp=-(감소된 DP),n_turns:1,medium,감소된 DP만큼 감소
+X08215,2,"사용시, 아군 핸드 카드 1을 소각하고,",activated,숲속성 히어로 레벨 ≥ 16,3카운터,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,
+X08215,3,4레벨 이하(지형포함) : 1장.,activated,소각 카드 레벨 ≤ 4; 지형 포함,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=1,instant,high,
+X08215,4,5~7레벨 : 2장.,activated,소각 카드 레벨 5~7,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=2,instant,high,
+X08215,5,8레벨 이상 : 3장.,activated,소각 카드 레벨 ≥ 8,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=3,instant,high,
+X08215,6,적 맨 뒤 유닛에게 아군 적군 핸드 빈공간 수 만큼 HP 데미지.,on_summon,비스트그루핑 소환,,last_enemy_field_unit,deal_damage,hp_damage=아군+적군 핸드 빈공간 수,instant,medium,맨 뒤 유닛
+X08216,2,"사용시, 아군 핸드 카드 1을 소각하고,",activated,금속속성 히어로 레벨 ≥ 16,3카운터,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,
+X08216,3,지형 : 소드맨 1장.,activated,소각 카드 종류=지형,3카운터,ally_empty_slot,create_card,card=소드맨;count=1,instant,high,
+X08216,4,유닛/마법 : 소드맨 2장.,activated,소각 카드 종류=유닛 또는 마법,3카운터,ally_empty_slot,create_card,card=소드맨;count=2,instant,high,
+X08216,5,"아이템/인첸트 : 소드맨 1장,",activated,소각 카드 종류=아이템 또는 인첸트,3카운터,ally_empty_slot,create_card,card=소드맨;count=1,instant,high,
+X08216,6,포위공격 1장.,activated,소각 카드 종류=아이템 또는 인첸트,3카운터,ally_empty_slot,create_card,card=포위공격;count=1,instant,high,
+X08216,7,"아군 유닛이 4개면, 적군 필드 유닛 1 파괴.",on_summon,포위공격 소환; 아군 유닛 수=4,,enemy_field_unit_1,destroy,,instant,high,
+X08217,2,"적군 필드 맨 앞,",activated,대지속성 히어로 레벨 ≥ 16,3카운터,enemy_field_unit_1,modify_upkeep,upkeep=+1,permanent,medium,맨 앞 유닛
+X08217,3,"맨 뒤 유닛은 유지비가 영구히 1씩 증가하고,",activated,대지속성 히어로 레벨 ≥ 16; 적군 유닛 2기 이상,3카운터,last_enemy_field_unit,modify_upkeep,upkeep=+1,permanent,medium,맨 뒤 유닛
+X08217,4,"유닛이 1기일 경우, 2유지비가 증가합니다.",activated,대지속성 히어로 레벨 ≥ 16; 적군 유닛 1기,3카운터,enemy_field_unit_1,modify_upkeep,upkeep=+2,permanent,high,
+X08217,5,아군 필드 빈공간 1에 사막의갈증을 소환한다.,activated,대지속성 히어로 레벨 ≥ 16,3카운터,ally_empty_slot,create_card,card=사막의갈증;count=1,instant,high,
+X08217,6,"유지비가 2 이상인 적군은 AP, HP -2.",on_summon,사막의갈증 소환; 유지비 ≥ 2,,all_enemies,modify_stats,ap=-2;hp=-2,n_turns:1,high,
+X08218,2,"아군 핸드 카드 수가 많으면 천상의힘부여 1장,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 > 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=천상의힘부여;count=1,instant,high,
+X08218,3,"아군 핸드 빈공간 수가 많으면 홀리힐 1장,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 빈공간 수 > 핸드 카드 수,3카운터,ally_empty_slot,create_card,card=홀리힐;count=1,instant,high,
+X08218,4,"같으면 천상의힘부여,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 = 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=천상의힘부여;count=1,instant,high,
+X08218,5,홀리힐을 각각 1장씩 아군 필드 빈공간에 소환한다.,activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 = 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=홀리힐;count=1,instant,high,
+X08218,6,"아군 유닛 1의 AP +3,",on_summon,천상의힘부여 소환,,ally_field_unit_1,modify_stats,ap=+3,n_turns:1,high,
+X08218,7,적군 유닛 1의 AP -3.,on_summon,천상의힘부여 소환,,enemy_field_unit_1,modify_stats,ap=-3,n_turns:1,high,
+X08218,8,아군 유닛 1의 HP +4.,on_summon,홀리힐 소환,,ally_field_unit_1,modify_stats,hp=+4,n_turns:1,high,
+X08219,2,"사용시,아군 암흑소울이 1만큼 증가하고,",activated,암흑속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=암흑;count=1,instant,high,
+X08219,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,암흑속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상인 아군 히어로 능력 카운터 전체
+X08220,2,"사용시,아군 불소울이 1만큼 증가하고,",activated,불속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=불;count=1,instant,high,
+X08220,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,불속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상인 아군 히어로 능력 카운터 전체
