@@ -3253,3 +3253,14 @@
 - GitHub 재조회: 결과 CSV 208행·100 IDs, Master 8,759행·신규 high 누락 0 확인.
 - 상세 감사: `data/effects/audit_X07081_X07180_recheck_20261209.md`.
 - 승인 범위 종료. 다음 시작 후보 X07181이며, 새 승인 범위 확인 전에는 진행하지 않음.
+
+## X07181–X07280 신규 분류·전체 재검수·Master 통합 완료 (2026-12-09)
+- 사용자 승인 범위 X07181–X07280 (100 IDs). 내부 20-ID 단위 5개 작업본 분류 완료.
+- 작업본: `work_X07181_X07200_review.csv` 52행; `work_X07201_X07220_review.csv` 102행; `work_X07221_X07240_review.csv` 79행; `work_X07241_X07260_review.csv` 44행; `work_X07261_X07280_review.csv` 60행.
+- 정식 결과 `data/effects/result_X07181_X07280.csv`: 337행 / 100 IDs. high 121, medium 169, low 47.
+- 8개 필수 검사 통과: 헤더/12열 337/337; ID 100/100 및 누락·범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; effect_id+effect_no 중복 0; effect_no 연속성 오류 0; 미확정 other/unknown 21/337=6.23%(AC/DC/HC/C 사용자 확정 보존 예외 19행 제외).
+- 전체 100개 원문 의미 재검수 완료. 카드 종류는 100/100 유닛이며 인챈트 임시 제외 대상 없음. AC/DC/HC/C와 단독 퍼센트, 다음 턴 생성 무소울 감소 등 엔진 의미 미확정 사항은 추측하지 않고 보류.
+- Master 대조: 통합 전 8,759행, 신규 high 121행 기존 키 충돌 0·완전 중복 0. 통합 후 Master 8,880행.
+- 상세 감사: `data/effects/audit_X07181_X07280_recheck_20261209.md`.
+- 결과 CSV, Master, 감사 기록 저장 완료. GitHub 재조회 검증 진행.
+- 승인 범위 종료. 다음 시작 후보 X07281이며, 새 범위 승인 전에는 시작하지 않음.
