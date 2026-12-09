@@ -79,7 +79,7 @@ X07854,9,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥
 X07855,1,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다,on_summon,,,self,apply_status,status=하급에카마엘,n_turns:1,medium,지속기간 별도 표기 없음. 사용자 기본 지속기간 규칙 적용.
 X07855,2,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,",passive,아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,ap=+1,n_turns:1,medium,하급 에카마엘 상태.
 X07855,3,짝수일 경우 HP+1,passive,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,n_turns:1,medium,하급 에카마엘 상태.
-X07855,4,짝수일 경우 HP+1,activated,,○,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,섀도우쉬프트.
+X07855,4,해당 유닛의 종족과 소속을 아군 핸드 유닛1과 동일하게 영구히 변경한다,activated,,○,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,섀도우쉬프트.
 X07855,5,아군 필드 빈공간이 2 이상이면 자신을 제외한 아군 필드 유닛 전체에게 레벨에 따른 특정상태를 1턴간 부여한다,activated,아군 필드 빈공간 ≥2,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=레벨별 상태,n_turns:1,medium,섀도우오라.
 X07855,6,홀수레벨: 하급 강화,activated,아군 필드 빈공간 ≥2; 대상 레벨 홀수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급강화,n_turns:1,medium,
 X07855,7,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥2; 대상 레벨 짝수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급생명회복,n_turns:1,medium,
