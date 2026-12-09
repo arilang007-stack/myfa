@@ -7715,6 +7715,8 @@ X05880,2,"적 필드 유닛 1,2에게 각각 3 HP 데미지",activated,아군 �
 X05882,1,적 필드 유닛 전체 HP 1 데미지.,activated,,,all_enemies,deal_damage,hp=1,instant,high,
 X05882,2,마법1을 삭제한후,activated,,,ally_discard_pile,discard_card,count=1;card=파이어볼,instant,high,
 X05882,3,아군 필드 다음 위치에,activated,,,next_ally_field_unit,create_card,card=파이어볼;type=마법,instant,high,다음 위치 소환
+X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
+X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,high,랜덤 속성으로 소환된 뮤즈에라토와 동일 속성인 적 필드 카드1 파괴; 원문 명시 및 앞쪽 우선 규칙 적용
 X05887,1,지정된 아이템 중 하나,activated,아이템 미장착 아군 필드 맨뒤 유닛,,last_ally_field_unit,equip_card,"card=random(빅터소드,크라우드로드,황금사과,헤일로)",instant,high,
 X05887,2,HP 3 데미지.,activated,장착 아이템의 대상 능력과 일치하는 적 유닛,,all_enemies,deal_damage,hp=3,instant,high,
 X05893,1,HP 8 이하인 유닛,activated,HP≤8,,enemy_field_unit_1,modify_stats,ap=-5;hp=-5,n_turns:1,high,
@@ -7723,8 +7725,6 @@ X05899,1,아군 필드 유닛 1을 행동 / 불능시킨 후,activated,양쪽 �
 X05899,2,"적 필드 카드 1,2를 / 파괴한다.",activated,양쪽 필드 카드 레벨 합 동일,,slot_card,destroy,"slots=적 필드 카드 1,2",instant,high,
 X05903,1,전체 AP/DP/HP를 영구히 1/0/1 수치로 변경한 후,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;최고킬 동률 전체,permanent,high,
 X05903,2,열사상태를 3턴간 부여한다.,activated,,,all_enemies,apply_status,status=열사상태,n_turns:3,high,
-X05883,1,랜덤한 속 / 성을 가진,activated,,,next_ally_field_unit,create_card,card=뮤즈에라토;attribute=random,instant,high,다음 위치 소환
-X05883,2,동일한 속성을 가진 적 필 / 드 카드 1을 파괴한다.,activated,,,enemy_field_unit_1,destroy,filter=소환된 뮤즈에라토와 동일 속성,instant,high,랜덤 속성으로 소환된 뮤즈에라토와 동일 속성인 적 필드 카드1 파괴; 원문 명시 및 앞쪽 우선 규칙 적용
 X06049,1,적 필드 3레벨이하 마법1 파괴 후,activated,,,slot_card,destroy,card_type=마법;level≤3;count=1,instant,high,실패: 적 필드에 3레벨 이하 마법 없음
 X06049,2,"적 / 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,hp=파괴한 마법 카드 레벨,instant,high,
 X06049,3,2에게 각각 HP 데미 / 지를 준다.,activated,,,enemy_field_unit_2,deal_damage,hp=파괴한 마법 카드 레벨,instant,high,
@@ -8591,9 +8591,9 @@ X07012,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하�
 X07013,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
 X07013,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07013,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
-X07014,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP≥1;적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파. 조건에 맞는 적군 기술 보유 유닛의 AP·DP를 0으로 설정.
-X07014,3,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
-X07014,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07014,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP≥1;적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07014,4,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,아이템 착용 제한 없음.
+X07014,5,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,instant,high,
 X07015,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07015,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07016,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,공포공격.
