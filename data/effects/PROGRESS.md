@@ -2985,3 +2985,11 @@
 - 필수 8개 검사 통과: 12열, ID 누락/범위 밖 0, enum 0, duration 0, source_span 불일치 0, 긴 전체 원문 복사/동일 ID span/고유 키 중복 0, other/unknown 1/37, 의미 대조 완료.
 - high 26행만 Master 반영, medium/low 11행 보류. 상세 `data/effects/audit_X06626_X06640_round1.md`.
 - 승인 범위 X06441–X06640의 200/200 IDs 작업 완료. 다음 신규 범위는 별도 승인 필요.
+
+
+## X06641–X06660 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 범위 X06441–X06640 완료 후 X06641–X06660 진행. 원문 main X06661–X06680, 마법 20/20.
+- 작업본 `data/effects/work_X06641_X06660_review.csv`: 72행. high 9, medium 59, low 4.
+- 필수 검사: 12열 72/72; ID 20/20·누락/범위 밖 0; enum 오류 0; duration 형식/공란 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 4/72 (5.56%); 의미 대조 완료.
+- Master: high 9행 추가, medium/low 보류. 상세 감사 `data/effects/audit_X06641_X06660_round1.md`.
+- 다음 작업 ID X06661.
