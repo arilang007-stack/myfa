@@ -9113,3 +9113,114 @@ X07471,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상�
 X07472,1,방랑시인 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내만 존재
 X07475,1,"장비숙련 / AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07476,1,멀티어택 : AP 1 이상으로 공격시 적 다음 유닛 HP-1.,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07491,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07492,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07494,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07496,1,다크엘프 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07497,1,불의정령 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07498,1,펭귄대장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07499,1,아마조네스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07500,1,호문클루스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07486,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07487,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07488,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07489,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07490,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07501,1,대지의예언자 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07502,1,익스텐드윙 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07503,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1.,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07503,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07504,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07505,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07505,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07506,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07507,1,"AP1이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,,opponent,destroy,,instant,high,
+X07507,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07508,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
+X07508,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07509,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0.,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07509,2,"해당 유닛은 소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=포비든소울,persistent,high,
+X07510,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,n_turns:1,high,
+X07513,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,
+X07514,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이의 절댓값
+X07516,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07517,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07518,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07519,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07520,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07510,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07511,12,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07512,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07513,10,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07514,10,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07515,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07516,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07521,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07522,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07523,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07530,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 사용자 확정 규칙 적용
+X07531,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X07531,2,엔트 카드는 소환시 열매맺기 상태가 영구부여되어 소환됩니다.,on_summon,,,self,apply_status,status=열매맺기,permanent,high,
+X07532,1,스켈톤 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07533,1,버서커 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07534,1,빙마녀 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07540,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,아이템 제한 없음;소울 비용=0;아이템 레벨<자신 레벨,instant,high,3차 강화 유닛 공통 장착 규칙
+X07535,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태가 없는 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07535,2,"해당 유닛은 필드 소환시, 결계해제상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
+X07536,1,약초채집가 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07537,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07538,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07528,1,자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격; 용맹공격의 추가 데미지 규칙과 구분
+X07540,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
+X07541,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07542,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
+X07543,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07544,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07545,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07546,1,데스나이트 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07547,1,마신군주 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07548,1,리자드맨 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07549,1,드루이드 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07550,1,레인져 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07551,1,세비지 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07552,1,크루세이더 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07553,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
+X07553,2,하급행운 상태가 6턴,on_summon,,,self,apply_status,status=하급행운,n_turns:6,high,
+X07553,3,하급중독 상태 3턴 부여,on_summon,,,self,apply_status,status=하급중독,n_turns:3,high,
+X07556,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07556,2,엔비 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07557,2,비슐로퀸 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07558,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07558,2,하이웨이 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07559,2,파블로 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07560,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이의 절댓값
+X07560,2,노르니르 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07541,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
+X07542,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
+X07541,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
+X07542,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
+X07561,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07561,2,이마딘소드 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07562,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07562,2,탐정부장 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07563,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07563,5,해제 시 해당 유닛 순수한영혼 카드로 교체.,on_status_end,status=순교,,self,transform_card,card=순수한영혼,instant,high,
+X07563,6,상태 해제시 아이템 미착용 유닛일 경우 파괴.,on_status_end,status=고갈; 아이템 미착용,,self,destroy,,instant,high,
+X07564,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07565,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07565,6,매턴 소울코스트시에 상대 필드 맨 뒤로 이동.,on_soul_cost,status=속박,,self,move_card,to=적 필드 맨 뒤,n_turns:3,high,
+X07566,1,서큐버스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07567,2,일반공격기술을 부여해,on_attack,상대에게 데미지를 주지 못함,,opponent,grant_skill,skill=일반공격,instant,high,
+X07567,3,아군 필드 맨뒤로 이동.,on_attack,상대에게 데미지를 주지 못함,,opponent,move_card,to=아군 필드 맨 뒤,instant,high,
+X07568,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07569,1,"적 1파괴시, 행동가능한 아군 필드 다음 유닛1에게 하급분노 상태 3턴간 부여.",on_kill,적 1 파괴; 다음 아군 유닛 행동 가능,,next_ally_field_unit,apply_status,status=하급분노,n_turns:3,high,
+X07570,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,
+X07571,1,"AP1 이상 공격시, 상대 유닛에게 빙결상태 2턴간 부여.",on_attack,AP ≥ 1,,opponent,apply_status,status=빙결,n_turns:2,high,
+X07572,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07574,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07578,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07579,2,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체.,on_kill,적 유닛 파괴,,own_player,convert_soul,from=무소울;to=자신 속성 유소울;count=1,permanent,high,
+X07580,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
