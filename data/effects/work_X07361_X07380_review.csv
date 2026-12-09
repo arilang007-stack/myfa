@@ -9,7 +9,7 @@ X07364,1,"화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 �
 X07364,2,"미니히드라 → 히드라[N] : AP+1, HP+1.",passive,상성: 미니히드라 → 히드라[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
 X07365,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,
 X07365,2,"주니어서펜트 → 시서펜트[N] : DC+1, AP+1.",passive,상성: 주니어서펜트 → 시서펜트[N],,other,other,DC=+1,while_on_field,low,DC 의미 미확정; 별도 AP 행 보존
-X07365,3,"주니어서펜트 → 시서펜트[N] : DC+1, AP+1.",passive,상성: 주니어서펜트 → 시서펜트[N],,other,modify_stats,ap=+1,while_on_field,high,
+X07365,3,AP+1,passive,상성: 주니어서펜트 → 시서펜트[N],,other,modify_stats,ap=+1,while_on_field,high,
 X07366,1,"환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07366,2,"베이비웜 → 포레스트웜[N] : AP+1, HP+1.",passive,상성: 베이비웜 → 포레스트웜[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
 X07367,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
@@ -22,7 +22,7 @@ X07369,2,"람히르[N] : AP+1, HP+1.",passive,상성: 리틀람히르 → 람히
 X07370,1,HC-2,passive,상성: 본드래곤 → 미니본드래곤,,other,other,HC=-2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
 X07371,1,"AP+1, HP+1",passive,상성: 히드라 → 미니히드라,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
 X07372,1,"DC+1, AP+1.",passive,상성: 시서펜트 → 주니어서펜트,,other,other,DC=+1,while_on_field,low,DC 의미 미확정; 별도 AP 행 보존
-X07372,2,"DC+1, AP+1.",passive,상성: 시서펜트 → 주니어서펜트,,other,modify_stats,ap=+1,while_on_field,high,
+X07372,2,AP+1,passive,상성: 시서펜트 → 주니어서펜트,,other,modify_stats,ap=+1,while_on_field,high,
 X07373,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,instant,high,
 X07373,2,"AP+1, HP+1.",passive,상성: 포레스트웜 → 베이비웜,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
 X07374,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
@@ -38,5 +38,5 @@ X07378,1,노화공격 / AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP 
 X07378,2,네크로멘서 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
 X07379,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
 X07379,2,루데스 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
-X07380,1,방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
-X07380,2,방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
+X07380,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07380,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
