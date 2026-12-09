@@ -3829,3 +3829,12 @@
 - 작업본 data/effects/work_X08221_X08240_review.csv, 결과 data/effects/result_X08221_X08240.csv, 감사 data/effects/audit_X08221_X08240_round1.md 저장. Master는 전체 100-ID 범위 완료 후 high만 통합. main 수정 없음.
 - 미확정: X08226, X08228, X08231, X08234–X08236, X08238–X08239의 용어·산식·상성·대상 선택.
 - 다음 작업: X08241–X08260.
+
+
+## X08241–X08260 의미 재검수 및 필수 검사 완료 (2026-12-10)
+- 원문 20/20 IDs의 효과문·능력_규칙설명·특수기술 대조 완료. 79개 동작 행으로 분리.
+- 결과: high 37, medium 35, low 7; other/unknown 5/79 (6.33%).
+- 8개 검사: 헤더/12열 79/79; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 원문 불일치 0; 전체 span/동일 ID 중복 0; effect_no 연속성 오류 0; 원문 외 효과 생성 0.
+- 작업본 data/effects/work_X08241_X08260_review.csv, 결과 data/effects/result_X08241_X08260.csv, 감사 data/effects/audit_X08241_X08260_round1.md 저장. Master는 전체 100-ID 범위 완료 후 high만 통합. main 수정 없음.
+- 미확정: X08241–X08245, X08246, X08251–X08257의 용어·산식·대상·지속시간.
+- 다음 작업: X08261–X08280.
