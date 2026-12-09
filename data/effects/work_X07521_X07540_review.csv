@@ -10,7 +10,6 @@ X07525,1,"리틀데빌 → 아크데빌[N] : DC-1, AP/HP+1.",passive,상성 카�
 X07526,1,"소년타이탄 → 타이탄[N] : AP/HP+1, +10%.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,"+10%의 대상/의미 미확정, 별도 보류 예정"
 X07527,1,"리틀레이디 → 엘더엘프[N] : AC+1, AP/HP+1",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,AC+1 별도 other 행으로 보존 예정
 X07527,2,"엘더엘프N -> 샤일에데스 : HP+2, HC+1",passive,상성 효과,,self,modify_stats,hp=+2,while_on_field,medium,HC+1 별도 other 행으로 보존 예정
-X07528,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,공포공격 사용자 확정 규칙 적용
 X07529,1,"라의분신 → 라[N] : C+1, HP+1.",passive,상성 카드 적용 시,,self,modify_stats,hp=+1,while_on_field,medium,C+1 별도 other 행으로 보존 예정
 X07530,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 사용자 확정 규칙 적용
 X07530,2,소녀천사 → 아크엔젤[N] : AP/DP/HP+1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
@@ -34,3 +33,4 @@ X07536,1,약초채집가 카드는 랭크가 있는 카드입니다.,passive,,,s
 X07537,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07538,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07528,1,자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격; 용맹공격의 추가 데미지 규칙과 구분
