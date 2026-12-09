@@ -18,3 +18,9 @@
 - confidence: high 19, medium 34, low 10. raw other/unknown 9/63이며 AC/DC/HC/C 사용자 확정 보존 예외 8행을 제외하면 미확정 1행(X07688 컨슘)이다.
 - 미확정: X07688 컨슘 HP 흡수의 수신 대상·흡수량 산식. 추정하지 않고 low/other로 유지.
 - 의미 재검수 20/20 완료. 단, X07681–X07780 전체 100-ID 검수 및 Master 대조·통합은 아직 미완료.
+
+
+## 대상 enum 정정 추가 기록 (2026-12-09)
+- 재확인 결과 MASTER_INSTRUCTIONS.md 8장에 `ally_hand_card_one`, `ally_empty_slot`이 추가 허용 target으로 명시되어 있었다. 이전 감사의 '허용 enum 없음' 판단은 잘못이었다.
+- X07697–X07699의 드래곤브레스 카드 변환 대상은 `ally_hand_card_one`으로 수정. X07700 매지컬스태프 생성 대상은 `ally_empty_slot`으로 수정. X07700 소환 후 소울 복귀 행은 카드가 소환된 뒤의 대상을 원문만으로 특정하기 어려워 other 유지.
+- 재검사: 63행/20 IDs, trigger/target/operation/duration/source_span/중복 span/고유 키 오류 0. high 19 / medium 34 / low 10. raw other 9행 중 AC/DC/HC/C 확정 예외 8행, 미확정 1행.
