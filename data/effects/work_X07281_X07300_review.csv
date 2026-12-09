@@ -3,29 +3,29 @@ X07281,1,"저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attac
 X07281,2,해당 유닛은 필드 소환시 데스상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=데스,n_turns:3,high,
 X07281,3,데스 : 상태 해제시 해당 상태가 해제된 유니트는 소멸된다.,on_status_end,status=데스,,self,destroy,,instant,high,데스 상태 해제 시 해당 유닛 소멸
 X07282,1,해당 유닛은 필드 소환시 광폭화상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=광폭화,n_turns:2,high,
-X07282,2,광폭화 : 상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가,on_status_start,status=광폭화,,self,modify_stats,ap=+(kill+2);hp=+(kill+2),persistent,medium,상태 정의의 성장식. 갱신 시점·누적/재계산 방식은 원문만으로 확정 불가
-X07283,1,아군 필드위의 모투에게 AP+1,passive,,,other,modify_stats,ap=+1,persistent,high,대상은 카드명 모투로 특정됨
-X07283,2,코인-10%,passive,,,other,modify_coin,coin_rate=-10%,persistent,medium,대상은 앞 구절의 아군 필드 모투
+X07282,2,광폭화 : 상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가,on_status_start,status=광폭화,,self,modify_stats,ap=+(kill+2);hp=+(kill+2),n_turns:2,medium,상태 정의의 성장식. 갱신 시점·누적/재계산 방식은 원문만으로 확정 불가
+X07283,1,아군 필드위의 모투에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 모투로 특정됨
+X07283,2,코인-10%,passive,,,other,modify_coin,coin_rate=-10%,while_on_field,medium,대상은 앞 구절의 아군 필드 모투
 X07284,1,해당 유닛은 필드 소환시 불안정상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=불안정,n_turns:3,high,
-X07284,2,불안정 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.,on_status_start,status=불안정,,self,set_stats,ap=random(1..7);hp=random(1..7),persistent,medium,AP·HP 각각의 무작위 산출 방식 및 갱신 시점은 미확정
-X07285,1,아군 필드위의 플라잉피쉬에게 AP+1,passive,,,other,modify_stats,ap=+1,persistent,high,대상은 카드명 플라잉피쉬로 특정됨
-X07285,2,코인률+10%,passive,,,other,modify_coin,coin_rate=+10%,persistent,medium,대상은 앞 구절의 아군 필드 플라잉피쉬
+X07284,2,불안정 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.,on_status_start,status=불안정,,self,set_stats,ap=random(1..7);hp=random(1..7),n_turns:3,medium,AP·HP 각각의 무작위 산출 방식 및 갱신 시점은 미확정
+X07285,1,아군 필드위의 플라잉피쉬에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 플라잉피쉬로 특정됨
+X07285,2,코인률+10%,passive,,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 앞 구절의 아군 필드 플라잉피쉬
 X07286,1,"야수조련 : AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
-X07286,2,아군 필드위 포레스키퍼에게 AP+1,passive,,,other,modify_stats,ap=+1,persistent,high,대상은 카드명 포레스키퍼로 특정됨
-X07286,3,코인+10%,passive,,,other,modify_coin,coin_rate=+10%,persistent,medium,대상은 앞 구절의 아군 필드 포레스키퍼
+X07286,2,아군 필드위 포레스키퍼에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 포레스키퍼로 특정됨
+X07286,3,코인+10%,passive,,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 앞 구절의 아군 필드 포레스키퍼
 X07287,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대가 장비 또는 야수,,opponent,apply_status,status=중급 중독,n_turns:3,high,
 X07287,2,해당 유닛은 필드 소환시 중급중독상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=중급중독,n_turns:3,high,
-X07287,3,중급중독 : HP-3 효과,on_status_start,status=중급중독,,self,modify_stats,hp=-3,n_turns:1,medium,상태 정의에 따른 HP 감소. 반복 적용 시점은 미확정
+X07287,3,중급중독 : HP-3 효과,on_status_start,status=중급중독,,self,modify_stats,hp=-3,n_turns:3,medium,상태 정의에 따른 HP 감소. 반복 적용 시점은 미확정
 X07288,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이는 절댓값
 X07288,2,해당 유닛은 필드 소환시 고갈상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=고갈,n_turns:2,high,
 X07288,3,고갈 : 상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,status=고갈; 아이템 미착용,,self,destroy,,instant,high,
 X07289,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,n_turns:1,high,
-X07289,2,아군 필드 위 리틀웨이텝에게 AP+1,passive,,,other,modify_stats,ap=+1,persistent,high,대상은 카드명 리틀웨이텝으로 특정됨
-X07289,3,코인 +10%,passive,,,other,modify_coin,coin_rate=+10%,persistent,medium,대상은 앞 구절의 아군 필드 리틀웨이텝
-X07290,1,아군 필드위 트리콜리언에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,persistent,high,대상은 카드명 트리콜리언으로 특정됨
+X07289,2,아군 필드 위 리틀웨이텝에게 AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,high,대상은 카드명 리틀웨이텝으로 특정됨
+X07289,3,코인 +10%,passive,,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 앞 구절의 아군 필드 리틀웨이텝
+X07290,1,아군 필드위 트리콜리언에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 카드명 트리콜리언으로 특정됨
 X07291,1,해당 유닛은 필드 소환시 열사상태가 2턴간 부여됩니다.,on_summon,,,self,apply_status,status=열사,n_turns:2,high,
 X07291,2,열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,status=열사,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,유소울 선택 우선순위 및 유지비 처리 세부는 미확정
-X07292,1,아군 필드위 트릭스터에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,persistent,high,대상은 카드명 트릭스터로 특정됨
+X07292,1,아군 필드위 트릭스터에게 AP/HP+1 효과를 줍니다.,passive,,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 카드명 트릭스터로 특정됨
 X07293,1,"타임어택 / AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다.",on_attack,AP ≥ 1,,opponent,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,high,
 X07293,2,해당 유닛은 필드 소환시 정화상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=정화,n_turns:3,high,
 X07293,3,정화 : 상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체,on_status_end,status=정화,,self,transform_card,card=순수한영혼 유닛,instant,high,
@@ -34,9 +34,10 @@ X07294,2,소환시 히어로 상태 영구 부여 소환.,on_summon,,,self,apply
 X07294,3,"아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가.",on_soul_cost,생성 유소울이 해당 유닛과 동일 속성만,,self,modify_stats,공체=생성 유소울 수 구간별 증가(아래 원문 구간표),persistent,medium,
 X07294,4,"(1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가)",on_soul_cost,히어로 상태; 동일 속성 생성 유소울 수,,self,modify_stats,"1~5:ap=+1;6~10:hp=+1;11~15:ap=+1,hp=+1;16:ap=+1,dp=+1,hp=+1;17:ap=+2,dp=+1,hp=+1;18:ap=+2,dp=+2,hp=+1;19+:ap/dp/hp 단계 증가",persistent,medium,원문은 19 이후를 순차 증가한다고만 설명
 X07295,1,"자신 파괴시, 행동가능한 적군 필드의 아이템 미장착인 5레벨 이상 유닛1에게 대교의비파를 장착시킵니다.",on_destroy,행동 가능; 아이템 미장착; 레벨 ≥ 5,,other,equip_card,card=대교의비파,instant,high,적 필드의 조건 만족 유닛 1개. 세부 선택 순서는 미기재
-X07295,2,"대교 → 소교 : AP/HP+1, HC-1",passive,상성: 대교 → 소교,,other,modify_stats,ap=+1;hp=+1;HC=-1,persistent,low,AC/DC/HC/C 의미 미확정; 독립 행으로 원문 보존
-X07295,3,"소교 → 대교 : AP/HP+1, +10%",passive,상성: 소교 → 대교,,other,modify_stats,ap=+1;hp=+1,persistent,medium,대상은 대교. +10%의 종류·효과 대상은 원문만으로 불명확
-X07295,4,대교의춤부채 장착시 : AP/HP+1,passive,대교의춤부채 장착,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,원문 카드명은 대교의춤부채로 보존
+X07295,2,"대교 → 소교 : AP/HP+1, HC-1",passive,상성: 대교 → 소교,,other,other,HC-1,while_on_field,low,AC/DC/HC/C 의미 미확정; 원문 표기 보존
+X07295,3,소교 → 대교 : AP/HP+1,passive,상성: 소교 → 대교,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07295,4,+10%,passive,상성: 소교 → 대교,,other,other,+10%,while_on_field,low,수치의 종류·적용 대상이 원문만으로 불명확
+X07295,5,대교의비파 장착시 : AP/HP+1,passive,대교의춤부채 장착,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,원문 카드명은 대교의춤부채로 보존
 X07296,1,"예측공격 : AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 적 유닛 AP=0.",on_attack,AP ≥ 1; 자신의 AP와 적 AP의 홀짝 동일,,opponent,set_stats,ap=0,n_turns:1,high,
 X07296,2,소환시 히어로 상태 영구 부여 소환.,on_summon,,,self,apply_status,status=히어로,permanent,high,
 X07296,3,"아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가.",on_soul_cost,생성 유소울이 해당 유닛과 동일 속성만,,self,modify_stats,공체=생성 유소울 수 구간별 증가(아래 원문 구간표),persistent,medium,
