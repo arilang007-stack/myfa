@@ -8462,3 +8462,30 @@ X06896,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 �
 X06897,2,반격받지 않는다.,on_attack,AP≥2,,self,no_counterattack,,this_attack,high,포인트블랭크
 X06898,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
 X06898,3,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",on_equip,머미스틱 장착,,self,modify_stats,ap=+1;hp=+2,while_equipped,high,상성 아이템 장착 효과; 원문 오탈자 '장학'
+X06901,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP≥1,,opponent,set_stats,dp=0,n_turns:1,high,방패파괴
+X06902,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06903,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06903,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06904,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP≥1;상대가 야수;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압
+X06905,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X06905,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격의 추가 데미지
+X06906,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP≥1;상대가 마법;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압
+X06907,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06907,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06908,1,"HP+2, 코인확률 -10%.",passive,상성카드=조커카드,,self,modify_stats,hp=+2;coin_rate=-10%,while_on_field,high,상성효과
+X06909,1,스타시커A -> 메니암 : HP+1.,passive,상성카드=스타시커A,,self,modify_stats,hp=+1,while_on_field,high,스타시커A 방향 상성효과
+X06910,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06910,2,"세인트라이저 → 추기경N : AP/HP+2,",passive,상성카드=추기경N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,세인트라이저 방향 상성효과
+X06911,1,"AP1이상으로 공격시, 적 유닛이 kill 보유 유닛이면 AP,DP=0 만든 후 핸드로 이동.",on_attack,AP≥1;상대가 kill 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,정의의심; 이동 효과와 분리
+X06911,2,"AP,DP=0 만든 후 핸드로 이동.",on_attack,AP≥1;상대가 kill 보유 유닛,,opponent,move_card,destination=enemy_hand,instant,high,정의의심; 핸드 이동
+X06913,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,돌진공격
+X06914,1,상성카드 : 빅터소드,passive,상성카드=빅터소드,,self,none,,,high,상성카드 정보만 있으며 효과 수치 없음
+X06915,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06915,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06916,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP≥1;상대가 야수;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압
+X06917,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X06917,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,,opponent,add_bonus_damage,감소한 HP,this_attack,high,광분공격의 추가 데미지
+X06918,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
+X06919,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06919,2,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용; HP 직접 공격
+X06919,3,"HP+2, 코인확률 -10%.",passive,상성카드=조커카드,,self,modify_stats,hp=+2;coin_rate=-10%,while_on_field,high,상성효과
