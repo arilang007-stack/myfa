@@ -157,5 +157,6 @@ X07039,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=
 X07039,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=플레임너클맨→파이어핏,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
 X07039,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
 X07040,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
-X07040,2,"HP-1, +10%의 효과를 줍니다",on_attack,AP≥1;DP에 막히지 않음,,opponent,other,hp=-1;percent=+10%,n_turns:1,low,원문 문장상 HP-1과 +10%가 함께 있으나 10%의 대상·효과 종류가 불명확. DP에 막힐 시 무효.
+X07040,2,HP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효 조건은 함께 적용.
+X07040,3,+10%의 효과를 줍니다,passive,상성유닛=계약의복수자,,other,other,percent=+10%,while_on_field,low,상성효과. 10%의 적용 대상·종류가 원문에 명시되지 않음.
 X07040,3,계약의복수자에게 AP/HP+2,passive,상성유닛=계약의복수자,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어가 계약의복수자에게 주는 방향성 상성.
