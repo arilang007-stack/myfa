@@ -46,7 +46,7 @@ X07868,3,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군
 X07868,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
 X07868,5,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
 X07868,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
-X07868,7,10개 : 코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07868,7,"10개 : C+2, 코인확률+5%",passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
 X07868,8,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 단계표.
 X07868,9,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 단계표.
 X07868,10,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
@@ -74,7 +74,7 @@ X07871,3,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군
 X07871,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
 X07871,5,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
 X07871,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
-X07871,7,10개 : 코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07871,7,"10개 : C+2, 코인확률+5%",passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
 X07871,8,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 단계표.
 X07871,9,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 단계표.
 X07871,10,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
@@ -91,6 +91,6 @@ X07876,1,방어시 적군 유닛 이름수가 자신의 DP가 된다,on_defend,,
 X07877,1,AP1 이상으로 공격시 모든 필드 빈공간만큼 적군 다음 위치부터의 유닛 DP감소,on_attack,AP ≥ 1,,other,modify_stats,dp=-(전체 필드 빈공간 수),n_turns:1,medium,적 필드 다음 위치부터 후속 유닛들 대상. 다수 유닛 범위가 enum에 없어 other.
 X07878,1,아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다,on_attack,,,self,set_attack_power,attack_power=AP+아군·적군 준비턴 잔여 무소울 합,this_attack,medium,솔카운터.
 X07879,1,"적군 1 파괴시, 아군 소각장 카드 4장 소각",on_kill,적 유닛 파괴,,ally_discard_pile,discard_card,count=4,instant,high,어둠의부름. 아군 소각장 카드 4장.
-X07879,2,아군 다음 위치에 마왕의홀을 착용한 암흑광신도 또는 다크템플러 카드 1을 소환,on_kill,적 유닛 파괴; 소각장 카드 4장 소각 완료,,next_ally_field_unit,create_card,card=암흑광신도 또는 다크템플러;equip=마왕의홀;type=unit,instant,medium,두 유닛 중 선택/결정 규칙은 원문에 없어 선택 방식 미확정.
+X07879,2,아군 다음 위치 에 마왕의홀을 착용한 암흑광신도 또는 다크템플러 카드 1을 소환,on_kill,적 유닛 파괴; 소각장 카드 4장 소각 완료,,next_ally_field_unit,create_card,card=암흑광신도 또는 다크템플러;equip=마왕의홀;type=unit,instant,medium,두 유닛 중 선택/결정 규칙은 원문에 없어 선택 방식 미확정.
 X07880,1,자신을 파괴시킨 적군1 파괴,on_destroy,자신을 파괴한 적 유닛 존재,,opponent,destroy,,instant,high,블러드스윕.
 X07880,2,아군 백필드 지형 1 파괴,on_destroy,,,ally_backfield_terrain,destroy,,instant,high,블러드스윕.
