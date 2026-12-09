@@ -3312,3 +3312,13 @@
 - 필수 검사: 12열; ID 20/20·누락/범위 밖 0; enum 0; duration 0; source_span 불일치 0; 전체 원문 복사 0·중복 span 0·중복 키 0; other/unknown 9/93, AC/DC/HC/C 사용자 승인 예외 9행 제외 미확정 other/unknown 0/93.
 - X07404–X07410 트랜지션 상태·핸드 수별 공격기술·특수기술을 분리. AC/DC/HC/C 부가효과 별도 low/other 행 보존.
 - 상세 감사 data/effects/audit_X07401_X07420_round1.md. Master 미통합. 다음: X07381–X07480 전체 의미 재검수 및 Master 정합.
+
+
+## X07381–X07480 전체 재검수·Master 통합 (2026-12-09)
+- 승인 범위 100/100 IDs. 통합 결과 data/effects/result_X07381_X07480.csv: 291행; high 70, medium 192, low 29.
+- 8개 검사: 12열 통과; ID 누락/범위 밖 0; enum 0; duration 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 0; other/unknown 29/291.
+- X07387–X07393 제물상태 카드 종류별 분기, X07425–X07427 속성별 매핑/추가 생성 효과, 소울 변환, 직접 HP 공격·추가 데미지 분리, X07477–X07480 상성 부가효과를 원문 기준으로 보완.
+- Master 통합 전 9044행, 신규 high 70, 충돌 0, 완전 중복 0. 통합 후 9114행.
+- medium/low 221행은 정식 Master에 미반영.
+- 상세 감사 data/effects/audit_X07381_X07480_recheck_20261209.md. 결과 CSV·Master 저장 및 재조회 검증 진행.
+- 승인 범위 완료. 다음 시작 후보 X07481; 새 범위 승인 전에는 시작하지 않음.
