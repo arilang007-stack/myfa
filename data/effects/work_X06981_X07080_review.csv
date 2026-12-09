@@ -57,7 +57,7 @@ X07004,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성�
 X07004,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여전사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,방향성 상성. 초보여전사가 있을 때 커리안이 받는 효과.
 X07005,2,"커리안 → 초보여전사 : HP+1, AC-1",passive,상성유닛=커리안,,other,modify_stats,hp=+1;AC=-1,while_on_field,low,방향성 상성. 대상은 초보여전사. AC 의미 미확정.
-X07006,1,상대에게 자신의 AP에 DP를 더해 공격,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격. 원문은 '상대를 공격시 자신의 AP에 DP를 더해 공격'.
+X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격. 원문은 '상대를 공격시 자신의 AP에 DP를 더해 공격'.
 X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과.
 X07006,3,HC+1,passive,상성유닛=브로큰노움N,,self,other,HC=+1,while_on_field,low,HC의 정확한 의미 미확정.
 X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.
@@ -70,35 +70,34 @@ X07008,2,"템플러의갑주를 장착하면, HP+1 효과를 받습니다",on_eq
 X07009,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=견습천사→선샤인레이디→세라핌,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07009,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07010,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
-X07010,2,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07010,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07010,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07010,4,DP/HP+1,passive,상성카드=악령의악보,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과.
 X07010,5,HC-1,passive,상성카드=악령의악보,,self,other,HC=-1,while_on_field,low,HC의 정확한 의미 미확정.
 X07011,1,AP/DP/HP +1,passive,상성유닛=페이널,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,페이널→퓨리코볼드 방향의 효과.
 X07011,2,DC-1,passive,상성유닛=퓨리코볼드,,other,other,DC=-1,while_on_field,low,퓨리코볼드→페이널 방향의 DC 의미 미확정.
 X07011,3,AP +1,passive,상성유닛=퓨리코볼드,,other,modify_stats,ap=+1,while_on_field,medium,퓨리코볼드→페이널 방향의 효과.
-X07011,4,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07011,4,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07011,5,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07012,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
 X07012,2,얼음단검(HC+1),passive,상성카드=얼음단검,,self,other,HC=+1,while_on_field,low,상성 카드에 붙은 HC+1의 엔진 의미 미확정.
-X07012,3,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07012,3,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07012,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07013,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
-X07013,2,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07013,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07013,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07014,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP≥1;적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
 X07014,2,성문장식(AC+1 10%),passive,상성카드=성문장식,,self,other,AC=+1;percent=10%,while_on_field,low,AC 및 10%의 구체적인 적용 대상·의미가 불명확.
-X07014,3,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07014,3,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07014,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07015,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스. 공격력 산식으로 처리.
-X07015,2,"3차 강화 카드는 만능능력 유닛입니다. 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07015,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
 X07015,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
 X07016,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
 X07016,2,필드에 욕망의군주가 있으면 C-1,passive,아군 필드에 욕망의군주,,self,other,C=-1,while_on_field,low,C의 정확한 의미 미확정.
 X07016,3,탐욕의갑옷 장착시 HP+1,on_equip,아이템=탐욕의갑옷,,self,modify_stats,hp=+1,while_equipped,high,상성효과.
 X07017,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP≥1,,opponent,pierce_dp,,this_attack,high,관통공격.
-X07017,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=스컬수습병→투헤드스켈톤→스컬소드키퍼,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
-X07017,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
+X07017,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07018,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=레도루→카시아→프엠시카,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07019,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=식인어류→킬러훼일→호러샤크,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07019,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
