@@ -31,7 +31,7 @@ X07946,2,아군 핸드카드를 레드레이지로 교체,activated,,자신 속�
 X07946,3,화염무구전사 → 이블워리어S : AP/HP+2,passive,상성 방향=화염무구전사 → 이블워리어S,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
 X07946,4,"이블워리어S → 화염무구전사 : AP+1, HP+2",passive,상성 방향=이블워리어S → 화염무구전사,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,
 X07947,1,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_defend,상대 유닛이 상태 보유,,self,reduce_damage_taken,damage=-2,this_attack,high,환상압도.
-X07947,2,HP+1,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07947,2,블루워리어 → 아이스엑서 : AP/HP+2,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
 X07947,3,HP+1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_stats,hp=+1,while_on_field,medium,
 X07947,4,"아이스엑서 → 블루워리어 : C-1, HP+1",passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_coin,coin=-1,while_on_field,medium,
 X07948,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
