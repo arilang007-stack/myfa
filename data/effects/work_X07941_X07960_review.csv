@@ -27,12 +27,12 @@ X07944,5,자신을 제외한 훈련상태를 가진 아군 유닛들은 아군 �
 X07945,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포.
 X07945,2,아군 핸드카드1을 소울콜링 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=소울콜링;type=magic,instant,high,섀도우오라.
 X07946,1,AP 1 이상으로 공격시 상대에게 준 데미지의 50%를 자신의 HP에 더한다,on_attack,AP ≥ 1,,self,modify_stats,hp=+(상대에게 준 피해×0.5),this_attack,medium,흡혈공격. 반올림 방식은 원문에 없어 별도 추정하지 않음.
-X07946,2,아군 핸드카드1을 레드레이지 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=레드레이지;type=magic,instant,high,섀도우오라.
+X07946,2,아군 핸드카드를 레드레이지로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=레드레이지;type=magic,instant,high,섀도우오라.
 X07946,3,화염무구전사 → 이블워리어S : AP/HP+2,passive,상성 방향=화염무구전사 → 이블워리어S,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
 X07946,4,"이블워리어S → 화염무구전사 : AP+1, HP+2",passive,상성 방향=이블워리어S → 화염무구전사,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,
 X07947,1,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_defend,상대 유닛이 상태 보유,,self,reduce_damage_taken,damage=-2,this_attack,high,환상압도.
-X07947,2,블루워리어 → 아이스엑서 : AP/HP+2,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
-X07947,3,아이스엑서 → 블루워리어 : HP+1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_stats,hp=+1,while_on_field,medium,
+X07947,2,HP+1,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07947,3,HP+1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_stats,hp=+1,while_on_field,medium,
 X07947,4,"아이스엑서 → 블루워리어 : C-1, HP+1",passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_coin,coin=-1,while_on_field,medium,
 X07948,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
 X07948,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP 무시 직접공격.
@@ -51,7 +51,7 @@ X07952,2,가디스윈드 → 헤븐가이드 : AP/HP+2,passive,상성 방향=가
 X07952,3,헤븐가이드 → 가디스윈드 : HP+1,passive,상성 방향=헤븐가이드 → 가디스윈드,,self,modify_stats,hp=+1,while_on_field,medium,
 X07952,4,"헤븐가이드 → 가디스윈드 : HP+1, HC-1",passive,상성 방향=헤븐가이드 → 가디스윈드,,self,modify_coin,HC=-1,while_on_field,low,HC 원문 보조 수치 보존.
 X07953,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
-X07953,2,아군 핸드카드1을 도서전달 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=도서전달;type=magic,instant,high,섀도우오라.
+X07953,2,아군 핸드카드1을 도서전달 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=도서전달;type=magic,instant,high,섀도우오라.
 X07954,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 소속 아군 필드 유닛 수(자신 제외),this_attack,high,리더쉽어택.
 X07954,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
 X07954,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=섀도우위치;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
