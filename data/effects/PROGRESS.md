@@ -3405,3 +3405,9 @@
 - 원문 X07621–X07640 유닛 20/20 확인. 작업본 `data/effects/work_X07621_X07640_review.csv`: 45행, high 37 / medium 7 / low 1.
 - 필수 8개 검사 통과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 오류 0; other/unknown 1/45=2.22%.
 - 상세 감사: `data/effects/audit_X07621_X07640_round1.md`. Master 미통합. 다음 내부 구간 X07641–X07660.
+
+
+## X07641–X07660 신규 분류 1차 작업 (2026-12-09)
+- 원문 X07641–X07660 유닛 20/20 확인. 작업본 `data/effects/work_X07641_X07660_review.csv`: 64행, high 49 / medium 15 / low 0.
+- 필수 8개 검사 통과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 오류 0; other/unknown 0/64.
+- 상세 감사: `data/effects/audit_X07641_X07660_round1.md`. Master 미통합. 다음 내부 구간 X07661–X07680.
