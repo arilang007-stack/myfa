@@ -103,3 +103,59 @@ X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,,n
 X07020,2,AP+3,passive,상성카드=래빗시프,,self,modify_stats,ap=+3,while_on_field,high,상성효과.
 X07020,3,HP+1,passive,상성카드=래빗시프,,self,modify_stats,hp=+1,while_on_field,high,상성효과.
 X07020,4,-10%,passive,상성카드=래빗시프,,self,other,percent=-10%,while_on_field,low,원문에 퍼센트 수치만 있어 코인 확률 등 적용 대상이 불명확.
+X07021,1,자신 AP가 마주보는 적 1의 AP보다 높으면 자신 AP +3,on_attack,AP≥1;자신 AP>마주보는 적 1 AP,,self,modify_stats,ap=+3,this_attack,medium,"제압공격. 공격 중 AP 증가로 해석하되, 공격력 산식의 세부 엔진 처리는 미확정."
+X07022,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도.
+X07022,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=리틀프로그→프로그파이터→베테랑프로그,instant,medium,성장유닛. 정확한 3턴 카운트 기준 시점은 미확정.
+X07022,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07023,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=카이너→위자드→베테랑위자드,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
+X07023,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07024,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07024,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=카르난→세비지→레프가임,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
+X07024,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07025,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=천공수련검사→천상의검사→발탄,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
+X07025,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07026,1,"적 1파괴시, 적 핸드 아이템 미착용 유닛 1에게 조건에 따른 보석 아이템 장착",on_kill,적 핸드 대상은 아이템 미착용 유닛,,enemy_hand_unit_one,equip_card,item=레벨별 보석;Lv1=토파즈;Lv2=사파이어;Lv3-4=에메랄드;Lv5-6=루비;Lv7+=다이아몬드,instant,medium,쥬엘샷. 적 핸드 유닛 선택 기준 및 대상이 여러 명일 때 선택 순서는 미확정.
+X07026,2,자신 파괴시 적군 필드 아이템 착용 유닛은 모두 파괴된다,on_destroy,,,all_enemies,destroy,condition=아이템 착용 유닛,instant,high,리턴밸류.
+X07026,3,시엔에게 AP/DP/HP+1의 효과를 주고,passive,상성유닛=시엔,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,시온이 시엔에게 주는 방향성 상성 효과.
+X07026,4,시엔으로부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=시엔,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,시온이 시엔으로부터 받는 방향성 상성 효과.
+X07027,1,공격한 유닛 AP의 절반으로(올림) 데미지를 입고,on_damaged,,,self,deal_damage,damage=ceil(공격한 유닛 AP/2),instant,medium,더블디펜스. 받는 피해 산식은 명시됐으나 기존 피해와의 적용 순서 세부는 미확정.
+X07027,2,남은 데미지를 아군 다음 유닛에게 전달,on_damaged,,,next_ally_field_unit,deal_damage,damage=남은 데미지,instant,medium,더블디펜스. 앞 대상이 받은 절반 피해 이후 잔여량 전달.
+X07027,3,DP+2,passive,상성카드=의뢰인,,self,modify_stats,dp=+2,while_on_field,high,상성효과.
+X07028,1,상대는 DP-1,on_attack,AP≥1,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효라는 조건이 뒤 구절에 명시됨.
+X07028,2,HP-1(DP에 막힐 시 무효),on_attack,AP≥1;DP에 막힐 시 무효,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격.
+X07028,3,AP/HP+1,passive,상성카드=코모두스,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
+X07029,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP≥1;상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,무기봉쇄.
+X07029,2,필드에 캡틴잭이 있으면 AC+1,passive,아군 필드에 캡틴잭,,self,other,AC=+1,while_on_field,low,AC의 정확한 엔진 의미 미확정.
+X07029,3,코인확률 +15% 효과를 받고,passive,아군 필드에 캡틴잭,,self,modify_coin,coin_rate=+15%,while_on_field,high,상성효과.
+X07029,4,차가운단검을 장착하면 DP+1 효과를 받습니다,on_equip,아이템=차가운단검,,self,modify_stats,dp=+1,while_equipped,high,상성 아이템 장착 효과.
+X07030,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,ap=-ceil(자신 AP/2),this_attack,medium,공격이용. 감소량 산식의 기준은 자신의 AP.
+X07030,2,감소된 수치만큼 추가 공격 데미지,on_attack,,,opponent,add_bonus_damage,ceil(자신 AP/2),this_attack,medium,공격이용. 감소한 AP와 같은 양의 추가 데미지.
+X07030,3,공격코인 -가 +코인으로 변경,passive,상성카드=플리퍼,,self,flip_symbol,attack_coin=-→+,while_on_field,medium,상성효과. 공격 코인 기호 전환.
+X07031,1,공격한 유닛 AP의 절반으로(올림) 데미지를 입고,on_damaged,,,self,deal_damage,damage=ceil(공격한 유닛 AP/2),instant,medium,더블디펜스. 받는 피해 산식 및 적용 순서 세부는 미확정.
+X07031,2,남은 데미지를 아군 다음 유닛에게 전달,on_damaged,,,next_ally_field_unit,deal_damage,damage=남은 데미지,instant,medium,더블디펜스. 잔여 피해 전달.
+X07031,3,생명의열매를 장착하면 HP+1 효과를 받습니다,on_equip,아이템=생명의열매,,self,modify_stats,hp=+1,while_equipped,high,상성 아이템 장착 효과.
+X07032,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,ap=-ceil(자신 AP/2),this_attack,medium,공격이용.
+X07032,2,감소된 수치만큼 추가 공격 데미지,on_attack,,,opponent,add_bonus_damage,ceil(자신 AP/2),this_attack,medium,공격이용.
+X07032,3,린 →자크더애로우 : AP/HP+1,passive,상성유닛=린,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,린이 있을 때 자크더애로우가 받는 방향성 상성.
+X07032,4,자크더애로우 → 린 : 서먼애로우 기술 부여,passive,상성유닛=자크더애로우,,other,grant_skill,skill=서먼애로우,while_on_field,medium,자크더애로우가 린에게 부여하는 방향성 상성.
+X07033,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
+X07033,2,"프림니어 → 영주N : AP/HP+2, DP+1",passive,상성유닛=영주N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,프림니어가 영주N에게 주는 방향성 상성.
+X07034,1,공격한 유닛 AP의 절반으로(올림) 데미지를 입고,on_damaged,,,self,deal_damage,damage=ceil(공격한 유닛 AP/2),instant,medium,더블디펜스.
+X07034,2,남은 데미지를 아군 다음 유닛에게 전달,on_damaged,,,next_ally_field_unit,deal_damage,damage=남은 데미지,instant,medium,더블디펜스. 잔여 피해 전달.
+X07035,1,C+2,passive,상성카드=앤트이터킹,,self,other,C=+2,while_on_field,low,C의 정확한 의미 미확정.
+X07035,2,코인확률+10%,passive,상성카드=앤트이터킹,,self,modify_coin,coin_rate=+10%,while_on_field,high,상성효과.
+X07036,1,"AP 1이상으로 공격시, 랜덤한 공격특수능력으로 변화하여 공격한다",on_attack,AP≥1,,self,replace_skill,skill=random_attack_special_ability,this_attack,medium,스킬마스터리. 랜덤 후보 목록 및 재선정 방식 미확정.
+X07036,2,AP+2,passive,상성카드=마스터링,,self,modify_stats,ap=+2,while_on_field,high,상성효과.
+X07037,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,저주공격.
+X07037,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=애저호든→미궁의악령,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
+X07037,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07038,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07038,2,"말렉의마녀에게 AP+1, HP+2",passive,상성유닛=말렉의마녀,,other,modify_stats,ap=+1;hp=+2,while_on_field,medium,데스위치가 말렉의마녀에게 주는 방향성 상성.
+X07038,3,5%효과를 주고,passive,상성유닛=말렉의마녀,,other,other,percent=+5%,while_on_field,low,5%의 적용 대상이 원문에 명시되지 않음.
+X07038,4,말렉의마녀로부터 AP/DP/HP+1효과를 받습니다,passive,상성유닛=말렉의마녀,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,말렉의마녀로부터 받는 방향성 상성.
+X07039,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP≥1;상대가 장비;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,무기제압.
+X07039,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=플레임너클맨→파이어핏,instant,medium,정확한 3턴 카운트 기준 시점은 미확정.
+X07039,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
+X07040,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
+X07040,2,"HP-1, +10%의 효과를 줍니다",on_attack,AP≥1;DP에 막히지 않음,,opponent,other,hp=-1;percent=+10%,n_turns:1,low,원문 문장상 HP-1과 +10%가 함께 있으나 10%의 대상·효과 종류가 불명확. DP에 막힐 시 무효.
+X07040,3,계약의복수자에게 AP/HP+2,passive,상성유닛=계약의복수자,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어가 계약의복수자에게 주는 방향성 상성.
