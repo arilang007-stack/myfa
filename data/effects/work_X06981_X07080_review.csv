@@ -49,18 +49,15 @@ X07001,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성�
 X07001,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07002,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여",on_attack,AP≥1;상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
 X07002,2,중급중독상태 : HP -3 효과,on_status_start,,,self,modify_stats,hp=-3,n_turns:3,low,중독 상태의 HP 감소 적용 주기(즉시/턴별)와 대상 적용 시점은 원문만으로 불명확.
-X07003,1,AP+2,passive,상성카드=래빗마담,,self,modify_stats,ap=+2,while_on_field,high,상성효과.
-X07003,2,AC+2,passive,상성카드=래빗마담,,self,other,AC=+2,while_on_field,low,AC의 정확한 효과 의미가 미확정.
+X07003,1,AP+2,passive,상성카드=래빗마담,,self,modify_stats,ap=+2,while_on_field,high,상성효과. AC+2도 원문에 있으나 AC의 의미 미확정으로 구조화 보류.
 X07004,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=방랑검사→마물사냥꾼→히어로,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07004,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여전사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,방향성 상성. 초보여전사가 있을 때 커리안이 받는 효과.
 X07005,2,"커리안 → 초보여전사 : HP+1, AC-1",passive,상성유닛=커리안,,other,modify_stats,hp=+1;AC=-1,while_on_field,low,방향성 상성. 대상은 초보여전사. AC 의미 미확정.
 X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격. 원문은 '상대를 공격시 자신의 AP에 DP를 더해 공격'.
-X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과.
-X07006,3,HC+1,passive,상성유닛=브로큰노움N,,self,other,HC=+1,while_on_field,low,HC의 정확한 의미 미확정.
+X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과. HC+1도 함께 있으나 HC 의미 미확정으로 구조화 보류.
 X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.
-X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 대상은 브로큰노움N.
-X07006,6,C+1,passive,상성유닛=키레,,other,other,C=+1,while_on_field,low,C의 정확한 의미 미확정.
+X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 대상은 브로큰노움N. C+1도 함께 있으나 C 의미 미확정으로 구조화 보류.
 X07007,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=바위벌레유충→템펠비스트→록바르,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07007,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
