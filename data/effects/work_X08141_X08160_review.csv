@@ -1,39 +1,39 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X0800041,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800041,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800041,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800041,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800041,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800042,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800042,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800042,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800042,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800042,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800043,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800043,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800043,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800043,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800043,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800044,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800044,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800044,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800044,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800044,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800045,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800045,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800045,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800045,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800045,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800046,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800046,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800046,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800046,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800046,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800047,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
-X0800047,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800047,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800047,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X0800047,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08141,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08141,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08141,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08141,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08141,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08142,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08142,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08142,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08142,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08142,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08143,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08143,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08143,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08143,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08143,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08144,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08144,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08144,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08144,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08144,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08145,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08145,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08145,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08145,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08145,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08146,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08146,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08146,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08146,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08146,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08147,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08147,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08147,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08147,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
+X08147,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08148,1,흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격
 X08148,2,소환시 블리츠 상태 1턴 부여,on_summon,,,self,apply_status,status=블리츠,n_turns:1,high,소환 후 즉시 해제되는 블리츠 상태
 X08148,3,블리츠 상태 : 소환시 핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_status_start,status=블리츠; 핸드 유닛 속성=자신 속성; 유닛 레벨 ≤ 자신 레벨,,last_ally_field_unit,create_card,source=아군 핸드의 조건 만족 유닛 1;destination=아군 필드 맨 뒤;action=available,instant,medium,블리츠 상태 발동; 맨 뒤에 행동 가능으로 소환
