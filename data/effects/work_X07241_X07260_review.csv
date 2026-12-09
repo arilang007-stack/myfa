@@ -1,0 +1,45 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07241,1,공격시 자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,ap=-(자신AP/2 올림),this_attack,high,공격이용
+X07241,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,ap=+(상대 AP 감소량),this_attack,high,공격이용
+X07241,3,AP/HP+1,passive,,,opponent,modify_stats,ap=+1;hp=+1,while_on_field,medium,스톤맨 → 어스홀더N
+X07241,4,C+1,passive,,,opponent,other,C=+1,while_on_field,low,C 엔진 의미 미확정
+X07241,5,AP/HP+2,passive,,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,어스홀더N → 스톤맨
+X07242,1,"AP 1이상 공격시 자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,"ap=+1;hp=+1;exclude=self;zones=hand,field",n_turns:1,medium,밴딩어택; 아군 핸드·필드의 같은 종족 유닛
+X07242,2,다른 랜덤한 유닛으로 변경되지 않고 항상 컨트롤러 유닛 본래의 능력으로 덱에 구성됩니다,passive,,,own_player,deck_rule,card=컨트롤러 본래 카드;exclude=random_transform,permanent,high,에카마엘 유닛 덱 구성 규칙
+X07243,1,"적 1파괴시, 자신 HP +2",on_kill,적 1 파괴시,,self,modify_stats,hp=+2,n_turns:1,high,시체먹기
+X07243,2,AP/HP +1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 아시타
+X07243,3,C-10%,passive,,,self,other,C=-10%,while_on_field,low,C 및 퍼센트 의미 미확정
+X07244,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,this_attack,medium,화염공격; DP에 막히면 효과 무효
+X07244,2,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,medium,상성효과; 플레임와이엄
+X07245,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07245,2,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 머메레이디
+X07246,1,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 치와
+X07247,1,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 알파
+X07248,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,this_attack,high,석화공격
+X07248,2,AP/DP+1,passive,,,self,modify_stats,ap=+1;dp=+1,while_on_field,medium,상성효과; 민티카
+X07249,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X07249,2,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 불길한예언자
+X07250,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 교체 카드 목록은 원문에 열거
+X07250,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 속임수의반지
+X07251,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07251,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 트리플스피어
+X07252,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07252,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 지혜의투구
+X07253,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07253,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 플로라의반지
+X07254,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07254,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 유리가면
+X07255,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07255,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 대지의건틀렛
+X07256,1,AP 1이상 공격시 상대가 자신 레벨 이상의 유닛이면 해당 속성 지정된 1레벨 유닛으로 교체,on_attack,AP ≥ 1; 상대 레벨 ≥ 자신 레벨,,opponent,transform_card,card=해당 속성 지정 1레벨 유닛,instant,medium,포밍트랜스; 속성별 카드 목록 동일
+X07256,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 영광의망토
+X07257,1,AP 1이상 공격시 아군 핸드 1번 슬롯의 카드는 해당 속성의 지정된 아이템 카드로 교체된다,on_attack,AP ≥ 1,,ally_hand_card_one,transform_card,card=속성별 지정 아이템;slot=1,instant,medium,트레져헌팅; 속성별 아이템 목록은 원문에 열거
+X07257,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 일곱 아이템 모두와 상성
+X07258,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은 종족 아군 유닛 수,this_attack,medium,트라이브어택
+X07258,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",passive,에카마엘 지형 수 홀수/짝수,,self,modify_stats,odd=ap+1;even=hp+1,while_on_field,medium,에카마엘상태; 지형 수 기준
+X07258,3,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;exclude=self;same_race=true,while_on_field,medium,트라이브오라
+X07259,1,"AP1 이상으로 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
+X07259,2,소환시 히어로 상태가 영구히 부여되어 소환됩니다,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명 별도
+X07259,3,"아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가",on_status_start,히어로 상태; 생성 유소울이 모두 동일 속성,,self,modify_stats,유소울 수 구간별 AP/HP 증가; 16 이상은 원문 상세 규칙 참조,permanent,medium,히어로 상태 설명: 1~5 AP+1; 6~10 HP+1; 11~15 AP/HP+1; 이후 단계별 증가
+X07260,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07260,2,"합격돋보기를 장착하면, HP+2 효과를 받습니다",passive,합격돋보기 장착,,equipped_unit,modify_stats,hp=+2,while_equipped,high,상성효과; 아이템 장착 효과
