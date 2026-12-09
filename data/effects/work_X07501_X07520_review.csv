@@ -40,3 +40,136 @@ X07517,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP
 X07518,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07519,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07520,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07503,5,"안데빌의마녀 → 쥬니스 : AP+1, HP+2",passive,상성 카드=안데빌의마녀,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07503,6,안데빌의마녀 → 쥬니스 : AC+1,passive,상성 카드=안데빌의마녀,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07503,7,쥬니스 → 안데빌의마녀 : AP+2,passive,상성 카드=안데빌의마녀,,self,modify_stats,ap=+2,while_on_field,medium,상성 부가 수치
+X07503,8,쥬니스 → 안데빌의마녀 : HC-2,passive,상성 카드=안데빌의마녀,,self,modify_coin,HC=-2,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07503,9,네블리 → 쥬니스 : AP/HP+2,passive,상성 카드=네블리,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07503,10,네블리 → 쥬니스 : HC-1,passive,상성 카드=네블리,,self,modify_coin,HC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07503,11,드롭퍼 장착시 : AP/DP/HP+1,passive,아이템=드롭퍼,,equipped_unit,modify_stats,ap;dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07503,12,드롭퍼 장착시 : HC-1,passive,아이템=드롭퍼,,equipped_unit,modify_coin,HC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07503,13,오드아이볼 장착시 : AP/HP+2,passive,아이템=오드아이볼,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07504,5,"블러드위치 → 에린 : AP+1, HP+2",passive,상성 카드=블러드위치,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07504,6,블러드위치 → 에린 : DC-1,passive,상성 카드=블러드위치,,self,modify_coin,DC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07504,7,에린 → 블러드위치 : DP/HP+1,passive,상성 카드=블러드위치,,self,modify_stats,dp;hp=+1,while_on_field,medium,상성 부가 수치
+X07504,8,에린 → 블러드위치 : AC+1,passive,상성 카드=블러드위치,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07504,9,스렌 → 에린 : AP/HP+2,passive,상성 카드=스렌,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07504,10,스렌 → 에린 : AC+1,passive,상성 카드=스렌,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07504,11,석류석목걸이 장착시 : AP/HP+2,passive,아이템=석류석목걸이,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07504,12,"꽃신 장착시 : AP+1, HP+2",passive,아이템=꽃신,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07504,13,꽃신 장착시 : DC-1,passive,아이템=꽃신,,equipped_unit,modify_coin,DC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07505,5,"카를로뮤 → 그레이엄 : DP+1, HP+1",passive,상성 카드=카를로뮤,,self,modify_stats,dp=+1;hp=+1,while_on_field,medium,상성 부가 수치
+X07505,6,카를로뮤 → 그레이엄 : AC-2,passive,상성 카드=카를로뮤,,self,modify_coin,AC=-2,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07505,7,그레이엄 → 카를로뮤 : AP/HP+1,passive,상성 카드=카를로뮤,,self,modify_stats,ap;hp=+1,while_on_field,medium,상성 부가 수치
+X07505,8,그레이엄 → 카를로뮤 : AC+1,passive,상성 카드=카를로뮤,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07505,9,"바다의예언자 → 그레이엄 : DP+1, HP+2",passive,상성 카드=바다의예언자,,self,modify_stats,dp=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07505,10,바다의예언자 → 그레이엄 : AC-1,passive,상성 카드=바다의예언자,,self,modify_coin,AC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07505,11,아쿠아쉴드 : HP+3,passive,아이템=아쿠아쉴드,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,상성 부가 수치
+X07505,12,아쿠아쉴드 : AC-1,passive,아이템=아쿠아쉴드,,equipped_unit,modify_coin,AC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07505,13,"선장모자 장착시 : DP+1, HP+2",passive,아이템=선장모자,,equipped_unit,modify_stats,dp=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07506,5,"래빗워리어 → 래빗시프 : AP+1, HP+2",passive,상성 카드=래빗워리어,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07506,6,래빗워리어 → 래빗시프 : -10%,passive,상성 카드=래빗워리어,,self,modify_coin,coin_rate=-10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07506,7,래빗시프 → 래빗워리어 : AP/DP+1,passive,상성 카드=래빗워리어,,self,modify_stats,ap;dp=+1,while_on_field,medium,상성 부가 수치
+X07506,8,래빗시프 → 래빗워리어 : C+1,passive,상성 카드=래빗워리어,,self,modify_coin,C=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07506,9,"폭스정찰병 → 래빗시프 : AP+3, HP+1",passive,상성 카드=폭스정찰병,,self,modify_stats,ap=+3;hp=+1,while_on_field,medium,상성 부가 수치
+X07506,10,폭스정찰병 → 래빗시프 : -10%,passive,상성 카드=폭스정찰병,,self,modify_coin,coin_rate=-10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07506,11,나무가면 장착시 : AP/HP+2,passive,아이템=나무가면,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07506,12,가시풀 장착시 : HP+3,passive,아이템=가시풀,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,상성 부가 수치
+X07506,13,가시풀 장착시 : AC-1,passive,아이템=가시풀,,equipped_unit,modify_coin,AC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07507,5,"어세신슈터 → 결혼준비단장 : AP+1, HP+2",passive,상성 카드=어세신슈터,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07507,6,어세신슈터 → 결혼준비단장 : DC-1,passive,상성 카드=어세신슈터,,self,modify_coin,DC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07507,7,결혼준비단장 → 어세신슈터 : AP+2,passive,상성 카드=어세신슈터,,self,modify_stats,ap=+2,while_on_field,medium,상성 부가 수치
+X07507,8,결혼준비단장 → 어세신슈터 : AC+1,passive,상성 카드=어세신슈터,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07507,9,성주의아들 → 결혼준비단장 : AP/HP+2,passive,상성 카드=성주의아들,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07507,10,성주의아들 → 결혼준비단장 : HC-1,passive,상성 카드=성주의아들,,self,modify_coin,HC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07507,11,방울종 장착시 : HP+3,passive,아이템=방울종,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,상성 부가 수치
+X07507,12,방울종 장착시 : HC-1,passive,아이템=방울종,,equipped_unit,modify_coin,HC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07507,13,워해머 장착시 : HP+3,passive,아이템=워해머,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,상성 부가 수치
+X07507,14,워해머 장착시 : DC-1,passive,아이템=워해머,,equipped_unit,modify_coin,DC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07508,5,아헬라 → 일격의승부사 : AP/HP+1,passive,상성 카드=아헬라,,self,modify_stats,ap;hp=+1,while_on_field,medium,상성 부가 수치
+X07508,6,일격의승부사 → 아헬라 : AP/HP+1,passive,상성 카드=아헬라,,self,modify_stats,ap;hp=+1,while_on_field,medium,상성 부가 수치
+X07508,7,비기의전수자 → 일격의승부사 : AP/HP+2,passive,상성 카드=비기의전수자,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07508,8,비기의전수자 → 일격의승부사 : +10%,passive,상성 카드=비기의전수자,,self,modify_coin,coin_rate=+10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07508,9,"여명의석상 장착시 : AP+1, HP+2",passive,아이템=여명의석상,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07508,10,여명의석상 장착시 : HC+1,passive,아이템=여명의석상,,equipped_unit,modify_coin,HC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07508,11,"록숄더 장착시 : AP+1, HP+2",passive,아이템=록숄더,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07508,12,록숄더 장착시 : AC+1,passive,아이템=록숄더,,equipped_unit,modify_coin,AC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07509,5,"샤이닝캣 → 예비신부 : AP+1, HP+2",passive,상성 카드=샤이닝캣,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07509,6,샤이닝캣 → 예비신부 : +10%,passive,상성 카드=샤이닝캣,,self,modify_coin,coin_rate=+10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07509,7,예비신부 → 샤이닝캣 : HP+3,passive,상성 카드=샤이닝캣,,self,modify_stats,hp=+3,while_on_field,medium,상성 부가 수치
+X07509,8,예비신부 → 샤이닝캣 : -10%,passive,상성 카드=샤이닝캣,,self,modify_coin,coin_rate=-10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07509,9,블래시드 → 예비신부 : HP+2,passive,상성 카드=블래시드,,self,modify_stats,hp=+2,while_on_field,medium,상성 부가 수치
+X07509,10,블래시드 → 예비신부 : AC+1,passive,상성 카드=블래시드,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07509,11,쳇바퀴 장착시 : DP/HP+1,passive,아이템=쳇바퀴,,equipped_unit,modify_stats,dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07509,12,쳇바퀴 장착시 : AC+1,passive,아이템=쳇바퀴,,equipped_unit,modify_coin,AC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07509,13,결혼예복 장착시 : AP/DP/HP+1,passive,아이템=결혼예복,,equipped_unit,modify_stats,ap;dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07509,14,결혼예복 장착시 : HC-1,passive,아이템=결혼예복,,equipped_unit,modify_coin,HC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07510,2,"반 → 불사의에브릭 : AP+2, HP+1",passive,상성 카드=반,,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,상성 부가 수치
+X07510,3,반 → 불사의에브릭 : AC+1,passive,상성 카드=반,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07510,4,불사의에브릭 → 반 : HP+2,passive,상성 카드=반,,self,modify_stats,hp=+2,while_on_field,medium,상성 부가 수치
+X07510,5,불사의에브릭 → 반 : HC-2,passive,상성 카드=반,,self,modify_coin,HC=-2,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07510,6,뱀파이어캣 → 불사의에브릭 : AP+3,passive,상성 카드=뱀파이어캣,,self,modify_stats,ap=+3,while_on_field,medium,상성 부가 수치
+X07510,7,뱀파이어캣 → 불사의에브릭 : HC-1,passive,상성 카드=뱀파이어캣,,self,modify_coin,HC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07510,8,이블바이블 장착시 : AP/HP+2,passive,아이템=이블바이블,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07510,9,"저주받은피 장착시 : AP+1, HP+2",passive,아이템=저주받은피,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07510,10,저주받은피 장착시 : HC-1,passive,아이템=저주받은피,,equipped_unit,modify_coin,HC=-1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07511,2,"디엠시카 → 불지옥의천사 : AP+2, HP+1",passive,상성 카드=디엠시카,,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,상성 부가 수치
+X07511,3,디엠시카 → 불지옥의천사 : DC-1,passive,상성 카드=디엠시카,,self,modify_coin,DC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07511,4,불지옥의천사 → 디엠시카 : AP/DP+1,passive,상성 카드=디엠시카,,self,modify_stats,ap;dp=+1,while_on_field,medium,상성 부가 수치
+X07511,5,불지옥의천사 → 디엠시카 : AC+1,passive,상성 카드=디엠시카,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07511,6,지옥의전령 → 불지옥의천사 : AP/HP+2,passive,상성 카드=지옥의전령,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07511,7,지옥의전령 → 불지옥의천사 : DC-1,passive,상성 카드=지옥의전령,,self,modify_coin,DC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07511,8,악마의날개 장착시 : DP/HP+1,passive,아이템=악마의날개,,equipped_unit,modify_stats,dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07511,9,악마의날개 장착시 : AC+2,passive,아이템=악마의날개,,equipped_unit,modify_coin,AC=+2,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07511,10,파이어티아라 장착시 : DP/HP+1,passive,아이템=파이어티아라,,equipped_unit,modify_stats,dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07511,11,파이어티아라 장착시 : HC+2,passive,아이템=파이어티아라,,equipped_unit,modify_coin,HC=+2,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07512,2,"별을읽는자 → 미지의검사 : AP+1, HP+2",passive,상성 카드=별을읽는자,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07512,3,별을읽는자 → 미지의검사 : AC+1,passive,상성 카드=별을읽는자,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07512,4,미지의검사 → 별을읽는자 : AP/DP/HP+1,passive,상성 카드=별을읽는자,,self,modify_stats,ap;dp;hp=+1,while_on_field,medium,상성 부가 수치
+X07512,5,블루워리어 → 미지의검사 : AP/HP+2,passive,상성 카드=블루워리어,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07512,6,블루워리어 → 미지의검사 : AC+1,passive,상성 카드=블루워리어,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07512,7,"스포어소드 장착시 : AP+2, HP+1",passive,아이템=스포어소드,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,medium,상성 부가 수치
+X07512,8,스포어소드 장착시 : AC+1,passive,아이템=스포어소드,,equipped_unit,modify_coin,AC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07512,9,"환상의망토 장착시 : DP+1, HP+2",passive,아이템=환상의망토,,equipped_unit,modify_stats,dp=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07512,10,환상의망토 장착시 : +10%,passive,아이템=환상의망토,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07513,2,위스퍼링엘프 → 숲의이단아 : DP/HP+1,passive,상성 카드=위스퍼링엘프,,self,modify_stats,dp;hp=+1,while_on_field,medium,상성 부가 수치
+X07513,3,위스퍼링엘프 → 숲의이단아 : AC-2,passive,상성 카드=위스퍼링엘프,,self,modify_coin,AC=-2,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07513,4,"숲의이단아 → 위스퍼링엘프 : AP+1, HP+2",passive,상성 카드=위스퍼링엘프,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07513,5,"리프커터 → 숲의이단아 : DP+1, HP+2",passive,상성 카드=리프커터,,self,modify_stats,dp=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07513,6,리프커터 → 숲의이단아 : AC-1,passive,상성 카드=리프커터,,self,modify_coin,AC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07513,7,숲의언약서 장착시 : DP+2,passive,아이템=숲의언약서,,equipped_unit,modify_stats,dp=+2,while_equipped,medium,상성 부가 수치
+X07513,8,숲의언약서 장착시 : AC-2,passive,아이템=숲의언약서,,equipped_unit,modify_coin,AC=-2,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07513,9,"포이즌나이프 장착시 : DP+1, HP+2",passive,아이템=포이즌나이프,,equipped_unit,modify_stats,dp=+1;hp=+2,while_equipped,medium,상성 부가 수치
+X07514,2,"마리그 → 배반의기사 : AP+1, HP+2",passive,상성 카드=마리그,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07514,3,마리그 → 배반의기사 : HC+1,passive,상성 카드=마리그,,self,modify_coin,HC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07514,4,"배반의기사 → 마리그 : AP+2, HP+1",passive,상성 카드=마리그,,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,상성 부가 수치
+X07514,5,배반의기사 → 마리그 : AC+1,passive,상성 카드=마리그,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07514,6,그리마 → 배반의기사 : AP/HP+2,passive,상성 카드=그리마,,self,modify_stats,ap;hp=+2,while_on_field,medium,상성 부가 수치
+X07514,7,님블레이피어 장착시 : HP+3,passive,아이템=님블레이피어,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,상성 부가 수치
+X07514,8,님블레이피어 장착시 : HC+1,passive,아이템=님블레이피어,,equipped_unit,modify_coin,HC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07514,9,미스릴갑옷 장착시 : AP/HP+2,passive,아이템=미스릴갑옷,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07515,2,아모이 → 왕가의조언자 : DP/HP+1,passive,상성 카드=아모이,,self,modify_stats,dp;hp=+1,while_on_field,medium,상성 부가 수치
+X07515,3,아모이 → 왕가의조언자 : HC-2,passive,상성 카드=아모이,,self,modify_coin,HC=-2,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07515,4,왕가의조언자 → 아모이 : AP+2,passive,상성 카드=아모이,,self,modify_stats,ap=+2,while_on_field,medium,상성 부가 수치
+X07515,5,왕가의조언자 → 아모이 : C+1,passive,상성 카드=아모이,,self,modify_coin,C=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07515,6,낙타기사단 → 왕가의조언자 : HP+3,passive,상성 카드=낙타기사단,,self,modify_stats,hp=+3,while_on_field,medium,상성 부가 수치
+X07515,7,낙타기사단 → 왕가의조언자 : DC-1,passive,상성 카드=낙타기사단,,self,modify_coin,DC=-1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07515,8,터번 장착시 : AP/HP+2,passive,아이템=터번,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07515,9,사막의예언석 장착시 : DP/HP+1,passive,아이템=사막의예언석,,equipped_unit,modify_stats,dp;hp=+1,while_equipped,medium,상성 부가 수치
+X07515,10,사막의예언석 장착시 : HC-2,passive,아이템=사막의예언석,,equipped_unit,modify_coin,HC=-2,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07516,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2",passive,상성 카드=수정유니콘,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,상성 부가 수치
+X07516,3,수정유니콘 → 장학생안젤라 : AC+1,passive,상성 카드=수정유니콘,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07516,4,장학생안젤라 → 수정유니콘 : HP+3,passive,상성 카드=수정유니콘,,self,modify_stats,hp=+3,while_on_field,medium,상성 부가 수치
+X07516,5,장학생안젤라 → 수정유니콘 : -10%,passive,상성 카드=수정유니콘,,self,modify_coin,coin_rate=-10%,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07516,6,"마리프 → 장학생안젤라 : AP+3, HP+1",passive,상성 카드=마리프,,self,modify_stats,ap=+3;hp=+1,while_on_field,medium,상성 부가 수치
+X07516,7,마리프 → 장학생안젤라 : AC+1,passive,상성 카드=마리프,,self,modify_coin,AC=+1,while_on_field,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07516,8,입학추천서 장착시 : AP+4,passive,아이템=입학추천서,,equipped_unit,modify_stats,ap=+4,while_equipped,medium,상성 부가 수치
+X07516,9,입학추천서 장착시 : AC+1,passive,아이템=입학추천서,,equipped_unit,modify_coin,AC=+1,while_equipped,medium,AC/DC/HC/C 약어의 세부 엔진 의미는 미확정; 원문 표기 보존
+X07516,10,천사의목걸이 장착시 : AP/HP+2,passive,아이템=천사의목걸이,,equipped_unit,modify_stats,ap;hp=+2,while_equipped,medium,상성 부가 수치
+X07510,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07511,12,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07512,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07513,10,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07514,10,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07515,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07516,11,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
