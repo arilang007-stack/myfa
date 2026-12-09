@@ -14,7 +14,8 @@ X07761,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드 동일 소�
 X07762,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,특수기술을 일반기술로 전환.
 X07762,2,"AP,HP+1",activated,섀도우펌핑 발동,○ ~ ○○○,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,섀도우펌핑. 원문은 비용 범위만 제시.
 X07762,3,페어리콜 or 정령의도움 ○○,activated,섀도우스킬 선택,○○,unknown,other,shadow_skill=페어리콜|정령의도움;selection=택1,instant,low,FAQ 참조 항목으로 스킬의 실제 효과·대상은 원문만으로 특정 불가.
-X07762,4,하급강화 or 생명회복 후 영구화,activated,섀도우쉬프트 선택,○○○,unknown,other,choice=하급강화|생명회복;duration=permanent,permanent,low,영구화되는 효과의 구체 내용·대상은 FAQ 근거가 없어 추정하지 않음.
+X07762,4,하급강화,activated,섀도우쉬프트 선택,○○○,unknown,apply_status,status=하급강화,permanent,low,섀도우쉬프트 선택지. 적용 대상은 FAQ 근거가 없어 unknown.
+X07762,5,생명회복 후 영구화,activated,섀도우쉬프트 선택,○○○,unknown,other,effect=생명회복;duration=permanent,permanent,low,생명회복량·대상은 FAQ 근거가 없어 미확정.
 X07763,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● +●,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존. 연속 사용 시 발동비용 1소울 증가. ● 확인 필요.
 X07763,2,유닛 1,activated,섀도우오라; 적 필드 유닛 1,●●●,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
 X07763,3,2,activated,섀도우오라; 적 필드 유닛 2,,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
