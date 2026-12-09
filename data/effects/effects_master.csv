@@ -8290,3 +8290,21 @@ X06684,2,상성카드 : 데몬의심장,activated,,,last_ally_field_unit,create_
 X06692,3,/ 코인증여 : 코인 수 +2,activated,앞선 대상 적 유닛,,slot_card,modify_level,level=1,permanent,high,
 X06693,3,☆ 상성효과 : AP/HP+1.,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,modify_level,level=1,permanent,high,
 X06700,1,상성카드 : 고블린토템,passive,,,self,none,,,high,상성카드 정보만 있으며 상성효과 수치 없음
+X06701,1,관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다. / 상성카드 : 트라이던트,on_attack,AP≥1,,opponent,pierce_dp,dp도 피해 적용,this_attack,high,관통공격
+X06703,1,공포공격 / 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1 / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,상대 레벨≤자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격
+X06704,1,솔생성 : AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다. / ▶ 핸드에서 필드로 소환시 하급행운 상태가 1턴간 부여됩니다. / 하급행운 : 코인확률 +20%,on_attack,AP≥1,,own_player,generate_soul,elemental_soul=자신의 속성 +1;when=next_turn,n_turns:1,high,솔생성
+X06704,2,솔생성 : AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다. / ▶ 핸드에서 필드로 소환시 하급행운 상태가 1턴간 부여됩니다.,on_summon,핸드에서 필드로 소환,,self,apply_status,status=하급행운,n_turns:1,high,
+X06704,3,▶ 핸드에서 필드로 소환시 하급행운 상태가 1턴간 부여됩니다. / 하급행운 : 코인확률 +20%,passive,하급행운 상태 보유,,self,modify_coin,coin_rate=+20%,n_turns:1,high,상태 설명
+X06705,1,치료능력 / AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복. / 상성카드 : 성배,on_attack,AP≥1,,all_allies,reset_stats,exclude=자신,instant,high,치료능력
+X06706,1,스컬라이징 / 상대를 소멸시키면 아군 필드 다음 위치에 스켈톤 1장을 소환한다.,on_kill,상대 유닛 소멸,,next_ally_field_unit,create_card,card=스켈톤;count=1;destination=다음 위치,instant,high,다음 위치 소환
+X06708,1,"아이스브레스 / AP3 이상 공격시 자신 AP-3, 적 필드 유닛전체는 자신의 AP가 절반(올림)이 된다.",on_attack,AP≥3,,self,modify_stats,ap=-3,this_attack,high,아이스브레스
+X06709,1,네추럴힐링 / 공격시 아군 핸드 필드 유닛 전체 HP+1.,on_attack,,,all_allies,modify_stats,hp=+1;area=아군 핸드/필드,this_attack,high,네추럴힐링
+X06710,1,"모랄라이징 / AP2 이상으로 공격시 자신 AP-2, 자신제외 아군 필드 유닛 전체 영구히 AP1 상승.",on_attack,AP≥2,,self,modify_stats,ap=-2,this_attack,high,모랄라이징
+X06710,2,"AP2 이상으로 공격시 자신 AP-2, 자신제외 아군 필드 유닛 전체 영구히 AP1 상승.",on_attack,AP≥2,,all_allies,modify_stats,ap=+1;exclude=자신,permanent,high,
+X06711,1,스톤드로잉 / 상대를 파괴시키면 아군 필드 다음 위치에 낙석 1장이 행동불능으로 소환된다.,on_kill,상대 유닛 파괴,,next_ally_field_unit,create_card,card=낙석;count=1;destination=다음 위치;status=행동불능,instant,high,다음 위치 소환
+X06712,1,혼란공격 / AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다. / 상성카드 : 무도회가면,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,this_attack,high,혼란공격
+X06713,1,"용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AC+1, AP/HP+1. / ☆ 상성카드 : 발키리검사.",on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,value=1,this_attack,high,용맹공격은 AP 변경이 아니라 추가 데미지
+X06714,1,"서먼데스애쉬 / 자신 파괴시, 아군 필드 다음 위치에 데스애쉬 1 생성.",on_destroy,자신 파괴,,next_ally_field_unit,create_card,card=데스애쉬;count=1;destination=다음 위치,instant,high,다음 위치 소환
+X06717,1,"그린그로우 / 자신 파괴시, 아군 핸드 빈공간에 꽃밭 1장 생성.",on_destroy,아군 핸드 빈공간,,ally_hand_card_one,create_card,card=꽃밭;count=1;destination=아군 핸드 빈공간,instant,high,
+X06718,1,"크로스카운트 / 자신 파괴시, 자신 AP만큼 적군 다음 행동할 유니트에 물리데미지.",on_destroy,자신 파괴,,next_enemy_field_unit,deal_damage,damage=자신 AP;type=물리,instant,high,
+X06719,1,"랜드루인 / 자신 파괴시 상대의 LP를 1감소시킨다. (상대 LP가 0이면, 효과없음)",on_destroy,상대 LP>0,,enemy_player,modify_lp,lp=-1,instant,high,LP는 Land Point
