@@ -1,0 +1,54 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06321,1,아군 백필드 생성 유소울 모두 금 / 속속성이면 아군 필드 맨뒤 유닛1 /,activated,아군 백필드 생성 유소울이 모두 금속속성,,last_ally_field_unit,equip_rule,item=용병의망토,while_equipped,high,
+X06321,2," ""용병의망토"" 장착후 (이미 아이 / 템 장착시 공체 영구+2) 아군 필 / 드",activated,아군 백필드 생성 유소울이 모두 금속속성; 아군 필드 맨 뒤 유닛에 이미 아이템 장착,,last_ally_field_unit,modify_stats,ap=+2;hp=+2,permanent,high,아이템 장착 시에는 용병의망토 장착 대신 능력치 증가
+X06321,3, 맨뒤유닛1 유지비+1만큼 적 필 / 드 유닛 전체 AP/HP 감소.(최대3),activated,아군 백필드 생성 유소울이 모두 금속속성,,all_enemies,modify_stats,"ap=-min(3,아군 필드 맨 뒤 유닛 유지비+1);hp=동일 감소",n_turns:1,high,
+X06322,1,"아군 백필드 대지 소속성 조건부 / 아군 필드 다음위치 ""켄의룬""장 / 착 스톤핸드 1 소환후 아군",activated,아군 백필드 대지속성 조건 충족,,next_ally_field_unit,create_card,card=스톤핸드;item=켄의룬;position=next,instant,medium,원문 조건 문구가 '대지 소속성 조건부'로 불명확
+X06322,2," 핸드 / 슬롯 1에 마법, 아이템, 인첸트 / 존재시 해당 카드 NCS 소울 켄의 / 룬으로 교체한후",activated,아군 핸드 슬롯1에 마법/아이템/인챈트 존재,,ally_hand_all,transform_card,card=핸드 슬롯1;to=NCS소울 켄의룬,instant,medium,켄의룬 교체 후 소환 유닛 수 +1
+X06322,3, 소환 유닛수 +1 / ※ 발동 후 아군적군 핸드 1 레벨 / 홀짝이 같으면 어스소울 히어로+1,activated,발동 후 아군/적군 핸드 카드1 레벨 홀짝 동일,,own_player,modify_hero_point,hero_point=어스소울;value=+1,instant,high,
+X06323,1,아군 백필드 생성 유소울이 모두 / 빛이면 아군 필드,activated,아군 백필드 생성 유소울이 모두 빛,,last_ally_field_unit,equip_rule,item=지정된 랜덤 아이템1;target=아군 필드 맨 뒤 유닛1,while_equipped,high,랜덤 아이템 종류는 특이사항 목록 기준
+X06323,2," 맨뒤 유닛1에게 / 지정된 랜덤 아이템 1을 장착, 에",activated,아군 백필드 생성 유소울이 모두 빛,,last_ally_field_unit,apply_status,status=에그그로잉,n_turns:1,high,상태 해제 시 장착 아이템 종류에 따라 해당 유닛을 빛속성으로 영구 변경해 아군 빈 필드에 소환
+X06323,3, / 그그로잉 상태 1턴 부여 후 적 필 / 드 최고레벨,activated,아군 백필드 생성 유소울이 모두 빛,,enemy_field_unit_1,apply_status,status=행동불능;target=적 필드 최고 레벨 유닛1,n_turns:1,high,
+X06323,4, 유닛1 행동불능 후 / 중급 망각상태를 3턴간 부여한다.,activated,아군 백필드 생성 유소울이 모두 빛,,enemy_field_unit_1,apply_status,status=중급망각;target=적 필드 최고 레벨 유닛1,n_turns:3,high,
+X06324,1,"적 필드 유닛 1, 2에게 아군 백필 / 드 ""켈타인의성"", ""망자의휴식처"" / 수의 합만큼 각각 HP 데미지",activated,,,enemy_field_unit_1,deal_damage,"hp=아군 백필드 켈타인의성+망자의휴식처 수;max=4;targets=적 필드 유닛1,2",instant,high,
+X06324,2," (최 / 대4)를 주고, 동일한 수치만큼 아 / 군 필드 암흑속성 유닛 1, 2의 HP / 를 증가시킨다.",activated,,,ally_field_unit_1,modify_stats,"hp=+동일 피해 수치;targets=아군 필드 암흑속성 유닛1,2",n_turns:1,medium,아군 암흑속성 유닛 대상 선택 기준 미상
+X06325,1,아군 필드 불 속성 유닛 전체의 / AP을 2 증가시키고 DP를 1 감소 / 시킨 후,activated,,,all_allies,modify_stats,ap=+2;dp=-1;filter=아군 필드 불속성 유닛,n_turns:1,high,
+X06325,2, 적 필드 유닛 전체에게 / 아군 필드 불 속성 유닛 수만큼 / 각각 HP 데미지를 준다.,activated,,,all_enemies,deal_damage,hp=아군 필드 불속성 유닛 수,instant,high,각 적 필드 유닛에게 개별 피해
+X06326,1,아군 필드 유닛 1을 아군 소각장 / 물속성 마법 수만큼 AP/HP가 영 / 구히,activated,,,ally_field_unit_1,transform_card,"to=일루전이터;ap/hp_bonus=min(3,아군 소각장 물속성 마법 수)",instant,high,
+X06326,2," 증가한(최대3) ""일루전이터"" / 로 교체한 후 AP/HP 증가 수치 / 만큼 아군 소각장",activated,아군 필드 유닛1 교체 완료,,ally_discard_pile,destroy,count=일루전이터 AP/HP 증가 수치;filter=아군 소각장 물속성 마법;from=맨 위,instant,medium,증가 수치만큼 맨 위부터 삭제
+X06326,3," 물속성 마법을 / 맨위 부터 삭제한 후 아군 백필드 / 심해 아닌 지형 1 ""심해""로 교체.",activated,,,own_player,transform_card,card=아군 백필드 심해 아닌 지형1;to=심해,instant,medium,대상 지형 선택 기준 미상
+X06327,1,"아군 적군 필드에 위치한 2, 3레 / 벨 유닛을 각각 최대 2까지 소멸 / 시키고,",activated,,,all_enemies,destroy,target=아군/적군 필드 2레벨 및 3레벨 유닛;max=각 최대2,instant,medium,양 진영의 해당 레벨 유닛 소멸
+X06327,2, 소멸된 유닛 수 절반(내 / 림)만큼 아군 필드 숲속성 유닛1 / 의 HP를 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,hp=+floor(소멸된 유닛 수/2);filter=아군 필드 숲속성 유닛1,n_turns:1,high,
+X06328,1,적 핸드 유닛 1을 중급 열사상태 / 를 1턴간 부여하며 적 필드 맨 뒤 / 로 이동시킨 후 이동한 유닛의 레,activated,,,enemy_hand_unit_one,move_card,card=적 핸드 유닛1;destination=적 필드 맨 뒤,instant,high,
+X06328,2, / 벨 +2만큼 이동한 유닛을 제외한 / 적 필드 유닛 전체에게 각각 방제 / 단계별 데미지 (최대5)를 준다.,activated,,,all_enemies,deal_damage,"damage=min(5,이동 유닛 레벨+2);method=방제 단계별;exclude=이동한 유닛",instant,medium,방제 단계별 데미지 세부 산식 미상
+X06329,1,"아군 핸드 유닛 1 ""황혼의광야""로 / 교체한 후 교체한 유닛의 유지비 / 절반(올림)만큼 아군",activated,,,ally_hand_unit_one,transform_card,to=황혼의광야,instant,high,
+X06329,2," 필드 다음 / 위치에 ""대지의예언자a"" ""놀시커"" / ""놀자폭병""을 차례대로 소환한다. / ※",activated,교체 유닛 유지비 N,,next_ally_field_unit,create_card,"cards=대지의예언자A,놀시커,놀자폭병;count=ceil(N/2);order=열거 순서;position=next",instant,medium,각 카드 순서대로 소환
+X06329,3, 발동시 교체 유닛이 2레벨이상 / 놀종족 유닛이면 소환되는 유닛 / 수를 3로 변경하여 소환한다,activated,교체한 유닛이 2레벨 이상 놀 종족,,next_ally_field_unit,create_card,"cards=대지의예언자A,놀시커,놀자폭병;count=3;position=next",instant,high,소환 수를 3으로 변경
+X06330,1,아군 필드 빛속성 유닛 수이하 레 / 벨의 적 핸드 마법을 아군 필드 / 빛속성 유닛 수만큼 적 필드 맨,activated,적 핸드 마법 레벨≤아군 필드 빛속성 유닛 수,,enemy_hand_unit_one,move_card,card=조건을 만족하는 적 핸드 마법;count=아군 빛 유닛 수;destination=적 필드 맨 앞,instant,medium,적 핸드 마법 선택 기준 미상
+X06330,2, / 앞으로 이동시킨 후 이동한 적 마 / 법 수+1만큼 아군 필드 유닛 전체 / AP/HP를 증가시킨다.,activated,적 핸드 마법 이동 성공,,all_allies,modify_stats,ap=+(이동한 마법 수+1);hp=+(이동한 마법 수+1),n_turns:1,high,
+X06331,1,"적 필드 유닛 전체에게 코인탈취 / 상태를 3턴간, 아군 필드 유닛 전 / 체에게 코인지원",activated,,,all_enemies,apply_status,status=코인탈취,n_turns:3,high,
+X06331,2, 상태를 3턴간 부 / 여한 후 아군 필드에 갬블러 소속 / 유닛 존재시 적 핸드의,activated,,,all_allies,apply_status,status=코인지원,n_turns:3,high,
+X06331,3," 마법, 인 / 첸트, 아이템 레벨을 모두 4~7레 / 벨 ncs소울로 랜덤 변경시킨다.",activated,아군 필드에 갬블러 소속 유닛 존재,,enemy_hand_unit_one,modify_level,level=random(4..7);soul=NCS;targets=적 핸드 마법/인챈트/아이템 전체,instant,medium,대상 카드별 레벨을 랜덤 변경
+X06332,1,아군 적군 필드 유닛의 전체의 킬 / 수 합만큼 적 필드 유닛 1부터 방,activated,,,enemy_field_unit_1,deal_damage,"damage=min(10,아군/적군 필드 유닛 전체 킬수 합);method=방제 단계별;target_start=적 필드 유닛1",instant,medium,적 필드 앞에서부터 피해 적용
+X06332,2, / 제 단계별 데미지. (최대10) / ※ 발동시 아군 소각장에 위치한,activated,발동 시 아군 소각장 살인누명 1 소각,,ally_discard_pile,destroy,card=살인누명 1,instant,high,피해 수치 +5
+X06332,3," / ""살인누명"" 카드 1을 소각하면 데 / 미지 수치를 5 증가시킨다.",activated,발동 시 아군 소각장 살인누명 1 소각,,enemy_field_unit_1,deal_damage,bonus_damage=+5;max=10;method=방제 단계별,instant,medium,기본 피해 최대 10에 추가되는지 총 피해 상한인지 원문상 불명확
+X06333,1,"적 필드 유닛 1,2의 AP를 ▼0으로 / 변경한 후 각각 HP",activated,,,enemy_field_unit_1,set_stats,"ap=▼0;targets=적 필드 유닛1,2",n_turns:1,high,AP 수치를 0으로 설정하고 하락 기호 부여
+X06333,2," 3 데미지. / ※ 발동시 아군 핸드 또는 필드에 / ""환청""",activated,,,enemy_field_unit_1,deal_damage,"hp=3;targets=적 필드 유닛1,2",instant,high,
+X06333,3, 또는 머메이드 종족 마법 / 카드 존재시 마법 대상을 1증가.,activated,아군 핸드/필드에 환청 또는 머메이드 종족 마법 존재,,enemy_field_unit_1,summon_rule,"target_count=적 필드 대상 1,2에서 1 증가",instant,high,마법 대상 수 +1
+X06334,1,"아군 필드 숲속성 유닛 1의 HP 수 / 치의 절반(올림)만큼 아군 필드 / 맨 뒤에 ""릴러비""를 최대 2 소환하",activated,,,last_ally_field_unit,create_card,"card=킬러비;count=min(2,ceil(아군 필드 숲속성 유닛1 HP/2));position=last",instant,medium,원문 표기는 릴러비이나 특이기술 설명은 킬러비로 불일치
+X06334,2," / 고 소환 전 아군 핸드필드 치명공 / 격 유닛수만큼의 릴러비에게 맨뒤 / 부터 ""거목의뿌리""를 장착한다.",activated,소환 전 아군 핸드/필드 치명공격 유닛 수=N,,last_ally_field_unit,equip_rule,item=거목의뿌리;count=N;targets=생성 킬러비의 맨 뒤부터,while_equipped,medium,최대 소환 수 2
+X06335,1,"아군 소각장에 위치한 ""부유방패"" / 1을 삭제한 후 ""타워실드""",activated,,,ally_discard_pile,destroy,card=부유방패 1,instant,high,
+X06335,2," 아이템 / 을 장착한 ""베테랑솔져C""를 아군 / 필드 맨 뒤에 소환",activated,,,last_ally_field_unit,create_card,card=베테랑솔져C;item=타워실드;position=last,instant,high,
+X06335,3, 후 적 핸드필드 / 유닛 전체의 기술을 일반공격으로 / 변경시킨다.,activated,,,all_enemies,replace_skill,skill=일반공격;scope=적 핸드/필드 유닛 전체,n_turns:1,high,
+X06336,1,"아군 필드에 한글자 이름 유닛 존 / 재시, 아군 핸드와 필드에 위치한 / 한글자 이름 유닛 전체의 AP/HP /",activated,아군 필드에 이름 1글자 유닛 존재,,all_allies,modify_stats,ap=+1;hp=+1;filter=아군 핸드/필드 이름 1글자 유닛,permanent,high,
+X06336,2," 을 영구히 1 증가시킨후 적 필드 / 카드 중 가장 긴 이름 수만큼 적 / 필드 유닛 1,2,3 각각 HP 데미지.",activated,아군 필드에 이름 1글자 유닛 존재,,enemy_field_unit_1,deal_damage,"hp=적 필드 카드 중 가장 긴 이름 글자 수;targets=적 필드 유닛1,2,3",instant,medium,최장 이름 동률 처리 기준 미상
+X06337,1,아군 핸드와 필드에 위치한 이름 / 수가 4인 카드 수만큼 적 필드 유 / 닛 1부터,activated,,,enemy_field_unit_1,deal_damage,damage=아군 핸드/필드 이름 4글자 카드 수;method=HP 단계별;target_start=적 필드 유닛1,instant,medium,
+X06337,2, HP 단계별 데미지 후 / 적 핸드에 위치한 이름 수가 4인 / 카드 1을 소각한다.,activated,,,enemy_hand_unit_one,destroy,card=적 핸드 이름 4글자 카드1,instant,medium,동일 이름 글자 수 카드가 여러 장일 때 선택 기준 미상
+X06338,1,아군적군 필드유닛 전체의 HP를 / 1 감소시킨 후 감소수치 합만큼인 / 공체를 가진,activated,,,all_allies,modify_stats,hp=-1;scope=아군/적군 필드 유닛 전체,n_turns:1,high,양 진영 필드 유닛 전체 HP 감소
+X06338,2," ""저승사자"" 1을 아군 / 필드 맨 뒤에 행동불능으로 소환. / ※발동시 아군필드 저승사자",activated,,,last_ally_field_unit,create_card,card=저승사자;ap/hp=감소된 HP 수치 합;position=last;action_state=disabled,instant,medium,감소 수치 합은 각 유닛의 HP-1 합으로 해석
+X06338,3," 존재 / , 방어턴이면 적필드 1,2,3 각각 / 1,2,3 데미지 후 행가소환 변경.",activated,아군 필드에 저승사자 존재; 현재 방어턴,,enemy_field_unit_1,deal_damage,"damage=1,2,3;targets=적 필드 유닛1,2,3;method=HP 단계별",instant,low,"원문 '각각 1,2,3 데미지 후 행가소환 변경' 문구 오탈자/의미 불명확"
+X06339,1,"적 필드에 위치한 HP가 가장 높 / 은 유닛1을 ""적용""",activated,,,enemy_field_unit_1,transform_card,to=적용;target=적 필드 최고 HP 유닛1,instant,medium,특이사항의 적룡 설명과 카드명 '적용'이 상충
+X06339,2, 유닛으로 교체 / 하여 적 필드 맨 뒤에 행동가능으 / 로 이동시킨,activated,,,enemy_field_unit_1,move_card,card=변경된 유닛;destination=적 필드 맨 뒤;action_state=active,instant,high,
+X06339,3," 후 아군 핸드 빈공간 / 에 ""도깨비불"" 마법1을 생성한다.",activated,,,ally_hand_all,create_card,card=도깨비불 마법1;destination=아군 핸드 빈공간,instant,high,
+X06340,1,"아군 백필드 ""용궁"" 지형 수 절반 / (내림)만큼 아군 필드 유닛 전체 / 의",activated,,,all_allies,modify_stats,"ap=+min(4,floor(아군 백필드 용궁 수/2));hp=동일 증가",n_turns:1,high,
+X06340,2," AP/HP를 증가시킨 후(최대4) / 아군 백필드 ""용궁""이 1이상이면 / 아군 다음턴",activated,아군 백필드 용궁≥1,,own_player,generate_soul,water_soul=+2;timing=다음 턴 생성량,instant,high,
+X06340,3," 생성 물소울 2 증가. / ""용궁""이 2이상이면 추가로 아군 / LP를 1 증가시킨다.",activated,아군 백필드 용궁≥2,,own_player,modify_life,life=+1,instant,high,
