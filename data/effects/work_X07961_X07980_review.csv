@@ -1,0 +1,53 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07961,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07961,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대 유닛이 상태 보유,,opponent,destroy,,instant,high,환상폭발.
+X07961,3,해당 유닛은 중급 에카마엘 상태가 무한턴으로 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급에카마엘,persistent,high,
+X07961,4,"아군 백필드 에카마엘 지형수가 홀수일 경우 AP+3, HP+1",passive,중급 에카마엘 상태; 아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,ap=+3;hp=+1,persistent,high,에카마엘 상태의 홀짝 판정은 해당 유닛 소유자의 아군 백필드 지형만 집계.
+X07961,5,"짝수일 경우 AP+1, HP+3",passive,중급 에카마엘 상태; 아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,ap=+1;hp=+3,persistent,high,에카마엘 상태의 홀짝 판정은 해당 유닛 소유자의 아군 백필드 지형만 집계.
+X07962,1,"야수조련 : AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07962,2,자신과 같은 이름을 가진 아군 핸드 유닛1의 AP/HP-3,activated,같은 이름의 아군 핸드 유닛 존재; 감소 후 해당 유닛 AP와 HP가 모두 1 이상,3속성 소울(연속 사용 시 1속성 소울 추가),ally_hand_unit_one,modify_stats,ap=-3;hp=-3,n_turns:1,high,섀도우오라. 조건 불충족(동일 이름 핸드 유닛 없음 또는 감소 후 AP/HP 중 하나가 0 이하)이면 전체 효과 미발동.
+X07962,3,해당 섀도우오라 보유 유닛의 AP/HP+3,activated,동일 이름 핸드 유닛 AP/HP 감소 효과가 정상 적용됨,3속성 소울(연속 사용 시 1속성 소울 추가),self,modify_stats,ap=+3;hp=+3,n_turns:1,high,핸드 유닛의 AP/HP 감소와 한 묶음의 효과.
+X07963,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어무시.
+X07963,2,자신과 같은 이름을 가진 아군 핸드 유닛1의 AP/HP-3,activated,같은 이름의 아군 핸드 유닛 존재; 감소 후 해당 유닛 AP와 HP가 모두 1 이상,3속성 소울(연속 사용 시 1속성 소울 추가),ally_hand_unit_one,modify_stats,ap=-3;hp=-3,n_turns:1,high,섀도우오라. 조건 불충족(동일 이름 핸드 유닛 없음 또는 감소 후 AP/HP 중 하나가 0 이하)이면 전체 효과 미발동.
+X07963,3,해당 섀도우오라 보유 유닛의 AP/HP+3,activated,동일 이름 핸드 유닛 AP/HP 감소 효과가 정상 적용됨,3속성 소울(연속 사용 시 1속성 소울 추가),self,modify_stats,ap=+3;hp=+3,n_turns:1,high,핸드 유닛의 AP/HP 감소와 한 묶음의 효과.
+X07964,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격: AP 증감이 아닌 추가 데미지로 분류.
+X07964,2,아군 필드 훈련 상태가 부여된 유닛수만큼 공방체가 증가,passive,훈련 상태 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(훈련 상태 아군 수);dp=+(훈련 상태 아군 수);hp=+(훈련 상태 아군 수),persistent,medium,훈련 상태.
+X07964,3,자신을 제외한 훈련상태를 가진 아군 유닛들은 아군 백필드 지형수에 따라 레벨증가,passive,훈련 상태 아군 유닛; 자신 제외,,all_allies,modify_level,아군 백필드 지형 수에 따라 증가,while_on_field,low,훈련 오오라. 원문에 지형 수별 증가량이 없어 수치를 추정하지 않음.
+X07964,4,장착시 AP/HP+1,on_equip,생일파티 장착,,self,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성효과. 상성카드 생일파티가 장착된 동안.
+X07964,5,해당 유닛은 소환시 훈련상태가 무한턴으로 부여되어 소환됩니다,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07965,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,
+X07965,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07966,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 유닛 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,투척공격.
+X07966,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07967,1,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 유닛 DP-자신 DP),this_attack,medium,실드어택. DP 수치 차이는 절댓값으로 해석.
+X07967,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07968,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력.
+X07968,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07969,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X07969,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07970,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,high,공격이용.
+X07970,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,"ap=+(자신 AP/2, 올림)",this_attack,high,공격이용. 적 AP 감소량과 동일한 수치만큼 자신 AP 증가.
+X07970,3,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07971,1,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_defend,상대 유닛이 상태 보유,,self,reduce_damage_taken,damage=-2,this_attack,high,환상압도.
+X07971,2,적 필드 상태 있는 유닛1의 모든 상태를 제거,activated,적 필드에 상태 보유 유닛 존재,3속성 소울(연속 사용 시 1속성 소울 추가),enemy_field_unit_1,remove_status,status=all,instant,high,섀도우오라.
+X07972,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07972,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,해당 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=1;사용가능,instant,high,1차 강화능력.
+X07973,1,AP1 이상으로 공격시 공격한 AP만큼 상대의 DP도 깎아 내린다,on_attack,AP ≥ 1,,opponent,pierce_dp,dp=공격한 AP,this_attack,high,관통공격.
+X07974,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07974,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,무소울=1;유소울=1,persistent,medium,2차 강화 유닛 특징. 다음 턴부터 지형과 같은 기능.
+X07975,1,적 1파괴시. 적 필드 행동가능 다음 유닛 1의 공방체 코인을 자신과 같게 만든다,on_kill,적 유닛 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,other,공방체 코인을 자신과 같게 설정,n_turns:1,low,조커코인. 공방체 코인의 구체적 필드/엔진 의미가 명시되지 않아 원문 표현 보존.
+X07975,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,해당 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=1;사용가능,instant,high,1차 강화능력.
+X07976,1,"자신 파괴시, 자신을 파괴한 유닛에게 변이상태를 1턴간 부여한다",on_destroy,자신을 파괴한 유닛 존재,,opponent,apply_status,status=변이,n_turns:1,high,유전자변이.
+X07977,1,"자신 파괴시, 자신을 파괴한 유닛에게 변이상태를 1턴간 부여한다",on_destroy,자신을 파괴한 유닛 존재,,opponent,apply_status,status=변이,n_turns:1,high,유전자변이.
+X07977,2,아군 적군 빈공간 제외 핸드카드 1은 NCS소울로 변경된 개미핥기 카드로 변경된다,on_destroy,아군 또는 적군 핸드에 빈 공간이 아닌 카드 존재,,other,transform_card,card=개미핥기; soul=NCS,instant,low,번식능력. 아군/적군 어느 쪽의 핸드 카드를 선택하는지 원문 표현만으로 확정하기 어려워 양쪽 후보 범위를 note에 보존.
+X07977,3,앤트이터킹 -> 개미핥기 : C+2,passive,상성 방향=앤트이터킹 → 개미핥기,,self,other,C=+2,while_on_field,low,C 약어 의미 미확정. 사용자 지시에 따라 별도 other 행으로 원문 수치 보존.
+X07977,4,코인확률+10%,passive,상성 방향=앤트이터킹 → 개미핥기,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.
+X07977,5,"개미핥기 -> 앤트이터킹 : AP/HP+2, DP+1",passive,상성 방향=개미핥기 → 앤트이터킹,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,상성효과.
+X07978,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,결계해제상태가 없는 적 핸드 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07978,2,"해당 유닛은 필드 소환시, 결계해제 상태가 3턴간 부여됩니다",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
+X07978,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",other,상태=결계해제; 인첸트카드 발동 페이즈,,slot_enchant,destroy,,instant,high,결계해제 상태의 효과. 슬롯 맨 위 인첸트 카드 1개 파괴.
+X07979,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,환상봉인.
+X07980,1,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소",on_defend,자신과 동일 종족인 아군 필드 유닛 수(자신 제외),,self,reduce_damage_taken,damage=-(동일 종족 아군 필드 유닛 수),this_attack,high,레이셜디펜스.
+X07980,2,신록의지도자A -> 리틀독 : AC-2,passive,상성 방향=신록의지도자A → 리틀독,,self,other,AC=-2,while_on_field,low,AC 약어 의미 미확정. 사용자 지시에 따라 별도 other 행으로 원문 수치 보존.
+X07980,3,리틀독 -> 신록의지도자A : AC-2,passive,상성 방향=리틀독 → 신록의지도자A,,self,other,AC=-2,while_on_field,low,AC 약어 의미 미확정. 사용자 지시에 따라 별도 other 행으로 원문 수치 보존.
+X07980,4,HP+1,passive,상성 방향=리틀독 → 신록의지도자A,,self,modify_stats,hp=+1,while_on_field,medium,상성효과.
