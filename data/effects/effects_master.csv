@@ -8552,3 +8552,26 @@ X06979,1,AP1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP�
 X06979,2,"딥블루아이 → 아쿠아아이N : AP+1, HP+3, 코인확률+10%.",passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1;hp=+3;coin_rate=+10%,while_on_field,high,상성효과
 X06980,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격
 X06980,3,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,자신이 받는 상성효과
+X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
+X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,high,상성효과.
+X06987,1,아군 소각장 카드 4장 소각,on_kill,,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 1 파괴가 조건. 뒤의 소환보다 먼저 처리.
+X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
+X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06989,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06990,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛,,next_enemy_field_unit,transform_card,card=마법개구리,instant,high,기술명 자연의경고의 발동 조건은 적 1 파괴시. 조건을 만족하는 다음 유닛을 교체.
+X06990,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06991,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06992,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X06993,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP≥1;상대 AP≥5;공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력. 별도 지속기간 없음.
+X06993,2,"기술 보유 유닛 파괴시킨 유닛은 ""평화의비둘기"" 카드로 교체",on_kill,파괴 대상이 기술 보유 유닛,,opponent,transform_card,card=평화의비둘기,instant,high,평화의상징. 파괴시킨 상대 유닛을 카드로 교체.
+X06994,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화. 공격 중 자신에게 적용되는 변화.
+X06994,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,,own_player,generate_soul,ncs_soul=+1,instant,high,1차 강화 유닛 공통 특징.
+X06995,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용: 자신의 공격력에 상대 DP를 더함.
+X06995,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용의 직접 HP 공격.
+X06995,3,AP/HP+1,passive,상성카드=베리드이모탈,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
+X06999,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X06999,2,AP+1,passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
+X06999,3,HP+3,passive,상성카드=아쿠아아이N,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
+X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07000,4,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,상성효과 수신.
