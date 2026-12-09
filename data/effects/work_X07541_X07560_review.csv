@@ -13,22 +13,24 @@ X07550,1,레인져 카드는 랭크가 있는 카드입니다.,passive,,,self,no
 X07551,1,세비지 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07552,1,크루세이더 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07553,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
-X07553,2,"해당 유닛은 필드로 소환될 시 하급행운 상태가 6턴, 하급중독 상태 3턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=하급행운;n_turns=6;status2=하급중독;n_turns2=3,instant,medium,두 상태와 지속기간 분리 예정
-X07553,3,코인 확률 20% 증가,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,n_turns:6,medium,
-X07553,4,"AP-1, DP-1, HP-1",on_status_start,status=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:3,medium,
-X07554,1,"자신 파괴시, 자신의 코인 앞면 수 만큼의 적 핸드카드와 코인 뒷면 수 만큼의 아군핸드카드는 앞에서 부터 양수험생 카드로 교체.",on_destroy,,,other,transform_card,enemy_hand_count=자신 코인 앞면 수;ally_hand_count=자신 코인 뒷면 수;card=양수험생,instant,medium,양쪽 핸드에서 앞쪽부터 카드 교체; 허용 target의 단일 카드 수치로 표현 불가
+X07553,2,하급행운 상태가 6턴,on_summon,,,self,apply_status,status=하급행운,n_turns:6,high,
+X07553,3,하급중독 상태 3턴 부여,on_summon,,,self,apply_status,status=하급중독,n_turns:3,high,
+X07553,4,코인 확률 20% 증가,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,n_turns:6,medium,
+X07553,5,"AP-1, DP-1, HP-1",on_status_start,status=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:3,medium,
+X07554,1,자신의 코인 앞면 수 만큼의 적 핸드카드,on_destroy,,,enemy_player,transform_card,count=자신 코인 앞면 수;card=양수험생;from=핸드 앞쪽,instant,medium,
+X07554,2,코인 뒷면 수 만큼의 아군핸드카드는 앞에서 부터 양수험생 카드로 교체.,on_destroy,,,own_player,transform_card,count=자신 코인 뒷면 수;card=양수험생;from=핸드 앞쪽,instant,medium,
 X07555,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,medium,
-X07555,2,"해당 유닛은 필드로 소환될 시 코인증여 상태가 6턴, 하급저주 상태 3턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=코인증여;n_turns=6;status2=하급저주;n_turns2=3,instant,medium,두 상태와 지속기간 분리 예정
-X07555,3,유닛의 코인 수가 2개 증가.,on_status_start,status=코인증여,,self,modify_coin,coin_count=+2,n_turns:6,medium,
-X07555,4,코인 확률 20% 감소,on_status_start,status=하급저주,,self,modify_coin,coin_rate=-20%,n_turns:3,medium,
+X07555,2,코인증여 상태가 6턴,on_summon,,,self,apply_status,status=코인증여,n_turns:6,medium,
+X07555,3,하급저주 상태 3턴 부여,on_summon,,,self,apply_status,status=하급저주,n_turns:3,medium,
+X07555,4,유닛의 코인 수가 2개 증가.,on_status_start,status=코인증여,,self,modify_coin,coin_count=+2,n_turns:6,medium,
+X07555,5,코인 확률 20% 감소,on_status_start,status=하급저주,,self,modify_coin,coin_rate=-20%,n_turns:3,medium,
 X07556,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
 X07556,2,엔비 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
-X07556,3,소울 코스트시 상승상태의 남은 턴 수에 따라 공방체에 기호를 부여.,on_soul_cost,status=상승상태,,self,other,남은 턴 수에 따라 AP/DP/HP 기호 변경,instant,low,턴 수별 기호 조작을 각각 분리 예정
-X07556,4,5턴 - 공격 고정 기호 부여,on_soul_cost,상승상태 남은 턴=5,,self,set_symbol,ap=★,instant,medium,
-X07556,5,4턴 - 방어 고정 기호 부여,on_soul_cost,상승상태 남은 턴=4,,self,set_symbol,dp=★,instant,medium,
-X07556,6,3턴 - 체력 기호 삭제,on_soul_cost,상승상태 남은 턴=3,,self,remove_symbol,hp,instant,medium,
-X07556,7,2턴 - 공격 상향 기호 부여,on_soul_cost,상승상태 남은 턴=2,,self,set_symbol,ap=▲,instant,medium,
-X07556,8,1턴 - 방어 상향 기호 부여,on_soul_cost,상승상태 남은 턴=1,,self,set_symbol,dp=▲,instant,medium,
+X07556,3,5턴 - 공격 고정 기호 부여,on_soul_cost,상승상태 남은 턴=5,,self,set_symbol,ap=★,instant,medium,
+X07556,4,4턴 - 방어 고정 기호 부여,on_soul_cost,상승상태 남은 턴=4,,self,set_symbol,dp=★,instant,medium,
+X07556,5,3턴 - 체력 기호 삭제,on_soul_cost,상승상태 남은 턴=3,,self,remove_symbol,hp,instant,medium,
+X07556,6,2턴 - 공격 상향 기호 부여,on_soul_cost,상승상태 남은 턴=2,,self,set_symbol,ap=▲,instant,medium,
+X07556,7,1턴 - 방어 상향 기호 부여,on_soul_cost,상승상태 남은 턴=1,,self,set_symbol,dp=▲,instant,medium,
 X07557,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,
 X07557,2,비슐로퀸 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
 X07558,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,
