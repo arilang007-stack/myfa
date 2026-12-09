@@ -43,7 +43,7 @@ X07977,3,코인확률+10%,passive,상성 방향=앤트이터킹 → 개미핥기
 X07977,4,"개미핥기 -> 앤트이터킹 : AP/HP+2, DP+1",passive,상성 방향=개미핥기 → 앤트이터킹,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,상성효과.
 X07978,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,결계해제상태가 없는 적 핸드 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
 X07978,2,"해당 유닛은 필드 소환시, 결계해제 상태가 3턴간 부여됩니다",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
-X07978,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",other,상태=결계해제; 인첸트카드 발동 페이즈,,slot_enchant,destroy,,instant,high,결계해제 상태의 효과. 슬롯 맨 위 인첸트 카드 1개 파괴.
+X07978,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",turn_start,상태=결계해제; 인첸트카드 발동 페이즈,,slot_enchant,destroy,,instant,high,결계해제 상태의 효과. 슬롯 맨 위 인첸트 카드 1개 파괴.
 X07979,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,환상봉인.
 X07980,1,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소",on_defend,자신과 동일 종족인 아군 필드 유닛 수(자신 제외),,self,reduce_damage_taken,damage=-(동일 종족 아군 필드 유닛 수),this_attack,high,레이셜디펜스.
 X07980,2,신록의지도자A -> 리틀독 : AC-2,passive,상성 방향=신록의지도자A → 리틀독,,self,other,AC=-2,while_on_field,low,AC 약어 의미 미확정. 사용자 지시에 따라 별도 other 행으로 원문 수치 보존.
