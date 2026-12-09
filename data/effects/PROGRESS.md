@@ -3243,3 +3243,13 @@
 - 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; AC/HC/C 사용자 확정 예외 제외 other/unknown 2/52.
 - 상세 감사: `data/effects/audit_X07161_X07180_round1.md`.
 - 신규 분류 100/100 IDs 완료. 다음 단계는 100-ID 전체 재검수·Master 대조·정식 result 저장 및 재조회.
+
+
+## X07081–X07180 신규 분류·전체 재검수·Master 통합 완료 (2026-12-09)
+- 사용자 승인 범위 X07081–X07180 100/100 IDs 완료. 내부 20-ID 단위 5개 작업본과 감사 기록 보존.
+- 정식 결과 `data/effects/result_X07081_X07180.csv`: 208행, 100 IDs. high 100, medium 75, low 33.
+- 전체 필수 검사 통과: 12열; ID 100/100; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; effect_no 연속성 오류 0; 미확정 other/unknown 5/208(2.40%). AC/DC/HC/C 사용자 확정 보존 예외 10행은 별도 집계.
+- Master 통합: 신규 high 100행 추가, 기존 키 충돌 0. Master 8,659행 → 8,759행.
+- GitHub 재조회: 결과 CSV 208행·100 IDs, Master 8,759행·신규 high 누락 0 확인.
+- 상세 감사: `data/effects/audit_X07081_X07180_recheck_20261209.md`.
+- 승인 범위 종료. 다음 시작 후보 X07181이며, 새 승인 범위 확인 전에는 진행하지 않음.
