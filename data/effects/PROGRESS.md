@@ -3430,3 +3430,12 @@
 - GitHub 재조회: 신규 high 175/175 정확히 일치, Master 9,400행·고유 키 중복 0·12열 오류 0·duration 오류 0. 기존 범위 source_span 전역 불일치 1,121행은 별도 과제로 유지하며 수정하지 않음.
 - 상세 감사: `data/effects/audit_X07581_X07680_recheck_20261209.md`. 20-ID 작업본 및 개별 감사 기록 보존.
 - 다음 신규 작업 후보 X07681. 이번 범위 완료.
+
+
+## X07681–X07700 신규 분류 1차 작업 (2026-12-09)
+- 원문 X07681–X07700 유닛 20/20 IDs 직접 확인. 작업본 `data/effects/work_X07681_X07700_review.csv`: 63행 / 20 IDs.
+- confidence: high 21, medium 32, low 10.
+- 1차 검사: 헤더/12열 63/63; ID 20/20·누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 동일 ID source_span 중복 0; effect_id+effect_no 중복 0.
+- raw other/unknown 9/63 (14.29%). AC/DC/HC/C 사용자 확정 보존 예외 8행 제외 미확정 other/unknown 1/63 (1.59%).
+- 의미 1차 검수: X07688 컨슘 HP 흡수 수신 대상·산식, X07700 매지컬스태프 소울 복귀 세부는 보류. 상세 감사 `data/effects/audit_X07681_X07700_round1.md`.
+- Master 미통합. 다음 내부 작업 X07701–X07720.
