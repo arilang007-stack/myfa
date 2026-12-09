@@ -92,6 +92,8 @@ operation:
 - `modify_life` 플레이어 라이프 증감 (value 예: `life=-1`; LP와 별도 자원)
 - `modify_hero_point` 지정 히어로 포인트 증감 (value 예: `hero_point=블랙랜드;value=+1`)
 - `remove_hero_counter` 지정 플레이어의 히어로 카운터 삭제 (value 예: `hero_counter=0;count=all`)
+- `reset_kill_count` 대상 유닛의 누적 킬 수를 0으로 초기화 (value 예: `kill_count=0`)
+- `change_attribute` 대상 카드/유닛의 속성을 지정 속성으로 변경 (value 예: `attribute=아군 백필드 지형 최다 생성 유소울 속성`)
 target:
 - `slot_unit` 슬롯의 유닛, `slot_card` 슬롯의 카드(유닛·마법·인첸트)
 - `enemy_field_unit_3`, `ally_field_unit_3` (필요하면 4, 5도 같은 형식)
