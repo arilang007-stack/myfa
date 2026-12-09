@@ -1,0 +1,57 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06861,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06861,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06861,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06861,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06862,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격
+X06862,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06862,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06862,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06863,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,opponent,ignore_dp,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06863,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06863,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06863,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06864,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,,own_player,generate_soul,elemental_soul=자신 속성;value=+1;when=next_turn,instant,medium,공격 후 다음 턴에 속성 소울 1개 생성
+X06864,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06864,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06864,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06865,1,소환시 포비든파워 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06865,2,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06865,3,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06866,1,"AP 1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,주문봉쇄
+X06866,2,레인유즐러 → 냉기의정령 : AP/HP+1,passive,상성카드=냉기의정령,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,레인유즐러 방향 상성효과
+X06867,1,대지의뿌리(AP+1),passive,상성카드=대지의뿌리,,self,modify_stats,ap=+1,while_on_field,high,상성카드 효과
+X06868,1,상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1;상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,장거리공격
+X06869,1,AP+1.,passive,상성카드=전설시리즈,,self,modify_stats,ap=+1,while_on_field,medium,상성카드 효과
+X06869,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06869,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,soul_cost=0;condition=item_level<self_level,while_on_field,medium,자기 레벨 미만 아이템 장착 시 소울 비용 없음
+X06870,1,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06870,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,soul_cost=0;condition=item_level<self_level,while_on_field,medium,자기 레벨 미만 아이템 장착 시 소울 비용 없음
+X06871,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,value=1,this_attack,high,용맹공격
+X06871,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06871,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,soul_cost=0;condition=item_level<self_level,while_on_field,medium,자기 레벨 미만 아이템 장착 시 소울 비용 없음
+X06872,1,"AP1 이상으로 공격시 상대가 장비능력이면 상대는 AP,DP=0",on_attack,AP≥1;상대가 장비능력,,opponent,set_stats,ap=0;dp=0,this_attack,high,무기봉쇄
+X06872,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06872,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신 속성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,포비든파워 조건부 효과
+X06872,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신 속성,,self,set_stats,hp=절반(내림),while_on_field,medium,포비든파워 조건부 효과
+X06873,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,this_attack,high,혼란공격
+X06873,2,AP+1,passive,상성카드=데몬플레이트,,self,modify_stats,ap=+1,while_on_field,high,상성효과
+X06873,3,코인률-10%,passive,상성카드=데몬플레이트,,self,modify_coin,coin_rate=-10%,while_on_field,high,상성효과
+X06874,1,AP 1 이상으로 공격시 전설시리즈 아이템 중 하나를 장착한다.,on_attack,AP≥1,,self,equip_card,card=전설시리즈 아이템 중 하나,instant,medium,서먼레전드; 구체적 선택·장착 우선순위 미기재
+X06874,2,전설의왕관(AP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,3,전설의반지(HP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,hp=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,4,전설의검(HP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,hp=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,5,전설의방패(AP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,6,전 설의목걸이(AP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,7,전설의갑옷(HP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,hp=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06874,8,전설의신발(DP+1),passive,해당 전설시리즈 아이템 상성 적용,,self,modify_stats,dp=+1,while_on_field,medium,상성효과; 카드별 적용 대상은 원문 목록 기준
+X06875,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,,opponent,replace_skill,skill=일반기술,this_attack,high,기술봉쇄
+X06875,2,세르베니아 → 탈출한암살자 : AP/HP+2,passive,상성카드=탈출한암살자,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,세르베니아 방향 상성효과
+X06876,1,AP1 이상으로 공격시 적군 다음 유닛 HP-1,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X06877,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격; 공격력 계산 전 AP 1 감소
+X06877,2,x2 의 AP로 공격한다,on_attack,AP≥1;앞선 AP 감소 처리 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06877,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,1차 강화 유닛 공통 특징
+X06878,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,주문봉쇄
+X06878,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,ncs_soul=+1,instant,medium,1차 강화 유닛 공통 특징
+X06879,1,"데스유니콘 → 블랙유니콘N : AP/HP+3,",passive,상성카드=블랙유니콘N,,self,modify_stats,ap=+3;hp=+3,while_on_field,high,데스유니콘 방향 상성효과
+X06880,1,체력코인 곱하기 코인으로 변경.,passive,상성카드=리름,,self,other,effect=체력코인 곱하기 코인으로 변경,while_on_field,low,체력코인 및 곱하기 코인의 정확한 의미·연산 미확정; 원문 보존
