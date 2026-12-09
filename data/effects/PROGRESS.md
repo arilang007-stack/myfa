@@ -3671,6 +3671,6 @@
 ## X08021–X08040 1차 분류 초안 저장 (2026-12-09)
 - 원문 20/20 ID 확인(모두 유닛), 작업본 work_X08021_X08040_review.csv 126행 저장.
 - 주요 효과: 매료공격/기술간파, 마법변환과 마법 사용 후 아이템 생성, 성장 유닛의 3턴 자동 장착, 랭크결박의 랭크별 AP 감소 및 일반공격 기술 부여.
-- 검사: 헤더/12열 통과; ID 20/20; enum 오류 0; duration 오류 0; source_span 불일치 0; 중복 span 2; Master 키 충돌 0; effect_no 연속성 오류 0; other/unknown 8/126 (6.35%).
+- 검사: 헤더/12열 통과; ID 20/20; enum 오류 0; duration 오류 0; source_span 불일치 0; 중복 span 0; Master 키 충돌 0; effect_no 연속성 오류 0; other/unknown 9/126 (7.14%).
 - 감사 audit_X08021_X08040_round1.md. 의미 재검수 전 초안이며 Master 미통합.
 - 다음 작업: X08021–X08040 의미 재검수 후 X08041–X08060.
