@@ -13,9 +13,60 @@ X07491,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,n
 X07492,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
 X07493,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,medium,
 X07494,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
-X07495,1,"적 1파괴시, 아군 핸드 유닛 1의 무소울에 따라 해당 핸드 유닛에게 강화능력 영구 부여(기존 능력이 제거되고 강화능력이 부여됩니다.)",on_kill,적 1 파괴,,ally_hand_unit_one,replace_skill,강화능력=무소울 수에 따른 1~5차 강화,instant,medium,단계별 조건과 기존 능력 제거·대체. 세부 단계 행은 후속 분리 예정
 X07496,1,다크엘프 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07497,1,불의정령 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07498,1,펭귄대장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07499,1,아마조네스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07500,1,호문클루스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07481,2,여름의길단 → 해변의길단 HC+1,passive,상성 카드=해변의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07481,3,AP/HP+1,passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07481,4,해변의길단 → 여름의길단 HC+1,passive,상성 카드=해변의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07481,5,AP/HP+1,passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07482,2,여름의슈 → 해변의슈 DC+1,passive,상성 카드=해변의슈,,self,modify_coin,dc=+1,while_on_field,medium,상성효과
+X07482,3,AP/HP+1,passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07482,4,해변의슈 → 여름의슈 AC+1,passive,상성 카드=해변의슈,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07482,5,AP/HP+1,passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07483,2,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=해변의람히르,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07483,3,AP/HP+1,passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07483,4,여름의람히르 → 해변의람히르 코인확률+10%,passive,상성 카드=해변의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07483,5,AP/HP+1,passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,2,해변의마왕 → 여름의마왕 HC-1,passive,상성 카드=여름의마왕,,self,modify_coin,hc=-1,while_on_field,medium,상성효과
+X07484,3,AP/HP+1,passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,4,여름의마왕 → 해변의마왕 HC-1,passive,상성 카드=여름의마왕,,self,modify_coin,hc=-1,while_on_field,medium,상성효과
+X07484,5,AP/HP+1,passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07485,2,해변의메이 → 여름의메이 DC-1,passive,상성 카드=여름의메이,,self,modify_coin,dc=-1,while_on_field,medium,상성효과
+X07485,3,AP/HP+1,passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07485,4,여름의메이 → 해변의메이 DC-1,passive,상성 카드=여름의메이,,self,modify_coin,dc=-1,while_on_field,medium,상성효과
+X07485,5,AP/HP+1,passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07486,2,해변의기사 → 여름의기사 AC+1,passive,상성 카드=여름의기사,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07486,3,AP/HP+1,passive,상성 카드=여름의기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07486,4,여름의기사 → 해변의기사 HC+2,passive,상성 카드=여름의기사,,self,modify_coin,hc=+2,while_on_field,medium,상성효과
+X07486,5,HP+1,passive,상성 카드=여름의기사,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07487,2,해변의유이 → 여름의유이 HC+1,passive,상성 카드=여름의유이,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07487,3,AP/HP+1,passive,상성 카드=여름의유이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07487,4,여름의유이 → 해변의유이 HC+2,passive,상성 카드=여름의유이,,self,modify_coin,hc=+2,while_on_field,medium,상성효과
+X07487,5,HP+1,passive,상성 카드=여름의유이,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07488,2,해변의길단 → 여름의길단 HC+1,passive,상성 카드=여름의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07488,3,AP/HP+1,passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07488,4,여름의길단 → 해변의길단 HC+1,passive,상성 카드=여름의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07488,5,AP/HP+1,passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07489,2,해변의슈 → 여름의슈 AC+1,passive,상성 카드=여름의슈,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07489,3,AP/HP+1,passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07489,4,여름의슈 → 해변의슈 DC+1,passive,상성 카드=여름의슈,,self,modify_coin,dc=+1,while_on_field,medium,상성효과
+X07489,5,AP/HP+1,passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07490,2,해변의람히르 → 여름의람히르 코인확률+10%,passive,상성 카드=여름의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07490,3,AP/HP+1,passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07490,4,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=여름의람히르,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07490,5,AP/HP+1,passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07486,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07487,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07488,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07489,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07490,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07495,1,1개 : 1차강화,on_kill,아군 핸드 유닛 무소울=1,,,ally_hand_unit_one,replace_skill,skill=1차강화,permanent,medium
+X07495,2,2개 : 2차강화,on_kill,아군 핸드 유닛 무소울=2,,,ally_hand_unit_one,replace_skill,skill=2차강화,permanent,medium
+X07495,3,3개 : 3차강화,on_kill,아군 핸드 유닛 무소울=3,,,ally_hand_unit_one,replace_skill,skill=3차강화,permanent,medium
+X07495,4,4개 : 4차강화,on_kill,아군 핸드 유닛 무소울=4,,,ally_hand_unit_one,replace_skill,skill=4차강화,permanent,medium
+X07495,5,5이상 : 5차강화,on_kill,아군 핸드 유닛 무소울 ≥ 5,,,ally_hand_unit_one,replace_skill,skill=5차강화,permanent,medium
