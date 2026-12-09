@@ -28,7 +28,7 @@ X07594,2,팰러딘S -> 창명의기사 : HP+1.,passive,상성 팰러딘S → 창
 X07594,3,"AC+1,",passive,상성 창명의기사 → 팰러딘S,,self,other,AC=+1,this_attack,low,AC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07594,4,DP+1.,passive,상성 창명의기사 → 팰러딘S,,self,modify_stats,dp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
 X07595,1,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가.",on_attack,AP ≥ 1,,self,modify_stats,hp=+상대 DP,this_attack,medium,흡수량은 공격 대상의 DP
-X07595,2,"샤이닝호크 → 블레이드호크N : AP+2, HP+3.",passive,상성 샤이닝호크 → 블레이드호크N,,self,modify_stats,ap=+2;hp=+3,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07595,2,"샤이닝호크 → 블레이드호크N : AP+2, HP+3,",passive,상성 샤이닝호크 → 블레이드호크N,,self,modify_stats,ap=+2;hp=+3,this_attack,low,상성 효과의 정확한 적용 시점 미확정
 X07595,3,DC-1.,passive,상성 샤이닝호크 → 블레이드호크N,,self,other,DC=-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07596,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포 공격 중 AP 증가
 X07596,2,죽음의기사는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
@@ -48,7 +48,7 @@ X07597,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify
 X07597,7,"니드호그 -> 모아지쿠이 : AP +2,",passive,상성 니드호그 → 모아지쿠이,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
 X07597,8,DC-1,passive,상성 니드호그 → 모아지쿠이,,self,other,DC=DC-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07597,9,"모아지쿠이 -> 니드호그 : AP +2, DC-1",passive,상성 모아지쿠이 → 니드호그,,self,other,AP=+2;DC=-1,this_attack,low,DC 의미 미확정
-X07598,1,상대에게 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
+X07598,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
 X07598,2,패스파인더는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
 X07598,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
 X07598,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
@@ -63,7 +63,7 @@ X07599,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_
 X07599,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
 X07599,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
 X07599,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07599,7,"파프니르-> 샤일에데스 : AP+2,",passive,상성 파프니르 → 샤일에데스,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07599,7,"파프니르 -> 샤일에데스 : AP+2,",passive,상성 파프니르 → 샤일에데스,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
 X07599,8,HC+1.,passive,상성 파프니르 → 샤일에데스,,self,other,HC=HC+1,this_attack,low,HC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07599,9,"샤일에데스 -> 파프니르 : AP+2, HC+1.",passive,상성 샤일에데스 → 파프니르,,self,other,AP=+2;HC=+1,this_attack,low,HC 의미 미확정
 X07600,1,"AP1이상으로 공격시 적군 기술보유 유닛이면 AP,DP=0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
