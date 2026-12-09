@@ -8,10 +8,10 @@ X06983,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 �
 X06984,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성",on_destroy,아군 핸드 1번이 빈 공간,,own_player,create_card,"pool=선의부활, 구원의빛, 카르티나의창, 천상의악보;destination=아군 핸드 1번;selection=random;grade=스페셜;count=1",instant,medium,"마스터콜링. 원문 카드 목록: 선의부활, 구원의빛, 카르티나의창, 천상의악보"
 X06984,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,"pool=아크엔젤, 골드드래곤, 메시아, 데몬체이서, 발드르, 금령, 프링콘;grade=스페셜;count=1;status=행동불능",instant,medium,"마스터콜링. 다음 위치 소환. 원문 카드 목록: 아크엔젤, 골드드래곤, 메시아, 데몬체이서, 발드르, 금령, 프링콘"
 X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
-X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,medium,상성효과.
-X06985,3,DC-1,passive,상성카드=왕가의조언자,,self,other,DC=-1,while_on_field,low,상성효과의 DC 표기. DC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
-X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,medium,상성효과.
-X06986,2,AC+1,passive,상성카드=예비신부,,self,other,AC=+1,while_on_field,low,상성효과의 AC 표기. AC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,other,modify_stats,hp=+3,while_on_field,high,낙타기사단 → 왕가의조언자 방향성 상성. 효과 대상은 왕가의조언자.
+X06985,3,DC-1,passive,상성카드=왕가의조언자,,other,other,DC=-1,while_on_field,low,낙타기사단 → 왕가의조언자 방향성 상성. DC 표기의 엔진 의미는 미확정.
+X06986,1,HP+2,passive,상성카드=예비신부,,other,modify_stats,hp=+2,while_on_field,high,블래시드 → 예비신부 방향성 상성. 효과 대상은 예비신부.
+X06986,2,AC+1,passive,상성카드=예비신부,,other,other,AC=+1,while_on_field,low,블래시드 → 예비신부 방향성 상성. AC 표기의 엔진 의미는 미확정.
 X06987,1,"적 1파괴시, 아군 소각장 카드 4장 소각",on_kill,적 유닛 1 파괴시,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 파괴 조건을 source_span에 포함. 뒤의 소환보다 먼저 처리.
 X06987,2,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환,on_kill,파괴한 적 레벨 홀수/짝수에 따라 소환 유닛 결정,,next_ally_field_unit,create_card,count=1;odd=마왕의홀 장착 암흑광신도;even=마왕의홀 장착 다크템플러,instant,medium,다음 위치 소환. 소환 유닛 및 장착 아이템은 파괴한 적 레벨의 홀짝으로 결정.
 X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
@@ -40,9 +40,9 @@ X06997,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 
 X06998,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=물방울정령→미뤼미르→빙검의여신,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X06998,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X06999,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
-X06999,2,AP+1,passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
-X06999,3,HP+3,passive,상성카드=아쿠아아이N,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
-X06999,4,코인확률+10%,passive,상성카드=아쿠아아이N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과. 코인확률 증가.
+X06999,2,AP+1,passive,상성카드=아쿠아아이N,,other,modify_stats,ap=+1,while_on_field,high,딥블루아이 → 아쿠아아이N 방향성 상성. 효과 대상은 아쿠아아이N.
+X06999,3,HP+3,passive,상성카드=아쿠아아이N,,other,modify_stats,hp=+3,while_on_field,high,딥블루아이 → 아쿠아아이N 방향성 상성. 효과 대상은 아쿠아아이N.
+X06999,4,코인확률+10%,passive,상성카드=아쿠아아이N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,딥블루아이 → 아쿠아아이N 방향성 상성. 효과 대상은 아쿠아아이N.
 X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격.
 X07000,2,멀리보는로이에게 AP/HP+2,passive,상성유닛=멀리보는로이,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,이름으로 지정된 상성 유닛 대상. 허용 target에 이름 지정 전용값이 없어 other로 기록.
 X07000,3,+10%,passive,상성유닛=멀리보는로이,,other,modify_coin,coin_rate=+10%,while_on_field,low,증가 대상 수치의 종류가 원문에 명시되지 않아 +10%만 기록.
@@ -59,11 +59,11 @@ X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여�
 X07005,2,커리안 → 초보여전사 : HP+1,passive,상성유닛=커리안,,other,modify_stats,hp=+1,while_on_field,medium,방향성 상성. 대상은 초보여전사.
 X07005,3,AC-1,passive,상성유닛=커리안,,other,other,AC=-1,while_on_field,low,방향성 상성의 AC 표기. AC의 엔진 의미가 미확정.
 X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격.
-X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과.
-X07006,3,HC+1,passive,상성유닛=브로큰노움N,,self,other,HC=+1,while_on_field,low,상성효과의 HC 표기. HC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
-X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.
-X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 대상은 브로큰노움N.
-X07006,6,C+1,passive,상성유닛=키레,,other,other,C=+1,while_on_field,low,상성효과의 C 표기. C의 엔진상 의미가 미확정이므로 원문 단위로 보존.
+X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,키레 → 브로큰노움N 방향성 상성. 효과 대상은 브로큰노움N.
+X07006,3,HC+1,passive,상성유닛=브로큰노움N,,other,other,HC=+1,while_on_field,low,키레 → 브로큰노움N 방향성 상성. HC 표기의 엔진 의미는 미확정.
+X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,키레 → 브로큰노움N 방향성 상성.
+X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,브로큰노움N → 키레 방향성 상성. 효과 대상은 키레.
+X07006,6,C+1,passive,상성유닛=키레,,self,other,C=+1,while_on_field,low,브로큰노움N → 키레 방향성 상성. C 표기의 엔진 의미는 미확정.
 X07007,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=바위벌레유충→템펠비스트→록바르,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07007,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,공포공격.
@@ -104,9 +104,9 @@ X07018,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성�
 X07019,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=식인어류→킬러훼일→호러샤크,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07019,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택. 적 다음 유닛의 HP 감소.
-X07020,2,AP+3,passive,상성카드=래빗시프,,self,modify_stats,ap=+3,while_on_field,high,상성효과.
-X07020,3,HP+1,passive,상성카드=래빗시프,,self,modify_stats,hp=+1,while_on_field,high,상성효과.
-X07020,4,-10%,passive,상성카드=래빗시프,,self,other,percent=-10%,while_on_field,low,원문에 퍼센트 수치만 있어 코인 확률 등 적용 대상이 불명확.
+X07020,2,AP+3,passive,상성카드=래빗시프,,other,modify_stats,ap=+3,while_on_field,high,폭스정찰병 → 래빗시프 방향성 상성. 효과 대상은 래빗시프.
+X07020,3,HP+1,passive,상성카드=래빗시프,,other,modify_stats,hp=+1,while_on_field,high,폭스정찰병 → 래빗시프 방향성 상성. 효과 대상은 래빗시프.
+X07020,4,-10%,passive,상성카드=래빗시프,,other,other,percent=-10%,while_on_field,low,폭스정찰병 → 래빗시프 방향성 상성. 효과 대상은 래빗시프.
 X07021,1,자신 AP가 마주보는 적 1의 AP보다 높으면 자신 AP +3,on_attack,AP≥1;자신 AP>마주보는 적 1 AP,,self,modify_stats,ap=+3,this_attack,medium,"제압공격. 공격 중 AP 증가로 해석하되, 공격력 산식의 세부 엔진 처리는 미확정."
 X07022,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도.
 X07022,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=리틀프로그→프로그파이터→베테랑프로그,instant,medium,성장유닛. 정확한 3턴 카운트 기준 시점은 미확정.
@@ -143,7 +143,7 @@ X07032,2,감소된 수치만큼 추가 공격 데미지,on_attack,,,opponent,add
 X07032,3,린 →자크더애로우 : AP/HP+1,passive,상성유닛=린,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,린이 있을 때 자크더애로우가 받는 방향성 상성.
 X07032,4,자크더애로우 → 린 : 서먼애로우 기술 부여,passive,상성유닛=자크더애로우,,other,grant_skill,skill=서먼애로우,while_on_field,medium,자크더애로우가 린에게 부여하는 방향성 상성.
 X07033,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
-X07033,2,"프림니어 → 영주N : AP/HP+2, DP+1",passive,상성유닛=영주N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,프림니어가 영주N에게 주는 방향성 상성.
+X07033,2,"프림니어 → 영주N : AP/HP+2, DP+1",passive,상성유닛=영주N,,other,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,medium,프림니어 → 영주N 방향성 상성. 효과 대상은 영주N.
 X07034,1,공격한 유닛 AP의 절반으로(올림) 데미지를 입고,on_damaged,,,self,deal_damage,damage=ceil(공격한 유닛 AP/2),instant,medium,더블디펜스.
 X07034,2,남은 데미지를 아군 다음 유닛에게 전달,on_damaged,,,next_ally_field_unit,deal_damage,damage=남은 데미지,instant,medium,더블디펜스. 잔여 피해 전달.
 X07035,1,C+2,passive,상성카드=앤트이터킹,,self,other,C=+2,while_on_field,low,C의 정확한 의미 미확정.
