@@ -3140,3 +3140,11 @@
 - Master X07001–X07020 high 27행 추가, medium/low 보류. 상세 감사 data/effects/audit_X07001_X07020_round1.md.
 - 수정 이력: X07017의 원문에 없는 3턴 성장 발동 추론 제거; X07006 및 만능능력 source_span 정정; AC/DC 미확정 부분은 note로 보류.
 - 다음 작업 ID X07021. 승인 범위 종료 X07080까지 60 IDs 남음.
+
+
+## X07021–X07040 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 범위 X06981–X07080 중 X07021–X07040 완료. 원문 main X07021–X07040, 카드 종류 유닛 20/20.
+- 작업본 누적 X06981–X07040: 161행. 이번 구간 high 19, medium 34, low 4.
+- 누적 필수 검사 통과: 12열; ID 60/60; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 14/161 (8.70%); Master 고유 키 충돌 0.
+- Master X07021–X07040 high 19행 추가, medium/low 보류. 상세 감사 data/effects/audit_X07021_X07040_round1.md.
+- 다음 작업 ID X07041. 승인 범위 종료 X07080까지 40 IDs 남음.
