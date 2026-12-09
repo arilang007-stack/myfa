@@ -16,7 +16,7 @@ X07704,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호 변�
 X07704,2,포저포쉬 → 포저넬메 : AP+2,passive,상성: 포저포쉬 → 포저넬메,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
 X07704,3,HC+2,passive,상성: 포저포쉬 → 포저넬메,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
 X07704,4,포저넬메 → 포저포쉬 : AP+2,passive,상성: 포저넬메 → 포저포쉬,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
-X07704,5,HC+2,passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07704,5,"포저넬메 → 포저포쉬 : AP+2, HC+2",passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
 X07705,1,"AP1 이상 공격시, 아군 핸드 유닛1의 AP+3",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+3,n_turns:1,high,
 X07705,2,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 종족 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 종족 유닛 수만큼 감소.
 X07706,1,"AP1이상으로 공격시, Turn의 1의자리수 만큼 추가 데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,현재 Turn의 1의 자리 수,this_attack,medium,현재 게임 턴 수의 1의 자리 숫자를 추가 데미지로 적용.
@@ -25,7 +25,7 @@ X07707,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,o
 X07707,2,포저포쉬 → 포저넬메 : AP+2,passive,상성: 포저포쉬 → 포저넬메,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
 X07707,3,HC+2,passive,상성: 포저포쉬 → 포저넬메,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
 X07707,4,포저넬메 → 포저포쉬 : AP+2,passive,상성: 포저넬메 → 포저포쉬,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
-X07707,5,HC+2,passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07707,5,"포저넬메 → 포저포쉬 : AP+2, HC+2",passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
 X07708,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -2",on_kill,적 필드 유닛 1 파괴; 다음 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2;hp=-2,n_turns:1,medium,행동 가능한 다음 적 유닛이 있을 때 적용.
 X07708,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
 X07709,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
@@ -38,7 +38,7 @@ X07711,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 �
 X07711,2,바니트 → 더드나베인 : HP+1,passive,상성: 바니트 → 더드나베인,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07711,3,C+1,passive,상성: 바니트 → 더드나베인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
 X07711,4,더드나베인 → 바니트 : HP+1,passive,상성: 더드나베인 → 바니트,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
-X07711,5,C+1,passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07711,5,"더드나베인 → 바니트 : HP+1, C+1",passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
 X07712,1,"AP1 이상 공격시, 아군 다음턴 생성 소울 +2",on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=+2;when=next_turn,instant,medium,기존 자신의 속성 소울 생성에 추가로 +2.
 X07712,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
 X07713,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
@@ -50,7 +50,7 @@ X07714,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on
 X07714,2,바니트 → 더드나베인 : HP+1,passive,상성: 바니트 → 더드나베인,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07714,3,C+1,passive,상성: 바니트 → 더드나베인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
 X07714,4,더드나베인 → 바니트 : HP+1,passive,상성: 더드나베인 → 바니트,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
-X07714,5,C+1,passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07714,5,"더드나베인 → 바니트 : HP+1, C+1",passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
 X07715,1,"AP1 이상 공격시, 아군 핸드 유닛1의 DP+2",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+2,n_turns:1,high,
 X07715,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
 X07716,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,
@@ -68,7 +68,7 @@ X07718,3,DC-3,passive,상성: 이오레인 → 사냥개,,self,other,DC=-3,n_tur
 X07718,4,코인확률+10%,passive,상성: 이오레인 → 사냥개,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
 X07718,5,사냥개 → 이오레인 : AP/HP+1,passive,상성: 사냥개 → 이오레인,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07718,6,C+1,passive,상성: 사냥개 → 이오레인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
-X07718,7,코인확률+10%,passive,상성: 사냥개 → 이오레인,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07718,7,"사냥개 → 이오레인 : AP/HP+1, C+1, 코인확률+10%",passive,상성: 사냥개 → 이오레인,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
 X07719,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07719,2,포저조무너 → 포저허체 : HP+1,passive,상성: 포저조무너 → 포저허체,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
 X07719,3,HC-4,passive,상성: 포저조무너 → 포저허체,,self,other,HC=-4,n_turns:1,low,HC 엔진 의미 미확정.
