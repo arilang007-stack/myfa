@@ -1,0 +1,166 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07801,1,상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격.
+X07801,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,,,own_player,generate_soul,soul=자신속성;count=+1,instant,medium,2차 강화 특징.
+X07801,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07801,4,1턴간 어스푸쉬 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=어스푸쉬,n_turns:1,high,섀도우오라.
+X07801,5,키레 → 브로큰노움N : AP/DP/HP+1,passive,상대 카드=키레,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07801,6,키레 → 브로큰노움N : HC+1,passive,상대 카드=키레,,self,modify_coin,HC=+1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07801,7,키레 → 브로큰노움N : 코인률+10%,passive,상대 카드=키레,,self,modify_coin,coin_rate=+10%,while_on_field,medium,원문 표기 코인률.
+X07801,8,브로큰노움N → 키레 : AP/DP/HP+1,passive,상대 카드=키레,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과 역방향.
+X07801,9,브로큰노움N → 키레 : C+1,passive,상대 카드=키레,,self,modify_coin,coin=+1,while_on_field,medium,
+X07801,10,랜드노움 → 브로큰노움N : AP/DP/HP+1,passive,상대 카드=랜드노움,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07801,11,랜드노움 → 브로큰노움N : HC+1,passive,상대 카드=랜드노움,,self,modify_coin,HC=+1,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07801,12,랜드노움 → 브로큰노움N : 코인확률+10%,passive,상대 카드=랜드노움,,self,modify_coin,coin_rate=+10%,while_on_field,medium,
+X07801,13,모래항아리 장착시 : AP/DP/HP+1,on_equip,장착 아이템=모래항아리,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07801,14,모래항아리 장착시 : HC+1,on_equip,장착 아이템=모래항아리,,equipped_unit,modify_coin,HC=+1,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07801,15,고대화석 장착시 : AP/DP+2,on_equip,장착 아이템=고대화석,,equipped_unit,modify_stats,ap=+2;dp=+2,while_equipped,high,
+X07801,16,고대화석 장착시 : HC+1,on_equip,장착 아이템=고대화석,,equipped_unit,modify_coin,HC=+1,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07802,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정: 코인 수 차이의 절댓값.
+X07802,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,,,own_player,generate_soul,soul=자신속성;count=+1,instant,medium,2차 강화 특징.
+X07802,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07802,4,1턴간 어스푸쉬 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=어스푸쉬,n_turns:1,high,섀도우오라.
+X07803,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴 잔여 무소울,,self,set_attack_power,attack_power=AP+준비턴 잔여 무소울,this_attack,medium,솔버스트. 공격에 사용하는 AP 산식으로 분류.
+X07803,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,,,own_player,generate_soul,soul=자신속성;count=+1,instant,medium,2차 강화 특징.
+X07803,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07803,4,1턴간 행운 훔치기 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=행운훔치기,n_turns:1,high,섀도우오라.
+X07804,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=자신속성;count=+1,instant,high,솔생성.
+X07804,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,,,own_player,generate_soul,soul=자신속성;count=+1,instant,medium,2차 강화 특징.
+X07804,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07804,4,1턴간 행운 훔치기 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=행운훔치기,n_turns:1,high,섀도우오라.
+X07804,5,니뮤 → 태양의정령N : AP/HP+2,passive,상대 카드=니뮤,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07804,6,니뮤 → 태양의정령N : HC+2,passive,상대 카드=니뮤,,self,modify_coin,HC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07804,7,태양의정령N → 니뮤 : AP/HP+2,passive,상대 카드=니뮤,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과 역방향.
+X07804,8,태양의정령N → 니뮤 : AC+2,passive,상대 카드=니뮤,,self,modify_coin,AC=+2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07804,9,구름의정령 → 태양의정령N : AP/DP/HP+1,passive,상대 카드=구름의정령,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07804,10,구름의정령 → 태양의정령N : C+1,passive,상대 카드=구름의정령,,self,modify_coin,coin=+1,while_on_field,medium,
+X07804,11,태양신의방패 장착시 : AP/HP+2,on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X07804,12,태양신의방패 장착시 : HC+2,on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_coin,HC=+2,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07804,13,민스트럴박스 장착시 : AP+4,on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_stats,ap=+4,while_equipped,high,
+X07804,14,민스트럴박스 장착시 : HC+1,on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_coin,HC=+1,while_equipped,low,AC/DC/HC 보조 수치 원문 보존.
+X07805,1,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거와 삭제된 아이템 레벨에 따른 공체 증가는 복합. 아이템 제거를 정확히 표현할 operation이 없어 other로 보류.
+X07805,2,자신을 제외하고 상태가 없는 아군 필드유닛1에게 어딕션 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=어딕션,n_turns:1,high,섀도우오라.
+X07805,3,로튼좀비N → 억척스런좀비N: AP/HP+1,passive,상대 카드=억척스런좀비N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07805,4,로튼좀비N → 억척스런좀비N: C-1,passive,상대 카드=억척스런좀비N,,self,modify_coin,coin=-1,while_on_field,medium,
+X07805,5,억척스런좀비N → 로튼좀비N : AP/DP/HP+1,passive,상대 카드=억척스런좀비N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과 역방향.
+X07805,6,"로튼콥스아이 장착시 : AP+2, HP+1",on_equip,장착 아이템=로튼콥스아이,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X07805,7,3차 강화 카드는 만능능력 유닛입니다,passive,,,self,equip_rule,ability=만능능력,while_on_field,medium,3차 강화 유닛의 만능능력.
+X07805,8,아이템 착용에 있어서 제한이 전혀 없는 특징,passive,,,self,equip_rule,item_restrictions=none,while_on_field,high,
+X07805,9,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,passive,아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0,while_on_field,high,
+X07806,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대DP,this_attack,high,방어이용.
+X07806,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP를 무시하고 HP를 직접 공격.
+X07806,3,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거 operation 미확정; 공체 증가는 삭제 아이템 레벨 기준.
+X07806,4,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급분노 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=중급분노,n_turns:1,high,섀도우오라.
+X07806,5,하피N → 오버로드렌더N : AP/HP+1,passive,상대 카드=하피N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07806,6,하피N → 오버로드렌더N : C+1,passive,상대 카드=하피N,,self,modify_coin,coin=+1,while_on_field,medium,
+X07806,7,오버로드렌더N → 하피N : AP/HP+1,passive,상대 카드=하피N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과 역방향.
+X07806,8,오버로드렌더N → 하피N : DC-2,passive,상대 카드=하피N,,self,modify_coin,DC=-2,while_on_field,low,AC/DC/HC 보조 수치 원문 보존.
+X07806,9,"파이어캔들 장착시 : AP+1, HP+2",on_equip,장착 아이템=파이어캔들,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,
+X07807,1,"상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압.
+X07807,2,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거 operation 미확정.
+X07807,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 미스틱 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=미스틱,n_turns:1,high,섀도우오라.
+X07807,4,매직오션일 → 사이클론그릭N : AP/HP+2,passive,상대 카드=매직오션일,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07807,5,사이클론그릭N → 매직오션일 : HP+3,passive,상대 카드=매직오션일,,self,modify_stats,hp=+3,while_on_field,medium,상성효과 역방향.
+X07807,6,아쿠아러그 장착시 : AP/DP/HP+1,on_equip,장착 아이템=아쿠아러그,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07808,1,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거 operation 미확정.
+X07808,2,자신을 제외하고 상태가 없는 아군 필드유닛1에게 광폭화 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=광폭화,n_turns:1,high,섀도우오라.
+X07808,3,만드라로즈N → 풀블룸만드라N : AP/HP+1,passive,상대 카드=만드라로즈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07808,4,만드라로즈N → 풀블룸만드라N : C+1,passive,상대 카드=만드라로즈N,,self,modify_coin,coin=+1,while_on_field,medium,
+X07808,5,풀블룸만드라N → 만드라로즈N : AP+2,passive,상대 카드=만드라로즈N,,self,modify_stats,ap=+2,while_on_field,medium,상성효과 역방향.
+X07808,6,풀블룸만드라N → 만드라로즈N : C+1,passive,상대 카드=만드라로즈N,,self,modify_coin,coin=+1,while_on_field,medium,
+X07808,7,"그린애플크림N 장착시 : AP+2, HP+1",on_equip,장착 아이템=그린애플크림N,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X07809,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,medium,연속공격.
+X07809,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP×2,this_attack,medium,감소 후 AP의 2배.
+X07809,3,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거 operation 미확정.
+X07809,4,자신을 제외하고 상태가 없는 아군 필드유닛1에게 아이언실드 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=아이언실드,n_turns:1,high,섀도우오라.
+X07809,5,질풍의검사 → 소드댄서N : AP/HP+2,passive,상대 카드=질풍의검사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07809,6,소드댄서N → 질풍의검사 : AP/HP+2,passive,상대 카드=질풍의검사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과 역방향.
+X07809,7,퓨전클로드N 장착시 : HP+1,on_equip,장착 아이템=퓨전클로드N,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X07809,8,퓨전클로드N 장착시 : C+1,on_equip,장착 아이템=퓨전클로드N,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,
+X07810,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,medium,
+X07810,2,장착 아이템 삭제 후 삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"remove_equipped_items;ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 제거 operation 미확정.
+X07810,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급강화 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=중급강화,n_turns:1,high,섀도우오라.
+X07810,4,스톤맨 → 어스홀더N : AP/HP+1,passive,상대 카드=스톤맨,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07810,5,스톤맨 → 어스홀더N : C+1,passive,상대 카드=스톤맨,,self,modify_coin,coin=+1,while_on_field,medium,
+X07810,6,어스홀더N → 스톤맨 : AP/HP+2,passive,상대 카드=스톤맨,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과 역방향.
+X07810,7,검게변한바위N 장착시 : AP+1,on_equip,장착 아이템=검게변한바위N,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X07810,8,검게변한바위N 장착시 : C+1,on_equip,장착 아이템=검게변한바위N,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,
+X07811,1,"상대가 마법이면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대 카드=마법,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압.
+X07811,2,장착 아이템 파괴 후 파괴된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,자신 속성 2소울,equipped_unit,other,"destroy_equipped_items;ap=+(파괴된 아이템 레벨/2, 올림);hp=+(파괴된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 파괴 operation을 직접 표현할 enum이 없어 other.
+X07811,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급행운 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 1소울,ally_field_unit_1,apply_status,status=중급행운,n_turns:1,high,섀도우오라.
+X07811,4,세인트라이저 → 추기경N : AP/HP+2,passive,상대 카드=세인트라이저,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07811,5,추기경N → 세인트라이저 : AP/HP+1,passive,상대 카드=세인트라이저,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과 역방향.
+X07811,6,추기경N → 세인트라이저 : C+1,passive,상대 카드=세인트라이저,,self,modify_coin,coin=+1,while_on_field,medium,
+X07811,7,축복의샘물 장착시 : AP/DP/HP+1,on_equip,장착 아이템=축복의샘물,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07812,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
+X07812,2,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,상태 부여.
+X07812,3,1~5개 : AC/HC+1,on_status_start,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,modify_coin,AC=+1;HC=+1,persistent,low,"AC/HC의 정확한 게임 내 효과 해석은 미확정, 원문값 보존."
+X07812,4,6~7개 : C+1,on_status_start,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
+X07812,5,8~9개 : AC/HC+2,on_status_start,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
+X07812,6,10개 : C+2,on_status_start,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
+X07812,7,10개 : 코인확률+5%,on_status_start,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07812,8,1~5:AP+1,on_status_start,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공체 단계표.
+X07812,9,6~10:HP+1,on_status_start,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,
+X07812,10,11~15:AP/HP+1,on_status_start,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,
+X07812,11,16:AP/DP/HP+1,on_status_start,동일 속성 유소울 생성량 16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,
+X07812,12,"17:AP+2,DP/HP+1",on_status_start,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,
+X07812,13,"18:AP/DP+2,HP+1",on_status_start,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,
+X07812,14,19:AP/DP/HP+2...순으로 증가,on_status_start,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,19 이후 증가 규칙의 후속 수치가 원문에서 생략부호로만 제시됨.
+X07813,1,적 1파괴시,on_kill,적 유닛 파괴,,ally_hand_unit_one,replace_skill,skill=무소울 수에 따른 강화 특수능력,permanent,medium,소울테이밍. 아군 핸드 유닛 1 대상.
+X07813,2,1개 : 1차 강화,on_kill,대상 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차 강화,permanent,medium,기존 능력 제거 후 강화 능력 부여.
+X07813,3,2개 : 2차 강화,on_kill,대상 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차 강화,permanent,medium,
+X07813,4,3개 : 3차 강화,on_kill,대상 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차 강화,permanent,medium,
+X07813,5,4개 : 4차 강화,on_kill,대상 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차 강화,permanent,medium,
+X07813,6,5이상 : 5차 강화,on_kill,대상 핸드 유닛 무소울≥5,,ally_hand_unit_one,replace_skill,skill=5차 강화,permanent,medium,
+X07813,7,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,2무소울(반복 시 1무소울 추가),self,modify_stats,ap=+(동일 종족 아군 필드 유닛 수);hp=+(동일 종족 아군 필드 유닛 수),n_turns:1,medium,종족형 섀도우펌핑.
+X07813,8,자신의 종족과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경,activated,,1무소울,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,종족과 소속 동시 변경.
+X07814,1,적 1파괴시,on_kill,적 유닛 파괴,,ally_hand_unit_one,replace_skill,skill=무소울 수에 따른 강화 특수능력,permanent,medium,소울테이밍.
+X07814,2,1개 : 1차 강화,on_kill,대상 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차 강화,permanent,medium,
+X07814,3,2개 : 2차 강화,on_kill,대상 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차 강화,permanent,medium,
+X07814,4,3개 : 3차 강화,on_kill,대상 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차 강화,permanent,medium,
+X07814,5,4개 : 4차 강화,on_kill,대상 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차 강화,permanent,medium,
+X07814,6,5이상 : 5차 강화,on_kill,대상 핸드 유닛 무소울≥5,,ally_hand_unit_one,replace_skill,skill=5차 강화,permanent,medium,
+X07814,7,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,2무소울(반복 시 1무소울 추가),self,modify_stats,ap=+(동일 소속 아군 필드 유닛 수);hp=+(동일 소속 아군 필드 유닛 수),n_turns:1,medium,소속형 섀도우펌핑.
+X07814,8,자신의 종족과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경,activated,,1무소울,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,종족과 소속 동시 변경.
+X07815,1,적 1파괴시,on_kill,적 유닛 파괴,,ally_hand_unit_one,replace_skill,skill=무소울 수에 따른 강화 특수능력,permanent,medium,소울테이밍.
+X07815,2,1개 : 1차 강화,on_kill,대상 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차 강화,permanent,medium,
+X07815,3,2개 : 2차 강화,on_kill,대상 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차 강화,permanent,medium,
+X07815,4,3개 : 3차 강화,on_kill,대상 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차 강화,permanent,medium,
+X07815,5,4개 : 4차 강화,on_kill,대상 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차 강화,permanent,medium,
+X07815,6,5이상 : 5차 강화,on_kill,대상 핸드 유닛 무소울≥5,,ally_hand_unit_one,replace_skill,skill=5차 강화,permanent,medium,
+X07815,7,자신의 유지비1 영구히 제거,activated,,2무소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 하나 남을 때까지.
+X07816,1,적 1파괴시,on_kill,적 유닛 파괴,,ally_hand_unit_one,replace_skill,skill=무소울 수에 따른 강화 특수능력,permanent,medium,소울테이밍.
+X07816,2,1개 : 1차 강화,on_kill,대상 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차 강화,permanent,medium,
+X07816,3,2개 : 2차 강화,on_kill,대상 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차 강화,permanent,medium,
+X07816,4,3개 : 3차 강화,on_kill,대상 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차 강화,permanent,medium,
+X07816,5,4개 : 4차 강화,on_kill,대상 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차 강화,permanent,medium,
+X07816,6,5이상 : 5차 강화,on_kill,대상 핸드 유닛 무소울≥5,,ally_hand_unit_one,replace_skill,skill=5차 강화,permanent,medium,
+X07816,7,장착 아이템 파괴 후 파괴된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,,1무소울,equipped_unit,other,"destroy_equipped_items;ap=+(파괴된 아이템 레벨/2, 올림);hp=+(파괴된 아이템 레벨/2, 올림)",permanent,low,장착 아이템 파괴 operation 미확정.
+X07817,1,공격 당한 유닛이 장비면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 장비,,opponent,add_bonus_damage,2,this_attack,high,장비숙련.
+X07817,2,해골제작자C → 해골제작자B : AP/DP/HP+1,passive,상대 카드=해골제작자C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.
+X07817,3,해골제작자B → 해골제작자C : DP+1,passive,상대 카드=해골제작자B,,self,modify_stats,dp=+1,while_on_field,medium,상성효과 역방향.
+X07817,4,해골제작자B → 해골제작자C : C+1,passive,상대 카드=해골제작자B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07818,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=자신속성;count=+1,instant,high,솔생성.
+X07818,2,해골제작자C → 해골제작자B : AP/DP/HP+1,passive,상대 카드=해골제작자C,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07818,3,해골제작자B → 해골제작자C : DP+1,passive,상대 카드=해골제작자B,,self,modify_stats,dp=+1,while_on_field,medium,
+X07818,4,해골제작자B → 해골제작자C : C+1,passive,상대 카드=해골제작자B,,self,modify_coin,coin=+1,while_on_field,medium,
+X07819,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,AP ≥ 1,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,공격이용. 적 AP 감소.
+X07819,2,감소된 수치만큼 추가 공격 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,"+(자신 AP/2, 올림)",this_attack,medium,공격이용. 감소량과 같은 추가 데미지.
+X07819,3,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07819,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가",on_status_start,동일 소속 아군 필드·핸드 유닛 수(자신 포함),,self,modify_stats,stats=클랜상태_유닛수별_공방체표,n_turns:3,medium,클랜 상태. 세부 수치표는 아래 source_span 행들의 원문 단계별 수치로 보존.
+X07819,5,유닛1 : AP+1,on_status_start,동일 소속 아군 필드·핸드 유닛 수=1,,self,modify_stats,ap=+1,n_turns:3,medium,
+X07819,6,"유닛2 : AP+1, HP+1",on_status_start,동일 소속 아군 필드·핸드 유닛 수=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,
+X07819,7,"유닛3 : AP+1, DP+1, HP+1",on_status_start,동일 소속 아군 필드·핸드 유닛 수=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,
+X07819,8,"유닛4 : AP+2, DP+1, HP+1",on_status_start,동일 소속 아군 필드·핸드 유닛 수=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,
+X07819,9,"유닛5 : AP+2, DP+1, HP+2",on_status_start,동일 소속 아군 필드·핸드 유닛 수=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,
+X07819,10,"유닛6 : AP+2, DP+2, HP+2",on_status_start,동일 소속 아군 필드·핸드 유닛 수=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,
+X07819,11,"유닛7 : AP+3, DP+2, HP+2",on_status_start,동일 소속 아군 필드·핸드 유닛 수=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,
+X07819,12,"유닛8 : AP+3, DP+2, HP+3",on_status_start,동일 소속 아군 필드·핸드 유닛 수=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,
+X07819,13,"유닛9 : AP+3, DP+3, HP+3",on_status_start,동일 소속 아군 필드·핸드 유닛 수=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,
+X07819,14,"유닛10 : AP+4, DP+3, HP+3",on_status_start,동일 소속 아군 필드·핸드 유닛 수=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,
+X07820,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X07820,2,자신의 속성소울을 영구히 유지비(무소울)로 교체,activated,유소울 보유,,자신 속성 2소울,self,convert_soul,from=자신속성 유소울;to=무소울(유지비);count=1,permanent,medium
+X07820,3,영구히 자신의 공체+1,activated,유소울 보유,,자신 속성 2소울,self,modify_stats,ap=+1;hp=+1,permanent,medium
+X07820,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 아래 분기.
+X07820,5,0~ 3 레벨(지형포함): 아이템 미장착 아군 필드 유닛1에게 저주의인형 아이템 장착,activated,소각 카드 레벨 0~3; 대상 유닛 아이템 미장착,,ally_field_unit_1,equip_card,card=저주의인형,instant,medium,소각한 핸드 카드 레벨 조건.
+X07820,6,4~ 5 레벨: 아군 필드 다음 위치에 다크플레임 유닛 소환,activated,소각 카드 레벨 4~5,,next_ally_field_unit,create_card,card=다크플레임;type=unit,instant,medium,다음 위치 소환.
+X07820,7,6레벨 이상: 아군 필드 다음 위치에 데스메리오트 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=데스메리오트;type=magic,instant,medium,다음 위치 소환.
