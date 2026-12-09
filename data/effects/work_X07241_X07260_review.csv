@@ -36,7 +36,7 @@ X07256,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍�
 X07257,1,AP 1이상 공격시 아군 핸드 1번 슬롯의 카드는 해당 속성의 지정된 아이템 카드로 교체된다,on_attack,AP ≥ 1,,ally_hand_card_one,transform_card,card=속성별 지정 아이템;slot=1,instant,medium,트레져헌팅; 속성별 아이템 목록은 원문에 열거
 X07257,2,포밍트랜스 기술 부여,passive,,,self,grant_skill,skill=포밍트랜스,while_on_field,medium,상성효과; 일곱 아이템 모두와 상성
 X07258,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은 종족 아군 유닛 수,this_attack,medium,트라이브어택
-X07258,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",passive,에카마엘 지형 수 홀수/짝수,,self,modify_stats,odd=ap+1;even=hp+1,while_on_field,medium,에카마엘상태; 지형 수 기준
+X07258,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",passive,아군 필드 지형 수 홀수/짝수,,self,modify_stats,odd=ap+1;even=hp+1,while_on_field,medium,에카마엘상태; 사용자 확정 규칙에 따라 아군 필드 지형 수 기준
 X07258,3,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1;exclude=self;same_race=true,while_on_field,medium,트라이브오라
 X07259,1,"AP1 이상으로 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
 X07259,2,소환시 히어로 상태가 영구히 부여되어 소환됩니다,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명 별도
