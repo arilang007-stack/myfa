@@ -257,3 +257,11 @@
 - 사용자 확정: "해당 히어로가 지닌 히어로 능력 카운터 수"의 증감은 기존 히어로 포인트 증감과 같은 개념으로 분류한다.
 - 따라서 해당 카운터의 증감은 별도 operation을 만들지 않고 기존 `modify_hero_point`를 사용한다.
 - 근거: 2026-12-09 사용자 직접 확인.
+
+
+## X08121–X08140 전용 operation 사용자 승인 (2026-12-10)
+- 사용자 승인에 따라 `reset_kill_count`와 `change_attribute`를 효과 분류 허용 operation에 추가한다.
+- `reset_kill_count`: 대상 유닛의 누적 킬 수를 0으로 초기화한다. value 형식은 `kill_count=0`.
+- `change_attribute`: 대상 카드/유닛의 속성을 지정 속성으로 변경한다. X08128에서는 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경한다. 동률 처리 방식은 원문에 없어 미확정으로 둔다.
+- 적용: X08128, X08129–X08135 및 이후 동일한 의미의 효과. 작업 브랜치 chatgpt-workspace의 MASTER_INSTRUCTIONS.md와 effect_classification_guide.md에 허용값 정의를 반영한다. main은 읽기 전용.
+- 근거: 2026-12-10 사용자 승인.
