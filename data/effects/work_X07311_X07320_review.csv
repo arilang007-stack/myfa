@@ -1,0 +1,31 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07311,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07311,2,크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07311,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,status=훈련,,self,modify_stats,ap=+(훈련 상태 아군 유닛 수);dp=+(훈련 상태 아군 유닛 수);hp=+(훈련 상태 아군 유닛 수),while_on_field,medium,포함 여부와 갱신 시점은 원문에 별도 설명 없음
+X07312,1,방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07312,2,방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
+X07312,3,데저트이글은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07312,4,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,status=훈련,,self,modify_stats,ap=+(훈련 상태 아군 유닛 수);dp=+(훈련 상태 아군 유닛 수);hp=+(훈련 상태 아군 유닛 수),while_on_field,medium,포함 여부와 갱신 시점은 원문에 별도 설명 없음
+X07313,1,디펜브레스 / AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07313,2,펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07313,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,status=훈련,,self,modify_stats,ap=+(훈련 상태 아군 유닛 수);dp=+(훈련 상태 아군 유닛 수);hp=+(훈련 상태 아군 유닛 수),while_on_field,medium,포함 여부와 갱신 시점은 원문에 별도 설명 없음
+X07314,1,매직인크리스 / 적1 파괴시 상대 핸드 마법의 소환소울을 1 무소울 증가시킨다.,on_kill,적 1 파괴,,enemy_hand_card_one,other,상대 핸드 마법 소환 소울의 무소울 +1,instant,low,마법 카드 소환 비용 증감 전용 operation 없음; 원문 효과 보존
+X07315,1,"스포트라이트 / 자신 파괴시, 적 필드에 표적상태가 부여된 유닛이 없을경우, 자신 파괴한 유닛에게 3턴간 표적상태를 부여한다.",on_destroy,적 필드에 표적상태 보유 유닛 없음,,opponent,apply_status,status=표적,n_turns:3,high,자신을 파괴한 적 유닛에 부여
+X07315,2,표적상태 : 아군 필드 맨 앞으로 이동한다.,on_status_start,status=표적,,self,move_card,destination=소유자 필드 맨 앞,instant,medium,표적을 보유한 유닛은 해당 소유자 필드의 맨 앞으로 이동
+X07316,1,"가면쓰기 : 적 1파괴시, 야누스가면을 장착한다.",on_kill,적 1 파괴,,self,equip_card,card=야누스가면,instant,high,
+X07316,2,"야누스가면(만능능력)○ : 야누스, 0/*/0",on_equip,,,equipped_unit,equip_rule,card=야누스;stats=0/*/0;ability=만능능력,while_equipped,medium,장착 카드의 규칙/능력 표기
+X07316,3,"AP 1이상 공격시, 적 핸드 카드수로 공격하고, 아군 핸드 카드수 = 자신 HP가 된다.",on_attack,AP ≥ 1,,self,set_attack_power,attack_power=적 핸드 카드 수;hp=아군 핸드 카드 수,this_attack,medium,공격 수치와 HP 설정을 포함한 복합 구절
+X07317,1,공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07317,2,공방체 수치나 코인에 H기호가 있는 경우는 핸드 카드수에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07317,3,"악몽의망토는 F+HC2/1/6-C1 의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+4C2/1/6-C1 의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,F+HC2/1/6-C1; 예시 조건에서 2+4C2/1/6-C1,instant,low,HC/C의 의미 및 조합 산식 미확정
+X07318,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07318,2,뱀파이어캣 → 불사의에브릭 : AP+3,passive,상성: 뱀파이어캣 → 불사의에브릭,,other,modify_stats,ap=+3,while_on_field,high,
+X07318,3,HC-1,passive,상성: 뱀파이어캣 → 불사의에브릭,,other,other,HC=-1,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 원문 보존
+X07318,4,공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07318,5,"뱀파이어캣은 1+2CF/0/4-CF 의 코인을 가지고 있으므로, 소환시 필드 카드수가 2라면 1+2C2/0/4-C2 의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,1+2CF/0/4-CF; 필드 카드수 2 예시=1+2C2/0/4-C2,instant,low,F/C 조합 산식에서 C의 의미 미확정
+X07319,1,방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07319,2,공방체 수치나 코인에 T기호가 있는 경우는 소환된 턴의 일의 자리에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,T 기호가 붙은 공방체·코인 수치는 소환 턴 일의 자리로 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07319,3,공방체 수치나 코인에 H기호가 있는 경우는 핸드 카드수에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,H 기호가 붙은 공방체·코인 수치는 핸드 카드 수에 따라 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07319,4,"라바팔로워는 T+C1/1-C1/6-CH 의 코인을 가지고 있으므로, 소환시 턴의 일의 자리가 7이이고 핸드카드수가 3이라면, 7+C1/1-C1/6-C3 의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,T+C1/1-C1/6-CH; 예시: 7+C1/1-C1/6-C3,instant,low,T/H/C 기호 조합의 정확한 계산 의미 미확정
+X07320,1,공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다.,on_summon,,,self,other,F 기호가 붙은 공방체·코인 수치는 필드 카드 수에 따라 결정,instant,low,동적 공방체/코인 산식의 전용 operation 없음
+X07320,2,"볼케닉페어리는 2+FC1/0/2 의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2라면 2+2C1/0/2 의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,2+FC1/0/2; 필드 카드수 2 예시=2+2C1/0/2,instant,low,F/C 기호 조합 산식에서 C의 의미 미확정
