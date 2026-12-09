@@ -8575,3 +8575,30 @@ X06999,2,AP+1,passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+1,whi
 X06999,3,HP+3,passive,상성카드=아쿠아아이N,,self,modify_stats,hp=+3,while_on_field,high,상성효과.
 X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
 X07000,4,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=멀리보는로이,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,상성효과 수신.
+X07002,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여",on_attack,AP≥1;상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
+X07003,1,AP+2,passive,상성카드=래빗마담,,self,modify_stats,ap=+2,while_on_field,high,상성효과.
+X07008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
+X07008,2,"템플러의갑주를 장착하면, HP+1 효과를 받습니다",on_equip,아이템=템플러의갑주,,self,modify_stats,hp=+1,while_equipped,high,상성 아이템 장착 효과.
+X07010,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07010,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07010,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07010,4,DP/HP+1,passive,상성카드=악령의악보,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과.
+X07011,4,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07011,5,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07012,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07012,3,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07012,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07013,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
+X07013,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07013,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07014,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP≥1;적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
+X07014,3,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07014,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07015,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07015,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07016,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
+X07016,3,탐욕의갑옷 장착시 HP+1,on_equip,아이템=탐욕의갑옷,,self,modify_stats,hp=+1,while_equipped,high,상성효과.
+X07017,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP≥1,,opponent,pierce_dp,,this_attack,high,관통공격.
+X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택. 적 다음 유닛의 HP 감소.
+X07020,2,AP+3,passive,상성카드=래빗시프,,self,modify_stats,ap=+3,while_on_field,high,상성효과.
+X07020,3,HP+1,passive,상성카드=래빗시프,,self,modify_stats,hp=+1,while_on_field,high,상성효과.
