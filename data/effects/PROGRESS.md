@@ -3227,3 +3227,11 @@
 - 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; other/unknown 1/40.
 - 상세 감사: `data/effects/audit_X07121_X07140_round1.md`.
 - Master는 100-ID 전체 분류 후 검수·통합. 다음 내부 작업 X07141.
+
+
+## X07141–X07160 신규 분류 1차 작업 (2026-12-09)
+- 승인 범위 X07081–X07180 중 네 번째 내부 단위 X07141–X07160 20/20 ID 분류.
+- 작업본 `data/effects/work_X07141_X07160_review.csv`: 39행, high 18, medium 14, low 7.
+- 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0. AC 사용자 확정 예외 4행 외 other/unknown 0.
+- 상세 감사: `data/effects/audit_X07141_X07160_round1.md`.
+- 다음 내부 작업 ID X07161.
