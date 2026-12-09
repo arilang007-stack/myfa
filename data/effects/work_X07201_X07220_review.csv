@@ -30,7 +30,7 @@ X07208,3,DC-1,passive,,,opponent,other,DC=-1,while_on_field,low,상성 부가 DC
 X07209,1,"AP 1 이상 공격시, 적 행동가능 다음 유닛은 AP, DP-3",on_attack,AP ≥ 1; 대상은 행동 가능,,next_enemy_field_unit,modify_stats,ap=-3;dp=-3,this_attack,high,초음파공격
 X07210,1,공격시 자신의 DP+2,on_attack,,,self,modify_stats,dp=+2,this_attack,high,강한은폐공격
 X07211,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
-X07212,1,상대 공격시 자신의 AP에 DPX2를 더해 공격한다,on_attack,상대를 공격시,,self,set_attack_power,AP+(상대DPx2),this_attack,high,강한돌진공격; 추가 공격 데미지로 명시
+X07212,1,자신의 AP에 DPX2를 더해 공격한다,on_attack,상대를 공격시,,self,set_attack_power,AP+(상대DPx2),this_attack,high,강한돌진공격; 추가 공격 데미지로 명시
 X07212,2,HP+2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,에메스 → 데브데네
 X07212,3,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 효과 종류 미확정
 X07213,1,아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴,,self,set_attack_power,AP+(아군·적군 남은 무소울 합),this_attack,high,솔카운터
