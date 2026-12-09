@@ -38,7 +38,7 @@
 "X08076","2","자신의 NCS소울1을 영구히 자신의 유지비로 변경하여 아군 핸드 빈공간1에 재생성.","on_destroy","자신 NCS소울 1 보유; 아군 핸드 빈공간 1 존재","","own_player","modify_upkeep","NCS소울=1;upkeep=permanent","permanent","high","NCS소울을 유지비로 변경."
 "X08076","3","아군 핸드 빈공간1에 재생성.","on_destroy","아군 핸드 빈공간 1 존재","","ally_hand_unit_one","create_card","card=피닉스대학생;slot=1;stats=파괴 후 변경 능력치","instant","medium","파괴 후 능력치가 변경된 상태로 핸드 재생성."
 "X08076","4","필드에 소환된 이후에는 다음 턴에 일시적으로 변경된 능력치가 초기화됩니다.","turn_start","재생성 카드가 필드에 소환된 다음 턴","","self","reset_stats","","instant","high","다음 턴 변경 능력치 초기화."
-"X08076","5","상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가.","on_destroy","상대 공격 전 상태 데미지 처리로 HP ≤ 0","","self","other","recreation_blocked=true","instant","high","재생성 불가 조건."
+"X08076","5","상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가.","on_destroy","상대 공격 전 상태 데미지 처리로 HP ≤ 0","","self","other","recreation_blocked=true","instant","medium","재생성 불가 조건."
 "X08076","6","피닉스대학생 → 피닉스수험생: HP+2.","passive","상성카드=피닉스수험생","","other","modify_stats","hp=+2","while_on_field","high",""
 "X08076","7","피닉스수험생 → 피닉스대학생: C+1, 5%.","passive","상성카드=피닉스대학생","","self","other","C=+1;value=5%","while_on_field","low","C/5% 의미 미확정."
 "X08077","1","AP1 이상 공격시, 상대 핸드 아이템 미장착 유닛1에게 낡은지도 장착.","on_attack","AP ≥ 1; 상대 핸드 유닛1이 아이템 미장착","","enemy_hand_unit_one","equip_rule","item=낡은지도","instant","high",""
