@@ -6,7 +6,7 @@
 - 검사 2 ID: 20/20, 누락 0, 범위 밖 0.
 - 검사 3 trigger/target/operation enum 오류: 0.
 - 검사 4 duration 오류/공란: 0.
-- 검사 5 source_span 원문 불일치: 1.
+- 검사 5 source_span 원문 불일치: 0.
 - 검사 6 동일 ID source_span 중복: 0; Master 고유 키 충돌: 0; effect_no 연속성 오류: 0.
 - 검사 7 other/unknown: 21/67 (31.34%). 고유 특능 제한, AC/C, F기호 동적 수치 등 미확정 내용을 보존.
 - 검사 8 원문 외 효과 생성 여부: 의미 재검수 전으로 최종 판정 보류.
