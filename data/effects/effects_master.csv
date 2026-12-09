@@ -8273,3 +8273,12 @@ X06638,1,"아군 필드 골렘 종족 유닛의 DP / 수치 합만큼 적 필드
 X06639,4,파괴 유닛 / 의 레벨만큼 아군 다음턴 생성무 / 소울 증가.,activated,적 필드 유닛 파괴 성공,,own_player,generate_soul,neutral_soul=+파괴된 유닛 레벨;timing=next_turn,instant,high,
 X06640,1,레벨만큼 아군 필드 / 유닛 전체의 AP를 증가시킨 후,activated,,,all_allies,modify_stats,ap=+성화봉송 레벨;targets=아군 필드 유닛 전체,n_turns:1,high,
 X06640,2,아이템 1을 생성한다.,activated,아군 핸드 빈공간 존재,,ally_hand_card_one,create_card,card=성화봉송;count=1;destination=아군 핸드,instant,high,성화봉송 아이템: 파괴 시 다음 위치 유닛에 원본 아이템 장착
+X06643,2,중급열사 상태를 1턴간 부여한다.,activated,앞선 효과 대상 적 필드 유닛,,all_enemies,apply_status,status=중급열사,n_turns:1,high,상태명과 1턴 명시
+X06645,4,아군 필드 최저레벨 암흑속성 유닛1의 AP/HP를 2 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,특수기술의 대상·수치 명시
+X06648,3,/ 증가된 아군 필드 유닛 수만큼 아 / 군 핸드 숲속성 최저레벨 유닛 / DP를 증가후 유지비 1영구감소.,activated,,,ally_hand_unit_one,modify_upkeep,upkeep=-1,permanent,high,주 효과에 영구 감소 명시
+X06649,5,각각 리크리에이트 공격기술을 영구히 추가 부여한다.,activated,,,ally_field_unit_1,grant_skill,skill=리크리에이트 공격,permanent,high,특수기술의 기술 부여
+X06651,2,아군 핸드/필드 빛속성 유닛 / 전체의 유지비를 영구 1 감소.,activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 핸드/필드 빛속성 유닛,permanent,high,주 효과의 영구 유지비 감소
+X06651,4,"★ 사소한실수 ●●● : 아군 필드 빛속성 유닛 전체의 유지비를 영구히 1 감소시킨 후,",activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 필드 빛속성 유닛,permanent,high,특수기술 사소한실수의 효과
+X06652,2,아 / 군 필드 최저레벨 암흑속성 유닛 / 1의 AP/HP를 2 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,대상·수치 명확
+X06656,3,각각 리크리에이트 공격 / 기술을 영구히 추가 부여한다.,activated,,,ally_field_unit_1,grant_skill,skill=리크리에이트 공격,permanent,high,영구 기술 부여
+X06658,2,아군 필드 유지비가 없는 빛속성,activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 필드 빛속성 유닛,permanent,high,영구 유지비 감소
