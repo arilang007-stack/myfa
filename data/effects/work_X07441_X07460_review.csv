@@ -1,8 +1,8 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07441,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP≥1,,opponent,deal_damage,damage=상대 DP+자신 AP; HP 직접 공격,this_attack,medium,DP를 AP에 더해 HP에 직접 피해
-X07442,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_hand_all,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,가변 턴 지속; duration enum 한계로 임시 표기
+X07442,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
 X07443,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
-X07444,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_hand_all,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,가변 턴 지속; duration enum 한계로 임시 표기
+X07444,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
 X07445,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
 X07446,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다(추가데미지).",on_attack,,,self,set_stats,hp=1,this_attack,high,감소 HP를 AP에 더하는 추가 피해
 X07447,1,해적선장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,persistent,high,랭크 안내 문구만 존재; 전투 효과 없음
