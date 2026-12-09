@@ -1,21 +1,81 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X07701,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,스콜라상태·핸드 생성 효과는 전체 재검수에서 별도 분리.
-X07702,1,상대 유닛이 특수능력을 보유하고 있다면 일반공격으로 변경,on_attack,AP ≥ 1; 상대가 특수능력 보유,,opponent,replace_skill,skill=일반공격,permanent,high,AP/DP 설정 및 얼라이디펜스는 전체 재검수에서 별도 분리.
-X07703,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,permanent,high,상성효과는 전체 재검수에서 분리.
-X07704,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호 변환,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,dp,n_turns:1,high,
-X07705,1,"AP1 이상 공격시, 아군 핸드 유닛1의 AP+3",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+3,n_turns:1,high,레이셜디펜스는 전체 재검수에서 별도 분리.
-X07706,1,"AP1이상으로 공격시, Turn의 1의자리수 만큼 추가 데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,Turn의 1의 자리 수,this_attack,medium,
-X07707,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,상성효과는 전체 재검수에서 분리.
-X07708,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -2",on_kill,적 1 파괴; 다음 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2;hp=-2,n_turns:1,high,얼라이디펜스는 전체 재검수에서 별도 분리.
-X07709,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,다음 구절의 HP 직접공격은 별도 행으로 추가 예정.
-X07710,1,"AP1 이상 공격시, 적 유닛의 유소울 절반(올림) 만큼 공체 증가 후 공격",on_attack,AP ≥ 1,,self,modify_stats,"ap=+(적 유닛 유소울 수/2, 올림);hp=+(적 유닛 유소울 수/2, 올림)",this_attack,medium,공체=AP·HP로 해석. 유소울 수 산정 기준 미확정.
-X07711,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,dp,n_turns:1,high,상성효과는 전체 재검수에서 분리.
-X07712,1,"AP1 이상 공격시, 아군 다음턴 생성 소울 +2",on_attack,AP ≥ 1,,own_player,generate_soul,count=+2;when=next_turn;type=자신 속성,instant,medium,기존 자신의 속성 소울 생성과 함께 추가되는 것으로 해석.
-X07713,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,상성효과는 전체 재검수에서 분리.
-X07714,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,상성효과는 전체 재검수에서 분리.
-X07715,1,"AP1 이상 공격시, 아군 핸드 유닛1의 DP+2",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+2,n_turns:1,high,얼라이디펜스는 전체 재검수에서 별도 분리.
-X07716,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,감소한 HP의 추가 데미지는 별도 행으로 추가 예정.
-X07717,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어 중 피격,,self,modify_stats,ap=+(감소한 HP),n_turns:1,medium,
-X07718,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,permanent,high,상성효과는 전체 재검수에서 분리.
-X07719,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,상성효과는 전체 재검수에서 분리.
-X07720,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 장비,,opponent,add_bonus_damage,2,this_attack,high,상성효과는 전체 재검수에서 분리.
+X07701,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07701,2,스콜라상태 무한턴 부여,on_summon,,,self,apply_status,status=스콜라상태,persistent,high,
+X07701,3,소울 코스트시 킬수 1 감소,on_soul_cost,아군 핸드 빈 공간 존재,,own_player,other,킬 수 -1,instant,medium,카드 생성의 선행 비용. 킬 수 부족 시 효과 없음.
+X07701,4,아군 핸드 빈공간에 중급생명회복상태가 3턴간 부여된 매지컬스태프 카드를 소울을 NCS로 바꾸어 생성,on_soul_cost,킬 수 ≥ 1; 아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=매지컬스태프;status=중급생명회복(3턴);soul=NCS,instant,medium,핸드 빈 공간에 생성. 복합 생성 효과.
+X07701,5,소환 후 소울코스트시 매지컬스태프의 소울이 금속소울로 돌아옴,on_soul_cost,매지컬스태프 소환 후,,other,convert_soul,from=NCS;to=금속소울,instant,low,생성 카드의 소울 구성 복귀로 해석하나 정확한 대상 슬롯·변환 방식은 미확정.
+X07702,1,상대 유닛이 특수능력을 보유하고 있다면 일반공격으로 변경,on_attack,AP ≥ 1; 상대가 특수능력 보유,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
+X07702,2,AP/DP=0,on_attack,AP ≥ 1; 상대가 특수능력 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07702,3,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07703,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,
+X07703,2,카핀기노 → 카핀포노펜 : AP/HP+1,passive,상성: 카핀기노 → 카핀포노펜,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07703,3,HC-2,passive,상성: 카핀기노 → 카핀포노펜,,self,other,HC=-2,n_turns:1,low,HC 엔진 의미 미확정.
+X07703,4,카핀포노펜 → 카핀기노 : AP/HP+1,passive,상성: 카핀포노펜 → 카핀기노,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07703,5,HC+2,passive,상성: 카핀포노펜 → 카핀기노,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07704,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호 변환,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전. 실제 적용 가능 기호는 복합 규칙.
+X07704,2,포저포쉬 → 포저넬메 : AP+2,passive,상성: 포저포쉬 → 포저넬메,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
+X07704,3,HC+2,passive,상성: 포저포쉬 → 포저넬메,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07704,4,포저넬메 → 포저포쉬 : AP+2,passive,상성: 포저넬메 → 포저포쉬,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
+X07704,5,HC+2,passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07705,1,"AP1 이상 공격시, 아군 핸드 유닛1의 AP+3",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+3,n_turns:1,high,
+X07705,2,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 종족 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 종족 유닛 수만큼 감소.
+X07706,1,"AP1이상으로 공격시, Turn의 1의자리수 만큼 추가 데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,현재 Turn의 1의 자리 수,this_attack,medium,현재 게임 턴 수의 1의 자리 숫자를 추가 데미지로 적용.
+X07706,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07707,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07707,2,포저포쉬 → 포저넬메 : AP+2,passive,상성: 포저포쉬 → 포저넬메,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
+X07707,3,HC+2,passive,상성: 포저포쉬 → 포저넬메,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07707,4,포저넬메 → 포저포쉬 : AP+2,passive,상성: 포저넬메 → 포저포쉬,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.
+X07707,5,HC+2,passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07708,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -2",on_kill,적 필드 유닛 1 파괴; 다음 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2;hp=-2,n_turns:1,medium,행동 가능한 다음 적 유닛이 있을 때 적용.
+X07708,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07709,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
+X07709,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X07709,3,HP+1,passive,상성효과,,self,modify_stats,hp=+1,n_turns:1,medium,상성 부가효과.
+X07709,4,AC-3,passive,상성효과,,self,other,AC=-3,n_turns:1,low,AC 엔진 의미 미확정.
+X07710,1,"AP1 이상 공격시, 적 유닛의 유소울 절반(올림) 만큼 공체 증가 후 공격",on_attack,AP ≥ 1,,self,modify_stats,"ap=+(적 유닛 유소울 수/2, 올림);hp=+(적 유닛 유소울 수/2, 올림)",this_attack,medium,공체를 AP/HP로 해석. 대상 적 유닛의 유소울 수 산정 기준 미확정.
+X07710,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07711,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전. 실제 적용 가능 기호는 복합 규칙.
+X07711,2,바니트 → 더드나베인 : HP+1,passive,상성: 바니트 → 더드나베인,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07711,3,C+1,passive,상성: 바니트 → 더드나베인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07711,4,더드나베인 → 바니트 : HP+1,passive,상성: 더드나베인 → 바니트,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07711,5,C+1,passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07712,1,"AP1 이상 공격시, 아군 다음턴 생성 소울 +2",on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=+2;when=next_turn,instant,medium,기존 자신의 속성 소울 생성에 추가로 +2.
+X07712,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07713,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07713,2,카핀기노 → 카핀포노펜 : AP/HP+1,passive,상성: 카핀기노 → 카핀포노펜,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07713,3,HC-2,passive,상성: 카핀기노 → 카핀포노펜,,self,other,HC=-2,n_turns:1,low,HC 엔진 의미 미확정.
+X07713,4,카핀포노펜 → 카핀기노 : AP/HP+1,passive,상성: 카핀포노펜 → 카핀기노,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07713,5,HC+2,passive,상성: 카핀포노펜 → 카핀기노,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07714,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07714,2,바니트 → 더드나베인 : HP+1,passive,상성: 바니트 → 더드나베인,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07714,3,C+1,passive,상성: 바니트 → 더드나베인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07714,4,더드나베인 → 바니트 : HP+1,passive,상성: 더드나베인 → 바니트,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07714,5,C+1,passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07715,1,"AP1 이상 공격시, 아군 핸드 유닛1의 DP+2",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+2,n_turns:1,high,
+X07715,2,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_defend,,,self,reduce_damage_taken,동일 소속 아군 필드 유닛 수(자신 제외),this_attack,medium,아군 필드의 동일 소속 유닛 수만큼 감소.
+X07716,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,
+X07716,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,공격 전 HP-1,this_attack,medium,HP를 1로 설정해 감소한 수치를 추가 데미지로 적용.
+X07716,3,루나틱보어 → 라이케 : HP+1,passive,상성: 루나틱보어 → 라이케,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07716,4,AC-4,passive,상성: 루나틱보어 → 라이케,,self,other,AC=-4,n_turns:1,low,AC 엔진 의미 미확정.
+X07716,5,"라이케 → 루나틱보어 : AP,DP,HP+1",passive,상성: 라이케 → 루나틱보어,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07717,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어 중 피격,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,피격으로 감소한 HP만큼 AP 증가.
+X07717,2,루나틱보어 → 라이케 : HP+1,passive,상성: 루나틱보어 → 라이케,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07717,3,AC-4,passive,상성: 루나틱보어 → 라이케,,self,other,AC=-4,n_turns:1,low,AC 엔진 의미 미확정.
+X07717,4,"라이케 → 루나틱보어 : AP,DP,HP+1",passive,상성: 라이케 → 루나틱보어,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07718,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,
+X07718,2,이오레인 → 사냥개 : AP/HP+1,passive,상성: 이오레인 → 사냥개,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07718,3,DC-3,passive,상성: 이오레인 → 사냥개,,self,other,DC=-3,n_turns:1,low,DC 엔진 의미 미확정.
+X07718,4,코인확률+10%,passive,상성: 이오레인 → 사냥개,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07718,5,사냥개 → 이오레인 : AP/HP+1,passive,상성: 사냥개 → 이오레인,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07718,6,C+1,passive,상성: 사냥개 → 이오레인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07718,7,코인확률+10%,passive,상성: 사냥개 → 이오레인,,self,modify_coin,coin_probability=+10%,n_turns:1,medium,상성 부가효과.
+X07719,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07719,2,포저조무너 → 포저허체 : HP+1,passive,상성: 포저조무너 → 포저허체,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07719,3,HC-4,passive,상성: 포저조무너 → 포저허체,,self,other,HC=-4,n_turns:1,low,HC 엔진 의미 미확정.
+X07719,4,포저허체 → 포저조무너 : HP+1,passive,상성: 포저허체 → 포저조무너,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.
+X07719,5,HC+2,passive,상성: 포저허체 → 포저조무너,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.
+X07720,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 장비,,opponent,add_bonus_damage,2,this_attack,high,
+X07720,2,카핀허가무 → 카핀탈리스만 : AP+1,passive,상성: 카핀허가무 → 카핀탈리스만,,self,modify_stats,ap=+1,n_turns:1,medium,방향성 상성 효과.
+X07720,3,C+1,passive,상성: 카핀허가무 → 카핀탈리스만,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.
+X07720,4,카핀탈리스만 → 카핀허가무 : AP+1,passive,상성: 카핀탈리스만 → 카핀허가무,,self,modify_stats,ap=+1,n_turns:1,medium,방향성 상성 효과.
+X07720,5,AC+2,passive,상성: 카핀탈리스만 → 카핀허가무,,self,other,AC=+2,n_turns:1,low,AC 엔진 의미 미확정.
