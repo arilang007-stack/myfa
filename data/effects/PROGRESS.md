@@ -3373,3 +3373,15 @@
 - X07535 카드 종류/원문 오분류를 수정하고 X07536–X07539 카드명, X07513/X07580 source_span을 원문과 맞춤.
 - 상세 점검: data/effects/audit_X07481_X07580_round1.md.
 - 다음 단계: 100 IDs 전체 의미 재검수와 누락 행 추가, 8개 필수 검사 재실행. effects_master.csv 및 main은 수정하지 않음.
+
+
+## X07481–X07580 전체 재검수·Master 통합 완료 (2026-12-09)
+- 사용자 승인 범위 100/100 IDs. 원문 카드 종류는 100/100 유닛, 인챈트 임시 제외 없음.
+- 5개 작업본 통합 412행: X07481–X07500 77행, X07501–X07520 182행, X07521–X07540 45행, X07541–X07560 50행, X07561–X07580 58행.
+- confidence high 111, medium 219, low 82. AC/DC/HC/C 사용자 확정 보존 예외 80행은 operation=other, confidence=low로 분리. raw other/unknown 91행 중 예외 80행 제외 미확정 other/unknown 11/412=2.67%.
+- 8개 필수 검사 통과: 헤더/12열 412/412; ID 100/100·누락/범위 밖 0; enum 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0·중복 span 0; effect_no+effect_id 중복 0; effect_no 연속성 오류 0; 비숫자 effect_no 0; 의미 전수 재검수에서 원문 외 효과 생성 0.
+- 미확정 보류: X07481–X07483 및 X07484–X07490 소환 소울 비용 조작의 전용 operation/세부 처리, X07511 HP 흡수의 수신 대상·산식. medium/low 데이터는 Master에 넣지 않고 work CSV에 보존.
+- Master 통합: 통합 전 9,114행, 신규 high 111행 / 84 IDs, 키 충돌 0·완전 중복 0. 통합 후 9,225행.
+- GitHub 재조회: effects_master.csv 9,225행, 신규 high 111행 누락 0, 고유 키 중복 0. main 수정 없음.
+- 상세 감사: data/effects/audit_X07481_X07580_recheck_20261209.md. 정식 DB 단일 파일 정책에 따라 별도 result CSV는 생성하지 않음.
+- 승인 범위 종료. 다음 시작 후보 X07581이며, 새 승인 범위 확인 전에는 진행하지 않음.
