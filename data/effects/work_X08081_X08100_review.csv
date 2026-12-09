@@ -1,0 +1,47 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08081,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,persistent,high,
+X08081,2,"불꽃의인도자 → 레푸쉬 : AP/HP+2",passive,자신이 불꽃의인도자이고 대상이 레푸쉬,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,카드명으로 지정된 상성 대상
+X08081,3,"레푸쉬 → 불꽃의인도자 : AP/HP+1",passive,자신이 레푸쉬이고 대상이 불꽃의인도자,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08082,1,"자신보다 높거나 같은 레벨을 공격시 자신의 AP+1",on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격은 AP 변경이 아닌 추가 데미지
+X08082,2,"몽키어설트 → 불멸의용병S : AP +1",passive,자신이 몽키어설트이고 대상이 불멸의용병S,,other,modify_stats,ap=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08082,3,"불멸의용병S → 몽키어설트 : AP/HP +1",passive,자신이 불멸의용병S이고 대상이 몽키어설트,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08083,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08083,2,"사용시, 해당 턴 특정 암흑마법의 소각장 카드 삭제 조건이 사라진다",activated,히어로 능력 카운터 2,,other,other,특정 암흑마법의 소각장 카드 삭제 조건 제거,n_turns:1,medium,히어로 능력 사용 효과이며 적용 마법은 원문 목록 참조
+X08084,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08084,2,"사용시, 해당 턴 발동한 모든 마법은 소각장에 동일 마법 카드 1장을 추가로 생성한다",activated,히어로 능력 카운터 2,,own_player,create_card,"card=발동한 동일 마법;destination=아군 소각장;count=1",n_turns:1,medium,해당 턴 발동 마법마다 동일 카드 1장 생성
+X08085,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08085,2,"사용시, 핸드 불속성 공턴 마법1의 시점을 방턴으로 변경한 후 1레벨 감소시킨다",activated,히어로 능력 카운터 2,,ally_hand_card_one,transform_card,"timing=방턴;level=-1",instant,medium,핸드의 불속성 공턴 마법 첫 번째 카드
+X08086,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08086,2,"사용시, 아군 덱과 핸드에 위치한 모든 파이어볼 마법의 효과를 영구히 ""적 필드 유닛 1, 2, 3 HP-3""으로 변경한다",activated,히어로 능력 카운터 3,,own_player,transform_card,"card=파이어볼;effect=적 필드 유닛 1, 2, 3 HP-3",permanent,medium,아군 덱과 핸드의 모든 파이어볼 마법 효과 변경
+X08087,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08087,2,"사용시, 해당 턴 적이 사용하는 특정 마법의 효과를 ""적 전체 HP-1""로 변경한다",activated,히어로 능력 카운터 3,,other,transform_card,"effect=적 전체 HP-1",n_turns:1,medium,적이 해당 턴 사용하는 적용 대상 마법의 효과 변경
+X08088,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08088,2,"사용시, 해당 턴 특정 물마법의 공방체 단계별 데미지 수치가 2 증가한다",activated,히어로 능력 카운터 2,,other,other,특정 물마법 공방체 단계별 데미지=+2,n_turns:1,medium,적용 마법은 원문 목록 참조하며 효과 수치 증가의 전용 operation 없음
+X08089,1,"사용시, 백필드 지형1을 숲소울1을 생성하는 지배자의숲(매직랜드)으로 변경한다",activated,히어로 능력 카운터 3,,ally_backfield_terrain,transform_card,"terrain=지배자의숲;generated_soul=숲소울1",instant,medium,백필드 첫 번째 지형 교체
+X08089,2,"아군 필드 숲속성 유닛 전체 AP+1 / HP+1",passive,숲속성 아군 필드 유닛,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,지배자의숲 매직랜드 효과
+X08090,1,"사용시, 아군 필드 숲 유닛 전체에게 전략적은폐 방어기술을 1턴간 부여한다",activated,히어로 능력 카운터 2,,all_allies,grant_skill,skill=전략적은폐,n_turns:1,high,대상은 아군 필드 숲 유닛 전체
+X08090,2,"자신 파괴시, 자신의 기본 능력으로 아군 덱 맨위에 해당 유닛 복사 생성",on_destroy,전략적은폐 보유,,own_player,create_card,"card=자신의 기본 능력 복사본;destination=아군 덱 맨 위;count=1",instant,medium,전략적은폐 방어기술의 효과
+X08091,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08091,2,"사용시, 핸드 금속 아이템1을 필드 유닛1에게 복사장착한다",activated,히어로 능력 카운터 3,,ally_hand_card_one,equip_card,card=핸드 금속 아이템 1 복사,instant,medium,아군 필드 유닛 1에 복사 장착
+X08092,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08092,2,"사용시, 아군 핸드 금속 아이템 전체를 2레벨, 만능제한으로 변경한다",activated,히어로 능력 카운터 3,,ally_hand_all,transform_card,level=2;restriction=만능제한,instant,medium,
+X08093,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08093,2,"사용시, 해당 턴 특정 대지마법의 물리데미지 효과가 HP 직접 데미지로 변경된다",activated,히어로 능력 카운터 3,,other,transform_card,"damage_type=HP 직접 데미지",n_turns:1,medium,적용 마법은 원문 목록 참조
+X08094,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08094,2,"사용시, 아군 필드 유닛의 이름을 모두 ""라""로 영구 변경",activated,히어로 능력 카운터 2,,all_allies,transform_card,name=라,permanent,
+X08094,3,"HP 1증가시킨다",activated,히어로 능력 카운터 2,,all_allies,modify_stats,hp=+1,permanent,medium,이름 변경과 별도 효과로 분리
+X08095,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08095,2,"사용시, 해당 턴 적이 사용하는 특정 마법의 효과를 ""적 유닛1 HP-2""로 변경한다",activated,히어로 능력 카운터 3,,other,transform_card,effect=적 유닛1 HP-2,n_turns:1,medium,적이 해당 턴 사용하는 적용 대상 마법의 효과 변경
+X08096,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08096,2,"아군 소각장 NCS가 없는 맨 위 유닛 1의 유소울 수만큼 아군 빛소울을 소각",activated,히어로 능력 카운터 3,,own_player,remove_soul,"type=빛소울;count=대상 유닛의 유소울 수",instant,medium,소울이 부족하면 아래 소환 및 소울 소각 모두 실행되지 않음
+X08096,3,"해당 유닛을 아군 필드 맨 앞에 소환",activated,히어로 능력 카운터 3;빛소울 충분,,ally_field_unit_1,move_card,from=아군 소각장 맨 위;to=아군 필드 맨 앞,instant,medium,맨 앞 소환
+X08096,4,"아군 다음턴 생성 무소울 1 감소",activated,히어로 능력 카운터 3,,own_player,other,next_turn_generated_colorless_soul=-1,instant,low,다음 턴 생성 무소울 조정에 전용 operation 없음
+X08097,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08097,2,"모든 마법 사용시 소각장 3장 소각",activated,히어로 능력 카운터 3,,ally_discard_pile,discard_card,count=3;from=아군 소각장 맨 위,instant,medium,유니크·이카젠 등급 마법 제외
+X08097,3,"동일마법 1 핸드 재생성",activated,히어로 능력 카운터 3;마법 사용 후,,ally_hand_card_one,create_card,card=사용한 동일 마법;destination=아군 핸드;count=1,instant,medium,유니크·이카젠 등급 마법 제외
+X08098,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08098,2,"사용시, 아군 백필드에 위치한 불지옥의계곡 또는 불지옥1을 유라카의불산으로 교체",activated,히어로 능력 카운터 2,,ally_backfield_terrain,transform_card,terrain=유라카의불산,instant,medium,대상 지형은 불지옥의계곡 또는 불지옥1
+X08099,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08099,2,"사용시, 적 핸드 마법 전체는 5레벨이 된다",activated,히어로 능력 카운터 3,,other,modify_level,level=5,n_turns:1,medium,적 핸드 마법 전체 대상 전용 target 값 없음
+X08100,1,"공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다",on_attack,,,own_player,other,hero_ability_counter=+1,persistent,low,히어로 능력 카운터 증가는 허용 operation에 전용 값이 없음
+X08100,2,"사용시, 아군 덱과 핸드에 위치한 모든 거대화 마법의 효과를 영구히 ""아군 2레벨 이하 유닛 전체 거대화 상태 2턴부여""로 변경",activated,히어로 능력 카운터 3,,own_player,transform_card,"card=거대화 마법;effect=아군 2레벨 이하 유닛 전체 거대화 상태 2턴 부여",permanent,medium,
