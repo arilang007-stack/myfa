@@ -29,3 +29,4 @@ X07537,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,
 X07538,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07540,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 DP-적 DP),this_attack,medium,DP 차이 절댓값으로 해석; 수치 방향은 원문에 따름
 X07540,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 유닛 공통 장착 규칙
+X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
