@@ -13,12 +13,12 @@ X07186,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0
 X07186,2,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 위자드독
 X07187,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용; 공격 수치 계산
 X07187,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
-X07187,3,AP/HP+1,passive,,,opponent,modify_stats,ap=+1;hp=+1,while_on_field,medium,이오레인 → 사냥개 방향 상성
-X07187,4,DC-3,passive,,,opponent,other,DC=-3,while_on_field,low,이오레인 → 사냥개; DC 엔진 의미 미확정
-X07187,5,코인확률+10%,passive,,,opponent,modify_coin,coin_rate=+10%,while_on_field,medium,이오레인 → 사냥개 방향 상성
-X07187,6,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,사냥개 → 이오레인 방향 상성
-X07187,7,C+1,passive,,,self,other,C=+1,while_on_field,low,사냥개 → 이오레인; C 엔진 의미 미확정
-X07187,8,코인확률+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,사냥개 → 이오레인 방향 상성
+X07187,3,이오레인 → 사냥개 : AP/HP+1,passive,,,opponent,modify_stats,ap=+1;hp=+1,while_on_field,medium,이오레인 → 사냥개 방향 상성
+X07187,4,이오레인 → 사냥개 : DC-3,passive,,,opponent,other,DC=-3,while_on_field,low,이오레인 → 사냥개; DC 엔진 의미 미확정
+X07187,5,이오레인 → 사냥개 : 코인확률+10%,passive,,,opponent,modify_coin,coin_rate=+10%,while_on_field,medium,이오레인 → 사냥개 방향 상성
+X07187,6,사냥개 → 이오레인 : AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,사냥개 → 이오레인 방향 상성
+X07187,7,사냥개 → 이오레인 : C+1,passive,,,self,other,C=+1,while_on_field,low,사냥개 → 이오레인; C 엔진 의미 미확정
+X07187,8,사냥개 → 이오레인 : 코인확률+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,사냥개 → 이오레인 방향 상성
 X07188,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
 X07188,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
 X07188,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,,self,convert_soul,유지비 1개를 유소울로 변환,n_turns:3,medium,응축상태 설명; 상태 지속 중 매 소울코스트에 적용
@@ -45,8 +45,8 @@ X07195,1,"적 1파괴시, 적 필드 맨 뒤 유닛 1에게 카오스상태 1턴
 X07196,1,"적 1파괴시, 아군 필드 맨 뒤에 행동불능 상태로 헬크로스 카드 1 생성",on_kill,적 1 파괴시,,last_ally_field_unit,create_card,card=헬크로스;count=1;status=행동불능,instant,high,헬크로스; 맨 뒤 생성
 X07197,1,"적 1파괴시, 적 필드 유닛 전체 일반공격 능력을 영구히 부여",on_kill,적 1 파괴시,,all_enemies,grant_skill,skill=일반공격,permanent,high,기억조작
 X07198,1,"적 1파괴시, 적 필드 야수 유닛 전체 AP/DP=*0",on_kill,적 1 파괴시; 대상은 적 필드 야수 유닛,,all_enemies,set_symbol,ap=*0;dp=*0,permanent,low,"야수지배; *=0 기호 해석 및 수치 고정 방식은 미확정, 원문 표현 보존"
-X07199,1,"적1 파괴시, 자신과 아이템을 장착하지 않은 아군 핸드 유닛 1 에게 울티밋매터를 장착",on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,self,equip_card,card=울티밋매터,instant,medium,울티밋플러그; 자신 및 조건을 만족하는 아군 핸드 유닛 1 대상
-X07199,2,"적1 파괴시, 자신과 아이템을 장착하지 않은 아군 핸드 유닛 1 에게 울티밋매터를 장착",on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,ally_hand_unit_one,equip_card,card=울티밋매터,instant,medium,울티밋플러그
+X07199,1,"적1 파괴시, 자신과",on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,self,equip_card,card=울티밋매터,instant,medium,울티밋플러그; 자신 및 조건을 만족하는 아군 핸드 유닛 1 대상
+X07199,2,아이템을 장착하지 않은 아군 핸드 유닛 1 에게 울티밋매터를 장착,on_kill,적 1 파괴시; 아군 핸드 유닛은 아이템 미장착,,ally_hand_unit_one,equip_card,card=울티밋매터,instant,medium,울티밋플러그
 X07199,3,"●● 기술봉쇄/파워트렌스, +1/0/+1 +5%.",passive,,●●,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1;coin_rate=+5%,while_equipped,low,울티밋매터 수치줄; +5%의 종류 및 ●● 의미 미확정
 X07199,4,기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,this_attack,medium,울티밋매터에 포함된 기술봉쇄
 X07199,5,"자신 파괴시, 아군 필드 행동가능 다음 금속유닛 1에게 울티밋매터 장착",on_destroy,자신 파괴시; 대상은 행동가능 금속 유닛,,next_ally_field_unit,equip_card,card=울티밋매터,instant,medium,파워트렌스; 다음 금속 유닛
