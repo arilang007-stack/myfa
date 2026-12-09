@@ -1,0 +1,80 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07221,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07221,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07221,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07221,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07222,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X07222,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07222,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07222,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07223,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07223,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07223,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07223,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07224,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격
+X07224,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07224,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07224,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07225,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,this_attack,medium,기술봉쇄
+X07225,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07225,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07225,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07226,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07226,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07226,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07226,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07227,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,어택브레스; 핸드 유닛의 수치 변화는 사용자 지속 규칙 적용
+X07227,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07227,3,자신을 제외한 아군 필드유닛 수로 AP/HP증가,on_status_start,테이밍상태,,self,modify_stats,ap=+(자신 제외 아군 유닛 수);hp=+(자신 제외 아군 유닛 수),persistent,medium,테이밍상태 효과
+X07227,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07228,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,기술간파
+X07228,2,AP+1,passive,,,opponent,modify_stats,ap=+1,while_on_field,medium,별을읽는자 → 미지의검사
+X07228,3,HP+2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,별을읽는자 → 미지의검사
+X07228,4,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 엔진 의미 미확정
+X07228,5,AP/DP/HP+1,passive,,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,미지의검사 → 별을읽는자
+X07229,1,적 필드 유닛 1파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=카르마;duration=+1턴,persistent,medium,카르마어택; 소환시 2턴 상태와 누적되는 추가 턴
+X07229,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태의 턴별 수치 변화 별도 규칙
+X07229,3,매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 감소 규칙은 note 참조,persistent,medium,1턴 AP-1; 2턴 AP/DP-1; 3턴 AP/DP/HP-1; 4턴 AP-2 DP/HP-1; 5턴 AP/DP-2 HP-1; 6턴 전부 -2; 7턴 AP-3 DP/HP-2; 8턴 AP/DP-3 HP-2; 9턴 이상 전부 -3
+X07230,1,적필드 유닛 1파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=키스멧;duration=+2턴,persistent,medium,키스멧어택
+X07230,2,젊은조언자는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태의 턴별 수치 변화 별도 규칙
+X07230,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,on_status_start,키스멧 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 증가 규칙은 note 참조,persistent,medium,1턴 AP+1; 2턴 AP/DP+1; 3턴 전부 +1; 4턴 AP+2 DP/HP+1; 5턴 AP/DP+2 HP+1; 6턴 전부 +2; 7턴 AP+3 DP/HP+2; 8턴 AP/DP+3 HP+2; 9턴 이상 전부 +3
+X07231,1,적필드 유닛 1파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=키스멧;duration=+2턴,persistent,medium,키스멧어택
+X07231,2,아스크긴은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07231,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,on_status_start,키스멧 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 증가 규칙은 X07230 note 참조,persistent,medium,키스멧 상태 설명
+X07231,4,HP +2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,아스크긴 → 오코시오
+X07231,5,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07232,1,적 필드 유닛 1파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=카르마;duration=+1턴,persistent,medium,카르마어택
+X07232,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태 규칙
+X07232,3,매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 감소 규칙은 X07229 note 참조,persistent,medium,카르마 상태 설명
+X07233,1,적필드 유닛 1파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=키스멧;duration=+2턴,persistent,medium,키스멧어택
+X07233,2,엘리온은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07233,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,on_status_start,키스멧 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 증가 규칙은 X07230 note 참조,persistent,medium,키스멧 상태 설명
+X07234,1,적 필드 유닛 1파괴시 자신에게 카르마 상태 1턴 추가 부여한다,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=카르마;duration=+1턴,persistent,medium,카르마어택
+X07234,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태 규칙
+X07234,3,매턴 카르마 상태의 남은 턴 조건으로 공방체 각각 감소,on_status_start,카르마 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 감소 규칙은 X07229 note 참조,persistent,medium,카르마 상태 설명
+X07235,1,적필드 유닛 1파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,적 필드 유닛 1 파괴시,,self,apply_status,status=키스멧;duration=+2턴,persistent,medium,키스멧어택
+X07235,2,율리아는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07235,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,on_status_start,키스멧 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 증가 규칙은 X07230 note 참조,persistent,medium,키스멧 상태 설명
+X07236,1,"AP 1이상 공격시, 정령중 하나를 아이템으로 장착한다",on_attack,AP ≥ 1,,self,equip_card,card=용기의정령|지혜의정령|사랑의정령;selection=one,instant,medium,정령의도움; 세 정령 중 하나 선택 규칙 미확정
+X07236,2,0/=2/+1 기선제압,passive,,,equipped_unit,modify_stats,ap=0;dp=▲2;hp=+1,while_equipped,medium,용기의정령 장착 수치·기술
+X07236,3,+1/0/+2 기술간파,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,medium,지혜의정령 장착 수치·기술
+X07236,4,0/0/+3 치료능력,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,medium,사랑의정령 장착 수치·기술
+X07236,5,용기의정령 : AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,용기의정령 → 전설의용
+X07236,6,지혜의정령 : DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,지혜의정령 → 전설의용
+X07236,7,사랑의정령 : HP+1,passive,,,self,modify_stats,hp=+1,while_on_field,medium,사랑의정령 → 전설의용
+X07237,1,AP+2,passive,,,opponent,modify_stats,ap=+2,while_on_field,medium,반 → 불사의에브릭
+X07237,2,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,반 → 불사의에브릭
+X07237,3,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07237,4,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,불사의에브릭 → 반
+X07237,5,HC-2,passive,,,self,other,HC=-2,while_on_field,low,HC 의미 미확정
+X07238,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,this_attack,high,치명공격
+X07238,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,그레이위치 → 이블크로우N
+X07238,3,DP+1,passive,,,opponent,modify_stats,dp=+1,while_on_field,medium,그레이위치 → 이블크로우N
+X07238,4,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07238,5,AP/HP+2,passive,,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,이블크로우N → 그레이위치
+X07238,6,DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,이블크로우N → 그레이위치
+X07238,7,AC+1,passive,,,self,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07239,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대를 공격시,,self,set_attack_power,AP+자신DP,this_attack,high,돌진공격
+X07239,2,DP/HP+1,passive,,,opponent,modify_stats,dp=+1;hp=+1,while_on_field,medium,상성효과; 방향이 특정되지 않아 상대 카드 대상으로 기록
+X07240,1,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,비기의전수자 → 일격의승부사
+X07240,2,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
