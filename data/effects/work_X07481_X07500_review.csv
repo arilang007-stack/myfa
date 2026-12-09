@@ -71,8 +71,8 @@ X07495,3,3개 : 3차강화,on_kill,아군 핸드 유닛 무소울=3,,ally_hand_u
 X07495,4,4개 : 4차강화,on_kill,아군 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
 X07495,5,5이상 : 5차강화,on_kill,아군 핸드 유닛 무소울 ≥ 5,,ally_hand_unit_one,replace_skill,skill=5차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
 X07491,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
-X07492,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
+X07492,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
 X07493,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
 X07494,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
-X07492,4,스트롱빈N → 쓰론빈 : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07492,5,쓰론빈 → 스트롱빈N : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07492,2,스트롱빈N → 쓰론빈 : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07492,3,쓰론빈 → 스트롱빈N : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
