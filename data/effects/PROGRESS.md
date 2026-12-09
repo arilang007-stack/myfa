@@ -3471,3 +3471,12 @@
 - 검사: 헤더/12열 21/21; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 대조 오류 0; 동일 ID source_span 중복 0; 고유 키 중복 0.
 - 미확정: 섀도우오라의 ● 비용 해석, X07773 반복 사용 비용 증가 시점, 상태 및 상성 부가효과의 구체 산식. 상세 감사 `data/effects/audit_X07761_X07780_round1.md`.
 - X07681–X07780 100/100 IDs 1차 분류 완료. 다음 단계는 100-ID 전체 의미 재검수, 누락 효과 분리·보완, 8개 필수 검사 재실행, Master 대조·통합.
+
+
+## X07681–X07700 전체 의미 재검수 (2026-12-09)
+- X07681–X07700 원문 20/20을 다시 대조하고 작업본 63행을 의미 재검수.
+- X07681·X07697의 AP+2를 추가 데미지가 아닌 자신의 AP 변경으로 수정. X07683 방어 중 AP 상승 지속기간을 this_attack으로 수정.
+- X07697–X07700 핸드 카드 대상 표현의 미허용 enum을 other로 교정하고 원문 대상 설명은 note에 보존.
+- 재검사: 12열 63/63; ID 20/20; enum·duration·source_span·중복 span·중복 키 오류 0; effect_no 연속성 확인. high 19 / medium 34 / low 10. raw other/unknown 9행 중 AC/DC/HC/C 보존 예외 8행 제외 미확정 1행(X07688 컨슘).
+- 작업본 data/effects/work_X07681_X07700_review.csv 및 감사 data/effects/audit_X07681_X07700_round1.md 저장. Master 미통합.
+- 다음 의미 재검수 구간 X07701–X07720.
