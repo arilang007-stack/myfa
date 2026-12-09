@@ -212,8 +212,7 @@ X07060,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_at
 X07060,3,AC+1,passive,상성카드=에리스,,self,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.
 X07060,4,코인확률 5% 증가,passive,상성카드=에리스,,self,modify_coin,coin_rate=+5%,while_on_field,high,상성효과.
 X07061,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
-X07061,2,"알바트로스 → 블레이드호크N : AP+1, HP+3",passive,상성유닛=블레이드호크N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,알바트로스가 블레이드호크N에게 주는 방향성 상성.
-X07061,3,AC+1,passive,상성유닛=블레이드호크N,,other,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.
+X07061,2,"알바트로스 → 블레이드호크N : AP+1, HP+3",passive,상성유닛=블레이드호크N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,알바트로스가 블레이드호크N에게 주는 방향성 상성. AC+1도 원문에 있으나 AC의 엔진 의미가 미확정이므로 구조화 보류.
 X07061,4,"블레이드호크N → 알바트로스 : AP+1, HP+3",passive,상성유닛=블레이드호크N,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,블레이드호크N으로부터 받는 방향성 상성.
 X07061,5,코인확률+20%,passive,상성유닛=블레이드호크N,,self,modify_coin,coin_rate=+20%,while_on_field,high,블레이드호크N으로부터 받는 코인 확률 증가.
 X07062,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP≥1,,opponent,replace_skill,from=특수기술;to=일반기술,n_turns:1,high,기술봉쇄.
