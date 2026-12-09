@@ -18,45 +18,45 @@ X07497,1,불의정령 카드는 랭크가 있는 카드입니다.,passive,,,self
 X07498,1,펭귄대장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07499,1,아마조네스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07500,1,호문클루스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
-X07481,2,여름의길단 → 해변의길단 HC+1,passive,상성 카드=해변의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07481,2,여름의길단 → 해변의길단 HC+1,passive,상성 카드=해변의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07481,3,"여름의길단 → 해변의길단 HC+1, AP/HP+1",passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07481,4,해변의길단 → 여름의길단 HC+1,passive,상성 카드=해변의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07481,4,해변의길단 → 여름의길단 HC+1,passive,상성 카드=해변의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07481,5,"해변의길단 → 여름의길단 HC+1, AP/HP+1",passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07482,2,여름의슈 → 해변의슈 DC+1,passive,상성 카드=해변의슈,,self,modify_coin,dc=+1,while_on_field,medium,상성효과
+X07482,2,여름의슈 → 해변의슈 DC+1,passive,상성 카드=해변의슈,,self,other,DC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07482,3,"여름의슈 → 해변의슈 DC+1, AP/HP+1",passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07482,4,해변의슈 → 여름의슈 AC+1,passive,상성 카드=해변의슈,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07482,4,해변의슈 → 여름의슈 AC+1,passive,상성 카드=해변의슈,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07482,5,"해변의슈 → 여름의슈 AC+1, AP/HP+1",passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07483,2,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=해변의람히르,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07483,2,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=해변의람히르,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07483,3,"여름의람히르 → 해변의람히르 HC+1, AP/HP+1",passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
 X07483,4,해변의람히르 → 여름의람히르 코인확률+10%,passive,상성 카드=해변의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
 X07483,5,"해변의람히르 → 여름의람히르 코인확률+10%, AP/HP+1",passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07484,2,해변의마왕 → 여름의마왕 HC-1,passive,상성 카드=여름의마왕,,self,modify_coin,hc=-1,while_on_field,medium,상성효과
+X07484,2,해변의마왕 → 여름의마왕 HC-1,passive,상성 카드=여름의마왕,,self,other,HC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07484,3,"해변의마왕 → 여름의마왕 HC-1, AP/HP+1",passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07484,4,여름의마왕 → 해변의마왕 HC-1,passive,상성 카드=여름의마왕,,self,modify_coin,hc=-1,while_on_field,medium,상성효과
+X07484,4,여름의마왕 → 해변의마왕 HC-1,passive,상성 카드=여름의마왕,,self,other,HC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07484,5,"여름의마왕 → 해변의마왕 HC-1, AP/HP+1",passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07485,2,해변의메이 → 여름의메이 DC-1,passive,상성 카드=여름의메이,,self,modify_coin,dc=-1,while_on_field,medium,상성효과
+X07485,2,해변의메이 → 여름의메이 DC-1,passive,상성 카드=여름의메이,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07485,3,"해변의메이 → 여름의메이 DC-1, AP/HP+1",passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07485,4,여름의메이 → 해변의메이 DC-1,passive,상성 카드=여름의메이,,self,modify_coin,dc=-1,while_on_field,medium,상성효과
+X07485,4,여름의메이 → 해변의메이 DC-1,passive,상성 카드=여름의메이,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07485,5,"여름의메이 → 해변의메이 DC-1, AP/HP+1",passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07486,2,해변의기사 → 여름의기사 AC+1,passive,상성 카드=여름의기사,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07486,2,해변의기사 → 여름의기사 AC+1,passive,상성 카드=여름의기사,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07486,3,AP/HP+1,passive,상성 카드=여름의기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07486,4,여름의기사 → 해변의기사 HC+2,passive,상성 카드=여름의기사,,self,modify_coin,hc=+2,while_on_field,medium,상성효과
+X07486,4,여름의기사 → 해변의기사 HC+2,passive,상성 카드=여름의기사,,self,other,HC+2,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07486,5,HP+1,passive,상성 카드=여름의기사,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
-X07487,2,해변의유이 → 여름의유이 HC+1,passive,상성 카드=여름의유이,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07487,2,해변의유이 → 여름의유이 HC+1,passive,상성 카드=여름의유이,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07487,3,AP/HP+1,passive,상성 카드=여름의유이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07487,4,여름의유이 → 해변의유이 HC+2,passive,상성 카드=여름의유이,,self,modify_coin,hc=+2,while_on_field,medium,상성효과
+X07487,4,여름의유이 → 해변의유이 HC+2,passive,상성 카드=여름의유이,,self,other,HC+2,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07487,5,HP+1,passive,상성 카드=여름의유이,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
-X07488,2,해변의길단 → 여름의길단 HC+1,passive,상성 카드=여름의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07488,2,해변의길단 → 여름의길단 HC+1,passive,상성 카드=여름의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07488,3,"해변의길단 → 여름의길단 HC+1, AP/HP+1",passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07488,4,여름의길단 → 해변의길단 HC+1,passive,상성 카드=여름의길단,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07488,4,여름의길단 → 해변의길단 HC+1,passive,상성 카드=여름의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07488,5,"여름의길단 → 해변의길단 HC+1, AP/HP+1",passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07489,2,해변의슈 → 여름의슈 AC+1,passive,상성 카드=여름의슈,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07489,2,해변의슈 → 여름의슈 AC+1,passive,상성 카드=여름의슈,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07489,3,"해변의슈 → 여름의슈 AC+1, AP/HP+1",passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07489,4,여름의슈 → 해변의슈 DC+1,passive,상성 카드=여름의슈,,self,modify_coin,dc=+1,while_on_field,medium,상성효과
+X07489,4,여름의슈 → 해변의슈 DC+1,passive,상성 카드=여름의슈,,self,other,DC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07489,5,"여름의슈 → 해변의슈 DC+1, AP/HP+1",passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
 X07490,2,해변의람히르 → 여름의람히르 코인확률+10%,passive,상성 카드=여름의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
 X07490,3,"해변의람히르 → 여름의람히르 코인확률+10%, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07490,4,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=여름의람히르,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07490,4,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=여름의람히르,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
 X07490,5,"여름의람히르 → 해변의람히르 HC+1, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
 X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
 X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
