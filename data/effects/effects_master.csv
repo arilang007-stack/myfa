@@ -8758,3 +8758,124 @@ X07176,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가 
 X07177,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
 X07179,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
 X07180,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07183,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격은 AP 자체 변경이 아닌 추가 데미지
+X07185,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
+X07186,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,기술간파
+X07187,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용; 공격 수치 계산
+X07187,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
+X07188,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
+X07188,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07189,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07190,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+상대 유닛 무소울 수,this_attack,high,소울트렌스
+X07190,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07191,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용
+X07191,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
+X07191,3,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07192,1,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,,opponent,destroy,,instant,high,일격필살
+X07192,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07193,1,자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0,on_attack,AP ≥ 1; 자신의 AP와 적 AP의 홀짝 동일,,opponent,set_stats,ap=0,this_attack,high,예측공격
+X07193,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07194,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴,,self,set_attack_power,AP+남은 무소울,this_attack,high,솔버스트
+X07194,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07195,1,"적 1파괴시, 적 필드 맨 뒤 유닛 1에게 카오스상태 1턴간 부여",on_kill,적 1 파괴시,,last_enemy_field_unit,apply_status,status=카오스,n_turns:1,high,"딥카오스; 카오스상태 설명은 매 턴 소울코스트 시 킬수 감소, 해제 시 킬수 없으면 파괴"
+X07196,1,"적 1파괴시, 아군 필드 맨 뒤에 행동불능 상태로 헬크로스 카드 1 생성",on_kill,적 1 파괴시,,last_ally_field_unit,create_card,card=헬크로스;count=1;status=행동불능,instant,high,헬크로스; 맨 뒤 생성
+X07197,1,"적 1파괴시, 적 필드 유닛 전체 일반공격 능력을 영구히 부여",on_kill,적 1 파괴시,,all_enemies,grant_skill,skill=일반공격,permanent,high,기억조작
+X07200,1,"적 1파괴시, 적 필드 유닛 전체 AP-2",on_kill,적 1 파괴시,,all_enemies,modify_stats,ap=-2,instant,high,포효공격
+X07201,1,"AP 1 이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+상대 유닛 무소울 수,this_attack,high,소울트렌스
+X07201,2,빛과바람은 소환될 때 소울프레이 상태를 2턴간 부여하여 소환됩니다,on_summon,,,self,apply_status,status=소울프레이,n_turns:2,high,"상태 규칙: 이전 턴 아군 남은 빛소울만큼 AP/HP 증가, 최대 3"
+X07203,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07204,1,AP1 이상으로 공격시 상대의 AP-2,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,this_attack,high,노화공격
+X07205,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력
+X07206,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용
+X07206,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
+X07208,1,"AP 1 이상 공격시, 상대는 AP/HP-1, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-2;hp=-1,this_attack,high,강한화염공격
+X07209,1,"AP 1 이상 공격시, 적 행동가능 다음 유닛은 AP, DP-3",on_attack,AP ≥ 1; 대상은 행동 가능,,next_enemy_field_unit,modify_stats,ap=-3;dp=-3,this_attack,high,초음파공격
+X07210,1,공격시 자신의 DP+2,on_attack,,,self,modify_stats,dp=+2,this_attack,high,강한은폐공격
+X07211,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07212,1,자신의 AP에 DPX2를 더해 공격한다,on_attack,상대를 공격시,,self,set_attack_power,AP+(상대DPx2),this_attack,high,강한돌진공격; 추가 공격 데미지로 명시
+X07213,1,아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴,,self,set_attack_power,AP+(아군·적군 남은 무소울 합),this_attack,high,솔카운터
+X07214,1,AP1 이상으로 공격시 상대의 AP-2,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,this_attack,high,노화공격
+X07214,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07215,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X07215,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,value=감소한 HP,this_attack,high,광분공격; HP 감소량만큼 추가 데미지
+X07215,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07216,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07216,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07217,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X07217,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07218,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,약탈공격; 차이의 절대값 규칙 적용
+X07218,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07219,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
+X07219,11,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07220,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07220,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07221,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07221,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07221,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07222,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X07222,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07222,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07223,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07223,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07223,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07224,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격
+X07224,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07224,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07225,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07225,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07226,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07226,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07226,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07227,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,어택브레스; 핸드 유닛의 수치 변화는 사용자 지속 규칙 적용
+X07227,2,최초 소환시 테이밍상태를 무한턴 부여후 소환됩니다,on_summon,,,self,apply_status,status=테이밍,persistent,high,테이밍상태 규칙 별도 행
+X07227,4,아군 필드유닛이 자신뿐일 경우 AP/DP=0,on_status_start,테이밍상태; 자신 외 아군 필드 유닛 없음,,self,set_stats,ap=0;dp=0,persistent,high,테이밍상태 효과
+X07228,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,기술간파
+X07229,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태의 턴별 수치 변화 별도 규칙
+X07230,2,젊은조언자는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태의 턴별 수치 변화 별도 규칙
+X07231,2,아스크긴은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07232,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태 규칙
+X07233,2,엘리온은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07234,2,소환시 카르마상태가 2턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=카르마,n_turns:2,high,카르마 상태 규칙
+X07235,2,율리아는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
+X07238,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,this_attack,high,치명공격
+X07239,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대를 공격시,,self,set_attack_power,AP+자신DP,this_attack,high,돌진공격
+X07241,1,공격시 자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,ap=-(자신AP/2 올림),this_attack,high,공격이용
+X07241,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,ap=+(상대 AP 감소량),this_attack,high,공격이용
+X07242,2,다른 랜덤한 유닛으로 변경되지 않고 항상 컨트롤러 유닛 본래의 능력으로 덱에 구성됩니다,passive,,,own_player,deck_rule,card=컨트롤러 본래 카드;exclude=random_transform,permanent,high,에카마엘 유닛 덱 구성 규칙
+X07243,1,"적 1파괴시, 자신 HP +2",on_kill,적 1 파괴시,,self,modify_stats,hp=+2,n_turns:1,high,시체먹기
+X07245,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07248,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,this_attack,high,석화공격
+X07249,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압
+X07259,1,"AP1 이상으로 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
+X07259,2,소환시 히어로 상태가 영구히 부여되어 소환됩니다,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명 별도
+X07260,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07260,2,"합격돋보기를 장착하면, HP+2 효과를 받습니다",passive,합격돋보기 장착,,equipped_unit,modify_stats,hp=+2,while_equipped,high,상성효과; 아이템 장착 효과
+X07261,2,소환시 히어로 상태 영구 부여 소환,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명 별도
+X07263,2,합격돋보기를 장착하면 AP+1/HP+1의 효과를 받습니다,passive,합격돋보기 장착,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,상성효과
+X07264,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07264,2,소환시 히어로 상태 영구 부여 소환,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명 별도
+X07265,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",this_attack,high,흡혈공격
+X07266,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07267,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X07268,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,,,self,equip_rule,item_restriction=none,permanent,high,만능능력
+X07268,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0_if_item_level<unit_level,instant,high,3차 강화 카드 공통 만능능력 규칙
+X07269,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,장거리공격
+X07269,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,,,self,equip_rule,item_restriction=none,permanent,high,만능능력
+X07269,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0_if_item_level<unit_level,instant,high,3차 강화 카드 공통 규칙
+X07270,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,기술간파
+X07270,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,,,self,equip_rule,item_restriction=none,permanent,high,만능능력
+X07270,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0_if_item_level<unit_level,instant,high,3차 강화 카드 공통 규칙
+X07271,1,중급 중독 부여.,on_attack,AP ≥ 1; 상대 종족이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독상태: HP-3
+X07271,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,,,self,equip_rule,item_restriction=none,permanent,high,만능능력
+X07271,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0_if_item_level<unit_level,instant,high,3차 강화 카드 공통 규칙
+X07272,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,this_attack,high,석화공격
+X07273,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07274,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=동일 능력 아군 필드 유닛 수,this_attack,high,연합공격
+X07275,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 장비 종족,,opponent,set_stats,ap=0;dp=0,this_attack,high,무기봉쇄
+X07276,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격; 자신에게 적용되는 전투 중 수치 변화
+X07277,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+상대 유닛 무소울 수,this_attack,high,소울트렌스
+X07278,1,AP 1이상 공격시 자신의 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,탈피공격
+X07278,3,소환시 히어로 상태 영구 부여 소환,on_summon,,,self,apply_status,status=히어로,permanent,high,히어로 상태 설명
+X07279,6,소교의춤부채 장착시 : AP/HP+1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,장착 아이템 효과
+X07280,1,상성 카드의 전체 목록은 FAQ에서 상성을 치시면 검색할 수 있는 [게임데이터 - 상성상태 전체목록]에서 확인하실 수 있습니다.,passive,,,self,none,,,high,상성 데이터 안내 문구일 뿐 게임 효과 없음
+X07280,2,크립트좀비의 상성 설명이 잘못 복사되어 있는 것이 확인되어 특이사항 오류를 제거하였습니다.,passive,,,self,none,,,high,원본 데이터 정정 안내 문구일 뿐 게임 효과 없음
