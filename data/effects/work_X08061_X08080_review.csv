@@ -43,7 +43,7 @@
 "X08075","3","2개: 이벤트","on_attack","자신 코인 수=2개; AP ≥ 1","NCS소울","ally_hand_unit_one","transform_card","copy=상대 핸드 이벤트 등급 카드","instant","medium","코인 수에 따른 복사 등급."
 "X08075","4","3개: C랭크 이상의 랭크카드","on_attack","자신 코인 수=3개; AP ≥ 1","NCS소울","ally_hand_unit_one","transform_card","copy=상대 핸드 C랭크 이상의 랭크카드 등급 카드","instant","medium","코인 수에 따른 복사 등급."
 "X08075","5","4개: 스페셜","on_attack","자신 코인 수=4개; AP ≥ 1","NCS소울","ally_hand_unit_one","transform_card","copy=상대 핸드 스페셜 등급 카드","instant","medium","코인 수에 따른 복사 등급."
-"X08075","6","5개: 시크릿 또는 레전드","on_attack","자신 코인 수=5개; AP ≥ 1","NCS소울","ally_hand_unit_one","transform_card","copy=상대 핸드 시크릿 또는 레전드 등급 카드","instant","medium","코인 수에 따른 복사 등급."
+"X08075","6","5개: 시크릿 or 레전드","on_attack","자신 코인 수=5개; AP ≥ 1","NCS소울","ally_hand_unit_one","transform_card","copy=상대 핸드 시크릿 또는 레전드 등급 카드","instant","medium","코인 수에 따른 복사 등급."
 "X08075","7","0개: 효과없음","on_attack","자신 코인 수=0; AP ≥ 1","","self","other","effect_not_triggered=true","instant","high",""
 "X08075","8","C+1.","passive","섀도우펌핑(○)","","self","other","C=+1","while_on_field","low","C 의미 미확정."
 "X08076","1","AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.","on_attack","AP ≥ 1","","opponent","replace_skill","skill=일반기술","n_turns:1","high","기술봉쇄."
