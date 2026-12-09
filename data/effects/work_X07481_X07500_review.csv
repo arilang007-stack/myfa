@@ -58,13 +58,13 @@ X07490,2,해변의람히르 → 여름의람히르 코인확률+10%,passive,상�
 X07490,3,"해변의람히르 → 여름의람히르 코인확률+10%, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
 X07490,4,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=여름의람히르,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
 X07490,5,"여름의람히르 → 해변의람히르 HC+1, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
-X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07486,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07487,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07488,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07489,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
-X07490,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,passive,핸드에서 소각장으로 버림,,self,generate_soul,무소울=+1,while_on_field,medium,1차 강화 카드 공통 규칙
+X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07486,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07487,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07488,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07489,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07490,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
 X07495,1,1개 : 1차강화,on_kill,아군 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
 X07495,2,2개 : 2차강화,on_kill,아군 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
 X07495,3,3개 : 3차강화,on_kill,아군 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
