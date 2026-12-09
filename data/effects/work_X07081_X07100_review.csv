@@ -27,8 +27,8 @@ X07092,1,적 백필드 지형 중 유소울을 생성하지 않는 지형 1을 �
 X07093,1,아군 핸드 카드 1이 지형카드이면 소원의달 카드로 교체,on_destroy,아군 핸드 카드 1이 지형카드,,ally_hand_card_one,transform_card,card=소원의달,instant,high,금상첨화; 핸드 카드 1은 첫 번째 카드로 해석
 X07094,1,장비능력은 하프데드바디,on_destroy,,,enemy_field_unit_1,transform_card,card=하프데드바디;condition=장비능력,instant,medium,무한의공포; 생성 유소울이 모두 암흑소울이 아니면 적용 대상 수를 1 감소
 X07094,2,마법능력은 데스핸드,on_destroy,,,enemy_field_unit_2,transform_card,card=데스핸드;condition=마법능력,instant,medium,무한의공포; 생성 유소울이 모두 암흑소울이 아니면 적용 대상 수를 1 감소
-X07094,3,야수능력은 데스호넷,on_destroy,,,enemy_field_unit_3,transform_card,card=데스호넷/데스스피릿;condition=야수능력/만능능력,instant,low,무한의공포; 세 번째 대상의 능력 유형에 따라 교체 카드 분기; 유형 매핑 보류
-X07094,4,만능능력은 데스스피릿으로 교체한다,on_destroy,,,enemy_field_unit_3,transform_card,card=데스스피릿;condition=만능능력,instant,medium,무한의공포; 실제 대상 슬롯 배정 불명확
+X07094,3,야수능력은 데스호넷,on_destroy,,,enemy_field_unit_3,transform_card,card=데스호넷;condition=야수능력,instant,low,무한의공포; 세 번째 대상의 능력 유형에 따라 교체 카드 분기
+X07094,4,만능능력은 데스스피릿으로 각각 교체한다,on_destroy,,,enemy_field_unit_3,transform_card,card=데스스피릿;condition=만능능력,instant,medium,무한의공포; 세 번째 대상의 능력 유형에 따라 교체 카드 분기
 X07095,1,아군 필드 다음 행동가능 유닛 1을 네드비체로 교체,on_kill,적 1파괴시,,next_ally_field_unit,transform_card,card=네드비체,instant,high,심해의신비
 X07095,2,네드비체의 유소울 1을 유지비로 영구히 변경,on_kill,적 1파괴시; 생성 유소울이 모두 물소울이 아님,,next_ally_field_unit,modify_upkeep,유소울 1개를 유지비로 전환,permanent,medium,
 X07096,1,아군 백필드 대지 지형 1/3(내림)만큼 공체증가,on_attack,,,self,modify_stats,ap=+(대지지형수/3 내림);hp=+(대지지형수/3 내림);non_earth_soul=-1,this_attack,medium,대지의왕; AP0 이하에서도 발동; 생성 유소울이 모두 대지소울이 아니면 증가 수치 1 감소(3→2)
