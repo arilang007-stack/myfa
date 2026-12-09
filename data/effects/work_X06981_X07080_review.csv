@@ -1,16 +1,18 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X06981,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
-X06981,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
-X06982,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
-X06982,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
-X06983,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
-X06983,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
-X06984,1,자신 파괴시,on_destroy,,,own_player,create_card,pool=스페셜 등급 마법·아이템 목록;destination=아군 핸드 1번;selection=random,instant,medium,핸드 1번이 빈 공간일 때만 생성. 카드 목록은 원문에 열거됨.
-X06984,2,아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,pool=원문 유닛 목록;grade=스페셜;count=1;status=행동불능,instant,medium,핸드 1번이 비어 있지 않을 때의 분기. 다음 위치 소환.
+X06981,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성",on_destroy,아군 핸드 1번이 빈 공간,,own_player,create_card,"pool=흉내내기, 자연의반격, 폴리모프, 샤와타의그물, 녹수정목상;destination=아군 핸드 1번;selection=random;grade=스페셜;count=1",instant,medium,"마스터콜링. 원문 카드 목록: 흉내내기, 자연의반격, 폴리모프, 샤와타의그물, 녹수정목상"
+X06981,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,"pool=포레스트웜, 엘더엘프, 네추럴마스터, 비스트마스터, 브리루탄, 플로라, 아림, 사케크리에;grade=스페셜;count=1;status=행동불능",instant,medium,"마스터콜링. 다음 위치 소환. 원문 카드 목록: 포레스트웜, 엘더엘프, 네추럴마스터, 비스트마스터, 브리루탄, 플로라, 아림, 사케크리에"
+X06982,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성",on_destroy,아군 핸드 1번이 빈 공간,,own_player,create_card,"pool=드래곤슬라이, 워커맨드, 방어진분쇄, 소르다스의검, 아너버클러;destination=아군 핸드 1번;selection=random;grade=스페셜;count=1",instant,medium,"마스터콜링. 원문 카드 목록: 드래곤슬라이, 워커맨드, 방어진분쇄, 소르다스의검, 아너버클러"
+X06982,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,"pool=드래곤나이트, 실버드래곤, 아크위자드, 그랜스마스터, 울티메이터, 엠페러배틀쉽, 백선향, 길단;grade=스페셜;count=1;status=행동불능",instant,medium,"마스터콜링. 다음 위치 소환. 원문 카드 목록: 드래곤나이트, 실버드래곤, 아크위자드, 그랜스마스터, 울티메이터, 엠페러배틀쉽, 백선향, 길단"
+X06983,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성",on_destroy,아군 핸드 1번이 빈 공간,,own_player,create_card,"pool=유적지의석상, 뒤엉킨늪, 대지폭발, 이팜노브결계, 어스포실;destination=아군 핸드 1번;selection=random;grade=스페셜;count=1",instant,medium,"마스터콜링. 원문 카드 목록: 유적지의석상, 뒤엉킨늪, 대지폭발, 이팜노브결계, 어스포실"
+X06983,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,"pool=샌드웜, 라, 레스베르크, 어스드래곤, 아라베스크, 펜릴, 황하린, 테미란;grade=스페셜;count=1;status=행동불능",instant,medium,"마스터콜링. 다음 위치 소환. 원문 카드 목록: 샌드웜, 라, 레스베르크, 어스드래곤, 아라베스크, 펜릴, 황하린, 테미란"
+X06984,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성",on_destroy,아군 핸드 1번이 빈 공간,,own_player,create_card,"pool=선의부활, 구원의빛, 카르티나의창, 천상의악보;destination=아군 핸드 1번;selection=random;grade=스페셜;count=1",instant,medium,"마스터콜링. 원문 카드 목록: 선의부활, 구원의빛, 카르티나의창, 천상의악보"
+X06984,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 빈 공간이 아님,,next_ally_field_unit,create_card,"pool=아크엔젤, 골드드래곤, 메시아, 데몬체이서, 발드르, 금령, 프링콘;grade=스페셜;count=1;status=행동불능",instant,medium,"마스터콜링. 다음 위치 소환. 원문 카드 목록: 아크엔젤, 골드드래곤, 메시아, 데몬체이서, 발드르, 금령, 프링콘"
 X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
-X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,medium,상성효과. DC-1도 함께 명시되나 DC의 엔진 의미가 미확정이므로 해당 부분은 보류.
-X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,medium,상성효과. AC+1도 함께 명시되나 AC의 엔진 의미가 미확정이므로 해당 부분은 보류.
-X06987,1,아군 소각장 카드 4장 소각,on_kill,,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 1 파괴가 조건. 뒤의 소환보다 먼저 처리.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,,self,modify_stats,hp=+3,while_on_field,medium,상성효과.
+X06985,3,DC-1,passive,상성카드=왕가의조언자,,self,other,DC=-1,while_on_field,low,상성효과의 DC 표기. DC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
+X06986,1,HP+2,passive,상성카드=예비신부,,self,modify_stats,hp=+2,while_on_field,medium,상성효과.
+X06986,2,AC+1,passive,상성카드=예비신부,,self,other,AC=+1,while_on_field,low,상성효과의 AC 표기. AC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
+X06987,1,"적 1파괴시, 아군 소각장 카드 4장 소각",on_kill,적 유닛 1 파괴시,,ally_discard_pile,discard_card,count=4;from=아군 소각장,instant,high,적 유닛 파괴 조건을 source_span에 포함. 뒤의 소환보다 먼저 처리.
 X06987,2,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환,on_kill,파괴한 적 레벨 홀수/짝수에 따라 소환 유닛 결정,,next_ally_field_unit,create_card,count=1;odd=마왕의홀 장착 암흑광신도;even=마왕의홀 장착 다크템플러,instant,medium,다음 위치 소환. 소환 유닛 및 장착 아이템은 파괴한 적 레벨의 홀짝으로 결정.
 X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압. 공격/방어 전투 중 받는 피해 감소.
 X06988,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨≤자신 레벨,,other,unknown,카드=파이어볼,instant,low,원문 구절이 불완전하여 파이어볼의 처리(생성·소환·효과 발동)를 확정할 수 없음.
@@ -49,15 +51,18 @@ X07001,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성�
 X07001,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07002,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여",on_attack,AP≥1;상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
 X07002,2,중급중독상태 : HP -3 효과,on_status_start,,,self,modify_stats,hp=-3,n_turns:3,low,중독 상태의 HP 감소 적용 주기(즉시/턴별)와 대상 적용 시점은 원문만으로 불명확.
-X07003,1,AP+2,passive,상성카드=래빗마담,,self,modify_stats,ap=+2,while_on_field,high,상성효과. AC+2도 원문에 있으나 AC의 의미 미확정으로 구조화 보류.
+X07003,1,AP+2,passive,상성카드=래빗마담,,self,modify_stats,ap=+2,while_on_field,high,상성효과.
+X07003,2,AC+2,passive,상성카드=래빗마담,,self,other,AC=+2,while_on_field,low,상성효과의 AC 표기. AC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
 X07004,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=방랑검사→마물사냥꾼→히어로,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07004,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여전사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,방향성 상성. 초보여전사가 있을 때 커리안이 받는 효과.
 X07005,2,"커리안 → 초보여전사 : HP+1, AC-1",passive,상성유닛=커리안,,other,modify_stats,hp=+1;AC=-1,while_on_field,low,방향성 상성. 대상은 초보여전사. AC 의미 미확정.
-X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격. 원문은 '상대를 공격시 자신의 AP에 DP를 더해 공격'.
-X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과. HC+1도 함께 있으나 HC 의미 미확정으로 구조화 보류.
+X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격.
+X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 키레가 받는 효과.
+X07006,3,HC+1,passive,상성유닛=브로큰노움N,,self,other,HC=+1,while_on_field,low,상성효과의 HC 표기. HC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
 X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.
-X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 대상은 브로큰노움N. C+1도 함께 있으나 C 의미 미확정으로 구조화 보류.
+X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,방향성 상성. 대상은 브로큰노움N.
+X07006,6,C+1,passive,상성유닛=키레,,other,other,C=+1,while_on_field,low,상성효과의 C 표기. C의 엔진상 의미가 미확정이므로 원문 단위로 보존.
 X07007,1,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성장 단계가 남아 있음,,self,transform_card,growth=바위벌레유충→템펠비스트→록바르,instant,medium,정확한 주기 기준 시점과 3턴 카운트 갱신 시점은 미확정.
 X07007,2,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용. 구체적 성장 단계 계산은 미확정.
 X07008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
@@ -155,8 +160,8 @@ X07039,2,3턴마다 다음 단계 유닛으로 성장,turn_end,3턴 주기;성�
 X07039,3,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다",on_summon,핸드에서 필드로 소환,,self,transform_card,growth=현재 성장 단계 즉시 적용,instant,medium,성장 상태의 소환 시 적용.
 X07040,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
 X07040,2,HP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효 조건은 함께 적용.
-X07040,3,+10%의 효과를 줍니다,passive,상성유닛=계약의복수자,,other,other,percent=+10%,while_on_field,low,상성효과. 10%의 적용 대상·종류가 원문에 명시되지 않음.
 X07040,3,계약의복수자에게 AP/HP+2,passive,상성유닛=계약의복수자,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어가 계약의복수자에게 주는 방향성 상성.
+X07040,4,+10%의 효과를 줍니다,passive,상성유닛=계약의복수자,,other,other,percent=+10%,while_on_field,low,상성효과. 10%의 적용 대상·종류가 원문에 명시되지 않음.
 X07041,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지",on_attack,AP≥1,,opponent,add_bonus_damage,damage=아군 필드 동일 능력 유닛 수,this_attack,medium,연합공격. 자신을 포함하는지 등 대상 수 산정의 세부 기준은 원문에 추가 설명 없음.
 X07041,2,헬라이언 → 카오틱비스트N : AP/HP+2,passive,상성유닛=카오틱비스트N,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,헬라이언이 카오틱비스트N에게 주는 방향성 상성.
 X07041,3,AC+1,passive,상성유닛=카오틱비스트N,,other,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.
@@ -212,7 +217,8 @@ X07060,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_at
 X07060,3,AC+1,passive,상성카드=에리스,,self,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.
 X07060,4,코인확률 5% 증가,passive,상성카드=에리스,,self,modify_coin,coin_rate=+5%,while_on_field,high,상성효과.
 X07061,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
-X07061,2,"알바트로스 → 블레이드호크N : AP+1, HP+3",passive,상성유닛=블레이드호크N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,알바트로스가 블레이드호크N에게 주는 방향성 상성. AC+1도 원문에 있으나 AC의 엔진 의미가 미확정이므로 구조화 보류.
+X07061,2,"알바트로스 → 블레이드호크N : AP+1, HP+3",passive,상성유닛=블레이드호크N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,알바트로스가 블레이드호크N에게 주는 방향성 상성.
+X07061,3,AC+1,passive,상성유닛=블레이드호크N,,other,other,AC=+1,while_on_field,low,상성효과의 AC 표기. AC의 엔진상 의미가 미확정이므로 원문 단위로 보존.
 X07061,4,"블레이드호크N → 알바트로스 : AP+1, HP+3",passive,상성유닛=블레이드호크N,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,블레이드호크N으로부터 받는 방향성 상성.
 X07061,5,코인확률+20%,passive,상성유닛=블레이드호크N,,self,modify_coin,coin_rate=+20%,while_on_field,high,블레이드호크N으로부터 받는 코인 확률 증가.
 X07062,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP≥1,,opponent,replace_skill,from=특수기술;to=일반기술,n_turns:1,high,기술봉쇄.
