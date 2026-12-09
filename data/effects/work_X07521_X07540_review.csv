@@ -23,10 +23,14 @@ X07531,6,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ),on_soul_cost,킬 수 �
 X07532,1,스켈톤 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07533,1,버서커 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07534,1,빙마녀 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
-X07535,1,약초채집가 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
-X07536,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
-X07537,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
-X07538,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07540,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 DP-적 DP),this_attack,medium,DP 차이 절댓값으로 해석; 수치 방향은 원문에 따름
 X07540,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 유닛 공통 장착 규칙
+X07535,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태가 없는 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07535,2,"해당 유닛은 필드 소환시, 결계해제상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
+X07535,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다.",on_status_start,status=결계해제,,slot_enchant,destroy,,instant,medium,슬롯 최상단 인첸트 1장 파괴
+X07535,4,리자드현자 → 엘리트리자드 : AP +1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1,while_on_field,medium,
+X07535,5,엘리트리자드 → 리자드현자 : AP/HP +1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07536,1,약초채집가 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07537,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07538,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
 X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
