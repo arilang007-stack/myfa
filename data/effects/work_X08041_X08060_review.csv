@@ -62,7 +62,7 @@
 "X08055","2","자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(실버드래곤)로 교체.","on_destroy","아군 필드 다음 위치 유닛 존재","","next_ally_field_unit","transform_card","card=실버드래곤;card_type=에피소드 카드","instant","high","도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음."
 "X08056","1","AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.","on_attack","AP ≥ 1; 적군 유닛이 기술 보유","","opponent","set_stats","ap=0;dp=0","n_turns:1","high","기술간파."
 "X08056","2","자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(라)로 교체.","on_destroy","아군 필드 다음 위치 유닛 존재","","next_ally_field_unit","transform_card","card=라;card_type=에피소드 카드","instant","high","도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음."
-"X08057","1","AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.","on_attack","AP ≥ 1","","opponent","add_bonus_damage","bonus_damage=자신 DP-상대 DP","n_turns:1","high","실드어택."
+"X08057","1","AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.","on_attack","AP ≥ 1","","opponent","add_bonus_damage","bonus_damage=자신 DP-상대 DP","n_turns:1","medium","실드어택. 원문은 DP 수치 차이라고만 표현하며 절댓값 여부는 미확정."
 "X08057","2","자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(아크엔젤)로 교체.","on_destroy","아군 필드 다음 위치 유닛 존재","","next_ally_field_unit","transform_card","card=아크엔젤;card_type=에피소드 카드","instant","high","도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음."
 "X08058","1","AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.","on_attack","AP ≥ 1; 적 유닛이 상태 보유","","opponent","set_stats","ap=0;dp=0","n_turns:1","high","환상봉인."
 "X08058","2","자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.","on_destroy","아군 핸드 빈공간 존재","","ally_hand_unit_one","create_card","random_one=라이프드레인,소울드레인,데스메리오트,네크로멘싱,영혼교체;destination=아군 핸드 빈공간","instant","high","매직스크롤. 고유특능. 매직스크롤은 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음."
