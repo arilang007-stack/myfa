@@ -3480,3 +3480,12 @@
 - 재검사: 12열 63/63; ID 20/20; enum·duration·source_span·중복 span·중복 키 오류 0; effect_no 연속성 확인. high 19 / medium 34 / low 10. raw other/unknown 9행 중 AC/DC/HC/C 보존 예외 8행 제외 미확정 1행(X07688 컨슘).
 - 작업본 data/effects/work_X07681_X07700_review.csv 및 감사 data/effects/audit_X07681_X07700_round1.md 저장. Master 미통합.
 - 다음 의미 재검수 구간 X07701–X07720.
+
+
+## X07701–X07720 전체 의미 재검수 (2026-12-09)
+- X07701–X07720 원문 20/20을 효과문·능력_규칙설명·특수기술 기준으로 재대조. 기존 핵심 효과 20행에서 누락된 방어 보조기술, 양방향 상성효과, 상태 부여, 카드 생성·소울 변환, 복합 공격 동작을 추가 분리해 작업본을 80행으로 보완.
+- 주요 수정: X07709 공격력 설정과 HP 직접 공격 분리, X07716 HP=1 설정과 감소 HP 추가 데미지 분리, X07718 일반기술 전환으로 정정, X07719 기술 보유 조건을 원문 그대로 보존.
+- 검사 8개: 헤더/12열 80/80; ID 20/20·누락/범위 밖 0; trigger/target/operation 오류 0; duration 빈칸/오류 0; source_span 원문 불일치 0; 전체 원문 복사 0·중복 span 0; 고유 키 중복 0·effect_no 연속성 오류 0; 의미 검수에서 원문 외 효과 생성 0.
+- confidence high 16 / medium 42 / low 22. raw other/unknown 22/80 (27.50%) 중 AC/DC/HC/C 사용자 확정 보존 예외 21행. 그 외 미확정 1행(X07701 킬 수 1 감소, 1.25%).
+- 작업본 data/effects/work_X07701_X07720_review.csv, 감사 data/effects/audit_X07701_X07720_recheck_20261209.md 저장. Master 미통합.
+- 다음 의미 재검수 구간 X07721–X07740.
