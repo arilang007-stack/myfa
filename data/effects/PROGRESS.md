@@ -3489,3 +3489,9 @@
 - confidence high 16 / medium 42 / low 22. raw other/unknown 22/80 (27.50%) 중 AC/DC/HC/C 사용자 확정 보존 예외 21행. 그 외 미확정 1행(X07701 킬 수 1 감소, 1.25%).
 - 작업본 data/effects/work_X07701_X07720_review.csv, 감사 data/effects/audit_X07701_X07720_recheck_20261209.md 저장. Master 미통합.
 - 다음 의미 재검수 구간 X07721–X07740.
+
+
+## X07681–X07700 target enum 정정 (2026-12-09)
+- MASTER_INSTRUCTIONS.md 8장 추가 허용값을 재확인해 기존 작업본의 target을 교정: X07697–X07699 드래곤브레스 변환은 ally_hand_card_one, X07700 매지컬스태프 생성은 ally_empty_slot. X07700 소환 후 소울 복귀 대상만 원문상 특정되지 않아 other 유지.
+- 재검사: 63행 / 20 IDs, 허용 enum·duration·source_span·중복 span·고유 키 오류 0. high 19 / medium 34 / low 10. raw other 9행 중 AC/DC/HC/C 예외 8행, 미확정 1행.
+- 상세 근거: data/effects/audit_X07681_X07700_round1.md. Master 미통합.
