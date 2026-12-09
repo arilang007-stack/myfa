@@ -44,5 +44,5 @@ X07541,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 
 X07542,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
 X07541,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
 X07542,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
-X07545,2,"수험생의포크 → 양수험생 : DP+1, HC+1",passive,상성 카드=수험생의포크,,self,modify_stats,dp=+1,while_on_field,medium,상성효과
+X07545,2,DP+1,passive,상성 카드=수험생의포크,,self,modify_stats,dp=+1,while_on_field,medium,상성효과
 X07545,3,HC+1,passive,상성 카드=수험생의포크,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
