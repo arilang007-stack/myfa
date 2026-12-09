@@ -18,7 +18,7 @@ X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받�
 X06988,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨≤자신 레벨,,other,unknown,카드=파이어볼,instant,low,원문 구절이 불완전하여 파이어볼의 처리(생성·소환·효과 발동)를 확정할 수 없음.
 X06988,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환,on_kill,파괴한 적 유닛 레벨>자신 레벨,,last_ally_field_unit,create_card,card=파이어링;count=1;status=행동불능,instant,medium,맨 뒤 소환. 앞 분기와 구별.
 X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
-X06989,1,적 1파괴시,on_kill,,,enemy_hand_card_one,transform_card,replacement=아군 핸드 카드 1,instant,low,적 핸드 마법 1과 아군 핸드 카드 1의 교체 방식·양쪽 카드 이동 결과가 불명확.
+X06989,1,"적 1파괴시, 적군 핸드 마법 1은 아군 핸드 카드 1로 교체",on_kill,적 유닛 1 파괴시,,enemy_hand_card_one,transform_card,source=적군 핸드 마법 1;replacement=아군 핸드 카드 1,instant,low,교체의 양쪽 카드 이동·소각 결과가 원문만으로 불명확하여 처리 방식은 보류.
 X06989,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
 X06990,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛,,next_enemy_field_unit,transform_card,card=마법개구리,instant,high,기술명 자연의경고의 발동 조건은 적 1 파괴시. 조건을 만족하는 다음 유닛을 교체.
 X06990,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.
