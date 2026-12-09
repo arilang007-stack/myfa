@@ -3537,3 +3537,12 @@
 - 통합 후 Master 9,490행 / 3,980 IDs. GitHub 재조회 SHA `274e9db9992109546b5bcefa7e4673ef02f8e970`; 추가 90행 누락 0·필드 불일치 0, Master 전체 12열 오류 0·고유 키 중복 0.
 - 상세 감사 `data/effects/audit_X07681_X07780_master_integration_20261209.md`, 통합 이력 `data/effects/MASTER_INTEGRATION_AUDIT.md`. 기존 work CSV 및 개별 audit 파일은 삭제하지 않고 보존. main 변경 없음.
 - 다음 시작 후보 X07781. 현재 승인 범위 X07681–X07780 종료.
+
+
+## X07781–X07880 연속 작업 시작 및 X07781–X07800 1차 분류 완료 (2026-12-09)
+- 사용자가 이어서 진행을 지시하여 다음 100-ID 범위 X07781–X07880 작업을 시작. 100개를 20-ID 청크로 나눠 저장·검증한다. `main`은 읽기 전용.
+- 첫 청크 X07781–X07800 원문 20/20 확인(모두 유닛), 작업본 `work_X07781_X07800_review.csv` 132행 저장.
+- 주요 분류: 용맹공격은 추가 데미지 +1; AP/DP/HP는 공방체 능력치로 정상 분류; AC/DC/HC/C는 기존 Master의 modify_coin 필드 표기와 일치하게 보존. X07797 HP 흡수 세부 산식만 원문 근거가 없어 unknown.
+- 검사 8개: 헤더/12열 132/132; ID 20/20, 누락/범위 밖 0; enum 오류 0; duration 공란/오류 0; source_span 원문 불일치 0; 원문 전체 복사 0·동일 ID span 중복 0·effect_id+effect_no 중복 0·effect_no 연속성 오류 0; other/unknown 1/132=0.76%; 원문 외 효과 생성 0.
+- 신뢰도 high 49 / medium 69 / low 14. 상세 `audit_X07781_X07800_round1.md`.
+- 저장 후 GitHub 재조회 확인 예정. 다음 청크 X07801–X07820.
