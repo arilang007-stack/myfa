@@ -1,0 +1,52 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07381,1,"야수숙련 : AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07381,2,"드루이드헬퍼 → 하쉬롯트N : AP+1, HP+3.",passive,상성: 드루이드헬퍼 → 하쉬롯트N,,other,modify_stats,ap=+1;hp=+3,while_on_field,high,
+X07382,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,
+X07383,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 공포공격은 AP 자체 변경이 아닌 추가 데미지
+X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07384,3,"C+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
+X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성: 태양신의전령N → 의문의기사단N,,other,modify_stats,ap=+2,while_on_field,high,
+X07384,5,C+1.,passive,상성: 태양신의전령N → 의문의기사단N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
+X07385,1,AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)*2,this_attack,medium,AP 1 감소 후 2배 AP로 공격
+X07386,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,DP 감소량은 원문에 수치 없음
+X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성: 수정유니콘 → 장학생안젤라,,other,modify_stats,ap=+1;hp=+2,while_on_field,high,
+X07386,3,"AC+1,",passive,상성: 수정유니콘 → 장학생안젤라,,other,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성: 장학생안젤라 → 수정유니콘,,other,modify_stats,hp=+3,while_on_field,high,
+X07386,5,-10%.,passive,상성: 장학생안젤라 → 수정유니콘,,other,other,-10%,while_on_field,low,백분율 종류·대상 미확정
+X07387,1,기선제압 : 적군LV이 아군 이하일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,전투 중 받는 데미지 1 감소
+X07387,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07387,3,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07387,4,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07388,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 변경이 아닌 추가 데미지
+X07388,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07388,3,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07388,4,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07389,1,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
+X07389,2,후 AP 증가,on_attack,,,self,modify_stats,"ap=+(자신 AP/2, 올림)",this_attack,low,원문에 증가량 명시가 없어 감소량과 같은 값으로 해석한 임시 분류
+X07389,3,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07390,1,자신 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,
+X07390,2,감소된 DP+1만큼 HP증가,on_attack,AP ≥ 1,,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,DP 감소량을 기준으로 HP 증가
+X07390,3,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07391,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07391,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07392,1,"AP 1이상 공격시, 자신과 적 AP 홀짝 같으면 적 AP=0",on_attack,AP ≥ 1; 자신과 적 AP의 홀짝이 같음,,opponent,set_stats,ap=0,n_turns:1,high,
+X07392,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07393,1,"AP1이상 공격시, 상대 유닛 DP1이상이면, AP+2/HP+1.",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,공격 중 자기 능력치 변화
+X07393,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07394,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,DP에 막히면 효과 무효
+X07394,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07395,1,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07395,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,passive,,,self,other,F기호 수치=필드 카드 수 기반,while_on_field,low,기본 카드 수치 공식 설명; F의 정확한 계산 방식 미확정
+X07396,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07396,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07396,3,공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정.,passive,,,self,other,T기호 수치=소환 턴 일의 자리 기반,while_on_field,low,기본 카드 수치 공식 설명; T의 정확한 계산 방식 미확정
+X07397,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하의 적 파괴,,opponent,other,HP 흡수,instant,low,흡수되는 HP의 수신 대상·산식이 불명확
+X07397,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07398,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
+X07398,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다..",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,원문 말미 마침표 2개
+X07399,1,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성.",on_defend,,,own_player,generate_soul,다음 아군 턴 모든 속성 유소울 +1,instant,medium,다음 턴 생성 효과
+X07399,2,"듀얼 유닛, 듀얼 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07400,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,damage=+1,this_attack,high,
+X07400,2,라냐는 소환시 불안정상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=불안정상태,persistent,high,
+X07400,3,불안정상태 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.,on_status_start,status=불안정상태,,self,set_stats,ap=1~7;hp=1~7,persistent,medium,AP/HP 무작위 수치; 각 수치 독립 추첨 여부 미확정
