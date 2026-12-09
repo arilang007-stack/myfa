@@ -44,7 +44,7 @@ X07573,1,"AP1 이상 공격시, 자신제외한 아군필드 숲 속성 유닛�
 X07574,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
 X07575,1,"AP1 이상 공격시, 자신 코인 앞면 수 만큼 자신의 AP/HP 증가 후 공격.",on_attack,AP ≥ 1,,self,modify_stats,ap=+자신 코인 앞면 수;hp=+자신 코인 앞면 수,this_attack,medium,공격 중 자기 능력치 변화
 X07576,1,"AP 1이상으로 공격시, 자신을 제외한 아군 필드 유닛 수=DP가 된다.",on_attack,AP ≥ 1,,self,set_stats,dp=자신 제외 아군 필드 유닛 수,this_attack,medium,DP 설정값 계산식
-X07577,1,"AP1 이상 공격시, 상대 유닛 유소울이 없거나 무소울이 없는 유닛일 경우 파괴.",on_attack,AP ≥ 1; 상대 유닛이 유소울 또는 무소울을 보유하지 않음,,opponent,destroy,,instant,medium,'유소울이 없거나 무소울이 없는' 조건의 논리 범위 불명확
+X07577,1,"AP1 이상 공격시, 상대 유닛 유소울이 없거나 무소울이 없는 유닛일 경우 파괴.",on_attack,AP ≥ 1; 상대 유닛이 유소울 또는 무소울을 보유하지 않음,,opponent,destroy,,instant,low,유소울이 없거나 무소울이 없는 조건의 OR 범위와 판정 기준이 불명확
 X07578,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07579,1,"AP1 이상 공격시, 자신 무소울 수 만큼 AP에 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+자신 무소울 수,this_attack,medium,
 X07579,2,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체.,on_kill,적 유닛 파괴,,own_player,convert_soul,from=무소울;to=자신 속성 유소울;count=1,permanent,high,
