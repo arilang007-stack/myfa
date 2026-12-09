@@ -1,0 +1,111 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07841,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,medium,연속공격.
+X07841,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP×2,this_attack,medium,감소 후 AP의 2배.
+X07841,3,자신의 속성소울을 영구히 유지비(무소울)로 교체,activated,유소울 보유,자신 속성 2소울(사용 시마다 1소울 추가),self,convert_soul,from=자신속성 유소울;to=무소울(유지비);count=1,permanent,medium,섀도우쉬프트. 유소울이 없으면 효과 없음.
+X07841,4,영구히 자신의 공체+1,activated,유소울 보유,자신 속성 2소울(사용 시마다 1소울 추가),self,modify_stats,ap=+1;hp=+1,permanent,medium,섀도우쉬프트의 영구 공체 증가.
+X07841,5,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07841,6,0~ 3 레벨(지형포함): 아이템 미장착 아군 필드 유닛1에게 바실리스크눈 아이템 장착,activated,소각 카드 레벨 0~3; 대상 유닛 아이템 미장착,,ally_field_unit_1,equip_card,card=바실리스크눈,instant,medium,소각 카드 레벨 조건.
+X07841,7,4~ 5 레벨: 아군 필드 다음 위치에 샌드피오 유닛 소환,activated,소각 카드 레벨 4~5,,next_ally_field_unit,create_card,card=샌드피오;type=unit,instant,medium,다음 위치 소환.
+X07841,8,6레벨 이상: 아군 필드 다음 위치에 추방결정 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=추방결정;type=magic,instant,medium,다음 위치 소환.
+X07842,1,공격 당한 유닛이 야수면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 야수,,opponent,add_bonus_damage,2,this_attack,high,야수숙련.
+X07842,2,홀리아머C → 홀리아머B : DP+1,passive,상성 방향=홀리아머C → 홀리아머B,,self,modify_stats,dp=+1,while_on_field,medium,
+X07842,3,홀리아머C → 홀리아머B : HC-4,passive,상성 방향=홀리아머C → 홀리아머B,,self,modify_coin,HC=-4,while_on_field,low,AC/DC/HC 원문 보조 수치 보존.
+X07842,4,홀리아머B → 홀리아머C : HP+1,passive,상성 방향=홀리아머B → 홀리아머C,,self,modify_stats,hp=+1,while_on_field,medium,
+X07842,5,홀리아머B → 홀리아머C : AC-4,passive,상성 방향=홀리아머B → 홀리아머C,,self,modify_coin,AC=-4,while_on_field,low,AC/DC/HC 원문 보조 수치 보존.
+X07843,1,적 유닛과 자신의 DP수치 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(상대 DP-자신 DP),this_attack,medium,실드어택. DP 차이의 부호·절댓값 산식은 표현상 차이값으로 기록.
+X07843,2,홀리아머C → 홀리아머B : DP+1,passive,상성 방향=홀리아머C → 홀리아머B,,self,modify_stats,dp=+1,while_on_field,medium,
+X07843,3,홀리아머C → 홀리아머B : HC-4,passive,상성 방향=홀리아머C → 홀리아머B,,self,modify_coin,HC=-4,while_on_field,low,
+X07843,4,홀리아머B → 홀리아머C : HP+1,passive,상성 방향=홀리아머B → 홀리아머C,,self,modify_stats,hp=+1,while_on_field,medium,
+X07843,5,홀리아머B → 홀리아머C : AC-4,passive,상성 방향=홀리아머B → 홀리아머C,,self,modify_coin,AC=-4,while_on_field,low,
+X07844,1,아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,어택브레스.
+X07844,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,ally_hand_unit_one,apply_status,status=스피시즈,n_turns:3,medium,AP+1을 받은 핸드 유닛이 소환될 때 상태 적용.
+X07844,3,유닛1 : AP+1,passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,4,"유닛2 : AP+1, HP+1",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,5,"유닛3 : AP+1, DP+1, HP+1",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,6,"유닛4 : AP+2, DP+1, HP+1",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,7,"유닛5 : AP+2, DP+1, HP+2",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,8,"유닛6 : AP+2, DP+2, HP+2",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,9,"유닛7 : AP+3, DP+2, HP+2",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,10,"유닛8 : AP+3, DP+2, HP+3",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,11,"유닛9 : AP+3, DP+3, HP+3",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태 단계표.
+X07844,12,"유닛10 : AP+4, DP+3, HP+3",passive,동일 종족 아군 필드·핸드 유닛 수(자신 포함)=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태 단계표.
+X07845,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,medium,
+X07845,2,자신의 속성소울을 영구히 유지비(무소울)로 교체,activated,유소울 보유,자신 속성 2소울(사용 시마다 1소울 추가),self,convert_soul,from=자신속성 유소울;to=무소울(유지비);count=1,permanent,medium,섀도우쉬프트. 유소울이 없으면 효과 없음.
+X07845,3,영구히 자신의 공체+1,activated,유소울 보유,자신 속성 2소울(사용 시마다 1소울 추가),self,modify_stats,ap=+1;hp=+1,permanent,medium,섀도우쉬프트의 영구 공체 증가.
+X07845,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07845,5,0~ 3 레벨(지형포함): 아이템 미장착 아군 필드 유닛1에게 글래스소드 아이템 장착,activated,소각 카드 레벨 0~3; 대상 유닛 아이템 미장착,,ally_field_unit_1,equip_card,card=글래스소드,instant,medium,소각 카드 레벨 조건.
+X07845,6,4~ 5 레벨: 아군 필드 다음 위치에 트윙클디펜더 유닛 소환,activated,소각 카드 레벨 4~5,,next_ally_field_unit,create_card,card=트윙클디펜더;type=unit,instant,medium,다음 위치 소환.
+X07845,7,6레벨 이상: 아군 필드 다음 위치에 소울블렛 마법 소환,activated,소각 카드 레벨 ≥6,,next_ally_field_unit,create_card,card=소울블렛;type=magic,instant,medium,다음 위치 소환.
+X07846,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
+X07846,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP 무시 직접 공격.
+X07846,3,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07846,4,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,modify_coin,AC=+1;HC=+1,persistent,low,AC/HC 원문값 보존.
+X07846,5,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
+X07846,6,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
+X07846,7,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
+X07846,8,10개 : 코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07846,9,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,10,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,11,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,12,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,13,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,14,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07846,15,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 단계표; 19 이상 후속 증가는 원문 생략부호.
+X07847,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 능력 아군 필드 유닛 수,this_attack,medium,연합공격. 동일 능력의 판정 기준은 원문에 정의 없음.
+X07847,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
+X07847,3,해당 유닛은 필드 소환시 코인증여상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:4,high,
+X07847,4,유닛의 코인 수가 2개 증가된다,passive,,,self,modify_coin,coin=+2,n_turns:4,high,코인증여 상태 효과.
+X07848,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_damaged,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07849,1,해당 유닛은 필드 소환시 마법오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=마법오오라,n_turns:4,high,
+X07849,2,아군 필드 마법능력 유닛 수 만큼 공체 증가 (자신 포함),passive,아군 필드 마법능력 유닛 수(자신 포함),,self,modify_stats,ap=+(마법능력 아군 유닛 수);hp=+(마법능력 아군 유닛 수),n_turns:4,medium,마법오오라 상태 효과.
+X07850,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_damaged,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07851,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
+X07851,2,아군 필드 야수능력 유닛 수 만큼 공체 증가 (자신 포함),passive,아군 필드 야수능력 유닛 수(자신 포함),,self,modify_stats,ap=+(야수능력 아군 유닛 수);hp=+(야수능력 아군 유닛 수),n_turns:4,medium,야수오오라 상태 효과.
+X07852,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
+X07852,2,아군 필드 야수능력 유닛 수 만큼 공체 증가 (자신 포함),passive,아군 필드 야수능력 유닛 수(자신 포함),,self,modify_stats,ap=+(야수능력 아군 유닛 수);hp=+(야수능력 아군 유닛 수),n_turns:4,medium,야수오오라 상태 효과.
+X07853,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07853,2,"자신 파괴시, 적 필드 행동가능 유닛1은 할로윈걸 카드로 교체",on_destroy,적 필드 행동가능 유닛 존재,,enemy_field_unit_1,transform_card,card=할로윈걸,instant,medium,할로윈데이. 행동 가능한 적 필드 유닛 1개.
+X07853,3,해당 유닛의 능력을 매혹능력로 변경한다,activated,,,self,replace_skill,skill=매혹능력,permanent,medium,섀도우스킬.
+X07853,4,자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1을 교체한다,on_destroy,매혹능력 보유;자신을 파괴한 적 유닛 존재,,ally_hand_unit_one,transform_card,card=자신을 파괴시킨 적 유닛,instant,medium,매혹능력(방어기술); 소울은 교체 대상에서 제외.
+X07854,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07854,2,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1",passive,아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,ap=+3;hp=+1,while_on_field,medium,중급 에카마엘 상태.
+X07854,3,"아군 백필드의 에카마엘 지형수가 짝수일 경우 AP+1, HP+3",passive,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,중급 에카마엘 상태.
+X07854,4,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,대상 유닛 종족=자신 종족;자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라.
+X07854,5,해당 유닛의 능력을 밴딩어택으로 변경한다,activated,,,self,replace_skill,skill=밴딩어택,permanent,medium,섀도우스킬.
+X07854,6,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP+1 (자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"밴딩어택; 핸드와 필드 전체, 자신 제외."
+X07854,7,아군 필드 빈공간이 2 이상이면 자신을 제외한 아군 필드 유닛 전체에게 레벨에 따른 특정상태를 1턴간 부여한다,activated,아군 필드 빈공간 ≥2,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=레벨별 상태,n_turns:1,medium,섀도우오라.
+X07854,8,홀수레벨: 하급 강화,activated,아군 필드 빈공간 ≥2; 대상 레벨 홀수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급강화,n_turns:1,medium,
+X07854,9,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥2; 대상 레벨 짝수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급생명회복,n_turns:1,medium,
+X07855,1,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다,on_summon,,,self,apply_status,status=하급에카마엘,n_turns:1,medium,지속기간 별도 표기 없음. 사용자 기본 지속기간 규칙 적용.
+X07855,2,아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,passive,아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,ap=+1,n_turns:1,medium,하급 에카마엘 상태.
+X07855,3,아군 백필드의 에카마엘 지형수가 짝수일 경우 HP+1,passive,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,n_turns:1,medium,하급 에카마엘 상태.
+X07855,4,해당 유닛의 종족과 소속을 아군 핸드 유닛1과 동일하게 영구히 변경한다,activated,,○,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,섀도우쉬프트.
+X07855,5,아군 필드 빈공간이 2 이상이면 자신을 제외한 아군 필드 유닛 전체에게 레벨에 따른 특정상태를 1턴간 부여한다,activated,아군 필드 빈공간 ≥2,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=레벨별 상태,n_turns:1,medium,섀도우오라.
+X07855,6,홀수레벨: 하급 강화,activated,아군 필드 빈공간 ≥2; 대상 레벨 홀수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급강화,n_turns:1,medium,
+X07855,7,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥2; 대상 레벨 짝수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급생명회복,n_turns:1,medium,
+X07856,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07856,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07856,3,언데드위치 -> 그레이브가드A : AP+1,passive,상성方向=언데드위치 -> 그레이브가드A,,self,modify_stats,ap=+1,while_on_field,medium,
+X07856,4,그레이브가드A -> 언데드위치 : AP/DP/HP+1,passive,상성方向=그레이브가드A -> 언데드위치,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07857,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
+X07857,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07857,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,medium,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. 소울 보유 조건 문구의 세부 해석은 원문 그대로 보류.
+X07857,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07857,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07857,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07857,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07858,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07858,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07859,1,DP+1만큼 HP 증가,on_attack,AP ≥ 1; DP > 0,,self,modify_stats,hp=+(DP+1),this_attack,medium,탈피공격.
+X07859,2,DP=0,on_attack,AP ≥ 1; DP > 0,,self,set_stats,dp=0,this_attack,medium,탈피공격.
+X07859,3,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07859,4,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,medium,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. 소울 보유 조건 문구의 세부 해석은 원문 그대로 보류.
+X07859,5,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07859,6,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07859,7,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07859,8,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07860,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07860,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07860,3,블루워리어 → 아이스엑서 : AP/HP+2,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07860,4,아이스엑서 → 블루워리어 : HP+1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_stats,hp=+1,while_on_field,medium,
+X07860,5,아이스엑서 → 블루워리어 : C-1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_coin,coin=-1,while_on_field,medium,
