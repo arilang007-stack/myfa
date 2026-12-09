@@ -1,0 +1,102 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07201,1,"AP 1 이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+상대 유닛 무소울 수,this_attack,high,소울트렌스
+X07201,2,빛과바람은 소환될 때 소울프레이 상태를 2턴간 부여하여 소환됩니다,on_summon,,,self,apply_status,status=소울프레이,n_turns:2,high,"상태 규칙: 이전 턴 아군 남은 빛소울만큼 AP/HP 증가, 최대 3"
+X07201,3,이전 턴 아군 남은 빛소울만큼 공체 증가(최대 3),on_status_start,소울프레이 상태; 이전 턴 남은 빛소울,,self,modify_stats,ap=+(남은 빛소울 수);hp=+(남은 빛소울 수);max=3,n_turns:2,medium,소울프레이 상태 설명; 공체는 AP/HP
+X07202,1,"적 1파괴시, 파괴된 유닛의 유지비만큼 적 다음턴 생성 무소울 감소",on_kill,적 1 파괴시,,enemy_player,other,next_turn_generated_ncs_soul=-(파괴된 유닛 유지비),instant,low,다음 턴 생성 무소울 감소의 엔진 적용 방식 미확정
+X07203,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07203,2,DP/HP+1,passive,,,opponent,modify_stats,dp=+1;hp=+1,while_on_field,medium,위스퍼링엘프 → 숲의이단아
+X07203,3,AC-2,passive,,,opponent,other,AC=-2,while_on_field,low,위스퍼링엘프 → 숲의이단아; AC 엔진 의미 미확정
+X07203,4,AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,숲의이단아 → 위스퍼링엘프
+X07203,5,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,숲의이단아 → 위스퍼링엘프
+X07204,1,AP1 이상으로 공격시 상대의 AP-2,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,this_attack,high,노화공격
+X07204,2,DP/HP+1,passive,,,opponent,modify_stats,dp=+1;hp=+1,while_on_field,medium,아모이 → 왕가의조언자
+X07204,3,HC-2,passive,,,opponent,other,HC=-2,while_on_field,low,아모이 → 왕가의조언자; HC 엔진 의미 미확정
+X07204,4,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,medium,왕가의조언자 → 아모이
+X07204,5,C+1,passive,,,self,other,C=+1,while_on_field,low,왕가의조언자 → 아모이; C 엔진 의미 미확정
+X07205,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력
+X07205,2,"레이디비앙카에게 AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,medium,랑부이에 → 레이디비앙카
+X07205,3,5% 효과를 주고,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 효과 종류 미확정
+X07205,4,레이디비앙카로부터 AP+3효과를 받습니다,passive,,,self,modify_stats,ap=+3,while_on_field,medium,레이디비앙카 → 랑부이에
+X07206,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용
+X07206,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,방어이용
+X07206,3,AP+3,passive,,,opponent,modify_stats,ap=+3,while_on_field,medium,마리프 → 장학생안젤라
+X07206,4,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,마리프 → 장학생안젤라
+X07206,5,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,상성 부가 AC 의미 미확정
+X07207,1,"AP 1이상 공격시, DP도 깎으며 상대에게 준 DP, HP 데미지 합의 50%를(올림) 자신의 HP에 더한다",on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 DP·HP 데미지 합x50%, 올림)",this_attack,medium,강한흡혈공격; 상대 DP도 감소시키는 동작을 별도 행으로 분리 필요
+X07207,2,DP도 깎으며,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,강한흡혈공격; DP와 HP에 피해
+X07208,1,"AP 1 이상 공격시, 상대는 AP/HP-1, DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-2;hp=-1,this_attack,high,강한화염공격
+X07208,2,HP +2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,트랫샤그누트 → 모아지쿠이
+X07208,3,DC-1,passive,,,opponent,other,DC=-1,while_on_field,low,상성 부가 DC 의미 미확정
+X07209,1,"AP 1 이상 공격시, 적 행동가능 다음 유닛은 AP, DP-3",on_attack,AP ≥ 1; 대상은 행동 가능,,next_enemy_field_unit,modify_stats,ap=-3;dp=-3,this_attack,high,초음파공격
+X07210,1,공격시 자신의 DP+2,on_attack,,,self,modify_stats,dp=+2,this_attack,high,강한은폐공격
+X07211,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07212,1,상대 공격시 자신의 AP에 DPX2를 더해 공격한다,on_attack,상대를 공격시,,self,set_attack_power,AP+(상대DPx2),this_attack,high,강한돌진공격; 추가 공격 데미지로 명시
+X07212,2,HP+2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,에메스 → 데브데네
+X07212,3,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 효과 종류 미확정
+X07213,1,아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴,,self,set_attack_power,AP+(아군·적군 남은 무소울 합),this_attack,high,솔카운터
+X07214,1,AP1 이상으로 공격시 상대의 AP-2,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,this_attack,high,노화공격
+X07214,2,AP+1,passive,,,opponent,modify_stats,ap=+1,while_on_field,medium,데스위치 → 말렉의마녀
+X07214,3,HP+2,passive,,,opponent,modify_stats,hp=+2,while_on_field,medium,데스위치 → 말렉의마녀
+X07214,4,5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07214,5,AP/DP/HP+1,passive,,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,말렉의마녀 → 데스위치
+X07214,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,포이즌위치 → 말렉의마녀
+X07214,7,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07214,8,마녀주술단지 장착시 : AP/HP+2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,마녀주술단지 장착 효과
+X07214,9,좀비의피 장착시 : AP/HP+2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,좀비의피 장착 효과
+X07214,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07215,1,공격시 자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X07215,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,,opponent,add_bonus_damage,value=감소한 HP,this_attack,high,광분공격; HP 감소량만큼 추가 데미지
+X07215,3,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,라둔백작 → 계약의복수자
+X07215,4,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07215,5,AP+3,passive,,,self,modify_stats,ap=+3,while_on_field,medium,계약의복수자 → 라둔백작
+X07215,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,퍼슈어 → 계약의복수자
+X07215,7,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07215,8,"레바테인 장착시 : AP+3, HP+2",passive,,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,레바테인 장착 효과
+X07215,9,데블소드 장착시 : AP/HP+2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,데블소드 장착 효과
+X07215,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07216,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07216,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,집착의기사 → 검과지팡이
+X07216,3,-10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07216,4,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,medium,검과지팡이 → 집착의기사
+X07216,5,HP+1,passive,,,self,modify_stats,hp=+1,while_on_field,medium,검과지팡이 → 집착의기사
+X07216,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,몰락한기사 → 검과지팡이
+X07216,7,-10%,passive,,,opponent,other,value=-10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07216,8,"왕가의문장/거래의증거 장착시 : AP/HP+2, -10%",passive,,,equipped_unit,modify_stats,ap=+2;hp=+2;value=-10%,while_equipped,low,장착 효과의 -10% 종류 미확정
+X07216,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07217,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X07217,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,래빗파이터 → 멀리보는로이
+X07217,3,+10%,passive,,,opponent,other,value=+10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07217,4,AP/DP/HP+1,passive,,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,멀리보는로이 → 래빗파이터
+X07217,5,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,밀렵꾼 → 멀리보는로이
+X07217,6,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07217,7,"여우꼬리뭉치 장착시 : AP/HP+2, 10%",passive,,,equipped_unit,modify_stats,ap=+2;hp=+2;value=10%,while_equipped,low,장착 부가 10% 종류 미확정
+X07217,8,"폭스트롯실드 장착시 : HP+3, 10%",passive,,,equipped_unit,modify_stats,hp=+3;value=10%,while_equipped,low,장착 부가 10% 종류 미확정
+X07217,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07218,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,약탈공격; 차이의 절대값 규칙 적용
+X07218,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,금고지기 → 작은성주
+X07218,3,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07218,4,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,작은성주 → 금고지기
+X07218,5,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,코도르 → 작은성주
+X07218,6,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07218,7,"사슬채찍 장착시 : AP+3, HP+2, 5%",passive,,,equipped_unit,modify_stats,ap=+3;hp=+2;value=5%,while_equipped,low,장착 부가 5% 종류 미확정
+X07218,8,"성문열쇠 장착시 : AP+3, DP/HP+1",passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,medium,성문열쇠 장착 효과
+X07218,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07219,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,(AP-1)x2,this_attack,high,연속공격
+X07219,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,하이파 → 찰나의승부사
+X07219,3,5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07219,4,AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,찰나의승부사 → 하이파
+X07219,5,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,찰나의승부사 → 하이파
+X07219,6,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,샌디언워리어 → 찰나의승부사
+X07219,7,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07219,8,"세스타스 장착시 : AP+1, HP+2",passive,,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,세스타스 장착 효과
+X07219,9,"모래주머니 장착시 : AP/HP+1, C+1",passive,,,equipped_unit,modify_stats,ap=+1;hp=+1;C=+1,while_equipped,low,C 의미 미확정
+X07219,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07220,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
+X07220,2,"AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,medium,랑부이에 → 레이디비앙카
+X07220,3,5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07220,4,AP+3,passive,,,self,modify_stats,ap=+3,while_on_field,medium,레이디비앙카 → 랑부이에
+X07220,5,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,크림헤지호그 → 레이디비앙카
+X07220,6,10%,passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
+X07220,7,"연회용장갑 장착시 : AP+1, HP+2",passive,,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,연회용장갑 장착 효과
+X07220,8,"럭키코인 장착시 : AP+2, HP+1",passive,,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,medium,럭키코인 장착 효과
+X07220,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
