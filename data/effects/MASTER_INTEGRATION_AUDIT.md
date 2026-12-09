@@ -150,3 +150,12 @@
 - 결과 CSV 159행 저장, low 1행을 제외한 158행만 정식 master에 통합.
 - master 7146행/2573 IDs에서 7304행/2672 IDs로 변경.
 - main 원문은 읽기만 했으며 모든 수정은 chatgpt-workspace에서만 수행.
+
+
+## X07681–X07780 Master 통합 (2026-12-09)
+- 100-ID 작업본 5개를 모두 대조: 525행 / 100 IDs. 기존 Master 9,400행 / 3,912 IDs와 고유 키(effect_id+effect_no) 겹침 0, 충돌 0, 작업본 내부 중복 키 0.
+- 전체 작업본 high 90 / medium 340 / low 95. 정책에 따라 high 90행(68 IDs)만 통합하고 medium/low 435행은 work CSV에 보존.
+- 8개 검사: 헤더/12열 525/525; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 전체 원문 복사/중복 span/중복 키/effect_no 연속성 오류 0; raw other/unknown 78/525=14.86%, AC/DC/HC/C 사용자 확정 보존 예외 71행 제외 미확정 7/525=1.33%; 원문 외 효과 생성 0.
+- 통합 후 Master 9,490행 / 3,980 IDs. GitHub 재조회 SHA `274e9db9992109546b5bcefa7e4673ef02f8e970`; 추가 high 90행 누락 0·필드 불일치 0·Master 전체 12열 오류 0·고유 키 중복 0.
+- high 후보 operation=other/unknown 0. medium/low는 Master 미반영. 대응 result CSV는 없으며 임시 work CSV 5개와 감사 자료는 보존.
+- 상세: `data/effects/audit_X07681_X07780_master_integration_20261209.md`. main 변경 없음.
