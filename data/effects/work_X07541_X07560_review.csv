@@ -46,3 +46,7 @@ X07541,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하�
 X07542,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
 X07545,2,DP+1,passive,상성 카드=수험생의포크,,self,modify_stats,dp=+1,while_on_field,medium,상성효과
 X07545,3,HC+1,passive,상성 카드=수험생의포크,,self,modify_coin,hc=+1,while_on_field,medium,상성효과
+X07544,3,펌프킨걸 → 할로윈퀸N : HP+1,passive,상성 카드=펌프킨걸,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07544,4,"펌프킨걸 → 할로윈퀸N : HP+1, 코인확률+10%",passive,상성 카드=펌프킨걸,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07544,5,할로윈퀸N → 펌프킨걸 : AC+1,passive,상성 카드=펌프킨걸,,self,modify_coin,ac=+1,while_on_field,medium,상성효과
+X07544,6,"할로윈퀸N → 펌프킨걸 : AC+1, 코인확률+10%",passive,상성 카드=펌프킨걸,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
