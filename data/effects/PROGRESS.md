@@ -1,6 +1,6 @@
 # 효과 분류 진행 상황
 
-> 현재 운영 기준(2026-12-09): 단일 정식 DB 정책에 따라 `effects_master.csv`를 운영 중이며, `chatgpt-workspace`에서만 변경한다. 승인 범위 X06981–X07080 진행 중. X06981–X07000 20/100 IDs 검토·저장 완료. `main`은 읽기 전용이다. 다음 ID X07001.
+> 현재 운영 기준(2026-12-09): 단일 정식 DB 정책에 따라 `effects_master.csv`를 운영 중이며, `chatgpt-workspace`에서만 변경한다. 승인 범위 X06981–X07080은 100/100 IDs 작업·검수·저장 완료. 다음 신규 범위는 별도 승인 후 X07081부터 시작한다. `main`은 읽기 전용이다.
 
 
 - 마지막 처리 범위: X00101–X00110
@@ -3156,3 +3156,12 @@
 - 누적 필수 검사 통과: 12열; ID 80/80; enum 오류 0; duration 오류 0; source_span 불일치 0; 동일 ID span 중복 0; other/unknown 21/212 (9.91%); Master 고유 키 충돌 0.
 - Master X07041–X07060 high 19행 추가, medium/low 보류. 상세 감사 data/effects/audit_X07041_X07060_round1.md.
 - 다음 작업 ID X07061. 승인 범위 종료 X07080까지 20 IDs 남음.
+
+
+## X07061–X07080 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 승인 범위 X06981–X07080의 마지막 내부 단위 X07061–X07080 완료. 원문 main X07061–X07080, 카드 종류 유닛 20/20.
+- 최종 작업본 data/effects/work_X06981_X07080_review.csv: 256행 / 100 IDs.
+- 100-ID 전체 필수 검사 통과: 헤더/12열; ID 100/100·누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; other/unknown 25/256 (9.77%); Master 고유 키 충돌 0.
+- 이번 구간 Master high 18행 추가. medium/low는 Master 미반영, 작업본에 보존.
+- 상세 감사 data/effects/audit_X07061_X07080_round1.md.
+- 승인 범위 X06981–X07080 100/100 IDs 완료. 다음 신규 작업 후보 X07081이며, 별도 범위 승인 필요.
