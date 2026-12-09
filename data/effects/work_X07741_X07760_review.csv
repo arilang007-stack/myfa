@@ -1,0 +1,21 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07741,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 야수,,opponent,add_bonus_damage,2,this_attack,high,중급 히어로 상태 및 코인 변화는 전체 재검수에서 분리.
+X07742,1,갑판원A -> 해적단원A : AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성 AC 의미 미확정.
+X07743,1,리시드 유닛은 소환시 트리오 상태를 무한턴 부여하여 소환됩니다,on_summon,,,self,apply_status,status=트리오,persistent,high,상태별 속성 스페셜 카드 변환은 전체 재검수에서 분리.
+X07744,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 다음 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07745,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,medium,DP 차이의 절댓값으로 해석. 상성 10%는 기준 미확정.
+X07746,1,"AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소",on_attack,AP ≥ 1; 적 필드 특수능력 보유 유닛,,all_enemies,modify_stats,ap=-자신 유지비;dp=-자신 유지비;hp=-자신 유지비,n_turns:1,medium,특수능력 보유 유닛만 대상.
+X07747,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,2,this_attack,high,중급 히어로 상태는 전체 재검수에서 분리.
+X07748,1,필드 소환시 망각상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=망각,n_turns:3,high,망각상태의 일반공격 부여·C 감소 및 컨슘은 별도 분리.
+X07749,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,클랜상태는 전체 재검수에서 분리.
+X07750,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",this_attack,high,화염영혼상태는 전체 재검수에서 분리.
+X07751,1,"AP 1이상으로 공격시, 적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 상대가 상태보유 유닛,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,스피시즈상태는 전체 재검수에서 분리.
+X07752,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정 코인 차이 절댓값 규칙 적용.
+X07753,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 마법,,opponent,add_bonus_damage,2,this_attack,high,스피시즈상태는 전체 재검수에서 분리.
+X07754,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,dp,n_turns:1,high,클론상태의 종료 효과는 전체 재검수에서 분리.
+X07755,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,AP ≥ 1; 상대가 상태보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,스피시즈상태는 전체 재검수에서 분리.
+X07756,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=1;when=next_turn,instant,high,어딕션상태는 전체 재검수에서 분리.
+X07757,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,클랜상태는 전체 재검수에서 분리.
+X07758,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,코인증여상태는 전체 재검수에서 분리.
+X07759,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,클랜상태는 전체 재검수에서 분리.
+X07760,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,상급강화 상태는 전체 재검수에서 분리.
