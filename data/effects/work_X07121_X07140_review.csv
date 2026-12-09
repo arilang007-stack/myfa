@@ -4,7 +4,7 @@ X07121,2,코인률+20%,passive,,,self,modify_coin,coin_rate=+20%,while_on_field,
 X07122,1,AP 1 감소후,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
 X07122,2,×2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=현재APx2,this_attack,medium,연속공격; AP 감소 후 계산
 X07122,3,"AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,low,상성 방향 베이비니콜→니콜칭고르; 도착 카드 기준
-X07122,4,"C-1, HP+1",passive,,,opponent,other,C=-1;hp=+1,while_on_field,low,상성 방향 니콜칭고르→베이비니콜; C 의미 미확정
+X07122,4,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,상성 방향 니콜칭고르→베이비니콜; 도착 카드 대상
 X07123,1,적 핸드 최고레벨 유닛 1에게 변이상태 2턴간 부여,on_attack,AP ≥ 1; 적 핸드 최고레벨 유닛,,enemy_hand_unit_one,apply_status,status=변이,n_turns:2,high,카오스데드; 변이는 매 턴 다른 유닛 카드로 변경되고 마지막 변이 카드로 유지
 X07123,2,최저레벨 유닛 1에게 카오스상태를 2턴간 부여한다,on_attack,AP ≥ 1; 적 핸드 최저레벨 유닛,,enemy_hand_unit_one,apply_status,status=카오스,n_turns:2,high,"카오스데드; 소울코스트마다 킬수 1 감소, 해제시 킬수 0이면 파괴"
 X07124,1,아군 핸드 슬롯 카드 1을 1레벨(불유소울1)인 메이의수호병으로 교체한 후,on_kill,적 1 파괴시,,ally_hand_card_one,transform_card,card=메이의수호병;level=1;soul=불유소울1,instant,medium,마그마뮤턴트; 핸드 슬롯 카드 1의 선택 규칙 미확정
@@ -39,3 +39,4 @@ X07139,4,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 �
 X07140,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격; 상태 정의 HP-3
 X07140,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
 X07140,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 변경,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 소환시와 이후 매턴 적용; 대상 범위·변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07122,5,C-1,passive,,,opponent,other,c=-1,while_on_field,low,상성 방향 니콜칭고르→베이비니콜; C 의미 미확정
