@@ -48,6 +48,6 @@ X07180,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제�
 X07161,5,HC+1,passive,,,opponent,other,hc=+1,while_on_field,low,상성효과 HC 의미 미확정
 X07161,6,AC+1,passive,,,self,other,ac=+1,while_on_field,low,상성효과 AC 의미 미확정
 X07170,5,코인률+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성 방향 기계병사→힘노틱크리처
-X07177,4,C+2,passive,,,opponent,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
-X07177,5,C+2,passive,,,self,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
+X07177,4,"판타즈믹켈피 → 더블카라베드N : DP/HP+2, C+2",passive,,,opponent,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
+X07177,5,"더블카라베드N → 판타즈믹켈피 : AP/HP+2, C+2",passive,,,self,other,c=+2,while_on_field,low,상성효과 C 의미 미확정
 X07178,2,코인+10%,passive,,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과; 와일드엘프
