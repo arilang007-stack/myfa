@@ -50,7 +50,7 @@
 "X07993","5","C-1","on_status_start","상태=망각","","self","other","C-1","n_turns:3","low","C 의미 미확정."
 "X07994","1","상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다","on_attack","AP ≥ 1","","self","modify_stats","hp=+(준 HP 데미지×50%, 올림)","this_attack","high","흡혈공격."
 "X07994","2","소환시 다크업킵 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다","on_summon","","","self","apply_status","status=다크업킵","instant","high","상태 부여 후 즉시 해제되는 설명 포함."
-"X07994","3","상태 해제시 아군 핸드 카드 1을 3레벨 다크로브로 교체하고","on_status_end","상태=다크업킵; 아군 핸드 카드 존재","","ally_hand_card_one","transform_card","card=다크로브;level=3","instant","high",""
+"X07994","3","상태 해제시 아군 핸드 카드 1을 3레벨 다크로브로 교체하고","on_status_end","상태=다크업킵; 아군 핸드 카드 존재","","ally_hand_unit_one","transform_card","card=다크로브;level=3","instant","high",""
 "X07994","4","핸드카드가 0이면 영구히 0/0/1","on_status_end","상태=다크업킵; 아군 핸드 카드 수=0","","self","set_stats","ap=0;dp=0;hp=1","permanent","high",""
 "X07995","1","AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)","on_attack","AP ≥ 1; 공격이 DP에 막히지 않음","","opponent","modify_stats","dp=-1;hp=-1","n_turns:1","high",""
 "X07995","2","소환시 파이어업킵 상태 부여 후 바로 해제되며 효과가 발동합니다","on_summon","","","self","apply_status","status=파이어업킵","instant","high",""
