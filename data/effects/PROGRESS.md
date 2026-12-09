@@ -3211,3 +3211,11 @@
 - 상세 감사: `data/effects/audit_X07081_X07100_round1.md`.
 - Master는 아직 반영하지 않음. 100-ID 범위 전체 분류 및 의미 재검수 후 high 행만 Master 대조·통합 예정.
 - 다음 내부 작업 ID X07101.
+
+
+## X07101–X07120 신규 분류 1차 작업 (2026-12-09)
+- 승인 범위 X07081–X07180 중 두 번째 내부 단위 X07101–X07120 20/20 ID 분류.
+- 작업본 `data/effects/work_X07101_X07120_review.csv`: 35행, high 22, medium 9, low 4.
+- 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; other/unknown 3/35.
+- 상세 감사: `data/effects/audit_X07101_X07120_round1.md`.
+- Master 반영은 100-ID 전체 분류 후 high만 대조·통합 예정. 다음 내부 작업 X07121.
