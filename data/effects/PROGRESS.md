@@ -3235,3 +3235,11 @@
 - 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0. AC 사용자 확정 예외 4행 외 other/unknown 0.
 - 상세 감사: `data/effects/audit_X07141_X07160_round1.md`.
 - 다음 내부 작업 ID X07161.
+
+
+## X07161–X07180 신규 분류 1차 작업 (2026-12-09)
+- 승인 범위 X07081–X07180의 마지막 내부 단위 X07161–X07180 20/20 ID 분류 완료.
+- 작업본 `data/effects/work_X07161_X07180_review.csv`: 52행, high 28, medium 13, low 11.
+- 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; AC/HC/C 사용자 확정 예외 제외 other/unknown 2/52.
+- 상세 감사: `data/effects/audit_X07161_X07180_round1.md`.
+- 신규 분류 100/100 IDs 완료. 다음 단계는 100-ID 전체 재검수·Master 대조·정식 result 저장 및 재조회.
