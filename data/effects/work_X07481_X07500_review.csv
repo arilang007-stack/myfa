@@ -70,3 +70,7 @@ X07495,2,2개 : 2차강화,on_kill,아군 핸드 유닛 무소울=2,,,ally_hand_
 X07495,3,3개 : 3차강화,on_kill,아군 핸드 유닛 무소울=3,,,ally_hand_unit_one,replace_skill,skill=3차강화,permanent,medium
 X07495,4,4개 : 4차강화,on_kill,아군 핸드 유닛 무소울=4,,,ally_hand_unit_one,replace_skill,skill=4차강화,permanent,medium
 X07495,5,5이상 : 5차강화,on_kill,아군 핸드 유닛 무소울 ≥ 5,,,ally_hand_unit_one,replace_skill,skill=5차강화,permanent,medium
+X07491,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium
+X07492,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium
+X07493,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium
+X07494,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium
