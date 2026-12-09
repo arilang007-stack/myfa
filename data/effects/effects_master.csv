@@ -8602,3 +8602,22 @@ X07017,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP≥1,,
 X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택. 적 다음 유닛의 HP 감소.
 X07020,2,AP+3,passive,상성카드=래빗시프,,self,modify_stats,ap=+3,while_on_field,high,상성효과.
 X07020,3,HP+1,passive,상성카드=래빗시프,,self,modify_stats,hp=+1,while_on_field,high,상성효과.
+X07022,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도.
+X07024,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07026,2,자신 파괴시 적군 필드 아이템 착용 유닛은 모두 파괴된다,on_destroy,,,all_enemies,destroy,condition=아이템 착용 유닛,instant,high,리턴밸류.
+X07027,3,DP+2,passive,상성카드=의뢰인,,self,modify_stats,dp=+2,while_on_field,high,상성효과.
+X07028,1,상대는 DP-1,on_attack,AP≥1,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효라는 조건이 뒤 구절에 명시됨.
+X07028,2,HP-1(DP에 막힐 시 무효),on_attack,AP≥1;DP에 막힐 시 무효,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격.
+X07028,3,AP/HP+1,passive,상성카드=코모두스,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
+X07029,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP≥1;상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,무기봉쇄.
+X07029,3,코인확률 +15% 효과를 받고,passive,아군 필드에 캡틴잭,,self,modify_coin,coin_rate=+15%,while_on_field,high,상성효과.
+X07029,4,차가운단검을 장착하면 DP+1 효과를 받습니다,on_equip,아이템=차가운단검,,self,modify_stats,dp=+1,while_equipped,high,상성 아이템 장착 효과.
+X07031,3,생명의열매를 장착하면 HP+1 효과를 받습니다,on_equip,아이템=생명의열매,,self,modify_stats,hp=+1,while_equipped,high,상성 아이템 장착 효과.
+X07033,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
+X07035,2,코인확률+10%,passive,상성카드=앤트이터킹,,self,modify_coin,coin_rate=+10%,while_on_field,high,상성효과.
+X07036,2,AP+2,passive,상성카드=마스터링,,self,modify_stats,ap=+2,while_on_field,high,상성효과.
+X07037,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,저주공격.
+X07038,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07039,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP≥1;상대가 장비;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,무기제압.
+X07040,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
+X07040,2,HP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효 조건은 함께 적용.
