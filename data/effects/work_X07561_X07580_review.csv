@@ -41,7 +41,7 @@ X07577,1,"AP1 이상 공격시, 상대 유닛 유소울이 없거나 무소울�
 X07578,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07579,1,"AP1 이상 공격시, 자신 무소울 수 만큼 AP에 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+자신 무소울 수,this_attack,medium,
 X07579,2,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체.,on_kill,적 유닛 파괴,,own_player,convert_soul,from=무소울;to=자신 속성 유소울;count=1,permanent,high,
-X07580,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07580,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
 X07580,2,"해당 유닛은 필드로 소환될 시 금욕상태 6턴, 하급석화상태 3턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=금욕;n_turns=6;status2=하급석화;n_turns2=3,instant,medium,두 상태 지속기간 분리 예정
 X07580,3,해당 상태 유닛의 유지비만큼 소울코스트시마다 무소울을 생성,on_soul_cost,status=금욕,,own_player,generate_soul,무소울=유닛 유지비 수,n_turns:6,medium,
 X07580,4,"AP=0, DP+1",on_status_start,status=하급석화,,self,set_stats,ap=0;dp=+1,n_turns:3,medium,
