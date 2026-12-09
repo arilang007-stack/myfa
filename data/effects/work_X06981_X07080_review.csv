@@ -198,8 +198,8 @@ X07052,5,AC+1,passive,상성유닛=불지옥의천사,,self,other,AC=+1,while_on
 X07053,1,"버닝북을 장착하면, DP+1 효과를 받습니다",on_equip,아이템=버닝북,,self,modify_stats,dp=+1,while_equipped,high,상성 아이템 장착 효과.
 X07054,1,AP/HP+2,passive,상성유닛=검과지팡이,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,몰락한기사가 검과지팡이에게 주는 방향성 상성.
 X07054,2,-10%,passive,상성유닛=검과지팡이,,other,other,percent=-10%,while_on_field,low,퍼센트의 적용 대상·종류가 원문에 명시되지 않음.
-X07055,1,"바다의예언자 → 그레이엄 : DP+1, HP+2",passive,상성유닛=그레이엄,,self,modify_stats,dp=+1;hp=+2,while_on_field,medium,바다의예언자가 그레이엄에게 주는 방향성 상성.
-X07055,2,AC-1,passive,상성유닛=그레이엄,,self,other,AC=-1,while_on_field,low,AC의 엔진 의미 미확정.
+X07055,1,"바다의예언자 → 그레이엄 : DP+1, HP+2",passive,상성유닛=그레이엄,,other,modify_stats,dp=+1;hp=+2,while_on_field,medium,바다의예언자가 그레이엄에게 주는 방향성 상성.
+X07055,2,AC-1,passive,상성유닛=그레이엄,,other,other,AC=-1,while_on_field,low,AC의 엔진 의미 미확정.
 X07056,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP≥1;상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,무기봉쇄.
 X07056,2,멀리보는로이에게 AP/HP+2,passive,상성유닛=멀리보는로이,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,밀렵꾼이 멀리보는로이에게 주는 방향성 상성.
 X07056,3,+10%의 효과를 줍니다,passive,상성유닛=멀리보는로이,,other,other,percent=+10%,while_on_field,low,퍼센트의 적용 대상·종류가 원문에 명시되지 않음.
