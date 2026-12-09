@@ -1,6 +1,5 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X07101,1,자신을 상대 유닛으로 교체,on_attack,AP ≥ 1,,self,transform_card,card=상대 유닛,instant,medium,복사공격; 상대 유닛의 코인 변환 능력치·변경 레벨은 복사하지 않음; 아이템 능력치와 상태 처리 시점은 별도 설명
-X07101,2,아이템으로 오른 능력치나 이미 부여된 상태는 가지고 오고,on_attack,AP ≥ 1,,self,other,copy=item_stats;status=existing,instant,low,"복사 시 예외 규칙; 아이템 수치는 즉시 적용, 상태는 다음 턴 소울코스트에서 활성화"
+X07101,1,자신을 상대 유닛으로 교체,on_attack,AP ≥ 1,,self,transform_card,card=상대 유닛,instant,medium,"복사공격; 상대 유닛의 코인 변환 능력치·변경 레벨은 복사하지 않음; 아이템 수치는 즉시 적용, 복사 상태는 다음 턴 소울코스트에서 활성화"
 X07102,1,자신의 속성을 랜덤하게 영구히 변경,on_attack,AP ≥ 1,,self,change_affiliation,attribute=random,permanent,high,칠색음
 X07102,2,변경된 속성과 동일한 적군 핸드 카드 1 파괴,on_attack,AP ≥ 1; 카드 속성=변경된 자신의 속성,,enemy_hand_card_one,destroy,count=1;attribute=변경된 자신의 속성,instant,high,칠색음
 X07103,1,"상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
