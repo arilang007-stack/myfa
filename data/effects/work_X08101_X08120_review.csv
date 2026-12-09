@@ -1,0 +1,75 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08101,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08101,2,"사용시 아군 덱과 핸드에 위치한 모든 석병팔진 마법 효과를 영구히 ""아군 적군 핸드 카드수의 합과 아군 지형이 8이상이면 필드 유닛과 아군 핸드 지형을 모두 파괴한다.""로 변경",activated,히어로 능력 카운터 3,,own_player,transform_card,card=석병팔진;condition=아군·적군 핸드 카드 수 합과 아군 지형 수가 8 이상;effect=필드 유닛 전체 및 아군 핸드 지형 전체 파괴,permanent,medium,조건과 파괴 대상은 변경될 석병팔진 마법 효과의 내용
+X08102,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08102,2,"사용시, 아군 핸드 유닛 1을 소환소울을 유지한 채 샌드웜(에피소드1)으로 변경",activated,히어로 능력 카운터 2,,ally_hand_unit_one,transform_card,card=샌드웜(에피소드1);preserve_summon_soul=true,instant,high,핸드 첫 번째 유닛의 소환 소울 유지
+X08103,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념
+X08103,2,아군 핸드에 위치한 유닛 모두 트윙클소속으로 영구히 변경,activated,히어로 능력 카운터 3,,ally_hand_all,change_affiliation,affiliation=트윙클,permanent,high,
+X08103,3,핸드 유닛 1을 프링콘으로,activated,히어로 능력 카운터 3,,ally_hand_unit_one,transform_card,card=프링콘,instant,high,소속을 트윙클로 변경한 뒤 첫 번째 핸드 유닛 교체
+X08103,4,핸드 유닛 2를 게르던으로,activated,히어로 능력 카운터 3,,ally_hand_unit_one,transform_card,card=게르던;hand_position=2,instant,high,두 번째 핸드 유닛 교체
+X08104,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 유닛이 기술 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파
+X08104,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08104,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""다르마라자""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=라크샤사,,ally_hand_unit_one,transform_card,name=다르마라자,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08104,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=다르마라자,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08105,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,석화공격
+X08105,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08105,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""카오스제너럴""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=카오스로드,,ally_hand_unit_one,transform_card,name=카오스제너럴,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08105,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=카오스제너럴,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08106,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,"ap=-(자신 AP÷2, 올림)",n_turns:1,medium,공격이용; 적 AP 감소량은 자신의 AP 절반을 올림
+X08106,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,"ap=+(자신 AP÷2, 올림)",this_attack,medium,공격이용; 전투 종료 후 자신의 AP 증가는 원상복구
+X08106,3,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08106,4,"아군 핸드 유닛 카드 1의 이름을 영구히 ""소울메이즈""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=리퍼헌터,,ally_hand_unit_one,transform_card,name=소울메이즈,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08106,5,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=소울메이즈,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08107,1,DP+1만큼 HP 증가,on_attack,AP ≥ 1; DP > 0,,self,modify_stats,hp=+(DP+1),this_attack,high,탈피공격; DP가 0이면 발동하지 않음
+X08107,2,DP=0,on_attack,AP ≥ 1; DP > 0,,self,set_stats,dp=0,this_attack,high,탈피공격
+X08107,3,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08107,4,"아군 핸드 유닛 카드 1의 이름을 영구히 ""가이아""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=혼고에의정령,,ally_hand_unit_one,transform_card,name=가이아,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08107,5,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=가이아,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08108,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X08108,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08108,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""파소에""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=그랜드가디언,,ally_hand_unit_one,transform_card,name=파소에,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08108,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=파소에,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08109,1,"AP 1이상으로 공격시, 적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어
+X08109,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08109,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""사라센""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=아키하,,ally_hand_unit_one,transform_card,name=사라센,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08109,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=사라센,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08110,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 공격 후 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력
+X08110,2,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,status=명예의부름,n_turns:4,high,
+X08110,3,"아군 핸드 유닛 카드 1의 이름을 영구히 ""포""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=알프레드,,ally_hand_unit_one,transform_card,name=포,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08110,4,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=포,,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08111,1,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08111,2,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08111,3,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08111,4,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08112,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; 공격이 상대 DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,화염공격
+X08112,2,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08112,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08112,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08112,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08113,1,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08113,2,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08113,3,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08113,4,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,속성소울=+1;when=next_turn,instant,high,솔생성; 자신의 속성 소울 1개를 다음 턴에 추가
+X08114,2,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08115,1,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08115,2,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08115,3,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08115,4,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08116,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X08116,2,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08116,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08116,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08116,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08117,1,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08117,2,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08117,3,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08117,4,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08118,1,소환시 삼고초려 상태를 무한턴 부여하여 소환됩니다,on_summon,,,self,apply_status,status=삼고초려,permanent,high,무한턴 상태
+X08118,2,자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경,on_status_start,status=삼고초려,,self,transform_card,mapping=암흑:사마의중달;불:하후돈원양;물:주유공근;숲:관우운장;금속:조운자룡;대지:마초맹기;빛:손책백부;tie=변경없음,instant,medium,삼고초려 상태의 속성별 변환; 최다 생성 유소울 속성을 기준으로 함
+X08119,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,공포공격; AP 자체 증가가 아닌 추가 데미지
+X08120,1,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고,on_attack,AP ≥ 2,,opponent,modify_stats,dp=-(자신 AP),n_turns:1,medium,포인트블랭크; DP는 0 이하까지 감소 가능
+X08120,2,반격받지 않는다,on_attack,AP ≥ 2; 공격이 상대 DP에 막히지 않음,,opponent,no_counterattack,,this_attack,high,상대 DP에 막히면 반격을 받음
