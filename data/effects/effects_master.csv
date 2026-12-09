@@ -8385,3 +8385,11 @@ X06817,2,/ 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각
 X06818,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1. / 상성카드 : 엔션트스크롤 / 1차 강화 유닛 특징",on_attack,AP≥1,,opponent,pierce_dp,,this_attack,high,
 X06819,1,"AP1 이상으로 공격시 자신의 HP=1, 감소한만큼 다음 아군의 AP,HP에 더한다. / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.",on_attack,AP≥1,,opponent,set_stats,hp=1,this_attack,high,조롱공격
 X06820,1,"☆ 상성효과 : C+1, HP+2. / ☆ 상성카드 : 뮤턴트엔트.",on_attack,AP≥1,,opponent,ignore_dp,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06822,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AP/HP+1. / ☆ 상성카드 : 대장장이.,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,value=1,this_attack,high,용맹공격
+X06824,1,"시체부활 / 자신 파괴시, 적군 소각장 맨 위 유닛을 아군 필드 다음 위치에 소환.",on_destroy,자신 파괴,,next_ally_field_unit,move_card,card=적 소각장 맨 위 유닛;destination=아군 필드 다음 위치,instant,high,시체부활
+X06825,1,"블러드스윕 / 자신 파괴시, 자신을 파괴시킨 적군1 파괴. 아군 백필드 지형 1 파괴.",on_destroy,자신 파괴,,enemy_field_unit_1,destroy,count=1,instant,high,블러드스윕
+X06825,2,"자신 파괴시, 자신을 파괴시킨 적군1 파괴. 아군 백필드 지형 1 파괴.",on_destroy,자신 파괴,,ally_backfield_terrain,destroy,count=1,instant,high,블러드스윕
+X06828,1,킬스매쉬 / AP 1이상으로 공격시 자신의 KILL수로 적 다음 유닛 1에게 물리 데미지.,on_attack,AP≥1,,next_enemy_field_unit,deal_damage,damage=자신 Kill 수;type=물리,instant,high,킬스매쉬
+X06833,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다. / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_attack,AP≥1;상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격
+X06837,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. / 상성카드 : 성배 / 2차 강화 유닛 특징,on_attack,AP≥1;상대 AP≥5,,opponent,set_stats,ap=0;dp=0,this_attack,high,순화능력
+X06839,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다. / 1차 강화 유닛 특징 / 1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.",on_attack,AP≥1;상대가 장비 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,무기봉쇄
