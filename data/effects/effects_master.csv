@@ -8148,3 +8148,37 @@ X06574,2,디스펠 타입 카드 수만큼 아군 필 / 드 놈트 소속 유닛
 X06575,1,"아군 핸드 필드에 라티노반 소속 / 유닛이 가장 많으면, 적군 필드 / 아이템을 장착하지 않은 유닛에게 / 먼지의도끼(●○,+5/-1/0)를 장 / 착시키고,",activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,all_enemies,equip_rule,"item=먼지의도끼(●○,+5/-1/0);filter=적 필드 아이템 미장착 유닛",while_equipped,high,
 X06575,2,이미 아이템을 장착한 / 유닛은 장착한 아이템을 제거하고,activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,equipped_unit,discard_card,item=적 필드 아이템 장착 유닛의 기존 아이템,instant,high,
 X06575,3,"수치가 변경된 먼지의도끼(●○ / ,0/0/-4)를 장착시킨다.",activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,all_enemies,equip_rule,"item=먼지의도끼(●○,0/0/-4);filter=기존 아이템 제거된 적 필드 유닛",while_equipped,high,
+X06576,1,"아군 핸드 필드에 버드 종족 유닛 / 이 가장 많으면, 아군 핸드 버드 / 종족 유닛1을 아군 필드 다음 위 / 치로 이동 시킨 후,",activated,아군 핸드/필드 버드 종족 유닛 수가 가장 많음;아군 핸드 버드 유닛1 존재,,next_ally_field_unit,move_card,card=아군 핸드 버드 종족 유닛1;destination=아군 필드 다음 위치,instant,high,
+X06576,2,아군 핸드 필 / 드 버드 종족 유닛 수 만큼 적 필 / 드 유닛1의 공체를 감소시킨다.,activated,아군 핸드/필드 버드 종족 유닛 수가 가장 많음,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드+필드 버드 종족 유닛 수);hp=-(동일 수),n_turns:1,high,
+X06577,2,소속 변경된 적 필드 유닛 / 에게 추락 상태를 3턴 부여한 후,activated,앞서 소속 변경된 적 필드 갬블러 유닛,,all_enemies,apply_status,status=추락;filter=앞서 소속 변경된 적 필드 유닛,n_turns:3,high,추락: 공방체 절반(내림)
+X06577,3,"아군 필드 유닛 전체에게 코인지 / 원 상태 3턴부여, 코인률+30%.",activated,아군 핸드/필드 갬블러 소속 유닛 존재,,all_allies,apply_status,status=코인지원;coin_rate=+30%,n_turns:3,high,
+X06578,1,"아군 백필드 생성 유소울이 모두 / 불소울이면, 아군 필드에 장착된 / 화염공격 아이템 수만큼 적 필드 / 유닛을 적 필드 뒤에서부터 적핸 / 드에 차례대로 이동시키고",activated,아군 백필드 생성 유소울이 모두 불소울;적 핸드 빈공간 존재,,enemy_hand_card_one,move_card,count=아군 필드 장착 화염공격 아이템 수;destination=적 핸드;selection=적 필드 맨 뒤부터,instant,high,
+X06578,2,적핸 / 드에 빈공간이 없으면 파괴.,activated,아군 백필드 생성 유소울이 모두 불소울;적 핸드 빈공간 부족,,all_enemies,destroy,target=적 핸드로 이동하지 못한 적 필드 유닛,instant,high,
+X06579,1,"아군 필드 스피릿 종족 유닛 1과 / 능력(장비,마법,아수,만능)이 다 / 른 아군 핸드 스피릿 종족 유닛1 / 의 AP/HP 수치만큼 아군 필드 / 스피릿 종족 유닛 1,2의 AP/HP / 를 각각 증가시킨다.",activated,아군 필드 스피릿 유닛1과 능력 유형이 다른 아군 핸드 스피릿 유닛1 존재,,all_allies,modify_stats,"ap=+아군 핸드 스피릿 유닛1 AP;hp=+아군 핸드 스피릿 유닛1 HP;targets=아군 필드 스피릿 유닛1,2",n_turns:1,high,
+X06580,2,아군 핸드 / 필드 치명공격기술인 / 유닛 수만큼 아군 필드 유닛 전체 / 의 AP/HP를 각각 증가시킨다.,activated,,,all_allies,modify_stats,ap=+아군 핸드+필드 치명공격기술 유닛 수;hp=+동일 수;targets=아군 필드 유닛 전체,n_turns:1,high,
+X06581,1,"아군 핸드 필드 유닛이 모두 칭고 / 르 소속 유닛이면, 아군 필드 칭 / 고르 소속 유닛 수 이하 최고 레 / 벨인 적 소각장 맨 위 유닛 1을 / 칭고르 소속으로 영구히 변경하여",activated,아군 핸드/필드 유닛 전체가 칭고르 소속;적 소각장에 레벨≤아군 필드 칭고르 유닛 수인 유닛 존재,,enemy_discard_pile,change_affiliation,affiliation=칭고르;target=적 소각장 최고레벨 유닛 중 레벨≤아군 필드 칭고르 유닛 수,permanent,high,
+X06581,2,아군 필드 다음 위치에 소환한다.,activated,앞서 소속 변경된 적 소각장 유닛,,next_ally_field_unit,create_card,card=소속 변경된 적 소각장 유닛1;count=1;destination=아군 필드 다음 위치,instant,high,
+X06582,1,"아군 필드 유닛이 모두 드워프 종 / 족 유닛이면, 아군 핸드 / 필드에 / 위치한 드워프 종족 유닛수 만큼 / 인 적 필드 유닛에게 만취 상태를 / 1턴간 부여하고,",activated,아군 필드 유닛 전체가 드워프 종족,,all_enemies,apply_status,status=만취;count=아군 핸드+필드 드워프 종족 유닛 수;selection=앞쪽부터,n_turns:1,high,"만취: AP-3, DP-2, HP+1, 코인확률+20%"
+X06582,2,만취상태가 부여 / 된 유닛 수만큼 아군 필드 드워프 / 종족 유닛1의 DP를 증가시킨다.,activated,앞서 만취 상태 부여 성공,,ally_field_unit_1,modify_stats,dp=+만취 상태 부여된 적 필드 유닛 수;filter=드워프 종족,n_turns:1,high,
+X06583,1,"아군 소각장 노블 소속 카드를 모 / 두 삭제하고,",activated,아군 소각장 노블 소속 카드 존재,,ally_discard_pile,discard_card,filter=노블 소속 카드;count=all,instant,high,
+X06584,1,"아군 필드 3번 슬롯 카드가 좀비 / 종족 유닛이면, 스피시즈 상태를 / 무한턴 부여한 후,",activated,아군 필드 슬롯3 카드가 좀비 종족 유닛,,ally_field_unit_1,apply_status,status=스피시즈;target=아군 필드 슬롯3 유닛,persistent,high,스피시즈 공방체 증가량은 자신 포함 아군 핸드/필드 같은 종족 유닛 수에 따라 결정
+X06584,2,해당 유닛의 / 유지비 수치만큼 아군 다음턴 생 / 성 무소울을 증가시킨다.,activated,아군 필드 슬롯3 좀비 유닛 존재,,own_player,generate_soul,neutral_soul=+해당 유닛 유지비;timing=next_turn,instant,high,
+X06585,1,아군필드 웜 종족 유닛 전체에게 / 흡혈공격 기술을 영구히 추가 부 / 여한 후,activated,,,all_allies,grant_skill,skill=흡혈공격;filter=아군 필드 웜 종족,permanent,high,흡혈공격: AP 1 이상 공격 시 상대에게 준 HP 피해의 50%(올림)를 자신의 HP에 더함
+X06585,2,"AP를 2 증가시키고,",activated,,,all_allies,modify_stats,ap=+2;filter=아군 필드 웜 종족,n_turns:1,high,
+X06586,1,아군 핸드 물도다 소속 유닛1에게 / 비범함 방어기술을 영구히 추가 / 부여하고,activated,아군 핸드 물도다 소속 유닛1 존재,,ally_hand_unit_one,grant_skill,skill=비범함 방어기술;target=아군 핸드 물도다 유닛1,permanent,high,
+X06586,2,아군 핸드 비범함 기술 / 유닛 수만큼의 아군 필드 물도다 / 소속 유닛에게 비범함 기술을 영 / 구히 추가 부여한 후,activated,,,all_allies,grant_skill,skill=비범함;count=아군 핸드 비범함 기술 유닛 수;filter=아군 필드 물도다 소속,permanent,high,
+X06586,3,적 필드 유 / 닛 전체에게 일반공격 영구 부여.,activated,,,all_enemies,grant_skill,skill=일반공격,permanent,high,
+X06587,1,"아군 필드 유닛이 모두 프로그 종 / 족이고 적 핸드, 필드, 소각장에 / ""마법개구리"" 존재시, 아군 필드 / 유닛 전체에게 합심 상태를 3턴간 / 부여하고,",activated,아군 필드 유닛 전체가 프로그 종족;적 핸드/필드/소각장에 마법개구리 존재,,all_allies,apply_status,status=합심;filter=아군 필드 유닛 전체,n_turns:3,high,"합심: 합심공격기술 부여, 자신 제외 합심공격 보유 아군 필드 유닛 AP 합만큼 추가 피해"
+X06587,2,"적 필드 유닛 1,2,3에 / 게 질투상태를 3턴간 부여한다.",activated,아군 필드 유닛 전체가 프로그 종족;적 핸드/필드/소각장에 마법개구리 존재,,all_enemies,apply_status,"status=질투;targets=적 필드 유닛1,2,3",n_turns:3,high,합심/질투는 상호 배타
+X06588,1,"아군 필드 유닛이 모두 농트 소속 / 이면 적 핸드, 필드, 소각장에 위 / 치 디스펠 타입인 카드 수 ×2만 / 큼 적 필드 유닛 전체의 AP/DP / 를 각각 감소시킨다.",activated,아군 필드 유닛 전체가 농트 소속,,all_enemies,modify_stats,ap=-(적 핸드+필드+소각장 디스펠 타입 카드 수×2);dp=-(동일 수),n_turns:1,high,
+X06589,1,"아군 필드 미어캣 종족이면서 헬 / 시리온 소속인 유닛 1의 HP를 아 / 군 핸드, 필드 미어캣 종족 유닛 / 수 만큼 증가시킨 후,",activated,아군 필드 헬시리온 소속 미어캣 유닛1 존재,,ally_field_unit_1,modify_stats,hp=+아군 핸드+필드 미어캣 종족 유닛 수,n_turns:1,high,
+X06589,2,적 필드 유 / 닛 전체에게 일루전디펜스 방어기 / 술을 부여한다.,activated,,,all_enemies,grant_skill,skill=일루전디펜스 방어기술,n_turns:1,high,일루전디펜스: 방어 시 해당 기술 보유 유닛 게임에서 삭제
+X06590,1,"아군 핸드/필드/소각장의 페이트 / 방어기술 유닛 수 만큼 아군 필드 / 유닛 1의 AP/HP를 증가시키고,",activated,,,ally_field_unit_1,modify_stats,ap=+아군 핸드/필드/소각장 페이트 방어기술 유닛 수;hp=+동일 수,n_turns:1,high,
+X06590,2,아군 필드의 페이트 방어기술 수 / 만큼인 적 필드 유닛의 AP/HP / 를 각각 절반(내림)으로 나눈다.,activated,,,all_enemies,set_stats,ap=floor(AP/2);hp=floor(HP/2);count=아군 필드 페이트 방어기술 수;selection=앞쪽부터,n_turns:1,high,
+X06591,1,"아군 백필드에서 생성하는 유소울 / 이 1종류 이하면, 아군 필드 유닛 / 1보다 레벨높은 적 필드 최고레벨 / 유닛 1에게 고독상태를 1턴 부여 / 하고,",activated,아군 백필드 생성 유소울 종류≤1;적 필드 최고레벨 유닛 레벨>아군 필드 유닛1 레벨,,enemy_field_unit_1,apply_status,status=고독;target=적 필드 최고레벨 유닛,n_turns:1,high,고독: 상태 해제 시 자신 제외 아군 필드 유닛 전부 파괴
+X06592,1,"아군 핸드 / 필드 애니멀 종족 유 / 닛 전체의 AP를 1, HP를 2만큼 / 증가 시킨 후",activated,,,all_allies,modify_stats,ap=+1;hp=+2;filter=아군 핸드/필드 애니멀 종족,n_turns:1,high,
+X06592,2,증가수치 합만큼 적 / 필드 유닛 1부터 2에게까지 공방 / 체 단계별 데미지를 준다.,activated,,,all_enemies,deal_damage,"damage=증가한 AP/HP 수치 합;method=공방체 단계별;targets=적 필드 유닛1,2",instant,high,
+X06594,1,"적 필드 유닛 1,2,3에게 각각 화 / 염상태를 2턴간 부여한다.",activated,,,all_enemies,apply_status,"status=화염;targets=적 필드 유닛1,2,3",n_turns:2,high,
+X06594,2,"아군 핸드/필드에 ""파 / 이어마스터""가 존재하면 적 필드 / 유닛 1,2,3에게 화염상태 대신 / 화염영혼상태를 1턴간 부여한다.",activated,"아군 핸드/필드에 ""파이어마스터"" 존재",,all_enemies,apply_status,"status=화염영혼;targets=적 필드 유닛1,2,3;replace=화염",n_turns:1,high,화염영혼: 상태 해제 시 지옥행인으로 교체
+X06595,1,적 필드 유닛 전체에게 각각 질식 / 상태를 2턴간 부여한다.,activated,,,all_enemies,apply_status,status=질식,n_turns:2,high,
+X06595,2,"아군 핸드/필드에 ""워 / 터마스터""가 존재하면 질식 상태 / 를 부여하는 대신 적 필드 유닛 / 1,2에게 중급 불안정 상태를 1턴 / 간 부여한다.",activated,"아군 핸드/필드에 ""워터마스터"" 존재",,all_enemies,apply_status,"status=중급불안정;targets=적 필드 유닛1,2;replace=질식",n_turns:1,high,중급불안정: AP/DP/HP가 0~4 무작위 변경
