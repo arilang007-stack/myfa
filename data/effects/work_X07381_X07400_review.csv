@@ -1,39 +1,102 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07381,1,"야수숙련 : AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
-X07381,2,"드루이드헬퍼 → 하쉬롯트N : AP+1, HP+3.",passive,상성: 드루이드헬퍼 → 하쉬롯트N,,other,modify_stats,ap=+1;hp=+3,while_on_field,high,
+X07381,2,"드루이드헬퍼 → 하쉬롯트N : AP+1, HP+3.",passive,상성: 드루이드헬퍼 → 하쉬롯트N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,
 X07382,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,
 X07383,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
-X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 공포공격은 AP 자체 변경이 아닌 추가 데미지
-X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격; 자신의 AP 증가
+X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07384,3,"C+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
-X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성: 태양신의전령N → 의문의기사단N,,other,modify_stats,ap=+2,while_on_field,high,
+X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성: 태양신의전령N → 의문의기사단N,,other,modify_stats,ap=+2,while_on_field,medium,
 X07384,5,C+1.,passive,상성: 태양신의전령N → 의문의기사단N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
 X07385,1,AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)*2,this_attack,medium,AP 1 감소 후 2배 AP로 공격
 X07386,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,DP 감소량은 원문에 수치 없음
-X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성: 수정유니콘 → 장학생안젤라,,other,modify_stats,ap=+1;hp=+2,while_on_field,high,
+X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성: 수정유니콘 → 장학생안젤라,,other,modify_stats,ap=+1;hp=+2,while_on_field,medium,
 X07386,3,"AC+1,",passive,상성: 수정유니콘 → 장학생안젤라,,other,other,AC=+1,while_on_field,low,AC 의미 미확정
-X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성: 장학생안젤라 → 수정유니콘,,other,modify_stats,hp=+3,while_on_field,high,
+X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성: 장학생안젤라 → 수정유니콘,,other,modify_stats,hp=+3,while_on_field,medium,
 X07386,5,-10%.,passive,상성: 장학생안젤라 → 수정유니콘,,other,other,-10%,while_on_field,low,백분율 종류·대상 미확정
-X07387,1,기선제압 : 적군LV이 아군 이하일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,전투 중 받는 데미지 1 감소
-X07387,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07387,3,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
-X07387,4,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
-X07388,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 변경이 아닌 추가 데미지
-X07388,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07388,3,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
-X07388,4,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
-X07389,1,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
-X07389,2,후 AP 증가,on_attack,,,self,unknown,,this_attack,low,원문은 '후 AP 증가'로만 기재되어 증가량 미확정
-X07389,3,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07390,1,자신 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,
-X07390,2,감소된 DP+1만큼 HP증가,on_attack,AP ≥ 1,,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,DP 감소량을 기준으로 HP 증가
-X07390,3,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07391,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
-X07391,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07392,1,"AP 1이상 공격시, 자신과 적 AP 홀짝 같으면 적 AP=0",on_attack,AP ≥ 1; 자신과 적 AP의 홀짝이 같음,,opponent,set_stats,ap=0,n_turns:1,high,
-X07392,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
-X07393,1,"AP1이상 공격시, 상대 유닛 DP1이상이면, AP+2/HP+1.",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,공격 중 자기 능력치 변화
-X07393,2,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07387,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,10,기선제압 : 적군LV이 아군 이하일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,전투 중 받는 데미지 1 감소
+X07387,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07387,12,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07387,13,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07388,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,10,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 변경이 아닌 추가 데미지
+X07388,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07388,12,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07388,13,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07389,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,10,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
+X07389,11,후 AP 증가,on_attack,,,self,unknown,,this_attack,low,원문은 '후 AP 증가'로만 기재되어 증가량 미확정
+X07389,12,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07390,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,10,자신 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,
+X07390,11,감소된 DP+1만큼 HP증가,on_attack,AP ≥ 1,,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,DP 감소량을 기준으로 HP 증가
+X07390,12,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07391,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,10,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07391,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07392,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,10,"AP 1이상 공격시, 자신과 적 AP 홀짝 같으면 적 AP=0",on_attack,AP ≥ 1; 자신과 적 AP의 홀짝이 같음,,opponent,set_stats,ap=0,n_turns:1,high,
+X07392,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07393,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,10,"AP1이상 공격시, 상대 유닛 DP1이상이면, AP+2/HP+1.",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,공격 중 자기 능력치 변화
+X07393,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
 X07394,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,DP에 막히면 효과 무효
 X07394,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
 X07395,1,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
