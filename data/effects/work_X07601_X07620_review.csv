@@ -47,7 +47,7 @@ X07612,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 �
 X07613,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07614,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07615,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
-X07616,1,공격시 AP가 HP가 되고,on_attack,,,self,swap_stats,ap<->hp,this_attack,high,
+X07616,1,공격시 AP가 HP가 되고,on_attack,,,self,modify_stats,hp=+AP,this_attack,high,AP 수치를 HP로 이전한 뒤 별도 행에서 AP=0 설정
 X07616,2,AP=0 이 된다.,on_attack,,,self,set_stats,ap=0,this_attack,high,
 X07617,1,소울바드 유닛은 소환시 듀엣 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=듀엣,persistent,high,
 X07617,2,자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경(둘 이상의 속성이 같은 수면 변경 없음),passive,백필드 생성 유소울 최다 속성 단독 1위,,self,transform_card,attribute별 스페셜 카드로 변경,while_on_field,medium,속성 동률이면 변경하지 않음
