@@ -8658,3 +8658,103 @@ X07076,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,oppon
 X07076,2,코인률 -5%,passive,상성카드=해적사냥꾼,,self,modify_coin,coin_rate=-5%,while_on_field,high,상성효과.
 X07077,2,AP+1,passive,상성카드=베이비울프,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
 X07080,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화.
+X07081,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용; 공격 수치 계산
+X07081,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X07081,3,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,high,상성효과; 이오
+X07084,1,아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도
+X07084,2,AP+2,passive,,,self,modify_stats,ap=+2,while_on_field,high,상성효과; 트윈엔젤
+X07085,1,공격 당한 유닛 데스상태 1턴간 부여,on_attack,AP ≥ 1,,opponent,apply_status,status=데스,n_turns:1,high,죽음의손길
+X07086,1,적 다음 유닛 HP-2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-2,this_attack,high,화염의사슬; 다음 유닛
+X07087,1,공격 당한 유닛 질식상태 3턴간 부여,on_attack,AP ≥ 1,,opponent,apply_status,status=질식,n_turns:3,high,환상의주술
+X07088,1,상대의 AP가 높으면 상대 유닛을 적군 덱 맨위로 이동,on_attack,AP 1 이상; 자신의 AP < 상대 AP,,opponent,move_card,destination=enemy_deck_top,instant,high,숲의결계; 이동 후 유닛 처리
+X07089,1,아군 핸드 아이템카드+마법카드 수만큼 추가 데미지,on_attack,AP 1 이상,,opponent,add_bonus_damage,count=아군 핸드 아이템+마법 카드 수,this_attack,high,마법의검
+X07090,1,자신의 LPx2만큼 추가데미지,on_attack,AP 1 이상,,opponent,add_bonus_damage,value=LPx2,this_attack,high,대지의일격
+X07092,1,적 백필드 지형 중 유소울을 생성하지 않는 지형 1을 파괴,on_destroy,,,enemy_backfield_terrain,destroy,count=1;condition=유소울 미생성,instant,high,달부수기
+X07093,1,아군 핸드 카드 1이 지형카드이면 소원의달 카드로 교체,on_destroy,아군 핸드 카드 1이 지형카드,,ally_hand_card_one,transform_card,card=소원의달,instant,high,금상첨화; 핸드 카드 1은 첫 번째 카드로 해석
+X07095,1,아군 필드 다음 행동가능 유닛 1을 네드비체로 교체,on_kill,적 1파괴시,,next_ally_field_unit,transform_card,card=네드비체,instant,high,심해의신비
+X07098,1,아군 덱수가 적군 덱수보다 적으면 아군 핸드 빈공간 1에 커글카에삭 생성,on_destroy,아군 덱수 < 적군 덱수,,ally_hand_card_one,create_card,card=커글카에삭;destination=empty_slot,instant,high,혼고에의의지
+X07098,2,포비든스탯 상태를 무한턴 부여하여 소환됩니다,on_summon,,,self,apply_status,status=포비든스탯,persistent,high,생성된 커글카에삭에 부여
+X07102,1,자신의 속성을 랜덤하게 영구히 변경,on_attack,AP ≥ 1,,self,change_affiliation,attribute=random,permanent,high,칠색음
+X07102,2,변경된 속성과 동일한 적군 핸드 카드 1 파괴,on_attack,AP ≥ 1; 카드 속성=변경된 자신의 속성,,enemy_hand_card_one,destroy,count=1;attribute=변경된 자신의 속성,instant,high,칠색음
+X07103,1,"상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
+X07103,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07104,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07104,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07105,1,적 다음 유닛 HP-1,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X07105,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07106,1,자신을 제외한 아군 필드 유닛 수=DP가 된다,on_attack,AP ≥ 1,,self,set_stats,dp=자신을 제외한 아군 필드 유닛 수,this_attack,high,방어지원
+X07106,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07107,1,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,value=1,this_attack,high,기술감지
+X07107,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07108,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=동일 능력 아군 필드 유닛 수,this_attack,high,연합공격
+X07109,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07110,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화능력
+X07112,1,모든 속성의 1레벨 유닛 중 랜덤한 유닛으로 변경되어 덱에 구성됩니다,passive,,,own_player,deck_rule,card=모든 속성 1레벨 유닛 중 random,permanent,high,차원왜곡자; 덱 구성 단계 효과
+X07113,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화
+X07114,1,공격당한 유닛에게 3턴간 데스상태를 부여한다,on_attack,AP ≥ 1,,opponent,apply_status,status=데스,n_turns:3,high,각성공격
+X07115,1,적 핸드 3레벨 이하 유닛을 지옥행인으로 교체한다,on_destroy,레벨 ≤ 3,,enemy_hand_unit_one,transform_card,card=지옥행인; soul=NCS,instant,high,저승길안내
+X07118,1,자신의 AP=0이 되고,on_attack,AP ≥ 1,,self,set_stats,ap=0,this_attack,high,복구능력
+X07119,1,공격당한 유닛 1턴간 회피상태를 부여한다,on_attack,AP ≥ 1,,opponent,apply_status,status=회피,n_turns:1,high,잠수능력
+X07120,1,산타의썰매를 장착한다,on_kill,적 1 파괴시,,self,equip_card,card=산타의썰매,instant,high,썰매끌기
+X07122,1,AP 1 감소후,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07123,1,적 핸드 최고레벨 유닛 1에게 변이상태 2턴간 부여,on_attack,AP ≥ 1; 적 핸드 최고레벨 유닛,,enemy_hand_unit_one,apply_status,status=변이,n_turns:2,high,카오스데드; 변이는 매 턴 다른 유닛 카드로 변경되고 마지막 변이 카드로 유지
+X07123,2,최저레벨 유닛 1에게 카오스상태를 2턴간 부여한다,on_attack,AP ≥ 1; 적 핸드 최저레벨 유닛,,enemy_hand_unit_one,apply_status,status=카오스,n_turns:2,high,"카오스데드; 소울코스트마다 킬수 1 감소, 해제시 킬수 0이면 파괴"
+X07128,1,파괴된 유닛 레벨 미만의 적 필드 유닛은 행동불능,on_kill,적 1 파괴시; 적 유닛 레벨 < 파괴된 유닛 레벨,,all_enemies,apply_status,status=행동불능,n_turns:1,high,배틀스탬프
+X07134,1,자신을 파괴한 유닛에게 변이상태를 1턴간 부여한다,on_destroy,,,opponent,apply_status,status=변이,n_turns:1,high,유전자변이; 변이 마지막 턴 종료 후 마지막 변이 카드 유지
+X07135,1,자신을 파괴한 유닛에게 중급중독상태 3턴간 부여,on_destroy,,,opponent,apply_status,status=중급중독,n_turns:3,high,포이즌더스트; 중급중독은 HP-3 효과
+X07136,2,공격당한 유닛 AP/DP=0,on_attack,AP ≥ 1; 적 AP ≥ 자신의 HP,,opponent,set_stats,ap=0;dp=0,this_attack,high,진로변경
+X07137,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용
+X07137,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X07137,3,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07138,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격
+X07138,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07139,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07139,3,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07140,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격; 상태 정의 HP-3
+X07140,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07141,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07141,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07142,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07142,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07143,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07145,2,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,,self,set_stats,hp=아군핸드카드수,this_attack,high,야누스
+X07148,1,자신 코인 뜬수와 DP수치가 일치하는 적 필드 유닛 전체 행동불능,on_destroy,,,all_enemies,apply_status,status=행동불능;condition=적유닛코인수=자신DP,n_turns:1,high,상황예측
+X07149,1,아군 필드 맨 뒤에 폭우 카드 1을 행동불능으로 소환,on_kill,적 1 파괴시; 적 핸드 카드 수 ≥ 아군 핸드 카드 수,,last_ally_field_unit,create_card,card=폭우;status=행동불능;position=last,instant,high,폭우공격; 맨 뒤 소환이나 행동불능 상태
+X07150,1,적 필드 행동가능 다음유닛 1의 HP=1,on_kill,적 1 파괴시,,next_enemy_field_unit,set_stats,hp=1,instant,high,함정발동
+X07151,1,아군 핸드 아이템 1의 공방체 수치를 영구히 1씩 증가,on_kill,적 1 파괴시,,ally_hand_card_one,modify_stats,ap=+1;dp=+1;hp=+1,permanent,high,포징어택
+X07154,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07155,1,"상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07157,1,해당 유닛은 필드 소환시 하급중독상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:3,high,상태 정의 AP/DP/HP -1
+X07158,1,해당 유닛은 필드 소환시 하급분노상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급분노,n_turns:3,high,상태 정의 AP+4;DP-2
+X07159,1,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,상태 정의: 유닛 코인 수 +2
+X07160,1,자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X07160,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,,,opponent,add_bonus_damage,value=감소한HP,this_attack,high,광분공격; 추가 공격력
+X07160,3,해당유닛은 필드에 소환될 때 3턴간 불안정상태를 가진채 소환됩니다,on_summon,,,self,apply_status,status=불안정,n_turns:3,high,상태 정의: AP/HP가 1~7 무작위로 변경
+X07161,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X07162,1,해당 유닛은 필드 소환시 하급강화상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급강화,n_turns:3,high,상태 설명 AP+2
+X07163,1,아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도
+X07164,1,상대의 HP=1,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,this_attack,high,치명공격
+X07164,2,해당 유닛은 필드 소환시 하급석화상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급석화,n_turns:3,high,상태 설명 AP=0;DP+1
+X07165,1,자신의 AP+1,on_attack,자신보다 높거나 같은 레벨을 공격,,self,modify_stats,ap=+1,this_attack,high,용맹공격; 원문이 AP 자체 증가로 명시
+X07165,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,상태 설명 코인 확률 +20%
+X07166,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07166,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07167,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 소속;exclude=self,n_turns:1,high,플래툰어택; 아군 핸드와 필드 대상
+X07167,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07168,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07168,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07169,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 아군 핸드와 필드 대상
+X07169,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07170,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 종족 정보는 원문에 없음
+X07170,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07171,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 놀 종족
+X07171,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07172,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 소속;exclude=self,n_turns:1,high,플래툰어택; 노블 소속
+X07172,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07173,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07174,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07175,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
+X07176,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은소속 아군필드유닛수;exclude=self,this_attack,high,리더쉽어택
+X07177,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07179,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07180,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은종족 아군필드유닛수;exclude=self,this_attack,high,트라이브어택
