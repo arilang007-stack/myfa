@@ -39,4 +39,4 @@ X07098,3,아군 생성 유소울이 모두 숲속성이 아닐 경우,passive,�
 X07099,1,적 AP와 아군 핸드수 차이의 절대값만큼 HP데미지(최대6),on_defend,,,opponent,deal_damage,hp=abs(적AP-아군핸드수);max=6;non_light_soul_max=3,instant,medium,영광의기사; 생성 유소울이 모두 빛소울이 아니면 최대 데미지 3으로 제한
 X07100,1,아군 생성 유소울이 모두 금속소울이 아닐 경우 데스 상태가 1턴간 부여된 전투마를 다음 위치에 소환,on_attack,AP 1 이상; 생성 유소울이 모두 금속소울이 아님,,next_ally_field_unit,create_card,card=전투마;status=데스;n_turns=1;position=next,instant,medium,기사의귀감; 다음 위치 소환
 X07100,2,아군 생성 유소울이 모두 금속소울일 경우 데스 상태가 없는 전투마를 다음 위치에 소환,on_attack,AP 1 이상; 생성 유소울이 모두 금속소울,,next_ally_field_unit,create_card,card=전투마;position=next,instant,medium,기사의귀감; 다음 위치 소환
-X07100,3,방어 유닛과 AP가 일치하는 경우 소환되는 전투마에 철제안장을 장착한다,on_attack,AP 1 이상; 방어 유닛 AP = 전투마 AP,,last_ally_field_unit,equip_card,card=철제안장,instant,medium,기사의귀감; 전투마 소환 후 장착
+X07100,3,방어 유닛과 AP가 일치하는 경우 소환되는 전투마에 철제안장을 장착한다,on_attack,AP 1 이상; 방어 유닛 AP = 전투마 AP,,next_ally_field_unit,equip_card,card=철제안장,instant,medium,기사의귀감; 전투마 소환 후 장착
