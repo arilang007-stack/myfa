@@ -3743,3 +3743,12 @@
 - 신뢰도 high 34, medium 40, low 0. X08103 핸드 유닛 2번 target은 전용 값이 없어 other로 보존. 에피소드 오라 단계별 유닛 수 해석은 medium.
 - 작업본 work_X08101_X08120_review.csv 및 정식 결과 result_X08101_X08120.csv 저장. 감사 audit_X08101_X08120_round1.md. Master 미통합, main 수정 없음.
 - 다음 시작 ID: X08121.
+
+
+## X08121–X08140 1차 분류 초안 저장 (2026-12-09)
+- 원문 20/20 IDs 확인. 작업본 work_X08121_X08140_review.csv 100행 저장.
+- 블리츠, 체인징컬러, 드래곤피어/컨슘, 에피소드 특수 유닛 능력치, 랜덤 아이템, 눈덩이 효과 분류.
+- 검사: 헤더/12열 100/100; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 불일치 0; 전체 효과문 span/중복 span 0; other/unknown 17/100=17.00%(기준 초과); 원문 외 효과 생성 없음.
+- other 17행은 X08128 속성 변경 2, X08129–X08135 킬 수 초기화 7 및 C 부가 수치 7, X08140 AC+1 1. C/AC는 사용자 확정에 따라 other/low 유지.
+- 허용 operation 후보: reset_kill_count(킬 수 초기화), change_attribute(속성 변경). MASTER_INSTRUCTIONS.md 허용값에 없어 사용자 확인 대기. 정식 결과 및 Master 통합 보류.
+- 감사 audit_X08121_X08140_round1.md. 다음 범위 X08141 이후는 해당 확인 후 진행.
