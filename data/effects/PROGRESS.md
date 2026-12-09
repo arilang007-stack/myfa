@@ -3304,3 +3304,11 @@
 - ID 누락 0, source_span 불일치 0. 가변 상태 지속기간은 duration enum 한계로 임시 표기.
 - X07472는 랭크 안내만 있어 전투 효과 없음. 상성·AC/HC 효과는 전체 재검수에서 보완.
 - 상세 audit_X07461_X07480_round1.md. 100-ID 범위는 다음 전체 재검수·X07401–X07420 복구가 남음.
+
+
+## X07401–X07420 신규 분류 복구·검수 (2026-12-09)
+- 승인 범위 X07381–X07480 중 누락 내부 구간 X07401–X07420을 원문 효과문·능력_규칙설명·특수기술 기준으로 재분류.
+- 작업본 data/effects/work_X07401_X07420_review.csv: 93행 / 20 IDs; medium 63행.
+- 필수 검사: 12열; ID 20/20·누락/범위 밖 0; enum 0; duration 0; source_span 불일치 0; 전체 원문 복사 0·중복 span 0·중복 키 0; other/unknown 9/93, AC/DC/HC/C 사용자 승인 예외 9행 제외 미확정 other/unknown 0/93.
+- X07404–X07410 트랜지션 상태·핸드 수별 공격기술·특수기술을 분리. AC/DC/HC/C 부가효과 별도 low/other 행 보존.
+- 상세 감사 data/effects/audit_X07401_X07420_round1.md. Master 미통합. 다음: X07381–X07480 전체 의미 재검수 및 Master 정합.
