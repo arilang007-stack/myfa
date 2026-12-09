@@ -1,0 +1,21 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06566,1,"아군 필드 [닉키], [히트브로], / [프린] 유닛 수만큼의 적 필드 유 / 닛에게 반록상태를 부여 후 아군",activated,아군 필드 닉키/히트브로/프린 유닛 존재,,all_enemies,apply_status,status=반목;count=아군 필드 닉키/히트브로/프린 유닛 수;selection=앞쪽부터,n_turns:1,medium,본문 반록상태와 규칙설명 반목상태 표기 불일치; 1턴
+X06566,2,"아군 / 필드 [닉키], [히트브로], [프린] / 유닛들을 핸드에 원본으로 복사 / 생성한다.",activated,아군 필드 닉키/히트브로/프린 유닛 존재;아군 핸드 빈공간 존재,,ally_hand_card_one,create_card,card=아군 필드 닉키/히트브로/프린 유닛 원본 복사본;count=각 유닛 1;destination=아군 핸드,instant,high,
+X06567,1,"아군 필드에 [엉클빅], [레이어], / [퍼렌] 유닛 중 1개 이상이 존재 / 하면, 아군 핸드 필드 [엉클빅], / [레이어], [퍼렌] 유닛 수X4 으로 / 적 필드 최고 레벨 유닛에게 HP / 데미지를 준다.",activated,아군 필드 엉클빅/레이어/퍼렌 유닛 1개 이상,,enemy_field_unit_1,deal_damage,damage=(아군 핸드+필드 엉클빅/레이어/퍼렌 유닛 수)×4;method=HP;target=적 필드 최고레벨 유닛,instant,high,최고레벨 동률이면 앞쪽 유닛
+X06568,1,아군 LP를 1 감소시킨 후,activated,아군 필드 유닛1이 슬린/드레일/트론 중 하나;아군 LP≥1,,own_player,modify_life,LP=-1,instant,high,LP는 Land Point
+X06568,2,"아군 / 묘지에서 해당 유닛을 제외한 / [슬린], [드레일], [트론] 중 나 / 머지 둘을 다음위치에 행동가능으 / 로 소환한다.",activated,아군 필드 유닛1이 슬린/드레일/트론 중 하나;아군 LP≥1,,next_ally_field_unit,create_card,cards=슬린/드레일/트론 중 필드 유닛1 제외 나머지 2종;from=아군 소각장;destination=다음 위치;action_state=active,instant,high,
+X06569,1,"아군필드 [버마], [네퍼], [티아] / 유닛에게 낙뢰상태를 2턴간 부여 / 후",activated,,,all_allies,apply_status,status=낙뢰;filter=아군 필드 버마/네퍼/티아,n_turns:2,high,"낙뢰: 상태턴수×3 AP 증가, ×1 HP 증가; 해제 시 1턴 AP/DP/HP-1 및 일반공격 부여"
+X06569,2,적 최고 레벨 유닛에게 아군필 / 드 낙뢰상태가 부여된 유닛수X2 / 만큼의 지속턴수를 가지는 감전상 / 태를 부여한다.,activated,아군 필드 낙뢰상태 부여 유닛 존재,,enemy_field_unit_1,apply_status,status=감전;duration_turns=아군 필드 낙뢰 상태 유닛 수×2;target=적 필드 최고레벨 유닛,n_turns:1,low,동적 지속턴 수를 숫자 duration으로 표현할 수 없어 1 임시 표기; 감전: 일반공격기술 부여 및 상태턴수만큼 DP/HP 감소
+X06570,1,아군 핸드 필드에 섀도우 종족 유 / 닛이 가장 많으면 아군 필드 섀도 / 우 유닛1을 아군 핸드 섀도우 유 / 닛1로 복사교체한다.,activated,아군 핸드/필드 섀도우 종족 유닛 수가 가장 많음;아군 필드/핸드 섀도우 유닛1 존재,,ally_field_unit_1,move_card,swap=true;swap_with=아군 핸드 섀도우 유닛1;copy=원본,instant,high,복사되는 유닛은 원본 카드
+X06571,1,아군 필드 몬스터 종족 유닛1의 / 공체를 아군 핸드/필드 몬스터 종 / 족 유닛 숫자만큼 증가시킨 후,activated,,,ally_field_unit_1,modify_stats,ap=+아군 핸드+필드 몬스터 종족 유닛 수;hp=+동일 수;filter=몬스터 종족,n_turns:1,high,
+X06571,2,아군 핸드 슬롯 1이 몬스터 종족 유 / 닛이면 해당 유닛 삭제 후 탄생의 / 각인 카드를 핸드에 재생성.,activated,아군 핸드 슬롯1 카드가 몬스터 종족 유닛;아군 핸드 빈공간 존재,,ally_hand_card_one,transform_card,from=아군 핸드 슬롯1 몬스터 유닛;to=탄생의각인,instant,high,
+X06572,1,아군 핸드 뮬도다 소속 유닛1을 / 파괴한 후,activated,아군 핸드 뮬도다 소속 유닛1 존재,,ally_hand_unit_one,discard_card,target=아군 핸드 뮬도다 소속 유닛1,instant,high,
+X06572,2,적 필드 일반공격 유닛 / 1을 행동불능으로 아군 필드 맨뒤 / 에 이동시킨다.,activated,적 필드 일반공격 유닛1 존재,,last_ally_field_unit,move_card,card=적 필드 일반공격 유닛1;destination=아군 필드 맨 뒤;action_state=disabled,instant,high,
+X06573,1,"아군 핸드 필드에 캣 종족 유닛이 / 가장 많으면 아군 필드 캣 종족 / 유닛1을 행동불능 시키고,",activated,아군 핸드/필드 캣 종족 유닛 수가 가장 많음,,ally_field_unit_1,apply_status,status=행동불능;filter=아군 필드 캣 종족 유닛1,n_turns:1,high,
+X06573,2,"아군 / 필드 캣 종족 유닛1보다 레벨이 / 높은 적군 필드 유닛1을 ""카투칸"" / 유닛으로 교체하고,",activated,아군 핸드/필드 캣 종족 유닛 수가 가장 많음;적 필드 유닛1 레벨>아군 필드 캣 유닛1 레벨,,enemy_field_unit_1,transform_card,to=카투칸,instant,high,
+X06573,3,카투칸 제외 / 적 필드 유닛1을 행동불능시킨다.,activated,아군 핸드/필드 캣 종족 유닛 수가 가장 많음,,all_enemies,apply_status,status=행동불능;exclude=카투칸,n_turns:1,high,
+X06574,1,"아군 적군 핸드 / 카드1을 ""성직자암살""(NCS소울) / 로 교체하고,",activated,아군 핸드/필드 농트 소속 유닛 수가 가장 많음,,other,transform_card,"cards=아군 핸드 카드1,적 핸드 카드1;to=성직자암살;soul=NCS",instant,medium,양 진영 핸드 대상 동시 교체; 전용 target enum 없음
+X06574,2,디스펠 타입 카드 수만큼 아군 필 / 드 놈트 소속 유닛의 AP를 증가 / 시킨다.,activated,아군 핸드/필드 농트 소속 유닛 수가 가장 많음,,all_allies,modify_stats,ap=+아군+적군 소각장 디스펠 타입 카드 수;filter=아군 필드 놈트 소속,n_turns:1,high,성직자암살 효과: 적 필드 마법1 파괴; 실패 시 아군 핸드 아이템 파괴 후 재생성
+X06575,1,"아군 핸드 필드에 라티노반 소속 / 유닛이 가장 많으면, 적군 필드 / 아이템을 장착하지 않은 유닛에게 / 먼지의도끼(●○,+5/-1/0)를 장 / 착시키고,",activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,all_enemies,equip_rule,"item=먼지의도끼(●○,+5/-1/0);filter=적 필드 아이템 미장착 유닛",while_equipped,high,
+X06575,2,이미 아이템을 장착한 / 유닛은 장착한 아이템을 제거하고,activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,equipped_unit,discard_card,item=적 필드 아이템 장착 유닛의 기존 아이템,instant,high,
+X06575,3,"수치가 변경된 먼지의도끼(●○ / ,0/0/-4)를 장착시킨다.",activated,아군 핸드/필드 라티노반 소속 유닛 수가 가장 많음,,all_enemies,equip_rule,"item=먼지의도끼(●○,0/0/-4);filter=기존 아이템 제거된 적 필드 유닛",while_equipped,high,
