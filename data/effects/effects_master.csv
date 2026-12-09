@@ -9489,3 +9489,183 @@ X07777,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_att
 X07778,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
 X07779,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
 X07780,1,"AP 1 이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 장비; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07781,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격 확정 규칙: AP 자체 증감이 아닌 추가 데미지 +1.
+X07782,10,AP+4,on_equip,장착 아이템=전장의북,,equipped_unit,modify_stats,ap=+4,while_equipped,high,
+X07782,12,"록건틀렛 장착시 : AP+4, HP+1",on_equip,장착 아이템=록건틀렛,,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,
+X07783,7,왕국의향로 장착시 : AP/DP/HP+1,on_equip,장착 아이템=왕국의향로,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07783,8,"라의눈물 장착시 : AP/HP+2, DP+1",on_equip,장착 아이템=라의눈물,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,
+X07784,1,"상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,약화공격.
+X07786,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시.
+X07786,8,모래채찍 장착시 : HP+4,on_equip,장착 아이템=모래채찍,,equipped_unit,modify_stats,hp=+4,while_equipped,high,
+X07786,9,빈휩 장착시 : HP+4,on_equip,장착 아이템=빈휩,,equipped_unit,modify_stats,hp=+4,while_equipped,high,
+X07787,1,자신의 HP=1,on_attack,AP ≥ 1,,self,set_stats,hp=1,this_attack,high,희생공격.
+X07789,7,황금새장 장착시 : HP+3,on_equip,장착 아이템=황금새장,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07789,8,"황금새장 장착시 : HP+3, 코인확률+10%.",on_equip,장착 아이템=황금새장,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,
+X07789,9,스타푸룻 장착시 : HP+3,on_equip,장착 아이템=스타푸룻,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07790,1,상대의 DP도 깎는다,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,high,관통공격: HP 피해 외에 DP도 감소.
+X07790,7,"황금마갑 장착시 : DP+2, HP+3",on_equip,장착 아이템=황금마갑,,equipped_unit,modify_stats,dp=+2;hp=+3,while_equipped,high,
+X07790,8,"죽음의열매 장착시 : AP+2, HP+3",on_equip,장착 아이템=죽음의열매,,equipped_unit,modify_stats,ap=+2;hp=+3,while_equipped,high,
+X07791,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,
+X07791,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07791,4,1턴간 시체폭발 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=시체폭발,n_turns:1,high,섀도우오라.
+X07792,2,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07792,3,1턴간 시체폭발 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=시체폭발,n_turns:1,high,섀도우오라.
+X07792,7,본쏘우 장착시 : AP/HP+2,on_equip,장착 아이템=본쏘우,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X07792,8,검은망토 장착시 : AP/HP+2,on_equip,장착 아이템=검은망토,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X07793,2,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07793,3,1턴간 이블피어싱 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=이블피어싱,n_turns:1,high,섀도우오라.
+X07793,7,파이어봄 장착시 : AP/DP/HP+2,on_equip,장착 아이템=파이어봄,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,
+X07793,8,"라바소드 장착시 : AP+3, HP+1",on_equip,장착 아이템=라바소드,,equipped_unit,modify_stats,ap=+3;hp=+1,while_equipped,high,
+X07794,2,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07794,3,1턴간 이블피어싱 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=이블피어싱,n_turns:1,high,섀도우오라.
+X07795,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07795,4,1턴간 소울회수 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=소울회수,n_turns:1,high,섀도우오라.
+X07795,8,파도의주술병 장착시 : AP/DP/HP+1,on_equip,장착 아이템=파도의주술병,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07795,10,푸른산호뿔 장착시 : AP/DP/HP+1,on_equip,장착 아이템=푸른산호뿔,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07796,2,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07796,3,1턴간 소울회수 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=소울회수,n_turns:1,high,섀도우오라.
+X07797,4,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07797,5,1턴간 강한 치명 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=강한치명,n_turns:1,high,섀도우오라.
+X07798,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격 확정 규칙: 추가 데미지 +1.
+X07798,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07798,4,1턴간 강한 치명 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=강한치명,n_turns:1,high,섀도우오라.
+X07798,8,"스콰이어씨앗 장착시 : AP+3, DP+1",on_equip,장착 아이템=스콰이어씨앗,,equipped_unit,modify_stats,ap=+3;dp=+1,while_equipped,high,
+X07798,10,DP/HP+2,on_equip,장착 아이템=우든플레일,,equipped_unit,modify_stats,dp=+2;hp=+2,while_equipped,high,
+X07799,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시.
+X07799,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07799,4,1턴간 리크리에이트 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=리크리에이트,n_turns:1,high,섀도우오라.
+X07799,8,"플레이트메일 장착시 : AP+3, HP+2",on_equip,장착 아이템=플레이트메일,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,high,
+X07799,9,쌍두철퇴 장착시 : HP+3,on_equip,장착 아이템=쌍두철퇴,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07800,4,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비가 하나 남을 때까지 사용 가능.
+X07800,5,1턴간 리크리에이트 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=리크리에이트,n_turns:1,high,섀도우오라.
+X07801,1,상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격.
+X07801,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07801,4,1턴간 어스푸쉬 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=어스푸쉬,n_turns:1,high,섀도우오라.
+X07801,13,모래항아리 장착시 : AP/DP/HP+1,on_equip,장착 아이템=모래항아리,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07801,15,고대화석 장착시 : AP/DP+2,on_equip,장착 아이템=고대화석,,equipped_unit,modify_stats,ap=+2;dp=+2,while_equipped,high,
+X07802,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정: 코인 수 차이의 절댓값.
+X07802,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07802,4,1턴간 어스푸쉬 기술 부여,activated,,자신 속성 2소울,self,grant_skill,skill=어스푸쉬,n_turns:1,high,섀도우오라.
+X07803,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07803,4,1턴간 행운 훔치기 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=행운훔치기,n_turns:1,high,섀도우오라.
+X07804,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=자신속성;count=+1,instant,high,솔생성.
+X07804,3,자신의 유지비1 영구히 제거,activated,,자신 속성 2소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 1까지.
+X07804,4,1턴간 행운 훔치기 기술 부여,activated,,자신 속성 1소울,self,grant_skill,skill=행운훔치기,n_turns:1,high,섀도우오라.
+X07804,11,태양신의방패 장착시 : AP/HP+2,on_equip,장착 아이템=태양신의방패,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,
+X07804,13,민스트럴박스 장착시 : AP+4,on_equip,장착 아이템=민스트럴박스,,equipped_unit,modify_stats,ap=+4,while_equipped,high,
+X07805,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 어딕션 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=어딕션,n_turns:1,high,섀도우오라.
+X07805,7,"로튼콥스아이 장착시 : AP+2, HP+1",on_equip,장착 아이템=로튼콥스아이,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X07805,9,아이템 착용에 있어서 제한이 전혀 없는 특징,passive,,,self,equip_rule,item_restrictions=none,while_on_field,high,
+X07805,10,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,passive,아이템 레벨 < 자신 레벨,,self,equip_rule,soul_cost=0,while_on_field,high,
+X07806,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대DP,this_attack,high,방어이용.
+X07806,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP를 무시하고 HP를 직접 공격.
+X07806,5,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급분노 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=중급분노,n_turns:1,high,섀도우오라.
+X07806,10,"파이어캔들 장착시 : AP+1, HP+2",on_equip,장착 아이템=파이어캔들,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,
+X07807,1,"상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP ≥ 1; 상대가 야수,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,야수제압.
+X07807,4,자신을 제외하고 상태가 없는 아군 필드유닛1에게 미스틱 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=미스틱,n_turns:1,high,섀도우오라.
+X07807,7,아쿠아러그 장착시 : AP/DP/HP+1,on_equip,장착 아이템=아쿠아러그,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07808,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 광폭화 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=광폭화,n_turns:1,high,섀도우오라.
+X07808,8,"그린애플크림N 장착시 : AP+2, HP+1",on_equip,장착 아이템=그린애플크림N,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,
+X07809,5,자신을 제외하고 상태가 없는 아군 필드유닛1에게 아이언실드 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 3소울,ally_field_unit_1,apply_status,status=아이언실드,n_turns:1,high,섀도우오라.
+X07809,8,퓨전클로드N 장착시 : HP+1,on_equip,장착 아이템=퓨전클로드N,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
+X07810,4,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급강화 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 2소울,ally_field_unit_1,apply_status,status=중급강화,n_turns:1,high,섀도우오라.
+X07810,8,검게변한바위N 장착시 : AP+1,on_equip,장착 아이템=검게변한바위N,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X07811,1,"상대가 마법이면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대 카드=마법,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압.
+X07811,4,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급행운 상태 1턴간 부여,activated,자신 제외;상태 없음,자신 속성 1소울,ally_field_unit_1,apply_status,status=중급행운,n_turns:1,high,섀도우오라.
+X07811,8,축복의샘물 장착시 : AP/DP/HP+1,on_equip,장착 아이템=축복의샘물,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
+X07812,2,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,상태 부여.
+X07815,7,자신의 유지비1 영구히 제거,activated,,2무소울,self,modify_upkeep,upkeep=-1,permanent,high,최대 유지비 하나 남을 때까지.
+X07817,1,공격 당한 유닛이 장비면 +2추가 데미지를 준다,on_attack,상대 카드=해골제작자B,,opponent,add_bonus_damage,2,this_attack,high,장비숙련.
+X07818,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=자신속성;count=+1,instant,high,솔생성.
+X07819,3,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07820,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X07820,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 아래 분기.
+X07821,1,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 마법,,opponent,add_bonus_damage,2,this_attack,high,마법숙련.
+X07822,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격.
+X07823,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07823,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
+X07824,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07825,1,상대의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X07826,1,적 다음 유닛 HP-1,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택.
+X07827,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격.
+X07827,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
+X07828,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07831,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07832,1,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 상대가 일반공격 유닛이 아님,,opponent,add_bonus_damage,1,this_attack,high,기술감지.
+X07832,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
+X07833,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07834,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07836,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 공격으로 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격.
+X07836,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07837,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07839,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07840,1,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
+X07840,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,종족 수에 따라 공방체 증가.
+X07841,5,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07842,1,공격 당한 유닛이 야수면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대 유닛이 야수,,opponent,add_bonus_damage,2,this_attack,high,야수숙련.
+X07844,1,아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,어택브레스.
+X07845,4,아군 핸드카드1을 소각하고,activated,,자신 속성 2소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라. 소각 카드 레벨에 따라 분기.
+X07846,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
+X07846,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP 무시 직접 공격.
+X07846,3,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07847,3,해당 유닛은 필드 소환시 코인증여상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:4,high,
+X07847,4,유닛의 코인 수가 2개 증가된다,passive,,,self,modify_coin,coin=+2,n_turns:4,high,코인증여 상태 효과.
+X07848,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_defend,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07849,1,해당 유닛은 필드 소환시 마법오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=마법오오라,n_turns:4,high,
+X07850,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_defend,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07851,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
+X07852,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
+X07853,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07854,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07856,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07856,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07857,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07857,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07857,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07857,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07858,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07858,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07859,3,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07859,6,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07859,7,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07859,8,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07860,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07860,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07861,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력.
+X07861,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07861,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07861,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07861,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07862,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격.
+X07862,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07862,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07862,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07862,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07863,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07863,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07864,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07864,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07864,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07864,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07864,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07865,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
+X07865,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07865,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07865,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07865,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07866,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07866,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07867,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07867,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07867,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07867,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07867,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07868,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07868,2,해당 유닛은 소환시 중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07869,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07871,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07871,2,해당 유닛은 소환시 중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07874,1,"자신 방어시, 상대의 특수기술을 일반공격 기술로 변환",on_defend,,,opponent,replace_skill,skill=일반공격,this_attack,high,기술방어.
+X07879,1,"적군 1 파괴시, 아군 소각장 카드 4장 소각",on_kill,적 유닛 파괴,,ally_discard_pile,discard_card,count=4,instant,high,어둠의부름. 아군 소각장 카드 4장.
+X07880,1,자신을 파괴시킨 적군1 파괴,on_destroy,자신을 파괴한 적 유닛 존재,,opponent,destroy,,instant,high,블러드스윕.
+X07880,2,아군 백필드 지형 1 파괴,on_destroy,,,ally_backfield_terrain,destroy,,instant,high,블러드스윕.
