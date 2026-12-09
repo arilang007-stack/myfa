@@ -33,5 +33,5 @@ X07117,1,적 핸드 아이템 1을 복사하여 장착한다,on_attack,AP ≥ 1,
 X07118,1,자신의 AP=0이 되고,on_attack,AP ≥ 1,,self,set_stats,ap=0,this_attack,high,복구능력
 X07118,2,자신의 감소된 DP/HP수치만 원상태로 회복한다,on_attack,AP ≥ 1,,self,modify_stats,dp=감소된DP만큼회복;hp=감소된HP만큼회복,this_attack,medium,기본 능력치 감소분만 복구; 다른 효과로 증가한 수치는 복구하지 않음
 X07119,1,공격당한 유닛 1턴간 회피상태를 부여한다,on_attack,AP ≥ 1,,opponent,apply_status,status=회피,n_turns:1,high,잠수능력
-X07119,2,소울코스트 시점에 덱으로 이동한다,on_status_start,회피상태,,self,move_card,destination=own_deck,instant,medium,회피상태의 규칙 설명; 상태 해제/발동 시점 정확한 trigger는 재검수 필요
+X07119,2,소울코스트 시점에 덱으로 이동한다,on_soul_cost,회피상태,,self,move_card,destination=own_deck,instant,medium,회피상태의 규칙 설명; 상태 해제/발동 시점 정확한 trigger는 재검수 필요
 X07120,1,산타의썰매를 장착한다,on_kill,적 1 파괴시,,self,equip_card,card=산타의썰매,instant,high,썰매끌기
