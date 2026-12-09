@@ -1,0 +1,67 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06261,1,"적 필드 유닛 1,2에게 각각 HP 4 / 데미지 후 아군 라이프가 적 라이",activated,,,enemy_field_unit_1,deal_damage,"hp=4;targets=enemy_field_units_1,2",instant,high,각 대상에게 HP 4
+X06261,2, / 프보다 많으면 아군 라이프 -1. / ※ 발동시 아군 백필드 생성,activated,아군 라이프>적 라이프,,own_player,modify_life,life=-1;minimum=1,instant,high,라이프 최소 1
+X06261,3, 유소 / 울이 모두 불이 아니면 데미지 수 / 치를 1 감소시키고 아군 필드,activated,아군 백필드 생성 유소울이 모두 불속성이 아님,,all_enemies,deal_damage,"hp=3;targets=적 필드 유닛 1,2",instant,medium,기본 HP 피해 4에서 1 감소
+X06261,4, 자 / 신과 동일한 마법이 존재하면 해 / 당 카드를 게임에서 제거한다.,activated,아군 필드에 세알침탈과 동일한 마법 존재,,own_player,remove_ability,card=세알침탈;destination=게임에서 제거,instant,medium,발동 시 조건 확인
+X06262,1,"적 핸드 / 필드 유닛 전체에게 일 / 반공격기술을 부여하고, 적 핸드",activated,,,all_enemies,grant_skill,skill=일반공격;scope=적 핸드/필드 유닛 전체,n_turns:1,medium,적 핸드/필드 유닛에 부여
+X06262,2, / 카드 1의 레벨을 1 감소시킨다. / ※ 발동후 아군 핸드/필드에 위치,activated,,,enemy_hand_unit_one,modify_level,level=-1;resource=무소울 우선,instant,high,특이사항에 무소울부터 감소 명시
+X06262,3, / 한 물도다 소속 유닛에게 비범함 / 방어기술을 영구히 추가부여한다.,activated,아군 핸드/필드에 물도다 소속 유닛 존재,,all_allies,grant_skill,skill=비범함(방어기술);filter=물도다 소속 유닛,permanent,high,기본 마법 효과 발동 여부와 무관하게 발동
+X06263,1,덱포인트가 15 미만이고 1레벨인 / 아군 핸드 유닛1을 아군 필드 맨,activated,덱포인트<15; 레벨=1,,ally_hand_unit_one,create_card,"copy_from=아군 핸드 유닛1;remove=status,item;count=적 핸드 빈공간 수;position=아군 필드 맨 뒤",instant,medium,원문 '상태와 아이템을 제거하며 복사 소환'의 제거 대상이 복사본인지 원본인지 미확정
+X06263,2, / 뒤에 적 핸드 빈공간 수만큼 상태 / 와 아이템을 제거하며 복사 소환,activated,덱포인트<15; 레벨=1,,ally_hand_unit_one,remove_status,scope=복사본의 보유 상태 및 장착 아이템,instant,low,복사 소환 과정에서 상태·아이템 제거 해석; 제거 대상 확정 필요
+X06263,3, / 한 후 소환한 유닛 수가 3이상이 / 면 아군 라이프를 1 감소시킨다.,activated,소환한 유닛 수≥3,,own_player,modify_life,life=-1;minimum=1,instant,high,라이프 최소 1
+X06264,1,적 핸드 카드 1의 이름수 절반(올 / 림)만큼 AP/HP가 영구히 증가하 / 고 4차강화,activated,적 핸드 카드 1 존재,,ally_field_unit_1,modify_stats,ap=+ceil(적 핸드 카드 이름 글자 수/2);hp=+ceil(적 핸드 카드 이름 글자 수/2),permanent,high,이후 소환되는 엘라림성벽 유닛의 능력치
+X06264,2," 능력을 보유한 ""엘라 / 림성벽"" 유닛 1을 아군 필드 다음 / 위치에 소환한다.",activated,적 핸드 카드 1 존재,,next_ally_field_unit,create_card,card=엘라림성벽;skill=4차강화능력;position=next,instant,high,적 핸드 카드가 없으면 발동되지 않음
+X06265,1,"아군 필드 유닛 수가 1이하이면, / 턴의 일의 자리수 절반(내림)만큼 / 인",activated,아군 필드 유닛 수≤1,,all_enemies,destroy,count=floor(턴의 일의 자리수/2);target=적 필드 카드,instant,medium,원문 '적 필드 카드'로 유닛 한정 아님
+X06265,2, 적 필드 카드를 소멸시킨 후 / 소멸된 적 필드 카드 수만큼 아군 / 핸드 카드를,activated,아군 필드 유닛 수≤1,,ally_hand_all,destroy,count=소멸된 적 필드 카드 수;target=아군 핸드 카드,instant,high,아군 핸드 카드가 부족해도 적 필드 카드는 소멸
+X06265,3, 소각하고 소멸된 카 / 드 수 절반(내림)만큼 적 라이프 / 를 증가시킨다.,activated,아군 필드 유닛 수≤1,,enemy_player,modify_life,life=+floor(소멸된 적 필드 카드 수/2),instant,high,
+X06266,1,덱포인트가 50이상이고 150 이하 / 인 적 소각장 맨 위 마법1을 아군 / 필드 다음 위치에,activated,적 덱포인트 50~150; 적 소각장 맨 위 카드가 마법; 아군 필드 빈공간 존재,,next_ally_field_unit,create_card,card=적 소각장 맨 위 마법1;position=next,instant,medium,실패 조건은 특이사항에 기재
+X06266,2," 소환한다. / ※ 실패시, 아군 필드 유지비가 1 / 이상인 유닛 1의 유지비 1을 영구 / 히 제거한다.",activated,앞선 소환 실패; 아군 필드 유지비≥1인 유닛 존재,,ally_field_unit_1,modify_upkeep,upkeep=-1,permanent,high,대상 유닛 선택 기준은 미기재
+X06267,1,적 필드 유닛 전체에게 아군 백필 / 드 에카마엘지형수(최대5)만큼 각 /,activated,아군 백필드 에카마엘 지형≥1,,all_enemies,deal_damage,damage=아군 백필드 에카마엘 지형 수;max=5;method=방체 단계별,instant,high,
+X06267,2, 각 방체 단계별 데미지를 주고 마 / 법 발동레벨이 4이상이면 아군 소 /,activated,마법 발동 레벨≥4,,ally_discard_pile,destroy,card=디멘션트리거 1,instant,high,아군 소각장 카드 삭제
+X06267,3," 각장 ""디멘션트리거"" 1 삭제후 데 / 미지수치를 1 증가시킨다.(최대6)",activated,마법 발동 레벨≥4,,all_enemies,deal_damage,damage=기본 피해+1;max=6;method=방체 단계별,instant,high,
+X06268,1,"적핸드 빈공간수만큼의 적필드 유 / 닛에게 적핸드 카드수-1만큼 HP / 데미지를 준후, 아군핸드",activated,,,enemy_field_unit_1,deal_damage,hp=적 핸드 카드 수-1;target_count=적 핸드 빈공간 수,instant,medium,대상 수는 적 핸드 빈공간 수
+X06268,2, 빈공간 / 수만큼의 아군필드 유닛은 아군핸 / 드카드수 절반(올림)만큼 AP증가. / ※ 발동시,activated,,,all_allies,modify_stats,ap=+ceil(아군 핸드 카드 수/2);count=아군 핸드 빈공간 수,n_turns:1,medium,아군 필드 유닛 중 아군 핸드 빈공간 수만큼 대상
+X06268,3, 아군필드 유닛전체 덱 / 포인트 합이 적필드 유닛전체 덱 / 포합보다 낮으면 데미지 수치 +1,activated,아군 필드 유닛 전체 덱포인트 합<적 필드 유닛 전체 덱포인트 합,,all_enemies,deal_damage,hp=기본 피해+1;target_count=적 핸드 빈공간 수,instant,high,피해 수치 +1
+X06269,1,"아군 핸드 유닛1을 ""용사의심장"" / 으로 교체한 후 아군 핸드, 필드",activated,,,ally_hand_unit_one,transform_card,to=용사의심장,instant,high,
+X06269,2," / 유닛 수만큼인 AP/HP를 영구히 / 가지고 NCS소울, 무속성으로 영",activated,,,last_ally_field_unit,create_card,card=골든미믹;ap=아군 핸드/필드 유닛 수;hp=아군 핸드/필드 유닛 수;position=last,instant,high,
+X06269,3," / 구히 변경된 ""골든미믹"" 유닛 1을 / 아군 필드 맨 뒤에 소환한다.",activated,,,last_ally_field_unit,change_affiliation,soul=NCS;attribute=무속성,permanent,high,소환 유닛의 소울·속성 변경
+X06270,1,"아군 백필드의 생성유소울이 가장 / 많은 지형1 파괴후, 파괴된 지형 / 의 생성 유소울만큼",activated,,,own_player,destroy,card=아군 백필드 생성 유소울이 가장 많은 지형 1,instant,medium,동률 지형 선택 기준 미기재
+X06270,2," AP증가한(최 / 대3) NCS소울, 무속성인 섀도우 / 를 파괴된 지형 생성 무소울수+1 / 만큼 아군",activated,파괴한 지형의 생성 무소울>0,,next_ally_field_unit,create_card,card=섀도우;count=파괴 지형 생성 무소울+1;ap=파괴 지형 생성 유소울;max_ap_bonus=3;position=next,instant,medium,
+X06270,3," 필드 다음 위치에 소환 / ※ 파괴된 지형의 생성 무소울이 / 없으면, 섀도우를 2기 소환한다.",activated,파괴한 지형의 생성 무소울=0,,next_ally_field_unit,create_card,card=섀도우;count=2;position=next,instant,high,
+X06271,1,"아군 핸드 유닛 1을 NCS소울 ""프 /",activated,,,ally_hand_unit_one,transform_card,to=NCS소울 프레야만능키,instant,high,
+X06271,2," 레야만능키""로 교체한 후 아군 필 / 드 유닛 1을",activated,,,ally_field_unit_1,transform_card,to=프레야스타크,instant,high,
+X06271,3," ""프레야스타크""로 교 / 체하고, 아군 적군",activated,,,own_player,destroy,card=아군 백필드 매직랜드 1,instant,high,매직랜드 고유값으로 판별
+X06271,4, 백필드에 위치 / 한 매직랜드 1을 각각 파괴한다.,activated,,,enemy_player,destroy,card=적 백필드 매직랜드 1,instant,high,매직랜드 고유값으로 판별
+X06272,1,아군 백필드 생성 유소울이 모두 / 암흑속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 암흑속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06272,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=옵시디언펜덴,instant,medium,아군 핸드 아이템 1을 교체
+X06272,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""옵시 / 디언펜덴""으로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06272,4, 아이템이 / 없다면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06273,1,아군 백필드 생성 유소울이 모두 / 불속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 불속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06273,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=루비스컬,instant,medium,아군 핸드 아이템 1을 교체
+X06273,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""루비 / 스컬""로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06273,4, 아이템이 없다 / 면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06274,1,아군 백필드 생성 유소울이 모두 / 물속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 물속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06274,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=유리구두,instant,medium,아군 핸드 아이템 1을 교체
+X06274,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""유리 / 구두""로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06274,4, 아이템이 없다 / 면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06275,1,아군 백필드 생성 유소울이 모두 / 숲속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 숲속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06275,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=페어리윙,instant,medium,아군 핸드 아이템 1을 교체
+X06275,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""페어 / 리윙""으로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06275,4, 아이템이 없 / 다면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06276,1,아군 백필드 생성 유소울이 모두 / 금속속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 금속속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06276,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=매직글래스,instant,medium,아군 핸드 아이템 1을 교체
+X06276,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""매직 / 글래스""로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06276,4, 아이템이 없 / 다면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06277,1,아군 백필드 생성 유소울이 모두 / 대지속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 대지속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06277,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=생명수의뿌리,instant,medium,아군 핸드 아이템 1을 교체
+X06277,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""생명 / 수의뿌리""로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06277,4, 아이템이 / 없다면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06278,1,아군 백필드 생성 유소울이 모두 / 빛속성이면 아군 남은무소울x2,activated,아군 백필드 생성 유소울이 모두 빛속성,,enemy_field_unit_1,destroy,card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2,instant,medium,
+X06278,2," / 이하인 레벨의 적 필드 마법 1을 / 파괴후, 파괴된 마법이",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재,,ally_hand_all,transform_card,item=골드피쉬,instant,medium,아군 핸드 아이템 1을 교체
+X06278,3," 4레벨이상 / 이면 아군 핸드 아이템 1을 ""골드 / 피쉬""로 교체하고",activated,조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음,,ally_hand_all,destroy,count=1;target=아군 핸드 카드,instant,medium,아이템이 없으면 카드 소각
+X06278,4, 아이템이 없다 / 면 아군 핸드 카드 1을 소각. / ◇디스히어로,activated,마법 발동 후,,enemy_player,remove_hero_counter,hero_ability=첫 번째 적 히어로 능력 제거,instant,medium,디스히어로 특수 효과
+X06279,1,아군 핸드 또는 필드에 드래곤 종 / 족 카드가 존재하면 아군 필드 유 / 닛 1의 AP/HP를,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,
+X06279,2, 영구히 1 증가시 / 킨 후 해당 유닛에게 메가브레스 / 공격기술을 영구히 부여한다.,activated,아군 핸드 또는 필드에 드래곤 종족 카드 존재,,ally_field_unit_1,grant_skill,skill=메가브레스(공격기술),permanent,high,적 1 파괴 시 적 핸드 유닛 카드 1 소각
+X06280,1,아군 핸드 / 필드 유닛이 모두 뱀 / 파이어 종족이면 아군 필드 맨 뒤 / 유닛 1이,activated,아군 핸드/필드 유닛이 모두 뱀파이어 종족,,enemy_field_unit_1,set_stats,ap=2;hp=2;target_count=아군 필드 맨 뒤 유닛 유지비 수,n_turns:1,medium,원문 '뱀파이어' 띄어쓰기/종족 표현 확인
+X06280,2, 가진 유지비 수만큼인 / 적 필드 유닛의 AP/HP를 2로 변 / 경한후 일반공격,activated,아군 핸드/필드 유닛이 모두 뱀파이어 종족,,enemy_field_unit_1,grant_skill,skill=일반공격;target_count=아군 필드 맨 뒤 유닛 유지비 수,n_turns:1,medium,
+X06280,3, 기술을 부여하고 / 아군 필드 맨 뒤 유닛 1의 유지비 / 1을 유소울로 영구히 변경한다.,activated,아군 핸드/필드 유닛이 모두 뱀파이어 종족,,last_ally_field_unit,modify_upkeep,upkeep=1을 유소울로 영구 변경,permanent,high,
