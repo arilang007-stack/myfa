@@ -1,0 +1,48 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06941,1,"워트롤 → 트롤치프N : AP/HP+2, DP+1.",passive,상성카드=트롤치프N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,워트롤 방향 상성효과
+X06942,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X06942,2,x2 의 AP로 공격한다.,on_attack,AP≥1;앞선 AP 감소 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06942,3,"질풍의검사 → 소드댄서N : AP/HP+2,",passive,상성카드=소드댄서N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,질풍의검사 방향 상성효과
+X06942,4,소드댄서N → 질풍의검사 : AP/HP+2.,passive,상성카드=소드댄서N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,소드댄서N 방향 상성효과
+X06943,1,AP1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제
+X06943,2,DP/HP+1.,passive,상성카드=천공의섬사서,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과
+X06944,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP≥1,,opponent,set_stats,hp=1,n_turns:1,high,치명공격
+X06944,2,"말렉의마녀에게 AP/HP+2, +10%의 효과를 줍니다.",passive,상성유닛=말렉의마녀,,other,modify_stats,ap=+2;hp=+2;coin_rate=+10%,while_on_field,medium,상성효과가 상대 카드에 주는 보정; +10% 세부 항목 불명
+X06945,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP≥1;공격 후,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격
+X06945,2,HP+2.,passive,상성카드=흡혈귀의관,,self,modify_stats,hp=+2,while_on_field,high,상성효과
+X06946,1,"AP1이상으로 공격시, 각자의 코인 뜬 수가 같으면 방어유닛 행동불능으로 아군 필드 맨뒤 이동.",on_attack,AP≥1;양측 코인 앞면 수 동일,,opponent,move_card,destination=ally_field_back;status=행동불능,instant,medium,코인적중; 이동 및 행동불능 동시 처리
+X06947,1,"계약의복수자에게 AP/HP+2, +10%의 효과를 주고,",passive,상성유닛=계약의복수자,,other,modify_stats,ap=+2;hp=+2;coin_rate=+10%,while_on_field,medium,라둔백작이 계약의복수자에게 부여; +10% 세부 항목 불명
+X06947,2,계약의복수자로부터 AP+3 효과를 받습니다.,passive,상성유닛=계약의복수자,,self,modify_stats,ap=+3,while_on_field,high,라둔백작이 받는 상성효과
+X06948,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP≥1;공격 후,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격
+X06948,2,"블러드위치 → 에린 : AP+1, HP+2, DC-1,",passive,상성카드=에린,,self,other,ap=+1;hp=+2;DC=-1,while_on_field,medium,DC 의미 미확정
+X06948,3,에린 → 블러드위치 : DP/HP+1 AC+1.,passive,상성카드=에린,,self,other,dp=+1;hp=+1;AC=+1,while_on_field,medium,AC 의미 미확정
+X06949,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
+X06949,2,"매직오션일 → 사이클론그릭N : AP/HP+2,",passive,상성카드=사이클론그릭N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,매직오션일 방향 상성효과
+X06949,3,사이클론그릭N → 매직오션일 : HP+3.,passive,상성카드=사이클론그릭N,,self,modify_stats,hp=+3,while_on_field,high,사이클론그릭N 방향 상성효과
+X06950,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X06950,2,x2 의 AP로 공격한다.,on_attack,AP≥1;앞선 AP 감소 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06950,3,"부족매사냥꾼 → 바이칼츠 : AC+1, HP+1",passive,상성카드=부족매사냥꾼,,self,other,AC=+1;hp=+1,while_on_field,medium,AC 의미 미확정
+X06950,4,바이칼츠 → 부족매사냥꾼 : AP/HP+2,passive,상성카드=부족매사냥꾼,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,바이칼츠 방향 상성효과
+X06951,1,AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP≥1,,opponent,modify_stats,ap=-2,n_turns:1,high,노화공격
+X06951,2,"안데빌의마녀 → 쥬니스 : AP+1, HP+2, AC+1,",passive,상성카드=쥬니스,,self,other,ap=+1;hp=+2;AC=+1,while_on_field,medium,AC 의미 미확정
+X06951,3,"쥬니스 → 안데빌의마녀 : AP+2, HC-2.",passive,상성카드=쥬니스,,self,other,ap=+2;HC=-2,while_on_field,medium,HC 의미 미확정
+X06952,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,주문봉쇄
+X06952,2,"스렌 → 에린 : AP/HP+2, AC+1.",passive,상성카드=에린,,self,other,ap=+2;hp=+2;AC=+1,while_on_field,medium,AC 의미 미확정
+X06953,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06953,2,시엘로를 장착하면 AP/HP+1 효과를 받습니다.,on_equip,시엘로 장착,,self,modify_stats,ap=+1;hp=+1,while_equipped,high,상성 아이템 장착 효과
+X06954,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP≥1;상대가 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,야수조련
+X06954,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06954,3,드루이드로드를 장착하면 AP/HP+1 효과를 받습니다.,on_equip,드루이드로드 장착,,self,modify_stats,ap=+1;hp=+1,while_equipped,high,상성 아이템 장착 효과
+X06955,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP≥1;상대가 마법;공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,주문제압
+X06955,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06956,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,,own_player,generate_soul,elemental_soul=+1;type=자신 속성;when=next_turn,instant,high,솔생성
+X06956,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06957,1,"AP 1 이상 공격시, 아군 핸드 1번슬롯 카드를 장착 제한이 없는 무소울 아이템 카드로 랜덤하게 교체",on_attack,AP≥1;아군 핸드 1번 슬롯에 카드 있음,,ally_hand_unit_one,transform_card,replacement=random_free_soul_item;slot=1,instant,medium,서먼아이템; 원래 카드 종류와 무관한지 원문 불명
+X06957,2,"시온에게 AP/DP/HP+1의 효과를 주고,",passive,상성유닛=시온,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 시온에게 주는 상성효과
+X06957,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성유닛=시온,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,시엔이 받는 상성효과
+X06958,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성.",on_destroy,자신 파괴;아군 핸드 1번 빈 공간,,ally_hand_unit_one,create_card,card_type=마법/아이템;rarity=스페셜;count=1;slot=1;random=true,instant,medium,마스터콜링; 블랙윙 전용 목록
+X06958,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환.,on_destroy,자신 파괴;아군 핸드 1번 비어 있지 않음,,next_ally_field_unit,create_card,card_type=유닛;rarity=스페셜;count=1;status=행동불능,instant,medium,마스터콜링; 다음 위치 소환
+X06959,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성.",on_destroy,자신 파괴;아군 핸드 1번 빈 공간,,ally_hand_unit_one,create_card,card_type=마법/아이템;rarity=스페셜;count=1;slot=1;random=true,instant,medium,마스터콜링; 크노즈 전용 목록
+X06959,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환.,on_destroy,자신 파괴;아군 핸드 1번 비어 있지 않음,,next_ally_field_unit,create_card,card_type=유닛;rarity=스페셜;count=1;status=행동불능,instant,medium,마스터콜링; 다음 위치 소환
+X06960,1,"자신 파괴시 아군 핸드 1번이 빈 공간이면 해당 공간 에 스페셜 등급의 마법, 아이템 카드 1을 랜덤하게 생성.",on_destroy,자신 파괴;아군 핸드 1번 빈 공간,,ally_hand_unit_one,create_card,card_type=마법/아이템;rarity=스페셜;count=1;slot=1;random=true,instant,medium,마스터콜링; 네웨토 전용 목록
+X06960,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환.,on_destroy,자신 파괴;아군 핸드 1번 비어 있지 않음,,next_ally_field_unit,create_card,card_type=유닛;rarity=스페셜;count=1;status=행동불능,instant,medium,마스터콜링; 다음 위치 소환
