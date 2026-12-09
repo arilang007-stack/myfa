@@ -6,16 +6,16 @@ X07582,2,"산타클로스 → 산타걸 : DP+1, HP+2",passive,상성 산타클�
 X07582,3,산타걸 → 산타클로스 : AP/DP/HP+1,passive,상성 산타걸 → 산타클로스,,self,modify_stats,ap=+1;dp=+1;hp=+1,this_attack,low,상성 발동·적용 시점은 원문만으로 불명확
 X07583,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
 X07583,2,스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07583,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07583,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,self,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
 X07584,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
 X07584,2,만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07584,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07584,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,self,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
 X07585,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 공통 규칙 적용
 X07585,2,크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07585,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07585,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,self,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
 X07586,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
 X07586,2,펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07586,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07586,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,self,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
 X07587,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07588,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07589,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
