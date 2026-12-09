@@ -8640,3 +8640,21 @@ X07059,2,카오스건틀렛을 장착하면 DP+1 효과를 받습니다,on_equip
 X07060,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,방어이용.
 X07060,2,HP를 직접 공격한다,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,방어이용의 직접 HP 공격.
 X07060,4,코인확률 5% 증가,passive,상성카드=에리스,,self,modify_coin,coin_rate=+5%,while_on_field,high,상성효과.
+X07061,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07061,5,코인확률+20%,passive,상성유닛=블레이드호크N,,self,modify_coin,coin_rate=+20%,while_on_field,high,블레이드호크N으로부터 받는 코인 확률 증가.
+X07062,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP≥1,,opponent,replace_skill,from=특수기술;to=일반기술,n_turns:1,high,기술봉쇄.
+X07062,2,코인률+20%,passive,상성카드=꼬마오덴,,self,modify_coin,coin_rate=+20%,while_on_field,high,상성효과.
+X07066,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
+X07066,2,HP-1(DP에 막힐 시 무효),on_attack,AP≥1;DP에 막힐 시 무효,,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격.
+X07066,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,,own_player,generate_soul,ncs_soul=+1,instant,high,1차 강화 유닛 공통 특징.
+X07067,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,,own_player,generate_soul,ncs_soul=+1,instant,high,1차 강화 유닛 공통 특징.
+X07068,3,코인률+10%,passive,상성유닛=힘노틱크리쳐,,other,modify_coin,coin_rate=+10%,while_on_field,high,기계병사가 힘노틱크리쳐에게 주는 코인 확률 증가.
+X07069,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X07070,2,NCS소울이나 무소울은 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,,high,감소 대상에서 NCS소울·무소울 제외.
+X07070,3,지형카드 소울도 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,,high,감소 대상에서 지형 카드 소울 제외.
+X07071,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
+X07073,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,add_bonus_damage,1,this_attack,high,용맹공격.
+X07076,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시.
+X07076,2,코인률 -5%,passive,상성카드=해적사냥꾼,,self,modify_coin,coin_rate=-5%,while_on_field,high,상성효과.
+X07077,2,AP+1,passive,상성카드=베이비울프,,self,modify_stats,ap=+1,while_on_field,high,상성효과.
+X07080,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화.
