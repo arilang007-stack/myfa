@@ -143,12 +143,12 @@ X07778,3,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우�
 X07778,4,자신 소멸,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.
 X07778,5,"포레스원더러 → 메탈팬더 : AP/HP+2, C+1, 코인확률+10%",passive,상성카드=포레스원더러,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
 X07778,6,C+1,passive,상성카드=포레스원더러,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07778,7,포레스원더러 → 메탈팬더 : 코인확률+10%,passive,상성카드=포레스원더러,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,7,코인확률+10%,passive,상성카드=포레스원더러,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
 X07778,8,"메탈팬더 → 포레스원더러 : AP/HP+2, AC+2",passive,상성카드=메탈팬더,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
 X07778,9,AC+2,passive,상성카드=메탈팬더,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
 X07778,10,"레인져 → 메탈팬더 : AP/HP+2, C+1, 코인확률+10%",passive,상성카드=레인져,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
-X07778,11,레인져 → 메탈팬더 : C+1,passive,상성카드=레인져,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
-X07778,12,코인확률+10%,passive,상성카드=레인져,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,11,레인져 → 메탈팬더,passive,상성카드=레인져,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.
+X07778,12,"C+1, 코인확률+10%",passive,상성카드=레인져,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.
 X07778,13,"각성의열매 장착시 : DP+1, HP+3",passive,아이템 장착=각성의열매,,equipped_unit,modify_stats,dp=+1;hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
 X07778,14,"태엽장치 장착시 : AP/DP/HP+1, C+1",passive,아이템 장착=태엽장치,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.
 X07778,15,태엽장치 장착시,passive,아이템 장착=태엽장치,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.
