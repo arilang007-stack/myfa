@@ -31,7 +31,7 @@ X06936,2,포넨 -> 손드터틀 : AP/HP +1,passive,상성유닛=손드터틀,,se
 X06936,3,손드터틀 -> 포넨 : AP/HP +1,passive,상성유닛=손드터틀,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,손드터틀 방향 상성효과
 X06937,1,"포레스원더러 → 메탈팬더N : AP/HP+2, C+1, 코인확률+10%",passive,상성카드=메탈팬더N,,self,other,ap=+2;hp=+2;C=+1;coin_rate=+10%,while_on_field,medium,C 표기의 의미 미확정
 X06937,2,"메탈팬더N → 포레스원더러 : AP/HP+2, AC+2.",passive,상성카드=메탈팬더N,,self,other,ap=+2;hp=+2;AC=+2,while_on_field,medium,AC 의미 미확정
-X06938,1,AP 1 이상으로 공격시 상대 소울 조건부로 패황시리즈 아이템 중 하나를 장착한다.,on_attack,AP≥1;상대 소울 조건 충족,,self,equip_card,card=패황시리즈 아이템 중 하나,instant,medium,패황의발호; 소울 조건·선택 로직 미기재
+X06938,1,AP 1 이상으로 공격시 상대 소울 조건부로 패황시리즈 아이템 중 하나를 장착한다.,on_attack,AP≥1;상대 소울 조건 충족,,self,other,card=패황시리즈 아이템 중 하나,instant,medium,패황의발호; 소울 조건·선택 로직 미기재; 허용 operation에 직접 장착 값이 없어 other로 보류
 X06938,2,"패황의망토 AP+1, 패황의갑주 AP+1, 패황의대부 HP+1, 패황의투구 HP+1, 패황의철장갑 DP+1, 패황의석궁 DP+1, 패황의전투마 AP+1.",passive,해당 패황시리즈 아이템 장착,,equipped_unit,modify_stats,item_specific_stats,while_equipped,medium,아이템별 장착 수치 목록
 X06939,1,"AP1이상으로 공격시, 적군 DP만큼 아군 HP증가.",on_attack,AP≥1,,self,modify_stats,hp=+(상대 DP),this_attack,high,방어흡수
 X06940,1,공격시 코인 앞 면이 뜬 개수와 일치하는 레벨의 적 핸드카드를 아군핸드로 복사.,on_attack,,,enemy_hand_unit_one,create_card,copy=enemy_hand_card;condition=card_level=앞면 코인 수;destination=ally_hand,instant,medium,수집능력; 복수 일치 처리 미기재
