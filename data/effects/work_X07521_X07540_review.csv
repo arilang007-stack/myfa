@@ -10,7 +10,7 @@ X07525,1,"리틀데빌 → 아크데빌[N] : DC-1, AP/HP+1.",passive,상성 카�
 X07526,1,"소년타이탄 → 타이탄[N] : AP/HP+1, +10%.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,"+10%의 대상/의미 미확정, 별도 보류 예정"
 X07527,1,"리틀레이디 → 엘더엘프[N] : AC+1, AP/HP+1",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,AC+1 별도 other 행으로 보존 예정
 X07527,2,"엘더엘프N -> 샤일에데스 : HP+2, HC+1",passive,상성 효과,,self,modify_stats,hp=+2,while_on_field,medium,HC+1 별도 other 행으로 보존 예정
-X07529,1,"라의분신 → 라[N] : C+1, HP+1.",passive,상성 카드 적용 시,,self,modify_stats,hp=+1,while_on_field,medium,C+1 별도 other 행으로 보존 예정
+X07529,1,HP+1,passive,상성 카드 적용 시,,self,modify_stats,hp=+1,while_on_field,medium,상성 효과의 HP 증가; C+1은 별도 행
 X07530,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 사용자 확정 규칙 적용
 X07530,2,소녀천사 → 아크엔젤[N] : AP/DP/HP+1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07531,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
