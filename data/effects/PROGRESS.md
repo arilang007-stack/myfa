@@ -3186,3 +3186,9 @@
 - Master 대조: high 신규 키 X07014-5 1건, 기존 Master 동일 키 충돌 21건. add_bonus_damage 대상 방향, 상성 방향·신뢰도, source_span/note, X07014 원자 분리로 인한 effect_no 변경이 포함됨. 자동 덮어쓰기 금지. Master 파일은 이번 수정에서 변경하지 않음.
 - 상세 근거: `data/effects/audit_X06981_X07080_recheck_20261209.md`.
 - 판정: X06981–X07080 재검수는 아직 미완료. AC/DC/HC/C 및 단독 퍼센트의 엔진 의미, other/unknown 비율, Master 충돌을 해결하기 전 X07081 이후 신규 분류를 시작하지 않음.
+
+
+## 사용자 확정 규칙 기록 보완 (2026-12-09)
+- `USER_CONFIRMED_RULES.md`에 AC/DC/HC/C 부가효과를 원문대로 독립 행으로 보존하라는 사용자 확인을 추가함.
+- 약어의 뜻·적용 대상·계산 방식은 확정되지 않았으므로 추측 금지. 현재 작업본의 관련 행은 low/other로 보존.
+- 화살표 상성의 실제 대상은 원문 sample_name 및 화살표 도착 카드 기준으로 재검토·수정했으며, Master 충돌은 자동 덮어쓰지 않음.
