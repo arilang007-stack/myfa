@@ -1,20 +1,18 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07741,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 야수,,opponent,add_bonus_damage,2,this_attack,high,
 X07741,2,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급 히어로,persistent,high,
-X07741,3,AC,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1,persistent,low,AC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07741,4,HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,HC=+1,persistent,low,HC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07741,5,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
-X07741,6,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2,persistent,low,AC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07741,7,HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,HC=+2,persistent,low,HC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07741,8,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
-X07741,9,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
-X07741,10,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,11,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,12,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,13,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,14,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,15,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07741,16,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,3,AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1;HC=+1,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07741,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07741,5,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2;HC=+2,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07741,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07741,7,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
+X07741,8,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,9,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,10,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,11,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,12,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,13,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,14,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
 X07742,1,갑판원A -> 해적단원A : AC+1,passive,상성: 갑판원A → 해적단원A,,self,other,AC=+1,n_turns:1,low,AC 의미와 계산 방식 미확정. 사용자 확정 규칙에 따라 원문 표기 보존.
 X07742,2,"해적단원A -> 갑판원A : AP+1, HP+2",passive,상성: 해적단원A → 갑판원A,,self,modify_stats,ap=+1;hp=+2,n_turns:1,medium,방향성 상성 효과.
 X07743,1,리시드 유닛은 소환시 트리오 상태를 무한턴 부여하여 소환됩니다,on_summon,,,self,apply_status,status=트리오,persistent,high,
@@ -29,21 +27,19 @@ X07746,3,적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy
 X07746,4,○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,○,enemy_field_unit_1,apply_status,status=망각,n_turns:1,medium,상태부여형 섀도우오라. ○ 소울 1개 비용.
 X07746,5,하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,○,enemy_field_unit_1,apply_status,status=하급행운,n_turns:1,medium,상태부여형 섀도우오라. ○ 소울 1개 비용.
 X07747,1,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급 히어로,persistent,high,
-X07747,2,AC,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1,persistent,low,AC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07747,3,HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,HC=+1,persistent,low,HC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07747,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
-X07747,5,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2,persistent,low,AC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07747,6,HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,HC=+2,persistent,low,HC 약어의 원문 수치만 별도 보존; 의미 미확정.
-X07747,7,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
-X07747,8,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
-X07747,9,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,10,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,11,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,12,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,13,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,14,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,15,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
-X07747,16,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,공격 시 자신의 AP 자체가 +2.
+X07747,2,AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1;HC=+1,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07747,3,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07747,4,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2;HC=+2,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07747,5,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07747,6,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
+X07747,7,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,8,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,9,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,10,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,11,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,12,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,13,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,14,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,공격 시 자신의 AP 자체가 +2.
 X07748,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+상대 유닛 HP,n_turns:1,medium,기존 Master의 동일 효과 선례를 따름. 흡수 대상은 파괴된 상대 유닛.
 X07748,2,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=망각,n_turns:3,high,
 X07748,3,일반공격 기술부여,passive,망각상태 보유,,self,grant_skill,skill=일반공격,n_turns:3,medium,망각상태의 기술 부여.
