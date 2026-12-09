@@ -8286,3 +8286,7 @@ X06663,2,/ ※ 적 필드 빈공간 수가 1이하면 / 적군 필드 빈공간 
 X06664,2,"최대 2까지 방체단계별 데미지 후 / , 아군 필드 맨 뒤에 행동불능인 / 트윙클포스 1을 생성.",activated,,,last_ally_field_unit,create_card,card=트윙클포스;count=1;destination=아군 필드 맨 뒤;status=행동불능,instant,high,맨 뒤 소환
 X06672,3,"핸드/필드 유닛 중에서 최고레벨 / 인 유닛1의 공방체에 ×C1 코인 / 을 영구 부여하고 ""에봉파항아리""",activated,앞선 대상 적 유닛,,slot_card,modify_level,level=1,permanent,high,
 X06673,3,아군 필드 유닛1보다 레벨이 높고 / 아이템을 미장착한 적 필드 유닛1 / 의 공방체에 ×C2 코인을 영구히,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,modify_level,level=1,permanent,high,
+X06684,2,상성카드 : 데몬의심장,activated,,,last_ally_field_unit,create_card,card=트윙클포스;destination=아군 필드 맨 뒤;status=행동불능,instant,high,
+X06692,3,/ 코인증여 : 코인 수 +2,activated,앞선 대상 적 유닛,,slot_card,modify_level,level=1,permanent,high,
+X06693,3,☆ 상성효과 : AP/HP+1.,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,modify_level,level=1,permanent,high,
+X06700,1,상성카드 : 고블린토템,passive,,,self,none,,,high,상성카드 정보만 있으며 상성효과 수치 없음
