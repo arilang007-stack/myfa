@@ -8282,3 +8282,7 @@ X06651,4,"★ 사소한실수 ●●● : 아군 필드 빛속성 유닛 전체�
 X06652,2,아 / 군 필드 최저레벨 암흑속성 유닛 / 1의 AP/HP를 2 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,대상·수치 명확
 X06656,3,각각 리크리에이트 공격 / 기술을 영구히 추가 부여한다.,activated,,,ally_field_unit_1,grant_skill,skill=리크리에이트 공격,permanent,high,영구 기술 부여
 X06658,2,아군 필드 유지비가 없는 빛속성,activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 필드 빛속성 유닛,permanent,high,영구 유지비 감소
+X06663,2,/ ※ 적 필드 빈공간 수가 1이하면 / 적군 필드 빈공간 +2로 적 전체 / 각각 방체단계별 데미지를 준 후 / 적 전체 DP -3 영구 감소.,activated,적 필드 빈공간 수≤1,,all_enemies,modify_stats,dp=-3,permanent,high,빈공간 수+2로 추가 피해를 준 후
+X06664,2,"최대 2까지 방체단계별 데미지 후 / , 아군 필드 맨 뒤에 행동불능인 / 트윙클포스 1을 생성.",activated,,,last_ally_field_unit,create_card,card=트윙클포스;count=1;destination=아군 필드 맨 뒤;status=행동불능,instant,high,맨 뒤 소환
+X06672,3,"핸드/필드 유닛 중에서 최고레벨 / 인 유닛1의 공방체에 ×C1 코인 / 을 영구 부여하고 ""에봉파항아리""",activated,앞선 대상 적 유닛,,slot_card,modify_level,level=1,permanent,high,
+X06673,3,아군 필드 유닛1보다 레벨이 높고 / 아이템을 미장착한 적 필드 유닛1 / 의 공방체에 ×C2 코인을 영구히,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,modify_level,level=1,permanent,high,
