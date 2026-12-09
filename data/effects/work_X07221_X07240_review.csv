@@ -56,12 +56,15 @@ X07235,1,적필드 유닛 1파괴시 자신에게 키스멧상태 2턴 추가 �
 X07235,2,율리아는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=키스멧,n_turns:3,high,키스멧 상태 규칙
 X07235,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,on_status_start,키스멧 상태; 남은 턴별 조건,,self,modify_stats,턴별 AP/DP/HP 증가 규칙은 X07230 note 참조,persistent,medium,키스멧 상태 설명
 X07236,1,"AP 1이상 공격시, 정령중 하나를 아이템으로 장착한다",on_attack,AP ≥ 1,,self,equip_card,card=용기의정령|지혜의정령|사랑의정령;selection=one,instant,medium,정령의도움; 세 정령 중 하나 선택 규칙 미확정
-X07236,2,0/=2/+1 기선제압,passive,,,equipped_unit,modify_stats,ap=0;dp=▲2;hp=+1,while_equipped,medium,용기의정령 장착 수치·기술
+X07236,2,0/=2/+1 기선제압,passive,,,equipped_unit,set_stats,ap=0;dp=2;hp=+1,while_equipped,medium,용기의정령 장착 수치·기술
 X07236,3,+1/0/+2 기술간파,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,medium,지혜의정령 장착 수치·기술
 X07236,4,0/0/+3 치료능력,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,medium,사랑의정령 장착 수치·기술
 X07236,5,용기의정령 : AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,용기의정령 → 전설의용
 X07236,6,지혜의정령 : DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,지혜의정령 → 전설의용
 X07236,7,사랑의정령 : HP+1,passive,,,self,modify_stats,hp=+1,while_on_field,medium,사랑의정령 → 전설의용
+X07236,8,기선제압,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,정령 아이템에 포함된 기술
+X07236,9,기술간파,passive,,,equipped_unit,grant_skill,skill=기술간파,while_equipped,medium,정령 아이템에 포함된 기술
+X07236,10,치료능력,passive,,,equipped_unit,grant_skill,skill=치료능력,while_equipped,medium,정령 아이템에 포함된 기술
 X07237,1,AP+2,passive,,,opponent,modify_stats,ap=+2,while_on_field,medium,반 → 불사의에브릭
 X07237,2,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,반 → 불사의에브릭
 X07237,3,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정
