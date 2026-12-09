@@ -1,0 +1,55 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06446,1,적 필드 카드와,activated,방어턴;아군 핸드/필드/소각장에 7속성 사호노볼 아이템 존재,,other,destroy,target=적 필드 카드 전체,instant,medium,필드 카드 전체 대상 전용 target enum 없음
+X06446,2,아군 / 소각장 카드를 모두 소멸시킨 후,activated,방어턴;아군 핸드/필드/소각장에 7속성 사호노볼 아이템 존재,,ally_discard_pile,destroy,target=아군 소각장 카드 전체,instant,high,
+X06446,3,"아군 필드 맨뒤에 ""프리즘드래곤"" / 유닛 1을 소환한다",activated,방어턴;아군 핸드/필드/소각장에 7속성 사호노볼 아이템 존재,,last_ally_field_unit,create_card,card=프리즘드래곤;count=1;position=last,instant,high,맨 뒤 소환
+X06447,1,적군 핸드 마법 전체는 각 속성의 / 기본형 마법으로 교체된다,activated,,,other,transform_card,"target=적군 핸드 마법 전체;mapping=암흑:라이프드레인,불:파이어월,물:눈보라,숲:함정,금속:백일몽,대지:모래지옥,빛:홀리힐,이벤트:마법눈덩이;exclude=무속성 마법",instant,medium,핸드 전체 마법 전용 target enum 없음; 무속성 이벤트는 이벤트 마법으로 취급
+X06448,1,"아군 필드 1,2레벨 유닛에게 3턴 / 간 하급 스트랭스 상태를 부여",activated,아군 필드 유닛 Lv1 또는 Lv2;중급/상급 스트랭스 상태가 이미 있으면 제외,,all_allies,apply_status,status=하급 스트랭스;filter=Lv1-2,n_turns:3,high,"상태 정의: AP+1, HP+1"
+X06449,1,"아군 적군 핸드 / 필드에 저주과 / 타입인 카드가 3이상 존재하면, / 적 필드 유 / 닛 전체의 AP, DP를 각 / 각 0으로 변경하고",activated,아군/적군 핸드·필드 저주과 타입 카드 합계≥3,,all_enemies,set_stats,ap=0;dp=0;targets=적 필드 유닛 전체,n_turns:1,medium,AP/DP에 ★ 또는 ▲ 기호가 있으면 변경 불가
+X06449,2,HP를 4감소시 / 킨 후,activated,아군/적군 핸드·필드 저주과 타입 카드 합계≥3,,all_enemies,modify_stats,hp=-4;targets=적 필드 유닛 전체,n_turns:1,high,
+X06449,3,"아군 핸드 아이템미장착 유 / 닛 1에게 ""저주과""아이템을 장착",activated,아군/적군 핸드·필드 저주과 타입 카드 합계≥3,,ally_hand_unit_one,equip_rule,item=저주과,while_equipped,high,
+X06450,1,아군 핸드 / 필드에 위치한 스켈 / 톤 종족 유닛 수 합만큼 적 필드 / 유닛 1의 AP/HP를 감소시킨 후,activated,,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드+필드 스켈톤 종족 유닛 수);hp=-(동일 수),n_turns:1,high,
+X06450,2,"아군 소각장에 ""스켈톤스크림""이 / 존재하면 ""스켈톤스크림""을 모두 / 삭제한 후",activated,"아군 소각장에 ""스켈톤스크림"" 존재",,ally_discard_pile,discard_card,card=스켈톤스크림;count=all,instant,high,
+X06450,3,"삭제 수만큼 아군 핸 / 드 빈공간에 ""블러디스크림""을 / 최대 2개 까지 재생성한다",activated,"아군 소각장에 ""스켈톤스크림"" 존재;아군 핸드 빈공간 존재",,ally_hand_card_one,create_card,"card=블러디스크림;count=min(삭제한 스켈톤스크림 수,2)",instant,high,
+X06451,1,아군 필드 돌연변이 상태가 없는 / 뮤턴트 종족 유닛 전체에게 돌연 / 변이 상태를 2턴간 부여하고,activated,,,all_allies,apply_status,status=돌연변이;filter=뮤턴트 종족;exclude=이미 돌연변이 상태,n_turns:2,high,"상태 정의: 유지턴×2만큼 공체 증가, 상태 해제 시 AP-2/DP-2"
+X06451,2,"아군 소각장 맨위에 ""청홍의불꽃"" / 과",activated,,,ally_discard_pile,create_card,card=청홍의불꽃;count=1;position=top,instant,high,
+X06451,3,"""괴력발산""을 1씩 생성한다",activated,,,ally_discard_pile,create_card,card=괴력발산;count=1;position=top,instant,high,
+X06452,1,"아군 핸드에 위치한 화염광분 타 / 입인 카드 1의 레벨×2(최대8)만 / 큼 적 필드 유닛 1,2,3에게 각각 / HP 데미지를 주고",activated,아군 핸드 화염광분 타입 카드1 존재,,all_enemies,deal_damage,"damage=min(카드 레벨×2,8);method=HP;targets=적 필드 유닛1,2,3",instant,medium,화염광분 카드 종류는 원문 규칙설명 목록 참조
+X06452,2,아군 핸드에 / 위치한 화염타입 카드 1을,activated,아군 핸드 화염타입 카드1 존재,,ally_hand_card_one,transform_card,to=폭탄화살;target=아군 핸드 화염타입 카드1,instant,high,
+X06453,1,"아군 필드 머메이드 종족 유닛 전 / 체 레벨합과 적 필드 유닛 1의 레 / 벨의 차이만큼 적 필드 유닛 1,2 / 에게 각각 방체 단계별 데미지를 / (최대6) 준 후",activated,아군 필드 머메이드 종족 유닛 1개 이상,,all_enemies,deal_damage,"damage=차이(아군 머메이드 레벨합-적 필드 유닛1 레벨);max=6;method=방체 단계별;targets=적 필드 유닛1,2",instant,low,원문은 차이의 부호/절댓값을 명시하지 않음
+X06453,2,"적 핸드 유닛 1,2 / 에게 참상태를 2턴간 부여한다",activated,아군 필드 머메이드 종족 유닛 1개 이상,,other,apply_status,"status=참;targets=적 핸드 유닛1,2",n_turns:2,medium,핸드에 부여된 참상태는 소환 후 다음 소울코스트시 발동; 상태는 턴 일의 자리 수만큼 AP 감소
+X06454,1,"아군 필드 마린 종족 유닛 1에게 / ""거대문어발"" 아이템을 장착시켜",activated,아군 필드 마린 종족 유닛 1개 이상,,ally_field_unit_1,equip_rule,item=거대문어발,while_equipped,high,
+X06454,2,아군 핸드 빈공간으로 이동시킨후,activated,아군 필드 마린 종족 유닛 1개 이상;아군 핸드 빈공간 존재,,ally_hand_card_one,move_card,card=거대문어발;destination=아군 핸드 빈공간,instant,medium,장착 직후 이동 대상은 아이템 카드로 해석
+X06454,3,"아군 필드 맨 뒤에 스피시즈상태 / 가 무한턴 부여된 ""시옥토퍼스"" / 유닛 1을 소환한다",activated,아군 필드 마린 종족 유닛 1개 이상,,last_ally_field_unit,create_card,card=시옥토퍼스;count=1;position=last,instant,high,맨 뒤 소환
+X06454,4,스피시즈상태 / 가 무한턴 부여된,activated,시옥토퍼스 소환,,last_ally_field_unit,apply_status,status=스피시즈,persistent,high,무한턴 명시
+X06455,1,"적 필드 유닛 1,2에게 각각 아군 / 필드 레인져 소속인 유닛 수만큼 / 각각 HP 데미지 후",activated,,,all_enemies,deal_damage,"damage=아군 필드 레인져 소속 유닛 수;method=HP;targets=적 필드 유닛1,2",instant,high,
+X06455,2,DP=0 변경,activated,,,all_enemies,set_stats,"dp=0;targets=적 필드 유닛1,2",n_turns:1,high,
+X06455,3,"아군 남은 무소울이 3 / 이상이면 추가로 아군 백필드 ""가 / 을의물든숲"" 지형 수만큼 적 필드 / 유닛 3에게 HP 데미지(최대5)",activated,아군 남은 무소울≥3,,enemy_field_unit_3,deal_damage,"damage=min(아군 백필드 가을의물든숲 지형 수,5);method=HP",instant,high,대상은 적 필드 유닛3
+X06456,1,아군 필드 엘프 종족인 유닛 전체,activated,,,all_allies,apply_status,status=엘븐송;filter=아군 필드 엘프 종족,n_turns:2,medium,"상태 정의: 엘프 유닛은 유지턴만큼 공체 증가, 비엘프는 공체 감소"
+X06456,2,"적 필드 유닛 1,2에게 각각 엘 / 븐송 상태를 2턴간 부여한 후",activated,,,other,apply_status,"status=엘븐송;targets=적 필드 유닛1,2",n_turns:2,medium,
+X06456,3,"아군 소각장 맨위에 ""이방인포획"" / 과",activated,,,ally_discard_pile,create_card,card=이방인포획;count=1;position=top,instant,high,
+X06456,4,"""엘프의고향""을 1씩 생성한다",activated,,,ally_discard_pile,create_card,card=엘프의고향;count=1;position=top,instant,high,
+X06456,5,아군 핸드 슬롯 카드 1 / 이 엘프종족 마법이면,activated,아군 핸드 슬롯 카드1이 엘프 종족 마법,,ally_hand_card_one,transform_card,to=나뭇잎모자;target=아군 핸드 슬롯 카드1,instant,medium,
+X06456,6,상태 부여턴 수 +1,activated,아군 핸드 슬롯 카드1이 엘프 종족 마법,,other,other,effect=엘븐송 상태 지속기간 +1턴,instant,medium,상태 지속기간 변경 전용 operation 없음
+X06457,1,아군 핸드 / 필드 칭고르 소속 유 / 닛 수만큼 아군 필드 칭고르 소속 / 유닛 전체의 HP를 상승시킨 후,activated,,,all_allies,modify_stats,hp=+(아군 핸드+필드 칭고르 소속 유닛 수);filter=칭고르,n_turns:1,high,
+X06457,2,각각 광분공격기술을 부여한다,activated,,,all_allies,grant_skill,skill=광분공격;filter=아군 필드 칭고르 소속 유닛,n_turns:1,high,
+X06457,3,발동후 아군 핸드 슬롯 카드 1 / 을,activated,,,ally_hand_card_one,transform_card,to=용병단진격;target=아군 핸드 슬롯 카드1,instant,high,핸드 슬롯1이 비어 있으면 교체하지 않음
+X06458,1,아군 필드의 아이템미장착 브로커 / 소속 유닛 1에게,activated,아군 필드 브로커 소속 유닛 존재,,ally_field_unit_1,equip_rule,item=1만SP;filter=브로커 소속;아이템 미장착,while_equipped,high,
+X06458,2,장착 유닛의 레벨 이하인 / 적 필드 유닛에게 각각 적 핸드 / 카드 +1만큼 HP 데미지를 준다,activated,적 필드 유닛 레벨≤장착 유닛 레벨,,all_enemies,deal_damage,damage=적 핸드 카드 수+1;method=HP;filter=레벨 조건 만족,instant,medium,
+X06459,1,아군 필드 자이언트 종족 유닛 전 / 체의 AP를 4 증가시키고,activated,,,all_allies,modify_stats,ap=+4;filter=자이언트 종족,n_turns:1,high,
+X06459,2,"아군 필 / 드 자이언트 종족 유닛 수x2만큼 / (최대6) 적 필드 유닛 1,2에게 각 / 각 방체 단계별 데미지를 준다",activated,,,all_enemies,deal_damage,"damage=min(아군 필드 자이언트 유닛 수×2,6);method=방체 단계별;targets=적 필드 유닛1,2",instant,high,
+X06460,1,적 소각장에 위치한 맨 위 마법을 / 아군 필드 다음 위치에 이동시킨 / 후,activated,적 소각장 맨 위 마법 존재,,next_ally_field_unit,move_card,card=적 소각장 맨 위 마법1;destination=아군 필드 다음 위치,instant,high,다음 위치
+X06460,2,이동한 마법의 레벨만큼 아군 / 필드 놀 종족 유닛 전체의 코인 / 수,activated,적 소각장 맨 위 마법 이동 성공,,all_allies,modify_coin,coin=+이동한 마법 레벨;filter=놀 종족,n_turns:1,high,
+X06460,3,AP/HP를 각각 증가시킨다,activated,적 소각장 맨 위 마법 이동 성공,,all_allies,modify_stats,ap=+이동한 마법 레벨;hp=+이동한 마법 레벨;filter=놀 종족,n_turns:1,high,
+X06460,4,이동한 적 소각장 마법 1에 / 종소속이 있을 시 증가 수치 +1,activated,이동한 마법에 종 소속 존재,,all_allies,modify_stats,ap=+1;hp=+1;coin=+1;filter=놀 종족;additional_bonus=true,n_turns:1,medium,앞의 능력치 및 코인 증가량에 +1 추가
+X06461,1,아군 필드 프리스트 소속 유닛 전 / 체의 HP 합 수치만큼 적 필드 유 / 닛 1부터 공방체 단계별 데미지를 / (최대30) 준 후,activated,,,all_enemies,deal_damage,damage=아군 필드 프리스트 소속 유닛 HP 합;max=30;method=공방체 단계별;target_start=적 필드 유닛1부터,instant,medium,적 필드 앞쪽부터 연속 적용인지 분할 적용인지 불명확
+X06461,2,"적 덱 맨 위에 / NCS소울인 ""바이블"" 1을 생성",activated,,,enemy_player,create_card,card=바이블;count=1;destination=적 덱 맨 위;soul=NCS,instant,high,
+X06462,1,"아군 필드 AP4 이하인 엔젤 종족 / 유닛 1,2에게 ""천사의하프""를 장 / 착시키고",activated,아군 필드 AP≤4인 엔젤 종족 유닛,,all_allies,equip_rule,"item=천사의하프;targets=아군 필드 엔젤 유닛1,2",while_equipped,high,
+X06462,2,아군 필드 엔젤종족 유 / 닛 전체에게 하급강화,activated,,,all_allies,apply_status,status=하급강화;filter=엔젤 종족,n_turns:2,high,아이템을 장착하지 않아도 상태는 부여
+X06462,3,중급생명 / 회복,activated,,,all_allies,apply_status,status=중급생명회복;filter=엔젤 종족,n_turns:2,high,HP+2
+X06462,4,중급행운 상태를 각각 2턴 / 간 부여한다,activated,,,all_allies,apply_status,status=중급행운;filter=엔젤 종족,n_turns:2,high,코인 확률 +30%
+X06463,1,"공격턴 발동시, 아군 필드 유닛 / 전체에게 하급강화상태 2턴 부여",activated,공격턴,,all_allies,apply_status,status=하급강화,n_turns:2,high,하급강화: AP+2
+X06463,2,"방어턴 발동시, 적 필드 유닛 전 / 체에게 솔생성 공격기술 부여 후",activated,방어턴,,all_enemies,grant_skill,skill=솔생성,n_turns:1,high,AP 1 이상 공격 시 자신의 속성 소울 1개를 다음 턴에 추가
+X06463,3,아군 필드 유닛 1의 HP 4 증가,activated,방어턴,,ally_field_unit_1,modify_stats,hp=+4,n_turns:1,high,
+X06464,1,"아군 핸드 빈공간에 무속성 NCS / 소울의 ""꽃다발"" 아이템 1을 생성 / 한후",activated,아군 핸드 빈공간 존재,,ally_hand_card_one,create_card,card=꽃다발;count=1;soul=NCS,instant,high,무속성 NCS소울
+X06464,2,"아군 필드 다음 위치에 / ""플레임댄서""1을 소환한다",activated,,,next_ally_field_unit,create_card,card=플레임댄서;count=1;position=next,instant,high,다음 위치 소환
+X06465,1,아군 필드 / 다음 위치에 카드 1을 소환한다.,activated,아군 덱 수 구간별 조건,,next_ally_field_unit,create_card,count=1;mapping=덱40이상:풋풋한사랑;덱30-39:어버이은혜;덱20-29:휴일의길단;덱10-19:행복한기억;덱10미만:살리만선생님;position=next,instant,medium,효과문 임계값 400/300/200/100과 능력 규칙설명 40/30/20/10이 상이; 능력 규칙설명 기준을 잠정 기록
