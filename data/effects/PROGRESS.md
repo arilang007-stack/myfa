@@ -3411,3 +3411,10 @@
 - 원문 X07641–X07660 유닛 20/20 확인. 작업본 `data/effects/work_X07641_X07660_review.csv`: 64행, high 49 / medium 15 / low 0.
 - 필수 8개 검사 통과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 오류 0; other/unknown 0/64.
 - 상세 감사: `data/effects/audit_X07641_X07660_round1.md`. Master 미통합. 다음 내부 구간 X07661–X07680.
+
+
+## X07661–X07680 신규 분류 1차 작업 (2026-12-09)
+- 원문 X07661–X07680 유닛 20/20 확인. 작업본 `data/effects/work_X07661_X07680_review.csv`: 36행, high 32 / medium 2 / low 2.
+- 필수 8개 검사 통과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 중복 span 0; 고유 키 중복 0; effect_no 연속성 오류 0; other/unknown 1/36=2.78%.
+- 상세 감사: `data/effects/audit_X07661_X07680_round1.md`. Master 미통합.
+- X07581–X07680 100/100 IDs 1차 분류 완료. 다음 단계는 100-ID 전체 의미 재검수, 8개 필수 검사 재실행, Master 대조·통합 및 재조회.
