@@ -176,3 +176,14 @@
 - Master 대조 전 9,670행/4,062 IDs. 기존 Master와 고유 키 겹침 0, 충돌 0, 작업본 내부 중복 키 0.
 - 통합 후 Master 9,820행/4,138 IDs. GitHub 재조회 SHA 83d65e0dc1e04f8dd8303501396f8b8421e65e93; 추가 high 150행 누락 0·필드 불일치 0·Master 전체 12열 오류 0·고유 키 중복 0.
 - high 후보 operation=other/unknown 0. 개별 work CSV 5개, 개별 audit 5개, 통합 감사 audit_X07881_X07980_master_integration_20261209.md 보존. main 변경 없음.
+
+
+## X07981–X08080 High 통합 (2026-12-09)
+- 승인 범위 X07981–X08080: 100 IDs, 원문 카드 종류 유닛 100/100.
+- 5개 작업본: 453행 / 100 IDs. 신뢰도 high 337행(97 IDs), medium 86행, low 30행. other/unknown 35/453=7.73%.
+- Master 통합 전 9,820행 / 4,138 IDs. 작업본 내부 effect_id+effect_no 중복 0, Master와 high 키 충돌 0, high 내부 중복 0, header mismatch 0, 원문 source_span 오류 0.
+- 8개 검사 집계: 헤더/12열 453/453; ID 100/100·누락/범위 밖 0; trigger/target/operation enum 오류 0; duration 오류/공란 0; source_span 원문 불일치 0; 동일 ID source_span 중복 0; 고유 키 중복/충돌 0; other/unknown 35/453=7.73%; 원문 외 효과 생성 0.
+- High 중 operation=other/unknown 0. 정책대로 high 337행만 Master에 추가. medium/low 116행은 작업 CSV에 보존하고 Master에는 넣지 않음.
+- 통합 후 Master 10157행 / 4235 IDs. 새 high 337행 누락 0, 필드 불일치 0; Master 전체 12열 오류 0, 고유 키 중복 0.
+- Master blob SHA 4ec4011e8b65081ac7e93c95dbf9f5f367880fa1; 통합 commit 975bb7550604f215b60c6a4fb61a45706f01114d. main은 수정하지 않음.
+- 상세 감사 파일: audit_X07981_X08080_master_integration_20261209.md. 작업 CSV 및 개별 감사 파일 보존.
