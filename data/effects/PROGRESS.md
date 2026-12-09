@@ -3219,3 +3219,11 @@
 - 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; other/unknown 3/35.
 - 상세 감사: `data/effects/audit_X07101_X07120_round1.md`.
 - Master 반영은 100-ID 전체 분류 후 high만 대조·통합 예정. 다음 내부 작업 X07121.
+
+
+## X07121–X07140 신규 분류 1차 작업 (2026-12-09)
+- 승인 범위 X07081–X07180 중 세 번째 내부 단위 X07121–X07140 20/20 ID 분류.
+- 작업본 `data/effects/work_X07121_X07140_review.csv`: 40행, high 16, medium 17, low 7.
+- 필수 검사: 12열 통과; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 불일치 0; 전체 원문 복사 0; 동일 ID span 중복 0; 고유 키 중복 0; other/unknown 1/40.
+- 상세 감사: `data/effects/audit_X07121_X07140_round1.md`.
+- Master는 100-ID 전체 분류 후 검수·통합. 다음 내부 작업 X07141.
