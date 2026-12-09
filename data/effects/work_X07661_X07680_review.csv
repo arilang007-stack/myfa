@@ -1,0 +1,38 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07661,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,damage=+1,this_attack,high,
+X07661,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07661,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
+X07662,1,"상대에게 공격시 자신의 AP에 DP를 더해 공격.",on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
+X07662,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07662,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
+X07663,1,"AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.",on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,
+X07663,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07663,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
+X07664,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07665,1,"공격시, 적에게 데미지를 주지 못한 경우 상대 유닛은 영구히 일반공격, 일반방어 기술로 변경",on_attack,상대에게 데미지를 주지 못함,,opponent,replace_skill,skill=일반공격;일반방어,permanent,medium,
+X07665,2,"특수능력 보유 유닛의 공격과 방어 특수능력을 상대 유닛의 보유 특수능력으로 변경",on_attack,상대에게 데미지를 주지 못함; 특수능력 보유 유닛,,opponent,other,상대 유닛의 공격·방어 특수능력을 변경,permanent,low,변경 대상이 누구의 특수능력인지 및 복수 기술의 교체 규칙이 불명확
+X07665,3,"상대가 방어특수능력만 보유하고 있을 경우(ex:격노)에는 혼령흡수 공격기술은 유지된채 방어특수능력만 추가됩니다(ex:혼령흡수/격노)",on_attack,상대가 방어특수능력만 보유,,opponent,grant_skill,상대 방어특수능력 유지 및 혼령흡수 공격기술 추가,permanent,medium,방어특수능력만 보유한 예외
+X07666,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07667,1,"자신 파괴 시, 자신 레벨 이하인 아군 필드 유닛 전체 광폭화 상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨 ≤ 자신 레벨,,all_allies,apply_status,status=광폭화,n_turns:2,high,
+X07668,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07669,1,"자신파괴시, 아군필드 다음위치에 모두 물 유소울인 풍생수1 소환.",on_destroy,,,next_ally_field_unit,create_card,card=풍생수1;소환 소울=물 유소울 전부,instant,high,다음 위치에 소환
+X07669,2,"적군필드 다음위치에 모두 무소울인 풍생수1 소환",on_destroy,,,next_enemy_field_unit,create_card,card=풍생수1;소환 소울=무소울 전부,instant,high,다음 위치에 소환
+X07670,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07671,1,"자신파괴시, 아군 백필드 지형이 적 백필드 지형보다 적다면,",on_destroy,아군 백필드 지형 수 < 적 백필드 지형 수,,enemy_backfield_terrain,destroy,count=1,instant,medium,조건 충족 시 후속 지형 파괴·생성
+X07671,2,"적 백필드 지형1 파괴 후",on_destroy,아군 백필드 지형 수 < 적 백필드 지형 수,,enemy_backfield_terrain,destroy,count=1,instant,high,
+X07671,3,"아군 백필드 빈공간1에 넝쿨숲 생성.",on_destroy,아군 백필드 지형 수 < 적 백필드 지형 수,,ally_empty_slot,create_card,card=넝쿨숲,instant,high,
+X07672,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07673,1,"적1 파괴시, 자신의 코인 수 1이 영구히 증가한다.",on_kill,적 1 파괴,,own_player,modify_coin,coin=+1,permanent,high,
+X07674,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07675,1,"자신 파괴시, 자신 레벨 이하인 아군 필드 유닛전체 훈련상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨 ≤ 자신 레벨,,all_allies,apply_status,status=훈련,n_turns:2,high,
+X07676,1,"랭크가 있는 카드입니다.",passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07677,1,"AP1 이상 공격시, 공격받은 적 유닛의 킬 수 만큼 행동가능한 다음 위치 유닛의 공방체 각각 감소.",on_attack,AP ≥ 1; 공격받은 적 유닛의 킬 수 기준,,other,modify_stats,ap/dp/hp=-공격받은 적 유닛 킬 수,n_turns:1,low,다음 위치 유닛이 아군인지 적군인지 원문만으로 특정되지 않음
+X07678,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07678,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07678,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
+X07679,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,DP에 막히면 효과 무효
+X07679,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07679,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
+X07680,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
+X07680,2,"해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07680,3,"하급행운상태 : 코인 확률 20% 증가",passive,status=하급행운,,self,modify_coin,coin_probability=+20%,n_turns:3,high,
