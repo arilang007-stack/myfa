@@ -3784,3 +3784,13 @@
 - 8개 검사: 헤더/12열 96/96; ID 20/20; enum 오류 0; duration 오류/공란 0; source_span 불일치 0; 동일 ID 중복 span/순번 오류 0; other/unknown 9/96=9.38%; 원문 외 효과 0.
 - 신뢰도 high 43, medium 44, low 9. Master 미통합. main 수정 없음.
 - X08081–X08180 전체 100-ID 범위의 5개 청크(X08081–X08100, X08101–X08120, X08121–X08140, X08141–X08160, X08161–X08180) 1차 의미 재검수 완료. 다음 단계: 전체 100-ID 범위 Master 대조 및 high 행 통합.
+
+
+## X08081–X08180 전체 재검수 및 High Master 통합 완료 (2026-12-10)
+- 100 IDs / 5개 청크의 최종 결과 410행 전체를 취합했다. 신뢰도 high 165행(81 IDs), medium 221행, low 24행. other/unknown 19/410=4.63%.
+- 청크별 8개 필수 검사와 원문 의미 재검수 완료. source_span 불일치, enum, duration, 누락 ID, 중복 키, effect_no 순번 오류 없음.
+- Master 통합 전 10,157행 / 4,235 IDs. high 165행을 effect_id+effect_no로 대조했으며 기존 키 충돌·동일 행·후보 내부 중복 0. high 중 other/unknown 0.
+- 정책대로 high 165행만 Master에 통합. medium 221행 및 low 24행은 각 작업 CSV에 보존하고 Master에는 미통합.
+- 통합 후 Master 10,322행 / 4,316 IDs. GitHub 재조회: high 행 누락 0, 필드 불일치 0, 전체 12열 오류 0, 고유 키 중복 0.
+- 상세 감사: audit_X08081_X08180_master_integration_20261210.md. Master SHA 3cd3f50d4ddd8d7f9d108263fdfd515d6ea325aa.
+- main 읽기 전용 유지. 다음 시작 ID X08181이며, 다음 범위는 새 사용자 승인 후 진행.
