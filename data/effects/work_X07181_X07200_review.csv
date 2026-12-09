@@ -1,6 +1,6 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07181,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은 종족 아군 유닛 수,this_attack,medium,트라이브어택; 띄어쓰기 분리된 '추 가데미지'는 추가데미지로 해석
-X07181,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라; 자신을 제외한 같은 종족 아군 유닛 대상
+X07181,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라; 자신을 제외한 같은 종족 아군 유닛 대상
 X07182,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=같은 종족 아군 유닛 수,this_attack,medium,트라이브어택
 X07182,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라; 자신을 제외한 같은 종족 아군 유닛 대상
 X07183,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격은 AP 자체 변경이 아닌 추가 데미지
