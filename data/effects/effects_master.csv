@@ -7821,3 +7821,14 @@ X06335,3, 후 적 핸드필드 / 유닛 전체의 기술을 일반공격으로 /
 X06340,1,"아군 백필드 ""용궁"" 지형 수 절반 / (내림)만큼 아군 필드 유닛 전체 / 의",activated,,,all_allies,modify_stats,"ap=+min(4,floor(아군 백필드 용궁 수/2));hp=동일 증가",n_turns:1,high,
 X06340,2," AP/HP를 증가시킨 후(최대4) / 아군 백필드 ""용궁""이 1이상이면 / 아군 다음턴",activated,아군 백필드 용궁≥1,,own_player,generate_soul,water_soul=+2;timing=다음 턴 생성량,instant,high,
 X06340,3," 생성 물소울 2 증가. / ""용궁""이 2이상이면 추가로 아군 / LP를 1 증가시킨다.",activated,아군 백필드 용궁≥2,,own_player,modify_life,life=+1,instant,high,
+X06342,1,"아군 백필드 ""고성"" 지형 수만큼 / (최대 4)의 적 필드 유닛의 기술 / 을 일반공격기술로 변경하고,",activated,,,all_enemies,replace_skill,"skill=일반공격;count=min(4,아군 백필드 고성 지형 수);target=적 필드 유닛",n_turns:1,high,
+X06342,2," / 아군 필드 금속속성 유닛 1,2의 / AP/HP를 아군 백필드 ""고성"" / 지형 수만큼 증가시킨다.",activated,,,ally_field_unit_1,modify_stats,"ap=+아군 백필드 고성 지형 수;hp=동일 증가;targets=아군 금속속성 유닛1,2",n_turns:1,high,
+X06343,1,"코인증여상태 1턴 부여된 ""지령"" / 을 아군핸드 빈공간수 절반(올림 / )만큼 아군",activated,,,next_ally_field_unit,create_card,card=지령;count=ceil(아군 핸드 빈공간 수/2);position=next,instant,high,
+X06343,2, 필드 다음 위치 소환. / ※ 발동시 아군 핸드 또는 필드에 / 이름 수가 1인,activated,,,next_ally_field_unit,apply_status,status=코인증여;targets=소환된 지령,n_turns:1,high,코인 수 +2
+X06343,3," 유닛이 존재하면, / 아군 핸드 빈공간에 ""놈"" 유닛 1 / 을 추가로 생성한다.",activated,아군 핸드/필드에 이름 글자 수 1인 유닛 존재,,ally_hand_all,create_card,card=놈;count=1;destination=아군 핸드 빈공간,instant,high,
+X06347,1,아군 필드 화염공격기술 유닛 수 / 만큼 화염공격기술이고 AP가 영 /,activated,,,next_ally_field_unit,create_card,card=파이어래빗;count=아군 필드 화염공격기술 유닛 수;skill=화염공격;ap_bonus=+3;position=next,instant,high,
+X06347,2," 구히 3 증가한 ""파이어래빗""을 아 / 군 필드 다음 위치에 소환하고,",activated,,,next_ally_field_unit,modify_stats,ap=+3;filter=첫 번째 생성된 파이어래빗,permanent,high,
+X06347,3, / 아군 필드 광분공격기술 유닛 수 / 만큼 광분공격기술이고 HP가 영,activated,,,next_ally_field_unit,create_card,card=파이어래빗;count=아군 필드 광분공격기술 유닛 수;skill=광분공격;hp_bonus=+1;position=next,instant,high,
+X06347,4," / 구히 1 증가한 ""파이어래빗""을 아 / 군 필드 다음 위치에 소환한다.",activated,,,next_ally_field_unit,modify_stats,hp=+1;filter=두 번째 생성된 파이어래빗,permanent,high,
+X06356,1,"아군 필드 놀 종족 유닛 수×2만 / 큼 적 필드 유닛 1, 2에게 각각 / HP 데미지를",activated,,,enemy_field_unit_1,deal_damage,"hp=아군 필드 놀 종족 유닛 수×2;targets=적 필드 유닛1,2",instant,high,
+X06356,2," 준 후 아군 필드 놀 / 종족 유닛 1, 2,3 에게 코인증여 / 상태를 2턴간 부여한다.",activated,,,ally_field_unit_1,apply_status,"status=코인증여;targets=아군 필드 놀 종족 유닛1,2,3",n_turns:2,high,코인 수 +2
