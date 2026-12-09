@@ -8418,3 +8418,28 @@ X06859,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_at
 X06859,2,"바로네스 → 영주N : AP/HP+2, AC+2,",passive,상성카드=영주N,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,바로네스 방향 상성효과
 X06860,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1;상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,장거리공격
 X06860,2,AP+1.,passive,상성카드=둘째왕자,,self,modify_stats,ap=+1,while_on_field,high,상성효과
+X06861,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06861,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06862,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격
+X06862,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06863,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,opponent,ignore_dp,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06863,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06864,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06865,1,소환시 포비든파워 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06866,1,"AP 1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,주문봉쇄
+X06866,2,레인유즐러 → 냉기의정령 : AP/HP+1,passive,상성카드=냉기의정령,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,레인유즐러 방향 상성효과
+X06867,1,대지의뿌리(AP+1),passive,상성카드=대지의뿌리,,self,modify_stats,ap=+1,while_on_field,high,상성카드 효과
+X06868,1,상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1;상대에게 데미지를 줌,,self,no_counterattack,,this_attack,high,장거리공격
+X06871,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≥자신 레벨,,opponent,add_bonus_damage,value=1,this_attack,high,용맹공격
+X06872,1,"AP1 이상으로 공격시 상대가 장비능력이면 상대는 AP,DP=0",on_attack,AP≥1;상대가 장비능력,,opponent,set_stats,ap=0;dp=0,this_attack,high,무기봉쇄
+X06872,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=포비든파워,persistent,high,소환 시 무한턴 상태 부여
+X06873,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,this_attack,high,혼란공격
+X06873,2,AP+1,passive,상성카드=데몬플레이트,,self,modify_stats,ap=+1,while_on_field,high,상성효과
+X06873,3,코인률-10%,passive,상성카드=데몬플레이트,,self,modify_coin,coin_rate=-10%,while_on_field,high,상성효과
+X06875,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,,opponent,replace_skill,skill=일반기술,this_attack,high,기술봉쇄
+X06875,2,세르베니아 → 탈출한암살자 : AP/HP+2,passive,상성카드=탈출한암살자,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,세르베니아 방향 상성효과
+X06876,1,AP1 이상으로 공격시 적군 다음 유닛 HP-1,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X06877,1,AP1 이상으로 공격시 AP 1 감소후,on_attack,AP≥1,,self,modify_stats,ap=-1,this_attack,high,연속공격; 공격력 계산 전 AP 1 감소
+X06877,2,x2 의 AP로 공격한다,on_attack,AP≥1;앞선 AP 감소 처리 후,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,연속공격
+X06878,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1;상대가 마법 유닛,,opponent,set_stats,ap=0;dp=0,this_attack,high,주문봉쇄
+X06879,1,"데스유니콘 → 블랙유니콘N : AP/HP+3,",passive,상성카드=블랙유니콘N,,self,modify_stats,ap=+3;hp=+3,while_on_field,high,데스유니콘 방향 상성효과
