@@ -1,0 +1,73 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06641,1,"아군 필드 숲속성 유닛 수만큼인 / 적 필드 유닛의 유소울을 각각 숲 / 유소울로 영구 변경한 후,",activated,아군 필드 숲속성 유닛 수만큼,,all_enemies,convert_soul,from=각 대상 유소울;to=숲 유소울,permanent,medium,변경 대상 수는 아군 필드 숲속성 유닛 수
+X06641,2,대상인 / 적 필드 유닛에게 각각 자신의 변 / 경 유소울 수만큼인 턴수의 상급 / 중독 상태를 부여한다.,activated,1번 효과로 유소울이 변경된 적 필드 유닛,,all_enemies,apply_status,"status=상급중독;duration_turns=min(변경 유소울 수,4)",n_turns:1,medium,"대상별 동적 지속턴, 최대 4턴. duration 필드 표현 한계로 산식 보존"
+X06642,1,"아군/적군 핸드/소각장 아이템 수 / 절반(올림)만큼 아군 필드유닛 전 / 체의 공체 증가 후,",activated,아군/적군 핸드/소각장 아이템 수 절반(올림),,all_allies,modify_stats,ap=+(아이템 수 절반 올림);hp=동일,n_turns:1,medium,동적 수치. 공체는 AP/HP
+X06642,2,적 필드 아이 / 템 전체를 아군 핸드에 금속 유소 / 울로 이동시키고 아이템 레벨만큼 / 장착유닛의 공방체를 감소시킨다.,activated,,,other,move_card,cards=적 필드 아이템 전체;destination=아군 핸드;cost=금속 유소울,instant,medium,적 필드 아이템 대상 enum 부재
+X06642,3,"※ 적 필드 유닛의 장착 아이템이 아군 핸드로 이동하지 않아도, 해당 아이템 레벨만큼 장착유닛의 공방체 감소 효과는 발동합니다.",activated,적 필드 아이템 전체,,equipped_unit,modify_stats,ap=-장착 아이템 레벨;dp=-장착 아이템 레벨;hp=-장착 아이템 레벨,n_turns:1,medium,이동 실패 여부와 무관하게 감소 발동. 각 장착 유닛별
+X06643,1,아군 핸드/소각장 전체의 대지속 / 성 지형 수 절반(올림)의 수치로 / 각각 아군 백필드 대지속성 지형 / 수 1/3(내림)만큼인 적 필드 유닛 / AP/DP/HP를 영구히 감소시키고 / 중급열사 상태를 1턴간 부여한다.,activated,아군 핸드/소각장 대지속성 지형 수 절반(올림),,all_enemies,modify_stats,ap/dp/hp 감소량=백필드 대지 지형 수 1/3 내림,permanent,low,대상 수·감소량이 연동된 복합 산식
+X06643,2,중급열사 상태를 1턴간 부여한다.,activated,앞선 효과 대상 적 필드 유닛,,all_enemies,apply_status,status=중급열사,n_turns:1,high,상태명과 1턴 명시
+X06644,1,"적 필드 유닛 전체의 킬수를 아군 / 핸드 빈공간수 절반(올림)만큼 증 / 가시킨 후,",activated,아군 핸드 빈공간수 절반(올림),,all_enemies,other,kill=+(아군 핸드 빈공간 수 절반 올림),instant,low,킬수 증감 전용 operation 없음
+X06644,2,"마주보는 아군적군 필 / 드 유닛을 각각 비교하며 속성이 / [다르면] 천벌상태 3턴,",activated,마주보는 아군·적군 필드 유닛 속성이 다름,,all_enemies,apply_status,status=천벌,n_turns:3,medium,대응 슬롯의 적군 유닛에게 부여
+X06644,3,[같으면] / 정화상태 1턴을 적에게 부여한다.,activated,마주보는 아군·적군 필드 유닛 속성이 같음,,all_enemies,apply_status,status=정화,n_turns:1,medium,대응 슬롯의 적군 유닛에게 부여
+X06645,1,아군 핸드/필드 유닛의 암흑 유소 / 울수 합이하인 레벨의 적 필드 유 / 닛 전체 AP/DP를 각각 아군 핸 / 드/필드 암흑유닛 수만큼 감소 후 / (최소0) 적 필드유닛 수만큼 아군 / 필드 암흑유닛 1의 AP/HP 증가.,activated,대상 레벨 ≤ 아군 핸드/필드 암흑 유소울 합,,all_enemies,modify_stats,ap=-아군 핸드/필드 암흑 유닛 수;dp=동일;min=0,n_turns:1,medium,레벨 조건을 만족하는 적 필드 유닛 전체
+X06645,2,필드 암흑유닛 1의 AP/HP 증가.,activated,적 필드 유닛 수,,ally_field_unit_1,modify_stats,ap=+적 필드 유닛 수;hp=+적 필드 유닛 수,n_turns:1,medium,주 효과의 후속 동작
+X06645,3,"★ 사그라든영혼 ●●● : 아군 필드 유닛 1,2의 암흑 유소울 수 합만큼 적 필드 유닛 1,2의 AP/DP를 각각 감소시킨 후, 아군 필드 최저레벨 암흑속성 유닛1의 AP/HP를 2 증가시킨다.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,"아군 필드 유닛 1,2의 암흑 유소울 수 합",,enemy_field_unit_1,modify_stats,"ap=-(아군 필드 유닛1,2 암흑 유소울 합);dp=동일",n_turns:1,medium,특수기술 사그라든영혼
+X06645,4,아군 필드 최저레벨 암흑속성 유닛1의 AP/HP를 2 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,특수기술의 대상·수치 명시
+X06645,5,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술의 부가 생성
+X06646,1,"아군 필드 / 소각장 1레벨 불속성 / 유닛 수만큼 적 필드 유닛 1부터 / HP 단계별 데미지 (최대 6) 후 / 아군 소각장 불속성 1레벨 유닛 / 1,",activated,아군 필드/소각장 1레벨 불속성 유닛 수,,all_enemies,deal_damage,damage=HP 단계별;count=아군 필드/소각장 1레벨 불속성 유닛 수;max=6,instant,medium,앞쪽 적 유닛부터 순차 적용
+X06646,2,"★ 불타는애정 ●●● : 아군 소각장 1레벨 불속성인 유닛 수만큼 적 필드 유닛 1부터 방체단계별 데미지(최대 6)를 주고, 아군 소각장 1레벨 불속성인 유닛1을 아군 핸드 빈공간으로 이동.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,아군 핸드 빈 공간,,ally_discard_pile,move_card,"card=소각장 불속성 1레벨 유닛1,2;destination=아군 핸드 빈공간",instant,medium,이동 가능한 카드 수와 핸드 빈공간 경계 처리 미확정
+X06646,3,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술 부가 생성
+X06647,1,"아군 핸드 / 필드 물속성 유닛 수 / 합이하인 적 필드 유닛 중 최고레 / 벨인 유닛 1의 AP/DP/HP를 아 / 군 핸드/필드 물속성 유닛 수만큼 / 나누고(내림),",activated,적 유닛 레벨 ≤ 아군 핸드/필드 물속성 유닛 수,,enemy_field_unit_1,set_stats,ap=기존 AP÷아군 핸드/필드 물속성 유닛 수(내림);dp=동일;hp=동일,n_turns:1,medium,대상은 조건 만족 최고레벨 적 유닛 1
+X06647,2,아군 필드 최저 레 / 벨 물속성 유닛 1의 AP/HP×2.,activated,,,ally_field_unit_1,modify_stats,ap=기존 AP×2;hp=기존 HP×2,n_turns:1,medium,주 효과의 아군 강화
+X06647,3,"필드 물속성 유닛 수이하 최고 레벨인 적 필드 유닛 1의 AP/HP를 아군 필드 물속성 유닛 수로 나누고(내림), 아군 필드 최저 레벨인 물속성 유닛 1의AP/HP를 2배만큼 증가시킨다.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,적 레벨 ≤ 아군 핸드/필드 물속성 유닛 수,,enemy_field_unit_1,set_stats,ap=기존 AP÷아군 필드 물속성 유닛 수(내림);hp=동일,n_turns:1,medium,특수기술 집사실격의 분모 기준
+X06647,4,아군 필드 최저 레벨인 물속성 유닛 1의AP/HP를 2배만큼 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=기존 AP×2;hp=기존 HP×2,n_turns:1,medium,특수기술의 아군 강화
+X06647,5,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술 부가 생성
+X06648,1,"★ 자금부족 ●●● : 적 필드 유닛 수만큼의 아군 필드 숲속성 유닛 1,2,3의 AP/HP를 적 필드 유닛 수만큼 증가시킨 후 AP에 ▲를 부여하고, 공체가 증가된 아군 수만큼 아군 핸드 숲속성 최저레벨 유닛 1의 DP를 증가.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,적 핸드/필드 유닛 수,,ally_field_unit_1,modify_stats,ap=+적 핸드/필드 유닛 수;hp=동일;max=4;ap_symbol=▲;dp_symbol=▲,n_turns:1,medium,"대상 유닛 1,2,3 각각 적용. 최대 4 제한"
+X06648,2,공체가 증가된 아군 수만큼 아군 핸드 숲속성 최저레벨 유닛 1의 DP를 증가.,activated,공체가 증가된 아군 필드 유닛 수,,ally_hand_unit_one,modify_stats,dp=+공체가 증가된 아군 수,n_turns:1,medium,특수기술 자금부족의 DP 증가
+X06648,3,/ 증가된 아군 필드 유닛 수만큼 아 / 군 핸드 숲속성 최저레벨 유닛 / DP를 증가후 유지비 1영구감소.,activated,,,ally_hand_unit_one,modify_upkeep,upkeep=-1,permanent,high,주 효과에 영구 감소 명시
+X06648,4,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술 부가 생성
+X06649,1,"★ 그릇된성장 ●●●● : 아군 핸드 금속속성 지형 1과 아이템 1을 소각한 후, 소각한 카드수 X2만큼 아군 필드 금속속성 유닛 1,2의 AP/HP를 영구히 증가시키고, 각각 리크리에이트 공격기술을 영구히 추가 부여한다.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,아군 핸드 금속속성 유닛1 및 아이템1,,ally_hand_card_one,discard_card,"count=2;from=아군 핸드;cards=금속속성 유닛1,아이템1",instant,medium,유닛만 소각해도 발동한다는 규칙 설명. 아이템 부재 시 후속 장착 미실행
+X06649,2,아이템 / 1 소각후 소각 유닛1의 AP/DP/ / HP의 절반(내림)의 수치로 아군필 / 드 최저레벨 금속속성 유닛1의 / AP/DP/HP를 영구 증가 후 소각 아 / 이템장착.,activated,아군 핸드에서 소각한 금속속성 유닛1,,ally_field_unit_1,modify_stats,ap=+(소각 유닛 AP÷2 내림);dp=+(소각 유닛 DP÷2 내림);hp=+(소각 유닛 HP÷2 내림),permanent,medium,대상은 최저레벨 아군 필드 금속속성 유닛1
+X06649,3,"★ 그릇된성장 ●●●● : 아군 핸드 금속속성 지형 1과 아이템 1을 소각한 후,",activated,소각 아이템이 존재함,,ally_field_unit_1,equip_card,card=소각한 아이템1,instant,medium,유닛만 소각해도 발동 가능. 아이템이 존재할 때만 장착
+X06649,4,AP/DP/HP를 영구 증가 후 소각 아,activated,아군 핸드 금속속성 지형1과 아이템1 소각,,ally_field_unit_1,modify_stats,ap=+(소각 카드 수×2);hp=+(소각 카드 수×2),permanent,medium,특수기술 그릇된성장의 효과
+X06649,5,각각 리크리에이트 공격기술을 영구히 추가 부여한다.,activated,,,ally_field_unit_1,grant_skill,skill=리크리에이트 공격,permanent,high,특수기술의 기술 부여
+X06649,6,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술 부가 생성
+X06650,1,아군필드 최저레벨인 대지속성 유 / 닛 1과 적 필드 최고레벨 유닛 1 / 의 AP/DP/HP와 기술을 교체한 / 후 교체한 아군 적군의 레벨 합만 / 큼 교체한 적 이외인 적 필드 유 / 닛 1에게 공방체 단계별 데미지.,activated,,,other,swap_stats,ap<->ap;dp<->dp;hp<->hp;skills<->skills,instant,medium,양측 특정 대상 쌍을 표현할 target enum 부재
+X06650,2,큼 교체한 적 이외인 적 필드 유,activated,교체한 적 유닛 제외,,enemy_field_unit_1,deal_damage,damage=공방체 단계별;amount=교체한 양 유닛 레벨 합,instant,low,대상 선택과 피해 산식은 원문 의미 재확인 필요
+X06650,3,"★ 과격한지도 ●●● : 아군 필드 최저레벨 대지 유닛 1과 적 필드 최저 레벨 유닛 1의 AP/DP/HP와 기술을 교체한 후 교체된 아군 적군 유닛의 레벨 합만큼 적 필드 유닛 1의 DP 감소.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,,,enemy_field_unit_1,modify_stats,dp=-(교체된 아군/적군 유닛 레벨 합),n_turns:1,medium,특수기술 과격한지도는 주 효과와 다른 동작
+X06651,1,"아군 필드 유지비가 없는 빛속성 / 유닛 전체의 AP/HP를 각각 자신 / 의 유소울만큼 영구히 증가 시킨 / 후,",activated,아군 필드 유지비가 없는 빛속성 유닛,,all_allies,modify_stats,ap=+각 유닛 자신의 유소울 수;hp=동일,permanent,medium,대상 유닛별 자기 유소울 수만큼
+X06651,2,아군 핸드/필드 빛속성 유닛 / 전체의 유지비를 영구 1 감소.,activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 핸드/필드 빛속성 유닛,permanent,high,주 효과의 영구 유지비 감소
+X06651,3,"★ 사소한실수 ●●● : 아군 필드 빛속성 유닛 전체의 유지비를 영구히 1 감소시킨 후, 아군 필드 유지비가 없는 빛속성 유닛 전체의 AP/HP를 각각 자신의유소울 수만큼 증가시킨다.※ 발동후 아군 핸드 슬롯 1이 빈공간이면, ""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=사소한실수;count=1;destination=아군 핸드 슬롯 1,instant,medium,주 효과 문구. 특수기술에는 씨앗 생성으로 달리 표기
+X06651,4,"★ 사소한실수 ●●● : 아군 필드 빛속성 유닛 전체의 유지비를 영구히 1 감소시킨 후,",activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 필드 빛속성 유닛,permanent,high,특수기술 사소한실수의 효과
+X06651,5,아군 필드 유지비가 없는 빛속성 유닛 전체의 AP/HP를 각각 자신의유소울 수만큼 증가시킨다.,activated,아군 필드 유지비가 없는 빛속성 유닛,,all_allies,modify_stats,ap=+각 유닛 자신의 유소울 수;hp=동일,n_turns:1,medium,특수기술의 별도 효과. 영구 표기 없음
+X06651,6,"""씨앗"" 1을 생성한다.",activated,아군 핸드 슬롯 1이 빈공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,특수기술 부가 생성
+X06652,1,"2의 / AP/DP를 각각 감소시킨 후,",activated,"아군 필드 유닛1,2의 암흑 유소울 수 합",,enemy_field_unit_1,modify_stats,"ap=-(아군 필드 유닛1,2 암흑 유소울 합);dp=동일",n_turns:1,medium,"각각 해당 대상 유닛1,2에 적용"
+X06652,2,아 / 군 필드 최저레벨 암흑속성 유닛 / 1의 AP/HP를 2 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,대상·수치 명확
+X06652,3,"/ ※ 발동후 아군 핸드 슬롯 1이 빈 / 공간이면,",activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06653,1,"아군 소각장 1레벨 불속성인 유닛 / 수만큼 적 필드 유닛 1부터 방체 / 단계별 데미지(최대 6)을 주고,",activated,아군 소각장 1레벨 불속성 유닛 수,,all_enemies,deal_damage,damage=방체 단계별;count=아군 소각장 1레벨 불속성 유닛 수;max=6,instant,medium,앞쪽 적 유닛부터 적용
+X06653,2,/ 아군 소각장 1레벨 불속성인 유닛 / 1을 아군 핸드 빈공간으로 이동.,activated,아군 핸드 빈 공간,,ally_discard_pile,move_card,card=소각장 1레벨 불속성 유닛1;destination=아군 핸드 빈공간,instant,medium,특정 소각장 유닛1 이동
+X06653,3,"/ ※ 발동후 아군 핸드 슬롯 1이 빈 / 공간이면,",activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06654,1,"아군 핸드 / 필드 물속성 유닛 수 / 이하 최고 레벨인 적 필드 유닛 1 / 의 AP/HP를 아군 필드 물속성 / 유닛 수로 나누고(내림),",activated,적 필드 유닛 레벨 ≤ 아군 핸드/필드 물속성 유닛 수,,enemy_field_unit_1,set_stats,ap=기존 AP÷아군 필드 물속성 유닛 수(내림);hp=동일,n_turns:1,medium,조건 만족 최고 레벨 대상. 나눗수는 필드 물속성 유닛 수
+X06654,2,아군 필 / 드 최저 레벨인 물속성 유닛 1의 / AP/HP를 2배만큼 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=기존 AP×2;hp=기존 HP×2,n_turns:1,medium,대상은 아군 필드 최저레벨 물속성 유닛1
+X06654,3,아군 핸드,activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06655,1,"3의 AP/HP를 / 적 필드 유닛 수만큼 증가시킨 후 / AP에 ▲을 부여하고,",activated,적 필드 유닛 수,,ally_field_unit_1,modify_stats,ap=+적 필드 유닛 수;hp=동일;ap_symbol=▲,n_turns:1,medium,각 대상에게 적용
+X06655,2,공체가 증가 / 된 아군 수만큼 아군 핸드 숲속성 / 최저레벨 유닛 1의 DP를 증가.,activated,공체가 증가된 아군 필드 유닛 수,,ally_hand_unit_one,modify_stats,dp=+공체가 증가된 아군 수,n_turns:1,medium,DP 증가량은 실제 공체 증가 대상 수
+X06655,3,된 아군 수만큼 아군 핸드 숲속성,activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06656,1,"아군 핸드 금속속성 지형 1과 아 / 이템 1을 소각한 후,",activated,,,ally_hand_card_one,discard_card,"count=2;from=아군 핸드;cards=금속속성 지형1,아이템1",instant,medium,특수기술 그릇된성장
+X06656,2,"소각한 카드 / 수 X2만큼 아군 필드 금속속성 유 / 닛 1,",activated,금속속성 지형1과 아이템1 소각,,ally_field_unit_1,modify_stats,ap=+(소각 카드 수×2);hp=동일,permanent,medium,"대상 유닛1,2 각각 적용"
+X06656,3,각각 리크리에이트 공격 / 기술을 영구히 추가 부여한다.,activated,,,ally_field_unit_1,grant_skill,skill=리크리에이트 공격,permanent,high,영구 기술 부여
+X06656,4,아군 핸드 금속속성 지형 1과 아,activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06657,1,아군 필드 최저레벨 대지 유닛 1 / 과 적 필드 최저 레벨 유닛 1의 / AP/DP/HP와 기술을 교체한 후 / 교체된 아군 적군 유닛의 레벨 합 / 만큼 적 필드 유닛 1의 DP 감소.,activated,,,other,swap_stats,ap<->ap;dp<->dp;hp<->hp;skills<->skills,instant,medium,양측 특정 대상 쌍 target enum 없음
+X06657,2,만큼 적 필드 유닛 1의 DP 감소.,activated,,,enemy_field_unit_1,modify_stats,dp=-(교체된 아군/적군 유닛 레벨 합),n_turns:1,medium,특수기술 과격한지도
+X06657,3,"/ ※ 발동후 아군 핸드 슬롯 1이 빈 / 공간이면,",activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06658,1,아군 필드 유지비가 없는 빛속성 / 유닛 전체의 AP/HP를 각각 자신 / 의 유소울만큼 증가시킨 후 아군 / 필드 빛속성 유닛 전체의 유지비 / 를 영구히 1 감소시킨 다.,activated,아군 필드 유지비가 없는 빛속성 유닛,,all_allies,modify_stats,ap=+각 유닛 자신의 유소울 수;hp=동일,n_turns:1,medium,원문에 영구 표기 없음
+X06658,2,아군 필드 유지비가 없는 빛속성,activated,,,all_allies,modify_upkeep,upkeep=-1;filter=아군 필드 빛속성 유닛,permanent,high,영구 유지비 감소
+X06658,3,"/ ※ 발동후 아군 핸드 슬롯 1이 빈 / 공간이면,",activated,아군 핸드 슬롯 1이 빈 공간,,ally_empty_slot,create_card,card=씨앗;count=1;destination=아군 핸드 슬롯 1,instant,medium,부가 생성
+X06659,1,"아 / 군 백필드 생성 유소울이 2종류 / 이상이면 아군 필드 유닛1의 / AP 이하 레벨인 적 필드 마법1 / 을 ""드래곤브레스""로 교체.",activated,아군 백필드 생성 유소울이 불 유소울뿐;적 필드 마법1 레벨 ≤ 아군 필드 유닛1 AP,,slot_card,transform_card,card=파이어실드;target=적 필드 첫 번째 마법,instant,medium,대상은 적 필드 첫 번째 마법 카드
+X06659,2,"아군 백필드 생성 유소울이 불유 / 소울 뿐이면 아군 필드 유닛1의 / AP 이하 레벨인 적 필드 마법1 / 을 ""파이어실드""로 교체하고,",activated,아군 백필드 생성 유소울이 2종류 이상;적 필드 마법1 레벨 ≤ 아군 필드 유닛1 AP,,slot_card,transform_card,card=드래곤브레스;target=적 필드 첫 번째 마법,instant,medium,두 종류 이상 분기
+X06659,3,"※ 파이어실드 : ●, 적필드 유닛 1, HP-2, 아군 필드 유닛1, DP+1.",activated,파이어실드 효과 발동;●,,enemy_field_unit_1,modify_stats,hp=-2,n_turns:1,medium,파이어실드 설명. ● 비용 의미 미확정
+X06659,4,"아군 필드 유닛1,",activated,파이어실드 효과 발동;●,,ally_field_unit_1,modify_stats,dp=+1,n_turns:1,medium,파이어실드 설명. ● 비용 의미 미확정
+X06659,5,"※ 드래곤브레스 : ●●○, 적군 유니트 맨앞쪽부터 HP-3,HP-2,HP-1.",activated,드래곤브레스 효과 발동;●●○,,all_enemies,modify_stats,"hp=-3,-2,-1;targets=적 필드 앞쪽 유닛 1,2,3",n_turns:1,medium,드래곤브레스 설명. 비용 기호 그대로 보존
+X06660,1,/ ※ 아군 핸드/필드 자신제외 빙결 / 타입카드 존재시 마법화상태 추가 / 부여하고 유지턴과 대상을 각각+1 / (대상 유닛에게 이미 빙결 상태가 / 부여된 경우 상위 빙결상태 부여),activated,대상 수=턴 일의 자리수 절반 올림,,all_enemies,apply_status,status=중급빙결;count=턴 일의 자리수 절반 올림;duration_turns=턴 십의자리수+1,n_turns:1,low,대상 수와 유지턴이 게임 턴 숫자에 연동되는 동적 산식
+X06660,2,타입카드 존재시 마법화상태 추가,activated,아군 핸드/필드 자신 제외 빙결 타입 카드 존재,,all_enemies,apply_status,status=마법화;targets=기본 대상 수+1;duration_turns=기본 유지턴+1,n_turns:1,medium,대상과 지속턴 각각 1 증가
+X06660,3,(대상 유닛에게 이미 빙결 상태가,activated,대상 유닛에게 이미 빙결 상태가 부여됨,,all_enemies,apply_status,status=상위 빙결 상태,n_turns:1,medium,기존 상태 보유 대상에 상위 단계 적용
