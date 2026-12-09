@@ -89,8 +89,9 @@ X07219,5,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,찰나의�
 X07219,6,샌디언워리어 → 찰나의승부사 : AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,샌디언워리어 → 찰나의승부사
 X07219,7,"샌디언워리어 → 찰나의승부사 : AP/HP+2, 10%",passive,,,opponent,other,value=10%,while_on_field,low,상성 부가 퍼센트 종류 미확정
 X07219,8,"세스타스 장착시 : AP+1, HP+2",passive,,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,세스타스 장착 효과
-X07219,9,"모래주머니 장착시 : AP/HP+1, C+1",passive,,,equipped_unit,modify_stats,ap=+1;hp=+1;C=+1,while_equipped,low,C 의미 미확정
-X07219,10,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
+X07219,9,모래주머니 장착시 : AP/HP+1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,C 의미 미확정
+X07219,10,C+1,passive,,,equipped_unit,other,C=+1,while_equipped,low,모래주머니 장착 효과; C 엔진 의미 미확정
+X07219,11,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 공통 특징
 X07220,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,this_attack,high,매료공격
 X07220,2,"AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,medium,랑부이에 → 레이디비앙카
 X07220,3,5%,passive,,,opponent,other,value=5%,while_on_field,low,상성 부가 퍼센트 종류 미확정
