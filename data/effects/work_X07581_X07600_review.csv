@@ -1,21 +1,21 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07581,1,마일리지상점이동,passive,,,self,none,,,high,획득처·상점 이동 안내
-X07581,2,"적 1 파괴시 적 필드 다음 위치 유닛1은 공방체 코인에 xC1을 부여.",on_kill,적 1 파괴시,,next_enemy_field_unit,other,xC1=공방체·코인 부여,instant,low,xC1의 정확한 의미와 산식 미확정
-X07582,1,"자신 파괴 시 자신 보유 Kill수만큼 상대 핸드카드 1번부터 성탄절선물 카드로 교체",on_destroy,,,enemy_hand_card_one,transform_card,card=성탄절선물;count=자신 Kill 수;start=핸드 1번,instant,medium,핸드 1번부터 킬 수만큼 순차 교체
+X07581,2,적 1 파괴시 적 필드 다음 위치 유닛1은 공방체 코인에 xC1을 부여.,on_kill,적 1 파괴시,,next_enemy_field_unit,other,xC1=공방체·코인 부여,instant,low,xC1의 정확한 의미와 산식 미확정
+X07582,1,자신 파괴 시 자신 보유 Kill수만큼 상대 핸드카드 1번부터 성탄절선물 카드로 교체,on_destroy,,,enemy_hand_card_one,transform_card,card=성탄절선물;count=자신 Kill 수;start=핸드 1번,instant,medium,핸드 1번부터 킬 수만큼 순차 교체
 X07582,2,"산타클로스 → 산타걸 : DP+1, HP+2",passive,상성 산타클로스 → 산타걸,,self,modify_stats,dp=+1;hp=+2,this_attack,low,상성 발동·적용 시점은 원문만으로 불명확
-X07582,3,"산타걸 → 산타클로스 : AP/DP/HP+1",passive,상성 산타걸 → 산타클로스,,self,modify_stats,ap=+1;dp=+1;hp=+1,this_attack,low,상성 발동·적용 시점은 원문만으로 불명확
+X07582,3,산타걸 → 산타클로스 : AP/DP/HP+1,passive,상성 산타걸 → 산타클로스,,self,modify_stats,ap=+1;dp=+1;hp=+1,this_attack,low,상성 발동·적용 시점은 원문만으로 불명확
 X07583,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
-X07583,2,"스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07583,3,"훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1",passive,훈련상태 보유,,all_allies,other,공방체=아군 필드 훈련상태 보유 유닛 수만큼 증가,while_on_field,medium,동적 수치 효과를 허용 operation으로 정확히 표현할 수 없어 보류
-X07584,1,"공격시 자신의 HP+1.",on_attack,,,self,modify_stats,hp=+1,this_attack,high,
-X07584,2,"만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07584,3,"훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1",passive,훈련상태 보유,,all_allies,other,공방체=아군 필드 훈련상태 보유 유닛 수만큼 증가,while_on_field,medium,동적 수치 효과를 허용 operation으로 정확히 표현할 수 없어 보류
-X07585,1,"자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.",on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 공통 규칙 적용
-X07585,2,"크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07585,3,"훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1",passive,훈련상태 보유,,all_allies,other,공방체=아군 필드 훈련상태 보유 유닛 수만큼 증가,while_on_field,medium,동적 수치 효과를 허용 operation으로 정확히 표현할 수 없어 보류
-X07586,1,"AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.",on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
-X07586,2,"펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=훈련,persistent,high,
-X07586,3,"훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1",passive,훈련상태 보유,,all_allies,other,공방체=아군 필드 훈련상태 보유 유닛 수만큼 증가,while_on_field,medium,동적 수치 효과를 허용 operation으로 정확히 표현할 수 없어 보류
+X07583,2,스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07583,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07584,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07584,2,만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07584,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07585,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 공통 규칙 적용
+X07585,2,크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07585,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
+X07586,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07586,2,펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07586,3,훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련상태 보유,,all_allies,modify_stats,ap/dp/hp=훈련상태 보유 아군 필드 유닛 수만큼 증가,while_on_field,medium,훈련상태 설명의 동적 공방체 증가. 정확한 엔진 산식은 미확정
 X07587,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07588,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07589,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
@@ -24,53 +24,54 @@ X07591,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카
 X07592,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07593,1,랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
 X07594,1,"방어시, 자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소.",on_defend,,,self,reduce_damage_taken,damage=자신 제외 동일 소속 아군 필드 유닛 수만큼 감소,this_attack,medium,동일 소속의 필드 유닛 수를 기준으로 계산
-X07594,2,"팰러딘S -> 창명의기사 : HP+1.",passive,상성 팰러딘S → 창명의기사,,self,modify_stats,hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
-X07594,3,"창명의기사 -> 팰러딘S : AC+1, DP+1.",passive,상성 창명의기사 → 팰러딘S,,self,other,AC=+1;dp=+1,this_attack,low,AC 의미 미확정; DP 효과와 분리 보존 필요
+X07594,2,팰러딘S -> 창명의기사 : HP+1.,passive,상성 팰러딘S → 창명의기사,,self,modify_stats,hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07594,3,"AC+1,",passive,상성 창명의기사 → 팰러딘S,,self,other,AC=+1,this_attack,low,AC 의미 미확정; 사용자 확정에 따라 독립 보존
+X07594,4,DP+1.,passive,상성 창명의기사 → 팰러딘S,,self,modify_stats,dp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
 X07595,1,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가.",on_attack,AP ≥ 1,,self,modify_stats,hp=+상대 DP,this_attack,medium,흡수량은 공격 대상의 DP
 X07595,2,"샤이닝호크 → 블레이드호크N : AP+2, HP+3.",passive,상성 샤이닝호크 → 블레이드호크N,,self,modify_stats,ap=+2;hp=+3,this_attack,low,상성 효과의 정확한 적용 시점 미확정
-X07595,3,"DC-1.",passive,상성 샤이닝호크 → 블레이드호크N,,self,other,DC=-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존
-X07596,1,"자신보다 낮거나 같은 레벨을 공격시 AP+2",on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포 공격 중 AP 증가
-X07596,2,"죽음의기사는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=레벨링,persistent,high,
-X07596,3,"레벨링 : 소울코스트 시 턴의 1의 자리 수에 따라 레벨과 공방체 변경",on_soul_cost,턴의 1의 자리 수에 따라,,self,other,레벨·공방체 변경,instant,low,아래 세부 산식은 별도 구절로 보존
-X07596,4,"1 : 1레벨 AP/DP/HP -1",on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,레벨 설정과 능력치 변경을 한 행에 함께 보존
-X07596,5,"2 : 2레벨 AP/HP -1",on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
-X07596,6,"3 : 3레벨 AP -1",on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
-X07596,7,"0 : 10레벨 AP/DP/HP +2",on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07596,8,"죽음의기사-> 베리얼 : AP +2, -10%.",passive,상성 죽음의기사 → 베리얼,,self,other,AP=+2;percent=-10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
+X07595,3,DC-1.,passive,상성 샤이닝호크 → 블레이드호크N,,self,other,DC=-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존
+X07596,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포 공격 중 AP 증가
+X07596,2,죽음의기사는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07596,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,레벨 설정과 능력치 변경을 한 행에 함께 보존
+X07596,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
+X07596,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
+X07596,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
+X07596,7,"죽음의기사-> 베리얼 : AP +2,",passive,상성 죽음의기사 → 베리얼,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07596,8,-10%.,passive,상성 죽음의기사 → 베리얼,,self,other,percent=-10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
 X07596,9,"베리얼 -> 죽음의기사 : AP +2, -10%.",passive,상성 베리얼 → 죽음의기사,,self,other,AP=+2;percent=-10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
-X07597,1,"적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.",on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,instant,high,
-X07597,2,"니드호그는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=레벨링,persistent,high,
-X07597,3,"레벨링 : 소울코스트 시 턴의 1의 자리 수에 따라 레벨과 공방체 변경",on_soul_cost,턴의 1의 자리 수에 따라,,self,other,레벨·공방체 변경,instant,low,아래 세부 산식은 별도 구절로 보존
-X07597,4,"1 : 1레벨 AP/DP/HP -1",on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
-X07597,5,"2 : 2레벨 AP/HP -1",on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
-X07597,6,"3 : 3레벨 AP -1",on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
-X07597,7,"0 : 10레벨 AP/DP/HP +2",on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07597,8,"니드호그 -> 모아지쿠이 : AP +2, DC-1",passive,상성 니드호그 → 모아지쿠이,,self,other,AP=+2;DC=-1,this_attack,low,DC 의미 미확정
+X07597,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,instant,high,
+X07597,2,니드호그는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07597,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
+X07597,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
+X07597,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
+X07597,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
+X07597,7,"니드호그 -> 모아지쿠이 : AP +2,",passive,상성 니드호그 → 모아지쿠이,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07597,8,DC-1,passive,상성 니드호그 → 모아지쿠이,,self,other,DC=DC-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07597,9,"모아지쿠이 -> 니드호그 : AP +2, DC-1",passive,상성 모아지쿠이 → 니드호그,,self,other,AP=+2;DC=-1,this_attack,low,DC 의미 미확정
-X07598,1,"상대에게 공격시 자신의 AP에 DP를 더해 공격.",on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
-X07598,2,"패스파인더는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=레벨링,persistent,high,
-X07598,3,"레벨링 : 소울코스트 시 턴의 1의 자리 수에 따라 레벨과 공방체 변경",on_soul_cost,턴의 1의 자리 수에 따라,,self,other,레벨·공방체 변경,instant,low,아래 세부 산식은 별도 구절로 보존
-X07598,4,"1 : 1레벨 AP/DP/HP -1",on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
-X07598,5,"2 : 2레벨 AP/HP -1",on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
-X07598,6,"3 : 3레벨 AP -1",on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
-X07598,7,"0 : 10레벨 AP/DP/HP +2",on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07598,8,"패스파인더 -> 오코시오 : AP+2, +10%",passive,상성 패스파인더 → 오코시오,,self,other,AP=+2;percent=+10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
+X07598,1,상대에게 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,
+X07598,2,패스파인더는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07598,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
+X07598,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
+X07598,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
+X07598,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
+X07598,7,"패스파인더 -> 오코시오 : AP+2,",passive,상성 패스파인더 → 오코시오,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07598,8,+10%,passive,상성 패스파인더 → 오코시오,,self,other,percent=+10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
 X07598,9,"오코시오 -> 패스파인더 : AP+2, +10%",passive,상성 오코시오 → 패스파인더,,self,other,AP=+2;percent=+10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
 X07599,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
-X07599,2,"파프니르는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=레벨링,persistent,high,
-X07599,3,"레벨링 : 소울코스트 시 턴의 1의 자리 수에 따라 레벨과 공방체 변경",on_soul_cost,턴의 1의 자리 수에 따라,,self,other,레벨·공방체 변경,instant,low,아래 세부 산식은 별도 구절로 보존
-X07599,4,"1 : 1레벨 AP/DP/HP -1",on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
-X07599,5,"2 : 2레벨 AP/HP -1",on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
-X07599,6,"3 : 3레벨 AP -1",on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
-X07599,7,"0 : 10레벨 AP/DP/HP +2",on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07599,8,"파프니르-> 샤일에데스 : AP+2, HC+1.",passive,상성 파프니르 → 샤일에데스,,self,other,AP=+2;HC=+1,this_attack,low,HC 의미 미확정
+X07599,2,파프니르는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07599,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
+X07599,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
+X07599,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
+X07599,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
+X07599,7,"파프니르-> 샤일에데스 : AP+2,",passive,상성 파프니르 → 샤일에데스,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07599,8,HC+1.,passive,상성 파프니르 → 샤일에데스,,self,other,HC=HC+1,this_attack,low,HC 의미 미확정; 사용자 확정에 따라 독립 보존
 X07599,9,"샤일에데스 -> 파프니르 : AP+2, HC+1.",passive,상성 샤일에데스 → 파프니르,,self,other,AP=+2;HC=+1,this_attack,low,HC 의미 미확정
 X07600,1,"AP1이상으로 공격시 적군 기술보유 유닛이면 AP,DP=0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
-X07600,2,"그레모리는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.",on_summon,,,self,apply_status,status=레벨링,persistent,high,
-X07600,3,"레벨링 : 소울코스트 시 턴의 1의 자리 수에 따라 레벨과 공방체 변경",on_soul_cost,턴의 1의 자리 수에 따라,,self,other,레벨·공방체 변경,instant,low,아래 세부 산식은 별도 구절로 보존
-X07600,4,"1 : 1레벨 AP/DP/HP -1",on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
-X07600,5,"2 : 2레벨 AP/HP -1",on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
-X07600,6,"3 : 3레벨 AP -1",on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
-X07600,7,"0 : 10레벨 AP/DP/HP +2",on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
-X07600,8,"그레모리 -> 일제작 : AP+2, 10%.",passive,상성 그레모리 → 일제작,,self,other,AP=+2;percent=10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
+X07600,2,그레모리는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07600,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,level=1;ap=-1;dp=-1;hp=-1,instant,medium,
+X07600,4,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,level=2;ap=-1;hp=-1,instant,medium,
+X07600,5,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,level=3;ap=-1,instant,medium,
+X07600,6,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,level=10;ap=+2;dp=+2;hp=+2,instant,medium,
+X07600,7,"그레모리 -> 일제작 : AP+2,",passive,상성 그레모리 → 일제작,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07600,8,10%.,passive,상성 그레모리 → 일제작,,self,other,percent=10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
 X07600,9,"일제작 -> 그레모리 : AP+2, 10%.",passive,상성 일제작 → 그레모리,,self,other,AP=+2;percent=10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
