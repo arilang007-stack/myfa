@@ -2785,3 +2785,13 @@
 - Master 반영 후 7768행, 12열 오류 0, 중복 key 0건. 저장 후 재조회 확인.
 - 상세 감사: `data/effects/audit_X06261_X06280_round1.md`.
 - 승인 범위 X06241–X06440 중 40/200개 완료. 다음 작업 ID X06281 (원문 main X06281).
+
+
+## X06281–X06300 원자 효과 검토 및 Master 부분 통합 (2026-12-09)
+- 원문 main X06281–X06300, 작업 ID X06281–X06300. 카드 종류 마법 20/20.
+- 작업본 `data/effects/work_X06281_X06300_review.csv`: 58행 / 20 IDs.
+- 8개 필수 검사: 헤더 정확, 12열 오류 0, ID 20/20·누락/범위 밖 0, enum 오류 0, duration 오류 0 및 none 외 빈 duration 0, source_span 58/58 원문 부분문자열 일치·동일 ID 중복 span 0, 고유 키 중복 0, 효과문·능력규칙·특수기술 의미 대조.
+- confidence high 42 / medium 14 / low 2. high-only ID X06283, X06285, X06287, X06289, X06297, X06298, X06299, X06300의 18행만 Master 반영. 나머지 12개 ID는 medium/low 포함으로 보류.
+- Master 반영 후 7786행, 12열 오류 0, 중복 key 0건. 저장 후 재조회 확인.
+- 상세 감사: `data/effects/audit_X06281_X06300_round1.md`.
+- 승인 범위 X06241–X06440 중 60/200개 완료. 다음 작업 ID X06301 (원문 main X06301).
