@@ -55,10 +55,10 @@ X07847,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추
 X07847,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
 X07847,3,해당 유닛은 필드 소환시 코인증여상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:4,high,
 X07847,4,유닛의 코인 수가 2개 증가된다,passive,,,self,modify_coin,coin=+2,n_turns:4,high,코인증여 상태 효과.
-X07848,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_damaged,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07848,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_defend,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
 X07849,1,해당 유닛은 필드 소환시 마법오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=마법오오라,n_turns:4,high,
 X07849,2,아군 필드 마법능력 유닛 수 만큼 공체 증가 (자신 포함),passive,아군 필드 마법능력 유닛 수(자신 포함),,self,modify_stats,ap=+(마법능력 아군 유닛 수);hp=+(마법능력 아군 유닛 수),n_turns:4,medium,마법오오라 상태 효과.
-X07850,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_damaged,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
+X07850,1,"방어시, 상대 유닛이 장비면 받는 데미지 2점 감소",on_defend,상대 유닛이 장비,,self,reduce_damage_taken,damage=-2,this_attack,high,장비압도.
 X07851,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
 X07851,2,아군 필드 야수능력 유닛 수 만큼 공체 증가 (자신 포함),passive,아군 필드 야수능력 유닛 수(자신 포함),,self,modify_stats,ap=+(야수능력 아군 유닛 수);hp=+(야수능력 아군 유닛 수),n_turns:4,medium,야수오오라 상태 효과.
 X07852,1,해당 유닛은 필드 소환시 야수오오라 상태가 4턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=야수오오라,n_turns:4,high,
@@ -72,7 +72,7 @@ X07854,2,"중급 에카마엘상태 : 아군 백필드의 에카마엘 지형수
 X07854,3,"짝수일 경우 AP+1, HP+3.",passive,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,중급 에카마엘 상태.
 X07854,4,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,대상 유닛 종족=자신 종족;자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라.
 X07854,5,해당 유닛의 능력을 밴딩어택으로 변경한다,activated,,,self,replace_skill,skill=밴딩어택,permanent,medium,섀도우스킬.
-X07854,6,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP+1 (자신제외)",on_attack,AP ≥ 1,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"밴딩어택; 핸드와 필드 전체, 자신 제외."
+X07854,6,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP+1 (자신제외)",on_attack,AP ≥ 1,,other,modify_stats,ap=+1;hp=+1,n_turns:1,medium,대상은 자신을 제외한 동일 종족의 아군 핸드 및 필드 유닛 전체.
 X07854,7,아군 필드 빈공간이 2 이상이면 자신을 제외한 아군 필드 유닛 전체에게 레벨에 따른 특정상태를 1턴간 부여한다,activated,아군 필드 빈공간 ≥2,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=레벨별 상태,n_turns:1,medium,섀도우오라.
 X07854,8,홀수레벨: 하급 강화,activated,아군 필드 빈공간 ≥2; 대상 레벨 홀수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급강화,n_turns:1,medium,
 X07854,9,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥2; 대상 레벨 짝수,○○ + ○(연속 사용시 무소울 +1),all_allies,apply_status,status=하급생명회복,n_turns:1,medium,
@@ -89,7 +89,7 @@ X07856,3,언데드위치 -> 그레이브가드A : AP+1,passive,상성方向=언�
 X07856,4,그레이브가드A -> 언데드위치 : AP/DP/HP+1,passive,상성方向=그레이브가드A -> 언데드위치,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
 X07857,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
 X07857,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
-X07857,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,medium,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. 소울 보유 조건 문구의 세부 해석은 원문 그대로 보류.
+X07857,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,"적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. '유소울, 혹은 무소울이 없고'의 논리 조건은 원문만으로 확정하지 않음."
 X07857,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
 X07857,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
 X07857,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
@@ -99,7 +99,7 @@ X07858,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,n
 X07859,1,DP+1만큼 HP 증가,on_attack,AP ≥ 1; DP > 0,,self,modify_stats,hp=+(DP+1),this_attack,medium,탈피공격.
 X07859,2,DP=0,on_attack,AP ≥ 1; DP > 0,,self,set_stats,dp=0,this_attack,medium,탈피공격.
 X07859,3,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
-X07859,4,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,medium,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. 소울 보유 조건 문구의 세부 해석은 원문 그대로 보류.
+X07859,4,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,"적 필드 맨 뒤부터 조건을 만족하는 첫 유닛 선택. '유소울, 혹은 무소울이 없고'의 논리 조건은 원문만으로 확정하지 않음."
 X07859,5,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
 X07859,6,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
 X07859,7,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
