@@ -7869,3 +7869,22 @@ X06392,2," 방체 단계별 데미 / 지(최대5)를 주고, 아군 필드 유 /
 X06393,1,아군 핸드필드 유닛의 능력 종류 / 수가 2이상이면 적 필드 최고 킬 /,activated,아군 핸드/필드 유닛 능력 종류 수≥2,,enemy_field_unit_1,apply_status,status=감전;target=적 필드 최고 킬 수 유닛1,n_turns:3,high,"감전: 일반공격기술 부여, 상태 지속턴 수만큼 방체 감소"
 X06393,2, 수 유닛에게 감전상태와 천벌상태 / 를 각각 3턴간 부여하고 적 필드 /,activated,아군 핸드/필드 유닛 능력 종류 수≥2,,enemy_field_unit_1,apply_status,status=천벌;target=적 필드 최고 킬 수 유닛1,n_turns:3,high,천벌: 자신의 킬수로 공방체 나눔(올림)
 X06393,3," 에 킬 수 있는 유닛이 없으면 적 / 필드 유닛 전체 DP1, HP2 감소.",activated,아군 핸드/필드 유닛 능력 종류 수≥2; 적 필드 킬 수 있는 유닛 없음,,all_enemies,modify_stats,dp=-1;hp=-2,n_turns:1,high,
+X06402,1,아군 백필드 생성 유소울이 없거 / 나 2종류 이상이면 아군 필드 유 / 닛 1에게 고백 공격기술이 부여된,activated,아군 백필드 생성 유소울 종류가 없거나 2종류 이상,,ally_field_unit_1,equip_rule,item=초콜릿;skill=고백,while_equipped,high,
+X06402,2, / 초콜릿 아이템을 장착한 후 적 필 / 드 최고 HP 유닛 1에게 표적 상태 / 를 1턴간 부여한다.,activated,아군 백필드 생성 유소울 종류가 없거나 2종류 이상,,enemy_field_unit_1,apply_status,status=표적;target=적 필드 최고 HP 유닛1,n_turns:1,high,표적 상태는 아군 필드 1번 슬롯으로 이동
+X06403,1,적 필드 유닛 1의 레벨이 아군 필 / 드 에카마엘 종족 유닛 1의 레벨 / 미만이면 적,activated,적 필드 유닛1 레벨<아군 필드 에카마엘 유닛1 레벨,,enemy_field_unit_1,change_affiliation,affiliation=에카마엘,permanent,high,
+X06403,2, 필드 유닛 1을 에카 / 마엘 종족으로 영구히 변경하여 / 아군 필드 맨 뒤로 이동시킨다.,activated,앞 효과 성공,,last_ally_field_unit,move_card,card=소속 변경된 적 유닛1;destination=아군 필드 맨 뒤,instant,high,
+X06404,1,적 필드 유닛 1에게 아군 핸드필 / 드 에카마엘 종족 유닛 수만큼 / HP 데미지를,activated,,,enemy_field_unit_1,deal_damage,hp=아군 핸드/필드 에카마엘 종족 유닛 수,instant,high,
+X06404,2, 주고 아군 필드 에 / 카마엘 종족 유닛 1의 AP를 데 / 미지 수치만큼 증가시킨다.,activated,,,ally_field_unit_1,modify_stats,ap=+적 유닛에게 준 HP 피해 수치;target=아군 필드 에카마엘 유닛1,n_turns:1,high,
+X06405,1,적 필드 마법 1의 레벨이 아군 필 / 드 에카마엘 종족 유닛 수이하면 / 적 필드 마법 1을 아군 필드 맨 / 뒤에 행동불능으로 이동시킨다.,activated,적 필드 마법1 레벨≤아군 필드 에카마엘 종족 유닛 수,,last_ally_field_unit,move_card,card=적 필드 마법1;destination=아군 필드 맨 뒤;action_state=disabled,instant,high,
+X06406,1,발동시 턴 수가 6턴 이상이면 적 / 백필드 맨 뒤 지형 1을 적 핸드 / 빈공간으로 이동시킨 후,activated,현재 턴 수≥6,,enemy_player,move_card,card=적 백필드 맨 뒤 지형1;destination=적 핸드 빈공간,instant,high,
+X06406,2," 이동한 / 지형의 이름 수만큼 아군 필드 / 에카마엘 종족 유닛 1,2의 AP / /HP를 증가시킨다.",activated,현재 턴 수≥6,,ally_field_unit_1,modify_stats,"ap=+이동한 지형 이름 글자 수;hp=동일 증가;targets=아군 필드 에카마엘 유닛1,2",n_turns:1,high,
+X06407,1,"아군 필드 아이템 미장착인 에카 / 마엘 종족 유닛 1에게 ""전투식량""",activated,,,ally_field_unit_1,equip_rule,item=전투식량;target=아군 필드 아이템 미장착 에카마엘 유닛1,while_equipped,high,
+X06407,2, / 아이템을 장착시킨 후 적 필드 맨 / 뒤 유닛 1을 소멸시킨다.,activated,,,last_enemy_field_unit,destroy,card=적 필드 맨 뒤 유닛1,instant,high,
+X06410,1,"아군 핸드 카드 1,2를 ""오닉스""를 / 장착한 ""하운트로드""로 교체한 후 / 아군",activated,,,ally_hand_all,transform_card,"cards=아군 핸드 카드1,2;to=하운트로드;item=오닉스",instant,high,
+X06410,2," 핸드 또는 소각장에 ""친구만 / 들기"" 존재시 적 핸드 최저레벨 / 유닛 1을",activated,아군 핸드 또는 소각장에 친구만들기 존재,,enemy_hand_unit_one,change_affiliation,affiliation=아티팩트;target=적 핸드 최저 레벨 유닛1,permanent,high,
+X06410,3, 아티팩트 종족으로 영구 / 변경하여 아군 필드 맨 뒤에 행동 / 불능으로 이동시킨다.,activated,아군 핸드 또는 소각장에 친구만들기 존재,,last_ally_field_unit,move_card,card=아티팩트 종족으로 변경된 적 유닛1;destination=아군 필드 맨 뒤;action_state=disabled,instant,high,
+X06411,1,아군 필드 뮤턴트 종족유닛 2이상 / 이면 아군 핸드필드 유닛전체 뮤 / 턴트 종족으로 변경후,activated,아군 필드 뮤턴트 종족 유닛≥2,,all_allies,change_affiliation,affiliation=뮤턴트;scope=아군 핸드/필드 유닛 전체,permanent,high,
+X06411,2, 아군 핸드 / 카드수와 적 핸드 카드수의 홀짝 / 이 같으면 아군 필드 유닛 전체에 / 게 돌연변이,activated,아군 핸드 카드 수와 적 핸드 카드 수의 홀짝 동일,,all_allies,apply_status,status=돌연변이;scope=아군 필드 유닛 전체,n_turns:3,high,
+X06411,3," 상태 3턴간,다르면 / 돌연변이 상태가 없는 유닛 전체 / 에게 돌연변이 상태 2턴간 부여.",activated,아군 핸드 카드 수와 적 핸드 카드 수의 홀짝 다름,,all_allies,apply_status,status=돌연변이;filter=돌연변이 상태가 없는 아군 필드 유닛,n_turns:2,high,
+X06415,1,"아군 핸드/필드에 샌드소속 유닛 / 이 가장 많으면, 아군 필드 유닛1 / 을 HP+3인 샌드클라우드 교체후 /",activated,아군 핸드/필드에서 샌드 소속 유닛 수가 가장 많음(전체의 절반 초과),,ally_field_unit_1,transform_card,to=샌드클라우드;hp=기존+3,instant,high,
+X06415,2, 적필드유닛 전체 AP/HP를 [교체 / 전 유닛 유지비+ 적필드 유닛수 / 절반(올림)] 만큼(최대3)각각감소.,activated,앞 효과 성공,,all_enemies,modify_stats,"ap=-min(3,교체 전 유닛 유지비+ceil(적 필드 유닛 수/2));hp=동일 감소",n_turns:1,high,
