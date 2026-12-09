@@ -237,8 +237,8 @@ X07069,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥
 X07069,2,샌드미러 → 스톤아머N : AP/HP+2,passive,상성유닛=스톤아머N,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,샌드미러가 스톤아머N에게 주는 방향성 상성.
 X07069,3,C+1,passive,상성유닛=스톤아머N,,other,other,C=+1,while_on_field,low,C의 엔진 의미 미확정.
 X07070,1,"AP 1이상으로 공격시, 아군 핸드카드 1의 유소울을 1 감소시킵니다",on_attack,AP≥1,,ally_hand_card_one,remove_soul,soul=유소울;count=1;min=1,instant,medium,천부적재능. 핸드 카드 1에서 유소울만 1 감소. 감소 가능 소울이 없으면 다음 위치 카드로 넘어감.
-X07070,2,NCS소울이나 무소울은 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,instant,high,감소 대상에서 NCS소울·무소울 제외.
-X07070,3,지형카드 소울도 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,instant,high,감소 대상에서 지형 카드 소울 제외.
+X07070,2,NCS소울이나 무소울은 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,,high,감소 대상에서 NCS소울·무소울 제외.
+X07070,3,지형카드 소울도 감소되지 않습니다,on_attack,AP≥1,,ally_hand_card_one,none,,,high,감소 대상에서 지형 카드 소울 제외.
 X07070,4,핸드 카드1의 소울이 더 이상 감소할 수 있는 소울이 없으면 다음 위치의 카드가 감소합니다,on_attack,AP≥1;핸드 카드 1에서 유소울 감소 불가,,ally_hand_card_one,remove_soul,soul=유소울;count=1;fallback=다음 위치 카드,instant,medium,다음 위치 카드로 순차 탐색. 첫 카드가 감소 가능하면 다음 카드로 넘어가지 않음.
 X07071,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격.
 X07071,2,C-1,passive,상성카드=탐욕의군주,,self,other,C=-1,while_on_field,low,C의 엔진 의미 미확정.
