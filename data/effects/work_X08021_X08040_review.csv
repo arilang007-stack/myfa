@@ -55,7 +55,7 @@
 "X08032","3","매턴마다 적 필드 최고랭크 유닛1에 랭크결박 상태 1턴 부여.","turn_start","자신이 필드에 존재; 적 필드 최고랭크 유닛 존재","","other","apply_status","status=랭크결박","n_turns:1","high","적 필드 최고 랭크 유닛을 동적으로 선택하며 고정 1번 슬롯이 아님."
 "X08033","1","AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.","on_attack","AP ≥ 1; 상대에게 데미지를 줌","","opponent","no_counterattack","","this_attack","high","장거리공격."
 "X08034","1","AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.","on_attack","AP ≥ 1; 적 유닛이 일반공격 유닛이 아님","","opponent","add_bonus_damage","1","this_attack","high","기술감지."
-"X08035","1","AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.","on_attack","AP ≥ 1","","opponent","add_bonus_damage","bonus_damage=자신 DP-상대 DP","this_attack","high","실드어택."
+"X08035","1","AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.","on_attack","AP ≥ 1","","opponent","add_bonus_damage","bonus_damage=자신 DP-상대 DP","this_attack","medium","실드어택. 원문은 DP 수치 차이라고만 표현하며 절댓값 여부는 미확정."
 "X08036","1","자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.","on_attack","상대 레벨 ≤ 자신 레벨","","opponent","add_bonus_damage","1","this_attack","high","공포공격."
 "X08037","1","AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.","on_attack","AP ≥ 1","","opponent","replace_skill","skill=일반기술","n_turns:1","high","기술봉쇄."
 "X08038","1","공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0.","on_attack","공격 결과 상대에게 데미지를 주지 못함","","opponent","set_stats","ap=0","n_turns:1","high","매료공격."
