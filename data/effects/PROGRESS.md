@@ -3385,3 +3385,11 @@
 - GitHub 재조회: effects_master.csv 9,225행, 신규 high 111행 누락 0, 고유 키 중복 0. main 수정 없음.
 - 상세 감사: data/effects/audit_X07481_X07580_recheck_20261209.md. 정식 DB 단일 파일 정책에 따라 별도 result CSV는 생성하지 않음.
 - 승인 범위 종료. 다음 시작 후보 X07581이며, 새 승인 범위 확인 전에는 진행하지 않음.
+
+
+## X07581–X07680 연속 작업 승인 및 진행 (2026-12-09)
+- 사용자 지시 "다음 계속 해"에 따라 직전 완료 지점 X07580 다음인 X07581부터 연속 진행. 내부 배치 100개 단위, 검수·저장은 20-ID 작업본 단위로 진행한다.
+- 첫 내부 구간 X07581–X07600: 20/20 IDs 1차 분류 작업본 저장. `data/effects/work_X07581_X07600_review.csv`: 96행, high 25 / medium 48 / low 23.
+- 8개 검사 결과: 12열 오류 0; ID 누락/범위 밖 0; enum 오류 0; duration 오류 0; source_span 원문 불일치 0; 전체 원문 복사 0; 중복 span 0; 중복 키 0; effect_no 연속성 오류 0; 미확정 other/unknown 7/96=7.29%(AC/DC/HC 사용자 확정 보존 예외 6행 제외).
+- 상세 감사: `data/effects/audit_X07581_X07600_round1.md`.
+- Master 미통합. 다음 내부 구간 X07601–X07620.
