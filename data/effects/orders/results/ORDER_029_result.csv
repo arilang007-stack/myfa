@@ -149,7 +149,7 @@ X06641,2,지형이 아 / 닌 적 핸드 카드의 유소울을 각각,activated,
 X06641,3,아군 필드 유닛 수만큼 아군 핸드 / 카드 1의,activated,,,all_allies,modify_stats,AP/HP 증가량=아군·적군 소울 변동 카드 수,n_turns:1,medium,변동 카드 수
 X06642,1,이하 레벨 적 / 필드,activated,적 유닛 레벨≤아군 핸드 빈공간 수; 해당 조건 유닛 중 최고레벨,,enemy_field_unit_1,transform_card,마법개구리,instant,medium,대상 선택
 X06642,2,아군필 / 드 최저레벨 유닛1을,activated,,,ally_field_unit_1,transform_card,사케크리에,instant,medium,최저레벨 대상
-X06642,3,사케크리에에게 일반공격 부여,activated,,,ally_field_unit_1,grant_skill,일반공격,n_turns:1,high,
+X06642,3,일반공격을 / 부여한,activated,,,ally_field_unit_1,grant_skill,일반공격,n_turns:1,high,
 X06642,4,"부여한 ""사케크리에""로 교체. / ※ 발동시 아군 백필드 맨뒤 지형 / 속성의 소울히어로 카운터",activated,발동후,,own_player,modify_hero_point,해당 속성 소울히어로 카운터+1,instant,medium,히어로 포인트
 X06643,1,카드 레벨 합만큼 방체 / 단계별 데미지,activated,,,all_enemies,deal_damage,방체 단계별 데미지=아군 핸드 카드 레벨 합; 최대9; 대상 수=아군 핸드 카드 수,instant,medium,대상 수 및 산식
 X06643,2,필드 유닛 1부터 아군,activated,,,last_ally_field_unit,create_card,메사 1; 레벨/AP/HP=아군 핸드 빈공간 수÷2 올림,instant,low,맨 뒤; 소환 수는 1
@@ -168,10 +168,9 @@ X06646,1,적 필드 유닛의 전체 공체를 아군 / 적군 핸드/필드 유
 X06646,2,아군 / 적군 핸드/필드,activated,,,last_ally_field_unit,create_card,거북요리사 1; 레벨=아군 필드 유닛 능력 종류 수; 유소울/공방체 수치 연동,instant,medium,맨 뒤
 X06646,3,"소속, ?+2C1 / 1 / ?. / ★ 얼음회칼 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
 X06646,4,1차 강화능력 보유,activated,거북요리사 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
-X06646,5,1 상성,activated,거북요리사 장착,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
+X06646,5,거북요리사에게 장착시 +1 / 0 / +1 상성 효과,activated,거북요리사 장착,,equipped_unit,modify_stats,"AP+1, DP=0, HP+1",while_equipped,medium,아이템 수치
 X06647,1,아군 핸드/필드 카드,activated,,,all_allies,modify_stats,AP/HP 증가량=아군 핸드/필드 카드 종류 수,n_turns:1,medium,카드 종류 수
 X06647,2,유닛의 수는 1) 아군 핸드/필드 카드종류수 이하 2) 아군 핸드/필드,activated,,,other,create_card,"신록의무녀 수=min(아군 핸드/필드 카드 종류 수, 아군 핸드/필드 빈공간 수 중 작은 값)",instant,medium,핸드·필드 각각 빈공간 수 중 적은 수
 X06647,3,"0 / 2+C1. / ★ 신록의소쿠리 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
 X06647,4,신록의소쿠리 1차강화능력 보유,activated,,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
-X06647,5,"+1 / 0 / +2, 1차 강화능력 보유. / ☆ 신록의무녀에게 장착시 +1",activated,대상이 신록의무녀,,equipped_unit,modify_stats,"AP+1, DP=0, HP+1",while_equipped,medium,상성 효과
-X06647,6,1차 강화능력 보유,activated,신록의무녀 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
+X06647,5,신록의무녀에게 장착시 +1 / 0 / +1 상성 효과,activated,대상이 신록의무녀,,equipped_unit,modify_stats,"AP+1, DP=0, HP+1",while_equipped,medium,상성 효과
