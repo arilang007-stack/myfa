@@ -24,7 +24,7 @@ X02828,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1
 X02828,6,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후 생성 무소울 1인 일반지형으로 변경",other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정
 X06506,1,"아군 필드 아이템미장착인 슬라임 종족 유닛 전체에게 ""아쿠아봄"" 아이템을 장착하고",activated,아이템 미장착인 슬라임 종족 유닛,,all_allies,equip_rule,item=아쿠아봄,instant,high,재검수 수정
 X06506,2,"""아쿠아봄""을 장착한 유닛을 원본으로 아군 핸드 빈공간에 재생성한다.",activated,,,"ally_empty_slot",create_card,card=장착한 유닛의 원본;item=아쿠아봄,instant,high,재검수 수정
-X07494,1,AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.,on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07494,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
 X07494,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,무소울1;유소울1,while_on_field,high,재검수 수정
 X07854,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,동일 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택
 X07854,2,"아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외).",passive,자신과 같은 종족,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정;복합
