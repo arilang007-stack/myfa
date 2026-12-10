@@ -236,3 +236,12 @@ X09002,1,"데브 : ●, ★6 / 2 / 1xC1.",on_summon,,,self,modify_stats,"AP=6, D
 X09002,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드에 ▲ 기호가 있는 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,히어로 파워·최종 섀도우 효과
 X09002,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,히어로 파워·최종 섀도우 효과
 X09002,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP의 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,히어로 파워·최종 섀도우 효과
+X08938,1,상대의 AP/HP도 영구히 3감소시킨다.,on_attack,AP 0 이하 공격,,enemy_field_unit_1,modify_stats,AP/HP-3,permanent,medium,누락된 분기·상태 효과
+X08946,1,반격받지 않는다.,on_attack,AP 2 이상 공격,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,누락된 분기·상태 효과
+X08953,1,"기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,,,self,replace_skill,자신의 특수기술을 일반공격으로 변경,permanent,medium,누락된 분기·상태 효과
+X08973,1,"조롱공격 : AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP 1 이상 공격,,self,add_bonus_damage,감소한 HP만큼 AP에 추가,this_attack,medium,누락된 분기·상태 효과
+X08989,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,누락된 분기·상태 효과
+X08989,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,누락된 분기·상태 효과
+X08989,1,"동일한 이름의 스렌 카드와 덱 수량이 다른 카드로서, 해당 카드가 먼저 덱에 들어가고 그 뒤에 4U 스렌 카드가 덱에 들어갈 경우 스렌 카드의 덱 수량은 4이며, 4U 스렌 카드가 덱에 먼저 들어가고 2U 스렌N 카드가 들어가는 경우 스렌N 카드의 덱 수량은 2입니다.",other,,,game,none,덱 수량 규칙 안내,,medium,누락된 분기·상태 효과
+X09002,1,"적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,next_enemy_field_unit,transform_card,데브로 교체,instant,medium,누락된 분기·상태 효과
+X09002,1,적 소각장 유닛을 4장 삭제한 후,on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,적 소각장 유닛 4장 삭제,instant,medium,누락된 분기·상태 효과
