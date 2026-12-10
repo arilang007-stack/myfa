@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09003,1,악몽의지옥불 : 적 1 파괴시 아군 필드 맨 뒤에 행동불능인 헬파이어 마법을 소환.,on_kill,,,last_ally_field_unit,create_card,헬파이어 마법을 행동불능으로 소환,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09004,1,"근원의지혜 : 방어시, 아군 필드 행동가능한 다음 위치 유닛을 일반공격으로 영구 변경된 자기 자신으로 교체.",on_defend,,,next_ally_field_unit,transform_card,일반공격으로 영구 변경된 자기 자신으로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09005,1,"혼고에의맹약 : AP 1이상 공격시 아군 필드에 ""아츠카에삭""이 있으면 자신의 AP/HP를 2 증가시킨 후 공격하고",on_attack,"AP 1 이상 공격, 아군 필드에 아츠카에삭 존재",,self,modify_stats,AP/HP+2,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09006,1,"맹진돌격 : 공격시, 상대 유닛에게 고갈상태를 1턴간 부여.",on_attack,,,enemy_field_unit_1,apply_status,고갈 상태,n_turns:1,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09007,1,"대지의신념 : 적 1 파괴시 적 ""메마른대지""이 아닌 핸드 카드 1을 ""메마른대지""로 변경하고",on_kill,적 핸드에 메마른대지가 아닌 카드 존재,,enemy_hand_card_one,transform_card,메마른대지로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09008,1,"슬픈자의영광 : 방어시, 다음턴 생성 무소울을 1 증가시키고",on_defend,,,own_player,generate_soul,다음 턴 생성 무소울+1,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09012,1,"재생능력 : 공격시, 자신의 HP를 1증가시킨다.",on_attack,,,self,modify_stats,HP+1,this_attack,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09016,1,"미러이미지 : 적 1 파괴시, 아군 현재턴 남은 무소울이 적 현재턴 남은 무소울보다 많고 아군 필드에 자신과 동일한 카드번호를 가진 카드가 없으면, 아군 필드 맨 뒤에 에카마엘 종족과 카드틀로 변경된 자신을 행동불능으로 복사하여 소환한 후 무소울을 0으로 변경한다.",on_kill,아군 현재턴 남은 무소울이 적보다 많고 아군 필드에 동일 카드번호 카드 없음,,last_ally_field_unit,create_card,에카마엘 종족·카드틀로 변경된 자신을 행동불능 복사 소환,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09031,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09032,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09033,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09034,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09035,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09036,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09037,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,,self,modify_stats,파괴한 상대 HP만큼 자신의 HP 증가,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09042,1,만월의광기 : 자신 파괴시 아군 백필드 [켈타인의성] 지형 카드를 [만월의밤] 지형 카드로 교체한 후,on_destroy,아군 백필드에 켈타인의성 지형 존재,,ally_backfield_terrain,transform_card,켈타인의성을 만월의밤으로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09044,1,이미지카피 : 자신 파괴시 아군 소각장에 위치한 아이템 카드 4장을 삭제하고,on_destroy,아군 소각장 아이템 카드 4장 이상,,ally_discard_pile,destroy,아군 소각장 아이템 카드 4장 삭제,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09045,1,"고양이언니 : 자신 파괴시 적 소각장 [카투칸] 유닛수만큼의 AP/HP를 가지는 샤먼캣(●,야수능력, 연합공격기술) 유닛을 아군 필드 맨뒤에 행동불능으로 소환.",on_destroy,적 소각장에 카투칸 유닛 존재,,last_ally_field_unit,create_card,"샤먼캣을 행동불능으로 소환, AP/HP=카투칸 수",instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09046,1,기타슬래핑 : 자신 파괴시 아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,ally_empty_slot,create_card,아군 핸드 빈공간에 스윗드러밍 생성,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09047,1,암살무기투척 : 자신 파괴시 적 필드 아이템 미장착 최고 레벨 유닛 1에게 능력치가 변경된 [먼지의도끼] 장착.,on_destroy,적 필드 아이템 미장착 최고 레벨 유닛,,enemy_field_unit_1,equip_card,능력치 변경된 먼지의도끼 장착,while_equipped,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09054,1,연속공격 : AP 1 이상으로 공격시 AP 1 감소후 ×2 의 AP로 공격한다.,on_attack,AP 1 이상 공격,,self,set_attack_power,AP-1 후 2배 AP로 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09055,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09056,1,"소울트렌스 : AP 1 이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP 1 이상 공격,,self,add_bonus_damage,상대 유닛 무소울 수만큼 AP에 더해 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09057,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09058,1,"일격필살 : AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,"AP 1 이상 공격, 적 유닛 코인이 모두 앞면",,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09059,1,"예측공격 : AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0.",on_attack,"AP 1 이상 공격, 자신의 AP와 적 AP 홀짝이 같음",,enemy_field_unit_1,set_stats,AP=0,n_turns:1,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09060,1,솔버스트 : 준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,,,self,add_bonus_damage,준비턴 남은 무소울만큼 AP에 더해 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09063,1,복수요청 : 자신 파괴시 아군 핸드 슬롯 유닛1을 아군 필드 맨 뒤에 행동불능으로 이동시킨다.,on_destroy,아군 핸드 슬롯 1이 유닛,,ally_hand_unit_one,move_card,아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09065,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 홀수,,all_allies,modify_coin,-코인 제외 코인+1,while_on_field,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09066,1,기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,replace_skill,특수기술을 일반기술로 변경,n_turns:1,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09067,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09068,1,혼란공격 : AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,swap_stats,AP와 HP 교체,n_turns:1,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09069,1,노화공격 : AP 1 이상으로 공격시 상대의 AP-2.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,AP-2,n_turns:1,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09070,1,공포공격 : 자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다.,on_attack,자신보다 낮거나 같은 레벨 공격,,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09071,1,순화능력 : AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,"AP 1 이상 공격, 상대 AP가 5 이상",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09085,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09086,1,"본질의힘 : 공격시 반격받지 않고, 적 필드 유닛에게 일반공격기술을 부여한 후 상대의 유닛 DP 절대값만큼 추가데미지를 더해 공격한다",on_attack,,,enemy_field_unit_1,grant_skill,일반공격기술,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09087,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 크루얼펜던트(●○,+2/0/+2, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09088,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 계약의검(●○,▲6/0/0, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09089,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 마나콜렉터(●○,0/0/=7, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09090,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 성장의우리(●○,0/=2/+1, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09091,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 비밀의동상(●○,0/0/+3, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09092,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 잊혀진조각상(●○,0/+2/0, 1차강화 능력 보유) 아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09093,1,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 여명의검(●○,=6/0/+1, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09094,1,"켄드드레인 : AP1이상 공격시, 아군 적군 핸드 지형 수만큼 AP/HP를 증가 시킨 후 공격.",on_attack,AP 1 이상 공격,,self,modify_stats,아군·적군 핸드 지형 수만큼 AP/HP 증가,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09102,1,"방어강탈 : AP 1 이상 공격시, 상대에게 방어기술이 있는 경우, 상대의 방어기술을 영구히 제거하고 자신에게 제거한 방어기술을 영구히 추가부여한다.",on_attack,"AP 1 이상 공격, 상대에게 방어기술이 있음",,enemy_field_unit_1,remove_ability,상대 방어기술 제거,permanent,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09103,1,"영혼탐식 : 방어시 적 핸드 카드 1을 소각하고, 적 소각장 맨 위 유닛1을 아군 필드 다음 위치에 행동가능으로 소환하고 자신의 방어기술(영혼탐식)을 영구히 삭제한다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09104,1,"유성검막 : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1을 2레벨 메테오로 교체하고 자신의 방어기술(유성검막)을 영구히 삭제한다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09105,1,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,,,enemy_hand_card_one,move_card,적 핸드 마법 1을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09106,1,초자연화 : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
