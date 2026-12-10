@@ -69,7 +69,7 @@ X05357,2,행동 가능한 아군 필 / 드 유닛 레벨의 합만큼 적 1부�
 X05358,1,아군 필드 장비능력 유닛 전체에 / 게 사교댄스 기술을 부여,activated,아군 필드 장비능력 유닛,,all_allies,grant_skill,사교댄스,n_turns:1,high,
 X05359,1,"토파즈,사파이어,에메랄드,루비, / 다이아몬드,탄자나이트 중 하나를 / 적 필드 유닛 전체에게 장착",activated,아이템 미장착 적 유닛,,all_enemies,equip_card,보석 아이템 중 하나를 적 필드 유닛 전체에 장착,instant,medium,무작위 아이템; 기존 장착 유닛 제외
 X05359,2,장착 아이템 이름수-1만큼 적 필 / 드유닛 각각 방체 단계별 데미지,activated,보석 아이템 장착 성공,,all_enemies,deal_damage,방체 단계별 피해량=장착 아이템 이름 수-1,instant,medium,복합; 드워프 전체면 피해+2
-X05359,3,공방체의 데미지 수치+2,activated,아군 필드 유닛 모두 드워프 종족,,all_enemies,deal_damage,방체 단계별 피해량+2,instant,high,특수 조건
+X05359,3,드워프 종족이면 데미지 수치+2,activated,아군 필드 유닛 모두 드워프 종족,,all_enemies,deal_damage,방체 단계별 피해량+2,instant,high,특수 조건
 X05360,1,아군 핸드 유닛1을 소각하고,activated,아군 핸드 유닛 존재,,ally_hand_card_one,discard_card,아군 핸드 유닛1 소각,instant,high,
 X05360,2,소각 / 한 유닛의 레벨만큼 적 필드 유닛 / 1부터 방체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 피해량=소각 유닛 레벨,instant,medium,복합
 X05361,1,아군 필드 최고레벨 / 유닛1의 암흑 소울만큼의 적 필드 / 유닛에게 무소울만큼 각각 방체 / 단계별 데미지,activated,아군 필드 유닛 전부 암흑속성 야수,,enemy_field_unit_1,deal_damage,방체 단계별 피해량=아군 최고레벨 유닛 암흑소울 수; 각 대상 피해 무소울 기준,instant,medium,복합; 대상 수·피해 산식
@@ -103,7 +103,7 @@ X05372,2,"적 필드 유닛 1,2,3에게 각각 하 / 급, 중급, 상급 중독�
 X05372,3,"적 필드 유닛 1,2,3에게 각각 하 / 급, 중급, 상급 중독상태를 2턴간 / 차례대로 부여",activated,적 필드 유닛1 행동불능,,enemy_field_unit_3,apply_status,"상급중독(AP-1, DP-2, HP-4)",n_turns:2,high,적 3번
 X05373,1,적 필드 마법 1과 동일한 효과로 / 마법이 발동,activated,적 필드 마법 존재,,game,other,적 필드 마법1과 동일한 효과로 마법 발동,instant,low,복제 효과의 구체 operation은 참조 마법에 의존
 X05373,2,아군 핸드 빈 / 공간에 재생성한다,activated,적 필드 마법 없음,,ally_hand_card_one,create_card,교감 재생성 레벨=전투턴 남은 금속소울; 최대10,instant,medium,복합
-X05374,1,아군 필드 유닛 전체 파괴,activated,아군 핸드·필드 유닛 전부 크리처 종족,,all_allies,destroy,아군 필드 유닛 전체 파괴,instant,high,
+X05374,1,필드유닛 전체 파괴,activated,아군 핸드·필드 유닛 전부 크리처 종족,,all_allies,destroy,아군 필드 유닛 전체 파괴,instant,high,
 X05374,2,파괴된 유닛레벨합으로 적 필드유 / 닛 1부터 방체 단계별 최대15 데 / 미지,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 피해량=파괴된 아군 유닛 레벨 합; 최대15,instant,medium,복합
 X05374,3,파괴된 유닛 레벨합 이하 / 레벨인 아군 핸드 크리쳐 종족 유 / 닛1을 아군 필드 빈공간에 소환,activated,아군 핸드 크리처 유닛 레벨≤파괴 유닛 레벨 합,,ally_field_unit_1,create_card,아군 핸드 크리처 유닛1을 필드 빈공간에 소환,instant,high,
 X05375,1,적 필드 유닛 전체의 코인을 +C5 / 로 변경하고,activated,,,all_enemies,set_symbol,코인을 +C5로 변경,permanent,high,
