@@ -69,8 +69,8 @@ X05424,1,"아군 필드 유닛1,2와 적 필드 유닛 최고 레벨 유닛1에�
 X05424,2,"아군 필드 유닛1,2와 적 필드 유닛 최고 레벨 유닛1에게 일반SP 카드를 장착시키고",activated,,,ally_field_unit_2,equip_card,일반SP 카드 장착,instant,high,아군 2번
 X05424,3,적 필드 유닛 최고 레벨 유닛1에게 일반SP 카드를 장착시키고,activated,,,enemy_field_unit_1,equip_card,일반SP 카드 장착,instant,high,적 최고레벨
 X05424,4,적 최고 레벨 유닛 자신의 레벨 절반(올림)만큼 AP/DP 감소,activated,,,enemy_field_unit_1,modify_stats,AP·DP 감소량=자신 레벨 절반(올림),instant,medium,복합
-X05425,1,적 필드 전체에게 아군 필드 / 유닛 전체가 장착한 아이템 수+1 / 만큼 방체 단계별 데미지,activated,,,all_enemies,deal_damage,방체 단계별 피해량=아군 필드 장착 아이템 수+1,instant,medium,복합
-X05425,2,"아군 / 핸드 빈공간 1에 @@레벨인 ""새 / 총"" 카드를 생성한다",activated,,,ally_hand_card_one,create_card,새총 카드 생성; 레벨 원문에 @@ 표기,instant,low,레벨 미상 원문 그대로
+X05425,1,적 필드 유닛 전체에게 아군 필드 / 유닛 전체가 장착한 아이템 수+1 / 만큼 방체 단계별 데미지,activated,,,all_enemies,deal_damage,방체 단계별 피해량=아군 필드 장착 아이템 수+1,instant,medium,복합
+X05425,2,적 필드 유닛 전체에게 아군 필드 / 유닛 전체가 장착한 아이템 수+1 / 만큼 방체 단계별 데미지,activated,,,ally_hand_card_one,create_card,새총 카드 생성; 레벨 원문에 @@ 표기,instant,low,레벨 미상 원문 그대로
 X05426,1,아군 핸드 비스트 종족 유닛1을 파괴하고,activated,아군 핸드 비스트 유닛 존재,,ally_hand_card_one,destroy,아군 핸드 비스트 종족 유닛1 파괴,instant,high,
 X05426,2,"파괴된 유닛의 레벨만큼 적 필드 유닛1,2 각각 물리데미지",activated,,,enemy_field_unit_1,deal_damage,물리 피해량=파괴 유닛 레벨,instant,medium,복합; 적 1번
 X05426,3,"파괴된 유닛의 레벨만큼 적 필드 유닛1,2 각각 물리데미지",activated,,,enemy_field_unit_2,deal_damage,물리 피해량=파괴 유닛 레벨,instant,medium,복합; 적 2번
@@ -87,7 +87,7 @@ X05429,3,발동후 아군 남은 빛소울이 20이상일 경우 핸드 빈공�
 X05430,1,"적 필드 최고 레벨 유닛의 레벨 절반(올림)만큼 적 유닛 1, 2의 공방 감소",activated,,,enemy_field_unit_1,modify_stats,AP·DP 감소량=적 최고레벨 유닛 레벨 절반(올림),instant,medium,복합; 적 1
 X05430,2,"적 필드 최고 레벨 유닛의 레벨 절반(올림)만큼 적 유닛 1, 2의 공방 감소",activated,,,enemy_field_unit_2,modify_stats,AP·DP 감소량=적 최고레벨 유닛 레벨 절반(올림),instant,medium,복합; 적 2
 X05431,1,"아군소각장 5장까지 삭 / 제후 삭제된 카드수X2만큼 HP, / 백필드 암흑지형수만큼 AP 가진 / 데스웜1 아군 필드 맨뒤에 소환",activated,아군 핸드·필드 모두 네크로멘서 소속; 아군 필드 네크로멘서 유닛1 이상,,ally_field_unit_1,create_card,데스웜 소환; HP=삭제 카드 수×2; AP=아군 백필드 암흑지형 수; 소각장 카드 최대5장 삭제,instant,medium,복합; 맨 뒤
-X05431,2,아군 필드 네크로멘서 소속 영구부여,activated,아군 핸드 불사의주문 존재,,ally_field_unit_1,change_affiliation,네크로멘서 소속 영구 부여,permanent,high,
+X05431,2,데스웜에게 네크로멘서 소속 / 영구부여,activated,아군 핸드 불사의주문 존재,,ally_field_unit_1,change_affiliation,네크로멘서 소속 영구 부여,permanent,high,
 X05431,3,클랜상태 무한턴부여,activated,아군 핸드 불사의주문 존재,,ally_field_unit_1,apply_status,클랜 상태,persistent,high,
 X05432,1,아군 필드 다음 위치에 드래곤브레스를 소환한다,activated,,,ally_field_unit_1,create_card,드래곤브레스 소환 수=아군 핸드 드래곤 종족 유닛 수,instant,medium,다음 위치
 X05433,1,적 필드 유닛 1부터 3까지에게,activated,아군 필드 아이템 장착 리자드 유닛 존재,,enemy_field_unit_1,deal_damage,AP≤80이면 HP 단계별 피해; AP≥90이면 방체 단계별 피해; 피해량=해당 리자드 유닛 AP,instant,medium,복합; 적 1~3 각각
