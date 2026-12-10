@@ -8458,7 +8458,7 @@ X03991,2,3장 소각당 1장의 꽃밭 / 을 아군 백필드 맨 뒤 생성.,ac
 X03992,1,아군 백필드 절벽의요새 1 / 파괴.,activated,아군 백필드 절벽의요새 1,,ally_backfield_terrain,destroy,,instant,high,
 X03992,2,아군 핸드 5Lv 이하 / 장비유닛 1에게 전투식량 / 장착하여 필드 다음위치에 / 소환한다.,activated,아군 핸드 장비 능력 유닛 1;레벨≤5,,ally_hand_unit_one,equip_card,card=전투식량,instant,medium,장착 후 다음 위치 소환 단계와 분리
 X03992,3,필드 다음위치에 / 소환한다.,activated,앞 단계에서 전투식량을 장착한 유닛,,own_player,create_card,destination=아군 필드 다음 위치,instant,medium,다음 위치 소환
-X03993,1,비교하여 다른 능력이면,activated,대응 슬롯의 아군·적군 유닛 능력치가 서로 다름,,other,apply_status,status=행동불능;scope=양쪽 대응 슬롯 유닛,n_turns:1,high,"필드 슬롯을 1:1 매칭해 비교하고, 능력치가 다른 대응 쌍의 양쪽 유닛 모두 행동불능. 지속시간 미기재 상태는 해당 턴만 적용."
+X03993,1,비교하여 다른 능력이면,activated,같은 슬롯 번호(1~5)의 아군·적군 유닛 능력 종류(장비·야수·마법·공통)가 서로 다름,,other,apply_status,status=행동불능;scope=같은 슬롯 번호의 아군·적군 유닛 쌍 모두;compare=능력 종류,n_turns:1,medium,"슬롯 1:1 매칭·능력 종류 비교(사용자 확인 12-10). 능력 종류 비교의 세부(아이템 장착 시 처리, 빈 슬롯)는 미확인. 지속시간 미기재라 그 턴만"
 X03994,1,글레디에이터로 교체한다.,activated,아군 핸드 아이템 카드 전체,,ally_hand_all,transform_card,card=글레디에이터;stats=해당 아이템 능력 수치,instant,medium,아이템별 능력 수치의 적용 항목 세부 미확정
 X03995,1,적군 핸드 첫번째 유닛이나 / 마법카드 1을 아군 필드 / 다음 위치 소환.,activated,적군 핸드 첫 번째 유닛 또는 마법 카드 1,,enemy_hand_card_one,create_card,destination=아군 필드 다음 위치,instant,high,다음 위치 소환
 X03995,2,아군 핸드 / 첫번째 유닛이나 마법카드 / 1이 NCS로 적군 핸드 이동,activated,아군 핸드 첫 번째 유닛 또는 마법 카드 1,,ally_hand_card_one,move_card,destination=적군 핸드;resource=NCS,instant,medium,NCS 변환과 이동을 함께 기록
