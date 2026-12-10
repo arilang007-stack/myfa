@@ -78,7 +78,7 @@ X09096,1,"AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공�
 X09097,1,"AP 1 이상 공격시, 상대를 공격한 후 상대의 DP 양수,음수기호를 변환시킨다",on_attack,,,opponent,flip_symbol,DP 양수/음수 기호 변환,this_attack,medium,조건부 또는 복합 효과
 X09098,1,"AP 1 이상 공격시, 적 필드 다음 유닛의 HP를 1감소시킨다",on_attack,,,next_enemy_field_unit,modify_stats,HP-1,this_attack,medium,조건부 또는 복합 효과
 X09099,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다",on_attack,,,opponent,replace_skill,일반공격기술,this_attack,medium,조건부 또는 복합 효과
-X09100,1,"AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다",on_attack,상대 레벨 수치가 자신 레벨 수치 이상,,opponent,add_bonus_damage,+1,+1,medium,조건부 또는 복합 효과
+X09100,1,"AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다",on_attack,상대 레벨 수치가 자신 레벨 수치 이상,,opponent,add_bonus_damage,+1,this_attack,medium,조건부 또는 복합 효과
 X09095,2,해당 유닛은 필드 소환시 열사상태가 1턴간 부여됩니다,on_summon,,,self,apply_status,열사상태,n_turns:1,medium,소환시 상태 부여
 X09095,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
 X09096,2,해당 유닛은 필드 소환시 열사상태가 1턴간 부여됩니다,on_summon,,,self,apply_status,열사상태,n_turns:1,medium,소환시 상태 부여

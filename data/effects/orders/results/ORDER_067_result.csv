@@ -22,9 +22,9 @@ X00443,2,HP+1.,other,,,self,modify_stats,HP=+1,permanent,medium,와치시터로 
 X00443,3,"AC+1, HP+2.",other,,,own_player,modify_coin,ap_coin=+1,permanent,medium,시계미장공으로 변환될 때 변화
 X00443,4,"AC+1, HP+2.",other,,,self,modify_stats,HP=+2,permanent,medium,시계미장공으로 변환될 때 변화
 X00444,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소, 공격 유닛의 소속이 크룩스교국이면 받는 데미지 2 감소.",on_defend,공격 유닛 소속이 있으면 피해 1 감소; 크룩스교국 소속이면 피해 2 감소,,self,reduce_damage_taken,소속 존재=1; 크룩스교국=2,this_attack,medium,조건별 피해 감소
-X00445,1,마일리지상점이동,other,,,game,none,,,high,안내
+X00445,1,마일리지상점이동,other,,,game,none,,instant,high,안내
 X00445,2,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴.",on_destroy,상대 유닛이 섀도우 능력 보유,,opponent,destroy,상대 유닛,instant,medium,섀도우 능력 조건
-X00446,1,마일리지상점이동,other,,,game,none,,,high,안내
+X00446,1,마일리지상점이동,other,,,game,none,,instant,high,안내
 X00446,2,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상,,opponent,swap_stats,AP와 HP 교환,n_turns:1,medium,수치 교환
 X00446,3,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴.",on_destroy,상대 유닛이 섀도우 능력 보유,,opponent,destroy,상대 유닛,instant,medium,섀도우 능력 조건
 X00448,1,AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상,,opponent,ignore_dp,직접공격 피해=자신 AP+상대 DP,this_attack,medium,DP를 더한 공격 산식
