@@ -241,3 +241,26 @@ X08827,6,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛
 X08828,6,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨로 변경,instant,medium,상태·후속 효과 분리
 X08829,6,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨로 변경,instant,medium,상태·후속 효과 분리
 X08830,6,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨로 변경,instant,medium,상태·후속 효과 분리
+X08749,1,"눈물꽃 : ●●●, +1 / =2 / +1, +5%",on_equip,,,equipped_unit,modify_stats,"AP+1, DP=2, HP+1",while_equipped,medium,보조 상태·장착·분기 효과
+X08751,1,"무도회가면 : ●●○, +2 / 0 / +2, +10%",on_equip,,,equipped_unit,modify_stats,"AP+2, DP+0, HP+2",while_equipped,medium,보조 상태·장착·분기 효과
+X08753,1,"헤일로 : +1 / 0 / +3, +5%",on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+3",while_equipped,medium,보조 상태·장착·분기 효과
+X08754,1,지니스의옷 : +1 / 0 / +1,on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+1",while_equipped,high,보조 상태·장착·분기 효과
+X08763,1,무소울을 0으로 변경한다.,on_kill,미러이미지 소환 조건 충족,,own_player,other,현재 턴 남은 무소울을 0으로 변경,instant,medium,보조 상태·장착·분기 효과
+X08766,1,라이프 21이상 : 아군 다음턴 생성 무소울 2 증가.,on_destroy,아군 라이프 21 이상,,own_player,generate_soul,아군 다음 턴 생성 무소울+2,instant,high,보조 상태·장착·분기 효과
+X08766,1,라이프 6이상~20이하 : 지형이 아닌 적 핸드 카드 1을 비밀의열쇠로 교체.,on_destroy,아군 라이프 6~20,,enemy_hand_card_one,transform_card,지형이 아닌 적 핸드 카드 1을 비밀의열쇠로 교체,instant,medium,보조 상태·장착·분기 효과
+X08766,1,라이프 5이하 : 아군 라이프 2 증가.,on_destroy,아군 라이프 5 이하,,own_player,modify_life,Life+2,instant,high,보조 상태·장착·분기 효과
+X08776,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,보조 상태·장착·분기 효과
+X08776,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,보조 상태·장착·분기 효과
+X08777,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08778,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08779,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08780,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08781,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08782,1,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
+X08790,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08791,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08792,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08793,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08794,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08795,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08796,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
