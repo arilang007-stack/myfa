@@ -1424,7 +1424,7 @@ X00715,1,슬롯유닛 행동불능,on_enchant,,,slot_unit,apply_status,status=�
 X00715,2,"해당 수치로 AP, DP감소",on_enchant,대상 수=슬롯 레벨,,all_allies,modify_stats,ap=-슬롯 레벨;dp=-슬롯 레벨;count=슬롯 레벨,n_turns:1,high,인첸트1210(Opus)
 X00716,1,야수화상태를 2턴간 부여,on_enchant,슬롯 카드가 마법; 대상 수=슬롯 마법 레벨,,all_enemies,apply_status,status=야수화;count=슬롯 마법 레벨,n_turns:2,high,인첸트1210(Opus)
 X00716,2,APHP+2,on_enchant,,,all_enemies,modify_stats,ap=+2;hp=+2;count=슬롯 마법 레벨,n_turns:1,high,인첸트1210(Opus)
-X00717,1,필드 유닛 1에게 크로스보우 카드 장착,on_enchant,슬롯 카드가 유닛; 적 아이템 미장착 필드 유닛1,,enemy_field_unit_1,equip_card,item=크로스보우,while_equipped,medium,"원문 ""적 핸드아이템을…"" 표현 모호; 인첸트1210(Opus)"
+X00717,1,필드 유닛 1에게 크로스보우 카드 장착,on_enchant,슬롯 카드가 유닛; 아이템 미장착 유닛,,ally_hand_unit_one,equip_card,item=크로스보우,while_equipped,medium,"사용자 해석(추정): 원문 ""적""을 설치자 시점으로 보아 아군 핸드 유닛1; 확정 아님; 인첸트1210(Opus)"
 X00718,1,적 필드 유닛은 DPHP+2,on_enchant,대상 수=슬롯 마법 레벨,,all_enemies,modify_stats,dp=+2;hp=+2;count=슬롯 마법 레벨,n_turns:1,high,인첸트1210(Opus)
 X00719,1,아군필드 맨 뒤 유닛1을 유소울 NCS로교체하며 적 핸드로 이동,on_enchant,슬롯 유닛과 같은 속성,,last_ally_field_unit,move_card,destination=적 핸드;soul=유소울 NCS로,instant,high,인첸트1210(Opus)
 X00719,2,다른 소속의 적 핸드유닛 1을 아군필드 맨 뒤로 이동,on_enchant,,,enemy_hand_unit_one,move_card,destination=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
