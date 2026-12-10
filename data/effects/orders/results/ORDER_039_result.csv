@@ -214,7 +214,7 @@ X08668,6,아군 필드 빈공간에 바아에크 1을 소환,activated,히어로
 X08668,7,아군 핸드에 위치한 4레벨 이상인 암흑속성 카드 1의 레벨을 1 감소시킨다,activated,히어로 카운터 3 사용; 아군 핸드 암흑속성 카드 레벨≥4,,ally_hand_card_one,modify_level,레벨-1,instant,high,
 X08669,1,공격시 레드랜드 히어로포인트를 1 증가시킨다,on_attack,,,own_player,modify_hero_point,레드랜드 히어로포인트+1,instant,high,
 X08669,2,"방어시, 레드랜드 히어로포인트가 2이상이면 레드랜드 히어로포인트를 2 감소시키고",on_defend,레드랜드 히어로포인트≥2,,own_player,modify_hero_point,레드랜드 히어로포인트-2,instant,high,
-X08669,3,자신의 유지비를 영구히 1 증가,on_defend,레드랜드 히어로포인트≥2,,self,modify_upkeep,유지비+1,permanent,high,
+X08669,3,자신의 유지비를 영구히 1,on_defend,레드랜드 히어로포인트≥2,,self,modify_upkeep,유지비+1,permanent,high,
 X08669,4,자신의 AP/HP를 영구히 3 증가시킨후 데미지를 받는다,on_defend,레드랜드 히어로포인트≥2,,self,modify_stats,"AP+3,HP+3",permanent,medium,
 X08669,5,좌측 히어로 창을 클릭한 후 자신의 메인페이즈에 활성화된 버튼을 눌러 사용이 가능합니다(불속성 히어로 레벨 1 이상 필요),passive,불속성 히어로 레벨 1 이상; 메인페이즈,,own_player,none,,,high,
 X08669,6,아군 필드 빈공간에 라테스루프 1을 소환,activated,히어로 카운터 3 사용,,ally_empty_slot,create_card,라테스루프 1,instant,high,
