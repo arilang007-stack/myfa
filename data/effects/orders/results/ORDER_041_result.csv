@@ -168,3 +168,36 @@ X08796,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태�
 X08796,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08796,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08796,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08817,1,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,클랜 상태,n_turns:3,high,상태·소환 효과
+X08817,1,"클랜상태 : 아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함).",on_status_start,,,self,modify_stats,동일 소속 유닛 수 1~10에 따른 AP/DP/HP 단계별 증가,n_turns:3,medium,상태·소환 효과
+X08818,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08819,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08820,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08821,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08822,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08823,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08824,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,,,last_ally_field_unit,create_card,속성별 지정 카드 1을 ●●레벨로 생성,instant,medium,상태·소환 효과
+X08825,1,섀도우오라(강림상태부여) : ○ - 자신에게 강림상태를 3턴간 부여한다.,activated,,,self,apply_status,강림 상태,n_turns:3,high,상태·소환 효과
+X08825,1,"강림상태 : 상태 해제시, 자신의 AP/DP/HP를 영구히 1 증가시킨 후, 화신의권능 방어기술을 영구히 추가 부여한다.",on_status_end,,,self,modify_stats,AP/DP/HP+1,permanent,medium,상태·소환 효과
+X08825,1,화신의권능 방어기술을 영구히 추가 부여한다.,on_status_end,,,self,grant_skill,화신의권능 방어기술,permanent,high,상태·소환 효과
+X08825,1,"화신의권능 : 자신 파괴시, 아군 핸드 빈공간에 ""용사의습격"" 또는 ""용의보주"" 1을 생성한다.",on_destroy,,,ally_empty_slot,create_card,용사의습격 또는 용의보주 1 생성,instant,medium,상태·소환 효과
+X08826,1,섀도우오라(강림상태부여) : ○ - 자신에게 강림상태를 3턴간 부여한다.,activated,,,self,apply_status,강림 상태,n_turns:3,high,상태·소환 효과
+X08826,1,"강림상태 : 상태 해제시, 자신의 AP/DP/HP를 영구히 1 증가시킨 후, 화신의권능 방어기술을 영구히 추가 부여한다.",on_status_end,,,self,modify_stats,AP/DP/HP+1,permanent,medium,상태·소환 효과
+X08826,1,화신의권능 방어기술을 영구히 추가 부여한다.,on_status_end,,,self,grant_skill,화신의권능 방어기술,permanent,high,상태·소환 효과
+X08826,1,"화신의권능 : 자신 파괴시, 아군 핸드 빈공간에 ""용사의습격"" 또는 ""용의보주"" 1을 생성한다.",on_destroy,,,ally_empty_slot,create_card,용사의습격 또는 용의보주 1 생성,instant,medium,상태·소환 효과
+X08827,1,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,,,self,remove_soul,자신의 유소울 또는 NCS소울 1 제거,instant,medium,상태·소환 효과
+X08827,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,상태·소환 효과
+X08827,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,상태·소환 효과
+X08827,1,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,해당 유닛 원본 속성 유소울 2레벨로 변경,instant,medium,상태·소환 효과
+X08828,1,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,,,self,remove_soul,자신의 유소울 또는 NCS소울 1 제거,instant,medium,상태·소환 효과
+X08828,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,상태·소환 효과
+X08828,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,상태·소환 효과
+X08828,1,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,해당 유닛 원본 속성 유소울 2레벨로 변경,instant,medium,상태·소환 효과
+X08829,1,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,,,self,remove_soul,자신의 유소울 또는 NCS소울 1 제거,instant,medium,상태·소환 효과
+X08829,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,상태·소환 효과
+X08829,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,상태·소환 효과
+X08829,1,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,해당 유닛 원본 속성 유소울 2레벨로 변경,instant,medium,상태·소환 효과
+X08830,1,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,,,self,remove_soul,자신의 유소울 또는 NCS소울 1 제거,instant,medium,상태·소환 효과
+X08830,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,상태·소환 효과
+X08830,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,상태·소환 효과
+X08830,1,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,해당 유닛 원본 속성 유소울 2레벨로 변경,instant,medium,상태·소환 효과
