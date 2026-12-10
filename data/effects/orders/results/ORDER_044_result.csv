@@ -49,3 +49,32 @@ X09103,1,"영혼탐식 : 방어시 적 핸드 카드 1을 소각하고, 적 소�
 X09104,1,"유성검막 : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1을 2레벨 메테오로 교체하고 자신의 방어기술(유성검막)을 영구히 삭제한다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09105,1,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,,,enemy_hand_card_one,move_card,적 핸드 마법 1을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09106,1,초자연화 : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09003,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09003,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09003,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09004,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09004,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09004,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09005,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09005,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09005,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09006,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09006,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09006,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09007,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09007,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09007,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09008,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,공통 섀도우·상태 및 후속 효과
+X09008,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,공통 섀도우·상태 및 후속 효과
+X09008,1,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09003,1,"헬파이어(공/방턴마법) : 적군 1, 2에게 지옥의 불꽃 상태를 부여한다.",on_summon,,,enemy_field_unit_1,apply_status,지옥의 불꽃 상태,n_turns:1,medium,공통 섀도우·상태 및 후속 효과
+X09003,1,"헬파이어(공/방턴마법) : 적군 1, 2에게 지옥의 불꽃 상태를 부여한다.",on_summon,,,enemy_field_unit_2,apply_status,지옥의 불꽃 상태,n_turns:1,medium,공통 섀도우·상태 및 후속 효과
+X09003,1,"지옥의불꽃 상태 : 최초 상태 부여시 상태 적용된 턴수만큼 HP감소, 지속 턴동안 데미지 1씩 증가.",on_status_start,최초 상태 부여,,self,modify_stats,HP를 적용된 턴 수만큼 감소,n_turns:1,medium,공통 섀도우·상태 및 후속 효과
+X09003,1,"지옥의불꽃 상태 : 최초 상태 부여시 상태 적용된 턴수만큼 HP감소, 지속 턴동안 데미지 1씩 증가.",on_status_start,지속 중 매턴,,self,deal_damage,데미지 1씩 증가,n_turns:1,medium,공통 섀도우·상태 및 후속 효과
+X09004,1,"근원의지혜 : 방어시, 아군 필드 행동가능한 다음 위치 유닛을 일반공격으로 영구 변경된 자기 자신으로 교체.",on_defend,,,next_ally_field_unit,replace_skill,방어기술 선 발동 후 자기 자신을 일반공격으로 영구 변경,permanent,medium,공통 섀도우·상태 및 후속 효과
+X09004,1,두번째 방어시 부터는 적 유닛의 공격력에 의해 피해를 당해 감소된 AP / DP / HP의 원본 유닛으로 교체됩니다.,on_defend,두 번째 방어 이후,,next_ally_field_unit,transform_card,적 공격으로 감소된 AP/DP/HP의 원본 유닛으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
+X09005,1,"아군 필드에 ""아츠카에삭""이 없으면 아군 필드 다음 위치에 능력치가 영구히 변경된 ""아츠카에삭(●○, 강한은폐, 3+C2 / 1 / 3)""을 소환한다.",on_attack,"AP 1 이상 공격, 아군 필드에 아츠카에삭 없음",,next_ally_field_unit,create_card,능력치 변경된 아츠카에삭 소환,instant,medium,공통 섀도우·상태 및 후속 효과
+X09006,1,고갈상태 : 상태 해제시 아이템 미착용 유닛일 경우 파괴.,on_status_end,아이템 미착용 유닛,,self,destroy,자신 파괴,instant,high,공통 섀도우·상태 및 후속 효과
+X09007,1,적 핸드에 위치한 지형 수+1 만큼 자신의 AP/HP를 증가시킨다.,on_kill,적 핸드에 메마른대지 카드가 2장 이상이면 지형 변경 없이 적용,,self,modify_stats,적 핸드 지형 수+1만큼 AP/HP 증가,instant,medium,공통 섀도우·상태 및 후속 효과
+X09008,1,"자신 파괴시, 아군 필드 빈공간에 ""로젠나이트"", ""천상의검사S""을 소환한 후",on_destroy,아군 필드 빈공간 있음,,ally_empty_slot,create_card,"로젠나이트, 천상의검사S 소환",instant,medium,공통 섀도우·상태 및 후속 효과
+X09008,1,"아군 핸드 지형 제외 카드 1을 ""창공""으로 교체한다.",on_destroy,,,ally_hand_card_one,transform_card,지형 제외 핸드 카드 1을 창공으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
