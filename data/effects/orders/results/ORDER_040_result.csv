@@ -178,3 +178,32 @@ X08746,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방�
 X08746,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
 X08747,1,퍼스트펌프킹 → 문리퍼 : AP+1.,passive,자신이 문리퍼로 변환,self,modify_stats,AP+1,while_on_field,medium,보조 능력 및 상태 효과
 X08747,1,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,자신이 퍼스트펌프킹으로 변환,self,modify_stats,AP/HP+2,while_on_field,medium,보조 능력 및 상태 효과
+X08706,1,섀도우오라(그림자부활) : ●+++(연속 사용시 3소울 증가) - 아군 필드 부활의그림자 상태가 없는 유닛 1에게 부활의그림자 상태를 4턴간 부여한다.,activated,아군 필드 부활의그림자 상태가 없는 유닛,ally_field_unit_1,apply_status,부활의그림자 상태,n_turns:4,medium,복합 부가 효과 분리
+X08706,1,"그림자부활(상태) : 상태 발동시, 아군 필드에 샤일루어비스가 없으면, 자신을 샤일루어비스로 교체한다.",on_status_start,아군 필드에 샤일루어비스가 없음,self,transform_card,자신을 샤일루어비스로 교체,instant,medium,복합 부가 효과 분리
+X08707,1,자신의 유지비 1을 유소울로 변경,on_kill,자신의 유지비가 0이면 마법 소환안함,self,convert_soul,유지비 1을 유소울로 변경,instant,medium,복합 부가 효과 분리
+X08707,1,"섀도우펌핑(화염익) : ●+++(연속 사용시 3소울 증가) / 아군 필드 불속성 마법 1을 파괴하고, 자신의 유소울 1을 유지비로 변경한 후",activated,"아군 필드에 불속성 마법 존재, 자신의 유소울 1 이상",ally_field_unit_1,destroy,아군 필드 불속성 마법 1 파괴,instant,medium,복합 부가 효과 분리
+X08707,1,자신의 유소울 1을 유지비로 변경,activated,자신의 유소울 1 이상,self,convert_soul,유소울 1을 유지비로 변경,instant,medium,복합 부가 효과 분리
+X08707,1,파괴한 마법의 레벨 절반(내림)만큼 공체를 영구히 증가시킨다.,activated,아군 필드 마법이 있고 자신의 유소울이 1 이상,self,modify_stats,AP/DP/HP를 파괴한 마법 레벨 절반(내림)만큼 증가,permanent,medium,복합 부가 효과 분리
+X08708,1,미러크리스탈(마법) : 아군 필드 유닛 1에게 혼란공격기술 부여후,on_summon,,ally_field_unit_1,grant_skill,혼란공격기술,n_turns:1,medium,복합 부가 효과 분리
+X08708,1,"적 필드유닛 1,2의 공격 코인을 xC1로 교체",on_summon,,enemy_field_unit_1,modify_coin,공격 코인을 xC1로 교체,n_turns:1,medium,복합 부가 효과 분리
+X08708,1,"적 필드유닛 1,2의 공격 코인을 xC1로 교체",on_summon,,enemy_field_unit_2,modify_coin,공격 코인을 xC1로 교체,n_turns:1,medium,복합 부가 효과 분리
+X08708,1,"섀도우오라(변화) : ●+++(연속 사용시 3소울 증가) - 아군 필드 마법 1을 파괴하고, 적 최고레벨 유닛 1에게 변이 상태를 1턴간 부여하고",activated,,slot_card,destroy,아군 필드 마법 1 파괴,instant,medium,복합 부가 효과 분리
+X08708,1,적 최고레벨 유닛 1에게 변이 상태를 1턴간 부여하고,activated,,enemy_field_unit_1,apply_status,변이 상태,n_turns:1,medium,복합 부가 효과 분리
+X08708,1,자신을 섀도우오라(불안정한힘)를 가진 여왕엘류이드C로 교체.,activated,,self,transform_card,여왕엘류이드C로 교체,instant,medium,복합 부가 효과 분리
+X08709,1,섀도우오라(야수의습격) : ●●++(연속 사용시 2소울 증가) - 표적 상태가 걸려있지 않은 적 최고레벨 유닛 1에게 표적 상태를 1턴 부여하고,activated,표적 상태가 걸려있지 않은 적 최고레벨 유닛,enemy_field_unit_1,apply_status,표적 상태,n_turns:1,medium,복합 부가 효과 분리
+X08709,1,일반공격으로 변경한뒤,activated,,enemy_field_unit_1,replace_skill,일반공격으로 변경,n_turns:1,medium,복합 부가 효과 분리
+X08709,1,자신을 섀도우오라(망각의미로)를 가진 에네퍼브렌C로 교체한다.,activated,,self,transform_card,에네퍼브렌C로 교체,instant,medium,복합 부가 효과 분리
+X08709,1,중급망각 상태가 걸려있지 않은 적 최고레벨 유닛 1에게 중급망각 상태를 1턴 부여한다.,activated,중급망각 상태가 걸려있지 않은 적 최고레벨 유닛,enemy_field_unit_1,apply_status,중급망각 상태,n_turns:1,medium,복합 부가 효과 분리
+X08710,1,섀도우펌핑(오블리제) : ●● / 자신의 AP를 1 증가시키고,activated,,self,modify_stats,AP+1,instant,high,복합 부가 효과 분리
+X08710,1,자신의 DP를 자신의 유지비와 동일한 수치로 변경한다.,activated,,self,set_stats,DP=유지비,instant,medium,복합 부가 효과 분리
+X08711,1,섀도우펌핑(포스오버) : ●+++(연속 사용시 3소울 증가) / 적 필드 상태가 가장 많이 부여된 유닛 1의 상태를 모두 제거하고,activated,적 필드에서 상태가 가장 많이 부여된 유닛,enemy_field_unit_1,remove_status,해당 유닛의 상태 모두 제거,instant,medium,복합 부가 효과 분리
+X08711,1,"제거된 상태 수만큼 자신의 AP, HP 증가시킨다.",activated,,self,modify_stats,AP/HP를 제거 상태 수만큼 증가,instant,medium,복합 부가 효과 분리
+X08712,1,섀도우펌핑(솔라라이트) : ●● / 적 필드 태양광휘 상태가 부여된 유닛 1의 태양광휘 상태를 제거한 후,activated,적 필드 태양광휘 상태가 부여된 유닛,enemy_field_unit_1,remove_status,태양광휘 상태 제거,instant,medium,복합 부가 효과 분리
+X08712,1,자신의 AP/HP를 3 증가시키고,activated,,self,modify_stats,AP/HP+3,instant,high,복합 부가 효과 분리
+X08712,1,유지비를 영구히 1 증가시킨다.,activated,,self,modify_upkeep,유지비+1,permanent,high,복합 부가 효과 분리
+X08712,1,"태양광휘 상태 : 상태 발동시, 자신 AP-2, DP-1.",on_status_start,,self,modify_stats,"AP-2, DP-1",n_turns:3,high,복합 부가 효과 분리
+X08712,1,"태양광휘부여 상태 : 상태 발동시, 적 필드 유닛 전체에게 태양광휘상태를 3턴간 부여한다.",on_status_start,,all_enemies,apply_status,태양광휘 상태,n_turns:3,medium,복합 부가 효과 분리
+X08713,1,"부활의주문 : 자신 파괴시, 아군 핸드 카드 1의 홀짝과 적 핸드 카드 1의 홀짝이 같으면",on_destroy,아군 핸드 카드 1과 적 핸드 카드 1의 레벨 홀짝이 같음,ally_hand_card_one,create_card,아군 소각장 맨 위 유닛 1을 필드 맨 뒤에 행동불능 이동,instant,medium,복합 부가 효과 분리
+X08714,1,아군 필드 다음위치에 순수한레비 1을 행동가능으로 소환한다.,on_destroy,아군 핸드 슬롯 1 유닛을 열정의홀던으로 교체했음,next_ally_field_unit,create_card,순수한레비 1 행동가능 소환,instant,medium,복합 부가 효과 분리
+X08714,1,"발동시 턴 수가 12 이상이면, 유지비2, 공방체 2/1/2씩 영구히 증가시킨 후",activated,턴 수가 12 이상,self,modify_stats,"유지비+2, AP/DP/HP+2/1/2",permanent,medium,복합 부가 효과 분리
+X08714,1,특수기술을 기술파괴/기술방어로 교체.,activated,턴 수가 12 이상,self,replace_skill,특수기술을 기술파괴/기술방어로 교체,permanent,medium,복합 부가 효과 분리
