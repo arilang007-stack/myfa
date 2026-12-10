@@ -174,5 +174,5 @@ trigger:
 
 ### 12-5. 사용자 확인 (2026-12-10)
 - 공격·방어 시 상대에게 거는 수치 변화는 그 턴만 → `n_turns:1`. "무한턴" 명시만 `persistent`.
-- ● = 자신 속성 소울 1. C = 코인(operation `modify_coin`, value 예 `coin=+1`). AC/DC/HC는 미확인 → other+low 유지.
+- ● = 자신 속성 소울 1. C = 코인, AC = AP코인, DC = DP코인, HC = HP코인 → operation `modify_coin`, value 예 `coin=+1` / `ap_coin=+1` / `dp_coin=+1` / `hp_coin=-1`. 기존 other 행도 이렇게 고친다.
 - `=N` 수치는 `set_stats`(modify_stats 금지).
