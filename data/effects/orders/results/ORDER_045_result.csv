@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09107,1,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09108,1,"대지강타 / : 방어시 적 핸드 카드 1을 소각하고, 자신의 방어기술(대지강타)를 영구히 삭제한 뒤 소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고, 소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09109,1,"인연의끈 / : 방어시 적 핸드 카드 1을 소각하고, 자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후 자신의 방어기술(인연의끈)을 삭제한다.",on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09110,1,"제압의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 제압시리즈 아이템 장착. 1~2레벨유닛 파괴시 - 제압의길, 3~4레벨 유닛 파괴시 제압의권위, 5~6레벨 유닛 파괴시 제압의권능, 7~8레벨 이상 유닛 파괴시 제압의보호.",on_kill,파괴한 상대 레벨 1~2,,self,equip_card,제압의길 장착,while_equipped,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09111,1,선물하기 : 자신 파괴 시 자신 보유 Kill수만큼 상대 핸드카드 1번부터 성탄절선물 카드로 교체 : 성탄절선물 : (0 / 0 / 0).,on_destroy,,,enemy_hand_card_one,transform_card,자신 킬 수만큼 상대 핸드 카드 1번부터 성탄절선물로 교체,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09112,1,증오능력 : 자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1.,on_destroy,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09115,1,장거리공격 : AP 1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP 1 이상 공격하여 상대에게 데미지를 줌,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09116,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09119,1,"야수조련 : AP 1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,"AP 1 이상 공격, 상대가 야수",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09120,1,"기술간파 : AP 1 이상 공격시, 상대가 특수기술을 보유했다면 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09121,1,"석화공격 : AP 1 이상 공격시, 상대의 AP를 0으로 변경하고, 상대의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,"AP=0, DP+1",n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09122,1,"방어강탈 : AP 1 이상 공격시, 상대에게 방어기술이 있는 경우, 상대의 방어기술을 영구히 제거하고 자신에게 제거한 방어기술을 영구히 추가부여한다.",on_attack,"AP 1 이상 공격, 상대에게 방어기술 있음",,enemy_field_unit_1,remove_ability,상대 방어기술 제거,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09123,1,"장거리공격 : AP 1 이상 공격시, 상대 HP에 1 데미지 이상을 주면 반격받지 않는다.",on_attack,AP 1 이상 공격하여 상대 HP에 1 이상 데미지,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09124,1,"약탈공격 : AP 1 이상 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,자신과 상대 코인 수 차이만큼 추가데미지,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09125,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09126,1,순화능력 : AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,"AP 1 이상 공격, 상대 AP가 5 이상",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09134,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09135,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09136,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09137,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09138,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09139,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09140,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 필드 유닛 무소울+1,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09141,1,"약화공격 : AP 1 이상 공격시, 상대 AP/DP를 1 감소시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,AP/DP-1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09142,1,"방패파괴 : AP 1 이상 공격시, 상대의 DP를 0으로 변경시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,DP=0,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09143,1,"디펜브레스 : AP 1 이상 공격시, 아군 핸드 유닛 1의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09144,1,"재생능력 : 공격시, 자신의 HP를 1증가시킨다.",on_attack,,,self,modify_stats,HP+1,this_attack,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09145,1,"환상제거 : AP 1 이상 공격시, 상대가 보유한 상태를 영구히 제거한다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,remove_status,상대 보유 상태 제거,permanent,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09146,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 1의 AP/DP/HP를 1씩 감소시킨다.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09147,1,"예측공격 : AP 1 이상 공격시, 자신과 상대의 AP의 홀짝이 동일하면 상대의 AP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 자신과 상대 AP 홀짝이 동일",,enemy_field_unit_1,set_stats,AP=0,n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09148,1,"매직체인지 : 적 1 파괴시, 적 백필드에 매직랜드가 존재하면 매직랜드 1을 파괴하고, 매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다.",on_kill,적 백필드에 매직랜드 존재,,enemy_backfield_terrain,destroy,적 매직랜드 1 파괴,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09153,1,노화공격 : AP 1 이상으로 공격시 상대의 AP-2.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,AP-2,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09154,1,"화염공격 : AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,"AP 1 이상 공격, 자신의 AP가 상대 DP보다 높음",,enemy_field_unit_1,modify_stats,DP/HP-1,n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09155,1,"방어이용 : AP 1 이상 공격시, 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09156,1,"치명공격 : AP 1 이상 공격시, 상대의 HP를 1로 변경시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,HP=1,this_attack,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09157,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 1의 AP/DP/HP를 1씩 감소시킨다.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09158,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09159,1,"디펜브레스 : AP 1 이상 공격시, 아군 핸드 유닛 1의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09169,1,"사신의집행 : AP 4 이상 공격시 자신과 상대의 이름수 차이로 추가 데미지, 이름수가 같으면 적 유닛의 AP/HP를 절반(내림)으로 변경시킨 후 데미지.",on_attack,"AP 4 이상 공격, 자신과 상대 이름 수가 같음",,enemy_field_unit_1,modify_stats,AP/HP 절반(내림),this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09170,1,메테오스웜 : AP 4 이상 공격시 행동가능한 다음 적 필드 유닛1에게 HP 4 데미지를 준다.,on_attack,AP 4 이상 공격,,next_enemy_field_unit,deal_damage,HP 4 데미지,instant,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09171,1,"스피릿스톰 : AP 4 이상 공격시 적 필드 유닛 전체가 가진 기호를 모두 하향기호(▼)로 변경하고, 하향기호가 있는 적군 유닛의 AP를 2감소 시킨다.(한턴만 변경).",on_attack,AP 4 이상 공격,,all_enemies,set_symbol,모든 기호를 ▼로 변경,n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09172,1,"네이쳐드레인 : AP 4 이상 공격시 적군 필드 상태 보유 유닛 수만큼 자신의 AP/HP를 증가시킨 후 공격하고, 상대 유닛의 상태를 영구히 제거한다.",on_attack,AP 4 이상 공격,,self,modify_stats,적 필드 상태 보유 유닛 수만큼 AP/HP 증가,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09173,1,"타임슬래시 : AP 4 이상 공격시 턴의 1의자리가 4이하면 상대 유닛의 AP를 4 감소시킨 뒤 공격, 턴의 1의자리가 5이상이면 턴의 1의 자리 수 절반(내림)만큼 상대에게 추가 데미지.",on_attack,"AP 4 이상 공격, 턴 1의 자리가 4 이하",,enemy_field_unit_1,modify_stats,AP-4,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09174,1,리벤지히트 : AP 4 이상 공격시 아군 필드 행동가능한 다음위치 유닛에게 리벤지 방어 기술을 영구 추가부여한다.,on_attack,AP 4 이상 공격,,next_ally_field_unit,grant_skill,리벤지 방어기술,permanent,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09175,1,"뇌광검기 : AP 4 이상 공격시 자신을 제외한 아군 필드 행동가능한 다음위치 유닛 1에게 낙뢰상태를 부여하고, 적필드 맨 뒤 유닛1에게 감전 상태를 1턴간 부여한다.",on_attack,AP 4 이상 공격,,next_ally_field_unit,apply_status,낙뢰 상태,n_turns:1,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09176,1,"인연끊기 : AP 4 이상 공격시 적 필드 유닛 1,2의 종족 또는 소속이 같으면 적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_1,change_race,종족을 없음으로 변경,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09177,1,"반격각인 : AP 4 이상 공격시, 자신의 방어력을 4로 변경하고 자신의 공격기술을 실드어택으로 변경한다.",on_attack,AP 4 이상 공격,,self,set_stats,DP=4,permanent,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09178,1,히트웨이브 : AP1 이상 공격시 적 필드 최저레벨 유닛 1에게 스턴상태를 1턴간 부여.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09192,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09199,1,심심한마왕 : AP1 이상 공격시 아군 필드에 아기해골전사가 없으면 아군 필드 빈공간에 하급강화 상태가 1턴 부여된 아기해골전사 소환.,on_attack,"AP 1 이상 공격, 아군 필드에 아기해골전사가 없음, 필드 빈공간 있음",,ally_empty_slot,create_card,하급강화 상태 1턴 부여된 아기해골전사 소환,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
