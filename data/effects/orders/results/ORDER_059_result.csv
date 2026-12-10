@@ -13,7 +13,7 @@ X09021,2,파소에가디언 → 파소에아처 : AP+1,passive,상성카드=파�
 X09022,1,쫄딱망한핀톤 → 협상의대가 : 쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=쫄딱망한핀톤,,self,modify_stats,쫄딱망한핀톤→협상의대가:AP/HP+1,while_on_field,medium,상성효과
 X09022,2,협상의대가 → 쫄딱망한핀톤 : AP+1,passive,상성카드=협상의대가,,self,modify_stats,AP+1,while_on_field,medium,상성효과
 X09023,1,매지컬아처 → 피어스발탄 : 매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=매지컬아처,,self,modify_stats,매지컬아처→피어스발탄:AP/HP+1,while_on_field,medium,상성효과
-X09023,2,피어스발탄 → 매지컬아처 : AP+1,passive,상성카드=피어스발탄,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X09023,2,피어스발탄 → 매지털아처 : AP+1,passive,상성카드=피어스발탄,,self,modify_stats,AP+1,while_on_field,medium,상성효과
 X09024,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
 X09024,2,희생자 → 제물탐색자 : AP/HP+1,passive,상성카드=희생자,,self,modify_stats,AP+1;HP+1,while_on_field,medium,상성효과
 X09024,3,제물탐색자 → 희생자 : AP+1,passive,상성카드=제물탐색자,,self,modify_stats,AP+1,while_on_field,medium,상성효과
@@ -34,7 +34,7 @@ X09029,2,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=�
 X09029,3,협상의대가 → 쫄딱망한핀톤 : AP+1,passive,상성카드=협상의대가,,self,modify_stats,AP+1,while_on_field,medium,상성효과
 X09030,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
 X09030,2,매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=매지컬아처,,self,modify_stats,AP+1;HP+1,while_on_field,medium,상성효과
-X09030,3,피어스발탄 → 매지컬아처 : AP+1,passive,상성카드=피어스발탄,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X09030,3,피어스발탄 → 매지털아처 : AP+1,passive,상성카드=피어스발탄,,self,modify_stats,AP+1,while_on_field,medium,상성효과
 X09038,1,공격시 적 소각장에 아이템이 없으면 추가 데미지+2,on_attack,적 소각장에 아이템이 없음,,opponent,add_bonus_damage,+2,this_attack,medium,조건부 추가 피해
 X09038,2,자신파괴시 적 소각장 아이템 1을 NCS소울로 아군 핸드 빈공간에 이동,on_destroy,자신파괴시,,ally_empty_slot,move_card,적 소각장 아이템 1을 NCS소울로 이동,instant,medium,복합 효과; 소울 변환 후 핸드 빈공간으로 이동
 X09039,1,"AP1이상 공격시, 적 필드 다음 위치 행동가능 유닛 1의 기술을 영구히 일반공격으로 변경한다",on_attack,AP1이상 공격시,,next_enemy_field_unit,replace_skill,일반공격,permanent,medium,다음 위치 행동가능 유닛
