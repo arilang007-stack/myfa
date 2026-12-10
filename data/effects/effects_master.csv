@@ -2290,7 +2290,7 @@ X01164,1,아군 적군 필드 유닛 전체에게 자폭공격기술을 부여,o
 X01164,2,아군 적군 필드 유닛 전체에게 자폭공격기술을 부여,on_enchant_expire,,,all_enemies,grant_skill,skill=자폭공격,n_turns:1,high,인첸트1210(Opus)
 X01165,1,슬롯 유닛을 순수한영혼으로 교체,on_enchant,,,slot_unit,transform_card,card=순수한영혼,instant,high,인첸트1210(Opus)
 X01165,2,적 필드 유닛1을 순수한영혼으로교체,on_enchant,레벨 > 슬롯,,enemy_field_unit_1,transform_card,card=순수한영혼,instant,high,인첸트1210(Opus)
-X01166,1,적 필드 유닛1의 능력에 따른 공격기술과 방어기술을 영구히 부여,on_enchant,슬롯 야수,,slot_unit,grant_skill,skill=적1 능력별 공격·방어기술,permanent,medium,능력별 기술 목록 미상; 인첸트1210(Opus)
+X01166,1,적 필드 유닛1의 능력에 따른 공격기술과 방어기술을 영구히 부여,on_enchant,슬롯 야수,,slot_unit,replace_skill,"copy_from=적 필드 유닛1;skills=공격기술,방어기술;능력종류 무관",permanent,high,사용자확인: 적1 카드의 공격·방어기술을 복사해 교체(영구). 예) 삼두룡이면 공격흡수·생명흡수; 인첸트1210(Opus)
 X01167,1,APHP 3 증가,on_enchant,슬롯 위 소속,,slot_unit,modify_stats,ap=+3;hp=+3,n_turns:1,high,인첸트1210(Opus)
 X01167,2,AP에고정 기호를 부여,on_enchant,,,slot_unit,set_symbol,ap_symbol=*,n_turns:1,high,인첸트1210(Opus)
 X01168,1,[맹덕신서]1을 아군 핸드 빈공간에 1 생성,on_enchant,슬롯 위 소속·아이템 장착,,ally_hand_all,create_card,card=맹덕신서;count=1,instant,high,인첸트1210(Opus)
