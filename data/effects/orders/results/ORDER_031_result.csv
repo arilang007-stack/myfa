@@ -46,9 +46,9 @@ X06702,1,아군적군 필드 맨 뒤 유닛은 각각,activated,,,last_ally_fiel
 X06702,2,레벨에 맞는 산타클로스소속 유닛으로 교체후,activated,,,last_enemy_field_unit,transform_card,레벨별 산타클로스 소속 유닛으로 교체,instant,medium,복합
 X06702,3,아군적군 필드 산타클로스소속 유닛 수만큼,activated,산타클로스 소속이 아닌 적 필드 유닛,,all_enemies,deal_damage,피해량=필드 산타클로스 소속 유닛 수,instant,medium,복합
 X06702,4,영구2 증가한 성탄절양말을 장착.,on_summon,교체된 아군 유닛이 산타클로스 소속,,equipped_unit,equip_card,성탄절양말 장착; 공체 영구 +2,while_equipped,medium,복합
-X06702,5,성탄절양말 : +1 / +1 / +1,passive,성탄절양말 장착,,equipped_unit,modify_stats,"AP+1, DP+1, HP+1",while_equipped,medium,아이템 수치
-X06702,6,성탄절양말 : 선물하기,passive,성탄절양말 장착,,equipped_unit,grant_skill,선물하기,while_equipped,medium,아이템 기술
-X06702,7,성탄절양말 장착시 공체 영구 +2,activated,성탄절양말 장착,,equipped_unit,modify_stats,"AP+2, HP+2",permanent,medium,효과문 장착 보너스
+X06702,5,+1 / +1 / +1,passive,성탄절양말 장착,,equipped_unit,modify_stats,"AP+1, DP+1, HP+1",while_equipped,medium,아이템 수치
+X06702,6,선물하기,passive,성탄절양말 장착,,equipped_unit,grant_skill,선물하기,while_equipped,medium,아이템 기술
+X06702,7,공체가 영구2 증가한 성탄절양말을 장착.,activated,성탄절양말 장착,,equipped_unit,modify_stats,"AP+2, HP+2",permanent,medium,효과문 장착 보너스
 X06790,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상으로 공격,,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
 X06790,2,"물의정령술사 → 선더닛시N : AP/HP+2, DP+1",passive,상성카드=선더닛시N,,self,modify_stats,"AP/HP+2, DP+1",while_on_field,medium,상성효과
 X06790,3,코인률+10%,passive,상성카드=선더닛시N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
