@@ -2382,8 +2382,8 @@ X01213,1,"코인이 +로 영구변경되고 클랜 상태가 3턴간 부여된 "
 X01213,2,"열사 상태가 1턴간부여된 ""시계학자""로 교체",on_enchant,블라토브 아님,,slot_unit,transform_card,card=시계학자(열사 1턴),instant,high,인첸트1210(Opus)
 X01214,1,슬롯유닛의 AP를 감소,on_enchant,,,slot_unit,modify_stats,ap=-유소울;dp=+유지비,n_turns:1,high,인첸트1210(Opus)
 X01214,2,실드어택 기술을부여,on_enchant,,,slot_unit,grant_skill,skill=실드어택,n_turns:1,high,인첸트1210(Opus)
-X01215,1,레벨이 40이면슬롯 마법을 파괴,on_enchant,마법 레벨 40,,slot_card,destroy,,instant,medium,"원문 레벨 40/30, 오기 가능성; 인첸트1210(Opus)"
-X01215,2,적 필드 유닛1의 APHP가 5 증가,on_enchant,마법 레벨 30,,enemy_field_unit_1,modify_stats,ap=+5;hp=+5,n_turns:1,medium,"원문 레벨 30, 오기 가능성; 인첸트1210(Opus)"
+X01215,1,레벨이 40이면슬롯 마법을 파괴,on_enchant,마법 레벨 4,,slot_card,destroy,,instant,high,"DB원문 40/30은 오기, 사용자확인 4/3; 인첸트1210(Opus)"
+X01215,2,적 필드 유닛1의 APHP가 5 증가,on_enchant,마법 레벨 3,,enemy_field_unit_1,modify_stats,ap=+5;hp=+5,n_turns:1,high,"DB원문 40/30은 오기, 사용자확인 4/3; 인첸트1210(Opus)"
 X01216,1,슬롯 좀비 종족 유닛의 HP를 증가,on_enchant,슬롯 좀비,,slot_unit,modify_stats,hp=+유지턴×유지비,n_turns:1,high,인첸트1210(Opus)
 X01216,2,유지비를 유소울로 영구히 교체,on_enchant,,,slot_unit,convert_soul,from=무소울 floor(유지비/2)개;to=유소울,permanent,high,인첸트1210(Opus)
 X01217,1,아군 필드 맨뒤 유닛1과 아군 핸드 유닛 1에게,on_enchant,슬롯이 흡혈공격 부여 아이템 장착,,last_ally_field_unit,equip_card,item=슬롯 아이템 원본 복사,while_equipped,high,인첸트1210(Opus)
