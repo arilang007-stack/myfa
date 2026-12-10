@@ -140,31 +140,31 @@ X08788,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 �
 X08789,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
 X08789,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08789,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
-X08790,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08790,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08790,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08790,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08791,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08791,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08791,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08791,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08792,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08792,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08792,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08792,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08793,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08793,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08793,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08793,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08794,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08794,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08794,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08794,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08795,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08795,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08795,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08795,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
-X08796,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
 X08796,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
 X08796,4,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
 X08796,5,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
@@ -254,13 +254,13 @@ X08778,9,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), �
 X08779,10,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
 X08780,9,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
 X08781,10,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,,,self,apply_status,포비든소울 상태,persistent,medium,보조 상태·장착·분기 효과
-X08790,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08791,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08792,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08793,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08794,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08795,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
-X08796,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08790,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08791,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08792,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08793,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08794,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08795,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
+X08796,6,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,,self,remove_status,체인지타입 상태 제거,instant,medium,보조 상태·장착·분기 효과
 X08776,9,마일리지상점이동 / ② 카드변환소에서 변환 가능,other,,,game,none,획득처·카드변환소 안내,,high,획득처 안내이므로 효과 없음
 X08777,11,마일리지상점이동 / ② 카드변환소에서 변환 가능,other,,,game,none,획득처·카드변환소 안내,,high,획득처 안내이므로 효과 없음
 X08778,10,마일리지상점이동 / ② 카드변환소에서 변환 가능,other,,,game,none,획득처·카드변환소 안내,,high,획득처 안내이므로 효과 없음
