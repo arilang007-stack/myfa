@@ -1,4 +1,4 @@
-# REVIEW_027 — 효과 22개 재검수 (X01742 ~ X01908, 종류: 아이템)
+# REVIEW_027 — 효과 25개 재검수 (X06614 ~ X06683, 종류: 마법)
 
 이 작업은 **이미 만들어진 효과 표를 원문과 다시 대조해 틀린 곳을 찾는 일**이다. 새로 분류하는 일이 아니다. 이전 맥락은 없다고 생각하고 아래 순서를 **번호대로** 따른다.
 
@@ -13,7 +13,7 @@
 
 - 결과 파일 1: `data/effects/review/results/REVIEW_027_verdict.csv`
 - 결과 파일 2: `data/effects/review/results/REVIEW_027_fixrows.csv` (FIX가 하나도 없으면 헤더만 있는 파일)
-- 보고 형식(한 줄): `REVIEW_027 완료. ID 22/22, OK a / FIX b / ASK c, 불확실: X0….`
+- 보고 형식(한 줄): `REVIEW_027 완료. ID 25/25, OK a / FIX b / ASK c, 불확실: X0….`
 - 이 파일에 있는 ID만 다룬다. 다른 ID·다른 파일의 내용을 가져와 섞지 않는다.
 
 ## 줄 표기법
@@ -21,239 +21,207 @@
 
 ---
 
-### X01742 | 럭키코인 | 아이템 | 카드 1장
-- 효과문: +1 / =1 / +1 +15%
-- 능력_규칙설명: ☆ 상성효과 : 레이디비앙카에게 AP+2, HP+1 효과를 줍니다. / ☆ 상성유닛 : 레이디비앙카.
+### X06614 | 켄드밸런스 | 마법 | 카드 1장
+- 효과문: 아군 핸드 카드1 영구히 레벨-1, / (최소2) 적 핸드 유닛1 영구히 레 / 벨+1 후 레벨 변경된 유닛 수만큼 / 아군 필드 유닛 전체 공체 증가. / ※ 발동후 아군 필드 "이계의복수 / 자" 존재하면 아군 필드 맨뒤 행 / 동불능 재생성, 소각장 "이계복수 / 자" 존재시 삭제 후 핸드 재생성.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
-  - r4 | 레이디비앙카에게 AP+2, HP+1 효과를 줍니다 | passive | 상성카드=레이디비앙카 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+1 | while_equipped | high | ∅
-  - r5 | 상성유닛 : 레이디비앙카 | passive | 상성카드=레이디비앙카 | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 핸드 카드1 영구히 레벨-1, / (최소2) | activated | 아군 핸드 카드1 레벨>2 | ∅ | ally_hand_card_one | modify_level | level=-1;min=2;target=아군 핸드 카드1 | permanent | high | ∅
+  - r2 | 적 핸드 유닛1 영구히 레 / 벨+1 후 | activated | 적 핸드 유닛1 존재 | ∅ | enemy_hand_unit_one | modify_level | level=+1;target=적 핸드 유닛1 | permanent | high | ∅
+  - r3 | 레벨 변경된 유닛 수만큼 / 아군 필드 유닛 전체 공체 증가. | activated | 앞서 아군/적군 레벨 변경 성공 | ∅ | all_allies | modify_stats | ap=+레벨 변경된 유닛 수;hp=+레벨 변경된 유닛 수;targets=아군 필드 유닛 전체 | n_turns:1 | high | ∅
+  - r4 | 발동후 아군 필드 "이계의복수 / 자" 존재하면 아군 필드 맨뒤 행 / 동불능 재생성, | activated | 아군 필드에 "이계의복수자" 존재 | ∅ | last_ally_field_unit | create_card | card=이계의복수자 복사본;count=1;destination=아군 필드 맨 뒤;action_state=disabled | instant | high | ∅
+  - r5 | 소각장 "이계복수 / 자" 존재시 삭제 후 | activated | 아군 소각장에 "이계복수자" 존재;아군 핸드 빈공간 존재 | ∅ | ally_discard_pile | discard_card | card=이계복수자;count=1 | instant | high | ∅
+  - r6 | 핸드 재생성. | activated | 아군 소각장에 "이계복수자" 존재;아군 핸드 빈공간 존재 | ∅ | ally_hand_card_one | create_card | card=이계복수자;count=1;destination=아군 핸드 | instant | high | ∅
 
-### X01752 | 갑각충방패 | 아이템 | 카드 1장
-- 효과문: 0 / +2 / +1 +5% / 일반공격기술부여
-- 능력_규칙설명: ☆ 상성효과 : HP+1. / ☆ 상성카드 : 그릭, 자이언트그릭.
+### X06615 | 켄드사이클론 | 마법 | 카드 1장
+- 효과문: 적 핸드 / 필드의 카드 종류 중에 / 서 마법 카드 수가 가장 많고 아 / 군 필드에 유닛이 존재하면, 아군 / 필드 유닛 1과 적 핸드/필드의 모 / 든 마법 카드를 함께 파괴한다. / ※ 실패시, 적 핸드 마법 전체의 / 무소울을 영구히 1 증가시킨다.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 0 / +2 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+2;hp=+1 | while_equipped | high | ∅
-  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r3 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
-  - r4 | HP+1 | passive | 상성카드=그릭, 자이언트그릭 | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
-  - r5 | 상성카드 : 그릭, 자이언트그릭 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 적 핸드 / 필드의 카드 종류 중에 / 서 마법 카드 수가 가장 많고 아 / 군 필드에 유닛이 존재하면, 아군 / 필드 유닛 1과 | activated | 적 핸드/필드 카드 종류 중 마법 카드 수가 최다;아군 필드 유닛 존재 | ∅ | ally_field_unit_1 | destroy | target=아군 필드 유닛1 | instant | high | ∅
+  - r2 | 필드의 모 / 든 마법 카드를 함께 파괴한다. | activated | 적 핸드/필드 마법 카드 수가 최다;아군 필드 유닛 존재 | ∅ | all_enemies | destroy | target=적 필드 마법 카드 전체 | instant | high | ∅
+  - r3 | 적 핸드/ | activated | 적 핸드/필드 마법 카드 수가 최다;아군 필드 유닛 존재 | ∅ | enemy_hand_card_one | destroy | target=적 핸드 마법 카드 전체 | instant | high | ∅
 
-### X01772 | 울트릭로드 | 아이템 | 카드 1장
-- 효과문: =4 / =1 / +2 / 기술간파공격부여
-- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
+### X06616 | 영웅의신화 | 마법 | 카드 1장
+- 효과문: 아군 필드 유닛 1을 파괴한 후, / 파괴된 유닛보다 덱포인트가 낮은 / 적필드 카드 1을 아군필드 맨뒤에 / 이동시키고, 파괴된 유닛보다 덱 / 포인트가 높은 적필드 카드 1을 / 아군핸드 빈공간 ncs소울로 이동 / ※ 발동후, 적 핸드 마법 전체의 / 무소울을 1 증가시킨다.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+2 | while_equipped | high | ∅
-  - r4 | 기술간파공격부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파공격 | while_equipped | high | ∅
-  - r5 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r1 | 아군 필드 유닛 1을 파괴한 후, | activated | 아군 필드 유닛1 존재 | ∅ | ally_field_unit_1 | destroy | target=아군 필드 유닛1 | instant | high | ∅
 
-### X01775 | 본플룻 | 아이템 | 카드 1장
-- 효과문: +1 / +2 / 0 / 기술간파기술부여
-- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
+### X06617 | 블러핑 | 마법 | 카드 1장
+- 효과문: 아군 필드 유닛 전체의 공/체의 / +코인은 영구히 2개 증가시키고, / -코인은 영구히 2개 감소시킨다. / 적군 필드 유닛 전체의 +코인은 / 영구히 2개 감소시키고, -코인은 / 영구히 2개 증가시킨다.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 / +2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+2;hp=0 | while_equipped | high | ∅
-  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
-  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r1 | 아군 필드 유닛 전체의 공/체의 / +코인은 영구히 2개 증가시키고, / -코인은 영구히 2개 감소시킨다. | activated | ∅ | ∅ | all_allies | modify_coin | plus_coin=+2;minus_coin=-2;filter=아군 필드 유닛 전체 | permanent | high | ∅
+  - r2 | 적군 필드 유닛 전체의 +코인은 / 영구히 2개 감소시키고, -코인은 / 영구히 2개 증가시킨다. | activated | ∅ | ∅ | all_enemies | modify_coin | plus_coin=-2;minus_coin=+2;filter=적군 필드 유닛 전체 | permanent | high | ∅
 
-### X01778 | 포레스만돌린 | 아이템 | 카드 1장
-- 효과문: 0 / ▲1 / +2 / 기술간파기술부여
-- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
+### X06618 | 메테오리턴 | 마법 | 카드 1장
+- 효과문: 백필드 생성 유소울이 1종류 이 / 하 이고, 아군 핸드/필드/소각장 / "메트"가 존재하면, 아군 필드의 / "메트"를 제외한 최저레벨 유닛1 / 을 "메트"로 교체하고 변경전 유 / 닛 레벨과 "메트"의 레벨차로 아 / 군 필드 유닛 전체 공체 증가.
+- 능력_규칙설명: ★ 메트 : ●●○○, 5+2C2 / 1 / 4. 마법 능력.※ 변경된 메트를 기준으로 AP/HP증가가 발동 합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 0 / ▲1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=▲1;hp=+2 | while_equipped | high | ∅
-  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
-  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r1 | 최저레벨 유닛1 / 을 | activated | 아군 백필드 생성 유소울 종류≤1;아군 핸드/필드/소각장에 메트 존재 | ∅ | ally_field_unit_1 | transform_card | to=메트;target=아군 필드 최저레벨 유닛1;exclude=메트 | instant | high | ∅
+  - r2 | 변경전 유 / 닛 레벨과 | activated | 앞서 메트로 교체 성공 | ∅ | all_allies | modify_stats | ap=+abs(교체 전 유닛 레벨-메트 레벨);hp=+동일 수 | n_turns:1 | high | ∅
 
-### X01781 | 그라비티로드 | 아이템 | 카드 1장
-- 효과문: +1 / =1 / +1 +5% / 기술간파기술부여
-- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
+### X06620 | 폭염화 | 마법 | 카드 1장
+- 효과문: 아군 필드 유닛 중 [첸], [제너], / [크릭], [디컨] 중 1개 이상이 존 / 재하면 아군 필드 폭염족 종족 유 / 닛 1을 아군 소각장의 [디컨] 유 / 닛으로 교체하고, 교체된 [디컨] / 의 AP를 아군 핸드 폭염족 종족 / 유닛 수만큼 영구히 증가시킨다.
+- 능력_규칙설명: ※ 디컨 : ●●○○, 방패파괴, 룬워드, 6/ 1-C1 /5.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r4 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
-  - r5 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r1 | 아군 필드 폭염족 종족 유 / 닛 1을 아군 소각장의 [디컨] 유 / 닛으로 교체하고, | activated | 아군 필드 첸/제너/크릭/디컨 유닛 1개 이상;아군 소각장 디컨 유닛 존재 | ∅ | ally_field_unit_1 | transform_card | to=아군 소각장 디컨 유닛1;filter=아군 필드 폭염족 유닛1 | instant | high | ∅
+  - r2 | 교체된 [디컨] / 의 AP를 아군 핸드 폭염족 종족 / 유닛 수만큼 영구히 증가시킨다. | activated | 아군 필드 폭염족 유닛 교체 성공 | ∅ | ally_field_unit_1 | modify_stats | ap=+아군 핸드 폭염족 종족 유닛 수;target=교체된 디컨 | permanent | high | ∅
 
-### X01782 | 언데드소드 | 아이템 | 카드 1장
-- 효과문: +3 / -1 / +2 / 기술간파기술부여
-- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
+### X06621 | 차가운공포 | 마법 | 카드 1장
+- 효과문: 아군 필드 유닛 중 [아기곰], [빅 / 폴], [폴린], [폴칸] 중 1개 이상 / 이 존재하면 아군필드 폴라베어스 / 소속 유닛 수만큼의 적필드 유닛 / 공체를 2로 나누고(내림), 아군 / 핸드/필드 폴라베어스 소속 유닛 / 수만큼 적필드 유닛1부터 HP 단 / 계별 데미지.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +3 / -1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=-1;hp=+2 | while_equipped | high | ∅
-  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
-  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r1 | 아군필드 폴라베어스 / 소속 유닛 수만큼의 적필드 유닛 / 공체를 2로 나누고(내림), | activated | 아군 필드 아기곰/빅폴/폴린/폴칸 유닛 1개 이상 | ∅ | all_enemies | set_stats | ap=floor(AP/2);hp=floor(HP/2);count=아군 필드 폴라베어스 소속 유닛 수;selection=앞쪽부터 | n_turns:1 | high | ∅
+  - r2 | 아군 / 핸드/필드 폴라베어스 소속 유닛 / 수만큼 적필드 유닛1부터 HP 단 / 계별 데미지. | activated | 아군 필드 아기곰/빅폴/폴린/폴칸 유닛 1개 이상 | ∅ | all_enemies | deal_damage | damage=아군 핸드+필드 폴라베어스 소속 유닛 수;method=HP 단계별;target_start=적 필드 유닛1 | instant | high | ∅
 
-### X01794 | 빈휩 | 아이템 | 카드 1장
-- 효과문: =4 / +2 / 0
-- 능력_규칙설명: ☆ 상성효과 : 빈휩 장착시 : 태세킬러N _ HP+4. / ☆ 상성카드 : 태세킬러N.
+### X06622 | 신비한콩 | 마법 | 카드 1장
+- 효과문: 아군필드 유닛 중 [키린], [룩스] / , [로엔], [프린] 중 1개 이상이 / 존재하면 아군 소각장 위레브종족 / 유닛 전체를 삭제하고, 삭제수로 / 아군 필드 위레브 종족 유닛 1의 / 공체를 증가, 삭제수로 아군 필드 / 위레브 종족유닛 수이하 최저레벨 / 인 적군 필드 유닛1 공체를 감소.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
-  - r2 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | dp=+2 | while_equipped | high | ∅
-  - r3 | HP+4 | passive | 상성카드=태세킬러N | ∅ | equipped_unit | modify_stats | hp=+4 | while_equipped | high | ∅
-  - r4 | 상성카드 : 태세킬러N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 소각장 위레브종족 / 유닛 전체를 삭제하고, | activated | 아군 필드 키린/룩스/로엔/프린 유닛 1개 이상 | ∅ | ally_discard_pile | discard_card | filter=위레브 종족 유닛;count=all | instant | high | ∅
+  - r2 | 삭제수로 / 아군 필드 위레브 종족 유닛 1의 / 공체를 증가, | activated | 아군 소각장 위레브 종족 유닛 삭제 성공 | ∅ | ally_field_unit_1 | modify_stats | ap=+삭제한 위레브 유닛 수;hp=+삭제한 위레브 유닛 수;filter=위레브 종족 | n_turns:1 | high | ∅
 
-### X01802 | 포이즌나이프 | 아이템 | 카드 1장
-- 효과문: 0 / =1 / +3 / 치명공격기술부여
-- 능력_규칙설명: 치명공격 : AP1 이상으로 공격시 상대의 HP=1. / ☆ 상성효과 : DP+1, HP+2. / ☆ 상성카드 : 숲의이단아.
+### X06623 | 장비조정 | 마법 | 카드 1장
+- 효과문: 아군필드 유닛 중 [마렌], [골목 / 대장], [에일], [퍼렌] 중 1개 이 / 상 존재하면 아군필드 캐논슈터즈 / 유닛 전체 AP를 아군 핸드/필드 / 캐논슈터즈 유닛 수만큼 증가, 아 / 군핸드 캐논슈터즈 유닛수이하 적 / 필드 최저레벨 유닛1 공체 아군핸 / 드 캐논슈터즈 유닛수만큼 감소.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r2 | +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
-  - r3 | 치명공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=치명공격 | while_equipped | high | ∅
-  - r4 | AP1 이상으로 공격시 상대의 HP=1 | on_attack | AP ≥ 1 | ∅ | opponent | set_stats | hp=1 | n_turns:1 | high | ∅
-  - r5 | DP+1, HP+2 | passive | 상성카드=숲의이단아 | ∅ | equipped_unit | modify_stats | dp=+1;hp=+2 | while_equipped | high | ∅
-  - r6 | 상성카드 : 숲의이단아 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군필드 캐논슈터즈 / 유닛 전체 AP를 아군 핸드/필드 / 캐논슈터즈 유닛 수만큼 증가, | activated | 아군 필드 마렌/골목대장/에일/퍼렌 유닛 1개 이상 | ∅ | all_allies | modify_stats | ap=+아군 핸드+필드 캐논슈터즈 유닛 수;filter=아군 필드 캐논슈터즈 | n_turns:1 | high | ∅
 
-### X01803 | 미스릴갑옷 | 아이템 | 카드 1장
-- 효과문: +1 / =2 / =6 / 은폐공격기술부여
-- 능력_규칙설명: 은폐공격 : 공격시 자신의 DP+1. / ☆ 상성효과 : AP/HP+2. / ☆ 상성카드 : 배반의기사.
+### X06624 | 지저왕의의지 | 마법 | 카드 1장
+- 효과문: 아군 필드 유닛 중 [코볼], [드릴 / 라], [크립톤], [트론] 중 1개 이 / 상 존재시 아군 소각장 [트론] 1 / 을 필드 빈공간에 소환한 후, 소 / 환된 [트론]의 공방체합으로 아군 / 핸드 지저인 종족 유닛 수만큼의 / 적 필드 유닛1부터 공방체 단계별 / 데미지를 준다.
+- 능력_규칙설명: ※ 트론 : ●●○○, 투척공격, 룬워드, 5+C1/0+2C1/5+1C1.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
-  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
-  - r3 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=6 | while_equipped | high | ∅
-  - r4 | 은폐공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=은폐공격 | while_equipped | high | ∅
-  - r5 | 공격시 자신의 DP+1 | on_attack | ∅ | ∅ | self | modify_stats | dp=+1 | this_attack | high | ∅
-  - r6 | AP/HP+2 | passive | 상성카드=배반의기사 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | ∅
-  - r7 | 상성카드 : 배반의기사 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 소각장 [트론] 1 / 을 필드 빈공간에 소환한 후, | activated | 아군 필드 코볼/드릴라/크립톤/트론 유닛 1개 이상;아군 소각장 트론 존재;아군 필드 빈공간 | ∅ | next_ally_field_unit | move_card | card=아군 소각장 트론1;destination=아군 필드 빈공간 | instant | high | ∅
+  - r2 | 소 / 환된 [트론]의 공방체합으로 아군 / 핸드 지저인 종족 유닛 수만큼의 / 적 필드 유닛1부터 공방체 단계별 / 데미지를 준다. | activated | 아군 소각장 트론 소환 성공 | ∅ | all_enemies | deal_damage | damage=소환된 트론의 AP+DP+HP;count=아군 핸드 지저인 종족 유닛 수;method=공방체 단계별;target_start=적 필드 유닛1 | instant | high | ∅
 
-### X01805 | 에너지볼 | 아이템 | 카드 1장
-- 효과문: +2 / +1 / +1 / 주문제압기술부여
-- 능력_규칙설명: 주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.
+### X06628 | 선상의대결 | 마법 | 카드 1장
+- 효과문: 아군 필드 파이레트소속 유닛들의 / 유소울종류 총합이 2속성이상이면 / 아군 소각장 최고레벨인 파이레트 / 소속 유닛 1을 아군 필드 맨 뒤에 / 소환하고 적군 소각장 최고레벨인 / 유닛 1을 적 필드 맨 뒤에 소환한 / 후 소환 유닛을 제외한 아군 적군 / 필드 유닛 전체를 파괴한다.
+- 능력_규칙설명: ※ 아군 필드 듀얼 파이레트 소속 유닛 1만 있어도 발동합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +2 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | 주문제압기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=주문제압 | while_equipped | high | ∅
-  - r3 | AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1 | on_attack | AP ≥ 1; 상대가 마법 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
+  - r1 | 아군 소각장 최고레벨인 파이레트 / 소속 유닛 1을 아군 필드 맨 뒤에 / 소환하고 | activated | 아군 필드 파이레트 유닛 유소울 종류 총합≥2;아군 소각장 파이레트 유닛 존재 | ∅ | last_ally_field_unit | create_card | card=아군 소각장 최고레벨 파이레트 유닛1;count=1;destination=아군 필드 맨 뒤 | instant | high | 최고레벨 동률 선택 기준 미상
+  - r2 | 적군 소각장 최고레벨인 / 유닛 1을 적 필드 맨 뒤에 소환한 / 후 | activated | 적 소각장 유닛 존재;아군 필드 파이레트 유소울 종류 총합≥2 | ∅ | last_enemy_field_unit | create_card | card=적 소각장 최고레벨 유닛1;count=1;destination=적 필드 맨 뒤 | instant | high | ∅
 
-### X01807 | 레드파이프 | 아이템 | 카드 1장
-- 효과문: +1 / 0 / +2 / 무기제압기술부여
-- 능력_규칙설명: 무기제압 / AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.
+### X06629 | 요정의반격 | 마법 | 카드 1장
+- 효과문: 아군 필드 페어리 종족 유닛의 유 / 소울 종류 총합이 2속성이상이면, / 아군 소각장의 페어리 종족 유닛 / 을 모두 삭제하고, 삭제 수 절반 / (내림)만큼인 적 필드 유닛에게 / (최대3) 각각 중급망각, 중급중독 / 중급블라인드 상태를 4턴간 부여.
+- 능력_규칙설명: ※ 아군 필드 듀얼 페어리 종족 유닛 1만 있어도 발동합니다. / ★ 중급망각상태 : 일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소. / ★ 중급중독 상태 : HP-3 효과. / ★ 중급블라인드 상태 : AP-4.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | 무기제압기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=무기제압 | while_equipped | high | ∅
-  - r3 | AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1 | on_attack | AP ≥ 1; 상대가 장비 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
+  - r1 | 아군 소각장의 페어리 종족 유닛 / 을 모두 삭제하고, | activated | 아군 필드 페어리 유닛 유소울 종류 총합≥2;아군 소각장 페어리 유닛 존재 | ∅ | ally_discard_pile | discard_card | filter=페어리 종족 유닛;count=all | instant | high | ∅
+  - r2 | 각각 중급망각 | activated | 아군 소각장 페어리 유닛 삭제 성공 | ∅ | all_enemies | apply_status | status=중급망각;count=min(3,floor(삭제한 페어리 유닛 수/2));selection=적 필드 앞쪽부터 | n_turns:4 | high | 첫 번째 대상에 중급망각
 
-### X01822 | 파도의주술병 | 아이템 | 카드 1장
-- 효과문: +1 / =1 / +2 +5%
-- 능력_규칙설명: ☆ 상성효과 : 파도의주술병 장착시 : 더블카라베드N _ AP/DP/HP+1, 코인확률+10%. / ☆ 상성카드 : 더블카라베드N.
+### X06630 | 달빛밟기 | 마법 | 카드 1장
+- 효과문: 아군 필드 로그 소속 유닛들의 유 / 소울 종류 총합이 2속성이상이면, / 아군 필드 최고 AP인 로그 소속 / 유닛1의 AP수치만큼 적 필드 최 / 고AP 유닛1과 최저AP 유닛1의 / AP/HP를 각각 감소시키고, 추 / 가로 적 핸드 유닛 1의 AP/DP / 도 절반(내림)으로 변경한다.
+- 능력_규칙설명: ※ 아군 필드 듀얼 로그 소속 유닛 1만 있어도 발동합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+2 | while_equipped | high | ∅
-  - r4 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r5 | AP/DP/HP+1 | passive | 상성카드=더블카라베드N; 파도의주술병 장착 | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r6 | +10% | passive | 상성카드=더블카라베드N; 파도의주술병 장착 | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
-  - r7 | 상성카드 : 더블카라베드N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 필드 최고 AP인 로그 소속 / 유닛1의 AP수치만큼 적 필드 최 / 고AP 유닛1과 최저AP 유닛1의 / AP/HP를 각각 감소시키고, | activated | 아군 필드 로그 유닛 존재 | ∅ | all_enemies | modify_stats | ap=-(아군 필드 최고 AP 로그 유닛 AP);hp=-(동일 수);targets=적 필드 최고 AP 유닛1, 최저 AP 유닛1 | n_turns:1 | high | ∅
+  - r2 | 추 / 가로 적 핸드 유닛 1의 AP/DP / 도 절반(내림)으로 변경한다. | activated | ∅ | ∅ | enemy_hand_unit_one | set_stats | ap=floor(AP/2);dp=floor(DP/2);target=적 핸드 유닛1 | hand_then_1turn | high | 기간정리1210:핸드유닛스탯(필드 올리기 전까지 유지, 올린 뒤 1턴 후 원복)
 
-### X01830 | 요정의귀걸이 | 아이템 | 카드 1장
-- 효과문: 0 / +1 / 0 / 솔생성능력부여
-- 능력_규칙설명: 솔생성 / AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
+### X06631 | 위압의포효 | 마법 | 카드 1장
+- 효과문: 아군 필드 비스트 종족 유닛의 유 / 소울 종류 총합이 2속성이상이면, / 아군 소각장 최고레벨인 비스트 / 종족 유닛 1의 공방체 수치로 적 / 필드 최고레벨 유닛 1의 공방체를 / 각각 감소시키고, 아군 핸드 비스 / 트 종족 유닛 1의 공방체도 증가.
+- 능력_규칙설명: ※ 아군 필드 듀얼 비스트 종족 유닛 1만 있어도 발동합니다.※ EX) 소각장 대상 유닛이 포가튼(5/1/8)이면, 적 공방체를 각각 -5/-1/-8 감소시킵니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 0 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=0 | while_equipped | high | ∅
-  - r2 | 솔생성능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
-  - r3 | AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | 자신의 속성 소울=1;when=next_turn | instant | high | 다음 턴에 속성 소울 생성
+  - r1 | 아군 소각장 최고레벨인 비스트 / 종족 유닛 1의 공방체 수치로 적 / 필드 최고레벨 유닛 1의 공방체를 / 각각 감소시키고, | activated | 아군 필드 비스트 유소울 종류 총합≥2;아군 소각장 비스트 유닛 존재 | ∅ | enemy_field_unit_1 | modify_stats | ap=-(아군 소각장 최고레벨 비스트 유닛 AP);dp=-(동일 DP);hp=-(동일 HP);target=적 필드 최고레벨 유닛1 | n_turns:1 | high | ∅
+  - r2 | 아군 핸드 비스 / 트 종족 유닛 1의 공방체도 증가. | activated | 아군 필드 비스트 유소울 종류 총합≥2;아군 소각장 비스트 유닛 존재 | ∅ | ally_hand_unit_one | modify_stats | ap=+아군 소각장 최고레벨 비스트 유닛 AP;dp=+동일 DP;hp=+동일 HP;target=아군 핸드 비스트 유닛1 | hand_then_1turn | high | 기간정리1210:핸드유닛스탯(필드 올리기 전까지 유지, 올린 뒤 1턴 후 원복)
 
-### X01844 | 냉혹의지팡이 | 아이템 | 카드 1장
-- 효과문: =5 / 0 / =2 / 기술봉쇄기술부여
-- 능력_규칙설명: 기술봉쇄 / AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.
+### X06632 | 기사의무장 | 마법 | 카드 1장
+- 효과문: 아군 필드 나이트 소속 유닛의 유 / 소울 종류 총합이 2속성이상이면, / 아군 필드 나이트 소속 유닛 전체 / 의 공격코인수치 합만큼 적 필드 / 유닛1부터 방체 단계별 대미지를 / 주고 아군 필드 나이트 소속 유닛 / 전체 공격코인수 합만큼 아군 나 / 이트 소속 유닛1의 AP/HP 증가.
+- 능력_규칙설명: ※ 아군 필드 듀얼 나이트 소속 유닛 1만 있어도 발동합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =5 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=5 | while_equipped | high | ∅
-  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=2 | while_equipped | high | ∅
-  - r3 | 기술봉쇄기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술봉쇄 | while_equipped | high | ∅
-  - r4 | AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | special_skill=일반기술 | n_turns:1 | high | ∅
+  - r1 | 아군 필드 나이트 소속 유닛 전체 / 의 공격코인수치 합만큼 적 필드 / 유닛1부터 방체 단계별 대미지를 / 주고 | activated | 아군 필드 나이트 유소울 종류 총합≥2 | ∅ | all_enemies | deal_damage | damage=아군 필드 나이트 소속 유닛 전체 공격코인 수치 합;method=방체 단계별;target_start=적 필드 유닛1 | instant | high | ∅
+  - r2 | 아군 나 / 이트 소속 유닛1의 AP/HP 증가. | activated | 아군 필드 나이트 유소울 종류 총합≥2 | ∅ | ally_field_unit_1 | modify_stats | ap=+아군 필드 나이트 소속 유닛 전체 공격코인 수치 합;hp=+동일 수;filter=나이트 | n_turns:1 | high | ∅
 
-### X01864 | 억압의투구 | 아이템 | 카드 1장
-- 효과문: 0 / =2 / +1 -5% / 약화공격기술부여
-- 능력_규칙설명: 약화공격 / AP1 이상으로 공격시 상대는 AP-1 , DP-1.
+### X06633 | 광기의부름 | 마법 | 카드 1장
+- 효과문: 아군 핸드 라이칸스롭 종족 유닛 / 수이하 레벨인 아군 소각장 라이 / 칸스롭 종족 유닛 1,2를 아군 필 / 드 빈공간에 차례대로 소환한 후, / 소환된 유닛에게 아군 핸드 마법 / 수 만큼인 유지턴이 적용된 광폭 / 화 상태를 부여한다.
+- 능력_규칙설명: ★ 광폭화 : 상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가.▶ 킬수가 0이어도 +효과를 부여받습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
-  - r2 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
-  - r3 | -5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-5% | while_equipped | high | ∅
-  - r4 | 약화공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=약화공격 | while_equipped | high | ∅
-  - r5 | AP1 이상으로 공격시 상대는 AP-1 , DP-1 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
+  - r1 | 아군 핸드 라이칸스롭 종족 유닛 / 수이하 레벨인 아군 소각장 라이 / 칸스롭 종족 유닛 1,2를 아군 필 / 드 빈공간에 차례대로 소환한 후, | activated | 아군 핸드 라이칸스롭 종족 유닛 수>0;아군 필드 빈공간 존재 | ∅ | next_ally_field_unit | move_card | card=아군 소각장 라이칸스롭 유닛;count=최대2;filter=레벨≤아군 핸드 라이칸스롭 유닛 수;destination=아군 필드 빈공간;order=순서대로 | instant | high | ∅
 
-### X01870 | 재생의창 | 아이템 | 카드 1장
-- 효과문: +2 / 0 / +1 +5% / 재생능력부여
-- 능력_규칙설명: 재생능력 : 공격시 자신의 HP+1. / ☆ 상성효과 : 재생의창 장착시 : 하쉬롯트N _ HP+3, 코인확률+10%. / ☆ 상성카드 : 하쉬롯트N.
+### X06634 | 잔혹한습성 | 마법 | 카드 1장
+- 효과문: 아군 필드 고블린 종족 유닛 수 / ×2만큼인 적 필드 유닛의 공체를 / 절반(올림)으로 변경한 후 대상에 / 게 자폭공격기술을 부여한다.
+- 능력_규칙설명: ★ 자폭공격 : 자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +2 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+1 | while_equipped | high | ∅
-  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r3 | 재생능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=재생능력 | while_equipped | high | ∅
-  - r4 | 공격시 자신의 HP+1 | on_attack | ∅ | ∅ | self | modify_stats | hp=+1 | this_attack | high | ∅
-  - r5 | HP+3 | passive | 상성카드=하쉬롯트N; 재생의창 장착 | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
-  - r6 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=상성카드=하쉬롯트N; 재생의창 장착 | while_equipped | high | ∅
-  - r7 | 상성카드 : 하쉬롯트N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 필드 고블린 종족 유닛 수 / ×2만큼인 적 필드 유닛의 공체를 / 절반(올림)으로 변경한 후 | activated | ∅ | ∅ | all_enemies | set_stats | ap=ceil(AP/2);hp=ceil(HP/2);count=아군 필드 고블린 종족 유닛 수×2;selection=적 필드 앞쪽부터 | n_turns:1 | high | ∅
+  - r2 | 대상에 / 게 자폭공격기술을 부여한다. | activated | 앞서 능력치 변경 대상 | ∅ | all_enemies | grant_skill | skill=자폭공격;targets=앞서 AP/HP 변경된 적 필드 유닛 | n_turns:1 | high | 자폭공격: 자신의 AP/DP/HP 합으로 공격 후 소멸; 기간정리1210:R2/Q3
 
-### X01872 | 축복의샘물 | 아이템 | 카드 1장
-- 효과문: +1 / +1 / +1 / 순환능력부여
-- 능력_규칙설명: 순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. / ☆ 상성효과 : 추기경N이 축복의샘물 장착시 : AP/DP/HP+1. / ☆ 상성카드 : 추기경N.
+### X06635 | 대마법의재림 | 마법 | 카드 1장
+- 효과문: 아군 핸드 위자드 소속 유닛 1을 / 소각한 후, 소각한 유닛의 레벨만 / 큼 아군 필드 위자드 소속인 유닛 / 1,2의 AP/HP를 증가시키고, / 소각한 유닛의 유소울, 무소울 수 / 치와 레벨이 같은 아군 소각장 위 / 자드 소속 마법을 공방턴 변경하 / 여 각각 1개씩 아군 핸드로 이동.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | 순환능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=순환능력 | while_equipped | high | ∅
-  - r3 | AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0 | on_attack | AP ≥ 1; 상대 AP ≥ 5 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
-  - r4 | AP/DP/HP+1 | passive | 상성카드=추기경N; 축복의샘물 장착 | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r5 | 상성카드 : 추기경N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 핸드 위자드 소속 유닛 1을 / 소각한 후, | activated | 아군 핸드 위자드 유닛1 존재 | ∅ | ally_hand_unit_one | discard_card | target=아군 핸드 위자드 유닛1 | instant | high | ∅
+  - r2 | 소각한 유닛의 레벨만 / 큼 아군 필드 위자드 소속인 유닛 / 1,2의 AP/HP를 증가시키고, | activated | 아군 핸드 위자드 유닛1 소각 성공 | ∅ | all_allies | modify_stats | ap=+소각한 위자드 유닛 레벨;hp=+동일 수;targets=아군 필드 위자드 유닛1,2 | n_turns:1 | high | ∅
 
-### X01885 | 모래채찍 | 아이템 | 카드 1장
-- 효과문: +5 / =1 / 0
-- 능력_규칙설명: ☆ 상성효과 : 모래채찍 장착시 : 태세킬러N _ HP+4. / ☆ 상성카드 : 태세킬러N.
+### X06636 | 원시의힘 | 마법 | 카드 1장
+- 효과문: 아군 필드 애니멀 종족 유닛의 최 / 고 AP수치만큼 적 필드 유닛1,2 / 의 AP/DP를 각각 감소시키고, / 아군 필드 애니멀 종족 유닛의 최 / 고 HP수치만큼 아군 필드 애니멀 / 종족 유닛 1의 HP를 증가시킨다.
+- 능력_규칙설명: ∅
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +5 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+5 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | HP+4 | passive | 상성카드=태세킬러N; 모래채찍 장착 | ∅ | equipped_unit | modify_stats | hp=+4 | while_equipped | high | ∅
-  - r4 | 상성카드 : 태세킬러N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 필드 애니멀 종족 유닛의 최 / 고 AP수치만큼 적 필드 유닛1,2 / 의 AP/DP를 각각 감소시키고, | activated | ∅ | ∅ | all_enemies | modify_stats | ap=-(아군 필드 애니멀 최고 AP);dp=-(동일 수);targets=적 필드 유닛1,2 | n_turns:1 | high | ∅
+  - r2 | 아군 필드 애니멀 / 종족 유닛 1의 HP를 증가시킨다. | activated | ∅ | ∅ | ally_field_unit_1 | modify_stats | hp=+아군 필드 애니멀 종족 유닛 최고 HP;target=아군 필드 애니멀 유닛1 | n_turns:1 | high | ∅
 
-### X01886 | 황금새장 | 아이템 | 카드 1장
-- 효과문: =6 / =1 / +1 / 약화공격기술부여
-- 능력_규칙설명: 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. / ☆ 상성효과 : 황금새장 장착시 : 블레이드호크N _ HP+3, 코인확률+10%. / ☆ 상성카드 : 블레이드호크N.
+### X06637 | 총력전 | 마법 | 카드 1장
+- 효과문: 아군 필드 솔져 소속 유닛 전체의 / 부여된 상태를 모두 제거하고 상 / 태가 제거된 유닛 수만큼 아군 필 / 드 유닛 전체의 AP/HP를 각각 / 증가시키고 적 필드 유닛 전체의 / AP/HP를 감소시키고 추가로 아군 / 필드 솔져 소속 유닛 전체에게 중 / 급스트랭스 상태 2턴간 부여한다.
+- 능력_규칙설명: ★ 중급스트랭스 상태 : AP+2/HP+2.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=6 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
-  - r4 | 약화공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=약화공격 | while_equipped | high | ∅
-  - r5 | AP1 이상으로 공격시 상대는 AP-1 , DP-1 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
-  - r6 | HP+3 | passive | 상성카드=블레이드호크N; 황금새장 장착 | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
-  - r7 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=상성카드=블레이드호크N; 황금새장 장착 | while_equipped | high | ∅
-  - r8 | 상성카드 : 블레이드호크N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+  - r1 | 아군 필드 솔져 소속 유닛 전체의 / 부여된 상태를 모두 제거하고 | activated | ∅ | ∅ | all_allies | remove_status | status=all;filter=아군 필드 솔져 소속 유닛 | instant | high | ∅
+  - r2 | 상 / 태가 제거된 유닛 수만큼 아군 필 / 드 유닛 전체의 AP/HP를 각각 / 증가시키고 | activated | 아군 필드 솔져 상태 제거 성공 | ∅ | all_allies | modify_stats | ap=+상태 제거된 솔져 유닛 수;hp=+동일 수;targets=아군 필드 유닛 전체 | n_turns:1 | high | ∅
+  - r3 | 적 필드 유닛 전체의 / AP/HP를 감소시키고 | activated | 아군 필드 솔져 상태 제거 성공 | ∅ | all_enemies | modify_stats | ap=-(상태 제거된 솔져 유닛 수);hp=-(동일 수);targets=적 필드 유닛 전체 | n_turns:1 | high | ∅
+  - r4 | 아군 / 필드 솔져 소속 유닛 전체에게 중 / 급스트랭스 상태 2턴간 부여한다. | activated | 아군 필드 솔져 상태 제거 성공 | ∅ | all_allies | apply_status | status=중급스트랭스;filter=아군 필드 솔져 소속 | n_turns:2 | high | 중급스트랭스: AP+2, HP+2
 
-### X01906 | 플라즈마틱볼 | 아이템 | 카드 1장
-- 효과문: +5 / 0 / =4 / 장거리공격기술부여
-- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
+### X06638 | 최후의수호 | 마법 | 카드 1장
+- 효과문: 아군 필드 골렘 종족 유닛의 DP / 수치 합만큼 적 필드 유닛 1의 / AP/DP/HP를 각각 감소시키고, / 아군 필드에 "최후의수호" 이외 / 에 마법이 없으면 아군 필드 골렘 / 종족 유닛1의 유소울×무소울만큼 / 적 필드 맨 뒤 유닛1의 HP 감소. / (적유닛이 1이면 앞효과만 발동.)
+- 능력_규칙설명: ※ 적 필드 유닛이 1만 존재하면 앞의 효과인 "아군 필드 골렘 종족 유닛의 DP수치 합만큼 적 필드 유닛 1의 AP/DP/HP를 각각 감소"만 발동 합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +5 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=5 | while_equipped | high | ∅
-  - r2 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=4 | while_equipped | high | ∅
-  - r3 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
-  - r4 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+  - r1 | 아군 필드 골렘 종족 유닛의 DP / 수치 합만큼 적 필드 유닛 1의 / AP/DP/HP를 각각 감소시키고, | activated | ∅ | ∅ | enemy_field_unit_1 | modify_stats | ap=-(아군 필드 골렘 DP 합);dp=-(동일 수);hp=-(동일 수);target=적 필드 유닛1 | n_turns:1 | high | ∅
 
-### X01908 | 다크시클 | 아이템 | 카드 1장
-- 효과문: +3 / =2 / -2 +5% / 저주공격기술부여
-- 능력_규칙설명: 저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2
+### X06640 | 성화봉송 | 마법 | 카드 1장
+- 효과문: "성화봉송"의 레벨만큼 아군 필드 / 유닛 전체의 AP를 증가시킨 후 / 아군 핸드 빈공간에 "성화봉송" / 아이템 1을 생성한다.
+- 능력_규칙설명: ★ 성화봉송(아이템) :  ○○, +1 / +1 /+1, 성화전달 : 자신 파괴시 성화봉송(+1 / +1 / +1) 아이템(원본)을 아군 다음 위치 유닛에게 장착시킨다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3 | while_equipped | high | ∅
-  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
-  - r3 | -2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=-2 | while_equipped | high | ∅
-  - r4 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r5 | 저주공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=저주공격 | while_equipped | high | ∅
-  - r6 | AP1 이상으로 공격시 상대 AP-2 , DP-2 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2;dp=-2 | n_turns:1 | high | ∅
+  - r1 | 레벨만큼 아군 필드 / 유닛 전체의 AP를 증가시킨 후 | activated | ∅ | ∅ | all_allies | modify_stats | ap=+성화봉송 레벨;targets=아군 필드 유닛 전체 | n_turns:1 | high | ∅
+  - r2 | 아이템 1을 생성한다. | activated | 아군 핸드 빈공간 존재 | ∅ | ally_hand_card_one | create_card | card=성화봉송;count=1;destination=아군 핸드 | instant | high | 성화봉송 아이템: 파괴 시 다음 위치 유닛에 원본 아이템 장착
+
+### X06658 | 흐르는달 | 마법 | 카드 1장
+- 효과문: 아군 백필드 "만월의밤" 지형수와 / 레벨 홀짝이 같고 6레벨이하인 적 / 필드카드 1을 파괴하고, 적 카드 / 를 파괴하지 못하면 아군 백필드 / 맨 뒤 "만월의밤" 지형 1을 생성. / ※ 발동후, 아군 소각장 맨 위에 / 자신(원본)을 1장 더 생성한다.
+- 능력_규칙설명: ※ 만월의밤(지형) 1LP. 1암흑소울 생성. / ☆ 백필드에 만월의밤 지형이 없으면 발동하지 않습니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 적 필드카드 1을 파괴하고 | activated | 아군 백필드 만월의밤 지형 수와 적 카드 레벨 홀짝 동일; 적 카드 레벨≤6 | ∅ | slot_card | destroy | 적 필드 카드1 | instant | high | ∅
+  - r2 | 아군 백필드 / 맨 뒤 "만월의밤" 지형 1을 생성. / ※ 발동후, 아군 | activated | 적 필드 카드 파괴 실패 | ∅ | ally_backfield_terrain | create_card | 만월의밤 1 | instant | high | ∅
+  - r3 | 지형 1을 생성. / ※ 발동후, 아군 소각장 맨 위에 / 자신(원본)을 1장 | activated | ∅ | ∅ | ally_discard_pile | create_card | 흐르는달 원본 1 | instant | high | ∅
+
+### X06681 | 넝쿨의속박 | 마법 | 카드 1장
+- 효과문: 아군 핸드 카드 수+1만큼의 적 필 / 드 유닛 AP/DP/HP를 각각 2씩 / 감소. 발동시 아군 남은 숲소울이 / 1이상이면 감소치를 1 증가. / ※ 아군 핸드에서 소각장으로 버 / 릴 때, 아군 필드 숲속성 유닛 전 / 체의 AP/HP를 1증가
+- 능력_규칙설명: ∅
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1만큼의 적 필 / 드 유닛 AP/DP/HP를 각각 2씩 / 감소 | activated | 대상 수=아군 핸드 카드 수+1 | ∅ | all_enemies | modify_stats | AP-2, DP-2, HP-2 | n_turns:1 | high | ∅
+  - r2 | 1 증가. / ※ 아군 핸드에서 소각장으로 버 / 릴 때, 아군 필드 숲속성 유닛 | on_discard | 해당 마법을 아군 핸드에서 소각장으로 버림; 아군 필드 숲속성 유닛 | ∅ | all_allies | modify_stats | AP+1, HP+1 | n_turns:1 | high | 버림 trigger
+
+### X06683 | 더스트웨이브 | 마법 | 카드 1장
+- 효과문: 적군 필드 빈공간 X2로 적 전체 / 각각 방체단계별 데미지를 준다. / ※ 적 필드 빈공간 수가 1이하면 / 적군 필드 빈공간 +2로 적 전체 / 각각 방체단계별 데미지를 준 후 / 적 전체 DP -3 영구 감소.
+- 능력_규칙설명: ∅
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 필드 빈공간 X2로 적 | activated | 적 필드 빈공간 수≤1 | ∅ | all_enemies | deal_damage | 방체 단계별 데미지=적 필드 빈공간 수+2 | instant | high | ∅
+  - r2 | 적 전체 | activated | 적 필드 빈공간 수≥2 | ∅ | all_enemies | deal_damage | 방체 단계별 데미지=적 필드 빈공간 수×2 | instant | high | ∅
+  - r3 | 적 전체 / 각각 방체단계별 데미지를 준 후 / 적 전체 DP -3 | activated | 적 필드 빈공간 수≤1 | ∅ | all_enemies | modify_stats | DP-3 | permanent | high | ∅

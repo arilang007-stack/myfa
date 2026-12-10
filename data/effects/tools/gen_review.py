@@ -12,8 +12,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 UNIQ = os.path.join(ROOT, 'effects_unique.csv')
 MASTER = os.path.join(ROOT, 'effects_master.csv')
 OUT = os.path.join(ROOT, 'review')
-MAX_IDS = 35          # 주문서 하나에 넣는 ID 수 상한
-MAX_CHARS = 15000    # 주문서 하나의 원문+현재 줄 글자 수 상한
+MAX_IDS = 100         # 주문서 하나에 넣는 ID 수 상한 (12-11: 35 → 100)
+MAX_CHARS = 40000    # 주문서 하나의 원문+현재 줄 글자 수 상한 (12-11: 15000 → 40000)
+DONE = 3             # 이미 챗GPT가 끝낸 주문서 REVIEW_001~003은 다시 만들지 않는다(번호·결과 유지)
 CANARY = ['X06506', 'X07494', 'X07854', 'X02828', 'X00841', 'X02792', 'X08620', 'X06601', 'X02682']
 TYPE_ORDER = ['지형', '인첸트', '아이템', '마법', '유닛']
 HDR = 'effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note'.split(',')
@@ -84,8 +85,17 @@ def main():
     uniq, rows = load()
     p1 = [e for e in uniq if len(alltext(uniq[e])) >= 60 and rows[e] and all(r['confidence'] == 'high' for r in rows[e])]
     # 오류를 이미 알고 있는 ID(정답지)를 첫 주문서들에 섞어 넣어 GPT 검출력을 잰다
-    canary = [e for e in CANARY if e in uniq]
-    pool = [e for e in p1 if e not in canary]
+    # 이미 끝낸 주문서(REVIEW_001~DONE)의 ID는 제외하고, 정답지(canary)는 001에 이미 들어 있다
+    done_ids, done_info = set(), []
+    for i in range(1, DONE + 1):
+        sp = os.path.join(OUT, 'source', 'REVIEW_%03d_source.csv' % i)
+        with open(sp, encoding='utf-8-sig', newline='') as f:
+            rs = list(csv.DictReader(f))
+        ids_i = sorted(r['effect_id'] for r in rs)
+        done_ids.update(ids_i)
+        done_info.append((i, len(rs), ids_i[0], ids_i[-1], '/'.join(sorted({r['card_types'] for r in rs}))))
+    canary = []
+    pool = [e for e in p1 if e not in done_ids]
 
     def key(e):
         t = uniq[e]['card_types'].split(';')[0].split(',')[0].strip()
@@ -101,13 +111,6 @@ def main():
         cur.append(e); chars += size; curtype = t
     if cur:
         batches.append(cur)
-    # 정답지 9개를 가장 앞 주문서에 끼워 넣는다 (사용자가 표본에서 확인한 오류)
-    if canary:
-        first = batches[0]
-        # 첫 주문서 맨 앞 ID 일부와 맞바꾸지 않고, 별도 주문서로 둔다(종류 혼합 가능)
-        batches.insert(0, canary + first[:max(0, MAX_IDS - len(canary))])
-        batches[1] = first[max(0, MAX_IDS - len(canary)):] or []
-        batches = [b for b in batches if b]
     os.makedirs(os.path.join(OUT, 'orders'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'source'), exist_ok=True)
     os.makedirs(os.path.join(OUT, 'results'), exist_ok=True)
@@ -117,7 +120,9 @@ def main():
              '- P2(확신도에 medium/low가 섞인 ID 약 4,761개)와 짧은 원문(60자 미만)은 P1 결과를 본 뒤 결정한다.',
              '',
              '| 주문서 | ID 수 | 범위 | 종류 | 상태 |', '| --- | --- | --- | --- | --- |']
-    for i, b in enumerate(batches, 1):
+    for (i, n_i, f_i, l_i, t_i) in done_info:
+        index.append('| REVIEW_%03d | %d | %s ~ %s | %s | 완료 |' % (i, n_i, f_i, l_i, t_i))
+    for i, b in enumerate(batches, DONE + 1):
         name = 'REVIEW_%03d' % i
         ids = sorted(b)
         types = sorted({uniq[e]['card_types'] for e in b})

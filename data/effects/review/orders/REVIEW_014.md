@@ -1,4 +1,4 @@
-# REVIEW_014 — 효과 26개 재검수 (X00972 ~ X00999, 종류: 인첸트)
+# REVIEW_014 — 효과 35개 재검수 (X02242 ~ X02733, 종류: 아이템)
 
 이 작업은 **이미 만들어진 효과 표를 원문과 다시 대조해 틀린 곳을 찾는 일**이다. 새로 분류하는 일이 아니다. 이전 맥락은 없다고 생각하고 아래 순서를 **번호대로** 따른다.
 
@@ -13,7 +13,7 @@
 
 - 결과 파일 1: `data/effects/review/results/REVIEW_014_verdict.csv`
 - 결과 파일 2: `data/effects/review/results/REVIEW_014_fixrows.csv` (FIX가 하나도 없으면 헤더만 있는 파일)
-- 보고 형식(한 줄): `REVIEW_014 완료. ID 26/26, OK a / FIX b / ASK c, 불확실: X0….`
+- 보고 형식(한 줄): `REVIEW_014 완료. ID 35/35, OK a / FIX b / ASK c, 불확실: X0….`
 - 이 파일에 있는 ID만 다룬다. 다른 ID·다른 파일의 내용을 가져와 섞지 않는다.
 
 ## 줄 표기법
@@ -21,217 +21,291 @@
 
 ---
 
-### X00972 | 병사의유골 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 암흑속성 유닛이면, / 능력에 따라 슬롯 유닛을 교체.
-- 능력_규칙설명: ▶ 유닛 목록. / * 마법능력 - 스컬섀플린 : ●○, 저주공격, 장비, 1+C3 / 1+C1/ 3. / * 장비능력 - 스컬창병 : ●○○, 관통공격, 장비, 4+C4 / 1/ 3. / * 야수능력 - 스켈톤베어 : ●○○○, 일반공격, 야수, 7+3C1 / 1/ 5-3C1. / * 만능능력 - 스컬윙매지션 : ●●●○○, 마법숙련, 마법, 3+3C2 / 0/ 6.
+### X02242 | 옥빛한복 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +1 +5%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 능력에 따라 슬롯 유닛을 교체 | on_enchant | 슬롯 암흑 유닛; 마법 스컬섀플린/장비 스컬창병/야수 스켈톤베어/만능 스컬윙매지션 | ∅ | slot_unit | transform_card | card=능력별 스컬 유닛 | instant | high | 인첸트1210(Opus)
+  - r1 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r2 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | Claude 분리(12-10)
+  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
 
-### X00973 | 살아있는다리 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 마법이면, 아군 핸드 / 빈공간으로 이동한 후 이동한 마 / 법카드 레벨만큼의 공체를 영구 / 히 가지는 라바뮤턴트 카드를 아 / 군 필드 다음 위치에 소환한다.
-- 능력_규칙설명: ∅
+### X02243 | 밀리터리룩 | 아이템 | 카드 1장
+- 효과문: -1 / =0 / +3 +10%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 핸드빈공간으로 이동 | on_enchant | 슬롯 카드가 마법 | ∅ | slot_card | move_card | destination=아군 핸드 빈공간 | instant | high | 인첸트1210(Opus)
-  - r2 | 라바뮤턴트 카드를 아군 필드 다음 위치에 소환 | on_enchant | ∅ | ∅ | next_ally_field_unit | create_card | card=라바뮤턴트;ap=hp=마법 레벨(영구) | instant | high | 인첸트1210(Opus)
+  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
+  - r2 | -1 / =0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=-1;hp=+3 | while_equipped | high | Claude 분리(12-10)
+  - r3 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
 
-### X00974 | 악마의제단 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 전투턴 일 / 의 자리 수에서 인챈트 유지턴 수 / 를 뺀만큼 HP 데미지. 슬롯 카드 / 가 마법이면 해당 수치만큼 적 필 / 드 맨 뒤 유닛1에게 HP 데미지.
-- 능력_규칙설명: ▶ 슬롯 카드가 마법일 때도 유닛일 때와 마찬가지로 전투턴 일의자리 - 인첸트 유지턴 수만큼 HP데미지입니다.
+### X02244 | 힙합의상 | 아이템 | 카드 1장
+- 효과문: -1 / +1 / +1 +15%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 전투턴 일의 자리 수에서 인챈트 유지턴 수를 뺀만큼 HP 데미지 | on_enchant | 슬롯 카드가 유닛 | ∅ | slot_unit | deal_damage | hp=턴 일의자리-유지턴 | instant | high | 인첸트1210(Opus)
-  - r2 | 해당 수치만큼 적 필드 맨 뒤 유닛1에게 HP 데미지 | on_enchant | 슬롯 카드가 마법 | ∅ | last_enemy_field_unit | deal_damage | hp=턴 일의자리-유지턴 | instant | high | 인첸트1210(Opus)
+  - r1 | -1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=-1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
 
-### X00975 | 설산마을 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 중급 빙결 / 상태 2턴간 부여하고 슬롯 카드가 / 마법이면, 마법레벨을 2레벨 증가 / 시킨다. 인챈트 효과 발동 이후 / 설산마을 인챈트 카드를 아군 필 / 드 이전 슬롯으로 이동.
-- 능력_규칙설명: ★ 중급빙결 상태 : AP-3 / DP+3 / HP-3.
+### X02245 | 그레이자켓 | 아이템 | 카드 1장
+- 효과문: +1 / =2 / 0 +5%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 중급 빙결상태 2턴간 부여 | on_enchant | 슬롯 카드가 유닛 | ∅ | slot_unit | apply_status | status=중급빙결 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 마법레벨을 2레벨 증가 | on_enchant | 슬롯 카드가 마법 | ∅ | slot_card | modify_level | level=+2 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 설산마을 인챈트 카드를 아군 필드 이전 슬롯으로 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 이전 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
+  - r2 | +1 / =2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=0 | while_equipped | high | Claude 분리(12-10)
+  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
 
-### X00976 | 해안도시동상 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 자신 이름 / 수와 레벨 차이의 절대값만큼 체 / 력 증가 후, 해안도시동상 인챈트 / 를 아군필드 이전 슬롯으로 이동.
-- 능력_규칙설명: ∅
+### X02246 | 순백의드레스 | 아이템 | 카드 1장
+- 효과문: 0 / =0 / +2 +20%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 자신 이름수와 레벨 차이의 절대값만큼 체력 증가 | on_enchant | 슬롯 카드가 유닛 | ∅ | slot_unit | modify_stats | hp=+¦이름수-레벨¦ | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 해안도시동상 인챈트를 아군필드 이전 슬롯으로 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 이전 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
+  - r2 | 0 / =0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;hp=+2 | while_equipped | high | Claude 분리(12-10)
+  - r3 | +20% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+20% | while_equipped | high | ∅
 
-### X00977 | 숲속마을 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 숲속성 유닛이면, 자 / 신의 유지비 전체를 영구히 제거 / 하고, 제거된 무소울만큼 자신의 / AP가 증가한다.
-- 능력_규칙설명: ▶ 인첸트 적용 유닛이 무소울만 가지고 있을 경우 1레벨로 변경
+### X02269 | 용의인장 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +1
+- 능력_규칙설명: ▶ 게임내 MAP에 있는 NPC 크레인이나 만다린덕의 용의인장 관련 퀘스트를 완료하면 받을 수 있습니다(11레벨 이상 유저만 해당).
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 자신의 유지비 전체를 영구히 제거 | on_enchant | 슬롯 숲 유닛; 무소울만 있으면 1레벨로 | ∅ | slot_unit | modify_upkeep | upkeep=0 | permanent | high | 인첸트1210(Opus)
-  - r2 | 제거된 무소울만큼 자신의AP가 증가 | on_enchant | ∅ | ∅ | slot_unit | modify_stats | ap=+제거 무소울 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +1 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+1 | while_equipped | high | ∅
 
-### X00978 | 레인져오두막 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 레인져 소속이면, 중 / 급강화 상태를 레인져오두막 남은 / 인챈트유지턴 수만큼의 유지턴 / 으로 부여.
-- 능력_규칙설명: ∅
+### X02272 | 얼음숫돌 | 아이템 | 카드 1장
+- 효과문: +3 / ▼3 / 0
+- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 중급강화 상태를 레인져오두막 남은인챈트유지턴 수만큼의 유지턴으로 부여 | on_enchant | 슬롯 레인져 소속 | ∅ | slot_unit | apply_status | status=중급강화;turns=남은 유지턴 | variable_turns | high | 인첸트1210(Opus)
+  - r1 | +3 / ▼3 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=▼3;hp=0 | while_equipped | high | ∅
 
-### X00980 | 거신제작현장 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 리빙 소속 유닛이면, / 슬롯 유닛을 파괴하고 핸드 리빙 / 소속 유닛1을 소각한 후 해당 유 / 닛의 레벨합을 영구히 공체로 가 / 지고 고갈상태가 2턴간 부여된 듀 / 클레이터 유닛1을 아군 필드 다음 / 위치에 소환한다.
-- 능력_규칙설명: ∅
+### X02301 | 트랩킷트 | 아이템 | 카드 1장
+- 효과문: +6 / 0 / 0
+- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 슬롯 유닛을 파괴 | on_enchant | 슬롯 리빙 소속 | ∅ | slot_unit | destroy | ∅ | instant | high | 인첸트1210(Opus)
-  - r2 | 핸드 리빙소속 유닛1을 소각 | on_enchant | ∅ | ∅ | ally_hand_unit_one | discard_card | pick=리빙 유닛1 | instant | high | 인첸트1210(Opus)
-  - r3 | 고갈상태가 2턴간 부여된 듀클레이터 유닛1을 아군 필드 다음위치에 소환 | on_enchant | ∅ | ∅ | next_ally_field_unit | create_card | card=듀클레이터;ap=hp=두 유닛 레벨합(영구) | instant | high | 인첸트1210(Opus)
-  - r4 | 고갈상태가 2턴간 부여된 | on_enchant | ∅ | ∅ | next_ally_field_unit | apply_status | status=고갈 | n_turns:2 | high | 인첸트1210(Opus)
+  - r1 | +6 / 0 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+6;dp=0;hp=0 | while_equipped | high | ∅
 
-### X00981 | 이마딘상회 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면 1레벨의 에 / 피소드 대지속성 아이템을 무작위 / 적으로 장착한 후 장착한 아이템 / 의 이름수-1만큼 적군 다음턴 생 / 성 무소울을 증가시킨다.
-- 능력_규칙설명: ▶ 대지아이템 중 에피소드 1-15, 1레벨에 해당하는 아이템만 해당합니다.
+### X02528 | 힘의반지 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +4 / ※ 아이템 빌드업(하급스트렝스) / 장착시 장착한 유닛이 무속성이면 / 하급 스트렝스 상태 무한턴 부여.
+- 능력_규칙설명: 마일리지상점이동 / ▶ 해당 카드는 FM Quiz 이벤트에서 획득 하실 수 있습니다. / ★ 하급 스트랭스 상태 : AP +1, HP +1
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 1레벨의 에피소드 대지속성 아이템을 무작위적으로 장착 | on_enchant | 슬롯 카드가 유닛; 에피소드 1~15 | ∅ | slot_unit | equip_card | item=랜덤 1레벨 대지 아이템 | while_equipped | high | 인첸트1210(Opus)
-  - r2 | 이름수-1만큼 적군 다음턴 생성 무소울을 증가 | on_enchant | ∅ | ∅ | enemy_player | generate_soul | no_soul=+(아이템 이름수-1);when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +1 / 0 / +4 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+4 | while_equipped | high | ∅
+  - r2 | 하급 스트렝스 상태 무한턴 부여 | on_equip | 장착 유닛 속성=무 | ∅ | equipped_unit | apply_status | status=하급스트렝스상태 | persistent | high | 아이템빌드업; 기간정리1210:R0
+  - r3 | AP +1, HP +1 | passive | 하급스트렝스상태 보유 | ∅ | self | modify_stats | ap=+1;hp=+1 | persistent | high | 하급 스트렝스 상태 효과; 기간정리1210:R0
 
-### X00983 | 일몰 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 빛 유소울을 보유하 / 고 있는 유닛이면, 자신의 무소울 / 전체를 영구 제거하고 제거된 무 / 소울만큼 적 필드유닛1 AP 감소.
-- 능력_규칙설명: ∅
+### X02550 | 전장의증표 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +1 / ※ 아이템빌드업(중급에카마엘) / 장착시, 장착된 유닛의 종족/소속 / 을 에카마엘로 변경한 후 중급 에 / 카마엘 상태를 무한턴 부여한다.
+- 능력_규칙설명: 마일리지상점이동 / ◈ illustrated by Bung / ▶ 해당 카드는 차원미궁 이벤트의 50층 미궁 보스처치보상으로 획득하실 수 있습니다. / ★ 중급에카마엘 상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1, 짝수일 경우 AP+1, HP+3.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 자신의 무소울전체를 영구 제거 | on_enchant | 슬롯 빛 유소울 보유 유닛 | ∅ | slot_unit | remove_soul | no_soul=전부 | permanent | high | 인첸트1210(Opus)
-  - r2 | 제거된 무소울만큼 적 필드유닛1 AP 감소 | on_enchant | ∅ | ∅ | enemy_field_unit_1 | modify_stats | ap=-제거 무소울 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | 종족 | on_equip | ∅ | ∅ | equipped_unit | change_race | race=에카마엘 | persistent | high | 중급 에카마엘 빌드업; 기간정리1210:R0
+  - r3 | 소속을 에카마엘로 변경한 후 | on_equip | ∅ | ∅ | equipped_unit | change_affiliation | affiliation=에카마엘 | persistent | high | 중급 에카마엘 빌드업; 기간정리1210:R0
+  - r4 | 중급 에카마엘 상태를 무한턴 부여한다 | on_equip | ∅ | ∅ | equipped_unit | apply_status | status=중급에카마엘 | persistent | high | 아이템빌드업; 기간정리1210:R0
+  - r5 | 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1, 짝수일 경우 AP+1, HP+3 | passive | 중급에카마엘 상태 보유 | ∅ | equipped_unit | modify_stats | if(에카마엘 지형 수 홀수):ap=+3;hp=+1¦if(짝수):ap=+1;hp=+3 | persistent | high | 중급에카마엘 상태 효과; 기간정리1210:R0
 
-### X00984 | 노르티궁전 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 노블 소속 유닛이면 / 자신의 이름수만큼 공체 증가 후, / 코인기호를 모두 +로 변경하고 데 / 스상태를 1턴간 부여.
-- 능력_규칙설명: ∅
+### X02551 | 강화석 | 아이템 | 카드 1장
+- 효과문: +2 / ▼1 / =6
+- 능력_규칙설명: 마일리지상점이동 / ③ 부스터팡팡에서 낮은 확률로 획득 가능 / ◈ illustrated by Bung / ▶ 해당 카드는 차원미궁 이벤트의 차원부스터 혹은 미궁보스 처치보상으로 획득하실 수 있습니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 자신의 이름수만큼 공체 증가 | on_enchant | 슬롯 노블 소속 | ∅ | slot_unit | modify_stats | ap=+이름수;hp=+이름수 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 코인기호를 모두 +로 변경 | on_enchant | ∅ | ∅ | slot_unit | modify_coin | coin_sign=+ | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 데스상태를 1턴간 부여 | on_enchant | ∅ | ∅ | slot_unit | apply_status | status=데스 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=6 | while_equipped | high | ∅
+  - r2 | +2 / ▼1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=▼1 | while_equipped | high | Claude 분리(12-10)
 
-### X00985 | 웨이크닝툼 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 암흑 속성 마법이면 / 파괴하고, 아군 핸드카드1 소각. / 소각한 카드 레벨 절반(올림)과 / 웨이크닝툼 인첸트 남은 유지턴 / 수의 합만큼 공체를 영구히 가지 / 는 하이브좀비 카드를 아군 필드 / 빈 공간에 전부 행동불능 소환.
-- 능력_규칙설명: ▶ 아군 핸드 카드 1이상 필요, 핸드 카드 소각 없으면 효과 없음. / ◈ FM 도움말 - 인첸트 유지비 (FAQ "인첸트" 검색). / ① 자신이 장착한 아군 슬롯 맨 위 인첸트만 유지비 지불 (파란색 장착 표시의 인첸트). / ② 인첸트 유지비는 소울코스트시에 지불되므로, 인첸트를 장착한 턴에는 유지비 없음. / ③ 인첸트의 공격/방어시점과 자신의 공격/방어턴이 일치하는 경우에만 유지비 지불. / ex) 방어시점 인첸트가 미리 슬롯에 장착된 경우, 자신의 방어턴 소울코스트시에 유지비 지불되며 인첸트 효과 발동.
+### X02597 | 황동조각상 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +1
+- 능력_규칙설명: ▶ 수집랭킹 등록시 구매 가능 ◆ 수집랭킹 도움말 / 수집랭커 유니크는 수집랭커 1레벨 이상의 유저분만 구매가 가능합니다. 수집랭커에 대해서는 통합검색에서 "수집 랭킹 시스템"으로 검색해 보세요.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 암흑 속성 마법이면파괴 | on_enchant | 슬롯 암흑 마법; 아군 핸드 ≥1 | ∅ | slot_card | destroy | ∅ | instant | high | 인첸트1210(Opus)
-  - r2 | 아군 핸드카드1 소각 | on_enchant | ∅ | ∅ | ally_hand_card_one | discard_card | count=1 | instant | high | 인첸트1210(Opus)
-  - r3 | 하이브좀비 카드를 아군 필드빈 공간에 전부 행동불능 소환 | on_enchant | ∅ | ∅ | ally_empty_slot | create_card | card=하이브좀비;ap=hp=ceil(소각 레벨/2)+유지턴(영구);count=빈공간 전부;state=행동불능 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | 수집랭킹 등록시 구매 가능 | passive | ∅ | ∅ | self | none | ∅ | instant | high | 획득 조건 안내; 기간정리1210:R4b
 
-### X00986 | 절망의늪 | 인첸트 | 카드 1장
-- 효과문: 슬롯카드가 마법이면 절망의늪 인 / 챈트 유지턴 수+1만큼 레벨 증가. / 슬롯카드가 유닛이면 절망의늪 인 / 챈트 유지턴 수+1만큼 AP/DP감소
-- 능력_규칙설명: ∅
+### X02598 | 은조각상 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +1
+- 능력_규칙설명: ▶ 수집랭킹 2레벨 이상 구매 가능 ◆ 수집랭킹 도움말 / 수집랭커 유니크는 수집랭커 2레벨 이상의 유저분만 구매가 가능합니다. 수집랭커에 대해서는 통합검색에서 "수집 랭킹 시스템"으로 검색해 보세요.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 절망의늪 인챈트 유지턴 수+1만큼 레벨 증가 | on_enchant | 슬롯 카드가 마법 | ∅ | slot_card | modify_level | level=+(유지턴+1) | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 절망의늪 인챈트 유지턴 수+1만큼 APDP감소 | on_enchant | 슬롯 카드가 유닛 | ∅ | slot_unit | modify_stats | ap=-(유지턴+1);dp=-(유지턴+1) | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | 수집랭킹 2레벨 이상 구매 가능 | passive | ∅ | ∅ | self | none | ∅ | instant | high | 획득 조건 안내; 기간정리1210:R4b
 
-### X00987 | 라바타워 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 불속성 마법이고 3레 / 벨 이상이면 파이어볼, 미만이면 / 파이어애로우 카드1을 아군 필드 / 빈공간에 행동불능으로 소환.
-- 능력_규칙설명: ∅
+### X02609 | 환상기제작 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +2 / 환상제어기술
+- 능력_규칙설명: ★ 환상제어 : AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 파이어볼, 미만이면파이어애로우 카드1을 아군 필드빈공간에 행동불능으로 소환 | on_enchant | 슬롯 불 마법; 레벨 ≥3 파이어볼, <3 파이어애로우 | ∅ | ally_empty_slot | create_card | card=레벨별 파이어볼/파이어애로우;state=행동불능 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 환상제어기술 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=환상제어 | while_equipped | high | ∅
+  - r3 | 환상제어 : AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1 | on_attack | AP ≥ 1; 적 유닛이 상태보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
 
-### X00988 | 불꽃의호수 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면 아군 핸드 / 카드 수만큼 공체 감소. 슬롯 카 / 드가 마법이면 아군 핸드카드 수 / 만큼 적 필드 유닛1의 공체 감소.
-- 능력_규칙설명: ∅
+### X02610 | 기억장치 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +2 / 치료능력
+- 능력_규칙설명: ★ 치료능력 : AP 1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 핸드카드 수만큼 공체 감소 | on_enchant | 슬롯 카드가 유닛 | ∅ | slot_unit | modify_stats | ap=-아군 핸드 수;hp=-아군 핸드 수 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 아군 핸드카드 수만큼 적 필드 유닛1의 공체 감소 | on_enchant | 슬롯 카드가 마법 | ∅ | enemy_field_unit_1 | modify_stats | ap=-아군 핸드 수;hp=-아군 핸드 수 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 치료능력 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=치료능력 | while_equipped | high | ∅
+  - r3 | 치료능력 : AP 1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복 | on_attack | AP ≥ 1 | ∅ | all_allies | reset_stats | ∅ | instant | high | 효과 주체를 제외한 다른 아군 전체
 
-### X00989 | 극지대 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이고 2레벨 이하 / 이면 아군 핸드 빈공간으로 이동, / 3~4레벨 이면 행동불능, 5레벨 이 / 상일 경우에 유닛카드의 레벨만큼 / 적군 다음턴 생성 무소울 증가.
-- 능력_규칙설명: ∅
+### X02611 | 정령의잔 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +2 / 솔생성
+- 능력_규칙설명: ★ 솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 2레벨 이하이면 아군 핸드 빈공간으로 이동 | on_enchant | 레벨 ≤2 | ∅ | slot_unit | move_card | destination=아군 핸드 빈공간 | instant | high | 인첸트1210(Opus)
-  - r2 | 3~4레벨 이면 행동불능 | on_enchant | 레벨 3~4 | ∅ | slot_unit | apply_status | status=행동불능 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 유닛카드의 레벨만큼적군 다음턴 생성 무소울 증가 | on_enchant | 레벨 ≥5 | ∅ | enemy_player | generate_soul | no_soul=+슬롯 레벨;when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 솔생성 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
+  - r3 | 솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | type=자신 속성 유소울;count=1;when=다음 턴 | instant | high | ∅
 
-### X00990 | 얼음나무 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면 슬롯 유닛 / 의 레벨 이하인 아군 필드 유닛은 / 전체 공방체+1 후 빙결공격능력을 / 1턴간 부여.
-- 능력_규칙설명: ★ 빙결공격 : AP1 이상 공격시, 상대 유닛에게 하급빙결 상태 2턴간 부여. / * 하급빙결 상태 : AP/HP-2, DP+2. / ◈ FM 도움말 - 인첸트 유지비 (FAQ "인첸트" 검색). / ① 자신이 장착한 아군 슬롯 맨 위 인첸트만 유지비 지불 (파란색 장착 표시의 인첸트). / ② 인첸트 유지비는 소울코스트시에 지불되므로, 인첸트를 장착한 턴에는 유지비 없음. / ③ 인첸트의 공격/방어시점과 자신의 공격/방어턴이 일치하는 경우에만 유지비 지불. / ex) 방어시점 인첸트가 미리 슬롯에 장착된 경우, 자신의 방어턴 소울코스트시에 유지비 지불되며 인첸트 효과 발동.
+### X02686 | 크루얼펜던트 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 전체 공방체+1 | on_enchant | 슬롯 유닛; 슬롯 레벨 이하 아군 필드 유닛 | ∅ | all_allies | modify_stats | ap=+1;dp=+1;hp=+1 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 빙결공격능력을1턴간 부여 | on_enchant | ∅ | ∅ | all_allies | grant_skill | skill=빙결공격 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00991 | 세계수의의지 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 플랜트 종족 유닛이 / 면, 슬롯 유닛의 AC 만큼의 공체 / 와 HC 만큼의 레벨을 가지는 트 / 리언트 유닛1을 아군 필드 다음 / 위치에 소환 후 슬롯 유닛의 코 / 인을 2개 영구 제거.
-- 능력_규칙설명: ▶ 레벨은 모두 숲 소울.
+### X02688 | 마나콜렉터 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / =7
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 트리언트 유닛1을 아군 필드 다음위치에 소환 | on_enchant | 슬롯 플랜트 종족 | ∅ | next_ally_field_unit | create_card | card=트리언트;ap=hp=슬롯 AC;level=슬롯 HC(숲소울) | instant | high | 인첸트1210(Opus)
-  - r2 | 슬롯 유닛의 코인을 2개 영구 제거 | on_enchant | ∅ | ∅ | slot_unit | modify_coin | coin_count=-2 | permanent | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / =7 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=0;hp=7 | while_equipped | high | fixed stat value
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00992 | 숲의시작 | 인첸트 | 카드 1장
-- 효과문: 슬롯카드가 마법이면 메이플러 카 / 드로 교체하고, 실패시 숲의시작 / 인챈트가 위치한 필드 슬롯의 이 / 전 필드 슬롯으로 이동.
-- 능력_규칙설명: ∅
+### X02689 | 성장의우리 | 아이템 | 카드 1장
+- 효과문: 0 / =2 / +1
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 메이플러 카드로 교체 | on_enchant | 슬롯 카드가 마법 | ∅ | slot_card | transform_card | card=메이플러 | instant | high | 인첸트1210(Opus)
-  - r2 | 실패시 숲의시작인챈트가 위치한 필드 슬롯의 이전 필드 슬롯으로 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=이전 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / =2 / +1 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=2;hp=+1 | while_equipped | high | fixed stat value
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00993 | 방치된저택 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드를 파괴하고 파괴된 카 / 드의 레벨 +1만큼 아군 다음턴 생 / 성 무소울 증가. 성공시 방치된저 / 택 인챈트 아군 필드 다음 위치의 / 슬롯으로 이동.
-- 능력_규칙설명: ∅
+### X02690 | 비밀의동상 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +3
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 슬롯 카드를 파괴 | on_enchant | ∅ | ∅ | slot_card | destroy | ∅ | instant | high | 인첸트1210(Opus)
-  - r2 | 레벨 +1만큼 아군 다음턴 생성 무소울 증가 | on_enchant | ∅ | ∅ | own_player | generate_soul | no_soul=+(파괴 레벨+1);when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 방치된저택 인챈트 아군 필드 다음 위치의슬롯으로 이동 | on_enchant | 성공 시 | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00994 | 무도회장입구 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 마법이면 아군 핸드 / 빈공간에 무도회가면 카드 1생성. / 실패시엔 무도회장입구 인챈트 즉 / 시 파괴.
-- 능력_규칙설명: ∅
+### X02691 | 잊혀진조각상 | 아이템 | 카드 1장
+- 효과문: 0 / +2 / 0
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 핸드빈공간에 무도회가면 카드 1생성 | on_enchant | 슬롯 카드가 마법 | ∅ | ally_hand_all | create_card | card=무도회가면;count=1 | instant | high | 인첸트1210(Opus)
-  - r2 | 실패시엔 무도회장입구 인챈트 즉시 파괴 | on_enchant | ∅ | ∅ | slot_enchant | destroy | ∅ | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / +2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+2;hp=0 | while_equipped | high | ∅
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00995 | 궁밖풍경 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 장비유닛이면 C+1 후 / 아군 필드 다음 위치 슬롯으로 궁 / 밖풍경 인첸트 이동. 슬롯 카드가 / 다른능력이나, 마법이면 해당 카 / 드를 궁밖풍경 인첸트의 슬롯번호 / 에 따라 모든 소울이 유소울로 영 / 구히 변경된 특정 유닛으로 교체.
-- 능력_규칙설명: ▶ 유닛 목록 / * 1,2슬롯 - 낙타기사단 : ●●●, 용맹공격, 장비, 2+2C1/ 1+2C1/ 2+C1. / * 3,4슬롯 - 의문의기사단 : ●●○○, 일반공격, 장비, 2+5C1/ 0+2C1/ 4+4C1. / * 5슬롯 - 전갈기사단 : ●●○○○○, 치명공격, 장비, 1+3C3/ ▼2/ 8. / ◈ FM 도움말 - 인첸트 유지비 (FAQ "인첸트" 검색). / ① 자신이 장착한 아군 슬롯 맨 위 인첸트만 유지비 지불 (파란색 장착 표시의 인첸트). / ② 인첸트 유지비는 소울코스트시에 지불되므로, 인첸트를 장착한 턴에는 유지비 없음. / ③ 인첸트의 공격/방어시점과 자신의 공격/방어턴이 일치하는 경우에만 유지비 지불. / ex) 방어시점 인첸트가 미리 슬롯에 장착된 경우, 자신의 방어턴 소울코스트시에 유지비 지불되며 인첸트 효과 발동.
+### X02692 | 여명의검 | 아이템 | 카드 1장
+- 효과문: =6 / 0 / +1
+- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 장비유닛이면 C+1 | on_enchant | 슬롯 장비 유닛 | ∅ | slot_unit | modify_coin | coin_count=+1 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 아군 필드 다음 위치 슬롯으로 궁밖풍경 인첸트 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
-  - r3 | 슬롯번호에 따라 모든 소울이 유소울로 영구히 변경된 특정 유닛으로 교체 | on_enchant | 다른 능력 또는 마법; 1·2 낙타기사단 / 3·4 의문의기사단 / 5 전갈기사단 | ∅ | slot_card | transform_card | card=슬롯 번호별 기사단(전부 유소울) | instant | high | 인첸트1210(Opus)
+  - r1 | =6 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=6;dp=0;hp=+1 | while_equipped | high | fixed stat value
+  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
 
-### X00996 | 사막의시장 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 대지 속성 유닛이면 / 1레벨 Common등급 대지속성 아 / 이템을 무작위로 장착 후 동일한 / 아이템을 적군필드 최고레벨 / 유닛에게 장착.
-- 능력_규칙설명: ∅
+### X02703 | 저주받은잣대 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2 / 약화공격기술부여
+- 능력_규칙설명: 약화공격 / AP 1 이상 공격시, 상대 AP/DP를 1 감소시킨다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 1레벨 Common등급 대지속성 아이템을 무작위로 장착 | on_enchant | 슬롯 대지 유닛 | ∅ | slot_unit | equip_card | item=랜덤 1레벨 커먼 대지 아이템 | while_equipped | high | 인첸트1210(Opus)
-  - r2 | 동일한아이템을 적군필드 최고레벨유닛에게 장착 | on_enchant | ∅ | ∅ | enemy_field_unit_1 | equip_card | item=같은 아이템;pick=적 최고레벨 유닛 | while_equipped | high | 인첸트1210(Opus)
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | AP 1 이상 공격시, 상대 AP/DP를 1 감소시킨다 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
 
-### X00997 | 생명의신전 | 인첸트 | 카드 1장
-- 효과문: 슬롯유닛이 빛속성이면 자신의 빛 / 유소울 +1만큼 유지턴을 지닌 하 / 급 생명회복상태를 부여. 이미 생 / 명회복상태를 보유중이면 하급은 / 중급으로, 중급은 상급으로 상태 / 교체. 상급일 경우 상태의 지속턴 / 을 인첸트 유지턴 수만큼 증가.
-- 능력_규칙설명: ★ 하급생명회복 상태 : 아군 필드 유닛은 HP+1. / ★ 중급생명회복 상태 : HP +2. / ★ 상급생명회복 상태 : HP+4, HC+1.
+### X02705 | 대양의갑옷 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +3 / 예측공격기술부여
+- 능력_규칙설명: 예측공격 / AP 1 이상 공격시, 자신과 상대의 AP의 홀짝이 동일하면 상대의 AP를 0으로 변경시킨다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 자신의 빛유소울 +1만큼 유지턴을 지닌 하급 생명회복상태를 부여 | on_enchant | 슬롯 빛 유닛; 생명회복 없음 | ∅ | slot_unit | apply_status | status=하급생명회복;turns=빛유소울+1 | variable_turns | high | 인첸트1210(Opus)
-  - r2 | 하급은중급으로, 중급은 상급으로 상태교체 | on_enchant | 이미 생명회복 있음 | ∅ | slot_unit | apply_status | status=생명회복 한 단계 상승;turns=기존 상태의 남은 턴 이어받음 | variable_turns | high | 사용자확인: 기존 상태의 남은 턴 이어받음; 인첸트1210(Opus)
-  - r3 | 상급일 경우 상태의 지속턴을 인첸트 유지턴 수만큼 증가 | on_enchant | 상급 보유 | ∅ | slot_unit | apply_status | status=상급생명회복;extend=+유지턴 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
+  - r2 | 자신과 상대의 AP의 홀짝이 동일하면 상대의 AP를 0으로 변경시킨다 | on_attack | AP ≥ 1; 자신과 상대 AP 홀짝 동일 | ∅ | opponent | set_stats | ap=0 | n_turns:1 | high | ∅
 
-### X00998 | 배달장소 | 인첸트 | 카드 1장
-- 효과문: 슬롯유닛이 아이템을 장착하고 있 / 다면 적군 필드 빈공간으로 행동 / 불능으로 이동. 이동한 유닛의 이 / 름 수만큼 적 필드 유닛 전체 AP / 감소 후 배달장소 인챈트를 적 필 / 드 슬롯 1번으로 이동.
-- 능력_규칙설명: ∅
+### X02709 | 하이서클릿 | 아이템 | 카드 1장
+- 효과문: -1 / +1 / +2 / 방어이용공격기술부여
+- 능력_규칙설명: 방어이용 / AP 1 이상 공격시, 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 적군 필드 빈공간으로 행동불능으로 이동 | on_enchant | 슬롯 유닛 아이템 장착 | ∅ | slot_unit | move_card | destination=적 필드 빈공간;state=행동불능 | instant | high | 인첸트1210(Opus)
-  - r2 | 이동한 유닛의 이름 수만큼 적 필드 유닛 전체 AP감소 | on_enchant | ∅ | ∅ | all_enemies | modify_stats | ap=-이동 유닛 이름수 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 배달장소 인챈트를 적 필드 슬롯 1번으로 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=적 1번 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | -1 / +1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=-1;dp=+1;hp=+2 | while_equipped | high | ∅
+  - r2 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
+  - r3 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
 
-### X00999 | 쌍둥이꽃밭 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 위치 소속이고 3레벨 / 이하 유닛이면 아군적군 필드 맨 / 뒤에 동일한 유닛을 복사생성. 아 / 군은 소환소울이 모두 암흑소울, / 적군은 모두 무소울로 영구변경하 / 며 생성.
-- 능력_규칙설명: ▶ 인첸트의 유닛 복사는 다른 인첸트의 능력치 변동 등에 영향을 받지 않습니다.
+### X02711 | 레이지베리 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +2 / 화염공격
+- 능력_규칙설명: ★ 화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군적군 필드 맨뒤에 동일한 유닛을 복사생성 | on_enchant | 슬롯 위치 소속·3레벨 이하 | ∅ | last_ally_field_unit | create_card | card=슬롯 유닛 복사;soul=전부 암흑소울(영구) | instant | high | 인첸트1210(Opus)
-  - r2 | 적군은 모두 무소울로 영구변경하며 생성 | on_enchant | ∅ | ∅ | last_enemy_field_unit | create_card | card=슬롯 유닛 복사;soul=전부 무소울(영구) | instant | high | 인첸트1210(Opus)
+  - r1 | +1 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효) | on_attack | AP ≥ 1; DP에 막히지 않음 | ∅ | opponent | modify_stats | dp=-1;hp=-1 | n_turns:1 | high | ∅
+
+### X02714 | 기묘한조화 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +2 / 기술봉쇄
+- 능력_규칙설명: ★ 기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / =1 / +2 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=+1;dp=1;hp=+2 | while_equipped | high | fixed stat value
+  - r2 | AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | skill=일반기술 | n_turns:1 | high | ∅
+
+### X02725 | 불행우산 | 아이템 | 카드 1장
+- 효과문: +3 / 0 / +1 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02726 | 불타는우산 | 아이템 | 카드 1장
+- 효과문: +2 / -1 / +2 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / -1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=-1;hp=+2 | while_equipped | high | ∅
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02727 | 물우산 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / +2 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / +1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=+2 | while_equipped | high | ∅
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02728 | 나뭇잎우산 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +3 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02729 | 살아있는우산 | 아이템 | 카드 1장
+- 효과문: +3 / =1 / 0 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / =1 / 0 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=+3;dp=1;hp=0 | while_equipped | high | fixed stat value
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02730 | 태양막이 | 아이템 | 카드 1장
+- 효과문: 0 / =2 / +1 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / =2 / +1 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=2;hp=+1 | while_equipped | high | fixed stat value
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02731 | 고급양산 | 아이템 | 카드 1장
+- 효과문: +1 / +1 / +1 / 아이템빌드업(우산준비)
+- 능력_규칙설명: ◈ 아이템빌드업(우산준비) : 장착시 아군 필드 유닛 전체 AP-1,HP+1
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | 장착시 아군 필드 유닛 전체 AP-1,HP+1 | on_equip | ∅ | ∅ | all_allies | modify_stats | ap=-1;hp=+1 | n_turns:1 | high | ∅
+
+### X02733 | 잭오랜턴 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2 / 아이템빌드업(트릭올트릿) / 장착시 장착 유닛의 유지비 1을 / 영구히 삭제한다.
+- 능력_규칙설명: ◈ 아이템빌드업(트릭올트릿) : 장착시 자신의 유지비1을 영구히 삭제한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 장착시 장착 유닛의 유지비 1을영구히 삭제한다 | on_equip | ∅ | ∅ | equipped_unit | modify_upkeep | upkeep=-1 | permanent | high | ∅

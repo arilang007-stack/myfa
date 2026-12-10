@@ -3,17 +3,17 @@ X02826,1,소울코스트시 불유소울 1을 소각,on_soul_cost,,,own_player,r
 X02826,2,"공격턴 발동시 불속성 유닛 1,2의 AP+1",on_attack,불속성 유닛,,ally_field_unit_1,modify_stats,ap=+1,n_turns:1,high,재검수 수정
 X02826,3,"공격턴 발동시 불속성 유닛 1,2의 AP+1",on_attack,불속성 유닛,,ally_field_unit_2,modify_stats,ap=+1,n_turns:1,high,재검수 수정
 X02826,4,방어턴 발동시 불속성 유닛 1의 DP+1,on_defend,불속성 유닛,,ally_field_unit_1,modify_stats,dp=+1,n_turns:1,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02826,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
-X02826,6,생성 무소울 1인 일반지형으로 변경,other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료
+X02826,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
+X02826,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료
 X02827,1,소울코스트시 물유소울 1을 소각,on_soul_cost,,,own_player,remove_soul,type=물유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02827,2,공격턴 발동시 적 필드 유닛 1의 DP-1,on_attack,,,enemy_field_unit_1,modify_stats,dp=-1,n_turns:1,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02827,3,"방어턴 발동시 적 필드 유닛 1,2의 AP-1",on_defend,,,enemy_field_unit_1,modify_stats,ap=-1,n_turns:1,high,재검수 수정
 X02827,4,"방어턴 발동시 적 필드 유닛 1,2의 AP-1",on_defend,,,enemy_field_unit_2,modify_stats,ap=-1,n_turns:1,high,재검수 수정
-X02827,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
-X02827,6,생성 무소울 1인 일반지형으로 변경,other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료
+X02827,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
+X02827,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료
 X02829,1,소울코스트시 금속유소울 1 소각,on_soul_cost,,,own_player,remove_soul,type=금속유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
 X02829,2,"공격턴 발동시 적 필드 유닛 1,2의 DP-1",on_attack,,,enemy_field_unit_1,modify_stats,dp=-1,n_turns:1,high,재검수 수정
 X02829,3,"공격턴 발동시 적 필드 유닛 1,2의 DP-1",on_attack,,,enemy_field_unit_2,modify_stats,dp=-1,n_turns:1,high,재검수 수정
 X02829,4,방어턴 발동시 적 필드 유닛 1의 AP-1,on_defend,,,enemy_field_unit_1,modify_stats,ap=-1,n_turns:1,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
-X02829,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
-X02829,6,생성 무소울 1인 일반지형으로 변경,other,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료
+X02829,5,"발동후 아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,재검수 수정; 각 발동 후 조건부 처리
+X02829,6,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,재검수 수정; 변환 후 매직랜드 효과 종료

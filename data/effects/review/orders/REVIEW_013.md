@@ -1,4 +1,4 @@
-# REVIEW_013 — 효과 27개 재검수 (X00941 ~ X00971, 종류: 인첸트)
+# REVIEW_013 — 효과 64개 재검수 (X01711 ~ X02241, 종류: 아이템)
 
 이 작업은 **이미 만들어진 효과 표를 원문과 다시 대조해 틀린 곳을 찾는 일**이다. 새로 분류하는 일이 아니다. 이전 맥락은 없다고 생각하고 아래 순서를 **번호대로** 따른다.
 
@@ -13,7 +13,7 @@
 
 - 결과 파일 1: `data/effects/review/results/REVIEW_013_verdict.csv`
 - 결과 파일 2: `data/effects/review/results/REVIEW_013_fixrows.csv` (FIX가 하나도 없으면 헤더만 있는 파일)
-- 보고 형식(한 줄): `REVIEW_013 완료. ID 27/27, OK a / FIX b / ASK c, 불확실: X0….`
+- 보고 형식(한 줄): `REVIEW_013 완료. ID 64/64, OK a / FIX b / ASK c, 불확실: X0….`
 - 이 파일에 있는 ID만 다룬다. 다른 ID·다른 파일의 내용을 가져와 섞지 않는다.
 
 ## 줄 표기법
@@ -21,228 +21,654 @@
 
 ---
 
-### X00941 | 일출 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 관통공격 기술 보유 / 유닛이면, 적 필드 유닛 중 레벨 / 이 슬롯 유닛의 AP 이하인 적 필 / 드 유닛1은 소환소울을 모두 NCS / 로 변경하며 아군 핸드 빈공간으 / 로 이동.
-- 능력_규칙설명: ∅
+### X01711 | 무도회가면 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2 +10%
+- 능력_규칙설명: ☆ 상성효과 : AP+1 : 댄서, 댄싱퀸 / DP+1, 코인확률+5% : 집시. / ☆ 상성카드 : 댄서, 댄싱퀸, 집시.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 소환소울을 모두 NCS로 변경하며 아군 핸드 빈공간으로 이동 | on_enchant | 슬롯 관통공격 보유; 적 유닛 레벨 ≤ 슬롯 AP | ∅ | enemy_field_unit_1 | move_card | destination=아군 핸드 빈공간;soul=NCS | instant | high | 인첸트1210(Opus)
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r3 | AP+1 : 댄서, 댄싱퀸 | passive | 상성카드=댄서, 댄싱퀸 | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
+  - r4 | DP+1 | passive | 상성카드=집시 | ∅ | equipped_unit | modify_stats | dp=+1 | while_equipped | high | ∅
+  - r5 | 코인확률+5% | passive | 상성카드=집시 | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r6 | 상성카드 : 댄서, 댄싱퀸, 집시 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00942 | 일그러진장소 | 인첸트 | 카드 1장
-- 효과문: 인챈트 유지 턴과 슬롯 유닛의 레 / 벨이 같으면 일그러진장소 인챈트 / 유지턴 수 만큼의 적 필드 유닛은 / 인챈트 유지턴×2만큼 AP,DP감소.
-- 능력_규칙설명: ∅
+### X01715 | 광란의서 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +3 -5% / 저주공격기술부여
+- 능력_규칙설명: 저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 인챈트 유지턴×2만큼 AP,DP감소 | on_enchant | 유지턴 = 슬롯 레벨; 대상 수=유지턴 | ∅ | all_enemies | modify_stats | ap=-유지턴×2;dp=-유지턴×2;count=유지턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
+  - r2 | -5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-5% | while_equipped | high | ∅
+  - r3 | 저주공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=저주공격 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대 AP-2 , DP-2 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2;dp=-2 | n_turns:1 | high | ∅
 
-### X00944 | 이름모를성 | 인첸트 | 카드 1장
-- 효과문: 슬롯유닛이 노화공격기술 보유유 / 닛이면 상급강화상태를 2턴간 부 / 여 후 슬롯 유닛의 이름 수 이하 / 레벨인 적 필드 유닛 1을 인첸트 / 지속 턴만큼 유지턴이 적용한 속 / 박상태를 부여하여 아군 필드 맨 / 뒤에 행동불능 상태로 이동.
-- 능력_규칙설명: ★ 속박 상태 : 매턴 소울코스트시에 상대 필드 맨뒤로 이동.
+### X01717 | 실버바인퍼퓸 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / +2 +5%
+- 능력_규칙설명: ☆ 상성효과 : AP+1. / ☆ 상성카드 : 킬러메뚜기,거대메뚜기,양뿔메뚜기.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 상급강화상태를 2턴간 부여 | on_enchant | 슬롯 노화공격 보유 | ∅ | slot_unit | apply_status | status=상급강화 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 적 필드 유닛 1을 인첸트지속 턴만큼 유지턴이 적용한 속박상태를 부여하여 아군 필드 맨뒤에 행동불능 상태로 이동 | on_enchant | 레벨 ≤ 슬롯 이름수인 적 필드 유닛1 | ∅ | enemy_field_unit_1 | move_card | destination=아군 필드 맨 뒤;state=행동불능 | instant | high | 인첸트1210(Opus)
-  - r3 | 속박상태를 부여 | on_enchant | ∅ | ∅ | enemy_field_unit_1 | apply_status | status=속박;turns=유지턴 | variable_turns | high | 인첸트1210(Opus)
+  - r1 | 0 / +1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=+2 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | AP+1 | passive | 상성카드=킬러메뚜기, 거대메뚜기, 양뿔메뚜기 | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
+  - r4 | 상성카드 : 킬러메뚜기,거대메뚜기,양뿔메뚜기 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00945 | 감시되는복도 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드를 파괴하고 파괴된 카 / 드 레벨 절반(올림)만큼 아군 핸 / 드를 소각한 후 아군 적군 핸드 / 카드 합을 공체로 가지는 크레이 / 지캐를 유닛을 핸드 소각 수만큼 / 다음 위치 소환. 발동후 해당 인 / 첸트 아군 필드 다음 위치 이동.
-- 능력_규칙설명: ∅
+### X01720 | 입실론소드 | 아이템 | 카드 1장
+- 효과문: +1 / +1 / 0 / 순화능력부여
+- 능력_규칙설명: 순화능력 / AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 슬롯 카드를 파괴 | on_enchant | ∅ | ∅ | slot_card | destroy | ∅ | instant | high | 인첸트1210(Opus)
-  - r2 | 아군 핸드를 소각 | on_enchant | 수=ceil(파괴 레벨/2) | ∅ | ally_hand_all | discard_card | count=ceil(파괴 레벨/2) | instant | high | 인첸트1210(Opus)
-  - r3 | 핸드 소각 수만큼다음 위치 소환 | on_enchant | ∅ | ∅ | next_ally_field_unit | create_card | card=크레이지캐틀;ap=hp=아군+적 핸드 수;count=소각 수 | instant | high | 인첸트1210(Opus)
-  - r4 | 해당 인첸트 아군 필드 다음 위치 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | +1 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=0 | while_equipped | high | ∅
+  - r2 | 순화능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=순화능력 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0 | on_attack | AP ≥ 1; 상대 AP ≥ 5 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00946 | 불의침식 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛에게 킬 수 있으면 얼화 / 상태를 2턴간 부여하고, 킬 수 없 / 으면 화염영혼상태를 2턴간 부여.
-- 능력_규칙설명: ★ 업화 상태 : 자신의 킬수×2로 HP감소. / ★ 화염영혼 상태 : 상태보유 유닛 상태 해제 시 지옥행인으로 교체.
+### X01722 | 레바테인 | 아이템 | 카드 1장
+- 효과문: +3 / -1 / +3 / 일반공격기술부여
+- 능력_규칙설명: ☆ 상성효과 : 계약의복수자에게 AP+3, HP+2 효과를 줍니다. / ☆ 상성유닛 : 계약의복수자.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 킬 수 있으면 얼화상태를 2턴간 부여 | on_enchant | 킬 ≥1 | ∅ | slot_unit | apply_status | status=업화 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 킬 수 없으면 화염영혼상태를 2턴간 부여 | on_enchant | 킬 0 | ∅ | slot_unit | apply_status | status=화염영혼 | n_turns:2 | high | 인첸트1210(Opus)
+  - r1 | +3 / -1 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=-1;hp=+3 | while_equipped | high | ∅
+  - r2 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
+  - r3 | 계약의복수자에게 AP+3, HP+2 효과를 줍니다 | passive | 상성카드=계약의복수자 | ∅ | equipped_unit | modify_stats | ap=+3;hp=+2 | while_equipped | high | 상성유닛 대상
+  - r4 | 상성유닛 : 계약의복수자 | passive | 상성카드=계약의복수자 | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00947 | 태풍의눈 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 물 속성 유닛이면 아 / 군 필드 카드 전체 폭풍우 카드로 / 교체하고 교체된 카드 수 만큼 아 / 군 백 필드의 LP=1이상 지형을 앞 / 에서부터 심해로 교체. 인첸트가 / 성공적으로 발동하면 태풍의눈 / 인첸트 즉시 파괴.
-- 능력_규칙설명: ∅
+### X01723 | 오로라로드 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +1 +5% / 방어이용기술부여
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 필드 카드 전체 폭풍우 카드로교체 | on_enchant | 슬롯 물 유닛 | ∅ | all_allies | transform_card | card=폭풍우;scope=아군 필드 카드 전체 | instant | high | 인첸트1210(Opus)
-  - r2 | LP=1이상 지형을 앞에서부터 심해로 교체 | on_enchant | 수=교체 카드 수 | ∅ | ally_backfield_terrain | transform_card | card=심해;count=교체 수;order=앞에서부터;filter=LP≥1 | instant | high | 인첸트1210(Opus)
-  - r3 | 태풍의눈인첸트 즉시 파괴 | on_enchant | 성공 시 | ∅ | slot_enchant | destroy | ∅ | instant | high | 인첸트1210(Opus)
+  - r1 | +1 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 방어이용기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어이용 | while_equipped | high | ∅
+  - r4 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
+  - r5 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
 
-### X00948 | 해안초소 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면 적군 필드 / 펭귄 종족 유닛 수만큼 공체를 가 / 지는 펭귄솔져를, 슬롯 카드가 마 / 법이면 적 핸드 필드에 위치한 펭 / 귄 종족 유닛 수만큼의 공체를 영 / 구히 가지는 펭귄솔져 유닛1을 적 / 필드 맨 뒤에 소환.
-- 능력_규칙설명: ∅
+### X01732 | 화살통 | 아이템 | 카드 1장
+- 효과문: ▲6 / +0 / 0 / 장거리공격기술부여
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 적군 필드펭귄 종족 유닛 수만큼 공체를 가지는 펭귄솔져를 | on_enchant | 슬롯 카드가 유닛 | ∅ | last_enemy_field_unit | create_card | card=펭귄솔져;ap=hp=적 필드 펭귄 수 | instant | high | 사용자확인: 적 필드 맨 뒤; 인첸트1210(Opus)
-  - r2 | 적필드 맨 뒤에 소환 | on_enchant | 슬롯 카드가 마법 | ∅ | last_enemy_field_unit | create_card | card=펭귄솔져;ap=hp=적 핸드·필드 펭귄 수(영구) | instant | high | 인첸트1210(Opus)
+  - r1 | ▲6 / +0 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=▲6;dp=+0;hp=0 | while_equipped | high | ∅
+  - r2 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
 
-### X00949 | 아침이슬 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 아이템을 장착하고 / 있으면 아이템을 마지막잎새 아 / 이템 카드로 교체하고, 아군 백 / 필드에 꽃밭 지형 1을 소환한다.
-- 능력_규칙설명: ∅
+### X01737 | 루프로터윙 | 아이템 | 카드 1장
+- 효과문: +4 / +1 / 0 / 야수조련기술부여
+- 능력_규칙설명: 야수조련 / AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아이템을 마지막잎새 아이템 카드로 교체 | on_enchant | 슬롯 유닛 아이템 장착 | ∅ | slot_unit | transform_card | card=장착 아이템→마지막잎새 | instant | high | 인첸트1210(Opus)
-  - r2 | 아군 백필드에 꽃밭 지형 1을 소환 | on_enchant | ∅ | ∅ | ally_backfield_terrain | create_card | card=꽃밭;count=1 | instant | high | 인첸트1210(Opus)
+  - r1 | +4 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+4;dp=+1;hp=0 | while_equipped | high | ∅
+  - r2 | 야수조련기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=야수조련 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0. | on_attack | AP ≥ 1; 상대가 야수 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00950 | 기발한함정 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 은폐공격 혹은 강한 / 은폐공격 보유 유닛이면 인챈트 / 유지턴+1 만큼 AP/DP가 증가한 / 후, 슬롯 유닛의 DP만큼 적 필드 / 유닛 1의 공체 감소.
-- 능력_규칙설명: ∅
+### X01742 | 럭키코인 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +1 +15%
+- 능력_규칙설명: ☆ 상성효과 : 레이디비앙카에게 AP+2, HP+1 효과를 줍니다. / ☆ 상성유닛 : 레이디비앙카.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 인챈트유지턴+1 만큼 APDP가 증가 | on_enchant | 슬롯 은폐공격 또는 강한은폐공격 | ∅ | slot_unit | modify_stats | ap=+(유지턴+1);dp=+(유지턴+1) | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 슬롯 유닛의 DP만큼 적 필드유닛 1의 공체 감소 | on_enchant | ∅ | ∅ | enemy_field_unit_1 | modify_stats | ap=-슬롯 DP;hp=-슬롯 DP | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
+  - r4 | 레이디비앙카에게 AP+2, HP+1 효과를 줍니다 | passive | 상성카드=레이디비앙카 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+1 | while_equipped | high | ∅
+  - r5 | 상성유닛 : 레이디비앙카 | passive | 상성카드=레이디비앙카 | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00952 | 하얀저택 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 마법이면, 적 필드의 / C랭크 유닛 전체에게 중급강화상 / 태 2턴간 부여. 유닛이면 적 필드 / 의 B랭크 유닛 전체에게 상급강화 / 상태 2턴간 부여.
-- 능력_규칙설명: ★ 중급강화 상태 : AP/HP+2 DP+1. / ★ 상급강화 상태 : AP/HP/HP+1, 코인+1, 코인확률+10%.
+### X01752 | 갑각충방패 | 아이템 | 카드 1장
+- 효과문: 0 / +2 / +1 +5% / 일반공격기술부여
+- 능력_규칙설명: ☆ 상성효과 : HP+1. / ☆ 상성카드 : 그릭, 자이언트그릭.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 적 필드의C랭크 유닛 전체에게 중급강화상태 2턴간 부여 | on_enchant | 슬롯 카드가 마법 | ∅ | all_enemies | apply_status | status=중급강화;scope=C랭크 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 적 필드의 B랭크 유닛 전체에게 상급강화상태 2턴간 부여 | on_enchant | 슬롯 카드가 유닛 | ∅ | all_enemies | apply_status | status=상급강화;scope=B랭크 | n_turns:2 | high | 인첸트1210(Opus)
+  - r1 | 0 / +2 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+2;hp=+1 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
+  - r4 | HP+1 | passive | 상성카드=그릭, 자이언트그릭 | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r5 | 상성카드 : 그릭, 자이언트그릭 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00953 | 협곡의다리 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 대지 속성 마법카드 / 면 아군 필드카드 전체 어스퀘이 / 크 카드로 교체. 성공시 협곡의 / 다리 인챈트 파괴하고, 실패시엔 / 아군 필드 다음 위치의 슬롯으로 / 협곡의다리 인챈트 이동.
-- 능력_규칙설명: ∅
+### X01772 | 울트릭로드 | 아이템 | 카드 1장
+- 효과문: =4 / =1 / +2 / 기술간파공격부여
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 필드카드 전체 어스퀘이크 카드로 교체 | on_enchant | 슬롯 대지 마법 | ∅ | all_allies | transform_card | card=어스퀘이크;scope=아군 필드 카드 전체 | instant | high | 인첸트1210(Opus)
-  - r2 | 성공시 협곡의다리 인챈트 파괴 | on_enchant | ∅ | ∅ | slot_enchant | destroy | ∅ | instant | high | 인첸트1210(Opus)
-  - r3 | 실패시엔아군 필드 다음 위치의 슬롯으로협곡의다리 인챈트 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+2 | while_equipped | high | ∅
+  - r4 | 기술간파공격부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파공격 | while_equipped | high | ∅
+  - r5 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00954 | 오아시스휴식 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이고, 인챈트 남 / 은 유지턴이 3이상이면 하급강화, / 2유지턴이면 중급강화, 1유지턴이 / 면 상급강화 상태를 아군 필드 유 / 닛 1,2에게 2턴간 부여.
-- 능력_규칙설명: ★ 하급강화 상태 : AP+2. / ★ 중급강화 상태 : AP/HP+2 DP+1. / ★ 상급강화 상태 : AP/HP/HP+1, 코인+1, 코인확률+10%.
+### X01775 | 본플룻 | 아이템 | 카드 1장
+- 효과문: +1 / +2 / 0 / 기술간파기술부여
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 상태를 아군 필드 유닛 1,2에게 2턴간 부여 | on_enchant | 슬롯 유닛; 남은 유지턴 ≥3 하급/2 중급/1 상급강화 | ∅ | ally_field_unit_1 | apply_status | status=유지턴별 강화 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 상태를 아군 필드 유닛 1,2에게 2턴간 부여 | on_enchant | ∅ | ∅ | ally_field_unit_2 | apply_status | status=유지턴별 강화 | n_turns:2 | high | 인첸트1210(Opus)
+  - r1 | +1 / +2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+2;hp=0 | while_equipped | high | ∅
+  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00955 | 신비한오로라 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유니콘 종족 유닛이 / 면 행동불능되고 아군 필드의 유 / 니콘 종족 유닛 수 만큼의 홀리윌 / 카드를 아군 필드 맨 앞에 소환.
-- 능력_규칙설명: ∅
+### X01778 | 포레스만돌린 | 아이템 | 카드 1장
+- 효과문: 0 / ▲1 / +2 / 기술간파기술부여
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 행동불능되고 | on_enchant | 슬롯 유니콘 종족 | ∅ | slot_unit | apply_status | status=행동불능 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 홀리윌카드를 아군 필드 맨 앞에 소환 | on_enchant | 수=아군 필드 유니콘 수 | ∅ | other | create_card | card=홀리윌;count=유니콘 수;position=아군 필드 맨 앞 | instant | high | 인첸트1210(Opus)
+  - r1 | 0 / ▲1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=▲1;hp=+2 | while_equipped | high | ∅
+  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00956 | 왕궁도서관 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 마법 능력 유닛이면 / 무기봉쇄, 야수 능력 유닛이면 주 / 문봉쇄, 장비 능력 유닛이면 야수 / 조련 특수능력을 영구히 부여하고 / 슬롯 유닛의 공체가 1 증가.
-- 능력_규칙설명: ∅
+### X01781 | 그라비티로드 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +1 +5% / 기술간파기술부여
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 무기봉쇄, 야수 능력 유닛이면 주문봉쇄, 장비 능력 유닛이면 야수조련 특수능력을 영구히 부여 | on_enchant | ∅ | ∅ | slot_unit | grant_skill | skill=능력별(마법 무기봉쇄/야수 주문봉쇄/장비 야수조련) | permanent | high | 인첸트1210(Opus)
-  - r2 | 슬롯 유닛의 공체가 1 증가 | on_enchant | ∅ | ∅ | slot_unit | modify_stats | ap=+1;hp=+1 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r4 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
+  - r5 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00957 | 고스트하우스 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 마법이면 지친그림자 / 카드로 교체. 유닛이면, 소환소울 / 이 모두 무소울인 동일 유닛 1을 / 아군 필드 맨 뒤에 생성.
-- 능력_규칙설명: ∅
+### X01782 | 언데드소드 | 아이템 | 카드 1장
+- 효과문: +3 / -1 / +2 / 기술간파기술부여
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 지친그림자카드로 교체 | on_enchant | 슬롯 카드가 마법 | ∅ | slot_card | transform_card | card=지친그림자 | instant | high | 인첸트1210(Opus)
-  - r2 | 소환소울이 모두 무소울인 동일 유닛 1을아군 필드 맨 뒤에 생성 | on_enchant | 슬롯 카드가 유닛 | ∅ | last_ally_field_unit | create_card | card=슬롯 유닛 복사(전부 무소울) | instant | high | 인첸트1210(Opus)
+  - r1 | +3 / -1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=-1;hp=+2 | while_equipped | high | ∅
+  - r2 | 기술간파기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
 
-### X00958 | 신전의폐허 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드와 아군핸드 슬롯 1번이 / 모두 상태를 가지고 있지 않은 암 / 흑 속성 유닛이면 슬롯 유닛에게 / 데스상태 2턴과 핸드 슬롯 1번 유 / 닛의 특수능력을 영구 부여.
-- 능력_규칙설명: ∅
+### X01794 | 빈휩 | 아이템 | 카드 1장
+- 효과문: =4 / +2 / 0
+- 능력_규칙설명: ☆ 상성효과 : 빈휩 장착시 : 태세킬러N _ HP+4. / ☆ 상성카드 : 태세킬러N.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 데스상태 2턴 | on_enchant | 슬롯·아군 핸드 1번 모두 상태 없는 암흑 유닛 | ∅ | slot_unit | apply_status | status=데스 | n_turns:2 | high | 인첸트1210(Opus)
-  - r2 | 핸드 슬롯 1번 유닛의 특수능력을 영구 부여 | on_enchant | ∅ | ∅ | slot_unit | grant_skill | skill=아군 핸드 1번 유닛 특수능력 | permanent | high | 인첸트1210(Opus)
+  - r1 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
+  - r2 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | dp=+2 | while_equipped | high | ∅
+  - r3 | HP+4 | passive | 상성카드=태세킬러N | ∅ | equipped_unit | modify_stats | hp=+4 | while_equipped | high | ∅
+  - r4 | 상성카드 : 태세킬러N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00959 | 샤알의정령석 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 불 속성이면, 샤알 / 의청령석 인챈트 유지턴 수만큼 / 의 적 필드 유닛에게 슬롯 유닛 / 의 공격코인 수만큼 HP 데미지.
-- 능력_규칙설명: ∅
+### X01802 | 포이즌나이프 | 아이템 | 카드 1장
+- 효과문: 0 / =1 / +3 / 치명공격기술부여
+- 능력_규칙설명: 치명공격 : AP1 이상으로 공격시 상대의 HP=1. / ☆ 상성효과 : DP+1, HP+2. / ☆ 상성카드 : 숲의이단아.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 슬롯 유닛의 공격코인 수만큼 HP 데미지 | on_enchant | 슬롯 불; 대상 수=유지턴 | ∅ | all_enemies | deal_damage | hp=슬롯 공격코인 수;count=유지턴 | instant | high | 인첸트1210(Opus)
+  - r1 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r2 | +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
+  - r3 | 치명공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=치명공격 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대의 HP=1 | on_attack | AP ≥ 1 | ∅ | opponent | set_stats | hp=1 | n_turns:1 | high | ∅
+  - r5 | DP+1, HP+2 | passive | 상성카드=숲의이단아 | ∅ | equipped_unit | modify_stats | dp=+1;hp=+2 | while_equipped | high | ∅
+  - r6 | 상성카드 : 숲의이단아 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00960 | 데모닉포탈 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 마법능력이면, 슬롯 / 유닛 AP/HP+1 후 데모닉포탈 1레 / 벨 증가하여 다음 슬롯 이동. 마 / 법능력 유닛 아니면 데모닉포탈 / 레벨만큼의 레벨과 공체를 영구히 / 가지는 디브래비티맨 유닛1 아군 / 필드 맨 앞 소환후 인첸트 파괴.
-- 능력_규칙설명: ▶ 5슬롯 소환시에는 슬롯 유닛을 교체, 레벨은 모두 불 소울.
+### X01803 | 미스릴갑옷 | 아이템 | 카드 1장
+- 효과문: +1 / =2 / =6 / 은폐공격기술부여
+- 능력_규칙설명: 은폐공격 : 공격시 자신의 DP+1. / ☆ 상성효과 : AP/HP+2. / ☆ 상성카드 : 배반의기사.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 슬롯유닛 APHP+1 | on_enchant | 슬롯 마법 능력 | ∅ | slot_unit | modify_stats | ap=+1;hp=+1 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 데모닉포탈 1레벨 증가하여 다음 슬롯 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=다음 슬롯;level=+1 | instant | high | 인첸트1210(Opus)
-  - r3 | 디브래비티맨 유닛1 아군필드 맨 앞 소환 | on_enchant | 마법 능력 아님 | ∅ | other | create_card | card=디프래비티맨;level=ap=hp=인첸트 레벨(영구);position=아군 필드 맨 앞 | instant | high | 인첸트1210(Opus)
-  - r4 | 인첸트 파괴 | on_enchant | ∅ | ∅ | slot_enchant | destroy | ∅ | instant | high | 인첸트1210(Opus)
+  - r1 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
+  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
+  - r3 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=6 | while_equipped | high | ∅
+  - r4 | 은폐공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=은폐공격 | while_equipped | high | ∅
+  - r5 | 공격시 자신의 DP+1 | on_attack | ∅ | ∅ | self | modify_stats | dp=+1 | this_attack | high | ∅
+  - r6 | AP/HP+2 | passive | 상성카드=배반의기사 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | ∅
+  - r7 | 상성카드 : 배반의기사 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00962 | 프로즌트리 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛에게 하급, 중급, 상급 / 빙결 상태가 걸려 있으면 행동불 / 능, 빙결 상태가 없으면 하급빙 / 결 상태를 3턴 부여.
-- 능력_규칙설명: ∅
+### X01805 | 에너지볼 | 아이템 | 카드 1장
+- 효과문: +2 / +1 / +1 / 주문제압기술부여
+- 능력_규칙설명: 주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 행동불능 | on_enchant | 슬롯 유닛에 빙결 상태 있음 | ∅ | slot_unit | apply_status | status=행동불능 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 하급빙결 상태를 3턴 부여 | on_enchant | 빙결 없음 | ∅ | slot_unit | apply_status | status=하급빙결 | n_turns:3 | high | 인첸트1210(Opus)
+  - r1 | +2 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | 주문제압기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=주문제압 | while_equipped | high | ∅
+  - r3 | AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1 | on_attack | AP ≥ 1; 상대가 마법 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
 
-### X00963 | 나무에피는꽃 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 나무에피 / 든꽃 인챈트 남은 유지턴 수 만큼 / 의 아군 필드 유닛은 AP+2, 환상 / 봉인 기술부여. 같은 수만큼의 적 / 필드 유닛중 AP에 기호없는 유닛 / 에게 ▼AP와 공체약화기술 부여.
-- 능력_규칙설명: ∅
+### X01807 | 레드파이프 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +2 / 무기제압기술부여
+- 능력_규칙설명: 무기제압 / AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | AP+2, 환상봉인 기술부여 | on_enchant | 슬롯 유닛; 대상 수=남은 유지턴 | ∅ | all_allies | modify_stats | ap=+2;count=유지턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | AP+2, 환상봉인 기술부여 | on_enchant | ∅ | ∅ | all_allies | grant_skill | skill=환상봉인;count=유지턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | ▼AP와 공체약화기술 부여 | on_enchant | AP 기호 없는 적 유닛; 같은 수 | ∅ | all_enemies | set_symbol | ap_symbol=▼;count=유지턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r4 | ▼AP와 공체약화기술 부여 | on_enchant | ∅ | ∅ | all_enemies | grant_skill | skill=공체약화;count=유지턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +1 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 무기제압기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=무기제압 | while_equipped | high | ∅
+  - r3 | AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1 | on_attack | AP ≥ 1; 상대가 장비 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
 
-### X00964 | 위험한버섯숲 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛이 머슈룸 종족이면, 공 / 방체의 하향, 고정기호 모두 영구 / 제거후 중급 광폭화 상태를 3턴간 / 부여.
-- 능력_규칙설명: ★ 중급광폭화 상태 : : 상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가, 광분공격기술 부여. / ★ 광분공격 : 자신의 hp -1만큼 자신의 ap가 상승하고(추가 공격력), 자신의 hp=1. / ▶ 외부적인 요인으로 인하여 일시적으로 부여된 기호의 경우 제거 불능(마법, 아이템, 상태).
+### X01822 | 파도의주술병 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +2 +5%
+- 능력_규칙설명: ☆ 상성효과 : 파도의주술병 장착시 : 더블카라베드N _ AP/DP/HP+1, 코인확률+10%. / ☆ 상성카드 : 더블카라베드N.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 공방체의 하향, 고정기호 모두 영구제거 | on_enchant | 슬롯 머슈룸 종족 | ∅ | slot_unit | remove_symbol | symbols=하향·고정 | permanent | high | 인첸트1210(Opus)
-  - r2 | 중급 광폭화 상태를 3턴간부여 | on_enchant | ∅ | ∅ | slot_unit | apply_status | status=중급광폭화 | n_turns:3 | high | 인첸트1210(Opus)
+  - r1 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+2 | while_equipped | high | ∅
+  - r4 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r5 | AP/DP/HP+1 | passive | 상성카드=더블카라베드N; 파도의주술병 장착 | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r6 | +10% | passive | 상성카드=더블카라베드N; 파도의주술병 장착 | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r7 | 상성카드 : 더블카라베드N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00965 | 자연의방벽 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 슬롯 유닛 / 과 같은 종족은 전체 인챈트 남은 / 유지턴 수×2만큼 AP증가하고 같 / 은 소속은 HP 증가.
-- 능력_규칙설명: ◈ FM 도움말 - 인첸트 유지비 (FAQ "인첸트" 검색). / ① 자신이 장착한 아군 슬롯 맨 위 인첸트만 유지비 지불 (파란색 장착 표시의 인첸트). / ② 인첸트 유지비는 소울코스트시에 지불되므로, 인첸트를 장착한 턴에는 유지비 없음. / ③ 인첸트의 공격/방어시점과 자신의 공격/방어턴이 일치하는 경우에만 유지비 지불. / ex) 방어시점 인첸트가 미리 슬롯에 장착된 경우, 자신의 방어턴 소울코스트시에 유지비 지불되며 인첸트 효과 발동.
+### X01830 | 요정의귀걸이 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / 0 / 솔생성능력부여
+- 능력_규칙설명: 솔생성 / AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 같은 종족은 전체 인챈트 남은유지턴 수×2만큼 AP증가 | on_enchant | 슬롯 카드가 유닛 | ∅ | all_allies | modify_stats | ap=+유지턴×2;scope=같은 종족 | n_turns:1 | high | 사용자확인: 소유자 필드 유닛만; 인첸트1210(Opus)
-  - r2 | 같은 소속은 HP 증가 | on_enchant | ∅ | ∅ | all_allies | modify_stats | hp=+유지턴×2;scope=같은 소속 | n_turns:1 | high | 사용자확인: 소유자 필드 유닛만; 인첸트1210(Opus)
+  - r1 | 0 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=0 | while_equipped | high | ∅
+  - r2 | 솔생성능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | 자신의 속성 소울=1;when=next_turn | instant | high | 다음 턴에 속성 소울 생성
 
-### X00966 | 무너진탑 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이고, 유지비가 / 없다면 행동불능 후 자신의 레벨 / 을 모두 영구히 무소울로 변경. / 실패시 무너진탑 인챈트를 아군 / 필드 다음위치의 슬롯으로 이동.
-- 능력_규칙설명: ∅
+### X01844 | 냉혹의지팡이 | 아이템 | 카드 1장
+- 효과문: =5 / 0 / =2 / 기술봉쇄기술부여
+- 능력_규칙설명: 기술봉쇄 / AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 행동불능 | on_enchant | 슬롯 유닛; 유지비 없음 | ∅ | slot_unit | apply_status | status=행동불능 | n_turns:1 | high | 인첸트1210(Opus)
-  - r2 | 자신의 레벨을 모두 영구히 무소울로 변경 | on_enchant | ∅ | ∅ | slot_unit | convert_soul | to=무소울 전부 | permanent | high | 인첸트1210(Opus)
-  - r3 | 실패시 무너진탑 인챈트를 아군필드 다음위치의 슬롯으로 이동 | on_enchant | ∅ | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
+  - r1 | =5 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=5 | while_equipped | high | ∅
+  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=2 | while_equipped | high | ∅
+  - r3 | 기술봉쇄기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술봉쇄 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | special_skill=일반기술 | n_turns:1 | high | ∅
 
-### X00967 | 켄의룬타워 | 인첸트 | 카드 1장
-- 효과문: 슬롯 유닛과 같은 능력의 아군 적 / 군 필드 유닛 전체에게 켄의룬 아 / 이템 장착. 각자 자신 필드에 장 / 착한 켄의룬 아이템 수만큼 다음 / 턴 생성 무소울 증가.
-- 능력_규칙설명: ∅
+### X01864 | 억압의투구 | 아이템 | 카드 1장
+- 효과문: 0 / =2 / +1 -5% / 약화공격기술부여
+- 능력_규칙설명: 약화공격 / AP1 이상으로 공격시 상대는 AP-1 , DP-1.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착 | on_enchant | 슬롯 유닛과 같은 능력 | ∅ | all_allies | equip_card | item=켄의룬 | while_equipped | high | 인첸트1210(Opus)
-  - r2 | 아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착 | on_enchant | ∅ | ∅ | all_enemies | equip_card | item=켄의룬 | while_equipped | high | 인첸트1210(Opus)
-  - r3 | 장착한 켄의룬 아이템 수만큼 다음턴 생성 무소울 증가 | on_enchant | 각자 | ∅ | own_player | generate_soul | no_soul=+아군 장착 수;when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r4 | 장착한 켄의룬 아이템 수만큼 다음턴 생성 무소울 증가 | on_enchant | ∅ | ∅ | enemy_player | generate_soul | no_soul=+적 장착 수;when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
+  - r2 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r3 | -5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-5% | while_equipped | high | ∅
+  - r4 | 약화공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=약화공격 | while_equipped | high | ∅
+  - r5 | AP1 이상으로 공격시 상대는 AP-1 , DP-1 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
 
-### X00969 | 나선계단 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 유닛이면, 슬롯 유닛 / 의 유소울과 무소울 수 차이만큼 / 아군 핸드카드를 소각, 소각한 아 / 군 핸드 카드 수만큼 아군 다음턴 / 생성 무소울 증가.
-- 능력_규칙설명: ∅
+### X01870 | 재생의창 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +1 +5% / 재생능력부여
+- 능력_규칙설명: 재생능력 : 공격시 자신의 HP+1. / ☆ 상성효과 : 재생의창 장착시 : 하쉬롯트N _ HP+3, 코인확률+10%. / ☆ 상성카드 : 하쉬롯트N.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 아군 핸드카드를 소각 | on_enchant | 슬롯 유닛; 수=¦유소울-무소울¦ | ∅ | ally_hand_all | discard_card | count=¦유소울-무소울¦ | instant | high | 인첸트1210(Opus)
-  - r2 | 아군 다음턴생성 무소울 증가 | on_enchant | ∅ | ∅ | own_player | generate_soul | no_soul=+소각 수;when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
+  - r1 | +2 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 재생능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=재생능력 | while_equipped | high | ∅
+  - r4 | 공격시 자신의 HP+1 | on_attack | ∅ | ∅ | self | modify_stats | hp=+1 | this_attack | high | ∅
+  - r5 | HP+3 | passive | 상성카드=하쉬롯트N; 재생의창 장착 | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
+  - r6 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=상성카드=하쉬롯트N; 재생의창 장착 | while_equipped | high | ∅
+  - r7 | 상성카드 : 하쉬롯트N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00970 | 기다림의장소 | 인첸트 | 카드 1장
-- 효과문: 슬롯에 카드가 있으면 기다림의장 / 소 인챈트 아군 필드 다음 위치의 / 슬롯으로 이동, 슬롯에 카드가 없 / 으면 기다림의장소 인챈트가 위치 / 한 슬롯번호×2만큼 아군 다음턴 / 생성 무소울 증가.
-- 능력_규칙설명: ▶ 인첸트의 소울 증가 효과 발동 후 파괴됩니다.
+### X01872 | 축복의샘물 | 아이템 | 카드 1장
+- 효과문: +1 / +1 / +1 / 순환능력부여
+- 능력_규칙설명: 순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. / ☆ 상성효과 : 추기경N이 축복의샘물 장착시 : AP/DP/HP+1. / ☆ 상성카드 : 추기경N.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 기다림의장소 인챈트 아군 필드 다음 위치의슬롯으로 이동 | on_enchant | 슬롯에 카드 있음 | ∅ | slot_enchant | move_card | destination=아군 다음 슬롯 | instant | high | 인첸트1210(Opus)
-  - r2 | 슬롯번호×2만큼 아군 다음턴생성 무소울 증가 | on_enchant | 슬롯 비어 있음; 발동 후 파괴 | ∅ | own_player | generate_soul | no_soul=+슬롯 번호×2;when=다음턴 | n_turns:1 | high | 인첸트1210(Opus)
-  - r3 | 인첸트의 소울 증가 효과 발동 후 파괴 | on_enchant | ∅ | ∅ | slot_enchant | destroy | ∅ | instant | high | 인첸트1210(Opus)
+  - r1 | +1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | 순환능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=순환능력 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0 | on_attack | AP ≥ 1; 상대 AP ≥ 5 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r4 | AP/DP/HP+1 | passive | 상성카드=추기경N; 축복의샘물 장착 | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r5 | 상성카드 : 추기경N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
 
-### X00971 | 저주과농장 | 인첸트 | 카드 1장
-- 효과문: 슬롯 카드가 마법이면, 적군 필드 / 아이템 미장착 유닛1에게 저주과 / 카드 장착하고 슬롯 카드가 유닛 / 이면 아군 필드의 아이템 미장착 / 유닛1에게 저주과 카드 장착.
-- 능력_규칙설명: ★ 저주과 : *0 / *0 / +4.
+### X01885 | 모래채찍 | 아이템 | 카드 1장
+- 효과문: +5 / =1 / 0
+- 능력_규칙설명: ☆ 상성효과 : 모래채찍 장착시 : 태세킬러N _ HP+4. / ☆ 상성카드 : 태세킬러N.
 - 특수기술: ∅
 - 현재 줄(검토 대상):
-  - r1 | 적군 필드아이템 미장착 유닛1에게 저주과카드 장착 | on_enchant | 슬롯 카드가 마법 | ∅ | enemy_field_unit_1 | equip_card | item=저주과;pick=아이템 미장착 적 유닛1 | while_equipped | high | 인첸트1210(Opus)
-  - r2 | 아군 필드의 아이템 미장착유닛1에게 저주과 카드 장착 | on_enchant | 슬롯 카드가 유닛 | ∅ | ally_field_unit_1 | equip_card | item=저주과;pick=아이템 미장착 아군 유닛1 | while_equipped | high | 인첸트1210(Opus)
+  - r1 | +5 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+5 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | HP+4 | passive | 상성카드=태세킬러N; 모래채찍 장착 | ∅ | equipped_unit | modify_stats | hp=+4 | while_equipped | high | ∅
+  - r4 | 상성카드 : 태세킬러N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01886 | 황금새장 | 아이템 | 카드 1장
+- 효과문: =6 / =1 / +1 / 약화공격기술부여
+- 능력_규칙설명: 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. / ☆ 상성효과 : 황금새장 장착시 : 블레이드호크N _ HP+3, 코인확률+10%. / ☆ 상성카드 : 블레이드호크N.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=6 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r4 | 약화공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=약화공격 | while_equipped | high | ∅
+  - r5 | AP1 이상으로 공격시 상대는 AP-1 , DP-1 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
+  - r6 | HP+3 | passive | 상성카드=블레이드호크N; 황금새장 장착 | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
+  - r7 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=상성카드=블레이드호크N; 황금새장 장착 | while_equipped | high | ∅
+  - r8 | 상성카드 : 블레이드호크N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01906 | 플라즈마틱볼 | 아이템 | 카드 1장
+- 효과문: +5 / 0 / =4 / 장거리공격기술부여
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +5 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=5 | while_equipped | high | ∅
+  - r2 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=4 | while_equipped | high | ∅
+  - r3 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+
+### X01908 | 다크시클 | 아이템 | 카드 1장
+- 효과문: +3 / =2 / -2 +5% / 저주공격기술부여
+- 능력_규칙설명: 저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3 | while_equipped | high | ∅
+  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
+  - r3 | -2 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=-2 | while_equipped | high | ∅
+  - r4 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r5 | 저주공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=저주공격 | while_equipped | high | ∅
+  - r6 | AP1 이상으로 공격시 상대 AP-2 , DP-2 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2;dp=-2 | n_turns:1 | high | ∅
+
+### X01910 | 아쿠아러그 | 아이템 | 카드 1장
+- 효과문: =4 / 0 / =7 / 일반공격기술부여
+- 능력_규칙설명: ☆ 상성효과 : 아쿠아러그 장착시 : 사이클론그릭N _ AP/DP/HP+1. / ☆ 상성카드 : 사이클론그릭N.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
+  - r2 | =7 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=7 | while_equipped | high | ∅
+  - r3 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
+  - r4 | AP/DP/HP+1 | passive | 상성카드=사이클론그릭N; 아쿠아러그 장착 | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r5 | 상성카드 : 사이클론그릭N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01912 | 헤비체인 | 아이템 | 카드 1장
+- 효과문: +2 / -2 / +3 +5% / 장거리공격기술부여
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / -2 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=-2;hp=+3 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+
+### X01914 | 황금양털이불 | 아이템 | 카드 1장
+- 효과문: =0 / =0 / +5 / 솔생성능력부여
+- 능력_규칙설명: 솔생성 / AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =0 / =0 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=0 | while_equipped | high | ∅
+  - r2 | +5 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+5 | while_equipped | high | ∅
+  - r3 | 솔생성능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | 자신의 속성 소울=1;when=next_turn | instant | high | 다음 턴에 속성 소울 생성
+
+### X01919 | 시서펜트혼 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +1 +10% / 일반공격기술부여
+- 능력_규칙설명: ☆ 상성효과 : AP+1,HP+1. / ☆ 상성카드 : 시서펜트.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r4 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
+  - r5 | AP+1,HP+1 | passive | 상성카드=시서펜트 | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r6 | 상성카드 : 시서펜트 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01923 | 크리스탈벨 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / +1 / 방어무시기술부여
+- 능력_규칙설명: 방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다. / ☆ 상성효과 : AP+1,HP+1. / ☆ 상성카드 : 아크엔젤.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | 방어무시기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어무시 | while_equipped | high | ∅
+  - r3 | 상대의 DP를 무시하고 HP를 직접공격한다 | on_attack | ∅ | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+  - r4 | AP+1,HP+1 | passive | 상성카드=아크엔젤 | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r5 | 상성카드 : 아크엔젤 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01926 | 아이스미러 | 아이템 | 카드 1장
+- 효과문: +1 / =2 / +1 / 방어이용기술부여
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다. / (추가공격데미지)
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / =2 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
+  - r3 | 방어이용기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어이용 | while_equipped | high | ∅
+  - r4 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
+  - r5 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+
+### X01935 | 록건틀렛 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +1 +10%
+- 능력_규칙설명: ☆ 상성효과 : 록건틀렛 장착시 : 스톤아머N _ AP+4, HP+1. / ☆ 상성카드 : 스톤아머N.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r3 | AP+4, HP+1 | passive | 상성카드=스톤아머N; 록건틀렛 장착 | ∅ | equipped_unit | modify_stats | ap=+4;hp=+1 | while_equipped | high | ∅
+  - r4 | 상성카드 : 스톤아머N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01939 | 칠링실드 | 아이템 | 카드 1장
+- 효과문: 0 / +3 / -1 -5% / 기술봉쇄기술부여
+- 능력_규칙설명: 기술봉쇄 / AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / +3 / -1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+3;hp=-1 | while_equipped | high | ∅
+  - r2 | -5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-5% | while_equipped | high | ∅
+  - r3 | 기술봉쇄기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술봉쇄 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | special_skill=일반기술 | n_turns:1 | high | ∅
+
+### X01941 | 글래스보우 | 아이템 | 카드 1장
+- 효과문: +4 / =1 / +1 -10% / 장거리공격기술부여
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=4 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r4 | -10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-10% | while_equipped | high | ∅
+  - r5 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
+  - r6 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+
+### X01953 | 일루젼돌 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / +2 +5% / 기술봉쇄부여
+- 능력_규칙설명: 기술봉쇄 / AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 기술봉쇄부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술봉쇄 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | special_skill=일반기술 | n_turns:1 | high | ∅
+
+### X01956 | 세스타스 | 아이템 | 카드 1장
+- 효과문: +2 / =1 / +1
+- 능력_규칙설명: ☆ 상성효과 : 찰나의승부사에게 AP+1, HP+2 효과를 줍니다. / ☆ 상성유닛 : 찰나의승부사.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r4 | AP+1, HP+2 | passive | 상성카드=찰나의승부사 | ∅ | equipped_unit | modify_stats | ap=+1;hp=+2 | while_equipped | high | ∅
+  - r5 | 상성유닛 : 찰나의승부사 | passive | 상성카드=찰나의승부사 | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01959 | 파이어봄 | 아이템 | 카드 1장
+- 효과문: +5 / =1 / +1
+- 능력_규칙설명: ☆ 상성효과 : 파이어봄 장착시 : 데블코볼드N _ AP/DP/HP+2. / ☆ 상성카드 : 데블코볼드N.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +5 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=5 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+1 | while_equipped | high | ∅
+  - r4 | AP/DP/HP+2 | passive | 상성카드=데블코볼드N; 파이어봄 장착 | ∅ | equipped_unit | modify_stats | ap=+2;dp=+2;hp=+2 | while_equipped | high | ∅
+  - r5 | 상성카드 : 데블코볼드N | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01967 | 선장모자 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +3 -15% / 일반공격기술부여
+- 능력_규칙설명: ☆ 상성효과 : DP+1, HP+2. / ☆ 상성카드 : 그레이엄.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
+  - r2 | -15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-15% | while_equipped | high | ∅
+  - r3 | 일반공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=일반공격 | while_equipped | high | ∅
+  - r4 | DP+1, HP+2 | passive | 상성카드=그레이엄 | ∅ | equipped_unit | modify_stats | dp=+1;hp=+2 | while_equipped | high | ∅
+  - r5 | 상성카드 : 그레이엄 | passive | ∅ | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01968 | 요정의날개 | 아이템 | 카드 1장
+- 효과문: =0 / =1 / +3 / 매료공격기술부여
+- 능력_규칙설명: 매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | hp=+3 | while_equipped | high | ∅
+  - r4 | 매료공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=매료공격 | while_equipped | high | ∅
+  - r5 | 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0 | on_attack | 공격이 상대에게 피해를 주지 못함 | ∅ | opponent | set_stats | ap=0 | n_turns:1 | high | ∅
+
+### X01975 | 데블소드 | 아이템 | 카드 1장
+- 효과문: +2 / +1 / +2
+- 능력_규칙설명: ☆ 상성효과 : 계약의복수자에게 AP/HP+2효과를 줍니다. / ☆ 상성유닛 : 계약의복수자.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / +1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=+1;hp=+2 | while_equipped | high | ∅
+  - r2 | AP/HP+2 | passive | 상성카드=계약의복수자 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | ∅
+  - r3 | 상성유닛 : 계약의복수자 | passive | 상성카드=계약의복수자 | ∅ | equipped_unit | none | ∅ | instant | high | 기간정리1210:R4b
+
+### X01984 | 플로에모크링 | 아이템 | 카드 1장
+- 효과문: +1 / ▲1 / +2 / 야수조련기술부여
+- 능력_규칙설명: 야수조련 / AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / ▲1 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=▲1;hp=+2 | while_equipped | high | ∅
+  - r2 | 야수조련기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=야수조련 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0. | on_attack | AP ≥ 1; 상대가 야수 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+
+### X01994 | 주교의제복 | 아이템 | 카드 1장
+- 효과문: ▲3 / ▼1 / =4 / 순화능력부여
+- 능력_규칙설명: 순화능력 / AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | ▲3 / ▼1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=▲3;dp=▼1 | while_equipped | high | ∅
+  - r2 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=4 | while_equipped | high | ∅
+  - r3 | 순화능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=순화능력 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0 | on_attack | AP ≥ 1; 상대 AP ≥ 5 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+
+### X02007 | 개구리지팡이 | 아이템 | 카드 1장
+- 효과문: +3 / 0 / +1 +5% / 방어이용기술부여
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r3 | 방어이용기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어이용 | while_equipped | high | ∅
+  - r4 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
+  - r5 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+
+### X02028 | 휴전선언문 | 아이템 | 카드 1장
+- 효과문: +3 / 0 / +1 / 솔생성능력부여
+- 능력_규칙설명: 솔생성 / AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=0;hp=+1 | while_equipped | high | ∅
+  - r2 | 솔생성능력부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | type=자신의 속성;count=1;when=next_turn | instant | high | 다음 턴에 속성 소울 생성
+
+### X02029 | 기억의수정구 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2 / 기술봉쇄공격부여
+- 능력_규칙설명: 기술봉쇄 : AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다. / ☆ 상성효과 : 기억의수정구 장착시 : 아쿠아아이N _ AP+3, HP+2. / ☆ 상성카드 : 아쿠아아이N.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | 기술봉쇄공격부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술봉쇄 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다 | on_attack | AP ≥ 1 | ∅ | opponent | replace_skill | special_skill=일반기술 | n_turns:1 | high | ∅
+  - r4 | AP+3, HP+2 | passive | 상성카드=아쿠아아이N; 기억의수정구 장착 | ∅ | equipped_unit | modify_stats | ap=+3;hp=+2 | while_equipped | high | ∅
+
+### X02043 | 왕가의문장 | 아이템 | 카드 1장
+- 효과문: +1 / =3 / +1 / 무기봉쇄공격부여
+- 능력_규칙설명: 무기봉쇄 : AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다. / ☆ 상성효과 : 검과지팡이에게 AP/HP+2, -10% 효과를 줍니다. / ☆ 상성유닛 : 검과지팡이.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / =3 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =3 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=3 | while_equipped | high | ∅
+  - r3 | 무기봉쇄공격부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=무기봉쇄 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다 | on_attack | AP ≥ 1; 상대가 장비 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r5 | AP/HP+2 | passive | 상성유닛=검과지팡이 | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | ∅
+  - r6 | -10% | passive | 상성유닛=검과지팡이 | ∅ | own_player | modify_coin | coin_rate=-10% | while_equipped | high | ∅
+
+### X02052 | 성문열쇠 | 아이템 | 카드 1장
+- 효과문: +1 / +1 / +1 / 기술간파공격부여
+- 능력_규칙설명: 기술간파 : AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다. / ☆ 상성효과 : 작은성주에게 AP+3, DP/HP+1 효과를 줍니다. / ☆ 상성유닛 : 작은성주.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | 기술간파공격부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=기술간파 | while_equipped | high | ∅
+  - r3 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r4 | AP+3, DP/HP+1 | passive | 상성유닛=작은성주 | ∅ | equipped_unit | modify_stats | ap=+3;dp=+1;hp=+1 | while_equipped | high | ∅
+
+### X02055 | 무대용다트 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / +2 -10% / 장거리공격기술부여
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
+  - r2 | -10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-10% | while_equipped | high | ∅
+  - r3 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+
+### X02079 | 클라우드크림 | 아이템 | 카드 1장
+- 효과문: =0 / =0 / =4 +15% / 공격복제기술부여
+- 능력_규칙설명: 공격복제 / AP1 이상으로 공격시 상대의 AP로 공격한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =0 / =0 / =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=0;hp=4 | while_equipped | high | ∅
+  - r2 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
+  - r3 | 공격복제기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=공격복제 | while_equipped | high | ∅
+  - r4 | AP1 이상으로 공격시 상대의 AP로 공격한다 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | 상대 AP | this_attack | high | ∅
+
+### X02080 | 동메달 | 아이템 | 카드 1장
+- 효과문: +1 / 0 / 0
+- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / 0 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=0 | while_equipped | high | ∅
+
+### X02081 | 은메달 | 아이템 | 카드 1장
+- 효과문: 0 / 0 / +1
+- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
+
+### X02082 | 금메달 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / 0
+- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=0 | while_equipped | high | ∅
+
+### X02089 | 두랄의갑옷 | 아이템 | 카드 1장
+- 효과문: +1 / =1 / +1 +5% / 연속공격기술부여
+- 능력_규칙설명: 연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
+  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r4 | 연속공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=연속공격 | while_equipped | high | ∅
+  - r5 | AP 1 감소후 | on_attack | AP ≥ 1 | ∅ | self | modify_stats | ap=-1 | this_attack | high | ∅
+  - r6 | x2 의 AP로 공격한다 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | (AP-1)x2 | this_attack | high | ∅
+
+### X02090 | 낡은카드 | 아이템 | 카드 1장
+- 효과문: 0 / +1 / =3
+- 능력_규칙설명: 낡은카드는 "꼬마오덴의 눈물" 이벤트에 사용되는 이벤트 카드입니다. 이벤트 페이지에서 낡은카드와 보석카드 중 하나를 넣고 감정하면 특수한 카드들을 얻을 수 있습니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | 0 / +1 / =3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1 | while_equipped | high | ∅
+  - r2 | =3 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=3 | while_equipped | high | ∅
+
+### X02099 | 룬스탬프 | 아이템 | 카드 1장
+- 효과문: +2 / 0 / =4 / 방어이용기술부여
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / 0 / =4 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0 | while_equipped | high | ∅
+  - r2 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=4 | while_equipped | high | ∅
+  - r3 | 방어이용기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어이용 | while_equipped | high | ∅
+  - r4 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
+  - r5 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+
+### X02137 | 샌디언마스크 | 아이템 | 카드 1장
+- 효과문: +2 / +1 / +1 +5%
+- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +2 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=+1;hp=+1 | while_equipped | high | ∅
+  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+
+### X02154 | 천상의은사 | 아이템 | 카드 1장
+- 효과문: +3 / ▲2 / 0
+- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / ▲2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=▲2;hp=0 | while_equipped | high | ∅
+
+### X02240 | 다크슈트 | 아이템 | 카드 1장
+- 효과문: +2 / =0 / +2 +5%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
+  - r2 | +2 / =0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | Claude 분리(12-10)
+  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+
+### X02241 | 산타복 | 아이템 | 카드 1장
+- 효과문: +3 / -1 / +1 +10%
+- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
+- 특수기술: ∅
+- 현재 줄(검토 대상):
+  - r1 | +3 / -1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=-1;hp=+1 | while_equipped | high | ∅
+  - r2 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅

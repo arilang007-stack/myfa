@@ -1,4 +1,4 @@
-# REVIEW_029 — 효과 32개 재검수 (X02055 ~ X02690, 종류: 아이템)
+# REVIEW_029 — 효과 83개 재검수 (X07260 ~ X07382, 종류: 유닛)
 
 이 작업은 **이미 만들어진 효과 표를 원문과 다시 대조해 틀린 곳을 찾는 일**이다. 새로 분류하는 일이 아니다. 이전 맥락은 없다고 생각하고 아래 순서를 **번호대로** 따른다.
 
@@ -13,7 +13,7 @@
 
 - 결과 파일 1: `data/effects/review/results/REVIEW_029_verdict.csv`
 - 결과 파일 2: `data/effects/review/results/REVIEW_029_fixrows.csv` (FIX가 하나도 없으면 헤더만 있는 파일)
-- 보고 형식(한 줄): `REVIEW_029 완료. ID 32/32, OK a / FIX b / ASK c, 불확실: X0….`
+- 보고 형식(한 줄): `REVIEW_029 완료. ID 83/83, OK a / FIX b / ASK c, 불확실: X0….`
 - 이 파일에 있는 ID만 다룬다. 다른 ID·다른 파일의 내용을 가져와 섞지 않는다.
 
 ## 줄 표기법
@@ -21,274 +21,646 @@
 
 ---
 
-### X02055 | 무대용다트 | 아이템 | 카드 1장
-- 효과문: +2 / 0 / +2 -10% / 장거리공격기술부여
-- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.
-- 특수기술: ∅
+### X07260 | 유니콘수험생 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. / 상성카드 : 합격돋보기 / 상성효과 : 합격돋보기를 장착하면, HP+2 효과를 받습니다.
+- 특수기술: 방어무시
 - 현재 줄(검토 대상):
-  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | -10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=-10% | while_equipped | high | ∅
-  - r3 | 장거리공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=장거리공격 | while_equipped | high | ∅
-  - r4 | AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다 | on_attack | AP ≥ 1; 상대에게 데미지를 줌 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+  - r1 | 상대의 DP를 무시하고 HP를 직접공격한다 | on_attack | ∅ | ∅ | opponent | ignore_dp | ∅ | this_attack | high | 방어무시
+  - r2 | 합격돋보기를 장착하면, HP+2 효과를 받습니다 | passive | 합격돋보기 장착 | ∅ | equipped_unit | modify_stats | hp=+2 | while_equipped | high | 상성효과; 아이템 장착 효과
 
-### X02079 | 클라우드크림 | 아이템 | 카드 1장
-- 효과문: =0 / =0 / =4 +15% / 공격복제기술부여
-- 능력_규칙설명: 공격복제 / AP1 이상으로 공격시 상대의 AP로 공격한다.
-- 특수기술: ∅
+### X07270 | 수인대장 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 기술간파 / AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다. / 만능능력 / 3차 강화 카드는 만능능력 유닛입니다. / 따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다. / 또한 3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.
+- 특수기술: 기술간파
 - 현재 줄(검토 대상):
-  - r1 | =0 / =0 / =4 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=0;hp=4 | while_equipped | high | ∅
-  - r2 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
-  - r3 | 공격복제기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=공격복제 | while_equipped | high | ∅
-  - r4 | AP1 이상으로 공격시 상대의 AP로 공격한다 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | 상대 AP | this_attack | high | ∅
+  - r1 | AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다 | on_attack | AP ≥ 1; 적군 기술 보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0 | this_attack | high | 기술간파
+  - r2 | 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다 | passive | ∅ | ∅ | self | equip_rule | item_restriction=none | n_turns:1 | high | 만능능력; 기간정리1210:Q1
+  - r3 | 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다 | on_equip | 장착 아이템 레벨 < 자신 레벨 | ∅ | self | equip_rule | soul_cost=0_if_item_level<unit_level | instant | high | 3차 강화 카드 공통 규칙
 
-### X02080 | 동메달 | 아이템 | 카드 1장
-- 효과문: +1 / 0 / 0
-- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
-- 특수기술: ∅
+### X07280 | 좀비갬블러 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: - 상성 카드의 전체 목록은 FAQ에서 상성을 치시면 검색할 수 있는 [게임데이터 - 상성상태 전체목록]에서 확인하실 수 있습니다. / 크립트좀비의 상성 설명이 잘못 복사되어 있는 것이 확인되어 특이사항 오류를 제거하였습니다.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | +1 / 0 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=0 | while_equipped | high | ∅
+  - r1 | 상성 카드의 전체 목록은 FAQ에서 상성을 치시면 검색할 수 있는 [게임데이터 - 상성상태 전체목록]에서 확인하실 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 상성 데이터 안내 문구일 뿐 게임 효과 없음; 기간정리1210:R4b
+  - r2 | 크립트좀비의 상성 설명이 잘못 복사되어 있는 것이 확인되어 특이사항 오류를 제거하였습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 원본 데이터 정정 안내 문구일 뿐 게임 효과 없음; 기간정리1210:R4b
 
-### X02081 | 은메달 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +1
-- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
-- 특수기술: ∅
+### X07281 | 섀도우멘서 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2 / 해당 유닛은 필드 소환시 데스상태가 3턴간 부여됩니다. / 데스 : 상태 해제시 해당 상태가 해제된 유니트는 소멸된다.
+- 특수기술: 저주공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
+  - r1 | 저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2 | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2;dp=-2 | n_turns:1 | high | ∅
+  - r2 | 해당 유닛은 필드 소환시 데스상태가 3턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=데스 | n_turns:3 | high | ∅
+  - r3 | 데스 : 상태 해제시 해당 상태가 해제된 유니트는 소멸된다. | on_status_end | status=데스 | ∅ | self | destroy | ∅ | instant | high | 데스 상태 해제 시 해당 유닛 소멸
 
-### X02082 | 금메달 | 아이템 | 카드 1장
-- 효과문: 0 / +1 / 0
-- 능력_규칙설명: FM올림픽 이벤트 "태극전사 파이팅" 이벤트의 상품 카드입니다. 자세한 내용은 이벤트 페이지를 확인하세요.
-- 특수기술: ∅
+### X07282 | 벨 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 해당 유닛은 필드 소환시 광폭화상태가 2턴간 부여됩니다. / 광폭화 : 상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / +1 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1;hp=0 | while_equipped | high | ∅
+  - r1 | 해당 유닛은 필드 소환시 광폭화상태가 2턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=광폭화 | n_turns:2 | high | ∅
 
-### X02089 | 두랄의갑옷 | 아이템 | 카드 1장
-- 효과문: +1 / =1 / +1 +5% / 연속공격기술부여
-- 능력_규칙설명: 연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.
-- 특수기술: ∅
+### X07283 | 데몬플레이트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: ☆ 상성효과 : 아군 필드위의 모투에게 AP+1, 코인-10%의 효과를 줍니다. / ☆ 상성카드 : 모투.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
-  - r4 | 연속공격기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=연속공격 | while_equipped | high | ∅
-  - r5 | AP 1 감소후 | on_attack | AP ≥ 1 | ∅ | self | modify_stats | ap=-1 | this_attack | high | ∅
-  - r6 | x2 의 AP로 공격한다 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | (AP-1)x2 | this_attack | high | ∅
+  - r1 | 아군 필드위의 모투에게 AP+1 | passive | ∅ | ∅ | other | modify_stats | ap=+1 | while_on_field | high | 대상은 카드명 모투로 특정됨
 
-### X02090 | 낡은카드 | 아이템 | 카드 1장
-- 효과문: 0 / +1 / =3
-- 능력_규칙설명: 낡은카드는 "꼬마오덴의 눈물" 이벤트에 사용되는 이벤트 카드입니다. 이벤트 페이지에서 낡은카드와 보석카드 중 하나를 넣고 감정하면 특수한 카드들을 얻을 수 있습니다.
-- 특수기술: ∅
+### X07284 | 안개의전사 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 해당 유닛은 필드 소환시 불안정상태가 3턴간 부여됩니다. / 불안정 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / +1 / =3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=+1 | while_equipped | high | ∅
-  - r2 | =3 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=3 | while_equipped | high | ∅
+  - r1 | 해당 유닛은 필드 소환시 불안정상태가 3턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=불안정 | n_turns:3 | high | ∅
 
-### X02099 | 룬스탬프 | 아이템 | 카드 1장
-- 효과문: +2 / 0 / =4 / 방어이용기술부여
-- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.
-- 특수기술: ∅
+### X07285 | 빅몬스터 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: ☆ 상성효과 : 아군 필드위의 플라잉피쉬에게 AP+1, 코인률+10%의 효과를 줍니다. / ☆ 상성카드 : 플라잉피쉬.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | +2 / 0 / =4 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0 | while_equipped | high | ∅
-  - r2 | =4 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=4 | while_equipped | high | ∅
-  - r3 | 방어이용기술부여 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=방어이용 | while_equipped | high | ∅
-  - r4 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | AP+상대DP | this_attack | high | ∅
-  - r5 | HP를 직접 공격한다 | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+  - r1 | 아군 필드위의 플라잉피쉬에게 AP+1 | passive | ∅ | ∅ | other | modify_stats | ap=+1 | while_on_field | high | 대상은 카드명 플라잉피쉬로 특정됨
 
-### X02137 | 샌디언마스크 | 아이템 | 카드 1장
-- 효과문: +2 / +1 / +1 +5%
-- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
-- 특수기술: ∅
+### X07286 | 와일드엘프 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 야수조련 : AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0. / ☆ 상성효과 : 아군 필드위 포레스키퍼에게 AP+1, 코인+10%의 효과를 줍니다. / ☆ 상성카드 : 포레스키퍼.
+- 특수기술: 야수조련
 - 현재 줄(검토 대상):
-  - r1 | +2 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r1 | 야수조련 : AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0. | on_attack | AP ≥ 1; 상대가 야수 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r2 | 아군 필드위 포레스키퍼에게 AP+1 | passive | ∅ | ∅ | other | modify_stats | ap=+1 | while_on_field | high | 대상은 카드명 포레스키퍼로 특정됨
 
-### X02154 | 천상의은사 | 아이템 | 카드 1장
-- 효과문: +3 / ▲2 / 0
-- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
-- 특수기술: ∅
+### X07287 | 애시드독 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 중급중독공격 / AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여. / 해당 유닛은 필드 소환시 중급중독상태가 3턴간 부여됩니다. / 중급중독 : HP-3 효과
+- 특수기술: 중급중독공격
 - 현재 줄(검토 대상):
-  - r1 | +3 / ▲2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=▲2;hp=0 | while_equipped | high | ∅
+  - r1 | AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여. | on_attack | AP ≥ 1; 상대가 장비 또는 야수 | ∅ | opponent | apply_status | status=중급 중독 | n_turns:3 | high | ∅
+  - r2 | 해당 유닛은 필드 소환시 중급중독상태가 3턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=중급중독 | n_turns:3 | high | ∅
 
-### X02240 | 다크슈트 | 아이템 | 카드 1장
-- 효과문: +2 / =0 / +2 +5%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07288 | 길단의첩보원 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. / 해당 유닛은 필드 소환시 고갈상태가 2턴간 부여됩니다. / 고갈 : 상태 해제시 아이템 미착용 유닛일 경우 파괴
+- 특수기술: 약탈공격
 - 현재 줄(검토 대상):
-  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
-  - r2 | +2 / =0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;hp=+2 | while_equipped | high | Claude 분리(12-10)
-  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r1 | AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. | on_attack | AP ≥ 1 | ∅ | opponent | add_bonus_damage | abs(자신 코인 수-상대 코인 수) | this_attack | high | 사용자 확정: 코인 수 차이는 절댓값
+  - r2 | 해당 유닛은 필드 소환시 고갈상태가 2턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=고갈 | n_turns:2 | high | ∅
+  - r3 | 고갈 : 상태 해제시 아이템 미착용 유닛일 경우 파괴 | on_status_end | status=고갈; 아이템 미착용 | ∅ | self | destroy | ∅ | instant | high | ∅
 
-### X02241 | 산타복 | 아이템 | 카드 1장
-- 효과문: +3 / -1 / +1 +10%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07289 | 메탈플랜트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 재생능력 : 공격시 자신의 HP+1. / ☆ 상성효과 : 아군 필드 위 리틀웨이텝에게 AP+1, 코인 +10%의 효과를 줍니다. / ☆ 상성카드 : 리틀웨이텝
+- 특수기술: 재생능력
 - 현재 줄(검토 대상):
-  - r1 | +3 / -1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=-1;hp=+1 | while_equipped | high | ∅
-  - r2 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r1 | 재생능력 : 공격시 자신의 HP+1. | on_attack | ∅ | ∅ | self | modify_stats | hp=+1 | n_turns:1 | high | ∅
+  - r2 | 아군 필드 위 리틀웨이텝에게 AP+1 | passive | ∅ | ∅ | other | modify_stats | ap=+1 | while_on_field | high | 대상은 카드명 리틀웨이텝으로 특정됨
 
-### X02242 | 옥빛한복 | 아이템 | 카드 1장
-- 효과문: +1 / =1 / +1 +5%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07290 | 우니타기가스 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: ☆ 상성효과 : 아군 필드위 트리콜리언에게 AP/HP+1 효과를 줍니다. / ☆ 상성카드 : 트리콜리언.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | =1 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=1 | while_equipped | high | ∅
-  - r2 | +1 / =1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=+1 | while_equipped | high | Claude 분리(12-10)
-  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r1 | 아군 필드위 트리콜리언에게 AP/HP+1 효과를 줍니다. | passive | ∅ | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | 대상은 카드명 트리콜리언으로 특정됨
 
-### X02243 | 밀리터리룩 | 아이템 | 카드 1장
-- 효과문: -1 / =0 / +3 +10%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07291 | 몰튼미이라 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 해당 유닛은 필드 소환시 열사상태가 2턴간 부여됩니다. / 열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
-  - r2 | -1 / =0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=-1;hp=+3 | while_equipped | high | Claude 분리(12-10)
-  - r3 | +10% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+10% | while_equipped | high | ∅
+  - r1 | 해당 유닛은 필드 소환시 열사상태가 2턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=열사 | n_turns:2 | high | ∅
 
-### X02244 | 힙합의상 | 아이템 | 카드 1장
-- 효과문: -1 / +1 / +1 +15%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07292 | 엔젤릭아머 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: ☆ 상성카드 : 트릭스터. / ☆ 상성효과 : 아군 필드위 트릭스터에게 AP/HP+1 효과를 줍니다.
+- 특수기술: 일반공격
 - 현재 줄(검토 대상):
-  - r1 | -1 / +1 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=-1;dp=+1;hp=+1 | while_equipped | high | ∅
-  - r2 | +15% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+15% | while_equipped | high | ∅
+  - r1 | 아군 필드위 트릭스터에게 AP/HP+1 효과를 줍니다. | passive | ∅ | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | 대상은 카드명 트릭스터로 특정됨
 
-### X02245 | 그레이자켓 | 아이템 | 카드 1장
-- 효과문: +1 / =2 / 0 +5%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07293 | 언체인윌 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 타임어택 / AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다. / 해당 유닛은 필드 소환시 정화상태가 3턴간 부여됩니다. / 정화 : 상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체
+- 특수기술: 타임어택
 - 현재 줄(검토 대상):
-  - r1 | =2 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=2 | while_equipped | high | ∅
-  - r2 | +1 / =2 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;hp=0 | while_equipped | high | Claude 분리(12-10)
-  - r3 | +5% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+5% | while_equipped | high | ∅
+  - r1 | 타임어택 / AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다. | on_attack | AP ≥ 1 | ∅ | opponent | set_attack_power | attack_power=Turn의 1의 자리수 | this_attack | high | ∅
+  - r2 | 해당 유닛은 필드 소환시 정화상태가 3턴간 부여됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=정화 | n_turns:3 | high | ∅
+  - r3 | 정화 : 상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체 | on_status_end | status=정화 | ∅ | self | transform_card | card=순수한영혼 유닛 | instant | high | ∅
 
-### X02246 | 순백의드레스 | 아이템 | 카드 1장
-- 효과문: 0 / =0 / +2 +20%
-- 능력_규칙설명: 2009년 겨울 대박부스터 이벤트에서 획득 가능합니다. / 대박부스터에서 뽑거나 젬마켓을 통해 구매할 수 있습니다.
-- 특수기술: ∅
+### X07294 | 메탈히어로 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 강철화 / AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다. / 소환시 히어로 상태 영구 부여 소환. / 히어로 상태 : 아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가. / (1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가)
+- 특수기술: 강철화
 - 현재 줄(검토 대상):
-  - r1 | =0 | passive | ∅ | ∅ | equipped_unit | set_stats | dp=0 | while_equipped | high | ∅
-  - r2 | 0 / =0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;hp=+2 | while_equipped | high | Claude 분리(12-10)
-  - r3 | +20% | passive | ∅ | ∅ | own_player | modify_coin | coin_rate=+20% | while_equipped | high | ∅
+  - r1 | 강철화 / AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다. | on_attack | AP ≥ 2 | ∅ | self | modify_stats | ap=-2;dp=+1;hp=+1 | n_turns:1 | high | ∅
+  - r2 | 소환시 히어로 상태 영구 부여 소환. | on_summon | ∅ | ∅ | self | apply_status | status=히어로 | permanent | high | ∅
 
-### X02269 | 용의인장 | 아이템 | 카드 1장
-- 효과문: +1 / 0 / +1
-- 능력_규칙설명: ▶ 게임내 MAP에 있는 NPC 크레인이나 만다린덕의 용의인장 관련 퀘스트를 완료하면 받을 수 있습니다(11레벨 이상 유저만 해당).
-- 특수기술: ∅
+### X07296 | 어스히어로 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 예측공격 : AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 적 유닛 AP=0. / 소환시 히어로 상태 영구 부여 소환. / 히어로 상태 : 아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가. / (1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가)
+- 특수기술: 예측공격
 - 현재 줄(검토 대상):
-  - r1 | +1 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+1 | while_equipped | high | ∅
+  - r1 | 예측공격 : AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 적 유닛 AP=0. | on_attack | AP ≥ 1; 자신의 AP와 적 AP의 홀짝 동일 | ∅ | opponent | set_stats | ap=0 | n_turns:1 | high | ∅
+  - r2 | 소환시 히어로 상태 영구 부여 소환. | on_summon | ∅ | ∅ | self | apply_status | status=히어로 | permanent | high | ∅
 
-### X02272 | 얼음숫돌 | 아이템 | 카드 1장
-- 효과문: +3 / ▼3 / 0
-- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
-- 특수기술: ∅
+### X07297 | 세인트히어로 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 기술감지 / AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지. / 소환시 히어로 상태 영구 부여 소환. / 히어로 상태 : 아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가.(1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가)
+- 특수기술: 기술감지
 - 현재 줄(검토 대상):
-  - r1 | +3 / ▼3 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+3;dp=▼3;hp=0 | while_equipped | high | ∅
+  - r1 | 기술감지 / AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지. | on_attack | AP ≥ 1; 적 유닛이 일반공격 유닛이 아님 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | ∅
+  - r2 | 소환시 히어로 상태 영구 부여 소환. | on_summon | ∅ | ∅ | self | apply_status | status=히어로 | permanent | high | ∅
 
-### X02301 | 트랩킷트 | 아이템 | 카드 1장
-- 효과문: +6 / 0 / 0
-- 능력_규칙설명: - 아이템 빌드업으로 추가된 LP 추가 기능은 2010년 11월 10일 리콜로 삭제되었음을 안내해 드립니다.
-- 특수기술: ∅
+### X07299 | 눈사람여왕 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 눈덩이던지기 / AP1이상으로 공격시, 남은 소울수x2만큼 다음 위치에 마법눈덩이 소환. / 눈사람소환 / 자신 파괴시, 아군 소각장 마법눈덩이 카드를 전체 소각하고, 소각된 카드 3장당 마법눈사람 1을(내림) 아군 필드 다음 위치에 행동가능상태로 소환.
+- 특수기술: 눈덩이던지기/눈사람소환
 - 현재 줄(검토 대상):
-  - r1 | +6 / 0 / 0 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+6;dp=0;hp=0 | while_equipped | high | ∅
+  - r1 | 눈덩이던지기 / AP1이상으로 공격시, 남은 소울수x2만큼 다음 위치에 마법눈덩이 소환. | on_attack | AP ≥ 1 | ∅ | ally_field_unit_1 | create_card | card=마법눈덩이;count=남은 소울 수×2;position=다음 위치 | instant | high | ∅
+  - r2 | 눈사람소환 / 자신 파괴시, 아군 소각장 마법눈덩이 카드를 전체 소각하고, 소각된 카드 3장당 마법눈사람 1을(내림) 아군 필드 다음 위치에 행동가능상태로 소환. | on_destroy | ∅ | ∅ | ally_discard_pile | discard_card | card=마법눈덩이;count=all | instant | high | ∅
+  - r3 | 소각된 카드 3장당 마법눈사람 1을(내림) 아군 필드 다음 위치에 행동가능상태로 소환. | on_destroy | 소각된 마법눈덩이 수량 | ∅ | ally_field_unit_1 | create_card | card=마법눈사람;count=floor(소각 수/3);position=다음 위치;action=가능 | instant | high | ∅
 
-### X02528 | 힘의반지 | 아이템 | 카드 1장
-- 효과문: +1 / 0 / +4 / ※ 아이템 빌드업(하급스트렝스) / 장착시 장착한 유닛이 무속성이면 / 하급 스트렝스 상태 무한턴 부여.
-- 능력_규칙설명: 마일리지상점이동 / ▶ 해당 카드는 FM Quiz 이벤트에서 획득 하실 수 있습니다. / ★ 하급 스트랭스 상태 : AP +1, HP +1
-- 특수기술: ∅
+### X07300 | 지옥의문지기 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다. / 지옥의문지기 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 기선제압
 - 현재 줄(검토 대상):
-  - r1 | +1 / 0 / +4 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+1;dp=0;hp=+4 | while_equipped | high | ∅
-  - r2 | 하급 스트렝스 상태 무한턴 부여 | on_equip | 장착 유닛 속성=무 | ∅ | equipped_unit | apply_status | status=하급스트렝스상태 | persistent | high | 아이템빌드업; 기간정리1210:R0
-  - r3 | AP +1, HP +1 | passive | 하급스트렝스상태 보유 | ∅ | self | modify_stats | ap=+1;hp=+1 | persistent | high | 하급 스트렝스 상태 효과; 기간정리1210:R0
+  - r1 | 기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다. | passive | 적군 레벨 ≤ 아군 레벨 | ∅ | self | reduce_damage_taken | damage=-1 | persistent | high | ∅
+  - r2 | 지옥의문지기 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02550 | 전장의증표 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +1 / ※ 아이템빌드업(중급에카마엘) / 장착시, 장착된 유닛의 종족/소속 / 을 에카마엘로 변경한 후 중급 에 / 카마엘 상태를 무한턴 부여한다.
-- 능력_규칙설명: 마일리지상점이동 / ◈ illustrated by Bung / ▶ 해당 카드는 차원미궁 이벤트의 50층 미궁 보스처치보상으로 획득하실 수 있습니다. / ★ 중급에카마엘 상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1, 짝수일 경우 AP+1, HP+3.
-- 특수기술: ∅
+### X07301 | 페이시커 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 흡혈공격 / AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다. / 페이시커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 흡혈공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
-  - r2 | 종족 | on_equip | ∅ | ∅ | equipped_unit | change_race | race=에카마엘 | persistent | high | 중급 에카마엘 빌드업; 기간정리1210:R0
-  - r3 | 소속을 에카마엘로 변경한 후 | on_equip | ∅ | ∅ | equipped_unit | change_affiliation | affiliation=에카마엘 | persistent | high | 중급 에카마엘 빌드업; 기간정리1210:R0
-  - r4 | 중급 에카마엘 상태를 무한턴 부여한다 | on_equip | ∅ | ∅ | equipped_unit | apply_status | status=중급에카마엘 | persistent | high | 아이템빌드업; 기간정리1210:R0
-  - r5 | 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1, 짝수일 경우 AP+1, HP+3 | passive | 중급에카마엘 상태 보유 | ∅ | equipped_unit | modify_stats | if(에카마엘 지형 수 홀수):ap=+3;hp=+1¦if(짝수):ap=+1;hp=+3 | persistent | high | 중급에카마엘 상태 효과; 기간정리1210:R0
+  - r1 | 흡혈공격 / AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다. | on_attack | AP ≥ 1; HP 피해 발생 | ∅ | self | modify_stats | hp=+(준 HP 데미지×50%, 올림) | instant | high | ∅
+  - r2 | 페이시커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02551 | 강화석 | 아이템 | 카드 1장
-- 효과문: +2 / ▼1 / =6
-- 능력_규칙설명: 마일리지상점이동 / ③ 부스터팡팡에서 낮은 확률로 획득 가능 / ◈ illustrated by Bung / ▶ 해당 카드는 차원미궁 이벤트의 차원부스터 혹은 미궁보스 처치보상으로 획득하실 수 있습니다.
-- 특수기술: ∅
+### X07302 | 데드엔드 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 석화공격 / AP1 이상으로 공격시 상대는 AP=0, DP+1. / 데드엔드 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 석화공격
 - 현재 줄(검토 대상):
-  - r1 | =6 | passive | ∅ | ∅ | equipped_unit | set_stats | hp=6 | while_equipped | high | ∅
-  - r2 | +2 / ▼1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=▼1 | while_equipped | high | Claude 분리(12-10)
+  - r1 | 석화공격 / AP1 이상으로 공격시 상대는 AP=0, DP+1. | on_attack | AP ≥ 1 | ∅ | opponent | set_stats | ap=0;dp=+1 | n_turns:1 | high | ∅
+  - r2 | 데드엔드 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02597 | 황동조각상 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +1
-- 능력_규칙설명: ▶ 수집랭킹 등록시 구매 가능 ◆ 수집랭킹 도움말 / 수집랭커 유니크는 수집랭커 1레벨 이상의 유저분만 구매가 가능합니다. 수집랭커에 대해서는 통합검색에서 "수집 랭킹 시스템"으로 검색해 보세요.
-- 특수기술: ∅
+### X07303 | 무 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격. / 무 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 돌진공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
-  - r2 | 수집랭킹 등록시 구매 가능 | passive | ∅ | ∅ | self | none | ∅ | instant | high | 획득 조건 안내; 기간정리1210:R4b
+  - r1 | 돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격. | on_attack | ∅ | ∅ | self | set_attack_power | attack_power=AP+DP | this_attack | high | ∅
+  - r2 | 무 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02598 | 은조각상 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +1
-- 능력_규칙설명: ▶ 수집랭킹 2레벨 이상 구매 가능 ◆ 수집랭킹 도움말 / 수집랭커 유니크는 수집랭커 2레벨 이상의 유저분만 구매가 가능합니다. 수집랭커에 대해서는 통합검색에서 "수집 랭킹 시스템"으로 검색해 보세요.
-- 특수기술: ∅
+### X07304 | 앤서토커 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. / 앤서토커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 약탈공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +1 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+1 | while_equipped | high | ∅
-  - r2 | 수집랭킹 2레벨 이상 구매 가능 | passive | ∅ | ∅ | self | none | ∅ | instant | high | 획득 조건 안내; 기간정리1210:R4b
+  - r1 | 약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. | on_attack | AP ≥ 1 | ∅ | opponent | add_bonus_damage | abs(자신 코인 수-상대 코인 수) | this_attack | high | 사용자 확정: 코인 수 차이는 절댓값
+  - r2 | 앤서토커 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02609 | 환상기제작 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +2 / 환상제어기술
-- 능력_규칙설명: ★ 환상제어 : AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1.
-- 특수기술: ∅
+### X07306 | 메를린 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 소울트렌스 / AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격. / 메를린 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. / 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적)
+- 특수기술: 소울트렌스
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | 환상제어기술 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=환상제어 | while_equipped | high | ∅
-  - r3 | 환상제어 : AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1 | on_attack | AP ≥ 1; 적 유닛이 상태보유 유닛 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
+  - r1 | 소울트렌스 / AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격. | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=AP+상대 유닛 무소울 수 | this_attack | high | ∅
+  - r2 | 메를린 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=아스지어 | persistent | high | ∅
+  - r3 | 아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적) | on_soul_cost | status=아스지어 | ∅ | self | modify_coin | coin=+1 | permanent | high | 누적 증가
 
-### X02610 | 기억장치 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +2 / 치료능력
-- 능력_규칙설명: ★ 치료능력 : AP 1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복.
-- 특수기술: ∅
+### X07307 | 캐리온크로우 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방패파괴 / AP1 이상으로 공격시 상대의 DP=0 / 캐리온크로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 방패파괴
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | 치료능력 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=치료능력 | while_equipped | high | ∅
-  - r3 | 치료능력 : AP 1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복 | on_attack | AP ≥ 1 | ∅ | all_allies | reset_stats | ∅ | instant | high | 효과 주체를 제외한 다른 아군 전체
+  - r1 | 방패파괴 / AP1 이상으로 공격시 상대의 DP=0 | on_attack | AP ≥ 1 | ∅ | opponent | set_stats | dp=0 | n_turns:1 | high | ∅
+  - r2 | 캐리온크로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
 
-### X02611 | 정령의잔 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +2 / 솔생성
-- 능력_규칙설명: ★ 솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.
-- 특수기술: ∅
+### X07308 | 패러키트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다. / 패러키트는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 장거리공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | 솔생성 | passive | ∅ | ∅ | equipped_unit | grant_skill | skill=솔생성 | while_equipped | high | ∅
-  - r3 | 솔생성 : AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다 | on_attack | AP ≥ 1 | ∅ | own_player | generate_soul | type=자신 속성 유소울;count=1;when=다음 턴 | instant | high | ∅
+  - r1 | 장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다. | on_attack | AP ≥ 1; 상대에게 데미지 발생 | ∅ | self | no_counterattack | ∅ | this_attack | high | ∅
+  - r2 | 패러키트는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
 
-### X02686 | 크루얼펜던트 | 아이템 | 카드 1장
-- 효과문: +2 / 0 / +2
-- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
-- 특수기술: ∅
+### X07309 | 스패로우 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 멀티어택 / AP1이상으로 공격시, 적 다음 유닛 HP-1. / 스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 멀티어택
 - 현재 줄(검토 대상):
-  - r1 | +2 / 0 / +2 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=+2;dp=0;hp=+2 | while_equipped | high | ∅
-  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
+  - r1 | 멀티어택 / AP1이상으로 공격시, 적 다음 유닛 HP-1. | on_attack | AP ≥ 1 | ∅ | next_enemy_field_unit | modify_stats | hp=-1 | n_turns:1 | high | ∅
+  - r2 | 스패로우는 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
 
-### X02688 | 마나콜렉터 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / =7
-- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
-- 특수기술: ∅
+### X07310 | 만다린덕 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 재생능력 / 공격시 자신의 HP+1. / 만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 재생능력
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / =7 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=0;hp=7 | while_equipped | high | fixed stat value
-  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
+  - r1 | 재생능력 / 공격시 자신의 HP+1. | on_attack | ∅ | ∅ | self | modify_stats | hp=+1 | instant | high | ∅
+  - r2 | 만다린덕은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
 
-### X02689 | 성장의우리 | 아이템 | 카드 1장
-- 효과문: 0 / =2 / +1
-- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
-- 특수기술: ∅
+### X07311 | 크레인 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / 크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 용맹공격
 - 현재 줄(검토 대상):
-  - r1 | 0 / =2 / +1 | passive | ∅ | ∅ | equipped_unit | set_stats | ap=0;dp=2;hp=+1 | while_equipped | high | fixed stat value
-  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
+  - r1 | 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+  - r2 | 크레인은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
 
-### X02690 | 비밀의동상 | 아이템 | 카드 1장
-- 효과문: 0 / 0 / +3
-- 능력_규칙설명: ▶ 해당 아이템은 1차 강화능력을 보유하고 있습니다. / ★ 1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.
-- 특수기술: ∅
+### X07312 | 데저트이글 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다. / 데저트이글은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 방어이용
 - 현재 줄(검토 대상):
-  - r1 | 0 / 0 / +3 | passive | ∅ | ∅ | equipped_unit | modify_stats | ap=0;dp=0;hp=+3 | while_equipped | high | ∅
-  - r2 | 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다 | on_discard | 핸드에서 소각장으로 버릴 때 | ∅ | own_player | generate_soul | type=무소울;count=1 | instant | high | 1차 강화능력
+  - r1 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=AP+상대 DP | this_attack | high | ∅
+  - r2 | HP를 직접 공격한다. | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | 직접 HP 공격
+  - r3 | 데저트이글은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
+
+### X07313 | 펠리컨 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 디펜브레스 / AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다. / 펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. / 훈련상태 : 아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1
+- 특수기술: 디펜브레스
+- 현재 줄(검토 대상):
+  - r1 | AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다. | on_attack | AP ≥ 1 | ∅ | ally_hand_unit_one | modify_stats | dp=+1 | n_turns:1 | high | ∅
+  - r2 | 펠리컨은 소환시 훈련상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=훈련 | persistent | high | ∅
+
+### X07315 | 비비안 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 스포트라이트 / 자신 파괴시, 적 필드에 표적상태가 부여된 유닛이 없을경우, 자신 파괴한 유닛에게 3턴간 표적상태를 부여한다. / 표적상태 : 아군 필드 맨 앞으로 이동한다.
+- 특수기술: 스포트라이트
+- 현재 줄(검토 대상):
+  - r1 | 스포트라이트 / 자신 파괴시, 적 필드에 표적상태가 부여된 유닛이 없을경우, 자신 파괴한 유닛에게 3턴간 표적상태를 부여한다. | on_destroy | 적 필드에 표적상태 보유 유닛 없음 | ∅ | opponent | apply_status | status=표적 | n_turns:3 | high | 자신을 파괴한 적 유닛에 부여
+
+### X07316 | 두얼굴의신 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 가면쓰기 : 적 1파괴시, 야누스가면을 장착한다. / ☆ 야누스가면(만능능력)○ : 야누스, 0/*/0 / ※ 야누스(공격기술) : AP 1이상 공격시, 적 핸드 카드수로 공격하고, 아군 핸드 카드수 = 자신 HP가 된다.
+- 특수기술: 가면쓰기/야누스가면
+- 현재 줄(검토 대상):
+  - r1 | 가면쓰기 : 적 1파괴시, 야누스가면을 장착한다. | on_kill | 적 1 파괴 | ∅ | self | equip_card | card=야누스가면 | instant | high | ∅
+
+### X07318 | 뱀파이어캣 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. / ☆ 상성카드 : 불사의에브릭. / ☆ 상성효과 : 뱀파이어캣 → 불사의에브릭 : AP+3, HC-1. / ★ 공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다. / EX) 뱀파이어캣은 1+2CF/0/4-CF 의 코인을 가지고 있으므로, 소환시 필드 카드수가 2라면 1+2C2/0/4-C2 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 약화공격
+- 현재 줄(검토 대상):
+  - r1 | 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
+  - r2 | 뱀파이어캣 → 불사의에브릭 : AP+3 | passive | 상성: 뱀파이어캣 → 불사의에브릭 | ∅ | other | modify_stats | ap=+3 | while_on_field | high | ∅
+
+### X07319 | 라바팔로워 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. / 공방체 수치나 코인에 T기호가 있는 경우는 소환된 턴의 일의 자리에 따라 해당 수치가 결정됩니다. / 공방체 수치나 코인에 H기호가 있는 경우는 핸드 카드수에 따라 해당 수치가 결정됩니다. / 라바팔로워는 T+C1/1-C1/6-CH 의 코인을 가지고 있으므로, 소환시 턴의 일의 자리가 7이이고 핸드카드수가 3이라면, 7+C1/1-C1/6-C3 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 방어무시
+- 현재 줄(검토 대상):
+  - r1 | 방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. | on_attack | ∅ | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+
+### X07321 | 슬러지서펜트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 슬러지서펜트는 F+CH/1/H+CH 의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+C4/1/4+C4 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 흡혈공격
+- 현재 줄(검토 대상):
+  - r1 | 흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다. | on_attack | AP ≥ 1; HP 피해 발생 | ∅ | self | modify_stats | hp=+(준 HP 데미지×50%, 올림) | instant | high | ∅
+
+### X07323 | 젤라틴머슈룸 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 혼란공격 / AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 젤라틴머슈룸은 0=3CF/1/4+CF 의 코인을 가지고 있으므로, 소환시 필드 카드수가 2라면 0=3C2/1/4+C2 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 혼란공격
+- 현재 줄(검토 대상):
+  - r1 | 혼란공격 / AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다. | on_attack | AP ≥ 1 | ∅ | opponent | swap_stats | ap<->hp | n_turns:1 | high | ∅
+
+### X07325 | 소드콜렉터 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 연속공격 : AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 수치 결정. / 공방체 수치나 코인에 B기호 있는 경우 : 백필드 지형수 일의자리에 따라 수치 결정. / 소드콜렉터는 2+CH/2/B-CH 의 코인을 가지고 있으므로, 소환시 핸드 카드수가 2고 백필드 지형이 9라면 2+C2/2/9-C2 의 코인을 가진 유닛으로 소환. 백필드 지형이 10일 경우에는 소환할 수 없음.
+- 특수기술: 연속공격
+- 현재 줄(검토 대상):
+  - r1 | 연속공격 : AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격. | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=(AP-1)×2 | this_attack | high | ∅
+
+### X07326 | 카모플라져 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 강철화 / AP 2이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다. / 공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정. / 카모플라져는 5-TC1/1/5-TC1 의 코인을 가지고 있으므로, 소환시 턴의 1의 자리가 3이라면 5-3C1/1/5-3C1 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 강철화
+- 현재 줄(검토 대상):
+  - r1 | 강철화 / AP 2이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다. | on_attack | AP ≥ 2 | ∅ | self | modify_stats | ap=-2;dp=+1;hp=+1 | n_turns:1 | high | ∅
+
+### X07328 | 놀약탈자 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 투척공격 / 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1 / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 놀약탈자는 0+FC2/0/2+C1 의 코인을 가지고 있으므로, 소환시 필드 카드수가 2라면 0+2C2/0/2+C1 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 투척공격
+- 현재 줄(검토 대상):
+  - r1 | 투척공격 / 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1 | on_kill | 적 1 파괴; 적 필드 다음 유닛 행동 가능 | ∅ | next_enemy_field_unit | modify_stats | ap=-1;dp=-1;hp=-1 | n_turns:1 | high | ∅
+
+### X07329 | 트윙클챔피언 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / 공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 트윙클챔피언은 T-FC1/0/4+CF 의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 턴의 일의자리가 4라면 4-2C1/0/4+C2 의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 용맹공격
+- 현재 줄(검토 대상):
+  - r1 | 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+
+### X07331 | 히로인 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 무기봉쇄 / AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다. / 히로인 카드는 속성별 최강자전 이벤트에서 받을 수 있으며 특수한 능력을 가지고 있습니다. / 필드에 소환될 시 다음과 같은 효과를 얻습니다. / 히로인오라 : 자신 레벨 미만의 아군 필드 유닛은 히어로 상태를 부여(자신제외) / ★ 히어로 상태 : 아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가. / (1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가) / 히로인은 4레벨 유닛입니다. 즉, 아군 필드의 히로인을 제외한 3레벨 이하 유닛은 히어로 상태를 부여받습니다.
+- 특수기술: 무기봉쇄
+- 현재 줄(검토 대상):
+  - r1 | 무기봉쇄 / AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다. | on_attack | AP ≥ 1; 상대가 장비 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r2 | 히로인오라 : 자신 레벨 미만의 아군 필드 유닛은 히어로 상태를 부여(자신제외) | passive | 아군 유닛 레벨 < 히로인 레벨; 자신 제외 | ∅ | all_allies | apply_status | status=히어로 | while_on_field | high | 히로인은 4레벨이며 원문에서 아군 3레벨 이하라고 재확인
+
+### X07332 | 마녀 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 노화공격 : AP 1 이상으로 공격시 상대의 AP-2. / 마녀 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 노화공격
+- 현재 줄(검토 대상):
+  - r1 | 노화공격 : AP 1 이상으로 공격시 상대의 AP-2. | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2 | n_turns:1 | high | ∅
+  - r2 | 마녀 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07333 | 임프 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1 / 임프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 공포공격
+- 현재 줄(검토 대상):
+  - r1 | 공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1 | on_attack | 상대 레벨 ≤ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 공포공격은 AP 자체 증가가 아닌 추가 데미지
+  - r2 | 임프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07334 | 임프 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효) / ▶ 해당 유닛은 헬켈베로스와 상성을 가지고 있습니다. / 헬켈베로스 → 임프S : AP +1. / 임프S → 헬켈베로스 : AP/HP +1.
+- 특수기술: 화염공격
+- 현재 줄(검토 대상):
+  - r1 | 화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효) | on_attack | AP ≥ 1; DP에 막히지 않음 | ∅ | opponent | modify_stats | dp=-1;hp=-1 | n_turns:1 | high | ∅
+  - r2 | 헬켈베로스 → 임프S : AP +1. | passive | 상성: 헬켈베로스 → 임프S | ∅ | other | modify_stats | ap=+1 | while_on_field | high | 대상은 임프S
+  - r3 | 임프S → 헬켈베로스 : AP/HP +1. | passive | 상성: 임프S → 헬켈베로스 | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | 대상은 헬켈베로스
+
+### X07335 | 워터스플릿트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어이용 : AP1 이상 공격시 상대 DP를 자신 AP에 더해 HP를 직접 공격. / 워터스플릿트 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 방어이용
+- 현재 줄(검토 대상):
+  - r1 | 상대 DP를 자신 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=AP+상대 DP | this_attack | high | ∅
+  - r2 | HP를 직접 공격. | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | 직접 HP 공격
+
+### X07336 | 버터플라이맨 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 매료공격 : 공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0 / 버터플라이맨 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 매료공격
+- 현재 줄(검토 대상):
+  - r1 | 매료공격 : 공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0 | on_attack | 상대에게 데미지를 주지 못함 | ∅ | opponent | set_stats | ap=0 | n_turns:1 | high | ∅
+  - r2 | 버터플라이맨 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07337 | 연금술사 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다. / 연금술사 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 방어무시
+- 현재 줄(검토 대상):
+  - r1 | 방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다. | on_attack | ∅ | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+  - r2 | 연금술사 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07339 | 실프 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. / 실프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 약화공격
+- 현재 줄(검토 대상):
+  - r1 | 약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1. | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-1;dp=-1 | n_turns:1 | high | ∅
+  - r2 | 실프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07341 | 할로우만타 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 할로우만타는 0+2CH/1+CF/H의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 0+2C4/1+C2/4의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07342 | 캐스피드데몬 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 캐스피드데몬은 ▼8-CF/1-FC2/H+CF의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 ▼8-C2/1-2C2/4+C2의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07343 | 딥블루켈프 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여 / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 딥블루켈프는 1+FC2/0+CF/H+CH의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 1+2C2/0+C2/4+C4의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여 | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07344 | 코알라 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여 / 공방체 수치나 코인에 F/H/B기호 있는 경우 : F=필드카드수, H=핸드카드수, B=백필드 지형수, 각 조건에 따라 해당 수치 결정 / 코알라는 F+CH/0/B의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4, 백필드 카드수가 6이면 2+C4/0/6의 코인을 가지고 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여 | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07345 | 피더로스트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 피더로스트는 2+HC2/1/3+CF의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+4C2/1/3+C2의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07346 | 금사자기사단 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : 금사자기사단 → 태양신의전령N : AP/DP/HP+1, C+1, 코인확률+10%. / ☆ 상성카드 : 태양신의전령N.
+- 특수기술: 용맹공격
+- 현재 줄(검토 대상):
+  - r1 | 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+  - r2 | 금사자기사단 → 태양신의전령N : AP/DP/HP+1 | passive | 상성: 금사자기사단 → 태양신의전령N | ∅ | other | modify_stats | ap=+1;dp=+1;hp=+1 | while_on_field | high | ∅
+
+### X07347 | 사막거머리 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 사막거머리는 3+CF/▼1/H+C2의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 3+C2/▼1/4+C2의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07348 | 트윙클호스 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. / 공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정. / 공방체 수치나 코인에 H기호 있는 경우 : 핸드 카드수에 따라 해당 수치 결정. / 트윙클호스는 F+FC2/0/H+C1의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+2C2/0/4+C1의 코인을 가진 유닛으로 소환됩니다.
+- 특수기술: 결계해제
+- 현재 줄(검토 대상):
+  - r1 | 결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여. | on_kill | 적 1 파괴; 결계해제상태 없음 | ∅ | enemy_hand_unit_one | apply_status | status=결계해제 | n_turns:3 | high | ∅
+
+### X07350 | 아스지어 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1. / 해당 유닛은 필드 소환시 코인증여상태, 하급행운상태가 3턴간 부여됩니다. / 코인증여상태 : 유닛의 코인 수가 2개 증가된다. / 하급행운상태 : 코인 확률 20% 증가
+- 특수기술: 주문제압
+- 현재 줄(검토 대상):
+  - r1 | 주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1. | on_attack | AP ≥ 1; 상대가 마법; 공격 후 | ∅ | opponent | set_stats | ap=0;dp=0;hp=1 | n_turns:1 | high | ∅
+  - r2 | 코인증여상태 | on_summon | ∅ | ∅ | self | apply_status | status=코인증여 | n_turns:3 | high | ∅
+  - r3 | 하급행운상태 | on_summon | ∅ | ∅ | self | apply_status | status=하급행운 | n_turns:3 | high | ∅
+
+### X07351 | 좀비워리어 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 시체먹기 / 적 1파괴시, 자신 HP +2 / 좀비워리어 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 시체먹기
+- 현재 줄(검토 대상):
+  - r1 | 시체먹기 / 적 1파괴시, 자신 HP +2 | on_kill | 적 1 파괴 | ∅ | self | modify_stats | hp=+2 | instant | high | ∅
+
+### X07352 | 좀비워리어 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / 좀비워리어 카드는 랭크 카드가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 좀비워리어 카드의 랭크 카드들을 확인할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 용맹공격
+- 현재 줄(검토 대상):
+  - r1 | 용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+
+### X07354 | 나기니매지션 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효) / 나기니매지션 카드는 랭크 카드가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 나기니매지션 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있으며 시즌2 오픈 이벤트 기간에는 이벤트를 통해 한단계 위의 랭크 카드로 랭크업 할 수 있습니다.
+- 특수기술: 화염공격
+- 현재 줄(검토 대상):
+  - r1 | 화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효) | on_attack | AP ≥ 1; DP에 막히지 않음 | ∅ | opponent | modify_stats | dp=-1;hp=-1 | n_turns:1 | high | ∅
+
+### X07356 | 블루위자드 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. / 블루위자드 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 방어무시
+- 현재 줄(검토 대상):
+  - r1 | 방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. | on_attack | ∅ | ∅ | opponent | ignore_dp | ∅ | this_attack | high | ∅
+
+### X07357 | 블루위자드 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다. / 블루위자드 카드는 랭크 카드가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 블루위자드 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있으며 시즌2 오픈 이벤트 기간에는 이벤트를 통해 한단계 위의 랭크 카드로 랭크업 할 수 있습니다.
+- 특수기술: 기선제압
+- 현재 줄(검토 대상):
+  - r1 | 기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다. | passive | 상대 레벨 ≤ 자신 레벨 | ∅ | self | reduce_damage_taken | damage=-1 | while_on_field | high | ∅
+
+### X07359 | 기마창병 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다. / 기마창병 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 관통공격
+- 현재 줄(검토 대상):
+  - r1 | 관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다. | on_attack | AP ≥ 1 | ∅ | opponent | pierce_dp | ∅ | this_attack | high | ∅
+
+### X07360 | 어스메이지 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방패파괴 / AP1 이상으로 공격시 상대의 DP=0 / 어스메이지 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 방패파괴
+- 현재 줄(검토 대상):
+  - r1 | 방패파괴 / AP1 이상으로 공격시 상대의 DP=0 | on_attack | AP ≥ 1 | ∅ | opponent | set_stats | dp=0 | n_turns:1 | high | ∅
+
+### X07361 | 호크파이터 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다. / 호크파이터 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 연속공격
+- 현재 줄(검토 대상):
+  - r1 | 연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다. | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=(AP-1)×2 | this_attack | high | ∅
+  - r2 | 호크파이터 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07362 | 포이즌스웜 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 중급중독공격 / AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여. / 중급 중독 : HP-3 효과
+- 특수기술: 중급중독공격
+- 현재 줄(검토 대상):
+  - r1 | AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여. | on_attack | AP ≥ 1; 상대가 장비 또는 야수 | ∅ | opponent | apply_status | status=중급 중독 | n_turns:3 | high | ∅
+
+### X07363 | 미니본드래곤 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2. / ☆ 상성효과 : 본드래곤[N] HC-2. / ☆ 상성카드 : 본드래곤[N].
+- 특수기술: 저주공격
+- 현재 줄(검토 대상):
+  - r1 | 저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2. | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2;dp=-2 | n_turns:1 | high | ∅
+
+### X07364 | 미니히드라 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효). / ☆ 상성효과 : 미니히드라 → 히드라[N] : AP+1, HP+1. / ☆ 상성카드 : 히드라[N].
+- 특수기술: 화염공격
+- 현재 줄(검토 대상):
+  - r1 | 화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효). | on_attack | AP ≥ 1; DP에 막히지 않음 | ∅ | opponent | modify_stats | dp=-1;hp=-1 | n_turns:1 | high | ∅
+  - r2 | 미니히드라 → 히드라[N] : AP+1, HP+1. | passive | 상성: 미니히드라 → 히드라[N] | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | ∅
+
+### X07366 | 베이비웜 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0. / ☆ 상성효과 : 베이비웜 → 포레스트웜[N] : AP+1, HP+1. / ☆ 상성카드 : 포레스트웜[N].
+- 특수기술: 환상봉인
+- 현재 줄(검토 대상):
+  - r1 | 환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0. | on_attack | AP ≥ 1; 적 유닛이 상태 보유 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r2 | 베이비웜 → 포레스트웜[N] : AP+1, HP+1. | passive | 상성: 베이비웜 → 포레스트웜[N] | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | ∅
+
+### X07367 | 용기사지망생 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : 용기사지망생 → 드래곤나이트[N] : DP+1. / ☆ 상성카드 : 드래곤나이트[N]. / ▶용기사지망생 카드는 확장앨범 "드래곤나이트"의 재료카드 중 하나입니다.
+- 특수기술: 용맹공격
+- 현재 줄(검토 대상):
+  - r1 | 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+  - r2 | 용기사지망생 → 드래곤나이트[N] : DP+1. | passive | 상성: 용기사지망생 → 드래곤나이트[N] | ∅ | other | modify_stats | dp=+1 | while_on_field | high | ∅
+
+### X07369 | 리틀람히르 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. / ☆ 상성카드 : 람히르[N]. / ☆ 상성효과 : 람히르[N] : AP+1, HP+1.
+- 특수기술: 순화능력
+- 현재 줄(검토 대상):
+  - r1 | 순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0. | on_attack | AP ≥ 1; 상대 AP ≥ 5; 공격 후 | ∅ | opponent | set_stats | ap=0;dp=0 | n_turns:1 | high | ∅
+  - r2 | 람히르[N] : AP+1, HP+1. | passive | 상성: 리틀람히르 → 람히르[N] | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | ∅
+
+### X07373 | 포레스트웜 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 재생능력 : 공격시 자신의 HP+1. / ☆ 상성효과 : AP+1, HP+1. / ☆ 상성카드 : 베이비웜
+- 특수기술: 재생능력
+- 현재 줄(검토 대상):
+  - r1 | 재생능력 : 공격시 자신의 HP+1. | on_attack | ∅ | ∅ | self | modify_stats | hp=+1 | instant | high | ∅
+  - r2 | AP+1, HP+1. | passive | 상성: 포레스트웜 → 베이비웜 | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | ∅
+
+### X07374 | 드래곤나이트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : DP+1 / ☆ 상성카드 : 용기사지망생
+- 특수기술: 용맹공격
+- 현재 줄(검토 대상):
+  - r1 | 용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. | on_attack | 상대 레벨 ≥ 자신 레벨 | ∅ | opponent | add_bonus_damage | damage=+1 | this_attack | high | 사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+  - r2 | DP+1 | passive | 상성: 드래곤나이트 → 용기사지망생 | ∅ | other | modify_stats | dp=+1 | while_on_field | high | ∅
+
+### X07375 | 샌드웜 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: ☆ 상성효과 : 미니샌드웜 → 확장앨범 스폐셜 샌드웜 : AP+1, 10%. / ☆ 상성카드 : 미니샌드웜.
+- 특수기술: 일반공격
+- 현재 줄(검토 대상):
+  - r1 | 미니샌드웜 → 확장앨범 스폐셜 샌드웜 : AP+1, 10%. | passive | 상성: 미니샌드웜 → 확장앨범 스폐셜 샌드웜 | ∅ | other | modify_stats | ap=+1 | while_on_field | high | ∅
+
+### X07376 | 람히르 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 홀리디펜스 : 방어시 상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소합니다. / ☆ 상성카드 : 리틀람히르. / ☆ 상성효과 : 리틀람히르 → 확장앨범 스폐셜 람히르 : AP+1, HP+1.
+- 특수기술: 홀리디펜스
+- 현재 줄(검토 대상):
+  - r1 | 홀리디펜스 : 방어시 상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소합니다. | on_defend | ∅ | ∅ | self | reduce_damage_taken | damage=상대 공격 유닛의 Kill 수만큼 감소 | this_attack | high | ∅
+  - r2 | 리틀람히르 → 확장앨범 스폐셜 람히르 : AP+1, HP+1. | passive | 상성: 리틀람히르 → 확장앨범 스폐셜 람히르 | ∅ | other | modify_stats | ap=+1;hp=+1 | while_on_field | high | ∅
+
+### X07377 | 티브로 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. / ▶ 티브로는 소환시 하급행운상태가 무한턴 부여되어 소환됩니다. / ★ 하급행운상태 : 코인확률 +20%
+- 특수기술: 약탈공격
+- 현재 줄(검토 대상):
+  - r1 | 약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지. | on_attack | AP ≥ 1 | ∅ | opponent | add_bonus_damage | abs(자신 코인 수-상대 코인 수) | this_attack | high | 사용자 확정: 코인 수 차이는 절댓값
+  - r2 | 티브로는 소환시 하급행운상태가 무한턴 부여되어 소환됩니다. | on_summon | ∅ | ∅ | self | apply_status | status=하급행운 | persistent | high | ∅
+
+### X07378 | 네크로멘서 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 노화공격 / AP1 이상으로 공격시 상대의 AP-2. / 네크로멘서 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 노화공격
+- 현재 줄(검토 대상):
+  - r1 | 노화공격 / AP1 이상으로 공격시 상대의 AP-2. | on_attack | AP ≥ 1 | ∅ | opponent | modify_stats | ap=-2 | n_turns:1 | high | ∅
+  - r2 | 네크로멘서 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07379 | 루데스 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0 / 루데스 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 매료공격
+- 현재 줄(검토 대상):
+  - r1 | 매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0 | on_attack | 상대에게 데미지를 주지 못함 | ∅ | opponent | set_stats | ap=0 | n_turns:1 | high | ∅
+  - r2 | 루데스 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. | passive | ∅ | ∅ | self | none | ∅ | instant | high | 랭크 카드 안내 정보; 기간정리1210:R4b
+
+### X07380 | 워터비스트 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다. / 워터비스트 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 방어이용
+- 현재 줄(검토 대상):
+  - r1 | 상대의 DP를 자신의 AP에 더해 | on_attack | AP ≥ 1 | ∅ | self | set_attack_power | attack_power=AP+상대 DP | this_attack | high | ∅
+  - r2 | HP를 직접 공격한다. | on_attack | AP ≥ 1 | ∅ | opponent | ignore_dp | ∅ | this_attack | high | 직접 HP 공격
+
+### X07382 | 체크캣 | 유닛 | 카드 1장
+- 효과문: ∅
+- 능력_규칙설명: 헌신방어 / 자신 파괴시 아군 필드 다음 유닛 공방체 +1 / 체크캣 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다. 랭크 카드는 부스터에서 확률적으로 제한 수량을 습득할 수 있습니다. / 자세한 사항은 FAQ에서 "랭크 카드 안내" 로 검색해 보세요.
+- 특수기술: 헌신방어
+- 현재 줄(검토 대상):
+  - r1 | 자신 파괴시 아군 필드 다음 유닛 공방체 +1 | on_destroy | ∅ | ∅ | next_ally_field_unit | modify_stats | ap=+1;dp=+1;hp=+1 | n_turns:1 | high | ∅
