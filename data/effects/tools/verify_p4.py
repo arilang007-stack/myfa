@@ -10,7 +10,7 @@ T=[r for r in csv.DictReader(open(base+'/todo_effects_20261210.csv',encoding='ut
 files=collections.defaultdict(set)
 for r in T: files[r['existing_file']].add(r['effect_id'])
 H='effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note'.split(',')
-dur=re.compile(r'^(this_attack|instant|persistent|permanent|while_equipped|while_on_field|hand_then_1turn|n_turns:\d+)$')
+dur=re.compile(r'^(this_attack|instant|persistent|permanent|while_equipped|while_on_field|hand_then_1turn|variable_turns|n_turns:\d+)$')
 rows=collections.defaultdict(list);probs=collections.defaultdict(list)
 for f,ids in files.items():
     path=base+'/'+f
