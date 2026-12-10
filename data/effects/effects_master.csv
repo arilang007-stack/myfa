@@ -1087,7 +1087,7 @@ X00508,3,"슬롯 마법카드 레벨만큼적 필드 유닛 1, 2, 3의APHP 증�
 X00509,1,"슬롯 유닛이 1,2레벨일 경우 파괴",on_enchant,슬롯 유닛 레벨 1~2,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
 X00509,2,"3,4레벨일 경우행동불능",on_enchant,슬롯 유닛 레벨 3~4,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00510,1,NCS소울의지옥행인으로 교체,on_enchant,슬롯 카드가 마법; 대상 수=슬롯 마법 레벨,,ally_hand_all,transform_card,card=지옥행인(NCS);count=슬롯 마법 레벨;scope=아군 핸드 유닛,instant,medium,인첸트1210(Opus)
-X00511,1,슬롯 유닛을 적 핸드 유닛1로 교체,on_enchant,,,slot_unit,transform_card,card=적 핸드 유닛1,instant,medium,적 핸드 유닛1과 맞바꾸는지 복사인지 불명; 인첸트1210(Opus)
+X00511,1,슬롯 유닛을 적 핸드 유닛1로 교체,on_enchant,,,slot_unit,transform_card,card=적 핸드 유닛1;swap=슬롯 유닛은 적 핸드로 이동,instant,high,사용자확인 서로 맞바꿈; 인첸트1210(Opus)
 X00512,1,"레벨 미만인 아군 핸드 마법, 유닛카드를 최대 3장까지 소각",on_enchant,슬롯 카드가 마법; 레벨 < 슬롯 마법 레벨,,ally_hand_all,discard_card,type=마법·유닛;max=3,instant,high,인첸트1210(Opus)
 X00513,1,인첸트카드 1의 유지턴 수를 2턴만큼 증가,on_enchant,바로 아래 인첸트 1장,,slot_enchant,modify_enchant_duration,turns=+2;max=9;which=바로 아래 인첸트,instant,high,인첸트1210(Opus)
 X00514,1,레벨이슬롯 카드 레벨의 절반만큼(올림) 감소,on_enchant,적 핸드 카드 중 슬롯 카드와 종류가 같은 것,,enemy_hand_all,modify_level,level=-ceil(슬롯 레벨/2);min=1,hand_then_1turn,medium,핸드 규칙; 인첸트1210(Opus)
