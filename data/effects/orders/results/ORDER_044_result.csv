@@ -194,34 +194,27 @@ X09086,13,자신의 레벨(유소울)/AP/HP를 영구히 4씩 증가시킨 후,a
 X09086,14,자신의 레벨(유소울)/AP/HP를 영구히 4씩 증가시킨 후,activated,,,self,modify_stats,AP/HP+4,permanent,medium,복합 능력·툴 아이템 효과 분리
 X09086,15,모든 섀도우를 삭제한다.,activated,,,self,remove_ability,모든 섀도우 삭제,instant,high,복합 능력·툴 아이템 효과 분리
 X09086,16,"사일런트 : 자신 파괴시, 적 핸드의 모든 마법/인챈트 소각.",on_destroy,,,enemy_hand_all,destroy,적 핸드의 모든 마법·인첸트 소각,instant,medium,복합 능력·툴 아이템 효과 분리
-X09087,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 크루얼펜던트(●○,+2/0/+2, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09087,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 크루얼펜던트(●○,+2/0/+2, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,크루얼펜던트 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09087,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09087,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,소울리스스컬 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09088,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 계약의검(●○,▲6/0/0, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09088,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 계약의검(●○,▲6/0/0, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,계약의검 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09088,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 업화의계약서(●●○,+2/0/+3) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09088,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 업화의계약서(●●○,+2/0/+3) 아이템 생성.",activated,,,ally_empty_slot,create_card,업화의계약서 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09089,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 마나콜렉터(●○,0/0/=7, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09089,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 마나콜렉터(●○,0/0/=7, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,마나콜렉터 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09089,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 블루매직북(●●○,+3/▲1/+1) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09089,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 블루매직북(●●○,+3/▲1/+1) 아이템 생성.",activated,,,ally_empty_slot,create_card,블루매직북 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09090,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 성장의우리(●○,0/=2/+1, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09090,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 성장의우리(●○,0/=2/+1, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,성장의우리 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09090,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 고대숲의연꽃(●●○,+1/0/=8) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09090,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 고대숲의연꽃(●●○,+1/0/=8) 아이템 생성.",activated,,,ally_empty_slot,create_card,고대숲의연꽃 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09091,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 비밀의동상(●○,0/0/+3, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09091,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 비밀의동상(●○,0/0/+3, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,비밀의동상 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09091,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 동상의열쇠(●●○,+1/★3/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09091,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 동상의열쇠(●●○,+1/★3/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,동상의열쇠 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09092,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 잊혀진조각상(●○,0/+2/0, 1차강화 능력 보유) 아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09092,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 잊혀진조각상(●○,0/+2/0, 1차강화 능력 보유) 아이템 장착.",activated,,,next_ally_field_unit,equip_card,잊혀진조각상 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09092,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 에이션트본(●●○,▲9/0/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09092,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 에이션트본(●●○,▲9/0/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,에이션트본 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
-X09093,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 여명의검(●○,=6/0/+1, 1차강화 능력 보유)아이템 장착.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09093,3,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 여명의검(●○,=6/0/+1, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,여명의검 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
-X09093,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 황혼의검(●●○,+1/+1/+2)  아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
-X09093,5,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 황혼의검(●●○,+1/+1/+2)  아이템 생성.",activated,,,ally_empty_slot,create_card,황혼의검 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09087,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 크루얼펜던트(●○,+2/0/+2, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,크루얼펜던트 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09087,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09087,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,소울리스스컬 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09088,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 계약의검(●○,▲6/0/0, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,계약의검 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09088,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 업화의계약서(●●○,+2/0/+3) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09088,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 업화의계약서(●●○,+2/0/+3) 아이템 생성.",activated,,,ally_empty_slot,create_card,업화의계약서 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09089,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 마나콜렉터(●○,0/0/=7, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,마나콜렉터 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09089,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 블루매직북(●●○,+3/▲1/+1) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09089,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 블루매직북(●●○,+3/▲1/+1) 아이템 생성.",activated,,,ally_empty_slot,create_card,블루매직북 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09090,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 성장의우리(●○,0/=2/+1, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,성장의우리 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09090,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 고대숲의연꽃(●●○,+1/0/=8) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09090,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 고대숲의연꽃(●●○,+1/0/=8) 아이템 생성.",activated,,,ally_empty_slot,create_card,고대숲의연꽃 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09091,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 비밀의동상(●○,0/0/+3, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,비밀의동상 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09091,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 동상의열쇠(●●○,+1/★3/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09091,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 동상의열쇠(●●○,+1/★3/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,동상의열쇠 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09092,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 잊혀진조각상(●○,0/+2/0, 1차강화 능력 보유) 아이템 장착.",activated,,,next_ally_field_unit,equip_card,잊혀진조각상 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09092,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 에이션트본(●●○,▲9/0/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09092,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 에이션트본(●●○,▲9/0/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,에이션트본 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
+X09093,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 여명의검(●○,=6/0/+1, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,여명의검 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09093,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 황혼의검(●●○,+1/+1/+2)  아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
+X09093,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 황혼의검(●●○,+1/+1/+2)  아이템 생성.",activated,,,ally_empty_slot,create_card,황혼의검 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
 X09094,2,"켄드익스플로 : 자신 파괴시, 자신을 파괴시킨 적 필드 유닛1 파괴 후",on_destroy,,,enemy_field_unit_1,destroy,자신을 파괴시킨 적 유닛 파괴,instant,medium,복합 능력·툴 아이템 효과 분리
 X09094,3,아군 백필드 지형 1을 파괴하고,on_destroy,,,ally_backfield_terrain,destroy,아군 백필드 지형 1 파괴,instant,medium,복합 능력·툴 아이템 효과 분리
 X09094,4,상대 핸드 카드1을 소각.,on_destroy,,,enemy_hand_card_one,destroy,상대 핸드 카드 1 소각,instant,medium,복합 능력·툴 아이템 효과 분리
@@ -257,8 +250,7 @@ X09104,7,아군 핸드 유닛 1을 2레벨 메테오로 교체하고,on_defend,,
 X09104,8,자신의 방어기술(유성검막)을 영구히 삭제한다.,on_defend,,,self,remove_ability,유성검막 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
 X09105,6,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고,on_defend,,,enemy_hand_card_one,move_card,적 핸드 마법 1을 아군 필드 맨 뒤 행동불능 이동,instant,medium,6차 강화·혼박의사슬·방어 효과
 X09105,7,자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,,,self,remove_ability,태풍의눈 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
-X09106,6,초자연화 / : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,6차 강화·혼박의사슬·방어 효과
-X09106,7,자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,self,remove_ability,초자연화 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
+X09106,6,자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,self,remove_ability,초자연화 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
 X09003,9,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
 X09004,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
 X09005,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
