@@ -3845,3 +3845,4 @@
 ## 12장 재작업 개시 준비 (2026-12-10, Claude 정리)
 - master 정리 완료(11,335행, 4,053 ID). 번호 밀림 263개 ID는 격리 파일로 이동. 상세는 MASTER_INSTRUCTIONS.md 12장.
 - 다음 작업: `todo_effects_20261210.csv` priority 1의 첫 100개부터. 아직 12장 작업 시작 전.
+- 2026-12-10 주문서 방식 도입: `orders/ORDER_001`~`ORDER_050`(ChatGPT 담당 2,470개). Claude 담당 2,019개는 `claude_set_20261210.csv`. 아직 어떤 주문서도 시작 전.
