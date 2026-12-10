@@ -77,28 +77,28 @@ X09222,5,"적 소각장 위에서 부터 레벨이 가장 높은 유닛 1,2를 �
 X09223,1,공격시 적군 필드 행동가능한 다음위치 유닛 1의 체력 코인을 -C5로 영구 변경한다,on_attack,,,next_enemy_field_unit,modify_coin,hp_coin=-5,permanent,high,
 X09223,2,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_1,deal_damage,HP 피해=자신 유지비,instant,medium,다중 대상 분리 필요
 X09223,3,"자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_2,deal_damage,HP 피해=자신 유지비,instant,medium,다중 대상 분리
-X09223,4,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,modify_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,복합 비교
+X09223,4,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,generate_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,복합 비교
 X09223,5,자신의 유소울 절반(올림) 만큼 AP/HP가 증가,on_status_start,,,self,modify_stats,AP/HP+=유소울 절반 올림,n_turns:3,medium,산식; 상태 3턴
 X09223,6,상태 해제시 자신의 소울을 5유지비로 영구 변경한다,on_status_end,,,self,modify_upkeep,유지비=5,permanent,high,
 X09224,1,"공격시 적군 필드 행동가능한 다음위치 유닛 1,2 방어 코인을 -2C2로 영구 변경한다",on_attack,,,next_enemy_field_unit,modify_coin,dp_coin=-2,permanent,medium,유닛 1·2 각각
 X09224,2,"공격시 적군 필드 행동가능한 다음위치 유닛 1,2 방어 코인을 -2C2로 영구 변경한다",on_attack,,,enemy_field_unit_2,modify_coin,dp_coin=-2,permanent,medium,유닛 1·2 각각
 X09224,3,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_1,deal_damage,HP 피해=자신 유지비,instant,medium,
 X09224,4,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_2,deal_damage,HP 피해=자신 유지비,instant,medium,
-X09224,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,modify_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
+X09224,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,generate_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
 X09224,6,자신의 유소울 절반(올림) 만큼 AP/HP가 증가,on_status_start,,,self,modify_stats,AP/HP+=유소울 절반 올림,n_turns:3,medium,
 X09224,7,상태 해제시 자신의 소울을 5유지비로 영구 변경한다,on_status_end,,,self,modify_upkeep,유지비=5,permanent,high,
 X09225,1,공격시 아군 필드 다음 위치 유닛 1에게 중급행운 상태를 2턴,on_attack,,,next_ally_field_unit,apply_status,중급행운,n_turns:2,high,
 X09225,2,적군 필드 중급망각 상태 없는 유닛 1에게는 중급망각 상태를 2턴간 부여,on_attack,중급망각 상태 없음,,enemy_field_unit_1,apply_status,중급망각,n_turns:2,high,
 X09225,3,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_1,deal_damage,HP 피해=자신 유지비,instant,medium,
 X09225,4,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_2,deal_damage,HP 피해=자신 유지비,instant,medium,
-X09225,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,modify_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
+X09225,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,generate_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
 X09225,6,자신의 유소울 절반(올림) 만큼 AP/HP가 증가,on_status_start,,,self,modify_stats,AP/HP+=유소울 절반 올림,n_turns:3,medium,
 X09225,7,상태 해제시 자신의 소울을 5유지비로 영구 변경한다,on_status_end,,,self,modify_upkeep,유지비=5,permanent,high,
-X09226,1,공격시 자신을 제외한 아군 필드 유닛 전체는 아군 필드 유닛 전체 중 가장 적은 코인수로 AP가,on_attack,,,all_allies,modify_coin,AP 증가량=필드 최소 코인수,this_attack,medium,최소값 산식
-X09226,2,가장 많은 코인수로 HP가 증가 합니다,on_attack,,,all_allies,modify_coin,HP 증가량=필드 최대 코인수,this_attack,medium,최대값 산식
+X09226,1,공격시 자신을 제외한 아군 필드 유닛 전체는 아군 필드 유닛 전체 중 가장 적은 코인수로 AP가,on_attack,,,all_allies,modify_stats,AP 증가량=필드 최소 코인수,this_attack,medium,최소값 산식
+X09226,2,가장 많은 코인수로 HP가 증가 합니다,on_attack,,,all_allies,modify_stats,HP 증가량=필드 최대 코인수,this_attack,medium,최대값 산식
 X09226,3,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_1,deal_damage,HP 피해=자신 유지비,instant,medium,
 X09226,4,"자신 파괴시 자신의 유지비 만큼 적 필드 유닛 1,2 에게 각각 HP데미지",on_destroy,,,enemy_field_unit_2,deal_damage,HP 피해=자신 유지비,instant,medium,
-X09226,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,modify_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
+X09226,5,상태 적용시 아군 적군 핸드 카드를 순서대로 비교하여 홀짝이 같은 수 만큼 자신의 유소울을 1턴간 증가,on_status_start,,,self,generate_soul,유소울 증가=홀짝 일치 카드 수,n_turns:1,medium,
 X09226,6,자신의 유소울 절반(올림) 만큼 AP/HP가 증가,on_status_start,,,self,modify_stats,AP/HP+=유소울 절반 올림,n_turns:3,medium,
 X09226,7,상태 해제시 자신의 소울을 5유지비로 영구 변경한다,on_status_end,,,self,modify_upkeep,유지비=5,permanent,high,
 X09227,1,공격시 아군 필드 다음 위치 유닛1의 공격코인이 -면 +로 영구 변경,on_attack,공격코인=-,,next_ally_field_unit,flip_symbol,공격코인 기호 -→+,permanent,medium,조건 분기
@@ -154,31 +154,31 @@ X09255,5,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능�
 X09255,6,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,,,next_ally_field_unit,modify_coin,coin=+1,permanent,high,
 X09255,7,평천대성 → 손오공 : AP+1,passive,상성카드=평천대성,,self,modify_stats,AP+1,while_on_field,high,상성효과
 X09256,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09256,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,조건 분기
+X09256,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,조건 분기
 X09256,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,조건 분기
 X09256,4,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP≥1,,opponent,modify_stats,"AP-1,DP-1",n_turns:1,high,
 X09257,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09257,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09257,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09257,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09257,4,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP≥1,,opponent,swap_stats,AP↔HP,n_turns:1,high,
 X09258,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09258,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09258,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09258,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09258,4,AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP≥1,,ally_hand_unit_one,modify_stats,AP+1,n_turns:1,high,
 X09259,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09259,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09259,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09259,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09259,4,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,AP≥1; 자신의 AP와 적 AP 홀짝 동일,,enemy_field_unit_1,set_attack_power,AP=0,n_turns:1,medium,홀짝 조건
 X09260,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09260,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09260,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09260,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09260,4,AP 1 이상으로 공격시 적 다음 유닛 HP-1,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,HP-1,n_turns:1,high,
 X09261,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09261,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09261,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09261,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09261,4,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,AP≥1; 적 유닛이 상태 보유,,enemy_field_unit_1,set_stats,"AP=0,DP=0",n_turns:1,medium,
 X09262,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,,,self,modify_stats,AP/HP+=핸드 빈공간 수 절반 내림,permanent,medium,산식
-X09262,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,modify_soul,유소울+1,permanent,medium,
+X09262,2,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,공체 증가량≤1,,self,generate_soul,유소울+1,permanent,medium,
 X09262,3,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,공체 증가량≥2,,self,modify_upkeep,유소울 1개를 유지비1로 변경,permanent,medium,
 X09262,4,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다,on_attack,AP≥1,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,
 X09263,1,마일리지상점이동,other,,,game,none,,,high,획득처 안내
