@@ -1,5 +1,5 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X05044,1,아군 적군 필드 맨 뒤 유닛 소환소울을 NCS로 변경,activated,아군·적군 필드 유닛이 각각 1개 이상,,other,change_attribute,아군·적군 필드 맨 뒤 유닛 각각 소환소울=NCS,instant,medium,복합 효과
+X05044,1,아군 적군 필드 맨 뒤 유닛 소환소울을 NCS로 변경,activated,아군·적군 필드 유닛이 각각 1개 이상,,other,convert_soul,아군·적군 필드 맨 뒤 유닛 각각 소환소울=NCS,instant,medium,복합 효과
 X05044,2,각각 상대 핸드 빈공간 1로 이동,activated,아군·적군 필드 유닛이 각각 1개 이상,,other,move_card,아군·적군 필드 맨 뒤 유닛 각각 상대 핸드 빈공간1로 이동,instant,medium,복합 효과
 X05044,3,이동한 두 유닛의 레벨 차이(절대값)만큼 아군 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,AP/HP 증가=이동한 두 유닛 레벨 차이 절댓값,n_turns:1,medium,복합 효과
 X05045,1,순서대로 필드 다음 위치 소환,activated,아군 핸드 숲속성 마법1 레벨+숲속성 유닛1 레벨=10,,ally_empty_slot,summon_rule,핸드 1번 카드 먼저 소환; 다음 위치,instant,medium,복합 효과
@@ -80,7 +80,7 @@ X05076,2,"아군 필드 유 / 닛 1,2에게 화염영혼 상태 2턴간 / 부여
 X05076,3,상태보유 유닛 상태 해제 시 지옥행인으로 교체,on_status_end,,,self,transform_card,지옥행인,instant,medium,복합 효과
 X05077,1,아군 핸드의 물 속성 유닛 카드의 전체 레벨을 아군 필드 카드 수로 변경,activated,아군 필드 카드 수≥1,,ally_hand_all,modify_level,아군 핸드 물속성 유닛 카드 레벨=아군 필드 카드 수,instant,medium,복합 효과
 X05077,2,"아군 핸드 물 속성 마법, 인첸트 카드 전체 레벨을 아군 필드 빈공간 수로 변경.(최소 1)",activated,아군 필드 빈공간 수≥1,,ally_hand_all,modify_level,아군 핸드 물속성 마법·인첸트 레벨=아군 필드 빈공간 수; 최소1,instant,medium,복합 효과
-X05077,3,변경되는 소울은 모두 물 유소울,activated,,,ally_hand_all,change_attribute,레벨 변경된 물속성 핸드 카드의 소울을 물 유소울로 전환,instant,medium,복합 효과
+X05077,3,변경되는 소울은 모두 물 유소울,activated,,,ally_hand_all,convert_soul,레벨 변경된 물속성 핸드 카드의 소울을 물 유소울로 전환,instant,medium,복합 효과
 X05078,1,아군 핸드 물 속성 카드 1의 무소 / 울 수치로 적 필드 유닛 1에게 물 / 리 데미지,activated,,,enemy_field_unit_1,deal_damage,물리 피해=아군 핸드 물속성 카드1 무소울 수,instant,medium,복합 효과
 X05078,2,해당 카드의 무소울 / 은 모두 물 유소울로 영구 변경,activated,적 필드 유닛에게 실제 피해를 줌,,ally_hand_card_one,change_attribute,무소울 전부 물 유소울로 변경,permanent,medium,복합 효과
 X05079,1,아군 필드 유닛 전체 빙결 상태 3 / 턴 간 부여,activated,,,all_allies,apply_status,빙결상태,n_turns:3,medium,복합 효과
@@ -113,7 +113,9 @@ X05110,3,실 / 드어택기술 부여,activated,,,all_allies,grant_skill,실드�
 X05110,4,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지",on_attack,공격 AP≥1,,opponent,add_bonus_damage,추가 피해=자신 DP-적 유닛 DP 차이,this_attack,medium,실드어택 기술 규칙
 X05111,1,아군 핸드와 소각장의 방패강타 / 카드 수+1 만큼의 아군 필드 가드 / 소속 유닛은 중급강화상태를 3턴 / 간 부여,activated,,,all_allies,apply_status,중급강화; 대상 수=방패강타 카드 수+1,n_turns:3,medium,복합 효과
 X05111,2,중급강화 상태 : AP/HP+2 DP+1,activated,,,self,modify_stats,"AP+2, DP+1, HP+2",n_turns:3,medium,복합 효과
-X05112,1,아군 핸드 카드1을 무소울 1이 증 / 가되고 소환소울이 모두 무소울로 / 변경된 적군 핸드의 마법이나 인 / 첸트 카드 1로 교체,activated,적 핸드에 마법 또는 인첸트 카드1 존재,,ally_hand_card_one,transform_card,적 핸드 마법·인첸트 카드1의 복사; 무소울+1; 소환소울 전체 무소울,instant,medium,복합 효과
+X05112,1,무소울 1이 증가되고,activated,적 핸드에 마법 또는 인첸트 카드1 존재,,ally_hand_card_one,other,교체 대상 카드 무소울+1,instant,medium,카드 비용의 무소울 증가; 전용 operation 없음
+X05112,2,소환소울이 모두 무소울로 변경된,activated,적 핸드에 마법 또는 인첸트 카드1 존재,,ally_hand_card_one,convert_soul,교체 대상 카드 소환소울 전부 무소울로 변경,instant,medium,소울 속성 전환
+X05112,3,적군 핸드의 마법이나 인첸트 카드 1로 교체,activated,적 핸드에 마법 또는 인첸트 카드1 존재,,ally_hand_card_one,transform_card,아군 핸드 카드1을 변환된 적군 핸드 마법·인첸트 카드1로 교체,instant,medium,교체 대상 카드 복사
 X05113,1,2레벨 이하 아군 필드 유닛1 파괴,activated,아군 필드 유닛1 레벨≤2,,ally_field_unit_1,destroy,아군 필드 유닛1,instant,high,단일 파괴
 X05113,2,파괴된 유닛의 유소울만큼 아 / 군필드 다음위치에 프라이트너 카 / 드 소환,activated,아군 필드 유닛1 레벨≤2,,ally_empty_slot,summon_rule,프라이트너; 소환 수=파괴 유닛 유소울; 다음 위치,instant,medium,복합 효과
 X05113,3,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,프라이트너가 공격,,opponent,deal_damage,공격 피해=자신 AP+DP+HP; 공격 후 자신 소멸,this_attack,medium,복합 효과
