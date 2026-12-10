@@ -93,3 +93,4 @@ X04973,1,아군 필드 숲 속성 유닛 이름 수 / 가 홀수이면 이름 �
 X04973,2,이름 수가 짝수이면 이름수만큼 / AP증가,activated,아군 숲속성 유닛 이름 글자 수가 짝수,,all_allies,modify_stats,AP 증가=해당 유닛 이름 글자 수,n_turns:1,medium,복합 효과
 X04974,1,아군 필드 엘프종족 유닛 1의 유 / 소울과 아군 전투턴 남은 숲유소 / 울의 합으로 적 필드 유닛 1부터 / 공방체 단계별 데미지,activated,아군 필드 엘프종족 유닛1 이상,,enemy_field_unit_1,deal_damage,공방체 단계별 피해=엘프 유닛1 유소울+아군 남은 숲 유소울,instant,medium,복합 효과
 X04975,1,"아군 필드 숲 속성 유닛 1,2는 아 / 군 백필드 지형 1의 숲 유소울만 / 큼 DP증가, 백필드 지형 2의 숲 / 유소울만큼 HP증가",activated,,,ally_field_unit_1,modify_stats,"아군 숲속성 유닛1,2 각각 DP 증가=백필드 지형1 숲 유소울; HP 증가=백필드 지형2 숲 유소울",n_turns:1,medium,복합 효과
+X04950,5,HP가 0이 되는 경우 나오자 마자 파괴될 수 있습니다,on_destroy,HP=0,,self,destroy,HP가 0인 트윈슬라임 즉시 파괴,instant,medium,중급불안정 상태의 HP 무작위 결과에 따른 파괴
