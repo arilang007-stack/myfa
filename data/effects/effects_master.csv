@@ -19221,7 +19221,7 @@ X09214,2,상대의 DP가 0이면 DP를 -2으로 변경한뒤 공격한다,on_att
 X09214,3,방어시 자신의 속성에 따른 특정 마법을 아군 필드 빈공간에 행동불능으로 소환,on_defend,,,ally_empty_slot,create_card,속성별 특정 마법 소환; 행동불능,instant,medium,소환 위치·상태
 X09214,4,자신의 방어기술을 기선제압으로 영구 변경,on_defend,,,self,replace_skill,방어기술=기선제압,permanent,high,
 X09214,5,자신의 유소울을 전부 삭제하고,activated,유소울 1 이상,,self,remove_soul,유소울 전부 삭제(최소 1개 잔존 가능 조건 별도),instant,medium,비용/예외 조건
-X09214,6,5레벨이고 섀도우가 영구 제거된 자기자신을 필드 빈공간에 소환,activated,유소울 1 이상,,ally_empty_slot,summon_rule,5레벨·무소울 5개 상태의 자신을 소환,instant,medium,섀도우 영구 제거 포함
+X09214,6,5레벨(○○○○○ 전부 무소울)이고 섀도우가 영구 제거된 자기자신을 필드 빈공간에 소환,activated,유소울 1 이상,,ally_empty_slot,summon_rule,5레벨·무소울 5개 상태의 자신을 소환,instant,medium,섀도우 영구 제거 포함
 X09215,1,공격시 상대 유닛의 DP를 -1감소 시키고,on_attack,,,enemy_field_unit_1,modify_stats,DP-1,n_turns:1,high,
 X09215,2,상대 유닛과 자신의 레벨차만큼 추가 데미지를 준다,on_attack,,,enemy_field_unit_1,add_bonus_damage,추가데미지=레벨 차,this_attack,medium,산식
 X09215,3,방어시 자신의 속성에 따른 특정 마법을 아군 필드 빈공간에 행동불능으로 소환,on_defend,,,ally_empty_slot,create_card,속성별 특정 마법 소환; 행동불능,instant,medium,
