@@ -193,7 +193,7 @@ X09086,12,섀도우쉬프트(세계구현) : ○○○○○. 자신의 방어�
 X09086,13,자신의 레벨(유소울)/AP/HP를 영구히 4씩 증가시킨 후,activated,,,self,modify_level,레벨+4,permanent,medium,복합 능력·툴 아이템 효과 분리
 X09086,14,자신의 레벨(유소울)/AP/HP를 영구히 4씩 증가시킨 후,activated,,,self,modify_stats,AP/HP+4,permanent,medium,복합 능력·툴 아이템 효과 분리
 X09086,15,모든 섀도우를 삭제한다.,activated,,,self,remove_ability,모든 섀도우 삭제,instant,high,복합 능력·툴 아이템 효과 분리
-X09086,16,"사일런트 : 자신 파괴시, 적 핸드의 모든 마법/인챈트 소각.",on_destroy,,,other,destroy,적 핸드의 모든 마법·인첸트 소각,instant,medium,복합 능력·툴 아이템 효과 분리; 대상: 적 핸드 전체
+X09086,16,"사일런트 : 자신 파괴시, 적 핸드의 모든 마법/인챈트 소각.",on_destroy,,,enemy_hand_all,destroy,적 핸드의 모든 마법·인첸트 소각,instant,medium,복합 능력·툴 아이템 효과 분리
 X09087,2,"툴세트(섀도우 오라,○): 자신을 파괴하고 아군 필드 다음 위치 유닛에게 크루얼펜던트(●○,+2/0/+2, 1차강화 능력 보유)아이템 장착.",activated,,,next_ally_field_unit,equip_card,크루얼펜던트 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
 X09087,3,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,self,destroy,자신 파괴,instant,high,복합 능력·툴 아이템 효과 분리
 X09087,4,"툴로드(섀도우 오라,○):자신을 파괴하고 아군 핸드 빈공간에 소울리스스컬(●●○,+5/▲1/0) 아이템 생성.",activated,,,ally_empty_slot,create_card,소울리스스컬 아이템 생성,instant,medium,복합 능력·툴 아이템 효과 분리
@@ -259,5 +259,5 @@ X09007,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,누�
 X09008,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
 X09046,5,아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,enemy_hand_card_one,create_card,적 핸드 빈공간에 스윗드러밍 마법 생성,instant,medium,누락된 획득처·후속 효과
 X09086,17,소환시 소울의주인이 해제되며,on_summon,,,self,remove_status,소울의주인 상태 해제,instant,high,누락된 획득처·후속 효과
-X09086,18,"적 핸드 유닛 1,2도 소각한다.",on_destroy,,,other,destroy,"적 핸드 유닛 1,2 소각",instant,medium,누락된 획득처·후속 효과; 대상: 적 핸드 전체
+X09086,18,"적 핸드 유닛 1,2도 소각한다.",on_destroy,,,enemy_hand_all,destroy,"적 핸드 유닛 1,2 소각",instant,medium,누락된 획득처·후속 효과
 X09102,6,유닛간 상성으로 인한 상태와 유닛/아이템 상성은 사라지지 않습니다.,passive,,,game,none,상성으로 인한 상태·유닛/아이템 상성은 유지,while_on_field,high,누락된 획득처·후속 효과
