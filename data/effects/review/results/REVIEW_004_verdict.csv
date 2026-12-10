@@ -1,0 +1,84 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00492,OK,c1→r1; c2→r2,,
+X00505,OK,c1→r1,,
+X00513,OK,c1→r1,,
+X00515,OK,c1→r1,,
+X00516,OK,c1→r1; c2→r2,,
+X00518,OK,c1→r1,,
+X00519,OK,c1→r1,,
+X00522,OK,c1→r1,,
+X00524,OK,c1→r1,,
+X00525,OK,c1→r1; c2→r2,,
+X00526,OK,c1→r1; c2→r2,,
+X00527,FIX,c1→r1,TARGET,r1: 원문은 낙석 카드를 적군 핸드 빈공간에 생성하지만 허용 target에 enemy_hand_all이 없습니다. 적 핸드 전체의 빈 공간을 지정하는 표현을 other로 바꾸고 note에 구체 대상을 남깁니다.
+X00534,OK,c1→r1,,
+X00537,OK,c1→r1,,
+X00538,OK,c1→r1; c2→r2; c3→r3,,
+X00540,OK,c1→r1,,
+X00541,OK,c1→r1; c2→r2,,
+X00542,OK,c1→r1; c2→r2,,
+X00543,OK,c1→r1; c2→r2,,
+X00544,OK,c1→r1,,
+X00546,OK,c1→r1,,
+X00548,OK,c1→r1; c2→r2,,
+X00549,OK,c1→r1,,
+X00551,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X00553,FIX,c1→r1,TARGET,r1: 원문은 스티머를 아군 필드 맨 앞에 소환합니다. target=other가 아니라 첫 번째 아군 필드 슬롯인 ally_field_unit_1로 지정해야 합니다.
+X00556,OK,c1→r1; c2→r2,,
+X00558,OK,c1→r1; c2→r2; c3→r3,,
+X00559,OK,c1→r1,,
+X00560,OK,c1→r1; c2→r2,,
+X00561,OK,c1→r1,,
+X00562,OK,c1→r1,,
+X00563,OK,c1→r1; c2→r2,,
+X00567,OK,c1→r1; c2→r2,,
+X00569,FIX,c1→r1,TARGET,r1: 폭풍우 생성 위치는 아군 필드 맨 앞입니다. target=other 대신 ally_field_unit_1로 지정해야 합니다.
+X00570,FIX,c1→r1; c2→r2,TARGET,r2: 원문 대상은 적 핸드 유닛 중 무소울 수만큼입니다. enemy_hand_all은 허용 target에 없으므로 other로 바꾸고 적 핸드 유닛 대상임을 note에 명시합니다.
+X00571,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
+X00573,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
+X00575,OK,c1→r1; c2→r2,,
+X00579,OK,c1→r1; c2→r2,,
+X00581,OK,c1→r1; c2→r2,,
+X00583,OK,c1→r1; c2→r2,,
+X00584,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X00585,FIX,c1→r1,TARGET,r1: 원문은 아군 필드 맨 뒤에 생성합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
+X00587,OK,c1→r1; c2→r2,,
+X00588,OK,c1→r1; c2→r2,,
+X00589,FIX,c1→r1; c2→r2,TARGET,r2: 대상은 적 필드에서 추락상태가 없는 최고레벨 유닛 1입니다. enemy_field_unit_1은 첫 번째 슬롯을 뜻하므로 최고레벨 선택 대상과 다릅니다. 선택 조건을 유지하고 target은 other로 표현해야 합니다.
+X00591,OK,c1→r1; c2→r2,,
+X00596,OK,c1→r1; c2→r2,,
+X00597,OK,c1→r1,,
+X00601,FIX,c1→r1; c2→r2,COND;TARGET,r1: 파괴 대상은 슬롯 유닛 레벨 이하인 적군 유닛 전체인데 condition이 비어 있습니다. r2: 생성 위치는 적 필드 맨 뒤이므로 last_enemy_field_unit으로 수정하고 동일한 슬롯 레벨 조건을 명시합니다.
+X00602,OK,c1→r1,,
+X00604,OK,c1→r1; c2→r2,,
+X00605,FIX,c1→r1; c2→r2,TARGET;COND,"r2: 파괴 대상은 적 필드 전체가 아니라 슬롯 카드와 종류·이름 수가 같은 카드 중 최저레벨 1장과 최고레벨 1장입니다. all_enemies는 범위가 과도하고, r1의 발동 조건도 r2에 누락되어 있습니다."
+X00608,ASK,c1→r1; c2→r2,,"r2의 데스 상태 지속턴은 적 필드 빈공간 수에 따라 달라집니다. LITE_RULES의 duration 허용 형식은 n_turns:숫자뿐인데, 동적 수량을 duration에 어떻게 표현할지 규칙이 없어 정확한 수정 줄을 확정할 수 없습니다."
+X00610,OK,c1→r1; c2→r2,,
+X00614,OK,c1→r1; c2→r2; c3→r3,,
+X00615,FIX,c1→r1; c2→r2,TRIGGER,r1/r2: on_enchant_expire는 LITE_RULES의 허용 trigger 목록에 없습니다. 인첸트 유지턴이 0이 되는 시점은 현재 허용값으로 직접 표현할 수 없어 other로 두고 원문 시점을 note에 명시합니다.
+X00620,OK,c1→r1,,
+X00621,OK,c1→r1; c2→r2,,
+X00623,OK,c1→r1; c2→r2,,
+X00630,OK,c1→r1,,
+X00631,ASK,c1→r1,,원문 효과문은 교체 기술명을 '일루전디펜스'로 표기하지만 능력_규칙설명은 '일루젼디펜스'로 정의합니다. 철자 차이가 단순 원문 오기인지 별개 기술인지 판단할 근거가 없어 ASK입니다.
+X00632,OK,c1→r1; c2→r2,,
+X00633,FIX,c1→r1,TARGET,r1: 슬롯 카드와 같은 종류의 아군 필드 다음 위치 카드를 교체하므로 유닛으로 한정할 수 없습니다. next_ally_field_unit은 마법 카드 대상일 때 틀리므로 other로 수정하고 종류 일치 조건을 note에 보존합니다.
+X00634,OK,c1→r1,,
+X00636,OK,c1→r1; c2→r2,,
+X00637,FIX,c1→r1; c2→r2; c3→r3,COND,r2/r3: 원문의 동일 유닛 생성·열사 부여·인첸트 카드 교체는 모두 슬롯 유닛이 4레벨 이상 엘레멘탈 종족일 때의 연속 효과입니다. r2와 r3에 이 발동 조건이 빠져 있습니다.
+X00641,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,r3: 원문에서 슬롯 마법 카드로 교체되는 대상은 아군 핸드 카드가 아니라 아군 핸드에 있는 숲 지형(백필드 지형)입니다. target을 ally_backfield_terrain으로 수정합니다.
+X00646,OK,c1→r1; c2→r2,,
+X00647,OK,c1→r1; c2→r2,,
+X00649,OK,c1→r1; c2→r2,,
+X00650,OK,c1→r1; c2→r2,,
+X00652,OK,c1→r1,,
+X00656,OK,c1→r1,,
+X00657,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 적 필드 맨 앞에 숲야수 유닛을 소환합니다. target=other 대신 enemy_field_unit_1로 지정해야 합니다.
+X00660,OK,c1→r1; c2→r2,,
+X00665,FIX,c1→r1; c2→r2,COND,r2: 악마의아뮬렛 장착은 슬롯 유닛이 아이템 미장착일 때 시작되는 연속 효과의 일부입니다. 적 필드 유닛 1의 아이템 미장착 조건뿐 아니라 슬롯 유닛의 아이템 미장착 조건도 함께 있어야 합니다.
+X00667,FIX,c1→r1; c2→r2; c3→r3,COND,r2/r3: 원문의 모든 후속 효과는 슬롯 유닛 레벨이 3 이하일 때만 실행됩니다. 상태 부여와 인첸트 이동 줄에도 해당 조건이 누락되어 있습니다.
+X00669,FIX,c1→r1; c2→r2,COND,r2: 모래강풍·낙석 소환은 슬롯 유닛 레벨 2 이상이며 아군 필드 빈 공간이 2칸 이상일 때 파괴 후 이어지는 효과입니다. r1에만 두 조건이 있고 소환 줄에는 누락되어 있습니다.
+X00670,FIX,c1→r1; c2→r2,COND,r2: 코인 감소도 슬롯 유닛이 빛속성 장비 유닛일 때 실행되는 후속 효과입니다. r1의 발동 조건이 r2에 누락되어 있습니다.
+X00671,OK,c1→r1; c2→r2,,
+X00674,FIX,c1→r1; c2→r2,COND,r2: 정령의서클렛 장착도 슬롯 유닛이 불속성 엘레멘탈 종족일 때의 분기 효과입니다. 무소울 0 조건만 있고 공통 종족·속성 조건이 빠져 있습니다.
+X00677,OK,c1→r1; c2→r2,,
