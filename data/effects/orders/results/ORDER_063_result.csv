@@ -4,7 +4,7 @@ X00097,2,자신 파괴시,on_destroy,,,all_enemies,apply_status,질투상태,n_t
 X00097,3,자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.,on_attack,,,all_enemies,add_bonus_damage,합심공격기술 보유 아군 필드 유닛 AP 합,this_attack,medium,복합: 합심상태 보유자 공격 시
 X00097,4,"자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,,,all_allies,reduce_damage_taken,질투방어 보유 아군 필드 유닛 전체가 피해 분담,instant,medium,복합: 질투상태의 방어 효과
 X00098,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
-X00098,2,"하향, 고 / 정 기호를 영구히 제거후",on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,remove_symbol,하향·고정 기호,permanent,medium,지정 유닛 목록은 능력_규칙설명 참조
+X00098,2,"하향, 고정기호를 영구히 제거후",on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,remove_symbol,하향·고정 기호,permanent,medium,지정 유닛 목록은 능력_규칙설명 참조
 X00098,3,해당 유닛에게 중급강화상태를 3턴간 부여,on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,apply_status,중급강화상태,n_turns:3,medium,
 X00098,4,AP/HP+2 DP+1,on_status_start,중급강화상태 부여,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,상태의 수치 효과
 X00099,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
@@ -63,7 +63,7 @@ X00130,1,"AP1 이상 공격시, 적 유닛과의 레벨 차이만큼 공체 증�
 X00133,1,마일리지상점이동,other,,,game,none,,instant,high,획득처 안내
 X00133,2,2010년 겨울 대박 부스터 이벤트 카드.,other,,,game,none,,instant,high,이벤트 안내
 X00134,1,"AP1 이상 공격시, 상대 유닛이 C랭크 이상이면 적 유닛은 =0 / =0 / =1.",on_attack,AP≥1; 상대 유닛 C랭크 이상,,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,복합: 랭크 조건·능력치 고정
-X00135,1,상대에게 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,add_bonus_damage,자신 DP만큼 추가 데미지,this_attack,high,
+X00135,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,add_bonus_damage,자신 DP만큼 추가 데미지,this_attack,high,
 X00136,1,"AP1 이상 공격시, 아군 핸드 유닛1의 소속을 영구히 자신과 동일하게 변경한다.",on_attack,AP≥1,,ally_hand_unit_one,change_affiliation,자신과 동일한 소속,permanent,high,
 X00137,1,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1,,ally_hand_all,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"자신 제외, 동일 소속"
 X00137,2,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"자신 제외, 동일 소속"
