@@ -217,3 +217,39 @@ X08875,1,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08875,1,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08875,1,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
 X08875,1,리쥬엘N → 이레드엘 : +1 / 0 / +2.,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08877,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08877,1,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=카타엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08877,1,다키엘N → 카타엘 : +1 / 0 / +2,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08878,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08878,1,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=세피엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08878,1,파르미엘N → 세피엘 : +1 / 0 / +2,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08879,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08879,1,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=퀘드엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08879,1,아르시타엘N → 퀘드엘 : +1 / 0 / +2,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08880,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08880,1,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=헤미엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08880,1,로도엘N → 헤미엘 : +1 / 0 / +2,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08881,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08881,1,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=베르타엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08881,1,키타엘N → 베르타엘 : +1 / 0 / +2,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08882,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08882,1,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=소엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08882,1,카룸누엘N → 소엘 : +1 / 0 / +2,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08883,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08883,1,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=이레드엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08883,1,리쥬엘N → 이레드엘 : +1 / 0 / +2,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08887,1,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_coin,hp_coin=+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,1,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_stats,AP/HP+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,1,"머슈르멘트 → 머슈룸매지션 : HC -1, AP +1",passive,상성카드=머슈르멘트,,self,modify_coin,hp_coin=-1,while_on_field,medium,상성·상태·아이템 효과
+X08887,1,"머슈르멘트 → 머슈룸매지션 : HC -1, AP +1",passive,상성카드=머슈르멘트,,self,modify_stats,AP+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,1,감소된 DP수치+1만큼 HP가 증가한다,on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,modify_stats,HP를 감소된 DP+1만큼 증가,this_attack,medium,상성·상태·아이템 효과
+X08888,1,"서먼애로우(공격기술) : 적군 1 파괴시, 아군 필드 다음 위치에 리빙애로우 1을 소환한다.",on_kill,,,next_ally_field_unit,create_card,리빙애로우 1 소환,instant,high,상성·상태·아이템 효과
+X08888,1,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,grant_skill,장거리공격,while_on_field,medium,상성·상태·아이템 효과
+X08891,1,자신이 산타복을 장착하고 있으면 아군필드 행동가능하고 아이템을 장착하지 않은 유닛 1에게 산타복을 장착한다.,on_kill,"자신이 산타복을 장착하고 있음, 아군 필드 행동가능하고 아이템 미장착 유닛 존재",,ally_field_unit_1,equip_card,산타복 장착,while_equipped,medium,상성·상태·아이템 효과
+X08891,1,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_stats,"AP+3, DP-1, HP+1",while_equipped,medium,상성·상태·아이템 효과
+X08892,1,해당 카드는 소환시 열매맺기 상태와 체인징컬러 상태가 영구부여되어 소환됩니다(상태는 소환 즉시 발동합니다.).,on_summon,,,self,apply_status,열매맺기 및 체인징컬러 상태,persistent,medium,상성·상태·아이템 효과
+X08892,1,체인징컬러 상태 : 소환시와 매턴 소울 코스트 시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 변경.,on_soul_cost,,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,상성·상태·아이템 효과
+X08892,1,열매맺기상태 : 매턴 소울 코스트시 자신의 킬 수에 따라 지정된 아이템을 장착. 아이템이 있을땐 교체 장착.,on_soul_cost,,,self,equip_card,킬 수에 따른 지정 아이템 장착 또는 교체,while_equipped,medium,상성·상태·아이템 효과
+X08892,1,킬 수 0 : 체력의사과 ( 0 / 0 / +2 ) .,on_soul_cost,자신의 킬 수 0,,self,equip_card,체력의사과 장착,while_equipped,medium,상성·상태·아이템 효과
+X08892,1,킬 수 1~2 : 홍과 ( 흡혈공격 0 / =1 / +1 ) .,on_soul_cost,자신의 킬 수 1~2,,self,equip_card,홍과 장착,while_equipped,medium,상성·상태·아이템 효과
+X08892,1,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,on_soul_cost,자신의 킬 수 3 이상,,self,equip_card,황금사과 장착,while_equipped,medium,상성·상태·아이템 효과
