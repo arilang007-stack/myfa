@@ -1689,7 +1689,7 @@ X00860,2,아군 필드 다음 위치 슬롯으로 오염된늪 인첸트 이동,
 X00861,1,업화 상태와 누명 상태 3턴 부여,on_enchant,,,slot_unit,apply_status,"status=업화,누명",n_turns:3,high,인첸트1210(Opus)
 X00861,2,화염의강 인첸트를 복사 생성,on_enchant,아군 다음 슬롯에 인첸트 없음,,slot_enchant,create_card,card=화염의강 복사;destination=아군 다음 슬롯,instant,high,인첸트1210(Opus)
 X00862,1,슬롯 불 속성 유닛 파괴,on_enchant,,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
-X00862,2,아군 필드 다음 위치에 마그마애쉬 카드 소환,on_enchant,수=파괴 유닛 킬수,,next_ally_field_unit,create_card,card=마그마애쉬;count=파괴 유닛 킬수,instant,medium,"원문 ""필수""=킬수로 해석; 인첸트1210(Opus)"
+X00862,2,아군 필드 다음 위치에 마그마애쉬 카드 소환,on_enchant,수=파괴 유닛 킬수,,next_ally_field_unit,create_card,card=마그마애쉬;count=파괴 유닛 킬수,instant,high,"DB원문 ""필수""는 오기, 사용자확인 킬수; 인첸트1210(Opus)"
 X00863,1,게임 턴 수 증가,on_enchant,슬롯 마법능력 유닛,,game,modify_game_turn,turn=+ceil(레벨/2),instant,high,인첸트1210(Opus)
 X00863,2,미스틱상태 3턴간 부여,on_enchant,,,slot_unit,apply_status,status=미스틱,n_turns:3,high,인첸트1210(Opus)
 X00864,1,하급강화상태와 중급생명회복 상태를 3턴간 부여,on_enchant,슬롯 유닛 물속성,,slot_unit,apply_status,"status=하급강화,중급생명회복",n_turns:3,high,인첸트1210(Opus)
