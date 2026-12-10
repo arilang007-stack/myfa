@@ -115,3 +115,41 @@ X08705,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_
 X08705,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
 X08705,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
 X08705,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08722,1,섀도우오라(트레져헌팅) : 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08722,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08723,1,섀도우오라(트레져헌팅) : 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08723,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08724,1,섀도우오라(트레져헌팅) : 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08724,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08725,1,섀도우오라(트레져헌팅) : 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08725,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08726,1,섀도우오라(트레져헌팅) : 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08726,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08729,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08729,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08729,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08729,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08730,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08730,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08730,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08730,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08731,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08731,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08731,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08731,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08732,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08732,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08732,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08732,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08733,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08733,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08733,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08733,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08734,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08734,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08734,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08734,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08735,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,,self,apply_status,트레져헌팅 상태,n_turns:2,high,섀도우 및 상태 연동 효과
+X08735,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08735,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
+X08735,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
