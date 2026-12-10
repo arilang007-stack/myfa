@@ -21,12 +21,12 @@ X00101,4,자신의 덱포인트가 30이상이면 증가수치 1 감소,on_statu
 X00101,5,자신에게 세력지원 방어기술을 추가로 부여한다.,on_status_start,세력상태,,equipped_unit,grant_skill,세력지원,n_turns:3,medium,
 X00101,6,"자신 파괴시, 아군 핸드필드에 위치한 자신과 동일한 속성 유닛 전체의 AP/HP를 1 증가시킨다.",on_destroy,,,all_allies,modify_stats,ap=+1;hp=+1,instant,high,
 X00102,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
-X00103,1,3LP와 1무소울을 소모하여 백필드에 소환할 수 있고,on_summon,,,ally_backfield_terrain,modify_lp,LP=-3; 무소울=-1,instant,medium,복합: 소환 비용
+X00103,1,3LP와 1무소울을 소모하여 백필드에 소환할 수 있고,on_summon,,3LP;무소울1,ally_backfield_terrain,summon_rule,백필드 소환,instant,medium,소환 비용 및 위치
 X00103,2,2속성소울(2유소울+2무소울)을 얻을 수 있는 특수지형입니다.,on_summon,,,own_player,generate_soul,속성소울 2 (유소울 2+무소울 2),instant,high,
-X00104,1,1LP을 소모하여 백필드에 소환할 수 있고,on_summon,,,ally_backfield_terrain,modify_lp,LP=-1,instant,high,
+X00104,1,1LP을 소모하여 백필드에 소환할 수 있고,on_summon,,1LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,소환 비용 및 위치
 X00104,2,1속성소울(1유소울+1무소울)을 얻을 수 있는 특수지형입니다.,on_summon,,,own_player,generate_soul,속성소울 1 (유소울 1+무소울 1),instant,high,
 X00104,3,에카마엘과 관련하여 특별한 효과를 발휘합니다.,other,,,game,none,,instant,high,관련 효과 상세 미기재
-X00105,1,2LP을 소모하여 백필드에 소환할 수 있고,on_summon,,,ally_backfield_terrain,modify_lp,LP=-2,instant,high,
+X00105,1,2LP을 소모하여 백필드에 소환할 수 있고,on_summon,,2LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,소환 비용 및 위치
 X00105,2,2소울(1유소울+2무소울)을 얻을 수 있는 특수지형입니다.,on_summon,,,own_player,generate_soul,2소울 (유소울 1+무소울 2),instant,high,
 X00107,1,"AP1 이상으로 공격시 자신의 HP=1, 감소한만큼 다음 아군의 AP,HP에 더한다.",on_attack,AP≥1,,self,set_stats,hp=1,this_attack,medium,복합: HP 감소량 산출
 X00107,2,"감소한만큼 다음 아군의 AP,HP에 더한다.",on_attack,AP≥1,,next_ally_field_unit,modify_stats,ap=감소한 HP;hp=감소한 HP,instant,medium,복합: 앞 행의 HP 감소량
@@ -37,10 +37,10 @@ X00109,2,(소울은 유지),on_destroy,,,ally_hand_unit_one,none,소울 유지,i
 X00110,1,"방어시, 아군 핸드 슬롯1번 카드가 유닛이면, 공격한 유닛의 특수기술을 영구히 부여한다.",on_defend,아군 핸드 슬롯 1번 카드가 유닛,,ally_hand_unit_one,grant_skill,공격한 유닛의 특수기술,permanent,medium,복합: 공격자 기술 복사; 공격·방어기술 함께
 X00110,2,"(공격기술,방어기술 함께 부여)",on_defend,아군 핸드 슬롯 1번 카드가 유닛,,ally_hand_unit_one,grant_skill,공격기술 및 방어기술,permanent,medium,복합
 X00111,1,"AP1 이상 공격시, 적 유닛의 상태1을 제거 후 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여",on_attack,AP≥1,,enemy_field_unit_1,remove_status,상태 1 제거,instant,medium,복합: 상태 1 선택
-X00111,2,상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여,on_attack,AP≥1,,self,apply_status,상태 1 (적 유닛에게서 이전),n_turns:아군 전투턴 남은 무소울,low,복합: 유지턴 산식; 일부 상태 정상 적용 안 될 수 있음
+X00111,2,상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여,on_attack,AP≥1,,self,apply_status,상태 1 (적 유닛에게서 이전),n_turns:1,low,복합: 유지턴 산식; 일부 상태 정상 적용 안 될 수 있음
 X00111,3,(일부 상태는 효과가 정상적으로 적용되지 않을 수 있습니다),other,,,game,none,,instant,high,일부 상태 적용 예외
 X00112,1,공격당한 유닛의 상태1을 영구히 제거,on_attack,AP≥1,,enemy_field_unit_1,remove_status,상태 1,permanent,medium,복합: 상태 1 선택
-X00112,2,제거한 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여한다.,on_attack,AP≥1,,self,apply_status,제거한 상태 1,n_turns:아군 전투턴 남은 무소울,low,복합: 유지턴 산식
+X00112,2,제거한 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여한다.,on_attack,AP≥1,,self,apply_status,제거한 상태 1,n_turns:1,low,복합: 유지턴 산식
 X00114,1,"적 1파괴시, 아군 필드 유닛 전체 레벨1 영구 증가.",on_kill,,,all_allies,modify_level,level=+1,permanent,high,
 X00114,2,다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울 1+유소울 1,instant,high,2차 강화 카드가 필드에 있을 때
 X00115,1,"AP1 이상 공격 시, 상대 유닛의 상태 보유 수에 따라 효과 발동",on_attack,AP≥1,,enemy_field_unit_1,none,상태 보유 수에 따라 분기,instant,medium,분기 조건
@@ -123,8 +123,7 @@ X00213,1,AP 1이상 공격시 상대가 보유한 모든 기호를 영구히 제
 X00214,1,"공격시 자신 제외 아군 필드 유닛 1의 DP 2 증가, 돌진공격 기술 추가부여.",on_attack,,,ally_field_unit_1,modify_stats,dp=+2,n_turns:1,high,
 X00214,2,돌진공격 기술 추가부여.,on_attack,,,ally_field_unit_1,grant_skill,돌진공격,n_turns:1,high,
 X00217,1,자신파괴시 아군 필드 유닛 중 공/체 수치가 5이하인 수치가 있는 유닛1의 공체를 2배로 변경한다.,on_destroy,AP 또는 HP가 5 이하인 수치가 있는 아군 필드 유닛,,ally_field_unit_1,modify_stats,AP와 HP 각각 2배,instant,medium,복합: 대상 조건·수치 배율
-X00218,1,자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,적 핸드 디스펠 타입 마법,,enemy_hand_card_one,modify_upkeep,무소울=+2,instant,medium,복합: 적 핸드의 해당 마법 전체
-X00218,2,자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,적 핸드 디스펠 타입 마법,,other,modify_upkeep,적 핸드 디스펠 타입 마법 전체의 무소울 +2,instant,low,target 허용값에 적 핸드 전체 없음
+X00218,2,자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,적 핸드 디스펠 타입 마법,,enemy_hand_all,modify_upkeep,무소울=+2,instant,medium,적 핸드의 디스펠 타입 마법 전체
 X00220,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
 X00221,1,해당 카드는 4글자 카드입니다.,other,,,game,none,,instant,high,카드 글자 수 설명
 X00222,1,에카마엘상태의 조건 대상이 됩니다.,other,,,game,none,,instant,high,에카마엘상태 조건 대상이라는 정보만 있으며 별도 효과 미기재
