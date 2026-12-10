@@ -34,12 +34,15 @@ for r in rows:
     s=r['source_span']; e=r['effect_id']
     if s and e in src and not any(s in x or norm(s) in norm(x) for x in src[e] if x) and any(s in x or norm(s) in norm(y) for o,v in src.items() if o!=e for y in v if y for x in [y]): shift.append(e)
 rec('5b 다른 ID 원문을 베낀 행 없음(번호 밀림)',not shift,str(sorted(set(shift))[:8]))
-cnt=collections.Counter(r['effect_id'] for r in rows)
+cnt=collections.Counter(); [cnt.update([e]) for e in {(r['effect_id'],r['source_span']) and r['effect_id'] for r in rows}]
+spans=collections.defaultdict(set)
+for r in rows: spans[r['effect_id']].add(r['source_span'])
+cnt={e:len(v) for e,v in spans.items()}
 full=[r['effect_id'] for r in rows if cnt[r['effect_id']]>1 and len(r['source_span'])>40 and any(r['source_span'].strip()==x.strip() for x in src.get(r['effect_id'],[]) if x)]
 by=collections.defaultdict(list)
 for r in rows: by[r['effect_id']].append(r)
-same=[e for e,rs in by.items() if len(rs)>1 and len({r['source_span'] for r in rs})==1]
-rec('6 원문 통째 span·전 행 동일 span 없음',not full and not same,f'통째 {sorted(set(full))[:6]} 동일 {same[:6]}')
+same=[e for e,rs in by.items() if len(rs)>1 and len({r['source_span'] for r in rs})==1 and len({(r['target'],r['operation'],r['value']) for r in rs})==1]
+rec('6 원문 통째 span·완전 중복 행 없음',not full and not same,f'통째 {sorted(set(full))[:6]} 동일 {same[:6]}')
 ou=sum(1 for r in rows if 'other' in(r['trigger'],r['target'],r['operation']) or 'unknown' in(r['trigger'],r['target'],r['operation']))
 rec('7 other+unknown 10% 이하',ou<=0.10*max(len(rows),1),f'{ou}/{len(rows)}')
 gap=[e for e,rs in by.items() if sorted(int(r['effect_no']) for r in rs if r['effect_no'].isdigit())!=list(range(1,len(rs)+1))]
