@@ -38,8 +38,8 @@ X06159,1,"아군 필드 비스트 유 / 닛 1,2에게 중급광폭화",activated
 X06159,2,1 감소,activated,아군 핸드/필드 유닛이 모두 비스트 종족,,ally_field_unit_2,apply_status,중급광폭화,n_turns:2,high,
 X06159,3,"상태를 2 / 턴간 부여한다. / ※ 발동후 아군 핸드 ""괴수포효"" / 전체 레벨 1 감소",activated,발동후; 아군 핸드 괴수포효,,ally_hand_all,modify_level,괴수포효 전체 레벨-1; 최소2,instant,high,
 X06160,1,아군 핸드 유닛1과 서로 교체하고,activated,아군 핸드/필드 유닛이 모두 가드 소속,,ally_hand_card_one,transform_card,적 핸드 맨 뒤 유닛1→NCS소울·가드 소속; 아군 핸드 유닛1과 교체,instant,medium,교체 양쪽 대상
-X06160,2,"아군 필드 가드 소속 유닛1,2의 AP/HP를 각각 증가시킨다",activated,아군 핸드/필드 유닛이 모두 가드 소속,,ally_field_unit_1,modify_stats,AP/HP 증가량=아군 핸드로 이동한 유닛 이름 수,n_turns:1,medium,이름 수
-X06160,3,유닛2의 AP/HP를 각각 증가시킨다,activated,아군 핸드/필드 유닛이 모두 가드 소속,,ally_field_unit_2,modify_stats,AP/HP 증가량=아군 핸드로 이동한 유닛 이름 수,n_turns:1,medium,
+X06160,2,"아군 필드 가드 소속 유닛 / 1,2의 AP/HP를 각각 증가시킨다",activated,아군 핸드/필드 유닛이 모두 가드 소속,,ally_field_unit_1,modify_stats,AP/HP 증가량=아군 핸드로 이동한 유닛 이름 수,n_turns:1,medium,이름 수
+X06160,3,2의 AP/HP를 각각 증가시킨다,activated,아군 핸드/필드 유닛이 모두 가드 소속,,ally_field_unit_2,modify_stats,AP/HP 증가량=아군 핸드로 이동한 유닛 이름 수,n_turns:1,medium,
 X06160,4,다음턴 아군 빛소울+1,activated,주효과 실패시,,own_player,generate_soul,다음턴 빛소울+1,instant,high,
 X06160,5,NCS소울 가드소속으로 변경해,activated,아군 핸드/필드 유닛이 모두 가드 소속,,enemy_hand_card_one,change_affiliation,가드,permanent,high,NCS 변경과 별도 소속 변경
 X06161,1,아군 핸드 암흑속성 위치 소속 카 / 드 전체의 레벨을 1 감소시킨 후,activated,,,ally_hand_all,modify_level,레벨-1; 유소울부터 감소; 최소1,instant,medium,유소울 감소; 비영구
