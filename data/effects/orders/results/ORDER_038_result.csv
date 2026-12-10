@@ -11,7 +11,7 @@ X08551,2,공격기술을 영구히 일반공격으로 변경한다,on_kill,적 �
 X08551,3,"○○○, +3 / 0 / +3",passive,,,equipped_unit,modify_stats,"AP+3,DP+0,HP+3",while_equipped,high,
 X08551,4,"자신이 장착한 탈렌티움 아이템을 파괴한 후, AP/HP 3 영구증가",activated,탈렌티움 장착,,self,modify_stats,"AP+3,HP+3",permanent,high,
 X08552,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
-X08552,2,잊혀진자은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
+X08552,2,잊혀진자는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08552,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08552,4,마왕의지팡이 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08552,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
@@ -25,14 +25,14 @@ X08553,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on
 X08553,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
 X08553,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08554,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
-X08554,2,수호의자매은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
+X08554,2,수호의자매는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08554,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08554,4,물의장신구 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08554,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
 X08554,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
 X08554,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08555,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
-X08555,2,아크드루이드은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
+X08555,2,아크드루이드는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08555,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08555,4,드루이드완드 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08555,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
@@ -67,7 +67,7 @@ X08560,2,아군 핸드에 에카마엘 종족 카드가 있으면 해당 카드 
 X08560,3,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소",on_defend,,,self,reduce_damage_taken,동일종족 아군 필드 유닛 수,this_attack,medium,
 X08560,4,해당 유닛은 하급 에카마엘 상태가 무한턴으로 부여되어 소환됩니다,on_summon,,,self,apply_status,하급 에카마엘,persistent,high,
 X08560,5,아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,passive,에카마엘 지형 수 홀수,,self,modify_stats,AP+1,while_on_field,medium,
-X08560,6,아군 백필드의 에카마엘 지형수가 짝수일 경우 HP+1,passive,에카마엘 지형 수 짝수,,self,modify_stats,HP+1,while_on_field,medium,
+X08560,6,짝수일 경우 HP+1,passive,에카마엘 지형 수 짝수,,self,modify_stats,HP+1,while_on_field,medium,
 X08561,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 2 이하,,self,modify_stats,상대 유닛 HP 흡수,instant,medium,산식/조건부 효과
 X08561,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1번이 유닛,,slot_unit,equip_card,3레벨 이하 차원의파편 / 4레벨 이상 비밀의열쇠,instant,medium,레벨 조건 분기
 X08561,3,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,,,self,apply_status,열사,n_turns:2,high,
@@ -177,12 +177,12 @@ X08592,3,AP/HP를 영구히 2 증가,on_status_end,,,self,modify_stats,"AP+2,HP+
 X08592,4,자신 파괴시 아군 필드 빈공간에 자신의 절반(올림)만큼 AP/DP/HP를 가진 작은도주 유닛을 소환한다,on_destroy,,,ally_empty_slot,create_card,"작은도주, AP/DP/HP=자신 수치 절반(올림)",instant,medium,
 X08593,1,해당 유닛은 유닛 소환시 죄의시계 상태가 7턴간 부여됩니다,on_summon,,,self,apply_status,죄의시계,n_turns:7,high,
 X08593,2,"적 1 파괴시, 자신의 죄의시계 상태 부여턴 수를 1 감소시킨 후 자신의 AP/HP를 영구히 1 증가시킨다",on_kill,,,self,modify_stats,"AP+1,HP+1; 죄의시계 잔여턴-1",permanent,medium,
-X08593,3,"상태 해제시, 자신을 제외한 아군 필드 유닛 전체에게 각각 자신의 킬 수 +1만큼 HP데미지를 준 후 자신은 소멸",on_status_end,,,all_allies,deal_damage,각 유닛 HP 피해=자신 킬 수+1; 자신 소멸,instant,medium,복합
+X08593,3,"상태 해제시,  자신을 제외한 아군 필드 유닛 전체에게 각각 자신의 킬 수 +1만큼 HP데미지를 준 후 자신은 소멸",on_status_end,,,all_allies,deal_damage,각 유닛 HP 피해=자신 킬 수+1; 자신 소멸,instant,medium,복합
 X08594,1,"적 1 파괴시, 아군 핸드 슬롯 1 카드를 레벨을 유지한채 지정된 카드로 교체한다",on_kill,적 유닛 1 파괴; 슬롯1 카드 존재; 0레벨 제외,,slot_card,transform_card,속성 및 레벨 구간별 지정 카드로 교체(레벨 유지),instant,medium,속성별 변환 목록
 X08594,2,아군 필드 유닛 전체 AP/HP+1 (자신 제외),passive,대상 등급이 유니크·시크릿·에픽이 아님,,all_allies,modify_stats,"유니크·시크릿·에픽 제외 AP+1,HP+1",while_on_field,medium,
 X08594,3,용의조각상 → 흉성의군주 : C+1,passive,상성카드=용의조각상,,self,modify_coin,coin=+1,while_on_field,medium,
 X08596,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 해당 상태를 영구히 제거",on_attack,AP 1 이상; 적 유닛이 상태 보유,,enemy_field_unit_1,remove_status,상태 제거,permanent,high,
-X08596,2,3차 강화 카드는 아이템 착용에 있어서 제한이 없습니다,passive,,,self,equip_rule,아이템 장착 제한 없음,while_on_field,high,
+X08596,2,3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다.,passive,,,self,equip_rule,아이템 장착 제한 없음,while_on_field,high,
 X08596,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,아이템 레벨 < 자신 레벨,,equipped_unit,equip_rule,자기 레벨 미만 아이템 장착 소울 비용 0,while_equipped,high,
 X08602,1,AP 1이상 공격시 상대가 보유한 모든 기호를 영구히 제거한 후 공격한다,on_attack,AP 1 이상 공격,,opponent,remove_symbol,상대 보유 모든 기호 제거,permanent,high,
 X08602,2,"자신 파괴시, 적 유닛 1, 2에게 중급망각 상태 2턴 부여",on_destroy,,,enemy_field_unit_1,apply_status,중급망각,n_turns:2,medium,
