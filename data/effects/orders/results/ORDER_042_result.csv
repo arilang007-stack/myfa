@@ -292,7 +292,7 @@ X08866,11,"설계도 : ●●●, 0 / 0 / +1, +C1, +10%.",on_equip,,,equipped_un
 X08866,12,"병기창고 : 슬롯 유닛이 장착한 아이템을 파괴한 후, 파괴된 아이템의 레벨만큼 아군 필드 다음 위치에 금속 속성 리빙 소속 유닛 랜덤소환.",activated,,,slot_unit,destroy,슬롯 유닛이 장착한 아이템 파괴,instant,medium,부가·상성 효과
 X08866,13,파괴된 아이템의 레벨만큼 아군 필드 다음 위치에 금속 속성 리빙 소속 유닛 랜덤소환.,activated,,,next_ally_field_unit,create_card,파괴된 아이템 레벨만큼 금속 속성 리빙 소속 유닛 랜덤 소환,instant,medium,부가·상성 효과
 X08888,4,역상성 : 린N → 자크더애로우N : AP-2.,passive,상성카드=린N,,self,modify_stats,AP-2,while_on_field,medium,부가·상성 효과
-X08891,4,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_stats,"AP+3, DP-1, HP+1, +10%",while_equipped,medium,부가·상성 효과
+X08891,4,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_stats,"AP+3, DP-1, HP+1",while_equipped,medium,부가·상성 효과
 X08862,9,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08863,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08864,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
@@ -309,3 +309,4 @@ X08834,5,"증거자료 : ○, 0 / 0 / 0.",on_equip,,,equipped_unit,modify_stats,
 X08846,6,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간이 있음",,enemy_field_unit_1,move_card,원본 카드로 적 핸드 빈공간 이동,instant,medium,누락된 후속 효과 추가
 X08859,4,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08861,7,"천상의검 : 천상의위엄, +1 / 0 / +1.",on_equip,,,equipped_unit,grant_skill,천상의위엄,while_equipped,medium,아이템 부여 기술
+X08891,1,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,산타복 코인률
