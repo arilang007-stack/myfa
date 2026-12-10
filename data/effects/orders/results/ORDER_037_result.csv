@@ -101,7 +101,7 @@ X08515,3,포비든소울 상태를 무한턴 부여되어 소환,on_summon,,,sel
 X08515,4,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,일반공격 부여 및 강화능력 제거,persistent,medium,포비든소울
 X08517,1,"적1 파괴시, 파괴된 상대의 속성에 따른 카드1을 아군 핸드 슬롯 1에 NCS소울로 생성한다",on_kill,적 유닛 파괴,,ally_hand_card_one,create_card,상대 속성별 NCS 카드 생성,instant,medium,서포팅디바
 X08517,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1,passive,자신 제외; 동일 아티스트,,all_allies,modify_stats,"AP+1, HP+1",while_on_field,high,아티스트 오라
-X08518,1,아군 소각장 맨 위 암흑속성 유닛 카드를 삭제하고 암흑광신도 1 생성,on_attack,AP 1 이상 공격; 소각장 맨 위 암흑 유닛이 암흑광신도 아님,,ally_discard_pile,destroy,맨 위 암흑 유닛 카드 삭제,this_attack,medium,암흑사제
+X08518,1,"""암흑광신도""가 아닌 맨 위 암흑속성 유닛 카드를 삭제하고",on_attack,AP 1 이상 공격; 소각장 맨 위 암흑 유닛이 암흑광신도 아님,,ally_discard_pile,destroy,맨 위 암흑 유닛 카드 삭제,this_attack,medium,암흑사제
 X08518,2,삭제한 카드의 레벨의 절반(올림)만큼 공체를 증가,on_attack,AP 1 이상 공격; 암흑광신도 생성 후,,self,modify_stats,AP/HP 증가량=ceil(삭제 카드 레벨/2),this_attack,medium,암흑사제
 X08518,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
 X08518,4,아군 소각장 암흑광신도 2장을 제거 후,activated,섀도우펌핑 제물 소울 ●● 지불; 암흑광신도 2장 이상,●●,ally_discard_pile,destroy,암흑광신도 2장 제거,instant,high,제물
@@ -111,13 +111,13 @@ X08519,2,5레벨 이상 유닛 파괴시 메테오를 아군 필드 맨 뒤에 �
 X08519,3,"자신 파괴시, 아군 소각장 파이어볼과 메테오를 전부 소각",on_destroy,자신 파괴시,,ally_discard_pile,discard_card,파이어볼·메테오 전부 소각,instant,high,불의분노
 X08519,4,소각한 카드의 이름수 합만큼 적 1부터 공방체 단계별 데미지,on_destroy,자신 파괴시; 소각한 카드 존재,,enemy_field_unit_1,deal_damage,방체 단계별 피해=소각한 카드 이름 수 합,instant,medium,불의분노
 X08519,5,"자신을 제외한 아군 필드 유닛 1 레벨이 홀수면 메이의수호병, 짝수면 메사의수호병으로 교체",activated,수호병 소울 ●● 지불; 대상 유닛≠자신,●●,ally_field_unit_1,transform_card,레벨 홀수 메이의수호병; 짝수 메사의수호병,instant,medium,수호병
-X08519,6,해당 유닛1이 이미 메이의수호병 또는 메사의수호병이면 AP/HP를 영구히 1 증가,activated,수호병 소울 ●●; 대상이 이미 메이/메사 수호병,,ally_field_unit_1,modify_stats,"AP+1, HP+1 영구",permanent,high,수호병
+X08519,6,해당 유닛1의 AP/HP를 영구히 1 증가시킨다,activated,수호병 소울 ●●; 대상이 이미 메이/메사 수호병,,ally_field_unit_1,modify_stats,"AP+1, HP+1 영구",permanent,high,수호병
 X08520,1,"적 행동가능 다음 유닛은 AP, DP-3",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,"AP-3, DP-3",this_attack,high,초음파
 X08520,2,"자신 파괴시, 적 필드 2번 슬롯에 극지대 인첸트를 장착",on_destroy,자신 파괴시,,slot_enchant,equip_card,극지대 인첸트; 적 필드 슬롯2,instant,high,극지의영혼
 X08520,3,적 필드의 상태를 보유한 유닛1의 모든 상태를 제거,activated,섀도우오라 상태제거 소울 ●● 지불; 상태 보유 적 유닛 존재,●●,enemy_field_unit_1,remove_status,대상 모든 상태 제거,instant,high,상태제거
 X08521,1,공격시 자신의 체력코인 수만큼(최대3) HP증가,on_attack,,,self,modify_stats,HP 증가량=체력 코인 수; 최대3,this_attack,medium,강한재생
 X08521,2,"아군 필드 다음 행동가능 2레벨이하 유닛 1,2를 소환소울을 유지한 들풀의세력(히든) 유닛으로 변경",on_destroy,자신 파괴시; 다음 행동가능 유닛 레벨≤2,,next_ally_field_unit,transform_card,"대상 유닛1,2→들풀의세력(히든); 소환소울 유지",instant,medium,들풀의의회
-X08521,3,아군 핸드 카드 1 을 ... 광분의열매를 장착한 데비로 교체,activated,섀도우오라 신록 소울 ●● 지불,●●,ally_hand_card_one,transform_card,핸드 카드1→광분의열매 장착 데비; 공체=숲 지형 수 절반 올림; 없으면 공체1,instant,medium,신록
+X08521,3,"아군 핸드 카드 1 을 아군 백필드 ""숲"" 이름이 포함된 지형 수 절반(올림)만큼의 공체를 영구히 가지는 ""광분의열매""를 장착한""데비""로 교체시키고",activated,섀도우오라 신록 소울 ●● 지불,●●,ally_hand_card_one,transform_card,핸드 카드1→광분의열매 장착 데비; 공체=숲 지형 수 절반 올림; 없으면 공체1,instant,medium,신록
 X08521,4,자신의 유지비 1을 유소울 1로 영구 변경,activated,섀도우오라 신록 발동,,self,modify_upkeep,유지비1→유소울1 영구,permanent,medium,신록
 X08522,1,아군 핸드 금속속성 유닛 수만큼 추가 데미지,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해=아군 핸드 금속 유닛 수,this_attack,medium,황제의돌격
 X08522,2,아군 핸드 카드 1을 레벨을 영구히 유지한 채 글레디에이터S로 교체,activated,섀도우오라 명령 소울 ●● 지불,●●,ally_hand_card_one,transform_card,핸드 카드1→글레디에이터S; 레벨 유지,instant,medium,명령
@@ -165,53 +165,53 @@ X08536,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP 2 이상 공격,,sel
 X08537,1,"상대는 AP=0, DP+1",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,"AP=0, DP+1",this_attack,high,석화공격
 X08538,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP 1 이상 공격; 상대 AP≥5,,enemy_field_unit_1,set_stats,"AP=0, DP=0",this_attack,high,순화능력
 X08532,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08532,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08532,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08532,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08532,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08532,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08532,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08532,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08532,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08532,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08532,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08532,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08533,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08533,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08533,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08533,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08533,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08533,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08533,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08533,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08533,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08533,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08533,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08533,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08534,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08534,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08534,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08534,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08534,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08534,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08534,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08534,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08534,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08534,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08534,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08534,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08535,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08535,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08535,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08535,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08535,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08535,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08535,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08535,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08535,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08535,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08535,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08535,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08536,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08536,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08536,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08536,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08536,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08536,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08536,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08536,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08536,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08536,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08536,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08536,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08537,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08537,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08537,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08537,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08537,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08537,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08537,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08537,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08537,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08537,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08537,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08537,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08538,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,트랜스포메이션 상태 무한턴,persistent,high,
-X08538,3,아군 필드 유닛수가 적 필드 유닛수 미만이면 기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
-X08538,4,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08538,5,아군 필드 유닛수가 적 필드 유닛수 초과면 레벨+1 후 AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
-X08538,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
-X08538,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1, AP/HP+1",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08538,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
+X08538,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08538,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
+X08538,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_level,레벨+1,persistent,high,트랜스포메이션
+X08538,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,modify_stats,"AP+1, HP+1",persistent,high,트랜스포메이션
 X08538,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,,self,grant_skill,기선제압 방어기술 추가,persistent,high,트랜스포메이션
 X08544,1,"자신 파괴시, 아군 핸드 슬롯 카드1이 유닛이 아니면 핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체",on_destroy,자신 파괴시; 아군 핸드 슬롯1이 유닛이 아님,,ally_hand_card_one,transform_card,핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체,instant,medium,용병단후퇴
 X08544,2,케이지 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,케이지 상태 무한턴,persistent,high,
