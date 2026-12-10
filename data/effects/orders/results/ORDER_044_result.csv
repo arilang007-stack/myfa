@@ -229,3 +229,33 @@ X09094,1,"해당 카드는 필드 소환시 광부의자질 상태가 부여된 
 X09094,1,광부의자질 : 상태 해제시 아군 필드 자신을 제외한 아이템 미장착 유닛 전체에게 곡괭이 아이템을 장착.,on_status_end,,,all_allies,equip_card,자신 제외 아이템 미장착 아군 유닛 전체에 곡괭이 장착,while_equipped,medium,복합 능력·툴 아이템 효과 분리
 X09094,1,"곡괭이 : ○,만능능력, +1 / 0 / +2.",on_equip,,,equipped_unit,grant_skill,만능능력,while_equipped,high,복합 능력·툴 아이템 효과 분리
 X09094,1,"곡괭이 : ○,만능능력, +1 / 0 / +2.",on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+2",while_equipped,medium,복합 능력·툴 아이템 효과 분리
+X09102,1,6차강화능력 : 프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경.,turn_start,해당 유닛이 프론트 필드에 존재,,all_allies,remove_ability,상태·섀도우 부여 능력 제거,permanent,medium,6차 강화·혼박의사슬·방어 효과
+X09102,1,6차강화능력 : 프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경.,turn_start,해당 유닛이 프론트 필드에 존재,,all_enemies,remove_ability,상태·섀도우 부여 능력 제거,permanent,medium,6차 강화·혼박의사슬·방어 효과
+X09102,1,일반 유닛으로 변경.,turn_start,상태·섀도우 부여 능력을 제거한 유닛,,all_allies,replace_skill,일반 유닛으로 변경,permanent,medium,6차 강화·혼박의사슬·방어 효과
+X09102,1,일반 유닛으로 변경.,turn_start,상태·섀도우 부여 능력을 제거한 유닛,,all_enemies,replace_skill,일반 유닛으로 변경,permanent,medium,6차 강화·혼박의사슬·방어 효과
+X09103,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,6차 강화·혼박의사슬·방어 효과
+X09103,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신의 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09103,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신의 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09103,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,6차 강화·혼박의사슬·방어 효과
+X09104,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,6차 강화·혼박의사슬·방어 효과
+X09104,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신의 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09104,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신의 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09104,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,6차 강화·혼박의사슬·방어 효과
+X09105,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,6차 강화·혼박의사슬·방어 효과
+X09105,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신의 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09105,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신의 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09105,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,6차 강화·혼박의사슬·방어 효과
+X09106,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,6차 강화·혼박의사슬·방어 효과
+X09106,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신의 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09106,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신의 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09106,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,6차 강화·혼박의사슬·방어 효과
+X09103,1,영혼탐식 / : 방어시 적 핸드 카드 1을 소각하고,on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09103,1,적 소각장 맨 위 유닛1을 아군 필드 다음 위치에 행동가능으로 소환하고,on_defend,,,next_ally_field_unit,create_card,적 소각장 맨 위 유닛 1을 행동가능으로 소환,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09103,1,자신의 방어기술(영혼탐식)을 영구히 삭제한다.,on_defend,,,self,remove_ability,영혼탐식 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
+X09104,1,유성검막 / : 방어시 적 핸드 카드 1을 소각하고,on_defend,,,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09104,1,아군 핸드 유닛 1을 2레벨 메테오로 교체하고,on_defend,,,ally_hand_unit_one,transform_card,2레벨 메테오로 교체,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09104,1,자신의 방어기술(유성검막)을 영구히 삭제한다.,on_defend,,,self,remove_ability,유성검막 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
+X09105,1,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고,on_defend,,,enemy_hand_card_one,move_card,적 핸드 마법 1을 아군 필드 맨 뒤 행동불능 이동,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09105,1,자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,,,self,remove_ability,태풍의눈 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
+X09106,1,초자연화 : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고,on_defend,,,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,6차 강화·혼박의사슬·방어 효과
+X09106,1,자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,self,remove_ability,초자연화 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
