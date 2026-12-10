@@ -5,7 +5,7 @@
 - 종류: 마법 50 / 인첸트 없음
 - 결과 파일: `data/effects/orders/results/ORDER_024_result.csv` (12열, 헤더는 LITE_RULES 1장)
 - 원문 파일(검사용): `data/effects/orders/source/ORDER_024_source.csv`
-- 검사: `python3 data/effects/tools/check_order.py data/effects/orders/source/ORDER_024_source.csv data/effects/orders/results/ORDER_024_result.csv`
+- 검사: 스크립트를 실행할 수 있으면 `python3 data/effects/tools/check_order.py data/effects/orders/source/ORDER_024_source.csv data/effects/orders/results/ORDER_024_result.csv`. **실행할 수 없는 환경이면 멈추지 말고** 수동 확인 후 "스크립트 못 돌림"이라고 보고한다(Claude가 대신 돌린다).
 - 끝나면 `chatgpt-workspace`에 결과·PROGRESS.md 저장 → 보고 형식대로 한 번만 보고 → **멈춤**(다음 주문서는 사용자가 지시).
 
 ---

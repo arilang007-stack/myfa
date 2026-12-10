@@ -6,7 +6,7 @@
 1. 주문서에는 **원문이 이미 들어 있다.** `effects_unique.csv`를 열 필요 없다(번호 밀림 방지). effect_id는 주문서에 적힌 것을 그대로 복사한다.
 2. 효과마다 효과문·능력_규칙설명·특수기술 **세 칸 전부** 읽고, **하나씩 직접 읽고** 분류한다. 키워드·스크립트로 자동 분류하지 않는다(스크립트는 검사에만).
 3. 결과는 `data/effects/orders/results/ORDER_NNN_result.csv`로 저장한다(주문서에 파일 이름이 있다).
-4. 저장 후 **검사 스크립트를 실제로 실행**한다: `python3 data/effects/tools/check_order.py data/effects/orders/source/ORDER_NNN_source.csv data/effects/orders/results/ORDER_NNN_result.csv`. FAIL이 있으면 고쳐서 다시 돌린다. 못 돌리면 "못 돌림, 이유"를 그대로 적는다(돌렸다고 쓰지 않는다).
+4. 저장 후 검사 스크립트를 실행할 수 있으면 실행한다: `python3 data/effects/tools/check_order.py data/effects/orders/source/ORDER_NNN_source.csv data/effects/orders/results/ORDER_NNN_result.csv` (FAIL이면 고쳐서 다시). **스크립트를 실행할 수 없는 환경이면 멈추지 말고 계속한다.** 대신 눈으로 직접 확인한다: 12열인지, ID가 주문서와 정확히 일치하는지(빠짐·초과 없음), 허용 값만 썼는지, source_span이 **같은 ID의 원문에** 글자 그대로 있는지, effect_no가 1부터 연속인지. 보고에 `검사: 스크립트 못 돌림(이유), 수동 확인함`이라고 그대로 적는다. 검사는 Claude가 따로 돌리므로 이것 때문에 작업을 중단하지 않는다.
 5. `data/effects/PROGRESS.md` 맨 아래에 한 줄 추가: `ORDER_NNN 완료 / 행 수 / 검사 결과 / 불확실한 ID`. 그다음 **멈추고** 사용자에게 아래 형식으로만 보고한다. 다음 주문서는 사용자가 지시할 때만 시작한다.
    `ORDER_NNN 완료. 행 N, ID M/M, high/medium/low = a/b/c, other·unknown x%, 검사: 전체 통과(또는 FAIL 내용). 불확실: X0….`
 6. `main` 브랜치는 읽기만. 작업은 `chatgpt-workspace`에만 저장한다.
