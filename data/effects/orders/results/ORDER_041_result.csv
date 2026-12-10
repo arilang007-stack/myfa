@@ -201,3 +201,28 @@ X08830,1,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울�
 X08830,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,상태·소환 효과
 X08830,1,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,상태·소환 효과
 X08830,1,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,해당 유닛 원본 속성 유소울 2레벨로 변경,instant,medium,상태·소환 효과
+X08753,1,자신의 공격과 방어특수능력을 상대유닛의 특수능력으로 변경,on_attack,적에게 데미지를 주지 못함,,self,replace_skill,자신의 공격·방어 특수능력을 상대 특수능력으로 변경,permanent,medium,개별 능력 분리
+X08754,1,기호제거 : AP 1이상 공격시 상대가 보유한 모든 기호를 영구히 제거한 후 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,remove_symbol,상대가 보유한 모든 기호 제거,permanent,high,개별 능력 분리
+X08763,1,체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,개별 능력 분리
+X08764,1,매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다.,on_kill,적 백필드에 매직랜드가 없음,,own_player,generate_soul,아군 다음 턴 생성 무소울+1,instant,high,개별 능력 분리
+X08764,1,"수호의문장 : 방어시, 상대의 레벨이 자신레벨 미만이면 일반공격으로 변경하고, 능력을 영구히 제거한 후 공격을 받는다.",on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,replace_skill,일반공격으로 변경,permanent,medium,개별 능력 분리
+X08764,1,능력을 영구히 제거한 후 공격을 받는다.,on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,remove_ability,능력 제거,permanent,medium,개별 능력 분리
+X08765,1,섀도우오라(차원의진화) : ○ - 자신에게 차원의진화 상태를 3턴간 부여한다.,activated,,,self,apply_status,차원의진화 상태,n_turns:3,high,개별 능력 분리
+X08765,1,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,,,self,modify_upkeep,유지비+1,permanent,medium,개별 능력 분리
+X08765,1,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,,,self,modify_stats,공체+2,permanent,medium,개별 능력 분리
+X08765,1,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,,,self,grant_skill,새크리파이스 방어기술,permanent,high,개별 능력 분리
+X08765,1,"새크리파이스 : 자신 파괴시, 상대가 자신의 레벨보다 높은 유닛이면 아군 백필드 지형 1을 파괴한 후 함께 파괴한다.",on_destroy,파괴시킨 상대가 자신의 레벨보다 높은 유닛,,ally_backfield_terrain,destroy,아군 백필드 지형 1 파괴,instant,medium,개별 능력 분리
+X08766,1,상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,상대 특수 공격·방어기술 수만큼 추가데미지,this_attack,medium,개별 능력 분리
+X08766,1,"역사의보복 : 자신 파괴시, 아군 라이프에 따라 효과가 발동한다.",on_destroy,,,own_player,other,아군 라이프 조건별 효과 분기,instant,low,개별 능력 분리
+X08776,1,"영혼의지배 : 자신 파괴시, 아군 필드 2레벨 이하 유닛 1,2를 데스나이트A로 교체한다.",on_destroy,아군 필드 2레벨 이하 유닛,,ally_field_unit_1,transform_card,데스나이트A로 교체,instant,medium,개별 능력 분리
+X08776,1,"영혼의지배 : 자신 파괴시, 아군 필드 2레벨 이하 유닛 1,2를 데스나이트A로 교체한다.",on_destroy,아군 필드 2레벨 이하 유닛,,ally_field_unit_2,transform_card,데스나이트A로 교체,instant,medium,개별 능력 분리
+X08777,1,"블러드밤 : 자신 파괴시, 아군 핸드 카드 1 파괴 후 자신을 파괴시킨 상대 유닛1 파괴.",on_destroy,,,ally_hand_card_one,destroy,아군 핸드 카드 1 파괴,instant,medium,개별 능력 분리
+X08777,1,자신을 파괴시킨 상대 유닛1 파괴.,on_destroy,,,enemy_field_unit_1,destroy,자신을 파괴시킨 상대 유닛 파괴,instant,high,개별 능력 분리
+X08778,1,"유혹의목소리 : 방어시, 상대에게 하급블라인드 상태를 2턴간 부여(즉시발동)한 후 공격받는다.",on_defend,,,enemy_field_unit_1,apply_status,하급블라인드 상태,n_turns:2,high,개별 능력 분리
+X08779,1,"다리와뿌리 : 자신 파괴시, 적 백필드가 아군 백필드이상이면 아군 백필드 맨뒤 로페츤의숲1(숲유소울 2) 생성하고",on_destroy,적 백필드가 아군 백필드 이상,,last_ally_field_unit,create_card,로페츤의숲 1 생성 (숲 유소울 2),instant,medium,개별 능력 분리
+X08779,1,적 백필드가 아군 백필드 미만이면 아군 다음턴 생성 숲소울 2 증가.,on_destroy,적 백필드가 아군 백필드 미만,,own_player,generate_soul,아군 다음 턴 생성 숲소울+2,instant,medium,개별 능력 분리
+X08780,1,네이밍디펜스 : 방어시 적군 유닛 이름수가 자신의 DP가 된다.,on_defend,,,self,set_stats,DP=적군 유닛 이름 수,this_attack,medium,개별 능력 분리
+X08781,1,자신의 공격코인 수를 영구히 1 증가시킨다.,on_kill,,,self,modify_coin,attack_coin=+1,permanent,high,개별 능력 분리
+X08781,1,"레벨링프레셔 : 방어시 자신 레벨이 높으면, 상대와 자신 레벨 차만큼 데미지감소.",on_defend,자신 레벨이 상대보다 높음,,self,reduce_damage_taken,자신·상대 레벨 차만큼 피해 감소,this_attack,medium,개별 능력 분리
+X08782,1,짝수면 핸드유닛 전체 공체 증가.,on_attack,"AP 1 이상 공격, 상대 킬수 짝수",,ally_hand_all,modify_stats,공체를 상대 킬수+1만큼 증가,n_turns:1,medium,개별 능력 분리
+X08782,1,"비밀의전수자 : 자신 파괴시, 아군 핸드카드1 빛소울 4레벨 타락천사로 교체.",on_destroy,,,ally_hand_card_one,transform_card,빛소울 4레벨 타락천사로 교체,instant,medium,개별 능력 분리
