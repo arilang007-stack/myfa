@@ -164,7 +164,7 @@ trigger:
 - 인챈트는 계속 제외(목록에 없음).
 - 배치는 최대 100개 ID. 결과 파일 이름: `result_redo_X?????_X?????.csv`(priority 1·3), `result_X?????_X?????.csv`(priority 2·4).
 - master 통합은 11장대로 키(effect_id+effect_no) 신규만 삽입. 격리 파일의 행은 다시 넣지 않는다.
-- **high만 통합 정책은 사용자 결정 대기**: 결정 전까지 기존대로 하되, medium/low 행도 result 파일에는 반드시 남긴다(지우지 않는다).
+- **high만 통합 정책은 폐기됨(사용자 승인 12-10)**: 확신도와 상관없이 모든 행을 master에 넣는다. confidence 열은 그대로 유지한다.
 - 이 12장의 전체 범위는 사용자가 "시작"이라고 한 뒤에 시작한다. 시작 승인 = todo 목록 전체 승인.
 
 ### 12-4. 그대로 남은 작은 오류 (priority 4 작업 중 같이 고칠 것)
@@ -176,3 +176,10 @@ trigger:
 - 공격·방어 시 상대에게 거는 수치 변화는 그 턴만 → `n_turns:1`. "무한턴" 명시만 `persistent`.
 - ● = 자신 속성 소울 1. C = 코인, AC = AP코인, DC = DP코인, HC = HP코인 → operation `modify_coin`, value 예 `coin=+1` / `ap_coin=+1` / `dp_coin=+1` / `hp_coin=-1`. 기존 other 행도 이렇게 고친다.
 - `=N` 수치는 `set_stats`(modify_stats 금지).
+
+### 12-6. Claude가 master에 한 일괄 수정 (2026-12-10) — 같은 오류를 다시 만들지 말 것
+- result/work 파일에서 빠져 있던 medium/low 행 1,243행을 master에 채움(effect_no 연속 확인). 같은 키·다른 내용 38건은 덮어쓰지 않고 `review_merge_conflicts_20261210.csv`에 보류.
+- 상대에게 거는 변화 등 `persistent` 중 원문에 "무한턴"이 없는 861행을 `n_turns:1`(수치·상태·기술) 또는 `this_attack`(관통·DP무시·추가데미지류)로 고침. 남은 100행(코인·카드교체·소울·other)은 `review_persistent_left_20261210.csv`에 보류.
+- 아이템 `=N` 고정값 151행을 `set_stats`로 고침(섞인 행은 set/modify 두 행으로 분리). C/AC/DC/HC 389행을 `modify_coin`(coin / ap_coin / dp_coin / hp_coin)으로 고침.
+- X04328 `enemy_hand_all` → other(대상 note). 확신도 빈칸 2행, X07970 비용 정정.
+- 아직 남은 오류: 원문 통째 span 15행(X06283, X06405, X06488, X06503, X06511, X06515 등) → 12-3 작업 중 같이 고칠 것.
