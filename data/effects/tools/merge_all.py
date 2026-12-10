@@ -5,7 +5,7 @@ B=A.B;H=A.H
 exec(open(B+'tools/check_order.py',encoding='utf-8').read().split('\n')[5])
 def norm(s): return re.sub(r'[\s/"“”‘’\'(),.]+','',s)
 S={i:[r['효과문'],r['능력_규칙설명'],r['특수기술']] for i,r in A.U.items()}
-dur=re.compile(r'^(this_attack|instant|persistent|permanent|while_equipped|while_on_field|n_turns:\d+)$')
+dur=re.compile(r'^(this_attack|instant|persistent|permanent|while_equipped|while_on_field|hand_then_1turn|n_turns:\d+)$')
 def idcheck(i,rs):
     p=[];full=norm(''.join(S[i]))
     for r in rs:
