@@ -1189,7 +1189,7 @@ X00577,1,킬 수가 있는 적 필드유닛 1로 교체,on_enchant,슬롯 유닛
 X00578,1,"공체+5, 코인을 +10%",on_enchant,적 1번 슬롯 맨 위가 고통의책,,slot_unit,modify_stats,ap=+5;hp=+5,n_turns:1,high,인첸트1210(Opus)
 X00578,2,"공체+5, 코인을 +10%",on_enchant,적 1번 슬롯 맨 위가 고통의책,,slot_unit,modify_coin,coin_rate=+10%,n_turns:1,high,인첸트1210(Opus)
 X00579,1,마법레벨만큼 마녀의미로의 유지턴수 증가(최대 9),on_enchant,슬롯 카드가 마법,,slot_enchant,modify_enchant_duration,turns=+슬롯 마법 레벨;max=9;which=자신,instant,high,인첸트1210(Opus)
-X00579,2,마녀의미로 유지턴수를 공체로 가진마녀의미로 유닛으로 교체,on_enchant,슬롯 카드가 유닛,,slot_unit,transform_card,card=마녀의미로(유닛);ap=hp=이 인첸트 유지턴,instant,high,사용자확인; 유닛 능력표기(?+C2/1+C1/?-C1)는 미확인; 인첸트1210(Opus)
+X00579,2,마녀의미로 유지턴수를 공체로 가진마녀의미로 유닛으로 교체,on_enchant,슬롯 카드가 유닛,,slot_unit,transform_card,card=마녀의미로(유닛);ap=hp=이 인첸트 유지턴;dp=1;coin=AP+C2/DP+C1/HP-C1,instant,high,사용자확인; 표기 ?+C2/1+C1/?-C1 = AP?+코인C2 / DP1+코인C1 / HP?-코인C1 (?=교체 시점 남은 유지턴); 인첸트1210(Opus)
 X00580,1,슬롯 카드가 마법이면 죽음의물결 카드로 교체,on_enchant,슬롯 카드가 마법,,slot_card,transform_card,card=죽음의물결,instant,high,인첸트1210(Opus)
 X00581,1,슬롯 마법 카드 파이어볼로교체,on_enchant,슬롯 카드가 마법,,slot_card,transform_card,card=파이어볼,instant,high,인첸트1210(Opus)
 X00581,2,다음 위치에 크락드데몬 유닛 카드 1 소환,on_enchant,,,next_ally_field_unit,create_card,card=크락드데몬;count=1,instant,high,인첸트1210(Opus)
