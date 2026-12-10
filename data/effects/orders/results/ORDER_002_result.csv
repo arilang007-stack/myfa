@@ -9,7 +9,7 @@ X04779,1,아군 필드 유닛 1이 마법 유닛이,activated,아군 필드 유�
 X04779,2,적 유닛 1이 마법인 경우 : 파괴,activated,아군 필드 유닛1이 마법 유닛; 적 유닛1이 마법,,enemy_field_unit_1,destroy,파괴,instant,medium,조건부 능력 종류별 처리
 X04779,3,적 유닛 1이 장비인 경우 : 행동불능 후 속박상태 1턴 부여,activated,아군 필드 유닛1이 마법 유닛; 적 유닛1이 장비,,enemy_field_unit_1,apply_status,행동불능; 속박상태,n_turns:1,medium,조건부 복합 효과
 X04779,4,적 유닛 1이 야수인 경우 : 행동 불능,activated,아군 필드 유닛1이 마법 유닛; 적 유닛1이 야수,,enemy_field_unit_1,apply_status,행동불능,n_turns:1,medium,조건부 처리
-X04779,5,1이 만능인 경우 : 효과 없음,activated,적 유닛1이 만능,,enemy_field_unit_1,none,만능이면 효과 없음,instant,high,원문 명시
+X04779,5,1이 만능인 경우 : 효과 없음,activated,적 유닛1이 만능,,enemy_field_unit_1,none,만능이면 효과 없음,instant,medium,조건 행
 X04779,6,적 유닛1이 배틀필드에 있을 경우 상대 필드 맨 뒤로 이동시킨 후 효과발동,activated,적 유닛1이 배틀필드에 있음,,enemy_field_unit_1,move_card,상대 필드 맨 뒤; 행동불능 상태 등 별도 언급 없음,instant,medium,이동 선행 조건·세부 상태 불명
 X04780,1,아군 필드 좀비종족 유닛1의 유소,activated,,,enemy_field_unit_1,deal_damage,HP 단계별 피해; 대상 수=아군 핸드 좀비종족 유닛 수+1; 피해량=유닛1 유소울×남은 무소울,instant,medium,대상 수·피해 산식 복합
 X04781,1,아군 필드 유닛 1이 야수면,activated,아군 필드 유닛1이 야수,,enemy_field_unit_1,deal_damage,적 장비·마법 유닛 전체에 각각 공방체 단계별 피해; 횟수=아군 유닛1 레벨,instant,medium,대상 종류별 전체 피해 복합
