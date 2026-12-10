@@ -18,10 +18,10 @@ X04719,2,아군 남은 숲소울이 1이면 아군 필드 맨 뒤에 요정의�
 X04722,1,아군 필드 자이언트 종족 유닛 1보다 레벨이상인 적 필드 유닛 1과 레벨이 낮은 적 필드 유닛 1에게 추락상태를 2턴간 부여한다.,activated,,,enemy_field_unit_1,apply_status,추락,n_turns:2,medium,"복합: 자이언트 유닛 레벨 기준으로 대상 2종 선택, 기존 추락 상태 대상 제외"
 X04727,1,해당 유닛 소멸 후,activated,아군 필드 유닛 수=1,,ally_field_unit_1,destroy,,instant,high,
 X04727,2,"아군 필드 다음 위치에 공방체 수치가 일부 변경되고, 일반공격이 동일 유닛 3 소환.",activated,아군 필드 빈공간 3 이상,,next_ally_field_unit,create_card,동일 유닛 3; 공방체는 규칙설명 수치 적용,instant,medium,"복합: 세 유닛 생성, 각 능력치가 소멸 유닛 능력치에 연동"
-X04728,1,"아군 필드 야수 유닛 1의 AP로 적 필드 유닛 1,2에게 각각 물리데미지.",activated,조건 충족,,enemy_field_unit_1,deal_damage,물리 피해=아군 야수 유닛 1 AP,instant,medium,복합: 적 1·2 각각에게 동일 피해
+X04728,1,"아군 필드 야수 유닛 1의 AP로 적 필드 유닛 1,2에게 각각 물리데미지.",activated,"적 필드 유닛 1,2의 AP합 ≤ 아군 필드 야수 유닛 1의 방체합",,enemy_field_unit_1,deal_damage,물리 피해=아군 야수 유닛 1 AP,instant,medium,"복합: 적 1·2 각각에게 동일 피해; Claude 수정: 조건 명시. 대상은 적 유닛 1,2 각각"
 X04729,1,아군 필드 유닛 1을 파괴하고,activated,,,ally_field_unit_1,destroy,,instant,high,
 X04729,2,무소울을 1 생성하는,activated,,,own_player,generate_soul,무소울=+1,instant,high,
-X04729,3,아군 백필드 지형 1의 생성 무소울을 파괴된 유닛의 유지비로 변경(최대 9),activated,,,ally_backfield_terrain,modify_stats,생성 무소울=파괴 유닛 유지비; 최대 9,permanent,medium,복합: 지형 생성 무소울 설정
+X04729,3,아군 백필드 지형 1의 생성 무소울을 파괴된 유닛의 유지비로 변경(최대 9),activated,,,ally_backfield_terrain,other,생성 무소울=파괴 유닛 유지비; 최대 9,n_turns:1,medium,복합: 지형 생성 무소울 설정; Claude 수정: 지형 생성소울 변경(전용 operation 없음)
 X04732,1,적 남은 무소울 수와 DP수치가 같은 적 필드 유닛 전체에게 1턴간 속박상태를 부여한다.,activated,,,all_enemies,apply_status,속박,n_turns:1,medium,복합: 남은 무소울 수=대상 DP 조건
 X04733,1,"아군적군 핸드 4레벨 이상 유닛 전체는, 레벨은 유지한체 자신의 이름수로 자신의 유지비가 변경된다.",activated,,,other,modify_upkeep,유지비=자신의 이름 수; 핸드 양 진영 4레벨 이상 유닛,n_turns:1,medium,복합: 아군·적군 핸드 대상이며 최대 자기 레벨까지
 X04735,1,아군 백필드 심해 지형 2장당 1장씩(올림) 크라켄 유닛을 아군 필드 맨 뒤에 행동가능으로 소환,activated,,,last_ally_field_unit,create_card,크라켄; 소환 수=심해 지형 수/2 올림; 행동가능,instant,medium,복합: 맨 뒤 소환
@@ -31,7 +31,7 @@ X04742,1,아군 백필드 대지지형 1 파괴,activated,,,ally_backfield_terra
 X04742,2,속박상태가 2턴 부여된 모래형상 유닛 1을 아군 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,create_card,모래형상 유닛; 속박 2턴; 능력치·소울은 원문 규칙 산식,instant,medium,복합: 생성 유닛 능력치가 소각장·핸드·백필드·턴 숫자에 연동
 X04743,1,적 필드 아이템 미장착 유닛 1에게 아군 필드 놀종족 유닛 코인수 합만큼 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 놀종족 유닛 코인 수 합,instant,medium,복합: 아이템 미장착 대상
 X04743,2,적 필드 아이템 장착 유닛 1에게 아군 필드 놀종족 유닛 AP합만큼 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 놀종족 유닛 AP 합,instant,medium,복합: 아이템 장착 대상
-X04744,1,"아군 필드 유닛 1이 3레벨 이하면 중급코인양도 기술, 4레벨 이상이면 상급코인양도 기술을 부여한다.",activated,,,ally_field_unit_1,grant_skill,레벨≤3 중급코인양도; 레벨≥4 상급코인양도,while_on_field,medium,복합: 레벨에 따라 기술 선택
+X04744,1,"아군 필드 유닛 1이 3레벨 이하면 중급코인양도 기술, 4레벨 이상이면 상급코인양도 기술을 부여한다.",activated,,,ally_field_unit_1,grant_skill,레벨≤3 중급코인양도; 레벨≥4 상급코인양도,n_turns:1,medium,복합: 레벨에 따라 기술 선택; Claude 수정: 지속 표기 없음→n_turns:1
 X04745,1,아군 적군 필드 최고레벨 유닛 1에게 4턴간 굴욕상태 부여.,activated,,,other,apply_status,굴욕,n_turns:4,medium,복합: 양 진영 최고레벨 유닛 각 1 대상; 능력 설명의 상태명은 금욕으로 달라 불확실
 X04746,1,아군 덱 맨 아래부터 1소울 증가한 눈물의호소 카드를 2장 생성한다.,activated,아군 남은 덱 수≤3,,game,create_card,눈물의호소 2장; 각 카드 소울 +1; 덱 맨 아래부터,instant,medium,복합: 카드 생성 위치 및 소울 증분
 X04747,1,아군 핸드 트윙클 소속 유닛 1을 아군 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,move_card,핸드 트윙클 유닛 1,instant,high,다음 위치 소환
@@ -79,9 +79,11 @@ X04768,1,아군 핸드 유닛 1을 소각하고,activated,,,ally_hand_unit_one,d
 X04768,2,소각된 유닛의 무소울수번째 있는 적 필드 유닛에게 소각된 유닛의 공방체 합만큼 물리데미지.,activated,,,enemy_field_unit_1,deal_damage,물리 피해=소각 유닛 AP+DP+HP; 대상 위치=무소울 수번째,instant,medium,복합: 대상 슬롯 위치와 피해 산식
 X04769,1,"아군 필드 솔져/머시너리 소속 유닛 전체에게 광폭화, 데스상태를 3턴간 부여.",activated,,,all_allies,apply_status,광폭화 및 데스,n_turns:3,medium,복합: 두 상태를 동시 부여
 X04770,1,아군 핸드 대지속성 마법/인챈트 카드 1의 무소울 제거,activated,,,ally_hand_card_one,remove_soul,무소울 제거; 최소 1레벨 유지,instant,medium,"복합: 대지속성 카드, 무소울 최소 1"
-X04770,2,제거된 수만큼 아군 핸드 대지지형 1의 생성무소울 증가(최대9),activated,,,ally_hand_card_one,modify_stats,생성 무소울 + 제거 수; 최대 9,permanent,medium,복합: 무소울 1 이상 생성 지형에만 적용
+X04770,2,제거된 수만큼 아군 핸드 대지지형 1의 생성무소울 증가(최대9),activated,,,ally_hand_card_one,other,생성 무소울 + 제거 수; 최대 9,n_turns:1,medium,복합: 무소울 1 이상 생성 지형에만 적용; Claude 수정: 지형 생성소울 변경(전용 operation 없음)
 X04771,1,"턴의 십의자리수가 적 필드유닛 1,2의 AP가 되고",activated,,,enemy_field_unit_1,set_attack_power,AP=현재 턴 십의 자리 숫자,n_turns:1,medium,복합: 적 필드 1·2 대상
-X04771,2,"턴의 일의자리수가 아군 필드 유닛 1,2의 공체가 된다.",activated,,,ally_field_unit_1,set_stats,AP/HP=현재 턴 일의 자리 숫자,n_turns:1,medium,복합: 아군 필드 1·2 대상
+X04771,2,"턴의 십의자리수가 적 필드유닛 1,2의 AP가 되고",activated,,,enemy_field_unit_2,set_attack_power,AP=현재 턴 십의 자리 숫자,n_turns:1,medium,복합: 적 필드 1·2 대상; Claude 분리: 유닛 2
+X04771,3,"턴의 일의자리수가 아군 필드 유닛 1,2의 공체가 된다.",activated,,,ally_field_unit_1,set_stats,AP/HP=현재 턴 일의 자리 숫자,n_turns:1,medium,복합: 아군 필드 1·2 대상
+X04771,4,"턴의 일의자리수가 아군 필드 유닛 1,2의 공체가 된다.",activated,,,ally_field_unit_2,set_stats,AP/HP=현재 턴 일의 자리 숫자,n_turns:1,medium,복합: 아군 필드 1·2 대상; Claude 분리: 유닛 2
 X04772,1,"적 필드 유닛 중 관통, 방패파괴, 방어이용, 방어무시 특수능력을 가진 유닛 전체는 아군 필드 유닛 1의 DP만큼 공체 감소.",activated,,,all_enemies,modify_stats,AP/HP 감소=아군 필드 유닛1 DP; 지정 특수능력 보유 대상,n_turns:1,medium,복합: 특수능력 조건
 X04773,1,아군 필드 최저레벨 유닛 1과 적 필드 최고레벨 유닛 1을 제외한 아군적군 필드 유닛 모두 파괴,activated,,,all_enemies,destroy,아군 최저레벨 1·적 최고레벨 1 제외; 양 진영 나머지 전체,instant,medium,복합: 아군·적군 양쪽 필드 대상
 X04773,2,아군 필드 해당 유닛과 적 필드 해당 유닛의 레벨차이만큼 아군 필드 해당 유닛 물리데미지.,activated,,,ally_field_unit_1,deal_damage,물리 피해=아군 최저레벨 유닛과 적 최고레벨 유닛의 레벨 차,instant,medium,복합: 해당 아군 유닛 대상; 양 필드 유닛 각 1 이상 필요
