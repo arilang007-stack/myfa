@@ -133,7 +133,7 @@ X08344,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; �
 X08345,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격 시 상대에게 데미지를 주지 못함,,enemy_field_unit_1,set_attack_power,AP=0,this_attack,high,매료공격
 X08345,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
 X08346,1,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
-X08346,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08346,2,상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
 X08348,1,아군 핸드유닛 1에게 디멘션헌터 아이템을 장착,on_destroy,자신 파괴시,,ally_hand_unit_one,equip_card,디멘션헌터 아이템 장착,instant,high,일체화
 X08348,2,자신 파괴시 아군 필드 맨 뒤에 일반공격을 가진 디멘션헌터1을 행동가능으로 소환,on_destroy,디멘션헌터 아이템 장착 후; 장착된 카드의 효과 발동,,next_ally_field_unit,create_card,일반공격 디멘션헌터1 행동가능 소환,instant,medium,서먼헌터
 X08351,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해=자신과 상대 코인 수 차이,this_attack,medium,약탈공격
