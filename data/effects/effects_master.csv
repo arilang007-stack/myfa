@@ -1350,7 +1350,7 @@ X00674,2,무소울이 없으면 정령의서클렛 카드를 장착,on_enchant,�
 X00675,1,소환 유소울이NCS인 요정의호수 카드로 교체,on_enchant,슬롯 카드와 같은 속성의 아군 핸드 마법1,,ally_hand_card_one,transform_card,card=요정의호수(NCS),instant,high,인첸트1210(Opus)
 X00676,1,슬롯 카드 행동불능,on_enchant,,,slot_card,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00676,2,다음 턴 적군생성 무소울 감소,on_enchant,,,enemy_player,remove_soul,no_soul=-슬롯 카드 레벨;when=다음턴,n_turns:1,high,인첸트1210(Opus)
-X00677,1,DP=필드유닛수가 되고,on_enchant,슬롯 유닛이 야수,,slot_unit,set_stats,dp=필드 유닛 수,n_turns:1,medium,필드 범위(아군/양쪽) 불명; 인첸트1210(Opus)
+X00677,1,DP=필드유닛수가 되고,on_enchant,슬롯 유닛이 야수,,slot_unit,set_stats,dp=아군 필드 유닛 수,n_turns:1,high,사용자확인 아군 필드만; 인첸트1210(Opus)
 X00677,2,탈피공격기술 부여,on_enchant,슬롯 유닛이 야수,,slot_unit,grant_skill,skill=탈피공격,n_turns:1,high,인첸트1210(Opus)
 X00678,1,특정 마법 카드를 슬롯 유닛 무소울만큼 슬롯유닛 다음 위치에 소환,on_enchant,"슬롯 유닛이 엘프; 이름수 홀수=통나무함정, 짝수=함정",,next_ally_field_unit,create_card,card=이름수별 함정 마법;count=슬롯 무소울 수,instant,high,인첸트1210(Opus)
 X00679,1,뉴트리엘로 교체,on_enchant,슬롯 유닛이 아이템 장착,,slot_unit,transform_card,card=뉴트리엘,instant,high,인첸트1210(Opus)
