@@ -260,3 +260,5 @@ X08999,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획�
 X09000,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X09001,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X09002,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08956,1,적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,적 소각장 맨 위 카드가 1레벨 유닛,,next_ally_field_unit,create_card,적 소각장 맨 위 1레벨 유닛을 아군 필드 다음 위치에 소환,instant,medium,누락된 소환 효과
+X08973,1,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다.,on_summon,,,self,apply_status,하급 에카마엘 상태,n_turns:1,high,누락된 소환 효과
