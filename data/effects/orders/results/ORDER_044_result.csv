@@ -259,3 +259,13 @@ X09105,1,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤�
 X09105,1,자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,,,self,remove_ability,태풍의눈 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
 X09106,1,초자연화 : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고,on_defend,,,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,6차 강화·혼박의사슬·방어 효과
 X09106,1,자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,,,self,remove_ability,초자연화 방어기술 삭제,permanent,high,6차 강화·혼박의사슬·방어 효과
+X09003,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09004,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09005,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09006,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09007,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09008,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
+X09046,1,아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,enemy_empty_slot,create_card,적 핸드 빈공간에 스윗드러밍 마법 생성,instant,medium,누락된 획득처·후속 효과
+X09086,1,소환시 소울의주인이 해제되며,on_summon,,,self,remove_status,소울의주인 상태 해제,instant,high,누락된 획득처·후속 효과
+X09086,1,"적 핸드 유닛 1,2도 소각한다.",on_destroy,,,enemy_hand_all,destroy,"적 핸드 유닛 1,2 소각",instant,medium,누락된 획득처·후속 효과
+X09102,1,유닛간 상성으로 인한 상태와 유닛/아이템 상성은 사라지지 않습니다.,passive,,,game,none,상성으로 인한 상태·유닛/아이템 상성은 유지,while_on_field,high,누락된 획득처·후속 효과
