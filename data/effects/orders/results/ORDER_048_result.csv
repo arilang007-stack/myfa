@@ -60,10 +60,9 @@ X00094,1,공격턴 사용시 자신에게 어택서포트 공격기술을,activa
 X00094,2,방어턴 사용시 자신에게 디펜스서포트 방어기술을 부여한다,activated,방어턴 사용,,self,grant_skill,디펜스서포트 방어기술,n_turns:1,medium,
 X00094,3,자신과 동일한 속성의 아군 필드유닛 전체와 아군 핸드유닛1의 AP를 1 증가시킨다,on_attack,AP 1 이상,,all_allies,modify_stats,같은 속성 필드 전체 AP+1; 핸드 유닛1 AP+1,n_turns:1,medium,
 X00094,4,자신과 동일한 속성의 아군 필드 유닛 전체와 아군 핸드 유닛 1의 HP를 1 증가시킨다,on_defend,,,all_allies,modify_stats,같은 속성 필드 전체 HP+1; 핸드 유닛1 HP+1,n_turns:1,medium,
-X00106,1,"유닛 1,2에게 각각 방체 단 / 계별 데미지를 주고",activated,,,enemy_field_unit_1,deal_damage,적 필드 마법1 이름 수만큼 방체 단계별 피해,instant,medium,
-X00106,2,"유닛 1,2에게 각각 방체 단 / 계별 데미지를 주고",activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지,instant,medium,유닛 1
-X00106,3,각각 방체 단 / 계별 데미지를 주고,activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지,instant,medium,유닛 2
-X00106,4,해당 지형 수의 차이만큼 적 백필 / 드 해당지형을 파괴한다.(최대 2),activated,적 백필드 동일 조건 지형 수가 더 많음,,enemy_backfield_terrain,destroy,지형 수 차이만큼 해당 지형 파괴; 최대 2,instant,medium,조건 비교 복합
+X00106,1,적 필드 마법 1의 이름 수만큼 적,activated,,,enemy_field_unit_1,deal_damage,마법1 이름 수만큼 방체 단계별 피해,instant,medium,유닛 1
+X00106,2,"필드 유닛 1,2에게 각각 방체 단 / 계별 데미지를 주고,",activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지,instant,medium,유닛 2
+X00106,3,해당 지형 수의 차이만큼 적 백필 / 드 해당지형을 파괴한다.(최대 2),activated,적 백필드 동일 조건 지형 수가 더 많음,,enemy_backfield_terrain,destroy,지형 수 차이만큼 해당 지형 파괴; 최대 2,instant,medium,조건 비교 복합
 X00113,1,"적 1파괴시, 아군 필드 유닛 전체 보유 무소울 1이 자신속성 유소울로 영구변경",on_kill,,,all_allies,convert_soul,각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경,permanent,medium,
 X00113,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,무소울1+유소울1,while_on_field,medium,
 X00124,1,자신의 유지비1을 영구히 자신의 속성 유소울로 변경하여,on_destroy,유지비>=1,,self,convert_soul,유지비1을 속성 유소울로 변경,permanent,medium,
