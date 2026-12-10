@@ -19,7 +19,7 @@ X09166,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로
 X09166,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
 X09167,1,"AP 1 이상 공격시, 상대의 DP를 0으로 변경시킨다",on_attack,,,opponent,set_stats,DP=0,this_attack,high,
 X09167,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
-X09168,1,AP 1 이상 공격시 상대 HP에 1 데미지 이상을 주면 반격받지 않는다,on_attack,상대 HP에 1 데미지 이상을 줌,,opponent,no_counterattack,반격 없음,this_attack,medium,조건부
+X09168,1,"AP 1 이상 공격시, 상대 HP에 1 데미지 이상을 주면 반격받지 않는다",on_attack,상대 HP에 1 데미지 이상을 줌,,opponent,no_counterattack,반격 없음,this_attack,medium,조건부
 X09168,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
 X09179,1,AP 1 이상으로 공격시 상대의 AP-2,on_attack,,,opponent,modify_stats,AP-2,this_attack,high,
 X09179,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
