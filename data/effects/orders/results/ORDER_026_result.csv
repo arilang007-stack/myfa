@@ -21,24 +21,24 @@ X06053,1,"이름에 ""죽음""이 포함된 아군 백필 / 드 지형1,2를 ""�
 X06053,2,적 필드 유닛1에게 턴의 일의자리만큼 공방체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지=현재 턴 일의자리,instant,medium,턴 숫자
 X06053,3,공방체 단계별 데미지. 적 파괴시 / 아군 필드 다음 위치에 스컬스웜1,activated,적 필드 유닛1 파괴됨,,next_ally_field_unit,create_card,스컬스웜 1,instant,high,다음 위치
 X06053,4,광폭화 상태를 무한턴 부여하여 소환,activated,적 필드 유닛1 파괴되지 않음,,next_ally_field_unit,create_card,스컬스웜 1; 광폭화 persistent,instant,medium,다음 위치
-X06053,5,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
+X06053,5,◇ 디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06054,1,적 필드 카드1 파괴,activated,아군 필드 불속성 유닛1 이름 수=적 필드 카드1 이름 수,,slot_card,destroy,적 필드 카드1,instant,high,
 X06054,2,이름수 / 와 적 필드,activated,두 이름 수가 다름,,enemy_field_unit_1,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,이름 수 산식
 X06054,3,적 필,activated,두 이름 수가 다름,,enemy_field_unit_2,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,
-X06054,4,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
+X06054,4,◇ 디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06055,1,적 필드 맨뒤 유닛1부터 방체 단계별 데미지,activated,,,last_enemy_field_unit,deal_damage,방체 단계별 데미지=아군 필드 물속성 유닛1 이름 수+적 핸드 카드1 이름 수; 대상 수=아군 필드 빈공간 수,instant,medium,수량 및 대상 산식
-X06055,2,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
+X06055,2,◇ 디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06056,1,"빈공간수 절반(올림) / 만큼 아군 필드 빈공간에 차례대 / 로 ""휨머슈룸맨"" 소환. 소환",activated,아군 백필드 빈공간 존재,,ally_empty_slot,create_card,휨머슈룸맨 수=아군 백필드 빈공간 수÷2 올림,instant,medium,빈공간 순서
 X06056,2,아군 소각장 머슈룸 종족 유닛을 적 필드 빈공간 수만큼 소각,activated,소환 유닛 수≤2; 아군 소각장 머슈룸 유닛 충분,,ally_discard_pile,destroy,머슈룸 종족 유닛 수=적 필드 빈공간 수,instant,medium,소각 수
 X06056,3,"소환된 휨머슈룸맨에 / 게 ""거대말벌침",activated,소환 유닛 수≤2,,equipped_unit,equip_card,거대말벌침,while_equipped,high,
-X06056,4,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
+X06056,4,◇ 디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06057,1,"적 필드 맨앞, 맨뒤 유닛에게 각각 방체 단계별 데미지",activated,아군 백필드 금속속성 지형 존재,,last_enemy_field_unit,deal_damage,방체 단계별 데미지=금속속성 지형1 이름 수×이름부족수,instant,medium,맨앞·맨뒤 각각
 X06057,2,"아군 백필 / 드에 위치한 LP=1이상 금속속성 / 지형1을 ""가려진하늘""로 교체",activated,아군 백필드 LP≥1 금속속성 지형 존재,,ally_backfield_terrain,transform_card,가려진하늘,instant,high,
-X06057,3,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
+X06057,3,◇ 디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06059,1,"적 필드 유닛 1,2,3의 AP/HP를 / 각각 자신의 HP -",activated,대상 HP≥레벨,,enemy_field_unit_1,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
 X06059,2,자신의 레벨,activated,대상 HP≥레벨,,enemy_field_unit_2,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
 X06059,3,자신의 레벨 / 만큼,activated,대상 HP≥레벨,,enemy_field_unit_3,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
-X06059,4,디스히어로 카드,activated,대상 HP≥레벨,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,medium,HP가 레벨보다 낮으면 효과 없음
+X06059,4,◇ 디스히어로 카드,activated,대상 HP≥레벨,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,medium,HP가 레벨보다 낮으면 효과 없음
 X06060,1,아군 필드 다음위치에 랜덤마법1 소환,activated,아군 백필드 생성유소울이 없거나 LP≥2 듀얼지형 존재,,next_ally_field_unit,create_card,랜덤마법1; 적 백필드 지형 속성별 대응 마법,instant,medium,다음 위치
 X06060,2,군 핸드에 위치한 유닛 제외 카드 / 를 모두,activated,발동후 소환된 마법과 적 백필드 지형1 속성이 일치,,ally_hand_all,discard_card,유닛 제외 카드 전체,instant,high,
 X06061,1,"아이템 존재시, 적 필드 아이템을 / 장착하지 않은 최고 유지비 보유 / 유닛1의 기호를",activated,아군 핸드 또는 필드에 저주과 아이템 존재; 적 필드 아이템 미장착 유닛 중 최고 유지비,,enemy_field_unit_1,remove_symbol,모든 기호,instant,medium,최고 유지비 선택
