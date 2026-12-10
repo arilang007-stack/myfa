@@ -313,3 +313,7 @@ X08907,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획�
 X08908,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08910,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08911,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08902,1,변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.,on_attack,AP 1 이상 공격 후 변경된 속성과 동일한 속성의 적 핸드 카드 존재,,enemy_hand_card_one,destroy,변경된 속성과 동일 속성인 적 핸드 카드 1 파괴,instant,medium,누락된 후속 효과 추가
+X08888,1,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,modify_stats,"AP ▲3, DP=1, HP 2xC3",while_on_field,medium,누락된 후속 효과 추가
+X08834,1,"증거자료 : ○, 0 / 0 / 0.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP+0",while_equipped,high,누락된 후속 효과 추가
+X08846,1,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간이 있음",,enemy_field_unit_1,move_card,원본 카드로 적 핸드 빈공간 이동,instant,medium,누락된 후속 효과 추가
