@@ -2064,7 +2064,7 @@ X01035,1,파괴,on_enchant,슬롯 금속 마법,,slot_card,destroy,,instant,high
 X01035,2,"휴대용대포 카드를 장착한 놓민 유닛 1,2를 아군 필드 다음 위치에 소환",on_enchant,,,next_ally_field_unit,create_card,card=농민(휴대용대포 장착);count=2,instant,high,인첸트1210(Opus)
 X01035,3,아군 백필드금속 지형 1을 메마른대지 지형으로 교체,on_enchant,,,ally_backfield_terrain,transform_card,card=메마른대지;pick=금속 지형1,instant,high,인첸트1210(Opus)
 X01036,1,슬롯 유닛에게 장거리 기술 부여,on_enchant,,,slot_unit,grant_skill,skill=장거리공격,n_turns:1,high,인첸트1210(Opus)
-X01036,2,맨 뒤 유닛에게 HP 데미지,on_enchant,값=아군·적군 장거리 보유 유닛 레벨합,,last_enemy_field_unit,deal_damage,hp=장거리 유닛 레벨합,instant,medium,맨 뒤 = 적 필드 맨 뒤로 해석; 인첸트1210(Opus)
+X01036,2,맨 뒤 유닛에게 HP 데미지,on_enchant,값=아군·적군 장거리 보유 유닛 레벨합,,last_enemy_field_unit,deal_damage,hp=장거리 유닛 레벨합,instant,high,사용자확인: 적 필드 맨 뒤; 인첸트1210(Opus)
 X01037,1,"메마른대지 지형 수만큼 AP감소, 절반(올림)만큼 DP감소",on_enchant,슬롯 유닛; 이름수가 같은 적 필드 유닛,,all_enemies,modify_stats,ap=-메마른대지 수;dp=-ceil(수/2),n_turns:1,high,인첸트1210(Opus)
 X01038,1,행동불능,on_enchant,슬롯 야수 유닛,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X01038,2,아군 적군 LP 증가. (최대3),on_enchant,,,own_player,modify_lp,"lp=+min(슬롯 대지 소울,3)",instant,high,인첸트1210(Opus)
