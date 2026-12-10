@@ -49,201 +49,201 @@ X09177,1,"반격각인 : AP 4 이상 공격시, 자신의 방어력을 4로 변�
 X09178,1,히트웨이브 : AP1 이상 공격시 적 필드 최저레벨 유닛 1에게 스턴상태를 1턴간 부여.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
 X09192,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
 X09199,1,심심한마왕 : AP1 이상 공격시 아군 필드에 아기해골전사가 없으면 아군 필드 빈공간에 하급강화 상태가 1턴 부여된 아기해골전사 소환.,on_attack,"AP 1 이상 공격, 아군 필드에 아기해골전사가 없음, 필드 빈공간 있음",,ally_empty_slot,create_card,하급강화 상태 1턴 부여된 아기해골전사 소환,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
-X09107,1,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,,,ally_hand_unit_one,equip_card,투석기 장착,while_equipped,medium,공통 상태·보조 효과
-X09107,1,"투석기(관통공격,+4/=1/=8)",on_equip,,,equipped_unit,grant_skill,관통공격,while_equipped,high,공통 상태·보조 효과
-X09107,1,"투석기(관통공격,+4/=1/=8)",on_equip,,,equipped_unit,modify_stats,"AP+4, DP=1, HP=8",while_equipped,medium,공통 상태·보조 효과
-X09107,1,자신의 방어기술(공성지원)을 영구히 삭제한다.,on_defend,,,self,remove_ability,공성지원 방어기술 삭제,permanent,high,공통 상태·보조 효과
-X09108,1,자신의 방어기술(대지강타)를 영구히 삭제한 뒤,on_defend,,,self,remove_ability,대지강타 방어기술 삭제,permanent,high,공통 상태·보조 효과
-X09108,1,소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고,on_defend,소각한 카드 이름 수 홀수,,enemy_backfield_terrain,destroy,적 백필드 최고 LP 지형 1 파괴,instant,medium,공통 상태·보조 효과
-X09108,1,소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.,on_defend,소각한 카드 이름 수 짝수,,ally_backfield_terrain,other,아군 백필드 지형 생성 소울+1,permanent,medium,공통 상태·보조 효과
-X09109,1,자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후,on_defend,,,all_allies,modify_stats,자신 제외 아군 핸드·필드 공체+1,permanent,medium,공통 상태·보조 효과
-X09109,1,자신의 방어기술(인연의끈)을 삭제한다.,on_defend,,,self,remove_ability,인연의끈 방어기술 삭제,instant,high,공통 상태·보조 효과
-X09107,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
-X09108,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
-X09109,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
-X09107,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
-X09107,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
-X09108,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
-X09108,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
-X09109,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
-X09109,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
-X09110,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""켄드제압"" 상태를 자신에게 3턴간 부여합니다.",on_summon,,,self,apply_status,켄드제압 상태,n_turns:3,high,공통 상태·보조 효과
-X09110,1,"켄드제압 : 소울코스트 시 아군 핸드 유닛, 아이템, 마법 카드 전체의 레벨을 1감소시킨다.(최소 2레벨, 무소울부터 감소).",on_soul_cost,,,ally_hand_all,modify_level,"아군 핸드 유닛·아이템·마법 레벨-1, 최소 2레벨",n_turns:3,medium,공통 상태·보조 효과
-X09111,1,"▶ 해당 유닛은 핸드에서 필드로 소환될 때 ""산타매직"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,산타매직 상태,instant,high,공통 상태·보조 효과
-X09111,1,"★ 산타매직 상태 : 상태 해제시 아군 필드 빈공간에 ""산타의방문""마법을 소환한다.",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,산타의방문 마법 소환,instant,high,공통 상태·보조 효과
-X09111,1,"- 산타의방문: ○○, 공방턴,적필드 킬수 없는 유닛은 성탄절 선물 장착, 적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.",on_summon,공격턴 또는 방어턴,,enemy_field_unit_1,equip_card,킬 수 없는 적 유닛에게 성탄절선물 장착,while_equipped,medium,공통 상태·보조 효과
-X09111,1,적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.,on_summon,공격턴 또는 방어턴,,next_ally_field_unit,create_card,적 킬 수 있는 유닛 수만큼 마법눈덩이 소환,instant,medium,공통 상태·보조 효과
-X09112,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
-X09112,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
-X09115,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
-X09115,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
-X09116,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
-X09116,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
-X09119,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""변신술"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,변신술 상태,instant,high,공통 상태·보조 효과
-X09119,1,"변신술 : 상태 해제시 자신을 적 필드 맨 뒤 유닛 1과 동일한 유닛으로 변경(아이템, 상태, 킬 수 모두 포함).",on_status_end,,,self,transform_card,적 필드 맨 뒤 유닛과 동일하게 변경 (아이템·상태·킬 수 포함),instant,medium,공통 상태·보조 효과
-X09120,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09120,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09120,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09120,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09121,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09121,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09121,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09121,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09122,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09122,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09122,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09122,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09123,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09123,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09123,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09123,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09124,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09124,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09124,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09124,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09125,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09125,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09125,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09125,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09126,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
-X09126,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
-X09126,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
-X09126,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
-X09134,1,해당 유닛은 필드 소환시 상실의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,상실의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 스니치 유닛 수,,self,modify_stats,스니치 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 터스트 유닛 수,,self,modify_stats,터스트 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 게프 유닛 수,,self,modify_stats,게프 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09135,1,해당 유닛은 필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,폭염의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 팔리시 유닛 수,,self,modify_stats,팔리시 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 베니아 유닛 수,,self,modify_stats,베니아 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 디컨 유닛 수,,self,modify_stats,디컨 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09136,1,해당 유닛은 필드 소환시 북극의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,북극의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트윈폴 유닛 수,,self,modify_stats,트윈폴 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴락 유닛 수,,self,modify_stats,폴락 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴칸 유닛 수,,self,modify_stats,폴칸 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09137,1,해당 유닛은 필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,작은자의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 닉키 유닛 수,,self,modify_stats,닉키 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 히트브로 유닛 수,,self,modify_stats,히트브로 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 프린 유닛 수,,self,modify_stats,프린 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09138,1,해당 유닛은 필드 소환시 기갑의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,기갑의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 엉클빅 유닛 수,,self,modify_stats,엉클빅 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 레이어 유닛 수,,self,modify_stats,레이어 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 퍼렌 유닛 수,,self,modify_stats,퍼렌 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09139,1,해당 유닛은 필드 소환시 지저의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,지저의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 슬린 유닛 수,,self,modify_stats,슬린 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 드레일 유닛 수,,self,modify_stats,드레일 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트론 유닛 수,,self,modify_stats,트론 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09140,1,해당 유닛은 필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,뇌광의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
-X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 버마 유닛 수,,self,modify_stats,버마 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 네퍼 유닛 수,,self,modify_stats,네퍼 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 티아 유닛 수,,self,modify_stats,티아 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
-X09141,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09142,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09143,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09144,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09145,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09146,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09147,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
-X09148,1,"★ 매직체인지 : 적 1 파괴시, 적 백필드에 매직랜드가 존재하면 매직랜드 1을 파괴하고, 매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다..",on_kill,적 백필드에 매직랜드가 없음,,own_player,generate_soul,아군 다음 턴 생성 무소울+1,instant,high,유대·룬워드·카로넬 상태 효과
-X09148,1,"수호의문장 : 방어시, 상대의 레벨이 자신레벨 미만이면 일반공격으로 변경하고, 능력을 영구히 제거한 후 공격을 받는다.",on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,replace_skill,일반공격으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
-X09148,1,능력을 영구히 제거한 후 공격을 받는다.,on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,remove_ability,능력 제거,permanent,medium,유대·룬워드·카로넬 상태 효과
-X09148,1,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,유대·룬워드·카로넬 상태 효과
-X09148,1,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
-X09148,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""소울그리드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,소울그리드 상태,instant,high,유대·룬워드·카로넬 상태 효과
-X09148,1,소울그리드 : 상태 해제시 해당 유닛의 유지비 이하의 레벨인 아군 핸드 슬롯 1의 유닛1을 아군 필드 빈공간에 이동시킨다.,on_status_end,"아군 핸드 슬롯 1 유닛 레벨이 해당 유닛 유지비 이하, 아군 필드 빈공간",,ally_hand_unit_one,move_card,아군 필드 빈공간으로 이동,instant,medium,유대·룬워드·카로넬 상태 효과
-X09153,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09153,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09153,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09154,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09154,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09154,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09155,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09155,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09155,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09156,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09156,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09156,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09157,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09157,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09157,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09158,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09158,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09158,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09159,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09159,1,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
-X09159,1,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
-X09169,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09169,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09169,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09169,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09170,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09170,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09170,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09170,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09171,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09171,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09171,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09171,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09172,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09172,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09172,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09172,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09173,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09173,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09173,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09173,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09174,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09174,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09174,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09174,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09175,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09175,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09176,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09176,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09176,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09176,1,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
-X09177,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
-X09177,1,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09177,1,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
-X09169,1,자신과 상대의 이름수 차이로 추가 데미지,on_attack,"AP 4 이상 공격, 자신과 상대 이름 수가 다름",,enemy_field_unit_1,add_bonus_damage,자신과 상대 이름 수 차이만큼 추가 데미지,this_attack,medium,카오스스카이·영혼각인·상태 효과
-X09171,1,하향기호가 있는 적군 유닛의 AP를 2감소 시킨다.,on_attack,"AP 4 이상 공격, 하향기호(▼)가 있는 적 유닛",,enemy_field_unit_1,modify_stats,AP-2,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09172,1,상대 유닛의 상태를 영구히 제거한다.,on_attack,AP 4 이상 공격,,enemy_field_unit_1,remove_status,상대 유닛 상태 제거,permanent,high,카오스스카이·영혼각인·상태 효과
-X09173,1,턴의 1의자리가 5이상이면 턴의 1의 자리 수 절반(내림)만큼 상대에게 추가 데미지.,on_attack,"AP 4 이상 공격, 턴 1의 자리가 5 이상",,enemy_field_unit_1,add_bonus_damage,턴 1의 자리 수 절반(내림)만큼 추가 데미지,this_attack,medium,카오스스카이·영혼각인·상태 효과
-X09174,1,"리벤지(자신 파괴시, 상대 유닛이 자신의 레벨 이하이면 함께 파괴)",on_destroy,자신을 파괴한 상대 유닛 레벨이 자신 레벨 이하,,enemy_field_unit_1,destroy,자신을 파괴한 상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"낙뢰상태(상태턴수 X3만큼 AP증가 ,상태턴수 X1만큼 HP 증가. 상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여)",on_status_start,,,self,modify_stats,"상태 턴 수×3만큼 AP, 상태 턴 수만큼 HP 증가",n_turns:1,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,,,self,modify_stats,AP/DP/HP-1,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,,,self,grant_skill,일반공격기술,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09175,1,"적필드 맨 뒤 유닛1에게 감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)를 1턴간 부여한다.",on_attack,AP 4 이상 공격,,last_enemy_field_unit,apply_status,감전 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09175,1,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,,,self,grant_skill,일반공격기술,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
-X09175,1,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,,,self,modify_stats,DP/HP를 상태 지속 턴 수만큼 감소,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
-X09176,1,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,change_affiliation,종족·소속을 없음으로 변경,permanent,medium,카오스스카이·영혼각인·상태 효과
-X09176,1,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,modify_stats,AP/DP-1,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
-X09177,1,자신의 공격기술을 실드어택으로 변경한다.,on_attack,AP 4 이상 공격,,self,replace_skill,실드어택으로 변경,permanent,high,카오스스카이·영혼각인·상태 효과
-X09177,1,초월각인 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면 상대 유닛을 파괴하고 자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
-X09177,1,자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,,self,replace_skill,일반 방어로 변경,permanent,high,카오스스카이·영혼각인·상태 효과
-X09178,1,"대진파 : 상태해제시, 적 필드 최고레벨 유닛 1에게 스턴 상태를 1턴간 부여한다.",on_status_end,,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09178,1,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,modify_stats,"AP-2, DP-1, HP-2",n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09178,1,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,grant_skill,혼란공격기술,n_turns:1,high,카오스스카이·영혼각인·상태 효과
-X09192,1,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다.",on_summon,,,self,apply_status,"열사 상태 1턴, 휴식 상태 2턴",n_turns:2,medium,상태·소환·추가 능력
-X09192,1,열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,,,self,convert_soul,자신 유소울 1을 유지비로 변경,instant,medium,상태·소환·추가 능력
-X09192,1,휴식상태 : HP+2.,on_status_start,,,self,modify_stats,HP+2,n_turns:2,high,상태·소환·추가 능력
-X09199,1,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""유년의기억"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,유년의기억 상태,instant,high,상태·소환·추가 능력
-X09199,1,"유년의기억 : 상태해제시, 적 필드 최고레벨 유닛 전체가 보유한 기술,섀도우를 영구삭제",on_status_end,,,all_enemies,remove_ability,적 필드 최고레벨 유닛 전체 기술·섀도우 삭제,permanent,medium,상태·소환·추가 능력
-X09199,1,"각 유닛 삭제된 기술, 섀도우 수만큼 각각 공체 영구감소.",on_status_end,적 필드 최고레벨 유닛,,all_enemies,modify_stats,삭제된 기술·섀도우 수만큼 AP/HP 감소,permanent,medium,상태·소환·추가 능력
-X09199,1,섀도우쉬프트 : ○○ - 자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_race,아군 핸드 유닛 1의 종족으로 변경,permanent,medium,상태·소환·추가 능력
-X09199,1,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,아군 핸드 유닛 1의 소속으로 변경,permanent,medium,상태·소환·추가 능력
-X09199,1,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,modify_stats,AP/HP+1,permanent,high,상태·소환·추가 능력
-X09107,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09108,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09109,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09153,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09154,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09155,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09156,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09157,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09158,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09159,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09178,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09111,1,적필드 킬수 없는 유닛은 성탄절 선물 장착,on_summon,적 필드 유닛 킬 수 없음,,all_enemies,equip_card,성탄절선물 장착,while_equipped,medium,상태·소환·추가 능력
+X09107,2,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,,,ally_hand_unit_one,equip_card,투석기 장착,while_equipped,medium,공통 상태·보조 효과
+X09107,3,"투석기(관통공격,+4/=1/=8)",on_equip,,,equipped_unit,grant_skill,관통공격,while_equipped,high,공통 상태·보조 효과
+X09107,4,"투석기(관통공격,+4/=1/=8)",on_equip,,,equipped_unit,modify_stats,"AP+4, DP=1, HP=8",while_equipped,medium,공통 상태·보조 효과
+X09107,5,자신의 방어기술(공성지원)을 영구히 삭제한다.,on_defend,,,self,remove_ability,공성지원 방어기술 삭제,permanent,high,공통 상태·보조 효과
+X09108,2,자신의 방어기술(대지강타)를 영구히 삭제한 뒤,on_defend,,,self,remove_ability,대지강타 방어기술 삭제,permanent,high,공통 상태·보조 효과
+X09108,3,소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고,on_defend,소각한 카드 이름 수 홀수,,enemy_backfield_terrain,destroy,적 백필드 최고 LP 지형 1 파괴,instant,medium,공통 상태·보조 효과
+X09108,4,소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.,on_defend,소각한 카드 이름 수 짝수,,ally_backfield_terrain,other,아군 백필드 지형 생성 소울+1,permanent,medium,공통 상태·보조 효과
+X09109,2,자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후,on_defend,,,all_allies,modify_stats,자신 제외 아군 핸드·필드 공체+1,permanent,medium,공통 상태·보조 효과
+X09109,3,자신의 방어기술(인연의끈)을 삭제한다.,on_defend,,,self,remove_ability,인연의끈 방어기술 삭제,instant,high,공통 상태·보조 효과
+X09107,6,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09108,5,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09109,4,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09107,7,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09107,8,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09108,6,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09108,7,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09109,5,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09109,6,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09110,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""켄드제압"" 상태를 자신에게 3턴간 부여합니다.",on_summon,,,self,apply_status,켄드제압 상태,n_turns:3,high,공통 상태·보조 효과
+X09110,3,"켄드제압 : 소울코스트 시 아군 핸드 유닛, 아이템, 마법 카드 전체의 레벨을 1감소시킨다.(최소 2레벨, 무소울부터 감소).",on_soul_cost,,,ally_hand_all,modify_level,"아군 핸드 유닛·아이템·마법 레벨-1, 최소 2레벨",n_turns:3,medium,공통 상태·보조 효과
+X09111,2,"▶ 해당 유닛은 핸드에서 필드로 소환될 때 ""산타매직"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,산타매직 상태,instant,high,공통 상태·보조 효과
+X09111,3,"★ 산타매직 상태 : 상태 해제시 아군 필드 빈공간에 ""산타의방문""마법을 소환한다.",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,산타의방문 마법 소환,instant,high,공통 상태·보조 효과
+X09111,4,"- 산타의방문: ○○, 공방턴,적필드 킬수 없는 유닛은 성탄절 선물 장착, 적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.",on_summon,공격턴 또는 방어턴,,enemy_field_unit_1,equip_card,킬 수 없는 적 유닛에게 성탄절선물 장착,while_equipped,medium,공통 상태·보조 효과
+X09111,5,적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.,on_summon,공격턴 또는 방어턴,,next_ally_field_unit,create_card,적 킬 수 있는 유닛 수만큼 마법눈덩이 소환,instant,medium,공통 상태·보조 효과
+X09112,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09112,3,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09115,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09115,3,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09116,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09116,3,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09119,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""변신술"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,변신술 상태,instant,high,공통 상태·보조 효과
+X09119,3,"변신술 : 상태 해제시 자신을 적 필드 맨 뒤 유닛 1과 동일한 유닛으로 변경(아이템, 상태, 킬 수 모두 포함).",on_status_end,,,self,transform_card,적 필드 맨 뒤 유닛과 동일하게 변경 (아이템·상태·킬 수 포함),instant,medium,공통 상태·보조 효과
+X09120,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09120,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09120,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09120,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09121,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09121,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09121,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09121,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09122,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09122,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09122,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09122,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09123,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09123,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09123,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09123,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09124,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09124,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09124,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09124,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09125,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09125,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09125,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09125,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09126,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09126,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09126,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09126,5,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09134,2,해당 유닛은 필드 소환시 상실의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,상실의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09134,3,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 스니치 유닛 수,,self,modify_stats,스니치 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09134,4,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 터스트 유닛 수,,self,modify_stats,터스트 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09134,5,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 게프 유닛 수,,self,modify_stats,게프 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,2,해당 유닛은 필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,폭염의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09135,3,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 팔리시 유닛 수,,self,modify_stats,팔리시 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,4,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 베니아 유닛 수,,self,modify_stats,베니아 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,5,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 디컨 유닛 수,,self,modify_stats,디컨 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,2,해당 유닛은 필드 소환시 북극의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,북극의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09136,3,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트윈폴 유닛 수,,self,modify_stats,트윈폴 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,4,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴락 유닛 수,,self,modify_stats,폴락 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,5,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴칸 유닛 수,,self,modify_stats,폴칸 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,2,해당 유닛은 필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,작은자의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09137,3,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 닉키 유닛 수,,self,modify_stats,닉키 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,4,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 히트브로 유닛 수,,self,modify_stats,히트브로 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,5,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 프린 유닛 수,,self,modify_stats,프린 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,2,해당 유닛은 필드 소환시 기갑의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,기갑의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09138,3,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 엉클빅 유닛 수,,self,modify_stats,엉클빅 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,4,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 레이어 유닛 수,,self,modify_stats,레이어 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,5,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 퍼렌 유닛 수,,self,modify_stats,퍼렌 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,2,해당 유닛은 필드 소환시 지저의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,지저의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09139,3,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 슬린 유닛 수,,self,modify_stats,슬린 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,4,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 드레일 유닛 수,,self,modify_stats,드레일 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,5,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트론 유닛 수,,self,modify_stats,트론 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,2,해당 유닛은 필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,뇌광의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09140,3,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 버마 유닛 수,,self,modify_stats,버마 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,4,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 네퍼 유닛 수,,self,modify_stats,네퍼 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,5,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 티아 유닛 수,,self,modify_stats,티아 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09141,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09142,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09143,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09144,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09145,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09146,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09147,2,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09148,2,"★ 매직체인지 : 적 1 파괴시, 적 백필드에 매직랜드가 존재하면 매직랜드 1을 파괴하고, 매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다..",on_kill,적 백필드에 매직랜드가 없음,,own_player,generate_soul,아군 다음 턴 생성 무소울+1,instant,high,유대·룬워드·카로넬 상태 효과
+X09148,3,"수호의문장 : 방어시, 상대의 레벨이 자신레벨 미만이면 일반공격으로 변경하고, 능력을 영구히 제거한 후 공격을 받는다.",on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,replace_skill,일반공격으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,4,능력을 영구히 제거한 후 공격을 받는다.,on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,remove_ability,능력 제거,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,5,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,유대·룬워드·카로넬 상태 효과
+X09148,6,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,7,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""소울그리드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,소울그리드 상태,instant,high,유대·룬워드·카로넬 상태 효과
+X09148,8,소울그리드 : 상태 해제시 해당 유닛의 유지비 이하의 레벨인 아군 핸드 슬롯 1의 유닛1을 아군 필드 빈공간에 이동시킨다.,on_status_end,"아군 핸드 슬롯 1 유닛 레벨이 해당 유닛 유지비 이하, 아군 필드 빈공간",,ally_hand_unit_one,move_card,아군 필드 빈공간으로 이동,instant,medium,유대·룬워드·카로넬 상태 효과
+X09153,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09153,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09153,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09154,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09154,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09154,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09155,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09155,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09155,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09156,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09156,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09156,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09157,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09157,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09157,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09158,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09158,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09158,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09159,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""카오스스카이"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,카오스스카이 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09159,3,"카오스스카이 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성 하는 경우, 상태 해제시 아군 필드 빈공간에 ""시스카이""마법을 소환한다.",on_status_end,"아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성, 아군 필드 빈공간",,ally_empty_slot,create_card,시스카이 마법 소환,instant,medium,카오스스카이·영혼각인·상태 효과
+X09159,4,"★ 시스카이○○○, 공격턴 : 적군핸드 마법 전체는 각 속성의 기본형 마법으로 교체된다.",on_summon,공격턴,,enemy_hand_all,transform_card,적 핸드 마법 전체를 각 속성 기본형 마법으로 교체,instant,medium,카오스스카이·영혼각인·상태 효과
+X09169,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09169,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09169,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09169,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09170,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09170,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09170,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09170,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09171,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09171,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09171,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09171,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09172,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09172,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09172,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09172,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09173,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09173,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09173,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09173,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09174,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09174,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09174,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09174,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09175,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09175,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09175,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09175,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09176,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09176,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09176,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09176,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,modify_stats,"가장 높은 AP/DP/HP를 3 감소 (동률 AP→DP→HP, HP 최소 1)",permanent,medium,카오스스카이·영혼각인·상태 효과
+X09177,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,,self,apply_status,영혼지배 상태,instant,high,카오스스카이·영혼각인·상태 효과
+X09177,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,,,all_enemies,apply_status,영혼각인 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09177,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,,enemy_field_unit_1,modify_stats,자신과 대상의 레벨 차이만큼 AP/HP 감소,instant,medium,카오스스카이·영혼각인·상태 효과
+X09169,6,자신과 상대의 이름수 차이로 추가 데미지,on_attack,"AP 4 이상 공격, 자신과 상대 이름 수가 다름",,enemy_field_unit_1,add_bonus_damage,자신과 상대 이름 수 차이만큼 추가 데미지,this_attack,medium,카오스스카이·영혼각인·상태 효과
+X09171,6,하향기호가 있는 적군 유닛의 AP를 2감소 시킨다.,on_attack,"AP 4 이상 공격, 하향기호(▼)가 있는 적 유닛",,enemy_field_unit_1,modify_stats,AP-2,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09172,6,상대 유닛의 상태를 영구히 제거한다.,on_attack,AP 4 이상 공격,,enemy_field_unit_1,remove_status,상대 유닛 상태 제거,permanent,high,카오스스카이·영혼각인·상태 효과
+X09173,6,턴의 1의자리가 5이상이면 턴의 1의 자리 수 절반(내림)만큼 상대에게 추가 데미지.,on_attack,"AP 4 이상 공격, 턴 1의 자리가 5 이상",,enemy_field_unit_1,add_bonus_damage,턴 1의 자리 수 절반(내림)만큼 추가 데미지,this_attack,medium,카오스스카이·영혼각인·상태 효과
+X09174,6,"리벤지(자신 파괴시, 상대 유닛이 자신의 레벨 이하이면 함께 파괴)",on_destroy,자신을 파괴한 상대 유닛 레벨이 자신 레벨 이하,,enemy_field_unit_1,destroy,자신을 파괴한 상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
+X09175,6,"낙뢰상태(상태턴수 X3만큼 AP증가 ,상태턴수 X1만큼 HP 증가. 상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여)",on_status_start,,,self,modify_stats,"상태 턴 수×3만큼 AP, 상태 턴 수만큼 HP 증가",n_turns:1,medium,카오스스카이·영혼각인·상태 효과
+X09175,7,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,,,self,modify_stats,AP/DP/HP-1,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
+X09175,8,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,,,self,grant_skill,일반공격기술,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09175,9,"적필드 맨 뒤 유닛1에게 감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)를 1턴간 부여한다.",on_attack,AP 4 이상 공격,,last_enemy_field_unit,apply_status,감전 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09175,10,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,,,self,grant_skill,일반공격기술,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
+X09175,11,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,,,self,modify_stats,DP/HP를 상태 지속 턴 수만큼 감소,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
+X09176,6,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,change_affiliation,종족·소속을 없음으로 변경,permanent,medium,카오스스카이·영혼각인·상태 효과
+X09176,7,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,modify_stats,AP/DP-1,n_turns:1,medium,카오스스카이·영혼각인·상태 효과
+X09177,5,자신의 공격기술을 실드어택으로 변경한다.,on_attack,AP 4 이상 공격,,self,replace_skill,실드어택으로 변경,permanent,high,카오스스카이·영혼각인·상태 효과
+X09177,6,초월각인 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면 상대 유닛을 파괴하고 자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
+X09177,7,자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,,self,replace_skill,일반 방어로 변경,permanent,high,카오스스카이·영혼각인·상태 효과
+X09178,2,"대진파 : 상태해제시, 적 필드 최고레벨 유닛 1에게 스턴 상태를 1턴간 부여한다.",on_status_end,,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09178,3,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,modify_stats,"AP-2, DP-1, HP-2",n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09178,4,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,grant_skill,혼란공격기술,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09192,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다.",on_summon,,,self,apply_status,"열사 상태 1턴, 휴식 상태 2턴",n_turns:2,medium,상태·소환·추가 능력
+X09192,3,열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,,,self,convert_soul,자신 유소울 1을 유지비로 변경,instant,medium,상태·소환·추가 능력
+X09192,4,휴식상태 : HP+2.,on_status_start,,,self,modify_stats,HP+2,n_turns:2,high,상태·소환·추가 능력
+X09199,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""유년의기억"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,,,self,apply_status,유년의기억 상태,instant,high,상태·소환·추가 능력
+X09199,3,"유년의기억 : 상태해제시, 적 필드 최고레벨 유닛 전체가 보유한 기술,섀도우를 영구삭제",on_status_end,,,all_enemies,remove_ability,적 필드 최고레벨 유닛 전체 기술·섀도우 삭제,permanent,medium,상태·소환·추가 능력
+X09199,4,"각 유닛 삭제된 기술, 섀도우 수만큼 각각 공체 영구감소.",on_status_end,적 필드 최고레벨 유닛,,all_enemies,modify_stats,삭제된 기술·섀도우 수만큼 AP/HP 감소,permanent,medium,상태·소환·추가 능력
+X09199,5,섀도우쉬프트 : ○○ - 자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_race,아군 핸드 유닛 1의 종족으로 변경,permanent,medium,상태·소환·추가 능력
+X09199,6,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,아군 핸드 유닛 1의 소속으로 변경,permanent,medium,상태·소환·추가 능력
+X09199,7,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,modify_stats,AP/HP+1,permanent,high,상태·소환·추가 능력
+X09107,9,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09108,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09109,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09153,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09154,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09155,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09156,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09157,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09158,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09159,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09178,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09111,6,적필드 킬수 없는 유닛은 성탄절 선물 장착,on_summon,적 필드 유닛 킬 수 없음,,all_enemies,equip_card,성탄절선물 장착,while_equipped,medium,상태·소환·추가 능력
