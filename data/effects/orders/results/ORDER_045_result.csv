@@ -49,3 +49,63 @@ X09177,1,"반격각인 : AP 4 이상 공격시, 자신의 방어력을 4로 변�
 X09178,1,히트웨이브 : AP1 이상 공격시 적 필드 최저레벨 유닛 1에게 스턴상태를 1턴간 부여.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
 X09192,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
 X09199,1,심심한마왕 : AP1 이상 공격시 아군 필드에 아기해골전사가 없으면 아군 필드 빈공간에 하급강화 상태가 1턴 부여된 아기해골전사 소환.,on_attack,"AP 1 이상 공격, 아군 필드에 아기해골전사가 없음, 필드 빈공간 있음",,ally_empty_slot,create_card,하급강화 상태 1턴 부여된 아기해골전사 소환,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09107,1,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,,,ally_hand_unit_one,equip_card,투석기 장착,while_equipped,medium,공통 상태·보조 효과
+X09107,1,"투석기 : 관통공격, +4/=1/=8",on_equip,,,equipped_unit,grant_skill,관통공격,while_equipped,high,공통 상태·보조 효과
+X09107,1,"투석기 : 관통공격, +4/=1/=8",on_equip,,,equipped_unit,modify_stats,"AP+4, DP=1, HP=8",while_equipped,medium,공통 상태·보조 효과
+X09107,1,자신의 방어기술(공성지원)을 영구히 삭제한다.,on_defend,,,self,remove_ability,공성지원 방어기술 삭제,permanent,high,공통 상태·보조 효과
+X09108,1,자신의 방어기술(대지강타)를 영구히 삭제한 뒤,on_defend,,,self,remove_ability,대지강타 방어기술 삭제,permanent,high,공통 상태·보조 효과
+X09108,1,소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고,on_defend,소각한 카드 이름 수 홀수,,enemy_backfield_terrain,destroy,적 백필드 최고 LP 지형 1 파괴,instant,medium,공통 상태·보조 효과
+X09108,1,소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.,on_defend,소각한 카드 이름 수 짝수,,ally_backfield_terrain,other,아군 백필드 지형 생성 소울+1,permanent,medium,공통 상태·보조 효과
+X09109,1,자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후,on_defend,,,all_allies,modify_stats,자신 제외 아군 핸드·필드 공체+1,permanent,medium,공통 상태·보조 효과
+X09109,1,자신의 방어기술(인연의끈)을 삭제한다.,on_defend,,,self,remove_ability,인연의끈 방어기술 삭제,instant,high,공통 상태·보조 효과
+X09107,1,해당 유닛은 핸드에서 필드로 소환될 때 혼박의사슬 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09108,1,해당 유닛은 핸드에서 필드로 소환될 때 혼박의사슬 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09109,1,해당 유닛은 핸드에서 필드로 소환될 때 혼박의사슬 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,핸드에서 필드로 소환,,self,apply_status,혼박의사슬 상태,instant,high,공통 상태·보조 효과
+X09107,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09107,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09108,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09108,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09109,1,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",,ally_empty_slot,create_card,자신 유소울 수와 같은 레벨의 아군 소각장 유닛 소환,instant,medium,공통 상태·보조 효과
+X09109,1,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",,ally_empty_slot,create_card,자신 유지비와 같은 레벨의 소각장 유닛을 핸드에 소환,instant,medium,공통 상태·보조 효과
+X09110,1,해당 유닛은 핸드에서 필드로 소환될 때 켄드제압 상태를 자신에게 3턴간 부여합니다.,on_summon,,,self,apply_status,켄드제압 상태,n_turns:3,high,공통 상태·보조 효과
+X09110,1,"켄드제압 : 소울코스트 시 아군 핸드 유닛, 아이템, 마법 카드 전체의 레벨을 1감소시킨다.(최소 2레벨, 무소울부터 감소).",on_soul_cost,,,ally_hand_all,modify_level,"아군 핸드 유닛·아이템·마법 레벨-1, 최소 2레벨",n_turns:3,medium,공통 상태·보조 효과
+X09111,1,해당 유닛은 핸드에서 필드로 소환될 때 산타매직 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,산타매직 상태,instant,high,공통 상태·보조 효과
+X09111,1,산타매직 상태 : 상태 해제시 아군 필드 빈공간에 산타의방문 마법을 소환한다.,on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,산타의방문 마법 소환,instant,high,공통 상태·보조 효과
+X09111,1,"산타의방문: ○○, 공방턴, 적필드 킬수 없는 유닛은 성탄절 선물 장착, 적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.",on_summon,공격턴 또는 방어턴,,enemy_field_unit_1,equip_card,킬 수 없는 적 유닛에게 성탄절선물 장착,while_equipped,medium,공통 상태·보조 효과
+X09111,1,적 필드 킬수 있는 유닛수만큼 아군 필드 다음위치에 마법눈덩이 카드 소환.,on_summon,공격턴 또는 방어턴,,next_ally_field_unit,create_card,적 킬 수 있는 유닛 수만큼 마법눈덩이 소환,instant,medium,공통 상태·보조 효과
+X09112,1,해당 유닛은 핸드에서 필드로 소환될 때 마크딜리트 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09112,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09115,1,해당 유닛은 핸드에서 필드로 소환될 때 마크딜리트 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09115,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09116,1,해당 유닛은 핸드에서 필드로 소환될 때 마크딜리트 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,마크딜리트 상태,instant,high,공통 상태·보조 효과
+X09116,1,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,,,all_enemies,remove_symbol,"▼, ★, ▲ 기호 제거",permanent,high,공통 상태·보조 효과
+X09119,1,해당 유닛은 핸드에서 필드로 소환될 때 변신술 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,변신술 상태,instant,high,공통 상태·보조 효과
+X09119,1,"변신술 : 상태 해제시 자신을 적 필드 맨 뒤 유닛 1과 동일한 유닛으로 변경(아이템, 상태, 킬 수 모두 포함).",on_status_end,,,self,transform_card,적 필드 맨 뒤 유닛과 동일하게 변경 (아이템·상태·킬 수 포함),instant,medium,공통 상태·보조 효과
+X09120,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09120,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09120,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09120,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09121,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09121,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09121,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09121,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09122,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09122,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09122,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09122,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09123,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09123,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09123,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09123,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09124,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09124,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09124,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09124,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09125,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09125,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09125,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09125,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09126,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,,self,grant_skill,1차 강화능력,while_on_field,high,공통 상태·보조 효과
+X09126,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
+X09126,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
+X09126,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
