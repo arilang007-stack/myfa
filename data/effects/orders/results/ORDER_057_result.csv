@@ -116,7 +116,7 @@ X08845,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능�
 X08845,2,자신 파괴시 자신 핸드 유닛 1이 파괴시킨 유닛으로 교체된다.(소울은 유지),on_destroy,자신 파괴시,,ally_hand_unit_one,transform_card,파괴시킨 유닛으로 교체; 소울 유지,instant,medium,복합
 X08854,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하 적 파괴시,,self,modify_stats,HP 흡수,instant,medium,흡수량 불명
 X08855,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1.",on_attack,"AP 1 이상, 상대가 야수",,opponent,set_stats,AP=0;DP=0;HP=1,n_turns:1,medium,조건부 복합
-X08858,1,0~1 : 효과없음.,passive,아군 핸드 카드 종류 0~1,,self,none,,,high,
+X08858,1,0~1 : 효과없음.,passive,아군 핸드 카드 종류 0~1,,self,none,,instant,high,
 X08858,2,2~3 : 추가 1데미지.,on_attack,아군 핸드 카드 종류 2~3,,opponent,add_bonus_damage,추가 데미지 +1,this_attack,medium,조건부
 X08858,3,4~5 : 상대에게 중급 망각/중급 블라인드상태 각각 3턴부여,on_attack,아군 핸드 카드 종류 4~5,,opponent,apply_status,중급망각 3턴;중급블라인드 3턴,n_turns:3,medium,복합 상태
 X08860,1,"AP 1 이상 공격시, 상대가 상태를 보유했다면 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상, 상대가 상태 보유",,opponent,set_stats,AP=0;DP=0,n_turns:1,medium,조건부

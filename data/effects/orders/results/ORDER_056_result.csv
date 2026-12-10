@@ -1,10 +1,10 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X08444,1,혼돈의주관자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
-X08444,2,균열의방관자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
-X08444,3,이카젠 오라 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
-X08445,1,전쟁의주인 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
-X08445,2,균형의수호자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
-X08445,3,이카젠 오라 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,,low,기간 불명·효과 미상
+X08444,1,혼돈의주관자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
+X08444,2,균열의방관자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
+X08444,3,이카젠 오라 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
+X08445,1,전쟁의주인 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
+X08445,2,균형의수호자 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
+X08445,3,이카젠 오라 : 알려지지 않은 미지의 힘입니다.,unknown,,,self,unknown,,instant,low,기간 불명·효과 미상
 X08456,1,"자신 이상 레벨에게 AP1이상 공격시, 용시리즈 아이템 중 하나를 장착한다.",on_attack,"대상 레벨이 자신 이상, AP1 이상",,self,equip_card,용시리즈 아이템 중 하나,instant,medium,조건·선택
 X08456,2,용의수호검(DP+1),passive,용의맹세로 장착한 아이템이 용의수호검,,equipped_unit,modify_stats,DP=+1,while_equipped,medium,장착 아이템 한정
 X08456,3,용의계약서(AP+1),passive,용의맹세로 장착한 아이템이 용의계약서,,equipped_unit,modify_stats,AP=+1,while_equipped,medium,장착 아이템 한정

@@ -41,7 +41,7 @@ cnt={e:len(v) for e,v in spans.items()}
 full=[r['effect_id'] for r in rows if cnt[r['effect_id']]>1 and len(r['source_span'])>40 and any(r['source_span'].strip()==x.strip() for x in src.get(r['effect_id'],[]) if x)]
 by=collections.defaultdict(list)
 for r in rows: by[r['effect_id']].append(r)
-same=[e for e,rs in by.items() if len(rs)>1 and len({r['source_span'] for r in rs})==1 and len({(r['target'],r['operation'],r['value']) for r in rs})==1]
+same=[e for e,rs in by.items() if len(rs)>1 and len({r['source_span'] for r in rs})==1 and len({(r['target'],r['operation'],r['value'],r['condition']) for r in rs})==1]
 rec('6 원문 통째 span·완전 중복 행 없음',not full and not same,f'통째 {sorted(set(full))[:6]} 동일 {same[:6]}')
 ou=sum(1 for r in rows if 'other' in(r['trigger'],r['target'],r['operation']) or 'unknown' in(r['trigger'],r['target'],r['operation']))
 rec('7 other+unknown 10% 이하',ou<=0.10*max(len(rows),1),f'{ou}/{len(rows)}')
