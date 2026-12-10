@@ -2487,8 +2487,8 @@ X01253,1,"아군핸드 카드 1을 ""인조거병제작""으로교체",on_enchan
 X01253,2,적 핸드 마법1을 장착된 아이템과 동일한 NCS소울의아이템으로 교체,on_enchant,듀얼 아이템 장착,,enemy_hand_card_one,transform_card,card=장착 아이템 복사(NCS);pick=적 핸드 마법1,instant,high,인첸트1210(Opus)
 X01254,1,적 필드 유닛 수만큼 다음턴의 턴수를증가,on_enchant,슬롯 듀얼 유닛,,game,modify_game_turn,turn=+적 필드 유닛 수;when=다음턴,instant,high,인첸트1210(Opus)
 X01254,2,턴의 1의 자리수만큼 공방체 단계별데미지,on_enchant,듀얼 아이템 장착,,enemy_field_unit_1,deal_damage,staged=턴 일의자리,instant,high,인첸트1210(Opus)
-X01255,1,슬롯유닛의 APHP를 2증가시키고 릴수를 1증가,on_enchant,슬롯 듀얼 유닛,,slot_unit,modify_stats,ap=+2;hp=+2;kill=+1,n_turns:1,medium,"""릴수""=킬수 오기로 해석; 인첸트1210(Opus)"
-X01255,2,적필드 최고릴수 유닛의 APHP를 릴수 +2 만큼 감소,on_enchant,듀얼 아이템 장착,,enemy_field_unit_1,modify_stats,ap=-(킬수+2);hp=-(같음);pick=적 최고 킬수 유닛,n_turns:1,medium,인첸트1210(Opus)
+X01255,1,슬롯유닛의 APHP를 2증가시키고 릴수를 1증가,on_enchant,슬롯 듀얼 유닛,,slot_unit,modify_stats,ap=+2;hp=+2;kill=+1,n_turns:1,high,"DB원문 ""릴수""는 오기, 사용자확인 킬수; 인첸트1210(Opus)"
+X01255,2,적필드 최고릴수 유닛의 APHP를 릴수 +2 만큼 감소,on_enchant,듀얼 아이템 장착,,enemy_field_unit_1,modify_stats,ap=-(킬수+2);hp=-(같음);pick=적 최고 킬수 유닛,n_turns:1,medium,"킬수 확정(사용자); 대상은 pick으로 지정, target 칸은 대체값; 인첸트1210(Opus)"
 X01256,1,다음 위치 소환,on_enchant,슬롯 스켈톤 종족 카드; 1 드래곤투스켈 / 2~3 스컬창병 / 4+ 스컬기마병,,next_ally_field_unit,create_card,card=레벨별 스켈톤 유닛,instant,high,인첸트1210(Opus)
 X01257,1,"""파이어볼"" 1을 삭제",on_enchant,슬롯 불,,ally_discard_pile,destroy,pick=파이어볼1;mode=게임에서 제외,instant,high,인첸트1210(Opus)
 X01257,2,"아군 핸드 빈공간에 ""버닝문""을 1장 생성",on_enchant,,,ally_hand_all,create_card,card=버닝문;count=1,instant,high,인첸트1210(Opus)
