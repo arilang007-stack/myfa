@@ -1,6 +1,6 @@
 effect_id,verdict,clause_map,problem_codes,detail
 X00104,FIX,c1→r1; c2→r2; c3→r3,TRIGGER,"r1: 원문은 1LP를 소모해 백필드에 소환할 수 있다는 소환 방식이므로 on_summon이 아니라 activated입니다."
-X00841,FIX,c1→r1+r2; c2→상태정의; c3→상태정의,COND,"r2: 원문 '아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성이면' 조건이 condition에 누락됐습니다."
+X00841,FIX,c1→r1+r2; c2→상태정의; c3→상태정의,COND;OTHER,"r1/r2: 원문 조건이 r2의 condition에 누락됐고, 현재 trigger on_enchant는 LITE_RULES 허용값이 아닙니다. 발동 시점은 원문에 구체적으로 없어 other로 보류 표기했습니다."
 X02682,FIX,c1→r1+r2,VALUE;SPLIT;DURATION,"r1: '+1 / 0 / =8'은 AP 증감과 HP 고정이 섞여 한 set_stats 줄로 처리할 수 없습니다. AP+1과 HP=8을 분리해야 합니다. r2: 지속 표기가 없는 HP 증가는 n_turns:1입니다."
 X02760,OK,c1→r1; c2→r2,,
 X02761,OK,c1→r1; c2→r2,,
