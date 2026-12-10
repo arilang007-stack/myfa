@@ -42,7 +42,7 @@ X09363,8,"필드 소환시 ""더블드로우"" 상태가 1턴간 부여된 후 �
 X09363,9,"아군 덱 맨 위의 카드 1,2를 아군 핸드 빈공간으로 이동시킨다",on_status_end,더블드로우 상태 해제,,ally_hand_card_one,move_card,"덱 맨 위 카드 1,2를 핸드 빈공간으로 이동",instant,medium,
 X00039,1,에카마엘 유닛,passive,,,self,none,,,high,에카마엘 유닛 분류
 X00039,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",turn_start,에카마엘 지형 수 홀수/짝수,,self,modify_stats,홀수 AP+1; 짝수 HP+1,while_on_field,medium,
-X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,,,last_enemy_field_unit,modify_soul,무소울+1,permanent,medium,
+X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,,,last_enemy_field_unit,other,무소울+1,permanent,medium,유소울/무소울 개수 변경 operation 미지원
 X00069,2,"소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,포비든소울,persistent,medium,
 X00069,3,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우,on_status_start,아군 생성 유소울이 동일 속성 유소울만 생성하지 않음,,self,remove_ability,능력 제거,instant,medium,
 X00073,1,자신의 AP가 자신 레벨 수치보다 낮다면,on_attack,AP<자신 레벨,,self,set_attack_power,AP=자신 레벨,this_attack,medium,
@@ -60,10 +60,10 @@ X00094,1,공격턴 사용시 자신에게 어택서포트 공격기술을,activa
 X00094,2,방어턴 사용시 자신에게 디펜스서포트 방어기술을 부여한다,activated,방어턴 사용,,self,grant_skill,디펜스서포트 방어기술,n_turns:1,medium,
 X00094,3,자신과 동일한 속성의 아군 필드유닛 전체와 아군 핸드유닛1의 AP를 1 증가시킨다,on_attack,AP 1 이상,,all_allies,modify_stats,같은 속성 필드 전체 AP+1; 핸드 유닛1 AP+1,n_turns:1,medium,
 X00094,4,자신과 동일한 속성의 아군 필드 유닛 전체와 아군 핸드 유닛 1의 HP를 1 증가시킨다,on_defend,,,all_allies,modify_stats,같은 속성 필드 전체 HP+1; 핸드 유닛1 HP+1,n_turns:1,medium,
-X00106,1,적 필드 마법 1의 이름 수만큼 적,activated,,,enemy_field_unit_1,deal_damage,적 필드 마법1 이름 수만큼 방체 단계별 피해,instant,medium,
-X00106,2,"적 필드 유닛 1,2에게 각각 방체 단계별 데미지를 주고",activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지,instant,medium,유닛 1
-X00106,3,"적 필드 유닛 1,2에게 각각 방체 단계별 데미지를 주고",activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지,instant,medium,유닛 2
-X00106,4,아군 백필드 LP를 소모하지 않고 무소울을 1이상 생성하는 지형 수보다,activated,적 백필드 동일 조건 지형 수가 더 많음,,enemy_backfield_terrain,destroy,지형 수 차이만큼 해당 지형 파괴; 최대 2,instant,medium,조건 비교 복합
+X00106,1,"적 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,적 필드 마법1 이름 수만큼 방체 단계별 피해,instant,medium,
+X00106,2,"적 필드 유닛 1,",activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지,instant,medium,유닛 1
+X00106,3,2에게 각각 방체 단 / 계별 데미지를 주고,activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지,instant,medium,유닛 2
+X00106,4,해당 지형 수의 차이만큼 적 백필 / 드 해당지형을 파괴한다.(최대 2),activated,적 백필드 동일 조건 지형 수가 더 많음,,enemy_backfield_terrain,destroy,지형 수 차이만큼 해당 지형 파괴; 최대 2,instant,medium,조건 비교 복합
 X00113,1,"적 1파괴시, 아군 필드 유닛 전체 보유 무소울 1이 자신속성 유소울로 영구변경",on_kill,,,all_allies,convert_soul,각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경,permanent,medium,
 X00113,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,무소울1+유소울1,while_on_field,medium,
 X00124,1,자신의 유지비1을 영구히 자신의 속성 유소울로 변경하여,on_destroy,유지비>=1,,self,convert_soul,유지비1을 속성 유소울로 변경,permanent,medium,
@@ -113,10 +113,10 @@ X00145,2,자신의 공격기술을 영구히 일반공격으로 변경한다,on_
 X00145,3,자신이 장착한 탈렌티움 아이템을 파괴한 후,activated,탈렌티움 장착,,equipped_unit,destroy,탈렌티움 파괴,instant,medium,
 X00145,4,AP/HP 3 영구 증가,activated,탈렌티움 파괴,,self,modify_stats,AP+3; HP+3,permanent,medium,
 X00147,1,아군 다음턴 생성 무소울1 감소,on_attack,AP1 이상,,own_player,generate_soul,다음 턴 무소울 생성-1,instant,medium,
-X00147,2,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,,,enemy_field_unit_1,apply_status,중급망각,n_turns:2,medium,
-X00147,3,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,,,enemy_field_unit_2,apply_status,중급망각,n_turns:2,medium,
-X00147,4,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태,,enemy_field_unit_1,modify_coin,-coin+1; 나머지 coin-1,n_turns:2,medium,
-X00147,5,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태,,enemy_field_unit_1,grant_skill,일반공격,n_turns:2,medium,
+X00147,2,"적 유닛 1,2에게",on_destroy,,,enemy_field_unit_1,apply_status,중급망각,n_turns:2,medium,
+X00147,3,중급망각 상태 2턴 부여,on_destroy,,,enemy_field_unit_2,apply_status,중급망각,n_turns:2,medium,
+X00147,4,"-코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태,,enemy_field_unit_1,modify_coin,-coin+1; 나머지 coin-1,n_turns:2,medium,
+X00147,5,일반공격 기술 부여,on_status_start,중급망각 상태,,enemy_field_unit_1,grant_skill,일반공격,n_turns:2,medium,
 X00149,1,해당 유닛에게 매턴 갱신되는 세이크리드 상태 부여,on_summon,,,self,apply_status,세이크리드,persistent,medium,
 X00149,2,"아군 핸드 자신의 속성과 동일한 유닛, 아이템 수 +1만큼 AP/HP 증가",turn_start,같은 속성 유닛 또는 아이템이 핸드에 존재,,self,modify_stats,AP/HP+=해당 카드 수+1,while_on_field,medium,
 X00149,3,기선제압 방어기술 추가 부여,activated,,,self,grant_skill,기선제압 방어기술; 공격기술 유지,permanent,medium,
@@ -130,7 +130,7 @@ X00152,3,자신의 유소울 수만큼 상대 유닛의 AP/HP를 감소시키고
 X00152,4,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다",on_destroy,,,next_enemy_field_unit,modify_stats,"AP/HP-유지비; 다음 행동가능 유닛1,2",instant,medium,
 X00152,5,소환시 소울링 상태가 무한턴 부여되서 소환됩니다,on_summon,,,self,apply_status,소울링,persistent,medium,
 X00152,6,덱 일의자리 수가 홀수면 자신의 유지비를 1,on_soul_cost,덱 일의자리 홀수; 레벨<5,,self,modify_upkeep,유지비+1,permanent,medium,
-X00152,7,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,modify_soul,유소울+1,permanent,medium,
+X00152,7,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,other,유소울+1,permanent,medium,유소울/무소울 개수 변경 operation 미지원
 X00152,8,자신의 유지비 1을 유소울로 변경,on_soul_cost,레벨>=5; 덱 일의자리 홀수,,self,convert_soul,유지비1을 유소울로 변경,permanent,medium,
 X00152,9,자신의 유소울 1을 유지비로 변경,on_soul_cost,레벨>=5; 덱 일의자리 짝수,,self,convert_soul,유소울1을 유지비로 변경,permanent,medium,
 X00153,1,상대 유닛이 C랭크 이상이면 적 유닛은 =0 / =0 / =1,on_attack,AP 1 이상; 상대 랭크>=C,,enemy_field_unit_1,set_stats,AP=0; DP=0; HP=1,n_turns:1,medium,
@@ -174,10 +174,10 @@ X00164,1,상대 유닛의 AP를 1 영구히 감소시키고,on_attack,공격 전
 X00164,2,상대 유닛이 자신 레벨 미만이면 자신의 AP를 영구히 1 증가,on_attack,공격 전; 상대 레벨<자신 레벨,,self,modify_stats,AP+1,permanent,medium,
 X00164,3,상대 유닛의 HP를 1 영구히 감소시키고,on_defend,방어 전,,enemy_field_unit_1,modify_stats,HP-1; 최소 1,permanent,medium,
 X00164,4,상대 유닛이 자신 레벨 미만이면 자신의 HP를 영구히 1 증가,on_defend,방어 전; 상대 레벨<자신 레벨,,self,modify_stats,HP+1,permanent,medium,
-X00166,1,자신의 일러스트를 지정된 일러스트로 교체,on_kill,,,self,transform_card,지정 일러스트로 교체,instant,medium,
+X00166,1,자신의 일러스트를 지정된 일러스트로 교체하고 행동가능한,on_kill,,,self,transform_card,지정 일러스트로 교체,instant,medium,
 X00166,2,아이템을 장착하지 않은 아군 행동 가능한 다음 유닛 1에게 지정된 아이템 중 하나를 장착시킨 후,on_kill,아이템 미장착 행동가능 유닛 존재,,next_ally_field_unit,equip_card,지정 아이템 중 하나 장착,while_equipped,medium,
 X00166,3,자신의 공격기술을 코스튬리턴으로 영구히 변경한다,on_kill,,,self,replace_skill,공격기술=코스튬리턴; 방어기술 유지,permanent,medium,
-X00166,4,자신의 일러스트를 지정된 일러스트로 교체,on_kill,,,self,transform_card,지정 일러스트로 교체,instant,medium,
+X00166,4,자신의 일러스트를 지정된 일러스트로 교체하고 행동가능한,on_kill,,,self,transform_card,지정 일러스트로 교체,instant,medium,
 X00166,5,"행동가능한 적 다음 유닛 1에게 ""저주받은단검""을 장착시킨 후",on_kill,,,next_enemy_field_unit,equip_card,저주받은단검 장착,while_equipped,medium,
 X00166,6,자신의 기술을 코스튬체인지로 영구히 변경한다,on_kill,,,self,replace_skill,기술=코스튬체인지; 방어기술 유지,permanent,medium,
 X00166,7,자신 레벨이 4레벨 이하이면 상대에게 동사 상태를 1턴간 부여,on_destroy,자신 레벨<=4,,enemy_field_unit_1,apply_status,동사,n_turns:1,medium,
@@ -200,7 +200,7 @@ X00169,3,자신의 유소울 수만큼 상대 유닛의 AP/HP를 감소시키고
 X00169,4,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다",on_destroy,,,next_enemy_field_unit,modify_stats,"AP/HP-유지비; 다음 행동가능 유닛1,2",instant,medium,
 X00169,5,소환시 소울링 상태가 무한턴 부여되서 소환됩니다,on_summon,,,self,apply_status,소울링,persistent,medium,
 X00169,6,덱 일의자리 수가 홀수면 자신의 유지비를 1,on_soul_cost,덱 일의자리 홀수; 레벨<5,,self,modify_upkeep,유지비+1,permanent,medium,
-X00169,7,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,modify_soul,유소울+1,permanent,medium,
+X00169,7,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,other,유소울+1,permanent,medium,유소울/무소울 개수 변경 operation 미지원
 X00169,8,자신의 유지비 1을 유소울로 변경,on_soul_cost,레벨>=5; 덱 일의자리 홀수,,self,convert_soul,유지비1을 유소울로 변경,permanent,medium,
 X00169,9,자신의 유소울 1을 유지비로 변경,on_soul_cost,레벨>=5; 덱 일의자리 짝수,,self,convert_soul,유소울1을 유지비로 변경,permanent,medium,
 X00169,10,자신의 유지비 1을 영구히 제거,activated,유지비>1,,self,modify_upkeep,유지비-1,permanent,medium,
@@ -208,7 +208,7 @@ X00169,11,적군 필드 상태 있는 유닛1의 모든 상태를 제거한다,a
 X00171,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨<=자신 레벨,,self,modify_stats,AP+1,this_attack,medium,
 X00171,2,상대의 레벨 수치가 자신의 레벨 수치 이하이고 상대의 덱포인트가 12 이상이면,on_defend,상대 레벨<=자신 레벨; 덱포인트>=12,,enemy_field_unit_1,replace_skill,특수기술을 일반공격으로 변경,n_turns:1,medium,
 X00171,3,방어시 데미지를 1 감소시킨다,on_defend,상대 레벨<=자신 레벨; 덱포인트>=12,,self,reduce_damage_taken,피해 1 감소,this_attack,medium,
-X00172,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가",on_destroy,,,last_enemy_field_unit,modify_soul,무소울+1,permanent,medium,
+X00172,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가",on_destroy,,,last_enemy_field_unit,other,무소울+1,permanent,medium,유소울/무소울 개수 변경 operation 미지원
 X00172,2,필드 소환시 고갈상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,고갈,n_turns:3,medium,
 X00172,3,상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,아이템 미착용,,self,destroy,자신 파괴,instant,medium,
 X00173,1,상대 이름 수 절반(내림)만큼 추가데미지를 준다,on_attack,AP 1 이상,,enemy_field_unit_1,add_bonus_damage,상대 이름 수 절반 내림,this_attack,medium,
@@ -224,7 +224,7 @@ X00175,1,상대 파괴 후 자신이 보유한 킬 수에 따라 지정된 카�
 X00175,2,상대의 레벨이 자신레벨 절반(올림) 미만이고 상대의 덱포인트가 15이상이면,on_defend,상대 레벨<자신 레벨 절반 올림; 덱포인트>=15,,enemy_field_unit_1,replace_skill,상대 기술을 일반공격/일반방어로 변경,n_turns:1,medium,
 X00175,3,자신의 종족과 소속을 아군 핸드 유닛1의 종족과 소속으로 영구히 변경,activated,,,self,change_affiliation,종족·소속=아군 핸드 유닛1,permanent,medium,
 X00176,1,자신을 제외한 아군 핸드와 필드 동일 소속 유닛 수 절반(올림)만큼 자신의 AP/HP를 증가시킨다,on_attack,AP1 이상,,self,modify_stats,AP/HP+=동일 소속 유닛 수 절반 올림,this_attack,medium,
-X00176,2,의기만천 상태를 바로 발동됩니다,on_summon,,,self,apply_status,의기만천; 즉시 발동,instant,medium,
+X00176,2,의기만천 상태가 바로 발동됩니다,on_summon,,,self,apply_status,의기만천; 즉시 발동,instant,medium,
 X00176,3,자신을 제외한 아군 필드 자신과 동일한 소속 유닛은 덱포인트가 40이상이면 AP/HP+2,on_status_end,의기만천 해제; 동일 소속; 덱포인트>=40,,all_allies,modify_stats,AP+2; HP+2,n_turns:1,medium,
 X00176,4,40미만이면 AP/HP+3,on_status_end,의기만천 해제; 동일 소속; 덱포인트<40,,all_allies,modify_stats,AP+3; HP+3,n_turns:1,medium,
 X00176,5,동일하지 않은 소속의 유닛은 덱포인트 40 이상이면 AP/HP+1,on_status_end,의기만천 해제; 다른 소속; 덱포인트>=40,,all_allies,modify_stats,AP+1; HP+1,n_turns:1,medium,
