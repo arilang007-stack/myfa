@@ -83,3 +83,29 @@ X06699,3,적 핸드와 필드에 위치한 마법을 모두 파괴한 후,other,
 X06699,4,파괴한 마법 수만큼 적 다음턴 생성 무소울을 증가시킨다.,other,적 핸드와 필드에 다른 마법 카드가 3종이상 존재,,enemy_player,generate_soul,적 다음 턴 생성 무소울 증가량=파괴한 마법 수,instant,medium,복합; 매직트랙커 공방턴 마법
 X06700,3,적 핸드와 필드에 위치한 마법을 모두 파괴한 후,other,적 핸드와 필드에 다른 마법 카드가 3종이상 존재,,other,destroy,적 핸드와 필드의 마법 카드 전체 파괴,instant,medium,복합; 매직트랙커 공방턴 마법; 핸드·필드 혼합 대상
 X06700,4,파괴한 마법 수만큼 적 다음턴 생성 무소울을 증가시킨다.,other,적 핸드와 필드에 다른 마법 카드가 3종이상 존재,,enemy_player,generate_soul,적 다음 턴 생성 무소울 증가량=파괴한 마법 수,instant,medium,복합; 매직트랙커 공방턴 마법
+X06874,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,passive,2차 강화 카드가 필드에 존재,,own_player,generate_soul,다음 턴부터 무소울1+유소울1 생성,while_on_field,medium,2차 강화 유닛; 지형과 같은 기능
+X06918,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,passive,2차 강화 카드가 필드에 존재,,own_player,generate_soul,다음 턴부터 무소울1+유소울1 생성,while_on_field,medium,2차 강화 유닛; 지형과 같은 기능
+X06951,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,passive,2차 강화 카드가 필드에 존재,,own_player,generate_soul,다음 턴부터 무소울1+유소울1 생성,while_on_field,medium,2차 강화 유닛; 지형과 같은 기능
+X06974,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,passive,2차 강화 카드가 필드에 존재,,own_player,generate_soul,다음 턴부터 무소울1+유소울1 생성,while_on_field,medium,2차 강화 유닛; 지형과 같은 기능
+X06889,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06891,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06892,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06905,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06906,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06907,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06908,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06910,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06922,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06923,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06924,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06925,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06926,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06882,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,포비든파워,persistent,high,무한턴 상태 부여
+X06882,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,,self,modify_stats,"AP+2, HP+2",persistent,medium,복합; 포비든파워 상태 효과
+X06882,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,,self,set_stats,HP=floor(HP/2),persistent,medium,복합; 포비든파워 상태 효과
+X06883,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,포비든파워,persistent,high,무한턴 상태 부여
+X06883,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,,self,modify_stats,"AP+2, HP+2",persistent,medium,복합; 포비든파워 상태 효과
+X06883,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,,self,set_stats,HP=floor(HP/2),persistent,medium,복합; 포비든파워 상태 효과
+X06884,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,포비든파워,persistent,high,무한턴 상태 부여
+X06884,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,,self,modify_stats,"AP+2, HP+2",persistent,medium,복합; 포비든파워 상태 효과
+X06884,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,,self,set_stats,HP=floor(HP/2),persistent,medium,복합; 포비든파워 상태 효과
