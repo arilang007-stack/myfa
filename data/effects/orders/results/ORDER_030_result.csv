@@ -38,9 +38,9 @@ X06655,3,적 필드 유닛1부터 HP 단계별 데미지,activated,턴 일의자
 X06656,1,아군핸드/필드의 샌드 소속 카드1 / 을,activated,,,slot_card,destroy,샌드 소속 카드1,instant,medium,핸드·필드 혼합 대상
 X06656,2,"뒤에 / 중급스트렝스 상태가 4턴 부여된 / ""샌드웜A""1을 소환",activated,파괴 카드 레벨 합≥8,,last_ally_field_unit,create_card,샌드웜A 1; 중급스트렝스 4턴,instant,high,맨 뒤
 X06656,3,태를 4턴 부여후 아군 필드 소환,activated,파괴 카드 레벨 합≤7,,ally_empty_slot,create_card,미니샌드웜 수=아군 핸드 빈공간 수; 중급연합 4턴,instant,medium,소환 수
-X06657,1,가장 많으면 아군 적군,activated,아군 핸드/필드 프리스트 소속 유닛이 가장 많음; 프리스트 유닛 1 이상,,all_allies,remove_status,모든 상태,instant,medium,양 진영
+X06657,1,아군 적군 필드 유닛 상태를 모두 제거후,activated,아군 핸드/필드 프리스트 소속 유닛이 가장 많음; 프리스트 유닛 1 이상,,all_allies,remove_status,모든 상태,instant,medium,양 진영
 X06657,2,아군 핸드/필드에 프리스트 소속 / 유닛이 가장 많으면 아군 적군,activated,대상 유닛 레벨<제거된 상태 수; 최고레벨 선택,,slot_card,transform_card,NCS소울; 프리스트 소속; 중급강화 2턴; 아군 핸드/필드 빈공간,instant,medium,핸드·필드 복합 대상
-X06657,3,적군 필드 유닛의 상태 모두 제거,activated,아군 핸드/필드 프리스트 소속 유닛이 가장 많음; 프리스트 유닛 1 이상,,all_enemies,remove_status,모든 상태,instant,medium,양 진영
+X06657,3,적군 필드 유닛 상태를 모두 제거후,activated,아군 핸드/필드 프리스트 소속 유닛이 가장 많음; 프리스트 유닛 1 이상,,all_enemies,remove_status,모든 상태,instant,medium,양 진영
 X06658,1,적 필드카드 1을 파괴하고,activated,아군 백필드 만월의밤 지형 수와 적 카드 레벨 홀짝 동일; 적 카드 레벨≤6,,slot_card,destroy,적 필드 카드1,instant,high,
 X06658,2,"아군 백필드 / 맨 뒤 ""만월의밤"" 지형 1을 생성. / ※ 발동후, 아군",activated,적 필드 카드 파괴 실패,,ally_backfield_terrain,create_card,만월의밤 1,instant,high,
 X06658,3,"지형 1을 생성. / ※ 발동후, 아군 소각장 맨 위에 / 자신(원본)을 1장",activated,,,ally_discard_pile,create_card,흐르는달 원본 1,instant,high,
@@ -147,6 +147,10 @@ X06690,3,오키쉬 상태 : 상태 부여된 유닛이 오크 종족이면 아�
 X06690,4,상태 수,passive,상태 보유 유닛이 오크 종족,,all_allies,modify_coin,coin+1,while_on_field,medium,상태 효과
 X06690,5,★ 오키쉬 상태 : 상태 부여된 유닛이,passive,상태 보유 유닛이 오크 종족 아님,,all_allies,modify_stats,AP/HP 감소량=아군·적군 필드 오크 유닛 수,while_on_field,medium,상태 효과
 X06690,6,상태 수 / 합만큼,passive,상태 보유 유닛이 오크 종족 아님,,all_allies,modify_coin,coin-1,while_on_field,medium,상태 효과
+X06690,7,오키쉬 상태 : 상태 부여된 유닛이 오크 종족이면 아군 적군 필드의 오크 종족,passive,상태 보유 유닛이 오크 종족,,all_enemies,modify_stats,AP/HP 증가량=아군·적군 필드 오크 유닛 수,while_on_field,medium,상태 효과
+X06690,8,상태 수,passive,상태 보유 유닛이 오크 종족,,all_enemies,modify_coin,coin+1,while_on_field,medium,상태 효과
+X06690,9,★ 오키쉬 상태 : 상태 부여된 유닛이,passive,상태 보유 유닛이 오크 종족 아님,,all_enemies,modify_stats,AP/HP 감소량=아군·적군 필드 오크 유닛 수,while_on_field,medium,상태 효과
+X06690,10,상태 수 / 합만큼,passive,상태 보유 유닛이 오크 종족 아님,,all_enemies,modify_coin,coin-1,while_on_field,medium,상태 효과
 X06691,1,"핸드/ / 필드 유닛의 페이크페이트, 페이 / 트 방어기술 수만큼 아군 필드",activated,대상 수=아군 필드 마르휠라 유닛 수,,slot_card,grant_skill,페이크페이트,permanent,medium,핸드·필드 복합 대상
 X06691,2,수만큼 아군 필드 마 / 르휠라 유닛 1의 AP/HP 증가,activated,,,ally_field_unit_1,modify_stats,AP/HP 증가량=아군·적군 핸드/필드 페이크페이트·페이트 기술 수,n_turns:1,medium,기술 수
 X06691,3,페이크페이트 : 자신 파괴시 적 필드 마르힐라 소속 유닛,on_destroy,페이크페이트 보유 유닛 파괴,,all_allies,modify_stats,"AP+2, HP+2",permanent,medium,방어기술 효과
