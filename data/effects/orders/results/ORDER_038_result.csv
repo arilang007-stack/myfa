@@ -2,8 +2,8 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 X08550,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1,on_attack,AP≥1,,ally_hand_unit_one,modify_stats,DP+1,this_attack,high,
 X08550,2,"자신 파괴시, 아군 핸드 슬롯 카드1이 유닛이 아니면, 핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체",on_destroy,아군 핸드 슬롯 카드1이 유닛이 아님,,slot_card,transform_card,철새용병단 C랭크 원본유닛,instant,medium,조건 분기·속성별 변환
 X08550,3,해당 유닛은 소환시 케이지 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,케이지,persistent,high,
-X08550,4,소울코스트시 아군 필드에 자신을 제외한 훈련상태 보유 유닛이 2이상 존재하면 자신에게 훈련상태를 1턴간 부여,on_soul_cost,medium,,self,apply_status,훈련상태,n_turns:1,훈련상태 보유 아군 유닛 2 이상,
-X08550,5,아군 필드에 자신을 제외한 훈련상태 보유 유닛이 1이하이면 자신에게 중급강화 상태를 1턴간 부여,on_soul_cost,medium,,self,apply_status,중급강화,n_turns:1,훈련상태 보유 아군 유닛 1 이하,
+X08550,4,소울코스트시 아군 필드에 자신을 제외한 훈련상태 보유 유닛이 2이상 존재하면 자신에게 훈련상태를 1턴간 부여,on_soul_cost,훈련상태 보유 유닛이 2 이상,,self,apply_status,훈련상태,n_turns:1,medium,
+X08550,5,아군 필드에 자신을 제외한 훈련상태 보유 유닛이 1이하이면 자신에게 중급강화 상태를 1턴간 부여,on_soul_cost,훈련상태 보유 유닛이 1 이하,,self,apply_status,중급강화,n_turns:1,medium,
 X08550,6,아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,,,self,modify_stats,AP/DP/HP=훈련상태 아군 유닛 수,while_on_field,medium,상태 연동 산식
 X08550,7,"AP,HP+2 ,DP+1",passive,,,self,modify_stats,"AP+2,DP+1,HP+2",n_turns:1,high,
 X08551,1,"적 1 파괴시, 자신에게 탈렌티움 아이템을 장착시키고",on_kill,적 유닛 1 파괴,,self,equip_card,탈렌티움,instant,high,
@@ -15,49 +15,49 @@ X08552,2,잊혀진자는 소환시 키스멧상태가 3턴간 부여되어 소�
 X08552,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08552,4,마왕의지팡이 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08552,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08552,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08552,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08552,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08553,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08553,2,분노의화신은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08553,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08553,4,데빌피어싱 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08553,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08553,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08553,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08553,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08554,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08554,2,수호의자매는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08554,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08554,4,물의장신구 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08554,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08554,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08554,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08554,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08555,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08555,2,아크드루이드는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08555,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08555,4,드루이드완드 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08555,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08555,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08555,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08555,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08556,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08556,2,마드모아젤은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08556,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08556,4,십자가지팡이 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08556,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08556,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08556,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08556,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08557,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08557,2,지저의용은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08557,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08557,4,드래곤아이 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08557,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08557,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08557,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08557,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08558,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 2턴,n_turns:2,high,
 X08558,2,트윙클단장은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,키스멧상태,n_turns:3,high,
 X08558,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,,,self,modify_stats,남은 턴 단계별 AP/DP/HP 증가,while_on_field,medium,9단계 수치표
 X08558,4,로얄머스킷 - 강한키스멧 기술 부여,passive,,,self,grant_skill,강한키스멧,while_on_field,medium,상성효과
 X08558,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,,,self,apply_status,키스멧상태 3턴,n_turns:3,high,
-X08558,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,medium,,self,grant_skill,이모탈리티(방어기술),n_turns:1,섀도우 비용 ●●,
+X08558,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,,●●,self,grant_skill,이모탈리티(방어기술),n_turns:1,medium,섀도우 비용
 X08558,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,ally_backfield_terrain,destroy,"동일속성 지형 1 파괴 후 자신 재생성, HP+2, 행동가능",instant,medium,복합·재생성 위치 맨뒤
 X08559,1,"적1 파괴시, 아군 소각장에 위치한 조커소속 유닛을 2장 삭제한 후",on_kill,적 유닛 1 파괴,,ally_discard_pile,discard_card,조커소속 유닛 2장,instant,medium,소각장 2장 삭제
 X08559,2,"아군 필드 다음 위치에 다크조커S, 퀘스천걸, 그레이브가드B, 갬블러조커, 시간의조커 유닛 중 하나를 행동가능으로 소환한다",on_kill,적 유닛 1 파괴,,ally_empty_slot,create_card,"지정 조커 유닛 1, 행동가능",instant,medium,복합·다음 위치
