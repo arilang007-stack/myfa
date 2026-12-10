@@ -1,7 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00104,1,1LP을 소모하여 백필드에 소환할 수 있고,activated,,1LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,재검수 수정
-X00841,1,"아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",on_enchant,아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성,,ally_field_unit_1,apply_status,"status=코인증여,중급강화",n_turns:2,high,인첸트1210(Opus)
-X00841,2,"아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",on_enchant,아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성,,ally_field_unit_2,apply_status,"status=코인증여,중급강화",n_turns:2,high,재검수 수정
+X00841,1,"아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",other,아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성,,ally_field_unit_1,apply_status,"status=코인증여,중급강화",n_turns:2,high,재검수 수정; 인첸트 조건 충족 시점 미상
+X00841,2,"아군 필드 유닛 1,2에게 코인증여 상태와 중급강화상태 2턴간 부여",other,아군 2번 슬롯에 게르 인첸트가 있고 슬롯 유닛이 대지 속성,,ally_field_unit_2,apply_status,"status=코인증여,중급강화",n_turns:2,high,재검수 수정; 인첸트 조건 충족 시점 미상
 X02682,1,+1 / 0,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,재검수 수정
 X02682,2,=8,passive,,,equipped_unit,set_stats,hp=8,while_equipped,high,재검수 수정
 X02682,3,아군 필드 유닛 전체 HP+1,on_discard,아군 핸드에서 소각장으로 버릴 때,,all_allies,modify_stats,hp=+1,n_turns:1,high,재검수 수정
