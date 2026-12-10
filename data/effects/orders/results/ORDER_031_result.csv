@@ -1,7 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X06698,1,매직트랙커를 아군 맨뒤 행불소환,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
-X06698,2,레벨의 적 필드 최고레벨 유닛1과,activated,,,enemy_field_unit_1,destroy,적 최고레벨 유닛 파괴,instant,medium,복합
-X06698,3,아군 필드 최저레벨 유닛1을 함께,activated,,,ally_field_unit_1,destroy,아군 최저레벨 유닛 파괴,instant,medium,복합
+X06698,2,레벨의 적 필드 최고레벨 유닛1과,activated,적 핸드/필드 마법 레벨 합 이하 레벨인 대상 유닛,,enemy_field_unit_1,destroy,적 최고레벨 유닛 파괴,instant,medium,복합
+X06698,3,아군 필드 최저레벨 유닛1을 함께,activated,적 핸드/필드 마법 레벨 합 이하 레벨인 대상 유닛,,ally_field_unit_1,destroy,아군 최저레벨 유닛 파괴,instant,medium,복합
 X06699,1,매직트랙커를 아군 맨뒤 행불소환,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
 X06699,2,아군 필드 최고 유지비를 가진 유닛 1의 유지비를 적 핸드/필드 마법 수 +1만큼 영구히 유소울로 변경,activated,,,ally_field_unit_1,modify_upkeep,최고 유지비 유닛; 유소울 전환량=적 핸드/필드 마법 수+1,permanent,medium,복합
 X06700,1,행동불능으로 소환한 후,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
@@ -13,7 +13,7 @@ X06701,4,아군 필드 유닛 1,activated,대상 카드의 레벨차만큼,,ally
 X06701,5,2의 공체를 각각 증가,activated,대상 카드의 레벨차만큼,,ally_field_unit_2,modify_stats,AP/HP 증가량=대상 카드 레벨차,instant,medium,복합
 X06702,1,아군적군 필드 맨 뒤 유닛은 각각,activated,,,last_ally_field_unit,transform_card,레벨별 산타클로스 소속 유닛으로 교체,instant,medium,복합
 X06702,2,레벨에 맞는 산타클로스소속 유닛으로 교체후,activated,,,last_enemy_field_unit,transform_card,레벨별 산타클로스 소속 유닛으로 교체,instant,medium,복합
-X06702,3,아군적군 필드 산타클로스소속 유닛 수만큼,activated,,,all_enemies,deal_damage,피해량=필드 산타클로스 소속 유닛 수,instant,medium,복합
+X06702,3,아군적군 필드 산타클로스소속 유닛 수만큼,activated,산타클로스 소속이 아닌 적 필드 유닛,,all_enemies,deal_damage,피해량=필드 산타클로스 소속 유닛 수,instant,medium,복합
 X06702,4,공체가 영구2 증가한 성탄절양말을 장착.,on_summon,교체된 아군 유닛이 산타클로스 소속,,equipped_unit,equip_card,성탄절양말 장착; 공체 영구 +2,while_equipped,medium,복합
 X06790,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상으로 공격,,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
 X06874,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,방어무시
@@ -71,7 +71,7 @@ X04589,1,아군 적군 필드 유닛 전체,activated,,,all_allies,grant_skill,�
 X04589,2,광분공격기술 부여.,activated,,,all_enemies,grant_skill,광분공격,n_turns:1,high,
 X04590,1,아군 핸드 대지지형 1을 소각,activated,,,ally_hand_card_one,discard_card,대지 지형 1 소각,instant,high,
 X04590,2,유닛 전체에게 이름수만큼,activated,적 유닛 이름 수=소각 지형 이름 수,,all_enemies,deal_damage,DP/HP 단계 피해=소각된 지형 이름 수,instant,medium,복합
-X04591,1,적 필드유닛수 +1만큼,activated,,,all_allies,modify_stats,비스트 종족 AP/HP 증가량=적 필드 유닛 수+1,instant,medium,복합
+X04591,1,적 필드유닛수 +1만큼,activated,아군 필드 비스트 종족 유닛,,all_allies,modify_stats,비스트 종족 AP/HP 증가량=적 필드 유닛 수+1,instant,medium,복합
 X04592,1,턴의 십의자리수 이하 레벨인 적 필드 유닛 전체 소멸,activated,적 유닛 레벨≤현재 턴 십의 자리 수,,all_enemies,destroy,조건 만족 적 필드 유닛 소멸,instant,medium,복합
 X04593,1,"유닛 1,2 자신의 레벨보다 AP가 높으면",activated,대상 AP>자신 레벨,,enemy_field_unit_1,modify_stats,AP 감소량=대상 AP-자신 레벨,instant,medium,복합
 X04593,2,차이만큼 AP감소,activated,대상 AP>자신 레벨,,enemy_field_unit_2,modify_stats,AP 감소량=대상 AP-자신 레벨,instant,medium,복합
