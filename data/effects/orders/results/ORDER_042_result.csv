@@ -90,8 +90,7 @@ X08835,4,중급 행운 : 코인률 +30%.,on_status_start,,,self,modify_coin,coin
 X08844,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,추가 능력·상태 효과
 X08846,2,자신의 공격 기술을 기술봉쇄로 변경하고,on_kill,차원연결 소환 조건 충족,,self,replace_skill,공격 기술을 기술봉쇄로 변경,n_turns:1,medium,추가 능력·상태 효과
 X08846,3,소환된 유닛의 유소울 절반(내림)만큼 다음턴 생성 무소울을 감소시킨다.,on_kill,차원연결 소환 성공,,own_player,other,다음 턴 생성 무소울을 소환된 유닛 유소울 절반(내림)만큼 감소,instant,medium,추가 능력·상태 효과
-X08846,4,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간 있음",,enemy_field_unit_1,move_card,상대를 원본 카드로 적 핸드 빈공간에 이동,instant,medium,추가 능력·상태 효과
-X08846,5,중급 차원봉쇄(홀) 상태 : 상태해제시 적 필드에 위치한 홀수레벨 마법1을 적 핸드 빈공간으로 이동시킨다,on_status_end,적 필드에 홀수 레벨 마법이 있고 아군 백필드 생성 유소울 종류가 2 미만,,slot_card,move_card,홀수 레벨 마법 1을 적 핸드 빈공간으로 이동,instant,medium,추가 능력·상태 효과
+X08846,4,중급 차원봉쇄(홀) 상태 : 상태해제시 적 필드에 위치한 홀수레벨 마법1을 적 핸드 빈공간으로 이동시킨다,on_status_end,적 필드에 홀수 레벨 마법이 있고 아군 백필드 생성 유소울 종류가 2 미만,,slot_card,move_card,홀수 레벨 마법 1을 적 핸드 빈공간으로 이동,instant,medium,추가 능력·상태 효과
 X08856,2,"악마의할로윈 : 자신 파괴시, 아군 소각장 아이템 카드 1을 소각한 후",on_destroy,,,ally_discard_pile,destroy,아군 소각장 아이템 카드 1 소각,instant,medium,추가 능력·상태 효과
 X08856,3,적 배틀필드를 제외한 필드 최고 덱포인트 유닛 1의 모든 상태를 제거하고,on_destroy,,,enemy_field_unit_1,remove_status,모든 상태 제거,instant,medium,추가 능력·상태 효과
 X08856,4,"상급중독상태 1턴, 변이상태 3턴을 부여한다.",on_destroy,,,enemy_field_unit_1,apply_status,"상급중독 상태 1턴, 변이 상태 3턴 (중독 즉시, 변이는 다음 소울코스트부터)",n_turns:3,medium,추가 능력·상태 효과
@@ -306,7 +305,7 @@ X08902,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획�
 X08902,7,변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.,on_attack,AP 1 이상 공격 후 변경된 속성과 동일한 속성의 적 핸드 카드 존재,,enemy_hand_card_one,destroy,변경된 속성과 동일 속성인 적 핸드 카드 1 파괴,instant,medium,누락된 후속 효과 추가
 X08888,5,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,modify_stats,"AP ▲3, DP=1, HP 2xC3",while_on_field,medium,누락된 후속 효과 추가
 X08834,5,"증거자료 : ○, 0 / 0 / 0.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP+0",while_equipped,high,누락된 후속 효과 추가
-X08846,6,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간이 있음",,enemy_field_unit_1,move_card,원본 카드로 적 핸드 빈공간 이동,instant,medium,누락된 후속 효과 추가
+X08846,5,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간이 있음",,enemy_field_unit_1,move_card,원본 카드로 적 핸드 빈공간 이동,instant,medium,누락된 후속 효과 추가
 X08859,4,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08861,7,"천상의검 : 천상의위엄, +1 / 0 / +1.",on_equip,,,equipped_unit,grant_skill,천상의위엄,while_equipped,medium,아이템 부여 기술
 X08891,6,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,산타복 코인률
