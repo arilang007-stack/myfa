@@ -17,7 +17,7 @@ X09037,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kil
 X09042,1,만월의광기 : 자신 파괴시 아군 백필드 [켈타인의성] 지형 카드를 [만월의밤] 지형 카드로 교체한 후,on_destroy,아군 백필드에 켈타인의성 지형 존재,,ally_backfield_terrain,transform_card,켈타인의성을 만월의밤으로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09044,1,이미지카피 : 자신 파괴시 아군 소각장에 위치한 아이템 카드 4장을 삭제하고,on_destroy,아군 소각장 아이템 카드 4장 이상,,ally_discard_pile,destroy,아군 소각장 아이템 카드 4장 삭제,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09045,1,"고양이언니 : 자신 파괴시 적 소각장 [카투칸] 유닛수만큼의 AP/HP를 가지는 샤먼캣(●,야수능력, 연합공격기술) 유닛을 아군 필드 맨뒤에 행동불능으로 소환.",on_destroy,적 소각장에 카투칸 유닛 존재,,last_ally_field_unit,create_card,"샤먼캣을 행동불능으로 소환, AP/HP=카투칸 수",instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
-X09046,1,기타슬래핑 : 자신 파괴시 아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,ally_empty_slot,create_card,아군 핸드 빈공간에 스윗드러밍 생성,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09046,1,기타슬래핑 : 자신 파괴시 아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,enemy_hand_card_one,create_card,아군 핸드 빈공간에 스윗드러밍 생성,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09047,1,암살무기투척 : 자신 파괴시 적 필드 아이템 미장착 최고 레벨 유닛 1에게 능력치가 변경된 [먼지의도끼] 장착.,on_destroy,적 필드 아이템 미장착 최고 레벨 유닛,,enemy_field_unit_1,equip_card,능력치 변경된 먼지의도끼 장착,while_equipped,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09054,1,연속공격 : AP 1 이상으로 공격시 AP 1 감소후 ×2 의 AP로 공격한다.,on_attack,AP 1 이상 공격,,self,set_attack_power,AP-1 후 2배 AP로 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
 X09055,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
@@ -75,7 +75,7 @@ X09004,1,"근원의지혜 : 방어시, 아군 필드 행동가능한 다음 위�
 X09004,1,두번째 방어시 부터는 적 유닛의 공격력에 의해 피해를 당해 감소된 AP / DP / HP의 원본 유닛으로 교체됩니다.,on_defend,두 번째 방어 이후,,next_ally_field_unit,transform_card,적 공격으로 감소된 AP/DP/HP의 원본 유닛으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
 X09005,1,"아군 필드에 ""아츠카에삭""이 없으면 아군 필드 다음 위치에 능력치가 영구히 변경된 ""아츠카에삭(●○, 강한은폐, 3+C2 / 1 / 3)""을 소환한다.",on_attack,"AP 1 이상 공격, 아군 필드에 아츠카에삭 없음",,next_ally_field_unit,create_card,능력치 변경된 아츠카에삭 소환,instant,medium,공통 섀도우·상태 및 후속 효과
 X09006,1,고갈상태 : 상태 해제시 아이템 미착용 유닛일 경우 파괴.,on_status_end,아이템 미착용 유닛,,self,destroy,자신 파괴,instant,high,공통 섀도우·상태 및 후속 효과
-X09007,1,적 핸드에 위치한 지형 수+1 만큼 자신의 AP/HP를 증가시킨다.,on_kill,적 핸드에 메마른대지 카드가 2장 이상이면 지형 변경 없이 적용,,self,modify_stats,적 핸드 지형 수+1만큼 AP/HP 증가,instant,medium,공통 섀도우·상태 및 후속 효과
+X09007,1,적 핸드에 위치한 지형 수+1 만큼 자신의 AP/HP를 증가시킨다.,on_kill,적 1 파괴시,,self,modify_stats,적 핸드 지형 수+1만큼 AP/HP 증가,instant,medium,공통 섀도우·상태 및 후속 효과
 X09008,1,"자신 파괴시, 아군 필드 빈공간에 ""로젠나이트"", ""천상의검사S""을 소환한 후",on_destroy,아군 필드 빈공간 있음,,ally_empty_slot,create_card,"로젠나이트, 천상의검사S 소환",instant,medium,공통 섀도우·상태 및 후속 효과
 X09008,1,"아군 핸드 지형 제외 카드 1을 ""창공""으로 교체한다.",on_destroy,,,ally_hand_card_one,transform_card,지형 제외 핸드 카드 1을 창공으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
 X09012,1,※ [슬라임번식]마법의 상단 효과(아군 필드 유닛 1이 슬라임 유닛이면 아군 필드 빈공간에 슬라임 복사하여 소환)은 에피소드 슬라임만 적용됩니다.,other,,,game,none,"에피소드 슬라임 전용 안내, 해당 카드에는 적용되지 않음",,high,소환·희생·헌신 효과 분리
@@ -126,31 +126,31 @@ X09047,1,"먼지의도끼, ●○, (장비능력 유닛 장착 가능), 방패�
 X09047,1,"먼지의도끼, ●○, (장비능력 유닛 장착 가능), 방패파괴, 0/0/-4.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP-4",while_equipped,medium,지형·소울·시크릿 상태 효과
 X09054,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09054,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09054,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09054,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09054,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09055,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09055,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09055,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09055,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09055,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09056,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09056,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09056,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09056,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09056,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09057,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09057,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09057,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09057,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09057,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09058,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09058,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09058,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09058,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09058,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09059,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09059,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09059,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09059,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09059,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09060,1,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,응축 상태,n_turns:6,high,지형·소울·시크릿 상태 효과
 X09060,1,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,지형·소울·시크릿 상태 효과
-X09060,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,,self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
+X09060,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,속성 유소울 1 (사용할 때마다 1소울 추가),self,convert_soul,속성 유소울 1을 유지비(무소울)로 변경,permanent,medium,지형·소울·시크릿 상태 효과
 X09060,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09063,1,해당 유닛은 소환시 [경량화] 상태가 4턴부여됩니다.,on_summon,,,self,apply_status,경량화 상태,n_turns:4,high,지형·소울·시크릿 상태 효과
 X09063,1,"경량화 상태 : 상태 발동시 아군 핸드 슬롯 유닛 1의 유지비 1을 자신의 속성 유소울로 영구히 교체한다,(무속성이면 NCS).",on_status_start,아군 핸드 슬롯 1이 유닛,,ally_hand_unit_one,convert_soul,유지비 1을 해당 유닛 속성 유소울로 영구 교체 (무속성은 NCS),permanent,medium,지형·소울·시크릿 상태 효과
@@ -265,7 +265,7 @@ X09005,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누�
 X09006,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
 X09007,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
 X09008,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,누락된 획득처·후속 효과
-X09046,1,아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,enemy_empty_slot,create_card,적 핸드 빈공간에 스윗드러밍 마법 생성,instant,medium,누락된 획득처·후속 효과
+X09046,1,아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,,,enemy_hand_card_one,create_card,적 핸드 빈공간에 스윗드러밍 마법 생성,instant,medium,누락된 획득처·후속 효과
 X09086,1,소환시 소울의주인이 해제되며,on_summon,,,self,remove_status,소울의주인 상태 해제,instant,high,누락된 획득처·후속 효과
 X09086,1,"적 핸드 유닛 1,2도 소각한다.",on_destroy,,,enemy_hand_all,destroy,"적 핸드 유닛 1,2 소각",instant,medium,누락된 획득처·후속 효과
 X09102,1,유닛간 상성으로 인한 상태와 유닛/아이템 상성은 사라지지 않습니다.,passive,,,game,none,상성으로 인한 상태·유닛/아이템 상성은 유지,while_on_field,high,누락된 획득처·후속 효과
