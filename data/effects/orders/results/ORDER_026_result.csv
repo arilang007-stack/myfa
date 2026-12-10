@@ -1,146 +1,146 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X06047,1,아군핸드 카드1을 크로스보우병으로 교체,activated,,,ally_hand_card_one,transform_card,크로스보우병,instant,high,
-X06047,2,아군 필드 다음 위치 육탄전 최대 3장 생성,activated,교체된 카드가 아이템이면,,next_ally_field_unit,create_card,육탄전 최대 3장,instant,medium,다음 위치
-X06047,3,궁수지원 마법 최대 2장 생성,activated,교체된 카드가 아이템이 아니면,,ally_hand_all,create_card,궁수지원 최대 2장,instant,medium,핸드 생성
-X06048,1,아군 필드 다음 위치에 어스퀘이크 마법1 소환,activated,,,next_ally_field_unit,create_card,어스퀘이크 마법1,instant,high,다음 위치
-X06048,2,아군 핸드 지형 제외 카드1을 레벨이 감소한 어스퀘이크로 교체,activated,,,ally_hand_card_one,transform_card,어스퀘이크; 레벨 감소량=적 핸드 빈공간 수,instant,medium,카드 선택 및 감소량 산식
+X06047,1,"아군핸드 카드1을 ""크로스보우병"" / 으로 교체 후, 교체 카드가",activated,,,ally_hand_card_one,transform_card,크로스보우병,instant,high,
+X06047,2,"카드가 아이 / 템이면 아군 필드 다음 위치 ""육 / 탄전"" 최대 3장 생성",activated,교체된 카드가 아이템이면,,next_ally_field_unit,create_card,육탄전 최대 3장,instant,medium,다음 위치
+X06047,3,"최대 3장 생성. 교체 카드 / 가 아이템이 아니면 ""궁수지원"" / 마법 최대 2장",activated,교체된 카드가 아이템이 아니면,,ally_hand_all,create_card,궁수지원 최대 2장,instant,medium,핸드 생성
+X06048,1,"아군 필드 다음 위치에 ""어스퀘이 / 크"" 마법1을 소환하고, 아군 핸드",activated,,,next_ally_field_unit,create_card,어스퀘이크 마법1,instant,high,다음 위치
+X06048,2,"소환하고, 아군 핸드 / 지형 제외 카드1을 적 핸드 빈공 / 간만큼 레벨이 감소한",activated,,,ally_hand_card_one,transform_card,어스퀘이크; 레벨 감소량=적 핸드 빈공간 수,instant,medium,카드 선택 및 감소량 산식
 X06049,1,"아군 소각장 유니크, 이카젠 등급을 제외한 최고레벨 유닛1을 아군 필드 맨뒤에 소환",activated,아군 소각장 빛속성 유닛 수≥ceil(소환 유닛 레벨/2),,last_ally_field_unit,create_card,소각장 최고레벨 유닛1; 유니크·이카젠 제외,instant,medium,맨 뒤
 X06049,2,소환된 유닛 레벨 절반(올림)만큼 아군 소각장의 빛속성 유닛을 삭제,activated,아군 소각장 빛속성 유닛 충분,,ally_discard_pile,destroy,빛속성 유닛 수=소환 유닛 레벨÷2 올림,instant,medium,수량 산식
-X06050,1,아군 소각장 숲속의대피처 또는 자폭공격 1장 삭제,activated,,,ally_discard_pile,destroy,숲속의대피처 또는 자폭공격 1,instant,medium,카드 선택
-X06050,2,아군 필드 야수능력 유닛의 AP/HP를 영구히 2 증가,activated,아군 필드 야수 능력 유닛 레벨≤4,,all_allies,modify_stats,"AP+2, HP+2",permanent,high,
-X06050,3,아군 필드 야수능력 유닛의 AP/HP를 영구히 3 증가,activated,아군 필드 야수 능력 유닛 레벨≥5,,all_allies,modify_stats,"AP+3, HP+3",permanent,high,
-X06050,4,아군 덱 맨 위에 숲속의대피처 생성,activated,발동후 아군 핸드 슬롯1이 빈공간이면,,game,create_card,숲속의대피처,instant,high,
-X06050,5,아군 덱 맨 위에 자폭공격 생성,activated,발동후 아군 핸드 슬롯1이 비어있지 않으면,,game,create_card,자폭공격,instant,high,
-X06051,1,아군 필드 유닛 AP/HP 2 증가,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,필드 대상
+X06050,1,"아군 소각장 ""숲속의대피처"" 또는 / ""자폭공격""을 1장 삭제후 아군 필 / 드 야수능력",activated,,,ally_discard_pile,destroy,숲속의대피처 또는 자폭공격 1,instant,medium,카드 선택
+X06050,2,"드 야수능력 유닛이 4레벨이하면 / AP/HP를 영구히 2, 5레벨이상이면 / AP/HP를 영구히",activated,아군 필드 야수 능력 유닛 레벨≤4,,all_allies,modify_stats,"AP+2, HP+2",permanent,high,
+X06050,3,"야수능력 유닛이 4레벨이하면 / AP/HP를 영구히 2, 5레벨이상이면 / AP/HP를 영구히 3",activated,아군 필드 야수 능력 유닛 레벨≥5,,all_allies,modify_stats,"AP+3, HP+3",permanent,high,
+X06050,4,"공간이면 ""숲속의대피처"", 아니면 / ""자폭공격"" 아군 덱 맨위에 생성",activated,발동후 아군 핸드 슬롯1이 빈공간이면,,game,create_card,숲속의대피처,instant,high,
+X06050,5,맨위에 생성,activated,발동후 아군 핸드 슬롯1이 비어있지 않으면,,game,create_card,자폭공격,instant,high,
+X06051,1,"유닛이면, 아군 필드 유닛 / AP/HP 2, 아군 핸드 유닛 AP/HP",activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,필드 대상
 X06051,2,아군 핸드 유닛 AP/HP 1 증가,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,ally_hand_all,modify_stats,"AP+1, HP+1",n_turns:1,high,
 X06051,3,적 필드 유닛1부터 공방체 단계별 데미지,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,all_enemies,deal_damage,방체 단계별 데미지 대상 수=증가한 AP/HP 수치 합,instant,medium,증가 수치 합
-X06051,4,아군 핸드 흡혈박쥐동굴 마법1의 레벨을 1 감소,activated,발동후,,ally_hand_card_one,modify_level,흡혈박쥐동굴 레벨-1; 최소 2,instant,high,
-X06052,1,적 필드 유닛을 아군 필드 맨 뒤 행동불능으로 이동,activated,아군 핸드/필드 유닛이 모두 매료공격 보유,,last_ally_field_unit,move_card,적 필드 유닛 수=아군 필드 매료공격 유닛 수; 맨 뒤; 행동불능,instant,medium,동적 대상 수
-X06052,2,아군 백필드 지형1 파괴,activated,이동한 적 유닛들의 레벨 합≥5,,ally_backfield_terrain,destroy,아군 백필드 지형1,instant,high,
-X06053,1,"아군 백필드 이름에 죽음이 포함된 지형1,2를 묘지로 교체",activated,아군 백필드 죽음 이름 지형 2개 이상,,ally_backfield_terrain,transform_card,"이름에 죽음 포함 지형1,2→묘지",instant,medium,지형 대상
+X06051,4,"단계별 데미지. / ※ 발동후, 아군 핸드에 위치한 / ""흡혈박쥐동굴"" 마법1의 레벨을 / 1",activated,발동후,,ally_hand_card_one,modify_level,흡혈박쥐동굴 레벨-1; 최소 2,instant,high,
+X06052,1,"보유시, 아군 필드 매료공격 / 유닛 수만큼 적 필드 유닛을 아군 / 필드 맨",activated,아군 핸드/필드 유닛이 모두 매료공격 보유,,last_ally_field_unit,move_card,적 필드 유닛 수=아군 필드 매료공격 유닛 수; 맨 뒤; 행동불능,instant,medium,동적 대상 수
+X06052,2,레벨합이 / 5이상이면 아군 백필드,activated,이동한 적 유닛들의 레벨 합≥5,,ally_backfield_terrain,destroy,아군 백필드 지형1,instant,high,
+X06053,1,"이름에 ""죽음""이 포함된 아군 백필 / 드 지형1,2를 ""묘지",activated,아군 백필드 죽음 이름 지형 2개 이상,,ally_backfield_terrain,transform_card,"이름에 죽음 포함 지형1,2→묘지",instant,medium,지형 대상
 X06053,2,적 필드 유닛1에게 턴의 일의자리만큼 공방체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지=현재 턴 일의자리,instant,medium,턴 숫자
-X06053,3,아군 필드 다음 위치에 스컬스웜1 소환,activated,적 필드 유닛1 파괴됨,,next_ally_field_unit,create_card,스컬스웜 1,instant,high,다음 위치
+X06053,3,공방체 단계별 데미지. 적 파괴시 / 아군 필드 다음 위치에 스컬스웜1,activated,적 필드 유닛1 파괴됨,,next_ally_field_unit,create_card,스컬스웜 1,instant,high,다음 위치
 X06053,4,광폭화 상태를 무한턴 부여하여 소환,activated,적 필드 유닛1 파괴되지 않음,,next_ally_field_unit,create_card,스컬스웜 1; 광폭화 persistent,instant,medium,다음 위치
 X06053,5,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06054,1,적 필드 카드1 파괴,activated,아군 필드 불속성 유닛1 이름 수=적 필드 카드1 이름 수,,slot_card,destroy,적 필드 카드1,instant,high,
-X06054,2,적 필드 유닛1에게 HP 데미지,activated,두 이름 수가 다름,,enemy_field_unit_1,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,이름 수 산식
-X06054,3,적 필드 유닛2에게 HP 데미지,activated,두 이름 수가 다름,,enemy_field_unit_2,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,
+X06054,2,이름수 / 와 적 필드,activated,두 이름 수가 다름,,enemy_field_unit_1,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,이름 수 산식
+X06054,3,적 필,activated,두 이름 수가 다름,,enemy_field_unit_2,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,
 X06054,4,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06055,1,적 필드 맨뒤 유닛1부터 방체 단계별 데미지,activated,,,last_enemy_field_unit,deal_damage,방체 단계별 데미지=아군 필드 물속성 유닛1 이름 수+적 핸드 카드1 이름 수; 대상 수=아군 필드 빈공간 수,instant,medium,수량 및 대상 산식
 X06055,2,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
-X06056,1,아군 필드 빈공간에 차례대로 휨머슈룸맨 소환,activated,아군 백필드 빈공간 존재,,ally_empty_slot,create_card,휨머슈룸맨 수=아군 백필드 빈공간 수÷2 올림,instant,medium,빈공간 순서
+X06056,1,"빈공간수 절반(올림) / 만큼 아군 필드 빈공간에 차례대 / 로 ""휨머슈룸맨"" 소환. 소환",activated,아군 백필드 빈공간 존재,,ally_empty_slot,create_card,휨머슈룸맨 수=아군 백필드 빈공간 수÷2 올림,instant,medium,빈공간 순서
 X06056,2,아군 소각장 머슈룸 종족 유닛을 적 필드 빈공간 수만큼 소각,activated,소환 유닛 수≤2; 아군 소각장 머슈룸 유닛 충분,,ally_discard_pile,destroy,머슈룸 종족 유닛 수=적 필드 빈공간 수,instant,medium,소각 수
-X06056,3,소환된 휨머슈룸맨에게 거대말벌침 장착,activated,소환 유닛 수≤2,,equipped_unit,equip_card,거대말벌침,while_equipped,high,
+X06056,3,"소환된 휨머슈룸맨에 / 게 ""거대말벌침",activated,소환 유닛 수≤2,,equipped_unit,equip_card,거대말벌침,while_equipped,high,
 X06056,4,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
 X06057,1,"적 필드 맨앞, 맨뒤 유닛에게 각각 방체 단계별 데미지",activated,아군 백필드 금속속성 지형 존재,,last_enemy_field_unit,deal_damage,방체 단계별 데미지=금속속성 지형1 이름 수×이름부족수,instant,medium,맨앞·맨뒤 각각
-X06057,2,아군 백필드 LP=1이상 금속속성 지형1을 가려진하늘로 교체,activated,아군 백필드 LP≥1 금속속성 지형 존재,,ally_backfield_terrain,transform_card,가려진하늘,instant,high,
+X06057,2,"아군 백필 / 드에 위치한 LP=1이상 금속속성 / 지형1을 ""가려진하늘""로 교체",activated,아군 백필드 LP≥1 금속속성 지형 존재,,ally_backfield_terrain,transform_card,가려진하늘,instant,high,
 X06057,3,디스히어로 카드,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과
-X06059,1,적 필드 유닛1의 AP/HP를 각각 자신의 HP-레벨만큼 감소,activated,대상 HP≥레벨,,enemy_field_unit_1,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
-X06059,2,적 필드 유닛2의 AP/HP를 각각 자신의 HP-레벨만큼 감소,activated,대상 HP≥레벨,,enemy_field_unit_2,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
-X06059,3,적 필드 유닛3의 AP/HP를 각각 자신의 HP-레벨만큼 감소,activated,대상 HP≥레벨,,enemy_field_unit_3,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
+X06059,1,"적 필드 유닛 1,2,3의 AP/HP를 / 각각 자신의 HP -",activated,대상 HP≥레벨,,enemy_field_unit_1,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
+X06059,2,자신의 레벨,activated,대상 HP≥레벨,,enemy_field_unit_2,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
+X06059,3,자신의 레벨 / 만큼,activated,대상 HP≥레벨,,enemy_field_unit_3,modify_stats,AP/HP 감소량=대상 자신의 HP-레벨,n_turns:1,medium,HP가 레벨보다 낮으면 효과 없음
 X06059,4,디스히어로 카드,activated,대상 HP≥레벨,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,medium,HP가 레벨보다 낮으면 효과 없음
 X06060,1,아군 필드 다음위치에 랜덤마법1 소환,activated,아군 백필드 생성유소울이 없거나 LP≥2 듀얼지형 존재,,next_ally_field_unit,create_card,랜덤마법1; 적 백필드 지형 속성별 대응 마법,instant,medium,다음 위치
-X06060,2,아군 핸드 유닛 제외 카드 모두 소각,activated,발동후 소환된 마법과 적 백필드 지형1 속성이 일치,,ally_hand_all,discard_card,유닛 제외 카드 전체,instant,high,
-X06061,1,적 필드 아이템 미장착 최고 유지비 유닛1의 기호를 영구히 제거,activated,아군 핸드 또는 필드에 저주과 아이템 존재; 적 필드 아이템 미장착 유닛 중 최고 유지비,,enemy_field_unit_1,remove_symbol,모든 기호,instant,medium,최고 유지비 선택
-X06061,2,저주과 아이템을 장착,activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,equip_card,저주과,while_equipped,high,
+X06060,2,군 핸드에 위치한 유닛 제외 카드 / 를 모두,activated,발동후 소환된 마법과 적 백필드 지형1 속성이 일치,,ally_hand_all,discard_card,유닛 제외 카드 전체,instant,high,
+X06061,1,"아이템 존재시, 적 필드 아이템을 / 장착하지 않은 최고 유지비 보유 / 유닛1의 기호를",activated,아군 핸드 또는 필드에 저주과 아이템 존재; 적 필드 아이템 미장착 유닛 중 최고 유지비,,enemy_field_unit_1,remove_symbol,모든 기호,instant,medium,최고 유지비 선택
+X06061,2,"제거한 후 / ""저주과"" 아이템을",activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,equip_card,저주과,while_equipped,high,
 X06061,3,행동불능시킨다,activated,아군 핸드 또는 필드에 저주과 아이템 존재,,enemy_field_unit_1,apply_status,행동불능,n_turns:1,high,
 X06061,4,저주과 : *0 / *0 / +4 +5%,activated,,,equipped_unit,set_stats,"AP=0, DP=0, HP+4; +5%",while_equipped,medium,아이템 수치
 X06062,1,아티팩트 종족 유닛1에게 거대화 상태를 3턴간 부여,activated,아군 필드 HP≤7; 대상 아티팩트 종족 유닛1이 아이템 장착,,ally_field_unit_1,apply_status,거대화,n_turns:3,high,
-X06063,1,적 필드 유닛1에게 HP 데미지,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=아군 필드 리자드 종족 최고 유지비 유닛 유지비×2,instant,medium,유지비 산식
+X06063,1,적 필드 유닛 1에게 아군 필드,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=아군 필드 리자드 종족 최고 유지비 유닛 유지비×2,instant,medium,유지비 산식
 X06063,2,해당 유닛의 유지비1을 유소울로 영구히 교체,activated,,,enemy_field_unit_1,modify_upkeep,유지비1을 유소울로 교체,permanent,medium,유지비 교체
-X06063,3,아스크긴에게 유니온 상태를 4턴간 부여,activated,대상 유닛이 아스크긴이면,,enemy_field_unit_1,apply_status,유니온,n_turns:4,high,
-X06064,1,아군 소각장 새벽의극대 마법1을 삭제,activated,,,ally_discard_pile,destroy,새벽의극대 마법1,instant,high,
+X06063,3,유니 / 온 상태를 4턴간,activated,대상 유닛이 아스크긴이면,,enemy_field_unit_1,apply_status,유니온,n_turns:4,high,
+X06064,1,"아군 소각장의 ""새벽의극대"" 마법 / 1을 삭제",activated,,,ally_discard_pile,destroy,새벽의극대 마법1,instant,high,
 X06064,2,적 필드 유닛 전체에게 마력약화 상태 2턴간 부여,activated,,,all_enemies,apply_status,마력약화,n_turns:2,high,
 X06064,3,아군 필드 독 종족 유닛에게 마력강화 상태를 3턴간 부여,activated,대상 수=마력약화 부여 유닛 수÷2 올림; 아군 필드 독 종족 유닛,,all_allies,apply_status,마력강화,n_turns:3,medium,대상 수 산식
 X06065,1,적 필드 카드1을 아군 필드 다음 위치에 행동가능으로 이동,activated,카드 레벨<아군 핸드/필드 칭고르 소속 유닛 종족 종류 수,,next_ally_field_unit,move_card,적 필드 카드1→아군 필드 다음 위치; 행동가능,instant,medium,종족 종류 수
 X06066,1,아군 핸드/필드 골렘 종족 유닛 전체 각각 DP-1,activated,아군 핸드 또는 필드 골렘 종족 유닛 1 이상,,all_allies,modify_stats,DP-1,n_turns:1,high,
-X06066,2,"적 핸드/필드 유닛 중 AP/DP/HP의 상향, 고정기호를 모두 영구 제거",activated,대상 수=DP가 감소한 아군 골렘 유닛 수,,other,remove_symbol,"▲, ★",permanent,medium,적 핸드·필드 복합 대상
+X06066,2,"감소한 / 유닛 수만큼 적 핸드/필드 유닛의 / AP,DP,HP의 상향, 고정기호를",activated,대상 수=DP가 감소한 아군 골렘 유닛 수,,other,remove_symbol,"▲, ★",permanent,medium,적 핸드·필드 복합 대상
 X06066,3,일반공격 부여,activated,대상 수=DP가 감소한 아군 골렘 유닛 수,,other,grant_skill,일반공격,n_turns:1,medium,적 핸드·필드 복합 대상
-X06067,1,아군 백필드 성당내부1 파괴,activated,아군 필드 유닛이 모두 엔젤 종족; 성당내부 존재,,ally_backfield_terrain,destroy,성당내부1,instant,high,
-X06067,2,아군 필드 다음 위치에 디바인 상태가 4턴간 부여된 엔젤나이트 유닛1 소환,activated,아군 필드 유닛이 모두 엔젤 종족; 성당내부1 파괴,,next_ally_field_unit,create_card,엔젤나이트 1; 디바인 4턴,instant,medium,다음 위치
+X06067,1,"아군 백필드 ""성당내부"" 1을 / 파괴하고, 아군",activated,아군 필드 유닛이 모두 엔젤 종족; 성당내부 존재,,ally_backfield_terrain,destroy,성당내부1,instant,high,
+X06067,2,"아군 백필드 ""성당내부"" 1을 / 파괴하고, 아군 필드 다음 위치에 / 디바인 상태가 4턴간",activated,아군 필드 유닛이 모두 엔젤 종족; 성당내부1 파괴,,next_ally_field_unit,create_card,엔젤나이트 1; 디바인 4턴,instant,medium,다음 위치
 X06068,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06068,2,파괴한 마법 레벨과 홀짝이 다른 적 필드 유닛 전체에게 방체 단계별 데미지,activated,적 필드 유닛 레벨 홀짝≠파괴 마법 레벨 홀짝,,all_enemies,deal_damage,방체 단계별 데미지=파괴 마법 레벨+1,instant,medium,레벨 홀짝
-X06068,3,아군 핸드 빈공간에 해골던지기 마법1 생성,activated,적 필드에 3레벨 이하 마법이 없어서 실패,,ally_hand_card_one,create_card,해골던지기 1,instant,high,
+X06068,2,파괴한 마법카드의 레벨과 홀짝이 / 다른 적 필드 유닛 전체에게 파괴 / 한 마법,activated,적 필드 유닛 레벨 홀짝≠파괴 마법 레벨 홀짝,,all_enemies,deal_damage,방체 단계별 데미지=파괴 마법 레벨+1,instant,medium,레벨 홀짝
+X06068,3,"실패시, 아군 핸드 빈 공간에 / ""해골던지기",activated,적 필드에 3레벨 이하 마법이 없어서 실패,,ally_hand_card_one,create_card,해골던지기 1,instant,high,
 X06069,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06069,2,적 필드 유닛1에게 HP 데미지,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=파괴 마법 카드1 레벨,instant,medium,
-X06069,3,적 필드 유닛2에게 HP 데미지,activated,,,enemy_field_unit_2,deal_damage,HP 데미지=파괴 마법 카드1 레벨,instant,medium,
-X06069,4,아군 핸드 빈공간에 파이어볼 1 생성,activated,적 필드에 3레벨 이하 마법이 없어서 실패,,ally_hand_card_one,create_card,파이어볼 1,instant,high,
+X06069,2,적 필드 3레벨이하 마법1,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=파괴 마법 카드1 레벨,instant,medium,
+X06069,3,필드 유닛,activated,,,enemy_field_unit_2,deal_damage,HP 데미지=파괴 마법 카드1 레벨,instant,medium,
+X06069,4,"실패시, 아군 핸드 빈 공간에 / ""파이어볼""을 1",activated,적 필드에 3레벨 이하 마법이 없어서 실패,,ally_hand_card_one,create_card,파이어볼 1,instant,high,
 X06070,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06070,2,적 필드 유닛1의 AP/DP/HP를 파괴한 마법 레벨 수치만큼 나눈다,activated,,,enemy_field_unit_1,modify_stats,AP/DP/HP=각 기존 수치÷파괴 마법 레벨 내림,instant,medium,나눗셈 산식
+X06070,2,파괴한 마법 카드1의 레벨 수치만 / 큼 적 필드 유닛1의 AP/DP/HP를,activated,,,enemy_field_unit_1,modify_stats,AP/DP/HP=각 기존 수치÷파괴 마법 레벨 내림,instant,medium,나눗셈 산식
 X06070,3,다음턴 아군 생성 물소울을 증가,activated,적 필드에 3레벨 이하 마법이 없어 실패,,own_player,generate_soul,다음턴 생성 물소울 증가량=ceil((아군+적군 핸드 빈공간 수)/2),instant,medium,다음턴 자원
 X06071,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06071,2,아군 필드 숲속성 유닛 전체의 AP 증가,activated,,,all_allies,modify_stats,AP 증가량=파괴 마법 카드의 유소울+1,n_turns:1,medium,유소울 수치
-X06071,3,아군 필드 맨뒤에 정글안내자C 유닛1을 행동불능으로 생성,activated,적 필드에 3레벨 이하 마법이 없어 실패,,last_ally_field_unit,create_card,정글안내자C 1; 행동불능,instant,high,맨 뒤
+X06071,2,"1만 / 큼 아군 필드 숲속성 유닛 전체의 / AP를 증가시킨다. / ※ 실패시, 아군 필드",activated,,,all_allies,modify_stats,AP 증가량=파괴 마법 카드의 유소울+1,n_turns:1,medium,유소울 수치
+X06071,3,"증가시킨다. / ※ 실패시, 아군 필드 맨뒤에 ""정 / 글안내자C"" 유닛1을",activated,적 필드에 3레벨 이하 마법이 없어 실패,,last_ally_field_unit,create_card,정글안내자C 1; 행동불능,instant,high,맨 뒤
 X06072,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06072,2,파괴한 마법 카드와 레벨이 같은 적 핸드 카드1을 소각,activated,,,enemy_hand_card_one,destroy,파괴 마법과 같은 레벨의 적 핸드 카드1,instant,medium,레벨 일치
+X06072,2,3레벨이하 마법1 파괴 후 / 파괴한 마법 카드와 레벨이 같은 / 적 핸드 카드1을,activated,,,enemy_hand_card_one,destroy,파괴 마법과 같은 레벨의 적 핸드 카드1,instant,medium,레벨 일치
 X06072,3,아군 핸드 시크릿 제외 금속 아이템1을 복사하여 빈공간에 생성,activated,적 필드에 3레벨 이하 마법이 없어 실패; 아군 핸드 금속 아이템 존재,,ally_hand_all,create_card,아군 핸드 시크릿 제외 금속 아이템1 복사,instant,medium,복사
 X06072,4,소각장 금속 아이템1을 아군 핸드 빈공간으로 이동,activated,실패; 아군 핸드에 아이템이 없음,,ally_discard_pile,move_card,금속 아이템1→아군 핸드 빈공간,instant,medium,
 X06073,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
 X06073,2,적 필드 다음 유닛1에게 공방체 단계별 데미지,activated,,,next_enemy_field_unit,deal_damage,방체 단계별 데미지=파괴 마법 레벨×4,instant,medium,다음 유닛
 X06073,3,아군 LP를 1로 변경,activated,적 필드에 3레벨 이하 마법이 없어 실패; 아군 LP=0,,own_player,modify_lp,LP=1,instant,high,
 X06074,1,적 필드 3레벨 이하 마법1 파괴,activated,,,slot_card,destroy,적 필드 3레벨 이하 마법1,instant,high,
-X06074,2,파괴한 마법 레벨과 같은 수치 슬롯의 적 필드 카드1을 적 필드 맨 뒤 행동불능으로 이동,activated,,,last_enemy_field_unit,move_card,해당 슬롯 카드1→적 필드 맨 뒤; 행동불능,instant,medium,슬롯 번호 선택
-X06074,3,아군 핸드 카드1의 레벨을 1 감소,activated,실패; 핸드 카드1이 마법 또는 인첸트,,ally_hand_card_one,modify_level,레벨-1; 최소2,instant,high,
-X06074,4,아군 핸드 카드1의 레벨을 2 감소,activated,실패; 핸드 카드1이 아이템 또는 유닛,,ally_hand_card_one,modify_level,레벨-2; 최소2,instant,high,
-X06075,1,적 필드 유닛1의 HP를 아군 필드 마법 수와 동일하게 변경,activated,아군 백필드 지형 생성 유소울이 모두 암흑소울,,enemy_field_unit_1,set_stats,HP=아군 필드 마법 수,instant,medium,HP 설정
+X06074,2,레벨과 같은 / 수치의 슬롯에 위치한 적 필드 / 카드 1을 적 필드 맨,activated,,,last_enemy_field_unit,move_card,해당 슬롯 카드1→적 필드 맨 뒤; 행동불능,instant,medium,슬롯 번호 선택
+X06074,3,"이동시킨다. / ※ 실패시, 아군 핸드",activated,실패; 핸드 카드1이 마법 또는 인첸트,,ally_hand_card_one,modify_level,레벨-1; 최소2,instant,high,
+X06074,4,핸드 카드1이,activated,실패; 핸드 카드1이 아이템 또는 유닛,,ally_hand_card_one,modify_level,레벨-2; 최소2,instant,high,
+X06075,1,"모두 암흑소울이면, 적 필드 유닛 / 1의 HP를 아군",activated,아군 백필드 지형 생성 유소울이 모두 암흑소울,,enemy_field_unit_1,set_stats,HP=아군 필드 마법 수,instant,medium,HP 설정
 X06075,2,적 필드 유닛1을 제외한 아군적군 필드 유닛 전체에게 각각 HP 데미지,activated,아군 백필드 지형 생성 유소울이 모두 암흑소울,,other,deal_damage,HP 데미지=적 필드 유닛1의 HP 감소 수치; 대상에서 적 필드 유닛1 제외,instant,medium,아군·적군 필드 전체 대상; 적 필드 유닛1 제외
-X06076,1,아군 백필드 지형 2 파괴,activated,,,ally_backfield_terrain,destroy,아군 백필드 지형 2장,instant,high,
+X06076,1,"아군 백필드 지형을 2 파괴후, 파 / 괴된 지형",activated,,,ally_backfield_terrain,destroy,아군 백필드 지형 2장,instant,high,
 X06076,2,적 필드 유닛1부터 방체 단계별 데미지,activated,,,all_enemies,deal_damage,방체 단계별 데미지=파괴된 지형 이름 수 합,instant,medium,지형 이름 수
 X06077,1,적 필드 유닛 전체의 기술을 영구히 일반공격기술로 변경,activated,,,all_enemies,replace_skill,모든 기술→일반공격기술,permanent,high,
 X06077,2,변경된 유닛 전체 HP 1 감소,activated,,,all_enemies,modify_stats,HP-1,n_turns:1,high,
-X06078,1,아군 유닛 전체 각각 자신과 같은 능력을 가진 유닛 수만큼 AP/HP 증가,activated,,,all_allies,modify_stats,각 AP/HP 증가량=자신과 같은 능력을 가진 유닛 수; 1개만 있으면 +1,n_turns:1,medium,능력 종류별 계산
+X06078,1,아군 유닛 전체 각각 자신과 같은 / 능력을 가진 유닛 수만큼 AP/HP,activated,,,all_allies,modify_stats,각 AP/HP 증가량=자신과 같은 능력을 가진 유닛 수; 1개만 있으면 +1,n_turns:1,medium,능력 종류별 계산
 X06079,1,적 필드 유닛을 행동불능,activated,아군 필드 유닛 1 이상; 적 필드 유닛 수>아군 필드 유닛 수; 대상 수=적 유닛 수-아군 유닛 수,,all_enemies,apply_status,행동불능,n_turns:1,medium,대상 수
-X06079,2,아군 필드 유닛1의 HP 증가,activated,아군 필드 유닛 1 이상; 적 필드 유닛 수>아군 필드 유닛 수,,ally_field_unit_1,modify_stats,HP 증가량=행동불능시킨 적 유닛 수,n_turns:1,medium,동적 수량
+X06079,2,"아군 필드 유닛이 1 이상이고, 적 / 필드 유닛이 아군 필드",activated,아군 필드 유닛 1 이상; 적 필드 유닛 수>아군 필드 유닛 수,,ally_field_unit_1,modify_stats,HP 증가량=행동불능시킨 적 유닛 수,n_turns:1,medium,동적 수량
 X06080,1,아군 다음턴 소울코스트시 생성하는 대지 소울을 증가,activated,,,own_player,generate_soul,다음턴 대지소울 증가량=적 필드 카드1 이름 수,instant,medium,이름 수
 X06080,2,적 필드 유닛1에게 HP 데미지,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=적 필드 카드1 이름 수÷2 올림,instant,medium,이름 수
 X06081,1,아군 필드 유닛 전체의 AP/DP/HP를 각각 증가,activated,,,all_allies,modify_stats,AP/DP/HP 증가량=아군 필드 유닛과 핸드 카드 순서 비교에서 이름 수가 같은 카드 수,n_turns:1,medium,순서 비교 산식
-X06081,2,아군 소각장 홀리서클 2 제거,activated,,,ally_discard_pile,destroy,홀리서클 2,instant,high,
-X06081,3,아군 핸드 빈공간1에 홀리서클 1 생성,activated,아군 소각장 홀리서클 2장 제거 가능,,ally_hand_card_one,create_card,홀리서클 1,instant,high,
+X06081,2,"아군 소각장에 위치한 / ""홀리서클"" 2 제거 후 아군 핸드 / 빈공간 1에 홀리서클",activated,,,ally_discard_pile,destroy,홀리서클 2,instant,high,
+X06081,3,후 아군 핸드 / 빈공간 1에 홀리서클 1을 생성,activated,아군 소각장 홀리서클 2장 제거 가능,,ally_hand_card_one,create_card,홀리서클 1,instant,high,
 X06082,1,적 필드 유닛 전체의 소속을 연합국으로 영구히 변경,activated,,,all_enemies,change_affiliation,연합국,permanent,high,
-X06082,2,아군 필드 유닛 전체 AP/HP+2,activated,,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,
+X06082,2,아군 필 / 드 유닛 전체의 AP/HP 2 증가. / ※ 발동시 아군 필드,activated,,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,
 X06082,3,적 필드 최고레벨 유닛1의 AP/HP=1,activated,아군 필드 유닛이 모두 다크로어 소속,,enemy_field_unit_1,set_stats,"AP=1, HP=1",instant,medium,최고레벨 선택
-X06082,4,아군 소각장 은밀한협박 마법1을 아군 핸드 빈공간으로 이동,activated,아군 필드 유닛이 모두 다크로어 소속,,ally_discard_pile,move_card,은밀한협박 마법1→아군 핸드 빈공간,instant,high,
-X06083,1,아군 핸드 다크로어 소속 유닛1을 아군 필드 맨 뒤 행동가능으로 소환,activated,,,last_ally_field_unit,create_card,아군 핸드 다크로어 유닛1; 행동가능,instant,high,맨 뒤
-X06083,2,아군 소각장 맨 위 다크로어 소속 유닛1을 아군 핸드 빈공간으로 이동,activated,,,ally_discard_pile,move_card,소각장 맨 위 다크로어 유닛; 레벨≤소환 유닛 레벨,instant,medium,레벨 비교
-X06084,1,아군 필드 유닛1을 메테오로 변경,activated,아군 필드 유닛이 모두 연합국 소속,,ally_field_unit_1,transform_card,메테오,instant,high,
-X06084,2,아군필드 행동가능한 다음 유닛1의 AP/HP 증가,activated,아군 필드 유닛이 모두 연합국 소속; 행동가능 다음 유닛,,next_ally_field_unit,modify_stats,AP/HP 증가량=변경 유닛 레벨+1,n_turns:1,medium,대상 수
-X06084,3,아군필드 행동가능한 다음 유닛2의 AP/HP 증가,activated,아군 필드 유닛이 모두 연합국 소속; 행동가능 다음 유닛,,ally_field_unit_2,modify_stats,AP/HP 증가량=변경 유닛 레벨+1,n_turns:1,medium,
-X06084,4,아군 소각장 엘문도 마법을 모두 제거,activated,발동후,,ally_discard_pile,destroy,엘문도 마법 전체,instant,high,
+X06082,4,"=1 후 / 아군 소각장 ""은밀한협박"" 마법1 / 을 아군 핸드 빈공간으로 이동",activated,아군 필드 유닛이 모두 다크로어 소속,,ally_discard_pile,move_card,은밀한협박 마법1→아군 핸드 빈공간,instant,high,
+X06083,1,아군 핸드 다크로어 소속 유닛 1 / 을 아군 필드 맨 뒤에 행동가능으,activated,,,last_ally_field_unit,create_card,아군 핸드 다크로어 유닛1; 행동가능,instant,high,맨 뒤
+X06083,2,아군 소각장 맨 위에 위치 / 한 다크로어 소속 유닛 1을 아군 / 핸드,activated,,,ally_discard_pile,move_card,소각장 맨 위 다크로어 유닛; 레벨≤소환 유닛 레벨,instant,medium,레벨 비교
+X06084,1,아군 필드 유닛이 모두,activated,아군 필드 유닛이 모두 연합국 소속,,ally_field_unit_1,transform_card,메테오,instant,high,
+X06084,2,"1만큼 아군필드 행동가능한 / 다음 유닛 1,2의 AP/HP를 증가",activated,아군 필드 유닛이 모두 연합국 소속; 행동가능 다음 유닛,,next_ally_field_unit,modify_stats,AP/HP 증가량=변경 유닛 레벨+1,n_turns:1,medium,대상 수
+X06084,3,무소울 증가,activated,아군 필드 유닛이 모두 연합국 소속; 행동가능 다음 유닛,,ally_field_unit_2,modify_stats,AP/HP 증가량=변경 유닛 레벨+1,n_turns:1,medium,
+X06084,4,"2의 AP/HP를 증가. / ※ 발동후 아군 소각장 ""엘문도"" / 마법을 모두",activated,발동후,,ally_discard_pile,destroy,엘문도 마법 전체,instant,high,
 X06084,5,다음턴 생성 무소울 증가,activated,발동후,,own_player,generate_soul,다음턴 생성 무소울 증가량=제거한 엘문도 수,instant,medium,제거 수 연동
 X06085,1,아군 필드 맨뒤 유닛1의 킬수를 적 필드 마법수만큼 증가,activated,아군 핸드/필드 유닛이 모두 연합국 소속,,last_ally_field_unit,other,kill 수 증가량=적 필드 마법 수,instant,low,킬 수 증가 operation 부재
-X06085,2,적 필드 마법1을 파이어볼로 교체하여 아군 필드 맨 앞으로 이동,activated,아군 핸드/필드 유닛이 모두 연합국 소속; 적 마법 레벨≤아군 필드 맨뒤 유닛 킬 수,,enemy_field_unit_1,move_card,파이어볼로 교체 후 아군 필드 맨 앞 이동,instant,medium,교체 및 진영 이동
+X06085,2,"레벨이하인 적 필드 / 마법 1을 ""파이어볼""로 교체하여 / 아군 필드 맨 앞으로",activated,아군 핸드/필드 유닛이 모두 연합국 소속; 적 마법 레벨≤아군 필드 맨뒤 유닛 킬 수,,enemy_field_unit_1,move_card,파이어볼로 교체 후 아군 필드 맨 앞 이동,instant,medium,교체 및 진영 이동
 X06086,1,아군 필드 크룩스교국 소속 유닛 전체 행동불능,activated,아군 필드 크룩스교국 소속 유닛 1 이상,,all_allies,apply_status,행동불능,n_turns:1,high,
 X06086,2,적 필드 유닛도 행동불능,activated,대상 수=행동불능된 아군 유닛 수+2,,all_enemies,apply_status,행동불능,n_turns:1,medium,동적 대상 수
 X06086,3,"아군적군 유닛 중 에픽, 유니크, 이카젠, 레전드 등급에게 프리즈 상태를 2턴간 부여",activated,아군 핸드/필드 유닛 소속이 모두 크룩스교국; 대상은 앞서 행동불능된 아군·적군 유닛 중 지정 등급,,other,apply_status,프리즈,n_turns:2,medium,양 진영 등급 카드
-X06087,1,적 필드 마법 레벨이 장착 아이템 레벨 이하이면 파괴,activated,아군 핸드/필드 유닛이 모두 크룩스 소속; 장착 아이템과 적 필드 마법을 순서대로 비교; 마법 레벨≤아이템 레벨,,slot_card,destroy,적 필드 마법,instant,medium,순서 비교
-X06087,2,적 필드 마법 레벨이 장착 아이템 레벨 초과면 적 핸드 빈공간으로 이동,activated,아군 핸드/필드 유닛이 모두 크룩스 소속; 마법 레벨>아이템 레벨,,enemy_hand_card_one,move_card,적 필드 마법→적 핸드 빈공간,instant,medium,순서 비교
-X06088,1,아군 소각장 연합국 최고레벨 유닛1을 아군 필드 맨뒤 행동가능 소환,activated,아군 핸드/필드 유닛 중 연합국 소속이 가장 많음,,last_ally_field_unit,create_card,연합국 최고레벨 유닛1; 행동가능,instant,medium,맨 뒤
+X06087,1,적 필드 / 마법의 레벨을 순서대로 비교하여 / 적 필드 마법 레벨이 장착 아이템,activated,아군 핸드/필드 유닛이 모두 크룩스 소속; 장착 아이템과 적 필드 마법을 순서대로 비교; 마법 레벨≤아이템 레벨,,slot_card,destroy,적 필드 마법,instant,medium,순서 비교
+X06087,2,"적 필드 마법 레벨이 장착 아이템 / 의 레벨이하면 파괴하고, 초과면 / 적 핸드",activated,아군 핸드/필드 유닛이 모두 크룩스 소속; 마법 레벨>아이템 레벨,,enemy_hand_card_one,move_card,적 필드 마법→적 핸드 빈공간,instant,medium,순서 비교
+X06088,1,가장 많으면 아군 소각장 연 / 합국 최고레벨 유닛1을 아군 필드 / 맨뒤에 행동가능,activated,아군 핸드/필드 유닛 중 연합국 소속이 가장 많음,,last_ally_field_unit,create_card,연합국 최고레벨 유닛1; 행동가능,instant,medium,맨 뒤
 X06088,2,아군 필드 행동불능 최고레벨 유닛1 AP+2 후 행동가능 변경,activated,소환 유닛이 갓트이면,,ally_field_unit_1,modify_stats,AP+2; 행동가능,instant,medium,최고레벨 행동불능 유닛
-X06089,1,"적 필드 유닛1,2의 AP/HP를 4 감소",activated,"적 필드 상태 보유 유닛1,2",,enemy_field_unit_1,modify_stats,"AP-4, HP-4",n_turns:1,high,
-X06089,2,적 필드 유닛2의 AP/HP를 4 감소,activated,"적 필드 상태 보유 유닛1,2",,enemy_field_unit_2,modify_stats,"AP-4, HP-4",n_turns:1,high,
-X06089,3,아군 필드 연합국 소속 유닛1의 AP/HP를 3 증가,activated,"아군 필드 연합국 소속 유닛1,2",,ally_field_unit_1,modify_stats,"AP+3, HP+3",n_turns:1,high,
-X06089,4,아군 필드 연합국 소속 유닛2의 AP/HP를 3 증가,activated,"아군 필드 연합국 소속 유닛1,2",,ally_field_unit_2,modify_stats,"AP+3, HP+3",n_turns:1,high,
+X06089,1,"보유하고 / 있는 유닛 1,2의 AP/HP를 4 감소 / 시키고,아군 필드",activated,"적 필드 상태 보유 유닛1,2",,enemy_field_unit_1,modify_stats,"AP-4, HP-4",n_turns:1,high,
+X06089,2,"유닛 1,2의 AP/HP를 4 감소 / 시키고,아군 필드",activated,"적 필드 상태 보유 유닛1,2",,enemy_field_unit_2,modify_stats,"AP-4, HP-4",n_turns:1,high,
+X06089,3,"시키고,아군 필드 연합국 소속 유 / 닛 1,2의 AP/HP를 3",activated,"아군 필드 연합국 소속 유닛1,2",,ally_field_unit_1,modify_stats,"AP+3, HP+3",n_turns:1,high,
+X06089,4,필드 대상,activated,"아군 필드 연합국 소속 유닛1,2",,ally_field_unit_2,modify_stats,"AP+3, HP+3",n_turns:1,high,
 X06089,5,해당 상태의 유지턴을 2턴 증가,activated,아군 필드 대상 유닛이 해당 상태 보유,,all_allies,modify_enchant_duration,광폭화/순교/라이즈업 지속턴+2,instant,medium,상태별 지속턴 증가
 X06090,1,적 필드 두번째 유닛을 적 덱 맨 위로 이동,activated,,,enemy_field_unit_2,move_card,적 필드 두번째 유닛→적 덱 맨 위,instant,high,
-X06090,2,아군 핸드 크룩스교국 소속 유닛1을 아군 필드 맨 뒤 행동가능으로 소환,activated,아군 핸드/필드 유닛이 모두 크룩스교국 소속이 아님; 아군 핸드 크룩스교국 유닛 레벨≤이동한 적 유닛 레벨,,last_ally_field_unit,create_card,아군 핸드 크룩스교국 유닛1; 행동가능,instant,medium,맨 뒤
-X06090,3,핸드 대상 레벨 범위를 이동한 유닛 레벨+3 이하로 확대,activated,아군 핸드/필드 유닛이 모두 크룩스교국 소속,,ally_hand_unit_one,create_card,대상 유닛 레벨≤이동한 적 유닛 레벨+3,instant,medium,대상 범위 확대
-X06091,1,아군 소각장 3레벨 이하 아이템을 아군 필드 아이템 미장착 크룩스교국 유닛에게 순서대로 장착,activated,,,equipped_unit,equip_card,소각장 아이템; 3레벨 이하; 시크릿·유니크·레전드 제외,while_equipped,medium,순서대로 장착
-X06091,2,대상 유닛의 공체 수치를 영구히 3 증가,activated,대상 크룩스교국 유닛이 탈렌티움각성 상태 보유,,ally_field_unit_1,modify_stats,"AP+3, HP+3",permanent,high,아이템 장착 대신
+X06090,2,이하인 아군 핸드 크룩스교국 / 소속 유닛 1을 아군 필드 맨 뒤에 / 행동가능으로,activated,아군 핸드/필드 유닛이 모두 크룩스교국 소속이 아님; 아군 핸드 크룩스교국 유닛 레벨≤이동한 적 유닛 레벨,,last_ally_field_unit,create_card,아군 핸드 크룩스교국 유닛1; 행동가능,instant,medium,맨 뒤
+X06090,3,모두 / 크룩스교국 소속이면 이동한 유닛 / 의 레벨+3이하로 핸드 대상 확대,activated,아군 핸드/필드 유닛이 모두 크룩스교국 소속,,ally_hand_unit_one,create_card,대상 유닛 레벨≤이동한 적 유닛 레벨+3,instant,medium,대상 범위 확대
+X06091,1,"필드 아이템 미장착 크룩스교 / 국 소속 유닛에게 순서대로 장착. / ※ 발동시, 대상인 크룩스교국",activated,,,equipped_unit,equip_card,소각장 아이템; 3레벨 이하; 시크릿·유니크·레전드 제외,while_equipped,medium,순서대로 장착
+X06091,2,"않고, 공 / 체 수치를 영구히 3",activated,대상 크룩스교국 유닛이 탈렌티움각성 상태 보유,,ally_field_unit_1,modify_stats,"AP+3, HP+3",permanent,high,아이템 장착 대신
 X06092,1,적 필드 AP 3이상 유닛 전체 AP에 ▼기호 강제 부여,activated,아군 핸드/필드 유닛 모두 다크로어 소속; 적 유닛 AP≥3,,all_enemies,set_symbol,AP=▼,instant,medium,하향 기호
-X06092,2,아군 필드 맨뒤에 다섯번째별 행동가능 소환,activated,아군 핸드/필드 유닛 모두 다크로어 소속,,last_ally_field_unit,create_card,다섯번째별 수=AP ▼ 부여 유닛 수; 행동가능,instant,medium,맨 뒤
-X06092,3,아군 핸드 다크로어 소속 마법 또는 인첸트 카드1의 레벨을 1 감소,activated,발동후,,ally_hand_card_one,modify_level,레벨-1; 최소2,instant,high,
-X06093,1,아군 필드 다크로어 소속 유닛1에게 탈렌티움 아이템 장착,activated,,,ally_field_unit_1,equip_card,탈렌티움,while_equipped,high,
-X06093,2,아군 필드와 핸드 아이템 미장착 유닛1에게 각각 탈렌티움 장착,activated,아군 필드 유닛1에 이미 탈렌티움 장착,,other,equip_card,탈렌티움; 아군 필드·핸드 아이템 미장착 유닛,while_equipped,medium,필드/핸드 복합 대상
-X06094,1,적 필드 유닛 중 홀수 레벨 유닛을 클라시에로 교체,activated,대상 수=아군 필드 연합국 소속 유닛 수; 적 유닛 레벨 홀수,,enemy_field_unit_1,transform_card,클라시에,instant,medium,대상 수·홀짝
-X06094,2,적 필드 짝수레벨 유닛 행동불능,activated,대상 수=아군 필드 연합국 소속 유닛 수; 적 유닛 레벨 짝수,,all_enemies,apply_status,행동불능,n_turns:1,medium,대상 수·홀짝
-X06094,3,아군 소각장 리니아의세계 마법을 모두 제거,activated,발동후,,ally_discard_pile,destroy,리니아의세계 마법 전체,instant,high,
+X06092,2,"부여 유닛 수만큼 아군 필드 맨뒤 / 에 ""다섯번째별"" 행동가능 소환. / ※ 발동후 아군",activated,아군 핸드/필드 유닛 모두 다크로어 소속,,last_ally_field_unit,create_card,다섯번째별 수=AP ▼ 부여 유닛 수; 행동가능,instant,medium,맨 뒤
+X06092,3,발동후 아군 핸드의 다크로어 / 소속 마법 또는 인첸트 카드 1의 / 레벨을 1,activated,발동후,,ally_hand_card_one,modify_level,레벨-1; 최소2,instant,high,
+X06093,1,"아군 필드 다크로어 소속 유닛1에 / 게 ""탈렌티움""아이템을 장착하고 / 대상",activated,,,ally_field_unit_1,equip_card,탈렌티움,while_equipped,high,
+X06093,2,"탈렌티움""이 / 장착된 경우 아군 필드와 핸드에 / 위치한 아이템 미장착 유닛1에게 / 각각",activated,아군 필드 유닛1에 이미 탈렌티움 장착,,other,equip_card,탈렌티움; 아군 필드·핸드 아이템 미장착 유닛,while_equipped,medium,필드/핸드 복합 대상
+X06094,1,"유닛 수만 / 큼의 적군 필드 유닛 중, 홀수 레 / 벨 유닛을 클라시에로",activated,대상 수=아군 필드 연합국 소속 유닛 수; 적 유닛 레벨 홀수,,enemy_field_unit_1,transform_card,클라시에,instant,medium,대상 수·홀짝
+X06094,2,유닛 수만 / 큼의 적군 필드 유닛,activated,대상 수=아군 필드 연합국 소속 유닛 수; 적 유닛 레벨 짝수,,all_enemies,apply_status,행동불능,n_turns:1,medium,대상 수·홀짝
+X06094,3,"행동불능시킨다. / ※ 발동후 아군 소각장 ""리니아의 / 세계""마법을 모두 제거하고 제거",activated,발동후,,ally_discard_pile,destroy,리니아의세계 마법 전체,instant,high,
 X06094,4,제거 수만큼 다음턴 생성 무소울 증가,activated,발동후,,own_player,generate_soul,다음턴 생성 무소울 증가량=제거한 리니아의세계 수,instant,medium,
-X06095,1,아군 필드 연합국 소속 유닛1에게 라이즈업 상태를 2턴간 추가 부여,activated,,,ally_field_unit_1,apply_status,라이즈업,n_turns:2,high,
-X06095,2,아군 필드 연합국 소속 유닛2에게 라이즈업 상태를 2턴간 추가 부여,activated,,,ally_field_unit_2,apply_status,라이즈업,n_turns:2,high,
-X06096,1,적 핸드 최고레벨 카드1을 NCS소울 하울링피어로 교체,activated,,,enemy_hand_card_one,transform_card,NCS소울 하울링피어,instant,medium,최고레벨 선택
-X06096,2,아군 필드 유닛1에게 교체 카드 레벨만큼 방체 단계별 데미지,activated,,,ally_field_unit_1,deal_damage,방체 단계별 데미지=교체 카드 레벨; 아군 필드 유닛이 모두 네크로멘서 소속이면 절반(내림),instant,medium,
-X06096,3,아군 필드 유닛2에게 교체 카드 레벨만큼 방체 단계별 데미지,activated,,,ally_field_unit_2,deal_damage,방체 단계별 데미지=교체 카드 레벨; 아군 필드 유닛이 모두 네크로멘서 소속이면 절반(내림),instant,medium,
-X06096,4,적 필드 유닛1에게 교체 카드 레벨만큼 방체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지=교체 카드 레벨,instant,medium,
-X06096,5,적 필드 유닛2에게 교체 카드 레벨만큼 방체 단계별 데미지,activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지=교체 카드 레벨,instant,medium,
+X06095,1,"아군 필드 연합국 소속 유닛 1, 2 / 에게 ""라이즈업"" 상태를 2턴간 추",activated,,,ally_field_unit_1,apply_status,라이즈업,n_turns:2,high,
+X06095,2,추 / 가로,activated,,,ally_field_unit_2,apply_status,라이즈업,n_turns:2,high,
+X06096,1,적 핸드 최고레벨 카드 1을 NCS,activated,,,enemy_hand_card_one,transform_card,NCS소울 하울링피어,instant,medium,최고레벨 선택
+X06096,2,"필드 유닛 1,2 / 에게 각각 방체 단계별 데미지. / ※ 발동시 아군 필드",activated,,,ally_field_unit_1,deal_damage,방체 단계별 데미지=교체 카드 레벨; 아군 필드 유닛이 모두 네크로멘서 소속이면 절반(내림),instant,medium,
+X06096,3,아군 유닛의,activated,,,ally_field_unit_2,deal_damage,방체 단계별 데미지=교체 카드 레벨; 아군 필드 유닛이 모두 네크로멘서 소속이면 절반(내림),instant,medium,
+X06096,4,"적 필드 유닛 1,2 / 에게 각각 방체 단계별 데미지",activated,,,enemy_field_unit_1,deal_damage,방체 단계별 데미지=교체 카드 레벨,instant,medium,
+X06096,5,필드 유닛이,activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지=교체 카드 레벨,instant,medium,
 X06097,1,"아군 필드 야수 종족 유닛1을 적 필드 시크릿, 에픽, 레전드 등급 유닛1로 교체",activated,아군 핸드/필드 유닛이 모두 위치 소속,,ally_field_unit_1,transform_card,적 필드 시크릿/에픽/레전드 유닛1,instant,medium,교체 대상 선택
-X06097,2,"아군 핸드 마녀양성, 역병의실험, 마녀의실험 전체 레벨을 1 감소",activated,주효과 실패시,,ally_hand_all,modify_level,대상 마법 전체 레벨-1; 최소2,instant,high,
+X06097,2,"교체한다. / ※ 실패시 아군 핸드 ""마녀양성"", / ""역병의실험"",""마녀의실험"" 전체 / 의 레벨을 1 감소",activated,주효과 실패시,,ally_hand_all,modify_level,대상 마법 전체 레벨-1; 최소2,instant,high,
