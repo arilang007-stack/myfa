@@ -123,7 +123,7 @@ X08488,2,자신에게 동일화상태(신규)를 2턴 추가 부여,on_kill,적 
 X08488,3,아군 핸드 필드 에카마엘 종족 유닛 수만큼 AP증가,on_status_start,동일화 상태,,self,modify_stats,AP 증가량=아군 핸드·필드 에카마엘 유닛 수,n_turns:2,medium,동일화 상태
 X08488,4,아군 핸드 에카마엘 종족 유닛 수만큼 HP증가,on_status_start,동일화 상태,,self,modify_stats,HP 증가량=아군 핸드 에카마엘 유닛 수,n_turns:2,medium,동일화 상태
 X08488,5,적 필드 유닛 전체 AP/DP -1,activated,섀도우오라 소울 ○ 지불,○,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
-X08488,6,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1",on_soul_cost,하급 에카마엘 상태,,self,modify_stats,"에카마엘 지형 홀수 AP+1, 짝수 HP+1",instant,medium,하급에카마엘
+X08488,6,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,하급 에카마엘 상태,,self,modify_stats,"에카마엘 지형 홀수 AP+1, 짝수 HP+1",instant,medium,하급에카마엘
 X08488,7,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,자신과 동일 종족; 자신 제외,,all_allies,modify_stats,"AP+1, HP+1",while_on_field,high,트라이브오라
 X08489,1,"자신 파괴시, 적 필드 행동가능 유닛의 코인률은 50% 감소",on_destroy,자신 파괴시,,all_enemies,modify_coin,행동가능 적 유닛 코인률-50%,instant,medium,오미너스문
 X08489,2,아군 필드 행동가능 유닛의 AP/HP의 ( - )코인을 모두 제거,on_destroy,자신 파괴시,,all_allies,remove_symbol,행동가능 아군 유닛 AP/HP의 - 코인 제거,instant,medium,오미너스문
