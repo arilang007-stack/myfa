@@ -251,3 +251,16 @@ X08688,1,☆ 미주랑주유->소패왕손책 : AP/HP+1.,passive,상성카드=�
 X08688,1,☆ 소패왕손책->미주랑주유 : AP/HP+1.,passive,상성카드=미주랑주유,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
 X08689,1,☆ 폐월초선->여포봉선 : AP/HP+1.,passive,상성카드=여포봉선,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
 X08689,1,☆ 여포봉선->폐월초선 : AP/HP+1.,passive,상성카드=폐월초선,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08736,1,패황의망토 AP+1,passive,상성카드=패황의망토,,equipped_unit,modify_stats,AP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의갑주 AP+1,passive,상성카드=패황의갑주,,equipped_unit,modify_stats,AP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의대부 HP+1,passive,상성카드=패황의대부,,equipped_unit,modify_stats,HP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의투구 HP+1,passive,상성카드=패황의투구,,equipped_unit,modify_stats,HP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의철장갑 DP+1,passive,상성카드=패황의철장갑,,equipped_unit,modify_stats,DP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의석궁 DP+1,passive,상성카드=패황의석궁,,equipped_unit,modify_stats,DP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08736,1,패황의전투마 AP+1,passive,상성카드=패황의전투마,,equipped_unit,modify_stats,AP+1,while_equipped,medium,상성/레벨별 장착 효과
+X08737,1,1레벨 유닛 파괴시 - 고대의반지.,on_kill,파괴한 상대가 1레벨 유닛,,self,equip_card,고대의반지 장착,instant,high,상성/레벨별 장착 효과
+X08737,1,2레벨 유닛 파괴시 - 고대의벨트.,on_kill,파괴한 상대가 2레벨 유닛,,self,equip_card,고대의벨트 장착,instant,high,상성/레벨별 장착 효과
+X08737,1,3레벨 유닛 파괴시 - 고대의신발.,on_kill,파괴한 상대가 3레벨 유닛,,self,equip_card,고대의신발 장착,instant,high,상성/레벨별 장착 효과
+X08737,1,4레벨 유닛 파괴시 - 고대의검.,on_kill,파괴한 상대가 4레벨 유닛,,self,equip_card,고대의검 장착,instant,high,상성/레벨별 장착 효과
+X08737,1,5레벨 유닛 파괴시 - 고대의갑옷.,on_kill,파괴한 상대가 5레벨 유닛,,self,equip_card,고대의갑옷 장착,instant,high,상성/레벨별 장착 효과
+X08737,1,6레벨 이상 유닛 파괴시 - 고대의투구.,on_kill,파괴한 상대가 6레벨 이상 유닛,,self,equip_card,고대의투구 장착,instant,high,상성/레벨별 장착 효과
