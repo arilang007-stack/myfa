@@ -73,3 +73,45 @@ X08702,22,"레벨시너지 상태 : 상태 발동시, 자신에게 포비든소�
 X08703,23,"레벨시너지 상태 : 상태 발동시, 자신에게 포비든소울 상태를 무한턴 부여하고 자신 계정 레벨에 따라 효과가 발동한다.",on_status_start,,,self,apply_status,포비든소울 상태,persistent,medium,원문에 병기된 보조 효과; 추가 세부 분해 필요
 X08704,24,"레벨시너지 상태 : 상태 발동시, 자신에게 포비든소울 상태를 무한턴 부여하고 자신 계정 레벨에 따라 효과가 발동한다.",on_status_start,,,self,apply_status,포비든소울 상태,persistent,medium,원문에 병기된 보조 효과; 추가 세부 분해 필요
 X08705,25,"레벨시너지 상태 : 상태 발동시, 자신에게 포비든소울 상태를 무한턴 부여하고 자신 계정 레벨에 따라 효과가 발동한다.",on_status_start,,,self,apply_status,포비든소울 상태,persistent,medium,원문에 병기된 보조 효과; 추가 세부 분해 필요
+X08699,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08699,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08699,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08699,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08699,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08699,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08700,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08701,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08702,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08703,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08704,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,grant_skill,일반공격 부여,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,self,remove_ability,강화능력 제거,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,1~30 : AP/HP +1.,on_status_start,자신 계정 레벨 1~30,self,modify_stats,AP/HP+1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,31~70 : 강화능력 영구제거.,on_status_start,자신 계정 레벨 31~70,self,remove_ability,강화능력 제거,permanent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,71~ : AP/HP -1.,on_status_start,자신 계정 레벨 71 이상,self,modify_stats,AP/HP-1,persistent,medium,레벨시너지·포비든소울·2차 강화 부가 효과
+X08705,1,2차 강화 카드는 필드에서 자신이 가지고 있는 속성소울 1을 생성합니다.,passive,,own_player,generate_soul,자신 속성소울 1 생성,while_on_field,high,레벨시너지·포비든소울·2차 강화 부가 효과
