@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08912,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08913,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08914,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,set_stats,DP=0,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08915,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,자신보다 높거나 같은 레벨 공격,,self,modify_stats,AP+1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08916,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08917,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08929,1,"환상폭발 : 자신 파괴시, 상대가 상태보유 유닛이면 파괴.",on_destroy,상대가 상태 보유 유닛,,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08933,1,"환상봉인 : AP 1 이상 공격시, 상대가 상태를 보유했다면 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 상태 보유",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08934,1,"시체먹기 : 적 1 파괴시, 자신의 HP를 2 증가시킨다.",on_kill,,,self,modify_stats,HP+2,instant,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08935,1,"화염공격 : AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,"AP 1 이상 공격, 자신의 AP가 상대 DP보다 높음",,enemy_field_unit_1,modify_stats,DP/HP-1,n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08936,1,"광분공격 : 공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,,,self,set_stats,HP=1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08937,1,"연환공격 : AP 1 이상 공격시, 아군 필드 다음 유닛 AP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,next_ally_field_unit,modify_stats,AP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08938,1,"포인트배리어 : AP 0 이하 공격시, 상대의 특수기술을 일반공격기술로 영구히 변경시키고, 상대의 AP/HP도 영구히 3감소시킨다.",on_attack,AP 0 이하 공격,,enemy_field_unit_1,replace_skill,특수기술을 일반공격기술로 변경,permanent,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08939,1,"약탈공격 : AP 1 이상 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,자신과 상대 코인 수 차이만큼 추가데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08940,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08942,1,"용맹공격 : AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다.",on_attack,"AP 1 이상 공격, 상대 레벨이 자신 레벨 이상",,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08943,1,"공포공격 : 공격시, 상대 레벨 수치가 자신 레벨 수치 이하이면 추가 1 데미지를 준다.",on_attack,상대 레벨이 자신 레벨 이하,,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08944,1,"돌진공격 : 공격시, 자신의 DP만큼 추가데미지를 준다.",on_attack,,,enemy_field_unit_1,add_bonus_damage,자신 DP만큼 추가데미지,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08945,1,"기술감지 : AP 1 이상 공격시, 상대가 특수기술을 가지고 있다면 추가 1 데미지를 준다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08946,1,"포인트블랭크 : AP 2 이상 공격시, 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP 2 이상 공격,,enemy_field_unit_1,modify_stats,DP를 자신의 AP만큼 감소,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08948,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08949,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08950,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08951,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08952,1,"일격필살 : AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,"AP 1 이상 공격, 적 유닛 코인이 모두 앞면",,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08953,1,"기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,,,enemy_field_unit_1,replace_skill,상대 특수기술을 일반공격으로 변경,permanent,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08954,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08955,1,소생의손짓 : 적군1 파괴시 아군 핸드 1레벨 유닛을 복사하여 필드 다음 위치에 소환.,on_kill,아군 핸드에 1레벨 유닛 존재,,ally_hand_unit_one,create_card,아군 핸드 1레벨 유닛 복사하여 다음 위치 소환,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08956,1,죽음의손짓 : 적군1 파괴시 적군 핸드 지형 혹은 1레벨 유닛 파괴후 적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,"적 핸드에 지형 또는 1레벨 유닛 존재, 적 소각장 맨 위에 1레벨 유닛 존재",,enemy_hand_card_one,destroy,적 핸드 지형 또는 1레벨 유닛 파괴,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08967,1,방어변환 : AP 1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,flip_symbol,상대 DP 기호 반전,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08968,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08969,1,장거리공격 : AP 1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP 1 이상 공격하여 상대에게 데미지를 줌,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08970,1,"약탈공격 : AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,자신과 상대 코인 수 차이만큼 추가데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08973,1,"조롱공격 : AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,HP=1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08974,1,"강한공포 : 공격시, 상대의 레벨 수치가 자신 레벨 수치 이하이면 추가 2 데미지를 준다.",on_attack,상대 레벨이 자신 레벨 이하,,enemy_field_unit_1,add_bonus_damage,+2 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08975,1,"포인트블랭크 : AP 2 이상 공격시, 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP 2 이상 공격,,enemy_field_unit_1,modify_stats,DP를 자신의 AP만큼 감소,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08976,1,"음파공격 : AP 1 이상 공격시, 적 필드 다음 유닛 1의 AP/DP를 2 감소시킨다.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08977,1,"기술간파 : AP 1 이상 공격시, 상대가 특수기술을 보유했다면 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08978,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08979,1,"석화공격 : AP 1 이상 공격시, 상대의 AP를 0으로 변경하고, 상대의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,"AP=0, DP+1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08980,1,"순화능력 : AP 1 이상 공격시, 상대의 AP가 5 이상이면 공격 후 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대 AP가 5 이상",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08989,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08995,1,다크파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08996,1,파이어파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08997,1,워터파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08998,1,포레스트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,remove_ability,적 소각장 유닛 4장 삭제,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
