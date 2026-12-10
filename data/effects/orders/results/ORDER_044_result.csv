@@ -78,3 +78,40 @@ X09006,1,고갈상태 : 상태 해제시 아이템 미착용 유닛일 경우 �
 X09007,1,적 핸드에 위치한 지형 수+1 만큼 자신의 AP/HP를 증가시킨다.,on_kill,적 핸드에 메마른대지 카드가 2장 이상이면 지형 변경 없이 적용,,self,modify_stats,적 핸드 지형 수+1만큼 AP/HP 증가,instant,medium,공통 섀도우·상태 및 후속 효과
 X09008,1,"자신 파괴시, 아군 필드 빈공간에 ""로젠나이트"", ""천상의검사S""을 소환한 후",on_destroy,아군 필드 빈공간 있음,,ally_empty_slot,create_card,"로젠나이트, 천상의검사S 소환",instant,medium,공통 섀도우·상태 및 후속 효과
 X09008,1,"아군 핸드 지형 제외 카드 1을 ""창공""으로 교체한다.",on_destroy,,,ally_hand_card_one,transform_card,지형 제외 핸드 카드 1을 창공으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
+X09012,1,※ [슬라임번식]마법의 상단 효과(아군 필드 유닛 1이 슬라임 유닛이면 아군 필드 빈공간에 슬라임 복사하여 소환)은 에피소드 슬라임만 적용됩니다.,other,,,game,none,"에피소드 슬라임 전용 안내, 해당 카드에는 적용되지 않음",,high,소환·희생·헌신 효과 분리
+X09016,1,소환시 인커리지 상태가 4턴 부여되어 소환.,on_summon,,,self,apply_status,인커리지 상태,n_turns:4,high,소환·희생·헌신 효과 분리
+X09016,1,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.,on_status_start,,,self,modify_stats,적군·아군 필드 유닛 수 차이만큼 공체 증가,n_turns:4,medium,소환·희생·헌신 효과 분리
+X09031,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09032,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09033,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09034,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09035,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09036,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09037,1,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,,,all_allies,modify_stats,AP/DP/HP+1,n_turns:1,high,소환·희생·헌신 효과 분리
+X09031,1,"섀도우오라(약육강식) : ● - 아군 필드 특정 유닛1을 파괴하고, 조건부로 임페럴나이트의 공체 영구증가.",activated,아군 필드 희생자 유닛 1 존재,,ally_field_unit_1,destroy,희생자 유닛 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09031,1,① 파괴 대상이 [희생자]면 임페럴나이트의 AP/HP를 영구히 1증가.,activated,파괴 대상이 희생자,,self,modify_stats,AP/HP+1,permanent,medium,소환·희생·헌신 효과 분리
+X09031,1,② 파괴대상이 [제물탐색자]면 임페럴나이트의 AP/HP를 영구히 2증가.,activated,파괴 대상이 제물탐색자,,self,modify_stats,AP/HP+2,permanent,medium,소환·희생·헌신 효과 분리
+X09032,1,"섀도우오라(연옥의파편) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 필드에 조건부로 [블루플레임] 마법생성.",activated,아군 필드 특정 유닛 존재,,ally_field_unit_1,destroy,지정 아군 유닛 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09032,1,① 파괴 대상이 [퍼밀리어버드]면 아군필드에 [블루플레임]마법 1생성.,activated,파괴 대상이 퍼밀리어버드,,last_ally_field_unit,create_card,블루플레임 마법 1 생성,instant,medium,소환·희생·헌신 효과 분리
+X09032,1,② 파괴대상이 [아너위치]면 아군필드에 [블루플레임]마법 2생성.,activated,파괴 대상이 아너위치,,last_ally_field_unit,create_card,블루플레임 마법 2 생성,instant,medium,소환·희생·헌신 효과 분리
+X09032,1,"블루플레임 : ●●, 공방턴, 아군 핸드 또는 필드에 ""리라텐위자드""존재시, 적 필드 유닛 1에게 HP 5데미지를 준다.",on_summon,"아군 핸드 또는 필드에 리라텐위자드 존재, 공방턴",,enemy_field_unit_1,deal_damage,HP 5 데미지,instant,medium,소환·희생·헌신 효과 분리
+X09033,1,"섀도우오라(크리스탈파워) : ● - 아군 필드 특정 유닛1을 파괴하고, 조건부 효과 발동.",activated,아군 필드 특정 유닛 존재,,ally_field_unit_1,destroy,지정 아군 유닛 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09033,1,"① 파괴 대상이 [호수의주인]이면 적군 필드 특수기술을 가진 유닛 1,2의 AP-2 후 일반공격 부여.",activated,파괴 대상이 호수의주인,,enemy_field_unit_1,modify_stats,AP-2,n_turns:1,medium,소환·희생·헌신 효과 분리
+X09033,1,"① 파괴 대상이 [호수의주인]이면 적군 필드 특수기술을 가진 유닛 1,2의 AP-2 후 일반공격 부여.",activated,파괴 대상이 호수의주인,,enemy_field_unit_2,modify_stats,AP-2,n_turns:1,medium,소환·희생·헌신 효과 분리
+X09033,1,일반공격 부여,activated,파괴 대상이 호수의주인,,enemy_field_unit_1,grant_skill,일반공격기술,n_turns:1,medium,소환·희생·헌신 효과 분리
+X09033,1,일반공격 부여,activated,파괴 대상이 호수의주인,,enemy_field_unit_2,grant_skill,일반공격기술,n_turns:1,medium,소환·희생·헌신 효과 분리
+X09033,1,② 파괴대상이 [루레이웨]면 적 필드 전체 질식상태 2턴간 부여.,activated,파괴 대상이 루레이웨,,all_enemies,apply_status,질식 상태,n_turns:2,medium,소환·희생·헌신 효과 분리
+X09033,1,"질식 상태 : 상태유지턴에 따라 정하여진 AP/DP 감소 (3턴시 AP/DP-1, 2턴시 AP/DP-2, 1턴시 AP/DP-3).",on_status_start,,,self,modify_stats,"3턴 AP/DP-1, 2턴 AP/DP-2, 1턴 AP/DP-3",n_turns:2,medium,소환·희생·헌신 효과 분리
+X09034,1,"섀도우오라(생존의집념) : ● - 아군 필드의 [도토리투척병]1과 [레이지휩]1을 동시에 파괴하고, 아군 필드에 [로케카에삭]유닛 1을 생성.",activated,도토리투척병 및 레이지휩이 아군 필드에 함께 존재,,ally_field_unit_1,destroy,도토리투척병 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09034,1,"섀도우오라(생존의집념) : ● - 아군 필드의 [도토리투척병]1과 [레이지휩]1을 동시에 파괴하고, 아군 필드에 [로케카에삭]유닛 1을 생성.",activated,도토리투척병 및 레이지휩이 아군 필드에 함께 존재,,ally_field_unit_2,destroy,레이지휩 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09034,1,아군 필드에 [로케카에삭]유닛 1을 생성.,activated,도토리투척병 및 레이지휩 파괴 성공,,last_ally_field_unit,create_card,로케카에삭 1 생성,instant,high,소환·희생·헌신 효과 분리
+X09035,1,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,,ally_field_unit_1,destroy,파소에아처 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,1,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,,ally_field_unit_2,destroy,파소에가디언 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,1,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,,ally_field_unit_3,destroy,철갑룡 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,1,아군 필드에 [포식자]유닛 1을 생성.,activated,파소에아처·파소에가디언·철갑룡 파괴 성공,,last_ally_field_unit,create_card,포식자 1 생성,instant,high,소환·희생·헌신 효과 분리
+X09036,1,"섀도우오라(수호하는힘) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 백필드 맨뒤 지형의 생성 무소울을 조건부로 영구히 증가.",activated,아군 필드 쫄딱망한핀톤 또는 협상의대가,,ally_field_unit_1,destroy,지정 아군 유닛 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09036,1,① 파괴 대상이 [쫄딱망한핀톤]이면 아군 백필드 맨뒤 지형의 생성 무소울을 영구히 +1.,activated,파괴 대상이 쫄딱망한핀톤,,ally_backfield_terrain,other,맨 뒤 지형 생성 무소울+1,permanent,medium,소환·희생·헌신 효과 분리
+X09036,1,② 파괴대상이 [협상의대가]면 아군 백필드 맨뒤 지형의 생성 무소울을 영구히 +2,activated,파괴 대상이 협상의대가,,ally_backfield_terrain,other,맨 뒤 지형 생성 무소울+2,permanent,medium,소환·희생·헌신 효과 분리
+X09037,1,"섀도우오라(희생양지목) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 핸드 빈공간에 조건부로 [라의복수자]유닛1을 생성.",activated,아군 필드 매지컬아처 또는 피어스발탄 존재,,ally_field_unit_1,destroy,지정 아군 유닛 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09037,1,① 파괴 대상이 [매지컬아처]면 아군 핸드 빈공간에 [라의복수자]유닛 1생성.,activated,"파괴 대상이 매지컬아처, 아군 핸드 빈공간 있음",,ally_empty_slot,create_card,라의복수자 1 생성,instant,medium,소환·희생·헌신 효과 분리
+X09037,1,② 파괴대상이 [피어스발탄]이면 아군 핸드 빈공간에 레벨이 3(●●○)으로 영구히 변경된 [라의복수자]유닛 1생성.,activated,"파괴 대상이 피어스발탄, 아군 핸드 빈공간 있음",,ally_empty_slot,create_card,레벨 3으로 변경된 라의복수자 1 생성,instant,medium,소환·희생·헌신 효과 분리
