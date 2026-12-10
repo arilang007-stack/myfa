@@ -126,7 +126,7 @@ R=[
 ('X01183','속박상태 1턴 부여','슬롯 장비',SU,'apply_status','status=속박',nt(1),'h',''),
 ('X01183','중급생명회복 상태를 1턴 부여','장비 아님',SU,'apply_status','status=중급생명회복',nt(1),'h',''),
 ('X01184','"낙타기사단"으로 교체','',SU,'transform_card','card=낙타기사단',I,'h',''),
-('X01184','슬롯 유닛의 레벨만큼 하급강화상태가 부여된','',SU,'apply_status','status=하급강화;turns=교체 전 레벨','variable_turns','m','"레벨만큼"을 유지턴으로 해석'),
+('X01184','슬롯 유닛의 레벨만큼 하급강화상태가 부여된','',SU,'apply_status','status=하급강화;turns=교체 전 레벨','variable_turns','h','사용자확인: 레벨=유지턴'),
 ('X01185','다음턴 아군 생성 무소울이 1 감소','슬롯 카드가 유닛',ME,'remove_soul','no_soul=-1;when=다음턴',N1,'h',''),
 ('X01185','다음턴 적군 생성 무소울이 1 증가','유닛 아님',OP,'generate_soul','no_soul=+1;when=다음턴',N1,'h',''),
 ('X01186','모든 고정 기호와하향 고정기호를 제거','슬롯 유니콘',SU,'remove_symbol','symbols=고정·하향고정',N1,'m',''),

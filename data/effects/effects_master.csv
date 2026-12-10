@@ -2324,7 +2324,7 @@ X01183,1,솔져소속 변경,on_enchant,슬롯 장비,,slot_unit,change_affiliat
 X01183,2,속박상태 1턴 부여,on_enchant,슬롯 장비,,slot_unit,apply_status,status=속박,n_turns:1,high,인첸트1210(Opus)
 X01183,3,중급생명회복 상태를 1턴 부여,on_enchant,장비 아님,,slot_unit,apply_status,status=중급생명회복,n_turns:1,high,인첸트1210(Opus)
 X01184,1,"""낙타기사단""으로 교체",on_enchant,,,slot_unit,transform_card,card=낙타기사단,instant,high,인첸트1210(Opus)
-X01184,2,슬롯 유닛의 레벨만큼 하급강화상태가 부여된,on_enchant,,,slot_unit,apply_status,status=하급강화;turns=교체 전 레벨,variable_turns,medium,"""레벨만큼""을 유지턴으로 해석; 인첸트1210(Opus)"
+X01184,2,슬롯 유닛의 레벨만큼 하급강화상태가 부여된,on_enchant,,,slot_unit,apply_status,status=하급강화;turns=교체 전 레벨,variable_turns,high,사용자확인: 레벨=유지턴; 인첸트1210(Opus)
 X01185,1,다음턴 아군 생성 무소울이 1 감소,on_enchant,슬롯 카드가 유닛,,own_player,remove_soul,no_soul=-1;when=다음턴,n_turns:1,high,인첸트1210(Opus)
 X01185,2,다음턴 적군 생성 무소울이 1 증가,on_enchant,유닛 아님,,enemy_player,generate_soul,no_soul=+1;when=다음턴,n_turns:1,high,인첸트1210(Opus)
 X01186,1,모든 고정 기호와하향 고정기호를 제거,on_enchant,슬롯 유니콘,,slot_unit,remove_symbol,symbols=고정·하향고정,n_turns:1,medium,인첸트1210(Opus)
