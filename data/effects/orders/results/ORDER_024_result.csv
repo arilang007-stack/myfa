@@ -88,7 +88,7 @@ X05967,6,고갈 상태를,activated,아군 필드 놀 유닛 1 이상; 적 특�
 X05968,1,아군 핸드에 위치한 아이템 또는 엔젤 종족 유닛을 모두 소각,activated,,,ally_hand_all,discard_card,아이템 및 엔젤 종족 유닛 전체,instant,high,
 X05968,2,적 필드 전체에게 각각 HP 데미지,activated,,,all_enemies,deal_damage,각 HP 데미지=아군 백필드 성당내부 지형 수+소각 카드 수,instant,medium,수량 산식
 X05968,3,"아군 필드 맨 뒤에 ""람히 / 르N"" 유닛1을 행동가능으로 소환",activated,소각한 카드 수≥2,,last_ally_field_unit,create_card,람히르N 1; 행동가능,instant,high,맨 뒤
-X05969,1,"부여된 / ""아머해츨링"" 유닛1을",activated,적 남은 무소울=0,,next_ally_field_unit,create_card,아머해츨링 1; 드래곤컨슘 및 하급강화 상태 무한턴,instant,medium,다음 위치; 상태 부여
+X05969,1,"부여된 / ""아머해츨링"" 유닛1을",activated,적 남은 무소울=0,,next_ally_field_unit,create_card,아머해츨링 1,instant,medium,다음 위치; 상태 부여
 X05969,2,"필드 맨 뒤 유닛1을 ""프리즘드 / 래곤""으로, 적 필드",activated,적 남은 무소울≥1,,last_ally_field_unit,transform_card,프리즘드래곤,instant,high,
 X05969,3,으로 교체,activated,적 남은 무소울≥1,,last_enemy_field_unit,transform_card,아머해츨링,instant,high,
 X05970,1,적 필드 유닛 전체에게 자신이 위치한 슬롯 번호만큼 HP 데미지,activated,,,all_enemies,deal_damage,HP 데미지=각 유닛의 슬롯 번호,instant,medium,슬롯별 피해
@@ -149,7 +149,7 @@ X05984,5,공방턴으로 변경,activated,발동후; 아군 핸드 레어 등급
 X05985,1,아군 핸드/필드가,activated,아군 핸드/필드가 모두 리빙 소속 유닛,,ally_hand_unit_one,transform_card,리빙어택,instant,high,
 X05985,2,적 필드 유닛1에게 HP 데미지,activated,아군 핸드/필드가 모두 리빙 소속 유닛,,enemy_field_unit_1,deal_damage,HP 데미지=교체 전 유닛 DP+HP,instant,medium,교체 전 수치 참조
 X05985,3,적 필드 유닛2에게 HP 데미지,activated,아군 핸드/필드가 모두 리빙 소속 유닛,,enemy_field_unit_2,deal_damage,HP 데미지=교체 전 유닛 AP,instant,medium,교체 전 수치 참조
-X05986,1,적 필드 유닛1과 아군 필드 리빙 소속 유닛1을 함께 파괴,activated,아군 필드 리빙 소속 유닛 존재; 적 필드 유닛 존재,,enemy_field_unit_1,destroy,적 필드 유닛1 및 아군 필드 리빙 소속 유닛1 파괴,instant,medium,동시 파괴
+X05986,1,적 필드 유닛1과,activated,아군 필드 리빙 소속 유닛 존재; 적 필드 유닛 존재,,enemy_field_unit_1,destroy,적 필드 유닛1 및 아군 필드 리빙 소속 유닛1 파괴,instant,medium,동시 파괴
 X05986,2,아군 필드 맨 뒤에 리빙캐슬 유닛1을 행동불능으로 소환,activated,파괴된 적 유닛 레벨<아군 필드 리빙 소속 유닛1 레벨; 아군 필드 빈공간≥1,,last_ally_field_unit,create_card,리빙캐슬 1; 행동불능,instant,medium,레벨 비교; 맨 뒤
 X05987,1,아군 필드 헬시리온 소속 유닛1의 유소울을 영구히 1 증가,activated,아군 필드 헬시리온 소속 유닛 존재,,ally_field_unit_1,modify_level,유소울+1,permanent,high,
 X05987,2,"용맹 상태를 3턴간 부여한다. / ※ 발동 후, 아군",activated,,,ally_field_unit_1,apply_status,용맹,n_turns:3,high,
@@ -185,3 +185,6 @@ X05995,1,적 필드 유닛1부터 방체 단계별 데미지,activated,아군 �
 X05995,2,"0이면 / 아군 필드 맨뒤에 ""안개의공허함"" / 을 3레벨 행동불능으로 재생성",activated,발동후 적 남은 무소울=0; 마법 레벨=4,,last_ally_field_unit,create_card,안개의공허함 1; 레벨3; 행동불능,instant,medium,재생성 조건
 X05996,1,적 필드 장비/마법/만능 능력 유닛 전체에게 각각 물리 6데미지,activated,아군 백필드 생성 유소울이 모두 숲속성; 대상은 장비/마법/만능 능력 유닛,,all_enemies,deal_damage,물리 HP 데미지 6,instant,high,
 X05996,2,적 필드 장 / 비/마법/만능 능력 유닛 전체에게,activated,아군 백필드 생성 유소울이 모두 숲속성; 대상은 야수 능력 유닛,,all_enemies,deal_damage,물리 HP 데미지 2,instant,high,
+X05969,4,드래곤컨슘 상태,activated,적 남은 무소울=0,,next_ally_field_unit,apply_status,드래곤컨슘,persistent,medium,소환 유닛에 무한턴 부여
+X05969,5,하급강화 상태가 무한턴 부여된,activated,적 남은 무소울=0,,next_ally_field_unit,apply_status,하급강화,persistent,high,소환 유닛에 무한턴 부여
+X05986,3,아군 필드 리빙 소속 유닛1을 함께 파괴,activated,아군 필드 리빙 소속 유닛 존재; 적 필드 유닛 존재,,ally_field_unit_1,destroy,아군 리빙 소속 유닛1 파괴,instant,medium,적 유닛과 동시 파괴
