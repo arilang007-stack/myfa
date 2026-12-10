@@ -8555,7 +8555,7 @@ X04047,2,"지형을 제외한 / 적 핸드 카드 1,2 유소울 / 합으로 적 
 X04048,1,각각 방체 단계별 데미지 6,activated,대상 수=아군 백필드 바위지대 수+1;각 피해량=6,,enemy_field_unit_1,deal_damage,damage=6;order=DP→HP;count=아군 바위지대 수+1,instant,medium,적 필드 앞쪽부터;물리데미지는 DP 수치에 따라 가감
 X04048,2,아군 백필드 바위지대 1 / 을 아군 덱 맨 위로 이동,activated,아군 백필드 바위지대 1장,,ally_backfield_terrain,move_card,destination=아군 덱 맨 위,instant,high,
 X04049,1,만큼 AP가 증가한 순수한영혼으로 교체.,activated,킬 수가 있는 적군 필드 유닛 전체;각 증가량=자신의 킬 수 절반 올림,,all_enemies,transform_card,card=순수한영혼;ap_bonus=ceil(자신의 킬 수/2),instant,medium,순수한영혼 설명: ●;일반공격;마법;1+C2 / 0 / 1;장착 아이템 유지
-X04050,1,기본형 마법으로,activated,적군 핸드 마법;무속성 마법 제외,,other,transform_card,암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이,instant,high,적군 핸드 마법 전체(무속성 마법 제외). 전체 핸드 대상 enum이 없어 other 사용; 무속성 이벤트 마법은 이벤트 속성으로 취급.
+X04050,1,기본형 마법으로,activated,적군 핸드 마법;무속성 마법 제외,,enemy_hand_all,transform_card,암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이,permanent,high,적군 핸드 마법 전체(무속성 마법 제외). 전체 핸드 대상 enum이 없어 other 사용; 무속성 이벤트 마법은 이벤트 속성으로 취급.; 기간정리1210:충돌정리: 핸드 마법 변경은 지속(사용자 확인)
 X04051,1,적 필드 맨 앞에 전염병1 / 소환.,activated,적 필드 빈 공간이 있음,,enemy_field_unit_1,create_card,card=전염병;count=1;position=맨 앞,instant,medium,전염병: ●●●●;방턴;아군·적군 3레벨 이상은 AP와 HP가 1로 변함
 X04051,2,적 필드 카드1 / 을 전염병으로 교체.,activated,적 필드 빈 공간이 없음;대상=적 필드 카드 1,,enemy_field_unit_1,transform_card,card=전염병,instant,medium,빈 공간이 없을 때의 대체 처리
 X04052,1,"다음위치 객귀 소환, 2~3이 / 면 원귀 소환, 4~5면 혼백 / 을 소환한다.",activated,적군 필드 유닛 수=1 객귀;2~3 원귀;4~5 혼백,,last_enemy_field_unit,create_card,count=1;card_by_enemy_field_count=1:객귀;2-3:원귀;4-5:혼백;position=다음 위치,instant,medium,다음 위치 소환;6개 이상 조건은 원문에 없음
