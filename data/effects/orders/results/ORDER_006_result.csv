@@ -26,8 +26,8 @@ X04984,3,상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교�
 X04985,1,아군 핸드 스튜던트 소속 유닛1과 / 동일한 유닛을 이름 수 만큼 공체 / 레벨을 영구 부여해 필드 다음 위 / 치에 복사하여 소환,activated,,,ally_empty_slot,create_card,스튜던트 유닛1 복사; 복사 수=원본 이름 글자 수; 복사 카드 AP/HP/레벨=원본 이름 글자 수; 다음 위치; 유소울=NCS,instant,medium,복합 효과
 X04986,1,저주과 : *0 / *0 / +4 +5%,activated,,,equipped_unit,set_stats,"AP=0, DP=0, HP+4",while_equipped,medium,복합 효과
 X04986,2,저주과 : *0 / *0 / +4 +5%,activated,,,equipped_unit,modify_coin,코인 확률+5%,while_equipped,medium,복합 효과
-X04986,3,아이템 미장착한 아군 핸드 유닛1 / 에게 저주파 카드 장착,activated,,,ally_hand_unit_one,equip_card,저주파 장착,while_equipped,high,단일 장착
-X04986,4,아군 / 소각장 던져진미끼 카드수+1만큼 / 의 적 필드 유닛에게 저주파 카드 / 장착,activated,,,all_enemies,equip_card,저주파 장착 수=아군 소각장 던져진미끼 카드 수+1,while_equipped,medium,복합 효과
+X04986,3,*0 / *0 / +4,activated,,,ally_hand_unit_one,equip_card,저주파 장착,while_equipped,high,단일 장착
+X04986,4,+5%,activated,,,all_enemies,equip_card,저주파 장착 수=아군 소각장 던져진미끼 카드 수+1,while_equipped,medium,복합 효과
 X04987,1,아군 핸드 암흑속성 카드1 소각,activated,,,ally_hand_card_one,discard_card,암흑속성 카드1 소각,instant,high,단일 동작
 X04987,2,아군 소각장 구걸 카드 수에 / 따라 지정된 유닛을 소각한 카드 / 의 레벨만큼 소환,activated,소각한 핸드 카드에 레벨이 있음,,ally_empty_slot,summon_rule,구걸 카드 수별 지정 유닛; 소각 카드 레벨만큼 소환; 아군 필드 빈공간,instant,medium,복합 효과
 X04988,1,적 필드유닛 전체 아군 필드유닛 / 수만큼 레벨 감소,activated,,,all_enemies,modify_level,레벨 감소=아군 필드 유닛 수,n_turns:1,medium,복합 효과
