@@ -1437,7 +1437,7 @@ X00722,1,슬롯 유닛 발목으로 교체,on_enchant,적 1번 슬롯 맨 위가
 X00723,1,파이레트 소속 유닛 전체훈련상태 3턴간 부여,on_enchant,레벨 ≥ 슬롯 카드 레벨인 적 필드 파이레트,,all_enemies,apply_status,status=훈련,n_turns:3,high,인첸트1210(Opus)
 X00724,1,아군 필드 유닛수로APDP감소,on_enchant,적 1번 슬롯 맨 위가 방폭의성; 대상 수=이 인첸트 유지턴,,all_allies,modify_stats,ap=-아군 필드 유닛 수;dp=-아군 필드 유닛 수;count=유지턴,n_turns:1,high,인첸트1210(Opus)
 X00725,1,해당 유닛 코인수만큼 아군 다음턴숲소울 생성,on_enchant,슬롯 유닛이 페어리,,own_player,generate_soul,forest_soul=+슬롯 코인수;when=다음턴,n_turns:1,high,인첸트1210(Opus)
-X00725,2,적 필드 유닛 1코인수 감소,on_enchant,,,enemy_field_unit_1,modify_coin,coin_count=-슬롯 코인수,n_turns:1,medium,감소량 명시 없음; 인첸트1210(Opus)
+X00725,2,적 필드 유닛 1코인수 감소,on_enchant,,,enemy_field_unit_1,modify_coin,coin_count=-슬롯 코인수,n_turns:1,high,사용자확인: 슬롯 유닛 코인수만큼 감소; 인첸트1210(Opus)
 X00726,1,밴딩어택기술 부여,on_enchant,,,slot_unit,grant_skill,skill=밴딩어택,n_turns:1,high,인첸트1210(Opus)
 X00726,2,아군필드 유닛 전체에게 연합공격기술부여,on_enchant,슬롯 유닛과 같은 종족,,all_allies,grant_skill,skill=연합공격,n_turns:1,high,인첸트1210(Opus)
 X00727,1,아군 필드 유닛 전체에게 정의의저울 아이템 장착,on_enchant,슬롯 유닛과 같은 소속(슬롯 제외),,all_allies,equip_card,item=정의의저울,while_equipped,high,인첸트1210(Opus)
