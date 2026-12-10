@@ -1127,7 +1127,7 @@ X00539,1,슬롯 마법이 적 백필드 빈공간수 이하 레벨이면 파괴,
 X00540,1,악마의석상을 장착한 불의거인석상 유닛카드로 교체,on_enchant,슬롯 유닛이 아이템 착용,,slot_unit,transform_card,card=불의거인석상(악마의석상 장착),instant,high,인첸트1210(Opus)
 X00541,1,슬롯 마법을 파괴,on_enchant,슬롯 카드가 마법,,slot_card,destroy,,instant,high,인첸트1210(Opus)
 X00541,2,아군 필드 다음위치에 마법종인 카드를 소환,on_enchant,수=ceil(파괴 마법 레벨/2),,next_ally_field_unit,create_card,card=마법종인;count=ceil(파괴 마법 레벨/2),instant,high,인첸트1210(Opus)
-X00542,1,해당 카드아래 위치한 인첸트 카드 1파괴 후 아군 핸드 빈공간 1로 이동,on_enchant,바로 아래 인첸트(표류하는빙붕 제외),,slot_enchant,move_card,destination=아군 핸드 빈공간,instant,medium,파괴 후 핸드로; 인첸트1210(Opus)
+X00542,1,해당 카드아래 위치한 인첸트 카드 1파괴 후 아군 핸드 빈공간 1로 이동,on_enchant,바로 아래 인첸트(표류하는빙붕 제외),,slot_enchant,move_card,destination=아군 핸드 빈공간,instant,high,사용자확인: 파괴된 인첸트가 아군 핸드로; 인첸트1210(Opus)
 X00542,2,파괴된 카드 유지턴 수만큼 아군 다음턴 물소울 생성,on_enchant,,,own_player,generate_soul,water_soul=+파괴 인첸트 유지턴;when=다음턴,n_turns:1,high,인첸트1210(Opus)
 X00543,1,하급생명회복상태를 무한턴으로 부여,on_enchant,,,slot_unit,apply_status,status=하급생명회복,persistent,high,인첸트1210(Opus)
 X00543,2,아군 덱 맨위로 이동,on_enchant,,,slot_unit,move_card,destination=아군 덱 맨 위,instant,high,인첸트1210(Opus)
