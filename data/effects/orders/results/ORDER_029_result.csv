@@ -126,11 +126,11 @@ X06232,2,적 필드 추락상태 없는 유닛 전체 AP/HP 감소,activated,추
 X06233,1,적 필드 마법1 파괴,activated,아군 또는 적 백필드 지형 수=7,,slot_card,destroy,적 필드 마법1,instant,high,
 X06233,2,적 필드 맨뒤 유닛1 소멸,activated,아군·적군 필드 유닛 수 합=7,,last_enemy_field_unit,destroy,적 필드 맨뒤 유닛1,instant,high,
 X06233,3,적 핸드 카드1의 레벨을 7로 변경,activated,아군·적군 핸드 카드 수 합=7,,enemy_hand_card_one,modify_level,레벨=7,instant,high,지형 제외
-X06233,4,적 핸드 카드2의 레벨을 7로 변경,activated,아군·적군 핸드 카드 수 합=7,,enemy_hand_card_one,modify_level,레벨=7,instant,high,지형 제외
+X06233,4,적 핸드 카드2의 레벨을 7로 변경,activated,아군·적군 핸드 카드 수 합=7,,slot_card,modify_level,레벨=7,instant,high,지형 제외
 X06234,1,아군 다음턴 생성 빛소울 증가,activated,,,own_player,generate_soul,다음턴 빛소울 증가량=적 핸드 빈공간 수,instant,high,
 X06234,2,아군 라이프+1,activated,아군 라이프≤적 라이프,,own_player,modify_life,라이프+1,instant,high,
-X06235,1,이름수와 같은 슬롯의 적 핸드카드 소각,activated,,,enemy_hand_card_one,discard_card,소각 슬롯=적 백필드 맨뒤 지형 이름 수 및 이름부족수,instant,medium,슬롯 선택
-X06235,2,이름부족수와 같은 슬롯의 적 핸드카드 소각,activated,,,enemy_hand_card_one,discard_card,소각 슬롯=적 백필드 맨뒤 지형 이름 수 및 이름부족수,instant,medium,슬롯 선택
+X06235,1,이름수와 같은 슬롯의 적 핸드카드 소각,activated,,,slot_card,discard_card,소각 슬롯=적 백필드 맨뒤 지형 이름 수 및 이름부족수,instant,medium,슬롯 선택
+X06235,2,이름부족수와 같은 슬롯의 적 핸드카드 소각,activated,,,slot_card,discard_card,소각 슬롯=적 백필드 맨뒤 지형 이름 수 및 이름부족수,instant,medium,슬롯 선택
 X06235,3,적 백필드 맨뒤 지형1을 균열의경계로 교체,activated,,,enemy_backfield_terrain,transform_card,균열의경계,instant,high,
 X06236,1,적 필드 덱포인트 50 이상 마법1 파괴,activated,,,slot_card,destroy,적 필드 50 덱포인트 이상 마법1,instant,high,
 X06236,2,아군·적군 필드 첫번째 인첸트부터 순서대로 파괴,on_status_start,디스인첸트 카드가 필드에 존재; 인첸트 발동 페이즈,,slot_enchant,destroy,아군·적군 첫번째 인첸트; 수=디스인첸트 카드 수,instant,medium,디스인첸트 지속효과
@@ -138,7 +138,7 @@ X06237,1,아군 필드 위나라 유닛 전체에게 광폭화 상태 3턴 부�
 X06237,2,아군 필드 위나라 유닛 전체에게 고갈 상태 3턴 부여,activated,아군 필드 위나라 유닛,,all_allies,apply_status,고갈,n_turns:3,high,
 X06237,3,적 필드 마법1 파괴,activated,아군 필드 유닛이 모두 위나라 소속; 적 필드 마법 레벨≤아군 필드 위나라 유닛 수,,slot_card,destroy,적 필드 마법1,instant,medium,
 X06238,1,적 필드 유닛1을 적 핸드 빈공간으로 이동,activated,아군 필드 유닛 모두 위나라 소속; 아군·적군 핸드 카드 수 다름,,enemy_hand_card_one,move_card,"적 필드 유닛1,2→적 핸드 빈공간",instant,medium,대상 2개
-X06238,2,적 필드 유닛2를 적 핸드 빈공간으로 이동,activated,아군 필드 유닛 모두 위나라 소속; 아군·적군 핸드 카드 수 다름,,enemy_hand_card_one,move_card,"적 필드 유닛1,2→적 핸드 빈공간",instant,medium,대상 2개
+X06238,2,적 필드 유닛2를 적 핸드 빈공간으로 이동,activated,아군 필드 유닛 모두 위나라 소속; 아군·적군 핸드 카드 수 다름,,slot_card,move_card,"적 필드 유닛1,2→적 핸드 빈공간",instant,medium,대상 2개
 X06238,3,적 필드 유닛1 소멸,activated,아군 필드 유닛 모두 위나라 소속; 아군·적군 핸드 카드 수 동일,,enemy_field_unit_1,destroy,적 필드 유닛1,instant,high,
 X06239,1,아군 Life 증가,activated,아군 핸드/필드 유닛 모두 위나라 소속,,own_player,modify_life,Life 증가량=적 필드 유닛 수÷2 내림,instant,medium,Life 별도
 X06239,2,아군 다음턴 생성 무소울 증가,activated,아군 핸드/필드 유닛 모두 위나라 소속,,own_player,generate_soul,다음턴 생성 무소울 증가량=증가한 아군 Life 수,instant,medium,
