@@ -1,0 +1,125 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06763,1,AP+1,passive,상성카드=타이탄의투구,,self,modify_stats,AP=+1,while_on_field,medium,상성
+X06763,2,HP+2,passive,상성카드=타이탄의투구,,self,modify_stats,HP=+2,while_on_field,medium,상성
+X06764,1,AP+1 / HP+1,passive,상성카드=장로의지팡이,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·상성
+X06764,2,AC+1,passive,상성카드=장로의지팡이,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06765,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,,self,modify_stats,AP=+1,this_attack,high,
+X06765,2,AP+2 / HP+1,passive,상성카드=강철용의비늘,,self,modify_stats,AP=+2;HP=+1,while_on_field,medium,복합·상성
+X06765,3,HP+1,passive,상성카드=강철심장,,self,modify_stats,HP=+1,while_on_field,medium,상성
+X06766,1,AP+2 / HP+1,passive,상성카드=라의깃털,,self,modify_stats,AP=+2;HP=+1,while_on_field,medium,복합·상성
+X06767,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,,self,modify_stats,AP=+1,this_attack,high,
+X06767,2,AP+1 / HP+2,passive,상성카드=천사장의증표,,self,modify_stats,AP=+1;HP=+2,while_on_field,medium,복합·상성
+X06767,3,AP+1 / HP+1,passive,상성카드=크리스탈벨,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·상성
+X06768,1,상성카드 : 수룡지느러미,other,,,self,none,,,high,효과 없음/안내
+X06769,1,상대를 소멸시키면 자신의 코인 앞면 수만큼 적 소각장 아래부터의 유닛카드를 자신 소각장 맨 위로 이동,on_destroy,상대를 소멸시키면,,enemy_discard_pile,move_card,코인 앞면 수만큼 적 소각장 유닛을 자신의 소각장 맨 위로 이동,instant,medium,복합·이동 수 산식
+X06770,1,상대 DP를 무시하고 HP를 직접 공격한 뒤,on_attack,AP 1 이상,,opponent,ignore_dp,,this_attack,medium,복합·관통무시
+X06770,2,적 필드 유닛1의 DP를 자신의 AP 절반(올림)만큼 감소,on_attack,AP 1 이상,,enemy_field_unit_1,modify_stats,DP=-자신 AP 절반(올림),n_turns:1,medium,복합
+X06770,3,적 필드 유닛2의 DP를 자신의 AP 절반(올림)만큼 감소,on_attack,AP 1 이상,,enemy_field_unit_2,modify_stats,DP=-자신 AP 절반(올림),n_turns:1,medium,복합
+X06771,1,상대를 소멸시키면 다음턴 소울 생성시 소멸유닛의 소환소울 추가,on_destroy,상대를 소멸시키면,,own_player,generate_soul,소멸 유닛의 소환 소울 추가,n_turns:1,medium,복합·다음 턴 소울
+X06772,1,"AP 1 이상으로 공격시 상대 AP, HP=1",on_attack,AP 1 이상,,opponent,set_stats,AP=1;HP=1,n_turns:1,medium,복합
+X06773,1,방어시 자신 레벨 이상 야수에게는 데미지를 입지 않는다,on_defend,상대가 자신 레벨 이상의 야수,,self,reduce_damage_taken,받는 데미지=0,this_attack,high,
+X06774,1,AP1 이상으로 공격시 상대 DP만큼 적군 전체 AP/DP 감소,on_attack,AP1 이상,,all_enemies,modify_stats,AP/DP=-공격 대상 DP,n_turns:1,medium,복합·대상 DP 연동
+X06775,1,AP 1 이상으로 공격시 적군이 아이템 장착한 경우 해당 유닛 파괴,on_attack,"AP 1 이상, 적군이 아이템 장착",,opponent,destroy,,instant,high,
+X06776,1,HP+1,passive,상성카드=귀족의관,,self,modify_stats,HP=+1,while_on_field,medium,상성
+X06777,1,"AP/HP+2, DP+1",passive,상성카드=호러브링거N,,self,modify_stats,AP=+2;HP=+2;DP=+1,while_on_field,medium,복합·상성
+X06778,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP1 이상,,opponent,set_stats,DP=0,n_turns:1,high,
+X06778,2,상성효과 : AP+1,passive,상성카드=마그마웍,,self,modify_stats,AP=+1,while_on_field,medium,상성
+X06779,1,상성카드 : 갑각충방패,other,,,self,none,,,high,효과 없음/안내
+X06780,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP1 이상,,opponent,set_stats,HP=1,n_turns:1,high,
+X06780,2,상성카드 : 트라이던트,other,,,self,none,,,high,효과 없음/안내
+X06781,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,DP=+1,this_attack,high,
+X06781,2,"AP/HP+1, 코인확률+5%",passive,상성카드=얼음투구,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·상성
+X06781,3,코인확률+5%,passive,상성카드=얼음투구,,self,modify_coin,coin_probability=+5%,while_on_field,medium,상성
+X06782,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,,self,modify_stats,AP=+1,this_attack,high,
+X06782,2,"AP+2, HP+3",passive,상성카드=태세킬러N,,self,modify_stats,AP=+2;HP=+3,while_on_field,medium,복합·상성
+X06782,3,DC-1,passive,상성카드=태세킬러N,,self,modify_coin,dp_coin=-1,while_on_field,medium,상성
+X06782,4,코인확률+10%,passive,상성카드=태세킬러N,,self,modify_coin,coin_probability=+10%,while_on_field,medium,상성
+X06783,1,상성카드 : 네잎클로버,other,,,self,none,,,high,효과 없음/안내
+X06783,2,클로버,other,,,self,none,,,high,기술명 외 효과 설명 없음
+X06784,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,,self,modify_stats,AP=+1,this_attack,high,
+X06784,2,"AP/DP/HP+1, C+1",passive,상성카드=카오틱비스트N,,self,modify_stats,AP=+1;DP=+1;HP=+1,while_on_field,medium,복합·상성
+X06784,3,C+1,passive,상성카드=카오틱비스트N,,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06784,4,"AP/DP/HP+1, C+1",passive,상성카드=헬크리처,,self,modify_stats,AP=+1;DP=+1;HP=+1,while_on_field,medium,복합·상성 방향
+X06784,5,C+1,passive,상성카드=헬크리처,,self,modify_coin,coin=+1,while_on_field,medium,상성 방향
+X06785,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,,opponent,pierce_dp,,this_attack,high,
+X06785,2,"AP/HP+2, 코인확률+10%",passive,상성카드=블랙유니콘N,,self,modify_stats,AP=+2;HP=+2,while_on_field,medium,복합·상성
+X06785,3,코인확률+10%,passive,상성카드=블랙유니콘N,,self,modify_coin,coin_probability=+10%,while_on_field,medium,상성
+X06786,1,상성카드 : 황금사과,other,,,self,none,,,high,효과 없음/안내
+X06787,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,"AP 1이상, 적 유닛이 상태보유 유닛",,opponent,set_stats,AP=0;DP=0,n_turns:1,medium,복합·상태 조건
+X06788,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,DP=+1,this_attack,high,
+X06788,2,상성카드 : 고블린토템,other,,,self,none,,,high,효과 없음/안내
+X06789,1,"AP+1, 코인률+10%",passive,상성카드=빅몬스터,,self,modify_stats,AP=+1,while_on_field,medium,상성
+X06789,2,코인률+10%,passive,상성카드=빅몬스터,,self,modify_coin,coin_probability=+10%,while_on_field,medium,상성
+X06791,1,AP/DP/HP+1,passive,상성카드=태양의정령N,,self,modify_stats,AP=+1;DP=+1;HP=+1,while_on_field,medium,복합·상성
+X06791,2,C+1,passive,상성카드=태양의정령N,,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06792,1,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과",,opponent,destroy,,instant,medium,복합·조건부
+X06793,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못한 경우,,opponent,set_attack_power,AP=0,n_turns:1,high,
+X06793,2,천사의날개 (AP+1),passive,상성카드=천사의날개,,self,modify_stats,AP=+1,while_on_field,medium,상성
+X06794,1,"DP+1, HP+2",passive,산타클로스와 산타걸 상성,,self,modify_stats,DP=+1;HP=+2,while_on_field,medium,복합·방향
+X06794,2,AP/DP/HP+1,passive,산타걸과 산타클로스 상성,,self,modify_stats,AP=+1;DP=+1;HP=+1,while_on_field,medium,복합·방향
+X06795,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP1 이상,,opponent,modify_stats,AP=-2;DP=-2,n_turns:1,medium,복합
+X06795,2,"AP+2, HP+3, AC+1",passive,상성카드=데스솔콜렉터,,self,modify_stats,AP=+2;HP=+3,while_on_field,medium,복합·상성
+X06795,3,AC+1,passive,상성카드=데스솔콜렉터,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06795,4,"AP+2, HP+3, AC+2",passive,상성카드=나이트라이더N,,self,modify_stats,AP=+2;HP=+3,while_on_field,medium,복합·상성 방향
+X06795,5,AC+2,passive,상성카드=나이트라이더N,,self,modify_coin,ap_coin=+2,while_on_field,medium,상성
+X06796,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X06796,2,상성카드 : 대지의뿌리,other,,,self,none,,,high,효과 없음/안내
+X06797,1,적군 유니트의 Kill 수만큼 공격시 추가 데미지를 준다,on_attack,,,opponent,add_bonus_damage,적군 유닛 Kill 수만큼,this_attack,medium,복합·킬 수 연동
+X06798,1,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성",on_defend,,,own_player,generate_soul,모든 속성 유소울 각 +1,n_turns:1,high,
+X06799,1,"자신 파괴시, 아군 핸드 지형 1을 자기 자신으로 교체",on_destroy,자신 파괴시,,ally_hand_card_one,transform_card,지형 1장을 자기 자신으로 교체,instant,medium,복합·대상 선택
+X06799,2,상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가,other,상태 데미지로 HP가 0 이하가 된 경우,,self,none,,,low,재생성 불가 조건 문구; 독립 효과 아님
+X06800,1,AP 1 이상으로 공격시 아군 소각장 맨 위 아이템 1을 자신에게 장착한다,on_attack,AP 1 이상,,self,equip_card,아군 소각장 맨 위 아이템 1장,instant,medium,복합·장착
+X06800,2,소각장에 위치한 아이템을 원래의 능력치로 이용합니다.(기호제외),passive,소각장 아이템 장착시,,equipped_unit,other,원래 능력치 사용(기호 제외),while_equipped,medium,복합·기호 제외
+X06801,1,AP+2,passive,상성카드=좀비갬블러,,self,modify_stats,AP=+2,while_on_field,medium,상성
+X06802,1,AP/HP+2,passive,상성카드=데스솔콜렉터N,,self,modify_stats,AP=+2;HP=+2,while_on_field,medium,복합·상성
+X06802,2,HC-1,passive,상성카드=데스솔콜렉터N,,self,modify_coin,hp_coin=-1,while_on_field,medium,상성
+X06803,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,,opponent,pierce_dp,,this_attack,high,
+X06803,2,코인률-20%,passive,상성카드=두꺼비진액,,self,modify_coin,coin_probability=-20%,while_on_field,medium,상성
+X06804,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,HP=+1,this_attack,high,
+X06804,2,상성카드 : 네잎클로버,other,,,self,none,,,high,효과 없음/안내
+X06805,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP1 이상,,self,modify_stats,HP=상대에게 준 HP 데미지의 50%(올림),this_attack,medium,복합·흡혈
+X06805,2,상성카드 : 네잎클로버,other,,,self,none,,,high,효과 없음/안내
+X06806,1,상성카드 : 엔션트스크롤,other,,,self,none,,,high,효과 없음/안내
+X06807,1,AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP 1 이상,,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합·방어이용
+X06807,2,AP/HP+2,passive,불꽃의인도자와 레푸쉬 상성,,self,modify_stats,AP=+2;HP=+2,while_on_field,medium,복합·방향
+X06807,3,AP/HP+1,passive,레푸쉬와 불꽃의인도자 상성,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·방향
+X06808,1,적1 파괴시 자신에게 지니스의옷 장착,on_destroy,적 1 파괴시,,self,equip_card,지니스의옷,instant,high,
+X06808,2,소환시 하급행운 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,하급행운,n_turns:3,high,
+X06808,3,코인 확률 20% 증가,passive,하급행운 상태,,self,modify_coin,coin_probability=+20%,n_turns:3,medium,상태 효과
+X06808,4,코인확률 +10%,passive,상성카드=미라쥐지니,,self,modify_coin,coin_probability=+10%,while_on_field,medium,상성
+X06809,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP1 이상,,self,modify_stats,AP=-1 후 공격 AP×2,this_attack,medium,복합·연속공격
+X06810,1,AP1 이상으로 공격시 자신의 HP=1,on_attack,AP1 이상,,self,set_stats,HP=1,this_attack,medium,복합·희생공격
+X06810,2,"감소한만큼 다음 아군의 AP,HP에 더한다",on_attack,AP1 이상,,next_ally_field_unit,modify_stats,AP/HP=감소한 HP만큼 증가,n_turns:1,medium,복합·다음 아군
+X06811,1,상대에게 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,add_bonus_damage,자신 DP만큼 추가,this_attack,high,
+X06811,2,상성카드 : 거대새의알,other,,,self,none,,,high,효과 없음/안내
+X06812,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,,opponent,pierce_dp,,this_attack,high,
+X06812,2,상성카드 : 금속발톱,other,,,self,none,,,high,효과 없음/안내
+X06813,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X06813,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,소환 소울 구성 속성별 유소울 +1,instant,medium,복합
+X06814,1,상대에게 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,add_bonus_damage,자신 DP만큼 추가,this_attack,high,
+X06814,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,소환 소울 구성 속성별 유소울 +1,instant,medium,복합
+X06815,1,AP1 이상 공격시 상대의 특수기술을 일반공격기술로 변경한다,on_attack,AP1 이상,,opponent,replace_skill,특수기술을 일반공격기술로 변경,n_turns:1,high,
+X06815,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,소환 소울 구성 속성별 유소울 +1,instant,medium,복합
+X06816,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못한 경우,,opponent,set_attack_power,AP=0,n_turns:1,high,
+X06816,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,소환 소울 구성 속성별 유소울 +1,instant,medium,복합
+X06817,1,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,,,opponent,add_bonus_damage,AP+DP+HP 합산 공격,this_attack,medium,복합
+X06817,2,공격후 소멸,on_attack,,,self,destroy,,instant,high,
+X06817,3,상성카드 : 고블린토템,other,,,self,none,,,high,효과 없음/안내
+X06818,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,,opponent,pierce_dp,,this_attack,high,
+X06818,2,AP/HP+1,passive,상성카드=우니타기가스,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·상성
+X06819,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP1 이상,,opponent,set_stats,HP=1,n_turns:1,medium,복합·조롱
+X06819,2,감소한 HP가 AP에 더해진다,on_attack,AP1 이상,,self,modify_stats,AP=감소한 HP만큼 증가,this_attack,medium,복합·조롱
+X06819,3,아군 필드위 엔젤릭아머에게 AP/HP+1 효과를 받습니다,passive,아군 필드에 엔젤릭아머 존재,,self,modify_stats,AP=+1;HP=+1,while_on_field,medium,복합·상태 연동
+X06820,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP1 이상,,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합
+X06820,2,"AP/HP+2, HC+2",passive,니뮤와 태양의정령N 상성,,self,modify_stats,AP=+2;HP=+2,while_on_field,medium,복합·상성
+X06820,3,HC+2,passive,니뮤와 태양의정령N 상성,,self,modify_coin,hp_coin=+2,while_on_field,medium,상성
+X06820,4,"AP/HP+2, AC+2",passive,태양의정령N과 니뮤 상성,,self,modify_stats,AP=+2;HP=+2,while_on_field,medium,복합·방향
+X06820,5,AC+2,passive,태양의정령N과 니뮤 상성,,self,modify_coin,ap_coin=+2,while_on_field,medium,상성
+X06821,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,,self,modify_stats,AP=+1,this_attack,high,
+X06821,2,상성카드 : 리플렉션미러,other,,,self,none,,,high,효과 없음/안내
+X06822,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP1 이상,,opponent,modify_stats,AP=-2;DP=-2,n_turns:1,medium,복합
+X06822,2,AP+1,passive,상성카드=스켈톤몸통,,self,modify_stats,AP=+1,while_on_field,medium,상성
+X06822,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려질 경우,,own_player,generate_soul,사용 가능한 무소울 +1,instant,high,
+X06823,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP1 이상,,opponent,set_stats,DP=0,n_turns:1,high,
+X06823,2,코인률+5%,passive,상성카드=유령향로,,self,modify_coin,coin_probability=+5%,while_on_field,medium,상성
+X06823,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려질 경우,,own_player,generate_soul,사용 가능한 무소울 +1,instant,high,
