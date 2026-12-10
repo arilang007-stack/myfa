@@ -105,73 +105,73 @@ X08277,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1�
 X08278,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,HP=1,n_turns:1,high,치명공격
 X08278,2,섀도우펌핑 AP+2 ○○ : 자신의 AP +2.,activated,,○○,self,modify_stats,AP+2,n_turns:1,high,섀도우펌핑; 소울 비용 ○○
 X08278,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,사용 가능 무소울 +1,instant,high,1차 강화능력
-X08268,5,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08268,6,"지형 : 제물상태 +3, AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08268,5,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08268,6,"지형 : 제물상태 +3, AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08268,7,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08268,8,"유닛 : 제물상태 +3, AP+3.",on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08268,8,"유닛 : 제물상태 +3, AP+3.",on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08268,9,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08268,10,"아이템 : 제물상태 +3, AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08268,10,"아이템 : 제물상태 +3, AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08268,11,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08268,12,"마법,인첸트 : 제물상태 +3, HP+3.",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08268,12,"마법,인첸트 : 제물상태 +3, HP+3.",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08268,13,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
-X08269,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08269,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08269,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08269,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08269,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08269,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08269,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08269,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08269,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08269,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08269,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08269,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08269,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08269,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08269,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
-X08270,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08270,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08270,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08270,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08270,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08270,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08270,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08270,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08270,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08270,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08270,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08270,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08270,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08270,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08270,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
-X08271,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08271,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08271,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08271,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08271,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08271,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08271,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08271,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08271,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08271,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08271,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08271,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08271,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08271,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08271,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
-X08272,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08272,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08272,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08272,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08272,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08272,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08272,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08272,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08272,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08272,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08272,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08272,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08272,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08272,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08272,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
-X08273,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08273,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08273,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08273,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08273,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08273,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08273,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08273,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08273,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08273,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08273,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08273,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08273,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08273,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08273,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
-X08274,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,other,중급제물상태 지속턴 -1,instant,medium,복합; 상태 지속턴 조정 operation 부재
-X08274,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08274,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,,self,apply_status,중급제물상태 지속턴 -1,instant,medium,중급제물상태 지속턴 조정
+X08274,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08274,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,,self,modify_stats,"AP+1, HP+1",n_turns:3,medium,제물상태 지형 분기
-X08274,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08274,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08274,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,,self,modify_stats,AP+3,n_turns:3,medium,제물상태 유닛 분기
-X08274,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08274,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08274,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,,self,modify_stats,"AP+2, HP+2",n_turns:3,medium,제물상태 아이템 분기
-X08274,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,other,중급제물상태 지속턴 +3,instant,medium,복합; 상태 지속턴 조정 operation 부재
+X08274,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,apply_status,중급제물상태 지속턴 +3,instant,medium,중급제물상태 지속턴 조정
 X08274,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,,self,modify_stats,HP+3,n_turns:3,medium,제물상태 마법/인첸트 분기
 X08274,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,,self,destroy,자신 소멸,instant,high,중급제물상태 종료
 X04665,4,지형 : 제물상태 +3,on_status_start,기존 에카마엘 상태 존재,,self,remove_status,기존 에카마엘 상태 제거,instant,medium,중급 에카마엘 상태가 기존 상태를 대체
