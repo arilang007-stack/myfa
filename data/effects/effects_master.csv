@@ -9726,7 +9726,7 @@ X04710,1,자신의 유소울 수로 AP가 감소,activated,,,all_allies,modify_s
 X04710,2,자신의 유소울 수로 AP가 감소,activated,,,all_enemies,modify_stats,ap=-각 유닛 자신의 유소울 수,n_turns:1,high,적군; 재작업1210(Opus)
 X04710,3,무소울 수로 HP가 감소한다,activated,,,all_allies,modify_stats,hp=-각 유닛 자신의 무소울 수,n_turns:1,high,아군; 재작업1210(Opus)
 X04710,4,무소울 수로 HP가 감소한다,activated,,,all_enemies,modify_stats,hp=-각 유닛 자신의 무소울 수,n_turns:1,high,적군; 재작업1210(Opus)
-X04711,1,아군 핸드 빛속성 마법 1을 적 필드 맨 위로 이동,activated,,,enemy_field_unit_1,move_card,card=아군 핸드 빛속성 마법1;destination=적 필드 맨 앞,instant,medium,"""맨 위""=적 필드 1번 위치로 해석; 재작업1210(Opus)"
+X04711,1,아군 핸드 빛속성 마법 1을 적 필드 맨 위로 이동,activated,,,last_enemy_field_unit,move_card,card=아군 핸드 빛속성 마법1;destination=적 필드 맨 뒤,instant,medium,"카드 원문은 ""적 필드 맨 위""인데 사용자가 맨 뒤라고 확인(12-10); 재작업1210(Opus)"
 X04711,2,적필드 카드를 앞에서부터 이동시킨 빛속성 마법으로 교체,activated,,,all_enemies,transform_card,"card=이동시킨 빛속성 마법;count=min(아군 필드 마법학교 소속 유닛 수,2);order=앞에서부터",instant,medium,재작업1210(Opus)
 X04712,1,아군 필드 뱀파이어종족 유닛 1의 AP/HP에 아군 핸드 뱀파이어종족 유닛 수를 곱한다,activated,아군 핸드 뱀파이어 종족 유닛 1 이상,,all_allies,modify_stats,ap=×아군 핸드 뱀파이어 유닛 수;hp=×같은 수;filter=뱀파이어 종족 유닛1,n_turns:1,medium,재작업1210(Opus)
 X04712,2,필드 뱀파이어종족 유닛 1이 파괴,activated,아군 핸드 뱀파이어 종족 유닛 없음,,all_allies,destroy,filter=아군 필드 뱀파이어 종족 유닛1,instant,high,재작업1210(Opus)
