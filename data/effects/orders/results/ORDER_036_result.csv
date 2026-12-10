@@ -55,7 +55,7 @@ X08449,4,공격기술을 재생능력으로 변경,on_kill,페어리퀸 소환,,
 X08450,1,상대가 상태보유 유닛이면 받는 피해 2점 감소,on_defend,상대가 상태 보유,,self,reduce_damage_taken,받는 피해-2,this_attack,high,환상압도
 X08450,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,,,self,apply_status,중급 트랜지션 상태 무한턴,persistent,high,
 X08450,3,자신을 제외한 아군 필드 유닛 1에게 아너메달 아이템을 장착시키고,on_kill,무기의부름; 적 유닛 파괴; 해당 아이템 없음,,ally_field_unit_1,equip_card,자신 제외 아군 유닛1에 아너메달 장착,instant,medium,무기의부름
-X08450,4,자신을 제외한 아군 필드 유닛 1에게 아너메달 아이템을 장착시키고,on_kill,무기의부름; 적 유닛 파괴; 해당 아이템 존재,,all_allies,equip_card,해당 금속 아이템 장착,instant,medium,무기의부름
+X08450,4,해당 아이템1을 자신 제외 아군필드 유닛 전체에게 장착시킨다.,on_kill,무기의부름; 적 유닛 파괴; 해당 아이템 존재,,all_allies,equip_card,해당 금속 아이템 장착,instant,medium,무기의부름
 X08451,1,"자신 파괴시, 아군 행동가능 다음 유닛 1의 코인수가 2증가",on_destroy,자신 파괴시,,next_ally_field_unit,modify_coin,코인 수+2,instant,high,중급코인양도
 X08451,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,,,self,apply_status,중급 트랜지션 상태 무한턴,persistent,high,
 X08451,3,아군 필드 빈공간만큼 AP가 영구히 증가한 스핑크스 1을 행동가능으로 소환,on_kill,사막의수호자; 적 유닛 파괴,,last_ally_field_unit,create_card,스핑크스1 행동가능; AP 영구 증가량=아군 필드 빈공간 수,instant,medium,사막의수호자
