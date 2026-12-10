@@ -9,11 +9,11 @@ X04596,3,아군핸드 유닛1을 필드 다음 위치에 소환,activated,아군
 X04597,1,"적 필드유닛 1,2의 레벨합이 5이하면",activated,적 필드 유닛 1·2 레벨 합≤5,,ally_field_unit_1,equip_card,마왕의홀 장착,instant,medium,복합
 X04597,2,6이상이면 아군 필드 다음위치에 임페이럴 유닛1 소환,activated,적 필드 유닛 1·2 레벨 합≥6,,next_ally_field_unit,create_card,임페이럴 유닛1 소환,instant,medium,복합
 X04598,1,아군적군 핸드 카드수 합이 6이면,activated,아군·적군 핸드 카드 수 합=6,,all_enemies,deal_damage,아군 핸드 빈공간 수만큼 적 필드 유닛에게 각각 공방체 단계별 6 피해,instant,medium,복합
-X04599,1,"아군적군 각각 자신의 소각장 지형수를 AP로, 인첸트 카드수를 HP로 하는 불꽃의 안개 유닛을 각각 필드 빈공간만큼 소환",activated,,,next_ally_field_unit,create_card,아군 불꽃의 안개; AP=자신 소각장 지형 수; HP=자신 인첸트 카드 수; 빈 필드 공간 수만큼,instant,medium,복합
-X04599,2,"아군적군 각각 자신의 소각장 지형수를 AP로, 인첸트 카드수를 HP로 하는 불꽃의 안개 유닛을 각각 필드 빈공간만큼 소환",activated,,,next_enemy_field_unit,create_card,적군 불꽃의 안개; AP=자신 소각장 지형 수; HP=자신 인첸트 카드 수; 빈 필드 공간 수만큼,instant,medium,복합
+X04599,1,아군적군 각각 자신의 소각장 지형수를 AP로,activated,,,next_ally_field_unit,create_card,아군 불꽃의 안개; AP=자신 소각장 지형 수; HP=자신 인첸트 카드 수; 빈 필드 공간 수만큼,instant,medium,복합
+X04599,2,인첸트 카드수를 HP로,activated,,,next_enemy_field_unit,create_card,적군 불꽃의 안개; AP=자신 소각장 지형 수; HP=자신 인첸트 카드 수; 빈 필드 공간 수만큼,instant,medium,복합
 X04599,3,아군 소각장 지형 절반 삭제(올림),activated,,,ally_discard_pile,destroy,소각장 지형 카드 절반(올림) 삭제,instant,medium,복합
-X04600,1,아군 필드유닛 전체의 킬수 - 적 필드유닛 전체의 킬수로 적 필드유닛 전체 각각 DP감소,activated,아군 전체 킬수 합-적 전체 킬수 합,,all_enemies,modify_stats,각 적 유닛 DP 감소량=아군 총 킬수-적 총 킬수,instant,medium,복합
-X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,아군 유닛 킬수가 존재하고 적 DP 감소가 발생,,all_allies,other,아군 각 유닛 킬수 증가량=적 필드 유닛 수,instant,medium,전용 킬수 증가 operation 부재
+X04600,1,아군 필드유닛 전체의 킬수 - 적 필드유닛 전체의 킬수로 적 필드유닛 전체 각각 DP감소,activated,아군 필드 유닛 킬수가 0이 아님,,all_enemies,modify_stats,각 적 유닛 DP 감소량=아군 총 킬수-적 총 킬수,instant,medium,복합
+X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,적 DP 감소가 발생,,all_allies,other,아군 각 유닛 킬수 증가량=적 필드 유닛 수,instant,medium,전용 킬수 증가 operation 부재
 X04601,1,해당 마법카드 유소울수만큼 적핸드카드1(지형제외) 유소울 증가,activated,적 핸드 1번 카드가 지형이 아님,,enemy_hand_card_one,convert_soul,유소울 증가량=해당 마법카드 유소울 수; 최대 10레벨,instant,medium,복합
 X04601,2,증가된 카드가 유닛이면 해당 마법카드 1레벨 감소 후 핸드 빈공간1에 재생성,activated,유소울 증가 후 대상 카드가 유닛,,ally_hand_card_one,create_card,해당 마법 카드 레벨 -1; 아군 핸드 빈공간1에 재생성,instant,medium,복합
 X04601,3,실패시나 1레벨 발동시 파괴,activated,재생성 실패 또는 해당 마법 레벨=1,,self,destroy,해당 마법 파괴,instant,medium,복합
@@ -56,30 +56,30 @@ X04621,2,공방체 중 부여된 기호수x 10%만큼 적필드 유닛 전체 �
 X04622,1,아군 필드 유닛 중 킬수가 자신 레벨 이상인 유닛은 핏로드로 교체,activated,아군 필드 유닛 킬수≥해당 유닛 레벨,,all_allies,transform_card,조건 만족 유닛을 핏로드로 교체,instant,medium,복합
 X04623,1,아군 필드 불속성 유닛 1의 AP로 적 필드 유닛 1부터 HP단계별 데미지,activated,,,all_enemies,deal_damage,HP 단계별 피해량=아군 불속성 유닛1 AP; 적 필드 앞에서부터,instant,medium,복합
 X04623,2,적 필드 맨 뒤 유닛 1의 AP로 아군 필드 맨 뒤부터 HP단계별 데미지,activated,,,last_ally_field_unit,deal_damage,HP 단계별 피해량=적 필드 맨 뒤 유닛 AP; 아군 맨 뒤부터,instant,medium,복합
-X04624,1,"적 필드 유닛 1은 아군 핸드 카드수로 AP감소, 아군 핸드 빈공간수로 HP감소",activated,,,enemy_field_unit_1,modify_stats,AP 감소량=아군 핸드 카드 수; HP 감소량=아군 핸드 빈공간 수,instant,medium,복합
-X04625,1,"아군 적군 필드 유닛 전체의 AP, HP 수치는 2배",activated,,,all_allies,modify_stats,"AP×2, HP×2",instant,high,
-X04625,2,"아군 적군 필드 유닛 전체의 AP, HP 수치는 2배",activated,,,all_enemies,modify_stats,"AP×2, HP×2",instant,high,
+X04624,1,카드수로 AP감소.,activated,,,enemy_field_unit_1,modify_stats,AP 감소량=아군 핸드 카드 수; HP 감소량=아군 핸드 빈공간 수,instant,medium,복합
+X04625,1,아군 적군 필드 유닛 전체,activated,,,all_allies,modify_stats,"AP×2, HP×2",instant,high,
+X04625,2,"AP, HP 수치는 2배.",activated,,,all_enemies,modify_stats,"AP×2, HP×2",instant,high,
 X04626,1,적 핸드 지형을 제외한 카드 전체를 적 핸드 유닛1로 교체,activated,적 핸드 지형 제외,,enemy_hand_card_one,transform_card,적 핸드 비지형 카드 전체를 적 핸드 유닛1로 교체,instant,medium,복합
 X04627,1,아군 필드 일루전 종족 유닛과 마주보는 적 필드 유닛은 각각 마주보는 일루전 유닛 코인수만큼 공체감소,activated,아군 일루전 유닛과 마주보는 적 필드 유닛,,all_enemies,modify_stats,AP/HP 감소량=마주보는 아군 일루전 유닛 코인 수,instant,medium,복합
 X04628,1,아군 백필드 지형 1 파괴후,activated,,,ally_backfield_terrain,destroy,아군 백필드 지형1 파괴,instant,high,
 X04628,2,파괴된 지형이 생성하는 유소울 수만큼 적 필드 유닛 전체 HP데미지,activated,,,all_enemies,deal_damage,HP 피해량=파괴된 지형 생성 유소울 수,instant,medium,복합
 X04629,1,아군 소각장 맨 위 유닛의 킬수만큼 아군 필드 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,AP/HP 증가량=아군 소각장 맨 위 유닛 킬수,instant,medium,복합
 X04629,2,적 소각장 맨 위 유닛 킬수만큼 적 필드 유닛 전체 공체 감소,activated,,,all_enemies,modify_stats,AP/HP 감소량=적 소각장 맨 위 유닛 킬수,instant,medium,복합
-X04630,1,아군 전투턴 남은 숲유소울은 2배가 된다,turn_start,아군 전투턴,,own_player,modify_stats,남은 숲 유소울×2,instant,medium,소울 수치 배율; operation 전용 없음
+X04630,1,아군 전투턴 남은 숲유소울은 2배가 된다,turn_start,아군 전투턴,,own_player,other,남은 숲 유소울×2,instant,medium,남은 숲 유소울 수 배율; 전용 소울 조정 operation 부재
 X04631,1,아군 핸드 아이템 카드 1을 파괴하고,activated,,,ally_hand_card_one,destroy,아군 핸드 아이템 카드1 파괴,instant,high,
 X04631,2,파괴된 아이템 카드의 속성에 따라 아군 필드 다음 위치 빈공간만큼 마법카드를 소환,activated,파괴된 아이템 속성별 대응 마법; 무속성은 효과 없음,,next_ally_field_unit,create_card,속성별 마법 소환; 빈 필드 공간 수만큼,instant,medium,복합
 X04632,1,아군 적군 필드 행동불능 유닛수를 비교하여 적은 쪽 필드 맨 뒤 유닛을 행동가능으로 변경,activated,아군/적군 행동불능 유닛 수 비교; 더 적은 쪽 선택,,last_ally_field_unit,apply_status,행동가능으로 변경,instant,medium,복합
 X04633,1,적 필드 아이템 장착유닛 1의 AP=1,activated,,,equipped_unit,set_attack_power,AP=1,instant,high,
-X04633,2,AP 감소 수치로 해당 유닛을 제외한 적 필드 유닛 전체 공방체 단계별 데미지,activated,,,all_enemies,deal_damage,공방체 단계별 피해량=대상 유닛의 AP 감소량; 해당 유닛 제외,instant,medium,복합
+X04633,2,AP 감소 수치로 해당 유닛을 제외한 적 필드 유닛 전체 공방체 단계별 데미지,activated,적 필드 아이템 장착 유닛1의 AP 감소,,all_enemies,deal_damage,공방체 단계별 피해량=대상 유닛의 AP 감소량; 해당 유닛 제외,instant,medium,복합
 X04634,1,아군 필드 유닛 1에게 정예 상태 3턴간 부여,activated,,,ally_field_unit_1,apply_status,정예 상태,n_turns:3,high,
 X04634,2,상태 부여시 아군 남은 유소울 중 가장 많은 유소울 수만큼 자신의 공체와 레벨 증가,on_status_start,정예 상태 부여,,self,modify_stats,AP/HP 증가량=가장 많은 아군 잔여 유소울 수,n_turns:3,medium,복합
 X04634,3,증가하는 레벨은 모두 무소울 (최대10),on_status_start,정예 상태 부여,,self,modify_level,레벨 증가량=가장 많은 아군 잔여 유소울 수; 증가 레벨은 무소울; 최대 10,n_turns:3,medium,복합
 X04635,1,아군 백필드 지형 1과 이름수가 같은 적 필드 유닛 전체는 대지속성 일반지형으로 교체,activated,적 유닛 이름 수=아군 백필드 지형1 이름 수,,all_enemies,transform_card,대지속성 일반지형으로 교체,instant,medium,복합
-X04635,2,앞에서부터 적 백필드 빈공간으로 이동,activated,대지속성 일반지형으로 교체된 유닛,,enemy_backfield_terrain,move_card,앞에서부터 적 백필드 빈공간으로 이동,instant,medium,복합
+X04635,2,앞에서부터 적 백필드 비공간으로 이동.,activated,대지속성 일반지형으로 교체된 유닛,,enemy_backfield_terrain,move_card,앞에서부터 적 백필드 빈공간으로 이동,instant,medium,복합
 X04636,1,아군 필드 비스트 종족 유닛에게 자신의 킬수만큼의 유지턴을 지닌 코인증여상태 부여,activated,아군 필드 비스트 종족 유닛,,all_allies,apply_status,코인증여 상태 유지턴=해당 유닛 킬수,n_turns:1,medium,상태별 동적 지속턴
 X04636,2,유닛의 코인 수가 2개 증가된다.,on_status_start,코인증여 상태 부여,,self,modify_coin,coin=+2,n_turns:1,high,
 X04637,1,아군 적군 핸드 카드수 합보다 AP가 높은 유닛은 AP=0,activated,대상 AP>아군·적군 핸드 카드 수 합,,all_enemies,set_stats,AP=0,instant,medium,복합
-X04637,2,아군 적군 핸드 카드수 합보다 HP가 높은 유닛은 HP=1,activated,대상 HP>아군·적군 핸드 카드 수 합,,all_enemies,set_stats,HP=1,instant,medium,복합
+X04637,2,은 유닛은 HP=1.,activated,대상 HP>아군·적군 핸드 카드 수 합,,all_enemies,set_stats,HP=1,instant,medium,복합
 X04638,1,아군 필드유닛 1과 적 필드 맨뒤 유닛을 서로 교체,activated,,,ally_field_unit_1,move_card,아군 필드 유닛1과 적 필드 맨 뒤 유닛 위치 교환,instant,medium,복합
 X04638,2,아군>적군이면 적 필드유닛 전체 HP감소,activated,이동한 아군 유닛 레벨>이동한 적 유닛 레벨,,all_enemies,modify_stats,HP 감소량=이동한 유닛 레벨 차이; 이동 유닛 제외,instant,medium,복합
 X04638,3,아군<적군이면 아군 필드 유닛 전체 HP 감소,activated,이동한 아군 유닛 레벨<이동한 적 유닛 레벨,,all_allies,modify_stats,HP 감소량=이동한 유닛 레벨 차이; 이동 유닛 제외,instant,medium,복합
@@ -90,8 +90,14 @@ X04640,3,"아군필드 조언자의결계 외 다른 마법 존재시 대상 적
 X04641,1,적 필드 4레벨 이하 유닛중 자신의 레벨과 공방체합을 비교하여 7이상 차이나는 유닛 전체는 데브로 교체,activated,적 유닛 레벨≤4; |자신 레벨-(대상 AP+DP+HP)|≥7,,all_enemies,transform_card,조건 충족 유닛을 데브로 교체,instant,medium,복합
 X04642,1,아군 핸드 인챈트 카드 1을 아군 핸드 빈공간에 복사생성,activated,,,ally_hand_card_one,create_card,아군 핸드 인챈트 카드1 복사,instant,medium,복합
 X04642,2,턴십의 자리수x2만큼 다음턴 생성 무소울 증가,activated,,,own_player,generate_soul,다음 턴 생성 무소울 증가량=현재 턴 십의 자리×2,instant,medium,복합
-X04643,1,"아군 필드 뱀파이어종족 유닛1과 적 필드 유닛 1,2의 레벨 비교 후 그 차이만큼 적 필드 유닛 1,2의 AP감소",activated,,,enemy_field_unit_1,modify_stats,AP 감소량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
-X04643,2,"아군 필드 뱀파이어종족 유닛1과 적 필드 유닛 1,2의 레벨 비교 후 그 차이만큼 적 필드 유닛 1,2의 AP감소",activated,,,enemy_field_unit_2,modify_stats,AP 감소량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
+X04643,1,레벨 비교 후 그 차이만큼,activated,,,enemy_field_unit_1,modify_stats,AP 감소량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
+X04643,2,"적 필드 유닛 1,2의 AP감소",activated,,,enemy_field_unit_2,modify_stats,AP 감소량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
 X04643,3,HP 증가,activated,,,enemy_field_unit_1,modify_stats,HP 증가량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
-X04643,4,HP 증가,activated,,,enemy_field_unit_2,modify_stats,HP 증가량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
+X04643,4,"적 필드 유닛 1,2의",activated,,,enemy_field_unit_2,modify_stats,HP 증가량=아군 뱀파이어 유닛1과 대상 레벨 차이,instant,medium,복합
 X04643,5,아군 필드 뱀파이어종족 유닛1 AP 2증가,activated,,,ally_field_unit_1,modify_stats,AP+2,instant,high,
+X04611,3,적 필드 맨 뒤에 행동가능으로 이동,activated,,,enemy_field_unit_1,move_card,"아군 필드 유닛1,2를 적 필드 맨 뒤로 이동; 행동가능",instant,medium,복합
+X04619,2,아군 적군 필드 유닛 전체 파괴(0은 제외),activated,아군 핸드 카드 수=킬수; 0 제외,,all_enemies,destroy,조건 충족 적군 필드 유닛 전체 파괴,instant,medium,복합
+X04632,2,적은 쪽 필드 맨 뒤 유닛을 행동가능으로 변경,activated,적군 행동불능 유닛 수<아군 행동불능 유닛 수,,last_enemy_field_unit,apply_status,행동가능으로 변경,instant,medium,복합
+X04639,2,휴먼종족 유닛 1,activated,,,ally_field_unit_2,modify_stats,엔젤 유닛의 AP/HP만큼 AP/HP 증가,instant,medium,복합
+X04639,3,엔젤종족 유닛 1은 각각 자신의 공체만큼,activated,,,ally_field_unit_1,modify_stats,휴먼 유닛의 AP/HP만큼 AP/HP 증가,instant,medium,복합
+X04640,4,"적 필드유닛 1,2로 감소",activated,아군 필드에 조언자의결계 외 다른 마법 존재,,enemy_field_unit_2,deal_damage,방체 단계별 피해; 피해량=조언자의결계 수,instant,medium,"복합; 조건부 1,2 대상"
