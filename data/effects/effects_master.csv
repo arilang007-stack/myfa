@@ -114,7 +114,7 @@ X00088,1,"2LP와 2무소울을 소모하여, 백필드에 소환할 수 있는 �
 X00089,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴,,self,modify_stats,AP+준비턴 남은 무소울 수,this_attack,medium,
 X00090,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,무소울 1+유소울 1,while_on_field,medium,
 X00091,1,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,적 유니트 코인이 모두 앞 면,,opponent,destroy,상대 유닛 파괴,instant,medium,
-X00092,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,자신과 종족이 같은 아군 유닛,,ally_hand_all,modify_stats,AP+1;HP+1,n_turns:1,medium,
+X00092,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,자신과 종족이 같은 아군 유닛,,ally_hand_all,modify_stats,AP+1;HP+1,hand_then_1turn,medium,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X00092,2,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,자신과 종족이 같은 아군 유닛,,all_allies,modify_stats,AP+1;HP+1,n_turns:1,medium,
 X00092,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,high,
 X00093,1,적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_defend,적군 유닛에게 공격받음,,self,modify_stats,AP+감소한 HP,this_attack,medium,
@@ -228,7 +228,7 @@ X00133,2,2010년 겨울 대박 부스터 이벤트 카드.,other,,,game,none,,in
 X00134,1,"AP1 이상 공격시, 상대 유닛이 C랭크 이상이면 적 유닛은 =0 / =0 / =1.",on_attack,AP≥1; 상대 유닛 C랭크 이상,,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,복합: 랭크 조건·능력치 고정
 X00135,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,add_bonus_damage,자신 DP만큼 추가 데미지,this_attack,high,
 X00136,1,"AP1 이상 공격시, 아군 핸드 유닛1의 소속을 영구히 자신과 동일하게 변경한다.",on_attack,AP≥1,,ally_hand_unit_one,change_affiliation,자신과 동일한 소속,permanent,high,
-X00137,1,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1,,ally_hand_all,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"자신 제외, 동일 소속"
+X00137,1,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,"자신 제외, 동일 소속; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)"
 X00137,2,"AP 1이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,"자신 제외, 동일 소속"
 X00138,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 적 유닛이 상태 보유,,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,
 X00138,2,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동.",on_destroy,상대 풀필드 아님,,enemy_field_unit_1,modify_stats,행동불능,instant,medium,복합: 행동 상태 변경
@@ -875,7 +875,7 @@ X00404,3,꽉차면 AP/HP +1 상태를 부여합니다.,turn_start,백필드 지�
 X00405,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,,,self,set_stats,HP=1,this_attack,medium,감소 HP를 추가 공격력으로 사용
 X00405,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,,,opponent,add_bonus_damage,감소한 HP,this_attack,medium,감소 HP 산식
 X00405,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,무소울=1;유소울=1,while_on_field,medium,강화 카드 조건
-X00406,1,AP1이상으로 공격시 아군 핸드 유닛 전체 AP+1 을 한다.,on_attack,AP1 이상,,ally_hand_all,modify_stats,AP=+1,n_turns:1,high,
+X00406,1,AP1이상으로 공격시 아군 핸드 유닛 전체 AP+1 을 한다.,on_attack,AP1 이상,,ally_hand_all,modify_stats,AP=+1,hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X00407,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP1 이상; 상대 유닛이 장비 또는 야수,,opponent,apply_status,중급 중독,n_turns:3,high,
 X00407,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,무소울=1;유소울=1,while_on_field,medium,강화 카드 조건
 X00408,1,마일리지상점이동,other,,,game,none,,instant,high,상점 안내
@@ -7718,7 +7718,7 @@ X03519,1,적군 핸드 유닛의 레벨 1씩 / 올리고,activated,,,other,modif
 X03519,2,올린수만큼 아군 / 적군 다음턴 무소울이 증가,activated,앞 단계에서 실제 증가한 레벨 합,,other,generate_soul,soul=무소울;count=실제로 증가한 레벨 합;players=아군·적군;when=다음 턴,instant,medium,앞 단계에서 실제 증가한 레벨 합만큼 아군과 적군의 다음 턴 생성 무소울 증가
 X03520,1,차이만큼 적 핸드 / 유닛을 적 필드 맨뒤 소환.,activated,아군 필드 유닛 수 > 적군 필드 유닛 수,,other,create_card,count=아군 필드 유닛 수-적군 필드 유닛 수;from=적군 핸드 유닛;destination=적 필드 맨 뒤,instant,medium,아군 필드 유닛 수가 더 많을 때 차이만큼 적군 핸드 유닛을 적 필드 맨 뒤로 소환. 필요한 장수보다 적군 핸드 유닛이 적을 때 처리 방식은 원문에 없음
 X03521,1,최고 레벨 유닛을 최저 / 레벨유닛으로 교체.,activated,적 필드 최고 레벨-최저 레벨 ≥ 4,,all_enemies,transform_card,replace=적 필드 최고 레벨 유닛;with=적 필드 최저 레벨 유닛,instant,medium,최고 레벨 유닛이 여러 개일 때 대상 선택 규칙은 공통 앞쪽 우선 적용; 기간정리1210:R1
-X03522,1,아군 핸드 카드 전체 레벨 / 1씩 감소. (유소울부터),activated,아군 핸드 지형 카드 제외,,ally_hand_all,modify_level,level=-1;resource_order=유소울 우선,n_turns:1,medium,지형 카드는 능력 규칙설명에 따라 제외. 유소울부터 감소
+X03522,1,아군 핸드 카드 전체 레벨 / 1씩 감소. (유소울부터),activated,아군 핸드 지형 카드 제외,,ally_hand_all,modify_level,level=-1;resource_order=유소울 우선,hand_then_1turn,medium,지형 카드는 능력 규칙설명에 따라 제외. 유소울부터 감소; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X03522,2,아군 핸드 두번째에 / 위치한 숲카드 허물벗기 교 / 체후,activated,아군 백필드 생성 유소울이 모두 숲소울;아군 핸드 두 번째 카드가 숲 카드,,ally_hand_card_one,transform_card,card=허물벗기;target=아군 핸드 두 번째 카드,instant,medium,능력 규칙설명에 따라 슬롯 번호와 무관하게 핸드에서 두 번째 카드. 교체 실패 시 다음 턴 소울 생성도 발생하지 않음
 X03522,3,다음턴 생성 숲소울+1,activated,앞 단계 카드 교체 성공,,own_player,generate_soul,soul=숲소울;count=+1;when=다음 턴,instant,high,
 X03523,1,적군 마법 카드의 레벨로 / 모든 적군 유닛의 공/방/체 / 를 나눈다.,activated,,,all_enemies,modify_stats,ap=각 대상 AP/적군 필드 마법1 레벨;dp=각 대상 DP/적군 필드 마법1 레벨;hp=각 대상 HP/적군 필드 마법1 레벨,n_turns:1,medium,각 적군 유닛의 AP/DP/HP를 적군 필드 마법 카드 레벨로 나눔. 기준 마법이 여러 장이면 공통 대상 선택 원칙에 따라 적 필드 앞쪽부터 첫 번째 마법을 기준으로 적용; 기간정리1210:R2/Q3
@@ -7771,7 +7771,7 @@ X03555,1,적군 유닛 1이 레벨수보다 / 이름수가 크면 파괴한다.,
 X03556,1,적군 지형수보다 무소울 / 생산수가 많은 만큼 적지 / 형을 아군 백필드로 이동,activated,아군 무소울 생산 수 > 적군 지형 수,,enemy_backfield_terrain,move_card,count=아군 무소울 생산 수-적군 지형 수;from=적군 지형;to=아군 백필드,instant,medium,아군 무소울 생산 수가 적군 지형 수보다 많은 차이만큼 적군 지형을 아군 백필드로 이동. 별도 선택 규칙이 없어 공통 대상 선택 원칙에 따라 적군 지형 앞쪽부터 이동
 X03557,1,아군 무덤 위부터 유닛소각,activated,아군 핸드 레벨 3 이하 유닛 수,,ally_discard_pile,discard_card,count=아군 핸드 레벨≤3 유닛 수;from=아군 소각장 맨 위부터;type=유닛,instant,high,능력 규칙설명에 따라 소각 장수 및 위에서부터 순서가 명시됨
 X03557,2,공/방/체를 핸드 LV 3 / 이하 유닛 공/방/체로 한다,activated,앞 단계에서 소각된 유닛과 대응하는 아군 핸드 레벨≤3 유닛,,ally_hand_unit_one,set_stats,ap/dp/hp=소각된 유닛의 AP/DP/HP;order=소각장 맨 위부터 핸드 첫 번째 대상부터 순서대로,hand_then_1turn,high,"능력 규칙설명에 따라 소각장 카드와 핸드 유닛을 순서대로 대응; 기간정리1210:핸드유닛스탯(필드 올리기 전까지 유지, 올린 뒤 1턴 후 원복)"
-X03558,1,아군 핸드 유닛 전체 HP / 상승후,activated,,,ally_hand_all,modify_stats,hp=+(아군 필드 유닛 전체 킬 수 합),n_turns:1,high,
+X03558,1,아군 핸드 유닛 전체 HP / 상승후,activated,,,ally_hand_all,modify_stats,hp=+(아군 필드 유닛 전체 킬 수 합),hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X03558,2,킬수 0으로 변경.,activated,앞 단계 HP 증가 후,,all_allies,set_stats,kill=0;target=아군 필드 유닛 전체,n_turns:1,high,
 X03559,1,HP가 AP보다 높은 적 필드 / 유닛은 AP = 0 이 된다.,activated,적군 필드 유닛 HP>AP,,all_enemies,set_stats,ap=0;condition=HP>AP,n_turns:1,high,기간정리1210:R2/Q3
 X03560,1,"카드를 소울만 유지한 채 / ""매직베터""로 교체한다.",activated,적군 핸드의 지형 제외 카드 중 최고 레벨,,enemy_hand_card_one,transform_card,card=매직베터;preserve=soul_only,instant,medium,최고 레벨 동률 시 선택 기준은 원문에 없음; 기간정리1210:R1
@@ -8187,7 +8187,7 @@ X03822,1,공체를 / 바꾼다.,activated,아군 필드 유닛 1과 적군 필�
 X03823,1,유닛 HP 데미지.,activated,피해량=아군 핸드·필드 야수 능력 유닛 수,,last_enemy_field_unit,deal_damage,hp_damage=아군 핸드·필드 야수 능력 유닛 수,instant,high,
 X03824,1,행동 / 불능 상태로 맨 뒤로 이동,activated,아군·적군 각자 남은 소울 이하 레벨의 핸드 마법 1장,,other,move_card,destination=각 진영 핸드 맨 뒤;status=행동불능,instant,medium,각 진영에서 각각 조건에 맞는 마법 1장을 선택;행동불능 상태를 유지한 채 핸드 맨 뒤로 이동하는 것으로 해석
 X03825,1,나누어 적군 각각에 데미지,activated,피해량=아군 필드 유닛 1 AP/적군 필드 유닛 수,,all_enemies,deal_damage,hp_damage=floor(아군 유닛 1 AP/적군 필드 유닛 수),instant,high,부가설명에 HP 데미지 및 내림 처리 명시
-X03826,1,아군 핸드 유닛 공방체가 / 적군 핸드 유닛 DP 합만큼 / 상승한다.,activated,증가량=적군 핸드 유닛 전체 DP 합,,ally_hand_all,modify_stats,ap=+(적군 핸드 DP 합);dp=+(적군 핸드 DP 합);hp=+(적군 핸드 DP 합),n_turns:1,high,
+X03826,1,아군 핸드 유닛 공방체가 / 적군 핸드 유닛 DP 합만큼 / 상승한다.,activated,증가량=적군 핸드 유닛 전체 DP 합,,ally_hand_all,modify_stats,ap=+(적군 핸드 DP 합);dp=+(적군 핸드 DP 합);hp=+(적군 핸드 DP 합),hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X03826,2,적군 핸드 DP=0,activated,적군 핸드 유닛 전체,,other,set_stats,dp=0,n_turns:1,high,
 X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(아군 남은 LP/2),,other,create_card,card=각 진영 자신의 백필드 맨 뒤 지형;count=ceil(각자 남은 LP/2);destination=각자 백필드 맨 뒤,instant,low,양 진영 각각 자기 LP 기준으로 지형 생성/소환;지형 카드 출처와 생성 방식은 원문에 명시되지 않음
 X03827,2,LP=0.,activated,아군·적군 각자의 LP,,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정
@@ -8519,13 +8519,13 @@ X04015,3,이동 유닛 AP로 / 적 1부터 HP단계별데미지,activated,피해
 X04016,1,"AP=0 , HP=1",activated,각 적군 유닛 슬롯 번호가 해당 유닛 레벨의 배수,,all_enemies,set_stats,ap=0;hp=1,n_turns:1,high,
 X04017,1,소멸,activated,적군 유닛 HP=현재 턴 일의 자리수 또는 각 자리수 합,,all_enemies,destroy,,instant,high,
 X04018,1,"DP, HP증가.",activated,증가량=아군 백필드 모래언덕 수,,ally_field_unit_1,modify_stats,dp=+(모래언덕 수);hp=+(모래언덕 수),n_turns:1,high,
-X04019,1,무소울을 제거한다.,activated,아군 핸드 유닛 전체;레벨 최저 1 유지,,ally_hand_all,modify_upkeep,no_soul=0;min_level=1,n_turns:1,medium,핸드 유닛 무소울 제거 의미를 유지비 0으로 표현;레벨 하한 1
+X04019,1,무소울을 제거한다.,activated,아군 핸드 유닛 전체;레벨 최저 1 유지,,ally_hand_all,modify_upkeep,no_soul=0;min_level=1,hand_then_1turn,medium,핸드 유닛 무소울 제거 의미를 유지비 0으로 표현;레벨 하한 1; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X04020,1,AP 감소,activated,감소량=적군 필드 유닛 수,,all_enemies,modify_stats,ap=-(적군 필드 유닛 수),n_turns:1,high,
 X04021,1,DP/HP / 단계별 데미지.,activated,대상=DP+HP≥6인 적군 유닛;피해량=자신 AP,,all_enemies,deal_damage,damage=자신 AP;order=DP→HP,instant,medium,조건 만족 적군 유닛 각각 적용;DP/HP 단계 처리의 정확한 순서는 원문만으로 확정 어려움
 X04022,1,아군 핸드 유닛 1파괴.,activated,아군 핸드 유닛 1장,,ally_hand_unit_one,destroy,,instant,high,
 X04022,2,필드 슬롯번호에 있는 카드 / 소멸.,activated,앞 단계에서 파괴한 핸드 유닛의 레벨=적군 필드 슬롯 번호,,slot_card,destroy,slot_number=파괴한 유닛 레벨,instant,medium,6레벨 이상 유닛 파괴 시 이 후속 효과는 발동하지 않는다는 능력_규칙설명 적용
 X04023,1,저 / 주과 착용.,activated,대상 수=아군 필드 마법 유닛 수,,enemy_hand_unit_one,equip_card,item=저주과(암흑 2레벨 아이템 I00211);count=아군 필드 마법 유닛 수;대상 능력 종류 제한 없음,while_equipped,high,"저주과는 아이템(사용자 확인 12-10). 마법의 ""착용""=아이템 장착. 대상은 적 핸드 유닛이며 장비·야수·마법·공통 능력 종류와 무관하게 무조건 장착. 핸드 유닛이 필드에 올라와도 장착 유지(아이템 능력치 계속 적용)"
-X04024,1,레벨을 / 상승시키고,activated,증가량=아군 필드 유닛 1의 킬 수,,enemy_hand_card_one,modify_level,level=+(아군 필드 유닛 1의 킬 수),n_turns:1,high,
+X04024,1,레벨을 / 상승시키고,activated,증가량=아군 필드 유닛 1의 킬 수,,enemy_hand_card_one,modify_level,level=+(아군 필드 유닛 1의 킬 수),hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X04024,2,킬수 / 는 0으로 변경한다.,activated,아군 필드 유닛 1의 킬 수,,ally_field_unit_1,other,kill_count=0,instant,medium,킬 카운터를 설정하는 전용 operation 허용값 없음
 X04025,1,AP / / DP / HP 감소.,activated,감소량=아군 필드 조롱능력 유닛 수,,all_enemies,modify_stats,ap=-(아군 조롱능력 유닛 수);dp=-(아군 조롱능력 유닛 수);hp=-(아군 조롱능력 유닛 수),n_turns:1,high,
 X04026,1,흡혈 / 능력 부여 후,activated,적군 장비/마법 유닛 1당,,ally_field_unit_1,grant_skill,skill=흡혈,n_turns:1,medium,
@@ -8675,7 +8675,7 @@ X04107,1,특수기술 보유 유닛수만큼 아군 유닛 전체 AP증가.,acti
 X04107,2,"일반기술 보유유닛 수만큼 적군 유닛 전체 DP, HP감소.",activated,,,all_enemies,modify_stats,dp=-적군 필드 일반기술 보유 유닛 수;hp=-적군 필드 일반기술 보유 유닛 수,n_turns:1,high,적군 일반기술 보유 유닛 수만큼 적군 전체 DP와 HP 감소.
 X04108,1,"DP가 2감소하고,",activated,,,all_enemies,modify_stats,dp=-2,n_turns:1,high,적군 전체 DP 2 감소.
 X04108,2,일반공격 능력이된다.,activated,,,all_enemies,replace_skill,skill=일반공격,n_turns:1,high,적군 전체의 기술을 일반공격으로 변경.
-X04109,1,"아군 핸드,",activated,,,ally_hand_all,modify_coin,coin=+1;filter=대지 속성 유닛,n_turns:1,high,아군 핸드의 대지 속성 유닛마다 코인 1개 증가.
+X04109,1,"아군 핸드,",activated,,,ally_hand_all,modify_coin,coin=+1;filter=대지 속성 유닛,hand_then_1turn,high,아군 핸드의 대지 속성 유닛마다 코인 1개 증가.; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X04109,2,필드 대지 유닛전체는 코인이 한개씩 늘어난다.,activated,,,all_allies,modify_coin,coin=+1;filter=대지 속성 유닛,n_turns:1,high,아군 필드의 대지 속성 유닛마다 코인 1개 증가.
 X04110,1,대지 속성유닛을 순서대로 각각 비교하여 이름수가 일치하면 일치하는 수만큼의 적 유닛은행동불능.,activated,,,all_enemies,apply_status,status=행동불능;count=이름 글자 수가 일치하는 대응 지형·유닛 수,n_turns:1,medium,백필드 대지 지형과 아군 필드 대지 유닛을 순서대로 비교. 이름 글자 수가 같은 쌍의 수만큼 적군 유닛에 행동불능. 정확한 적군 대상 순서는 원문에 없음.
 X04111,1,유소울만 있는 3레벨 이상의 마법카드는 파괴된다.,activated,마법 카드 Lv≥3;유소울만 보유,,other,destroy,target=적군 핸드 및 필드의 해당 마법 카드 전체,instant,high,유소울만 있는 레벨 3 이상 적군 마법 카드를 핸드와 필드에서 모두 파괴.
@@ -8878,7 +8878,7 @@ X04232,2,아군 마법 카드 레벨만큼 다음턴 무소울 감소.,activated
 X04232,3,1레벨일 경우 아군 필드 빈 공간 수를 레벨로 하여 필드맨 뒤에 행불로 생성.,activated,해당 마법 카드 Lv=1,,last_ally_field_unit,create_card,card=해당 마법 카드의 복사본;level=아군 필드 빈 공간 수;position=last;status=행동불능,instant,high,발동 마법이 1레벨이면 아군 필드 빈 공간 수를 새 카드 레벨로 하여 맨 뒤에 행동불능 상태로 생성.
 X04233,1,"적 필드 유닛 전체 HP=적핸드 수, AP=아군핸드 수.",activated,,,all_enemies,set_stats,hp=적군 핸드 카드 수;ap=아군 핸드 카드 수,n_turns:1,high,"적군 필드 유닛 전체 HP를 적군 핸드 카드 수, AP를 아군 핸드 카드 수로 설정."
 X04234,1,아군 핸드 마법카드 1의레벨만큼 아군 필드 유닛전체 AP 증가 후,activated,,,all_allies,modify_stats,ap=+아군 핸드 마법카드1 Lv,n_turns:1,high,아군 핸드 첫 번째 마법 카드의 레벨만큼 아군 필드 유닛 전체 AP 증가.
-X04234,2,해당 핸드 마법카드 1의 무소울이1 증가한다.,activated,,,ally_hand_card_one,modify_upkeep,neutral_soul_cost=+1,n_turns:1,high,앞 단계에서 사용한 아군 핸드 마법 카드1의 무소울 비용 1 증가.
+X04234,2,해당 핸드 마법카드 1의 무소울이1 증가한다.,activated,,,ally_hand_card_one,modify_upkeep,neutral_soul_cost=+1,hand_then_1turn,high,앞 단계에서 사용한 아군 핸드 마법 카드1의 무소울 비용 1 증가.; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X04235,1,"적 필드 유닛 1,2중 아군핸드유닛 1의 레벨이상인유닛의 공방체를 아군 핸드유닛1과 동일하게 변경하고",activated,적군 필드 유닛 Lv≥아군 핸드 유닛1 Lv,,all_enemies,set_stats,"ap/dp/hp=아군 핸드 유닛1의 AP/DP/HP;target=적군 필드 유닛1,2 중 조건 충족 유닛",n_turns:1,medium,적군 필드 유닛1·2 중 아군 핸드 유닛1 레벨 이상인 유닛의 AP/DP/HP를 아군 핸드 유닛1과 동일하게 설정.
 X04235,2,아군 필드 펭귄 종족 유닛1에게 펭귄깃발 장착.,activated,아군 필드 펭귄 종족 유닛1이 아이템 미장착,,ally_field_unit_1,equip_card,card=펭귄깃발,while_equipped,high,"아군 필드 펭귄 종족 유닛1에 펭귄깃발 장착. 이미 아이템이 장착되어 있으면 장착하지 않음. 아이템 자체는 AP+1, DP+0, HP+2, 코인률+5%, AC+1."
 X04236,1,적은수로 HP데미지(0 이하는제외),activated,"적군 필드 유닛 AP와 HP 홀짝 다름;min(AP,HP)>0",,all_enemies,deal_damage,"hp_damage=min(각 대상 유닛 AP,HP);filter=AP·HP 홀짝이 다르고 작은 수>0",instant,high,조건을 만족하는 적군 유닛 각각에게 AP와 HP 중 작은 수만큼 HP 피해. 0 이하는 제외.
@@ -9035,7 +9035,7 @@ X04328,1,적군 핸드 유닛의 AP와 HP는 절반으로 감소(올림),activat
 X04328,2,코인은 하나 감소한다.,activated,,,other,modify_coin,coin=-1,n_turns:1,high,적군 핸드 유닛 전체 코인 수 1 감소.; 대상: 적군 핸드 유닛 전체(허용 값에 없어 other)
 X04329,1,"적군 소각장 맨 위 카드1, 2를 NCS소울로 아군 핸드로 가져온다.",activated,아군 핸드 빈 공간≥2,,ally_hand_all,move_card,source=적군 소각장 맨 위 카드1·2;destination=아군 핸드;count=2;soul=NCS,instant,high,적군 소각장 맨 위 카드 1·2를 NCS 소울로 아군 핸드에 이동. 핸드 빈 공간 2개 이상 필요.
 X04330,1,아군필드 리자드종족 유닛전체에게 푸른산호뿔 카드를 장착한다.,activated,,,all_allies,equip_card,card=푸른산호뿔;filter=리자드 종족 유닛,while_equipped,high,"아군 필드 리자드 종족 유닛 전체에 푸른산호뿔 장착. 아이템 효과: 일반공격, AP+1, DP+0, HP+4, 코인률-5%."
-X04331,1,"아군 핸드 LP=1 지형 전체는 LP=0 이 되고,",activated,,,ally_hand_all,set_stats,lp=0;filter=지형 카드 LP=1,n_turns:1,high,아군 핸드에서 LP가 1인 지형 카드 전체 LP를 0으로 설정.
+X04331,1,"아군 핸드 LP=1 지형 전체는 LP=0 이 되고,",activated,,,ally_hand_all,set_stats,lp=0;filter=지형 카드 LP=1,permanent,high,아군 핸드에서 LP가 1인 지형 카드 전체 LP를 0으로 설정.; 기간정리1210:백필드로 가는 지형 카드 변경은 영구(사용자 확인 12-10)
 X04331,2,적군 핸드 지형 전체는 LP=1이 된다.,activated,,,enemy_player,set_stats,lp=1;target=적군 핸드 지형 카드 전체,n_turns:1,high,적군 핸드 지형 카드 전체 LP를 1로 설정.
 X04332,1,"아군 적군 핸드 카드 1,2를 넝쿨숲 카드로 교체.",activated,,,other,transform_card,target=아군·적군 핸드 카드1·2;replacement=넝쿨숲,instant,high,양 진영 핸드 카드1과 2를 넝쿨숲으로 교체.
 X04332,2,아군 핸드 필드 유닛이전부 플랜트 종족이면 지형 교체 후 아군 핸드 빈공간에 넝쿨단검을 장착한 빈1을 생성.,activated,아군 핸드·필드 유닛 전체가 플랜트 종족;아군 필드 플랜트 유닛≥1,,own_player,create_card,card=빈;count=1;destination=아군 핸드 빈 공간;equip=넝쿨단검,instant,high,조건 충족 시 넝쿨단검을 장착한 빈 1장을 아군 핸드 빈 공간에 생성.
@@ -9356,7 +9356,7 @@ X04516,3,마법카드면 아군 핸드 마법카드 1 아군 필드 다음 위�
 X04516,4,아이템이면 아군 핸드 아이템카드 1 아군 필드 유닛1에게 장착,activated,적 핸드 카드1 종류=아이템,,ally_field_unit_1,equip_card,card=아군 핸드 아이템 카드1;target=아군 필드 유닛1,instant,high,아이템 분기: 같은 종류의 아군 핸드 아이템을 아군 필드 유닛1에 장착.
 X04516,5,지형이면 아군 핸드 지형 카드 1 아군 백필드 빈공간에 소환,activated,적 핸드 카드1 종류=지형,,ally_backfield_terrain,create_card,card=아군 핸드 지형 카드1;destination=아군 백필드 빈 공간,instant,high,지형 분기: 같은 종류의 아군 핸드 지형을 아군 백필드 빈 공간에 배치.
 X04517,1,아군 핸드 유닛 수만큼 적 필드 유닛 전체 AP/DP감소 후,activated,,,all_enemies,modify_stats,ap=-아군 핸드 유닛 수;dp=-아군 핸드 유닛 수,n_turns:1,high,아군 핸드 유닛 수만큼 적군 필드 전체 AP·DP 감소.
-X04517,2,AP감소.,activated,,,ally_hand_all,modify_stats,ap=-적군 필드 유닛 수;filter=아군 핸드 유닛,n_turns:1,high,아군 핸드 전체 중 유닛 카드만 AP를 적군 필드 유닛 수만큼 감소한다. ally_hand_all에 유닛 필터를 적용해 범위를 정확히 표현한다.
+X04517,2,AP감소.,activated,,,ally_hand_all,modify_stats,ap=-적군 필드 유닛 수;filter=아군 핸드 유닛,hand_then_1turn,high,아군 핸드 전체 중 유닛 카드만 AP를 적군 필드 유닛 수만큼 감소한다. ally_hand_all에 유닛 필터를 적용해 범위를 정확히 표현한다.; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X04518,1,각각 아군 핸드 금속 카드의 레벨만큼 공방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,target_count=아군 남은 금속 소울 수;damage=해당 슬롯 아군 핸드 금속 카드 레벨;order=AP→DP→HP;matching=슬롯번호,instant,high,적군 슬롯과 같은 슬롯의 아군 핸드 카드 레벨만큼 해당 적 유닛에게 피해. 보충 설명 기준.
 X04519,1,아군 필드 유닛1 행동불능.,activated,,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,아군 필드 유닛1 행동불능.
 X04519,2,"해당 유닛의 AP만큼 AP감소, HP만큼 HP감소.",activated,적군 필드 유닛 레벨=아군 필드 유닛1 레벨,,all_enemies,modify_stats,ap=-아군 필드 유닛1 AP;hp=-아군 필드 유닛1 HP;filter=동일 레벨 적군 필드 유닛,n_turns:1,high,동일 레벨 적군 전체 AP·HP를 아군 유닛1의 해당 수치만큼 감소.
@@ -12989,7 +12989,7 @@ X06050,3,"야수능력 유닛이 4레벨이하면 / AP/HP를 영구히 2, 5레�
 X06050,4,"공간이면 ""숲속의대피처"", 아니면 / ""자폭공격"" 아군 덱 맨위에 생성",activated,발동후 아군 핸드 슬롯1이 빈공간이면,,game,create_card,숲속의대피처,instant,high,
 X06050,5,맨위에 생성,activated,발동후 아군 핸드 슬롯1이 비어있지 않으면,,game,create_card,자폭공격,instant,high,
 X06051,1,"유닛이면, 아군 필드 유닛 / AP/HP 2, 아군 핸드 유닛 AP/HP",activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,필드 대상
-X06051,2,아군 핸드 유닛 AP/HP 1 증가,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,ally_hand_all,modify_stats,"AP+1, HP+1",n_turns:1,high,
+X06051,2,아군 핸드 유닛 AP/HP 1 증가,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,ally_hand_all,modify_stats,"AP+1, HP+1",hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X06051,3,적 필드 유닛1부터 공방체 단계별 데미지,activated,아군 핸드/필드 유닛이 모두 흡혈공격 유닛,,all_enemies,deal_damage,방체 단계별 데미지 대상 수=증가한 AP/HP 수치 합,instant,medium,증가 수치 합
 X06051,4,"단계별 데미지. / ※ 발동후, 아군 핸드에 위치한 / ""흡혈박쥐동굴"" 마법1의 레벨을 / 1",activated,발동후,,ally_hand_card_one,modify_level,흡혈박쥐동굴 레벨-1; 최소 2,instant,high,
 X06052,1,"보유시, 아군 필드 매료공격 / 유닛 수만큼 적 필드 유닛을 아군 / 필드 맨",activated,아군 핸드/필드 유닛이 모두 매료공격 보유,,last_ally_field_unit,move_card,적 필드 유닛 수=아군 필드 매료공격 유닛 수; 맨 뒤; 행동불능,instant,medium,동적 대상 수
@@ -17983,7 +17983,7 @@ X07911,1,자신 킬수 홀수면 적 행동가능 다음위치 유닛1 기호없
 X07911,2,짝수면 아군 다음위치 유닛1의 공방 기호 없는곳에 ▲영구부여,on_kill,자신 킬 수 짝수,,next_ally_field_unit,set_symbol,symbol=▲;slot=AP/DP 기호 없는 슬롯,permanent,medium,히어로크라잉.
 X07912,1,"자신의 킬 수만큼의 LP와 생성무솔을 가지는 메마른대지 카드1을 아군 핸드 빈공간에 생성 (최대 LP, 소울=3)",on_kill,적 유닛 파괴,,ally_empty_slot,create_card,"card=메마른대지;lp=min(자신 킬 수,3);ncs_soul=min(자신 킬 수,3)",instant,medium,"황폐화. 생성 카드의 LP와 무소울은 킬 수, 각각 최대 3."
 X07913,1,상대 유닛 킬수가 홀수면 킬수+1만큼 아군 필드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 홀수,,all_allies,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,길티컨션스. 홀수 킬 수 분기.
-X07913,2,짝수면 핸드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 짝수,,ally_hand_all,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,길티컨션스. 짝수 킬 수 분기.
+X07913,2,짝수면 핸드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 짝수,,ally_hand_all,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),hand_then_1turn,medium,길티컨션스. 짝수 킬 수 분기.; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X07914,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
 X07914,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:4,high,
 X07914,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.
@@ -18643,7 +18643,7 @@ X08084,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 
 X08084,2,"사용시, 해당 턴 발동한 모든 마법은 소각장에 동일 마법 카드 1장을 추가로 생성한다",activated,히어로 능력 카운터 2,,own_player,create_card,card=발동한 동일 마법;destination=아군 소각장;count=1,n_turns:1,medium,해당 턴 발동 마법마다 동일 카드 1장 생성
 X08085,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념; 기간정리1210:R1
 X08085,2,시점을 방턴으로 변경,activated,히어로 능력 카운터 2,,ally_hand_card_one,transform_card,timing=방턴,n_turns:1,medium,핸드의 첫 번째 불속성 공턴 마법의 시점을 변경
-X08085,3,1레벨 감소시킨다,activated,히어로 능력 카운터 2,,ally_hand_card_one,modify_level,level=-1,n_turns:1,medium,시점 변경과 레벨 감소를 별도 효과로 분리
+X08085,3,1레벨 감소시킨다,activated,히어로 능력 카운터 2,,ally_hand_card_one,modify_level,level=-1,hand_then_1turn,medium,시점 변경과 레벨 감소를 별도 효과로 분리; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08086,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념
 X08086,2,"사용시, 아군 덱과 핸드에 위치한 모든 파이어볼 마법의 효과를 영구히 ""적 필드 유닛 1, 2, 3 HP-3""으로 변경한다",activated,히어로 능력 카운터 3,,own_player,transform_card,"card=파이어볼;effect=적 필드 유닛 1, 2, 3 HP-3",permanent,medium,아군 덱과 핸드의 모든 파이어볼 마법 효과 변경
 X08087,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념; 기간정리1210:R1
@@ -18855,37 +18855,37 @@ X08140,4,"자신 파괴시, 아군 필드 빈공간에 아군 핸드 빈공간�
 X08140,5,눈사람병사 → 프로즌레이디 : AP/HP+2,passive,상성카드=프로즌레이디,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,카드명으로 지정된 상성 대상
 X08140,6,프로즌레이디 → 눈사람병사 : HP+1,passive,상성카드=눈사람병사,,other,modify_stats,hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
 X08140,7,AC+1,passive,상성카드=눈사람병사,,other,modify_coin,ap_coin=+1,while_on_field,medium,"사용자 확정: AC/DC/HC/C 부가 수치는 별도 행, 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)"
-X08141,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08141,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08141,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08141,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08141,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08141,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08142,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08142,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08142,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08142,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08142,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08142,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08143,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08143,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08143,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08143,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08143,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08143,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08144,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08144,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08144,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08144,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08144,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08144,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08145,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08145,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08145,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08145,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08145,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08145,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08146,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08146,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08146,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08146,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08146,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08146,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 EP4~6 유닛 수=4; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 단계별 공체 증가
-X08147,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,n_turns:1,medium,문명의발전; 최소 1레벨 제한
+X08147,1,AP1 이상으로 공격시 아군 핸드에 위치한 에피소드 4~6 카드의 레벨 1감소,on_attack,AP ≥ 1,,ally_hand_all,modify_level,level=-1;exclude=지형;start=무소울부터;min=1,hand_then_1turn,medium,문명의발전; 최소 1레벨 제한; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08147,2,유닛 1 : AP+1,passive,아군 필드 EP4~6 유닛 수=1; 자신 제외,,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08147,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 EP4~6 유닛 수=2; 자신 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
 X08147,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 EP4~6 유닛 수=3; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 단계별 공체 증가
@@ -20759,7 +20759,7 @@ X08614,3,"장거리공격 +2 / -2 / +3, +5%",passive,헤비체인 장착,,equipp
 X08615,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,,self,modify_stats,AP=+1,this_attack,high,
 X08615,2,"방어시, 아군 필드 빈공간수 절반(내림) 만큼 받은 데미지를 감소시킨다",on_defend,방어시,,self,reduce_damage_taken,아군 필드 빈공간 수 절반(내림)만큼,this_attack,medium,산식
 X08616,1,"AP1 이상 공격시, 상대 유닛 킬수가 홀수면 킬수+1만큼 아군 필드 유닛 전체 공체 증가",on_attack,"AP1 이상, 상대 유닛 킬수가 홀수",,all_allies,modify_stats,AP/HP=상대 킬수+1만큼 증가,n_turns:1,medium,조건·산식
-X08616,2,짝수면 핸드 유닛 전체 공체 증가.,on_attack,"AP1 이상, 상대 유닛 킬수가 짝수",,ally_hand_all,modify_stats,AP/HP 증가 (증가량 원문 불명),n_turns:1,low,증가 수치 불명
+X08616,2,짝수면 핸드 유닛 전체 공체 증가.,on_attack,"AP1 이상, 상대 유닛 킬수가 짝수",,ally_hand_all,modify_stats,AP/HP 증가 (증가량 원문 불명),hand_then_1turn,low,증가 수치 불명; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08617,1,"자신 파괴시, 적 필드 유닛 전체에게 만취상태를 3턴간 부여한다.",on_destroy,자신 파괴시,,all_enemies,apply_status,만취 3턴,n_turns:3,high,
 X08617,2,"AP-3, DP-2, HP+1",passive,만취 상태,,all_enemies,modify_stats,AP=-3;DP=-2;HP=+1,n_turns:3,medium,복합 상태
 X08617,3,코인확률 +20%.,passive,만취 상태,,all_enemies,modify_coin,coin_probability=+20%,n_turns:3,medium,상태 효과
@@ -21532,7 +21532,7 @@ X08782,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공�
 X08782,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
 X08782,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과; 기간정리1210:Q1
 X08782,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과; 기간정리1210:Q1
-X08782,8,짝수면 핸드유닛 전체 공체 증가.,on_attack,"AP 1 이상 공격, 상대 킬수 짝수",,ally_hand_all,modify_stats,공체를 상대 킬수+1만큼 증가,n_turns:1,medium,개별 능력 분리
+X08782,8,짝수면 핸드유닛 전체 공체 증가.,on_attack,"AP 1 이상 공격, 상대 킬수 짝수",,ally_hand_all,modify_stats,공체를 상대 킬수+1만큼 증가,hand_then_1turn,medium,개별 능력 분리; 기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X08782,9,"비밀의전수자 : 자신 파괴시, 아군 핸드카드1 빛소울 4레벨 타락천사로 교체.",on_destroy,,,ally_hand_card_one,transform_card,빛소울 4레벨 타락천사로 교체,instant,medium,개별 능력 분리
 X08782,10,마일리지상점이동 / ② 카드변환소에서 변환 가능,other,,,game,none,획득처·카드변환소 안내,instant,high,획득처 안내이므로 효과 없음; 기간정리1210:R4b
 X08782,11,"빛 : 빛속성, 1레벨, 반복되는죽음.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
@@ -23568,7 +23568,7 @@ X09338,5,아군 핸드 유닛 전체의 AP를 [아군 백필드 스컬시티/해
 X09339,1,아군 핸드 빈공간에 공체가 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C,on_attack,아군 핸드에 고블린C 존재하지 않음,,ally_empty_slot,create_card,고블린C 생성; AP/HP 증가=해당 지형 수 합,instant,medium,
 X09339,2,이미 핸드에 고블린C가 존재하면 아군 필드 맨 뒤에 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C를 소환한다.,on_attack,아군 핸드에 고블린C 존재,,last_ally_field_unit,summon_rule,고블린C 소환; AP/HP 증가=해당 지형 수 합,instant,medium,맨 뒤
 X09339,3,[아군 백필드 강자의왕국+고블린왕국 지형수] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
-X09339,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
+X09339,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,hand_then_1turn,medium,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X09340,1,공격시 아군 필드 맨뒤에 터틀소드맨,on_attack,아군 필드에 터틀소드맨 없음,,last_ally_field_unit,summon_rule,터틀소드맨 소환,instant,high,맨 뒤
 X09340,2,이미 아군 필드에 터틀소드맨이 존재하면 터틀소드맨1의 공체를 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼 영구히 증가시킨다.,on_attack,아군 필드에 터틀소드맨 존재,,ally_field_unit_1,modify_stats,AP/HP+=해당 지형 수 합,permanent,medium,
 X09340,3,[아군 백필드 생환의도시+갑골위문명 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
@@ -23578,7 +23578,7 @@ X09341,2,[아군 백필드 숲의안식처+세계수의그늘 지형수 합]만�
 X09341,3,[아군 백필드 숲의안식처+세계수의그늘 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
 X09341,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
 X09342,1,[아군 백필드 초복합연구실+이동식연구소 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
-X09342,2,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
+X09342,2,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,hand_then_1turn,medium,기간정리1210:핸드 카드 규칙(사용자 확인 12-10)
 X09342,3,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_hand_card_one,create_card,리빙발리스타 1장 생성,instant,high,핸드 위치
 X09342,4,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_empty_slot,summon_rule,리빙발리스타 1장 소환,instant,high,필드 빈공간
 X09342,5,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_hand_card_one,modify_stats,HP+=초복합연구실·이동식연구소 지형 수 합,instant,medium,핸드 카드 HP
