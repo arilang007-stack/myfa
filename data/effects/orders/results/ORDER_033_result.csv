@@ -16,7 +16,7 @@ X04649,2,아군 필드 유닛1 핸드 1로 이동,activated,,,ally_field_unit_1,
 X04650,1,독장미채찍 아이템을 장착,activated,,,all_allies,equip_card,넝쿨숲 수만큼 장비/마법 유닛에 독장미채찍 장착,instant,medium,복합
 X04650,2,넝쿨숲 1을 동물의휴식처로 교체,activated,,,ally_backfield_terrain,transform_card,넝쿨숲1→동물의휴식처,instant,medium,복합
 X04651,1,아군 필드 숲속성 마법 유닛 전체를 아군 핸드 숲속성 장비 유닛 1로 교체,activated,아군 백필드에 숲지형 존재,,all_allies,transform_card,숲속성 마법 유닛→아군 핸드 숲속성 장비 유닛1,instant,medium,복합
-X04651,2,인어기둥으로 교체한다.,activated,아군 백필드에 숲지형 존재,,ally_backfield_terrain,transform_card,숲지형 수만큼 인어기둥으로 교체,instant,medium,복합
+X04651,2,"""인어기둥""",activated,아군 백필드에 숲지형 존재,,ally_backfield_terrain,transform_card,숲지형 수만큼 인어기둥으로 교체,instant,medium,복합
 X04652,1,아군 적군 무소울을 1이상 생성하는 핸드 지형1이 생성하는 무소울은 자신 필드 유닛수가 된다,activated,해당 핸드 지형이 무소울을 1 이상 생성,,ally_hand_card_one,modify_upkeep,"지형 생성 무소울=자신 필드 유닛 수; 아군 최대4, 적군 최대5",instant,medium,복합
 X04653,1,아군필드 유닛 자신 공방체 각각의 +코인만큼 공방체가 각각 증가,activated,,,all_allies,modify_stats,각 유닛의 AP/DP/HP 증가량=각 수치의 +코인,instant,medium,복합
 X04653,2,적군필드 유닛 자신의 -코인수만큼 각각 감소,activated,,,all_enemies,modify_stats,각 유닛의 AP/DP/HP 감소량=각 수치의 -코인 수,instant,medium,복합
@@ -65,15 +65,15 @@ X04675,1,아군 필드 루나틱소속 유닛 AP합으로 적 필드 맨뒤 유�
 X04676,1,마법강화 카드레벨로변경.,activated,카드 레벨≤아군 핸드 카드 수; 물속성 마법/인첸트,,ally_hand_all,modify_level,대상 카드 레벨=마법강화 카드 레벨,instant,medium,복합
 X04676,2,아군핸드 빈 공간에 재생성.,activated,변경 카드 수=마법강화 레벨; 마법강화 레벨>1,,ally_hand_card_one,create_card,마법강화 카드 레벨 -1 후 핸드 빈공간에 재생성,instant,medium,복합
 X04677,1,지속턴이 2턴인 알파오션 카드를 장착.,activated,,,slot_enchant,equip_card,적 필드 슬롯 1부터 위자드 수만큼 알파오션 장착; 2턴,n_turns:2,medium,복합
-X04678,1,공격코인에서 뒷 숫자만큼의 적에게 앞 숫자만큼 HP데미지,activated,,,all_enemies,deal_damage,대상 수=공격코인 뒷 숫자; 각 HP 피해=앞 숫자,instant,medium,복합
+X04678,1,뒷 숫자만큼의 적에게 앞 숫자만큼의 HP데미지,activated,,,all_enemies,deal_damage,대상 수=공격코인 뒷 숫자; 각 HP 피해=앞 숫자,instant,medium,복합
 X04679,1,아군 적군 필드 유닛 전체,activated,,,all_allies,set_stats,각 유닛 AP/DP/HP=floor((AP+DP+HP)/3),instant,medium,복합
-X04679,2,공방체 수치를 모두 더한 후 3으로 나눈 수(내림),activated,,,all_enemies,set_stats,각 유닛 AP/DP/HP=floor((AP+DP+HP)/3),instant,medium,복합
+X04679,2,모두 더한 후 3으로 나눈 수가(내림),activated,,,all_enemies,set_stats,각 유닛 AP/DP/HP=floor((AP+DP+HP)/3),instant,medium,복합
 X04680,1,아군 필드 최고레벨 유닛1 필드 맨 앞으로 이동,activated,,,ally_field_unit_1,move_card,아군 최고레벨 유닛1을 필드 맨 앞으로 이동,instant,medium,복합
 X04680,2,이외의 아군 유닛 행동불능,activated,,,all_allies,apply_status,최고레벨 유닛 외 아군 유닛 행동불능,instant,medium,복합
 X04680,3,행동불능된 유닛수만큼 적 필드 유닛 공체 감소,activated,,,all_enemies,modify_stats,AP/HP 감소량=행동불능된 아군 유닛 수,instant,medium,복합
 X04680,4,아군 최고레벨 유닛1 공체 증가,activated,,,ally_field_unit_1,modify_stats,AP/HP 증가량=행동불능된 아군 유닛 수,instant,medium,복합
 X05120,1,아군 필드 유닛 1의 HP미만 레벨인 적 필드 마법 1을 적 마법 카드의 레벨x2만큼 아군 소각장 카드를 삭제한 후 파괴,activated,적 필드 마법 레벨<아군 필드 유닛1 HP; 소각장 카드 삭제 가능,,slot_card,destroy,적 필드 마법1 파괴; 아군 소각장 카드 삭제 수=적 마법 레벨×2,instant,medium,복합
-X05120,2,아군 필드 다음 위치에 각각 소환한다.,activated,,,next_ally_field_unit,create_card,"마법 레벨 1~2 좀비, 3~4 억척스런좀비, 5+ 자이언트좀비 소환",instant,medium,복합
+X05120,2,아군 적군 필드 다음 위치,activated,,,next_ally_field_unit,create_card,"마법 레벨 1~2 좀비, 3~4 억척스런좀비, 5+ 자이언트좀비 소환",instant,medium,복합
 X05120,3,적군 필드 다음 위치에 각각 소환한다.,activated,,,next_enemy_field_unit,create_card,"마법 레벨 1~2 좀비, 3~4 억척스런좀비, 5+ 자이언트좀비 소환",instant,medium,복합
 X08264,1,AP에추가데미지.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해=아군 필드 동일 능력 유닛 수,this_attack,medium,연합공격; 복합
 X08264,2,받는 피해 2점 감소.,on_defend,상대가 상태 보유 유닛,,self,reduce_damage_taken,받는 피해 -2,this_attack,high,환상압도
