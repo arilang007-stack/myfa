@@ -4,11 +4,19 @@
 
 읽는 주소(전체 주소를 그대로 열 것):
 - 이 파일: https://raw.githubusercontent.com/arilang007-stack/myfa/chatgpt-workspace/data/effects/MASTER_INSTRUCTIONS.md
-- 열·허용 값 표: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/effect_classification_guide.md (이 파일 8장의 추가 허용 값이 우선)
-- 정답 예시: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/pilot_X00001-X00100.csv
-- 원문: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/effects_unique.csv
+- 열·허용 값 표: https://raw.githubusercontent.com/arilang007-stack/myfa/chatgpt-workspace/data/effects/effect_classification_guide.md (이 파일 8장의 추가 허용 값이 우선)
+- 정답 예시: https://raw.githubusercontent.com/arilang007-stack/myfa/chatgpt-workspace/data/effects/pilot_X00001-X00100.csv
+- 원문: https://raw.githubusercontent.com/arilang007-stack/myfa/chatgpt-workspace/data/effects/effects_unique.csv
 
 > **2026-12-10 Claude 검수 반영: 지금 할 일은 12장이다.** 12장이 1~11장과 다르면 12장이 이긴다. 진행 순서는 `todo_effects_20261210.csv`를 따른다.
+
+## 시작 절차 (새 채팅은 이 순서대로)
+1. 이 파일을 끝까지 읽는다(12장이 가장 최신이고 우선).
+2. `USER_CONFIRMED_RULES.md`(맨 아래 2026-12-10 항목 포함)와 `PROGRESS.md` 맨 아래를 읽는다.
+3. `todo_effects_20261210.csv`를 열어 priority 1부터, 그 안에서 effect_id 순으로 **다음 100개**를 잡는다. 이미 끝낸 범위는 PROGRESS.md의 12장 작업 기록을 보고 건너뛴다.
+4. 각 ID의 원문은 `effects_unique.csv`에서 **effect_id 값으로** 찾는다(줄 번호 금지). 해당 ID의 sample_name을 확인하고 시작한다.
+5. 분류 → 9장 검사 8개 + 12-2의 추가 검사 → 결과 파일·PROGRESS.md 저장·GitHub 재조회 → 다음 100개. 승인 대기 없이 todo가 끝날 때까지 계속한다(중단 조건은 1장 5번).
+6. 이 지시서의 `main` 수정 금지·`chatgpt-workspace` 작업 원칙은 그대로다.
 
 이 파일을 열지 못하면 **작업을 시작하지 말고** 사용자에게 "지시서를 못 열었다"고 말한다. 기억이나 추측으로 진행하지 않는다.
 
