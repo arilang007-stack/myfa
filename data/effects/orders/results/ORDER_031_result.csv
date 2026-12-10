@@ -4,17 +4,17 @@ X06698,2,레벨의 적 필드 최고레벨 유닛1과,activated,,,enemy_field_un
 X06698,3,아군 필드 최저레벨 유닛1을 함께,activated,,,ally_field_unit_1,destroy,아군 최저레벨 유닛 파괴,instant,medium,복합
 X06699,1,매직트랙커를 아군 맨뒤 행불소환,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
 X06699,2,아군 필드 최고 유지비를 가진 유닛 1의 유지비를 적 핸드/필드 마법 수 +1만큼 영구히 유소울로 변경,activated,,,ally_field_unit_1,modify_upkeep,최고 유지비 유닛; 유소울 전환량=적 핸드/필드 마법 수+1,permanent,medium,복합
-X06700,1,레벨인 매직트랙커 1를 아군 필드 맨 뒤에 행동불능으로 소환한 후,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
-X06700,2,적 핸드와 필드에 존재하는 마법 수만큼,activated,,,all_enemies,unknown,후속 효과문 잘림,instant,low,원문 잘림; 효과 동작 불명
-X06701,1,"아군 핸드 슬롯 1,2의 유닛 카드와 적 필드 슬롯 1,2 카드를 NCS소울로 변경",activated,,,ally_hand_card_one,convert_soul,"아군 핸드 슬롯 1,2 유닛 카드→NCS소울",instant,medium,복합
-X06701,2,"아군 핸드 슬롯 1,2의 유닛 카드와 적 필드 슬롯 1,2 카드를 NCS소울로 변경",activated,,,enemy_field_unit_1,convert_soul,"적 필드 슬롯 1,2 카드→NCS소울",instant,medium,복합
+X06700,1,행동불능으로 소환한 후,activated,적 핸드/필드 마법 수를 레벨로 사용,,next_ally_field_unit,create_card,매직트랙커; 레벨=적 핸드/필드 마법 수,instant,medium,복합
+X06700,2,마법수만큼의 적 필드 유닛에게 각각,activated,,,all_enemies,unknown,후속 효과문 잘림,instant,low,원문 잘림; 효과 동작 불명
+X06701,1,"아군 핸드 슬롯 1,2의 유닛 카드",activated,,,ally_hand_card_one,convert_soul,"아군 핸드 슬롯 1,2 유닛 카드→NCS소울",instant,medium,복합
+X06701,2,"적 필드 슬롯 1,2 카드를 NCS",activated,,,enemy_field_unit_1,convert_soul,"적 필드 슬롯 1,2 카드→NCS소울",instant,medium,복합
 X06701,3,서로 위치를 변경,activated,,,other,move_card,"아군 핸드 슬롯 1,2와 적 필드 슬롯 1,2 카드 위치 교환",instant,medium,복합
-X06701,4,"아군 필드 유닛 1,2의 공체를 각각 증가",activated,대상 카드의 레벨차만큼,,ally_field_unit_1,modify_stats,AP/HP 증가량=대상 카드 레벨차,instant,medium,복합
-X06701,5,"아군 필드 유닛 1,2의 공체를 각각 증가",activated,대상 카드의 레벨차만큼,,ally_field_unit_2,modify_stats,AP/HP 증가량=대상 카드 레벨차,instant,medium,복합
+X06701,4,아군 필드 유닛 1,activated,대상 카드의 레벨차만큼,,ally_field_unit_1,modify_stats,AP/HP 증가량=대상 카드 레벨차,instant,medium,복합
+X06701,5,2의 공체를 각각 증가,activated,대상 카드의 레벨차만큼,,ally_field_unit_2,modify_stats,AP/HP 증가량=대상 카드 레벨차,instant,medium,복합
 X06702,1,아군적군 필드 맨 뒤 유닛은 각각,activated,,,last_ally_field_unit,transform_card,레벨별 산타클로스 소속 유닛으로 교체,instant,medium,복합
 X06702,2,레벨에 맞는 산타클로스소속 유닛으로 교체후,activated,,,last_enemy_field_unit,transform_card,레벨별 산타클로스 소속 유닛으로 교체,instant,medium,복합
 X06702,3,아군적군 필드 산타클로스소속 유닛 수만큼,activated,,,all_enemies,deal_damage,피해량=필드 산타클로스 소속 유닛 수,instant,medium,복합
-X06702,4,교체된 아군 유닛 산타클로스소속이면,on_summon,교체된 아군 유닛이 산타클로스 소속,,equipped_unit,equip_card,성탄절양말 장착; 공체 영구 +2,while_equipped,medium,복합
+X06702,4,공체가 영구2 증가한 성탄절양말을 장착.,on_summon,교체된 아군 유닛이 산타클로스 소속,,equipped_unit,equip_card,성탄절양말 장착; 공체 영구 +2,while_equipped,medium,복합
 X06790,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상으로 공격,,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
 X06874,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,방어무시
 X06882,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,공격 대상 레벨≤자신 레벨,,self,add_bonus_damage,추가 피해 +1,this_attack,high,공포공격
@@ -53,20 +53,20 @@ X06979,1,자신 파괴시 아군 핸드 1번이 빈 공간이면,on_destroy,아�
 X06979,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 비어 있지 않음,,next_ally_field_unit,create_card,스페셜 등급 유닛 1장 행동불능 소환,instant,medium,복합
 X06980,1,자신 파괴시 아군 핸드 1번이 빈 공간이면,on_destroy,아군 핸드 1번이 빈 공간,,ally_hand_card_one,create_card,스페셜 등급 마법/아이템 1장 랜덤 생성,instant,medium,복합
 X06980,2,핸드 1번이 빈 공간이 아니면 아군 필드 다음 위치에 스페셜 등급의 유닛 1을 행동불능으로 소환,on_destroy,아군 핸드 1번이 비어 있지 않음,,next_ally_field_unit,create_card,스페셜 등급 유닛 1장 행동불능 소환,instant,medium,복합
-X04580,1,아군 필드 화염공격 유닛 수만큼,activated,아군 필드 화염공격 유닛 수만큼,,next_ally_field_unit,create_card,파이어윌 소환,instant,medium,복합
-X04581,1,무소울수가 아군 핸드 빈공간 수와 일치하는 유닛,activated,적 유닛 무소울 수=아군 핸드 빈공간 수,,all_enemies,modify_stats,AP/HP 감소량=대상 레벨,instant,medium,복합
+X04580,1,파이어윌 카드를 소환.,activated,아군 필드 화염공격 유닛 수만큼,,next_ally_field_unit,create_card,파이어윌 소환,instant,medium,복합
+X04581,1,무소울수가,activated,적 유닛 무소울 수=아군 핸드 빈공간 수,,all_enemies,modify_stats,AP/HP 감소량=대상 레벨,instant,medium,복합
 X04582,1,아군 핸드 일루전 종족 유닛 1을 소각,activated,,,ally_hand_unit_one,discard_card,일루전 종족 유닛 1 소각,instant,high,
 X04582,2,필드 유닛 1부터,activated,,,enemy_field_unit_1,deal_damage,피해 단계=소각 유닛 AP+DP+HP 합,instant,medium,복합
 X04582,3,최대 3까지,activated,,,enemy_field_unit_2,deal_damage,피해 단계=소각 유닛 AP+DP+HP 합,instant,medium,복합
 X04582,4,공방체 단계별 데미지.,activated,,,enemy_field_unit_3,deal_damage,피해 단계=소각 유닛 AP+DP+HP 합,instant,medium,복합
 X04583,1,아군 필드 유닛 1과,activated,필드 유닛1 HP+소각장 맨 위 유닛 HP≥적 백필드 지형 수,,ally_field_unit_1,move_card,필드 유닛1과 소각장 맨 위 유닛 위치 교환,instant,medium,복합
 X04584,1,서로 곱한 값으로,activated,,,all_enemies,deal_damage,피해 단계=숲 유닛1 유소울×숲 유닛2 유소울; 최대25; 대상 수=아군 필드 유닛 수,instant,medium,복합
-X04585,1,적 필드 마법 1파괴,activated,적 필드 마법 레벨≤아군 필드 독종족 유닛 수,,slot_card,destroy,적 필드 마법 1 파괴,instant,medium,복합
-X04585,2,적 핸드 마법 1 파괴.,activated,적 핸드 마법 레벨≤아군 핸드 독종족 유닛 수,,enemy_hand_card_one,destroy,적 핸드 마법 1 파괴,instant,medium,복합
+X04585,1,"1파괴,",activated,적 필드 마법 레벨≤아군 필드 독종족 유닛 수,,slot_card,destroy,적 필드 마법 1 파괴,instant,medium,복합
+X04585,2,핸드 마법 1 파괴.,activated,적 핸드 마법 레벨≤아군 핸드 독종족 유닛 수,,enemy_hand_card_one,destroy,적 핸드 마법 1 파괴,instant,medium,복합
 X04586,1,DP 수치와 같아진다.,activated,적 유닛 AP>아군 백필드 지형1·2 이름 수 합,,all_enemies,set_stats,AP/HP=대상 DP,instant,medium,복합
 X04587,1,"1,2레벨 유닛 전체에게",activated,적 필드 유닛 레벨 1 또는 2; 특수능력 보유,,all_enemies,deal_damage,물리 피해=아군 핸드 금속 유닛1 AP,instant,medium,복합
 X04588,1,"필드 유닛 1, 2에게 1턴간",activated,적 유닛 레벨>아군 필드 크리처 유닛1 레벨,,enemy_field_unit_1,apply_status,변이 상태,n_turns:1,medium,복합
-X04588,2,2에게 1턴간 변이상태 부여.,activated,적 유닛 레벨>아군 필드 크리처 유닛1 레벨,,enemy_field_unit_2,apply_status,변이 상태,n_turns:1,medium,복합
+X04588,2,변이상태 부여.,activated,적 유닛 레벨>아군 필드 크리처 유닛1 레벨,,enemy_field_unit_2,apply_status,변이 상태,n_turns:1,medium,복합
 X04589,1,아군 적군 필드 유닛 전체,activated,,,all_allies,grant_skill,광분공격,n_turns:1,high,
 X04589,2,광분공격기술 부여.,activated,,,all_enemies,grant_skill,광분공격,n_turns:1,high,
 X04590,1,아군 핸드 대지지형 1을 소각,activated,,,ally_hand_card_one,discard_card,대지 지형 1 소각,instant,high,
@@ -75,5 +75,5 @@ X04591,1,적 필드유닛수 +1만큼,activated,,,all_allies,modify_stats,비스
 X04592,1,턴의 십의자리수 이하 레벨인 적 필드 유닛 전체 소멸,activated,적 유닛 레벨≤현재 턴 십의 자리 수,,all_enemies,destroy,조건 만족 적 필드 유닛 소멸,instant,medium,복합
 X04593,1,"유닛 1,2 자신의 레벨보다 AP가 높으면",activated,대상 AP>자신 레벨,,enemy_field_unit_1,modify_stats,AP 감소량=대상 AP-자신 레벨,instant,medium,복합
 X04593,2,차이만큼 AP감소,activated,대상 AP>자신 레벨,,enemy_field_unit_2,modify_stats,AP 감소량=대상 AP-자신 레벨,instant,medium,복합
-X04593,3,레벨보다 HP가 높으면,activated,대상 HP>자신 레벨,,enemy_field_unit_1,modify_stats,HP 감소량=대상 HP-자신 레벨,instant,medium,복합
+X04593,3,레벨보다 HP가,activated,대상 HP>자신 레벨,,enemy_field_unit_1,modify_stats,HP 감소량=대상 HP-자신 레벨,instant,medium,복합
 X04593,4,차이만큼 HP감소.,activated,대상 HP>자신 레벨,,enemy_field_unit_2,modify_stats,HP 감소량=대상 HP-자신 레벨,instant,medium,복합
