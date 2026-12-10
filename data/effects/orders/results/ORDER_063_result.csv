@@ -4,7 +4,7 @@ X00097,2,자신 파괴시,on_destroy,,,all_enemies,apply_status,질투상태,n_t
 X00097,3,자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.,on_attack,,,all_enemies,add_bonus_damage,합심공격기술 보유 아군 필드 유닛 AP 합,this_attack,medium,복합: 합심상태 보유자 공격 시
 X00097,4,"자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,,,all_allies,reduce_damage_taken,질투방어 보유 아군 필드 유닛 전체가 피해 분담,instant,medium,복합: 질투상태의 방어 효과
 X00098,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,
-X00098,2,"장착시 정해진 유닛의 하향, 고정기호를 영구 제거",on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,remove_symbol,하향·고정 기호,permanent,medium,지정 유닛 목록은 능력_규칙설명 참조
+X00098,2,"하향, 고 / 정 기호를 영구히 제거후",on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,remove_symbol,하향·고정 기호,permanent,medium,지정 유닛 목록은 능력_규칙설명 참조
 X00098,3,해당 유닛에게 중급강화상태를 3턴간 부여,on_equip,대상 유닛이 지정된 목록 중 하나,,equipped_unit,apply_status,중급강화상태,n_turns:3,medium,
 X00098,4,AP/HP+2 DP+1,on_status_start,중급강화상태 부여,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,상태의 수치 효과
 X00099,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
@@ -15,7 +15,7 @@ X00100,3,있으면 공방체 1씩 감소,on_attack,AP≥1; 상대 보유상태 �
 X00100,4,DP에 막힐시 공방1씩감소,on_attack,AP≥1; 공격이 DP에 막힘,,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,medium,복합: 방어 판정
 X00100,5,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,
 X00101,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
-X00101,2,"아이템 장착시, 장착한 유닛에게 세력 상태를 3턴간 부여",on_equip,,,equipped_unit,apply_status,세력상태,n_turns:3,medium,
+X00101,2,장착한 유닛에게 세력상태를 3턴간 부여한다.,on_equip,,,equipped_unit,apply_status,세력상태,n_turns:3,medium,
 X00101,3,아군 핸드필드에 위치한 자신과 동일한 속성 카드 수 절반(내림)만큼 자신의 AP/HP를 각각 증가시키고,on_status_start,세력상태; 덱포인트 30 미만,,equipped_unit,modify_stats,ap=동일 속성 카드 수/2 내림;hp=동일 속성 카드 수/2 내림,n_turns:3,medium,복합 산식
 X00101,4,자신의 덱포인트가 30이상이면 증가수치 1 감소,on_status_start,세력상태; 덱포인트 30 이상,,equipped_unit,modify_stats,AP/HP 증가량 각각 -1,n_turns:3,medium,복합: 조건부 산식
 X00101,5,자신에게 세력지원 방어기술을 추가로 부여한다.,on_status_start,세력상태,,equipped_unit,grant_skill,세력지원,n_turns:3,medium,
@@ -123,7 +123,7 @@ X00213,1,AP 1이상 공격시 상대가 보유한 모든 기호를 영구히 제
 X00214,1,"공격시 자신 제외 아군 필드 유닛 1의 DP 2 증가, 돌진공격 기술 추가부여.",on_attack,,,ally_field_unit_1,modify_stats,dp=+2,n_turns:1,high,
 X00214,2,돌진공격 기술 추가부여.,on_attack,,,ally_field_unit_1,grant_skill,돌진공격,n_turns:1,high,
 X00217,1,자신파괴시 아군 필드 유닛 중 공/체 수치가 5이하인 수치가 있는 유닛1의 공체를 2배로 변경한다.,on_destroy,AP 또는 HP가 5 이하인 수치가 있는 아군 필드 유닛,,ally_field_unit_1,modify_stats,AP와 HP 각각 2배,instant,medium,복합: 대상 조건·수치 배율
-X00218,2,자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,적 핸드 디스펠 타입 마법,,enemy_hand_all,modify_upkeep,무소울=+2,instant,medium,적 핸드의 디스펠 타입 마법 전체
+X00218,1,자신 파괴시 적 핸드 디스펠 타입 마법 전체의 무소울을 2증가.,on_destroy,적 핸드 디스펠 타입 마법,,enemy_hand_all,modify_upkeep,무소울=+2,instant,medium,적 핸드의 디스펠 타입 마법 전체
 X00220,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
 X00221,1,해당 카드는 4글자 카드입니다.,other,,,game,none,,instant,high,카드 글자 수 설명
 X00222,1,에카마엘상태의 조건 대상이 됩니다.,other,,,game,none,,instant,high,에카마엘상태 조건 대상이라는 정보만 있으며 별도 효과 미기재
