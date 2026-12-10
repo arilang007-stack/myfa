@@ -49,3 +49,39 @@ X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히�
 X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
 X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
 X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,remove_ability,적 소각장 유닛 4장 삭제,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08912,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08912,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08912,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08912,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08912,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08912,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08913,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08913,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08913,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08913,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08913,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08913,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08914,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08914,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08914,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08914,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08914,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08914,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08915,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08915,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08915,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08915,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08915,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08915,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08916,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08916,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08916,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08916,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08916,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08916,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08917,1,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08917,1,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08917,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08917,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08917,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08917,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
