@@ -51,6 +51,7 @@ X06011,2,중급에베스 상태를 2턴간 부여,activated,골렘의심장이 �
 X06011,3,"부여. / ※ 발동시 아군 소각장에 위치한 / ""유적지의석상"" 1장 삭제",activated,발동시,,ally_discard_pile,destroy,유적지의석상 1,instant,high,
 X06011,4,상태부여 턴수를 1 증가,activated,아군 소각장 유적지의석상 1장 삭제 시,,ally_field_unit_1,modify_enchant_duration,중급에베스 상태 지속턴+1,instant,medium,후속효과 대상·턴수
 X06011,5,골렘의심장 : 0 / 0 / +3,activated,아군 필드 골렘 종족 유닛1,,equipped_unit,modify_stats,"AP=0, DP=0, HP+3",while_equipped,high,아이템 수치
+X06011,6,아이템 장착 대상,activated,아군 소각장 유적지의석상 1장 삭제,,ally_field_unit_1,other,아이템 장착 대상 수+1,instant,low,대상 수 증가 operation 부재
 X06012,1,적 필드 유닛 전체 AP를 아군 핸 / 드 / 필드에 위치한,activated,아군 핸드 또는 필드 휴먼 종족 유닛 1 이상,,all_enemies,modify_stats,AP 감소량=아군 핸드/필드 휴먼 종족 유닛 속성 종류 수+1,n_turns:1,medium,속성 종류 수
 X06012,2,+1만큼 감소 후 / 적 필드 유닛 전체에게,activated,아군 핸드 또는 필드 휴먼 종족 유닛 1 이상,,all_enemies,deal_damage,방체 단계별 데미지=아군 핸드/필드 휴먼 종족 유닛 레벨 종류 수,instant,medium,레벨 종류 수
 X06013,1,"아군 필드 나이트 소속 유닛1,2의 / 마이너스 코인을 제외한 공격코인",activated,아군 필드 나이트 소속 유닛 1 이상,,ally_field_unit_1,modify_coin,ap_coin=+1,permanent,medium,마이너스 코인 제외
@@ -168,4 +169,3 @@ X06044,2,적군 필드 유닛 전체 HP 데미지,activated,,,all_enemies,deal_d
 X06044,3,"후, 아군 백필 / 드 지형 1 아군 덱 맨위로 이동",activated,,,ally_backfield_terrain,move_card,아군 백필드 지형1→아군 덱 맨 위,instant,high,
 X06045,1,반(올림)만큼의 적 필드 유닛에게 / 아군 필드,activated,,,all_enemies,deal_damage,방체 단계별 데미지=아군 필드 이럽션웨이브 마법1 레벨; 대상 수=ceil(아군 핸드/필드 물속성 유닛 수/2); 최대6,instant,medium,대상 수·피해 산식
 X06046,1,적 필드 마법/야수/만능능력 유닛 / 의 AP/HP를 아군,activated,,,all_enemies,modify_stats,AP/HP 감소량=아군·적군 핸드 빈공간 수 합,n_turns:1,medium,능력 유형 제한
-X06011,1,아이템 장착 대상,activated,아군 소각장 유적지의석상 1장 삭제,,ally_field_unit_1,other,아이템 장착 대상 수+1,instant,low,대상 수 증가 operation 부재
