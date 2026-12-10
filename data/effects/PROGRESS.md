@@ -3861,4 +3861,4 @@
 - ORDER_013 완료 / 116행, ID 50/50 / 검사: 스크립트 못 돌림(Python 실행 불가), 수동 확인함(12열·ID·허용값·동일 ID source_span·effect_no 연속성 확인) / 불확실: X05379~X05443(스페셜 분기·복합 산식·특수 기술/상태·조건부 생성)
 - ORDER_014 완료 / 107행, ID 50/50 / 검사: 스크립트 못 돌림(Python 실행 불가), 수동 확인함(12열·ID·허용값·동일 ID source_span·effect_no 연속성 확인) / 불확실: X05444~X05493(특수 폐기 발동·상태/기술 연계·복합 수치·일부 미확정 용어)
 - ORDER_015 완료 / 124행, ID 50/50 / 검사: 스크립트 못 돌림(Python 실행 불가), 수동 확인함(12열·ID·허용값·동일 ID source_span·effect_no 연속성 확인) / 불확실: X05494~X05543(특수 폐기 발동·삼국지 소속 조건·상태 연동·복합 수치·특수 효과 분기)
-- ORDER_016 완료 / 87행, ID 50/50 / high 23, medium 64, low 0 / other·unknown 3/87 (3.45%) / 검사: GitHub 저장·재조회 및 CSV 구조·ID·허용값·source_span·effect_no 수동 점검; Python 스크립트 미실행 / 불확실: X05551 레벨 차이 산식, X05562 슬롯 대상·망각 조건, X05570 보조효과 발동 범위, X05571 카드 교체 operation, X05585 적 핸드 전체 target, X05593 카드 교체 operation
+- ORDER_016 완료 / 87행, ID 50/50 / high 23, medium 64, low 0 / other·unknown 4/87 (4.60%) / 검사: GitHub 재조회 및 12열·ID·허용 enum·source_span·effect_no 수동 확인 통과; Python 스크립트 미실행 / 불확실: X05551 레벨 차이 산식, X05556 적 핸드 빈 슬롯 target, X05562 슬롯 대상·망각 조건, X05570 보조효과 발동 범위, X05571·X05593 카드 교체 operation, X05585 적 핸드 전체 target
