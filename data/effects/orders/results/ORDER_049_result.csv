@@ -154,7 +154,7 @@ X00237,3,적 필드 레전드 등급을 제외한 60포인트 이상인 유닛 1
 X00237,4,"자신의 종족을 ""에카마엘""로 영구히 변경",on_status_end,침식 해제,,self,change_race,종족=에카마엘,permanent,medium,
 X00237,5,AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동,on_status_end,침식 해제,,self,modify_stats,AP+1; HP+1,permanent,medium,
 X00237,6,적 핸드 빈공간에 이동,on_status_end,침식 해제; 적 핸드 빈공간,,enemy_hand_card_one,move_card,자신 원본 카드 이동,instant,medium,
-X00237,7,적 필드 레전드 등급을 제외한 60포인트 이상인 유닛 1에게 침식 상태를 2턴간 부여한다,on_summon,,,self,apply_status,인베이더,persistent,high,
+X00237,7,해당 유닛은 소환시 인베이터 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,인베이더,persistent,high,
 X00237,8,아군 백필드에 에카마엘 지형이 존재하면 자신의 AP/HP를 1 증가,on_status_start,에카마엘 지형 존재,,self,modify_stats,AP+1; HP+1,permanent,medium,
 X00237,9,아군 필드 에카마엘 종족이 아닌 유닛 1을 영구히 에카마엘 종족으로 교체,on_status_start,에카마엘 지형 존재,,ally_field_unit_1,change_race,종족=에카마엘,permanent,medium,
 X00237,10,하급 에카마엘 상태를 무한턴 부여한다,on_status_start,에카마엘 지형 존재,,ally_field_unit_1,apply_status,하급 에카마엘,persistent,high,
