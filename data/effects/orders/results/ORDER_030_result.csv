@@ -1,7 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X06648,1,"아군 핸드/필드/소각장의 아이템, / 인챈트 수만큼 AP/HP가 영구 / (최대3) 증가된",activated,,,last_ally_field_unit,create_card,"파동학자 1; AP/HP 영구 증가량=min(아이템+인챈트 수,3)",instant,medium,맨 뒤
 X06648,2,"유닛1 / 을 아군 필드 맨 뒤에 소환한 후, / 아군 필드 2번 슬롯에",activated,,,slot_enchant,equip_card,파동조리법,while_on_field,high,슬롯2
-X06648,3,슬롯유닛에게 파동조리기를 장착시킨 후,on_status_start,파동조리법 발동; 슬롯 유닛,,slot_unit,equip_card,파동조리기,while_equipped,medium,인챈트 효과
+X06648,3,슬롯유닛에게 파동조리기 아이템을 장착시킨 후,on_status_start,파동조리법 발동; 슬롯 유닛,,slot_unit,equip_card,파동조리기,while_equipped,medium,인챈트 효과
 X06648,4,유닛1 / 을 아군 필드,on_status_start,파동조리법 발동; 슬롯 유닛에 파동조리기 장착,,enemy_field_unit_1,modify_stats,AP/DP 감소량=파동조리기 장착 유닛 레벨,n_turns:1,medium,인챈트 효과
 X06648,5,"1 / 5-C1. / ★ 파동조리기 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
 X06648,6,"0 / +2, 1차 강화능력 보유",activated,,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
@@ -40,7 +40,7 @@ X06656,2,"뒤에 / 중급스트렝스 상태가 4턴 부여된 / ""샌드웜A""1
 X06656,3,태를 4턴 부여후 아군 필드 소환,activated,파괴 카드 레벨 합≤7,,ally_empty_slot,create_card,미니샌드웜 수=아군 핸드 빈공간 수; 중급연합 4턴,instant,medium,소환 수
 X06657,1,가장 많으면 아군 적군,activated,아군 핸드/필드 프리스트 소속 유닛이 가장 많음; 프리스트 유닛 1 이상,,other,remove_status,모든 상태,instant,medium,양 진영
 X06657,2,아군 핸드/필드에 프리스트 소속 / 유닛이 가장 많으면 아군 적군,activated,대상 유닛 레벨<제거된 상태 수; 최고레벨 선택,,other,transform_card,NCS소울; 프리스트 소속; 중급강화 2턴; 아군 핸드/필드 빈공간,instant,medium,핸드·필드 복합 대상
-X06658,1,적 카드 / 를 파괴하고,activated,아군 백필드 만월의밤 지형 수와 적 카드 레벨 홀짝 동일; 적 카드 레벨≤6,,slot_card,destroy,적 필드 카드1,instant,high,
+X06658,1,적 필드카드 1을 파괴하고,activated,아군 백필드 만월의밤 지형 수와 적 카드 레벨 홀짝 동일; 적 카드 레벨≤6,,slot_card,destroy,적 필드 카드1,instant,high,
 X06658,2,"아군 백필드 / 맨 뒤 ""만월의밤"" 지형 1을 생성. / ※ 발동후, 아군",activated,적 필드 카드 파괴 실패,,ally_backfield_terrain,create_card,만월의밤 1,instant,high,
 X06658,3,"지형 1을 생성. / ※ 발동후, 아군 소각장 맨 위에 / 자신(원본)을 1장",activated,,,ally_discard_pile,create_card,흐르는달 원본 1,instant,high,
 X06659,1,아군 필드 불속성 유닛 전체 AP / 에 상향고정(▲)기호를 강제 부여,activated,아군 필드 불속성 유닛,,all_allies,set_symbol,AP=▲,instant,high,
@@ -151,7 +151,7 @@ X06691,2,수만큼 아군 필드 마 / 르휠라 유닛 1의 AP/HP 증가,activa
 X06691,3,페이크페이트 : 자신 파괴시 적 필드 마르힐라 소속 유닛,on_destroy,페이크페이트 보유 유닛 파괴,,all_enemies,modify_stats,"AP+2, HP+2",permanent,medium,방어기술 효과
 X06691,4,"2증가. / ★ 페이트 : 자신 파괴시 자신을 제외한 마르힐라 소속 유닛 1,2",on_destroy,페이트 보유 유닛 파괴,,other,modify_stats,"AP+1, HP+1",permanent,medium,방어기술 효과
 X06692,1,미장착한 적 / 핸드/필드 유닛 중에서 최고레벨 / 인 유닛1의 공방체에 ×C1 코인,activated,대상 레벨<아군 필드 최고레벨 유닛; 최고레벨 선택,,other,modify_coin,AP/DP/HP coin=C1,permanent,medium,핸드·필드 복합 대상
-X06692,2,"""에봉파항아리""를 장착시킨 후",activated,,,equipped_unit,equip_card,에봉파항아리,while_equipped,high,
+X06692,2,을 장착시킨 후 1레벨 영구 변경,activated,,,equipped_unit,equip_card,에봉파항아리,while_equipped,high,
 X06692,3,후 1레벨 영구 변경,activated,,,other,modify_level,레벨=1,permanent,high,대상 카드
 X06692,4,"★ 에봉파항아리 : 사자부활, ▼",activated,,,equipped_unit,grant_skill,사자부활,while_equipped,high,
 X06692,5,"★ 에봉파항아리 : 사자부활, ▼1 / ▼1 / ▼1. / ★ 사자부활 : 기술",activated,,,equipped_unit,modify_stats,"AP-1, DP-1, HP-1",while_equipped,medium,아이템 수치
