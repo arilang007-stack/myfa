@@ -245,3 +245,18 @@ X08989,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP
 X08989,1,"동일한 이름의 스렌 카드와 덱 수량이 다른 카드로서, 해당 카드가 먼저 덱에 들어가고 그 뒤에 4U 스렌 카드가 덱에 들어갈 경우 스렌 카드의 덱 수량은 4이며, 4U 스렌 카드가 덱에 먼저 들어가고 2U 스렌N 카드가 들어가는 경우 스렌N 카드의 덱 수량은 2입니다.",other,,,game,none,덱 수량 규칙 안내,,medium,누락된 분기·상태 효과
 X09002,1,"적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,next_enemy_field_unit,transform_card,데브로 교체,instant,medium,누락된 분기·상태 효과
 X09002,1,적 소각장 유닛을 4장 삭제한 후,on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,적 소각장 유닛 4장 삭제,instant,medium,누락된 분기·상태 효과
+X08974,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08975,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08976,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08977,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08978,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08979,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08980,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08995,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08996,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08997,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08998,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08999,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09000,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09001,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09002,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
