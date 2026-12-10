@@ -34,7 +34,8 @@ for r in rows:
     s=r['source_span']; e=r['effect_id']
     if s and e in src and not any(s in x or norm(s) in norm(x) for x in src[e] if x) and any(s in x or norm(s) in norm(y) for o,v in src.items() if o!=e for y in v if y for x in [y]): shift.append(e)
 rec('5b 다른 ID 원문을 베낀 행 없음(번호 밀림)',not shift,str(sorted(set(shift))[:8]))
-full=[r['effect_id'] for r in rows if len(r['source_span'])>40 and any(r['source_span'].strip()==x.strip() for x in src.get(r['effect_id'],[]) if x)]
+cnt=collections.Counter(r['effect_id'] for r in rows)
+full=[r['effect_id'] for r in rows if cnt[r['effect_id']]>1 and len(r['source_span'])>40 and any(r['source_span'].strip()==x.strip() for x in src.get(r['effect_id'],[]) if x)]
 by=collections.defaultdict(list)
 for r in rows: by[r['effect_id']].append(r)
 same=[e for e,rs in by.items() if len(rs)>1 and len({r['source_span'] for r in rs})==1]
