@@ -1,0 +1,544 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note,hold_reason
+X02898,1,아군 마법 능력 유니트의 / HP에 * 을 부여하여 파괴되 / 지 않게 한다.,activated,마법능력,,all_allies,set_symbol,hp=*,permanent,high,능력 규칙 설명: * 부여 시 외부 요인으로 능력치 변동 없음; HP=0 처리로 파괴되지 않음,permanent(영구 없음)
+X02901,1,아군 장비의 AP에 준비턴 / 에 남은 불소울 수만큼 / 더한다.,activated,장비능력; 준비턴 잔여 불소울 수,,all_allies,modify_stats,ap=+(준비턴에 남은 불소울 수),permanent,medium,,permanent(영구 없음)
+X02903,1,아군 야수 유니트에게 / 치명공격기술을 부여한다.,activated,야수능력,,all_allies,grant_skill,skill=치명공격,persistent,high,기술 설명: AP 1 이상 공격 시 상대 HP를 1로 설정,persistent(무한턴 없음)
+X02907,1,아군 야수 능력은 / 방어무시기술을 가진다.,activated,야수능력,,all_allies,grant_skill,skill=방어무시,persistent,high,기술 설명: 상대 DP를 무시하고 HP 직접 공격,persistent(무한턴 없음)
+X02909,1,"아군 필드 야수 유닛 전체, / 유소울이 2씩 증가한다.",activated,야수능력,,all_allies,modify_level,level=+2,permanent,medium,규칙 설명: 숲소울로 유닛 레벨 증가. 유소울 증가를 레벨 +2로 표현,permanent(영구 없음)
+X02912,1,아군 첫번째 야수의 레벨 / 이하 레벨인 적군 전체는 / AP=*0 이 된다.,activated,적군 레벨 ≤ 첫번째 아군 야수 레벨,,all_enemies,set_symbol,ap=*0,permanent,medium,* 부여 시 외부 요인으로 능력치 변동 없음,permanent(영구 없음)
+X02926,1,상대 유니트 전체의 AP와 / DP에 *을 부여한다.,activated,,,all_enemies,set_symbol,ap=*;dp=*,permanent,high,* 부여 시 외부 요인으로 능력치 변동 없음,permanent(영구 없음)
+X02942,1,아군 장비 유닛에게 연속 / 공격기술을 부여한다.,activated,장비능력,,all_allies,grant_skill,skill=연속공격,persistent,high,기술 설명: AP 1 이상 공격 시 AP 1 감소 후 AP×2로 공격,persistent(무한턴 없음)
+X02946,1,"아군의 첫째 유니트의 / 능력치가 나머지 아군 유니 / 트 2, 3 에게 부여된다.",activated,,,ally_field_unit_2,set_stats,"ap,dp,hp=아군 유닛 1과 동일",permanent,high,부여: 대상과 동일하게 변경,permanent(영구 없음)
+X02946,2,3 에게 부여된다.,activated,,,ally_field_unit_3,set_stats,"ap,dp,hp=아군 유닛 1과 동일",permanent,high,부여: 대상과 동일하게 변경,permanent(영구 없음)
+X02952,1,HP 5 이하인 적군유니트는 / AP=*0 이 된다,activated,HP ≤ 5,,all_enemies,set_symbol,ap=*0,permanent,high,* 부여 시 외부 요인으로 능력치 변동 없음,permanent(영구 없음)
+X02986,1,아군 일반공격기술 유니트 / 에게 치명공격기술을 부여 / 한다.,activated,일반공격기술,,all_allies,grant_skill,skill=치명공격,persistent,high,치명공격: AP 1 이상 공격 시 상대 HP=1,persistent(무한턴 없음)
+X02987,1,적군 첫째 유니트의 AP가 / 적군 전체의 *AP가 된다.,activated,,,all_enemies,other,AP를 적군 첫째 유닛의 AP 기준 *AP로 변경,permanent,low,*AP가 전체 적군에게 어떤 방식으로 부여되는지 원문만으로 명확하지 않음,permanent(영구 없음)
+X03001,1,아군 야수 능력 유니트에게 / 광분 공격 기술을 부여한다,activated,야수능력,,all_allies,grant_skill,skill=광분공격,persistent,high,"광분공격: 공격 시 자신의 HP=1, 감소한 HP가 AP에 더해짐",persistent(무한턴 없음)
+X03006,1,DP 1 이상인 아군유니트에 / 돌진공격기술을 부여한다.,activated,DP ≥ 1,,all_allies,grant_skill,skill=돌진공격,persistent,high,돌진공격: 공격 시 자신의 DP를 AP에 더해 공격,persistent(무한턴 없음)
+X03014,1,아군 남은 물소울로 적전체 / DP를 감소시킨다.,activated,아군 남은 물소울 수,,all_enemies,modify_stats,dp=-(아군 남은 물소울 수),persistent,medium,남은 물소울 수만큼 적 전체 DP 감소. 남은 소울을 실제로 소모하는지는 원문에 별도 표기 없음,persistent(무한턴 없음)
+X03015,1,적군유니트는 자신의 코인 / 수만큼 공방체 - 코인으로 / 변화한다.,activated,,,all_enemies,modify_stats,ap=-(각 유닛의 코인 수);dp=-(각 유닛의 코인 수);hp=-(각 유닛의 코인 수),persistent,medium,각 대상 자신의 코인 수를 기준으로 감소,persistent(무한턴 없음)
+X03028,1,아군 유니트 전체는 자신의 / 속성으로 레벨에 유소울 +2,activated,,,all_allies,modify_level,level=+2;attribute=각 유닛 자신의 속성,permanent,high,능력 규칙 설명: 해당 카드와 동일한 속성(카드 테두리 속성)으로 레벨 증가,permanent(영구 없음)
+X03033,1,"적군 유니트 둘에게 / DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_1,modify_stats,dp=-3;hp=-2,persistent,medium,"능력 규칙 설명: 적 필드 유닛 1, 2에 적용",persistent(무한턴 없음)
+X03033,2,"DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_2,modify_stats,dp=-3;hp=-2,persistent,medium,,persistent(무한턴 없음)
+X03060,1,DP / +1,activated,아이템 착용 아군,,all_allies,modify_stats,dp=+1,permanent,high,아이템 미착용 아군은 대상 아님,permanent(영구 없음)
+X03060,2,돌진공격기술 부여,activated,아이템 착용 아군,,all_allies,grant_skill,skill=돌진공격,while_on_field,high,능력 규칙 설명: 자신의 AP에 DP를 더해 추가공격데미지,permanent(영구 없음)
+X03061,1,아군 유니트를 원상태로 치료하고,activated,,,all_allies,reset_stats,restore=original_stats_and_status,instant,high,능력 규칙 설명: 원본 능력치로 변경,permanent(영구 없음)
+X03061,2,AP와 DP ▲를 부여,activated,,,all_allies,set_symbol,ap=▲;dp=▲,permanent,high,기호 부여,permanent(영구 없음)
+X03062,1,코인 확률 50% 증가,activated,,,all_allies,modify_coin,coin_probability=+50%,permanent,medium,아군 필드 유닛 전체의 코인 확률 증가로 분류,permanent(영구 없음)
+X03063,1,아군 필드 유닛 전체 HP+1,activated,,,all_allies,modify_stats,hp=+1,permanent,high,,permanent(영구 없음); persistent(무한턴 없음)
+X03063,2,적군 필드 유닛 전체 HP-1,activated,,,all_enemies,modify_stats,hp=-1,persistent,high,,permanent(영구 없음); persistent(무한턴 없음)
+X03067,1,"아군 필드 유닛 1,",activated,,,ally_field_unit_1,modify_stats,ap=+(아군 LP 일의 자리수);hp=+(아군 LP 일의 자리수),permanent,medium,아군 유닛 1에 적용,permanent(영구 없음)
+X03067,2,2의 공/체에 더한다.,activated,,,other,modify_lp,lp=0,instant,high,LP는 Land Point,permanent(영구 없음)
+X03067,3,2의 공/체 에 더한다.,activated,,,ally_field_unit_2,modify_stats,ap=+(아군 LP 일의 자리수);hp=+(아군 LP 일의 자리수),permanent,medium,아군 유닛 2에 적용,permanent(영구 없음)
+X03070,1,적군 유닛의 공/방/체 / 를 2로 나눈다.(올림),activated,대상 수=아군 핸드 빈 공간 수,,all_enemies,modify_stats,"ap=ceil(ap/2);dp=ceil(dp/2);hp=ceil(hp/2);count=min(빈 공간 수,적군 유닛 수)",persistent,medium,각 대상의 AP/DP/HP를 각각 절반(올림)으로 감소,persistent(무한턴 없음)
+X03071,1,아군 유닛은 아군 필드 카드수만큼 코인수를 가진다,activated,,,all_allies,modify_coin,coin_count=아군 필드 카드 수,permanent,medium,코인 수를 해당 수치로 설정하는 것으로 해석,permanent(영구 없음)
+X03074,1,서로의 HP로 / AP를 깎는다.,activated,,,other,modify_stats,ap=-(상대 대응 유닛 HP);pairing=1:1,persistent,low,아군/적군 1·2를 1:1 대응해 상대 HP만큼 AP를 감소시키는 것으로 해석,persistent(무한턴 없음)
+X03075,1,아군 1 파괴.,activated,,,ally_field_unit_1,destroy,count=1,instant,high,파괴는 소각장 이동; ▲*HP는 파괴되지 않음,permanent(영구 없음)
+X03075,2,파괴된 유닛 / 의 HP를 아군 야수능력 / 유닛 1에 더한다.,activated,앞 행에서 파괴된 아군 유닛의 HP,,ally_field_unit_1,modify_stats,hp=+(파괴된 아군 유닛의 HP),permanent,medium,대상은 아군 야수능력 유닛 1,permanent(영구 없음)
+X03085,1,필드번호가 각각 DP가 된다.,activated,"아군 필드 슬롯 1,2,3",,slot_unit,set_stats,dp=슬롯 번호,permanent,high,슬롯 번호 1·2·3을 각각 DP로 설정,permanent(영구 없음)
+X03087,1,적 남은 무솔 수에 해당하 / 는 적군 대상 1은 HP=1,activated,대상 슬롯/번호=적 남은 무소울 수,,enemy_field_unit_1,set_stats,hp=1,persistent,medium,무소울 수에 해당하는 적군 대상 1의 정확한 슬롯 선택 규칙은 미확정,persistent(무한턴 없음)
+X03087,2,감 / 소된 HP수치만큼 대상 1을 / 제외한 적 유닛 전체 HP-,activated,앞 행에서 감소된 HP 수치,,all_enemies,deal_damage,hp=앞 행 적용 전 대상 1의 HP-1;exclude=대상 1,instant,medium,원문 끝이 잘려 있어 보이는 효과만 반영,persistent(무한턴 없음)
+X03091,1,아군 장비/마법 유니트에게 / AP=*5,activated,장비능력 또는 마법능력,,all_allies,set_symbol,ap=*5,permanent,high,* 기호는 외부 요인에 의한 능력치 변동 없음,permanent(영구 없음)
+X03091,2,방어무시기술 부여,activated,장비능력 또는 마법능력,,all_allies,grant_skill,skill=방어무시,while_on_field,high,DP를 무시하고 HP 직접 공격,permanent(영구 없음)
+X03093,1,아군 장비/마법 유닛 HP=1,activated,장비능력 또는 마법능력,,all_allies,set_stats,hp=1,persistent,high,,persistent(무한턴 없음)
+X03093,2,다음 장비/마법 유닛 1에게 / 심장관통단검 장착,activated,장비능력 또는 마법능력,,next_ally_field_unit,equip_card,card=심장관통단검,while_equipped,medium,다음 장비/마법 능력 유닛을 순서대로 탐색,persistent(무한턴 없음)
+X03098,1,적군 필드 유닛수만큼 / 적 전체 DP를 감소시킨다,activated,,,all_enemies,modify_stats,dp=-(적군 필드 유닛 수),persistent,high,,persistent(무한턴 없음)
+X03099,1,"아군 1,",activated,,,ally_field_unit_1,modify_stats,hp=+(적군 유닛 1 레벨),permanent,high,아군 유닛 1에 적군 유닛 1의 레벨만큼 HP 증가,permanent(영구 없음)
+X03099,2,2는 적 1의 레벨만큼 HP가 증가한다.,activated,,,ally_field_unit_2,modify_stats,hp=+(적군 유닛 1 레벨),permanent,high,아군 유닛 2에 적용,permanent(영구 없음)
+X03101,1,DP의 합 / 을 아군 유닛 1의 HP에 / 더한다.,activated,,,ally_field_unit_1,modify_stats,hp=+(아군 유닛 전체 DP 합),permanent,high,,permanent(영구 없음)
+X03103,1,"AP,HP +1",activated,,,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,,permanent(영구 없음)
+X03103,2,C +1,activated,,,all_allies,modify_coin,coin_value=+1,permanent,medium,C가 코인 수치인지 코인 개수인지 실행 DB에서 구분 확인 필요,permanent(영구 없음)
+X03103,3,코인확률 +10%,activated,,,all_allies,modify_coin,coin_probability=+10%,permanent,high,,permanent(영구 없음)
+X03104,1,아군 유닛1의 AP로 적군 / 유닛1에게 물리데미지.,activated,,,enemy_field_unit_1,deal_damage,type=physical;amount=아군 유닛 1 AP,instant,high,,permanent(영구 없음)
+X03104,2,아군 유닛1 =0/0/-1,activated,,,ally_field_unit_1,set_stats,ap=0;dp=0;hp=-1,permanent,medium,AP/DP/HP 순서로 해석,permanent(영구 없음)
+X03105,1,AP에 ▲을 부여한다.,activated,장비능력,,all_allies,set_symbol,ap=▲,permanent,high,▲는 해당 수치 미만으로 능력치 변경 무시,permanent(영구 없음)
+X03106,1,아군1 DP+2,activated,,,ally_field_unit_1,modify_stats,dp=+2,permanent,high,,permanent(영구 없음); persistent(무한턴 없음)
+X03106,2,"적군1,",activated,,,enemy_field_unit_1,modify_stats,ap=-1,persistent,high,적군 유닛 1 AP 감소,permanent(영구 없음); persistent(무한턴 없음)
+X03106,3,2 AP-1,activated,,,enemy_field_unit_2,modify_stats,ap=-1,persistent,high,적군 유닛 2 AP 감소,permanent(영구 없음); persistent(무한턴 없음)
+X03107,1,"AP가 아군 장비,마법 1의 / AP만큼 증가된다.",activated,아군 야수능력 유닛 1; 아군 장비/마법능력 유닛 1,,ally_field_unit_1,modify_stats,ap=+(아군 장비·마법 유닛 1 AP),permanent,high,,permanent(영구 없음)
+X03109,1,AP와 HP가 1씩 증가한다.,activated,야수능력,,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,,permanent(영구 없음)
+X03117,1,"적군 유닛 1,",activated,,,enemy_field_unit_1,set_stats,ap=0,persistent,high,적군 유닛 1 AP를 0으로 설정,persistent(무한턴 없음)
+X03117,2,2는 AP=0 이된다.,activated,,,enemy_field_unit_2,set_stats,ap=0,persistent,high,적군 유닛 2 AP를 0으로 설정,persistent(무한턴 없음)
+X03118,1,6~10번째 지형수 한 개당 / 5%씩 아군 유닛 코인 확률 / 증가,activated,6~10번째 지형 수,,all_allies,modify_coin,coin_probability=+5%*해당 지형 수,permanent,medium,6~10번째 지형의 수를 세는 것으로 해석,permanent(영구 없음)
+X03118,2,및 물솔 다음턴 생성,turn_start,6~10번째 지형 수,,own_player,generate_soul,type=물소울;count=6~10번째 지형 수;when=next_turn,instant,medium,원문은 물솔로 표기,permanent(영구 없음)
+X03119,1,AP와 / HP가 서로 바뀌게 된다.,activated,,,all_enemies,swap_stats,ap<->hp,permanent,high,,permanent(영구 없음)
+X03123,1,아군장비유닛1의 AP와 / DP(x2)를 HP에 더한다.,activated,장비능력,,ally_field_unit_1,modify_stats,hp=+(AP+DP*2),permanent,high,,permanent(영구 없음)
+X03123,2,AP와 DP는 00이 된다.,activated,앞 행 적용 후,,ally_field_unit_1,set_stats,ap=0;dp=0,permanent,high,00은 AP/DP 각각 0으로 해석,permanent(영구 없음)
+X03124,1,적군 AP 감소,activated,,,enemy_field_unit_1,modify_stats,ap=-(아군 야수능력 제외 유닛 수),persistent,medium,적군 전체 명시가 없어 공통 대상 선택 규칙에 따라 앞쪽 첫 유닛 대상으로 기록,persistent(무한턴 없음)
+X03128,1,동일한 공방체를 가진다.,activated,,,ally_field_unit_1,set_stats,ap=적군 유닛 1 AP;dp=적군 유닛 1 DP;hp=적군 유닛 1 HP,permanent,high,,permanent(영구 없음)
+X03129,1,아군 유닛1은 DP+2가 되고,activated,,,ally_field_unit_1,modify_stats,dp=+2,permanent,high,,permanent(영구 없음)
+X03129,2,은폐공격기술을 가진다,activated,,,ally_field_unit_1,grant_skill,skill=은폐공격,while_on_field,high,,permanent(영구 없음)
+X03130,1,AP/DP/HP를 +1 한다.,activated,마법능력,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,permanent,high,,permanent(영구 없음)
+X03131,1,적 필드 유닛 전체 아군 핸 / 드 카드 수만큼 AP 감소,activated,,,all_enemies,modify_stats,ap=-(아군 핸드 카드 수),persistent,high,,persistent(무한턴 없음)
+X03131,2,아군필드 유닛 전체 소울회 / 수 기술 부여.,activated,,,all_allies,grant_skill,skill=소울회수,while_on_field,high,,persistent(무한턴 없음)
+X03131,3,"적1,",activated,아군 필드 골드드래곤 존재,,enemy_field_unit_1,deal_damage,hp=아군 핸드 카드 수,instant,medium,아군 필드 골드드래곤 존재 시 적군 유닛 1에게 추가 HP 데미지,persistent(무한턴 없음)
+X03131,4,2해당 수치로 HP 추가 감소.,activated,아군 필드 골드드래곤 존재,,enemy_field_unit_2,deal_damage,hp=아군 핸드 카드 수,instant,medium,적군 유닛 2에게도 같은 HP 데미지,persistent(무한턴 없음)
+X03132,1,코인기호가 반대로 변환된다.,activated,,,other,flip_symbol,symbol=coin_sign;scope=아군·적군 전체,permanent,high,아군과 적군 양쪽 전체 유닛의 코인 기호 반전; 단일 진영 target enum으로 표현 불가,permanent(영구 없음)
+X03133,1,적군 전체 HP-3,activated,,,all_enemies,modify_stats,hp=-3,persistent,high,원문은 HP 수치 감소로 표기,persistent(무한턴 없음)
+X03133,2,아군 전체 HP-1,activated,,,all_allies,modify_stats,hp=-1,persistent,high,,persistent(무한턴 없음)
+X03134,1,유닛1의 AP가 증가된다.,activated,아군 유닛 1 행동 가능,,ally_field_unit_1,modify_stats,ap=+(자신의 핸드 카드 수),permanent,high,,permanent(영구 없음)
+X03139,1,전체는 DP+3가 된다.,activated,아이템 착용,,all_allies,modify_stats,dp=+3,permanent,high,,permanent(영구 없음)
+X03142,1,적 필드 유닛 전체 자신의 / 유지비+1만큼 각각 공체가 / 감소한다.,activated,,,all_enemies,modify_stats,ap=-(자신의 유지비+1);hp=-(자신의 유지비+1),persistent,medium,자신의 유지비를 각 적 유닛에 동일 적용하는 것으로 해석,persistent(무한턴 없음)
+X03143,1,적군1의 AP를 더한다.,activated,아군 유닛 1 행동 가능,,ally_field_unit_1,modify_stats,ap=+(적군 유닛 1 AP),permanent,high,,permanent(영구 없음)
+X03144,1,"적군 장비, 마법유닛은 / HP-2",activated,장비능력 또는 마법능력; 만능 능력 제외,,all_enemies,modify_stats,hp=-2,persistent,high,,persistent(무한턴 없음)
+X03144,2,야수 유닛은 HP-3 / 이 된다.,activated,야수능력; 만능 능력 제외,,all_enemies,modify_stats,hp=-3,persistent,medium,HP-3은 수치 감소로 해석,persistent(무한턴 없음)
+X03146,1,아군 백필드 숲속성 지형을 / 1장 파괴한 후,activated,,,ally_backfield_terrain,destroy,count=1;attribute=숲,instant,high,,persistent(무한턴 없음)
+X03146,2,중급생명회 / 복 상태가 2턴간 부여된 주 / 니어웜 1을 아군 다음 위치 / 에 소환.,activated,앞 행에서 지형 파괴 후; 포레스트웜이 아군 핸드/필드에 있으면 상급생명회복으로 변경,,ally_empty_slot,create_card,card=주니어웜;count=1;position=next_location,instant,medium,소환 후 중급생명회복 2턴 부여; 포레스트웜 존재 시 상급생명회복으로 대체,persistent(무한턴 없음)
+X03146,3,중급생명회 / 복 상태가 2턴간 부여된,activated,포레스트웜이 아군 핸드/필드에 없음,,ally_field_unit_1,apply_status,status=중급생명회복,n_turns:2,medium,소환된 주니어웜 대상,persistent(무한턴 없음)
+X03146,4,상급생 / 명회복 상태 부여로 변경.,activated,포레스트웜이 아군 핸드/필드에 존재,,ally_field_unit_1,apply_status,status=상급생명회복,persistent,medium,상급생명회복 상태로 변경; 원문에 지속 턴 수 미기재,persistent(무한턴 없음)
+X03147,1,마법유닛1의 DP를 증가 / 시킨다.,activated,마법능력,,ally_field_unit_1,modify_stats,dp=+(아군 유닛 수),permanent,high,,permanent(영구 없음)
+X03148,1,필드 아군 유닛수로 적 필 / 드 유닛 DP를 깎고,activated,,,all_enemies,modify_stats,dp=-(아군 필드 유닛 수),persistent,high,,persistent(무한턴 없음)
+X03148,2,아군 / 핸드 유닛수로 적 핸드 유 / 닛 DP를 깎는다.,activated,,,other,modify_stats,dp=-(아군 핸드 유닛 수);target=적 핸드 유닛 전체,persistent,medium,적 핸드 전체 대상이지만 전용 target enum 없음,persistent(무한턴 없음)
+X03149,1,아군 지형 하나 파괴,activated,,,ally_backfield_terrain,destroy,count=1,instant,high,,persistent(무한턴 없음)
+X03149,2,적군 유닛전체 HP-아군 / 핸드의 빈 공간수,activated,,,all_enemies,modify_stats,hp=-(아군 핸드 빈 공간 수),persistent,high,,persistent(무한턴 없음)
+X03151,1,아군 유닛 전체는 장비능력으로 변한다,activated,,,all_allies,change_race,race=장비능력,permanent,high,원문은 유닛의 능력 종류 변경,permanent(영구 없음)
+X03153,1,유소울 수만큼 HP가 감소 / 된다.,activated,,,all_enemies,modify_stats,hp=-(자신의 유소울 수),persistent,medium,자신의 유소울은 발동 플레이어의 유소울 총량으로 해석,persistent(무한턴 없음)
+X03155,1,적군 유닛 전체 AP -1,activated,,,all_enemies,modify_stats,ap=-1,persistent,high,,persistent(무한턴 없음)
+X03155,2,HP -2,activated,,,all_enemies,modify_stats,hp=-2,persistent,high,,persistent(무한턴 없음)
+X03156,1,적군 유닛 전체는 필드번호가 자신의 레벨이 된다,activated,,,all_enemies,modify_level,level=필드 슬롯 번호,permanent,high,,permanent(영구 없음)
+X03157,1,공방체를 남은 빛소울만큼 감소시킨다.,activated,남은 빛소울 수,,enemy_field_unit_1,modify_stats,ap=-(남은 빛소울);dp=-(남은 빛소울);hp=-(남은 빛소울),persistent,high,빛소울은 빛유소울과 무소울을 모두 포함,persistent(무한턴 없음)
+X03158,1,AP를 *0 로 만든다.,activated,야수능력,,all_enemies,set_symbol,ap=*0,permanent,high,* 기호는 외부 요인에 의한 능력치 변동 없음,permanent(영구 없음)
+X03160,1,아군 유닛 1 파괴,activated,,,ally_field_unit_1,destroy,,instant,high,,persistent(무한턴 없음)
+X03160,2,"적군 / 유닛 1, 2는 행동불능",activated,,,other,apply_status,status=행동불능,persistent,high,적군 유닛 1·2 각각,persistent(무한턴 없음)
+X03167,1,아군 필드 에피소드 슬라임 / 존재시 적 필드 유닛 전체의 / 코인을 ×C2/×C2/×C2 로 / 변경한다,activated,아군 필드 에피소드 슬라임 존재,,all_enemies,modify_coin,coin=×C2/×C2/×C2,persistent,medium,,persistent(무한턴 없음)
+X03168,1,특수기술을 가진 적군 유닛 / 전체에 혼란기술을 부여,activated,특수기술 보유,,all_enemies,grant_skill,skill=혼란공격,persistent,high,,persistent(무한턴 없음)
+X03168,2,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,passive,AP ≥ 1; 공격시,,opponent,swap_stats,ap<->hp,this_attack,high,혼란공격 설명,persistent(무한턴 없음)
+X03169,1,아군 치명기술 보유 유닛수 / 만큼의 적군은 =1/0/=1,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수,persistent,low,대상 선정·대상 수 기준 불명확,persistent(무한턴 없음)
+X03169,2,AP1 이상으로 공격시 상대의 HP=1,passive,AP ≥ 1; 공격시,,opponent,set_stats,hp=1,this_attack,high,치명공격 설명,persistent(무한턴 없음)
+X03171,1,"아군 마법능력 1을 유니트 / ""트리언트""로 교체한다",activated,아군 마법능력 유닛 1,,ally_field_unit_1,transform_card,card=트리언트,persistent,high,기존 장착 아이템 유지,persistent(무한턴 없음)
+X03175,1,남은 대지소울 이하 레벨인 / 적군의 공/방/체 ▼부여,activated,적군 레벨 ≤ 남은 대지소울,,all_enemies,flip_symbol,symbol=▼;stats=AP/DP/HP,persistent,medium,▼ 기호 부여; 전용 operation 없음,persistent(무한턴 없음)
+X03177,1,적군전체 코인확률이 필드 / 번호 ×10 만큼 감소한다,activated,,,all_enemies,modify_coin,coin_probability=-(각 유닛 슬롯 번호×10%),persistent,high,,persistent(무한턴 없음)
+X03178,1,아군유닛1 코인수 만큼 / 아군유닛1 ▼DP 이 된다,activated,,,ally_field_unit_1,flip_symbol,DP_symbol=▼;value=아군 유닛1 코인 수,persistent,medium,▼DP 부여,persistent(무한턴 없음)
+X03181,1,아군 적군의 유닛 lv 합이 / 같으면 아군 1과 적 유닛 / 모두 그림자인간으로 교체,activated,아군·적군 유닛 레벨 합 동일,,other,transform_card,card=그림자인간;targets=아군1 및 적군 유닛 전체,persistent,high,,persistent(무한턴 없음)
+X03182,1,아군 필드 야수 제외 유닛 / x2만큼 아군 소각장 카드 / 삭제,activated,,,ally_discard_pile,destroy,count=아군 필드 비야수 유닛 수×2;장 카드 삭제,instant,medium,소각장 카드 제거는 destroy로 분류,persistent(무한턴 없음)
+X03182,2,해당 유닛 광분공 / 격 기술의 웨어울프 교체,activated,소각장 삭제 조건 충족,,all_allies,transform_card,card=웨어울프;skill=광분공격;target=야수 제외 유닛,persistent,medium,교체 가능한 수만큼,persistent(무한턴 없음)
+X03182,3,"아군 필드 라오, 라오스 / 크 존재시 교체 유닛 수만 / 큼 아군핸드 웨어울프생성",activated,아군 필드 라오 또는 라오스크 존재,,ally_hand_all,create_card,card=웨어울프;count=교체 유닛 수,instant,high,,persistent(무한턴 없음)
+X03184,1,아군 각각 자신의 킬 수만 / 큼 AP/DP/HP 가 상승한 / 다,activated,,,all_allies,modify_stats,ap=+자신의 킬 수;dp=+자신의 킬 수;hp=+자신의 킬 수,persistent,high,,persistent(무한턴 없음)
+X03186,1,적군 마법 카드1의 레벨 / 만큼 적 전체 HP 감소시키 / 고,activated,,,all_enemies,deal_damage,hp=적군 마법 카드1 레벨,instant,high,,persistent(무한턴 없음)
+X03186,2,"파이어볼""로 교체",activated,,,enemy_field_unit_1,transform_card,card=파이어볼,persistent,high,대상은 적군 마법 카드 1,persistent(무한턴 없음)
+X03186,3,"적 필드 유닛 1,2,3 HP 2 데미지",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,medium,파이어볼 특수기술,persistent(무한턴 없음)
+X03191,1,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,,other,transform_card,card=페어리;targets=아군·적군 필드 유닛,persistent,high,,persistent(무한턴 없음)
+X03193,1,아군 핸드에 거미줄함정이 / 존재시 적군 전체 -3 / -3 / / 0,activated,아군 핸드에 거미줄함정 존재,,all_enemies,other,stats=-3/-3/0,persistent,low,수치 순서와 효과 해석 불명확,persistent(무한턴 없음)
+X03198,1,Lv 3 이하인 적군 유닛은 / 행동불능 상태가 된다,activated,레벨 ≤ 3,,all_enemies,apply_status,status=행동불능,persistent,high,,persistent(무한턴 없음)
+X03203,1,아군 전체 코인 +10%,activated,,,all_allies,modify_coin,coin_probability=+10%,persistent,high,,persistent(무한턴 없음)
+X03203,2,hp +1,activated,,,all_allies,modify_stats,hp=+1,persistent,high,,persistent(무한턴 없음)
+X03203,3,다음턴 무소울 +1,turn_start,,,own_player,generate_soul,neutral_soul=+1,instant,high,,persistent(무한턴 없음)
+X03205,1,아군 유닛 전체에게 / 자폭공격기술 부여한다,activated,,,all_allies,grant_skill,skill=자폭공격,persistent,high,,persistent(무한턴 없음)
+X03205,2,자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸,passive,공격시,,opponent,add_bonus_damage,damage=자신의 AP+DP+HP,this_attack,medium,자폭공격 특수기술; 공격 후 자신 소멸,persistent(무한턴 없음)
+X03206,1,짝수턴 모든 짝수레벨 유닛,turn_start,짝수 턴; 유닛 레벨 짝수,,other,apply_status,status=행동불능,persistent,high,아군·적군 전체,persistent(무한턴 없음)
+X03206,2,홀수턴 모든 홀수레벨 유닛,turn_start,홀수 턴; 유닛 레벨 홀수,,other,apply_status,status=행동불능,persistent,high,아군·적군 전체,persistent(무한턴 없음)
+X03207,1,전투턴 상대남은소울파괴,on_soul_cost,,,enemy_player,other,remaining_soul=파괴,instant,high,,persistent(무한턴 없음)
+X03207,2,파괴된 소울수만큼 / 적1의 AP/DP/HP를 감소 / 시킨다,on_soul_cost,,,enemy_field_unit_1,modify_stats,ap=-(파괴된 소울 수);dp=-(파괴된 소울 수);hp=-(파괴된 소울 수),persistent,high,규칙설명은 남은 무소울 수만큼,persistent(무한턴 없음)
+X03208,1,적군 HP 5 이상인 유닛은 / 자신의 HP가 1/2 이 된다,activated,적군 HP ≥ 5,,all_enemies,set_stats,hp=floor(현재 HP/2),persistent,high,내림,persistent(무한턴 없음)
+X03212,1,아군 필드 머메이드 종족 / 유닛 전체의 HP합 이하 HP / 인 적 필드유닛 전체 AP=0,activated,적 유닛 HP ≤ 아군 머메이드 HP 합,,all_enemies,set_stats,ap=0,persistent,high,,persistent(무한턴 없음)
+X03214,1,적군 유닛 공/방/체 합이 / 13 이상인 유닛의 AP=*0,activated,AP+DP+HP ≥ 13,,all_enemies,set_stats,ap=*0,persistent,high,,persistent(무한턴 없음)
+X03214,2,DP =0 이 된다,activated,AP+DP+HP ≥ 13,,all_enemies,set_stats,dp=0,persistent,high,,persistent(무한턴 없음)
+X03216,1,"아군 장비 1,2레벨 유닛중 / 킬수가 1 이상인 유닛을 / ""베테랑솔져""로 교체",activated,장비능력; 레벨 1 또는 2; 킬 수 ≥ 1,,all_allies,transform_card,card=베테랑솔져,persistent,high,,persistent(무한턴 없음)
+X03217,1,적군 전체는 아군유닛 1과 / 같은 종류의 능력이 된다,activated,,,all_enemies,other,ability=아군 유닛1의 능력 종류,persistent,high,능력 종류(장비·마법·야수·만능) 변경이며 소속 변경과 달라 other로 분류,persistent(무한턴 없음)
+X03218,1,아군 유닛 1의 공방체를 / 적군 맨앞 맨뒤 유닛에게 / 부여한다,activated,,,other,set_stats,stats=아군 유닛1의 AP/DP/HP;targets=적 맨앞·맨뒤,persistent,high,부여는 동일하게 변경,persistent(무한턴 없음)
+X03220,1,적군 AP 5 이하 / AP=*0,activated,적군 AP ≤ 5,,all_enemies,set_stats,ap=*0,persistent,high,,persistent(무한턴 없음)
+X03220,2,DP +2,activated,적군 AP ≤ 5,,all_enemies,modify_stats,dp=+2,persistent,high,,persistent(무한턴 없음)
+X03221,1,적군 모든 유닛 자신의 / 킬수 만큼 HP 감소,activated,,,all_enemies,modify_stats,hp=-(각 유닛 자신의 킬 수),persistent,high,,persistent(무한턴 없음)
+X03227,1,아군 핸드 유닛1 파괴후,activated,,,ally_hand_unit_one,destroy,,instant,high,,persistent(무한턴 없음)
+X03227,2,아군 유닛 전체에게 해당 / 유닛의 공/체 특수기술부여,activated,,,all_allies,grant_skill,stats=파괴된 유닛 AP/HP;skills=파괴된 유닛 특수기술,persistent,medium,,persistent(무한턴 없음)
+X03227,3,파괴된 유닛의 공체만큼 아군 필드 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,ap=+파괴된 유닛 AP;hp=+파괴된 유닛 HP,persistent,high,규칙 설명,persistent(무한턴 없음)
+X03231,1,아군 프론트 필드 유닛을 / 맨뒤부터 핸드 빈공간만큼 / 핸드로 이동시키고,activated,,,ally_hand_all,move_card,count=아군 핸드 빈 공간 수;order=필드 맨뒤부터;destination=아군 핸드,instant,high,,persistent(무한턴 없음)
+X03231,2,이동수 / 만큼 적군행동불능이 된다,activated,아군 필드에서 핸드로 이동한 수만큼,,all_enemies,apply_status,status=행동불능;count=이동 수,persistent,high,,persistent(무한턴 없음)
+X03234,1,"아군 유닛수만큼 아군,적군 / AP를 각각 비교후 AP높은 / 유닛 행동불능",activated,,,other,apply_status,status=행동불능;comparison=아군·적군 유닛 대응 비교;count=아군 유닛 수,persistent,medium,각 비교에서 AP가 높은 쪽 대상,persistent(무한턴 없음)
+X03235,1,아군 필드와 핸드의 아이템 / 수만큼 아군 유닛 AP는 상 / 승,activated,,,all_allies,modify_stats,ap=+아군 필드·핸드 아이템 수,persistent,high,,persistent(무한턴 없음)
+X03235,2,적 유닛 DP는 감소,activated,,,all_enemies,modify_stats,dp=-(아군 필드·핸드 아이템 수),persistent,high,,persistent(무한턴 없음)
+X03238,1,아군 야수 능력 유니트에게 / 방어이용 기술을 부여한다,activated,,,all_allies,grant_skill,skill=방어이용;target=야수 능력,persistent,high,,persistent(무한턴 없음)
+X03238,2,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,passive,AP ≥ 1; 공격시,,opponent,ignore_dp,attack_power=자신 AP+상대 DP,this_attack,high,방어이용 특수기술,persistent(무한턴 없음)
+X03241,1,아군 / 적군 유닛 전체 / 킬수가 2배가 된다,activated,,,other,modify_stats,kill_count=각 유닛 현재 킬 수×2;targets=아군·적군 전체,persistent,high,,persistent(무한턴 없음)
+X03244,1,아군 유닛 3 HP+1,activated,,,other,modify_stats,hp=+1,persistent,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류,persistent(무한턴 없음)
+X03244,2,적군 유닛 3 HP-2,activated,,,other,modify_stats,hp=-2,persistent,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류,persistent(무한턴 없음)
+X03246,1,적 무덤 유닛 5장 소각,activated,,,enemy_discard_pile,destroy,count=최대 5;,instant,high,소각장 카드 제거는 destroy로 분류,persistent(무한턴 없음)
+X03246,2,5장 / 소각시 아군 백필드 LP=1 / 지형 1파괴,activated,적 무덤 유닛 5장 소각 성공,,other,destroy,target=아군 백필드 LP=1 지형1,instant,medium,,persistent(무한턴 없음)
+X03246,3,다음 LP=1 / 지형을 고대의정글로 교체,activated,위 조건 충족,,other,transform_card,target=다음 LP=1 지형;card=고대의정글,persistent,medium,,persistent(무한턴 없음)
+X03247,1,"아군 6~10번째 지형수 만 / 큼의 적군 장비, 마법 유닛 / 은 행동불능",activated,,,all_enemies,apply_status,status=행동불능;count=아군 6~10번째 지형 수;target_ability=장비·마법,persistent,high,,persistent(무한턴 없음)
+X03252,1,적군 필드 유닛 전체 HP-1,activated,,,all_enemies,modify_stats,hp=-1,persistent,high,,persistent(무한턴 없음)
+X03252,2,아군 필드 유닛 전체 AP-1,activated,,,all_allies,modify_stats,ap=-1,persistent,high,,persistent(무한턴 없음)
+X03253,1,아군 야수 유닛 전체에게 / 흡혈공격기술 을 부여,activated,,,all_allies,grant_skill,skill=흡혈공격;target=야수 능력,persistent,high,,persistent(무한턴 없음)
+X03253,2,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,passive,AP ≥ 1; 공격시,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격 특수기술,persistent(무한턴 없음)
+X03254,1,전투턴 상대 남은소울 파괴,on_soul_cost,,,enemy_player,other,remaining_soul=파괴,instant,high,,persistent(무한턴 없음)
+X03254,2,"파괴된 소울 수만큼 아군 / 유니트 1, 2 의 AP 증가",on_soul_cost,,,other,modify_stats,"ap=+(파괴된 소울 수);targets=아군 유닛1,2",persistent,high,규칙 설명: 남은 무소울 파괴,persistent(무한턴 없음)
+X03256,1,아군 필드 금속 속성 유 / 닛 수만큼의 적 필드 유 / 닛 HP-2,activated,,,all_enemies,modify_stats,hp=-2;count=아군 필드 금속 속성 유닛 수,persistent,high,,persistent(무한턴 없음)
+X03257,1,아군핸드 지형수만큼 적군 / 전체 AP를 감소시킨다,activated,,,all_enemies,modify_stats,ap=-(아군 핸드 지형 수),persistent,high,,persistent(무한턴 없음)
+X03258,1,아군 적군 유닛 전체는 각 / 각의 유지비 만큼 각각의 / 유소울 증가 AP 감소,activated,,,other,other,colored_soul=+각 유닛 유지비;ap=-각 유닛 유지비;targets=아군·적군 전체,persistent,low,유소울 자원 귀속 및 유닛별 적용 방식 불명확,persistent(무한턴 없음)
+X03260,1,아군 필드 유닛당 3장씩 아 / 군 소각장 카드를 삭제하고,activated,,,ally_discard_pile,destroy,count=아군 필드 유닛 수×3,instant,high,,persistent(무한턴 없음)
+X03260,2,아군 필드 유닛을 상급강화 / 상태가 2턴간 부여된 네크 / 로멘서로 교체,activated,,,all_allies,transform_card,card=네크로멘서;status=상급강화;n_turns=2,persistent,high,,persistent(무한턴 없음)
+X03260,3,"AP/DP/HP+1, 코인+1, 코인확률+10%",on_summon,,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:2,high,네크로멘서 상급강화 상태의 능력치 효과,persistent(무한턴 없음)
+X03260,4,"코인+1, 코인확률+10%",on_summon,,,self,modify_coin,coin=+1;coin_probability=+10%,n_turns:2,high,네크로멘서 상급강화 상태,persistent(무한턴 없음)
+X03262,1,아군 유닛1의 킬수 이하인 / AP를 가진 적군유닛 전체 / 를 행동불능시킨다,activated,적 유닛 AP ≤ 아군 유닛1 킬 수,,all_enemies,apply_status,status=행동불능,persistent,high,,persistent(무한턴 없음)
+X03264,1,아군 AP 4이하유닛 AP는 / APx2,activated,아군 AP ≤ 4,,all_allies,modify_stats,ap=AP×2,persistent,high,,persistent(무한턴 없음)
+X03264,2,AP 5 이상 유닛 AP / 는 AP /2 가 된다,activated,아군 AP ≥ 5,,all_allies,modify_stats,ap=floor(AP/2),persistent,high,,persistent(무한턴 없음)
+X03266,1,적군 3레벨 이하 유닛 1의 / HP 가 적군 유닛 전체 HP / 가 된다,activated,대상 유닛 레벨 ≤ 3,,enemy_field_unit_1,set_stats,hp=적군 필드 유닛 전체 HP 합,persistent,medium,,persistent(무한턴 없음)
+X03267,1,"적군 유닛 1,2 자신의 lv / 만큼 각각 AP가 감소된 후",activated,,,other,modify_stats,"ap=-(각 대상 자신의 레벨);targets=적 유닛1,2",persistent,high,,persistent(무한턴 없음)
+X03267,2,고정된다,activated,,,other,other,"stats_lock=true;targets=적 유닛1,2",persistent,high,* 기호는 외부 요인에 의한 능력치 변동 불가,persistent(무한턴 없음)
+X03268,1,아군핸드 아이템 수 이하 / lv 인 아군적군 유닛은 / 행동불능,activated,유닛 레벨 ≤ 아군 핸드 아이템 수,,other,apply_status,status=행동불능;targets=아군·적군 필드 유닛,persistent,high,,persistent(무한턴 없음)
+X03269,1,"적군 유닛 1,2,3 AP,DP =0",activated,,,other,set_stats,"ap=0;dp=0;targets=적 유닛1,2,3",persistent,high,,persistent(무한턴 없음)
+X03269,2,AP DP 감소수치 / 만큼 HP가 증가한다,activated,,,other,modify_stats,"hp=+(감소한 AP+DP 합);targets=적 유닛1,2,3",persistent,high,,persistent(무한턴 없음)
+X03273,1,적군 유닛 자신의 유지비 / 만큼 각각 자신의 AP DP / 감소 시킨다,activated,,,all_enemies,modify_stats,ap=-(각 유닛 유지비);dp=-(각 유닛 유지비),persistent,high,,persistent(무한턴 없음)
+X03275,1,상대핸드의 지형수 만큼의 / 적군 유닛에게 상대핸드 / 지형수만큼 HP 감소시킨다,activated,,,all_enemies,modify_stats,hp=-(적군 핸드 지형 수);count=적군 핸드 지형 수,persistent,high,,persistent(무한턴 없음)
+X03276,1,턴의 첫째자리수 만큼 / 아군 적군 유닛 lv 이 된다,activated,,,other,modify_level,level=턴 수 첫째자리 숫자;targets=아군·적군 전체 유닛,persistent,high,규칙 설명: 변경되는 레벨은 모두 유소울,persistent(무한턴 없음)
+X03277,1,남은 무소울 만큼 아군 / 유닛 전체 코인 개수 증가,activated,,,all_allies,modify_coin,coin=+남은 무소울 수,persistent,high,,persistent(무한턴 없음)
+X03278,1,"아군, 적군 모든 유닛 / 공/방/체를 더한뒤 유닛수 / 만큼 공/방/체에 각각 분배 / 한다",activated,,,other,set_stats,stats=양측 전체 AP·DP·HP 합을 전체 유닛 수로 분배,persistent,low,분배 방식이 균등 설정인지 개별 증가인지 불명확,persistent(무한턴 없음)
+X03279,1,아군 마법유닛 수만큼 / 아군 핸드의 지형은 / 천공의과수원이 된다,activated,,,ally_hand_all,transform_card,card=천공의과수원;count=아군 마법 유닛 수;target=아군 핸드 지형,persistent,high,,persistent(무한턴 없음)
+X03279,2,마법유닛은 소멸,activated,,,all_allies,destroy,target=아군 마법 능력 유닛,instant,high,,persistent(무한턴 없음)
+X03280,1,적군 유닛 1 HP -3,activated,,,enemy_field_unit_1,modify_stats,hp=-3,persistent,high,,persistent(무한턴 없음)
+X03280,2,아군 소각장 유닛 4장 소각,activated,,,ally_discard_pile,destroy,count=4;target=유닛,instant,high,,persistent(무한턴 없음)
+X03280,3,"핸드 ""끊임없는공격"" / 카드 1장 생성",activated,,,ally_hand_all,create_card,card=끊임없는공격;count=1,instant,high,,persistent(무한턴 없음)
+X03281,1,자폭공격기술 보유 유닛의 / 공1/방1/체2 증가,activated,자폭공격기술 보유,,all_allies,modify_stats,ap=+1;dp=+1;hp=+2,persistent,high,,persistent(무한턴 없음)
+X03281,2,코인확률 +20% 한다,activated,자폭공격기술 보유,,all_allies,modify_coin,coin_probability=+20%,persistent,high,,persistent(무한턴 없음)
+X03285,1,아군 유닛 전체 각각 코인 / 수 X 10 만큼 각각 코인확 / 률 상승,activated,,,all_allies,modify_coin,coin_probability=+(각 유닛 코인 수×10%),persistent,high,,persistent(무한턴 없음)
+X03286,1,상대 필드 마법 카드 존재 / 시 적 유닛 전체 행동불능,activated,상대 필드에 마법 카드 존재,,all_enemies,apply_status,status=행동불능,persistent,high,,persistent(무한턴 없음)
+X03287,1,적군전체 DP -1 / HP -1,activated,,,all_enemies,modify_stats,dp=-1;hp=-1,persistent,high,,persistent(무한턴 없음)
+X03287,2,"8턴이하일 경우 핸드에 / ""롱볼리자드"" 카드1장 생성",activated,턴 ≤ 8,,ally_hand_all,create_card,card=롱볼리자드;count=1,instant,high,,persistent(무한턴 없음)
+X03290,1,"아군 1,2,3 유닛의 lv합이상 / 인 적군유닛전체 행동불능",activated,"아군 유닛 1,2,3 존재; 적 유닛 레벨 ≥ 아군 1·2·3 레벨 합",,all_enemies,apply_status,status=행동불능,persistent,high,,persistent(무한턴 없음)
+X03291,1,상대 핸드의 지형수만큼 / 아군유닛 AP/DP/HP / 상승한다,activated,,,all_allies,modify_stats,ap=+상대 핸드 지형 수;dp=+상대 핸드 지형 수;hp=+상대 핸드 지형 수,persistent,high,,persistent(무한턴 없음)
+X03292,1,아군 유닛수 X 10% 만큼 / 아군 유닛 전체 코인확률 / 상승,activated,,,all_allies,modify_coin,coin_probability=+(아군 유닛 수×10%),persistent,high,,persistent(무한턴 없음)
+X03295,1,"상대 핸드의 지형수만큼 / 아군, 적군 유닛은 행동 / 불능이 된다",activated,,,other,apply_status,status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛,persistent,high,,persistent(무한턴 없음)
+X03297,1,아군 적군 핸드의 아이템과 / 아이템 장착한 유닛은 모두 / 모래언덕으로 교체,activated,,,other,transform_card,card=모래언덕;targets=양측 핸드 아이템 및 핸드의 아이템 장착 유닛,persistent,medium,규칙 설명상 핸드의 아이템과 핸드에 장착된 아이템만 대상,persistent(무한턴 없음)
+X03298,1,"준비턴에 남은 빛 소울과 / 같은 레벨의 적군 유닛 / ""체인라이트닝""카드로 교체",other,준비턴; 유닛 레벨=남은 빛소울,,all_enemies,transform_card,card=체인라이트닝,persistent,high,,persistent(무한턴 없음)
+X03306,1,적군 맨뒤 유닛 1 의 / 유지비 만큼 아군 유닛 / 전체 AP/HP 증가,activated,,,all_allies,modify_stats,ap=+적군 맨 뒤 유닛 유지비;hp=+적군 맨 뒤 유닛 유지비,persistent,high,,persistent(무한턴 없음)
+X03307,1,아군 필드 모든 마법 / 행동불능 시킨다,activated,,,all_allies,apply_status,status=행동불능;target=아군 필드 마법 카드,persistent,high,,persistent(무한턴 없음)
+X03308,1,아군 필드 마법 유닛1 소멸,activated,,,ally_field_unit_1,destroy,,instant,high,대상은 아군 필드 마법 능력 유닛1,persistent(무한턴 없음)
+X03308,2,적군 핸드 맨오른쪽 유닛1 / 과 같은 유닛으로 복사,activated,,,ally_field_unit_1,transform_card,card=적군 핸드 맨 오른쪽 유닛 복사,persistent,high,원본 유닛 상태로 복사,persistent(무한턴 없음)
+X03309,1,아군 유닛 전체 턴의 일의 / 자리 수는 HP가 되고,activated,,,all_allies,set_stats,hp=턴 수 일의 자리 숫자,persistent,high,,persistent(무한턴 없음)
+X03309,2,턴의 / 십의자리수는DP에더한다,activated,,,all_allies,modify_stats,dp=+턴 수 십의 자리 숫자,persistent,high,,persistent(무한턴 없음)
+X03310,1,"아군 백필드 ""버섯숲"" 존재 / 시 백필드에 버섯숲 2 생성",activated,아군 백필드에 버섯숲 존재,,other,create_card,card=버섯숲;count=2;destination=아군 백필드,instant,high,버섯숲 지형 번호를 가진 카드가 조건,persistent(무한턴 없음)
+X03310,2,발동후 아군 필드유닛이 / 모두 머슈룸 종족이면,activated,아군 필드 유닛 전체가 머슈룸 종족,,own_player,other,condition=아군 필드 유닛 전체 머슈룸 종족,instant,high,,persistent(무한턴 없음)
+X03310,3,"생성 / 된 ""버섯숲""수만큼의 적 필 / 드 유닛을 ""머슈룸킹""으로 / 교체한다",activated,아군 필드 유닛 전체가 머슈룸 종족,,all_enemies,transform_card,card=머슈룸킹;count=생성된 버섯숲 수,persistent,high,,persistent(무한턴 없음)
+X03311,1,AP 1 이하 인 아군 유닛 / 전체 서먼빅버드기술 부여,activated,아군 AP ≤ 1,,all_allies,grant_skill,skill=서먼빅버드;target=AP 1 이하,persistent,high,,persistent(무한턴 없음)
+X03311,2,자신 소멸시 다음 위치에 빅버드 카드를 1장 생성한다,on_destroy,,,other,create_card,card=빅버드;count=1;position=다음 위치,instant,high,서먼빅버드 방어기술 설명,persistent(무한턴 없음)
+X03312,1,적군 유닛 전체에게 / 야수능력을 부여한다,activated,,,all_enemies,change_affiliation,ability=야수,persistent,medium,능력 종류 변경이며 소속 변경과 구별 필요,persistent(무한턴 없음)
+X03313,1,AP가 아군 유닛수 이하인 / 아군 유닛에게 광분공격기 / 술 부여,activated,아군 AP ≤ 아군 유닛 수,,all_allies,grant_skill,skill=광분공격,persistent,high,,persistent(무한턴 없음)
+X03313,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다",passive,공격시,,self,set_stats,hp=1;ap=+(공격 전 HP-1),this_attack,high,광분공격 설명,persistent(무한턴 없음)
+X03314,1,아군 아이템 착용 유닛 / 코인 확률 30% 증가한다,activated,아이템 착용,,all_allies,modify_coin,coin_probability=+30%,persistent,high,,persistent(무한턴 없음)
+X03318,1,"적군 전체 AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,persistent,high,,persistent(무한턴 없음)
+X03318,2,아군 LP 2 감소,activated,,,own_player,other,LP=-2,instant,high,LP는 Land Point,persistent(무한턴 없음)
+X03318,3,"아군 / 핸드에 ""모래늪"" 카드 생성",activated,,,ally_hand_all,create_card,card=모래늪;count=1,instant,high,,persistent(무한턴 없음)
+X03320,1,준비턴에 남은 빛 소울만큼 / 적군 전체 lv 에 무소울증가,other,준비턴,,all_enemies,modify_upkeep,upkeep=+남은 빛소울 수,persistent,medium,레벨에 부과되는 무소울 비용 증가로 해석,persistent(무한턴 없음)
+X03320,2,아군 전체 lv 에 무소울감소,other,준비턴,,all_allies,modify_upkeep,upkeep=-남은 빛소울 수,persistent,medium,레벨에 부과되는 무소울 비용 감소로 해석,persistent(무한턴 없음)
+X03323,1,아군 전체 유닛 각각의 HP / 수치가 각각의 AP가 된다,activated,,,all_allies,set_stats,ap=현재 HP,persistent,high,,persistent(무한턴 없음)
+X03325,1,턴의 일의자리수와 같은 / lv 의 적군 유닛 전체의 / 공방체 =1/=1/=1 이 된다,activated,적 유닛 레벨=턴 수 일의 자리 숫자,,all_enemies,set_stats,ap=1;dp=1;hp=1,persistent,high,,persistent(무한턴 없음)
+X03326,1,아군 1의 공방체 각각 으로 / 적군 1의 공방체 를 각각 / 감소시킨다,activated,,,enemy_field_unit_1,modify_stats,ap=-(아군1 AP);dp=-(아군1 DP);hp=-(아군1 HP),persistent,medium,,persistent(무한턴 없음)
+X03328,1,아군 소각장 아이템 2장 / 소각후,activated,,,ally_discard_pile,destroy,count=아이템 2장,instant,high,,persistent(무한턴 없음)
+X03328,2,아군 전체 유닛 / 방체+1,activated,,,all_allies,modify_stats,dp=+1;hp=+1,persistent,high,,persistent(무한턴 없음)
+X03328,3,코인확률 +15%,activated,,,all_allies,modify_coin,coin_probability=+15%,persistent,high,,persistent(무한턴 없음)
+X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemies,flip_symbol,stat=DP;symbol=-,persistent,medium,,persistent(무한턴 없음)
+X03329,2,체력에 / ▼ 기호를 부여한다,activated,,,all_enemies,flip_symbol,stat=HP;symbol=▼,persistent,high,,persistent(무한턴 없음)
+X03330,1,"적군 1,2 lv 유닛1을 아군 / 맨뒤로 이동",activated,적 유닛 레벨 1 또는 2,,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤,instant,medium,,persistent(무한턴 없음)
+X03330,2,이동후 공방체 +1,activated,위 이동 성공,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,persistent,high,,persistent(무한턴 없음)
+X03330,3,해당유닛 lv만큼 다음턴 / 아군무소을 감소 적군 증가,turn_start,,,other,generate_soul,own_neutral_soul=-(이동 유닛 레벨);enemy_neutral_soul=+(이동 유닛 레벨),instant,high,,persistent(무한턴 없음)
+X03331,1,적군 야수 능력 HP-3,activated,,,all_enemies,modify_stats,hp=-3;target_ability=야수,persistent,high,,persistent(무한턴 없음)
+X03331,2,그 외 적군 HP-1,activated,,,all_enemies,modify_stats,hp=-1;target_ability=야수 제외,persistent,high,,persistent(무한턴 없음)
+X03331,3,"남은 숲유솔 5개 이상이면 / 아군핸드 ""깊은함정"" 생성",activated,남은 숲유소울 ≥ 5,,ally_hand_all,create_card,card=깊은함정;count=1,instant,high,무소울 조건 없음,persistent(무한턴 없음)
+X03332,1,아군 1의 AP 와 적군1의 / HP를 교체한다,activated,,,other,swap_stats,ally1.ap<->enemy1.hp,persistent,high,,persistent(무한턴 없음)
+X03333,1,아군 전체 유닛 자신과 / 다른 능력의 유닛수만큼 / 각각 AP HP 증가한다,activated,,,all_allies,modify_stats,ap=+자신과 다른 능력의 아군 유닛 수;hp=+자신과 다른 능력의 아군 유닛 수,persistent,high,,persistent(무한턴 없음)
+X03343,1,아군 필드 유닛 전체 적군 / 과 일대일로 능력을 비교 / 후 다른능력인 경우 교체,activated,아군·적군 필드 유닛 일대일 대응,,other,other,ability_swap=능력이 서로 다를 때 교체,persistent,low,능력 종류 교환; 전용 operation 없음,persistent(무한턴 없음)
+X03347,1,아군필드유닛전체를 아군 / 핸드 왼쪽 유닛 부터 각각 / 이동,activated,,,ally_hand_all,move_card,targets=아군 필드 유닛 전체;destination=아군 핸드;order=왼쪽부터,instant,high,,persistent(무한턴 없음)
+X03347,2,이동된 필드 유닛 / 공 / 체 1씩 증가시킨다,activated,,,ally_hand_all,modify_stats,ap=+1;hp=+1,persistent,high,,persistent(무한턴 없음)
+X03348,1,적 필드 유닛 수만큼 적 필 / 드 유닛 전체 공방체를 각 / 각 감소시키고,activated,,,all_enemies,modify_stats,ap=-(적 필드 유닛 수);dp=-(적 필드 유닛 수);hp=-(적 필드 유닛 수),persistent,high,,persistent(무한턴 없음)
+X03348,2,마법 발동시 / 아군 백필드 지형수가 8이 / 상이면 LP를 1 감소시킨다,activated,아군 백필드 지형 수 ≥ 8,,own_player,other,LP=-1,instant,high,LP는 Land Point,persistent(무한턴 없음)
+X03351,1,아군무덤수 - 적군무덤수 / 만큼 아군 무덤맨위 소각후,activated,,,ally_discard_pile,destroy,count=아군 소각장 수-적군 소각장 수;order=맨 위부터,instant,medium,아군 소각장 수가 더 큰 경우,persistent(무한턴 없음)
+X03351,2,아군 전체 AP 증가한다,activated,,,all_allies,modify_stats,ap=+소각한 유닛 수,persistent,medium,증가량은 소각된 수와 연동되는 것으로 해석,persistent(무한턴 없음)
+X03354,1,자신의 유소울 보다 유지비 / 가 많거나 같은 적군유닛 / 행동불능,activated,적군 유닛 유지비 ≥ 아군 유소울 수,,all_enemies,apply_status,status=행동불능,persistent,medium,자신의 유소울의 기준 범위 불명확,persistent(무한턴 없음)
+X03356,1,준비턴에 남은 물 소울과 / 같은 레벨의 적군 행동불능,other,준비턴; 적군 유닛 레벨=남은 물소울,,all_enemies,apply_status,status=행동불능,persistent,high,,persistent(무한턴 없음)
+X03495,1,필드 전체 유닛의 합으로 / 아군 적군 전체 HP 감소.,activated,,,other,modify_stats,hp=-(아군·적군 필드 유닛 수 합);sides=아군·적군 필드 전체,persistent,medium,"양 진영 필드 유닛 수 합을 기준으로 아군·적군 전체 유닛의 HP를 감소시키는 것으로 잠정 분류. 각 유닛에 동일 수치를 적용하는지, HP 직접 데미지인지 확인 필요",persistent(무한턴 없음)
+X03496,1,"적군 특수기술 보유 유닛은 / AP -2, DP -2, HP-1 된다.",activated,특수기술 보유 적군 유닛,,all_enemies,modify_stats,ap=-2;dp=-2;hp=-1,persistent,high,,persistent(무한턴 없음)
+X03498,1,적 유닛 각자 HP로 다음 / 필드 유닛의 AP를 깎는다.,activated,,,next_enemy_field_unit,modify_stats,ap=-(앞선 적 유닛 자신의 HP),persistent,low,"각 적 유닛의 HP를 다음 필드 유닛 AP 감소량으로 사용하는 연쇄 효과로 잠정 해석. 다음 대상이 다음 적군 유닛인지, 진영을 넘어 다음 필드 유닛인지 미확정",persistent(무한턴 없음)
+X03499,1,아군 유닛의 코인이 뜬 수 / 로 적 전체 AP/DP/HP를 / 깎는다.,activated,,,all_enemies,modify_stats,ap/dp/hp=-(아군 필드 유닛의 표시 코인 수 합),persistent,medium,'아군 유닛의 코인이 뜬 수'를 감소량으로 기록. 코인이 뜬 횟수/표시 코인 수/코인이 발생한 유닛 수 중 어느 값인지 원문만으로 확정 불가,persistent(무한턴 없음)
+X03506,1,적군 핸드 1의 마법을 아군 / 핸드 1의 마법으로 효과와 / 일러만 복사한다.,activated,,,ally_hand_card_one,transform_card,copy_from=적군 핸드 마법1;copy=효과·일러;preserve=아군 핸드 마법1의 카드,persistent,medium,적군 핸드 1의 마법에서 효과와 일러만 아군 핸드 1의 마법에 복사. 복사 대상 카드의 이름·종류·비용 등 나머지 정보는 원래 카드 정보 유지로 기록,persistent(무한턴 없음)
+X03511,1,적군 장비 유닛은 자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석,persistent(무한턴 없음)
+X03513,1,"적핸드 첫번째 유닛의 이름 / 수와 같은 적군 유닛은 / ""어덜트베이비""로 교체",activated,적군 유닛 이름 글자 수=적군 핸드 유닛1 이름 글자 수,,all_enemies,transform_card,card=어덜트베이비,persistent,high,,persistent(무한턴 없음)
+X03515,1,상대 핸드의 특수기술을 / 보유한 유니트는 자폭공격 / 기술로 변경된다.,activated,적군 핸드의 특수기술 보유 유닛,,other,replace_skill,skill=자폭공격;target=적군 핸드의 특수기술 보유 유닛 전체,persistent,medium,허용 target에 적군 핸드 유닛 전체가 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체,persistent(무한턴 없음)
+X03517,1,아군 2의 레벨이 아군 / 전체의 AP가 된다.,activated,,,all_allies,set_stats,ap=아군 필드 유닛2의 레벨,persistent,high,,persistent(무한턴 없음)
+X03523,1,적군 마법 카드의 레벨로 / 모든 적군 유닛의 공/방/체 / 를 나눈다.,activated,,,all_enemies,modify_stats,ap=각 대상 AP/적군 필드 마법1 레벨;dp=각 대상 DP/적군 필드 마법1 레벨;hp=각 대상 HP/적군 필드 마법1 레벨,persistent,medium,각 적군 유닛의 AP/DP/HP를 적군 필드 마법 카드 레벨로 나눔. 기준 마법이 여러 장이면 공통 대상 선택 원칙에 따라 적 필드 앞쪽부터 첫 번째 마법을 기준으로 적용,persistent(무한턴 없음)
+X03524,1,적군 각자 자신의 레벨만큼 / 공/방을 각각 깎는다. / (최대 0까지),activated,,,all_enemies,modify_stats,"ap=max(0,각 대상 AP-각 대상 레벨);dp=max(0,각 대상 DP-각 대상 레벨)",persistent,high,,persistent(무한턴 없음)
+X03525,1,"적군 1,2 Lv 유닛은 자신의 / AP로 HP를 깎는다.",activated,적군 레벨 1 또는 2,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),persistent,medium,"'1,2 Lv'를 레벨 1 또는 2인 적군 유닛으로 해석",persistent(무한턴 없음)
+X03529,1,상대 핸드의 모든 유니트 / AP에 *를 부여한다.,activated,,,other,set_symbol,ap=*;target=적군 핸드 유닛 전체,persistent,medium,허용 target에 enemy_hand_all이 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체,persistent(무한턴 없음)
+X03532,1,"아군 적군 각각 비교하여 / 이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,other,transform_card,sides=아군·적군 필드 유닛;condition=비교 대상 유닛과 이름 글자 수 동일;card=순수한영혼,persistent,low,"아군·적군 유닛을 각각 비교해 이름 글자 수가 같은 유닛을 순수한영혼으로 교체하는 것으로 분류. 비교 짝을 같은 슬롯끼리 볼지, 양 진영 전체에서 같은 이름 수를 찾을지 원문만으로 미확정",persistent(무한턴 없음)
+X03535,1,"킬수가 있는 적 유닛 1의 / 킬수가 적 1, 2, 3의 / -DP가 된다.",activated,킬 수가 있는 적군 유닛1,,all_enemies,set_stats,kill=-(적군 유닛1·2·3의 DP),persistent,low,"킬 수가 있는 적군 유닛1의 킬 수를 적군 유닛1·2·3의 DP에 연결하는 효과로 분류. 세 DP를 합산하는지, 각각 별도 대응하는지, 결과를 킬 수에 설정하는지 산식 해석이 미확정",persistent(무한턴 없음)
+X03541,1,적 마법 1의 이름수만큼 / 아군 1 AP/HP 증가,activated,,,ally_field_unit_1,modify_stats,ap=+(적 필드 마법1 이름 글자 수);hp=+(적 필드 마법1 이름 글자 수),persistent,high,,persistent(무한턴 없음)
+X03559,1,HP가 AP보다 높은 적 필드 / 유닛은 AP = 0 이 된다.,activated,적군 필드 유닛 HP>AP,,all_enemies,set_stats,ap=0;condition=HP>AP,persistent,high,,persistent(무한턴 없음)
+X06301,1,아군 핸드 / 필드에 60 포인트 이 / 상의 무속성 카드가 없으면 발동. / 적 핸드 최고 덱포인트 마법 또는 / 인첸트를 1 소각하고 실패시,activated,아군 핸드/필드에 덱포인트 60 이상 무속성 카드 없음,,enemy_hand_unit_one,destroy,target=적 핸드 최고 덱포인트 마법 또는 인챈트 1,instant,medium,최고 덱포인트 동률 선택 기준 미상,permanent(영구 없음)
+X06301,2," 아군 / 백필드 에카마엘 종족 지형 2 이 / 상이면, 무소울을 1 생성하는 에 / 카마엘 종족 지형 1의 생성 무소 / 울을 2로 변경한다.",activated,앞선 효과 실패; 아군 백필드 에카마엘 종족 지형≥2,,own_player,modify_upkeep,terrain=에카마엘 지형1;generated_no_soul=1→2,permanent,medium,생성 무소울을 1에서 2로 변경,permanent(영구 없음)
+X06384,1,"아군 필드 HP 2이하인 골렘 종족 / 유닛 1,2의 HP를 적 필드 유닛수 / 와 적 필드 마법 전체의 레벨 합 / 을 더한",activated,,,ally_field_unit_1,set_stats,"hp=max(1,적 필드 유닛 수+적 필드 마법 레벨 합);targets=아군 필드 HP≤2 골렘 유닛1,2",permanent,high,,permanent(영구 없음)
+X06384,2, 수치(최소1)만큼으로 영 / 구히 변경한 후 아군 핸드 스페셜 / 등급인 골렘 종족 마법 카드 전체 / 의 시점을 공방턴으로 변경한다.,activated,,,ally_hand_all,other,timing=공격턴/방어턴;filter=아군 핸드 스페셜 등급 골렘 종족 마법 전체,instant,medium,마법 카드의 발동 시점을 공방턴으로 변경하는 규칙 효과,permanent(영구 없음)
+X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여전사,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.,코인계 other
+X07005,2,커리안 → 초보여전사 : HP+1,passive,상성유닛=커리안,,other,modify_stats,hp=+1,while_on_field,medium,방향성 상성. 대상은 초보여전사.,코인계 other
+X07005,3,AC-1,passive,상성유닛=커리안,,other,other,AC=-1,while_on_field,low,방향성 상성의 AC 표기. AC의 엔진 의미가 미확정.,코인계 other
+X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대 공격시,,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격.,코인계 other
+X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,키레 → 브로큰노움N 방향성 상성. 효과 대상은 브로큰노움N.,코인계 other
+X07006,3,HC+1,passive,상성유닛=브로큰노움N,,other,other,HC=+1,while_on_field,low,키레 → 브로큰노움N 방향성 상성. HC 표기의 엔진 의미는 미확정.,코인계 other
+X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,키레 → 브로큰노움N 방향성 상성.,코인계 other
+X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,브로큰노움N → 키레 방향성 상성. 효과 대상은 키레.,코인계 other
+X07006,6,C+1,passive,상성유닛=키레,,self,other,C=+1,while_on_field,low,브로큰노움N → 키레 방향성 상성. C 표기의 엔진 의미는 미확정.,코인계 other
+X07041,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지",on_attack,AP≥1,,opponent,add_bonus_damage,damage=아군 필드 동일 능력 유닛 수,this_attack,medium,연합공격. 자신을 포함하는지 등 대상 수 산정의 세부 기준은 원문에 추가 설명 없음.,코인계 other
+X07041,2,헬라이언 → 카오틱비스트N : AP/HP+2,passive,상성유닛=카오틱비스트N,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,헬라이언이 카오틱비스트N에게 주는 방향성 상성.,코인계 other
+X07041,3,AC+1,passive,상성유닛=카오틱비스트N,,other,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.,코인계 other
+X07055,1,"바다의예언자 → 그레이엄 : DP+1, HP+2",passive,상성유닛=그레이엄,,other,modify_stats,dp=+1;hp=+2,while_on_field,medium,바다의예언자가 그레이엄에게 주는 방향성 상성.,코인계 other
+X07055,2,AC-1,passive,상성유닛=그레이엄,,other,other,AC=-1,while_on_field,low,AC의 엔진 의미 미확정.,코인계 other
+X07063,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP≥1,,self,set_attack_power,attack_power=(자신 AP-1)*2,this_attack,medium,연속공격. AP 1 감소 후 남은 AP를 2배해 공격하는 산식.,코인계 other
+X07063,2,블루워리어 → 미지의검사 : AP/HP+2,passive,상성유닛=미지의검사,,other,modify_stats,ap=+2;hp=+2,while_on_field,medium,블루워리어가 미지의검사에게 주는 방향성 상성.,코인계 other
+X07063,3,AC+1,passive,상성유닛=미지의검사,,other,other,AC=+1,while_on_field,low,AC의 엔진 의미 미확정.,코인계 other
+X07198,1,"적 1파괴시, 적 필드 야수 유닛 전체 AP/DP=*0",on_kill,적 1 파괴시; 대상은 적 필드 야수 유닛,,all_enemies,set_symbol,ap=*0;dp=*0,permanent,low,"야수지배; *=0 기호 해석 및 수치 고정 방식은 미확정, 원문 표현 보존",permanent(영구 없음)
+X07237,1,AP+2,passive,,,opponent,modify_stats,ap=+2,while_on_field,medium,반 → 불사의에브릭,코인계 other
+X07237,2,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,반 → 불사의에브릭,코인계 other
+X07237,3,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,AC 의미 미확정,코인계 other
+X07237,4,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,불사의에브릭 → 반,코인계 other
+X07237,5,HC-2,passive,,,self,other,HC=-2,while_on_field,low,HC 의미 미확정,코인계 other
+X07262,1,AC+1,passive,,,opponent,other,AC=+1,while_on_field,low,워치메이드 → 메탈파이터; AC 의미 미확정,코인계 other
+X07262,2,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,워치메이드 → 메탈파이터,코인계 other
+X07262,3,AP+1,passive,,,self,modify_stats,ap=+1,while_on_field,medium,메탈파이터 → 워치메이드,코인계 other
+X07370,1,HC-2,passive,상성: 본드래곤 → 미니본드래곤,,other,other,HC=-2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존,코인계 other
+X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격; 자신의 AP 증가,코인계 other
+X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,,코인계 other
+X07384,3,"C+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존,코인계 other
+X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성: 태양신의전령N → 의문의기사단N,,other,modify_stats,ap=+2,while_on_field,medium,,코인계 other
+X07384,5,C+1.,passive,상성: 태양신의전령N → 의문의기사단N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존,코인계 other
+X07386,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,DP 감소량은 원문에 수치 없음,코인계 other
+X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성: 수정유니콘 → 장학생안젤라,,other,modify_stats,ap=+1;hp=+2,while_on_field,medium,,코인계 other
+X07386,3,"AC+1,",passive,상성: 수정유니콘 → 장학생안젤라,,other,other,AC=+1,while_on_field,low,AC 의미 미확정,코인계 other
+X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성: 장학생안젤라 → 수정유니콘,,other,modify_stats,hp=+3,while_on_field,medium,,코인계 other
+X07386,5,-10%.,passive,상성: 장학생안젤라 → 수정유니콘,,other,other,-10%,while_on_field,low,백분율 종류·대상 미확정,코인계 other
+X07416,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압,코인계 other
+X07416,2,"타이푼비스트 → 바다의주인S : HC +1,",passive,상성: 타이푼비스트 → 바다의주인S,,other,other,HC=+1,while_on_field,low,HC 의미·대상 미확정; 별도 보존,코인계 other
+X07416,3,", AP/HP +1.",passive,상성: 타이푼비스트 → 바다의주인S,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,,코인계 other
+X07416,4,"바다의주인S → 타이푼비스트 : HC +1,",passive,상성: 바다의주인S → 타이푼비스트,,other,other,HC=+1,while_on_field,low,HC 의미·대상 미확정; 별도 보존,코인계 other
+X07416,5,", AP +1",passive,상성: 바다의주인S → 타이푼비스트,,other,modify_stats,ap=+1,while_on_field,medium,,코인계 other
+X07430,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07433,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07435,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07437,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07439,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07442,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07444,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정,persistent(무한턴 없음)
+X07461,1,"자신 파괴시, 아군 남은 무소울 만큼의 유지턴을 지니는 하급 행운상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 행운상태;duration=아군 남은 무소울 수,persistent,medium,동적 지속기간,persistent(무한턴 없음)
+X07462,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 강화상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 강화상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간,persistent(무한턴 없음)
+X07463,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 저주상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=하급 저주상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간,persistent(무한턴 없음)
+X07464,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 질식상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=질식상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,5소울 이상은 지연 적용 예외,persistent(무한턴 없음)
+X07477,1,"여름의마왕 → 해변의마왕 HC-1,",passive,상성: 여름의마왕 → 해변의마왕,,other,other,HC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07477,2,", AP/HP+1,",passive,상성: 여름의마왕 → 해변의마왕,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07477,3,"해변의마왕 → 여름의마왕 HC-1,",passive,상성: 해변의마왕 → 여름의마왕,,other,other,HC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07477,4,", AP/HP+1.",passive,상성: 해변의마왕 → 여름의마왕,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07477,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음,코인계 other
+X07478,1,"여름의메이 → 해변의메이 DC-1,",passive,상성: 여름의메이 → 해변의메이,,other,other,DC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07478,2,", AP/HP+1,",passive,상성: 여름의메이 → 해변의메이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07478,3,"해변의메이 → 여름의메이 DC-1,",passive,상성: 해변의메이 → 여름의메이,,other,other,DC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07478,4,", AP/HP+1.",passive,상성: 해변의메이 → 여름의메이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07478,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음,코인계 other
+X07479,1,"여름의기사 → 해변의기사 HC+2,",passive,상성: 여름의기사 → 해변의기사,,other,other,HC=+2,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07479,2,", HP+1,",passive,상성: 여름의기사 → 해변의기사,,other,modify_stats,hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07479,3,"해변의기사 → 여름의기사 AC+1,",passive,상성: 해변의기사 → 여름의기사,,other,other,AC=+1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07479,4,", AP/HP+1.",passive,상성: 해변의기사 → 여름의기사,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07479,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음,코인계 other
+X07480,1,"여름의유이 → 해변의유이 HC+2,",passive,상성: 여름의유이 → 해변의유이,,other,other,HC=+2,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07480,2,", HP+1,",passive,상성: 여름의유이 → 해변의유이,,other,modify_stats,hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07480,3,"해변의유이 → 여름의유이 HC+1,",passive,상성: 해변의유이 → 여름의유이,,other,other,HC=+1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07480,4,", AP/HP+1.",passive,상성: 해변의유이 → 여름의유이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존,코인계 other
+X07480,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음,코인계 other
+X07594,1,"방어시, 자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소.",on_defend,,,self,reduce_damage_taken,damage=자신 제외 동일 소속 아군 필드 유닛 수만큼 감소,this_attack,medium,동일 소속의 필드 유닛 수를 기준으로 계산,코인계 other
+X07594,2,팰러딘S -> 창명의기사 : HP+1.,passive,상성 팰러딘S → 창명의기사,,self,modify_stats,hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정,코인계 other
+X07594,3,"AC+1,",passive,상성 창명의기사 → 팰러딘S,,self,other,AC=+1,this_attack,low,AC 의미 미확정; 사용자 확정에 따라 독립 보존,코인계 other
+X07594,4,DP+1.,passive,상성 창명의기사 → 팰러딘S,,self,modify_stats,dp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정,코인계 other
+X07595,1,"AP1이상으로 공격시, 적군 DP만큼 자신 HP증가.",on_attack,AP ≥ 1,,self,modify_stats,hp=+상대 DP,this_attack,medium,흡수량은 공격 대상의 DP,코인계 other
+X07595,2,"샤이닝호크 → 블레이드호크N : AP+2, HP+3,",passive,상성 샤이닝호크 → 블레이드호크N,,self,modify_stats,ap=+2;hp=+3,this_attack,low,상성 효과의 정확한 적용 시점 미확정,코인계 other
+X07595,3,DC-1.,passive,상성 샤이닝호크 → 블레이드호크N,,self,other,DC=-1,this_attack,low,DC 의미 미확정; 사용자 확정에 따라 독립 보존,코인계 other
+X07681,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,자신의 AP 자체 증가. pilot X00037과 동일한 해석.,코인계 other
+X07681,2,DC-2,passive,,,self,other,DC=-2,n_turns:1,low,상성 부가효과. DC의 엔진 의미·적용 시점 미확정.,코인계 other
+X07681,3,HP+2,passive,,,self,modify_stats,hp=+2,n_turns:1,medium,상성 부가효과.,코인계 other
+X07685,1,자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 소속 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.,코인계 other
+X07685,2,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 엔진 의미 미확정.,코인계 other
+X07685,3,AP+1,passive,,,self,modify_stats,ap=+1,n_turns:1,medium,상성 부가효과.,코인계 other
+X07685,4,HP+2,passive,,,self,modify_stats,hp=+2,n_turns:1,medium,상성 부가효과.,코인계 other
+X07692,1,자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소,on_damaged,,,self,reduce_damage_taken,아군 필드의 같은 종족 유닛 수(자신 제외),this_attack,medium,필드 유닛은 아군 필드로 해석.,코인계 other
+X07692,2,스타시커A -> 메니암 : HP+1,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,스타시커A → 메니암 상성효과.,코인계 other
+X07692,3,AC+1,passive,,,self,other,AC=+1,n_turns:1,low,상성효과 AC의 의미 미확정.,코인계 other
+X07692,4,HP+1.,passive,,,self,modify_stats,hp=+1,n_turns:1,medium,메니암 → 스타시커A 상성효과.,코인계 other
+X07704,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호 변환,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전. 실제 적용 가능 기호는 복합 규칙.,코인계 other
+X07704,2,포저포쉬 → 포저넬메 : AP+2,passive,상성: 포저포쉬 → 포저넬메,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07704,3,HC+2,passive,상성: 포저포쉬 → 포저넬메,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.,코인계 other
+X07704,4,포저넬메 → 포저포쉬 : AP+2,passive,상성: 포저넬메 → 포저포쉬,,self,modify_stats,ap=+2,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07704,5,"포저넬메 → 포저포쉬 : AP+2, HC+2",passive,상성: 포저넬메 → 포저포쉬,,self,other,HC=+2,n_turns:1,low,HC 엔진 의미 미확정.,코인계 other
+X07711,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전. 실제 적용 가능 기호는 복합 규칙.,코인계 other
+X07711,2,바니트 → 더드나베인 : HP+1,passive,상성: 바니트 → 더드나베인,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07711,3,C+1,passive,상성: 바니트 → 더드나베인,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.,코인계 other
+X07711,4,더드나베인 → 바니트 : HP+1,passive,상성: 더드나베인 → 바니트,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07711,5,"더드나베인 → 바니트 : HP+1, C+1",passive,상성: 더드나베인 → 바니트,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.,코인계 other
+X07717,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어 중 피격,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,피격으로 감소한 HP만큼 AP 증가.,코인계 other
+X07717,2,루나틱보어 → 라이케 : HP+1,passive,상성: 루나틱보어 → 라이케,,self,modify_stats,hp=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07717,3,AC-4,passive,상성: 루나틱보어 → 라이케,,self,other,AC=-4,n_turns:1,low,AC 엔진 의미 미확정.,코인계 other
+X07717,4,"라이케 → 루나틱보어 : AP,DP,HP+1",passive,상성: 라이케 → 루나틱보어,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07722,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,자신 파괴 시 다음 아군 필드 유닛에게 적용.,코인계 other
+X07722,2,카핀허가무 → 카핀탈리스만 : AP+1,passive,상성: 카핀허가무 → 카핀탈리스만,,self,modify_stats,ap=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07722,3,C+1,passive,상성: 카핀허가무 → 카핀탈리스만,,self,other,C=+1,n_turns:1,low,C 엔진 의미 미확정.,코인계 other
+X07722,4,카핀탈리스만 → 카핀허가무 : AP+1,passive,상성: 카핀탈리스만 → 카핀허가무,,self,modify_stats,ap=+1,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07722,5,AC+2,passive,상성: 카핀탈리스만 → 카핀허가무,,self,other,AC=+2,n_turns:1,low,AC 엔진 의미 미확정.,코인계 other
+X07742,1,갑판원A -> 해적단원A : AC+1,passive,상성: 갑판원A → 해적단원A,,self,other,AC=+1,n_turns:1,low,AC 의미와 계산 방식 미확정. 사용자 확정 규칙에 따라 원문 표기 보존.,코인계 other
+X07742,2,"해적단원A -> 갑판원A : AP+1, HP+2",passive,상성: 해적단원A → 갑판원A,,self,modify_stats,ap=+1;hp=+2,n_turns:1,medium,방향성 상성 효과.,코인계 other
+X07773,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,자신 속성 2소울;반복 사용시 무소울 비용 +1,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. 반복 사용마다 무소울 비용이 1씩 증가.,코인계 other
+X07773,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,3소울,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.,코인계 other
+X07773,3,"머메프린세스 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=머메프린세스,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.,코인계 other
+X07773,4,C+1,passive,상성카드=머메프린세스,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.,코인계 other
+X07773,5,"허밍세이렌 → 머메프린세스 : AP/HP+2, 코인확률+10%",passive,상성카드=허밍세이렌,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.,코인계 other
+X07773,6,코인확률+10%,passive,상성카드=허밍세이렌,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.,코인계 other
+X07773,7,"엔젤머메이드 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=엔젤머메이드,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.,코인계 other
+X07773,8,엔젤머메이드 → 허밍세이렌,passive,상성카드=엔젤머메이드,,self,other,C=+1,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.,코인계 other
+X07773,9,"허무의반지 장착시 : AP+3, C+1",passive,아이템 장착=허무의반지,,equipped_unit,modify_stats,ap=+3,while_equipped,medium,아이템 장착 중 능력치 효과.,코인계 other
+X07773,10,허무의반지 장착시,passive,아이템 장착=허무의반지,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.,코인계 other
+X07773,11,"인어의보석 장착시 : AP/HP+1, C+1",passive,아이템 장착=인어의보석,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.,코인계 other
+X07773,12,인어의보석 장착시,passive,아이템 장착=인어의보석,,equipped_unit,other,C=+1,while_equipped,low,장착 아이템 부가 수치.,코인계 other
+X07776,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,●● + ●,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,섀도우펌핑. ●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존. 연속 사용 시 발동비용 1소울 증가. ● 확인 필요.,코인계 other
+X07776,2,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,●,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.,코인계 other
+X07776,3,자신 소멸,activated,숲소울 생성 후,,self,destroy,self,instant,medium,섀도우오라 후속 동작.,코인계 other
+X07776,4,"포레스트노움 → 하쉬롯트 : HP+3, AC+2",passive,상성카드=포레스트노움,,self,modify_stats,hp=+3,while_on_field,medium,상성효과.,코인계 other
+X07776,5,AC+2,passive,상성카드=포레스트노움,,self,other,AC=+2,while_on_field,low,AC/DC/HC/C 미확정 약어는 원문값 보존.,코인계 other
+X07776,6,"하쉬롯트 → 포레스트노움 : AP/DP/HP+1, 코인확률+10%",passive,상성카드=하쉬롯트,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,상성효과.,코인계 other
+X07776,7,하쉬롯트 → 포레스트노움,passive,상성카드=하쉬롯트,,self,modify_coin,coin_probability=+10%,while_on_field,medium,AC/DC/HC/C 미확정 약어는 원문값 보존.,코인계 other
+X07776,8,"드루이드헬퍼 → 하쉬롯트 : AP+1, HP+3",passive,상성카드=드루이드헬퍼,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,상성효과.,코인계 other
+X07776,9,"재생의창 장착시 : HP+3, 코인확률+10%",passive,아이템 장착=재생의창,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.,코인계 other
+X07776,10,재생의창 장착시,passive,아이템 장착=재생의창,,equipped_unit,modify_coin,coin_probability=+10%,while_equipped,medium,장착 아이템 부가 수치.,코인계 other
+X07776,11,"마지막잎새 장착시 : HP+3, AC+2",passive,아이템 장착=마지막잎새,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.,코인계 other
+X07776,12,마지막잎새 장착시,passive,아이템 장착=마지막잎새,,equipped_unit,other,AC=+2,while_equipped,low,장착 아이템 부가 수치.,코인계 other
+X07977,1,아군 적군 빈공간 제외 핸드카드 1은 NCS소울로 변경된 개미핥기 카드로 변경된다,on_destroy,아군 또는 적군 핸드에 빈 공간이 아닌 카드 존재,,other,transform_card,card=개미핥기; soul=NCS,instant,low,번식능력. 아군/적군 어느 쪽의 핸드 카드를 선택하는지 원문 표현만으로 확정하기 어려워 양쪽 후보 범위를 note에 보존.,코인계 other
+X07977,2,앤트이터킹 -> 개미핥기 : C+2,passive,상성 방향=앤트이터킹 → 개미핥기,,self,other,C=+2,while_on_field,low,C 약어 의미 미확정. 사용자 지시에 따라 별도 other 행으로 원문 수치 보존.,코인계 other
+X07977,3,코인확률+10%,passive,상성 방향=앤트이터킹 → 개미핥기,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과.,코인계 other
+X07977,4,"개미핥기 -> 앤트이터킹 : AP/HP+2, DP+1",passive,상성 방향=개미핥기 → 앤트이터킹,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,상성효과.,코인계 other
+X07988,1,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,,self,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,Turn의 1의 자리수 산식은 원문 표현 그대로 보존.,코인계 other
+X07988,2,AC+1,passive,,,other,other,AC=+1,while_on_field,low,AC 의미 미확정. 상성 대상은 워치메이드.,코인계 other
+X07988,3,HP+1,passive,,,other,modify_stats,hp=+1,while_on_field,medium,상성 대상은 지정 카드명으로 결정되며 고정 필드 슬롯이 아님.,코인계 other
+X07988,4,AP+1,passive,,,other,modify_stats,ap=+1,while_on_field,medium,상성 대상은 지정 카드명으로 결정되며 고정 필드 슬롯이 아님.,코인계 other
+X08181,1,"타임어택 : AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다.",on_attack,AP ≥ 1,,opponent,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,Turn의 1의 자리수 계산 단위 미확정,permanent(영구 없음)
+X08181,2,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,,,self,apply_status,status=드로우카드,n_turns:1,high,,permanent(영구 없음)
+X08181,3,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,아군 덱 1장 이상,,own_player,move_card,count=1;from=아군 덱 맨 위;to=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08181,4,해당 유닛의 능력을 매혹능력로 변경한다,activated,,,self,replace_skill,skill=매혹능력,permanent,high,섀도우스킬 ○○ 비용,permanent(영구 없음)
+X08181,5,자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,,,ally_hand_unit_one,transform_card,replace_with=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술,permanent(영구 없음)
+X08182,1,"석화공격 : AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,,permanent(영구 없음)
+X08182,2,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,,,self,apply_status,status=드로우카드,n_turns:1,high,,permanent(영구 없음)
+X08182,3,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,아군 덱 1장 이상,,own_player,move_card,count=1;from=아군 덱 맨 위;to=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08182,4,해당 유닛의 능력을 매혹능력로 변경한다,activated,,,self,replace_skill,skill=매혹능력,permanent,high,섀도우스킬 ○○ 비용,permanent(영구 없음)
+X08182,5,자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,,,ally_hand_unit_one,transform_card,replace_with=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술,permanent(영구 없음)
+X08183,1,"매료공격 : 공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0.",on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,,permanent(영구 없음)
+X08183,2,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,,,self,apply_status,status=드로우카드,n_turns:1,high,,permanent(영구 없음)
+X08183,3,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,아군 덱 1장 이상,,own_player,move_card,count=1;from=아군 덱 맨 위;to=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08183,4,해당 유닛의 능력을 매혹능력로 변경한다,activated,,,self,replace_skill,skill=매혹능력,permanent,high,섀도우스킬 ○○ 비용,permanent(영구 없음)
+X08183,5,자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,,,ally_hand_unit_one,transform_card,replace_with=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술,permanent(영구 없음)
+X08191,1,강한공포 : 자신보다 낮거나 같은 레벨을 공격시 AP+2.,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,high,,permanent(영구 없음)
+X08191,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08191,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08191,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08192,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,this_attack,medium,DP에 막힐 시 효과 무효,permanent(영구 없음)
+X08192,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08192,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08192,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08193,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,,permanent(영구 없음)
+X08193,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,,permanent(영구 없음)
+X08193,3,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08193,4,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08193,5,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08194,1,"중급중독공격 : AP 1 이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,,permanent(영구 없음)
+X08194,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08194,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08194,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08195,1,"강철화 : AP 2 이상으로 공격시, 자신의 AP-2, DP+1 HP+1 한다.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,,permanent(영구 없음)
+X08195,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08195,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08195,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08196,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,AP+자신DP,this_attack,high,,permanent(영구 없음)
+X08196,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08196,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08196,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08197,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,,permanent(영구 없음)
+X08197,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,,,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태,permanent(영구 없음)
+X08197,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,,,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요,permanent(영구 없음)
+X08197,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,,2무소울,self,grant_skill,skill=기선제압;type=방어기술,permanent,medium,섀도우스킬 ○○ 비용; 기존 공격기술 유지,permanent(영구 없음)
+X08212,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08212,2,"아군백필드 암흑 지형 수가 홀수이면 사신홀수베기,",activated,암흑속성 히어로 레벨 ≥ 16,3카운터,ally_empty_slot,create_card,card=사신홀수베기;count=1,instant,medium,홀수 지형 분기,permanent(영구 없음)
+X08212,3,짝수이면 사신짝수베기를 아군 필드 빈공간 1에 소환.,activated,암흑속성 히어로 레벨 ≥ 16; 암흑 지형 수 짝수,3카운터,ally_empty_slot,create_card,card=사신짝수베기;count=1,instant,medium,짝수 지형 분기,permanent(영구 없음)
+X08212,4,아군 적군 홀수레벨 유닛에게 HP-레벨 만큼 HP 데미지.,on_summon,사신홀수베기 소환; 홀수 레벨,,all_allies,deal_damage,hp_damage=대상 레벨,instant,medium,아군 홀수 레벨,permanent(영구 없음)
+X08212,5,적군 홀수레벨 유닛에게 HP-레벨 만큼 HP 데미지.,on_summon,사신홀수베기 소환; 홀수 레벨,,all_enemies,deal_damage,hp_damage=대상 레벨,instant,medium,적군 홀수 레벨,permanent(영구 없음)
+X08212,6,아군 적군 짝수레벨 유닛에게 레벨만큼의 HP 데미지.,on_summon,사신짝수베기 소환; 짝수 레벨,,all_allies,deal_damage,hp_damage=대상 레벨,instant,medium,아군 짝수 레벨,permanent(영구 없음)
+X08212,7,적군 짝수레벨 유닛에게 레벨만큼의 HP 데미지.,on_summon,사신짝수베기 소환; 짝수 레벨,,all_enemies,deal_damage,hp_damage=대상 레벨,instant,medium,적군 짝수 레벨,permanent(영구 없음)
+X08213,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08213,2,"아군 생성 유소울이 모두 불이면 파이어볼,",activated,불속성 히어로 레벨 ≥ 16; 생성 유소울 모두 불,3카운터,ally_empty_slot,create_card,card=파이어볼;count=1,instant,medium,생성 유소울 속성 조건,permanent(영구 없음)
+X08213,3,없거나 2종류 이상일 경우 더블파이어를 아군 필드 빈공간 1에 소환.,activated,불속성 히어로 레벨 ≥ 16; 생성 유소울 없음 또는 2종류 이상,3카운터,ally_empty_slot,create_card,card=더블파이어;count=1,instant,medium,생성 유소울 조건,permanent(영구 없음)
+X08213,4,적군 필드 유닛 1,on_summon,파이어볼 소환,,enemy_field_unit_1,deal_damage,hp_damage=2,instant,high,,permanent(영구 없음)
+X08213,5,"2,",on_summon,파이어볼 소환,,enemy_field_unit_2,deal_damage,hp_damage=2,instant,high,,permanent(영구 없음)
+X08213,6,3에게 HP 2 데미지.,on_summon,파이어볼 소환,,enemy_field_unit_3,deal_damage,hp_damage=2,instant,high,,permanent(영구 없음)
+X08213,7,"적군 필드 유닛 1,2에게 HP 3 데미지.",on_summon,더블파이어 소환,,enemy_field_unit_1,deal_damage,hp_damage=3,instant,high,,permanent(영구 없음)
+X08213,8,2에게 HP 3 데미지.,on_summon,더블파이어 소환,,enemy_field_unit_2,deal_damage,hp_damage=3,instant,high,,permanent(영구 없음)
+X08214,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08214,2,"아군 백필드 물의근원지 수의 절반(올림) 만큼 아군 필드 유닛 1의 DP를 증가시키고,",activated,물속성 히어로 레벨 ≥ 16,3카운터,ally_field_unit_1,modify_stats,"dp=+(물의근원지 수/2, 올림)",n_turns:1,medium,수량 산식,permanent(영구 없음)
+X08214,3,프로즌커터를 아군 필드 빈공간 1에 소환한다.,activated,물속성 히어로 레벨 ≥ 16,3카운터,ally_empty_slot,create_card,card=프로즌커터;count=1,instant,high,,permanent(영구 없음)
+X08214,4,"아군 필드 유닛 1의 DP는 0이 되고,",on_summon,프로즌커터 소환,,ally_field_unit_1,set_stats,dp=0,n_turns:1,high,,permanent(영구 없음)
+X08214,5,적 필드 유닛 1,on_summon,프로즌커터 소환,,enemy_field_unit_1,modify_stats,ap=-(감소된 DP);hp=-(감소된 DP),n_turns:1,medium,감소된 DP만큼 감소,permanent(영구 없음)
+X08214,6,2의 AP/HP가 감소한다.,on_summon,프로즌커터 소환,,enemy_field_unit_2,modify_stats,ap=-(감소된 DP);hp=-(감소된 DP),n_turns:1,medium,감소된 DP만큼 감소,permanent(영구 없음)
+X08215,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08215,2,"사용시, 아군 핸드 카드 1을 소각하고,",activated,숲속성 히어로 레벨 ≥ 16,3카운터,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,,permanent(영구 없음)
+X08215,3,4레벨 이하(지형포함) : 1장.,activated,소각 카드 레벨 ≤ 4; 지형 포함,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=1,instant,high,,permanent(영구 없음)
+X08215,4,5~7레벨 : 2장.,activated,소각 카드 레벨 5~7,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=2,instant,high,,permanent(영구 없음)
+X08215,5,8레벨 이상 : 3장.,activated,소각 카드 레벨 ≥ 8,3카운터,ally_empty_slot,create_card,card=비스트그루핑;count=3,instant,high,,permanent(영구 없음)
+X08215,6,적 맨 뒤 유닛에게 아군 적군 핸드 빈공간 수 만큼 HP 데미지.,on_summon,비스트그루핑 소환,,last_enemy_field_unit,deal_damage,hp_damage=아군+적군 핸드 빈공간 수,instant,medium,맨 뒤 유닛,permanent(영구 없음)
+X08216,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08216,2,"사용시, 아군 핸드 카드 1을 소각하고,",activated,금속속성 히어로 레벨 ≥ 16,3카운터,ally_hand_card_one,discard_card,count=1;from=아군 핸드,instant,high,,permanent(영구 없음)
+X08216,3,지형 : 소드맨 1장.,activated,소각 카드 종류=지형,3카운터,ally_empty_slot,create_card,card=소드맨;count=1,instant,high,,permanent(영구 없음)
+X08216,4,유닛/마법 : 소드맨 2장.,activated,소각 카드 종류=유닛 또는 마법,3카운터,ally_empty_slot,create_card,card=소드맨;count=2,instant,high,,permanent(영구 없음)
+X08216,5,"아이템/인첸트 : 소드맨 1장,",activated,소각 카드 종류=아이템 또는 인첸트,3카운터,ally_empty_slot,create_card,card=소드맨;count=1,instant,high,,permanent(영구 없음)
+X08216,6,포위공격 1장.,activated,소각 카드 종류=아이템 또는 인첸트,3카운터,ally_empty_slot,create_card,card=포위공격;count=1,instant,high,,permanent(영구 없음)
+X08216,7,"아군 유닛이 4개면, 적군 필드 유닛 1 파괴.",on_summon,포위공격 소환; 아군 유닛 수=4,,enemy_field_unit_1,destroy,,instant,high,,permanent(영구 없음)
+X08218,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08218,2,"아군 핸드 카드 수가 많으면 천상의힘부여 1장,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 > 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=천상의힘부여;count=1,instant,high,,permanent(영구 없음)
+X08218,3,"아군 핸드 빈공간 수가 많으면 홀리힐 1장,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 빈공간 수 > 핸드 카드 수,3카운터,ally_empty_slot,create_card,card=홀리힐;count=1,instant,high,,permanent(영구 없음)
+X08218,4,"같으면 천상의힘부여,",activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 = 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=천상의힘부여;count=1,instant,high,,permanent(영구 없음)
+X08218,5,홀리힐을 각각 1장씩 아군 필드 빈공간에 소환한다.,activated,빛속성 히어로 레벨 ≥ 16; 핸드 카드 수 = 핸드 빈공간 수,3카운터,ally_empty_slot,create_card,card=홀리힐;count=1,instant,high,,permanent(영구 없음)
+X08218,6,"아군 유닛 1의 AP +3,",on_summon,천상의힘부여 소환,,ally_field_unit_1,modify_stats,ap=+3,n_turns:1,high,,permanent(영구 없음)
+X08218,7,적군 유닛 1의 AP -3.,on_summon,천상의힘부여 소환,,enemy_field_unit_1,modify_stats,ap=-3,n_turns:1,high,,permanent(영구 없음)
+X08218,8,아군 유닛 1의 HP +4.,on_summon,홀리힐 소환,,ally_field_unit_1,modify_stats,hp=+4,n_turns:1,high,,permanent(영구 없음)
+X08219,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08219,2,"사용시,아군 암흑소울이 1만큼 증가하고,",activated,암흑속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=암흑;count=1,instant,high,,permanent(영구 없음)
+X08219,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,암흑속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상인 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08220,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08220,2,"사용시,아군 불소울이 1만큼 증가하고,",activated,불속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=불;count=1,instant,high,,permanent(영구 없음)
+X08220,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,불속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상인 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08221,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08221,2,"사용시,아군 물소울이 1만큼 증가하고,",activated,물속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=물;count=1,instant,high,,permanent(영구 없음)
+X08221,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,물속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08222,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08222,2,"사용시,아군 숲소울이 1만큼 증가하고,",activated,숲속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=숲;count=1,instant,high,,permanent(영구 없음)
+X08222,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,숲속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08223,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08223,2,"사용시,아군 금속소울이 1만큼 증가하고,",activated,금속속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=금속;count=1,instant,high,,permanent(영구 없음)
+X08223,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,금속속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08224,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08224,2,"사용시,아군 대지소울이 1만큼 증가하고,",activated,대지속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=대지;count=1,instant,high,,permanent(영구 없음)
+X08224,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,대지속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08225,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08225,2,"사용시,아군 빛소울이 1만큼 증가하고,",activated,빛속성 히어로 레벨 ≥ 6,1카운터,own_player,generate_soul,type=빛;count=1,instant,high,,permanent(영구 없음)
+X08225,3,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,빛속성 히어로 레벨 ≥ 6; 카운터 ≥ 1,1카운터,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,medium,1 이상 누적된 아군 히어로 능력 카운터 전체,permanent(영구 없음)
+X08237,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08237,2,"아군 소각장 스켈톤 종족 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=스켈톤 종족 유닛,instant,medium,,permanent(영구 없음)
+X08237,3,아군 핸드 빈공간 1에 스켈톤그로잉 생성.,activated,,,other,create_card,card=스켈톤그로잉;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08237,4,아군 필드 스켈톤 종족 유닛 전체의 공방체 수치를 마스터스켈톤의 능력치인 7/2/6으로 변경한다.,on_summon,스켈톤그로잉 소환; 스켈톤 종족,,all_allies,set_stats,ap=7;dp=2;hp=6,n_turns:1,medium,공방체=AP/DP/HP,permanent(영구 없음)
+X08238,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08238,2,"아군 소각장 로그 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=로그 소속 유닛,instant,medium,,permanent(영구 없음)
+X08238,3,아군 핸드 빈공간 1에 암살독구매 생성.,activated,,,other,create_card,card=암살독구매;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08238,4,"아군 필드 로그 소속 유닛 +1만큼의 적 필드 유닛에게 약점부여 상태를 3턴 부여하고,",on_summon,암살독구매 소환,,all_enemies,apply_status,status=약점부여;count=아군 로그 소속 유닛 수+1;selection=앞쪽부터,n_turns:3,medium,동적 대상 수만큼 적 필드 앞쪽부터,permanent(영구 없음)
+X08238,5,이미 약점부여 상태가 있다면 공체 4 감소.,on_summon,암살독구매 소환; 이미 약점부여 상태,,all_enemies,modify_stats,ap=-4;hp=-4,n_turns:1,medium,공체=AP/HP,permanent(영구 없음)
+X08239,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08239,2,"아군 소각장 터틀 종족 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=터틀 종족 유닛,instant,medium,,permanent(영구 없음)
+X08239,3,아군 핸드 빈공간 1에 범핑터틀 생성.,activated,,,other,create_card,card=범핑터틀;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08239,4,아군 필드 터틀 종족 유닛 수만큼의 적 필드 유닛에게 스턴상태를 2턴간 부여.,on_summon,범핑터틀 소환,,all_enemies,apply_status,status=스턴;count=아군 터틀 종족 유닛 수;selection=앞쪽부터,n_turns:2,medium,동적 대상 수만큼 적 필드 앞쪽부터,permanent(영구 없음)
+X08240,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08240,2,"아군 소각장 레인저 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=레인저 소속 유닛,instant,medium,,permanent(영구 없음)
+X08240,3,아군 핸드 빈공간 1에 사냥준비 생성.,activated,,,other,create_card,card=사냥준비;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08240,4,아군 필드 레인져 소속 유닛 전체에게 숲잠입상태 2턴 부여.,on_summon,사냥준비 소환; 레인저 소속,,all_allies,apply_status,status=숲잠입,n_turns:2,medium,레인저 소속 유닛 전체,permanent(영구 없음)
+X08241,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08241,2,"아군 소각장 콜렉터 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=콜렉터 소속 유닛,instant,medium,,permanent(영구 없음)
+X08241,3,아군 핸드 빈공간에 재산강탈 생성.,activated,,,other,create_card,card=재산강탈;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08241,4,"아군 핸드 브로커,콜렉터 소속 유닛 1 소각 후",activated,재산강탈 사용,,ally_hand_unit_one,discard_card,count=1;filter=브로커 또는 콜렉터 소속,instant,medium,,permanent(영구 없음)
+X08241,5,소각 유닛과 동일 레벨 적 핸드카드를 모두 1만SP 카드로 교체.,activated,재산강탈 사용,,other,transform_card,cards=적 핸드;condition=소각 유닛과 동일 레벨;replacement=1만SP 카드,instant,medium,적 핸드 전체 중 동일 레벨 카드,permanent(영구 없음)
+X08243,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,permanent,high,사용자 확정: 히어로 능력 카운터 증감은 히어로 포인트 증감과 같은 개념,permanent(영구 없음)
+X08243,2,"아군 소각장 트윙클 소속 유닛을 1 소각하고,",activated,,,ally_discard_pile,discard_card,count=1;filter=트윙클 소속 유닛,instant,medium,,permanent(영구 없음)
+X08243,3,아군 핸드 빈공간 1에 트윙클전송진 생성.,activated,,,other,create_card,card=트윙클전송진;count=1;destination=아군 핸드 빈공간,instant,high,,permanent(영구 없음)
+X08243,4,아군 필드 트윙클 소속 유닛 전체의 AP 합 절반(내림) 만큼의 레벨 이하인 아군 핸드 트윙클 소속 유닛 1을 아군 필드 빈공간에 복사생성.,activated,트윙클전송진 사용; 핸드 유닛 레벨 ≤ 내림(아군 필드 트윙클 유닛 AP 합/2),,ally_empty_slot,create_card,card=조건에 맞는 아군 핸드 트윙클 유닛 1의 복사;count=1,instant,medium,복사 대상 선택 기준 미확정,permanent(영구 없음)
