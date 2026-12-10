@@ -131,7 +131,7 @@ X08375,4,적군 소각장 맨 위 유닛 1과 위치를 교체,on_status_end,평
 X08382,1,상대 AP/DP=0,on_attack,AP 1 이상 공격; 상대 AP≥5,,enemy_field_unit_1,set_stats,"AP=0, DP=0",this_attack,high,순화능력
 X08382,2,기술 보유 유닛을 파괴시킨 유닛은 평화의비둘기 카드로 교체,on_kill,기술 보유 유닛 파괴,,self,transform_card,평화의비둘기로 교체,instant,medium,평화의상징
 X08382,3,아군 필드 자신과 같은 소속의 유닛은 AP/HP +1 (자신제외),passive,동일 소속; 자신 제외,,all_allies,modify_stats,"AP+1, HP+1",while_on_field,high,리더쉽오라
-X08383,1,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_upkeep,유지비1을 해당 카드 속성 유소울로 영구 변경,permanent,medium,신천지발견
+X08383,1,아군 핸드 유닛 1의 유지비1을 해당 카드 속성의 유소울로 영구히 변경한다.,on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_upkeep,유지비1을 해당 카드 속성 유소울로 영구 변경,permanent,medium,신천지발견
 X08383,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,에카마엘 상태; 매턴 소울코스트시 갱신,,self,modify_stats,"지형 홀수 AP+1, 짝수 HP+1",instant,medium,에카마엘상태
 X08384,1,"적 1 파괴시, 아군 핸드/필드 잉그롯테의 공체 영구히 1 증가",on_kill,적 유닛 파괴,,all_allies,modify_stats,"잉그롯테 AP+1, HP+1 영구",permanent,medium,라테프트의검
 X08384,2,소각장 맨 위의 해당 유닛 1을 원본 상태로 아군 핸드 빈공간 1에 이동,on_destroy,자신 파괴시; KILL≥2; 소각장에 라테프트 또는 잉그롯테 존재,,ally_hand_card_one,move_card,소각장 맨 위 해당 유닛을 원본 상태로 핸드 이동,instant,medium,디멘션게이트
@@ -214,11 +214,11 @@ X08401,6,적 1의 AP/HP는 아군 적군 남은 빈공간만큼 감소,on_summon
 X08402,1,아이템을 장착한 적 필드 유닛 1에게 데스상태를 1턴간 부여,on_attack,AP 5 이상 공격; 적 유닛 아이템 장착,,enemy_field_unit_1,apply_status,데스 상태 1턴,n_turns:1,high,시드웨폰
 X08402,2,"""마비의씨앗""아이템을 장착시킨다.",on_attack,AP 5 이상 공격; 아이템 미장착 적 유닛 존재,,enemy_field_unit_1,equip_card,마비의씨앗 장착,instant,medium,시드웨폰
 X08402,3,적군 소각장에 위치한 마비의씨앗 아이템을 위에서부터 1장 소각,activated,우드아머 소울 ●●; 소각장에 마비의씨앗 존재,●●,enemy_discard_pile,discard_card,마비의씨앗 맨 위 1장 소각,instant,high,우드아머
-X08402,4,"""마비의씨앗""아이템을 장착시킨다.",activated,마비의씨앗 소각 성공,,self,equip_card,가시나무갑옷 장착,instant,high,우드아머
+X08402,4,"""가시나무갑옷""를 장착시킨다.",activated,마비의씨앗 소각 성공,,self,equip_card,가시나무갑옷 장착,instant,high,우드아머
 X08402,5,"아군 필드 유닛 1,2의 AP+1, HP+1",activated,시드그로우 소울 ● 지불,●,ally_field_unit_1,modify_stats,"아군 유닛1,2 AP+1, HP+1",instant,high,시드그로우
 X08403,1,상대가 아이템을 장착했다면 파괴,on_attack,AP 1 이상 공격; 상대 아이템 장착,,enemy_field_unit_1,destroy,상대 장착 아이템 파괴,instant,high,웨폰세일
-X08403,2,수치가 변경된 모조단검을 상대와 아이템 미장착 적핸드 유닛1에게 장착시킨다.,on_attack,AP 1 이상 공격; 상대 아이템 미장착,,enemy_field_unit_1,equip_card,모조단검 장착,instant,medium,웨폰세일
-X08403,3,수치가 변경된 모조단검을 상대와 아이템 미장착 적핸드 유닛1에게 장착시킨다.,on_attack,AP 1 이상 공격; 상대 유닛 생존; 적 핸드 유닛 아이템 미장착,,enemy_hand_unit_one,equip_card,모조단검 장착,instant,medium,웨폰세일
+X08403,2,모조단검을 상대와,on_attack,AP 1 이상 공격; 상대 아이템 미장착,,enemy_field_unit_1,equip_card,모조단검 장착,instant,medium,웨폰세일
+X08403,3,아이템 미장착 적핸드 유닛1에게 장착시킨다.,on_attack,AP 1 이상 공격; 상대 유닛 생존; 적 핸드 유닛 아이템 미장착,,enemy_hand_unit_one,equip_card,모조단검 장착,instant,medium,웨폰세일
 X08403,4,아이템을 장착하지 않은 적 필드 유닛 1에게 고갈상태 2턴 부여,activated,고갈 소울 ●● 지불,●●,enemy_field_unit_1,apply_status,고갈상태 2턴,n_turns:2,high,고갈
 X08403,5,상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,고갈상태 해제; 아이템 미착용,,self,destroy,자신 파괴,instant,high,고갈 상태
 X08404,1,파괴된 유닛 레벨에 따라 아군 필드 다음 위치에 골렘 종족 유닛 1 소환,on_kill,적 유닛 파괴,,next_ally_field_unit,create_card,레벨1~3 샌드가고일; 4~6 사이클롭골렘; 7+ 에메스,instant,medium,창조의오른손
