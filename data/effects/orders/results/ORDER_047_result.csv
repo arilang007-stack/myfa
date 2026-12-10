@@ -154,10 +154,8 @@ X09341,1,아군 필드 맨 뒤에 생성한다.,on_attack,아군 필드에 만�
 X09341,2,[아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼 코인이 영구 증가한 만드로로즈B를 아군 필드 맨 뒤에 생성한다.,on_attack,아군 필드에 만드라로즈B 없음,,last_ally_field_unit,modify_coin,coin 증가=해당 지형 수 합,permanent,medium,생성 유닛에 적용
 X09341,3,[아군 백필드 숲의안식처+세계수의그늘 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
 X09341,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
-X09342,1,공격시 아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환,on_attack,,,ally_hand_card_one,create_card,핸드에 리빙발리스타 1장 생성,instant,high,
-X09342,2,아군 핸드와 필드의 리빙발리스타1의 HP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다.,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_field_unit_1,modify_stats,HP+=해당 지형 수 합,instant,medium,핸드 리빙발리스타 HP도 동일하게 적용
-X09342,3,[아군 백필드 초복합연구실+이동식연구소 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
-X09342,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
+X09342,1,[아군 백필드 초복합연구실+이동식연구소 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
+X09342,2,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,,,ally_hand_all,modify_stats,AP+=해당 지형 수 합,n_turns:1,medium,
 X09343,1,[아군 백필드 지나간자리+솟아난호수 지형수 합]+1만큼의 레벨과 공체를 영구히 가지는 샌드웜N을 소환하고,on_attack,아군 필드에 샌드웜N 없음,,last_ally_field_unit,summon_rule,샌드웜N 소환; 레벨·AP·HP=해당 지형 수 합+1,instant,medium,맨 뒤; 복합 산식
 X09343,2,"이미 필드에 샌드웜N이 존재하면, 샌드웜N에게 샌드웜가죽",on_attack,아군 필드에 샌드웜N 존재,,equipped_unit,equip_card,"샌드웜가죽(+3/0/+1, AC+1) 장착",instant,high,
 X09343,3,[아군 백필드 지나간자리+솟아난호수 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,,,self,reduce_damage_taken,피해 감소=해당 지형 수 절반 올림,this_attack,medium,
@@ -242,9 +240,9 @@ X09331,5,자신이 장착한 바이스시리즈를 파괴하고,activated,,,equi
 X09331,6,해당 바이스 시리즈 아이템의 레벨 절반(올림)만큼 레벨을,activated,,,self,modify_level,LV+=장착 아이템 레벨 절반 올림,permanent,medium,섀도우 바이스드레인
 X09331,7,공체 절반(올림)만큼 자신의 공체를 각각 영구히 증가시킨다,activated,,,self,modify_stats,AP/HP+=장착 아이템 AP/HP 절반 올림,permanent,medium,섀도우 바이스드레인
 X09275,8,"아군 핸드와 소각장에 아페티투스(만능,○,+1",activated,,,ally_discard_pile,create_card,아페티투스 아이템 1개 생성,instant,medium,섀도우 마검증식; 소각장 위치
-X09342,5,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_hand_card_one,create_card,리빙발리스타 1장 생성,instant,high,핸드 위치
-X09342,6,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_empty_slot,summon_rule,리빙발리스타 1장 소환,instant,high,필드 빈공간
-X09342,7,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_hand_card_one,modify_stats,HP+=초복합연구실·이동식연구소 지형 수 합,instant,medium,핸드 카드 HP
-X09342,8,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_field_unit_1,modify_stats,HP+=초복합연구실·이동식연구소 지형 수 합,instant,medium,필드 유닛 HP
+X09342,3,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_hand_card_one,create_card,리빙발리스타 1장 생성,instant,high,핸드 위치
+X09342,4,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,,,ally_empty_slot,summon_rule,리빙발리스타 1장 소환,instant,high,필드 빈공간
+X09342,5,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_hand_card_one,modify_stats,HP+=초복합연구실·이동식연구소 지형 수 합,instant,medium,핸드 카드 HP
+X09342,6,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,,ally_field_unit_1,modify_stats,HP+=초복합연구실·이동식연구소 지형 수 합,instant,medium,필드 유닛 HP
 X09352,2,적군 필드 또는 핸드(적군 필드부터 체크)에 위치한 디스펠 타입 마법 1의 무소울을 3 증가시킨다,on_status_end,아군 필드·핸드에 디스펠 타입 마법 없음; 적군 필드에 디스펠 타입 마법 존재,,slot_card,other,디스펠 타입 마법의 무소울+3,instant,medium,무소울 수치 변경; 적군 필드 우선
 X09352,3,적군 필드 또는 핸드(적군 필드부터 체크)에 위치한 디스펠 타입 마법 1의 무소울을 3 증가시킨다,on_status_end,"아군 필드·핸드에 디스펠 타입 마법 없음; 적군 필드에 디스펠 타입 마법 없음, 적군 핸드에 디스펠 타입 마법 존재",,enemy_hand_card_one,other,디스펠 타입 마법의 무소울+3,instant,medium,무소울 수치 변경; 필드 대상이 없을 때 핸드
