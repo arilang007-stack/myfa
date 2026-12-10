@@ -1,0 +1,163 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08280,1,전설시리즈 아이템 중 하나를 장착,on_attack,AP 1 이상 공격,,self,equip_card,전설시리즈 아이템 중 하나 랜덤 장착,instant,medium,서먼레전드
+X08280,2,"적 필드 유닛이 모두 자신의 레벨 이하일 경우, AP/HP +2",activated,적 필드 유닛 모두 레벨≤자신 레벨,○○+○,self,modify_stats,"AP+2, HP+2",instant,medium,섀도우펌핑(전설)
+X08280,3,아니면 AP/HP +1,activated,적 필드 유닛 중 자신보다 높은 레벨 존재,○○+○,self,modify_stats,"AP+1, HP+1",instant,medium,섀도우펌핑(전설)
+X08282,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP 1 이상 공격,,all_allies,modify_stats,"동일 소속·자신 제외 아군 핸드/필드 유닛 AP+1, HP+1",instant,medium,플래툰어택
+X08282,2,자신을 제외한 자신과 같은 소속의 유닛은 AP/HP+1,on_soul_cost,매턴 소울코스트,,all_allies,modify_stats,"동일 소속·자신 제외 유닛 AP+1, HP+1",instant,medium,리더쉽오라
+X08282,3,사용가능한 무소울 1을 생성,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화 카드
+X08283,1,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 변경,on_summon,필드 소환,,self,change_attribute,가장 많이 생성되는 유소울 속성으로 변경,instant,medium,체인징컬러 상태
+X08283,2,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 변경,on_soul_cost,매턴 소울코스트,,self,change_attribute,가장 많이 생성되는 유소울 속성으로 변경,instant,medium,체인징컬러 상태
+X08283,3,상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 영구히 변경,on_summon,5차 강화 카드가 프론트 필드에 소환; 이후 매턴,,all_enemies,replace_skill,4차 이하 강화 유닛 고유 능력 제거 및 일반 유닛으로 변경,permanent,medium,5차 강화능력
+X08284,1,자신의 AP+1,on_attack,자신보다 낮거나 같은 레벨을 공격,,self,modify_stats,AP+1,this_attack,high,공포공격
+X08284,2,아군 필드 유닛 전체 워플렛 유닛으로 교체,on_status_end,섀도우카피 상태 해제,,all_allies,transform_card,아군 필드 유닛 전체를 워플렛으로 교체,instant,medium,섀도우카피
+X08284,3,적 필드 유닛 전체 AP/DP -1,activated,암흑소울● 지불,●,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
+X08285,1,데미지의 절반(올림)만큼 자신의 공체 증가,on_attack,AP 1 이상 공격,,self,modify_stats,AP/HP 증가량=ceil(가한 데미지/2),this_attack,medium,트루블러드
+X08285,2,상대의 유소울(NCS포함) 절반(내림)만큼 자신 공체 영구증가,on_kill,적 유닛 파괴,,self,modify_stats,AP/HP 영구 증가량=floor(상대 유소울 수/2),permanent,medium,트루블러드
+X08285,3,AP+1,activated,최초 발동 또는 현재 AP 0~5,무소울 1,self,modify_stats,AP+1,instant,high,섀도우오라 기본 코스트
+X08285,4,AP+1,activated,섀도우펌핑 발동; 현재 AP 6~9,무소울 2,self,modify_stats,AP+1,instant,high,섀도우오라 추가 코스트1
+X08285,5,AP+1,activated,섀도우펌핑 발동; 현재 AP 10 이상,무소울 3,self,modify_stats,AP+1,instant,high,섀도우오라 추가 코스트2
+X08286,1,슬라임 유닛 1을 아군 필드 맨 뒤에 행동가능으로 소환,on_defend,방어시,,next_ally_field_unit,create_card,슬라임 1; AP/DP/HP/레벨=적 필드 유닛 수-1,instant,medium,서먼슬라임
+X08286,2,적 필드 유닛 전체 AP/DP -1,activated,물소울● 지불,●,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
+X08287,1,동물의휴식처 파괴,on_destroy,자신 파괴시,,ally_backfield_terrain,destroy,아군 백필드 동물의휴식처 파괴,instant,high,수호자출현
+X08287,2,숲지킴이1을 아군필드 맨 뒤에 행동가능으로 소환,on_destroy,자신 파괴시; 동물의휴식처 파괴 후,,next_ally_field_unit,create_card,숲지킴이1; 공체=아군 백필드 지형 수,instant,medium,수호자출현
+X08287,3,적 필드 유닛 전체 AP/DP -1,activated,숲소울● 지불,●,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
+X08288,1,"자신의 유지비를 1, 공체를 2 감소",on_destroy,자신 파괴시; 유지비가 1 이상,,self,modify_upkeep,유지비-1,instant,high,리컨스티튜션
+X08288,2,"자신의 유지비를 1, 공체를 2 감소",on_destroy,자신 파괴시; 유지비가 1 이상,,self,modify_stats,"AP-2, HP-2",instant,high,리컨스티튜션
+X08288,3,아군 필드 맨 뒤에 행동불능으로 재생성,on_destroy,자신 파괴시; 유지비가 1 이상,,next_ally_field_unit,create_card,자신 재생성; 행동불능,instant,medium,리컨스티튜션
+X08288,4,적 필드 유닛 전체 AP/DP -1,activated,금속소울● 지불,●,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
+X08289,1,자신의 유지비를 1 증가,on_kill,적 유닛 파괴,,self,modify_upkeep,유지비+1,instant,high,생명의대지
+X08289,2,라이프를 1 증가,on_kill,적 유닛 파괴; 유지비 증가 성공,,own_player,modify_life,라이프+1,instant,high,생명의대지
+X08289,3,적 필드 유닛 전체 AP/DP -1,activated,대지소울● 지불,●,all_enemies,modify_stats,"AP-1, DP-1",instant,high,섀도우오라
+X08290,1,세븐즈소울 상태만큼 추가데미지를 준다,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해=세븐즈소울 상태 턴 수,this_attack,medium,일곱개의탄창
+X08290,2,세븐즈소울 상태 2턴 부여,on_kill,적 유닛 파괴,,enemy_field_unit_1,apply_status,세븐즈소울 상태 2턴; 이미 있으면 2턴 증가,n_turns:2,medium,일곱개의탄창
+X08290,3,데미지를 감소시킨다,on_defend,방어시,,self,reduce_damage_taken,감소량=ceil(세븐즈소울 상태 턴 수/2),this_attack,medium,일곱개의총신
+X08290,4,세븐즈소울 상태가 2턴 부여되어 소환,on_summon,,,self,apply_status,세븐즈소울 상태 2턴,n_turns:2,high,
+X08291,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,임뷰카오스 카운터+1,instant,high,임뷰카오스
+X08291,2,적 필드 유닛 1에게 카오스 상태를 1턴 부여,activated,히어로 능력 2카운터 소비; 암흑 히어로 레벨≥11,,enemy_field_unit_1,apply_status,카오스 상태 1턴,n_turns:1,medium,임뷰카오스
+X08291,3,공방-4,activated,카오스 상태 부여,,enemy_field_unit_1,modify_stats,"AP-4, DP-4",n_turns:1,high,임뷰카오스
+X08291,4,매턴 킬수 1감소,on_soul_cost,카오스 상태 보유,,self,modify_stats,킬수-1,while_on_field,medium,카오스 상태
+X08291,5,킬수 없으면 파괴,on_status_end,카오스 상태 해제; 킬수=0,,self,destroy,자신 파괴,instant,high,카오스 상태
+X08292,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,광폭의화염 카운터+1,instant,high,
+X08292,2,아군 필드 유닛 1의 킬을 1 증가,activated,히어로 능력 3카운터 소비; 불속성 히어로 레벨≥11,,ally_field_unit_1,modify_stats,킬수+1,instant,high,광폭의화염
+X08292,3,아군필드 맨 앞에 화룡의가호 1 생성,activated,히어로 능력 3카운터 소비,,ally_field_unit_1,create_card,화룡의가호 1; 필드 맨 앞,instant,high,광폭의화염
+X08293,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,미러메이즈 카운터+1,instant,high,
+X08293,2,일루젼디펜스 상태 2턴 부여,activated,히어로 능력 2카운터 소비; 물속성 히어로 레벨≥11,,last_enemy_field_unit,apply_status,일루젼디펜스 상태 2턴,n_turns:2,medium,미러메이즈
+X08293,3,기술보유 유닛은 게임에서 삭제,on_defend,일루젼디펜스 상태 보유 유닛이 방어,,self,destroy,게임에서 삭제,instant,high,일루젼디펜스
+X08294,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,사보덴마치 카운터+1,instant,high,
+X08294,2,아군 필드 맨 앞에 사보덴레이디1 혹은 사보덴워리어1 소환,activated,히어로 능력 2카운터 소비; 숲속성 히어로 레벨≥11,,ally_field_unit_1,create_card,사보덴레이디1 또는 사보덴워리어1 선택 소환,instant,medium,사보덴마치
+X08295,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,전투준비 카운터+1,instant,high,
+X08295,2,아군 필드 유닛 1에게 아이템을 랜덤으로 장착,activated,히어로 능력 2카운터 소비; 금속속성 히어로 레벨≥11,,ally_field_unit_1,equip_card,용병의활/망토/왕의대검 중 랜덤 장착,instant,medium,전투준비
+X08295,3,상성효과는 1턴 이후부터 발동,on_equip,전투준비 스킬로 아이템 장착,,equipped_unit,other,장착 1턴 이후 상성효과 활성화,n_turns:1,medium,아이템 상성
+X08296,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,신기루추적 카운터+1,instant,high,
+X08296,2,열사상태 3턴 부여,activated,히어로 능력 3카운터 소비; 대지속성 히어로 레벨≥11,,enemy_field_unit_1,apply_status,열사상태 3턴; 적 최고 AP 유닛,n_turns:3,medium,신기루추적
+X08296,3,환상폭발기술 부여,activated,열사상태 부여 후,,ally_field_unit_1,grant_skill,환상폭발,instant,high,신기루추적
+X08297,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,영웅의휘광 카운터+1,instant,high,
+X08297,2,하급 히어로 상태 2턴 부여,activated,히어로 능력 2카운터 소비; 빛속성 히어로 레벨≥11,,ally_field_unit_1,apply_status,"아군 필드 유닛1,2에 하급 히어로 상태 2턴",n_turns:2,medium,영웅의휘광
+X08297,3,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태 보유; 동일 속성 유소울만 생성,,self,modify_stats,동일 속성 유소울 누적량 구간에 따라 AP/HP 증가,while_on_field,medium,히어로 상태
+X08298,1,"AP,DP=0 변경하여 적 핸드로 이동",on_attack,AP 1 이상 공격; 데미지 후 상대 유닛이 생존하고 킬 보유,,enemy_field_unit_1,set_stats,"AP=0, DP=0",instant,medium,정의의심판
+X08298,2,상대 유닛을 적 핸드로 이동,on_attack,AP 1 이상 공격; 데미지 후 상대 유닛이 생존하고 킬 보유,,enemy_hand_card_one,move_card,상대 필드 유닛을 적 핸드로 이동,instant,high,정의의심판
+X08298,3,아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,"AP+1, DP+1, HP+1",instant,high,헌신방어
+X08299,1,떠오르는섬 1을 행동불능으로 소환,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,떠오르는섬 1; 행동불능,instant,high,풍요로운대지
+X08299,2,아군 백필드 빈공간수로 다음턴 대지 소울을 생성,on_summon,,,own_player,generate_soul,다음 턴 대지 소울 수=아군 백필드 빈 공간 수,n_turns:1,medium,떠오르는섬
+X08299,3,자신의 AP/DP +1,activated,대지소울● 지불,●,self,modify_stats,"AP+1, DP+1",instant,high,섀도우펌핑(풍요)
+X08300,1,"아군 소각장 맨 위의 유니크, 레전드 등급을 제외한 마법 카드 1을 아군 핸드 슬롯 1번에 이동",on_kill,적 유닛 파괴; 소각장 맨 위 카드가 유니크/레전드 등급이 아닌 마법,,ally_hand_card_one,move_card,소각장 맨 위 마법 카드 1을 핸드 슬롯1로 이동,instant,medium,여왕의부름
+X08300,2,코스트 지불시 해당 유닛의 AP/HP+1,activated,섀도우펌핑 코스트 지불,○~○○○,self,modify_stats,"AP+1, HP+1",instant,high,섀도우펌핑
+X08302,1,아군 핸드 유닛 1을 함께 파괴,on_destroy,자신 파괴시,,ally_hand_unit_one,destroy,아군 핸드 유닛 1 파괴,instant,high,권능
+X08302,2,적 필드 맨뒤 유닛 1과 적 핸드 맨뒤 유닛 1을 파괴,on_destroy,자신 파괴시,,last_enemy_field_unit,destroy,적 필드 맨뒤 유닛 1 파괴,instant,high,권능
+X08302,3,적 필드 맨뒤 유닛 1과 적 핸드 맨뒤 유닛 1을 파괴,on_destroy,자신 파괴시,,enemy_hand_unit_one,destroy,적 핸드 맨뒤 유닛 1 파괴,instant,high,권능
+X08303,1,상대의 특수기술을 일반공격 기술로 변환,on_defend,자신 방어시,,enemy_field_unit_1,replace_skill,상대 특수기술→일반공격,instant,high,기술방어
+X08303,2,핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_summon,블리츠 상태 부여 후 즉시 해제,,next_ally_field_unit,create_card,핸드에서 자신 레벨 이하·동일 속성 유닛 1; 행동가능,instant,medium,블리츠
+X08303,3,해당 유닛의 AP/HP+1,activated,섀도우펌핑 코스트 지불,○~○○○,self,modify_stats,"AP+1, HP+1",instant,high,섀도우펌핑
+X08304,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,아이돌의꿈 카운터+1,instant,high,
+X08304,2,아군 핸드 유닛 1을 소환소울을 유지한 채 티니아N으로 변경,activated,히어로 능력 2카운터 소비; 물속성 히어로 레벨≥11,,ally_hand_unit_one,transform_card,핸드 유닛1→티니아N; 소환 소울 유지,instant,medium,아이돌의꿈
+X08305,1,아군 핸드 카드 1을 NCS 소울의 첩보원의귀환 카드로 교체,on_attack,,,ally_hand_card_one,transform_card,아군 핸드 카드1→NCS 소울 첩보원의귀환,instant,medium,요원귀환
+X08305,2,적군 핸드 지형을 제외한 카드 전체의 이름을 첩보원의귀환으로 변경,on_destroy,자신 파괴시,,enemy_hand_card_one,transform_card,적 핸드 지형 제외 카드 전체 이름 변경,instant,medium,요원파견
+X08305,3,아군 핸드 물속성카드 1을 스펠카운터로 교체,activated,섀도우오라 ○○○ 지불,○○○,ally_hand_card_one,transform_card,물속성 핸드 카드1→스펠카운터,instant,medium,섀도우오라
+X08306,1,적 유닛이 상태보유 유닛이면 AP/DP=0,on_attack,AP 1 이상 공격; 적 유닛이 상태 보유,,enemy_field_unit_1,set_stats,"AP=0, DP=0",this_attack,high,환상봉인
+X08306,2,필드 소환시 스피시즈 상태가 3턴간 부여,on_summon,,,self,apply_status,스피시즈 상태 3턴,n_turns:3,high,
+X08306,3,같은 종족 유닛 수에 따라 공방체 증가,on_status_start,스피시즈 상태; 아군 필드·핸드 같은 종족 유닛 수,,self,modify_stats,동일 종족 유닛 수 구간별 AP/DP/HP 증가,n_turns:3,medium,스피시즈상태
+X08310,1,자신의 DP/HP-2,on_attack,AP 1 이상 공격,,self,modify_stats,"DP-2, HP-2",this_attack,high,희생펀치
+X08310,2,4 추가데미지,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해 4,this_attack,high,희생펀치
+X08310,3,컨센트레이트 상태 1턴 부여 후 바로 해제,on_summon,,,self,apply_status,컨센트레이트 상태 1턴,n_turns:1,high,
+X08310,4,데스상태 1턴간 부여,on_status_end,컨센트레이트 상태 해제; 아군 백필드 지형 생성 유소울 종류 수 1~2,,self,apply_status,데스 상태 1턴,n_turns:1,medium,컨센트레이트
+X08315,1,"상대 AP-2 , DP-2",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",this_attack,high,저주공격
+X08315,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08315,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08315,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08315,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08316,1,"상대는 DP-1, HP-1",on_attack,AP 1 이상 공격; DP에 막히지 않음,,enemy_field_unit_1,modify_stats,"DP-1, HP-1",this_attack,medium,화염공격
+X08316,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08316,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08316,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08316,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08317,1,상대의 DP를 무시하고 HP를 직접공격,on_attack,,,enemy_field_unit_1,pierce_dp,DP 무시 후 HP 직접 공격,this_attack,high,방어무시
+X08317,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08317,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08317,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08317,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08318,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,,enemy_field_unit_1,deal_damage,공격력=자신 AP+상대 DP; HP 직접 공격,this_attack,medium,방어이용
+X08318,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08318,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08318,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08318,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08319,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,,enemy_field_unit_1,replace_skill,특수기술→일반기술,this_attack,high,기술봉쇄
+X08319,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08319,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08319,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08319,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08320,1,적 유닛이 상태보유 유닛이면 AP/DP=0,on_attack,AP 1 이상 공격; 적 유닛 상태 보유,,enemy_field_unit_1,set_stats,"AP=0, DP=0",this_attack,high,환상봉인
+X08320,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08320,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08320,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08320,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08321,1,상대의 DP도 깎는다,on_attack,AP 1 이상 공격,,enemy_field_unit_1,pierce_dp,HP 피해와 함께 DP 감소,this_attack,medium,관통공격
+X08321,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08321,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,게더마인드 상태 무한턴,persistent,high,
+X08321,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08321,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,,self,modify_stats,AP/HP 증가량=자신의 유지비,persistent,medium,게더마인드
+X08324,1,상대 보유상태 없으면 하급중독 2턴부여,on_attack,AP 1 이상 공격; 상대가 상태 미보유,,enemy_field_unit_1,apply_status,하급중독 2턴,n_turns:2,high,하급중독공격
+X08324,2,있으면 공방체 1씩 감소,on_attack,AP 1 이상 공격; 상대가 상태 보유,,enemy_field_unit_1,modify_stats,"AP-1, DP-1, HP-1",this_attack,medium,하급중독공격
+X08324,3,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,,enemy_field_unit_1,apply_status,"적 유닛1,2 중급망각 상태 2턴",n_turns:2,medium,기술차단
+X08324,4,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 부여,,self,grant_skill,일반공격; -코인+1; 나머지 코인-1,n_turns:2,medium,중급망각상태
+X08338,1,아군 핸드 슬롯 1에 마법눈덩이 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1이 빈 공간,,ally_hand_card_one,create_card,마법눈덩이 생성,instant,high,눈덩이제작
+X08338,2,아군 핸드 마법눈덩이1 소각,on_destroy,자신 파괴시; 아군 핸드 마법눈덩이1 존재,,ally_hand_card_one,discard_card,마법눈덩이1 소각,instant,high,눈사람제작
+X08338,3,자신 킬수따라 아군 핸드 빈 공간에 유닛 생성,on_destroy,자신 파괴시; 마법눈덩이 소각 후,,ally_empty_slot,create_card,0킬 마법눈사람; 1~2킬 눈사람병사+마법눈사람; 3킬 이상 눈사람여왕+눈사람병사+마법눈사람,instant,medium,눈사람제작
+X08338,4,"프로즌레이디 → 눈사람병사 : HP+1, AC+1",passive,상성 대상이 눈사람병사,,self,modify_stats,HP+1; AC+1,while_on_field,medium,상성효과
+X08338,5,눈사람병사 → 프로즌레이디 : AP/HP+2,passive,상성 대상이 프로즌레이디,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X08342,1,상대의 DP를 무시하고 HP를 직접 공격,on_attack,,,enemy_field_unit_1,pierce_dp,DP 무시 후 HP 직접 공격,this_attack,high,방어무시
+X08342,2,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08343,1,"상대는 DP-1, HP-1",on_attack,AP 1 이상 공격; DP에 막히지 않음,,enemy_field_unit_1,modify_stats,"DP-1, HP-1",this_attack,medium,화염공격
+X08343,2,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08344,1,적군 필드 다음 유닛 AP/DP -2,on_attack,,,next_enemy_field_unit,modify_stats,"AP-2, DP-2",this_attack,high,음파공격
+X08344,2,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08345,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격 시 상대에게 데미지를 주지 못함,,enemy_field_unit_1,set_attack_power,AP=0,this_attack,high,매료공격
+X08345,2,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08346,1,6차강화능력,on_summon,프론트 필드에 소환; 이후 매턴,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08346,2,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드에 소환; 이후 매턴,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08348,1,아군 핸드유닛 1에게 디멘션헌터 아이템을 장착,on_destroy,자신 파괴시,,ally_hand_unit_one,equip_card,디멘션헌터 아이템 장착,instant,high,일체화
+X08348,2,자신 파괴시 아군 필드 맨 뒤에 일반공격을 가진 디멘션헌터1을 행동가능으로 소환,on_destroy,디멘션헌터 아이템 장착 후; 장착된 카드의 효과 발동,,next_ally_field_unit,create_card,일반공격 디멘션헌터1 행동가능 소환,instant,medium,서먼헌터
+X08351,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,추가 피해=자신과 상대 코인 수 차이,this_attack,medium,약탈공격
+X08351,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,포이즌벌룬 장착,n_turns:4,high,성장 유닛
+X08352,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,,enemy_field_unit_1,deal_damage,공격력=자신 AP+상대 DP; HP 직접 공격,this_attack,medium,방어이용
+X08352,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,악마의손톱 장착,n_turns:4,high,성장 유닛
+X08353,1,공격시 AP가 DP가 되고 AP=0 이 된다,on_attack,,,self,set_stats,DP=기존 AP; AP=0,this_attack,medium,공방어화
+X08353,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,심연초 장착,n_turns:4,high,성장 유닛
+X08354,1,상대의 HP=1,on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,HP=1,this_attack,high,치명공격
+X08354,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,야자열매 장착,n_turns:4,high,성장 유닛
+X08354,3,프리프 → 레니이닛 : AP +1,passive,상성 대상이 레니이닛,,self,modify_stats,AP+1,while_on_field,high,상성효과
+X08354,4,레니이닛 → 프리프 : AP/HP +1,passive,상성 대상이 프리프,,self,modify_stats,"AP+1, HP+1",while_on_field,high,상성효과
+X08355,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,,enemy_field_unit_1,deal_damage,공격력=자신 AP+상대 DP; HP 직접 공격,this_attack,medium,방어이용
+X08355,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,전투투구 장착,n_turns:4,high,성장 유닛
+X08356,1,상대의 DP를 무시하고 HP를 직접 공격,on_attack,,,enemy_field_unit_1,pierce_dp,DP 무시 후 HP 직접 공격,this_attack,high,방어무시
+X08356,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,도마뱀꼬리 장착,n_turns:4,high,성장 유닛
+X08356,3,루와타 → 샌드스태츄 : AP/HP+2,passive,상성 대상이 샌드스태츄,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X08356,4,샌드스태츄 → 루와타 : AP/HP+1,passive,상성 대상이 루와타,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
+X08357,1,"상대는 AP-1 , DP-1",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-1, DP-1",this_attack,high,약화공격
+X08357,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,,self,equip_card,클라우드크림 장착,n_turns:4,high,성장 유닛
+X08358,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,,enemy_field_unit_1,set_attack_power,AP=0,this_attack,high,매료공격
+X08358,2,아군 필드 최고레벨 유닛 1에게 용의인장 아이템을 장착,on_destroy,자신 파괴시,,ally_field_unit_1,equip_card,용의인장 장착,instant,medium,공주의하사품
+X08358,3,장착시키는 용의인장의 AP/HP 수치를 영구히 1 증가,on_destroy,자신을 파괴한 상대 유닛 등급이 이벤트 또는 유니크,,equipped_unit,modify_stats,"용의인장 AP+1, HP+1 영구",permanent,medium,공주의하사품
+X08358,4,장착시키는 용의인장의 AP/HP 수치를 영구히 2 증가,on_destroy,"자신을 파괴한 상대 유닛 등급이 시크릿, 에픽 또는 레전드",,equipped_unit,modify_stats,"용의인장 AP+2, HP+2 영구",permanent,medium,공주의하사품
+X08359,1,아군 핸드 슬롯카드 1을 소각,on_kill,적 유닛 파괴,,ally_hand_card_one,discard_card,아군 핸드 슬롯 카드1 소각,instant,high,서먼녹스
+X08359,2,1~6레벨(20종) 사이의 녹스 아티스트 카드 중 지정된 랜덤 유닛 1을 다음 위치에 행동가능으로 소환,on_kill,적 유닛 파괴; 핸드 슬롯카드 소각 후,,next_ally_field_unit,create_card,녹스 아티스트 1~6레벨 20종 중 지정 랜덤 유닛1 행동가능 소환,instant,medium,서먼녹스
+X08359,3,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1,passive,자신과 아티스트가 동일한 아군 필드 유닛; 자신 제외,,all_allies,modify_stats,"AP+1, HP+1",while_on_field,medium,아티스트 오라
