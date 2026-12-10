@@ -11,7 +11,7 @@ X04880,2,군 필드유닛1을 아군 필드 맨 뒤,activated,,,enemy_field_unit
 X04881,1,아군 필드 빈공간 수와 DP수치가 ,activated,,,enemy_field_unit_1,destroy,DP=아군 필드 빈공간 수인 적 유닛,instant,medium,조건부 대상
 X04881,2, 유닛 무소울 수로 다음턴 아군 ,activated,,,own_player,remove_soul,다음 턴 무소울 감소=파괴 유닛 무소울 수,instant,medium,자원 감소
 X04882,1,저 레벨 유닛1 각각 자신 필드 ,activated,,,ally_empty_slot,summon_rule,아군 소각장 최저 레벨 유닛1을 아군 필드 맨 뒤 소환,instant,medium,양측 각각 소환; 소각장 비어도 발동
-X04882,2,적군 소각장 아래부터 최저 레벨 유닛1,activated,,,other,summon_rule,적 소각장 최저 레벨 유닛1을 적 필드 맨 뒤 소환,instant,medium,적 필드 빈 슬롯 target 전용값 없음; 양측 각각 소환
+X04882,2,적군 소각장 아래부터 최,activated,,,other,summon_rule,적 소각장 최저 레벨 유닛1을 적 필드 맨 뒤 소환,instant,medium,적 필드 빈 슬롯 target 전용값 없음; 양측 각각 소환
 X04882,3,변이 상태 3턴간 ,activated,,,all_allies,apply_status,변이상태,n_turns:3,medium,아군 소환 유닛
 X04882,4,변이 상태 3턴간,activated,,,all_enemies,apply_status,변이상태,n_turns:3,medium,적군 소환 유닛
 X04883,1,아군 핸드 불 속성 마법이나 인,activated,,,ally_hand_card_one,destroy,불속성 마법 또는 인첸트 카드1,instant,medium,대상 유형 복합
