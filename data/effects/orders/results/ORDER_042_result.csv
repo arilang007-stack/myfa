@@ -49,3 +49,31 @@ X08907,1,"환상압도 : 방어시, 상대가 상태보유 유닛이면 받는 �
 X08908,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
 X08910,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
 X08911,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08847,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,1,"어비스콜링(히어로, 1카운터) : 사용시,아군 암흑소울이 1만큼 증가하고,",activated,암흑 소울 증가 효과 사용,,own_player,generate_soul,암흑 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08848,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,1,"인페르노콜링(히어로, 1카운터) : 사용시,아군 불소울이 1만큼 증가하고,",activated,불 소울 증가 효과 사용,,own_player,generate_soul,불 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08849,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,1,"오션콜링(히어로, 1카운터) : 사용시,아군 물소울이 1만큼 증가하고,",activated,물 소울 증가 효과 사용,,own_player,generate_soul,물 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08850,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,1,"포레스트콜링(히어로, 1카운터) : 사용시,아군 숲소울이 1만큼 증가하고,",activated,숲 소울 증가 효과 사용,,own_player,generate_soul,숲 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08851,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,1,"메탈콜링(히어로, 1카운터) : 사용시,아군 금속소울이 1만큼 증가하고,",activated,금속 소울 증가 효과 사용,,own_player,generate_soul,금속 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08852,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,1,"어스콜링(히어로, 1카운터) : 사용시,아군 대지소울이 1만큼 증가하고,",activated,대지 소울 증가 효과 사용,,own_player,generate_soul,대지 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08853,1,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,1,"세인트콜링(히어로, 1카운터) : 사용시,아군 빛소울이 1만큼 증가하고,",activated,빛 소울 증가 효과 사용,,own_player,generate_soul,빛 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,1,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,1,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
