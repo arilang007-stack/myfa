@@ -237,3 +237,17 @@ X08743,4,있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소),on_at
 X08745,4,감소한 HP가 AP에 더해진다 (추가데미지).,on_attack,,,self,add_bonus_damage,감소한 HP만큼 추가데미지,this_attack,medium,부가·상성 효과
 X08747,4,5+2C2 / 1-2C1 / 4-C1,passive,,,self,none,펌프킹 카드 수치 설명,,low,부가·상성 효과
 X08747,5,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,문리퍼가 퍼스트펌프킹으로 변환,,self,modify_stats,AP/HP+2,while_on_field,medium,부가·상성 효과
+X08683,1,☆ 곽가봉효 -> 위무제조조 : AP/HP+1.,passive,상성카드=위무제조조,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08683,1,☆ 위무제조조 -> 곽가봉효 : AP/HP+1.,passive,상성카드=곽가봉효,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08684,1,☆ 소패왕손책->미주랑주유 : AP/HP+1.,passive,상성카드=미주랑주유,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08684,1,☆ 미주랑주유->소패왕손책 : AP/HP+1.,passive,상성카드=소패왕손책,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08685,1,☆ 소열제유비->군신관우 : AP/HP+1.,passive,상성카드=군신관우,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08685,1,☆ 군신관우->소열제유비 : AP/HP+1.,passive,상성카드=소열제유비,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08686,1,☆ 군신관우->소열제유비 : AP/HP+1.,passive,상성카드=소열제유비,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08686,1,☆ 소열제유비->군신관우 : AP/HP+1,passive,상성카드=군신관우,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08687,1,☆ 천공장군장각->십상시 : AP+1.,passive,상성카드=십상시,,self,modify_stats,AP+1,while_on_field,medium,상성 수치 효과
+X08687,1,☆ 십상시->천공장군장각 : AP/HP+1.,passive,상성카드=천공장군장각,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08688,1,☆ 미주랑주유->소패왕손책 : AP/HP+1.,passive,상성카드=소패왕손책,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08688,1,☆ 소패왕손책->미주랑주유 : AP/HP+1.,passive,상성카드=미주랑주유,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08689,1,☆ 폐월초선->여포봉선 : AP/HP+1.,passive,상성카드=여포봉선,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
+X08689,1,☆ 여포봉선->폐월초선 : AP/HP+1.,passive,상성카드=폐월초선,,self,modify_stats,AP/HP+1,while_on_field,medium,상성 수치 효과
