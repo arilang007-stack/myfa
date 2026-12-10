@@ -94,7 +94,7 @@ X06905,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 �
 X06906,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
 X06907,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
 X06908,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
-X06910,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
+X06910,2,호러브링거N → 콜트휘리언: AP/HP+2,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
 X06922,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
 X06923,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
 X06924,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,equip_rule,만능능력: 아이템 장착 제한 없음; 자기 레벨 미만 아이템 장착 시 소울 비용 없음,while_on_field,medium,3차 강화 유닛 규칙
@@ -124,7 +124,7 @@ X06894,8,전설의신발(DP+1),passive,상성카드=전설의신발,,self,modify
 X06906,3,페어리캔들(15%),passive,상성카드=페어리캔들,,self,modify_coin,coin_rate=+15%,while_on_field,medium,상성 카드 표기 15%를 코인률로 해석; medium
 X06907,3,투핸드캐리온(HC+1),passive,상성카드=투핸드캐리온,,self,modify_coin,hp_coin=+1,while_on_field,medium,상성효과
 X06908,3,"천상의은사(AP+1,HP+1)",passive,상성카드=천상의은사,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
-X06910,3,"호러브링거N → 콜트휘리언: AP/HP+2, AC+1",passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X06910,3,"AC+1,",passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
 X06910,4,AC+1,passive,상성카드=호러브링거N,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
 X06910,5,콜트휘리언 → 호러브링거N : AP/HP+2,passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
 X06918,3,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",passive,상성카드=머미스틱,,self,modify_stats,"AP+1, HP+2",while_on_field,medium,상성효과
@@ -140,3 +140,5 @@ X06958,8,패황의전투마 AP+1,passive,상성카드=패황의전투마,,self,m
 X06974,3,드루이드로드를 장착하면 AP/HP+1 효과를 받습니다.,passive,상성카드=드루이드로드,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
 X06977,2,시온에게 AP/DP/HP+1의 효과를 주고,passive,상성카드=시온,,other,modify_stats,"AP+1, DP+1, HP+1",while_on_field,medium,상성효과
 X06977,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성카드=시온,,self,modify_stats,"AP+1, DP+1, HP+1",while_on_field,medium,상성효과
+X06910,5,콜트휘리언 → 호러브링거N : AP/HP+2,passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X06910,6,AC+1.,passive,상성카드=호러브링거N,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
