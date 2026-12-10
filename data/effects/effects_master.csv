@@ -19325,7 +19325,7 @@ X09247,2,자신의 이름과 다른 적 핸드 마법 1의 이름으로 자신�
 X09247,3,자신 파괴시 적 필드 유닛 전체 AP가 0으로 변경되고,on_destroy,,,all_enemies,set_attack_power,AP=0,permanent,high,
 X09247,4,AP에 기호가 있으면 기호를 삭제한뒤 AP를 0으로 영구히 변경시킨다,on_destroy,AP에 기호 있음,,all_enemies,remove_symbol,AP 기호 삭제,permanent,medium,조건 분기
 X09255,1,소울 코스트시 자신의 킬수를 0으로 변경,on_soul_cost,,,self,reset_kill_count,킬수=0,instant,high,
-X09255,2,변경된 킬 수만큼 아군 필드 빈공간에 손오공을 소환한다,on_soul_cost,,,ally_empty_slot,summon_rule,변경 전 킬수만큼 손오공 소환,instant,medium,킬수 연동
+X09255,2,변경된 킬 수만큼 아군 필드 빈공간에 손오공,on_soul_cost,,,ally_empty_slot,summon_rule,변경 전 킬수만큼 손오공 소환,instant,medium,킬수 연동
 X09255,3,아군 핸드 카드 1을 소각하고,activated,,,ally_hand_card_one,destroy,아군 핸드 카드 소각,instant,high,
 X09255,4,"소각장에 존재하는 최고레벨""손오공""카드를 핸드로 이동 시킨다",activated,,,ally_hand_card_one,move_card,소각장 최고레벨 손오공을 핸드로 이동,instant,medium,
 X09255,5,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,AP≥1,,enemy_field_unit_1,add_bonus_damage,추가데미지=동일 능력 아군 유닛 수,this_attack,medium,
