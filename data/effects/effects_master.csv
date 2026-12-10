@@ -2050,7 +2050,7 @@ X01028,1,변이 상태를 3턴간 부여,on_enchant,슬롯 위치 소속; 유지
 X01028,2,마녀의모자 상태를 3턴간 부여,on_enchant,,,slot_unit,apply_status,status=마녀의모자,n_turns:3,high,인첸트1210(Opus)
 X01029,1,아군 핸드 카드 1을 소각,on_enchant,슬롯 불 장비,,ally_hand_card_one,discard_card,count=1,instant,high,인첸트1210(Opus)
 X01029,2,슬롯 유닛을 마신군주로 교체,on_enchant,,,slot_unit,transform_card,card=마신군주,instant,high,인첸트1210(Opus)
-X01030,1,적 필드 유닛 전체 킬 수의 합만큼 HP 감소,on_enchant,슬롯 카드가 유닛,,slot_unit,modify_stats,hp=-적 필드 킬수 합,n_turns:1,medium,감소 대상은 슬롯 유닛으로 해석; 인첸트1210(Opus)
+X01030,1,적 필드 유닛 전체 킬 수의 합만큼 HP 감소,on_enchant,슬롯 카드가 유닛,,slot_unit,modify_stats,hp=-적 필드 킬수 합,n_turns:1,high,사용자확인: 슬롯 유닛; 인첸트1210(Opus)
 X01030,2,아군 다음위치의 슬롯으로 피의투기장 인챈트 이동,on_enchant,슬롯 카드가 마법,,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,인첸트1210(Opus)
 X01031,1,빙결 상태를 아군필드 유닛 전체에게 2턴간 부여,on_enchant,슬롯 마법; 1~2 하급/3~4 중급/5+ 상급빙결,,all_allies,apply_status,status=레벨별 빙결,n_turns:2,high,인첸트1210(Opus)
 X01031,2,적 필드 슬롯 1번으로 폭설 인챈트 카드 이동,on_enchant,,,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
