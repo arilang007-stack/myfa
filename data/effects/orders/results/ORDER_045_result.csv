@@ -231,3 +231,25 @@ X09177,1,자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_
 X09178,1,"대진파 : 상태해제시, 적 필드 최고레벨 유닛 1에게 스턴 상태를 1턴간 부여한다.",on_status_end,,,enemy_field_unit_1,apply_status,스턴 상태,n_turns:1,high,카오스스카이·영혼각인·상태 효과
 X09178,1,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,modify_stats,"AP-2, DP-1, HP-2",n_turns:1,high,카오스스카이·영혼각인·상태 효과
 X09178,1,"스턴 상태 : AP -2 / DP -1 / HP -2, 혼란공격기술 부여.",on_status_start,,,self,grant_skill,혼란공격기술,n_turns:1,high,카오스스카이·영혼각인·상태 효과
+X09192,1,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다.",on_summon,,,self,apply_status,"열사 상태 1턴, 휴식 상태 2턴",n_turns:2,medium,상태·소환·추가 능력
+X09192,1,열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,,,self,convert_soul,자신 유소울 1을 유지비로 변경,instant,medium,상태·소환·추가 능력
+X09192,1,휴식상태 : HP+2.,on_status_start,,,self,modify_stats,HP+2,n_turns:2,high,상태·소환·추가 능력
+X09199,1,유년의기억 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,,,self,apply_status,유년의기억 상태,instant,high,상태·소환·추가 능력
+X09199,1,"유년의기억 : 상태해제시, 적 필드 최고레벨 유닛 전체가 보유한 기술,섀도우를 영구삭제",on_status_end,,,all_enemies,remove_ability,적 필드 최고레벨 유닛 전체 기술·섀도우 삭제,permanent,medium,상태·소환·추가 능력
+X09199,1,"각 유닛 삭제된 기술, 섀도우 수만큼 각각 공체 영구감소.",on_status_end,적 필드 최고레벨 유닛,,all_enemies,modify_stats,삭제된 기술·섀도우 수만큼 AP/HP 감소,permanent,medium,상태·소환·추가 능력
+X09199,1,섀도우쉬프트 : ○○ - 자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_race,아군 핸드 유닛 1의 종족으로 변경,permanent,medium,상태·소환·추가 능력
+X09199,1,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,아군 핸드 유닛 1의 소속으로 변경,permanent,medium,상태·소환·추가 능력
+X09199,1,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,,self,modify_stats,AP/HP+1,permanent,high,상태·소환·추가 능력
+X09199,1,하급강화 상태 : AP/HP+1.,on_status_start,,,self,modify_stats,AP/HP+1,n_turns:1,high,상태·소환·추가 능력
+X09107,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09108,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09109,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09153,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09154,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09155,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09156,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09157,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09158,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09159,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09178,1,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09111,1,적필드 킬수 없는 유닛은 성탄절 선물 장착,on_summon,적 필드 유닛 킬 수 없음,,all_enemies,equip_card,성탄절선물 장착,while_equipped,medium,상태·소환·추가 능력
