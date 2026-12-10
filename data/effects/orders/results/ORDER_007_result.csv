@@ -1,8 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X05044,1,아군 적군 필드 맨 뒤 유닛 소환소울을 NCS로 변경,activated,아군·적군 필드 유닛이 각각 1개 이상,,other,change_attribute,아군·적군 필드 맨 뒤 유닛 각각 소환소울=NCS,instant,medium,복합 효과
-X05044,2,각각 상대 핸드 빈공간 1로 이동,activated,아군·적군 필드 유닛이 각각 1개 이상,,last_enemy_field_unit,change_attribute,소환소울=NCS,instant,medium,복합 효과
-X05044,3,이동한 두 유닛의 레벨 차이(절대값)만큼 아군 유닛 전체 공체 증가,activated,아군·적군 필드 유닛이 각각 1개 이상,,last_ally_field_unit,move_card,상대 핸드 빈공간1로 이동,instant,medium,복합 효과
-X05044,4,이동한 / 두 유닛의 레벨 차이(절대값)만큼 / 아군 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,AP/HP 증가=이동한 두 유닛 레벨 차이 절댓값,n_turns:1,medium,복합 효과
+X05044,2,각각 상대 핸드 빈공간 1로 이동,activated,아군·적군 필드 유닛이 각각 1개 이상,,other,move_card,아군·적군 필드 맨 뒤 유닛 각각 상대 핸드 빈공간1로 이동,instant,medium,복합 효과
+X05044,3,이동한 두 유닛의 레벨 차이(절대값)만큼 아군 유닛 전체 공체 증가,activated,,,all_allies,modify_stats,AP/HP 증가=이동한 두 유닛 레벨 차이 절댓값,n_turns:1,medium,복합 효과
 X05045,1,순서대로 필드 다음 위치 소환,activated,아군 핸드 숲속성 마법1 레벨+숲속성 유닛1 레벨=10,,ally_empty_slot,summon_rule,핸드 1번 카드 먼저 소환; 다음 위치,instant,medium,복합 효과
 X05046,1,아군 적군 핸드 빈 공간 수 미만 / 레벨의 적군 필드 유닛 전체 자신 / 의 공방체 수치 중 자신의 레벨을 / 초과하는 수치 모두 ▼1로 변경,activated,대상 적 유닛 레벨<아군·적군 핸드 빈공간 수,,all_enemies,set_symbol,자신의 AP/DP/HP 중 레벨 초과 수치에 ▼1 설정,n_turns:1,medium,복합 효과
 X05046,2,"공방체에 ▲,* 기호가 있는 수치는 변동되지 않습니다",activated,AP/DP/HP에 ▲ 또는 * 기호가 있으면 해당 수치 제외,,all_enemies,set_symbol,▲·* 기호 수치는 변경하지 않음,n_turns:1,medium,복합 효과
