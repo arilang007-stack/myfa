@@ -8426,7 +8426,7 @@ X03976,2,"2,",activated,감소량=아군 백필드 모래언덕 수,,enemy_field
 X03976,3,3 AP 감소,activated,감소량=아군 백필드 모래언덕 수,,enemy_field_unit_3,modify_stats,ap=-(아군 모래언덕 수),n_turns:1,medium,적군 유닛 1·2·3에 각각 적용
 X03977,1,"적 유닛 전체 AP=0,",activated,적군 필드 유닛 전체,,all_enemies,set_stats,ap=0,n_turns:1,high,
 X03977,2,HP-3.,activated,적군 필드 유닛 전체,,all_enemies,modify_stats,hp=-3,n_turns:1,high,
-X03978,1,1의 Lv을 무소울 1로 한다.,activated,아군 및 적군 핸드의 첫 번째 마법 카드,,other,other,preserve_colored_soul_cost=true;neutral_soul_cost=1,n_turns:1,high,각 진영 핸드의 첫 번째 마법 카드에 적용. 기존 유소울 비용은 유지하고 무소울 비용만 1로 설정(예: 2유소울 3무소울 → 2유소울 1무소울). 카드가 핸드에 있는 동안 적용하는 비용 변경; 전용 operation/기간 enum 부재로 other 사용.; 기간정리1210:R2/Q3
+X03978,1,1의 Lv을 무소울 1로 한다.,activated,아군 및 적군 핸드의 첫 번째 마법 카드,,other,other,preserve_colored_soul_cost=true;neutral_soul_cost=1,permanent,high,각 진영 핸드의 첫 번째 마법 카드에 적용. 기존 유소울 비용은 유지하고 무소울 비용만 1로 설정(예: 2유소울 3무소울 → 2유소울 1무소울). 카드가 핸드에 있는 동안 적용하는 비용 변경; 전용 operation/기간 enum 부재로 other 사용.; 기간정리1210:R2/Q3; 레벨익스텐션 영구(사용자 확인: 핸드 카드 변경은 지속)
 X03979,1,아군 핸드 빈공간 1에 위치 / 하는 적 1에게 아군 적군 / 남은 무소울로 데미지,activated,대상 적군 유닛 슬롯=아군 핸드 첫 빈 공간 번호;피해량=아군+적군 남은 무소울 합,,other,deal_damage,damage=양 진영 남은 무소울 합,instant,medium,슬롯 번호 대상 선택 enum 부재
 X03979,2,(남은 소울 모두 파괴),activated,양 진영 남은 소울 전체,,game,remove_soul,soul=아군·적군 남은 소울 전체,instant,medium,양 진영 남은 소울 전체 제거
 X03980,1,"적군 필드 마법카드의 레벨 / 만큼 아군 다음턴 암흑소울 / 증가,",activated,증가량=적군 필드 마법 카드 레벨 합,,own_player,generate_soul,dark_soul=+(적군 필드 마법 카드 레벨 합);when=next_turn,instant,high,
