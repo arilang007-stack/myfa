@@ -6,8 +6,8 @@ X05494,4,순환공격 기술 부여,activated,아발론의영광을 아군 핸�
 X05495,1,적 필드 유닛1을 / 위치소속(영구)과 NCS소울로 변 / 경후 아군 핸드 빈공간1에 이동,activated,아군 필드 유닛 모두 위치소속; 대상 능력이 아군 필드 위치 유닛1과 다름; 아군 핸드 빈공간 존재,,enemy_field_unit_1,change_affiliation,위치 소속 영구 변경 및 NCS소울로 변경 후 아군 핸드 이동,permanent,medium,복합
 X05495,2,"아군 핸드 ""어둠의 / 마법"",""마녀의총애"" 레벨1 감소",activated,발동 후 백필드 생성소울이 모두 암흑,,ally_hand_card_one,modify_level,어둠의마법·마녀의총애 레벨-1,instant,high,특수 후속 효과
 X05496,1,아군 필드 유닛1의 유지비를 영구 / 히 1 증가,activated,,,ally_field_unit_1,modify_upkeep,유지비+1,permanent,high,
-X05496,2,"아군 필드 유닛 수+1만큼 적 필드 / 유닛 1,2에게 HP 데미지를 주고",activated,아군 필드 뱀파이어 유닛 존재,,enemy_field_unit_1,deal_damage,HP 피해량=아군 필드 뱀파이어 종족 유닛 수+1,instant,medium,복합; 적 1번
-X05496,3,"아군 필드 유닛 수+1만큼 적 필드 / 유닛 1,2에게 HP 데미지를 주고",activated,아군 필드 뱀파이어 유닛 존재,,enemy_field_unit_2,deal_damage,HP 피해량=아군 필드 뱀파이어 종족 유닛 수+1,instant,medium,복합; 적 2번
+X05496,2,"유닛 1,2에게 HP 데미지를 주고",activated,아군 필드 뱀파이어 유닛 존재,,enemy_field_unit_1,deal_damage,HP 피해량=아군 필드 뱀파이어 종족 유닛 수+1,instant,medium,복합; 적 1번
+X05496,3,HP 데미지를 주고,activated,아군 필드 뱀파이어 유닛 존재,,enemy_field_unit_2,deal_damage,HP 피해량=아군 필드 뱀파이어 종족 유닛 수+1,instant,medium,복합; 적 2번
 X05496,4,"1레벨 증가한 ""성의통로"" / 1을 아군 필드 빈공간에 행동불능 / 으로 재생성한다",activated,아군 필드 유닛1 유지비≥3; 성의통로 레벨<3; 필드 빈공간,,ally_field_unit_1,create_card,1레벨 증가한 성의통로 재생성; 행동불능,instant,medium,복합
 X05497,1,적 필드 유닛1을 파괴한 후,activated,장착 화염공격기술부여 아이템 레벨 홀짝=적 유닛 레벨 홀짝,,enemy_field_unit_1,destroy,적 필드 유닛1 파괴,instant,high,
 X05497,2,장착된 아이템1을 1레벨 감소시 / 켜 아군 핸드로 이동시킨다,activated,적 유닛 파괴 성공,,equipped_unit,move_card,장착 아이템 레벨-1 후 아군 핸드로 이동,instant,medium,복합
@@ -73,8 +73,8 @@ X05520,1,아군 필드 촉 소속 유닛 1의 공방체+3,activated,아군 필�
 X05520,2,해당 유닛 이외 아군 필드 유닛 전체 공방체-1,activated,아군 필드 촉 소속 유닛 수≥2; 대상 제외 1번,,all_allies,modify_stats,AP-1 / DP-1 / HP-1,instant,high,
 X05520,3,아군 필드 촉 소속 유닛 1의 공방체+3. (페널티 제거),activated,아군 필드 촉의명장 존재,,ally_field_unit_1,modify_stats,AP+3 / DP+3 / HP+3,instant,high,특수 분기
 X05521,1,아군 필드 유닛 1에게 만취 상태를 1턴간 부여하고,activated,,,ally_field_unit_1,apply_status,"만취 상태(AP-3, DP-2, HP+1, 코인확률+20%)",n_turns:1,high,
-X05521,2,"적 필드 유닛 1,2에게 만취 상태를 2턴 부여",activated,,,enemy_field_unit_1,apply_status,만취 상태,n_turns:2,high,적 1번
-X05521,3,"적 필드 유닛 1,2에게 만취 상태를 2턴 부여",activated,,,enemy_field_unit_2,apply_status,만취 상태,n_turns:2,high,적 2번
+X05521,2,"적 필드 유닛 1,2에게",activated,,,enemy_field_unit_1,apply_status,만취 상태,n_turns:2,high,적 1번
+X05521,3,만취 상태를 2턴 부여,activated,,,enemy_field_unit_2,apply_status,만취 상태,n_turns:2,high,적 2번
 X05521,4,아군 백필드 빈공간1에 푸른초원1을 생성 후 남은 무소울 0,activated,아군 남은 무소울≥10,,ally_backfield_terrain,create_card,푸른초원 지형1 생성; 아군 남은 무소울=0,instant,high,
 X05522,1,적 필드 유닛 3레벨 이상 유닛 전체 자신의 무소울+1만큼의 유지턴을 가진 등용 상태를 부여한다,activated,적 필드 유닛 레벨≥3,,all_enemies,apply_status,등용 상태; 지속턴=각 유닛 무소울+1,n_turns:1,medium,복합
 X05523,1,아군 필드 유닛1 행동불능 후,activated,아군 필드 촉한의영웅 미존재,,ally_field_unit_1,apply_status,행동불능,instant,high,
