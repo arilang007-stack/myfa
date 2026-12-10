@@ -154,3 +154,24 @@ X09060,1,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무�
 X09060,1,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,,self,modify_stats,공체+1,permanent,medium,지형·소울·시크릿 상태 효과
 X09063,1,해당 유닛은 소환시 [경량화] 상태가 4턴부여됩니다.,on_summon,,,self,apply_status,경량화 상태,n_turns:4,high,지형·소울·시크릿 상태 효과
 X09063,1,"경량화 상태 : 상태 발동시 아군 핸드 슬롯 유닛 1의 유지비 1을 자신의 속성 유소울로 영구히 교체한다,(무속성이면 NCS).",on_status_start,아군 핸드 슬롯 1이 유닛,,ally_hand_unit_one,convert_soul,유지비 1을 해당 유닛 속성 유소울로 영구 교체 (무속성은 NCS),permanent,medium,지형·소울·시크릿 상태 효과
+X09065,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09065,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09065,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09066,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09066,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09066,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09067,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09067,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09067,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09068,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09068,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09068,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09069,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09069,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09069,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09070,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09070,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09070,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
+X09071,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,아군 백필드 지형 수 짝수,,all_allies,modify_coin,코인확률+20%,while_on_field,medium,포춘오오라·포춘크래쉬 공통 효과
+X09071,1,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,,,self,remove_ability,포춘오오라 능력 및 섀도우오라 능력 제거,instant,medium,포춘오오라·포춘크래쉬 공통 효과
+X09071,1,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,,,all_allies,modify_stats,AP/HP+2,n_turns:1,high,포춘오오라·포춘크래쉬 공통 효과
