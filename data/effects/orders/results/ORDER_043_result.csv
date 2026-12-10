@@ -85,3 +85,45 @@ X08917,1,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를
 X08917,1,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
 X08917,1,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
 X08917,1,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08929,1,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,망각 상태,n_turns:3,high,1차 강화·소환 상태 효과
+X08929,1,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,,,self,grant_skill,일반공격 기술,n_turns:3,medium,1차 강화·소환 상태 효과
+X08929,1,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,,,self,modify_coin,coin=-1,n_turns:3,medium,1차 강화·소환 상태 효과
+X08933,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08934,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08935,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08936,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08937,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08938,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08939,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08940,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08942,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08943,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08944,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08945,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08946,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08933,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08933,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08934,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08934,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08935,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08935,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08936,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08936,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08937,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08937,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08938,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08938,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08939,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08939,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08940,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08940,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08942,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08942,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08943,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08943,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08944,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08944,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08945,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08945,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08946,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08946,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
