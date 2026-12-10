@@ -161,38 +161,38 @@ X08358,4,"용의인장""의 ap/hp 수치를 영구히 2 증가시킨다.",on_des
 X08359,1,아군 핸드 슬롯카드 1을 소각,on_kill,적 유닛 파괴,,ally_hand_card_one,discard_card,아군 핸드 슬롯 카드1 소각,instant,high,서먼녹스
 X08359,2,1~6레벨(20종) 사이의 녹스 아티스트 카드 중 지정된 랜덤 유닛 1을 다음 위치에 행동가능으로 소환,on_kill,적 유닛 파괴; 핸드 슬롯카드 소각 후,,next_ally_field_unit,create_card,녹스 아티스트 1~6레벨 20종 중 지정 랜덤 유닛1 행동가능 소환,instant,medium,서먼녹스
 X08359,3,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1,passive,자신과 아티스트가 동일한 아군 필드 유닛; 자신 제외,,all_allies,modify_stats,"AP+1, HP+1",while_on_field,medium,아티스트 오라
-X08342,3,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
-X08342,4,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
-X08342,5,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
-X08342,6,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
-X08342,7,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
-X08342,8,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
-X08342,9,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
-X08343,3,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
-X08343,4,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
-X08343,5,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
-X08343,6,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
-X08343,7,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
-X08343,8,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
-X08343,9,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
-X08344,3,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
-X08344,4,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
-X08344,5,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
-X08344,6,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
-X08344,7,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
-X08344,8,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
-X08344,9,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
-X08345,3,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
-X08345,4,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
-X08345,5,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
-X08345,6,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
-X08345,7,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
-X08345,8,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
-X08345,9,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
-X08346,3,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
-X08346,4,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
-X08346,5,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
-X08346,6,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
-X08346,7,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
-X08346,8,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
-X08346,9,아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08342,3,아군 필드,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08342,4,아군 핸드,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08342,5,적군 핸드,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08342,6,매턴마다 아군,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08342,7,매턴마다 적군,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08342,8,매턴마다 아군 핸드,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08342,9,매턴마다 적군 핸드,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08343,3,아군 필드,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08343,4,아군 핸드,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08343,5,적군 핸드,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08343,6,매턴마다 아군,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08343,7,매턴마다 적군,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08343,8,매턴마다 아군 핸드,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08343,9,매턴마다 적군 핸드,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08344,3,아군 필드,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08344,4,아군 핸드,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08344,5,적군 핸드,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08344,6,매턴마다 아군,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08344,7,매턴마다 적군,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08344,8,매턴마다 아군 핸드,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08344,9,매턴마다 적군 핸드,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08345,3,아군 필드,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08345,4,아군 핸드,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08345,5,적군 핸드,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08345,6,매턴마다 아군,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08345,7,매턴마다 적군,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08345,8,매턴마다 아군 핸드,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08345,9,매턴마다 적군 핸드,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08346,3,아군 필드,on_summon,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08346,4,아군 핸드,on_summon,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08346,5,적군 핸드,on_summon,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08346,6,매턴마다 아군,turn_start,프론트 필드에 소환된 이후,,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08346,7,매턴마다 적군,turn_start,프론트 필드에 소환된 이후,,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08346,8,매턴마다 아군 핸드,turn_start,프론트 필드에 소환된 이후,,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08346,9,매턴마다 적군 핸드,turn_start,프론트 필드에 소환된 이후,,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
