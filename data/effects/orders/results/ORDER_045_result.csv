@@ -109,3 +109,45 @@ X09126,1,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,,
 X09126,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,공통 상태·보조 효과
 X09126,1,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:2,high,공통 상태·보조 효과
 X09126,1,하급생명회복 상태 : HP+1.,on_status_start,,,self,modify_stats,HP+1,n_turns:2,high,공통 상태·보조 효과
+X09134,1,해당 유닛은 필드 소환시 상실의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,상실의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 스니치 유닛 수,,self,modify_stats,스니치 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 터스트 유닛 수,,self,modify_stats,터스트 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09134,1,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 게프 유닛 수,,self,modify_stats,게프 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,1,해당 유닛은 필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,폭염의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 팔리시 유닛 수,,self,modify_stats,팔리시 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 베니아 유닛 수,,self,modify_stats,베니아 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09135,1,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 디컨 유닛 수,,self,modify_stats,디컨 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,1,해당 유닛은 필드 소환시 북극의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,북극의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트윈폴 유닛 수,,self,modify_stats,트윈폴 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴락 유닛 수,,self,modify_stats,폴락 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09136,1,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴칸 유닛 수,,self,modify_stats,폴칸 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,1,해당 유닛은 필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,작은자의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 닉키 유닛 수,,self,modify_stats,닉키 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 히트브로 유닛 수,,self,modify_stats,히트브로 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09137,1,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 프린 유닛 수,,self,modify_stats,프린 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,1,해당 유닛은 필드 소환시 기갑의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,기갑의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 엉클빅 유닛 수,,self,modify_stats,엉클빅 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 레이어 유닛 수,,self,modify_stats,레이어 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09138,1,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 퍼렌 유닛 수,,self,modify_stats,퍼렌 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,1,해당 유닛은 필드 소환시 지저의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,지저의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 슬린 유닛 수,,self,modify_stats,슬린 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 드레일 유닛 수,,self,modify_stats,드레일 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09139,1,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트론 유닛 수,,self,modify_stats,트론 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,1,해당 유닛은 필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,뇌광의 유대 상태,persistent,high,유대·룬워드·카로넬 상태 효과
+X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 버마 유닛 수,,self,modify_stats,버마 유닛 수만큼 AP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 네퍼 유닛 수,,self,modify_stats,네퍼 유닛 수만큼 HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09140,1,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 티아 유닛 수,,self,modify_stats,티아 유닛 수만큼 AP/HP 증가,persistent,medium,유대·룬워드·카로넬 상태 효과
+X09141,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09142,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09143,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09144,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09145,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09146,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09147,1,"룬워드 : 자신 파괴시, 자신 레벨 이하인 아군필드 유닛전체 광폭화상태 2턴간 부여.",on_destroy,아군 필드 유닛 레벨이 자신 레벨 이하,,all_allies,apply_status,광폭화 상태,n_turns:2,medium,유대·룬워드·카로넬 상태 효과
+X09148,1,적 백필드에 매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다.,on_kill,적 백필드에 매직랜드가 없음,,own_player,generate_soul,아군 다음 턴 생성 무소울+1,instant,high,유대·룬워드·카로넬 상태 효과
+X09148,1,"수호의문장 : 방어시, 상대의 레벨이 자신레벨 미만이면 일반공격으로 변경하고, 능력을 영구히 제거한 후 공격을 받는다.",on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,replace_skill,일반공격으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,1,능력을 영구히 제거한 후 공격을 받는다.,on_defend,상대 레벨이 자신 레벨 미만,,enemy_field_unit_1,remove_ability,능력 제거,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,1,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,유대·룬워드·카로넬 상태 효과
+X09148,1,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,유대·룬워드·카로넬 상태 효과
+X09148,1,해당 유닛은 핸드에서 필드로 소환될 때 소울그리드 상태 부여 후 바로 해제되며 효과가 발동됩니다.,on_summon,핸드에서 필드로 소환,,self,apply_status,소울그리드 상태,instant,high,유대·룬워드·카로넬 상태 효과
+X09148,1,소울그리드 : 상태 해제시 해당 유닛의 유지비 이하의 레벨인 아군 핸드 슬롯 1의 유닛1을 아군 필드 빈공간에 이동시킨다.,on_status_end,"아군 핸드 슬롯 1 유닛 레벨이 해당 유닛 유지비 이하, 아군 필드 빈공간",,ally_hand_unit_one,move_card,아군 필드 빈공간으로 이동,instant,medium,유대·룬워드·카로넬 상태 효과
