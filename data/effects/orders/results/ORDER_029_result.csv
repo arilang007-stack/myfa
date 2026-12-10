@@ -172,5 +172,5 @@ X06646,5,거북요리사에게 장착시 +1 / 0 / +1 상성 효과,activated,거
 X06647,1,아군 핸드/필드 카드,activated,,,all_allies,modify_stats,AP/HP 증가량=아군 핸드/필드 카드 종류 수,n_turns:1,medium,카드 종류 수
 X06647,2,유닛의 수는 1) 아군 핸드/필드 카드종류수 이하 2) 아군 핸드/필드,activated,,,other,create_card,"신록의무녀 수=min(아군 핸드/필드 카드 종류 수, 아군 핸드/필드 빈공간 수 중 작은 값)",instant,medium,핸드·필드 각각 빈공간 수 중 적은 수
 X06647,3,"0 / 2+C1. / ★ 신록의소쿠리 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
-X06647,4,신록의소쿠리 1차강화능력 보유,activated,,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
+X06647,4,1차 강화능력 보유,activated,,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
 X06647,5,신록의무녀에게 장착시 +1 / 0 / +1 상성 효과,activated,대상이 신록의무녀,,equipped_unit,modify_stats,"AP+1, DP=0, HP+1",while_equipped,medium,상성 효과
