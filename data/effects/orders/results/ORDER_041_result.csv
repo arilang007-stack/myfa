@@ -77,3 +77,94 @@ X08765,1,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군
 X08765,1,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,공통 오라·상태 효과
 X08766,1,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,소환 시 또는 매 턴 소울 코스트 시,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,공통 오라·상태 효과
 X08766,1,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,,,self,apply_status,체인징컬러 상태,n_turns:1,high,공통 오라·상태 효과
+X08776,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08776,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08776,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08776,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08776,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08776,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08777,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08777,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08777,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08777,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08777,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08777,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08778,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08778,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08778,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08778,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08778,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08778,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08779,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08779,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08779,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08779,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08779,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08779,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08780,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08780,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08780,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08780,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08780,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08780,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08781,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08781,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08781,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08781,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08781,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08781,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08782,1,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08782,1,자신의 모든 섀도우 능력을 제거한다.,activated,,,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08782,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,,self,modify_stats,AP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08782,1,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,,self,modify_stats,HP+1,this_attack,medium,공통 세력·랜드블레싱·변환 효과
+X08782,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,grant_skill,일반공격 부여,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08782,1,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08783,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08783,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08783,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08784,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08784,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08784,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08785,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08785,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08785,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08786,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08786,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08786,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08787,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08787,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08787,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08788,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08788,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08788,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08789,1,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,,,self,apply_status,랜드블레싱 상태,n_turns:3,high,공통 세력·랜드블레싱·변환 효과
+X08789,1,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,,,self,modify_stats,적 백필드 LP=0 지형 수만큼 AP/HP 증가,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08789,1,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,,,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08790,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08791,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08792,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08793,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08794,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08795,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,1,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,,,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,1,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,기술봉쇄 및 환상압도,n_turns:1,medium,공통 세력·랜드블레싱·변환 효과
+X08796,1,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,1,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,,,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
