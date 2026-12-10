@@ -48,7 +48,7 @@ X08998,1,포레스트파워(공격기술) : 공격시 해당 히어로가 지닌
 X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
 X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
 X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
-X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,remove_ability,적 소각장 유닛 4장 삭제,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,적 소각장 유닛 4장 삭제,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
 X08912,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
 X08912,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
 X08912,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
@@ -244,7 +244,6 @@ X08989,2,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self
 X08989,3,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,누락된 분기·상태 효과
 X08989,4,"동일한 이름의 스렌 카드와 덱 수량이 다른 카드로서, 해당 카드가 먼저 덱에 들어가고 그 뒤에 4U 스렌 카드가 덱에 들어갈 경우 스렌 카드의 덱 수량은 4이며, 4U 스렌 카드가 덱에 먼저 들어가고 2U 스렌N 카드가 들어가는 경우 스렌N 카드의 덱 수량은 2입니다.",other,,,game,none,덱 수량 규칙 안내,,medium,누락된 분기·상태 효과
 X09002,6,"적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,next_enemy_field_unit,transform_card,데브로 교체,instant,medium,누락된 분기·상태 효과
-X09002,7,적 소각장 유닛을 4장 삭제한 후,on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,적 소각장 유닛 4장 삭제,instant,medium,누락된 분기·상태 효과
 X08974,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08975,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08976,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
@@ -259,6 +258,6 @@ X08998,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획�
 X08999,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X09000,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X09001,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X09002,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08956,1,적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,적 소각장 맨 위 카드가 1레벨 유닛,,next_ally_field_unit,create_card,적 소각장 맨 위 1레벨 유닛을 아군 필드 다음 위치에 소환,instant,medium,누락된 소환 효과
-X08973,1,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다.,on_summon,,,self,apply_status,하급 에카마엘 상태,n_turns:1,high,누락된 소환 효과
+X09002,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08956,5,적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,적 소각장 맨 위 카드가 1레벨 유닛,,next_ally_field_unit,create_card,적 소각장 맨 위 1레벨 유닛을 아군 필드 다음 위치에 소환,instant,medium,누락된 소환 효과
+X08973,6,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다.,on_summon,,,self,apply_status,하급 에카마엘 상태,n_turns:1,high,누락된 소환 효과
