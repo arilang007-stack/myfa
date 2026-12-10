@@ -1,18 +1,18 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X09015,1,"AP 1 이상 공격시, 상대의 AP가 5 이상이면 공격 후 상대의 AP/DP를 0으로 변경시킨다.",on_attack,상대의 AP가 5 이상,,opponent,set_stats,AP=0;DP=0,this_attack,medium,조건부 복합 효과
-X09017,1,희생자 → 제물탐색자 : 희생자 → 제물탐색자 : AP/HP+1,passive,상성카드=희생자,,self,modify_stats,희생자→제물탐색자:AP/HP+1,while_on_field,medium,상성효과
+X09017,1,희생자 → 제물탐색자 : AP/HP+1,passive,상성카드=희생자,,self,modify_stats,희생자→제물탐색자:AP/HP+1,while_on_field,medium,상성효과
 X09017,2,제물탐색자 → 희생자 : AP+1,passive,상성카드=제물탐색자,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09018,1,퍼밀리어버드 → 아너위치 : 퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성카드=퍼밀리어버드,,self,modify_stats,퍼밀리어버드→아너위치:AP/HP+1,while_on_field,medium,상성효과
+X09018,1,퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성카드=퍼밀리어버드,,self,modify_stats,퍼밀리어버드→아너위치:AP/HP+1,while_on_field,medium,상성효과
 X09018,2,아너위치 → 퍼밀리어버드 : AP+1,passive,상성카드=아너위치,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09019,1,호수의주인 → 루레이웨 : 호수의주인 → 루레이웨 : AP/HP+1,passive,상성카드=호수의주인,,self,modify_stats,호수의주인→루레이웨:AP/HP+1,while_on_field,medium,상성효과
+X09019,1,호수의주인 → 루레이웨 : AP/HP+1,passive,상성카드=호수의주인,,self,modify_stats,호수의주인→루레이웨:AP/HP+1,while_on_field,medium,상성효과
 X09019,2,루레이웨 → 호수의주인 : AP+1,passive,상성카드=루레이웨,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09020,1,도토리투척병 → 레이지휩 : 도토리투척병 → 레이지휩 : AP/HP+1,passive,상성카드=도토리투척병,,self,modify_stats,도토리투척병→레이지휩:AP/HP+1,while_on_field,medium,상성효과
+X09020,1,도토리투척병 → 레이지휩 : AP/HP+1,passive,상성카드=도토리투척병,,self,modify_stats,도토리투척병→레이지휩:AP/HP+1,while_on_field,medium,상성효과
 X09020,2,레이지휩 → 도토리투척병 : AP+1,passive,상성카드=레이지휩,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09021,1,파소에아처 → 파소에가디언 : 파소에아처 → 파소에가디언 : AP/HP+1,passive,상성카드=파소에아처,,self,modify_stats,파소에아처→파소에가디언:AP/HP+1,while_on_field,medium,상성효과
+X09021,1,파소에아처 → 파소에가디언 : AP/HP+1,passive,상성카드=파소에아처,,self,modify_stats,파소에아처→파소에가디언:AP/HP+1,while_on_field,medium,상성효과
 X09021,2,파소에가디언 → 파소에아처 : AP+1,passive,상성카드=파소에가디언,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09022,1,쫄딱망한핀톤 → 협상의대가 : 쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=쫄딱망한핀톤,,self,modify_stats,쫄딱망한핀톤→협상의대가:AP/HP+1,while_on_field,medium,상성효과
+X09022,1,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=쫄딱망한핀톤,,self,modify_stats,쫄딱망한핀톤→협상의대가:AP/HP+1,while_on_field,medium,상성효과
 X09022,2,협상의대가 → 쫄딱망한핀톤 : AP+1,passive,상성카드=협상의대가,,self,modify_stats,AP+1,while_on_field,medium,상성효과
-X09023,1,매지컬아처 → 피어스발탄 : 매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=매지컬아처,,self,modify_stats,매지컬아처→피어스발탄:AP/HP+1,while_on_field,medium,상성효과
+X09023,1,매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=매지컬아처,,self,modify_stats,매지컬아처→피어스발탄:AP/HP+1,while_on_field,medium,상성효과
 X09023,2,피어스발탄 → 매지털아처 : AP+1,passive,상성카드=피어스발탄,,self,modify_stats,AP+1,while_on_field,medium,상성효과
 X09024,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
 X09024,2,희생자 → 제물탐색자 : AP/HP+1,passive,상성카드=희생자,,self,modify_stats,AP+1;HP+1,while_on_field,medium,상성효과
