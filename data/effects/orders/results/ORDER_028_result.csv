@@ -84,7 +84,7 @@ X06173,1,적 백필드 지형1을 적 핸드 빈공간으로 이동,activated,,,
 X06173,2,적 필드 유닛1에게 HP 데미지,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=이동 지형 이름부족수,instant,medium,이름 부족수
 X06173,3,적 필드 유닛2에게 방체 단계별 데미지,activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지=이동 지형 이름 수,instant,medium,이름 수
 X06174,1,"아군 필드 유닛 1,2의 AP/HP를 영구히 1 증가시킨 후",activated,아군 필드 유닛 수≥2,,ally_field_unit_1,modify_stats,"AP+1, HP+1",permanent,high,
-X06174,2,광분공격기술을 영구히 부여한다,activated,아군 필드 유닛 수≥2,,ally_field_unit_1,grant_skill,광분공격,permanent,high,
+X06174,2,1 증가시킨 후 광분공격기술을 영구히 부여한다,activated,아군 필드 유닛 수≥2,,ally_field_unit_1,grant_skill,광분공격,permanent,high,
 X06174,3,유닛1의 AP/HP를 영구히 3 증가시킨 후,activated,아군 필드 유닛 수=1,,ally_field_unit_1,modify_stats,"AP+3, HP+3",permanent,high,
 X06174,4,3 증가시킨 후 광분공격기술을 영구히 부여한다,activated,아군 필드 유닛 수=1,,ally_field_unit_1,grant_skill,광분공격,permanent,high,
 X06174,5,2의 AP/HP를 영구히 1 증가시킨 후,activated,아군 필드 유닛 수≥2,,ally_field_unit_2,modify_stats,"AP+1, HP+1",permanent,high,두번째 대상
