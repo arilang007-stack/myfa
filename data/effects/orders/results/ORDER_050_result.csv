@@ -29,7 +29,7 @@ X00442,3,공체합이 0~10 일때 무소울 1을 지불,activated,공체합 0~10
 X00442,4,공체합이 11~19 일때 무소울 2,activated,공체합 11~19,,own_player,remove_soul,무소울2 소비,instant,medium,
 X00442,5,공체합이 20이상 일때 무소울 3을 지불,activated,공체합>=20,,own_player,remove_soul,무소울3 소비,instant,medium,
 X00447,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,modify_stats,공격 AP=자신 AP+자신 DP,this_attack,high,
-X00447,2,상대에게 공격시 자신의 AP에 DP를 더해 공격.,on_summon,프론트 필드; 소환시 및 이후 매턴,,all_enemies,transform_card,양측 핸드·필드 상태/섀도우 능력 유닛 일반 유닛화,permanent,medium,
+X00447,2,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경.,on_summon,프론트 필드; 소환시 및 이후 매턴,,all_enemies,transform_card,양측 핸드·필드 상태/섀도우 능력 유닛 일반 유닛화,permanent,medium,
 X00452,1,자신의 DP=0이 되고,on_attack,AP1 이상; DP>0,,self,set_stats,DP=0,this_attack,high,
 X00452,2,감소된 DP수치+1만큼 HP가 증가한다,on_attack,AP1 이상; 기존 DP>0,,self,modify_stats,HP+=감소 DP+1,this_attack,medium,
 X00452,3,필드 소환시 명예의부름 상태 4턴 보유,on_summon,,,self,apply_status,명예의부름,n_turns:4,medium,
