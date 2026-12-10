@@ -127,3 +127,38 @@ X08945,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self
 X08945,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
 X08946,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08946,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08948,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08948,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08948,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08948,1,☆ 상성카드 : 심마의관.,passive,,,self,none,상성카드=심마의관,,high,3차 강화·상성 규칙
+X08948,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=심마의관,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08949,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08949,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08949,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08949,1,☆ 상성카드 : 볼케닉코어.,passive,,,self,none,상성카드=볼케닉코어,,high,3차 강화·상성 규칙
+X08949,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=볼케닉코어,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08950,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08950,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08950,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08950,1,☆ 상성카드 : 얼음꽃.,passive,,,self,none,상성카드=얼음꽃,,high,3차 강화·상성 규칙
+X08950,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=얼음꽃,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08951,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08951,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08951,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08951,1,☆ 상성카드 : 신록의악기.,passive,,,self,none,상성카드=신록의악기,,high,3차 강화·상성 규칙
+X08951,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=신록의악기,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08952,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08952,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08952,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08952,1,☆ 상성카드 : 플레이트아머.,passive,,,self,none,상성카드=플레이트아머,,high,3차 강화·상성 규칙
+X08952,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=플레이트아머,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08953,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08953,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08953,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08953,1,☆ 상성카드 : 괴수봉인석.,passive,,,self,none,상성카드=괴수봉인석,,high,3차 강화·상성 규칙
+X08953,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=괴수봉인석,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08954,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08954,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08954,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08954,1,☆ 상성카드 : 세인트룬.,passive,,,self,none,상성카드=세인트룬,,high,3차 강화·상성 규칙
+X08954,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=세인트룬,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
