@@ -109,3 +109,34 @@ X06883,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포�
 X06884,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,포비든파워,persistent,high,무한턴 상태 부여
 X06884,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,,self,modify_stats,"AP+2, HP+2",persistent,medium,복합; 포비든파워 상태 효과
 X06884,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,,self,set_stats,HP=floor(HP/2),persistent,medium,복합; 포비든파워 상태 효과
+X06790,2,"물의정령술사 → 선더닛시N : AP/HP+2, DP+1",passive,상성카드=선더닛시N,,self,modify_stats,"AP/HP+2, DP+1",while_on_field,medium,상성효과
+X06790,3,코인률+10%,passive,상성카드=선더닛시N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X06790,4,"선더닛시N → 물의정령술사 : AP/HP+2, DP+1",passive,상성카드=선더닛시N,,self,modify_stats,"AP/HP+2, DP+1",while_on_field,medium,상성효과
+X06790,5,AC+1.,passive,상성카드=선더닛시N,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
+X06874,3,코인률+5%.,passive,상성카드=유령향로,,self,modify_coin,coin_rate=+5%,while_on_field,medium,상성효과
+X06894,2,전설의왕관(AP+1),passive,상성카드=전설의왕관,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06894,3,전설의반지(HP+1),passive,상성카드=전설의반지,,self,modify_stats,HP+1,while_on_field,medium,상성효과
+X06894,4,전설의검(HP+1),passive,상성카드=전설의검,,self,modify_stats,HP+1,while_on_field,medium,상성효과
+X06894,5,전설의방패(AP+1),passive,상성카드=전설의방패,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06894,6,전설의목걸이(AP+1),passive,상성카드=전설의목걸이,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06894,7,전설의갑옷(HP+1),passive,상성카드=전설의갑옷,,self,modify_stats,HP+1,while_on_field,medium,상성효과
+X06894,8,전설의신발(DP+1),passive,상성카드=전설의신발,,self,modify_stats,DP+1,while_on_field,medium,상성효과
+X06906,3,페어리캔들(15%),passive,상성카드=페어리캔들,,self,modify_coin,coin_rate=+15%,while_on_field,medium,상성 카드 표기 15%를 코인률로 해석; medium
+X06907,3,투핸드캐리온(HC+1),passive,상성카드=투핸드캐리온,,self,modify_coin,hp_coin=+1,while_on_field,medium,상성효과
+X06908,3,"천상의은사(AP+1,HP+1)",passive,상성카드=천상의은사,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
+X06910,3,"호러브링거N → 콜트휘리언: AP/HP+2, AC+1",passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X06910,4,AC+1,passive,상성카드=호러브링거N,,self,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
+X06910,5,콜트휘리언 → 호러브링거N : AP/HP+2,passive,상성카드=호러브링거N,,self,modify_stats,"AP+2, HP+2",while_on_field,medium,상성효과
+X06918,3,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",passive,상성카드=머미스틱,,self,modify_stats,"AP+1, HP+2",while_on_field,medium,상성효과
+X06923,3,플레임스트링(AC+1 +10%),passive,상성카드=플레임스트링,,self,modify_coin,ap_coin=+1; coin_rate=+10%,while_on_field,medium,상성효과
+X06951,3,휴대용대포를 장착하면 AP/HP+1효과를 받습니다.,passive,상성카드=휴대용대포,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
+X06958,2,패황의망토 AP+1,passive,상성카드=패황의망토,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06958,3,패황의갑주 AP+1,passive,상성카드=패황의갑주,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06958,4,패황의대부 HP+1,passive,상성카드=패황의대부,,self,modify_stats,HP+1,while_on_field,medium,상성효과
+X06958,5,패황의투구 HP+1,passive,상성카드=패황의투구,,self,modify_stats,HP+1,while_on_field,medium,상성효과
+X06958,6,패황의철장갑 DP+1,passive,상성카드=패황의철장갑,,self,modify_stats,DP+1,while_on_field,medium,상성효과
+X06958,7,패황의석궁 DP+1,passive,상성카드=패황의석궁,,self,modify_stats,DP+1,while_on_field,medium,상성효과
+X06958,8,패황의전투마 AP+1,passive,상성카드=패황의전투마,,self,modify_stats,AP+1,while_on_field,medium,상성효과
+X06974,3,드루이드로드를 장착하면 AP/HP+1 효과를 받습니다.,passive,상성카드=드루이드로드,,self,modify_stats,"AP+1, HP+1",while_on_field,medium,상성효과
+X06977,2,시온에게 AP/DP/HP+1의 효과를 주고,passive,상성카드=시온,,other,modify_stats,"AP+1, DP+1, HP+1",while_on_field,medium,상성효과
+X06977,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성카드=시온,,self,modify_stats,"AP+1, DP+1, HP+1",while_on_field,medium,상성효과
