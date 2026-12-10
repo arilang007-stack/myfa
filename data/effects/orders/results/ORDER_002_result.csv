@@ -53,7 +53,7 @@ X04798,1,아군 필드 유닛 1에게 정화상태 ,activated,,,ally_field_unit_
 X04798,2,상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체,on_status_end,,,self,transform_card,순수한영혼,instant,medium,상태 해제 시 교체
 X04798,3," 수만큼 적 1은 AP/DP/HP, 적 2는 ",activated,,,enemy_field_unit_1,modify_stats,AP/DP/HP 감소; 감소량=아군 유닛1 무소울 수,n_turns:1,medium,4-2 대상 지정·수치 복합
 X04798,4," 수만큼 적 1은 AP/DP/HP, 적 2는",activated,,,enemy_field_unit_2,modify_stats,AP/DP 감소; 감소량=아군 유닛1 무소울 수,n_turns:1,medium,4-2 대상 지정·수치 복합
-X04798,5,"수만큼 적 1은 AP/DP/HP, 적 2는 ",activated,,,enemy_field_unit_3,modify_stats,AP 감소; 감소량=아군 유닛1 무소울 수,n_turns:1,medium,적 3 target 전용 필드 값 없음; other로 보존 필요
+X04798,5,"수만큼 적 1은 AP/DP/HP, 적 2는 ",activated,,,other,modify_stats,AP 감소; 감소량=아군 유닛1 무소울 수,n_turns:1,medium,적 필드 유닛 3 전용 target 값 없음; 4-2 대상 지정은 분리했으며 대상 위치는 other로 보존
 X04799,1,아군 필드 노블 소속 유닛 전체 ,activated,,,all_allies,modify_coin,coin=+1,n_turns:1,medium,노블 소속 대상 제한
 X04799,2,공격코인 기호를 ×로 ,activated,,,all_allies,flip_symbol,공격코인=×,n_turns:1,medium,기호 변경
 X04799,3,매료공격기술 부여,activated,,,all_allies,grant_skill,매료공격,n_turns:1,medium,기술 부여
