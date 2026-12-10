@@ -1672,7 +1672,7 @@ X00853,2,고갈 상태를 2턴간 부여,on_enchant,아이템 미장착,,slot_un
 X00854,1,중급블라인드 상태 3턴간 부여,on_enchant,슬롯 카드가 유닛,,slot_unit,apply_status,status=중급블라인드,n_turns:3,high,인첸트1210(Opus)
 X00854,2,아군 슬롯 다음 위치에 그랜드컴퍼스 인첸트 복사 생성,on_enchant,슬롯 카드가 마법,,slot_enchant,create_card,card=그랜드컴퍼스 복사;destination=아군 다음 슬롯,instant,high,인첸트1210(Opus)
 X00855,1,슬롯 대지 속성 마법 카드 파괴,on_enchant,,,slot_card,destroy,,instant,high,인첸트1210(Opus)
-X00855,2,레벨만큼의 샌드스콜피온 카드를,on_enchant,수=파괴 마법 레벨,,next_ally_field_unit,create_card,card=샌드스콜피온;count=마법 레벨,instant,medium,소환 위치 미표기(다음 위치로 봄); 인첸트1210(Opus)
+X00855,2,레벨만큼의 샌드스콜피온 카드를,on_enchant,수=파괴 마법 레벨,,next_ally_field_unit,create_card,card=샌드스콜피온;count=마법 레벨,instant,high,사용자확인: 소유자 필드 다음 위치; 인첸트1210(Opus)
 X00855,3,레벨만큼의 유지턴을 지니는 중급 강화상태를 부여하여 소환,on_enchant,,,next_ally_field_unit,apply_status,status=중급강화;turns=마법 레벨,variable_turns,high,인첸트1210(Opus)
 X00856,1,슬롯 마법 카드 행동불능,on_enchant,,,slot_card,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00856,2,"아군 필드 유닛 1,2에게 중급블라인드 상태 부여",on_enchant,기간 표시 없음,,ally_field_unit_1,apply_status,status=중급블라인드,n_turns:1,medium,인첸트1210(Opus)
