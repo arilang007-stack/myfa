@@ -103,3 +103,47 @@ X08861,1,"천상의검 : 천상의위엄, +1 / 0 / +1.",on_equip,,,equipped_unit
 X08861,1,"천상의검개방(섀도우쉬프트) : ○○ - 자신이 천상의검을 장착하고 있으면, 적 필드 마법 1을 NCS소울로 아군 핸드 카드 1에 복사하여 교체한 후",activated,자신이 천상의검을 장착,,enemy_field_unit_1,transform_card,적 필드 마법 1을 NCS소울로 아군 핸드 카드 1에 복사·교체,instant,medium,추가 능력·상태 효과
 X08861,1,자신에게 장착된 천상의검을 삭제하고 자신의 유지비 1을 NCS소울로 영구히 변경한다.,activated,자신이 천상의검을 장착,,self,remove_ability,장착된 천상의검 삭제,instant,medium,추가 능력·상태 효과
 X08861,1,자신의 유지비 1을 NCS소울로 영구히 변경한다.,activated,자신이 천상의검을 장착,,self,convert_soul,유지비 1을 NCS소울로 변경,permanent,medium,추가 능력·상태 효과
+X08862,1,데스상태를 제외한 보유한 상태를 모두 제거하고,on_attack,추가데미지 적용 후,,enemy_field_unit_1,remove_status,데스 상태 제외 모든 상태 제거,instant,medium,복합 능력 분리
+X08862,1,"상대에게 상태가 없다면 데스, 중급블라인드 상태를 3턴간 부여한다.",on_attack,상대에게 상태가 없음,,enemy_field_unit_1,apply_status,데스 및 중급블라인드 상태,n_turns:3,medium,복합 능력 분리
+X08862,1,데스 상태 : 상태 해제시 소멸.,on_status_end,,,self,destroy,자신 소멸,instant,high,복합 능력 분리
+X08862,1,중급 블라인드 상태 : AP -4,on_status_start,,,self,modify_stats,AP-4,n_turns:3,high,복합 능력 분리
+X08862,1,"운명 : 자신 파괴시, 데스 상태를 제외한 상대의 보유 상태를 모두 제거한 후",on_destroy,,,enemy_field_unit_1,remove_status,데스 상태 제외 모든 상태 제거,instant,medium,복합 능력 분리
+X08862,1,고갈 상태를 2턴간 부여한다.,on_destroy,,,enemy_field_unit_1,apply_status,고갈 상태,n_turns:2,high,복합 능력 분리
+X08862,1,운명읽기(섀도우오라) : ●+●●●(연속 사용시 3소울 증가) / - 자신 공격턴 발동시 효과없음. 자신 방어턴 발동시 상대 남은 무소울에 따라 효과가 발동한다.,activated,자신 방어턴,,self,modify_stats,"상대 남은 무소울 0이면 아군 필드 유닛 1,2,3 HP+2; 1이면 유닛 1,2 HP+1; 2 이상이면 유닛 1 HP+1",instant,medium,복합 능력 분리
+X08863,1,"적 필드 유닛 1, 2의 각각의 ▲, ★기호를 강제로 ▼로 영구 변경후 DP를 -3으로 변경한다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_symbol,"▲, ★ 기호를 ▼로 변경",permanent,medium,복합 능력 분리
+X08863,1,"적 필드 유닛 1, 2의 각각의 ▲, ★기호를 강제로 ▼로 영구 변경후 DP를 -3으로 변경한다.",on_attack,AP 1 이상 공격,,enemy_field_unit_2,set_symbol,"▲, ★ 기호를 ▼로 변경",permanent,medium,복합 능력 분리
+X08863,1,DP를 -3으로 변경한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,DP=-3,permanent,high,복합 능력 분리
+X08863,1,DP를 -3으로 변경한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_2,set_stats,DP=-3,permanent,high,복합 능력 분리
+X08863,1,"지옥의권세 : 방어시, 상대의 DP 절대값만큼 AP/HP가 증가한 후 방어한다",on_defend,,,self,modify_stats,상대 DP 절대값만큼 AP/HP 증가,this_attack,medium,복합 능력 분리
+X08863,1,"끝없는화염(섀도우오라) : ●●+●●●(연속 사용시 3소울 증가) - 자신을 제외한 아군 필드 중급분노상태가 없는 유닛 1,2에게 중급분노상태를 1턴간 부여한다.",activated,중급분노 상태가 없는 아군 유닛,,ally_field_unit_1,apply_status,중급분노 상태,n_turns:1,medium,복합 능력 분리
+X08863,1,"끝없는화염(섀도우오라) : ●●+●●●(연속 사용시 3소울 증가) - 자신을 제외한 아군 필드 중급분노상태가 없는 유닛 1,2에게 중급분노상태를 1턴간 부여한다.",activated,중급분노 상태가 없는 아군 유닛,,ally_field_unit_2,apply_status,중급분노 상태,n_turns:1,medium,복합 능력 분리
+X08863,1,"중급분노상태 : AP,HP+3, DP-2.",on_status_start,,,self,modify_stats,"AP/HP+3, DP-2",n_turns:1,medium,복합 능력 분리
+X08864,1,"북해의저주 상태 : 상태 발동시, 4 - 상태 턴 수의 절대값만큼 AP/HP가 감소한다(무한턴시 7턴으로 처리).",on_status_start,,,self,modify_stats,AP/HP를 4-상태 턴 수 절대값만큼 감소 (무한턴은 7턴),n_turns:3,medium,복합 능력 분리
+X08864,1,상태 해제시 대상 소멸.,on_status_end,,,self,destroy,상태 부여 대상 소멸,instant,high,복합 능력 분리
+X08864,1,"북해의수호 : 자신 파괴시, ""스킬라퀸"" 1을 아군 백필드 ""바닷속풍경"" 수만큼 AP/HP를 영구히 증가시켜 아군 필드 맨 뒤에 소환 후",on_destroy,,,last_ally_field_unit,create_card,스킬라퀸 1을 바닷속풍경 수만큼 AP/HP 증가시켜 맨 뒤 소환,instant,medium,복합 능력 분리
+X08864,1,"아군 백필드 ""바닷속풍경"" 1을 아군 덱 맨 위로 이동시킨다.",on_destroy,,,ally_backfield_terrain,move_card,바닷속풍경 1을 아군 덱 맨 위로 이동,instant,medium,복합 능력 분리
+X08864,1,북해의바람(섀도우쉬프트) : ● - 자신에게 북해의바람 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,북해의바람 상태,n_turns:2,high,복합 능력 분리
+X08864,1,"북해의바람 상태 : 상태 해제시, 북해의지배자 전체 중 임의의 유닛 1을 아군 필드 빈공간에 소환한다(빈공간 없으면 소환안됨).",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,북해의지배자 중 임의 유닛 1 소환,instant,medium,복합 능력 분리
+X08865,1,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,equipped_unit,remove_ability,해당 아이템 기술 제거,permanent,medium,복합 능력 분리
+X08865,1,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,ally_discard_pile,move_card,아이템을 소각장에서 이동,instant,medium,복합 능력 분리
+X08865,1,자신의 AP/HP를 1 증가시키고,on_attack,아군 소각장에 숲속성 아이템이 없거나 이미 아이템을 장착함,,self,modify_stats,AP/HP+1,this_attack,medium,복합 능력 분리
+X08865,1,아군 필드 다음 행동가능한 유닛 1의 AP/HP를 2 증가시킨다.,on_attack,아군 소각장에 숲속성 아이템이 없거나 이미 아이템을 장착함,,next_ally_field_unit,modify_stats,AP/HP+2,n_turns:1,medium,복합 능력 분리
+X08865,1,"팜므파탈 : 자신 파괴시, 적 필드 추종자 공격기술을 보유한 유닛 1의 보유 상태를 모두 제거하고",on_destroy,적 필드 추종자 공격기술 보유 유닛,,enemy_field_unit_1,remove_status,보유 상태 모두 제거,instant,medium,복합 능력 분리
+X08865,1,속박 상태를 2턴간 부여한 후,on_destroy,적 필드 추종자 공격기술 보유 유닛,,enemy_field_unit_1,apply_status,속박 상태,n_turns:2,medium,복합 능력 분리
+X08865,1,적 필드 맨뒤에 행동불능으로 이동시킨다.,on_destroy,,,last_enemy_field_unit,move_card,적 필드 맨 뒤 행동불능 이동,instant,medium,복합 능력 분리
+X08865,1,"페로몬(섀도우오라) : ●● / - 적 필드에 추종자 공격기술을 보유한 유닛이 없으면, 적 필드 2레벨 이상 유닛 1에게 추종자 공격기술을 부여한다.",activated,"적 필드에 추종자 공격기술 보유 유닛이 없음, 대상 유닛 레벨 2 이상",,enemy_field_unit_1,grant_skill,추종자 공격기술,n_turns:1,medium,복합 능력 분리
+X08865,1,"추종자 : 공격시, 상대의 소속이 로드이면 자신의 AP=0, DP=0으로 만든 후 공격한다.",on_attack,상대 소속이 로드,,self,set_stats,"AP=0, DP=0",this_attack,medium,복합 능력 분리
+X08866,1,중급 강화 상태를 2턴간 부여한다.,on_kill,중급 강화 상태가 없는 아군 필드 다음 행동가능 유닛,,next_ally_field_unit,apply_status,중급 강화 상태,n_turns:2,high,복합 능력 분리
+X08866,1,"중급 강화상태: AP,HP+2 ,DP+1.",on_status_start,,,self,modify_stats,"AP/HP+2, DP+1",n_turns:2,high,복합 능력 분리
+X08866,1,"파워트렌스 : 자신 파괴시, 아군 필드 행동가능 다음 금속유닛 1에게 울티밋매터 장착.",on_destroy,,,next_ally_field_unit,equip_card,울티밋매터 장착,while_equipped,medium,복합 능력 분리
+X08866,1,생명의힘(섀도우쉬프트) : ● - 자신에게 생명의힘 상태를 2턴간 부여(바로 발동하지 않음).,activated,,,self,apply_status,생명의힘 상태,n_turns:2,high,복합 능력 분리
+X08866,1,"생명의힘 상태 : 상태 해제시, 자신에게 ""설계도""를 장착하고",on_status_end,,,self,equip_card,설계도 장착,while_equipped,medium,복합 능력 분리
+X08866,1,"아군 필드 슬롯 2에 ●●●●레벨이고 공방턴 발동하는 ""병기창고"" 인첸트를 장착한다.",on_status_end,,,slot_enchant,equip_card,슬롯 2에 병기창고 인첸트 장착,while_on_field,medium,복합 능력 분리
+X08867,1,"끝없는단련 : 방어시, 상대의 AP가 5이상이면 자신의 AP/HP를 영구히 1 증가시킨 후 데미지를 받는다",on_defend,상대 AP가 5 이상,,self,modify_stats,AP/HP+1,permanent,medium,복합 능력 분리
+X08867,1,라이벌(섀도우쉬프트) : ● / - 자신에게 계승의식 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,계승의식 상태,n_turns:2,high,복합 능력 분리
+X08867,1,"계승의식 상태 : 상태 해제시, 아군 필드 빈공간에 응축상태가 1턴간 부여된 ""코론"" 1을 소환한다.",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,응축 상태 1턴 부여된 코론 1 소환,instant,medium,복합 능력 분리
+X08868,1,"천상의지휘 : 방어시, 자신을 제외한 아군 필드 유닛 전체의 AP/HP를 2 증가시키고",on_defend,,,all_allies,modify_stats,자신 제외 아군 필드 AP/HP+2,this_attack,medium,복합 능력 분리
+X08868,1,"자신 파괴시, 자신을 제외한 아군 핸드필드 유닛 전체의 AP/HP를 2 증가시킨다.",on_destroy,,,all_allies,modify_stats,자신 제외 아군 핸드·필드 유닛 AP/HP+2,n_turns:1,medium,복합 능력 분리
+X08868,1,"매직쉴드 : ●● / - 적 필드에 마법 존재시, 적 필드 마법 1과 유닛 1의 슬롯 위치를 서로 교체한 후",activated,적 필드에 마법 존재,,slot_card,swap_stats,적 필드 마법 1과 유닛 1의 슬롯 위치 교체,instant,medium,복합 능력 분리
+X08868,1,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,,self,modify_stats,AP/HP-1,instant,medium,복합 능력 분리
+X08868,1,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,,self,remove_ability,자신의 섀도우 모두 삭제,instant,medium,복합 능력 분리
