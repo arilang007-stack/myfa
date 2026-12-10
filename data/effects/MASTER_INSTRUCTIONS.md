@@ -3,7 +3,7 @@
 새 채팅을 열 때마다 **이 파일을 맨 처음 끝까지** 읽고 그대로 따른다. 이 파일이 다른 모든 지시서·안내문과 다르면 **이 파일이 이긴다.** (옛 `CHATGPT_*.md`, 가이드의 "10~30개", "Python 건너뛰기" 등은 폐기됨)
 
 읽는 주소(전체 주소를 그대로 열 것):
-- 이 파일: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/MASTER_INSTRUCTIONS.md
+- 이 파일: https://raw.githubusercontent.com/arilang007-stack/myfa/chatgpt-workspace/data/effects/MASTER_INSTRUCTIONS.md
 - 열·허용 값 표: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/effect_classification_guide.md (이 파일 8장의 추가 허용 값이 우선)
 - 정답 예시: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/pilot_X00001-X00100.csv
 - 원문: https://raw.githubusercontent.com/arilang007-stack/myfa/main/data/effects/effects_unique.csv
