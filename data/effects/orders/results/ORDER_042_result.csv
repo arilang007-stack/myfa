@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08831,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,,,next_enemy_field_unit,apply_status,중급열사 상태 (즉시 발동하지 않음),n_turns:2,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08834,1,"범인검거 : 공격시, 상대가 증거자료를 장착하고 있거나 상대의 이름이 유력용의자인 경우 추가 3데미지를 준 후 다음턴 생성 무소울을 2 증가시킨다.",on_attack,상대가 증거자료를 장착했거나 상대 이름이 유력용의자,,enemy_field_unit_1,add_bonus_damage,+3 데미지,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08835,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08844,1,"플래툰어택 : AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상 공격,,all_allies,modify_stats,자신 제외 동일 소속 아군 핸드·필드 유닛 AP/HP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08846,1,"차원연결 : 적 1 파괴시, 아군 핸드 카드수 이하의 레벨을 가진 적 핸드 유닛 1을 아군 필드 맨 뒤에 행동불능으로 복사하여 소환한 후",on_kill,적 핸드 유닛 레벨이 아군 핸드 카드 수 이하,,enemy_hand_unit_one,create_card,적 핸드 유닛 복사하여 아군 필드 맨 뒤 행동불능 소환,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08847,1,어비스콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08848,1,인페르노콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08849,1,오션콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08850,1,포레스트콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08851,1,메탈콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08852,1,어스콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08853,1,세인트콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08856,1,"잭오랜턴 : 적 1 파괴시, 자신을 제외한 아군 필드 유닛 중 아이템을 장착하지 않은 유닛 1에게 무속성의 할로윈 아이템 카드를 장착시킨다.",on_kill,자신 제외 아군 필드 아이템 미장착 유닛,,ally_field_unit_1,equip_card,무속성 할로윈 아이템 장착,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08857,1,"잭오랜턴 : 적 1 파괴시, 자신을 제외한 아군 필드 유닛 중 아이템을 장착하지 않은 유닛 1에게 무속성의 할로윈 아이템 카드를 장착시킨다.",on_kill,자신 제외 아군 필드 아이템 미장착 유닛,,ally_field_unit_1,equip_card,무속성 할로윈 아이템 장착,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08859,1,"플래툰어택 : AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상 공격,,all_allies,modify_stats,자신 제외 동일 소속 아군 핸드·필드 유닛 AP/HP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08861,1,천상의검장착(섀도우오라) : ○○ - 자신에게 천상의검 아이템을 장착한다.,activated,,,self,equip_card,천상의검 장착,while_equipped,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08862,1,"통찰의눈 : 공격시, 상대가 보유한 상태 수 ×2만큼 추가데미지 후, 데스상태를 제외한 보유한 상태를 모두 제거하고",on_attack,,,enemy_field_unit_1,add_bonus_damage,상대 보유 상태 수×2 추가데미지,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08863,1,"악마의힘 : AP 1 이상 공격시, 상대 DP를 무시하고 HP를 직접 공격하고",on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08864,1,"북해의저주 : 적 1 파괴시, 적 필드 다음 행동가능한 유닛 1에게 북해의저주 상태를 3턴간 부여한다.",on_kill,,,next_enemy_field_unit,apply_status,북해의저주 상태,n_turns:3,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08865,1,"미스틱더스트 : AP 1 이상 공격시, 아군 소각장에 숲속성 아이템이 있으면 해당 아이템 기술 영구 제거후 이동시켜 장착시키고",on_attack,"AP 1 이상 공격, 아군 소각장에 숲속성 아이템 있음",,ally_discard_pile,remove_ability,해당 숲속성 아이템의 기술 영구 제거,permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08866,1,"한계극복 : 적 1 파괴시, 중급 강화 상태가 없는 아군 필드 다음 행동가능한 유닛 1의 ▼, ★ 기호를 영구히 제거하고",on_kill,중급 강화 상태가 없는 아군 필드 다음 행동가능 유닛,,next_ally_field_unit,remove_symbol,"▼, ★ 기호 제거",permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08867,1,"찰나의승부 : 공격시, 자신의 AP가 0이하면 상대를 파괴한다.",on_attack,자신의 AP가 0 이하,,enemy_field_unit_1,destroy,상대 파괴,instant,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08868,1,"태양의일격 : AP 1 이상 공격시, 적 핸드필드 유닛 전체의 DP를 1 감소시킨 후 공격한다.(배틀필드 포함).",on_attack,AP 1 이상 공격,,all_enemies,modify_stats,적 핸드·필드 유닛 전체 DP-1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08869,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08870,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08871,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08872,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08873,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08874,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08875,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08877,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08878,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08879,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08880,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08881,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08882,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08883,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08887,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,set_stats,DP=0,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08888,1,"섀도우스킬(더애로우) - ○○, 자신에게 서먼애로우/기선제압을 부여한다.",activated,,,self,grant_skill,서먼애로우/기선제압,permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08891,1,"산타의각오 : 적 1 파괴시, 자신이 산타복을 장착하지 않았으면 자신에게 산타복을 장착하고",on_kill,자신이 산타복을 장착하지 않음,,self,equip_card,산타복 장착,while_equipped,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08892,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,HP+1,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08901,1,"컨센트레이트 상태: 상태 해제시, 아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않을 경우 데스상태 1턴 부여.",on_status_end,아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않음,,self,apply_status,데스 상태,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08902,1,"칠색음 : AP 1 이상 공격시, 자신의 속성을 랜덤으로 변경한 후 변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.",on_attack,AP 1 이상 공격,,self,change_attribute,자신 속성을 랜덤 변경,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08904,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08905,1,격노 : 방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_damaged,적군 유닛 공격으로 HP 감소,,self,modify_stats,감소한 HP만큼 AP 증가,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08906,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08907,1,"환상압도 : 방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소.",on_defend,상대가 상태 보유 유닛,,self,reduce_damage_taken,받는 피해 2 감소,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08908,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08910,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08911,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,주능력 1차 분류; 부가 효과는 계속 분리
