@@ -119,7 +119,7 @@ X08864,2,"북해의저주 상태 : 상태 발동시, 4 - 상태 턴 수의 절�
 X08864,3,상태 해제시 대상 소멸.,on_status_end,,,self,destroy,상태 부여 대상 소멸,instant,high,복합 능력 분리
 X08864,4,"북해의수호 : 자신 파괴시, ""스킬라퀸"" 1을 아군 백필드 ""바닷속풍경"" 수만큼 AP/HP를 영구히 증가시켜 아군 필드 맨 뒤에 소환 후",on_destroy,,,last_ally_field_unit,create_card,스킬라퀸 1을 바닷속풍경 수만큼 AP/HP 증가시켜 맨 뒤 소환,instant,medium,복합 능력 분리
 X08864,5,"아군 백필드 ""바닷속풍경"" 1을 아군 덱 맨 위로 이동시킨다.",on_destroy,,,ally_backfield_terrain,move_card,바닷속풍경 1을 아군 덱 맨 위로 이동,instant,medium,복합 능력 분리
-X08864,6,북해의바람(섀도우쉬프트) : ● - 자신에게 북해의바람 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,북해의바람 상태,n_turns:2,high,복합 능력 분리
+X08864,6,북해의바람(섀도우쉬프트) : ● / - 자신에게 북해의바람 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,북해의바람 상태,n_turns:2,high,복합 능력 분리
 X08864,7,"북해의바람 상태 : 상태 해제시, 북해의지배자 전체 중 임의의 유닛 1을 아군 필드 빈공간에 소환한다(빈공간 없으면 소환안됨).",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,북해의지배자 중 임의 유닛 1 소환,instant,medium,복합 능력 분리
 X08865,2,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,equipped_unit,remove_ability,해당 아이템 기술 제거,permanent,medium,복합 능력 분리
 X08865,3,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,ally_discard_pile,move_card,아이템을 소각장에서 이동,instant,medium,복합 능력 분리
@@ -153,7 +153,7 @@ X08869,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08869,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08869,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08869,10,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08869,11,다키엘N → 카타엘 : +1 / 0 / +2.,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08869,11,다키엘N → 카타엘 : +1 / 0 / +2,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08870,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08870,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08870,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -163,7 +163,7 @@ X08870,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08870,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08870,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08870,10,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08870,11,파르미엘N → 세피엘 : +1 / 0 / +2.,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08870,11,파르미엘N → 세피엘 : +1 / 0 / +2,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08871,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08871,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08871,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -173,7 +173,7 @@ X08871,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08871,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08871,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08871,10,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08871,11,아르시타엘N → 퀘드엘 : +1 / 0 / +2.,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08871,11,아르시타엘N → 퀘드엘 : +1 / 0 / +2,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08872,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08872,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08872,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -183,7 +183,7 @@ X08872,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08872,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08872,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08872,10,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08872,11,로도엘N → 헤미엘 : +1 / 0 / +2.,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08872,11,로도엘N → 헤미엘 : +1 / 0 / +2,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08873,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08873,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08873,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -193,7 +193,7 @@ X08873,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08873,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08873,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08873,10,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08873,11,키타엘N → 베르타엘 : +1 / 0 / +2.,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08873,11,키타엘N → 베르타엘 : +1 / 0 / +2,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08874,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08874,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08874,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -203,7 +203,7 @@ X08874,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08874,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08874,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08874,10,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08874,11,카룸누엘N → 소엘 : +1 / 0 / +2.,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08874,11,카룸누엘N → 소엘 : +1 / 0 / +2,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08875,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
 X08875,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
 X08875,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
@@ -213,7 +213,7 @@ X08875,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""
 X08875,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
 X08875,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
 X08875,10,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
-X08875,11,리쥬엘N → 이레드엘 : +1 / 0 / +2.,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08875,11,리쥬엘N → 이레드엘 : +1 / 0 / +2,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
 X08877,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_status_start,에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
 X08877,3,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=카타엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
 X08877,4,다키엘N → 카타엘 : +1 / 0 / +2,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
@@ -303,13 +303,6 @@ X08868,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획�
 X08891,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08892,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08902,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08904,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08905,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08906,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08907,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08908,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08910,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
-X08911,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
 X08902,7,변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.,on_attack,AP 1 이상 공격 후 변경된 속성과 동일한 속성의 적 핸드 카드 존재,,enemy_hand_card_one,destroy,변경된 속성과 동일 속성인 적 핸드 카드 1 파괴,instant,medium,누락된 후속 효과 추가
 X08888,5,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,modify_stats,"AP ▲3, DP=1, HP 2xC3",while_on_field,medium,누락된 후속 효과 추가
 X08834,5,"증거자료 : ○, 0 / 0 / 0.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP+0",while_equipped,high,누락된 후속 효과 추가
