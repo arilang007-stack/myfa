@@ -229,3 +229,11 @@ X08733,1,자신에게 용맹공격기술을 부여한다.,on_attack,"AP 1 이상
 X08734,1,자신의 유지비는 1 영구히 제거하고,on_kill,파괴된 상대의 레벨이 자신 레벨 이하,,self,modify_upkeep,유지비-1,permanent,medium,원문에 명시된 분기·후속 효과
 X08734,1,유소울은 영구히 1 증가.,on_kill,파괴된 상대의 레벨이 자신 레벨 이하,,self,convert_soul,유소울+1,permanent,medium,원문에 명시된 분기·후속 효과
 X08735,1,상대 킬수가 2이하이면 상대의 킬수+1만큼 추가데미지를 준다.,on_attack,"AP 1 이상 공격, 상대 킬수 2 이하",,enemy_field_unit_1,add_bonus_damage,상대 킬수+1 추가데미지,this_attack,medium,원문에 명시된 분기·후속 효과
+X08736,1,"패황의망토 AP+1, 패황의갑주 AP+1, 패황의대부 HP+1, 패황의투구 HP+1, 패황의철장갑 DP+1, 패황의석궁 DP+1, 패황의전투마 AP+1.",on_equip,패황의발호로 해당 아이템 장착,,equipped_unit,modify_stats,아이템별 AP/DP/HP+1,while_equipped,medium,부가·상성 효과
+X08738,1,여신의투구 : DC+1,on_equip,여신의투구 장착,,equipped_unit,modify_coin,dp_coin=+1,while_equipped,high,부가·상성 효과
+X08738,1,여신의검 : HC+1,on_equip,여신의검 장착,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,high,부가·상성 효과
+X08741,1,공격후 소멸.,on_attack,,,self,destroy,자신 파괴,instant,high,부가·상성 효과
+X08743,1,있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소),on_attack,상대 보유상태 있음,,enemy_field_unit_1,modify_stats,AP/DP/HP-1 (DP에 막히면 AP/DP-1),n_turns:1,medium,부가·상성 효과
+X08745,1,감소한 HP가 AP에 더해진다 (추가데미지).,on_attack,,,self,add_bonus_damage,감소한 HP만큼 추가데미지,this_attack,medium,부가·상성 효과
+X08747,1,5+2C2 / 1-2C1 / 4-C1,passive,,,self,none,펌프킹 카드 수치 설명,,low,부가·상성 효과
+X08747,1,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,문리퍼가 퍼스트펌프킹으로 변환,,self,modify_stats,AP/HP+2,while_on_field,medium,부가·상성 효과
