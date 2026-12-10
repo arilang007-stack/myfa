@@ -162,3 +162,52 @@ X08954,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 
 X08954,1,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
 X08954,1,☆ 상성카드 : 세인트룬.,passive,,,self,none,상성카드=세인트룬,,high,3차 강화·상성 규칙
 X08954,1,☆ 상성효과 : AP/HP+1.,passive,상성카드=세인트룬,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08955,1,스몰캐슬 : 방어시 자신을 제외한 아군 필드 1레벨 유닛 수 만큼 받는 데미지 감소.,on_defend,,,self,reduce_damage_taken,자신 제외 아군 필드 1레벨 유닛 수만큼 피해 감소,this_attack,medium,상태·공통 효과 분리
+X08955,1,"얼라이라이즈 상태 : 상태 해제시, 아군 소각장 1레벨 유닛 중 맨 위 유닛 2을 아군 필드 맨뒤로 이동.",on_status_end,아군 소각장 맨 위 1레벨 유닛 존재,,ally_discard_pile,move_card,소각장 맨 위 1레벨 유닛 최대 2장을 아군 필드 맨 뒤로 이동,instant,medium,상태·공통 효과 분리
+X08955,1,소환시 얼라이라이즈 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,,,self,apply_status,얼라이라이즈 상태,n_turns:1,medium,상태·공통 효과 분리
+X08956,1,스몰캐슬 : 방어시 자신을 제외한 아군 필드 1레벨 유닛 수 만큼 받는 데미지 감소.,on_defend,,,self,reduce_damage_taken,자신 제외 아군 필드 1레벨 유닛 수만큼 피해 감소,this_attack,medium,상태·공통 효과 분리
+X08956,1,"에너미라이즈 상태 : 상태 해제시, 적군 소각장 1레벨 유닛 중 맨 위 유닛 2을 아군 필드 맨뒤로 이동.",on_status_end,적 소각장 맨 위 1레벨 유닛 존재,,enemy_discard_pile,move_card,적 소각장 맨 위 1레벨 유닛 최대 2장을 아군 필드 맨 뒤로 이동,instant,medium,상태·공통 효과 분리
+X08956,1,소환시 에너미라이즈 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,,,self,apply_status,에너미라이즈 상태,n_turns:1,medium,상태·공통 효과 분리
+X08967,1,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08967,1,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08967,1,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08968,1,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08968,1,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08968,1,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08969,1,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08969,1,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08969,1,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08970,1,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08970,1,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08970,1,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08973,1,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간 있음",,enemy_field_unit_1,move_card,상대를 원본 카드로 적 핸드 빈공간 이동,instant,medium,상태·공통 효과 분리
+X08973,1,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1.",on_soul_cost,아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,AP+1,n_turns:1,medium,상태·공통 효과 분리
+X08973,1,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1.",on_soul_cost,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상태·공통 효과 분리
+X08974,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08974,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08974,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08974,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08975,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08975,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08975,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08975,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08976,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08976,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08976,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08976,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08977,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08977,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08977,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08977,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08978,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08978,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08978,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08978,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08979,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08979,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08979,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08979,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08980,1,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08980,1,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08980,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08980,1,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
