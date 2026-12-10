@@ -9776,8 +9776,8 @@ X04734,2,아군 소각장 마법카드 전체 소각,activated,,,ally_discard_pi
 X04734,3,5장당 1장씩(내림) 포스애로우 카드 아군 필드 다음 위치 행동가능 소환,activated,,,next_ally_field_unit,create_card,card=포스애로우;count=floor(소각한 마법 수/5);status=행동가능,instant,high,재작업1210(Opus)
 X04735,1,아군 백필드 심해 지형 2장당 1장씩(올림) 크라켄 유닛을 아군 필드 맨 뒤에 행동가능으로 소환,activated,,,last_ally_field_unit,create_card,크라켄; 소환 수=심해 지형 수/2 올림; 행동가능,instant,medium,복합: 맨 뒤 소환
 X04735,2,아군 백필드 심해지형 1파괴.,activated,,,ally_backfield_terrain,destroy,심해 지형 1,instant,high,
-X04736,1,레벨이 3이상 차이날 경우 레벨이 높은 유닛은 행동불능,activated,"같은 슬롯 번호의 아군·적군 유닛 레벨 차이 3 이상, 높은 쪽이 아군",,all_allies,apply_status,status=행동불능,n_turns:1,medium,슬롯 1:1 비교(작전상후퇴와 같은 방식으로 해석); 재작업1210(Opus)
-X04736,2,레벨이 3이상 차이날 경우 레벨이 높은 유닛은 행동불능,activated,"같은 슬롯 번호의 아군·적군 유닛 레벨 차이 3 이상, 높은 쪽이 적군",,all_enemies,apply_status,status=행동불능,n_turns:1,medium,슬롯 1:1 비교; 재작업1210(Opus)
+X04736,1,레벨이 3이상 차이날 경우 레벨이 높은 유닛은 행동불능,activated,"같은 슬롯 번호의 아군·적군 유닛 레벨 차이 3 이상, 높은 쪽이 아군",,all_allies,apply_status,status=행동불능,n_turns:1,high,"같은 슬롯 번호(1~5) 1:1 비교, 한쪽이 빈 슬롯이면 건너뜀(사용자 확인 12-10)"
+X04736,2,레벨이 3이상 차이날 경우 레벨이 높은 유닛은 행동불능,activated,"같은 슬롯 번호의 아군·적군 유닛 레벨 차이 3 이상, 높은 쪽이 적군",,all_enemies,apply_status,status=행동불능,n_turns:1,high,"같은 슬롯 번호(1~5) 1:1 비교, 한쪽이 빈 슬롯이면 건너뜀(사용자 확인 12-10)"
 X04737,1,자신이 보유한 상태 숫자만큼 공방체 수치 증가,activated,,,all_allies,modify_stats,ap=+자신의 상태 수;dp=+자신의 상태 수;hp=+자신의 상태 수,n_turns:1,high,재작업1210(Opus)
 X04737,2,증가한 유닛수와 아군 핸드 카드수가 같으면 핸드 빈공간 1에 재생성,activated,증가한 유닛 수 = 아군 핸드 카드 수,,ally_hand_card_one,create_card,card=개구리울음(재생성);slot=핸드 빈공간1,instant,high,재작업1210(Opus)
 X04738,1,적 필드 최고레벨 유닛 1에게 2턴간 표적상태 부여,activated,이름 글자 수 = 아군 핸드 카드1 이름 글자 수,,all_enemies,apply_status,status=표적;filter=조건에 맞는 최고 레벨 유닛1,n_turns:2,medium,표적: 아군 필드 맨 앞으로 이동(이후 매턴 소울코스트시); 재작업1210(Opus)
