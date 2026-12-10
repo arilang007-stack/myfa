@@ -1555,7 +1555,7 @@ X00792,1,슬롯 유닛의 DP는 0이 되고,on_enchant,DP가 변하지 않으면
 X00792,2,해당 유닛 공체 증가,on_enchant,값=DP 변화량+불 유소울,,slot_unit,modify_stats,ap=+(DP 변화+불유소울);hp=+(같음),n_turns:1,high,인첸트1210(Opus)
 X00793,1,슬롯 3레벨 이상 마법카드를 1레벨로 변경,on_enchant,,,slot_card,modify_level,level=1,n_turns:1,medium,"마법 레벨 변경, 기간 표시 없음→1턴; 인첸트1210(Opus)"
 X00794,1,슬롯 유닛 행동불능,on_enchant,,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
-X00794,2,핸드 지형1의 생성 무소울을 1 증가,on_enchant,무소울 10 이상 생성하는 핸드 지형1,,ally_hand_card_one,generate_soul,no_soul_production=+1,permanent,medium,지형 생성량 변경; 인첸트1210(Opus)
+X00794,2,핸드 지형1의 생성 무소울을 1 증가,on_enchant,무소울 10 이상 생성하는 핸드 지형1,,ally_hand_card_one,generate_soul,no_soul_production=+1,permanent,high,사용자확인: 영구 유지; 인첸트1210(Opus)
 X00795,1,"야수면 공방체 각각 3 감소, 장비면 2 감소, 마법이면 1 감소",on_enchant,만능이면 효과없음,,slot_unit,modify_stats,ap=dp=hp=-(야수3/장비2/마법1),n_turns:1,high,인첸트1210(Opus)
 X00795,2,실패 시 아군 필드 다음 슬롯에 숨겨진 함정 카드 복사 생성,on_enchant,만능 또는 마법 카드,,slot_enchant,create_card,card=숨겨진함정 복사;destination=아군 다음 슬롯,instant,high,인첸트1210(Opus)
 X00796,1,슬롯 유닛에게 부여된 상태 유지턴 수 합만큼 슬롯 유닛 HP 감소,on_enchant,무한턴=9,,slot_unit,modify_stats,hp=-상태 유지턴 합,n_turns:1,high,인첸트1210(Opus)
