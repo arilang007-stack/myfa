@@ -20,7 +20,7 @@ X06201,9,화 상태를 3턴간,activated,,,ally_field_unit_3,apply_status,하급
 X06201,10,상태도 3턴 부여,activated,대상 유닛에게 이미 강화상태 존재,,ally_field_unit_3,apply_status,"기존 하급→중급, 중급→상급, 상급→상급",n_turns:3,medium,상태 단계별 분기
 X06201,11,있으면 상위인 강화,activated,대상 유닛이 이미 상급강화 상태,,ally_field_unit_3,modify_enchant_duration,상급강화 지속턴+2,instant,medium,
 X06201,12,하급스트렝스 상태도,activated,발동시 대상 유닛 전체가 휴먼 종족,,ally_field_unit_3,apply_status,하급스트랭스,n_turns:3,medium,
-X06202,1,적 핸드 지형 제외 카드1을 가려진하늘로 교체,activated,,,enemy_hand_card_one,transform_card,가려진하늘,instant,high,
+X06202,1,"적 핸드에 위치한 지형을 제외한 / 카드 1을 ""가려진하늘""로 교체한",activated,,,enemy_hand_card_one,transform_card,가려진하늘,instant,high,
 X06202,2,교체한 / 후 적 필드,activated,,,enemy_field_unit_1,deal_damage,HP 데미지=아군·적군 핸드 지형 수 합,instant,medium,지형 수
 X06202,3,필드 유닛,activated,,,enemy_field_unit_2,deal_damage,HP 데미지=아군·적군 핸드 지형 수 합,instant,medium,
 X06202,4,필드 유닛 1,activated,,,enemy_field_unit_3,deal_damage,HP 데미지=아군·적군 핸드 지형 수 합,instant,medium,
@@ -29,7 +29,7 @@ X06203,1,인 아군 필드 빛속성 유닛 수만큼 / 의 적 필드 유닛을
 X06203,2,아군 필드 빛속성 유닛 수만큼 / 의 적 필드,activated,,,all_allies,modify_stats,AP/HP 증가량=교체된 적 유닛 수,n_turns:1,medium,교체 수
 X06204,1,아군 / 필드 유닛의 속성 종류 수만큼 아 / 군 필드 아바타 또는 스피릿,activated,,,all_allies,modify_stats,AP/HP 증가량=아군 필드 아바타/스피릿 종족 유닛의 속성 종류 수,n_turns:1,medium,속성 종류 수
 X06204,2,중 최고레벨인 유닛1에게 / 일루젼디펜스,activated,대상 적 유닛 레벨≤아군 아바타/스피릿 대상 유닛 레벨 합; 최고레벨 선택,,enemy_field_unit_1,grant_skill,일루젼디펜스,n_turns:1,medium,최고레벨 대상
-X06205,1,적 필드 2레벨 이하 유닛1을 장난의대가로 교체,activated,적 필드 유닛 레벨≤2,,enemy_field_unit_1,transform_card,장난의대가,instant,high,
+X06205,1,"적 필드에 위치한 2레벨이하 유닛 / 1을 ""장난의대가""로 교체한다",activated,적 필드 유닛 레벨≤2,,enemy_field_unit_1,transform_card,장난의대가,instant,high,
 X06205,2,파괴한 후 아군 필드,activated,아군 필드에 드레스업시온과 드레스업리온 모두 존재,,last_ally_field_unit,destroy,드레스업시온 또는 드레스업리온 중 맨뒤 유닛1,instant,medium,맨뒤 선택
 X06205,3,필드 맨,activated,아군 필드에 드레스업시온과 드레스업리온 모두 존재; 아군 필드 빈공간≥1,,last_ally_field_unit,create_card,퓨전익스트림 1; 행동가능,instant,high,맨 뒤
 X06206,1,"닛 전체 AP/HP-1, 소속이 있는 / 유닛 전체 AP-",activated,적 필드 소속 없는 유닛,,all_enemies,modify_stats,"AP-1, HP-1",n_turns:1,high,
@@ -68,14 +68,14 @@ X06214,1,아군 필드 크룩스교국 소속인 유 / 닛 전체에게 하급 �
 X06214,2,탈렌티움각성 상태가 부 / 여되어 있으면 탈렌티움각성 상태 / 의 유지턴을 1턴으로,activated,대상 유닛이 탈렌티움각성 상태 보유,,all_allies,modify_enchant_duration,탈렌티움각성 duration=1,instant,medium,
 X06215,1,내림)만큼 적 라이프,activated,아군 핸드/필드 유닛이 모두 다크로어,,opponent,modify_life,라이프 감소량=아군 필드 유닛 수÷2 내림; 최소1 유지,instant,medium,라이프 하한
 X06215,2,"적군 필드 / 유닛 전체의 AP,DP를 각각 감소",activated,아군 핸드/필드 유닛이 모두 다크로어,,all_enemies,modify_stats,AP/DP 감소량=아군 핸드 다크로어 유닛 수+2,n_turns:1,medium,핸드 유닛 수
-X06216,1,아군 핸드/필드 탈렌티움 전체 소각,activated,,,other,discard_card,탈렌티움 전체,instant,medium,핸드·필드 혼합 대상
+X06216,1,"아군 핸드와 필드에 위치한 ""탈렌 / 티움""을 모두 소각한 후",activated,,,other,discard_card,탈렌티움 전체,instant,medium,핸드·필드 혼합 대상
 X06216,2,"적 필드 유닛에게 맨뒤부 / 터 ""심장석",activated,,,last_enemy_field_unit,equip_card,심장석; 대상 수=소각한 탈렌티움 수,while_equipped,medium,맨뒤부터
 X06216,3,다크로어 소속 유닛은 자신 / 의 유지비 2를 영구히 자신속성의 / 유소울로,activated,발동时; 탈렌티움 장착 다크로어 유닛,,all_allies,modify_upkeep,유지비2→자신 속성 유소울,permanent,medium,유지비 변환
 X06216,4,자신속성의 / 유소울로 변경한 후 AP/HP+2,activated,탈렌티움 장착 다크로어 유닛,,all_allies,modify_stats,"AP+2, HP+2",n_turns:1,high,
 X06216,5,심장석 : 흡혈공격,activated,심장석 장착 유닛,,last_enemy_field_unit,grant_skill,흡혈공격,while_equipped,medium,아이템 기술
 X06216,6,"★ 심장석 : 흡혈공격, =2 / ▼1 / =2",activated,심장석 장착 유닛,,last_enemy_field_unit,set_stats,"AP=2, DP=-1, HP=2",while_equipped,medium,아이템 수치
 X06217,1,라이즈업 상태를 보유한 아군,activated,대상 유닛이 라이즈업 상태 보유,,ally_field_unit_1,transform_card,루세르리에; 라이즈업 7턴,instant,high,
-X06217,2,이미 루세르리에이면 변신레이나로 교체,activated,대상 유닛이 이미 루세르리에,,ally_field_unit_1,transform_card,변신레이나,instant,high,
+X06217,2,"대상 유닛이 이미 ""루세르리 / 에""면 ""변신레이나""로 교체한다",activated,대상 유닛이 이미 루세르리에,,ally_field_unit_1,transform_card,변신레이나,instant,high,
 X06217,3,하급스트랭스 상태를 7턴간 부여,activated,아군 필드 유닛이 모두 연합국 소속,,ally_field_unit_1,apply_status,하급스트랭스,n_turns:7,high,
 X06218,1,아군 필드 연합국 소속 유닛 1과 / 적 필드 최고 HP 유닛의 HP,activated,,,other,swap_stats,두 유닛 HP 교환,instant,medium,두 진영 대상
 X06218,2,아군 필드 연합국 소속 유닛 1과 / 적 필드,activated,변경 전 아군 유닛 HP≤3,,enemy_field_unit_1,change_affiliation,크룩스교국,permanent,high,
@@ -167,11 +167,11 @@ X06645,6,"+2, 1차 강화능력",activated,악마요리사 장착,,equipped_unit
 X06646,1,적 필드 유닛의 전체 공체를 아군 / 적군 핸드/필드 유닛의 능력 종류,activated,,,all_enemies,set_stats,AP/HP=각 기존 수치÷(아군·적군 핸드/필드 유닛 능력 종류 수) 내림,instant,medium,능력 종류 수
 X06646,2,아군 / 적군 핸드/필드,activated,,,last_ally_field_unit,create_card,거북요리사 1; 레벨=아군 필드 유닛 능력 종류 수; 유소울/공방체 수치 연동,instant,medium,맨 뒤
 X06646,3,"소속, ?+2C1 / 1 / ?. / ★ 얼음회칼 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
-X06646,4,얼음회칼 : 1차강화능력,activated,거북요리사 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
+X06646,4,1차 강화능력 보유,activated,거북요리사 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
 X06646,5,1 상성,activated,거북요리사 장착,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
 X06647,1,아군 핸드/필드 카드,activated,,,all_allies,modify_stats,AP/HP 증가량=아군 핸드/필드 카드 종류 수,n_turns:1,medium,카드 종류 수
 X06647,2,유닛의 수는 1) 아군 핸드/필드 카드종류수 이하 2) 아군 핸드/필드,activated,,,other,create_card,"신록의무녀 수=min(아군 핸드/필드 카드 종류 수, 아군 핸드/필드 빈공간 수 중 작은 값)",instant,medium,핸드·필드 각각 빈공간 수 중 적은 수
 X06647,3,"0 / 2+C1. / ★ 신록의소쿠리 : ●○, 만능, +1 / 0 / +2",activated,,,equipped_unit,modify_stats,"AP+1, DP=0, HP+2",while_equipped,medium,아이템 수치
 X06647,4,신록의소쿠리 1차강화능력 보유,activated,,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
 X06647,5,"+1 / 0 / +2, 1차 강화능력 보유. / ☆ 신록의무녀에게 장착시 +1",activated,대상이 신록의무녀,,equipped_unit,modify_stats,"AP+1, DP=0, HP+1",while_equipped,medium,상성 효과
-X06647,6,신록의소쿠리 : 1차강화능력,activated,신록의무녀 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
+X06647,6,1차 강화능력 보유,activated,신록의무녀 장착,,equipped_unit,grant_skill,1차강화능력,while_equipped,medium,아이템 기술
