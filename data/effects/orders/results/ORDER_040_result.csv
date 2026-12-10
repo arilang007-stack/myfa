@@ -153,3 +153,28 @@ X08735,1,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌�
 X08735,1,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
 X08735,1,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,,self,grant_skill,디토네이트 방어기술,permanent,high,섀도우 및 상태 연동 효과
 X08735,1,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,,all_enemies,replace_skill,일반공격기술로 변경,instant,medium,섀도우 및 상태 연동 효과
+X08736,1,해당 유닛은 소환시 패황의위엄 오라부여 능력을 가진 유닛을 제외한 아군필드 유닛 전체에게 패황의위엄 오라를 부여합니다.,on_summon,패황의위엄 오라부여 능력을 가진 유닛 제외,all_allies,apply_status,패황의위엄 오라,while_on_field,medium,보조 능력 및 상태 효과
+X08736,1,"패황의위엄 : 상태 발동시, 자신이 덱포인트 60미만이면 AP/DP/HP를 1 증가시킨다.",on_status_start,자신 덱포인트 60 미만,self,modify_stats,AP/DP/HP+1,n_turns:1,medium,보조 능력 및 상태 효과
+X08737,1,고대의지혜 상태가 바로 부여되고 해제됩니다.,on_summon,,self,apply_status,고대의지혜 상태,instant,medium,보조 능력 및 상태 효과
+X08737,1,"고대의지혜 : 상태 해제시, 아군 필드에 자신을 제외한 덱포인트가 40이상인 유닛이 없으면 자신의 AP를 3, HP를 1 영구히 증가시키고",on_status_end,자신 제외 아군 필드에 덱포인트 40 이상 유닛이 없음,self,modify_stats,"AP+3, HP+1",permanent,medium,보조 능력 및 상태 효과
+X08737,1,아군 필드에 자신을 제외한 덱포인트가 40이상인 유닛이 있으면 자신의 HP를 영구히 1 증가시킨다.,on_status_end,자신 제외 아군 필드에 덱포인트 40 이상 유닛이 있음,self,modify_stats,HP+1,permanent,medium,보조 능력 및 상태 효과
+X08738,1,섀도우오라(아이템삭제) : ○ - 장착한 아이템 삭제 후 자신의 무소울 1을 NCS소울 1로 영구히 변경후 자신 공체 원본상태에서 2 증가.,activated,,equipped_unit,remove_ability,장착한 아이템 삭제,instant,medium,보조 능력 및 상태 효과
+X08738,1,자신의 무소울 1을 NCS소울 1로 영구히 변경,activated,,self,convert_soul,무소울 1을 NCS소울 1로 변경,permanent,medium,보조 능력 및 상태 효과
+X08738,1,자신 공체 원본상태에서 2 증가.,activated,,self,modify_stats,원본 공체에서 2 증가,permanent,medium,보조 능력 및 상태 효과
+X08738,1,"섀도우오라(소환소울감소) : ○○ - 아군 핸드 유닛과 아이템 카드의 소환소울을 모두 1소울 감소(무소울부터, 최소 1소울).",activated,,ally_hand_all,modify_stats,"아군 핸드 유닛·아이템 소환소울 1 감소, 최소 1",instant,medium,보조 능력 및 상태 효과
+X08740,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08740,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08741,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08741,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08742,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08742,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08743,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08743,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08744,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08744,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08745,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08745,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08746,1,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,,self,grant_skill,강한증오 방어기술,permanent,high,보조 능력 및 상태 효과
+X08746,1,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,,all_enemies,modify_stats,AP/HP-1,n_turns:1,high,보조 능력 및 상태 효과
+X08747,1,퍼스트펌프킹 → 문리퍼 : AP+1.,passive,자신이 문리퍼로 변환,self,modify_stats,AP+1,while_on_field,medium,보조 능력 및 상태 효과
+X08747,1,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,자신이 퍼스트펌프킹으로 변환,self,modify_stats,AP/HP+2,while_on_field,medium,보조 능력 및 상태 효과
