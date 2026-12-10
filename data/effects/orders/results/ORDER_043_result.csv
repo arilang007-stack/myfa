@@ -103,29 +103,29 @@ X08945,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가
 X08946,1,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
 X08933,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08933,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08934,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08934,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08934,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08935,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08935,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08936,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08936,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08936,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08937,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08937,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08938,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08938,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08938,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08939,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08939,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08940,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08940,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08940,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08942,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08942,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
 X08943,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08943,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08944,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08944,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08944,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08945,1,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08945,1,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
-X08946,1,소환시 하급 스트랭스 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08946,1,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
 X08946,1,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
 X08948,1,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
 X08948,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
@@ -215,23 +215,23 @@ X08995,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소
 X08995,1,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X08995,1,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X08996,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X08996,1,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X08996,1,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08996,1,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08996,1,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X08997,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X08997,1,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X08997,1,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08997,1,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08997,1,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X08998,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X08998,1,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X08998,1,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08998,1,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08998,1,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X08999,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X08999,1,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X08999,1,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08999,1,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08999,1,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X09000,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X09000,1,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X09000,1,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09000,1,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09000,1,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X09001,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
-X09001,1,"세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
-X09001,1,"세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09001,1,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09001,1,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
 X09002,1,"데브 : ●, ★6 / 2 / 1xC1.",on_summon,,,self,modify_stats,"AP=6, DP=2, HP=1xC1",while_on_field,medium,히어로 파워·최종 섀도우 효과
 X09002,1,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드에 ▲ 기호가 있는 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,히어로 파워·최종 섀도우 효과
 X09002,1,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,히어로 파워·최종 섀도우 효과
