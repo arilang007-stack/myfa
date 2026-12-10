@@ -1868,7 +1868,7 @@ X00946,2,킬 수 없으면 화염영혼상태를 2턴간 부여,on_enchant,킬 0
 X00947,1,아군 필드 카드 전체 폭풍우 카드로교체,on_enchant,슬롯 물 유닛,,all_allies,transform_card,card=폭풍우;scope=아군 필드 카드 전체,instant,high,인첸트1210(Opus)
 X00947,2,LP=1이상 지형을 앞에서부터 심해로 교체,on_enchant,수=교체 카드 수,,ally_backfield_terrain,transform_card,card=심해;count=교체 수;order=앞에서부터;filter=LP≥1,instant,high,인첸트1210(Opus)
 X00947,3,태풍의눈인첸트 즉시 파괴,on_enchant,성공 시,,slot_enchant,destroy,,instant,high,인첸트1210(Opus)
-X00948,1,적군 필드펭귄 종족 유닛 수만큼 공체를 가지는 펭귄솔져를,on_enchant,슬롯 카드가 유닛,,last_enemy_field_unit,create_card,card=펭귄솔져;ap=hp=적 필드 펭귄 수,instant,medium,소환 위치는 적 필드 맨 뒤로 해석; 인첸트1210(Opus)
+X00948,1,적군 필드펭귄 종족 유닛 수만큼 공체를 가지는 펭귄솔져를,on_enchant,슬롯 카드가 유닛,,last_enemy_field_unit,create_card,card=펭귄솔져;ap=hp=적 필드 펭귄 수,instant,high,사용자확인: 적 필드 맨 뒤; 인첸트1210(Opus)
 X00948,2,적필드 맨 뒤에 소환,on_enchant,슬롯 카드가 마법,,last_enemy_field_unit,create_card,card=펭귄솔져;ap=hp=적 핸드·필드 펭귄 수(영구),instant,high,인첸트1210(Opus)
 X00949,1,아이템을 마지막잎새 아이템 카드로 교체,on_enchant,슬롯 유닛 아이템 장착,,slot_unit,transform_card,card=장착 아이템→마지막잎새,instant,high,인첸트1210(Opus)
 X00949,2,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,인첸트1210(Opus)
