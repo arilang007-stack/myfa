@@ -3846,3 +3846,4 @@
 - master 정리 완료(11,335행, 4,053 ID). 번호 밀림 263개 ID는 격리 파일로 이동. 상세는 MASTER_INSTRUCTIONS.md 12장.
 - 다음 작업: `todo_effects_20261210.csv` priority 1의 첫 100개부터. 아직 12장 작업 시작 전.
 - 2026-12-10 주문서 방식 도입: `orders/ORDER_001`~`ORDER_050`(ChatGPT 담당 2,470개). Claude 담당 2,019개는 `claude_set_20261210.csv`. 아직 어떤 주문서도 시작 전.
+- ORDER_001 완료 / 89행, ID 50/50 / 검사: 스크립트 실행 불가(이 환경에 Python 실행 도구 없음), 수동 확인함(12열·ID 누락/초과·허용 enum·effect_no 연속 확인; source_span은 주문서 원문과 대조해 수정) / 불확실: X04733, X04745, X04747, X04761
