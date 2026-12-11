@@ -11,3 +11,4 @@
 - (12-11 저녁) 062~067 구간은 값 표기가 초기 형식(hp=…, earth_soul=…, amount=…;stats=… 등)으로 남음. 병합 전에 068~ 형식(damage=…;order=…, type=…소울;count=…;when=…)으로 일괄 정규화 + 잔여 수작업. 스캔 도구: /tmp/okscan.py, /tmp/allscan.py(없어지면 같은 규칙으로 재작성: stat 키 없음/instant stat/status= 없음/skill= 없음/damage= 없음/type= 없는 소울 행).
 - (094) 아이템 설명의 "+5%" "-5%"는 코인률(coin_rate)로 해석해 기록함 (예: X06101 r3, X06112 r7). 사용자 확인 필요(▲▼ 질문과 함께).
 - (094) "AP+1, HP+1" 쉼표 표기가 `hp=+1;filter=AP+1,`로 잘못 변환되던 gen2 버그를 발견해 069~094 결과파일 53행을 일괄 정정함(ap=..;dp=..;hp=.. 형태).
+- (099~) 099번 이후 범위의 기존 행은 `card=…;destination=…`, `hp=…;targets=…`, `hp_damage=…`, `method=방제 단계별`, `forest_soul=+4;neutral_soul=+1;timing=다음 턴`, `status=A OR B` 같은 key=value 구형 표기를 씀. 검수에서는 의미(조건·대상·동작·지속)만 확인하고, 표기 통일은 merge_review.py에서 일괄 처리(대상 `targets=…1,2,3` 행 분리, method→order 변환, 소울 key→type/count/when 분리, card/destination 키 제거). 감지 스크립트 /tmp/oldkeys.py 참고.
