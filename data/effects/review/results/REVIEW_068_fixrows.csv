@@ -11,7 +11,7 @@ X04593,2,차이만큼 AP감소,activated,대상 AP>자신 레벨,∅,enemy_field
 X04593,3,레벨보다 HP가,activated,대상 HP>자신 레벨,∅,enemy_field_unit_1,modify_stats,hp=-(대상 HP-자신 레벨),n_turns:1,medium,재검수 수정
 X04593,4,차이만큼 HP감소.,activated,대상 HP>자신 레벨,∅,enemy_field_unit_2,modify_stats,hp=-(대상 HP-자신 레벨),n_turns:1,medium,재검수 수정
 X04594,1,아군 필드 트윙클 소속 유닛 1의 AP와 토킹클 소속이 아닌 유닛 1의 AP합,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=두 아군 유닛 AP 합;order=DP→HP,instant,medium,재검수 수정
-X04594,2,적 필드 유닛 1부터 최대 2까지,activated,∅,∅,enemy_field_unit_1,deal_damage,앞에서부터 최대 2개 적 유닛에게 방체 단계별 피해,instant,medium,복합
+X04594,2,적 필드 유닛 1부터 최대 2까지,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=두 아군 유닛 AP 합;order=DP→HP;count=2,instant,medium,재검수 수정
 X04600,1,아군 필드유닛 전체의 킬수 - 적 필드유닛 전체의 킬수로 적 필드유닛 전체 각각 DP감소,activated,아군 필드 유닛 킬수가 0이 아님,∅,all_enemies,modify_stats,dp=-(아군 총 킬수-적 총 킬수),n_turns:1,medium,재검수 수정
 X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,적 DP 감소가 발생,∅,all_allies,other,kill_count=+(적 필드 유닛 수),instant,medium,재검수 수정
 X04603,1,아군덱수의 일의자리수=아군핸드 카드수면,activated,아군 덱 수 일의 자리=아군 핸드 카드 수,∅,all_allies,modify_stats,ap=+(아군 덱 수 십의 자리);hp=+(아군 덱 수 십의 자리),n_turns:1,medium,재검수 수정
@@ -37,10 +37,12 @@ X04633,2,AP 감소 수치로 해당 유닛을 제외한 적 필드 유닛 전체
 X04634,1,아군 필드 유닛 1에게 정예 상태 3턴간 부여,activated,∅,∅,ally_field_unit_1,apply_status,status=정예,n_turns:3,high,재검수 수정
 X04634,2,상태 부여시 아군 남은 유소울 중 가장 많은 유소울 수만큼 자신의 공체와 레벨 증가,on_status_start,정예 상태 부여,∅,self,modify_stats,ap=+(가장 많은 아군 잔여 유소울 수);hp=+(가장 많은 아군 잔여 유소울 수),n_turns:3,medium,재검수 수정
 X04634,3,증가하는 레벨은 모두 무소울 (최대10),on_status_start,정예 상태 부여,∅,self,modify_level,level=+(가장 많은 아군 잔여 유소울 수);cost=무소울;max=10,n_turns:3,medium,재검수 수정
+X04636,1,아군 필드 비스트 종족 유닛에게 자신의 킬수만큼의 유지턴을 지닌 코인증여상태 부여,activated,아군 필드 비스트 종족 유닛,∅,all_allies,apply_status,status=코인증여;turns=해당 유닛 킬수,n_turns:1,medium,재검수 수정
+X04636,2,유닛의 코인 수가 2개 증가된다.,on_status_start,코인증여 상태 부여,∅,self,modify_coin,coin=+2,n_turns:1,high,∅
 X04637,1,아군 적군 핸드 카드수 합보다 AP가 높은 유닛은 AP=0,activated,대상 AP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,재검수 수정
 X04637,2,은 유닛은 HP=1.,activated,대상 HP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,hp=1,n_turns:1,medium,재검수 수정
 X04638,1,아군 필드유닛 1과 적 필드 맨뒤 유닛을 서로 교체,activated,∅,∅,ally_field_unit_1,move_card,아군 필드 유닛1과 적 필드 맨 뒤 유닛 위치 교환,instant,medium,복합
-X04638,2,아군>적군이면 적 필드유닛 전체 HP감소,activated,이동한 아군 유닛 레벨>이동한 적 유닛 레벨,∅,all_enemies,modify_stats,hp=-(이동한 유닛 레벨 차이; 이동 유닛 제외),n_turns:1,medium,재검수 수정
-X04638,3,아군<적군이면 아군 필드 유닛 전체 HP 감소,activated,이동한 아군 유닛 레벨<이동한 적 유닛 레벨,∅,all_allies,modify_stats,hp=-(이동한 유닛 레벨 차이; 이동 유닛 제외),n_turns:1,medium,재검수 수정
+X04638,2,아군>적군이면 적 필드유닛 전체 HP감소,activated,이동한 아군 유닛 레벨>이동한 적 유닛 레벨,∅,all_enemies,modify_stats,hp=-(이동한 유닛 레벨 차이);filter=이동 유닛 제외,n_turns:1,medium,재검수 수정
+X04638,3,아군<적군이면 아군 필드 유닛 전체 HP 감소,activated,이동한 아군 유닛 레벨<이동한 적 유닛 레벨,∅,all_allies,modify_stats,hp=-(이동한 유닛 레벨 차이);filter=이동 유닛 제외,n_turns:1,medium,재검수 수정
 X04639,1,휴먼종족 유닛 1,activated,∅,∅,ally_field_unit_2,modify_stats,ap=+(엔젤 유닛 AP);hp=+(엔젤 유닛 HP),n_turns:1,medium,재검수 수정
 X04639,2,엔젤종족 유닛 1은 각각 자신의 공체만큼,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(휴먼 유닛 AP);hp=+(휴먼 유닛 HP),n_turns:1,medium,재검수 수정
