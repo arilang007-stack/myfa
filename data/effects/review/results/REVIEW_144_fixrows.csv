@@ -1,0 +1,141 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08615,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08615,2,"방어시, 아군 필드 빈공간수 절반(내림) 만큼 받은 데미지를 감소시킨다",on_defend,방어시,∅,self,reduce_damage_taken,아군 필드 빈공간 수 절반(내림)만큼,this_attack,medium,산식
+X08616,1,"AP1 이상 공격시, 상대 유닛 킬수가 홀수면 킬수+1만큼 아군 필드 유닛 전체 공체 증가",on_attack,"AP1 이상, 상대 유닛 킬수가 홀수",∅,all_allies,modify_stats,ap=+(상대 킬수+1);hp=+(상대 킬수+1),n_turns:1,medium,재검수 수정
+X08616,2,짝수면 핸드 유닛 전체 공체 증가.,on_attack,"AP1 이상, 상대 유닛 킬수가 짝수",∅,ally_hand_all,modify_stats,ap=+(상대 킬수+1);hp=+(상대 킬수+1),hand_then_1turn,low,재검수 수정
+X08617,1,"자신 파괴시, 적 필드 유닛 전체에게 만취상태를 3턴간 부여한다.",on_destroy,자신 파괴시,∅,all_enemies,apply_status,status=만취;turns=3,n_turns:3,high,재검수 수정
+X08617,2,"AP-3, DP-2, HP+1",passive,만취 상태,∅,all_enemies,modify_stats,ap=-3;dp=-2;hp=+1,n_turns:3,medium,재검수 수정
+X08617,3,코인확률 +20%.,passive,만취 상태,∅,all_enemies,modify_coin,coin_rate=+20%,n_turns:3,medium,재검수 수정
+X08618,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,hp=+(준 HP 데미지의 50%(올림)),this_attack,medium,재검수 수정
+X08618,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X08618,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08618,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,유지비+2,permanent,high,∅
+X08619,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08619,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X08619,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08619,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,유지비+2,permanent,high,∅
+X08622,1,"AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴",on_attack,AP 1 이상 공격; 적 유닛 코인이 모두 앞면,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,∅
+X08622,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X08622,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08622,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,유지비+2,permanent,high,∅
+X08624,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP 1 이상 공격; 적군 기술 보유 유닛,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08624,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X08624,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08624,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,유지비+2,permanent,high,∅
+X08625,1,AP1 이상 공격시 자신과 상성이 있는 아군 필드 유닛1의 AP/HP를 3 증가시키고,on_attack,AP 1 이상 공격; 상성 아군 필드 유닛 존재,∅,ally_field_unit_1,modify_stats,ap=+3;hp=+3,n_turns:1,medium,재검수 수정
+X08625,2,자신과 상성이 있는 아군 핸드 유닛 1의 AP/HP를 1 증가시킨다,on_attack,AP 1 이상 공격; 상성 아군 핸드 유닛 존재,∅,ally_hand_unit_one,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 수정
+X08625,3,꼬마흑기사 → 상냥한천사 : AP/HP+1,passive,상성유닛=상냥한천사인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08625,4,꼬마흑기사 → 상냥한천사 : AP/HP+1,passive,상성카드=상냥한천사,,self,modify_stats,ap=+4,while_on_field,medium,재검수 추가
+X08626,1,"적 1 파괴시, 아군 남은 무소울을 1 소각하고",on_kill,적 1 파괴시,∅,own_player,remove_soul,무소울 1 소각,instant,high,∅
+X08626,2,1레벨 펌프킨헤드(무속성)를 다음 위치에 소환한다.,on_kill,"적 1 파괴시, 무소울 1 소각",∅,ally_empty_slot,create_card,1레벨 무속성 펌프킨헤드 소환,instant,medium,다음 위치 소환
+X08626,3,꼬마흑기사 → 상냥한천사 : AP/HP+1.,passive,상성카드=꼬마흑기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08626,4,꼬마흑기사 → 상냥한천사 : AP/HP+1.,passive,상성유닛=꼬마흑기사인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+4,while_on_field,medium,재검수 추가
+X08627,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08627,2,해당 유닛은 소환시 기가스 상태가 2턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=기가스,n_turns:2,high,재검수 수정
+X08627,3,"상태 해제시, 아군 남은 덱 수에 따라 아군 필드 맨 뒤에 정해진 유닛을 행동가능으로 소환",on_status_end,아군 남은 덱 수에 따라,∅,ally_empty_slot,create_card,"41장 이상 알파;31~40장 베타;21~30장 감마;11~20장 델타C;10장 이하 기가스XG, 행동가능",instant,medium,재검수 수정
+X08627,4,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08628,1,"AP1이상으로 공격시, 각자의 코인 뜬 수가 같으면 방어유닛 행동불능으로 아군 필드 맨뒤 이동",on_attack,AP 1 이상 공격; 양측 코인 앞면 수 동일,∅,enemy_field_unit_1,move_card,"방어 유닛을 아군 필드 맨 뒤로 이동, 행동불능",instant,medium,재검수 수정
+X08628,2,"자신 파괴시, 아군필드 행동가능 다음 유닛 1에게, 자신이 코인뜬수만큼의 유지턴을 지닌 하급행운상태를 부여한다",on_destroy,아군 필드 행동가능 다음 유닛 존재,∅,next_ally_field_unit,apply_status,"status=하급행운,;turns=자신 코인 앞면 수",variable_turns,medium,재검수 수정
+X08628,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08628,4,피그대학생 → 피그수험생 : HP+2,passive,상성유닛=피그수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 추가
+X08628,5,피그대학생 → 피그수험생 : HP+2,passive,상성카드=피그수험생,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08629,1,"AP 1 이상 공격시, 아군 핸드 유닛1의 소속을 스튜던트로 영구히 변경한 후 AP +1.",on_attack,AP 1 이상,∅,ally_hand_unit_one,change_affiliation,affiliation=스튜던트,permanent,medium,재검수 수정
+X08629,2,피그대학생 → 피그수험생 : HP+2.,passive,상성카드=피그대학생,,self,modify_stats,hp=+2,while_on_field,high,재검수 추가
+X08629,3,피그대학생 → 피그수험생 : HP+2.,passive,상성유닛=피그대학생인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08629,4,"AP 1 이상 공격시, 아군 핸드 유닛1의 소속을 스튜던트로 영구히 변경한 후 AP +1.",on_attack,AP 1 이상,,ally_hand_unit_one,modify_stats,ap=+1,permanent,medium,재검수 추가
+X08630,1,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1",on_attack,AP 1 이상 공격; 적 유닛이 상태 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08630,2,"자신 파괴시, 아군 핸드수와 적군 핸드수가 일치하지 않으면 지형이 아닌 적 핸드카드 1 을 NCS소울의 고양이조각상으로 교체",on_destroy,아군 핸드 수와 적군 핸드 수가 다름; 적 핸드에 지형 외 카드 존재,∅,enemy_hand_card_one,transform_card,card=고양이조각상;card_stats=+1 / =1 / +2;card_skill=저주공격;filter=NCS 소울;from=지형 외 적 핸드 카드 1,instant,medium,재검수 수정
+X08633,1,"AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,"AP 1 이상, 적 유닛 코인이 모두 앞면",∅,opponent,destroy,∅,instant,medium,조건부
+X08633,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨이 아군 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08634,1,"AP 1 이상 공격시, 상대가 덱포인트 60이상이면 자신에게 ""용의조각상""을 장착시킨다",on_attack,AP 1 이상 공격; 상대 덱포인트 60 이상,∅,self,equip_card,용의조각상,instant,medium,∅
+X08634,2,+2 / +2 / +2,passive,아이템 장착=용의조각상,∅,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,재검수 수정
+X08634,3,"방어시, 상대가 덱포인트 60이상이면 상대의 기술을 일반공격으로 변경하고 데미지를 2 감소시킨다",on_defend,상대 덱포인트 60 이상,∅,opponent,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X08634,4,"방어시, 상대가 덱포인트 60이상이면 상대의 기술을 일반공격으로 변경하고 데미지를 2 감소시킨다",on_defend,상대 덱포인트 60 이상,,self,reduce_damage_taken,2,this_attack,medium,재검수 추가
+X08635,1,"적 1 파괴시, 파괴된 유닛의 레벨이 홀수면 아군 핸드 슬롯1에 위치한 카드를 ""휴디케프""로 교체",on_kill,파괴된 유닛 레벨 홀수; 아군 핸드 슬롯1 카드 존재,∅,slot_card,transform_card,휴디케프,instant,medium,∅
+X08635,2,"이미 ""휴디케프""면 해당 유닛 AP/HP를 영구 1 증가",on_kill,파괴된 유닛 레벨 홀수; 슬롯1 카드가 휴디케프,∅,slot_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X08635,3,파괴된 유닛의 레벨이 짝수면 자신의 킬 수 +2 만큼 자신의 AP/HP를 최대 4까지 증가,on_kill,파괴된 유닛 레벨 짝수,∅,self,modify_stats,"ap=+(킬 수+2, 최대 +4);hp=+(킬 수+2, 최대 +4)",n_turns:1,medium,재검수 수정
+X08635,4,"자신의 공격기술을 ""어둠의부름""로 교체한다",on_kill,파괴된 유닛 레벨 짝수,∅,self,replace_skill,공격기술=어둠의부름,n_turns:1,high,∅
+X08635,5,"적 1 파괴시, 아군 소각장 카드 4장 소각 후 아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환.",on_kill,공격기술 어둠의부름 발동; 아군 소각장 카드 4장 존재,∅,next_ally_field_unit,create_card,마왕의홀 장착 암흑광신도(홀수) 또는 다크템플러(짝수),instant,medium,재검수 수정
+X08635,6,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08635,7,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08635,8,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,재검수 수정
+X08635,9,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드에 봉인상태가 없음; 대상이 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08635,10,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08635,11,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08636,1,"적 1 파괴시, 공격턴이면 자신의 유지비 미만인 레벨을 가진 적 필드 행동가능한 유닛 1을 ""불나방""으로 교체",on_kill,공격턴; 적 필드 행동가능 유닛 중 레벨<자신 유지비,∅,enemy_field_unit_1,transform_card,불나방,instant,medium,∅
+X08636,2,"방어턴이면 아군 소각장에 헬크로가 2이상 존재시 아군 필드 맨뒤에 행동불능인 ""헬크로스""를, 없으면 ""더블파이어""를 소환한다",on_kill,방어턴; 소각장 헬크로 2장 이상 여부,∅,ally_empty_slot,create_card,헬크로스(행동불능) 또는 더블파이어,instant,medium,재검수 수정
+X08636,3,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08636,4,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08636,5,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08636,6,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08636,7,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08636,8,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08637,1,"적 1 파괴시, 적 핸드 마법 카드 1을 NCS 소울인 ""눈보라""로 교체",on_kill,적 핸드 마법 카드 존재,∅,enemy_hand_card_one,transform_card,NCS소울 눈보라,instant,high,∅
+X08637,2,"아군 핸드 슬롯 1이 빈공간이면 3레벨 ""블리자드스톰""을 생성한다",on_kill,아군 핸드 슬롯1 빈공간,∅,ally_hand_card_one,create_card,3레벨 블리자드스톰,instant,high,∅
+X08637,3,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08637,4,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08637,5,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08637,6,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08637,7,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08637,8,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08638,1,"AP1이상 공격시, 아군 백필드 ""가을의물든숲""1을 ""요정의숲""1로 교체한 후",on_attack,AP 1 이상 공격; 아군 백필드에 가을의물든숲 존재,∅,ally_backfield_terrain,transform_card,가을의물든숲→요정의숲,instant,medium,∅
+X08638,2,상대 유닛 레벨과 동일한 레벨인 플랜트 종족 유닛을 아군 필드 다음 위치에 소환한다,on_attack,AP 1 이상 공격; 지형 교체 성공,∅,next_ally_field_unit,create_card,적 유닛과 동일 레벨 플랜트 유닛,instant,medium,재검수 수정
+X08638,3,아군 백필드 지형 교체 조건을 만족하지 못하면 롯트 소환,on_attack,AP 1 이상 공격; 지형 교체 조건 불충족,∅,next_ally_field_unit,create_card,롯트,instant,medium,∅
+X08638,4,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08638,5,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08638,6,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08638,7,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08638,8,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08638,9,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08639,1,"AP1 이상 공격시, 적 레벨이 홀수면 아군 필드 아이템 미장착 유닛 1에게 아군 필드 유닛에게 장착된 전투식량 수만큼 공체가 증가한 전투식량을 장착",on_attack,AP 1 이상 공격; 적 레벨 홀수; 아군 필드 아이템 미장착 유닛 존재,∅,ally_field_unit_1,equip_card,"전투식량, AP/HP 증가량=아군 장착 전투식량 수",instant,medium,∅
+X08639,2,"적 레벨이 짝수이고 적 핸드에 ""비밀의열쇠""가 없으면 적 핸드 지형을 제외한 카드 1을 ""비밀의열쇠""로 교체",on_attack,AP 1 이상 공격; 적 레벨 짝수; 적 핸드에 비밀의열쇠 없음,∅,enemy_hand_card_one,transform_card,비밀의열쇠,instant,medium,∅
+X08639,3,"+3 / 0 / +1, +5%",passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=+0;hp=+1,while_equipped,high,재검수 수정
+X08639,4,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+0;hp=+2,while_equipped,high,재검수 수정
+X08639,5,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08639,6,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08639,7,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08639,8,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08639,9,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08639,10,"섀도우와 상태부여능력, 강화능력을 영구히 제거.",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08640,1,"적 1 파괴시, 적 백필드 ""가뭄든황무지""가 아닌 지형 1의 이름 수 절반(올림)만큼 자신의 AP/HP를 증가",on_kill,적 백필드에 가뭄든황무지가 아닌 지형 존재,∅,self,modify_stats,ap=+(대상 지형 이름 수 절반(올림));hp=+(대상 지형 이름 수 절반(올림)),n_turns:1,medium,재검수 수정
+X08640,2,"적 백필드 1~5열에 위치한 ""가뭄든황무지""가 아닌 지형 1을 ""가뭄든황무지""로 교체",on_kill,적 백필드 1~5열에 가뭄든황무지가 아닌 지형 존재,∅,enemy_backfield_terrain,transform_card,가뭄든황무지,instant,medium,∅
+X08640,3,자신의 공격기술을 돌진공격으로 변경한다,on_kill,∅,∅,self,replace_skill,공격기술=돌진공격,n_turns:1,high,∅
+X08640,4,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08640,5,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08640,6,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08640,7,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08640,8,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08640,9,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08641,1,"적 1 파괴시, 파괴된 적 유닛이 자신 레벨 미만이고 적 필드에 ""평화의비둘기""가 없으면 적 필드 맨 뒤에 유지비가 2인 ""평화의비둘기"" 유닛1,2를 행동불능으로 소환",on_kill,파괴된 적 레벨<자신 레벨; 적 필드에 평화의비둘기 없음,∅,enemy_field_unit_1,create_card,"유지비2 평화의비둘기 2장, 행동불능",instant,medium,재검수 수정
+X08641,2,"파괴된 적 유닛이 자신 레벨 이상이면 아군 필드 맨 뒤에 ""게르던"" 유닛1을 행동가능으로 소환",on_kill,파괴된 적 레벨≥자신 레벨,∅,ally_empty_slot,create_card,"게르던 1장, 행동가능",instant,medium,재검수 수정
+X08641,3,○○○ - 자신에게 아바타카피 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=아바타카피(방어기술),n_turns:1,high,재검수 수정
+X08641,4,"자신 파괴시, 아군 필드 맨 뒤 유닛 1을 동일 이름인 스페셜 유닛으로 교체",on_destroy,아군 필드 유닛 존재,∅,last_ally_field_unit,transform_card,동일 이름 스페셜 유닛,instant,high,∅
+X08641,5,자신의 유지비를 1 영구히 증가시킨 후,activated,∅,∅,self,modify_upkeep,유지비+1,permanent,high,∅
+X08641,6,"적 필드의 봉인상태가 없고, 레전드등급이 아닌 최고 덱포인트를 가진 유닛 1에게 봉인상태 영구 부여.(10렙이상 발동불가)",activated,적 필드 봉인상태 없음; 대상 레전드 등급 아님; 10레벨 미만,∅,enemy_field_unit_1,apply_status,status=봉인,permanent,medium,재검수 수정
+X08641,7,상태 부여된 유닛의 기술을 일반공격으로 변경,passive,∅,∅,self,replace_skill,기술=일반공격,permanent,high,∅
+X08641,8,"섀도우와 상태부여능력, 강화능력을 영구히 제거한다",passive,∅,∅,self,remove_ability,섀도우·상태부여능력·강화능력 제거,permanent,medium,∅
+X08642,1,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고 상대 유닛의 기술을 일반공격으로 변경한다",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,hp=1;filter=기술=일반공격,n_turns:1,medium,재검수 수정
+X08642,2,"자신 파괴시, 적 필드 레전드 등급을 제외한 60포인트 이상인 유닛 1에게 침식 상태를 2턴간 부여",on_destroy,적 필드 대상이 레전드 등급 아님; 덱포인트 60 이상,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:2,medium,재검수 수정
+X08642,3,"상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경",on_status_end,∅,∅,self,change_race,에카마엘,permanent,high,∅
+X08642,4,AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동,on_status_end,적 핸드 빈공간 존재,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X08642,5,적 핸드 빈공간에 이동,on_status_end,적 핸드 빈공간 존재,∅,self,move_card,적 핸드로 이동,instant,high,∅
+X08642,6,해당 유닛은 소환시 인베이더 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=인베이더,persistent,high,재검수 수정
+X08642,7,아군 백필드에 에카마엘 지형이 존재하면 자신의 AP/HP를 1 증가,on_status_start,아군 백필드에 에카마엘 지형 존재,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08642,8,아군 필드 에카마엘 종족이 아닌 유닛 1을 영구히 에카마엘 종족으로 교체,on_status_start,아군 백필드에 에카마엘 지형 존재; 에카마엘 종족이 아닌 아군 유닛 존재,∅,ally_field_unit_1,change_race,에카마엘,permanent,medium,∅
+X08642,9,하급 에카마엘 상태를 무한턴 부여한다,on_status_start,아군 백필드에 에카마엘 지형 존재,∅,ally_field_unit_1,apply_status,status=하급에카마엘,persistent,high,재검수 수정
+X08642,10,아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,passive,에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X08642,11,짝수일 경우 HP+1,passive,에카마엘 지형 수 짝수,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X08643,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=0,n_turns:1,high,재검수 수정
+X08643,2,"AP1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,dp=+1,n_turns:1,high,재검수 추가
+X08643,3,방어시 자신을 공격한 적 필드 유닛과 행동 가능한 적 다음 유닛 1은 AP/DP/HP -1,on_defend,행동 가능한 적 다음 유닛 존재,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08643,4,방어시 자신을 공격한 적 필드 유닛과 행동 가능한 적 다음 유닛 1은 AP/DP/HP -1,on_defend,행동 가능한 적 다음 유닛 존재,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08643,5,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,동일 속성 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08644,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 공체에 더한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(준 HP 데미지 50%(올림));hp=+(준 HP 데미지 50%(올림)),this_attack,medium,재검수 수정
+X08644,2,"자신 파괴시, 적 필드 인첸트1 파괴",on_destroy,적 필드 인첸트 존재,∅,slot_enchant,destroy,적 필드 인첸트1 파괴,instant,high,∅
+X08644,3,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,동일 속성 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08645,1,"AP1 이상 공격시, 공격시 적 필드 유닛 전체는 AP-1, DP-1 이 된다",on_attack,AP 1 이상 공격,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08645,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨≤아군 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08645,3,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,동일 속성 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08646,1,공격시 자신의 체력코인 수만큼(최대3) HP증가,on_attack,∅,∅,self,modify_stats,hp=+(체력코인 수(최대3)),this_attack,medium,재검수 수정
+X08646,2,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소",on_defend,상대 유닛이 마법,∅,self,reduce_damage_taken,2,this_attack,high,재검수 수정
+X08646,3,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,동일 속성 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
