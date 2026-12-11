@@ -3948,3 +3948,4 @@ REVIEW_026 마법 60개 직접 검수: OK 6 / FIX 54 / ASK 0, 전체 통과
 REVIEW_027 마법 25개 직접 검수: OK 0 / FIX 25 / ASK 0, 전체 통과
 REVIEW_028 유닛 96개 직접 검수: OK 39 / FIX 57 / ASK 0, 전체 통과 (상성효과는 왼쪽 카드가 받는 규칙 적용, 1차 강화 무소울 누락 보충)
 REVIEW_029 유닛 83개 직접 검수: OK 51 / FIX 32 / ASK 0, 전체 통과
+REVIEW_028 2차 강화 소울 행 duration 보정, REVIEW_030 유닛 94개 직접 검수: OK 55 / FIX 39 / ASK 0, 전체 통과

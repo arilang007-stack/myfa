@@ -1,0 +1,95 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X07383,OK,c1→r1,,
+X07412,OK,c1→r1,,
+X07414,OK,c1→r1,,
+X07418,OK,c1→r1,,
+X07421,OK,c1→r1,,
+X07422,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07423,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07424,OK,c1→r1,,
+X07428,FIX,c1→r1,MISSING,소환시 하급저주 상태 누락
+X07429,FIX,c1→r1,MISSING,소환시 훈련 상태 누락
+X07432,FIX,c1→r1,TARGET;MISSING,"반격받지 않는 쪽은 자신, 소환시 훈련 상태 누락"
+X07447,OK,c1→r1,,
+X07448,OK,c1→r1; c2→r2,,
+X07449,OK,c1→r1,,
+X07450,OK,c1→r1,,
+X07451,OK,c1→r1,,
+X07452,FIX,c1→r1,MISSING,소환시 쉐이프쉬프팅 상태 누락
+X07455,FIX,c1→r1,MISSING,소환시 쉐이프쉬프팅 상태 누락
+X07456,FIX,c1→r1,MISSING,소환시 쉐이프쉬프팅 상태 누락
+X07457,FIX,c1→r1; c2→r2,MISSING,소환시 쉐이프쉬프팅 상태 누락
+X07458,FIX,c1→r1,MISSING,소환시 쉐이프쉬프팅 상태 누락
+X07459,FIX,c1→r1,TARGET;MISSING,"반격받지 않는 쪽은 자신, 소환시 타임코인 상태 누락"
+X07469,OK,c1→r1,,
+X07471,OK,c1→r1,,
+X07472,OK,c1→r1,,
+X07475,OK,c1→r1,,
+X07476,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07491,FIX,c1→r1,MISSING,2차 강화 소울 생성 누락
+X07492,FIX,c1→r1,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07496,OK,c1→r1,,
+X07497,OK,c1→r1,,
+X07498,OK,c1→r1,,
+X07499,OK,c1→r1,,
+X07500,OK,c1→r1,,
+X07501,OK,c1→r1,,
+X07502,OK,c1→r1,,
+X07503,FIX,c1→r1; c2→r2,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07505,FIX,c1→r1; c2→r2,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07507,FIX,c1→r1; c2→r2,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07508,FIX,c1→r1; c2→r2,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07509,FIX,c1→r1; c2→r2,MISSING,"2차 강화 소울 생성, 상성효과(자신이 받음) 누락"
+X07517,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07518,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07519,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07520,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07521,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07522,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07523,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07528,FIX,c1→r1,TARGET;VALUE,공포공격은 추가 데미지
+X07530,OK,c1→r1,,
+X07531,OK,c1→r1; c2→r2,,
+X07532,OK,c1→r1,,
+X07533,OK,c1→r1,,
+X07534,OK,c1→r1,,
+X07535,FIX,c1→r1; c2→r2,MISSING,상성효과(자신이 받음) 누락
+X07536,OK,c1→r1,,
+X07537,OK,c1→r1,,
+X07538,OK,c1→r1,,
+X07539,OK,c1→r1,,
+X07541,FIX,c1→r1; c2→r2; c3→r3,SPLIT;COND;VALUE,"set/modify 분리, 만능능력 조건과 값 정리"
+X07542,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,만능능력 조건과 값 정리
+X07543,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07544,FIX,c1→r1,MISSING,"할로윈데이 효과, 상성효과(자신이 받음) 누락"
+X07545,OK,c1→r1,,
+X07546,OK,c1→r1,,
+X07547,OK,c1→r1,,
+X07548,OK,c1→r1,,
+X07549,OK,c1→r1,,
+X07550,OK,c1→r1,,
+X07551,OK,c1→r1,,
+X07552,OK,c1→r1,,
+X07553,FIX,c1→r1; c2→r2; c3→r3,DURATION,핸드 카드 능력치 변경은 hand_then_1turn
+X07556,OK,c1→r1; c2→r2,,
+X07558,OK,c1→r1; c2→r2,,
+X07560,OK,c1→r1; c2→r2,,
+X07561,FIX,c1→r1; c2→r2,SPLIT,set/modify 분리
+X07562,FIX,c1→r1; c2→r2,DURATION,핸드 카드 능력치 변경은 hand_then_1turn
+X07564,FIX,c1→r1,MISSING,소환시 중급저주/중급중독 상태 누락
+X07566,OK,c1→r1,,
+X07568,OK,c1→r1,,
+X07570,OK,c1→r1,,
+X07571,OK,c1→r1,,
+X07572,OK,c1→r1,,
+X07574,OK,c1→r1,,
+X07578,OK,c1→r1,,
+X07580,FIX,c1→r1,MISSING,소환시 금욕/하급석화 상태 누락
+X07581,FIX,c1→r1,MISSING,경국지색 효과 누락
+X07583,OK,c1→r1; c2→r2,,
+X07584,OK,c1→r1; c2→r2,,
+X07585,OK,c1→r1; c2→r2,,
+X07586,FIX,c1→r1; c2→r2,DURATION,핸드 카드 능력치 변경은 hand_then_1turn
+X07587,OK,c1→r1,,
+X07588,OK,c1→r1,,
+X07589,OK,c1→r1,,

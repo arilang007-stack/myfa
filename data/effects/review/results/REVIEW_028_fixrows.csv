@@ -1,7 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00114,1,"적 1파괴시, 아군 필드 유닛 전체 레벨1 영구 증가.",on_kill,∅,∅,all_allies,modify_level,level=+1,permanent,high,∅
 X00114,2,(속성 유소울 증가),on_kill,,∅,all_allies,other,living_soul=+1,instant,medium,재검수 추가
-X00114,3,다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,무소울 1+유소울 1,instant,high,재검수 수정
+X00114,3,다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,무소울 1+유소울 1,while_on_field,high,재검수 수정
 X00119,1,"AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP≥1; 자신의 코인이 전부 앞면,∅,opponent,destroy,상대 유닛 파괴,instant,high,재검수 수정
 X00141,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,∅,self,no_counterattack,반격받지 않음,this_attack,high,재검수 수정
 X00146,1,"공격시, 섀도우 능력 보유 유닛에게 2 추가데미지.",on_attack,대상 유닛이 섀도우 능력 보유,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
