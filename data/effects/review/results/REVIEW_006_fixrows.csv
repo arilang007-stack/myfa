@@ -16,7 +16,7 @@ X00834,1,적 필드 첫번째유닛 APHP감소,on_enchant,아군 1번 슬롯에 
 X00834,2,두번째유닛 APDP감소,on_enchant,아군 1번 슬롯에 진군의길,∅,enemy_field_unit_2,modify_stats,ap=-슬롯 DP코인;dp=-슬롯 DP코인,n_turns:1,high,재검수 수정
 X00835,1,슬롯 마법카드 아군 핸드 빈 공간으로 이동,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,재검수 수정
 X00835,2,속성 유소울 1증가,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,,own_player,generate_soul,attr_soul=+1,instant,high,재검수 수정
-X00835,2,아군 필드 맨 앞에 눈보라 카드 소환,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법; 수=이동 전 레벨,∅,other,create_card,card=눈보라;count=이동 전 레벨;position=아군 필드 맨 앞,instant,high,재검수 수정
+X00835,3,아군 필드 맨 앞에 눈보라 카드 소환,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법; 수=이동 전 레벨,∅,other,create_card,card=눈보라;count=이동 전 레벨;position=아군 필드 맨 앞,instant,high,재검수 수정
 X00836,1,아군 필드 유닛 1 공체 증가,on_enchant,아군 1번 슬롯에 용의암초; 값=¦슬롯 이름수-적 빈공간¦,∅,ally_field_unit_1,modify_stats,ap=+값;hp=+값,n_turns:1,high,인첸트1210(Opus)
 X00836,2,적 필드 유닛 1 공체 감소,on_enchant,아군 1번 슬롯에 용의암초; 슬롯 유닛 물 속성; 값=¦슬롯 이름수-적 빈공간¦,∅,enemy_field_unit_1,modify_stats,ap=-값;hp=-값,n_turns:1,high,재검수 수정
 X00837,1,슬롯 숲 속성 유닛 플라워샤워 카드로 교체,on_enchant,아군 2번 슬롯에 고목의휴식처,∅,slot_unit,transform_card,card=플라워샤워,instant,high,인첸트1210(Opus)
