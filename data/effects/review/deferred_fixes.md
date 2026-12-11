@@ -1,3 +1,4 @@
 - X01265 r3(시점을 공격턴으로 변경): 조건을 '슬롯 듀얼속성 유닛'으로 보정해야 함. other 비율 검사(7번) 때문에 REVIEW_040에서 보류, 병합 전 별도 EXTRA로 처리
 - 아이템 능력치 칸의 ▲N/▼N(예: X01333, X01604, X01605, X01609, X01614, X01633): 장착 보너스인지 기호 부여인지 규칙 미확정 → 사용자 질문 대기(현재 modify_stats dp=▲N 그대로 둠)
 - [최종 병합 전 일괄 정리 계획] 값 표기 형식을 규칙으로 일괄 통일(병합 스크립트에서 처리, 의미 변경 없음): grant_skill 값에 '=' 없으면 'skill=값', apply_status 값에 '=' 없으면 'status=값', add_bonus_damage 값이 숫자뿐이면 'damage=+N', 아이템 상성 행(target=other + 조건 상성카드=)은 equipped_unit + while_equipped, 기선제압(on_defend, damage=1)은 on_damaged, damage=-1. 현재 master 기준 grant_skill 값 형식 불일치 489행(432 ID), apply_status 1101행.
+- 클랜/스피시즈 상태 단계 표: 한 줄(table=…) 방식(X00087,X02333~X02340 등)과 단계별 여러 줄 방식(X01566 등)이 섞여 있음 → 최종 병합 전 한 가지 방식으로 통일 검토
