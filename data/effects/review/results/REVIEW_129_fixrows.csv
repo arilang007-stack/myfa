@@ -1,0 +1,94 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08028,1,3턴 째 정해진 아이템 장착.,turn_start,턴=3,∅,self,equip_rule,item=황소뿔투구,instant,medium,성장 유닛. 핸드에서 필드로 소환하면 성장 상태가 즉시 적용됨.
+X08028,2,0/ +1/ 0,passive,아이템 장착=황소뿔투구,∅,equipped_unit,modify_stats,dp=+1,while_equipped,high,재검수 수정
+X08028,3,+10%,passive,아이템 장착=황소뿔투구,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,low,재검수 수정
+X08028,4,돌진공격기술부여,passive,아이템 장착=황소뿔투구,∅,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,재검수 수정
+X08028,5,왕의수호자 → 크래셔 : AP/HP+2,passive,상성유닛=크래셔인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
+X08028,6,왕의수호자 → 크래셔 : AP/HP+2,passive,상성카드=크래셔,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08028,7,왕의수호자 → 크래셔 : AP/HP+2,passive,상성카드=크래셔,,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
+X08028,8,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다.",on_summon,현재 턴 ≥ 3; 핸드에서 소환,∅,self,equip_rule,item=황소뿔투구,instant,high,성장 유닛은 턴 3 이후 핸드에서 필드로 소환할 때 정해진 아이템을 즉시 장착.
+X08029,1,3턴 째 정해진 아이템 장착.,turn_start,턴=3,∅,self,equip_rule,item=문라이트휠,instant,medium,성장 유닛. 핸드에서 필드로 소환하면 성장 상태가 즉시 적용됨.
+X08029,2,+1/ 0/ +1,passive,아이템 장착=문라이트휠,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X08029,3,AC+1,passive,아이템 장착=문라이트휠,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 수정
+X08029,4,트윙클견습생 → 배틀프리스트 : AP/HP+2,passive,상성유닛=배틀프리스트인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
+X08029,5,트윙클견습생 → 배틀프리스트 : AP/HP+2,passive,상성카드=배틀프리스트,,self,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08029,6,트윙클견습생 → 배틀프리스트 : AP/HP+2,passive,상성카드=배틀프리스트,,self,modify_coin,ap_coin=-2,while_on_field,high,재검수 추가
+X08029,7,"핸드에서 필드로 카드를 소환할때, 성장상태가 바로 적용됩니다.",on_summon,현재 턴 ≥ 3; 핸드에서 소환,∅,self,equip_rule,item=문라이트휠,instant,high,성장 유닛은 턴 3 이후 핸드에서 필드로 소환할 때 정해진 아이템을 즉시 장착.
+X08035,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(자신 DP-상대 DP);filter=피해량 가산,this_attack,medium,재검수 수정
+X08035,2,소환시,on_summon,적 필드 최고랭크 유닛 존재,∅,enemy_field_unit_1,apply_status,status=랭크결박,n_turns:1,high,재검수 수정
+X08035,3,매턴마다,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 존재,∅,enemy_field_unit_1,apply_status,status=랭크결박,n_turns:1,high,재검수 수정
+X08035,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,enemy_field_unit_1,modify_stats,ap=-1,n_turns:1,high,재검수 수정
+X08035,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,enemy_field_unit_1,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X08035,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,enemy_field_unit_1,modify_stats,ap=-3,n_turns:1,high,재검수 수정
+X08035,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,enemy_field_unit_1,modify_stats,ap=-4,n_turns:1,high,재검수 수정
+X08035,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X08040,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,high,재검수 수정
+X08040,2,소환시,on_summon,적 필드 최고랭크 유닛 존재,∅,enemy_field_unit_1,apply_status,status=랭크결박,n_turns:1,high,재검수 수정
+X08040,3,매턴마다,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 존재,∅,enemy_field_unit_1,apply_status,status=랭크결박,n_turns:1,high,재검수 수정
+X08040,4,"칠성보검 → 야심찬군웅S : AC+1, +10%",passive,상성카드=칠성보검,∅,self,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
+X08040,5,"칠성보검 → 야심찬군웅S : AC+1, +10%",passive,상성카드=칠성보검,,self,modify_coin,coin_rate=+10%,while_on_field,low,재검수 추가
+X08040,6,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,enemy_field_unit_1,modify_stats,ap=-1,n_turns:1,high,재검수 수정
+X08040,7,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,enemy_field_unit_1,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X08040,8,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,enemy_field_unit_1,modify_stats,ap=-3,n_turns:1,high,재검수 수정
+X08040,9,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,enemy_field_unit_1,modify_stats,ap=-4,n_turns:1,high,재검수 수정
+X08040,10,일반공격기술 부여,on_status_start,상태=랭크결박,∅,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X08044,1,"AP1 이상 공격시 적 유닛이 변이상태 있으면 즉시 파괴, 없으면 변이상태 2턴 부여.",on_attack,AP ≥ 1; 적 유닛이 변이상태 보유,∅,opponent,destroy,∅,instant,high,변이상태 보유 여부에 따른 분기.
+X08044,2,없으면 변이상태 2턴 부여.,on_attack,AP ≥ 1; 적 유닛이 변이상태 미보유,∅,opponent,apply_status,status=변이,n_turns:2,high,∅
+X08044,3,해당 상태가 지속되는 매 턴마다 해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다.,on_soul_cost,상태=변이,∅,opponent,transform_card,card=임의의 다른 유닛,n_turns:2,medium,상태가 유지되는 매 턴 소울코스트 시 변이.
+X08044,4,변이 상태의 마지막 턴이 끝나면 마지막 턴에 변이된 카드로 계속 유지됩니다.,on_status_end,상태=변이,∅,opponent,other,retain_last_transformed_card=true,n_turns:1,medium,최종 변이 카드 유지.; 기간정리1210:Q1
+X08044,5,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛이 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08044,6,언데드위치 -> 그레이브가드A : AP+1.,passive,상성유닛=그레이브가드A인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08044,7,언데드위치 -> 그레이브가드A : AP+1.,passive,상성카드=그레이브가드A,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 추가
+X08045,1,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 돌연변이 상태를 2턴간 부여.",on_destroy,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,apply_status,status=돌연변이,n_turns:2,high,다음 위치 유닛.
+X08045,2,돌연변이 유지턴X2만큼 해당 유닛 공체 증가,on_status_start,상태=돌연변이,∅,self,modify_stats,ap=+(상태 유지 턴 수×2);hp=+(상태 유지 턴 수×2),n_turns:2,medium,공체는 AP/HP로 분류.
+X08045,3,상태 해제시 AP-2/DP-2.,on_status_end,상태=돌연변이,∅,self,modify_stats,ap=-2;dp=-2,n_turns:1,high,∅
+X08045,4,무한턴일 때 3턴으로 처리.,on_status_start,상태=돌연변이; 지속시간=무한턴,∅,self,other,effective_duration=n_turns:3,instant,medium,특수 예외 규칙.
+X08045,5,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛이 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08046,1,"AP1 이상 공격시, 상대 유닛에게 참 상태를 2턴간 부여.",on_attack,AP ≥ 1,∅,opponent,apply_status,status=참,n_turns:2,high,∅
+X08046,2,턴의 일의 자리 수 만큼 AP 감소.,on_status_start,상태=참,∅,self,modify_stats,ap=-(현재 턴의 1의 자리 수),n_turns:2,medium,재검수 수정
+X08046,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛이 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08048,1,"AP1 이상 공격시, 자신과 아군 필드 다음 위치 유닛1에게 부여된 데스 상태를 제거한다.",on_attack,AP ≥ 1,∅,self,remove_status,status=데스,instant,medium,자신과 다음 위치 아군 유닛 두 대상.
+X08048,2,자신과 아군 필드 다음 위치 유닛1에게 부여된 데스 상태를 제거한다.,on_attack,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,remove_status,status=데스,instant,medium,∅
+X08048,3,상태 해제시 해당 상태가 해제된 유니트는 소멸된다,on_status_end,상태=데스,∅,self,destroy,∅,instant,high,데스 상태 해제 시 소멸 설명. 제거 효과와의 상호작용은 별도 확인 필요.
+X08048,4,상태 해제로 인해 해당 유닛이 소멸될 시 보유하고 있는 모든 상태가 소멸됩니다.,on_status_end,상태=데스; 유닛 소멸,∅,self,remove_status,status=all,instant,high,소멸 시 보유 상태도 모두 제거.
+X08048,5,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 유닛이 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08057,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(자신 DP-상대 DP);filter=피해량 가산,this_attack,medium,재검수 수정
+X08057,2,"자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(아크엔젤)로 교체.",on_destroy,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,transform_card,card=아크엔젤;card_type=에피소드 카드,instant,high,도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음.
+X08074,1,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,self,add_bonus_damage,damage=+(기존 HP-1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08074,2,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성카드=피닉스대학생,,self,modify_stats,hp=+2,while_on_field,high,재검수 추가
+X08074,3,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성유닛=피닉스대학생인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_on_field,high,재검수 추가
+X08074,4,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성유닛=피닉스대학생인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+5%,while_on_field,high,재검수 추가
+X08074,5,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,high,광분공격 시 자신의 HP를 1로 설정.
+X08075,1,AP1 이상 공격시 자신 코인수에 따라 아군 핸드 카드 1을 적 핸드 특정 등급 카드로 복사 교체(NCS소울),on_attack,AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 등급 카드;cost=NCS소울,instant,medium,괴팍한수집욕. 아래 코인 수별 등급표 적용.
+X08075,2,1개: 레어,on_attack,자신 코인 수=1개; AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 레어 등급 카드,instant,medium,재검수 수정
+X08075,3,2개: 이벤트,on_attack,자신 코인 수=2개; AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 이벤트 등급 카드,instant,medium,재검수 수정
+X08075,4,3개: C랭크 이상의 랭크카드,on_attack,자신 코인 수=3개; AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 C랭크 이상의 랭크카드 등급 카드,instant,medium,재검수 수정
+X08075,5,4개: 스페셜,on_attack,자신 코인 수=4개; AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 스페셜 등급 카드,instant,medium,재검수 수정
+X08075,6,5개: 시크릿 or 레전드,on_attack,자신 코인 수=5개; AP ≥ 1,∅,ally_hand_unit_one,transform_card,copy=상대 핸드 시크릿 또는 레전드 등급 카드,instant,medium,재검수 수정
+X08075,7,0개: 효과없음,on_attack,자신 코인 수=0; AP ≥ 1,∅,self,none,effect_not_triggered=true,instant,high,∅
+X08075,8,C+1.,passive,섀도우펌핑(○),∅,self,modify_coin,coin=+1,while_on_field,medium,C 의미 미확정.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X08076,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X08076,2,자신의 NCS소울1을 영구히 자신의 유지비로 변경하여 아군 핸드 빈공간1에 재생성.,on_destroy,자신 NCS소울 1 보유; 아군 핸드 빈공간 1 존재,∅,own_player,modify_upkeep,NCS소울=1;upkeep=permanent,permanent,high,NCS소울을 유지비로 변경.
+X08076,3,아군 핸드 빈공간1에 재생성.,on_destroy,아군 핸드 빈공간 1 존재,∅,ally_hand_unit_one,create_card,card=피닉스대학생;slot=1;stats=파괴 후 변경 능력치,instant,medium,파괴 후 능력치가 변경된 상태로 핸드 재생성.
+X08076,4,필드에 소환된 이후에는 다음 턴에 일시적으로 변경된 능력치가 초기화됩니다.,turn_start,재생성 카드가 필드에 소환된 다음 턴,∅,self,reset_stats,∅,instant,high,다음 턴 변경 능력치 초기화.
+X08076,5,상대방의 공격을 받기 전 상태로 인한 데미지 처리로 HP가 0이하가 될 경우에는 재생성불가.,on_destroy,상대 공격 전 상태 데미지 처리로 HP ≤ 0,∅,self,other,recreation_blocked=true,instant,medium,재생성 불가 조건.
+X08076,6,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성유닛=피닉스수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 추가
+X08076,7,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성카드=피닉스수험생,,self,modify_coin,coin=+1,while_on_field,high,재검수 추가
+X08076,8,피닉스대학생 → 피닉스수험생: HP+2.,passive,상성카드=피닉스수험생,,self,modify_coin,coin_rate=+5%,while_on_field,high,재검수 추가
+X08079,1,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,self,add_bonus_damage,damage=+(기존 HP-1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08079,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,passive,수치 또는 코인에 F 기호 존재,∅,self,other,F=필드 카드 수에 따른 동적 수치,while_on_field,low,F 기호의 수치 계산 규칙.
+X08079,3,"1+C1/*1/4+CF 의 코인을 가지고 있으므로, 소환시 필드 카드수가 2라면 1+C1/*1/4+C2 의 코인을 가진 유닛으로 소환됩니다.",on_summon,필드 카드 수=2,∅,self,other,coin=1+C1/*1/4+C2,while_on_field,low,코인 구성의 F를 필드 카드 수로 치환한 예시.
+X08079,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,high,광분공격 시 자신의 HP를 1로 설정.
+X08081,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,high,∅
+X08081,2,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,∅
+X08081,3,불꽃의인도자 → 레푸쉬 : AP/HP+2,passive,상성유닛=레푸쉬인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08081,4,레푸쉬 → 불꽃의인도자 : AP/HP+1,passive,상성카드=레푸쉬,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08082,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08082,2,몽키어설트 → 불멸의용병S : AP +1,passive,자신이 몽키어설트이고 대상이 불멸의용병S,∅,other,modify_stats,ap=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08082,3,불멸의용병S → 몽키어설트 : AP/HP +1,passive,자신이 불멸의용병S이고 대상이 몽키어설트,∅,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,카드명으로 지정된 상성 대상
+X08083,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념; 기간정리1210:R1
+X08083,2,"사용시, 해당 턴 특정 암흑마법의 소각장 카드 삭제 조건이 사라진다",activated,히어로 능력 카운터 2,∅,game,other,특정 암흑마법의 소각장 카드 삭제 조건 제거,n_turns:1,medium,재검수 수정
+X08088,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념; 기간정리1210:R1
+X08088,2,"사용시, 해당 턴 특정 물마법의 공방체 단계별 데미지 수치가 2 증가한다",activated,히어로 능력 카운터 2,∅,game,other,특정 물마법 공방체 단계별 데미지=+2,n_turns:1,medium,재검수 수정
+X08093,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,사용자 확인: 히어로 능력 카운터 증감은 기존 히어로 포인트 증감과 같은 개념; 기간정리1210:R1
+X08093,2,"사용시, 해당 턴 특정 대지마법의 물리데미지 효과가 HP 직접 데미지로 변경된다",activated,히어로 능력 카운터 3,∅,game,transform_card,damage_type=HP 직접 데미지,n_turns:1,medium,재검수 수정
