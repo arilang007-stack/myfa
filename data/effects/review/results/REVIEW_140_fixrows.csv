@@ -1,0 +1,125 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08474,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08474,2,상대 유닛 유소울이 없거나 무소울이 없는 유닛일 경우 파괴,on_attack,AP 1 이상 공격; 상대 유소울=0 또는 무소울=0,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,this_attack,medium,소울증오
+X08475,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08475,2,상대 유닛의 유소울과 무소울의 차이로 적 필드 행동 가능한 다음 유닛 1에게 HP데미지,on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,deal_damage,damage=상대 유소울 수와 무소울 수 차이;order=HP,this_attack,medium,재검수 수정
+X08476,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP1 이상,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08476,2,"사용시, 자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다.",activated,섀도우쉬프트 비용 ● 지불,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08477,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08477,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태 보유,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,환상폭발
+X08478,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08478,2,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(추가 피해=동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08479,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08479,2,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴",on_destroy,자신 파괴시; 상대 유닛 섀도우 보유,∅,enemy_field_unit_1,destroy,자신과 상대 유닛 함께 파괴,instant,high,그림자폭발
+X08480,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,"AP 1이상, 적 유닛이 일반공격 유닛이 아님",∅,opponent,add_bonus_damage,damage=+(추가 데미지 +1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08480,2,공방체 수치나 코인에 H기호 있는 경우 핸드 카드수에 따라 해당 수치가 결정,passive,수치 또는 코인에 H기호,∅,self,other,H 표기 수치는 핸드 카드 수 기준,while_on_field,medium,산식 상세 불명
+X08481,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,"AP1 이상, DP에 막히지 않을 경우",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08481,2,공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다.,passive,수치 또는 코인에 F기호,∅,self,other,F 표기 수치는 필드 카드 수 기준,while_on_field,medium,산식 상세 불명
+X08483,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP1 이상,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X08483,2,공방체 수치나 코인에 F기호가 있는 경우는 필드 카드수에 따라 해당 수치가 결정됩니다.,passive,수치 또는 코인에 F기호,∅,self,other,F 표기 수치는 필드 카드 수 기준,while_on_field,medium,산식 상세 불명
+X08485,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,"AP 1이상, 적 유닛이 상태보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08485,2,공방체 수치나 코인에 H기호 있는 경우 핸드 카드수에 따라 해당 수치가 결정,passive,수치 또는 코인에 H기호,∅,self,other,H 표기 수치는 핸드 카드 수 기준,while_on_field,medium,산식 상세 불명
+X08486,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,"AP1 이상, 상대 AP가 5 이상",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08486,2,공방체 수치나 코인에 H기호 있는 경우 핸드 카드수에 따라 해당 수치가 결정,passive,수치 또는 코인에 H기호,∅,self,other,H 표기 수치는 핸드 카드 수 기준,while_on_field,medium,산식 상세 불명
+X08487,1,"자신 파괴시, 적 필드 유닛에 존재하는 에픽 또는 시크릿 등급 유닛1을 함께 파괴한다.",on_destroy,"자신 파괴시, 적 필드에 에픽 또는 시크릿 등급 유닛 존재",∅,enemy_field_unit_1,destroy,∅,instant,medium,등급 조건
+X08487,2,아군 필드 유닛 전체의 AP/HP를 2 증가시킨다,activated,섀도우오라 비용 ○○○ 지불,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08488,1,"적 1 파괴시, 아군 핸드 에카마엘종족이 아닌 유닛 1의 종족을 영구히 에카마엘로 변경",on_kill,적 유닛 파괴; 아군 핸드 대상이 에카마엘 종족 아님,∅,ally_hand_unit_one,change_race,에카마엘 종족으로 영구 변경,permanent,medium,동일화
+X08488,2,자신에게 동일화상태(신규)를 2턴 추가 부여,on_kill,적 유닛 파괴,∅,self,apply_status,status=동일화;turns=2;filter=이미 있으면 유지턴 증가,variable_turns,high,재검수 수정
+X08488,3,아군 핸드 필드 에카마엘 종족 유닛 수만큼 AP증가,on_status_start,동일화 상태,∅,self,modify_stats,ap=+(아군 핸드·필드 에카마엘 유닛 수),n_turns:2,medium,재검수 수정
+X08488,4,아군 핸드 에카마엘 종족 유닛 수만큼 HP증가,on_status_start,동일화 상태,∅,self,modify_stats,hp=+(아군 핸드 에카마엘 유닛 수),n_turns:2,medium,재검수 수정
+X08488,5,적 필드 유닛 전체 AP/DP -1,activated,섀도우오라 소울 ○ 지불,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08488,6,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,하급 에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08488,7,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,하급 에카마엘 상태; 에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08488,8,아군필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,자신과 동일 종족; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08489,1,"자신 파괴시, 적 필드 행동가능 유닛의 코인률은 50% 감소",on_destroy,자신 파괴시; 행동가능 적 유닛,∅,all_enemies,modify_coin,coin_rate=-50%,instant,medium,재검수 수정
+X08489,2,아군 필드 행동가능 유닛의 AP/HP의 ( - )코인을 모두 제거,on_destroy,자신 파괴시,∅,all_allies,remove_symbol,행동가능 아군 유닛 AP/HP의 - 코인 제거,instant,medium,오미너스문
+X08489,3,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08489,4,적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체,on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,희귀도별 보석으로 교체,instant,medium,주엘박스
+X08490,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08490,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08490,3,적 필드 최고 킬수 유닛의 킬수만큼의 아군 필드 유닛에게 광폭화 상태를 2턴간 부여,on_destroy,자신 파괴시,∅,all_allies,apply_status,status=광폭화상태2턴;count=적 최고 킬수 유닛 킬수,n_turns:2,medium,재검수 수정
+X08490,4,자신의 kill+2로 AP와 HP가 증가,on_status_start,광폭화 상태,∅,self,modify_stats,ap=+(자신 kill+2);hp=+(자신 kill+2),n_turns:2,medium,재검수 수정
+X08491,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08491,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08491,3,자신을 파괴시킨 유닛에게 변이상태를 1턴간 부여,on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=변이;turns=1,n_turns:1,high,재검수 수정
+X08491,4,자신을 파괴시킨 유닛이 자신 레벨 이하일 경우 아군필드 맨 뒤에 동일한 유닛을 변이상태를 부여하여 행동불능으로 복사,on_destroy,자신 파괴시; 파괴한 유닛 레벨≤자신 레벨,∅,last_ally_field_unit,create_card,동일 유닛 복사; 변이상태; 행동불능,instant,medium,게놈뮤테이션
+X08491,5,해당 카드는 본래의 모습을 잃고 다른 유니트 카드로 변이된다,on_status_start,변이상태 유지 중; 매 턴,∅,self,transform_card,다른 유닛 카드로 변이,while_on_field,low,변이상태; 랜덤 변환 규칙 불명
+X08492,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08492,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08492,3,아군 핸드 숲지형 1의 필요 LP와 생성 무소울을 1씩 증가시킨 지형을 아군핸드 빈공간 1에 생성,on_destroy,자신 파괴시; 듀얼 지형 제외; LP=0 지형 제외,∅,ally_empty_slot,create_card,"숲 지형 복제; 필요 LP+1, 생성 무소울+1",instant,medium,엑서레센시
+X08493,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08493,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08493,3,아군 핸드수와 적군 핸드수가 일치하지 않으면 지형이 아닌 적 핸드카드 1 을 NCS소울의 고양이조각상으로 교체,on_destroy,자신 파괴시; 양측 핸드 카드 수 불일치,∅,enemy_hand_card_one,transform_card,지형 제외 적 핸드 카드1→NCS소울 고양이조각상,instant,medium,포어캐스팅
+X08494,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08494,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08494,3,자신을 파괴한 유닛을 제외한 적 필드 유닛 전체에게 듀얼이 아닌 아군 백필드 대지 지형 수의 1/3(올림)만큼 각각 방체 단계별 데미지,on_destroy,자신 파괴시; 자신을 파괴한 유닛 제외; 듀얼 지형 제외,∅,all_enemies,deal_damage,damage=ceil(아군 백필드 대지 지형 수/3) 방체 단계별,instant,medium,재검수 수정
+X08495,1,자신에게 주엘박스 공격기술을 추가부여,activated,섀도우스킬 보석함 소울 ● 지불,∅,self,grant_skill,skill=주엘박스 공격기술 추가,n_turns:1,high,재검수 수정
+X08495,2,"적 1 파괴시, 적 핸드 유닛 1을 상대 희귀도 등급에 따른 보석으로 교체",on_kill,주엘박스; 적 유닛 파괴,∅,enemy_hand_unit_one,transform_card,"희귀도별 보석으로 교체: 프리 토파즈, 커먼 사파이어, 언커먼 에메랄드, 레어 루비, 스페셜/이벤트/유니크 다이아몬드, 시크릿/에픽/레전드 탄자나이트",instant,medium,주엘박스
+X08495,3,자신을 파괴한 유닛에게 상급중독상태 2턴간 부여,on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=상급중독;turns=2,n_turns:2,high,재검수 수정
+X08495,4,"AP-1, DP-2, HP-4",on_status_start,상급중독 상태,∅,self,modify_stats,ap=-1;dp=-2;hp=-4,n_turns:2,high,재검수 수정
+X08496,1,AP 1 이상으로 공격시 자신에게 지정된 아이템 중 하나를 랜덤으로 장착한다.,on_attack,AP 1 이상,∅,self,equip_card,지정 아이템 중 랜덤 1개,instant,medium,랜덤 선택
+X08496,2,이미 아이템을 장착하고 있을 경우 교체 장착.,on_attack,이미 아이템을 장착하고 있음,∅,equipped_unit,equip_card,기존 장착 아이템 교체,instant,medium,조건부
+X08496,3,사용시 자신에게 일곱검의주인 기술을 부여한다.,activated,섀도우스킬 비용 ○ 지불,∅,self,grant_skill,skill=일곱검의주인,n_turns:1,high,재검수 수정
+X08497,1,상대 유닛의 AP/DP를 영구히 2 감소,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,permanent,high,재검수 수정
+X08497,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08497,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08497,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08497,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08497,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08498,1,"상대는 DP-2, HP-2",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-2;hp=-2,n_turns:1,medium,재검수 수정
+X08498,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08498,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08498,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08498,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08498,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08499,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한 후,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08499,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08499,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08499,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08499,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08499,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08500,1,상대의 HP=1,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08500,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08500,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08500,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08500,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08500,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08501,1,AP 1 감소후 x2 의 AP로 공격하고,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08501,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08501,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08501,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08501,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08501,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08502,1,"상대 유닛이 DP1이상이면, AP+2/HP+1 후 공격",on_attack,AP 1 이상 공격; 상대 DP≥1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,high,재검수 수정
+X08502,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08502,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08502,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08502,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08502,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08503,1,상대 AP가 자신보다 높으면 자신의 공격기술을 공격복제로 바꾸어 공격,on_attack,AP 1 이상 공격; 상대 AP>자신 AP,∅,self,replace_skill,skill=공격기술→공격복제,this_attack,medium,재검수 수정
+X08503,2,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08503,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08503,4,각성 상태가 3턴간 부여되어 소환,on_summon,∅,∅,self,apply_status,status=각성;turns=3,n_turns:3,high,재검수 수정
+X08503,5,자신 AP/HP+1,on_status_start,각성 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,high,재검수 수정
+X08503,6,상태 해제시 자신의 유지비 수 절반(올림)만큼 AP/HP를 영구히 증가,on_status_end,각성 상태 해제,∅,self,modify_stats,ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2)),permanent,medium,재검수 수정
+X08504,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술→일반기술,n_turns:1,high,재검수 수정
+X08504,2,상대가 상태보유 유닛이면 받는 피해 2점 감소,on_defend,상대가 상태 보유,∅,self,reduce_damage_taken,2,this_attack,high,재검수 수정
+X08504,3,적 필드 시크릿 또는 에픽 등급 유닛 카드 1의 기술을 일반공격으로 변경하고 AP/DP를 1 감소,activated,섀도우오라 반격 소울 ○○+○ 지불; 대상 등급 시크릿 또는 에픽,∅,enemy_field_unit_1,replace_skill,skill=대상 기술→일반공격,instant,medium,재검수 수정
+X08504,4,AP/DP를 1 감소,activated,섀도우오라 반격; 대상 등급 시크릿 또는 에픽,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08505,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP 1 이상 공격; 적 유닛 상태 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,재검수 수정
+X08505,2,상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,감소량=상대 공격 유닛 킬수,this_attack,medium,홀리디펜스
+X08505,3,적 필드 시크릿 또는 에픽 등급 유닛 카드 1의 기술을 일반공격으로 변경하고 AP/DP를 1 감소,activated,섀도우오라 반격 소울 ○○+○; 대상 등급 시크릿 또는 에픽,∅,enemy_field_unit_1,replace_skill,skill=대상 기술→일반공격,instant,medium,재검수 수정
+X08505,4,AP/DP를 1 감소,activated,섀도우오라 반격; 대상 등급 시크릿 또는 에픽,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08506,1,AP0 이하 공격시 상대 유닛의 특수기술을 일반공격기술로 영구히 변경,on_attack,AP0 이하,∅,opponent,replace_skill,skill=특수기술을 일반공격기술로 변경,permanent,medium,재검수 수정
+X08506,2,AP/HP 영구히 3감소.,on_attack,AP0 이하,∅,opponent,modify_stats,ap=-3;hp=-3,permanent,medium,재검수 수정
+X08506,3,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소.",on_defend,방어시,∅,self,reduce_damage_taken,자신 제외 동일 종족 필드 유닛 수만큼,this_attack,medium,산식
+X08507,1,악마의아뮬렛 → 빅앤트제너럴 : AP+1/DP+1/HP+1.,passive,상성카드=악마의아뮬렛,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X08507,2,빨간모자상인 → 빅앤트제너럴 : DP+1.,passive,상성카드=빨간모자상인,∅,self,modify_stats,dp=+1,while_on_field,high,재검수 수정
+X08507,3,빅앤트제너럴 → 빨간모자상안 : C+1,passive,상성유닛=빨간모자상인인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,high,재검수 수정
+X08508,1,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,"AP 1 이상, 적 유닛이 상태보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08508,2,신성골렘 → 세르셜가드 : AP/HP +2.,passive,상성유닛=세르셜가드인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X08508,3,신성골렘 → 세르셜가드 : AP/HP +2.,passive,상성카드=세르셜가드,,self,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X08509,1,공격시 해당 히어로가 지닌 히어로 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08509,2,사용시 암흑소울 2 생성,activated,히어로 능력 3카운터 소비; 암흑속성 히어로 레벨≥6,∅,own_player,generate_soul,암흑소울 2 생성; 유소울2+무소울2,instant,high,재검수 수정
+X08509,3,포비든소울 상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08509,4,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격 부여 및 강화능력 제거,persistent,medium,재검수 수정
