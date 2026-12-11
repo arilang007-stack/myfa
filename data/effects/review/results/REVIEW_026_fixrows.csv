@@ -90,8 +90,8 @@ X06589,2,적 필드 유 / 닛 전체에게 일루전디펜스 방어기 / 술을
 X06591,1,"아군 백필드에서 생성하는 유소울 / 이 1종류 이하면, 아군 필드 유닛 / 1보다 레벨높은 적 필드 최고레벨 / 유닛 1에게 고독상태를 1턴 부여 / 하고,",activated,아군 백필드 생성 유소울 종류≤1;적 필드 최고레벨 유닛 레벨>아군 필드 유닛1 레벨,∅,enemy_field_unit_highest_level,apply_status,status=고독,n_turns:1,high,재검수 수정
 X06591,2,고독 상태가 부여된 유닛과 그 외 유닛의 레벨을 비교한 차이(절대값)만큼 각각 적 필드의 유닛의 AP/DP를 감소시킨다,activated,아군 백필드 생성 유소울 종류≤1; 고독 상태 부여 유닛 외 적 필드 유닛,∅,all_enemies,modify_stats,ap=-|고독 유닛 레벨-해당 유닛 레벨|;dp=-|고독 유닛 레벨-해당 유닛 레벨|,n_turns:1,high,재검수 추가
 X06592,1,"아군 핸드 / 필드 애니멀 종족 유 / 닛 전체의 AP를 1, HP를 2만큼 / 증가 시킨 후",activated,아군 핸드/필드 애니멀 종족 유닛,∅,all_allies,modify_stats,ap=+1;hp=+2,n_turns:1,high,재검수 수정
-X06592,2,증가수치 합만큼 적 / 필드 유닛 1부터 2에게까지 공방 / 체 단계별 데미지를 준다.,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=3;order=AP→DP→HP,instant,high,재검수 수정
-X06592,3,적 필드 유닛 1부터 2에게까지 공방체 단계별 데미지를 준다,activated,,∅,enemy_field_unit_2,deal_damage,damage=3;order=AP→DP→HP,instant,high,재검수 추가
+X06592,2,증가수치 합만큼 적 / 필드 유닛 1부터 2에게까지 공방 / 체 단계별 데미지를 준다.,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=3×(AP·HP가 오른 유닛 수);order=AP→DP→HP,instant,high,사용자 확정 12-12: 올라간 유닛 전체 증가량 합
+X06592,3,적 필드 유닛 1부터 2에게까지 공방체 단계별 데미지를 준다,activated,,∅,enemy_field_unit_2,deal_damage,damage=3×(AP·HP가 오른 유닛 수);order=AP→DP→HP,instant,high,사용자 확정 12-12: 올라간 유닛 전체 증가량 합
 X06594,1,"적 필드 유닛 1,2,3에게 각각 화 / 염상태를 2턴간 부여한다.",activated,"아군 핸드/필드에 ""파이어마스터"" 없음",∅,enemy_field_unit_1,apply_status,status=화염,n_turns:2,high,재검수 수정
 X06594,2,"적 필드 유닛 1,2,3에게 각각 화염상태를 2턴간 부여한다",activated,"아군 핸드/필드에 ""파이어마스터"" 없음",∅,enemy_field_unit_2,apply_status,status=화염,n_turns:2,high,재검수 추가
 X06594,3,"적 필드 유닛 1,2,3에게 각각 화염상태를 2턴간 부여한다",activated,"아군 핸드/필드에 ""파이어마스터"" 없음",∅,enemy_field_unit_3,apply_status,status=화염,n_turns:2,high,재검수 추가
