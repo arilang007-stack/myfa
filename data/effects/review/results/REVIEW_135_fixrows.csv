@@ -1,0 +1,141 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08272,1,"적 1파괴시,",on_kill,적 유닛 1 파괴,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08272,2,필드 소환시 중급제물상태 3턴 보유,on_summon,∅,∅,self,apply_status,status=중급제물,n_turns:3,high,재검수 수정
+X08272,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,∅,self,apply_status,status=중급제물상태지속턴-1,instant,medium,재검수 수정
+X08272,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08272,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,재검수 수정
+X08272,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08272,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,modify_stats,ap=+3,n_turns:3,medium,재검수 수정
+X08272,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08272,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,medium,재검수 수정
+X08272,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08272,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,modify_stats,hp=+3,n_turns:3,medium,재검수 수정
+X08272,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,∅,self,destroy,자신 소멸,instant,high,중급제물상태 종료
+X08273,1,자신의 AP와 적 AP의 홀짝이 같으면,on_attack,AP 1 이상 공격; 자신의 AP와 적 AP 홀짝 동일,∅,enemy_field_unit_1,set_attack_power,attack_power=0,n_turns:1,medium,재검수 수정
+X08273,2,필드 소환시 중급제물상태 3턴 보유,on_summon,∅,∅,self,apply_status,status=중급제물,n_turns:3,high,재검수 수정
+X08273,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,∅,self,apply_status,status=중급제물상태지속턴-1,instant,medium,재검수 수정
+X08273,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08273,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,재검수 수정
+X08273,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08273,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,modify_stats,ap=+3,n_turns:3,medium,재검수 수정
+X08273,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08273,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,medium,재검수 수정
+X08273,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08273,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,modify_stats,hp=+3,n_turns:3,medium,재검수 수정
+X08273,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,∅,self,destroy,자신 소멸,instant,high,중급제물상태 종료
+X08274,1,"상대 유닛이 DP1이상이면, AP+2/HP+1.",on_attack,AP 1 이상 공격; 상대 DP≥1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X08274,2,필드 소환시 중급제물상태 3턴 보유,on_summon,∅,∅,self,apply_status,status=중급제물,n_turns:3,high,재검수 수정
+X08274,3,빈공간 : 상태 -1턴.,on_status_start,아군 핸드 1번 슬롯이 빈 공간,∅,self,apply_status,status=중급제물상태지속턴-1,instant,medium,재검수 수정
+X08274,4,지형 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 지형,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08274,5,"AP, HP+1.",on_status_start,아군 핸드 1번 카드가 지형,∅,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,재검수 수정
+X08274,6,유닛 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08274,7,AP+3.,on_status_start,아군 핸드 1번 카드가 유닛,∅,self,modify_stats,ap=+3,n_turns:3,medium,재검수 수정
+X08274,8,아이템 : 제물상태 +3,on_status_start,아군 핸드 1번 카드가 아이템,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08274,9,"AP, HP+2.",on_status_start,아군 핸드 1번 카드가 아이템,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,medium,재검수 수정
+X08274,10,"마법,인첸트 : 제물상태 +3",on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,apply_status,status=중급제물상태지속턴+3,instant,medium,재검수 수정
+X08274,11,HP+3.,on_status_start,아군 핸드 1번 카드가 마법 또는 인첸트,∅,self,modify_stats,hp=+3,n_turns:3,medium,재검수 수정
+X08274,12,상태 해제시 해당 유닛 소멸,on_status_end,중급제물상태 해제,∅,self,destroy,자신 소멸,instant,high,중급제물상태 종료
+X08275,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP 1 이상 공격; 적군 기술 보유 유닛,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08275,2,섀도우펌핑 AP+2 ○○ : 자신의 AP +2.,activated,∅,∅,self,modify_stats,ap=+2,n_turns:1,high,재검수 수정
+X08275,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08276,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,∅,∅,self,set_stats,hp=1;filter=감소한 HP만큼 추가 피해,this_attack,medium,재검수 수정
+X08276,2,섀도우펌핑 AP+2 ○○ : 자신의 AP +2.,activated,∅,∅,self,modify_stats,ap=+2,n_turns:1,high,재검수 수정
+X08276,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08277,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP 1 이상 공격; 상대가 마법,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08277,2,섀도우펌핑 AP+2 ○○ : 자신의 AP +2.,activated,∅,∅,self,modify_stats,ap=+2,n_turns:1,high,재검수 수정
+X08277,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08279,1,"AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP1 이상,∅,opponent,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X08279,2,"AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP1 이상,,self,modify_stats,ap=+(감소한 상대 HP),this_attack,medium,재검수 추가
+X08279,3,"자신 파괴시, 아군 행동가능 다음 유닛 1의 코인수가 2증가",on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_coin,coin=+2,instant,high,∅
+X08279,4,자신의 AP +2,activated,섀도우펌핑 AP+2 ○○ 비용 지불,∅,self,modify_stats,ap=+2,this_attack,medium,재검수 수정
+X08280,1,전설시리즈 아이템 중 하나를 장착,on_attack,AP 1 이상 공격,∅,self,equip_card,전설시리즈 아이템 중 하나 랜덤 장착,instant,medium,서먼레전드
+X08280,2,"적 필드 유닛이 모두 자신의 레벨 이하일 경우, AP/HP +2",activated,적 필드 유닛 모두 레벨≤자신 레벨,∅,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 수정
+X08280,3,아니면 AP/HP +1,activated,적 필드 유닛 중 자신보다 높은 레벨 존재,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08281,1,"AP1 이상 공격시, 아군 핸드 유닛1의 소속을 영구히 스튜던트로 변경 후 AP+1",on_attack,AP1 이상,∅,ally_hand_unit_one,change_affiliation,affiliation=스튜던트,permanent,medium,재검수 수정
+X08281,2,"AP1 이상 공격시, 아군 핸드 유닛1의 소속을 영구히 스튜던트로 변경 후 AP+1",on_attack,AP1 이상,,ally_hand_unit_one,modify_stats,ap=+1,permanent,medium,재검수 추가
+X08282,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP 1 이상 공격; 자신과 소속이 같은 아군 핸드·필드 유닛(자신 제외),∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08282,2,자신을 제외한 자신과 같은 소속의 유닛은 AP/HP+1,on_soul_cost,매턴 소울코스트; 자신과 소속이 같은 유닛(자신 제외),∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08282,3,사용가능한 무소울 1을 생성,on_discard,1차 강화 유닛 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08283,1,소환시,on_summon,필드 소환,∅,self,change_attribute,가장 많이 생성되는 유소울 속성으로 변경,instant,medium,체인징컬러 상태
+X08283,2,매턴 소울코스트시,on_soul_cost,매턴 소울코스트,∅,self,change_attribute,가장 많이 생성되는 유소울 속성으로 변경,instant,medium,체인징컬러 상태
+X08283,3,상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 영구히 변경,on_summon,5차 강화 카드가 프론트 필드에 소환; 이후 매턴,∅,all_enemies,replace_skill,skill=4차 이하 강화 유닛 고유 능력 제거 및 일반 유닛으로 변경,permanent,medium,재검수 수정
+X08284,1,자신의 AP+1,on_attack,자신보다 낮거나 같은 레벨을 공격,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08284,2,아군 필드 유닛 전체 워플렛 유닛으로 교체,on_status_end,섀도우카피 상태 해제,∅,all_allies,transform_card,아군 필드 유닛 전체를 워플렛으로 교체,instant,medium,섀도우카피
+X08284,3,적 필드 유닛 전체 AP/DP -1,activated,암흑소울● 지불,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08285,1,데미지의 절반(올림)만큼 자신의 공체 증가,on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(ceil(가한 데미지/2));hp=+(ceil(가한 데미지/2)),this_attack,medium,재검수 수정
+X08285,2,상대의 유소울(NCS포함) 절반(내림)만큼 자신 공체 영구증가,on_kill,적 유닛 파괴,∅,self,modify_stats,ap=+(floor(상대 유소울 수/2));hp=+(floor(상대 유소울 수/2)),permanent,medium,재검수 수정
+X08285,3,◆ 기본코스트 : 최초발동시나 해당 유닛의 AP가 0~5 일때 무소울 1을 지불하여 AP+1.,activated,최초 발동 또는 현재 AP 0~5,∅,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X08285,4,◆ 추가코스트1 : 섀도우펌핑 발동시 해당 유닛의 AP가 6~9 일때 무소울 2을 지불하여 AP+1.,activated,섀도우펌핑 발동; 현재 AP 6~9,∅,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X08285,5,◆ 추가코스트2 : 섀도우펌핑 발동시 해당 유닛의 AP가 10이상 일때 무소울 3을 지불하여 AP+1,activated,섀도우펌핑 발동; 현재 AP 10 이상,∅,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X08286,1,슬라임 유닛 1을 아군 필드 맨 뒤에 행동가능으로 소환,on_defend,방어시,∅,next_ally_field_unit,create_card,슬라임 1; AP/DP/HP/레벨=적 필드 유닛 수-1,instant,medium,서먼슬라임
+X08286,2,적 필드 유닛 전체 AP/DP -1,activated,물소울● 지불,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08287,1,동물의휴식처 파괴,on_destroy,자신 파괴시,∅,ally_backfield_terrain,destroy,아군 백필드 동물의휴식처 파괴,instant,high,수호자출현
+X08287,2,숲지킴이1을 아군필드 맨 뒤에 행동가능으로 소환,on_destroy,자신 파괴시; 동물의휴식처 파괴 후,∅,next_ally_field_unit,create_card,숲지킴이1; 공체=아군 백필드 지형 수,instant,medium,수호자출현
+X08287,3,적 필드 유닛 전체 AP/DP -1,activated,숲소울● 지불,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08288,1,자신의 유지비를 1,on_destroy,자신 파괴시; 유지비가 1 이상,∅,self,modify_upkeep,유지비-1,instant,high,리컨스티튜션
+X08288,2,공체를 2 감소시킨 후,on_destroy,자신 파괴시; 유지비가 1 이상,∅,self,modify_stats,ap=-2;hp=-2,n_turns:1,high,재검수 수정
+X08288,3,아군 필드 맨 뒤에 행동불능으로 재생성,on_destroy,자신 파괴시; 유지비가 1 이상,∅,next_ally_field_unit,create_card,자신 재생성; 행동불능,instant,medium,리컨스티튜션
+X08288,4,적 필드 유닛 전체 AP/DP -1,activated,금속소울● 지불,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08290,1,세븐즈소울 상태만큼 추가데미지를 주고,on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(추가 피해=세븐즈소울 상태 턴 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08290,2,세븐즈소울 상태 2턴 부여,on_kill,적 유닛 파괴,∅,self,apply_status,status=세븐즈소울;turns=2;filter=이미 있으면 2턴 증가,n_turns:2,medium,재검수 수정
+X08290,3,데미지를 감소시킨다,on_defend,방어시,∅,self,reduce_damage_taken,감소량=ceil(세븐즈소울 상태 턴 수/2),this_attack,medium,일곱개의총신
+X08290,4,세븐즈소울 상태가 2턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=세븐즈소울;turns=2,n_turns:2,high,재검수 수정
+X08291,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08291,2,적 필드 유닛 1에게 카오스 상태를 1턴 부여,activated,히어로 능력 2카운터 소비; 암흑 히어로 레벨≥11,∅,enemy_field_unit_1,apply_status,status=카오스1턴,n_turns:1,medium,재검수 수정
+X08291,3,공방-4,activated,카오스 상태 부여,∅,enemy_field_unit_1,modify_stats,ap=-4;dp=-4,n_turns:1,high,재검수 수정
+X08291,4,매턴 킬수 1감소,on_soul_cost,카오스 상태 보유,∅,self,other,kill_count=-1,instant,medium,재검수 수정
+X08291,5,킬수 없으면 파괴,on_status_end,카오스 상태 해제; 킬수=0,∅,self,destroy,자신 파괴,instant,high,카오스 상태
+X08293,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08293,2,일루젼디펜스 상태 2턴 부여,activated,히어로 능력 2카운터 소비; 물속성 히어로 레벨≥11,∅,last_enemy_field_unit,apply_status,status=일루젼디펜스2턴,n_turns:2,medium,재검수 수정
+X08293,3,기술보유 유닛은 게임에서 삭제,on_defend,일루젼디펜스 상태 보유 유닛이 방어,∅,self,destroy,게임에서 삭제,instant,high,일루젼디펜스
+X08294,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08294,2,아군 필드 맨 앞에 사보덴레이디1 혹은 사보덴워리어1 소환,activated,히어로 능력 2카운터 소비; 숲속성 히어로 레벨≥11,∅,ally_field_unit_1,create_card,사보덴레이디1 또는 사보덴워리어1 선택 소환,instant,medium,사보덴마치
+X08295,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08295,2,아군 필드 유닛 1에게 아이템을 랜덤으로 장착,activated,히어로 능력 2카운터 소비; 금속속성 히어로 레벨≥11,∅,ally_field_unit_1,equip_card,용병의활/망토/왕의대검 중 랜덤 장착,instant,medium,전투준비
+X08295,3,상성효과는 1턴 이후부터 발동,on_equip,전투준비 스킬로 아이템 장착,∅,equipped_unit,equip_rule,상성효과 활성화=장착 1턴 이후,instant,medium,재검수 수정
+X08296,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08296,2,열사상태 3턴 부여,activated,히어로 능력 3카운터 소비; 대지속성 히어로 레벨≥11,∅,enemy_field_unit_1,apply_status,status=열사;turns=3;selection=적 필드 최고 AP 유닛,n_turns:3,medium,재검수 수정
+X08296,3,환상폭발기술 부여,activated,열사상태 부여 후,∅,ally_field_unit_1,grant_skill,skill=환상폭발,instant,high,재검수 수정
+X08297,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08297,2,하급 히어로 상태 2턴 부여,activated,히어로 능력 2카운터 소비; 빛속성 히어로 레벨≥11,∅,ally_field_unit_1,apply_status,status=하급히어로;turns=2,n_turns:2,medium,재검수 수정
+X08297,3,하급 히어로 상태 2턴 부여,activated,히어로 능력 2카운터 소비; 빛속성 히어로 레벨≥11,,ally_field_unit_2,apply_status,status=하급히어로;turns=2,n_turns:2,medium,재검수 추가
+X08297,4,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태 보유; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08298,1,"AP,DP=0 변경하여 적 핸드로 이동",on_attack,AP 1 이상 공격; 데미지 후 상대 유닛이 생존하고 킬 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08298,2,적 핸드로 이동,on_attack,AP 1 이상 공격; 데미지 후 상대 유닛이 생존하고 킬 보유,∅,enemy_hand_card_one,move_card,상대 필드 유닛을 적 핸드로 이동,instant,high,정의의심판
+X08298,3,아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X08299,1,떠오르는섬 1을 행동불능으로 소환,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,떠오르는섬 1; 행동불능,instant,high,풍요로운대지
+X08299,2,아군 백필드 빈공간수로 다음턴 대지 소울을 생성,on_summon,∅,∅,own_player,generate_soul,type=대지 유소울;count=+(아군 백필드 빈 공간 수);when=next_turn,instant,medium,재검수 수정
+X08299,3,자신의 AP/DP +1,activated,대지소울● 지불,∅,self,modify_stats,ap=+1;dp=+1,n_turns:1,high,재검수 수정
+X08300,1,"아군 소각장 맨 위의 유니크, 레전드 등급을 제외한 마법 카드 1을 아군 핸드 슬롯 1번에 이동",on_kill,적 유닛 파괴; 소각장 맨 위 카드가 유니크/레전드 등급이 아닌 마법,∅,ally_hand_card_one,move_card,소각장 맨 위 마법 카드 1을 핸드 슬롯1로 이동,instant,medium,여왕의부름
+X08300,2,코스트 지불시 해당 유닛의 AP/HP+1,activated,섀도우펌핑 코스트 지불,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08301,1,"AP 1 이상 공격시, 자신과 적의 DP 차이만큼 추가데미지",on_attack,AP 1 이상,∅,self,add_bonus_damage,damage=+(자신과 적 DP 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08301,2,자신의 DP만큼 HP 증가,on_attack,AP 1 이상 공격 후,∅,self,modify_stats,hp=+(자신 DP),this_attack,medium,재검수 수정
+X08301,3,자신에게 기선제압 기술을 추가로 부여한다.,activated,섀도우스킬 비용 ○○ 지불,∅,self,grant_skill,skill=기선제압,n_turns:1,medium,재검수 수정
+X08303,1,상대의 특수기술을 일반공격 기술로 변환,on_defend,자신 방어시,∅,opponent,replace_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X08303,2,핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_summon,블리츠 상태 부여 후 즉시 해제,∅,next_ally_field_unit,create_card,핸드에서 자신 레벨 이하·동일 속성 유닛 1; 행동가능,instant,medium,블리츠
+X08303,3,해당 유닛의 AP/HP+1,activated,섀도우펌핑 코스트 지불,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08304,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08304,2,아군 핸드 유닛 1을 소환소울을 유지한 채 티니아N으로 변경,activated,히어로 능력 2카운터 소비; 물속성 히어로 레벨≥11,∅,ally_hand_unit_one,transform_card,핸드 유닛1→티니아N; 소환 소울 유지,instant,medium,아이돌의꿈
+X08305,1,아군 핸드 카드 1을 NCS 소울의 첩보원의귀환 카드로 교체,on_attack,∅,∅,ally_hand_card_one,transform_card,아군 핸드 카드1→NCS 소울 첩보원의귀환,instant,medium,요원귀환
+X08305,2,적군 핸드 지형을 제외한 카드 전체의 이름을 첩보원의귀환으로 변경,on_destroy,자신 파괴시,∅,enemy_hand_card_one,transform_card,적 핸드 지형 제외 카드 전체 이름 변경,instant,medium,요원파견
+X08305,3,아군 핸드 물속성카드 1을 스펠카운터로 교체,activated,섀도우오라 ○○○ 지불,∅,ally_hand_card_one,transform_card,물속성 핸드 카드1→스펠카운터,instant,medium,재검수 수정
+X08306,1,적 유닛이 상태보유 유닛이면 AP/DP=0,on_attack,AP 1 이상 공격; 적 유닛이 상태 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X08306,2,필드 소환시 스피시즈 상태가 3턴간 부여,on_summon,∅,∅,self,apply_status,status=스피시즈3턴,n_turns:3,high,재검수 수정
+X08306,3,같은 종족 유닛 수에 따라 공방체 증가,on_status_start,스피시즈 상태; 아군 필드·핸드 같은 종족 유닛 수,∅,self,modify_stats,"table=1유닛:AP+1;2유닛:AP+1,HP+1;3유닛:AP/DP/HP+1;4유닛:AP+2,DP/HP+1;5유닛:AP+2,DP+1,HP+2;6유닛:AP/DP/HP+2;7유닛:AP+3,DP/HP+2;8유닛:AP+3,DP+2,HP+3;9유닛:AP/DP/HP+3;10유닛:AP+4,DP/HP+3",n_turns:3,medium,재검수 수정
+X08307,1,"적 파괴시, 다음 턴 상대 생성 무소울을 1개 감소 시킨다.",on_kill,적 파괴시,∅,enemy_player,generate_soul,type=무소울;count=-1;when=next_turn,instant,low,재검수 수정
+X08307,2,"방어시, 적 유니트 보유 유소울의 절반(내림) 만큼 데미지 감소",on_defend,방어시,∅,self,reduce_damage_taken,내림(적 유닛 보유 유소울/2),this_attack,medium,재검수 수정
+X08308,1,"적 1 파괴시, 적군 다음 행동가능 유닛 1,2 에게 2턴간 아이컨택 상태 부여.",on_kill,적 1 파괴시,∅,enemy_field_unit_1,apply_status,status=아이컨택2턴,n_turns:2,medium,재검수 수정
+X08308,2,"적 1 파괴시, 적군 다음 행동가능 유닛 1,2 에게 2턴간 아이컨택 상태 부여.",on_kill,적 1 파괴시,∅,enemy_field_unit_2,apply_status,status=아이컨택2턴,n_turns:2,medium,재검수 수정
+X08309,1,"AP 1 이상 공격시, 아군 다음 턴 모든 속성 유소울 1개와 무소울 1개를 다음 턴에 추가생성.",on_attack,AP 1 이상,∅,own_player,generate_soul,type=모든 속성 유소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X08309,2,"AP 1 이상 공격시, 아군 다음 턴 모든 속성 유소울 1개와 무소울 1개를 다음 턴에 추가생성.",on_attack,AP 1 이상,,own_player,generate_soul,type=무소울;count=+1;when=next_turn,n_turns:1,medium,재검수 추가
+X08310,1,자신의 DP/HP-2,on_attack,AP 1 이상 공격,∅,self,modify_stats,dp=-2;hp=-2,this_attack,high,재검수 수정
+X08310,2,4 추가데미지,on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(추가 피해 4);filter=피해량 가산,this_attack,high,재검수 수정
+X08310,3,컨센트레이트 상태 1턴 부여 후 바로 해제,on_summon,∅,∅,self,apply_status,status=컨센트레이트1턴,n_turns:1,high,재검수 수정
+X08310,4,데스상태 1턴간 부여,on_status_end,컨센트레이트 상태 해제; 아군 백필드 지형 생성 유소울 종류 수 1~2,∅,self,apply_status,status=데스1턴,n_turns:1,medium,재검수 수정
+X08311,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,"AP1 이상, 적군 기술 보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08314,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP 1이상,∅,self,add_bonus_damage,damage=+(DP 수치 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08315,1,"상대 AP-2 , DP-2",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08315,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,받는 피해-1,this_attack,high,기선제압
+X08315,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드무한턴,persistent,high,재검수 수정
+X08315,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08315,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
