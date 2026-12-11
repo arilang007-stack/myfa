@@ -90,7 +90,7 @@ X05113,3,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,프라이
 X05113,4,공격 후 소멸,on_attack,프라이트너가 공격,∅,self,destroy,공격 후 프라이트너 소멸,this_attack,medium,복합 효과
 X05114,1,두 유닛의 위치를 서로 교 / 체,activated,∅,∅,other,move_card,유소울 보유 아군 필드 유닛1과 유소울 보유 아군 핸드 6레벨 이하 유닛1의 위치 교체,instant,medium,복합; 위치 교체
 X05114,2,핸드로 이동한 유닛1 공체 증가,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(교체된 두 유닛의 레벨 차이);hp=+(교체된 두 유닛의 레벨 차이),n_turns:1,medium,재검수 수정
-X05116,1,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_1,modify_stats,hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
-X05116,2,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_2,modify_stats,hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
+X05116,1,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(아군 백필드 농장 수);hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
+X05116,2,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_2,modify_stats,ap=+(아군 백필드 농장 수);hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
 X05116,3,아군 핸드 1번 슬롯 카드가 1레벨 증가,activated,∅,∅,ally_hand_card_one,modify_level,레벨+1,instant,high,증가분은 무소울
 X05116,4,매복훈련 카드로 교체된다,activated,∅,∅,ally_hand_card_one,transform_card,매복훈련 카드로 교체,instant,high,∅
