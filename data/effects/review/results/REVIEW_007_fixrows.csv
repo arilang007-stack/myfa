@@ -49,6 +49,10 @@ X00941,2,아군 핸드 빈공간으로 이동,on_enchant,슬롯 유닛 관통공
 X00944,1,상급강화상태를 2턴간 부여,on_enchant,슬롯 노화공격 보유,∅,slot_unit,apply_status,status=상급강화,n_turns:2,high,인첸트1210(Opus)
 X00944,2,속박상태를 부여하여,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,apply_status,status=속박;turns=유지턴,variable_turns,high,재검수 수정
 X00944,3,아군 필드 맨뒤에 행동불능 상태로 이동,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
+X00945,1,슬롯 카드를 파괴,on_enchant,,,slot_card,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
+X00945,2,아군 핸드를 소각,on_enchant,수=ceil(파괴 레벨/2),,ally_hand_all,discard_card,count=ceil(파괴 레벨/2),instant,high,인첸트1210(Opus); 재검수 수정
+X00945,3,핸드 소각 수만큼다음 위치 소환,on_enchant,,,next_ally_field_unit,create_card,card=크레이지캐틀;ap=hp=소각 후 아군+적 핸드 수;count=소각 수,instant,high,인첸트1210(Opus); 재검수 수정
+X00945,4,해당 인첸트 아군 필드 다음 위치 이동,on_enchant,,,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,인첸트1210(Opus); 재검수 수정
 X00947,1,아군 필드 카드 전체 폭풍우 카드로교체,on_enchant,슬롯 물 유닛,,all_allies,transform_card,card=폭풍우;scope=아군 필드 카드 전체,instant,high,인첸트1210(Opus); 재검수 수정
 X00947,2,LP=1이상 지형을 앞에서부터 심해로 교체,on_enchant,슬롯 카드가 물 속성 유닛; 수=교체 카드 수,,ally_backfield_terrain,transform_card,card=심해;count=교체 수;order=앞에서부터;filter=LP≥1,instant,high,인첸트1210(Opus); 재검수 수정
 X00947,3,태풍의눈인첸트 즉시 파괴,on_enchant,성공 시,,slot_enchant,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
