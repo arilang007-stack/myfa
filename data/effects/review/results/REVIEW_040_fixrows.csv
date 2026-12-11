@@ -1,0 +1,3 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01255,1,슬롯유닛의 APHP를 2증가시키고 릴수를 1증가,on_enchant,슬롯 듀얼 유닛,∅,slot_unit,modify_stats,ap=+2;hp=+2;kill=+1,n_turns:1,high,"DB원문 ""릴수""는 오기, 사용자확인 킬수; 인첸트1210(Opus)"
+X01255,2,적필드 최고릴수 유닛의 APHP를 릴수 +2 만큼 감소,on_enchant,듀얼 아이템 장착,∅,all_enemies,modify_stats,ap=-(킬수+2);hp=-(같음);pick=적 최고 킬수 유닛,n_turns:1,medium,재검수 수정

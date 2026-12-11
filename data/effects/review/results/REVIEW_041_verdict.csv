@@ -1,0 +1,41 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00087,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,상태 이름은 status= 형식
+X00097,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND;TARGET;VALUE,"상태 없는 유닛 조건, 추가데미지 대상은 상대"
+X00098,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X00099,FIX,c1→r1; c2→r2,VALUE,다음 턴 솔 생성 형식
+X00100,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;VALUE,공격 상대는 opponent
+X00101,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,COND;DURATION;VALUE,소멸 시 효과 조건·기간
+X01327,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01333,OK,c1→r1; c2→r2; c3→r3,,
+X01346,OK,c1→r1; c2→r2,,
+X01360,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE,추가데미지 값 형식
+X01366,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01400,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01402,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01410,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,추가데미지 값 형식
+X01417,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,추가데미지 값 형식
+X01422,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01425,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,공격력 산식 명시
+X01439,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE,추가데미지 값 형식
+X01446,OK,c1→r1; c2→r2; c3→r3,,
+X01462,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01472,FIX,c1→r1; c2→r2,VALUE,버림 시 솔 생성 값 누락
+X01473,FIX,c1→r1; c2→r2; c3→r3,VALUE,버림 시 솔 생성 값 누락
+X01474,FIX,c1→r1; c2→r2,VALUE,버림 시 솔 생성 값 누락
+X01476,OK,c1→r1; c2→r2,,
+X01481,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01484,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE,공격력 산식 형식
+X01485,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01486,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01489,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01504,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01517,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01525,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,VALUE,용맹공격 추가데미지 형식
+X01526,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01538,OK,c1→r1; c2→r2; c3→r3,,
+X01541,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01546,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X01549,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01550,OK,c1→r1; c2→r2,,
+X01551,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,강한공포 추가데미지 형식
+X01552,OK,c1→r1; c2→r2; c3→r3; c4→r4,,

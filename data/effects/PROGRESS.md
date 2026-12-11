@@ -3964,3 +3964,4 @@ X02764 소원의달: 사용자 확정(12-11) 매턴 무소울 2 (turn_start) →
 P2 주문서 생성: REVIEW_037~166 (130개, ID 4,761개) tools/gen_review_p2.py. Claude가 직접 검수 예정(12-11 사용자 결정)
 REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2 시작)
 - 12-11: REVIEW_038 직접 검수: OK 14 / FIX 7 / ASK 0, 전체 통과. REVIEW_039 직접 검수: OK 45 / FIX 13 / ASK 0, 전체 통과 (P2 진행)
+- 12-11: REVIEW_040 직접 검수: OK 4 / FIX 1 / ASK 0, 전체 통과 (X01265 보류: review/deferred_fixes.md). REVIEW_041: OK 24 / FIX 16 / ASK 0, 전체 통과
