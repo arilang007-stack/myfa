@@ -1,4 +1,14 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06593,1,적 필드 유닛 1부터 데스 상태를 / 각각 3/3/2/1/1턴 부여한다.,activated,아군 핸드/필드에 다크마스터 없음,∅,enemy_field_unit_1,apply_status,status=데스,n_turns:3,medium,재검수 수정
+X06593,2,적 필드 유닛 1부터 데스 상태를 / 각각 3/3/2/1/1턴 부여한다.,activated,아군 핸드/필드에 다크마스터 없음,,enemy_field_unit_2,apply_status,status=데스,n_turns:3,medium,재검수 추가
+X06593,3,적 필드 유닛 1부터 데스 상태를 / 각각 3/3/2/1/1턴 부여한다.,activated,아군 핸드/필드에 다크마스터 없음,,enemy_field_unit_3,apply_status,status=데스,n_turns:2,medium,재검수 추가
+X06593,4,적 필드 유닛 1부터 데스 상태를 / 각각 3/3/2/1/1턴 부여한다.,activated,아군 핸드/필드에 다크마스터 없음,,enemy_field_unit_4,apply_status,status=데스,n_turns:1,medium,재검수 추가
+X06593,5,적 필드 유닛 1부터 데스 상태를 / 각각 3/3/2/1/1턴 부여한다.,activated,아군 핸드/필드에 다크마스터 없음,,enemy_field_unit_5,apply_status,status=데스,n_turns:1,medium,재검수 추가
+X06593,6,"아군 핸드/필드에 ""다 / 크마스터""가 존재하면 데스 상태 / 부여 턴을 2/2/1/1/1 로 변경",activated,"아군 핸드/필드에 ""다크마스터"" 존재",∅,enemy_field_unit_1,apply_status,status=데스,n_turns:2,medium,재검수 수정
+X06593,7,"아군 핸드/필드에 ""다 / 크마스터""가 존재하면 데스 상태 / 부여 턴을 2/2/1/1/1 로 변경",activated,"아군 핸드/필드에 ""다크마스터"" 존재",,enemy_field_unit_2,apply_status,status=데스,n_turns:2,medium,재검수 추가
+X06593,8,"아군 핸드/필드에 ""다 / 크마스터""가 존재하면 데스 상태 / 부여 턴을 2/2/1/1/1 로 변경",activated,"아군 핸드/필드에 ""다크마스터"" 존재",,enemy_field_unit_3,apply_status,status=데스,n_turns:1,medium,재검수 추가
+X06593,9,"아군 핸드/필드에 ""다 / 크마스터""가 존재하면 데스 상태 / 부여 턴을 2/2/1/1/1 로 변경",activated,"아군 핸드/필드에 ""다크마스터"" 존재",,enemy_field_unit_4,apply_status,status=데스,n_turns:1,medium,재검수 추가
+X06593,10,"아군 핸드/필드에 ""다 / 크마스터""가 존재하면 데스 상태 / 부여 턴을 2/2/1/1/1 로 변경",activated,"아군 핸드/필드에 ""다크마스터"" 존재",,enemy_field_unit_5,apply_status,status=데스,n_turns:1,medium,재검수 추가
 X06639,1,"빛바람용병단 소속인 아군 핸드/ / 필드 유닛 1과 적 핸드/필드 유닛 / 1에게 각각 ""홀리스피어"" 장착 후",activated,아군 핸드/필드 빛바람용병단 유닛1 및 적 핸드/필드 유닛1 존재,∅,all_allies,equip_rule,item=홀리스피어;target=아군 핸드/필드 유닛1,while_equipped,medium,아군/적군 대상 슬롯 우선순위 원문 미기재
 X06639,2,"적 핸드/필드 유닛 / 1에게 각각 ""홀리스피어"" 장착 후",activated,아군 핸드/필드 빛바람용병단 유닛1 및 적 핸드/필드 유닛1 존재,∅,all_enemies,equip_rule,item=홀리스피어;target=적 핸드/필드 유닛1,while_equipped,medium,적 대상 슬롯 우선순위 원문 미기재
 X06639,3,"아군 적군 필드 아이템 장착유닛 / 수이하인 레벨의 적 필드 최고레 / 벨 유닛1을 파괴하고,",activated,아군/적군 필드 아이템 장착 유닛 수≥적 필드 유닛 레벨,∅,enemy_field_unit_1,destroy,target=적 필드 최고레벨 유닛 중 레벨≤아군+적군 필드 아이템 장착 유닛 수,instant,medium,최고레벨 조건과 레벨 상한 해석 보류
@@ -12,7 +22,7 @@ X06642,3,일반공격을 / 부여한,activated,∅,∅,ally_field_unit_1,grant_s
 X06642,4,"부여한 ""사케크리에""로 교체. / ※ 발동시 아군 백필드 맨뒤 지형 / 속성의 소울히어로 카운터",activated,발동후,∅,own_player,modify_hero_point,해당 속성 소울히어로 카운터+1,instant,medium,히어로 포인트
 X06643,1,카드 레벨 합만큼 방체 / 단계별 데미지,activated,∅,∅,all_enemies,deal_damage,damage=아군 핸드 카드 레벨 합; 최대9; 대상 수=아군 핸드 카드 수;order=DP→HP,instant,medium,재검수 수정
 X06643,2,필드 유닛 1부터 아군,activated,∅,∅,last_ally_field_unit,create_card,메사 1; 레벨/AP/HP=아군 핸드 빈공간 수÷2 올림,instant,low,맨 뒤; 소환 수는 1
-X06644,1,적 필드 맨뒤 유닛1부터 HP 단계별 데미지,activated,∅,∅,last_enemy_field_unit,deal_damage,"HP 단계별 데미지 대상 수=아군 핸드/필드 유닛 수×2; 최대10, 아군 핸드/필드 유닛 수 합까지",instant,medium,대상 수
+X06644,1,적 필드 맨뒤 유닛1부터 HP 단계별 데미지,activated,∅,∅,last_enemy_field_unit,deal_damage,damage=아군 핸드/필드 유닛 수×2;order=HP;max=10;filter=아군 핸드/필드 유닛 수 합까지,instant,medium,재검수 수정
 X06644,2,아군 핸드/필드 유닛수 합×2만큼 / 적 필드 맨뒤 유닛 1부터 HP,activated,데미지 후 적 필드 유닛 생존,∅,last_ally_field_unit,create_card,배합술사 1; 기술간파 부여,instant,high,맨 뒤
 X06644,3,"발동후 아군 핸드 최고레 / 벨 카드1을 ""수상한향신료"" 교체",activated,발동후,∅,ally_hand_card_one,transform_card,수상한향신료,instant,high,∅
 X06644,4,"+1 / 0 / +2, 1차 강화능력 보유. / ☆ 배합술사에게 장착시 +1",activated,배합술사 장착,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,medium,재검수 수정
@@ -67,7 +77,7 @@ X06654,1,"레 / 벨 홀짝이 같으면 적 필드 카드를 / 맨뒤로 보내�
 X06654,2,"행동불능시키고, / 레벨 홀짝이 다르면 아군 적군 각 / 각에게 엘븐송 상태를 3턴 부여",activated,비교 카드 레벨 홀짝 다름; 아군 필드 엘프 유닛,∅,all_allies,apply_status,status=엘븐송,n_turns:3,medium,재검수 수정
 X06654,3,홀짝이 다르면 아군 적군 각 / 각에게 엘븐송 상태를 3턴 부여,activated,비교 카드 레벨 홀짝 다름,∅,all_enemies,apply_status,status=엘븐송,n_turns:3,medium,재검수 수정
 X06655,1,핸 / 드/필드 블라토브 유닛 수만큼인 / 적 필드 유닛에게 각각 타임어택 / 기술,activated,턴 일의자리≤4; 대상 수=아군 핸드/필드 블라토브 유닛 수,∅,all_enemies,grant_skill,skill=타임어택,n_turns:1,medium,재검수 수정
-X06655,2,핸 / 드/필드 블라토브 유닛 수만큼인 / 적 필드,activated,턴 일의자리≤4; 앞선 타임어택 대상,∅,all_enemies,modify_coin,attack_coin=C1,n_turns:1,medium,∅
+X06655,2,핸 / 드/필드 블라토브 유닛 수만큼인 / 적 필드,activated,턴 일의자리≤4; 앞선 타임어택 대상,∅,all_enemies,modify_coin,ap_coin=C1,n_turns:1,medium,재검수 수정
 X06655,3,적 필드 유닛1부터 HP 단계별 데미지,activated,턴 일의자리≥5,∅,all_enemies,deal_damage,HP 단계별 데미지 대상 수=아군 소각장 블라토브 마법+인첸트 수; 최대9,instant,medium,대상 수
 X06659,1,아군 필드 불속성 유닛 전체 AP / 에 상향고정(▲)기호를 강제 부여,activated,아군 필드 불속성 유닛,∅,all_allies,set_symbol,AP=▲,instant,high,∅
 X06659,2,필드 불속성 유닛 수 / 만큼인 적 필드 유닛의 AP/DP에 / 하향고정(▼,activated,대상 수=아군 필드 불속성 유닛 수,∅,all_enemies,set_symbol,AP/DP=▼,instant,medium,기호 강제 변경
