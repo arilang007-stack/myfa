@@ -3972,3 +3972,4 @@ REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2
 - 12-11: REVIEW_046 직접 검수: OK 32 / FIX 6 / ASK 0, 전체 통과
 - 12-11: REVIEW_047 직접 검수: OK 9 / FIX 29 / ASK 0, 전체 통과
 - 12-11: REVIEW_048 직접 검수: OK 24 / FIX 14 / ASK 0, 전체 통과
+- 12-11: REVIEW_049 직접 검수: OK 40 / FIX 2 / ASK 0, 전체 통과 (아이템 상성 target=other·값 표기 불일치는 병합 전 일괄 정리 예정)
