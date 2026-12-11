@@ -1,0 +1,113 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08783,1,공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,자신보다 낮거나 같은 레벨 공격,∅,self,modify_stats,ap=+1,this_attack,medium,재검수 수정
+X08783,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08783,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08783,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08784,1,"환상제거능력 : AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 해당 상태를 영구히 제거",on_attack,"AP 1 이상 공격, 적 유닛이 상태 보유",∅,enemy_field_unit_1,remove_status,해당 상태 제거,permanent,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08784,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08784,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08784,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08785,1,"음파공격 : AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08785,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08785,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08785,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08786,1,"기술감지 : AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,"AP 1 이상 공격, 적 유닛이 일반공격 유닛이 아님",∅,enemy_field_unit_1,add_bonus_damage,damage=+(1 추가 데미지);filter=피해량 가산,this_attack,medium,재검수 수정
+X08786,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08786,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08786,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08787,1,"투척공격 : 적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,∅,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,재검수 수정
+X08787,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08787,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08787,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08788,1,기술봉쇄 : AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X08788,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08788,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08788,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08789,1,"심판 : AP1 이상 공격시, 공격받은 적 유닛의 킬 수 만큼 행동가능한 다음 위치 유닛의 공방체 각각 감소.",on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수),n_turns:1,medium,재검수 수정
+X08789,2,랜드블레싱 상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=랜드블레싱;turns=3,n_turns:3,high,재검수 수정
+X08789,3,"랜드블레싱 : 상태 발동시, 적 백필드의 LP=0 지형수만큼 자신의 AP/HP를 증가시킨다.",on_status_start,랜드블레싱 상태 발동,∅,self,modify_stats,ap=+(적 백필드 LP=0 지형 수);hp=+(적 백필드 LP=0 지형 수),n_turns:1,medium,재검수 수정
+X08789,4,"랜드리벤지 : 자신 파괴시, 파괴시킨 상대에게 아군 백필드 LP=1 지형수만큼 방체 단계별 데미지를 준다.",on_destroy,∅,∅,enemy_field_unit_1,deal_damage,아군 백필드 LP=1 지형 수만큼 방체 단계별 데미지,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08790,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08790,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08790,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08790,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08791,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08791,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08791,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08791,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08791,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08792,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08792,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08792,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08792,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08792,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08793,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08793,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08793,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08793,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08793,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08794,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08794,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08794,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08794,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08794,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08795,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08795,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08795,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08795,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08795,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08796,1,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 공격턴,∅,self,transform_card,동일 이름 N랭크 유닛으로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08796,2,해당 유닛은 필드에 직접 올릴 경우 체인지타입 상태가 바로 해제됩니다.,on_summon,필드에 직접 올림,∅,self,remove_status,체인지타입 상태 해제,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,3,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,∅,∅,self,apply_status,status=기술봉쇄;turns=1,n_turns:1,medium,재검수 수정
+X08796,4,"섀도우오라 - 통찰(○○) : 발동시, 자신에게 기술봉쇄와 환상압도를 부여한다.",activated,,,self,apply_status,status=환상압도;turns=1,n_turns:1,medium,재검수 추가
+X08796,5,"섀도우쉬프트 - D변환(○) : 발동시, 자신을 동일 이름의 C랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 C랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,6,"섀도우쉬프트 - A변환(○) : 발동시, 자신을 동일 이름의 N랭크 유닛으로 교체한다(아이템은 유지하고, 스탯은 원본으로 변경, 고유).",activated,∅,∅,self,transform_card,"동일 이름 N랭크로 교체, 아이템 유지, 스탯 원본 변경",instant,medium,공통 세력·랜드블레싱·변환 효과
+X08796,7,"체인지타입 상태 : 상태 해제시, 자신 턴이 공격턴이면 동일 이름의 N랭크 유닛으로, 자신 턴이 방어턴이면 동일 이름의 C랭크 유닛으로 교체한다(고유).",on_status_end,자신 턴이 방어턴,∅,self,transform_card,동일 이름 C랭크 유닛으로 교체,instant,medium,분기 효과 분리
+X08797,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP 1 이상,∅,self,modify_stats,hp=+(준 HP 데미지의 50%(올림)),this_attack,medium,재검수 수정
+X08797,2,카운트 → 죽음의집행자S : AP +1.,passive,상성유닛=죽음의집행자S인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08797,3,카운트 → 죽음의집행자S : AP +1.,passive,상성카드=죽음의집행자S,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08798,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,"AP 1 이상, DP에 막히지 않을 경우",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08798,2,헬켈베로스 → 임프S : AP +1.,passive,상성유닛=임프S인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08798,3,헬켈베로스 → 임프S : AP +1.,passive,상성카드=임프S,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08799,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP 1 이상,∅,opponent,replace_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X08799,2,리자드현자 → 엘리트리자드 : AP +1.,passive,상성유닛=엘리트리자드인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08799,3,리자드현자 → 엘리트리자드 : AP +1.,passive,상성카드=엘리트리자드,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08800,1,AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP 1 이상,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X08800,2,프리프 → 레니이닛 : AP +1.,passive,상성유닛=레니이닛인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08800,3,프리프 → 레니이닛 : AP +1.,passive,상성카드=레니이닛,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08801,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대를 공격시,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08801,2,몽키어설트 → 불멸의용병S : AP +1.,passive,상성유닛=불멸의용병S인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08801,3,몽키어설트 → 불멸의용병S : AP +1.,passive,상성카드=불멸의용병S,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08802,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1.",on_attack,"AP1 이상, 상대 DP 1 이상",∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X08802,2,오크패잔병 → 오크강습병 : AP +1.,passive,상성유닛=오크강습병인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08802,3,오크패잔병 → 오크강습병 : AP +1.,passive,상성카드=오크강습병,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08803,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP1 이상,∅,opponent,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,복합
+X08803,2,번개의기사 → 천상의검사A : AP +1.,passive,상성유닛=천상의검사A인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08803,3,번개의기사 → 천상의검사A : AP +1.,passive,상성카드=천상의검사A,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08805,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다.,on_attack,대상 레벨이 자신 이하,∅,opponent,add_bonus_damage,damage=+(추가 데미지 +1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08805,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1.,passive,"자신 제외, 동일 아티스트",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08806,1,"자신 파괴시, 상대가 상태보유 유닛이면 파괴.",on_destroy,"자신 파괴시, 상대가 상태보유 유닛",∅,opponent,destroy,∅,instant,medium,조건부
+X08806,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1.,passive,"자신 제외, 동일 아티스트",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08807,1,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지.",on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08807,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1.,passive,"자신 제외, 동일 아티스트",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08808,1,"방어시, 적 필드의 상태보유 유닛의 수 만큼 받는 전투 데미지 감소.",on_defend,방어시,∅,self,reduce_damage_taken,적 필드 상태보유 유닛 수만큼,this_attack,medium,산식
+X08808,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1.,passive,"자신 제외, 동일 아티스트",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08809,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨이 아군 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08809,2,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1.,passive,"자신 제외, 동일 아티스트",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08810,1,"AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,medium,재검수 수정
+X08810,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08811,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상, DP에 막히지 않을 경우",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08811,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
