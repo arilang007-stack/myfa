@@ -1,0 +1,70 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X04902,FIX,c1→r1; c2→r2,VALUE,value 형식 오류(키=값)
+X04938,FIX,c1→r1,VALUE,value 형식 오류
+X04944,FIX,c1→r1,VALUE,value 형식 오류
+X05002,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X05003,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,"파괴 대상은 자이언트 유닛 1(all_allies 아님), 단계별 데미지 value 형식"
+X05005,OK,c1→r1; c2→r2; c3→r3,,
+X05006,OK,c1→r1; c2→r2,,
+X05007,FIX,c1→r1; c2→r2; c3→r3,SPLIT,"맨 뒤 유닛 1,2(last_ally_field_unit만 쓰여 있음)를 두 줄로"
+X05008,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05009,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05011,OK,c1→r1; c2→r2,,
+X05012,FIX,c1→r1,VALUE,value 형식 오류
+X05013,OK,c1→r1; c2→r2; c3→r3,,
+X05014,OK,c1→r1,,
+X05015,FIX,c1→r1; c2→r2,VALUE;COND,"value 형식 오류, r2 조건 명시"
+X05016,OK,c1→r1; c2→r2; c3→r3,,
+X05017,FIX,c1→r1,VALUE,value 형식 오류(¦ 기호)
+X05018,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,value 형식 오류
+X05081,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X05082,OK,c1→r1; c2→r2,,
+X05083,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"대상 한정 condition 누락, 무소울 value 형식"
+X05085,OK,c1→r1,,
+X05086,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05087,OK,c1→r1; c2→r2; c3→r3,,
+X05090,OK,c1→r1; c2→r2,,
+X05091,FIX,c1→r1,VALUE,value 형식 오류
+X05092,OK,c1→r1; c2→r2,,
+X05093,FIX,c1→r1; c2→r2,COND,"""고스트 종족 유닛""만 대상인데 condition 약함"
+X05094,FIX,c1→r1; c2→r2; c3→r3,VALUE,교체 value 형식 통일
+X05095,FIX,c1→r1,VALUE,value 형식 오류
+X05096,OK,c1→r1; c2→r2,,
+X05099,FIX,c1→r1,COND,"""일루전 유닛""만 대상인데 condition 약함"
+X05100,OK,c1→r1; c2→r2,,
+X05125,FIX,c1→r1; c2→r2,TARGET;VALUE,"""아군 최고 레벨 유닛 1""은 ally_field_unit_1이 아님, value 형식"
+X05131,FIX,c1→r1; c2→r2,TARGET;SPLIT;VALUE,"""야수가 아닌 유닛 1"", ""야수 유닛 1""은 슬롯 번호가 아님(other), 상태 3개를 세 줄로, value 형식"
+X05137,FIX,c1→r1; c2→r2,COND;VALUE,"야수 한정 condition, value 형식"
+X05139,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식 오류
+X05148,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;SPLIT,"""적 최고레벨 유닛1""은 highest_level, 핸드 빈공간 생성은 ally_empty_slot, r3(none)은 효과 없는 제한 문장이라 삭제"
+X05149,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"""아군 최고레벨 유닛 1""은 ally_field_unit_1이 아님(other), value 형식"
+X05152,FIX,c1→r1,TARGET;SPLIT;VALUE,"상태 3개를 세 줄로, ""적 최고 킬수 유닛 1""은 other"
+X05169,FIX,c1→r1; c2→r2,VALUE,교체 value 형식 오류
+X05193,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,value 형식 오류
+X05203,FIX,c1→r1,VALUE,value 형식 오류
+X05220,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,value 형식 오류
+X05224,FIX,c1→r1,VALUE,value 형식 오류
+X05226,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;SPLIT,"핸드 빈공간 생성은 ally_empty_slot, ""무소울1 증가""는 modify_level, 효과 없는 제한 줄(r4) 삭제"
+X05227,OK,c1→r1; c2→r2,,
+X05228,FIX,c1→r1,VALUE;MISSING,"value 형식 오류, 헬시리온 보너스 줄 추가"
+X05229,FIX,c1→r1; c2→r2,COND;TARGET,Free등급 한정 condition 누락
+X05230,FIX,c1→r1; c2→r2,TARGET,핸드 빈 공간 생성은 ally_empty_slot
+X05231,OK,c1→r1; c2→r2,,
+X05232,OK,c1→r1; c2→r2; c3→r3,,
+X05233,FIX,c1→r1,VALUE;SPLIT,등급별 4가지 값을 한 줄에 → 4줄
+X05234,FIX,c1→r1; c2→r2,COND,"""흡혈공격 유닛""만 대상인데 condition 약함"
+X05235,FIX,c1→r1; c2→r2,TARGET;VALUE,"""적 최고 킬수 유닛 1""/""위치 소속 유닛 1""은 슬롯 번호가 아님(other)"
+X05236,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"핸드 빈공간 생성은 ally_empty_slot, 무소울 value 형식"
+X05237,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,value 형식 통일
+X05238,FIX,c1→r1; c2→r2; c3→r3,TARGET,핸드 빈공간 생성은 ally_empty_slot
+X05239,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X05240,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"""아군 최고레벨 유닛 1""은 other(all_allies 아님)"
+X05245,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;COND,"value 형식 오류, 기간 정리"
+X05250,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05251,FIX,c1→r1; c2→r2,VALUE,"""코인 영구 제거""는 modify_coin(remove_symbol은 기호 제거)"
+X05253,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식 오류
+X05267,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05268,FIX,c1→r1; c2→r2,VALUE;SPLIT,"킬 수 +1은 other(전용 operation 없음), 상태 2개를 두 줄로"
+X05296,FIX,c1→r1; c2→r2,VALUE,value 형식 오류
+X05304,FIX,c1→r1; c2→r2,TARGET;VALUE,"핸드 빈공간 생성은 ally_empty_slot, value 형식"
+X05348,FIX,c1→r1; c2→r2,TARGET;VALUE,"""적 필드 최고레벨 카드1""은 highest_level, value 형식"

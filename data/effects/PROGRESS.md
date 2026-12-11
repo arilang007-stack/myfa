@@ -3939,3 +3939,4 @@ REVIEW_017 마법 78개 직접 검수: OK 46 / FIX 32 / ASK 0, 전체 통과
 REVIEW_018 마법 62개 직접 검수: OK 24 / FIX 38 / ASK 0, 전체 통과
 REVIEW_019 마법 70개 직접 검수: OK 38 / FIX 32 / ASK 0, 전체 통과
 REVIEW_020 마법 71개 직접 검수: OK 32 / FIX 38 / ASK 1(X04535 라바홀), 전체 통과
+REVIEW_021 마법 69개 직접 검수: OK 19 / FIX 50 / ASK 0, 전체 통과
