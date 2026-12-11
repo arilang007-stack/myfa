@@ -133,8 +133,8 @@ X06604,1,아군 필드 길단 소속 유닛 전체의 / AP/HP를 각각 아군 �
 X06604,2,"증가 수치만큼 적 필드 / 유닛 1,2의 AP/HP를 감소시킨다.",activated,앞서 능력치 증가 성공,∅,enemy_field_unit_1,modify_stats,ap=-(증가 AP);hp=-(증가 HP),n_turns:1,high,재검수 수정
 X06604,3,"증가 수치만큼 적 필드 유닛 1,2의 AP/HP를 감소시킨다",activated,앞서 능력치 증가 성공,∅,enemy_field_unit_2,modify_stats,ap=-(증가 AP);hp=-(증가 HP),n_turns:1,high,재검수 추가
 X06605,1,"아군 소각장에 위치한 ""워크라이"" / 카드를 모두 삭제한 후",activated,아군 소각장에 워크라이 카드 존재,∅,ally_discard_pile,destroy,card=워크라이;from=소각장;count=all,instant,high,재검수 수정
-X06605,2,삭제한 수×1.5(올림)만큼인 아군 적군 필드 유닛에게 오키쉬 상태를 2턴간 부여한다,activated,아군 소각장 워크라이 삭제 성공,∅,all_allies,apply_status,status=오키쉬;count=ceil(삭제한 수×1.5),n_turns:2,high,재검수 추가
-X06605,3,삭제한 수×1.5(올림)만큼인 아군 적군 필드 유닛에게 오키쉬 상태를 2턴간 부여한다,activated,아군 소각장 워크라이 삭제 성공,∅,all_enemies,apply_status,status=오키쉬;count=ceil(삭제한 수×1.5),n_turns:2,medium,재검수 추가
+X06605,2,삭제한 수×1.5(올림)만큼인 아군 적군 필드 유닛에게 오키쉬 상태를 2턴간 부여한다,activated,아군 소각장 워크라이 삭제 성공,∅,all_allies,apply_status,"status=오키쉬;turns=2;count=min(5,ceil(삭제한 수×1.5))",n_turns:2,high,"사용자 확정 12-12: 아군·적군 각각 부여, 필드 최대 5장"
+X06605,3,삭제한 수×1.5(올림)만큼인 아군 적군 필드 유닛에게 오키쉬 상태를 2턴간 부여한다,activated,아군 소각장 워크라이 삭제 성공,∅,all_enemies,apply_status,"status=오키쉬;turns=2;count=min(5,ceil(삭제한 수×1.5))",n_turns:2,high,"사용자 확정 12-12: 아군·적군 각각 부여, 필드 최대 5장"
 X06606,1,아군 핸드/필드 유니콘 수 미만인 / 레벨의 적 필드 유닛을 최대 2까 / 지 감전상태를 2턴간 부여하여,activated,적 필드 유닛 레벨<아군 핸드/필드 유니콘 수,∅,all_enemies,apply_status,status=감전;max_targets=2,n_turns:2,high,재검수 수정
 X06606,2,적 / 핸드 빈공간으로 이동시킨다.,activated,감전 상태 부여 대상;적 핸드 빈공간 존재,∅,all_enemies,move_card,destination=적 핸드 빈공간,instant,high,재검수 수정
 X06606,3,(핸드에 빈공간이 없으면 파괴함),activated,감전 상태 부여 대상;적 핸드 빈공간 부족,∅,all_enemies,destroy,count=all,instant,high,재검수 수정
