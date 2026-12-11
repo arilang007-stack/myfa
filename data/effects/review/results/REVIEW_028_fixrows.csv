@@ -1,0 +1,131 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00114,1,"적 1파괴시, 아군 필드 유닛 전체 레벨1 영구 증가.",on_kill,∅,∅,all_allies,modify_level,level=+1,permanent,high,∅
+X00114,2,(속성 유소울 증가),on_kill,,∅,all_allies,other,living_soul=+1,instant,medium,재검수 추가
+X00114,3,다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,무소울 1+유소울 1,instant,high,재검수 수정
+X00119,1,"AP1 이상 공격시, 자신의 코인이 전부 앞면이면 상대 유닛 파괴.",on_attack,AP≥1; 자신의 코인이 전부 앞면,∅,opponent,destroy,상대 유닛 파괴,instant,high,재검수 수정
+X00141,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,∅,self,no_counterattack,반격받지 않음,this_attack,high,재검수 수정
+X00146,1,"공격시, 섀도우 능력 보유 유닛에게 2 추가데미지.",on_attack,대상 유닛이 섀도우 능력 보유,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X00146,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X00170,1,"사용시, 자신에게 영구히 기술제거 방어기술 부여.",activated,∅,○○,self,grant_skill,skill=기술제거,permanent,high,재검수 수정
+X00170,2,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,∅,∅,self,replace_skill,skill=일반공격,permanent,high,재검수 수정
+X00170,3,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,∅,∅,opponent,replace_skill,skill=일반공격,permanent,high,재검수 수정
+X00196,1,자신에게 솔생성 기술을 부여한다.,activated,∅,○,self,grant_skill,skill=솔생성,n_turns:1,high,재검수 수정
+X00196,2,AP 1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,∅,own_player,generate_soul,type=자신 속성 소울;count=1;when=next_turn,instant,high,재검수 수정
+X00224,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,HP 직접공격,this_attack,high,∅
+X00224,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00225,1,"AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP1 이상,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X00225,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00263,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP1 이상,∅,opponent,set_stats,dp=0,n_turns:1,high,재검수 수정
+X00263,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00301,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP1 이상,∅,opponent,modify_stats,ap=0;dp=+1,n_turns:1,high,재검수 수정
+X00301,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00302,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X00302,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00307,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP1 이상,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X00307,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X00393,1,AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP1 이상,∅,opponent,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X00393,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 추가
+X06725,1,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP1 이상; 자신 제외,∅,all_allies,reset_stats,∅,instant,high,재검수 수정
+X06730,1,AP2 이상으로 공격시 자신 AP-2,on_attack,AP2 이상,∅,self,modify_stats,AP=-2,this_attack,high,∅
+X06730,2,자신제외 아군 필드 유닛 전체 영구히 AP1 상승,on_attack,AP2 이상; 자신 제외,∅,all_allies,modify_stats,AP=+1,permanent,high,재검수 수정
+X06826,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X06826,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려질 경우,∅,own_player,generate_soul,사용 가능한 무소울 +1,instant,high,∅
+X06835,1,AP1 이상으로 공격시 다른 아군 전체의 능력치가 원래대로 회복,on_attack,AP1 이상; 자신 제외,∅,all_allies,reset_stats,∅,instant,high,재검수 수정
+X06835,2,상성카드 : 성배,passive,∅,∅,equipped_unit,none,∅,instant,high,효과 없음/안내
+X06835,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려질 경우,∅,own_player,generate_soul,사용 가능한 무소울 +1,instant,high,∅
+X06890,1,상성카드 : 조개갑옷,passive,∅,∅,equipped_unit,none,∅,instant,high,효과 없음/안내
+X06890,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X06890,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X06933,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=AP+DP,this_attack,high,돌진공격
+X06933,2,"래빗워리어 → 래빗시프 : AP+1, HP+2",passive,상성카드=래빗시프,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,high,재검수 추가
+X06933,3,"래빗워리어 → 래빗시프 : AP+1, HP+2, -10%",passive,상성카드=래빗시프,∅,self,modify_coin,coin_rate=-10%,while_on_field,high,재검수 추가
+X06985,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,∅,opponent,add_bonus_damage,1,this_attack,high,용맹공격. AP 자체의 영구 변경이 아닌 이번 공격 추가 데미지.
+X06985,2,HP+3,passive,상성카드=왕가의조언자,∅,self,modify_stats,hp=+3,while_on_field,high,재검수 수정
+X06985,3,DC-1,passive,상성카드=왕가의조언자,∅,self,modify_coin,dp_coin=-1,while_on_field,high,재검수 추가
+X06990,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛,∅,next_enemy_field_unit,transform_card,to=마법개구리,instant,high,재검수 수정
+X06990,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X06993,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP≥1;상대 AP≥5;공격 후,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력. 별도 지속기간 없음.
+X06993,2,"기술 보유 유닛 파괴시킨 유닛은 ""평화의비둘기"" 카드로 교체",on_destroy,자신(기술 보유 유닛)이 파괴됨,∅,opponent,transform_card,to=평화의비둘기,instant,high,재검수 수정
+X06994,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화. 공격 중 자신에게 적용되는 변화.
+X06994,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X06999,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,∅,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X06999,2,AP+1,passive,상성카드=아쿠아아이N,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X06999,3,HP+3,passive,상성카드=아쿠아아이N,∅,self,modify_stats,hp=+3,while_on_field,high,재검수 수정
+X06999,4,"딥블루아이 → 아쿠아아이N : AP+1, HP+3, 코인확률+10%",passive,상성카드=아쿠아아이N,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07008,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,∅,opponent,add_bonus_damage,1,this_attack,high,공포공격.
+X07008,2,"템플러의갑주를 장착하면, HP+1 효과를 받습니다",on_equip,아이템=템플러의갑주,∅,self,modify_stats,hp=+1,while_equipped,high,재검수 수정
+X07010,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,∅,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07010,2,"따라서, 아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.",passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,만능능력: 아이템 착용 제한 없음.
+X07010,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,만능능력의 소울 비용 규칙.
+X07010,4,DP/HP+1,passive,상성카드=악령의악보,∅,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과.
+X07010,5,HC-1,passive,상성카드=악령의악보,∅,self,modify_coin,hp_coin=-1,while_on_field,high,재검수 추가
+X07020,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1",on_attack,AP≥1,∅,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,멀티어택. 적 다음 유닛의 HP 감소.
+X07020,2,AP+3,passive,상성카드=래빗시프,∅,self,modify_stats,ap=+3,while_on_field,high,재검수 수정
+X07020,3,HP+1,passive,상성카드=래빗시프,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 수정
+X07020,4,"폭스정찰병 → 래빗시프 : AP+3, HP+1, -10%",passive,상성카드=래빗시프,∅,self,modify_coin,coin_rate=-10%,while_on_field,high,재검수 추가
+X07028,1,상대는 DP-1,on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격. DP에 막힐 시 무효라는 조건이 뒤 구절에 명시됨.
+X07028,2,HP-1(DP에 막힐 시 무효),on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 수정
+X07028,3,AP/HP+1,passive,상성카드=코모두스,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성효과.
+X07033,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP≥1,∅,opponent,set_stats,hp=1,n_turns:1,high,치명공격.
+X07033,2,"프림니어 → 영주N : AP/HP+2, DP+1",passive,상성카드=영주N,∅,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,재검수 추가
+X07038,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,∅,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07038,2,말렉의마녀로부터 AP/DP/HP+1효과를 받습니다,passive,상성유닛=말렉의마녀,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 추가
+X07042,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,∅,opponent,add_bonus_damage,1,this_attack,high,공포공격.
+X07042,2,"검과지팡이로부터 AP+2, HP+1의효과를 받습니다",passive,상성유닛=검과지팡이,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,high,재검수 추가
+X07049,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,은폐공격.
+X07049,2,"상성효과 : AP+2, HP+2, +10%",passive,상성유닛=레이디비앙카,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
+X07049,3,"상성효과 : AP+2, HP+2, +10%",passive,상성유닛=레이디비앙카,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07052,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시.
+X07052,2,"디엠시카 → 불지옥의천사 : AP+2, HP+1, DC-1",passive,상성카드=불지옥의천사,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,high,재검수 추가
+X07052,3,"디엠시카 → 불지옥의천사 : AP+2, HP+1, DC-1",passive,상성카드=불지옥의천사,∅,self,modify_coin,dp_coin=-1,while_on_field,high,재검수 추가
+X07057,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP≥1,∅,opponent,add_bonus_damage,damage=abs(자신 코인 수-상대 코인 수),this_attack,high,약탈공격. 사용자 확정 규칙 X00410의 코인 차이 절댓값을 적용.
+X07057,2,"성주의아들 → 결혼준비단장 : AP/HP+2, HC-1",passive,상성카드=결혼준비단장,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
+X07057,3,"성주의아들 → 결혼준비단장 : AP/HP+2, HC-1",passive,상성카드=결혼준비단장,∅,self,modify_coin,hp_coin=-1,while_on_field,high,재검수 추가
+X07058,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP≥1;적군 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
+X07058,2,"플라스크를 장착하면, AP+1 효과를 받습니다",on_equip,아이템=플라스크,∅,self,modify_stats,ap=+1,while_equipped,high,재검수 수정
+X07066,1,AP1 이상으로 공격시 상대는 DP-1,on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격.
+X07066,2,HP-1(DP에 막힐 시 무효),on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 수정
+X07066,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드가 핸드에서 소각장으로 버려짐,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X07069,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP≥1,∅,self,set_attack_power,attack_power=상대 AP,this_attack,high,공격복제.
+X07069,2,"샌드미러 → 스톤아머N : AP/HP+2, C+1",passive,상성카드=스톤아머N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
+X07069,3,"샌드미러 → 스톤아머N : AP/HP+2, C+1",passive,상성카드=스톤아머N,∅,self,modify_coin,coin=+1,while_on_field,high,재검수 추가
+X07071,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≤자신 레벨,∅,opponent,add_bonus_damage,1,this_attack,high,공포공격.
+X07071,2,상성효과 : C-1,passive,상성카드=탐욕의군주,∅,self,modify_coin,coin=-1,while_on_field,high,재검수 추가
+X07073,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,∅,opponent,add_bonus_damage,1,this_attack,high,용맹공격.
+X07073,2,상성효과 : 방어고정,passive,상성카드=크라이글,∅,self,set_symbol,stat=dp;symbol=고정,while_on_field,high,재검수 추가
+X07080,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화.
+X07080,2,상성효과 : AP/DP+1,passive,상성카드=크루스닉,∅,self,modify_stats,ap=+1;dp=+1,while_on_field,high,재검수 추가
+X07081,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X07081,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X07081,3,AP+2,passive,상성카드=이오,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X07084,1,아군 필드 다음 유닛 코인 1증가,on_destroy,∅,∅,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도
+X07084,2,AP+2,passive,상성카드=트윈엔젤,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X07093,1,아군 핸드 카드 1이 지형카드이면 소원의달 카드로 교체,on_destroy,아군 핸드 카드 1이 지형카드,∅,ally_hand_card_one,transform_card,to=소원의달,instant,high,재검수 수정
+X07102,1,자신의 속성을 랜덤하게 영구히 변경,on_attack,AP ≥ 1,∅,self,change_attribute,attribute=랜덤,permanent,high,재검수 수정
+X07102,2,변경된 속성과 동일한 적군 핸드 카드 1 파괴,on_attack,AP ≥ 1; 카드 속성=변경된 자신의 속성,∅,enemy_hand_card_one,destroy,count=1,instant,high,재검수 수정
+X07103,1,"상대 AP-2 , DP-2",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X07103,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07104,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X07104,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07105,1,적 다음 유닛 HP-1,on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,재검수 수정
+X07105,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07107,1,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X07107,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07160,1,자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,high,광분공격
+X07160,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+감소한 HP,this_attack,high,재검수 수정
+X07160,3,해당유닛은 필드에 소환될 때 3턴간 불안정상태를 가진채 소환됩니다,on_summon,∅,∅,self,apply_status,status=불안정,n_turns:3,high,상태 정의: AP/HP가 1~7 무작위로 변경
+X07165,1,자신의 AP+1,on_attack,상대 레벨≥자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X07165,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,상태 설명 코인 확률 +20%
+X07166,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07166,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07167,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 소속; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07167,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07168,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07168,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07169,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07169,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07171,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07171,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07172,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP≥1; 자신과 같은 소속; 자신 제외; 아군 핸드/필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X07172,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07200,1,"적 1파괴시, 적 필드 유닛 전체 AP-2",on_kill,적 1 파괴시,∅,all_enemies,modify_stats,ap=-2,n_turns:1,high,재검수 수정
