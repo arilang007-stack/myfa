@@ -119,5 +119,26 @@ def norm(rows, log):
             nv = ren('no_soul', 'count', nv); nv = 'type=무소울;' + nv.replace('when=다음턴', 'when=next_turn')
         if op == 'modify_coin': nv = ren('coin_count', 'coin', nv)
         if nv != v: r['value'] = nv; cnt['구키→표준키'] += 1
+    # 아이템 능력치 칸의 ▲N/▼N = 기호 부여(사용자 확정 12-11): 능력치 변화와 기호 부여를 분리
+    res = []
+    KEY = {'ap': 'AP', 'dp': 'DP', 'hp': 'HP'}
+    for r in rows:
+        v = r['value']
+        if r['target'] == 'equipped_unit' and r['operation'] in ('modify_stats', 'set_stats', 'set_symbol') and r['duration'] == 'while_equipped' and re.search(r'[▲▼]', v) and re.fullmatch(r'(?:(?:ap|dp|hp)=[^;]+;?)+', v):
+            segs = [x for x in v.split(';') if x]
+            syms = [(KEY[x.split('=')[0]], x.split('=')[1]) for x in segs if re.fullmatch(r'(ap|dp|hp)=[▲▼]\d+', x)]
+            rest = [x for x in segs if not re.fullmatch(r'(ap|dp|hp)=[▲▼]\d+', x)]
+            if syms and len(syms) + len(rest) == len(segs):
+                if r['operation'] != 'set_symbol':
+                    keep = [x for x in rest if not re.fullmatch(r'(ap|dp|hp)=\+?0', x)]
+                    if keep:
+                        a = dict(r); a['value'] = ';'.join(keep); res.append(a)
+                for st, sv in syms:
+                    b = dict(r); b['operation'] = 'set_symbol'; b['value'] = 'symbol=%s;filter=%s;amount=%s' % (sv[0], st, sv[1:]); res.append(b)
+                cnt['아이템 ▲▼→기호부여'] += 1; continue
+        if r['effect_id'] in ('X06692', 'X06693') and r['operation'] == 'modify_stats' and v == 'ap=-1;dp=-1;hp=-1' and '▼1 / ▼1 / ▼1' in r['source_span']:
+            r['operation'] = 'set_symbol'; r['value'] = 'symbol=▼;filter=AP/DP/HP;amount=1'; cnt['아이템 ▲▼→기호부여'] += 1
+        res.append(r)
+    rows = res
     for k, n in sorted(cnt.items()): log('  %s %d' % (k, n))
     return rows
