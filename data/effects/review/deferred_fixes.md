@@ -15,3 +15,4 @@
 - (112~) 일부 set_stats 값 'hp=floor(HP/2)','hp=절반(내림)','hp=기존 HP÷2 내림' → 'hp=각 기존 수치÷2 내림' 통일 필요(062~111 전체 스캔). 이후 주문 p3common이 자동 적용(common3).
 - (113) 상성유닛 파트너에게 주는 효과(target other)는 all_allies + condition '상성유닛=X인 아군 유닛에게만 적용'으로 표기(검사7 때문). 062~112의 기존 other 파트너 행도 merge 때 같은 방식으로 통일 필요 — 사용자 확인 대기.
 - (114) X07088 '킬 수만큼 아군 필드 유닛 HP 영구 상승'은 hp=+(자신 킬 수)로 해석(각 아군 +킬수). 다른 해석 가능성 — 사용자 확인 대기.
+- (115) merge 시 스캔: 상대 대상 modify_stats/set_stats/swap_stats/replace_skill 이 this_attack 인 행 → n_turns:1 (남은 곳: X07270, X04806, X04914, X04931, X00143). 상성 파트너 target other → all_allies+PC 조건 통일(062~112). 코인 표기 AC/HC/DC/C/%/→ ap_coin/hp_coin/dp_coin/coin/coin_rate 통일.

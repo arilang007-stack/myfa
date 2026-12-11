@@ -15,10 +15,10 @@ X07026,1,"적 1파괴시, 적 핸드 아이템 미착용 유닛 1에게 조건�
 X07026,2,자신 파괴시 적군 필드 아이템 착용 유닛은 모두 파괴된다,on_destroy,∅,∅,all_enemies,destroy,condition=아이템 착용 유닛,instant,high,리턴밸류.
 X07026,3,시엔에게 AP/DP/HP+1의 효과를 주고,passive,상성유닛=시엔인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
 X07026,4,시엔으로부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=시엔,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,시온이 시엔으로부터 받는 방향성 상성 효과.
-X07030,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,ap=-ceil(자신 AP/2),this_attack,medium,공격이용. 감소량 산식의 기준은 자신의 AP.
+X07030,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,ap=-ceil(자신 AP/2),n_turns:1,medium,재검수 수정
 X07030,2,감소된 수치만큼 추가 공격 데미지,on_attack,∅,∅,self,add_bonus_damage,damage=+(ceil(자신 AP/2));filter=피해량 가산,this_attack,medium,재검수 수정
 X07030,3,공격코인 -가 +코인으로 변경,passive,상성카드=플리퍼,∅,self,flip_symbol,attack_coin=-→+,while_on_field,medium,상성효과. 공격 코인 기호 전환.
-X07032,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,ap=-ceil(자신 AP/2),this_attack,medium,공격이용.
+X07032,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,ap=-ceil(자신 AP/2),n_turns:1,medium,재검수 수정
 X07032,2,감소된 수치만큼 추가 공격 데미지,on_attack,∅,∅,self,add_bonus_damage,damage=+(ceil(자신 AP/2));filter=피해량 가산,this_attack,medium,재검수 수정
 X07032,3,린 →자크더애로우 : AP/HP+1,passive,상성유닛=린,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,린이 있을 때 자크더애로우가 받는 방향성 상성.
 X07032,4,자크더애로우 → 린 : 서먼애로우 기술 부여,passive,상성유닛=린인 아군 유닛에게만 적용,∅,all_allies,grant_skill,skill=서먼애로우,while_on_field,medium,재검수 수정
@@ -52,6 +52,8 @@ X07077,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능�
 X07077,2,AP+1,passive,상성카드=베이비울프,∅,self,modify_stats,ap=+1,while_on_field,high,상성효과.
 X07079,1,린 →자크더애로우 : AP/HP+1,passive,상성유닛=자크더애로우인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
 X07079,2,자크더애로우 → 린 : 서먼애로우 기술 부여,passive,상성유닛=자크더애로우,∅,self,grant_skill,skill=서먼애로우,while_on_field,medium,자크더애로우로부터 받는 방향성 상성.
+X07086,1,적 다음 유닛 HP-2,on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,hp=-2,n_turns:1,high,재검수 수정
+X07086,2,자신의 킬 수만큼의 적 유닛은 HP가 영구히 3감소,on_destroy,∅,∅,all_enemies,modify_stats,count=킬수;hp=-3,permanent,medium,춤추는불길; 대상 수는 킬 수
 X07088,1,상대의 AP가 높으면 상대 유닛을 적군 덱 맨위로 이동,on_attack,AP 1 이상; 자신의 AP < 상대 AP,∅,opponent,move_card,destination=enemy_deck_top,instant,high,숲의결계; 이동 후 유닛 처리
 X07088,2,해당 유닛 킬 수만큼 아군 필드 유닛 HP 영구히 상승,on_destroy,∅,∅,all_allies,modify_stats,hp=+(자신 킬 수),permanent,low,재검수 수정
 X07089,1,아군 핸드 아이템카드+마법카드 수만큼 추가 데미지,on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(count=아군 핸드 아이템+마법 카드 수);filter=피해량 가산,this_attack,high,재검수 수정

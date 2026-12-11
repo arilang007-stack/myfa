@@ -1,0 +1,113 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07113,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화
+X07113,2,작은성주에게 AP/HP+2,passive,상성유닛=작은성주인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07113,3,+10%의 효과를 주고,passive,상성유닛=작은성주인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07113,4,작은성주로부터 HP+2의 효과를 받습니다,passive,상성유닛=작은성주,∅,self,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X07118,1,자신의 AP=0이 되고,on_attack,AP ≥ 1,∅,self,set_stats,ap=0,this_attack,high,복구능력
+X07118,2,자신의 감소된 DP/HP수치만 원상태로 회복한다,on_attack,AP ≥ 1,∅,self,modify_stats,dp=+(감소한 DP);hp=+(감소한 HP);filter=기본 능력치에서 감소된 수치만,this_attack,medium,재검수 수정
+X07122,1,×2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07122,2,"AP+1, HP+2",passive,상성유닛=베이비니콜,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,low,재검수 수정
+X07122,3,HP+1,passive,상성유닛=베이비니콜인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X07122,4,C-1,passive,상성유닛=베이비니콜인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=-1,while_on_field,low,재검수 수정
+X07126,1,"파괴된 유닛의 DP만큼, 적 필드 유닛 전체 AP/DP/HP가 감소한다",on_kill,적 1 파괴시,∅,all_enemies,modify_stats,ap=-(파괴된 유닛 DP);dp=-(파괴된 유닛 DP);hp=-(파괴된 유닛 DP),n_turns:1,medium,재검수 수정
+X07133,1,자신 킬수만큼 아군 필드 유닛 전체 HP가 증가하고,on_destroy,∅,∅,all_allies,modify_stats,hp=+(자신 킬 수),n_turns:1,medium,재검수 수정
+X07133,2,아군 필드 유닛 전체 광분공격기술로 특수능력이 변경된다,on_destroy,∅,∅,all_allies,replace_skill,skill=광분공격,n_turns:1,medium,광기확산; 광분공격 정의는 HP-1당 AP 증가 후 HP=1
+X07136,1,아군 백필드 파도지대 1을 바닷속 풍경으로 교체,on_attack,AP ≥ 1; 적 AP ≥ 자신의 HP,∅,ally_backfield_terrain,transform_card,from=파도지대;to=바닷속 풍경,instant,medium,진로변경; 대상 지형 선택 순서 미확정
+X07136,2,공격당한 유닛 AP/DP=0,on_attack,AP ≥ 1; 적 AP ≥ 자신의 HP,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X07137,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X07137,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,재검수 수정
+X07137,3,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07137,4,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,∅,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 핸드·필드 대상 범위와 일반 유닛 변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07139,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07139,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07139,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,∅,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 핸드·필드 대상 범위와 일반 유닛 변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07141,1,자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07141,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07141,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 변경(영구히),turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,∅,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07142,1,자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07142,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07142,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,∅,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07143,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,재검수 수정
+X07143,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07143,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,∅,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07145,1,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=적핸드카드수,this_attack,medium,재검수 수정
+X07145,2,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,∅,self,set_stats,hp=아군핸드카드수,this_attack,high,야누스
+X07145,3,HP+1,passive,∅,∅,self,modify_stats,hp=+1,while_on_field,medium,상성효과; 야누스가면
+X07153,1,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(value=적DP-자신DP);filter=피해량 가산,this_attack,medium,재검수 수정
+X07153,2,"DP+1, HP+1",passive,상성유닛=그레이엄인 아군 유닛에게만 적용,∅,all_allies,modify_stats,dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07153,3,AC-2,passive,상성유닛=그레이엄인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=-2,while_on_field,low,재검수 수정
+X07153,4,AP/HP+1,passive,상성카드=그레이엄,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07153,5,AC+1,passive,상성카드=그레이엄,∅,self,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
+X07154,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07154,2,"DP+1, HP+2",passive,상성유닛=숲의이단아인 아군 유닛에게만 적용,∅,all_allies,modify_stats,dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X07154,3,AC-1,passive,상성유닛=숲의이단아인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=-1,while_on_field,low,재검수 수정
+X07155,1,"상대는 AP-1 , DP-1",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X07155,2,AP/HP+2,passive,상성유닛=배반의기사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07161,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X07161,2,"AP+1, HP+2",passive,상성유닛=배반의기사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,low,재검수 수정
+X07161,3,"AP+2, HP+1",passive,상성카드=배반의기사,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,low,재검수 수정
+X07161,4,HC+1,passive,상성유닛=배반의기사인 아군 유닛에게만 적용,∅,all_allies,modify_coin,hp_coin=+1,while_on_field,low,재검수 수정
+X07161,5,AC+1,passive,상성카드=배반의기사,∅,self,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
+X07163,1,아군 필드 다음 유닛 코인 1증가,on_destroy,∅,∅,next_ally_field_unit,modify_coin,coin=+1,instant,high,코인양도
+X07163,2,"찰나의승부사에게 AP+1, HP+2",passive,상성유닛=찰나의승부사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X07163,3,5% 효과를 주고,passive,상성유닛=찰나의승부사인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+5%,while_on_field,low,재검수 수정
+X07163,4,"찰나의승부사로부터 AP+1, HP+2효과를 받습니다",passive,상성유닛=찰나의승부사,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X07170,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP ≥ 1,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self,n_turns:1,high,밴딩어택; 종족 정보는 원문에 없음
+X07170,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,1차 강화 카드,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X07170,3,AP+1,passive,상성유닛=기계병사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X07170,4,HP+1,passive,상성유닛=기계병사,∅,self,modify_stats,hp=+1,while_on_field,low,재검수 수정
+X07170,5,코인률+10%,passive,상성유닛=기계병사,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07173,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은종족 아군필드유닛수;exclude=self);filter=피해량 가산,this_attack,high,재검수 수정
+X07173,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07174,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은종족 아군필드유닛수;exclude=self);filter=피해량 가산,this_attack,high,재검수 수정
+X07174,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07175,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은종족 아군필드유닛수;exclude=self);filter=피해량 가산,this_attack,high,재검수 수정
+X07175,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 아군 필드 대상
+X07176,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은소속 아군필드유닛수;exclude=self);filter=피해량 가산,this_attack,high,재검수 수정
+X07176,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 소속;exclude=self,while_on_field,medium,리더쉽오라; 위자드 소속
+X07177,1,자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07177,2,DP/HP+2,passive,상성유닛=더블카라베드N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,dp=+2;hp=+2,while_on_field,low,재검수 수정
+X07177,3,AP/HP+2,passive,상성카드=더블카라베드N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,low,재검수 수정
+X07177,4,"판타즈믹켈피 → 더블카라베드N : DP/HP+2, C+2",passive,상성유닛=더블카라베드N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+2,while_on_field,low,재검수 수정
+X07177,5,"더블카라베드N → 판타즈믹켈피 : AP/HP+2, C+2",passive,상성카드=더블카라베드N,∅,self,modify_coin,coin=+2,while_on_field,low,재검수 수정
+X07179,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07179,2,작은성주에게 AP/HP+2,passive,상성유닛=작은성주인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07179,3,+10%의 효과를 줍니다,passive,상성유닛=작은성주인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07180,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은종족 아군필드유닛수;exclude=self);filter=피해량 가산,this_attack,high,재검수 수정
+X07180,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1;condition=같은 종족;exclude=self,while_on_field,medium,트라이브오라; 뱀파이어 종족
+X07181,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은 종족 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X07181,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라; 자신을 제외한 같은 종족 아군 유닛 대상
+X07182,1,AP1이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추 가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(count=같은 종족 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X07182,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,트라이브오라; 자신을 제외한 같은 종족 아군 유닛 대상
+X07183,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X07183,2,코인률+20%,passive,∅,∅,self,modify_coin,coin_rate=+20%,while_on_field,medium,상성효과; 하실바
+X07184,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,special_skill=일반기술,n_turns:1,medium,재검수 수정
+X07184,2,코인률+20%,passive,∅,∅,self,modify_coin,coin_rate=+20%,while_on_field,medium,상성효과; 오데나사스
+X07185,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X07185,2,코인률+20%,passive,∅,∅,self,modify_coin,coin_rate=+20%,while_on_field,medium,상성효과; 다크캣
+X07186,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X07186,2,AP/HP+1,passive,∅,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 위자드독
+X07187,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X07187,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,재검수 수정
+X07187,3,이오레인 → 사냥개 : AP/HP+1,passive,상성유닛=사냥개인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07187,4,DC-3,passive,상성유닛=사냥개인 아군 유닛에게만 적용,∅,all_allies,modify_coin,dp_coin=-3,while_on_field,medium,재검수 수정
+X07187,5,"이오레인 → 사냥개 : AP/HP+1, DC-3, 코인확률+10%",passive,상성유닛=사냥개인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07187,6,사냥개 → 이오레인 : AP/HP+1,passive,상성카드=사냥개,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07187,7,C+1,passive,상성카드=사냥개,∅,self,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07187,8,"사냥개 → 이오레인 : AP/HP+1, C+1, 코인확률+10%",passive,상성카드=사냥개,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07188,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,high,재검수 수정
+X07188,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07188,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,∅,self,convert_soul,from=유지비;to=유소울;count=1,n_turns:3,medium,재검수 수정
+X07189,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X07189,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07189,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,∅,self,convert_soul,from=유지비;to=유소울;count=1,n_turns:3,medium,재검수 수정
+X07190,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,high,재검수 수정
+X07190,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07190,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,∅,self,convert_soul,from=유지비;to=유소울;count=1,n_turns:3,medium,재검수 수정
+X07191,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X07191,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,재검수 수정
+X07191,3,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07191,4,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,∅,self,convert_soul,from=유지비;to=유소울;count=1,n_turns:3,medium,재검수 수정
+X07192,1,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,∅,opponent,destroy,∅,instant,high,일격필살
+X07192,2,최초 소환시 응축상태를 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,시크릿카드 공통 응축상태
+X07192,3,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,응축상태,∅,self,convert_soul,from=유지비;to=유소울;count=1,n_turns:3,medium,재검수 수정

@@ -10,19 +10,19 @@ X07025,OK,c1→r1; c2→r2,,
 X07026,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,상성 파트너 시엔에게 적용
 X07027,OK,c1→r1; c2→r2; c3→r3,,
 X07029,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
-X07030,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,자동 표기 통일(common3)
+X07030,FIX,c1→r1; c2→r2; c3→r3,DURATION;TARGET;VALUE,자동 표기 통일(common3)
 X07031,OK,c1→r1; c2→r2; c3→r3,,
-X07032,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,자동 표기 통일(common3)
+X07032,FIX,c1→r1; c2→r2; c3→r3; c4→r4,DURATION;TARGET;VALUE,자동 표기 통일(common3)
 X07034,OK,c1→r1; c2→r2,,
 X07036,OK,c1→r1; c2→r2,,
-X07041,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,연합공격 추가 피해
+X07041,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,자동 표기 통일(common3)
 X07045,FIX,c1→r1; c2→r2,VALUE;TARGET,연합공격 추가 피해
 X07046,OK,c1→r1; c2→r2; c3→r3,,
-X07055,FIX,c1→r1; c2→r2,TARGET;VALUE,파트너 그레이엄
+X07055,FIX,c1→r1; c2→r2,TARGET;VALUE,자동 표기 통일(common3)
 X07059,OK,c1→r1; c2→r2,,
 X07060,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,방어무시 값
 X07061,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET,파트너 블레이드호크N
-X07063,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,파트너 미지의검사
+X07063,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,자동 표기 통일(common3)
 X07064,OK,c1→r1; c2→r2,,
 X07065,OK,c1→r1; c2→r2,,
 X07067,FIX,c1→r1; c2→r2,TARGET;TRIGGER;VALUE,연합공격 추가 피해
@@ -31,7 +31,7 @@ X07070,FIX,c1→r1; c2→r2; c3→r3; c4→r4,INVENT,none 중복 행
 X07077,FIX,c1→r1; c2→r2,VALUE;TARGET,연합공격 추가 피해
 X07079,FIX,c1→r1; c2→r2,TARGET,파트너 자크더애로우
 X07085,OK,c1→r1; c2→r2,,
-X07086,OK,c1→r1; c2→r2,,
+X07086,FIX,c1→r1; c2→r2,VALUE,자동 표기 통일(common3)
 X07087,OK,c1→r1; c2→r2,,
 X07088,FIX,c1→r1; c2→r2,VALUE;TARGET,킬 수만큼 HP 상승
 X07089,FIX,c1→r1; c2→r2; c3→r3,VALUE,자동 표기 통일(common3)
@@ -46,5 +46,5 @@ X07099,FIX,c1→r1,TRIGGER;VALUE;MISSING,"방어시 HP 피해, 파괴 시 AP 피
 X07100,OK,c1→r1; c2→r2; c3→r3,,
 X07101,OK,c1→r1,,
 X07108,FIX,c1→r1; c2→r2,VALUE,자동 표기 통일(common3)
-X07109,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND;VALUE,파트너 불지옥의천사
+X07109,FIX,c1→r1; c2→r2; c3→r3,COND;TARGET;VALUE,자동 표기 통일(common3)
 X07110,FIX,c1→r1; c2→r2,TRIGGER;VALUE,1차 강화 소각 소울
