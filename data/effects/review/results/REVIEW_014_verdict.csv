@@ -1,0 +1,36 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X02242,FIX,c1→r1; c2→r2; c3→r3,TARGET,"r3: 원문 '+5%'는 장착 아이템의 코인확률 효과이며, 아이템 코인확률은 장착 유닛에게 적용하므로 target을 equipped_unit으로 수정해야 함."
+X02243,FIX,c1→r1; c2→r2; c3→r3,TARGET,r3: 원문 '+10%' 코인확률 효과의 target이 own_player로 되어 있음. 아이템 코인확률은 장착 유닛에게 적용하므로 equipped_unit으로 수정해야 함.
+X02244,FIX,c1→r1; c2→r2,TARGET,r2: 원문 '+15%' 코인확률 효과의 target이 own_player로 되어 있음. 아이템 코인확률은 장착 유닛에게 적용하므로 equipped_unit으로 수정해야 함.
+X02245,FIX,c1→r1; c2→r2; c3→r3,TARGET,r3: 원문 '+5%' 코인확률 효과의 target이 own_player로 되어 있음. 아이템 코인확률은 장착 유닛에게 적용하므로 equipped_unit으로 수정해야 함.
+X02246,FIX,c1→r1; c2→r2; c3→r3,TARGET,r3: 원문 '+20%' 코인확률 효과의 target이 own_player로 되어 있음. 아이템 코인확률은 장착 유닛에게 적용하므로 equipped_unit으로 수정해야 함.
+X02269,OK,c1→r1,,
+X02272,OK,c1→r1,,
+X02301,OK,c1→r1,,
+X02528,FIX,c1→r1; c2→r2; c3→상태정의,OTHER,"r3: '★ 하급 스트랭스 상태 : AP +1, HP +1'은 상태의 뜻을 설명하는 상태 정의이지 별도 실행 효과가 아님. 이를 passive 능력치 변경으로 실행하면 상태 부여 효과와 별도로 중복 적용되므로 r3를 제거해야 함."
+X02550,FIX,c1→r1; c2→r2+r3; c3→r4; c4→상태정의,DURATION;OTHER,r2-r3: 종족·소속 변경은 '장착시' 실행되는 변경이며 원문에 무한턴/영구 지속 표기가 없어 기본 지속 규칙에 따라 n_turns:1로 수정. r5: 중급 에카마엘 상태의 능력치 설명은 상태 정의이므로 별도 passive 실행 줄에서 제거해야 함.
+X02551,OK,c1→r1+r2,,
+X02597,OK,c1→r1; c2→r2(안내),,
+X02598,OK,c1→r1; c2→r2(안내),,
+X02609,OK,c1→r1; c2→r2; c3→r3,,
+X02610,OK,c1→r1; c2→r2; c3→r3,,
+X02611,OK,c1→r1; c2→r2; c3→r3,,
+X02686,OK,c1→r1; c2→r2,,
+X02688,OK,c1→r1; c2→r2,,
+X02689,OK,c1→r1; c2→r2,,
+X02690,OK,c1→r1; c2→r2,,
+X02691,OK,c1→r1; c2→r2,,
+X02692,OK,c1→r1; c2→r2,,
+X02703,FIX,c1→r1; c2→없음; c3→r2,MISSING,효과문 '약화공격기술부여'는 장착 유닛에게 약화공격 기술을 부여하는 실행 효과인데 대응하는 grant_skill 줄이 없음. r2의 기술 발동 동작만으로는 기술 부여 자체가 기록되지 않으므로 grant_skill 행을 추가해야 함.
+X02705,FIX,c1→r1; c2→없음; c3→r2,MISSING,효과문 '예측공격기술부여'는 장착 유닛에게 예측공격 기술을 부여하는 실행 효과인데 대응하는 grant_skill 줄이 없음. r2의 기술 발동 동작과 별도로 grant_skill 행을 추가해야 함.
+X02709,FIX,c1→r1; c2→없음; c3→r2+r3,MISSING,효과문 '방어이용공격기술부여'는 장착 유닛에게 방어이용 기술을 부여하는 실행 효과인데 대응하는 grant_skill 줄이 없음. 기존 공격력 계산·DP 무시 행과 별도로 grant_skill 행을 추가해야 함.
+X02711,FIX,c1→r1; c2→없음; c3→r2,MISSING,효과문 '화염공격'은 장착 유닛이 보유하는 기술이며 대응하는 grant_skill 줄이 없음. 기술 발동 효과 행과 별도로 grant_skill 행을 추가해야 함.
+X02714,FIX,c1→r1; c2→r2; c3→r3; c4→없음; c5→r4,MISSING;SPLIT,"효과문 '기술봉쇄'의 기술 부여에 대응하는 grant_skill 행이 없음. 또한 '+1 / =1 / +2'는 AP·HP 증감과 DP 고정이 섞여 있어 하나의 set_stats 행으로 실행하면 안 되므로 AP+1, DP=1, HP+2를 각각 분리해야 함."
+X02725,OK,c1→r1; c2→r2,,
+X02726,OK,c1→r1; c2→r2,,
+X02727,OK,c1→r1; c2→r2,,
+X02728,OK,c1→r1; c2→r2,,
+X02729,OK,c1→r1; c2→r2,,
+X02730,OK,c1→r1; c2→r2,,
+X02731,OK,c1→r1; c2→r2,,
+X02733,OK,c1→r1; c2→r2,,
