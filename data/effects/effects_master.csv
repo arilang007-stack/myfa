@@ -6238,9 +6238,11 @@ X02235,3,AC-1,passive,,,equipped_unit,modify_coin,ap_coin=-1,while_equipped,medi
 X02235,4,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,
 X02235,5,AP/HP+1,passive,상성카드=제독,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
 X02235,6,HC+1,passive,상성카드=제독,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02236,1,=6 / 0 / +1,passive,,,other,unknown,ap=6;dp=0;hp=+1,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
-X02236,2,+10%,passive,,,other,unknown,coin_rate=+10%,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
-X02236,3,고대숲메뚜기,passive,상성효과/상성카드 원문 필드 역전,,other,unknown,,while_equipped,low,"원문이 상성효과=고대숲메뚜기, 상성카드=HP+1/C+1로 기재되어 대상·효과 관계를 확정할 수 없음"
+X02236,1,=6 / 0 / +1,passive,,,equipped_unit,set_stats,ap=6,while_equipped,high,Claude 정리 12-12: X02235와 같은 표기 규칙
+X02236,2,=6 / 0 / +1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,Claude 정리 12-12: X02235와 같은 표기 규칙
+X02236,3,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,Claude 정리 12-12: X02235와 같은 표기 규칙
+X02236,4,☆ 상성카드 : HP+1,passive,상성카드=고대숲메뚜기,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02236,5,☆ 상성카드 : C+1,passive,상성카드=고대숲메뚜기,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,상성 지정 카드 대상; C 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02237,1,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
 X02237,2,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
 X02237,3,AC-1,passive,,,equipped_unit,modify_coin,ap_coin=-1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
