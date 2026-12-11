@@ -1,0 +1,160 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08389,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,∅,enemy_field_unit_1,set_attack_power,attack_power=0,this_attack,high,재검수 수정
+X08389,2,상태가 없는 아군 필드유닛전체 합심상태 3턴,on_destroy,자신 파괴시; 상태 없는 아군 유닛,∅,all_allies,apply_status,status=합심;turns=3,n_turns:3,medium,재검수 수정
+X08389,3,적 필드 유닛 전체 질투상태 3턴 부여,on_destroy,자신 파괴시,∅,all_enemies,apply_status,status=질투;turns=3,n_turns:3,high,재검수 수정
+X08389,4,적 필드 유닛 전체 질투상태 3턴 부여,passive,상성유닛=새콤함의정령인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1,while_on_field,high,재검수 추가
+X08389,5,적 필드 유닛 전체 질투상태 3턴 부여,passive,상성카드=새콤함의정령,,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X08389,6,적 필드 유닛 전체 질투상태 3턴 부여,passive,상성카드=새콤함의정령,,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08391,1,상대 AP/DP=0,on_attack,AP 1 이상 공격; 상대 AP≥5,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X08391,2,상태가 없는 아군 필드유닛전체 합심상태 3턴,on_destroy,자신 파괴시; 상태 없는 아군 유닛,∅,all_allies,apply_status,status=합심;turns=3,n_turns:3,medium,재검수 수정
+X08391,3,적 필드 유닛 전체 질투상태 3턴 부여,on_destroy,자신 파괴시,∅,all_enemies,apply_status,status=질투;turns=3,n_turns:3,high,재검수 수정
+X08391,4,해당 유닛에게 합심공격기술을 부여,on_status_start,합심상태,∅,self,grant_skill,skill=합심공격,n_turns:3,high,재검수 수정
+X08391,5,자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지,on_attack,AP 1 이상 공격; 합심공격 보유,∅,self,add_bonus_damage,damage=+(추가 피해=자신 제외 아군 합심공격 유닛 AP 합);filter=피해량 가산,this_attack,medium,재검수 수정
+X08391,6,해당 유닛에게 질투방어기술을 부여,on_status_start,질투상태,∅,self,grant_skill,skill=질투방어,n_turns:3,high,재검수 수정
+X08391,7,질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다,on_defend,질투방어 보유; 방어시,∅,all_allies,other,받는 피해를 질투방어 보유 아군 유닛 전체가 분담,this_attack,medium,질투방어
+X08392,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,흑광의검,instant,high,프레시어스
+X08392,2,"● 만능, +2/+1/0",passive,아이템 장착=흑광의검,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08392,3,"● 만능, +2/+1/0",passive,아이템 장착=흑광의검,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08392,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08392,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08392,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08392,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08392,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08392,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08392,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08393,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,크림슨스태프,instant,high,프레시어스
+X08393,2,"● 만능, +2/+1/0",passive,아이템 장착=크림슨스태프,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08393,3,"● 만능, +2/+1/0",passive,아이템 장착=크림슨스태프,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08393,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08393,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08393,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08393,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08393,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08393,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08393,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08394,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,얼음단검,instant,high,프레시어스
+X08394,2,"● 만능, +2/+1/0",passive,아이템 장착=얼음단검,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08394,3,"● 만능, +2/+1/0",passive,아이템 장착=얼음단검,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08394,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08394,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08394,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08394,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08394,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08394,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08394,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08395,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,에메랄드로드,instant,high,프레시어스
+X08395,2,"● 만능, +2/+1/0",passive,아이템 장착=에메랄드로드,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08395,3,"● 만능, +2/+1/0",passive,아이템 장착=에메랄드로드,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08395,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08395,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08395,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08395,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08395,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08395,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08395,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08396,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,도둑의열쇠,instant,high,프레시어스
+X08396,2,"● 만능, +2/+1/0",passive,아이템 장착=도둑의열쇠,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08396,3,"● 만능, +2/+1/0",passive,아이템 장착=도둑의열쇠,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08396,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08396,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08396,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08396,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08396,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08396,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08396,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08397,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,대지의지팡이,instant,high,프레시어스
+X08397,2,"● 만능, +2/+1/0",passive,아이템 장착=대지의지팡이,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08397,3,"● 만능, +2/+1/0",passive,아이템 장착=대지의지팡이,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08397,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08397,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08397,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08397,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08397,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08397,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08397,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08398,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,∅,ally_hand_card_one,create_card,십자가목걸이,instant,high,프레시어스
+X08398,2,"● 만능, +2/+1/0",passive,아이템 장착=십자가목걸이,∅,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
+X08398,3,"● 만능, +2/+1/0",passive,아이템 장착=십자가목걸이,●,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08398,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
+X08398,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,∅,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
+X08398,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,∅,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
+X08398,7,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+(ceil(삭제 아이템 레벨/2));hp=+(ceil(삭제 아이템 레벨/2)),permanent,medium,재검수 수정
+X08398,8,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08398,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X08398,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X08399,1,상대의 AP가 6이상이면 예지 상태의 유지턴을 1 감소시키고 데미지를 받지 않음,on_defend,상대 AP≥6,∅,self,reduce_damage_taken,all,this_attack,medium,재검수 수정
+X08399,2,상대의 AP가 6이상이면 예지 상태의 유지턴을 1 감소시키고 데미지를 받지 않음,on_defend,상대 AP≥6,,self,apply_status,status=예지;turns=-1,this_attack,medium,재검수 추가
+X08399,3,자신에게 예지 상태를 1턴 추가 부여,activated,섀도우쉬프트 미래예측 소울 ●● 지불,∅,self,apply_status,status=예지;turns=+1,n_turns:1,high,재검수 수정
+X08399,4,소환시 예지 상태가 4턴 부여,on_summon,∅,∅,self,apply_status,status=예지;turns=4,n_turns:4,high,재검수 수정
+X08400,1,"방어 유닛의 AP가 자신의 AP보다 높으면, 상대의 AP만큼 추가데미지",on_attack,AP 1 이상 공격; 방어 유닛 AP>자신 AP,∅,enemy_field_unit_1,add_bonus_damage,damage=+(추가 피해=상대 AP);filter=피해량 가산,this_attack,medium,재검수 수정
+X08400,2,자신의 공체를 영구히 1 감소,activated,섀도우오라 불꽃의분열 소울 ●●; HP>1,∅,self,modify_stats,ap=-1;hp=-1,permanent,high,재검수 수정
+X08400,3,현재의 자신과 공방체가 동일한 유닛 1을 아군 필드 다음위치에 소환,activated,섀도우 없음; 공격기술 연합공격; HP>1,∅,next_ally_field_unit,create_card,자신과 동일 AP/DP/HP·연합공격 유닛 소환,instant,medium,불꽃의분열
+X08401,1,상급빙결상태 1턴 추가부여,on_attack,AP 1 이상 공격; 상대에게 상급빙결상태 존재,∅,enemy_field_unit_1,apply_status,status=상급빙결상태+;turns=1,n_turns:1,high,재검수 수정
+X08401,2,중급빙결상태 2턴 추가부여,on_attack,AP 1 이상 공격; 상대에게 상급빙결상태 없음,∅,enemy_field_unit_1,apply_status,status=중급빙결;turns=2,n_turns:2,high,재검수 수정
+X08401,3,공격턴이면 프로즌아머 1을,activated,아이스로드 소울 ●●●; 공격턴,∅,next_ally_field_unit,create_card,프로즌아머 1 소환,instant,high,재검수 수정
+X08401,4,방어턴이면 프로즌 1을 아군 필드 다음위치에 소환,activated,아이스로드 소울 ●●●; 방어턴,∅,next_ally_field_unit,create_card,프로즌 1 소환,instant,high,재검수 수정
+X08401,5,"적 전체 유닛 DP에 - 기호 부여, 체력에 ▼ 기호 부여",on_summon,프로즌아머 소환,∅,all_enemies,set_symbol,DP에 -; HP에 ▼,instant,medium,프로즌아머
+X08401,6,적 1의 AP/HP는 아군 적군 남은 빈공간만큼 감소,on_summon,프로즌 소환,∅,enemy_field_unit_1,modify_stats,ap=-(양측 남은 빈 공간 합);hp=-(양측 남은 빈 공간 합),n_turns:1,medium,재검수 수정
+X08402,1,아이템을 장착한 적 필드 유닛 1에게 데스상태를 1턴간 부여,on_attack,AP 5 이상 공격; 적 유닛 아이템 장착,∅,enemy_field_unit_1,apply_status,status=데스;turns=1,n_turns:1,high,재검수 수정
+X08402,2,"""마비의씨앗""아이템을 장착시킨다.",on_attack,AP 5 이상 공격; 아이템 미장착 적 유닛 존재,∅,enemy_field_unit_1,equip_card,마비의씨앗 장착,instant,medium,시드웨폰
+X08402,3,적군 소각장에 위치한 마비의씨앗 아이템을 위에서부터 1장 소각,activated,우드아머 소울 ●●; 소각장에 마비의씨앗 존재,∅,enemy_discard_pile,discard_card,마비의씨앗 맨 위 1장 소각,instant,high,재검수 수정
+X08402,4,"""가시나무갑옷""를 장착시킨다.",activated,마비의씨앗 소각 성공,∅,self,equip_card,가시나무갑옷 장착,instant,high,우드아머
+X08402,5,"아군 필드 유닛 1,2의 AP+1, HP+1",activated,시드그로우 소울 ● 지불,∅,ally_field_unit_1,modify_stats,"hp=+1;filter=아군 유닛1,2 AP+1,",n_turns:1,high,재검수 수정
+X08403,1,상대가 아이템을 장착했다면 파괴,on_attack,AP 1 이상 공격; 상대 아이템 장착,∅,enemy_field_unit_1,destroy,상대 장착 아이템 파괴,instant,high,웨폰세일
+X08403,2,모조단검을 상대와,on_attack,AP 1 이상 공격; 상대 아이템 미장착,∅,enemy_field_unit_1,equip_card,모조단검 장착,instant,medium,웨폰세일
+X08403,3,아이템 미장착 적핸드 유닛1에게 장착시킨다.,on_attack,AP 1 이상 공격; 상대 유닛 생존; 적 핸드 유닛 아이템 미장착,∅,enemy_hand_unit_one,equip_card,모조단검 장착,instant,medium,웨폰세일
+X08403,4,아이템을 장착하지 않은 적 필드 유닛 1에게 고갈상태 2턴 부여,activated,고갈 소울 ●● 지불,∅,enemy_field_unit_1,apply_status,status=고갈;turns=2,n_turns:2,high,재검수 수정
+X08403,5,상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,고갈상태 해제; 아이템 미착용,∅,self,destroy,자신 파괴,instant,high,고갈 상태
+X08404,1,파괴된 유닛 레벨에 따라 아군 필드 다음 위치에 골렘 종족 유닛 1 소환,on_kill,적 유닛 파괴,∅,next_ally_field_unit,create_card,레벨1~3 샌드가고일; 4~6 사이클롭골렘; 7+ 에메스,instant,medium,창조의오른손
+X08404,2,아군 필드 골렘 종족 유닛 1이 데미지를 대신 받는다,on_defend,방어시; 아군 골렘 종족 유닛 존재,∅,ally_field_unit_1,other,골렘 종족 유닛이 피해 대신 받음,this_attack,medium,창조물의복종
+X08404,3,아군 필드 유닛 1이 퀴르아면 하급스트랭스 1턴 부여,activated,창조물강화; 대상이 퀴르아,∅,ally_field_unit_1,apply_status,status=하급스트랭스;turns=1,n_turns:1,high,재검수 수정
+X08404,4,퀴르아를 제외한 골렘 종족이면 에메스상태 2턴 부여,activated,창조물강화; 골렘 종족·퀴르아 제외,∅,ally_field_unit_1,apply_status,status=에메스;turns=2,n_turns:2,high,재검수 수정
+X08404,5,골렘 종족이 아니면 중급강화상태 1턴 부여,activated,창조물강화; 골렘 종족 아님,∅,ally_field_unit_1,apply_status,status=중급강화;turns=1,n_turns:1,high,재검수 수정
+X08405,1,아군 필드 2번 슬롯에 희망의오오라 장착,on_attack,AP 1 이상 공격,∅,slot_enchant,equip_card,희망의오오라; 슬롯2,instant,high,성지화
+X08405,2,"자신에게 수치가 변경된 발키리투구(+1/+1/+1,AC+1,-5%)를 장착.",on_attack,희망의오오라 장착 성공,∅,self,equip_card,"발키리투구(+1/+1/+1, AC+1, -5%)",instant,medium,성지화
+X08405,3,아군 필드 다음 위치에 비상1 소환,on_attack,앞선 ①+② 조건 충족,∅,next_ally_field_unit,create_card,비상1 소환,instant,high,성지화
+X08405,4,아군 핸드에 비상카드가 없으면 비상카드 1을 생성한다.,on_attack,앞선 ①+② 조건 충족; 핸드에 비상카드 없음,∅,ally_hand_card_one,create_card,비상카드1 생성,instant,high,성지화
+X08405,5,"적 핸드에 지정된 마법카드가 존재시, 해당 마법카드 1을 마법눈덩이로 교체",activated,인첸트리저브; 지정 마법 중 하나가 적 핸드에 존재,∅,enemy_hand_card_one,transform_card,지정 마법카드→마법눈덩이,instant,medium,재검수 수정
+X08405,6,교체 성공시 다음턴 생성 무소울을 1 감소,activated,지정 마법 교체 성공,∅,own_player,modify_upkeep,다음 턴 생성 무소울-1,n_turns:1,medium,인첸트리저브
+X08406,1,상대의 AP와 HP가 바뀐다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,swap_stats,AP와 HP 교환,n_turns:1,high,재검수 수정
+X08406,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성,on_discard,듀얼 유닛을 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08407,1,상대의 DP도 깎는다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,pierce_dp,HP 피해와 함께 DP 감소,this_attack,medium,관통공격
+X08407,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성,on_discard,듀얼 유닛을 핸드에서 소각장으로 버림,∅,own_player,generate_soul,불·금속 유소울 각 1 생성,instant,medium,듀얼 유닛
+X08407,3,불길의복수자 -> 붉은도적 : AP+1,passive,상성유닛=붉은도적인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08407,4,불길의복수자 -> 붉은도적 : AP+1,passive,상성카드=붉은도적,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08408,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08409,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08409,2,빅앤트제너럴 -> 빨간모자상안 : C+1,passive,상성유닛=빅앤트제너럴인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1,while_on_field,medium,재검수 추가
+X08409,3,빅앤트제너럴 -> 빨간모자상안 : C+1,passive,상성카드=빅앤트제너럴,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X08410,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08410,2,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08411,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08411,2,상대의 HP=1,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08411,3,홀이터 -> 커즈드키메라 : DP+1,passive,상성유닛=커즈드키메라인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1,while_on_field,high,재검수 추가
+X08411,4,홀이터 -> 커즈드키메라 : DP+1,passive,상성카드=커즈드키메라,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X08412,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08412,2,자신의 코인이 모두 뒷면일 경우 적 AP=0,on_attack,AP 1 이상 공격; 자신의 코인 모두 뒷면,∅,enemy_field_unit_1,set_attack_power,attack_power=0,this_attack,high,재검수 수정
+X08414,1,"상대 AP-2 , DP-2",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08414,2,아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08414,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08414,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,대상 유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08416,1,"상대는 DP-1, HP-1",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08416,2,아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08416,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08416,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,대상 유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08417,1,"상대는 DP-2, HP-2",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-2;hp=-2,n_turns:1,medium,재검수 수정
+X08417,2,상대 유닛이 자신보다 레벨 미만이면 파괴,on_destroy,자신 파괴시; 상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08417,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,자신 파괴시; 상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08418,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08418,2,자신 파괴시 아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08418,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08418,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08419,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한 후,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08419,2,"상대의 DP에 부여된 ★, ▲를 영구히 제거",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,remove_symbol,"DP의 ★, ▲ 제거",permanent,medium,아이스플로우
+X08419,3,상대의 DP를 -1로 변경한다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,dp=-1,permanent,high,아이스플로우
+X08419,4,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08419,5,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08420,1,상대의 HP=1,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08420,2,자신 파괴시 아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08420,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08420,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
