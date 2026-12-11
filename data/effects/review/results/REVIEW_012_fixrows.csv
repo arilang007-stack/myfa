@@ -1,0 +1,17 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01369,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X01369,2,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01369,3,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01499,1,+1 / +1,passive,,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,high,AP 0은 변화 없음
+X01499,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,
+X01499,3,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01499,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01534,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01534,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X01534,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01534,4,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01534,5,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01563,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,
+X01563,2,+10%,passive,,,own_player,modify_coin,coin_rate=+10%,while_equipped,high,
+X01563,3,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01563,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
