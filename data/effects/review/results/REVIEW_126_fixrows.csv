@@ -1,0 +1,109 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07838,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X07838,2,경전의수호자C → 경전의수호자B : DP+1,passive,상성유닛=경전의수호자B인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1,while_on_field,medium,재검수 추가
+X07838,3,경전의수호자C → 경전의수호자B : DP+1,passive,상성유닛=경전의수호자B인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=-2,while_on_field,medium,재검수 추가
+X07838,4,경전의수호자C → 경전의수호자B : DP+1,passive,상성카드=경전의수호자B,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X07838,5,경전의수호자C → 경전의수호자B : DP+1,passive,상성카드=경전의수호자B,,self,modify_coin,hp_coin=-1,while_on_field,medium,재검수 추가
+X07841,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07841,2,자신의 속성소울을 영구히 유지비(무소울)로 교체,activated,유소울 보유,∅,self,convert_soul,from=자신속성 유소울;to=무소울(유지비);count=1,permanent,medium,재검수 수정
+X07841,3,영구히 자신의 공체+1,activated,유소울 보유,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X07841,4,아군 핸드카드1을 소각하고,activated,∅,∅,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,재검수 수정
+X07841,5,0~ 3 레벨(지형포함): 아이템 미장착 아군 필드 유닛1에게 바실리스크눈 아이템 장착,activated,소각 카드 레벨 0~3; 대상 유닛 아이템 미장착,∅,ally_field_unit_1,equip_card,card=바실리스크눈,instant,medium,소각 카드 레벨 조건.
+X07841,6,4~ 5 레벨: 아군 필드 다음 위치에 샌드피오 유닛 소환,activated,소각 카드 레벨 4~5,∅,next_ally_field_unit,create_card,card=샌드피오;type=unit,instant,medium,다음 위치 소환.
+X07841,7,6레벨 이상: 아군 필드 다음 위치에 추방결정 마법 소환,activated,소각 카드 레벨 ≥6,∅,next_ally_field_unit,create_card,card=추방결정;type=magic,instant,medium,다음 위치 소환.
+X07843,1,적 유닛과 자신의 DP수치 차이만큼 추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(상대 DP-자신 DP));filter=피해량 가산,this_attack,medium,재검수 수정
+X07843,2,홀리아머C → 홀리아머B : DP+1,passive,상성카드=홀리아머C,,self,modify_stats,dp=+1,while_on_field,medium,재검수 추가
+X07843,3,홀리아머C → 홀리아머B : DP+1,passive,상성카드=홀리아머C,,self,modify_coin,hp_coin=-4,while_on_field,medium,재검수 추가
+X07843,4,홀리아머C → 홀리아머B : DP+1,passive,상성유닛=홀리아머C인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07843,5,홀리아머C → 홀리아머B : DP+1,passive,상성유닛=홀리아머C인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=-4,while_on_field,medium,재검수 추가
+X07845,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,medium,∅
+X07845,2,자신의 속성소울을 영구히 유지비(무소울)로 교체,activated,유소울 보유,∅,self,convert_soul,from=자신속성 유소울;to=무소울(유지비);count=1,permanent,medium,재검수 수정
+X07845,3,영구히 자신의 공체+1,activated,유소울 보유,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X07845,4,아군 핸드카드1을 소각하고,activated,∅,∅,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,재검수 수정
+X07845,5,0~ 3 레벨(지형포함): 아이템 미장착 아군 필드 유닛1에게 글래스소드 아이템 장착,activated,소각 카드 레벨 0~3; 대상 유닛 아이템 미장착,∅,ally_field_unit_1,equip_card,card=글래스소드,instant,medium,소각 카드 레벨 조건.
+X07845,6,4~ 5 레벨: 아군 필드 다음 위치에 트윙클디펜더 유닛 소환,activated,소각 카드 레벨 4~5,∅,next_ally_field_unit,create_card,card=트윙클디펜더;type=unit,instant,medium,다음 위치 소환.
+X07845,7,6레벨 이상: 아군 필드 다음 위치에 소울블렛 마법 소환,activated,소각 카드 레벨 ≥6,∅,next_ally_field_unit,create_card,card=소울블렛;type=magic,instant,medium,다음 위치 소환.
+X07847,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(동일 능력 아군 필드 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X07847,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X07847,3,해당 유닛은 필드 소환시 코인증여상태가 4턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=코인증여,n_turns:4,high,∅
+X07847,4,유닛의 코인 수가 2개 증가된다,passive,∅,∅,self,modify_coin,coin=+2,n_turns:4,high,코인증여 상태 효과.
+X07855,1,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=하급에카마엘,n_turns:1,medium,지속기간 별도 표기 없음. 사용자 기본 지속기간 규칙 적용.
+X07855,2,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,",passive,아군 백필드 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X07855,3,짝수일 경우 HP+1,passive,아군 백필드 에카마엘 지형 수 짝수,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X07855,4,해당 유닛의 종족과 소속을 아군 핸드 유닛1과 동일하게 영구히 변경한다,activated,∅,∅,self,change_affiliation,race=아군 핸드 유닛1의 종족;affiliation=아군 핸드 유닛1의 소속,permanent,medium,재검수 수정
+X07855,5,아군 필드 빈공간이 2 이상이면 자신을 제외한 아군 필드 유닛 전체에게 레벨에 따른 특정상태를 1턴간 부여한다,activated,아군 필드 빈공간 ≥2,∅,all_allies,apply_status,status=레벨별 상태,n_turns:1,medium,재검수 수정
+X07855,6,홀수레벨: 하급 강화,activated,아군 필드 빈공간 ≥2; 대상 레벨 홀수,∅,all_allies,apply_status,status=하급강화,n_turns:1,medium,재검수 수정
+X07855,7,짝수레벨: 하급 생명회복,activated,아군 필드 빈공간 ≥2; 대상 레벨 짝수,∅,all_allies,apply_status,status=하급생명회복,n_turns:1,medium,재검수 수정
+X07857,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,재검수 수정
+X07857,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07857,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07857,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07857,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07857,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07857,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07859,1,DP+1만큼 HP 증가,on_attack,AP ≥ 1; DP > 0,∅,self,modify_stats,hp=+(DP+1),this_attack,medium,탈피공격.
+X07859,2,DP=0,on_attack,AP ≥ 1; DP > 0,∅,self,set_stats,dp=0,this_attack,medium,탈피공격.
+X07859,3,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07859,4,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,유소울/무소울 보유 없음;애트로피 상태 없음,∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07859,5,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07859,6,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07859,7,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07859,8,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07861,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력.
+X07861,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07861,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07861,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07861,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07861,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07861,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07862,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격.
+X07862,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07862,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07862,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07862,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07862,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07862,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07864,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07864,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07864,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07864,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07864,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07864,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07864,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07865,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,∅,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
+X07865,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07865,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07865,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07865,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07865,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07865,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07867,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(자신의 코인 수-상대의 코인 수));filter=피해량 가산,this_attack,high,재검수 수정
+X07867,2,비전이터 기술부여,activated,∅,∅,self,grant_skill,skill=비전이터,n_turns:1,high,재검수 수정
+X07867,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",∅,last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,재검수 수정
+X07867,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,∅,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07867,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
+X07867,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
+X07867,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
+X07870,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,modify_stats,ap=-1,this_attack,medium,연속공격.
+X07870,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=AP×2,this_attack,medium,감소 후 AP의 2배.
+X07870,3,"자신 파괴시, 자신을 파괴한 적 유닛을 제외한 자신 레벨 이상인 적군 필드유닛 전체 AP=0",on_destroy,대상 적 유닛 레벨 ≥ 자신 레벨; 자신을 파괴한 적 제외,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,매력발산. 파괴한 적 유닛은 대상에서 제외.
+X07870,4,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07870,5,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07870,6,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07870,7,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07870,8,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07870,9,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07877,1,AP1 이상으로 공격시 모든 필드 빈공간만큼 적군 다음 위치부터의 유닛 DP감소,on_attack,AP ≥ 1,∅,all_enemies,modify_stats,dp=-(전체 필드 빈공간 수);filter=다음 위치부터,n_turns:1,medium,재검수 수정
+X07884,1,자신 레벨이 적 보다 높을 경우 해당 레벨 차이만큼 데미지를 감소시킨다,on_defend,자신 레벨 > 공격한 적 유닛 레벨,∅,self,reduce_damage_taken,자신 레벨-적 레벨,this_attack,medium,재검수 수정
+X07887,1,방어시 적군 유닛 코인 수로 적 전투 유닛 제외 적 전체 데미지를 입힌다,on_defend,적 전투 유닛을 제외한 적 필드 유닛,∅,all_enemies,deal_damage,damage=적 전투 유닛의 코인 수,instant,medium,재검수 수정
+X07899,1,적군 유닛의 AP가 자신 방/체 합 1/2 이하일경우에는 데미지를 입지 않는다,on_defend,공격한 적 유닛 AP ≤ (자신 DP+HP)/2,∅,self,reduce_damage_taken,all,this_attack,medium,재검수 수정
+X07902,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,재검수 수정
+X07915,1,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,medium,석화공격.
+X07915,2,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=+1,n_turns:1,medium,석화공격.
+X07915,3,아군 핸드 카드 1을 파괴하고,activated,∅,∅,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,재검수 수정
+X07915,4,섀도우오라 보유 유닛과 같은 속성의 특정 유닛을 다음 위치에 소환한다,activated,핸드 카드 1 파괴 후,∅,next_ally_field_unit,create_card,card=브루털페이스;type=unit;attribute=섀도우오라 보유 유닛 속성,instant,medium,원문에서 특정 유닛으로 지칭.
+X07916,1,상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1,∅,self,modify_stats,"hp=+(상대에게 준 HP 피해/2, 올림)",this_attack,medium,흡혈공격.
+X07916,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급중독,n_turns:4,high,∅
+X07916,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,∅,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.
+X07916,4,플레임뱀프 -> 암살자A : HP+1,passive,상성카드=플레임뱀프,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07916,5,플레임뱀프 -> 암살자A : HP+1,passive,상성유닛=플레임뱀프인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
