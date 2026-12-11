@@ -884,8 +884,7 @@ X00375,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 대지�
 X00375,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 대지유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,대지 유소울=3,while_on_field,medium,속성 유소울 생성
 X00376,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 빛유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
 X00376,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 빛유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,빛 유소울=3,while_on_field,medium,속성 유소울 생성
-X00377,1,"에카마엘과 관련하여 특별한 효과를 발휘합니다. (에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1)",on_summon,대상=필드에 올라오는 아군 에카마엘 유닛; 에카마엘 지형 수 홀수,,all_allies,modify_stats,ap=+1,while_on_field,high,사용자 확정 12-12: 에카마엘 유닛이 필드에 올라오면 추가 능력치(지배의균열)
-X00377,2,"에카마엘과 관련하여 특별한 효과를 발휘합니다. (에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1)",on_summon,대상=필드에 올라오는 아군 에카마엘 유닛; 에카마엘 지형 수 짝수,,all_allies,modify_stats,hp=+1,while_on_field,high,사용자 확정 12-12: 에카마엘 유닛이 필드에 올라오면 추가 능력치(지배의균열)
+X00377,1,에카마엘과 관련하여 특별한 효과를 발휘합니다.,other,,,game,none,,instant,high,사용자 확정 12-12: 에카마엘 특성이 붙은 일반 지형. 능력치 효과는 지형이 아니라 에카마엘 유닛(에카마엘 상태 규칙)이 가진다
 X00378,1,상성카드 : 아라베스크혼,passive,,,equipped_unit,none,,instant,high,안내 또는 효과 설명
 X00378,2,"상성효과 : DP+1, +10%",passive,상성카드=아라베스크혼,,self,modify_stats,dp=+1,while_on_field,medium,상성 조건부
 X00378,3,"상성효과 : DP+1, +10%",passive,상성카드=아라베스크혼,,equipped_unit,modify_coin,coin_rate=+10%,while_on_field,low,증가율 적용 기준 불명
