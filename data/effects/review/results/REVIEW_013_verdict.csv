@@ -1,0 +1,65 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X01711,FIX,c3→r3+r4+r5; c4→r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01715,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01717,FIX,c3→r3; c4→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01720,OK,c2→r3,,
+X01722,OK,c3→r3; c4→r4,,
+X01723,FIX,c2→r4+r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01732,OK,c2→r3,,
+X01737,OK,c2→r3,,
+X01742,FIX,c3→r4; c4→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01752,FIX,c3→r4; c4→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01772,ASK,c2→r5,,효과문은 '기술간파공격기술부여'라고 하나 능력_규칙설명은 '기술간파'로 정의하고 있음. grant_skill의 실제 기술명이 어느 쪽인지 원문만으로 확정할 수 없음.
+X01775,OK,c2→r3,,
+X01778,OK,c2→r3,,
+X01781,FIX,c2→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01782,OK,c2→r3,,
+X01794,OK,c3→r3; c4→r4,,
+X01802,OK,c2→r4; c3→r5; c4→r6,,
+X01803,OK,c2→r5; c3→r6; c4→r7,,
+X01805,OK,c2→r3,,
+X01807,OK,c2→r3,,
+X01822,FIX,c3→r5+r6; c4→r7,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01830,OK,c2→r3,,
+X01844,OK,c2→r4,,
+X01864,FIX,c2→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01870,FIX,c2→r4; c3→r5; c4→r7,TARGET;COND;VALUE,"r2: 아이템 코인확률의 target은 장착 유닛(equipped_unit)이어야 함. r6: 원문 '+10%'인데 value가 조건 문자열로 오기됐고, '하쉬롯트N' 상성 및 재생의창 장착 조건도 condition에 빠짐; target도 equipped_unit으로 수정."
+X01872,ASK,c2→r3; c3→r4; c4→r5,,효과문은 '순환능력부여'라고 하나 능력_규칙설명은 '순화능력'으로 시작함. 서로 다른 기술인지 표기 오류인지 원문만으로 확정할 수 없음.
+X01885,OK,c3→r3; c4→r4,,
+X01886,FIX,c2→r5; c3→r6; c4→r8,TARGET;COND;VALUE,"r7: 원문 '+10%'인데 value가 조건 문자열로 오기됐고, '블레이드호크N' 상성 및 황금새장 장착 조건도 condition에 빠짐; target도 equipped_unit으로 수정."
+X01906,OK,c2→r4,,
+X01908,FIX,c2→r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01910,OK,c3→r4; c4→r5,,
+X01912,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01914,OK,c2→r4,,
+X01919,FIX,c3→r5; c4→r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01923,OK,c2→r3; c3→r4; c4→r5,,
+X01926,OK,c2→r4+r5,,
+X01935,FIX,c3→r3; c4→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01939,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01941,FIX,c2→r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01953,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01956,OK,c3→r4; c4→r5,,
+X01959,OK,c3→r4; c4→r5,,
+X01967,FIX,c3→r4; c4→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X01968,OK,c2→r5,,
+X01975,OK,c3→r2; c4→r3,,
+X01984,OK,c2→r3,,
+X01994,OK,c2→r4,,
+X02007,FIX,c2→r4+r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02028,OK,c2→r3,,
+X02029,OK,c2→r3; c3→r4,,
+X02043,FIX,c2→r4; c3→r5+r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02052,OK,c2→r3; c3→r4,,
+X02055,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02079,FIX,c2→r4,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02080,OK,c2→안내,,
+X02081,OK,c2→안내,,
+X02082,OK,c2→안내,,
+X02089,FIX,c2→r5+r6,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02090,OK,c2→안내,,
+X02099,OK,c2→r4+r5,,
+X02137,FIX,c2→안내,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02154,OK,c2→안내,,
+X02240,FIX,c2→안내,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
+X02241,FIX,c2→안내,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
