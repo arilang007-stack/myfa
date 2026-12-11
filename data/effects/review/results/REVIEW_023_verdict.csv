@@ -48,7 +48,7 @@ X06255,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE;OTHER,"숲속성 조건 누락, 
 X06258,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE;OTHER,"value 형식, 조건은 condition 칼럼으로"
 X06263,FIX,c1→r1; c2→r2,VALUE;OTHER,source_span 오류
 X06264,FIX,c1→r1; c2→r2,SPLIT;VALUE;OTHER,"증가와 소환이 한 효과, other 행 삭제"
-X06267,ASK,c1→r1; c2→r2; c3→r3,,"마법 발동레벨 4 이상일 때 ""데미지수치 1 증가(최대6)""가 이번 공격 피해를 늘리는지, 소각장에서 삭제되는 카드의 이후 피해 수치를 늘리는지 불분명"
+X06267,FIX,c1→r1; c2→r2; c3→r3,VALUE,사용자 확정(12-11): 데미지 +1은 이번에 주는 데미지에 적용(최대 6)
 X06269,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE;OTHER,소환 유닛 소울·속성 변경은 other 아님
 X06271,FIX,c1→r1; c2→r2; c3→r3; c4→r4,OTHER;VALUE;TARGET,"source_span 오류, 지형 파괴 대상"
 X06279,FIX,c1→r1; c2→r2,VALUE;OTHER,"기술 이름에 괄호, source_span 오류"

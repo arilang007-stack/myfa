@@ -160,3 +160,6 @@ X06289,3,"아군 소각장에 ""소울플레이팅""이 3이상 존재하면 아
 X06297,1,아군 필드 유닛 중 자신의 이름수와 레벨이 일치하는 유닛 전체의 AP와 HP를 2배로 증가시킨,activated,자신의 이름 글자 수=자신의 레벨인 유닛,∅,all_allies,modify_stats,ap=×2;hp=×2;filter=자신의 이름 글자 수=자신의 레벨,n_turns:1,high,재검수 수정
 X06297,2,"아군 필드 AP/HP가 증가된 유닛 수+1만큼 적 필드 유닛 1,2에게 HP 데미지를 준다",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=AP/HP 증가된 아군 유닛 수+1;type=HP,instant,high,재검수 수정
 X06297,3,"아군 필드 AP/HP가 증가된 유닛 수+1만큼 적 필드 유닛 1,2에게 HP 데미지를 준다",activated,,∅,enemy_field_unit_2,deal_damage,damage=AP/HP 증가된 아군 유닛 수+1;type=HP,instant,high,재검수 추가
+X06267,1,적 필드 유닛 전체에게 아군 백필드 에카마엘지형수(최대5)만큼 각각 방체 단계별 데미지를 주고,activated,아군 백필드 에카마엘 지형≥1,,all_enemies,deal_damage,damage=아군 백필드 에카마엘 지형 수;max=5;method=방체 단계별,instant,high,재검수 수정
+X06267,2,"마법 발동레벨이 4이상이면 아군 소각장 ""디멘션트리거"" 1 삭제후",activated,마법 발동 레벨≥4,,ally_discard_pile,destroy,card=디멘션트리거;count=1,instant,high,재검수 수정
+X06267,3,데미지수치를 1 증가시킨다.(최대6),activated,마법 발동 레벨≥4;소각장 디멘션트리거 제거,,all_enemies,deal_damage,damage=이번 데미지 수치+1;max=6;method=방체 단계별,instant,high,사용자확정1211: 이번에 주는 데미지 +1
