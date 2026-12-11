@@ -38,3 +38,5 @@ X08620,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지
 X06601,1,아군 핸드/필드 유닛중 비술로 소속 유닛이 가장 많으면 적 백필드 용암폭포 이름인 지형1과,activated,아군 핸드/필드 비술로 소속 유닛 수가 가장 많음,,enemy_backfield_terrain,destroy,filter=이름에 용암폭포 포함;count=1,instant,high,재검수 수정
 X06601,2,"아군 소각장 ""미노망치병"" 1을 제거하고",activated,아군 핸드/필드 비술로 소속 유닛 수가 가장 많음,,ally_discard_pile,destroy,card=미노망치병;count=1,instant,high,재검수 수정
 X06601,3,제거한 카드 수 합만큼의 적 필드 카드를 소멸시킨다,activated,아군 핸드/필드 비술로 소속 유닛 수가 가장 많음,,all_enemies,destroy,count=제거한 카드 수 합(지형+미노망치병);scope=적 필드 카드,instant,high,재검수 수정
+X02764,1,3LP만으로 백필드에 소환할 수 있고,activated,백필드에 소환시,,ally_backfield_terrain,summon_rule,destination=백필드;cost=3LP,instant,high,재검수 확인
+X02764,2,2무소울을 얻을 수 있는 특수지형입니다,turn_start,이 지형이 아군 백필드에 있음,,own_player,generate_soul,type=무소울;count=2,while_on_field,high,사용자확정1211: 매턴 생성; 지형 소환소울이 없어 올린 턴부터 생성
