@@ -3923,3 +3923,5 @@ REVIEW_004 완료 / ID 83 / OK 61, FIX 20, ASK 2 / 검사: 스크립트 못 돌�
 REVIEW_005 완료 / ID 84 / OK 40, FIX 42, ASK 2 / 검사: 스크립트 못 돌림(원격 GitHub 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 84개 대조·중복 없음·판정 5열·FIX ID와 수정 파일 ID 일치·12열·effect_no 연속·허용 enum 및 CSV 인용 확인) / 불확실: X00708, X00722
 
 REVIEW_006 완료 / ID 80 / OK 38, FIX 40, ASK 2 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 80개·중복 없음·판정 5열·FIX ID와 수정 파일 ID 일치·12열·허용 enum·effect_no 연속성·CSV 인용 확인) / 불확실: X00843 아군·적군 필드 동시 소환의 target 표현, X00903 아군 핸드 빈 공간 대상 enum
+
+REVIEW_007 완료 / ID 76 / OK 24, FIX 49, ASK 3 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 대조·중복 없음·판정 5열·FIX ID와 수정 파일 ID 일치·12열·허용 enum·effect_no 연속성·CSV 인용 확인) / 불확실: X00934 레벨과 유지턴 차이의 절댓값 여부, X00945 핸드 카드 합의 소각 전후 기준, X00946 얼화상태와 업화상태 표기 불일치
