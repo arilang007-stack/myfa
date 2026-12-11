@@ -1,0 +1,59 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X05863,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;COND,"value 형식, 기술 보유 조건"
+X05886,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;COND,value 형식
+X05898,FIX,c1→r1; c2→r2,TARGET;VALUE;SPLIT,"slot_card는 인첸트 전용, 2·4번 슬롯 분리, 소울 생성 value"
+X05900,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE,value 형식
+X05902,FIX,c1→r1; c2→r2; c3→r3,VALUE,"소각장 삭제는 destroy, 소환은 create_card"
+X05975,FIX,c1→r1; c2→r2,VALUE;COND,"value 형식, 약점부여 이미 있는 유닛은 상태 대신 감소"
+X05987,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;TARGET;OTHER,"유소울 증가는 modify_level 아님, source_span 오류"
+X05989,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;VALUE;OTHER,"위축·중급중독 한 행에 둘, source_span 오류"
+X05994,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식
+X05996,FIX,c1→r1; c2→r2,VALUE;OTHER,"value 형식, 야수 능력 행 source_span 오류"
+X06024,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06062,FIX,c1→r1,TARGET;COND;VALUE,"""HP 7이하·아이템 장착 아티팩트 유닛 1""은 슬롯 번호가 아님"
+X06077,FIX,c1→r1; c2→r2,VALUE;COND,value 형식
+X06095,FIX,c1→r1; c2→r2,COND;VALUE;OTHER,"연합국 소속 조건 누락, source_span 오류"
+X06099,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;OTHER,"value 형식, source_span 오류"
+X06132,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;OTHER,"value 형식, source_span 오류"
+X06145,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER,"value 형식, source_span 오류"
+X06147,FIX,c1→r1; c2→r2,COND;VALUE;OTHER,value 형식
+X06153,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER,"value 형식, source_span 오류"
+X06159,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER;COND,"value 형식, source_span 오류, 비스트 조건"
+X06163,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER;COND,"source_span 오류, value 형식"
+X06166,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;OTHER;COND,"source_span 오류, 모래지옥 조건"
+X06169,FIX,c1→r1; c2→r2,VALUE;OTHER,source_span 오류
+X06171,FIX,c1→r1; c2→r2,VALUE;OTHER,source_span 오류
+X06174,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,VALUE;OTHER,"source_span 오류, value 형식"
+X06177,FIX,c1→r1; c2→r2,VALUE;OTHER;COND,"source_span 오류, 레벨 비교 조건"
+X06179,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;OTHER,source_span 오류
+X06181,FIX,c1→r1; c2→r2,TARGET;VALUE;OTHER,"""최고 HP 유닛 1""은 슬롯 번호 아님, source_span 오류"
+X06189,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;OTHER,"source_span 오류, 최고 HP 유닛 대상"
+X06190,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06191,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06192,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06193,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06194,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06195,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06196,FIX,c1→r1; c2→r2,VALUE;OTHER,"source_span 오류, value 형식"
+X06199,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;VALUE;OTHER,"slot_card 오류, value 형식, source_span 오류, 스피릿 유닛 핸드/필드 분리"
+X06206,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER,"value 형식, source_span 오류"
+X06217,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER;TARGET,"value 형식, 소속 조건, source_span 오류"
+X06224,FIX,c1→r1; c2→r2,VALUE;OTHER;TARGET,"value 형식, source_span 오류"
+X06233,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;OTHER;SPLIT,"slot_card는 인첸트 전용, 핸드 카드 1,2를 한 행으로"
+X06234,FIX,c1→r1; c2→r2,VALUE;OTHER,"value 형식, source_span 오류"
+X06244,FIX,c1→r1; c2→r2,VALUE;OTHER,"value 형식, source_span 오류"
+X06250,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE;OTHER,"중복 행 삭제, source_span 오류, 곤륜 지형 대상"
+X06251,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;OTHER,"기호 부여는 set_symbol, 장착은 equip_card"
+X06255,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE;OTHER,"숲속성 조건 누락, source_span 오류"
+X06258,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE;OTHER,"value 형식, 조건은 condition 칼럼으로"
+X06263,FIX,c1→r1; c2→r2,VALUE;OTHER,source_span 오류
+X06264,FIX,c1→r1; c2→r2,SPLIT;VALUE;OTHER,"증가와 소환이 한 효과, other 행 삭제"
+X06267,ASK,c1→r1; c2→r2; c3→r3,,"마법 발동레벨 4 이상일 때 ""데미지수치 1 증가(최대6)""가 이번 공격 피해를 늘리는지, 소각장에서 삭제되는 카드의 이후 피해 수치를 늘리는지 불분명"
+X06269,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE;OTHER,소환 유닛 소울·속성 변경은 other 아님
+X06271,FIX,c1→r1; c2→r2; c3→r3; c4→r4,OTHER;VALUE;TARGET,"source_span 오류, 지형 파괴 대상"
+X06279,FIX,c1→r1; c2→r2,VALUE;OTHER,"기술 이름에 괄호, source_span 오류"
+X06283,OK,c1→r1,,
+X06285,FIX,c1→r1; c2→r2,COND;VALUE;OTHER,"턴 구분 조건은 condition, 일루젼 종족 조건"
+X06287,FIX,c1→r1; c2→r2,COND;OTHER,"""자신 제외 마법이 있으면 발동 안함"" 조건 누락"
+X06289,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER;COND,"value 형식, 조건 누락"
+X06297,FIX,c1→r1; c2→r2,COND;SPLIT;OTHER,"이름수=레벨 조건, 적 유닛 1,2 분리"
