@@ -3962,3 +3962,4 @@ X02764 소원의달: 사용자 확정(12-11) 매턴 무소울 2 (turn_start) →
 병합 완료: effects_master.csv 25,930줄, check_order 전체 통과 (tools/merge_review.py)
 파괴/소멸=소각장 이동 규칙 USER_CONFIRMED_RULES.md에 기록(12-11)
 P2 주문서 생성: REVIEW_037~166 (130개, ID 4,761개) tools/gen_review_p2.py. Claude가 직접 검수 예정(12-11 사용자 결정)
+REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2 시작)

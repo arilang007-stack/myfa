@@ -1,0 +1,49 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00103,1,3LP와 1무소울을 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,3LP+1무소울,ally_backfield_terrain,summon_rule,destination=백필드,instant,medium,재검수 수정
+X00103,2,2속성소울(2유소울+2무소울)을 얻을 수 있는 특수지형입니다.,passive,∅,∅,own_player,generate_soul,유소울2;무소울2,while_on_field,high,재검수 수정
+X02759,1,▶ 1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,destination=백필드,instant,high,∅
+X02759,2,1무소울+2유소울(물1+빛1)을 얻을 수 있는 듀얼지형입니다,passive,∅,∅,own_player,generate_soul,무소울1;물유소울1;빛유소울1,while_on_field,medium,재검수 수정
+X02788,1,소울 코스트마다 암흑 유소울 1을 소각하고,on_soul_cost,∅,∅,own_player,remove_soul,type=암흑유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02788,2,"아군 암흑 유닛 1, 2, 3 체력 -코인이 각각 하나씩 감소된다",on_soul_cost,아군 암흑속성 유닛 1,∅,ally_field_unit_1,modify_coin,hp_coin=-1,n_turns:1,low,재검수 수정
+X02788,3,"아군 암흑 유닛 1, 2, 3 체력 -코인이 각각 하나씩 감소된다",on_soul_cost,아군 암흑속성 유닛 2,∅,ally_field_unit_2,modify_coin,hp_coin=-1,n_turns:1,low,재검수 수정
+X02788,4,"아군 암흑 유닛 1, 2, 3 체력 -코인이 각각 하나씩 감소된다",on_soul_cost,아군 암흑속성 유닛 3,∅,ally_field_unit_3,modify_coin,hp_coin=-1,n_turns:1,low,재검수 수정
+X02793,1,소울 코스트마다 대지 유소울 1을 소각하고,on_soul_cost,∅,∅,own_player,remove_soul,type=대지유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02793,2,아군 대지 유닛 1의 코인수는 1증가,on_soul_cost,아군 대지속성 유닛 1,∅,ally_field_unit_1,modify_coin,coin_count=+1,n_turns:1,medium,재검수 수정
+X02794,1,소울 코스트마다 빛 유소울 1을 소각하고,on_soul_cost,∅,∅,own_player,remove_soul,type=빛유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02794,2,"아군 빛속성 유닛 1, 2, 3 코인율+10%",on_soul_cost,아군 빛속성 유닛 1,∅,ally_field_unit_1,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02794,3,"아군 빛속성 유닛 1, 2, 3 코인율+10%",on_soul_cost,아군 빛속성 유닛 2,∅,ally_field_unit_2,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02794,4,"아군 빛속성 유닛 1, 2, 3 코인율+10%",on_soul_cost,아군 빛속성 유닛 3,∅,ally_field_unit_3,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02811,1,아군핸드 암흑속성 유닛 1과 종족이 동일한 아군필드 암흑유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 암흑속성 유닛 1과 종족이 같은 아군 필드 암흑속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02811,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02811,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02812,1,아군핸드 불속성 유닛 1과 종족이 동일한 아군필드 불유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 불속성 유닛 1과 종족이 같은 아군 필드 불속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02812,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02812,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02813,1,아군핸드 물속성 유닛 1과 종족이 동일한 아군필드 물유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 물속성 유닛 1과 종족이 같은 아군 필드 물속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02813,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02813,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02814,1,아군핸드 숲속성 유닛 1과 종족이 동일한 아군필드 숲유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 숲속성 유닛 1과 종족이 같은 아군 필드 숲속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02814,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02814,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02815,1,아군핸드 금속속성 유닛 1과 소속이 동일한 아군필드 금속유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 금속속성 유닛 1과 소속이 같은 아군 필드 금속속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02815,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02815,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02816,1,아군핸드 대지속성 유닛 1과 종족이 동일한 아군필드 대지유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 대지속성 유닛 1과 종족이 같은 아군 필드 대지속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02816,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02816,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02817,1,아군핸드 빛속성 유닛 1과 소속이 동일한 아군필드 빛유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 빛속성 유닛 1과 소속이 같은 아군 필드 빛속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X02817,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
+X02817,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02825,1,소울코스트시 암흑유소울 1 소각,on_soul_cost,∅,∅,own_player,remove_soul,type=암흑유소울;count=1,instant,high,매직랜드: 백필드 첫번째 매직랜드만 발동하며 중첩 적용되지 않음
+X02825,2,아군 암흑유닛 1의 공격-코인 1감소,on_attack,아군 암흑유닛 1; 대상 코인수치≠1,∅,ally_field_unit_1,modify_coin,ap_coin=-1,n_turns:1,low,재검수 수정
+X02825,3,유닛의 효과대상 코인수치가 1이면 코인 1 추가감소,on_attack,아군 암흑유닛 1; 대상 코인수치=1,∅,ally_field_unit_1,modify_coin,ap_coin=-2,n_turns:1,medium,재검수 추가
+X02825,4,"아군 암흑유닛 1,2의 체력-코인 1 감소",on_defend,아군 암흑유닛 1; 대상 코인수치≠1,∅,ally_field_unit_1,modify_coin,hp_coin=-1,n_turns:1,low,재검수 수정
+X02825,5,유닛의 효과대상 코인수치가 1이면 코인 1 추가감소,on_defend,아군 암흑유닛 1; 대상 코인수치=1,∅,ally_field_unit_1,modify_coin,hp_coin=-2,n_turns:1,medium,재검수 추가
+X02825,6,"아군 암흑유닛 1,2의 체력-코인 1 감소",on_defend,아군 암흑유닛 2; 대상 코인수치≠1,∅,ally_field_unit_2,modify_coin,hp_coin=-1,n_turns:1,low,재검수 수정
+X02825,7,유닛의 효과대상 코인수치가 1이면 코인 1 추가감소,on_defend,아군 암흑유닛 2; 대상 코인수치=1,∅,ally_field_unit_2,modify_coin,hp_coin=-2,n_turns:1,medium,재검수 추가
+X02825,8,"아군 백필드 지형 7이상,남은 LP1 이상이면 LP-1후",on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,∅,own_player,modify_lp,lp=-1,instant,high,발동 후 일반지형 전환 조건
+X02825,9,생성 무소울 1인 일반지형으로 변경,on_soul_cost,아군 백필드 지형 7 이상; 남은 LP ≥ 1,∅,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
+X02831,1,"아군 필드 빛속성 유닛 1,2,3의 코인율 +10%",on_soul_cost,아군 빛속성 유닛 1; +코인 보유,∅,ally_field_unit_1,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02831,2,"아군 필드 빛속성 유닛 1,2,3의 코인율 +10%",on_soul_cost,아군 빛속성 유닛 2; +코인 보유,∅,ally_field_unit_2,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02831,3,"아군 필드 빛속성 유닛 1,2,3의 코인율 +10%",on_soul_cost,아군 빛속성 유닛 3; +코인 보유,∅,ally_field_unit_3,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X02831,4,대상 유닛이 -코인만 보유한 경우 코인율 -10%.,on_soul_cost,"아군 빛속성 유닛 1,2,3 중 -코인만 보유한 유닛",∅,all_allies,modify_coin,coin_rate=-10%,n_turns:1,medium,재검수 수정
