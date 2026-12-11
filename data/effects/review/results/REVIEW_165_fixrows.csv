@@ -1,0 +1,120 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09330,1,공격시 방어기술이 존재하는 적 필드 유닛의 방어기술을 영구히 제거,on_attack,대상에게 방어기술 존재,∅,all_enemies,remove_ability,ability=방어기술;filter=방어기술이 존재하는 적 필드 유닛,permanent,high,재검수 수정
+X09330,2,제거 수만큼 자신의 공체를 증가시킨 뒤 공격한다,on_attack,∅,∅,self,modify_stats,ap=+(제거한 방어기술 수);hp=+(제거한 방어기술 수),this_attack,medium,재검수 수정
+X09330,3,자신 파괴시 적 필드 방어기술이 없는 유닛 전체 수만큼 자신제외 아군 필드 유닛 전체 HP 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,hp=+(적 필드 방어기술 없는 유닛 수);filter=자신 제외 아군 필드 유닛 전체,n_turns:1,medium,재검수 수정
+X09330,4,아군필드 유닛1의 AP를 1증가시킨다,activated,섀도우펌핑(냉철한지휘) ○,∅,ally_field_unit_1,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X09330,5,아군필드 유닛1의 AP를 4증가시킨다,activated,섀도우펌핑(냉철한보급) ○○○,∅,ally_field_unit_1,modify_stats,ap=+4,n_turns:1,high,재검수 수정
+X09331,1,해당 카드 아이템을 자신에게 복사 장착시킨 후 공격한다.,on_attack,아군 핸드 또는 소각장에 지정 바이스 아이템 존재,∅,self,equip_card,item=바이스캐논/바이스스피어/바이스플뤼겔/바이스베리어 중 아군 핸드·소각장에 존재하는 카드를 복사 장착,instant,medium,재검수 수정
+X09331,2,자신 파괴시 자신에게 바이스캐논/바이스스피어/바이스플뤼겔/바이스베리어 아이템 중 1종이 장착되어 있으면,on_destroy,"자신 파괴시, 자신에게 바이스 시리즈 아이템 중 1종 장착",∅,ally_hand_card_one,transform_card,card=바이스(원본);filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09331,3,아군 핸드 카드 1을 카드 레벨에 따른 바이스 유닛 카드로 변경한다,activated,섀도우(바이스콜) ○○,∅,ally_hand_card_one,transform_card,"card=카드 레벨별 바이스 유닛(1레벨 바이스캐논, 2레벨 바이스스피어, 3레벨 바이스플뤼겔, 4레벨 바이스베리어);filter=아군 핸드 카드 1",instant,medium,재검수 수정
+X09331,4,자신이 장착한 바이스시리즈를 파괴하고,activated,섀도우(바이스드레인) ○,∅,equipped_unit,destroy,filter=장착한 바이스 시리즈 아이템,instant,high,재검수 수정
+X09331,5,해당 바이스 시리즈 아이템의 레벨 절반(올림)만큼 레벨을,activated,섀도우(바이스드레인) ○,∅,self,modify_level,level=+(장착 아이템 레벨÷2 올림),permanent,medium,재검수 수정
+X09331,6,공체 절반(올림)만큼 자신의 공체를 각각 영구히 증가시킨다,activated,섀도우(바이스드레인) ○,∅,self,modify_stats,ap=+(장착 아이템 AP÷2 올림);hp=+(장착 아이템 HP÷2 올림),permanent,medium,재검수 수정
+X09332,1,상대에게 방체 단계별 데미지를 준다.,on_attack,AP 1 이상 공격,∅,opponent,pierce_dp,방체 단계별 피해,this_attack,high,재검수 수정
+X09332,2,자신 파괴시 아군 핸드 빈공간에 아이템인 자기자신을 소환한다,on_destroy,자신 파괴시,∅,ally_empty_slot,create_card,card=자기 자신(아이템 형태);count=1;card_stats=ap=+3;dp=0;hp=+1;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09332,3,장착시 아군 핸드/필드에 바이스 유닛이 존재하지 않으면 아군 소각장 바이스 유닛 1을 삭제,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,ally_discard_pile,destroy,card=아군 소각장 바이스 유닛 1;filter=삭제,instant,medium,재검수 수정
+X09332,4,장착 유닛을 삭제한 바이스 유닛으로 변경시킨다,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,equipped_unit,transform_card,card=삭제한 바이스 유닛;filter=장착 유닛을 변경,instant,medium,재검수 수정
+X09333,1,"AP 1 이상 공격시, 상대의 DP를 무시하고 HP를 직접 공격한다",on_attack,AP 1 이상 공격,∅,opponent,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,재검수 수정
+X09333,2,자신 파괴시 아군 핸드 빈공간에 아이템인 자기자신을 소환한다,on_destroy,자신 파괴시,∅,ally_empty_slot,create_card,card=자기 자신(아이템 형태);count=1;card_stats=ap=+5;dp=0;hp=+0;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09333,3,장착시 아군 핸드/필드에 바이스 유닛이 존재하지 않으면 아군 소각장 바이스 유닛 1을 삭제,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,ally_discard_pile,destroy,card=아군 소각장 바이스 유닛 1;filter=삭제,instant,medium,재검수 수정
+X09333,4,장착 유닛을 삭제한 바이스 유닛으로 변경시킨다,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,equipped_unit,transform_card,card=삭제한 바이스 유닛;filter=장착 유닛을 변경,instant,medium,재검수 수정
+X09334,1,"AP 1 이상 공격시, 상대 HP에 1 데미지 이상을 주면 반격받지 않는다",on_attack,"AP 1 이상 공격, 상대 HP에 1 이상 피해",∅,self,no_counterattack,반격받지 않음,this_attack,medium,재검수 수정
+X09334,2,자신 파괴시 아군 핸드 빈공간에 아이템인 자기자신을 소환한다,on_destroy,자신 파괴시,∅,ally_empty_slot,create_card,card=자기 자신(아이템 형태);count=1;card_stats=?;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09334,3,장착시 아군 핸드/필드에 바이스 유닛이 존재하지 않으면 아군 소각장 바이스 유닛 1을 삭제,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,ally_discard_pile,destroy,card=아군 소각장 바이스 유닛 1;filter=삭제,instant,medium,재검수 수정
+X09334,4,장착 유닛을 삭제한 바이스 유닛으로 변경시킨다,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,equipped_unit,transform_card,card=삭제한 바이스 유닛;filter=장착 유닛을 변경,instant,medium,재검수 수정
+X09335,1,"공격시, 자신의 HP를 1증가시킨다",on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X09335,2,자신 파괴시 아군 핸드 빈공간에 아이템인 자기자신을 소환한다,on_destroy,자신 파괴시,∅,ally_empty_slot,create_card,card=자기 자신(아이템 형태);count=1;card_stats=ap=+1;dp=0;hp=+3;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09335,3,장착시 아군 핸드/필드에 바이스 유닛이 존재하지 않으면 아군 소각장 바이스 유닛 1을 삭제,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,ally_discard_pile,destroy,card=아군 소각장 바이스 유닛 1;filter=삭제,instant,medium,재검수 수정
+X09335,4,장착 유닛을 삭제한 바이스 유닛으로 변경시킨다,on_equip,"아이템빌드업(바이스서치) 장착시, 아군 핸드·필드에 바이스 유닛 없음",∅,equipped_unit,transform_card,card=삭제한 바이스 유닛;filter=장착 유닛을 변경,instant,medium,재검수 수정
+X09336,1,공격시 아군 소각장에 흑기사의검과 흑기사의전마를 각각 1씩 생성,on_attack,∅,∅,ally_discard_pile,create_card,"card=흑기사의검,흑기사의전마;count=각 1;filter=아군 소각장",instant,high,재검수 수정
+X09336,2,아군 소각장의 흑기사의검과 흑기사의전마 카드 수만큼 추가 데미지를 준다,on_attack,∅,∅,opponent,add_bonus_damage,damage=+(아군 소각장 흑기사의검·흑기사의전마 카드 수 합);filter=피해량 가산,this_attack,medium,재검수 수정
+X09336,3,자신 파괴시 아군 필드 전체에게 아군 소각장의 흑기사의검을 장착,on_destroy,∅,∅,all_allies,equip_card,item=흑기사의검;filter=아군 필드 유닛 전체,instant,medium,재검수 수정
+X09336,4,아군 핸드유닛 전체에게 아군 소각장의 흑기사의전마를 장착시킨다,on_destroy,∅,∅,ally_hand_all,equip_card,item=흑기사의전마;filter=아군 핸드 유닛 전체,instant,medium,재검수 수정
+X09336,5,필드소환시 흑기사의 출현 상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=흑기사의출현;turns=3,n_turns:3,high,재검수 수정
+X09336,6,"소울코스트시 남은 턴수가 2면, 자신에게 흑기사의전마를 장착",on_soul_cost,"흑기사의출현 상태 보유, 남은 턴=2",∅,self,equip_card,item=흑기사의전마;filter=이미 아이템이 있으면 교체,instant,medium,재검수 수정
+X09336,7,남은턴수가 1이면 흑기사의검을 장착시킨다,on_soul_cost,"흑기사의출현 상태 보유, 남은 턴=1",∅,self,equip_card,item=흑기사의검;filter=이미 아이템이 있으면 교체,instant,medium,재검수 수정
+X09336,8,상태 해제시 아군 소각장의 흑기사의전마 카드와 흑기사의검 카드를 전부 삭제,on_status_end,흑기사의출현 상태 해제시,∅,ally_discard_pile,destroy,card=아군 소각장 흑기사의전마·흑기사의검 전부,instant,high,재검수 수정
+X09336,9,자신의 공체를 삭제 수 만큼 영구 증가시킨다,on_status_end,흑기사의출현 상태 해제시,∅,self,modify_stats,ap=+(삭제 카드 수);hp=+(삭제 카드 수),permanent,medium,재검수 수정
+X09337,1,자신 파괴시 자신을 파괴한 유닛 이하 레벨의 적 핸드 유닛1에게 고갈상태를 1턴간 부여한다,on_destroy,자신을 파괴한 유닛 이하 레벨의 적 핸드 유닛 1,∅,enemy_hand_unit_one,apply_status,status=고갈;turns=1,n_turns:1,medium,재검수 수정
+X09337,2,상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,"고갈 상태 해제시, 아이템 미착용",∅,self,destroy,target=해당 유닛 자신,instant,high,재검수 수정
+X09338,1,공격시 아군 소각장에 본타워,on_attack,∅,∅,ally_discard_pile,create_card,card=본타워;count=1;card_stats=ap=+4;card_skill=혼령부활;filter=아군 소각장,instant,high,재검수 수정
+X09338,2,[아군 소각장 본타워]+[아군 백필드 스컬시티+해골도시] 카드 수 합만큼 공체가 영구 증가한 본맘모스,on_attack,∅,∅,ally_hand_card_one,transform_card,"card=본맘모스;level=3(일시적);ap=+(아군 소각장 본타워 수+(아군 백필드 스컬시티/해골도시 지형 수 합));hp=+(아군 소각장 본타워 수+(아군 백필드 스컬시티/해골도시 지형 수 합));card_skill=돌진공격;card_stats=ap=5+C1,dp=1+C1,hp=7-C1;filter=아군 핸드 카드 1과 교체",permanent,medium,재검수 수정
+X09338,3,[아군 백필드 스컬시티/해골도시 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 스컬시티/해골도시 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09338,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 스컬시티/해골도시 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 스컬시티/해골도시 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09339,1,아군 핸드 빈공간에 공체가 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C,on_attack,아군 핸드에 고블린C 존재하지 않음,∅,ally_empty_slot,create_card,card=고블린C;count=1;card_stats=ap=2XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);dp=0;hp=3XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);card_skill=자폭공격;filter=아군 핸드 빈공간,instant,medium,재검수 수정
+X09339,2,이미 핸드에 고블린C가 존재하면 아군 필드 맨 뒤에 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C를 소환한다.,on_attack,아군 핸드에 고블린C 존재,∅,last_ally_field_unit,summon_rule,card=고블린C;count=1;card_stats=ap=2XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);dp=0;hp=3XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);card_skill=자폭공격;filter=아군 필드 맨 뒤,instant,medium,재검수 수정
+X09339,3,[아군 백필드 강자의왕국+고블린왕국 지형수] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 강자의왕국+고블린왕국 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09339,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 강자의왕국+고블린왕국 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09340,1,공격시 아군 필드 맨뒤에 터틀소드맨,on_attack,아군 필드에 터틀소드맨 없음,∅,last_ally_field_unit,summon_rule,"card=터틀소드맨;count=1;card_stats=ap=4-C2,dp=0+3C1,hp=2;card_skill=실드어택;filter=아군 필드 맨 뒤",instant,high,재검수 수정
+X09340,2,이미 아군 필드에 터틀소드맨이 존재하면 터틀소드맨1의 공체를 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼 영구히 증가시킨다.,on_attack,아군 필드에 터틀소드맨 존재,∅,ally_field_unit_1,modify_stats,ap=+(아군 백필드 생환의도시+갑골위문명 지형 수 합);hp=+(아군 백필드 생환의도시+갑골위문명 지형 수 합),permanent,medium,재검수 수정
+X09340,3,[아군 백필드 생환의도시+갑골위문명 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 생환의도시+갑골위문명 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09340,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 생환의도시+갑골위문명 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09341,1,아군 필드 맨 뒤에 생성한다.,on_attack,아군 필드에 만드라로즈B 없음,∅,last_ally_field_unit,create_card,"card=만드라로즈B;count=1;card_stats=ap=▲1+C1,dp=0=C1,hp=5+C1;card_skill=솔생성;coin=+(아군 백필드 숲의안식처+세계수의그늘 지형 수 합);filter=아군 필드 맨 뒤",instant,medium,재검수 수정
+X09341,2,[아군 백필드 숲의안식처+세계수의그늘 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 숲의안식처+세계수의그늘 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09341,3,아군 핸드 유닛 전체의 AP를 [아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 숲의안식처+세계수의그늘 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09342,1,[아군 백필드 초복합연구실+이동식연구소 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 초복합연구실+이동식연구소 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09342,2,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 초복합연구실+이동식연구소 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09342,3,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,∅,∅,ally_hand_card_one,create_card,card=리빙발리스타;count=1;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09342,4,아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환하고,on_attack,∅,∅,ally_empty_slot,summon_rule,card=리빙발리스타;count=1;filter=아군 필드 빈공간,instant,high,재검수 수정
+X09342,5,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,∅,ally_hand_card_one,modify_stats,hp=+(아군 백필드 초복합연구실+이동식연구소 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09342,6,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,∅,ally_field_unit_1,modify_stats,hp=+(아군 백필드 초복합연구실+이동식연구소 지형 수 합),n_turns:1,medium,재검수 수정
+X09343,1,[아군 백필드 지나간자리+솟아난호수 지형수 합]+1만큼의 레벨과 공체를 영구히 가지는 샌드웜N을 소환하고,on_attack,아군 필드에 샌드웜N 없음,∅,last_ally_field_unit,summon_rule,card=샌드웜N;count=1;level=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1;ap=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1;hp=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1,instant,medium,재검수 수정
+X09343,2,"이미 필드에 샌드웜N이 존재하면, 샌드웜N에게 샌드웜가죽",on_attack,아군 필드에 샌드웜N 존재,∅,equipped_unit,equip_card,"item=샌드웜가죽;ap=+3;hp=+1;ac=+1;filter=샌드웜상성 HP+1, 코인율+10%",instant,high,재검수 수정
+X09343,3,[아군 백필드 지나간자리+솟아난호수 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 지나간자리+솟아난호수 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09343,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 지나간자리+솟아난호수 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 지나간자리+솟아난호수 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09344,1,아군 핸드 빈공간에 DP가 [아군 백필드 클라우드시티+구름도시 지형수 합]만큼 증가한 카르티나,on_attack,아군 핸드에 카르티나 없음,∅,ally_hand_card_one,create_card,"card=카르티나;count=1;card_stats=ap=10+C1,dp=0+(아군 백필드 클라우드시티+구름도시 지형 수 합),hp=8+2C1;card_skill=방어지원;filter=아군 핸드 빈공간",instant,medium,재검수 수정
+X09344,2,이미 핸드에 카르티나가 존재하면 카르티나의 유지비를 1 영구 감소시킨다,on_attack,아군 핸드에 카르티나 존재,∅,ally_hand_card_one,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X09344,3,[아군 백필드 클라우드시티+구름도시 지형수 합]절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 클라우드시티+구름도시 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09344,4,아군 핸드 유닛 전체의 AP를 [아군 백필드 클라우드시티+구름도시 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 클라우드시티+구름도시 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09345,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09345,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=강자의왕국(시크릿 지형);count=1,instant,medium,재검수 수정
+X09345,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=고블린왕국(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09345,4,아군 소각장 맨위 유닛 1을 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 스컬시티/해골도시 지형 수 합);ap=(아군 백필드 스컬시티/해골도시 지형 수 합);hp=(아군 백필드 스컬시티/해골도시 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09345,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09345,6,공격시 아군 소각장에 본타워,on_attack,∅,∅,ally_discard_pile,create_card,card=본타워;count=1;card_stats=ap=+4;card_skill=혼령부활;filter=아군 소각장,instant,high,재검수 수정
+X09345,7,[아군 소각장 본타워]+[아군 백필드 스컬시티+해골도시] 카드 수 합만큼 공체가 영구 증가한 본맘모스,on_attack,∅,∅,ally_hand_card_one,transform_card,"card=본맘모스;level=3(일시적);ap=+(아군 소각장 본타워 수+(아군 백필드 스컬시티/해골도시 지형 수 합));hp=+(아군 소각장 본타워 수+(아군 백필드 스컬시티/해골도시 지형 수 합));card_skill=돌진공격;card_stats=ap=5+C1,dp=1+C1,hp=7-C1;filter=아군 핸드 카드 1과 교체",permanent,medium,재검수 수정
+X09345,8,[아군 백필드 스컬시티/해골도시 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 스컬시티/해골도시 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09345,9,아군 핸드 유닛 전체의 AP를 [아군 백필드 스컬시티/해골도시 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 스컬시티/해골도시 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09346,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09346,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=강자의왕국(시크릿 지형);count=1,instant,medium,재검수 수정
+X09346,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=고블린왕국(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09346,4,아군 소각장 맨위 유닛 1을 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 강자의왕국+고블린왕국 지형 수 합);ap=(아군 백필드 강자의왕국+고블린왕국 지형 수 합);hp=(아군 백필드 강자의왕국+고블린왕국 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09346,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09346,6,아군 핸드 빈공간에 공체가 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C,on_attack,아군 핸드에 고블린C 없음,∅,ally_empty_slot,create_card,card=고블린C;count=1;card_stats=ap=2XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);dp=0;hp=3XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);card_skill=자폭공격;filter=아군 핸드 빈공간,instant,medium,재검수 수정
+X09346,7,이미 핸드에 고블린C가 존재하면 아군 필드 맨 뒤에 아군 백필드 [강자의왕국+고블린왕국] 지형 수만큼 공체가 증가한 고블린C를 소환한다.,on_attack,아군 핸드에 고블린C 존재,∅,last_ally_field_unit,summon_rule,card=고블린C;count=1;card_stats=ap=2XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);dp=0;hp=3XC3+(아군 백필드 강자의왕국+고블린왕국 지형 수 합);card_skill=자폭공격;filter=아군 필드 맨 뒤,instant,medium,재검수 수정
+X09346,8,[아군 백필드 강자의왕국+고블린왕국 지형수] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 강자의왕국+고블린왕국 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09346,9,아군 핸드 유닛 전체의 AP를 [아군 백필드 강자의왕국+고블린왕국 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 강자의왕국+고블린왕국 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09347,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09347,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=생환의도시(시크릿 지형);count=1,instant,medium,재검수 수정
+X09347,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=갑골위문명(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09347,4,아군 소각장 맨위 유닛 1을 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 생환의도시+갑골위문명 지형 수 합);ap=(아군 백필드 생환의도시+갑골위문명 지형 수 합);hp=(아군 백필드 생환의도시+갑골위문명 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09347,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09347,6,공격시 아군 필드 맨뒤에 터틀소드맨,on_attack,아군 필드에 터틀소드맨 없음,∅,last_ally_field_unit,summon_rule,"card=터틀소드맨;count=1;card_stats=ap=4-C2,dp=0+3C1,hp=2;card_skill=실드어택;filter=아군 필드 맨 뒤",instant,high,재검수 수정
+X09347,7,이미 아군 필드에 터틀소드맨이 존재하면 터틀소드맨1의 공체를 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼 영구히 증가시킨다.,on_attack,아군 필드에 터틀소드맨 존재,∅,ally_field_unit_1,modify_stats,ap=+(아군 백필드 생환의도시+갑골위문명 지형 수 합);hp=+(아군 백필드 생환의도시+갑골위문명 지형 수 합),permanent,medium,재검수 수정
+X09347,8,[아군 백필드 생환의도시+갑골위문명 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 생환의도시+갑골위문명 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09347,9,아군 핸드 유닛 전체의 AP를 [아군 백필드 생환의도시+갑골위문명 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 생환의도시+갑골위문명 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09348,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09348,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=숲의안식처(시크릿 지형);count=1,instant,medium,재검수 수정
+X09348,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=세계수의그늘(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09348,4,아군 소각장 맨위 유닛 1을 [아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 숲의안식처+세계수의그늘 지형 수 합);ap=(아군 백필드 숲의안식처+세계수의그늘 지형 수 합);hp=(아군 백필드 숲의안식처+세계수의그늘 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09348,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09348,6,"아군 필드에 만드라로즈B(●●●, 솔생성",on_attack,아군 필드에 만드라로즈B 없음,∅,last_ally_field_unit,create_card,"card=만드라로즈B;count=1;card_stats=ap=▲1+C1,dp=0=C1,hp=5+C1;card_skill=솔생성;coin=+(아군 백필드 숲의안식처+세계수의그늘 지형 수 합);filter=아군 필드 맨 뒤",instant,medium,재검수 수정
+X09348,7,아군 핸드 유닛 전체의 AP를 [아군 백필드 숲의안식처+세계수의그늘 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 숲의안식처+세계수의그늘 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09349,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09349,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=초복합연구실(시크릿 지형);count=1,instant,medium,재검수 수정
+X09349,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=이동식연구소(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09349,4,아군 소각장 맨위 유닛 1을 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 초복합연구실+이동식연구소 지형 수 합);ap=(아군 백필드 초복합연구실+이동식연구소 지형 수 합);hp=(아군 백필드 초복합연구실+이동식연구소 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09349,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09349,6,공격시 아군 핸드와 필드 빈공간에 리빙발리스타을 각각 1씩 소환,on_attack,∅,∅,ally_empty_slot,summon_rule,card=리빙발리스타;count=1;filter=아군 필드 빈공간,instant,high,재검수 수정
+X09349,7,이미 핸드와 필드에 리빙발리스타가 각각1씩 존재하는 경우 아군 핸드와 필드의 리빙발리스타1의 HP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다.,on_attack,핸드·필드에 리빙발리스타 각각 1장 존재,∅,ally_field_unit_1,modify_stats,hp=+(아군 백필드 초복합연구실+이동식연구소 지형 수 합),n_turns:1,medium,재검수 수정
+X09349,8,[아군 백필드 초복합연구실+이동식연구소 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 초복합연구실+이동식연구소 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09349,9,아군 핸드 유닛 전체의 AP를 [아군 백필드 초복합연구실+이동식연구소 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 초복합연구실+이동식연구소 지형 수 합),hand_then_1turn,medium,재검수 수정
+X09350,1,[영역확장] 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=영역확장;turns=1,n_turns:1,high,재검수 수정
+X09350,2,소울코스트시 아군 백필드에 자신의 속성에 따라 정해진 시크릿 지형 1을 생성,on_soul_cost,영역확장 상태 보유,∅,ally_backfield_terrain,create_card,card=지나간자리(시크릿 지형);count=1,instant,medium,재검수 수정
+X09350,3,"아군 백필드가 모두 차있는 경우, 아군 백필드 LP=1인 맨 앞지형 1을 속성에 따라 정해진 이벤트 지형으로 변경한다",on_soul_cost,"영역확장 상태 보유, 아군 백필드가 모두 참",∅,ally_backfield_terrain,transform_card,card=솟아난호수(이벤트 지형);filter=아군 백필드 LP=1인 맨 앞 지형 1을 변경,instant,medium,재검수 수정
+X09350,4,아군 소각장 맨위 유닛 1을 [아군 백필드 지나간자리+솟아난호수 지형수 합]만큼의 공체와 레벨(모두 유소울)로 영구 변경,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_discard_pile,transform_card,card=아군 소각장 맨 위 유닛 1;level=(아군 백필드 지나간자리+솟아난호수 지형 수 합);ap=(아군 백필드 지나간자리+솟아난호수 지형 수 합);hp=(아군 백필드 지나간자리+솟아난호수 지형 수 합);soul=모두 유소울,permanent,medium,재검수 수정
+X09350,5,변경시켜 아군 필드 빈공간에 이동시킨다,activated,섀도우(회귀) ●●+●●●●●●●,∅,ally_empty_slot,move_card,to=아군 필드 빈공간;card=변환한 유닛,instant,high,재검수 수정
+X09350,6,아군 필드에 [아군 백필드 지나간자리+솟아난호수 지형수 합]+1만큼의 레벨과 공체를 영구히 가지는 샌드웜N을 소환하고,on_attack,아군 필드에 샌드웜N 없음,∅,last_ally_field_unit,summon_rule,card=샌드웜N;count=1;level=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1;ap=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1;hp=(아군 백필드 지나간자리+솟아난호수 지형 수 합)+1,instant,medium,재검수 수정
+X09350,7,"이미 필드에 샌드웜N이 존재하면, 샌드웜N에게 샌드웜가죽",on_attack,아군 필드에 샌드웜N 존재,∅,equipped_unit,equip_card,"item=샌드웜가죽;ap=+3;hp=+1;ac=+1;filter=샌드웜상성 HP+1, 코인율+10%",instant,high,재검수 수정
+X09350,8,[아군 백필드 지나간자리+솟아난호수 지형수 합] 절반(올림)만큼 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,(아군 백필드 지나간자리+솟아난호수 지형 수 합÷2 올림),this_attack,medium,재검수 수정
+X09350,9,아군 핸드 유닛 전체의 AP를 [아군 백필드 지나간자리+솟아난호수 지형수 합]만큼 증가시킨다,on_defend,∅,∅,ally_hand_all,modify_stats,ap=+(아군 백필드 지나간자리+솟아난호수 지형 수 합),hand_then_1turn,medium,재검수 수정
