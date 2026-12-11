@@ -3952,3 +3952,4 @@ REVIEW_028 2차 강화 소울 행 duration 보정, REVIEW_030 유닛 94개 직�
 REVIEW_031 유닛 85개 직접 검수: OK 49 / FIX 36 / ASK 0, 전체 통과
 REVIEW_032 유닛 85개 직접 검수(섀도우 능력·상성 누락 보강): OK 26 / FIX 59 / ASK 0, 전체 통과
 REVIEW_033 유닛 58개 직접 검수: OK 25 / FIX 33 / ASK 0, 전체 통과
+REVIEW_034 유닛 52개 직접 검수: OK 23 / FIX 29 / ASK 0, 전체 통과

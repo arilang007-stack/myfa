@@ -1,0 +1,113 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08034,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08034,2,소환시,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08034,3,매턴마다,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08034,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08034,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08034,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08034,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08034,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:1,high,랭크와 무관하게 부여되는 기술.
+X08036,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08036,2,소환시,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08036,3,매턴마다,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08036,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08036,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08036,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08036,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08036,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:1,high,랭크와 무관하게 부여되는 기술.
+X08037,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X08037,2,필드 소환시 적 필드 최고랭크 유닛1에 랭크결박 상태 3턴 부여.,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:3,high,재검수 수정
+X08037,3,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08037,4,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08037,5,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08037,6,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08037,7,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:3,high,랭크와 무관하게 부여되는 기술.
+X08038,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0.,on_attack,공격 결과 상대에게 데미지를 주지 못함,∅,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X08038,2,소환시,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08038,3,매턴마다,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08038,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08038,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08038,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08038,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:1,high,랭크결박 상태의 랭크별 AP 감소량.
+X08038,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:1,high,랭크와 무관하게 부여되는 기술.
+X08039,1,공격시 자신의 HP=1,on_attack,AP≥1,∅,self,set_stats,hp=1,this_attack,high,재검수 추가
+X08039,2,감소한 HP가 AP에 더해진다,on_attack,AP≥1,∅,opponent,add_bonus_damage,damage=자신 HP 감소량,this_attack,high,재검수 수정
+X08039,3,필드 소환시 적 필드 최고랭크 유닛1에 랭크결박 상태 3턴 부여.,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:3,high,재검수 수정
+X08039,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08039,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08039,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08039,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:3,high,랭크결박 상태의 랭크별 AP 감소량.
+X08039,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:3,high,랭크와 무관하게 부여되는 기술.
+X08041,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=abs(자신 코인 수-상대 코인 수),this_attack,high,재검수 수정
+X08041,2,소환시 적 필드 최고랭크 유닛1에 랭크결박 상태 3턴 부여.,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:3,high,재검수 수정
+X08041,3,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:3,high,랭크별 AP 감소.
+X08041,4,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:3,high,랭크별 AP 감소.
+X08041,5,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:3,high,랭크별 AP 감소.
+X08041,6,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:3,high,랭크별 AP 감소.
+X08041,7,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:3,high,모든 랭크에 일반공격 기술 부여.
+X08042,1,"AP 1이상으로 공격시, 자신을 제외한 아군 필드 유닛 수=DP가 된다.",on_attack,AP ≥ 1,∅,self,set_stats,dp=자신을 제외한 아군 필드 유닛 수,n_turns:1,high,방어지원.
+X08042,2,소환시와 매턴마다 적 필드 최고랭크 유닛1에 랭크결박 상태 1턴 부여.,on_summon,적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08042,3,매턴마다 적 필드 최고랭크 유닛1에 랭크결박 상태 1턴 부여.,turn_start,자신이 필드에 존재; 적 필드 최고랭크 유닛 1,∅,all_enemies,apply_status,status=랭크결박;count=1,n_turns:1,high,재검수 수정
+X08042,4,C랭크 : AP-1.,on_status_start,상태=랭크결박; 대상 랭크=C랭크,∅,opponent,modify_stats,ap=-1,n_turns:1,high,랭크별 AP 감소.
+X08042,5,B랭크 : AP-2.,on_status_start,상태=랭크결박; 대상 랭크=B랭크,∅,opponent,modify_stats,ap=-2,n_turns:1,high,랭크별 AP 감소.
+X08042,6,A랭크 : AP-3.,on_status_start,상태=랭크결박; 대상 랭크=A랭크,∅,opponent,modify_stats,ap=-3,n_turns:1,high,랭크별 AP 감소.
+X08042,7,S랭크 : AP-4.,on_status_start,상태=랭크결박; 대상 랭크=S랭크,∅,opponent,modify_stats,ap=-4,n_turns:1,high,랭크별 AP 감소.
+X08042,8,일반공격기술 부여,on_status_start,상태=랭크결박,∅,opponent,grant_skill,skill=일반공격,n_turns:1,high,모든 랭크에 일반공격 기술 부여.
+X08043,1,소환시 아군 필드 오크 종족 최고레벨 유닛에게 리벤지 상태를 부여한다.,on_summon,아군 필드 오크 종족 최고레벨 유닛 1,∅,all_allies,apply_status,status=리벤지;count=1,n_turns:1,high,재검수 수정
+X08043,2,상태가 부여된 유닛의 기술을 리벤지 방어기술로 변경한다.,on_status_start,상태=리벤지,∅,self,replace_skill,skill=리벤지 방어기술,n_turns:1,high,리벤지 상태 설명.
+X08043,3,"자신 파괴시, 상대 유닛이 자신의 레벨 이하이면 함께 파괴.",on_destroy,상대 유닛 레벨 ≤ 자신 레벨,∅,opponent,destroy,∅,instant,high,리벤지 방어기술 효과.
+X08043,4,오크강습병 → 오크패잔병 : AP/HP +1.,passive,상성카드=오크패잔병,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08047,1,"AP1 이상 공격시, 상대 보유상태 없으면 하급중독 2턴부여",on_attack,AP ≥ 1; 상대가 보유상태 없음,∅,opponent,apply_status,status=하급중독,n_turns:2,high,∅
+X08047,2,있으면 공방체 1씩 감소,on_attack,AP ≥ 1; 상대가 상태 보유; 공격이 DP에 막히지 않음,∅,opponent,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,상태 보유 시 능력치 감소.
+X08047,3,DP에 막힐시 공방1씩감소,on_attack,AP ≥ 1; 상대가 상태 보유; 공격이 DP에 막힘,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,DP에 막힌 경우 공방만 감소.
+X08047,4,"스파이더솔져 → 새끼흡혈거미 : AP+2, HP+1",passive,상성카드=새끼흡혈거미,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,high,∅
+X08051,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08051,2,"자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(타락천사)로 교체.",on_destroy,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,transform_card,card=타락천사;card_type=에피소드 카드,instant,high,도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음.
+X08052,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,재검수 수정
+X08052,2,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X08052,3,"자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(아크데빌)로 교체.",on_destroy,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,transform_card,card=아크데빌;card_type=에피소드 카드,instant,high,도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음.
+X08055,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08055,2,"자신 파괴시, 아군 필드 다음 위치 유닛1을 동일 이름의 에피소드 카드(실버드래곤)로 교체.",on_destroy,아군 필드 다음 위치 유닛 존재,∅,next_ally_field_unit,transform_card,card=실버드래곤;card_type=에피소드 카드,instant,high,도플갱어. 해당 유닛의 고유특능으로 다른 유닛에게 부여 시 발동하지 않음. 도플갱어는 해당 유닛 고유특능으로 다른 유닛에게 부여해도 발동하지 않음.
+X08058,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,환상봉인.
+X08058,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=라이프드레인,소울드레인,데스메리오트,네크로멘싱,영혼교체;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08059,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=AP+자신 DP,this_attack,high,돌진공격. 자신의 AP에 자신의 DP를 더해 공격.
+X08059,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=플레익터치,드래곤브레스,파이어링,이너버스팅,킨타노의갈망;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08060,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대 카드 종류=마법,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,주문봉쇄.
+X08060,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=눈보라,큐브크래쉬,프로즌,부서진형상,아쿠아블레스;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08061,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP ≥ 1; 상대가 야수,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X08061,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=비스트그루핑,통나무함정,집단공격,요정의호출,자연의반격;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08062,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,∅
+X08062,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=진형구축,아이언월,공성전의함성,인자술,아이언크래쉬;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08063,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,∅
+X08063,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=모래지옥,모래파도,거인의봉인,고대시간,뒤엉킨늪;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08064,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP ≥ 1,∅,opponent,set_attack_power,attack_power=자신 AP+상대 무소울,n_turns:1,high,∅
+X08064,2,"자신 파괴시, 아군 핸드 빈공간에 정해진 카드 중 랜덤한 카드1을 소환.",on_destroy,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,"random_one=선라이트,번개의경계,홀리월,그랜드크로스,레퀴엠;destination=아군 핸드 빈공간",instant,high,재검수 수정
+X08072,1,"AP1 이상 공격시, 상대 유닛이 방어기술이 있는 경우 영구히 제거하고 자신에게 해당 방어기술을 영구히 추가한다.",on_attack,AP ≥ 1; 상대 유닛이 방어기술 보유; 기술방어 제외,∅,opponent,remove_ability,ability=상대의 방어기술,permanent,high,방어강탈. 기술방어는 제거 대상에서 제외. 상대 방어기술 적용 전에 발동.
+X08072,2,자신에게 해당 방어기술을 영구히 추가한다.,on_attack,AP ≥ 1; 상대 유닛이 방어기술 보유; 기술방어 제외,∅,self,grant_skill,skill=상대가 보유했던 방어기술,permanent,high,∅
+X08072,3,"고귀한탐구자S → 윈드프리스트 : AC +1, AP +1",passive,상성카드=윈드프리스트,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08072,4,"고귀한탐구자S → 윈드프리스트 : AC +1, AP +1",passive,상성카드=윈드프리스트,∅,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
+X08073,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,∅,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격.
+X08073,2,3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08073,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08077,1,"AP1 이상 공격시, 상대 핸드 아이템 미장착 유닛1에게 낡은지도 장착.",on_attack,AP ≥ 1; 상대 핸드 유닛1이 아이템 미장착,∅,enemy_hand_unit_one,equip_card,card=낡은지도,while_equipped,high,재검수 수정
+X08080,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,∅,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,흡혈공격.
+X08080,2,죽음의집행자S → 카운트 : AP/HP +1.,passive,상성카드=카운트,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08103,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08103,2,아군 핸드에 위치한 유닛 모두 트윙클소속으로 영구히 변경,activated,히어로 능력 카운터 3,∅,ally_hand_all,change_affiliation,affiliation=트윙클,permanent,high,∅
+X08103,3,핸드 유닛 1을 프링콘으로,activated,핸드 유닛 1,∅,ally_hand_unit_one,transform_card,card=프링콘;hand_position=1,n_turns:1,high,재검수 수정
+X08103,4,핸드 유닛 2를 게르던으로,activated,핸드 유닛 2,∅,ally_hand_unit_one,transform_card,card=게르던;hand_position=2,n_turns:1,high,재검수 수정
+X08186,1,"기술감지 : AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1 추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08186,2,해당 유닛은 소환시 하급강화 상태가 1턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=하급강화,n_turns:1,high,∅
+X08186,3,하급강화 상태 : AP+2,on_status_start,∅,∅,self,modify_stats,ap=+2,n_turns:1,high,∅
+X08258,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 기간정리1210:R4b
+X08258,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력 공통 규칙
+X08258,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X08278,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP 1 이상 공격,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08278,2,섀도우펌핑 AP+2 ○○ : 자신의 AP +2.,activated,∅,○○,self,modify_stats,ap=+2,n_turns:1,high,재검수 수정
+X08278,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울 +1,instant,high,1차 강화능력
+X08289,1,자신의 유지비를 1 증가,on_kill,적 유닛 파괴,∅,self,modify_upkeep,upkeep=+1,instant,high,재검수 수정
+X08289,2,라이프를 1 증가,on_kill,적 유닛 파괴; 유지비 증가 성공,∅,own_player,modify_life,life=+1,instant,high,재검수 수정
+X08289,3,적 필드 유닛 전체 AP/DP -1,activated,대지소울● 지불,●,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08292,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08292,2,아군 필드 유닛 1의 킬을 1 증가,activated,히어로 능력 3카운터 소비; 불속성 히어로 레벨≥11,∅,ally_field_unit_1,modify_stats,kill=+1,instant,high,재검수 수정
+X08292,3,아군필드 맨 앞에 화룡의가호 1 생성,activated,히어로 능력 3카운터 소비,∅,ally_field_unit_1,create_card,card=화룡의가호;count=1;destination=아군 필드 맨 앞,instant,high,재검수 수정

@@ -1,0 +1,53 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X08034,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,VALUE;TARGET,"추가 데미지 값 형식, 최고랭크 대상 정리"
+X08036,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,VALUE;TARGET,"추가 데미지 값 형식, 최고랭크 대상 정리"
+X08037,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,TARGET,최고랭크 대상 정리
+X08038,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET,최고랭크 대상 정리
+X08039,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,MISSING;VALUE;TARGET,"HP=1 설정 누락, 추가 데미지 값 형식, 최고랭크 대상 정리"
+X08041,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,VALUE;TARGET,"추가 데미지 값 형식, 최고랭크 대상 정리"
+X08042,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET,최고랭크 대상 정리
+X08043,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;OTHER,"대상 정리, 상성효과는 자신이 받는 쪽만"
+X08047,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,OTHER,상성효과는 자신이 받는 쪽만
+X08049,OK,c1→r1; c2→r2; c3→r3,,
+X08050,OK,c1→r1; c2→r2; c3→r3,,
+X08051,FIX,c1→r1; c2→r2,VALUE,추가 데미지 값 형식
+X08052,FIX,c1→r1; c2→r2,SPLIT,DP 막힘 조건은 HP 감소에만 적용
+X08053,OK,c1→r1; c2→r2,,
+X08054,OK,c1→r1; c2→r2,,
+X08055,FIX,c1→r1; c2→r2,VALUE,추가 데미지 값 형식
+X08056,OK,c1→r1; c2→r2,,
+X08058,FIX,c1→r1; c2→r2,TARGET,빈 슬롯 생성은 ally_empty_slot
+X08059,FIX,c1→r1; c2→r2,TARGET,빈 슬롯 생성은 ally_empty_slot
+X08060,FIX,c1→r1; c2→r2,TARGET,빈 슬롯 생성은 ally_empty_slot
+X08061,FIX,c1→r1; c2→r2,TARGET;VALUE,"소환 마법 목록이 잘림, 빈 슬롯 생성은 ally_empty_slot"
+X08062,FIX,c1→r1; c2→r2,TARGET;VALUE,"소환 마법 목록이 잘림, 빈 슬롯 생성은 ally_empty_slot"
+X08063,FIX,c1→r1; c2→r2,TARGET;VALUE,"소환 마법 목록이 잘림, 빈 슬롯 생성은 ally_empty_slot"
+X08064,FIX,c1→r1; c2→r2,TARGET;VALUE,"소환 마법 목록이 잘림, 빈 슬롯 생성은 ally_empty_slot"
+X08065,OK,c1→r1,,
+X08066,OK,c1→r1,,
+X08067,OK,c1→r1,,
+X08068,OK,c1→r1,,
+X08069,OK,c1→r1,,
+X08070,OK,c1→r1,,
+X08071,OK,c1→r1,,
+X08072,FIX,c1→r1; c2→r2; c3→r3,OTHER;MISSING,상성효과는 자신이 받는 쪽만
+X08073,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,만능능력 조건과 값 정리
+X08077,FIX,c1→r1,VALUE;DURATION,아이템 장착은 equip_card
+X08078,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X08080,FIX,c1→r1; c2→r2; c3→r3,OTHER;TARGET,상성효과는 자신이 받는 쪽만
+X08102,OK,c1→r1; c2→r2,,
+X08103,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;DURATION;VALUE,"핸드 유닛 2 대상 정리, 카운터 증가 기간 통일"
+X08184,OK,c1→r1; c2→r2; c3→r3,,
+X08186,FIX,c1→r1; c2→r2; c3→r3,VALUE,추가 데미지 값 형식
+X08187,OK,c1→r1; c2→r2; c3→r3,,
+X08188,OK,c1→r1; c2→r2; c3→r3,,
+X08189,OK,c1→r1; c2→r2; c3→r3,,
+X08216,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,,
+X08218,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,,
+X08255,OK,c1→r1; c2→r2; c3→r3,,
+X08258,FIX,c1→r1; c2→r2; c3→r3,VALUE,피해 감소 값 형식
+X08259,OK,c1→r1; c2→r2; c3→r3,,
+X08260,OK,c1→r1; c2→r2; c3→r3,,
+X08278,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,대상/값 표기 정리
+X08289,FIX,c1→r1; c2→r2; c3→r3,VALUE;DURATION,"값 표기 정리, 상대 능력치 변경 기간"
+X08292,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기 정리
