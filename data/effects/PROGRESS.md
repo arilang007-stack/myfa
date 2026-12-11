@@ -3961,3 +3961,4 @@ X06267 디멘션트리거(이번 데미지+1 확정), X06601 용암탈출(제거
 X02764 소원의달: 사용자 확정(12-11) 매턴 무소울 2 (turn_start) → FIX(REVIEW_001)
 병합 완료: effects_master.csv 25,930줄, check_order 전체 통과 (tools/merge_review.py)
 파괴/소멸=소각장 이동 규칙 USER_CONFIRMED_RULES.md에 기록(12-11)
+P2 주문서 생성: REVIEW_037~166 (130개, ID 4,761개) tools/gen_review_p2.py. Claude가 직접 검수 예정(12-11 사용자 결정)
