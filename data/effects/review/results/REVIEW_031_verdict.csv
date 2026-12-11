@@ -1,0 +1,86 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X07590,OK,c1→r1,,
+X07591,OK,c1→r1,,
+X07592,OK,c1→r1,,
+X07593,OK,c1→r1,,
+X07597,FIX,c1→r1; c2→r2,DURATION;MISSING,"기선제압은 피해 받을 때 1회성, 상성효과 누락"
+X07598,FIX,c1→r1; c2→r2,VALUE;MISSING,"돌진공격 값 형식, 상성효과 누락"
+X07599,FIX,c1→r1; c2→r2,SPLIT;MISSING,"set/modify 분리, 상성효과 누락"
+X07600,FIX,c1→r1; c2→r2,MISSING,상성효과 누락
+X07601,FIX,c1→r1; c2→r2; c3→r3,MISSING,상성효과 누락
+X07602,FIX,c1→r1; c2→r2,MISSING,상성효과 누락
+X07603,FIX,c1→r1,MISSING,상성효과 누락
+X07604,FIX,c1→r1,SPLIT;MISSING,"DP 막힘 조건은 HP 감소에만 적용, 상성효과 누락"
+X07605,OK,c1→r1,,
+X07606,OK,c1→r1,,
+X07607,OK,c1→r1,,
+X07608,OK,c1→r1,,
+X07609,OK,c1→r1,,
+X07610,OK,c1→r1; c2→r2,,
+X07611,FIX,c1→r1; c2→r2,SPLIT,DP 막힘 조건은 HP 감소에만 적용
+X07612,OK,c1→r1,,
+X07613,OK,c1→r1,,
+X07614,OK,c1→r1,,
+X07615,OK,c1→r1,,
+X07616,FIX,c1→r1; c2→r2,VALUE,AP가 HP가 됨은 설정
+X07617,OK,c1→r1,,
+X07618,FIX,c1→r1; c2→r2,MISSING,상성효과(자신이 받음) 누락
+X07619,FIX,c1→r1; c2→r2,MISSING,상성효과(자신이 받음) 누락
+X07621,FIX,c1→r1; c2→r2,DURATION,기선제압은 피해 받을 때 1회성
+X07623,OK,c1→r1; c2→r2,,
+X07625,OK,c1→r1; c2→r2,,
+X07627,OK,c1→r1; c2→r2,,
+X07629,FIX,c1→r1; c2→r2,SPLIT,DP 막힘 조건은 HP 감소에만 적용
+X07630,OK,c1→r1; c2→r2,,
+X07632,OK,c1→r1; c2→r2,,
+X07634,OK,c1→r1; c2→r2,,
+X07635,OK,c1→r1; c2→r2,,
+X07636,OK,c1→r1; c2→r2,,
+X07637,OK,c1→r1; c2→r2,,
+X07638,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;DURATION,만능능력 값 형식
+X07639,OK,c1→r1,,
+X07640,OK,c1→r1; c2→r2,,
+X07641,OK,c1→r1,,
+X07642,OK,c1→r1; c2→r2,,
+X07643,OK,c1→r1,,
+X07644,OK,c1→r1; c2→r2,,
+X07645,OK,c1→r1,,
+X07646,OK,c1→r1; c2→r2,,
+X07647,OK,c1→r1,,
+X07648,FIX,c1→r1; c2→r2,DURATION,기선제압은 피해 받을 때 1회성
+X07649,OK,c1→r1,,
+X07650,FIX,c1→r1; c2→r2,VALUE,소울 생성 값 형식
+X07651,OK,c1→r1,,
+X07652,OK,c1→r1; c2→r2,,
+X07653,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,코인확률 키 표기 통일
+X07654,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X07655,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,돌진공격 값 형식
+X07658,FIX,c1→r1; c2→r2; c3→r3; c4→r4,DURATION,기선제압은 피해 받을 때 1회성
+X07659,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,코인확률 키 표기 통일
+X07660,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,코인확률 키 표기 통일
+X07661,FIX,c1→r1; c2→r2; c3→r3,VALUE,코인확률 키 표기 통일
+X07662,FIX,c1→r1; c2→r2; c3→r3,VALUE,"돌진공격 값 형식, 코인확률 키 통일"
+X07663,FIX,c1→r1; c2→r2; c3→r3,VALUE,코인확률 키 표기 통일
+X07664,OK,c1→r1,,
+X07666,OK,c1→r1,,
+X07667,OK,c1→r1,,
+X07668,OK,c1→r1,,
+X07669,OK,c1→r1; c2→r2,,
+X07670,OK,c1→r1,,
+X07671,OK,c1→r1; c2→r2,,
+X07672,OK,c1→r1,,
+X07674,OK,c1→r1,,
+X07675,OK,c1→r1,,
+X07676,OK,c1→r1,,
+X07678,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"set/modify 분리, 코인확률 키 통일"
+X07679,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"DP 막힘 조건은 HP 감소에만 적용, 코인확률 키 통일"
+X07680,FIX,c1→r1; c2→r2; c3→r3,VALUE,코인확률 키 표기 통일
+X07683,FIX,c1→r1,MISSING,"격노 효과, 상성효과(자신이 받음) 누락"
+X07684,FIX,c1→r1,MISSING,상성효과 누락
+X07686,FIX,c1→r1,MISSING,기선제압 누락
+X07687,OK,c1→r1,,
+X07689,FIX,c1→r1,MISSING,"광분공격 추가데미지, 상성효과 누락"
+X07690,FIX,c1→r1,MISSING,상성효과 누락
+X07691,FIX,c1→r1; c2→r2,VALUE,피해 감소 값 형식
+X07693,FIX,c1→r1,MISSING,기선제압 누락
+X07694,FIX,c1→r1,MISSING,상성효과 누락
