@@ -1,0 +1,54 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04640,1,아군 필드유닛 전체 조언자의결계로 교체,activated,∅,∅,all_allies,transform_card,아군 필드 유닛 전체를 조언자의결계로 교체,instant,high,∅
+X04640,2,아군 필드 조언자의결계 수로 적 필드 전체 방체 단계별 데미지,activated,아군 필드 조언자의결계 외 다른 마법 없음,∅,all_enemies,deal_damage,damage=아군 필드 조언자의결계 수;order=DP→HP,instant,medium,재검수 수정
+X04640,3,"아군필드 조언자의결계 외 다른 마법 존재시 대상 적 필드유닛 1,2로 감소",activated,아군 필드에 조언자의결계 외 다른 마법 존재,∅,enemy_field_unit_1,deal_damage,"대상 적 필드 유닛1,2에 방체 단계별 피해; 피해량=조언자의결계 수",instant,medium,복합
+X04640,4,"적 필드유닛 1,2로 감소",activated,아군 필드에 조언자의결계 외 다른 마법 존재,∅,enemy_field_unit_2,deal_damage,방체 단계별 피해; 피해량=조언자의결계 수,instant,medium,"복합; 조건부 1,2 대상"
+X04642,1,아군 핸드 인챈트 카드 1을 아군 핸드 빈공간에 복사생성,activated,∅,∅,ally_empty_slot,create_card,아군 핸드 인챈트 카드1 복사,instant,medium,복합
+X04642,2,턴십의 자리수x2만큼 다음턴 생성 무소울 증가,activated,∅,∅,own_player,generate_soul,type=무소울;count=+(현재 턴 십의 자리×2);when=next_turn,instant,medium,재검수 수정
+X04643,1,레벨 비교 후 그 차이만큼,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(아군 뱀파이어 유닛1과 대상 레벨 차이),n_turns:1,medium,재검수 수정
+X04643,2,"적 필드 유닛 1,2의 AP감소",activated,∅,∅,enemy_field_unit_2,modify_stats,ap=-(아군 뱀파이어 유닛1과 대상 레벨 차이),n_turns:1,medium,재검수 수정
+X04643,3,HP 증가,activated,∅,∅,enemy_field_unit_1,modify_stats,hp=+(아군 뱀파이어 유닛1과 대상 레벨 차이),n_turns:1,medium,재검수 수정
+X04643,4,"적 필드 유닛 1,2의",activated,∅,∅,enemy_field_unit_2,modify_stats,hp=+(아군 뱀파이어 유닛1과 대상 레벨 차이),n_turns:1,medium,재검수 수정
+X04643,5,아군 필드 뱀파이어종족 유닛1 AP 2증가,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+2,n_turns:1,high,재검수 수정
+X04645,1,2턴간 광폭화 상태를 부여한다.,activated,데몬 또는 라이칸스로프 종족이며 루나틱 소속,∅,all_allies,apply_status,status=광폭화,n_turns:2,medium,재검수 수정
+X04645,2,상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가.,on_status_start,광폭화 상태 부여,∅,self,modify_stats,ap=+(자신 kill+2);hp=+(자신 kill+2),n_turns:2,medium,재검수 수정
+X04648,1,AP가,activated,대상 AP=아군 핸드 카드 수,∅,ally_field_unit_1,modify_stats,ap=현재 AP×2,n_turns:1,medium,재검수 수정
+X04648,2,HP가,activated,대상 HP=아군 핸드 카드 수,∅,ally_field_unit_1,modify_stats,hp=현재 HP×2,n_turns:1,medium,재검수 수정
+X04653,1,아군필드 유닛 자신 공방체 각각의 +코인만큼 공방체가 각각 증가,activated,∅,∅,all_allies,modify_stats,ap=+(각 수치의 +코인);dp=+(각 수치의 +코인);hp=+(각 수치의 +코인),n_turns:1,medium,재검수 수정
+X04653,2,적군필드 유닛 자신의 -코인수만큼 각각 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(각 수치의 -코인 수);dp=-(각 수치의 -코인 수);hp=-(각 수치의 -코인 수),n_turns:1,medium,재검수 수정
+X04657,1,아군 필드 골렘종족 유닛 전체는 DP+3,activated,∅,∅,all_allies,modify_stats,dp=+3,n_turns:1,medium,재검수 수정
+X04657,2,DP가 증가한 유닛 수만큼 적 필드 빈공간에 매지션독 유닛을 소환,activated,아군 필드 DP가 증가한 유닛,∅,next_enemy_field_unit,create_card,매지션독 소환 수=DP 증가한 아군 유닛 수,instant,medium,복합
+X04658,1,아군 필드 최고레벨 유닛1의 HP 절반 감소(내림),activated,∅,∅,ally_field_unit_1,modify_stats,hp=-(floor(현재 HP/2)),n_turns:1,medium,재검수 수정
+X04658,2,감소된 수치만큼 적 필드 유닛 전체의 AP 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(아군 최고레벨 유닛 HP 감소량),n_turns:1,medium,재검수 수정
+X04659,1,아군 필드 유닛 1과 해당 유닛보다 레벨이 높은 적 필드 유닛 전체에게 결투공격기술을 영구히 부여,activated,적 유닛 레벨>아군 필드 유닛1 레벨,∅,ally_field_unit_1,grant_skill,skill=결투공격,permanent,medium,재검수 수정
+X04659,2,해당 유닛보다 레벨이 높은 적 필드 유닛 전체에게 결투공격기술을 영구히 부여,activated,적 유닛 레벨>아군 필드 유닛1 레벨,∅,all_enemies,grant_skill,skill=결투공격,permanent,medium,재검수 수정
+X04659,3,AP 1이상 공격시 상대유닛이 결투공격기술 보유 유닛이라면 AP+3,on_attack,AP 1 이상 공격; 상대가 결투공격 보유 유닛,∅,self,modify_stats,ap=+3,this_attack,medium,재검수 수정
+X04659,4,결투공격기술 보유 유닛이 아니라면 AP-3,on_attack,AP 1 이상 공격; 상대가 결투공격 미보유 유닛,∅,self,modify_stats,ap=-3,this_attack,medium,재검수 수정
+X04663,1,아군 필드 에카마엘 유닛 전체 자신의 킬수+1만큼 공방이 증가,activated,∅,∅,all_allies,modify_stats,ap=+(각 에카마엘 유닛 킬수+1);dp=+(각 에카마엘 유닛 킬수+1),n_turns:1,medium,재검수 수정
+X04663,2,흡혈공격기술 부여,activated,∅,∅,all_allies,grant_skill,skill=흡혈공격,n_turns:1,medium,재검수 수정
+X04665,1,아군 필드 에카마엘 유닛에게 3턴간 중급 에카마엘 상태를 부여,activated,아군 필드 에카마엘 유닛,∅,all_allies,apply_status,status=중급에카마엘,n_turns:3,medium,재검수 수정
+X04665,2,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+3;hp=+1,n_turns:3,medium,재검수 수정
+X04665,3,"짝수일 경우 AP+1, HP+3",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 짝수,∅,self,modify_stats,ap=+1;hp=+3,n_turns:3,medium,재검수 수정
+X04665,4,중급 에카마엘 상태는 이전에 부여된 에카마엘 상태를 없애고 부여되는 특성을 가집니다,on_status_start,기존 에카마엘 상태 존재,∅,self,remove_status,기존 에카마엘 상태 제거,instant,medium,중급 에카마엘 상태가 기존 상태를 대체
+X04667,1,"아군필드 에카마엘 유닛 수만큼의 적 필드 유닛 AP=0, HP=1",activated,아군 에카마엘 유닛이 없으면 적 필드 유닛1에 발동,∅,all_enemies,set_stats,ap=0;hp=1;count=아군 에카마엘 유닛 수(최소1),n_turns:1,medium,재검수 수정
+X04667,2,변경된 적 수만큼 유지턴을 가진 데스 상태를 아군 에카마엘 유닛 전체에게 부여,activated,아군 필드 에카마엘 유닛,∅,all_allies,apply_status,status=데스;turns=변경된 적 유닛 수,n_turns:1,medium,재검수 수정
+X04667,3,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,∅,self,destroy,데스 상태 해제된 유닛 소멸,instant,high,재검수 수정
+X04668,1,적 필드 특수능력 보유 유닛은 일반공격으로 변경,activated,적 필드 특수능력 보유,∅,all_enemies,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X04668,2,자신의 킬수만큼의 유지턴을 지닌 정화상태를(0제외) 부여,activated,대상 킬수>0,∅,all_enemies,apply_status,status=정화;turns=대상 킬수,n_turns:1,medium,재검수 수정
+X04668,3,상태 해제시 상태 보유 유닛 순수한영혼 유닛으로 교체,on_status_end,정화 상태 해제,∅,self,transform_card,순수한영혼 유닛으로 교체,instant,medium,복합
+X04672,1,하급저주상태가 부여된 고스트로 교체.,activated,아군 필드 네크로멘서 소속 유닛 존재; 적 유닛 킬수≥1,∅,all_enemies,transform_card,최고 킬수 적 유닛을 하급저주 상태 고스트로 교체,instant,medium,고스트로 교체; 하급저주상태 지속은 별도 행
+X04672,2,1턴간 하급저주상태,on_summon,적 필드 최고 킬수 유닛 교체 후,∅,self,apply_status,status=하급저주,n_turns:1,medium,재검수 수정
+X04673,1,아군 필드 최고 킬수 유닛1의 킬수만큼 아군 필드 다음 위치에 버닝파이어를 소환,activated,∅,∅,next_ally_field_unit,create_card,버닝파이어 소환 수=아군 최고 킬수 유닛 킬수,instant,medium,복합
+X04673,2,해당 유닛 킬수를 절반(올림)으로 변경,activated,∅,∅,ally_field_unit_1,other,최고 킬수 유닛 킬수=floor(킬수/2) 올림,instant,medium,킬수 감소 전용 operation 부재
+X04673,3,아군 유닛1의 킬로 적군 유닛1 HP 데미지.,other,버닝파이어 카드 소환,∅,enemy_field_unit_1,deal_damage,damage=아군 유닛1 킬수;order=HP,instant,medium,재검수 수정
+X04674,1,아군 핸드 3레벨 이하 유닛 전체는 순서대로 아군 필드 다음 위치에 소환,activated,아군 핸드 유닛 레벨≤3,∅,next_ally_field_unit,create_card,조건 만족 유닛 순서대로 소환,instant,medium,복합
+X04674,2,자폭공격기술 부여,on_summon,∅,∅,next_ally_field_unit,grant_skill,skill=자폭공격,n_turns:1,medium,재검수 수정
+X04675,1,아군 필드 루나틱소속 유닛 AP합으로 적 필드 맨뒤 유닛에게 방체 단계별 데미지,activated,적 필드 유닛 2 이상,∅,last_enemy_field_unit,deal_damage,damage=아군 루나틱 유닛 AP 합;order=DP→HP,instant,medium,재검수 수정
+X04679,1,아군 적군 필드 유닛 전체,activated,∅,∅,all_allies,set_stats,ap=floor((AP+DP+HP)/3);dp=floor((AP+DP+HP)/3);hp=floor((AP+DP+HP)/3),n_turns:1,medium,재검수 수정
+X04679,2,모두 더한 후 3으로 나눈 수가(내림),activated,∅,∅,all_enemies,set_stats,ap=floor((AP+DP+HP)/3);dp=floor((AP+DP+HP)/3);hp=floor((AP+DP+HP)/3),n_turns:1,medium,재검수 수정
+X04680,1,아군 필드 최고레벨 유닛1 필드 맨 앞으로 이동,activated,∅,∅,ally_field_unit_1,move_card,아군 최고레벨 유닛1을 필드 맨 앞으로 이동,instant,medium,복합
+X04680,2,이외의 아군 유닛 행동불능,activated,∅,∅,all_allies,apply_status,status=행동불능;target=최고레벨 유닛 외 아군 유닛,n_turns:1,medium,재검수 수정
+X04680,3,행동불능된 유닛수만큼 적 필드 유닛 공체 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(행동불능된 아군 유닛 수);hp=-(행동불능된 아군 유닛 수),n_turns:1,medium,재검수 수정
+X04680,4,최고레벨 유닛1 공체 증가,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(행동불능된 아군 유닛 수);hp=+(행동불능된 아군 유닛 수),n_turns:1,medium,재검수 수정
+X04690,1,아군핸드 인챈트 카드수만큼의 적필드 유닛에게,activated,∅,∅,enemy_field_unit_1,deal_damage,HP 피해 대상 수=아군 핸드 인챈트 수,instant,medium,복합: 앞쪽부터 대상 수만큼
+X04690,2,아군핸드 인챈트 카드수×적핸드 마법 카드수만큼 각각 HP데미지를 준다.,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 핸드 인챈트 수×적 핸드 마법 수;order=HP,instant,medium,재검수 수정

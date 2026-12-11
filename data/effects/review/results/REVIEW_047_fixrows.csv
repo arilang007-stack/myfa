@@ -72,7 +72,7 @@ X02129,3,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP �
 X02132,1,0 / +2 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_equipped,high,∅
 X02132,2,야누스기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=야누스,while_equipped,medium,재검수 수정
 X02132,3,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=적 핸드 카드 수,this_attack,medium,재검수 수정
-X02132,4,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,∅,self,set_stats,hp=아군 핸드 카드 수,instant,medium,야누스 기술 효과
+X02132,4,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,∅,self,set_stats,hp=아군 핸드 카드 수,this_attack,medium,야누스 기술 효과
 X02132,5,HP+1,passive,상성카드=야누스,∅,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 수정
 X02133,1,▼6 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=▼6;dp=0;hp=+1,while_equipped,high,∅
 X02133,2,연속공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연속공격,while_equipped,medium,재검수 수정
