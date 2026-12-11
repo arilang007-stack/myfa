@@ -1,0 +1,90 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00816,1,on_enchant,대상 수=슬롯 무소울; AP·DP 중 HP와 같으면 미발동,∅,all_allies,modify_stats,ap=-¦AP-HP¦;ap_symbol=▼;count=슬롯 무소울,n_turns:1,high,인첸트1210(Opus)
+X00816,2,on_enchant,∅,대상 수=슬롯 무소울; AP·DP 중 HP와 같으면 미발동,all_allies,modify_stats,dp=-¦DP-HP¦;dp_symbol=▼;count=슬롯 무소울,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00818,1,on_enchant,슬롯 암흑 유닛; 1~2 스컬건틀릿 / 3~4 스컬윙아머 / 5+ 스컬오닉스,∅,slot_unit,equip_card,item=레벨별 스컬 아이템,while_equipped,high,인첸트1210(Opus)
+X00818,2,on_enchant,∅,슬롯 암흑 유닛; 1~2 스컬건틀릿 / 3~4 스컬윙아머 / 5+ 스컬오닉스,slot_unit,apply_status,status=데스,n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00822,1,on_enchant,슬롯 카드가 마법,∅,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus)
+X00822,2,on_enchant,∅,슬롯 카드가 마법,ally_field_unit_1,modify_stats,ap=+마법 레벨;hp=+마법 레벨,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00822,3,on_enchant,∅,∅,ally_field_unit_2,modify_stats,ap=+마법 레벨;hp=+마법 레벨,n_turns:1,high,인첸트1210(Opus)
+X00825,1,on_enchant,슬롯 금속 유닛 아이템 장착,∅,next_ally_field_unit,set_stats,ap/dp/hp=슬롯 유닛 공방체,permanent,high,인첸트1210(Opus)
+X00825,2,on_enchant,∅,슬롯 금속 유닛 아이템 장착; 다음 위치 유닛 금속,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00825,3,on_enchant,∅,슬롯 금속 유닛 아이템 장착; 다음 위치 유닛 금속,next_ally_field_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00827,1,on_enchant,∅,슬롯 카드가 대지 속성 마법,slot_card,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00827,2,on_enchant,수=ceil(대지 유소울/2),슬롯 카드가 대지 속성 마법,next_ally_field_unit,create_card,card=골든라이언;count=ceil(대지 유소울/2),instant,high,인첸트1210(Opus),재검수 수정
+X00833,1,on_enchant,아군 2번 슬롯에 파수의종,아군 2번 슬롯에 파수의종; 슬롯 유닛 불 속성,slot_unit,transform_card,card=파이어링,instant,high,인첸트1210(Opus),재검수 수정
+X00834,1,on_enchant,아군 1번 슬롯에 진군의길,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 DP코인;hp=-슬롯 DP코인,n_turns:1,high,인첸트1210(Opus)
+X00834,2,on_enchant,∅,아군 1번 슬롯에 진군의길,enemy_field_unit_2,modify_stats,ap=-슬롯 DP코인;dp=-슬롯 DP코인,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00835,1,슬롯 마법카드 아군 핸드 빈 공간으로 이동,아군 2번 슬롯에 파이레트키,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,slot_card,move_card,move_card,destination=아군 핸드 빈공간,high,인첸트1210(Opus),재검수 수정
+X00835,2,속성 유소울 1증가,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,,own_player,generate_soul,attr_soul=+1,instant,high,재검수 수정
+X00835,2,on_enchant,수=이동 전 레벨,∅,other,create_card,card=눈보라;count=이동 전 레벨;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
+X00836,1,on_enchant,아군 1번 슬롯에 용의암초; 값=¦슬롯 이름수-적 빈공간¦,∅,ally_field_unit_1,modify_stats,ap=+값;hp=+값,n_turns:1,high,인첸트1210(Opus)
+X00836,2,on_enchant,∅,아군 1번 슬롯에 용의암초; 슬롯 유닛 물 속성; 값=¦슬롯 이름수-적 빈공간¦,enemy_field_unit_1,modify_stats,ap=-값;hp=-값,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00837,1,on_enchant,아군 2번 슬롯에 고목의휴식처,∅,slot_unit,transform_card,card=플라워샤워,instant,high,인첸트1210(Opus)
+X00837,2,on_enchant,∅,아군 2번 슬롯에 고목의휴식처; 슬롯 유닛 숲 속성,next_ally_field_unit,create_card,card=엘프메이지,instant,high,인첸트1210(Opus),재검수 수정
+X00837,3,on_enchant,∅,아군 2번 슬롯에 고목의휴식처; 슬롯 유닛 숲 속성,next_ally_field_unit,apply_status,status=하급강화,n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00839,1,on_enchant,아군 2번 슬롯에 주류창고; 슬롯 유닛 금속,∅,ally_field_unit_1,apply_status,status=아이언실드,n_turns:2,high,인첸트1210(Opus)
+X00839,2,on_enchant,∅,아군 2번 슬롯에 주류창고; 슬롯 유닛 금속,ally_field_unit_2,apply_status,status=아이언실드,n_turns:2,high,인첸트1210(Opus),재검수 수정
+X00840,1,on_enchant,아군 1번 슬롯에 샤른토의상징; 슬롯 유닛 금속,∅,ally_field_unit_1,modify_stats,ap_symbol=▲;ap=+1;hp=+1,n_turns:1,high,인첸트1210(Opus)
+X00840,2,on_enchant,∅,아군 1번 슬롯에 샤른토의상징; 슬롯 유닛 금속,ally_field_unit_2,modify_stats,ap_symbol=▲;ap=+1;hp=+1,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00842,1,on_enchant,아군 1번 슬롯에 황폐의숲; 값=슬롯 대지 유닛 레벨,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 레벨;dp=-슬롯 레벨,n_turns:1,high,인첸트1210(Opus)
+X00842,2,on_enchant,∅,아군 1번 슬롯에 황폐의숲; 슬롯 대지 유닛; 값=슬롯 레벨,enemy_field_unit_2,modify_stats,ap=-슬롯 레벨,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00844,1,on_enchant,아군 1번 슬롯에 현자의홀; 슬롯 유닛 빛,∅,ally_field_unit_1,modify_stats,ap=+¦AP-HP¦;hp=+¦AP-HP¦,n_turns:1,high,인첸트1210(Opus)
+X00844,2,on_enchant,∅,아군 1번 슬롯에 현자의홀; 슬롯 유닛 빛,ally_field_unit_2,modify_stats,ap=+¦AP-HP¦;hp=+¦AP-HP¦,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00848,1,on_enchant,슬롯 카드가 마법; 대상 수=마법 레벨,∅,all_allies,modify_stats,ap=+마법 이름수;count=마법 레벨,n_turns:1,high,인첸트1210(Opus)
+X00848,2,on_enchant,∅,슬롯 카드가 마법; 대상 수=마법 레벨,all_allies,modify_stats,dp=+ceil(이름수/2);count=마법 레벨,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00851,1,on_enchant,∅,슬롯 유닛 능력별 분기: 장비/마법/야수/만능,slot_unit,apply_status,status=능력별(장비 중급강화/마법 코인증여/야수 중급행운/만능 셋 다),n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00851,2,on_enchant,슬롯 유닛이 만능,∅,slot_enchant,destroy,∅,instant,high,인첸트1210(Opus)
+X00852,1,on_enchant,슬롯 웜 종족; DP에 기호 없음,∅,slot_unit,set_symbol,dp_symbol=▲,n_turns:1,high,인첸트1210(Opus)
+X00852,2,on_enchant,∅,슬롯 웜 종족; DP에 기호 없음,slot_unit,grant_skill,skill=탈피공격,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00855,1,on_enchant,∅,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
+X00855,2,레벨만큼의 샌드스콜피온 카드를 레벨만큼의 유지턴을 지니는 중급 강화상태를 부여하여 소환,수=파괴 마법 레벨,슬롯 대지 속성 마법 카드,next_ally_field_unit,create_card,card=샌드스콜피온;count=마법 레벨,instant,high,사용자확인: 소유자 필드 다음 위치; 인첸트1210(Opus),재검수 수정
+X00855,3,on_enchant,∅,슬롯 대지 속성 마법 카드,next_ally_field_unit,apply_status,status=중급강화;turns=마법 레벨,variable_turns,high,인첸트1210(Opus),재검수 수정
+X00858,1,on_enchant,슬롯 마법능력 유닛; DP 기호 없음,∅,slot_unit,set_symbol,dp_symbol=▲,permanent,high,인첸트1210(Opus)
+X00858,2,on_enchant,∅,슬롯 마법능력 유닛; DP 기호 없음,slot_unit,apply_status,"status=하급강화,중급생명회복",n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00859,1,on_enchant,슬롯 유닛 암흑속성,∅,slot_unit,apply_status,status=광폭화,n_turns:2,high,인첸트1210(Opus)
+X00859,2,on_enchant,∅,슬롯 유닛 암흑속성,slot_enchant,create_card,card=불길한달 복사;destination=인첸트 없는 아군 다음 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00863,1,on_enchant,슬롯 마법능력 유닛,∅,game,modify_game_turn,turn=+ceil(레벨/2),instant,high,인첸트1210(Opus)
+X00863,2,on_enchant,∅,슬롯 유닛 마법능력,slot_unit,apply_status,status=미스틱,n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00867,1,on_enchant,슬롯 유닛 금속·마법능력·상태 없음,∅,slot_unit,apply_status,status=아이언실드,n_turns:3,high,인첸트1210(Opus)
+X00867,2,on_enchant,∅,슬롯 유닛 금속·마법능력·상태 없음,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00868,1,on_enchant,슬롯 카드가 유닛,∅,slot_enchant,destroy,scope=이 인첸트 아래 전부,instant,high,인첸트1210(Opus)
+X00868,2,on_enchant,값=파괴 인첸트 유지턴 합,슬롯 카드가 유닛; 값=파괴 인첸트 유지턴 합,enemy_field_unit_1,modify_stats,hp=-유지턴 합,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00868,3,on_enchant,∅,슬롯 카드가 유닛,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00869,1,on_enchant,∅,슬롯 카드가 유닛,slot_unit,destroy,∅,instant,high,인첸트1210(Opus),재검수 수정
+X00869,2,on_enchant,유지턴 1이면 복사 안 함,슬롯 카드가 유닛; 유지턴 1이면 복사 안 함,slot_enchant,create_card,card=돌무덤 복사;destination=적 1·2번 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00870,1,on_enchant,슬롯 유닛 대지속성; 중급강화·코인증여·중급행운·훈련 중 랜덤,∅,slot_unit,apply_status,status=랜덤 1(중급강화/코인증여/중급행운/훈련),n_turns:3,high,인첸트1210(Opus)
+X00870,2,on_enchant,∅,슬롯 유닛 대지속성,slot_enchant,create_card,card=고대유적지 복사;destination=양쪽 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00871,1,on_enchant,레벨 ≥ 유지턴-슬롯 레벨(차이 ≤0이면 미발동),∅,all_allies,destroy,∅,instant,high,인첸트1210(Opus)
+X00871,2,on_enchant,∅,유지턴-슬롯 레벨 > 0; 대상 레벨 ≥ 유지턴-슬롯 레벨,all_enemies,destroy,∅,instant,high,인첸트1210(Opus),재검수 수정
+X00873,1,on_enchant,슬롯 카드가 마법,슬롯 카드가 마법,slot_card,transform_card,card=레이스,instant,high,인첸트1210(Opus),재검수 수정
+X00873,2,on_enchant,∅,슬롯 카드가 마법,slot_card,apply_status,status=하급행운,n_turns:3,high,인첸트1210(Opus),재검수 수정
+X00873,3,on_enchant,슬롯 카드가 유닛,∅,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
+X00874,1,on_enchant,슬롯 암흑 일반공격 유닛,∅,slot_unit,grant_skill,"skill=흡혈공격,격노",n_turns:1,high,인첸트1210(Opus)
+X00874,2,on_enchant,∅,슬롯 암흑 일반공격 유닛,slot_unit,modify_stats,ap=+1;hp=+1,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00877,1,on_enchant,슬롯 유닛 미스트캐슬,∅,slot_unit,apply_status,status=미스틱;turns=유지턴+1,variable_turns,high,인첸트1210(Opus)
+X00877,2,on_enchant,∅,슬롯 유닛 미스트캐슬,slot_enchant,move_card,destination=다음 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00879,1,on_enchant,슬롯 숲속성 장비 유닛,∅,slot_unit,equip_card,item=플라워소드,while_equipped,high,인첸트1210(Opus)
+X00879,2,on_enchant,∅,슬롯 숲속성 장비 유닛,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00883,1,on_enchant,슬롯 대지 유닛,∅,slot_unit,modify_stats,dp=-유소울,n_turns:1,high,인첸트1210(Opus)
+X00883,2,on_enchant,듀얼소울은 무소울 1,슬롯 대지 유닛; 듀얼소울은 무소울 1,slot_unit,convert_soul,swap=유소울↔무소울(무소울→대지),permanent,high,인첸트1210(Opus),재검수 수정
+X00891,1,on_enchant,슬롯 야수; 레벨·턴수 홀짝 같음,∅,slot_unit,equip_card,item=해룡의이빨,while_equipped,high,인첸트1210(Opus)
+X00891,2,on_enchant,홀짝 다름,슬롯 야수; 레벨·턴수 홀짝 다름,game,modify_game_turn,turn=+(레벨+1),instant,high,인첸트1210(Opus),재검수 수정
+X00892,1,on_enchant,슬롯 유닛이 필드 유일 최고레벨,슬롯 유닛이 필드 유일 최고레벨; 대상 적 유닛 레벨 ≤ 인첸트 유지턴,all_enemies,grant_skill,skill=일반공격,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00892,2,on_enchant,∅,슬롯 유닛이 필드 유일 최고레벨,slot_unit,modify_stats,dp=+1,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00894,1,on_enchant,슬롯 엘프,∅,slot_unit,modify_upkeep,upkeep=+2,permanent,high,인첸트1210(Opus)
+X00894,2,on_enchant,∅,슬롯 유닛 엘프; 아군 백필드 지형 생성 무소울=1,ally_backfield_terrain,generate_soul,no_soul_production=+1;count=1,permanent,high,인첸트1210(Opus),재검수 수정
+X00895,1,on_enchant,슬롯 유닛 특수능력 보유,∅,slot_unit,equip_card,item=임페리얼드럼,while_equipped,high,인첸트1210(Opus)
+X00895,2,on_enchant,∅,슬롯 유닛 특수능력 보유,ally_field_unit_1,modify_stats,ap=-아이템 레벨;hp=-아이템 레벨,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00895,3,on_enchant,∅,슬롯 유닛 특수능력 보유,ally_field_unit_2,modify_stats,ap=-아이템 레벨;hp=-아이템 레벨,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00898,1,on_enchant,슬롯 유닛 사막왕국 소속,∅,slot_unit,apply_status,"status=훈련,코인증여;turns=유지턴+1",variable_turns,high,인첸트1210(Opus)
+X00898,2,on_enchant,∅,슬롯 유닛 사막왕국 소속,enemy_field_unit_1,modify_stats,ap=-(유지턴+1);dp=-(유지턴+1),n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00898,3,on_enchant,이동 직후 발동 안 함,슬롯 유닛 사막왕국 소속,slot_enchant,move_card,destination=아군 2번 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00899,1,on_enchant,슬롯 레벨 ≤ 유지턴,슬롯 유닛 레벨 ≤ 인첸트 유지턴,slot_unit,apply_status,status=속박,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00899,2,on_enchant,∅,슬롯 유닛 레벨 ≤ 인첸트 유지턴,slot_unit,move_card,destination=적 필드 맨 앞,instant,high,인첸트1210(Opus),재검수 수정
+X00899,3,on_enchant,조건 불충족,슬롯 유닛 레벨 > 인첸트 유지턴,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus),재검수 수정
+X00906,1,on_enchant,슬롯 리자드 종족,∅,next_ally_field_unit,create_card,card=슬롯 유닛 복사,instant,high,인첸트1210(Opus)
+X00906,2,on_enchant,∅,슬롯 유닛 리자드 종족,slot_unit,apply_status,status=중급불안정,n_turns:2,high,인첸트1210(Opus),재검수 수정
+X00907,1,on_enchant,슬롯 숲 장비 또는 마법 능력,∅,slot_unit,modify_stats,ap=dp=hp=+(이름수-1),n_turns:1,high,인첸트1210(Opus)
+X00907,2,on_enchant,∅,슬롯 숲 장비 또는 마법 능력,slot_unit,apply_status,status=데스,n_turns:1,high,인첸트1210(Opus),재검수 수정
+X00909,1,on_enchant,슬롯 금속 장비; 적 마법1 레벨 < ceil(슬롯 레벨/2),∅,other,destroy,card=적 필드 마법1,instant,high,인첸트1210(Opus)
+X00909,2,on_enchant,∅,슬롯 유닛 금속 장비; 적 필드 마법1 레벨 < ceil(슬롯 레벨/2),enemy_player,generate_soul,no_soul=+파괴 마법 레벨;when=다음턴,n_turns:1,high,인첸트1210(Opus),재검수 수정
