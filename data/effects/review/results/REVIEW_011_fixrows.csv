@@ -8,7 +8,7 @@ X01295,3,"방어턴시 적 필드 유닛 1,2 AP/HP를 2씩 감소.",on_defend,�
 X01295,4,0턴 발동시 적 생성 무소울이아군 이상이면 적 백필드 LP=0,on_enchant_expire,적 생성 무소울 ≥ 아군,,enemy_player,modify_lp,lp=0,instant,high,사용자확인: 적 플레이어의 랜드포인트(LP)를 0으로 강제 초기화; 인첸트1210(Opus)
 X01295,5,무소울 1이상 생성 지형 1 파괴,on_enchant_expire,0턴 발동; 적 생성 무소울 ≥ 아군,,enemy_backfield_terrain,destroy,"pick=무소울 1 이상 생성 지형, 백필드 앞에서부터 첫 장",instant,high,재검수 수정
 X01296,1,다음턴 아군 생성 무소울을 4 증가,on_enchant,슬롯 물 마법,,own_player,generate_soul,no_soul=+4;when=다음턴,n_turns:1,high,인첸트1210(Opus)
-X01296,2,"아군 핸드 빈공간에 ""수정구의힘"" 1을 생성",on_enchant,슬롯 카드가 물속성 마법 카드; 슬롯 카드=수정구의힘,,ally_hand_card_one,create_card,card=수정구의힘;count=1,instant,high,재검수 수정
+X01296,2,"아군 핸드 빈공간에 ""수정구의힘"" 1을 생성",on_enchant,슬롯 카드가 물속성 마법 카드; 슬롯 카드=수정구의힘,,ally_empty_slot,create_card,card=수정구의힘;count=1,instant,high,재검수 수정
 X01296,3,0턴 발동시 적 생성 무소울이아군 이상이면 적 백필드 LP=0,on_enchant_expire,적 생성 무소울 ≥ 아군,,enemy_player,modify_lp,lp=0,instant,high,사용자확인: 적 플레이어의 랜드포인트(LP)를 0으로 강제 초기화; 인첸트1210(Opus)
 X01296,4,무소울 1이상 생성 지형 1 파괴,on_enchant_expire,0턴 발동; 적 생성 무소울 ≥ 아군,,enemy_backfield_terrain,destroy,"pick=무소울 1 이상 생성 지형, 백필드 앞에서부터 첫 장",instant,high,재검수 수정
 X01297,1,적 필드유닛1의 APHP를 인첸트유지턴x2만큼 감소,on_enchant,슬롯 유닛이 야수 또는 애니멀 종족,,enemy_field_unit_1,modify_stats,ap=-유지턴×2;hp=-유지턴×2,n_turns:1,high,재검수 수정
@@ -23,7 +23,7 @@ X01300,1,"적 핸드 카드 1을 ""연금술의잔해""아이템으로 교체",o
 X01300,2,적의 다음턴 생성 무소울을 1 감소,on_enchant,슬롯 유닛이 마르헬라 소속; 적 핸드 카드1=연금술의잔해,,enemy_player,remove_soul,no_soul=-1;when=다음턴,n_turns:1,high,재검수 수정
 X01300,3,0턴 발동시 적 생성 무소울이아군 이상이면 적 백필드 LP=0,on_enchant_expire,적 생성 무소울 ≥ 아군,,enemy_player,modify_lp,lp=0,instant,high,사용자확인: 적 플레이어의 랜드포인트(LP)를 0으로 강제 초기화; 인첸트1210(Opus)
 X01300,4,무소울 1이상 생성 지형 1 파괴,on_enchant_expire,0턴 발동; 적 생성 무소울 ≥ 아군,,enemy_backfield_terrain,destroy,"pick=무소울 1 이상 생성 지형, 백필드 앞에서부터 첫 장",instant,high,재검수 수정
-X01301,1,"아군핸드 지형제외한 유소울있는 카드 1,2의 유소울을 NCS로 변경하고",on_enchant,슬롯 무속성,,ally_hand_all,convert_soul,"to=NCS;pick=유소울 있는 비지형 핸드 1,2",n_turns:1,high,재검수 수정
+X01301,1,"아군핸드 지형제외한 유소울있는 카드 1,2의 유소울을 NCS로 변경하고",on_enchant,슬롯 무속성,,ally_hand_all,convert_soul,"to=NCS;pick=유소울 있는 비지형 핸드 1,2",permanent,high,재검수 수정
 X01301,2,아군 필드 유닛 1에게소울체인지기선제압 영구 부여,on_enchant,슬롯 카드가 무속성; 대상 없음,,ally_field_unit_1,grant_skill,"skill=소울체인지,기선제압",permanent,high,재검수 수정
 X01301,3,0턴 발동시 적 생성 무소울이아군 이상이면 적 백필드 LP=0,on_enchant_expire,적 생성 무소울 ≥ 아군,,enemy_player,modify_lp,lp=0,instant,high,사용자확인: 적 플레이어의 랜드포인트(LP)를 0으로 강제 초기화; 인첸트1210(Opus)
 X01301,4,무소울 1이상 생성 지형 1 파괴,on_enchant_expire,0턴 발동; 적 생성 무소울 ≥ 아군,,enemy_backfield_terrain,destroy,"pick=무소울 1 이상 생성 지형, 백필드 앞에서부터 첫 장",instant,high,재검수 수정
