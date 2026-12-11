@@ -1,0 +1,84 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X07260,FIX,c1→r1; c2→r2,DURATION;TARGET,"weq는 허용값 아님, 장착 유닛은 자신"
+X07270,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND;DURATION,만능능력 value/조건 형식 통일
+X07280,OK,c1→r1; c2→r2,,
+X07281,OK,c1→r1; c2→r2; c3→r3,,
+X07282,OK,c1→r1,,
+X07283,FIX,c1→r1,COND;MISSING,"상성 조건 누락, 코인-10% 누락"
+X07284,OK,c1→r1,,
+X07285,FIX,c1→r1,COND;MISSING,"상성 조건 누락, 코인률+10% 누락"
+X07286,FIX,c1→r1; c2→r2,COND;MISSING,"상성 조건 누락, 코인+10% 누락"
+X07287,FIX,c1→r1; c2→r2,VALUE,상태 이름 표기
+X07288,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식
+X07289,FIX,c1→r1; c2→r2,COND;MISSING;DURATION,"상성 조건 누락, 코인 누락, 자기 강화 기간"
+X07290,FIX,c1→r1,COND,상성 조건 누락
+X07291,OK,c1→r1,,
+X07292,FIX,c1→r1,COND,상성 조건 누락
+X07293,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"공격력 계산은 자신, 교체 value"
+X07294,OK,c1→r1; c2→r2,,
+X07296,OK,c1→r1; c2→r2,,
+X07297,OK,c1→r1; c2→r2,,
+X07299,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;COND,"다음 위치 target, 소각장 삭제는 destroy"
+X07300,FIX,c1→r1; c2→r2; c3→r3,TRIGGER;DURATION,기선제압은 피해를 받을 때의 1회성 감소
+X07301,OK,c1→r1; c2→r2; c3→r3,,
+X07302,OK,c1→r1; c2→r2; c3→r3,,
+X07303,OK,c1→r1; c2→r2; c3→r3,,
+X07304,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식
+X07306,OK,c1→r1; c2→r2; c3→r3,,
+X07307,OK,c1→r1; c2→r2,,
+X07308,OK,c1→r1; c2→r2,,
+X07309,OK,c1→r1; c2→r2,,
+X07310,OK,c1→r1; c2→r2,,
+X07311,OK,c1→r1; c2→r2,,
+X07312,OK,c1→r1; c2→r2; c3→r3,,
+X07313,FIX,c1→r1; c2→r2,DURATION,핸드 유닛 능력치 변경 기간
+X07315,OK,c1→r1,,
+X07316,FIX,c1→r1,DURATION;MISSING,"장착 기간, 야누스 기술 효과 누락"
+X07318,FIX,c1→r1; c2→r2,TARGET;COND;MISSING,"상성효과는 왼쪽 카드(자신)가 받음, HC-1 누락"
+X07319,OK,c1→r1,,
+X07321,OK,c1→r1,,
+X07323,OK,c1→r1,,
+X07325,OK,c1→r1,,
+X07326,OK,c1→r1,,
+X07328,OK,c1→r1,,
+X07329,OK,c1→r1,,
+X07331,OK,c1→r1; c2→r2,,
+X07332,OK,c1→r1; c2→r2,,
+X07333,OK,c1→r1; c2→r2,,
+X07334,FIX,c1→r1; c2→r2; c3→r3,SPLIT;TARGET;COND,"DP 막힘 조건은 HP 감소에만 적용, 상성은 자신이 받는 쪽만"
+X07335,OK,c1→r1; c2→r2,,
+X07336,OK,c1→r1; c2→r2,,
+X07337,OK,c1→r1; c2→r2,,
+X07339,OK,c1→r1; c2→r2,,
+X07341,OK,c1→r1,,
+X07342,OK,c1→r1,,
+X07343,OK,c1→r1,,
+X07344,OK,c1→r1,,
+X07345,OK,c1→r1,,
+X07346,FIX,c1→r1; c2→r2,TARGET;COND;MISSING,"상성효과는 왼쪽 카드(자신)가 받음, 코인 누락"
+X07347,OK,c1→r1,,
+X07348,OK,c1→r1,,
+X07350,OK,c1→r1; c2→r2; c3→r3,,
+X07351,OK,c1→r1,,
+X07352,OK,c1→r1,,
+X07354,FIX,c1→r1,SPLIT,DP 막힘 조건은 HP 감소에만 적용
+X07356,OK,c1→r1,,
+X07357,FIX,c1→r1,TRIGGER;DURATION,기선제압은 피해를 받을 때의 1회성 감소
+X07359,OK,c1→r1,,
+X07360,OK,c1→r1,,
+X07361,OK,c1→r1; c2→r2,,
+X07362,FIX,c1→r1,VALUE,상태 이름 표기
+X07363,FIX,c1→r1,MISSING,상성효과 누락
+X07364,FIX,c1→r1; c2→r2,SPLIT;TARGET;COND,"DP 막힘 조건은 HP 감소에만 적용, 상성효과는 자신이 받음"
+X07366,FIX,c1→r1; c2→r2,TARGET;COND,상성효과는 왼쪽 카드(자신)가 받음
+X07367,FIX,c1→r1; c2→r2,TARGET;COND,상성효과는 왼쪽 카드(자신)가 받음
+X07369,FIX,c1→r1; c2→r2,TARGET;COND,상성효과는 자신이 받음
+X07373,FIX,c1→r1; c2→r2,TARGET;COND,상성효과는 자신이 받음
+X07374,FIX,c1→r1; c2→r2,TARGET;COND,상성효과는 자신이 받음
+X07375,FIX,c1→r1,TARGET;VALUE,상성효과는 미니샌드웜이 받으므로 이 카드 효과 없음
+X07376,FIX,c1→r1; c2→r2,OTHER,상성효과는 리틀람히르가 받는 줄이라 삭제
+X07377,FIX,c1→r1; c2→r2,VALUE,value 형식
+X07378,OK,c1→r1; c2→r2,,
+X07379,OK,c1→r1; c2→r2,,
+X07380,OK,c1→r1; c2→r2,,
+X07382,OK,c1→r1,,
