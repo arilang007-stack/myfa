@@ -1,0 +1,56 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X08302,OK,c1→r1; c2→r2; c3→r3,,
+X08312,FIX,c1→r1,VALUE;MISSING,"상태 표기, 눈높이교육 효과 누락"
+X08349,FIX,c1→r1,VALUE;DURATION,아이템 장착 표기
+X08350,FIX,c1→r1,VALUE;DURATION,아이템 장착 표기
+X08354,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;OTHER,"상대 대상/값 표기, 성장 장착, 상성효과는 자신이 받는 쪽만"
+X08357,FIX,c1→r1; c2→r2,TARGET;VALUE;DURATION,"상대 대상/값 표기, 성장 장착"
+X08360,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;MISSING,"공포공격은 추가 데미지, 4차 강화 값 표기, 상성효과 누락"
+X08361,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;VALUE;MISSING,"상대 대상/값 표기, 4차 강화 값 표기, 상성효과 누락"
+X08362,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;MISSING,"용맹공격은 추가 데미지, 4차 강화 값 표기, 상성효과 누락"
+X08363,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;MISSING,"값 표기, 상성효과 누락"
+X08364,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;DURATION;MISSING,"핸드 카드 능력치 변경, 4차 강화 값 표기, 상성효과 누락"
+X08365,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;SPLIT;VALUE;MISSING,"set/modify 분리, 4차 강화 값 표기, 상성효과 누락"
+X08390,FIX,c1→r1; c2→r2,TARGET;VALUE;MISSING,"최고레벨 대상/장착 표기, 상성효과 누락"
+X08415,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,상대 대상/값 표기
+X08425,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,"값 표기, 상대 대상"
+X08428,FIX,c1→r1; c2→r2,VALUE;TARGET,"강한공포는 추가 데미지, 상태 표기"
+X08431,FIX,c1→r1; c2→r2,VALUE,솔생성/상태 값 표기
+X08433,FIX,c1→r1; c2→r2,TARGET;VALUE,상대 대상/값 표기
+X08449,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;COND;MISSING,"기선제압 값, 트랜지션 상태 효과 누락, 신비의숲 조건"
+X08466,FIX,c1→r1; c2→r2,TARGET;VALUE;MISSING,"매료공격 값/대상, 기선제압 누락, 상태 표기"
+X08467,FIX,c1→r1; c2→r2,VALUE;MISSING;TARGET,"주문제압 대상/값, 기선제압 누락"
+X08468,FIX,c1→r1; c2→r2,VALUE;DURATION;MISSING,"핸드 카드 능력치, 기선제압 누락"
+X08469,FIX,c1→r1; c2→r2,TARGET;VALUE;MISSING,"환상제어 대상/값, 기선제압 누락"
+X08470,FIX,c1→r1; c2→r2,COND;VALUE;MISSING,"강철화 조건/값, 기선제압 누락"
+X08471,FIX,c1→r1; c2→r2,TARGET;VALUE;MISSING,"방패파괴 대상/값, 기선제압 누락"
+X08484,FIX,c1→r1,TARGET;DURATION,일격필살 대상
+X08520,FIX,c1→r1; c2→r2; c3→r3,VALUE;TARGET;COND,초음파/극지/상태제거 값 표기
+X08532,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET;VALUE,"상대 대상/값, 트랜스포메이션 값 표기"
+X08535,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET;VALUE,"방어무시 표기, 트랜스포메이션 값 표기"
+X08536,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,COND;VALUE,"강철화 조건/값, 트랜스포메이션 값 표기"
+X08537,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,SPLIT;TARGET;VALUE,"석화공격 분리, 트랜스포메이션 값 표기"
+X08538,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET;VALUE,"순화능력 대상/값, 트랜스포메이션 값 표기"
+X08551,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;DURATION;MISSING,"장착/스킬 표기, 섀도우오라 비용, 아이템 파괴 누락"
+X08596,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;COND,"환상제거 대상/값, 만능능력 표기"
+X08598,FIX,c1→r1; c2→r2,VALUE,무소울 값 표기
+X08621,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,"반격 없음 대상, 상태 값 표기"
+X08623,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,"돌진공격 표기, 상태 값 표기"
+X08740,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;MISSING,"저주공격 대상/값, 섀도우스킬 비용"
+X08742,FIX,c1→r1; c2→r2; c3→r3,VALUE,"공격복제 표기, 섀도우스킬 비용"
+X08744,FIX,c1→r1; c2→r2; c3→r3,VALUE,"돌진공격 표기, 섀도우스킬 비용"
+X08815,FIX,c1→r1; c2→r2,VALUE,기술봉쇄/무소울 값 표기
+X08816,FIX,c1→r1; c2→r2,VALUE,"돌진공격 표기, 무소울 값 표기"
+X08885,FIX,c1→r1,MISSING,상성효과 누락
+X08889,FIX,c1→r1,TARGET;VALUE;MISSING,"용맹공격 표기, 상성효과 누락"
+X08896,FIX,c1→r1,TARGET;VALUE;MISSING,"기술봉쇄 표기, 상성효과 누락"
+X08904,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;COND,"저주공격 대상/값, 만능능력 표기"
+X08906,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TRIGGER;VALUE;COND,"기선제압 표기, 만능능력 표기"
+X08908,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;COND,"방어무시 표기, 만능능력 표기"
+X08910,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;COND,"돌진공격 표기, 만능능력 표기"
+X08919,FIX,c1→r1,MISSING,그림자제거 누락
+X08924,FIX,c1→r1,MISSING;VALUE,"그림자제거 누락, 기술봉쇄 표기"
+X08925,FIX,c1→r1,MISSING;VALUE,"그림자제거 누락, 강한공포 표기"
+X08934,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기
+X08937,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기
+X08941,FIX,c1→r1,VALUE;MISSING,"무소울 값 표기, 소환 상태 누락"

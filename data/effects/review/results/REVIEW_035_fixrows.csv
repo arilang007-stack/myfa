@@ -1,0 +1,211 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08312,1,해당 유닛은 소환시 눈높이교육 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=눈높이교육,persistent,high,재검수 수정
+X08312,2,자신의 무소울 이하 레벨을 가진 적 필드 유닛 전체 공방 -3,passive,상태=눈높이교육; 적 유닛 레벨 ≤ 자신 무소울 수,∅,all_enemies,modify_stats,ap=-3;dp=-3,persistent,medium,재검수 추가
+X08349,1,"적 1 파괴시, 자신에게 패황의대부 장착.",on_kill,적 1 파괴시,∅,self,equip_card,card=패황의대부,while_equipped,high,재검수 수정
+X08350,1,"적 1 파괴시, 자신에게 패황의갑주 장착.",on_kill,적 1 파괴시,∅,self,equip_card,card=패황의갑주,while_equipped,high,재검수 수정
+X08354,1,상대의 HP=1,on_attack,AP≥1,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08354,2,4턴째 정해진 아이템 장착,turn_start,성장 유닛; 소환 후 4턴째; 기존 아이템 미장착,∅,self,equip_card,card=야자열매,while_equipped,high,재검수 수정
+X08354,3,레니이닛 → 프리프 : AP/HP +1,passive,상성카드=프리프,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08357,1,"상대는 AP-1 , DP-1",on_attack,AP≥1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08357,2,4턴째 정해진 아이템 장착,turn_start,성장 유닛; 소환 후 4턴째; 기존 아이템 미장착,∅,self,equip_card,card=클라우드크림,while_equipped,high,재검수 수정
+X08360,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,공격 대상 레벨≤자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08360,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08360,3,"베리얼 -> 죽음의기사 : AP +2, -10%",passive,상성카드=죽음의기사,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08360,4,"베리얼 -> 죽음의기사 : AP +2, -10%",passive,상성카드=죽음의기사,∅,self,modify_coin,coin_rate=-10%,while_on_field,high,재검수 추가
+X08360,5,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08360,6,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08360,7,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08361,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP≥1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X08361,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08361,3,"모아지쿠이 -> 니드호그 : AP +2, DC-1",passive,상성카드=니드호그,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08361,4,"모아지쿠이 -> 니드호그 : AP +2, DC-1",passive,상성카드=니드호그,∅,self,modify_coin,dp_coin=-1,while_on_field,high,재검수 추가
+X08361,5,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08361,6,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08361,7,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08362,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,공격 대상 레벨≥자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08362,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08362,3,"오코시오 -> 패스파인더 : AP+2, +10%",passive,상성카드=패스파인더,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08362,4,"오코시오 -> 패스파인더 : AP+2, +10%",passive,상성카드=패스파인더,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08362,5,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08362,6,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08362,7,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08363,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X08363,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08363,3,"샤일에데스 -> 파프니르 : AP+2, HC+1",passive,상성카드=파프니르,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08363,4,"샤일에데스 -> 파프니르 : AP+2, HC+1",passive,상성카드=파프니르,∅,self,modify_coin,hp_coin=+1,while_on_field,high,재검수 추가
+X08363,5,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08363,6,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08363,7,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08364,1,아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,high,재검수 수정
+X08364,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08364,3,"일제작 -> 그레모리 : AP+2, 10%",passive,상성카드=그레모리,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08364,4,"일제작 -> 그레모리 : AP+2, 10%",passive,상성카드=그레모리,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08364,5,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08364,6,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08364,7,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08365,1,"상대는 AP=0, DP+1",on_attack,AP≥1,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
+X08365,2,DP+1,on_attack,AP≥1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,재검수 추가
+X08365,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,사용 가능 무소울+1,instant,high,1차 강화
+X08365,4,"데브데네 -> 필기엔 : AP+2, +10%",passive,상성카드=필기엔,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X08365,5,"데브데네 -> 필기엔 : AP+2, +10%",passive,상성카드=필기엔,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08365,6,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08365,7,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08365,8,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08390,1,적 필드 최고레벨유닛 1에게 초콜릿 카드 장착,on_attack,AP≥1,∅,enemy_field_unit_highest_level,equip_card,card=초콜릿,while_equipped,high,재검수 수정
+X08390,2,"자신 파괴시, 적 필드 인첸트1 파괴",on_destroy,자신 파괴시,∅,slot_enchant,destroy,적 필드 인첸트1 파괴,instant,high,씰브레이커
+X08390,3,"새콤함의정령 → 달콤함의마녀 : HP+1, 코인확률 +10%",passive,상성카드=달콤함의마녀,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X08390,4,"새콤함의정령 → 달콤함의마녀 : HP+1, 코인확률 +10%",passive,상성카드=달콤함의마녀,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08415,1,상대 유닛의 AP/DP를 영구히 2 감소,on_attack,AP≥1; 공격 후,∅,opponent,modify_stats,ap=-2;dp=-2,permanent,high,재검수 수정
+X08415,2,상대 유닛이 자신보다 레벨 미만이면 파괴,on_destroy,자신 파괴시; 상대 레벨<자신 레벨,∅,opponent,destroy,,instant,high,재검수 수정
+X08415,3,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,자신 파괴시; 상대 레벨>자신 레벨,∅,opponent,apply_status,status=고갈,n_turns:3,high,재검수 수정
+X08425,1,"상대 유닛이 DP1이상이면, AP+2/HP+1 후 공격",on_attack,AP 1 이상 공격; 상대 DP≥1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,high,재검수 수정
+X08425,2,"상대 유닛이 DP2이상이면, AP+4/HP+2 후 공격",on_attack,AP 1 이상 공격; 상대 DP≥2,∅,self,modify_stats,ap=+4;hp=+2,this_attack,high,재검수 수정
+X08425,3,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,opponent,destroy,,instant,high,재검수 수정
+X08425,4,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,opponent,apply_status,status=고갈,n_turns:3,high,재검수 수정
+X08428,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,대상 레벨이 자신 이하,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X08428,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,재검수 수정
+X08431,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP≥1,∅,own_player,generate_soul,type=자신 속성;count=1;when=next_turn,n_turns:1,high,재검수 수정
+X08431,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,재검수 수정
+X08433,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X08433,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축,n_turns:3,high,재검수 수정
+X08449,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X08449,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션,persistent,high,재검수 수정
+X08449,3,3~4장 : 흡혈공격,passive,트랜지션 상태; 아군 핸드 카드 수 3~4,∅,self,grant_skill,skill=흡혈공격;scope=공격기술,persistent,medium,재검수 추가
+X08449,4,5장 : 석화공격,passive,트랜지션 상태; 아군 핸드 카드 수 5,∅,self,grant_skill,skill=석화공격;scope=공격기술,persistent,medium,재검수 추가
+X08449,5,아군 필드 맨 뒤에 페어리퀸1을 행동가능으로 소환,on_kill,트랜지션 상태; 아군 핸드 카드 수 0~2 또는 6; 적 1 파괴,∅,last_ally_field_unit,create_card,card=페어리퀸;count=1;destination=아군 필드 맨 뒤;state=행동가능,instant,high,재검수 수정
+X08449,6,공격기술을 재생능력으로 변경,on_kill,트랜지션 상태; 아군 핸드 카드 수 0~2 또는 6; 적 1 파괴,∅,last_ally_field_unit,replace_skill,skill=재생능력;scope=공격기술,instant,high,재검수 수정
+X08466,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
+X08466,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08466,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08467,1,"상대가 마법이면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP≥1;상대 카드 종류=마법,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,재검수 수정
+X08467,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08467,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08468,1,아군 핸드 유닛 1에 DP+1 을 한다,on_attack,AP≥1,∅,ally_hand_unit_one,modify_stats,dp=+1,hand_then_1turn,high,재검수 수정
+X08468,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08468,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08469,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP≥1;적 유닛 상태 보유,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,재검수 수정
+X08469,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08469,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08470,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,재검수 수정
+X08470,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08470,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08471,1,상대의 DP=0,on_attack,AP≥1,∅,opponent,set_stats,dp=0,n_turns:1,high,재검수 수정
+X08471,2,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바상태,persistent,high,재검수 수정
+X08471,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X08484,1,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP≥1;적 유닛 코인이 모두 앞면,∅,opponent,destroy,,instant,high,재검수 수정
+X08520,1,"적 행동가능 다음 유닛은 AP, DP-3",on_attack,AP≥1,∅,next_enemy_field_unit,modify_stats,ap=-3;dp=-3,n_turns:1,high,재검수 수정
+X08520,2,"자신 파괴시, 적 필드 2번 슬롯에 극지대 인첸트를 장착",on_destroy,자신 파괴시,∅,slot_enchant,equip_card,card=극지대;slot=적 필드 2번,while_on_field,high,재검수 수정
+X08520,3,적 필드의 상태를 보유한 유닛1의 모든 상태를 제거,activated,상태 보유 적 유닛 1,●●,all_enemies,remove_status,status=all;count=1,instant,high,재검수 수정
+X08532,1,"상대 AP-2 , DP-2",on_attack,AP≥1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08532,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=트랜스포메이션,persistent,high,재검수 수정
+X08532,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08532,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08532,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08532,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08532,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08532,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08535,1,상대의 DP를 무시하고 HP를 직접 공격한다,on_attack,∅,∅,opponent,ignore_dp,,this_attack,high,재검수 수정
+X08535,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=트랜스포메이션,persistent,high,재검수 수정
+X08535,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08535,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08535,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08535,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08535,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08535,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08536,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP≥2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,재검수 수정
+X08536,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=트랜스포메이션,persistent,high,재검수 수정
+X08536,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08536,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08536,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08536,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08536,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08536,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08537,1,"상대는 AP=0, DP+1",on_attack,AP≥1,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
+X08537,2,DP+1,on_attack,AP≥1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,재검수 추가
+X08537,3,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=트랜스포메이션,persistent,high,재검수 수정
+X08537,4,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08537,5,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08537,6,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08537,7,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08537,8,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08537,9,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08538,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP≥1;상대 AP≥5,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X08538,2,트랜스포메이션 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=트랜스포메이션,persistent,high,재검수 수정
+X08538,3,아군 필드 유닛수가 적 필드 유닛수 미만이면,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수<적 필드 유닛 수,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08538,4,적 필드 유닛수 초과면 레벨+1 후,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08538,5,AP/HP+1,on_status_start,트랜스포메이션 상태; 아군 필드 유닛 수>적 필드 유닛 수,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08538,6,"아군 필드 유닛수가 적 필드 유닛수와 같으면 레벨+1,",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_level,level=+1,persistent,high,재검수 수정
+X08538,7,"AP/HP+1, 기선제압 방어기술 추가 부여",on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,modify_stats,ap=+1;hp=+1,persistent,high,재검수 수정
+X08538,8,기선제압 방어기술 추가 부여,on_status_start,트랜스포메이션 상태; 양측 필드 유닛 수 동일,∅,self,grant_skill,skill=기선제압,persistent,high,재검수 수정
+X08551,1,"적 1 파괴시, 자신에게 탈렌티움 아이템을 장착시키고",on_kill,적 유닛 1 파괴,∅,self,equip_card,card=탈렌티움,while_equipped,high,재검수 수정
+X08551,2,공격기술을 영구히 일반공격으로 변경한다,on_kill,적 유닛 1 파괴,∅,self,replace_skill,skill=일반공격;scope=공격기술,permanent,high,재검수 수정
+X08551,3,"○○○, +3 / 0 / +3",passive,탈렌티움 장착,∅,self,modify_stats,ap=+3;hp=+3,while_equipped,high,재검수 수정
+X08551,4,"자신이 장착한 탈렌티움 아이템을 파괴한 후, AP/HP 3 영구증가",activated,탈렌티움 장착,●●,self,modify_stats,ap=+3;hp=+3,permanent,high,재검수 수정
+X08551,5,자신이 장착한 탈렌티움 아이템을 파괴한 후,activated,탈렌티움 장착,●●,slot_card,destroy,card=탈렌티움,instant,medium,재검수 추가
+X08596,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 해당 상태를 영구히 제거",on_attack,AP≥1;적 유닛 상태 보유,∅,opponent,remove_status,status=all,permanent,high,재검수 수정
+X08596,2,3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08596,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08598,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X08598,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08621,1,AP 1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP≥1;상대에게 데미지를 줌,∅,opponent,no_counterattack,,this_attack,high,재검수 수정
+X08621,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,high,재검수 수정
+X08621,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08621,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,upkeep=+2,permanent,high,재검수 수정
+X08623,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X08623,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X08623,3,소환시 포비든코스트 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=포비든코스트,n_turns:1,high,재검수 수정
+X08623,4,아군 백필드 생성 유소울이 2종류 이상이면 자신 유지비 영구 2 증가,on_status_start,아군 백필드 생성 유소울 2종류 이상,∅,self,modify_upkeep,upkeep=+2,permanent,high,재검수 수정
+X08740,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP≥1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08740,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,○○,self,grant_skill,skill=강한증오;scope=방어기술,permanent,high,재검수 수정
+X08740,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08742,1,공격복제 : AP 1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP≥1,∅,self,set_attack_power,attack_power=상대 AP,this_attack,high,재검수 수정
+X08742,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,○○,self,grant_skill,skill=강한증오;scope=방어기술,permanent,high,재검수 수정
+X08742,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08744,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X08744,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,○○,self,grant_skill,skill=강한증오;scope=방어기술,permanent,high,재검수 수정
+X08744,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08815,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X08815,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08816,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대를 공격시,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X08816,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08885,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X08885,2,"퓨리코볼트 → 페이널 : DC-1, AP +1",passive,상성카드=퓨리코볼트,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08885,3,"퓨리코볼트 → 페이널 : DC-1, AP +1",passive,상성카드=퓨리코볼트,∅,self,modify_coin,dp_coin=-1,while_on_field,high,재검수 추가
+X08889,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,대상 레벨이 자신 이상,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X08889,2,"전투노예S → 게르도 : HP+1, +10%",passive,상성카드=전투노예S,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X08889,3,"전투노예S → 게르도 : HP+1, +10%",passive,상성카드=전투노예S,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08896,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X08896,2,동방용왕 → 딥오션스피릿 : AP+1,passive,상성카드=동방용왕,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08904,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP≥1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08904,2,3차 강화 카드는 만능능력 유닛입니다.,passive,3차 강화 유닛,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08904,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08904,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08906,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X08906,2,3차 강화 카드는 만능능력 유닛입니다.,passive,3차 강화 유닛,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08906,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08906,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08908,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,,this_attack,high,재검수 수정
+X08908,2,3차 강화 카드는 만능능력 유닛입니다.,passive,3차 강화 유닛,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08908,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08908,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08910,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X08910,2,3차 강화 카드는 만능능력 유닛입니다.,passive,3차 강화 유닛,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08910,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,3차 강화 유닛,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X08910,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,장착 아이템 레벨<자신 레벨;3차 강화 유닛,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X08919,1,"AP 1 이상 공격시, 상대의 DP를 무시하고 HP를 직접 공격한다.",on_attack,AP≥1,∅,opponent,ignore_dp,,this_attack,high,재검수 수정
+X08919,2,"자신 파괴시, 적 필드 섀도우 능력을 보유한 유닛 1의 섀도우 능력을 영구히 제거한다",on_destroy,적 필드 섀도우 능력 보유 유닛 1,∅,all_enemies,remove_ability,ability=섀도우;count=1,permanent,medium,재검수 추가
+X08924,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다.",on_attack,AP≥1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X08924,2,"자신 파괴시, 적 필드 섀도우 능력을 보유한 유닛 1의 섀도우 능력을 영구히 제거한다",on_destroy,적 필드 섀도우 능력 보유 유닛 1,∅,all_enemies,remove_ability,ability=섀도우;count=1,permanent,medium,재검수 추가
+X08925,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,대상 레벨이 자신 이하,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X08925,2,"자신 파괴시, 적 필드 섀도우 능력을 보유한 유닛 1의 섀도우 능력을 영구히 제거한다",on_destroy,적 필드 섀도우 능력 보유 유닛 1,∅,all_enemies,remove_ability,ability=섀도우;count=1,permanent,medium,재검수 추가
+X08934,1,"시체먹기 : 적 1 파괴시, 자신의 HP를 2 증가시킨다.",on_kill,∅,∅,self,modify_stats,hp=+2,instant,high,재검수 수정
+X08934,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08934,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,∅,∅,self,apply_status,status=하급 스트랭스,n_turns:1,high,재검수 수정
+X08934,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,∅,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08937,1,"연환공격 : AP 1 이상 공격시, 아군 필드 다음 유닛 AP를 1 증가시킨다.",on_attack,AP≥1,∅,next_ally_field_unit,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X08937,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08937,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08937,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08941,1,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=1,instant,high,재검수 수정
+X08941,2,소환시 하급생명회복 상태를 1턴간 부여,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 추가
+X08941,3,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 추가
