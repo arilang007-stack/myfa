@@ -1,0 +1,8 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02561,1,+2 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,∅
+X02561,2,C+1,passive,∅,∅,equipped_unit,modify_coin,coin=+1,while_equipped,medium,재검수 수정
+X02561,3,데스상태,on_equip,장착 유닛이 3차강화능력 보유,∅,equipped_unit,apply_status,status=데스상태,n_turns:3,medium,재검수 수정
+X02561,4,"기술무력화 : AP1 이상 공격시, 상대 유닛이 특수능력을 보유하고 있다면 일반공격으로 변경 후 AP/DP=0",on_attack,AP ≥ 1; 상대가 특수능력 보유,∅,opponent,replace_skill,skill=일반공격;ap=0;dp=0,n_turns:1,high,∅
+X02561,5,열사상태,on_equip,장착 유닛이 3차강화능력 보유,∅,equipped_unit,apply_status,status=열사상태,n_turns:3,medium,재검수 수정
+X02561,6,소울코스트시 자신의 유소울 1개를 무소울로 교체.,on_soul_cost,열사상태 보유,∅,equipped_unit,convert_soul,from=유소울;to=무소울;count=1,n_turns:3,high,재검수 수정
+X02561,7,상태 해제시 해당 상태가 해제된 유닛 소멸,on_status_end,상태=데스상태,∅,self,destroy,∅,instant,high,재검수 수정
