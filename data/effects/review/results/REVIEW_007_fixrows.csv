@@ -117,4 +117,5 @@ X00992,1,메이플러 카드로 교체,on_enchant,슬롯 카드가 마법,∅,sl
 X00992,2,실패시 숲의시작인챈트가 위치한 필드 슬롯의 이전 필드 슬롯으로 이동,on_enchant,메이플러 카드 교체 실패,∅,slot_enchant,move_card,destination=이전 슬롯,instant,high,재검수 수정
 X00994,1,아군 핸드빈공간에 무도회가면 카드 1생성,on_enchant,슬롯 카드가 마법,∅,ally_hand_all,create_card,card=무도회가면;count=1,instant,high,인첸트1210(Opus)
 X00994,2,실패시엔 무도회장입구 인챈트 즉시 파괴,on_enchant,무도회가면 카드 생성 실패,∅,slot_enchant,destroy,∅,instant,high,재검수 수정
-X00949,1,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,슬롯 유닛 아이템 장착,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,재검수 수정
+X00949,1,아이템을 마지막잎새 아이템 카드로 교체,on_enchant,슬롯 유닛 아이템 장착,,slot_unit,transform_card,card=장착 아이템→마지막잎새,instant,high,인첸트1210(Opus)
+X00949,2,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,슬롯 유닛 아이템 장착,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,재검수 수정
