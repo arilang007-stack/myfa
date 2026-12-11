@@ -74,7 +74,7 @@ X04964,1,아군 필드 암흑유닛 1의 레벨미만 / 인 적 필드 유닛 �
 X04965,1,아군 백필드의 저주의땅 카드 수 / 이하 레벨의 적군 필드 카드 전체 / 행동불능,activated,대상 적 필드 카드 레벨≤아군 백필드 저주의땅 카드 수; 배틀필드 카드 제외,∅,all_enemies,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
 X04965,2,아군 핸드 슬롯 10이 빈 / 공간일 경우 백필드 저주의땅 카 / 드 1파괴 후 핸드로 재생성,activated,아군 핸드 슬롯10이 빈공간,∅,ally_hand_card_one,move_card,아군 백필드 저주의땅 지형1을 아군 핸드로 이동,instant,medium,복합 효과
 X04966,1,아군 암흑 유닛 1파괴,activated,∅,∅,ally_field_unit_1,destroy,아군 암흑 유닛1,instant,medium,복합 효과
-X04966,2,파괴된 / 유닛과 레벨이 동일한 적군 필드 / 유닛들은 턴 십의 자리 수 만큼의 / 유지턴을 가지는 데스상태 부여,activated,적 필드 유닛 레벨=파괴된 아군 암흑 유닛 레벨,∅,all_enemies,apply_status,status=데스상태;;turns=현재 턴 십의 자리 수,n_turns:1,medium,재검수 수정
+X04966,2,파괴된 / 유닛과 레벨이 동일한 적군 필드 / 유닛들은 턴 십의 자리 수 만큼의 / 유지턴을 가지는 데스상태 부여,activated,적 필드 유닛 레벨=파괴된 아군 암흑 유닛 레벨,∅,all_enemies,apply_status,status=데스;turns=현재 턴 십의 자리 수,variable_turns,medium,재검수 수정
 X04967,1,"아군 불 속성 유닛 수만큼의 적군 / 필드 유닛은 턴 일의 자리수로 DP / 감소, 턴 십의 자리수로 HP감소",activated,∅,∅,all_enemies,modify_stats,dp=-(현재 턴 일의 자리 수);hp=-(현재 턴 십의 자리 수);count=아군 불속성 유닛 수,n_turns:1,medium,재검수 수정
 X04968,1,아군 적군 핸드 카드수가 같으면,activated,아군·적군 핸드 카드 수가 같음,∅,all_enemies,modify_stats,ap=-(아군·적군 핸드 카드 수 합);dp=-(아군·적군 핸드 카드 수 합);hp=-(아군·적군 핸드 카드 수 합),n_turns:1,medium,재검수 수정
 X04969,1,적군 핸드 마법 카드 1의 레벨이 / 아군 핸드 물 마법 1의 레벨 미만 / 이면 소각,activated,적 핸드 마법1 레벨<아군 핸드 물속성 마법1 레벨,∅,enemy_hand_card_one,discard_card,적 핸드 마법 카드1 소각,instant,medium,복합 효과

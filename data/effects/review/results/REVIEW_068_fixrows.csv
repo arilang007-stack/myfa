@@ -37,7 +37,7 @@ X04633,2,AP 감소 수치로 해당 유닛을 제외한 적 필드 유닛 전체
 X04634,1,아군 필드 유닛 1에게 정예 상태 3턴간 부여,activated,∅,∅,ally_field_unit_1,apply_status,status=정예,n_turns:3,high,재검수 수정
 X04634,2,상태 부여시 아군 남은 유소울 중 가장 많은 유소울 수만큼 자신의 공체와 레벨 증가,on_status_start,정예 상태 부여,∅,self,modify_stats,ap=+(가장 많은 아군 잔여 유소울 수);hp=+(가장 많은 아군 잔여 유소울 수),n_turns:3,medium,재검수 수정
 X04634,3,증가하는 레벨은 모두 무소울 (최대10),on_status_start,정예 상태 부여,∅,self,modify_level,level=+(가장 많은 아군 잔여 유소울 수);cost=무소울;max=10,n_turns:3,medium,재검수 수정
-X04636,1,아군 필드 비스트 종족 유닛에게 자신의 킬수만큼의 유지턴을 지닌 코인증여상태 부여,activated,아군 필드 비스트 종족 유닛,∅,all_allies,apply_status,status=코인증여;turns=해당 유닛 킬수,n_turns:1,medium,재검수 수정
+X04636,1,아군 필드 비스트 종족 유닛에게 자신의 킬수만큼의 유지턴을 지닌 코인증여상태 부여,activated,아군 필드 비스트 종족 유닛,∅,all_allies,apply_status,status=코인증여;turns=해당 유닛 킬수,variable_turns,medium,재검수 수정
 X04636,2,유닛의 코인 수가 2개 증가된다.,on_status_start,코인증여 상태 부여,∅,self,modify_coin,coin=+2,n_turns:1,high,∅
 X04637,1,아군 적군 핸드 카드수 합보다 AP가 높은 유닛은 AP=0,activated,대상 AP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,재검수 수정
 X04637,2,은 유닛은 HP=1.,activated,대상 HP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,hp=1,n_turns:1,medium,재검수 수정

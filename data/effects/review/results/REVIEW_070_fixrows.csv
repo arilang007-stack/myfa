@@ -52,6 +52,8 @@ X04779,4,적 유닛 1이 장비인 경우 : 행동불능 후 속박상태 1턴 �
 X04779,5,적 유닛 1이 야수인 경우 : 행동 불능,activated,아군 필드 유닛1이 마법 유닛; 적 유닛1이 야수,∅,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
 X04779,6,1이 만능인 경우 : 효과 없음,activated,적 유닛1이 만능,∅,enemy_field_unit_1,none,만능이면 효과 없음,instant,medium,조건 행
 X04779,7,적 유닛1이 배틀필드에 있을 경우 상대 필드 맨 뒤로 이동시킨 후 효과발동,activated,적 유닛1이 배틀필드에 있음,∅,enemy_field_unit_1,move_card,상대 필드 맨 뒤; 행동불능 상태 등 별도 언급 없음,instant,medium,이동 선행 조건·세부 상태 불명
+X04783,1,"면 1턴, 짝수면 2턴간 화염영혼",activated,∅,∅,all_enemies,apply_status,"status=화염영혼;filter=이름 글자 수 홀수=1턴, 짝수=2턴;count=남은 불소울",n_turns:1,medium,재검수 수정
+X04783,2,상태가 해제되면 지옥행인으로 교체,on_status_end,∅,∅,self,transform_card,지옥행인,instant,medium,상태 해제 시 교체
 X04784,1,아군 필드 데몬종족 유닛 1 행동,activated,∅,∅,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
 X04784,2,"적 필드 유닛 1,2 방체 단계",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 데몬 유닛1 AP 절반(올림);order=DP→HP,instant,medium,재검수 수정
 X04784,3,"적 필드 유닛 1,2 방체 단",activated,∅,∅,enemy_field_unit_2,deal_damage,damage=아군 데몬 유닛1 AP 절반(올림);order=DP→HP,instant,medium,재검수 수정
