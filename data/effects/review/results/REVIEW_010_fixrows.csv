@@ -1,0 +1,21 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01223,1,"""몬소드"" 아이템을 장착시킨 후",on_enchant,"슬롯 레벨 > 유지턴",,slot_unit,equip_card,item=몬소드,while_equipped,high,재검수 수정
+X01223,2,슬롯 유닛을 아군 덱 맨 위로 이동시킨다.,on_enchant,"슬롯 레벨 > 유지턴",,slot_unit,move_card,destination=아군 덱 맨 위,instant,high,인첸트1210(Opus)
+X01225,1,슬롯 유닛을 행동불능시킨 후,on_enchant,"레벨=1",,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
+X01225,2,아군 다음턴 생성 물소울을 4 증가시키고,on_enchant,"레벨=1",,own_player,generate_soul,water_soul=+4;when=다음턴,n_turns:1,high,재검수 수정
+X01225,3,슬롯 유닛의 AP/HP를 영구히 증가시킨다.,on_enchant,"레벨 ≥2; HP ≤9",,slot_unit,modify_stats,ap=+floor(레벨/2);hp=+floor(레벨/2),permanent,high,인첸트1210(Opus)
+X01228,1,"""첫번째균열"" 지형1을 ""깊은동굴""로 교체한 후",on_enchant,"슬롯 유닛 레벨 ≥2",,ally_backfield_terrain,transform_card,card=깊은동굴;pick=첫번째균열1,instant,high,인첸트1210(Opus)
+X01228,2,슬롯 유닛을 ""아라베스크"" 유닛으로 교체한다.,on_enchant,"슬롯 유닛 레벨 ≥2",,slot_unit,transform_card,card=아라베스크,instant,high,재검수 수정
+X01238,1,슬롯 유닛과 적 필드 최고레벨 유닛1 모두 하급저주상태 2턴 부여.,on_enchant,"슬롯 조커; 슬롯 유닛 코인 수 > 적 필드 최고레벨 유닛1 코인 수",,slot_unit,apply_status,status=하급저주,n_turns:2,high,재검수 수정
+X01238,2,슬롯 유닛과 적 필드 최고레벨 유닛1 모두 하급저주상태 2턴 부여.,on_enchant,"슬롯 조커; 슬롯 유닛 코인 수 > 적 필드 최고레벨 유닛1 코인 수",,enemy_field_unit_highest_level,apply_status,status=하급저주,n_turns:2,high,재검수 수정
+X01238,3,코인 수가 적거나 같으면 슬롯 유닛에만 하급저주상태 2턴 부여.,on_enchant,"슬롯 조커; 슬롯 유닛 코인 수 ≤ 적 필드 최고레벨 유닛1 코인 수",,slot_unit,apply_status,status=하급저주,n_turns:2,high,재검수 수정
+X01257,1,"""파이어볼"" 1을 삭제한 후",on_enchant,"슬롯 카드 불속성",,ally_discard_pile,destroy,pick=파이어볼1;mode=게임에서 제외,instant,high,인첸트1210(Opus)
+X01257,2,아군 핸드 빈공간에 ""버닝문""을 1장 생성한다.,on_enchant,"슬롯 카드 불속성",,ally_hand_card_one,create_card,card=버닝문,instant,high,재검수 수정
+X01257,3,다음턴 생성 불소울을 1 증가시킨다.,on_enchant,"아군 1번 슬롯에 인퍼노게이트",,own_player,generate_soul,fire_soul=+1;when=다음턴,n_turns:1,high,인첸트1210(Opus)
+X01266,1,"AP/HP가 최대 3)까지 영구히 증가한 ""심해의주인""으로 교체한다.",on_enchant,"슬롯 유닛 터틀 종족",,slot_unit,transform_card,card=심해의주인,instant,high,재검수 수정
+X01266,2,"AP/HP가 최대 3)까지 영구히 증가한 ""심해의주인""으로 교체한다.",on_enchant,"슬롯 유닛 터틀 종족",,slot_unit,modify_stats,ap=+min(심해 카드 수;3);hp=+min(심해 카드 수;3),permanent,medium,재검수 수정
+X01270,1,"""에르티마엘""로 교체하고",on_enchant,"슬롯 유닛 무속성",,slot_unit,transform_card,card=에르티마엘,instant,high,인첸트1210(Opus)
+X01270,2,슬롯 유닛을 무속성으로 영구히 변경한 후,on_enchant,"슬롯 유닛 무속성 아님",,slot_unit,change_attribute,attribute=무속성,permanent,high,인첸트1210(Opus)
+X01270,3,행동불능시킨다.,on_enchant,"슬롯 유닛 무속성 아님",,slot_unit,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X01279,1,1 : AP/HP-3,on_enchant,"적 필드 다크로어 소속 유닛 수=1 또는 ≥3",,slot_unit,modify_stats,ap=-3;hp=-3,n_turns:1,high,재검수 수정
+X01279,2,2 : 공격기술을 솔감소로 변경,on_enchant,"적 필드 다크로어 소속 유닛 수=2 또는 ≥3",,slot_unit,replace_skill,skill=솔감소,n_turns:1,high,재검수 수정
