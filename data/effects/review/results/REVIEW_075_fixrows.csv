@@ -1,0 +1,96 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X05051,1,아군 적군 필드의 서로 마주보는 / 유닛의 공방체 합을 1:1로 비교 / 하여 적은 쪽 유닛은 해당 수치 / 의 차이로 HP 감소,activated,∅,∅,other,modify_stats,hp=-(합 차이),n_turns:1,medium,재검수 수정
+X05052,1,"아군 필드 불 속성 유닛1에게 광 / 폭화, 누명, 데스 상태를 3턴간 / 부여",activated,∅,∅,ally_field_unit_1,apply_status,status=광폭화,n_turns:3,medium,재검수 수정
+X05052,2,누명,activated,∅,∅,ally_field_unit_1,apply_status,status=누명,n_turns:3,high,재검수 추가
+X05052,3,데스,activated,∅,∅,ally_field_unit_1,apply_status,status=데스,n_turns:3,high,재검수 추가
+X05052,4,상태 해제시 해당 상태가 해제된 유니트는 소멸된다,on_status_end,∅,∅,self,destroy,데스 상태 해제 시 유닛 소멸,instant,medium,복합 효과
+X05052,5,소울코스트 시 킬 수 1증가,on_soul_cost,누명 상태 보유,∅,self,modify_stats,kill_count=+1,n_turns:1,medium,재검수 수정
+X05052,6,상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가,passive,광폭화 상태 보유,∅,self,modify_stats,ap=+(자신 킬수+2);hp=+(자신 킬수+2),n_turns:3,medium,재검수 수정
+X05053,1,"아군 필드 불 속성 유닛1과 적군 / 필드 유닛1의 레벨을 서로 비교 / 하여 그 차이만큼 아군 필드 유닛 / 1,2 공체 증가",activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(아군 불속성 유닛1과 적 유닛1 레벨 차이);hp=+(아군 불속성 유닛1과 적 유닛1 레벨 차이),n_turns:1,medium,재검수 수정
+X05053,2,적군 필드 유닛 / 1 공체 감소,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(아군 불속성 유닛1과 적 유닛1 레벨 차이);hp=-(아군 불속성 유닛1과 적 유닛1 레벨 차이),n_turns:1,medium,재검수 수정
+X05056,1,아군 필드 유닛 1 행동불능,activated,∅,∅,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X05056,2,행 / 동불능 유닛의 레벨과 지형이 아 / 닌 아군 핸드 슬롯 1번 카드의 / 레벨 교체,activated,∅,∅,ally_hand_card_one,swap_stats,아군 필드 유닛1 레벨↔아군 핸드 1번 카드 레벨; 지형 제외,instant,medium,복합 효과
+X05056,3,카드의 레벨 교체 시 소울은 전부 해당 카드의 속성 유소울로 교체됩니다,activated,∅,∅,ally_hand_card_one,change_attribute,레벨 교체된 카드 소울을 해당 카드 속성 유소울로 전환,instant,medium,복합 효과
+X05059,1,해당 유닛의 HP 합만큼 / 적 필드 맨 앞 / 맨 뒤 유닛에게 / 최대 14까지 각각 공방체 단계별 / 데미지,activated,"아군 필드 유닛1,2가 숲속성; 필드 유닛이 1개면 유닛1만 숲속성",∅,enemy_field_unit_1,deal_damage,"damage=아군 유닛1,2 HP 합; 최대14;order=DP→HP",instant,medium,재검수 수정
+X05059,2,아군 필드 유닛1을 행 / 동 불능시킨다,activated,"아군 필드 유닛1,2가 숲속성; 필드 유닛이 1개면 유닛1만 숲속성",∅,other,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
+X05060,1,끝없는동경 카드 레벨과 아군 필 / 드 유닛1의 레벨 차이(절대값)만 / 큼 아군 필드 유닛1 공체 증가,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(|끝없는동경 카드 레벨-아군 유닛1 레벨|);hp=+(|끝없는동경 카드 레벨-아군 유닛1 레벨|),n_turns:1,medium,재검수 수정
+X05060,2,증가 수치와 끝없는 동경 카드 / 의 레벨이 같다면 1레벨 증가한 / 끝없는동경 카드를 아군 필드 맨 / 뒤에 행동불능으로 재생성,activated,공체 증가 수치=끝없는동경 카드 레벨,∅,ally_empty_slot,create_card,끝없는동경 레벨+1; 아군 필드 맨 뒤; 행동불능,instant,medium,복합 효과
+X05061,1,아군 필드 장비 유닛1 슬리그의술 / 장착,activated,∅,∅,ally_field_unit_1,equip_card,슬리그의술 장착,while_equipped,medium,복합 효과
+X05061,2,적 필드 맨 뒤로 행동불 / 능 상태로 이동,activated,∅,∅,last_enemy_field_unit,move_card,적 필드 맨 뒤; 행동불능,instant,medium,복합 효과
+X05061,3,이동한 유닛의 / 슬롯 번호 수치로 이동 유닛 제외 / 한 적군 전체 공체 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(이동 유닛 슬롯 번호);hp=-(이동 유닛 슬롯 번호);filter=이동 유닛 제외,n_turns:1,medium,재검수 수정
+X05062,1,아군 필드 유소울을 보유한 4레 / 벨이하의 길단 소속 유닛1을 행 / 동불능,activated,아군 길단 소속 유닛1이 유소울 보유; 레벨≤4,∅,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
+X05062,2,해당 유닛의 무 / 소울 만큼의 적 핸드 카드를 소 / 각,activated,아군 길단 소속 유닛1이 유소울 보유; 레벨≤4,∅,other,discard_card,소각 수=아군 유닛1 무소울 수,instant,medium,복합 효과
+X05062,3,해당 유닛의 유소울만큼 / 아군 핸드 카드를 소각,activated,아군 길단 소속 유닛1이 유소울 보유; 레벨≤4,∅,other,discard_card,소각 수=아군 유닛1 유소울 수,instant,medium,복합 효과
+X05063,1,아군 필드 맨뒤 유닛1이 보유하고 / 있는 특수기술을 아군 핸드 아이 / 템 전체에 영구히 부여,activated,∅,∅,ally_hand_all,grant_skill,skill=아군 필드 맨뒤 유닛1의 특수기술 전체;filter=아군 핸드 아이템 전체;filter=영구,permanent,medium,재검수 수정
+X05063,2,아군 / 핸드에 아이템이 두개 이상 있으 / 면 아군 핸드 빈공간에 1레벨 증 / 가시켜서 재생성한다,activated,아군 핸드 아이템 카드가 2개 이상,∅,ally_hand_card_one,create_card,해당 마법 1레벨 증가 후 핸드 빈공간 재생성,instant,medium,복합 효과
+X05064,1,첫번째 유닛은 공방체,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(자신 이름 글자 수);dp=-(자신 이름 글자 수);hp=-(자신 이름 글자 수),n_turns:1,medium,재검수 수정
+X05064,2,두번째 유닛은 공방,activated,∅,∅,enemy_field_unit_2,modify_stats,ap=-(자신 이름 글자 수);dp=-(자신 이름 글자 수),n_turns:1,medium,재검수 수정
+X05064,3,세번째 유닛은 공격력 감소,activated,∅,∅,enemy_field_unit_3,modify_stats,ap=-(자신 이름 글자 수),n_turns:1,medium,재검수 수정
+X05068,1,아군 필드유닛 1을 적군 필드 맨 / 뒤로 행동불능 상태로 이동,activated,∅,∅,ally_field_unit_1,move_card,적군 필드 맨 뒤; 행동불능,instant,medium,복합 효과
+X05068,2,잠 / 입상태와 수명상태를 3턴 간 부여,activated,∅,∅,enemy_field_unit_1,apply_status,status=잠입,n_turns:3,low,재검수 수정
+X05068,3,수명상태,activated,∅,∅,enemy_field_unit_1,apply_status,status=수명,n_turns:3,high,재검수 추가
+X05068,4,소울코스트 시 킬 수 1 증가,on_soul_cost,누명 상태 보유,∅,self,modify_stats,kill_count=+1,n_turns:1,medium,재검수 수정
+X05068,5,자신의 킬 수 만큼 자신 제외한 아군 필드 유닛 전체 공체 감소,passive,잠입 상태 보유,∅,all_allies,modify_stats,ap=-(상태 보유 유닛 킬 수);hp=-(상태 보유 유닛 킬 수);filter=자신 제외,n_turns:1,medium,재검수 수정
+X05071,1,"아군 필드 유닛 1, 2 행동불능",activated,아군 필드 유닛 2개 이상,∅,ally_field_unit_1,apply_status,"status=행동불능;target=아군 필드 유닛 1,2",n_turns:1,medium,재검수 수정
+X05071,2,적 필드 6레벨 이하 유닛 중 최고 / DP 유닛 1의 레벨만큼 아군 소각 / 장 카드를 삭제,activated,아군 필드 유닛 2개 이상; 대상 적 유닛 레벨≤6; 소각장 카드 수가 충분,∅,ally_discard_pile,discard_card,삭제 수=최고 DP 적 유닛 레벨,instant,medium,복합 효과
+X05071,3,데스상태를 1턴간 부여하며,activated,아군 필드 유닛 2개 이상; 소각장 카드 수 충분; 아군 필드 빈공간 존재,∅,enemy_field_unit_1,apply_status,status=데스,n_turns:1,medium,재검수 수정
+X05071,4,아군 필드 맨 뒤로 이동시킨다,activated,아군 필드 유닛 2개 이상; 소각장 카드 수 충분; 아군 필드 빈공간 존재,∅,enemy_field_unit_1,move_card,아군 필드 맨 뒤; 행동가능,instant,medium,빈공간이 없으면 이동하지 않지만 소각장 카드는 삭제됨
+X05072,1,"적군 필드 최고 레벨 유닛 1과 최 / 저 레벨 유닛 1에게 중급블라인드 / , 중급저주 상태를 3턴간 부여",activated,∅,∅,enemy_field_unit_highest_level,apply_status,status=중급블라인드,n_turns:3,medium,재검수 수정
+X05072,2,중급저주,activated,∅,∅,enemy_field_unit_lowest_level,apply_status,status=중급저주,n_turns:3,high,재검수 추가
+X05072,3,중급블라인드 상태 : AP-4,activated,∅,∅,self,modify_stats,ap=-4,n_turns:3,medium,재검수 수정
+X05072,4,중급저주 상태 : 코인확률 30퍼센트 감소,activated,∅,∅,self,modify_coin,coin_rate=-30%,n_turns:3,medium,재검수 수정
+X05073,1,자신의 이름수만큼 레벨 증가,activated,∅,∅,ally_field_unit_1,modify_level,레벨 증가=자신 이름 글자 수; 최소1·최대10,n_turns:1,medium,복합 효과
+X05073,2,"AP,HP+1",activated,∅,∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X05073,3,기 / 선제압 기술 부여,activated,∅,∅,ally_field_unit_1,grant_skill,skill=기선제압,n_turns:1,medium,재검수 수정
+X05073,4,"적 필드 유닛 / 1,2는 자신의 이름수만큼 보유 유 / 소울 감소",activated,∅,∅,enemy_field_unit_1,remove_soul,"적 유닛1,2 유소울 감소=각자 이름 글자 수",instant,medium,복합 효과
+X05073,5,"적 필드 유닛 / 1,2는 자신의 이름수만큼 보유 유 / 소울 감소 후 솔감소 기술 부여",activated,∅,∅,enemy_field_unit_1,grant_skill,skill=솔감소,n_turns:1,medium,재검수 수정
+X05074,1,적군 핸드와 필드 빈공간 수 미 / 만 레벨의 적 필드 유닛은 적군 / 핸드와 필드 카드 수 만큼 물리 / 데미지,activated,대상 적 유닛 레벨<적 핸드·필드 빈공간 수,∅,all_enemies,deal_damage,damage=적 핸드·필드 카드 수;type=physical,instant,medium,재검수 수정
+X05074,2,적 백필드 맨 뒤 지 / 형 생성 무소울 1 증가,activated,앞선 마법 피해 효과가 실제로 발동,∅,enemy_backfield_terrain,other,적 백필드 맨 뒤 지형 생성 무소울+1,n_turns:1,medium,지형 생성 무소울 변경 전용 operation 없음; 기간정리1210:R2/Q3
+X05075,1,아군 핸드 불 속성 마법이나 인첸 / 트카드를 아군 필드 빈공간만큼 / 소각,activated,∅,∅,ally_hand_all,discard_card,불속성 마법·인첸트 소각 수=아군 필드 빈공간 수,instant,medium,복합 효과
+X05075,2,소각한 카드의 불 유소울 / 합으로 소각한 카드 수 만큼의 적 / 유닛 1부터 방체 단계별 데미지,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=소각한 카드의 불 유소울 합; 대상 수=소각 카드 수;order=DP→HP,instant,medium,재검수 수정
+X05076,1,"아군 필드 유닛 1,2의 불 유소울 / 수 합으로 적 필드 맨 뒤 유닛에 / 게 물리 데미지",activated,아군 필드 유닛 2개 이상,∅,last_enemy_field_unit,deal_damage,"damage=아군 유닛1,2 불 유소울 합;type=physical",instant,medium,재검수 수정
+X05076,2,"아군 필드 유 / 닛 1,2에게 화염영혼 상태 2턴간 / 부여",activated,아군 필드 유닛 2개 이상,∅,ally_field_unit_1,apply_status,status=화염영혼,n_turns:2,medium,재검수 수정
+X05076,3,상태보유 유닛 상태 해제 시 지옥행인으로 교체,on_status_end,∅,∅,self,transform_card,지옥행인,instant,medium,복합 효과
+X05078,1,아군 핸드 물 속성 카드 1의 무소 / 울 수치로 적 필드 유닛 1에게 물 / 리 데미지,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 핸드 물속성 카드1 무소울 수;type=physical,instant,medium,재검수 수정
+X05078,2,해당 카드의 무소울 / 은 모두 물 유소울로 영구 변경,activated,적 필드 유닛에게 실제 피해를 줌,∅,ally_hand_card_one,change_attribute,무소울 전부 물 유소울로 변경,permanent,medium,복합 효과
+X05079,1,아군 필드 유닛 전체 빙결 상태 3 / 턴 간 부여,activated,∅,∅,all_allies,apply_status,status=빙결,n_turns:3,medium,재검수 수정
+X05079,2,부여된 아군 필드 유 / 닛수만큼의 적 필드 유닛에게 중 / 급빙결상태 3턴 간 부여,activated,∅,∅,all_enemies,apply_status,status=중급빙결;count=빙결 상태 아군 유닛 수,n_turns:3,medium,재검수 수정
+X05079,3,중급빙결 상태 : AP-3 / DP+3 / HP-3,activated,∅,∅,self,modify_stats,ap=-3;dp=+3;hp=-3,n_turns:3,medium,재검수 수정
+X05079,4,하급빙결 상태 : AP-2 / DP+2 / HP-2,activated,∅,∅,self,modify_stats,ap=-2;dp=+2;hp=-2,n_turns:3,medium,재검수 수정
+X05080,1,적 필드 유닛 중 아군 필드 마법 / 카드 전체의 레벨 합보다 높은 레 / 벨의 적 필드 유닛의 공방체는 각 / 각 아군 필드 마법카드 전체의 레 / 벨 합 수치가 된다,activated,대상 적 유닛 레벨>아군 필드 마법 카드 레벨 합(소드그로잉 포함),∅,all_enemies,set_stats,ap=아군 필드 마법 카드 레벨 합;dp=아군 필드 마법 카드 레벨 합;hp=아군 필드 마법 카드 레벨 합,n_turns:1,medium,재검수 수정
+X05101,1,아군 핸드와 소각장의 소울트위스 / 트 카드수+2 만큼의 적군 필드 유 / 닛은 아군 필드 페어리종족 유닛 / 수와 각자 자신의 보유한 상태 수 / 의 합만큼 각각 방체 단계별감소,activated,아군 필드 페어리 종족 유닛 1개 이상,∅,all_enemies,modify_stats,dp=-(아군 페어리 유닛 수+각 대상 상태 수);hp=-(아군 페어리 유닛 수+각 대상 상태 수),n_turns:1,medium,재검수 수정
+X05102,1,"아군핸드와 소각장의 정령의춤 카 / 드 수+1 만큼의 적군 필드 유닛은 / 아군 필드의 페어리 종족 유닛 수 / 만큼의 유지턴을 가지는 중급중독 / 상태, 중급블라인드상태 및 중급 / 저주상태를 부여",activated,아군 필드 페어리 종족 유닛 1개 이상,∅,all_enemies,apply_status,status=중급중독;count=정령의춤 카드 수+1;turns=아군 페어리 유닛 수,variable_turns,medium,재검수 수정
+X05102,2,중급블라인드,activated,∅,∅,all_enemies,apply_status,status=중급블라인드;count=정령의춤 카드 수+1;turns=아군 페어리 유닛 수,variable_turns,high,재검수 추가
+X05102,3,중급저주,activated,∅,∅,all_enemies,apply_status,status=중급저주;count=정령의춤 카드 수+1;turns=아군 페어리 유닛 수,variable_turns,high,재검수 추가
+X05102,4,중급중독 상태 : HP-3 효과,activated,∅,∅,self,modify_stats,hp=-3,n_turns:1,medium,재검수 수정
+X05102,5,중급블라인드 상태 : AP -4,activated,∅,∅,self,modify_stats,ap=-4,n_turns:1,medium,재검수 수정
+X05103,1,적군 필드 유닛은 각자 마주보는 / 아군 필드 유닛의 HP만큼 AP감소,activated,∅,∅,all_enemies,modify_stats,ap=-(마주 보는 아군 유닛 HP),n_turns:1,medium,재검수 수정
+X05103,2,마주보는 아군 필드 유닛의 레벨 / 만큼 물리 데미지,activated,∅,∅,all_enemies,deal_damage,damage=마주 보는 아군 유닛 레벨;type=physical,instant,medium,재검수 수정
+X05104,1,자신의 공격 코인수치만큼 공체 증가,activated,∅,∅,all_allies,modify_stats,ap=+(각 대상 공격 코인 수치);hp=+(각 대상 공격 코인 수치),n_turns:1,medium,재검수 수정
+X05104,2,3턴간 부여,activated,∅,∅,all_allies,apply_status,status=코인증여,n_turns:3,medium,재검수 수정
+X05104,3,코인증여 : 유닛의 코인 수가 2개 증가된다,activated,∅,∅,self,modify_coin,ap_coin=+2,n_turns:3,medium,재검수 수정
+X05105,1,아군 핸드와 소각장의 바보인증 / 카드 수와 아군 필드 노블 소속 / 유닛 수의 합보다 레벨이 낮은 적 / 필드 유닛은 행동불능,activated,아군 필드 노블 소속 유닛 1개 이상; 대상 적 유닛 레벨<바보인증 카드 수+노블 유닛 수,∅,all_enemies,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
+X05107,1,아군 핸드와 소각장의 샌드블레싱 / 카드 수+1 만큼의 적 필드 유닛은 / 각각 아군 필드 샌드소속 유닛수 / 와 자신의 이름수의 합 만큼 공방 / 체 단계별 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(아군 샌드 유닛 수+각 대상 이름 글자 수);dp=-(아군 샌드 유닛 수+각 대상 이름 글자 수);hp=-(아군 샌드 유닛 수+각 대상 이름 글자 수),n_turns:1,medium,재검수 수정
+X05108,1,아군 핸드와 소각장의 하나의제안 / 카드 수+1 만큼의 아군 샌드소속 / 유닛은 각자 자신의 유소울 수만 / 큼 공방체의 코인수치 증가 후 하 / 급 행운상태 3턴간 부여,activated,∅,∅,all_allies,modify_coin,ap_coin=+(각 대상 유소울 수);dp_coin=+(각 대상 유소울 수);hp_coin=+(각 대상 유소울 수);count=하나의제안 카드 수+1,n_turns:1,medium,재검수 수정
+X05108,2,하 / 급 행운상태 3턴간 부여,activated,∅,∅,all_allies,apply_status,status=하급행운,n_turns:3,medium,재검수 수정
+X05108,3,하급행운 상태 : 코인 확률 20% 증가,activated,∅,∅,self,modify_coin,coin_rate=+20%,n_turns:3,medium,재검수 수정
+X05109,1,중급불 / 라인드상태 3턴간 부여,activated,∅,∅,last_enemy_field_unit,apply_status,status=중급블라인드,n_turns:3,medium,재검수 수정
+X05109,2,아군 필 / 드 유닛1에게 중급강화상태 3턴간 / 부여,activated,∅,∅,ally_field_unit_1,apply_status,status=중급강화,n_turns:3,medium,재검수 수정
+X05109,3,중급블라인드 상태 : AP -4,activated,∅,∅,self,modify_stats,ap=-4,n_turns:3,medium,재검수 수정
+X05109,4,중급강화 상태 : AP/HP+2 DP+1,activated,∅,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,재검수 수정
+X05110,1,아군 핸드와 소각장의 수호신의손 / 길 카드 수+1 만큼의 적 필드 유 / 닛은 아군필드 가드소속 유닛 수 / +1 만큼 DP 감소,activated,∅,∅,all_enemies,modify_stats,dp=-(아군 가드 유닛 수+1),n_turns:1,medium,재검수 수정
+X05110,2,아군 필드의 가 / 드소속 유닛 전체 DP는 필드 가드 / 소속 유닛 수+1 만큼 증가,activated,∅,∅,all_allies,modify_stats,dp=+(아군 가드 유닛 수+1),n_turns:1,medium,재검수 수정
+X05110,3,실 / 드어택기술 부여,activated,∅,∅,all_allies,grant_skill,skill=실드어택,n_turns:1,medium,재검수 수정
+X05110,4,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지",on_attack,공격 AP≥1,∅,opponent,add_bonus_damage,추가 피해=자신 DP-적 유닛 DP 차이,this_attack,medium,실드어택 기술 규칙
+X05111,1,아군 핸드와 소각장의 방패강타 / 카드 수+1 만큼의 아군 필드 가드 / 소속 유닛은 중급강화상태를 3턴 / 간 부여,activated,∅,∅,all_allies,apply_status,status=중급강화;count=방패강타 카드 수+1,n_turns:3,medium,재검수 수정
+X05111,2,중급강화 상태 : AP/HP+2 DP+1,activated,∅,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,재검수 수정
+X05113,1,2레벨 이하 아군 필드 유닛1 파괴,activated,아군 필드 유닛1 레벨≤2,∅,ally_field_unit_1,destroy,아군 필드 유닛1,instant,high,단일 파괴
+X05113,2,파괴된 유닛의 유소울만큼 아 / 군필드 다음위치에 프라이트너 카 / 드 소환,activated,아군 필드 유닛1 레벨≤2,∅,ally_empty_slot,summon_rule,프라이트너; 소환 수=파괴 유닛 유소울; 다음 위치,instant,medium,복합 효과
+X05113,3,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,프라이트너가 공격,∅,opponent,deal_damage,damage=자신 AP+DP+HP; 공격 후 자신 소멸,this_attack,medium,재검수 수정
+X05113,4,공격 후 소멸,on_attack,프라이트너가 공격,∅,self,destroy,공격 후 프라이트너 소멸,this_attack,medium,복합 효과
+X05114,1,두 유닛의 위치를 서로 교 / 체,activated,∅,∅,other,move_card,유소울 보유 아군 필드 유닛1과 유소울 보유 아군 핸드 6레벨 이하 유닛1의 위치 교체,instant,medium,복합; 위치 교체
+X05114,2,핸드로 이동한 유닛1 공체 증가,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(교체된 두 유닛의 레벨 차이);hp=+(교체된 두 유닛의 레벨 차이),n_turns:1,medium,재검수 수정
+X05116,1,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_1,modify_stats,hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
+X05116,2,"아군 필드 유닛1,2가 아군 백필드 / 농장 수만큼 공체 증가",activated,∅,∅,ally_field_unit_2,modify_stats,hp=+(아군 백필드 농장 수),n_turns:1,medium,재검수 수정
+X05116,3,아군 핸드 1번 슬롯 카드가 1레벨 증가,activated,∅,∅,ally_hand_card_one,modify_level,레벨+1,instant,high,증가분은 무소울
+X05116,4,매복훈련 카드로 교체된다,activated,∅,∅,ally_hand_card_one,transform_card,매복훈련 카드로 교체,instant,high,∅
