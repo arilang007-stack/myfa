@@ -9,8 +9,8 @@ X04920,1,아군 필드 마법 유닛1의 레벨 절,activated,아군 필드 마�
 X04920,2,상태가 부여된 유닛은 공방체가 절반(내림)으로 감소,activated,∅,∅,self,modify_stats,ap=floor(AP/2);dp=floor(DP/2);hp=floor(HP/2),n_turns:2,medium,재검수 수정
 X04921,1,아군 백필드 빛속성 지형 수 이하,activated,아군 필드 나이트 소속 유닛 레벨≤아군 백필드 빛속성 지형 수,∅,all_allies,equip_card,빅터소드; 나이트 소속; 레벨≤아군 백필드 빛 지형 수,while_equipped,medium,대상 조건
 X04921,2,"빅터소드 : 방어무시 부여, +3",activated,∅,∅,equipped_unit,ignore_dp,방어무시,while_equipped,medium,아이템 기술 부여
-X04921,3,"빅터소드 : 방어무시 부여, +",activated,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,medium,재검수 수정
-X04923,1,"아군 필드 유닛 1 AP-2, DP-1,",activated,아군 필드 빈공간이 1개 이상,∅,ally_field_unit_1,modify_stats,ap=-2;dp=-1;hp=-4,n_turns:1,medium,재검수 수정
+X04921,3,"빅터소드 : 방어무시 부여, +",activated,∅,∅,equipped_unit,modify_stats,"hp=+1;filter=AP+3, DP+0,",while_equipped,medium,재검수 수정
+X04923,1,"아군 필드 유닛 1 AP-2, DP-1,",activated,아군 필드 빈공간이 1개 이상,∅,ally_field_unit_1,modify_stats,"hp=-4;filter=AP-2, DP-1,",n_turns:1,medium,재검수 수정
 X04923,2,자의재 카드를 장착한 섀도우 카,activated,아군 필드 빈공간이 1개 이상,∅,ally_empty_slot,summon_rule,섀도우 카드; 죽은자의재 장착; 아군 필드 맨 뒤,instant,medium,조건부 소환; 빈공간 1 이상
 X04925,1,아군 핸드 불 속성 마법카드 1 자,activated,∅,∅,ally_hand_card_one,modify_level,레벨 증가=카드 이름 글자 수; 최대 9레벨,instant,medium,레벨 증가
 X04925,2,증가된 수치만큼 적 필드 유닛,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(증가된 레벨 수치);hp=-(증가된 레벨 수치),n_turns:1,medium,재검수 수정
@@ -95,7 +95,7 @@ X04978,2,자신의 이름수와 장착한 / 아이템의 이름수 차이의 절
 X04979,1,아군 백필드의 모래언덕 전부 파 / 괴,activated,∅,∅,ally_backfield_terrain,destroy,모래언덕 지형 전체 파괴,instant,high,단일 동작
 X04979,2,파괴된 모래언덕 카드 수×2 / 만큼의 아군 필드 빈공간에 샌드 / 실드를 장착한 2레벨인 샌드맨카 / 드 소환,activated,∅,∅,ally_empty_slot,summon_rule,샌드맨 2레벨; 샌드실드 장착; 소환 수=파괴 모래언덕 수×2; 아군 필드 맨 뒤; 행동가능,instant,medium,복합 효과
 X04979,3,소환 수치 절반(올림)만 / 큼 아군 다음턴 생성 무소울 감소,activated,∅,∅,own_player,generate_soul,type=무소울;count=-(소환 수 절반 올림);when=next_turn,instant,medium,재검수 수정
-X04979,4,샌드실드 +1/+1/+1,activated,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,재검수 수정
+X04979,4,샌드실드 +1/+1/+1,activated,∅,∅,equipped_unit,modify_stats,"hp=+1;filter=AP+1, DP+1,",while_equipped,medium,재검수 수정
 X04979,5,샌드실드 +1/+1/+1 일반공격기술 부여,activated,∅,∅,equipped_unit,equip_card,샌드실드 +1/+1/+1; 일반공격기술,while_equipped,medium,복합 효과
 X04979,6,일반공격기술 부여,activated,∅,∅,equipped_unit,grant_skill,skill=일반공격,while_equipped,medium,재검수 수정
 X04980,1,아군 핸드 비스트 종족 유닛 1소 / 각,activated,∅,∅,ally_hand_unit_one,discard_card,비스트 종족 유닛1 소각,instant,high,단일 동작

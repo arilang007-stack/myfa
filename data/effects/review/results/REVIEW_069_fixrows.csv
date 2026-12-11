@@ -27,8 +27,8 @@ X04659,4,결투공격기술 보유 유닛이 아니라면 AP-3,on_attack,AP 1 �
 X04663,1,아군 필드 에카마엘 유닛 전체 자신의 킬수+1만큼 공방이 증가,activated,∅,∅,all_allies,modify_stats,ap=+(각 에카마엘 유닛 킬수+1);dp=+(각 에카마엘 유닛 킬수+1),n_turns:1,medium,재검수 수정
 X04663,2,흡혈공격기술 부여,activated,∅,∅,all_allies,grant_skill,skill=흡혈공격,n_turns:1,medium,재검수 수정
 X04665,1,아군 필드 에카마엘 유닛에게 3턴간 중급 에카마엘 상태를 부여,activated,아군 필드 에카마엘 유닛,∅,all_allies,apply_status,status=중급에카마엘,n_turns:3,medium,재검수 수정
-X04665,2,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+3;hp=+1,n_turns:3,medium,재검수 수정
-X04665,3,"짝수일 경우 AP+1, HP+3",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 짝수,∅,self,modify_stats,ap=+1;hp=+3,n_turns:3,medium,재검수 수정
+X04665,2,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+3, HP+1",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,"hp=+1;filter=AP+3,",n_turns:3,medium,재검수 수정
+X04665,3,"짝수일 경우 AP+1, HP+3",on_status_start,중급 에카마엘 상태; 에카마엘 지형 수 짝수,∅,self,modify_stats,"hp=+3;filter=AP+1,",n_turns:3,medium,재검수 수정
 X04665,4,중급 에카마엘 상태는 이전에 부여된 에카마엘 상태를 없애고 부여되는 특성을 가집니다,on_status_start,기존 에카마엘 상태 존재,∅,self,remove_status,기존 에카마엘 상태 제거,instant,medium,중급 에카마엘 상태가 기존 상태를 대체
 X04666,1,아군 필드 아이템을 장착한 에카마엘 유닛 1의 레벨 절반(내림)만큼의 적 필드 유닛에게 각각 자신의 AP만큼 방체 단계별 데미지,activated,아군 에카마엘 유닛1이 아이템 장착,∅,all_enemies,deal_damage,damage=자신 AP;order=DP→HP;count=floor(아군 에카마엘 유닛1 레벨/2),instant,medium,재검수 수정
 X04667,1,"아군필드 에카마엘 유닛 수만큼의 적 필드 유닛 AP=0, HP=1",activated,아군 에카마엘 유닛이 없으면 적 필드 유닛1에 발동,∅,all_enemies,set_stats,ap=0;hp=1;count=아군 에카마엘 유닛 수(최소1),n_turns:1,medium,재검수 수정
