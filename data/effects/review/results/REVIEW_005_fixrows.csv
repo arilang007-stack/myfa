@@ -1,6 +1,9 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00681,1,슬롯 카드가 대지 유닛이라면 파괴,on_enchant,슬롯 카드가 대지 유닛,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00681,2,필드 빈공간만큼 모래지옥카드 소환,on_enchant,슬롯 카드가 대지 유닛,∅,ally_empty_slot,create_card,card=모래지옥;count=아군 필드 빈공간 수,instant,high,재검수 수정
+X00685,1,"1번 슬롯이면 '하급중독', 2번이면 '중급중독' 3번이면 '데스'상태를 2턴간 부여",on_enchant,슬롯 카드가 유닛,,slot_unit,apply_status,status=슬롯1 하급중독/슬롯2 중급중독/슬롯3 데스,n_turns:2,high,인첸트1210(Opus); 재검수 수정
+X00685,2,지하고문실다음 슬롯으로 이동,on_enchant,슬롯 카드가 유닛; 1·2번 슬롯에서 발동,,slot_enchant,move_card,destination=다음 슬롯,instant,high,인첸트1210(Opus); 재검수 수정
+X00685,3,3번 슬롯에서 발동시 지하고문실 파괴,on_enchant,슬롯 카드가 유닛; 3번 슬롯에서 발동,,slot_enchant,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
 X00690,1,해당유닛의 코인 제거,on_enchant,슬롯 유닛이 파이레트 소속,∅,slot_unit,modify_coin,coin_count=0,instant,high,재검수 수정
 X00690,2,"적군 필드 유닛 1,2의 APHP 코인에 마이너스기호를 부여",on_enchant,슬롯 유닛이 파이레트 소속,∅,enemy_field_unit_1,modify_coin,ap_coin_sign=-;hp_coin_sign=-,n_turns:1,high,재검수 수정
 X00690,3,"적군 필드 유닛 1,2의 APHP 코인에 마이너스기호를 부여",on_enchant,슬롯 유닛이 파이레트 소속,∅,enemy_field_unit_2,modify_coin,ap_coin_sign=-;hp_coin_sign=-,n_turns:1,high,재검수 수정
@@ -10,6 +13,8 @@ X00706,1,같은유닛 1을 아군 필드 다음 위치생성,on_enchant,슬롯 �
 X00706,2,다음 슬롯으로 늪의둥지카드 이동,on_enchant,슬롯 유닛이 버그 종족; 슬롯 유닛 레벨 ≤ 아군 남은 무소울,∅,slot_enchant,move_card,destination=다음 슬롯,instant,high,재검수 수정
 X00709,1,슬롯 마법 카드를 지니의 호출로교체,on_enchant,슬롯 카드가 마법,,slot_card,transform_card,card=지니의호출,instant,high,인첸트1210(Opus)
 X00709,2,아군 필드 다음 위치에지니 소환,on_enchant,슬롯 카드가 마법,,next_ally_field_unit,create_card,card=지니,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
+X00711,1,슬롯 마법카드 파괴,on_enchant,슬롯 카드가 마법,,slot_card,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
+X00711,2,핸드빛속성 마법1을 아군 필드 다음위치에 행동가능으로 소환,on_enchant,슬롯 카드가 마법; 레벨 ≤ 파괴 마법 이름수; 방어마법 제외,,ally_hand_card_one,move_card,destination=아군 필드 다음 위치;state=행동가능,instant,high,인첸트1210(Opus); 재검수 수정
 X00713,1,슬롯 유닛의 코인을 모두 제거,on_enchant,∅,∅,slot_unit,modify_coin,coin_count=0,instant,high,재검수 수정
 X00713,2,"적 필드유닛 1,2의 AP, HP가 증가",on_enchant,∅,∅,enemy_field_unit_1,modify_stats,ap=+제거 코인수;hp=+제거 코인수,n_turns:1,high,인첸트1210(Opus)
 X00713,3,"적 필드유닛 1,2의 AP, HP가 증가",on_enchant,∅,∅,enemy_field_unit_2,modify_stats,ap=+제거 코인수;hp=+제거 코인수,n_turns:1,high,인첸트1210(Opus)
@@ -45,6 +50,7 @@ X00761,1,"아군 필드 유닛 1,2의 공방이 각각 감소",on_enchant,아군
 X00761,2,"아군 필드 유닛 1,2의 공방이 각각 감소",on_enchant,아군 1번 슬롯에 인첸트 존재; 인첸트 위에 슬롯 카드 존재; 아군 필드 1번 슬롯 카드 존재,∅,ally_field_unit_2,modify_stats,ap=-(슬롯 레벨+아군 1번 슬롯 카드 레벨);dp=-(같음),n_turns:1,high,재검수 수정
 X00762,1,자신 무소울만큼 공체 증가,on_enchant,슬롯 유닛이 뱀파이어 종족,,slot_unit,modify_stats,ap=+무소울;hp=+무소울,n_turns:1,high,인첸트1210(Opus)
 X00762,2,격노능력 추가로 영구히 부여,on_enchant,슬롯 유닛이 뱀파이어 종족,,slot_unit,grant_skill,skill=격노,permanent,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
+X00765,1,적 필드 맨 앞에 환상놀음 카드 소환,on_enchant,아군 1번 슬롯에 인첸트; 슬롯 유소울 ≥ 무소울,,enemy_field_unit_1,create_card,card=환상놀음;position=적 필드 맨 앞,instant,high,인첸트1210(Opus); 재검수 수정
 X00768,1,데스상태 2턴 부여,on_enchant,슬롯 유닛이 페어리,∅,slot_unit,apply_status,status=데스,n_turns:2,high,인첸트1210(Opus)
 X00768,2,사랑의씨앗 인첸트 유지턴 수만큼 각각 공체 감소,on_enchant,슬롯 유닛이 페어리 종족; 대상 수=슬롯 레벨,∅,all_enemies,modify_stats,ap=-유지턴;hp=-유지턴;count=슬롯 레벨,n_turns:1,high,재검수 수정
 X00769,1,영구히 소울코스트시 자신과 같은 속성소울 2를 추가로 생성,on_soul_cost,아군 1번 슬롯에 금속 인첸트,∅,slot_unit,generate_soul,own_attr_soul=+2;timing=소울코스트,permanent,high,재검수 수정
