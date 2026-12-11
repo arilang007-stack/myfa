@@ -18,3 +18,4 @@
 - (115) merge 시 스캔: 상대 대상 modify_stats/set_stats/swap_stats/replace_skill 이 this_attack 인 행 → n_turns:1 (남은 곳: X07270, X04806, X04914, X04931, X00143). 상성 파트너 target other → all_allies+PC 조건 통일(062~112). 코인 표기 AC/HC/DC/C/%/→ ap_coin/hp_coin/dp_coin/coin/coin_rate 통일.
 - (116) 파트너 방향: 'A → B : 효과'는 B가 받음. 1차강화 계열(X07214~X07220) master는 방향이 반대로 되어 있어 정정함. 062~115의 비슷한 카드도 merge 전 방향 점검 필요(조사 후 목록화).
 - (117) merge 시: add_bonus_damage target을 전부 self로 통일(현재 opponent/self 혼재). 상태 단계표(카르마/키스멧/히어로)는 table= 문자열 그대로 두고 정규화 단계에서 표 형식 확정.
+- (12-11 밤) P2 전체 병합·적용 완료(effects_master.csv 26,512줄). 값 표기 통일은 tools/normalize_values.py(병합 스크립트가 호출). 남은 것: 구형 키(position, replacement, targets, start, hero_point 등)와 prose 값 약 500줄은 의미 검수는 끝났고 표기만 구형(OK 판정 줄). 단계표(table=…) 문자열은 그대로 둠. 파트너 줄 중 원문 없는 X02109~X02119, X02236(상성효과/상성카드 원문 역전) 는 target other 그대로. X05300(REVIEW_078)은 병합 점검 중 대상 오류를 발견해 정정.

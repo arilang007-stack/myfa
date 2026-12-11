@@ -51,6 +51,9 @@ for r in master:
     out.append(r)
 for e,rows in fix.items():
     for r in rows: out.append({h:('' if r.get(h,'').strip()=='∅' else r.get(h,'')) for h in HDR})
+import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'tools') if False else 'tools')
+import normalize_values
+print('값 표기 통일:'); out=normalize_values.norm(out,print)
 # modify_stats 줄에 "=0"(0으로 변경)이 변화량과 섞인 경우: =0 부분은 set_stats 줄로 분리
 def _zero_segs(r):
     z=[]
