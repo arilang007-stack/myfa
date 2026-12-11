@@ -28,7 +28,7 @@ X00926,2,데스상태를 1턴간 부여,on_enchant,슬롯 유닛 샌드 소속; 
 X00926,3,아군 필드 맨 앞으로 이동,on_enchant,슬롯 유닛 샌드 소속; 적 필드 유닛 레벨 ≤ 슬롯 유닛 코인 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 앞,instant,high,재검수 수정
 X00927,1,슬롯 카드를 파괴,on_enchant,∅,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
 X00927,2,이름수가 같은 카드를 아군 필드 맨뒤에 행동불능 상태로 이동,on_enchant,적 필드 카드 중 이름수 = 파괴 카드 레벨,∅,enemy_field_unit_1,move_card,card=조건 맞는 적 필드 카드;destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
-X00927,3,성공시 와인바 인챈트를 적 필드슬롯1로 이동,on_enchant,∅,∅,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
+X00927,3,성공시 와인바 인챈트를 적 필드슬롯1로 이동,on_enchant,r2 이동 성공,∅,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
 X00929,1,행동불능,on_enchant,슬롯 위치 소속,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00929,2,위치캣을 아군필드 다음 위치 소환,on_enchant,슬롯 유닛 위치 소속,∅,next_ally_field_unit,create_card,card=위치캣;ap=hp=아군+적 핸드 빈공간 수(영구),instant,high,재검수 수정
 X00930,1,레벨만큼 아군 소각장에 죽음의늪 카드를 생성,on_enchant,슬롯 암흑,∅,ally_discard_pile,create_card,card=죽음의늪;count=슬롯 레벨,instant,high,인첸트1210(Opus)
@@ -36,7 +36,7 @@ X00930,2,인챈트 유지턴만큼적 다음턴 생성 무소울 증가,on_encha
 X00932,1,슬롯 유닛의 유지비만큼 아군 핸드카드를 소각,on_enchant,슬롯 뮤턴트,∅,ally_hand_all,discard_card,count=슬롯 유지비,instant,high,인첸트1210(Opus)
 X00932,2,적 필드 유닛을 앞에서부터 아군 필드맨 뒤에 차례대로 이동,on_enchant,슬롯 유닛 뮤턴트 종족; 대상 레벨 < 아군 핸드 소각 수,∅,all_enemies,move_card,destination=아군 필드 맨 뒤;order=적 필드 앞에서부터,instant,high,재검수 수정
 X00933,1,"C랭크면 상급강화,B랭크면 중급강화, A랭크면 하급강화 상태",on_enchant,슬롯 유닛 랭크별 분기(C/B/A),∅,slot_unit,apply_status,status=랭크별(C 상급강화/B 중급강화/A 하급강화);turns=남은 유지턴+1,variable_turns,high,재검수 수정
-X00935,1,적군 필드맨 앞에 슬롯 마법의 유소울만큼사성구를 생성,on_enchant,슬롯 카드가 마법,∅,other,create_card,card=사성구;count=슬롯 마법 유소울;position=적 필드 맨 앞,instant,high,인첸트1210(Opus)
+X00935,1,적군 필드맨 앞에 슬롯 마법의 유소울만큼사성구를 생성,on_enchant,슬롯 카드가 마법,∅,enemy_field_unit_1,create_card,card=사성구;count=슬롯 마법 유소울;position=적 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00935,2,아군 유닛에게 더블디펜스 기술을 부여,on_enchant,슬롯 카드가 마법,∅,all_allies,grant_skill,skill=더블디펜스;count=마법 레벨,n_turns:1,high,재검수 수정
 X00936,1,광분공격으로 영구변경,on_enchant,슬롯 치명공격 보유,∅,slot_unit,replace_skill,skill=광분공격,permanent,high,인첸트1210(Opus)
 X00936,2,적 필드 최고레벨 유닛 1에게고독상태를 2턴간 부여,on_enchant,슬롯 유닛 치명공격 기술 보유,∅,enemy_field_unit_1,apply_status,status=고독;pick=적 최고레벨 유닛1,n_turns:2,high,재검수 수정
@@ -47,8 +47,13 @@ X00940,2,"""태고의유적"" 인챈트를 다음 슬롯으로 이동",on_enchan
 X00941,1,소환소울을 모두 NCS로 변경,on_enchant,슬롯 유닛 관통공격 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 AP,∅,enemy_field_unit_1,convert_soul,to=NCS,instant,high,재검수 수정
 X00941,2,아군 핸드 빈공간으로 이동,on_enchant,슬롯 유닛 관통공격 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 AP,∅,enemy_field_unit_1,move_card,destination=아군 핸드 빈공간,instant,high,재검수 수정
 X00944,1,상급강화상태를 2턴간 부여,on_enchant,슬롯 노화공격 보유,∅,slot_unit,apply_status,status=상급강화,n_turns:2,high,인첸트1210(Opus)
-X00944,2,아군 필드 맨뒤에 행동불능 상태로 이동,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
-X00944,3,속박상태를 부여하여,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,apply_status,status=속박;turns=유지턴,variable_turns,high,재검수 수정
+X00944,2,속박상태를 부여하여,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,apply_status,status=속박;turns=유지턴,variable_turns,high,재검수 수정
+X00944,3,아군 필드 맨뒤에 행동불능 상태로 이동,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
+X00947,1,아군 필드 카드 전체 폭풍우 카드로교체,on_enchant,슬롯 물 유닛,,all_allies,transform_card,card=폭풍우;scope=아군 필드 카드 전체,instant,high,인첸트1210(Opus); 재검수 수정
+X00947,2,LP=1이상 지형을 앞에서부터 심해로 교체,on_enchant,슬롯 카드가 물 속성 유닛; 수=교체 카드 수,,ally_backfield_terrain,transform_card,card=심해;count=교체 수;order=앞에서부터;filter=LP≥1,instant,high,인첸트1210(Opus); 재검수 수정
+X00947,3,태풍의눈인첸트 즉시 파괴,on_enchant,성공 시,,slot_enchant,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
+X00949,1,아이템을 마지막잎새 아이템 카드로 교체,on_enchant,슬롯 유닛 아이템 장착,,slot_unit,transform_card,card=장착 아이템→마지막잎새,instant,high,인첸트1210(Opus)
+X00949,2,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,슬롯 유닛 아이템 장착,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,재검수 수정
 X00950,1,인챈트유지턴+1 만큼 APDP가 증가,on_enchant,슬롯 은폐공격 또는 강한은폐공격,∅,slot_unit,modify_stats,ap=+(유지턴+1);dp=+(유지턴+1),n_turns:1,high,인첸트1210(Opus)
 X00950,2,슬롯 유닛의 DP만큼 적 필드유닛 1의 공체 감소,on_enchant,슬롯 유닛 은폐공격 또는 강한 은폐공격 보유,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 DP;hp=-슬롯 DP,n_turns:1,high,재검수 수정
 X00953,1,아군 필드카드 전체 어스퀘이크 카드로 교체,on_enchant,슬롯 대지 마법,∅,all_allies,transform_card,card=어스퀘이크;scope=아군 필드 카드 전체,instant,high,인첸트1210(Opus)
@@ -57,7 +62,7 @@ X00953,3,실패시엔아군 필드 다음 위치의 슬롯으로협곡의다리 
 X00954,1,"상태를 아군 필드 유닛 1,2에게 2턴간 부여",on_enchant,슬롯 유닛; 남은 유지턴 ≥3 하급/2 중급/1 상급강화,∅,ally_field_unit_1,apply_status,status=유지턴별 강화,n_turns:2,high,인첸트1210(Opus)
 X00954,2,"상태를 아군 필드 유닛 1,2에게 2턴간 부여",on_enchant,슬롯 카드가 유닛; 남은 유지턴 ≥3 하급/2 중급/1 상급강화,∅,ally_field_unit_2,apply_status,status=유지턴별 강화,n_turns:2,high,재검수 수정
 X00955,1,행동불능되고,on_enchant,슬롯 유니콘 종족,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
-X00955,2,홀리윌카드를 아군 필드 맨 앞에 소환,on_enchant,슬롯 카드가 유니콘 종족 유닛,∅,other,create_card,card=홀리윌;count=유니콘 수;position=아군 필드 맨 앞,instant,high,재검수 수정
+X00955,2,홀리윌카드를 아군 필드 맨 앞에 소환,on_enchant,슬롯 카드가 유니콘 종족 유닛,∅,ally_field_unit_1,create_card,card=홀리윌;count=유니콘 수;position=아군 필드 맨 앞,instant,high,재검수 수정
 X00956,1,"무기봉쇄, 야수 능력 유닛이면 주문봉쇄, 장비 능력 유닛이면 야수조련 특수능력을 영구히 부여",on_enchant,슬롯 유닛 마법/야수/장비 능력 보유,∅,slot_unit,grant_skill,skill=능력별(마법 무기봉쇄/야수 주문봉쇄/장비 야수조련),permanent,high,재검수 수정
 X00956,2,슬롯 유닛의 공체가 1 증가,on_enchant,슬롯 유닛 마법/야수/장비 능력 보유,∅,slot_unit,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
 X00958,1,데스상태 2턴,on_enchant,슬롯·아군 핸드 1번 모두 상태 없는 암흑 유닛,∅,slot_unit,apply_status,status=데스,n_turns:2,high,인첸트1210(Opus)
@@ -78,7 +83,7 @@ X00966,1,행동불능,on_enchant,슬롯 유닛; 유지비 없음,∅,slot_unit,a
 X00966,2,자신의 레벨을 모두 영구히 무소울로 변경,on_enchant,슬롯 카드가 유닛; 유지비 없음,∅,slot_unit,convert_soul,to=무소울 전부,permanent,high,재검수 수정
 X00966,3,실패시 무너진탑 인챈트를 아군필드 다음위치의 슬롯으로 이동,on_enchant,슬롯 카드가 유닛이 아니거나 유지비 있음(성공 조건 실패),∅,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,재검수 수정
 X00967,1,아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착,on_enchant,슬롯 유닛과 같은 능력,∅,all_allies,equip_card,item=켄의룬,while_equipped,high,인첸트1210(Opus)
-X00967,2,아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착,on_enchant,∅,∅,all_enemies,equip_card,item=켄의룬,while_equipped,high,인첸트1210(Opus)
+X00967,2,아군 적군 필드 유닛 전체에게 켄의룬 아이템 장착,on_enchant,슬롯 유닛과 같은 능력,∅,all_enemies,equip_card,item=켄의룬,while_equipped,high,인첸트1210(Opus)
 X00967,3,장착한 켄의룬 아이템 수만큼 다음턴 생성 무소울 증가,on_enchant,슬롯 유닛과 같은 능력의 아군·적군 필드 유닛,∅,own_player,generate_soul,no_soul=+아군 장착 수;when=다음턴,n_turns:1,high,재검수 수정
 X00967,4,장착한 켄의룬 아이템 수만큼 다음턴 생성 무소울 증가,on_enchant,슬롯 유닛과 같은 능력의 아군·적군 필드 유닛,∅,enemy_player,generate_soul,no_soul=+적 장착 수;when=다음턴,n_turns:1,high,재검수 수정
 X00969,1,아군 핸드카드를 소각,on_enchant,슬롯 유닛; 수=¦유소울-무소울¦,∅,ally_hand_all,discard_card,count=¦유소울-무소울¦,instant,high,인첸트1210(Opus)
@@ -86,14 +91,12 @@ X00969,2,아군 다음턴생성 무소울 증가,on_enchant,슬롯 카드가 유
 X00970,1,기다림의장소 인챈트 아군 필드 다음 위치의슬롯으로 이동,on_enchant,슬롯에 카드 있음,∅,slot_enchant,move_card,destination=아군 다음 슬롯,instant,high,인첸트1210(Opus)
 X00970,2,슬롯번호×2만큼 아군 다음턴생성 무소울 증가,on_enchant,슬롯에 카드 없음,∅,own_player,generate_soul,no_soul=+슬롯 번호×2;when=다음턴,n_turns:1,high,재검수 수정
 X00970,3,인첸트의 소울 증가 효과 발동 후 파괴,on_enchant,슬롯에 카드 없음; 무소울 생성 효과 발동 완료,∅,slot_enchant,destroy,∅,instant,high,재검수 수정
-X00971,1,적군 필드아이템 미장착 유닛1에게 저주과카드 장착,on_enchant,슬롯 카드가 마법,∅,enemy_field_unit_1,equip_card,item=저주과;pick=아이템 미장착 적 유닛1,while_equipped,high,인첸트1210(Opus)
-X00971,2,아군 필드의 아이템 미장착유닛1에게 저주과 카드 장착,on_enchant,슬롯 카드가 유닛,∅,ally_field_unit_1,equip_card,item=저주과;pick=아이템 미장착 아군 유닛1,while_equipped,high,재검수 수정
 X00973,1,아군 핸드빈공간으로 이동,on_enchant,슬롯 카드가 마법,∅,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus)
 X00973,2,라바뮤턴트 카드를 아군 필드 다음 위치에 소환,on_enchant,슬롯 카드가 마법,∅,next_ally_field_unit,create_card,card=라바뮤턴트;ap=hp=마법 레벨(영구),instant,high,재검수 수정
 X00976,1,자신 이름수와 레벨 차이의 절대값만큼 체력 증가,on_enchant,슬롯 카드가 유닛,∅,slot_unit,modify_stats,hp=+¦이름수-레벨¦,n_turns:1,high,인첸트1210(Opus)
 X00976,2,해안도시동상 인챈트를 아군필드 이전 슬롯으로 이동,on_enchant,슬롯 카드가 유닛,∅,slot_enchant,move_card,destination=아군 이전 슬롯,instant,high,재검수 수정
-X00977,1,자신의 유지비 전체를 영구히 제거,on_enchant,슬롯 숲 유닛; 무소울만 있으면 1레벨로,∅,slot_unit,modify_upkeep,upkeep=0,permanent,high,인첸트1210(Opus)
-X00977,2,인첸트 적용 유닛이 무소울만 가지고 있을 경우 1레벨로 변경,on_enchant,슬롯 카드가 숲 속성 유닛; 적용 유닛이 무소울만 보유,,slot_unit,modify_level,level=1,permanent,medium,재검수 수정
+X00977,1,자신의 유지비 전체를 영구히 제거,on_enchant,슬롯 숲 유닛,∅,slot_unit,modify_upkeep,upkeep=0,permanent,high,인첸트1210(Opus)
+X00977,2,인첸트 적용 유닛이 무소울만 가지고 있을 경우 1레벨로 변경,on_enchant,슬롯 카드가 숲 속성 유닛; 적용 유닛이 무소울만 보유,∅,slot_unit,modify_level,level=1,permanent,medium,재검수 수정
 X00977,3,제거된 무소울만큼 자신의AP가 증가한다,on_enchant,슬롯 카드가 숲 속성 유닛,∅,slot_unit,modify_stats,ap=+제거 무소울,n_turns:1,high,재검수 수정
 X00980,1,슬롯 유닛을 파괴,on_enchant,슬롯 리빙 소속,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00980,2,핸드 리빙소속 유닛1을 소각,on_enchant,슬롯 카드가 리빙 소속 유닛,∅,ally_hand_unit_one,discard_card,pick=리빙 유닛1,instant,high,재검수 수정
@@ -109,13 +112,14 @@ X00984,3,데스상태를 1턴간 부여,on_enchant,슬롯 카드 노블 소속 �
 X00985,1,암흑 속성 마법이면파괴,on_enchant,슬롯 암흑 마법; 아군 핸드 ≥1,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
 X00985,2,아군 핸드카드1 소각,on_enchant,슬롯 암흑 속성 마법; 아군 핸드 카드 ≥1,∅,ally_hand_card_one,discard_card,count=1,instant,high,재검수 수정
 X00985,3,하이브좀비 카드를 아군 필드빈 공간에 전부 행동불능 소환,on_enchant,슬롯 암흑 속성 마법; 아군 핸드 카드 ≥1,∅,ally_empty_slot,create_card,card=하이브좀비;ap=hp=ceil(소각 레벨/2)+유지턴(영구);count=빈공간 전부;state=행동불능,instant,high,재검수 수정
+X00989,1,2레벨 이하이면 아군 핸드 빈공간으로 이동,on_enchant,슬롯 카드가 유닛; 레벨 ≤2,,slot_unit,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus); 재검수 수정
+X00989,2,3~4레벨 이면 행동불능,on_enchant,슬롯 카드가 유닛; 레벨 3~4,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus); 재검수 수정
+X00989,3,유닛카드의 레벨만큼적군 다음턴 생성 무소울 증가,on_enchant,슬롯 카드가 유닛; 레벨 ≥5,,enemy_player,generate_soul,no_soul=+슬롯 레벨;when=다음턴,n_turns:1,high,인첸트1210(Opus); 재검수 수정
 X00990,1,전체 공방체+1,on_enchant,슬롯 유닛; 슬롯 레벨 이하 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,인첸트1210(Opus)
 X00990,2,빙결공격능력을1턴간 부여,on_enchant,슬롯 카드가 유닛; 아군 필드 유닛 레벨 ≤ 슬롯 레벨,∅,all_allies,grant_skill,skill=빙결공격,n_turns:1,high,재검수 수정
 X00991,1,트리언트 유닛1을 아군 필드 다음위치에 소환,on_enchant,슬롯 플랜트 종족,∅,next_ally_field_unit,create_card,card=트리언트;ap=hp=슬롯 AC;level=슬롯 HC(숲소울),instant,high,인첸트1210(Opus)
 X00991,2,슬롯 유닛의 코인을 2개 영구 제거,on_enchant,슬롯 카드가 플랜트 종족 유닛,∅,slot_unit,modify_coin,coin_count=-2,permanent,high,재검수 수정
 X00992,1,메이플러 카드로 교체,on_enchant,슬롯 카드가 마법,∅,slot_card,transform_card,card=메이플러,instant,high,인첸트1210(Opus)
 X00992,2,실패시 숲의시작인챈트가 위치한 필드 슬롯의 이전 필드 슬롯으로 이동,on_enchant,메이플러 카드 교체 실패,∅,slot_enchant,move_card,destination=이전 슬롯,instant,high,재검수 수정
-X00994,1,아군 핸드빈공간에 무도회가면 카드 1생성,on_enchant,슬롯 카드가 마법,∅,ally_hand_all,create_card,card=무도회가면;count=1,instant,high,인첸트1210(Opus)
+X00994,1,아군 핸드빈공간에 무도회가면 카드 1생성,on_enchant,슬롯 카드가 마법,∅,ally_empty_slot,create_card,card=무도회가면;count=1,instant,high,인첸트1210(Opus)
 X00994,2,실패시엔 무도회장입구 인챈트 즉시 파괴,on_enchant,무도회가면 카드 생성 실패,∅,slot_enchant,destroy,∅,instant,high,재검수 수정
-X00949,1,아이템을 마지막잎새 아이템 카드로 교체,on_enchant,슬롯 유닛 아이템 장착,,slot_unit,transform_card,card=장착 아이템→마지막잎새,instant,high,인첸트1210(Opus)
-X00949,2,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,슬롯 유닛 아이템 장착,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,재검수 수정
