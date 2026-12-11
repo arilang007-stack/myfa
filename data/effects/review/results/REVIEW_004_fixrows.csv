@@ -1,23 +1,24 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
-X00527,1,낙석카드를 적군 핸드 빈공간에 생성,on_enchant,수=2-슬롯 유닛 DP,∅,other,create_card,card=낙석;count=2-슬롯 DP;destination=적 핸드 빈공간,instant,high,인첸트1210(Opus); 적 핸드 전체 빈공간 대상(허용 target에 enemy_hand_all 없음)
+X00527,1,낙석카드를 적군 핸드 빈공간에 생성,on_enchant,수=2-슬롯 유닛 DP,∅,enemy_empty_slot,create_card,card=낙석;count=2-슬롯 DP;destination=적 핸드 빈공간,instant,high,인첸트1210(Opus); 적 핸드 빈공간 전체에 생성
 X00553,1,"""스티머""유닛1을 필드 맨 앞에 소환",on_enchant,∅,∅,ally_field_unit_1,create_card,card=스티머;ap=hp=level=슬롯 유닛 레벨;soul=전부 무소울;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00569,1,아군 필드맨 앞에 폭풍우 카드1 생성,on_enchant,슬롯 카드 레벨 + 이 인첸트 남은 유지턴 = 6,∅,ally_field_unit_1,create_card,card=폭풍우;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00570,1,유소울만큼의 적 필드유닛,on_enchant,질식 없는 적; 슬롯 머메이드 종족 유닛 유소울 수만큼,∅,all_enemies,apply_status,status=질식;count=슬롯 유소울 수,n_turns:3,high,인첸트1210(Opus)
-X00570,2,무소울만큼의 적 핸드유닛에게 질식상태 3턴간 부여,on_enchant,질식 없는 적 핸드 유닛; 슬롯 무소울 수만큼,∅,other,apply_status,status=질식;count=슬롯 무소울 수,n_turns:3,high,인첸트1210(Opus); 적 핸드 유닛 대상(허용 target에 enemy_hand_all 없음)
+X00570,2,무소울만큼의 적 핸드유닛에게 질식상태 3턴간 부여,on_enchant,질식 없는 적 핸드 유닛; 슬롯 무소울 수만큼,∅,enemy_hand_all,apply_status,status=질식;count=슬롯 무소울 수,n_turns:3,high,인첸트1210(Opus); 적 핸드 유닛 중 슬롯 무소울 수만큼(수는 value count)
 X00571,1,슬롯 유닛 파괴,on_enchant,∅,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00571,2,아군 필드 맨 뒤에 특정 유닛소환,on_enchant,파괴 유닛 레벨 ≤3: 페어리퀸1 / ≥4: 페어리 ceil(레벨/2)장,∅,last_ally_field_unit,create_card,card=레벨별 페어리퀸/페어리;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00573,1,장착된 아이템을파괴,on_enchant,슬롯 유닛이 아이템 장착,∅,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
 X00573,2,아군 필드 맨 뒤에댄싱시미터 유닛카드 소환,on_enchant,수=파괴 아이템 레벨,∅,last_ally_field_unit,create_card,card=댄싱시미터;count=파괴 아이템 레벨;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00585,1,슬롯카드와 같은 카드1 아군 필드 맨 뒤 생성,on_enchant,"아군 필드 카드 ≥3장, 모두 같은 종류·숲속성·6레벨 이하·덱포인트 50 미만",∅,last_ally_field_unit,create_card,card=슬롯 카드 복사;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00589,1,추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음,∅,slot_unit,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus)
-X00589,2,추락상태가 없는 적필드 최고레벨 유닛 1과 함께 추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음,∅,other,apply_status,status=추락;pick=추락 없는 적 최고레벨 유닛1,n_turns:2,high,인첸트1210(Opus); 추락상태 없는 적 필드 최고레벨 유닛 1 선택
+X00589,2,추락상태가 없는 적필드 최고레벨 유닛 1과 함께 추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음; 대상은 추락상태가 없는 적 필드 유닛,∅,enemy_field_unit_highest_level,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus); 추락 없는 적 필드 최고레벨 유닛 1
 X00601,1,슬롯 유닛 레벨 이하 적군유닛 전체 파괴,on_enchant,적군 유닛 레벨 ≤ 슬롯 유닛 레벨,∅,all_enemies,destroy,∅,instant,high,인첸트1210(Opus)
 X00601,2,디멘션매터 유닛1을 적 필드 맨 뒤에 행동가능으로 소환,on_enchant,적군 유닛 레벨 ≤ 슬롯 유닛 레벨,∅,last_enemy_field_unit,create_card,card=디멘션매터;ap=파괴 유닛 AP합;hp=파괴 유닛 HP합;state=행동가능,instant,high,인첸트1210(Opus)
 X00605,1,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,종류·이름수가 같은 카드가 적 필드에 있음,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
-X00605,2,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,other,destroy,pick=적 필드 최저레벨1·최고레벨1(같으면 1장),instant,high,인첸트1210(Opus); 조건에 맞는 적 필드 최저레벨 1장·최고레벨 1장(동률이면 1장) 선택
-X00615,1,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",other,슬롯 유닛 없으면 5,∅,ally_field_unit_1,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); trigger=인첸트 유지턴 0(허용 trigger에 전용 값 없음)
-X00615,2,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",other,슬롯 유닛 없으면 5,∅,ally_field_unit_2,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); trigger=인첸트 유지턴 0(허용 trigger에 전용 값 없음)
-X00633,1,아군 필드 다음 위치 카드1을 라이트닝볼트로 교체,on_enchant,슬롯 카드와 같은 종류,∅,other,transform_card,card=라이트닝볼트,instant,high,인첸트1210(Opus); 슬롯 카드와 같은 종류의 아군 필드 다음 위치 카드(유닛/마법)
+X00605,2,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_lowest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최저레벨 1장(최고와 같은 유닛이면 1장만)
+X00605,3,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_highest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최고레벨 1장(최저와 같은 유닛이면 1장만)
+X00615,1,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",on_enchant_expire,슬롯 유닛 없으면 5,∅,ally_field_unit_1,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); 인첸트 유지턴 0이 될 때 발동
+X00615,2,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",on_enchant_expire,슬롯 유닛 없으면 5,∅,ally_field_unit_2,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); 인첸트 유지턴 0이 될 때 발동
+X00633,1,아군 필드 다음 위치 카드1을 라이트닝볼트로 교체,on_enchant,슬롯 카드와 같은 종류,∅,next_ally_field_unit,transform_card,card=라이트닝볼트,instant,high,인첸트1210(Opus); 슬롯 카드와 같은 종류(유닛/마법)의 아군 필드 다음 위치 카드
 X00637,1,소환소울이 자신속성 유소울인 동일 유닛1을 열사상태 3턴간 부여하여 아군 필드다음 위치 생성,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,create_card,card=슬롯 유닛 복사(소울 전부 자신속성 유소울),instant,high,인첸트1210(Opus)
 X00637,2,열사상태 3턴간 부여,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,apply_status,status=열사,n_turns:3,high,인첸트1210(Opus)
 X00637,3,엘레멘탈도어를 유지턴이 1턴인 화염의핵 카드로 교체,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,slot_enchant,transform_card,card=화염의핵(유지턴 1),instant,high,인첸트1210(Opus)
