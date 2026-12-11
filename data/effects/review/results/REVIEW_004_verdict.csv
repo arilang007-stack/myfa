@@ -16,7 +16,7 @@ X00537,OK,c1→r1,,
 X00538,OK,c1→r1; c2→r2; c3→r3,,
 X00540,OK,c1→r1,,
 X00541,OK,c1→r1; c2→r2,,
-X00542,OK,c1→r1; c2→r2,,
+X00542,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00543,OK,c1→r1; c2→r2,,
 X00544,OK,c1→r1,,
 X00546,OK,c1→r1,,
@@ -30,7 +30,7 @@ X00559,OK,c1→r1,,
 X00560,OK,c1→r1; c2→r2,,
 X00561,OK,c1→r1,,
 X00562,OK,c1→r1,,
-X00563,OK,c1→r1; c2→r2,,
+X00563,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00567,OK,c1→r1; c2→r2,,
 X00569,FIX,c1→r1,TARGET,r1: 폭풍우 생성 위치는 아군 필드 맨 앞입니다. target=other 대신 ally_field_unit_1로 지정해야 합니다.
 X00570,OK,c1→r1; c2→r2,,Claude 재확인: 허용 값 문서에 enemy_hand_all이 빠져 있어서 생긴 오판정. 원래 줄이 맞다.
@@ -38,15 +38,15 @@ X00571,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환
 X00573,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
 X00575,OK,c1→r1; c2→r2,,
 X00579,OK,c1→r1; c2→r2,,
-X00581,OK,c1→r1; c2→r2,,
+X00581,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00583,OK,c1→r1; c2→r2,,
 X00584,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
 X00585,FIX,c1→r1,TARGET,r1: 원문은 아군 필드 맨 뒤에 생성합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
 X00587,OK,c1→r1+r2,,
-X00588,OK,c1→r1; c2→r2,,
+X00588,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00589,FIX,c1→r1; c2→r2,TARGET,r2: 대상은 적 필드에서 추락상태가 없는 최고레벨 유닛 1입니다. enemy_field_unit_1은 첫 번째 슬롯을 뜻하므로 최고레벨 선택 대상과 다릅니다. 선택 조건을 유지하고 target은 other로 표현해야 합니다.
 X00591,OK,c1→r1; c2→r2,,
-X00596,OK,c1→r1; c2→r2,,
+X00596,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00597,OK,c1→r1,,
 X00601,FIX,c1→r1; c2→r2,COND;TARGET,r1: 파괴 대상은 슬롯 유닛 레벨 이하인 적군 유닛 전체인데 condition이 비어 있습니다. r2: 생성 위치는 적 필드 맨 뒤이므로 last_enemy_field_unit으로 수정하고 동일한 슬롯 레벨 조건을 명시합니다.
 X00602,OK,c1→r1,,
@@ -54,14 +54,14 @@ X00604,OK,c1→r1; c2→r2,,
 X00605,FIX,c1→r1+r2,TARGET;COND,"r2: 파괴 대상은 적 필드 전체가 아니라 슬롯 카드와 종류·이름 수가 같은 카드 중 최저레벨 1장과 최고레벨 1장입니다. all_enemies는 범위가 과도하고, r1의 발동 조건도 r2에 누락되어 있습니다."
 X00608,OK,c1→r1; c2→r2,,턴 수가 달라지는 지속은 variable_turns로 쓰고 수는 value에 적는다(사용자 확정 12-11).
 X00610,OK,c1→r1; c2→r2,,
-X00614,OK,c1→r1+r2+r3,,
+X00614,FIX,c1→r1+r2+r3,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00615,OK,c1→r1+r2,,Claude 재확인: 허용 값 문서에 on_enchant_expire가 빠져 있어서 생긴 오판정. 원래 줄이 맞다.
 X00620,OK,c1→r1,,
-X00621,OK,c1→r1+r2,,
+X00621,FIX,c1→r1+r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00623,OK,c1→r1; c2→r2,,
 X00630,OK,c1→r1,,
 X00631,OK,c1→r1,,일루전디펜스와 일루젼디펜스는 같은 기술(사용자 확정 12-11).
-X00632,OK,c1→r1; c2→r2,,
+X00632,FIX,c1→r1; c2→r2,COND,Claude 재확인: 앞 줄의 조건(발동 전제)이 이어지는 뒷줄에 빠져 있어 추가한다(같은 유형을 챗GPT가 다른 ID에서는 FIX로 처리함).
 X00633,OK,c1→r1,,"Claude 재확인: 원래 줄(next_ally_field_unit, 조건=슬롯 카드와 같은 종류)을 유지한다."
 X00634,OK,c1→r1,,
 X00636,OK,c1→r1; c2→r2,,

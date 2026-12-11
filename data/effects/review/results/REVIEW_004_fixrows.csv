@@ -1,19 +1,36 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00527,1,낙석카드를 적군 핸드 빈공간에 생성,on_enchant,수=2-슬롯 유닛 DP,∅,enemy_empty_slot,create_card,card=낙석;count=2-슬롯 DP;destination=적 핸드 빈공간,instant,high,인첸트1210(Opus); 적 핸드 빈공간 전체에 생성
+X00542,1,해당 카드아래 위치한 인첸트 카드 1파괴 후 아군 핸드 빈공간 1로 이동,on_enchant,바로 아래 인첸트(표류하는빙붕 제외),,slot_enchant,move_card,destination=아군 핸드 빈공간,instant,high,사용자확인: 파괴된 인첸트가 아군 핸드로; 인첸트1210(Opus)
+X00542,2,파괴된 카드 유지턴 수만큼 아군 다음턴 물소울 생성,on_enchant,바로 아래 인첸트(표류하는빙붕 제외),,own_player,generate_soul,water_soul=+파괴 인첸트 유지턴;when=다음턴,n_turns:1,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00553,1,"""스티머""유닛1을 필드 맨 앞에 소환",on_enchant,∅,∅,ally_field_unit_1,create_card,card=스티머;ap=hp=level=슬롯 유닛 레벨;soul=전부 무소울;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
+X00563,1,유지턴수이하면 파괴,on_enchant,슬롯 마법 레벨 ≤ 이 인첸트 유지턴,,slot_card,destroy,,instant,high,인첸트1210(Opus)
+X00563,2,파괴된마법카드의 레벨만큼 유지턴수가 감소,on_enchant,슬롯 마법 레벨 ≤ 이 인첸트 유지턴,,slot_enchant,modify_enchant_duration,turns=-파괴 마법 레벨;which=자신,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00569,1,아군 필드맨 앞에 폭풍우 카드1 생성,on_enchant,슬롯 카드 레벨 + 이 인첸트 남은 유지턴 = 6,∅,ally_field_unit_1,create_card,card=폭풍우;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00571,1,슬롯 유닛 파괴,on_enchant,∅,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00571,2,아군 필드 맨 뒤에 특정 유닛소환,on_enchant,파괴 유닛 레벨 ≤3: 페어리퀸1 / ≥4: 페어리 ceil(레벨/2)장,∅,last_ally_field_unit,create_card,card=레벨별 페어리퀸/페어리;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00573,1,장착된 아이템을파괴,on_enchant,슬롯 유닛이 아이템 장착,∅,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
 X00573,2,아군 필드 맨 뒤에댄싱시미터 유닛카드 소환,on_enchant,수=파괴 아이템 레벨,∅,last_ally_field_unit,create_card,card=댄싱시미터;count=파괴 아이템 레벨;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
+X00581,1,슬롯 마법 카드 파이어볼로교체,on_enchant,슬롯 카드가 마법,,slot_card,transform_card,card=파이어볼,instant,high,인첸트1210(Opus)
+X00581,2,다음 위치에 크락드데몬 유닛 카드 1 소환,on_enchant,슬롯 카드가 마법,,next_ally_field_unit,create_card,card=크락드데몬;count=1,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00585,1,슬롯카드와 같은 카드1 아군 필드 맨 뒤 생성,on_enchant,"아군 필드 카드 ≥3장, 모두 같은 종류·숲속성·6레벨 이하·덱포인트 50 미만",∅,last_ally_field_unit,create_card,card=슬롯 카드 복사;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
+X00588,1,해당 아이템을 파괴,on_enchant,슬롯 유닛이 아이템 장착,,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
+X00588,2,파괴된 아이템을 적 필드 유닛 전체에게 장착,on_enchant,슬롯 유닛이 아이템 장착,,all_enemies,equip_card,item=파괴된 아이템 복사,while_equipped,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00589,1,추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음,∅,slot_unit,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus)
 X00589,2,추락상태가 없는 적필드 최고레벨 유닛 1과 함께 추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음; 대상은 추락상태가 없는 적 필드 유닛,∅,enemy_field_unit_highest_level,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus); 추락 없는 적 필드 최고레벨 유닛 1
+X00596,1,슬롯 마법을아군 핸드 빈공간1로 이동,on_enchant,적 1번 슬롯 맨 위가 지옥의입구; 슬롯 카드가 마법,,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus)
+X00596,2,이동한 마법 레벨만큼 아군필드 유닛 전체 AP감소,on_enchant,적 1번 슬롯 맨 위가 지옥의입구; 슬롯 카드가 마법,,all_allies,modify_stats,ap=-이동 마법 레벨,n_turns:1,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00601,1,슬롯 유닛 레벨 이하 적군유닛 전체 파괴,on_enchant,적군 유닛 레벨 ≤ 슬롯 유닛 레벨,∅,all_enemies,destroy,∅,instant,high,인첸트1210(Opus)
 X00601,2,디멘션매터 유닛1을 적 필드 맨 뒤에 행동가능으로 소환,on_enchant,적군 유닛 레벨 ≤ 슬롯 유닛 레벨,∅,last_enemy_field_unit,create_card,card=디멘션매터;ap=파괴 유닛 AP합;hp=파괴 유닛 HP합;state=행동가능,instant,high,인첸트1210(Opus)
 X00605,1,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,종류·이름수가 같은 카드가 적 필드에 있음,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
 X00605,2,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_lowest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최저레벨 1장(최고와 같은 유닛이면 1장만)
 X00605,3,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_highest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최고레벨 1장(최저와 같은 유닛이면 1장만)
+X00614,1,장착 숲속성아이템을 아군핸드 빈 공간 1로 이동,on_enchant,슬롯 유닛이 숲속성 아이템 장착,,slot_unit,move_card,card=장착 아이템;destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus)
+X00614,2,이동한아이템 레벨로 아군적군필드 유닛 전체 HP데미지,on_enchant,슬롯 유닛이 숲속성 아이템 장착,,all_allies,deal_damage,hp=이동 아이템 레벨,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
+X00614,3,이동한아이템 레벨로 아군적군필드 유닛 전체 HP데미지,on_enchant,슬롯 유닛이 숲속성 아이템 장착,,all_enemies,deal_damage,hp=이동 아이템 레벨,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
+X00621,1,적군 소각장 좀비종족 유닛1을 패러사이트 방어기술을1턴간 부여하여 적 필드 맨뒤에 행동가능으로 소환,on_enchant,레벨 ≤ 슬롯 유닛 레벨,,enemy_discard_pile,move_card,card=좀비 종족 유닛1;destination=적 필드 맨 뒤;state=행동가능,instant,high,인첸트1210(Opus)
+X00621,2,패러사이트 방어기술을1턴간 부여,on_enchant,레벨 ≤ 슬롯 유닛 레벨,,last_enemy_field_unit,grant_skill,skill=패러사이트,n_turns:1,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
+X00632,1,슬롯 유닛이 가진 상태를모두 제거,on_enchant,아군 핸드 유닛 ≥1,,slot_unit,remove_status,all,instant,high,인첸트1210(Opus)
+X00632,2,아군 핸드유닛 전체에게 제거된 상태와 동일한 상태를 3턴간 부여,on_enchant,아군 핸드 유닛 ≥1,,ally_hand_all,apply_status,status=제거된 상태 전부;scope=핸드 유닛,n_turns:3,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00637,1,소환소울이 자신속성 유소울인 동일 유닛1을 열사상태 3턴간 부여하여 아군 필드다음 위치 생성,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,create_card,card=슬롯 유닛 복사(소울 전부 자신속성 유소울),instant,high,인첸트1210(Opus)
 X00637,2,열사상태 3턴간 부여,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,apply_status,status=열사,n_turns:3,high,인첸트1210(Opus)
 X00637,3,엘레멘탈도어를 유지턴이 1턴인 화염의핵 카드로 교체,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,slot_enchant,transform_card,card=화염의핵(유지턴 1),instant,high,인첸트1210(Opus)

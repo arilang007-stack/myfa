@@ -8,6 +8,8 @@ X00702,1,레벨만큼의 유지턴을 가지는 훈련상태 부여,on_enchant,�
 X00702,2,아군 핸드 빈공간에 따라 지정된 유닛을 다음위치에 소환,on_enchant,슬롯 유닛이 고블린 종족; 아군 핸드 빈공간별 유닛 선택,∅,next_ally_field_unit,create_card,card=빈공간별 고블린,instant,high,재검수 수정
 X00706,1,같은유닛 1을 아군 필드 다음 위치생성,on_enchant,슬롯 유닛이 버그 종족; 레벨 ≤ 아군 남은 무소울,∅,next_ally_field_unit,create_card,card=슬롯 유닛 원본 복사,instant,high,인첸트1210(Opus)
 X00706,2,다음 슬롯으로 늪의둥지카드 이동,on_enchant,슬롯 유닛이 버그 종족; 슬롯 유닛 레벨 ≤ 아군 남은 무소울,∅,slot_enchant,move_card,destination=다음 슬롯,instant,high,재검수 수정
+X00709,1,슬롯 마법 카드를 지니의 호출로교체,on_enchant,슬롯 카드가 마법,,slot_card,transform_card,card=지니의호출,instant,high,인첸트1210(Opus)
+X00709,2,아군 필드 다음 위치에지니 소환,on_enchant,슬롯 카드가 마법,,next_ally_field_unit,create_card,card=지니,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00713,1,슬롯 유닛의 코인을 모두 제거,on_enchant,∅,∅,slot_unit,modify_coin,coin_count=0,instant,high,재검수 수정
 X00713,2,"적 필드유닛 1,2의 AP, HP가 증가",on_enchant,∅,∅,enemy_field_unit_1,modify_stats,ap=+제거 코인수;hp=+제거 코인수,n_turns:1,high,인첸트1210(Opus)
 X00713,3,"적 필드유닛 1,2의 AP, HP가 증가",on_enchant,∅,∅,enemy_field_unit_2,modify_stats,ap=+제거 코인수;hp=+제거 코인수,n_turns:1,high,인첸트1210(Opus)
@@ -30,6 +32,8 @@ X00741,1,파괴한 후,on_enchant,슬롯 카드가 마법; 레벨 ≤ 유지턴+
 X00741,2,인챈트 유지턴을 1 증가,on_enchant,슬롯 카드가 마법; 슬롯 마법 레벨 ≤ 인첸트 유지턴+1; 파괴 마법에 무소울 존재,∅,slot_enchant,modify_enchant_duration,turns=+1;max=9;which=자신,instant,high,재검수 수정
 X00742,1,아군 필드 맨 뒤로 이동,on_enchant,슬롯 유닛이 솔져 또는 머시너리 소속,∅,slot_unit,move_card,destination=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00742,2,"유소울만큼 아군필드 유닛 전체 AP증가, 무소울만큼 HP증가",on_enchant,슬롯 유닛이 솔져 또는 머시너리 소속,∅,all_allies,modify_stats,ap=+이동 유닛 유소울;hp=+이동 유닛 무소울,n_turns:1,high,재검수 수정
+X00745,1,슬롯 유닛과 이름수가 같은 적 필드 마법카드 1 파괴,on_enchant,,,other,destroy,card=이름수 같은 적 필드 마법1,instant,high,인첸트1210(Opus)
+X00745,2,없으면 슬롯유닛과 레벨이 같은 적 필드 마법카드 1 파괴,on_enchant,이름수가 같은 적 필드 마법카드가 없음,,other,destroy,card=레벨 같은 적 필드 마법1,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00752,1,해당유닛 행동불능,on_enchant,슬롯 유닛이 미스트캐슬 소속,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00752,2,적 필드유닛에게 공격코인수만큼 HP데미지,on_enchant,슬롯 유닛이 미스트캐슬 소속; 대상 수=floor(슬롯 레벨/2),∅,all_enemies,deal_damage,hp=슬롯 공격코인 수;count=floor(슬롯 레벨/2),instant,high,재검수 수정
 X00756,1,로드 소속일 경우 행동불능,on_enchant,슬롯 유닛이 로드 소속,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
@@ -39,6 +43,8 @@ X00757,2,공방체 각각 감소,on_enchant,슬롯 유닛이 대지 속성; 대�
 X00757,3,아군 사막지형1을 '깊은동굴'로 교체,on_enchant,슬롯 유닛이 대지 속성,∅,ally_backfield_terrain,transform_card,card=깊은동굴;pick=사막 지형1,instant,high,재검수 수정
 X00761,1,"아군 필드 유닛 1,2의 공방이 각각 감소",on_enchant,아군 1번 슬롯에 인첸트 존재; 인첸트 위에 슬롯 카드 존재; 아군 필드 1번 슬롯 카드 존재,∅,ally_field_unit_1,modify_stats,ap=-(슬롯 레벨+아군 1번 슬롯 카드 레벨);dp=-(같음),n_turns:1,high,재검수 수정
 X00761,2,"아군 필드 유닛 1,2의 공방이 각각 감소",on_enchant,아군 1번 슬롯에 인첸트 존재; 인첸트 위에 슬롯 카드 존재; 아군 필드 1번 슬롯 카드 존재,∅,ally_field_unit_2,modify_stats,ap=-(슬롯 레벨+아군 1번 슬롯 카드 레벨);dp=-(같음),n_turns:1,high,재검수 수정
+X00762,1,자신 무소울만큼 공체 증가,on_enchant,슬롯 유닛이 뱀파이어 종족,,slot_unit,modify_stats,ap=+무소울;hp=+무소울,n_turns:1,high,인첸트1210(Opus)
+X00762,2,격노능력 추가로 영구히 부여,on_enchant,슬롯 유닛이 뱀파이어 종족,,slot_unit,grant_skill,skill=격노,permanent,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00768,1,데스상태 2턴 부여,on_enchant,슬롯 유닛이 페어리,∅,slot_unit,apply_status,status=데스,n_turns:2,high,인첸트1210(Opus)
 X00768,2,사랑의씨앗 인첸트 유지턴 수만큼 각각 공체 감소,on_enchant,슬롯 유닛이 페어리 종족; 대상 수=슬롯 레벨,∅,all_enemies,modify_stats,ap=-유지턴;hp=-유지턴;count=슬롯 레벨,n_turns:1,high,재검수 수정
 X00769,1,영구히 소울코스트시 자신과 같은 속성소울 2를 추가로 생성,on_soul_cost,아군 1번 슬롯에 금속 인첸트,∅,slot_unit,generate_soul,own_attr_soul=+2;timing=소울코스트,permanent,high,재검수 수정
@@ -48,6 +54,8 @@ X00775,1,훈련상태가 부여된 본맘모스 카드로 교체,on_enchant,슬�
 X00775,2,자신의 레벨만큼의 유지 턴수로 훈련상태,on_enchant,슬롯 유닛이 야수,∅,slot_unit,apply_status,status=훈련;turns=교체 전 레벨,variable_turns,high,재검수 수정
 X00777,1,라바메이스를 장착,on_enchant,아군 1번 슬롯에 고블린거주지; 슬롯 유닛이 고블린,∅,slot_unit,equip_card,item=라바메이스,while_equipped,high,인첸트1210(Opus)
 X00777,2,코인증여 상태를 아군필드 고블린 종족 유닛전체에게 부여,on_enchant,아군 1번 슬롯에 고블린거주지 인첸트; 슬롯 유닛이 고블린 종족; 대상은 아군 필드 고블린 종족 유닛 전체,∅,all_allies,apply_status,status=코인증여;turns=유지턴+1;scope=고블린,variable_turns,high,재검수 수정
+X00778,1,자폭공격 기술 부여,on_enchant,슬롯 레벨 ≤ 적 필드 카드 수,,slot_unit,grant_skill,skill=자폭공격,n_turns:1,high,인첸트1210(Opus)
+X00778,2,적군 필드 맨 앞으로 이동,on_enchant,슬롯 레벨 ≤ 적 필드 카드 수,,slot_unit,move_card,destination=적 필드 맨 앞,instant,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
 X00780,1,"슬롯 유닛과 슬롯 유닛 레벨 이상의 아군 핸드 유닛 1에게 ""병속의배"" 카드 장착",on_enchant,슬롯 레벨 > 적 파이레트 유닛1 레벨,∅,slot_unit,equip_card,item=병속의배,while_equipped,high,인첸트1210(Opus)
 X00780,2,"슬롯 유닛 레벨 이상의 아군 핸드 유닛 1에게 ""병속의배"" 카드 장착",on_enchant,슬롯 유닛 레벨 > 적 파이레트 소속 유닛 1 레벨; 아군 핸드 유닛 레벨 ≥ 슬롯 유닛 레벨,∅,ally_hand_unit_one,equip_card,item=병속의배,while_equipped,high,재검수 수정
 X00781,1,은폐공격기술 부여,on_enchant,슬롯 카드가 야수 유닛,∅,slot_unit,grant_skill,skill=은폐공격,n_turns:1,high,인첸트1210(Opus)
