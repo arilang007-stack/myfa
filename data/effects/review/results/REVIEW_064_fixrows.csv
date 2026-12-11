@@ -1,0 +1,3 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03715,1,적군 각자의 코인수 x5% / 만큼 코인확률 감소하고,activated,각 적군 유닛 자신의 코인 수,∅,all_enemies,modify_coin,coin_rate=-(자신 코인 수×5%),n_turns:1,low,재검수 수정
+X03715,2,아군 각자 코인수 x5% / 만큼 코인확률 증가한다.,activated,각 아군 유닛 자신의 코인 수,∅,all_allies,modify_coin,coin_rate=+(자신 코인 수×5%),n_turns:1,low,재검수 수정
