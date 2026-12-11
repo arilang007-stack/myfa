@@ -12,3 +12,4 @@
 - (094) 아이템 설명의 "+5%" "-5%"는 코인률(coin_rate)로 해석해 기록함 (예: X06101 r3, X06112 r7). 사용자 확인 필요(▲▼ 질문과 함께).
 - (094) "AP+1, HP+1" 쉼표 표기가 `hp=+1;filter=AP+1,`로 잘못 변환되던 gen2 버그를 발견해 069~094 결과파일 53행을 일괄 정정함(ap=..;dp=..;hp=.. 형태).
 - (099~) 099번 이후 범위의 기존 행은 `card=…;destination=…`, `hp=…;targets=…`, `hp_damage=…`, `method=방제 단계별`, `forest_soul=+4;neutral_soul=+1;timing=다음 턴`, `status=A OR B` 같은 key=value 구형 표기를 씀. 검수에서는 의미(조건·대상·동작·지속)만 확인하고, 표기 통일은 merge_review.py에서 일괄 처리(대상 `targets=…1,2,3` 행 분리, method→order 변환, 소울 key→type/count/when 분리, card/destination 키 제거). 감지 스크립트 /tmp/oldkeys.py 참고.
+- (112~) 일부 set_stats 값 'hp=floor(HP/2)','hp=절반(내림)','hp=기존 HP÷2 내림' → 'hp=각 기존 수치÷2 내림' 통일 필요(062~111 전체 스캔). 이후 주문 p3common이 자동 적용(common3).
