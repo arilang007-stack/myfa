@@ -1,7 +1,7 @@
 effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00911,1,"적 슬롯 1,2에 위치한 유닛에게 HP 데미지",on_enchant,슬롯 장비 능력; 값=아군 핸드 헬시리온 유닛1 레벨,∅,enemy_field_unit_1,deal_damage,hp=헬시리온 유닛1 레벨,instant,high,인첸트1210(Opus)
 X00911,2,"적 슬롯 1,2에 위치한 유닛에게 HP 데미지",on_enchant,슬롯 장비 능력,∅,enemy_field_unit_2,deal_damage,hp=헬시리온 유닛1 레벨,instant,high,재검수 수정
-X00912,1,공체 코인 수치가 자신의 이름수만큼 영구히 증가,on_enchant,코인 있는 곳만,∅,slot_unit,modify_coin,ap_coin_value=+이름수;hp_coin_value=+이름수,permanent,high,인첸트1210(Opus)
+X00912,1,공체 코인 수치가 자신의 이름수만큼 영구히 증가,on_enchant,코인 있는 곳만,∅,ap_coin=+이름수;hp_coin=+이름수,modify_coin,ap_coin_value=+이름수;hp_coin_value=+이름수,permanent,high,재검수 수정
 X00912,2,코인 갯수를 모두 1개로 변경,on_enchant,코인 있는 곳만,∅,slot_unit,modify_coin,coin_count=1,permanent,high,재검수 수정
 X00914,1,행운의증표로교체,on_enchant,슬롯 유닛 빛 유소울 보유,∅,slot_unit,transform_card,card=행운의증표,instant,high,인첸트1210(Opus)
 X00914,2,아군 필드 맨 뒤에 골든램 카드 소환,on_enchant,슬롯 카드가 유닛; 빛 유소울 보유,∅,last_ally_field_unit,create_card,card=골든램;position=아군 필드 맨 뒤,instant,high,재검수 수정
@@ -117,3 +117,4 @@ X00992,1,메이플러 카드로 교체,on_enchant,슬롯 카드가 마법,∅,sl
 X00992,2,실패시 숲의시작인챈트가 위치한 필드 슬롯의 이전 필드 슬롯으로 이동,on_enchant,메이플러 카드 교체 실패,∅,slot_enchant,move_card,destination=이전 슬롯,instant,high,재검수 수정
 X00994,1,아군 핸드빈공간에 무도회가면 카드 1생성,on_enchant,슬롯 카드가 마법,∅,ally_hand_all,create_card,card=무도회가면;count=1,instant,high,인첸트1210(Opus)
 X00994,2,실패시엔 무도회장입구 인챈트 즉시 파괴,on_enchant,무도회가면 카드 생성 실패,∅,slot_enchant,destroy,∅,instant,high,재검수 수정
+X00949,1,아군 백필드에 꽃밭 지형 1을 소환,on_enchant,슬롯 유닛 아이템 장착,,ally_backfield_terrain,create_card,card=꽃밭;count=1,instant,high,재검수 수정
