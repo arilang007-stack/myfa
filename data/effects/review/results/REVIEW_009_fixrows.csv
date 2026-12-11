@@ -1,0 +1,3 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01205,1,"""빈"" 유닛으로 교체",on_enchant,,,slot_unit,transform_card,card=빈,instant,high,재검수 수정
+X01205,2,아군 필드 플랜트 종족 유닛 수만큼 AP/HP가 영구 증가,on_enchant,,,slot_unit,modify_stats,ap=+아군 플랜트 수;hp=+아군 플랜트 수,permanent,high,재검수 수정
