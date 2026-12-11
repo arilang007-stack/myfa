@@ -1,0 +1,124 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07737,1,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,∅,∅,self,apply_status,status=새크리파이스,persistent,medium,재검수 수정
+X07737,2,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=유니온,persistent,medium,재검수 추가
+X07737,3,매턴 소울코스트시 새로 적용됩니다,on_soul_cost,매턴 소울코스트 시; 해당 상태 보유,∅,self,apply_status,status=새크리파이스,persistent,low,재검수 수정
+X07737,4,매턴 소울코스트시 새로 적용됩니다,on_soul_cost,매턴 소울코스트 시; 해당 상태 보유,,self,apply_status,status=유니온,persistent,low,재검수 추가
+X07737,5,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07737,6,"자신 파괴시, 적 배틀 필드 유닛1과 맨 뒤 유닛1은 아군적군 핸드 카드수의 합 만큼 AP/HP 감소",on_destroy,∅,∅,enemy_field_unit_1,modify_stats,ap=-(아군+적군 핸드 카드 수 합);hp=-(아군+적군 핸드 카드 수 합),n_turns:1,medium,적 필드 유닛1 대상. 맨 뒤 대상은 별도 행; 적 유닛이 1개면 동일 대상에 두 번 적용.
+X07737,7,맨 뒤 유닛1은 아군적군 핸드 카드수의 합 만큼 AP/HP 감소,on_destroy,∅,∅,last_enemy_field_unit,modify_stats,ap=-(아군+적군 핸드 카드 수 합);hp=-(아군+적군 핸드 카드 수 합),n_turns:1,medium,맨 뒤 적 필드 유닛 대상. 적 유닛이 1개면 첫 번째 대상과 중복 적용.
+X07738,1,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,∅,∅,self,apply_status,status=새크리파이스,persistent,medium,재검수 수정
+X07738,2,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=유니온,persistent,medium,재검수 추가
+X07738,3,매턴 소울코스트시 새로 적용됩니다,on_soul_cost,매턴 소울코스트 시; 해당 상태 보유,∅,self,apply_status,status=새크리파이스,persistent,low,재검수 수정
+X07738,4,매턴 소울코스트시 새로 적용됩니다,on_soul_cost,매턴 소울코스트 시; 해당 상태 보유,,self,apply_status,status=유니온,persistent,low,재검수 추가
+X07738,5,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07738,6,"자신 파괴시, 적 핸드 카드 수 만큼 적 필드 유닛 전체 AP/DP/HP 감소",on_destroy,∅,∅,all_enemies,modify_stats,ap=-(적 핸드 카드 수);dp=-(적 핸드 카드 수);hp=-(적 핸드 카드 수),n_turns:1,medium,적 필드 전체 유닛에 동일 감소량 적용.
+X07739,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어 중 피격,∅,self,modify_stats,ap=+(감소한 HP),this_attack,medium,∅
+X07739,2,"AP1 이상 공격시, 아군필드 다음위치에 사랑, 용기, 지혜의정령 중 1을 무작위로 소환",on_attack,AP ≥ 1; 아군 소각장 카드 3장 이상,∅,next_ally_field_unit,create_card,card=사랑의정령¦용기의정령¦지혜의정령;selection=random,instant,medium,재검수 수정
+X07739,3,소각장 3장 소각,on_attack,AP ≥ 1; 아군 소각장 카드 3장 이상,∅,ally_discard_pile,discard_card,count=3;from=아군 소각장,instant,medium,재검수 수정
+X07742,1,갑판원A -> 해적단원A : AC+1,passive,상성카드=갑판원A,∅,self,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
+X07742,2,"해적단원A -> 갑판원A : AP+1, HP+2",passive,상성유닛=갑판원A인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X07745,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(적 DP-자신 DP));filter=피해량 가산,this_attack,medium,재검수 수정
+X07745,2,무뢰군사 -> 일제작 : HP+2,passive,상성유닛=일제작인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X07745,3,10%,passive,상성유닛=일제작인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07746,1,"AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소",on_attack,AP ≥ 1; 적 필드 특수능력 보유 유닛,∅,all_enemies,modify_stats,ap=-(자신 유지비);dp=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,특수능력 보유 적 유닛 전체 대상.
+X07746,2,아군,on_destroy,자신 파괴; 유닛 레벨 ≤ 자신 레벨,∅,all_allies,grant_skill,skill=자폭공격,n_turns:1,medium,자신 레벨 이하인 아군 필드 유닛에게 부여.
+X07746,3,적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy,자신 파괴; 유닛 레벨 ≤ 자신 레벨,∅,all_enemies,grant_skill,skill=자폭공격,n_turns:1,medium,자신 레벨 이하인 적군 필드 유닛에게 부여.
+X07746,4,○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,∅,enemy_field_unit_1,apply_status,status=망각,n_turns:1,medium,재검수 수정
+X07746,5,하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,∅,enemy_field_unit_1,apply_status,status=하급행운,n_turns:1,medium,재검수 수정
+X07748,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,∅,self,modify_stats,hp=+(상대 유닛 HP 흡수),n_turns:1,medium,재검수 수정
+X07748,2,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=망각,n_turns:3,high,∅
+X07748,3,일반공격 기술부여,passive,망각상태 보유,∅,self,grant_skill,skill=일반공격,n_turns:3,medium,망각상태의 기술 부여.
+X07748,4,C-1,passive,망각상태 보유,∅,self,modify_coin,coin=-1,n_turns:3,medium,C 의미 미확정. 원문 표기 보존.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X07752,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(자신 코인 수-상대 코인 수));filter=피해량 가산,this_attack,high,재검수 수정
+X07752,2,해당 유닛은 필드 소환시 미스틱상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=미스틱,n_turns:3,high,∅
+X07752,3,턴 10의 자리 수만큼 공방체 증가,passive,미스틱상태 보유,∅,self,modify_stats,ap=+(턴 10의 자리 수);dp=+(턴 10의 자리 수);hp=+(턴 10의 자리 수),n_turns:3,medium,미스틱상태의 턴 십의 자리 수 기준 공방체 증가.
+X07752,4,턴의 1의 자리수 x5 만큼 코인확률 증가,passive,미스틱상태 보유,∅,self,modify_coin,coin_rate=+(턴 1의 자리 수×5%),n_turns:3,medium,재검수 수정
+X07752,5,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X07754,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,∅,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전.
+X07754,2,해당 유닛은 필드 소환시 클론상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=클론,n_turns:3,high,∅
+X07754,3,동일한 유닛 복사 생성,on_status_end,클론상태 해제,∅,self,create_card,card=동일 유닛 복사,instant,medium,재검수 수정
+X07754,4,아군 백필드 지형1 파괴,on_status_end,클론상태 해제,∅,ally_backfield_terrain,destroy,terrain=아군 백필드 지형1,instant,medium,클론상태 해제 시 아군 백필드 첫 지형 파괴.
+X07756,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X07756,2,해당 유닛은 필드 소환시 어딕션 상태가 2턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=어딕션,n_turns:2,high,∅
+X07756,3,자신의 이름 수 만큼 공체 증가,passive,어딕션상태 보유,∅,self,modify_stats,ap=+자신 카드 이름 글자 수;hp=+자신 카드 이름 글자 수,n_turns:2,medium,이름 수는 카드 이름의 실제 글자 수.
+X07756,4,상태해제시 파괴,on_status_end,어딕션상태 해제,∅,self,destroy,self,instant,high,∅
+X07763,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07763,2,유닛 1,activated,섀도우오라; 적 필드 유닛 1,∅,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,재검수 수정
+X07763,3,2,activated,섀도우오라; 적 필드 유닛 2,∅,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,4,3은 AP/DP 감소,activated,섀도우오라; 적 필드 유닛 3,∅,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07763,5,자신 파괴,activated,섀도우오라; 적 필드 유닛 능력치 감소 후,∅,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07767,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07767,2,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,∅,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,재검수 수정
+X07767,3,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,∅,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07768,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07768,2,"적 필드 유닛 1,2의 DP -2",activated,섀도우오라; 적 필드 유닛 1,∅,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,medium,재검수 수정
+X07768,3,2의 DP -2,activated,섀도우오라; 적 필드 유닛 2,∅,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,medium,●의 소울 종류·차감 방식은 확정되지 않아 원문 표기를 cost에 보존.
+X07771,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07771,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,∅,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X07772,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07772,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,∅,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X07773,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 종족 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07773,2,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 첫 유닛,∅,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X07773,3,"머메프린세스 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=머메프린세스,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07773,4,C+1,passive,상성카드=머메프린세스,∅,self,modify_coin,coin=+1,while_on_field,low,재검수 수정
+X07773,5,"허밍세이렌 → 머메프린세스 : AP/HP+2, 코인확률+10%",passive,상성유닛=머메프린세스인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07773,6,코인확률+10%,passive,상성유닛=머메프린세스인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07773,7,"엔젤머메이드 → 허밍세이렌 : AP/DP/HP+1, C+1",passive,상성카드=엔젤머메이드,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07773,8,엔젤머메이드 → 허밍세이렌,passive,상성카드=엔젤머메이드,∅,self,modify_coin,coin=+1,while_on_field,low,재검수 수정
+X07773,9,"허무의반지 장착시 : AP+3, C+1",passive,아이템 장착=허무의반지,∅,equipped_unit,modify_stats,ap=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07773,10,허무의반지 장착시,passive,아이템 장착=허무의반지,∅,equipped_unit,modify_coin,coin=+1,while_equipped,low,재검수 수정
+X07773,11,"인어의보석 장착시 : AP/HP+1, C+1",passive,아이템 장착=인어의보석,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07773,12,인어의보석 장착시,passive,아이템 장착=인어의보석,∅,equipped_unit,modify_coin,coin=+1,while_equipped,low,재검수 수정
+X07776,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,동일 소속 아군 필드 유닛 수(자신 제외)=N,∅,self,modify_stats,ap=+N;hp=+N,n_turns:1,medium,재검수 수정
+X07776,2,자신 레벨+1 만큼 해당 턴 숲소울 증가,activated,섀도우오라 발동,∅,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,medium,재검수 수정
+X07776,3,자신 소멸,activated,숲소울 생성 후,∅,self,destroy,self,instant,medium,섀도우오라 후속 동작.
+X07776,4,"포레스트노움 → 하쉬롯트 : HP+3, AC+2",passive,상성카드=포레스트노움,∅,self,modify_stats,hp=+3,while_on_field,medium,재검수 수정
+X07776,5,AC+2,passive,상성카드=포레스트노움,∅,self,modify_coin,ap_coin=+2,while_on_field,low,재검수 수정
+X07776,6,"하쉬롯트 → 포레스트노움 : AP/DP/HP+1, 코인확률+10%",passive,상성유닛=포레스트노움인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07776,7,하쉬롯트 → 포레스트노움,passive,상성유닛=포레스트노움인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07776,8,"드루이드헬퍼 → 하쉬롯트 : AP+1, HP+3",passive,상성카드=드루이드헬퍼,∅,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,재검수 수정
+X07776,9,"재생의창 장착시 : HP+3, 코인확률+10%",passive,아이템 장착=재생의창,∅,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07776,10,재생의창 장착시,passive,아이템 장착=재생의창,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 수정
+X07776,11,"마지막잎새 장착시 : HP+3, AC+2",passive,아이템 장착=마지막잎새,∅,equipped_unit,modify_stats,hp=+3,while_equipped,medium,아이템 장착 중 능력치 효과.
+X07776,12,마지막잎새 장착시,passive,아이템 장착=마지막잎새,∅,equipped_unit,modify_coin,ap_coin=+2,while_equipped,low,재검수 수정
+X07782,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,medium,공격 중 자신에게 적용되는 수치 변화.
+X07782,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 종족 아군 필드 유닛 수);hp=+(동일 종족 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07782,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X07782,4,스프링드래곤 → 스톤아머 : AP/HP+2,passive,상성카드=스프링드래곤,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07782,5,스톤아머 → 스프링드래곤 : AP/HP+2,passive,상성유닛=스프링드래곤인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07782,6,샌드미러 → 스톤아머 : AP/HP+2,passive,상성카드=샌드미러,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07782,7,"스프링드래곤 → 스톤아머 : AP/HP+2, C+1.",passive,상성카드=스프링드래곤,∅,self,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07782,8,"스톤아머 → 스프링드래곤 : AP/HP+2, C+1",passive,상성유닛=스프링드래곤인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07782,9,"샌드미러 → 스톤아머 : AP/HP+2, C+1.",passive,상성카드=샌드미러,∅,self,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07782,10,AP+4,passive,아이템 장착=전장의북,∅,equipped_unit,modify_stats,ap=+4,while_equipped,high,재검수 수정
+X07782,11,AC+1,passive,아이템 장착=전장의북,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 수정
+X07782,12,"록건틀렛 장착시 : AP+4, HP+1",passive,아이템 장착=록건틀렛,∅,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,재검수 수정
+X07783,1,자신을 제외한 아군 필드 유닛 수=DP가 된다,on_attack,AP ≥ 1,∅,self,set_stats,dp=자신 제외 아군 필드 유닛 수,this_attack,medium,방어지원. DP를 수치로 설정.
+X07783,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 소속 아군 필드 유닛 수);hp=+(동일 소속 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07783,3,자신 제외한 아군 필드 유닛 1의 코인 +1,activated,∅,∅,ally_field_unit_1,modify_coin,coin=+1,n_turns:1,medium,재검수 수정
+X07783,4,의문의기사단N → 태양신의전령 : AP/DP/HP+1,passive,상성카드=의문의기사단N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07783,5,의문의기사단N → 태양신의전령 : AP/DP/HP+1,passive,상성카드=의문의기사단N,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07783,6,태양신의전령 → 의문의기사단N : AP+2,passive,상성유닛=의문의기사단N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X07783,7,태양신의전령 → 의문의기사단N : AP+2,passive,상성유닛=의문의기사단N인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07783,8,금사자기사단 → 태양신의전령 : AP/DP/HP+1,passive,상성카드=금사자기사단,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07783,9,금사자기사단 → 태양신의전령 : AP/DP/HP+1,passive,상성카드=금사자기사단,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07783,10,금사자기사단 → 태양신의전령 : AP/DP/HP+1,passive,상성카드=금사자기사단,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07783,11,왕국의향로 장착시 : AP/DP/HP+1,passive,아이템 장착=왕국의향로,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,재검수 수정
+X07783,12,왕국의향로 장착시 : AP/DP/HP+1,passive,아이템 장착=왕국의향로,,equipped_unit,modify_coin,coin=+1,while_equipped,high,재검수 추가
+X07783,13,"라의눈물 장착시 : AP/HP+2, DP+1",passive,아이템 장착=라의눈물,∅,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,재검수 수정
+X07785,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 종족 아군 필드 유닛 수);hp=+(동일 종족 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07785,2,자신 제외한 아군 필드 유닛 1의 코인 +1,activated,∅,∅,ally_field_unit_1,modify_coin,coin=+1,n_turns:1,medium,재검수 수정
+X07786,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시.
+X07786,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 소속 아군 필드 유닛 수);hp=+(동일 소속 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07786,3,자신 제외한 아군 필드 유닛 1의 코인 +1,activated,∅,∅,ally_field_unit_1,modify_coin,coin=+1,n_turns:1,medium,재검수 수정
+X07786,4,"모래요정N → 태세킬러 : AP+3, HP+2",passive,상성카드=모래요정N,∅,self,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 수정
+X07786,5,"모래요정N → 태세킬러 : AP+3, HP+2",passive,상성카드=모래요정N,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07786,6,"태세킬러 → 모래요정N : AP+3, HP+2",passive,상성유닛=모래요정N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 수정
+X07786,7,"태세킬러 → 모래요정N : AP+3, HP+2",passive,상성유닛=모래요정N인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07786,8,"그린뮤턴트 → 태세킬러 : AP+2, HP+3",passive,상성카드=그린뮤턴트,∅,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,재검수 수정
+X07786,9,"그린뮤턴트 → 태세킬러 : AP+2, HP+3, DC-1, 코인확률+10%",passive,상성카드=그린뮤턴트,∅,self,modify_coin,dp_coin=-1,while_on_field,medium,재검수 수정
+X07786,10,"그린뮤턴트 → 태세킬러 : AP+2, HP+3, DC-1, 코인확률+10%",passive,상성카드=그린뮤턴트,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07786,11,모래채찍 장착시 : HP+4,passive,아이템 장착=모래채찍,∅,equipped_unit,modify_stats,hp=+4,while_equipped,high,재검수 수정
+X07786,12,빈휩 장착시 : HP+4,passive,아이템 장착=빈휩,∅,equipped_unit,modify_stats,hp=+4,while_equipped,high,재검수 수정
+X07788,1,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 소속 아군 필드 유닛 수);hp=+(동일 소속 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07788,2,자신 제외한 아군 필드 유닛 1의 코인확률 +10%,activated,∅,∅,ally_field_unit_1,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
