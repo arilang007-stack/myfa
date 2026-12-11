@@ -6,3 +6,4 @@
 - 최종 병합 후 점검: 아이템 스탯줄 '=N / +M / 0' 형태에서 set_stats 값에 0이 섞여(예: ap=8;hp=0) '0으로 고정'으로 잘못 해석된 행이 없는지 전수 검사 (X02615는 수정함)
 - 코인 확률 키 통일: 마스터에 `coin_probability=`(71행)과 `coin_rate=`(554행)이 섞여 있음 → 병합 전 `coin_rate=`로 일괄 변경(값 의미 동일). 
 - 값 끝에 ';'가 붙은 행(예: count=최대 5;) 병합 전 일괄 제거
+- (076 중 발견) OK 처리된 ID 중 operation=modify_hero_point 이면서 값/원문이 "다음 턴 생성 소울 증가·감소"인 행 → merge 시 generate_soul(type=무소울;count=±(X);when=next_turn)로 정규화. 062~075 구간 OK ID도 병합 전 한 번 전수 스캔할 것.
