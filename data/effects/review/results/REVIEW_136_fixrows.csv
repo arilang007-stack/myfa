@@ -1,0 +1,131 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08316,1,"상대는 DP-1, HP-1",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08316,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08316,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08316,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08316,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08317,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,enemy_field_unit_1,pierce_dp,DP 무시 후 HP 직접 공격,this_attack,high,방어무시
+X08317,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08317,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08317,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08317,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08318,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08318,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08318,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08318,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08318,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08319,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술→일반기술,n_turns:1,high,재검수 수정
+X08319,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08319,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08319,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08319,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08320,1,적 유닛이 상태보유 유닛이면 AP/DP=0,on_attack,AP 1 이상 공격; 적 유닛 상태 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X08320,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08320,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08320,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08320,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08321,1,상대의 DP도 깎는다,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,pierce_dp,HP 피해와 함께 DP 감소,this_attack,medium,관통공격
+X08321,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08321,3,게더마인드 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=게더마인드;turns=무한턴,persistent,high,재검수 수정
+X08321,4,턴의 십의 자리수만큼 자신의 유지비를 증가,on_soul_cost,게더마인드 상태 보유,∅,self,modify_upkeep,유지비 증가량=현재 턴의 십의 자리수,persistent,medium,게더마인드
+X08321,5,자신의 유지비만큼 공체가 증가한다,on_soul_cost,게더마인드 상태 보유,∅,self,modify_stats,ap=+(자신의 유지비);hp=+(자신의 유지비),persistent,medium,재검수 수정
+X08322,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,"AP 1이상, 적 유닛이 상태보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08322,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08322,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08323,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,"AP1이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08323,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08323,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08324,1,상대 보유상태 없으면 하급중독 2턴부여,on_attack,AP 1 이상 공격; 상대가 상태 미보유,∅,enemy_field_unit_1,apply_status,status=하급중독;turns=2,n_turns:2,high,재검수 수정
+X08324,2,있으면 공방체 1씩 감소,on_attack,AP 1 이상 공격; 상대가 상태 보유,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08324,3,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08324,4,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 추가
+X08324,5,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,∅,all_enemies,grant_skill,skill=일반공격,n_turns:2,medium,재검수 수정
+X08324,6,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,,all_enemies,modify_coin,coin=+1;filter=-코인,n_turns:2,medium,재검수 추가
+X08324,7,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,,all_enemies,modify_coin,coin=-1;filter=-코인 제외,n_turns:2,medium,재검수 추가
+X08325,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,"AP1 이상, 상대에게 데미지를 줌",∅,self,no_counterattack,∅,this_attack,medium,조건부
+X08325,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08325,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08326,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대를 공격시,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08326,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08326,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08327,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP1 이상,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08327,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08327,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08328,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP 1이상,∅,opponent,add_bonus_damage,damage=+(DP 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08328,2,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08328,3,"자신 파괴시, 적 유닛 1,2에게 중급망각 상태 2턴 부여.",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08330,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소",on_defend,공격 유닛이 소속이 있음,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08330,2,공격 유닛의 소속이 연합국이면 받는 데미지 2 감소.,on_defend,공격 유닛의 소속이 연합국,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08331,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소",on_defend,공격 유닛이 소속이 있음,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08331,2,공격 유닛의 소속이 다크로어이면 받는 데미지 2 감소,on_defend,공격 유닛의 소속이 다크로어,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08331,3,시그마 → 신성연구회장 : AP+1,passive,상성유닛=신성연구회장인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08331,4,시그마 → 신성연구회장 : AP+1,passive,상성카드=신성연구회장,,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08332,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소",on_defend,공격 유닛이 소속이 있음,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08332,2,공격 유닛의 소속이 다크로어이면 받는 데미지 2 감소,on_defend,공격 유닛의 소속이 다크로어,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08333,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소",on_defend,공격 유닛이 소속이 있음,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08333,2,공격 유닛의 소속이 연합국이면 받는 데미지 2 감소,on_defend,공격 유닛의 소속이 연합국,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08333,3,카넬 → 코넌드럼 : AP+1,passive,상성유닛=코넌드럼인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08333,4,카넬 → 코넌드럼 : AP+1,passive,상성카드=코넌드럼,,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08334,1,"방어시, 공격 유닛이 소속이 있으면 받는 데미지 1 감소",on_defend,공격 유닛이 소속이 있음,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08334,2,공격 유닛의 소속이 크룩스교국이면 받는 데미지 2 감소,on_defend,공격 유닛의 소속이 크룩스교국,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08334,3,놀드 → 페니카 : AP+1,passive,상성유닛=페니카인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X08334,4,놀드 → 페니카 : AP+1,passive,상성카드=페니카,,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X08335,1,"자신 파괴시, 아군 핸드 유닛 1의 소속을 영구히 자신과 같은 소속으로 변경.",on_destroy,자신 파괴시,∅,ally_hand_unit_one,change_affiliation,자신과 같은 소속,permanent,medium,자기 소속 참조
+X08335,2,코넌드럼 → 카넬 : 코인확률 +10%,passive,상성유닛=카넬인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X08335,3,코넌드럼 → 카넬 : 코인확률 +10%,passive,상성카드=카넬,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08336,1,"자신 파괴시, 아군 핸드 유닛 1의 소속을 영구히 자신과 같은 소속으로 변경.",on_destroy,자신 파괴시,∅,ally_hand_unit_one,change_affiliation,자신과 같은 소속,permanent,medium,자기 소속 참조
+X08336,2,페니카 → 놀드 : 코인확률 +10%,passive,상성유닛=놀드인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X08336,3,페니카 → 놀드 : 코인확률 +10%,passive,상성카드=놀드,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08337,1,"자신 파괴시, 아군 핸드 유닛 1의 소속을 영구히 자신과 같은 소속으로 변경.",on_destroy,자신 파괴시,∅,ally_hand_unit_one,change_affiliation,자신과 같은 소속,permanent,medium,자기 소속 참조
+X08337,2,신성연구회장 → 시그마 : 코인확률 +10%,passive,상성유닛=시그마인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X08337,3,신성연구회장 → 시그마 : 코인확률 +10%,passive,상성카드=시그마,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08338,1,아군 핸드 슬롯 1에 마법눈덩이 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1이 빈 공간,∅,ally_hand_card_one,create_card,마법눈덩이 생성,instant,high,눈덩이제작
+X08338,2,아군 핸드 마법눈덩이1 소각,on_destroy,자신 파괴시; 아군 핸드 마법눈덩이1 존재,∅,ally_hand_card_one,discard_card,마법눈덩이1 소각,instant,high,눈사람제작
+X08338,3,자신 킬수따라 아군 핸드 빈 공간에 유닛 생성,on_destroy,자신 파괴시; 마법눈덩이 소각 후,∅,ally_empty_slot,create_card,0킬 마법눈사람; 1~2킬 눈사람병사+마법눈사람; 3킬 이상 눈사람여왕+눈사람병사+마법눈사람,instant,medium,눈사람제작
+X08338,4,"프로즌레이디 → 눈사람병사 : HP+1, AC+1",passive,상성유닛=눈사람병사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X08338,5,"프로즌레이디 → 눈사람병사 : HP+1, AC+1",passive,상성유닛=눈사람병사인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X08338,6,눈사람병사 → 프로즌레이디 : AP/HP+2,passive,상성카드=눈사람병사,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08339,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,"AP 1 이상, 적군 기술 보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08339,2,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴.",on_destroy,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유",∅,opponent,destroy,∅,instant,medium,조건부
+X08341,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08341,2,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴.",on_destroy,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유",∅,opponent,destroy,∅,instant,medium,조건부
+X08343,1,"상대는 DP-1, HP-1",on_attack,AP 1 이상 공격; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08343,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08343,3,아군,on_summon,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08343,4,아군 적군 핸드와 필드의,on_summon,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08343,5,적군 핸드와 필드,on_summon,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08343,6,매턴마다 아군 적군,turn_start,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08343,7,핸드와 필드의 상태부여능력과,turn_start,프론트 필드에 소환된 이후,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08343,8,상태부여능력과 섀도우능력을 가진,turn_start,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08343,9,유닛은 영구히,turn_start,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08344,1,적군 필드 다음 유닛 AP/DP -2.,on_attack,∅,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08344,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08344,3,아군,on_summon,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08344,4,아군 적군 핸드와 필드의,on_summon,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08344,5,적군 핸드와 필드,on_summon,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08344,6,매턴마다 아군 적군,turn_start,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08344,7,핸드와 필드의 상태부여능력과,turn_start,프론트 필드에 소환된 이후,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08344,8,상태부여능력과 섀도우능력을 가진,turn_start,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08344,9,유닛은 영구히,turn_start,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08345,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격 시 상대에게 데미지를 주지 못함,∅,enemy_field_unit_1,set_attack_power,attack_power=0,this_attack,high,재검수 수정
+X08345,2,프론트 필드에 소환 시,on_summon,프론트 필드에 소환; 이후 매턴,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력
+X08345,3,아군,on_summon,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 필드
+X08345,4,아군 적군 핸드와 필드의,on_summon,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 아군 핸드
+X08345,5,적군 핸드와 필드,on_summon,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 적 핸드
+X08345,6,매턴마다 아군 적군,turn_start,프론트 필드에 소환된 이후,∅,all_allies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 필드
+X08345,7,핸드와 필드의 상태부여능력과,turn_start,프론트 필드에 소환된 이후,∅,all_enemies,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적군 필드
+X08345,8,상태부여능력과 섀도우능력을 가진,turn_start,프론트 필드에 소환된 이후,∅,ally_hand_all,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 아군 핸드
+X08345,9,유닛은 영구히,turn_start,프론트 필드에 소환된 이후,∅,enemy_hand_card_one,remove_ability,상태/섀도우 부여 능력 제거 및 일반 유닛으로 변경; 상성 효과 제외,permanent,medium,6차 강화능력; 매턴 적 핸드
+X08347,1,"자신의 AP 또는 HP 수치가 아군핸드 카드수와 일치시, 그 수의 절반(올림)만큼 AP,HP 증가",on_defend,자신의 AP 또는 HP 수치가 아군 핸드 카드수와 일치,∅,self,modify_stats,ap=+(ceil(일치한 수/2));hp=+(ceil(일치한 수/2)),this_attack,medium,재검수 수정
+X08348,1,아군 핸드유닛 1에게 디멘션헌터 아이템을 장착,on_destroy,자신 파괴시,∅,ally_hand_unit_one,equip_card,디멘션헌터 아이템 장착,instant,high,일체화
+X08348,2,자신 파괴시 아군 필드 맨 뒤에 일반공격을 가진 디멘션헌터1을 행동가능으로 소환,on_destroy,아이템 장착=디멘션헌터; 장착 유닛 파괴시,∅,last_ally_field_unit,create_card,card=디멘션헌터1;count=1;skill=일반공격;action=행동가능,instant,medium,재검수 수정
+X08348,3,자신 파괴시 아군 필드 맨 뒤에 일반공격을 가진 디멘션헌터1을 행동가능으로 소환,passive,아이템 장착=디멘션헌터,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,재검수 추가
+X08351,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(추가 피해=자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08351,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,∅,self,equip_card,item=포이즌벌룬;turn=4;filter=기존 아이템 미장착 시,instant,high,재검수 수정
+X08351,3,4턴째 정해진 아이템 장착,passive,아이템 장착=포이즌벌룬,,equipped_unit,grant_skill,skill=조롱공격,while_equipped,high,재검수 추가
+X08351,4,4턴째 정해진 아이템 장착,passive,아이템 장착=포이즌벌룬,,equipped_unit,modify_stats,hp=+2,while_equipped,high,재검수 추가
+X08352,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08352,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,∅,self,equip_card,item=악마의손톱;turn=4;filter=기존 아이템 미장착 시,instant,high,재검수 수정
+X08352,3,4턴째 정해진 아이템 장착,passive,아이템 장착=악마의손톱,,equipped_unit,grant_skill,skill=치명공격,while_equipped,high,재검수 추가
+X08352,4,4턴째 정해진 아이템 장착,passive,아이템 장착=악마의손톱,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,재검수 추가
+X08352,5,4턴째 정해진 아이템 장착,passive,아이템 장착=악마의손톱,,equipped_unit,set_stats,dp=0,while_equipped,high,재검수 추가
