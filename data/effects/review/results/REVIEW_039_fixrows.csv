@@ -1,0 +1,40 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00555,1,"아군 필드나 소각장에 존재시, 필드와 소각장에 존재하는 해당 카드를 모두 게임에서 삭제",on_enchant,슬롯 카드와 같은 카드가 아군 필드/소각장에 있음,∅,all_allies,other,delete_from_game;scope=아군 필드의 같은 카드,instant,medium,재검수 수정
+X00555,2,"아군 필드나 소각장에 존재시, 필드와 소각장에 존재하는 해당 카드를 모두 게임에서 삭제",on_enchant,슬롯 카드와 같은 카드가 아군 필드/소각장에 있음,∅,ally_discard_pile,other,delete_from_game;scope=소각장의 같은 카드,instant,medium,재검수 추가
+X00568,1,"슬롯 유닛 HP-2, 적 필드유닛 1 HP-3, 아군 필드 유닛 2 HP-4",on_enchant,슬롯 카드가 유닛; 다음 단계 불가 시 멈춤,∅,slot_unit,deal_damage,hp=2,instant,high,"이후 적1 -3, 아군2 -4, 적2 -5 … 아군5 -10, 적5 -11; 인첸트1210(Opus)"
+X00568,2,적 필드유닛 1 HP-3,on_enchant,∅,∅,enemy_field_unit_1,deal_damage,hp=3;step=2,instant,high,인첸트1210(Opus)
+X00568,3,아군 필드 유닛 2 HP-4,on_enchant,∅,∅,ally_field_unit_2,deal_damage,hp=4;step=3,instant,high,인첸트1210(Opus)
+X00568,4,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,enemy_field_unit_2,deal_damage,hp=5;step=4,instant,high,재검수 추가
+X00568,5,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,ally_field_unit_3,deal_damage,hp=6;step=5,instant,high,재검수 추가
+X00568,6,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,enemy_field_unit_3,deal_damage,hp=7;step=6,instant,high,재검수 추가
+X00568,7,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,ally_field_unit_4,deal_damage,hp=8;step=7,instant,high,재검수 추가
+X00568,8,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,enemy_field_unit_4,deal_damage,hp=9;step=8,instant,high,재검수 추가
+X00568,9,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,ally_field_unit_5,deal_damage,hp=10;step=9,instant,high,재검수 추가
+X00568,10,아군 적군 순차적으로 데미지,on_enchant,이전 단계 데미지 진행 가능,∅,enemy_field_unit_5,deal_damage,hp=11;step=10,instant,high,재검수 추가
+X00576,1,자신 레벨을 HP로하여 *기호 부여 후 행동불능,on_enchant,슬롯 유닛이 비스트 종족,∅,slot_unit,set_stats,hp=*자신 레벨,n_turns:1,medium,HP 고정 기호; 인첸트1210(Opus)
+X00576,2,자신 레벨을 HP로하여 *기호 부여 후 행동불능,on_enchant,슬롯 유닛이 비스트 종족,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
+X00576,3,아군 필드 맨 뒤에 미어캣종족 유닛 1소환(랜덤),on_enchant,슬롯 유닛이 비스트 종족,∅,ally_empty_slot,create_card,card=랜덤 미어캣;position=아군 필드 맨 뒤,instant,high,재검수 수정
+X00582,1,적 필드슬롯 유닛 AP는 슬롯번호만큼 증가,on_enchant,적 필드 슬롯 번호 = 슬롯 카드 유소울 수,∅,all_enemies,modify_stats,ap=+슬롯 번호;scope=적 필드 해당 슬롯,n_turns:1,medium,재검수 수정
+X00582,2,아군 필드슬롯 유닛HP는 슬롯번호만큼 감소,on_enchant,아군 필드 슬롯 번호 = 슬롯 카드 무소울 수,∅,all_allies,modify_stats,hp=-슬롯 번호;scope=아군 필드 해당 슬롯,n_turns:1,medium,재검수 수정
+X00586,1,"생성유소울을 제거하고, 생성무소울은 1이 된다",on_enchant,슬롯 카드 속성과 다른 유소울을 생성하는 아군·적군 백필드 지형 1,∅,ally_backfield_terrain,convert_soul,terrain_soul=유소울 제거;no_soul=1,permanent,medium,재검수 수정
+X00586,2,생성유소울을 제거하고 생성무소울은 1이 된다,on_enchant,슬롯 카드 속성과 다른 유소울을 생성하는 적군 백필드 지형 1,∅,enemy_backfield_terrain,convert_soul,terrain_soul=유소울 제거;no_soul=1,permanent,medium,재검수 추가
+X00732,1,아군 필드 최고레벨야수 유닛 자리교체,on_enchant,슬롯 유닛이 최고레벨 야수가 아님,∅,slot_unit,move_card,swap_with=아군 필드 최고레벨 야수,instant,high,인첸트1210(Opus)
+X00732,2,해당 야수유닛 행동불능,on_enchant,교체된 아군 필드 최고레벨 야수 유닛 1,∅,all_allies,apply_status,status=행동불능;count=1,n_turns:1,medium,재검수 수정
+X00736,1,아군소각장 불 마법카드 위에서부터소각,on_enchant,수=슬롯 불속성 카드 레벨,∅,ally_discard_pile,discard_card,count=슬롯 레벨;type=불 마법;mode=게임 제외,instant,medium,인첸트1210(Opus)
+X00736,2,특정마법카드 1을 아군 필드 맨 앞에소환,on_enchant,"소각 2=파이어실드, 3=히트웨이브, 4+=볼케이노",∅,ally_empty_slot,create_card,card=소각 수별 마법;position=아군 필드 맨 앞,instant,high,재검수 수정
+X00812,1,보유 상태 모두 제거,on_enchant,슬롯 유닛에 상태 있음,∅,slot_unit,remove_status,all,instant,high,인첸트1210(Opus)
+X00812,2,제거된 상태의 수 만큼 아군 적군 필드 유닛의 상태를 제거,on_enchant,∅,∅,all_allies,remove_status,count=제거 수;scope=아군 필드 유닛,instant,medium,재검수 수정
+X00812,3,제거된 상태의 수 만큼 아군 적군 필드 유닛의 상태를 제거한다,on_enchant,슬롯 유닛에 상태 있음,∅,all_enemies,remove_status,count=제거 수;scope=적 필드 유닛,instant,medium,재검수 추가
+X00885,1,홀수면 아군 필드 카드1 파괴,on_enchant,슬롯 레벨+유지턴 홀수,∅,all_allies,destroy,count=1;scope=아군 필드 카드,instant,medium,재검수 수정
+X00885,2,짝수면 적군 필드 카드 1 파괴,on_enchant,짝수,∅,all_enemies,destroy,count=1;scope=적 필드 카드,instant,medium,재검수 수정
+X00951,1,슬롯 카드와 아군 백필드 지형 1을 파괴,on_enchant,∅,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
+X00951,2,아군 백필드 지형 1을 파괴,on_enchant,∅,∅,ally_backfield_terrain,destroy,count=1,instant,high,인첸트1210(Opus)
+X00951,3,동일한종류의 적군 필드 카드 1을 파괴,on_enchant,∅,∅,all_enemies,destroy,count=1;scope=슬롯과 같은 종류 적 필드 카드,instant,medium,재검수 수정
+X00982,1,고정과 하향기호를 모두 제거,on_enchant,슬롯 사막왕국 소속,∅,slot_unit,remove_symbol,symbols=고정·하향,n_turns:1,medium,인첸트1210(Opus)
+X00982,2,짝수 레벨은 상급 강화상태,on_enchant,슬롯 카드 레벨 짝수,∅,slot_unit,apply_status,status=상급강화,n_turns:2,high,재검수 수정
+X00982,3,홀수 레벨은 중급 강화상태를 2턴간 부여한다,on_enchant,슬롯 카드 레벨 홀수,∅,slot_unit,apply_status,status=중급강화,n_turns:2,high,재검수 추가
+X01092,1,만취상태를 부여,on_enchant,DP ≤20,∅,slot_unit,apply_status,status=만취,n_turns:1,medium,기간 표시 없음; 인첸트1210(Opus)
+X01092,2,만취상태와 망각상태를2턴간 부여,on_enchant,DP ≥30,∅,slot_unit,apply_status,status=만취,n_turns:2,high,재검수 수정
+X01092,3,만취상태와 망각상태를 2턴간 부여,on_enchant,슬롯 유닛 DP ≥ 30,∅,slot_unit,apply_status,status=망각,n_turns:2,high,재검수 추가
+X01170,1,[사모] 아이템1의 레벨을 1 감소,on_enchant,슬롯 촉 소속,∅,ally_hand_card_one,modify_level,level=-1;pick=사모,hand_then_1turn,medium,핸드 규칙; 인첸트1210(Opus)
+X01170,2,아군 핸드 빈공간에 복사 생성,on_enchant,∅,∅,ally_empty_slot,create_card,card=사모 복사;destination=아군 핸드 빈공간,instant,high,재검수 수정

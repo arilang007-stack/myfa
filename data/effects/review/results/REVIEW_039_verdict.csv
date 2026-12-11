@@ -1,0 +1,59 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00489,OK,c1→r1; c2→r2; c3→r3,,
+X00500,OK,c1→r1; c2→r2; c3→r3,,
+X00510,OK,c1→r1,,
+X00514,OK,c1→r1,,
+X00545,OK,c1→r1,,
+X00555,FIX,c1→r1,TARGET;SPLIT,필드와 소각장을 나눠 기록(other 대상 제거)
+X00568,FIX,c1→r1; c2→r2; c3→r3; c4→r4,MISSING;TARGET,순차 데미지 4단계 이후를 단계별 줄로 풀어 기록
+X00576,FIX,c1→r1; c2→r2; c3→r3,TARGET,소환 대상은 빈 슬롯
+X00582,FIX,c1→r1; c2→r2,TARGET,other 대신 적/아군 전체+조건
+X00586,FIX,c1→r1,TARGET;MISSING,아군 지형 + 적 지형 모두
+X00594,OK,c1→r1; c2→r2; c3→r3,,
+X00599,OK,c1→r1; c2→r2,,
+X00609,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X00613,OK,c1→r1; c2→r2,,
+X00616,OK,c1→r1; c2→r2,,
+X00618,OK,c1→r1; c2→r2,,
+X00627,OK,c1→r1; c2→r2,,
+X00628,OK,c1→r1,,
+X00629,OK,c1→r1,,
+X00643,OK,c1→r1,,
+X00651,OK,c1→r1; c2→r2; c3→r3,,
+X00687,OK,c1→r1; c2→r2,,
+X00689,OK,c1→r1; c2→r2,,
+X00691,OK,c1→r1; c2→r2,,
+X00693,OK,c1→r1,,
+X00699,OK,c1→r1; c2→r2,,
+X00704,OK,c1→r1; c2→r2,,
+X00707,OK,c1→r1; c2→r2; c3→r3,,
+X00720,OK,c1→r1; c2→r2,,
+X00731,OK,c1→r1; c2→r2,,
+X00732,FIX,c1→r1; c2→r2,TARGET,교체된 야수 유닛 대상
+X00736,FIX,c1→r1; c2→r2,TARGET,소환 대상은 빈 슬롯
+X00744,OK,c1→r1; c2→r2,,
+X00748,OK,c1→r1; c2→r2; c3→r3,,
+X00749,OK,c1→r1,,
+X00779,OK,c1→r1; c2→r2,,
+X00791,OK,c1→r1; c2→r2,,
+X00812,FIX,c1→r1; c2→r2,TARGET;MISSING,아군·적군 필드 유닛으로 나눠 기록
+X00826,OK,c1→r1; c2→r2; c3→r3,,
+X00856,OK,c1→r1; c2→r2; c3→r3,,
+X00857,OK,c1→r1; c2→r2; c3→r3,,
+X00885,FIX,c1→r1; c2→r2,TARGET,카드 대상 정리
+X00943,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X00951,FIX,c1→r1; c2→r2; c3→r3,TARGET,적 필드 카드 1 대상 정리
+X00982,FIX,c1→r1; c2→r2,SPLIT;VALUE,짝수/홀수 상태를 나눠 기록
+X01012,OK,c1→r1; c2→r2; c3→r3,,
+X01052,OK,c1→r1; c2→r2; c3→r3,,
+X01078,OK,c1→r1; c2→r2,,
+X01092,FIX,c1→r1; c2→r2,SPLIT;VALUE,만취/망각을 나눠 기록
+X01093,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01098,OK,c1→r1; c2→r2,,
+X01104,OK,c1→r1; c2→r2,,
+X01119,OK,c1→r1,,
+X01142,OK,c1→r1; c2→r2,,
+X01170,FIX,c1→r1; c2→r2,TARGET,복사 생성 대상은 빈 슬롯
+X01174,OK,c1→r1; c2→r2; c3→r3,,
+X01183,OK,c1→r1; c2→r2; c3→r3,,
+X01186,OK,c1→r1; c2→r2,,
