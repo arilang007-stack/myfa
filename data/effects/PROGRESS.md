@@ -3960,3 +3960,4 @@ X04535 라바홀: 사용자 확정(12-11) LP 감소=파괴된 적 카드 수 →
 X06267 디멘션트리거(이번 데미지+1 확정), X06601 용암탈출(제거=destroy) → ASK 전부 해소 (REVIEW_023, 001)
 X02764 소원의달: 사용자 확정(12-11) 매턴 무소울 2 (turn_start) → FIX(REVIEW_001)
 병합 완료: effects_master.csv 25,930줄, check_order 전체 통과 (tools/merge_review.py)
+파괴/소멸=소각장 이동 규칙 USER_CONFIRMED_RULES.md에 기록(12-11)
