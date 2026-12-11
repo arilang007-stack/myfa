@@ -1,0 +1,61 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X06542,FIX,c1→r1; c2→r2,VALUE,히어로 value 형식
+X06543,FIX,c1→r1; c2→r2,VALUE,히어로 value 형식
+X06544,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"대상 지정, 다음턴 무소울 감소는 modify_upkeep, 히어로"
+X06545,FIX,c1→r1; c2→r2,VALUE,히어로 value 형식
+X06546,FIX,c1→r1; c2→r2,COND;VALUE,"filter가 value에 섞임, 히어로"
+X06547,FIX,c1→r1; c2→r2; c3→r3; c4→r4,OTHER;TARGET;COND,"span 깨짐, 핸드 빈공간 target"
+X06548,FIX,c1→r1; c2→r2; c3→r3,SPLIT;TARGET;OTHER,"적 핸드 유닛 1,2 분리, span 깨짐"
+X06550,FIX,c1→r1; c2→r2,COND;TARGET;VALUE,filter가 value에 섞임
+X06552,FIX,c1→r1; c2→r2,VALUE,method 키 오류
+X06553,FIX,c1→r1; c2→r2,COND;VALUE,filter가 value에 섞임
+X06555,FIX,c1→r1,MISSING,교체 후 다음턴 적 무소울 증가 누락
+X06556,FIX,c1→r1,MISSING,복사소환 및 속성/종족 변경 누락
+X06557,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;COND;VALUE,"filter가 value에 섞임, 핸드 빈공간 target"
+X06559,FIX,c1→r1; c2→r2,COND;VALUE,filter가 value에 섞임
+X06560,FIX,c1→r1,COND;VALUE,filter/zones/timing이 value에 섞임
+X06561,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND;VALUE,"filter/exclude가 value에 섞임, 이동 대상 target 오류"
+X06562,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"filter가 value에 섞임, 복사 유닛 조건"
+X06564,FIX,c1→r1,MISSING;COND;VALUE,적 최저 레벨 유닛 파괴 누락
+X06565,OK,c1→r1,,
+X06567,FIX,c1→r1,TARGET;VALUE,"대상 지정, value 키 정리"
+X06568,FIX,c1→r1; c2→r2,VALUE,"LP 감소는 modify_lp, 소각장 소환은 move_card"
+X06569,FIX,c1→r1,MISSING;COND;VALUE,"감전 부여 누락, filter가 value에 섞임"
+X06570,OK,c1→r1,,
+X06571,FIX,c1→r1; c2→r2,TARGET;COND;VALUE;MISSING,"filter가 value에 섞임, 삭제 후 재생성 분리"
+X06572,FIX,c1→r1; c2→r2,VALUE;COND,"파괴는 destroy, 선행 성공 조건"
+X06573,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND;VALUE,filter/exclude가 value에 섞임
+X06575,FIX,c1→r1; c2→r2; c3→r3,VALUE;DURATION;COND,"weq 오류, 장착/제거 operation 정리"
+X06576,OK,c1→r1; c2→r2,,
+X06578,FIX,c1→r1; c2→r2,TARGET;VALUE,이동 대상 target 오류
+X06579,FIX,c1→r1,SPLIT;COND;VALUE,"유닛 1,2 분리"
+X06581,FIX,c1→r1; c2→r2,VALUE;COND,"소각장 소환은 move_card, target 문구가 value에 섞임"
+X06582,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,filter가 value에 섞임
+X06583,FIX,c1→r1,VALUE;MISSING,"소각장 삭제는 destroy, AP 비교 교체/데미지 누락"
+X06584,FIX,c1→r1; c2→r2,TARGET;VALUE,"3번 슬롯 대상, 다음턴 무소울 증가는 modify_upkeep"
+X06585,FIX,c1→r1; c2→r2,MISSING;COND;VALUE,"filter가 value에 섞임, 적 AP 변경 누락"
+X06586,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,skill/filter 형식
+X06587,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"적 유닛 1,2,3 분리, filter 정리"
+X06588,OK,c1→r1,,
+X06589,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,"슬롯 없는 유닛 1, 스킬명"
+X06590,OK,c1→r1; c2→r2,,
+X06591,FIX,c1→r1,TARGET;MISSING;VALUE,"최고레벨 대상, 레벨차 감소 누락"
+X06592,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"filter가 value에 섞임, 적 유닛 1,2 분리"
+X06594,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"적 유닛 1,2,3 분리, 파이어마스터 대체 조건"
+X06595,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"대체 조건, 적 유닛 1,2 분리"
+X06596,FIX,c1→r1; c2→r2; c3→r3,SPLIT;COND;VALUE,"대체 조건, 적 유닛 1,2,3 분리"
+X06597,FIX,c1→r1,SPLIT;MISSING,"적 유닛 1,2,3 분리, 메탈마스터 시 2/1/1 누락"
+X06598,FIX,c1→r1; c2→r2,VALUE,replace_or_add 키 오류
+X06599,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"최고/최저 분리, 세인트마스터 시 1턴"
+X06600,FIX,c1→r1; c2→r2,TARGET;SPLIT;VALUE,"최고레벨 유닛 target, 적 유닛 1,2,3 분리"
+X06602,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,슬롯 없는 마린 유닛 1
+X06603,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"유닛 1,2 분리, value 키 정리"
+X06604,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"filter가 value에 섞임, 적 유닛 1,2 분리"
+X06605,FIX,c1→r1,VALUE;MISSING,"소각장 삭제는 destroy, 오키쉬 부여 누락"
+X06606,FIX,c1→r1; c2→r2; c3→r3,COND;TARGET;VALUE,"조건이 value에 섞임, 이동 대상 target 오류"
+X06607,OK,c1→r1; c2→r2,,
+X06608,FIX,c1→r1; c2→r2,COND;VALUE,"최대2 반영, value 키 정리"
+X06609,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,최고 유소울 유닛 target
+X06610,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"filter/zones가 value에 섞임, 히어로 형식"
+X06611,FIX,c1→r1; c2→r2,VALUE;DURATION;TARGET,"equip_rule/weq 오류, 최저레벨 대상"
+X06612,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,대상 조건이 value에 섞임
