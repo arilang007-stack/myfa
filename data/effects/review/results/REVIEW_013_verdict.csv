@@ -9,7 +9,7 @@ X01732,OK,c2→r3,,
 X01737,OK,c2→r3,,
 X01742,FIX,c3→r4; c4→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
 X01752,FIX,c3→r4; c4→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
-X01772,ASK,c2→r5,,효과문은 '기술간파공격기술부여'라고 하나 능력_규칙설명은 '기술간파'로 정의하고 있음. grant_skill의 실제 기술명이 어느 쪽인지 원문만으로 확정할 수 없음.
+X01772,ASK,c2→r5,,효과문은 '기술간파공격부여'라고 하나 능력_규칙설명은 '기술간파'로 정의하고 있음. grant_skill의 실제 기술명이 어느 쪽인지 원문만으로 확정할 수 없음.
 X01775,OK,c2→r3,,
 X01778,OK,c2→r3,,
 X01781,FIX,c2→r5,TARGET,아이템의 코인확률 증감은 장착한 유닛에게 적용되므로 target을 own_player에서 equipped_unit으로 수정.
