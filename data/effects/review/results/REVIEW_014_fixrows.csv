@@ -18,9 +18,15 @@ X02246,3,+20%,passive,,,equipped_unit,modify_coin,coin_rate=+20%,while_equipped,
 X02528,1,+1 / 0 / +4,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+4,while_equipped,high,
 X02528,2,하급 스트렝스 상태 무한턴 부여,on_equip,장착 유닛 속성=무,,equipped_unit,apply_status,status=하급스트렝스상태,persistent,high,
 X02550,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
-X02550,2,장착된 유닛의 종족/소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_race,race=에카마엘,n_turns:1,high,재검수 수정
-X02550,3,장착된 유닛의 종족/소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_affiliation,affiliation=에카마엘,n_turns:1,high,재검수 수정
+X02550,2,장착된 유닛의 종족/소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_race,race=에카마엘,persistent,high,재검수 수정
+X02550,3,장착된 유닛의 종족/소속을 에카마엘로 변경한 후,on_equip,,,equipped_unit,change_affiliation,affiliation=에카마엘,persistent,high,재검수 수정
 X02550,4,중급 에카마엘 상태를 무한턴 부여한다,on_equip,,,equipped_unit,apply_status,status=중급에카마엘,persistent,high,
+X02689,1,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,재검수 수정
+X02689,2,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,재검수 수정
+X02689,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02692,1,=6,passive,∅,∅,equipped_unit,set_stats,ap=6,while_equipped,high,재검수 수정
+X02692,2,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,재검수 수정
+X02692,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
 X02703,1,+2 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,
 X02703,2,약화공격기술부여,passive,,,equipped_unit,grant_skill,skill=약화공격,while_equipped,high,재검수 수정
 X02703,3,"AP 1 이상 공격시, 상대 AP/DP를 1 감소시킨다",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
@@ -39,3 +45,9 @@ X02714,2,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,재검수
 X02714,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,재검수 수정
 X02714,4,기술봉쇄,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,재검수 수정
 X02714,5,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,
+X02729,1,+3,passive,∅,∅,equipped_unit,modify_stats,ap=+3,while_equipped,high,재검수 수정
+X02729,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,재검수 수정
+X02729,3,"장착시 아군 필드 유닛 전체 AP-1,HP+1",on_equip,∅,∅,all_allies,modify_stats,ap=-1;hp=+1,n_turns:1,high,∅
+X02730,1,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,재검수 수정
+X02730,2,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,재검수 수정
+X02730,3,"장착시 아군 필드 유닛 전체 AP-1,HP+1",on_equip,∅,∅,all_allies,modify_stats,ap=-1;hp=+1,n_turns:1,high,∅
