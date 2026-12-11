@@ -1,0 +1,168 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06439,1,"방어턴만 발동. 아군 핸드, 필드, / 소각장에 위치한 ""심마의관"" 수 / x 1.5(올림)",activated,현재 방어턴; 유닛 레벨≤ceil(아군 핸드/필드/소각장 심마의관 수×1.5),∅,all_enemies,apply_status,status=데스,n_turns:1,high,재검수 수정
+X06439,2,이하인 레벨의 적 / 필드 유닛에게 데스 상태 1턴 부 / 여 후 적 핸드 빈공간으로 이동.,activated,현재 방어턴; 적 핸드 빈공간 존재; 데스 부여된 적 필드 유닛,∅,all_enemies,move_card,destination=적 핸드 빈공간,instant,high,재검수 수정
+X06441,1,"""얼음꽃"" 아이템 수 +4만큼 / 적 필드 유닛 1에게 HP 데미지",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 핸드/필드/소각장 얼음꽃 수+4;type=HP,instant,high,재검수 수정
+X06441,2,"아군 소각장에 ""얼음꽃""이 존 / 재하면 ""얼음꽃"" 1을 삭제하고",activated,아군 소각장에 얼음꽃 존재,∅,ally_discard_pile,destroy,card=얼음꽃;from=소각장;count=1,instant,high,재검수 수정
+X06441,3,"아군 핸드 빈공간에 ""아쿠아웨이브""1을 NCS소울로 재생성한다",activated,아군 소각장에 얼음꽃 존재,∅,ally_empty_slot,create_card,card=아쿠아웨이브;soul=NCS,instant,high,재검수 추가
+X06442,1,"아군 핸드 아이템미장착 유닛 1에 / 게 ""신록의악기""를 장착시키고",activated,아이템 미장착 유닛,∅,ally_hand_unit_one,equip_card,card=신록의악기,while_equipped,high,재검수 수정
+X06442,2,"적 필드 카드 1의 레벨이 아군 핸드, 필드, 소각장에 위치한 ""신록의악기"" 수×2이하면 소멸시킨다",activated,적 필드 카드 1; 카드 레벨≤아군 핸드/필드/소각장 신록의악기 수×2,∅,all_enemies,destroy,∅,instant,high,재검수 추가
+X06443,1,"""플레이트아머""의 수 +1만큼 / 인 ""퀵실버"" 유닛을 아군 필드 다 / 음 위치에 소환하고",activated,∅,∅,next_ally_field_unit,create_card,card=퀵실버;count=아군 핸드/필드/소각장 플레이트아머 수+1,instant,high,재검수 수정
+X06443,2,"소환된 유닛 수가 2이하이면 아군 핸드 유닛 1에게 ""플레이트아머""를 장착시킨다",activated,소환된 유닛 수≤2,∅,ally_hand_unit_one,equip_card,card=플레이트아머,while_equipped,high,재검수 추가
+X06444,1,"""괴수봉인석""아이템 수 +1 / 만큼인 적 필드 유닛의 DP/HP를 / 각각 3씩 감소시킨다.",activated,∅,∅,all_enemies,modify_stats,dp=-3;hp=-3;count=괴수봉인석 수+1;selection=앞쪽부터,n_turns:1,high,핸드 유닛 장착 아이템도 집계
+X06444,2,"아군 필드에 ""괴수봉인석""을 장착한 유닛이 존재하면 HP데미지 수치를 1 증가시킨다",activated,아군 필드에 괴수봉인석을 장착한 유닛 존재,∅,all_enemies,modify_stats,hp=-1;count=괴수봉인석 수+1;selection=앞쪽부터,n_turns:1,high,재검수 추가
+X06448,1,"아군 필드 1,2레벨 유닛에게 3턴 / 간 하급 스트랭스 상태를 부여",activated,"아군 필드 1,2레벨 유닛; 중급/상급 스트랭스 상태 없음",∅,all_allies,apply_status,status=하급스트랭스,n_turns:3,high,재검수 수정
+X06450,1,아군 핸드 / 필드에 위치한 스켈 / 톤 종족 유닛 수 합만큼 적 필드 / 유닛 1의 AP/HP를 감소시킨 후,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(아군 핸드+필드 스켈톤 종족 유닛 수);hp=-(아군 핸드+필드 스켈톤 종족 유닛 수),n_turns:1,high,재검수 수정
+X06450,2,"아군 소각장에 ""스켈톤스크림""이 / 존재하면 ""스켈톤스크림""을 모두 / 삭제한 후",activated,"아군 소각장에 ""스켈톤스크림"" 존재",∅,ally_discard_pile,destroy,card=스켈톤스크림;from=소각장;count=all,instant,high,재검수 수정
+X06450,3,"삭제 수만큼 아군 핸 / 드 빈공간에 ""블러디스크림""을 / 최대 2개 까지 재생성한다",activated,"아군 소각장에 ""스켈톤스크림"" 존재;아군 핸드 빈공간 존재",∅,ally_empty_slot,create_card,"card=블러디스크림;count=min(삭제한 스켈톤스크림 수,2)",instant,high,재검수 수정
+X06451,1,아군 필드 돌연변이 상태가 없는 / 뮤턴트 종족 유닛 전체에게 돌연 / 변이 상태를 2턴간 부여하고,activated,뮤턴트 종족 유닛; 돌연변이 상태 없음,∅,all_allies,apply_status,status=돌연변이,n_turns:2,high,재검수 수정
+X06451,2,"아군 소각장 맨위에 ""청홍의불꽃"" / 과",activated,∅,∅,ally_discard_pile,create_card,card=청홍의불꽃;count=1;position=top,instant,high,∅
+X06451,3,"""괴력발산""을 1씩 생성한다",activated,∅,∅,ally_discard_pile,create_card,card=괴력발산;count=1;position=top,instant,high,∅
+X06455,1,"적 필드 유닛 1,2에게 각각 아군 / 필드 레인져 소속인 유닛 수만큼 / 각각 HP 데미지 후",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 필드 레인져 소속 유닛 수;type=HP,instant,high,재검수 수정
+X06455,2,"적 필드 유닛 1,2에게 각각 아군 필드 레인져 소속인 유닛 수만큼 각각 HP 데미지 후",activated,,∅,enemy_field_unit_2,deal_damage,damage=아군 필드 레인져 소속 유닛 수;type=HP,instant,high,재검수 추가
+X06455,3,DP=0 변경,activated,∅,∅,enemy_field_unit_1,set_stats,dp=0,n_turns:1,high,재검수 수정
+X06455,4,DP=0 변경,activated,,∅,enemy_field_unit_2,set_stats,dp=0,n_turns:1,high,재검수 추가
+X06455,5,"아군 남은 무소울이 3 / 이상이면 추가로 아군 백필드 ""가 / 을의물든숲"" 지형 수만큼 적 필드 / 유닛 3에게 HP 데미지(최대5)",activated,아군 남은 무소울≥3,∅,enemy_field_unit_3,deal_damage,"damage=min(아군 백필드 가을의물든숲 지형 수,5);type=HP",instant,high,재검수 수정
+X06457,1,아군 핸드 / 필드 칭고르 소속 유 / 닛 수만큼 아군 필드 칭고르 소속 / 유닛 전체의 HP를 상승시킨 후,activated,칭고르 소속 유닛,∅,all_allies,modify_stats,hp=+(아군 핸드+필드 칭고르 소속 유닛 수),n_turns:1,high,재검수 수정
+X06457,2,각각 광분공격기술을 부여한다,activated,칭고르 소속 유닛,∅,all_allies,grant_skill,skill=광분공격,n_turns:1,high,재검수 수정
+X06457,3,발동후 아군 핸드 슬롯 카드 1 / 을,activated,아군 핸드 슬롯 1에 카드 존재,∅,ally_hand_card_one,transform_card,replacement=용병단진격,instant,high,재검수 수정
+X06458,1,아군 필드의 아이템미장착 브로커 / 소속 유닛 1에게,activated,아군 필드 브로커 소속 유닛 존재; 아이템 미장착 브로커 소속 유닛 1,∅,all_allies,equip_card,card=1만SP,while_equipped,high,재검수 수정
+X06458,2,장착 유닛의 레벨 이하인 적 필드 유닛에게 각각 적 핸드 카드 +1만큼 HP 데미지를 준다,activated,적 유닛 레벨≤장착 유닛 레벨,∅,all_enemies,deal_damage,damage=적 핸드 카드 수+1;type=HP,instant,high,재검수 추가
+X06459,1,아군 필드 자이언트 종족 유닛 전 / 체의 AP를 4 증가시키고,activated,자이언트 종족 유닛,∅,all_allies,modify_stats,ap=+4,n_turns:1,high,재검수 수정
+X06459,2,"아군 필 / 드 자이언트 종족 유닛 수x2만큼 / (최대6) 적 필드 유닛 1,2에게 각 / 각 방체 단계별 데미지를 준다",activated,∅,∅,enemy_field_unit_1,deal_damage,"damage=min(아군 필드 자이언트 종족 유닛 수×2,6);order=DP→HP",instant,high,재검수 수정
+X06459,3,"적 필드 유닛 1,2에게 각각 방체 단계별 데미지를 준다",activated,,∅,enemy_field_unit_2,deal_damage,"damage=min(아군 필드 자이언트 종족 유닛 수×2,6);order=DP→HP",instant,high,재검수 추가
+X06460,1,적 소각장에 위치한 맨 위 마법을 / 아군 필드 다음 위치에 이동시킨 / 후,activated,적 소각장 맨 위 마법 존재,∅,next_ally_field_unit,move_card,card=적 소각장 맨 위 마법1;destination=아군 필드 다음 위치,instant,high,다음 위치
+X06460,2,이동한 마법의 레벨만큼 아군 / 필드 놀 종족 유닛 전체의 코인 / 수,activated,적 소각장 맨 위 마법 이동 성공; 놀 종족 유닛,∅,all_allies,modify_coin,coin_count=+이동한 마법 레벨,n_turns:1,high,재검수 수정
+X06460,3,AP/HP를 각각 증가시킨다,activated,적 소각장 맨 위 마법 이동 성공; 놀 종족 유닛,∅,all_allies,modify_stats,ap=+이동한 마법 레벨;hp=+이동한 마법 레벨,n_turns:1,high,재검수 수정
+X06460,4,이동한 적 소각장 마법 1에 종소속이 있을 시 증가 수치 +1,activated,이동한 마법에 종 소속; 놀 종족 유닛,∅,all_allies,modify_coin,coin_count=+1,n_turns:1,high,재검수 추가
+X06460,5,이동한 적 소각장 마법 1에 종소속이 있을 시 증가 수치 +1,activated,이동한 마법에 종 소속; 놀 종족 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 추가
+X06462,1,"아군 필드 AP4 이하인 엔젤 종족 / 유닛 1,2에게 ""천사의하프""를 장 / 착시키고",activated,엔젤 종족; AP≤4,∅,ally_field_unit_1,equip_card,card=천사의하프,while_equipped,high,재검수 수정
+X06462,2,"아군 필드 AP4 이하인 엔젤 종족 유닛 1,2에게 ""천사의하프""를 장착시키고",activated,엔젤 종족; AP≤4,∅,ally_field_unit_2,equip_card,card=천사의하프,while_equipped,high,재검수 추가
+X06462,3,아군 필드 엔젤종족 유 / 닛 전체에게 하급강화,activated,엔젤 종족 유닛,∅,all_allies,apply_status,status=하급강화,n_turns:2,high,재검수 수정
+X06462,4,중급생명 / 회복,activated,엔젤 종족 유닛,∅,all_allies,apply_status,status=중급생명회복,n_turns:2,high,재검수 수정
+X06462,5,중급행운 상태를 각각 2턴 / 간 부여한다,activated,엔젤 종족 유닛,∅,all_allies,apply_status,status=중급행운,n_turns:2,high,재검수 수정
+X06464,1,"아군 핸드 빈공간에 무속성 NCS / 소울의 ""꽃다발"" 아이템 1을 생성 / 한후",activated,아군 핸드 빈공간 존재,∅,ally_empty_slot,create_card,card=꽃다발;soul=NCS;attribute=무속성,instant,high,재검수 수정
+X06464,2,"아군 필드 다음 위치에 / ""플레임댄서""1을 소환한다",activated,∅,∅,next_ally_field_unit,create_card,card=플레임댄서;count=1;position=next,instant,high,다음 위치 소환
+X06466,1,"적 필드 슬롯 1,2 유닛의 HP를 4 / 로 나눈다.(내림)",activated,∅,∅,enemy_field_unit_1,set_stats,hp=floor(현재 HP/4),n_turns:1,high,재검수 수정
+X06466,2,"적 필드 슬롯 1,2 유닛의 HP를 4로 나눈다.(내림)",activated,,∅,enemy_field_unit_2,set_stats,hp=floor(현재 HP/4),n_turns:1,high,재검수 추가
+X06466,3,적 필드에 마법이 있으면 적이 / 보유한 모든 히어로 카운터를 삭 / 제한 후,activated,적 필드 마법 존재,∅,enemy_player,remove_hero_counter,hero_counter=all,instant,high,∅
+X06466,4,다음 턴 생성 무소울을 / 1 증가시킨다.,activated,적 필드 마법 존재,∅,own_player,modify_upkeep,neutral_soul_cost=+1;when=next_turn,instant,high,재검수 수정
+X06467,1,아군 생성 유소울이 1종류 이하면 / 아군 소각장 십의자리 수만큼 적 / 필드 유닛 1에게 HP 데미지를 주 / 고,activated,아군 생성 유소울 종류≤1,∅,enemy_field_unit_1,deal_damage,damage=아군 소각장 카드 수의 십의 자리 숫자;type=HP,instant,high,재검수 수정
+X06467,2,아군 소각장 일의자리 수만큼 / 적 필드 유닛 2에게 HP 데미지를 / 준 후,activated,아군 생성 유소울 종류≤1,∅,enemy_field_unit_2,deal_damage,damage=아군 소각장 카드 수의 일의 자리 숫자;type=HP,instant,high,재검수 수정
+X06467,3,아군 소각장 일의자리 수만 / 큼 아군 소각장 카드를 삭제한다.,activated,아군 생성 유소울 종류≤1,∅,ally_discard_pile,destroy,from=소각장;count=아군 소각장 카드 수의 일의 자리 숫자,instant,high,재검수 수정
+X06468,1,"적 필드 유닛 1부터 최대 2까지 / 아군, 적군 핸드 카드 수 합만큼 / 방체 단계별 데미지를 준다.",activated,아군 생성 유소울 종류≤1,∅,all_enemies,deal_damage,damage=아군+적군 핸드 카드 수;order=DP→HP;max_targets=2;start=적 필드 유닛1부터,instant,high,재검수 수정
+X06468,2,발동시 아군 필드에 동일한 마 / 법이 존재하면 해당 마법을 파괴,activated,아군 필드에 동일한 마법 존재; 자신과 동일한 마법,∅,all_allies,destroy,∅,instant,high,재검수 수정
+X06470,1,아군 필드 유닛수 합만큼 적 필드 / 유닛 1의 AP/HP를 감소시키고,activated,아군 생성 유소울 종류≤1,∅,enemy_field_unit_1,modify_stats,ap=-(아군 필드 유닛 수);hp=-(아군 필드 유닛 수),n_turns:1,high,재검수 수정
+X06470,2,적 핸드 카드 수 절반(올림)만큼 / 각각 아군 필드 유닛 전체의 / AP/HP를증가시킨다.,activated,아군 생성 유소울 종류≤1,∅,all_allies,modify_stats,ap=+ceil(적 핸드 카드 수/2);hp=+ceil(적 핸드 카드 수/2),n_turns:1,high,재검수 수정
+X06479,1,적필드 유닛1의 AP/HP를 적핸드 / 카드수로 나누고(내림),activated,∅,∅,enemy_field_unit_1,set_stats,ap=floor(AP/적 핸드 카드 수);hp=floor(HP/적 핸드 카드 수),n_turns:1,high,∅
+X06479,2,대상 유닛이 파괴되지 않으면 덱포인트가 가장 높은 적핸드 카드1을 아군 핸드 빈공간에 NCS소울로 변경하여 이동시킨다,activated,대상 유닛이 파괴되지 않음; 적 핸드 덱포인트 최고 카드 1,∅,enemy_hand_card_one,move_card,destination=아군 핸드 빈공간;soul=NCS,instant,high,재검수 추가
+X06481,1,방어턴만 발동. 적 필드 레전드 / 등급을 제외한 최고 덱포인트 / 유닛 1을 파괴하고,activated,현재 방어턴; 레전드 등급 제외; 덱포인트 최고 유닛 1,∅,all_enemies,destroy,∅,instant,high,재검수 수정
+X06481,2,파괴한 유닛보 / 다 레벨이 낮은 적 필드 유닛을 / 모두 행동불능시킨다.,activated,현재 방어턴; 앞서 파괴한 유닛보다 레벨이 낮은 적 필드 유닛,∅,all_enemies,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X06482,1,"아군 핸드 또는 필드에 ""임페릴나 / 이트"" 존재시 적 필드 유닛 전체 / 에게 일반공격기술을 부여하고,",activated,"아군 핸드 또는 필드에 ""임페릴나이트"" 존재",∅,all_enemies,grant_skill,skill=일반공격,n_turns:1,high,∅
+X06482,2,"아군 소각장에 위치한 ""희생자""와",activated,"아군 핸드 또는 필드에 ""임페릴나이트"" 존재;아군 핸드 빈공간 존재",∅,ally_discard_pile,move_card,card=희생자;count=1;destination=아군 핸드 빈공간,instant,high,재검수 수정
+X06482,3,"""제물탐색자"" 유닛 각각 1장씩 아 / 군 핸드 빈공간으로 이동 후",activated,"아군 핸드 또는 필드에 ""임페릴나이트"" 존재;아군 핸드 빈공간 존재",∅,ally_discard_pile,move_card,card=제물탐색자;count=1;destination=아군 핸드 빈공간,instant,high,재검수 수정
+X06482,4,다음 / 턴 아군 생성 암흑소울 3 증가,activated,"아군 핸드 또는 필드에 ""임페릴나이트"" 존재",∅,own_player,generate_soul,type=암흑;count=3;when=next_turn,instant,high,재검수 수정
+X06483,1,"아군 핸드 또는 필드에 ""리라텐위 / 자드"" 존재시, 적 필드 유닛 1에 / 게 HP 5 데미지를 주고,",activated,"아군 핸드 또는 필드에 ""리라텐위자드"" 존재",∅,enemy_field_unit_1,deal_damage,damage=5;type=HP,instant,high,재검수 수정
+X06483,2,"아군 / 소각장에 위치한 ""블루플레임"" 수 / 만큼 적 필드 유닛 2에게 추가로 / HP 데미지(최대5)를 준다.",activated,"아군 핸드 또는 필드에 ""리라텐위자드"" 존재",∅,enemy_field_unit_2,deal_damage,"damage=min(아군 소각장 블루플레임 수,5);type=HP",instant,high,재검수 수정
+X06484,1,"아군 핸드 또는 필드에 ""아쿠아스 / 피릿"" 유닛 존재시, 적 필드 유닛 / 1,2,3에게 각각 3 방체 단계별 데 / 미지를 준 후",activated,"아군 핸드 또는 필드에 ""아쿠아스피릿"" 유닛 존재",∅,enemy_field_unit_1,deal_damage,damage=3;order=DP→HP,instant,high,재검수 수정
+X06484,2,"적 필드 유닛 1,2,3에게 각각 3 방체 단계별 데미지를 준 후",activated,아군 핸드 또는 필드에 아쿠아스피릿 유닛 존재,∅,enemy_field_unit_2,deal_damage,damage=3;order=DP→HP,instant,high,재검수 추가
+X06484,3,"적 필드 유닛 1,2,3에게 각각 3 방체 단계별 데미지를 준 후",activated,아군 핸드 또는 필드에 아쿠아스피릿 유닛 존재,∅,enemy_field_unit_3,deal_damage,damage=3;order=DP→HP,instant,high,재검수 추가
+X06484,4,질식상태가 없는 유닛1에게 질식상태를 2턴간 부여,activated,아군 핸드 또는 필드에 아쿠아스피릿 유닛 존재; 질식상태가 없는 유닛 1,∅,all_enemies,apply_status,status=질식,n_turns:2,high,재검수 추가
+X06486,1,"아군 필드 / 유닛 수 합만큼 아군 필드 유닛 / 전체의 AP/HP를 증가시키고,",activated,"아군 핸드 또는 필드에 ""철갑룡"" 또는 ""포식자"" 존재",∅,all_allies,modify_stats,ap=+아군 필드 유닛 수;hp=+아군 필드 유닛 수,n_turns:1,high,재검수 수정
+X06486,2,"아군 필드 ""포식자"" 유닛 1에게 / 블러드밤 방어기술이 추가 부여 / 된 ""드래곤헬름""을 장착한다.",activated,아군 핸드 또는 필드에 철갑룡 또는 포식자 존재; 아군 필드 포식자 유닛 1,∅,all_allies,equip_card,card=드래곤헬름;grant=블러드밤,while_equipped,high,재검수 수정
+X06488,1,"아군 핸드와 필드에 위치하는 ""라 / 일록수자"" 수만큼인 적 필드 유닛 / 을 ""순수한영혼""으로 교체한다.",activated,∅,∅,all_enemies,transform_card,replacement=순수한영혼;count=아군 핸드+필드 라일록수자 수;selection=앞쪽부터,instant,high,재검수 수정
+X06491,1,턴의 일의자리수보다 HP가 높은 / 적 필드 유닛 1을 파괴한 후,activated,적 필드 유닛1 HP>현재 턴 일의 자리 숫자,∅,enemy_field_unit_1,destroy,target=적 필드 유닛1,instant,high,∅
+X06491,2,다음 / 턴 생성 무소울을 1 감소시킨다.,activated,적 필드 유닛1 파괴 성공,∅,own_player,modify_upkeep,neutral_soul_cost=-1;when=next_turn,instant,high,재검수 수정
+X06492,1,"적 필드 유닛 1,2,3에게 각각 아 / 군 핸드 카드 수만큼 방체 단계별 / 데미지를 준 후",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 핸드 카드 수;order=DP→HP,instant,high,재검수 수정
+X06492,2,"적 필드 유닛 1,2,3에게 각각 아군 핸드 카드 수만큼 방체 단계별 데미지를 준 후",activated,,∅,enemy_field_unit_2,deal_damage,damage=아군 핸드 카드 수;order=DP→HP,instant,high,재검수 추가
+X06492,3,"적 필드 유닛 1,2,3에게 각각 아군 핸드 카드 수만큼 방체 단계별 데미지를 준 후",activated,,∅,enemy_field_unit_3,deal_damage,damage=아군 핸드 카드 수;order=DP→HP,instant,high,재검수 추가
+X06492,4,"아군 필드 숲속성 / 유닛 1,2,3의 AP/HP를 2 증가.",activated,숲속성 유닛,∅,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 수정
+X06492,5,"아군 필드 숲속성 유닛 1,2,3의 AP/HP를 2 증가",activated,숲속성 유닛,∅,ally_field_unit_2,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 추가
+X06492,6,"아군 필드 숲속성 유닛 1,2,3의 AP/HP를 2 증가",activated,숲속성 유닛,∅,ally_field_unit_3,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 추가
+X06493,1,"적 소각장에 아이템이 존재하면 / 적 필드 유닛 1을 소멸시키고,",activated,적 소각장에 아이템 존재,∅,enemy_field_unit_1,destroy,target=적 필드 유닛1,instant,high,∅
+X06493,2,"적 소각장에 아이템이 없으면 / 적 필드 유닛 1에게 ""모조단검""을 / 장착시키고,",activated,적 소각장에 아이템 없음,∅,enemy_field_unit_1,equip_card,card=모조단검,while_equipped,high,재검수 수정
+X06493,3,HP를 1 감소시킨다.,activated,적 소각장에 아이템 없음,∅,enemy_field_unit_1,modify_stats,hp=-1,n_turns:1,high,∅
+X06497,1,"아군 핸드/필드 라이칸스롭 종족 / 유닛 전체의 AP에 위치한 고정 / (★), 하향(▼)기호를 상향(▲) / 기호로 영구히 변경하고,",activated,라이칸스롭 종족 유닛(아군 핸드/필드); AP에 고정 또는 하향 기호 있음,∅,all_allies,set_symbol,stat=AP;symbol=상향,permanent,high,재검수 수정
+X06497,2,"아군 백 / 필드 만월의밤 지형 수(최대5)만 / 큼 아군 필드 라이칸스롭 종족 유 / 닛 1,2의 AP/HP를 증가시킨다.",activated,라이칸스롭 종족 유닛,∅,ally_field_unit_1,modify_stats,"ap=+min(만월의밤 지형 수,5);hp=+min(만월의밤 지형 수,5)",n_turns:1,high,재검수 수정
+X06497,3,"아군 필드 라이칸스롭 종족 유닛 1,2의 AP/HP를 증가시킨다",activated,라이칸스롭 종족 유닛,∅,ally_field_unit_2,modify_stats,"ap=+min(만월의밤 지형 수,5);hp=+min(만월의밤 지형 수,5)",n_turns:1,high,재검수 추가
+X06500,1,"적 핸드, 필드, 소각장에 위치한 / ""카투칸"" 수(최대6)만큼 아군 필 / 드 캣종족 전체의 AP/HP를 증가 / 시키고,",activated,캣 종족 유닛,∅,all_allies,modify_stats,"ap=+min(적 핸드/필드/소각장 카투칸 수,6);hp=+min(적 핸드/필드/소각장 카투칸 수,6)",n_turns:1,high,재검수 수정
+X06500,2,"적 덱 위에 NCS소울인 / ""카투칸"" 1을 생성한다.",activated,∅,∅,enemy_player,create_card,card=카투칸;count=1;destination=적 덱 맨 위;soul=NCS,instant,high,∅
+X06502,1,"아군 핸드 / 필드 라티노반 유닛 / 수 절반(올림)만큼인 적 필드 유 / 닛의 AP/HP를 각각 적 필드 / 소 / 각장 ""먼지의도끼"" 수 +2만큼 감 / 소시킨 후",activated,∅,∅,all_enemies,modify_stats,ap=-(적 소각장 먼지의도끼 수+2);hp=-(적 소각장 먼지의도끼 수+2);count=ceil((아군 핸드+필드 라티노반 유닛 수)/2);selection=앞쪽부터,n_turns:1,high,재검수 수정
+X06502,2,"""먼지의도끼""를 모두 삭제한다.",activated,∅,∅,enemy_discard_pile,destroy,card=먼지의도끼;from=소각장;count=all,instant,high,재검수 수정
+X06503,1,"아군 필드 마르힐라 소속인 유닛 1,2에게",activated,마르힐라 소속 유닛,∅,ally_field_unit_1,grant_skill,skill=페이트,permanent,high,재검수 수정
+X06503,2,페이트 방어기술을 영구히 추가 부여한다,activated,마르힐라 소속 유닛,∅,ally_field_unit_2,grant_skill,skill=페이트,permanent,high,재검수 추가
+X06505,1,"적 필드 3번 슬롯 유닛에게 아군 / 필드 고블린 종족 유닛의 레벨 합 / 절반(올림, 최대8)만큼 HP 데미 / 지를 주고,",activated,∅,∅,enemy_field_unit_3,deal_damage,"damage=min(ceil(아군 필드 고블린 종족 유닛 레벨 합/2),8);type=HP",instant,high,재검수 수정
+X06505,2,"데미지 수치 절반(올 / 림)만큼 적 필드 2, 4번 슬롯 유 / 닛에게 각각 HP 데미지를 준다.",activated,∅,∅,enemy_field_unit_2,deal_damage,damage=ceil(앞서 준 HP 피해/2);type=HP,instant,high,재검수 수정
+X06505,3,"데미지 수치 절반(올림)만큼 적 필드 2, 4번 슬롯 유닛에게 각각 HP 데미지를 준다",activated,,∅,enemy_field_unit_4,deal_damage,damage=ceil(앞서 준 HP 피해/2);type=HP,instant,high,재검수 추가
+X06507,1,아군 핸드/필드의 캣 종족 유닛수 / 절반(내림)이하 수만큼의 적 필드 / 유닛을 각각,activated,∅,∅,all_enemies,transform_card,replacement=카투칸;count=floor((아군 핸드+필드 캣 종족 유닛 수)/2);selection=앞쪽부터,instant,high,재검수 수정
+X06508,1,아군 적군 필드 유닛 전체 기호를 모두 영구히 삭제후,activated,∅,∅,all_allies,remove_symbol,symbol=all,permanent,high,재검수 수정
+X06508,2,아군 적군 필드 유닛 전체 기호를 모두 영구히 삭제후,activated,∅,∅,all_enemies,remove_symbol,symbol=all,permanent,high,재검수 수정
+X06508,3,아군 적군 소 / 각장에 위치한 디스펠 타입인 마 / 법수만큼인 아군 필드 농트 소속 / 유닛에게 상급스트렝스 상태를 3 / 턴간 부여한다.,activated,농트 소속 유닛,∅,all_allies,apply_status,status=상급스트렝스;count=아군+적군 소각장 디스펠 타입 마법 수,n_turns:3,high,재검수 수정
+X06509,1,"아군 핸드 / 필드에 라티노반 소 / 속 유닛이 가장 많으면 아군 필드 / 라티노반 소속 유닛 1을 행동불능 / 시키고,",activated,아군 핸드/필드에 라티노반 소속 유닛이 가장 많음; 라티노반 소속 유닛 1,∅,all_allies,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X06509,2,"적 필드 아이템 미장착한 유닛 1,2에게 각각 아이템 수치가 변경된 ""먼지의도끼""를 장착한다",activated,아군 핸드/필드에 라티노반 소속 유닛이 가장 많음; 아이템 미장착 유닛,∅,enemy_field_unit_1,equip_card,card=먼지의도끼;item_stats=변경,while_equipped,high,재검수 추가
+X06509,3,"적 필드 아이템 미장착한 유닛 1,2에게 각각 아이템 수치가 변경된 ""먼지의도끼""를 장착한다",activated,아군 핸드/필드에 라티노반 소속 유닛이 가장 많음; 아이템 미장착 유닛,∅,enemy_field_unit_2,equip_card,card=먼지의도끼;item_stats=변경,while_equipped,high,재검수 추가
+X06510,1,"아군 소각장에서 마르힐라 소속이 / 고 페이트 방어 기술을 보유한 유 / 닛 1을 아군 핸드 빈공간으로 이 / 동시키고,",activated,아군 핸드 빈공간 존재; 마르힐라 소속이고 페이트 방어기술 보유 유닛 1,∅,ally_discard_pile,move_card,destination=아군 핸드 빈공간,instant,high,재검수 수정
+X06510,2,아군 핸드 / 필드 마르 / 힐라소속 유닛+1만큼 적필드 유닛 / 1의 AP/HP를 감소시킨다.,activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(아군 핸드+필드 마르힐라 소속 유닛 수+1);hp=-(아군 핸드+필드 마르힐라 소속 유닛 수+1),n_turns:1,high,재검수 수정
+X06511,1,아군 소각장 맨 위 스켈톤 종족 / 유닛 레벨 이하의 적 필드 유닛에 / 게 아군 핸드/필드 스켈톤 유닛수 / 절반(올림)만큼 HP데미지,activated,적 필드 유닛 레벨≤아군 소각장 맨 위 스켈톤 유닛 레벨,∅,all_enemies,deal_damage,damage=ceil((아군 핸드+필드 스켈톤 유닛 수)/2);type=HP,instant,high,재검수 수정
+X06512,1,"아군 핸드 / 필드 몬스터 종족 유 / 닛 수 절반(내림) 만큼 아군 필드 / 몬스터 종족 유닛의 AP / HP를 영 / 구히 증가시키고,",activated,몬스터 종족 유닛,∅,all_allies,modify_stats,ap=+floor((아군 핸드+필드 몬스터 종족 유닛 수)/2);hp=+floor((아군 핸드+필드 몬스터 종족 유닛 수)/2),permanent,high,재검수 수정
+X06512,2,아군 필드에 자신을 제외한 몬스터그로잉 마법이 존재하면 해당 마법을 모두 파괴시킨다,activated,아군 필드에 자신을 제외한 몬스터그로잉 마법 존재,∅,all_allies,destroy,∅,instant,high,재검수 추가
+X06513,1,아군 필드 펭귄 종족 유닛 1의 상 / 태를 모두 제거한 뒤,activated,펭귄 종족 유닛 1,∅,all_allies,remove_status,status=all,instant,high,재검수 수정
+X06513,2,속박상태를 / 1턴간 부여하여,activated,펭귄 종족 유닛 1,∅,all_allies,apply_status,status=속박,n_turns:1,high,재검수 수정
+X06513,3,"적 필드 맨 뒤로 / 행동불능으로 이동시키고,",activated,펭귄 종족 유닛 1,∅,all_allies,move_card,destination=적 필드 맨 뒤;status=행동불능,instant,high,재검수 수정
+X06513,4,이동시 / 킨 펭귄 종족 유닛의 레벨만큼 적 / 필드 맨 앞 유닛 1부터 방체 단계 / 별 데미지.(최대 2유닛까지),activated,펭귄 유닛 이동 성공,∅,all_enemies,deal_damage,damage=이동한 펭귄 유닛 레벨;order=DP→HP;max_targets=2;start=적 필드 맨 앞 유닛1부터,instant,high,재검수 수정
+X06514,1,"아군 필드 유닛 1, 2가 전부 드루 / 이드 소속 유닛이면 아군 필드 드 / 루이드 소속 유닛 1,2의 AP/HP / 를 아군 핸드 수 만큼 증가 후,",activated,"아군 필드 유닛 1,2가 모두 드루이드 소속; 드루이드 소속 유닛",∅,ally_field_unit_1,modify_stats,ap=+아군 핸드 카드 수;hp=+아군 핸드 카드 수,n_turns:1,high,재검수 수정
+X06514,2,"아군 필드 드루이드 소속 유닛 1,2의 AP/HP를 아군 핸드 수 만큼 증가",activated,"아군 필드 유닛 1,2가 모두 드루이드 소속; 드루이드 소속 유닛",∅,ally_field_unit_2,modify_stats,ap=+아군 핸드 카드 수;hp=+아군 핸드 카드 수,n_turns:1,high,재검수 추가
+X06514,3,"적 필드 유닛 1,2에게 아군 핸드 / 빈공간 수 만큼 HP 데미지.",activated,"아군 필드 유닛1,2가 모두 드루이드 소속",∅,enemy_field_unit_1,deal_damage,damage=아군 핸드 빈공간 수;type=HP,instant,high,재검수 수정
+X06514,4,"적 필드 유닛 1,2에게 아군 핸드 빈공간 수 만큼 HP 데미지",activated,"아군 필드 유닛 1,2가 모두 드루이드 소속",∅,enemy_field_unit_2,deal_damage,damage=아군 핸드 빈공간 수;type=HP,instant,high,재검수 추가
+X06515,1,"아군 핸드 / 필드 유닛이 모두 농 / 트 소속이면, 적 필드 맨 뒤 유닛 / 1을 ""스윗드러밍"" 카드로 교체.",activated,아군 핸드/필드 유닛 전체가 농트 소속,∅,last_enemy_field_unit,transform_card,replacement=스윗드러밍,instant,high,재검수 수정
+X06517,1,"아군 소각장의 ""운명의검출현""마 / 법 1을 소각한 후,",activated,"아군 소각장에 ""운명의검출현"" 마법 존재",∅,ally_discard_pile,destroy,card=운명의검출현;from=소각장,instant,high,재검수 수정
+X06517,2,"아군 소각장의 ""페이트""방어 기술을 가진 최고 레벨 유닛1을 아군 필드 다음 위치에 소환하고",activated,,∅,next_ally_field_unit,move_card,source=아군 소각장 페이트 방어기술 보유 최고 레벨 유닛 1,instant,high,재검수 추가
+X06517,3,아군 소각장 최고레벨 마르휠라 소속 유닛 1에게 페이트 방어기술을 영구히 추가 부여한다,activated,,∅,ally_discard_pile,grant_skill,skill=페이트,permanent,high,재검수 추가
+X06519,1,아군 필드 좀비 종족 유닛 수만큼 / 인 적 필드 유닛을 각각,activated,∅,∅,all_enemies,transform_card,replacement=좀비;count=아군 필드 좀비 종족 유닛 수;selection=앞쪽부터,instant,high,재검수 수정
+X06519,2,적 필드 유닛 / 수만큼인 아군 필드 좀비 종족 유 / 닛을 각각,activated,아군 필드 좀비 종족 유닛,∅,all_allies,transform_card,replacement=좀비;count=적 필드 유닛 수;selection=앞쪽부터,instant,high,재검수 수정
+X06520,1,아군 핸드 화염/광분기술인 유닛1 / 을 소각한 후,activated,아군 핸드 유닛1이 화염 또는 광분 기술 보유,∅,ally_hand_unit_one,discard_card,∅,instant,high,재검수 수정
+X06520,2,"소각한 유닛이 화염 / 기술 유닛이면 아군 필드 다음 위 / 치에 ""퓨리라이드""2 소환하고,",activated,소각한 유닛이 화염 기술 보유,∅,next_ally_field_unit,create_card,card=퓨리라이드;count=2;position=next,instant,high,∅
+X06520,3,소각한 유닛이 광분기술이면 소각 / 유닛의 레벨만큼 아군 필드 유닛 / 전체 HP 증가 후,activated,소각한 유닛이 광분 기술 보유,∅,all_allies,modify_stats,hp=+소각한 유닛 레벨,n_turns:1,high,재검수 수정
+X06520,4,광분기술 부여.,activated,소각한 유닛이 광분 기술 보유,∅,all_allies,grant_skill,skill=광분공격,n_turns:1,high,재검수 수정
+X06523,1,아군 필드 솔져 소속인 유닛 1과 / 아군 핸드 솔져 유닛을 교체하고,activated,아군 필드 솔져 소속 유닛 1 및 아군 핸드 솔져 유닛 존재,∅,all_allies,move_card,swap_with=아군 핸드 솔져 유닛;swap=true,instant,high,재검수 수정
+X06523,2,교체전 유닛의 레벨 +1만큼 교체 / 후 유닛의 AP/HP를 증가시킨다.,activated,교체 후 필드 유닛,∅,all_allies,modify_stats,ap=+(교체 전 유닛 레벨+1);hp=+(교체 전 유닛 레벨+1),n_turns:1,high,재검수 수정
+X06524,1,"아군 필드 유닛이 모두 드워프 종 / 족이면, 아군 필드 유닛 수만큼의 / 적 필드 유닛에게 만취상태를 1턴 / 부여하고",activated,아군 필드 유닛 전체가 드워프 종족,∅,all_enemies,apply_status,status=만취;count=아군 필드 유닛 수;selection=앞쪽부터,n_turns:1,high,재검수 수정
+X06524,2,아군 필드 유닛 전체에게 하급강화상태를 2턴간 부여 후,activated,아군 필드 유닛이 모두 드워프 종족; 하급·중급·상급 강화 상태 없음,∅,all_allies,apply_status,status=하급강화,n_turns:2,high,재검수 추가
+X06524,3,(※ 상태 중복시 특이사항 참조),activated,아군 필드 유닛이 모두 드워프 종족; 하급강화 상태 보유 유닛,∅,all_allies,apply_status,status=중급강화,n_turns:2,high,재검수 추가
+X06524,4,(※ 상태 중복시 특이사항 참조),activated,아군 필드 유닛이 모두 드워프 종족; 중급강화 상태 보유 유닛,∅,all_allies,apply_status,status=상급강화,n_turns:2,high,재검수 추가
+X06524,5,(※ 상태 중복시 특이사항 참조),activated,아군 필드 유닛이 모두 드워프 종족; 상급강화 상태 보유 유닛,∅,all_allies,apply_status,status=만취,n_turns:2,high,재검수 추가
+X06526,1,아군 필드 유닛 전체에게 기술파 / 괴 공격기술을 부여한다.,activated,∅,∅,all_allies,grant_skill,skill=기술파괴,n_turns:1,high,재검수 수정
+X06527,1,"아군 소각장 ""소울리스스컬"", ""크 / 루얼펜던트"" 아이템 수만큼의 적 / 필드 3레벨 이하 유닛을 아군 다 / 음 위치에 행동가능으로 이동시키 / 고,",activated,적 필드 3레벨 이하 유닛,∅,all_enemies,move_card,count=아군 소각장 소울리스스컬+크루얼펜던트 수;destination=아군 필드 다음 위치;status=행동가능,instant,high,재검수 수정
+X06527,2,"이동한 적 필드 유닛 수만큼 / 아군 소각장의 ""소울리스스컬""",activated,∅,∅,ally_discard_pile,destroy,card=소울리스스컬;from=소각장;count=이동한 적 필드 유닛 수,instant,high,재검수 수정
+X06527,3,"""크루얼펜던트""아이템을 삭제한다.",activated,∅,∅,ally_discard_pile,destroy,card=크루얼펜던트;from=소각장;count=이동한 적 필드 유닛 수,instant,high,재검수 수정
+X06528,1,"아군 소각장 ""업화의계약서"", ""계 / 약의검"" 아이템 수만큼의 적 필드 / 유닛을 ""지옥행인""으로 교체하고,",activated,∅,∅,all_enemies,transform_card,replacement=지옥행인;count=아군 소각장 업화의계약서+계약의검 수;selection=앞쪽부터,instant,high,재검수 수정
+X06528,2,"교체된 적 필드 유닛 수만큼 아군 / 소각장에서 ""업화의계약서"", ""계 / 약의검"" 아이템 카드를 삭제한다.",activated,적 필드 유닛 교체 성공,∅,ally_discard_pile,destroy,card=업화의계약서;from=소각장;count=교체된 적 필드 유닛 수,instant,high,재검수 수정
+X06528,3,"""계약의검"" 아이템 카드를 삭제한다.",activated,적 필드 유닛 교체 성공,∅,ally_discard_pile,destroy,card=계약의검;from=소각장;count=교체된 적 필드 유닛 수,instant,high,재검수 수정
+X06529,1,"적 필드 유닛 수만큼 아군 소각장 / ""블루매직북"", ""마나콜렉터"" 아이 / 템을 삭제하고,",activated,∅,∅,ally_discard_pile,destroy,card=블루매직북;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정
+X06529,2,"""마나콜렉터"" 아이 / 템을 삭제하고,",activated,∅,∅,ally_discard_pile,destroy,card=마나콜렉터;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정
+X06529,3,삭제한 해당 아이 / 템 수의 적필드 유닛에게 삭제한 / 아이템수X8 만큼 적 1부터 방체 / 단계별 데미지를 준다.,activated,앞서 아이템 삭제 성공,∅,all_enemies,deal_damage,damage=삭제한 아이템 수×8;order=DP→HP;max_targets=삭제한 아이템 수;start=적 필드 유닛1부터,instant,high,재검수 수정
+X06530,1,"적 필드 유닛 수만큼 아군 소각장 / ""고대숲의연꽃"", ""성장의우리"" 아 / 이템 삭제 후",activated,∅,∅,ally_discard_pile,destroy,card=고대숲의연꽃;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정
+X06530,2,"""성장의우리"" 아 / 이템 삭제 후",activated,∅,∅,ally_discard_pile,destroy,card=성장의우리;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정
+X06530,3,"삭제한 아이템수+1 / 만큼 적 필드 유닛을 맨앞에서 부 / 터 행동불능시키고,",activated,앞서 아이템 삭제 성공,∅,all_enemies,apply_status,status=행동불능;count=삭제한 아이템 수+1;selection=앞쪽부터,n_turns:1,high,재검수 수정
+X06530,4,행동불능 시킨 유닛 수만큼 적 핸드 전체 유소울을 증가시킨다,activated,행동불능 시킨 유닛 존재,∅,enemy_hand_all,other,living_soul=+행동불능 시킨 유닛 수,instant,high,재검수 추가
+X06531,1,"아군 소각장 ""동상의열쇠"", ""비밀 / 의동상"" 아이템 수만큼의 적 필드 / 유닛에게 아이템을 장착 유닛이면 / 모든 상태 제거 후 속박1턴,",activated,아이템 장착 적 필드 유닛,∅,all_enemies,remove_status,status=all;count=아군 소각장 동상의열쇠+비밀의동상 수,instant,high,재검수 수정
+X06531,2,"속박1턴,",activated,아이템 장착 적 필드 유닛,∅,all_enemies,apply_status,status=속박;count=아군 소각장 동상의열쇠+비밀의동상 수,n_turns:1,high,재검수 수정
+X06531,3,미장 / 착 유닛이면 고갈상태를 1턴 부여,activated,아이템 미장착 적 필드 유닛,∅,all_enemies,apply_status,status=고갈;count=아군 소각장 동상의열쇠+비밀의동상 수,n_turns:1,high,재검수 수정
+X06531,4,"상태를 부여한 유닛수만큼 / 아군 소각장에서 ""동상의열쇠"",",activated,상태 부여 적 필드 유닛 존재,∅,ally_discard_pile,destroy,card=동상의열쇠;from=소각장;count=상태 부여한 적 필드 유닛 수,instant,high,재검수 수정
+X06531,5,"""비밀의동상"" 아이템 삭제.",activated,상태 부여 적 필드 유닛 존재,∅,ally_discard_pile,destroy,card=비밀의동상;from=소각장;count=상태 부여한 적 필드 유닛 수,instant,high,재검수 수정
+X06532,1,"아군 소각장 ""에이션트본"", ""잊혀 / 진조각상"" 아이템 수만큼의 적 필 / 드 유닛을 적 덱 맨위로 이동시키 / 고,",activated,∅,∅,all_enemies,move_card,count=아군 소각장 에이션트본+잊혀진조각상 수;destination=적 덱 맨 위;selection=앞쪽부터,instant,high,재검수 수정
+X06532,2,"이동시킨 유닛 수만큼 아군 / 다음턴 무소울 증가 후,",activated,적 필드 유닛 이동 성공,∅,own_player,modify_upkeep,neutral_soul_cost=+이동한 유닛 수;when=next_turn,instant,high,재검수 수정
+X06532,3,"아군 소 / 각장 ""에이션트본"", ""잊혀진조각 / 상"" 아이템을 삭제시킨다.",activated,적 필드 유닛 이동 성공,∅,ally_discard_pile,destroy,card=에이션트본;from=소각장;count=이동한 유닛 수,instant,high,재검수 수정
+X06532,4,"""잊혀진조각상"" 아이템을 삭제시킨다.",activated,적 필드 유닛 이동 성공,∅,ally_discard_pile,destroy,card=잊혀진조각상;from=소각장;count=이동한 유닛 수,instant,high,재검수 수정
+X06533,1,"아군 소각장 ""황혼의검"", ""여명의 / 검"" 아이템 수만큼의 적 필드 유 / 닛을 아군 필드 다음 위치에 행동 / 가능으로 복사 생성하고,",activated,∅,∅,next_ally_field_unit,create_card,card=적 필드 유닛 복사본;count=아군 소각장 황혼의검+여명의검 수;status=행동가능,instant,high,재검수 수정
+X06533,2,"복사 생 / 성된 유닛 수만큼 아군 소각장 "" / 황혼의검""",activated,적 필드 유닛 복사 성공,∅,ally_discard_pile,destroy,card=황혼의검;from=소각장;count=복사 생성된 유닛 수,instant,high,재검수 수정
+X06533,3,"""여명의검"" 아이템을 / 삭제시킨다.",activated,적 필드 유닛 복사 성공,∅,ally_discard_pile,destroy,card=여명의검;from=소각장;count=복사 생성된 유닛 수,instant,high,재검수 수정
+X06534,1,"아군 적군 핸드에 상태 부여 능력 / 혹은 섀도우 능력을 가진 유닛이 / 없으면, 아군 소각장 맨 위 유닛 / 을 행동가능으로 아군 필드 맨 뒤 / 에 소환한다.",activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음;아군 소각장 유닛 존재,∅,last_ally_field_unit,move_card,source=아군 소각장 맨 위 유닛;destination=아군 필드 맨 뒤;status=행동가능,instant,high,재검수 수정
+X06535,1,"아군 적군 핸드 유닛 수만큼 적군 필드 유닛 1,2에게",activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음,∅,enemy_field_unit_1,deal_damage,damage=아군+적군 핸드 유닛 수;order=DP→HP,instant,high,재검수 수정
+X06535,2,각각 방체 단계별 데미지를 준다,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음,∅,enemy_field_unit_2,deal_damage,damage=아군+적군 핸드 유닛 수;order=DP→HP,instant,high,재검수 추가
+X06537,1,"적군 핸드 유닛 전체 소 / 각 후,",activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음; 유닛 카드,∅,enemy_hand_all,discard_card,∅,instant,high,재검수 수정
+X06537,2,소각한 유닛 수 만큼 아군 / 다음턴 무소울을 감소시킨다.,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음,∅,own_player,modify_upkeep,neutral_soul_cost=-(소각한 적 핸드 유닛 수);when=next_turn,instant,high,재검수 수정
+X06538,1,아군 필드 유닛1의 AP로 / 적군 필드 유닛1에게 방체 단계별 / 데미지,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음;아군 필드 유닛1 존재,∅,enemy_field_unit_1,deal_damage,damage=아군 필드 유닛1 AP;order=DP→HP,instant,high,재검수 수정
+X06538,2,아군 핸드 유닛1의 AP로 / 적군 필드 유닛2에게 방체 단계별 / 데미지를 준다.,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음;아군 핸드 유닛1 존재,∅,enemy_field_unit_2,deal_damage,damage=아군 핸드 유닛1 AP;order=DP→HP,instant,high,재검수 수정
+X06539,1,아군 핸드 유닛 수만큼의 / 적 필드 유닛의 AP와 DP를 ★0 / 으로 변경한다.,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음,∅,all_enemies,set_stats,ap=0;dp=0;count=아군 핸드 유닛 수;selection=앞쪽부터,n_turns:1,high,재검수 수정
+X06539,2,적 필드 유닛의 AP와 DP를 ★0으로 변경한다,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음,∅,all_enemies,set_symbol,"stat=AP,DP;symbol=고정;count=아군 핸드 유닛 수;selection=앞쪽부터",n_turns:1,high,재검수 추가
+X06540,1,아군 핸드 유닛 수를 유 / 지비로 가진 적 필드 유닛 전체를 / 파괴한다.,activated,아군/적군 핸드에 상태 부여 능력 또는 섀도우 능력 보유 유닛 없음; 유지비가 아군 핸드 유닛 수와 같은 적 필드 유닛,∅,all_enemies,destroy,∅,instant,high,재검수 수정

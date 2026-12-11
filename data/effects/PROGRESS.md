@@ -3943,3 +3943,4 @@ REVIEW_021 마법 69개 직접 검수: OK 19 / FIX 50 / ASK 0, 전체 통과
 REVIEW_022 마법 69개 직접 검수: OK 5 / FIX 64 / ASK 0, 전체 통과
 REVIEW_023 마법 58개 직접 검수: OK 1 / FIX 56 / ASK 1(X06267), 전체 통과
 REVIEW_024 마법 53개 직접 검수: OK 1 / FIX 52 / ASK 0, 전체 통과
+REVIEW_025 마법 64개 직접 검수: OK 2 / FIX 62 / ASK 0, 전체 통과
