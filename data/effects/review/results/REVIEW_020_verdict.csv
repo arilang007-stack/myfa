@@ -13,7 +13,7 @@ X04528,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 독종족 ""유닛"" 1�
 X04530,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 골렘 ""유닛"" 1은 ally_hand_unit_one, 골렘종족 condition 누락"
 X04531,FIX,c1→r1; c2→r2,TARGET,소각장에서 핸드로 이동은 ally_discard_pile
 X04533,OK,c1→r1; c2→r2,,
-X04535,ASK,c1→r1; c2→r2; c3→r3,,"(target도 all_enemies로 고쳐야 함) r3 ""아군 LP를 감소시킨다""의 감소량이 원문에 없음. LP의 절반(내림)만큼 카드를 파괴하므로 감소량은 [절반(LP/2)] 또는 [파괴된 카드 수]일 수 있음. 사용자 확인 필요."
+X04535,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,사용자 확정(12-11): LP 감소량=파괴된 적 카드 수. 대상 all_enemies로 정정
 X04536,FIX,c1→r1; c2→r2,COND,"""휴먼 유닛 1,2""에게만인데 condition에 빠져 있음"
 X04539,FIX,c1→r1; c2→r2,COND,"""일루전종족 유닛""만 대상인데 condition 비어 있음"
 X04542,OK,c1→r1; c2→r2,,

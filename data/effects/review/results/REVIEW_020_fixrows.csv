@@ -82,3 +82,6 @@ X04740,1,해당 유닛 1은 히어로로 교체,activated,양쪽 필드 최고 �
 X04832,1,"유닛이 2 이상일 경우, 해당 유",activated,적 필드에 이름 글자 수가 같은 유닛이 2개 이상,∅,all_enemies,modify_stats,ap=-자신의 이름 글자 수,n_turns:1,high,재검수 수정
 X04881,1,아군 필드 빈공간 수와 DP수치가,activated,적군 유닛 DP가 아군 필드 빈공간 수와 같음,∅,enemy_field_unit_1,destroy,∅,instant,high,재검수 수정
 X04881,2,유닛 무소울 수로 다음턴 아군,activated,적군 유닛 파괴 성공,∅,own_player,modify_upkeep,neutral_soul_cost=-파괴 유닛 무소울 수;when=next_turn,instant,high,재검수 수정
+X04535,1,아군 LP의 절반(내림)만큼 적 필드 카드를 최대 2까지 파괴하고,activated,아군 백필드에 이름에 용암 포함 지형 존재; 파괴할 지형과 LP 충족,,all_enemies,destroy,"count=min(floor(아군 LP/2),2)",instant,high,재검수 수정; 지형·LP 부족시 파괴 없음
+X04535,2,"파괴된 수만큼의 아군 백필드 ""용암"" 이름이 포함된 지형을 제거하고",activated,적 카드 파괴 성공,,ally_backfield_terrain,destroy,count=파괴된 적 카드 수;filter=이름에 용암 포함,instant,high,재검수 수정
+X04535,3,아군 LP를 감소시킨다,activated,적 카드 파괴 성공,,own_player,modify_lp,lp=-파괴된 적 카드 수,instant,high,사용자확정1211: 감소량=파괴된 카드 수
