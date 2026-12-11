@@ -1,0 +1,21 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03108,1,아군 유닛의 AP와 LV이,activated,∅,∅,all_allies,modify_stats,ap=+(아군 필드 빈공간 수),n_turns:1,medium,재검수 수정
+X03108,2,아군 유닛의 AP와 LV이,activated,∅,∅,all_allies,modify_level,level=+(아군 필드 빈공간 수),n_turns:1,medium,재검수 추가
+X03138,1,아군 백필드 지형1 파괴 후,activated,∅,∅,ally_backfield_terrain,destroy,count=1,instant,high,∅
+X03138,2,적 필드 유닛1 파괴,activated,∅,∅,enemy_field_unit_1,destroy,count=1,instant,medium,재검수 수정
+X03138,3,"적 파괴를1,2로 증가.",activated,아군 핸드/필드에 레드드래곤 존재 또는 아군 필드 6레벨 이상 드래곤 존재 시,∅,enemy_field_unit_2,destroy,count=1,instant,medium,조건 충족 시 두 번째 적 유닛도 파괴
+X03148,1,필드 아군 유닛수로 적 필 / 드 유닛 DP를 깎고,activated,∅,∅,all_enemies,modify_stats,dp=-(아군 필드 유닛 수),n_turns:1,high,기간정리1210:R2/Q3
+X03148,2,아군 / 핸드 유닛수로 적 핸드 유 / 닛 DP를 깎는다.,activated,∅,∅,enemy_hand_all,modify_stats,dp=-(아군 핸드 유닛 수);target=적 핸드 유닛 전체,n_turns:1,medium,재검수 수정
+X03164,1,아군 마법능력 유닛 수만큼 / 맨 뒤에 파이어볼 카드소환,activated,∅,∅,ally_empty_slot,create_card,card=파이어볼;count=아군 마법능력 유닛 수,instant,high,재검수 수정
+X03164,2,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,∅,∅,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,medium,파이어볼 특수기술
+X03204,1,아군 필드 스켈톤종족 유닛 / 수만큼 아군 소각장 유닛을 / 소각하고,activated,∅,∅,ally_discard_pile,destroy,count=아군 필드 스켈톤 종족 수,instant,medium,재검수 수정
+X03204,2,소각 수만큼 스 / 켈톤종족 유닛 뼈곤봉 장착,activated,∅,∅,all_allies,equip_rule,item=뼈곤봉;count=소각 수;target=스켈톤 종족,while_equipped,high,∅
+X03204,3,관통공격,passive,공격시,∅,equipped_unit,grant_skill,skill=관통공격,while_equipped,high,뼈곤봉 특수기술
+X03205,1,아군 유닛 전체에게 / 자폭공격기술 부여한다,activated,∅,∅,all_allies,grant_skill,skill=자폭공격,n_turns:1,high,기간정리1210:R2/Q3
+X03205,2,자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸,passive,공격시,∅,self,set_attack_power,attack_power=자신 AP+자신 DP+자신 HP,this_attack,medium,재검수 수정
+X03205,3,공격후 소멸,on_attack,자폭공격 기술 보유,∅,self,destroy,∅,instant,medium,재검수 추가
+X03246,1,적 무덤 유닛 5장 소각,activated,∅,∅,enemy_discard_pile,destroy,count=최대 5,instant,high,재검수 수정
+X03246,2,5장 / 소각시 아군 백필드 LP=1 / 지형 1파괴,activated,적 무덤 유닛 5장 소각 성공,∅,ally_backfield_terrain,destroy,target=아군 백필드 LP=1 지형1,instant,medium,재검수 수정
+X03246,3,다음 LP=1 / 지형을 고대의정글로 교체,activated,위 조건 충족,∅,ally_backfield_terrain,transform_card,target=다음 LP=1 지형;card=고대의정글,instant,medium,재검수 수정
+X03250,1,적군 무덤 유닛 5장까지 / 소각,activated,∅,∅,enemy_discard_pile,destroy,count=최대 5,instant,high,재검수 수정
+X03250,2,소각수만큼 적 맨뒤 / 유닛 데미지,activated,∅,∅,last_enemy_field_unit,deal_damage,damage=소각된 유닛 수,instant,medium,규칙 설명상 HP 데미지; DP 무시
