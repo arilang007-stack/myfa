@@ -3936,3 +3936,4 @@ REVIEW_014 완료 / ID 35 / OK 23, FIX 12, ASK 0 / 검사: 스크립트 못 돌�
 REVIEW_015 완료(Claude 직접 검수) / ID 97 / OK 64, FIX 33, ASK 0 / 검사: check_review.py 전체 통과 / 불확실: 마법의 기술 부여 줄에 기술 효과 줄을 같이 둘지(아이템과 방식 다름), 적 필드 마법1 지정(X03226)
 REVIEW_016 완료(Claude 직접 검수) / ID 89 / OK 39, FIX 49, ASK 1 / 검사: check_review.py 전체 통과 / 불확실: X03678 악마의선택(첫 글자 같은 유닛 +1인지 +N인지)
 REVIEW_017 마법 78개 직접 검수: OK 46 / FIX 32 / ASK 0, 전체 통과
+REVIEW_018 마법 62개 직접 검수: OK 24 / FIX 38 / ASK 0, 전체 통과
