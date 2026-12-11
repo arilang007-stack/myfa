@@ -1,0 +1,26 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X06614,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,VALUE;TARGET,"value 키 정리, 소각장 삭제는 destroy, 핸드 빈공간 target"
+X06615,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER;MISSING,"value 키 정리, span 깨짐, 실패시 효과 누락"
+X06616,FIX,c1→r1,MISSING,필드 카드 이동 2건과 무소울 증가 누락
+X06617,FIX,c1→r1; c2→r2,VALUE;SPLIT,"+코인/-코인 분리, filter 제거"
+X06618,FIX,c1→r1; c2→r2,TARGET;VALUE;OTHER,"제외 대상 target, span 정리"
+X06620,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,filter가 value에 섞임
+X06621,FIX,c1→r1; c2→r2,VALUE,데미지 value 형식
+X06622,FIX,c1→r1; c2→r2,VALUE;MISSING;COND,"소각장 삭제는 destroy, 적 공체 감소 누락"
+X06623,FIX,c1→r1,MISSING;COND,"적 최저레벨 유닛 공체 감소 누락, filter가 value에 섞임"
+X06624,FIX,c1→r1; c2→r2,VALUE,데미지 value 형식
+X06628,FIX,c1→r1; c2→r2,VALUE;MISSING,"소각장 소환은 move_card, 전체 파괴 누락"
+X06629,FIX,c1→r1; c2→r2,VALUE;MISSING,"소각장 삭제는 destroy, 중독/블라인드 부여 누락"
+X06630,FIX,c1→r1; c2→r2,COND;SPLIT;VALUE,"유소울 종류 조건 누락, 최고/최저 AP 분리"
+X06631,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,"최고레벨 대상, value 키 정리"
+X06632,FIX,c1→r1; c2→r2,VALUE;COND;TARGET,"데미지 value 형식, 유닛1 filter"
+X06633,FIX,c1→r1,MISSING;COND;VALUE,"광폭화 상태 부여 누락, filter가 value에 섞임"
+X06634,FIX,c1→r1; c2→r2,VALUE;COND,targets 키 정리
+X06635,FIX,c1→r1; c2→r2,SPLIT;MISSING;VALUE,"유닛 1,2 분리, 소각장 마법 이동 누락"
+X06636,FIX,c1→r1; c2→r2,SPLIT;TARGET;VALUE,"적 유닛 1,2 분리, 유닛1 target"
+X06637,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND;VALUE,filter/targets가 value에 섞임
+X06638,FIX,c1→r1,MISSING;VALUE,골렘 유소울×무소울 HP 감소 누락
+X06640,FIX,c1→r1; c2→r2,TARGET;VALUE,"핸드 빈공간 target, targets 키"
+X06658,FIX,c1→r1; c2→r2; c3→r3,TARGET;OTHER;VALUE,"슬롯 카드 target 오용, span 깨짐"
+X06681,FIX,c1→r1; c2→r2,MISSING;VALUE;OTHER,"value 형식, 숲소울 시 감소치 증가 누락, span"
+X06683,FIX,c1→r1; c2→r2; c3→r3,OTHER;VALUE,"span 깨짐, 데미지 value 형식"
