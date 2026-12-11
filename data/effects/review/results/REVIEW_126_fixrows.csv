@@ -1,4 +1,4 @@
-effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+﻿effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X07838,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
 X07838,2,경전의수호자C → 경전의수호자B : DP+1,passive,상성유닛=경전의수호자B인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1,while_on_field,medium,재검수 추가
 X07838,3,경전의수호자C → 경전의수호자B : DP+1,passive,상성유닛=경전의수호자B인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=-2,while_on_field,medium,재검수 추가
@@ -84,15 +84,14 @@ X07867,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 �
 X07867,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,∅,self,transform_card,card=마법개구리,instant,high,∅
 X07867,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,∅,self,transform_card,card=지옥행인,instant,high,∅
 X07867,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,∅,self,transform_card,card=순수한영혼,instant,high,∅
-X07870,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,modify_stats,ap=-1,this_attack,medium,연속공격.
-X07870,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=AP×2,this_attack,medium,감소 후 AP의 2배.
-X07870,3,"자신 파괴시, 자신을 파괴한 적 유닛을 제외한 자신 레벨 이상인 적군 필드유닛 전체 AP=0",on_destroy,대상 적 유닛 레벨 ≥ 자신 레벨; 자신을 파괴한 적 제외,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,매력발산. 파괴한 적 유닛은 대상에서 제외.
-X07870,4,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 추가
-X07870,5,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
-X07870,6,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
-X07870,7,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
-X07870,8,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
-X07870,9,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07870,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,감소 후 AP의 2배.
+X07870,2,"자신 파괴시, 자신을 파괴한 적 유닛을 제외한 자신 레벨 이상인 적군 필드유닛 전체 AP=0",on_destroy,대상 적 유닛 레벨 ≥ 자신 레벨; 자신을 파괴한 적 제외,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,매력발산. 파괴한 적 유닛은 대상에서 제외.
+X07870,3,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07870,4,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07870,5,몽키대학생→ 몽키수험생: HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07870,6,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X07870,7,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07870,8,몽키대학생→ 몽키수험생: HP+1,passive,상성카드=몽키수험생,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
 X07877,1,AP1 이상으로 공격시 모든 필드 빈공간만큼 적군 다음 위치부터의 유닛 DP감소,on_attack,AP ≥ 1,∅,all_enemies,modify_stats,dp=-(전체 필드 빈공간 수);filter=다음 위치부터,n_turns:1,medium,재검수 수정
 X07884,1,자신 레벨이 적 보다 높을 경우 해당 레벨 차이만큼 데미지를 감소시킨다,on_defend,자신 레벨 > 공격한 적 유닛 레벨,∅,self,reduce_damage_taken,자신 레벨-적 레벨,this_attack,medium,재검수 수정
 X07887,1,방어시 적군 유닛 코인 수로 적 전투 유닛 제외 적 전체 데미지를 입힌다,on_defend,적 전투 유닛을 제외한 적 필드 유닛,∅,all_enemies,deal_damage,damage=적 전투 유닛의 코인 수,instant,medium,재검수 수정
