@@ -3934,3 +3934,4 @@ REVIEW_013 완료 / ID 64 / OK 35, FIX 27, ASK 2 / 검사: 스크립트 못 돌�
 
 REVIEW_014 완료 / ID 35 / OK 23, FIX 12, ASK 0 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 35/35·중복 없음·판정 5열·clause_map 기재·FIX ID와 수정 파일 ID 일치·수정 줄 40행 12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용 확인) / 불확실: 없음
 REVIEW_015 완료(Claude 직접 검수) / ID 97 / OK 64, FIX 33, ASK 0 / 검사: check_review.py 전체 통과 / 불확실: 마법의 기술 부여 줄에 기술 효과 줄을 같이 둘지(아이템과 방식 다름), 적 필드 마법1 지정(X03226)
+REVIEW_016 완료(Claude 직접 검수) / ID 89 / OK 39, FIX 49, ASK 1 / 검사: check_review.py 전체 통과 / 불확실: X03678 악마의선택(첫 글자 같은 유닛 +1인지 +N인지)

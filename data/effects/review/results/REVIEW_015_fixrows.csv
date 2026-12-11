@@ -37,7 +37,6 @@ X03160,3,2는 행동불능,activated,∅,∅,enemy_field_unit_2,apply_status,sta
 X03162,1,적군1의 공/방/체 를 합해 / 짝수이면 적군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 짝수,∅,enemy_field_unit_1,destroy,count=1,instant,high,재검수 수정
 X03162,2,홀수이면 아군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 홀수,∅,ally_field_unit_1,destroy,count=1,instant,high,재검수 수정
 X03168,1,특수기술을 가진 적군 유닛 / 전체에 혼란기술을 부여,activated,특수기술 보유,∅,all_enemies,grant_skill,skill=혼란공격,n_turns:1,high,기간정리1210:R2/Q3
-X03168,2,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,∅,opponent,swap_stats,ap<->hp,this_attack,high,재검수 수정
 X03170,1,적 유닛1을 HP=1로 핸드에 / 보내고,activated,∅,∅,enemy_field_unit_1,move_card,hp=1;destination=enemy_hand,instant,high,∅
 X03170,2,해당 자리에 퓨리 / 울프 행동불능으로 소환,activated,∅,∅,enemy_field_unit_1,create_card,card=퓨리울프;position=대상 자리;status=행동불능,instant,high,재검수 수정
 X03181,1,아군 적군의 유닛 lv 합이 / 같으면 아군 1과,activated,아군·적군 유닛 레벨 합 동일,∅,ally_field_unit_1,transform_card,card=그림자인간,instant,high,재검수 수정

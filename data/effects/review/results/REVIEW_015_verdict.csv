@@ -77,7 +77,7 @@ X03157,OK,c1→r1,,
 X03159,OK,c1→r1,,
 X03160,FIX,c1→r1; c2→r2,TARGET,"적군 유닛 1,2에게 거는 상태인데 target이 other라 유닛 1, 2 두 줄로 나눔"
 X03162,FIX,c1→r1; c2→r2,COND,"""아군,적군 모두 유닛 1 필요""가 첫 줄에 빠졌고, 합 짝수/홀수 조건이 condition 칸이 아니라 value에만 있음"
-X03168,FIX,c1→r1; c2→r2,TRIGGER,혼란공격 효과는 공격 때 발동하므로 passive가 아니라 on_attack
+X03168,FIX,c1→r1; c2→r2,TRIGGER;OTHER,기술 설명 줄은 passive로 잘못 적혀 있고 마법 규칙(부여 줄만)에 맞춰 제거
 X03170,FIX,c1→r1; c2→r2,TARGET,해당 자리(적 필드 1번)에 소환하는데 target이 other
 X03174,OK,c1→r1; c2→r2,,
 X03177,OK,c1→r1,,

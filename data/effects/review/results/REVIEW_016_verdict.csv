@@ -1,0 +1,90 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X03229,OK,c1→r1; c2→r2,,
+X03231,FIX,c1→r1; c2→r2,TARGET,이동 대상은 아군 필드 유닛인데 target이 핸드(ally_hand_all)로 되어 있음
+X03232,FIX,c1→r1; c2→r2,COND,"""소각장 유닛""인데 유닛 카드 한정 조건이 빠짐"
+X03233,FIX,c1→r1; c2→r2,TARGET;COND,"적 유닛 1,2가 other 한 줄이라 두 줄로 나눔, ""아군 야수"" 조건 누락"
+X03238,FIX,c1→r1; c2→r2,COND,"""야수 능력 유닛""에게만 부여인데 condition이 비어 있어 전체 아군에게 부여됨. 기술 설명 줄은 마법 규칙(부여 줄만)에 맞춰 제거"
+X03240,OK,c1→r1,,
+X03243,FIX,c1→r1; c2→r2,VALUE,킬수 0으로 만들기는 reset_kill_count(다른 카드와 동일)
+X03248,FIX,c1→r1; c2→r2,VALUE,턴 증감은 modify_game_turn / target game(다른 카드와 동일)이어야 함
+X03253,FIX,c1→r1; c2→r2,COND,"""야수 유닛 전체""에게만 부여인데 condition이 비어 있음. 기술 설명 줄은 마법 규칙(부여 줄만)에 맞춰 제거"
+X03254,FIX,c1→r1; c2→r2,VALUE;TARGET,"소울 파괴는 remove_soul, 아군 유닛 1,2가 other 한 줄이라 두 줄로 나눔"
+X03260,FIX,c1→r1; c2→r2; c3→r3; c4→r4,OTHER,"상급강화 상태의 뜻(능력치)을 따로 줄로 적은 r3,r4는 상태 정의라 제거(r2에서 상태 부여)"
+X03261,OK,c1→r1,,
+X03267,FIX,c1→r1; c2→r2,TARGET;VALUE,"적 유닛 1,2가 other 한 줄이라 둘로 나눔, ""고정된다""는 별표 부여(set_symbol)"
+X03273,OK,c1→r1,,
+X03274,FIX,c1→r1; c2→r2,TARGET;COND,"지형 이동인데 target이 own_player, ""대지지형"" 조건이 value에만 있음"
+X03279,FIX,c1→r1; c2→r2,COND,"r2 마법유닛 소멸에 조건이 없어 아군 전체가 소멸됨, r1도 핸드 지형 조건 누락"
+X03281,OK,c1→r1; c2→r2,,
+X03282,FIX,c1→r1; c2→r2,VALUE;COND,"LP 증가는 modify_lp, 소각 대상이 ""유닛""인 조건 누락"
+X03298,FIX,c1→r1,TRIGGER,마법 발동 효과인데 trigger가 other
+X03301,FIX,c1→r1; c2→r2,TARGET,백필드 지형 파괴와 맨 뒤 소환의 target이 other
+X03302,FIX,c1→r1,TARGET,아군 핸드 유닛 1과 적 필드 유닛 1이 other 한 줄이라 두 줄로 나눔
+X03304,FIX,c1→r1; c2→r2,TARGET,맨 뒤 소환인데 target이 other
+X03306,OK,c1→r1,,
+X03308,FIX,c1→r1; c2→r2,COND,"""마법 유닛1""인데 마법능력 조건 누락"
+X03310,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT,"버섯숲 생성 target이 other, r2는 조건만 있는 줄(효과 아님)이라 제거(조건은 r3에 있음)"
+X03311,FIX,c1→r1; c2→r2,OTHER,서먼빅버드 기술 설명 줄은 마법 규칙(부여 줄만)에 맞춰 제거
+X03313,FIX,c1→r1; c2→r2,OTHER,광분공격 기술 설명 줄은 마법 규칙(부여 줄만)에 맞춰 제거
+X03316,OK,c1→r1,,
+X03321,FIX,c1→r1; c2→r2,TARGET,"적군 유닛 1,2,3이 other 한 줄이라 세 줄로 나눔"
+X03331,FIX,c1→r1; c2→r2; c3→r3,COND;TARGET,"야수/비야수 구분 조건이 value에만 있어 모든 적에게 -4가 됨, 핸드 빈칸 생성은 ally_empty_slot"
+X03334,FIX,c1→r1; c2→r2,TARGET,아군 핸드 지형 1장 이동인데 target이 other
+X03335,FIX,c1→r1,VALUE,아이템을 장착시키는 동작이라 equip_card(equip_rule은 장착 규칙용)
+X03338,FIX,c1→r1; c2→r2,TARGET;COND,"아군 백필드 지형 파괴 target이 other, 대지속성 지형 조건이 value에만 있음"
+X03339,OK,c1→r1,,
+X03341,OK,c1→r1,,
+X03342,OK,c1→r1,,
+X03344,OK,c1→r1; c2→r2,,
+X03346,FIX,c1→r1; c2→r2,VALUE,LP 감소는 modify_lp
+X03347,FIX,c1→r1; c2→r2,TARGET,필드 유닛 전체를 핸드로 옮기는 줄의 target이 핸드(ally_hand_all)로 되어 있음
+X03348,FIX,c1→r1; c2→r2,VALUE,LP 감소는 modify_lp
+X03349,FIX,c1→r1; c2→r2,TARGET;COND,"맨 뒤 소환 target이 other, 빛속성 카드 조건이 value에만 있음"
+X03352,FIX,c1→r1; c2→r2,TARGET;SPLIT,데스핸드(대상 앞)와 데스푸(맨 뒤) 두 소환이 other 한 줄이라 두 줄로 나눔
+X03379,FIX,c1→r1; c2→r2,TARGET,slot_card는 인첸트 슬롯용이라 마법에서는 적 필드 마법1(enemy_field_unit_1)로 수정(X03338과 동일)
+X03393,FIX,c1→r1,COND,"""아이템 장착 유닛"" 조건 누락"
+X03400,FIX,c1→r1; c2→r2,COND,"""적군 무덤 유닛""인데 유닛 카드 조건 누락"
+X03416,OK,c1→r1; c2→r2,,
+X03418,FIX,c1→r1,TARGET,"적군 맨 앞, 맨 뒤 유닛이 other 한 줄이라 두 줄로 나눔"
+X03426,FIX,c1→r1; c2→r2,COND,짝수 조건이 value에만 있어 모든 적이 AP를 잃음
+X03429,FIX,c1→r1,TARGET;COND,"맨 뒤 소환 target이 핸드, 제외 등급·랭크 조건 누락"
+X03441,OK,c1→r1; c2→r2,,
+X03449,OK,c1→r1,,
+X03450,OK,c1→r1,,
+X03464,OK,c1→r1; c2→r2,,
+X03484,OK,c1→r1; c2→r2,,
+X03487,FIX,c1→r1; c2→r2,TARGET,"적 필드 앞쪽 1,2에게인데 all_enemies로 되어 있어 유닛 1, 2 두 줄로 나눔"
+X03516,FIX,c1→r1,TARGET,"원문 ""아군 필드 이름 수가 6자인 유닛1,2,3"": 유닛 1,2,3에게만 적용인데 all_allies로 되어 있어 세 줄로 나눔"
+X03537,OK,c1→r1; c2→r2,,
+X03551,FIX,c1→r1; c2→r2,TARGET,slot_card는 인첸트 슬롯용이라 적 필드 마법1(enemy_field_unit_1)로 수정
+X03557,OK,c1→r1; c2→r2,,
+X03575,OK,c1→r1,,
+X03579,OK,c1→r1,,
+X03607,OK,c1→r1,,
+X03615,OK,c1→r1; c2→r2,,
+X03622,FIX,c1→r1; c2→r2; c3→r3,TARGET,아군·적군 남은 무소울이 other 한 줄이라 두 줄로 나눔
+X03635,OK,c1→r1; c2→r2,,
+X03644,FIX,c1→r1,TARGET,"""유닛 1,2""인데 all_allies라 유닛 1, 2 두 줄로 나눔"
+X03650,OK,c1→r1,,
+X03678,ASK,c1→r1,,"""첫 글자가 같은 유닛수만큼 … 각각 AP DP HP 1씩 증가""가 같은 첫 글자 유닛 각각에 +1인지, 같은 글자 유닛 수(N)만큼 +N인지 원문만으로 확정할 수 없음"
+X03694,OK,c1→r1,,
+X03709,FIX,c1→r1; c2→r2,TARGET;SPLIT,아군·적군 양쪽이 other 한 줄이라 아군/적군으로 나눔
+X03710,OK,c1→r1; c2→r2,,
+X03748,OK,c1→r1,,
+X03755,FIX,c1→r1,TARGET,"""아군 필드 맨뒤에 복사""인데 target이 own_player"
+X03768,FIX,c1→r1,TARGET,"""적 핸드와 필드 유닛 전체""가 other 한 줄이라 필드(all_enemies)/핸드(enemy_hand_all) 두 줄로 나눔"
+X03770,FIX,c1→r1; c2→r2,TARGET,다음 위치 생성인데 target이 own_player
+X03771,OK,c1→r1,,
+X03773,OK,c1→r1,,
+X03774,FIX,c1→r1,TARGET,"""적 핸드와 필드 유닛 전체""가 other 한 줄이라 필드/핸드 두 줄로 나눔"
+X03777,OK,c1→r1,,
+X03783,OK,c1→r1,,
+X03786,OK,c1→r1,,
+X03793,OK,c1→r1; c2→r2,,
+X03794,OK,c1→r1; c2→r2,,
+X03799,FIX,c1→r1,TARGET,다음 위치 소환인데 target이 own_player
+X03818,OK,c1→r1,,
+X03825,OK,c1→r1,,
+X03830,OK,c1→r1,,
+X03839,OK,c1→r1; c2→r2,,
+X03842,FIX,c1→r1; c2→r2; c3→r3,TARGET,"적군 1,2가 other 한 줄이라 유닛 1, 유닛 2 각각 줄로 나눔(상태 3개×2)"
