@@ -1,0 +1,64 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01792,1,+2 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,∅
+X01792,2,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01792,3,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,∅
+X01792,4,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,medium,재검수 수정
+X01798,1,+1 / =0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,∅
+X01798,2,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X01798,3,매직인크리스부여,passive,∅,∅,equipped_unit,grant_skill,skill=매직인크리스,while_equipped,high,∅
+X01798,4,상대 핸드 마법의 소환소울을 1 무소울 증가시킨다,on_kill,적 1 파괴; 상대 핸드의 마법,∅,enemy_hand_all,modify_level,no_soul=+1;scope=마법,hand_then_1turn,medium,재검수 수정
+X01809,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X01809,2,+2,passive,∅,∅,equipped_unit,modify_stats,hp=+2,while_equipped,high,∅
+X01809,3,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01809,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,∅
+X01809,5,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,공격시 HP 감소,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,medium,재검수 수정
+X01812,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X01812,2,중급중독공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=중급중독공격,while_equipped,high,∅
+X01812,3,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급중독상태(HP-3) 부여",on_attack,AP ≥ 1; 상대가 장비 또는 야수,∅,opponent,apply_status,status=중급중독;hp=-3,n_turns:3,medium,중급중독상태의 HP-3 효과
+X01812,4,DP+1,passive,"상성카드=다크템플러, 다크뮤턴트",∅,equipped_unit,modify_stats,dp=+1,while_equipped,high,∅
+X01812,5,"상성카드 : 다크템플러, 다크뮤턴트",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01812,6,"하향,고정기호 영구",on_equip,클레제스츄악 소속 유닛 장착,∅,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,∅
+X01812,7,클랜상태 3턴 부여,on_equip,클레제스츄악 소속 유닛 장착,∅,equipped_unit,apply_status,status=클랜,n_turns:3,medium,재검수 수정
+X01814,1,0 / +1 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,∅
+X01814,2,소울트렌스기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=소울트렌스,while_equipped,high,∅
+X01814,3,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,재검수 수정
+X01814,4,DP+1,passive,"상성카드=얼음거인, 아이스와쳐, 아이스엑서",∅,equipped_unit,modify_stats,dp=+1,while_equipped,high,∅
+X01814,5,"상성카드 : 얼음거인, 아이스와쳐, 아이스엑서",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01815,1,0 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,∅
+X01815,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X01815,3,체력복제기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=체력복제,while_equipped,high,∅
+X01815,4,AP1 이상으로 공격시 상대의 HP 수치로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=상대 HP,this_attack,medium,재검수 수정
+X01815,5,HP+1,passive,"상성카드=만드라로즈, 팬더, 혼머슈룸맨",∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
+X01815,6,"상성카드 : 만드라로즈, 팬더, 혼머슈룸맨",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01817,1,0 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,∅
+X01817,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X01817,3,분기공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=분기공격,while_equipped,high,∅
+X01817,4,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면 AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,∅
+X01817,5,DP+1,passive,"상성카드=비네, 분양, 타란튤레이디",∅,equipped_unit,modify_stats,dp=+1,while_equipped,high,∅
+X01817,6,+10%,passive,"상성카드=비네, 분양, 타란튤레이디",∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성 조건부 코인확률 +10%
+X01817,7,"상성카드 : 비네, 분양, 타란튤레이디",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01817,8,"하향,고정기호를 영구제거",on_equip,샌드 소속 유닛 장착,∅,equipped_unit,remove_symbol,"symbol=하향,고정",permanent,high,∅
+X01817,9,클랜상태 3턴 부여,on_equip,샌드 소속 유닛 장착,∅,equipped_unit,apply_status,status=클랜,n_turns:3,medium,재검수 수정
+X01818,1,0 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,∅
+X01818,2,타임어택기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=타임어택,while_equipped,high,∅
+X01818,3,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,재검수 수정
+X01818,4,DP+1,passive,"상성카드=신전의치료사, 스플래터, 홀리자르",∅,equipped_unit,modify_stats,dp=+1,while_equipped,high,∅
+X01818,5,"상성카드 : 신전의치료사, 스플래터, 홀리자르",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01836,1,0 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,∅
+X01836,2,조롱공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=조롱공격,while_equipped,high,∅
+X01836,3,"AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다",on_attack,AP ≥ 1,∅,opponent,set_stats,hp=1,n_turns:1,high,∅
+X01836,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1; 조롱공격으로 HP 감소,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,medium,재검수 수정
+X01850,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X01850,2,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,high,∅
+X01850,3,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X01850,4,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X01850,5,"오버로드렌더N _ AP+1, HP+2",passive,파이어캔들 장착; 상성효과 대상=오버로드렌더N,∅,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,"상성카드 목록(하피N, 파이어캔들)과 효과 대상(오버로드렌더N) 표기가 서로 달라 확인 필요"
+X01850,6,"상성카드 : 하피N, 파이어캔들",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01879,1,0 / +2 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,high,∅
+X01879,2,기선제압능력부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,∅
+X01879,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X01884,1,0 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,∅
+X01884,2,강한공포기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=강한공포,while_equipped,high,∅
+X01884,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+2,this_attack,medium,재검수 수정
+X01884,4,"AP+4, HP+1",passive,상성카드=워락커맨더N; 데슬 장착,∅,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,∅
+X01884,5,상성카드 : 워락커맨더N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
