@@ -196,3 +196,6 @@ X02792,2,"적군 유닛 1의 AP, DP-1",on_soul_cost,,,enemy_field_unit_1,modify_
 2. `data/effects/PROGRESS.md` 맨 아래에 한 줄 추가: `REVIEW_NNN 완료 / ID n / OK a, FIX b, ASK c / 검사: (스크립트 실행 여부) / 불확실: X0…`
 3. 사용자에게는 주문서에 적힌 **한 줄 보고만** 한다. 질문이 있으면 그 아래에 질문 목록으로 따로 쓴다(공통 문제는 한 번만).
 4. **여기서 멈춘다.** 다음 주문서는 사용자가 지시할 때만 시작한다.
+
+## 합칠 때 할 일 (12-11 사용자 확인)
+- 주문서에 들어가지 않은 아이템의 코인확률 줄은 `review/merge_todo_coin_rate.csv`에 적힌 줄만 target `own_player` → `equipped_unit`으로 자동 변경한다(사람이 읽는 검수는 하지 않는다). 변경한 줄 목록은 합친 뒤 따로 파일로 남긴다.
