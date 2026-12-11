@@ -3932,4 +3932,4 @@ REVIEW_011 완료 / ID 21 / OK 7, FIX 14, ASK 0 / 검사: 스크립트 못 돌�
 REVIEW_012 완료 / ID 66 / OK 62, FIX 4, ASK 0 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 66/66·판정 중복 없음·5열·OK/FIX 값·FIX ID 4개와 수정 파일 ID 일치·수정 줄 16행 12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용·source_span 동일 ID 원문 포함 확인) / 불확실: 없음
 REVIEW_013 완료 / ID 64 / OK 35, FIX 27, ASK 2 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 64/64·중복 없음·판정 5열·clause_map 기재·FIX ID 27개와 수정 파일 ID 일치·수정 줄 132행 12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용·source_span 동일 ID 원문 포함 확인) / 불확실: X01772 기술간파공격부여/기술간파 기술명 불일치, X01872 순환능력부여/순화능력 기술명 불일치
 
-REVIEW_014 완료 / ID 35 / OK 23, FIX 12, ASK 0 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 35/35·중복 없음·판정 5열·clause_map 기재·FIX ID와 수정 파일 ID 일치·수정 줄 12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용 확인) / 불확실: 없음
+REVIEW_014 완료 / ID 35 / OK 23, FIX 12, ASK 0 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 35/35·중복 없음·판정 5열·clause_map 기재·FIX ID와 수정 파일 ID 일치·수정 줄 40행 12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용 확인) / 불확실: 없음
