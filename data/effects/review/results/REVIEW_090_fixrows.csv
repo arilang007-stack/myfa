@@ -7,7 +7,7 @@ X05946,5,"아군 소각장의 ""천상의실잣기,책찾기,헤븐더스트"" �
 X05946,6,"아군핸드 슬롯1에 ""테일더스트"" 원본 상태로 재생성.",activated,앞 효과 후,∅,ally_hand_card_one,create_card,테일더스트 원본 상태,instant,medium,∅
 X05947,1,아군 필드 유닛1,activated,아군 백필드 지형1 속성에 따라,∅,ally_field_unit_1,grant_skill,skill=봉인의방패 또는 봉인의갑옷;filter=아군 백필드 지형 속성별 선택,permanent,medium,재검수 수정
 X05947,2,아군 필드 유닛,activated,아군 백필드 지형1 속성에 따라,∅,ally_field_unit_2,grant_skill,skill=봉인의방패 또는 봉인의갑옷;filter=아군 백필드 지형 속성별 선택,permanent,medium,재검수 수정
-X05947,3,해당 유닛의 AP/HP를 영구히 2 증가,activated,마법 대상이 용인 또는 용의 주술사이면,∅,self,modify_stats,"hp=+2;filter=AP+2,",permanent,high,재검수 수정
+X05947,3,해당 유닛의 AP/HP를 영구히 2 증가,activated,마법 대상이 용인 또는 용의 주술사이면,∅,self,modify_stats,ap=+2;hp=+2,permanent,high,재검수 수정
 X05948,1,아군 필드 유닛1의 종족을 라이칸스롭으로 영구히 변경,activated,∅,∅,ally_field_unit_1,change_race,라이칸스롭,permanent,high,∅
 X05948,2,아군 필드 라이칸스롭 종족 유닛 전체에게 광폭화 상태를 3턴간 부여,activated,아군 필드 라이칸스롭 종족 유닛,∅,all_allies,apply_status,status=광폭화,n_turns:3,high,재검수 수정
 X05948,3,아군 핸드 라이칸스롭 종족 마법1의 발동시점을 공방턴으로 변경,activated,발동후; 아군 핸드 라이칸스롭 종족 마법1,∅,ally_hand_card_one,modify_game_turn,발동시점=공방턴,instant,medium,마법 발동 후속효과
@@ -23,7 +23,7 @@ X05951,3,"아군 소각장에 위치한 / ""치명독분사"" 또는 ""스네이
 X05951,4,HP 영구 3 증가,activated,발동시; 소각장 카드 2장 삭제 효과 조건 충족,∅,all_allies,modify_stats,hp=+3,permanent,medium,재검수 수정
 X05952,1,"아군 백필드 금속지형수 1/3(내림 / )만큼 ""반란농민""을",activated,∅,∅,next_ally_field_unit,create_card,반란농민 수=아군 백필드 금속지형 수÷3 내림,instant,medium,다음 위치
 X05952,2,적 유닛 전체 AP/HP를 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(소환된 유닛 수-1);hp=-(소환된 유닛 수-1),n_turns:1,medium,재검수 수정
-X05952,3,소환되는 유닛의 AP/HP를 영구히 1 증가,activated,아군 소각장에 치열한백병전이 2장 이상이면,∅,next_ally_field_unit,modify_stats,"hp=+1;filter=AP+1,",permanent,medium,재검수 수정
+X05952,3,소환되는 유닛의 AP/HP를 영구히 1 증가,activated,아군 소각장에 치열한백병전이 2장 이상이면,∅,next_ally_field_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
 X05953,1,아군 필드 자이언트 종족 유닛 전 / 체에게 부여된 ▼,activated,아군 필드 자이언트 종족 유닛,∅,all_allies,remove_symbol,"▼, ★",instant,high,∅
 X05953,2,아군 필드 자이언트 종족 유닛 전체에게 중급연합 상태를 3턴간 부여,activated,아군 필드 자이언트 종족 유닛,∅,all_allies,apply_status,status=중급연합,n_turns:3,high,재검수 수정
 X05953,3,해당 유닛을 아군 필드 맨 뒤 행동불능으로 이동,activated,발동후 아군 핸드나 소각장에 테미란 존재시,∅,last_ally_field_unit,move_card,[테미란] 유닛을 아군 필드 맨 뒤; 행동불능,instant,medium,이동 대상과 위치
@@ -84,7 +84,7 @@ X05965,3,적 필드 유닛1부터 2까지 아군 필드 독 종족 유닛 전체
 X05965,4,단계별 데미지를,activated,∅,∅,enemy_field_unit_2,deal_damage,damage=아군 독 종족 유닛 전체 AP 합;order=AP→DP→HP,instant,medium,재검수 수정
 X05966,1,"아군 다음위치에 마법레벨만큼 자 / 폭공격인 ""타임키퍼"" 소환후",activated,∅,∅,next_ally_field_unit,create_card,타임키퍼 수=마법 레벨; 자폭공격,instant,medium,다음 위치
 X05966,2,아군 핸드슬롯1을 1 / 레벨 증가한,activated,금속 순속성 조건 충족 및 남은 무소울≥2 및 마법 레벨<3,∅,slot_card,transform_card,핸드 슬롯1 메카제작; 레벨+1,instant,medium,발동 조건 분기
-X05966,3,"소속이면 소환되는 / ""타임키퍼""의 공체2,방1 영구증가",activated,아군 핸드/필드 유닛이 모두 블라토브 소속이면,∅,next_ally_field_unit,modify_stats,"dp=+1;filter=AP+2, HP+2,",permanent,medium,재검수 수정
+X05966,3,"소속이면 소환되는 / ""타임키퍼""의 공체2,방1 영구증가",activated,아군 핸드/필드 유닛이 모두 블라토브 소속이면,∅,next_ally_field_unit,modify_stats,ap=+2;dp=+1;hp=+2,permanent,medium,재검수 수정
 X05967,1,"아군 필드 놀 종족 유닛 1,2에게 / 스피시즈 상태를",activated,아군 필드 놀 유닛 1 이상,∅,ally_field_unit_1,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
 X05967,2,상태를 3,activated,아군 필드 놀 유닛 1 이상,∅,ally_field_unit_2,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
 X05967,3,2에게 / 스피시즈 상태를 3턴간 부여한후 / 적 필드 특수기술 보유,activated,아군 필드 놀 유닛 1 이상; 적 특수기술 보유 유닛,∅,enemy_field_unit_1,apply_status,status=추락,n_turns:3,medium,재검수 수정

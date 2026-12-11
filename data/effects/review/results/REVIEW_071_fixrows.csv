@@ -46,7 +46,7 @@ X04813,1,적 필드 유닛 중 아이템 착용 유,activated,∅,∅,equipped_u
 X04813,2,괴된 아이템의 레벨 합만큼 아군,activated,∅,∅,own_player,generate_soul,type=금속소울;count=+(파괴 아이템 레벨 합);when=next_turn,instant,medium,재검수 수정
 X04814,1,아군 핸드 금속 유닛 카드 수만큼,activated,∅,∅,all_allies,modify_stats,hp=+(아군 핸드 금속 유닛 카드 수),n_turns:1,medium,재검수 수정
 X04814,2,필드 유닛 1부터 강철화 부여,activated,∅,∅,ally_field_unit_1,apply_status,status=강철화;count=아군 핸드 금속 아이템 수,n_turns:1,medium,재검수 수정
-X04814,3,"AP2 이상으로 공격시 자신의 AP-2, DP/HP+1",on_attack,AP 2 이상,∅,self,modify_stats,"hp=+1;filter=AP-2, DP+1,",this_attack,medium,재검수 수정
+X04814,3,"AP2 이상으로 공격시 자신의 AP-2, DP/HP+1",on_attack,AP 2 이상,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,medium,재검수 수정
 X04815,1,만큼의 적 필드 유닛에게 아군 핸,activated,∅,∅,all_enemies,deal_damage,damage=아군 핸드 카드 수;type=physical;count=거대암석지대 이름 글자 수,instant,medium,재검수 수정
 X04815,2,필드 거대암석지대 1을 바위지대,activated,∅,∅,ally_backfield_terrain,transform_card,바위지대,instant,medium,지형 교체
 X04817,1,적 백필드 빈공간 1에 사막의유적,activated,∅,∅,enemy_backfield_terrain,create_card,사막의유적,instant,medium,적 백필드 빈 공간

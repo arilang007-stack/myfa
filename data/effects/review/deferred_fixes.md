@@ -9,3 +9,5 @@
 - (076 중 발견) OK 처리된 ID 중 operation=modify_hero_point 이면서 값/원문이 "다음 턴 생성 소울 증가·감소"인 행 → merge 시 generate_soul(type=무소울;count=±(X);when=next_turn)로 정규화. 062~075 구간 OK ID도 병합 전 한 번 전수 스캔할 것.
 - 지형 생성 소울 변경 행: operation=other, value=soul_production=±N;max=9 로 통일(079부터). 병합 시 이전 구간(operation modify_stats/other 혼용, 값 prose)도 같은 형식으로 정규화.
 - (12-11 저녁) 062~067 구간은 값 표기가 초기 형식(hp=…, earth_soul=…, amount=…;stats=… 등)으로 남음. 병합 전에 068~ 형식(damage=…;order=…, type=…소울;count=…;when=…)으로 일괄 정규화 + 잔여 수작업. 스캔 도구: /tmp/okscan.py, /tmp/allscan.py(없어지면 같은 규칙으로 재작성: stat 키 없음/instant stat/status= 없음/skill= 없음/damage= 없음/type= 없는 소울 행).
+- (094) 아이템 설명의 "+5%" "-5%"는 코인률(coin_rate)로 해석해 기록함 (예: X06101 r3, X06112 r7). 사용자 확인 필요(▲▼ 질문과 함께).
+- (094) "AP+1, HP+1" 쉼표 표기가 `hp=+1;filter=AP+1,`로 잘못 변환되던 gen2 버그를 발견해 069~094 결과파일 53행을 일괄 정정함(ap=..;dp=..;hp=.. 형태).

@@ -44,7 +44,7 @@ X05992,2,"적 필드 유닛 / 1,2,3의 AP/DP를 *",activated,아군 핸드/필�
 X05992,3,*0으로,activated,동일 조건,∅,enemy_field_unit_2,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
 X05992,4,*0으로 변경,activated,동일 조건,∅,enemy_field_unit_3,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
 X05993,1,"암흑속성일때, 적 필드의 / 스페셜,시크릿,에픽 등급 카드 중",activated,아군 백필드 생성 유소울이 모두 암흑속성,∅,slot_card,destroy,등급 스페셜/시크릿/에픽의 적 필드 마법 1,instant,medium,등급 및 카드 종류 선택
-X05993,2,중 / 1이,activated,아군 백필드 생성 유소울이 모두 암흑속성; 해당 등급 카드가 유닛이면,∅,enemy_field_unit_1,modify_stats,"hp=-4;filter=AP-4,",n_turns:1,medium,재검수 수정
+X05993,2,중 / 1이,activated,아군 백필드 생성 유소울이 모두 암흑속성; 해당 등급 카드가 유닛이면,∅,enemy_field_unit_1,modify_stats,ap=-4;hp=-4,n_turns:1,medium,재검수 수정
 X05995,1,적 필드 유닛1부터 방체 단계별 데미지,activated,아군 백필드 생성 유소울이 모두 물속성,∅,all_enemies,deal_damage,damage=안개의공허함 레벨+아군·적군 필드 빈공간 수;order=DP→HP,instant,medium,재검수 수정
 X05995,2,"0이면 / 아군 필드 맨뒤에 ""안개의공허함"" / 을 3레벨 행동불능으로 재생성",activated,발동후 적 남은 무소울=0; 마법 레벨=4,∅,last_ally_field_unit,create_card,안개의공허함 1; 레벨3; 행동불능,instant,medium,재생성 조건
 X05998,1,"아군 필드의 특수기술 보유 유닛 전체에게 AP+2, DP+1",activated,특수기술 보유 유닛,∅,all_allies,modify_stats,ap=+2;dp=+1,n_turns:1,high,재검수 수정
@@ -81,7 +81,7 @@ X06006,4,중급 광폭화 상태를 4턴간 부여,activated,아군 야수 유�
 X06006,5,킬+1,activated,아군 필드 야수 유닛 레벨이 테이머 또는 드루이드 유닛1 레벨 초과,∅,ally_field_unit_1,other,kill+1,instant,low,킬 수 증가 전용 operation 없음
 X06006,6,1 후 중,activated,아군 필드 야수 유닛 레벨이 테이머 또는 드루이드 유닛1 레벨 이하,∅,ally_field_unit_1,other,kill+1,instant,low,킬 수 증가 전용 operation 없음
 X06007,1,"우 적 핸드카드 전체를 NCS소울 / 로 변경된 ""카투카""으로 교체",activated,적 필드 마법1 레벨 홀짝이 아군 필드 캣 종족 유닛 수 홀짝과 다름; 아군 캣 유닛 1 이상,∅,other,transform_card,적 핸드 전체→NCS소울 카투카,instant,medium,적 핸드 전체 변환; 전용 target 허용값 없음
-X06007,2,아군 필드 캣 종족 유닛1의 AP/DP/HP를 영구히 1 증가,activated,주효과 실패시,∅,ally_field_unit_1,modify_stats,"hp=+1;filter=AP+1, DP+1,",permanent,high,재검수 수정
+X06007,2,아군 필드 캣 종족 유닛1의 AP/DP/HP를 영구히 1 증가,activated,주효과 실패시,∅,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,permanent,high,재검수 수정
 X06008,1,적 필드 유닛에게 아래 조건에 해당하는 수 합만큼 각각 AP/HP를 감소,activated,아군 핸드 또는 필드 휴먼 종족 유닛 1 이상,∅,all_enemies,modify_stats,ap=-(특수기술·섀도우·3차이상강화·상태·A랭크이상·상향기호·프리/커먼/언커먼 외 등급 조건 충족 수);hp=-(특수기술·섀도우·3차이상강화·상태·A랭크이상·상향기호·프리/커먼/언커먼 외 등급 조건 충족 수);count=아군 핸드/필드 휴먼 종족 유닛 수,n_turns:1,medium,재검수 수정
 X06009,1,드 아이템 미장착 유닛1과 아이템 / 장착 유닛1을 각각 스퀘어맨으로 / 교체,activated,아군 핸드/필드에 이름에 스퀘어 포함 유닛 존재,∅,enemy_field_unit_1,transform_card,스퀘어맨,instant,high,∅
 X06009,2,교체. 교체전,activated,아군 핸드/필드에 이름에 스퀘어 포함 유닛 존재,∅,enemy_field_unit_2,transform_card,스퀘어맨,instant,high,∅
@@ -94,7 +94,7 @@ X06011,1,"아군 필드 골렘 종족 유닛 1에게 / ""골렘의심장""을 �
 X06011,2,중급에베스 상태를 2턴간 부여,activated,골렘의심장이 이미 장착되어 있으면,∅,ally_field_unit_1,apply_status,status=중급에베스,n_turns:2,high,재검수 수정
 X06011,3,"부여. / ※ 발동시 아군 소각장에 위치한 / ""유적지의석상"" 1장 삭제",activated,발동시,∅,ally_discard_pile,destroy,유적지의석상 1,instant,high,∅
 X06011,4,상태부여 턴수를 1 증가,activated,아군 소각장 유적지의석상 1장 삭제 시,∅,ally_field_unit_1,modify_enchant_duration,중급에베스 상태 지속턴+1,instant,medium,후속효과 대상·턴수
-X06011,5,골렘의심장 : 0 / 0 / +3,activated,아군 필드 골렘 종족 유닛1,∅,equipped_unit,modify_stats,"hp=+3;filter=AP=0, DP=0,",while_equipped,high,재검수 수정
+X06011,5,골렘의심장 : 0 / 0 / +3,activated,아군 필드 골렘 종족 유닛1,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,재검수 수정
 X06011,6,아이템 장착 대상,activated,아군 소각장 유적지의석상 1장 삭제,∅,ally_field_unit_1,other,아이템 장착 대상 수+1,instant,low,대상 수 증가 operation 부재
 X06012,1,적 필드 유닛 전체 AP를 아군 핸 / 드 / 필드에 위치한,activated,아군 핸드 또는 필드 휴먼 종족 유닛 1 이상,∅,all_enemies,modify_stats,ap=-(아군 핸드/필드 휴먼 종족 유닛 속성 종류 수+1),n_turns:1,medium,재검수 수정
 X06012,2,+1만큼 감소 후 / 적 필드 유닛 전체에게,activated,아군 핸드 또는 필드 휴먼 종족 유닛 1 이상,∅,all_enemies,deal_damage,damage=아군 핸드/필드 휴먼 종족 유닛 레벨 종류 수;order=DP→HP,instant,medium,재검수 수정
