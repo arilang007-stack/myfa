@@ -1,0 +1,67 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02936,1,적군 야수능력 유니트의 / AP와,activated,야수능력,∅,all_enemies,modify_stats,ap=-2,n_turns:1,high,∅
+X02936,2,HP를 2 감소시킨다.,activated,야수능력,∅,all_enemies,deal_damage,hp=2,instant,high,재검수 추가
+X02960,1,소각장 아래에서부터 유닛 / 3장을 핸드로 소환한다.,activated,아군 핸드 빈 공간; 최대 3장; 유닛 카드,∅,ally_discard_pile,move_card,"to=ally_hand;count=min(3,핸드 빈 공간 수);order=소각장 아래부터",instant,high,재검수 수정
+X02993,1,"아군 ""넝쿨숲"" 1 파괴 후",activated,∅,∅,ally_backfield_terrain,destroy,card=넝쿨숲;count=1,instant,high,∅
+X02993,2,"상대지형수 /3 (올림) 만큼 / ""빈"" 1개 다음 위치 소환",activated,ceil(상대 지형 수/3),∅,next_ally_field_unit,create_card,card=빈;count=ceil(상대 지형 수/3);position=next_location,instant,high,재검수 수정
+X02996,1,아군핸드 빈공간에 진흙 / 거인상 카드를 소환한다.,activated,아군 핸드 빈 공간,∅,ally_empty_slot,create_card,card=진흙거인상;count=모든 빈 핸드 공간,instant,high,재검수 수정
+X03002,1,상대 필드 빈공간이 3칸 이 / 상이면 상대 필드에 산불 / 카드를 1장 소환한다.,activated,상대 필드 빈 공간 ≥ 3,∅,enemy_empty_slot,create_card,card=산불;count=1,instant,high,재검수 수정
+X03023,1,농민을 다음 위치에 소환,activated,아군 금속지형 수,∅,next_ally_field_unit,create_card,card=농민;count=아군 금속지형 수;position=next_location,instant,high,재검수 수정
+X03023,2,금속지형을 메마른대지로 / 변화시킨다.,activated,아군 금속지형,∅,ally_backfield_terrain,transform_card,from=금속지형;to=메마른대지,instant,high,교체된 지형 카드는 소각장 이동; 기간정리1210:R1
+X03024,1,아군유닛 아이템 모두 파괴.,activated,∅,∅,all_allies,destroy,target=equipped_items;count=all,instant,high,파괴된 아이템 수를 다음 효과에 사용
+X03024,2,파괴된 아이템 수만큼 다음 / 위치에 아이언골렘 소환.,activated,파괴된 아이템 수,∅,next_ally_field_unit,create_card,card=아이언골렘;count=파괴된 아이템 수;position=next_location,instant,high,재검수 수정
+X03025,1,아군 필드 빈공간당 3장의 / 아군 소각장 카드를 삭제한 / 후,activated,아군 필드 빈 공간 수×3장,∅,ally_discard_pile,discard_card,count=아군 필드 빈 공간 수×3;from=아군 소각장,instant,high,소각장 카드가 부족하면 소환하지 않음
+X03025,2,아군 필드 빈공간 수만 / 큼 무소울을 가지는 스컬기 / 마병을 다음 위치에 소환.,activated,아군 필드 빈 공간 수; 소각장 카드가 충분함,∅,next_ally_field_unit,create_card,card=스컬기마병;count=아군 필드 빈 공간 수;무소울=빈 공간 수;position=next_location,instant,high,재검수 수정
+X03030,1,아군마법 모두 소멸.,activated,∅,∅,all_allies,destroy,type=마법;count=all,instant,high,소멸은 해당 카드 소각장 이동
+X03030,2,"Lv1,2 / 마법소멸시 지니1,",activated,파괴된 아군 마법 레벨 1 또는 2,∅,last_ally_field_unit,create_card,card=지니1;count=파괴된 레벨 1·2 마법 수;position=맨 뒤,instant,high,재검수 수정
+X03030,3,Lv3이상 / 마법은 지니2 맨 뒤에소환,activated,파괴된 아군 마법 레벨 ≥ 3,∅,last_ally_field_unit,create_card,card=지니2;count=파괴된 레벨 3 이상 마법 수;position=맨 뒤,instant,high,재검수 수정
+X03040,1,"소각장 맨 위의 유닛 1을 아 / 군 필드 맨 뒤에 소환하고,",activated,아군 소각장 맨 위 카드가 유닛,∅,last_ally_field_unit,move_card,from=아군 소각장 맨 위;destination=아군 필드 맨 뒤;count=1,instant,high,재검수 수정
+X03040,2,소환 유닛이 빛 속성이면 / 소환 유닛의 AP/HP 2 증가.,activated,앞 행에서 소환한 유닛이 빛 속성,∅,other,modify_stats,ap=+2;hp=+2,n_turns:1,high,소환된 유닛 자체에 AP/HP +2; 대상은 새로 소환된 유닛; 기간정리1210:R2/Q3
+X03054,1,붙어 있는 아군 유닛 둘이 / 동일 유닛이면 동일 유닛 / 하나를 맨 뒤에 소환한다.,activated,인접한 아군 유닛 2장이 동일 유닛,∅,last_ally_field_unit,create_card,card=두번째 위치 유닛 복사본;count=1;position=맨 뒤,instant,high,재검수 수정
+X03059,1,"아군 핸드 지형수만큼 다 / 음 위치에 ""머드크립터""를 / 소환 후",activated,아군 핸드 지형 수,∅,next_ally_field_unit,create_card,card=머드크립터;count=아군 핸드 지형 수;position=next_location,instant,high,재검수 수정
+X03059,2,핸드 지형 1 파괴.,activated,∅,∅,ally_hand_card_one,discard_card,count=1;type=지형,instant,high,핸드 지형 카드 1장 소각
+X03080,1,아이템을 착용한 아군 유니 / 트 1 행동불능 후,activated,아이템 착용,∅,ally_field_unit_1,apply_status,status=행동불능,instant,high,∅
+X03080,2,리빙소드 / 2장을 맨 뒤에 소환한다.,activated,앞 행 조건 충족,∅,last_ally_field_unit,create_card,card=리빙소드;count=2;position=맨 뒤;action=가능,instant,high,재검수 수정
+X03082,1,적군 장비가 1장 이상이면,activated,적군 장비 유닛 ≥1,∅,last_ally_field_unit,create_card,card=스핑크스;count=1;position=맨 뒤;action=가능,instant,high,재검수 수정
+X03085,1,"필드1,2,3번에 위치한 아군 / 유니트는 필드번호가 각각 / DP가 된다.",activated,∅,∅,ally_field_unit_1,set_stats,dp=1,n_turns:1,high,재검수 수정
+X03085,2,"필드1,2,3번에 위치한 아군 / 유니트는 필드번호가 각각 / DP가 된다.",activated,∅,∅,ally_field_unit_2,set_stats,dp=2,n_turns:1,high,재검수 추가
+X03085,3,"필드1,2,3번에 위치한 아군 / 유니트는 필드번호가 각각 / DP가 된다.",activated,∅,∅,ally_field_unit_3,set_stats,dp=3,n_turns:1,high,재검수 추가
+X03088,1,덱차이 1장당 / 적군 유닛수만큼 호크파이 / 터 1을 맨뒤 소환,activated,적군 덱 수 > 아군 덱 수,∅,last_ally_field_unit,create_card,card=호크파이터;count=(적군 덱 수-아군 덱 수)*적군 필드 유닛 수;position=맨 뒤;action=가능,instant,high,재검수 수정
+X03097,1,백필드의 버섯숲 1장 파괴,activated,∅,∅,ally_backfield_terrain,destroy,count=1;terrain=버섯숲,instant,high,∅
+X03097,2,남은 숲소울 2당 머슈룸맨 / 1장을 다음 위치에 소환,activated,남은 숲소울,∅,next_ally_field_unit,create_card,card=머슈룸맨;count=floor(남은 숲소울/2);position=next_location,instant,high,재검수 수정
+X03110,1,유니콘1장 다음위치 소환,activated,아군 지형 수 ≤ 적군 지형 수,∅,next_ally_field_unit,create_card,card=유니콘;count=1;position=next_location,instant,high,재검수 수정
+X03150,1,순화능력을 갖는다.,activated,레벨 ≤3; 장비능력 또는 마법능력,∅,all_allies,grant_skill,skill=순화능력,n_turns:1,high,재검수 수정
+X03160,1,아군 유닛 1 파괴,activated,∅,∅,ally_field_unit_1,destroy,∅,instant,high,∅
+X03160,2,"적군 / 유닛 1, 2는 행동불능",activated,∅,∅,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X03160,3,2는 행동불능,activated,∅,∅,enemy_field_unit_2,apply_status,status=행동불능,n_turns:1,high,재검수 추가
+X03162,1,적군1의 공/방/체 를 합해 / 짝수이면 적군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 짝수,∅,enemy_field_unit_1,destroy,count=1,instant,high,재검수 수정
+X03162,2,홀수이면 아군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 홀수,∅,ally_field_unit_1,destroy,count=1,instant,high,재검수 수정
+X03168,1,특수기술을 가진 적군 유닛 / 전체에 혼란기술을 부여,activated,특수기술 보유,∅,all_enemies,grant_skill,skill=혼란공격,n_turns:1,high,기간정리1210:R2/Q3
+X03168,2,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,∅,opponent,swap_stats,ap<->hp,this_attack,high,재검수 수정
+X03170,1,적 유닛1을 HP=1로 핸드에 / 보내고,activated,∅,∅,enemy_field_unit_1,move_card,hp=1;destination=enemy_hand,instant,high,∅
+X03170,2,해당 자리에 퓨리 / 울프 행동불능으로 소환,activated,∅,∅,enemy_field_unit_1,create_card,card=퓨리울프;position=대상 자리;status=행동불능,instant,high,재검수 수정
+X03181,1,아군 적군의 유닛 lv 합이 / 같으면 아군 1과,activated,아군·적군 유닛 레벨 합 동일,∅,ally_field_unit_1,transform_card,card=그림자인간,instant,high,재검수 수정
+X03181,2,적 유닛 / 모두 그림자인간으로 교체,activated,아군·적군 유닛 레벨 합 동일,∅,all_enemies,transform_card,card=그림자인간,instant,high,재검수 추가
+X03188,1,아군의 남은 물소울 2개당 / LP가 1씩 증가한다,activated,∅,∅,own_player,modify_lp,lp=+floor(남은 물소울/2),instant,high,재검수 수정
+X03188,2,사용 후 물소울 전부 제거,activated,∅,∅,own_player,remove_soul,type=물소울;count=all,instant,high,재검수 수정
+X03191,1,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,∅,all_allies,transform_card,card=페어리,instant,high,재검수 수정
+X03191,2,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,∅,all_enemies,transform_card,card=페어리,instant,high,재검수 추가
+X03199,1,핸드의 아이템수 만큼의 / 낙석카드를 다음위치 소환,activated,∅,∅,next_ally_field_unit,create_card,card=낙석;count=핸드 아이템 수,instant,high,재검수 수정
+X03199,2,핸드의 아이템은 모두소멸,activated,∅,∅,ally_hand_all,discard_card,type=아이템;count=all,instant,high,재검수 수정
+X03199,3,적 필드 유닛 전체 2 물리데미지,on_summon,∅,∅,all_enemies,deal_damage,damage=2;type=physical,instant,high,낙석 특수기술
+X03202,1,"턴의 첫째자리수로 아군 / 유닛수만큼의 아군,적군 / 유닛은 HP가 감소한다",activated,∅,∅,all_allies,deal_damage,"hp=턴 수 첫째자리 숫자;count=min(아군 유닛 수,적군 유닛 수)",instant,high,재검수 수정
+X03202,2,"턴의 첫째자리수로 아군 / 유닛수만큼의 아군,적군 / 유닛은 HP가 감소한다",activated,∅,∅,all_enemies,deal_damage,"hp=턴 수 첫째자리 숫자;count=min(아군 유닛 수,적군 유닛 수)",instant,high,재검수 추가
+X03207,1,전투턴 상대남은소울파괴,on_soul_cost,∅,∅,enemy_player,remove_soul,count=all,instant,high,재검수 수정
+X03207,2,파괴된 소울수만큼 / 적1의 AP/DP/HP를 감소 / 시킨다,on_soul_cost,∅,∅,enemy_field_unit_1,modify_stats,ap=-(파괴된 소울 수);dp=-(파괴된 소울 수);hp=-(파괴된 소울 수),n_turns:1,high,규칙설명은 남은 무소울 수만큼; 기간정리1210:R2/Q3
+X03214,1,적군 유닛 공/방/체 합이 / 13 이상인 유닛의 AP=*0,activated,AP+DP+HP ≥ 13,∅,all_enemies,set_symbol,ap=*0,n_turns:1,high,재검수 수정
+X03214,2,DP =0 이 된다,activated,AP+DP+HP ≥ 13,∅,all_enemies,set_stats,dp=0,n_turns:1,high,기간정리1210:R2/Q3
+X03224,1,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,∅,∅,all_allies,deal_damage,damage=적군 최고 AP;type=physical,instant,high,재검수 수정
+X03224,2,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,∅,∅,all_enemies,deal_damage,damage=적군 최고 AP;type=physical,instant,high,재검수 추가
+X03225,1,적 필드 유닛 전체 HP 1 데 / 미지,activated,∅,∅,all_enemies,deal_damage,hp=1,instant,high,∅
+X03225,2,아군 필드 빈공간 / 만큼의 파이어볼을 아군 필 / 드 다음 위치에 소환한다,activated,∅,∅,next_ally_field_unit,create_card,card=파이어볼;count=아군 필드 빈 공간 수;position=아군 필드 다음 위치,instant,high,재검수 수정
+X03225,3,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,∅,∅,enemy_field_unit_1,deal_damage,hp=2,instant,high,재검수 수정
+X03225,4,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,∅,∅,enemy_field_unit_2,deal_damage,hp=2,instant,high,재검수 추가
+X03225,5,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,∅,∅,enemy_field_unit_3,deal_damage,hp=2,instant,high,재검수 추가
+X03228,1,아군 필드 유닛1의 레벨 이 / 상인 적 필드 최고 레벨 유 / 닛1을 파괴,activated,적 최고 레벨 ≥ 아군 필드 유닛1 레벨,∅,enemy_field_unit_highest_level,destroy,∅,instant,high,재검수 수정
+X03228,2,아군이 3 / 이상 생성하는 유소울 수만 / 큼 아군 필드 유닛1의 유지 / 비를 영구히 증가,activated,∅,∅,ally_field_unit_1,modify_upkeep,upkeep=+(아군 3 이상 생성되는 유소울 종류 수),permanent,high,재검수 수정
+X03228,3,핸드 빈공간에 이동한다,activated,∅,∅,ally_field_unit_1,move_card,destination=아군 핸드 빈 공간,instant,high,핸드가 꽉 차면 소각장 이동 규칙이 설명에 있음
