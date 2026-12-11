@@ -1,0 +1,46 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04581,1,무소울수가,activated,적 유닛 무소울 수=아군 핸드 빈공간 수,∅,all_enemies,modify_stats,ap=-(대상 레벨);hp=-(대상 레벨),n_turns:1,medium,재검수 수정
+X04586,1,DP 수치와 같아진다.,activated,적 유닛 AP>아군 백필드 지형1·2 이름 수 합,∅,all_enemies,set_stats,ap=대상 DP;hp=대상 DP,n_turns:1,medium,재검수 수정
+X04587,1,"1,2레벨 유닛 전체에게",activated,적 필드 유닛 레벨 1 또는 2; 특수능력 보유,∅,all_enemies,deal_damage,damage=아군 핸드 금속 유닛1 AP;type=physical,instant,medium,재검수 수정
+X04588,1,"필드 유닛 1, 2에게 1턴간",activated,적 유닛 레벨>아군 필드 크리처 유닛1 레벨,∅,enemy_field_unit_1,apply_status,status=변이,n_turns:1,medium,재검수 수정
+X04588,2,변이상태 부여.,activated,적 유닛 레벨>아군 필드 크리처 유닛1 레벨,∅,enemy_field_unit_2,apply_status,status=변이,n_turns:1,medium,재검수 수정
+X04590,1,아군 핸드 대지지형 1을 소각,activated,∅,∅,ally_hand_card_one,discard_card,대지 지형 1 소각,instant,high,∅
+X04590,2,유닛 전체에게 이름수만큼,activated,적 유닛 이름 수=소각 지형 이름 수,∅,all_enemies,deal_damage,damage=소각된 지형 이름 수;order=DP→HP,instant,medium,재검수 수정
+X04593,1,"유닛 1,2 자신의 레벨보다 AP가 높으면",activated,대상 AP>자신 레벨,∅,enemy_field_unit_1,modify_stats,ap=-(대상 AP-자신 레벨),n_turns:1,medium,재검수 수정
+X04593,2,차이만큼 AP감소,activated,대상 AP>자신 레벨,∅,enemy_field_unit_2,modify_stats,ap=-(대상 AP-자신 레벨),n_turns:1,medium,재검수 수정
+X04593,3,레벨보다 HP가,activated,대상 HP>자신 레벨,∅,enemy_field_unit_1,modify_stats,hp=-(대상 HP-자신 레벨),n_turns:1,medium,재검수 수정
+X04593,4,차이만큼 HP감소.,activated,대상 HP>자신 레벨,∅,enemy_field_unit_2,modify_stats,hp=-(대상 HP-자신 레벨),n_turns:1,medium,재검수 수정
+X04594,1,아군 필드 트윙클 소속 유닛 1의 AP와 토킹클 소속이 아닌 유닛 1의 AP합,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=두 아군 유닛 AP 합;order=DP→HP,instant,medium,재검수 수정
+X04594,2,적 필드 유닛 1부터 최대 2까지,activated,∅,∅,enemy_field_unit_1,deal_damage,앞에서부터 최대 2개 적 유닛에게 방체 단계별 피해,instant,medium,복합
+X04600,1,아군 필드유닛 전체의 킬수 - 적 필드유닛 전체의 킬수로 적 필드유닛 전체 각각 DP감소,activated,아군 필드 유닛 킬수가 0이 아님,∅,all_enemies,modify_stats,dp=-(아군 총 킬수-적 총 킬수),n_turns:1,medium,재검수 수정
+X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,적 DP 감소가 발생,∅,all_allies,other,kill_count=+(적 필드 유닛 수),instant,medium,재검수 수정
+X04603,1,아군덱수의 일의자리수=아군핸드 카드수면,activated,아군 덱 수 일의 자리=아군 핸드 카드 수,∅,all_allies,modify_stats,ap=+(아군 덱 수 십의 자리);hp=+(아군 덱 수 십의 자리),n_turns:1,medium,재검수 수정
+X04603,2,적필드 유닛 전체 공체 감소,activated,아군 덱 수 일의 자리=아군 핸드 카드 수,∅,all_enemies,modify_stats,ap=-(아군 덱 수 십의 자리);hp=-(아군 덱 수 십의 자리),n_turns:1,medium,재검수 수정
+X04604,1,아군적군 각각 자신 필드에 존재하는 인첸트 카드 전체를 적의 덱 맨 밑으로 이동,activated,∅,∅,slot_enchant,move_card,양 진영 필드 인첸트 카드 전체를 적 덱 맨 밑으로 이동,instant,medium,복합
+X04604,2,이동된 전체 카드수의 합만큼 적 다음턴 무소울 감소,activated,∅,∅,enemy_player,generate_soul,type=무소울;count=-(이동된 인첸트 카드 수);when=next_turn,instant,medium,재검수 수정
+X04612,1,아군 남은 대지소울과 동일 레벨의 아군핸드 대지속성 인첸트 카드 전체 파괴,activated,인첸트 카드 레벨=아군 남은 대지소울,∅,ally_hand_all,destroy,대지속성 인첸트 카드 전체 파괴,instant,medium,복합
+X04612,2,파괴된 카드 이름수 합으로 적 필드유닛1부터 방체 단계별 데미지,activated,∅,∅,all_enemies,deal_damage,damage=파괴된 인첸트 카드 이름 수 합;order=DP→HP,instant,medium,재검수 수정
+X04615,1,아군필드 유닛1이 킬수가 없을 경우 파괴하고,activated,아군 필드 유닛1 킬수=0,∅,ally_field_unit_1,destroy,아군 필드 유닛1 파괴,instant,medium,복합
+X04615,2,해당 마법 레벨을 1증가시켜 적 필드 1번 슬롯에 행동가능으로 재생성,activated,아군 필드 유닛1 킬수=0; 해당 마법 레벨<10,∅,enemy_field_unit_1,create_card,해당 마법 레벨 +1; 적 필드 1번 슬롯 재생성; 행동가능,instant,medium,복합
+X04615,3,효과 미발동 시 해당 마법 레벨만큼 적 다음턴 빛소울 증가,activated,효과 미발동,∅,enemy_player,generate_soul,type=빛소울;count=+(해당 마법 레벨);when=next_turn,instant,medium,재검수 수정
+X04620,1,아군 필드 5레벨 이하 스켈톤 종족 유닛 1을 파괴하고,activated,아군 필드 유닛 레벨≤5; 스켈톤 종족,∅,ally_field_unit_1,destroy,스켈톤 종족 유닛1 파괴,instant,medium,복합
+X04620,2,파괴된 유닛의 레벨만큼의 적 필드 유닛에게 레벨만큼 AP/HP감소,activated,∅,∅,all_enemies,modify_stats,ap=-(파괴 유닛 레벨);hp=-(파괴 유닛 레벨),n_turns:1,medium,재검수 수정
+X04623,1,아군 필드 불속성 유닛 1의 AP로 적 필드 유닛 1부터 HP단계별 데미지,activated,∅,∅,all_enemies,deal_damage,damage=아군 불속성 유닛1 AP; 적 필드 앞에서부터;order=HP,instant,medium,재검수 수정
+X04623,2,적 필드 맨 뒤 유닛 1의 AP로 아군 필드 맨 뒤부터 HP단계별 데미지,activated,∅,∅,last_ally_field_unit,deal_damage,damage=적 필드 맨 뒤 유닛 AP; 아군 맨 뒤부터;order=HP,instant,medium,재검수 수정
+X04627,1,아군 필드 일루전 종족 유닛과 마주보는 적 필드 유닛은 각각 마주보는 일루전 유닛 코인수만큼 공체감소,activated,아군 일루전 유닛과 마주보는 적 필드 유닛,∅,all_enemies,modify_stats,ap=-(마주보는 아군 일루전 유닛 코인 수);hp=-(마주보는 아군 일루전 유닛 코인 수),n_turns:1,medium,재검수 수정
+X04628,1,아군 백필드 지형 1 파괴후,activated,∅,∅,ally_backfield_terrain,destroy,아군 백필드 지형1 파괴,instant,high,∅
+X04628,2,파괴된 지형이 생성하는 유소울 수만큼 적 필드 유닛 전체 HP데미지,activated,∅,∅,all_enemies,deal_damage,damage=파괴된 지형 생성 유소울 수;order=HP,instant,medium,재검수 수정
+X04629,1,아군 소각장 맨 위 유닛의 킬수만큼 아군 필드 유닛 전체 공체 증가,activated,∅,∅,all_allies,modify_stats,ap=+(아군 소각장 맨 위 유닛 킬수);hp=+(아군 소각장 맨 위 유닛 킬수),n_turns:1,medium,재검수 수정
+X04629,2,적 소각장 맨 위 유닛 킬수만큼 적 필드 유닛 전체 공체 감소,activated,∅,∅,all_enemies,modify_stats,ap=-(적 소각장 맨 위 유닛 킬수);hp=-(적 소각장 맨 위 유닛 킬수),n_turns:1,medium,재검수 수정
+X04633,1,적 필드 아이템 장착유닛 1의 AP=1,activated,∅,∅,equipped_unit,set_stats,ap=1,n_turns:1,high,재검수 수정
+X04633,2,AP 감소 수치로 해당 유닛을 제외한 적 필드 유닛 전체 공방체 단계별 데미지,activated,적 필드 아이템 장착 유닛1의 AP 감소,∅,all_enemies,deal_damage,damage=대상 유닛의 AP 감소량; 해당 유닛 제외;order=AP→DP→HP,instant,medium,재검수 수정
+X04634,1,아군 필드 유닛 1에게 정예 상태 3턴간 부여,activated,∅,∅,ally_field_unit_1,apply_status,status=정예,n_turns:3,high,재검수 수정
+X04634,2,상태 부여시 아군 남은 유소울 중 가장 많은 유소울 수만큼 자신의 공체와 레벨 증가,on_status_start,정예 상태 부여,∅,self,modify_stats,ap=+(가장 많은 아군 잔여 유소울 수);hp=+(가장 많은 아군 잔여 유소울 수),n_turns:3,medium,재검수 수정
+X04634,3,증가하는 레벨은 모두 무소울 (최대10),on_status_start,정예 상태 부여,∅,self,modify_level,level=+(가장 많은 아군 잔여 유소울 수);cost=무소울;max=10,n_turns:3,medium,재검수 수정
+X04637,1,아군 적군 핸드 카드수 합보다 AP가 높은 유닛은 AP=0,activated,대상 AP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X04637,2,은 유닛은 HP=1.,activated,대상 HP>아군·적군 핸드 카드 수 합,∅,all_enemies,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X04638,1,아군 필드유닛 1과 적 필드 맨뒤 유닛을 서로 교체,activated,∅,∅,ally_field_unit_1,move_card,아군 필드 유닛1과 적 필드 맨 뒤 유닛 위치 교환,instant,medium,복합
+X04638,2,아군>적군이면 적 필드유닛 전체 HP감소,activated,이동한 아군 유닛 레벨>이동한 적 유닛 레벨,∅,all_enemies,modify_stats,hp=-(이동한 유닛 레벨 차이; 이동 유닛 제외),n_turns:1,medium,재검수 수정
+X04638,3,아군<적군이면 아군 필드 유닛 전체 HP 감소,activated,이동한 아군 유닛 레벨<이동한 적 유닛 레벨,∅,all_allies,modify_stats,hp=-(이동한 유닛 레벨 차이; 이동 유닛 제외),n_turns:1,medium,재검수 수정
+X04639,1,휴먼종족 유닛 1,activated,∅,∅,ally_field_unit_2,modify_stats,ap=+(엔젤 유닛 AP);hp=+(엔젤 유닛 HP),n_turns:1,medium,재검수 수정
+X04639,2,엔젤종족 유닛 1은 각각 자신의 공체만큼,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(휴먼 유닛 AP);hp=+(휴먼 유닛 HP),n_turns:1,medium,재검수 수정

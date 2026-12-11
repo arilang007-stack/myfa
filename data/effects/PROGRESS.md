@@ -3990,3 +3990,4 @@ REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2
 - 12-11: REVIEW_065 직접 검수: OK 50 / FIX 0 / ASK 0, 전체 통과
 - 12-11: REVIEW_066 직접 검수: OK 50 / FIX 4 / ASK 0, 전체 통과
 - 12-11: REVIEW_067 직접 검수: OK 52 / FIX 0 / ASK 0, 전체 통과
+- 12-11: REVIEW_068 직접 검수: OK 35 / FIX 22 / ASK 0, 전체 통과 (능력치 행 지속시간 instant→n_turns:1, 값 키 정리)
