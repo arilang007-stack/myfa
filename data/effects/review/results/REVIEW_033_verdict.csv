@@ -1,0 +1,59 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X07917,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07918,FIX,c1→r1; c2→r2; c3→r3,VALUE,소울 생성 값 형식
+X07919,FIX,c1→r1; c2→r2,MISSING,소환 효과 누락
+X07920,FIX,c1→r1; c2→r2; c3→r3,VALUE,추가 데미지 값 형식
+X07922,OK,c1→r1; c2→r2; c3→r3,,
+X07924,OK,c1→r1; c2→r2; c3→r3,,
+X07925,FIX,c1→r1; c2→r2,MISSING,소환 효과 누락
+X07926,OK,c1→r1; c2→r2; c3→r3,,
+X07927,FIX,c1→r1; c2→r2,MISSING,소환 효과 누락
+X07931,FIX,c1→r1; c2→r2; c3→r3,MISSING,그로잉 홀짝 효과 누락
+X07932,FIX,c1→r1; c2→r2; c3→r3,VALUE;MISSING,"값 형식, 그로잉 홀짝 효과 누락"
+X07943,OK,c1→r1,,
+X07947,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07948,OK,c1→r1; c2→r2; c3→r3,,
+X07950,FIX,c1→r1; c2→r2,VALUE,값 형식
+X07951,FIX,c1→r1; c2→r2,MISSING,상성효과(자신이 받음) 누락
+X07952,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07954,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07955,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07956,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07957,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07958,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07959,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07960,FIX,c1→r1; c2→r2,VALUE;MISSING,"값 형식, 소환 효과 누락"
+X07961,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X07962,OK,c1→r1; c2→r2; c3→r3,,
+X07963,OK,c1→r1; c2→r2; c3→r3,,
+X07965,OK,c1→r1; c2→r2,,
+X07966,OK,c1→r1; c2→r2,,
+X07968,OK,c1→r1; c2→r2,,
+X07969,OK,c1→r1; c2→r2,,
+X07970,OK,c1→r1; c2→r2; c3→r3,,
+X07971,OK,c1→r1; c2→r2,,
+X07972,OK,c1→r1; c2→r2,,
+X07974,FIX,c1→r1,MISSING,2차 강화 소울 생성 누락
+X07978,OK,c1→r1; c2→r2; c3→r3,,
+X07979,OK,c1→r1,,
+X07980,FIX,c1→r1,MISSING,상성효과(자신이 받음) 누락
+X07981,OK,c1→r1; c2→r2; c3→r3,,
+X07985,OK,c1→r1; c2→r2; c3→r3,,
+X07986,FIX,c1→r1,VALUE;MISSING,"소울 생성 값 형식, 상성효과(자신이 받음) 누락"
+X07989,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,,
+X07992,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X07993,OK,c1→r1; c2→r2; c3→r3,,
+X07994,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X07995,FIX,c1→r1; c2→r2,MISSING,파이어업킵 효과 누락
+X07998,FIX,c1→r1; c2→r2,VALUE;MISSING,"추가 데미지 값 형식, 인첸트메탈 효과 누락"
+X07999,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,자신 제외 조건 누락
+X08000,FIX,c1→r1; c2→r2,MISSING,홀리인첸트 효과 누락
+X08002,OK,c1→r1,,
+X08003,OK,c1→r1; c2→r2; c3→r3,,
+X08006,FIX,c1→r1; c2→r2; c3→r3,COND,자신 제외 조건 누락
+X08007,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET,"대상 정리(아군 필드 유닛 1,2는 개별 행)"
+X08008,FIX,c1→r1; c2→r2,TARGET;VALUE,"빈 슬롯 생성은 ally_empty_slot, 레벨별 아이템 표 누락"
+X08030,FIX,c1→r1,TARGET;VALUE;MISSING,"추가 데미지 대상/값, 상성효과 누락"
+X08031,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,SPLIT;TARGET,"set/modify 분리, 최고랭크 대상 정리"
+X08032,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET;VALUE,"추가 데미지 대상/값, 최고랭크 대상 정리"
+X08033,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,TARGET,최고랭크 대상 정리
