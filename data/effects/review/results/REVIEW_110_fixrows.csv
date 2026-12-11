@@ -1,0 +1,136 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00466,1,적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다,on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사,n_turns:2,medium,재검수 수정
+X00466,2,자신의 유소울이나 NCS소울을 1 제거하고,on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울/NCS소울;count=1,instant,medium,재검수 수정
+X00466,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,유지비+1,permanent,medium,∅
+X00466,4,DP를 1 감소시킨다,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,medium,재검수 수정
+X00466,5,아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을,on_destroy,핸드 유닛 레벨>=3; 최고 레벨,∅,ally_hand_unit_one,modify_level,level=2;filter=원본 속성 유소울 기준 2레벨로 변경(무속성은 NCS소울),hand_then_1turn,medium,재검수 수정
+X00468,1,해당 유닛은 핸드에서 필드로 직접 소환시 하급저주 상태가 2턴간 부여됩니다.,on_summon,핸드에서 필드로 직접 소환,∅,self,apply_status,status=하급저주,n_turns:2,high,재검수 수정
+X00468,2,코인 확률 20% 감소.,passive,하급저주 상태 보유,∅,own_player,modify_coin,coin_rate=-20%,n_turns:2,medium,재검수 수정
+X00472,1,소환시 수호방벽 상태가 4턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=수호방벽,n_turns:4,medium,재검수 수정
+X00472,2,아군 필드 유닛 전체의 DP를 1씩 증가시키고,on_soul_cost,∅,∅,all_allies,modify_stats,dp=+1,n_turns:1,medium,재검수 수정
+X00472,3,아군 핸드 유닛 1의 DP를 영구 1 증가시킨다,on_soul_cost,∅,∅,ally_hand_unit_one,modify_stats,dp=+1,permanent,medium,재검수 수정
+X00472,4,반격받지 않고 자신의 DP를 1 증가시킨 후,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,medium,재검수 수정
+X00472,5,반격받지 않고 자신의 DP를 1 증가시킨 후,on_attack,,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,medium,재검수 추가
+X00472,6,아군 필드 유닛의 DP 총합만큼 추가데미지를 준다,on_attack,∅,∅,enemy_field_unit_1,add_bonus_damage,damage=+(아군 필드 DP 총합);filter=피해량 가산,this_attack,medium,재검수 수정
+X00472,7,아군 필드 유닛의 DP 총합만큼 자신을 제외한 아군 필드 유닛 전체의 AP/HP를 각각 증가,on_destroy,∅,∅,all_allies,modify_stats,ap=+(아군 필드 DP 총합);hp=+(아군 필드 DP 총합),n_turns:1,medium,재검수 수정
+X00472,8,아군 필드 유닛이 적 필드 유닛보다 적으면 추가로 적 핸드 카드 1을 소각한다,on_destroy,아군 필드 유닛 수<적 필드 유닛 수,∅,enemy_hand_card_one,discard_card,적 핸드 카드1 소각,instant,medium,∅
+X00472,9,아군 필드 유닛 전체의 DP를 0으로 변경,activated,∅,∅,all_allies,set_stats,dp=0,n_turns:1,medium,재검수 수정
+X00472,10,"변경된 DP 총합만큼 의 AP/HP(제한없음)와 레벨(최대9,전부 유지비)을 가지고 수호일격/기선제압 기술인 자기 자신을 아군 필드 빈공간에 소환",activated,변경 DP 총합>0,∅,ally_empty_slot,summon_rule,자신 복제 소환; AP/HP=DP 총합; LV<=9; 전부 유지비; 수호일격/기선제압,instant,medium,∅
+X00479,1,"AP 1 이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1 추가 데미지.",on_attack,AP 1 이상; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X00480,1,"공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X00480,2,"공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,∅,∅,self,modify_stats,ap=+(HP 감소량),this_attack,medium,재검수 수정
+X00483,1,"AP 1 이상 공격시, 자신과 동일한 속성소울 1을 다음턴에 추가로 생성한다.",on_attack,AP 1 이상,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X00484,1,아군 핸드 유닛 1의 소속을 자신과 같은 소속으로 변경하고 AP+1,on_attack,AP1 이상,∅,ally_hand_unit_one,change_affiliation,소속=자신의 소속,instant,medium,재검수 수정
+X00484,2,아군 핸드 유닛 1의 소속을 자신과 같은 소속으로 변경하고 AP+1,on_attack,AP1 이상,,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,medium,재검수 추가
+X00484,3,아군 핸드 슬롯 1이 자신과 같은 소속의 유닛 카드이면서 자신의 레벨 이하인 유닛이면,on_destroy,슬롯1 유닛; 같은 소속; 레벨<=자신,∅,ally_hand_unit_one,move_card,행동가능 상태로 다음 위치 이동,instant,medium,∅
+X00485,1,"AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,AP 1 이상; 자신의 AP>상대 DP,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X00486,1,아군 핸드 카드 수 절반(올림)만큼 자신의 HP를 영구 증가시키고,on_soul_cost,∅,∅,self,modify_stats,hp=+(핸드 카드 수 절반 올림),permanent,medium,재검수 수정
+X00486,2,"적 필드 유닛 1,2의 AP/DP를",on_soul_cost,∅,∅,enemy_field_unit_1,modify_stats,ap=-(핸드 빈공간 수);dp=-(핸드 빈공간 수),n_turns:1,medium,재검수 수정
+X00486,3,각각 감소시킨다.,on_soul_cost,∅,∅,enemy_field_unit_2,modify_stats,ap=-(핸드 빈공간 수);dp=-(핸드 빈공간 수),n_turns:1,medium,재검수 수정
+X00486,4,반격받지 않고 상대의 AP를 적 필드 최저AP의 절반(올림)으로 영구 변경시킨다.,on_attack,∅,∅,enemy_field_unit_1,set_attack_power,attack_power=적 필드 최저 AP 절반 올림,permanent,medium,재검수 수정
+X00486,5,"적군 핸드 카드 수만큼 적 필드 최고/최저레벨인 유닛의 AP/DP/HP를 각각 감소시키고,",on_destroy,∅,∅,enemy_field_unit_1,modify_stats,ap=-(적 핸드 카드 수);dp=-(적 핸드 카드 수);hp=-(적 핸드 카드 수);filter=최고/최저 레벨 대상,n_turns:1,medium,재검수 수정
+X00486,6,적 유닛이 둘다 파괴되지 않으면 추가로 적 핸드 카드 1을 소각한다,on_destroy,최고·최저 레벨 대상 둘 다 생존,∅,enemy_hand_card_one,discard_card,적 핸드 카드1 소각,instant,medium,∅
+X00486,7,아군 필드 유닛 1의 종족과 소속을 삭제한 후,activated,∅,∅,ally_field_unit_1,change_affiliation,종족·소속 삭제,instant,medium,∅
+X00486,8,기술봉쇄를 부여하고,activated,∅,∅,ally_field_unit_1,grant_skill,skill=기술봉쇄,n_turns:1,medium,재검수 수정
+X00486,9,AP/DP/HP를 ★7/★1/★1로 변경한 후,activated,∅,∅,ally_field_unit_1,set_stats,ap=★7;dp=★1;hp=★1,n_turns:1,medium,재검수 수정
+X00486,10,자신의 새도우 능력을 영구히 삭제한다,activated,∅,∅,self,remove_ability,섀도우 능력 제거,permanent,medium,∅
+X06706,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X06706,2,상성효과 : AP+1,passive,상성카드=대지의뿌리,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06710,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP1 이상,∅,opponent,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X06710,2,감소한 HP가 AP에 더해진다,on_attack,AP1 이상,∅,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 수정
+X06710,3,HP+2,passive,상성카드=조커카드,∅,self,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06710,4,코인확률 -10%,passive,상성카드=조커카드,∅,self,modify_coin,coin_rate=-10%,while_on_field,medium,재검수 수정
+X06715,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06715,2,매직혼랜스(DP+1),passive,상성카드=매직혼랜스,∅,self,modify_stats,dp=+1,while_on_field,medium,재검수 수정
+X06717,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06717,2,상성효과 : AP+1,passive,상성카드=스켈톤몸통,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06719,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X06719,2,AP/HP+2,passive,상성카드=메탈팬더N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06719,3,C+1,passive,상성카드=메탈팬더N,∅,self,modify_coin,coin=+1,while_on_field,medium,상성 조건부
+X06719,4,코인확률+10%,passive,상성카드=메탈팬더N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06723,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06723,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06724,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP1 이상,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X06724,2,핸드에서 필드로 소환시 하급행운 상태가 1턴간 부여됩니다,on_summon,핸드에서 필드로 소환시,∅,self,apply_status,status=하급행운,n_turns:1,high,재검수 수정
+X06724,3,코인확률 +20%,passive,하급행운 상태,∅,self,modify_coin,coin_rate=+20%,n_turns:1,medium,재검수 수정
+X06728,1,AP3 이상 공격시 자신 AP-3,on_attack,AP3 이상,∅,self,modify_stats,ap=-3,this_attack,high,재검수 수정
+X06728,2,적 필드 유닛전체는 자신의 AP가 절반(올림)이 된다,on_attack,AP3 이상,∅,all_enemies,set_stats,ap=각 기존 수치÷2 올림,n_turns:1,medium,재검수 수정
+X06733,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06733,2,AC+1,passive,상성카드=발키리검사,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성 조건부
+X06733,3,AP/HP+1,passive,상성카드=발키리검사,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06736,1,자신 DP만큼 아군 행동가능 다음 유닛 1은 DP 상승,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,dp=+(자신 DP),n_turns:1,medium,재검수 수정
+X06736,2,행동가능 적 다음 유닛 1은 AP감소,on_destroy,자신 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-(자신 DP),n_turns:1,medium,재검수 수정
+X06741,1,"AP/HP+2, DP+1, AC+1",passive,상성카드=이블크로우N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06741,2,AC+1,passive,상성카드=이블크로우N,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성 조건부
+X06743,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X06743,2,상성효과 : HP+1,passive,상성카드=강철심장,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06744,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP1 이상,∅,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합·방어이용
+X06744,2,천사의날개 (AP+1),passive,상성카드=천사의날개,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06745,1,신성골렘 -> 세르셜가드 : AP/HP +2,passive,신성골렘과 상성,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06745,2,세르셜가드 -> 신성골렘 : AP +2,passive,세르셜가드와 상성,∅,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X06753,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP1 이상,∅,opponent,set_stats,dp=0,n_turns:1,high,재검수 수정
+X06753,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06754,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X06754,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06755,1,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+DP+HP,this_attack,medium,재검수 수정
+X06755,2,공격후 소멸,on_attack,∅,∅,self,destroy,∅,instant,high,∅
+X06755,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06756,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP 1 이상,∅,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,high,재검수 수정
+X06756,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06757,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06757,2,냉염의정령 -> 루베릭 : AP+2,passive,냉염의정령과 루베릭의 상성,∅,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X06757,3,"루베릭 -> 냉염의정령 : AP+2, HP+1",passive,루베릭과 냉염의정령의 상성,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,재검수 수정
+X06758,1,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X06758,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,self,add_bonus_damage,damage=+(감소한 HP);filter=피해량 가산,this_attack,medium,재검수 수정
+X06758,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06759,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,∅,opponent,pierce_dp,∅,this_attack,high,∅
+X06759,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X06760,1,AP/HP+2,passive,상성카드=데블코볼드N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06760,2,DC-1,passive,상성카드=데블코볼드N,∅,self,modify_coin,dp_coin=-1,while_on_field,medium,상성 조건부
+X06761,1,상성효과 : HP+1,passive,상성카드=타락천사의검,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06761,2,HC-1,passive,상성카드=귀족의관,∅,self,modify_coin,hp_coin=-1,while_on_field,medium,상성 조건부
+X06761,3,"HP+1 , AP+1",passive,상성카드=귀족의관,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06765,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06765,2,AP+2 / HP+1,passive,상성카드=강철용의비늘,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,재검수 수정
+X06765,3,HP+1,passive,상성카드=강철심장,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06767,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06767,2,AP+1 / HP+2,passive,상성카드=천사장의증표,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06767,3,AP+1 / HP+1,passive,상성카드=크리스탈벨,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06770,1,상대 DP를 무시하고 HP를 직접 공격한 뒤,on_attack,AP 1 이상,∅,opponent,ignore_dp,∅,this_attack,medium,복합·관통무시
+X06770,2,"적 필드 유닛1,2의 DP를 자신의 AP 절반(올림)만큼 감소",on_attack,AP 1 이상,∅,enemy_field_unit_1,modify_stats,dp=-(자신 AP 절반(올림)),n_turns:1,medium,재검수 수정
+X06770,3,"적 필드 유닛1,2의 DP를 자신의 AP 절반(올림)만큼 감소",on_attack,AP 1 이상,∅,enemy_field_unit_2,modify_stats,dp=-(자신 AP 절반(올림)),n_turns:1,medium,재검수 수정
+X06777,1,"AP/HP+2, DP+1",passive,상성카드=호러브링거N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06778,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP1 이상,∅,opponent,set_stats,dp=0,n_turns:1,high,재검수 수정
+X06778,2,상성효과 : AP+1,passive,상성카드=마그마웍,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06781,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X06781,2,"AP/HP+1, 코인확률+5%",passive,상성카드=얼음투구,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06781,3,코인확률+5%,passive,상성카드=얼음투구,∅,self,modify_coin,coin_rate=+5%,while_on_field,medium,재검수 수정
+X06782,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06782,2,"AP+2, HP+3",passive,상성카드=태세킬러N,∅,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,재검수 수정
+X06782,3,DC-1,passive,상성카드=태세킬러N,∅,self,modify_coin,dp_coin=-1,while_on_field,medium,상성
+X06782,4,코인확률+10%,passive,상성카드=태세킬러N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06784,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06784,2,"AP/DP/HP+1, C+1",passive,상성카드=카오틱비스트N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06784,3,C+1,passive,상성카드=카오틱비스트N,∅,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06784,4,"AP/DP/HP+1, C+1",passive,상성카드=헬크리처,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06784,5,C+1,passive,상성카드=헬크리처,∅,self,modify_coin,coin=+1,while_on_field,medium,상성 방향
+X06785,1,AP1 이상으로 공격시 상대의 DP도 깎는다,on_attack,AP1 이상,∅,opponent,pierce_dp,∅,this_attack,high,∅
+X06785,2,"AP/HP+2, 코인확률+10%",passive,상성카드=블랙유니콘N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06785,3,코인확률+10%,passive,상성카드=블랙유니콘N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06787,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,"AP 1이상, 적 유닛이 상태보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06790,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상으로 공격,∅,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
+X06790,2,"물의정령술사 → 선더닛시N : AP/HP+2, DP+1",passive,상성: 물의정령술사 → 선더닛시N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06790,3,코인률+10%,passive,상성: 물의정령술사 → 선더닛시N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06790,4,"선더닛시N → 물의정령술사 : AP/HP+2, DP+1",passive,상성: 선더닛시N → 물의정령술사,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06790,5,AC+1.,passive,상성: 선더닛시N → 물의정령술사,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 수정
+X06791,1,AP/DP/HP+1,passive,상성카드=태양의정령N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06791,2,C+1,passive,상성카드=태양의정령N,∅,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06793,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_attack_power,attack_power=0,n_turns:1,high,재검수 수정
+X06793,2,천사의날개 (AP+1),passive,상성카드=천사의날개,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06794,1,"DP+1, HP+2",passive,산타클로스와 산타걸 상성,∅,self,modify_stats,dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06794,2,AP/DP/HP+1,passive,산타걸과 산타클로스 상성,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06795,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP1 이상,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,medium,재검수 수정
+X06795,2,"AP+2, HP+3, AC+1",passive,상성카드=데스솔콜렉터,∅,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,재검수 수정
+X06795,3,AC+1,passive,상성카드=데스솔콜렉터,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06795,4,"AP+2, HP+3, AC+2",passive,상성카드=나이트라이더N,∅,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,재검수 수정
+X06795,5,AC+2,passive,상성카드=나이트라이더N,∅,self,modify_coin,ap_coin=+2,while_on_field,medium,상성
