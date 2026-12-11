@@ -3926,4 +3926,4 @@ REVIEW_006 완료 / ID 80 / OK 38, FIX 40, ASK 2 / 검사: 스크립트 못 돌�
 
 REVIEW_007 완료 / ID 76 / OK 23, FIX 50, ASK 3 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 대조·중복 없음·판정 5열·FIX ID와 수정 파일 ID 일치·12열·허용 enum·effect_no 연속성·CSV 인용 확인) / 불확실: X00934 레벨과 유지턴 차이의 절댓값 여부, X00945 핸드 카드 합의 소각 전후 기준, X00946 얼화상태와 업화상태 표기 불일치
 REVIEW_008 완료 / ID 75 / OK 20, FIX 54, ASK 1 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(주문서 ID 75/75·중복 없음·판정 5열·FIX ID와 수정 파일 ID 일치·12열·허용 trigger/target/operation/duration·effect_no 연속성·CSV 인용 확인) / 불확실: X01088 전별/천벌 상태 명칭 불일치
-REVIEW_009 완료 / ID 86 / OK 61, FIX 24, ASK 1 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(판정 ID 86/86·중복 없음·5열·FIX 24개와 수정 파일 ID 일치·수정 줄 12열·effect_no 연속성·CSV 인용 및 source_span 동일 ID 원문 포함 확인) / 불확실: X01215 마법 레벨 원문 40/30과 현재 줄 4/3의 사용자 확인 근거
+REVIEW_009 완료 / ID 86 / OK 62, FIX 24, ASK 0 / 검사: 스크립트 못 돌림(GitHub 원격 환경에서 python3 실행 불가), 수동 확인함(판정 ID 86/86·중복 없음·5열·FIX 24개와 수정 파일 ID 일치·수정 줄 12열·effect_no 연속성·CSV 인용 및 source_span 동일 ID 원문 포함 확인) / 불확실: 없음
