@@ -1,0 +1,52 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06390,1,아군 필드 호드 종족 또는 드루이 / 드소속 유닛 존재시 적 필드 유닛 / 수와 동일한 레벨인 적 핸드 카드 / 1을 소각하고 아군 핸드 유닛수+1,activated,아군 필드 호드 종족 또는 드루이드 소속 유닛 존재,∅,enemy_hand_card_one,destroy,card=적 핸드 카드1;condition=레벨=적 필드 유닛 수,instant,medium,재검수 수정
+X06390,2,"/ 이하인 레벨의 아군 핸드 유닛 또 / 는 마법(보호의숲 제외, 덱포인트 / 50이하) 1을 복사하여 아군 필드 / 다음 위치에 소환한다.",activated,아군 필드 호드 종족 또는 드루이드 소속 유닛 존재,∅,next_ally_field_unit,create_card,"card=아군 핸드 유닛 또는 마법(보호의숲 제외, 덱포인트≤50) 복사본;level≤아군 핸드 유닛 수+1;position=next",instant,medium,조건 충족 카드 선택 기준 미상
+X06394,1,"아군핸드 암흑속성 카드 1과 적핸 / 드 카드 1, 2, 3의 유소울을 1",activated,∅,∅,ally_hand_card_one,other,type=유소울;count=+1;filter=암흑속성 카드1,instant,high,재검수 수정
+X06394,2,증 / 가시키고 적 핸드 빈공간 수만큼 / 아군 다음턴 생성 무소울 증가.,activated,∅,∅,enemy_hand_all,other,"type=유소울;count=+1;filter=적 핸드 카드1,2,3",instant,high,재검수 수정
+X06394,3,"/ ※ 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨",activated,∅,∅,own_player,generate_soul,type=무소울;count=+(적 핸드 빈공간 수);when=next_turn,instant,high,재검수 수정
+X06394,4,"/ 위에 NCS소울 재생성, 다크서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06394,5," / 위에 NCS소울 재생성, 다크서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=다크소울;value=+1,instant,medium,재검수 추가
+X06394,6," / 위에 NCS소울 재생성, 다크서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06395,1,"아군 필드 불 속성 유닛 1, 2의 / AP를 1 증가 시킨 후 적 필드 / 유닛 1부터 최대",activated,∅,∅,ally_field_unit_1,modify_stats,"ap=+1;targets=아군 필드 불속성 유닛1,2",n_turns:1,high,∅
+X06395,2,"2까지 방체 단계 / 별 6 데미지를 준다. / ※ 아군 남은 무소울 1이상, 소환 / 소울 모두",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=6;method=방체 단계별;targets=적 필드 유닛1부터 최대2,instant,high,∅
+X06395,3,"유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 파이어서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06395,4," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 파이어서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=파이어소울;value=+1,instant,medium,재검수 추가
+X06395,5," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 파이어서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06396,1,"아군필드 물속성 최저 AP 유닛1에 / 게 공체가 영구히 1 증가한 소드 / 피쉬혼 장착, 장착유닛의 레벨 이 / 하 적 필드 유닛 공방체를 1감소.",activated,∅,∅,ally_field_unit_1,equip_rule,item=소드피쉬혼;target=아군 필드 물속성 최저 AP 유닛1;item_ap/hp=+1,while_equipped,medium,최저 AP 동률 대상 선택 기준 미상
+X06396,2,"/ ※ 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 워터서머 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06396,3," / ※ 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 워터서머 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=워터소울;value=+1,instant,medium,재검수 추가
+X06396,4," / ※ 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 워터서머 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06397,1,아군 필드 숲유닛 1의 AP/HP를 / 1 증가시킨 후 적 필드 최고 HP / 보유유닛 1의,activated,∅,∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1;target=아군 필드 숲 유닛1,n_turns:1,high,∅
+X06397,2,"AP/HP수치를 3 / 으로 나눈다(내림). / ※ 아군 남은무소울 1이상, 소환 / 소울 모두",activated,∅,∅,enemy_field_unit_1,set_stats,ap=floor(현재 AP/3);hp=floor(현재 HP/3);target=적 필드 최고 HP 유닛1,n_turns:1,medium,최고 HP 동률 대상 선택 기준 미상
+X06397,3,"유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 포레스서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06397,4," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 포레스서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=포레스트소울;value=+1,instant,medium,재검수 추가
+X06397,5," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 포레스서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06398,1,"아군 필드 금속속성 유닛 1,2,3의 / AP/HP를 적 필드 카드 수만큼(최 / 대4) 각각 증가시킨다. / ※ 아군 남은무소울",activated,∅,∅,ally_field_unit_1,modify_stats,"ap=+min(4,적 필드 카드 수);hp=동일 증가;targets=아군 필드 금속속성 유닛1,2,3",n_turns:1,high,∅
+X06398,2,"1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 메탈서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06398,3," 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 메탈서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=메탈소울;value=+1,instant,medium,재검수 추가
+X06398,4," 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 메탈서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06399,1,"아군필드 맨앞맨뒤 대지유닛 중급 / 스트랭스상태 3턴 부여,아군 필드 / 맨뒤 대지유닛1 유지비",activated,∅,∅,ally_field_unit_1,apply_status,status=중급스트렝스;targets=아군 필드 맨 앞/맨 뒤 대지 유닛,n_turns:3,high,중급스트렝스: AP/HP+2
+X06399,2,"절반(올림 / )만큼 적 다음턴 생성무소울 감소 / ※ 아군 남은무소울 1이상, 소환 / 소울 모두",activated,∅,∅,enemy_player,generate_soul,type=무소울;count=-(ceil(아군 필드 맨 뒤 대지 유닛 유지비/2));when=next_turn,instant,high,재검수 수정
+X06399,3,"유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 어스서모 / 닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06399,4," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 어스서모 / 닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=어스소울;value=+1,instant,medium,재검수 추가
+X06399,5," 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 어스서모 / 닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06400,1,아군 백필드 생성 유소울 중 빛속 / 성 유소울이 가장 많다면 적 필드 / 유닛에게 7 방체 단계별 데미지를 / 차례대로 나누어 입힌다. / ※,activated,아군 백필드 생성 유소울 중 빛속성 수가 가장 많음,∅,all_enemies,deal_damage,damage_total=7;method=방체 단계별;distribution=적 필드 유닛 수에 따라 순차 분배,instant,medium,분배 예시는 특이사항에 명시; 동률 속성 처리 미상
+X06400,2,"아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 세인트서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,∅,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정
+X06400,3," 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 세인트서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero_point=세인트소울;value=+1,instant,medium,재검수 추가
+X06400,4," 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨 / 위에 NCS소울 재생성, 세인트서 / 모닝히어로+1, 아군남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,remove_soul,type=무소울;count=남은 전부,instant,medium,재검수 추가
+X06413,1,"아군 필드 유닛 모두 드루이드 소 / 속이면 ""푸른초원""아닌 아군 백필 / 드 숲속성 지형 1을",activated,아군 필드 유닛 모두 드루이드 소속,∅,ally_backfield_terrain,transform_card,card=아군 백필드 숲속성 지형1(푸른초원 제외);to=푸른초원,instant,medium,재검수 수정
+X06413,2,"""푸른초원""으 / 로 교체한 후 교체전 지형과 이름 / 수 홀짝이 같은 적 필드 카드 1을 / 소멸시키고",activated,아군 필드 유닛 모두 드루이드 소속,∅,enemy_field_unit_1,destroy,card=적 필드 카드1;condition=교체 전 지형 이름 글자 수와 이름 글자 수 홀짝 동일,instant,medium,이름 글자 수 홀짝 비교
+X06413,3,"소멸카드의 레벨 절반 / (올림)만큼 아군 필드 유닛 1,2,3 / 의 AP/HP를 영구 증가시킨다.",activated,적 필드 카드 파괴 성공,∅,all_allies,modify_stats,"ap=+ceil(파괴한 카드 레벨/2);hp=동일 증가;targets=아군 필드 유닛1,2,3",permanent,high,∅
+X06414,1,"아군 핸드 지형1을 ""킬러나이프"" / 로 교체하고 아군 필드 아이템 / 미장착",activated,∅,∅,ally_hand_card_one,transform_card,card=아군 핸드 지형1;to=킬러나이프,instant,high,재검수 수정
+X06414,2,"유닛 1에게 ""킬러나이프"" / 를 장착시킨다. / ※ 발동후 아군 핸드의 ""방어진구",activated,∅,∅,ally_field_unit_1,equip_rule,item=킬러나이프;target=아군 필드 아이템 미장착 유닛1,while_equipped,high,∅
+X06414,3,"/ 축"" 또는 ""출진대기"" 1을 복사하 / 여 아군 필드 다음 위치에 소환.",activated,발동 후 아군 핸드에 방어진구축 또는 출진대기 존재,∅,next_ally_field_unit,create_card,card=아군 핸드 방어진구축/출진대기 복사본;position=next,instant,medium,둘 중 선택 기준 미상
+X06417,1,아군 백필드 지형 1부터의 이름을 / 적 핸드 카드 1부터의 이름과 동 / 일하게 영구히,activated,∅,∅,ally_backfield_terrain,transform_card,card=아군 백필드 지형1;name=적 핸드 카드1 이름;duration=영구,permanent,medium,재검수 수정
+X06417,2,변경한 후 적 핸드 / 빈공간 수 절반(올림)만큼 아군 / 다음턴 생성 무소울을 증가시킨다.,activated,∅,∅,own_player,generate_soul,type=무소울;count=+(ceil(적 핸드 빈공간 수/2));when=next_turn,instant,high,재검수 수정
+X06423,1,아군 필드 헬시리온 소속 유닛 수 / 이하인 레벨의 아군/적군 필드 마 / 법,activated,∅,∅,slot_card,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 아군 필드 마법;destination=아군 핸드 빈공간,instant,medium,재검수 수정
+X06423,2,"전체를 각각 아군/적군의 핸드 / 빈공간으로 이동시킨 후, / 이동한 마법 수만큼인",activated,∅,∅,slot_card,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 적 필드 마법;destination=적 핸드 빈공간,instant,medium,재검수 수정
+X06423,3,아군 필드 / 헬시리온 소속 유닛 공격 코인을 / +9C1로 영구히 교체한다.,activated,∅,∅,all_allies,modify_coin,attack_coin=+9C1;count=이동한 마법 수;filter=아군 필드 헬시리온 소속 유닛,permanent,high,∅
+X06425,1,아군 핸드 슬롯 1에 위치한 카드 / 를 적 필드 또는 핸드 마법 1과 / 동일하게 1레벨 감소한 NCS소울,activated,아군 핸드 슬롯1 카드 존재,∅,ally_hand_card_one,transform_card,card=아군 핸드 슬롯1;to=적 필드 마법1 또는 적 핸드 마법1과 동일한 카드;level=-1;soul=NCS,instant,medium,재검수 수정
+X06425,2,"/ 로 교체하고, 아군 핸드 슬롯 1에 / 카드가 없으면 적 필드 카드 1을 / 적 핸드 빈공간으로 이동시킨다.",activated,아군 핸드 슬롯1 카드 없음; 적 핸드 빈공간 존재,∅,enemy_field_unit_1,move_card,card=적 필드 카드1;destination=적 핸드 빈공간,instant,high,∅
+X06427,1,적 핸드 마법 또는 인첸트를 최대 / 2)까지 소각한,activated,∅,∅,enemy_hand_card_one,destroy,count=최대2;target=적 핸드 마법 또는 인챈트,instant,medium,재검수 수정
+X06427,2,후 소각한 카드 수 / 만큼 아군 필드 마법을,activated,∅,∅,slot_card,destroy,count=앞에서 소각한 적 카드 수;target=아군 필드 자신 제외 마법,instant,high,재검수 수정
+X06427,3,"파괴하고, / 아군 다음턴 생성 무소울을 감소 / 시킨다.",activated,∅,∅,own_player,generate_soul,type=무소울;count=-(앞에서 소각한 적 카드 수);when=next_turn,instant,medium,재검수 수정
