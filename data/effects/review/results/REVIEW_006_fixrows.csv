@@ -11,12 +11,14 @@ X00825,2,슬롯유닛과 해당 유닛 행동불능,on_enchant,슬롯 금속 유
 X00825,3,슬롯유닛과 해당 유닛 행동불능,on_enchant,슬롯 금속 유닛 아이템 장착; 다음 위치 유닛 금속,∅,next_ally_field_unit,apply_status,status=행동불능,n_turns:1,high,재검수 수정
 X00827,1,슬롯 대지 마법카드 행동불능,on_enchant,슬롯 카드가 대지 속성 마법,∅,slot_card,apply_status,status=행동불능,n_turns:1,high,재검수 수정
 X00827,2,아군 필드 다음위치에 골든라이언 카드 소환,on_enchant,슬롯 카드가 대지 속성 마법,∅,next_ally_field_unit,create_card,card=골든라이언;count=ceil(대지 유소울/2),instant,high,재검수 수정
+X00831,1,아군 필드 맨 뒤 복사 생성,on_enchant,슬롯 암흑 유닛; 아군 2번 슬롯에 쌍둥이섬,,last_ally_field_unit,create_card,card=슬롯 유닛 복사,instant,high,인첸트1210(Opus); 재검수 수정
+X00831,2,아군 필드 빈 공간만큼의 유지턴을 지닌 데스상태를 부여,on_enchant,슬롯 유닛이 암흑 속성; 아군 2번 슬롯에 쌍둥이섬,,last_ally_field_unit,apply_status,status=데스;turns=아군 필드 빈공간,variable_turns,high,인첸트1210(Opus); 재검수 수정
 X00833,1,슬롯 불 속성 유닛은 파이어링 카드로 교체,on_enchant,아군 2번 슬롯에 파수의종; 슬롯 유닛 불 속성,∅,slot_unit,transform_card,card=파이어링,instant,high,재검수 수정
 X00834,1,적 필드 첫번째유닛 APHP감소,on_enchant,아군 1번 슬롯에 진군의길,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 DP코인;hp=-슬롯 DP코인,n_turns:1,high,인첸트1210(Opus)
 X00834,2,두번째유닛 APDP감소,on_enchant,아군 1번 슬롯에 진군의길,∅,enemy_field_unit_2,modify_stats,ap=-슬롯 DP코인;dp=-슬롯 DP코인,n_turns:1,high,재검수 수정
 X00835,1,슬롯 마법카드 아군 핸드 빈 공간으로 이동,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,재검수 수정
 X00835,2,속성 유소울 1증가,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법,,own_player,generate_soul,attr_soul=+1,instant,high,재검수 수정
-X00835,3,아군 필드 맨 앞에 눈보라 카드 소환,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법; 수=이동 전 레벨,∅,other,create_card,card=눈보라;count=이동 전 레벨;position=아군 필드 맨 앞,instant,high,재검수 수정
+X00835,3,아군 필드 맨 앞에 눈보라 카드 소환,on_enchant,아군 2번 슬롯에 파이레트키; 슬롯 카드가 마법; 수=이동 전 레벨,∅,ally_field_unit_1,create_card,card=눈보라;count=이동 전 레벨;position=아군 필드 맨 앞,instant,high,재검수 수정
 X00836,1,아군 필드 유닛 1 공체 증가,on_enchant,아군 1번 슬롯에 용의암초; 값=¦슬롯 이름수-적 빈공간¦,∅,ally_field_unit_1,modify_stats,ap=+값;hp=+값,n_turns:1,high,인첸트1210(Opus)
 X00836,2,적 필드 유닛 1 공체 감소,on_enchant,아군 1번 슬롯에 용의암초; 슬롯 유닛 물 속성; 값=¦슬롯 이름수-적 빈공간¦,∅,enemy_field_unit_1,modify_stats,ap=-값;hp=-값,n_turns:1,high,재검수 수정
 X00837,1,슬롯 숲 속성 유닛 플라워샤워 카드로 교체,on_enchant,아군 2번 슬롯에 고목의휴식처,∅,slot_unit,transform_card,card=플라워샤워,instant,high,인첸트1210(Opus)
@@ -28,10 +30,14 @@ X00840,1,"아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 APHP 1 증가",
 X00840,2,"아군 필드 유닛 1,2의 AP에 ▲기호 부여 후 APHP 1 증가",on_enchant,아군 1번 슬롯에 샤른토의상징; 슬롯 유닛 금속,∅,ally_field_unit_2,modify_stats,ap_symbol=▲;ap=+1;hp=+1,n_turns:1,high,재검수 수정
 X00842,1,적 필드 첫번째 유닛 공방 감소,on_enchant,아군 1번 슬롯에 황폐의숲; 값=슬롯 대지 유닛 레벨,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 레벨;dp=-슬롯 레벨,n_turns:1,high,인첸트1210(Opus)
 X00842,2,두번째 유닛 AP 감소,on_enchant,아군 1번 슬롯에 황폐의숲; 슬롯 대지 유닛; 값=슬롯 레벨,∅,enemy_field_unit_2,modify_stats,ap=-슬롯 레벨,n_turns:1,high,재검수 수정
+X00843,1,아군 적군 필드 맨 앞에 참전마법 카드를 소환,on_enchant,아군 2번 슬롯에 세알강의실; 슬롯 이름수 ≥ 아군 핸드 수,,ally_field_unit_1,create_card,card=참전;position=아군·적군 필드 맨 앞,instant,high,재검수 수정; 아군 필드 맨 앞
+X00843,2,아군 적군 필드 맨 앞에 참전마법 카드를 소환,on_enchant,아군 2번 슬롯에 세알강의실; 슬롯 이름수 ≥ 아군 핸드 수,,enemy_field_unit_1,create_card,card=참전;position=아군·적군 필드 맨 앞,instant,high,재검수 수정; 적 필드 맨 앞
 X00844,1,"아군 필드 유닛 1,2는 자신의 공체차이만큼 공체 증가",on_enchant,아군 1번 슬롯에 현자의홀; 슬롯 유닛 빛,∅,ally_field_unit_1,modify_stats,ap=+¦AP-HP¦;hp=+¦AP-HP¦,n_turns:1,high,인첸트1210(Opus)
 X00844,2,"아군 필드 유닛 1,2는 자신의 공체차이만큼 공체 증가",on_enchant,아군 1번 슬롯에 현자의홀; 슬롯 유닛 빛,∅,ally_field_unit_2,modify_stats,ap=+¦AP-HP¦;hp=+¦AP-HP¦,n_turns:1,high,재검수 수정
 X00848,1,슬롯 마법카드 이름 수만큼 AP 증가,on_enchant,슬롯 카드가 마법; 대상 수=마법 레벨,∅,all_allies,modify_stats,ap=+마법 이름수;count=마법 레벨,n_turns:1,high,인첸트1210(Opus)
 X00848,2,증가된 AP의 절반(올림)만큼 DP 증가,on_enchant,슬롯 카드가 마법; 대상 수=마법 레벨,∅,all_allies,modify_stats,dp=+ceil(이름수/2);count=마법 레벨,n_turns:1,high,재검수 수정
+X00849,1,빙결상태 3턴간 부여,on_enchant,슬롯 카드가 유닛,,slot_unit,apply_status,status=하급빙결,n_turns:3,high,인첸트1210(Opus); 재검수 수정
+X00849,2,물 속성 유닛이나 마법카드 1을 필드 다음 위치 소환,on_enchant,슬롯 카드가 유닛; 레벨=슬롯 이름수인 아군 핸드 물 유닛·마법,,ally_hand_card_one,move_card,destination=아군 필드 다음 위치,instant,high,인첸트1210(Opus); 재검수 수정
 X00851,1,"장비면 중급강화, 마법이면 코인증여, 야수면 중급행운 상태, 만능이면 세가지 상태 모두 3턴간 부여",on_enchant,슬롯 유닛 능력별 분기: 장비/마법/야수/만능,∅,slot_unit,apply_status,status=능력별(장비 중급강화/마법 코인증여/야수 중급행운/만능 셋 다),n_turns:3,high,재검수 수정
 X00851,2,축복의꽃 인첸트 파괴,on_enchant,슬롯 유닛이 만능,∅,slot_enchant,destroy,∅,instant,high,인첸트1210(Opus)
 X00852,1,▲기호 및 탈피공격 기술 부여,on_enchant,슬롯 웜 종족; DP에 기호 없음,∅,slot_unit,set_symbol,dp_symbol=▲,n_turns:1,high,인첸트1210(Opus)
@@ -43,6 +49,8 @@ X00858,1,DP에 ▲기호 영구부여,on_enchant,슬롯 마법능력 유닛; DP 
 X00858,2,"하급강화, 중급생명회복 상태 3턴간부여",on_enchant,슬롯 마법능력 유닛; DP 기호 없음,∅,slot_unit,apply_status,"status=하급강화,중급생명회복",n_turns:3,high,재검수 수정
 X00859,1,광폭화 상태 2턴 부여,on_enchant,슬롯 유닛 암흑속성,∅,slot_unit,apply_status,status=광폭화,n_turns:2,high,인첸트1210(Opus)
 X00859,2,인첸트가 없는 아군 필드 다음 위치 슬롯에 불길한달 인첸트 복사 생성,on_enchant,슬롯 유닛 암흑속성,∅,slot_enchant,create_card,card=불길한달 복사;destination=인첸트 없는 아군 다음 슬롯,instant,high,재검수 수정
+X00862,1,슬롯 불 속성 유닛 파괴,on_enchant,슬롯 유닛이 불 속성,,slot_unit,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
+X00862,2,아군 필드 다음 위치에 마그마애쉬 카드 소환,on_enchant,슬롯 유닛이 불 속성; 수=파괴 유닛 킬수,,next_ally_field_unit,create_card,card=마그마애쉬;count=파괴 유닛 킬수,instant,high,"DB원문 ""필수""는 오기, 사용자확인 킬수; 인첸트1210(Opus); 재검수 수정"
 X00863,1,게임 턴 수 증가,on_enchant,슬롯 마법능력 유닛,∅,game,modify_game_turn,turn=+ceil(레벨/2),instant,high,인첸트1210(Opus)
 X00863,2,미스틱상태 3턴간 부여,on_enchant,슬롯 유닛 마법능력,∅,slot_unit,apply_status,status=미스틱,n_turns:3,high,재검수 수정
 X00867,1,아이언실드 상태3턴간 부여,on_enchant,슬롯 유닛 금속·마법능력·상태 없음,∅,slot_unit,apply_status,status=아이언실드,n_turns:3,high,인첸트1210(Opus)
@@ -61,6 +69,9 @@ X00873,2,하급 행운 상태가 3턴간 부여된,on_enchant,슬롯 카드가 �
 X00873,3,적군 필드 슬롯 1로 유령의서재 인첸트 카드를 이동,on_enchant,슬롯 카드가 유닛,∅,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
 X00874,1,흡혈공격격노 능력을 부여,on_enchant,슬롯 암흑 일반공격 유닛,∅,slot_unit,grant_skill,"skill=흡혈공격,격노",n_turns:1,high,인첸트1210(Opus)
 X00874,2,공체+1,on_enchant,슬롯 암흑 일반공격 유닛,∅,slot_unit,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X00875,1,슬롯 마법 카드를 아군 핸드 빈공간으로 이동,on_enchant,슬롯 카드가 마법,,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus); 재검수 수정
+X00875,2,불의정령을 아군 필드 다음 위치에 소환,on_enchant,슬롯 카드가 마법,,next_ally_field_unit,create_card,card=불의정령;ap=hp=마법 레벨+유지턴(영구),instant,high,인첸트1210(Opus); 재검수 수정
+X00875,3,엘레멘탈램프 인첸트를 다음 슬롯으로 이동,on_enchant,슬롯 카드가 마법,,slot_enchant,move_card,destination=다음 슬롯,instant,high,인첸트1210(Opus); 재검수 수정
 X00877,1,미스틱상태를 호수의안개 인첸트의 유지턴 +1만큼의 지속턴만큼 부여,on_enchant,슬롯 유닛 미스트캐슬,∅,slot_unit,apply_status,status=미스틱;turns=유지턴+1,variable_turns,high,인첸트1210(Opus)
 X00877,2,호수의안개 인첸트를 다음 슬롯으로 이동,on_enchant,슬롯 유닛 미스트캐슬,∅,slot_enchant,move_card,destination=다음 슬롯,instant,high,재검수 수정
 X00879,1,플라워소드 장착,on_enchant,슬롯 숲속성 장비 유닛,∅,slot_unit,equip_card,item=플라워소드,while_equipped,high,인첸트1210(Opus)
@@ -82,6 +93,7 @@ X00898,3,알함브라를 아군필드 2번 슬롯으로 이동,on_enchant,슬롯
 X00899,1,속박상태를 1턴간 부여하며 적 필드 맨 앞으로 이동,on_enchant,슬롯 유닛 레벨 ≤ 인첸트 유지턴,∅,slot_unit,apply_status,status=속박,n_turns:1,high,재검수 수정
 X00899,2,적 필드 맨 앞으로 이동,on_enchant,슬롯 유닛 레벨 ≤ 인첸트 유지턴,∅,slot_unit,move_card,destination=적 필드 맨 앞,instant,high,재검수 수정
 X00899,3,실패할 경우 예배당 인첸트를 적슬롯1로 이동,on_enchant,슬롯 유닛 레벨 > 인첸트 유지턴,∅,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,재검수 수정
+X00903,1,동일한 카드 1을 아군 핸드 빈 공간1에 생성,on_enchant,슬롯 불 마법; 유니크 아님; 레벨 < 아군 남은 불 유소울,,ally_empty_slot,create_card,card=슬롯 마법 복사;destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus); 재검수 수정
 X00906,1,동일한 유닛 1을 아군 필드 다음 위치에 소환,on_enchant,슬롯 리자드 종족,∅,next_ally_field_unit,create_card,card=슬롯 유닛 복사,instant,high,인첸트1210(Opus)
 X00906,2,중급불안정 상태를 2턴간 부여,on_enchant,슬롯 유닛 리자드 종족,∅,slot_unit,apply_status,status=중급불안정,n_turns:2,high,재검수 수정
 X00907,1,자신의 이름수 -1만큼 공방체를 증가,on_enchant,슬롯 숲 장비 또는 마법 능력,∅,slot_unit,modify_stats,ap=dp=hp=+(이름수-1),n_turns:1,high,인첸트1210(Opus)
