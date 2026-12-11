@@ -97,6 +97,10 @@ def norm(rows, log):
             if m:
                 r['target'] = 'all_allies'; r['condition'] = '상성유닛=%s인 아군 유닛에게만 적용' % m.group(1).strip(); cnt['파트너 other→all_allies'] += 1
     for r in rows:
+        m = re.fullmatch(r'상성유닛=(.+)인 아군 유닛에게만 적용', r['condition'])
+        if m and r['target'] == 'all_allies' and r['duration'] == 'while_equipped':
+            r['target'] = 'equipped_unit'; r['condition'] = '상성카드=' + m.group(1); cnt['아이템 파트너→장착 유닛'] += 1
+    for r in rows:
         op, v = r['operation'], r['value']
         keys = re.findall(r'(?:^|;)([A-Za-z_가-힣]+)=', v)
         if not keys: continue

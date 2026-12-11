@@ -5876,7 +5876,7 @@ X02148,5,HC-2,passive,상성카드=웨어울프로드,,equipped_unit,modify_coin
 X02149,1,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
 X02149,2,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
 X02149,3,DC-1,passive,,,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,DC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02149,4,AC+1,passive,상성유닛=오버로드렌더인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_equipped,medium,상성효과; AC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02149,4,AC+1,passive,상성카드=오버로드렌더,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,상성효과; AC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02149,5,코인확률 +10%,passive,상성카드=오버로드렌더,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
 X02150,1,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X02150,2,+4 / =0 / +1,passive,,,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,Claude 분리(12-10)
@@ -5895,7 +5895,7 @@ X02152,5,코인확률 +10%,passive,상성카드=성주,,equipped_unit,modify_coi
 X02153,1,=6,passive,,,equipped_unit,set_stats,hp=6,while_equipped,high,
 X02153,2,0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0,while_equipped,high,Claude 분리(12-10)
 X02153,3,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02153,4,HC+1,passive,상성유닛=어스홀더인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=+1,while_equipped,medium,상성효과; HC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02153,4,HC+1,passive,상성카드=어스홀더,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,상성효과; HC 의미 미확정; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02154,1,+3 / ▲2 / 0,passive,,,equipped_unit,modify_stats,ap=+3,while_equipped,high,
 X02154,2,+3 / ▲2 / 0,passive,,,equipped_unit,set_symbol,symbol=▲;filter=DP;amount=2,while_equipped,high,
 X02155,1,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
@@ -6187,7 +6187,7 @@ X02223,3,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medi
 X02223,4,-5%,passive,,,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,high,
 X02224,1,=5,passive,,,equipped_unit,set_stats,ap=5,while_equipped,high,
 X02224,2,0 / 0,passive,,,equipped_unit,modify_stats,dp=0;hp=0,while_equipped,high,Claude 분리(12-10)
-X02224,3,펌프킨걸 : DP/HP+1,passive,상성유닛=펌프킨걸인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성효과; 카드명 지정 대상
+X02224,3,펌프킨걸 : DP/HP+1,passive,상성카드=펌프킨걸,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성효과; 카드명 지정 대상
 X02225,1,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X02225,2,0 / =1 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
 X02225,3,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
@@ -6225,34 +6225,34 @@ X02232,2,+1 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+1;hp=0,while_equip
 X02232,3,AC+2,passive,,,equipped_unit,modify_coin,ap_coin=+2,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02233,1,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X02233,2,0 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
-X02233,3,DP/HP+1,passive,상성유닛=몽환의마녀인 아군 유닛에게만 적용,,all_allies,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
-X02233,4,HC-1,passive,상성유닛=몽환의마녀인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=-1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02233,3,DP/HP+1,passive,상성카드=몽환의마녀,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02233,4,HC-1,passive,상성카드=몽환의마녀,,equipped_unit,modify_coin,hp_coin=-1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02234,1,+3 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+1,while_equipped,high,
 X02234,2,C-1,passive,,,equipped_unit,modify_coin,coin=-1,while_equipped,medium,C 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02234,3,HP+2,passive,상성유닛=임프어세신인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+2,while_equipped,medium,상성 지정 카드 대상
-X02234,4,AC-1,passive,상성유닛=임프어세신인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=-1,while_equipped,medium,상성 지정 카드 대상; AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02234,3,HP+2,passive,상성카드=임프어세신,,equipped_unit,modify_stats,hp=+2,while_equipped,medium,상성 지정 카드 대상
+X02234,4,AC-1,passive,상성카드=임프어세신,,equipped_unit,modify_coin,ap_coin=-1,while_equipped,medium,상성 지정 카드 대상; AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02235,1,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X02235,2,+3 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,high,Claude 분리(12-10)
 X02235,3,AC-1,passive,,,equipped_unit,modify_coin,ap_coin=-1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02235,4,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,
-X02235,5,AP/HP+1,passive,상성유닛=제독인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
-X02235,6,HC+1,passive,상성유닛=제독인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=+1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02235,5,AP/HP+1,passive,상성카드=제독,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02235,6,HC+1,passive,상성카드=제독,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02236,1,=6 / 0 / +1,passive,,,other,unknown,ap=6;dp=0;hp=+1,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
 X02236,2,+10%,passive,,,other,unknown,coin_rate=+10%,while_equipped,high,상성효과/상성카드 정보 필드 역전 가능성으로 대상과 실제 효과 보류
 X02236,3,고대숲메뚜기,passive,상성효과/상성카드 원문 필드 역전,,other,unknown,,while_equipped,low,"원문이 상성효과=고대숲메뚜기, 상성카드=HP+1/C+1로 기재되어 대상·효과 관계를 확정할 수 없음"
 X02237,1,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,
 X02237,2,0 / =2 / +2,passive,,,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
 X02237,3,AC-1,passive,,,equipped_unit,modify_coin,ap_coin=-1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02237,4,AP/HP+1,passive,상성유닛=소드댄서인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
-X02237,5,HC+1,passive,상성유닛=소드댄서인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=+1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02237,4,AP/HP+1,passive,상성카드=소드댄서,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02237,5,HC+1,passive,상성카드=소드댄서,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02238,1,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,
 X02238,2,+2 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,Claude 분리(12-10)
 X02238,3,HC+1,passive,,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02238,4,C+1,passive,상성유닛=러쉬스파이더인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_equipped,medium,상성 지정 카드 대상; C 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02238,4,C+1,passive,상성카드=러쉬스파이더,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,상성 지정 카드 대상; C 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02238,5,+10%,passive,상성카드=러쉬스파이더,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
 X02239,1,=8,passive,,,equipped_unit,set_stats,hp=8,while_equipped,high,
 X02239,2,+2 / -1,passive,,,equipped_unit,modify_stats,ap=+2;dp=-1,while_equipped,high,Claude 분리(12-10)
-X02239,3,AC+2,passive,상성유닛=라이트닝버그인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+2,while_equipped,medium,상성 지정 카드 대상; AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02239,3,AC+2,passive,상성카드=라이트닝버그,,equipped_unit,modify_coin,ap_coin=+2,while_equipped,medium,상성 지정 카드 대상; AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02239,4,+10%,passive,상성카드=라이트닝버그,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
 X02240,1,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
 X02240,2,+2 / =0 / +2,passive,,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,high,Claude 분리(12-10)
@@ -6623,8 +6623,8 @@ X02349,2,+3 / ▼2 / +1,passive,,,equipped_unit,set_symbol,symbol=▼;filter=DP;
 X02349,3,블레스 공격기,on_equip,장착 유닛이 어택브레스 또는 디펜브레스 보유,,equipped_unit,replace_skill,skill=블레스,permanent,medium,원문 줄바꿈/구분자 분리: '블레스 공격기 / 술 영구 부여'를 블레스 기술 영구 부여로 해석
 X02349,4,아군핸드 유닛1 공방체+1,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,블레스 효과
 X02350,1,+3 / +1 / +3,passive,,,equipped_unit,modify_stats,ap=+3;dp=+1;hp=+3,while_equipped,high,
-X02350,2,수험생의휴지 → 몽키수험생 : HP+1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_equipped,medium,상성 지정 카드 대상
-X02350,3,HC-1,passive,상성유닛=몽키수험생인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=-1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02350,2,수험생의휴지 → 몽키수험생 : HP+1,passive,상성카드=몽키수험생,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,상성 지정 카드 대상
+X02350,3,HC-1,passive,상성카드=몽키수험생,,equipped_unit,modify_coin,hp_coin=-1,while_equipped,medium,상성 지정 카드 대상; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
 X02350,4,코인확률+20%,passive,상성카드=몽키수험생,,equipped_unit,modify_coin,coin_rate=+20%,while_equipped,medium,상성효과
 X02351,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
 X02351,2,"하향, 고정기호를 영구제거",on_equip,장착 유닛 종족=스켈톤,,equipped_unit,remove_symbol,"symbol=▼,★",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
@@ -6843,7 +6843,7 @@ X02412,2,0 / ▲1 / +3,passive,,,equipped_unit,set_symbol,symbol=▲;filter=DP;a
 X02413,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,
 X02413,2,0 / +3,passive,,,equipped_unit,modify_stats,dp=0;hp=+3,while_equipped,high,Claude 분리(12-10)
 X02413,3,AC+1,on_equip,상성카드=야심찬군웅S,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,상성효과; AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
-X02413,4,+10%,on_equip,상성유닛=야심찬군웅S인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+10%,while_equipped,low,상성효과의 적용 항목이 원문에서 불명확
+X02413,4,+10%,on_equip,상성카드=야심찬군웅S,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,low,상성효과의 적용 항목이 원문에서 불명확
 X02414,1,+3 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,
 X02414,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,
 X02415,1,+2 / ★2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=★2;hp=0,while_equipped,high,
