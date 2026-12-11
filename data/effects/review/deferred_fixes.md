@@ -13,3 +13,4 @@
 - (094) "AP+1, HP+1" 쉼표 표기가 `hp=+1;filter=AP+1,`로 잘못 변환되던 gen2 버그를 발견해 069~094 결과파일 53행을 일괄 정정함(ap=..;dp=..;hp=.. 형태).
 - (099~) 099번 이후 범위의 기존 행은 `card=…;destination=…`, `hp=…;targets=…`, `hp_damage=…`, `method=방제 단계별`, `forest_soul=+4;neutral_soul=+1;timing=다음 턴`, `status=A OR B` 같은 key=value 구형 표기를 씀. 검수에서는 의미(조건·대상·동작·지속)만 확인하고, 표기 통일은 merge_review.py에서 일괄 처리(대상 `targets=…1,2,3` 행 분리, method→order 변환, 소울 key→type/count/when 분리, card/destination 키 제거). 감지 스크립트 /tmp/oldkeys.py 참고.
 - (112~) 일부 set_stats 값 'hp=floor(HP/2)','hp=절반(내림)','hp=기존 HP÷2 내림' → 'hp=각 기존 수치÷2 내림' 통일 필요(062~111 전체 스캔). 이후 주문 p3common이 자동 적용(common3).
+- (113) 상성유닛 파트너에게 주는 효과(target other)는 all_allies + condition '상성유닛=X인 아군 유닛에게만 적용'으로 표기(검사7 때문). 062~112의 기존 other 파트너 행도 merge 때 같은 방식으로 통일 필요 — 사용자 확인 대기.
