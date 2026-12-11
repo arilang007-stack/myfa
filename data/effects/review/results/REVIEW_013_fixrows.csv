@@ -28,11 +28,20 @@ X01752,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equip
 X01752,3,일반공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,∅
 X01752,4,HP+1,passive,"상성카드=그릭, 자이언트그릭",∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
 X01752,5,"상성카드 : 그릭, 자이언트그릭",passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01772,1,=4,passive,∅,∅,equipped_unit,set_stats,ap=4,while_equipped,high,∅
+X01772,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X01772,3,+2,passive,∅,∅,equipped_unit,modify_stats,hp=+2,while_equipped,high,∅
+X01772,4,기술간파공격부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술간파,while_equipped,high,재검수 수정
+X01772,5,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
 X01781,1,+1 / =1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,∅
 X01781,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
 X01781,3,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
 X01781,4,기술간파기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술간파,while_equipped,high,∅
 X01781,5,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X01794,1,=4,passive,∅,∅,equipped_unit,set_stats,ap=4,while_equipped,high,∅
+X01794,2,+2,passive,∅,∅,equipped_unit,modify_stats,dp=+2,while_equipped,high,∅
+X01794,3,HP+4,passive,상성카드=태세킬러N; 빈휩 장착,∅,equipped_unit,modify_stats,hp=+4,while_equipped,high,재검수 수정
+X01794,4,상성카드 : 태세킬러N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
 X01822,1,+1,passive,∅,∅,equipped_unit,modify_stats,ap=+1,while_equipped,high,∅
 X01822,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
 X01822,3,+2,passive,∅,∅,equipped_unit,modify_stats,hp=+2,while_equipped,high,∅
@@ -52,6 +61,11 @@ X01870,4,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this
 X01870,5,HP+3,passive,상성카드=하쉬롯트N; 재생의창 장착,∅,equipped_unit,modify_stats,hp=+3,while_equipped,high,∅
 X01870,6,+10%,passive,상성카드=하쉬롯트N; 재생의창 장착,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
 X01870,7,상성카드 : 하쉬롯트N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01872,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X01872,2,순환능력부여,passive,∅,∅,equipped_unit,grant_skill,skill=순화능력,while_equipped,high,재검수 수정
+X01872,3,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X01872,4,AP/DP/HP+1,passive,상성카드=추기경N; 축복의샘물 장착,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X01872,5,상성카드 : 추기경N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
 X01886,1,=6,passive,∅,∅,equipped_unit,set_stats,ap=6,while_equipped,high,∅
 X01886,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
 X01886,3,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
@@ -60,6 +74,10 @@ X01886,5,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,�
 X01886,6,HP+3,passive,상성카드=블레이드호크N; 황금새장 장착,∅,equipped_unit,modify_stats,hp=+3,while_equipped,high,∅
 X01886,7,+10%,passive,상성카드=블레이드호크N; 황금새장 장착,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
 X01886,8,상성카드 : 블레이드호크N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
+X01906,1,+5,passive,∅,∅,equipped_unit,modify_stats,ap=+5,while_equipped,high,재검수 수정
+X01906,2,=4,passive,∅,∅,equipped_unit,set_stats,hp=4,while_equipped,high,∅
+X01906,3,장거리공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=장거리공격,while_equipped,high,∅
+X01906,4,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,∅,self,no_counterattack,∅,this_attack,high,∅
 X01908,1,+3,passive,∅,∅,equipped_unit,modify_stats,ap=+3,while_equipped,high,∅
 X01908,2,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,∅
 X01908,3,-2,passive,∅,∅,equipped_unit,modify_stats,hp=-2,while_equipped,high,∅
@@ -84,7 +102,7 @@ X01939,1,0 / +3 / -1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+3;hp=-1
 X01939,2,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,high,재검수 수정
 X01939,3,기술봉쇄기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,∅
 X01939,4,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,special_skill=일반기술,n_turns:1,high,∅
-X01941,1,+4,passive,∅,∅,equipped_unit,set_stats,ap=4,while_equipped,high,∅
+X01941,1,+4,passive,∅,∅,equipped_unit,modify_stats,ap=+4,while_equipped,high,∅
 X01941,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
 X01941,3,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
 X01941,4,-10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,재검수 수정
@@ -94,6 +112,11 @@ X01953,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2
 X01953,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
 X01953,3,기술봉쇄부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,∅
 X01953,4,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,special_skill=일반기술,n_turns:1,high,∅
+X01959,1,+5,passive,∅,∅,equipped_unit,modify_stats,ap=+5,while_equipped,high,재검수 수정
+X01959,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X01959,3,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
+X01959,4,AP/DP/HP+2,passive,상성카드=데블코볼드N; 파이어봄 장착,∅,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,high,∅
+X01959,5,상성카드 : 데블코볼드N,passive,∅,∅,equipped_unit,none,∅,instant,high,기간정리1210:R4b
 X01967,1,0 / 0 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+3,while_equipped,high,∅
 X01967,2,-15%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-15%,while_equipped,high,재검수 수정
 X01967,3,일반공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=일반공격,while_equipped,high,∅
