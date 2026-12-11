@@ -1,4 +1,4 @@
-effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+﻿effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
 X00001,1,일반공격,passive,,,self,none,별도 특수 효과 없음,instant,high,
 X00002,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,자신보다 높거나 같은 레벨을 공격시,,self,modify_stats,ap=+1,this_attack,medium,
 X00003,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,HP 직접 공격,this_attack,high,
@@ -1364,7 +1364,7 @@ X00630,1,아군필드 다음위치에 복사 생성,on_enchant,슬롯 유닛이 
 X00631,1,특수기술을 일루전디펜스로 영구히 교체,on_enchant,"슬롯 유닛과 같은 능력, 특수기술 보유 적 필드 유닛",,all_enemies,replace_skill,skill=일루젼디펜스,permanent,high,인첸트1210(Opus)
 X00632,1,슬롯 유닛이 가진 상태를모두 제거,on_enchant,아군 핸드 유닛 ≥1,,slot_unit,remove_status,all,instant,high,인첸트1210(Opus)
 X00632,2,아군 핸드유닛 전체에게 제거된 상태와 동일한 상태를 3턴간 부여,on_enchant,아군 핸드 유닛 ≥1,,ally_hand_all,apply_status,status=제거된상태전부;scope=핸드 유닛,n_turns:3,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가
-X00633,1,아군 필드 다음 위치 카드1을 라이트닝볼트로 교체,on_enchant,슬롯 카드와 같은 종류,,next_ally_field_unit,transform_card,card=라이트닝볼트,instant,high,인첸트1210(Opus)
+X00633,1,아군 필드 다음 위치 카드1을 라이트닝볼트로 교체,on_enchant,슬롯 카드와 같은 종류의 아군 필드 카드 중 다음 위치 1장(다른 종류 카드는 건너뜀),,next_ally_field_unit,transform_card,card=라이트닝볼트,instant,high,인첸트1210(Opus)
 X00634,1,공체가 증가,on_enchant,값=같은 종족 또는 소속인 아군 핸드+필드 유닛 수(자신 제외),,slot_unit,modify_stats,ap=+해당 수;hp=+해당 수,n_turns:1,high,인첸트1210(Opus)
 X00635,1,2레벨의 사신짝수베기 마법으로 교체,on_enchant,슬롯 마법 레벨 ≥3,,slot_card,transform_card,card=사신짝수베기(2레벨),instant,high,인첸트1210(Opus)
 X00636,1,AP에▲기호를 영구히 부여,on_enchant,슬롯 유닛이 야수,,slot_unit,set_symbol,symbol=▲;filter=AP,permanent,high,인첸트1210(Opus)
