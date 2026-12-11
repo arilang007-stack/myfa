@@ -2,8 +2,6 @@ effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,du
 X00527,1,낙석카드를 적군 핸드 빈공간에 생성,on_enchant,수=2-슬롯 유닛 DP,∅,enemy_empty_slot,create_card,card=낙석;count=2-슬롯 DP;destination=적 핸드 빈공간,instant,high,인첸트1210(Opus); 적 핸드 빈공간 전체에 생성
 X00553,1,"""스티머""유닛1을 필드 맨 앞에 소환",on_enchant,∅,∅,ally_field_unit_1,create_card,card=스티머;ap=hp=level=슬롯 유닛 레벨;soul=전부 무소울;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00569,1,아군 필드맨 앞에 폭풍우 카드1 생성,on_enchant,슬롯 카드 레벨 + 이 인첸트 남은 유지턴 = 6,∅,ally_field_unit_1,create_card,card=폭풍우;position=아군 필드 맨 앞,instant,high,인첸트1210(Opus)
-X00570,1,유소울만큼의 적 필드유닛,on_enchant,질식 없는 적; 슬롯 머메이드 종족 유닛 유소울 수만큼,∅,all_enemies,apply_status,status=질식;count=슬롯 유소울 수,n_turns:3,high,인첸트1210(Opus)
-X00570,2,무소울만큼의 적 핸드유닛에게 질식상태 3턴간 부여,on_enchant,질식 없는 적 핸드 유닛; 슬롯 무소울 수만큼,∅,enemy_hand_all,apply_status,status=질식;count=슬롯 무소울 수,n_turns:3,high,인첸트1210(Opus); 적 핸드 유닛 중 슬롯 무소울 수만큼(수는 value count)
 X00571,1,슬롯 유닛 파괴,on_enchant,∅,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00571,2,아군 필드 맨 뒤에 특정 유닛소환,on_enchant,파괴 유닛 레벨 ≤3: 페어리퀸1 / ≥4: 페어리 ceil(레벨/2)장,∅,last_ally_field_unit,create_card,card=레벨별 페어리퀸/페어리;position=아군 필드 맨 뒤,instant,high,인첸트1210(Opus)
 X00573,1,장착된 아이템을파괴,on_enchant,슬롯 유닛이 아이템 장착,∅,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
@@ -16,18 +14,13 @@ X00601,2,디멘션매터 유닛1을 적 필드 맨 뒤에 행동가능으로 소
 X00605,1,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,종류·이름수가 같은 카드가 적 필드에 있음,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
 X00605,2,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_lowest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최저레벨 1장(최고와 같은 유닛이면 1장만)
 X00605,3,"슬롯 카드와 해당적 최저 레벨 1, 최고 레벨1의 카드를 함께 파괴",on_enchant,슬롯 카드와 종류·이름 수가 같은 카드가 적 필드에 있음,∅,enemy_field_unit_highest_level,destroy,,instant,high,인첸트1210(Opus); 적 필드 최고레벨 1장(최저와 같은 유닛이면 1장만)
-X00615,1,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",on_enchant_expire,슬롯 유닛 없으면 5,∅,ally_field_unit_1,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); 인첸트 유지턴 0이 될 때 발동
-X00615,2,"5-슬롯 유닛의 DP수치만큼 아군 필드 유닛 1,2방체 단계별 데미지",on_enchant_expire,슬롯 유닛 없으면 5,∅,ally_field_unit_2,deal_damage,staged=5-슬롯 유닛 DP,instant,high,인첸트1210(Opus); 인첸트 유지턴 0이 될 때 발동
-X00633,1,아군 필드 다음 위치 카드1을 라이트닝볼트로 교체,on_enchant,슬롯 카드와 같은 종류,∅,next_ally_field_unit,transform_card,card=라이트닝볼트,instant,high,인첸트1210(Opus); 슬롯 카드와 같은 종류(유닛/마법)의 아군 필드 다음 위치 카드
 X00637,1,소환소울이 자신속성 유소울인 동일 유닛1을 열사상태 3턴간 부여하여 아군 필드다음 위치 생성,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,create_card,card=슬롯 유닛 복사(소울 전부 자신속성 유소울),instant,high,인첸트1210(Opus)
 X00637,2,열사상태 3턴간 부여,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,next_ally_field_unit,apply_status,status=열사,n_turns:3,high,인첸트1210(Opus)
 X00637,3,엘레멘탈도어를 유지턴이 1턴인 화염의핵 카드로 교체,on_enchant,슬롯 유닛이 4레벨 이상 엘레멘탈 종족,∅,slot_enchant,transform_card,card=화염의핵(유지턴 1),instant,high,인첸트1210(Opus)
-X00641,1,슬롯 마법카드 파괴 후 아군필드 빈공간에 자이언트스웜 소환,on_enchant,아군 핸드에 숲 지형 없음,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
-X00641,2,슬롯 마법카드 파괴 후 아군필드 빈공간에 자이언트스웜 소환,on_enchant,아군 핸드에 숲 지형 없음,∅,ally_empty_slot,create_card,card=자이언트스웜;count=파괴 마법 레벨,instant,high,인첸트1210(Opus)
-X00641,3,해당 지형 1을 슬롯 마법카드로 교체,on_enchant,아군 핸드에 숲 지형 있음,∅,ally_backfield_terrain,transform_card,card=슬롯 마법 복사;pick=숲 지형1,instant,high,인첸트1210(Opus)
-X00641,4,슬롯 마법 파괴하고 필드 빈공간에 스웜 소환,on_enchant,아군 핸드에 숲 지형 있음,∅,ally_empty_slot,create_card,card=스웜;count=파괴 마법 레벨,instant,high,인첸트1210(Opus)
+X00650,1,아군 필드맨 앞에 하울링피어를 생성,on_enchant,수=슬롯 유닛 킬수,,ally_field_unit_1,create_card,"card=하울링피어;count=min(슬롯 킬수, 아군 필드 빈 칸 수);position=아군 필드 맨 앞",instant,high,사용자확인: 필드 빈 칸이 모자라면 빈 칸 수만큼만 생성; 인첸트1210(Opus); 재검수 수정: 맨 앞 위치
+X00650,2,생성한 하울링피어의 수만큼 슬롯유닛은 킬수가 감소,on_enchant,,,slot_unit,modify_stats,kill=-생성 수,permanent,high,사용자확인: 감소한 킬수는 유지되고 이후 킬은 거기에 이어서 쌓임; 인첸트1210(Opus)
 X00657,1,슬롯 마법 카드 파괴,on_enchant,같은 레벨의 적 필드 드루이드 소속 유닛 있음,∅,slot_card,destroy,∅,instant,high,인첸트1210(Opus)
-X00657,2,적 필드 맨앞에 특정 숲야수 유닛 1을 소환,on_enchant,마법 레벨 ≤3: 퓨리울프 / ≥4: 그레즐리,∅,enemy_field_unit_1,create_card,card=레벨별 숲 야수;position=적 필드 맨 앞,instant,high,인첸트1210(Opus)
+X00657,2,적 필드 맨앞에 특정 숲야수 유닛 1을 소환,on_enchant,같은 레벨의 적 필드 드루이드 소속 유닛 있음; 마법 레벨 ≤3: 퓨리울프 / ≥4: 그레즐리,∅,enemy_field_unit_1,create_card,card=레벨별 숲 야수;position=적 필드 맨 앞,instant,high,인첸트1210(Opus)
 X00665,1,라바소드 장착,on_enchant,슬롯 유닛 아이템 미장착,∅,slot_unit,equip_card,item=라바소드,while_equipped,high,인첸트1210(Opus)
 X00665,2,악마의아뮬렛을 장착시킨다,on_enchant,슬롯 유닛 아이템 미장착; 적 필드 유닛 1 아이템 미장착,∅,enemy_field_unit_1,equip_card,item=악마의아뮬렛,while_equipped,high,인첸트1210(Opus)
 X00667,1,불안정상태가 3턴 부여된 머슈룸맨으로 교체,on_enchant,슬롯 유닛 레벨 ≤3,∅,slot_unit,transform_card,card=머슈룸맨,instant,high,인첸트1210(Opus)

@@ -33,7 +33,7 @@ X00562,OK,c1→r1,,
 X00563,OK,c1→r1; c2→r2,,
 X00567,OK,c1→r1; c2→r2,,
 X00569,FIX,c1→r1,TARGET,r1: 폭풍우 생성 위치는 아군 필드 맨 앞입니다. target=other 대신 ally_field_unit_1로 지정해야 합니다.
-X00570,FIX,c1→r1; c2→r2,TARGET,r2: 원문 대상은 적 핸드 유닛 중 무소울 수만큼입니다. enemy_hand_all은 허용 target에 없으므로 other로 바꾸고 적 핸드 유닛 대상임을 note에 명시합니다.
+X00570,OK,c1→r1; c2→r2,,Claude 재확인: 허용 값 문서에 enemy_hand_all이 빠져 있어서 생긴 오판정. 원래 줄이 맞다.
 X00571,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
 X00573,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 아군 필드 맨 뒤에 소환합니다. target=other 대신 last_ally_field_unit을 사용해야 합니다.
 X00575,OK,c1→r1; c2→r2,,
@@ -55,25 +55,25 @@ X00605,FIX,c1→r1+r2,TARGET;COND,"r2: 파괴 대상은 적 필드 전체가 아
 X00608,OK,c1→r1; c2→r2,,턴 수가 달라지는 지속은 variable_turns로 쓰고 수는 value에 적는다(사용자 확정 12-11).
 X00610,OK,c1→r1; c2→r2,,
 X00614,OK,c1→r1+r2+r3,,
-X00615,FIX,c1→r1+r2,TRIGGER,r1/r2: on_enchant_expire는 LITE_RULES의 허용 trigger 목록에 없습니다. 인첸트 유지턴이 0이 되는 시점은 현재 허용값으로 직접 표현할 수 없어 other로 두고 원문 시점을 note에 명시합니다.
+X00615,OK,c1→r1+r2,,Claude 재확인: 허용 값 문서에 on_enchant_expire가 빠져 있어서 생긴 오판정. 원래 줄이 맞다.
 X00620,OK,c1→r1,,
 X00621,OK,c1→r1+r2,,
 X00623,OK,c1→r1; c2→r2,,
 X00630,OK,c1→r1,,
 X00631,OK,c1→r1,,일루전디펜스와 일루젼디펜스는 같은 기술(사용자 확정 12-11).
 X00632,OK,c1→r1; c2→r2,,
-X00633,FIX,c1→r1,TARGET,r1: 슬롯 카드와 같은 종류의 아군 필드 다음 위치 카드를 교체하므로 유닛으로 한정할 수 없습니다. next_ally_field_unit은 마법 카드 대상일 때 틀리므로 other로 수정하고 종류 일치 조건을 note에 보존합니다.
+X00633,OK,c1→r1,,"Claude 재확인: 원래 줄(next_ally_field_unit, 조건=슬롯 카드와 같은 종류)을 유지한다."
 X00634,OK,c1→r1,,
 X00636,OK,c1→r1; c2→r2,,
 X00637,FIX,c1→r1+r2; c2→r3,COND,r2/r3: 원문의 동일 유닛 생성·열사 부여·인첸트 카드 교체는 모두 슬롯 유닛이 4레벨 이상 엘레멘탈 종족일 때의 연속 효과입니다. r2와 r3에 이 발동 조건이 빠져 있습니다.
-X00641,FIX,c1→r1+r2; c2→r3+r4,TARGET,r3: 원문에서 슬롯 마법 카드로 교체되는 대상은 아군 핸드 카드가 아니라 아군 핸드에 있는 숲 지형(백필드 지형)입니다. target을 ally_backfield_terrain으로 수정합니다.
+X00641,OK,c1→r1+r2; c2→r3+r4,,Claude 재확인: 숲지형은 아군 핸드에 있으므로 원래 줄(ally_hand_card_one)이 맞다. 챗GPT의 ally_backfield_terrain 수정은 잘못이라 취소.
 X00646,OK,c1→r1; c2→r2,,
 X00647,OK,c1→r1; c2→r2,,
 X00649,OK,c1→r1; c2→r2,,
-X00650,OK,c1→r1; c2→r2,,
+X00650,FIX,c1→r1; c2→r2,TARGET,Claude 재확인: r1 생성 위치가 아군 필드 맨 앞인데 target이 other. 같은 유형(X00553·X00569)처럼 ally_field_unit_1로 고친다.
 X00652,OK,c1→r1,,
 X00656,OK,c1→r1,,
-X00657,FIX,c1→r1; c2→r2,TARGET,r2: 원문은 적 필드 맨 앞에 숲야수 유닛을 소환합니다. target=other 대신 enemy_field_unit_1로 지정해야 합니다.
+X00657,FIX,c1→r1; c2→r2,TARGET;COND,r2: 원문은 적 필드 맨 앞에 숲야수 유닛을 소환합니다. target=other 대신 enemy_field_unit_1로 지정해야 합니다. / Claude 추가: r2에도 공통 조건(같은 레벨의 적 필드 드루이드 소속 유닛 있음)이 빠져 있어 함께 고친다.
 X00660,OK,c1→r1; c2→r2,,
 X00665,FIX,c1→r1; c2→r2,COND,r2: 악마의아뮬렛 장착은 슬롯 유닛이 아이템 미장착일 때 시작되는 연속 효과의 일부입니다. 적 필드 유닛 1의 아이템 미장착 조건뿐 아니라 슬롯 유닛의 아이템 미장착 조건도 함께 있어야 합니다.
 X00667,FIX,c1→r1+r2; c2→r3,COND,r2/r3: 원문의 모든 후속 효과는 슬롯 유닛 레벨이 3 이하일 때만 실행됩니다. 상태 부여와 인첸트 이동 줄에도 해당 조건이 누락되어 있습니다.
