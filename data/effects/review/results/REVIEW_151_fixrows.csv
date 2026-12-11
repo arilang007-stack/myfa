@@ -1,0 +1,104 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08812,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08812,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08813,1,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상,∅,opponent,swap_stats,AP와 HP 교환,n_turns:1,medium,수치 교환
+X08813,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08814,1,AP 1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP 1 이상,∅,opponent,pierce_dp,상대 DP 감소,this_attack,medium,감소량 불명
+X08814,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08817,1,어택브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,재검수 수정
+X08817,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=클랜;turns=3,n_turns:3,high,재검수 수정
+X08817,3,"클랜상태 : 아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함).",on_status_start,클랜 상태 발동; 자신과 같은 소속 아군 필드·핸드 유닛 수(자신 포함),∅,self,modify_stats,"table=1유닛:AP+1;2유닛:AP+1,HP+1;3유닛:AP/DP/HP+1;4유닛:AP+2,DP/HP+1;5유닛:AP+2,DP+1,HP+2;6유닛:AP/DP/HP+2;7유닛:AP+3,DP/HP+2;8유닛:AP+3,DP+2,HP+3;9유닛:AP/DP/HP+3;10유닛:AP+4,DP/HP+3",n_turns:3,medium,재검수 수정
+X08818,1,"집행 : 적 1 파괴시, 적 필드 맨 뒤 유닛 1에게 업보상태를 3턴간 부여한다.",on_kill,∅,∅,last_enemy_field_unit,apply_status,status=업보;turns=3;filter=바로 발동하지 않음,n_turns:3,high,재검수 수정
+X08818,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08818,3,"업보 상태 : 상태 유지턴과 AP의 차이(절대값)만큼 HP감소, 무한턴으로 부여될 경우 9로 취급.",on_status_start,∅,∅,self,modify_stats,"hp=-(|상태 유지턴-자신 AP|, 무한턴=9)",n_turns:3,medium,재검수 수정
+X08819,1,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08819,2,자신을 제외한 아군 필드 유닛 전체의 AP를 1씩 증가시키고,on_attack,자신 제외 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08819,3,증가한 AP 수치의 합만큼 자신의 HP를 증가시킨다.,on_attack,∅,∅,self,modify_stats,hp=+(증가한 AP 합),this_attack,medium,재검수 수정
+X08820,1,"재보 : 적 1 파괴시, 아이템을 장착하지 않은 아군 핸드 유닛 1에게 ""마법맷돌""을 장착시킨다.",on_kill,아이템을 장착하지 않은 아군 핸드 유닛,∅,ally_hand_unit_one,equip_card,마법맷돌 장착,instant,high,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08820,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08820,3,"마법맷돌 : 0 / 0 / +2, 10%",passive,아이템 장착=마법맷돌,∅,equipped_unit,modify_stats,hp=+2,while_equipped,medium,재검수 수정
+X08820,4,"마법맷돌 : 0 / 0 / +2, 10%",on_equip,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 추가
+X08821,1,"삼림 : AP 1 이상 공격시, 적 필드 행동가능한 다음 위치 유닛 1의 AP/DP/HP를 아군 백필드 ""대나무숲"" 지형 수 절반(올림)만큼 감소시킨다.",on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,ap=-(대나무숲 지형 수 절반(올림));dp=-(대나무숲 지형 수 절반(올림));hp=-(대나무숲 지형 수 절반(올림)),n_turns:1,medium,재검수 수정
+X08821,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08822,1,"일섬 : 공격시, 적 필드 유닛의 공격기술이 석화, 매료, 순화, 기술간파, 환상봉인, 환상제어 이면 파괴한다.",on_attack,적 유닛의 공격기술이 석화·매료·순화·기술간파·환상봉인·환상제어,∅,enemy_field_unit_1,destroy,적 유닛 파괴,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08822,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08822,3,"실패시, 상대의 AP-2.",on_attack,상대 유닛을 파괴하지 못함,∅,enemy_field_unit_1,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X08823,1,"언력 : AP 1 이상 공격시, 상대의 이름 수 절반(내림)만큼 자신의 AP를 증가시키고 DP를 1 증가시킨 후 공격한다.",on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(상대 이름 수 절반(내림)),this_attack,medium,재검수 수정
+X08823,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08823,3,DP를 1 증가시킨 후 공격한다.,on_attack,AP 1 이상 공격,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X08824,1,"천의 : AP 1 이상 공격시, 아군 백필드 곤륜 지형 수이하 레벨인, 지형을 제외한 적 핸드 카드 1의 무소울을 영구히 1 증가시킨다.",on_attack,"AP 1 이상 공격, 적 핸드 카드 레벨이 아군 백필드 곤륜 지형 수 이하",∅,enemy_hand_card_one,modify_level,level=+1;filter=무소울 영구 증가,permanent,medium,재검수 수정
+X08824,2,"신령 : 자신 파괴시, 아군 필드 맨 뒤에 자신 속성별로 지정된 카드를 ●●레벨로 생성한다.",on_destroy,∅,∅,last_ally_field_unit,create_card,"card=암흑:견야차/불:아그니/물:북해빙병/숲:팬더/금속:보라매/대지:몽식맥/빛:선학;count=1;filter=자신 속성별 지정 카드, ●●레벨",instant,medium,재검수 수정
+X08825,1,"질서 : 공격시, 아군 필드 유닛 전체 각각 AP2,HP1을 증가시키고, 상대를 제외한 적 필드 유닛 전체 AP/HP를 각각 1씩 감소시킨다.",on_attack,∅,∅,all_allies,modify_stats,ap=+2;hp=+1,n_turns:1,high,재검수 수정
+X08825,2,섀도우오라(강림상태부여) : ○ - 자신에게 강림상태를 3턴간 부여한다.,activated,∅,∅,self,apply_status,status=강림,n_turns:3,high,재검수 수정
+X08825,3,"강림상태 : 상태 해제시, 자신의 AP/DP/HP를 영구히 1 증가시킨 후, 화신의권능 방어기술을 영구히 추가 부여한다.",on_status_end,∅,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,permanent,medium,재검수 수정
+X08825,4,화신의권능 방어기술을 영구히 추가 부여한다.,on_status_end,∅,∅,self,grant_skill,skill=화신의권능 방어기술,permanent,high,재검수 수정
+X08825,5,"화신의권능 : 자신 파괴시, 아군 핸드 빈공간에 ""용사의습격"" 또는 ""용의보주"" 1을 생성한다.",on_destroy,∅,∅,ally_empty_slot,create_card,용사의습격 또는 용의보주 1 생성,instant,medium,상태·소환 효과
+X08825,6,상대를 제외한 적 필드 유닛 전체 AP/HP를 각각 1씩 감소시킨다.,on_attack,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08826,1,"혼돈 : 공격시,  아군 핸드 카드 수 레벨이하인 레벨의 적 핸드 카드 1을 ""판도라의상자""로 교체하고",on_attack,적 핸드 카드 레벨이 아군 핸드 카드 수 이하,∅,enemy_hand_card_one,transform_card,판도라의상자로 교체,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08826,2,섀도우오라(강림상태부여) : ○ - 자신에게 강림상태를 3턴간 부여한다.,activated,∅,∅,self,apply_status,status=강림,n_turns:3,high,재검수 수정
+X08826,3,"강림상태 : 상태 해제시, 자신의 AP/DP/HP를 영구히 1 증가시킨 후, 화신의권능 방어기술을 영구히 추가 부여한다.",on_status_end,∅,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,permanent,medium,재검수 수정
+X08826,4,화신의권능 방어기술을 영구히 추가 부여한다.,on_status_end,∅,∅,self,grant_skill,skill=화신의권능 방어기술,permanent,high,재검수 수정
+X08826,5,"화신의권능 : 자신 파괴시, 아군 핸드 빈공간에 ""용사의습격"" 또는 ""용의보주"" 1을 생성한다.",on_destroy,∅,∅,ally_empty_slot,create_card,용사의습격 또는 용의보주 1 생성,instant,medium,상태·소환 효과
+X08826,6,"적 핸드 카드 1이 ""판도라의상자""면 적 핸드 카드 1을 소각한다.",on_attack,적 핸드 카드 1이 판도라의상자,∅,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,상태·후속 효과 분리
+X08826,7,"리턴카드 상태 : 상태 해제시, 덱포인트가 50미만인 아군 소각장 맨 위의 카드 1을 아군 핸드 빈공간 1로 이동시킨다.",on_status_end,아군 소각장에 덱포인트 50 미만 카드가 있음,∅,ally_discard_pile,move_card,소각장 맨 위 덱포인트 50 미만 카드 1을 핸드 빈공간으로 이동,instant,medium,상태·후속 효과 분리
+X08826,8,리턴카드 상태가 발동되며,on_summon,∅,∅,self,apply_status,status=리턴카드,instant,medium,재검수 수정
+X08827,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사;turns=2;filter=바로 발동하지 않음,n_turns:2,high,재검수 수정
+X08827,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울 또는 NCS소울;count=-1,instant,medium,재검수 수정
+X08827,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08827,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,high,재검수 수정
+X08827,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,∅,ally_hand_unit_one,modify_level,"level=2;filter=원본 속성 유소울 2레벨로 변경(무속성은 NCS소울), 영구 변경 아님",instant,medium,재검수 수정
+X08828,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사;turns=2;filter=바로 발동하지 않음,n_turns:2,high,재검수 수정
+X08828,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울 또는 NCS소울;count=-1,instant,medium,재검수 수정
+X08828,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08828,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,high,재검수 수정
+X08828,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,∅,ally_hand_unit_one,modify_level,"level=2;filter=원본 속성 유소울 2레벨로 변경(무속성은 NCS소울), 영구 변경 아님",instant,medium,재검수 수정
+X08829,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사;turns=2;filter=바로 발동하지 않음,n_turns:2,high,재검수 수정
+X08829,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울 또는 NCS소울;count=-1,instant,medium,재검수 수정
+X08829,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08829,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,high,재검수 수정
+X08829,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,∅,ally_hand_unit_one,modify_level,"level=2;filter=원본 속성 유소울 2레벨로 변경(무속성은 NCS소울), 영구 변경 아님",instant,medium,재검수 수정
+X08830,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사;turns=2;filter=바로 발동하지 않음,n_turns:2,high,재검수 수정
+X08830,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울 또는 NCS소울;count=-1,instant,medium,재검수 수정
+X08830,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08830,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,high,재검수 수정
+X08830,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,∅,ally_hand_unit_one,modify_level,"level=2;filter=원본 속성 유소울 2레벨로 변경(무속성은 NCS소울), 영구 변경 아님",instant,medium,재검수 수정
+X08831,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,∅,∅,next_enemy_field_unit,apply_status,status=중급열사;turns=2;filter=바로 발동하지 않음,n_turns:2,high,재검수 수정
+X08831,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,중급열사 상태 발동,∅,self,remove_soul,type=유소울 또는 NCS소울;count=-1,instant,medium,재검수 수정
+X08831,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08831,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,중급열사 상태 발동,∅,self,modify_stats,dp=-1,n_turns:2,high,재검수 수정
+X08831,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,∅,ally_hand_unit_one,modify_level,"level=2;filter=원본 속성 유소울 2레벨로 변경(무속성은 NCS소울), 영구 변경 아님",instant,medium,재검수 수정
+X08832,1,"AP 1 이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(DP 수치 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08832,2,"알파C → 베타C : AP+2, HP+1.",passive,상성유닛=베타C인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,재검수 추가
+X08832,3,"알파C → 베타C : AP+2, HP+1.",passive,상성카드=베타C,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08833,1,"알파C → 베타C : AP+2, HP+1.",passive,상성카드=알파C,,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,재검수 추가
+X08833,2,"알파C → 베타C : AP+2, HP+1.",passive,상성유닛=알파C인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08834,1,"범인검거 : 공격시, 상대가 증거자료를 장착하고 있거나 상대의 이름이 유력용의자인 경우 추가 3데미지를 준 후 다음턴 생성 무소울을 2 증가시킨다.",on_attack,상대가 증거자료를 장착했거나 상대 이름이 유력용의자,∅,enemy_field_unit_1,add_bonus_damage,damage=+(3 데미지);filter=피해량 가산,this_attack,medium,재검수 수정
+X08834,2,"범인검거 : 공격시, 상대가 증거자료를 장착하고 있거나 상대의 이름이 유력용의자인 경우 추가 3데미지를 준 후 다음턴 생성 무소울을 2 증가시킨다.",on_attack,상대가 증거자료를 장착했거나 이름이 유력용의자,∅,own_player,generate_soul,type=무소울;count=+2;when=next_turn,instant,medium,재검수 수정
+X08834,3,"범인색출 : 방어시, 상대가 증거자료를 장착하고 있거나 이름이 [유력용의자]인 경우 자신이 받는 데미지를 3 감소시킨다.",on_defend,상대가 증거자료를 장착했거나 이름이 유력용의자,∅,self,reduce_damage_taken,3,this_attack,medium,재검수 수정
+X08834,4,"섀도우오라(증거수집) : ○○ - 발동시, 적 필드 맨 뒤 유닛 1에게 증거자료를 장착시킨다.",activated,적 필드 맨 뒤 유닛이 이미 아이템을 장착하지 않음,∅,last_enemy_field_unit,equip_card,증거자료 장착,while_equipped,medium,추가 능력·상태 효과
+X08835,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08835,2,해당 유닛은 핸드에서 필드로 직접 올릴 경우 하급 저주와 중급 행운이 각각 1턴씩 부여되어 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,∅,self,apply_status,status=하급저주;turns=1,n_turns:1,medium,재검수 수정
+X08835,3,해당 유닛은 핸드에서 필드로 직접 올릴 경우 하급 저주와 중급 행운이 각각 1턴씩 부여되어 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=중급행운;turns=1,n_turns:1,medium,재검수 추가
+X08835,4,하급 저주 : 코인률 -20%.,on_status_start,∅,∅,self,modify_coin,coin_rate=-20%,n_turns:1,high,추가 능력·상태 효과
+X08835,5,중급 행운 : 코인률 +30%.,on_status_start,∅,∅,self,modify_coin,coin_rate=+30%,n_turns:1,high,추가 능력·상태 효과
+X08836,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다.,on_attack,대상 레벨이 자신 이하,∅,opponent,add_bonus_damage,damage=+(추가 데미지 +1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08836,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08837,1,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0.",on_attack,"AP 1 이상, 자신의 AP와 적 AP 홀짝 동일",∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X08837,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08838,1,AP 1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP 1 이상,∅,opponent,pierce_dp,상대 DP 감소,this_attack,medium,감소량 불명
+X08838,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08839,1,AP 1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다.,on_attack,AP 1 이상,∅,opponent,flip_symbol,상대 DP 기호 반전,n_turns:1,medium,기호 조작
+X08839,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08840,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대를 공격시,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08840,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08841,1,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상,∅,opponent,swap_stats,AP와 HP 교환,n_turns:1,medium,수치 교환
+X08841,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08842,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08842,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X08843,1,"AP 1 이상 공격시, 아군 필드 자신을 제외한 행동가능하고 유지비가 제일 많은 유닛 1에게 하급강화, 하급생명회복, 하급 히어로 상태를 2턴간 부여한다.",on_attack,AP 1 이상,∅,ally_field_unit_1,apply_status,status=하급강화;turns=2,n_turns:2,medium,재검수 수정
+X08843,2,"AP 1 이상 공격시, 아군 필드 자신을 제외한 행동가능하고 유지비가 제일 많은 유닛 1에게 하급강화, 하급생명회복, 하급 히어로 상태를 2턴간 부여한다.",on_attack,AP 1 이상,,ally_field_unit_1,apply_status,status=하급생명회복;turns=2,n_turns:2,medium,재검수 추가
+X08843,3,"AP 1 이상 공격시, 아군 필드 자신을 제외한 행동가능하고 유지비가 제일 많은 유닛 1에게 하급강화, 하급생명회복, 하급 히어로 상태를 2턴간 부여한다.",on_attack,AP 1 이상,,ally_field_unit_1,apply_status,status=하급히어로;turns=2,n_turns:2,medium,재검수 추가
+X08844,1,"플래툰어택 : AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상 공격; 자신 제외 동일 소속 아군 핸드·필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08844,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08845,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지.",on_attack,AP 1 이상,∅,self,add_bonus_damage,damage=+(동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08845,2,자신 파괴시 자신 핸드 유닛 1이 파괴시킨 유닛으로 교체된다.(소울은 유지),on_destroy,자신 파괴시,∅,ally_hand_unit_one,transform_card,파괴시킨 유닛으로 교체; 소울 유지,instant,medium,복합
