@@ -1,0 +1,72 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X04516,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,SPLIT,r1은 r2~r5(종류별 분기)를 한 줄로 뭉뚱그린 중복 줄이라 삭제
+X04517,OK,c1→r1; c2→r2,,
+X04518,FIX,c1→r1,TARGET,"""적 유닛 N개를 순서대로""는 all_enemies"
+X04519,OK,c1→r1; c2→r2,,
+X04520,OK,c1→r1,,
+X04522,OK,c1→r1; c2→r2,,
+X04523,OK,c1→r1; c2→r2,,
+X04525,FIX,c1→r1; c2→r2,TARGET;COND,"교체되는 것은 ""아군 핸드 유닛 1""(마법 자신이 아님)"
+X04526,FIX,c1→r1; c2→r2,TARGET;SPLIT,"핸드로 이동은 ally_field_unit_1(조커소속), 속박 부여와 이동을 두 줄로 나눔"
+X04527,FIX,c1→r1,COND,"""일루전종족 유닛""만 대상인데 condition 비어 있음"
+X04528,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 독종족 ""유닛"" 1은 ally_hand_unit_one"
+X04530,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 골렘 ""유닛"" 1은 ally_hand_unit_one, 골렘종족 condition 누락"
+X04531,FIX,c1→r1; c2→r2,TARGET,소각장에서 핸드로 이동은 ally_discard_pile
+X04533,OK,c1→r1; c2→r2,,
+X04535,ASK,c1→r1; c2→r2; c3→r3,,"(target도 all_enemies로 고쳐야 함) r3 ""아군 LP를 감소시킨다""의 감소량이 원문에 없음. LP의 절반(내림)만큼 카드를 파괴하므로 감소량은 [절반(LP/2)] 또는 [파괴된 카드 수]일 수 있음. 사용자 확인 필요."
+X04536,FIX,c1→r1; c2→r2,COND,"""휴먼 유닛 1,2""에게만인데 condition에 빠져 있음"
+X04539,FIX,c1→r1; c2→r2,COND,"""일루전종족 유닛""만 대상인데 condition 비어 있음"
+X04542,OK,c1→r1; c2→r2,,
+X04543,FIX,c1→r1; c2→r2,COND,대상 종족 한정이 condition에 없음
+X04544,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT,slot_unit 대신 소환된 유닛(아군/적군)에 맞게 두 줄로
+X04545,OK,c1→r1,,
+X04546,FIX,c1→r1,VALUE;SPLIT,"한 줄에 +와 = 값이 섞임(hp=+차이, ap=*0) → 두 줄로"
+X04547,OK,c1→r1; c2→r2,,
+X04548,FIX,c1→r1; c2→r2; c3→r3,SPLIT;TARGET;COND,"기술 2개를 한 줄에 넣음 → 두 줄, 비스트종족 condition 누락, 소각장 이동은 ally_discard_pile"
+X04549,OK,c1→r1; c2→r2,,
+X04550,FIX,c1→r1; c2→r2,TARGET,적 필드 카드1 이동은 enemy_field_unit_1
+X04551,OK,c1→r1; c2→r2,,
+X04552,FIX,c1→r1; c2→r2,COND,"""엔젤종족 유닛""만 대상인데 condition 비어 있음"
+X04553,OK,c1→r1; c2→r2,,
+X04554,OK,c1→r1,,
+X04557,FIX,c1→r1,TARGET;SPLIT,아군 필드 유닛 1과 적군 맨 뒤 유닛(other)을 두 줄로 나눔
+X04558,FIX,c1→r1; c2→r2,TARGET;COND;SPLIT,"핸드 뮤턴트 유닛 소각은 ally_hand_all, 아군·적군 필드 다음 위치(other)를 두 줄로"
+X04561,OK,c1→r1,,
+X04563,FIX,c1→r1,VALUE;SPLIT,레벨별 4가지 값이 한 줄에 뒤섞임 → 레벨 구간별 4줄
+X04566,FIX,c1→r1,TARGET,"""적 필드 최고레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04567,OK,c1→r1,,
+X04568,FIX,c1→r1,TARGET;SPLIT,아군/적군 필드 유닛 1(other)을 두 줄로
+X04570,FIX,c1→r1; c2→r2; c3→r3,TARGET,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies"
+X04571,FIX,c1→r1,TARGET;COND,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies, 골렘종족/아이템 장착 한정 condition"
+X04572,FIX,c1→r1; c2→r2,TARGET,적 핸드 카드 소각은 enemy_hand_all
+X04573,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X04574,OK,c1→r1,,
+X04575,FIX,c1→r1; c2→r2,TARGET;COND,소각장 카드 소각은 ally_discard_pile
+X04576,FIX,c1→r1,COND,"""뱀파이어종족 유닛 1,2""에게만인데 condition에 대상이 없음"
+X04578,OK,c1→r1,,
+X04579,OK,c1→r1,,
+X04688,FIX,c1→r1; c2→r2,TARGET;COND,"적 필드 유닛1 이동은 enemy_field_unit_1, r2 유소울 조건 condition 누락"
+X04691,OK,c1→r1,,
+X04694,OK,c1→r1; c2→r2,,
+X04695,OK,c1→r1,,
+X04699,FIX,c1→r1; c2→r2,VALUE,"value가 ""키=값"" 형식이 아님"
+X04706,FIX,c1→r1,DURATION,"""무한턴""인데 duration이 n_turns:1"
+X04707,OK,c1→r1,,
+X04710,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X04713,FIX,c1→r1; c2→r2,VALUE;COND,"value 키를 card=로 통일, 앞/뒤 슬롯 조건 명시"
+X04715,OK,c1→r1,,
+X04716,OK,c1→r1,,
+X04717,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND,"value 형식 통일(damage=;order=), 리자드종족 condition 누락"
+X04720,FIX,c1→r1; c2→r2,VALUE;COND,"value 형식 통일, 솔져 소속 condition 누락"
+X04724,FIX,c1→r1; c2→r2,VALUE,교체 value 형식 통일(replacement=)
+X04725,OK,c1→r1; c2→r2; c3→r3,,
+X04726,OK,c1→r1; c2→r2; c3→r3,,
+X04730,OK,c1→r1; c2→r2; c3→r3,,
+X04731,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식 통일(damage=;type=HP)
+X04734,OK,c1→r1; c2→r2; c3→r3,,
+X04736,OK,c1→r1; c2→r2,,
+X04737,FIX,c1→r1; c2→r2,TARGET,핸드 빈공간 생성은 ally_empty_slot
+X04739,OK,c1→r1; c2→r2,,
+X04740,FIX,c1→r1,TARGET,"all_allies로 하면 아군 전체가 히어로가 됨: 대상은 ""킬수 최고 유닛 1"""
+X04832,FIX,c1→r1,VALUE,value 형식 오류
+X04881,FIX,c1→r1; c2→r2,VALUE,"r1 value 형식 오류, ""다음턴 무소울 감소""는 modify_upkeep(X04222와 동일)"
