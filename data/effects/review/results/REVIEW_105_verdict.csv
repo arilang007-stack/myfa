@@ -1,0 +1,48 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00016,FIX,c1→r1,VALUE,표기
+X00030,OK,c1→r1,,
+X00039,FIX,c1→r1; c2→r2,SPLIT;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00046,OK,c1→r1,,
+X00051,OK,c1→r1,,
+X00067,FIX,c1→r1,VALUE,표기
+X00069,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00072,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00073,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00078,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00081,FIX,c1→r1; c2→r2,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00082,FIX,c1→r1; c2→r2,VALUE,표기
+X00083,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00090,FIX,c1→r1,VALUE;SPLIT,2차 강화 소울 생성 분리
+X00092,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00094,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;TARGET;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00108,FIX,c1→r1; c2→r2,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00110,FIX,c1→r1; c2→r2,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00111,FIX,c1→r1; c2→r2; c3→r3,DURATION;INVENT;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00112,FIX,c1→r1; c2→r2,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00113,FIX,c1→r1; c2→r2,VALUE;SPLIT,2차 강화 소울 생성 분리
+X00115,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00116,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00117,FIX,c1→r1,VALUE,표기
+X00120,OK,c1→r1; c2→r2,,
+X00122,FIX,c1→r1; c2→r2,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00123,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00124,OK,c1→r1; c2→r2,,
+X00125,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00126,OK,c1→r1; c2→r2; c3→r3,,
+X00127,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,,
+X00128,FIX,c1→r1; c2→r2; c3→r3,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00129,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00131,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,VALUE;SPLIT,값 표기·지속시간을 기존 규칙에 맞춤
+X00132,FIX,c1→r1; c2→r2,INVENT;SPLIT;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00137,OK,c1→r1; c2→r2,,
+X00138,FIX,c1→r1; c2→r2; c3→r3,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00139,FIX,c1→r1; c2→r2,SPLIT;VALUE,표기
+X00140,FIX,c1→r1; c2→r2,VALUE,레벨 감소 표기
+X00142,FIX,c1→r1; c2→r2; c3→r3,INVENT,근거 없는 행 삭제
+X00143,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7,TRIGGER;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00144,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00145,FIX,c1→r1; c2→r2; c3→r3; c4→r4,MISSING;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00147,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,MISSING;SPLIT;TARGET;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00148,FIX,c1→r1; c2→r2,INVENT,근거 없는 행 삭제
+X00149,FIX,c1→r1; c2→r2; c3→r3,TRIGGER;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
+X00150,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
