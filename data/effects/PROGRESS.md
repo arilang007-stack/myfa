@@ -4004,3 +4004,4 @@ REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2
 - 12-11: REVIEW_079 직접 검수: OK 9 / FIX 34 / ASK 0, 전체 통과
 - 12-11: REVIEW_080 직접 검수: OK 9 / FIX 35 / ASK 0, 전체 통과 (068~079 OK ID 잔여 행 값 표기 재정리)
 - 12-11: REVIEW_081 직접 검수: OK 8 / FIX 40 / ASK 0, 전체 통과
+- 12-11: REVIEW_082 직접 검수: OK 6 / FIX 43 / ASK 0, 전체 통과
