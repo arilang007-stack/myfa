@@ -1,0 +1,139 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09105,1,태풍의눈 : 방어시 적 핸드 마법 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,∅,∅,enemy_hand_card_one,move_card,적 핸드 마법 1을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09105,2,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=혼박의사슬;turns=1,instant,high,재검수 수정
+X09105,3,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유소울 수);count=1;filter=아군 필드 빈공간에 소환,instant,medium,재검수 수정
+X09105,4,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유지비);count=1;filter=아군 핸드 빈공간에 소환,instant,medium,재검수 수정
+X09105,5,자신의 방어기술(태풍의눈)을 영구히 삭제한다.,on_defend,∅,∅,self,remove_ability,ability=태풍의눈 방어기술,permanent,high,재검수 수정
+X09106,1,초자연화 / : 방어시 적 핸드 최고 레벨 유닛 1을 아군 필드 맨 뒤에 행동불능으로 이동시키고 자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,∅,∅,enemy_hand_unit_one,move_card,적 핸드 최고 레벨 유닛을 아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09106,2,"해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=혼박의사슬;turns=1,instant,high,재검수 수정
+X09106,3,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유소울 수);count=1;filter=아군 필드 빈공간에 소환,instant,medium,재검수 수정
+X09106,4,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유지비);count=1;filter=아군 핸드 빈공간에 소환,instant,medium,재검수 수정
+X09106,5,자신의 방어기술(초자연화)를 영구히 삭제한다.,on_defend,∅,∅,self,remove_ability,ability=초자연화 방어기술,permanent,high,재검수 수정
+X09107,1,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,∅,∅,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09107,2,"공성지원 / : 방어시 적 핸드 카드 1을 소각하고, 아군 핸드 유닛 1에게 투석기(관통공격,+4/=1/=8) 아이템을 장착한 후 자신의 방어기술(공성지원)을 영구히 삭제한다.",on_defend,∅,∅,ally_hand_unit_one,equip_card,item=투석기,instant,medium,재검수 수정
+X09107,3,"투석기(관통공격,+4/=1/=8)",passive,아이템 장착=투석기,∅,equipped_unit,grant_skill,skill=관통공격,while_equipped,high,재검수 수정
+X09107,4,"투석기(관통공격,+4/=1/=8)",passive,아이템 장착=투석기,∅,equipped_unit,modify_stats,ap=+4,while_equipped,medium,재검수 수정
+X09107,5,"투석기(관통공격,+4/=1/=8)",passive,아이템 장착=투석기,,equipped_unit,set_stats,dp=1;hp=8,while_equipped,medium,재검수 추가
+X09107,6,자신의 방어기술(공성지원)을 영구히 삭제한다.,on_defend,∅,∅,self,remove_ability,ability=공성지원 방어기술,permanent,high,재검수 수정
+X09107,7,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=혼박의사슬;turns=1,instant,high,재검수 수정
+X09107,8,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유소울 수);count=1;filter=아군 필드 빈공간에 소환,instant,medium,재검수 수정
+X09107,9,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유지비);count=1;filter=아군 핸드 빈공간에 소환,instant,medium,재검수 수정
+X09108,1,"대지강타 / : 방어시 적 핸드 카드 1을 소각하고, 자신의 방어기술(대지강타)를 영구히 삭제한 뒤 소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고, 소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.",on_defend,∅,∅,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09108,2,자신의 방어기술(대지강타)를 영구히 삭제한 뒤,on_defend,∅,∅,self,remove_ability,ability=대지강타 방어기술,permanent,high,재검수 수정
+X09108,3,소각한 카드의 이름 수가 홀수면 적군 백필드 최고 LP인 지형1을 파괴하고,on_defend,소각한 카드 이름 수 홀수,∅,enemy_backfield_terrain,destroy,적 백필드 최고 LP 지형 1 파괴,instant,medium,공통 상태·보조 효과
+X09108,4,소각한 카드의 이름 수가 짝수면 아군 백필드 지형 1의 생성소울을 영구히 1증가시킨다.,on_defend,소각한 카드 이름 수 짝수,∅,ally_backfield_terrain,generate_soul,type=무소울;count=+1;filter=지형 생성량 영구 증가,permanent,medium,재검수 수정
+X09108,5,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=혼박의사슬;turns=1,instant,high,재검수 수정
+X09108,6,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유소울 수);count=1;filter=아군 필드 빈공간에 소환,instant,medium,재검수 수정
+X09108,7,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유지비);count=1;filter=아군 핸드 빈공간에 소환,instant,medium,재검수 수정
+X09109,1,"인연의끈 / : 방어시 적 핸드 카드 1을 소각하고, 자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후 자신의 방어기술(인연의끈)을 삭제한다.",on_defend,∅,∅,enemy_hand_card_one,destroy,적 핸드 카드 1 소각,instant,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09109,2,자신을 제외한 아군 핸드 필드 유닛 전체의 공체를 영구히 1 증가시킨 후,on_defend,자신 제외 아군 핸드·필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09109,3,자신의 방어기술(인연의끈)을 삭제한다.,on_defend,∅,∅,self,remove_ability,ability=인연의끈 방어기술,permanent,high,재검수 수정
+X09109,4,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""혼박의사슬"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=혼박의사슬;turns=1,instant,high,재검수 수정
+X09109,5,혼박의사슬 : 자신의 유소울 수와 같은 레벨의 아군 소각장 유닛을 아군 필드 빈공간에 소환하고,on_status_end,"아군 소각장에 자신의 유소울 수와 같은 레벨 유닛 존재, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유소울 수);count=1;filter=아군 필드 빈공간에 소환,instant,medium,재검수 수정
+X09109,6,자신의 유지비와 같은 레벨의 소각장 유닛을 아군 핸드 빈공간에 소환한다.,on_status_end,"아군 소각장에 자신의 유지비와 같은 레벨 유닛 존재, 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=아군 소각장 유닛(레벨=자신의 유지비);count=1;filter=아군 핸드 빈공간에 소환,instant,medium,재검수 수정
+X09110,1,"제압의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 제압시리즈 아이템 장착. 1~2레벨유닛 파괴시 - 제압의길, 3~4레벨 유닛 파괴시 제압의권위, 5~6레벨 유닛 파괴시 제압의권능, 7~8레벨 이상 유닛 파괴시 제압의보호.",on_kill,파괴한 상대 레벨 1~2,∅,self,equip_card,item=제압의길,instant,medium,재검수 수정
+X09110,2,"제압의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 제압시리즈 아이템 장착. 1~2레벨유닛 파괴시 - 제압의길, 3~4레벨 유닛 파괴시 제압의권위, 5~6레벨 유닛 파괴시 제압의권능, 7~8레벨 이상 유닛 파괴시 제압의보호.",on_kill,파괴한 상대 레벨 3~4,,self,equip_card,item=제압의권위,instant,medium,재검수 추가
+X09110,3,"제압의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 제압시리즈 아이템 장착. 1~2레벨유닛 파괴시 - 제압의길, 3~4레벨 유닛 파괴시 제압의권위, 5~6레벨 유닛 파괴시 제압의권능, 7~8레벨 이상 유닛 파괴시 제압의보호.",on_kill,파괴한 상대 레벨 5~6,,self,equip_card,item=제압의권능,instant,medium,재검수 추가
+X09110,4,"제압의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 제압시리즈 아이템 장착. 1~2레벨유닛 파괴시 - 제압의길, 3~4레벨 유닛 파괴시 제압의권위, 5~6레벨 유닛 파괴시 제압의권능, 7~8레벨 이상 유닛 파괴시 제압의보호.",on_kill,파괴한 상대 레벨 7 이상,,self,equip_card,item=제압의보호,instant,medium,재검수 추가
+X09110,5,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""켄드제압"" 상태를 자신에게 3턴간 부여합니다.",on_summon,∅,∅,self,apply_status,status=켄드제압;turns=3,n_turns:3,high,재검수 수정
+X09110,6,"켄드제압 : 소울코스트 시 아군 핸드 유닛, 아이템, 마법 카드 전체의 레벨을 1감소시킨다.(최소 2레벨, 무소울부터 감소).",on_soul_cost,∅,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 유닛·아이템·마법 전체, 최소 2레벨, 무소울부터 감소",n_turns:3,medium,재검수 수정
+X09111,1,선물하기 : 자신 파괴 시 자신 보유 Kill수만큼 상대 핸드카드 1번부터 성탄절선물 카드로 교체 : 성탄절선물 : (0 / 0 / 0).,on_destroy,∅,∅,enemy_hand_card_one,transform_card,card=성탄절선물;card_stats=0 / 0 / 0;filter=상대 핸드 1번부터 자신의 킬 수만큼,instant,medium,재검수 수정
+X09111,2,"▶ 해당 유닛은 핸드에서 필드로 소환될 때 ""산타매직"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,∅,∅,self,apply_status,status=산타매직;turns=1,instant,high,재검수 수정
+X09111,3,"★ 산타매직 상태 : 상태 해제시 아군 필드 빈공간에 ""산타의방문""마법을 소환한다.",on_status_end,아군 필드 빈공간 있음,∅,ally_empty_slot,create_card,"card=산타의방문;count=1;card_skill=공방턴 마법(○○): 적 필드 킬 수 없는 유닛에 성탄절선물 장착, 적 필드 킬 수 있는 유닛 수만큼 아군 필드 다음 위치에 마법눈덩이 소환;filter=아군 필드 빈공간",instant,high,재검수 수정
+X09113,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP 1 이상으로 공격시,∅,opponent,set_stats,dp=0,n_turns:1,high,재검수 수정
+X09113,2,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_summon,핸드에서 필드로 소환,,self,apply_status,status=마크딜리트;turns=1,instant,medium,재검수 추가
+X09113,3,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_status_end,마크딜리트 상태 해제시,∅,all_enemies,remove_symbol,"symbol=▼,★,▲",permanent,medium,재검수 수정
+X09114,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09114,2,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_summon,핸드에서 필드로 소환,,self,apply_status,status=마크딜리트;turns=1,instant,medium,재검수 추가
+X09114,3,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_status_end,마크딜리트 상태 해제시,∅,all_enemies,remove_symbol,"symbol=▼,★,▲",permanent,medium,재검수 수정
+X09116,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 상태·보조 효과 추가 분리 중
+X09116,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""마크딜리트"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,∅,∅,self,apply_status,status=마크딜리트;turns=1,instant,high,재검수 수정
+X09116,3,"마크딜리트 : 상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다.",on_status_end,∅,∅,all_enemies,remove_symbol,"symbol=▼,★,▲",permanent,high,재검수 수정
+X09117,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,HP 직접 공격,this_attack,high,∅
+X09117,2,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_summon,핸드에서 필드로 소환,,self,apply_status,status=마크딜리트;turns=1,instant,medium,재검수 추가
+X09117,3,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_status_end,마크딜리트 상태 해제시,∅,all_enemies,remove_symbol,"symbol=▼,★,▲",permanent,medium,재검수 수정
+X09118,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X09118,2,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_summon,핸드에서 필드로 소환,,self,apply_status,status=마크딜리트;turns=1,instant,medium,재검수 추가
+X09118,3,"상태 해제시 적필드 유닛 전체의 기호(▼,★,▲)를 영구히 삭제시킨다",on_status_end,마크딜리트 상태 해제시,∅,all_enemies,remove_symbol,"symbol=▼,★,▲",permanent,medium,재검수 수정
+X09119,1,"야수조련 : AP 1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,"AP 1 이상 공격, 상대가 야수",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X09119,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""변신술"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,∅,∅,self,apply_status,status=변신술;turns=1,instant,high,재검수 수정
+X09119,3,"변신술 : 상태 해제시 자신을 적 필드 맨 뒤 유닛 1과 동일한 유닛으로 변경(아이템, 상태, 킬 수 모두 포함).",on_status_end,∅,∅,self,transform_card,card=적 필드 맨 뒤 유닛 1;filter=아이템·상태·킬 수 포함 동일하게 변경,instant,medium,재검수 수정
+X09120,1,"기술간파 : AP 1 이상 공격시, 상대가 특수기술을 보유했다면 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09120,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09120,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09120,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09120,5,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09121,1,"석화공격 : AP 1 이상 공격시, 상대의 AP를 0으로 변경하고, 상대의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,ap=0;dp=+1,n_turns:1,medium,재검수 수정
+X09121,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09121,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09121,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09121,5,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09122,1,"방어강탈 : AP 1 이상 공격시, 상대에게 방어기술이 있는 경우, 상대의 방어기술을 영구히 제거하고 자신에게 제거한 방어기술을 영구히 추가부여한다.",on_attack,"AP 1 이상 공격, 상대에게 방어기술 있음",∅,enemy_field_unit_1,remove_ability,skill=방어기술,permanent,medium,재검수 수정
+X09122,2,"방어강탈 : AP 1 이상 공격시, 상대에게 방어기술이 있는 경우, 상대의 방어기술을 영구히 제거하고 자신에게 제거한 방어기술을 영구히 추가부여한다.",on_attack,"AP 1 이상 공격, 상대에게 방어기술 있음",,self,grant_skill,skill=제거한 방어기술,permanent,medium,재검수 추가
+X09122,3,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09122,4,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09122,5,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09122,6,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09124,1,"약탈공격 : AP 1 이상 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X09124,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09124,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09124,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09124,5,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09125,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X09125,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09125,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09125,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09125,5,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09126,1,순화능력 : AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,"AP 1 이상 공격, 상대 AP가 5 이상",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09126,2,해당 카드는 1차 강화능력을 가지고 있습니다.,passive,∅,∅,self,grant_skill,skill=1차 강화능력,while_on_field,high,재검수 수정
+X09126,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X09126,4,소환시 하급생명회복 상태를 2턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=2,n_turns:2,high,재검수 수정
+X09126,5,하급생명회복 상태 : HP+1.,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:2,high,재검수 수정
+X09127,1,필드 소환시 상실의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=상실의유대;turns=무한턴,persistent,high,재검수 수정
+X09127,2,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가",passive,상실의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 스니치 유닛 수),persistent,medium,재검수 수정
+X09127,3,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가",passive,상실의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 터스트 유닛 수),persistent,medium,재검수 추가
+X09127,4,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가",passive,상실의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 게프 유닛 수);hp=+(자신 제외 핸드·필드 게프 유닛 수),persistent,medium,재검수 추가
+X09128,1,필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=폭염의유대;turns=무한턴,persistent,high,재검수 수정
+X09128,2,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가",passive,폭염의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 팔리시 유닛 수),persistent,medium,재검수 수정
+X09128,3,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가",passive,폭염의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 베니아 유닛 수),persistent,medium,재검수 추가
+X09128,4,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가",passive,폭염의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 디컨 유닛 수);hp=+(자신 제외 핸드·필드 디컨 유닛 수),persistent,medium,재검수 추가
+X09129,1,필드 소환시 북극의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=북극의유대;turns=무한턴,persistent,high,재검수 수정
+X09129,2,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가",passive,북극의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 트윈폴 유닛 수),persistent,medium,재검수 수정
+X09129,3,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가",passive,북극의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 폴락 유닛 수),persistent,medium,재검수 추가
+X09129,4,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가",passive,북극의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 폴칸 유닛 수);hp=+(자신 제외 핸드·필드 폴칸 유닛 수),persistent,medium,재검수 추가
+X09130,1,필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=작은자의유대;turns=무한턴,persistent,high,재검수 수정
+X09130,2,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가",passive,작은자의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 닉키 유닛 수),persistent,medium,재검수 수정
+X09130,3,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가",passive,작은자의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 히트브로 유닛 수),persistent,medium,재검수 추가
+X09130,4,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가",passive,작은자의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 프린 유닛 수);hp=+(자신 제외 핸드·필드 프린 유닛 수),persistent,medium,재검수 추가
+X09131,1,필드 소환시 기갑의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=기갑의유대;turns=무한턴,persistent,high,재검수 수정
+X09131,2,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가",passive,기갑의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 엉클빅 유닛 수),persistent,medium,재검수 수정
+X09131,3,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가",passive,기갑의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 레이어 유닛 수),persistent,medium,재검수 추가
+X09131,4,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가",passive,기갑의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 퍼렌 유닛 수);hp=+(자신 제외 핸드·필드 퍼렌 유닛 수),persistent,medium,재검수 추가
+X09132,1,필드 소환시 지저의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=지저의유대;turns=무한턴,persistent,high,재검수 수정
+X09132,2,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가",passive,지저의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 슬린 유닛 수),persistent,medium,재검수 수정
+X09132,3,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가",passive,지저의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 드레일 유닛 수),persistent,medium,재검수 추가
+X09132,4,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가",passive,지저의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 트론 유닛 수);hp=+(자신 제외 핸드·필드 트론 유닛 수),persistent,medium,재검수 추가
+X09133,1,필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다,on_summon,∅,∅,self,apply_status,status=뇌광의유대;turns=무한턴,persistent,high,재검수 수정
+X09133,2,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 버마 유닛 수),persistent,medium,재검수 수정
+X09133,3,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 네퍼 유닛 수),persistent,medium,재검수 추가
+X09133,4,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 티아 유닛 수);hp=+(자신 제외 핸드·필드 티아 유닛 수),persistent,medium,재검수 추가
+X09134,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09134,2,해당 유닛은 필드 소환시 상실의 유대 상태가 무한턴 부여됩니다.,on_summon,∅,∅,self,apply_status,status=상실의유대;turns=무한턴,persistent,high,재검수 수정
+X09134,3,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 스니치 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 스니치 유닛 수),persistent,medium,재검수 수정
+X09134,4,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 터스트 유닛 수,∅,self,modify_stats,hp=+(자신 제외 핸드·필드 터스트 유닛 수),persistent,medium,재검수 수정
+X09134,5,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 게프 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 게프 유닛 수);hp=+(자신 제외 핸드·필드 게프 유닛 수),persistent,medium,재검수 수정
+X09135,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09135,2,해당 유닛은 필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다.,on_summon,∅,∅,self,apply_status,status=폭염의유대;turns=무한턴,persistent,high,재검수 수정
+X09135,3,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 팔리시 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 팔리시 유닛 수),persistent,medium,재검수 수정
+X09135,4,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 베니아 유닛 수,∅,self,modify_stats,hp=+(자신 제외 핸드·필드 베니아 유닛 수),persistent,medium,재검수 수정
+X09135,5,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 디컨 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 디컨 유닛 수);hp=+(자신 제외 핸드·필드 디컨 유닛 수),persistent,medium,재검수 수정
+X09136,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09136,2,해당 유닛은 필드 소환시 북극의 유대 상태가 무한턴 부여됩니다.,on_summon,∅,∅,self,apply_status,status=북극의유대;turns=무한턴,persistent,high,재검수 수정
+X09136,3,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트윈폴 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 트윈폴 유닛 수),persistent,medium,재검수 수정
+X09136,4,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴락 유닛 수,∅,self,modify_stats,hp=+(자신 제외 핸드·필드 폴락 유닛 수),persistent,medium,재검수 수정
+X09136,5,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴칸 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 폴칸 유닛 수);hp=+(자신 제외 핸드·필드 폴칸 유닛 수),persistent,medium,재검수 수정
+X09137,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09137,2,해당 유닛은 필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다.,on_summon,∅,∅,self,apply_status,status=작은자의유대;turns=무한턴,persistent,high,재검수 수정
+X09137,3,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 닉키 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 닉키 유닛 수),persistent,medium,재검수 수정
+X09137,4,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 히트브로 유닛 수,∅,self,modify_stats,hp=+(자신 제외 핸드·필드 히트브로 유닛 수),persistent,medium,재검수 수정
+X09137,5,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 프린 유닛 수,∅,self,modify_stats,ap=+(자신 제외 핸드·필드 프린 유닛 수);hp=+(자신 제외 핸드·필드 프린 유닛 수),persistent,medium,재검수 수정
