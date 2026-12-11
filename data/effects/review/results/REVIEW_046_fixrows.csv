@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01998,1,+1 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,∅
+X01998,2,HC+2,passive,∅,∅,equipped_unit,modify_coin,hp_coin=+2,while_equipped,medium,HC 약어 의미는 미확정. 원문 수치 HC+2를 그대로 보존하며 숫자 증감 동작만 분류.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X01998,3,자폭공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=자폭공격,while_equipped,high,∅
+X01998,4,자신의 AP/DP/HP를 모두 더해서 공격한다,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP+자신 HP,this_attack,medium,재검수 수정
+X01998,5,공격후 소멸,on_attack,자폭공격 발동,∅,self,destroy,∅,instant,medium,공격 후 자신 파괴
+X02027,1,=6,passive,∅,∅,equipped_unit,set_stats,hp=6,while_equipped,high,∅
+X02027,2,타임어택기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=타임어택,while_equipped,high,∅
+X02027,3,"AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다",on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,재검수 수정
+X02030,1,+1 / 0 / =4,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0,while_equipped,high,∅
+X02030,2,=4,passive,∅,∅,equipped_unit,set_stats,hp=4,while_equipped,high,∅
+X02030,3,HC+1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,HC 약어 의미 미확정. 원문 수치만 보존.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02030,4,연합공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연합공격,while_equipped,high,∅
+X02030,5,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(동일 능력 유닛 수),this_attack,medium,재검수 수정
+X02032,1,+1,passive,∅,∅,equipped_unit,modify_stats,ap=+1,while_equipped,high,∅
+X02032,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X02032,3,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X02032,4,DC+1,passive,∅,∅,equipped_unit,modify_coin,dp_coin=+1,while_equipped,medium,DC 약어 의미 미확정. 원문 수치만 보존.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02032,5,돌진공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,∅
+X02032,6,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X02049,1,+3 / ▼1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=▼1;hp=+1,while_equipped,high,∅
+X02049,2,기술봉쇄공격부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,∅
+X02049,3,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02049,4,HC+1,passive,상성카드=왕녀브륜힐트,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,HC 약어 의미 미확정. 원문 수치만 보존.; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02049,5,HP+1,passive,상성카드=왕녀브륜힐트,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,∅
+X02049,6,+10%,passive,상성카드=왕녀브륜힐트,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02059,1,+3 / =1 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=+3;hp=+3,while_equipped,high,∅
+X02059,2,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X02059,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,high,∅
+X02059,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
