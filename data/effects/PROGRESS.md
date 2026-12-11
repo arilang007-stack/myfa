@@ -3968,3 +3968,4 @@ REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2
 - 12-11: REVIEW_042 직접 검수: OK 27 / FIX 10 / ASK 0, 전체 통과 (▲▼ 아이템 수치 의미는 deferred_fixes.md에 질문 대기)
 - 12-11: REVIEW_043 직접 검수: OK 20 / FIX 12 / ASK 0, 전체 통과
 - 12-11: REVIEW_044 직접 검수: OK 22 / FIX 12 / ASK 0, 전체 통과
+- 12-11: REVIEW_045 직접 검수: OK 21 / FIX 14 / ASK 0, 전체 통과
