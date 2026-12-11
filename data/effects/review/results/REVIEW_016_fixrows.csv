@@ -105,3 +105,4 @@ X03842,3,"중급저주상태,",activated,적군 필드 유닛 1·2,∅,enemy_fie
 X03842,4,"중급저주상태,",activated,∅,∅,enemy_field_unit_2,apply_status,status=중급저주;coin_probability=-30%,n_turns:3,high,재검수 추가
 X03842,5,업화 / 상태를 3턴간 부여한다.,activated,적군 필드 유닛 1·2,∅,enemy_field_unit_1,apply_status,status=업화;hp_damage=킬수×2,n_turns:3,high,재검수 수정
 X03842,6,업화 / 상태를 3턴간 부여한다.,activated,∅,∅,enemy_field_unit_2,apply_status,status=업화;hp_damage=킬수×2,n_turns:3,high,재검수 추가
+X03678,1,아군 필드 유닛 이름 첫 글자가 동일한 유닛수만큼 해당 유닛 각각 AP DP HP 1씩 증가시킨다,activated,아군 필드 유닛 이름 첫 글자가 같은 유닛 존재,,all_allies,modify_stats,ap=+N;dp=+N;hp=+N;N=이름 첫 글자가 같은 아군 필드 유닛 수,n_turns:1,high,사용자확정1211: 같은 글자 유닛 수만큼 +N
