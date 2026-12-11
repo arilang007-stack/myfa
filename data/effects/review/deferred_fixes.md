@@ -17,3 +17,4 @@
 - (114) X07088 '킬 수만큼 아군 필드 유닛 HP 영구 상승'은 hp=+(자신 킬 수)로 해석(각 아군 +킬수). 다른 해석 가능성 — 사용자 확인 대기.
 - (115) merge 시 스캔: 상대 대상 modify_stats/set_stats/swap_stats/replace_skill 이 this_attack 인 행 → n_turns:1 (남은 곳: X07270, X04806, X04914, X04931, X00143). 상성 파트너 target other → all_allies+PC 조건 통일(062~112). 코인 표기 AC/HC/DC/C/%/→ ap_coin/hp_coin/dp_coin/coin/coin_rate 통일.
 - (116) 파트너 방향: 'A → B : 효과'는 B가 받음. 1차강화 계열(X07214~X07220) master는 방향이 반대로 되어 있어 정정함. 062~115의 비슷한 카드도 merge 전 방향 점검 필요(조사 후 목록화).
+- (117) merge 시: add_bonus_damage target을 전부 self로 통일(현재 opponent/self 혼재). 상태 단계표(카르마/키스멧/히어로)는 table= 문자열 그대로 두고 정규화 단계에서 표 형식 확정.
