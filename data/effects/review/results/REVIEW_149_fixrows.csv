@@ -17,7 +17,7 @@ X08765,2,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군
 X08765,3,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=체인징컬러;turns=1,n_turns:1,high,재검수 수정
 X08765,4,섀도우오라(차원의진화) : ○ - 자신에게 차원의진화 상태를 3턴간 부여한다.,activated,∅,∅,self,apply_status,status=차원의진화;turns=3,n_turns:3,high,재검수 수정
 X08765,5,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,modify_upkeep,upkeep=+1,permanent,medium,재검수 수정
-X08765,6,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,modify_stats,ap=+2;dp=+2;hp=+2,permanent,medium,재검수 수정
+X08765,6,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,modify_stats,ap=+2;hp=+2,permanent,medium,재검수 수정
 X08765,7,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,grant_skill,skill=새크리파이스,permanent,high,재검수 수정
 X08765,8,"새크리파이스 : 자신 파괴시, 상대가 자신의 레벨보다 높은 유닛이면 아군 백필드 지형 1을 파괴한 후 함께 파괴한다.",on_destroy,파괴시킨 상대가 자신의 레벨보다 높은 유닛,∅,ally_backfield_terrain,destroy,아군 백필드 지형 1 파괴,instant,medium,개별 능력 분리
 X08766,1,기술파괴 : AP1 이상 공격시 상대 특수기술을 일반공격으로 변경후 상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정

@@ -69,13 +69,13 @@ X07762,2,"섀도우펌핑 : AP,HP+1",activated,,○~○○○,self,modify_stats,
 X07762,3,섀도우스킬 : 페어리콜 or 정령의도움,activated,,○○,self,grant_skill,skill=페어리콜 또는 정령의도움,n_turns:1,medium,재검수 추가
 X07762,4,섀도우쉬프트 : 하급강화 or 생명회복 후 영구화,activated,,○○○,self,apply_status,status=하급강화 또는 생명회복;영구화,permanent,medium,재검수 추가
 X07764,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술 보유 조건을 특수기술로 한정하지 않음.
-X07764,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07764,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07764,3,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07764,4,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07764,5,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07764,6,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,self,destroy,,instant,high,재검수 추가
 X07765,1,"AP 1 이상 공격시 상대 AP-2, DP-2",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,∅
-X07765,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07765,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07765,3,"자신 레벨만큼 적 필드유닛 1,2,3의 AP/DP 감소후 자신 파괴",activated,,○○○,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07765,4,"자신 레벨만큼 적 필드유닛 1,2,3의 AP/DP 감소후 자신 파괴",activated,,○○○,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07765,5,"자신 레벨만큼 적 필드유닛 1,2,3의 AP/DP 감소후 자신 파괴",activated,,○○○,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
@@ -83,7 +83,7 @@ X07765,6,"자신 레벨만큼 적 필드유닛 1,2,3의 AP/DP 감소후 자신 �
 X07765,7,"데스솔콜렉터N → 나이트라이더 : AP+2, HP+3, AC+1",passive,상성카드=나이트라이더,∅,self,modify_stats,ap=+2;hp=+3,while_on_field,high,재검수 추가
 X07765,8,"데스솔콜렉터N → 나이트라이더 : AP+2, HP+3, AC+1",passive,상성카드=나이트라이더,∅,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
 X07766,1,"AP 1 이상으로 공격시 상대는 AP-1, DP-1",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,∅
-X07766,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07766,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07766,3,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_1,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07766,4,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_2,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
 X07766,5,"자신의 레벨만큼 적 필드 유닛 1,2,3은 AP/DP 감소 후 자신 파괴",activated,,○○○,enemy_field_unit_3,modify_stats,ap=-자신 레벨;dp=-자신 레벨,n_turns:1,high,재검수 추가
@@ -95,7 +95,7 @@ X07766,10,"마녀의비약 장착시 : AP/HP+2, DC-1",passive,마녀의비약 �
 X07766,11,"홍과 장착시 : AP/HP+2, DC-1",passive,홍과 장착,∅,self,modify_stats,ap=+2;hp=+2,while_equipped,high,재검수 추가
 X07766,12,"홍과 장착시 : AP/HP+2, DC-1",passive,홍과 장착,∅,self,modify_coin,dp_coin=-1,while_equipped,high,재검수 추가
 X07769,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
-X07769,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07769,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07769,3,"적 필드 유닛 1,2의 DP -2",activated,,○○○,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,high,재검수 추가
 X07769,4,"적 필드 유닛 1,2의 DP -2",activated,,○○○,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,high,재검수 추가
 X07769,5,"카오틱비스트 → 헬크리처 : AP/DP/HP+1, C+1",passive,상성카드=헬크리처,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 추가
@@ -106,7 +106,7 @@ X07769,9,"불의오카리나 장착시 : AP/HP+2, AC+1",passive,불의오카리�
 X07769,10,"불의오카리나 장착시 : AP/HP+2, AC+1",passive,불의오카리나 장착,∅,self,modify_coin,ap_coin=+1,while_equipped,high,재검수 추가
 X07770,1,상대는 AP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
 X07770,2,DP+1,on_attack,AP≥1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,재검수 추가
-X07770,3,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07770,3,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07770,4,"적 필드 유닛 1,2의 DP -2",activated,,○○○,enemy_field_unit_1,modify_stats,dp=-2,n_turns:1,high,재검수 추가
 X07770,5,"적 필드 유닛 1,2의 DP -2",activated,,○○○,enemy_field_unit_2,modify_stats,dp=-2,n_turns:1,high,재검수 추가
 X07770,6,"아쿠아아이 → 루나틱비스트 : AP/HP+2, AC+2",passive,상성카드=루나틱비스트,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
@@ -115,7 +115,7 @@ X07770,8,"불꽃의시약 장착시 : AP+3, HP+2",passive,불꽃의시약 장착
 X07770,9,"기억의수정구 장착시 : AP+3, HP+2",passive,기억의수정구 장착,∅,self,modify_stats,ap=+3;hp=+2,while_equipped,high,재검수 추가
 X07770,10,DP+1,on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,∅
 X07774,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,∅
-X07774,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07774,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07774,3,자신 제외한 아군 필드 유닛 1의 공방체 +1,activated,자신 제외한 아군 필드 유닛 1,○○○,all_allies,modify_stats,ap=+1;dp=+1;hp=+1;count=1,n_turns:1,high,재검수 추가
 X07774,4,"선더닛시 → 물의정령술사 : AP/HP+2, DP+1, AC+1",passive,상성카드=물의정령술사,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,high,재검수 추가
 X07774,5,"선더닛시 → 물의정령술사 : AP/HP+2, DP+1, AC+1",passive,상성카드=물의정령술사,∅,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
@@ -123,16 +123,16 @@ X07774,6,"물방울주머니 장착시 : AP+4, 코인확률+10%",passive,물방�
 X07774,7,"물방울주머니 장착시 : AP+4, 코인확률+10%",passive,물방울주머니 장착,∅,self,modify_coin,coin_rate=+10%,while_equipped,high,재검수 추가
 X07774,8,"낙뢰의망토 장착시 : AP+3, HP+2",passive,낙뢰의망토 장착,∅,self,modify_stats,ap=+3;hp=+2,while_equipped,high,재검수 추가
 X07775,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,dp=0,n_turns:1,high,∅
-X07775,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07775,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07775,3,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 파괴,activated,,○,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,high,재검수 추가
 X07775,4,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 파괴,activated,,○,self,destroy,,instant,high,재검수 추가
 X07775,5,"스트롱빈N → 쓰론빈 : AP+1, HP+1",passive,상성카드=쓰론빈,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
 X07777,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
-X07777,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07777,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07777,3,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 파괴,activated,,○,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,high,재검수 추가
 X07777,4,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 파괴,activated,,○,self,destroy,,instant,high,재검수 추가
 X07778,1,AP 1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,dp=0,n_turns:1,high,∅
-X07778,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07778,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07778,3,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 소멸,activated,,○,own_player,generate_soul,type=숲소울;count=자신 레벨+1;when=this_turn,instant,high,재검수 추가
 X07778,4,자신 레벨+1 만큼 해당 턴 숲소울 증가 후 자신 소멸,activated,,○,self,destroy,,instant,high,재검수 추가
 X07778,5,"메탈팬더 → 포레스원더러 : AP/HP+2, AC+2",passive,상성카드=포레스원더러,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 추가
@@ -141,23 +141,23 @@ X07778,7,"각성의열매 장착시 : DP+1, HP+3",passive,각성의열매 장착
 X07778,8,"태엽장치 장착시 : AP/DP/HP+1, C+1",passive,태엽장치 장착,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,재검수 추가
 X07778,9,"태엽장치 장착시 : AP/DP/HP+1, C+1",passive,태엽장치 장착,∅,self,modify_coin,coin=+1,while_equipped,high,재검수 추가
 X07779,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
-X07779,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
-X07779,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 추가
+X07779,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07779,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 추가
 X07779,4,"워락커맨더 → 정복자 : AP+4, HP+2",passive,상성카드=정복자,∅,self,modify_stats,ap=+4;hp=+2,while_on_field,high,재검수 추가
 X07779,5,"스케일마스터 장착시 : DP+1, HP+3",passive,스케일마스터 장착,∅,self,modify_stats,dp=+1;hp=+3,while_equipped,high,재검수 추가
 X07779,6,"데슬 장착시 : AP+4, HP+1",passive,데슬 장착,∅,self,modify_stats,ap=+4;hp=+1,while_equipped,high,재검수 추가
 X07780,1,"AP 1 이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 장비; 공격 후,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,∅
-X07780,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
-X07780,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 추가
+X07780,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07780,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 추가
 X07781,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
-X07781,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
-X07781,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 추가
+X07781,2,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07781,3,아군 필드 아이템 장착 유닛 전체 공체 +1,activated,아이템 장착 유닛,○+○,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 추가
 X07784,1,"상대는 AP-1 , DP-1",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,약화공격.
-X07784,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07784,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07784,3,자신 제외한 아군 필드 유닛 1의 코인 +1,activated,자신 제외한 아군 필드 유닛 1,○○○,all_allies,modify_coin,coin=+1;count=1,n_turns:1,high,재검수 추가
 X07787,1,자신의 HP=1,on_attack,AP ≥ 1,∅,self,set_stats,hp=1,this_attack,high,희생공격.
 X07787,2,"감소한만큼 다음 아군의 AP,HP에 더한다",on_attack,AP≥1,∅,next_ally_field_unit,modify_stats,ap=+자신 HP 감소량;hp=+자신 HP 감소량,n_turns:1,high,재검수 추가
-X07787,3,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;dp=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
+X07787,3,해당 유닛과 동일한 소속의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,,○○,self,modify_stats,ap=+n;hp=+n;n=동일 소속 아군 필드 유닛 수(자신 제외),n_turns:1,high,재검수 추가
 X07787,4,자신 제외한 아군 필드 유닛 1의 코인확률 +10%,activated,자신 제외한 아군 필드 유닛 1,○,all_allies,modify_coin,coin_rate=+10%;count=1,n_turns:1,high,재검수 추가
 X07817,1,공격 당한 유닛이 장비면 +2추가 데미지를 준다,on_attack,AP≥1;공격 당한 유닛이 장비,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
 X07817,2,해골제작자C → 해골제작자B : AP/DP/HP+1,passive,상성카드=해골제작자B,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 추가
