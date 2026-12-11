@@ -23,7 +23,7 @@ X04662,OK,c1→r1; c2→r2,,
 X04663,FIX,c1→r1; c2→r2,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
 X04664,OK,c1→r1,,
 X04665,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
-X04666,OK,c1→r1,,
+X04666,FIX,c1→r1,VALUE,값 표기 정규화
 X04667,FIX,c1→r1; c2→r2; c3→r3,COND;DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
 X04668,FIX,c1→r1; c2→r2; c3→r3,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
 X04669,OK,c1→r1; c2→r2,,
@@ -34,10 +34,10 @@ X04674,FIX,c1→r1; c2→r2,VALUE,값 표기·지속시간을 기존 규칙에 �
 X04675,FIX,c1→r1,VALUE,값 표기·지속시간을 기존 규칙에 맞춤
 X04676,OK,c1→r1; c2→r2,,
 X04677,OK,c1→r1,,
-X04678,OK,c1→r1,,
+X04678,FIX,c1→r1,VALUE,값 표기 정규화
 X04679,FIX,c1→r1; c2→r2,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
 X04680,FIX,c1→r1; c2→r2; c3→r3; c4→r4,DURATION;VALUE,값 표기·지속시간을 기존 규칙에 맞춤
-X04682,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X04682,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;SPLIT,값 표기 정규화
 X04683,OK,c1→r1; c2→r2,,
 X04684,OK,c1→r1; c2→r2,,
 X04685,OK,c1→r1; c2→r2,,
@@ -48,8 +48,8 @@ X04692,FIX,c1→r1; c2→r2,VALUE,값 표기·지속시간을 기존 규칙에 �
 X04693,OK,c1→r1,,
 X04696,OK,c1→r1; c2→r2,,
 X04697,OK,c1→r1; c2→r2,,
-X04703,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X04703,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기 정규화
 X04704,OK,c1→r1; c2→r2; c3→r3,,
-X04709,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X04709,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,값 표기 정규화
 X04711,OK,c1→r1; c2→r2,,
 X04712,OK,c1→r1; c2→r2,,

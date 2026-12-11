@@ -82,6 +82,8 @@ X05164,1,아군 필드 유닛1과 동일한 소속의 / 아군 필드 유닛 수
 X05164,2,증가한 / 수치만큼 아군 유닛 수 만큼의 적 / 군 필드 유닛의 DP가 감소된다,activated,∅,∅,enemy_field_unit_1,modify_stats,dp=-(앞선 AP 증가량);count=아군 유닛 수,n_turns:1,medium,재검수 수정
 X05165,1,적 필드유닛 1의 레벨 만큼 아군 / 필드 맨 뒤 유닛 1에게 물리데미 / 지를 준 후,activated,아군 필드 유닛1 이상,∅,last_ally_field_unit,deal_damage,damage=적 필드 유닛1 레벨;type=physical,instant,medium,재검수 수정
 X05165,2,적 필드유닛 1을 엘 / 리프 유닛 카드로 교체한다,activated,아군 필드 유닛1 이상,∅,enemy_field_unit_1,transform_card,엘리프 유닛으로 교체,instant,high,∅
+X05166,1,아군 필드 놀 종족 유닛 전체에게 / 아군 필드 놀 종족 유닛수+1 만큼 / 의 유지턴을 가진 중급강화상태를 / 부여한 후,activated,아군 필드 놀 종족 유닛,∅,all_allies,apply_status,status=중급강화;turns=놀 유닛 수+1,variable_turns,medium,재검수 수정
+X05166,2,아군 필드 놀 종족 유 / 닛 수만큼의 적 필드 유닛에게 훈 / 련상태를 적 필드 유닛 수 만큼의 / 유지턴으로 부여한다,activated,아군 필드 놀 종족 유닛 존재,∅,enemy_field_unit_1,apply_status,status=훈련;turns=적 필드 유닛 수;count=아군 필드 놀 종족 유닛 수,variable_turns,medium,재검수 수정
 X05167,1,아군 핸드 카드 1 소각 후,activated,아군 핸드 카드 존재,∅,ally_hand_card_one,discard_card,아군 핸드 카드1 소각,instant,high,∅
 X05167,2,소각한 / 카드와 이름 수가 동일한 적 필드 / 카드 1은 행동불능상태로 아군 필 / 드 맨 뒤로 이동,activated,소각한 카드 이름 수=적 필드 카드 이름 수,∅,enemy_field_unit_1,move_card,이름 수가 소각 카드와 같은 적 필드 카드1을 행동불능으로 아군 필드 맨 뒤 이동,instant,medium,복합; 맨 뒤
 X05167,3,이동한 카드 / 의 레벨만큼 적 다음턴 생성 무소 / 울이 증가한다,activated,적 카드 이동 성공,∅,opponent,generate_soul,type=무소울;count=+(이동한 카드 레벨);when=next_turn,instant,medium,재검수 수정
