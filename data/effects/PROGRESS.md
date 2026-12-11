@@ -3976,3 +3976,4 @@ REVIEW_037 지형 41개 직접 검수: OK 27 / FIX 14 / ASK 0, 전체 통과 (P2
 - 12-11: REVIEW_050 직접 검수: OK 30 / FIX 2 / ASK 0, 전체 통과. REVIEW_051: OK 24 / FIX 8 / ASK 0, 전체 통과
 - 12-11: REVIEW_052 직접 검수: OK 29 / FIX 10 / ASK 0, 전체 통과
 - 12-11: REVIEW_053 직접 검수: OK 16 / FIX 11 / ASK 0, 전체 통과
+- 12-11: REVIEW_054 직접 검수: OK 18 / FIX 4 / ASK 0, 전체 통과
