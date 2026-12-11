@@ -1,0 +1,166 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07789,1,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 종족 아군 필드 유닛 수);hp=+(동일 종족 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07789,2,자신 제외한 아군 필드 유닛 1의 코인확률 +10%,activated,∅,∅,ally_field_unit_1,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X07789,3,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성카드=알바트로스,,self,modify_stats,ap=+1;hp=+3,while_on_field,medium,재검수 추가
+X07789,4,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성카드=알바트로스,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07789,5,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성유닛=알바트로스인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+3,while_on_field,medium,재검수 추가
+X07789,6,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성유닛=알바트로스인 아군 유닛에게만 적용,,all_allies,modify_coin,coin_rate=+20%,while_on_field,medium,재검수 추가
+X07789,7,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성카드=샤이닝호크,,self,modify_stats,ap=+2;hp=+3,while_on_field,medium,재검수 추가
+X07789,8,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,상성카드=샤이닝호크,,self,modify_coin,dp_coin=-1,while_on_field,medium,재검수 추가
+X07789,9,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,아이템 장착=황금새장,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,재검수 추가
+X07789,10,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,아이템 장착=황금새장,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 추가
+X07789,11,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,아이템 장착=스타푸룻,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,재검수 추가
+X07789,12,"알바트로스 → 블레이드호크 : AP+1, HP+3",passive,아이템 장착=스타푸룻,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 추가
+X07790,1,상대의 DP도 깎는다,on_attack,AP ≥ 1,∅,opponent,pierce_dp,∅,this_attack,high,관통공격: HP 피해 외에 DP도 감소.
+X07790,2,해당 유닛과 동일한 종족의 아군 필드 유닛 수(자신 제외)만큼 자신의 공체 증가,activated,∅,∅,self,modify_stats,ap=+(동일 종족 아군 필드 유닛 수);hp=+(동일 종족 아군 필드 유닛 수),n_turns:1,medium,재검수 수정
+X07790,3,자신 제외한 아군 필드 유닛 1의 코인확률 +10%,activated,∅,∅,ally_field_unit_1,modify_coin,coin_rate=+10%,n_turns:1,medium,재검수 수정
+X07790,4,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,상성카드=데스유니콘,,self,modify_stats,ap=+3;hp=+3,while_on_field,medium,재검수 추가
+X07790,5,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,상성유닛=데스유니콘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+3;hp=+3,while_on_field,medium,재검수 추가
+X07790,6,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,상성카드=제브라유니콘,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07790,7,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,상성카드=제브라유니콘,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07790,8,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,아이템 장착=황금마갑,,equipped_unit,modify_stats,dp=+2;hp=+3,while_equipped,medium,재검수 추가
+X07790,9,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,아이템 장착=죽음의열매,,equipped_unit,modify_stats,ap=+2;hp=+3,while_equipped,medium,재검수 추가
+X07790,10,데스유니콘 → 블랙유니콘 : AP/HP+3,passive,아이템 장착=죽음의열매,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 추가
+X07791,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,∅,opponent,apply_status,status=중급중독,n_turns:3,high,∅
+X07791,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07791,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07791,4,1턴간 시체폭발 기술 부여,activated,∅,∅,self,grant_skill,skill=시체폭발,n_turns:1,high,재검수 수정
+X07792,1,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07792,2,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07792,3,1턴간 시체폭발 기술 부여,activated,∅,∅,self,grant_skill,skill=시체폭발,n_turns:1,high,재검수 수정
+X07792,4,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성유닛=콜트휘리언인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07792,5,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성유닛=콜트휘리언인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07792,6,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성카드=콜트휘리언,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07792,7,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성카드=콜트휘리언,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X07792,8,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성카드=데스브링거,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 추가
+X07792,9,호러브링거N → 콜트휘리언: AP/HP+2,passive,아이템 장착=본쏘우,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,재검수 추가
+X07792,10,호러브링거N → 콜트휘리언: AP/HP+2,passive,아이템 장착=본쏘우,,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,재검수 추가
+X07792,11,호러브링거N → 콜트휘리언: AP/HP+2,passive,아이템 장착=검은망토,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,재검수 추가
+X07792,12,호러브링거N → 콜트휘리언: AP/HP+2,passive,아이템 장착=검은망토,,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,재검수 추가
+X07793,1,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07793,2,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07793,3,1턴간 이블피어싱 기술 부여,activated,∅,∅,self,grant_skill,skill=이블피어싱,n_turns:1,high,재검수 수정
+X07793,4,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성카드=나기니매지션N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07793,5,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성카드=나기니매지션N,,self,modify_coin,ap_coin=+2,while_on_field,medium,재검수 추가
+X07793,6,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성유닛=나기니매지션N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07793,7,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성유닛=나기니매지션N인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 추가
+X07793,8,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성카드=크렘린,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07793,9,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성카드=크렘린,,self,modify_coin,dp_coin=-1,while_on_field,medium,재검수 추가
+X07793,10,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,아이템 장착=파이어봄,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=+2,while_equipped,medium,재검수 추가
+X07793,11,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,아이템 장착=라바소드,,equipped_unit,modify_stats,ap=+3;hp=+1,while_equipped,medium,재검수 추가
+X07793,12,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,아이템 장착=라바소드,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 추가
+X07794,1,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07794,2,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07794,3,1턴간 이블피어싱 기술 부여,activated,∅,∅,self,grant_skill,skill=이블피어싱,n_turns:1,high,재검수 수정
+X07795,1,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,medium,석화공격. 한 효과문에서 AP 설정과 DP 증감을 함께 처리.
+X07795,2,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=+1,n_turns:1,medium,석화공격. 한 효과문에서 AP 설정과 DP 증감을 함께 처리.
+X07795,3,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07795,4,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07795,5,1턴간 소울회수 기술 부여,activated,∅,∅,self,grant_skill,skill=소울회수,n_turns:1,high,재검수 수정
+X07795,6,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,상성카드=판타즈믹켈피,,self,modify_stats,dp=+2;hp=+2,while_on_field,medium,재검수 추가
+X07795,7,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,상성카드=판타즈믹켈피,,self,modify_coin,coin=+2,while_on_field,medium,재검수 추가
+X07795,8,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,상성유닛=판타즈믹켈피인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07795,9,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,상성유닛=판타즈믹켈피인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+2,while_on_field,medium,재검수 추가
+X07795,10,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,상성카드=미스트비스트,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 추가
+X07795,11,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,아이템 장착=파도의주술병,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,재검수 추가
+X07795,12,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,아이템 장착=파도의주술병,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 추가
+X07795,13,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,아이템 장착=푸른산호뿔,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,재검수 추가
+X07795,14,판타즈믹켈피 → 더블카라베드N : DP/HP+2,passive,아이템 장착=푸른산호뿔,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,재검수 추가
+X07796,1,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07796,2,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07796,3,1턴간 소울회수 기술 부여,activated,∅,∅,self,grant_skill,skill=소울회수,n_turns:1,high,재검수 수정
+X07796,4,상대를 파괴시키면 다음턴 소울 생성시 소멸유닛의 소환소울 추가,on_kill,소울회수 기술 보유; 상대 유닛 파괴,∅,own_player,generate_soul,type=파괴된 유닛 소환 소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X07797,1,상대 유닛 HP 흡수,on_kill,적 레벨 ≤ 2,∅,self,modify_stats,hp=+(상대 유닛 HP 흡수),n_turns:1,low,재검수 수정
+X07797,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07797,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07797,4,1턴간 강한 치명 기술 부여,activated,∅,∅,self,grant_skill,skill=강한치명,n_turns:1,high,재검수 수정
+X07798,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X07798,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07798,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07798,4,1턴간 강한 치명 기술 부여,activated,∅,∅,self,grant_skill,skill=강한치명,n_turns:1,high,재검수 수정
+X07798,5,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,상성카드=엘프파이터N,,self,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 추가
+X07798,6,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,상성카드=엘프파이터N,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07798,7,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,상성유닛=엘프파이터N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 추가
+X07798,8,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,상성유닛=엘프파이터N인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07798,9,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,상성카드=워트롤,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 추가
+X07798,10,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,아이템 장착=스콰이어씨앗,,equipped_unit,modify_stats,ap=+3;dp=+1,while_equipped,medium,재검수 추가
+X07798,11,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,아이템 장착=스콰이어씨앗,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,재검수 추가
+X07798,12,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,아이템 장착=우든플레일,,equipped_unit,modify_stats,dp=+2;hp=+2,while_equipped,medium,재검수 추가
+X07798,13,"엘프파이터N → 트롤치프N : AP+3, HP+2",passive,아이템 장착=우든플레일,,equipped_unit,modify_coin,coin=+1,while_equipped,medium,재검수 추가
+X07799,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시.
+X07799,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07799,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07799,4,1턴간 리크리에이트 기술 부여,activated,∅,∅,self,grant_skill,skill=리크리에이트,n_turns:1,high,재검수 수정
+X07799,5,바로네스 → 영주N : AP/HP+2,passive,상성카드=바로네스,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07799,6,바로네스 → 영주N : AP/HP+2,passive,상성카드=바로네스,,self,modify_coin,ap_coin=+2,while_on_field,medium,재검수 추가
+X07799,7,바로네스 → 영주N : AP/HP+2,passive,상성유닛=바로네스인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07799,8,바로네스 → 영주N : AP/HP+2,passive,상성유닛=바로네스인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 추가
+X07799,9,바로네스 → 영주N : AP/HP+2,passive,상성카드=프림니어,,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 추가
+X07799,10,바로네스 → 영주N : AP/HP+2,passive,아이템 장착=플레이트메일,,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,재검수 추가
+X07799,11,바로네스 → 영주N : AP/HP+2,passive,아이템 장착=쌍두철퇴,,equipped_unit,modify_stats,hp=+3,while_equipped,medium,재검수 추가
+X07799,12,바로네스 → 영주N : AP/HP+2,passive,아이템 장착=쌍두철퇴,,equipped_unit,modify_coin,ap_coin=+2,while_equipped,medium,재검수 추가
+X07800,1,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X07800,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07800,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07800,4,1턴간 리크리에이트 기술 부여,activated,∅,∅,self,grant_skill,skill=리크리에이트,n_turns:1,high,재검수 수정
+X07801,1,상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,∅,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격.
+X07801,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07801,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07801,4,1턴간 어스푸쉬 기술 부여,activated,∅,∅,self,grant_skill,skill=어스푸쉬,n_turns:1,high,재검수 수정
+X07801,5,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=키레,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07801,6,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=키레,,self,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X07801,7,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=키레,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07801,8,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=키레인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07801,9,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=키레인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07801,10,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=랜드노움,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07801,11,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=랜드노움,,self,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X07801,12,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성카드=랜드노움,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X07801,13,키레 → 브로큰노움N : AP/DP/HP+1,passive,아이템 장착=모래항아리,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,medium,재검수 추가
+X07801,14,키레 → 브로큰노움N : AP/DP/HP+1,passive,아이템 장착=모래항아리,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 추가
+X07801,15,키레 → 브로큰노움N : AP/DP/HP+1,passive,아이템 장착=고대화석,,equipped_unit,modify_stats,ap=+2;dp=+2,while_equipped,medium,재검수 추가
+X07801,16,키레 → 브로큰노움N : AP/DP/HP+1,passive,아이템 장착=고대화석,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 추가
+X07802,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(자신의 코인 수-상대의 코인 수));filter=피해량 가산,this_attack,high,재검수 수정
+X07802,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07802,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07802,4,1턴간 어스푸쉬 기술 부여,activated,∅,∅,self,grant_skill,skill=어스푸쉬,n_turns:1,high,재검수 수정
+X07803,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴 잔여 무소울,∅,self,set_attack_power,attack_power=자신 AP+준비턴 잔여 무소울,this_attack,medium,재검수 수정
+X07803,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07803,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07803,4,1턴간 행운 훔치기 기술 부여,activated,∅,∅,self,grant_skill,skill=행운훔치기,n_turns:1,high,재검수 수정
+X07804,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X07804,2,소울코스트시 자신 속성 소울 +1,on_soul_cost,∅,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=this_turn,while_on_field,medium,재검수 수정
+X07804,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X07804,4,1턴간 행운 훔치기 기술 부여,activated,∅,∅,self,grant_skill,skill=행운훔치기,n_turns:1,high,재검수 수정
+X07804,5,니뮤 → 태양의정령N : AP/HP+2,passive,상성카드=니뮤,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07804,6,니뮤 → 태양의정령N : AP/HP+2,passive,상성카드=니뮤,,self,modify_coin,hp_coin=+2,while_on_field,medium,재검수 추가
+X07804,7,니뮤 → 태양의정령N : AP/HP+2,passive,상성유닛=니뮤인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X07804,8,니뮤 → 태양의정령N : AP/HP+2,passive,상성유닛=니뮤인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 추가
+X07804,9,니뮤 → 태양의정령N : AP/HP+2,passive,상성카드=구름의정령,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07804,10,니뮤 → 태양의정령N : AP/HP+2,passive,상성카드=구름의정령,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07804,11,니뮤 → 태양의정령N : AP/HP+2,passive,아이템 장착=태양신의방패,,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,재검수 추가
+X07804,12,니뮤 → 태양의정령N : AP/HP+2,passive,아이템 장착=태양신의방패,,equipped_unit,modify_coin,hp_coin=+2,while_equipped,medium,재검수 추가
+X07804,13,니뮤 → 태양의정령N : AP/HP+2,passive,아이템 장착=민스트럴박스,,equipped_unit,modify_stats,ap=+4,while_equipped,medium,재검수 추가
+X07804,14,니뮤 → 태양의정령N : AP/HP+2,passive,아이템 장착=민스트럴박스,,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 추가
+X07805,1,장착 아이템 삭제 후,activated,∅,∅,self,destroy,target=장착 아이템;filter=삭제,instant,low,재검수 수정
+X07805,2,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,"ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,medium,재검수 수정
+X07805,3,자신을 제외하고 상태가 없는 아군 필드유닛1에게 어딕션 상태 1턴간 부여,activated,자신 제외;상태 없음,∅,ally_field_unit_1,apply_status,status=어딕션,n_turns:1,high,재검수 수정
+X07805,4,로튼좀비N → 억척스런좀비N: AP/HP+1,passive,상성유닛=억척스런좀비N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X07805,5,로튼좀비N → 억척스런좀비N: AP/HP+1,passive,상성유닛=억척스런좀비N인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=-1,while_on_field,medium,재검수 추가
+X07805,6,로튼좀비N → 억척스런좀비N: AP/HP+1,passive,상성카드=억척스런좀비N,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 추가
+X07805,7,로튼좀비N → 억척스런좀비N: AP/HP+1,passive,아이템 장착=로튼콥스아이,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,medium,재검수 추가
+X07805,8,3차 강화 카드는 만능능력 유닛입니다,passive,∅,∅,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 수정
+X07805,9,아이템 착용에 있어서 제한이 전혀 없는 특징,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,재검수 수정
+X07805,10,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨이 자신 레벨 미만,∅,equipped_unit,equip_rule,소울 비용 면제,instant,high,재검수 수정
+X07806,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X07806,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,상대 DP를 무시하고 HP를 직접 공격.
+X07806,3,장착 아이템 삭제 후,activated,∅,∅,self,destroy,target=장착 아이템;filter=삭제,instant,low,재검수 수정
+X07806,4,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,activated,장착 아이템 삭제 후,∅,self,modify_stats,"ap=+(삭제된 아이템 레벨/2, 올림);hp=+(삭제된 아이템 레벨/2, 올림)",permanent,medium,재검수 수정
+X07806,5,자신을 제외하고 상태가 없는 아군 필드유닛1에게 중급분노 상태 1턴간 부여,activated,자신 제외;상태 없음,∅,ally_field_unit_1,apply_status,status=중급분노,n_turns:1,high,재검수 수정
+X07806,6,하피N → 오버로드렌더N : AP/HP+1,passive,상성카드=하피N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X07806,7,하피N → 오버로드렌더N : AP/HP+1,passive,상성카드=하피N,,self,modify_coin,coin=+1,while_on_field,medium,재검수 추가
+X07806,8,하피N → 오버로드렌더N : AP/HP+1,passive,상성유닛=하피N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X07806,9,하피N → 오버로드렌더N : AP/HP+1,passive,상성유닛=하피N인 아군 유닛에게만 적용,,all_allies,modify_coin,dp_coin=-2,while_on_field,medium,재검수 추가
+X07806,10,하피N → 오버로드렌더N : AP/HP+1,passive,아이템 장착=파이어캔들,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X07806,11,하피N → 오버로드렌더N : AP/HP+1,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X07806,12,하피N → 오버로드렌더N : AP/HP+1,passive,∅,,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 추가
+X07806,13,하피N → 오버로드렌더N : AP/HP+1,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
