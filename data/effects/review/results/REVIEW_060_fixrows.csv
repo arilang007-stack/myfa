@@ -1,0 +1,15 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02740,1,+1 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,∅
+X02740,2,AC+1,passive,∅,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 약어 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02740,3,"▼,★기호를 영구히제거후",on_equip,장착 유닛 소속=놋트,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,재검수 수정
+X02740,4,클랜 상태 3턴간부여,on_equip,장착 유닛 소속=놋트,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02740,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02741,1,+2 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,∅
+X02741,2,C+1,passive,∅,∅,equipped_unit,modify_coin,coin=+1,while_equipped,medium,C 약어 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02741,3,"▼,★기호를 영구히제거후",on_equip,장착 유닛 소속=라티노반,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,재검수 수정
+X02741,4,클랜 상태 3턴간부여,on_equip,장착 유닛 소속=라티노반,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02741,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02742,1,▲6 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=▲6;dp=0;hp=0,while_equipped,medium,∅
+X02742,2,"▼,★기호를 영구히제거후",on_equip,장착 유닛 종족=버드,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,재검수 수정
+X02742,3,스피시즈 상태 3턴간부여,on_equip,장착 유닛 종족=버드,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02742,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
