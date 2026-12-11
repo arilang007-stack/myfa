@@ -19731,7 +19731,7 @@ X07739,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 H
 X07739,2,"AP1 이상 공격시, 아군필드 다음위치에 사랑, 용기, 지혜의정령 중 1을 무작위로 소환",on_attack,AP ≥ 1; 아군 소각장 카드 3장 이상,,next_ally_field_unit,create_card,card=사랑의정령¦용기의정령¦지혜의정령;selection=random,instant,medium,재검수 수정
 X07739,3,소각장 3장 소각,on_attack,AP ≥ 1; 아군 소각장 카드 3장 이상,,ally_discard_pile,discard_card,count=3;from=아군 소각장,instant,medium,재검수 수정
 X07740,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
-X07740,2,기본코스트 1의 AP증가형 섀도우펌핑 능력,activated,,○,self,modify_stats,ap=+N(증가량 원문 미표기),n_turns:1,low,재검수 추가
+X07740,2,기본코스트 1의 AP증가형 섀도우펌핑 능력,activated,,○,self,modify_stats,ap=+1,n_turns:1,medium,사용자 확정 12-11: 섀도우펌핑=소울1 AP+1
 X07741,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 야수,,self,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
 X07741,2,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
 X07742,1,갑판원A -> 해적단원A : AC+1,passive,상성카드=갑판원A,,self,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
