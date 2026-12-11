@@ -47,7 +47,7 @@ X00940,2,"""태고의유적"" 인챈트를 다음 슬롯으로 이동",on_enchan
 X00941,1,소환소울을 모두 NCS로 변경,on_enchant,슬롯 유닛 관통공격 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 AP,∅,enemy_field_unit_1,convert_soul,to=NCS,instant,high,재검수 수정
 X00941,2,아군 핸드 빈공간으로 이동,on_enchant,슬롯 유닛 관통공격 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 AP,∅,enemy_field_unit_1,move_card,destination=아군 핸드 빈공간,instant,high,재검수 수정
 X00944,1,상급강화상태를 2턴간 부여,on_enchant,슬롯 노화공격 보유,∅,slot_unit,apply_status,status=상급강화,n_turns:2,high,인첸트1210(Opus)
-X00944,2,아군 필드 맨 뒤에 행동불능 상태로 이동,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
+X00944,2,아군 필드 맨뒤에 행동불능 상태로 이동,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,move_card,destination=아군 필드 맨 뒤;state=행동불능,instant,high,재검수 수정
 X00944,3,속박상태를 부여하여,on_enchant,슬롯 유닛 노화공격 기술 보유; 적 필드 유닛 레벨 ≤ 슬롯 유닛 이름 수,∅,enemy_field_unit_1,apply_status,status=속박;turns=유지턴,variable_turns,high,재검수 수정
 X00950,1,인챈트유지턴+1 만큼 APDP가 증가,on_enchant,슬롯 은폐공격 또는 강한은폐공격,∅,slot_unit,modify_stats,ap=+(유지턴+1);dp=+(유지턴+1),n_turns:1,high,인첸트1210(Opus)
 X00950,2,슬롯 유닛의 DP만큼 적 필드유닛 1의 공체 감소,on_enchant,슬롯 유닛 은폐공격 또는 강한 은폐공격 보유,∅,enemy_field_unit_1,modify_stats,ap=-슬롯 DP;hp=-슬롯 DP,n_turns:1,high,재검수 수정
@@ -94,7 +94,7 @@ X00976,1,자신 이름수와 레벨 차이의 절대값만큼 체력 증가,on_e
 X00976,2,해안도시동상 인챈트를 아군필드 이전 슬롯으로 이동,on_enchant,슬롯 카드가 유닛,∅,slot_enchant,move_card,destination=아군 이전 슬롯,instant,high,재검수 수정
 X00977,1,자신의 유지비 전체를 영구히 제거,on_enchant,슬롯 숲 유닛; 무소울만 있으면 1레벨로,∅,slot_unit,modify_upkeep,upkeep=0,permanent,high,인첸트1210(Opus)
 X00977,2,인첸트 적용 유닛이 무소울만 가지고 있을 경우 1레벨로 변경,on_enchant,슬롯 카드가 숲 속성 유닛; 적용 유닛이 무소울만 보유,,slot_unit,modify_level,level=1,permanent,medium,재검수 수정
-X00977,3,제거된 무소울만큼 자신의 AP가 증가한다,on_enchant,슬롯 카드가 숲 속성 유닛,∅,slot_unit,modify_stats,ap=+제거 무소울,n_turns:1,high,재검수 수정
+X00977,3,제거된 무소울만큼 자신의AP가 증가한다,on_enchant,슬롯 카드가 숲 속성 유닛,∅,slot_unit,modify_stats,ap=+제거 무소울,n_turns:1,high,재검수 수정
 X00980,1,슬롯 유닛을 파괴,on_enchant,슬롯 리빙 소속,∅,slot_unit,destroy,∅,instant,high,인첸트1210(Opus)
 X00980,2,핸드 리빙소속 유닛1을 소각,on_enchant,슬롯 카드가 리빙 소속 유닛,∅,ally_hand_unit_one,discard_card,pick=리빙 유닛1,instant,high,재검수 수정
 X00980,3,고갈상태가 2턴간 부여된 듀클레이터 유닛1을 아군 필드 다음위치에 소환,on_enchant,슬롯 카드가 리빙 소속 유닛,∅,next_ally_field_unit,create_card,card=듀클레이터;ap=hp=두 유닛 레벨합(영구),instant,high,재검수 수정
