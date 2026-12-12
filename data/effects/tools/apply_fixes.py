@@ -1,0 +1,26 @@
+# 눈 대조 정정 적용기. 사용: python3 tools/apply_fixes.py review/fixes_xxx.py  (여러 번 실행해도 결과 같음)
+# 정정 파일 형식: F=[(id,effect_no,열번호,새값)], DEL=[(id,effect_no)], ADD=[(id, [span,trigger,condition,cost,target,operation,value,duration,confidence,note])]
+# 열번호: 2 span,3 trigger,4 condition,5 cost,6 target,7 operation,8 value,9 duration,10 confidence,11 note
+import csv,sys,importlib.util
+spec=importlib.util.spec_from_file_location('fx',sys.argv[1]); fx=importlib.util.module_from_spec(spec); spec.loader.exec_module(fx)
+m='effects_master.csv'
+rows=list(csv.reader(open(m,encoding='utf-8')))
+F=getattr(fx,'F',[]); DEL=set(getattr(fx,'DEL',[])); ADD=getattr(fx,'ADD',[])
+d={}
+for a,b,c,v in F: d.setdefault((a,b),[]).append((c,v))
+ch=0
+for r in rows:
+    for c,v in d.get((r[0],r[1]),[]):
+        if r[c]!=v: r[c]=v; ch+=1
+n0=len(rows)
+rows=[r for r in rows if (r[0],r[1]) not in DEL]
+dl=n0-len(rows)
+ad=0
+for i,body in ADD:
+    exist=[r for r in rows if r[0]==i]
+    if any(r[2]==body[0] and r[7]==body[5] and r[8]==body[6] for r in exist): continue
+    no=str(max(int(r[1]) for r in exist)+1)
+    idx=max(k for k,r in enumerate(rows) if r[0]==i)
+    rows.insert(idx+1,[i,no]+body); ad+=1
+csv.writer(open(m,'w',encoding='utf-8',newline=''),lineterminator='\n').writerows(rows)
+print('changed',ch,'deleted',dl,'added',ad)
