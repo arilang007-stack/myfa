@@ -9786,7 +9786,8 @@ X03688,1,아군 3레벨 이상 유닛의 / 코인을 모두 없앤 후,activated
 X03688,2,감소 / 된 코인수만큼 다음 위치 / 에 리빙코인을 생성한다.,activated,생성 수량=앞 단계에서 제거된 코인 수,,own_player,create_card,card=리빙코인;count=제거된 코인 수;to=다음 위치,instant,medium,다음 위치 소환,공격
 X03689,1,"아군 유닛 1,",activated,증가량=적군 마법 1의 이름 글자 수,,ally_field_unit_1,modify_stats,hp=+(적군 마법 1 이름 글자 수),n_turns:1,high,,방어
 X03689,2,2의 HP를 증 / 가시킨다.,activated,증가량=적군 마법 1의 이름 글자 수,,ally_field_unit_2,modify_stats,hp=+(적군 마법 1 이름 글자 수),n_turns:1,high,,방어
-X03690,1,적군 유닛 파괴.(LP=0),activated,적군 유닛 이름 글자 수=아군 LP,,all_enemies,destroy,count=조건을 만족하는 적군 유닛,instant,low,괄호의 LP=0이 추가 발동 조건인지 표기인지 불명확;LP는 Land Point,공격
+X03690,1,적군 유닛 파괴.(LP=0),activated,아군 LP를 수만큼 적군 유닛 파괴(앞에서부터),,all_enemies,destroy,count=아군 LP(현재 LP 값);from=적 필드 앞에서부터,instant,medium,"사용자 선택 12-12: LP만큼 적 유닛 파괴(앞에서부터), 이후 아군 LP=0. 사용자도 100% 확신은 아님",공격
+X03690,2,적군 유닛 파괴.(LP=0),activated,,,own_player,modify_lp,lp=0 (파괴 수 계산 뒤 아군 LP를 0으로 만듦),instant,medium,사용자 선택 12-12: 괄호의 LP=0은 사용 후 아군 LP가 0이 되는 효과,공격
 X03691,1,다른 능력이면 각각 AP / 차이만큼 AP 증가하고 / HP 차이만큼 HP가 증가 / 한다.,activated,아군·적군 유닛을 1:1 비교;능력이 서로 다름,,other,modify_stats,ap=AP 차이;hp=HP 차이,n_turns:1,low,양쪽 중 어느 유닛에 증가시키는지 및 차이의 부호/절댓값이 불명확,공격
 X03692,1,적핸드 빈공간수 만큼 다음 / 턴 빛소울 생성하고,activated,생성량=적군 핸드 빈 공간 수,,own_player,generate_soul,type=빛소울;count=+적군 핸드 빈 공간 수;when=next_turn,instant,high,,공방
 X03692,2,백필드 / 에 적군 핸드카드 일러스트 / 복사,activated,,,other,other,action=적군 핸드 카드의 일러스트를 백필드에 복사,instant,low,카드 효과 실행과 별개인 일러스트 복사 동작의 게임 내 처리 방식이 불명확,공방
