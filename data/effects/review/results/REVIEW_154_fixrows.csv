@@ -1,0 +1,137 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08892,1,재생능력 : 공격시 자신의 HP+1.,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X08892,2,해당 카드는 소환시 열매맺기 상태와 체인징컬러 상태가 영구부여되어 소환됩니다(상태는 소환 즉시 발동합니다.).,on_summon,∅,∅,self,apply_status,status=열매맺기;turns=무한턴,permanent,medium,재검수 수정
+X08892,3,해당 카드는 소환시 열매맺기 상태와 체인징컬러 상태가 영구부여되어 소환됩니다(상태는 소환 즉시 발동합니다.).,on_summon,,,self,apply_status,status=체인징컬러;turns=무한턴,permanent,medium,재검수 추가
+X08892,4,체인징컬러 상태 : 소환시와 매턴 소울 코스트 시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 변경.,on_soul_cost,∅,∅,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,상성·상태·아이템 효과
+X08892,5,킬 수 0 : 체력의사과 ( 0 / 0 / +2 ) .,on_soul_cost,자신의 킬 수 0,∅,self,equip_card,item=체력의사과,instant,medium,재검수 수정
+X08892,6,킬 수 1~2 : 홍과 ( 흡혈공격 0 / =1 / +1 ) .,on_soul_cost,자신의 킬 수 1~2,∅,self,equip_card,item=홍과,instant,medium,재검수 수정
+X08892,7,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,on_soul_cost,자신의 킬 수 3 이상,∅,self,equip_card,item=황금사과,instant,medium,재검수 수정
+X08892,8,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,passive,아이템 장착=체력의사과,,equipped_unit,modify_stats,hp=+2,while_equipped,medium,재검수 추가
+X08892,9,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,passive,아이템 장착=홍과,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 추가
+X08892,10,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,passive,아이템 장착=홍과,,equipped_unit,set_stats,dp=1,while_equipped,medium,재검수 추가
+X08892,11,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,passive,아이템 장착=홍과,,equipped_unit,grant_skill,skill=흡혈공격,while_equipped,medium,재검수 추가
+X08892,12,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,passive,아이템 장착=황금사과,,equipped_unit,modify_stats,ap=+2;hp=+4,while_equipped,medium,재검수 추가
+X08894,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1.,on_destroy,자신 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08895,1,"방어시, 상대 유닛이 야수면 받는 데미지 2점 감소.",on_defend,상대 유닛이 야수,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08897,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1.",on_attack,"AP 1 이상, 상대가 야수",∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08898,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0.",on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X08899,1,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08900,1,"AP 1 이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,"AP 1 이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08901,1,"컨센트레이트 상태: 상태 해제시, 아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않을 경우 데스상태 1턴 부여.",on_status_end,아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않음,∅,self,apply_status,status=데스;turns=1,n_turns:1,medium,재검수 수정
+X08901,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,turn_start,2차 강화 카드가 필드에 존재,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X08901,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X08901,4,해당 유닛은 소환시 컨센트레이트 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,∅,∅,self,apply_status,status=컨센트레이트;turns=1,n_turns:1,medium,재검수 수정
+X08902,1,"칠색음 : AP 1 이상 공격시, 자신의 속성을 랜덤으로 변경한 후 변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.",on_attack,AP 1 이상 공격,∅,self,change_attribute,자신 속성을 랜덤 변경,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08902,2,"공주의하사품 : 자신 파괴시, 아군 필드 최고레벨 유닛 1에게 ""용의인장"" 아이템을 장착시키고",on_destroy,∅,∅,ally_field_unit_1,equip_card,item=용의인장,instant,medium,재검수 수정
+X08902,3,"자신을 파괴한 상대 유닛의 등급이 [이벤트, 유니크] 등급이면 장착시키는 ""용의인장""의 ap/hp 수치를 영구히 1 증가시키고",on_destroy,자신을 파괴한 상대 등급이 이벤트 또는 유니크,∅,equipped_unit,modify_stats,item=용의인장;ap=+1;hp=+1,permanent,medium,재검수 수정
+X08902,4,"[시크릿, 에픽, 레전드] 등급이면 장착시키는 ""용의인장""의 ap/hp 수치를 영구히 2 증가시킨다.",on_destroy,자신을 파괴한 상대 등급이 시크릿·에픽·레전드,∅,equipped_unit,modify_stats,item=용의인장;ap=+2;hp=+2,permanent,medium,재검수 수정
+X08902,5,"용의인장 : ○, +1 / 0 / +1",passive,아이템 장착=용의인장,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X08902,6,변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.,on_attack,"AP 1 이상 공격, 변경된 속성과 동일한 속성의 적 핸드 카드 존재",∅,enemy_hand_card_one,destroy,filter=변경된 속성과 동일한 속성의 적군 핸드 카드 1,instant,medium,재검수 수정
+X08905,1,격노 : 방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_damaged,적군 유닛 공격으로 HP 감소,∅,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 수정
+X08905,2,3차 강화 카드는 만능능력 유닛입니다.,passive,∅,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08905,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08905,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,∅,equipped_unit,equip_rule,소울 비용 면제,while_on_field,high,재검수 수정
+X08907,1,"환상압도 : 방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소.",on_defend,상대가 상태 보유 유닛,∅,self,reduce_damage_taken,받는 피해 2 감소,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08907,2,3차 강화 카드는 만능능력 유닛입니다.,passive,∅,∅,self,grant_skill,skill=만능능력,while_on_field,high,재검수 수정
+X08907,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08907,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,∅,equipped_unit,equip_rule,소울 비용 면제,while_on_field,high,재검수 수정
+X08909,1,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,만능능력
+X08909,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X08909,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,while_on_field,medium,재검수 추가
+X08911,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08911,2,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.",on_soul_cost,소환 다음 턴부터 발동,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,부가 능력·장비 규칙
+X08911,3,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고 자신에게 기술봉쇄 공격기술을 추가로 부여한다.",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08911,4,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08911,5,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08911,6,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08912,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1.",on_kill,∅,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,재검수 수정
+X08912,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08912,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08912,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08912,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08912,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08912,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08913,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08913,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08913,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08913,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08913,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08913,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08913,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08914,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",∅,self,set_stats,dp=0,this_attack,medium,재검수 수정
+X08914,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08914,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08914,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08914,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08914,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08914,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08915,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,자신보다 높거나 같은 레벨 공격,∅,self,modify_stats,ap=+1,this_attack,medium,재검수 수정
+X08915,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08915,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08915,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08915,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08915,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08915,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08916,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08916,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08916,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08916,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08916,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08916,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08916,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08917,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,재검수 수정
+X08917,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,∅,∅,self,apply_status,status=응축,n_turns:4,high,재검수 수정
+X08917,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,∅,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08917,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,∅,∅,self,set_symbol,symbol=▲;filter=AP,n_turns:1,medium,재검수 수정
+X08917,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=기술봉쇄,n_turns:1,high,재검수 수정
+X08917,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,∅,∅,self,remove_status,status=전체;filter=응축 상태 제외,instant,medium,재검수 수정
+X08917,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,∅,∅,self,modify_stats,ap=+(제거한 상태 수);hp=+(제거한 상태 수),n_turns:1,medium,재검수 수정
+X08918,1,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고, 상대의 감소한 HP를 상대의 AP에 더한다.",on_attack,AP 1 이상,∅,opponent,set_stats,hp=1,this_attack,medium,재검수 수정
+X08918,2,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고, 상대의 감소한 HP를 상대의 AP에 더한다.",on_attack,AP 1 이상,,opponent,modify_stats,ap=+(상대의 감소한 HP),this_attack,medium,재검수 추가
+X08920,1,"AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,"AP 1 이상, 자신의 AP가 상대 DP보다 높음",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08921,1,"AP 1 이상 공격시, 상대의 능력이 마법능력이면 공격후 상대 AP/DP를 0으로, HP는 1로 변경시킨다.",on_attack,"AP 1 이상, 상대의 능력이 마법능력",∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X08922,1,"AP 1 이상 공격시, 상대가 야수능력이면 상대 AP/DP를 0으로 변경한다.",on_attack,"AP 1 이상, 상대가 야수능력",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08923,1,"AP 1 이상 공격시, 상대를 공격한 후 상대의 AP/DP를 2 감소시킨다.",on_attack,AP 1 이상,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,medium,재검수 수정
+X08926,1,"AP 1 이상으로 공격시, 각자의 코인 뜬 수가 같으면 방어유닛 행동불능으로 아군 필드 맨뒤 이동.",on_attack,"AP 1 이상, 각자의 코인 뜬 수가 같음",∅,opponent,move_card,방어 유닛 행동불능으로 아군 필드 맨 뒤 이동,instant,medium,조건부
+X08926,2,"AP 1 이상으로 공격시, 각자의 코인 뜬 수가 같으면 방어유닛 행동불능으로 아군 필드 맨뒤 이동.",passive,상성카드=달의마법사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08927,1,"AP 1 이상 공격시, 자신의 속성을 랜덤하게 변경하고 변경된 속성과 동일한 적군 핸드 카드 1 파괴.",on_attack,AP 1 이상,∅,enemy_hand_card_one,destroy,filter=변경된 속성과 동일한 속성의 적군 핸드 카드 1,instant,medium,재검수 수정
+X08927,2,"AP 1 이상 공격시, 자신의 속성을 랜덤하게 변경하고 변경된 속성과 동일한 적군 핸드 카드 1 파괴.",on_attack,AP 1 이상,,self,change_attribute,attribute=랜덤,instant,medium,재검수 추가
+X08927,3,"AP 1 이상 공격시, 자신의 속성을 랜덤하게 변경하고 변경된 속성과 동일한 적군 핸드 카드 1 파괴.",passive,상성카드=태양의기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08929,1,"환상폭발 : 자신 파괴시, 상대가 상태보유 유닛이면 파괴.",on_destroy,상대가 상태 보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08929,2,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=망각;turns=3,n_turns:3,high,재검수 수정
+X08929,3,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,∅,∅,self,grant_skill,skill=일반공격,n_turns:3,medium,재검수 수정
+X08929,4,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,∅,∅,self,modify_coin,coin=-1,n_turns:3,medium,1차 강화·소환 상태 효과
+X08933,1,"환상봉인 : AP 1 이상 공격시, 상대가 상태를 보유했다면 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 상태 보유",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08933,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08933,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08933,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08935,1,"화염공격 : AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,"AP 1 이상 공격, 자신의 AP가 상대 DP보다 높음",∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08935,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08935,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08935,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08936,1,"광분공격 : 공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X08936,2,"광분공격 : 공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 추가
+X08936,3,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08936,4,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,∅,∅,self,apply_status,status=하급스트랭스,n_turns:1,high,재검수 수정
+X08936,5,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,∅,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08938,1,"포인트배리어 : AP 0 이하 공격시, 상대의 특수기술을 일반공격기술로 영구히 변경시키고, 상대의 AP/HP도 영구히 3감소시킨다.",on_attack,AP 0 이하 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술을 일반공격기술로 변경,permanent,medium,재검수 수정
+X08938,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08938,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,∅,∅,self,apply_status,status=하급스트랭스,n_turns:1,high,재검수 수정
+X08938,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,∅,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08938,5,상대의 AP/HP도 영구히 3감소시킨다.,on_attack,AP 0 이하 공격,∅,enemy_field_unit_1,modify_stats,ap=-3;hp=-3,permanent,medium,재검수 수정
+X08939,1,"약탈공격 : AP 1 이상 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08939,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08939,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08939,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08940,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X08940,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08940,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,∅,∅,self,apply_status,status=하급스트랭스,n_turns:1,high,재검수 수정
+X08940,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,∅,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08942,1,"용맹공격 : AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다.",on_attack,"AP 1 이상 공격, 상대 레벨이 자신 레벨 이상",∅,enemy_field_unit_1,add_bonus_damage,damage=+(1 추가 데미지);filter=피해량 가산,this_attack,medium,재검수 수정
+X08942,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08942,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08942,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08943,1,"공포공격 : 공격시, 상대 레벨 수치가 자신 레벨 수치 이하이면 추가 1 데미지를 준다.",on_attack,상대 레벨이 자신 레벨 이하,∅,enemy_field_unit_1,add_bonus_damage,damage=+(1 추가 데미지);filter=피해량 가산,this_attack,medium,재검수 수정
+X08943,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08943,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 수정
+X08943,4,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정

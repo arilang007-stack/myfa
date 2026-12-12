@@ -1,0 +1,9 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02328,1,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,∅
+X02328,2,+4 / =2 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+4;hp=0,while_equipped,high,Claude 분리(12-10)
+X02328,3,야수숙련기술부여,passive,∅,∅,equipped_unit,grant_skill,야수숙련,while_equipped,medium,아이템 장착 중 기술 부여
+X02328,4,공격 당한 유닛이 야수면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대=야수,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X02341,1,+3 / 0 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+3,while_equipped,high,∅
+X02341,2,트라이브어택,passive,∅,∅,equipped_unit,grant_skill,트라이브어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02341,3,LP-1,on_equip,핸드에서 필드 유닛에 직접 장착,∅,own_player,modify_lp,lp=-1,instant,high,아이템빌드업 LP 패널티; 강제 장착은 제외
+X02341,4,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가 데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(자신 제외 같은 종족 아군 필드 유닛 수),this_attack,high,재검수 수정

@@ -1,0 +1,11 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03966,1,"""변이"" 상태를 2턴 부여하",activated,적군 필드 유닛 1 레벨>아군 필드 유닛 1 레벨,∅,enemy_field_unit_1,apply_status,status=변이,n_turns:2,high,∅
+X03966,2,유소울을 NCS소울로 변 / 경하여,activated,앞 단계 변이 대상의 유소울,∅,enemy_field_unit_1,convert_soul,from=유소울;to=NCS소울,instant,low,재검수 수정
+X03966,3,적덱 맨위로 이동.,activated,앞 단계 변이 대상,∅,enemy_field_unit_1,move_card,destination=적군 덱 맨 위,instant,high,∅
+X04030,1,아군 핸드 최저 레벨 유닛1 / 이 유소울을 NCS상태로,activated,아군 핸드 최저 레벨 유닛 1장,∅,ally_hand_unit_one,convert_soul,from=유소울;to=NCS소울,instant,medium,재검수 수정
+X04030,2,적 / 군 핸드로 이동. 이동 성공,activated,앞 단계 유닛,∅,ally_hand_unit_one,move_card,destination=적군 핸드,instant,high,∅
+X04030,3,적군 핸드 최고 레벨 마 / 법1의 유소울을 NCS상태 / 로,activated,앞 단계 이동 성공 시;적군 핸드 최고 레벨 마법 1장,∅,enemy_hand_card_one,convert_soul,from=유소울;to=NCS소울,instant,medium,재검수 수정
+X04030,4,아군 핸드로 이동.,activated,앞 단계 변환 성공 시,∅,enemy_hand_card_one,move_card,destination=아군 핸드,instant,high,∅
+X04052,1,"다음위치 객귀 소환, 2~3이 / 면 원귀 소환, 4~5면 혼백 / 을 소환한다.",activated,적군 필드 유닛 수=1 객귀;2~3 원귀;4~5 혼백,∅,ally_empty_slot,create_card,count=1;card_by_enemy_field_count=1:객귀;2-3:원귀;4-5:혼백;position=다음 위치,instant,medium,재검수 수정
+X04074,1,지형수번째 슬롯에 해당하는 적유닛은 해당 유닛의 Lv만큼HP 감소,activated,∅,∅,slot_unit,modify_stats,hp=-대상 유닛 Lv;target=죽음의늪 지형 수와 같은 슬롯의 적 유닛,n_turns:1,medium,재검수 수정
+X04074,2,행동불능.,activated,∅,∅,slot_unit,apply_status,status=행동불능;target=앞 단계의 적 유닛,n_turns:1,high,재검수 수정

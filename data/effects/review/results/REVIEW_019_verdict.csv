@@ -1,0 +1,71 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X04399,OK,c1→r1,,
+X04400,FIX,c1→r1; c2→r2; c3→r3,COND,"""엔젤종족 유닛""만 대상인데 condition 비어 있음"
+X04401,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"아군 소각장에서 소각은 ally_discard_pile, 에카마엘 한정 condition 누락"
+X04402,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 에카마엘 ""유닛"" 1은 ally_hand_unit_one, 에카마엘 한정 condition 누락"
+X04403,OK,c1→r1,,
+X04404,FIX,c1→r1,TARGET,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies"
+X04405,FIX,c1→r1; c2→r2,TARGET;COND,"적 핸드 카드 파괴인데 target이 enemy_player, 카드 종류 한정이 condition에 없음"
+X04406,OK,c1→r1; c2→r2,,
+X04408,OK,c1→r1; c2→r2,,
+X04409,FIX,c1→r1; c2→r2,TARGET,"""적 필드 유닛 N개를 앞쪽부터""는 all_enemies"
+X04410,OK,c1→r1; c2→r2; c3→r3,,
+X04411,OK,c1→r1; c2→r2,,
+X04412,FIX,c1→r1; c2→r2,TARGET;SPLIT,slot_unit 한 줄에 양쪽 진영을 넣어서 아군/적군 각각 줄로 나눔
+X04413,FIX,c1→r1; c2→r2,TARGET,핸드 1번 슬롯(빈칸)에 생성은 ally_empty_slot
+X04415,OK,c1→r1; c2→r2,,
+X04416,OK,c1→r1; c2→r2,,
+X04419,FIX,c1→r1,TARGET,HP 조건을 만족하는 유닛 최대 2개 파괴는 all_enemies(enemy_field_unit_2는 슬롯 2번이 됨)
+X04423,OK,c1→r1; c2→r2,,
+X04424,OK,c1→r1; c2→r2,,
+X04428,OK,c1→r1; c2→r2; c3→r3,,
+X04429,FIX,c1→r1; c2→r2,COND,"""엔젤종족""만 대상인데 condition에 종족이 없음"
+X04431,FIX,c1→r1,TARGET,아군·적군 양쪽이 other 한 줄이라 두 줄로 나눔
+X04432,FIX,c1→r1; c2→r2,COND,"""킬수 없는 유닛""만 대상인데 condition 비어 있음"
+X04433,FIX,c1→r1; c2→r2,TARGET,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies"
+X04434,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 유닛은 ally_hand_unit_one, 스켈톤종족 한정이 condition에 없음"
+X04435,FIX,c1→r1; c2→r2,TARGET;VALUE,"적 핸드 유닛 소각은 enemy_hand_all, 킬 수 0은 reset_kill_count"
+X04438,OK,c1→r1; c2→r2,,
+X04439,OK,c1→r1; c2→r2,,
+X04440,FIX,c1→r1,TARGET,적 핸드 카드 소각은 enemy_hand_all
+X04442,OK,c1→r1; c2→r2,,
+X04443,OK,c1→r1; c2→r2,,
+X04446,FIX,c1→r1,TARGET,"slot_unit은 인첸트용, 유닛 교환은 other"
+X04447,OK,c1→r1; c2→r2,,
+X04448,OK,c1→r1,,
+X04449,OK,c1→r1; c2→r2,,
+X04452,OK,c1→r1; c2→r2,,
+X04454,OK,c1→r1; c2→r2,,
+X04455,FIX,c1→r1; c2→r2,TARGET;SPLIT;COND,"암흑 유닛 1,2와 마주보는 적 유닛 1,2를 각각 줄로 나눔"
+X04456,FIX,c1→r1; c2→r2,TARGET,"""앞에서부터 단계별 데미지""는 all_allies"
+X04457,OK,c1→r1; c2→r2,,
+X04459,OK,c1→r1; c2→r2,,
+X04460,OK,c1→r1; c2→r2,,
+X04462,OK,c1→r1; c2→r2,,
+X04463,FIX,c1→r1; c2→r2,TARGET;COND,아군 소각장 유닛 소각은 ally_discard_pile
+X04466,FIX,c1→r1; c2→r2,TARGET;COND,"적 유닛 N개는 all_enemies, 적 핸드 지형은 enemy_hand_all"
+X04467,OK,c1→r1; c2→r2,,
+X04469,FIX,c1→r1,TARGET;SPLIT,"slot_unit 한 줄을 아군 1, 적군 1, 적군 2 세 줄로 나눔"
+X04471,OK,c1→r1; c2→r2,,
+X04472,OK,c1→r1; c2→r2,,
+X04475,OK,c1→r1,,
+X04476,FIX,c1→r1,DURATION,"턴 수가 ""적 핸드 마법 카드 수""로 변하므로 duration 열은 persistent(산식은 value에 보존)"
+X04477,FIX,c1→r1; c2→r2,TARGET,적 핸드 카드를 앞에서부터 N장 소각은 enemy_hand_all
+X04479,OK,c1→r1,,
+X04480,OK,c1→r1; c2→r2,,
+X04483,OK,c1→r1; c2→r2,,
+X04484,FIX,c1→r1; c2→r2,TARGET;VALUE;COND,"핸드 카드 전체는 ally_hand_all, ""다음턴 무소울 감소""는 modify_upkeep(neutral_soul_cost, X04222와 동일), 지형 제외 조건"
+X04486,FIX,c1→r1; c2→r2,COND,"""숲속성 유닛""만 대상인데 condition 비어 있음"
+X04489,FIX,c1→r1,TARGET;COND,"핸드 아이템 대상은 ally_hand_all, 금속/4레벨 한정 condition"
+X04491,FIX,c1→r1; c2→r2,TARGET;SPLIT,"slot_unit 한 줄을 아군 유닛 1, 적군 맨 뒤 유닛 두 줄로 나눔"
+X04492,OK,c1→r1,,
+X04496,FIX,c1→r1; c2→r2,TARGET;SPLIT,양 진영 전체(other)를 아군/적군 두 줄씩으로 나눔
+X04497,OK,c1→r1; c2→r2,,
+X04498,FIX,c1→r1,TARGET,"""적 유닛 앞에서부터 단계별 데미지""는 all_enemies"
+X04499,FIX,c1→r1; c2→r2,TARGET;SPLIT,"적 유닛 1,2를 두 줄로 나눔"
+X04502,OK,c1→r1,,
+X04507,OK,c1→r1; c2→r2,,
+X04508,OK,c1→r1; c2→r2,,
+X04510,OK,c1→r1,,
+X04511,FIX,c1→r1,TARGET;SPLIT,"필드·핸드 복합(other)을 아군 필드 유닛 1, 핸드 유닛 1 두 줄로 나눔"
+X04513,OK,c1→r1; c2→r2,,

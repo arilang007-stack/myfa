@@ -1,0 +1,35 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02508,1,+2 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,∅
+X02508,2,HC+1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02508,3,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02508,4,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02508,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02508,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02508,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=레인져,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02508,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=레인져,∅,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02508,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02509,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02509,2,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02509,3,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02509,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02509,5,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02509,6,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=머시너리,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02509,7,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=머시너리,∅,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02509,8,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02510,1,+1 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,∅
+X02510,2,C+1,passive,∅,∅,equipped_unit,modify_coin,coin=+1,while_equipped,medium,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02510,3,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02510,4,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02510,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02510,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02510,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=브로커,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02510,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=브로커,∅,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02510,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02511,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X02511,2,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02511,3,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02511,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02511,5,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02511,6,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=프리스트,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02511,7,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=프리스트,∅,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02511,8,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력

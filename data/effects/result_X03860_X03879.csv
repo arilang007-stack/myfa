@@ -1,0 +1,35 @@
+"effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
+X03860,1,다음턴 / 무소울 추가 생성.,activated,생성량=아군 LP 수;적용 시점=다음 턴,,own_player,generate_soul,no_soul=+아군 LP;when=next_turn,instant,high,LP는 Land Point
+X03861,1,10레벨까지 / 무소울이 추가되고 올라간 / 수만큼 AP 감소.,activated,대상=적 핸드 유닛 중 유소울이 가장 많은 유닛 1;레벨을 10까지 맞춤,,enemy_hand_unit_one,other,no_soul=추가량;level_cap=10;ap=-(추가된 무소울 수),persistent,low,"무소울 추가와 레벨 증가의 정확한 관계, 추가 소울 산식이 원문만으로 불명확"
+X03862,1,"적 필드 유닛1,",activated,감소량=적 필드 맨 뒤 유닛 HP,,enemy_field_unit_1,modify_stats,ap=-(적 필드 맨 뒤 유닛 HP),persistent,high,
+X03862,2,2 AP 감소.,activated,감소량=적 필드 맨 뒤 유닛 HP,,enemy_field_unit_2,modify_stats,ap=-(적 필드 맨 뒤 유닛 HP),persistent,high,
+X03862,3,▶ 1 : 상급생명회복,activated,아군 필드 프리스트 소속 유닛 수=1,,all_allies,apply_status,status=상급생명회복,n_turns:3,high,프리스트 소속 유닛 전체 대상
+X03862,4,2이상 : 중급생명회복,activated,아군 필드 프리스트 소속 유닛 수≥2,,all_allies,apply_status,status=중급생명회복,n_turns:3,high,프리스트 소속 유닛 전체 대상
+X03863,1,이름수가 가장 긴 적 유닛 / 전체 HP 데미지.,activated,피해량=아군·적군 핸드 빈 공간 수 합;대상=이름 글자 수가 가장 긴 적군 유닛 전체,,all_enemies,deal_damage,hp_damage=아군·적군 핸드 빈 공간 수 합,instant,high,이름수 동률인 적군 유닛 모두 대상
+X03864,1,AP=0.,activated,대상=아군 필드 마법 능력 유닛과 같은 슬롯의 적군 유닛,,all_enemies,set_stats,ap=0,persistent,high,
+X03865,1,적군 유니트 1의 HP-1,activated,적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-1,persistent,high,
+X03866,1,아군 암흑지형 5장당 1의 / 적 유닛에게 데스상태 부여,activated,대상 수=floor(아군 암흑 지형 수/5);적군 필드 앞쪽부터,,all_enemies,apply_status,status=데스;count=floor(아군 암흑 지형 수/5),n_turns:1,medium,지속시간 별도 표기 없음: 사용자 기본 규칙 1턴 적용
+X03866,2,부여한 수만큼 아군 LP=1 / 지형 뒤부터 유솔지형 변화,activated,변경 수=앞 단계에서 데스 상태를 부여한 수;아군 LP=1 지형 뒤부터,,ally_backfield_terrain,other,action=유솔지형 변화;count=부여한 데스 상태 수,instant,low,'유솔지형 변화'의 정확한 의미 및 변화 대상 카드 종류 불명확
+X03867,1,아군 핸드 마법능력 유닛수 / 만큼 적군 전체 DP 증가 후,activated,증가량=아군 핸드 마법 능력 유닛 수,,all_enemies,modify_stats,dp=+(아군 핸드 마법 능력 유닛 수),persistent,high,
+X03867,2,각각 DP만큼 HP 감소.,activated,감소량=각 적군 유닛의 증가 후 DP,,all_enemies,modify_stats,hp=-(각 대상 DP),persistent,high,앞 단계 DP 증가 적용 후 각 대상 자신의 DP만큼 HP 감소
+X03868,1,아군 필드 장비 유닛 1을 / 파괴 후,activated,아군 필드 장비 능력 유닛 1,,ally_field_unit_1,destroy,,instant,high,
+X03868,2,스켈톤류의 유닛 / 1을 다음 위치에 소환한다.,activated,앞 단계 장비 유닛 파괴 후,,own_player,create_card,card=스켈톤류 유닛 1;destination=다음 위치,instant,medium,스켈톤류 중 구체 카드 선택 규칙은 원문에 없음;다음 위치 소환
+X03869,1,아군 / 전체 유닛 AP 최대 4증가.,activated,증가량=아군 남은 불 유소울 수-타 속성 유소울 수;최대 +4,,all_allies,modify_stats,"ap=+min(4,불 유소울-타 속성 유소울)",persistent,medium,차이가 음수일 때 AP 감소 여부는 원문상 불명확
+X03870,1,"적군 1, 2의 유소울 합으로 / 적군 1,",activated,피해량=아군 전체 불소울 합+적군 필드 유닛 1·2의 유소울 합;대상=적군 유닛 1,,enemy_field_unit_1,deal_damage,damage=아군 불소울 합+적군 1·2 유소울 합,instant,medium,데미지 유형/단계별 적용 방식 원문 미기재
+X03870,2,2 데미지.,activated,피해량=아군 전체 불소울 합+적군 필드 유닛 1·2의 유소울 합;대상=적군 유닛 2,,enemy_field_unit_2,deal_damage,damage=아군 불소울 합+적군 1·2 유소울 합,instant,medium,데미지 유형/단계별 적용 방식 원문 미기재
+X03871,1,"아군 유닛 전체 자신의 Lv / 과 AP 중 작은 수치로 AP / 감소하고,",activated,"감소량=min(각 대상 자신의 레벨, 현재 AP)",,all_allies,modify_stats,"ap=-min(자신의 Lv,현재 AP)",persistent,high,
+X03871,2,HP 증가한다.,activated,"증가량=min(각 대상 자신의 레벨, 현재 AP)",,all_allies,modify_stats,"hp=+min(자신의 Lv,현재 AP)",persistent,medium,AP 감소 전 수치를 기준으로 HP 증가량 산정
+X03872,1,"적군 유닛 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
+X03872,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
+X03872,3,3 에게 / 질식상태 부여.,activated,적군 필드 유닛 3,,enemy_field_unit_3,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴"
+X03873,1,AP와 DP=0,activated,적군 필드 유닛 레벨≥6,,all_enemies,set_stats,ap=0;dp=0,persistent,high,
+X03874,1,"적 1,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,2,"2,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03874,3,3 AP/HP / 감소시킨다.,activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_3,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),persistent,medium,'능력 수'의 구체적 집계 기준 불명확
+X03875,1,"아군 1,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_1,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
+X03875,2,"2,",activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_2,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
+X03875,3,3 AP/HP 증가,activated,아군 남은 숲 유소울 수=아군 핸드 카드 수 또는 핸드 빈 공간 수;증가량=일치 수,,ally_field_unit_3,modify_stats,ap=+(일치한 수);hp=+(일치한 수),persistent,medium,두 비교값 중 하나와 일치하면 적용
+X03876,1,DP는 AP로 각각 이전된다.,activated,아군 필드 마법 능력 유닛 전체,,all_allies,swap_stats,ap->hp;hp->dp;dp->ap,persistent,high,세 능력치를 순환 교환
+X03877,1,아이템 레벨로 공방체 데미지,activated,대칭 슬롯의 적군 유닛이 아이템 미장착;피해량=대응 아군 아이템 레벨,,all_enemies,deal_damage,damage=대칭 아군 유닛 장착 아이템 레벨;order=AP→DP→HP,instant,medium,아군 아이템 장착 유닛과 같은 슬롯의 적군 유닛을 대상으로 해석
+X03878,1,스퀘어맨 으로 교체한다.,activated,적군 남은 유소울 종류 수>아군 남은 유소울 종류 수,,enemy_field_unit_1,transform_card,card=스퀘어맨,persistent,high,
+X03879,1,적군 유닛 1 HP 데미지.,activated,피해량=floor(아군 필드 유닛 1 AP/2)+floor? (아군 필드 유닛 1 HP/2),,enemy_field_unit_1,deal_damage,hp_damage=floor((아군 유닛 1 AP+아군 유닛 1 HP)/2),instant,medium,AP와 HP 합계의 절반을 내림 처리하는 것으로 해석

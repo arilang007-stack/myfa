@@ -1,0 +1,119 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08762,1,"장비압도 : 방어시, 상대 유닛이 장비면 받는 데미지 2점 감소.",on_defend,상대 유닛이 장비,∅,self,reduce_damage_taken,받는 데미지 2 감소,this_attack,high,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08762,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08762,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08763,1,"미러이미지 : 적 1 파괴시, 아군 현재턴 남은 무소울이 적 현재턴 남은 무소울보다 많고 아군 필드에 자신과 동일한 카드번호를 가진 카드가 없으면, 아군 필드 맨 뒤에 에카마엘 종족과 카드틀로 변경된 자신을 행동불능으로 복사하여 소환한 후 무소울을 0으로 변경한다.",on_kill,아군 현재턴 남은 무소울이 적보다 많고 아군 필드에 동일 카드번호 카드가 없음,∅,last_ally_field_unit,create_card,에카마엘 종족·카드틀로 변경된 자신을 행동불능 복사 소환,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08763,2,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,소환 시 또는 매 턴 소울 코스트 시,∅,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,공통 오라·상태 효과
+X08763,3,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=체인징컬러;turns=1,n_turns:1,high,재검수 수정
+X08763,4,무소울을 0으로 변경한다.,on_kill,미러이미지 소환 조건 충족,∅,own_player,remove_soul,type=무소울;count=전부;when=this_turn,instant,medium,재검수 수정
+X08764,1,"매직체인지 : 적 1 파괴시, 적 백필드에 매직랜드가 존재하면 매직랜드 1을 파괴하고, 매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다.",on_kill,적 백필드에 매직랜드가 존재,∅,enemy_backfield_terrain,destroy,적 매직랜드 1 파괴,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08764,2,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,소환 시 또는 매 턴 소울 코스트 시,∅,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,공통 오라·상태 효과
+X08764,3,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=체인징컬러;turns=1,n_turns:1,high,재검수 수정
+X08764,4,매직랜드가 없으면 아군 다음턴 생성 무소울을 1 증가시킨다.,on_kill,적 백필드에 매직랜드가 없음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,instant,high,재검수 수정
+X08764,5,"수호의문장 : 방어시, 상대의 레벨이 자신레벨 미만이면 일반공격으로 변경하고, 능력을 영구히 제거한 후 공격을 받는다.",on_defend,상대 레벨이 자신 레벨 미만,∅,enemy_field_unit_1,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X08764,6,능력을 영구히 제거한 후 공격을 받는다.,on_defend,상대 레벨이 자신 레벨 미만,∅,enemy_field_unit_1,remove_ability,능력 제거,permanent,medium,개별 능력 분리
+X08765,1,"컨트롤카드 : AP 1 이상 공격시, 지형을 제외한 아군 핸드 카드 1의 레벨을 무소울부터 1 감소시킨다(최소 2소울).",on_attack,AP 1 이상 공격,∅,ally_hand_card_one,modify_level,"level=-1;filter=무소울부터, 최소 2소울",instant,medium,재검수 수정
+X08765,2,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,소환 시 또는 매 턴 소울 코스트 시,∅,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,공통 오라·상태 효과
+X08765,3,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=체인징컬러;turns=1,n_turns:1,high,재검수 수정
+X08765,4,섀도우오라(차원의진화) : ○ - 자신에게 차원의진화 상태를 3턴간 부여한다.,activated,∅,∅,self,apply_status,status=차원의진화;turns=3,n_turns:3,high,재검수 수정
+X08765,5,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,modify_upkeep,upkeep=+1,permanent,medium,재검수 수정
+X08765,6,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,modify_stats,ap=+2;hp=+2,permanent,medium,재검수 수정
+X08765,7,"차원의진화 : 상태 해제시, 자신 유지비 1, 공체 2 증가후 새크리파이스 방어기술 추가 부여.",on_status_end,차원의진화 상태 해제시,∅,self,grant_skill,skill=새크리파이스,permanent,high,재검수 수정
+X08765,8,"새크리파이스 : 자신 파괴시, 상대가 자신의 레벨보다 높은 유닛이면 아군 백필드 지형 1을 파괴한 후 함께 파괴한다.",on_destroy,파괴시킨 상대가 자신의 레벨보다 높은 유닛,∅,ally_backfield_terrain,destroy,아군 백필드 지형 1 파괴,instant,medium,개별 능력 분리
+X08766,1,기술파괴 : AP1 이상 공격시 상대 특수기술을 일반공격으로 변경후 상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X08766,2,체인징컬러 상태 : 소환시와 매턴 소울 코스트시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 영구히 변경.,on_soul_cost,소환 시 또는 매 턴 소울 코스트 시,∅,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,공통 오라·상태 효과
+X08766,3,소환시 체인징컬러 상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=체인징컬러;turns=1,n_turns:1,high,재검수 수정
+X08766,4,상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(상대 특수 공격·방어기술 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08766,5,라이프 21이상 : 아군 다음턴 생성 무소울 2 증가.,on_destroy,아군 라이프 21 이상,∅,own_player,generate_soul,type=무소울;count=+2;when=next_turn,instant,high,재검수 수정
+X08766,6,라이프 6이상~20이하 : 지형이 아닌 적 핸드 카드 1을 비밀의열쇠로 교체.,on_destroy,아군 라이프 6~20,∅,enemy_hand_card_one,transform_card,지형이 아닌 적 핸드 카드 1을 비밀의열쇠로 교체,instant,medium,보조 상태·장착·분기 효과
+X08766,7,라이프 5이하 : 아군 라이프 2 증가.,on_destroy,아군 라이프 5 이하,∅,own_player,modify_lp,lp=+2,instant,high,재검수 수정
+X08767,1,"AP 1 이상 공격시, 아군 다음 턴 모든 속성 유소울 1개와 무소울 1개를 다음 턴에 추가생성.",on_attack,AP 1 이상,∅,own_player,generate_soul,type=모든 속성 유소울;count=+1;when=next_turn,n_turns:1,medium,재검수 수정
+X08767,2,"AP 1 이상 공격시, 아군 다음 턴 모든 속성 유소울 1개와 무소울 1개를 다음 턴에 추가생성.",on_attack,AP 1 이상,,own_player,generate_soul,type=무소울;count=+1;when=next_turn,n_turns:1,medium,재검수 추가
+X08769,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X08769,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08770,1,"AP 1 이상 공격시, 아군 핸드 유닛1의 AP+3.",on_attack,AP 1 이상,∅,ally_hand_unit_one,modify_stats,ap=+3,hand_then_1turn,high,재검수 수정
+X08770,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08771,1,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0.",on_attack,"AP 1 이상, 자신의 AP와 적 AP 홀짝 동일",∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X08771,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08772,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨이 아군 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08772,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08773,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다.,on_attack,대상 레벨이 자신 이하,∅,opponent,add_bonus_damage,damage=+(추가 데미지 +1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08773,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08774,1,"AP 1 이상으로 공격시, 상대 유닛이 DP1 이상이면, AP+2/HP+1.",on_attack,"AP 1 이상, 상대 유닛 DP1 이상",∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X08774,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08775,1,"AP 1 이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(상대 무소울 수만큼 AP 추가);filter=피해량 가산,this_attack,medium,재검수 수정
+X08775,2,아군 필드 자신을 제외한 동일 속성 유닛에게 AP/HP+1,passive,"자신 제외, 동일 속성",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08776,1,시체폭발 : 적군 파괴시 파괴한 적군 체력치로 적군 전체 HP에 단계별 데미지를 준다.,on_kill,∅,∅,all_enemies,deal_damage,파괴한 적군 체력치 기준 단계별 HP 데미지,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08776,2,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08776,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08776,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08776,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08776,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08776,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08776,8,"영혼의지배 : 자신 파괴시, 아군 필드 2레벨 이하 유닛 1,2를 데스나이트A로 교체한다.",on_destroy,아군 필드 2레벨 이하 유닛,∅,ally_field_unit_1,transform_card,데스나이트A로 교체,instant,medium,개별 능력 분리
+X08776,9,"영혼의지배 : 자신 파괴시, 아군 필드 2레벨 이하 유닛 1,2를 데스나이트A로 교체한다.",on_destroy,아군 필드 2레벨 이하 유닛,,ally_field_unit_2,transform_card,데스나이트A로 교체,instant,medium,재검수 추가
+X08776,10,"암흑 : 암흑속성, 2레벨, 레드매직번.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,status=포비든소울;turns=무한턴,instant,medium,재검수 수정
+X08777,1,"알파게놈 : AP 1 이상 공격시, 아군 필드 돌연변이 상태가 없는 불속성 유닛 1에게 돌연변이 상태를 2턴간 부여(다음턴 발동)한 후, 자신의 AP/HP를 1 증가시킨다.",on_attack,"AP 1 이상 공격, 돌연변이 상태가 없는 아군 불속성 유닛",∅,ally_field_unit_1,apply_status,status=돌연변이;turns=2;filter=다음턴 발동,n_turns:2,medium,재검수 수정
+X08777,2,"알파게놈 : AP 1 이상 공격시, 아군 필드 돌연변이 상태가 없는 불속성 유닛 1에게 돌연변이 상태를 2턴간 부여(다음턴 발동)한 후, 자신의 AP/HP를 1 증가시킨다.",on_attack,"AP 1 이상 공격, 돌연변이 상태가 없는 아군 불속성 유닛",,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 추가
+X08777,3,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08777,4,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08777,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08777,6,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08777,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08777,8,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08777,9,"블러드밤 : 자신 파괴시, 아군 핸드 카드 1 파괴 후 자신을 파괴시킨 상대 유닛1 파괴.",on_destroy,∅,∅,ally_hand_card_one,destroy,아군 핸드 카드 1 파괴,instant,medium,개별 능력 분리
+X08777,10,자신을 파괴시킨 상대 유닛1 파괴.,on_destroy,∅,∅,enemy_field_unit_1,destroy,자신을 파괴시킨 상대 유닛 파괴,instant,high,개별 능력 분리
+X08777,11,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,medium,재검수 수정
+X08777,12,"불 : 불속성, 2레벨, 힐링컨트롤(적 이름이 가장 긴 유닛 1 HP가 AP보다 높으면 행동불능 상태로 아군 필드 맨 뒤로 이동)",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
+X08778,1,솔카운터 : 아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+(아군·적군 준비턴 남은 무소울 합),this_attack,medium,재검수 수정
+X08778,2,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08778,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08778,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08778,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08778,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08778,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08778,8,"유혹의목소리 : 방어시, 상대에게 하급블라인드 상태를 2턴간 부여(즉시발동)한 후 공격받는다.",on_defend,∅,∅,enemy_field_unit_1,apply_status,status=하급블라인드;turns=2,n_turns:2,high,재검수 수정
+X08778,9,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,medium,재검수 수정
+X08778,10,"물 : 물속성, 3레벨, 스웜컨트롤.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
+X08779,1,"클리브 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -2.",on_kill,∅,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2;hp=-2,n_turns:1,high,재검수 수정
+X08779,2,"섀도우오라(세력) : ○, 무속성 제외한 따라 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08779,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08779,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08779,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08779,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08779,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08779,8,"다리와뿌리 : 자신 파괴시, 적 백필드가 아군 백필드이상이면 아군 백필드 맨뒤 로페츤의숲1(숲유소울 2) 생성하고",on_destroy,적 백필드가 아군 백필드 이상,∅,last_ally_field_unit,create_card,card=로페츤의숲;count=1,instant,medium,재검수 수정
+X08779,9,적 백필드가 아군 백필드 미만이면 아군 다음턴 생성 숲소울 2 증가.,on_destroy,적 백필드가 아군 백필드 미만,∅,own_player,generate_soul,type=숲 유소울;count=+2;when=next_turn,instant,medium,재검수 수정
+X08779,10,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,medium,재검수 수정
+X08779,11,"숲 : 숲속성, 2레벨, 사령관의부재.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
+X08780,1,"엑스웨폰 : 적 1 파괴시, 적 필드 행동가능한 다음 유닛 1에게 자신의 킬 수와 적을 파괴하고 남은 데미지 수치를 합한 수치만큼 HP 데미지를 준다.",on_kill,∅,∅,next_enemy_field_unit,deal_damage,damage=자신 킬 수+(적 파괴 후 남은 데미지);order=HP,instant,medium,재검수 수정
+X08780,2,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08780,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08780,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08780,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08780,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08780,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08780,8,네이밍디펜스 : 방어시 적군 유닛 이름수가 자신의 DP가 된다.,on_defend,∅,∅,self,set_stats,dp=적군 유닛 이름 수,this_attack,medium,재검수 수정
+X08780,9,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,medium,재검수 수정
+X08780,10,"금속 : 금속속성, 2레벨, 거스트윈드.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
+X08781,1,"왕국의군주 : 적 1 파괴시, 파괴시킨 상대가 보유한 기술 수만큼 아군 필드 다음위치에 지령, 샌드페어리(●○)를 차례대로 소환한 후 자신의 공격코인 수를 영구히 1 증가시킨다.",on_kill,∅,∅,next_ally_field_unit,create_card,파괴한 상대 기술 수만큼 지령·샌드페어리 차례대로 소환,instant,medium,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08781,2,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08781,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08781,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08781,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08781,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08781,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,공통 세력·랜드블레싱·변환 효과
+X08781,8,자신의 공격코인 수를 영구히 1 증가시킨다.,on_kill,∅,∅,self,modify_coin,ap_coin=+1,permanent,high,재검수 수정
+X08781,9,"레벨링프레셔 : 방어시 자신 레벨이 높으면, 상대와 자신 레벨 차만큼 데미지감소.",on_defend,자신 레벨이 상대보다 높음,∅,self,reduce_damage_taken,(자신 레벨-상대 레벨),this_attack,medium,재검수 수정
+X08781,10,"해당 유닛은 섀도우오라(세력)과 섀도우펌핑(결정), 포비든소울(무한턴) 상태를 가지고 있습니다.",on_summon,∅,∅,self,apply_status,status=포비든소울;turns=무한턴,persistent,medium,재검수 수정
+X08781,11,"대지 : 대지속성, 3레벨, 리절렉션.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리
+X08782,1,"길티컨션스 : AP 1 이상 공격시, 상대 킬수 홀수면 킬수+1만큼 아군 필드유닛 전체 공체 증가, 짝수면 핸드유닛 전체 공체 증가.",on_attack,"AP 1 이상 공격, 상대 킬수 홀수",∅,all_allies,modify_stats,ap=+(상대 킬수+1);hp=+(상대 킬수+1),n_turns:1,medium,재검수 수정
+X08782,2,"섀도우오라(세력) : ○, 무속성 제외한 아군 핸드 카드 1을 레벨과 속성이 변경된 NCS 레벨의 지정된 카드로 교체한 후 자신의 모든 섀도우 능력을 제거한다.",activated,무속성 제외 아군 핸드 카드 1,∅,ally_hand_card_one,transform_card,카드를 지정된 NCS 레벨 카드로 교체,instant,medium,공통 세력·랜드블레싱·변환 효과
+X08782,3,자신의 모든 섀도우 능력을 제거한다.,activated,∅,∅,self,remove_ability,모든 섀도우 능력 제거,instant,high,공통 세력·랜드블레싱·변환 효과
+X08782,4,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 공격준비턴,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08782,5,"섀도우펌핑(결정) : ●+●, 섀도우 발동시, 자신이 공격준비턴이면 AP 1, 방어준비턴이면 HP 1을 증가시킨다.",activated,자신이 방어준비턴,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08782,6,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격,persistent,medium,재검수 수정
+X08782,7,"포비든소울 상태 : 아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우, 상태 부여된 유닛에게 일반공격을 부여하고, 강화능력을 제거한다.",on_status_start,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,persistent,medium,재검수 수정
+X08782,8,짝수면 핸드유닛 전체 공체 증가.,on_attack,"AP 1 이상 공격, 상대 킬수 짝수",∅,ally_hand_all,modify_stats,ap=+(상대 킬수+1);hp=+(상대 킬수+1),hand_then_1turn,medium,재검수 수정
+X08782,9,"비밀의전수자 : 자신 파괴시, 아군 핸드카드1 빛소울 4레벨 타락천사로 교체.",on_destroy,∅,∅,ally_hand_card_one,transform_card,빛소울 4레벨 타락천사로 교체,instant,medium,개별 능력 분리
+X08782,10,"빛 : 빛속성, 1레벨, 반복되는죽음.",activated,무속성 제외 아군 핸드 카드 1을 세력 지정 카드로 교체,∅,ally_hand_card_one,transform_card,해당 속성·레벨·기술의 지정 카드로 교체,instant,medium,분기 효과 분리

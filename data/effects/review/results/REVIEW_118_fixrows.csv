@@ -1,0 +1,67 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07279,1,"자신 파괴시, 아군 필드의 아이템 미장착인 4레벨 이하 유닛1에게 소교의춤부채를 장착시킵니다",on_destroy,자신 파괴시; 대상 아이템 미장착·레벨 ≤ 4,∅,ally_field_unit_1,equip_card,card=소교의춤부채,instant,medium,부채춤; 아군 필드 앞쪽부터 조건에 맞는 유닛 1
+X07279,2,"대교 → 소교 : AP/HP+1, HC-1",passive,상성카드=대교,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07279,3,HC-1,passive,상성카드=대교,∅,self,modify_coin,hp_coin=-1,while_on_field,medium,재검수 수정
+X07279,4,"소교 → 대교 : AP/HP+1, +10%",passive,상성유닛=대교인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07279,5,+10%,passive,상성유닛=대교인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07279,6,소교의춤부채 장착시 : AP/HP+1,passive,소교의춤부채 장착,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X07295,1,"자신 파괴시, 행동가능한 적군 필드의 아이템 미장착인 5레벨 이상 유닛1에게 대교의비파를 장착시킵니다.",on_destroy,행동 가능; 아이템 미장착; 레벨 ≥ 5,∅,enemy_field_unit_1,equip_card,card=대교의비파,instant,high,재검수 수정
+X07295,2,"대교 → 소교 : AP/HP+1, HC-1",passive,상성유닛=소교인 아군 유닛에게만 적용,∅,all_allies,modify_coin,hp_coin=-1,while_on_field,low,재검수 수정
+X07295,3,"대교 → 소교 : AP/HP+1, HC-1",passive,상성유닛=소교인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,low,재검수 추가
+X07295,4,소교 → 대교 : AP/HP+1,passive,상성카드=소교,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X07295,5,+10%,passive,상성카드=소교,∅,self,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07295,6,대교의비파 장착시 : AP/HP+1,passive,대교의비파 장착,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X07295,7,대교의비파 장착시 : AP/HP+1,passive,대교의비파 장착,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 추가
+X07305,1,"실드어택 / AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(적 DP와 자신의 DP 수치 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X07305,2,슈 유닛은 소환시 아스지어상태를 무한턴 부여하여 소환됩니다.,on_summon,∅,∅,self,apply_status,status=아스지어,persistent,high,∅
+X07305,3,아스지어상태 : 소울코스트시 코인 1개 영구히 증가(누적),on_soul_cost,status=아스지어,∅,self,modify_coin,coin=+1,permanent,high,누적 증가
+X07324,1,"포레스트맨은 1+TC1/1/1+C2 의 코인을 가지고 있으므로, 소환시 턴의 일의자리가 7이라면 1+7C1/1/1+C2 의 코인을 가진 유닛으로 소환됩니다.",on_summon,∅,∅,self,none,1+TC1/1/1+C2; 예시: 1+7C1/1/1+C2,instant,low,재검수 수정
+X07338,1,"모래요정N → 태세킬러N : AP+3, HP+2",passive,상성유닛=태세킬러N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+3;hp=+2,while_on_field,high,재검수 수정
+X07338,2,"모래요정N → 태세킬러N : AP+3, HP+2, 코인확률+10%",passive,상성유닛=태세킬러N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07338,3,"태세킬러N → 모래요정N : AP+3, HP+2",passive,상성카드=태세킬러N,∅,self,modify_stats,ap=+3;hp=+2,while_on_field,high,재검수 수정
+X07338,4,"태세킬러N → 모래요정N : AP+3, HP+2, 코인확률+10%",passive,상성카드=태세킬러N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07353,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X07353,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성유닛=데블코볼드N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 수정
+X07353,3,"나기니매지션N → 데블코볼드N : AP/DP/HP+1, AC+2",passive,상성유닛=데블코볼드N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 수정
+X07353,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성카드=데블코볼드N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 수정
+X07353,5,"데블코볼드N → 나기니매지션N : AP/DP/HP+1, AC+2",passive,상성카드=데블코볼드N,∅,self,modify_coin,ap_coin=+2,while_on_field,medium,재검수 수정
+X07355,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,∅,opponent,set_stats,ap=0,n_turns:1,high,∅
+X07355,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성유닛=데블코볼드N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 수정
+X07355,3,"나기니매지션N → 데블코볼드N : AP/DP/HP+1, AC+2",passive,상성유닛=데블코볼드N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 수정
+X07355,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성카드=데블코볼드N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,재검수 수정
+X07355,5,"데블코볼드N → 나기니매지션N : AP/DP/HP+1, AC+2",passive,상성카드=데블코볼드N,∅,self,modify_coin,ap_coin=+2,while_on_field,medium,재검수 수정
+X07358,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,∅
+X07358,2,만드라로즈N → 풀블룸만드라N : AP/HP+1,passive,상성유닛=풀블룸만드라N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X07358,3,"만드라로즈N → 풀블룸만드라N : AP/HP+1, C+1",passive,상성유닛=풀블룸만드라N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07358,4,풀블룸만드라N → 만드라로즈N : AP+2,passive,상성카드=풀블룸만드라N,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X07358,5,"풀블룸만드라N → 만드라로즈N : AP+2, C+1",passive,상성카드=풀블룸만드라N,∅,self,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07365,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07365,2,"주니어서펜트 → 시서펜트[N] : DC+1, AP+1.",passive,상성유닛=시서펜트[N]인 아군 유닛에게만 적용,∅,all_allies,modify_coin,dp_coin=+1,while_on_field,medium,재검수 수정
+X07365,3,AP+1,passive,상성유닛=시서펜트[N]인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X07368,1,"연합공격 : AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=동일 능력 아군 필드 유닛 수,this_attack,medium,동일 능력 유닛 수의 집계에 자기 자신을 포함하는지 미확정
+X07368,2,"샌드웜[N] : AP+1, 10%.",passive,상성카드=샌드웜[N],∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X07368,3,10%.,passive,상성카드=샌드웜[N],∅,self,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07381,1,"야수숙련 : AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,∅
+X07381,2,"드루이드헬퍼 → 하쉬롯트N : AP+1, HP+3.",passive,상성유닛=하쉬롯트N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+3,while_on_field,medium,재검수 수정
+X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,medium,공포공격; 자신의 AP 증가
+X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성유닛=태양신의전령N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07384,3,"C+1,",passive,상성유닛=태양신의전령N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,low,재검수 수정
+X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성카드=태양신의전령N,∅,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X07384,5,C+1.,passive,상성카드=태양신의전령N,∅,self,modify_coin,coin=+1,while_on_field,low,재검수 수정
+X07386,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,∅,opponent,pierce_dp,∅,this_attack,medium,DP 감소량은 원문에 수치 없음
+X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성유닛=장학생안젤라인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X07386,3,"AC+1,",passive,상성유닛=장학생안젤라인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=+1,while_on_field,low,재검수 수정
+X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성카드=장학생안젤라,∅,self,modify_stats,hp=+3,while_on_field,medium,재검수 수정
+X07386,5,-10%.,passive,상성카드=장학생안젤라,∅,self,modify_coin,coin_rate=-10%,while_on_field,low,재검수 수정
+X07389,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,∅,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,∅,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,∅,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,∅,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,∅,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,∅,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,∅,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,∅,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,∅,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,10,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,∅,∅,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
+X07389,11,후 AP 증가,on_attack,∅,∅,self,modify_stats,ap=+(적 AP 감소량),this_attack,low,재검수 수정
+X07389,12,필드 소환시 제물상태 3턴 보유,on_summon,∅,∅,self,apply_status,status=제물상태,n_turns:3,high,∅

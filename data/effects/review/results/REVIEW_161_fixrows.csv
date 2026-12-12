@@ -1,0 +1,157 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09172,1,"네이쳐드레인 : AP 4 이상 공격시 적군 필드 상태 보유 유닛 수만큼 자신의 AP/HP를 증가시킨 후 공격하고, 상대 유닛의 상태를 영구히 제거한다.",on_attack,AP 4 이상 공격,∅,self,modify_stats,ap=+(적 필드 상태 보유 유닛 수);hp=+(적 필드 상태 보유 유닛 수),this_attack,medium,재검수 수정
+X09172,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09172,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09172,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09172,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,modify_stats,"highest_stat=-3;filter=동률시 AP→DP→HP 순, HP 최소 1",permanent,medium,재검수 수정
+X09172,6,상대 유닛의 상태를 영구히 제거한다.,on_attack,AP 4 이상 공격,∅,enemy_field_unit_1,remove_status,status=전체,permanent,high,재검수 수정
+X09173,1,"타임슬래시 : AP 4 이상 공격시 턴의 1의자리가 4이하면 상대 유닛의 AP를 4 감소시킨 뒤 공격, 턴의 1의자리가 5이상이면 턴의 1의 자리 수 절반(내림)만큼 상대에게 추가 데미지.",on_attack,"AP 4 이상 공격, 턴 1의 자리가 4 이하",∅,enemy_field_unit_1,modify_stats,ap=-4,n_turns:1,medium,재검수 수정
+X09173,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09173,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09173,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09173,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,modify_stats,"highest_stat=-3;filter=동률시 AP→DP→HP 순, HP 최소 1",permanent,medium,재검수 수정
+X09173,6,턴의 1의자리가 5이상이면 턴의 1의 자리 수 절반(내림)만큼 상대에게 추가 데미지.,on_attack,"AP 4 이상 공격, 턴 1의 자리가 5 이상",∅,enemy_field_unit_1,add_bonus_damage,damage=+((턴 1의 자리 수)÷2 내림);filter=피해량 가산,this_attack,medium,재검수 수정
+X09174,1,"★ 리벤지히트 : AP 4 이상 공격시 아군 필드 행동가능한 다음위치 유닛에게 리벤지(자신 파괴시, 상대 유닛이 자신의 레벨 이하이면 함께 파괴)방어 기술을 영구 추가부여한다.",on_attack,AP 4 이상 공격,∅,next_ally_field_unit,grant_skill,skill=리벤지,permanent,high,재검수 수정
+X09174,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09174,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09174,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09174,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,modify_stats,"highest_stat=-3;filter=동률시 AP→DP→HP 순, HP 최소 1",permanent,medium,재검수 수정
+X09174,6,"리벤지(자신 파괴시, 상대 유닛이 자신의 레벨 이하이면 함께 파괴)",on_destroy,자신을 파괴한 상대 유닛 레벨이 자신 레벨 이하,∅,enemy_field_unit_1,destroy,자신을 파괴한 상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
+X09175,1,"★ 뇌광검기 : AP 4 이상 공격시 자신을 제외한 아군 필드 행동가능한 다음위치 유닛 1에게 낙뢰상태(상태턴수 X3만큼 AP증가 ,상태턴수 X1만큼 HP 증가. 상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여)를 부여하고, 적필드 맨 뒤 유닛1에게 감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)를 1턴간 부여한다.",on_attack,AP 4 이상 공격,∅,next_ally_field_unit,apply_status,status=낙뢰;turns=1,n_turns:1,medium,재검수 수정
+X09175,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09175,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09175,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09175,5,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,modify_stats,"highest_stat=-3;filter=동률시 AP→DP→HP 순, HP 최소 1",permanent,medium,재검수 수정
+X09175,6,"낙뢰상태(상태턴수 X3만큼 AP증가 ,상태턴수 X1만큼 HP 증가. 상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여)",on_status_start,∅,∅,self,modify_stats,ap=+(상태 턴 수×3);hp=+(상태 턴 수),n_turns:1,medium,재검수 수정
+X09175,7,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,∅,∅,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09175,8,"상태 해제시 1턴간 자신의 AP/DP/HP를 1씩 감소시키고, 일반공격을 부여",on_status_end,∅,∅,self,grant_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X09175,9,"적필드 맨 뒤 유닛1에게 감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)를 1턴간 부여한다.",on_attack,AP 4 이상 공격,∅,last_enemy_field_unit,apply_status,status=감전;turns=1,n_turns:1,high,재검수 수정
+X09175,10,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,∅,∅,self,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X09175,11,"감전 상태(일반공격기술 부여, 상태 지속턴 수만큼 DP, HP 감소)",on_status_start,∅,∅,self,modify_stats,dp=-(상태 지속 턴 수);hp=-(상태 지속 턴 수),n_turns:1,medium,재검수 수정
+X09176,1,"인연끊기 : AP 4 이상 공격시 적 필드 유닛 1,2의 종족 또는 소속이 같으면 적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",∅,enemy_field_unit_1,change_race,race=없음,permanent,medium,재검수 수정
+X09176,2,"인연끊기 : AP 4 이상 공격시 적 필드 유닛 1,2의 종족 또는 소속이 같으면 적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,change_race,race=없음,permanent,medium,재검수 추가
+X09176,3,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09176,4,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09176,5,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09176,6,"★ 각인의결계 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면,  상대 유닛의 AP/DP/HP중 가장 높은 수치를 영구히 3 감소시킨 후 데미지를 받는다.(가장 높은 수치의 능력치가 같으면, AP-DP-HP 순서로 감소 한다.EX- AP2, DP2 이면, AP가 감소. HP는 최대 1까지만 감소한다).",on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,modify_stats,"highest_stat=-3;filter=동률시 AP→DP→HP 순, HP 최소 1",permanent,medium,재검수 수정
+X09176,7,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",∅,enemy_field_unit_1,change_affiliation,affiliation=없음,permanent,medium,재검수 수정
+X09176,8,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",,enemy_field_unit_2,change_affiliation,affiliation=없음,permanent,medium,재검수 추가
+X09176,9,"적 유닛 1,2의 종족과 소속을 없음으로 변경하고 AP/DP를 1 감소시킨다.",on_attack,"AP 4 이상 공격, 적 필드 유닛 1,2의 종족 또는 소속이 같음",∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X09177,1,"반격각인 : AP 4 이상 공격시, 자신의 방어력을 4로 변경하고 자신의 공격기술을 실드어택으로 변경한다.",on_attack,AP 4 이상 공격,∅,self,set_stats,dp=4,permanent,medium,재검수 수정
+X09177,2,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""영혼지배""상태가 부여된 후 바로 해제되며 효과가 발동됩니다.",on_summon,핸드에서 필드로 소환,∅,self,apply_status,status=영혼지배;turns=1,instant,high,재검수 수정
+X09177,3,"[영혼지배]상태 : 상태해제시, 적 필드 유닛 전체에게 영혼각인 상태를 1턴간 부여한다.",on_status_end,∅,∅,all_enemies,apply_status,status=영혼각인;turns=1,n_turns:1,high,재검수 수정
+X09177,4,"☆""영혼각인"" 상태 : 상태해제시, 적 필드 쏜즈소울, 각인의결계, 반격각인 기술을 가진 유닛1과 자신의 레벨 차이로 AP,HP감소.",on_status_end,대상 적 유닛이 쏜즈소울·각인의결계·반격각인 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-(자신과 대상의 레벨 차이);hp=-(자신과 대상의 레벨 차이),n_turns:1,medium,재검수 수정
+X09177,5,자신의 공격기술을 실드어택으로 변경한다.,on_attack,AP 4 이상 공격,∅,self,replace_skill,skill=실드어택,permanent,high,재검수 수정
+X09177,6,초월각인 : 방어시 상대 유닛이 영혼각인 상태를 가지고 있으면 상대 유닛을 파괴하고 자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,카오스스카이·영혼각인·상태 효과
+X09177,7,자신의 방어 기술을 영구히 일반 방어로 변경한다.,on_defend,상대 유닛이 영혼각인 상태 보유,∅,self,replace_skill,skill=일반 방어,permanent,high,재검수 수정
+X09179,1,AP 1 이상으로 공격시 상대의 AP-2,on_attack,AP 1 이상 공격,∅,opponent,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X09179,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09180,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지의 50% 올림),this_attack,medium,재검수 수정
+X09180,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09181,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X09181,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09182,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0",on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X09182,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09183,1,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP 1 이상 공격,∅,opponent,swap_stats,AP↔HP,n_turns:1,high,재검수 수정
+X09183,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09184,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09184,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09185,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP 1 이상 공격,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X09185,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09186,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지의 50% 올림),this_attack,medium,재검수 수정
+X09186,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09187,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X09187,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09188,1,AP 1 이상으로 공격시 상대의 HP=1,on_attack,AP 1 이상 공격,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X09188,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09189,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0",on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X09189,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09192,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X09192,2,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,,,opponent,ignore_dp,HP 직접 공격,this_attack,high,재검수 추가
+X09192,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다.",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09192,4,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다.",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09192,5,열사 : 소울코스트시 자신의 유소울 1개를 유지비로 교체.,on_soul_cost,∅,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09192,6,휴식상태 : HP+2.,on_status_start,∅,∅,self,modify_stats,hp=+2,n_turns:2,high,재검수 수정
+X09193,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,HP 직접 공격,this_attack,high,∅
+X09193,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09193,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09193,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09193,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09194,1,AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,∅,∅,opponent,pierce_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,복합 산식
+X09194,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09194,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09194,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09194,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09195,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X09195,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09195,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09195,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09195,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09196,1,"적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09196,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09196,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09196,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09196,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09197,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,∅,∅,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,재검수 수정
+X09197,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09197,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09197,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09197,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09198,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다,on_attack,∅,∅,ally_hand_unit_one,modify_stats,dp=+1,this_attack,high,재검수 수정
+X09198,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=열사;turns=1,n_turns:1,medium,재검수 수정
+X09198,3,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,status=휴식;turns=2,n_turns:2,medium,재검수 추가
+X09198,4,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,∅,self,convert_soul,from=자신 유소울 1;to=유지비(무소울),instant,medium,재검수 수정
+X09198,5,HP+2,passive,휴식상태 보유,∅,self,modify_stats,hp=+2,n_turns:2,medium,재검수 수정
+X09199,1,심심한마왕 : AP1 이상 공격시 아군 필드에 아기해골전사가 없으면 아군 필드 빈공간에 하급강화 상태가 1턴 부여된 아기해골전사 소환.,on_attack,"AP 1 이상 공격, 아군 필드에 아기해골전사가 없음, 필드 빈공간 있음",∅,ally_empty_slot,create_card,card=아기해골전사;count=1;filter=하급강화 상태 1턴 부여 상태로 소환,instant,medium,재검수 수정
+X09199,2,심심한마왕 : AP1 이상 공격시 아군 필드에 아기해골전사가 없으면 아군 필드 빈공간에 하급강화 상태가 1턴 부여된 아기해골전사 소환.,on_destroy,,,enemy_hand_card_one,transform_card,"card=속성별 대응 카드;filter=적 핸드 최고레벨 카드 1;map=암흑:어린마왕,불:어린릭시아,물:어린조각가,숲:어린수풀,금속:어린파소에,대지:어린미르메,빛:어린탐정",instant,medium,재검수 추가
+X09199,3,"※ 해당 유닛은 핸드에서 필드로 소환될 때 ""유년의기억"" 상태 부여 후 바로 해제되며 효과가 발동됩니다.",on_summon,∅,∅,self,apply_status,status=유년의기억;turns=1,instant,high,재검수 수정
+X09199,4,"유년의기억 : 상태해제시, 적 필드 최고레벨 유닛 전체가 보유한 기술,섀도우를 영구삭제",on_status_end,∅,∅,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 수정
+X09199,5,"각 유닛 삭제된 기술, 섀도우 수만큼 각각 공체 영구감소.",on_status_end,적 필드 최고레벨 유닛,∅,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 수정
+X09199,6,섀도우쉬프트 : ○○ - 자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,∅,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 수정
+X09199,7,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,∅,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 수정
+X09199,8,자신의 종족과 소속을 아군 핸드 유닛1 종족 소속으로 영구히 변경 후 공체를 1증가시킨다.,activated,아군 핸드 유닛 1 존재,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X09200,1,AP1 이상 공격시 상대 유닛과 행동가능 다음위치 적유닛1에게 약점부여 상태 2턴 부여,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,apply_status,status=약점부여;turns=2,n_turns:2,medium,재검수 수정
+X09200,2,AP1 이상 공격시 상대 유닛과 행동가능 다음위치 적유닛1에게 약점부여 상태 2턴 부여,activated,아군 핸드 유닛 1 존재,,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 추가
+X09200,3,AP1 이상 공격시 상대 유닛과 행동가능 다음위치 적유닛1에게 약점부여 상태 2턴 부여,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 추가
+X09200,4,AP1 이상 공격시 상대 유닛과 행동가능 다음위치 적유닛1에게 약점부여 상태 2턴 부여,activated,아군 핸드 유닛 1 존재,,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 추가
+X09200,5,AP1 이상 공격시 상대 유닛과 행동가능 다음위치 적유닛1에게 약점부여 상태 2턴 부여,on_summon,핸드에서 필드로 소환,,self,apply_status,status=유년의기억;turns=1,instant,medium,재검수 추가
+X09200,6,자신 파괴시 적 핸드 최고레벨 카드 1을 카드 속성에 따라 교체한다,on_destroy,∅,∅,enemy_hand_card_one,transform_card,"card=속성별 대응 카드;filter=적 핸드 최고레벨 카드 1;map=암흑:어린마왕,불:어린릭시아,물:어린조각가,숲:어린수풀,금속:어린파소에,대지:어린미르메,빛:어린탐정",instant,medium,재검수 수정
+X09200,7,"상태해제시, 적 필드 최고레벨 유닛 전체가 보유한 기술,섀도우를 영구삭제",on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",∅,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 수정
+X09200,8,"각 유닛 삭제된 기술, 섀도우 수만큼 각각 공체 영구감소",on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",∅,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 수정
+X09201,1,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_attack,AP 1 이상 공격,∅,all_allies,apply_status,status=코인지원;turns=1,n_turns:1,medium,재검수 수정
+X09201,2,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_summon,핸드에서 필드로 소환,,self,apply_status,status=유년의기억;turns=1,instant,medium,재검수 추가
+X09201,3,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 추가
+X09201,4,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 추가
+X09201,5,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",activated,아군 핸드 유닛 1 존재,,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 추가
+X09201,6,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",activated,아군 핸드 유닛 1 존재,,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 추가
+X09201,7,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",activated,아군 핸드 유닛 1 존재,,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 추가
+X09201,8,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_attack,AP 1 이상 공격,,all_allies,apply_status,status=중급행운;turns=1,n_turns:1,medium,재검수 추가
+X09201,9,"AP1 이상 공격시 아군필드 유닛 전체 코인지원, 중급행운, 하급저주를 1턴간 부여한다",on_attack,AP 1 이상 공격,,all_allies,apply_status,status=하급저주;turns=1,n_turns:1,medium,재검수 추가
+X09201,10,자신 파괴시 적 핸드 최고레벨 카드 1을 카드 속성에 따라 교체한다,on_destroy,∅,∅,enemy_hand_card_one,transform_card,"card=속성별 대응 카드;filter=적 핸드 최고레벨 카드 1;map=암흑:어린마왕,불:어린릭시아,물:어린조각가,숲:어린수풀,금속:어린파소에,대지:어린미르메,빛:어린탐정",instant,medium,재검수 수정
+X09202,1,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,on_attack,AP 1 이상 공격,∅,enemy_hand_card_one,destroy,filter=피닉스스톰 카드,instant,medium,재검수 수정
+X09202,2,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,on_summon,핸드에서 필드로 소환,,self,apply_status,status=유년의기억;turns=1,instant,medium,재검수 추가
+X09202,3,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 추가
+X09202,4,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 추가
+X09202,5,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,activated,아군 핸드 유닛 1 존재,,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 추가
+X09202,6,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 추가
+X09202,7,AP1이상 공격시 적 핸드 피닉스스톰 카드를 소각하고,activated,아군 핸드 유닛 1 존재,,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 추가
+X09202,8,실패시 상대 유닛의 스탯을 212로변경,on_attack,피닉스스톰 소각 실패,∅,opponent,set_stats,ap=2;dp=1;hp=2,n_turns:1,medium,재검수 수정
+X09203,1,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,on_attack,AP 1 이상 공격,∅,next_ally_field_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09203,2,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,on_summon,핸드에서 필드로 소환,,self,apply_status,status=유년의기억;turns=1,instant,medium,재검수 추가
+X09203,3,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 추가
+X09203,4,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 추가
+X09203,5,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,activated,아군 핸드 유닛 1 존재,,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 추가
+X09203,6,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 추가
+X09203,7,AP1 이상 공격시 행동가능 다음위치 유닛 공체 1 영구 증가시킨,activated,아군 핸드 유닛 1 존재,,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 추가
+X09203,8,자신의 기술을 강철화로 변경,on_attack,AP 1 이상 공격,∅,self,replace_skill,skill=강철화,permanent,high,재검수 수정
+X09205,1,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,on_attack,AP 1 이상 공격,∅,self,set_stats,dp=(아군 필드 유닛 수),this_attack,medium,재검수 수정
+X09205,2,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,on_summon,핸드에서 필드로 소환,,self,apply_status,status=유년의기억;turns=1,instant,medium,재검수 추가
+X09205,3,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,remove_ability,ability=기술·섀도우 전체,permanent,medium,재검수 추가
+X09205,4,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,on_status_end,"유년의기억 상태 해제시, 적 필드 최고레벨 유닛",,all_enemies,modify_stats,ap=-(삭제된 기술·섀도우 수);hp=-(삭제된 기술·섀도우 수),permanent,medium,재검수 추가
+X09205,5,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,activated,아군 핸드 유닛 1 존재,,self,change_race,race=아군 핸드 유닛 1의 종족,permanent,medium,재검수 추가
+X09205,6,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,activated,아군 핸드 유닛 1 존재,,self,change_affiliation,affiliation=아군 핸드 유닛 1의 소속,permanent,medium,재검수 추가
+X09205,7,AP 1 이상 공격시 아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,activated,아군 핸드 유닛 1 존재,,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 추가
+X09205,8,아군 필드 유닛수로 자신과 아군핸드 유닛1의 방어력을 변경,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,set_stats,dp=(아군 필드 유닛 수),hand_then_1turn,medium,재검수 수정
+X09206,1,"적군 1 파괴시, 자신 레벨 미만 아군 필드 행동불능 유닛 1의 체력을 1로 변경",on_kill,적군 1 파괴; 대상 레벨<자신 레벨,∅,ally_field_unit_1,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X09206,2,행동가능으로 변경시킨다,on_kill,적군 1 파괴; 대상 레벨<자신 레벨,∅,ally_field_unit_1,modify_game_turn,state=행동가능,instant,medium,재검수 수정
+X09206,3,자신 파괴시 적 핸드 최고레벨 카드 1을 NCS 소울이고 만능 능력으로 변경된 전투식량,on_destroy,∅,∅,enemy_hand_card_one,transform_card,"card=전투식량;card_stats=+3 / 0 / +1, +5%;card_skill=NCS 소울, 만능능력;filter=적 핸드 최고레벨 카드 1",instant,medium,재검수 수정

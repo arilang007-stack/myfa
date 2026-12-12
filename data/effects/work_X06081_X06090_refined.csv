@@ -1,0 +1,30 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06081,1,"아군 필드 빈공간에 ""해적단 / 원A"", ""블루맨"", ""해적포수""를 순 / 서대로 소환하고",activated,아군 핸드/필드 유닛 전체 세일러 또는 파이렛 소속,,ally_empty_slot,create_card,cards=해적단원A>블루맨>해적포수;count=적 필드 유닛 수;order=순서대로,instant,medium,아군 핸드/필드 유닛 전체 세일러·파이렛 소속 조건
+X06081,2,"소환되는 / 유닛 전체에게 ""해적선깃발"" 장착",activated,아군 핸드/필드 유닛 전체 세일러 또는 파이렛 소속,,all_allies,equip_card,card=해적선깃발;filter=이번 효과로 소환된 유닛 전체,instant,medium,아군 필드 흑해의해적·해룡·검은바다의용·길탄이 모두 존재할 때
+X06082,1,아군 소각장 숲속성 지형 4개 제 / 거 후,activated,,,ally_discard_pile,discard_card,card_type=숲속성 지형;count=4,instant,high,숲속성 지형 4개 미만이면 손드트리 소환하지 않음
+X06082,2,"제거한 지형수만큼 AP/HP / 가 영구 증가한 ""손드트리"" 1을 / 아군 필드 다음 위치에 소환한다.",activated,아군 소각장 숲속성 지형 4개 이상,,next_ally_field_unit,create_card,card=손드트리;count=1;position=다음 위치;ap=+제거 지형 수;hp=+제거 지형 수,permanent,medium,앞서 제거한 지형 수만큼 손드트리 AP/HP 영구 증가
+X06082,3,"아군 소각장 ""번창 / 하는숲"" 1 제거후",activated,아군 핸드/필드 유닛 전체 플랜트 종족,,ally_discard_pile,discard_card,card=번창하는숲;count=1,instant,high,아군 핸드/필드 유닛 전체 플랜트 종족 조건
+X06082,4,"아군 핸드필드 / 빈공간 1에 각각 ""장생수"" 소환.",activated,아군 핸드/필드 유닛 전체 플랜트 종족,,other,create_card,card=장생수;count=1;destination=아군 핸드 및 필드 빈공간,instant,medium,플랜트 전원 조건 및 번창하는숲 제거 후
+X06083,1,적 필드 HP가 가장 높은 유닛 1의 / AP/HP를 1로 변경 후,activated,,,enemy_field_unit_1,set_stats,ap=1;hp=1;filter=적 필드 HP 최고,n_turns:1,medium,HP 최고 동률이면 앞쪽 유닛
+X06083,2,아군 필 / 드 버그 종족 유닛 전체에게 스피 / 시즈 상태를 3턴간 부여한다.,activated,,,all_allies,apply_status,status=스피시즈;count=아군 소각장/필드/핸드 포이즌레인 마법 수;filter=버그 종족,n_turns:3,medium,스피시즈 효과는 아군 핸드/필드 동일 종족 수(자신 포함)에 따라 AP/DP/HP 단계별 증가
+X06084,1,아군 필드 솔져 소속 / 유닛에게 클랜 상태를 무한턴 부 / 여한 후,activated,아군 핸드/필드 유닛 전체 플랜트 종족,,all_allies,apply_status,status=클랜;count=아군 핸드/필드/소각장 치명한백병전 마법 수+1;filter=솔져,persistent,medium,클랜 능력치는 아군 핸드/필드 동일 소속 유닛 수(자신 포함)에 따라 증가
+X06084,2,해당 유닛에게 부여되어 / 있는 데스상태도 모두 제거한다.,activated,아군 핸드/필드 유닛 전체 플랜트 종족,,all_allies,remove_status,status=데스;filter=앞 행 클랜 부여 대상,instant,high,
+X06085,1,적 필드 아이템 장 / 착 유닛 AP/HP 5 감소,activated,아군 필드 유닛 전체 브로커 또는 콜렉터 소속,,all_enemies,modify_stats,ap=-5;hp=-5;filter=아이템 장착,n_turns:1,high,아군 필드 전체 브로커·콜렉터 소속 조건
+X06085,2,아군 필드 / SP/보석 장착유닛 AP/HP 5 증가.,activated,아군 필드 유닛 전체 브로커 또는 콜렉터 소속,,all_allies,modify_stats,ap=+5;hp=+5;filter=SP 또는 보석 장착,n_turns:1,high,
+X06085,3,적 필드 아이템 미장착 / 유닛 전체 랜덤보석 장착 후,activated,아군 필드 유닛 전체 브로커 또는 콜렉터 소속,,all_enemies,equip_card,card=random(토파즈/사파이어/에메랄드/루비/다이아몬드/탄자나이트);filter=아이템 미장착,instant,medium,보석 종류와 등급은 rules 표 사용
+X06085,4,"등급 / 일치시 아군핸드 빈공간에 브로커 / 소속, NCS소울로 변경하여 이동.",activated,아군 필드 유닛 전체 브로커 또는 콜렉터 소속,,all_enemies,move_card,condition=장착 보석 등급과 대상 카드 등급 일치;destination=아군 핸드 빈 공간;affiliation=브로커;soul=NCS,instant,low,보석 등급 비교 후 카드의 소속·소울 속성을 바꾸어 이동하는 세부 처리 불명확
+X06086,1,아군 필드 사막왕국 소속 유닛 전 / 체를 아군 덱 맨위 이동후,activated,아군 필드 사막왕국 소속 유닛 1 이상,,all_allies,move_card,filter=사막왕국;destination=아군 덱 맨위;order=필드 순서,instant,high,
+X06086,2,이동유 / 닛 레벨합+2만큼 적 필드 유닛1부 / 터 HP 단계별 데미지를 주고 파괴,activated,아군 필드 사막왕국 소속 유닛 1 이상,,enemy_field_unit_1,deal_damage,damage_steps=이동한 유닛 레벨 합+2;mode=HP 단계별;start=적 필드 유닛1부터,instant,medium,파괴된 적 유닛 수를 다음 소환 수량으로 사용
+X06086,3,"파괴 / 되는 적유닛 수만큼 아군 필드 다 / 음위치에 ""낙타창병"" 소환(최대2)",activated,아군 필드 사막왕국 소속 유닛 1 이상,,next_ally_field_unit,create_card,"card=낙타창병;count=min(파괴된 적 유닛 수,2);position=다음 위치",instant,medium,"앞선 데미지로 파괴된 적 유닛 수만큼, 최대 2"
+X06087,1,아군 핸드 슬롯 1이 골렘종족 스페 / 셜 마법이면 골렘의심장(HP+5)으 / 로 교체 후,activated,,,ally_hand_card_one,transform_card,slot=1;filter=골렘 종족 스페셜 마법;replace=골렘의심장;hp=+5,instant,medium,분기 조건
+X06087,2,적 필드 마법1을 파괴.,activated,,,enemy_field_unit_1,destroy,card_type=마법;count=1,instant,high,첫 번째 분기 성공 시
+X06087,3,"아군 필드 골렘종 / 족 유닛 1,2의 DP/HP 합(최대15) / 만큼 공방체 단계별 데미지를 준다",activated,아군 핸드 슬롯1이 골렘 종족 스페셜 마법이 아님,,enemy_field_unit_1,deal_damage,"target_count=2;damage_steps=min(아군 필드 골렘 유닛1·2의 DP+HP 합,15);mode=공방체 단계별",instant,medium,핸드 슬롯1이 골렘 종족 스페셜 마법이 아닐 때 적 필드 유닛1부터 최대 2개
+X06088,1,"빛바람용병단 소속인 아이템을 장 / 착한 아군 필드 유닛 1을 행동불 / 능시킨 후,",activated,아군 필드에 빛바람용병단 소속 아이템 장착 유닛1 존재,,ally_field_unit_1,apply_status,status=행동불능;filter=빛바람용병단 소속 아이템 장착,n_turns:1,high,
+X06088,2,해당 유닛 레벨이하인 / 적 필드 유닛에게 HP 6 데미지,activated,아군 필드에 빛바람용병단 소속 아이템 장착 유닛1 존재,,all_enemies,deal_damage,hp=6;filter=적 유닛 레벨≤아군 대상 유닛 레벨,instant,medium,앞서 행동불능 처리한 아군 유닛의 레벨 기준
+X06088,3,해당 유닛 레벨초과인 / 적 필드 유닛에게 HP 3 데미지.,activated,아군 필드에 빛바람용병단 소속 아이템 장착 유닛1 존재,,all_enemies,deal_damage,hp=3;filter=적 유닛 레벨>아군 대상 유닛 레벨,instant,medium,앞서 행동불능 처리한 아군 유닛의 레벨 기준
+X06089,1,"적 핸드 / 필드에 위치 / 한 마법 카드를 모두 파괴한 후,",activated,아군 필드 유닛 전체 마법학교 소속,,other,destroy,card_type=마법;scope=적 핸드/필드 전체,instant,medium,아군 필드 유닛 전체 마법학교 소속 조건
+X06089,2,파괴한 적 카드 수 합 절반(내림) / 만큼 아군 백필드 지형을 파괴.,activated,아군 필드 유닛 전체 마법학교 소속,,ally_backfield_terrain,destroy,count=floor(파괴한 적 마법 카드 수/2),instant,medium,
+X06089,3,"아군 소각장에 위치한 ""추억"" / 1을 아군 핸드로 이동시킨다.",activated,아군 필드 유닛 전체 마법학교 소속;게임 턴 수≥12,,ally_discard_pile,move_card,card=추억;count=1;destination=아군 핸드 빈 공간,instant,high,발동 시 턴 수≥12
+X06090,1,"아군 필드에 위치한 화염공격 / / 광분공격을 보유한 유닛 수 +1만 / 큼의 적 필드 유닛에게 HP 4 데미 / 지를 준 후,",activated,아군 필드 화염공격 또는 광분공격 보유 유닛 존재,,enemy_field_unit_1,deal_damage,target_count=아군 필드 화염공격/광분공격 보유 유닛 수+1;hp=4;order=적 필드 앞쪽부터,instant,medium,적 필드 유닛 앞쪽부터 수량만큼
+X06090,2,"아군 소각장 ""퓨리라 / 이드""를 2 삭제",activated,아군 필드 화염공격 또는 광분공격 보유 유닛 존재,,ally_discard_pile,discard_card,card=퓨리라이드;count=2,instant,high,
+X06090,3,"아군 필드 다 / 음 위치에 ""우르로키스"" 1를 행동 / 가능으로 소환한다.",activated,아군 필드 화염공격 또는 광분공격 보유 유닛 존재,,next_ally_field_unit,create_card,card=우르로키스;count=1;position=다음 위치;action=가능,instant,high,

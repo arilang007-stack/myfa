@@ -1,0 +1,75 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07941,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
+X07941,2,※ 그로잉 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=그로잉,persistent,high,
+X07941,3,"소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,현재 레벨 < 10,,self,modify_level,level=+1,permanent,high,10레벨 이상이면 그로잉 효과 미발동.
+X07941,4,턴1의 자리가 홀수면 AP,on_soul_cost,현재 레벨 < 10;Turn 1의 자리수 홀수,,self,modify_stats,ap=+1,permanent,medium,
+X07941,5,짝수면 HP가 1 영구히 상승,on_soul_cost,현재 레벨 < 10;Turn 1의 자리수 짝수,,self,modify_stats,hp=+1,permanent,medium,
+X07942,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다,on_attack,준비턴 잔여 무소울,,self,set_attack_power,attack_power=AP+준비턴 잔여 무소울,this_attack,medium,솔버스트.
+X07942,2,해당 유닛은 소환시 중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07942,3,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,4,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,5,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,6,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,7,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,8,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 표.
+X07942,9,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 표.
+X07942,10,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,other,AC=+1;HC=+1,persistent,low,AC/HC 원문 부가 수치 보존. 약어의 의미는 미확정.
+X07942,11,C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,other,C=+1,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,12,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,other,AC=+2;HC=+2,persistent,low,AC/HC 원문 부가 수치 보존. 약어의 의미는 미확정.
+X07942,13,C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,other,C=+2,persistent,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07942,14,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07943,1,게임내 NPC 퀘스트 용병단 입단과 잔당소탕을 통하여 총 2장 획득하실 수 있습니다,other,획득 경로 안내,,other,none,,instant,high,전투 효과가 아닌 NPC 퀘스트 보상 안내. 후속 이벤트 설명은 카드 획득 메타정보.
+X07944,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포.
+X07944,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격한 적 유닛 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압.
+X07944,3,케이지는 소환시 훈련상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=훈련,persistent,high,
+X07944,4,아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련 상태 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(훈련 상태 아군 수);dp=+(훈련 상태 아군 수);hp=+(훈련 상태 아군 수),persistent,medium,훈련상태 효과.
+X07944,5,자신을 제외한 훈련상태를 가진 아군 유닛들은 아군 백필드 지형수에 따라 레벨증가,passive,훈련 상태 아군 유닛;자신 제외;아군 백필드 지형 수 홀짝,자신 속성 소울,all_allies,modify_level,홀수=level+2;짝수=level+1;자신 속성 소울로 증가,while_on_field,medium,훈련 오오라. 훈련 상태가 있는 아군 유닛 대상.
+X07945,1,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,강한공포.
+X07945,2,아군 핸드카드1을 소울콜링 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=소울콜링;type=magic,instant,high,섀도우오라.
+X07946,1,AP 1 이상으로 공격시 상대에게 준 데미지의 50%를 자신의 HP에 더한다,on_attack,AP ≥ 1,,self,modify_stats,hp=+(상대에게 준 피해×0.5),this_attack,medium,흡혈공격. 반올림 방식은 원문에 없어 별도 추정하지 않음.
+X07946,2,아군 핸드카드를 레드레이지로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=레드레이지;type=magic,instant,high,섀도우오라.
+X07946,3,화염무구전사 → 이블워리어S : AP/HP+2,passive,상성 방향=화염무구전사 → 이블워리어S,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07946,4,"이블워리어S → 화염무구전사 : AP+1, HP+2",passive,상성 방향=이블워리어S → 화염무구전사,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,
+X07947,1,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_defend,상대 유닛이 상태 보유,,self,reduce_damage_taken,damage=-2,this_attack,high,환상압도.
+X07947,2,블루워리어 → 아이스엑서 : AP/HP+2,passive,상성 방향=블루워리어 → 아이스엑서,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07947,3,HP+1,passive,상성 방향=아이스엑서 → 블루워리어,,self,modify_stats,hp=+1,while_on_field,medium,
+X07947,4,C-1,passive,상성 방향=아이스엑서 → 블루워리어,,self,other,C=-1,while_on_field,low,C 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07948,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
+X07948,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP 무시 직접공격.
+X07948,3,아군 핸드카드1을 얼음도끼투척 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=얼음도끼투척;type=magic,instant,high,섀도우오라.
+X07949,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",this_attack,medium,공격이용.
+X07949,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,,,self,modify_stats,"ap=+(자신 AP/2, 올림)",this_attack,medium,공격이용.
+X07949,3,아군 핸드카드1을 침입자봉쇄 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=침입자봉쇄;type=magic,instant,high,섀도우오라.
+X07950,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 절댓값 규칙 적용.
+X07950,2,아군 핸드카드1을 투명잠입 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=투명잠입;type=magic,instant,high,섀도우오라.
+X07951,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 유닛 파괴,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,투척공격.
+X07951,2,아군 핸드카드1을 지배자의텃세 마법 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=지배자의텃세;type=magic,instant,high,섀도우오라.
+X07951,3,광산지배자S → 키마스터 : AP+1,passive,상성 방향=광산지배자S → 키마스터,,self,modify_stats,ap=+1,while_on_field,medium,
+X07951,4,키마스터 → 광산지배자S : AP/HP+2,passive,상성 방향=키마스터 → 광산지배자S,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07952,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력.
+X07952,2,가디스윈드 → 헤븐가이드 : AP/HP+2,passive,상성 방향=가디스윈드 → 헤븐가이드,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,
+X07952,3,헤븐가이드 → 가디스윈드 : HP+1,passive,상성 방향=헤븐가이드 → 가디스윈드,,self,modify_stats,hp=+1,while_on_field,medium,
+X07952,4,HC-1,passive,상성 방향=헤븐가이드 → 가디스윈드,,self,other,HC=-1,while_on_field,low,HC 약어 의미 미확정. 원문 부가 수치 별도 보존.
+X07953,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
+X07953,2,아군 핸드카드1을 도서전달 카드로 교체,activated,,자신 속성 2소울,ally_hand_card_one,transform_card,card=도서전달;type=magic,instant,high,섀도우오라.
+X07954,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 소속 아군 필드 유닛 수(자신 제외),this_attack,high,리더쉽어택.
+X07954,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07954,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=섀도우위치;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07955,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07955,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07955,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=룬메이커N;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07956,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07956,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07956,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=펭귄샤먼;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07957,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07957,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07957,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=그린울프;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07958,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 소속 아군 필드 유닛 수(자신 제외),this_attack,high,리더쉽어택.
+X07958,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07958,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=스파이크맨;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07959,1,아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 종족 아군 필드 유닛 수(자신 제외),this_attack,high,트라이브어택.
+X07959,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07959,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=놀자폭병;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.
+X07960,1,아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,같은 소속 아군 필드 유닛 수(자신 제외),this_attack,high,리더쉽어택.
+X07960,2,자신의 유지비1을 영구히 제거하고,activated,,3속성소울(한 턴 연속 사용 시마다 3속성소울 추가),self,modify_upkeep,upkeep=-1,permanent,high,섀도우오라. 유지비가 없어도 유닛 소환은 가능.
+X07960,3,동일 속성의 유닛카드를 아군필드 다음 위치에 소환,activated,유지비 유무와 관계없이,,next_ally_field_unit,create_card,card=화이트워리어;type=unit;attribute=자신속성,instant,medium,섀도우오라. 해당 카드의 속성별 지정 유닛.

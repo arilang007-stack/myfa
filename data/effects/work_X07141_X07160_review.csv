@@ -1,0 +1,40 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07141,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07141,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07141,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 변경(영구히),turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07142,1,자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,돌진공격
+X07142,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07142,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07143,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대유닛무소울수,this_attack,medium,소울트렌스
+X07143,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명 HP+1
+X07143,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛,permanent,low,5차 강화 특성; 핸드·필드 범위와 발동 시점 보류
+X07144,1,적 필드 행동가능 다음 유닛 1의 공방체 코인을 자신과 같게 만든다,on_kill,적 1 파괴시,,next_enemy_field_unit,set_stats,ap=자신AP;dp=자신DP;hp=자신HP;coin=자신coin,instant,medium,조커코인; 코인까지 복사하는 것으로 원문에 명시
+X07145,1,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,,self,set_attack_power,AP=적핸드카드수,this_attack,medium,야누스
+X07145,2,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,,self,set_stats,hp=아군핸드카드수,this_attack,high,야누스
+X07145,3,HP+1,passive,,,self,modify_stats,hp=+1,while_on_field,medium,상성효과; 야누스가면
+X07146,1,아군 핸드 아이템 카드 1의 레벨이 절반(올림)만큼 감소,on_destroy,,,ally_hand_card_one,modify_level,level=-ceil(level/2);min=1;from=무소울,instant,medium,"신품제작; 무소울부터 감소, 최소 1레벨"
+X07147,1,자신과 다른 능력의 유닛이면 AP/HP+1 증가,on_attack,AP ≥ 1; 상대 유닛 능력 ≠ 자신 능력,,self,modify_stats,ap=+1;hp=+1,this_attack,medium,배척공격; 증가 대상이 자신인지 원문만으로 단정하기 어려움
+X07148,1,자신 코인 뜬수와 DP수치가 일치하는 적 필드 유닛 전체 행동불능,on_destroy,,,all_enemies,apply_status,status=행동불능;condition=적유닛코인수=자신DP,n_turns:1,high,상황예측
+X07149,1,아군 필드 맨 뒤에 폭우 카드 1을 행동불능으로 소환,on_kill,적 1 파괴시; 적 핸드 카드 수 ≥ 아군 핸드 카드 수,,last_ally_field_unit,create_card,card=폭우;status=행동불능;position=last,instant,high,폭우공격; 맨 뒤 소환이나 행동불능 상태
+X07150,1,적 필드 행동가능 다음유닛 1의 HP=1,on_kill,적 1 파괴시,,next_enemy_field_unit,set_stats,hp=1,instant,high,함정발동
+X07151,1,아군 핸드 아이템 1의 공방체 수치를 영구히 1씩 증가,on_kill,적 1 파괴시,,ally_hand_card_one,modify_stats,ap=+1;dp=+1;hp=+1,permanent,high,포징어택
+X07152,1,아군과 적군 LP차이만큼 적 필드 행동가능 다음 유닛 1 공방체 감소,on_kill,적 1 파괴시,,next_enemy_field_unit,modify_stats,ap=-LP차이;dp=-LP차이;hp=-LP차이,n_turns:1,medium,퀵샌드어택; LP차이의 부호·절대값 해석 미확정
+X07153,1,적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다,on_attack,AP ≥ 1,,opponent,add_bonus_damage,value=적DP-자신DP,this_attack,medium,실드어택; 원문에 절대값 표기 없음
+X07153,2,"DP+1, HP+1",passive,,,opponent,modify_stats,dp=+1;hp=+1,while_on_field,medium,상성 방향 카를로뮤→그레이엄; 도착 카드 대상
+X07153,3,AC-2,passive,,,opponent,other,ac=-2,while_on_field,low,상성효과 AC 의미 미확정
+X07153,4,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성 방향 그레이엄→카를로뮤; 이 카드에 적용
+X07153,5,AC+1,passive,,,self,other,ac=+1,while_on_field,low,상성효과 AC 의미 미확정
+X07154,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07154,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=현재APx2,this_attack,medium,연속공격; AP-1 후 계산
+X07154,3,"DP+1, HP+2",passive,,,opponent,modify_stats,dp=+1;hp=+2,while_on_field,medium,상성 방향 리프커터→숲의이단아; 도착 카드 대상
+X07154,4,AC-1,passive,,,opponent,other,ac=-1,while_on_field,low,상성효과 AC 의미 미확정
+X07155,1,"상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,this_attack,high,약화공격
+X07155,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성 방향 그리마→배반의기사; 도착 카드 대상
+X07156,1,AC+1,passive,,,self,other,ac=+1,while_on_field,low,상성효과 AC 의미 미확정
+X07156,2,AP/HP+1,passive,,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; 미어캣선생
+X07157,1,해당 유닛은 필드 소환시 하급중독상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:3,high,상태 정의 AP/DP/HP -1
+X07158,1,해당 유닛은 필드 소환시 하급분노상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=하급분노,n_turns:3,high,상태 정의 AP+4;DP-2
+X07159,1,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,상태 정의: 유닛 코인 수 +2
+X07160,1,자신의 HP=1,on_attack,,,self,set_stats,hp=1,this_attack,high,광분공격
+X07160,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,,,opponent,add_bonus_damage,value=감소한HP,this_attack,high,광분공격; 추가 공격력
+X07160,3,해당유닛은 필드에 소환될 때 3턴간 불안정상태를 가진채 소환됩니다,on_summon,,,self,apply_status,status=불안정,n_turns:3,high,상태 정의: AP/HP가 1~7 무작위로 변경

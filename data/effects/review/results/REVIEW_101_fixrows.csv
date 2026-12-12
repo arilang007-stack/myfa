@@ -1,0 +1,8 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06475,1,적 필드 최고 덱포인트 유닛 1의 / 공방체를 0/0/1로 변경하고,activated,∅,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1;filter=최고 덱포인트 유닛,n_turns:1,high,재검수 수정
+X06475,2,NCS / 소울로 바꿔,activated,∅,∅,enemy_field_unit_1,convert_soul,to=NCS,instant,medium,카드의 소환 소울 종류 변경
+X06475,3,아군 덱 맨위로 이동,activated,∅,∅,own_player,move_card,card=변경된 적 필드 유닛1;destination=아군 덱 맨 위,instant,high,∅
+X06475,4,발동후 파이어파워 히어로 +1,activated,∅,∅,own_player,modify_hero_point,hero_point=파이어파워;value=+1,instant,high,∅
+X06518,1,"아군 적군 핸드 카드 1,2를 각각 / 소각하고,",activated,∅,∅,ally_hand_all,discard_card,"아군 핸드 카드1,2 소각",instant,medium,재검수 수정
+X06518,2,"아군 적군 핸드 카드 1,2를 각각 / 소각하고,",activated,,,enemy_hand_all,discard_card,"적 핸드 카드1,2 소각",instant,medium,재검수 추가
+X06518,3,소각된 아군 적군 핸드 / 지형 수만큼 아군 다음턴 생성 무 / 소울을 증가시킨다.,activated,∅,∅,own_player,generate_soul,type=무소울;count=+(소각된 아군/적군 핸드 지형 카드 수);when=next_turn,instant,medium,재검수 수정

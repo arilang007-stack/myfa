@@ -1,0 +1,133 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09244,1,"AP 1 이상으로 공격시, 상대 유닛이 DP1 이상이면, AP+2/HP+1",on_attack,상대 유닛이 DP1 이상,∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X09244,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X09245,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09245,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X09246,1,"AP1 이상 공격시 아군 핸드 빈공간에 ""드릴(○○,+3/0/0)""을",on_attack,"AP 1 이상 공격, 핸드에 드릴·클리어키 없음",∅,ally_empty_slot,create_card,card=드릴;count=1;card_stats=ap=+3;filter=아군 핸드 빈공간,instant,high,재검수 수정
+X09246,2,"이미 ""드릴""이 있으면 ""클리어키(○○,+2/0/+2)""를 생성한다",on_attack,"AP 1 이상 공격, 핸드에 드릴 있고 클리어키 없음",∅,ally_empty_slot,create_card,card=클리어키;count=1;card_stats=ap=+2;hp=+2;filter=아군 핸드 빈공간,instant,medium,재검수 수정
+X09246,3,"방어시 아군 핸드에 존재하는 드릴, 클리어키 아이템 수만큼 받는 데미지가 감소된다",on_defend,∅,∅,self,reduce_damage_taken,"(아군 핸드 드릴·클리어키 아이템 수, 핸드 장착 포함)",this_attack,medium,재검수 수정
+X09247,1,공격시 상대의 AP에 기호가 없으면 AP에 ▼기호를 영구히 부여,on_attack,상대 AP 기호 없음,∅,opponent,set_symbol,symbol=▼;filter=AP,permanent,medium,재검수 수정
+X09247,2,자신의 이름과 다른 적 핸드 마법 1의 이름으로 자신의 이름을 변경시킨다,on_attack,∅,∅,self,transform_card,name=자신 이름과 다른 적 핸드 마법 1의 이름,permanent,medium,재검수 수정
+X09247,3,자신 파괴시 적 필드 유닛 전체 AP가 0으로 변경되고,on_destroy,∅,∅,all_enemies,set_attack_power,attack_power=0,permanent,high,재검수 수정
+X09247,4,AP에 기호가 있으면 기호를 삭제한뒤 AP를 0으로 영구히 변경시킨다,on_destroy,AP에 기호 있음,∅,all_enemies,remove_symbol,"symbol=▼,★,▲;filter=AP",permanent,medium,재검수 수정
+X09248,1,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,∅,∅,opponent,add_bonus_damage,damage=+(동일한 능력의 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09248,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09249,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,DP에 막히지 않을 때,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09249,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09250,1,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,∅,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X09250,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09251,1,공격시 자신의 HP+1,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X09251,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09252,1,AP 1 이상으로 공격시 상대의 DP도 깎는다,on_attack,∅,∅,opponent,pierce_dp,DP에도 피해,this_attack,high,∅
+X09252,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09253,1,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,자신의 AP와 적 AP의 홀짝이 같음,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X09253,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09254,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09254,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09255,1,소울 코스트시 자신의 킬수를 0으로 변경,on_soul_cost,신모공 상태 보유,∅,self,reset_kill_count,kill_count=0,instant,high,재검수 수정
+X09255,2,변경된 킬 수만큼 아군 필드 빈공간에 손오공,on_soul_cost,신모공 상태 보유,∅,ally_empty_slot,summon_rule,"card=손오공;count=변경 전 킬수;card_stats=ap=3,ap_coin=+1;dp=0,dp_coin=-1;hp=2,hp_coin=+1;card_skill=연합공격,코인양도",instant,medium,재검수 수정
+X09255,3,아군 핸드 카드 1을 소각하고,activated,섀도우쉬프트 ○○,∅,ally_hand_card_one,destroy,아군 핸드 카드 소각,instant,high,재검수 수정
+X09255,4,아군 핸드 카드 1을 소각하고,on_summon,,,self,apply_status,status=신모공;turns=1,instant,high,재검수 추가
+X09255,5,"소각장에 존재하는 최고레벨""손오공""카드를 핸드로 이동 시킨다",activated,섀도우쉬프트 ○○,∅,ally_hand_card_one,move_card,소각장 최고레벨 손오공을 핸드로 이동,instant,medium,재검수 수정
+X09255,6,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,AP 1 이상 공격,∅,opponent,add_bonus_damage,damage=+(동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09255,7,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,∅,∅,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,재검수 수정
+X09255,8,평천대성 → 손오공 : AP+1,passive,상성카드=평천대성,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X09256,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09256,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09256,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09256,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09256,5,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP 1 이상 공격,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X09257,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09257,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09257,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09257,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09257,5,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP 1 이상 공격,∅,opponent,swap_stats,swap=ap↔hp,n_turns:1,high,재검수 수정
+X09258,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09258,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09258,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09258,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09258,5,AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,high,재검수 수정
+X09259,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09259,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09259,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09259,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09259,5,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,"AP 1 이상 공격, 자신의 AP와 적 AP 홀짝 동일",∅,enemy_field_unit_1,set_attack_power,attack_power=0,n_turns:1,medium,재검수 수정
+X09260,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09260,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09260,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09260,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09260,5,AP 1 이상으로 공격시 적 다음 유닛 HP-1,on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,재검수 수정
+X09261,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09261,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09261,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09261,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09261,5,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,"AP 1 이상 공격, 적 유닛이 상태 보유",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09262,1,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_soul_cost,볼륨셀렉트 상태 보유,∅,self,modify_stats,ap=+(핸드 빈공간 수÷2 내림);hp=+(핸드 빈공간 수÷2 내림),permanent,medium,재검수 수정
+X09262,2,소울코스트시 핸드 빈공간수 절반(내림)만큼 공체가 증가,on_summon,,,self,apply_status,status=볼륨셀렉트;turns=4,instant,medium,재검수 추가
+X09262,3,공체증가수치가 1이하면 해당 카드의 유소울이 1 영구 증가,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 1 이하",∅,self,generate_soul,type=유소울;count=+1;filter=해당 카드,permanent,medium,재검수 수정
+X09262,4,공체증가수치가 2이상이면 해당 카드의 유소울 1개를 유지비1로 영구히 변경,on_soul_cost,"볼륨셀렉트 상태, 공체 증가 수치 2 이상",∅,self,convert_soul,from=해당 카드 유소울 1;to=유지비 1,permanent,medium,재검수 수정
+X09262,5,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_stats,dp=+1,hand_then_1turn,high,재검수 수정
+X09263,1,소환시 영혼잠식 상태가 1턴간 부여되고 바로 해제되며 발동됨,on_summon,∅,∅,self,apply_status,status=영혼잠식;turns=1,instant,medium,재검수 수정
+X09263,2,상태 해제시 적 핸드 유닛 1의 종족 소속을 에카마엘 종족 소속으로 영구히 변경한다,on_status_end,영혼잠식 상태 해제시,∅,enemy_hand_unit_one,change_affiliation,race=에카마엘;affiliation=에카마엘,permanent,high,재검수 수정
+X09263,3,자신 파괴시 적군 필드 유닛 전체의 종족 소속을 에카마엘 종족 소속으로 영구변경,on_destroy,∅,∅,all_enemies,change_affiliation,race=에카마엘;affiliation=에카마엘,permanent,high,재검수 수정
+X09263,4,적 필드 유닛 전체에게 영력 침투 상태를 2턴간 부여한다,on_destroy,∅,∅,all_enemies,apply_status,status=영력침투;turns=2,n_turns:2,high,재검수 수정
+X09263,5,"상태발동시, 자신의 종족과 소속을 에카마엘로 변경",on_status_start,영력침투 상태 적용시,∅,self,change_affiliation,race=에카마엘;affiliation=에카마엘,n_turns:1,high,재검수 수정
+X09263,6,아군 핸드 필드 에카마엘 종족 또는 소속 유닛수 만큼 AP/HP를 감소시킨다,on_status_start,영력침투 상태 적용시,∅,self,modify_stats,ap=-(아군 핸드·필드 에카마엘 종족/소속 유닛 수);hp=-(아군 핸드·필드 에카마엘 종족/소속 유닛 수);filter=종족·소속 모두 에카마엘이면 1개로 취급,n_turns:1,medium,재검수 수정
+X09264,1,AP 1 이상으로 공격시 상대의 HP=1,on_attack,AP 1 이상 공격,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X09264,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09265,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,∅
+X09265,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09266,1,상대 유닛 HP 흡수.,on_kill,대상 레벨≤2,∅,self,modify_stats,hp=+(흡수한 상대 유닛 HP),n_turns:1,medium,재검수 수정
+X09266,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09267,1,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(추가데미지=동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09267,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09268,1,"AP 1 이상 공격시, 상대 유닛이 방어기술이 있는 경우 영구히 제거",on_attack,"AP 1 이상 공격, 상대 유닛에게 방어기술 존재",∅,enemy_field_unit_1,remove_ability,방어기술 제거,permanent,high,재검수 수정
+X09268,2,자신에게 해당 방어기술을 영구히 추가한다,on_attack,"AP 1 이상 공격, 상대 유닛에게 방어기술 존재",∅,self,grant_skill,skill=제거한 방어기술 추가,permanent,medium,재검수 수정
+X09268,3,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09269,1,"AP 1 이상으로 공격시, 상대 유닛이 DP1 이상이면, AP+2/HP+1",on_attack,"AP 1 이상 공격, 상대 유닛 DP≥1",∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X09269,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09270,1,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,"AP 1 이상 공격, 자신의 AP와 적 AP 홀짝 동일",∅,enemy_field_unit_1,set_attack_power,attack_power=0,n_turns:1,medium,재검수 수정
+X09270,2,"아군 필드 챕터 유닛 수만큼, 자신을 제외한 챕터 아군 필드 유닛 전체 공체 증가",passive,자신 제외 챕터 유닛,∅,all_allies,modify_stats,"챕터 유닛 수 단계별 AP/HP: 1=+1/0, 2=+1/+1, 3=+2/+1, 4=+2/+2",while_on_field,medium,재검수 수정
+X09271,1,"AP 1 이상 공격시, 자신과 동일한 속성소울 1을 다음턴에 추가로 생성한다",on_attack,∅,∅,own_player,generate_soul,type=자신과 동일한 속성 유소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X09271,2,자신 방어시 다음턴 아군 모든 유속성 소울값 1증가,on_defend,,∅,own_player,generate_soul,type=아군 모든 유속성 소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X09272,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다",on_attack,AP 1 이상 공격,∅,opponent,replace_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X09272,2,자신 파괴시 아군 핸드 첫번째 카드가 지형카드이면 소원의달 카드로 교체,on_destroy,아군 핸드 첫번째 카드가 지형카드,∅,ally_hand_card_one,transform_card,card=소원의달;filter=아군 핸드 첫번째 카드와 교체,instant,medium,재검수 수정
+X09273,1,소환시 만석기원 상태를 3턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=만석기원;turns=3,n_turns:3,high,재검수 수정
+X09273,2,상태적용시 아군 백필드에 소원의달 카드가 존재하면 다음턴 생성무소울을 1증가시킨다,on_status_start,"만석기원 상태 적용시, 아군 백필드에 소원의달 존재",∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X09273,3,"적 1파괴시 아군 백필드 맨뒤 LP=1 지형1을 소원의달(LP=3, 2무소울 생성)로 교체",on_kill,"적 1 파괴, 아군 백필드 맨뒤 지형 LP=1",∅,ally_backfield_terrain,transform_card,card=소원의달;card_stats=LP=3;card_effect=2무소울 생성;filter=아군 백필드 맨뒤 LP=1 지형 1,instant,medium,재검수 수정
+X09273,4,자신의 기술을 솔생성으로 영구히 변경한다,on_kill,"적 1 파괴, 아군 백필드 맨뒤 지형 LP=1",∅,self,replace_skill,skill=솔생성,permanent,high,재검수 수정
+X09273,5,자신 파괴시 아군 백필드에 존재하는 소원의달 지형1을 소원의보름달1로 변경한다,on_destroy,아군 백필드에 소원의달 지형 존재,∅,ally_backfield_terrain,transform_card,card=소원의보름달;count=1;filter=아군 백필드 소원의달 1개 교체,instant,medium,재검수 수정
+X09274,1,소환시 탐식의시간 상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=탐식의시간;turns=3,n_turns:3,high,재검수 수정
+X09274,2,소울 코스트시 장착 아이템을 삭제하고,on_soul_cost,탐식의시간 상태 보유,∅,equipped_unit,destroy,장착 아이템 삭제,instant,high,재검수 수정
+X09274,3,장착 아이템의 이름수 절반(내림)만큼 자신의 공체를 증가시킨다,on_soul_cost,탐식의시간 상태 보유,∅,self,modify_stats,ap=+(장착 아이템 이름 수÷2 내림);hp=+(장착 아이템 이름 수÷2 내림),permanent,medium,재검수 수정
+X09274,4,공격시 아군 소각장 아이템을 전부 삭제하고,on_attack,∅,∅,ally_discard_pile,destroy,filter=아이템 카드 전부,instant,high,재검수 수정
+X09274,5,삭제 수만큼 공체가 영구 증가된 아페티투스,on_attack,장착 아이템 없음,∅,equipped_unit,equip_card,item=아페티투스;ap=+1+(삭제 아이템 수);dp=+1;hp=+1+(삭제 아이템 수),instant,medium,재검수 수정
+X09275,1,소환시 탐식의시간 상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=탐식의시간;turns=3,n_turns:3,high,재검수 수정
+X09275,2,소울 코스트시 장착 아이템을 삭제하고,on_soul_cost,탐식의시간 상태 보유,∅,equipped_unit,destroy,장착 아이템 삭제,instant,high,재검수 수정
+X09275,3,장착 아이템의 이름수 절반(내림)만큼 자신의 공체를 증가시킨다,on_soul_cost,탐식의시간 상태 보유,∅,self,modify_stats,ap=+(장착 아이템 이름 수÷2 내림);hp=+(장착 아이템 이름 수÷2 내림),permanent,medium,재검수 수정
+X09275,4,공격시 아군 소각장 아이템을 전부 삭제하고,on_attack,∅,∅,ally_discard_pile,destroy,filter=아이템 카드 전부,instant,high,재검수 수정
+X09275,5,삭제 수만큼 공체가 영구 증가된 아페티투스,on_attack,장착 아이템 없음,∅,equipped_unit,equip_card,item=아페티투스;ap=+1+(삭제 아이템 수);dp=+1;hp=+1+(삭제 아이템 수),instant,medium,재검수 수정
+X09275,6,"방어시 자신이 아이템을 장비하고 있으면, 받는데미지를 1 감소",on_defend,자신이 아이템 장착,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X09275,7,아이템을 1개 생성한다.,activated,∅,∅,ally_hand_card_one,create_card,card=아페티투스;count=1;card_stats=ap=+1;dp=+1;hp=+1;filter=만능,instant,medium,재검수 수정
+X09275,8,"아군 핸드와 소각장에 아페티투스(만능,○,+1",activated,∅,∅,ally_discard_pile,create_card,card=아페티투스;count=1;card_stats=ap=+1;dp=+1;hp=+1;filter=만능,instant,medium,재검수 수정
+X09276,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09276,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09276,3,공격시 자신 AP의 -코인 수 만큼 적 핸드 유닛1의 유지비를 영구 증가시킨다,on_attack,∅,∅,enemy_hand_unit_one,modify_upkeep,upkeep=+(자신 AP의 -코인 수),permanent,medium,재검수 수정
+X09276,4,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09277,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09277,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09277,3,공격시 적핸드 유닛 1의 DP를 -로 변경,on_attack,∅,∅,enemy_hand_unit_one,set_symbol,symbol=-;filter=DP,permanent,high,재검수 수정
+X09277,4,DP에 코인이 있으면 -코인으로 영구 변경한다,on_attack,적 핸드 유닛1 DP에 코인 존재,∅,enemy_hand_unit_one,flip_symbol,symbol=DP코인;to=-,permanent,medium,재검수 수정
+X09277,5,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09278,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09278,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09278,3,"자신보다 코인수가 많은  적 핸드 유닛 1의 +, x 코인을 전부 영구히 제거한다.",on_attack,대상 코인 수>자신 코인 수,∅,enemy_hand_unit_one,remove_symbol,"symbol=+,×코인 전부 제거;filter=자신보다 코인 수 많은 적 핸드 유닛 1",permanent,medium,재검수 수정
+X09278,4,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09279,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09279,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09279,3,공격시 적핸드 HP코인이 존재하는 유닛 1의 AP/DP를 해당 유닛의 HP코인수만큼 영구 감소시킨다,on_attack,적 핸드 유닛에 HP 코인 존재,∅,enemy_hand_unit_one,modify_stats,ap=-(해당 유닛 HP 코인 수);dp=-(해당 유닛 HP 코인 수),permanent,medium,재검수 수정
+X09279,4,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09280,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09280,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09280,3,공격시 자신의 AP 코인수 만큼 적핸드 카드 유닛1의 AP를 영구 감소시킨다,on_attack,∅,∅,enemy_hand_unit_one,modify_stats,ap=-(자신 AP 코인 수),permanent,medium,재검수 수정
+X09280,4,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정

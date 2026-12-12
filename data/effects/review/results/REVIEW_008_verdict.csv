@@ -1,0 +1,76 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00995,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND,원문은 C+1이므로 코인 증감값을 coin=+1로 기록해야 함.
+X00996,FIX,c1→r1; c2→r2,TARGET;COND,"후속 효과의 조건이 누락되었고, 지정 대상 열이 원문의 대상 선택과 다름. 수정 줄에 조건을 승계하고 대상 열을 바로잡음."
+X00997,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X00998,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X00999,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01000,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01001,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01002,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01004,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"후속 효과의 조건이 누락되었고, 지정 대상 열이 원문의 대상 선택과 다름. 수정 줄에 조건을 승계하고 대상 열을 바로잡음."
+X01005,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01006,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01008,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01009,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01010,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01011,FIX,c1→r1; c2→r2,COND;TARGET,"후속 효과의 조건이 누락되었고, 지정 대상 열이 원문의 대상 선택과 다름. 수정 줄에 조건을 승계하고 대상 열을 바로잡음. / Claude 재확인: 챗GPT가 둘째 줄 target을 기타로 바꿨으나 적 핸드 전체(enemy_hand_all)가 맞아 되돌림."
+X01014,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01016,OK,c1→r1,,
+X01017,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01018,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01019,FIX,c1→r1; c2→r2,COND;TARGET,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함. / Claude 재확인: 아군 필드 맨 앞 소환 target을 ally_field_unit_1로 고침.
+X01020,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01021,OK,c1→r1,,
+X01022,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01023,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01024,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01026,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01027,FIX,c1→r1; c2→r2,COND;TARGET,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함. / Claude 재확인: 핸드 빈공간 생성 target을 ally_empty_slot으로 통일.
+X01028,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01029,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01030,OK,c1→r1; c2→r2,,
+X01031,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01032,FIX,c1→r1; c2→r2; c3→r3,COND;TARGET,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함. / Claude 재확인: 핸드 빈공간 생성 target을 ally_empty_slot으로 통일.
+X01033,FIX,c1→r1,TARGET,Claude 재확인: 핸드 빈공간 생성은 기존 DB 방식대로 ally_empty_slot.
+X01034,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01035,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01036,OK,c1→r1; c2→r2,,
+X01037,OK,c1→r1,,
+X01038,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01039,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01040,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01041,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01042,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01043,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01045,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01047,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01049,OK,c1→r1,,
+X01053,FIX,c1→r1; c2→r2; c3→r3,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01054,OK,c1→r1,,
+X01055,OK,c1→r1,,
+X01056,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01057,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01058,FIX,c1→r1,TARGET,Claude 재확인: 핸드 빈공간 생성은 기존 DB 방식대로 ally_empty_slot.
+X01060,OK,c1→r1; c2→r2; c3→r3,,
+X01061,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01062,OK,c1→r1,,
+X01063,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01064,OK,c1→r1,,
+X01065,OK,c1→r1; c2→r2,,
+X01066,FIX,c1→r1; c2→r2,TARGET,대상 선택이 원문과 다름. 수정 줄에서 대상 열을 바로잡음. / Claude 재확인: 챗GPT가 target을 기타로 바꿨으나 아군 핸드(ally_hand_all)가 맞아 되돌림.
+X01067,OK,c1→r1,,
+X01068,OK,c1→r1,,
+X01069,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01070,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01073,OK,c1→r1; c2→r2,,
+X01075,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01076,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01077,OK,c1→r1,,
+X01081,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01083,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01084,OK,c1→r1; c2→r2; c3→r3,,
+X01085,FIX,c1→r1; c2→r2,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01086,OK,c1→r1,,
+X01087,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,후속 효과 줄의 condition에서 앞 구절의 슬롯 카드 조건이 누락됨. 원문 조건을 해당 줄에 승계함.
+X01088,OK,c1→r1,,"Claude 확인: ""전별""은 ""천벌"" 오타. 천벌 상태로 처리."
+X01089,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;COND,"후속 효과의 조건이 누락되었고, 지정 대상 열이 원문의 대상 선택과 다름. 수정 줄에 조건을 승계하고 대상 열을 바로잡음."

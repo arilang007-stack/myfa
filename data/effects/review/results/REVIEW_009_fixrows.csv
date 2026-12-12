@@ -1,0 +1,69 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01091,1,"적 필드 유닛 1,2의DP수치를 -로 변경",on_enchant,"슬롯 촉나라; DP가 슬롯보다 높은 적 1,2",,enemy_field_unit_1,set_stats,dp_sign=-,n_turns:1,high,인첸트1210(Opus)
+X01091,2,"적 필드 유닛 1,2의DP수치를 -로 변경",on_enchant,슬롯 유닛 촉나라 소속; 적 유닛 DP > 슬롯 유닛 DP,,enemy_field_unit_2,set_stats,dp_sign=-,n_turns:1,high,재검수 수정
+X01091,3,APDP수치를 -로 변경,on_enchant,슬롯 유닛 촉나라 소속 아이템 장착; 적 유닛 DP ≤ 슬롯 유닛 DP,,enemy_field_unit_1,set_stats,ap_sign=-;dp_sign=-,n_turns:1,high,재검수 수정
+X01091,4,APDP수치를 -로 변경,on_enchant,슬롯 유닛 촉나라 소속 아이템 장착; 적 유닛 DP ≤ 슬롯 유닛 DP,,enemy_field_unit_2,set_stats,ap_sign=-;dp_sign=-,n_turns:1,high,재검수 수정
+X01094,1,포인트블랭크 공격기술을 영구히 부여,on_enchant,슬롯 일반공격,,slot_unit,replace_skill,skill=포인트블랭크,permanent,high,인첸트1210(Opus)
+X01094,2,일반공격기술이 아니면 AP-3,on_enchant,슬롯 유닛이 일반공격기술이 아님,,slot_unit,modify_stats,ap=-3,n_turns:1,high,재검수 수정
+X01094,3,"""소패쟁탈전"" 인챈트 발동 후 적1번 슬롯으로 이동",on_enchant,,,slot_enchant,move_card,destination=적 1번 슬롯,instant,high,인첸트1210(Opus)
+X01095,1,슬롯 오나라 소속 유닛,on_enchant,슬롯 오나라,,slot_unit,equip_card,item=대교의비파,while_equipped,high,재검수 수정
+X01095,2,슬롯 유닛의 레벨보다 높은 적 필드 유닛 1,on_enchant,,,enemy_field_unit_1,equip_card,item=대교의비파;pick=레벨 > 슬롯 적 유닛1,while_equipped,high,재검수 수정
+X01095,3,아이템 공체 수치를 영구히 2 증가,on_enchant,오나라 아이템 장착,,slot_unit,modify_stats,item_ap=+2;item_hp=+2,permanent,high,인첸트1210(Opus)
+X01095,4,"적 필드 유닛 1에게 ""대교의비파"" 장착",on_enchant,슬롯 유닛이 오나라 소속 아이템 장착,,enemy_field_unit_1,equip_card,item=대교의비파(공체 +2 영구 증가 후),while_equipped,high,재검수 수정
+X01099,1,중급분노가 3턴간 부여된레드해츨링으로 교체,on_enchant,슬롯 야수; 적 남은 소울 홀수,,slot_unit,transform_card,card=레드해츨링(중급분노 3턴),instant,high,인첸트1210(Opus); 재검수 수정
+X01099,2,하급분노가 3턴간 부여된레드해츨링으로 교체,on_enchant,슬롯 야수; 짝수,,slot_unit,transform_card,card=레드해츨링(하급분노 3턴),instant,high,인첸트1210(Opus); 재검수 수정
+X01117,1,적 필드 유닛1 APHP 감소,on_enchant,슬롯 숲 유닛; 값=코인수,,enemy_field_unit_1,modify_stats,ap=-코인수;hp=-코인수,n_turns:1,high,인첸트1210(Opus)
+X01117,2,하급저주 상태를 3턴간 부여,on_enchant,슬롯 유닛 숲속성,,slot_unit,apply_status,status=하급저주,n_turns:3,high,재검수 수정
+X01122,1,슬롯 유닛과 동일한 아이템을 장착한 오크 유닛 생성,on_enchant,슬롯 대지 유닛 아이템 장착,,ally_empty_slot,create_card,card=오크(슬롯과 같은 아이템 장착),instant,high,인첸트1210(Opus); 재검수 수정
+X01128,1,슬롯 유닛을 행동불능,on_enchant,,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus); 재검수 수정
+X01128,2,아군 핸드빈공간에 시리얼킬러를 생성,on_enchant,수=킬수+1,,ally_empty_slot,create_card,card=시리얼킬러;count=킬수+1,instant,high,인첸트1210(Opus); 재검수 수정
+X01137,1,슬롯 유닛을 파괴,on_enchant,유지비 없음,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
+X01137,2,적 다음턴 생성무소울을 증가,on_enchant,슬롯 유닛 유지비 없음,,enemy_player,generate_soul,no_soul=+파괴 유닛 유소울;when=다음턴,n_turns:1,high,재검수 수정
+X01139,1,슬롯 마법을 파괴,on_enchant,,,slot_card,destroy,,instant,high,인첸트1210(Opus)
+X01139,2,'좀비의습격' 마법을 아군 필드다음 위치에 소환,on_enchant,슬롯 마법 파괴 성공,,next_ally_field_unit,create_card,card=좀비의습격;count=ceil(레벨/2),instant,high,재검수 수정
+X01141,1,DP에 고정기호를 영구히 부여,on_enchant,슬롯 이름 6글자; DP 기호 없음,,slot_unit,set_symbol,dp_symbol=*,permanent,high,인첸트1210(Opus)
+X01141,2,APHP를 인챈트 유지 턴+1만큼 증가,on_enchant,슬롯 유닛 이름 6글자; DP 기호 없음,,slot_unit,modify_stats,ap=+(유지턴+1);hp=+(유지턴+1),n_turns:1,high,재검수 수정
+X01146,1,슬롯 숲속성 마법을 핸드로 이동,on_enchant,슬롯 카드가 숲 속성 마법,,slot_card,move_card,destination=아군 핸드,instant,high,인첸트1210(Opus); 재검수 수정
+X01146,2,푸른초원지형1을 고대의정글로 교체,on_enchant,슬롯 카드가 숲 속성 마법,,ally_backfield_terrain,transform_card,card=고대의정글;pick=푸른초원1,instant,high,인첸트1210(Opus); 재검수 수정
+X01150,1,슬롯 대지 속성 마법을 파괴,on_enchant,슬롯 카드가 대지 속성 마법,,slot_card,destroy,,instant,high,인첸트1210(Opus); 재검수 수정
+X01150,2,아군 백필드 빈공간에 메마른대지를 소환,on_enchant,슬롯 카드가 대지 속성 마법; 수=ceil(레벨/2),,ally_backfield_terrain,create_card,card=메마른대지;count=ceil(레벨/2),instant,high,인첸트1210(Opus); 재검수 수정
+X01151,1,장착한 아이템을 핸드로 이동,on_enchant,아이템 장착,,slot_unit,move_card,card=장착 아이템;destination=아군 핸드,instant,high,인첸트1210(Opus)
+X01151,2,천상의기사로 교체,on_enchant,슬롯 유닛 아이템 장착,,slot_unit,transform_card,card=천상의기사;ap=hp=+유지턴(영구),instant,high,재검수 수정
+X01152,1,슬롯 빛속성 카드를 적 핸드 마법1과 동일하게 복사하여 교체,on_enchant,슬롯 카드가 빛 속성; 적 핸드 마법 있음,,slot_card,transform_card,card=적 핸드 마법1 복사,instant,high,인첸트1210(Opus); 재검수 수정
+X01160,1,슬롯 숲속성 유닛의 코인을 모두제거,on_enchant,,,slot_unit,modify_coin,coin_count=0,instant,high,재검수 수정
+X01160,2,제거한 코인 수만큼 슬롯 유닛의 APHP를 증가,on_enchant,슬롯 유닛 숲속성,,slot_unit,modify_stats,ap=+제거 수;hp=+제거 수,n_turns:1,high,재검수 수정
+X01169,1,슬롯유닛을 행동불능,on_enchant,슬롯 오 소속,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
+X01169,2,슬롯 유닛과 동일한원본 유닛을 2 생성,on_enchant,슬롯 유닛 오 소속,,ally_empty_slot,create_card,card=슬롯 유닛 원본;count=2,instant,high,재검수 수정
+X01175,1,슬롯 유닛의 상태를 모두 제거,on_enchant,상태 있음,,slot_unit,remove_status,all,instant,high,인첸트1210(Opus)
+X01175,2,데스 상태를 2턴간부여,on_enchant,슬롯 유닛에게 상태가 부여되어 있음,,slot_unit,apply_status,status=데스,n_turns:2,high,재검수 수정
+X01178,1,[바다의주인N]으로 교체,on_enchant,슬롯 유닛 2레벨 이상; 야수 능력,,slot_unit,transform_card,card=바다의주인N,instant,high,재검수 수정
+X01178,2,중급강화 상태와 열사 상태가 3턴간 부여된,on_enchant,슬롯 유닛 2레벨 이상; 야수 능력,,slot_unit,apply_status,"status=중급강화,열사",n_turns:3,high,재검수 수정
+X01179,1,슬롯 마법의 레벨을 절반(올림)으로 감소시켜 아군 핸드 빈공간으로 이동,on_enchant,슬롯 카드가 마법,,slot_card,move_card,destination=아군 핸드 빈공간;level=ceil(레벨/2),instant,high,인첸트1210(Opus)
+X01179,2,감소된 레벨만큼아군 다음턴 생성 무소울을 증가,on_enchant,슬롯 카드가 마법,,own_player,generate_soul,no_soul=+감소 레벨;when=다음턴,n_turns:1,high,재검수 수정
+X01180,1,슬롯 유닛의 체력을 증가,on_enchant,슬롯 플랜트; 값=¦이름수-핸드카드1 이름수¦,,slot_unit,modify_stats,hp=+차이,n_turns:1,high,인첸트1210(Opus)
+X01180,2,광분공격 기술 부여,on_enchant,슬롯 유닛 플랜트 종족,,slot_unit,grant_skill,skill=광분공격,n_turns:1,high,재검수 수정
+X01181,1,"""요정의날개"" 아이템을 장착",on_enchant,슬롯 3레벨 이상,,slot_unit,equip_card,item=요정의날개,while_equipped,high,인첸트1210(Opus)
+X01181,2,적 다음턴 생성 무소울을증가,on_enchant,슬롯 유닛 3레벨 이상,,enemy_player,generate_soul,no_soul=+슬롯 유소울;when=다음턴,n_turns:1,high,재검수 수정
+X01185,1,다음턴 아군 생성 무소울이 1 감소,on_enchant,슬롯 카드가 유닛,,own_player,remove_soul,no_soul=-1;when=다음턴,n_turns:1,high,인첸트1210(Opus)
+X01185,2,다음턴 적군 생성 무소울이 1 증가,on_enchant,슬롯 카드가 유닛이 아님,,enemy_player,generate_soul,no_soul=+1;when=다음턴,n_turns:1,high,재검수 수정
+X01187,1,슬롯 마법 1을 아군 핸드 빈공간으로 이동,on_enchant,유니크·레전드·시크릿 제외,,slot_card,move_card,destination=아군 핸드 빈공간,instant,high,인첸트1210(Opus)
+X01187,2,동일한 카드 1을 아군덱 맨 위에 생성,on_enchant,슬롯 마법 등급이 유니크·레전드·시크릿이 아님,,other,create_card,card=같은 마법;destination=아군 덱 맨 위,instant,high,재검수 수정
+X01190,1,장착한 아이템을 파괴,on_enchant,아이템 장착,,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
+X01190,2,"""켈베로스발톱""을 장착",on_enchant,슬롯 유닛 아이템 장착,,slot_unit,equip_card,item=켈베로스발톱(HP+3 영구),while_equipped,high,재검수 수정
+X01191,1,스피릿링크 방어기술을 영구히 부여,on_enchant,미보유,,slot_unit,grant_skill,skill=스피릿링크(방어),permanent,high,인첸트1210(Opus)
+X01191,2,슬롯 유닛 소환 소울을 NCS로 바꾸어 적 핸드 빈공간에 이동,on_enchant,슬롯 유닛 스피릿링크 방어기술 보유,,slot_unit,move_card,destination=적 핸드 빈공간;soul=NCS,instant,high,재검수 수정
+X01193,1,"""해적선깃발""아이템을 장착",on_enchant,적 핸드 수 짝수; 슬롯 파이레이트,,slot_unit,equip_card,item=해적선깃발,while_equipped,high,인첸트1210(Opus)
+X01193,2,"""작살"" 아이템을 장착",on_enchant,적 핸드 수 홀수; 슬롯 유닛 파이레이트 소속,,slot_unit,equip_card,item=작살,while_equipped,high,재검수 수정
+X01198,1,솔감소 공격 기술을 영구히 부여,on_enchant,슬롯 놀 종족,,slot_unit,grant_skill,skill=솔감소,permanent,high,인첸트1210(Opus)
+X01198,2,APHP를 적 핸드빈공간만큼 영구히 증가,on_enchant,슬롯 유닛 놀 종족,,slot_unit,modify_stats,ap=+적 핸드 빈공간;hp=+같음,permanent,high,재검수 수정
+X01199,1,이름수만큼 다음 턴턴수,on_enchant,슬롯 이름수 ≤4,,game,modify_game_turn,turn=+이름수;when=다음턴,instant,high,인첸트1210(Opus)
+X01199,2,적 생성 무소울을 증가,on_enchant,슬롯 카드 이름 수 ≤4,,enemy_player,generate_soul,no_soul=+이름수;when=다음턴,n_turns:1,high,재검수 수정
+X01204,1,"""용궁탐사"" 카드로 교체",on_enchant,슬롯 레벨 ≤2,,slot_unit,transform_card,card=용궁탐사,instant,high,인첸트1210(Opus)
+X01204,2,"""용궁""이 아닌 지형 1을 ""용궁""으로 교체",on_enchant,슬롯 유닛 레벨 ≤2,,ally_backfield_terrain,transform_card,card=용궁;count=1,instant,high,재검수 수정
+X01204,3,"APHP를 아군 백필드""용궁"" 수만큼 증가",on_enchant,레벨 ≥3,,slot_unit,modify_stats,ap=+용궁 수;hp=+용궁 수,n_turns:1,high,인첸트1210(Opus)
+X01205,1,"""빈"" 유닛으로 교체",on_enchant,,,slot_unit,transform_card,card=빈,instant,high,재검수 수정
+X01205,2,아군 필드 플랜트 종족 유닛 수만큼 AP/HP가 영구 증가,on_enchant,,,slot_unit,modify_stats,ap=+아군 플랜트 수;hp=+아군 플랜트 수,permanent,high,재검수 수정
+X01216,1,슬롯 좀비 종족 유닛의 HP를 증가,on_enchant,슬롯 좀비,,slot_unit,modify_stats,hp=+유지턴×유지비,n_turns:1,high,인첸트1210(Opus); 재검수 수정
+X01216,2,유지비를 유소울로 영구히 교체,on_enchant,슬롯 유닛이 좀비 종족,,slot_unit,convert_soul,from=무소울 floor(유지비/2)개;to=유소울,permanent,high,인첸트1210(Opus); 재검수 수정
+X01217,1,아군 필드 맨뒤 유닛1과 아군 핸드 유닛 1에게,on_enchant,슬롯이 흡혈공격 부여 아이템 장착,,last_ally_field_unit,equip_card,item=슬롯 아이템 원본 복사,while_equipped,high,인첸트1210(Opus); 재검수 수정
+X01217,2,슬롯 유닛이 장착한 아이템을 원본카드로 복사하여 장착,on_enchant,슬롯이 흡혈공격 부여 아이템 장착,,ally_hand_unit_one,equip_card,item=슬롯 아이템 원본 복사,while_equipped,high,인첸트1210(Opus); 재검수 수정

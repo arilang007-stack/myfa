@@ -1,0 +1,39 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02417,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02417,2,마법숙련기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=마법숙련,while_equipped,medium,아이템 장착 중 기술 부여
+X02417,3,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대가 마법,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X02428,1,+4 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+4;dp=0;hp=0,while_equipped,high,∅
+X02428,2,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02428,3,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X02428,4,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,방어이용 효과
+X02438,1,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,∅
+X02438,2,0 / =2 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
+X02438,3,마법숙련기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=마법숙련,while_equipped,medium,아이템 장착 중 기술 부여
+X02438,4,공격 당한 유닛이 마법이면 +2추가 데미지를 준다,on_attack,AP ≥ 1; 상대가 마법,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X02443,1,+1 / +1 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=0,while_equipped,high,∅
+X02443,2,조롱공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=조롱공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02443,3,상대의 HP=1,on_attack,AP ≥ 1,∅,opponent,set_stats,hp=1,n_turns:1,high,조롱공격 효과
+X02443,4,감소한 HP가 AP에 더해진다,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,medium,재검수 수정
+X02446,1,0 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,∅
+X02446,2,솔생성능력부여,passive,∅,∅,equipped_unit,grant_skill,skill=솔생성,while_equipped,medium,아이템 장착 중 기술 부여
+X02446,3,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,∅,own_player,generate_soul,type=자신 속성;count=1;when=next_turn,instant,high,재검수 수정
+X02453,1,+1 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,high,∅
+X02453,2,HC+1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02453,3,기술봉쇄기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02453,4,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02464,1,0 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,∅
+X02464,2,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02464,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02468,1,+3 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,∅
+X02468,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X02468,3,연속공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연속공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02468,4,AP 1 감소후,on_attack,AP ≥ 1,∅,self,modify_stats,ap=-1,this_attack,medium,연속공격 효과; 감소 후 공격력 계산
+X02468,5,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)x2,this_attack,high,재검수 수정
+X02469,1,+4 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+4;dp=0;hp=0,while_equipped,high,∅
+X02469,2,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02469,3,용맹공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=용맹공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02469,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X02470,1,0 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,high,∅
+X02470,2,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02470,3,시간차공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=시간차공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02470,4,Turn의 1의자리수 만큼 추가 데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(현재 Turn의 1의 자리수),this_attack,medium,재검수 수정

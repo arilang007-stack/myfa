@@ -1,0 +1,65 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X06439,FIX,c1→r1; c2→r2,COND;VALUE,조건이 value에 섞임
+X06441,FIX,c1→r1; c2→r2,VALUE;MISSING,"삭제는 destroy, 핸드 재생성 누락"
+X06442,FIX,c1→r1,MISSING;VALUE;DURATION,"장착 operation/duration 오류, 소멸 효과 누락"
+X06443,FIX,c1→r1,MISSING;VALUE,아머 장착 효과 누락
+X06444,FIX,c1→r1,MISSING,괴수봉인석 장착 유닛 존재 시 +1 누락
+X06448,FIX,c1→r1,COND;VALUE,조건이 value에 섞임
+X06450,FIX,c1→r1; c2→r2; c3→r3,VALUE;TARGET,"삭제는 destroy, 핸드 빈공간 생성"
+X06451,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,조건이 value에 섞임
+X06455,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"적 유닛 1,2 분리"
+X06457,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"칭고르 조건, 핸드 슬롯1 조건"
+X06458,FIX,c1→r1,MISSING;VALUE;DURATION,장착만 있고 피해 효과 누락
+X06459,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"자이언트 조건, 적 유닛 1,2 분리"
+X06460,FIX,c1→r1; c2→r2; c3→r3,MISSING;VALUE;COND,"종소속 +1 누락, value 형식"
+X06462,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;VALUE;DURATION;COND,"엔젤 유닛 1,2 분리, 장착 duration 오류"
+X06463,OK,c1→r1; c2→r2; c3→r3,,
+X06464,FIX,c1→r1; c2→r2,TARGET,핸드 빈공간 생성은 ally_empty_slot
+X06466,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"슬롯 1,2 분리, 다음 턴 무소울은 modify_upkeep"
+X06467,FIX,c1→r1; c2→r2; c3→r3,VALUE,"삭제는 destroy, value 형식"
+X06468,FIX,c1→r1; c2→r2,TARGET;VALUE,"other 제거, value 형식"
+X06470,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06479,FIX,c1→r1,MISSING,핸드 카드 이동 누락
+X06481,FIX,c1→r1; c2→r2,TARGET;COND;VALUE,최고 덱포인트 유닛은 슬롯 번호 아님
+X06482,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,"소각장 카드 이동, 소울 value"
+X06483,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06484,FIX,c1→r1,SPLIT;MISSING;VALUE,"적 유닛 1,2,3 분리, 질식 부여 누락"
+X06486,FIX,c1→r1; c2→r2,VALUE;DURATION,장착 operation/duration 오류
+X06488,FIX,c1→r1,VALUE,value 형식
+X06491,FIX,c1→r1; c2→r2,VALUE,다음 턴 무소울 감소는 modify_upkeep
+X06492,FIX,c1→r1; c2→r2,SPLIT;VALUE,"적/아군 유닛 1,2,3 분리"
+X06493,FIX,c1→r1; c2→r2; c3→r3,VALUE;DURATION,장착 operation/duration 오류
+X06497,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"조건이 value에 섞임, 유닛 1,2 분리"
+X06500,FIX,c1→r1; c2→r2,COND;VALUE,캣 종족 조건 누락
+X06502,FIX,c1→r1; c2→r2,VALUE,삭제는 destroy
+X06503,FIX,c1→r1,SPLIT;COND;VALUE,"마르힐라 유닛 1,2 분리"
+X06505,FIX,c1→r1; c2→r2,SPLIT;VALUE,"슬롯 2,4 분리"
+X06507,FIX,c1→r1,VALUE,value 형식
+X06508,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND,"value 형식, 농트 소속 조건"
+X06509,FIX,c1→r1,MISSING;COND,아이템 장착 효과 누락
+X06510,FIX,c1→r1; c2→r2,TARGET;VALUE,소각장 유닛 이동
+X06511,FIX,c1→r1,VALUE,value 형식
+X06512,FIX,c1→r1,MISSING;DURATION;COND,"파괴 효과 누락, 영구 증가"
+X06513,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,"펭귄 유닛 1 대상, value 형식"
+X06514,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"유닛 1,2 분리"
+X06515,FIX,c1→r1,VALUE,value 형식
+X06517,FIX,c1→r1,VALUE;MISSING,"삭제는 destroy, 소환·기술 부여 누락"
+X06519,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06520,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,value 형식
+X06523,FIX,c1→r1; c2→r2,TARGET;VALUE,솔져 유닛 1은 슬롯 번호 아님
+X06524,FIX,c1→r1,MISSING;VALUE,하급강화 부여 및 중첩 규칙 누락
+X06526,FIX,c1→r1,VALUE,value 형식
+X06527,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"적 유닛 이동 대상, 삭제는 destroy"
+X06528,FIX,c1→r1; c2→r2; c3→r3,VALUE,삭제는 destroy
+X06529,FIX,c1→r1; c2→r2; c3→r3,VALUE,삭제는 destroy
+X06530,FIX,c1→r1; c2→r2; c3→r3,VALUE;MISSING,"삭제는 destroy, 유소울 증가 누락"
+X06531,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,COND;VALUE,"필터가 value에 섞임, 삭제는 destroy"
+X06532,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE,"다음 턴 무소울 증가는 modify_upkeep, 삭제는 destroy"
+X06533,FIX,c1→r1; c2→r2; c3→r3,VALUE,삭제는 destroy
+X06534,FIX,c1→r1,VALUE,소각장 유닛 이동
+X06535,FIX,c1→r1,SPLIT;VALUE,"적 유닛 1,2 분리"
+X06536,OK,c1→r1,,
+X06537,FIX,c1→r1; c2→r2,TARGET;VALUE,"핸드 전체 소각, 다음 턴 무소울 감소는 modify_upkeep"
+X06538,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06539,FIX,c1→r1,MISSING;VALUE,★ 고정 기호 누락
+X06540,FIX,c1→r1,COND;VALUE,필터가 value에 섞임

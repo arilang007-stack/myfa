@@ -1,0 +1,53 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07394,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,DP에 막히면 효과 무효
+X07394,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07395,1,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07395,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,passive,∅,∅,self,none,F기호 수치=필드 카드 수 기반,while_on_field,low,재검수 수정
+X07396,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,dp=0,n_turns:1,high,∅
+X07396,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07396,3,공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정.,passive,∅,∅,self,none,T기호 수치=소환 턴 일의 자리 기반,while_on_field,low,재검수 수정
+X07397,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하의 적 파괴,∅,self,modify_stats,hp=+(상대 유닛 HP 흡수),n_turns:1,low,재검수 수정
+X07397,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07398,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,∅,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,high,"기간정리1210:핸드유닛스탯(필드 올리기 전까지 유지, 올린 뒤 1턴 후 원복)"
+X07398,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07399,1,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성.",on_defend,∅,∅,own_player,generate_soul,type=모든 속성 유소울;count=+1;when=next_turn,instant,medium,재검수 수정
+X07399,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X07401,1,"저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,∅
+X07401,2,"하피N → 오버로드렌더N : AP/HP+1,",passive,상성유닛=오버로드렌더N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07401,3,"C+1,",passive,상성유닛=오버로드렌더N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07401,4,"오버로드렌더N → 하피N : AP/HP+1,",passive,상성카드=오버로드렌더N,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07401,5,", DC-2.",passive,상성카드=오버로드렌더N,∅,self,modify_coin,dp_coin=-2,while_on_field,medium,재검수 수정
+X07402,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가.,on_destroy,자신 파괴,∅,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,다음 위치 유닛
+X07402,2,"엘프파이터N → 트롤치프N : AP+3, HP+2,",passive,상성유닛=트롤치프N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 수정
+X07402,3,"C+1,",passive,상성유닛=트롤치프N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07402,4,"트롤치프N → 엘프파이터N : AP+3, HP+2,",passive,상성카드=트롤치프N,∅,self,modify_stats,ap=+3;hp=+2,while_on_field,medium,재검수 수정
+X07402,5,", C+1.",passive,상성카드=트롤치프N,∅,self,modify_coin,coin=+1,while_on_field,medium,재검수 수정
+X07413,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 해당상태를 영구히 제거",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,∅,opponent,remove_status,status=해당 상태,permanent,high,∅
+X07413,2,"블랙잭 → 갬블러A : HC-1,",passive,상성카드=블랙잭,∅,self,modify_coin,hp_coin=-1,while_on_field,medium,재검수 수정
+X07413,3,", AP/HP +1.",passive,상성카드=블랙잭,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07413,4,"갬블러A → 블랙잭 : HC-1,",passive,상성유닛=블랙잭인 아군 유닛에게만 적용,∅,all_allies,modify_coin,hp_coin=-1,while_on_field,medium,재검수 수정
+X07413,5,", AP +1",passive,상성유닛=블랙잭인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X07416,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압
+X07416,2,"타이푼비스트 → 바다의주인S : HC +1,",passive,상성카드=타이푼비스트,∅,self,modify_coin,hp_coin=+1,while_on_field,low,재검수 수정
+X07416,3,", AP/HP +1.",passive,상성카드=타이푼비스트,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X07416,4,"바다의주인S → 타이푼비스트 : HC +1,",passive,상성유닛=타이푼비스트인 아군 유닛에게만 적용,∅,all_allies,modify_coin,hp_coin=+1,while_on_field,low,재검수 수정
+X07416,5,", AP +1",passive,상성유닛=타이푼비스트인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X07417,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07417,2,"포레스트노움 → 하쉬롯트N : HP+3,",passive,상성유닛=하쉬롯트N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+3,while_on_field,medium,재검수 수정
+X07417,3,", AC+2,",passive,상성유닛=하쉬롯트N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=+2,while_on_field,medium,재검수 수정
+X07417,4,"하쉬롯트N → 포레스트노움 : AP/DP/HP+1,",passive,상성카드=하쉬롯트N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07417,5,", 코인확률+10%.",passive,상성카드=하쉬롯트N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07425,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,∅,ally_hand_card_one,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토,instant,medium,재검수 수정
+X07425,2,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,enemy_hand_card_one,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토,instant,medium,재검수 추가
+X07426,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,∅,ally_hand_card_one,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=마안석,instant,medium,재검수 수정
+X07426,2,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,enemy_hand_card_one,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=마안석,instant,medium,재검수 추가
+X07427,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X07427,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X07427,3,"적 1 파괴시, 파괴된 적 유닛의 속성에 따라 지정된 아이템 1을 아이템을 장착하지 않은 아군핸드 유닛 1에게 장착.",on_kill,적 1 파괴,∅,ally_hand_unit_one,equip_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=보물지도,instant,medium,속성별 아이템 매핑; 아이템 미장착 아군 핸드 유닛 1
+X07430,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,∅,enemy_player,apply_status,status=열사상태;turns=적 남은 소울 수,variable_turns,medium,재검수 수정
+X07433,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,∅,enemy_player,apply_status,status=열사상태;turns=적 남은 소울 수,variable_turns,medium,재검수 수정
+X07435,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,∅,enemy_player,apply_status,status=열사상태;turns=적 남은 소울 수,variable_turns,medium,재검수 수정
+X07437,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,∅,enemy_player,apply_status,status=열사상태;turns=적 남은 소울 수,variable_turns,medium,재검수 수정
+X07439,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,∅,enemy_player,apply_status,status=열사상태;turns=적 남은 소울 수,variable_turns,medium,재검수 수정
+X07441,1,상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X07441,2,HP를 직접 공격한다.,on_attack,AP≥1,∅,opponent,ignore_dp,∅,this_attack,high,DP를 무시하고 HP 직접 공격

@@ -1,0 +1,178 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06882,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,공격 대상 레벨≤자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06882,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=포비든파워,persistent,high,재검수 수정
+X06882,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,∅,self,modify_stats,ap=+2;hp=+2,persistent,medium,재검수 수정
+X06882,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,∅,self,set_stats,hp=각 기존 수치÷2 내림,persistent,medium,재검수 수정
+X06883,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상으로 공격,∅,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
+X06883,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=포비든파워,persistent,high,재검수 수정
+X06883,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,∅,self,modify_stats,ap=+2;hp=+2,persistent,medium,재검수 수정
+X06883,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,∅,self,set_stats,hp=각 기존 수치÷2 내림,persistent,medium,재검수 수정
+X06884,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP 1 이상으로 공격,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X06884,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=포비든파워,persistent,high,재검수 수정
+X06884,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일,∅,self,modify_stats,ap=+2;hp=+2,persistent,medium,재검수 수정
+X06884,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,∅,self,set_stats,hp=각 기존 수치÷2 내림,persistent,medium,재검수 수정
+X06885,1,소환시 포비든파워 상태를 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=포비든파워,persistent,high,재검수 수정
+X06885,2,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,아군 백필드 생성 유소울이 자신의 속성과 동일,∅,self,modify_stats,ap=+2;hp=+2,persistent,medium,재검수 수정
+X06885,3,동일하지 않으면 HP를 절반(내림)으로 변경,passive,아군 백필드 생성 유소울이 자신의 속성과 동일하지 않음,∅,self,set_stats,hp=각 기존 수치÷2 내림,persistent,medium,재검수 수정
+X06886,1,"AP 1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다",on_attack,"AP 1 이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06886,2,AP/HP+2,passive,냉기의정령과 레인유즐러 상성,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06886,3,AP/HP+1,passive,레인유즐러와 냉기의정령 상성,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06889,1,AP+1.,passive,상성카드=스켈톤몸통,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X06889,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06889,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06889,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06891,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,공격 대상 레벨≥자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06891,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06891,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06891,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06892,1,"AP1 이상으로 공격시 상대가 장비능력이면 상대는 AP,DP=0",on_attack,AP 1 이상 공격; 상대가 장비능력,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06892,2,소환시 포비든파워 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=포비든파워,persistent,high,재검수 수정
+X06892,3,아군 백필드 생성 유소울이 자신의 속성과 동일하면 AP/HP 2 증가,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성=자신,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06892,4,동일하지 않으면 HP를 절반(내림)으로 변경.,passive,포비든파워 상태; 아군 백필드 생성 유소울 속성≠자신,∅,self,set_stats,hp=각 기존 수치÷2 내림,while_on_field,medium,재검수 수정
+X06893,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP1 이상,∅,opponent,swap_stats,AP↔HP,n_turns:1,high,∅
+X06893,2,AP+1,passive,상성카드=데몬플레이트,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06893,3,코인률-10%,passive,상성카드=데몬플레이트,∅,self,modify_coin,coin_rate=-10%,while_on_field,medium,재검수 수정
+X06894,1,AP 1 이상으로 공격시 전설시리즈 아이템 중 하나를 장착한다.,on_attack,AP 1 이상으로 공격,∅,self,equip_card,전설시리즈 아이템 중 하나 장착,instant,medium,서먼레전드; 아이템 선택 불명
+X06894,2,전설의왕관(AP+1),passive,상성카드=전설의왕관,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06894,3,전설의반지(HP+1),passive,상성카드=전설의반지,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06894,4,전설의검(HP+1),passive,상성카드=전설의검,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06894,5,전설의방패(AP+1),passive,상성카드=전설의방패,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06894,6,전 설의목걸이(AP+1),passive,상성카드=전설의목걸이,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06894,7,전설의갑옷(HP+1),passive,상성카드=전설의갑옷,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06894,8,전설의신발(DP+1),passive,상성카드=전설의신발,∅,self,modify_stats,dp=+1,while_on_field,medium,재검수 수정
+X06895,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP1 이상,∅,opponent,replace_skill,skill=특수기술을 일반기술로 변경,n_turns:1,high,재검수 수정
+X06895,2,AP/HP+1,passive,탈출한암살자와 세르베니아 상성,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06895,3,AP/HP+2,passive,세르베니아와 탈출한암살자 상성,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06897,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP1 이상,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X06897,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X06898,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다",on_attack,"AP1 이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06898,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X06899,1,AP/HP+3,passive,상성카드=블랙유니콘N,∅,self,modify_stats,ap=+3;hp=+3,while_on_field,medium,재검수 수정
+X06899,2,AP/HP+3,passive,상성카드=데스유니콘,∅,self,modify_stats,ap=+3;hp=+3,while_on_field,medium,재검수 수정
+X06901,1,"AP/HP+2, DP+1",passive,상성카드=선더닛시N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06901,2,코인률+10%,passive,상성카드=선더닛시N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06902,1,상성카드 : 마그마웍,passive,∅,∅,equipped_unit,none,∅,instant,high,효과 없음/안내
+X06902,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06902,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06904,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이하,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06904,2,"AP/HP+2, DP+1",passive,상성카드=더블카라베드N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06905,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP 1 이상으로 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X06905,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06905,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06905,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06906,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X06906,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06906,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06906,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06906,5,페어리캔들(15%),passive,상성카드=페어리캔들,∅,self,modify_coin,coin_rate=+15%,while_on_field,medium,상성 카드 표기 15%를 코인률로 해석; medium
+X06907,1,공격시 자신의 HP+1.,on_attack,∅,∅,self,modify_stats,hp=+1,this_attack,high,재검수 수정
+X06907,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06907,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06907,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06907,5,투핸드캐리온(HC+1),passive,상성카드=투핸드캐리온,∅,self,modify_coin,hp_coin=+1,while_on_field,medium,상성효과
+X06908,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,준비턴,∅,self,modify_stats,ap=+(준비턴 남은 무소울),this_attack,medium,재검수 수정
+X06908,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06908,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06908,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06908,5,"천상의은사(AP+1,HP+1)",passive,상성카드=천상의은사,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06910,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP 1 이상 공격; 적군 기술 보유 유닛,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06910,2,호러브링거N → 콜트휘리언: AP/HP+2,passive,상성카드=호러브링거N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06910,3,"AC+1,",passive,상성카드=호러브링거N,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
+X06910,4,AC+1.,passive,상성카드=콜트휘리언,∅,other,modify_coin,ap_coin=+1,while_on_field,medium,상성효과
+X06911,1,"AP/HP+2, DP+1",passive,상성카드=워락커맨더N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06912,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X06912,2,AP/DP/HP+1,passive,상성카드=허밍세이렌N,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06912,3,C+1,passive,상성카드=허밍세이렌N,∅,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06914,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06914,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06914,3,DP/HP+1,passive,상성카드=데드마크,∅,self,modify_stats,dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06915,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06915,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06915,3,HP+1,passive,불타는코페쉬 장착,∅,self,modify_stats,hp=+1,while_equipped,medium,재검수 수정
+X06915,4,코인 +10%,passive,불타는코페쉬 장착,∅,self,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 수정
+X06916,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP1 이상,∅,opponent,replace_skill,skill=특수기술을 일반기술로 변경,n_turns:1,high,재검수 수정
+X06916,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06916,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06917,1,"AP2 이상 공격시, 공격 이후 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다",on_attack,AP2 이상,∅,opponent,modify_stats,dp=-(자신 AP),n_turns:1,medium,재검수 수정
+X06917,2,반격받지 않는다,on_attack,"AP2 이상, 공격 후",∅,self,no_counterattack,∅,this_attack,high,∅
+X06917,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06917,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06918,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상으로 공격,∅,enemy_field_unit_1,swap_stats,AP↔HP,n_turns:1,high,혼란공격
+X06918,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06918,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06918,4,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",passive,상성카드=머미스틱,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06919,1,AP1 이상으로 공격시 자신의 HP=1,on_attack,AP1 이상,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X06919,2,"감소한만큼 다음 아군의 AP,HP에 더한다",on_attack,AP1 이상,∅,next_ally_field_unit,modify_stats,ap=+(감소한 HP);hp=+(감소한 HP),n_turns:1,medium,재검수 수정
+X06919,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06919,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06920,1,"AP/HP+2, HC+2",passive,상성카드=아쿠아아이N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06920,2,HC+2,passive,상성카드=아쿠아아이N,∅,self,modify_coin,hp_coin=+2,while_on_field,medium,상성
+X06920,3,"AP/HP+2, AC+2",passive,상성카드=루나틱비스트,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06920,4,AC+2,passive,상성카드=루나틱비스트,∅,self,modify_coin,ap_coin=+2,while_on_field,medium,상성
+X06922,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접공격,this_attack,high,방어무시
+X06922,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06922,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06922,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06923,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
+X06923,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06923,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06923,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06923,5,플레임스트링(AC+1 +10%),passive,상성카드=플레임스트링,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 수정
+X06923,6,플레임스트링(AC+1 +10%),passive,상성카드=플레임스트링,,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 추가
+X06924,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP 1 이상 공격; 상대가 야수,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X06924,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06924,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06924,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06925,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X06925,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,,,opponent,add_bonus_damage,damage=+(공격 전 HP-1);filter=피해량 가산,this_attack,medium,재검수 추가
+X06925,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06925,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06925,5,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06926,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP 1 이상 공격; 상대가 마법,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X06926,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,medium,재검수 수정
+X06926,3,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X06926,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X06930,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,대상 레벨이 자신 이상,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06930,2,AP/HP+2,passive,상성카드=추기경N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06930,3,"AP/HP+1, C+1",passive,상성카드=세인트라이저,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06930,4,C+1,passive,상성카드=세인트라이저,∅,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06931,1,"AP1이상으로 공격시, 적 유닛이 kill 보유 유닛이면 AP,DP=0 만든 후 핸드로 이동",on_attack,"AP1이상, 적 유닛이 kill 보유",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06931,2,핸드로 이동,on_attack,"AP1이상, 적 유닛이 kill 보유",∅,enemy_hand_card_one,move_card,대상 적 유닛을 적 핸드로 이동,instant,medium,복합
+X06935,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,pierce_dp,공격 피해=자신 AP+상대 DP,this_attack,high,방어이용
+X06935,2,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 짝수; 4차 강화 제외,∅,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06935,3,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 홀수; 4차 강화 제외,,all_allies,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X06935,4,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 5칸 모두 참; 4차 강화 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X06936,1,"AP 1 이상으로 공격시 상대가 야수면 공격 후 상대 AP,DP=0, HP=1",on_attack,AP 1 이상 공격; 상대가 야수,∅,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X06936,2,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 짝수; 4차 강화 제외,∅,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06936,3,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 홀수; 4차 강화 제외,,all_allies,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X06936,4,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 5칸 모두 참; 4차 강화 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X06937,1,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X06937,2,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 짝수; 4차 강화 제외,∅,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06937,3,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 홀수; 4차 강화 제외,,all_allies,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X06937,4,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 5칸 모두 참; 4차 강화 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X06937,5,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,self,add_bonus_damage,damage=+(공격 전 HP-1);filter=피해량 가산,this_attack,high,재검수 수정
+X06938,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,공격 대상 레벨≥자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X06938,2,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 짝수; 4차 강화 제외,∅,all_allies,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06938,3,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 수 홀수; 4차 강화 제외,,all_allies,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X06938,4,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1 상태를 부여합니다.",passive,백필드 지형 5칸 모두 참; 4차 강화 제외,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X06939,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP1 이상,∅,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합
+X06939,2,HP+2,passive,상성카드=조커카드,∅,self,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06939,3,코인확률 -10%,passive,상성카드=조커카드,∅,self,modify_coin,coin_rate=-10%,while_on_field,medium,재검수 수정
+X06943,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,"AP1 이상, 상대에게 데미지를 주면",∅,self,no_counterattack,∅,this_attack,high,∅
+X06943,2,"AP+1, HP+2",passive,상성카드=결혼준비단장,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06943,3,DC-1,passive,상성카드=결혼준비단장,∅,self,modify_coin,dp_coin=-1,while_on_field,medium,상성
+X06943,4,"AP+2, AC+1",passive,상성카드=어세신슈터,∅,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X06943,5,AC+1,passive,상성카드=어세신슈터,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06944,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06944,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06944,3,DP+2,passive,크리스탈버드 장착,∅,self,modify_stats,dp=+2,while_equipped,medium,재검수 수정
+X06949,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_destroy,Lv2 이하의 적 파괴시,∅,self,modify_stats,hp=+(상대 유닛 HP 흡수),n_turns:1,medium,재검수 수정
+X06949,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06949,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06950,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,"AP1 이상, 상대에게 데미지를 주면",∅,self,no_counterattack,∅,this_attack,high,∅
+X06950,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06950,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06951,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP 1 이상 공격; 적군 기술 보유 유닛,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06951,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06951,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06951,4,휴대용대포를 장착하면 AP/HP+1효과를 받습니다.,passive,상성카드=휴대용대포,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정

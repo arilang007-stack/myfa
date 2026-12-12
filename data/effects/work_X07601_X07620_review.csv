@@ -1,0 +1,77 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07601,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대 DP,this_attack,high,
+X07601,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X07601,3,필기엔은 필드 소환시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07601,4,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_level,level=1,instant,medium,레벨링
+X07601,5,AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,ap=-1;dp=-1;hp=-1,instant,medium,레벨링
+X07601,6,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_level,level=2,instant,medium,레벨링
+X07601,7,AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,ap=-1;hp=-1,instant,medium,레벨링
+X07601,8,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_level,level=3,instant,medium,레벨링
+X07601,9,AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,ap=-1,instant,medium,레벨링
+X07601,10,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_level,level=10,instant,medium,레벨링
+X07601,11,AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,ap=+2;dp=+2;hp=+2,instant,medium,레벨링
+X07601,12,"필기엔 -> 데브데네 : AP+2,",passive,상성 필기엔 → 데브데네,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07601,13,"필기엔 -> 데브데네 : AP+2, +10%",passive,상성 필기엔 → 데브데네,,self,other,percent=+10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
+X07601,14,"데브데네 -> 필기엔 : AP+2,",passive,상성 데브데네 → 필기엔,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07601,15,"데브데네 -> 필기엔 : AP+2, +10%",passive,상성 데브데네 → 필기엔,,self,other,percent=+10%,this_attack,low,퍼센트 효과의 대상·의미 미확정
+X07602,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07602,2,오토크랫은 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=레벨링,persistent,high,
+X07602,3,1 : 1레벨 AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_level,level=1,instant,medium,레벨링
+X07602,4,AP/DP/HP -1,on_soul_cost,턴의 1의 자리=1,,self,modify_stats,ap=-1;dp=-1;hp=-1,instant,medium,레벨링
+X07602,5,2 : 2레벨 AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_level,level=2,instant,medium,레벨링
+X07602,6,AP/HP -1,on_soul_cost,턴의 1의 자리=2,,self,modify_stats,ap=-1;hp=-1,instant,medium,레벨링
+X07602,7,3 : 3레벨 AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_level,level=3,instant,medium,레벨링
+X07602,8,AP -1,on_soul_cost,턴의 1의 자리=3,,self,modify_stats,ap=-1,instant,medium,레벨링
+X07602,9,0 : 10레벨 AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_level,level=10,instant,medium,레벨링
+X07602,10,AP/DP/HP +2,on_soul_cost,턴의 1의 자리=0,,self,modify_stats,ap=+2;dp=+2;hp=+2,instant,medium,레벨링
+X07602,11,"오토크랫 -> 위링던 : AP+2,",passive,상성 오토크랫 → 위링던,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07602,12,"오토크랫 -> 위링던 : AP+2, AC+1",passive,상성 오토크랫 → 위링던,,self,other,AC=+1,this_attack,low,AC 의미 미확정; 사용자 확정에 따라 독립 보존
+X07602,13,"위링던 -> 오토크랫 : AP+2,",passive,상성 위링던 → 오토크랫,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07602,14,"위링던 -> 오토크랫 : AP+2, AC+1",passive,상성 위링던 → 오토크랫,,self,other,AC=+1,this_attack,low,AC 의미 미확정; 사용자 확정에 따라 독립 보존
+X07603,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,,self,modify_stats,hp=+ceil(상대에게 준 HP 데미지×50%),this_attack,high,HP 피해량의 50% 올림
+X07603,2,플레임뱀프 -> 암살자A : HP+1.,passive,상성 플레임뱀프 → 암살자A,,self,modify_stats,hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07603,3,암살자A -> 플레임뱀프 : AP/HP+1.,passive,상성 암살자A → 플레임뱀프,,self,modify_stats,ap=+1;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07604,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,DP에 막힐 시 효과 무효
+X07604,2,냉염의정령 -> 루베릭 : AP+2.,passive,상성 냉염의정령 → 루베릭,,self,modify_stats,ap=+2,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07604,3,"루베릭 -> 냉염의정령 : AP+2, HP+1.",passive,상성 루베릭 → 냉염의정령,,self,modify_stats,ap=+2;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07605,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07606,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 마법,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07607,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
+X07608,1,AP1 이상으로 공격시 상대의 HP=1.,on_attack,AP ≥ 1,,opponent,set_stats,hp=1,n_turns:1,high,
+X07609,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07610,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,,self,modify_stats,hp=+ceil(상대에게 준 HP 데미지×50%),this_attack,high,HP 피해량의 50% 올림
+X07610,2,뱀파이어는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07611,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,DP에 막힐 시 효과 무효
+X07611,2,데몬은 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구로 게임 효과 없음
+X07612,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 마법,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07613,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07614,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07615,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07616,1,공격시 AP가 HP가 되고,on_attack,,,self,modify_stats,hp=+AP,this_attack,high,AP 수치를 HP로 이전한 뒤 별도 행에서 AP=0 설정
+X07616,2,AP=0 이 된다.,on_attack,,,self,set_stats,ap=0,this_attack,high,
+X07617,1,소울바드 유닛은 소환시 듀엣 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=듀엣,persistent,high,
+X07617,2,자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경(둘 이상의 속성이 같은 수면 변경 없음),passive,백필드 생성 유소울 최다 속성 단독 1위,,self,transform_card,attribute별 스페셜 카드로 변경,while_on_field,medium,속성 동률이면 변경하지 않음
+X07617,3,암흑 - 작은도주,passive,암흑 유소울 최다 속성,,self,transform_card,card=작은도주,while_on_field,medium,
+X07617,4,불 - 아메시타,passive,불 유소울 최다 속성,,self,transform_card,card=아메시타,while_on_field,medium,
+X07617,5,물 - 흑해의해적,passive,물 유소울 최다 속성,,self,transform_card,card=흑해의해적,while_on_field,medium,
+X07617,6,숲 - 호기심요정,passive,숲 유소울 최다 속성,,self,transform_card,card=호기심요정,while_on_field,medium,
+X07617,7,금속 - 낭만기사,passive,금속 유소울 최다 속성,,self,transform_card,card=낭만기사,while_on_field,medium,
+X07617,8,대지 - 죽음의거인,passive,대지 유소울 최다 속성,,self,transform_card,card=죽음의거인,while_on_field,medium,
+X07617,9,빛 - 남방왕의현자,passive,빛 유소울 최다 속성,,self,transform_card,card=남방왕의현자,while_on_field,medium,
+X07618,1,수상한메이드는 소환시 합심상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=합심,persistent,high,
+X07618,2,해당 유닛에게 합심공격기술을 부여.,on_status_start,status=합심,,self,grant_skill,skill=합심공격,instant,high,
+X07618,3,"AP 1 이상 공격시, 자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=자신 제외 합심공격 보유 아군 필드 유닛 AP 합,this_attack,medium,
+X07618,4,"수상한메이드 → 낭만의연주자 : AP,HP+1",passive,상성 수상한메이드 → 낭만의연주자,,self,modify_stats,ap=+1;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07618,5,"낭만의연주자 → 수상한메이드 : AP,HP+1",passive,상성 낭만의연주자 → 수상한메이드,,self,modify_stats,ap=+1;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07619,1,낭만의연주자는 소환시 합심상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=합심,persistent,high,
+X07619,2,해당 유닛에게 합심공격기술을 부여.,on_status_start,status=합심,,self,grant_skill,skill=합심공격,instant,high,
+X07619,3,"AP 1 이상 공격시, 자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=자신 제외 합심공격 보유 아군 필드 유닛 AP 합,this_attack,medium,
+X07619,4,"수상한메이드 → 낭만의연주자 : AP,HP+1",passive,상성 수상한메이드 → 낭만의연주자,,self,modify_stats,ap=+1;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07619,5,"낭만의연주자 → 수상한메이드 : AP,HP+1",passive,상성 낭만의연주자 → 수상한메이드,,self,modify_stats,ap=+1;hp=+1,this_attack,low,상성 효과의 정확한 적용 시점 미확정
+X07620,1,"자신 파괴시, 상태가 없는 아군 필드 유닛전체 합심상태 3턴,",on_destroy,상태가 없는 아군 필드 유닛,,all_allies,apply_status,status=합심,n_turns:3,high,즉시적용
+X07620,2,상태가 없는 적 필드 유닛 전체 질투상태 3턴 부여.,on_destroy,상태가 없는 적 필드 유닛,,all_enemies,apply_status,status=질투,n_turns:3,high,
+X07620,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07620,4,해당 유닛에게 합심공격기술을 부여,on_status_start,status=합심,,self,grant_skill,skill=합심공격,instant,high,합심상태 설명
+X07620,5,"AP 1 이상 공격시, 자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=자신 제외 합심공격 보유 아군 필드 유닛 AP 합,this_attack,medium,합심공격 설명
+X07620,6,해당 유닛에게 질투방어기술을 부여.,on_status_start,status=질투,,self,grant_skill,skill=질투방어,instant,high,질투상태 설명
+X07620,7,"방어시 자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,질투방어 보유,,all_allies,other,받는 피해를 질투방어 보유 아군 필드 유닛 전체에 분배,instant,low,공유 피해의 정확한 산식·분배 규칙 미확정

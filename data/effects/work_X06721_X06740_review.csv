@@ -1,0 +1,36 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06721,1,"☆ 상성효과 : 붉은매 → 이블크로우N : AP/HP+2, DP+1, AC+1. / ☆ 상성카드 : 이블크로우N.",passive,붉은매와 이블크로우N의 상성 관계,,self,modify_stats,ap=+2;hp=+2;dp=+1;ac=+1,while_on_field,medium,상성 적용 조건·AC 의미 미확정
+X06722,1,관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다. / 상성카드 : 조개갑옷,on_attack,AP≥1,,opponent,pierce_dp,dp도 피해 적용,this_attack,high,관통공격
+X06723,1,상대를 공격시 자신의 AP에 DP를 더해 공격. / 상성카드 : 강철심장 / 상성효과 : HP+1,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,돌진공격
+X06723,2,/ 상성카드 : 강철심장 / 상성효과 : HP+1,passive,상성카드 강철심장 적용,,self,modify_stats,hp=+1,while_on_field,medium,상성 적용 시점 미확정
+X06724,1,방어이용 / AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다. / 상성카드 : 천사의날개 (AP+1),on_attack,AP≥1,,opponent,ignore_dp,attack_power=자신 AP+상대 DP,this_attack,high,방어이용
+X06724,2,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다. / 상성카드 : 천사의날개 (AP+1),passive,천사의날개 장착/상성 적용,,self,modify_stats,ap=+1,while_on_field,medium,상성 적용 시점 미확정
+X06725,1,▶ 해당 유닛은 상성을 가지고 있습니다. / 신성골렘 -> 세르셜가드 : AP/HP +2 / 세르셜가드 -> 신성골렘 : AP +2,passive,신성골렘과 세르셜가드 상성 관계,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성 방향별 효과
+X06725,2,/ 신성골렘 -> 세르셜가드 : AP/HP +2 / 세르셜가드 -> 신성골렘 : AP +2,passive,세르셜가드와 신성골렘 상성 관계,,self,modify_stats,ap=+2,while_on_field,medium,상성 방향별 효과
+X06726,1,"데스미로잉 / 자신 파괴시, 파괴시킨 유닛이 자신 레벨 미만이면 다음 위치에 해당 카드 생성.",on_destroy,파괴시킨 유닛 레벨<자신 레벨,,next_ally_field_unit,create_card,card=파괴시킨 유닛과 동일;destination=다음 위치,instant,medium,생성 카드 종류는 파괴시킨 유닛
+X06727,1,"블러드리벤지 / 자신 파괴시, 파괴시킨 유닛의 AP로 나머지 적군에 순차적 물리데미지.",on_destroy,자신 파괴,,all_enemies,deal_damage,damage=파괴시킨 유닛 AP;type=물리;sequence=적군 순차,instant,medium,피해 대상은 나머지 적군
+X06728,1,"워터퓨리 / 자신 파괴시, 아군 필드 맨 뒤에 폭풍우 1장 생성. 파도지대가 아닌 LP=1 지형 3개를 파도지대로 교체.",on_destroy,자신 파괴,,last_ally_field_unit,create_card,card=폭풍우;count=1;destination=아군 필드 맨 뒤,instant,high,
+X06728,2,"자신 파괴시, 아군 필드 맨 뒤에 폭풍우 1장 생성. 파도지대가 아닌 LP=1 지형 3개를 파도지대로 교체.",on_destroy,자신 파괴;LP=1;파도지대가 아닌 지형,,ally_backfield_terrain,transform_card,card=파도지대;count=3;filter=LP=1;exclude=파도지대,instant,medium,아군 백필드 지형 대상
+X06729,1,"워킹우드 / 자신 파괴시, 아군 필드 다음 위치 트리언트 1개 생성 후 지형1 파괴.",on_destroy,자신 파괴,,next_ally_field_unit,create_card,card=트리언트;count=1;destination=다음 위치,instant,high,
+X06729,2,"자신 파괴시, 아군 필드 다음 위치 트리언트 1개 생성 후 지형1 파괴.",on_destroy,앞선 트리언트 생성,,ally_backfield_terrain,destroy,count=1;target=지형1,instant,medium,파괴 대상 지형1의 영역은 추가 확인 필요
+X06730,1,드래곤테이밍 / 자신 레벨 이상의 야수에게 데미지를 주면 그 유닛을 아군 필드 다음 위치로 이동.,on_attack,대상 야수 레벨≥자신 레벨;대상에게 데미지를 줌,,opponent,move_card,destination=아군 필드 다음 위치,instant,medium,대상 야수 카드 이동
+X06731,1,쉐이킹 / AP1 이상으로 공격시 모든 필드 빈공간만큼 적군 다음 위치부터의 유닛 DP감소.,on_attack,AP≥1;감소량=모든 필드 빈공간 수,,next_enemy_field_unit,modify_stats,dp=-(모든 필드 빈공간 수);count=동일 수,this_attack,medium,다음 위치부터 순차 대상
+X06732,1,서먼라이팅 / 적1 파괴시 아군 필드 다음 위치에 라이트닝볼트 1장 생성 .,on_kill,적 필드 유닛1 파괴,,next_ally_field_unit,create_card,card=라이트닝볼트;count=1;destination=다음 위치,instant,high,
+X06733,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0 / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,AP≥1,,opponent,set_stats,dp=0,this_attack,high,방패파괴
+X06733,2,AP1 이상으로 공격시 상대의 DP=0 / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06734,1,돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,돌진공격
+X06734,2,상대를 공격시 자신의 AP에 DP를 더해 공격. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06735,1,자폭공격 / 자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,,,self,set_attack_power,attack_power=AP+DP+HP,this_attack,high,자폭공격
+X06735,2,자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,공격 처리 후,,self,destroy,count=1,instant,high,
+X06735,3,/ 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06736,1,어택브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다 / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,AP≥1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,어택브레스
+X06736,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06737,1,"듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다. / ▶ 냉염의정령 -> 루베릭 : AP+2. / ▶ 루베릭 -> 냉염의정령 : AP+2, HP+1.",on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06737,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다. / ▶ 냉염의정령 -> 루베릭 : AP+2.,passive,냉염의정령과 루베릭 상성 관계,,self,modify_stats,ap=+2,while_on_field,medium,
+X06737,3,"▶ 냉염의정령 -> 루베릭 : AP+2. / ▶ 루베릭 -> 냉염의정령 : AP+2, HP+1.",passive,루베릭과 냉염의정령 상성 관계,,self,modify_stats,ap=+2;hp=+1,while_on_field,medium,
+X06738,1,"광분공격 / 공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지) / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_attack,,,self,set_stats,hp=1,this_attack,medium,광분공격
+X06738,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지) / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.",on_attack,,,self,add_bonus_damage,value=감소한 HP,this_attack,medium,추가데미지로 더해짐
+X06738,3,(추가데미지) / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06739,1,관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_attack,AP≥1,,opponent,pierce_dp,dp도 피해 적용,this_attack,high,관통공격
+X06739,2,AP1 이상으로 공격시 상대의 DP도 깎는다. / 듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,버린 카드가 듀얼 유닛 또는 아이템,,own_player,generate_soul,elemental_soul=소환 소울에 구성된 각 속성별 +1,instant,medium,
+X06740,1,"☆ 상성효과 : 크렘린 → 데블코볼드N : AP/HP+2, DC-1. / ☆ 상성카드 : 데블코볼드N.",passive,크렘린과 데블코볼드N 상성 관계,,self,modify_stats,ap=+2;hp=+2;dc=-1,while_on_field,low,DC 수치 의미 및 적용 시점 미확정

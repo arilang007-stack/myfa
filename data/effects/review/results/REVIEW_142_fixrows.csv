@@ -1,0 +1,158 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08548,1,"자신 파괴시, 아군 핸드 슬롯 카드1이 유닛이 아니면 핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체",on_destroy,자신 파괴시; 아군 핸드 슬롯1이 유닛이 아님,∅,ally_hand_card_one,transform_card,핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체,instant,medium,용병단후퇴
+X08548,2,케이지 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=케이지;turns=무한턴,persistent,high,재검수 수정
+X08548,3,훈련상태 보유 유닛이 2이상 존재하면 자신에게 훈련상태를 1턴간 부여,on_soul_cost,자신 제외 아군 필드 훈련상태 보유 유닛 수≥2; 케이지 상태,∅,self,apply_status,status=훈련;turns=1,n_turns:1,medium,재검수 수정
+X08548,4,훈련상태 보유 유닛이 1이하이면 자신에게 중급강화 상태를 1턴간 부여,on_soul_cost,자신 제외 아군 필드 훈련상태 보유 유닛 수≤1; 케이지 상태,∅,self,apply_status,status=중급강화;turns=1,n_turns:1,medium,재검수 수정
+X08548,5,훈련 상태가 부여된 유닛수만큼 공방체 +1,on_status_start,훈련상태,∅,self,modify_stats,ap=+(훈련상태 아군 유닛 수);dp=+(훈련상태 아군 유닛 수);hp=+(훈련상태 아군 유닛 수),n_turns:1,medium,재검수 수정
+X08548,6,"AP,HP+2 ,DP+1",on_status_start,중급강화 상태,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:1,high,재검수 수정
+X08548,7,★ 방어무시 :,on_attack,AP 1 이상 공격,∅,self,ignore_dp,,this_attack,medium,재검수 수정
+X08549,1,"자신 파괴시, 아군 핸드 슬롯 카드1이 유닛이 아니면 핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체",on_destroy,자신 파괴시; 아군 핸드 슬롯1이 유닛이 아님,∅,ally_hand_card_one,transform_card,핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체,instant,medium,용병단후퇴
+X08549,2,케이지 상태가 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=케이지;turns=무한턴,persistent,high,재검수 수정
+X08549,3,훈련상태 보유 유닛이 2이상 존재하면 자신에게 훈련상태를 1턴간 부여,on_soul_cost,자신 제외 아군 필드 훈련상태 보유 유닛 수≥2; 케이지 상태,∅,self,apply_status,status=훈련;turns=1,n_turns:1,medium,재검수 수정
+X08549,4,훈련상태 보유 유닛이 1이하이면 자신에게 중급강화 상태를 1턴간 부여,on_soul_cost,자신 제외 아군 필드 훈련상태 보유 유닛 수≤1; 케이지 상태,∅,self,apply_status,status=중급강화;turns=1,n_turns:1,medium,재검수 수정
+X08549,5,훈련 상태가 부여된 유닛수만큼 공방체 +1,on_status_start,훈련상태,∅,self,modify_stats,ap=+(훈련상태 아군 유닛 수);dp=+(훈련상태 아군 유닛 수);hp=+(훈련상태 아군 유닛 수),n_turns:1,medium,재검수 수정
+X08549,6,"AP,HP+2 ,DP+1",on_status_start,중급강화 상태,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:1,high,재검수 수정
+X08549,7,★ 방어이용 :,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08550,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1,on_attack,AP≥1,∅,ally_hand_unit_one,modify_stats,dp=+1,this_attack,high,재검수 수정
+X08550,2,"자신 파괴시, 아군 핸드 슬롯 카드1이 유닛이 아니면, 핸드 카드 속성에 맞는 철새용병단 C랭크 원본유닛으로 교체",on_destroy,아군 핸드 슬롯 카드1이 유닛이 아님,∅,slot_card,transform_card,철새용병단 C랭크 원본유닛,instant,medium,조건 분기·속성별 변환
+X08550,3,해당 유닛은 소환시 케이지 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=케이지,persistent,high,재검수 수정
+X08550,4,소울코스트시 아군 필드에 자신을 제외한 훈련상태 보유 유닛이 2이상 존재하면 자신에게 훈련상태를 1턴간 부여,on_soul_cost,훈련상태 보유 유닛이 2 이상,∅,self,apply_status,status=훈련,n_turns:1,medium,재검수 수정
+X08550,5,아군 필드에 자신을 제외한 훈련상태 보유 유닛이 1이하이면 자신에게 중급강화 상태를 1턴간 부여,on_soul_cost,훈련상태 보유 유닛이 1 이하,∅,self,apply_status,status=중급강화,n_turns:1,medium,재검수 수정
+X08550,6,아군 필드 훈련 상태가 부여된 유닛수만큼 공방체 +1,passive,훈련 상태 보유,∅,self,modify_stats,ap=+(훈련상태 아군 유닛 수);dp=+(훈련상태 아군 유닛 수);hp=+(훈련상태 아군 유닛 수),while_on_field,medium,재검수 수정
+X08550,7,"AP,HP+2 ,DP+1",passive,중급강화 상태 보유,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,high,재검수 수정
+X08552,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08552,2,잊혀진자는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08552,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08552,4,마왕의지팡이 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08552,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08552,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08552,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08552,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08553,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08553,2,분노의화신은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08553,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08553,4,데빌피어싱 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08553,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08553,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08553,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08553,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08554,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08554,2,수호의자매는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08554,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08554,4,물의장신구 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08554,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08554,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08554,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08554,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08555,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08555,2,아크드루이드는 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08555,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08555,4,드루이드완드 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08555,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08555,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08555,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08555,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08556,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08556,2,마드모아젤은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08556,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08556,4,십자가지팡이 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08556,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08556,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08556,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08556,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08557,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08557,2,지저의용은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08557,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08557,4,드래곤아이 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08557,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08557,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08557,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08557,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08558,1,적 유닛 파괴시 자신에게 키스멧상태 2턴 추가 부여,on_kill,∅,∅,self,apply_status,status=키스멧;turns=2,n_turns:2,high,재검수 수정
+X08558,2,트윙클단장은 소환시 키스멧상태가 3턴간 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08558,3,매턴 키스멧 상태의 남은 턴 조건으로 공방체 각각 증가,turn_start,키스멧 상태 보유,∅,self,modify_stats,"table=1턴:AP+1;2턴:AP/DP+1;3턴:AP/DP/HP+1;4턴:AP+2,DP/HP+1;5턴:AP/DP+2,HP+1;6턴:AP/DP/HP+2;7턴:AP+3,DP/HP+2;8턴:AP/DP+3,HP+2;9턴이상:AP/DP/HP+3",while_on_field,medium,재검수 수정
+X08558,4,로얄머스킷 - 강한키스멧 기술 부여,passive,상성카드=마왕의지팡이,∅,self,grant_skill,skill=강한키스멧,while_on_field,medium,재검수 수정
+X08558,5,적 유닛 파괴시 자신에게 키스멧상태 3턴 추가 부여,on_kill,강한키스멧 보유,∅,self,apply_status,status=키스멧;turns=3,n_turns:3,high,재검수 수정
+X08558,6,사용시 자신에게 이모탈리티 방어기술 1턴 부여,activated,∅,∅,self,grant_skill,skill=이모탈리티,n_turns:1,medium,재검수 수정
+X08558,7,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,∅,ally_backfield_terrain,destroy,target=동일 속성 아군 백필드 지형 1;filter=파괴,instant,medium,재검수 수정
+X08558,8,"자신 파괴시, 자신과 동일속성 아군 백필드 지형 1 파괴 후 아군필드 맨뒤에 자신기술을 이모탈리티로 변경하고 현재 HP에서 2증가시켜 행동가능 재생성",on_destroy,아군 백필드 지형 6 이상; 파괴 전 AP/DP/HP 합 10 이상,,last_ally_field_unit,create_card,card=자신 재생성;skill=이모탈리티;hp=+2;action=행동가능,instant,medium,재검수 추가
+X08559,1,"적1 파괴시, 아군 소각장에 위치한 조커소속 유닛을 2장 삭제한 후",on_kill,적 유닛 1 파괴,∅,ally_discard_pile,discard_card,조커소속 유닛 2장,instant,medium,소각장 2장 삭제
+X08559,2,"아군 필드 다음 위치에 다크조커S, 퀘스천걸, 그레이브가드B, 갬블러조커, 시간의조커 유닛 중 하나를 행동가능으로 소환한다",on_kill,적 유닛 1 파괴,∅,ally_empty_slot,create_card,"지정 조커 유닛 1, 행동가능",instant,medium,복합·다음 위치
+X08559,3,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,아군 필드 자신과 같은 소속 유닛(자신 제외),∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08560,1,적 1 파괴시 아군 핸드에 에카마엘 종족 카드가 없으면 적 핸드 최저레벨 유닛 1을 에르티마엘로 교체,on_kill,아군 핸드에 에카마엘 종족 카드 없음,∅,enemy_hand_unit_one,transform_card,에르티마엘,instant,medium,최저레벨 대상
+X08560,2,아군 핸드에 에카마엘 종족 카드가 있으면 해당 카드 1을 4레벨인 디멘션트리거로 교체,on_kill,아군 핸드에 에카마엘 종족 카드 존재,∅,ally_hand_card_one,transform_card,디멘션트리거(4레벨),instant,medium,조건 분기
+X08560,3,"방어시, 자신을 제외한 자신과 동일한 종족의 필드 유닛 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,동일종족 아군 필드 유닛 수,this_attack,medium,∅
+X08560,4,해당 유닛은 하급 에카마엘 상태가 무한턴으로 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=하급에카마엘,persistent,high,재검수 수정
+X08560,5,아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1,passive,에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X08560,6,짝수일 경우 HP+1,passive,에카마엘 지형 수 짝수,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X08561,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 2 이하,∅,self,modify_stats,hp=+(상대 유닛 HP 흡수),n_turns:1,medium,재검수 수정
+X08561,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08561,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08561,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08561,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08561,6,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08561,7,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08562,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X08562,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 추가
+X08562,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08562,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08562,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08562,6,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08562,7,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08562,8,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08563,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에 추가데미지",on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08563,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08563,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08563,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08563,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08563,6,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08563,7,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08564,1,"AP 1이상 공격시, 아군 유닛이 장비면 적 야수 유닛을 아군 유닛과 동일한 소속으로 변경하여 아군 핸드에 NCS소울로 이동",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,change_affiliation,적 야수 유닛 소속 변경 후 아군 핸드 이동(NCS소울),instant,medium,산식/조건부 효과
+X08564,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08564,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08564,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08564,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08564,6,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08564,7,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08565,1,"공격시 자신의 AP수치 반만큼(올림) 적 AP를 감소시키고, 감소된 수치만큼 자신의 AP에 더한다",on_attack,∅,∅,enemy_field_unit_1,modify_stats,ap=-(ceil(자신 AP/2)),n_turns:1,medium,재검수 수정
+X08565,2,"공격시 자신의 AP수치 반만큼(올림) 적 AP를 감소시키고, 감소된 수치만큼 자신의 AP에 더한다",on_attack,,,self,modify_stats,ap=+(적 AP 감소량),this_attack,medium,재검수 추가
+X08565,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08565,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08565,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08565,6,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08565,7,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08565,8,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08566,1,"AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_attack_power,attack_power=0,this_attack,medium,재검수 수정
+X08566,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08566,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08566,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08566,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08566,6,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08566,7,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08567,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP 1 이상 공격,∅,opponent,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X08567,2,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≤3,∅,slot_unit,equip_card,item=차원의파편,instant,medium,재검수 수정
+X08567,3,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",on_destroy,아군 핸드 슬롯1이 유닛; 레벨≥4,,slot_unit,equip_card,item=비밀의열쇠,instant,medium,재검수 추가
+X08567,4,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=차원의파편,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08567,5,"자신 파괴시, 아군 핸드 슬롯1번이 유닛이면 지정된 아이템 장착",passive,아이템 장착=비밀의열쇠,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,재검수 추가
+X08567,6,해당 유닛은 필드에 소환시 열사 상태를 2턴간 부여되서 소환됩니다,on_summon,∅,∅,self,apply_status,status=열사,n_turns:2,high,재검수 수정
+X08567,7,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사 상태 보유,∅,self,convert_soul,from=유소울;to=유지비;count=1,instant,high,재검수 수정
+X08568,1,"코인디펜스 : 방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,자신의 코인 앞면 수,this_attack,medium,∅
+X08568,2,해당 유닛은 소환시 로드리쉬 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=로드리쉬,persistent,high,재검수 수정
+X08568,3,"상태 발동시, 적 필드 유닛 3 이상이면 아군필드 빈공간에 지정된 유닛 소환",on_status_start,로드리쉬 상태 발동; 적 필드 유닛 3 이상,∅,ally_empty_slot,create_card,card=비르투스;count=1;card_stats=▲3 / 0 / 2-C2;card_skill=치명공격,instant,medium,재검수 수정
+X08568,4,자신의 유지비1 영구히 제거,activated,최대 유지비가 하나 남을 때까지 사용 가능,∅,self,modify_upkeep,유지비-1,permanent,high,섀도우 비용 ●●
+X08569,1,"코인디펜스 : 방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,자신의 코인 앞면 수,this_attack,medium,∅
+X08569,2,해당 유닛은 소환시 로드리쉬 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=로드리쉬,persistent,high,재검수 수정
+X08569,3,"상태 발동시, 적 필드 유닛 3 이상이면 아군필드 빈공간에 지정된 유닛 소환",on_status_start,로드리쉬 상태 발동; 적 필드 유닛 3 이상,∅,ally_empty_slot,create_card,card=프롬프트맨;count=1;card_stats=▼4-C1 / 0 / 2+C1,instant,medium,재검수 수정
+X08569,4,자신의 유지비1 영구히 제거,activated,최대 유지비가 하나 남을 때까지 사용 가능,∅,self,modify_upkeep,유지비-1,permanent,high,섀도우 비용 ●●
+X08570,1,"코인디펜스 : 방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,자신의 코인 앞면 수,this_attack,medium,∅
+X08570,2,해당 유닛은 소환시 로드리쉬 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=로드리쉬,persistent,high,재검수 수정
+X08570,3,"상태 발동시, 적 필드 유닛 3 이상이면 아군필드 빈공간에 지정된 유닛 소환",on_status_start,로드리쉬 상태 발동; 적 필드 유닛 3 이상,∅,ally_empty_slot,create_card,card=아이스터틀;count=1;card_stats=1+C1 / ▼1 / 2+2C1;card_skill=방어흡수,instant,medium,재검수 수정
+X08570,4,자신의 유지비1 영구히 제거,activated,최대 유지비가 하나 남을 때까지 사용 가능,∅,self,modify_upkeep,유지비-1,permanent,high,섀도우 비용 ●●
+X08571,1,"코인디펜스 : 방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,자신의 코인 앞면 수,this_attack,medium,∅
+X08571,2,해당 유닛은 소환시 로드리쉬 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=로드리쉬,persistent,high,재검수 수정
+X08571,3,"상태 발동시, 적 필드 유닛 3 이상이면 아군필드 빈공간에 지정된 유닛 소환",on_status_start,로드리쉬 상태 발동; 적 필드 유닛 3 이상,∅,ally_empty_slot,create_card,card=소울워치맨;count=1;card_stats=1+2C2 / ▼0 / 2-C1;card_skill=방어무시,instant,medium,재검수 수정
+X08571,4,자신의 유지비1 영구히 제거,activated,최대 유지비가 하나 남을 때까지 사용 가능,∅,self,modify_upkeep,유지비-1,permanent,high,섀도우 비용 ●●
+X08572,1,"코인디펜스 : 방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소",on_defend,∅,∅,self,reduce_damage_taken,자신의 코인 앞면 수,this_attack,medium,∅
+X08572,2,해당 유닛은 소환시 로드리쉬 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=로드리쉬,persistent,high,재검수 수정
+X08572,3,"상태 발동시, 적 필드 유닛 3 이상이면 아군필드 빈공간에 지정된 유닛 소환",on_status_start,로드리쉬 상태 발동; 적 필드 유닛 3 이상,∅,ally_empty_slot,create_card,card=킬링머신;count=1;card_stats=0+C2 / 0 / 4-C1;card_skill=치명공격,instant,medium,재검수 수정
+X08572,4,자신의 유지비1 영구히 제거,activated,최대 유지비가 하나 남을 때까지 사용 가능,∅,self,modify_upkeep,유지비-1,permanent,high,섀도우 비용 ●●

@@ -1,0 +1,171 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08353,1,공격시 AP가 DP가 되고 AP=0 이 된다.,on_attack,∅,∅,self,set_stats,dp=기존 AP;ap=0,this_attack,medium,재검수 수정
+X08353,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,∅,self,equip_card,item=심연초;turn=4;filter=기존 아이템 미장착 시,instant,high,재검수 수정
+X08353,3,4턴째 정해진 아이템 장착,passive,아이템 장착=심연초,,equipped_unit,grant_skill,skill=석화공격,while_equipped,high,재검수 추가
+X08353,4,4턴째 정해진 아이템 장착,passive,아이템 장착=심연초,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 추가
+X08355,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08355,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,∅,self,equip_card,item=전투투구;turn=4;filter=기존 아이템 미장착 시,instant,high,재검수 수정
+X08355,3,4턴째 정해진 아이템 장착,passive,아이템 장착=전투투구,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,재검수 추가
+X08355,4,4턴째 정해진 아이템 장착,passive,아이템 장착=전투투구,,equipped_unit,modify_stats,hp=+1,while_equipped,high,재검수 추가
+X08355,5,4턴째 정해진 아이템 장착,passive,아이템 장착=전투투구,,equipped_unit,set_stats,dp=1,while_equipped,high,재검수 추가
+X08356,1,상대의 DP를 무시하고 HP를 직접 공격한다.,on_attack,∅,∅,enemy_field_unit_1,pierce_dp,DP 무시 후 HP 직접 공격,this_attack,high,방어무시
+X08356,2,4턴째 정해진 아이템 장착,on_summon,성장 유닛; 4턴째; 기존 아이템 미장착,∅,self,equip_card,item=도마뱀꼬리;turn=4;filter=기존 아이템 미장착 시,instant,high,재검수 수정
+X08356,3,4턴째 정해진 아이템 장착,passive,아이템 장착=도마뱀꼬리,,equipped_unit,grant_skill,skill=야수조련,while_equipped,high,재검수 추가
+X08356,4,4턴째 정해진 아이템 장착,passive,아이템 장착=도마뱀꼬리,,equipped_unit,modify_stats,hp=+2,while_equipped,high,재검수 추가
+X08356,5,루와타 → 샌드스태츄 : AP/HP+2,passive,상성유닛=샌드스태츄인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08356,6,샌드스태츄 → 루와타 : AP/HP+1,passive,상성카드=샌드스태츄,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08358,1,상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,공격시 상대에게 데미지를 주지 못함,∅,enemy_field_unit_1,set_attack_power,attack_power=0,this_attack,high,재검수 수정
+X08358,2,"용의인장"" 아이템을 장착시키고",on_destroy,자신 파괴시,∅,ally_field_unit_1,equip_card,용의인장 장착,instant,medium,공주의하사품
+X08358,3,"용의인장"" 아이템을 장착시키고",passive,아이템 장착=용의인장,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 추가
+X08358,4,"용의인장""의 ap/hp 수치를 영구히 1 증가시키고",on_destroy,자신을 파괴한 상대 유닛 등급이 이벤트 또는 유니크,∅,equipped_unit,modify_stats,item=용의인장;ap=+1;hp=+1,permanent,medium,재검수 수정
+X08358,5,"용의인장""의 ap/hp 수치를 영구히 2 증가시킨다.",on_destroy,"자신을 파괴한 상대 유닛 등급이 시크릿, 에픽 또는 레전드",∅,equipped_unit,modify_stats,item=용의인장;ap=+2;hp=+2,permanent,medium,재검수 수정
+X08359,1,아군 핸드 슬롯카드 1을 소각,on_kill,적 유닛 파괴,∅,ally_hand_card_one,discard_card,아군 핸드 슬롯 카드1 소각,instant,high,서먼녹스
+X08359,2,1~6레벨(20종) 사이의 녹스 아티스트 카드 중 지정된 랜덤 유닛 1을 다음 위치에 행동가능으로 소환,on_kill,적 유닛 파괴; 핸드 슬롯카드 소각 후,∅,next_ally_field_unit,create_card,녹스 아티스트 1~6레벨 20종 중 지정 랜덤 유닛1 행동가능 소환,instant,medium,서먼녹스
+X08359,3,자신을 제외한 아군 필드 유닛의 아티스트가 동일한 유닛 AP/HP+1,passive,자신과 아티스트가 동일한 아군 필드 유닛; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08366,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X08366,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X08366,3,백필드 지형이 짝수면 HP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 짝수,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08366,4,홀수면 AP+2,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 지형 수 홀수,∅,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
+X08366,5,꽉차면 AP/HP +1 상태를 부여,passive,자신 제외; 4차 강화 카드 제외; 아군 백필드 꽉 참,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08367,1,"아군 필드에 있는 ""에벨뷔트"" 1을 상위랭크로 변경",activated,아군 필드에 에벨뷔트 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,에벨뷔트 상위 랭크,instant,medium,재검수 수정
+X08367,2,"아군 소각장에 위치한 ""에벨뷔트"" 1을 삭제",activated,아군 필드에 에벨뷔트 없음; 소각장에 에벨뷔트 존재,∅,ally_discard_pile,destroy,에벨뷔트 1 삭제,instant,high,마력흡수
+X08367,3,"아군 핸드 빈공간에 ""에벨뷔트N""을 소환",activated,아군 필드에 에벨뷔트 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,에벨뷔트N 소환,instant,medium,마력흡수
+X08367,4,"방체1증가, 레벨1증가(유소울)",activated,에벨뷔트 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08367,5,레벨1증가(유소울),activated,에벨뷔트 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08367,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,에벨뷔트 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08367,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,에벨뷔트 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08367,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08367,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08367,10,라이징좀비 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,라이징좀비 효과: 좀비종족으로 변경하여(소속은 유지) 조건에 따른 유닛 소환/필드변경,instant,medium,라이징좀비
+X08367,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08367,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08367,13,"공격기술 저주공격, 방어기술 라이징좀비 변경",activated,에벨뷔트 B→A,∅,self,replace_skill,skill=공격 저주공격;filter=방어 라이징좀비,instant,medium,재검수 수정
+X08368,1,"아군 필드에 있는 ""플랜로어"" 1을 상위랭크로 변경",activated,아군 필드에 플랜로어 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,플랜로어 상위 랭크,instant,medium,재검수 수정
+X08368,2,"아군 소각장에 위치한 ""플랜로어"" 1을 삭제",activated,아군 필드에 플랜로어 없음; 소각장에 플랜로어 존재,∅,ally_discard_pile,destroy,플랜로어 1 삭제,instant,high,지옥의불길
+X08368,3,"아군 핸드 빈공간에 ""플랜로어N""을 소환",activated,아군 필드에 플랜로어 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,플랜로어N 소환,instant,medium,지옥의불길
+X08368,4,"방체1증가, 레벨1증가(유소울)",activated,플랜로어 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08368,5,레벨1증가(유소울),activated,플랜로어 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08368,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,플랜로어 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08368,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,플랜로어 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08368,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08368,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08368,10,헬피닉스 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,헬피닉스 효과: 아군 백필드 불지옥의계곡을 용암동굴입구로 변경 조건에 따른 유닛 소환/필드변경,instant,medium,헬피닉스
+X08368,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08368,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08368,13,"B→A : 공격기술 화염공격, 방어기술 헬피닉스 변경",activated,플랜로어 B→A,∅,self,replace_skill,skill=공격 화염공격;filter=방어 헬피닉스,instant,medium,재검수 수정
+X08369,1,"아군 필드에 있는 ""워터드래곤"" 1을 상위랭크로 변경",activated,아군 필드에 워터드래곤 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,워터드래곤 상위 랭크,instant,medium,재검수 수정
+X08369,2,"아군 소각장에 위치한 ""워터드래곤"" 1을 삭제",activated,아군 필드에 워터드래곤 없음; 소각장에 워터드래곤 존재,∅,ally_discard_pile,destroy,워터드래곤 1 삭제,instant,high,워터스트림
+X08369,3,"아군 핸드 빈공간에 ""워터드래곤N""을 소환",activated,아군 필드에 워터드래곤 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,워터드래곤N 소환,instant,medium,워터스트림
+X08369,4,"방체1증가, 레벨1증가(유소울)",activated,워터드래곤 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08369,5,레벨1증가(유소울),activated,워터드래곤 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08369,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,워터드래곤 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08369,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,워터드래곤 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08369,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08369,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08369,10,일루젼미러 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,일루젼미러 효과: 아군 핸드 빈공간 수에 따라 조건에 따른 유닛 소환/필드변경,instant,medium,일루젼미러
+X08369,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08369,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08369,13,"B→A : 공격기술 기술간파, 방어기술 일루젼미러 변경",activated,워터드래곤 B→A,∅,self,replace_skill,skill=공격 기술간파;filter=방어 일루젼미러,instant,medium,재검수 수정
+X08370,1,"아군 필드에 있는 ""루루아라크"" 1을 상위랭크로 변경",activated,아군 필드에 루루아라크 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,루루아라크 상위 랭크,instant,medium,재검수 수정
+X08370,2,"아군 소각장에 위치한 ""루루아라크"" 1을 삭제",activated,아군 필드에 루루아라크 없음; 소각장에 루루아라크 존재,∅,ally_discard_pile,destroy,루루아라크 1 삭제,instant,high,위압의포효
+X08370,3,"아군 핸드 빈공간에 ""루루아라크N""을 소환",activated,아군 필드에 루루아라크 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,루루아라크N 소환,instant,medium,위압의포효
+X08370,4,"방체1증가, 레벨1증가(유소울)",activated,루루아라크 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08370,5,레벨1증가(유소울),activated,루루아라크 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08370,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,루루아라크 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08370,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,루루아라크 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08370,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08370,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08370,10,캣송 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,캣송 효과: 아군 백필드에 동물의휴식처가 존재하면 조건에 따른 유닛 소환/필드변경,instant,medium,캣송
+X08370,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08370,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08370,13,"B→A : 공격기술 공포공격, 방어기술 캣송 변경",activated,루루아라크 B→A,∅,self,replace_skill,skill=공격 공포공격;filter=방어 캣송,instant,medium,재검수 수정
+X08371,1,"아군 필드에 있는 ""무명의괴도"" 1을 상위랭크로 변경",activated,아군 필드에 무명의괴도 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,무명의괴도 상위 랭크,instant,medium,재검수 수정
+X08371,2,"아군 소각장에 위치한 ""무명의괴도"" 1을 삭제",activated,아군 필드에 무명의괴도 없음; 소각장에 무명의괴도 존재,∅,ally_discard_pile,destroy,무명의괴도 1 삭제,instant,high,라이프콜렉트
+X08371,3,"아군 핸드 빈공간에 ""무명의괴도N""을 소환",activated,아군 필드에 무명의괴도 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,무명의괴도N 소환,instant,medium,라이프콜렉트
+X08371,4,"방체1증가, 레벨1증가(유소울)",activated,무명의괴도 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08371,5,레벨1증가(유소울),activated,무명의괴도 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08371,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,무명의괴도 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08371,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,무명의괴도 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08371,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08371,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08371,10,타임리커버 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,타임리커버 효과: 아군 소각장에 아이템이 존재하면 조건에 따른 유닛 소환/필드변경,instant,medium,타임리커버
+X08371,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08371,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08371,13,"B→A : 공격기술 약탈공격,방어기술 타임리커버 변경",activated,무명의괴도 B→A,∅,self,replace_skill,skill=공격 약탈공격;filter=방어 타임리커버,instant,medium,재검수 수정
+X08372,1,"아군 필드에 있는 ""뉴제"" 1을 상위랭크로 변경",activated,아군 필드에 뉴제 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,뉴제 상위 랭크,instant,medium,재검수 수정
+X08372,2,"아군 소각장에 위치한 ""뉴제"" 1을 삭제",activated,아군 필드에 뉴제 없음; 소각장에 뉴제 존재,∅,ally_discard_pile,destroy,뉴제 1 삭제,instant,high,강렬한집중
+X08372,3,"아군 핸드 빈공간에 ""뉴제N""을 소환",activated,아군 필드에 뉴제 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,뉴제N 소환,instant,medium,강렬한집중
+X08372,4,"방체1증가, 레벨1증가(유소울)",activated,뉴제 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08372,5,레벨1증가(유소울),activated,뉴제 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08372,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,뉴제 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08372,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,뉴제 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08372,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08372,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08372,10,어스쇼크 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,어스쇼크 효과: 아군의 LP 수치에 따라 조건에 따른 유닛 소환/필드변경,instant,medium,어스쇼크
+X08372,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08372,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08372,13,"B→A : 공격기술 분기공격, 방어기술 어스쇼크 변경",activated,뉴제 B→A,∅,self,replace_skill,skill=공격 분기공격;filter=방어 어스쇼크,instant,medium,재검수 수정
+X08373,1,"아군 필드에 있는 ""케를랑"" 1을 상위랭크로 변경",activated,아군 필드에 케를랑 존재; 히어로 소울 ●●,∅,ally_field_unit_1,transform_card,케를랑 상위 랭크,instant,medium,재검수 수정
+X08373,2,"아군 소각장에 위치한 ""케를랑"" 1을 삭제",activated,아군 필드에 케를랑 없음; 소각장에 케를랑 존재,∅,ally_discard_pile,destroy,케를랑 1 삭제,instant,high,천상의벼락
+X08373,3,"아군 핸드 빈공간에 ""케를랑N""을 소환",activated,아군 필드에 케를랑 없음; 소각장 삭제 후,∅,ally_empty_slot,create_card,케를랑N 소환,instant,medium,천상의벼락
+X08373,4,"방체1증가, 레벨1증가(유소울)",activated,케를랑 N→C,∅,self,modify_stats,dp=+1;hp=+1,permanent,high,재검수 수정
+X08373,5,레벨1증가(유소울),activated,케를랑 N→C,∅,self,modify_level,레벨+1,instant,high,재검수 수정
+X08373,6,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,케를랑 C→B,∅,self,grant_skill,skill=영웅적위업,instant,medium,재검수 수정
+X08373,7,"영웅적위업 방어기술추가, 무소울1 유소울로 교체",activated,케를랑 C→B,,self,convert_soul,from=무소울;to=유소울;count=1,instant,medium,재검수 추가
+X08373,8,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,∅,∅,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
+X08373,9,방어기술을 기선제압으로 영구 추가변경,on_defend,∅,∅,self,grant_skill,skill=기선제압,permanent,high,재검수 수정
+X08373,10,글리터윈드 : 자신 파괴시,on_destroy,자신 파괴시,∅,next_ally_field_unit,create_card,글리터윈드 효과: 적군 핸드 1번 카드의 속성에 따라 조건에 따른 유닛 소환/필드변경,instant,medium,글리터윈드
+X08373,11,핸드에서 소환시 히어로 상태가 3턴 부여,on_summon,핸드에서 소환,∅,self,apply_status,status=히어로;turns=3,n_turns:3,high,재검수 수정
+X08373,12,생성 유소울수에 따라 공체 증가,on_soul_cost,히어로 상태; 동일 속성 유소울만 생성,∅,self,modify_stats,"table=1~5:AP+1;6~10:HP+1;11~15:AP/HP+1;16:AP/DP/HP+1;17:AP+2,DP/HP+1;18:AP/DP+2,HP+1;19:AP/DP/HP+2",while_on_field,medium,재검수 수정
+X08373,13,"B→A : 공격기술 연합공격,방어기술 글리터윈드 변경",activated,케를랑 B→A,∅,self,replace_skill,skill=공격 연합공격;filter=방어 글리터윈드,instant,medium,재검수 수정
+X08374,1,상대 특수기술을 일반공격으로 변경,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술→일반공격,n_turns:1,high,재검수 수정
+X08374,2,보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(추가 피해=변경한 특수기술 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08374,3,아군 남은 무소울을 모두 소각,activated,섀도우오라 선택; 무소울 존재,∅,own_player,remove_soul,남은 무소울 전체 소각,instant,high,재검수 수정
+X08374,4,1소울 : 자신의 AP/HP +1,activated,소각 무소울 수=1,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08374,5,2소울 : 자신과 아군 필드 유닛 1의 AP/HP+1,activated,소각 무소울 수=2,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08374,6,2소울 : 자신과 아군 필드 유닛 1의 AP/HP+1,activated,소각 무소울 수=2,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 추가
+X08374,7,3소울 이상 : 자신과 아군 필드 유닛 1의 AP/HP+2,activated,소각 무소울 수≥3,∅,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 수정
+X08374,8,3소울 이상 : 자신과 아군 필드 유닛 1의 AP/HP+2,activated,소각 무소울 수≥3,,ally_field_unit_1,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 추가
+X08375,1,상대 특수기술을 일반공격으로 변경,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술→일반공격,n_turns:1,high,재검수 수정
+X08375,2,특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(추가 피해=변경한 특수기술 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08375,3,적 최고 KILL수 유닛 1에게 평온상태 1턴 부여,activated,섀도우오라; 동률이면 맨 앞; KILL 0도 적용,∅,enemy_field_unit_1,apply_status,status=평온;turns=1,n_turns:1,medium,재검수 수정
+X08375,4,적군 소각장 맨 위 유닛 1과 위치를 교체,on_status_end,평온상태 해제,∅,enemy_discard_pile,move_card,평온상태 유닛과 적 소각장 맨 위 유닛 위치 교체,instant,medium,평온상태
+X08377,1,"자신 파괴시, 아군 핸드 카드 1 파괴",on_destroy,자신 파괴시,∅,ally_hand_card_one,destroy,∅,instant,high,∅
+X08377,2,자신을 파괴시킨 상대 유닛1 파괴,on_destroy,자신 파괴시,∅,enemy_field_unit_1,destroy,∅,instant,high,∅
+X08377,3,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,"자신과 같은 종족, 자신 제외",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08378,1,AP 1 이상 공격시 아군 필드 자신을 제외한 같은 종족 유닛수만큼 추가데미지.,on_attack,AP 1 이상,∅,self,add_bonus_damage,damage=+(자신 제외 같은 종족 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08378,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,"자신과 같은 종족, 자신 제외",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08379,1,공격시 자신의 DP+2.,on_attack,공격시,∅,self,modify_stats,dp=+2,this_attack,high,재검수 수정
+X08379,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,"자신과 같은 종족, 자신 제외",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08380,1,아군 필드 머시너리 소속 유닛만큼 적 필드 행동가능 유닛1 방체 감소.,on_attack,아군 필드 머시너리 소속 유닛 수,∅,enemy_field_unit_1,modify_stats,dp=-(머시너리 소속 아군 수);hp=-(머시너리 소속 아군 수),n_turns:1,medium,재검수 수정
+X08380,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP +1 (자신제외),passive,"자신과 같은 소속, 자신 제외",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08381,1,상대를 공격시 자신의 AP에 DP×2를 더해 공격한다 (추가공격데미지),on_attack,상대를 공격시,∅,self,add_bonus_damage,damage=+(자신 DP×2);filter=피해량 가산,this_attack,medium,재검수 수정
+X08381,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP +1 (자신제외),passive,"자신과 같은 종족, 자신 제외",∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08382,1,상대 AP/DP=0,on_attack,AP 1 이상 공격; 상대 AP≥5,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X08382,2,기술 보유 유닛을 파괴시킨 유닛은 평화의비둘기 카드로 교체,on_kill,기술 보유 유닛 파괴,∅,self,transform_card,평화의비둘기로 교체,instant,medium,평화의상징
+X08382,3,아군 필드 자신과 같은 소속의 유닛은 AP/HP +1 (자신제외),passive,동일 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08383,1,아군 핸드 유닛 1의 유지비1을 해당 카드 속성의 유소울로 영구히 변경한다.,on_attack,AP 1 이상 공격,∅,ally_hand_unit_one,modify_upkeep,유지비1을 해당 카드 속성 유소울로 영구 변경,permanent,medium,신천지발견
+X08383,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08383,3,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",on_soul_cost,에카마엘 상태; 에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08384,1,"적 1 파괴시, 아군 핸드/필드 잉그롯테의 공체 영구히 1 증가",on_kill,대상=아군 핸드/필드 잉그롯테,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X08384,2,소각장 맨 위의 해당 유닛 1을 원본 상태로 아군 핸드 빈공간 1에 이동,on_destroy,자신 파괴시; KILL≥2; 소각장에 라테프트 또는 잉그롯테 존재,∅,ally_hand_card_one,move_card,소각장 맨 위 해당 유닛을 원본 상태로 핸드 이동,instant,medium,디멘션게이트
+X08384,3,자신을 원본상태로 아군 핸드 빈공간 1에 이동,on_destroy,자신 파괴시; KILL≥2; 소각장에 라테프트·잉그롯테 없음,∅,ally_hand_card_one,move_card,자신 원본 상태로 핸드 이동,instant,medium,디멘션게이트
+X08384,4,잉그롯테 -> 라테프트 : AP/HP +2,passive,상성유닛=잉그롯테인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 수정
+X08384,5,라테프트 -> 잉그롯테 : AP/HP +2,passive,상성카드=잉그롯테,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 수정
+X08385,1,"적 1 파괴시, 아군 핸드/필드 라테프트의 공체 영구히 1 증가",on_kill,대상=아군 핸드/필드 라테프트,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X08385,2,소각장 맨 위의 해당 유닛 1을 원본 상태로 아군 핸드 빈공간 1에 이동,on_destroy,자신 파괴시; KILL≥2; 소각장에 라테프트 또는 잉그롯테 존재,∅,ally_hand_card_one,move_card,소각장 맨 위 해당 유닛 원본 상태로 핸드 이동,instant,medium,디멘션게이트
+X08385,3,자신을 원본상태로 아군 핸드 빈공간 1에 이동,on_destroy,자신 파괴시; KILL≥2; 소각장에 라테프트·잉그롯테 없음,∅,ally_hand_card_one,move_card,자신 원본 상태로 핸드 이동,instant,medium,디멘션게이트
+X08385,4,자신을 원본상태로 아군 핸드 빈공간 1에 이동,passive,상성유닛=라테프트인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X08385,5,자신을 원본상태로 아군 핸드 빈공간 1에 이동,passive,상성카드=라테프트,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
+X08386,1,자신의 코인의 앞면 뜬 수치별로 기술을 영구히 변경 후 공격,on_attack,AP 1 이상 공격,∅,self,replace_skill,skill=앞면0 플라잉샷;filter=1 플레임포션;filter=2 연금술사의불;filter=3+ 헬파이어,permanent,medium,재검수 수정
+X08386,2,적 필드 다음 유닛의 공체 1 감소,on_attack,AP 1 이상 공격; 플레임포션 기술 보유,∅,next_enemy_field_unit,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08386,3,"적 필드 다음 유닛 1, 2 공체 1 감소",on_attack,AP 1 이상 공격; 연금술사의불 기술 보유,∅,enemy_field_unit_1,modify_stats,ap=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08386,4,"적 필드 다음 유닛 1, 2 공체 1 감소",on_attack,AP 1 이상 공격; 연금술사의불 기술 보유,,enemy_field_unit_2,modify_stats,ap=-1;hp=-1,n_turns:1,medium,재검수 추가
+X08386,5,배틀필드를 제외한 적 필드 유닛 전체 공체 1 감소,on_attack,AP 1 이상 공격; 헬파이어 기술 보유; 배틀필드 유닛 제외,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08387,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,"AP1 이상, 공격 당한 유닛이 야수",∅,self,add_bonus_damage,damage=+2;filter=피해량 가산,this_attack,medium,재검수 수정
+X08388,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,공격시,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X08388,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,공격시,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 추가
+X08388,3,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",passive,상성유닛=머슈르멘트인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08388,4,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",passive,상성유닛=머슈르멘트인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X08388,5,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",passive,상성카드=머슈르멘트,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08388,6,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.",passive,상성카드=머슈르멘트,,self,modify_coin,hp_coin=-1,while_on_field,medium,재검수 추가

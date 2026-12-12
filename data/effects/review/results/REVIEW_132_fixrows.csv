@@ -1,0 +1,131 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08163,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08163,2,"AP 1 이상 공격시, 아군 소각장 2장 소각",on_attack,AP ≥ 1; 아군 소각장 카드 2장 이상,∅,ally_discard_pile,discard_card,count=2;from=아군 소각장,instant,high,영혼의강화; 소각장 부족 시 뒤따르는 능력치 증가 없음
+X08163,3,자신의 AP/HP 1을 영구 증가시킨다,on_attack,AP ≥ 1; 아군 소각장 2장 소각 성공,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,영혼의강화
+X08163,4,암흑 소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08163,5,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08163,6,자신의 DP를 영구히 1로변경,activated,∅,∅,self,set_stats,dp=1,permanent,high,재검수 수정
+X08163,7,자신이 보유한 -코인을 +코인으로 영구변경시킨다,activated,∅,∅,self,modify_coin,negative_coin=positive_coin,permanent,medium,재검수 수정
+X08164,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08164,2,"적 1 파괴시, 아군 핸드 마법, 인첸트 카드 1을 소환소울을 유지한 [메테오] 마법으로 변경시킨다",on_kill,적 유닛 1 파괴; 아군 핸드 마법/인첸트 카드 존재,∅,ally_hand_card_one,transform_card,replacement=메테오;type=마법;preserve_summon_soul=true,instant,medium,메테오체인지
+X08164,3,불소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08164,4,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08165,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08165,2,"자신 파괴시, 아군 남은 물소울수+1만큼 아군 필드 다음 위치에 [리콜] 마법을 소환한다",on_destroy,∅,∅,next_ally_field_unit,create_card,card=리콜;count=아군 남은 물소울 수+1;destination=아군 필드 다음 위치,instant,medium,옵스트럭트; 다음 위치는 기존 카드의 행동 상태를 물려받음
+X08165,3,물소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08165,4,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08166,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08166,2,적 핸드 마법 전체를 [거미줄함정] 마법으로,on_destroy,∅,∅,enemy_hand_all,transform_card,replacement=거미줄함정;type=마법;count=all;scope=적 핸드 마법,instant,medium,재검수 수정
+X08166,3,적 핸드 인첸트 전체를 [산성구름] 마법으로 변경,on_destroy,∅,∅,enemy_hand_all,transform_card,replacement=산성구름;type=마법;count=all;scope=적 핸드 인첸트,instant,medium,재검수 수정
+X08166,4,숲소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08166,5,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08167,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08167,2,"방어시, 아군 덱 맨 위에 [아너버클러] 아이템을 생성하고",on_defend,∅,∅,own_player,create_card,card=아너버클러;destination=아군 덱 맨 위,instant,high,신념의관철
+X08167,3,(라이프전일 경우) 아군 라이프를 +1 시키고,on_defend,라이프전,∅,own_player,modify_life,life=+1,instant,high,신념의관철; LP와 별도인 플레이어 라이프
+X08167,4,자신에게 장인의명검을 장착시킨다,on_defend,∅,∅,self,equip_card,card=장인의명검,instant,high,신념의관철
+X08167,5,장인의명검 : 용맹공격,passive,아이템 장착=장인의명검,∅,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,재검수 수정
+X08167,6,+2 / 0 / +1,passive,아이템 장착=장인의명검,∅,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,재검수 수정
+X08167,7,금속소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08167,8,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08168,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08168,2,"적 1 파괴시, 아군 필드 유닛 전체의 AP/HP+2",on_kill,적 유닛 1 파괴; 자신 제외,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,medium,와일드크라잉; 자신 제외
+X08168,3,적 필드 유닛 전체의 AP/HP-1,on_kill,적 유닛 1 파괴,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,medium,와일드크라잉
+X08168,4,대지소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08168,5,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08169,1,"AP 1 이상 공격시, 아군 필드 3레벨 이하 유닛 1에게 [빛의각성] 상태를 1턴간 부여한다",on_attack,AP ≥ 1; 아군 필드 유닛 레벨 ≤ 3,∅,ally_field_unit_1,apply_status,status=빛의각성,n_turns:1,medium,검의주인; 조건을 만족하는 유닛 1명
+X08169,2,DP=아군 핸드 빈공간 수로 변경,on_status_start,status=빛의각성,∅,self,set_stats,dp=아군 핸드 빈공간 수,n_turns:1,medium,빛의각성 상태 효과
+X08169,3,HP=아군 핸드 카드 수로 증가,on_status_start,status=빛의각성,∅,self,modify_stats,hp=+(아군 핸드 카드 수),n_turns:1,medium,재검수 수정
+X08169,4,상태 해제시 다이아골렘 카드로 교체,on_status_end,status=빛의각성,∅,self,transform_card,replacement=다이아골렘,instant,medium,빛의각성 상태 종료 효과
+X08169,5,빛소울● - 적 필드 유닛 전체 AP/DP -1,activated,∅,∅,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08169,6,연속 사용시 사용소울 1 증가,activated,∅,∅,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
+X08170,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08170,2,흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,∅,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,재검수 수정
+X08170,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08170,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08171,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08171,2,"약탈공격 : AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(abs(자신 코인 수-상대 코인 수));filter=피해량 가산,this_attack,medium,재검수 수정
+X08171,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08171,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08172,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08172,2,"음파공격 : AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격; 적 필드 다음 유닛
+X08172,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08172,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08173,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08173,2,장거리공격 : AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP ≥ 1; 상대에게 데미지를 줌,∅,self,no_counterattack,∅,this_attack,high,장거리공격
+X08173,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08173,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08174,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08174,2,"기술간파 : AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군 유닛이 기술 보유,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파
+X08174,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08174,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08175,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08175,2,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08175,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08175,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08176,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08176,2,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X08176,3,소환시 인커리지 상태가 4턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=인커리지,n_turns:4,high,소환 시 인커리지 상태 4턴
+X08176,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.(자신 포함),passive,status=인커리지,∅,self,modify_stats,ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수)),n_turns:4,medium,재검수 수정
+X08178,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08178,2,"화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,AP ≥ 1; 상대 공격이 DP에 막히지 않음,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,화염공격
+X08178,3,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=드로우카드,n_turns:1,high,드로우카드 상태 1턴
+X08178,4,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,status=드로우카드; 아군 덱 카드 ≥ 1; 아군 핸드 빈공간 ≥ 1,∅,own_player,move_card,from=아군 덱 맨 위;to=아군 핸드 빈공간;count=1,instant,medium,드로우카드 상태 해제 효과
+X08178,5,상태가 1턴 부여후 해제됩니다,on_status_end,status=드로우카드,∅,self,remove_status,status=드로우카드,instant,medium,1턴 경과 후 상태 해제
+X08178,6,섀도우스킬 ○○ : 해당 유닛의 능력을 매혹능력로 변경한다,activated,∅,∅,self,replace_skill,skill=매혹능력,n_turns:1,medium,재검수 수정
+X08178,7,매혹능력(방어기술) : 자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,자신 파괴; 아군 핸드 유닛 1 존재,∅,ally_hand_unit_one,transform_card,replacement=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술
+X08179,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08179,2,공격복제 : AP1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP ≥ 1,∅,self,set_attack_power,상대 AP,this_attack,high,공격복제
+X08179,3,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=드로우카드,n_turns:1,high,드로우카드 상태 1턴
+X08179,4,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,status=드로우카드; 아군 덱 카드 ≥ 1; 아군 핸드 빈공간 ≥ 1,∅,own_player,move_card,from=아군 덱 맨 위;to=아군 핸드 빈공간;count=1,instant,medium,드로우카드 상태 해제 효과
+X08179,5,상태가 1턴 부여후 해제됩니다,on_status_end,status=드로우카드,∅,self,remove_status,status=드로우카드,instant,medium,1턴 경과 후 상태 해제
+X08179,6,섀도우스킬 ○○ : 해당 유닛의 능력을 매혹능력로 변경한다,activated,∅,∅,self,replace_skill,skill=매혹능력,n_turns:1,medium,재검수 수정
+X08179,7,매혹능력(방어기술) : 자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,자신 파괴; 아군 핸드 유닛 1 존재,∅,ally_hand_unit_one,transform_card,replacement=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술
+X08180,1,마일리지상점이동,passive,∅,∅,self,none,∅,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
+X08180,2,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시
+X08180,3,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=드로우카드,n_turns:1,high,드로우카드 상태 1턴
+X08180,4,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,status=드로우카드; 아군 덱 카드 ≥ 1; 아군 핸드 빈공간 ≥ 1,∅,own_player,move_card,from=아군 덱 맨 위;to=아군 핸드 빈공간;count=1,instant,medium,드로우카드 상태 해제 효과
+X08180,5,상태가 1턴 부여후 해제됩니다,on_status_end,status=드로우카드,∅,self,remove_status,status=드로우카드,instant,medium,1턴 경과 후 상태 해제
+X08180,6,섀도우스킬 ○○ : 해당 유닛의 능력을 매혹능력로 변경한다,activated,∅,∅,self,replace_skill,skill=매혹능력,n_turns:1,medium,재검수 수정
+X08180,7,매혹능력(방어기술) : 자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,자신 파괴; 아군 핸드 유닛 1 존재,∅,ally_hand_unit_one,transform_card,replacement=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술
+X08181,1,"타임어택 : AP1이상으로 공격시, Turn의 1의 자리수로 상대를 공격한다.",on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=Turn의 1의 자리수,this_attack,medium,재검수 수정
+X08181,2,소환시 드로우카드 상태가 1턴 부여후 해제됩니다,on_summon,∅,∅,self,apply_status,status=드로우카드,n_turns:1,high,∅
+X08181,3,"상태 해제시, 아군 덱 맨 위의 카드 1을 아군 핸드 빈공간 1로 가져온다",on_status_end,아군 덱 1장 이상,∅,own_player,move_card,count=1;from=아군 덱 맨 위;to=아군 핸드 빈공간,instant,high,∅
+X08181,4,해당 유닛의 능력을 매혹능력로 변경한다,activated,∅,∅,self,replace_skill,skill=매혹능력,n_turns:1,high,섀도우스킬 ○○ 비용; 기간정리1210:Q1
+X08181,5,자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛 1이 교체 (소울 제외),on_destroy,∅,∅,ally_hand_unit_one,transform_card,replace_with=파괴시킨 유닛;exclude_soul=true,instant,medium,매혹능력 방어기술
+X08185,1,흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1,∅,self,modify_stats,"hp=+(상대에게 준 HP 데미지의 50%, 올림)",this_attack,medium,재검수 수정
+X08185,2,해당 유닛은 소환시 중급생명회복 상태가 1턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=중급생명회복,n_turns:1,high,∅
+X08185,3,중급생명회복 상태 : HP+2,on_status_start,∅,∅,self,modify_stats,hp=+2,n_turns:1,high,∅
+X08190,1,"연합공격 : AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지.",on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(아군 필드 내 동일 능력 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08190,2,해당 유닛은 소환시 중급생명회복 상태가 1턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=중급생명회복,n_turns:1,high,∅
+X08190,3,중급생명회복 상태 : HP+2,on_status_start,∅,∅,self,modify_stats,hp=+2,n_turns:1,high,∅
+X08191,1,강한공포 : 자신보다 낮거나 같은 레벨을 공격시 AP+2.,on_attack,상대 레벨 ≤ 자신 레벨,∅,self,modify_stats,ap=+2,this_attack,high,∅
+X08191,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08191,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08191,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08192,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,AP ≥ 1; DP에 막히지 않음,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08192,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08192,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08192,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08193,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X08193,2,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X08193,3,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08193,4,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08193,5,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08194,1,"중급중독공격 : AP 1 이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,∅,opponent,apply_status,status=중급중독,n_turns:3,high,∅
+X08194,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08194,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08194,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08195,1,"강철화 : AP 2 이상으로 공격시, 자신의 AP-2, DP+1 HP+1 한다.",on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,∅
+X08195,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08195,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08195,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08196,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X08196,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08196,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08196,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08197,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,∅,ally_hand_unit_one,modify_stats,dp=+1,hand_then_1turn,high,"기간정리1210:핸드유닛스탯(필드 올리기 전까지 유지, 올린 뒤 1턴 후 원복)"
+X08197,2,해당 유닛은 소환시 클라이맥스 상태가 부여됩니다,on_summon,∅,∅,self,apply_status,status=클라이맥스,n_turns:1,medium,매턴 갱신되는 상태
+X08197,3,아군 덱의 십의자리 수만큼 공/체 감소.,on_status_start,∅,∅,self,modify_stats,ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수),n_turns:1,medium,공/체의 구체 스탯 및 갱신 방식 확인 필요
+X08197,4,기선제압 방어기술 추가 부여 (공격기술 유지한 상태로 기선제압 기술 부여),activated,∅,∅,self,grant_skill,skill=기선제압;type=방어기술,n_turns:1,medium,재검수 수정
+X08198,1,"방어시, 자신을 공격한 상대 유닛에게 데스상태 2턴간 부여.",on_defend,∅,∅,opponent,apply_status,status=데스,n_turns:2,high,∅
+X08198,2,자신의 종족과 소속을 아군핸드 유닛1의 종족과 소속으로 영구히 변경.,activated,∅,∅,self,change_affiliation,race=아군핸드 유닛1의 종족;affiliation=아군핸드 유닛1의 소속,permanent,medium,재검수 수정

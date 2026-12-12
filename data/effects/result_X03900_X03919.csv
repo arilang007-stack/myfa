@@ -1,0 +1,33 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03900,1,"적 필드 유닛 전체 코인이 / 2개 이하이면, HP-3",activated,대상별 코인 수≤2,,all_enemies,modify_stats,hp=-3,persistent,high,조건은 각 적군 유닛별 판정
+X03901,1,아이템 수 x2 만큼 다음턴 / 무소울에 더한다.,activated,계산 대상=아군 핸드 아이템+필드 장착 아이템 전체,,own_player,generate_soul,no_soul=+(아이템 수×2);when=next_turn,instant,high,
+X03902,1,코인 개수 합 - 적군 / 코인 개수 합으로 적 1부터 / 공/방/체 단계별 데미지,activated,피해량=아군 코인 합-적군 코인 합,,enemy_field_unit_1,deal_damage,damage=(아군 코인 합-적군 코인 합);order=AP→DP→HP,instant,medium,음수 피해 처리 미확정
+X03903,1,적군 필드에 빈칸이 없으면 / 적군 유닛 모두 파괴,activated,적군 필드 빈칸=0,,all_enemies,destroy,,instant,high,
+X03905,1,"핸드 빈공간 수만큼의 무소 / 울을 가진 ""마법석창조"" 카 / 드를 핸드에 1장 생성.",activated,생성 카드 무소울=아군 핸드 빈 공간 수,,own_player,create_card,card=마법석창조;count=1;destination=아군 핸드,instant,high,
+X03905,2,해당 / 카드 소각시 무소울만큼의 / 소울을 생성한다.,on_discard,소각 대상=마법석창조 카드,,own_player,generate_soul,soul=해당 카드 무소울,instant,high,생성 카드의 소각 시 효과
+X03906,1,적군 AP가 아군 빛속성 / 핸드 카드 수 이하인 / 유닛은 AP=*0,activated,대상별 AP≤아군 핸드 빛속성 카드 수,,all_enemies,set_stats,ap=0,persistent,high,
+X03907,1,적 필드 유닛 1의 HP를 적 / 남은 유소울/2 만큼 깎고,activated,피해량=적군 남은 유소울/2,,enemy_field_unit_1,modify_stats,hp=-(적군 남은 유소울/2),persistent,medium,나눗셈 소수 처리 미기재
+X03907,2,행동불능 시킨다.,activated,아군 남은 소울 수 조건과 연계,,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,아군 남은 소울 수가 대상 선택 수인지 불명확
+X03908,1,적군 최고 레벨 / 유니트 1은 행동불능된다.,activated,적군 유닛 1·2의 HP 합≤10;적군 유닛 1만 존재하면 발동 안 함,,other,apply_status,status=행동불능;target=적군 최고 레벨 유닛 1,n_turns:1,medium,최고 레벨 선택을 기존 target enum으로 표현 불가
+X03909,1,적군 필드 유닛 1에게 초콜 / 릿을 장착한다.,activated,적군 필드 유닛 1이 아이템 미장착,,enemy_field_unit_1,equip_rule,item=초콜릿,instant,high,부가설명으로 미장착 조건 확인
+X03910,1,아군 핸드 최고렙 유닛소멸,activated,아군 핸드 유닛 중 최고 레벨 1,,ally_hand_unit_one,destroy,,instant,medium,최고 레벨 동률 처리 미확정
+X03910,2,소멸된 아군 유닛의 이름수 / 만큼 아군 전체 AP 증가.,activated,증가량=소멸된 유닛 이름 글자 수,,all_allies,modify_stats,ap=+(소멸된 유닛 이름수),persistent,high,
+X03911,1,아군 유닛 중 가장 높은 AP / 가 아군 전체의 AP가 된다.,activated,기준값=아군 필드 유닛 중 최고 AP,,all_allies,set_stats,ap=아군 필드 최고 AP,persistent,high,
+X03911,2,아군 유닛 중 가장 낮은 HP / 가 아군 전체의 HP가 된다.,activated,기준값=아군 필드 유닛 중 최저 HP,,all_allies,set_stats,hp=아군 필드 최저 HP,persistent,high,
+X03912,1,적군 유닛 중 공방체에 기 / 호가 붙어 있으면 행동불능,activated,공격력·방어력·체력 중 하나 이상에 기호가 붙은 적군 유닛,,all_enemies,apply_status,status=행동불능,n_turns:1,medium,
+X03916,1,아군 유닛 1의 AP+3,activated,,,ally_field_unit_1,modify_stats,ap=+3,persistent,high,
+X03916,2,적군 유닛 1의 AP-3,activated,,,enemy_field_unit_1,modify_stats,ap=-3,persistent,high,
+X03917,1,유닛 1을 파괴.,activated,적군 유닛 이름 글자 수=아군 핸드 남은 암흑 카드 수,,enemy_field_unit_1,destroy,,instant,medium,조건 만족 대상은 앞쪽 우선
+X03918,1,아군 핸드 유닛 1 파괴시킨,activated,아군 핸드 유닛 1,,ally_hand_unit_one,destroy,,instant,high,
+X03918,2,"파괴된 유닛의 레벨만큼 / 암흑,불속성은 코인 증가.",activated,대상 속성=암흑 또는 불;증가량=파괴된 유닛 레벨,,all_allies,modify_coin,coin=+(파괴된 유닛 레벨),instant,medium,해당 속성 아군 유닛에 한정되는지 원문상 해석 필요
+X03918,3,"빛,금속속성은 코인감소.",activated,대상 속성=빛 또는 금속;감소량=파괴된 유닛 레벨,,all_allies,modify_coin,coin=-(파괴된 유닛 레벨),instant,medium,해당 속성 아군 유닛에 한정되는지 원문상 해석 필요
+X03919,1,소각장 카드 3장 소각당 / 아군 유닛만큼의 적군 유 / 닛 1:1로 행동불능시킨다.,activated,소각장 카드 3장당 대상 1;최대 대상 수=아군 유닛 수;행동 가능 적군 유닛만,,all_enemies,apply_status,status=행동불능;count=소각장 소각 수/3,n_turns:1,medium,실제 소각 실행이 포함되는지 미확정
+X03904,1,적군 백필드 맨 뒤 지형,activated,대상=적군 백필드 맨 뒤 지형,,enemy_backfield_terrain,move_card,destination=아군 백필드 맨 앞 지형,instant,medium,양쪽 지형 교체의 적군 지형 이동 단계
+X03904,2,아군 백필드 맨 앞 지형을 / 서로 교체한다.,activated,대상=아군 백필드 맨 앞 지형,,ally_backfield_terrain,move_card,destination=적군 백필드 맨 뒤 지형,instant,medium,양쪽 지형 교체의 아군 지형 이동 단계
+X03913,1,"유닛 1,",activated,아군 필드 유닛 1,,ally_field_unit_1,grant_skill,skill=공격복제기술,permanent,high,
+X03913,2,2에게 / 공격복제기술을 부여한다.,activated,아군 필드 유닛 2,,ally_field_unit_2,grant_skill,skill=공격복제기술,permanent,high,
+X03914,1,"아군과 적군 유닛 1, 2의 / 코인의 개수를",activated,아군 유닛 1과 적군 유닛 1,,ally_field_unit_1,swap_stats,coin=아군 유닛 1↔적군 유닛 1,instant,medium,두 진영의 대응 번호 유닛끼리 코인 수 교체로 해석
+X03914,2,서로 교체.,activated,아군 유닛 2와 적군 유닛 2,,ally_field_unit_2,swap_stats,coin=아군 유닛 2↔적군 유닛 2,instant,medium,두 진영의 대응 번호 유닛끼리 코인 수 교체로 해석
+X03915,1,"아군 1,",activated,증가량=상대 필드 카드 수,,ally_field_unit_1,modify_stats,ap=+(상대 필드 카드 수),persistent,high,
+X03915,2,2는 상대 필드 카드 / 수만큼 AP 증가.,activated,증가량=상대 필드 카드 수,,ally_field_unit_2,modify_stats,ap=+(상대 필드 카드 수),persistent,high,
+# 허용 값 추가 후보: 최고 레벨 유닛 선택 대상 / 조건에 맞는 최고 레벨 유닛 1개체를 선택 / X03908

@@ -1,0 +1,50 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06421,1,"아군 핸드/필드에 페어리 종족인 / 유닛이 가장 많으면, 적 핸드 카 / 드 1을 NCS소울",activated,아군 핸드/필드 페어리 종족 유닛 수가 가장 많음(전체의 절반 초과),,enemy_hand_unit_one,transform_card,to=NCS소울 요정의날개;target=적 핸드 카드1,instant,high,
+X06421,2," ""요정의날개""로 / 교체한 후 교체 전 카드의 이름수 / 만큼 적 필드 유닛 1,2의 AP/HP / 를 각각",activated,아군 핸드/필드 페어리 종족 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,modify_stats,"ap=-교체 전 적 핸드 카드 이름 글자 수;hp=동일 감소;targets=적 필드 유닛1,2",n_turns:1,high,
+X06421,3," 감소시키고 감소 수치가 / 3이하면 아군 슬롯 2에 ""사랑의 / 씨앗"" 인첸트를 추가로 장착한다.",activated,감소 수치≤3,,slot_enchant,equip_rule,item=사랑의씨앗;slot=아군 슬롯2,while_on_field,medium,인챈트 장착 대상은 아군 슬롯2
+X06422,1,아군 핸드/필드에 솔져 소속 유닛 / 이 가장 많을때 적 필드 유닛 수 / 가 홀수면,activated,아군 핸드/필드 솔져 소속 유닛 수가 가장 많음(전체의 절반 초과); 적 필드 유닛 수 홀수,,enemy_field_unit_2,destroy,card=적 필드 유닛2,instant,high,
+X06422,2," 적필드 2번 유닛 파괴, / 적필드 유닛 수가 짝수면 적 필드 / 1번 유닛을 파괴하고",activated,아군 핸드/필드 솔져 소속 유닛 수가 가장 많음(전체의 절반 초과); 적 필드 유닛 수 짝수,,enemy_field_unit_1,destroy,card=적 필드 유닛1,instant,high,
+X06422,3, 파괴 유닛의 / 이름수 절반(올림)만큼 아군 필드 / 소속 유닛의 AP/HP를 증가시킨다,activated,적 필드 유닛 파괴 성공,,all_allies,modify_stats,ap=+ceil(파괴한 유닛 이름 글자 수/2);hp=동일 증가;filter=아군 필드 소속 유닛,n_turns:1,medium,아군 필드 소속 전체 대상
+X06423,1,아군 필드 헬시리온 소속 유닛 수 / 이하인 레벨의 아군/적군 필드 마 / 법,activated,,,ally_hand_all,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 아군 필드 마법;destination=아군 핸드 빈공간,instant,medium,아군 필드 마법 대상 선택 순서 미상
+X06423,2," 전체를 각각 아군/적군의 핸드 / 빈공간으로 이동시킨 후, / 이동한 마법 수만큼인",activated,,,enemy_hand_unit_one,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 적 필드 마법;destination=적 핸드 빈공간,instant,medium,적 필드 마법 대상 선택 순서 미상
+X06423,3, 아군 필드 / 헬시리온 소속 유닛 공격 코인을 / +9C1로 영구히 교체한다.,activated,,,all_allies,modify_coin,attack_coin=+9C1;count=이동한 마법 수;filter=아군 필드 헬시리온 소속 유닛,permanent,high,
+X06424,1,"아군 핸드필드에 빛바람용병단 소 / 속 유닛이 가장 많으면, 적 필드 / 최저레벨 유닛 1의 이름 수 절반 / (올림)만큼 적 필드 유닛 1,2,3의 / AP/HP를 나눈다.(올림)",activated,아군 핸드/필드 빛바람용병단 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,set_stats,"ap=ceil(현재 AP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));hp=ceil(현재 HP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));targets=적 필드 유닛1,2,3",n_turns:1,low,나눗셈 분모 및 대상별 적용은 원문 표현상 불명확
+X06425,1,아군 핸드 슬롯 1에 위치한 카드 / 를 적 필드 또는 핸드 마법 1과 / 동일하게 1레벨 감소한 NCS소울,activated,아군 핸드 슬롯1 카드 존재,,ally_hand_all,transform_card,card=아군 핸드 슬롯1;to=적 필드 마법1 또는 적 핸드 마법1과 동일한 카드;level=-1;soul=NCS,instant,medium,"적 필드 마법 우선, 없으면 적 핸드 마법 검사"
+X06425,2," / 로 교체하고, 아군 핸드 슬롯 1에 / 카드가 없으면 적 필드 카드 1을 / 적 핸드 빈공간으로 이동시킨다.",activated,아군 핸드 슬롯1 카드 없음; 적 핸드 빈공간 존재,,enemy_field_unit_1,move_card,card=적 필드 카드1;destination=적 핸드 빈공간,instant,high,
+X06426,1,아군 핸드 LP=1 이하인 불속성 지 / 형 1을 아군 백필드 맨 뒤로 이동 /,activated,,,own_player,move_card,card=아군 핸드 LP≤1 불속성 지형1;destination=아군 백필드 맨 뒤,instant,high,지형 이동 실패 여부와 무관하게 피해 발생
+X06426,2, 시키고 적 필드 맨 뒤 유닛1에게 / 아군 백필드지형 수만큼 방체 단 / 계별 데미지.,activated,,,last_enemy_field_unit,deal_damage,damage=아군 백필드 지형 수;method=방체 단계별,instant,high,
+X06427,1,적 핸드 마법 또는 인첸트를 최대 / 2)까지 소각한,activated,,,enemy_hand_unit_one,destroy,count=최대2;target=적 핸드 마법 또는 인챈트,instant,medium,대상 카드 선택 기준 미상
+X06427,2, 후 소각한 카드 수 / 만큼 아군 필드 마법을,activated,,,own_player,destroy,count=앞에서 소각한 적 카드 수;target=아군 필드 자신 제외 마법,instant,high,
+X06427,3," 파괴하고, / 아군 다음턴 생성 무소울을 감소 / 시킨다.",activated,,,own_player,generate_soul,neutral_soul=-앞에서 소각한 적 카드 수;timing=다음 턴 생성량,instant,medium,감소 수치는 소각한 카드 수로 임시 해석
+X06428,1,아군 핸드 / 필드 유닛 수만큼인 / 적 필드 유닛 중 맨 뒤를 제외한 / 적 필드 유닛에게 각각,activated,,,all_enemies,deal_damage,hp=2;target=적 필드 맨 뒤 유닛 제외 전체,instant,high,
+X06428,2," HP 2 데미 / 지를 준 후, 데미지 수치 합만큼 / 적 맨 뒤 유닛 1에게 HP 데미지.",activated,,,last_enemy_field_unit,deal_damage,hp=앞선 대상에게 준 HP 피해 수치 합,instant,high,
+X06429,1,아군 소각장의 3레벨이하 금속 속 / 성 아이템 1을 아군 필드 아이템 /,activated,,,ally_field_unit_1,equip_rule,item=아군 소각장 금속속성 3레벨 이하 아이템1;target=아군 필드 아이템 미장착 유닛1,while_equipped,medium,소각장 아이템 선택 기준 미상
+X06429,2," 미장착 유닛 1에게 장착후, 적 필 / 드 마법 1을 적 필드 맨뒤로 이동.",activated,,,enemy_field_unit_1,move_card,card=적 필드 마법1;destination=적 필드 맨 뒤,instant,high,
+X06430,1,적 필드 유닛 1을 행동불능시키고 / 행동불능된 유닛의 이름,activated,,,enemy_field_unit_1,apply_status,status=행동불능;target=적 필드 유닛1,n_turns:1,high,
+X06430,2, 수만큼 / 적 필드 맨 뒤 유닛 1의 AP/HP를 / 감소시킨다.,activated,,,last_enemy_field_unit,modify_stats,ap=-행동불능된 유닛 이름 글자 수;hp=동일 감소,n_turns:1,high,적 필드 유닛이 1장뿐이면 동일 유닛에 행동불능과 능력치 감소 적용
+X06431,1,"적 필드 마법 수+1만큼의 적 필드 / 유닛을 행동불능시키고, 행동불능 / 된 유닛 수만큼의",activated,,,all_enemies,apply_status,status=행동불능;count=적 필드 마법 수+1,n_turns:1,medium,적 필드 마법이 없으면 적 필드 유닛1만 행동불능
+X06431,2, 아군 필드 유닛 / 의 AP/HP를 각각 영구히 1 증가. / (적 필드에 마법이 없어도 발동),activated,,,all_allies,modify_stats,ap=+행동불능된 적 유닛 수;hp=동일 증가;count=동일 수의 아군 필드 유닛,permanent,high,
+X06432,1,"아군 필드 ""콥스컨스트럭"" 1을 행 / 동불능시키거나 아군",activated,아군 필드에 콥스컨스트럭 마법 존재,,ally_field_unit_1,apply_status,status=행동불능;target=아군 필드 콥스컨스트럭1,n_turns:1,high,
+X06432,2," 핸드 ""콥스 / 컨스트럭"" 1을 ""저주신상"" 아이템",activated,아군 핸드에 콥스컨스트럭 마법 존재,,ally_hand_all,transform_card,card=아군 핸드 콥스컨스트럭1;to=저주신상 아이템,instant,high,
+X06432,3, / 으로 교체한 후 아군 필드 맨 뒤 / 에 고갈상태가,activated,아군 필드 또는 핸드에 콥스컨스트럭 마법 존재; 아군 필드 빈공간 존재,,last_ally_field_unit,create_card,"card=좀비;count=최대2, 아군 필드 빈공간 수;position=last;action_state=active",instant,high,
+X06432,4," 2턴 부여된 ""좀비"" / 유닛을 최대2 행동가능으로 소환.",activated,좀비 소환,,last_ally_field_unit,apply_status,status=고갈,n_turns:2,high,
+X06433,1,아군 핸드/필드에 고블린 종족 유 / 닛이 가장 많으면 아군 필드 다음 / 위치에 아군 소각장,activated,아군 핸드/필드 고블린 종족 유닛 수가 가장 많음(전체의 절반 초과),,next_ally_field_unit,move_card,card=아군 소각장 맨 위 고블린 유닛1;destination=아군 필드 다음 위치,instant,high,
+X06433,2, 맨 위 고블린 / 종족 유닛1을 이동시킨 후 적필드 / 아이템 장착 유닛1을 소멸시킨다. /,activated,아군 핸드/필드 고블린 종족 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,destroy,target=적 필드 아이템 장착 유닛1,instant,medium,아이템 장착 적 유닛 선택 기준 미상
+X06433,3, ※ 발동시 이동유닛이 4레벨 이상 / 고블린 종족 유닛이면 스피시즈 / 상태를 2턴간 부여한다.,activated,이동한 고블린 유닛 레벨≥4,,next_ally_field_unit,apply_status,status=스피시즈;target=이동한 고블린 유닛,n_turns:2,high,
+X06434,1,"아군 필드 일루전 종족 유닛1,2와 / 동일한 유닛을 자폭공격기술을",activated,,,next_ally_field_unit,create_card,"card=아군 필드 일루전 종족 유닛1,2 복사본;skill=자폭공격;count=존재하는 일루전 유닛 수;position=next",instant,high,일루전 유닛이 1장만 있으면 1장만 복사; 필드 빈공간 부족 시 생성 안 함
+X06434,2, 영 / 구 부여하여 아군 필드 다음 위치 / 에 복사 소환한다.,activated,,,next_ally_field_unit,grant_skill,skill=자폭공격;targets=생성된 복사 유닛,permanent,high,
+X06435,1,"아군 필드 위치한 버그 종족 유닛 / 1,2,3의 AP/DP/HP+1 후 증가수 / 치",activated,,,ally_field_unit_1,modify_stats,"ap=+1;dp=+1;hp=+1;targets=아군 필드 버그 종족 유닛1,2,3",n_turns:1,high,기호가 있어도 유닛당 총 3 증가 적용
+X06435,2, 합만큼 적 필드 맨 뒤 유닛1부 / 터 방체 단계별 데미지를 준다. / ※ 발동시 대상에,activated,아군 필드 로드 소속 버그 종족 유닛 존재,,last_enemy_field_unit,deal_damage,damage=능력치 증가 수치 합;method=HP 단계별;target_start=적 필드 맨 뒤 유닛1부터,instant,high,
+X06435,3, 로드 소속인 버 / 그 종족 유닛이 존재하면 데미지 / 형태를 HP 단계별 데미지로 변경.,activated,아군 필드 로드 소속 버그 종족 유닛 없음,,last_enemy_field_unit,deal_damage,damage=능력치 증가 수치 합;method=방체 단계별;target_start=적 필드 맨 뒤 유닛1부터,instant,high,
+X06436,1,"아군 필드 맨 뒤 길단 소속 유닛1 / 의 AP코인수만큼 적 필드 유닛1 / ,2에게",activated,,,enemy_field_unit_1,deal_damage,"hp=아군 필드 맨 뒤 길단 소속 유닛 AP 코인 수;targets=적 필드 유닛1,2",instant,high,
+X06436,2," HP데미지를 주고, 적 필드 / 유닛 1,2 중 파괴되지 않은 유닛 / 이 있으면 적 핸드",activated,"적 필드 유닛1,2 중 파괴되지 않은 유닛 존재",,enemy_hand_unit_one,apply_status,status=중급망각;target=적 핸드 유닛1,n_turns:2,high,"중급망각: 일반공격기술 부여, -코인 1 증가, 나머지 코인 1 감소"
+X06436,3, 유닛 1에게 망 / 각상태를 2턴간 부여하여 적 필드 / 맨뒤에 행동불능으로 이동시킨다.,activated,"적 필드 유닛1,2 중 파괴되지 않은 유닛 존재",,enemy_hand_unit_one,move_card,card=중급망각 부여된 적 핸드 유닛1;destination=적 필드 맨 뒤;action_state=disabled,instant,high,
+X06437,1,"아군 핸드/필드에 샌드소속유닛이 / 가장 많으면 아군 핸드 슬롯1,2를 / 1레벨 공방턴인 ""모래지옥""마법 /",activated,아군 핸드/필드 샌드 소속 유닛 수가 가장 많음(전체의 절반 초과),,ally_hand_all,transform_card,"cards=아군 핸드 슬롯1,2;to=모래지옥;level=1;turn=공격/방어",instant,high,
+X06437,2, 으로 교체하고 아군 적군 백필드 / 지형수 합+5만큼 적 필드 유닛1부 / 터 공방체 단계별 데미지(최대20),activated,아군 핸드/필드 샌드 소속 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,deal_damage,"damage=min(20,아군+적군 백필드 지형 수+5);method=방공체 단계별;target_start=적 필드 유닛1부터",instant,medium,원문 방공체 단계별 표기 유지
+X06438,1,"아군 필드/핸드에 평화선언 이름 / 이 포함된 카드 존재시 (필드부터 / 체크, 발동마법 제외) 적 필드 유 / 닛 1,2,3의 AP/HP",activated,아군 필드/핸드에 평화선언 이름 포함 카드 존재(필드 우선; 발동 마법 제외),,enemy_field_unit_1,modify_stats,"ap=-3;hp=-3;targets=적 필드 유닛1,2,3",n_turns:1,high,
+X06438,2," 각각 3 감소. / ※ 발동시 아군 필드에 ""거짓평화 / 선언""이 아닌 평화선언 이름 카드 / 존재시 감소 수치를 7로 변경한다.",activated,아군 필드에 거짓평화선언 아닌 평화선언 이름 카드 존재,,enemy_field_unit_1,modify_stats,"ap=-7;hp=-7;targets=적 필드 유닛1,2,3;replace_previous_value=true",n_turns:1,high,감소 수치를 7로 변경
+X06439,1,"방어턴만 발동. 아군 핸드, 필드, / 소각장에 위치한 ""심마의관"" 수 / x 1.5(올림)",activated,현재 방어턴,,all_enemies,apply_status,status=데스;condition=유닛 레벨≤ceil(아군 핸드/필드/소각장 심마의관 수×1.5),n_turns:1,high,핸드 유닛에 장착된 아이템 수도 집계
+X06439,2, 이하인 레벨의 적 / 필드 유닛에게 데스 상태 1턴 부 / 여 후 적 핸드 빈공간으로 이동.,activated,현재 방어턴; 적 핸드 빈공간 존재,,enemy_hand_unit_one,move_card,card=데스 부여된 적 필드 유닛;destination=적 핸드 빈공간,instant,high,
+X06440,1,"아군 필드 다음위치 마법1(자신제 / 외) 레벨만큼인 아군유닛에 ""볼케 / 닉코어""를 장착하고 적 필드",activated,,,next_ally_field_unit,equip_rule,item=볼케닉코어;count=아군 필드 다음 위치 마법1(자신 제외)의 레벨;target=아군 유닛,while_equipped,medium,대상 아군 유닛 선택 순서 미상
+X06440,2," 유닛 / 1,2에게 아군 핸드/필드 ""볼케닉 / 코어"" 수만큼 방체 단계별 데미지. / ※ 발동시",activated,,,enemy_field_unit_1,deal_damage,"damage=아군 핸드/필드 볼케닉코어 수;method=방체 단계별;targets=적 필드 유닛1,2",instant,high,핸드 유닛에 장착된 아이템 수도 집계
+X06440,3," 아군 핸드의 ""볼케닉코 / 어"" 수가 1이상이거나, 소각장 수 / 가 2이상이면 데미지 대상 1 증가",activated,아군 핸드 볼케닉코어 수≥1 또는 아군 소각장 볼케닉코어 수≥2,,enemy_field_unit_1,deal_damage,damage=아군 핸드/필드 볼케닉코어 수;method=방체 단계별;target_count=기본+1,instant,high,데미지 대상 수 +1

@@ -1,0 +1,42 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00004,OK,c1→r1; c2→r2; c3→r3,,
+X00103,FIX,c1→r1; c2→r2,TRIGGER;DURATION;COND,"소울 생성은 지형이 필드에 있는 동안 계속(소환시 1회 아님), 소환 비용 표기"
+X02743,OK,c1→r1; c2→r2,,
+X02744,OK,c1→r1; c2→r2,,
+X02745,OK,c1→r1; c2→r2,,
+X02746,OK,c1→r1; c2→r2,,
+X02747,OK,c1→r1; c2→r2,,
+X02748,OK,c1→r1; c2→r2,,
+X02749,OK,c1→r1; c2→r2,,
+X02750,OK,c1→r1; c2→r2,,
+X02751,OK,c1→r1; c2→r2,,
+X02752,OK,c1→r1; c2→r2,,
+X02753,OK,c1→r1; c2→r2,,
+X02754,OK,c1→r1; c2→r2,,
+X02755,OK,c1→r1; c2→r2,,
+X02756,OK,c1→r1; c2→r2,,
+X02757,OK,c1→r1; c2→r2,,
+X02758,OK,c1→r1; c2→r2,,
+X02759,FIX,c1→r1; c2→r2,OTHER,메모 칸에 섞인 쓰레기 문구 제거
+X02766,OK,c1→r1; c2→r2,,
+X02788,FIX,c1→r1; c2→r2; c3→r3; c4→r4,VALUE;COND,"체력-코인은 hp_coin, 대상 조건 표기"
+X02793,FIX,c1→r1; c2→r2,TRIGGER;COND,소울 코스트마다 발동
+X02794,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TRIGGER;COND,"소울 코스트마다 발동, 원문 조각 정리"
+X02811,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02812,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02813,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02814,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02815,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02816,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02817,FIX,c1→r1; c2→r2; c3→r3,TARGET,대상은 other 대신 all_allies+조건으로 표기
+X02825,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6,VALUE;SPLIT;COND,"공격-코인=ap_coin, 체력-코인=hp_coin, 코인수치 1일 때 추가 감소 분리"
+X02830,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X02831,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;COND,other 대신 구체 대상
+X02833,OK,c1→r1; c2→r2; c3→r3,,
+X02834,OK,c1→r1; c2→r2; c3→r3,,
+X02835,OK,c1→r1; c2→r2; c3→r3,,
+X02836,OK,c1→r1; c2→r2; c3→r3,,
+X02837,OK,c1→r1; c2→r2; c3→r3,,
+X02838,OK,c1→r1; c2→r2; c3→r3,,
+X02839,OK,c1→r1; c2→r2; c3→r3,,
+X02840,OK,c1→r1; c2→r2; c3→r3; c4→r4,,

@@ -1,0 +1,122 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09149,1,"자신 파괴시, 적 핸드 카드 1 초콜릿으로 교체",on_destroy,자신 파괴시,,enemy_hand_card_one,transform_card,초콜릿,instant,medium,적 핸드 카드 1장 교체
+X09149,2,필드 소환시 고백준비 상태가 1턴 부여후 해제됩니다,on_summon,,,self,apply_status,고백준비,n_turns:1,medium,소환 시 부여 후 해제
+X09149,3,"상태 해제시 아군필드 빈공간에 ""수줍은고백,○○,공방턴"" 마법카드를 소환합니다",on_status_end,고백준비 상태 해제시,,ally_empty_slot,create_card,"수줍은고백,○○,공방턴 마법카드",instant,medium,카드명 일부가 ○○로 표기됨
+X09150,1,"AP 1 이상 공격시, 적 필드 다음 유닛 1의 AP/DP를 2 감소시킨다",on_attack,,,next_enemy_field_unit,modify_stats,AP-2;DP-2,this_attack,high,
+X09151,1,"AP 1 이상 공격시, 자신의 AP와 HP를 바꾼다",on_attack,,,self,swap_stats,AP↔HP,this_attack,high,
+X09152,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다",on_attack,,,opponent,replace_skill,일반공격기술,this_attack,high,
+X09160,1,"공격시, 상대의 레벨 수치가 자신 레벨 수치 이하이면 추가 2 데미지를 준다",on_attack,상대의 레벨 수치가 자신 레벨 수치 이하,,opponent,add_bonus_damage,+2,this_attack,medium,조건부 추가 피해
+X09161,1,"AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다",on_attack,상대의 DP가 1이상,,self,modify_stats,AP+2;HP+1,this_attack,medium,조건부 복합 수치 변화
+X09162,1,"AP 1 이상 공격시, 자신과 상대의 AP의 홀짝이 동일하면 상대의 AP를 0으로 변경시킨다",on_attack,자신과 상대의 AP의 홀짝이 동일,,opponent,set_stats,AP=0,this_attack,medium,조건부
+X09162,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09163,1,"AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다",on_attack,자신의 AP가 상대 DP보다 높으면,,opponent,modify_stats,DP-1;HP-1,this_attack,medium,조건부 복합
+X09163,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09164,1,"AP 1 이상 공격시, 상대의 AP와 HP 수치가 바뀐다",on_attack,,,opponent,swap_stats,AP↔HP,this_attack,high,
+X09164,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09165,1,"AP 1 이상 공격시, 상대의 HP를 1로 변경시킨다",on_attack,,,opponent,set_stats,HP=1,this_attack,high,
+X09165,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09166,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다",on_attack,,,opponent,replace_skill,일반공격기술,this_attack,high,
+X09166,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09167,1,"AP 1 이상 공격시, 상대의 DP를 0으로 변경시킨다",on_attack,,,opponent,set_stats,DP=0,this_attack,high,
+X09167,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09168,1,"AP 1 이상 공격시, 상대 HP에 1 데미지 이상을 주면 반격받지 않는다",on_attack,상대 HP에 1 데미지 이상을 줌,,opponent,no_counterattack,반격 없음,this_attack,medium,조건부
+X09168,2,"자신 파괴시, 아군 필드 다음 위치 유닛1에게 중급강화 상태를 2턴간 부여",on_destroy,자신 파괴시,,next_ally_field_unit,apply_status,중급강화,n_turns:2,medium,다음 위치
+X09179,1,AP 1 이상으로 공격시 상대의 AP-2,on_attack,,,opponent,modify_stats,AP-2,this_attack,high,
+X09179,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09180,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,,,self,modify_stats,HP+상대에게 준 HP 데미지의 50%(올림),this_attack,medium,흡혈 산식
+X09180,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09181,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,,,opponent,replace_skill,일반기술,this_attack,high,
+X09181,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09182,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0",on_attack,상대에게 데미지를 주지 못한 경우,,opponent,set_stats,AP=0,this_attack,medium,조건부
+X09182,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09183,1,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,,,opponent,swap_stats,AP↔HP,this_attack,high,
+X09183,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09184,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,,opponent,set_stats,AP=0;DP=0,this_attack,medium,조건부
+X09184,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군이 아군보다 이하 레벨,,self,reduce_damage_taken,1,instant,medium,조건부 피해 감소
+X09185,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,,,opponent,modify_stats,AP-1;DP-1,this_attack,high,
+X09185,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09186,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,,,self,modify_stats,HP+상대에게 준 HP 데미지의 50%(올림),this_attack,medium,흡혈 산식
+X09186,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09187,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,,,opponent,replace_skill,일반기술,this_attack,high,
+X09187,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09188,1,AP 1 이상으로 공격시 상대의 HP=1,on_attack,,,opponent,set_stats,HP=1,this_attack,high,
+X09188,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09189,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0",on_attack,상대에게 데미지를 주지 못한 경우,,opponent,set_stats,AP=0,this_attack,medium,조건부
+X09189,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09190,1,AP 1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다,on_attack,상대에게 데미지를 줌,,opponent,no_counterattack,반격 없음,this_attack,medium,조건부
+X09190,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09191,1,"AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴",on_attack,적 유니트 코인이 모두 앞 면,,opponent,destroy,상대 유닛 파괴,this_attack,medium,조건부 코인 판정
+X09191,2,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,자신 파괴시; 상대가 상태보유 유닛,,opponent,destroy,상대 유닛 파괴,instant,medium,조건부
+X09193,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,HP 직접 공격,this_attack,high,
+X09193,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09193,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09193,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09194,1,AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,,,opponent,pierce_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,복합 산식
+X09194,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09194,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09194,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09195,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,HP+1,this_attack,high,
+X09195,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09195,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09195,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09196,1,"적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴시,,next_enemy_field_unit,modify_stats,AP-1;DP-1;HP-1,instant,medium,행동가능 다음 유닛
+X09196,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09196,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09196,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09197,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,,,opponent,set_stats,AP=0;DP+1,this_attack,high,
+X09197,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09197,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09197,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09198,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다,on_attack,,,ally_hand_unit_one,modify_stats,DP+1,this_attack,high,
+X09198,2,"해당 유닛은 필드 소환시 열사상태가 1턴간, 휴식상태가 2턴간 부여됩니다",on_summon,,,self,apply_status,열사상태 1턴; 휴식상태 2턴,n_turns:2,medium,복수 상태; 기간별 분리 불가
+X09198,3,소울코스트시 자신의 유소울 1개를 유지비로 교체,on_soul_cost,열사상태 보유,,self,modify_upkeep,유소울 1개를 유지비로 교체,instant,medium,열사 상태 효과
+X09198,4,HP+2,passive,휴식상태 보유,,self,modify_stats,HP+2,n_turns:2,medium,휴식상태 효과
+X09238,1,"AP 1 이상으로 공격시, 적 다음 유닛 HP-1",on_attack,,,next_enemy_field_unit,modify_stats,HP-1,this_attack,high,
+X09239,1,"AP 1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,,,opponent,modify_stats,AP-2;DP-2,this_attack,high,
+X09239,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09240,1,"AP 1 이상 공격시, 상대는 DP-1, HP-1이 된다",on_attack,,,opponent,modify_stats,DP-1;HP-1,this_attack,high,
+X09240,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09241,1,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,,,next_enemy_field_unit,modify_stats,AP-2;DP-2,this_attack,high,
+X09241,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09242,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,,,opponent,set_stats,AP=0;DP+1,this_attack,high,
+X09242,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09243,1,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,,,opponent,add_bonus_damage,자신과 상대의 코인 수 차이,this_attack,medium,산식
+X09243,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09244,1,"AP 1 이상으로 공격시, 상대 유닛이 DP1 이상이면, AP+2/HP+1",on_attack,상대 유닛이 DP1 이상,,self,modify_stats,AP+2;HP+1,this_attack,medium,조건부 복합
+X09244,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09245,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,,opponent,set_stats,AP=0;DP=0,this_attack,medium,조건부
+X09245,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,사용가능한 무소울 1,instant,medium,1차강화능력
+X09248,1,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,,,opponent,add_bonus_damage,동일한 능력의 아군 유닛 수만큼,this_attack,medium,복합 산식
+X09248,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09249,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,DP에 막히지 않을 때,,opponent,modify_stats,DP-1;HP-1,this_attack,medium,조건부
+X09249,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09250,1,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,,,next_enemy_field_unit,modify_stats,AP-2;DP-2,this_attack,high,
+X09250,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09251,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,HP+1,this_attack,high,
+X09251,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09252,1,AP 1 이상으로 공격시 상대의 DP도 깎는다,on_attack,,,opponent,pierce_dp,DP에도 피해,this_attack,high,
+X09252,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09253,1,"AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,자신의 AP와 적 AP의 홀짝이 같음,,opponent,set_stats,AP=0,this_attack,medium,조건부
+X09253,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09254,1,AP 1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,상대 AP가 5 이상,,opponent,set_stats,AP=0;DP=0,this_attack,medium,조건부
+X09254,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,,next_ally_field_unit,modify_stats,AP+1;DP+1;HP+1,instant,medium,복합 수치 변화
+X09271,1,"AP 1 이상 공격시, 자신과 동일한 속성소울 1을 다음턴에 추가로 생성한다",on_attack,,,own_player,generate_soul,자신과 동일한 속성소울 1,n_turns:1,medium,다음턴 생성
+X09271,2,자신 방어시 다음턴 아군 모든 유속성 소울값 1증가,on_defend,자신 방어시,,own_player,modify_stats,아군 모든 유속성 소울값+1,n_turns:1,medium,소울값 효과는 operation 표현 한계
+X09272,1,"AP 1 이상 공격시, 상대의 특수기술을 일반공격기술로 변경한다",on_attack,,,opponent,replace_skill,일반공격기술,this_attack,high,
+X09272,2,자신 파괴시 아군 핸드 첫번째 카드가 지형카드이면 소원의달 카드로 교체,on_destroy,자신 파괴시; 아군 핸드 첫번째 카드가 지형카드,,ally_hand_card_one,transform_card,소원의달,instant,medium,조건부 교체
+X09284,1,"AP 1 이상 공격시, 상대에게 준 HP 데미지의 절반(올림)만큼 자신의 HP를 증가시킨다",on_attack,,,self,modify_stats,HP+상대에게 준 HP 데미지의 절반(올림),this_attack,medium,흡혈 산식
+X09285,1,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고, 상대의 감소한 HP를 상대의 AP에 더한다",on_attack,,,opponent,set_stats,HP=1;AP+감소한 HP,this_attack,medium,복합 수치 변경
+X09286,1,"AP 2 이상 공격시, 자신의 AP를 2 감소시키고, DP/HP는 1 증가시킨다",on_attack,AP 2 이상,,self,modify_stats,AP-2;DP+1;HP+1,this_attack,medium,복합 수치 변화
+X09287,1,"AP 1 이상 공격시, 상대의 DP를 0으로 변경시킨다",on_attack,,,opponent,set_stats,DP=0,this_attack,high,
+X09288,1,"AP 1 이상 공격시, 상대에게 방체 단계별 데미지를 준다",on_attack,,,opponent,deal_damage,방체 단계별 데미지,this_attack,medium,세부 산식 불명
+X09290,1,"AP 1 이상 공격시, 자신의 AP에 상대 킬 수를 더해서 공격한다",on_attack,,,opponent,add_bonus_damage,상대 킬 수만큼 AP에 더해 공격,this_attack,medium,킬 수 산식
+X09290,2,"방어시, 공격 유닛의 킬수만큼 데미지를 덜 받는다",on_defend,방어시,,self,reduce_damage_taken,공격 유닛의 킬 수,instant,medium,킬 수 산식
+X09293,1,AP 1 이상으로 공격시 상대의 AP-2,on_attack,,,opponent,modify_stats,AP-2,this_attack,high,
+X09294,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,,,opponent,modify_stats,AP-1;DP-1,this_attack,high,
+X09294,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_hand_card_one,transform_card,아군 소각장 스페셜 등급 마법 1 삭제; 핸드 슬롯 1 카드가 공체+1된 자신으로 교체,instant,medium,복합 효과; 공체 증가 지속은 영구
+X09295,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,DP에 막히지 않을 때,,opponent,modify_stats,DP-1;HP-1,this_attack,medium,조건부
+X09295,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_hand_card_one,transform_card,아군 소각장 스페셜 등급 마법 1 삭제; 핸드 슬롯 1 카드가 공체+1된 자신으로 교체,instant,medium,복합 효과; 공체 증가 지속은 영구
+X09296,1,"AP 1 이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1 추가 데미지",on_attack,적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,+1,this_attack,medium,조건부
+X09296,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_hand_card_one,transform_card,아군 소각장 스페셜 등급 마법 1 삭제; 핸드 슬롯 1 카드가 공체+1된 자신으로 교체,instant,medium,복합 효과; 공체 증가 지속은 영구
+X09297,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다,on_attack,자신보다 낮거나 같은 레벨을 공격시,,opponent,add_bonus_damage,+1,this_attack,medium,조건부
+X09297,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_hand_card_one,transform_card,아군 소각장 스페셜 등급 마법 1 삭제; 핸드 슬롯 1 카드가 공체+1된 자신으로 교체,instant,medium,복합 효과; 공체 증가 지속은 영구

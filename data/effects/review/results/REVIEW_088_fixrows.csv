@@ -1,0 +1,90 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X05859,1,"아군 필드 맨 뒤 유닛1과 적 필드 유닛 1의 레벨 차이(절대값)만큼 적 필드 유닛 1,2의 AP/HP를 감소시킨 후",activated,∅,∅,enemy_field_unit_1,modify_stats,ap=-(|아군 맨뒤 유닛 레벨-적 유닛1 레벨|);hp=-(|아군 맨뒤 유닛 레벨-적 유닛1 레벨|),n_turns:1,medium,재검수 수정
+X05859,2,"아군 필드 맨 뒤 유닛1과 적 필드 유닛 1의 레벨 차이(절대값)만큼 적 필드 유닛 1,2의 AP/HP를 감소시킨 후",activated,∅,∅,enemy_field_unit_2,modify_stats,ap=-(|아군 맨뒤 유닛 레벨-적 유닛1 레벨|);hp=-(|아군 맨뒤 유닛 레벨-적 유닛1 레벨|),n_turns:1,medium,재검수 수정
+X05859,3,"아군 핸드 지형 카드1을 공격시점의 ""서펜트라이딩""으로 교체.",activated,∅,∅,ally_hand_card_one,transform_card,서펜트라이딩;공격시점,instant,medium,∅
+X05860,1,"적 필드 킬수가 1이상인 유닛 중 레벨과 킬수의 차이가 짝수인 유닛 전체를 ""마법개구리"" 유닛으로 교체한다.",activated,적 필드 유닛 킬수≥1;레벨-킬수 차이 짝수,∅,all_enemies,transform_card,마법개구리,instant,medium,∅
+X05860,2,적 필드 유닛수×10%만큼 아군 필드 유닛 전체의 코인율을 증가시킨다.,activated,마법개구리로 변경된 적 유닛 없음,∅,all_allies,modify_coin,coin_rate=+(적 필드 유닛 수×10)%,n_turns:1,medium,재검수 수정
+X05861,1,아군 필드 유닛1의 무소울 수만큼의 적 필드 유닛에게 아군 필드 유닛1의 유소울 수만큼 각각 AP/HP를 감소시킨 후,activated,∅,∅,all_enemies,modify_stats,ap=-(아군 유닛1 유소울 수);hp=-(아군 유닛1 유소울 수);count=아군 유닛1 무소울 수,n_turns:1,medium,재검수 수정
+X05861,2,"아군 핸드 카드 수가 적 핸드 카드 수보다 적으면 레벨이 1 증가한 ""단죄"" 마법 1을 아군 핸드 빈공간에 재생성한다.",activated,아군 핸드 카드 수<적 핸드 카드 수;발동 레벨<3,∅,ally_hand_card_one,create_card,단죄;레벨+1,instant,medium,∅
+X05862,1,아군 핸드 카드 수와 같은 레벨인 적 필드 카드1을 파괴한 후,activated,대상 레벨=아군 핸드 카드 수,∅,slot_card,destroy,파괴,instant,medium,∅
+X05862,2,적 필드 맨 뒤 유닛1에게 파괴된 적 카드 레벨만큼 HP 데미지를 준다.,activated,∅,∅,last_enemy_field_unit,deal_damage,damage=파괴된 적 카드 레벨;order=HP,instant,medium,재검수 수정
+X05864,1,AP/DP에 상향기호(▲)가 부여된 적 핸드/필드 유닛 전체의 AP/DP를 각각 영구히 2씩 감소시키고,activated,대상 AP/DP에 ▲ 기호,∅,all_enemies,modify_stats,ap=-2;dp=-2,permanent,medium,재검수 수정
+X05864,2,"""평화의노래"" 레벨만큼 아군 필드 유닛 전체 AP/HP를 증가시킨다.",activated,∅,∅,all_allies,modify_stats,ap=+(평화의노래 레벨);hp=+(평화의노래 레벨),n_turns:1,medium,재검수 수정
+X05864,3,"""평화의노래"" 레벨을 1 증가시켜 아군 핸드 빈공간에 재생성.",activated,아군 생성 유소울이 없음;발동 레벨<2,∅,ally_hand_card_one,create_card,평화의노래;레벨+1,instant,medium,∅
+X05865,1,"적 필드유닛1,2의 AP/HP를 아군 필드 일반공격 보유 유닛 수+1만큼 감소시키고",activated,일반공격 보유 아군 유닛 존재,∅,enemy_field_unit_1,modify_stats,ap=-(일반공격 보유 아군 수+1);hp=-(일반공격 보유 아군 수+1),n_turns:1,medium,재검수 수정
+X05865,2,"적 필드유닛1,2의 AP/HP를 아군 필드 일반공격 보유 유닛 수+1만큼 감소시키고",activated,일반공격 보유 아군 유닛 존재,∅,enemy_field_unit_2,modify_stats,ap=-(일반공격 보유 아군 수+1);hp=-(일반공격 보유 아군 수+1),n_turns:1,medium,재검수 수정
+X05865,3,일반공격기술 부여 후,activated,일반공격 보유 아군 유닛 존재,∅,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X05865,4,아군 필드 일반공격 보유 유닛 수만큼 아군 핸드 일반공격 보유 유닛1의 AP/HP를 영구히 증가.,activated,일반공격 보유 아군 유닛 존재;대상은 일반공격 보유,∅,ally_hand_unit_one,modify_stats,ap=+(일반공격 보유 아군 필드 유닛 수);hp=+(일반공격 보유 아군 필드 유닛 수),permanent,medium,재검수 수정
+X05865,5,"일반공격기술 부여 후,",activated,일반공격 보유 아군 유닛 존재,∅,enemy_field_unit_2,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X05866,1,적 필드에 위치한 특수기술 보유 / 유닛 전체의 AP/DP를 각각 자신 / 의 솔로 번호 수만큼 감소한다.,activated,∅,∅,all_enemies,modify_stats,ap=-(각 유닛 솔로 번호 수);dp=-(각 유닛 솔로 번호 수),n_turns:1,medium,재검수 수정
+X05866,2,"적 필드 특수기술 보유 유닛이 4이면, 마법 발동 후 적 필드 맨뒤 유닛1을 파괴한다.",activated,적 필드 특수기술 보유 유닛 수=4,∅,last_enemy_field_unit,destroy,파괴,instant,high,∅
+X05867,1,아군 필드 광분공격기술 보유유닛 수만큼 아군 전체 AP/HP 증가.,activated,∅,∅,all_allies,modify_stats,ap=+(광분공격 보유 아군 수);hp=+(광분공격 보유 아군 수),n_turns:1,medium,재검수 수정
+X05867,2,아군 필드 화염공격기술 보유유닛 수만큼의 적 필드 유닛 HP-3,activated,∅,∅,all_enemies,modify_stats,hp=-3;count=화염공격 보유 아군 수,n_turns:1,medium,재검수 수정
+X05867,3,해당마법 레벨1 증가후 아군덱 맨위에 재생성,activated,아군 핸드 슬롯1 빈공간;아군 필드 화염/광분공격 유닛 수 동일,∅,ally_hand_card_one,create_card,퓨리라이드;레벨+1;덱 맨 위,instant,medium,∅
+X05868,1,"적 필드 유닛 전체가 보유한 매료공격, 기술간파, 환상통인, 순화공격 기술을 영구히 혼란공격 기술로 변경한 후",activated,∅,∅,all_enemies,replace_skill,skill=매료공격/기술간파/환상통인/순화공격→혼란공격,permanent,medium,재검수 수정
+X05868,2,"기술이 변경된 유닛 수만큼의 ""파이어실드"" 마법을 아군 핸드 빈공간에 생성.",activated,∅,∅,ally_hand_card_one,create_card,파이어실드;수=기술 변경 유닛 수,instant,medium,∅
+X05871,1,아군 필드 최고레벨 숲야수유닛1의 레벨만큼 아군 필드 최저레벨 숲야수 유닛1의 AP/HP를 증가시킨 후,activated,∅,∅,all_allies,modify_stats,ap=+(아군 최고레벨 숲야수 유닛 레벨);hp=+(아군 최고레벨 숲야수 유닛 레벨),n_turns:1,medium,재검수 수정
+X05871,2,아군 필드 최저레벨 숲야수유닛1의 레벨 절반(올림)만큼 아군 필드 최고레벨 숲야수유닛1의 AP/HP를 영구히 증가시킨다.,activated,∅,∅,all_allies,modify_stats,ap=+(ceil(아군 최저레벨 숲야수 유닛 레벨/2));hp=+(ceil(아군 최저레벨 숲야수 유닛 레벨/2)),permanent,medium,재검수 수정
+X05873,1,적 필드 마법 카드1 레벨-1만큼의 적 필드 유닛에게 적 필드 마법 카드1의 레벨+1만큼 HP 데미지.,activated,적 필드 마법 카드 존재,∅,all_enemies,deal_damage,damage=적 필드 마법1 레벨+1;order=HP;count=마법 레벨-1,instant,medium,재검수 수정
+X05873,2,"아군 핸드 빈공간에 ""킬러나이프"" 아이템1을 생성한다.",activated,적 필드에 마법 카드 없음,∅,ally_hand_card_one,create_card,킬러나이프1,instant,high,∅
+X05875,1,아군 핸드에 위치한 카드1의 유소울 +1만큼 적 필드 유닛1에게 HP 데미지를 준다.,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 핸드 카드1 유소울+1;order=HP,instant,medium,재검수 수정
+X05875,2,마법 레벨을 1 증가시켜 아군 필드 맨뒤에 행동불능 재생성.,activated,적 필드 유닛1이 파괴되지 않음,∅,last_ally_field_unit,create_card,파괴되는다리;레벨+1;행동불능,instant,medium,∅
+X05876,1,적 백필드 무소울을 1이상 생성하고,activated,∅,∅,enemy_backfield_terrain,other,soul_production=+1;filter=1 이상 생성,instant,medium,재검수 수정
+X05876,2,LP=2 이상인 지형1의 생성 무소울을 0으로 변경한다.,activated,적 백필드 지형 LP≥2,∅,enemy_backfield_terrain,other,지형 생성 무소울=0,instant,medium,∅
+X05876,3,"아군 핸드 빈공간에 ""기암절벽"" 지형1을 생성한다.",activated,적 백필드에 조건 지형 없음,∅,ally_hand_card_one,create_card,기암절벽1,instant,high,∅
+X05877,1,적 필드 유닛 전체에게 각각 자신이 보유한 [마이너스 코인]의 최대 수만큼 HP 데미지를 준 후,activated,∅,∅,all_enemies,deal_damage,damage=각 유닛 마이너스 코인 최대 수;order=HP,instant,medium,재검수 수정
+X05877,2,"아군 필드 [플러스 코인]을 보유한 유닛 1,2의 AP/HP를 각각 적 필드 유닛 수만큼 증가시킨다.",activated,∅,∅,ally_field_unit_1,modify_stats,ap=+(적 필드 유닛 수);hp=+(적 필드 유닛 수),n_turns:1,medium,재검수 수정
+X05877,3,"아군 필드 [플러스 코인]을 보유한 유닛 1,2의 AP/HP를 각각 적 필드 유닛 수만큼 증가시킨다.",activated,∅,∅,ally_field_unit_2,modify_stats,ap=+(적 필드 유닛 수);hp=+(적 필드 유닛 수),n_turns:1,medium,재검수 수정
+X05878,1,AP 수치가 HP+DP 수치보다 낮은 적 필드 유닛의 AP/DP/HP 수치를 각각 절반(내림)으로 변경.,activated,대상 AP<HP+DP,∅,all_enemies,modify_stats,"ap=/(2, 내림);dp=/(2, 내림);hp=/(2, 내림)",n_turns:1,medium,재검수 수정
+X05880,1,아군 필드 유닛1의 HP 3 감소 후,activated,∅,∅,ally_field_unit_1,modify_stats,hp=-3,n_turns:1,high,재검수 수정
+X05880,2,아군 소각장 맨 위에 위치한 불속성 마법 카드1을 아군 필드 맨 뒤에 행동불능으로 소환한다.,activated,∅,∅,ally_discard_pile,summon_rule,불속성 마법1;아군 필드 맨 뒤;행동불능,instant,medium,소각장 맨 위
+X05881,1,HP5 이하인 적 필드 유닛의 AP를 *0으로 변경,activated,대상 HP≤5,∅,all_enemies,set_attack_power,attack_power=*=0,instant,medium,재검수 수정
+X05881,2,HP3 이하인 아군 필드 유닛의 AP/HP를 5로 변경.,activated,대상 HP≤3,∅,all_allies,set_stats,ap=5;hp=5,n_turns:1,medium,재검수 수정
+X05882,1,"아군 필드에 위치한 야수 유닛 수만큼 아군 필드 야수 유닛 전체의 DP를 증가시킨 후 AP+1, HP+2.",activated,∅,∅,all_allies,modify_stats,dp=+(아군 야수 유닛 수),n_turns:1,medium,재검수 수정
+X05884,1,턴의 일의자리 수만큼 적 필드 유닛 전체의 AP/DP를 각각 단계별로 감소시킨 후,activated,∅,∅,all_enemies,modify_stats,ap=-(현재 턴 일의자리 수);dp=-(현재 턴 일의자리 수);filter=단계별 감소,n_turns:1,medium,재검수 수정
+X05884,2,"감소수치 절반(내림)만큼 적 필드 유닛 1,2에게 각각 HP 데미지를 준다.",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=floor(AP/DP 감소량/2);order=HP,instant,medium,재검수 수정
+X05884,3,"감소수치 절반(내림)만큼 적 필드 유닛 1,2에게 각각 HP 데미지를 준다.",activated,∅,∅,enemy_field_unit_2,deal_damage,damage=floor(AP/DP 감소량/2);order=HP,instant,medium,재검수 수정
+X05884,4,1레벨 감소시켜 아군 필드 맨뒤에 재생성,activated,현재 턴 일의자리 수≤5;발동 레벨>2,∅,last_ally_field_unit,create_card,에인션트타임;레벨-1,instant,medium,∅
+X05887,1,적 필드 좀비종족 유닛1을 아군 핸드 빈공간에 NCS소울로 이동시키고,activated,적 필드 좀비 종족 유닛 존재,∅,enemy_field_unit_1,move_card,아군 핸드 빈공간;NCS 소울,instant,medium,∅
+X05887,2,아군 필드 좀비 종족 유닛이 보유한 최고 유지비 수치만큼의 적 필드 유닛 AP/DP를 절반(내림)으로 변경하고,activated,적 필드 좀비 종족 유닛 존재,∅,all_enemies,set_stats,ap=floor(현재 수치/2);dp=floor(현재 수치/2);filter=대상 유지비 기준=아군 좀비 최고 유지비,n_turns:1,medium,재검수 수정
+X05887,3,대상 유닛을 암흑속성과 좀비종족으로 영구히 변경한다.,activated,대상 AP/DP 변경된 유닛,∅,all_enemies,change_attribute,암흑,permanent,medium,∅
+X05887,4,대상 유닛을 암흑속성과 좀비종족으로 영구히 변경한다.,activated,대상 AP/DP 변경된 유닛,∅,all_enemies,change_race,좀비,permanent,medium,∅
+X05888,1,"아군 적군 필드/핸드카드 수 합이 / 13이면, 적 필드 최고레벨 유닛1 / 아군 필드 맨 뒤 행동가능으로 이동.",activated,양 진영 필드/핸드 카드 수 합=13,∅,enemy_field_unit_1,move_card,아군 필드 맨 뒤;행동가능,instant,medium,∅
+X05888,2,"아군 적군 필드/핸드카드 수 합이 / 13이면, 적 필드 최고레벨 유닛1 / 아군 필드 맨 뒤 행동가능으로 이동.",activated,양 진영 필드/핸드 카드 수 합≠13,∅,enemy_field_unit_1,deal_damage,damage=13;order=AP→DP→HP,instant,high,재검수 수정
+X05889,1,"아군 핸드와 필드에 위치한 [메 / 이, 메사 관련 유닛] 전체의 공 / 체를 2 증가시킨 후",activated,∅,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 수정
+X05889,2,"아군 필드에 / 위치한 [메이, 메사 관련 유닛] / 전체의 유지비를 영구히 1 제거.",activated,∅,∅,all_allies,modify_upkeep,유지비-1,permanent,medium,필드에 위치한 대상
+X05890,1,"아군 적군 필드카드 수의 합이 6 이하이면, 아군 필드 다음 위치에 ""불의정령""을 소환하고",activated,양 진영 필드 카드 수 합≤6,∅,next_ally_field_unit,summon_rule,불의정령,instant,medium,∅
+X05890,2,"아군 적군 핸드 빈공간 수 합이 6이면, 소환 유닛의 AP/HP 영구 6 증가.",activated,양 진영 핸드 빈공간 수 합=6,∅,next_ally_field_unit,modify_stats,ap=+6;hp=+6,permanent,medium,재검수 수정
+X05890,3,다음 턴 아군 생성 불소울+1.,activated,아군 백필드 레어 지형 존재,∅,own_player,generate_soul,type=불소울;count=+1;when=next_turn,instant,high,재검수 수정
+X05891,1,"아군 필드 유닛이 모두 아스크린 / 소속이면, 아군 핸드 또는 소각장 / 에 위치한 ""출정"" 수+1만큼의 아 / 군 적군 필드 유닛에게 [하급아 / 스크린] 상태를 3턴간 부여하고,",activated,아군 필드 모두 아스크린;대상 수=출정 카드 수+1,∅,all_allies,apply_status,status=하급아스크린,n_turns:3,medium,재검수 수정
+X05891,2,"아군 필드 유닛이 모두 아스크린 / 소속이면, 아군 핸드 또는 소각장 / 에 위치한 ""출정"" 수+1만큼의 아 / 군 적군 필드 유닛에게 [하급아 / 스크린] 상태를 3턴간 부여하고,",activated,아군 필드 모두 아스크린;대상 수=출정 카드 수+1,∅,all_enemies,apply_status,status=하급아스크린,n_turns:3,medium,재검수 수정
+X05891,3,이미 [하급 또는 중급 아스크린] / 상태가 부여되어 있는 경우 [중 / 급아스크린] 상태를 3턴간 부여.,activated,대상에게 하급 또는 중급 아스크린 상태,∅,all_allies,apply_status,status=중급아스크린,n_turns:3,medium,재검수 수정
+X05891,4,이미 [하급 또는 중급 아스크린] / 상태가 부여되어 있는 경우 [중 / 급아스크린] 상태를 3턴간 부여.,activated,대상에게 하급 또는 중급 아스크린 상태,∅,all_enemies,apply_status,status=중급아스크린,n_turns:3,medium,재검수 수정
+X05892,1,아군 필드 야수능력 유닛 전체의 레벨합과 적 필드 야수능력 유닛 전체의 레벨합 차이(절대값)만큼 적 필드 맨 뒤 유닛 1부터 최대 12만큼 방체 단계별 데미지.,activated,∅,∅,last_enemy_field_unit,deal_damage,damage=|아군 야수 레벨합-적 야수 레벨합|;order=DP→HP;filter=최대 12,instant,medium,재검수 수정
+X05892,2,다음 턴 아군 생성 물소울+1.,activated,아군 백필드 레어 지형 존재,∅,own_player,generate_soul,type=물소울;count=+1;when=next_turn,instant,high,재검수 수정
+X05893,1,아군 필드 숲속성 유닛1의 HP와 같은 슬롯의 적 핸드카드1 소각한 후,activated,같은 슬롯의 적 핸드 카드 존재,∅,enemy_hand_card_one,discard_card,소각,instant,medium,∅
+X05893,2,소각한 카드의 레벨만큼 적 필드 유닛1에게 HP 데미지.,activated,∅,∅,enemy_field_unit_1,deal_damage,damage=소각한 카드 레벨;order=HP,instant,medium,재검수 수정
+X05893,3,"아군 필드에 위치한 ""사보텐"" 이름의 유닛 전체에게 중급생명회복 상태 2턴간 부여.",activated,앞 효과 실패,∅,all_allies,apply_status,status=중급생명회복,n_turns:2,medium,재검수 수정
+X05894,1,아군 필드 숲속성 유닛 수 이하 레벨인 적 필드 카드1을 적 핸드 빈공간으로 이동시킨 후,activated,대상 레벨≤아군 필드 숲속성 유닛 수;적 핸드 빈공간 존재,∅,slot_card,move_card,적 핸드 빈공간,instant,medium,∅
+X05894,2,이동한 카드의 레벨만큼 적 필드 유닛 전체의 AP/HP를 각각 감소시킨다.,activated,∅,∅,all_enemies,modify_stats,ap=-(이동한 카드 레벨);hp=-(이동한 카드 레벨),n_turns:1,medium,재검수 수정
+X05894,3,다음 턴 아군 생성 숲소울+1.,activated,아군 백필드 레어 지형 존재,∅,own_player,generate_soul,type=숲소울;count=+1;when=next_turn,instant,high,재검수 수정
+X05895,1,아군 필드 금속속성 유닛 수만큼의 적 필드 유닛은 각각 자신의 DP+1만큼 AP/HP가 감소한다.,activated,∅,∅,all_enemies,modify_stats,ap=-(각 대상 DP+1);hp=-(각 대상 DP+1);count=아군 금속속성 유닛 수,n_turns:1,medium,재검수 수정
+X05895,2,"아군 필드에 위치한 ""레아이이르"" 유닛1에게 스피시즈 상태를 3턴간 부여한다.",activated,아군 필드 유닛이 모두 머시너리 소속,∅,ally_field_unit_1,apply_status,status=스피시즈,n_turns:3,medium,재검수 수정
+X05896,1,적 필드 유닛 전체에게 부여된 상태를 모두 제거한 후,activated,∅,∅,all_enemies,remove_status,부여된 상태 전체,instant,high,∅
+X05896,2,적 필드 장비능력 유닛 전체에게 중급중독 상태를 2턴간 부여하고,activated,∅,∅,all_enemies,apply_status,status=중급중독,n_turns:2,medium,재검수 수정
+X05896,3,적 필드 마법능력 유닛 전체에게 중급블라인드 상태를 2턴간 부여한다.,activated,∅,∅,all_enemies,apply_status,status=중급블라인드,n_turns:2,medium,재검수 수정
+X05897,1,아군 필드의 돌진공격 또는 실드어택기술 보유 유닛 수 +1 만큼의 적 필드 유닛에게 4 물리데미지.,activated,∅,∅,all_enemies,deal_damage,damage=4;type=physical;count=돌진공격 또는 실드어택 보유 아군 수+1,instant,medium,재검수 수정
+X05897,2,마법의 데미지 형태를 방체 단계별 데미지로 변경.,activated,아군 필드에 돌진공격과 실드어택 보유 유닛 모두 존재,∅,all_enemies,deal_damage,damage=4;order=DP→HP;count=돌진공격 또는 실드어택 보유 아군 수+1,instant,medium,재검수 수정
+X05899,1,아군 필드 매료공격기술 유닛 수만큼의 적 필드 유닛이 보유한 고정기호(*) 또는 상승기호(▲)를 모두 제거한 후,activated,∅,∅,all_enemies,remove_symbol,고정(*)·상승(▲) 기호 전체 제거;대상 수=매료공격 보유 아군 수,instant,medium,∅
+X05899,2,"아군 필드 매료공격기술 유닛 수만큼의 적 필드 유닛 AP=0, HP-3.",activated,∅,∅,all_enemies,set_attack_power,attack_power=0;대상 수=매료공격 보유 아군 수,instant,medium,재검수 수정
+X05899,3,"아군 필드 매료공격기술 유닛 수만큼의 적 필드 유닛 AP=0, HP-3.",activated,∅,∅,all_enemies,modify_stats,hp=-3;count=매료공격 보유 아군 수,n_turns:1,medium,재검수 수정
+X05905,1,"아군 필드 맨뒤 유닛1에게 ""파소에연금술""상태를 3턴간 부여하고",activated,∅,∅,last_ally_field_unit,apply_status,status=파소에연금술,n_turns:3,high,재검수 수정
+X05905,2,대상에게 이미 해당 상태가 부여되어 있으면 상태효과 즉시 발동.,activated,대상에게 이미 파소에연금술 상태,∅,last_ally_field_unit,apply_status,status=파소에연금술;filter=상태효과 즉시 발동,instant,medium,재검수 수정
+X05905,3,아군 남은 무소울이 1 이상이면 해당 마법 1레벨 증가후 아군 필드 맨뒤 행동불능 재생성.,activated,아군 남은 무소울≥1;발동 레벨<4,∅,last_ally_field_unit,create_card,최종공중요새;레벨+1;행동불능,instant,medium,∅
+X05906,1,"아군 핸드 빈공간 수만큼의 번호인 슬롯에 위치한 적 필드 유닛1에게 ""모래시계""아이템 장착 후",activated,대상 슬롯 번호≤아군 핸드 빈공간 수;대상 아이템 미장착,∅,slot_unit,equip_card,모래시계,while_equipped,medium,∅
+X05906,2,"된 아이템 레벨보다 [낮으면] 데 / 스, 스턴상태를 1턴 부여.",activated,대상 유닛 레벨<모래시계 레벨,∅,slot_unit,apply_status,status=데스,n_turns:1,medium,재검수 수정
+X05906,3,"된 아이템 레벨보다 [낮으면] 데 / 스, 스턴상태를 1턴 부여.",activated,대상 유닛 레벨<모래시계 레벨,,slot_unit,apply_status,status=스턴,n_turns:1,medium,재검수 추가
+X05906,4,면] 아군 핸드 빈 공간에 ncs소 / 울로 이동.,activated,대상 유닛 레벨>모래시계 레벨,∅,slot_unit,move_card,아군 핸드 빈공간;NCS 소울,instant,medium,∅
+X05906,5,면] 행동불능.,activated,대상 유닛 레벨=모래시계 레벨,∅,slot_unit,apply_status,status=행동불능,n_turns:1,high,재검수 수정
+X05907,1,아군 필드 아이템미장착 맨 뒤 유닛1에게 지정된 아이템 중 하나를 랜덤 장착시키고,activated,대상 아이템 미장착,∅,last_ally_field_unit,equip_card,빅터소드/크라우드로드/황금사과/헤일로 중 랜덤,while_equipped,medium,∅
+X05907,2,장착된 아이템의 대상과 일치하는 능력인 적 필드 유닛 전체에게 HP 3 데미지.,activated,적 유닛 능력=장착 아이템 대상 능력,∅,all_enemies,deal_damage,damage=3;order=HP,instant,medium,재검수 수정

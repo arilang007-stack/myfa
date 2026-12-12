@@ -1,0 +1,124 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00016,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,∅,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지의 50% 올림),this_attack,medium,재검수 수정
+X00039,1,에카마엘 유닛,passive,∅,∅,self,none,∅,instant,high,에카마엘 유닛 분류; 기간정리1210:R4b
+X00039,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",turn_start,에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X00039,3,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",turn_start,에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X00067,1,동일한 능력의 유닛수만큼 HP증가,on_attack,동일한 능력의 유닛 수(자신 제외),∅,self,modify_stats,"hp=+(동일 능력 아군 유닛 수, 자신 제외)",this_attack,medium,재검수 수정
+X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1,permanent,medium,재검수 수정
+X00069,2,"소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다",on_summon,∅,∅,self,apply_status,status=포비든소울,persistent,medium,재검수 수정
+X00069,3,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우,on_status_start,아군 생성 유소울이 동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,능력 제거,instant,medium,∅
+X00072,1,자신에게 봉인 공격기술을 부여한다,activated,비용 ○,∅,self,grant_skill,skill=봉인 공격기술,n_turns:1,medium,재검수 수정
+X00072,2,상대의 기술을 일반공격으로 변경,on_attack,AP 1 이상 공격시,∅,opponent,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X00072,3,능력을 영구히 제거한다,on_attack,AP 1 이상 공격시,∅,opponent,remove_ability,섀도우·히어로·강화능력·상태부여,permanent,medium,∅
+X00073,1,자신의 AP가 자신 레벨 수치보다 낮다면,on_attack,AP<자신 레벨,∅,self,modify_stats,ap=+(자신 레벨),this_attack,medium,재검수 수정
+X00073,2,자신의 HP를 자신의 유지비만큼 증가시킨 후,on_attack,AP<자신 레벨,∅,self,modify_stats,hp=+(유지비),this_attack,medium,재검수 수정
+X00073,3,증가수치만큼 추가데미지,on_attack,AP<자신 레벨,∅,enemy_field_unit_1,add_bonus_damage,damage=+(AP·HP 증가 수치);filter=피해량 가산,this_attack,medium,재검수 수정
+X00073,4,자신에게 운명의끈 방어기술을 추가로 부여한다,activated,∅,∅,self,grant_skill,skill=운명의끈 방어기술,n_turns:1,medium,재검수 수정
+X00073,5,파괴시킨 상대의 덱포인트가 60이상이면 함께 파괴한다,on_destroy,파괴한 상대 덱포인트>=60,∅,enemy_field_unit_1,destroy,함께 파괴,instant,medium,재검수 수정
+X00078,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게",on_kill,적 파괴; 대상에게 결계해제상태 없음,∅,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00078,2,"필드 소환시, 결계해제상태가 3턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00078,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",on_status_start,인첸트카드 발동 페이즈,∅,slot_enchant,destroy,슬롯 맨 위 인첸트 파괴,instant,medium,∅
+X00081,1,3차 강화 카드는 만능능력 유닛으로 아이템 착용에 있어서 제한이 없습니다,passive,∅,∅,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 수정
+X00081,2,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨이 자신 레벨 미만,∅,equipped_unit,equip_rule,소울 비용 면제,instant,medium,∅
+X00082,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,ap=-(자신 AP÷2 올림),n_turns:1,medium,재검수 수정
+X00082,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,∅,∅,self,modify_stats,ap=+(감소한 적 AP 수치),this_attack,medium,재검수 수정
+X00083,1,3차 강화 카드는 만능능력 유닛입니다,passive,∅,∅,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 수정
+X00083,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다,passive,∅,∅,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,∅
+X00083,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다,on_equip,장착 아이템 레벨이 자신 레벨 미만,∅,equipped_unit,equip_rule,소울 비용 면제,instant,medium,∅
+X00090,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00090,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00092,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,자신과 종족이 같은 아군 유닛,∅,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 수정
+X00092,2,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,자신과 종족이 같은 아군 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00092,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X00094,1,공격턴 사용시 자신에게 어택서포트 공격기술을,activated,공격턴 사용,∅,self,grant_skill,skill=어택서포트 공격기술,n_turns:1,medium,재검수 수정
+X00094,2,방어턴 사용시 자신에게 디펜스서포트 방어기술을 부여한다,activated,방어턴 사용,∅,self,grant_skill,skill=디펜스서포트 방어기술,n_turns:1,medium,재검수 수정
+X00094,3,자신과 동일한 속성의 아군 필드유닛 전체와 아군 핸드유닛1의 AP를 1 증가시킨다,on_attack,AP 1 이상; 자신과 같은 속성의 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X00094,4,자신과 동일한 속성의 아군 필드유닛 전체와 아군 핸드유닛1의 AP를 1 증가시킨다,on_attack,AP 1 이상; 자신과 같은 속성의 아군 핸드 유닛 1,,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,medium,재검수 추가
+X00094,5,자신과 동일한 속성의 아군 필드 유닛 전체와 아군 핸드 유닛 1의 HP를 1 증가시킨다,on_defend,자신과 같은 속성의 아군 필드 유닛,∅,all_allies,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X00094,6,자신과 동일한 속성의 아군 필드 유닛 전체와 아군 핸드 유닛 1의 HP를 1 증가시킨다,on_defend,자신과 같은 속성의 아군 핸드 유닛 1,,ally_hand_unit_one,modify_stats,hp=+1,hand_then_1turn,medium,재검수 추가
+X00108,1,매턴 시작시 효과를 얻으므로 핸드에서 처음 필드로 올려질 때는 적용되지 않습니다.,turn_start,자신과 같은 속성의 핸드 유닛 존재,∅,self,modify_stats,ap=+(동일 속성 핸드 유닛 수);hp=+(동일 속성 핸드 유닛 수),n_turns:1,medium,재검수 수정
+X00108,2,자신과 같은 속성의 핸드 유닛수만큼 공/체 증가,turn_start,∅,∅,self,modify_stats,ap=동일 속성 핸드 유닛 수;hp=동일 속성 핸드 유닛 수,n_turns:1,medium,재검수 수정
+X00110,1,"방어시, 아군 핸드 슬롯1번 카드가 유닛이면, 공격한 유닛의 특수기술을 영구히 부여한다.",on_defend,아군 핸드 슬롯 1번 카드가 유닛,∅,ally_hand_unit_one,grant_skill,skill=공격한 유닛의 특수기술,permanent,medium,재검수 수정
+X00110,2,"(공격기술,방어기술 함께 부여)",on_defend,아군 핸드 슬롯 1번 카드가 유닛,∅,ally_hand_unit_one,grant_skill,skill=공격기술 및 방어기술,permanent,medium,재검수 수정
+X00111,1,"AP1 이상 공격시, 적 유닛의 상태1을 제거 후 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여",on_attack,AP≥1,∅,enemy_field_unit_1,remove_status,상태 1 제거,instant,medium,복합: 상태 1 선택
+X00111,2,상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여,on_attack,AP≥1,∅,self,apply_status,status=적에게서 제거한 상태1;turns=아군 전투턴 남은 무소울,variable_turns,low,재검수 수정
+X00112,1,공격당한 유닛의 상태1을 영구히 제거,on_attack,AP≥1,∅,enemy_field_unit_1,remove_status,상태 1,permanent,medium,복합: 상태 1 선택
+X00112,2,제거한 상태1을 자신에게 아군 전투턴 남은 무소울 만큼의 유지턴으로 부여한다.,on_attack,AP≥1,∅,self,apply_status,status=제거한 상태1;turns=아군 전투턴 남은 무소울,variable_turns,low,재검수 수정
+X00113,1,"적 1파괴시, 아군 필드 유닛 전체 보유 무소울 1이 자신속성 유소울로 영구변경",on_kill,∅,∅,all_allies,convert_soul,각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경,permanent,medium,∅
+X00113,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00113,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00115,1,"AP1 이상 공격 시, 상대 유닛의 상태 보유 수에 따라 효과 발동",on_attack,AP≥1,∅,enemy_field_unit_1,none,상태 보유 수에 따라 분기,instant,medium,분기 조건
+X00115,2,상태 1개 : 해당 유닛 일반공격 부여 후 적 필드 맨 뒤로 행동불능으로 이동,on_attack,AP≥1; 상태 1개,∅,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X00115,3,상태 1개 : 해당 유닛 일반공격 부여 후 적 필드 맨 뒤로 행동불능으로 이동,on_attack,AP≥1; 상태 1개,∅,last_enemy_field_unit,move_card,행동불능으로 이동,instant,medium,분기 효과
+X00115,4,상태 2개 : 해당 유닛 적 덱 맨 위로 이동.,on_attack,AP≥1; 상태 2개,∅,enemy_field_unit_1,move_card,적 덱 맨 위,instant,high,∅
+X00115,5,상태 3개 : 해당 유닛 파괴,on_attack,AP≥1; 상태 3개,∅,enemy_field_unit_1,destroy,파괴,instant,high,∅
+X00116,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게",on_kill,적 파괴; 대상에게 결계해제상태 없음,∅,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00116,2,"필드 소환시, 결계해제상태가 3턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00116,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",on_status_start,인첸트카드 발동 페이즈,∅,slot_enchant,destroy,슬롯 맨 위 인첸트 파괴,instant,medium,∅
+X00117,1,아군 필드 내 자신과 동일한 능력의 유닛수만큼 HP가 증가 (자신제외),on_attack,AP≥1,∅,self,modify_stats,"hp=+(동일 능력 아군 필드 유닛 수, 자신 제외)",this_attack,medium,재검수 수정
+X00122,1,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,유닛 레벨≤자신 레벨,∅,all_allies,grant_skill,skill=자폭공격,n_turns:1,medium,재검수 수정
+X00122,2,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,유닛 레벨≤자신 레벨,∅,all_enemies,grant_skill,skill=자폭공격,n_turns:1,medium,재검수 수정
+X00123,1,"AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소.",on_attack,AP≥1,∅,all_enemies,modify_stats,ap=-자신 유지비;dp=-자신 유지비;hp=-자신 유지비,n_turns:1,medium,복합: 특수능력 보유 적 유닛 대상
+X00123,2,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,유닛 레벨≤자신 레벨,∅,all_allies,grant_skill,skill=자폭공격,n_turns:1,medium,재검수 수정
+X00123,3,"자신 파괴시, 자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여.",on_destroy,유닛 레벨≤자신 레벨,∅,all_enemies,grant_skill,skill=자폭공격,n_turns:1,medium,재검수 수정
+X00125,1,자신의 코인이 전부 앞면이면 상대 유닛 파괴,on_attack,AP1 이상; 자신의 코인 전부 앞면,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,∅
+X00125,2,자신의 유지비와 동일한 레벨의 적군 필드 유닛 전체 파괴,on_destroy,∅,∅,all_enemies,destroy,레벨=자신 유지비인 적 필드 유닛 전체 파괴,instant,medium,∅
+X00125,3,적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,∅,∅,enemy_field_unit_1,apply_status,status=망각+하급행운,n_turns:1,medium,재검수 수정
+X00128,1,자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소,on_attack,AP1 이상,∅,all_enemies,modify_stats,특수능력 유닛 전체 AP/DP/HP-유지비,n_turns:1,medium,∅
+X00128,2,자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy,유닛 레벨<=자신 레벨,∅,all_allies,grant_skill,skill=자폭공격;filter=아군·적군 대상 양측,n_turns:1,medium,재검수 수정
+X00128,3,아군 핸드 유닛과 아이템 카드의 소환소울을 모두 1소울 감소,activated,∅,∅,ally_hand_all,other,"유닛·아이템 소환소울-1; 무소울부터, 최소 1소울",instant,medium,소환소울 감소 operation 없음
+X00129,1,자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소,on_attack,AP1 이상,∅,all_enemies,modify_stats,특수능력 유닛 전체 AP/DP/HP-유지비,n_turns:1,medium,∅
+X00129,2,자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy,유닛 레벨<=자신 레벨,∅,all_allies,grant_skill,skill=자폭공격;filter=아군·적군 대상 양측,n_turns:1,medium,재검수 수정
+X00129,3,아군 소각장 임의의 카드 5장을 소각하고,activated,∅,∅,ally_discard_pile,discard_card,임의 카드 5장 소각,instant,medium,∅
+X00129,4,"유니크,이카젠 등급이 아닌 유닛이나 마법카드 중 임의의 한장을 필드 다 음 위치에 소환",activated,소환 가능한 대상 존재,∅,next_ally_field_unit,summon_rule,비유니크·비이카젠 유닛/마법 임의 1장 소환; 다음 위치,instant,medium,∅
+X00129,5,아군핸드카드1 소각,activated,소각장 5장 및 소환 가능한 카드 존재; 핸드 카드 존재,∅,ally_hand_card_one,discard_card,핸드 카드1 소각,instant,medium,∅
+X00129,6,5장을 소각 후 소환할만한 카드가 없을 경우나 소각할 핸드카드가 부족한 경우,activated,소환 가능 카드 없음 또는 핸드 카드 부족,∅,ally_discard_pile,none,∅,instant,medium,조건 충족 시 소각장만 소각
+X00131,1,핸드에서 필드로 소환될 때 중급스트랭스 상태가 1턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=중급스트랭스,n_turns:1,high,재검수 수정
+X00131,2,능력분쇄 공격기술 1턴간 부여,activated,∅,∅,self,grant_skill,skill=능력분쇄 공격기술,n_turns:1,medium,재검수 수정
+X00131,3,적 유닛 능력이 자신과 같으면 일반공격으로 변경후 즉시 파괴,on_attack,AP1 이상; 적 유닛 능력=자신 능력,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X00131,4,적 유닛 능력이 자신과 같으면 일반공격으로 변경후 즉시 파괴,on_attack,AP1 이상; 적 유닛 능력=자신 능력,,enemy_field_unit_1,destroy,적 유닛 즉시 파괴,instant,medium,재검수 추가
+X00131,5,자신의 능력을 아군 핸드유닛1번과 동일한 능력으로 영구변경,activated,∅,∅,self,replace_skill,skill=아군 핸드 유닛1 능력으로 변경,permanent,medium,재검수 수정
+X00131,6,자신과 같은 능력의 아군 필드 유닛 전체 각각 공방체+1,activated,자신과 같은 능력의 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00132,1,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",turn_start,에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X00132,2,"에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1",turn_start,에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X00138,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 적 유닛이 상태 보유,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,∅
+X00138,2,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동.",on_destroy,상대 풀필드 아님,∅,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,재검수 수정
+X00138,3,상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동.,on_destroy,상대 풀필드 아님,∅,last_enemy_field_unit,move_card,필드 맨 뒤,instant,medium,복합: 이동; 풀필드시 발동 무효
+X00139,1,상대 유닛의 방체합이 자신의 방체합보다 높은 경우,on_attack,AP1 이상; 상대 DP+HP > 자신의 DP+HP,∅,enemy_field_unit_1,modify_stats,ap=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,재검수 수정
+X00139,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00139,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00140,1,AP1 이상 공격시 아군 핸드에 위치한 에피소드 1~3 카드의 레벨 1 감소,on_attack,AP≥1; 에피소드 1~3 카드; 지형 제외,∅,ally_hand_all,modify_level,"level=-1;filter=무소울부터, 최소 1레벨",instant,medium,재검수 수정
+X00140,2,"자신 파괴시, 아군 핸드 카드 전체 레벨 1 감소",on_destroy,지형 제외,∅,ally_hand_all,modify_level,"level=-1;filter=무소울부터, 최소 1레벨",instant,medium,재검수 수정
+X00142,1,"AP2 이상 공격시, 공격 이후 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP≥2,∅,enemy_field_unit_1,modify_stats,dp=-자신 AP,n_turns:1,medium,복합: 공격 후 AP 기준
+X00142,2,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.,on_attack,AP≥2,∅,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,∅
+X00143,1,"상대 유닛이 ▲,* 기호가 있을 경우 해당 기호를 ▼로 영구히 교체",on_attack,AP1 이상; 상대 유닛 AP/DP에 ▲ 또는 * 기호,∅,enemy_field_unit_1,flip_symbol,"▲,*를 ▼로 변경",permanent,medium,∅
+X00143,2,▼기호가 있을 경우 해당 수치를 2 감소,on_attack,AP1 이상; 상대 유닛에 ▼ 기호,∅,enemy_field_unit_1,modify_stats,▼ 수치-2,this_attack,medium,∅
+X00143,3,소환시 리멤브런스 상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=리멤브런스,n_turns:3,medium,재검수 수정
+X00143,4,해당 상태의 남은 턴 수로 최대 3만큼 공/체가 증가,turn_start,리멤브런스 보유,∅,self,modify_stats,ap=+(남은 턴 수(최대 3));hp=+(남은 턴 수(최대 3)),while_on_field,medium,재검수 수정
+X00143,5,상태 해제시 소멸된다,on_status_end,리멤브런스 상태 해제,∅,self,remove_status,리멤브런스,instant,medium,재검수 수정
+X00143,6,"자신을 파괴한 후, 동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성한다",activated,∅,∅,self,destroy,자신 파괴,instant,medium,∅
+X00143,7,동일한 이름의 아이템 카드를 아군 핸드 빈공간에 생성한다,activated,∅,∅,ally_empty_slot,create_card,동일 이름 아이템; 만능 +3/0/+3,instant,medium,∅
+X00144,1,"자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00144,2,적 필드 솔감소기술이 아닌 특수기술 보유 유닛1에게 솔감소기술을 부여한다,activated,솔감소기술이 아닌 특수기술 보유 유닛,∅,enemy_field_unit_1,grant_skill,skill=솔감소,n_turns:1,medium,재검수 수정
+X00144,3,다음 턴 아군 생성 무소울 1 감소,on_attack,AP1 이상,∅,own_player,generate_soul,type=무소울;count=-1;when=next_turn,instant,medium,재검수 수정
+X00145,1,자신에게 탈렌티움(+3/0/+3) 아이템을 장착시킨 후,on_kill,∅,∅,self,equip_card,탈렌티움 아이템 장착,while_equipped,high,∅
+X00145,2,자신에게 탈렌티움(+3/0/+3) 아이템을 장착시킨 후,passive,탈렌티움 장착,,equipped_unit,modify_stats,ap=+3;hp=+3,while_equipped,high,재검수 추가
+X00145,3,자신의 공격기술을 영구히 일반공격으로 변경한다,on_kill,∅,∅,self,replace_skill,skill=공격기술을 일반공격으로 변경,permanent,medium,재검수 수정
+X00145,4,자신이 장착한 탈렌티움 아이템을 파괴한 후,activated,탈렌티움 장착,∅,equipped_unit,destroy,탈렌티움 파괴,instant,medium,∅
+X00145,5,AP/HP 3 영구 증가,activated,탈렌티움 파괴,∅,self,modify_stats,ap=+3;hp=+3,permanent,medium,재검수 수정
+X00147,1,아군 다음턴 생성 무소울1 감소,on_attack,AP1 이상,∅,own_player,generate_soul,type=무소울;count=-1;when=next_turn,instant,medium,재검수 수정
+X00147,2,"적 유닛 1,2에게",on_destroy,∅,∅,enemy_field_unit_1,apply_status,status=중급망각,n_turns:2,medium,재검수 수정
+X00147,3,중급망각 상태 2턴 부여,on_destroy,∅,∅,enemy_field_unit_2,apply_status,status=중급망각,n_turns:2,medium,재검수 수정
+X00147,4,"-코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태,∅,self,modify_coin,coin=+1;filter=-코인,n_turns:2,medium,재검수 수정
+X00147,5,"-코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태,,self,modify_coin,coin=-1;filter=나머지 코인,n_turns:2,medium,재검수 추가
+X00147,6,일반공격 기술 부여,on_status_start,중급망각 상태,∅,self,grant_skill,skill=일반공격,n_turns:2,medium,재검수 수정
+X00147,7,아군 다음턴 생성 무소울1 감소,passive,∅,,self,grant_skill,skill=만능능력,while_on_field,medium,재검수 추가
+X00147,8,아군 다음턴 생성 무소울1 감소,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
+X00148,1,"적 1 파괴시, 동일한 이름의 S랭크 유닛으로 교체한다.",on_kill,동일한 이름의 S랭크 유닛 존재,∅,self,transform_card,동일 이름 S랭크 유닛,instant,medium,복합: 교체 카드 탐색
+X00149,1,해당 유닛에게 매턴 갱신되는 세이크리드 상태 부여,turn_start,∅,∅,self,apply_status,status=세이크리드,n_turns:1,medium,재검수 수정
+X00149,2,"아군 핸드 자신의 속성과 동일한 유닛, 아이템 수 +1만큼 AP/HP 증가",turn_start,같은 속성 유닛 또는 아이템이 핸드에 존재,∅,self,modify_stats,ap=+(해당 카드 수+1);hp=+(해당 카드 수+1),while_on_field,medium,재검수 수정
+X00149,3,기선제압 방어기술 추가 부여,activated,∅,∅,self,grant_skill,"skill=기선제압;filter=방어기술 추가 부여, 공격기술 유지",n_turns:1,medium,재검수 수정
+X00150,1,상대의 AP/DP에 있는 ▲ 기호를 영구히 제거한다,on_attack,AP 1 이상,∅,enemy_field_unit_1,remove_symbol,AP/DP의 ▲ 제거,permanent,medium,∅
+X00150,2,소환시 포비든소울 상태가 무한턴 부여되어 소환됩니다,on_summon,∅,∅,self,apply_status,status=포비든소울,persistent,medium,재검수 수정
+X00150,3,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우,on_status_start,동일 속성 유소울만 생성하지 않음,∅,self,grant_skill,skill=일반공격 부여,instant,medium,재검수 수정
+X00150,4,강화능력을 제거한다,on_status_start,동일 속성 유소울만 생성하지 않음,∅,self,remove_ability,강화능력 제거,instant,medium,∅

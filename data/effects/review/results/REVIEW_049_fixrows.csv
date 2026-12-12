@@ -1,0 +1,10 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02210,1,+4 / -2 / +4,passive,∅,∅,equipped_unit,modify_stats,ap=+4;dp=-2;hp=+4,while_equipped,high,∅
+X02210,2,강한공포기술부여,passive,∅,∅,equipped_unit,grant_skill,강한공포,while_equipped,medium,아이템 장착 중 기술 부여
+X02210,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X02210,4,"데스솔콜렉터N _ AP+3, HP+2",passive,상성카드=데스솔콜렉터N,∅,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,재검수 수정
+X02225,1,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X02225,2,0 / =1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;hp=+2,while_equipped,high,Claude 분리(12-10)
+X02225,3,AC+1,passive,∅,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02225,4,"양수험생 : DP+1, HC+1",passive,상성카드=양수험생,∅,equipped_unit,modify_stats,dp=+1,while_equipped,low,재검수 수정
+X02225,5,"양수험생 : DP+1, HC+1",passive,상성카드=양수험생,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 수정

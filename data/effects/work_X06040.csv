@@ -1,0 +1,3 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06040","1","아군 백필드 생성유소울이 없거나 / LP=2이상 듀얼지형 존재시, 아군 / 필드 다음위치에 랜덤마법1 소환.","activated","","","ally_field_unit_4","summon_rule","아군 백필드 생성 유소울이 없거나 LP 2 이상 듀얼 지형 존재 시 다음 위치에 랜덤 마법1 소환","instant","high","랜덤 소환 마법의 속성별 종류는 rules에 명시된 대응표를 후속 보강해야 함."
+"X06040","2","※ 발동후 소환된 마법과 적 백필 / 드 지형 1의 속성이 일치하면 아 / 군 핸드에 위치한 유닛 제외 카드 / 를 모두 소각한다.","activated","","","ally_hand_all","discard_card","소환된 마법과 적 백필드 지형1 속성이 일치하면 아군 핸드의 유닛 제외 카드 전체 소각","instant","high","랜덤 소환 마법의 속성별 종류는 rules에 명시된 대응표를 후속 보강해야 함."

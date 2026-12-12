@@ -1,0 +1,25 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07331,1,"무기봉쇄 / AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07331,2,히로인오라 : 자신 레벨 미만의 아군 필드 유닛은 히어로 상태를 부여(자신제외),passive,아군 유닛 레벨 < 히로인 레벨; 자신 제외,,all_allies,apply_status,status=히어로,while_on_field,high,히로인은 4레벨이며 원문에서 아군 3레벨 이하라고 재확인
+X07331,3,"아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면, 생성 유소울수에 따라 공체 증가.",on_soul_cost,생성 유소울이 해당 유닛과 동일 속성만,,self,modify_stats,공체=생성 유소울 수 구간별 증가(아래 원문 구간표),while_on_field,medium,
+X07331,4,"(1~5:AP+1, 6~10:HP+1, 11~15:AP/HP+1, 16:AP/DP/HP+1, 17:AP+2,DP/HP+1, 18:AP/DP+2,HP+1, 19:AP/DP/HP+2...순으로 증가)",on_soul_cost,히어로 상태; 동일 속성 생성 유소울 수,,self,modify_stats,"1~5:ap=+1;6~10:hp=+1;11~15:ap=+1,hp=+1;16:ap=+1,dp=+1,hp=+1;17:ap=+2,dp=+1,hp=+1;18:ap=+2,dp=+2,hp=+1;19+:ap/dp/hp 단계 증가",while_on_field,medium,19 이후는 순차 증가로만 설명됨
+X07332,1,노화공격 : AP 1 이상으로 공격시 상대의 AP-2.,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,n_turns:1,high,
+X07332,2,마녀 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07333,1,공포공격 : 자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 공포공격은 AP 자체 증가가 아닌 추가 데미지
+X07333,2,임프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07334,1,"화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07334,2,헬켈베로스 → 임프S : AP +1.,passive,상성: 헬켈베로스 → 임프S,,other,modify_stats,ap=+1,while_on_field,high,대상은 임프S
+X07334,3,임프S → 헬켈베로스 : AP/HP +1.,passive,상성: 임프S → 헬켈베로스,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,대상은 헬켈베로스
+X07335,1,상대 DP를 자신 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07335,2,HP를 직접 공격.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격
+X07336,1,매료공격 : 공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07336,2,버터플라이맨 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07337,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07337,2,연금술사 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07338,1,"모래요정N → 태세킬러N : AP+3, HP+2",passive,상성: 모래요정N → 태세킬러N,,other,modify_stats,ap=+3;hp=+2,while_on_field,high,
+X07338,2,"모래요정N → 태세킬러N : AP+3, HP+2, 코인확률+10%",passive,상성: 모래요정N → 태세킬러N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 태세킬러N
+X07338,3,"태세킬러N → 모래요정N : AP+3, HP+2",passive,상성: 태세킬러N → 모래요정N,,other,modify_stats,ap=+3;hp=+2,while_on_field,high,
+X07338,4,"태세킬러N → 모래요정N : AP+3, HP+2, 코인확률+10%",passive,상성: 태세킬러N → 모래요정N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 모래요정N
+X07339,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07339,2,실프 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07340,1,"매료공격 / 공격 시, 상대에게 데미지를 주지 못한 경우에 상대 AP=0",on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,

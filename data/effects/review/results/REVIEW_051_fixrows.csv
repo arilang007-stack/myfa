@@ -1,0 +1,37 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02360,1,=3,passive,∅,∅,equipped_unit,set_stats,dp=3,while_equipped,high,∅
+X02360,2,0 / =3 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=0;hp=0,while_equipped,high,Claude 분리(12-10)
+X02360,3,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02360,4,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X02360,5,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,방어이용 효과
+X02360,6,스킬서포트 상태 3턴간 부여,on_equip,장착 유닛이 방어이용 보유,∅,equipped_unit,apply_status,status=스킬서포트,n_turns:3,high,아이템빌드업(스킬서포트)
+X02360,7,"아군 핸드, 필드 동일기술 보유유닛 수만큼 공체 증가 (자신 제외)",passive,스킬서포트 상태 보유,∅,self,modify_stats,"count=동일기술 아군 필드+핸드 유닛(자신 제외);table=1:AP+1¦2:AP+1,HP+1¦3:AP+2,HP+1¦4:AP+2,HP+2¦5:AP+3,HP+2¦6:AP+3,HP+3¦7:AP+4,HP+3¦8:AP+4,HP+4¦9:AP+5,HP+4¦10:AP+5,HP+5",n_turns:3,medium,스킬서포트 상태 인원수별 능력치 표
+X02362,1,+3 / ▲0 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=▲0;hp=+3,while_equipped,high,∅
+X02362,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X02362,3,용맹공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=용맹공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02362,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X02362,5,스킬서포트 상태 3턴간 부여,on_equip,장착 유닛이 용맹공격 보유,∅,equipped_unit,apply_status,status=스킬서포트,n_turns:3,high,아이템빌드업(스킬서포트)
+X02362,6,"아군 핸드, 필드 동일기술 보유유닛 수만큼 공체 증가 (자신 제외)",passive,스킬서포트 상태 보유,∅,self,modify_stats,"count=동일기술 아군 필드+핸드 유닛(자신 제외);table=1:AP+1¦2:AP+1,HP+1¦3:AP+2,HP+1¦4:AP+2,HP+2¦5:AP+3,HP+2¦6:AP+3,HP+3¦7:AP+4,HP+3¦8:AP+4,HP+4¦9:AP+5,HP+4¦10:AP+5,HP+5",n_turns:3,medium,스킬서포트 상태 인원수별 능력치 표
+X02365,1,+3 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,∅
+X02365,2,+1 / 0 / +1,passive,상성카드=꼬마대장,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,medium,재검수 수정
+X02390,1,+3 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,∅
+X02390,2,연속공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연속공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02390,3,AP 1 감소후,on_attack,AP ≥ 1,∅,self,modify_stats,ap=-1,this_attack,medium,연속공격 효과; 감소 후 공격력 계산
+X02390,4,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)x2,this_attack,high,재검수 수정
+X02391,1,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X02391,2,+2 / =1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,Claude 분리(12-10)
+X02391,3,기술감지기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술감지,while_equipped,medium,아이템 장착 중 기술 부여
+X02391,4,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 상대가 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X02402,1,=0,passive,∅,∅,equipped_unit,set_stats,ap=0,while_equipped,high,∅
+X02402,2,0 / +3,passive,∅,∅,equipped_unit,modify_stats,dp=0;hp=+3,while_equipped,high,Claude 분리(12-10)
+X02402,3,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02402,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,광분공격; 공격 중 자기 HP 설정
+X02402,5,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,high,재검수 수정
+X02403,1,0 / ▲2 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=▲2;hp=+1,while_equipped,high,∅
+X02403,2,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,medium,아이템 장착 중 기술 부여
+X02403,3,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X02403,4,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,방어이용 효과
+X02407,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02407,2,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,medium,아이템 장착 중 기술 부여
+X02407,3,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,광분공격; 공격 중 자기 HP 설정
+X02407,4,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,high,재검수 수정

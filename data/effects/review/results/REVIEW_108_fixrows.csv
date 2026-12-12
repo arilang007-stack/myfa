@@ -1,0 +1,124 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00230,1,자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소,on_attack,AP1 이상,∅,all_enemies,modify_stats,ap=-(자신 유지비);dp=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,재검수 수정
+X00230,2,자신 레벨 이하 레벨인 아군적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy,대상 레벨<=자신 레벨,∅,all_allies,grant_skill,skill=자폭공격;filter=양측 필드 대상,n_turns:1,medium,재검수 수정
+X00230,3,적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,∅,∅,enemy_field_unit_1,apply_status,status=망각,n_turns:1,medium,재검수 수정
+X00230,4,적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,,,enemy_field_unit_1,apply_status,status=하급행운,n_turns:1,medium,재검수 추가
+X00231,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게",on_kill,적 파괴; 결계해제 없음,∅,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00231,2,"필드 소환시, 결계해제 상태가 3턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=결계해제,n_turns:3,medium,재검수 수정
+X00231,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다",on_enchant,인첸트 발동 페이즈,∅,slot_enchant,destroy,슬롯 맨 위 인첸트 파괴,instant,medium,재검수 수정
+X00232,1,"자신 파괴시, 아군 핸드 유닛 카드 1에 정해진 아이템을 장착한다",on_destroy,∅,∅,ally_hand_unit_one,equip_card,속성별 지정 아이템 장착,while_equipped,medium,∅
+X00232,2,"필드 소환시, 카운팅이큅 상태가 3턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=카운팅이큅,n_turns:3,medium,재검수 수정
+X00232,3,"상태 해제시, 자신에게 정해진 아이템을 장착한다",on_status_end,∅,∅,self,equip_card,속성별 지정 아이템 장착,while_equipped,medium,∅
+X00235,1,"AP1 이상 공격시, 상대 유닛이 방어기술이 있는 경우 영구히 제거",on_attack,AP1 이상; 상대 유닛이 방어기술 보유(기술방어 제외),∅,opponent,remove_ability,방어기술,permanent,medium,기술방어 제외
+X00235,2,자신에게 해당 방어기술을 영구히 추가한다.,on_attack,상대 방어기술 제거 성공,∅,self,grant_skill,skill=제거한 방어기술,permanent,medium,재검수 수정
+X00236,1,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경",on_defend,∅,∅,self,replace_skill,skill=일반공격;filter=특수기술 대체,permanent,medium,재검수 수정
+X00236,2,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경",on_defend,,,opponent,replace_skill,skill=일반공격;filter=특수기술 대체,permanent,medium,재검수 추가
+X00236,3,소환시 하급 스트랭스 상태가 1턴간 부여,on_summon,∅,∅,self,apply_status,status=하급스트랭스,n_turns:1,high,재검수 수정
+X00236,4,"AP +1, HP +1",on_status_start,하급 스트랭스,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00236,5,자신에게 영구히 기술제거 방어기술 부여,activated,∅,∅,self,grant_skill,skill=기술제거,permanent,medium,재검수 수정
+X00237,1,상대의 HP를 1로 변경하고 상대 유닛의 기술을 일반공격으로 변경한다,on_attack,AP1 이상,∅,enemy_field_unit_1,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X00237,2,상대 유닛의 기술을 일반공격으로 변경한다,on_attack,AP1 이상,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X00237,3,적 필드 레전드 등급을 제외한 60포인트 이상인 유닛 1에게 침식 상태를 2턴간 부여한다,on_destroy,적 필드 유닛이 레전드 제외; 덱포인트>=60,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:2,high,재검수 수정
+X00237,4,"자신의 종족을 ""에카마엘""로 영구히 변경",on_status_end,침식 해제,∅,self,change_race,종족=에카마엘,permanent,medium,∅
+X00237,5,AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동,on_status_end,침식 해제,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X00237,6,적 핸드 빈공간에 이동,on_status_end,침식 해제; 적 핸드 빈공간,∅,enemy_hand_card_one,move_card,자신 원본 카드 이동,instant,medium,∅
+X00237,7,해당 유닛은 소환시 인베이터 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=인베이더,persistent,high,재검수 수정
+X00237,8,아군 백필드에 에카마엘 지형이 존재하면 자신의 AP/HP를 1 증가,on_status_start,에카마엘 지형 존재,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X00237,9,아군 필드 에카마엘 종족이 아닌 유닛 1을 영구히 에카마엘 종족으로 교체,on_status_start,에카마엘 지형 존재,∅,ally_field_unit_1,change_race,종족=에카마엘,permanent,medium,∅
+X00237,10,하급 에카마엘 상태를 무한턴 부여한다,on_status_start,에카마엘 지형 존재,∅,ally_field_unit_1,apply_status,status=하급에카마엘,persistent,high,재검수 수정
+X00237,11,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1",on_status_start,에카마엘 지형 수 홀수,∅,ally_field_unit_1,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X00237,12,"아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1",on_status_start,에카마엘 지형 수 짝수,,ally_field_unit_1,modify_stats,hp=+1,while_on_field,medium,재검수 추가
+X00238,1,자신에게 자이언트킬링 기술 부여.,activated,∅,∅,self,grant_skill,skill=자이언트킬링,n_turns:1,medium,재검수 수정
+X00238,2,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴.",on_destroy,상대 유닛 공방체 합 >20,∅,opponent,destroy,상대 유닛,instant,medium,공방체 합 조건
+X00239,1,"방어시, 자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소.",on_defend,자신 제외 동일 소속 아군 필드 유닛 수,∅,self,reduce_damage_taken,동일 소속 유닛 수,this_attack,medium,유닛 수 산식
+X00239,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외).,passive,자신과 같은 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X00240,1,상대가 상태보유 유닛이면 파괴,on_destroy,상대가 상태 보유 유닛,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,∅
+X00240,2,필드 소환시 망각상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=망각,n_turns:3,medium,재검수 수정
+X00240,3,"일반공격 기술부여, C-1",on_status_start,망각,∅,self,grant_skill,skill=일반공격,n_turns:3,medium,재검수 수정
+X00240,4,C-1,on_status_start,망각,∅,self,modify_coin,coin=-1,n_turns:3,medium,∅
+X00241,1,상대의 방어기술을 영구히 제거,on_attack,AP1 이상; 상대 방어기술 있음,∅,enemy_field_unit_1,remove_ability,방어기술 제거,permanent,medium,∅
+X00241,2,자신에게 제거한 방어기술을 영구히 추가부여,on_attack,AP1 이상; 상대 방어기술 있음,∅,self,grant_skill,skill=제거한 방어기술,permanent,medium,재검수 수정
+X00241,3,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드; 소환시 및 이후 매턴,∅,all_enemies,transform_card,양측 핸드·필드의 상태/섀도우 능력 유닛을 일반 유닛으로 변경,permanent,medium,∅
+X00250,1,자신과 같은 이름을 가진 아군 핸드 유닛1의 AP/HP-3,activated,같은 이름의 핸드 유닛 존재; 사용 후 AP/HP>0,∅,ally_hand_unit_one,modify_stats,ap=-3;hp=-3,n_turns:1,medium,재검수 수정
+X00250,2,해당 섀도우오라 보유 유닛의 AP/HP+3,activated,같은 이름 핸드 유닛 존재; 핸드 유닛 AP/HP>3,∅,self,modify_stats,ap=+3;hp=+3,n_turns:1,medium,재검수 수정
+X00251,1,해당 유닛에게 소울크로스 기술 부여.,activated,∅,∅,self,grant_skill,skill=소울크로스,n_turns:1,medium,재검수 수정
+X00251,2,"AP 1 이상 공격시, 상대 유닛의 유소울과 무소울의 차이로 적 필드 행동 가능한 다음 유닛 1에게 HP데미지를 준다.",on_attack,AP 1 이상,∅,next_enemy_field_unit,deal_damage,damage=유소울과 무소울의 차이;order=HP,instant,medium,재검수 수정
+X00253,1,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소.",on_defend,상대가 상태 보유 유닛,∅,self,reduce_damage_taken,2,this_attack,high,∅
+X00253,2,적 필드 시크릿 또는 에픽 등급 유닛 카드 1의 기술을 일반공격으로 변경하고 AP/DP를 1 감소시킨다.,on_damaged,적 필드 유닛이 시크릿 또는 에픽 등급,∅,enemy_field_unit_1,replace_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X00253,3,적 필드 시크릿 또는 에픽 등급 유닛 카드 1의 기술을 일반공격으로 변경하고 AP/DP를 1 감소시킨다.,on_damaged,적 필드 유닛이 시크릿 또는 에픽 등급,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X00256,1,해당 유닛은 핸드에서 필드로 직접 소환시 하급행운 상태가 2턴간 부여됩니다.,on_summon,핸드에서 필드로 직접 소환,∅,self,apply_status,status=하급행운,n_turns:2,high,재검수 수정
+X00256,2,코인 확률 20% 증가,passive,하급행운 상태 보유,∅,self,modify_coin,coin_rate=+20%,n_turns:2,medium,재검수 수정
+X00262,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 아이템 카드를 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X00264,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,∅,∅,opponent,ignore_dp,HP 직접공격,this_attack,high,∅
+X00264,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00264,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00265,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,medium,재검수 수정
+X00265,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00265,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00267,1,"AP 1이상 공격시, DP+1만큼 HP 증가.",on_attack,AP 1이상; DP>0,∅,self,modify_stats,hp=+(DP+1),this_attack,medium,재검수 수정
+X00267,2,DP=0(DP가 0일 경우 발동하지 않습니다.),on_attack,AP 1이상; DP>0,∅,self,set_stats,dp=0,this_attack,medium,재검수 수정
+X00269,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00269,2,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00269,3,상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴,on_destroy,상대 공방체 합>20,∅,last_enemy_field_unit,destroy,상대 유닛 함께 파괴,instant,medium,∅
+X00269,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00269,5,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00270,1,"AP0 이하 공격시 상대 유닛의 특수기술을 일반공격기술로 영구히 변경하고, AP/HP 영구히 3감소.",on_attack,AP0 이하,∅,opponent,replace_skill,skill=일반공격;filter=특수기술 대체,permanent,medium,재검수 수정
+X00270,2,"AP0 이하 공격시 상대 유닛의 특수기술을 일반공격기술로 영구히 변경하고, AP/HP 영구히 3감소.",on_attack,AP0 이하,∅,opponent,modify_stats,ap=-3;hp=-3,permanent,medium,재검수 수정
+X00270,3,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외).,passive,자신과 같은 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X00277,1,"AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상; 자신과 같은 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00277,2,"AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상; 자신과 같은 소속; 자신 제외,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00282,1,아군 핸드 유닛 1에 DP+1 을 한다,on_attack,AP1 이상,∅,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,medium,재검수 수정
+X00282,2,필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=클랜,n_turns:3,medium,재검수 수정
+X00282,3,"아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함)",on_status_start,클랜 상태,∅,self,modify_stats,동일 소속 유닛 수별 공방체 단계 증가(1~10),while_on_field,medium,∅
+X00288,1,"AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다.",on_attack,AP 1 이상; 상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X00290,1,"아군 필드 유닛 1,2의 AP+2, HP+1.",activated,∅,∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X00290,2,"아군 필드 유닛 1,2의 AP+2, HP+1.",activated,∅,∅,ally_field_unit_2,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X00290,3,기선제압 방어기술 1턴간 부여.,activated,∅,∅,self,grant_skill,skill=기선제압,n_turns:1,medium,재검수 수정
+X00299,1,상성아이템 : 얼음수정구,passive,∅,∅,equipped_unit,none,∅,instant,high,안내 문구
+X00299,2,"상성유니트 : 얼음거인, 아이스와쳐, 아이스엑서",passive,∅,∅,equipped_unit,none,∅,instant,high,안내 문구
+X00299,3,상성효과 : DP+1,passive,상성아이템=얼음수정구 또는 상성유니트=얼음거인·아이스와쳐·아이스엑서,∅,self,modify_stats,dp=+1,while_on_field,medium,재검수 수정
+X00308,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP1 이상,∅,self,set_attack_power,(기존 AP-1)×2,this_attack,medium,AP 감소 후 배수 산식
+X00308,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00308,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00310,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,medium,재검수 수정
+X00311,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP1 이상; 상대가 마법,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X00312,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP1 이상,∅,opponent,set_stats,ap=0,n_turns:1,high,∅
+X00312,2,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP1 이상,∅,opponent,modify_stats,dp=+1,n_turns:1,high,∅
+X00312,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00312,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00314,1,"AP 1이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다.",on_attack,AP 1이상; 현재 DP>0,∅,self,set_stats,dp=0,this_attack,medium,재검수 수정
+X00314,2,감소된 DP수치+1만큼 HP가 증가한다.,on_attack,AP 1이상; 현재 DP>0,∅,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,재검수 수정
+X00319,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00319,2,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00319,3,상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴,on_destroy,상대 공방체 합>20,∅,last_enemy_field_unit,destroy,상대 유닛 함께 파괴,instant,medium,∅
+X00319,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00319,5,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X00320,1,상대 유닛의 특수기술을 일반공격기술로 영구히 변경,on_attack,AP0 이하,∅,enemy_field_unit_1,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X00320,2,AP/HP 영구히 3감소,on_attack,AP0 이하,∅,enemy_field_unit_1,modify_stats,ap=-3;hp=-3,permanent,medium,재검수 수정
+X00320,3,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X00322,1,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,high,재검수 수정
+X00322,2,자신의 AP +2.,activated,∅,∅,self,modify_stats,ap=+2,n_turns:1,medium,재검수 수정
+X00323,1,AP 1 이상 공격시 아군 필드 자신을 제외한 같은 소속 유닛수만큼 추가 데미지.,on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(자신 제외 같은 소속 아군 필드 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X00323,2,매턴 소울코스트시에 자신을 제외한 자신과 같은 소속의 유닛은 AP/HP+1,on_soul_cost,자신 제외; 자신과 같은 소속,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00324,1,필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=클랜,n_turns:3,medium,재검수 수정
+X00324,2,"아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함)",on_status_start,클랜 상태,∅,self,modify_stats,동일 소속 유닛 수별 공방체 단계 증가(1~10),while_on_field,medium,∅
+X00329,1,"AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP 1 이상; 자신과 같은 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00329,2,"AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP 1 이상; 자신과 같은 소속; 자신 제외,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00331,1,공격 당한 유닛이 장비면 +2추가 데미지,on_attack,AP1 이상; 공격 대상=장비,∅,enemy_field_unit_1,add_bonus_damage,damage=+2;filter=피해량 가산,this_attack,medium,재검수 수정
+X00331,2,자신레벨 이상의 레벨 수치를 가진 아군 유닛 전체에게 하급 히어로 상태를 부여,on_summon,대상 레벨>=자신 레벨,∅,all_allies,apply_status,status=하급히어로,while_on_field,medium,재검수 수정
+X00331,3,아군 생성 유소울이 히어로 상태유닛과 동일 속성의 유소울만 생성하면,on_status_start,동일 속성 유소울 생성,∅,self,modify_stats,유소울 생성 수 단계별 공체 증가,while_on_field,medium,∅
+X00332,1,아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP1 이상,∅,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X00332,2,필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,∅,∅,self,apply_status,status=클랜,n_turns:3,medium,재검수 수정
+X00332,3,"아군 필드, 핸드 유닛 중 자신과 같은 소속 유닛 수에 따라 공방체 증가 (자신 포함)",on_status_start,클랜 상태,∅,self,modify_stats,동일 소속 유닛 수별 공방체 단계 증가(1~10),while_on_field,medium,∅
+X00333,1,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00333,2,"자신과 종족이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00333,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X00334,1,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X00334,2,"자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외)",on_attack,AP1 이상,,ally_hand_all,modify_stats,ap=+1;hp=+1,hand_then_1turn,medium,재검수 추가
+X00334,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,∅,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X00379,1,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 아이템을 핸드에서 소각장으로 버림,∅,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 수정
+X00391,1,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X00391,2,"공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다.(추가데미지)",on_attack,∅,∅,opponent,add_bonus_damage,damage=+(감소한 HP);filter=피해량 가산,this_attack,medium,재검수 수정
+X00394,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,medium,재검수 수정
+X00394,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X00394,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가

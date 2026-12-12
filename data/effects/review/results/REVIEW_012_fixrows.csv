@@ -1,0 +1,81 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X01369,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
+X01369,2,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01369,3,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01499,1,+1 / +1,passive,,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,high,AP 0은 변화 없음
+X01499,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,
+X01499,3,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01499,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01534,1,+1,passive,,,equipped_unit,modify_stats,ap=+1,while_equipped,high,
+X01534,2,=0,passive,,,equipped_unit,set_stats,dp=0,while_equipped,high,
+X01534,3,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,
+X01534,4,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01534,5,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01543,1,-1,passive,,,equipped_unit,modify_stats,ap=-1,while_equipped,high,재검수 수정
+X01543,2,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,재검수 수정
+X01543,3,+1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,재검수 수정
+X01543,4,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01543,5,야수제압기술부여,passive,,,equipped_unit,grant_skill,skill=야수제압,while_equipped,high,재검수 수정
+X01543,6,"상대 AP,DP=0",on_attack,AP ≥ 1; 상대가 야수; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X01543,7,HP=1,on_attack,AP ≥ 1; 상대가 야수; 공격 후,,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X01548,1,=1,passive,,,equipped_unit,set_stats,dp=1,while_equipped,high,재검수 수정
+X01548,2,=5,passive,,,equipped_unit,set_stats,hp=5,while_equipped,high,재검수 수정
+X01548,3,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
+X01548,4,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,재검수 수정
+X01548,5,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,재검수 수정
+X01563,1,+2 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,
+X01563,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,
+X01563,3,용맹공격기술부여,passive,,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,
+X01563,4,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,self,add_bonus_damage,1,this_attack,high,재검수 수정
+X01579,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,high,재검수 수정
+X01579,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
+X01579,3,주문봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=주문봉쇄,while_equipped,high,재검수 수정
+X01579,4,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X01580,1,+3,passive,,,equipped_unit,modify_stats,hp=+3,while_equipped,high,재검수 수정
+X01580,2,-10%,passive,,,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,재검수 수정
+X01580,3,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,재검수 수정
+X01580,4,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,재검수 수정
+X01606,1,+3 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,재검수 수정
+X01606,2,+15%,passive,,,equipped_unit,modify_coin,coin_rate=+15%,while_equipped,high,재검수 수정
+X01606,3,무기봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=무기봉쇄,while_equipped,high,재검수 수정
+X01606,4,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,재검수 수정
+X01622,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,재검수 수정
+X01622,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
+X01622,3,행운의증표기술부여,passive,,,equipped_unit,grant_skill,skill=행운의증표,while_equipped,high,재검수 수정
+X01622,4,"자신 파괴시, 아군 유닛 전체의 코인확률을 50% 증가시킨다",on_destroy,자신 파괴,,all_allies,modify_coin,coin_rate=+50%,n_turns:1,high,기간정리1210:Q2; 재검수 수정
+X01643,1,-1 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=-1;dp=0;hp=+3,while_equipped,high,재검수 수정
+X01643,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01643,3,저주공격기술부여,passive,,,equipped_unit,grant_skill,skill=저주공격,while_equipped,high,재검수 수정
+X01643,4,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X01660,1,0 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=+1,while_equipped,high,재검수 수정
+X01660,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01660,3,기술봉쇄기술부여,passive,,,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,high,재검수 수정
+X01660,4,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,special_skill=일반기술,n_turns:1,high,재검수 수정
+X01672,1,=2,passive,,,equipped_unit,set_stats,dp=2,while_equipped,high,재검수 수정
+X01672,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,재검수 수정
+X01672,3,돌진공격기술부여,passive,,,equipped_unit,grant_skill,skill=돌진공격,while_equipped,high,재검수 수정
+X01672,4,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,self,set_attack_power,AP+DP,this_attack,high,재검수 수정
+X01672,5,"블랙유니콘N _ DP+2, HP+3",passive,상성카드=블랙유니콘N; 황금마갑 장착,,equipped_unit,modify_stats,dp=+2;hp=+3,while_equipped,high,재검수 수정
+X01672,6,상성카드 : 블랙유니콘N,passive,상성카드=블랙유니콘N,,equipped_unit,none,,instant,high,기간정리1210:R4b; 재검수 수정
+X01674,1,=4,passive,,,equipped_unit,set_stats,ap=4,while_equipped,high,재검수 수정
+X01674,2,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,재검수 수정
+X01674,3,-5%,passive,,,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,high,재검수 수정
+X01674,4,약화공격기술부여,passive,,,equipped_unit,grant_skill,skill=약화공격,while_equipped,high,재검수 수정
+X01674,5,"AP1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X01680,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,재검수 수정
+X01680,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01680,3,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,재검수 수정
+X01680,4,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,재검수 수정
+X01680,5,AP+1,passive,"상성카드=고블린, 홉고블린, 빅고블린, 고블린자폭병, 고블린레인져, 고블린라이더, 고블린모략꾼",,equipped_unit,modify_stats,ap=+1,while_equipped,high,재검수 수정
+X01680,6,"상성카드 : 고블린, 홉고블린, 빅고블린, 고블린자폭병, 고블린레인져, 고블린라이더, 고블린모략꾼",passive,상성 카드 목록에 해당,,equipped_unit,none,,instant,high,기간정리1210:R4b; 재검수 수정
+X01688,1,+1 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=+1;dp=+2;hp=0,while_equipped,high,재검수 수정
+X01688,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01688,3,"AP+1, HP+1",passive,"상성카드=오션나이트, 미스트나이트, 터틀나이트",,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X01688,4,코인률+5%,passive,"상성카드=오션나이트, 미스트나이트, 터틀나이트",,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01688,5,"상성카드 : 오션나이트, 미스트나이트, 터틀나이트",passive,상성 카드 목록에 해당,,equipped_unit,none,,instant,high,기간정리1210:R4b; 재검수 수정
+X01698,1,+3 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,재검수 수정
+X01698,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,재검수 수정
+X01698,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,재검수 수정
+X01698,4,HP+2,passive,"상성카드=태양전사, 성전사, 신성의전사",,equipped_unit,modify_stats,hp=+2,while_equipped,high,재검수 수정
+X01698,5,코인확률 +5%,passive,"상성카드=태양전사, 성전사, 신성의전사",,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,재검수 수정
+X01698,6,"상성카드 : 태양전사, 성전사, 신성의전사",passive,상성 카드 목록에 해당,,equipped_unit,none,,instant,high,기간정리1210:R4b; 재검수 수정

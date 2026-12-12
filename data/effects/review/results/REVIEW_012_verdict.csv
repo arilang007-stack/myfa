@@ -1,0 +1,67 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00348,OK,c1→r1; c2→r2; c3→r3,,
+X00349,OK,c1→r1; c2→r2; c3→r3,,
+X01316,OK,c1→r1; c2→r2; c3→r3,,
+X01344,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01345,OK,c1→r1; c2→r2; c3→r3,,
+X01350,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01355,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01356,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01365,OK,c1→r1; c2→r2; c3→r3; c4→r4+r5,,
+X01369,FIX,c1→r1; c2→r2; c3→r3,TARGET,r3: 원문은 자신보다 높거나 같은 레벨의 상대를 공격할 때 자신의 AP+1이라고 규정하므로 add_bonus_damage의 대상은 opponent가 아니라 self여야 합니다.
+X01373,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01380,OK,c1→r1; c2→r2; c3→r3,,
+X01397,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01398,OK,c1→r1; c2→r2; c3→r3,,
+X01401,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01420,OK,c1→r1; c2→r2; c3→r3,,
+X01428,OK,c1→r1; c2→r2; c3→r3,,
+X01432,OK,c1→r1; c2→r2; c3→r3,,
+X01433,OK,c1→r1; c2→r2; c3→r3,,
+X01438,OK,c1→r1; c2→r2; c3→r3,,
+X01443,OK,c1→r1; c2→r2; c3→r3,,
+X01457,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01458,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01469,OK,c1→r1; c2→r2; c3→r3,,
+X01477,OK,c1→r1; c2→r2; c3→r3,,
+X01488,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01492,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01494,OK,c1→r1; c2→r2; c3→r5; c4→r3; c5→r4,,
+X01495,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01496,OK,c1→r1; c2→r2; c3→r3,,
+X01499,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,r4: 원문은 자신보다 높거나 같은 레벨의 상대를 공격할 때 자신의 AP+1이라고 규정하므로 add_bonus_damage의 대상은 opponent가 아니라 self여야 합니다.
+X01502,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01505,OK,c1→r1; c2→r2; c3→r3,,
+X01521,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01534,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET,r5: 원문은 자신보다 높거나 같은 레벨의 상대를 공격할 때 자신의 AP+1이라고 규정하므로 add_bonus_damage의 대상은 opponent가 아니라 self여야 합니다.
+X01535,OK,c1→r1; c2→r2; c3→r3,,
+X01537,OK,c1→r1; c2→r2; c3→r3,,
+X01542,OK,c1→r1; c2→r2; c3→r3+r4,,
+X01543,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6+r7,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01545,OK,c1→r1; c2→r2; c3→r3,,
+X01548,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01555,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01563,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,r4: 원문은 자신보다 높거나 같은 레벨의 상대를 공격할 때 자신의 AP+1이라고 규정하므로 add_bonus_damage의 대상은 opponent가 아니라 self여야 합니다. / 사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01579,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01580,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01606,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01613,OK,c1→r1; c2→r2; c3→r3,,
+X01615,OK,c1→r1; c2→r2; c3→r3+r4,,
+X01617,OK,c1→r1; c2→r2; c3→r3,,
+X01619,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01622,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01629,OK,c1→r1; c2→r2; c3→r3; c4→r4,,
+X01643,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01648,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01660,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01666,OK,c1→r1; c2→r2; c3→r3,,
+X01672,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5+r6,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01674,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01679,OK,c1→r1; c2→r2; c3→r3,,
+X01680,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5+r6,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01685,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01688,FIX,c1→r1; c2→r2; c3→r3+r4+r5,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).
+X01694,OK,c1→r1; c2→r2; c3→r3; c4→r4+r5,,
+X01695,OK,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,,
+X01697,OK,c1→r1; c2→r2; c3→r3; c4→r4+r5,,
+X01698,FIX,c1→r1; c2→r2; c3→r3; c4→r4+r5+r6,TARGET,사용자 확인: 아이템 코인확률은 장착한 유닛에게만 적용(equipped_unit).

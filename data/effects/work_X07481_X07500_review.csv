@@ -1,0 +1,78 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07481,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,,,enemy_hand_card_one,other,소환 유소울=+2,instant,medium,소환 유소울 증감에 대응하는 허용 operation 부재; 상성효과는 후속 분리 예정
+X07482,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,,,enemy_hand_card_one,other,소환 유소울=+2,instant,medium,소환 유소울 증감에 대응하는 허용 operation 부재; 상성효과는 후속 분리 예정
+X07483,1,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,,,enemy_hand_card_one,other,소환 유소울=+2,instant,medium,소환 유소울 증감에 대응하는 허용 operation 부재; 상성효과는 후속 분리 예정
+X07484,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07485,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07486,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07487,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07488,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07489,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07490,1,"AP 1이상 공격시, 아군 핸드 마법 또는 인첸트 카드 1의 소환소울이 1 감소한다(무소울부터 감소 최대 2레벨).",on_attack,AP ≥ 1,,ally_hand_card_one,other,소환 소울 -1; 무소울 우선; 최대 2레벨,instant,medium,소환 비용 감소 operation 후보. 1차 강화 카드 소각 시 무소울 생성 및 상성 부가효과는 후속 분리 예정
+X07491,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07492,1,공격시 자신의 HP+1,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07493,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,medium,
+X07494,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07496,1,다크엘프 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07497,1,불의정령 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07498,1,펭귄대장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07499,1,아마조네스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07500,1,호문클루스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07481,2,여름의길단 → 해변의길단 HC+1,passive,상성 카드=해변의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07481,3,"여름의길단 → 해변의길단 HC+1, AP/HP+1",passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07481,4,해변의길단 → 여름의길단 HC+1,passive,상성 카드=해변의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07481,5,"해변의길단 → 여름의길단 HC+1, AP/HP+1",passive,상성 카드=해변의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07482,2,여름의슈 → 해변의슈 DC+1,passive,상성 카드=해변의슈,,self,other,DC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07482,3,"여름의슈 → 해변의슈 DC+1, AP/HP+1",passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07482,4,해변의슈 → 여름의슈 AC+1,passive,상성 카드=해변의슈,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07482,5,"해변의슈 → 여름의슈 AC+1, AP/HP+1",passive,상성 카드=해변의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07483,2,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=해변의람히르,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07483,3,"여름의람히르 → 해변의람히르 HC+1, AP/HP+1",passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07483,4,해변의람히르 → 여름의람히르 코인확률+10%,passive,상성 카드=해변의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07483,5,"해변의람히르 → 여름의람히르 코인확률+10%, AP/HP+1",passive,상성 카드=해변의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,2,해변의마왕 → 여름의마왕 HC-1,passive,상성 카드=여름의마왕,,self,other,HC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07484,3,"해변의마왕 → 여름의마왕 HC-1, AP/HP+1",passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,4,여름의마왕 → 해변의마왕 HC-1,passive,상성 카드=여름의마왕,,self,other,HC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07484,5,"여름의마왕 → 해변의마왕 HC-1, AP/HP+1",passive,상성 카드=여름의마왕,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07485,2,해변의메이 → 여름의메이 DC-1,passive,상성 카드=여름의메이,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07485,3,"해변의메이 → 여름의메이 DC-1, AP/HP+1",passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07485,4,여름의메이 → 해변의메이 DC-1,passive,상성 카드=여름의메이,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07485,5,"여름의메이 → 해변의메이 DC-1, AP/HP+1",passive,상성 카드=여름의메이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07486,2,해변의기사 → 여름의기사 AC+1,passive,상성 카드=여름의기사,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07486,3,AP/HP+1,passive,상성 카드=여름의기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07486,4,여름의기사 → 해변의기사 HC+2,passive,상성 카드=여름의기사,,self,other,HC+2,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07486,5,HP+1,passive,상성 카드=여름의기사,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07487,2,해변의유이 → 여름의유이 HC+1,passive,상성 카드=여름의유이,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07487,3,AP/HP+1,passive,상성 카드=여름의유이,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07487,4,여름의유이 → 해변의유이 HC+2,passive,상성 카드=여름의유이,,self,other,HC+2,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07487,5,HP+1,passive,상성 카드=여름의유이,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07488,2,해변의길단 → 여름의길단 HC+1,passive,상성 카드=여름의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07488,3,"해변의길단 → 여름의길단 HC+1, AP/HP+1",passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07488,4,여름의길단 → 해변의길단 HC+1,passive,상성 카드=여름의길단,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07488,5,"여름의길단 → 해변의길단 HC+1, AP/HP+1",passive,상성 카드=여름의길단,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07489,2,해변의슈 → 여름의슈 AC+1,passive,상성 카드=여름의슈,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07489,3,"해변의슈 → 여름의슈 AC+1, AP/HP+1",passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07489,4,여름의슈 → 해변의슈 DC+1,passive,상성 카드=여름의슈,,self,other,DC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07489,5,"여름의슈 → 해변의슈 DC+1, AP/HP+1",passive,상성 카드=여름의슈,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07490,2,해변의람히르 → 여름의람히르 코인확률+10%,passive,상성 카드=여름의람히르,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07490,3,"해변의람히르 → 여름의람히르 코인확률+10%, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07490,4,여름의람히르 → 해변의람히르 HC+1,passive,상성 카드=여름의람히르,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07490,5,"여름의람히르 → 해변의람히르 HC+1, AP/HP+1",passive,상성 카드=여름의람히르,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07484,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07485,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07486,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07487,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07488,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07489,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07490,6,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 카드 공통 규칙
+X07495,1,1개 : 1차강화,on_kill,아군 핸드 유닛 무소울=1,,ally_hand_unit_one,replace_skill,skill=1차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
+X07495,2,2개 : 2차강화,on_kill,아군 핸드 유닛 무소울=2,,ally_hand_unit_one,replace_skill,skill=2차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
+X07495,3,3개 : 3차강화,on_kill,아군 핸드 유닛 무소울=3,,ally_hand_unit_one,replace_skill,skill=3차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
+X07495,4,4개 : 4차강화,on_kill,아군 핸드 유닛 무소울=4,,ally_hand_unit_one,replace_skill,skill=4차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
+X07495,5,5이상 : 5차강화,on_kill,아군 핸드 유닛 무소울 ≥ 5,,ally_hand_unit_one,replace_skill,skill=5차강화,permanent,medium,기존 능력을 제거하고 해당 강화능력으로 교체
+X07491,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
+X07492,4,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
+X07493,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
+X07494,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,,,own_player,generate_soul,무소울=+1;유소울=+1,while_on_field,medium,2차 강화 카드의 필드 효과
+X07492,2,스트롱빈N → 쓰론빈 : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07492,3,쓰론빈 → 스트롱빈N : AP+1 HP+1,passive,상성 카드=스트롱빈N,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과

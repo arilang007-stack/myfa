@@ -1,0 +1,46 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07521,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07521,2,"메탈해츨링 → 실버드래곤[N] : AC+1, AP/HP+1.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,AC+1은 별도 other 행으로 보존 예정
+X07522,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07522,2,"라의분신 → 라[N] : C+1, HP+1.",passive,상성 카드 적용 시,,self,modify_stats,hp=+1,while_on_field,medium,C+1 별도 other 행으로 보존 예정
+X07523,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07523,2,소녀천사 → 아크엔젤[N] : AP/DP/HP+1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07524,1,"소년천사 → 타락천사[N] : AC+1, AP/HP+1.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,AC+1 별도 other 행으로 보존 예정
+X07525,1,"리틀데빌 → 아크데빌[N] : DC-1, AP/HP+1.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,DC-1 별도 other 행으로 보존 예정
+X07526,1,"소년타이탄 → 타이탄[N] : AP/HP+1, +10%.",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,"+10%의 대상/의미 미확정, 별도 보류 예정"
+X07527,1,"리틀레이디 → 엘더엘프[N] : AC+1, AP/HP+1",passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,AC+1 별도 other 행으로 보존 예정
+X07527,2,"엘더엘프N -> 샤일에데스 : HP+2, HC+1",passive,상성 효과,,self,modify_stats,hp=+2,while_on_field,medium,HC+1 별도 other 행으로 보존 예정
+X07529,1,HP+1,passive,상성 카드 적용 시,,self,modify_stats,hp=+1,while_on_field,medium,상성 효과의 HP 증가; C+1은 별도 행
+X07530,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,용맹공격 사용자 확정 규칙 적용
+X07530,2,소녀천사 → 아크엔젤[N] : AP/DP/HP+1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07531,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X07531,2,엔트 카드는 소환시 열매맺기 상태가 영구부여되어 소환됩니다.,on_summon,,,self,apply_status,status=열매맺기,permanent,high,
+X07531,3,킬 수 0 : 체력의사과 ( 0 / 0 / +2 ),on_soul_cost,킬 수=0,,self,equip_card,체력의사과;ap=0;dp=0;hp=+2,instant,medium,아이템이 있을 땐 기존 장착 아이템을 교체하여 장착
+X07531,4,킬 수 1~2 : 홍과 ( 흡혈공격 0 / =1 / +1 ),on_soul_cost,킬 수=1~2,,self,equip_card,홍과;skill=흡혈공격;ap=0;dp=1;hp=+1,instant,medium,아이템이 있을 땐 기존 장착 아이템을 교체하여 장착
+X07531,5,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ),on_soul_cost,킬 수 ≥ 3,,self,equip_card,황금사과;ap=+2;dp=0;hp=+4,instant,medium,아이템이 있을 땐 기존 장착 아이템을 교체하여 장착
+X07532,1,스켈톤 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07533,1,버서커 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07534,1,빙마녀 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07540,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 DP-적 DP),this_attack,medium,DP 차이 절댓값으로 해석; 수치 방향은 원문에 따름
+X07540,2,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,아이템 제한 없음;소울 비용=0;아이템 레벨<자신 레벨,instant,high,3차 강화 유닛 공통 장착 규칙
+X07535,1,"적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태가 없는 유닛,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07535,2,"해당 유닛은 필드 소환시, 결계해제상태가 3턴간 부여됩니다.",on_summon,,,self,apply_status,status=결계해제,n_turns:3,high,
+X07535,3,"인첸트카드 발동 페이즈시, 상태 보유 유닛의 슬롯 맨 위 인첸트카드 1을 파괴시킨다.",on_status_start,status=결계해제,,slot_enchant,destroy,,instant,medium,슬롯 최상단 인첸트 1장 파괴
+X07535,4,리자드현자 → 엘리트리자드 : AP +1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1,while_on_field,medium,
+X07535,5,엘리트리자드 → 리자드현자 : AP/HP +1.,passive,상성 카드 적용 시,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07536,1,약초채집가 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07537,1,쥬얼콜렉터 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07538,1,고대의사냥꾼 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07539,1,웨이트리스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07528,1,자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,high,공포공격; 용맹공격의 추가 데미지 규칙과 구분
+X07521,3,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07522,3,C+1,passive,상성 카드 적용,,self,other,C+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07524,2,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07525,2,DC-1,passive,상성 카드 적용,,self,other,DC-1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07526,2,+10%,passive,상성 카드 적용,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07527,3,AC+1,passive,상성 카드 적용,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07527,4,HC+1,passive,상성 카드 적용,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07529,2,C+1,passive,상성 카드=라의분신,,self,other,C+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07528,2,AC+1,passive,상성 카드=메탈해츨링,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07528,3,AP/HP+1,passive,상성 카드=메탈해츨링,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07540,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명

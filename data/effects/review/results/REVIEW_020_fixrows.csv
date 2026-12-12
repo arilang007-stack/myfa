@@ -1,0 +1,87 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X04516,1,적 핸드1이 유닛이면 아군 핸드 유닛 카드 1 아군 필드 다음 위치에 소환,activated,적 핸드 카드1 종류=유닛,∅,next_ally_field_unit,move_card,source=아군 핸드 유닛 카드1;destination=아군 필드 다음 위치,instant,high,유닛 카드 분기: 같은 종류의 아군 핸드 유닛을 다음 위치에 소환.
+X04516,2,마법카드면 아군 핸드 마법카드 1 아군 필드 다음 위치에 소환,activated,적 핸드 카드1 종류=마법,∅,next_ally_field_unit,move_card,source=아군 핸드 마법 카드1;destination=아군 필드 다음 위치,instant,high,마법 카드 분기: 같은 종류의 아군 핸드 마법을 다음 위치에 소환.
+X04516,3,아이템이면 아군 핸드 아이템카드 1 아군 필드 유닛1에게 장착,activated,적 핸드 카드1 종류=아이템,∅,ally_field_unit_1,equip_card,card=아군 핸드 아이템 카드1;target=아군 필드 유닛1,instant,high,아이템 분기: 같은 종류의 아군 핸드 아이템을 아군 필드 유닛1에 장착.
+X04516,4,지형이면 아군 핸드 지형 카드 1 아군 백필드 빈공간에 소환,activated,적 핸드 카드1 종류=지형,∅,ally_backfield_terrain,create_card,card=아군 핸드 지형 카드1;destination=아군 백필드 빈 공간,instant,high,지형 분기: 같은 종류의 아군 핸드 지형을 아군 백필드 빈 공간에 배치.
+X04518,1,각각 아군 핸드 금속 카드의 레벨만큼 공방체 단계별 데미지.,activated,∅,∅,all_enemies,deal_damage,target_count=아군 남은 금속 소울 수;damage=해당 슬롯 아군 핸드 금속 카드 레벨;order=AP→DP→HP;matching=슬롯번호,instant,high,재검수 수정
+X04525,1,적 필드 유닛 전체 공체감소.,activated,∅,∅,all_enemies,modify_stats,ap=-아군 필드 뱀파이어 종족 유닛 수;hp=-동일 수,n_turns:1,high,아군 필드 뱀파이어 종족 유닛 수만큼 적군 전체 AP·HP 감소.
+X04525,2,아군 핸드 유닛1이 뱀파이어종족이면 뱀파릭피어로 교체.,activated,아군 핸드 유닛1이 뱀파이어 종족,∅,ally_hand_unit_one,transform_card,replacement=뱀파릭피어,instant,high,재검수 수정
+X04526,1,"아군 필드 조커소속 유닛1을 아군 핸드 빈 공간1로 이동 후,",activated,아군 핸드 빈 공간 존재; 조커소속 유닛1,∅,ally_field_unit_1,move_card,source=아군 필드 조커 소속 유닛1;destination=아군 핸드 빈 공간1,instant,high,재검수 수정
+X04526,2,적 필드 유닛1 속박상태 1턴간 부여하여 아군 필드 다음 위치 이동,activated,∅,∅,enemy_field_unit_1,apply_status,status=속박,n_turns:1,high,재검수 수정
+X04526,3,적 필드 유닛1 속박상태 1턴간 부여하여 아군 필드 다음 위치 이동,activated,∅,∅,next_ally_field_unit,move_card,source=적군 필드 유닛1;destination=아군 필드 다음 위치,instant,high,재검수 추가
+X04527,1,일루전트렌스 기술을 영구히 부여.,activated,일루전종족,∅,all_allies,grant_skill,skill=일루젼트렌스;filter=아군 필드 일루전 종족 유닛,permanent,high,재검수 수정
+X04528,1,"아군 필드 독종족 유닛 1의 AP로 적 필드 유닛 1에게,",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=아군 필드 독 종족 유닛1 AP;order=DP→HP;target=적군 필드 유닛1,instant,high,아군 필드 독 종족 유닛1 AP만큼 적군 유닛1 방체 단계 피해.
+X04528,2,"아군 핸드 독종족 유닛1의 AP로 적 필드 맨 뒤 유닛1에게 방체 단계별 데미지를 주고,",activated,∅,∅,last_enemy_field_unit,deal_damage,damage=아군 핸드 독 종족 유닛1 AP;order=DP→HP;target=적군 필드 맨 뒤 유닛,instant,high,아군 핸드 독 종족 유닛1 AP만큼 적군 맨 뒤 유닛 방체 단계 피해.
+X04528,3,아군 핸드 독종족 유닛1의 AP=0.,activated,독종족,∅,ally_hand_unit_one,set_stats,ap=0;target=아군 핸드 독 종족 유닛1,instant,high,재검수 수정
+X04530,1,"""골렘의심장""으로 교체 후",activated,아군 핸드 골렘 종족 유닛 존재; 골렘종족,∅,ally_hand_unit_one,transform_card,replacement=골렘의심장;target=아군 핸드 골렘 종족 유닛1,instant,high,재검수 수정
+X04530,2,"적필드 마법1 낙석으로 교체,",activated,앞 단계 아군 핸드 교체 성공;적군 필드 마법1 존재,∅,enemy_field_unit_1,transform_card,replacement=낙석;target=적군 필드 마법1,instant,high,적군 필드 마법1을 낙석으로 교체.
+X04530,3,골렘종족 유닛1에게,activated,앞 단계 교체 실패; 골렘종족,∅,ally_field_unit_1,equip_card,card=골렘의심장;target=아군 필드 골렘 종족 유닛1,while_equipped,high,재검수 수정
+X04531,1,아군 핸드 엔젤종족 유닛 다음 위치 소환.,activated,아군 핸드 엔젤 유닛 레벨≤아군·적군 필드 유닛 킬 수 합,∅,next_ally_field_unit,move_card,source=조건을 만족하는 아군 핸드 엔젤 종족 유닛;destination=아군 필드 다음 위치,instant,high,필드 양측 킬 수 합 이하 레벨의 핸드 엔젤 유닛 소환.
+X04531,2,소환된 수만큼 소각장 맨 위 유닛 아군 핸드로 이동.,activated,앞 단계 소환 수; 유닛 카드,∅,ally_discard_pile,move_card,source=아군 소각장 맨 위 유닛;count=앞 단계 소환 수;destination=아군 핸드,instant,high,재검수 수정
+X04536,1,"아군 필드 휴먼 유닛1,2 피닉스소드 장착.",activated,"적군 필드 비스트 종족 유닛 존재; 휴먼종족 유닛 1,2",∅,all_allies,equip_card,card=피닉스소드;target=아군 필드 휴먼 종족 유닛1·2,while_equipped,high,재검수 수정
+X04536,2,없으면 피닉스보우 장착.,activated,"적군 필드 비스트 종족 유닛 없음; 휴먼종족 유닛 1,2",∅,all_allies,equip_card,card=피닉스보우;target=아군 필드 휴먼 종족 유닛1·2,while_equipped,high,재검수 수정
+X04539,1,아군 필드 일루전종족 유닛 전체는 공방체 1 증가 후,activated,일루전종족,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1;filter=아군 필드 일루전 종족 유닛,n_turns:1,high,재검수 수정
+X04539,2,아군 핸드 카드수X10%로 코인확률 증가.,activated,일루전종족,∅,all_allies,modify_coin,coin_rate=+(아군 핸드 카드 수×10%);filter=아군 필드 일루전 종족 유닛,n_turns:1,high,재검수 수정
+X04543,1,"아군 필드 독종족 유닛 AP/HP +2,",activated,아군 필드 독 종족 유닛 1개 이상 필요; 독종족,∅,all_allies,modify_stats,ap=+2;hp=+2;filter=아군 필드 독 종족 유닛,n_turns:1,high,재검수 수정
+X04543,2,적 필드 독종족 아닌 유닛은 AP/HP -1.,activated,아군 필드 독 종족 유닛 1개 이상 필요; 독종족이 아닌 유닛,∅,all_enemies,modify_stats,ap=-1;hp=-1;filter=적군 필드 독 종족이 아닌 유닛,n_turns:1,high,재검수 수정
+X04544,1,아군 적군 각각 핸드 최고레벨 유닛 1을,activated,∅,∅,last_ally_field_unit,move_card,source=아군 핸드 최고 레벨 유닛1;destination=아군 필드 맨 뒤;status=행동가능,instant,high,아군 핸드 최고 레벨 유닛1을 아군 필드 맨 뒤 행동 가능 소환.
+X04544,2,필드 맨 뒤에 행동가능으로 소환.,activated,∅,∅,last_enemy_field_unit,move_card,source=적군 핸드 최고 레벨 유닛1;destination=적군 필드 맨 뒤;status=행동가능,instant,high,적군 핸드 최고 레벨 유닛1을 적군 필드 맨 뒤 행동 가능 소환.
+X04544,3,부여하여 소환.,activated,소환 유닛=레아이이르,∅,last_ally_field_unit,apply_status,status=중급강화,n_turns:2,high,재검수 수정
+X04544,4,부여하여 소환.,activated,소환 유닛=레아이이르,∅,last_enemy_field_unit,apply_status,status=중급강화,n_turns:2,high,재검수 추가
+X04546,1,아군 필드 유닛1의 HP증가 후 AP는 *0,activated,아군 백필드 금속 지형 수>아군 필드 유닛 수,∅,ally_field_unit_1,modify_stats,hp=+(아군 백필드 금속 지형 수-아군 필드 유닛 수),n_turns:1,high,재검수 수정
+X04546,2,아군 필드 유닛1의 HP증가 후 AP는 *0,activated,아군 백필드 금속 지형 수>아군 필드 유닛 수,∅,ally_field_unit_1,set_stats,ap=*0,n_turns:1,high,재검수 추가
+X04548,1,"강한공포공격, 기선제압 기술 영구부여하고",activated,비스트종족,∅,all_allies,grant_skill,skill=강한공포공격,permanent,high,재검수 수정
+X04548,2,"강한공포공격, 기 / 선제압 기술 영구부여하고",activated,비스트종족,∅,all_allies,grant_skill,skill=기선제압,permanent,high,재검수 추가
+X04548,3,AP/DP+1,activated,비스트종족,∅,all_allies,modify_stats,ap=+1;dp=+1;filter=아군 필드 비스트 종족 유닛,n_turns:1,high,재검수 수정
+X04548,4,아군 소각장 유닛1 아군 핸드로 이동.,activated,아군 핸드 빈 공간 수>적군 핸드 빈 공간 수; 유닛 카드,∅,ally_discard_pile,move_card,source=아군 소각장 유닛1;destination=아군 핸드 빈 공간,instant,high,재검수 수정
+X04550,1,적 필드카드1은 적 핸드 빈공간으로 이동.,activated,아군 핸드 카드1 레벨=적군 필드 카드1 레벨;적 핸드 빈 공간 존재,∅,enemy_field_unit_1,move_card,source=적군 필드 카드1;destination=적군 핸드 빈 공간,instant,high,재검수 수정
+X04550,2,동일한 카드1을 아군필드 맨 뒤에 생성.(행동불능),activated,앞 단계 이동 성공,∅,last_ally_field_unit,create_card,card=앞 단계 이동된 적군 카드1;status=행동불능;position=아군 필드 맨 뒤,instant,high,이동된 카드와 동일한 카드를 아군 필드 맨 뒤 행동불능으로 생성.
+X04552,1,아군 필드 엔젤종족 유닛 공체 증가 후,activated,엔젤종족,∅,all_allies,modify_stats,ap=+아군 백필드 성당내부 수;hp=+동일 수;filter=아군 필드 엔젤 종족 유닛,n_turns:1,high,재검수 수정
+X04552,2,아군 핸드 엔젤종족 유닛 수만큼 다음턴 무소울 생성.,activated,∅,∅,own_player,generate_soul,type=무소울;count=아군 핸드 엔젤 종족 유닛 수;when=next_turn,instant,high,아군 핸드 엔젤 유닛 수만큼 다음 턴 무소울 생성.
+X04557,1,HP 데미지.,activated,아군 필드 유닛1 이상 필요,∅,ally_field_unit_1,deal_damage,hp_damage=아군 핸드·필드 불속성 카드 수 합;targets=아군 필드 유닛1 및 적군 필드 맨 뒤 유닛,instant,high,재검수 수정
+X04557,2,HP 데미지.,activated,아군 필드 유닛1 이상 필요,∅,last_enemy_field_unit,deal_damage,hp_damage=아군 핸드·필드 불속성 카드 수 합,instant,high,재검수 추가
+X04558,1,"아군핸드 뮤턴트종족 유닛 모두 소각 후,",activated,뮤턴트종족 유닛,∅,ally_hand_all,discard_card,target=아군 핸드 뮤턴트 종족 유닛 전체,instant,high,재검수 수정
+X04558,2,소각한 수만큼 아군 적군 필드 다음 위치에 볼케이노카드 소환.,activated,앞 단계에서 소각한 뮤턴트 유닛 수,∅,next_ally_field_unit,create_card,card=볼케이노;count=소각한 뮤턴트 유닛 수,instant,high,재검수 수정
+X04558,3,소각한 수만큼 아군 적군 필드 다음 위치에 볼케이노카드 소환.,activated,앞 단계에서 소각한 뮤턴트 유닛 수,∅,next_enemy_field_unit,create_card,card=볼케이노;count=소각한 뮤턴트 유닛 수,instant,high,재검수 추가
+X04563,1,적 필드 카드 1의 레벨에 따라 적 필드 유닛 전체 공체감소,activated,적 필드 카드1 레벨 1~2,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X04563,2,적 필드 카드 1의 레벨에 / 따라 적 필드 유닛 전체 / 공체감소.,activated,적 필드 카드1 레벨 3~5,∅,all_enemies,modify_stats,ap=-2;hp=-2,n_turns:1,high,재검수 추가
+X04563,3,적 필드 카드 1의 레벨에 / 따라 적 필드 유닛 전체 / 공체감소.,activated,적 필드 카드1 레벨 6~7,∅,all_enemies,modify_stats,ap=-3;hp=-3,n_turns:1,high,재검수 추가
+X04563,4,적 필드 카드 1의 레벨에 / 따라 적 필드 유닛 전체 / 공체감소.,activated,적 필드 카드1 레벨≥8,∅,all_enemies,modify_stats,ap=-4;hp=-4,n_turns:1,high,재검수 추가
+X04566,1,아군 필드 킬수 제일 높은 유닛 1의 킬수가 적 필드 최고레벨 유닛 1의 킬수보다 높으면 적 해당 유닛은 적 핸드 빈공간 1로 이동.,activated,아군 최고 킬수 유닛의 킬수>적군 최고 레벨 유닛의 킬수;적 핸드 빈 공간 존재,∅,enemy_field_unit_highest_level,move_card,source=적군 필드 최고 레벨 유닛1;destination=적군 핸드 빈 공간,instant,high,재검수 수정
+X04568,1,아군 적군 필드 유닛 1은 각자 자신 핸드 유닛 1의 AP수치로 HP데미지.,activated,아군 핸드 유닛1 존재;적군 핸드 유닛1 존재,∅,ally_field_unit_1,deal_damage,hp_damage=아군 핸드 유닛1 AP,instant,high,재검수 수정
+X04568,2,아군 적군 필드 유닛 1은 각자 자신 핸드 유닛 1의 AP수치로 HP데미지.,activated,아군 핸드 유닛1 존재;적군 핸드 유닛1 존재,∅,enemy_field_unit_1,deal_damage,hp_damage=적군 핸드 유닛1 AP,instant,high,재검수 추가
+X04570,1,아군 필드 비스트종족 유닛 1 파괴,activated,아군 필드 비스트 종족 유닛 존재,∅,ally_field_unit_1,destroy,target=아군 필드 비스트 종족 유닛1,instant,high,아군 필드 비스트 종족 유닛1 파괴.
+X04570,2,해당 유닛 HP로 적 필드 유닛 1부터 HP단계별 데미지,activated,앞 단계 파괴 성공,∅,all_enemies,deal_damage,damage=파괴된 아군 유닛 HP;order=적군 필드 앞에서부터;type=HP 단계별,instant,high,재검수 수정
+X04570,3,적 필드 유닛 전체 AP 3 감소.,activated,앞 단계 효과 실행,∅,all_enemies,modify_stats,ap=-3,n_turns:1,high,적군 필드 유닛 전체 AP 3 감소.
+X04571,1,아군 필드 아이템을 장착한 골렘종족 유닛의 DP수치 합으로 적 필드 유닛 1부터 방체 단계별 데미지.,activated,아군 필드 아이템 장착 골렘 종족 유닛 존재; 골렘종족;아이템 장착,∅,all_enemies,deal_damage,damage=아군 필드 아이템 장착 골렘 종족 유닛 DP 합;order=적군 필드 앞에서부터;type=방체 단계별,instant,high,재검수 수정
+X04572,1,적 필드 마법 1 파괴 후,activated,적 필드 마법1 존재,∅,enemy_field_unit_1,destroy,target=적군 필드 마법1,instant,high,적군 필드 마법 카드 중 첫 번째를 파괴.
+X04572,2,파괴된 마법 카드 레벨의 절반(내림)만큼 적 핸드 카드 순서대로 소각.,activated,앞 단계 파괴 성공,∅,enemy_hand_all,discard_card,count=floor(파괴된 마법 레벨/2);target=적군 핸드 앞에서부터,instant,high,재검수 수정
+X04575,1,아군 소각장 유닛수의 절반(내림)을 공체로 지닌 스피리츄얼 유닛 카드 1을 필드 다음 위치에 소환,activated,아군 소각장 유닛 카드 5장 이상,∅,next_ally_field_unit,create_card,card=스피리츄얼;ap=floor(아군 소각장 유닛 카드 수/2);hp=floor(아군 소각장 유닛 카드 수/2);destination=아군 필드 다음 위치,instant,high,아군 소각장 유닛 카드 수 절반(내림)을 AP·HP로 가진 스피리츄얼 유닛 1장 소환.
+X04575,2,아군 소각장 유닛카드 5장 소각.,activated,앞 단계 소환 성공;아군 소각장 유닛 카드 5장 이상; 유닛 카드,∅,ally_discard_pile,discard_card,target=아군 소각장 유닛 카드 5장;selection=맨 위부터,instant,high,재검수 수정
+X04576,1,"뱀파이어종족 유닛 1,2에게 속박공격기술을 부여한다",activated,"뱀파이어종족 유닛 1,2",∅,all_allies,grant_skill,"skill=속박공격;filter=뱀파이어 종족 유닛1,2",n_turns:1,high,재검수 수정
+X04688,1,아군 핸드 빈공간만큼의 유소울을 가진 적 필드유닛1을 적 덱 랜덤 위치로 이동,activated,적 필드에 유닛1의 유소울이 아군 핸드 빈 공간 수와 일치,∅,enemy_field_unit_1,move_card,source=적군 필드 유닛1;destination=적군 덱 랜덤 위치,instant,high,재검수 수정
+X04688,2,적 핸드 카드 수이하 만큼의 유소울인 아군 필드 유닛 전체 코인을 50% 증가,activated,유소울 수≤적군 핸드 카드 수,∅,all_allies,modify_coin,coin_probability=+50%;filter=유닛 유소울 수가 적 핸드 카드 수 이하,instant,high,재검수 수정
+X04699,1,아군 핸드 유닛1을 아군 필드 다음 위치에 복사 생성,activated,무소울 수와 남은 물소울 수 일치,∅,next_ally_field_unit,create_card,card=아군 핸드 유닛1 복사;count=1;position=next,instant,high,재검수 수정
+X04699,2,일루젼디펜스 기술을 영구히 부여.,activated,무소울 수와 남은 물소울 수 일치,∅,next_ally_field_unit,grant_skill,skill=일루젼디펜스,permanent,high,재검수 수정
+X04706,1,적 필드 유닛 전체에게 무한턴의 열사상태 부여.,activated,∅,∅,all_enemies,apply_status,status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체,persistent,high,재검수 수정
+X04713,1,앞 슬롯에 위치하는 아군 유닛 전체는 호러네크리스를 장착,activated,아군 필드 네크로멘서 소속 유닛1보다 앞 슬롯의 유닛,∅,all_allies,equip_card,card=호러네크리스,while_equipped,high,재검수 수정
+X04713,2,뒷슬롯에 위치하는 아군 유닛 전체는 네크로로아 장착,activated,아군 필드 네크로멘서 소속 유닛1보다 뒷 슬롯의 유닛,∅,all_allies,equip_card,card=네크로로아,while_equipped,high,재검수 수정
+X04717,1,리자드종족 유닛 1의 AP로 적 필드 유닛1 HP데미지,activated,리자드종족 유닛 1,∅,enemy_field_unit_1,deal_damage,damage=아군 필드 리자드 유닛1 AP;type=HP,instant,high,재검수 수정
+X04717,2,리자드 유닛 2의 AP로 적 필드 유닛 2 방체 단계별 데미지,activated,리자드종족 유닛 2,∅,enemy_field_unit_2,deal_damage,damage=아군 필드 리자드 유닛2 AP;order=DP→HP,instant,high,재검수 수정
+X04717,3,리자드 유닛 3의 AP로 적 필드 유닛 3 공방체 단계별 데미지,activated,리자드종족 유닛 3,∅,enemy_field_unit_3,deal_damage,damage=아군 필드 리자드 유닛3 AP;order=AP→DP→HP,instant,high,재검수 수정
+X04720,1,솔져 소속 유닛 수로 적 필드 유닛 전체 방체 단계별 데미지,activated,솔져소속 유닛 수 기준,∅,all_enemies,deal_damage,damage=아군 필드 솔져 소속 유닛 수;order=DP→HP,instant,high,재검수 수정
+X04720,2,아군 핸드 솔져 소속 유닛 수로 적 필드 유닛 전체 AP 감소,activated,아군 핸드 솔져소속 유닛 수 기준,∅,all_enemies,modify_stats,ap=-아군 핸드 솔져 소속 유닛 수,n_turns:1,high,재검수 수정
+X04724,1,적 필드 유닛의 레벨이 노블 유닛 AP보다 높으면 농민으로 교체,activated,아군 노블 유닛1 AP < 적 필드 유닛1 레벨,∅,enemy_field_unit_1,transform_card,replacement=농민,instant,high,재검수 수정
+X04724,2,적 필드 유닛의 레벨이 노블 유닛 AP보다 높으면 농민으로 교체,activated,아군 노블 유닛2 AP < 적 필드 유닛2 레벨,∅,enemy_field_unit_2,transform_card,replacement=농민,instant,high,재검수 수정
+X04731,1,적 필드 3번 유닛에게 HP5데미지,activated,∅,∅,enemy_field_unit_3,deal_damage,damage=5;type=HP,instant,high,재검수 수정
+X04731,2,"남은 HP수치로 적 필드 유닛 1,2에게 각각 HP데미지",activated,∅,∅,enemy_field_unit_1,deal_damage,damage=적 필드 유닛3의 남은 HP;type=HP,instant,high,재검수 수정
+X04731,3,"남은 HP수치로 적 필드 유닛 1,2에게 각각 HP데미지",activated,∅,∅,enemy_field_unit_2,deal_damage,damage=적 필드 유닛3의 남은 HP;type=HP,instant,high,재검수 수정
+X04737,1,자신이 보유한 상태 숫자만큼 공방체 수치 증가,activated,∅,∅,all_allies,modify_stats,ap=+자신의 상태 수;dp=+자신의 상태 수;hp=+자신의 상태 수,n_turns:1,high,재작업1210(Opus)
+X04737,2,증가한 유닛수와 아군 핸드 카드수가 같으면 핸드 빈공간 1에 재생성,activated,증가한 유닛 수 = 아군 핸드 카드 수,∅,ally_empty_slot,create_card,card=개구리울음(재생성);slot=핸드 빈공간1,instant,high,재검수 수정
+X04740,1,해당 유닛 1은 히어로로 교체,activated,양쪽 필드 최고 킬수 유닛이 아군 솔져 소속 유닛,∅,other,transform_card,replacement=히어로;target=양쪽 필드 킬 수 최고 유닛(아군 솔져 소속),instant,high,재검수 수정
+X04832,1,"유닛이 2 이상일 경우, 해당 유",activated,적 필드에 이름 글자 수가 같은 유닛이 2개 이상,∅,all_enemies,modify_stats,ap=-자신의 이름 글자 수,n_turns:1,high,재검수 수정
+X04881,1,아군 필드 빈공간 수와 DP수치가,activated,적군 유닛 DP가 아군 필드 빈공간 수와 같음,∅,enemy_field_unit_1,destroy,∅,instant,high,재검수 수정
+X04881,2,유닛 무소울 수로 다음턴 아군,activated,적군 유닛 파괴 성공,∅,own_player,modify_upkeep,neutral_soul_cost=-파괴 유닛 무소울 수;when=next_turn,instant,high,재검수 수정
+X04535,1,아군 LP의 절반(내림)만큼 적 필드 카드를 최대 2까지 파괴하고,activated,아군 백필드에 이름에 용암 포함 지형 존재; 파괴할 지형과 LP 충족,,all_enemies,destroy,"count=min(floor(아군 LP/2),2)",instant,high,재검수 수정; 지형·LP 부족시 파괴 없음
+X04535,2,"파괴된 수만큼의 아군 백필드 ""용암"" 이름이 포함된 지형을 제거하고",activated,적 카드 파괴 성공,,ally_backfield_terrain,destroy,count=파괴된 적 카드 수;filter=이름에 용암 포함,instant,high,재검수 수정
+X04535,3,아군 LP를 감소시킨다,activated,적 카드 파괴 성공,,own_player,modify_lp,lp=-파괴된 적 카드 수,instant,high,사용자확정1211: 감소량=파괴된 카드 수

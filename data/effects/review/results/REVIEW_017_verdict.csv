@@ -1,0 +1,79 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X03843,FIX,c1→r1; c2→r2,TARGET,적 필드 카드를 덱으로 보내는 줄의 target이 other
+X03845,FIX,c1→r1; c2→r2,TARGET,"""다음 위치 소환""인데 target이 own_player/other라 next_ally_field_unit으로 수정"
+X03846,OK,c1→r1; c2→r2,,
+X03862,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,"생명회복 상태는 ""프리스트 소속 유닛 전체""에게만인데 condition에 대상 한정이 없음(note에만 있음)"
+X03878,OK,c1→r1,,
+X03886,FIX,c1→r1,TARGET,아군·적군 양쪽이 other 한 줄이라 두 줄로 나눔
+X03893,OK,c1→r1; c2→r2,,
+X03894,FIX,c1→r1; c2→r2,TARGET,아군 필드에 소환인데 target이 own_player(ally_empty_slot으로 수정)
+X03905,FIX,c1→r1; c2→r2,TARGET,핸드에 카드 1장 생성은 ally_empty_slot(확정 규칙)
+X03911,OK,c1→r1; c2→r2,,
+X03927,OK,c1→r1; c2→r2,,
+X03947,OK,c1→r1; c2→r2,,
+X03952,OK,c1→r1,,
+X03965,FIX,c1→r1; c2→r2,TARGET,"""다음 위치 소환""인데 target이 own_player/other라 next_ally_field_unit으로 수정"
+X03973,OK,c1→r1,,
+X03982,FIX,c1→r1; c2→r2,TARGET,"""적군 필드 유닛1부터 단계별 데미지""는 다른 카드(기가윈드 등)처럼 all_enemies(앞쪽부터)"
+X04002,OK,c1→r1,,
+X04004,FIX,c1→r1; c2→r2,TARGET;SPLIT,"슬롯 1,3,5 유닛이 slot_unit(인첸트용) 한 줄이라 유닛 1,3,5 각각 줄로 나눔(피해 2/6/10 + DP=0)"
+X04006,FIX,c1→r1; c2→r2,TARGET,"""적 1부터 단계별 데미지""는 all_enemies, 파괴되는 아이템은 아군 유닛 1의 것(equipped_unit이 아님)"
+X04008,OK,c1→r1,,
+X04011,OK,c1→r1; c2→r2; c3→r3,,
+X04012,OK,c1→r1; c2→r2; c3→r3,,
+X04028,FIX,c1→r1,TARGET,아군·적군 양쪽이 other 한 줄이라 두 줄로 나눔
+X04032,OK,c1→r1; c2→r2; c3→r3,,
+X04033,OK,c1→r1; c2→r2,,
+X04046,OK,c1→r1,,
+X04047,OK,c1→r1; c2→r2,,
+X04050,OK,c1→r1,,
+X04058,OK,c1→r1; c2→r2; c3→r3,,
+X04062,OK,c1→r1; c2→r2,,
+X04072,OK,c1→r1; c2→r2,,
+X04079,OK,c1→r1,,
+X04081,OK,c1→r1; c2→r2,,
+X04090,FIX,c1→r1; c2→r2,TARGET,"""아군 5레벨 이하 유닛 1""만 소멸인데 all_allies라 아군 전체가 소멸됨"
+X04098,FIX,c1→r1; c2→r2; c3→r3,TARGET;OTHER,"줄 순서: 핸드 카드 1,2 파괴 뒤에 적 유닛 파괴(레벨 합 사용)가 오도록 순서 정리"
+X04099,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 빈칸 생성은 ally_empty_slot, ""마법"" 조건이 r1,r2에 빠짐"
+X04105,OK,c1→r1; c2→r2; c3→r3,,
+X04107,OK,c1→r1; c2→r2,,
+X04115,FIX,c1→r1; c2→r2,COND,"""홀수번째 유닛""에게만인데 condition이 비어 있어 적 전체가 피해를 받음"
+X04117,FIX,c1→r1; c2→r2,COND,"""위치소속 유닛""에게만인데 condition이 비어 있어 아군 전체가 대상이 됨"
+X04124,FIX,c1→r1; c2→r2,TARGET;COND,"핸드 숲속성 지형 소각의 target이 own_player, 숲속성 지형 조건이 value에만 있음"
+X04126,FIX,c1→r1,COND,"""야수 유닛""에게만인데 condition이 비어 있음"
+X04135,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,"하급행운 상태는 적군 1,2,3에게만인데 all_enemies라 4,5번에게도 걸림. 유닛 1,2,3 세 줄로 나눔"
+X04144,FIX,c1→r1; c2→r2,COND,"""아군 필드 위치 소속 유닛""에게만인데 condition에 위치 소속이 없음"
+X04145,OK,c1→r1; c2→r2,,
+X04150,OK,c1→r1; c2→r2; c3→r3,,
+X04162,OK,c1→r1; c2→r2,,
+X04163,OK,c1→r1,,
+X04170,OK,c1→r1,,
+X04172,OK,c1→r1,,
+X04178,FIX,c1→r1,COND,"""아군 장비 유닛""에게만인데 condition이 비어 있음"
+X04179,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET,slot_card는 인첸트 슬롯용이라 적 필드 마법1(enemy_field_unit_1)로 수정
+X04186,FIX,c1→r1; c2→r2,TARGET,"아군 핸드 유닛 1,2에게만인데 ally_hand_all(핸드 전체)이라 유닛 1, 유닛 2 두 줄로 나눔"
+X04194,FIX,c1→r1; c2→r2,COND,"""펭귄종족 유닛""에게만인데 condition이 비어 있어 핸드·필드 전체가 대상이 됨"
+X04198,FIX,c1→r1; c2→r2; c3→r3,COND;TARGET,"야수/최저·최고 레벨 한정이 condition에 없음, 핸드 재생성은 ally_empty_slot"
+X04205,FIX,c1→r1,TARGET,아군·적군 양쪽이 other 한 줄이라 두 줄로 나눔
+X04209,OK,c1→r1; c2→r2,,
+X04213,OK,c1→r1; c2→r2,,
+X04216,OK,c1→r1,,
+X04217,FIX,c1→r1,TARGET,적 핸드 유닛 교체인데 target이 enemy_player
+X04222,OK,c1→r1; c2→r2,,
+X04226,OK,c1→r1; c2→r2; c3→r3,,
+X04227,OK,c1→r1; c2→r2,,
+X04230,FIX,c1→r1; c2→r2,TARGET,"""적 필드 최고 레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04234,OK,c1→r1; c2→r2,,
+X04239,OK,c1→r1; c2→r2,,
+X04240,OK,c1→r1; c2→r2,,
+X04241,OK,c1→r1,,
+X04242,FIX,c1→r1,TARGET,"""적1부터 단계 데미지""는 all_enemies(앞쪽부터)"
+X04243,OK,c1→r1,,
+X04245,FIX,c1→r1; c2→r2,SPLIT,r1과 r2가 완전히 같은 효과의 중복(효과문 한 문장)
+X04249,FIX,c1→r1; c2→r2,TARGET,"""최고레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04252,FIX,c1→r1; c2→r2,TARGET,"""적 1부터 단계별 데미지""는 all_enemies(앞쪽부터)"
+X04258,OK,c1→r1; c2→r2,,
+X04267,OK,c1→r1; c2→r2,,
+X04272,OK,c1→r1,,
+X04274,OK,c1→r1,,
+X04275,OK,c1→r1; c2→r2; c3→r3,,

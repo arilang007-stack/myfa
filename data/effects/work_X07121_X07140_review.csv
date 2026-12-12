@@ -1,0 +1,42 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07121,1,적 필드 행동가능 유닛의 코인률은 50% 감소한다,on_destroy,,,all_enemies,modify_coin,coin_rate=-50%;condition=행동가능 유닛,n_turns:1,medium,불길한예감; 적 필드 행동가능 유닛 전체
+X07121,2,코인률+20%,passive,,,self,modify_coin,coin_rate=+20%,while_on_field,medium,상성효과; 리틀캣
+X07122,1,AP 1 감소후,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07122,2,×2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=현재APx2,this_attack,medium,연속공격; AP 감소 후 계산
+X07122,3,"AP+1, HP+2",passive,,,opponent,modify_stats,ap=+1;hp=+2,while_on_field,low,상성 방향 베이비니콜→니콜칭고르; 도착 카드 기준
+X07122,4,HP+1,passive,,,opponent,modify_stats,hp=+1,while_on_field,medium,상성 방향 니콜칭고르→베이비니콜; 도착 카드 대상
+X07123,1,적 핸드 최고레벨 유닛 1에게 변이상태 2턴간 부여,on_attack,AP ≥ 1; 적 핸드 최고레벨 유닛,,enemy_hand_unit_one,apply_status,status=변이,n_turns:2,high,카오스데드; 변이는 매 턴 다른 유닛 카드로 변경되고 마지막 변이 카드로 유지
+X07123,2,최저레벨 유닛 1에게 카오스상태를 2턴간 부여한다,on_attack,AP ≥ 1; 적 핸드 최저레벨 유닛,,enemy_hand_unit_one,apply_status,status=카오스,n_turns:2,high,"카오스데드; 소울코스트마다 킬수 1 감소, 해제시 킬수 0이면 파괴"
+X07124,1,아군 핸드 슬롯 카드 1을 1레벨(불유소울1)인 메이의수호병으로 교체한 후,on_kill,적 1 파괴시,,ally_hand_card_one,transform_card,card=메이의수호병;level=1;soul=불유소울1,instant,medium,마그마뮤턴트; 핸드 슬롯 카드 1의 선택 규칙 미확정
+X07124,2,"아군 핸드/필드에 위치한 모든 메이, 메사 관련 유닛 전체의 AP/HP를 1 증가",on_kill,적 1 파괴시,,all_allies,modify_stats,ap=+1;hp=+1;condition=메이·메사 관련 유닛,n_turns:1,medium,마그마뮤턴트; 핸드와 필드 양쪽 대상
+X07124,3,DP+1,passive,,,self,modify_stats,dp=+1,while_on_field,medium,상성효과; 메이의수호병
+X07125,1,적 핸드 필드 유닛의 특수능력은 일반공격이 된다,on_kill,적 1 파괴시,,all_enemies,replace_skill,skill=일반공격;target=적 핸드·필드 유닛,n_turns:1,low,기억소멸; 대상 범위가 핸드·필드 양쪽이라 기존 target enum으로 정확히 표현 불가; 대상 범위는 적 핸드와 필드 전체로 해석
+X07126,1,"파괴된 유닛의 DP만큼, 적 필드 유닛 전체 AP/DP/HP가 감소한다",on_kill,적 1 파괴시,,all_enemies,modify_stats,ap=-파괴된유닛DP;dp=-파괴된유닛DP;hp=-파괴된유닛DP,n_turns:1,medium,애시드브레스; 전체 적 필드 유닛 대상
+X07127,1,아군 필드 행동불능 유닛 1 아군 필드 맨뒤에 행동가능으로 이동,on_kill,적 1 파괴시; 아군 필드 유닛 수 ≤ 적군 필드 유닛 수,,ally_field_unit_1,move_card,destination=ally_field_last;status=행동가능;condition=행동불능,instant,medium,플로트어택; 대상 선택은 앞쪽 우선 규칙 적용
+X07128,1,파괴된 유닛 레벨 미만의 적 필드 유닛은 행동불능,on_kill,적 1 파괴시; 적 유닛 레벨 < 파괴된 유닛 레벨,,all_enemies,apply_status,status=행동불능,n_turns:1,high,배틀스탬프
+X07129,1,아군 핸드 마법수로 AP/HP가 증가,on_defend,,,self,modify_stats,ap=+아군핸드마법수;hp=+아군핸드마법수,this_attack,medium,리플렉션실드
+X07129,2,재생능력으로 변경,on_defend,,,self,replace_skill,skill=재생능력,this_attack,medium,리플렉션실드
+X07130,1,상대의 공격특수능력으로 공격한다,on_attack,AP ≥ 1,,self,replace_skill,skill=상대의 공격특수능력,this_attack,medium,스킬카피; 공격 중 상대 기술을 사용
+X07131,1,적 필드 행동가능 다음 유닛 1에게 혼란공격기술 부여,on_defend,,,next_enemy_field_unit,grant_skill,skill=혼란공격,n_turns:1,medium,착란의춤
+X07132,1,상태가 없는 적 핸드 유닛 1에게 3턴간 중복되지 않은 3개의 랜덤한 상태를 부여한다,on_attack,AP ≥ 1; 상태가 없는 적 핸드 유닛,,enemy_hand_unit_one,apply_status,status=random_3_distinct,n_turns:3,medium,축복수업; 상태 후보 목록은 원문에 없음
+X07133,1,자신 킬수만큼 아군 필드 유닛 전체 HP가 증가하고,on_destroy,,,all_allies,modify_stats,hp=+자신킬수,n_turns:1,medium,광기확산; 증가량은 파괴 시점 킬 수
+X07133,2,아군 필드 유닛 전체 광분공격기술로 특수능력이 변경된다,on_destroy,,,all_allies,replace_skill,skill=광분공격,n_turns:1,medium,광기확산; 광분공격 정의는 HP-1당 AP 증가 후 HP=1
+X07134,1,자신을 파괴한 유닛에게 변이상태를 1턴간 부여한다,on_destroy,,,opponent,apply_status,status=변이,n_turns:1,high,유전자변이; 변이 마지막 턴 종료 후 마지막 변이 카드 유지
+X07135,1,자신을 파괴한 유닛에게 중급중독상태 3턴간 부여,on_destroy,,,opponent,apply_status,status=중급중독,n_turns:3,high,포이즌더스트; 중급중독은 HP-3 효과
+X07136,1,아군 백필드 파도지대 1을 바닷속 풍경으로 교체,on_attack,AP ≥ 1; 적 AP ≥ 자신의 HP,,ally_backfield_terrain,transform_card,from=파도지대;to=바닷속 풍경,instant,medium,진로변경; 대상 지형 선택 순서 미확정
+X07136,2,공격당한 유닛 AP/DP=0,on_attack,AP ≥ 1; 적 AP ≥ 자신의 HP,,opponent,set_stats,ap=0;dp=0,this_attack,high,진로변경
+X07137,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,방어이용
+X07137,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,
+X07137,3,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07137,4,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 핸드·필드 대상 범위와 일반 유닛 변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07138,1,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,장거리공격
+X07138,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07138,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 핸드·필드 대상 범위와 일반 유닛 변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07139,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,high,연속공격
+X07139,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,AP=현재APx2,this_attack,medium,연속공격; AP-1 후 계산
+X07139,3,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07139,4,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛은 영구히 강화 유닛 고유의 능력을 잃고 일반 유닛으로 변경됩니다,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 핸드·필드 대상 범위와 일반 유닛 변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07140,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격; 상태 정의 HP-3
+X07140,2,소환시 하급생명회복 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=하급생명회복,n_turns:2,high,상태 설명: HP+1
+X07140,3,매턴마다 상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 변경,turn_start,프론트 필드에 위치; 상대 4차 이하 강화 유닛,,all_enemies,replace_skill,skill=일반 유닛;target=적 핸드·필드의 4차 이하 강화 유닛,permanent,low,5차 강화 유닛 특징; 소환시와 이후 매턴 적용; 대상 범위·변경 처리 미확정; 대상 범위는 적 핸드와 필드 전체로 해석
+X07122,5,C-1,passive,,,opponent,other,c=-1,while_on_field,low,상성 방향 니콜칭고르→베이비니콜; C 의미 미확정

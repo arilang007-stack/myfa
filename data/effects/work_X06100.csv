@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06100","1","1레벨 발동시, 아군 필드 맨 뒤에 / ""아케인타워"" 마법 1의 유소울을 / 1 증가시켜 행동불능으로 재생성.","activated","","","ally_field_unit_4","summon_rule","1레벨 발동 시 아군 필드 맨뒤 아케인타워 마법1 유소울+1 후 행동불능 재생성","instant","high","1레벨 재생성 분기와 2레벨 이상 적 유닛 변경 분기를 분리."
+"X06100","2","2레벨 이상 발동시, 적 필드 맨 뒤 / 유닛 1의 모든 기호를 제거한 후 / AP/DP=*0, HP=1로 변경시킨다.","activated","","","enemy_field_unit_1","remove_symbol","2레벨 이상 발동 시 적 필드 맨뒤 유닛1 모든 기호 제거","instant","high","1레벨 재생성 분기와 2레벨 이상 적 유닛 변경 분기를 분리."
+"X06100","3","AP/DP=*0, HP=1로 변경시킨다.","activated","","","enemy_field_unit_1","set_stats","적 필드 맨뒤 유닛1 AP/DP=*0, HP=1로 설정","instant","high","1레벨 재생성 분기와 2레벨 이상 적 유닛 변경 분기를 분리."

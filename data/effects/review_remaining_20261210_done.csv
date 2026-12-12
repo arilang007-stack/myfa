@@ -1,0 +1,121 @@
+source,effect_id,problems
+failed,X03189,effect_no 불연속
+failed,X03209,effect_no 불연속
+failed,X03211,effect_no 불연속
+failed,X03242,effect_no 불연속
+failed,X03245,effect_no 불연속
+failed,X04564,허용값 operation=modify_soul
+failed,X04681,허용값 operation=set_coin_symbol; 허용값 target=all_units
+failed,X04683,허용값 operation=compound
+failed,X04684,duration variable
+failed,X04686,허용값 target=enemy_field
+failed,X04693,허용값 target=enemy_field
+failed,X04696,허용값 target=all_ally_hand_units; 허용값 target=all_enemy_hand_units
+failed,X04697,허용값 target=enemy_hand
+failed,X04700,허용값 target=enemy_field
+failed,X04701,허용값 target=all_ally_fairy_units
+failed,X04702,허용값 target=all_field_units_both_sides
+failed,X04703,허용값 operation=compound; 허용값 target=enemy_field_then_ally_field
+failed,X04704,허용값 operation=branch; 허용값 target=conditional_targets
+failed,X04707,허용값 target=all_ally_matching_units
+failed,X04708,허용값 operation=compound; 허용값 target=all_ally_normal_attack_units
+failed,X04709,허용값 operation=compound; 허용값 target=opponent_field_last_from_each_side
+failed,X04710,허용값 target=all_field_units_both_sides
+failed,X04711,허용값 operation=compound; 허용값 target=enemy_field
+failed,X04712,허용값 operation=multiply_stats; 허용값 target=ally_field_vampire_unit_1
+failed,X04713,허용값 target=ally_field_units_relative_to_necromancer
+failed,X04714,허용값 operation=modify_count; 허용값 target=enemy_field
+failed,X04717,허용값 target=enemy_field_units_by_slot
+failed,X04718,허용값 operation=compound; 허용값 target=enemy_field_slot_by_elf_count_and_all_ally_elves
+failed,X04720,허용값 operation=compound
+failed,X04721,허용값 target=all_ally_human_level_le_2
+failed,X04723,허용값 operation=compound; 허용값 target=all_ally_troll_units
+failed,X04724,허용값 target=enemy_field_units_1_2
+failed,X04725,허용값 operation=compound
+failed,X04726,허용값 operation=compound
+failed,X04730,허용값 target=ally_field_unit_1_and_hand_unit_1
+failed,X04731,허용값 operation=compound; 허용값 target=enemy_field_unit_3_then_1_2
+failed,X04734,허용값 operation=compound; 허용값 target=enemy_field_unit_1_and_ally_field_next
+failed,X04736,허용값 operation=compare_and_status; 허용값 target=both_field_units_by_slot
+failed,X04737,허용값 operation=compound; 허용값 target=all_ally_field_units
+failed,X04738,허용값 operation=compound; 허용값 target=enemy_field_highest_level_matching_name_count
+failed,X04739,허용값 target=all_ally_field_units
+failed,X04740,허용값 target=ally_field_highest_kill_soldier
+failed,X05002,허용값 operation=compound; 허용값 target=아군 필드 유닛1·2
+failed,X05003,허용값 operation=compound; 허용값 target=아군 필드 자이언트 유닛1;적 필드 유닛1부터
+failed,X05005,duration variable_turns; 허용값 operation=conditional_summon; 허용값 target=아군 필드 다음 위치
+failed,X05006,허용값 operation=conditional_compound
+failed,X05007,허용값 operation=conditional_compound; 허용값 target=적 필드 마법1;아군 필드 맨 뒤 유닛1 또는 유닛1·2
+failed,X05008,허용값 operation=compound; 허용값 target=아군 핸드 빈 슬롯과 마주보는 적 필드 유닛;아군 핸드 카드가 있는 슬롯과 마주보는 아군 필드 유닛
+failed,X05009,허용값 operation=compound; 허용값 target=아군 소각장 불 속성 마법 카드 전체;적 필드 유닛1부터 아군 필드 빈공간-1만큼
+failed,X05010,허용값 operation=decrease_stats; 허용값 target=적군 필드 유닛 전체
+failed,X05011,허용값 operation=compound; 허용값 target=적군 필드 유닛 전체
+failed,X05012,허용값 operation=physical_damage; 허용값 target=적 필드 유닛을 아군 핸드 빈공간 수만큼
+failed,X05013,허용값 operation=conditional_compound; 허용값 target=적 필드 마법1;아군 백필드 넝쿨숲1;아군 필드 다음 위치
+failed,X05014,duration variable_turns; 허용값 target=적 필드 야수·장비 유닛을 아군 핸드 카드 수만큼
+failed,X05015,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛 전체;아군 다음 턴 금속 소울
+failed,X05016,허용값 operation=compound; 허용값 target=아군 유닛 전체;아군·적군 유닛 전체
+failed,X05017,허용값 operation=decrease_stats; 허용값 target=적 필드 유닛을 아군 핸드 빈공간 수만큼
+failed,X05018,허용값 operation=conditional_compound; 허용값 target=아군 필드 유닛1 또는 적군 필드 유닛1 중 공·방·체 합이 낮은 유닛
+failed,X05019,허용값 operation=conditional_compound; 허용값 target=킬 수≥1인 적군 필드 유닛;아군 필드 유닛 전체
+failed,X05020,허용값 target=아군 필드 맨 뒤 유닛
+failed,X05081,duration variable_turns; 허용값 target=홀수 턴=아군 필드 유닛1·2;짝수 턴=적군 필드 유닛1·2
+failed,X05082,duration variable_turns; 허용값 operation=conditional_compound; 허용값 target=적 필드 상태 보유 유닛 전체
+failed,X05083,허용값 operation=conditional_compound; 허용값 target=아군 필드 금속 유닛1→적 필드 맨 뒤;조건에 맞는 적 핸드 카드 최대3장;아군 다음 턴 무소울
+failed,X05084,허용값 operation=compound; 허용값 target=적 필드 특수능력 보유 유닛 전체;적 필드 일반공격 유닛 전체
+failed,X05086,허용값 operation=compound; 허용값 target=적 필드 유닛1·2
+failed,X05087,허용값 operation=conditional_compound
+failed,X05088,허용값 operation=decrease_stats; 허용값 target=적 필드 기준 유닛1을 제외한 적 필드 유닛 전체
+failed,X05089,duration variable_turns; 허용값 operation=conditional_compound; 허용값 target=아군 필드 빛 유닛1·2;적 필드 유닛1·2 또는 전체
+failed,X05090,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛1→아군 필드 다음 위치
+failed,X05091,허용값 operation=damage; 허용값 target=적 필드 맨 뒤부터
+failed,X05092,허용값 target=적 필드 유닛을 아군 핸드·소각장 고스트라운딩 카드 수+1만큼
+failed,X05093,허용값 target=아군 필드 고스트 종족 유닛을 아군 핸드·소각장 제조성공 카드 수+1만큼
+failed,X05094,허용값 operation=conditional_compound; 허용값 target=적군 필드 맨 앞·맨 뒤 유닛;나머지 적군 필드 유닛 전체
+failed,X05095,허용값 operation=damage; 허용값 target=적 필드 유닛을 아군 핸드·소각장 재의의식 카드 수+1만큼
+failed,X05096,허용값 operation=compound; 허용값 target=아군 필드 엘레멘탈 종족 유닛을 포인트버스트 카드 수+1만큼
+failed,X05097,허용값 operation=decrease_HP; 허용값 target=아군 핸드 빈공간에 대응하는 적 필드 슬롯 유닛1
+failed,X05098,허용값 operation=compound; 허용값 target=적 필드 유닛을 아군 핸드·소각장 리마인딩 및 환상의얼음성 카드 수만큼;아군 소각장 리마인딩 카드 전체
+failed,X05099,허용값 target=아군 필드 일루전 종족 유닛을 아군 핸드·소각장 미스트이미징 카드 수만큼
+failed,X05100,허용값 operation=compound; 허용값 target=적 필드 맨 뒤 유닛1;아군 핸드 비지형 카드1
+failed,X05227,허용값 operation=compound; 허용값 target=적 필드 유닛을 아군 핸드 빈공간 수만큼
+failed,X05228,허용값 operation=conditional_damage; 허용값 target=적 필드 유닛1부터
+failed,X05229,허용값 operation=conditional_compound; 허용값 target=아군 필드 Free 등급 마법 전체;적 필드 카드
+failed,X05230,허용값 operation=conditional_compound; 허용값 target=아군 핸드 마법 카드1;소각 슬롯 제외 나머지 아군 핸드 빈공간
+failed,X05231,허용값 operation=conditional_summon; 허용값 target=아군 필드 유닛1과 동일한 유닛1→아군 필드 맨 뒤
+failed,X05232,허용값 operation=conditional_summon; 허용값 target=아군 핸드 카드1;아군 필드 다음 위치
+failed,X05233,허용값 operation=conditional_stats; 허용값 target=아군 필드 에피소드1·2 유닛 전체
+failed,X05234,허용값 operation=compound; 허용값 target=아군 필드 흡혈공격 유닛 전체
+failed,X05235,허용값 operation=conditional_compound; 허용값 target=적 필드 최고 킬 수 유닛1;아군 필드 위치 소속 유닛1
+failed,X05236,허용값 operation=compound; 허용값 target=아군 소각장 카드;아군 핸드 빈공간;아군 다음 턴 생성 무소울
+failed,X05237,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛1 또는 적 필드 유닛1·2;아군 필드 불 유닛1→아군 필드 맨 뒤
+failed,X05238,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛1;아군 필드 유닛1;아군 핸드 빈공간
+failed,X05239,허용값 operation=conditional_coin; 허용값 target=아군·적군 필드 유닛 전체
+failed,X05240,duration variable_turns; 허용값 operation=compound; 허용값 target=아군 필드 최고 레벨 유닛1;적 필드 맨 앞·맨 뒤 유닛
+failed,X05406,허용값 operation=conditional_stats
+failed,X05407,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛;아군 핸드 카드
+failed,X05408,허용값 operation=conditional_summon; 허용값 target=아군 필드 다음 위치
+failed,X05409,허용값 operation=conditional_summon; 허용값 target=아군·적군 필드 빈공간;아군 다음 턴 생성 무소울
+failed,X05410,허용값 operation=conditional_compound; 허용값 target=적 필드 유닛1부터 최대2;아군 필드 맨 뒤
+failed,X05411,허용값 operation=conditional_compound; 허용값 target=적 필드 장비 능력 유닛;장비 능력 없는 적 필드 유닛 전체
+failed,X05412,허용값 operation=compound; 허용값 target=아군 필드 좀비 종족 유닛 전체;아군 핸드 빈공간
+failed,X05413,허용값 operation=conditional_compound; 허용값 target=적 필드 맨 뒤 유닛1;적 필드 유닛1부터 해당 유닛 제외
+failed,X05414,허용값 operation=conditional_damage; 허용값 target=적 필드 유닛1부터
+failed,X05415,duration variable_turns; 허용값 operation=conditional_status
+failed,X05416,허용값 operation=conditional_compound; 허용값 target=아군 필드 행동가능 유닛1→윈드메이커;아군 필드 다음 위치
+failed,X05417,허용값 operation=conditional_damage; 허용값 target=적 필드 유닛1부터 아군 필드 빈공간 수만큼
+failed,X05418,허용값 operation=conditional_replace; 허용값 target=아군 필드 유닛2·3
+failed,X05419,허용값 operation=conditional_compound; 허용값 target=아군 필드 유닛 전체;아군 필드 다음 위치;아군 핸드 빈공간1;적 필드 유닛 전체
+failed,X05420,허용값 target=아군 필드 유닛 전체;적 필드 유닛1
+failed,X05665,허용값 operation=conditional_summon; 허용값 target=적 핸드 마법;적 필드 빈공간;아군 필드 물속성 유닛 수
+failed,X05682,허용값 operation=compound; 허용값 target=일의자리 턴 수치와 HP가 같은 적 유닛1·2;십의자리 턴 수치와 AP 또는 HP가 같은 아군 유닛1
+failed,X05704,허용값 operation=decrease_stats; 허용값 target=적 필드 유닛1·2
+failed,X06263,effect_no 불연속
+failed,X06351,duration n_turns:N
+failed,X06380,duration n_turns:N
+failed,X04563,행 없음(주문서 재작업 필요)
+failed,X04569,행 없음(주문서 재작업 필요)
+failed,X04573,행 없음(주문서 재작업 필요)
+failed,X04574,행 없음(주문서 재작업 필요)
+failed,X04576,행 없음(주문서 재작업 필요)
+failed,X04691,행 없음(주문서 재작업 필요)

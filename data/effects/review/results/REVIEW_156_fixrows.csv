@@ -1,0 +1,124 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08985,1,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0.",on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X08985,2,"공격 시, 상대에게 데미지를 주지 못한 경우 상대 AP=0.",on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn,instant,medium,재검수 추가
+X08988,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하의 적 파괴시,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X08988,2,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_summon,,,self,apply_status,status=하급생명회복;turns=1,n_turns:1,medium,재검수 추가
+X08988,3,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_status_start,,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08989,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08989,2,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,∅,∅,self,apply_status,status=하급생명회복;turns=1,n_turns:1,high,재검수 수정
+X08989,3,하급생명회복 상태 : HP+1,on_status_start,∅,∅,self,modify_stats,hp=+1,n_turns:1,high,재검수 수정
+X08990,1,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP 1 이상,∅,opponent,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X08990,2,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_summon,,,self,apply_status,status=하급생명회복;turns=1,n_turns:1,medium,재검수 추가
+X08990,3,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_status_start,,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08993,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1.,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08993,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1.,on_summon,,,self,apply_status,status=하급생명회복;turns=1,n_turns:1,medium,재검수 추가
+X08993,3,자신 파괴시 아군 필드 다음 유닛 공방체 +1.,on_status_start,,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08995,1,다크파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=다크 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X08995,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X08995,3,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08995,4,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08996,1,파이어파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=파이어 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X08996,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X08996,3,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08996,4,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08997,1,워터파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=워터 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X08997,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X08997,3,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08997,4,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08998,1,포레스트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=포레스트 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X08998,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X08998,3,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08998,4,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=메탈 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X08999,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X08999,3,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08999,4,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=랜드 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X09000,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09000,3,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09000,4,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,∅,∅,own_player,modify_hero_point,hero_point=세인트 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정
+X09001,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,∅,∅,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정
+X09001,3,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09001,4,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",∅,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",∅,enemy_discard_pile,destroy,count=4;filter=적 소각장 유닛 카드,instant,medium,재검수 수정
+X09002,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드에 ▲ 기호가 있는 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09002,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09002,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP의 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,히어로 파워·최종 섀도우 효과
+X09002,5,"적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",∅,next_enemy_field_unit,transform_card,"card=데브;card_stats=●, ★6 / 2 / 1xC1",instant,medium,재검수 수정
+X09003,1,악몽의지옥불 : 적 1 파괴시 아군 필드 맨 뒤에 행동불능인 헬파이어 마법을 소환.,on_kill,∅,∅,last_ally_field_unit,create_card,"card=헬파이어;count=1;filter=행동불능;card_skill=공/방턴마법: 적군 1,2에게 지옥의불꽃 상태 부여(최초 부여시 적용된 턴수만큼 HP 감소, 지속 턴동안 데미지 1씩 증가)",instant,high,재검수 수정
+X09003,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09003,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09003,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09004,1,"근원의지혜 : 방어시, 아군 필드 행동가능한 다음 위치 유닛을 일반공격으로 영구 변경된 자기 자신으로 교체.",on_defend,∅,∅,next_ally_field_unit,transform_card,일반공격으로 영구 변경된 자기 자신으로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09004,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09004,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09004,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09004,5,"근원의지혜 : 방어시, 아군 필드 행동가능한 다음 위치 유닛을 일반공격으로 영구 변경된 자기 자신으로 교체.",on_defend,∅,∅,self,replace_skill,skill=일반공격;filter=방어기술 선 발동 후 영구 변경,permanent,medium,재검수 수정
+X09004,6,두번째 방어시 부터는 적 유닛의 공격력에 의해 피해를 당해 감소된 AP / DP / HP의 원본 유닛으로 교체됩니다.,on_defend,두 번째 방어 이후,∅,next_ally_field_unit,transform_card,적 공격으로 감소된 AP/DP/HP의 원본 유닛으로 교체,instant,medium,공통 섀도우·상태 및 후속 효과
+X09005,1,"혼고에의맹약 : AP 1이상 공격시 아군 필드에 ""아츠카에삭""이 있으면 자신의 AP/HP를 2 증가시킨 후 공격하고",on_attack,"AP 1 이상 공격, 아군 필드에 아츠카에삭 존재",∅,self,modify_stats,ap=+2;hp=+2,this_attack,medium,재검수 수정
+X09005,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09005,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09005,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09005,5,"아군 필드에 ""아츠카에삭""이 없으면 아군 필드 다음 위치에 능력치가 영구히 변경된 ""아츠카에삭(●○, 강한은폐, 3+C2 / 1 / 3)""을 소환한다.",on_attack,"AP 1 이상 공격, 아군 필드에 아츠카에삭 없음",∅,next_ally_field_unit,create_card,card=아츠카에삭;count=1;card_stats=3+C2 / 1 / 3;card_skill=강한은폐;filter=이름으로 체크,instant,medium,재검수 수정
+X09006,1,"맹진돌격 : 공격시, 상대 유닛에게 고갈상태를 1턴간 부여.",on_attack,∅,∅,enemy_field_unit_1,apply_status,status=고갈;turns=1,n_turns:1,high,재검수 수정
+X09006,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09006,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09006,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09006,5,고갈상태 : 상태 해제시 아이템 미착용 유닛일 경우 파괴.,on_status_end,고갈 상태 보유 유닛이 아이템 미착용,∅,enemy_field_unit_1,destroy,상태 보유 유닛 파괴,instant,high,재검수 수정
+X09007,1,"대지의신념 : 적 1 파괴시 적 ""메마른대지""이 아닌 핸드 카드 1을 ""메마른대지""로 변경하고",on_kill,적 핸드에 메마른대지가 아닌 카드 존재,∅,enemy_hand_card_one,transform_card,card=메마른대지;filter=적 핸드의 메마른대지가 아닌 카드 1,instant,medium,재검수 수정
+X09007,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09007,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09007,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09007,5,적 핸드에 위치한 지형 수+1 만큼 자신의 AP/HP를 증가시킨다.,on_kill,적 1 파괴시,∅,self,modify_stats,ap=+(적 핸드 지형 수+1);hp=+(적 핸드 지형 수+1),n_turns:1,medium,재검수 수정
+X09008,1,"슬픈자의영광 : 방어시, 다음턴 생성 무소울을 1 증가시키고",on_defend,∅,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,instant,high,재검수 수정
+X09008,2,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드 ▲ 기호 보유 유닛,∅,enemy_field_unit_1,remove_symbol,symbol=▲,permanent,high,재검수 수정
+X09008,3,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,∅,∅,last_enemy_field_unit,grant_skill,skill=의문공격,n_turns:1,high,재검수 수정
+X09008,4,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,∅,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,공통 섀도우·상태 및 후속 효과
+X09008,5,"자신 파괴시, 아군 필드 빈공간에 ""로젠나이트"", ""천상의검사S""을 소환한 후",on_destroy,아군 필드 빈공간 있음,∅,ally_empty_slot,create_card,card=로젠나이트;count=1,instant,medium,재검수 수정
+X09008,6,"자신 파괴시, 아군 필드 빈공간에 ""로젠나이트"", ""천상의검사S""을 소환한 후",on_destroy,아군 필드 빈공간 있음,,ally_empty_slot,create_card,card=천상의검사S;count=1,instant,medium,재검수 추가
+X09008,7,"아군 핸드 지형 제외 카드 1을 ""창공""으로 교체한다.",on_destroy,∅,∅,ally_hand_card_one,transform_card,card=창공;filter=지형 제외 아군 핸드 카드 1,instant,medium,재검수 수정
+X09009,1,"공격시, 페아하르 장착 후 일러스트 변경.",on_attack,공격시,∅,self,equip_card,item=페아하르,instant,medium,재검수 수정
+X09009,2,"공격시, 페아하르 장착 후 일러스트 변경.",passive,아이템 장착=페아하르,,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,medium,재검수 추가
+X09009,3,"공격시, 페아하르 장착 후 일러스트 변경.",passive,아이템 장착=페아하르,,equipped_unit,grant_skill,skill=신검의보호,while_equipped,medium,재검수 추가
+X09009,4,"공격시, 페아하르 장착 후 일러스트 변경.",on_destroy,아이템 장착=페아하르,,self,move_card,아군 필드 맨 뒤로 행동불능 소환;skill=일반공격 영구 변경,instant,medium,재검수 추가
+X09010,1,"적 1파괴 시, 적 핸드 마법 또는 인첸트 카드 1을 소각.",on_kill,적 1 파괴시,∅,enemy_hand_card_one,discard_card,filter=적 핸드 마법 또는 인첸트 카드 1,instant,medium,재검수 수정
+X09010,2,"적 1파괴 시, 적 핸드 마법 또는 인첸트 카드 1을 소각.",activated,,,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 추가
+X09011,1,AP 1이상 공격시 상대를 제외한 적 필드유닛 전체 DP/HP 1감소 후 일반공격 부여.,on_attack,"AP 1 이상 공격, 공격 대상 제외",∅,all_enemies,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09011,2,AP 1이상 공격시 상대를 제외한 적 필드유닛 전체 DP/HP 1감소 후 일반공격 부여.,on_attack,"AP 1 이상 공격, 공격 대상 제외",,all_enemies,grant_skill,skill=일반공격,n_turns:1,medium,재검수 추가
+X09011,3,AP 1이상 공격시 상대를 제외한 적 필드유닛 전체 DP/HP 1감소 후 일반공격 부여.,activated,,,self,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 추가
+X09015,1,"AP 1 이상 공격시, 상대의 AP가 5 이상이면 공격 후 상대의 AP/DP를 0으로 변경시킨다.",on_attack,상대의 AP가 5 이상,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09016,1,"미러이미지 : 적 1 파괴시, 아군 현재턴 남은 무소울이 적 현재턴 남은 무소울보다 많고 아군 필드에 자신과 동일한 카드번호를 가진 카드가 없으면, 아군 필드 맨 뒤에 에카마엘 종족과 카드틀로 변경된 자신을 행동불능으로 복사하여 소환한 후 무소울을 0으로 변경한다.",on_kill,아군 현재턴 남은 무소울이 적보다 많고 아군 필드에 동일 카드번호 카드 없음,∅,last_ally_field_unit,create_card,에카마엘 종족·카드틀로 변경된 자신을 행동불능 복사 소환,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09016,2,"미러이미지 : 적 1 파괴시, 아군 현재턴 남은 무소울이 적 현재턴 남은 무소울보다 많고 아군 필드에 자신과 동일한 카드번호를 가진 카드가 없으면, 아군 필드 맨 뒤에 에카마엘 종족과 카드틀로 변경된 자신을 행동불능으로 복사하여 소환한 후 무소울을 0으로 변경한다.",on_kill,아군 현재턴 남은 무소울이 적보다 많고 아군 필드에 동일 카드번호 카드 없음,,own_player,remove_soul,type=무소울;count=전부;when=this_turn,instant,medium,재검수 추가
+X09016,3,소환시 인커리지 상태가 4턴 부여되어 소환.,on_summon,∅,∅,self,apply_status,status=인커리지;turns=4,n_turns:4,high,재검수 수정
+X09016,4,인커리지 상태 : 적군 필드 유닛 수와 아군 필드 유닛 수의 차이만큼 공체 증가.,on_status_start,∅,∅,self,modify_stats,ap=+(적군·아군 필드 유닛 수 차이);hp=+(적군·아군 필드 유닛 수 차이),n_turns:4,medium,재검수 수정
+X09018,1,퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성유닛=아너위치인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09018,2,퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성카드=아너위치,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09019,1,호수의주인 → 루레이웨 : AP/HP+1,passive,상성유닛=루레이웨인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09019,2,호수의주인 → 루레이웨 : AP/HP+1,passive,상성카드=루레이웨,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09020,1,도토리투척병 → 레이지휩 : AP/HP+1,passive,상성유닛=레이지휩인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09020,2,도토리투척병 → 레이지휩 : AP/HP+1,passive,상성카드=레이지휩,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09021,1,파소에아처 → 파소에가디언 : AP/HP+1,passive,상성유닛=파소에가디언인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09021,2,파소에아처 → 파소에가디언 : AP/HP+1,passive,상성카드=파소에가디언,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09022,1,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성유닛=협상의대가인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09022,2,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=협상의대가,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09023,1,매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성유닛=피어스발탄인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09023,2,매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=피어스발탄,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09024,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09024,2,희생자 → 제물탐색자 : AP/HP+1,passive,상성카드=희생자,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09024,3,희생자 → 제물탐색자 : AP/HP+1,passive,상성유닛=희생자인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09025,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09025,2,퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성카드=퍼밀리어버드,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09025,3,퍼밀리어버드 → 아너위치 : AP/HP+1,passive,상성유닛=퍼밀리어버드인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09026,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09026,2,호수의주인 → 루레이웨 : AP/HP+1,passive,상성카드=호수의주인,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09026,3,호수의주인 → 루레이웨 : AP/HP+1,passive,상성유닛=호수의주인인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09027,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09027,2,도토리투척병 → 레이지휩 : AP/HP+1,passive,상성카드=도토리투척병,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09027,3,도토리투척병 → 레이지휩 : AP/HP+1,passive,상성유닛=도토리투척병인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09028,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09028,2,파소에아처 → 파소에가디언 : AP/HP+1,passive,상성카드=파소에아처,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09028,3,파소에아처 → 파소에가디언 : AP/HP+1,passive,상성유닛=파소에아처인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X09029,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09029,2,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성카드=쫄딱망한핀톤,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X09029,3,쫄딱망한핀톤 → 협상의대가 : AP/HP+1,passive,상성유닛=쫄딱망한핀톤인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가

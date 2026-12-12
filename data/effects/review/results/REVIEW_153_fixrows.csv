@@ -1,0 +1,144 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08868,1,"태양의일격 : AP 1 이상 공격시, 적 핸드필드 유닛 전체의 DP를 1 감소시킨 후 공격한다.(배틀필드 포함).",on_attack,AP 1 이상 공격; 적 핸드·필드 유닛 전체(배틀필드 포함),∅,all_enemies,modify_stats,dp=-1,n_turns:1,medium,재검수 수정
+X08868,2,"천상의지휘 : 방어시, 자신을 제외한 아군 필드 유닛 전체의 AP/HP를 2 증가시키고",on_defend,방어시; 자신 제외 아군 필드 유닛,∅,all_allies,modify_stats,ap=+2;hp=+2,this_attack,medium,재검수 수정
+X08868,3,"자신 파괴시, 자신을 제외한 아군 핸드필드 유닛 전체의 AP/HP를 2 증가시킨다.",on_destroy,자신 파괴시; 자신 제외 아군 핸드·필드 유닛,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,medium,재검수 수정
+X08868,4,"매직쉴드 : ●● / - 적 필드에 마법 존재시, 적 필드 마법 1과 유닛 1의 슬롯 위치를 서로 교체한 후",activated,적 필드에 마법 존재,∅,slot_card,move_card,적 필드 마법 1과 유닛 1의 슬롯 위치 교체,instant,medium,복합 능력 분리
+X08868,5,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,∅,self,modify_stats,ap=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08868,6,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,∅,self,remove_ability,자신의 섀도우 모두 삭제,instant,medium,복합 능력 분리
+X08869,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08869,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08869,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08869,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08869,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08869,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08869,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08869,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08869,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08869,10,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성유닛=다키엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08869,11,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=다키엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08870,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08870,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08870,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08870,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08870,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08870,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08870,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08870,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08870,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08870,10,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성유닛=파르미엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08870,11,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=파르미엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08871,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08871,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08871,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08871,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08871,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08871,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08871,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08871,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08871,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08871,10,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성유닛=아르시타엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08871,11,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=아르시타엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08872,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08872,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08872,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08872,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08872,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08872,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08872,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08872,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08872,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08872,10,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성유닛=로도엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08872,11,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=로도엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08873,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08873,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08873,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08873,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08873,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08873,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08873,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08873,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08873,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08873,10,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성유닛=키타엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08873,11,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=키타엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08874,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08874,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08874,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08874,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08874,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08874,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08874,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08874,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08874,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08874,10,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성유닛=카룸누엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08874,11,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=카룸누엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08875,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08875,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,grant_skill,skill=트라이브오라 능력,permanent,medium,재검수 수정
+X08875,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,∅,∅,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08875,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,∅,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08875,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,∅,enemy_field_unit_1,apply_status,status=침식,n_turns:3,medium,재검수 수정
+X08875,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,∅,self,replace_skill,skill=자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,재검수 수정
+X08875,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08875,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,∅,∅,self,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08875,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,∅,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08875,10,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성유닛=리쥬엘N인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08875,11,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=리쥬엘N,,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08876,1,해당 유닛은 소환시 에카마엘 상태가 부여됩니다(매턴부여).,on_summon,∅,∅,self,apply_status,status=에카마엘,n_turns:1,medium,재검수 수정
+X08876,2,에카마엘 지형 수에 따라 홀수일 때 AP+1,passive,에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X08876,3,짝수일 때 HP+1.,passive,에카마엘 지형 수 짝수,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 수정
+X08877,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08877,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08877,3,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=카타엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08877,4,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성유닛=카타엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08878,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08878,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08878,3,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=세피엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08878,4,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성유닛=세피엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08879,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08879,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08879,3,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=퀘드엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08879,4,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성유닛=퀘드엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08880,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08880,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08880,3,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=헤미엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08880,4,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성유닛=헤미엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08881,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08881,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08881,3,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=베르타엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08881,4,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성유닛=베르타엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08882,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08882,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08882,3,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=소엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08882,4,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성유닛=소엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08883,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08883,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,∅,self,modify_stats,hp=+1,n_turns:1,medium,재검수 수정
+X08883,3,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=이레드엘,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08883,4,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성유닛=이레드엘인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 추가
+X08884,1,"AP 1 이상 공격시, 자신의 코인이 모두 뒷면일 경우 적 AP=0.",on_attack,"AP 1 이상, 자신의 코인이 모두 뒷면",∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X08884,2,"블랙잭 → 갬블러A : HC-1, AP/HP +1.",passive,상성유닛=갬블러A인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08884,3,"블랙잭 → 갬블러A : HC-1, AP/HP +1.",passive,상성유닛=갬블러A인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=-1,while_on_field,medium,재검수 추가
+X08884,4,"블랙잭 → 갬블러A : HC-1, AP/HP +1.",passive,상성카드=갬블러A,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08884,5,"블랙잭 → 갬블러A : HC-1, AP/HP +1.",passive,상성카드=갬블러A,,self,modify_coin,hp_coin=-1,while_on_field,medium,재검수 추가
+X08886,1,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,medium,재검수 수정
+X08886,2,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",passive,상성유닛=바다의주인S인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08886,3,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",passive,상성유닛=바다의주인S인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X08886,4,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",passive,상성카드=바다의주인S,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08886,5,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",passive,상성카드=바다의주인S,,self,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X08887,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",∅,self,set_stats,dp=0,this_attack,medium,재검수 수정
+X08887,2,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08887,3,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_coin,hp_coin=+1,while_on_field,medium,재검수 추가
+X08887,4,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성유닛=머슈룸매지션인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08887,5,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성유닛=머슈룸매지션인 아군 유닛에게만 적용,,all_allies,modify_coin,hp_coin=-1,while_on_field,medium,재검수 추가
+X08887,6,감소된 DP수치+1만큼 HP가 증가한다,on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",∅,self,modify_stats,hp=+(감소한 DP+1),this_attack,medium,재검수 수정
+X08888,1,"섀도우스킬(더애로우) - ○○, 자신에게 서먼애로우/기선제압을 부여한다.",activated,∅,∅,self,grant_skill,skill=서먼애로우,n_turns:1,medium,재검수 수정
+X08888,2,"섀도우스킬(더애로우) - ○○, 자신에게 서먼애로우/기선제압을 부여한다.",activated,,,self,grant_skill,skill=기선제압,n_turns:1,medium,재검수 추가
+X08888,3,"서먼애로우(공격기술) : 적군 1 파괴시, 아군 필드 다음 위치에 리빙애로우 1을 소환한다.",on_kill,∅,∅,next_ally_field_unit,create_card,card=리빙애로우;count=1;card_stats=▲3 / =1 / 2xC3;card_skill=장거리공격;filter=마법,instant,high,재검수 수정
+X08888,4,역상성 : 린N → 자크더애로우N : AP-2.,passive,상성카드=린N,∅,self,modify_stats,ap=-2,while_on_field,medium,재검수 수정
+X08890,1,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소.",on_defend,상대 유닛이 마법,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X08890,2,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소.",passive,상성유닛=고귀한탐구자S인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 추가
+X08890,3,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소.",passive,상성유닛=고귀한탐구자S인 아군 유닛에게만 적용,,all_allies,modify_coin,ap_coin=-1,while_on_field,medium,재검수 추가
+X08890,4,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소.",passive,상성카드=고귀한탐구자S,,self,modify_stats,ap=+1,while_on_field,medium,재검수 추가
+X08890,5,"방어시, 상대 유닛이 마법이면 받는 데미지 2점 감소.",passive,상성카드=고귀한탐구자S,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X08891,1,"산타의각오 : 적 1 파괴시, 자신이 산타복을 장착하지 않았으면 자신에게 산타복을 장착하고",on_kill,자신이 산타복을 장착하지 않음,∅,self,equip_card,산타복 장착,instant,medium,재검수 수정
+X08891,2,자신이 산타복을 장착하고 있으면 아군필드 행동가능하고 아이템을 장착하지 않은 유닛 1에게 산타복을 장착한다.,on_kill,"자신이 산타복을 장착하고 있음, 아군 필드 행동가능하고 아이템 미장착 유닛 존재",∅,ally_field_unit_1,equip_card,산타복 장착,instant,medium,재검수 수정
+X08891,3,"산타복 : +3 / -1 / +1, +10%",passive,아이템 장착=산타복,∅,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+1,while_equipped,medium,재검수 수정
+X08891,4,"산타복 : +3 / -1 / +1, +10%",passive,아이템 장착=산타복,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 수정

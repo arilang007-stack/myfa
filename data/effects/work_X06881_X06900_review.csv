@@ -1,0 +1,46 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06881,1,"케르니아 → 선더닛시N : AP/HP+2, DP+1, 코인률+10%.",passive,상성카드=선더닛시N,,self,modify_stats,ap=+2;hp=+2;dp=+1;coin_rate=+10%,while_on_field,high,케르니아 방향 상성효과
+X06882,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06883,1,상성카드 : 데몬의심장,passive,상성카드=데몬의심장,,self,none,,,high,상성카드 정보만 있으며 효과 수치 없음
+X06884,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨≤자신 레벨,,self,add_bonus_damage,1,this_attack,high,공포공격
+X06884,2,"미스트비스트 → 더블카라베드N : AP/HP+2, DP+1.",passive,상성카드=더블카라베드N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,미스트비스트 방향 상성효과
+X06885,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,저주공격
+X06885,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06885,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨<자신 레벨,,self,equip_rule,soul_cost=0,instant,medium,만능능력 장착 비용 규칙
+X06886,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,은폐공격
+X06886,2,페어리캔들(15%),passive,상성카드=페어리캔들,,self,modify_coin,coin_rate=+15%,while_on_field,medium,상성카드 괄호 수치의 정확한 코인 적용 방식 확인 필요
+X06886,3,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06886,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨<자신 레벨,,self,equip_rule,soul_cost=0,instant,medium,만능능력 장착 비용 규칙
+X06887,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,재생능력
+X06887,2,투핸드캐리온(HC+1),passive,상성카드=투핸드캐리온,,self,other,HC=+1,while_on_field,medium,HC 표기의 게임 내 의미 미확정
+X06887,3,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06887,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨<자신 레벨,,self,equip_rule,soul_cost=0,instant,medium,만능능력 장착 비용 규칙
+X06888,1,준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,준비턴,,self,set_attack_power,AP+남은 무소울,this_attack,high,솔버스트
+X06888,2,"천상의은사(AP+1,HP+1)",passive,상성카드=천상의은사,,self,modify_stats,ap=+1;hp=+1,while_on_field,high,상성카드 효과
+X06888,3,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,equip_rule,item_restriction=none,while_on_field,medium,만능능력: 아이템 착용 제한 없음
+X06888,4,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨<자신 레벨,,self,equip_rule,soul_cost=0,instant,medium,만능능력 장착 비용 규칙
+X06889,1,상성효과 : 체력+1,passive,상성카드=아라베스크혼,,self,modify_stats,hp=+1,while_on_field,high,상성효과
+X06890,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP≥1;상대가 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파
+X06890,2,"호러브링거N → 콜트휘리언: AP/HP+2, AC+1",passive,상성카드=호러브링거N,,self,modify_stats,ap=+2;hp=+2;AC=+1,while_on_field,medium,상대 카드 방향 상성효과; AC 의미 확인 필요
+X06890,3,"콜트휘리언 → 호러브링거N : AP/HP+2, AC+1.",passive,상성카드=호러브링거N,,self,modify_stats,ap=+2;hp=+2;AC=+1,while_on_field,medium,자신 방향 상성효과; AC 의미 확인 필요
+X06891,1,"퀸메이브 → 워락커맨더N : AP/HP+2, DP+1.",passive,상성카드=워락커맨더N,,self,modify_stats,ap=+2;hp=+2;dp=+1,while_on_field,high,퀸메이브 방향 상성효과
+X06892,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X06892,2,"엔젤머메이드 → 허밍세이렌N : AP/DP/HP+1, C+1.",passive,상성카드=허밍세이렌N,,self,modify_stats,ap=+1;dp=+1;hp=+1;C=+1,while_on_field,medium,C 표기의 정확한 의미 미확정
+X06893,1,파괴시 자신을 파괴시킨 적 유닛 유소울만큼 소울을 다음턴 추가 생성.,on_destroy,자신을 파괴시킨 적 유닛이 있음,,own_player,generate_soul,elemental_soul=파괴한 적 유닛의 유소울 수;when=next_turn,instant,medium,솔블러싱; 소울 생성량은 적 유닛 유소울 수 기준
+X06894,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06894,2,DP/HP+1.,passive,상성카드=데드마크,,self,modify_stats,dp=+1;hp=+1,while_on_field,high,상성효과
+X06895,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06895,2,"불타는코페쉬를 장착하면 HP+1,코인 +10% 효과를 받습니다.",on_equip,불타는코페쉬 장착,,self,modify_stats,hp=+1;coin_rate=+10%,while_equipped,high,상성 아이템 장착 효과
+X06896,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP≥1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄
+X06896,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06897,1,"AP2 이상 공격시, 공격 이후 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP≥2,,opponent,modify_stats,dp=-(자신 AP),this_attack,medium,포인트블랭크; DP 감소량은 공격 이후 자신의 AP 기준
+X06897,2,반격받지 않는다.,on_attack,AP≥2,,self,no_counterattack,,this_attack,high,포인트블랭크
+X06897,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06898,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP≥1,,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격
+X06898,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06898,3,"머미스틱을 장학하면 AP+1,HP+2효과를 받습니다.",on_equip,머미스틱 장착,,self,modify_stats,ap=+1;hp=+2,while_equipped,high,상성 아이템 장착 효과; 원문 오탈자 '장학'
+X06899,1,"AP1 이상으로 공격시 자신의 HP=1, 감소한만큼 다음 아군의 AP,HP에 더한다.",on_attack,AP≥1,,self,set_stats,hp=1,this_attack,medium,희생공격; 공격 중 HP를 1로 설정
+X06899,2,"감소한만큼 다음 아군의 AP,HP에 더한다.",on_attack,AP≥1;앞선 HP 감소 발생,,next_ally_field_unit,modify_stats,ap=+(감소한 HP);hp=+(감소한 HP),this_attack,medium,희생공격; 다음 아군 대상의 변화량 기준이 된 감소 HP
+X06899,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),passive,2차 강화 카드가 필드에 있음,,own_player,generate_soul,ncs_soul=+1;elemental_soul=+1;when=next_turn,while_on_field,medium,2차 강화 유닛 공통 지형 기능
+X06900,1,"루나틱비스트 → 아쿠아아이N : AP/HP+2, HC+2,",passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+2;hp=+2;HC=+2,while_on_field,medium,HC 표기의 게임 내 의미 미확정
+X06900,2,"아쿠아아이N → 루니틱비스트 : AP/HP+2, AC+2.",passive,상성카드=아쿠아아이N,,self,modify_stats,ap=+2;hp=+2;AC=+2,while_on_field,medium,AC 표기의 게임 내 의미 미확정

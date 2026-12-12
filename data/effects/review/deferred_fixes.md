@@ -1,0 +1,22 @@
+- X01265 r3(시점을 공격턴으로 변경): 조건을 '슬롯 듀얼속성 유닛'으로 보정해야 함. other 비율 검사(7번) 때문에 REVIEW_040에서 보류, 병합 전 별도 EXTRA로 처리
+- 아이템 능력치 칸의 ▲N/▼N(예: X01333, X01604, X01605, X01609, X01614, X01633): 장착 보너스인지 기호 부여인지 규칙 미확정 → 사용자 질문 대기(현재 modify_stats dp=▲N 그대로 둠)
+- [최종 병합 전 일괄 정리 계획] 값 표기 형식을 규칙으로 일괄 통일(병합 스크립트에서 처리, 의미 변경 없음): grant_skill 값에 '=' 없으면 'skill=값', apply_status 값에 '=' 없으면 'status=값', add_bonus_damage 값이 숫자뿐이면 'damage=+N', 아이템 상성 행(target=other + 조건 상성카드=)은 equipped_unit + while_equipped, 기선제압(on_defend, damage=1)은 on_damaged, damage=-1. 현재 master 기준 grant_skill 값 형식 불일치 489행(432 ID), apply_status 1101행.
+- 클랜/스피시즈 상태 단계 표: 한 줄(table=…) 방식(X00087,X02333~X02340 등)과 단계별 여러 줄 방식(X01566 등)이 섞여 있음 → 최종 병합 전 한 가지 방식으로 통일 검토
+- 상태 이름 표기 통일 필요(병합 전 일괄): `status=클랜`/`클랜상태`, `열사`/`열사상태`, `데스`/`데스상태`, `스피시즈`/`스피시즈상태`, `하급 연합`(공백) 등 섞여 있음. 상태 이름 뒤 '상태' 접미사·공백 처리 기준을 정해 한 번에 맞출 것(의미 변화 없음).
+- 최종 병합 후 점검: 아이템 스탯줄 '=N / +M / 0' 형태에서 set_stats 값에 0이 섞여(예: ap=8;hp=0) '0으로 고정'으로 잘못 해석된 행이 없는지 전수 검사 (X02615는 수정함)
+- 코인 확률 키 통일: 마스터에 `coin_probability=`(71행)과 `coin_rate=`(554행)이 섞여 있음 → 병합 전 `coin_rate=`로 일괄 변경(값 의미 동일). 
+- 값 끝에 ';'가 붙은 행(예: count=최대 5;) 병합 전 일괄 제거
+- (076 중 발견) OK 처리된 ID 중 operation=modify_hero_point 이면서 값/원문이 "다음 턴 생성 소울 증가·감소"인 행 → merge 시 generate_soul(type=무소울;count=±(X);when=next_turn)로 정규화. 062~075 구간 OK ID도 병합 전 한 번 전수 스캔할 것.
+- 지형 생성 소울 변경 행: operation=other, value=soul_production=±N;max=9 로 통일(079부터). 병합 시 이전 구간(operation modify_stats/other 혼용, 값 prose)도 같은 형식으로 정규화.
+- (12-11 저녁) 062~067 구간은 값 표기가 초기 형식(hp=…, earth_soul=…, amount=…;stats=… 등)으로 남음. 병합 전에 068~ 형식(damage=…;order=…, type=…소울;count=…;when=…)으로 일괄 정규화 + 잔여 수작업. 스캔 도구: /tmp/okscan.py, /tmp/allscan.py(없어지면 같은 규칙으로 재작성: stat 키 없음/instant stat/status= 없음/skill= 없음/damage= 없음/type= 없는 소울 행).
+- (094) 아이템 설명의 "+5%" "-5%"는 코인률(coin_rate)로 해석해 기록함 (예: X06101 r3, X06112 r7). 사용자 확인 필요(▲▼ 질문과 함께).
+- (094) "AP+1, HP+1" 쉼표 표기가 `hp=+1;filter=AP+1,`로 잘못 변환되던 gen2 버그를 발견해 069~094 결과파일 53행을 일괄 정정함(ap=..;dp=..;hp=.. 형태).
+- (099~) 099번 이후 범위의 기존 행은 `card=…;destination=…`, `hp=…;targets=…`, `hp_damage=…`, `method=방제 단계별`, `forest_soul=+4;neutral_soul=+1;timing=다음 턴`, `status=A OR B` 같은 key=value 구형 표기를 씀. 검수에서는 의미(조건·대상·동작·지속)만 확인하고, 표기 통일은 merge_review.py에서 일괄 처리(대상 `targets=…1,2,3` 행 분리, method→order 변환, 소울 key→type/count/when 분리, card/destination 키 제거). 감지 스크립트 /tmp/oldkeys.py 참고.
+- (112~) 일부 set_stats 값 'hp=floor(HP/2)','hp=절반(내림)','hp=기존 HP÷2 내림' → 'hp=각 기존 수치÷2 내림' 통일 필요(062~111 전체 스캔). 이후 주문 p3common이 자동 적용(common3).
+- (113) 상성유닛 파트너에게 주는 효과(target other)는 all_allies + condition '상성유닛=X인 아군 유닛에게만 적용'으로 표기(검사7 때문). 062~112의 기존 other 파트너 행도 merge 때 같은 방식으로 통일 필요 — 사용자 확인 대기.
+- (114) X07088 '킬 수만큼 아군 필드 유닛 HP 영구 상승'은 hp=+(자신 킬 수)로 해석(각 아군 +킬수). 다른 해석 가능성 — 사용자 확인 대기.
+- (115) merge 시 스캔: 상대 대상 modify_stats/set_stats/swap_stats/replace_skill 이 this_attack 인 행 → n_turns:1 (남은 곳: X07270, X04806, X04914, X04931, X00143). 상성 파트너 target other → all_allies+PC 조건 통일(062~112). 코인 표기 AC/HC/DC/C/%/→ ap_coin/hp_coin/dp_coin/coin/coin_rate 통일.
+- (116) 파트너 방향: 'A → B : 효과'는 B가 받음. 1차강화 계열(X07214~X07220) master는 방향이 반대로 되어 있어 정정함. 062~115의 비슷한 카드도 merge 전 방향 점검 필요(조사 후 목록화).
+- (117) merge 시: add_bonus_damage target을 전부 self로 통일(현재 opponent/self 혼재). 상태 단계표(카르마/키스멧/히어로)는 table= 문자열 그대로 두고 정규화 단계에서 표 형식 확정.
+- (12-11 밤) P2 전체 병합·적용 완료(effects_master.csv 26,512줄). 값 표기 통일은 tools/normalize_values.py(병합 스크립트가 호출). 남은 것: 구형 키(position, replacement, targets, start, hero_point 등)와 prose 값 약 500줄은 의미 검수는 끝났고 표기만 구형(OK 판정 줄). 단계표(table=…) 문자열은 그대로 둠. 파트너 줄 중 원문 없는 X02109~X02119, X02236(상성효과/상성카드 원문 역전) 는 target other 그대로. X05300(REVIEW_078)은 병합 점검 중 대상 오류를 발견해 정정.
+- 12-11 밤: 공체=AP+HP 확정에 따라 "공체 증가"인데 DP가 들어간 19줄(X07764~X07787 계열, X08738, X08765)에서 DP 제거.

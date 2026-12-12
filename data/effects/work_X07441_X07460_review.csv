@@ -1,0 +1,26 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07441,1,상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,medium,공격력 산식
+X07441,2,HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,DP를 무시하고 HP 직접 공격
+X07442,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07443,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
+X07444,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07445,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
+X07446,1,"공격시 자신의 HP=1,",on_attack,,,self,set_stats,hp=1,this_attack,high,감소 HP를 AP에 더하는 추가 피해
+X07446,2,감소한 HP가 AP에 더해진다(추가데미지).,on_attack,,,opponent,add_bonus_damage,damage=감소한 HP,this_attack,medium,HP 감소량만큼 추가 데미지
+X07447,1,해적선장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내 문구만 존재; 전투 효과 없음
+X07448,1,"AP=0,",on_attack,AP≥1,,opponent,set_stats,ap=0,n_turns:1,high,
+X07448,2,DP+1.,on_attack,AP≥1,,opponent,modify_stats,dp=+1,n_turns:1,high,
+X07449,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP≥1; 대상 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07450,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1; 대상 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07451,1,수호천사 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내 문구만 존재; 전투 효과 없음
+X07452,1,"저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07453,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=(AP-1)*2,this_attack,medium,순차 산식
+X07454,1,상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,medium,공격력 산식
+X07454,2,HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,DP를 무시하고 HP 직접 공격
+X07455,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,ignore_dp=true; HP 직접 공격,this_attack,high,
+X07456,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
+X07457,1,"AP=0,",on_attack,AP≥1,,opponent,set_stats,ap=0,n_turns:1,high,
+X07457,2,DP+1.,on_attack,AP≥1,,opponent,modify_stats,dp=+1,n_turns:1,high,
+X07458,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP≥1; 상대 AP≥5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,공격 후 적용
+X07459,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,
+X07460,1,"적 유닛1 파괴시, 파괴한 적 유닛의 레벨에 따라 고대시리즈 아이템 장착.",on_kill,적 유닛 1 파괴,,self,equip_card,레벨별 고대시리즈 아이템,instant,medium,

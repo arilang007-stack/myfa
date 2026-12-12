@@ -1,0 +1,88 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02479,1,+3 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,high,∅
+X02479,2,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02479,3,궁극의무기기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=궁극의무기,while_equipped,medium,아이템 장착 중 기술 부여
+X02479,4,적 핸드 카드 1을 적 덱 맨 위로 올린 후,on_attack,AP ≥ 1,∅,enemy_hand_card_one,move_card,to=enemy_deck_top;count=1,instant,high,궁극의무기 효과
+X02479,5,남은 적 핸드 카드 수만큼 자신의 AP를 증가시켜 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+남은 적 핸드 카드 수,this_attack,high,재검수 수정
+X02479,6,장착한 유닛에게 응축상태를 2턴간 부여한다,on_equip,∅,∅,equipped_unit,apply_status,status=응축상태,n_turns:2,high,아이템빌드업(응축부여)
+X02479,7,소울코스트시 자신의 유지비 1개를 유소울로 바꾼다,on_soul_cost,∅,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=1,n_turns:2,high,응축상태 효과; 장착 턴에 1턴이 이미 적용됨
+X02479,8,HC+1,on_equip,상성카드=전쟁의여신,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,상성효과; HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02480,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02480,2,디바이드어택,passive,∅,∅,equipped_unit,grant_skill,skill=디바이드어택,while_equipped,medium,아이템 장착 중 기술 부여
+X02480,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02480,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02480,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛의 유지비는 NCS소울로 변경
+X02480,6,자신의 AP 절반만큼 감소(내림),on_attack,AP ≥ 2,∅,self,modify_stats,ap=-(AP/2 내림),this_attack,high,디바이드어택 효과
+X02480,7,감소된 수치만큼 적 필드 다음 유닛에게 데미지를 준다,on_attack,AP ≥ 2,∅,next_enemy_field_unit,deal_damage,damage=감소한 AP 수치,instant,high,디바이드어택 효과
+X02480,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02481,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02481,2,버닝퓨리,passive,∅,∅,equipped_unit,grant_skill,skill=버닝퓨리,while_equipped,medium,아이템 장착 중 기술 부여
+X02481,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02481,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02481,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02481,6,"적 1파괴시, 자신의 AP만큼 아군 필드 행동가능 다음 유닛 1의 AP가 증가",on_kill,적 1 파괴,∅,next_ally_field_unit,modify_stats,ap=+자신 AP,n_turns:1,medium,버닝퓨리 효과; 행동가능 다음 유닛 1개
+X02481,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02482,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02482,2,워터스플래쉬,passive,∅,∅,equipped_unit,grant_skill,skill=워터스플래쉬,while_equipped,medium,아이템 장착 중 기술 부여
+X02482,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02482,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02482,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02482,6,"적 1파괴시, 아이템 미착용인 적필드 행동가능 유닛 1에게 변형된 아쿠아봄 카드를 장착시킨다",on_kill,적 1 파괴; 아이템 미착용; 행동가능,∅,other,equip_card,"card=변형된 아쿠아봄;stats=AP-1,DP-1,HP-1,HC+2;skill=자폭공격",instant,medium,워터스플래쉬 효과; 조건에 맞는 적 필드 유닛 1개에 장착
+X02482,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02483,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02483,2,강한재생,passive,∅,∅,equipped_unit,grant_skill,skill=강한재생,while_equipped,medium,아이템 장착 중 기술 부여
+X02483,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02483,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02483,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02483,6,공격시 자신의 체력코인 수만큼(최대3) HP증가,on_attack,∅,∅,self,modify_stats,"hp=+min(체력코인 수,3)",this_attack,medium,강한재생 효과
+X02483,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02484,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02484,2,아이언클래드,passive,∅,∅,equipped_unit,grant_skill,skill=아이언클래드,while_equipped,medium,아이템 장착 중 기술 부여
+X02484,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02484,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02484,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02484,6,자신 AP-2,on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2,this_attack,high,아이언클래드 효과
+X02484,7,아군 핸드카드수 절반(내림) 만큼 DP/HP증가,on_attack,AP ≥ 2,∅,self,modify_stats,dp=+(아군 핸드 카드 수/2 내림);hp=+(아군 핸드 카드 수/2 내림),this_attack,high,아이언클래드 효과
+X02484,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02485,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02485,2,포인트블랭크,passive,∅,∅,equipped_unit,grant_skill,skill=포인트블랭크,while_equipped,medium,아이템 장착 중 기술 부여
+X02485,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02485,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02485,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02485,6,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고,on_attack,AP ≥ 2,∅,opponent,modify_stats,dp=-자신 AP,n_turns:1,high,포인트블랭크 효과
+X02485,7,반격받지 않는다,on_attack,AP ≥ 2,∅,self,no_counterattack,∅,this_attack,high,포인트블랭크 효과; X02485 원문에는 DP에 막힐 때의 예외가 별도로 기재되지 않음
+X02485,8,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02486,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02486,2,블레스,passive,∅,∅,equipped_unit,grant_skill,skill=블레스,while_equipped,medium,아이템 장착 중 기술 부여
+X02486,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,아이템 장착 중 기술 부여
+X02486,4,장착시 장착 유닛의 유지비를 모두 유소울로 영구 변경한다,on_equip,장착 유닛이 무속성이 아님,∅,equipped_unit,convert_soul,from=유지비;to=유소울;count=all;permanent=true,permanent,high,아이템빌드업; 속성 유닛
+X02486,5,무속성 유닛에게 장착할 경우 유지비는 NCS소울로 변경됩니다,on_equip,장착 유닛이 무속성,∅,equipped_unit,convert_soul,from=유지비;to=NCS소울;count=all;permanent=true,permanent,high,아이템빌드업; 무속성 유닛은 NCS소울로 변경
+X02486,6,아군핸드 유닛1 공방체+1,on_attack,AP ≥ 1,∅,ally_hand_unit_one,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,블레스 효과
+X02486,7,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨 ≤ 자신 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02505,1,+2 / -1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=-1;hp=+2,while_equipped,high,∅
+X02505,2,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
+X02505,3,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02505,4,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02505,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02505,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02505,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 소속=그레미어,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02505,8,클랜 상태 3턴 부여,on_equip,장착 유닛 소속=그레미어,∅,equipped_unit,apply_status,status=클랜상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02505,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02506,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,∅
+X02506,2,AC+1,passive,∅,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,능력치 약어 의미 미확정; 원문 약어의 의미와 실행 효과 미확정; 원문 값 보존; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02506,3,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02506,4,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02506,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02506,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02506,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=로드,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02506,8,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=로드,∅,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02506,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력
+X02507,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,∅
+X02507,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,원문의 +%를 코인 확률 증감으로 임시 해석; 정확한 퍼센트 항목은 원문에 명시되지 않음
+X02507,3,기술봉쇄능력,passive,∅,∅,equipped_unit,grant_skill,skill=기술봉쇄,while_equipped,medium,아이템 장착 중 기술 부여
+X02507,4,자이언트킬링,passive,∅,∅,equipped_unit,grant_skill,skill=자이언트킬링,while_equipped,medium,아이템 장착 중 기술 부여
+X02507,5,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X02507,6,"자신 파괴시, 상대 유닛의 공방체 합이 20 초과이면 상대 유닛도 함께 파괴",on_destroy,자신 파괴; 상대 유닛 AP+DP+HP > 20,∅,opponent,destroy,∅,instant,high,자이언트킬링 효과
+X02507,7,"하향, 고정 기호를 영구제거한 후",on_equip,장착 유닛 종족=머메이드,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,medium,아이템빌드업; 하향·고정 기호 영구 제거
+X02507,8,스피시즈 상태 3턴 부여,on_equip,장착 유닛 종족=머메이드,∅,equipped_unit,apply_status,status=스피시즈상태,n_turns:3,high,아이템빌드업; 상태 부여만 원문에 명시되고 상태별 수치표는 이 effect_id 원문에 없음
+X02507,9,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,자신의 핸드에서 소각장으로 이동,∅,own_player,generate_soul,type=무소울;count=1;usable=true,instant,high,1차 강화능력

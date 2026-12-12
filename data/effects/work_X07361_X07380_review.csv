@@ -1,0 +1,42 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07361,1,연속공격 / AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)×2,this_attack,high,
+X07361,2,호크파이터 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07362,1,"AP1이상으로 공격시, 상대 유닛이 장비/야수면 3턴간 중급 중독 부여.",on_attack,AP ≥ 1; 상대가 장비 또는 야수,,opponent,apply_status,status=중급 중독,n_turns:3,high,
+X07362,2,중급 중독 : HP-3 효과,on_status_start,status=중급 중독,,self,modify_stats,hp=-3,n_turns:3,medium,상태 효과의 재적용·갱신 타이밍은 원문에 없음
+X07363,1,"저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07363,2,본드래곤[N] HC-2,passive,상성: 미니본드래곤 → 본드래곤[N],,other,other,HC=-2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07364,1,"화염공격 : AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07364,2,"미니히드라 → 히드라[N] : AP+1, HP+1.",passive,상성: 미니히드라 → 히드라[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07365,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,high,
+X07365,2,"주니어서펜트 → 시서펜트[N] : DC+1, AP+1.",passive,상성: 주니어서펜트 → 시서펜트[N],,other,other,DC=+1,while_on_field,low,DC 의미 미확정; 별도 AP 행 보존
+X07365,3,AP+1,passive,상성: 주니어서펜트 → 시서펜트[N],,other,modify_stats,ap=+1,while_on_field,high,
+X07366,1,"환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07366,2,"베이비웜 → 포레스트웜[N] : AP+1, HP+1.",passive,상성: 베이비웜 → 포레스트웜[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07367,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07367,2,용기사지망생 → 드래곤나이트[N] : DP+1.,passive,상성: 용기사지망생 → 드래곤나이트[N],,other,modify_stats,dp=+1,while_on_field,high,
+X07368,1,"연합공격 : AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=동일 능력 아군 필드 유닛 수,this_attack,medium,동일 능력 유닛 수의 집계에 자기 자신을 포함하는지 미확정
+X07368,2,"샌드웜[N] : AP+1, 10%.",passive,상성: 미니샌드웜 → 샌드웜[N],,other,modify_stats,ap=+1,while_on_field,high,
+X07368,3,10%.,passive,상성: 미니샌드웜 → 샌드웜[N],,other,other,10%,while_on_field,low,백분율의 종류·효과 대상이 원문만으로 불명확
+X07369,1,순화능력 : AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5; 공격 후,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07369,2,"람히르[N] : AP+1, HP+1.",passive,상성: 리틀람히르 → 람히르[N],,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07370,1,HC-2,passive,상성: 본드래곤 → 미니본드래곤,,other,other,HC=-2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07371,1,"AP+1, HP+1",passive,상성: 히드라 → 미니히드라,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07372,1,"DC+1, AP+1.",passive,상성: 시서펜트 → 주니어서펜트,,other,other,DC=+1,while_on_field,low,DC 의미 미확정; 별도 AP 행 보존
+X07372,2,AP+1,passive,상성: 시서펜트 → 주니어서펜트,,other,modify_stats,ap=+1,while_on_field,high,
+X07373,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,instant,high,
+X07373,2,"AP+1, HP+1.",passive,상성: 포레스트웜 → 베이비웜,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07374,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07374,2,DP+1,passive,상성: 드래곤나이트 → 용기사지망생,,other,modify_stats,dp=+1,while_on_field,high,
+X07375,1,"미니샌드웜 → 확장앨범 스폐셜 샌드웜 : AP+1, 10%.",passive,상성: 미니샌드웜 → 확장앨범 스폐셜 샌드웜,,other,modify_stats,ap=+1,while_on_field,high,
+X07375,2,10%.,passive,상성: 미니샌드웜 → 확장앨범 스폐셜 샌드웜,,other,other,10%,while_on_field,low,백분율의 종류·효과 대상이 원문만으로 불명확
+X07376,1,홀리디펜스 : 방어시 상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소합니다.,on_defend,,,self,reduce_damage_taken,damage=상대 공격 유닛의 Kill 수만큼 감소,this_attack,high,
+X07376,2,"리틀람히르 → 확장앨범 스폐셜 람히르 : AP+1, HP+1.",passive,상성: 리틀람히르 → 확장앨범 스폐셜 람히르,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07377,1,"약탈공격 / AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이는 절댓값
+X07377,2,티브로는 소환시 하급행운상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=하급행운,persistent,high,
+X07377,3,하급행운상태 : 코인확률 +20%,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,persistent,medium,
+X07378,1,노화공격 / AP1 이상으로 공격시 상대의 AP-2.,on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2,n_turns:1,high,
+X07378,2,네크로멘서 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07379,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07379,2,루데스 카드는 랭크가 있는 카드입니다. 상점의 랭크 카드 버튼을 클릭하면 해당 카드의 랭크 카드들을 확인할 수 있습니다.,passive,,,self,none,,,high,랭크 카드 안내 정보
+X07380,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,
+X07380,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,직접 HP 공격

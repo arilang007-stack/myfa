@@ -1,0 +1,121 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02635,1,+2 / +2 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=+2;hp=0,while_equipped,high,∅
+X02635,2,"▼ / ,★ 기호를 영구히 제거한",on_equip,장착 유닛 종족=터틀,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02635,3,후 스 / 피시즈 상태를 3턴간 부여한다.,on_equip,장착 유닛 종족=터틀,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02635,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02636,1,+1 / 0 / +2 HC+1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,low,HC 표기 의미 미확정
+X02636,2,HC+1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,HC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02636,3,"▼,★ 기호를 영구히 제거한 후",on_equip,장착 유닛 종족=애니멀,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02636,4,스피시즈 상태를 3턴간 부여한다,on_equip,장착 유닛 종족=애니멀,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02636,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02637,1,+3 / -1 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+3,while_equipped,high,∅
+X02637,2,"▼,★ 기호를 영구히 제거한",on_equip,장착 유닛 소속=머시너리,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02637,3,클랜 상태를 3턴간 부여한다,on_equip,장착 유닛 소속=머시너리,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02637,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02638,1,+3 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,∅
+X02638,2,"▼ / ,★ 기호를 영구히 제거한",on_equip,장착 유닛 종족=골렘,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02638,3,후 스 / 피시즈 상태를 3턴간 부여한다.,on_equip,장착 유닛 종족=골렘,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02638,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족의 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02639,1,0 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,∅
+X02639,2,"▼,★ 기호를 영구히 제거한",on_equip,장착 유닛 소속=마법학교,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02639,3,클랜 상태를 3턴간 부여한다,on_equip,장착 유닛 소속=마법학교,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02639,4,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02640,1,+1 / 0 / +1 HC-1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
+X02640,2,HC-1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=-1,while_equipped,medium,HC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02640,3,"▼,★기호를 영구히 제거 / 한 후",on_equip,장착 유닛 종족=좀비,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02640,4,스피시즈 상태 3턴간 부여,on_equip,장착 유닛 종족=좀비,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02640,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02641,1,+1 / 0 / +1 DC-1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,low,DC 표기 의미 미확정
+X02641,2,DC-1,passive,∅,∅,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,DC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02641,3,"▼,★기호를 영구히 / 제거후",on_equip,장착 유닛 종족=몬스터,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02641,4,스피시즈상태 3턴간 부여,on_equip,장착 유닛 종족=몬스터,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02641,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02642,1,+1 / 0 / +1 +10%,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+1,while_equipped,medium,∅
+X02642,2,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,∅
+X02642,3,"▼,★기호를 영구히 / 제거후",on_equip,장착 유닛 종족=일루젼,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02642,4,스피시즈상태 3턴간 부여,on_equip,장착 유닛 종족=일루젼,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02642,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02643,1,+2 / +1 / 0 -5%,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=+1;hp=0,while_equipped,medium,∅
+X02643,2,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,medium,∅
+X02643,3,"▼,★기호를 영구히 제거 / 한 후",on_equip,장착 유닛 종족=호드,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02643,4,스피시즈 상태 3턴간 부여,on_equip,장착 유닛 종족=호드,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02643,5,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02644,1,+2 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,∅
+X02644,2,"▼,★기호를 영구히 / 제거후",on_equip,장착 유닛 종족=크리처,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02644,3,스피시즈상태 3턴간 부여,on_equip,장착 유닛 종족=크리처,∅,equipped_unit,apply_status,status=스피시즈,n_turns:3,high,재검수 수정
+X02644,4,"아군 필드, 핸드 유닛 중 자신과 같은 종족 유닛 수에 따라 공방체 증가",passive,스피시즈상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02645,1,+3 / 0 / +1 -5%,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,medium,∅
+X02645,2,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,medium,∅
+X02645,3,"▼,★기호를 영구히 제거 / 한 후",on_equip,장착 유닛 소속=샌드,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02645,4,클랜 상태를 3턴간 부여,on_equip,장착 유닛 소속=샌드,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02645,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02646,1,0 / 0 / +2 +5%,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_equipped,medium,∅
+X02646,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,∅
+X02646,3,"▼,★기호를 영구히 / 제거한 후",on_equip,장착 유닛 소속=프리스트,∅,equipped_unit,remove_symbol,"symbols=하향,고정;permanent=true",permanent,high,재검수 수정
+X02646,4,클랜 상태 3턴간 부여,on_equip,장착 유닛 소속=프리스트,∅,equipped_unit,apply_status,status=클랜,n_turns:3,high,재검수 수정
+X02646,5,"아군 필드, 핸드 유닛 중 자신과 같은 소속의 유닛 수에 따라 공방체 증가",passive,클랜상태 보유,∅,self,modify_stats,"count=1:ap+1;count=2:ap+1,hp+1;count=3:ap+1,dp+1,hp+1;count=4:ap+2,dp+1,hp+1;count=5:ap+2,dp+1,hp+2;count=6:ap+2,dp+2,hp+2;count=7:ap+3,dp+2,hp+2;count=8:ap+3,dp+2,hp+3;count=9:ap+3,dp+3,hp+3;count=10:ap+4,dp+3,hp+3",n_turns:3,medium,재검수 수정
+X02647,1,+2 / =2 / +1,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,medium,DP 고정값 2
+X02647,2,+2 / =2 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,medium,DP 고정값 2
+X02647,3,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,두 상태 동시 부여
+X02647,4,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02647,5,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,아군 필드 빈공간 없으면 이동하지 않음
+X02647,6,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02648,1,+2 / 0 / +2 DC-1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,low,DC 표기 의미 미확정
+X02648,2,DC-1,passive,∅,∅,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,DC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02648,3,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02648,4,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02648,5,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02648,6,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02649,1,+2 / ▲1 / +2 +5%,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=▲1;hp=+2,while_equipped,medium,∅
+X02649,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,∅
+X02649,3,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02649,4,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02649,5,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02649,6,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02650,1,+3 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+2,while_equipped,high,∅
+X02650,2,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02650,3,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02650,4,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02650,5,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02651,1,+4 / 0 / +1 -5%,passive,∅,∅,equipped_unit,modify_stats,ap=+4;dp=0;hp=+1,while_equipped,medium,∅
+X02651,2,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,medium,∅
+X02651,3,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02651,4,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02651,5,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02651,6,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02652,1,0 / +2 / +1 AC+1,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+2;hp=+1,while_equipped,low,AC 표기 의미 미확정
+X02652,2,AC+1,passive,∅,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02652,3,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02652,4,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02652,5,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02652,6,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02653,1,+1 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,∅
+X02653,2,렐릭파워,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=렐릭파워,n_turns:3,medium,∅
+X02653,3,중급 스 / 트렝스 상태,on_equip,아군 필드 덱포인트 20 이하 유닛,∅,equipped_unit,apply_status,status=중급 스트렝스,n_turns:3,medium,두 상태 동시 부여 문구를 개별 상태 행으로 분리
+X02653,4,"상태 해제시, 아군 소각장 1레벨 유닛중 맨 위 유닛 1을 아군 필드 맨 뒤로 이동시킨다",on_status_end,렐릭파워 상태 해제; 아군 필드 빈공간 있음,∅,ally_discard_pile,move_card,count=1;filter=레벨1 유닛;position=맨 위;destination=아군 필드 맨 뒤,instant,high,∅
+X02653,5,AP/HP+2,passive,중급스트렝스상태 보유,∅,self,modify_stats,ap=+2;hp=+2,n_turns:3,high,재검수 수정
+X02655,1,+3 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=+1,while_equipped,low,HC 표기 의미 미확정
+X02655,2,HC-1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=-1,while_equipped,medium,HC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02655,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,∅
+X02655,4,AP/HP+1,passive,상성카드=심마의주인,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02656,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,low,DC 표기 의미 미확정
+X02656,2,DC-1,passive,∅,∅,equipped_unit,modify_coin,dp_coin=-1,while_equipped,medium,DC 표기 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02656,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,∅
+X02656,4,AP/HP+1,passive,상성카드=코어버닝골렘,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02657,1,+2 / ▲2 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=▲2;hp=0,while_equipped,medium,DP 상향 기호
+X02657,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,∅
+X02657,3,AP/HP+1,passive,상성카드=아이스매지션,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02658,1,+2 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,∅
+X02658,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,∅
+X02658,3,AP/HP+1,passive,상성카드=이에디오,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02659,1,+1 / =1 / +2,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,medium,DP 고정값 1
+X02659,2,+1 / =1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,medium,DP 고정값 1
+X02659,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,∅
+X02659,4,AP/HP+1,passive,상성카드=풀아머커맨더,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02660,1,+2 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,∅
+X02660,2,C+1,passive,∅,∅,equipped_unit,modify_coin,coin=+1,while_equipped,medium,C 약어 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02660,3,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02660,4,AP/HP+1,passive,상성카드=대지의사생아,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정
+X02661,1,0 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+1;hp=+2,while_equipped,high,∅
+X02661,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력
+X02661,3,AP/HP+1,passive,상성카드=성지개척자,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,low,재검수 수정

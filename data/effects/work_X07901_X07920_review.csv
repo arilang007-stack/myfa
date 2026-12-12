@@ -1,0 +1,40 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07901,1,"상대는 DP-1, HP-1",on_attack,AP ≥ 1; 공격이 DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,화염공격. DP에 막히면 이 효과는 발동하지 않음.
+X07902,1,상대 유닛의 무소울 수만큼 AP를 더해서 공격,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 유닛 무소울 수,this_attack,medium,소울트렌스.
+X07903,1,상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,high,방어이용.
+X07903,2,HP를 직접 공격한다,on_attack,AP ≥ 1,,opponent,ignore_dp,,this_attack,high,상대 DP 무시 직접 공격.
+X07904,1,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파.
+X07905,1,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,medium,석화공격.
+X07906,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력.
+X07907,1,자신을 공격한 상대 유닛에게 데스상태 2턴간 부여,on_defend,상대 유닛이 자신을 공격,,opponent,apply_status,status=데스,n_turns:2,high,데스메모리.
+X07908,1,"적1 파괴시, 파괴된 유닛의 레벨 이하이고 유니크가 아닌 아군핸드 불속성 마법카드1을 아군 핸드빈공간에 복사 생성",on_kill,파괴된 적 유닛 레벨 ≥ 복사할 아군 핸드 카드 레벨;아군 핸드 카드=불속성 마법;유니크 아님,,ally_empty_slot,create_card,card=copy(ally_hand_fire_magic_card_one),instant,medium,이미테이트. 복사 카드의 레벨·속성·유니크 조건을 보존.
+X07909,1,"적 핸드카드 중 최고레벨 카드1을 1레벨 감소, NCS로 변경하여 아군 핸드 빈공간에 복사생성",on_destroy,자신 파괴,,ally_empty_slot,create_card,card=copy(highest_level_enemy_hand_card);level_delta=-1;soul=NCS,instant,medium,브레인스톰. 원본 상대 핸드 카드는 유지하고 아군 핸드에 변형 복사본 생성.
+X07910,1,적 행동가능한 다음위치 유닛1의 AP가 아군 남은 무솔과 홀짝이 같으면 AP=0,on_attack,AP ≥ 1; 대상 AP 홀짝=아군 남은 무소울 홀짝,,next_enemy_field_unit,set_stats,ap=0,n_turns:1,medium,소울컨퓨젼.
+X07911,1,자신 킬수 홀수면 적 행동가능 다음위치 유닛1 기호없는 곳에 ▼영구부여,on_kill,자신 킬 수 홀수,,next_enemy_field_unit,set_symbol,symbol=▼;slot=기호 없는 슬롯,permanent,medium,히어로크라잉.
+X07911,2,짝수면 아군 다음위치 유닛1의 공방 기호 없는곳에 ▲영구부여,on_kill,자신 킬 수 짝수,,next_ally_field_unit,set_symbol,symbol=▲;slot=AP/DP 기호 없는 슬롯,permanent,medium,히어로크라잉.
+X07912,1,"자신의 킬 수만큼의 LP와 생성무솔을 가지는 메마른대지 카드1을 아군 핸드 빈공간에 생성 (최대 LP, 소울=3)",on_kill,적 유닛 파괴,,ally_empty_slot,create_card,"card=메마른대지;lp=min(자신 킬 수,3);ncs_soul=min(자신 킬 수,3)",instant,medium,"황폐화. 생성 카드의 LP와 무소울은 킬 수, 각각 최대 3."
+X07913,1,상대 유닛 킬수가 홀수면 킬수+1만큼 아군 필드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 홀수,,all_allies,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,길티컨션스. 홀수 킬 수 분기.
+X07913,2,짝수면 핸드 유닛 전체 공체 증가,on_attack,AP ≥ 1; 상대 유닛 킬 수 짝수,,ally_hand_all,modify_stats,ap=+(상대 킬 수+1);hp=+(상대 킬 수+1),n_turns:1,medium,길티컨션스. 짝수 킬 수 분기.
+X07914,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,증오능력.
+X07914,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:4,high,
+X07914,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.
+X07915,1,"상대는 AP=0, DP+1",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,medium,석화공격.
+X07915,2,아군 핸드 카드 1을 파괴하고,activated,,2속성소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라.
+X07915,3,섀도우오라 보유 유닛과 같은 속성의 특정 유닛을 다음 위치에 소환한다,activated,핸드 카드 1 파괴 후,,next_ally_field_unit,create_card,card=브루털페이스;type=unit;attribute=섀도우오라 보유 유닛 속성,instant,medium,원문에서 특정 유닛으로 지칭.
+X07916,1,상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1,,self,modify_stats,"hp=+(상대에게 준 HP 피해/2, 올림)",this_attack,medium,흡혈공격.
+X07916,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:4,high,
+X07916,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.
+X07916,4,플레임뱀프 -> 암살자A : HP+1,passive,상성 방향=플레임뱀프 -> 암살자A,,self,modify_stats,hp=+1,while_on_field,medium,
+X07916,5,암살자A -> 플레임뱀프 : AP/HP+1,passive,상성 방향=암살자A -> 플레임뱀프,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07917,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07917,2,아군 핸드 카드 1을 파괴하고,activated,,2속성소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라.
+X07917,3,섀도우오라 보유 유닛과 같은 속성의 특정 유닛을 다음 위치에 소환한다,activated,핸드 카드 1 파괴 후,,next_ally_field_unit,create_card,card=고블린라이더;type=unit;attribute=섀도우오라 보유 유닛 속성,instant,medium,원문에서 특정 유닛으로 지칭.
+X07918,1,자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,next_turn_soul=자신속성;count=+1,instant,high,솔생성.
+X07918,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:4,high,
+X07918,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.
+X07919,1,상대의 특수기술이 일반기술로 바뀐다,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반기술,n_turns:1,high,기술봉쇄.
+X07919,2,아군 핸드 카드 1을 파괴하고,activated,,2속성소울,ally_hand_card_one,discard_card,count=1;from=hand,instant,high,섀도우오라.
+X07919,3,섀도우오라 보유 유닛과 같은 속성의 특정 유닛을 다음 위치에 소환한다,activated,핸드 카드 1 파괴 후,,next_ally_field_unit,create_card,card=머메이드댄서;type=unit;attribute=섀도우오라 보유 유닛 속성,instant,medium,원문에서 특정 유닛으로 지칭.
+X07920,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,1,this_attack,high,용맹공격 확정 규칙: AP 자체 증가가 아니라 추가 데미지 +1.
+X07920,2,해당 유닛은 필드 소환시 하급중독 상태가 4턴간 부여됩니다,on_summon,,,self,apply_status,status=하급중독,n_turns:4,high,
+X07920,3,하급중독 상태: AP/DP/HP-1,passive,상태=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:4,high,하급중독 상태의 능력치 감소.

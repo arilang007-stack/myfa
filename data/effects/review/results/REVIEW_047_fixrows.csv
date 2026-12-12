@@ -1,0 +1,134 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02101,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X02101,2,-10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,∅
+X02101,3,일격필살기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=일격필살,while_equipped,medium,재검수 수정
+X02101,4,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1,∅,opponent,destroy,∅,instant,medium,일격필살 기술 효과
+X02102,1,+1 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,∅
+X02102,2,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02102,3,기선제압기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,재검수 수정
+X02102,4,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,medium,재검수 수정
+X02103,1,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,∅
+X02103,2,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,Claude 분리(12-10)
+X02103,3,야수조련기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=야수조련,while_equipped,medium,재검수 수정
+X02103,4,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0",on_attack,AP ≥ 1; 상대=야수,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,야수조련 기술 효과
+X02103,5,DP/HP+1,passive,상성카드=예비신부,∅,equipped_unit,modify_stats,dp=+1;hp=+1,while_equipped,medium,재검수 수정
+X02103,6,AC+1,passive,상성카드=예비신부,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 추가
+X02104,1,+3 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,∅
+X02104,2,연합공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연합공격,while_equipped,medium,재검수 수정
+X02104,3,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(동일 능력 아군 유닛 수),this_attack,medium,재검수 수정
+X02105,1,+3 / 0 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=0;hp=0,while_equipped,high,∅
+X02105,2,혼란공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=혼란공격,while_equipped,medium,재검수 수정
+X02105,3,상대의 AP와 HP가 바뀐다,on_attack,AP ≥ 1,∅,opponent,swap_stats,ap<->hp,n_turns:1,high,혼란공격 기술 효과
+X02106,1,=4,passive,∅,∅,equipped_unit,set_stats,ap=4,while_equipped,high,∅
+X02106,2,▲2 / 0,passive,∅,∅,equipped_unit,modify_stats,dp=▲2;hp=0,while_equipped,high,Claude 분리(12-10)
+X02106,3,유니콘수험생에게 HP+2 효과를,passive,상성카드=유니콘수험생,∅,equipped_unit,modify_stats,hp=+2,while_equipped,medium,재검수 수정
+X02106,4,유니콘대학생에겐 AP/HP+1의 효과를 줍니다,passive,상성카드=유니콘대학생,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X02107,1,+2 / +1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+2,while_equipped,high,∅
+X02107,2,방어무시기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어무시,while_equipped,medium,재검수 수정
+X02107,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시 기술 효과
+X02107,4,HP+1,passive,상성카드=탐욕의군주,∅,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 수정
+X02108,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X02108,2,HC-1,passive,∅,∅,equipped_unit,modify_coin,hp_coin=-1,while_equipped,medium,HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02108,3,-10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,∅
+X02108,4,화염공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=화염공격,while_equipped,medium,재검수 수정
+X02108,5,상대는 DP-1,on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,화염공격 기술 효과
+X02108,6,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,∅,opponent,modify_stats,hp=-1,n_turns:1,high,화염공격 기술 효과
+X02114,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,∅
+X02114,2,방어무시기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어무시,while_equipped,medium,재검수 수정
+X02114,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시 기술 효과
+X02114,4,"소교에게 AP+1, HP+1 효과를 줍니다",passive,상성카드=소교,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X02115,1,+1 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,∅
+X02115,2,HC-2,passive,∅,∅,equipped_unit,modify_coin,hp_coin=-2,while_equipped,medium,HC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02115,3,컨슘공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=컨슘공격,while_equipped,medium,재검수 수정
+X02115,4,상대 유닛 HP 흡수,on_kill,Lv2 이하의 적 파괴,∅,self,modify_stats,hp=+(흡수량 미기재),n_turns:1,low,흡수량 원문 미기재
+X02116,1,+1 / -1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=-1;hp=+2,while_equipped,high,∅
+X02116,2,AC+1,passive,∅,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X02116,3,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,medium,재검수 수정
+X02116,4,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,high,재검수 수정
+X02116,5,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,방어이용 기술 효과
+X02116,6,HP+1,passive,상성카드=자일커맨더,∅,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 수정
+X02116,7,+10%,passive,상성카드=자일커맨더,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과; 기간정리1210:Q2
+X02118,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X02118,2,+2 / =0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,Claude 분리(12-10)
+X02118,3,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X02118,4,방어무시기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어무시,while_equipped,medium,재검수 수정
+X02118,5,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,∅,∅,opponent,ignore_dp,∅,this_attack,high,방어무시 기술 효과
+X02118,6,AP/HP+1,passive,상성카드=하이드루이드,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X02122,1,=4 / 0 / =4,passive,∅,∅,equipped_unit,set_stats,ap=4;hp=4,while_equipped,high,∅
+X02122,2,0,passive,∅,∅,equipped_unit,modify_stats,dp=0,while_equipped,high,Claude 분리(12-10)
+X02122,3,일반공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=일반공격,while_equipped,medium,재검수 수정
+X02122,4,대교에게 AP/HP+1,passive,상성카드=대교,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X02122,5,+10%,passive,상성카드=대교,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 수정
+X02125,1,+4 / -1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+4;dp=-1;hp=+2,while_equipped,high,∅
+X02125,2,물구나무기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=물구나무,while_equipped,medium,재검수 수정
+X02125,3,자신의 AP와 HP를 바꾼다,on_attack,AP ≥ 1,∅,self,swap_stats,ap<->hp,this_attack,high,물구나무 기술 효과
+X02126,1,▲3 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=▲3;dp=0;hp=+1,while_equipped,high,∅
+X02126,2,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,medium,재검수 수정
+X02126,3,"상성효과 : 라바소드 장착시 : 데블코볼드N _ AP+3, HP+1, AC+1",passive,라바소드 장착; 대상=데블코볼드N,∅,equipped_unit,modify_stats,ap=+3;hp=+1,while_equipped,medium,재검수 수정
+X02126,4,"상성효과 : 라바소드 장착시 : 데블코볼드N _ AP+3, HP+1, AC+1",passive,라바소드 장착; 대상=데블코볼드N,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 수정
+X02129,1,+1 / +2 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+2;hp=+1,while_equipped,high,∅
+X02129,2,기술간파공격부여,passive,∅,∅,equipped_unit,grant_skill,skill=기술간파공격,while_equipped,medium,재검수 수정
+X02129,3,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 적 유닛이 기술 보유,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,기술간파 기술 효과
+X02132,1,0 / +2 / 0,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_equipped,high,∅
+X02132,2,야누스기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=야누스,while_equipped,medium,재검수 수정
+X02132,3,적 핸드 카드수로 공격하고,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=적 핸드 카드 수,this_attack,medium,재검수 수정
+X02132,4,아군 핸드 카드수 = 자신 HP가 된다,on_attack,AP ≥ 1,∅,self,set_stats,hp=아군 핸드 카드 수,this_attack,medium,야누스 기술 효과
+X02132,5,HP+1,passive,상성카드=야누스,∅,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 수정
+X02133,1,▼6 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=▼6;dp=0;hp=+1,while_equipped,high,∅
+X02133,2,연속공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연속공격,while_equipped,medium,재검수 수정
+X02133,3,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)x2,this_attack,medium,재검수 수정
+X02140,1,=2,passive,∅,∅,equipped_unit,set_stats,dp=2,while_equipped,high,∅
+X02140,2,+3 / =2 / -1,passive,∅,∅,equipped_unit,modify_stats,ap=+3;hp=-1,while_equipped,high,Claude 분리(12-10)
+X02140,3,리틀아스지어에게 HP+3,passive,상성카드=리틀아스지어,∅,equipped_unit,modify_stats,hp=+3,while_equipped,medium,재검수 수정
+X02140,4,코인확률+10%,passive,상성카드=리틀아스지어,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 수정
+X02142,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X02142,2,+4 / =0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+4;hp=+2,while_equipped,high,Claude 분리(12-10)
+X02142,3,-10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,∅
+X02142,4,화염공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=화염공격,while_equipped,medium,재검수 수정
+X02142,5,상대는 DP-1,on_attack,AP ≥ 1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,∅
+X02142,6,HP-1(DP에 막힐 시 무효),on_attack,AP ≥ 1; DP에 막히지 않을 때,∅,opponent,modify_stats,hp=-1,n_turns:1,high,∅
+X02143,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X02143,2,일격필살기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=일격필살,while_equipped,medium,재검수 수정
+X02143,3,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,∅,opponent,destroy,∅,instant,medium,일격필살 기술 효과
+X02144,1,=6,passive,∅,∅,equipped_unit,set_stats,ap=6,while_equipped,high,∅
+X02144,2,0 / +1,passive,∅,∅,equipped_unit,modify_stats,dp=0;hp=+1,while_equipped,high,Claude 분리(12-10)
+X02144,3,-5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=-5%,while_equipped,high,∅
+X02144,4,장거리공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=장거리공격,while_equipped,medium,재검수 수정
+X02144,5,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,∅,opponent,no_counterattack,∅,this_attack,high,장거리공격 기술 효과
+X02145,1,0 / ▲1 / +4,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=▲1;hp=+4,while_equipped,high,∅
+X02145,2,강철화능력부여,passive,∅,∅,equipped_unit,grant_skill,skill=강철화,while_equipped,medium,재검수 수정
+X02145,3,자신의 AP -2,on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2,this_attack,high,강철화 기술 효과
+X02145,4,DP +1 HP +1 한다,on_attack,AP ≥ 2,∅,self,modify_stats,dp=+1;hp=+1,this_attack,high,강철화 기술 효과
+X02145,5,"영주N _ AP+3, HP+2",passive,플레이트메일 장착; 대상=영주N,∅,equipped_unit,modify_stats,ap=+3;hp=+2,while_equipped,medium,재검수 수정
+X02147,1,=7,passive,∅,∅,equipped_unit,set_stats,ap=7,while_equipped,high,∅
+X02147,2,0 / +1,passive,∅,∅,equipped_unit,modify_stats,dp=0;hp=+1,while_equipped,high,Claude 분리(12-10)
+X02147,3,장거리공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=장거리공격,while_equipped,medium,재검수 수정
+X02147,4,상대에게 데미지를 주면 반격받지 않는다,on_attack,AP ≥ 1; 상대에게 데미지를 줌,∅,opponent,no_counterattack,∅,this_attack,high,장거리공격 기술 효과
+X02148,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X02148,2,+3 / =0 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=+3;hp=+3,while_equipped,high,Claude 분리(12-10)
+X02148,3,은폐공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=은폐공격,while_equipped,medium,재검수 수정
+X02148,4,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,은폐공격 기술 효과
+X02148,5,HC-2,passive,상성카드=웨어울프로드,∅,equipped_unit,modify_coin,hp_coin=-2,while_equipped,medium,재검수 수정
+X02150,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X02150,2,+4 / =0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+4;hp=+1,while_equipped,high,Claude 분리(12-10)
+X02150,3,관통공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=관통공격,while_equipped,medium,재검수 수정
+X02150,4,상대의 DP도 깎는다,on_attack,AP ≥ 1,∅,opponent,pierce_dp,∅,this_attack,medium,관통공격 기술 효과; 감소량 원문 미기재
+X02150,5,HC+1,passive,상성카드=제독,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,medium,재검수 수정
+X02152,1,0 / 0 / +4,passive,∅,∅,equipped_unit,modify_stats,ap=0;dp=0;hp=+4,while_equipped,high,∅
+X02152,2,헌신방어기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=헌신방어,while_equipped,medium,재검수 수정
+X02152,3,아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,헌신방어 기술 효과
+X02152,4,AC+1,passive,상성카드=성주,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,재검수 수정
+X02152,5,코인확률 +10%,passive,상성카드=성주,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,상성효과
+X02155,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,∅
+X02155,2,-1 / =0 / +3,passive,∅,∅,equipped_unit,modify_stats,ap=-1;hp=+3,while_equipped,high,Claude 분리(12-10)
+X02155,3,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,medium,재검수 수정
+X02155,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,high,광분공격 기술 효과
+X02155,5,감소한 HP가 AP에 더해진다(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(감소한 HP),this_attack,high,재검수 수정
+X02155,6,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,∅,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과
+X02155,7,"DC-2, HP+2",passive,상성카드=포저페무,∅,equipped_unit,modify_stats,hp=+2,while_equipped,low,재검수 수정
+X02155,8,"DC-2, HP+2",passive,상성카드=포저페무,∅,equipped_unit,modify_coin,dp_coin=-2,while_equipped,medium,재검수 수정
+X02156,1,=5 / 0 / =5,passive,∅,∅,equipped_unit,set_stats,ap=5;hp=5,while_equipped,high,∅
+X02156,2,0,passive,∅,∅,equipped_unit,modify_stats,dp=0,while_equipped,high,Claude 분리(12-10)
+X02156,3,순화능력부여,passive,∅,∅,equipped_unit,grant_skill,skill=순화능력,while_equipped,medium,재검수 수정
+X02156,4,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력 기술 효과
+X02156,5,핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 듀얼 아이템 카드,∅,own_player,generate_soul,소환 소울 구성의 속성별 유소울 +1,instant,medium,듀얼 카드 공통 소각 효과

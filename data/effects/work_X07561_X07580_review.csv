@@ -1,0 +1,59 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07561,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07561,2,이마딘소드 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07561,3,5턴 - 공격 고정 기호 부여,on_soul_cost,상승상태 남은 턴=5,,self,set_symbol,ap=★,instant,medium,
+X07561,4,4턴 - 방어 고정 기호 부여,on_soul_cost,상승상태 남은 턴=4,,self,set_symbol,dp=★,instant,medium,
+X07561,5,3턴 - 체력 기호 삭제,on_soul_cost,상승상태 남은 턴=3,,self,remove_symbol,hp,instant,medium,
+X07561,6,2턴 - 공격 상향 기호 부여,on_soul_cost,상승상태 남은 턴=2,,self,set_symbol,ap=▲,instant,medium,
+X07561,7,1턴 - 방어 상향 기호 부여,on_soul_cost,상승상태 남은 턴=1,,self,set_symbol,dp=▲,instant,medium,
+X07562,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,dp=+1,n_turns:1,high,
+X07562,2,탐정부장 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07562,3,5턴 - 공격 고정 기호 부여,on_soul_cost,상승상태 남은 턴=5,,self,set_symbol,ap=★,instant,medium,
+X07562,4,4턴 - 방어 고정 기호 부여,on_soul_cost,상승상태 남은 턴=4,,self,set_symbol,dp=★,instant,medium,
+X07562,5,3턴 - 체력 기호 삭제,on_soul_cost,상승상태 남은 턴=3,,self,remove_symbol,hp,instant,medium,
+X07562,6,2턴 - 공격 상향 기호 부여,on_soul_cost,상승상태 남은 턴=2,,self,set_symbol,ap=▲,instant,medium,
+X07562,7,1턴 - 방어 상향 기호 부여,on_soul_cost,상승상태 남은 턴=1,,self,set_symbol,dp=▲,instant,medium,
+X07563,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07563,2,순교 상태가 6턴,on_summon,,,self,apply_status,status=순교,n_turns:6,medium,
+X07563,3,고갈 상태 3턴 부여,on_summon,,,self,apply_status,status=고갈,n_turns:3,medium,
+X07563,4,소울코스트 시 상태 보유 유닛 킬 수로 아군 필드 유닛 전체 공체 증가,on_soul_cost,status=순교,,all_allies,modify_stats,ap/hp=순교 상태 유닛 킬 수,instant,medium,증가량의 각 스탯 배분 및 계산 단위는 원문대로 보류
+X07563,5,해제 시 해당 유닛 순수한영혼 카드로 교체.,on_status_end,status=순교,,self,transform_card,card=순수한영혼,instant,high,
+X07563,6,상태 해제시 아이템 미착용 유닛일 경우 파괴.,on_status_end,status=고갈; 아이템 미착용,,self,destroy,,instant,high,
+X07564,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07564,2,중급 저주상태가 6턴,on_summon,,,self,apply_status,status=중급저주,n_turns:6,medium,
+X07564,3,중급 중독상태 3턴 부여,on_summon,,,self,apply_status,status=중급중독,n_turns:3,medium,
+X07564,4,코인 확률 30% 감소.,on_status_start,status=중급저주,,self,modify_coin,coin_rate=-30%,n_turns:6,medium,
+X07564,5,HP-3 효과.,on_status_start,status=중급중독,,self,modify_stats,hp=-3,n_turns:3,medium,
+X07565,1,"AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07565,2,훈련상태 6턴,on_summon,,,self,apply_status,status=훈련,n_turns:6,medium,
+X07565,3,속박상태 3턴 부여,on_summon,,,self,apply_status,status=속박,n_turns:3,medium,
+X07565,4,소환시 속박상태가 바로 적용되어 상대 필드로 이동됩니다.,on_summon,속박상태 즉시 적용,,self,move_card,to=상대 필드,instant,medium,복합 소환 효과의 이동 동작 분리
+X07565,5,아군 필드 훈련 상태가 부여된 유닛수만큼 공방체가 증가,on_status_start,status=훈련,,self,modify_stats,ap/dp/hp=아군 훈련 상태 유닛 수,n_turns:6,medium,
+X07565,6,매턴 소울코스트시에 상대 필드 맨 뒤로 이동.,on_soul_cost,status=속박,,self,move_card,to=적 필드 맨 뒤,n_turns:3,high,
+X07566,1,서큐버스 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07567,1,상대 유닛에 속박상태1턴,on_attack,상대에게 데미지를 주지 못함,,opponent,apply_status,status=속박,n_turns:1,medium,
+X07567,2,일반공격기술을 부여해,on_attack,상대에게 데미지를 주지 못함,,opponent,grant_skill,skill=일반공격,instant,high,
+X07567,3,아군 필드 맨뒤로 이동.,on_attack,상대에게 데미지를 주지 못함,,opponent,move_card,to=아군 필드 맨 뒤,instant,high,
+X07568,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07569,1,"적 1파괴시, 행동가능한 아군 필드 다음 유닛1에게 하급분노 상태 3턴간 부여.",on_kill,적 1 파괴; 다음 아군 유닛 행동 가능,,next_ally_field_unit,apply_status,status=하급분노,n_turns:3,high,
+X07570,1,공격시 자신의 DP+1,on_attack,,,self,modify_stats,dp=+1,this_attack,high,
+X07571,1,"AP1 이상 공격시, 상대 유닛에게 빙결상태 2턴간 부여.",on_attack,AP ≥ 1,,opponent,apply_status,status=빙결,n_turns:2,high,
+X07571,2,이미 상대에게 빙결상태가 부여되어 있는 경우 상위 빙결상태를 2턴간 부여 (상급인 경우는 상급 2턴 부여),on_attack,AP ≥ 1; 이미 빙결 상태,,opponent,apply_status,status=상위 빙결,n_turns:2,medium,상급 보유 시 상급 상태를 갱신
+X07572,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07573,1,"AP1 이상 공격시, 자신제외한 아군필드 숲 속성 유닛수 만큼 자신의 AP/HP 증가 후 공격.",on_attack,AP ≥ 1,,self,modify_stats,ap=+숲 속성 아군 유닛 수;hp=+숲 속성 아군 유닛 수,this_attack,medium,공격 중 자기 능력치 변화
+X07574,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 장비,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07575,1,"AP1 이상 공격시, 자신 코인 앞면 수 만큼 자신의 AP/HP 증가 후 공격.",on_attack,AP ≥ 1,,self,modify_stats,ap=+자신 코인 앞면 수;hp=+자신 코인 앞면 수,this_attack,medium,공격 중 자기 능력치 변화
+X07576,1,"AP 1이상으로 공격시, 자신을 제외한 아군 필드 유닛 수=DP가 된다.",on_attack,AP ≥ 1,,self,set_stats,dp=자신 제외 아군 필드 유닛 수,this_attack,medium,DP 설정값 계산식
+X07577,1,"AP1 이상 공격시, 상대 유닛 유소울이 없거나 무소울이 없는 유닛일 경우 파괴.",on_attack,AP ≥ 1; 상대 유닛이 유소울 또는 무소울을 보유하지 않음,,opponent,destroy,,instant,low,유소울이 없거나 무소울이 없는 조건의 OR 범위와 판정 기준이 불명확
+X07578,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07579,1,"AP1 이상 공격시, 자신 무소울 수 만큼 AP에 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,AP+자신 무소울 수,this_attack,medium,
+X07579,2,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체.,on_kill,적 유닛 파괴,,own_player,convert_soul,from=무소울;to=자신 속성 유소울;count=1,permanent,high,
+X07580,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07580,2,금욕상태 6턴,on_summon,,,self,apply_status,status=금욕,n_turns:6,medium,
+X07580,3,하급석화상태 3턴 부여,on_summon,,,self,apply_status,status=하급석화,n_turns:3,medium,
+X07580,4,해당 상태 유닛의 유지비만큼 소울코스트시마다 무소울을 생성,on_soul_cost,status=금욕,,own_player,generate_soul,무소울=유닛 유지비 수,n_turns:6,medium,
+X07580,5,"AP=0, DP+1",on_status_start,status=하급석화,,self,set_stats,ap=0;dp=+1,n_turns:3,medium,
+X07577,2,게르도 → 전투노예S : AP/HP+1,passive,상성 카드=게르도,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과
+X07577,3,"게르도 → 전투노예S : AP/HP+1, +10%",passive,상성 카드=게르도,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07577,4,전투노예S → 게르도 : HP+1,passive,상성 카드=게르도,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07577,5,"전투노예S → 게르도 : HP+1, +10%",passive,상성 카드=게르도,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과

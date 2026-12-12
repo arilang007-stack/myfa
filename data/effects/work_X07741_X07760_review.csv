@@ -1,0 +1,142 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07741,1,"AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 야수,,opponent,add_bonus_damage,2,this_attack,high,
+X07741,2,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급 히어로,persistent,high,
+X07741,3,AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1;HC=+1,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07741,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07741,5,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2;HC=+2,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07741,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07741,7,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
+X07741,8,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,9,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,10,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,11,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,12,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,13,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07741,14,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07742,1,갑판원A -> 해적단원A : AC+1,passive,상성: 갑판원A → 해적단원A,,self,other,AC=+1,n_turns:1,low,AC 의미와 계산 방식 미확정. 사용자 확정 규칙에 따라 원문 표기 보존.
+X07742,2,"해적단원A -> 갑판원A : AP+1, HP+2",passive,상성: 해적단원A → 갑판원A,,self,modify_stats,ap=+1;hp=+2,n_turns:1,medium,방향성 상성 효과.
+X07743,1,리시드 유닛은 소환시 트리오 상태를 무한턴 부여하여 소환됩니다,on_summon,,,self,apply_status,status=트리오,persistent,high,
+X07743,2,자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경,passive,자신의 백필드 지형 생성 유소울 중 최다 속성; 동률이면 변경하지 않음,,self,transform_card,dark=은룡섬의주인;fire=붉은악몽;water=검은바다의용;forest=작은요정;metal=무뢰군사;earth=늙은지니;light=스쿨핸디맨,persistent,medium,트리오 상태의 속성별 카드 변환표. 최다 속성 동률이면 변경 없음.
+X07744,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 필드 유닛 1 파괴; 다음 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,다음 위치 유닛. 해당 위치의 행동 상태를 유지.
+X07745,1,"AP 1이상 공격시, 적 유닛과 자신의 DP수치 차이만큼 추가데미지를 준다",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(적 DP-자신 DP),this_attack,medium,DP 차이의 절댓값으로 해석.
+X07745,2,무뢰군사 -> 일제작 : HP+2,passive,상성: 무뢰군사 → 일제작,,self,modify_stats,hp=+2,n_turns:1,medium,방향성 상성 효과.
+X07745,3,10%,passive,상성: 무뢰군사 → 일제작,,self,other,10%,n_turns:1,low,10%의 적용 대상·계산 기준이 원문에 없어 원문값 보존.
+X07746,1,"AP1 이상 공격시, 자신의 유지비 만큼 적 필드 특수능력 유닛 전체 공방체 각각 감소",on_attack,AP ≥ 1; 적 필드 특수능력 보유 유닛,,all_enemies,modify_stats,ap=-(자신 유지비);dp=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,특수능력 보유 적 유닛 전체 대상.
+X07746,2,아군,on_destroy,자신 파괴; 유닛 레벨 ≤ 자신 레벨,,all_allies,grant_skill,skill=자폭공격,n_turns:1,medium,자신 레벨 이하인 아군 필드 유닛에게 부여.
+X07746,3,적군 필드 유닛 전체에게 자폭공격 기술 부여,on_destroy,자신 파괴; 유닛 레벨 ≤ 자신 레벨,,all_enemies,grant_skill,skill=자폭공격,n_turns:1,medium,자신 레벨 이하인 적군 필드 유닛에게 부여.
+X07746,4,○ 적 필드 특수능력 보유 유닛 1에게 망각상태와 하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,○,enemy_field_unit_1,apply_status,status=망각,n_turns:1,medium,상태부여형 섀도우오라. ○ 소울 1개 비용.
+X07746,5,하급행운상태 1턴간 부여,activated,적 필드 특수능력 보유 유닛 1,○,enemy_field_unit_1,apply_status,status=하급행운,n_turns:1,medium,상태부여형 섀도우오라. ○ 소울 1개 비용.
+X07747,1,중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급 히어로,persistent,high,
+X07747,2,AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=1~5개,,self,other,AC=+1;HC=+1,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07747,3,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=6~7개,,self,other,C=+1,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07747,4,AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=8~9개,,self,other,AC=+2;HC=+2,persistent,low,AC/HC 원문 수치 별도 효과 행. 두 약어의 의미는 사용자 확정 규칙상 미확정으로 보존.
+X07747,5,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10개,,self,other,C=+2,persistent,low,AC/HC/C의 의미와 계산 방식은 사용자 확정 규칙에 따라 원문 표기 그대로 보존.
+X07747,6,코인확률+5%,passive,동일 속성 유소울만 생성하는 아군 백필드 지형 수=10,,self,modify_coin,coin_probability=+5%,persistent,medium,중급 히어로 상태의 코인확률 증가.
+X07747,7,1~5:AP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,8,6~10:HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,9,11~15:AP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,10,16:AP/DP/HP+1,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,11,"17:AP+2,DP/HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,12,"18:AP/DP+2,HP+1",passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,13,19:AP/DP/HP+2,passive,아군 생성 유소울이 상태 유닛과 동일 속성; 생성 유소울 수=19,,self,modify_stats,ap=+2;dp=+2;hp=+2,persistent,medium,히어로 상태의 유소울 생성 수 구간별 공방체 보너스. 19 초과 규칙은 원문이 생략해 추정하지 않음.
+X07747,14,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+2,this_attack,medium,공격 시 자신의 AP 자체가 +2.
+X07748,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+상대 유닛 HP,n_turns:1,medium,기존 Master의 동일 효과 선례를 따름. 흡수 대상은 파괴된 상대 유닛.
+X07748,2,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=망각,n_turns:3,high,
+X07748,3,일반공격 기술부여,passive,망각상태 보유,,self,grant_skill,skill=일반공격,n_turns:3,medium,망각상태의 기술 부여.
+X07748,4,C-1,passive,망각상태 보유,,self,other,C=-1,n_turns:3,low,C 의미 미확정. 원문 표기 보존.
+X07749,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07749,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07749,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07749,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07750,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,
+X07750,2,해당 유닛은 필드 소환시 화염영혼상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=화염영혼,n_turns:3,high,
+X07750,3,상태보유 유닛 상태 해제 시 지옥행인으로 교체,on_status_end,화염영혼 상태 보유 유닛의 상태 해제,,self,transform_card,card=지옥행인,instant,medium,화염영혼상태 설명.
+X07751,1,"AP 1이상으로 공격시, 적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 상대가 상태보유 유닛,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07751,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,
+X07751,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07751,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07752,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이의 절댓값.
+X07752,2,해당 유닛은 필드 소환시 미스틱상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=미스틱,n_turns:3,high,
+X07752,3,턴 10의 자리 수만큼 공방체 증가,passive,미스틱상태 보유,,self,modify_stats,ap=+(턴 10의 자리 수);dp=+(턴 10의 자리 수);hp=+(턴 10의 자리 수),n_turns:3,medium,미스틱상태의 턴 십의 자리 수 기준 공방체 증가.
+X07752,4,턴의 1의 자리수 x5 만큼 코인확률 증가,passive,미스틱상태 보유,,self,modify_coin,coin_probability=+(턴 1의 자리 수×5%),n_turns:3,medium,미스틱상태의 턴 일의 자리 수 기준 코인확률 증가.
+X07752,5,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다,on_discard,핸드에서 소각장으로 버릴 때,,own_player,generate_soul,type=무소울;count=1,instant,high,1차 강화능력.
+X07753,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다",on_attack,AP ≥ 1; 상대가 마법,,opponent,add_bonus_damage,2,this_attack,high,
+X07753,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,
+X07753,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07753,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07754,1,AP1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다,on_attack,AP ≥ 1; 공격 후,,opponent,flip_symbol,symbol=DP,n_turns:1,medium,DP 기호 반전.
+X07754,2,해당 유닛은 필드 소환시 클론상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클론,n_turns:3,high,
+X07754,3,동일한 유닛 복사 생성,on_status_end,클론상태 해제,,unknown,create_card,card=동일 유닛 복사,instant,medium,클론상태 해제 시 동일 유닛 복사 생성. 생성 위치가 원문에 없어 unknown.
+X07754,4,아군 백필드 지형1 파괴,on_status_end,클론상태 해제,,ally_backfield_terrain,destroy,terrain=아군 백필드 지형1,instant,medium,클론상태 해제 시 아군 백필드 첫 지형 파괴.
+X07755,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0",on_attack,AP ≥ 1; 상대가 상태보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07755,2,해당 유닛은 필드 소환시 스피시즈 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=스피시즈,n_turns:3,high,
+X07755,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07755,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 종족 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,스피시즈 상태의 종족 유닛 수별 공방체 보너스.
+X07756,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,,own_player,generate_soul,type=자신 속성 유소울;count=1;when=next_turn,instant,high,
+X07756,2,해당 유닛은 필드 소환시 어딕션 상태가 2턴간 부여됩니다,on_summon,,,self,apply_status,status=어딕션,n_turns:2,high,
+X07756,3,자신의 이름 수 만큼 공체 증가,passive,어딕션상태 보유,,self,modify_stats,ap=+자신 카드 이름 글자 수;hp=+자신 카드 이름 글자 수,n_turns:2,medium,이름 수는 카드 이름의 실제 글자 수.
+X07756,4,상태해제시 파괴,on_status_end,어딕션상태 해제,,self,destroy,self,instant,high,
+X07757,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,다음 위치 유닛. 해당 위치의 행동 상태를 유지.
+X07757,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07757,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07757,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07758,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07758,2,해당 유닛은 필드 소환시 코인증여 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07758,3,유닛의 코인 수가 2개 증가된다,passive,코인증여 상태 보유,,self,modify_coin,coin=+2,n_turns:3,medium,코인증여 상태 효과.
+X07759,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,medium,아군은 효과 보유자 측.
+X07759,2,해당 유닛은 필드 소환시 클랜 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=클랜,n_turns:3,high,
+X07759,3,유닛1 : AP+1,passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=1,,self,modify_stats,ap=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,4,"유닛2 : AP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=2,,self,modify_stats,ap=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,5,"유닛3 : AP+1, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=3,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,6,"유닛4 : AP+2, DP+1, HP+1",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=4,,self,modify_stats,ap=+2;dp=+1;hp=+1,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,7,"유닛5 : AP+2, DP+1, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=5,,self,modify_stats,ap=+2;dp=+1;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,8,"유닛6 : AP+2, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=6,,self,modify_stats,ap=+2;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,9,"유닛7 : AP+3, DP+2, HP+2",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=7,,self,modify_stats,ap=+3;dp=+2;hp=+2,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,10,"유닛8 : AP+3, DP+2, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=8,,self,modify_stats,ap=+3;dp=+2;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,11,"유닛9 : AP+3, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=9,,self,modify_stats,ap=+3;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07759,12,"유닛10 : AP+4, DP+3, HP+3",passive,아군 필드+핸드의 동일 소속 유닛 수(자신 포함); unit_count=10,,self,modify_stats,ap=+4;dp=+3;hp=+3,n_turns:3,medium,클랜 상태의 소속 유닛 수별 공방체 보너스.
+X07760,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
+X07760,2,해당 유닛은 필드 소환시 상급강화 상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=상급강화,n_turns:3,high,
+X07760,3,"AP,DP,HP+1",passive,상급강화 상태 보유,,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:3,medium,상급강화 상태의 능력치 증가.
+X07760,4,C+1,passive,상급강화 상태 보유,,self,other,C=+1,n_turns:3,low,C 약어 의미 미확정; 원문 표기 보존.
+X07760,5,코인확률+10%,passive,상급강화 상태 보유,,self,modify_coin,coin_probability=+10%,n_turns:3,medium,상급강화 상태의 코인확률 증가.

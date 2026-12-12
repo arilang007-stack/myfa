@@ -1,0 +1,54 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X06298,FIX,c1→r1; c2→r2,TARGET;VALUE,"최고 HP 유닛은 슬롯 번호 아님, value 형식"
+X06299,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06300,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;TARGET;VALUE,"피해는 조건 없이 한 번, 파괴/교체만 레벨합 조건"
+X06302,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;COND,"핸드 소환은 ally_empty_slot, 소환된 유닛 조건"
+X06303,FIX,c1→r1; c2→r2,SPLIT;VALUE,"슬롯 1,2,3 분리"
+X06304,FIX,c1→r1; c2→r2,COND;VALUE,적 마법만 행동불능
+X06306,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT;VALUE,"핸드 아이템 1, 보너스는 같은 피해 값에 합산(중복 피해 방지)"
+X06317,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;SPLIT,"맨 뒤 유닛 1,2는 슬롯 번호가 아님, 상태 3종 각각 행"
+X06318,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;VALUE,"유닛 1,2 분리, value 형식"
+X06321,FIX,c1→r1; c2→r2; c3→r3,DURATION;VALUE;COND,"duration 오류(weq), 이미 장착 시 장착 대신 증가, value 형식"
+X06323,FIX,c1→r1; c2→r2; c3→r3; c4→r4,DURATION;VALUE;TARGET,"duration 오류(weq), 최고레벨 유닛 target, value 형식"
+X06325,FIX,c1→r1; c2→r2,COND;VALUE,불속성 조건 누락
+X06333,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"AP ▼0은 set_stats+기호, 유닛 1,2 및 대상 +1 분리"
+X06335,FIX,c1→r1; c2→r2; c3→r3,VALUE;OTHER,value 형식
+X06340,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식
+X06342,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"금속속성 유닛 1,2 분리"
+X06343,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"핸드 빈공간 생성은 ally_empty_slot, 소환된 지령 조건"
+X06347,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT,소환 후 능력치를 다시 바꾸는 중복 행 삭제
+X06351,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,호드 종족 존재 조건이 뒤 행에 없음
+X06356,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"적 유닛 1,2 / 놀 유닛 1,2,3 분리"
+X06361,FIX,c1→r1; c2→r2,SPLIT;VALUE,"유닛 1,2 분리, 기술 이름"
+X06364,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE;COND,"대상 수 조건에 따른 기술 선택, 솔감소는 grant_skill"
+X06367,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06369,FIX,c1→r1; c2→r2,TARGET;VALUE,"지형 파괴는 enemy_backfield_terrain, 핸드 카드 1"
+X06370,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;VALUE,"유닛 1,2,3 분리, 기술 2개 분리"
+X06371,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,핸드나 필드 윈디 1
+X06373,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT;VALUE,"레벨 증가 대상 조건, 소환 2장 분리"
+X06375,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"엘프 유닛 1,2 분리"
+X06378,FIX,c1→r1; c2→r2,TARGET;VALUE,"소환된 유닛 대상, value 형식"
+X06380,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"레벨별 조건, 상태명 오타, 봉인 대상 수"
+X06382,FIX,c1→r1; c2→r2,SPLIT;TARGET;VALUE,"적 유닛 1,2 분리, 플랜트 유닛 1 조건"
+X06385,FIX,c1→r1; c2→r2,SPLIT;TARGET;VALUE,"적 유닛 1,2 분리, 핸드 카드 1"
+X06386,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT;VALUE,"피해 대상 수, DP ▼0은 set_stats+기호"
+X06387,OK,c1→r1; c2→r2,,
+X06392,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06393,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,최고 킬 수 유닛은 슬롯 번호 아님
+X06402,FIX,c1→r1; c2→r2,DURATION;TARGET;VALUE,"duration 오류(weq), 최고 HP 유닛 대상"
+X06403,FIX,c1→r1; c2→r2,VALUE,"종족 변경은 change_race, 적 유닛 이동"
+X06404,FIX,c1→r1; c2→r2,TARGET;VALUE,에카마엘 유닛 1은 슬롯 번호 아님
+X06405,FIX,c1→r1,TARGET;VALUE,적 필드 마법1 이동
+X06406,FIX,c1→r1; c2→r2,TARGET;SPLIT;VALUE,"지형 이동 대상, 유닛 1,2 분리"
+X06407,FIX,c1→r1; c2→r2,TARGET;VALUE;DURATION,"equip_card 사용, duration 오류(weq), 에카마엘 유닛 1"
+X06410,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"종족 변경은 change_race, 핸드 카드 1,2"
+X06411,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND,"종족 변경은 change_race, 조건 누락"
+X06415,FIX,c1→r1; c2→r2,COND;VALUE,value 형식
+X06426,FIX,c1→r1; c2→r2,TARGET;VALUE,핸드 지형 이동 대상
+X06428,FIX,c1→r1; c2→r2,TARGET;VALUE,맨 뒤 제외 대상 수
+X06430,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06432,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE;COND,"행동불능/교체 대상 조건, 소환 후 상태"
+X06434,FIX,c1→r1; c2→r2,SPLIT,"기술 부여가 소환 값에 이미 포함, 중복 행 삭제"
+X06435,FIX,c1→r1; c2→r2; c3→r3,SPLIT;TARGET;VALUE,"버그 유닛 1,2,3 분리, 로드 소속 존재 시 HP 단계별"
+X06436,FIX,c1→r1; c2→r2; c3→r3,SPLIT;VALUE,"적 유닛 1,2 분리, 이동 value"
+X06438,FIX,c1→r1; c2→r2,SPLIT;COND;VALUE,"적 유닛 1,2,3 분리, 7로 변경은 3 감소와 택일"

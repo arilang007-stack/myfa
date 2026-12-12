@@ -1,0 +1,93 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06952,1,공격시 자신의 DP+1,on_attack,∅,∅,self,modify_stats,dp=+1,this_attack,high,재검수 수정
+X06952,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06952,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.(지형과 같은 기능),turn_start,2차 강화 카드가 필드에 있으면 다음턴부터,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06954,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,∅
+X06954,2,"AP+1, HP+2",passive,상성카드=예비신부,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06954,3,+10%,passive,상성카드=예비신부,∅,self,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X06954,4,HP+3,passive,상성카드=샤이닝캣,∅,self,modify_stats,hp=+3,while_on_field,medium,재검수 수정
+X06954,5,-10%,passive,상성카드=샤이닝캣,∅,self,modify_coin,coin_rate=-10%,while_on_field,low,재검수 수정
+X06955,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP1 이상,∅,opponent,swap_stats,AP↔HP,n_turns:1,high,∅
+X06955,2,"AP/HP+2, HC-1",passive,상성카드=쥬니스,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06955,3,HC-1,passive,상성카드=쥬니스,∅,self,modify_coin,hp_coin=-1,while_on_field,medium,상성
+X06956,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨이 아군 이하,∅,self,reduce_damage_taken,받는 데미지 -1,this_attack,medium,조건부
+X06956,2,AP/HP +1,passive,포넨과 손드터틀 상성,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06956,3,AP/HP +1,passive,손드터틀과 포넨 상성,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06957,1,"AP/HP+2, C+1",passive,상성카드=메탈팬더N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06957,2,C+1,passive,상성카드=메탈팬더N,∅,self,modify_coin,coin=+1,while_on_field,medium,상성
+X06957,3,코인확률+10%,passive,상성카드=메탈팬더N,∅,self,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X06957,4,"AP/HP+2, AC+2",passive,상성카드=포레스원더러,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06957,5,AC+2,passive,상성카드=포레스원더러,∅,self,modify_coin,ap_coin=+2,while_on_field,medium,상성
+X06958,1,AP 1 이상으로 공격시 상대 소울 조건부로 패황시리즈 아이템 중 하나를 장착한다.,on_attack,AP 1 이상 공격; 상대 소울 조건 충족,∅,self,equip_card,패황시리즈 아이템 중 하나 장착,instant,medium,조건·아이템 선택 불명
+X06958,2,패황의망토 AP+1,passive,상성카드=패황의망토,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06958,3,패황의갑주 AP+1,passive,상성카드=패황의갑주,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06958,4,패황의대부 HP+1,passive,상성카드=패황의대부,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06958,5,패황의투구 HP+1,passive,상성카드=패황의투구,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06958,6,패황의철장갑 DP+1,passive,상성카드=패황의철장갑,∅,self,modify_stats,dp=+1,while_on_field,medium,재검수 수정
+X06958,7,패황의석궁 DP+1,passive,상성카드=패황의석궁,∅,self,modify_stats,dp=+1,while_on_field,medium,재검수 수정
+X06958,8,패황의전투마 AP+1,passive,상성카드=패황의전투마,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X06961,1,"AP/HP+2, DP+1",passive,상성카드=트롤치프N,∅,self,modify_stats,ap=+2;dp=+1;hp=+2,while_on_field,medium,재검수 수정
+X06962,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP1 이상,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X06962,2,AP/HP+2,passive,상성카드=소드댄서N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06962,3,AP/HP+2,passive,상성카드=질풍의검사,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06963,1,AP1 이상으로 공격시 상대의 AP로 공격한다,on_attack,AP1 이상,∅,opponent,other,상대 AP를 사용해 공격,this_attack,medium,공격복제
+X06963,2,DP/HP+1,passive,상성카드=천공의섬사서,∅,self,modify_stats,dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06964,1,AP1 이상으로 공격시 상대의 HP=1,on_attack,AP1 이상,∅,opponent,set_stats,hp=1,n_turns:1,high,재검수 수정
+X06964,2,"말렉의마녀에게 AP/HP+2, +10%의 효과를 줍니다",passive,상성유닛=말렉의마녀인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06965,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP 1 이상,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지의 50%(올림)),this_attack,medium,재검수 수정
+X06965,2,HP+2,passive,상성카드=흡혈귀의관,∅,self,modify_stats,hp=+2,while_on_field,medium,재검수 수정
+X06966,1,"AP1이상으로 공격시, 각자의 코인 뜬 수가 같으면 방어유닛 행동불능으로 아군 필드 맨뒤 이동",on_attack,"AP1이상, 각자의 코인 앞면 수가 같음",∅,opponent,move_card,방어 유닛 행동불능으로 아군 필드 맨뒤 이동,instant,medium,복합·행동불능/이동
+X06967,1,"계약의복수자에게 AP/HP+2, +10%의 효과를 주고",passive,상성유닛=계약의복수자인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06967,2,계약의복수자로부터 AP+3 효과를 받습니다,passive,상성유닛=계약의복수자,∅,self,modify_stats,ap=+3,while_on_field,medium,재검수 수정
+X06968,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP1 이상,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지의 50%(올림)),this_attack,medium,재검수 수정
+X06968,2,"AP+1, HP+2, DC-1",passive,상성카드=에린,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06968,3,DC-1,passive,상성카드=에린,∅,self,modify_coin,dp_coin=-1,while_on_field,medium,상성
+X06968,4,"DP/HP+1, AC+1",passive,상성카드=블러드위치,∅,self,modify_stats,dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06968,5,AC+1,passive,상성카드=블러드위치,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06969,1,AP1 이상으로 공격시 상대의 AP와 HP가 바뀐다,on_attack,AP1 이상,∅,opponent,swap_stats,AP↔HP,n_turns:1,high,∅
+X06969,2,AP/HP+2,passive,상성카드=사이클론그릭N,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06969,3,HP+3,passive,상성카드=매직오션일,∅,self,modify_stats,hp=+3,while_on_field,medium,재검수 수정
+X06970,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP1 이상,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X06970,2,"AC+1, HP+1",passive,부족매사냥꾼과 바이칼츠 상성,∅,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X06970,3,AC+1,passive,부족매사냥꾼과 바이칼츠 상성,∅,self,modify_coin,ap_coin=+1,while_on_field,medium,상성
+X06970,4,AP/HP+2,passive,바이칼츠와 부족매사냥꾼 상성,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06971,1,AP1 이상으로 공격시 상대의 AP-2,on_attack,AP1 이상,∅,opponent,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X06971,2,"안데빌의마녀 → 쥬니스 : AP+1, HP+2, AC+1",passive,상성카드=쥬니스,∅,self,modify_stats,ap=+1;hp=+2,while_on_field,medium,재검수 수정
+X06971,3,"안데빌의마녀 → 쥬니스 : AP+1, HP+2, AC+1",passive,상성카드=쥬니스,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X06971,4,"쥬니스 → 안데빌의마녀 : AP+2, HC-2",passive,상성카드=쥬니스,∅,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X06971,5,"쥬니스 → 안데빌의마녀 : AP+2, HC-2",passive,상성카드=쥬니스,,self,modify_coin,hp_coin=-2,while_on_field,medium,재검수 추가
+X06972,1,"AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다",on_attack,"AP1 이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06972,2,"스렌 → 에린 : AP/HP+2, AC+1",passive,상성카드=에린,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X06972,3,"스렌 → 에린 : AP/HP+2, AC+1",passive,상성카드=에린,,self,modify_coin,ap_coin=+1,while_on_field,medium,재검수 추가
+X06973,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06973,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06973,3,시엘로를 장착하면 AP/HP+1 효과를 받습니다.,passive,시엘로 장착,∅,self,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X06974,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP 1 이상 공격; 상대가 야수,∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X06974,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06974,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06974,4,드루이드로드를 장착하면 AP/HP+1 효과를 받습니다.,passive,상성카드=드루이드로드,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X06975,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,"AP1이상, 상대가 마법",∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정
+X06975,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06975,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06976,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP1 이상,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X06976,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,∅,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정
+X06976,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가
+X06977,1,"AP 1 이상 공격시, 아군 핸드 1번슬롯 카드를 장착 제한이 없는 무소울 아이템 카드로 랜덤하게 교체",on_attack,AP 1 이상 공격; 아군 핸드 1번 슬롯 카드 존재,∅,ally_hand_card_one,transform_card,슬롯 1 카드→장착 제한 없는 무소울 아이템으로 랜덤 교체,instant,medium,서먼아이템
+X06977,2,시온에게 AP/DP/HP+1의 효과를 주고,passive,상성카드=시온,∅,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06977,3,시온으로부터 AP/DP/HP+1의 효과를 받습니다.,passive,상성카드=시온,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X06988,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨≤자신 레벨,∅,last_ally_field_unit,create_card,card=파이어볼;count=1;status=행동불능,instant,low,재검수 수정
+X06988,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환,on_kill,파괴한 적 유닛 레벨>자신 레벨,∅,last_ally_field_unit,create_card,card=파이어링;count=1;status=행동불능,instant,medium,맨 뒤 소환. 앞 분기와 구별.
+X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,기선제압.
+X07000,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X07000,2,멀리보는로이에게 AP/HP+2,passive,상성유닛=멀리보는로이인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X07000,3,+10%,passive,상성유닛=멀리보는로이인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,low,재검수 수정
+X07000,4,멀리보는로이로 부터 AP/DP/HP+1의 효과를 받습니다,passive,상성유닛=멀리보는로이,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,상성효과 수신.
+X07005,1,초보여전사 → 커리안 : AP/HP+2,passive,상성유닛=초보여전사,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과.
+X07005,2,커리안 → 초보여전사 : HP+1,passive,상성유닛=초보여전사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+1,while_on_field,medium,재검수 수정
+X07005,3,AC-1,passive,상성유닛=초보여전사인 아군 유닛에게만 적용,∅,all_allies,modify_coin,ap_coin=-1,while_on_field,low,재검수 수정
+X07006,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,상대 공격시,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,medium,돌진공격.
+X07006,2,키레 → 브로큰노움N : AP/DP/HP+1,passive,상성유닛=브로큰노움N인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,재검수 수정
+X07006,3,HC+1,passive,상성유닛=브로큰노움N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,hp_coin=+1,while_on_field,low,재검수 수정
+X07006,4,코인확률+10%,passive,상성유닛=브로큰노움N인 아군 유닛에게만 적용,∅,all_allies,modify_coin,coin_rate=+10%,while_on_field,medium,재검수 수정
+X07006,5,브로큰노움N → 키레 : AP/DP/HP+1,passive,상성유닛=키레,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,브로큰노움N → 키레 방향성 상성. 효과 대상은 키레.
+X07006,6,C+1,passive,상성유닛=키레,∅,self,modify_coin,coin=+1,while_on_field,low,재검수 수정

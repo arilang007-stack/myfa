@@ -1,0 +1,92 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03108,1,아군 유닛의 AP와 LV이,activated,,,all_allies,modify_stats,AP=빈공간수;LV=빈공간수,n_turns:1,medium,복합: AP와 레벨을 아군 유닛 전체에 각각 적용
+X03159,1,"적군 유닛1을 ""순수한영혼"" 으로 교체한다.",activated,,,enemy_field_unit_1,transform_card,순수한영혼,instant,high,
+X04682,1,아군 핸드슬롯1 소각후,activated,,,ally_hand_card_one,discard_card,소각,instant,high,
+X04682,2,소각카드 유소울만큼의 적 필드유닛은 각각 자신의 레벨 만큼 방체 단계별 데미지.,activated,,,all_enemies,deal_damage,소각 카드 유소울×각 대상 레벨; 방체 단계별,instant,medium,"복합: 적 필드 전체 대상, 카드별 레벨에 따른 방체 피해"
+X04682,3,핸드 카드1을 파괴하지 않고 성문열쇠로 교체후,activated,핸드슬롯1이 지정 카드 중 하나,,ally_hand_card_one,transform_card,성문열쇠,instant,high,조건부 대체 효과
+X04682,4,"데미지 대상을 적 전체로 확대하고 적 필드 1,2레벨 유닛에게 데미지 수치+1, 3,4레벨 유닛에게 데미지 수치 +2",activated,핸드슬롯1이 지정 카드 중 하나,,all_enemies,modify_stats,피해량: 레벨1~2 +1; 레벨3~4 +2,n_turns:1,medium,복합: 조건부 피해 대상 확대 및 레벨별 피해량 가산
+X04685,1,아군 필드 장비 유닛1의 유소울 수만큼 아군 필드 슬롯 1번부터 순차적으로,activated,,,ally_field_unit_1,create_card,그리드에고; 아군 슬롯 순차 생성 수=장비 유닛 유소울,instant,medium,복합: 생성 수와 배치 슬롯 연동
+X04685,2,무소울 수만큼 적 필드 슬롯에 순차적으로 유지턴수가 1인 그리드에고 카드 장착.,activated,,,enemy_field_unit_1,equip_card,그리드에고; 장착 수=장비 유닛 무소울; 유지턴 1,n_turns:1,medium,복합: 적 슬롯 1번부터 순차 장착
+X04690,1,아군핸드 인챈트 카드수만큼의 적필드 유닛에게,activated,,,enemy_field_unit_1,deal_damage,HP 피해 대상 수=아군 핸드 인챈트 수,instant,medium,복합: 앞쪽부터 대상 수만큼
+X04690,2,아군핸드 인챈트 카드수×적핸드 마법 카드수만큼 각각 HP데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 핸드 인챈트 수×적 핸드 마법 수,instant,medium,복합: 각 대상에게 동일 산식 피해
+X04692,1,아군 소각장 맨 위 유닛을 아군 핸드/필드 네크로멘서 소속 유닛 수만큼 공체 증가,activated,아군 필드 네크로멘서 소속 유닛 존재,,ally_discard_pile,modify_stats,AP/HP 증가=아군 핸드·필드 네크로멘서 유닛 수,n_turns:1,medium,복합: 소각장 맨 위 유닛의 공체 증가
+X04692,2,아군 필드 다음 위치 소환.,activated,아군 필드 네크로멘서 소속 유닛 존재,,next_ally_field_unit,create_card,소각장 맨 위 유닛,instant,medium,다음 위치 소환
+X04699,1,아군 핸드 유닛1을 아군 필드 다음 위치에 복사 생성,activated,무소울 수와 남은 물소울 수 일치,,next_ally_field_unit,create_card,핸드 유닛 1 복사,instant,high,다음 위치 소환
+X04699,2,일루젼디펜스 기술을 영구히 부여.,activated,무소울 수와 남은 물소울 수 일치,,next_ally_field_unit,grant_skill,일루젼디펜스,permanent,high,
+X04719,1,아군 필드 페어리종족 유닛 수x10%만큼 아군 필드 유닛 코인을 증가.,activated,,,all_allies,modify_coin,coin=페어리 유닛 수×10%,n_turns:1,medium,복합: 코인 증감 비율 산식
+X04719,2,아군 남은 숲소울이 1이면 아군 필드 맨 뒤에 요정의약속 카드 행동불능으로 재생성.,activated,남은 숲소울=1,,last_ally_field_unit,create_card,요정의약속; 행동불능,instant,medium,"복합: 맨 뒤 재생성, 행동불능"
+X04722,1,아군 필드 자이언트 종족 유닛 1보다 레벨이상인 적 필드 유닛 1과 레벨이 낮은 적 필드 유닛 1에게 추락상태를 2턴간 부여한다.,activated,,,enemy_field_unit_1,apply_status,추락,n_turns:2,medium,"복합: 자이언트 유닛 레벨 기준으로 대상 2종 선택, 기존 추락 상태 대상 제외"
+X04727,1,해당 유닛 소멸 후,activated,아군 필드 유닛 수=1,,ally_field_unit_1,destroy,,instant,high,
+X04727,2,"아군 필드 다음 위치에 공방체 수치가 일부 변경되고, 일반공격이 동일 유닛 3 소환.",activated,아군 필드 빈공간 3 이상,,next_ally_field_unit,create_card,동일 유닛 3; 공방체는 규칙설명 수치 적용,instant,medium,"복합: 세 유닛 생성, 각 능력치가 소멸 유닛 능력치에 연동"
+X04728,1,"아군 필드 야수 유닛 1의 AP로 적 필드 유닛 1,2에게 각각 물리데미지.",activated,"적 필드 유닛 1,2의 AP합 ≤ 아군 필드 야수 유닛 1의 방체합",,enemy_field_unit_1,deal_damage,물리 피해=아군 야수 유닛 1 AP,instant,medium,"복합: 적 1·2 각각에게 동일 피해; Claude 수정: 조건 명시. 대상은 적 유닛 1,2 각각"
+X04729,1,아군 필드 유닛 1을 파괴하고,activated,,,ally_field_unit_1,destroy,,instant,high,
+X04729,2,무소울을 1 생성하는,activated,,,own_player,generate_soul,무소울=+1,instant,high,
+X04729,3,아군 백필드 지형 1의 생성 무소울을 파괴된 유닛의 유지비로 변경(최대 9),activated,,,ally_backfield_terrain,other,생성 무소울=파괴 유닛 유지비; 최대 9,n_turns:1,medium,복합: 지형 생성 무소울 설정; Claude 수정: 지형 생성소울 변경(전용 operation 없음)
+X04732,1,적 남은 무소울 수와 DP수치가 같은 적 필드 유닛 전체에게 1턴간 속박상태를 부여한다.,activated,,,all_enemies,apply_status,속박,n_turns:1,medium,복합: 남은 무소울 수=대상 DP 조건
+X04733,1,"아군적군 핸드 4레벨 이상 유닛 전체는, 레벨은 유지한체 자신의 이름수로 자신의 유지비가 변경된다.",activated,,,other,modify_upkeep,유지비=자신의 이름 수; 핸드 양 진영 4레벨 이상 유닛,n_turns:1,medium,복합: 아군·적군 핸드 대상이며 최대 자기 레벨까지
+X04735,1,아군 백필드 심해 지형 2장당 1장씩(올림) 크라켄 유닛을 아군 필드 맨 뒤에 행동가능으로 소환,activated,,,last_ally_field_unit,create_card,크라켄; 소환 수=심해 지형 수/2 올림; 행동가능,instant,medium,복합: 맨 뒤 소환
+X04735,2,아군 백필드 심해지형 1파괴.,activated,,,ally_backfield_terrain,destroy,심해 지형 1,instant,high,
+X04741,1,아군 핸드 아이템 수만큼 적 필드 1번 슬롯부터 유지턴 3턴인 워블램프 인챈트 카드를 장착한다.,activated,,,enemy_field_unit_1,equip_card,워블램프 인챈트; 장착 수=아군 핸드 아이템 수; 유지턴 3,n_turns:3,medium,복합: 적 필드 1번 슬롯부터 순차 장착
+X04742,1,아군 백필드 대지지형 1 파괴,activated,,,ally_backfield_terrain,destroy,대지 지형 1,instant,high,
+X04742,2,속박상태가 2턴 부여된 모래형상 유닛 1을 아군 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,create_card,모래형상 유닛; 속박 2턴; 능력치·소울은 원문 규칙 산식,instant,medium,복합: 생성 유닛 능력치가 소각장·핸드·백필드·턴 숫자에 연동
+X04743,1,적 필드 아이템 미장착 유닛 1에게 아군 필드 놀종족 유닛 코인수 합만큼 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 놀종족 유닛 코인 수 합,instant,medium,복합: 아이템 미장착 대상
+X04743,2,적 필드 아이템 장착 유닛 1에게 아군 필드 놀종족 유닛 AP합만큼 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 놀종족 유닛 AP 합,instant,medium,복합: 아이템 장착 대상
+X04744,1,"아군 필드 유닛 1이 3레벨 이하면 중급코인양도 기술, 4레벨 이상이면 상급코인양도 기술을 부여한다.",activated,,,ally_field_unit_1,grant_skill,레벨≤3 중급코인양도; 레벨≥4 상급코인양도,n_turns:1,medium,복합: 레벨에 따라 기술 선택; Claude 수정: 지속 표기 없음→n_turns:1
+X04745,1,아군 적군 필드 최고레벨 유닛 1에게 4턴간 굴욕상태 부여.,activated,,,other,apply_status,굴욕,n_turns:4,medium,복합: 양 진영 최고레벨 유닛 각 1 대상; 능력 설명의 상태명은 금욕으로 달라 불확실
+X04746,1,아군 덱 맨 아래부터 1소울 증가한 눈물의호소 카드를 2장 생성한다.,activated,아군 남은 덱 수≤3,,game,create_card,눈물의호소 2장; 각 카드 소울 +1; 덱 맨 아래부터,instant,medium,복합: 카드 생성 위치 및 소울 증분
+X04747,1,아군 핸드 트윙클 소속 유닛 1을 아군 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,move_card,핸드 트윙클 유닛 1,instant,high,다음 위치 소환
+X04747,2,아군 필드 트윙클 소속 유닛 수만큼 다음 턴 생성 무소울 감소.,activated,,,own_player,other,무소울 생성량 감소=아군 필드 트윙클 유닛 수; 다음 턴,n_turns:1,low,원문상 다음 턴 생성 무소울 감소; 허용 operation에 직접 대응값 없음
+X04748,1,마법 레벨+1만큼의 적 필드유닛은 마법 레벨+1만큼 HP감소.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=마법 레벨+1; 대상 수=마법 레벨+1,instant,medium,복합: 앞쪽 대상부터
+X04748,2,마법 레벨+1만큼의 아군 필드 유닛은 레벨-1만큼 HP감소,activated,,,ally_field_unit_1,deal_damage,HP 피해=대상 레벨-1; 대상 수=마법 레벨+1,instant,medium,복합: 앞쪽 대상부터
+X04748,3,1레벨 증가해 적 필드 맨뒤에 행동불능으로 재생성.,activated,,,last_enemy_field_unit,create_card,대상 유닛; 레벨 +1; 행동불능,instant,medium,복합: 4레벨 이상 발동 시 재생성 안 함
+X04749,1,아군 필드 행동가능 상태인 5레벨 이하 불속성 유닛은 레벨에 따라 지정된 불속성 마법카드로 교체.,activated,,,all_allies,transform_card,1레벨 파이어볼; 2~3레벨 파이어링; 4~5레벨 메테오,instant,medium,복합: 행동가능·불속성·레벨 조건
+X04750,1,해당 마법 무소울만큼의 적 필드 유닛에게 마법 유소울만큼 각각 물리데미지.,activated,,,enemy_field_unit_1,deal_damage,물리 피해=마법 유소울; 대상 수=마법 무소울,instant,medium,복합: 앞쪽부터 대상 수만큼
+X04750,2,"아군 필드 유닛 전체의 유소울만큼 유소울, 무소울만큼 무소울 증가",activated,,,own_player,generate_soul,유소울=아군 필드 유닛 유소울 합; 무소울=아군 필드 유닛 무소울 합,instant,medium,복합: 소울 증가량 산식
+X04750,3,아군 필드 맨 뒤에 행동불능 재생성.,activated,발동 마법이 유소울만으로 구성되고 레벨 10 미만,,last_ally_field_unit,create_card,디미온의노래; 행동불능,instant,medium,복합: 무소울 포함 시 또는 10레벨이면 재생성 안 함
+X04751,1,아군 핸드 빈슬롯과 마주보는 적 필드 슬롯 유닛 공체를 아군 핸드 수만큼 각각 감소시키고,activated,,,enemy_field_unit_1,modify_stats,AP/HP 감소=아군 핸드 수,n_turns:1,medium,복합: 핸드 빈 슬롯 대칭 위치 대상
+X04751,2,적 필드유닛과 마주보는 슬롯의 아군 필드 유닛 전체 공체를 감소수치 절반(올림)만큼 증가시킨다,activated,,,all_allies,modify_stats,AP/HP 증가=적 대상 감소량 절반 올림,n_turns:1,medium,복합: 마주보는 슬롯 대상 및 산식
+X04752,1,아군 필드 유닛1이 금속 속성이면 자신의 유지비나 유소울이하 레벨인 아군 핸드 금속 속성 아이템 장착,activated,아군 필드 유닛1 금속 속성 및 핸드에 금속 아이템 존재,,ally_field_unit_1,equip_card,핸드 금속 아이템; 레벨≤유지비와 유소울 중 큰 값,instant,medium,복합: 장착 아이템 선택 조건
+X04752,2,해당 유닛의 AP로 적 필드 1부터 방체 단계별 데미지.,activated,아군 필드 유닛1 금속 속성 및 핸드에 금속 아이템 존재,,enemy_field_unit_1,deal_damage,방체 단계별 물리 피해=아군 필드 유닛1 AP,instant,medium,복합: 적 필드 1번부터
+X04753,1,아군 핸드 지형수만큼의 적 필드 유닛 공체-2,activated,,,enemy_field_unit_1,modify_stats,AP/HP -2; 대상 수=아군 핸드 지형 수,n_turns:1,medium,복합: 앞쪽 대상부터
+X04753,2,아군 필드 유닛 공체+2.,activated,,,all_allies,modify_stats,AP/HP +2,n_turns:1,high,
+X04753,3,"아군 핸드 지형 2 이상이면 핸드 지형 1을 ""사막의별""장착한 ""이""로 교체",activated,아군 핸드 지형 수≥2,,ally_hand_card_one,transform_card,사막의별 장착한 이,instant,medium,복합: 핸드 지형 1 대상
+X04753,4,아군 필드 다음 위치에 마법 재생성.,activated,아군 핸드 지형 수≥2,,next_ally_field_unit,create_card,이팜노브결계,instant,medium,복합: 다음 위치 재생성
+X04754,1,아군 남은 빛소울 또는 빛소울+1과 유지비가 같은 적 필드 유닛 1을 행동불능시킨 후,activated,,,enemy_field_unit_1,apply_status,행동불능,instant,medium,복합: 빛소울 조건 순차 검사
+X04754,2,크리티컬데스 상태를 1턴간 부여한다.,activated,,,enemy_field_unit_1,apply_status,크리티컬데스,n_turns:1,medium,복합: 상태 해제 시 대상 소멸 및 인접 유닛 추락 상태 부여
+X04755,1,아군 핸드 유닛 1 소각 후,activated,,,ally_hand_unit_one,discard_card,소각,instant,high,
+X04755,2,아군 필드 다음 위치에 의식의증거 1과 데스스웜 카드를 순서대로 소환.,activated,,,next_ally_field_unit,create_card,"의식의증거 1, 데스스웜; 데스스웜 수=소각 유닛 킬+1",instant,medium,복합: 소환 공간 부족해도 핸드 유닛은 소각됨
+X04756,1,아군 필드 유닛1과 적 필드 유닛1의 레벨 차이만큼 적 필드 유닛1부터 방체 단계별 데미지.,activated,,,enemy_field_unit_1,deal_damage,방체 단계별 피해=아군 유닛1과 적 유닛1의 레벨 차,instant,medium,복합: 레벨 차 산식
+X04757,1,적 필드 아이템 미장착 맨 뒤 유닛 1에게 저주과 장착,activated,,,last_enemy_field_unit,equip_card,저주과,while_equipped,medium,복합: 아이템 미장착 대상; 모든 적 유닛이 아이템 장착 시 미발동
+X04757,2,아군 필드 유닛 전체 2턴간 하급저주상태 부여.,activated,,,all_allies,apply_status,하급저주,n_turns:2,high,
+X04758,1,아군 필드 유닛1 아군 덱 맨아래로 이동,activated,,,ally_field_unit_1,move_card,아군 덱 맨 아래,instant,high,
+X04758,2,이동 유닛보다 소환 유소울과 무소울이 모두 높은 적 필드 유닛 1 파괴.,activated,,,enemy_field_unit_1,destroy,이동 유닛보다 유소울·무소울 모두 높음,instant,medium,복합: 대상 조건
+X04758,3,"이동 유닛 스헨,계약의복수자,에린,플레임대서면 해당 유닛보다 레벨 높은 적필드유닛1 파괴",activated,이동 유닛이 스헨/계약의복수자/에린/플레임댄서,,enemy_field_unit_1,destroy,이동 유닛보다 레벨 높은 적 필드 유닛 1,instant,medium,"복합: 특수 이름 조건, 기본 파괴 효과 대체"
+X04758,4,아군 핸드 빈공간1에 마지막이별 재생성.,activated,이동 유닛이 스헨/계약의복수자/에린/플레임댄서,,ally_hand_card_one,create_card,마지막이별,instant,medium,복합: 핸드 빈공간 1에 재생성
+X04759,1,자신이 위치한 슬롯 번호와 자신의 킬수가 같은 아군 필드 유닛 수×3만큼 적 필드 전체 HP감소.,activated,,,all_enemies,deal_damage,HP 피해=3×(슬롯 번호=킬 수인 아군 유닛 수),instant,medium,복합: 슬롯 번호와 킬 수 일치 조건 및 산식
+X04760,1,아군 핸드 화염공격유닛 수만큼 아군 필드 유닛 1부터 자신 능력에 따라 아이템 장착.,activated,,,ally_field_unit_1,equip_card,장착 수=핸드 화염공격 유닛 수; 장비/마법/야수 종류별 아이템,instant,medium,복합: 대상 유닛 종족·종류에 따라 장비 결정; 만능은 효과 없음
+X04761,1,아군 필드 유닛 1과 소환 유소울 수가 같은 적 필드 최고레벨 유닛 1을 서로 교환.,activated,,,other,other,아군 필드 유닛1과 조건에 맞는 적 최고레벨 유닛 교환,instant,medium,카드 자체 교환을 뜻하나 전용 operation 없음; swap_stats는 능력치 교환이므로 사용하지 않음
+X04762,1,유지비를 10이상 지불하는 아군 필드 물속성 유닛 전체에게 2차 강화 효과 영구부여,activated,유지비 10 이상 지불,,all_allies,apply_status,2차 강화,permanent,medium,복합: 유지비 조건; 상대 필드 5차 강화 유닛 소환 시 부여 강화 사라짐
+X04762,2,유지비 1 이상 지불하는 아군 핸드 물속성 유닛 전체에게 1차 강화 효과 영구 부여.,activated,유지비 1 이상 지불,,ally_hand_all,apply_status,1차 강화,permanent,medium,복합: 핸드 물속성 유닛 전체
+X04763,1,아군 필드 펭귄종족 유닛 1의 레벨 이하인 아군 핸드 펭귄종족 유닛 모두 소각,activated,,,ally_hand_all,discard_card,펭귄종족 유닛; 레벨≤아군 필드 펭귄 유닛1,instant,medium,복합: 조건에 맞는 핸드 유닛 전체
+X04763,2,소각한 수만큼 펭귄돌격병을 하급강화상태 2턴간 부여해 아군 필드 다음 위치 소환,activated,,,next_ally_field_unit,create_card,펭귄돌격병; 수=소각 수; 하급강화 2턴,instant,medium,복합: 다음 위치 소환
+X04764,1,아군 필드 숲속성 유닛 1의 AP코인수만큼 적 필드 유닛 1 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 숲속성 유닛1 AP코인 수,instant,medium,복합: AP코인 수치에 따른 피해
+X04764,2,HP코인수만큼 적 필드유닛 2 HP데미지.,activated,,,enemy_field_unit_2,deal_damage,HP 피해=아군 숲속성 유닛1 HP코인 수,instant,medium,복합: HP코인 수치에 따른 피해
+X04765,1,아군 필드 장비나 마법유닛 1의 레벨 미만인 아군 필드 야수유닛 1을 가겐츄언으로 교체.,activated,,,ally_field_unit_1,transform_card,가겐츄언; 대상 야수 레벨<장비/마법 유닛1 레벨,instant,medium,복합: 대상 야수 유닛 조건
+X04766,1,아군 필드 버드종족 전체는 필드 숲속성 버드종족 유닛의 유소울 합만큼 HP증가,activated,,,all_allies,modify_stats,HP 증가=숲속성 버드 유닛 유소울 합,n_turns:1,medium,복합: 버드종족 전체 대상
+X04766,2,숲속성이 아닌 버드종족 유닛의 유소울 합만큼 AP 증가.,activated,,,all_allies,modify_stats,AP 증가=비숲속성 버드 유닛 유소울 합,n_turns:1,medium,복합: 버드종족 전체 대상
+X04767,1,적 필드 맨 뒤 유닛을 적 소각장 맨 아래 유닛으로 교체.,activated,,,last_enemy_field_unit,move_card,적 소각장 맨 아래와 교체,instant,high,
+X04768,1,아군 핸드 유닛 1을 소각하고,activated,,,ally_hand_unit_one,discard_card,소각,instant,high,
+X04768,2,소각된 유닛의 무소울수번째 있는 적 필드 유닛에게 소각된 유닛의 공방체 합만큼 물리데미지.,activated,,,enemy_field_unit_1,deal_damage,물리 피해=소각 유닛 AP+DP+HP; 대상 위치=무소울 수번째,instant,medium,복합: 대상 슬롯 위치와 피해 산식
+X04769,1,"아군 필드 솔져/머시너리 소속 유닛 전체에게 광폭화, 데스상태를 3턴간 부여.",activated,,,all_allies,apply_status,광폭화 및 데스,n_turns:3,medium,복합: 두 상태를 동시 부여
+X04770,1,아군 핸드 대지속성 마법/인챈트 카드 1의 무소울 제거,activated,,,ally_hand_card_one,remove_soul,무소울 제거; 최소 1레벨 유지,instant,medium,"복합: 대지속성 카드, 무소울 최소 1"
+X04770,2,제거된 수만큼 아군 핸드 대지지형 1의 생성무소울 증가(최대9),activated,,,ally_hand_card_one,other,생성 무소울 + 제거 수; 최대 9,n_turns:1,medium,복합: 무소울 1 이상 생성 지형에만 적용; Claude 수정: 지형 생성소울 변경(전용 operation 없음)
+X04771,1,"턴의 십의자리수가 적 필드유닛 1,2의 AP가 되고",activated,,,enemy_field_unit_1,set_attack_power,AP=현재 턴 십의 자리 숫자,n_turns:1,medium,복합: 적 필드 1·2 대상
+X04771,2,"턴의 십의자리수가 적 필드유닛 1,2의 AP가 되고",activated,,,enemy_field_unit_2,set_attack_power,AP=현재 턴 십의 자리 숫자,n_turns:1,medium,복합: 적 필드 1·2 대상; Claude 분리: 유닛 2
+X04771,3,"턴의 일의자리수가 아군 필드 유닛 1,2의 공체가 된다.",activated,,,ally_field_unit_1,set_stats,AP/HP=현재 턴 일의 자리 숫자,n_turns:1,medium,복합: 아군 필드 1·2 대상
+X04771,4,"턴의 일의자리수가 아군 필드 유닛 1,2의 공체가 된다.",activated,,,ally_field_unit_2,set_stats,AP/HP=현재 턴 일의 자리 숫자,n_turns:1,medium,복합: 아군 필드 1·2 대상; Claude 분리: 유닛 2
+X04772,1,"적 필드 유닛 중 관통, 방패파괴, 방어이용, 방어무시 특수능력을 가진 유닛 전체는 아군 필드 유닛 1의 DP만큼 공체 감소.",activated,,,all_enemies,modify_stats,AP/HP 감소=아군 필드 유닛1 DP; 지정 특수능력 보유 대상,n_turns:1,medium,복합: 특수능력 조건
+X04773,1,아군 필드 최저레벨 유닛 1과 적 필드 최고레벨 유닛 1을 제외한 아군적군 필드 유닛 모두 파괴,activated,,,all_enemies,destroy,아군 최저레벨 1·적 최고레벨 1 제외; 양 진영 나머지 전체,instant,medium,복합: 아군·적군 양쪽 필드 대상
+X04773,2,아군 필드 해당 유닛과 적 필드 해당 유닛의 레벨차이만큼 아군 필드 해당 유닛 물리데미지.,activated,,,ally_field_unit_1,deal_damage,물리 피해=아군 최저레벨 유닛과 적 최고레벨 유닛의 레벨 차,instant,medium,복합: 해당 아군 유닛 대상; 양 필드 유닛 각 1 이상 필요
+X04774,1,"아군 핸드 카드 1번과 같은 종류의 적 핸드카드 1,2를 소각하고",activated,,,enemy_hand_card_one,discard_card,아군 핸드 카드1과 같은 종류의 적 핸드 카드 1·2,instant,medium,복합: 종류 일치 조건
+X04774,2,적 핸드카드 1과 같은 종류의 아군 핸드카드 1을 소각.,activated,,,ally_hand_card_one,discard_card,적 핸드 카드1과 같은 종류의 아군 핸드 카드1,instant,medium,복합: 앞 효과 이후 적 핸드 카드1 종류 참조
+X04775,1,아군 남은 LP번 슬롯에 위치한 적 필드 유닛은 아군적군 남은 LP합 만큼 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,HP 피해=아군 남은 LP+적군 남은 LP; 대상 슬롯=아군 남은 LP 번호,instant,medium,복합: LP 음수는 0으로 취급

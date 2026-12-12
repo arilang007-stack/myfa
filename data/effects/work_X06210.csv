@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06210","1","아군 적군 라이프 차이가 있으면 / 라이프 차이(절대값)만큼 적 필드 / 유닛 1에게 HP 데미지를 주고,","activated","","","enemy_field_unit_1","deal_damage","아군/적군 LP 차이가 있으면 그 절대값만큼 적 필드 유닛1 HP 데미지","instant","high","효과문 분기 분리."
+"X06210","2","아군 적군 라이프 차이가 없으면 / 적 필드 유닛 수만큼 적 핸드 카 / 드를 소각 후 소각한 수치만큼 아 / 군 다음턴 생성 금속소울 증가.","activated","","","enemy_hand_all","discard_card","아군/적군 LP 차이가 없으면 적 필드 유닛 수만큼 적 핸드 카드 소각","instant","high","효과문 분기 분리."
+"X06210","3","드를 소각 후 소각한 수치만큼 아 / 군 다음턴 생성 금속소울 증가.","activated","","","own_player","generate_soul","소각 수만큼 다음턴 아군 생성 금속소울 증가","n_turns:1","high","효과문 분기 분리."

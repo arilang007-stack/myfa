@@ -1,0 +1,37 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08106,1,자신의 AP수치 반만큼(올림) 적 AP를 감소시키고,on_attack,∅,∅,opponent,modify_stats,"ap=-(자신 AP÷2, 올림)",n_turns:1,medium,재검수 수정
+X08106,2,감소된 수치만큼 자신의 AP에 더한다,on_attack,∅,∅,self,modify_stats,ap=+(적 AP 감소량),this_attack,medium,공격이용; 전투 종료 후 자신의 AP 증가는 원상복구
+X08106,3,필드 소환시 명예의부름 상태 4턴 보유,on_summon,∅,∅,self,apply_status,status=명예의부름,n_turns:4,high,∅
+X08106,4,"아군 핸드 유닛 카드 1의 이름을 영구히 ""소울메이즈""로 변경합니다",on_status_start,status=명예의부름;상태 보유 유닛=리퍼헌터,∅,ally_hand_unit_one,transform_card,name=소울메이즈,permanent,high,명예의부름 상태의 카드별 이름 변경
+X08106,5,핸드 특정 카드명을 지닌 유닛 전체 공체 수치 영구히 1씩 증가,on_status_start,status=명예의부름;핸드 유닛 이름=소울메이즈,∅,ally_hand_all,modify_stats,ap=+1;hp=+1,permanent,medium,명예의부름 상태의 카드별 이름 조건을 만족하는 핸드 유닛 전체
+X08114,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다,on_attack,AP ≥ 1,∅,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,instant,high,재검수 수정
+X08114,2,유닛 1 : AP+1,passive,아군 필드 에피소드 1·2 유닛 수=1; 자신 제외,∅,all_allies,modify_stats,ap=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,3,"유닛 2 : AP+1, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=2; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,4,"유닛 3 : AP+2, HP+1",passive,아군 필드 에피소드 1·2 유닛 수=3; 자신 제외,∅,all_allies,modify_stats,ap=+2;hp=+1,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08114,5,"유닛 4 : AP+2, HP+2",passive,아군 필드 에피소드 1·2 유닛 수=4; 자신 제외,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,에피소드 오라; 유닛 수에 따른 단계별 공체 증가
+X08120,1,공격 이후 자신의 AP만큼 상대의 DP를 감소시키고,on_attack,AP ≥ 2,∅,opponent,modify_stats,dp=-(자신 AP),n_turns:1,medium,재검수 수정
+X08120,2,반격받지 않는다,on_attack,AP ≥ 2; 공격이 상대 DP에 막히지 않음,∅,opponent,no_counterattack,∅,this_attack,high,상대 DP에 막히면 반격을 받음
+X08122,1,공포공격,on_attack,상대 레벨 ≤ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08122,2,소환시 블리츠 상태 1턴 부여,on_summon,∅,∅,self,apply_status,status=블리츠,n_turns:1,high,소환 후 즉시 해제되는 블리츠 상태
+X08122,3,소환시 핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_status_start,status=블리츠;핸드 유닛 속성=자신 속성;유닛 레벨 ≤ 자신 레벨,∅,last_ally_field_unit,create_card,source=아군 핸드의 조건 만족 유닛 1;destination=아군 필드 맨 뒤;action=available,instant,medium,블리츠 상태 발동 효과. 조건을 만족하는 핸드 유닛을 맨 뒤에 행동가능으로 소환
+X08122,4,바로 해제되며,on_status_end,status=블리츠,∅,self,remove_status,status=블리츠,instant,high,소환 효과 발동 후 블리츠 상태 즉시 해제
+X08125,1,용맹공격,on_attack,상대 레벨 ≥ 자신 레벨,∅,self,modify_stats,ap=+1,this_attack,high,재검수 수정
+X08125,2,소환시 블리츠 상태 1턴 부여,on_summon,∅,∅,self,apply_status,status=블리츠,n_turns:1,high,소환 후 즉시 해제되는 블리츠 상태
+X08125,3,소환시 핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_status_start,status=블리츠;핸드 유닛 속성=자신 속성;유닛 레벨 ≤ 자신 레벨,∅,last_ally_field_unit,create_card,source=아군 핸드의 조건 만족 유닛 1;destination=아군 필드 맨 뒤;action=available,instant,medium,블리츠 상태 발동 효과. 조건을 만족하는 핸드 유닛을 맨 뒤에 행동가능으로 소환
+X08125,4,바로 해제되며,on_status_end,status=블리츠,∅,self,remove_status,status=블리츠,instant,high,소환 효과 발동 후 블리츠 상태 즉시 해제
+X08126,1,연합공격,on_attack,AP ≥ 1,∅,opponent,add_bonus_damage,damage=+(자신과 동일 능력의 아군 필드 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08126,2,소환시 블리츠 상태 1턴 부여,on_summon,∅,∅,self,apply_status,status=블리츠,n_turns:1,high,소환 후 즉시 해제되는 블리츠 상태
+X08126,3,소환시 핸드의 자신 레벨 이하 동일 속성 유닛 1을 필드 빈공간(맨 뒤)에 행동가능으로 소환,on_status_start,status=블리츠;핸드 유닛 속성=자신 속성;유닛 레벨 ≤ 자신 레벨,∅,last_ally_field_unit,create_card,source=아군 핸드의 조건 만족 유닛 1;destination=아군 필드 맨 뒤;action=available,instant,medium,블리츠 상태 발동 효과. 조건을 만족하는 핸드 유닛을 맨 뒤에 행동가능으로 소환
+X08126,4,바로 해제되며,on_status_end,status=블리츠,∅,self,remove_status,status=블리츠,instant,high,소환 효과 발동 후 블리츠 상태 즉시 해제
+X08129,1,"적 1파괴시, 필드 맨 뒤에 드래곤컨슘 상태를 무한턴 부여한 속성별 특정 유닛 1을 행동가능으로 소환",on_kill,적 유닛 1 파괴,∅,last_ally_field_unit,create_card,card=크립트좀비;status=드래곤컨슘;status_duration=persistent;destination=필드 맨 뒤;action=available;card_stats=2+C3 / ▼0 / 3-C2,instant,medium,재검수 수정
+X08129,2,"소울코스트시 킬 수만큼 AP, HP",on_soul_cost,status=드래곤컨슘,∅,self,modify_stats,ap=+킬 수;hp=+킬 수,permanent,medium,드래곤컨슘 상태; 킬 수만큼 AP/HP 영구 증가
+X08129,3,레벨(유소울) 영구 증가,on_soul_cost,status=드래곤컨슘,∅,self,modify_level,level=+킬 수;resource=유소울,permanent,low,레벨 증가와 유소울 표기의 세부 의미는 원문만으로 불명확
+X08129,4,킬 수는 0,on_soul_cost,status=드래곤컨슘,∅,self,reset_kill_count,kill_count=0,instant,high,드래곤컨슘 소울 코스트 후 누적 킬 수 초기화
+X08130,1,"적 1파괴시, 필드 맨 뒤에 드래곤컨슘 상태를 무한턴 부여한 속성별 특정 유닛 1을 행동가능으로 소환",on_kill,적 유닛 1 파괴,∅,last_ally_field_unit,create_card,card=블러드아이;status=드래곤컨슘;status_duration=persistent;destination=필드 맨 뒤;action=available;card_stats=1+C5 / 1xC1 / 1;card_skill=흡혈공격,instant,medium,재검수 수정
+X08130,2,"소울코스트시 킬 수만큼 AP, HP",on_soul_cost,status=드래곤컨슘,∅,self,modify_stats,ap=+킬 수;hp=+킬 수,permanent,medium,드래곤컨슘 상태; 킬 수만큼 AP/HP 영구 증가
+X08130,3,레벨(유소울) 영구 증가,on_soul_cost,status=드래곤컨슘,∅,self,modify_level,level=+킬 수;resource=유소울,permanent,low,레벨 증가와 유소울 표기의 세부 의미는 원문만으로 불명확
+X08130,4,킬 수는 0,on_soul_cost,status=드래곤컨슘,∅,self,reset_kill_count,kill_count=0,instant,high,드래곤컨슘 소울 코스트 후 누적 킬 수 초기화
+X08131,1,"적 1파괴시, 필드 맨 뒤에 드래곤컨슘 상태를 무한턴 부여한 속성별 특정 유닛 1을 행동가능으로 소환",on_kill,적 유닛 1 파괴,∅,last_ally_field_unit,create_card,card=티니아의사병;status=드래곤컨슘;status_duration=persistent;destination=필드 맨 뒤;action=available;card_stats=2+C2 / 0 / 2+C1,instant,medium,재검수 수정
+X08131,2,"소울코스트시 킬 수만큼 AP, HP",on_soul_cost,status=드래곤컨슘,∅,self,modify_stats,ap=+킬 수;hp=+킬 수,permanent,medium,드래곤컨슘 상태; 킬 수만큼 AP/HP 영구 증가
+X08131,3,레벨(유소울) 영구 증가,on_soul_cost,status=드래곤컨슘,∅,self,modify_level,level=+킬 수;resource=유소울,permanent,low,레벨 증가와 유소울 표기의 세부 의미는 원문만으로 불명확
+X08131,4,킬 수는 0,on_soul_cost,status=드래곤컨슘,∅,self,reset_kill_count,kill_count=0,instant,high,드래곤컨슘 소울 코스트 후 누적 킬 수 초기화

@@ -1,0 +1,22 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07421,1,"야수숙련 / AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07422,1,"환상봉인 : AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 대상 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07423,1,"환상봉인 : AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 대상 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07424,1,"마법숙련 / AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 마법,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07425,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,other,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토,instant,medium,파괴된 유닛 속성별 교체 카드 매핑; 아군/적군 핸드 중 선택 기준 미확정
+X07426,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,other,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=마안석,instant,medium,파괴된 유닛 속성별 교체 카드 매핑; 아군/적군 핸드 중 선택 기준 미확정
+X07427,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,무소울=+1;유소울=+1(속성 미확정),while_on_field,medium,지형과 같은 기능; 유소울 속성은 원문에 미기재
+X07427,2,"적 1 파괴시, 파괴된 적 유닛의 속성에 따라 지정된 아이템 1을 아이템을 장착하지 않은 아군핸드 유닛 1에게 장착.",on_kill,적 1 파괴,,ally_hand_unit_one,equip_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=보물지도,instant,medium,속성별 아이템 매핑; 아이템 미장착 아군 핸드 유닛 1
+X07428,1,"멀티어택 / AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07429,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0,on_attack,AP≥1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07430,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07431,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07432,1,장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,
+X07433,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07434,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07435,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07436,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07437,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07438,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07439,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07440,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용

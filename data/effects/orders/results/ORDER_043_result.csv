@@ -1,0 +1,263 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08912,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08913,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08914,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,set_stats,DP=0,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08915,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,자신보다 높거나 같은 레벨 공격,,self,modify_stats,AP+1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08916,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08917,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08929,1,"환상폭발 : 자신 파괴시, 상대가 상태보유 유닛이면 파괴.",on_destroy,상대가 상태 보유 유닛,,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08933,1,"환상봉인 : AP 1 이상 공격시, 상대가 상태를 보유했다면 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 상태 보유",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08934,1,"시체먹기 : 적 1 파괴시, 자신의 HP를 2 증가시킨다.",on_kill,,,self,modify_stats,HP+2,instant,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08935,1,"화염공격 : AP 1 이상 공격시, 자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다.",on_attack,"AP 1 이상 공격, 자신의 AP가 상대 DP보다 높음",,enemy_field_unit_1,modify_stats,DP/HP-1,n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08936,1,"광분공격 : 공격시, 자신의 HP를 1로 변경하고 변경된 수치만큼 자신의 AP를 증가시킨 후 공격한다.",on_attack,,,self,set_stats,HP=1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08937,1,"연환공격 : AP 1 이상 공격시, 아군 필드 다음 유닛 AP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,next_ally_field_unit,modify_stats,AP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08938,1,"포인트배리어 : AP 0 이하 공격시, 상대의 특수기술을 일반공격기술로 영구히 변경시키고, 상대의 AP/HP도 영구히 3감소시킨다.",on_attack,AP 0 이하 공격,,enemy_field_unit_1,replace_skill,특수기술을 일반공격기술로 변경,permanent,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08939,1,"약탈공격 : AP 1 이상 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지를 준다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,자신과 상대 코인 수 차이만큼 추가데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08940,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08942,1,"용맹공격 : AP 1 이상 공격시, 상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다.",on_attack,"AP 1 이상 공격, 상대 레벨이 자신 레벨 이상",,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08943,1,"공포공격 : 공격시, 상대 레벨 수치가 자신 레벨 수치 이하이면 추가 1 데미지를 준다.",on_attack,상대 레벨이 자신 레벨 이하,,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08944,1,"돌진공격 : 공격시, 자신의 DP만큼 추가데미지를 준다.",on_attack,,,enemy_field_unit_1,add_bonus_damage,자신 DP만큼 추가데미지,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08945,1,"기술감지 : AP 1 이상 공격시, 상대가 특수기술을 가지고 있다면 추가 1 데미지를 준다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",,enemy_field_unit_1,add_bonus_damage,+1 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08946,1,"포인트블랭크 : AP 2 이상 공격시, 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP 2 이상 공격,,enemy_field_unit_1,modify_stats,DP를 자신의 AP만큼 감소,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08948,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08949,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08950,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08951,1,"투척공격 : 적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1.",on_kill,,,next_enemy_field_unit,modify_stats,AP/DP/HP-1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08952,1,"일격필살 : AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,"AP 1 이상 공격, 적 유닛 코인이 모두 앞면",,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08953,1,"기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,,,enemy_field_unit_1,replace_skill,상대 특수기술을 일반공격으로 변경,permanent,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08954,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,enemy_field_unit_1,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08955,1,소생의손짓 : 적군1 파괴시 아군 핸드 1레벨 유닛을 복사하여 필드 다음 위치에 소환.,on_kill,아군 핸드에 1레벨 유닛 존재,,ally_hand_unit_one,create_card,아군 핸드 1레벨 유닛 복사하여 다음 위치 소환,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08956,1,죽음의손짓 : 적군1 파괴시 적군 핸드 지형 혹은 1레벨 유닛 파괴후 적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,"적 핸드에 지형 또는 1레벨 유닛 존재, 적 소각장 맨 위에 1레벨 유닛 존재",,enemy_hand_card_one,destroy,적 핸드 지형 또는 1레벨 유닛 파괴,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08967,1,방어변환 : AP 1 이상으로 공격시 상대를 공격후 상대의 DP기호가 반대로 변환된다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,flip_symbol,상대 DP 기호 반전,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08968,1,디펜브레스 : AP 1 이상으로 공격시 아군 핸드 유닛 1에 DP+1 을 한다.,on_attack,AP 1 이상 공격,,ally_hand_unit_one,modify_stats,DP+1,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08969,1,장거리공격 : AP 1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP 1 이상 공격하여 상대에게 데미지를 줌,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08970,1,"약탈공격 : AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,add_bonus_damage,자신과 상대 코인 수 차이만큼 추가데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08973,1,"조롱공격 : AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,HP=1,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08974,1,"강한공포 : 공격시, 상대의 레벨 수치가 자신 레벨 수치 이하이면 추가 2 데미지를 준다.",on_attack,상대 레벨이 자신 레벨 이하,,enemy_field_unit_1,add_bonus_damage,+2 추가 데미지,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08975,1,"포인트블랭크 : AP 2 이상 공격시, 자신의 AP만큼 상대의 DP를 감소시키고 반격받지 않는다.",on_attack,AP 2 이상 공격,,enemy_field_unit_1,modify_stats,DP를 자신의 AP만큼 감소,this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08976,1,"음파공격 : AP 1 이상 공격시, 적 필드 다음 유닛 1의 AP/DP를 2 감소시킨다.",on_attack,AP 1 이상 공격,,next_enemy_field_unit,modify_stats,AP/DP-2,n_turns:1,high,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08977,1,"기술간파 : AP 1 이상 공격시, 상대가 특수기술을 보유했다면 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대가 특수기술 보유",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08978,1,"분기공격 : AP 1 이상 공격시, 상대의 DP가 1이상이면, AP를 2, HP를 1 증가시킨 후 공격한다.",on_attack,"AP 1 이상 공격, 상대 DP가 1 이상",,self,modify_stats,"AP+2, HP+1",this_attack,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08979,1,"석화공격 : AP 1 이상 공격시, 상대의 AP를 0으로 변경하고, 상대의 DP를 1 증가시킨다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,"AP=0, DP+1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08980,1,"순화능력 : AP 1 이상 공격시, 상대의 AP가 5 이상이면 공격 후 상대의 AP/DP를 0으로 변경시킨다.",on_attack,"AP 1 이상 공격, 상대 AP가 5 이상",,enemy_field_unit_1,set_stats,"AP=0, DP=0",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08989,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",,enemy_field_unit_1,modify_stats,"DP-1, HP-1",n_turns:1,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08995,1,다크파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08996,1,파이어파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08997,1,워터파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08998,1,포레스트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,적 소각장 유닛 4장 삭제,instant,medium,핵심 능력 1차 분류; 공통 상태·부가 효과 추가 분리 예정
+X08912,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08912,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08912,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08912,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08912,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08912,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08913,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08913,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08913,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08913,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08913,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08913,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08914,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08914,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08914,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08914,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08914,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08914,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08915,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08915,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08915,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08915,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08915,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08915,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08916,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08916,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08916,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08916,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08916,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08916,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08917,2,해당 유닛은 소환시 응축 상태가 4턴간 부여되며,on_summon,,,self,apply_status,응축 상태,n_turns:4,high,공통 응축·섀도우 효과
+X08917,3,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.(소환 다음턴부터 발동됩니다).",on_soul_cost,소환 다음 턴부터,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,공통 응축·섀도우 효과
+X08917,4,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,공통 응축·섀도우 효과
+X08917,5,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,공통 응축·섀도우 효과
+X08917,6,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,공통 응축·섀도우 효과
+X08917,7,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거된 상태 수만큼 증가,instant,medium,공통 응축·섀도우 효과
+X08929,2,해당 유닛은 필드 소환시 망각상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,망각 상태,n_turns:3,high,1차 강화·소환 상태 효과
+X08929,3,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,,,self,grant_skill,일반공격 기술,n_turns:3,medium,1차 강화·소환 상태 효과
+X08929,4,"망각상태 : 일반공격 기술부여, C-1.",on_status_start,,,self,modify_coin,coin=-1,n_turns:3,medium,1차 강화·소환 상태 효과
+X08933,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08934,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08935,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08936,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08937,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08938,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08939,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08940,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08942,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08943,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08944,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08945,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08946,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,1차 강화·소환 상태 효과
+X08933,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08933,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08934,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08934,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08935,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08935,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08936,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08936,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08937,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08937,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08938,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08938,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08939,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08939,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08940,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08940,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08942,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08942,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08943,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08943,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08944,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08944,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08945,3,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08945,4,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,1차 강화·소환 상태 효과
+X08946,3,해당 유닛은 소환시 하급 스트랭스 상태가 1턴간 부여되서 소환됩니다.,on_summon,,,self,apply_status,하급 스트랭스 상태,n_turns:1,high,1차 강화·소환 상태 효과
+X08946,4,"하급 스트랭스 상태 : AP +1, HP +1.",on_status_start,,,self,modify_stats,"AP+1, HP+1",n_turns:1,high,1차 강화·소환 상태 효과
+X08948,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08948,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08948,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08948,5,☆ 상성카드 : 심마의관.,passive,,,self,none,상성카드=심마의관,,high,3차 강화·상성 규칙
+X08948,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=심마의관,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08949,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08949,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08949,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08949,5,☆ 상성카드 : 볼케닉코어.,passive,,,self,none,상성카드=볼케닉코어,,high,3차 강화·상성 규칙
+X08949,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=볼케닉코어,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08950,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08950,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08950,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08950,5,☆ 상성카드 : 얼음꽃.,passive,,,self,none,상성카드=얼음꽃,,high,3차 강화·상성 규칙
+X08950,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=얼음꽃,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08951,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08951,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08951,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08951,5,☆ 상성카드 : 신록의악기.,passive,,,self,none,상성카드=신록의악기,,high,3차 강화·상성 규칙
+X08951,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=신록의악기,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08952,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08952,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08952,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08952,5,☆ 상성카드 : 플레이트아머.,passive,,,self,none,상성카드=플레이트아머,,high,3차 강화·상성 규칙
+X08952,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=플레이트아머,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08953,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08953,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08953,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08953,5,☆ 상성카드 : 괴수봉인석.,passive,,,self,none,상성카드=괴수봉인석,,high,3차 강화·상성 규칙
+X08953,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=괴수봉인석,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08954,2,해당 카드는 만능능력(3차 강화)을 가지고 있습니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,3차 강화·상성 규칙
+X08954,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화·상성 규칙
+X08954,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,3차 강화·상성 규칙
+X08954,5,☆ 상성카드 : 세인트룬.,passive,,,self,none,상성카드=세인트룬,,high,3차 강화·상성 규칙
+X08954,6,☆ 상성효과 : AP/HP+1.,passive,상성카드=세인트룬,,self,modify_stats,AP/HP+1,while_on_field,medium,3차 강화·상성 규칙
+X08955,2,스몰캐슬 : 방어시 자신을 제외한 아군 필드 1레벨 유닛 수 만큼 받는 데미지 감소.,on_defend,,,self,reduce_damage_taken,자신 제외 아군 필드 1레벨 유닛 수만큼 피해 감소,this_attack,medium,상태·공통 효과 분리
+X08955,3,"얼라이라이즈 상태 : 상태 해제시, 아군 소각장 1레벨 유닛 중 맨 위 유닛 2을 아군 필드 맨뒤로 이동.",on_status_end,아군 소각장 맨 위 1레벨 유닛 존재,,ally_discard_pile,move_card,소각장 맨 위 1레벨 유닛 최대 2장을 아군 필드 맨 뒤로 이동,instant,medium,상태·공통 효과 분리
+X08955,4,소환시 얼라이라이즈 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,,,self,apply_status,얼라이라이즈 상태,n_turns:1,medium,상태·공통 효과 분리
+X08956,2,스몰캐슬 : 방어시 자신을 제외한 아군 필드 1레벨 유닛 수 만큼 받는 데미지 감소.,on_defend,,,self,reduce_damage_taken,자신 제외 아군 필드 1레벨 유닛 수만큼 피해 감소,this_attack,medium,상태·공통 효과 분리
+X08956,3,"에너미라이즈 상태 : 상태 해제시, 적군 소각장 1레벨 유닛 중 맨 위 유닛 2을 아군 필드 맨뒤로 이동.",on_status_end,적 소각장 맨 위 1레벨 유닛 존재,,enemy_discard_pile,move_card,적 소각장 맨 위 1레벨 유닛 최대 2장을 아군 필드 맨 뒤로 이동,instant,medium,상태·공통 효과 분리
+X08956,4,소환시 에너미라이즈 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,,,self,apply_status,에너미라이즈 상태,n_turns:1,medium,상태·공통 효과 분리
+X08967,2,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08967,3,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08967,4,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08968,2,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08968,3,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08968,4,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08969,2,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08969,3,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08969,4,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08970,2,해당 유닛은 차원성장 상태를 3턴간 부여합니다.,on_summon,,,self,apply_status,차원성장 상태,n_turns:3,high,상태·공통 효과 분리
+X08970,3,차원성장 상태 : 상태 해제시 상태 보유 유닛의 AP/HP를 영구히 1 증가시킨 후,on_status_end,,,self,modify_stats,AP/HP+1,permanent,medium,상태·공통 효과 분리
+X08970,4,상태 유닛에 따라 지정된 일러스트로 교체된다.,on_status_end,,,self,transform_card,상태 유닛에 지정된 일러스트로 교체,instant,medium,상태·공통 효과 분리
+X08973,2,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간 있음",,enemy_field_unit_1,move_card,상대를 원본 카드로 적 핸드 빈공간 이동,instant,medium,상태·공통 효과 분리
+X08973,3,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1.",on_soul_cost,아군 백필드 에카마엘 지형 수 홀수,,self,modify_stats,AP+1,n_turns:1,medium,상태·공통 효과 분리
+X08973,4,"하급 에카마엘상태 : 아군 백필드의 에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1.",on_soul_cost,아군 백필드 에카마엘 지형 수 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상태·공통 효과 분리
+X08974,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08974,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08974,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08974,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08975,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08975,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08975,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08975,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08976,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08976,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08976,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08976,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08977,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08977,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08977,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08977,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08978,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08978,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08978,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08978,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08979,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08979,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08979,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08979,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08980,2,그로잉 상태가 5턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,그로잉 상태,n_turns:5,high,상태·공통 효과 분리
+X08980,3,"그로잉 상태: 소울 코스트시, 1레벨이 영구히 증가하고",on_soul_cost,자신 레벨이 10 미만,,self,modify_level,레벨+1,permanent,medium,상태·공통 효과 분리
+X08980,4,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 홀수",,self,modify_stats,AP+1,permanent,medium,상태·공통 효과 분리
+X08980,5,"턴1의 자리가 홀수면 AP, 짝수면 HP가 1 영구히 상승.",on_soul_cost,"자신 레벨이 10 미만, 턴1의 자리수가 짝수",,self,modify_stats,HP+1,permanent,medium,상태·공통 효과 분리
+X08995,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X08995,3,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08995,4,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08996,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X08996,3,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08996,4,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08997,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X08997,3,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08997,4,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08998,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X08998,3,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08998,4,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08999,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X08999,3,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X08999,4,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09000,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X09000,3,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09000,4,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09001,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,공격한 적 유닛 무소울+1,permanent,medium,히어로 파워·최종 섀도우 효과
+X09001,3,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_1,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09001,4,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_2,modify_stats,AP/HP+1,instant,medium,히어로 파워·최종 섀도우 효과
+X09002,2,"데브 : ●, ★6 / 2 / 1xC1.",on_summon,,,self,modify_stats,"AP=6, DP=2, HP=1xC1",while_on_field,medium,히어로 파워·최종 섀도우 효과
+X09002,3,섀도우오라(전의상실) : ● - 적 필드 ▲ 기호가 있는 유닛 1의 ▲ 기호를 영구히 삭제한다.,activated,적 필드에 ▲ 기호가 있는 유닛,,enemy_field_unit_1,remove_symbol,▲ 기호 제거,permanent,high,히어로 파워·최종 섀도우 효과
+X09002,4,섀도우오라(의문공격부여) : ●● - 적 필드 맨 뒤 유닛에게 의문공격기술을 1턴간 부여.,activated,,,last_enemy_field_unit,grant_skill,의문공격기술,n_turns:1,high,히어로 파워·최종 섀도우 효과
+X09002,5,의문공격 : 공격시 자신의 AP의 홀짝과 턴 1의 자리수 홀짝이 같으면 아군 핸드로 이동(데미지 주기 전 이동).,on_attack,자신 AP의 홀짝과 턴 1의 자리수 홀짝이 같고 아군 핸드 빈공간 있음,,self,move_card,데미지 주기 전 아군 핸드로 이동,instant,medium,히어로 파워·최종 섀도우 효과
+X08938,5,상대의 AP/HP도 영구히 3감소시킨다.,on_attack,AP 0 이하 공격,,enemy_field_unit_1,modify_stats,AP/HP-3,permanent,medium,누락된 분기·상태 효과
+X08946,5,반격받지 않는다.,on_attack,AP 2 이상 공격,,enemy_field_unit_1,no_counterattack,반격받지 않음,this_attack,high,누락된 분기·상태 효과
+X08953,7,"기술제거 : 방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경.",on_defend,,,self,replace_skill,자신의 특수기술을 일반공격으로 변경,permanent,medium,누락된 분기·상태 효과
+X08973,5,"조롱공격 : AP 1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_attack,AP 1 이상 공격,,self,add_bonus_damage,감소한 HP만큼 AP에 추가,this_attack,medium,누락된 분기·상태 효과
+X08989,2,소환시 하급생명회복 상태를 1턴간 부여.,on_summon,,,self,apply_status,하급생명회복 상태,n_turns:1,high,누락된 분기·상태 효과
+X08989,3,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,HP+1,n_turns:1,high,누락된 분기·상태 효과
+X08989,4,"동일한 이름의 스렌 카드와 덱 수량이 다른 카드로서, 해당 카드가 먼저 덱에 들어가고 그 뒤에 4U 스렌 카드가 덱에 들어갈 경우 스렌 카드의 덱 수량은 4이며, 4U 스렌 카드가 덱에 먼저 들어가고 2U 스렌N 카드가 들어가는 경우 스렌N 카드의 덱 수량은 2입니다.",other,,,game,none,덱 수량 규칙 안내,,medium,누락된 분기·상태 효과
+X09002,6,"적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,next_enemy_field_unit,transform_card,데브로 교체,instant,medium,누락된 분기·상태 효과
+X08974,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08975,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08976,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08977,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08978,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08979,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08980,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08995,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08996,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08997,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08998,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08999,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09000,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09001,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X09002,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08956,5,적군 소각장 맨 위 1레벨 유닛 아군 필드 다음 위치에 소환.,on_kill,적 소각장 맨 위 카드가 1레벨 유닛,,next_ally_field_unit,create_card,적 소각장 맨 위 1레벨 유닛을 아군 필드 다음 위치에 소환,instant,medium,누락된 소환 효과
+X08973,6,해당 에카마엘은 소환시 하급 에카마엘 상태가 적용되어 소환됩니다.,on_summon,,,self,apply_status,하급 에카마엘 상태,n_turns:1,high,누락된 소환 효과

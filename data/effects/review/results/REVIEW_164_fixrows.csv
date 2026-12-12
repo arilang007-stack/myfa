@@ -1,0 +1,130 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09281,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09281,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09281,3,공격시 코인을 가지고 있는 적 핸드 유닛 1의 +코인수를 -2영구 감소시키고,on_attack,적 핸드 유닛1이 코인 보유,∅,enemy_hand_unit_one,modify_coin,coin=-2;filter=양수 코인 수,permanent,medium,재검수 수정
+X09281,4,-코인수를 +2 영구 증가시킨다(최소0),on_attack,적 핸드 유닛1이 코인 보유,∅,enemy_hand_unit_one,modify_coin,coin=+2;filter=음수 코인 수,permanent,medium,재검수 수정
+X09281,5,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09282,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""트릭카드"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=트릭카드;turns=1,instant,medium,재검수 수정
+X09282,2,아군 백필드에서 생성하는 유소울이 1종류 이하이면,on_status_end,"트릭카드 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하",∅,enemy_hand_all,transform_card,card=적 핸드 유닛 1장(레전드·이카젠·에픽·유니크 제외);filter=적 핸드 유닛 카드 전체를 해당 카드로 교체,instant,medium,재검수 수정
+X09282,3,공격시 자신보다 코인수가 적고 코인이 존재하는 적핸드 유닛 1에 부여된 코인을 전부 XC1로 변경한다,on_attack,대상 코인 수가 자신 코인 수보다 적고 대상 코인이 존재,∅,enemy_hand_unit_one,modify_coin,coin=XC1;filter=대상 유닛에 부여된 코인 전부,hand_then_1turn,medium,재검수 수정
+X09282,4,방어시 적군 핸드 가장 많은 수의 종류 카드 수 절반(내림)만큼 받는 데미지를 감소시킨다,on_defend,∅,∅,self,reduce_damage_taken,(적 핸드 최다 카드 종류 수÷2 내림),this_attack,medium,재검수 수정
+X09283,1,"해당 유닛은 핸드에서 필드로 소환될 때 ""차원교차"" 상태 부여 후 바로 해제되며 효과가 발동됩니다",on_summon,∅,∅,self,apply_status,status=차원교차;turns=1,instant,medium,재검수 수정
+X09283,2,"아군 백필드에서 생성하는 유소울이 1종류 이하이고, 적핸드 카드 1의 속성이 아군 백필드 생성 유소울과 다르면",on_status_end,"차원교차 상태 해제시, 아군 백필드 생성 유소울 종류 1 이하, 적 핸드 카드 1 속성이 아군 백필드 생성 유소울과 다름",∅,enemy_hand_card_one,transform_card,card=아군 백필드 지형 카드 1;filter=적 핸드 카드 1을 교체,instant,medium,재검수 수정
+X09283,3,공격시 자신의 능력을 장비/마법/야수 중 하나로 랜덤하게 변경,on_attack,∅,∅,self,other,ability=장비/마법/야수 중 무작위;filter=자신 능력 변경,this_attack,medium,재검수 수정
+X09283,4,공격 당한 적 유닛이 변경된 능력과 동일한 능력이면 적 유닛에게 스턴상태를 2턴간 부여,on_attack,피격 적 유닛 능력=변경된 능력,∅,enemy_field_unit_1,apply_status,"status=스턴;turns=2;filter=AP-2,DP-1,HP-2, 혼란공격기술 부여",n_turns:2,medium,재검수 수정
+X09283,5,"자신 파괴시, 파괴시킨 상대의 덱포인트가 60이상이면 함께 파괴한다",on_destroy,자신을 파괴한 상대 덱포인트≥60,∅,opponent,destroy,target=자신을 파괴한 상대 유닛,instant,medium,재검수 수정
+X09284,1,"AP 1 이상 공격시, 상대에게 준 HP 데미지의 절반(올림)만큼 자신의 HP를 증가시킨다",on_attack,AP 1 이상 공격,∅,self,modify_stats,hp=+(상대에게 준 HP 데미지÷2 올림),this_attack,medium,재검수 수정
+X09285,1,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고, 상대의 감소한 HP를 상대의 AP에 더한다",on_attack,AP 1 이상 공격,∅,opponent,set_stats,hp=1,n_turns:1,medium,재검수 수정
+X09285,2,"AP 1 이상 공격시, 상대의 HP를 1로 변경하고, 상대의 감소한 HP를 상대의 AP에 더한다",on_attack,AP 1 이상 공격,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 추가
+X09286,1,"AP 2 이상 공격시, 자신의 AP를 2 감소시키고, DP/HP는 1 증가시킨다",on_attack,AP 2 이상,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,medium,재검수 수정
+X09289,1,"AP 1 이상 공격시, 자신을 상대와 동일한 카드번호를 가진 유닛으로 교체한다",on_attack,AP 1 이상 공격,∅,self,transform_card,card=상대와 동일한 카드번호 유닛,instant,medium,재검수 수정
+X09289,2,자신 파괴시 아군 다음 유닛 공방체 +1,on_destroy,∅,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09290,1,"AP 1 이상 공격시, 자신의 AP에 상대 킬 수를 더해서 공격한다",on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(상대 킬 수),this_attack,medium,재검수 수정
+X09290,2,"방어시, 공격 유닛의 킬수만큼 데미지를 덜 받는다",on_defend,방어시,∅,self,reduce_damage_taken,(공격 유닛의 킬 수),this_attack,medium,재검수 수정
+X09291,1,상대 유닛 HP 흡수.,on_kill,대상 레벨≤2,∅,self,modify_stats,hp=+(흡수한 상대 유닛 HP),n_turns:1,medium,재검수 수정
+X09291,2,"해당 유닛은 핸드에서 필드로 소환될 때 ""끔찍한포식""상태가 1턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=끔찍한포식;turns=1,n_turns:1,high,재검수 수정
+X09291,3,소울코스트시 자신을 제외한 아군 필드 유닛 1을 파괴하고,on_soul_cost,끔찍한포식 상태 보유,∅,ally_field_unit_1,destroy,자신 제외 아군 필드 유닛1 파괴,instant,medium,재검수 수정
+X09291,4,해당 유닛의 이름 수 절반(올림)만큼 자신의 AP/HP를 영구 증가시킨다,on_soul_cost,끔찍한포식 상태 보유,∅,self,modify_stats,ap=+(파괴한 유닛 이름 수÷2 올림);hp=+(파괴한 유닛 이름 수÷2 올림),permanent,medium,재검수 수정
+X09292,1,"AP 1 이상 공격시, 자신 무소울 수 만큼 AP에 더해서 공격",on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(자신 무소울 수),this_attack,medium,재검수 수정
+X09292,2,공격 후 적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체,on_attack,"공격 후 적 유닛 파괴, 무소울 존재",∅,self,convert_soul,from=무소울 1;to=자신 속성 유소울,permanent,medium,재검수 수정
+X09292,3,"핸드에서 필드로 소환될 때 ""대력왕""상태가 3턴간 부여됩니다",on_summon,∅,∅,self,apply_status,status=대력왕;turns=3,n_turns:3,high,재검수 수정
+X09292,4,상태 발동시 자신을 제외한 아군 필드 최저 유지비 유닛 1의 유지비를 영구히 제거,on_status_start,대력왕 상태 발동시,∅,ally_field_unit_1,modify_upkeep,upkeep=제거;filter=자신 제외 아군 필드 최저 유지비 유닛 1,permanent,medium,재검수 수정
+X09292,5,제거 수 만큼 자신의 유지비를 영구 증가 시킨다,on_status_start,대력왕 상태 발동시,∅,self,modify_upkeep,upkeep=+(제거한 유지비 수치),permanent,medium,재검수 수정
+X09292,6,평천대성 → 손오공 : AP+1,passive,상성카드=손오공,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X09294,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,∅,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X09294,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09294,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09295,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1 (DP에 막힐 시 무효)",on_attack,DP에 막히지 않을 때,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09295,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09295,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09296,1,"AP 1 이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1 추가 데미지",on_attack,적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09296,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09296,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09297,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다,on_attack,자신보다 낮거나 같은 레벨을 공격시,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09297,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09297,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09298,1,"적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09298,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09298,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09299,1,"AP 1 이상으로 공격시, 상대 유닛이 DP1 이상이면, AP+2/HP+1",on_attack,상대 유닛이 DP1 이상,∅,self,modify_stats,ap=+2;hp=+1,this_attack,medium,재검수 수정
+X09299,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09299,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09300,1,AP 1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다,on_attack,∅,∅,ally_hand_unit_one,modify_stats,ap=+1,hand_then_1turn,high,재검수 수정
+X09300,2,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,,ally_discard_pile,destroy,card=스페셜 등급 마법 1,instant,medium,재검수 추가
+X09300,3,"자신 파괴시, 아군 소각장의 스페셜 등급 마법 1을 삭제하고, 아군 핸드 슬롯 1번 카드를 공체가 영구히 1 증가한 자신으로 교체한다",on_destroy,자신 파괴시,∅,ally_hand_card_one,transform_card,card=자기 자신;card_stats=ap=+1;hp=+1;filter=아군 핸드 슬롯 1번 카드와 교체,instant,medium,재검수 수정
+X09301,1,공격시 아군 소각장 이벤트 등급 카드 1을 삭제하고,on_attack,공격시,∅,ally_discard_pile,destroy,card=이벤트 등급 카드 1,instant,high,재검수 수정
+X09301,2,자신의 AP를 1 영구 증가시킨 후 공격한다,on_attack,공격시,∅,self,modify_stats,ap=+1,permanent,high,재검수 수정
+X09301,3,자신파괴시 아군소각장 이벤트카드1 아군핸드 이동,on_destroy,자신파괴시,∅,ally_hand_card_one,move_card,card=아군 소각장 이벤트 카드 1;to=아군 핸드,instant,medium,재검수 수정
+X09301,4,카드레벨 절반(올림)만큼 다음턴생성무소울감소,on_destroy,자신파괴시,∅,own_player,generate_soul,type=무소울;count=-(카드 레벨÷2 올림);when=next_turn,instant,low,재검수 수정
+X09302,1,적핸드 최고레벨 마법 카드1을 젝오렌턴으로 변경,on_kill,"적 1 파괴, 적 핸드에 잭오랜턴 없음",∅,enemy_hand_card_one,transform_card,card=잭오랜턴;card_stats=ap=+2;dp=0;hp=+2;card_effect=장착시 자신의 유지비 1 영구 삭제;filter=적 핸드 최고 레벨 마법 카드 1을 변경,instant,medium,재검수 수정
+X09302,2,자신 파괴시 자신의 킬 수+1만큼 AP 영구 증가된 잭오랜턴 아군 핸드 최저 레벨 유닛 1에게 장착,on_destroy,자신 파괴시,∅,ally_hand_unit_one,equip_card,item=잭오랜턴;ap=+2+(자신 킬 수+1);dp=0;hp=+2;filter=아군 핸드 최저 레벨 유닛 1에게 장착,instant,medium,재검수 수정
+X09303,1,장착한 유닛 1을 파괴하고,on_attack,적 필드에 잭오랜턴 장착 유닛 존재,∅,enemy_field_unit_1,destroy,filter=잭오랜턴을 장착한 적 필드 유닛 1,instant,high,재검수 수정
+X09303,2,적 필드 잭오랜턴을 장착한 유닛이 없으면 아이템을 미장착한 적필드 유닛 1 젝오렌턴 장착,on_attack,적 필드에 잭오랜턴 장착 유닛 없음,∅,enemy_field_unit_1,equip_card,"item=잭오랜턴(0/0/0, 장착시 자신의 유지비 1 영구 삭제);filter=아이템 미장착 적 필드 유닛 1",instant,medium,재검수 수정
+X09303,3,자신 파괴시 적소각장 젝오렌턴 전부삭제,on_destroy,∅,∅,enemy_discard_pile,destroy,card=적 소각장 잭오랜턴 전부,instant,high,재검수 수정
+X09303,4,삭제수만큼 적필드유닛 전체 AP/DP 영구히 감소,on_destroy,∅,∅,all_enemies,modify_stats,ap=-(삭제 수);dp=-(삭제 수),permanent,medium,재검수 수정
+X09304,1,"적 1 파괴시, 아군 소각장 카드 4장 소각",on_kill,적 1 파괴,∅,ally_discard_pile,destroy,card=아군 소각장 카드 4장,instant,high,재검수 수정
+X09304,2,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 파괴시) 또는 다크템플러(짝수레벨 파괴시) 1을 소환,on_kill,"적 1 파괴, 파괴 대상 레벨 홀수/짝수",∅,next_ally_field_unit,summon_rule,card=암흑광신도(파괴 유닛 레벨 홀수)/다크템플러(짝수);equip=마왕의홀;count=1,instant,medium,재검수 수정
+X09304,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09304,4,자기 자신에게 마왕의부름/부활의의지 부여,activated,섀도우스킬(계승의홀) ○○,∅,self,grant_skill,"skill=마왕의부름,부활의의지;filter=자기 자신에게 부여",permanent,medium,재검수 수정
+X09304,5,자신에게 마왕의홀(+1/=0/+2 +5%) 장착,activated,섀도우스킬(계승의홀) ○○,∅,equipped_unit,equip_card,item=마왕의홀;ap=+1;hp=+2;upkeep=+5%,instant,high,재검수 수정
+X09304,6,공격시 아군 소각장 카드 4장 소각,on_attack,∅,∅,ally_discard_pile,destroy,card=아군 소각장 카드 4장,instant,high,재검수 수정
+X09304,7,아군 필드 다음 위치에 마왕의홀을 착용한 암흑광신도(홀수레벨 공격시) 또는 다크템플러(짝수레벨 공격시) 1을 소환,on_attack,자신 레벨 홀수/짝수,∅,next_ally_field_unit,summon_rule,card=암흑광신도(자신 레벨 홀수)/다크템플러(짝수);equip=마왕의홀;count=1,instant,medium,재검수 수정
+X09304,8,"자신 파괴시 아군 소각장의 암흑광신도1, 다크템플러1을 아군 필드 빈공간에 소환",on_destroy,∅,∅,ally_empty_slot,summon_rule,"card=암흑광신도1,다크템플러1;count=2",instant,medium,재검수 수정
+X09305,1,AP1이상으로 공격시 남은 소울수+1 만큼 다음위치에 마법눈덩이 소환,on_attack,AP 1 이상 공격,∅,ally_empty_slot,create_card,card=마법눈덩이;count=+(남은 소울 수+1);filter=다음 위치,instant,medium,재검수 수정
+X09305,2,자신파괴시 아군 필드 마법눈덩이 전체를 마법돌눈덩이로 교체한다,on_destroy,자신파괴시,∅,all_allies,transform_card,card=마법돌눈덩이;filter=아군 필드 마법눈덩이 전체와 교체;card_effect=적 필드 유닛 1의 AP/HP 5 감소,instant,medium,재검수 수정
+X09306,1,AP1 이상 공격시 상대 특수기술을 일반공격으로 변경,on_attack,AP 1 이상 공격,∅,opponent,replace_skill,skill=일반공격,n_turns:1,high,재검수 수정
+X09306,2,상대가 보유했던 특수 공격/방어기술 수만큼 추가데미지,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,add_bonus_damage,damage=+(변경 전 상대의 특수 공격·방어기술 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09306,3,"방어시, 상대의 등급에 따라 받는 데미지가 감소된다",on_defend,∅,∅,self,reduce_damage_taken,"등급별: 프리·커먼·언커먼=1, 레어·스페셜·이벤트=2, 유니크·시크릿·에픽=3",this_attack,medium,재검수 수정
+X09306,4,"유니크, 시크릿, 에픽 등급이 아닌 아군 필드 유닛 전체 AP, HP + 1",passive,유니크·시크릿·에픽 등급이 아닌 아군 필드 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X09307,1,자신보다 낮거나 같은 레벨을 공격시 1 추가 데미지를 준다,on_attack,자신보다 낮거나 같은 레벨을 공격시,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09307,2,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,자신 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09308,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1",on_attack,DP에 막히지 않을 때,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09308,2,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X09308,3,"적 유닛 1,2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,∅,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X09308,4,일반공격 기술 부여,on_status_start,중급망각 상태 보유,∅,self,replace_skill,skill=일반공격,n_turns:2,medium,재검수 수정
+X09308,5,"-코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유,∅,self,modify_coin,coin=+1;filter=-코인,n_turns:2,low,재검수 수정
+X09308,6,"-코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유,,self,modify_coin,coin=-1;filter=-코인 제외 나머지 코인,n_turns:2,low,재검수 추가
+X09309,1,"AP 1 이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1 추가 데미지",on_attack,적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09309,2,"방어시, 적 필드의 상태보유 유닛의 수 만큼 받는 전투 데미지 감소",on_defend,방어시,∅,self,reduce_damage_taken,(적 필드 상태보유 유닛 수),this_attack,medium,재검수 수정
+X09310,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,∅,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X09310,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X09311,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,medium,재검수 수정
+X09311,2,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_defend,상대가 상태보유 유닛,∅,self,reduce_damage_taken,2,this_attack,medium,재검수 수정
+X09313,1,"AP 1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,적군 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X09313,2,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경",on_defend,방어시,∅,self,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X09313,3,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경",on_defend,방어시,∅,opponent,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X09314,1,"AP 1 이상으로 공격시 상대는 AP-1 , DP-1",on_attack,∅,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X09314,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09315,1,"AP 1 이상으로 공격시 상대는 DP-1, HP-1",on_attack,DP에 막히지 않을 때,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09315,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09316,1,"AP 1 이상으로 공격시 상대는 AP=0, DP+1",on_attack,∅,∅,opponent,set_stats,ap=0;dp=+1,n_turns:1,medium,재검수 수정
+X09316,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09317,1,AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다,on_attack,∅,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,재검수 수정
+X09317,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09318,1,"적 1 파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴시,∅,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09318,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09319,1,"AP 1 이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지",on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,재검수 수정
+X09319,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09320,1,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못한 경우,∅,opponent,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X09320,2,"자신파괴시 아군 핸드의 마음속음영,화룡의공포,의혹의동행,현자와의대결,황금마차출현,삼파전,상반된운명의 레벨을 1 감소시킨다.(무소울부터 감소)",on_destroy,자신파괴시,∅,ally_hand_all,modify_level,"level=-1;filter=아군 핸드 마음속음영·화룡의공포·의혹의동행·현자와의대결·황금마차출현·삼파전·상반된운명, 무소울부터 감소",instant,medium,재검수 수정
+X09321,1,자신의 AP가 상대 DP보다 높으면 공격 후 상대의 DP/HP를 1 감소시킨다,on_attack,자신의 AP가 상대 DP보다 높으면,∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09321,2,적군이 아군보다 이하 레벨인 경우 상대 AP로 인한 데미지를 1 덜 받는다,on_defend,적군이 아군보다 이하 레벨,∅,self,reduce_damage_taken,1,this_attack,medium,재검수 수정
+X09322,1,상대의 무소울 수만큼 자신의 AP를 증가시킨 후 공격한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(상대 무소울 수),this_attack,medium,재검수 수정
+X09322,2,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 맨 뒤 이동,instant,medium,∅
+X09323,1,상대 레벨 수치가 자신 레벨 수치 이하이면 추가 1 데미지를 준다,on_attack,상대 레벨 수치가 자신 레벨 수치 이하,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09324,1,상대 레벨 수치가 자신 레벨 수치 이상이면 추가 1 데미지를 준다,on_attack,상대 레벨 수치가 자신 레벨 수치 이상,∅,opponent,add_bonus_damage,damage=+1;filter=피해량 가산,this_attack,medium,재검수 수정
+X09325,1,상대의 무소울 수만큼 자신의 AP를 증가시킨 후 공격한다,on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(상대 무소울 수),this_attack,medium,재검수 수정
+X09326,1,"AP 1 이상 공격시, 상대에게 방체 단계별 데미지를 준다",on_attack,∅,∅,opponent,deal_damage,damage=방체 단계별 데미지,this_attack,medium,재검수 수정
+X09326,2,적 소각장에 카투칸을 1 생성하고,on_destroy,자신 파괴시,∅,enemy_discard_pile,create_card,card=카투칸;count=1,instant,high,재검수 수정
+X09326,3,아군 핸드 캣 종족 혹은 스튜던트 소속 유닛 1의 공체를 적 소각장 카투칸 수만큼(최대3)증가시킨다,on_destroy,자신 파괴시,∅,ally_hand_unit_one,modify_stats,"ap=+(적 소각장 카투칸 수, 최대 3);hp=+(적 소각장 카투칸 수, 최대 3);filter=아군 핸드 캣 종족 혹은 스튜던트 소속 유닛 1",hand_then_1turn,medium,재검수 수정
+X09327,1,공격시 적 유닛의 유지비 절반(올림)만큼 아군 다음턴 생성 소울을 증가시킨다,on_attack,∅,∅,own_player,generate_soul,다음 턴 생성 소울+=적 유닛 유지비 절반 올림,instant,medium,산식
+X09327,2,자신 파괴시 자신레벨 이하인 아군 소각장의 스튜던트 소속 유닛 1을 아군 필드 맨 뒤에 복사소환한다,on_destroy,"대상 레벨≤자신 레벨, 스튜던트 소속",∅,last_ally_field_unit,summon_rule,소각장 스튜던트 유닛1 복사 소환,instant,medium,재검수 수정
+X09327,3,캣대학생N -> 캣수험생C : HP+1,passive,상성유닛=캣수험생C인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X09327,4,캣대학생N -> 캣수험생C : HP+1,passive,상성카드=캣수험생C,,self,modify_stats,ap=+1;hp=+2,while_on_field,high,재검수 추가
+X09328,1,"AP 1 이상 공격시, 상대에게 방체 단계별 데미지를 준다",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,pierce_dp,damage=방체 단계별 데미지,this_attack,medium,재검수 수정
+X09328,2,"자신 파괴시, 적 소각장에 카투칸을 1 생성",on_destroy,∅,∅,enemy_discard_pile,create_card,card=카투칸;count=1,instant,high,재검수 수정
+X09328,3,아군 핸드 캣 종족 혹은 스튜던트 소속 유닛 1의 공체를 적 소각장 카투칸 수만큼(최대3)증가시킨다,on_destroy,∅,∅,ally_hand_unit_one,modify_stats,"ap=+(적 소각장 카투칸 수, 최대 3);hp=+(적 소각장 카투칸 수, 최대 3);filter=아군 핸드 캣 종족 혹은 스튜던트 소속 유닛 1",hand_then_1turn,medium,재검수 수정
+X09329,1,공격시 적 유닛의 유지비 절반(올림)만큼 아군 다음턴 생성 소울을 증가시킨다,on_attack,∅,∅,own_player,generate_soul,다음 턴 생성 소울+=적 유닛 유지비 절반 올림,instant,medium,산식
+X09329,2,자신 파괴시 자신레벨 이하인 아군 소각장의 스튜던트 소속 유닛 1을 아군 필드 맨 뒤에 복사소환한다,on_destroy,"대상 레벨≤자신 레벨, 스튜던트 소속",∅,last_ally_field_unit,summon_rule,소각장 스튜던트 유닛1 복사 소환,instant,medium,재검수 수정
+X09329,3,캣대학생C -> 캣수험생N : HP+1,passive,상성유닛=캣수험생N인 아군 유닛에게만 적용,,all_allies,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X09329,4,캣대학생C -> 캣수험생N : HP+1,passive,상성카드=캣수험생N,,self,modify_stats,ap=+1;hp=+2,while_on_field,high,재검수 추가

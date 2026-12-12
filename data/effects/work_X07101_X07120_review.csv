@@ -1,0 +1,36 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07101,1,자신을 상대 유닛으로 교체,on_attack,AP ≥ 1,,self,transform_card,card=상대 유닛,instant,medium,"복사공격; 상대 유닛의 코인 변환 능력치·변경 레벨은 복사하지 않음; 아이템 수치는 즉시 적용, 복사 상태는 다음 턴 소울코스트에서 활성화"
+X07102,1,자신의 속성을 랜덤하게 영구히 변경,on_attack,AP ≥ 1,,self,change_affiliation,attribute=random,permanent,high,칠색음
+X07102,2,변경된 속성과 동일한 적군 핸드 카드 1 파괴,on_attack,AP ≥ 1; 카드 속성=변경된 자신의 속성,,enemy_hand_card_one,destroy,count=1;attribute=변경된 자신의 속성,instant,high,칠색음
+X07103,1,"상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,this_attack,high,저주공격
+X07103,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07104,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,this_attack,high,음파공격
+X07104,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07105,1,적 다음 유닛 HP-1,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,hp=-1,this_attack,high,멀티어택
+X07105,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07106,1,자신을 제외한 아군 필드 유닛 수=DP가 된다,on_attack,AP ≥ 1,,self,set_stats,dp=자신을 제외한 아군 필드 유닛 수,this_attack,high,방어지원
+X07106,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07107,1,적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지,on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,value=1,this_attack,high,기술감지
+X07107,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화 유닛 특징
+X07108,1,아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,count=동일 능력 아군 필드 유닛 수,this_attack,high,연합공격
+X07108,2,HP+2,passive,,,self,modify_stats,hp=+2,while_on_field,medium,상성효과; 수험생의거울
+X07109,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시
+X07109,2,AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,low,상성 방향 화살표 도착 카드 불지옥의천사가 효과 대상; 실제 적용 대상 주체는 재검수 필요
+X07109,3,DC-1,passive,,,opponent,other,dc=-1,while_on_field,low,상성효과의 DC 의미 및 적용 대상 미확정
+X07110,1,아군 필드에 수험생 카드중 1 소환,on_attack,AP ≥ 1; 자신 핸드 카드 수 = 유닛 코인 뜬 수,,ally_empty_slot,create_card,card=수험생 계열 카드 1;count=1,instant,medium,비법전수; 카드 선택 규칙 미확정
+X07110,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,1차 강화 카드,,own_player,generate_soul,soul=무소울;count=1;usable=true,instant,high,1차 강화능력
+X07111,1,아군 백필드 지형에 적군 핸드 카드 일러스트를 복사한다,on_attack,AP ≥ 1,,ally_backfield_terrain,other,copy_illustration=enemy_hand_card,instant,low,갓사이트; 일러스트 복사 효과의 게임 상태·대상 구조 미확정
+X07112,1,모든 속성의 1레벨 유닛 중 랜덤한 유닛으로 변경되어 덱에 구성됩니다,passive,,,own_player,deck_rule,card=모든 속성 1레벨 유닛 중 random,permanent,high,차원왜곡자; 덱 구성 단계 효과
+X07113,1,"자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,강철화
+X07113,2,작은성주에게 AP/HP+2,passive,,,opponent,modify_stats,ap=+2;hp=+2,while_on_field,medium,상성효과; 작은성주 대상
+X07113,3,+10%의 효과를 주고,passive,,,opponent,other,value=+10%,while_on_field,low,상성효과; 퍼센트 종류 미확정
+X07113,4,작은성주로부터 HP+2의 효과를 받습니다,passive,,,self,modify_stats,hp=+2,while_on_field,medium,상성효과; 상호 방향 효과
+X07114,1,공격당한 유닛에게 3턴간 데스상태를 부여한다,on_attack,AP ≥ 1,,opponent,apply_status,status=데스,n_turns:3,high,각성공격
+X07115,1,적 핸드 3레벨 이하 유닛을 지옥행인으로 교체한다,on_destroy,레벨 ≤ 3,,enemy_hand_unit_one,transform_card,card=지옥행인; soul=NCS,instant,high,저승길안내
+X07116,1,자신 킬수만큼의 아군 핸드 LP=1지형을 아군 백필드 빈공간으로 이동,on_destroy,,,ally_backfield_terrain,move_card,count=자신킬수;condition=LP=1;destination=empty_slot,instant,medium,질주능력; 이동 대상 선택 순서 미확정
+X07117,1,적 핸드 아이템 1을 복사하여 장착한다,on_attack,AP ≥ 1,,self,equip_card,copy=enemy_hand_item_one,instant,medium,웨폰카피; 복사와 장착을 한 동작으로 기록
+X07118,1,자신의 AP=0이 되고,on_attack,AP ≥ 1,,self,set_stats,ap=0,this_attack,high,복구능력
+X07118,2,자신의 감소된 DP/HP수치만 원상태로 회복한다,on_attack,AP ≥ 1,,self,modify_stats,dp=감소된DP만큼회복;hp=감소된HP만큼회복,this_attack,medium,기본 능력치 감소분만 복구; 다른 효과로 증가한 수치는 복구하지 않음
+X07119,1,공격당한 유닛 1턴간 회피상태를 부여한다,on_attack,AP ≥ 1,,opponent,apply_status,status=회피,n_turns:1,high,잠수능력
+X07119,2,소울코스트 시점에 덱으로 이동한다,on_soul_cost,회피상태,,self,move_card,destination=own_deck,instant,medium,회피상태의 규칙 설명; 상태 해제/발동 시점 정확한 trigger는 재검수 필요
+X07120,1,산타의썰매를 장착한다,on_kill,적 1 파괴시,,self,equip_card,card=산타의썰매,instant,high,썰매끌기

@@ -1,0 +1,18 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X08944,FIX,c1→r1; c2→r2; c3→r3; c4→r4,TARGET;VALUE,"돌진공격 추가 데미지 표기, 값 표기"
+X08959,FIX,c1→r1,MISSING,기선제압 누락
+X08962,FIX,c1→r1,MISSING,기선제압 누락
+X08963,FIX,c1→r1,MISSING,기선제압 누락
+X08981,OK,c1→r1,,
+X08986,FIX,c1→r1,TARGET;VALUE,강한공포 표기
+X08987,OK,c1→r1,,
+X08991,FIX,c1→r1,VALUE;MISSING,"솔생성 값, 소환 상태 누락"
+X08992,FIX,c1→r1,MISSING,소환 상태 누락
+X08994,FIX,c1→r1,VALUE;MISSING,"돌진공격 표기, 소환 상태 누락"
+X09012,OK,c1→r1; c2→r2,,
+X09112,FIX,c1→r1; c2→r2; c3→r3,VALUE,증오능력/상태 값 표기
+X09115,FIX,c1→r1; c2→r2; c3→r3,TARGET;VALUE,"장거리공격 대상, 상태 값 표기"
+X09123,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;VALUE,"장거리공격 대상, 값 표기"
+X09178,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;VALUE;MISSING,"최저/최고레벨 대상, 상태 값, 대진파 소환 누락"
+X09204,FIX,c1→r1; c2→r2,VALUE;MISSING,"기호/AP 표기, 인연의아이·유년의기억·섀도우쉬프트 누락"
+X09212,FIX,c1→r1; c2→r2,TARGET;VALUE;MISSING,"추가 데미지/피해 감소 값, 전략파악 누락"

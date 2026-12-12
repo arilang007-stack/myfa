@@ -1,0 +1,53 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06681,1,"아군 핸드 슬롯 1,2의 유닛 카드 / 와 적 필드 슬롯 1,2 카드를 NCS / 소울로 변경후 서로 위치를 변경",activated,,,slot_card,convert_soul,from=각 카드 기존 소울;to=NCS,instant,medium,
+X06681,2,"와 적 필드 슬롯 1,2 카드를 NCS / 소울로 변경후 서로 위치를 변경 / 시킨뒤, 대상 카드의 레벨차만큼의",activated,앞선 소울 변환 후,,slot_card,move_card,"swap=아군 핸드 슬롯1,2↔적 필드 슬롯1,2",instant,medium,
+X06681,3,"소울로 변경후 서로 위치를 변경 / 시킨뒤, 대상 카드의 레벨차만큼의 / 아군 필드 유닛 1,2의 공체를 각",activated,교환한 카드의 레벨 차,,ally_field_unit_1,modify_stats,ap=+레벨 차;hp=+레벨 차,n_turns:1,medium,
+X06682,1,아군적군 필드 산타 / 클로스소속 유닛 수만큼 산타클로 / 스소속 유닛이 아닌 적필드 유닛 / 에 각각 HP데미지.,activated,아군 필드 첫 번째 장비능력 유닛 AP+유소울 합,,all_enemies,modify_stats,ap=-(장비 유닛 AP+유소울 합);hp=동일;min=0,n_turns:1,medium,비금속 장비 유닛은 감소량 절반 올림
+X06683,1,상성카드 : 고블린토템 / 상성효과 : HP+1,passive,상성카드 고블린토템 적용,,self,modify_stats,hp=+1,while_equipped,medium,상성 적용 시점 불명확
+X06684,1,상성카드 : 데몬의심장 / 상성효과 : DP+1,activated,아군 트윙클 유닛1 AP+비트윙클 유닛1 AP,,all_enemies,deal_damage,damage=방체 단계별;amount=두 AP 합;max_targets=2,instant,medium,
+X06684,2,상성카드 : 데몬의심장,activated,,,last_ally_field_unit,create_card,card=트윙클포스;destination=아군 필드 맨 뒤;status=행동불능,instant,high,
+X06685,1,상성카드 : 조개갑옷 / 상성효과 : AP+1,activated,아군 필드 섀도우 종족 유닛 1 이상,,all_enemies,modify_stats,ap/dp/hp=아군 섀도우 유닛 공방체 절반 올림만큼 감소,n_turns:1,medium,
+X06685,2,상성카드 : 조개갑옷,activated,앞선 효과 후 적 필드 유닛이 파괴되지 않았을 때,,last_enemy_field_unit,destroy,count=1,instant,medium,
+X06686,1,상대의 DP를 무시하고 HP를 직접공격한다. / 상성카드 : 대지의뿌리 / 상성효과 : AP+1,activated,아군 핸드/필드 드래곤 종족 유닛 수에 해당하는 적 유닛 범위,,all_enemies,destroy,count=1;filter=일반공격,instant,low,대상 후보 범위 불명확
+X06686,2,방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다. / 상성카드 : 대지의뿌리,activated,앞서 파괴된 유닛 제외,,all_enemies,grant_skill,skill=일반공격,n_turns:1,medium,
+X06686,3,상대의 DP를 무시하고 HP를 직접공격한다. / 상성카드 : 대지의뿌리,activated,아군 핸드 빈공간;일반공격 부여 수,,ally_hand_card_one,create_card,card=드래곤브레스;count=일반공격 부여 수;destination=아군 핸드 빈공간,instant,medium,
+X06687,1,"상성카드 : 히드라의혀(HP+1),히드라스케일(AP+1,HP+1)",activated,유닛 레벨≤아군 핸드/필드 아르슬만제국 타입 카드 레벨 합,,ally_discard_pile,move_card,card=조건 만족 최고레벨 적 소각장 유닛1;destination=아군 필드 맨 뒤,instant,medium,
+X06687,2,"상성카드 : 히드라의혀(HP+1),",activated,앞선 유닛 소환,,all_allies,modify_stats,ap=+소환 유닛 유소울 수;hp=동일,n_turns:1,medium,
+X06688,1,"상성카드 : 수룡지느러미(HP+1),시서펜트혼(AP+1,HP+1)",activated,아군 필드 프로그 유닛 수=1,,enemy_field_unit_1,transform_card,card=마법개구리,instant,medium,
+X06688,2,"상성카드 : 수룡지느러미(HP+1),",activated,아군 필드 프로그 유닛 수≥2,,all_enemies,transform_card,card=마법개구리;targets=적 필드 맨앞/맨뒤,instant,medium,
+X06688,3,"시서펜트혼(AP+1,",activated,아군 핸드 프로그 종족 마법 수,,slot_card,transform_card,card=마법개구리;count=아군 핸드 프로그 마법 수;target=적 핸드 마법,instant,medium,적 핸드 마법 선택 순서 미확정
+X06688,4,일반공격,activated,앞선 교체 수 합,,ally_field_unit_1,modify_stats,ap=+교체 수 합;hp=동일,n_turns:1,medium,
+X06689,1,상성카드 : 트라이던트 / 상성효과 : AP+1,activated,,,all_allies,remove_status,status=데스;filter=아군 필드 솔져,instant,medium,
+X06689,2,상성카드 : 트라이던트,activated,앞선 제거된 데스 상태 수,,all_allies,equip_card,items=뫼비우스의띠;그레이트헬름;실버벨;영주의깃발;order=목록 순서,instant,low,아이템과 상태 제거 유닛 매칭 불명확
+X06690,1,"조롱공격 : AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다. / ☆ 상성효과 : HP+2, 코인확률 -10%. / ☆ 상성카드 : 조커카드.",activated,아군 핸드/필드 오크 유닛이 가장 많음;대상 수=양 진영 유닛 레벨 종류 수,,all_allies,apply_status,status=오키쉬;count=레벨 종류 수;filter=아군 필드 오크,n_turns:3,medium,
+X06690,2,"조롱공격 : AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다. / ☆ 상성효과 : HP+2, 코인확률 -10%.",activated,양 진영 필드 오키쉬 상태 수 합,,all_enemies,deal_damage,damage=방체 단계별;amount=오키쉬 상태 수 합,instant,medium,
+X06690,3,"조롱공격 : AP1 이상으로 공격시 상대의 HP=1, 감소한 HP가 AP에 더해진다.",on_status_start,상태 보유 유닛이 오크 종족,,self,modify_stats,ap/hp=+양 진영 필드 오크 유닛 수;coin=+1,n_turns:3,medium,오키쉬 상태 설명
+X06690,4,"☆ 상성효과 : HP+2, 코인확률 -10%. / ☆ 상성카드 : 조커카드.",on_status_start,상태 보유 유닛이 오크 종족이 아님,,self,modify_stats,ap/hp=-(양 진영 필드 오크 유닛 수);coin=-1,n_turns:3,medium,오키쉬 상태 설명
+X06691,1,상성카드 : 실버바인퍼퓸 / 상성효과 : AP+1,activated,아군 필드 마르휠라 유닛 수,,all_enemies,grant_skill,skill=페이크페이트;count=아군 필드 마르휠라 유닛 수;targets=적 필드/핸드 유닛,permanent,medium,
+X06691,2,상성효과 : AP+1,activated,양 진영 핸드/필드 페이크페이트·페이트 기술 수,,ally_field_unit_1,modify_stats,ap=+기술 수;hp=동일,n_turns:1,medium,
+X06691,3,상성카드 : 실버바인퍼퓸,on_destroy,페이크페이트 보유 유닛 파괴,,all_enemies,modify_stats,ap=+2;hp=+2;filter=적 필드 마르휠라,permanent,medium,
+X06692,1,▶ 핸드에서 필드로 소환시 코인증여 상태가 2턴간 부여됩니다. / 코인증여 : 코인 수 +2,activated,적 유닛 레벨<아군 필드 최고레벨;적 최고레벨;아이템 미장착,,slot_card,modify_coin,coin=×C1;stats=AP/DP/HP,permanent,medium,
+X06692,2,▶ 핸드에서 필드로 소환시 코인증여 상태가 2턴간 부여됩니다.,activated,앞선 대상 적 유닛,,slot_card,equip_card,card=에봉파항아리,instant,medium,
+X06692,3,/ 코인증여 : 코인 수 +2,activated,앞선 대상 적 유닛,,slot_card,modify_level,level=1,permanent,high,
+X06692,4,코인증여 : 코인 수 +2,on_destroy,사자부활 기술 보유 유닛 소멸,,own_player,create_card,card=소멸한 유닛과 동일;destination=소유자 핸드,instant,medium,에봉파항아리의 사자부활 기술
+X06693,1,☆ 상성효과 : AP/HP+1. / ☆ 상성카드 : 드래곤스파인.,activated,적 필드 유닛1 레벨>아군 필드 유닛1;아이템 미장착,,enemy_field_unit_1,modify_coin,coin=×C2;stats=AP/DP/HP,permanent,medium,
+X06693,2,/ ☆ 상성카드 : 드래곤스파인.,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,equip_card,card=초에봉파단지,instant,medium,
+X06693,3,☆ 상성효과 : AP/HP+1.,activated,앞선 적 필드 유닛1,,enemy_field_unit_1,modify_level,level=1,permanent,high,
+X06693,4,☆ 상성카드 : 드래곤스파인.,on_attack,AP≥1;솔감소 기술 보유,,own_player,generate_soul,generated_ncs=-1;when=next_turn,n_turns:1,medium,초에봉파단지 기술
+X06694,1,"재생능력 / 공격시 자신의 HP+1. / 상성카드 : 거대새의알(HP+1),재생의열매(AP+1,HP+1)",activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06694,2,"공격시 자신의 HP+1. / 상성카드 : 거대새의알(HP+1),재생의열매(AP+1,HP+1)",activated,,,slot_card,move_card,card=적 핸드/필드 최하레벨 마법1;destination=아군 핸드;cost=NCS,instant,medium,
+X06694,3,"상성카드 : 거대새의알(HP+1),재생의열매(AP+1,HP+1)",activated,"count=이동 마법 레벨;damage=아군 필드 마법 레벨 합(왜곡된공간 제외,최대6)",,all_enemies,deal_damage,damage=방체 단계별;count=이동 마법 레벨;amount=아군 필드 마법 레벨 합;max=6,instant,low,
+X06694,4,"/ 상성카드 : 거대새의알(HP+1),",on_summon,적 핸드/필드 다른 마법 3종 이상,,slot_card,destroy,cards=적 핸드/필드 마법 전체,instant,medium,매직트랙커 규칙
+X06694,5,재생능력 / 공격시 자신의 HP+1.,on_summon,앞선 효과로 적 마법 파괴,,enemy_player,generate_soul,generated_ncs=+파괴한 마법 수;when=next_turn,n_turns:1,medium,매직트랙커 규칙
+X06695,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / 상성카드 : 매직혼랜스(DP+1),activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06695,2,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / 상성카드 : 매직혼랜스(DP+1),activated,적 카드 레벨≤적 핸드/필드 마법 레벨 합,,slot_card,transform_card,card=파이어애로우,instant,medium,
+X06695,3,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,activated,피해량=교체 전 카드 레벨+매직트랙커 레벨,,all_enemies,deal_damage,damage=HP 단계별;amount=두 레벨 합,instant,medium,
+X06696,1,"상성카드 : 샌드웜가죽 / 상성효과 : HP+1, +10%",activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06696,2,"상성카드 : 샌드웜가죽 / 상성효과 : HP+1,",activated,적 핸드/필드 마법·유닛 레벨 종류 수,,slot_card,modify_upkeep,upkeep=+1;count=적 핸드/필드 마법·유닛 레벨 종류 수,permanent,medium,
+X06697,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AP+1. / ☆ 상성카드 : 스켈톤몸통.,activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06697,2,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1. / ☆ 상성효과 : AP+1.,activated,적 핸드/필드 마법 최고레벨 및 최저레벨,,all_allies,modify_stats,ap=+최고레벨;hp=+최저레벨,permanent,medium,
+X06698,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0 / 상성카드 : 머슈룸캡,activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06698,2,공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0 / 상성카드 : 머슈룸캡,activated,적 유닛 레벨≤적 핸드/필드 마법 레벨 합,,enemy_field_unit_1,destroy,targets=적 필드 최고레벨 유닛1;아군 필드 최저레벨 유닛1,instant,medium,
+X06699,1,"은폐공격 : 공격시 자신의 DP+1. / ☆ 상성효과 : 레인져 → 메탈팬더N : AP/HP+2, C+1, 코인확률+10%. / ☆ 상성카드 : 메탈팬더N.",activated,,,last_ally_field_unit,create_card,card=매직트랙커;level=적 핸드/필드 마법 수;destination=아군 필드 맨 뒤;status=행동불능,instant,medium,
+X06699,2,"은폐공격 : 공격시 자신의 DP+1. / ☆ 상성효과 : 레인져 → 메탈팬더N : AP/HP+2, C+1, 코인확률+10%.",activated,적 핸드/필드 마법 수+1,,ally_field_unit_1,convert_soul,from=무소울 유지비;to=유소울 유지비;amount=적 마법 수+1,permanent,medium,무속성 유닛은 NCS 소울
+X06700,1,상성카드 : 고블린토템,passive,,,self,none,,,high,상성카드 정보만 있으며 상성효과 수치 없음

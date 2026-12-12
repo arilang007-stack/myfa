@@ -1,0 +1,311 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08831,1,"레이트섬머 : 적 1 파괴시, 적 필드 다음 위치 유닛 1에게 중급열사상태를 2턴간 부여한다.",on_kill,,,next_enemy_field_unit,apply_status,중급열사 상태 (즉시 발동하지 않음),n_turns:2,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08834,1,"범인검거 : 공격시, 상대가 증거자료를 장착하고 있거나 상대의 이름이 유력용의자인 경우 추가 3데미지를 준 후 다음턴 생성 무소울을 2 증가시킨다.",on_attack,상대가 증거자료를 장착했거나 상대 이름이 유력용의자,,enemy_field_unit_1,add_bonus_damage,+3 데미지,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08835,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08844,1,"플래툰어택 : AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상 공격,,all_allies,modify_stats,자신 제외 동일 소속 아군 핸드·필드 유닛 AP/HP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08846,1,"차원연결 : 적 1 파괴시, 아군 핸드 카드수 이하의 레벨을 가진 적 핸드 유닛 1을 아군 필드 맨 뒤에 행동불능으로 복사하여 소환한 후",on_kill,적 핸드 유닛 레벨이 아군 핸드 카드 수 이하,,enemy_hand_unit_one,create_card,적 핸드 유닛 복사하여 아군 필드 맨 뒤 행동불능 소환,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08847,1,어비스콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08848,1,인페르노콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08849,1,오션콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08850,1,포레스트콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08851,1,메탈콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08852,1,어스콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08853,1,세인트콜링(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,해당 히어로 능력 카운터+1,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08856,1,"잭오랜턴 : 적 1 파괴시, 자신을 제외한 아군 필드 유닛 중 아이템을 장착하지 않은 유닛 1에게 무속성의 할로윈 아이템 카드를 장착시킨다.",on_kill,자신 제외 아군 필드 아이템 미장착 유닛,,ally_field_unit_1,equip_card,무속성 할로윈 아이템 장착,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08857,1,"잭오랜턴 : 적 1 파괴시, 자신을 제외한 아군 필드 유닛 중 아이템을 장착하지 않은 유닛 1에게 무속성의 할로윈 아이템 카드를 장착시킨다.",on_kill,자신 제외 아군 필드 아이템 미장착 유닛,,ally_field_unit_1,equip_card,무속성 할로윈 아이템 장착,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08859,1,"플래툰어택 : AP 1 이상 공격시 자신과 소속이 같은 아군 핸드, 필드 유닛 전체는 AP/HP +1(자신제외).",on_attack,AP 1 이상 공격,,all_allies,modify_stats,자신 제외 동일 소속 아군 핸드·필드 유닛 AP/HP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08861,1,천상의검장착(섀도우오라) : ○○ - 자신에게 천상의검 아이템을 장착한다.,activated,,,self,equip_card,천상의검 장착,while_equipped,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08862,1,"통찰의눈 : 공격시, 상대가 보유한 상태 수 ×2만큼 추가데미지 후, 데스상태를 제외한 보유한 상태를 모두 제거하고",on_attack,,,enemy_field_unit_1,add_bonus_damage,상대 보유 상태 수×2 추가데미지,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08863,1,"악마의힘 : AP 1 이상 공격시, 상대 DP를 무시하고 HP를 직접 공격하고",on_attack,AP 1 이상 공격,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08864,1,"북해의저주 : 적 1 파괴시, 적 필드 다음 행동가능한 유닛 1에게 북해의저주 상태를 3턴간 부여한다.",on_kill,,,next_enemy_field_unit,apply_status,북해의저주 상태,n_turns:3,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08865,1,"미스틱더스트 : AP 1 이상 공격시, 아군 소각장에 숲속성 아이템이 있으면 해당 아이템 기술 영구 제거후 이동시켜 장착시키고",on_attack,"AP 1 이상 공격, 아군 소각장에 숲속성 아이템 있음",,ally_discard_pile,remove_ability,해당 숲속성 아이템의 기술 영구 제거,permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08866,1,"한계극복 : 적 1 파괴시, 중급 강화 상태가 없는 아군 필드 다음 행동가능한 유닛 1의 ▼, ★ 기호를 영구히 제거하고",on_kill,중급 강화 상태가 없는 아군 필드 다음 행동가능 유닛,,next_ally_field_unit,remove_symbol,"▼, ★ 기호 제거",permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08867,1,"찰나의승부 : 공격시, 자신의 AP가 0이하면 상대를 파괴한다.",on_attack,자신의 AP가 0 이하,,enemy_field_unit_1,destroy,상대 파괴,instant,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08868,1,"태양의일격 : AP 1 이상 공격시, 적 핸드필드 유닛 전체의 DP를 1 감소시킨 후 공격한다.(배틀필드 포함).",on_attack,AP 1 이상 공격,,all_enemies,modify_stats,적 핸드·필드 유닛 전체 DP-1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08869,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08870,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08871,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08872,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08873,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08874,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08875,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08877,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08878,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08879,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08880,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08881,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08882,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08883,1,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 홀수,,self,modify_stats,AP+1,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08887,1,"탈피공격 : AP 1 이상 공격시, 자신의 DP=0이 되고, 감소된 DP수치+1만큼 HP가 증가한다 (DP가 0일 경우 발동하지 않습니다).",on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,set_stats,DP=0,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08888,1,"섀도우스킬(더애로우) - ○○, 자신에게 서먼애로우/기선제압을 부여한다.",activated,,,self,grant_skill,서먼애로우/기선제압,permanent,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08891,1,"산타의각오 : 적 1 파괴시, 자신이 산타복을 장착하지 않았으면 자신에게 산타복을 장착하고",on_kill,자신이 산타복을 장착하지 않음,,self,equip_card,산타복 장착,while_equipped,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08892,1,재생능력 : 공격시 자신의 HP+1.,on_attack,,,self,modify_stats,HP+1,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08901,1,"컨센트레이트 상태: 상태 해제시, 아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않을 경우 데스상태 1턴 부여.",on_status_end,아군 백필드가 무속성이거나 3색 이상 유소울을 생성하지 않음,,self,apply_status,데스 상태,n_turns:1,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08902,1,"칠색음 : AP 1 이상 공격시, 자신의 속성을 랜덤으로 변경한 후 변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.",on_attack,AP 1 이상 공격,,self,change_attribute,자신 속성을 랜덤 변경,instant,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08904,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08905,1,격노 : 방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_damaged,적군 유닛 공격으로 HP 감소,,self,modify_stats,감소한 HP만큼 AP 증가,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08906,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08907,1,"환상압도 : 방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소.",on_defend,상대가 상태 보유 유닛,,self,reduce_damage_taken,받는 피해 2 감소,this_attack,medium,주능력 1차 분류; 부가 효과는 계속 분리
+X08908,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,enemy_field_unit_1,ignore_dp,DP 무시 후 HP 직접 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08910,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,add_bonus_damage,DP를 AP에 더해 공격,this_attack,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08911,1,"저주공격 : AP 1 이상으로 공격시 상대 AP-2 , DP-2.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,modify_stats,"AP-2, DP-2",n_turns:1,high,주능력 1차 분류; 부가 효과는 계속 분리
+X08847,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,3,"어비스콜링(히어로, 1카운터) : 사용시,아군 암흑소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,암흑 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08847,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08848,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,3,"인페르노콜링(히어로, 1카운터) : 사용시,아군 불소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,불 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08848,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08849,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,3,"오션콜링(히어로, 1카운터) : 사용시,아군 물소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,물 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08849,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08850,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,3,"포레스트콜링(히어로, 1카운터) : 사용시,아군 숲소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,숲 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08850,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08851,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,3,"메탈콜링(히어로, 1카운터) : 사용시,아군 금속소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,금속 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08851,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08852,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,3,"어스콜링(히어로, 1카운터) : 사용시,아군 대지소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,대지 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08852,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08853,2,"소울링크 : 자신 파괴시, 상대가 소울링크 상태를 보유했으면 아군 필드 맨 뒤에 행동불능으로 이동시킨다.",on_destroy,상대가 소울링크 상태 보유,,last_ally_field_unit,move_card,자신을 아군 필드 맨 뒤에 행동불능 이동,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,3,"세인트콜링(히어로, 1카운터) : 사용시,아군 빛소울이 1만큼 증가하고,",activated,"자신 메인페이즈, 해당 속성 히어로 레벨 6 이상",,own_player,generate_soul,빛 소울+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,4,1이상 누적되어 있는 아군 히어로 능력의 카운터 수가 모두 1 증가한다.,activated,아군 히어로 능력 카운터가 1 이상 누적,,own_player,modify_hero_point,카운터가 1 이상인 모든 아군 히어로 능력 카운터+1,instant,medium,히어로 능력·소울링크 공통 효과
+X08853,5,섀도우 오라(소울링크) : ○ - 적 필드 맨 뒤 유닛 1에게 소울링크 상태를 2턴간 부여한다.,activated,,,last_enemy_field_unit,apply_status,소울링크 상태,n_turns:2,high,히어로 능력·소울링크 공통 효과
+X08831,2,"중급 열사 ; 상태 발동시, 자신의 유소울이나 NCS소울을 1 제거하고, 자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.",on_status_start,,,self,remove_soul,자신의 유소울 또는 NCS소울 1 제거,instant,medium,추가 능력·상태 효과
+X08831,3,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_upkeep,유지비+1,instant,high,추가 능력·상태 효과
+X08831,4,자신의 유지비를 1 증가시킨 후 DP를 1 감소시킨다.,on_status_start,,,self,modify_stats,DP-1,n_turns:2,high,추가 능력·상태 효과
+X08831,5,"홀리데이 : 자신 파괴시, 아군 핸드 3레벨이상인 유닛 중 최고레벨인 유닛 1의 레벨을 해당 유닛(원본)의 속성인 유소울 2레벨로 변경한다.",on_destroy,아군 핸드 3레벨 이상 유닛 중 최고레벨,,ally_hand_unit_one,modify_level,원본 속성 유소울 2레벨로 변경,instant,medium,추가 능력·상태 효과
+X08834,2,"범인검거 : 공격시, 상대가 증거자료를 장착하고 있거나 상대의 이름이 유력용의자인 경우 추가 3데미지를 준 후 다음턴 생성 무소울을 2 증가시킨다.",on_attack,상대가 증거자료를 장착했거나 이름이 유력용의자,,own_player,generate_soul,다음 턴 생성 무소울+2,instant,medium,추가 능력·상태 효과
+X08834,3,"범인색출 : 방어시, 상대가 증거자료를 장착하고 있거나 이름이 [유력용의자]인 경우 자신이 받는 데미지를 3 감소시킨다.",on_defend,상대가 증거자료를 장착했거나 이름이 유력용의자,,self,reduce_damage_taken,받는 데미지 3 감소,this_attack,medium,추가 능력·상태 효과
+X08834,4,"섀도우오라(증거수집) : ○○ - 발동시, 적 필드 맨 뒤 유닛 1에게 증거자료를 장착시킨다.",activated,적 필드 맨 뒤 유닛이 이미 아이템을 장착하지 않음,,last_enemy_field_unit,equip_card,증거자료 장착,while_equipped,medium,추가 능력·상태 효과
+X08835,2,해당 유닛은 핸드에서 필드로 직접 올릴 경우 하급 저주와 중급 행운이 각각 1턴씩 부여되어 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,"하급 저주, 중급 행운",n_turns:1,medium,추가 능력·상태 효과
+X08835,3,하급 저주 : 코인률 -20%.,on_status_start,,,self,modify_coin,coin_rate=-20%,n_turns:1,high,추가 능력·상태 효과
+X08835,4,중급 행운 : 코인률 +30%.,on_status_start,,,self,modify_coin,coin_rate=+30%,n_turns:1,high,추가 능력·상태 효과
+X08844,2,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성합니다.,on_discard,1차 강화 카드를 핸드에서 소각장으로 버림,,own_player,generate_soul,사용가능한 무소울+1,instant,high,추가 능력·상태 효과
+X08846,2,자신의 공격 기술을 기술봉쇄로 변경하고,on_kill,차원연결 소환 조건 충족,,self,replace_skill,공격 기술을 기술봉쇄로 변경,n_turns:1,medium,추가 능력·상태 효과
+X08846,3,소환된 유닛의 유소울 절반(내림)만큼 다음턴 생성 무소울을 감소시킨다.,on_kill,차원연결 소환 성공,,own_player,other,다음 턴 생성 무소울을 소환된 유닛 유소울 절반(내림)만큼 감소,instant,medium,추가 능력·상태 효과
+X08846,4,중급 차원봉쇄(홀) 상태 : 상태해제시 적 필드에 위치한 홀수레벨 마법1을 적 핸드 빈공간으로 이동시킨다,on_status_end,적 필드에 홀수 레벨 마법이 있고 아군 백필드 생성 유소울 종류가 2 미만,,slot_card,move_card,홀수 레벨 마법 1을 적 핸드 빈공간으로 이동,instant,medium,추가 능력·상태 효과
+X08856,2,"악마의할로윈 : 자신 파괴시, 아군 소각장 아이템 카드 1을 소각한 후",on_destroy,,,ally_discard_pile,destroy,아군 소각장 아이템 카드 1 소각,instant,medium,추가 능력·상태 효과
+X08856,3,적 배틀필드를 제외한 필드 최고 덱포인트 유닛 1의 모든 상태를 제거하고,on_destroy,,,enemy_field_unit_1,remove_status,모든 상태 제거,instant,medium,추가 능력·상태 효과
+X08856,4,"상급중독상태 1턴, 변이상태 3턴을 부여한다.",on_destroy,,,enemy_field_unit_1,apply_status,"상급중독 상태 1턴, 변이 상태 3턴 (중독 즉시, 변이는 다음 소울코스트부터)",n_turns:3,medium,추가 능력·상태 효과
+X08857,2,"무료한할로윈 : 자신 파괴시, 아군 소각장 아이템 카드 1을 소각한 후",on_destroy,,,ally_discard_pile,destroy,아군 소각장 아이템 카드 1 소각,instant,medium,추가 능력·상태 효과
+X08857,3,적 핸드 최고 덱포인트 카드 1을 NCS소울이고 만능능력인 할로윈으로 교체한다.,on_destroy,,,enemy_hand_card_one,transform_card,적 핸드 최고 덱포인트 카드 1을 NCS소울·만능능력 할로윈으로 교체,instant,medium,추가 능력·상태 효과
+X08859,2,"합동과제 : 자신 파괴시, 아군 핸드필드 스튜던트 소속 유닛 전체의 유지비 1을 자신의 속성에 맞는 유소울(무속성은 NCS소울)로 영구 변경하고",on_destroy,,,all_allies,convert_soul,스튜던트 소속 유닛 전체 유지비 1을 자신의 속성 유소울로 영구 변경,permanent,medium,추가 능력·상태 효과
+X08859,3,자신을 제외한 아군 핸드필드 스튜던트 소속 유닛 전체의 AP/HP를 2 증가시킨다.,on_destroy,,,all_allies,modify_stats,자신 제외 스튜던트 소속 유닛 AP/HP+2,permanent,medium,추가 능력·상태 효과
+X08861,2,"천상의검 : 천상의위엄, +1 / 0 / +1.",on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+1",while_equipped,medium,추가 능력·상태 효과
+X08861,3,"천상의검개방(섀도우쉬프트) : ○○ - 자신이 천상의검을 장착하고 있으면, 적 필드 마법 1을 NCS소울로 아군 핸드 카드 1에 복사하여 교체한 후",activated,자신이 천상의검을 장착,,enemy_field_unit_1,transform_card,적 필드 마법 1을 NCS소울로 아군 핸드 카드 1에 복사·교체,instant,medium,추가 능력·상태 효과
+X08861,4,자신에게 장착된 천상의검을 삭제하고 자신의 유지비 1을 NCS소울로 영구히 변경한다.,activated,자신이 천상의검을 장착,,self,remove_ability,장착된 천상의검 삭제,instant,medium,추가 능력·상태 효과
+X08861,5,자신의 유지비 1을 NCS소울로 영구히 변경한다.,activated,자신이 천상의검을 장착,,self,convert_soul,유지비 1을 NCS소울로 변경,permanent,medium,추가 능력·상태 효과
+X08862,2,데스상태를 제외한 보유한 상태를 모두 제거하고,on_attack,추가데미지 적용 후,,enemy_field_unit_1,remove_status,데스 상태 제외 모든 상태 제거,instant,medium,복합 능력 분리
+X08862,3,"상대에게 상태가 없다면 데스, 중급블라인드 상태를 3턴간 부여한다.",on_attack,상대에게 상태가 없음,,enemy_field_unit_1,apply_status,데스 및 중급블라인드 상태,n_turns:3,medium,복합 능력 분리
+X08862,4,데스 상태 : 상태 해제시 소멸.,on_status_end,,,self,destroy,자신 소멸,instant,high,복합 능력 분리
+X08862,5,중급 블라인드 상태 : AP -4,on_status_start,,,self,modify_stats,AP-4,n_turns:3,high,복합 능력 분리
+X08862,6,"운명 : 자신 파괴시, 데스 상태를 제외한 상대의 보유 상태를 모두 제거한 후",on_destroy,,,enemy_field_unit_1,remove_status,데스 상태 제외 모든 상태 제거,instant,medium,복합 능력 분리
+X08862,7,고갈 상태를 2턴간 부여한다.,on_destroy,,,enemy_field_unit_1,apply_status,고갈 상태,n_turns:2,high,복합 능력 분리
+X08862,8,운명읽기(섀도우오라) : ●+●●●(연속 사용시 3소울 증가) / - 자신 공격턴 발동시 효과없음. 자신 방어턴 발동시 상대 남은 무소울에 따라 효과가 발동한다.,activated,자신 방어턴,,self,modify_stats,"상대 남은 무소울 0이면 아군 필드 유닛 1,2,3 HP+2; 1이면 유닛 1,2 HP+1; 2 이상이면 유닛 1 HP+1",instant,medium,복합 능력 분리
+X08863,2,"적 필드 유닛 1, 2의 각각의 ▲, ★기호를 강제로 ▼로 영구 변경후 DP를 -3으로 변경한다.",on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_symbol,"▲, ★ 기호를 ▼로 변경",permanent,medium,복합 능력 분리
+X08863,3,DP를 -3으로 변경한다.,on_attack,AP 1 이상 공격,,enemy_field_unit_1,set_stats,DP=-3,permanent,high,복합 능력 분리
+X08863,4,"지옥의권세 : 방어시, 상대의 DP 절대값만큼 AP/HP가 증가한 후 방어한다",on_defend,,,self,modify_stats,상대 DP 절대값만큼 AP/HP 증가,this_attack,medium,복합 능력 분리
+X08863,5,"끝없는화염(섀도우오라) : ●●+●●●(연속 사용시 3소울 증가) - 자신을 제외한 아군 필드 중급분노상태가 없는 유닛 1,2에게 중급분노상태를 1턴간 부여한다.",activated,중급분노 상태가 없는 아군 유닛,,ally_field_unit_1,apply_status,중급분노 상태,n_turns:1,medium,복합 능력 분리
+X08863,6,"중급분노상태 : AP,HP+3, DP-2.",on_status_start,,,self,modify_stats,"AP/HP+3, DP-2",n_turns:1,medium,복합 능력 분리
+X08864,2,"북해의저주 상태 : 상태 발동시, 4 - 상태 턴 수의 절대값만큼 AP/HP가 감소한다(무한턴시 7턴으로 처리).",on_status_start,,,self,modify_stats,AP/HP를 4-상태 턴 수 절대값만큼 감소 (무한턴은 7턴),n_turns:3,medium,복합 능력 분리
+X08864,3,상태 해제시 대상 소멸.,on_status_end,,,self,destroy,상태 부여 대상 소멸,instant,high,복합 능력 분리
+X08864,4,"북해의수호 : 자신 파괴시, ""스킬라퀸"" 1을 아군 백필드 ""바닷속풍경"" 수만큼 AP/HP를 영구히 증가시켜 아군 필드 맨 뒤에 소환 후",on_destroy,,,last_ally_field_unit,create_card,스킬라퀸 1을 바닷속풍경 수만큼 AP/HP 증가시켜 맨 뒤 소환,instant,medium,복합 능력 분리
+X08864,5,"아군 백필드 ""바닷속풍경"" 1을 아군 덱 맨 위로 이동시킨다.",on_destroy,,,ally_backfield_terrain,move_card,바닷속풍경 1을 아군 덱 맨 위로 이동,instant,medium,복합 능력 분리
+X08864,6,북해의바람(섀도우쉬프트) : ● / - 자신에게 북해의바람 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,북해의바람 상태,n_turns:2,high,복합 능력 분리
+X08864,7,"북해의바람 상태 : 상태 해제시, 북해의지배자 전체 중 임의의 유닛 1을 아군 필드 빈공간에 소환한다(빈공간 없으면 소환안됨).",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,북해의지배자 중 임의 유닛 1 소환,instant,medium,복합 능력 분리
+X08865,2,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,ally_discard_pile,remove_ability,해당 아이템 기술 제거,permanent,medium,복합 능력 분리
+X08865,3,해당 아이템 기술 영구 제거후 이동시켜 장착시키고,on_attack,"아군 소각장에 숲속성 아이템 있음, AP 1 이상 공격",,ally_discard_pile,move_card,아이템을 소각장에서 이동,instant,medium,복합 능력 분리
+X08865,4,자신의 AP/HP를 1 증가시키고,on_attack,아군 소각장에 숲속성 아이템이 없거나 이미 아이템을 장착함,,self,modify_stats,AP/HP+1,this_attack,medium,복합 능력 분리
+X08865,5,아군 필드 다음 행동가능한 유닛 1의 AP/HP를 2 증가시킨다.,on_attack,아군 소각장에 숲속성 아이템이 없거나 이미 아이템을 장착함,,next_ally_field_unit,modify_stats,AP/HP+2,n_turns:1,medium,복합 능력 분리
+X08865,6,"팜므파탈 : 자신 파괴시, 적 필드 추종자 공격기술을 보유한 유닛 1의 보유 상태를 모두 제거하고",on_destroy,적 필드 추종자 공격기술 보유 유닛,,enemy_field_unit_1,remove_status,보유 상태 모두 제거,instant,medium,복합 능력 분리
+X08865,7,속박 상태를 2턴간 부여한 후,on_destroy,적 필드 추종자 공격기술 보유 유닛,,enemy_field_unit_1,apply_status,속박 상태,n_turns:2,medium,복합 능력 분리
+X08865,8,적 필드 맨뒤에 행동불능으로 이동시킨다.,on_destroy,,,last_enemy_field_unit,move_card,적 필드 맨 뒤 행동불능 이동,instant,medium,복합 능력 분리
+X08865,9,"페로몬(섀도우오라) : ●● / - 적 필드에 추종자 공격기술을 보유한 유닛이 없으면, 적 필드 2레벨 이상 유닛 1에게 추종자 공격기술을 부여한다.",activated,"적 필드에 추종자 공격기술 보유 유닛이 없음, 대상 유닛 레벨 2 이상",,enemy_field_unit_1,grant_skill,추종자 공격기술,n_turns:1,medium,복합 능력 분리
+X08865,10,"추종자 : 공격시, 상대의 소속이 로드이면 자신의 AP=0, DP=0으로 만든 후 공격한다.",on_attack,상대 소속이 로드,,self,set_stats,"AP=0, DP=0",this_attack,medium,복합 능력 분리
+X08866,2,중급 강화 상태를 2턴간 부여한다.,on_kill,중급 강화 상태가 없는 아군 필드 다음 행동가능 유닛,,next_ally_field_unit,apply_status,중급 강화 상태,n_turns:2,high,복합 능력 분리
+X08866,3,"중급 강화상태: AP,HP+2 ,DP+1.",on_status_start,,,self,modify_stats,"AP/HP+2, DP+1",n_turns:2,high,복합 능력 분리
+X08866,4,"파워트렌스 : 자신 파괴시, 아군 필드 행동가능 다음 금속유닛 1에게 울티밋매터 장착.",on_destroy,,,next_ally_field_unit,equip_card,울티밋매터 장착,while_equipped,medium,복합 능력 분리
+X08866,5,생명의힘(섀도우쉬프트) : ● - 자신에게 생명의힘 상태를 2턴간 부여(바로 발동하지 않음).,activated,,,self,apply_status,생명의힘 상태,n_turns:2,high,복합 능력 분리
+X08866,6,"생명의힘 상태 : 상태 해제시, 자신에게 ""설계도""를 장착하고",on_status_end,,,self,equip_card,설계도 장착,while_equipped,medium,복합 능력 분리
+X08866,7,"아군 필드 슬롯 2에 ●●●●레벨이고 공방턴 발동하는 ""병기창고"" 인첸트를 장착한다.",on_status_end,,,slot_enchant,equip_card,슬롯 2에 병기창고 인첸트 장착,while_on_field,medium,복합 능력 분리
+X08867,2,"끝없는단련 : 방어시, 상대의 AP가 5이상이면 자신의 AP/HP를 영구히 1 증가시킨 후 데미지를 받는다",on_defend,상대 AP가 5 이상,,self,modify_stats,AP/HP+1,permanent,medium,복합 능력 분리
+X08867,3,라이벌(섀도우쉬프트) : ● / - 자신에게 계승의식 상태를 2턴간 부여한다(바로 발동하지 않음).,activated,,,self,apply_status,계승의식 상태,n_turns:2,high,복합 능력 분리
+X08867,4,"계승의식 상태 : 상태 해제시, 아군 필드 빈공간에 응축상태가 1턴간 부여된 ""코론"" 1을 소환한다.",on_status_end,아군 필드 빈공간 있음,,ally_empty_slot,create_card,응축 상태 1턴 부여된 코론 1 소환,instant,medium,복합 능력 분리
+X08868,2,"천상의지휘 : 방어시, 자신을 제외한 아군 필드 유닛 전체의 AP/HP를 2 증가시키고",on_defend,,,all_allies,modify_stats,자신 제외 아군 필드 AP/HP+2,this_attack,medium,복합 능력 분리
+X08868,3,"자신 파괴시, 자신을 제외한 아군 핸드필드 유닛 전체의 AP/HP를 2 증가시킨다.",on_destroy,,,all_allies,modify_stats,자신 제외 아군 핸드·필드 유닛 AP/HP+2,n_turns:1,medium,복합 능력 분리
+X08868,4,"매직쉴드 : ●● / - 적 필드에 마법 존재시, 적 필드 마법 1과 유닛 1의 슬롯 위치를 서로 교체한 후",activated,적 필드에 마법 존재,,slot_card,move_card,적 필드 마법 1과 유닛 1의 슬롯 위치 교체,instant,medium,복합 능력 분리
+X08868,5,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,,self,modify_stats,AP/HP-1,instant,medium,복합 능력 분리
+X08868,6,자신의 AP/HP를 1 감소시키고 자신의 섀도우를 모두 삭제한다.,activated,적 필드에 마법 존재,,self,remove_ability,자신의 섀도우 모두 삭제,instant,medium,복합 능력 분리
+X08869,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08869,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08869,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08869,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08869,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08869,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08869,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08869,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08869,10,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08869,11,다키엘N → 카타엘 : +1 / 0 / +2,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08870,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08870,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08870,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08870,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08870,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08870,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08870,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08870,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08870,10,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08870,11,파르미엘N → 세피엘 : +1 / 0 / +2,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08871,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08871,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08871,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08871,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08871,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08871,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08871,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08871,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08871,10,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08871,11,아르시타엘N → 퀘드엘 : +1 / 0 / +2,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08872,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08872,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08872,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08872,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08872,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08872,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08872,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08872,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08872,10,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08872,11,로도엘N → 헤미엘 : +1 / 0 / +2,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08873,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08873,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08873,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08873,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08873,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08873,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08873,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08873,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08873,10,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08873,11,키타엘N → 베르타엘 : +1 / 0 / +2,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08874,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08874,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08874,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08874,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08874,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08874,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08874,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08874,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08874,10,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08874,11,카룸누엘N → 소엘 : +1 / 0 / +2,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08875,2,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,grant_skill,트라이브오라 능력,permanent,medium,에카마엘 종족·상성 효과
+X08875,3,"◆ 섀도우쉬프트(트라이브오라) : ○○ - 발동시, 트라이브오라 능력 부여하고 섀도우는 삭제한다.",activated,,,self,remove_ability,섀도우 능력 삭제,instant,high,에카마엘 종족·상성 효과
+X08875,4,트라이브오라 : 자신을 제외한 아군필드 동일 종족 유닛 AP/HP 1 증가.,passive,,,all_allies,modify_stats,자신 제외 동일 종족 아군 필드 AP/HP+1,while_on_field,medium,에카마엘 종족·상성 효과
+X08875,5,"◆ 섀도우오라(침식) : ○ - 발동시, 적 필드 최고 덱포인트 유닛 1에게 침식 상태 3턴간 부여",activated,적 필드 유닛이 1 이상 존재,,enemy_field_unit_1,apply_status,침식 상태,n_turns:3,medium,에카마엘 종족·상성 효과
+X08875,6,자신의 능력을 에카마엘 상태부여 능력(자신에게 매턴 에카마엘 상태를 부여하는 능력)으로 교체.,activated,적 필드 유닛이 1 이상 존재,,self,replace_skill,자신의 능력을 에카마엘 상태부여 능력으로 교체,permanent,medium,에카마엘 종족·상성 효과
+X08875,7,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,change_race,종족을 에카마엘로 변경,permanent,medium,에카마엘 종족·상성 효과
+X08875,8,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,,,self,modify_stats,AP/HP+1,permanent,high,에카마엘 종족·상성 효과
+X08875,9,"침식 상태 : 상태 해제시, 자신의 종족을 ""에카마엘""로 영구히 변경하고 AP/HP를 영구히 1 증가시킨 후 적 핸드 빈공간에 이동.",on_status_end,적 핸드 빈공간 있음,,self,move_card,적 핸드 빈공간으로 이동,instant,medium,에카마엘 종족·상성 효과
+X08875,10,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,에카마엘 종족·상성 효과
+X08875,11,리쥬엘N → 이레드엘 : +1 / 0 / +2,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,에카마엘 종족·상성 효과
+X08877,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08877,3,카타엘 → 다키엘N : +1 / 0 / +1.,passive,상성카드=카타엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08877,4,다키엘N → 카타엘 : +1 / 0 / +2,passive,상성카드=다키엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08878,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08878,3,세피엘 → 파르미엘N : +1 / 0 / +1.,passive,상성카드=세피엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08878,4,파르미엘N → 세피엘 : +1 / 0 / +2,passive,상성카드=파르미엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08879,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08879,3,퀘드엘 → 아르시타엘N : +1 / 0 / +1.,passive,상성카드=퀘드엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08879,4,아르시타엘N → 퀘드엘 : +1 / 0 / +2,passive,상성카드=아르시타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08880,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08880,3,헤미엘 → 로도엘N : +1 / 0 / +1.,passive,상성카드=헤미엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08880,4,로도엘N → 헤미엘 : +1 / 0 / +2,passive,상성카드=로도엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08881,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08881,3,베르타엘 → 키타엘N : +1 / 0 / +1.,passive,상성카드=베르타엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08881,4,키타엘N → 베르타엘 : +1 / 0 / +2,passive,상성카드=키타엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08882,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08882,3,소엘 → 카룸누엘N : +1 / 0 / +1.,passive,상성카드=소엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08882,4,카룸누엘N → 소엘 : +1 / 0 / +2,passive,상성카드=카룸누엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08883,2,"에카마엘상태 : 에카마엘 지형 수에 따라 홀수일 때 AP+1, 짝수일 때 HP+1.",on_soul_cost,아군 필드 에카마엘 지형 수가 짝수,,self,modify_stats,HP+1,n_turns:1,medium,상성·상태·아이템 효과
+X08883,3,이레드엘 → 리쥬엘N : +1 / 0 / +1.,passive,상성카드=이레드엘,,self,modify_stats,"AP+1, DP+0, HP+1",while_on_field,medium,상성·상태·아이템 효과
+X08883,4,리쥬엘N → 이레드엘 : +1 / 0 / +2,passive,상성카드=리쥬엘N,,self,modify_stats,"AP+1, DP+0, HP+2",while_on_field,medium,상성·상태·아이템 효과
+X08887,2,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_coin,hp_coin=+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,3,"머슈룸매지션 → 머슈르멘트 : HC +1, AP/HP +1.",passive,상성카드=머슈룸매지션,,self,modify_stats,AP/HP+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,4,"머슈르멘트 → 머슈룸매지션 : HC -1, AP +1",passive,상성카드=머슈르멘트,,self,modify_coin,hp_coin=-1,while_on_field,medium,상성·상태·아이템 효과
+X08887,5,"머슈르멘트 → 머슈룸매지션 : HC -1, AP +1",passive,상성카드=머슈르멘트,,self,modify_stats,AP+1,while_on_field,medium,상성·상태·아이템 효과
+X08887,6,감소된 DP수치+1만큼 HP가 증가한다,on_attack,"AP 1 이상 공격, 자신의 DP가 0이 아님",,self,modify_stats,HP를 감소된 DP+1만큼 증가,this_attack,medium,상성·상태·아이템 효과
+X08888,2,"서먼애로우(공격기술) : 적군 1 파괴시, 아군 필드 다음 위치에 리빙애로우 1을 소환한다.",on_kill,,,next_ally_field_unit,create_card,리빙애로우 1 소환,instant,high,상성·상태·아이템 효과
+X08888,3,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,grant_skill,장거리공격,while_on_field,medium,상성·상태·아이템 효과
+X08891,2,자신이 산타복을 장착하고 있으면 아군필드 행동가능하고 아이템을 장착하지 않은 유닛 1에게 산타복을 장착한다.,on_kill,"자신이 산타복을 장착하고 있음, 아군 필드 행동가능하고 아이템 미장착 유닛 존재",,ally_field_unit_1,equip_card,산타복 장착,while_equipped,medium,상성·상태·아이템 효과
+X08891,3,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_stats,"AP+3, DP-1, HP+1",while_equipped,medium,상성·상태·아이템 효과
+X08892,2,해당 카드는 소환시 열매맺기 상태와 체인징컬러 상태가 영구부여되어 소환됩니다(상태는 소환 즉시 발동합니다.).,on_summon,,,self,apply_status,열매맺기 및 체인징컬러 상태,persistent,medium,상성·상태·아이템 효과
+X08892,3,체인징컬러 상태 : 소환시와 매턴 소울 코스트 시 아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 해당 유닛의 속성을 변경.,on_soul_cost,,,self,change_attribute,아군 백필드 지형이 가장 많이 생성하는 유소울 속성으로 변경,permanent,medium,상성·상태·아이템 효과
+X08892,4,열매맺기상태 : 매턴 소울 코스트시 자신의 킬 수에 따라 지정된 아이템을 장착. 아이템이 있을땐 교체 장착.,on_soul_cost,,,self,equip_card,킬 수에 따른 지정 아이템 장착 또는 교체,instant,medium,상성·상태·아이템 효과
+X08892,5,킬 수 0 : 체력의사과 ( 0 / 0 / +2 ) .,on_soul_cost,자신의 킬 수 0,,self,equip_card,체력의사과 장착,while_equipped,medium,상성·상태·아이템 효과
+X08892,6,킬 수 1~2 : 홍과 ( 흡혈공격 0 / =1 / +1 ) .,on_soul_cost,자신의 킬 수 1~2,,self,equip_card,홍과 장착,while_equipped,medium,상성·상태·아이템 효과
+X08892,7,킬 수 3 이상 : 황금사과 ( +2 / 0 / +4 ).,on_soul_cost,자신의 킬 수 3 이상,,self,equip_card,황금사과 장착,while_equipped,medium,상성·상태·아이템 효과
+X08901,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다(지형과 같은 기능).,turn_start,2차 강화 카드가 필드에 존재,,own_player,generate_soul,"무소울1, 유소울1 생성",while_on_field,medium,부가 능력·장비 규칙
+X08901,3,해당 유닛은 소환시 컨센트레이트 상태 1턴 부여 후 바로 해제되며 효과가 발동합니다.,on_summon,,,self,apply_status,컨센트레이트 상태,n_turns:1,medium,부가 능력·장비 규칙
+X08902,2,"공주의하사품 : 자신 파괴시, 아군 필드 최고레벨 유닛 1에게 ""용의인장"" 아이템을 장착시키고",on_destroy,,,ally_field_unit_1,equip_card,용의인장 장착,while_equipped,medium,부가 능력·장비 규칙
+X08902,3,"자신을 파괴한 상대 유닛의 등급이 [이벤트, 유니크] 등급이면 장착시키는 ""용의인장""의 ap/hp 수치를 영구히 1 증가시키고",on_destroy,자신을 파괴한 상대 등급이 이벤트 또는 유니크,,equipped_unit,modify_stats,용의인장 AP/HP+1,permanent,medium,부가 능력·장비 규칙
+X08902,4,"[시크릿, 에픽, 레전드] 등급이면 장착시키는 ""용의인장""의 ap/hp 수치를 영구히 2 증가시킨다.",on_destroy,자신을 파괴한 상대 등급이 시크릿·에픽·레전드,,equipped_unit,modify_stats,용의인장 AP/HP+2,permanent,medium,부가 능력·장비 규칙
+X08902,5,"용의인장 : ○, +1 / 0 / +1",on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+1",while_equipped,high,부가 능력·장비 규칙
+X08904,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08904,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08904,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08905,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08905,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08905,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08906,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08906,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08906,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08907,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08907,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08907,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08908,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08908,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08908,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08910,2,3차 강화 카드는 만능능력 유닛입니다.,passive,,,self,grant_skill,만능능력,while_on_field,high,부가 능력·장비 규칙
+X08910,3,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,부가 능력·장비 규칙
+X08910,4,3차 강화 카드는 자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,passive,자기 레벨 미만의 아이템 장착,,self,equip_rule,장착 소울 비용 없음,while_on_field,high,부가 능력·장비 규칙
+X08911,2,"응축 상태 : 상태 발동시, 자신의 유지비 1을 자신의 속성 유소울로 변경한다.",on_soul_cost,소환 다음 턴부터 발동,,self,convert_soul,유지비 1을 자신의 속성 유소울로 변경,instant,medium,부가 능력·장비 규칙
+X08911,3,"섀도우쉬프트(AP상승) : ○○ - 발동시, AP에 ▲ 기호를 부여하고 자신에게 기술봉쇄 공격기술을 추가로 부여한다.",activated,,,self,set_symbol,AP에 ▲ 기호 부여,permanent,medium,부가 능력·장비 규칙
+X08911,4,자신에게 기술봉쇄 공격기술을 추가로 부여한다.,activated,,,self,grant_skill,기술봉쇄 공격기술,permanent,high,부가 능력·장비 규칙
+X08911,5,섀도우쉬프트(힘의집중) : ○ - 자신에게 부여된 상태 중 응축 상태를 제외한 모든 상태를 제거하고,activated,,,self,remove_status,응축 상태 제외 모든 상태 제거,instant,medium,부가 능력·장비 규칙
+X08911,6,제거된 상태 수만큼 자신의 AP/HP를 증가시킨다.,activated,,,self,modify_stats,AP/HP를 제거 상태 수만큼 증가,instant,medium,부가 능력·장비 규칙
+X08856,5,할로윈 : 0 / -1 /+3,on_equip,,,equipped_unit,modify_stats,"AP+0, DP-1, HP+3",while_equipped,high,부가·상성 효과
+X08857,4,할로윈 : 0 / -1 /+3,on_equip,,,equipped_unit,modify_stats,"AP+0, DP-1, HP+3",while_equipped,high,부가·상성 효과
+X08861,6,☆ 상성카드 : 천상의검 → 천상의군주 : DP+1,passive,상성카드=천상의검,,self,modify_stats,DP+1,while_on_field,medium,부가·상성 효과
+X08867,5,바이칼츠N → 코론 : AP/HP+1.,passive,상성카드=바이칼츠N,,self,modify_stats,AP/HP+1,while_on_field,medium,부가·상성 효과
+X08867,6,"코론 → 바이칼츠N : DC+1, +10%",passive,상성카드=코론,,self,modify_coin,dp_coin=+1,while_on_field,medium,부가·상성 효과
+X08867,7,"코론 → 바이칼츠N : DC+1, +10%",passive,상성카드=코론,,self,modify_coin,+10%,while_on_field,medium,부가·상성 효과
+X08866,8,"울티밋매터 : ●● 기술봉쇄/파워트렌스, +1/0/+1 +5%.",on_equip,,,equipped_unit,grant_skill,기술봉쇄/파워트렌스,while_equipped,medium,부가·상성 효과
+X08866,9,"울티밋매터 : ●● 기술봉쇄/파워트렌스, +1/0/+1 +5%.",on_equip,,,equipped_unit,modify_stats,"AP+1, DP+0, HP+1, +5%",while_equipped,medium,부가·상성 효과
+X08866,10,"설계도 : ●●●, 0 / 0 / +1, +C1, +10%.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP+1, +10%",while_equipped,medium,부가·상성 효과
+X08866,11,"설계도 : ●●●, 0 / 0 / +1, +C1, +10%.",on_equip,,,equipped_unit,modify_coin,coin=+1,while_equipped,high,부가·상성 효과
+X08866,12,"병기창고 : 슬롯 유닛이 장착한 아이템을 파괴한 후, 파괴된 아이템의 레벨만큼 아군 필드 다음 위치에 금속 속성 리빙 소속 유닛 랜덤소환.",activated,,,slot_unit,destroy,슬롯 유닛이 장착한 아이템 파괴,instant,medium,부가·상성 효과
+X08866,13,파괴된 아이템의 레벨만큼 아군 필드 다음 위치에 금속 속성 리빙 소속 유닛 랜덤소환.,activated,,,next_ally_field_unit,create_card,파괴된 아이템 레벨만큼 금속 속성 리빙 소속 유닛 랜덤 소환,instant,medium,부가·상성 효과
+X08888,4,역상성 : 린N → 자크더애로우N : AP-2.,passive,상성카드=린N,,self,modify_stats,AP-2,while_on_field,medium,부가·상성 효과
+X08891,4,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_stats,"AP+3, DP-1, HP+1",while_equipped,medium,부가·상성 효과
+X08862,9,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08863,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08864,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08865,11,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08866,14,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08867,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08868,7,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08891,5,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08892,8,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08902,6,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08902,7,변경된 속성과 동일한 속성을 가진 적 핸드 카드 1을 파괴한다.,on_attack,AP 1 이상 공격 후 변경된 속성과 동일한 속성의 적 핸드 카드 존재,,enemy_hand_card_one,destroy,변경된 속성과 동일 속성인 적 핸드 카드 1 파괴,instant,medium,누락된 후속 효과 추가
+X08888,5,"리빙애로우 : ●●, 마법, 장거리공격, ▲3 / 0=1 / 2xC3.",on_summon,,,self,modify_stats,"AP ▲3, DP=1, HP 2xC3",while_on_field,medium,누락된 후속 효과 추가
+X08834,5,"증거자료 : ○, 0 / 0 / 0.",on_equip,,,equipped_unit,modify_stats,"AP+0, DP+0, HP+0",while_equipped,high,누락된 후속 효과 추가
+X08846,5,"차원의틈 : 자신 파괴시, 상대의 레벨이 자신의 레벨 +2 이하이면 상대를 적 핸드 빈공간에 원본 카드로 이동시킨다(적 핸드 빈공간 부족시 이동하지 않는다).",on_destroy,"상대 레벨이 자신의 레벨+2 이하, 적 핸드 빈공간이 있음",,enemy_field_unit_1,move_card,원본 카드로 적 핸드 빈공간 이동,instant,medium,누락된 후속 효과 추가
+X08859,4,마일리지상점이동,other,,,game,none,획득처 안내,,high,획득처 안내이므로 효과 없음
+X08861,7,"천상의검 : 천상의위엄, +1 / 0 / +1.",on_equip,,,equipped_unit,grant_skill,천상의위엄,while_equipped,medium,아이템 부여 기술
+X08891,6,"산타복 : +3 / -1 / +1, +10%",on_equip,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,산타복 코인률

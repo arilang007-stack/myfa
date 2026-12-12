@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07341,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07341,2,"할로우만타는 0+2CH/1+CF/H의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 0+2C4/1+C2/4의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,0+2CH/1+CF/H; 예시: 0+2C4/1+C2/4,instant,low,C의 정확한 계산 의미 미확정
+X07342,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07342,2,"캐스피드데몬은 ▼8-CF/1-FC2/H+CF의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 ▼8-C2/1-2C2/4+C2의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,▼8-CF/1-FC2/H+CF; 예시: ▼8-C2/1-2C2/4+C2,instant,low,C의 정확한 계산 의미 미확정; ▼ 기호는 원문대로 보존
+X07343,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07343,2,"딥블루켈프는 1+FC2/0+CF/H+CH의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 1+2C2/0+C2/4+C4의 코인을 가진 유닛으로 소환됩니다.",on_summon,,,self,other,1+FC2/0+CF/H+CH; 예시: 1+2C2/0+C2/4+C4,instant,low,C의 정확한 계산 의미 미확정
+X07344,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07344,2,"코알라는 F+CH/0/B의 코인과 수치이므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4, 백필드 카드수가 6이면 2+C4/0/6의 코인을 가지고 소환됩니다.",on_summon,,,self,other,F+CH/0/B; 예시: 2+C4/0/6,instant,low,C의 정확한 계산 의미 미확정
+X07345,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07345,2,"피더로스트는 2+HC2/1/3+CF의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+4C2/1/3+C2의 코인을 가진 유닛으로 소환됩니다.",passive,,,self,none,2+HC2/1/3+CF; 예시: 2+4C2/1/3+C2,,low,카드 기본 공방체·코인 수치 공식 설명이며 별도 발동 효과가 아님. 원문 수식 보존; C 표기의 세부 엔진 의미 미확정.
+X07346,1,용맹공격 : 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07346,2,금사자기사단 → 태양신의전령N : AP/DP/HP+1,passive,상성: 금사자기사단 → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07346,3,C+1,passive,상성: 금사자기사단 → 태양신의전령N,,other,other,C=+1,while_on_field,low,C의 의미 미확정; 독립 행으로 보존
+X07346,4,코인확률+10%,passive,상성: 금사자기사단 → 태양신의전령N,,other,modify_coin,coin_rate=+10%,while_on_field,medium,대상은 태양신의전령N
+X07347,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07347,2,"사막거머리는 3+CF/▼1/H+C2의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 3+C2/▼1/4+C2의 코인을 가진 유닛으로 소환됩니다.",passive,,,self,none,3+CF/▼1/H+C2; 예시: 3+C2/▼1/4+C2,,low,카드 기본 공방체·코인 수치 공식 설명이며 별도 발동 효과가 아님. 원문 수식 보존; C 표기의 세부 엔진 의미 미확정.
+X07348,1,"결계해제 / 적 1파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여.",on_kill,적 1 파괴; 결계해제상태 없음,,enemy_hand_unit_one,apply_status,status=결계해제,n_turns:3,high,
+X07348,2,"트윙클호스는 F+FC2/0/H+C1의 코인과 수치를 가지고 있으므로, 소환시 필드 카드수가 2이고 핸드 카드수가 4라면 2+2C2/0/4+C1의 코인을 가진 유닛으로 소환됩니다.",passive,,,self,none,F+FC2/0/H+C1; 예시: 2+2C2/0/4+C1,,low,카드 기본 공방체·코인 수치 공식 설명이며 별도 발동 효과가 아님. 원문 수식 보존; C 표기의 세부 엔진 의미 미확정.
+X07349,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP ≥ 1; 상대가 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07349,2,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다.,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07349,3,코인증여상태 : 유닛의 코인 수가 2개 증가된다.,on_status_start,status=코인증여,,self,modify_coin,coin=+2,n_turns:3,medium,
+X07349,4,경배의단검 장착시 HP+3,on_equip,item=경배의단검,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
+X07349,5,코인확률+10%,on_equip,item=경배의단검,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,
+X07350,1,"주문제압 / AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1.",on_attack,AP ≥ 1; 상대가 마법; 공격 후,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,
+X07350,2,코인증여상태,on_summon,,,self,apply_status,status=코인증여,n_turns:3,high,
+X07350,3,하급행운상태,on_summon,,,self,apply_status,status=하급행운,n_turns:3,high,
+X07350,4,코인증여상태 : 유닛의 코인 수가 2개 증가된다.,on_status_start,status=코인증여,,self,modify_coin,coin=+2,n_turns:3,medium,
+X07350,5,하급행운상태 : 코인 확률 20% 증가,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,n_turns:3,medium,
+X07351,1,"시체먹기 / 적 1파괴시, 자신 HP +2",on_kill,적 1 파괴,,self,modify_stats,hp=+2,instant,high,
+X07352,1,용맹공격 / 자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 증가가 아닌 추가 데미지
+X07353,1,방어무시 : 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07353,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성: 나기니매지션N → 데블코볼드N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07353,3,"나기니매지션N → 데블코볼드N : AP/DP/HP+1, AC+2",passive,상성: 나기니매지션N → 데블코볼드N,,other,other,AC=+2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07353,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성: 데블코볼드N → 나기니매지션N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07353,5,"데블코볼드N → 나기니매지션N : AP/DP/HP+1, AC+2",passive,상성: 데블코볼드N → 나기니매지션N,,other,other,AC=+2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07354,1,"화염공격 / AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,
+X07355,1,매료공격 / 공격시 상대에게 데미지를 주지 못한 경우에 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07355,2,나기니매지션N → 데블코볼드N : AP/DP/HP+1,passive,상성: 나기니매지션N → 데블코볼드N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07355,3,"나기니매지션N → 데블코볼드N : AP/DP/HP+1, AC+2",passive,상성: 나기니매지션N → 데블코볼드N,,other,other,AC=+2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07355,4,데블코볼드N → 나기니매지션N : AP/DP/HP+1,passive,상성: 데블코볼드N → 나기니매지션N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,high,
+X07355,5,"데블코볼드N → 나기니매지션N : AP/DP/HP+1, AC+2",passive,상성: 데블코볼드N → 나기니매지션N,,other,other,AC=+2,while_on_field,low,AC/DC/HC/C 의미 미확정; 독립 행으로 보존
+X07356,1,방어무시 / 상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,,this_attack,high,
+X07357,1,기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,상대 레벨 ≤ 자신 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,high,
+X07358,1,"약화공격 : AP1 이상으로 공격시 상대는 AP-1 , DP-1.",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,high,
+X07358,2,만드라로즈N → 풀블룸만드라N : AP/HP+1,passive,상성: 만드라로즈N → 풀블룸만드라N,,other,modify_stats,ap=+1;hp=+1,while_on_field,high,
+X07358,3,"만드라로즈N → 풀블룸만드라N : AP/HP+1, C+1",passive,상성: 만드라로즈N → 풀블룸만드라N,,other,other,C=+1,while_on_field,low,C의 의미 미확정; 독립 행으로 보존
+X07358,4,풀블룸만드라N → 만드라로즈N : AP+2,passive,상성: 풀블룸만드라N → 만드라로즈N,,other,modify_stats,ap=+2,while_on_field,high,
+X07358,5,"풀블룸만드라N → 만드라로즈N : AP+2, C+1",passive,상성: 풀블룸만드라N → 만드라로즈N,,other,other,C=+1,while_on_field,low,C의 의미 미확정; 독립 행으로 보존
+X07359,1,관통공격 / AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,high,
+X07360,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,

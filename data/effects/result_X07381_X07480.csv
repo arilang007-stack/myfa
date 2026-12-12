@@ -1,0 +1,292 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07381,1,"야수숙련 : AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07381,2,"드루이드헬퍼 → 하쉬롯트N : AP+1, HP+3.",passive,상성: 드루이드헬퍼 → 하쉬롯트N,,other,modify_stats,ap=+1;hp=+3,while_on_field,medium,
+X07382,1,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,
+X07383,1,"AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07384,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1.,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격; 자신의 AP 증가
+X07384,2,"의문의기사단N → 태양신의전령N : AP/DP/HP+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07384,3,"C+1,",passive,상성: 의문의기사단N → 태양신의전령N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
+X07384,4,"태양신의전령N → 의문의기사단N : AP+2,",passive,상성: 태양신의전령N → 의문의기사단N,,other,modify_stats,ap=+2,while_on_field,medium,
+X07384,5,C+1.,passive,상성: 태양신의전령N → 의문의기사단N,,other,other,C=+1,while_on_field,low,C 의미 미확정; 원문 독립 보존
+X07385,1,AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=(AP-1)*2,this_attack,medium,AP 1 감소 후 2배 AP로 공격
+X07386,1,AP1 이상으로 공격시 상대의 DP도 깎는다.,on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,DP 감소량은 원문에 수치 없음
+X07386,2,"수정유니콘 → 장학생안젤라 : AP+1, HP+2,",passive,상성: 수정유니콘 → 장학생안젤라,,other,modify_stats,ap=+1;hp=+2,while_on_field,medium,
+X07386,3,"AC+1,",passive,상성: 수정유니콘 → 장학생안젤라,,other,other,AC=+1,while_on_field,low,AC 의미 미확정
+X07386,4,"장학생안젤라 → 수정유니콘 : HP+3,",passive,상성: 장학생안젤라 → 수정유니콘,,other,modify_stats,hp=+3,while_on_field,medium,
+X07386,5,-10%.,passive,상성: 장학생안젤라 → 수정유니콘,,other,other,-10%,while_on_field,low,백분율 종류·대상 미확정
+X07387,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07387,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07387,10,기선제압 : 적군LV이 아군 이하일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,전투 중 받는 데미지 1 감소
+X07387,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07387,12,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07387,13,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07388,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07388,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07388,10,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,,opponent,add_bonus_damage,damage=+1,this_attack,high,사용자 확정: 용맹공격은 AP 자체 변경이 아닌 추가 데미지
+X07388,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07388,12,아군 핸드 1번슬롯 카드 소각 후 종류별 효과 적용.,on_status_start,status=제물상태,,ally_hand_card_one,discard_card,count=1;from=아군 핸드 1번 슬롯,instant,medium,종류별 효과 분기는 원문 후속 구절 참조
+X07388,13,상태 해제시 해당 유닛 소멸.,on_status_end,status=제물상태,,self,destroy,,instant,high,
+X07389,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07389,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07389,10,자신의 AP수치 반만큼(올림) 적 AP 감소,on_attack,,,opponent,modify_stats,"ap=-(자신 AP/2, 올림)",n_turns:1,medium,적 AP 감소량은 자기 AP 절반 올림
+X07389,11,후 AP 증가,on_attack,,,self,unknown,,this_attack,low,원문은 '후 AP 증가'로만 기재되어 증가량 미확정
+X07389,12,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07390,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07390,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07390,10,자신 DP=0,on_attack,AP ≥ 1,,self,set_stats,dp=0,this_attack,high,
+X07390,11,감소된 DP+1만큼 HP증가,on_attack,AP ≥ 1,,self,modify_stats,hp=+(감소된 DP+1),this_attack,medium,DP 감소량을 기준으로 HP 증가
+X07390,12,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07391,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07391,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07391,10,"적 1파괴시, 적 필드 행동가능 다음 유닛 AP/DP/HP -1",on_kill,적 1 파괴; 다음 적 유닛이 행동 가능,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,
+X07391,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07392,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07392,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07392,10,"AP 1이상 공격시, 자신과 적 AP 홀짝 같으면 적 AP=0",on_attack,AP ≥ 1; 자신과 적 AP의 홀짝이 같음,,opponent,set_stats,ap=0,n_turns:1,high,
+X07392,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07393,1,"지형:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=지형,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,2,"유닛:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,3,AP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=유닛,,self,modify_stats,ap=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,4,"아이템:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,5,DP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=아이템,,self,modify_stats,dp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,6,"마법:제물상태+2턴,",on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,apply_status,status=제물상태;duration_delta=+2,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,7,HP+1(영구),on_status_start,status=제물상태; 핸드 슬롯1 종류=마법,,self,modify_stats,hp=+1,permanent,medium,제물상태의 핸드 카드 종류별 영구 능력치 증가
+X07393,8,인첸트:제물상태+3턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=인첸트,,self,apply_status,status=제물상태;duration_delta=+3,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,9,빈공간:제물상태-1턴,on_status_start,status=제물상태; 핸드 슬롯1 종류=빈공간,,self,apply_status,status=제물상태;duration_delta=-1,instant,medium,현재 제물상태의 유지 턴 수 조정
+X07393,10,"AP1이상 공격시, 상대 유닛 DP1이상이면, AP+2/HP+1.",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,공격 중 자기 능력치 변화
+X07393,11,필드 소환시 제물상태 3턴 보유,on_summon,,,self,apply_status,status=제물상태,n_turns:3,high,
+X07394,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,DP에 막히면 효과 무효
+X07394,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07395,1,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07395,2,공방체 수치나 코인에 F기호 있는 경우 : 필드 카드수에 따라 해당 수치 결정.,passive,,,self,other,F기호 수치=필드 카드 수 기반,while_on_field,low,기본 카드 수치 공식 설명; F의 정확한 계산 방식 미확정
+X07396,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,AP ≥ 1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07396,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07396,3,공방체 수치나 코인에 T기호가 있는 경우 : 소환된 턴의 일의 자리에 따라 해당 수치가 결정.,passive,,,self,other,T기호 수치=소환 턴 일의 자리 기반,while_on_field,low,기본 카드 수치 공식 설명; T의 정확한 계산 방식 미확정
+X07397,1,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,Lv2 이하의 적 파괴,,opponent,other,HP 흡수,instant,low,흡수되는 HP의 수신 대상·산식이 불명확
+X07397,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07398,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
+X07398,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,원문 말미 마침표 2개
+X07399,1,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성.",on_defend,,,own_player,generate_soul,다음 아군 턴 모든 속성 유소울 +1,instant,medium,다음 턴 생성 효과
+X07399,2,자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다.,on_discard,듀얼 유닛 또는 듀얼 아이템,,own_player,generate_soul,각 속성 유소울 +1,instant,medium,
+X07400,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,,opponent,add_bonus_damage,damage=+1,this_attack,high,
+X07400,2,라냐는 소환시 불안정상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=불안정상태,persistent,high,
+X07400,3,불안정상태 : 유닛의 AP/HP가 1~7까지 무작위로 변경된다.,on_status_start,status=불안정상태,,self,set_stats,ap=1~7;hp=1~7,persistent,medium,AP/HP 무작위 수치; 각 수치 독립 추첨 여부 미확정
+X07401,1,"저주공격 : AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07401,2,"하피N → 오버로드렌더N : AP/HP+1,",passive,상성: 하피N → 오버로드렌더N,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07401,3,"C+1,",passive,상성: 하피N → 오버로드렌더N,,other,other,C=+1,while_on_field,low,C 의미·대상 미확정; 별도 보존
+X07401,4,"오버로드렌더N → 하피N : AP/HP+1,",passive,상성: 오버로드렌더N → 하피N,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07401,5,", DC-2.",passive,상성: 오버로드렌더N → 하피N,,other,other,DC=-2,while_on_field,low,DC 의미·대상 미확정; 별도 보존
+X07402,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가.,on_destroy,자신 파괴,,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,다음 위치 유닛
+X07402,2,"엘프파이터N → 트롤치프N : AP+3, HP+2,",passive,상성: 엘프파이터N → 트롤치프N,,other,modify_stats,ap=+3;hp=+2,while_on_field,medium,
+X07402,3,"C+1,",passive,상성: 엘프파이터N → 트롤치프N,,other,other,C=+1,while_on_field,low,C 의미·대상 미확정; 별도 보존
+X07402,4,"트롤치프N → 엘프파이터N : AP+3, HP+2,",passive,상성: 트롤치프N → 엘프파이터N,,other,modify_stats,ap=+3;hp=+2,while_on_field,medium,
+X07402,5,", C+1.",passive,상성: 트롤치프N → 엘프파이터N,,other,other,C=+1,while_on_field,low,C 의미·대상 미확정; 별도 보존
+X07403,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격; 원문 표기 그대로
+X07403,2,칼큐렛은 소환시 광폭화상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=광폭화상태,persistent,high,
+X07403,3,상태가 부여된 유닛은 자신의 kill+2로 AP와 HP가 증가,on_status_start,status=광폭화상태,,self,modify_stats,ap=+(kill+2);hp=+(kill+2),persistent,medium,상태 산식
+X07404,1,자신 파괴시 적군 필드 다음 유닛 AP/DP/HP -1,on_destroy,자신 파괴,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,다음 위치 유닛
+X07404,2,"적 1 파괴시, 자신 레벨 이상 적 필드 유닛 전체 ""고스트""로 교체.",on_kill,적 1 파괴; 자신 레벨 이상,,all_enemies,transform_card,card=고스트,instant,medium,영혼추출
+X07404,3,케이는 소환시 트랜지션 상태 무한턴 부여 소환,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07404,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07404,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07404,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07404,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07404,8,핸드카드 0 or 6장 : 영혼추출,passive,status=트랜지션; 핸드 카드수 0 or 6장,,self,grant_skill,skill=영혼추출;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07405,1,방어시 적군 유닛의 공격을 받으면 HP가 깎인 수치만큼 AP 상승.,on_defend,적군 유닛 공격으로 HP 감소,,self,modify_stats,ap=+(감소한 HP),this_attack,medium,격노; 전투 후 원복
+X07405,2,"적 1 파괴시, 자신 레벨 이상 적 필드 유닛 1에 속박상태 1턴 부여.",on_kill,적 1 파괴; 자신 레벨 이상,,enemy_field_unit_1,apply_status,status=속박상태,n_turns:1,medium,조건 충족 유닛 중 앞쪽 우선
+X07405,3,밀레디 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07405,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07405,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07405,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07405,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07405,8,핸드카드 0장 or 6장 : 퍼펫티어,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=퍼펫티어;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07406,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압
+X07406,2,"적 1 파괴시, 자신 레벨 이하 적 핸드 마법,인첸트 카드 전체 소각.",on_kill,적 1 파괴; 자신 레벨 이하,,enemy_player,discard_card,count=all;zone=hand;type=마법/인첸트,instant,medium,
+X07406,3,레이나클론 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07406,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07406,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07406,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07406,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07406,8,핸드카드 0장 or 6장 : 스펠클리닝,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=스펠클리닝;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07407,1,자신 파괴시 아군 필드 다음 유닛 공방체+1,on_destroy,자신 파괴,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,다음 위치 유닛
+X07407,2,"적 1 파괴시, 자신 레벨 이하 아군 필드 유닛 전체를 ""포그자이언트""로 교체.",on_kill,적 1 파괴; 자신 레벨 이하,,all_allies,transform_card,card=포그자이언트,instant,medium,
+X07407,3,데메테르 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07407,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07407,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07407,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07407,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07407,8,핸드카드 0장 or 6장 : 미스틱포레스,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=미스틱포레스;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07408,1,자신 파괴시 아군필드 다음 유닛 코인1증가.,on_destroy,자신 파괴,,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,다음 위치 유닛
+X07408,2,"적1 파괴시, 자신레벨 이하 아군소각장 금속아이템1을 자신 제외 아군필드 유닛전체 장착.",on_kill,적 1 파괴; 자신 레벨 이하,,all_allies,equip_card,source=아군 소각장;type=금속 아이템;count=1;exclude=self,instant,medium,
+X07408,3,오메가 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07408,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07408,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07408,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07408,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07408,8,핸드카드 0장 or 6장 : 웨폰콜링,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=웨폰콜링;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07409,1,자신 파괴시 아군 필드 다음 유닛 코인 1증가.,on_destroy,자신 파괴,,next_ally_field_unit,modify_coin,coin=+1,n_turns:1,high,다음 위치 유닛
+X07409,2,"적 1 파괴시, 아군 필드 맨 뒤에 스핑크스 유닛1을 행동가능으로 소환.",on_kill,적 1 파괴,,last_ally_field_unit,create_card,card=스핑크스;count=1;state=행동가능,instant,medium,맨 뒤 소환; 행동 가능
+X07409,3,마타하리 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07409,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07409,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07409,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07409,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07409,8,핸드카드 0장 or 6장 : 수호의거병,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=수호의거병;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07410,1,자신 파괴시 아군 필드 다음 유닛 공방체+1,on_destroy,자신 파괴,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,다음 위치 유닛
+X07410,2,"적 1 파괴시, 자신 레벨 이상인 적 핸드, 필드 유닛 전체 추락상태 2턴간 부여.",on_kill,적 1 파괴; 자신 레벨 이상,,enemy_player,apply_status,status=추락상태;scope=핸드·필드 유닛,n_turns:2,medium,
+X07410,3,글룸 유닛은 소환시 트랜지션 상태를 무한턴 부여하여 소환됩니다.,on_summon,,,self,apply_status,status=트랜지션,persistent,high,
+X07410,4,트랜지션 상태 : 아군 핸드 카드수에 따라 지정된 공격기술로 변경,passive,status=트랜지션,,self,replace_skill,skill=핸드 카드 수별 공격기술;방어기술 유지,persistent,medium,핸드 카드 수에 따른 공격기술 변경 규칙
+X07410,5,핸드카드 1~2장 : 기술간파,passive,status=트랜지션; 핸드 카드수 1~2장,,self,grant_skill,skill=기술간파;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07410,6,핸드카드 3~4장 : 흡혈공격,passive,status=트랜지션; 핸드 카드수 3~4장,,self,grant_skill,skill=흡혈공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07410,7,핸드카드 5장 : 석화공격,passive,status=트랜지션; 핸드 카드수 5장,,self,grant_skill,skill=석화공격;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07410,8,핸드카드 0장 or 6장 : 윙브레이크,passive,status=트랜지션; 핸드 카드수 0장 or 6장,,self,grant_skill,skill=윙브레이크;type=attack,persistent,medium,트랜지션 상태의 핸드 수별 공격기술
+X07411,1,엘은 소환시 랜덤코인상태가 무한턴 부여되어 소환됩니다.,on_summon,,,self,apply_status,status=랜덤코인상태,persistent,high,
+X07411,2,소울 코스트시 자신의 코인 갯수가 1 ~ 5로 무작위 부여.,on_soul_cost,,,self,modify_coin,coin=random(1..5),n_turns:1,medium,
+X07412,1,AP1 이상으로 공격시 자신의 AP와 HP를 바꾼다.,on_attack,AP ≥ 1,,self,swap_stats,ap<->hp,this_attack,high,
+X07413,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 해당상태를 영구히 제거",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,,opponent,remove_status,status=해당 상태,permanent,high,
+X07413,2,"블랙잭 → 갬블러A : HC-1,",passive,상성: 블랙잭 → 갬블러A,,other,other,HC=-1,while_on_field,low,HC 의미·대상 미확정; 별도 보존
+X07413,3,", AP/HP +1.",passive,상성: 블랙잭 → 갬블러A,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07413,4,"갬블러A → 블랙잭 : HC-1,",passive,상성: 갬블러A → 블랙잭,,other,other,HC=-1,while_on_field,low,HC 의미·대상 미확정; 별도 보존
+X07413,5,", AP +1",passive,상성: 갬블러A → 블랙잭,,other,modify_stats,ap=+1,while_on_field,medium,
+X07414,1,"AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다.",on_attack,AP ≥ 1; 공격 당한 유닛이 마법,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07415,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≤ 자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,공포공격; 원문 표기 그대로
+X07416,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,기선제압
+X07416,2,"타이푼비스트 → 바다의주인S : HC +1,",passive,상성: 타이푼비스트 → 바다의주인S,,other,other,HC=+1,while_on_field,low,HC 의미·대상 미확정; 별도 보존
+X07416,3,", AP/HP +1.",passive,상성: 타이푼비스트 → 바다의주인S,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07416,4,"바다의주인S → 타이푼비스트 : HC +1,",passive,상성: 바다의주인S → 타이푼비스트,,other,other,HC=+1,while_on_field,low,HC 의미·대상 미확정; 별도 보존
+X07416,5,", AP +1",passive,상성: 바다의주인S → 타이푼비스트,,other,modify_stats,ap=+1,while_on_field,medium,
+X07417,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07417,2,"포레스트노움 → 하쉬롯트N : HP+3,",passive,상성: 포레스트노움 → 하쉬롯트N,,other,modify_stats,hp=+3,while_on_field,medium,
+X07417,3,", AC+2,",passive,상성: 포레스트노움 → 하쉬롯트N,,other,other,AC=+2,while_on_field,low,AC 의미·대상 미확정; 별도 보존
+X07417,4,"하쉬롯트N → 포레스트노움 : AP/DP/HP+1,",passive,상성: 하쉬롯트N → 포레스트노움,,other,modify_stats,ap=+1;dp=+1;hp=+1,while_on_field,medium,
+X07417,5,", 코인확률+10%.",passive,상성: 하쉬롯트N → 포레스트노움,,other,modify_coin,coin_rate=+10%,while_on_field,medium,코인 획득 확률 증가로 기록
+X07418,1,공격시 자신의 HP+1.,on_attack,,,self,modify_stats,hp=+1,this_attack,high,
+X07419,1,"AP 1이상으로 공격시, 아군 필드 다음 유닛 AP +1.",on_attack,AP ≥ 1,,next_ally_field_unit,modify_stats,ap=+1,n_turns:1,medium,다음 위치 유닛
+X07420,1,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0 HP=1.",on_attack,AP ≥ 1; 적 유닛이 상태보유 유닛,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,
+X07420,2,"방어시, 자신을 제외한 자신과 동일한 소속의 필드 유닛 수 만큼 받는 데미지 감소.",on_defend,,,self,reduce_damage_taken,damage=-(동일 소속 아군 필드 유닛 수; 자신 제외),this_attack,medium,
+X07421,1,"야수숙련 / AP1 이상 공격시, 공격 당한 유닛이 야수면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 야수,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07422,1,"환상봉인 : AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 대상 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07423,1,"환상봉인 : AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 대상 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07424,1,"마법숙련 / AP1 이상 공격시, 공격 당한 유닛이 마법이면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 마법,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07425,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,other,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토,instant,medium,파괴된 유닛 속성별 교체 카드 매핑; 아군/적군 핸드 중 선택 기준 미확정
+X07426,1,"자신 파괴시, 아이템이 아닌 아군적군 핸드카드 1을 파괴된 유닛의 속성에 따라 지정된 아이템으로 교체.",on_destroy,자신 파괴; 아이템 아닌 핸드카드 1,,other,transform_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=마안석,instant,medium,파괴된 유닛 속성별 교체 카드 매핑; 아군/적군 핸드 중 선택 기준 미확정
+X07427,1,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음; 다음 턴부터,,own_player,generate_soul,무소울=+1;유소울=+1(속성 미확정),while_on_field,medium,지형과 같은 기능; 유소울 속성은 원문에 미기재
+X07427,2,"적 1 파괴시, 파괴된 적 유닛의 속성에 따라 지정된 아이템 1을 아이템을 장착하지 않은 아군핸드 유닛 1에게 장착.",on_kill,적 1 파괴,,ally_hand_unit_one,equip_card,암=속임수의반지;불=트리플스피어;물=지혜의투구;숲=플로라의반지;금=유리가면;대지=대지의건틀렛;빛=영광의망토;무=보물지도,instant,medium,속성별 아이템 매핑; 아이템 미장착 아군 핸드 유닛 1
+X07428,1,"멀티어택 / AP1이상으로 공격시, 적 다음 유닛 HP-1.",on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07429,1,방패파괴 / AP1 이상으로 공격시 상대의 DP=0,on_attack,AP≥1,,opponent,set_stats,dp=0,n_turns:1,high,
+X07430,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07431,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07432,1,장거리공격 / AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,
+X07433,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07434,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07435,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07436,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07437,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07438,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07439,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07440,1,무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체,on_attack,AP≥1,,ally_hand_all,convert_soul,from=무소울;to=자신의 속성 유소울;count=1,permanent,medium,아군 핸드 유닛 전체에 적용
+X07441,1,상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,medium,공격력 산식
+X07441,2,HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,DP를 무시하고 HP 직접 공격
+X07442,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07443,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
+X07444,1,자신 파괴시 적 남은 소울만큼의 유지턴을 지니는 열사상태를 적 핸드유닛 전체에게 부여,on_destroy,자신 파괴,,enemy_player,apply_status,status=열사상태;duration=적 남은 소울 수,persistent,medium,적 핸드 유닛 전체 대상; 플레이어 핸드 영역으로 지정
+X07445,1,"AP 1이상 공격시, 아군 핸드 유닛 전체는 무소울 한개를 자신의 속성에 따른 유소울 1개로 영구히 교체",on_attack,AP≥1,,ally_hand_all,modify_stats,무소울 1→해당 속성 유소울 1,permanent,medium,
+X07446,1,"공격시 자신의 HP=1,",on_attack,,,self,set_stats,hp=1,this_attack,high,감소 HP를 AP에 더하는 추가 피해
+X07446,2,감소한 HP가 AP에 더해진다(추가데미지).,on_attack,,,opponent,add_bonus_damage,damage=감소한 HP,this_attack,medium,HP 감소량만큼 추가 데미지
+X07447,1,해적선장 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내 문구만 존재; 전투 효과 없음
+X07448,1,"AP=0,",on_attack,AP≥1,,opponent,set_stats,ap=0,n_turns:1,high,
+X07448,2,DP+1.,on_attack,AP≥1,,opponent,modify_stats,dp=+1,n_turns:1,high,
+X07449,1,"AP1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,AP≥1; 대상 야수,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07450,1,"AP1 이상으로 공격시 상대가 장비면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1; 대상 장비,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07451,1,수호천사 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내 문구만 존재; 전투 효과 없음
+X07452,1,"저주공격 / AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP≥1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07453,1,AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP≥1,,self,set_attack_power,attack_power=(AP-1)*2,this_attack,medium,순차 산식
+X07454,1,상대의 DP를 자신의 AP에 더해,on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 DP,this_attack,medium,공격력 산식
+X07454,2,HP를 직접 공격한다.,on_attack,AP≥1,,opponent,ignore_dp,,this_attack,high,DP를 무시하고 HP 직접 공격
+X07455,1,상대의 DP를 무시하고 HP를 직접공격한다.,on_attack,,,opponent,ignore_dp,ignore_dp=true; HP 직접 공격,this_attack,high,
+X07456,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP≥2,,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,
+X07457,1,"AP=0,",on_attack,AP≥1,,opponent,set_stats,ap=0,n_turns:1,high,
+X07457,2,DP+1.,on_attack,AP≥1,,opponent,modify_stats,dp=+1,n_turns:1,high,
+X07458,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP≥1; 상대 AP≥5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,공격 후 적용
+X07459,1,AP1 이상으로 공격시 상대에게 데미지를 주면 반격받지 않는다.,on_attack,AP≥1; 상대에게 데미지를 줌,,opponent,no_counterattack,,this_attack,high,
+X07460,1,"적 유닛1 파괴시, 파괴한 적 유닛의 레벨에 따라 고대시리즈 아이템 장착.",on_kill,적 유닛 1 파괴,,self,equip_card,레벨별 고대시리즈 아이템,instant,medium,
+X07461,1,"자신 파괴시, 아군 남은 무소울 만큼의 유지턴을 지니는 하급 행운상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 행운상태;duration=아군 남은 무소울 수,persistent,medium,동적 지속기간
+X07462,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 강화상태를 아군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_allies,apply_status,status=하급 강화상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간
+X07463,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 하급 저주상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=하급 저주상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,동적 지속기간
+X07464,1,"자신 파괴시, 아군 전투턴 남은 무소울 만큼의 유지턴을 지니는 질식상태를 적군 필드 유닛 전체 부여.",on_destroy,자신 파괴,,all_enemies,apply_status,status=질식상태;duration=아군 전투턴 남은 무소울 수,persistent,medium,5소울 이상은 지연 적용 예외
+X07465,1,"자신 파괴시, 아군 핸드 슬롯1의 카드는 속성에 맞는 디스펠 카드로 변경.",on_destroy,자신 파괴,,ally_hand_card_one,transform_card,암흑=매직블랙홀;불=파이어플래쉬;물=스펠카운터;숲=이그조스트리;금속=성직자암살;대지=회오리장막;빛=천계의심판,instant,medium,아군 핸드 슬롯1 카드 속성별 디스펠 카드 매핑
+X07466,1,"AP1 이상 공격시, 아군 필드의 상태보유 유닛의 수 만큼 AP/HP 증가.",on_attack,AP≥1,,self,modify_stats,ap=+(상태 보유 아군 유닛 수);hp=+(상태 보유 아군 유닛 수),this_attack,medium,공격 후 증가
+X07466,2,"방어시, 적 필드의 상태보유 유닛의 수 만큼 받는 전투 데미지 감소.",on_damaged,방어시,,self,reduce_damage_taken,damage=-(상태 보유 적 유닛 수),this_attack,medium,
+X07467,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP≥1,,self,set_attack_power,attack_power=AP+상대 무소울 수,this_attack,medium,
+X07468,1,자신의 백필드 지형이 생성하는 유소울 중 가장 많은 속성의 스페셜 카드로 변경,on_status_start,status=아리아,,self,transform_card,암흑=은룡;불=카룸무(Solo);물=해룡;숲=크루네;금속=한량장군;대지=오델론;빛=엘리온(Solo),instant,medium,아리아 상태의 속성별 스페셜 카드 매핑; 동률이면 변경 없음
+X07469,1,"환상봉인 / AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,AP≥1; 적 상태 보유,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07470,1,"공격시 자신의 HP=1,",on_attack,,,self,set_stats,hp=1,this_attack,high,감소 HP만큼 AP 추가 데미지
+X07470,2,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,,,opponent,add_bonus_damage,damage=감소한 HP,this_attack,medium,HP 감소량만큼 추가 데미지
+X07471,1,"주문봉쇄 / AP1 이상으로 공격시 상대가 마법이면 상대는 AP,DP=0 이 된다.",on_attack,AP≥1; 상대 마법,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07472,1,방랑시인 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 안내만 존재
+X07473,1,기선제압 / 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적 레벨≤아군 레벨,,self,reduce_damage_taken,damage=-1,this_attack,medium,
+X07474,1,돌진공격 / 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,set_attack_power,attack_power=AP+DP,this_attack,medium,
+X07475,1,"장비숙련 / AP1 이상 공격시, 공격 당한 유닛이 장비면 +2추가 데미지를 준다.",on_attack,AP≥1; 대상 장비,,opponent,add_bonus_damage,damage=+2,this_attack,high,
+X07476,1,멀티어택 : AP 1 이상으로 공격시 적 다음 유닛 HP-1.,on_attack,AP≥1,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,
+X07477,1,"여름의마왕 → 해변의마왕 HC-1,",passive,상성: 여름의마왕 → 해변의마왕,,other,other,HC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07477,2,", AP/HP+1,",passive,상성: 여름의마왕 → 해변의마왕,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07477,3,"해변의마왕 → 여름의마왕 HC-1,",passive,상성: 해변의마왕 → 여름의마왕,,other,other,HC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07477,4,", AP/HP+1.",passive,상성: 해변의마왕 → 여름의마왕,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07477,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음
+X07478,1,"여름의메이 → 해변의메이 DC-1,",passive,상성: 여름의메이 → 해변의메이,,other,other,DC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07478,2,", AP/HP+1,",passive,상성: 여름의메이 → 해변의메이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07478,3,"해변의메이 → 여름의메이 DC-1,",passive,상성: 해변의메이 → 여름의메이,,other,other,DC=-1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07478,4,", AP/HP+1.",passive,상성: 해변의메이 → 여름의메이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07478,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음
+X07479,1,"여름의기사 → 해변의기사 HC+2,",passive,상성: 여름의기사 → 해변의기사,,other,other,HC=+2,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07479,2,", HP+1,",passive,상성: 여름의기사 → 해변의기사,,other,modify_stats,hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07479,3,"해변의기사 → 여름의기사 AC+1,",passive,상성: 해변의기사 → 여름의기사,,other,other,AC=+1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07479,4,", AP/HP+1.",passive,상성: 해변의기사 → 여름의기사,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07479,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음
+X07480,1,"여름의유이 → 해변의유이 HC+2,",passive,상성: 여름의유이 → 해변의유이,,other,other,HC=+2,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07480,2,", HP+1,",passive,상성: 여름의유이 → 해변의유이,,other,modify_stats,hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07480,3,"해변의유이 → 여름의유이 HC+1,",passive,상성: 해변의유이 → 여름의유이,,other,other,HC=+1,while_on_field,low,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07480,4,", AP/HP+1.",passive,상성: 해변의유이 → 여름의유이,,other,modify_stats,ap=+1;hp=+1,while_on_field,medium,상성효과; HC/DC/AC 의미 미확정 시 원문 보존
+X07480,5,"자신 파괴시, 적 핸드 마법 또는 인첸트 카드 1의 소환 유소울이 2증가한다.",on_destroy,자신 파괴; 적 핸드 마법/인첸트 1장,,enemy_hand_card_one,other,summon_soul_cost=+2,n_turns:1,low,적 핸드의 마법 또는 인첸트 카드 1장; 소환 유소울 비용 변경 전용 operation 없음

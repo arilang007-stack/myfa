@@ -1,0 +1,36 @@
+"effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note"
+X03840,1,"자신 HP로 다음 유닛의 HP / 를 증가시키고,",activated,각 유닛의 HP를 다음 유닛에게 이전/가산하는 연쇄 효과,,next_ally_field_unit,modify_stats,hp=+(앞 유닛의 현재 HP),persistent,low,'자신 HP'가 각 유닛별 이전값인지 전체 기준인지 원문만으로 확정 불가
+X03840,2,맨 앞 유닛 / 은 맨 뒤 유닛만큼 상승.,activated,아군 필드 맨 앞 유닛의 HP 증가량=아군 필드 맨 뒤 유닛 HP,,ally_field_unit_1,modify_stats,hp=+(맨 뒤 유닛 HP),persistent,medium,
+X03841,1,아군 장비 1의 HP와 적군 / 각각 비교 후 HP차이만큼 / AP 감소시키고,activated,감소량=아군 장비 유닛 1 HP와 각 적군 유닛 HP의 차이,,all_enemies,modify_stats,ap=-(HP 차이),persistent,low,HP 차이에 절댓값을 적용하는지 원문에 명시되지 않음
+X03841,2,* 부여,activated,앞 단계의 AP 감소 대상,,all_enemies,set_symbol,ap=*,persistent,medium,별표 기호를 AP에 부여하는 것으로 해석
+X03842,1,"적군 1, 2에게 하급중독 / 상태,",activated,적군 필드 유닛 1·2,,other,apply_status,status=하급중독;ap=-1;dp=-1;hp=-1,n_turns:3,high,부가설명 수치 반영;양 대상에 동일 적용
+X03842,2,"중급저주상태,",activated,적군 필드 유닛 1·2,,other,apply_status,status=중급저주;coin_probability=-30%,n_turns:3,high,부가설명 수치 반영;양 대상에 동일 적용
+X03842,3,업화 / 상태를 3턴간 부여한다.,activated,적군 필드 유닛 1·2,,other,apply_status,status=업화;hp_damage=킬수×2,n_turns:3,high,부가설명: 자신의 킬수×2로 HP 감소;양 대상에 동일 적용
+X03843,1,아군 필드 빛속성 유닛을 / 맨 뒤부터 핸드 빈공간으 / 로 이동시킨 후,activated,아군 필드 빛속성 유닛 전체;맨 뒤 유닛부터,,all_allies,move_card,destination=아군 핸드 빈 공간;order=필드 맨 뒤부터,instant,high,
+X03843,2,이동유닛 / 수 만큼의 적 필드 카드 / 를 적 덱으로 이동.,activated,이동한 아군 유닛 수만큼,,other,move_card,count=이동한 아군 빛속성 유닛 수;from=적군 필드;destination=적군 덱,instant,high,부가설명: 적 필드 카드가 없으면 발동 안함;이동 아군 유닛이 없으면 적 카드 이동 안함
+X03844,1,아군 백필드 만월의밤 파괴 / 후,activated,아군 백필드 지형 중 이름=만월의밤,,ally_backfield_terrain,destroy,,instant,high,
+X03844,2,적 필드 야수 제외 전체 AP=0,activated,적군 필드 야수 능력 제외 유닛 전체,,all_enemies,set_stats,ap=0,persistent,high,
+X03844,3,웨어울프 교체.,activated,앞 단계와 같은 적군 필드 비야수 유닛 전체,,all_enemies,transform_card,card=웨어울프,persistent,medium,웨어울프의 카드 수치/기술은 부가설명 참조;변환 대상은 야수 제외
+X03844,4,"아군 필드 라오, 라오스크 존 / 재시 적 웨어울프수-1만큼 / 아군 소각장 삭제 후",activated,아군 필드에 라오와 라오스크가 모두 존재;삭제 수=적군 웨어울프 수-1,,ally_discard_pile,discard_card,count=적군 웨어울프 수-1;from=아군 소각장,instant,medium,소각장 삭제 카드의 종류/선택 순서는 원문에 없음
+X03844,5,적 전 / 체 각각 방체단계별데미지.,activated,아군 필드 라오와 라오스크가 모두 존재;대상=적군 필드 전체,,all_enemies,deal_damage,damage=unknown;order=DP→HP,instant,low,데미지 수치가 원문에 명시되지 않아 보류
+X03845,1,적군 이름수가 네 글자인 / 유닛 1을 파괴한다.,activated,적군 필드 유닛 중 이름 글자 수=4;앞쪽 우선,,enemy_field_unit_1,destroy,,instant,high,
+X03845,2,"파괴 / 시켰을 경우 아군 다음 위 / 치에 ""하프데드바디"" 소환",activated,앞 단계 파괴 성공,,own_player,create_card,card=하프데드바디;destination=아군 필드 다음 위치,instant,high,다음 위치 소환
+X03846,1,아군 1에 데스상태 2턴 부 / 여.,activated,아군 필드 유닛 1,,ally_field_unit_1,apply_status,status=데스,n_turns:2,high,
+X03846,2,공/방/체는 4/4/4가 된 / 다.,activated,아군 필드 유닛 1,,ally_field_unit_1,set_stats,ap=4;dp=4;hp=4,persistent,high,
+X03847,1,아군 백필드 지형을 2개까 / 지 파괴한 후,activated,아군 백필드 지형 최대 2장;앞쪽부터,,ally_backfield_terrain,destroy,count=up to 2,instant,medium,대상 지형 선택 순서는 공통 앞쪽 우선 적용
+X03847,2,파괴한 지형 / 의 이름수 합 +2만큼 적 필 / 드 유닛 1부터 방체 단계별 / 데미지를 준다.,activated,피해량=파괴한 아군 지형 이름 글자 수 합+2;적군 1부터,,all_enemies,deal_damage,damage=파괴한 지형 이름수 합+2;order=DP→HP;start=적군 1,instant,medium,파괴한 지형이 0장일 때 피해량 2로 보는지 원문만으로 확정 불가
+X03848,1,"적군 1,2 유닛 AP와 HP의 / 차이가 1이하인 유닛은 / AP=0이 되고",activated,적군 필드 유닛 1·2;abs(AP-HP)≤1,,other,set_stats,ap=0,persistent,medium,공격력과 체력 차이는 절댓값으로 해석
+X03848,2,차이가 2이 / 상인 유닛은 AP/2가 된다.,activated,적군 필드 유닛 1·2;abs(AP-HP)≥2,,other,set_stats,ap=floor(현재 AP/2),persistent,medium,공격력과 체력 차이는 절댓값으로 해석;AP/2의 소수 처리 원문 미기재
+X03849,1,자폭공격기술 부여.,activated,적군 필드 일반공격 기술 보유 유닛 전체,,all_enemies,grant_skill,skill=자폭공격,persistent,high,
+X03850,1,적 필드 맨 뒤 유닛1을 / 파괴한다.,activated,아군 필드 유닛 수≥2,,last_enemy_field_unit,destroy,,instant,high,
+X03851,1,변이 상태를 부여한다 / (아이템 유지),activated,아군 필드 장비/마법 능력 유닛 1,,ally_field_unit_1,apply_status,status=변이;item=유지,n_turns:1,medium,"상태 기간이 별도 수치로 명시되지 않아 사용자 기본 규칙 1턴 적용;상태 설명에 따라 턴마다 다른 유닛 카드로 변이, 종료 후 마지막 변이 유지"
+X03852,1,유닛 전체 HP 데미지.,activated,피해량=아군·적군 필드 유닛 수 합,,other,deal_damage,hp_damage=아군·적군 필드 유닛 수 합;target=양 진영 핸드 유닛 전체,instant,medium,아군·적군 핸드 유닛 전체 대상
+X03853,1,"7,8 lv 모두 파괴.",activated,양 진영 필드 유닛 중 레벨 7 또는 8,,other,destroy,"condition=level in {7,8}",instant,high,
+X03854,1,"아군 맨 뒤에 ""함정"" 생성.",activated,생성 수=적군 필드 야수 능력 유닛 수,,own_player,create_card,card=함정;count=적군 야수 유닛 수;destination=아군 필드 맨 뒤,instant,high,맨 뒤 소환
+X03855,1,"적군 1,",activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_1,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
+X03855,2,2의 / 공/방을 감소시킨다.,activated,감소량=아군 필드 유닛 1을 제외한 아군 유닛 DP 합,,enemy_field_unit_2,modify_stats,ap=-(아군 DP 합);dp=-(아군 DP 합),persistent,high,공/방을 AP/DP로 해석
+X03856,1,적 최고레벨 / 유니트를 덱으로 보낸다.,activated,적군 필드 유닛 수≥2;최고 레벨 동률이면 앞쪽 우선,,all_enemies,move_card,destination=적군 덱,instant,high,
+X03857,1,적 장비 유니트 AP=*0,activated,적군 필드 장비 능력 유닛 전체,,all_enemies,other,ap=*0,persistent,low,원문 '*0'의 별표 의미가 불명확하여 수치 0 설정으로 확정하지 않음
+X03858,1,코인이 뜨지 않은 / 유닛은 모두 파괴된다.,activated,양 진영 필드 유닛 중 행동불능 상태이고 코인이 뜨지 않은 유닛,,other,destroy,,instant,high,
+X03859,1,적군 필드 유닛 1 AP,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 유닛 1 AP),persistent,high,
+X03859,2,HP / 감소.,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-(아군 핸드 유닛 1 AP),persistent,high,

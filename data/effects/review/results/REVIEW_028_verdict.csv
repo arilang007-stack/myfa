@@ -1,0 +1,97 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X00028,OK,c1→r1,,
+X00114,FIX,c1→r1; c2→r2,COND;MISSING,"2차 강화 조건 누락, 레벨 증가 시 유소울 증가 누락"
+X00119,FIX,c1→r1,TARGET,상대 유닛은 opponent
+X00141,FIX,c1→r1,TARGET,반격받지 않는 쪽은 자신
+X00146,FIX,c1→r1; c2→r2,TRIGGER;OTHER;TARGET,"1차 강화 설명이 none 행으로 처리됨, 추가데미지 대상"
+X00170,FIX,c1→r1; c2→r2; c3→r3,OTHER;TARGET;VALUE,"섀도우 비용 누락, 상대 target/value"
+X00196,FIX,c1→r1; c2→r2,OTHER;VALUE,"섀도우 비용 누락, value 형식"
+X00224,FIX,c1→r1,MISSING,1차 강화 무소울 생성 누락
+X00225,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X00263,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X00301,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X00302,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X00307,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X00393,FIX,c1→r1,VALUE;MISSING,"value 형식, 1차 강화 누락"
+X06714,OK,c1→r1,,
+X06725,FIX,c1→r1,COND,다른 아군(자신 제외) 조건 누락
+X06730,FIX,c1→r1; c2→r2,COND,자신 제외 조건 누락
+X06824,OK,c1→r1; c2→r2,,
+X06826,FIX,c1→r1; c2→r2,VALUE;TARGET,돌진공격은 공격력 계산 변경(set_attack_power)
+X06835,FIX,c1→r1; c2→r2; c3→r3,COND,다른 아군(자신 제외) 조건 누락
+X06836,OK,c1→r1; c2→r2,,
+X06846,OK,c1→r1,,
+X06853,OK,c1→r1; c2→r2,,
+X06855,OK,c1→r1; c2→r2,,
+X06858,OK,c1→r1; c2→r2,,
+X06867,OK,c1→r1; c2→r2,,
+X06869,OK,c1→r1; c2→r2,,
+X06888,OK,c1→r1; c2→r2,,
+X06890,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND;DURATION,만능능력 value/조건 형식 통일
+X06933,FIX,c1→r1,MISSING,상성효과 누락
+X06985,FIX,c1→r1; c2→r2,TARGET;MISSING,"상성효과는 왼쪽 카드(자신)가 받음, DC-1 누락"
+X06990,FIX,c1→r1; c2→r2,VALUE,value 형식
+X06993,FIX,c1→r1; c2→r2,TRIGGER;COND;TARGET;VALUE,평화의상징: 자신이 파괴될 때 파괴한 유닛을 교체
+X06994,FIX,c1→r1; c2→r2,VALUE,무소울 생성 value 형식
+X06995,OK,c1→r1; c2→r2; c3→r3,,
+X06999,FIX,c1→r1; c2→r2; c3→r3,TARGET;MISSING,"상성효과는 왼쪽 카드(자신)가 받음, 코인확률 누락"
+X07002,OK,c1→r1,,
+X07008,FIX,c1→r1; c2→r2,DURATION,weq는 허용값 아님
+X07010,FIX,c1→r1; c2→r2; c3→r3; c4→r4,MISSING,HC-1 누락
+X07013,OK,c1→r1; c2→r2; c3→r3,,
+X07017,OK,c1→r1,,
+X07020,FIX,c1→r1; c2→r2; c3→r3,TARGET;MISSING,"상성효과는 왼쪽 카드(자신)가 받음, -10% 누락"
+X07022,OK,c1→r1,,
+X07024,OK,c1→r1,,
+X07028,FIX,c1→r1; c2→r2; c3→r3,COND,DP에 막힘 조건 표현 통일
+X07033,FIX,c1→r1,MISSING,상성효과 누락
+X07037,OK,c1→r1,,
+X07038,FIX,c1→r1,MISSING,상성효과(받는 쪽) 누락
+X07039,OK,c1→r1,,
+X07040,OK,c1→r1; c2→r2,,
+X07042,FIX,c1→r1,MISSING,상성효과(받는 쪽) 누락
+X07043,OK,c1→r1,,
+X07044,OK,c1→r1,,
+X07047,OK,c1→r1,,
+X07048,OK,c1→r1,,
+X07049,FIX,c1→r1,MISSING,상성효과 누락
+X07052,FIX,c1→r1,MISSING,상성효과 누락
+X07056,OK,c1→r1,,
+X07057,FIX,c1→r1,MISSING,상성효과 누락
+X07058,FIX,c1→r1; c2→r2,DURATION,weq는 허용값 아님
+X07062,OK,c1→r1; c2→r2,,
+X07066,FIX,c1→r1; c2→r2; c3→r3,COND;VALUE,"DP 막힘 조건 통일, 무소울 value 형식"
+X07069,FIX,c1→r1,MISSING,상성효과 누락
+X07071,FIX,c1→r1,MISSING,상성효과 누락
+X07073,FIX,c1→r1,MISSING,상성효과 누락
+X07076,OK,c1→r1; c2→r2,,
+X07080,FIX,c1→r1,MISSING,상성효과 누락
+X07081,FIX,c1→r1; c2→r2; c3→r3,VALUE;COND,"value 형식, 상성 조건 누락"
+X07084,FIX,c1→r1; c2→r2,COND,상성 조건 누락
+X07093,FIX,c1→r1,VALUE,교체 value 형식
+X07102,FIX,c1→r1; c2→r2,VALUE,속성 변경은 change_attribute
+X07103,FIX,c1→r1; c2→r2,DURATION,상대 능력치 감소 기간 통일
+X07104,FIX,c1→r1; c2→r2,DURATION,상대 능력치 감소 기간 통일
+X07105,FIX,c1→r1; c2→r2,DURATION,상대 능력치 감소 기간 통일
+X07106,OK,c1→r1; c2→r2,,
+X07107,FIX,c1→r1; c2→r2,VALUE,value 형식
+X07123,OK,c1→r1; c2→r2,,
+X07134,OK,c1→r1,,
+X07135,OK,c1→r1,,
+X07149,OK,c1→r1,,
+X07157,OK,c1→r1,,
+X07159,OK,c1→r1,,
+X07160,FIX,c1→r1; c2→r2; c3→r3,VALUE,value 형식
+X07164,OK,c1→r1; c2→r2,,
+X07165,FIX,c1→r1; c2→r2,VALUE;TARGET,용맹공격은 추가 데미지로 통일
+X07166,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07167,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07168,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07169,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07171,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07172,FIX,c1→r1; c2→r2,COND;VALUE,condition/exclude가 value에 섞임
+X07195,OK,c1→r1,,
+X07196,OK,c1→r1,,
+X07197,OK,c1→r1,,
+X07200,FIX,c1→r1,DURATION,상대 능력치 감소 기간 통일
+X07211,OK,c1→r1,,

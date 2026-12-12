@@ -1,0 +1,124 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X09030,1,"자신 파괴시, 상대 유닛을 행동불능으로 변경하여 상대 필드 맨 뒤로 이동",on_destroy,자신 파괴시; 상대 필드 풀필드가 아닐 때,∅,last_enemy_field_unit,move_card,행동불능으로 변경 후 상대 필드 맨 뒤로 이동,instant,medium,복합 효과; 상대 풀필드시 발동무효
+X09030,2,매지컬아처 → 피어스발탄 : AP/HP+1,passive,상성카드=매지컬아처,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X09030,3,피어스발탄 → 매지털아처 : AP+1,passive,상성카드=피어스발탄,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X09031,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09031,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09031,3,"섀도우오라(약육강식) : ● - 아군 필드 특정 유닛1을 파괴하고, 조건부로 임페럴나이트의 공체 영구증가.",activated,아군 필드 희생자 유닛 1 존재,∅,ally_field_unit_1,destroy,filter=희생자 또는 제물탐색자 유닛 1,instant,medium,재검수 수정
+X09031,4,① 파괴 대상이 [희생자]면 임페럴나이트의 AP/HP를 영구히 1증가.,activated,파괴 대상이 희생자,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09031,5,② 파괴대상이 [제물탐색자]면 임페럴나이트의 AP/HP를 영구히 2증가.,activated,파괴 대상이 제물탐색자,∅,self,modify_stats,ap=+2;hp=+2,permanent,medium,재검수 수정
+X09032,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09032,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09032,3,"섀도우오라(연옥의파편) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 필드에 조건부로 [블루플레임] 마법생성.",activated,아군 필드 특정 유닛 존재,∅,ally_field_unit_1,destroy,filter=퍼밀리어버드 또는 아너위치 유닛 1,instant,medium,재검수 수정
+X09032,4,① 파괴 대상이 [퍼밀리어버드]면 아군필드에 [블루플레임]마법 1생성.,activated,파괴 대상이 퍼밀리어버드,∅,last_ally_field_unit,create_card,card=블루플레임;count=1;card_skill=공방턴 마법(●●): 아군 핸드 또는 필드에 리라텐위자드 존재시 적 필드 유닛 1에게 HP 5 데미지,instant,medium,재검수 수정
+X09032,5,② 파괴대상이 [아너위치]면 아군필드에 [블루플레임]마법 2생성.,activated,파괴 대상이 아너위치,∅,last_ally_field_unit,create_card,card=블루플레임;count=2;card_skill=공방턴 마법(●●): 아군 핸드 또는 필드에 리라텐위자드 존재시 적 필드 유닛 1에게 HP 5 데미지,instant,medium,재검수 수정
+X09033,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09033,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09033,3,"섀도우오라(크리스탈파워) : ● - 아군 필드 특정 유닛1을 파괴하고, 조건부 효과 발동.",activated,아군 필드 특정 유닛 존재,∅,ally_field_unit_1,destroy,filter=호수의주인 또는 루레이웨 유닛 1,instant,medium,재검수 수정
+X09033,4,"① 파괴 대상이 [호수의주인]이면 적군 필드 특수기술을 가진 유닛 1,2의 AP-2 후 일반공격 부여.",activated,"파괴 대상이 호수의주인, 대상 유닛이 특수기술 보유",∅,enemy_field_unit_1,modify_stats,ap=-2,n_turns:1,medium,재검수 수정
+X09033,5,"① 파괴 대상이 [호수의주인]이면 적군 필드 특수기술을 가진 유닛 1,2의 AP-2 후 일반공격 부여.",activated,"파괴 대상이 호수의주인, 대상 유닛이 특수기술 보유",∅,enemy_field_unit_2,modify_stats,ap=-2,n_turns:1,medium,재검수 수정
+X09033,6,일반공격 부여,activated,"파괴 대상이 호수의주인, 대상 유닛이 특수기술 보유",∅,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X09033,7,일반공격 부여,activated,"파괴 대상이 호수의주인, 대상 유닛이 특수기술 보유",∅,enemy_field_unit_2,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정
+X09033,8,② 파괴대상이 [루레이웨]면 적 필드 전체 질식상태 2턴간 부여.,activated,파괴 대상이 루레이웨,∅,all_enemies,apply_status,status=질식;turns=2,n_turns:2,medium,재검수 수정
+X09033,9,"질식 상태 : 상태유지턴에 따라 정하여진 AP/DP 감소 (3턴시 AP/DP-1, 2턴시 AP/DP-2, 1턴시 AP/DP-3).",on_status_start,질식 상태 보유,∅,self,modify_stats,"ap=-N;dp=-N;filter=남은 턴 3→N=1, 2→N=2, 1→N=3",n_turns:2,medium,재검수 수정
+X09034,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09034,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09034,3,"섀도우오라(생존의집념) : ● - 아군 필드의 [도토리투척병]1과 [레이지휩]1을 동시에 파괴하고, 아군 필드에 [로케카에삭]유닛 1을 생성.",activated,도토리투척병 및 레이지휩이 아군 필드에 함께 존재,∅,ally_field_unit_1,destroy,도토리투척병 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09034,4,"섀도우오라(생존의집념) : ● - 아군 필드의 [도토리투척병]1과 [레이지휩]1을 동시에 파괴하고, 아군 필드에 [로케카에삭]유닛 1을 생성.",activated,도토리투척병 및 레이지휩이 아군 필드에 함께 존재,∅,ally_field_unit_2,destroy,레이지휩 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09034,5,아군 필드에 [로케카에삭]유닛 1을 생성.,activated,도토리투척병 및 레이지휩 파괴 성공,∅,last_ally_field_unit,create_card,card=로케카에삭;count=1,instant,high,재검수 수정
+X09035,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09035,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09035,3,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,∅,ally_field_unit_1,destroy,파소에아처 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,4,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,∅,ally_field_unit_2,destroy,파소에가디언 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,5,"섀도우오라(강철융합) : ● - 아군 필드의 [파소에아처]1과 [파소에가디언]1, [철갑룡]1을 동시에 파괴하고, 아군 필드에 [포식자]유닛 1을 생성.",activated,파소에아처·파소에가디언·철갑룡이 아군 필드에 함께 존재,∅,ally_field_unit_3,destroy,철갑룡 파괴,instant,medium,소환·희생·헌신 효과 분리
+X09035,6,아군 필드에 [포식자]유닛 1을 생성.,activated,파소에아처·파소에가디언·철갑룡 파괴 성공,∅,last_ally_field_unit,create_card,card=포식자;count=1;card_stats=10+C1 / 2 / 10;card_skill=블러드밤(자신 파괴시 아군 핸드 카드 1 파괴 후 자신을 파괴시킨 상대 유닛 1 파괴);filter=드래곤 종족,instant,high,재검수 수정
+X09036,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09036,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09036,3,"섀도우오라(수호하는힘) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 백필드 맨뒤 지형의 생성 무소울을 조건부로 영구히 증가.",activated,아군 필드 쫄딱망한핀톤 또는 협상의대가,∅,ally_field_unit_1,destroy,filter=쫄딱망한핀톤 또는 협상의대가 유닛 1,instant,medium,재검수 수정
+X09036,4,① 파괴 대상이 [쫄딱망한핀톤]이면 아군 백필드 맨뒤 지형의 생성 무소울을 영구히 +1.,activated,파괴 대상이 쫄딱망한핀톤,∅,ally_backfield_terrain,generate_soul,type=무소울;count=+1;filter=맨뒤 지형 생성량 영구 증가,permanent,medium,재검수 수정
+X09036,5,② 파괴대상이 [협상의대가]면 아군 백필드 맨뒤 지형의 생성 무소울을 영구히 +2,activated,파괴 대상이 협상의대가,∅,ally_backfield_terrain,generate_soul,type=무소울;count=+2;filter=맨뒤 지형 생성량 영구 증가,permanent,medium,재검수 수정
+X09037,1,"컨슘 : Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수.",on_kill,파괴한 적 레벨 2 이하,∅,self,modify_stats,hp=+(파괴한 적 유닛의 HP),permanent,medium,재검수 수정
+X09037,2,"강한헌신방어 : 자신 파괴시, 아군 필드 유닛 전체의 공방체가 1증가한다.",on_destroy,∅,∅,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정
+X09037,3,"섀도우오라(희생양지목) : ● - 아군 필드 특정 유닛1을 파괴하고, 아군 핸드 빈공간에 조건부로 [라의복수자]유닛1을 생성.",activated,아군 필드 매지컬아처 또는 피어스발탄 존재,∅,ally_field_unit_1,destroy,filter=매지컬아처 또는 피어스발탄 유닛 1,instant,medium,재검수 수정
+X09037,4,① 파괴 대상이 [매지컬아처]면 아군 핸드 빈공간에 [라의복수자]유닛 1생성.,activated,"파괴 대상이 매지컬아처, 아군 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=라의복수자;count=1,instant,medium,재검수 수정
+X09037,5,② 파괴대상이 [피어스발탄]이면 아군 핸드 빈공간에 레벨이 3(●●○)으로 영구히 변경된 [라의복수자]유닛 1생성.,activated,"파괴 대상이 피어스발탄, 아군 핸드 빈공간 있음",∅,ally_empty_slot,create_card,card=라의복수자;count=1;filter=레벨 3(●●○)으로 영구 변경,instant,medium,재검수 수정
+X09038,1,공격시 적 소각장에 아이템이 없으면 추가 데미지+2,on_attack,적 소각장에 아이템이 없음,∅,opponent,add_bonus_damage,damage=+2;filter=피해량 가산,this_attack,medium,재검수 수정
+X09038,2,자신파괴시 적 소각장 아이템 1을 NCS소울로 아군 핸드 빈공간에 이동,on_destroy,자신파괴시,∅,ally_empty_slot,move_card,from=적 소각장 아이템 1;to=아군 핸드 빈공간;soul=NCS,instant,medium,재검수 수정
+X09039,1,"AP1이상 공격시, 적 필드 다음 위치 행동가능 유닛 1의 기술을 영구히 일반공격으로 변경한다",on_attack,AP1이상 공격시,∅,next_enemy_field_unit,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X09042,1,만월의광기 : 자신 파괴시 아군 백필드 [켈타인의성] 지형 카드를 [만월의밤] 지형 카드로 교체한 후,on_destroy,아군 백필드에 켈타인의성 지형 존재,∅,ally_backfield_terrain,transform_card,켈타인의성을 만월의밤으로 교체,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09042,2,아군 백필드 [만월의밤] 지형 카드 수만큼 아군 필드 다음 위치 유닛 1의 AP/HP 증가.,on_destroy,∅,∅,next_ally_field_unit,modify_stats,ap=+(만월의밤 지형 수);hp=+(만월의밤 지형 수),permanent,medium,재검수 수정
+X09042,3,섀도우쉬프트 ●● : 자신의 유지비1 영구히 제거. (최대 유지비가 하나 남을 때까지 사용할 수 있습니다).,activated,유지비가 1보다 많음,∅,self,modify_upkeep,upkeep=-1,permanent,high,재검수 수정
+X09043,1,자신 파괴시 아군 필드 다음 위치 고블린 종족 유닛 1의 레벨과 AP/HP가 영구히 1증가,on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09043,2,레벨과 AP/HP가 영구히 1증가,on_destroy,자신 파괴시; 아군 필드 다음 위치 고블린 종족 유닛 1,∅,next_ally_field_unit,modify_level,level=+1,permanent,medium,재검수 수정
+X09043,3,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 수정
+X09044,1,이미지카피 : 자신 파괴시 아군 소각장에 위치한 아이템 카드 4장을 삭제하고,on_destroy,아군 소각장 아이템 카드 4장 이상,∅,ally_discard_pile,destroy,count=4;filter=아군 소각장 아이템 카드,instant,medium,재검수 수정
+X09044,2,이미지카피 : 자신 파괴시 아군 소각장에 위치한 아이템 카드 4장을 삭제하고,activated,유지비가 1보다 많음,,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 추가
+X09044,3,영구히 일반공격으로 변경된 [미스슬라임] 카드를 행동불능으로 아군필드 맨 뒤에 소환.,on_destroy,∅,∅,last_ally_field_unit,create_card,card=미스슬라임;count=1;filter=행동불능;card_skill=일반공격 영구 변경,instant,medium,재검수 수정
+X09045,1,"고양이언니 : 자신 파괴시 적 소각장 [카투칸] 유닛수만큼의 AP/HP를 가지는 샤먼캣(●,야수능력, 연합공격기술) 유닛을 아군 필드 맨뒤에 행동불능으로 소환.",on_destroy,적 소각장에 카투칸 유닛 존재,∅,last_ally_field_unit,create_card,"card=샤먼캣;count=1;card_stats=AP/HP=적 소각장 카투칸 유닛 수;card_skill=연합공격;filter=●, 야수능력, 행동불능",instant,medium,재검수 수정
+X09045,2,"고양이언니 : 자신 파괴시 적 소각장 [카투칸] 유닛수만큼의 AP/HP를 가지는 샤먼캣(●,야수능력, 연합공격기술) 유닛을 아군 필드 맨뒤에 행동불능으로 소환.",activated,유지비가 1보다 많음,,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 추가
+X09045,3,(적소각장 [카투칸] 유닛 없으면 소환 후 바로 파괴).,on_destroy,적 소각장에 카투칸 유닛이 없음,∅,last_ally_field_unit,destroy,소환된 샤먼캣 파괴,instant,high,지형·소울·시크릿 상태 효과
+X09046,1,기타슬래핑 : 자신 파괴시 아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,∅,∅,ally_hand_all,create_card,"card=스윗드러밍;count=1;filter=핸드 빈공간;card_skill=마법(●, 방어턴): 아군 필드 농트 소속 유닛 존재시 적 필드 디스펠 타입 마법 1과 적 필드 유닛 1 파괴, 실패시 적 소각장 맨 위에 스윗드러밍 1 생성",instant,medium,재검수 수정
+X09046,2,기타슬래핑 : 자신 파괴시 아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,activated,유지비가 1보다 많음,,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 추가
+X09046,3,아군 적군 핸드 빈공간에 [스윗드러밍] 마법 카드 생성.,on_destroy,∅,∅,enemy_hand_all,create_card,"card=스윗드러밍;count=1;filter=핸드 빈공간;card_skill=마법(●, 방어턴): 아군 필드 농트 소속 유닛 존재시 적 필드 디스펠 타입 마법 1과 적 필드 유닛 1 파괴, 실패시 적 소각장 맨 위에 스윗드러밍 1 생성",instant,medium,재검수 수정
+X09047,1,암살무기투척 : 자신 파괴시 적 필드 아이템 미장착 최고 레벨 유닛 1에게 능력치가 변경된 [먼지의도끼] 장착.,on_destroy,적 필드 아이템 미장착 최고 레벨 유닛,∅,enemy_field_unit_1,equip_card,item=먼지의도끼,instant,medium,재검수 수정
+X09047,2,암살무기투척 : 자신 파괴시 적 필드 아이템 미장착 최고 레벨 유닛 1에게 능력치가 변경된 [먼지의도끼] 장착.,activated,유지비가 1보다 많음,,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 추가
+X09047,3,"먼지의도끼, ●○, (장비능력 유닛 장착 가능), 방패파괴, 0/0/-4.",passive,아이템 장착=먼지의도끼,∅,equipped_unit,grant_skill,skill=방패파괴,while_equipped,medium,재검수 수정
+X09047,4,"먼지의도끼, ●○, (장비능력 유닛 장착 가능), 방패파괴, 0/0/-4.",passive,아이템 장착=먼지의도끼,∅,equipped_unit,modify_stats,hp=-4,while_equipped,medium,재검수 수정
+X09048,1,"자신 파괴시 자신을 제외한 마르힐라 소속 유닛 1,2 공체 영구히 1증가",on_destroy,자신 파괴시; 자신을 제외한 마르힐라 소속 유닛,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09048,2,자신의 유지비1 영구히 제거,activated,∅,∅,self,modify_upkeep,upkeep=-1,permanent,medium,재검수 수정
+X09052,1,"적 1 파괴시, 결계해제상태가 없는 적 핸드 유닛 1에게 결계해제상태를 3턴간 부여",on_kill,적 1 파괴시; 결계해제상태가 없는 적 핸드 유닛,∅,enemy_hand_unit_one,apply_status,status=결계해제;turns=3,n_turns:3,medium,재검수 수정
+X09053,1,"AP 1 이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 추가 데미지",on_attack,AP 1 이상으로 공격시,∅,opponent,add_bonus_damage,damage=+(동일한 능력의 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09054,1,연속공격 : AP 1 이상으로 공격시 AP 1 감소후 ×2 의 AP로 공격한다.,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X09054,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09054,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09054,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09054,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09055,1,"화염공격 : AP 1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,"AP 1 이상 공격, DP에 막히지 않음",∅,enemy_field_unit_1,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X09055,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09055,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09055,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09055,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09056,1,"소울트렌스 : AP 1 이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP 1 이상 공격,∅,self,add_bonus_damage,damage=+(상대 유닛 무소울 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09056,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09056,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09056,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09056,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09057,1,방어이용 : AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,ignore_dp,상대 DP를 자신의 AP에 더해 HP 직접 공격,this_attack,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09057,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09057,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09057,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09057,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09058,1,"일격필살 : AP 1 이상으로 공격시, 적 유니트 코인이 모두 앞 면이면 상대유닛 파괴.",on_attack,"AP 1 이상 공격, 적 유닛 코인이 모두 앞면",∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09058,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09058,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09058,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09058,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09059,1,"예측공격 : AP 1 이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0.",on_attack,"AP 1 이상 공격, 자신의 AP와 적 AP 홀짝이 같음",∅,enemy_field_unit_1,set_stats,ap=0,n_turns:1,medium,재검수 수정
+X09059,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09059,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09059,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09059,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09060,1,솔버스트 : 준비턴에 남은 무소울만큼 자신의 AP에 더하여 공격한다.,on_attack,∅,∅,self,add_bonus_damage,damage=+(준비턴 남은 무소울 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X09060,2,해당 시크릿카드는 최초 소환시 응축상태를 6턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=6,n_turns:6,high,재검수 수정
+X09060,3,응축상태 : 소울코스트시 자신의 유지비 1개를 유소울로 바꾼다(즉 매턴 유지비가 1씩 줄어듭니다).,on_soul_cost,∅,∅,self,convert_soul,from=무소울(유지비) 1;to=자신 속성 유소울,instant,medium,재검수 수정
+X09060,4,섀도우 쉬프트: 자신의 속성소울을 영구히 유지비(무소울)로 교체 후 영구히 자신의 공체+1 (유소울이 없으면 효과 없음),activated,자신의 속성 유소울이 1 이상,∅,self,convert_soul,from=자신 속성 유소울 1;to=무소울(유지비),permanent,medium,재검수 수정
+X09060,5,영구히 자신의 공체+1,activated,자신의 속성 유소울이 1 이상,∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X09062,1,적 1 파괴시 자신의 유소울(무속성일 경우 NCS)을 영구히 1증가시킨다,on_kill,적 1 파괴시,∅,self,generate_soul,type=자신 속성 유소울(무속성이면 NCS);count=+1;filter=소환 소울 영구 증가,permanent,medium,재검수 수정
+X09062,2,자신파괴시 자신 레벨미만인 아군 핸드 유닛 1을 아군 필드 맨 뒤에 행동불능으로 복사하여 소환한다,on_destroy,자신파괴시; 자신 레벨 미만인 유닛,∅,ally_hand_unit_one,create_card,card=자신 레벨 미만 아군 핸드 유닛 1 복사;count=1;filter=행동불능,instant,medium,재검수 수정
+X09063,1,복수요청 : 자신 파괴시 아군 핸드 슬롯 유닛1을 아군 필드 맨 뒤에 행동불능으로 이동시킨다.,on_destroy,아군 핸드 슬롯 1이 유닛,∅,ally_hand_unit_one,move_card,아군 필드 맨 뒤 행동불능 이동,instant,medium,핵심 능력 1차 분류; 부가 효과·상태는 추가 분리 중
+X09063,2,해당 유닛은 소환시 [경량화] 상태가 4턴부여됩니다.,on_summon,∅,∅,self,apply_status,status=경량화;turns=4,n_turns:4,high,재검수 수정
+X09063,3,"경량화 상태 : 상태 발동시 아군 핸드 슬롯 유닛 1의 유지비 1을 자신의 속성 유소울로 영구히 교체한다,(무속성이면 NCS).",on_status_start,아군 핸드 슬롯 1이 유닛,∅,ally_hand_unit_one,convert_soul,from=핸드 슬롯 1 유닛 유지비 1;to=해당 유닛 속성 유소울(무속성이면 NCS),permanent,medium,재검수 수정
+X09065,1,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 홀수, 포춘오오라 보유 유닛 제외",∅,all_allies,modify_coin,coin=+1;filter=-코인 제외,while_on_field,medium,재검수 수정
+X09065,2,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 짝수, 포춘오오라 보유 유닛 제외",∅,all_allies,modify_coin,coin_rate=+20%,while_on_field,medium,재검수 수정
+X09065,3,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,∅,∅,self,remove_ability,"ability=포춘오오라,섀도우오라",instant,medium,재검수 수정
+X09065,4,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,∅,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 수정
+X09066,1,기술봉쇄 : AP 1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,replace_skill,skill=특수기술을 일반기술로 변경,n_turns:1,high,재검수 수정
+X09066,2,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 짝수, 포춘오오라 보유 유닛 제외",∅,all_allies,modify_coin,coin_rate=+20%,while_on_field,medium,재검수 수정
+X09066,3,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 홀수, 포춘오오라 보유 유닛 제외",,all_allies,modify_coin,coin=+1;filter=-코인 제외,while_on_field,medium,재검수 추가
+X09066,4,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,∅,∅,self,remove_ability,"ability=포춘오오라,섀도우오라",instant,medium,재검수 수정
+X09066,5,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,∅,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 수정
+X09067,1,"음파공격 : AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP 1 이상 공격,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X09067,2,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 짝수, 포춘오오라 보유 유닛 제외",∅,all_allies,modify_coin,coin_rate=+20%,while_on_field,medium,재검수 수정
+X09067,3,"포춘오오라 : 아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가, 짝수이면 코인확률 +20%.",passive,"아군 백필드 지형 수 홀수, 포춘오오라 보유 유닛 제외",,all_allies,modify_coin,coin=+1;filter=-코인 제외,while_on_field,medium,재검수 추가
+X09067,4,☆ 포춘크래쉬(섀도우오라) : ○○ 자신의 포춘오오라 능력과 섀도우오라 능력을 전부 제거하고,activated,∅,∅,self,remove_ability,"ability=포춘오오라,섀도우오라",instant,medium,재검수 수정
+X09067,5,아군 필드 유닛 전체의 AP/HP를 2증가시킨다(자신포함).,activated,∅,∅,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,high,재검수 수정

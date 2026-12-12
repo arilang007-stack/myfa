@@ -1,0 +1,63 @@
+effect_id,verdict,clause_map,problem_codes,detail
+X04279,FIX,c1→r1,TARGET,아군·적군 양쪽이 other 한 줄이라 두 줄로 나눔
+X04280,OK,c1→r1; c2→r2; c3→r3,,
+X04284,FIX,c1→r1; c2→r2,COND,"""야수 유닛"", ""장비 유닛""에게만인데 condition에 빠져 있음"
+X04286,OK,c1→r1,,
+X04296,OK,c1→r1; c2→r2,,
+X04297,FIX,c1→r1; c2→r2; c3→r3,TARGET;COND,"other(유닛 1,2)를 두 줄로 나눔, 적 핸드 유닛 1부터는 enemy_hand_all"
+X04300,OK,c1→r1; c2→r2,,
+X04301,FIX,c1→r1; c2→r2,VALUE,"""아스크긴소속이나 물속성 장비 유닛""은 둘 중 하나라도 해당하는 유닛 수(합산이 아님)"
+X04304,FIX,c1→r1; c2→r2,TARGET;COND,적 핸드 마법 전체 이동인데 target이 enemy_player
+X04308,OK,c1→r1,,
+X04309,FIX,c1→r1; c2→r2,SPLIT;TARGET;COND,r1은 조건만 있고 내용이 없는 줄(중복) → 삭제하고 조건을 r2로 옮김
+X04310,OK,c1→r1; c2→r2,,
+X04311,FIX,c1→r1; c2→r2,COND,"유닛 1, 2 각각에 대해 AP·DP 조건을 따로 검사해야 함"
+X04312,OK,c1→r1; c2→r2,,
+X04315,FIX,c1→r1; c2→r2; c3→r3,COND,"""특수능력 보유 유닛""만 대상인데 condition 비어 있음"
+X04316,FIX,c1→r1; c2→r2,TARGET;COND,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies, 에카마엘 한정이 condition에 없음"
+X04317,OK,c1→r1,,
+X04318,OK,c1→r1; c2→r2,,
+X04319,FIX,c1→r1; c2→r2,COND,"""에카마엘 유닛 전체""에게만인데 condition 비어 있음"
+X04320,OK,c1→r1; c2→r2,,
+X04321,FIX,c1→r1,COND,"""에카마엘 유닛""에게만인데 condition 비어 있음"
+X04322,FIX,c1→r1,TARGET,"""적 최고 레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04323,FIX,c1→r1; c2→r2,TARGET,"""적 최고 레벨 유닛""은 enemy_field_unit_highest_level"
+X04325,OK,c1→r1; c2→r2,,
+X04326,OK,c1→r1; c2→r2; c3→r3,,
+X04329,FIX,c1→r1,TARGET,핸드로 가져오기는 ally_empty_slot
+X04330,FIX,c1→r1,COND,"""리자드종족 유닛""에게만인데 condition 비어 있음"
+X04331,FIX,c1→r1; c2→r2,TARGET;COND;DURATION,"r1 지형 조건이 condition에 없음, r2 적 핸드 지형 대상 target 수정 및 r1과 같은 영구 처리"
+X04332,FIX,c1→r1; c2→r2,TARGET,"other(양쪽 핸드 카드 1,2)를 두 줄로 나눔, 핸드 생성은 ally_empty_slot"
+X04338,FIX,c1→r1,TARGET,아군 필드 유닛 전체와 적 핸드 유닛 전체가 other 한 줄이라 두 줄로 나눔
+X04342,FIX,c1→r1; c2→r2,TARGET;SPLIT,"파괴 아이템은 아군 필드 유닛 1의 것, 적 유닛 1,2 두 줄로 나눔"
+X04344,FIX,c1→r1; c2→r2; c3→r3,TARGET,아군·적군 필드 마법카드가 other 한 줄이라 두 줄로 나눔
+X04345,FIX,c1→r1,TARGET,"""필드 맨 뒤 소환""은 last_ally_field_unit"
+X04346,OK,c1→r1; c2→r2; c3→r3,,
+X04350,OK,c1→r1; c2→r2,,
+X04352,OK,c1→r1; c2→r2,,
+X04364,FIX,c1→r1; c2→r2,TARGET;COND,"핸드 마법 카드 이동인데 target이 enemy_player/own_player, 마법 한정이 condition에 없음"
+X04366,FIX,c1→r1; c2→r2,COND,"""최고 AP 유닛""/""그 유닛 제외"" 한정이 condition에 없음"
+X04367,FIX,c1→r1,TARGET,"""적 필드 유닛 1부터 단계별 데미지""는 all_enemies"
+X04369,FIX,c1→r1; c2→r2,TARGET;SPLIT,"적 유닛 1,2,3인데 enemy_field_unit_3 한 줄에 value로만 표시 → 유닛 1,2,3 각각 줄로 나눔"
+X04370,OK,c1→r1,,
+X04373,OK,c1→r1; c2→r2,,
+X04374,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5; c6→r6; c7→r7; c8→r8,TARGET;COND,"""적1부터""는 all_enemies, 파이어마스터 한정이 condition에 없음, 최고 레벨 아군 유닛 레벨 감소 target 수정"
+X04375,FIX,c1→r1; c2→r2; c3→r3; c4→r4,COND,소환된 유닛 한정이 condition에 없음
+X04376,FIX,c1→r1; c2→r2; c3→r3; c4→r4; c5→r5,TARGET;COND,"""적1부터""는 all_enemies, 장착 대상은 소환된 어스마스터(next_ally_field_unit), 대지 유닛 조건 누락"
+X04377,OK,c1→r1; c2→r2,,
+X04378,FIX,c1→r1; c2→r2; c3→r3; c4→r4,SPLIT;TARGET,"1레벨/2레벨 교체 분리, 적 유닛 1,2 행동불능 분리"
+X04379,OK,c1→r1; c2→r2,,
+X04380,FIX,c1→r1; c2→r2; c3→r3,TARGET,"""적 필드 최고레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04381,FIX,c1→r1,TARGET,"""적 필드 최고레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04382,FIX,c1→r1; c2→r2; c3→r3,TARGET;SPLIT;COND,"유닛 1,2를 두 줄로 나눔, 적 핸드 유닛 전체는 enemy_hand_all"
+X04383,FIX,c1→r1; c2→r2,TARGET,아군 핸드 전체 파괴는 ally_hand_all
+X04384,FIX,c1→r1; c2→r2; c3→r3,COND;SPLIT,"""출혈공격 유닛""만 대상인데 condition 비어 있음, 적 유닛 1,2를 두 줄로"
+X04385,FIX,c1→r1; c2→r2,COND,"""불속성 유닛""만 대상인데 condition에 빠져 있음"
+X04387,FIX,c1→r1; c2→r2,TARGET,"파괴 대상은 앞쪽부터 서로 다른 펭귄 종족 2개, ""필드 맨 위""는 맨 앞(ally_field_unit_1)"
+X04389,OK,c1→r1,,
+X04391,OK,c1→r1,,
+X04392,OK,c1→r1,,
+X04395,OK,c1→r1; c2→r2,,
+X04396,FIX,c1→r1; c2→r2,TARGET,"""적 최고레벨 유닛 1""은 enemy_field_unit_highest_level"
+X04397,OK,c1→r1; c2→r2,,
+X04398,FIX,c1→r1; c2→r2,TARGET,"""적 1부터 단계별 데미지""는 all_enemies"

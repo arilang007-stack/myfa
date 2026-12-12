@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06190","1","적 필드 1부터 HP 단계별 3데미지","activated","","","enemy_field_unit_1","deal_damage","적 필드 유닛1부터 HP 단계별 3 데미지","instant","high","rules의 장착 탈렌티움 포함 조건 및 재생성 빈공간 조건 후속 반영 필요."
+"X06190","2","※ 발동시 아군 핸드 1레벨 아닌 / ""크레바스"" 또는 ""탈렌티움"" 존재 / 하면 공격턴일때 해당 카드 1 영 / 구히 1레벨로 변경, 방어턴일때","activated","","","ally_hand_card_one","modify_level","아군 핸드 1레벨 아닌 크레바스 또는 탈렌티움이 있으면 공격턴에 해당 카드 레벨을 영구 1로 변경, 방어턴에는 레벨 영구 -2","permanent","medium","rules의 장착 탈렌티움 포함 조건 및 재생성 빈공간 조건 후속 반영 필요."
+"X06190","3","소시킨후 아군 필드 다음 위치에 / ""백경러쉬"" 1 행동가능 재생성.","activated","","","ally_field_unit_4","summon_rule","방어턴 레벨 감소 후 아군 필드 다음 위치에 백경러쉬1 행동가능 재생성","instant","high","rules의 장착 탈렌티움 포함 조건 및 재생성 빈공간 조건 후속 반영 필요."

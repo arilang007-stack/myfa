@@ -1,0 +1,120 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07597,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X07597,2,니드호그는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07597,3,"니드호그 -> 모아지쿠이 : AP +2, DC-1",passive,상성카드=모아지쿠이,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07597,4,"니드호그 -> 모아지쿠이 : AP +2, DC-1",passive,상성카드=모아지쿠이,∅,self,modify_coin,dp_coin=-1,while_on_field,high,재검수 추가
+X07598,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07598,2,패스파인더는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07598,3,"패스파인더 -> 오코시오 : AP+2, +10%",passive,상성카드=오코시오,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07598,4,"패스파인더 -> 오코시오 : AP+2, +10%",passive,상성카드=오코시오,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07599,1,상대는 AP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
+X07599,2,DP+1,on_attack,AP≥1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,재검수 추가
+X07599,3,파프니르는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07599,4,"파프니르 -> 샤일에데스 : AP+2, HC+1",passive,상성카드=샤일에데스,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07599,5,"파프니르 -> 샤일에데스 : AP+2, HC+1",passive,상성카드=샤일에데스,∅,self,modify_coin,hp_coin=+1,while_on_field,high,재검수 추가
+X07600,1,"AP1이상으로 공격시 적군 기술보유 유닛이면 AP,DP=0이 된다.",on_attack,AP ≥ 1; 적군이 기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07600,2,그레모리는 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07600,3,"그레모리 -> 일제작 : AP+2, 10%",passive,상성카드=일제작,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07600,4,"그레모리 -> 일제작 : AP+2, 10%",passive,상성카드=일제작,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07601,1,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,AP+상대 DP,this_attack,high,∅
+X07601,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X07601,3,필기엔은 필드 소환시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07601,4,"필기엔 -> 데브데네 : AP+2, +10%",passive,상성카드=데브데네,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07601,5,"필기엔 -> 데브데네 : AP+2, +10%",passive,상성카드=데브데네,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07602,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07602,2,오토크랫은 필드 소환 시 레벨링 상태를 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=레벨링,persistent,high,∅
+X07602,3,"오토크랫 -> 위링던 : AP+2, AC+1",passive,상성카드=위링던,∅,self,modify_stats,ap=+2,while_on_field,high,재검수 추가
+X07602,4,"오토크랫 -> 위링던 : AP+2, AC+1",passive,상성카드=위링던,∅,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
+X07603,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,∅,self,modify_stats,hp=+ceil(상대에게 준 HP 데미지×50%),this_attack,high,HP 피해량의 50% 올림
+X07603,2,플레임뱀프 -> 암살자A : HP+1,passive,상성카드=암살자A,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X07604,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,재검수 수정
+X07604,2,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X07604,3,"루베릭 -> 냉염의정령 : AP+2, HP+1",passive,상성카드=냉염의정령,∅,self,modify_stats,ap=+2;hp=+1,while_on_field,high,재검수 추가
+X07611,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,재검수 수정
+X07611,2,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X07611,3,데몬은 랭크가 있는 카드입니다.,passive,∅,∅,self,none,∅,instant,high,랭크 카드 안내 문구로 게임 효과 없음; 기간정리1210:R4b
+X07616,1,공격시 AP가 HP가 되고,on_attack,∅,∅,self,set_stats,hp=AP,this_attack,high,재검수 수정
+X07616,2,AP=0 이 된다.,on_attack,∅,∅,self,set_stats,ap=0,this_attack,high,∅
+X07618,1,수상한메이드는 소환시 합심상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=합심,persistent,high,∅
+X07618,2,해당 유닛에게 합심공격기술을 부여.,on_status_start,status=합심,∅,self,grant_skill,skill=합심공격,instant,high,∅
+X07618,3,"수상한메이드 → 낭만의연주자 : AP,HP+1",passive,상성카드=낭만의연주자,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X07619,1,낭만의연주자는 소환시 합심상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=합심,persistent,high,∅
+X07619,2,해당 유닛에게 합심공격기술을 부여.,on_status_start,status=합심,∅,self,grant_skill,skill=합심공격,instant,high,∅
+X07619,3,"낭만의연주자 → 수상한메이드 : AP,HP+1",passive,상성카드=수상한메이드,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X07621,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X07621,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07629,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효).",on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,재검수 수정
+X07629,2,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X07629,3,2차강화능력 : 소울코스트시 해당 유닛의 속성 유소울 1과 무소울1 생성.,on_soul_cost,∅,∅,own_player,generate_soul,자신 속성 유소울=+1;무소울=+1,instant,high,2차 강화 유닛 공통 규칙
+X07638,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,∅
+X07638,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,∅,∅,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,∅
+X07638,3,아이템 착용에 있어서 제한이 없으며,passive,∅,∅,self,equip_rule,item_level_limit=none,while_on_field,high,재검수 수정
+X07638,4,자기 레벨 미만의 아이템을 장착 시 소울을 지불하지 않습니다.,on_equip,장착 아이템 레벨<자신 레벨,∅,self,equip_rule,soul_cost=0,while_on_field,high,재검수 수정
+X07648,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X07648,2,실드파이터 S랭크 카드는 필드에 소환 시 트랜스랭크 상태가 5턴부여되어 소환됩니다.,on_summon,S랭크 카드,∅,self,apply_status,status=트랜스랭크,n_turns:5,high,∅
+X07650,1,AP1 이상으로 공격시 자신의 속성 소울 1개를 다음턴에 추가한다.,on_attack,AP ≥ 1,∅,own_player,generate_soul,type=자신 속성;count=1;when=next_turn,instant,high,재검수 수정
+X07650,2,샌드위치 S랭크 카드는 필드에 소환 시 트랜스랭크 상태가 5턴부여되어 소환됩니다.,on_summon,S랭크 카드,∅,self,apply_status,status=트랜스랭크,n_turns:5,high,∅
+X07653,1,"AP1 이상으로 공격시 상대 AP, DP-2",on_attack,AP ≥ 1,∅,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,∅
+X07653,2,해당 유닛은 필드 소환시 중급저주상태가 1턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=중급저주,n_turns:1,high,∅
+X07653,3,중급저주 : 코인확률 -30%,passive,status=중급저주,∅,self,modify_coin,coin_rate=-30%,n_turns:1,high,재검수 수정
+X07653,4,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙
+X07655,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07655,2,해당 유닛은 필드 소환시 코인증여상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=코인증여,n_turns:3,high,∅
+X07655,3,코인증여상태 : 유닛의 코인 수가 2개 증가된다.,passive,status=코인증여,∅,self,modify_coin,coin=+2,n_turns:3,high,∅
+X07655,4,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,무소울=+1,instant,high,∅
+X07658,1,"해당유닛은 필드 소환시, 중급 강화상태가 3턴간 부여됩니다.",on_summon,∅,∅,self,apply_status,status=중급강화,n_turns:3,high,∅
+X07658,2,"중급 강화상태: AP,HP+2 ,DP+1",passive,status=중급강화,∅,self,modify_stats,ap=+2;hp=+2;dp=+1,n_turns:3,high,∅
+X07658,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 수정
+X07658,4,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,무소울=+1,instant,high,∅
+X07659,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP ≥ 1,∅,self,set_attack_power,AP+상대 무소울 수,this_attack,high,∅
+X07659,2,해당 유닛은 필드 소환시 중급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=중급행운,n_turns:3,high,∅
+X07659,3,중급행운상태 : 코인확률 +30%,passive,status=중급행운,∅,self,modify_coin,coin_rate=+30%,n_turns:3,high,재검수 수정
+X07659,4,1차 강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버림,∅,own_player,generate_soul,무소울=+1,instant,high,∅
+X07660,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,AP+상대 DP,this_attack,high,∅
+X07660,2,HP를 직접 공격한다.,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,high,∅
+X07660,3,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07660,4,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07661,1,"AP 1이상으로 공격시, 적 유닛이 일반공격 유닛이 아닐 경우 +1추가 데미지.",on_attack,AP ≥ 1; 적 유닛이 일반공격 유닛이 아님,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,∅
+X07661,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07661,3,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07662,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,set_attack_power,attack_power=자신 AP+자신 DP,this_attack,high,재검수 수정
+X07662,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07662,3,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07663,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,∅,opponent,replace_skill,skill=일반기술,n_turns:1,high,∅
+X07663,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07663,3,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07678,1,상대는 AP=0,on_attack,AP ≥ 1,∅,opponent,set_stats,ap=0,n_turns:1,high,재검수 수정
+X07678,2,DP+1,on_attack,AP≥1,∅,opponent,modify_stats,dp=+1,n_turns:1,high,재검수 추가
+X07678,3,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07678,4,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07679,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1,∅,opponent,modify_stats,dp=-1,n_turns:1,high,재검수 수정
+X07679,2,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP≥1;DP에 막히지 않음,∅,opponent,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X07679,3,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07679,4,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07680,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다.",on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,∅
+X07680,2,해당 유닛은 필드 소환시 하급행운상태가 3턴간 부여됩니다.,on_summon,∅,∅,self,apply_status,status=하급행운,n_turns:3,high,∅
+X07680,3,하급행운상태 : 코인 확률 20% 증가,passive,status=하급행운,∅,self,modify_coin,coin_rate=+20%,n_turns:3,high,재검수 수정
+X07683,1,AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다,on_attack,AP ≥ 1; 공격 후,∅,self,modify_stats,"hp=+(준 HP 데미지x50%, 올림)",this_attack,high,∅
+X07683,2,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어시; 적군 유닛에게 공격받음,∅,self,modify_stats,ap=+자신 HP 감소량,this_attack,high,재검수 추가
+X07683,3,헬블레이드S → 제아르 : AP+1,passive,상성카드=제아르,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 추가
+X07684,1,"AP1이상으로 공격시 상대가 마법이면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 마법; 공격 후,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,∅
+X07684,2,"상성효과 : HC+1, HP+1, 코인확률 +10%",passive,상성카드=브륜힐트,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X07684,3,"상성효과 : HC+1, HP+1, 코인확률 +10%",passive,상성카드=브륜힐트,∅,self,modify_coin,hp_coin=+1,while_on_field,high,재검수 추가
+X07684,4,"상성효과 : HC+1, HP+1, 코인확률 +10%",passive,상성카드=브륜힐트,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07686,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,AP ≥ 1,∅,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,다음 유닛 대상.
+X07686,2,적군이 아군보다 이하 레벨인 경우 상대 AP로 인한 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X07689,1,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,high,∅
+X07689,2,감소한 HP가 AP에 더해진다(추가데미지),on_attack,,∅,opponent,add_bonus_damage,damage=자신 HP 감소량,this_attack,high,재검수 추가
+X07689,3,"상성효과 : 뮤턴트엔트 : C-1, AP/HP+1",passive,상성카드=롯트,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 추가
+X07689,4,"상성효과 : 뮤턴트엔트 : C-1, AP/HP+1",passive,상성카드=롯트,∅,self,modify_coin,coin=-1,while_on_field,high,재검수 추가
+X07690,1,"AP1이상으로 공격시 상대가 장비면 공격 후 상대 AP,DP=0,HP=1",on_attack,AP ≥ 1; 상대가 장비; 공격 후,∅,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,∅
+X07690,2,"상성효과 : HP+2, 코인확률 +10%",passive,상성카드=플레임건틀렛,∅,self,modify_stats,hp=+2,while_on_field,high,재검수 추가
+X07690,3,"상성효과 : HP+2, 코인확률 +10%",passive,상성카드=플레임건틀렛,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가
+X07691,1,"AP2 이상으로 공격시 자신의 AP -2, DP +1 HP +1 한다",on_attack,AP ≥ 2,∅,self,modify_stats,ap=-2;dp=+1;hp=+1,this_attack,high,∅
+X07691,2,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감소",on_damaged,방어 중; 상대가 상태보유 유닛,∅,self,reduce_damage_taken,damage=-2,this_attack,high,재검수 수정
+X07693,1,"AP1이상으로 공격시, 상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,high,∅
+X07693,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,적군 레벨 ≤ 아군 레벨,∅,self,reduce_damage_taken,damage=-1,this_attack,high,재검수 추가
+X07694,1,"AP1 이상으로 공격시 적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,AP ≥ 1; 상대가 특수기술 보유 유닛,∅,opponent,set_stats,ap=0;dp=0,n_turns:1,high,∅
+X07694,2,"상성효과 : AC+1, HP+1, 코인확률 +10%",passive,상성카드=주피테르,∅,self,modify_stats,hp=+1,while_on_field,high,재검수 추가
+X07694,3,"상성효과 : AC+1, HP+1, 코인확률 +10%",passive,상성카드=주피테르,∅,self,modify_coin,ap_coin=+1,while_on_field,high,재검수 추가
+X07694,4,"상성효과 : AC+1, HP+1, 코인확률 +10%",passive,상성카드=주피테르,∅,self,modify_coin,coin_rate=+10%,while_on_field,high,재검수 추가

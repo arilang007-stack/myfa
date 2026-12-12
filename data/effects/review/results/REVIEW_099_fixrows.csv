@@ -1,0 +1,5 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X06338,1,아군적군 필드유닛 전체의 HP를 / 1 감소시킨 후 감소수치 합만큼인 / 공체를 가진,activated,∅,∅,all_allies,modify_stats,hp=-1,n_turns:1,high,재검수 수정
+X06338,2,아군적군 필드유닛 전체의 HP를 / 1 감소시킨 후 감소수치 합만큼인 / 공체를 가진,activated,,,all_enemies,modify_stats,hp=-1,n_turns:1,high,재검수 추가
+X06338,3,"""저승사자"" 1을 아군 / 필드 맨 뒤에 행동불능으로 소환. / ※발동시 아군필드 저승사자",activated,∅,∅,last_ally_field_unit,create_card,card=저승사자;ap/hp=감소된 HP 수치 합;position=last;action_state=disabled,instant,medium,감소 수치 합은 각 유닛의 HP-1 합으로 해석
+X06338,4,"존재 / , 방어턴이면 적필드 1,2,3 각각 / 1,2,3 데미지 후 행가소환 변경.",activated,아군 필드에 저승사자 존재; 현재 방어턴,∅,enemy_field_unit_1,deal_damage,"damage=1,2,3;targets=적 필드 유닛1,2,3;method=HP 단계별",instant,low,"원문 '각각 1,2,3 데미지 후 행가소환 변경' 문구 오탈자/의미 불명확"

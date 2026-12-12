@@ -1,0 +1,129 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08421,1,상대의 HP=1,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,set_stats,hp=1,n_turns:1,high,재검수 수정
+X08421,2,감소한 HP 절반(내림)만큼 다음 유닛1의 HP를 감소,on_attack,AP 1 이상 공격; 상대 유닛 생존,∅,next_enemy_field_unit,modify_stats,hp=-(floor(상대 HP 감소량/2)),n_turns:1,medium,재검수 수정
+X08421,3,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08421,4,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08422,1,AP 1 감소후 ×2 의 AP로 공격한다,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08422,2,자신 파괴시 아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08422,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08422,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08423,1,AP 1 감소후 x2 의 AP로 공격하고,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08423,2,상대 유닛이 파괴되면 적 필드 다음 유닛1에게 방체 단계별 데미지 3을 준다,on_kill,상대 유닛 파괴,∅,next_enemy_field_unit,deal_damage,damage=3;mode=방체 단계별,instant,medium,재검수 수정
+X08423,3,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08423,4,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08424,1,"상대 유닛이 DP1 이상이면, AP+2/HP+1",on_attack,AP 1 이상 공격; 상대 DP≥1,∅,self,modify_stats,ap=+2;hp=+1,this_attack,high,재검수 수정
+X08424,2,자신 파괴시 아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08424,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08424,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08426,1,상대의 AP로 공격한다,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=상대 AP,this_attack,medium,재검수 수정
+X08426,2,자신 파괴시 아군 필드 유닛 전체의 AP/HP를 영구히 1 증가,on_destroy,자신 파괴시,∅,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정
+X08426,3,소울체인지 상태를 1턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=소울체인지;turns=1,n_turns:1,high,재검수 수정
+X08426,4,적 필드 2레벨이상 유닛1의 유지비와 유소울을 서로 영구히 교체시킨다,on_status_end,소울체인지 상태 해제; 적 유닛 레벨≥2,∅,enemy_field_unit_1,other,유지비와 유소울 영구 교체; NCS 포함,permanent,medium,소울체인지
+X08427,1,상대 AP가 자신보다 높으면 자신의 공격기술을 공격복제로 바꾸어 공격,on_attack,AP 1 이상 공격; 상대 AP>자신 AP,∅,self,replace_skill,skill=공격기술→공격복제,this_attack,medium,재검수 수정
+X08427,2,상대 AP가 자신보다 낮으면 자신의 AP로 공격한다,on_attack,AP 1 이상 공격; 상대 AP<자신 AP,∅,self,set_attack_power,attack_power=자신 AP,this_attack,medium,재검수 수정
+X08427,3,자신 파괴시 상대 유닛이 자신보다 레벨 미만이면 파괴시키고,on_destroy,상대 레벨<자신 레벨,∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,high,다잉메세지
+X08427,4,자신보다 레벨 초과면 고갈 상태를 3턴간 부여,on_destroy,상대 레벨>자신 레벨,∅,enemy_field_unit_1,apply_status,status=고갈;turns=3,n_turns:3,high,재검수 수정
+X08429,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,"AP1 이상, DP에 막히지 않을 경우",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08429,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=3,n_turns:3,high,재검수 수정
+X08430,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격.",on_attack,AP1이상,∅,self,add_bonus_damage,damage=+(상대 무소울 수만큼 AP 추가);filter=피해량 가산,this_attack,medium,재검수 수정
+X08430,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=3,n_turns:3,high,재검수 수정
+X08432,1,"AP 1이상으로 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP에추가데미지.",on_attack,AP 1이상,∅,self,add_bonus_damage,damage=+(동일 능력 아군 유닛 수);filter=피해량 가산,this_attack,medium,재검수 수정
+X08432,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=3,n_turns:3,high,재검수 수정
+X08434,1,"AP 1이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,"AP 1이상, 적 유닛이 상태보유 유닛",∅,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08434,2,해당 유닛은 소환시 응축상태가 3턴간 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=응축;turns=3,n_turns:3,high,재검수 수정
+X08435,1,"방어시, 자신의 코인 앞면 수 만큼 받는 데미지 감소.",on_defend,방어시,∅,self,reduce_damage_taken,자신의 코인 앞면 수만큼 감소,this_attack,medium,산식
+X08435,2,해당 유닛은 소환시 아스지어 상태가 무한턴 부여되어 소환됩니다.,on_summon,∅,∅,self,apply_status,status=아스지어,persistent,high,재검수 수정
+X08435,3,소울코스트시 코인 1개 영구히 증가(최대5),on_soul_cost,소울코스트시,∅,self,modify_coin,coin=+1;max=5,permanent,medium,재검수 수정
+X08436,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP1 이상,∅,opponent,replace_skill,skill=특수기술을 일반기술로 변경,n_turns:1,high,재검수 수정
+X08436,2,파괴시 자신을 파괴시킨 적 유닛 유소울만큼 소울을 다음턴 추가 생성.,on_destroy,자신 파괴시,∅,own_player,generate_soul,자신을 파괴시킨 적 유닛의 유소울 수만큼 다음 턴 소울 생성,n_turns:1,medium,산식·대상 연동
+X08437,1,자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경,on_defend,방어시,∅,opponent,replace_skill,skill=일반공격,permanent,medium,재검수 수정
+X08437,2,자신과 상대 유닛의 특수기술을 영구히 일반공격으로 변경,on_defend,방어시,,self,replace_skill,skill=일반공격,permanent,medium,재검수 추가
+X08437,3,하급 스트랭스 상태가 1턴간 부여되서 소환,on_summon,∅,∅,self,apply_status,status=하급 스트랭스;turns=1,n_turns:1,high,재검수 수정
+X08437,4,"AP +1, HP +1",on_status_start,하급 스트랭스 상태,∅,self,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X08437,5,자신에게 영구히 기술제거 방어기술 부여,activated,섀도우스킬 소울 ○○ 지불,∅,self,grant_skill,skill=기술제거 방어기술 영구 추가,permanent,high,재검수 수정
+X08438,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상대를 공격시,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08438,2,귀환기사 → 홀리나이트 : AP/HP+1,passive,상성카드=귀환기사,∅,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,재검수 수정
+X08438,3,홀리나이트 → 귀환기사 : AP/HP+2,passive,상성유닛=귀환기사인 아군 유닛에게만 적용,∅,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08439,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 불 속성·로그 소속,∅,ally_empty_slot,create_card,변이의물약 생성,instant,medium,어드바이즈
+X08439,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,동일 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08439,3,"하향, 고정 기호를 영구 제거 후 돌연변이 상태 2턴 부여",on_equip,로그 소속 유닛에 변이의물약 장착,∅,equipped_unit,remove_symbol,하향·고정 기호 제거,permanent,medium,아이템빌드업
+X08439,4,돌연변이 유지턴X2만큼 해당 유닛 공체 증가,on_status_start,돌연변이 상태,∅,self,modify_stats,ap=+(유지턴×2);hp=+(유지턴×2),n_turns:2,medium,재검수 수정
+X08439,5,상태 해제시 1턴간 AP-2/DP-2,on_status_end,돌연변이 상태 해제,∅,self,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08440,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 물 속성·일루젼 종족,∅,ally_empty_slot,create_card,윈드메이커A 생성,instant,medium,어드바이즈
+X08440,2,아군 필드 종족의 유닛은 AP/HP +1 (자신제외),passive,동일 종족; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08441,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 금속 속성·길단 소속,∅,ally_empty_slot,create_card,기사단심문 생성,instant,medium,어드바이즈
+X08441,2,아군 필드 종족의 유닛은 AP/HP +1 (자신제외),passive,동일 종족; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08442,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 대지 속성·헬시리온 소속,∅,ally_empty_slot,create_card,아마포붕대 생성,instant,medium,어드바이즈
+X08442,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,동일 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08443,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 빛 속성·나이트 종족,∅,ally_empty_slot,create_card,비상 생성,instant,medium,어드바이즈
+X08443,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,동일 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08446,1,"적 유닛 1, 2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,∅,enemy_field_unit_1,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 수정
+X08446,2,"적 유닛 1, 2에게 중급망각 상태 2턴 부여",on_destroy,자신 파괴시,,enemy_field_unit_2,apply_status,status=중급망각;turns=2,n_turns:2,medium,재검수 추가
+X08446,3,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,∅,all_enemies,grant_skill,skill=일반공격,n_turns:2,medium,재검수 수정
+X08446,4,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,,all_enemies,modify_coin,coin=+1;filter=-코인,n_turns:2,medium,재검수 추가
+X08446,5,"일반공격 기술 부여, -코인 1증가, 나머지 코인 1감소",on_status_start,중급망각 상태 보유 유닛,,all_enemies,modify_coin,coin=-1;filter=-코인 제외,n_turns:2,medium,재검수 추가
+X08446,6,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08446,7,3~4장 : 흡혈공격,on_status_start,중급 트랜지션 상태; 아군 핸드 카드 수 3~4,∅,self,grant_skill,skill=흡혈공격,persistent,high,재검수 수정
+X08446,8,5장 : 석화공격,on_status_start,중급 트랜지션 상태; 아군 핸드 카드 수 5,∅,self,grant_skill,skill=석화공격,persistent,high,재검수 수정
+X08446,9,0~2 or 6장 : 영혼탐색,on_status_start,중급 트랜지션 상태; 핸드 카드 수 0~2 또는 6,∅,self,grant_skill,skill=영혼탐색,persistent,high,재검수 수정
+X08446,10,"적 1 파괴시, 자신 레벨 이상 적 필드 유닛 전체 스패터로 교체",on_kill,영혼탐색; 적 유닛 파괴,∅,all_enemies,transform_card,레벨≥자신인 적 유닛→스패터,instant,medium,영혼탐색
+X08447,1,자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승,on_damaged,방어시; 적 공격으로 HP 감소,∅,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 수정
+X08447,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08447,3,0~2 or 6장 : 인형술,on_status_start,중급 트랜지션 상태; 핸드 카드 수 0~2 또는 6,∅,self,grant_skill,skill=인형술,persistent,high,재검수 수정
+X08447,4,자신 레벨 이상 적 필드 유닛 1에게 부여된 상태를 제거,on_kill,인형술; 적 유닛 파괴; 대상 레벨≥자신,∅,enemy_field_unit_1,remove_status,대상 상태 제거,instant,medium,인형술
+X08447,5,응축상태와 속박상태 1턴 부여,on_kill,인형술; 적 유닛 파괴,∅,enemy_field_unit_1,apply_status,status=응축·속박;turns=1,n_turns:1,medium,재검수 수정
+X08447,6,매턴 소울코스트시에 상대 필드 맨 뒤로 이동,on_soul_cost,속박 상태 보유,∅,last_enemy_field_unit,move_card,속박 유닛을 상대 필드 맨 뒤로 이동,while_on_field,medium,속박
+X08448,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,공격자 레벨≤자신 레벨,∅,self,reduce_damage_taken,1,this_attack,high,재검수 수정
+X08448,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08448,3,"자신 레벨 이하 적 핸드 마법,인첸트 카드 전체 소각",on_kill,스펠클리닝; 적 유닛 파괴,∅,enemy_hand_card_one,discard_card,레벨≤자신인 적 핸드 마법·인첸트 전체 소각,instant,medium,스펠클리닝
+X08450,1,상대가 상태보유 유닛이면 받는 피해 2점 감소,on_defend,상대가 상태 보유,∅,self,reduce_damage_taken,2,this_attack,high,재검수 수정
+X08450,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08450,3,자신을 제외한 아군 필드 유닛 1에게 아너메달 아이템을 장착시키고,on_kill,무기의부름; 적 유닛 파괴; 해당 아이템 없음,∅,ally_field_unit_1,equip_card,자신 제외 아군 유닛1에 아너메달 장착,instant,medium,무기의부름
+X08450,4,해당 아이템1을 자신 제외 아군필드 유닛 전체에게 장착시킨다.,on_kill,무기의부름; 적 유닛 파괴; 해당 아이템 존재,∅,all_allies,equip_card,해당 금속 아이템 장착,instant,medium,무기의부름
+X08451,1,"자신 파괴시, 아군 행동가능 다음 유닛 1의 코인수가 2증가",on_destroy,자신 파괴시,∅,next_ally_field_unit,modify_coin,coin=+2,instant,high,재검수 수정
+X08451,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08451,3,아군 필드 빈공간만큼 AP가 영구히 증가한 스핑크스 1을 행동가능으로 소환,on_kill,사막의수호자; 적 유닛 파괴,∅,last_ally_field_unit,create_card,스핑크스1 행동가능; AP 영구 증가량=아군 필드 빈공간 수,instant,medium,사막의수호자
+X08452,1,상대 공격유닛의 Kill수만큼 자신이 받는 데미지가 감소,on_defend,∅,∅,self,reduce_damage_taken,감소량=상대 공격 유닛 킬수,this_attack,medium,홀리디펜스
+X08452,2,소환시 중급 트랜지션 상태 무한턴 부여,on_summon,∅,∅,self,apply_status,status=중급 트랜지션;turns=무한턴,persistent,high,재검수 수정
+X08452,3,자신 레벨 이상인 적 필드 유닛 전체 추락상태 3턴간 부여,on_kill,부러진날개; 적 유닛 파괴,∅,all_enemies,apply_status,status=추락;turns=3,n_turns:3,medium,재검수 수정
+X08452,4,상태가 부여된 유닛은 공방체가 절반(내림)으로 감소,on_status_start,추락상태,∅,self,set_stats,ap=각 기존 수치÷2 내림;dp=각 기존 수치÷2 내림;hp=각 기존 수치÷2 내림,n_turns:3,medium,재검수 수정
+X08453,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 불 속성·뮤턴트 종족,∅,ally_empty_slot,create_card,괴력발산 생성,instant,medium,어드바이즈
+X08453,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP+1(자신제외),passive,동일 종족; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08453,3,뮤턴트 종족 조건부 아군 필드 전체 돌연변이 상태 3턴간 부여,activated,괴력발산; 뮤턴트 종족 조건 충족,∅,all_allies,apply_status,status=돌연변이;turns=3,n_turns:3,medium,재검수 수정
+X08453,4,돌연변이 유지턴X2만큼 해당 유닛 공체 증가,on_status_start,돌연변이 상태,∅,self,modify_stats,ap=+(유지턴×2);hp=+(유지턴×2),n_turns:3,medium,재검수 수정
+X08453,5,상태 해제시 AP-2/DP-2,on_status_end,돌연변이 상태 해제,∅,self,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정
+X08454,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 물 속성·펭귄 종족,∅,ally_empty_slot,create_card,펭귄방패 생성,instant,medium,어드바이즈
+X08454,2,아군 필드 자신과 같은 종족의 유닛은 AP/HP+1(자신제외),passive,동일 종족; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08455,1,"자신 파괴시, 속성/종족/소속에 따라 아군 핸드 빈공간 1에 특정 카드 생성",on_destroy,자신 파괴시; 빛 속성·가드 소속,∅,ally_empty_slot,create_card,단장임명 생성,instant,medium,어드바이즈
+X08455,2,아군 필드 자신과 같은 소속의 유닛은 AP/HP+1(자신제외),passive,동일 소속; 자신 제외,∅,all_allies,modify_stats,ap=+1;hp=+1,while_on_field,high,재검수 수정
+X08456,1,"자신 이상 레벨에게 AP1이상 공격시, 용시리즈 아이템 중 하나를 장착한다.",on_attack,"대상 레벨이 자신 이상, AP1 이상",∅,self,equip_card,용시리즈 아이템 중 하나,instant,medium,조건·선택
+X08456,2,용의수호검(DP+1),passive,아이템 장착=용의수호검; 용의맹세로 장착,∅,equipped_unit,modify_stats,dp=+1,while_equipped,medium,재검수 수정
+X08456,3,용의계약서(AP+1),passive,아이템 장착=용의계약서; 용의맹세로 장착,∅,equipped_unit,modify_stats,ap=+1,while_equipped,medium,재검수 수정
+X08456,4,용의심장(HP+1),passive,아이템 장착=용의심장; 용의맹세로 장착,∅,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 수정
+X08457,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,"AP1 이상, DP에 막히지 않을 경우",∅,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08457,2,고블린B -> 고블린위자드 : AP+1.,passive,상성카드=고블린B,∅,self,modify_stats,ap=+1,while_on_field,high,재검수 수정
+X08457,3,고블린위자드 -> 고블린B : HP+2.,passive,상성유닛=고블린B인 아군 유닛에게만 적용,∅,all_allies,modify_stats,hp=+2,while_on_field,high,재검수 수정
+X08458,1,하급 에카마엘 상태가 적용되어 소환,on_summon,∅,∅,self,apply_status,status=하급에카마엘,n_turns:1,high,재검수 수정
+X08458,2,"에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1",on_status_start,하급 에카마엘 상태; 에카마엘 지형 수 홀수,∅,self,modify_stats,ap=+1,n_turns:1,medium,재검수 수정
+X08458,3,"에카마엘 지형수가 홀수일 경우 AP+1, 짝수일 경우 HP+1",on_status_start,하급 에카마엘 상태; 에카마엘 지형 수 짝수,,self,modify_stats,hp=+1,n_turns:1,medium,재검수 추가
+X08459,1,상대 유닛의 AP가 HP보다 낮으면 HP를 AP와 동일하게 변경후 공격한다,on_attack,AP 1 이상 공격; 상대 AP<상대 HP,∅,enemy_field_unit_1,set_stats,hp=AP,n_turns:1,high,재검수 수정
+X08459,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08459,3,적군 백필드 지형중 자신의 속성과 다른 속성의 지형이 존재하면 AP/HP +1,on_status_start,중급 디바 상태; 적 백필드에 다른 속성 지형 존재,∅,self,modify_stats,ap=+1;hp=+1,persistent,medium,재검수 수정
+X08460,1,상대 속성이 자신과 다르면 자신의 AP를 2 증가시킨후 공격한다,on_attack,AP 1 이상 공격; 상대 속성≠자신 속성,∅,self,modify_stats,ap=+2,this_attack,high,재검수 수정
+X08460,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08460,3,적군 백필드 지형중 자신의 속성과 다른 속성의 지형이 존재하면 AP/HP +1,on_status_start,중급 디바 상태; 적 백필드에 다른 속성 지형 존재,∅,self,modify_stats,ap=+1;hp=+1,persistent,medium,재검수 수정
+X08461,1,이름수 차이만큼 HP를 증가시킨후 데미지를 받는다(최소1),on_defend,방어시,∅,self,modify_stats,hp=+(아군·적군 백필드 맨 뒤 지형 이름 수 차이);filter=최소1,this_attack,medium,재검수 수정
+X08461,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08462,1,자신 백필드 지형 수와 턴의 일의자리수의 홀짝이 같으면 자신의 AP/HP를 2 증가,on_attack,AP 1 이상 공격; 지형 수와 턴 일의자리 홀짝 동일,∅,self,modify_stats,ap=+2;hp=+2,this_attack,medium,재검수 수정
+X08462,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08463,1,"상대가 마법능력이면 데미지 2감소, 아니면 1감소",on_defend,방어시,∅,self,reduce_damage_taken,상대 마법능력=2; 그 외=1,this_attack,medium,현명한지휘
+X08463,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08464,1,상대 유닛이 자신보다 레벨이 낮으면 AP/DP를 절반(올림)으로 변경후 데미지를 받는다,on_defend,방어시; 상대 레벨<자신 레벨,∅,self,set_stats,ap=각 기존 수치÷2 올림;dp=각 기존 수치÷2 올림,this_attack,medium,재검수 수정
+X08464,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08465,1,아군 필드 다음 빛속성 유닛 1에게 중급스트랭스 상태를 2턴 부여,on_attack,AP 1 이상 공격,∅,next_ally_field_unit,apply_status,status=중급스트랭스;turns=2,n_turns:2,medium,재검수 수정
+X08465,2,중급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=중급 디바;turns=무한턴,persistent,high,재검수 수정
+X08472,1,자신 무소울 수 만큼 AP에 더해서 공격,on_attack,AP 1 이상 공격,∅,self,modify_stats,ap=+(자신 무소울 수),this_attack,medium,재검수 수정
+X08472,2,적 유닛이 파괴되면 무소울 하나를 자신 속성의 유소울로 영구교체,on_kill,적 유닛 파괴,∅,own_player,convert_soul,무소울1→자신 속성 유소울 영구 교체,permanent,medium,소울이용
+X08472,3,하급 디바상태를 무한턴 부여되어 소환,on_summon,∅,∅,self,apply_status,status=하급 디바;turns=무한턴,persistent,high,재검수 수정
+X08473,1,자신의 AP를 3~7사이로 랜덤하게 영구히 변경한다,activated,섀도우쉬프트 변환 소울 ●; 연속 사용 불가,∅,self,set_stats,ap=랜덤(3~7),permanent,medium,재검수 수정
+X08473,2,"상대 AP-2 , DP-2",on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정

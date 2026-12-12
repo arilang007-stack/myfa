@@ -1,0 +1,51 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07541,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP ≥ 1,,opponent,set_stats,ap=0;dp=+1,n_turns:1,high,
+X07542,1,AP1 이상으로 공격시 상대의 특수기술이 일반기술로 바뀐다.,on_attack,AP ≥ 1,,opponent,replace_skill,skill=일반공격,n_turns:1,high,
+X07543,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07544,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,
+X07544,2,"자신 파괴시, 적 필드 행동가능 유닛1은 할로윈걸 카드로 교체.",on_destroy,적 필드 행동 가능 유닛 존재,,enemy_field_unit_1,transform_card,card=할로윈걸,instant,medium,행동 가능한 적 유닛 1장을 교체
+X07545,1,AP1 이상으로 공격시 상대 AP가 5 이상이면 공격 후 상대 AP/DP=0.,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,
+X07546,1,데스나이트 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07547,1,마신군주 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07548,1,리자드맨 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07549,1,드루이드 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07550,1,레인져 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07551,1,세비지 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07552,1,크루세이더 카드는 랭크가 있는 카드입니다.,passive,,,self,none,,,high,랭크 카드 안내 문구는 게임 내 효과가 아님
+X07553,1,AP1 이상으로 공격시 아군 핸드 유닛 1에 AP+1 을 한다.,on_attack,AP ≥ 1,,ally_hand_unit_one,modify_stats,ap=+1,n_turns:1,high,
+X07553,2,하급행운 상태가 6턴,on_summon,,,self,apply_status,status=하급행운,n_turns:6,high,
+X07553,3,하급중독 상태 3턴 부여,on_summon,,,self,apply_status,status=하급중독,n_turns:3,high,
+X07553,4,코인 확률 20% 증가,on_status_start,status=하급행운,,self,modify_coin,coin_rate=+20%,n_turns:6,medium,
+X07553,5,"AP-1, DP-1, HP-1",on_status_start,status=하급중독,,self,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:3,medium,
+X07554,1,자신의 코인 앞면 수 만큼의 적 핸드카드,on_destroy,,,enemy_player,transform_card,count=자신 코인 앞면 수;card=양수험생;from=핸드 앞쪽,instant,medium,
+X07554,2,코인 뒷면 수 만큼의 아군핸드카드는 앞에서 부터 양수험생 카드로 교체.,on_destroy,,,own_player,transform_card,count=자신 코인 뒷면 수;card=양수험생;from=핸드 앞쪽,instant,medium,
+X07555,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,passive,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,damage=-1,while_on_field,medium,
+X07555,2,코인증여 상태가 6턴,on_summon,,,self,apply_status,status=코인증여,n_turns:6,medium,
+X07555,3,하급저주 상태 3턴 부여,on_summon,,,self,apply_status,status=하급저주,n_turns:3,medium,
+X07555,4,유닛의 코인 수가 2개 증가.,on_status_start,status=코인증여,,self,modify_coin,coin_count=+2,n_turns:6,medium,
+X07555,5,코인 확률 20% 감소,on_status_start,status=하급저주,,self,modify_coin,coin_rate=-20%,n_turns:3,medium,
+X07556,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,AP ≥ 1,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07556,2,엔비 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07556,3,5턴 - 공격 고정 기호 부여,on_soul_cost,상승상태 남은 턴=5,,self,set_symbol,ap=★,instant,medium,
+X07556,4,4턴 - 방어 고정 기호 부여,on_soul_cost,상승상태 남은 턴=4,,self,set_symbol,dp=★,instant,medium,
+X07556,5,3턴 - 체력 기호 삭제,on_soul_cost,상승상태 남은 턴=3,,self,remove_symbol,hp,instant,medium,
+X07556,6,2턴 - 공격 상향 기호 부여,on_soul_cost,상승상태 남은 턴=2,,self,set_symbol,ap=▲,instant,medium,
+X07556,7,1턴 - 방어 상향 기호 부여,on_soul_cost,상승상태 남은 턴=1,,self,set_symbol,dp=▲,instant,medium,
+X07557,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1(DP에 막힐 시 무효)",on_attack,AP ≥ 1; DP에 막히지 않음,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,
+X07557,2,비슐로퀸 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07558,1,"AP 1이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2.",on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,
+X07558,2,하이웨이 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07559,1,"AP 1이상 공격시, 아군 필드내 자신과 동일한 능력의 유닛수만큼 AP추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=동일 능력 아군 유닛 수,this_attack,medium,
+X07559,2,파블로 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07560,1,"AP 1이상으로 공격시, 자신과 상대의 코인 수 차이만큼 추가데미지.",on_attack,AP ≥ 1,,opponent,add_bonus_damage,damage=abs(자신 코인 수-상대 코인 수),this_attack,high,사용자 확정: 코인 수 차이의 절댓값
+X07560,2,노르니르 카드는 핸드에서 필드로 직접 소환시 상승상태를 5턴간 부여하여 소환됩니다.,on_summon,핸드에서 필드로 직접 소환,,self,apply_status,status=상승상태,n_turns:5,high,
+X07541,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
+X07542,2,아이템 착용에 있어서 제한이 전혀 없는 특징을 갖고 있는 유닛입니다.,passive,,,self,equip_rule,아이템 착용 제한 없음,while_on_field,high,3차 강화 만능능력 설명
+X07541,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
+X07542,3,자기 레벨 미만의 아이템을 장착할 때 소울을 지불하지 않습니다.,on_equip,아이템 레벨 < 자신 레벨,,self,equip_rule,소울 비용=0,instant,high,3차 강화 만능능력 규칙
+X07545,2,DP+1,passive,상성 카드=수험생의포크,,self,modify_stats,dp=+1,while_on_field,medium,상성효과
+X07545,3,HC+1,passive,상성 카드=수험생의포크,,self,other,HC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07544,3,펌프킨걸 → 할로윈퀸N : HP+1,passive,상성 카드=펌프킨걸,,self,modify_stats,hp=+1,while_on_field,medium,상성효과
+X07544,4,"펌프킨걸 → 할로윈퀸N : HP+1, 코인확률 +10%",passive,상성 카드=펌프킨걸,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과
+X07544,5,할로윈퀸N → 펌프킨걸 : AC+1,passive,상성 카드=펌프킨걸,,self,other,AC+1,while_on_field,low,AC/DC/HC/C의 의미·적용 대상·계산 방식 미확정; 원문 표기 보존 (사용자 확정 규칙)
+X07544,6,"할로윈퀸N → 펌프킨걸 : AC+1, 코인확률 +10%",passive,상성 카드=펌프킨걸,,self,modify_coin,coin_rate=+10%,while_on_field,medium,상성효과

@@ -1,0 +1,96 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X07861,1,상대 AP가 5 이상이면 공격 후 상대 AP/DP=0,on_attack,AP ≥ 1; 상대 AP ≥ 5,,opponent,set_stats,ap=0;dp=0,n_turns:1,high,순화능력.
+X07861,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07861,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛. 소울 보유 조건의 논리 범위는 원문 그대로 보류.
+X07861,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07861,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07861,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07861,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07862,1,적군 필드 다음 유닛 AP/DP -2,on_attack,AP ≥ 1,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,음파공격.
+X07862,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07862,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛. 소울 보유 조건의 논리 범위는 원문 그대로 보류.
+X07862,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07862,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07862,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07862,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07863,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07863,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07864,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07864,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07864,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛. 소울 보유 조건의 논리 범위는 원문 그대로 보류.
+X07864,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07864,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07864,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07864,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07865,1,상대 유닛이 장비/야수면 3턴간 중급 중독 부여,on_attack,AP ≥ 1; 상대 유닛이 장비 또는 야수,,opponent,apply_status,status=중급중독,n_turns:3,high,중급중독공격.
+X07865,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07865,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛. 소울 보유 조건의 논리 범위는 원문 그대로 보류.
+X07865,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07865,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07865,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07865,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07866,1,"적유닛이 상태보유 유닛이면 AP/DP=0, HP=1",on_attack,AP ≥ 1; 적 유닛이 상태 보유,,opponent,set_stats,ap=0;dp=0;hp=1,n_turns:1,high,환상제어.
+X07866,2,자신 파괴시 아군 필드 다음 유닛 공방체 +1,on_destroy,,,next_ally_field_unit,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,헌신방어.
+X07866,3,번개의기사 → 천상의검사A : AP +1,passive,상성 방향=번개의기사 → 천상의검사A,,self,modify_stats,ap=+1,while_on_field,medium,
+X07866,4,천상의검사A → 번개의기사 : AP/HP +1,passive,상성 방향=천상의검사A → 번개의기사,,self,modify_stats,ap=+1;hp=+1,while_on_field,medium,
+X07867,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07867,2,비전이터 기술부여,activated,,2속성 소울,self,grant_skill,skill=비전이터,n_turns:1,high,섀도우스킬.
+X07867,3,"적 필드 맨 뒤부터 보유 유소울, 혹은 보유 무소울이 없고, 애트로피상태가 없는 유닛 1에게 애트로피 상태 1턴간 부여",activated,"보유 유소울, 혹은 보유 무소울이 없음;애트로피 상태 없음",3속성 소울(연속 사용 시마다 1속성 소울 추가),last_enemy_field_unit,apply_status,status=애트로피,n_turns:1,low,적 필드 맨 뒤부터 조건을 만족하는 첫 유닛. 소울 보유 조건의 논리 범위는 원문 그대로 보류.
+X07867,4,"상태 해제시, 상태 보유유닛의 레벨에 따라 지정된 유닛으로 교체",on_status_end,상태=애트로피,,self,transform_card,card=레벨별 지정 유닛,instant,medium,애트로피 상태 해제 효과.
+X07867,5,1 ~ 3레벨: 마법개구리,on_status_end,애트로피 보유 유닛 레벨 1~3,,self,transform_card,card=마법개구리,instant,high,
+X07867,6,4 ~ 6레벨: 지옥행인,on_status_end,애트로피 보유 유닛 레벨 4~6,,self,transform_card,card=지옥행인,instant,high,
+X07867,7,7레벨 이상: 순수한영혼,on_status_end,애트로피 보유 유닛 레벨 ≥7,,self,transform_card,card=순수한영혼,instant,high,
+X07868,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,AP ≥ 1,,opponent,add_bonus_damage,abs(자신의 코인 수-상대의 코인 수),this_attack,high,X00410 사용자 확정 규칙 적용.
+X07868,2,해당 유닛은 소환시 중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07868,3,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,modify_coin,AC=+1;HC=+1,persistent,low,AC/HC 원문값 보존.
+X07868,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
+X07868,5,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
+X07868,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
+X07868,7,"10개 : C+2, 코인확률+5%",passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07868,8,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,9,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,10,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,11,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,12,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,13,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07868,14,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 단계표.
+X07869,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on_attack,상대에게 데미지를 주지 못함,,opponent,set_stats,ap=0,n_turns:1,high,매료공격.
+X07869,2,몽키대학생→ 몽키수험생: HP+1,passive,상성 방향=몽키대학생→ 몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,
+X07869,3,"몽키대학생→ 몽키수험생: HP+1,AC+1,코인확률+10%",passive,상성 방향=몽키대학생→ 몽키수험생,,self,modify_coin,AC=+1;coin_rate=+10%,while_on_field,low,AC 원문값 보존.
+X07869,4,몽키수험생→ 몽키대학생: HP+1,passive,상성 방향=몽키수험생→ 몽키대학생,,self,modify_stats,hp=+1,while_on_field,medium,
+X07869,5,"몽키수험생→ 몽키대학생: HP+1,AC+1,코인확률+10%",passive,상성 방향=몽키수험생→ 몽키대학생,,self,modify_coin,AC=+1;coin_rate=+10%,while_on_field,low,AC 원문값 보존.
+X07869,6,수험생의휴지→ 몽키수험생: HP+1,passive,상성 방향=수험생의휴지→ 몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,
+X07869,7,"수험생의휴지→ 몽키수험생: HP+1, HC-1, 코인확률+20%",passive,상성 방향=수험생의휴지→ 몽키수험생,,self,modify_coin,HC=-1;coin_rate=+20%,while_on_field,low,HC 원문값 보존.
+X07870,1,AP 1 감소후 x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,modify_stats,ap=-1,this_attack,medium,연속공격.
+X07870,2,x2 의 AP로 공격한다,on_attack,AP ≥ 1,,self,set_attack_power,attack_power=AP×2,this_attack,medium,감소 후 AP의 2배.
+X07870,3,"자신 파괴시, 자신을 파괴한 적 유닛을 제외한 자신 레벨 이상인 적군 필드유닛 전체 AP=0",on_destroy,대상 적 유닛 레벨 ≥ 자신 레벨; 자신을 파괴한 적 제외,,all_enemies,set_stats,ap=0,n_turns:1,medium,매력발산. 파괴한 적 유닛은 대상에서 제외.
+X07870,4,몽키대학생→ 몽키수험생: HP+1,passive,상성 방향=몽키대학생→ 몽키수험생,,self,modify_stats,hp=+1,while_on_field,medium,
+X07870,5,"몽키대학생→ 몽키수험생: HP+1,AC+1,코인확률+10%",passive,상성 방향=몽키대학생→ 몽키수험생,,self,modify_coin,AC=+1;coin_rate=+10%,while_on_field,low,
+X07870,6,몽키수험생→ 몽키대학생: HP+1,passive,상성 방향=몽키수험생→ 몽키대학생,,self,modify_stats,hp=+1,while_on_field,medium,
+X07870,7,"몽키수험생→ 몽키대학생: HP+1,AC+1,코인확률+10%",passive,상성 방향=몽키수험생→ 몽키대학생,,self,modify_coin,AC=+1;coin_rate=+10%,while_on_field,low,
+X07871,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,AP ≥ 1; 상대 DP ≥ 1,,self,modify_stats,ap=+2;hp=+1,this_attack,high,분기공격.
+X07871,2,해당 유닛은 소환시 중급 히어로 상태가 무한턴 부여되어 소환됩니다,on_summon,,,self,apply_status,status=중급히어로,persistent,high,
+X07871,3,1~5개 : AC/HC+1,passive,동일 속성 유소울만 생성하는 아군 지형 1~5개,,self,modify_coin,AC=+1;HC=+1,persistent,low,AC/HC 원문값 보존.
+X07871,4,6~7개 : C+1,passive,동일 속성 유소울만 생성하는 아군 지형 6~7개,,self,modify_coin,coin=+1,persistent,medium,
+X07871,5,8~9개 : AC/HC+2,passive,동일 속성 유소울만 생성하는 아군 지형 8~9개,,self,modify_coin,AC=+2;HC=+2,persistent,low,AC/HC 원문값 보존.
+X07871,6,10개 : C+2,passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin=+2,persistent,medium,
+X07871,7,"10개 : C+2, 코인확률+5%",passive,동일 속성 유소울만 생성하는 아군 지형 10개,,self,modify_coin,coin_rate=+5%,persistent,medium,
+X07871,8,1~5:AP+1,passive,동일 속성 유소울 생성량 1~5,,self,modify_stats,ap=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,9,6~10:HP+1,passive,동일 속성 유소울 생성량 6~10,,self,modify_stats,hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,10,11~15:AP/HP+1,passive,동일 속성 유소울 생성량 11~15,,self,modify_stats,ap=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,11,16:AP/DP/HP+1,passive,동일 속성 유소울 생성량 16,,self,modify_stats,ap=+1;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,12,"17:AP+2,DP/HP+1",passive,동일 속성 유소울 생성량 17,,self,modify_stats,ap=+2;dp=+1;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,13,"18:AP/DP+2,HP+1",passive,동일 속성 유소울 생성량 18,,self,modify_stats,ap=+2;dp=+2;hp=+1,persistent,medium,히어로 상태 공방체 단계표.
+X07871,14,19:AP/DP/HP+2...순으로 증가,passive,동일 속성 유소울 생성량 19 이상,,self,modify_stats,ap=+2;dp=+2;hp=+2;계속 증가,persistent,low,히어로 상태 공방체 단계표.
+X07872,1,방어시 적군 AP가 짝수면 데미지를 받지 않는다,on_defend,공격한 적 유닛 AP가 짝수,,self,reduce_damage_taken,damage=all,this_attack,medium,짝수저주. 해당 방어에서 받는 데미지를 전부 무효화.
+X07873,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨 ≤ 자신 레벨,,opponent,other,파이어볼 발동,instant,low,파이어볼의 구체적 실행(기술 발동/카드 생성 등)이 원문에 없어 보류.
+X07873,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환,on_kill,파괴한 적 유닛 레벨 > 자신 레벨,,last_ally_field_unit,create_card,card=파이어링;type=unit;actionable=false,instant,medium,아군 필드 맨 뒤에 행동 불가 상태로 소환.
+X07874,1,"자신 방어시, 상대의 특수기술을 일반공격 기술로 변환",on_defend,,,opponent,replace_skill,skill=일반공격,this_attack,high,기술방어.
+X07875,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,파괴한 적 유닛 1; 다음 적 유닛은 야수가 아님,,next_enemy_field_unit,transform_card,card=마법개구리,instant,medium,자연의경고. 행동 가능한 다음 적 유닛.
+X07876,1,방어시 적군 유닛 이름수가 자신의 DP가 된다,on_defend,,,self,set_stats,dp=적군 유닛 이름수,this_attack,low,이름수의 정확한 산정(글자 수 등)은 원문만으로 확정하지 않음.
+X07877,1,AP1 이상으로 공격시 모든 필드 빈공간만큼 적군 다음 위치부터의 유닛 DP감소,on_attack,AP ≥ 1,,other,modify_stats,dp=-(전체 필드 빈공간 수),n_turns:1,medium,적 필드 다음 위치부터 후속 유닛들 대상. 다수 유닛 범위가 enum에 없어 other.
+X07878,1,아군적군 준비턴에 남은 무소울의 합만큼 자신의 AP에 더하여 공격한다,on_attack,,,self,set_attack_power,attack_power=AP+아군·적군 준비턴 잔여 무소울 합,this_attack,medium,솔카운터.
+X07879,1,"적군 1 파괴시, 아군 소각장 카드 4장 소각",on_kill,적 유닛 파괴,,ally_discard_pile,discard_card,count=4,instant,high,어둠의부름. 아군 소각장 카드 4장.
+X07879,2,아군 다음 위치 에 마왕의홀을 착용한 암흑광신도 또는 다크템플러 카드 1을 소환,on_kill,적 유닛 파괴; 소각장 카드 4장 소각 완료,,next_ally_field_unit,create_card,card=암흑광신도 또는 다크템플러;equip=마왕의홀;type=unit,instant,medium,두 유닛 중 선택/결정 규칙은 원문에 없어 선택 방식 미확정.
+X07880,1,자신을 파괴시킨 적군1 파괴,on_destroy,자신을 파괴한 적 유닛 존재,,opponent,destroy,,instant,high,블러드스윕.
+X07880,2,아군 백필드 지형 1 파괴,on_destroy,,,ally_backfield_terrain,destroy,,instant,high,블러드스윕.

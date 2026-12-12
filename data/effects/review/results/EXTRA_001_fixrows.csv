@@ -1,0 +1,7 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X02937,1,적군아군의 모든 유니트는 야수 유닛 수만큼 아군과,activated,,,all_allies,deal_damage,hp=-(아군·적군 야수 유닛 수),instant,medium,HP 감소는 DP와 관계없이 직접 적용; 재검수 확인
+X02937,2,야수 유닛 수만큼 아군과 적군의 HP감소.,activated,,,all_enemies,deal_damage,hp=-(아군·적군 야수 유닛 수),instant,medium,HP 감소는 DP와 관계없이 직접 적용; 재검수 확인
+X02946,1,아군의 첫째 유니트의 능력치가 나머지 아군 유니트 2,activated,,,ally_field_unit_2,set_stats,"ap,dp,hp=아군 유닛 1과 동일",n_turns:1,high,부여: 대상과 동일하게 변경; 기간정리1210:R2/Q3
+X02946,2,3 에게 부여된다.,activated,,,ally_field_unit_3,set_stats,"ap,dp,hp=아군 유닛 1과 동일",n_turns:1,high,부여: 대상과 동일하게 변경; 기간정리1210:R2/Q3
+X02964,1,아군의 남은 불소울만큼 적군의 맨마지막 유니트,activated,아군 남은 불소울 수,,last_enemy_field_unit,deal_damage,staged=아군 남은 불소울 수;from=적 필드 맨 뒤,instant,medium,단계별 분배는 방체 단계별 데미지 규칙에 따름; 재검수 수정
+X02964,2,발동 후 남은 불소울 전부 제거.,activated,,,own_player,remove_soul,type=불소울;count=남은 불소울 전체,instant,high,재검수 확인

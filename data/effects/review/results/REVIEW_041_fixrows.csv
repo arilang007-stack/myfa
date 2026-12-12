@@ -1,0 +1,67 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X00087,1,+1 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,AP+1;HP+1,while_equipped,high,∅
+X00087,2,장착한 유닛의 속성에 따라 지정된 소속으로 영구히 변경,on_equip,장착한 유닛의 속성에 따라,∅,equipped_unit,change_affiliation,암흑/불=위나라; 물/빛=오나라; 숲/금속=촉나라; 대지/무=군웅,permanent,medium,∅
+X00087,3,클랜상태를 1턴간 부여,on_equip,∅,∅,equipped_unit,apply_status,status=클랜,n_turns:1,high,재검수 수정
+X00087,4,같은 소속의 유닛 수에 따라 공방체 증가,passive,클랜상태 보유,∅,self,modify_stats,동일 소속 유닛 수 단계별 AP/DP/HP 증가,n_turns:1,medium,∅
+X00097,1,자신 파괴시,on_destroy,대상이 상태 없는 아군 필드 유닛,∅,all_allies,apply_status,status=합심;count=3,n_turns:3,medium,재검수 수정
+X00097,2,자신 파괴시,on_destroy,대상이 상태 없는 적 필드 유닛,∅,all_enemies,apply_status,status=질투;count=3,n_turns:3,medium,재검수 수정
+X00097,3,자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.,on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신 제외 합심공격기술 보유 아군 필드 유닛 AP 합),this_attack,medium,재검수 수정
+X00097,4,"자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,∅,∅,all_allies,reduce_damage_taken,질투방어 보유 아군 필드 유닛 전체가 피해 분담,instant,medium,복합: 질투상태의 방어 효과
+X00099,1,+2 / 0 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+2,while_equipped,high,∅
+X00099,2,"방어시, 아군 다음턴 모든 속성 유소울 1개씩 추가 생성",on_defend,∅,∅,own_player,generate_soul,type=모든 속성;count=1;when=next_turn,instant,medium,재검수 수정
+X00100,1,+2 / 0 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,∅
+X00100,2,AP1 이상 공격시,on_attack,AP≥1; 상대 보유상태 없음,∅,opponent,apply_status,status=하급중독,n_turns:2,medium,재검수 수정
+X00100,3,있으면 공방체 1씩 감소,on_attack,AP≥1; 상대 보유상태 있음,∅,opponent,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X00100,4,DP에 막힐시 공방1씩감소,on_attack,AP≥1; 공격이 DP에 막힘,∅,opponent,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X00100,5,"자신 파괴시, 상대가 상태보유 유닛이면 파괴",on_destroy,상대가 상태보유 유닛,∅,opponent,destroy,상대 유닛 파괴,instant,high,재검수 수정
+X00101,1,+1 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,∅
+X00101,2,장착한 유닛에게 세력상태를 3턴간 부여한다.,on_equip,∅,∅,equipped_unit,apply_status,status=세력,n_turns:3,medium,재검수 수정
+X00101,3,아군 핸드필드에 위치한 자신과 동일한 속성 카드 수 절반(내림)만큼 자신의 AP/HP를 각각 증가시키고,on_status_start,세력상태; 덱포인트 30 미만,∅,equipped_unit,modify_stats,ap=동일 속성 카드 수/2 내림;hp=동일 속성 카드 수/2 내림,n_turns:3,medium,복합 산식
+X00101,4,자신의 덱포인트가 30이상이면 증가수치 1 감소,on_status_start,세력상태; 덱포인트 30 이상,∅,equipped_unit,modify_stats,AP/HP 증가량 각각 -1,n_turns:3,medium,복합: 조건부 산식
+X00101,5,자신에게 세력지원 방어기술을 추가로 부여한다.,on_status_start,세력상태,∅,equipped_unit,grant_skill,skill=세력지원,n_turns:3,medium,재검수 수정
+X00101,6,"자신 파괴시, 아군 핸드필드에 위치한 자신과 동일한 속성 유닛 전체의 AP/HP를 1 증가시킨다.",on_destroy,아군 핸드·필드의 자신과 같은 속성 유닛 전체,∅,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,재검수 수정
+X01360,1,0 / -1 / +2,passive,∅,∅,equipped_unit,modify_stats,dp=-1;hp=+2,while_equipped,high,AP 0은 변화 없음
+X01360,2,+5%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,∅
+X01360,3,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01360,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,감소 HP 산식 효과와 연동
+X01360,5,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신의 감소한 HP),this_attack,medium,재검수 수정
+X01410,1,+2 / +1,passive,∅,∅,equipped_unit,modify_stats,dp=+2;hp=+1,while_equipped,high,AP 0은 변화 없음
+X01410,2,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01410,3,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,광분공격; 감소 HP와 추가데미지 연동
+X01410,4,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신의 감소한 HP),this_attack,medium,재검수 수정
+X01417,1,+1,passive,∅,∅,equipped_unit,modify_stats,hp=+1,while_equipped,high,AP/DP 0은 변화 없음
+X01417,2,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01417,3,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,광분공격; 감소 HP와 추가데미지 연동
+X01417,4,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신의 감소한 HP),this_attack,medium,재검수 수정
+X01425,1,=3,passive,∅,∅,equipped_unit,set_stats,ap=3,while_equipped,high,∅
+X01425,2,연속공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=연속공격,while_equipped,high,∅
+X01425,3,AP 1 감소후,on_attack,AP ≥ 1,∅,self,modify_stats,ap=-1,this_attack,medium,연속공격; 후續 공격력 산식과 연동
+X01425,4,x2 의 AP로 공격한다,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=(자신 AP-1)x2,this_attack,medium,재검수 수정
+X01439,1,=0,passive,∅,∅,equipped_unit,set_stats,dp=0,while_equipped,high,AP 0은 변화 없음
+X01439,2,=4,passive,∅,∅,equipped_unit,set_stats,hp=4,while_equipped,high,∅
+X01439,3,광분공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=광분공격,while_equipped,high,∅
+X01439,4,공격시 자신의 HP=1,on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,광분공격; 감소 HP와 추가데미지 연동
+X01439,5,감소한 HP가 AP에 더해진다.(추가데미지),on_attack,∅,∅,opponent,add_bonus_damage,damage=+(자신의 감소한 HP),this_attack,medium,재검수 수정
+X01472,1,+2 / +1 / +1,passive,∅,∅,equipped_unit,modify_stats,ap=+2;dp=+1;hp=+1,while_equipped,high,∅
+X01472,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드; 핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=소환 소울에 구성된 유소울;count=속성별 1,instant,medium,재검수 수정
+X01473,1,=1,passive,∅,∅,equipped_unit,set_stats,dp=1,while_equipped,high,AP 0은 변화 없음
+X01473,2,+3,passive,∅,∅,equipped_unit,modify_stats,hp=+3,while_equipped,high,∅
+X01473,3,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드; 핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=소환 소울에 구성된 유소울;count=속성별 1,instant,medium,재검수 수정
+X01474,1,+3 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+3;dp=+2,while_equipped,high,HP 0은 변화 없음
+X01474,2,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우 자신의 소환 소울에 구성된 유소울이 속성별로 각각 1씩 생성됩니다,on_discard,듀얼 유닛 또는 아이템 카드; 핸드에서 소각장으로 버릴 때,∅,own_player,generate_soul,type=소환 소울에 구성된 유소울;count=속성별 1,instant,medium,재검수 수정
+X01484,1,=3,passive,∅,∅,equipped_unit,set_stats,ap=3,while_equipped,high,∅
+X01484,2,=5,passive,∅,∅,equipped_unit,set_stats,hp=5,while_equipped,high,DP 0은 변화 없음
+X01484,3,방어이용기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=방어이용,while_equipped,high,∅
+X01484,4,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,∅,self,set_attack_power,attack_power=자신 AP+상대 DP,this_attack,medium,재검수 수정
+X01484,5,HP를 직접 공격한다,on_attack,AP ≥ 1,∅,opponent,ignore_dp,∅,this_attack,medium,방어이용; 앞선 공격력 산정 후 DP 무시
+X01525,1,AP+4,passive,전장의북 장착; 상성카드=스톤아머N,∅,equipped_unit,modify_stats,ap=+4,while_equipped,medium,상성효과
+X01525,2,AC+1,passive,전장의북 장착; 상성카드=스톤아머N,∅,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medium,AC 의미 미확정; C/AC/DC/HC=코인 계열(사용자 확인 12-10)
+X01525,3,-1,passive,∅,∅,equipped_unit,modify_stats,dp=-1,while_equipped,high,∅
+X01525,4,=6,passive,∅,∅,equipped_unit,set_stats,hp=6,while_equipped,high,∅
+X01525,5,+10%,passive,∅,∅,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,∅
+X01525,6,용맹공격기술부여,passive,∅,∅,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,∅
+X01525,7,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨 ≥ 자신 레벨,∅,opponent,add_bonus_damage,damage=+1,this_attack,high,재검수 수정
+X01551,1,+1 / -1 / +2,passive,∅,∅,equipped_unit,modify_stats,ap=+1;dp=-1;hp=+2,while_equipped,high,∅
+X01551,2,강한공포기술,passive,∅,∅,equipped_unit,grant_skill,skill=강한공포,while_equipped,high,∅
+X01551,3,자신보다 낮거나 같은 레벨을 공격시 AP+2,on_attack,상대 레벨 ≤ 자신 레벨,∅,opponent,add_bonus_damage,damage=+2,this_attack,high,재검수 수정
+X01551,4,듀얼 유닛과 아이템 카드는 핸드에서 소각장으로 버릴 경우,on_discard,듀얼 유닛 또는 아이템 카드가 핸드에서 소각장으로 버려짐,∅,own_player,generate_soul,type=소환 소울에 구성된 유소울;count=속성별 1,instant,medium,∅

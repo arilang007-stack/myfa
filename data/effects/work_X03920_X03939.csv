@@ -1,0 +1,40 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X03920,1,아군 핸드 유닛 1 파괴하고,activated,아군 핸드 유닛 1,,ally_hand_unit_one,destroy,,instant,high,
+X03920,2,파괴 유닛 Lv 이하인 적군 / 필드유닛 전체 파괴,activated,대상 레벨≤파괴한 아군 핸드 유닛 레벨,,all_enemies,destroy,,instant,high,
+X03920,3,파괴된 유닛 / 의 유지비 수로 HP 감소,activated,HP 감소량=파괴된 적군 유닛 유지비 합,,all_enemies,modify_stats,hp=-(파괴된 적군 유닛 유지비 합),persistent,medium,HP 감소 적용 대상이 파괴되지 않은 적군 전체인지 원문상 범위 미확정
+X03921,1,카드수만큼 AP/HP 데미지,activated,대상=적군 필드 최고 레벨 유닛 1;피해량=아군 핸드 불속성 카드 수,,other,deal_damage,damage=아군 핸드 불속성 카드 수;stats=AP/HP,instant,medium,최고 레벨 대상 선택은 기존 target enum으로 정확히 표현 불가
+X03922,1,아군 소각장 유닛 2장 소각,activated,아군 소각장 유닛 2장,,ally_discard_pile,move_card,destination=소각 처리;count=2,instant,medium,소각 동작을 move_card로 정확히 표현할 수 없어 의미 보류
+X03922,2,아군 물속성 유닛 전체 원 / 래 상태로 회복하고,activated,아군 필드 물속성 유닛 전체,,all_allies,reset_stats,,instant,medium,원래 상태 회복이 능력치 외 상태도 포함하는지 미확정
+X03922,3,HP+1,activated,아군 필드 물속성 유닛 전체,,all_allies,modify_stats,hp=+1,persistent,high,
+X03923,1,아군 필드 야수 제외 유닛 / 1 파괴 후,activated,아군 필드 야수 능력이 아닌 유닛 1,,all_allies,destroy,,instant,medium,야수 제외 조건에 맞는 대상 중 앞쪽 우선
+X03923,2,아군 필드 야수 / 제외 유닛 전체에 해적선 / 깃발 을 장착시킨다.,activated,아군 필드에서 야수 능력이 아닌 유닛 전체,,all_allies,equip_rule,item=해적선깃발,instant,medium,아이템 이름 원문 띄어쓰기 및 대상 조건 확인 필요
+X03924,1,적군 핸드 유닛 1을 데스 / 상태로 아군 필드맨앞 생성,activated,적군 핸드 유닛 1,,enemy_hand_unit_one,create_card,destination=아군 필드 맨 앞;status=데스,instant,medium,적 핸드 카드를 아군 필드로 소환하는 이동/생성 구분 미확정
+X03924,2,데스 / 상태로,activated,소환된 적군 핸드 유닛 1,,ally_field_unit_1,apply_status,status=데스,n_turns:1,medium,소환 동작과 상태 부여를 분리
+X03924,3,적군 핸드 유닛 1은 자신 / 속성의 1레벨이 된다.,activated,적군 핸드 유닛 1,,enemy_hand_unit_one,transform_card,level=1;affiliation=자신 속성,instant,medium,변경 후 핸드 카드가 원래 소환된 카드와 같은지 추가 확인 필요
+X03926,1,적군 1부터 최대 2까 / 지 공/방/체 단계별 데미 / 지를 준다.,activated,피해량=아군 핸드 유닛 레벨 합;대상 수 최대 2,,enemy_field_unit_1,deal_damage,damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP,instant,medium,최대 2개 대상의 순차 적용 여부는 원문 기준 앞쪽부터
+X03927,1,"하급저주,",activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=하급저주,n_turns:3,high,
+X03927,2,하급 중독 / 상태를 3턴간 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=하급중독,n_turns:3,high,
+X03928,1,방어이용기술 부여.,activated,부여 대상 수=적군 필드 유닛 전체 DP 합,,all_allies,grant_skill,skill=방어이용기술;count=적군 필드 DP 합,permanent,medium,대상 수가 아군 유닛 수보다 클 때 처리 미확정
+X03929,1,아군 유닛 레벨이 / 적군 유닛 레벨 이상이면 / 적군 유닛 =1 / =0 / =1,activated,슬롯별 1:1 비교;아군 레벨≥적군 레벨,,all_enemies,set_stats,ap=1;dp=0;hp=1,persistent,medium,공방체 순서로 1/0/1 설정
+X03930,1,만큼 증가한다.,activated,증가량=아군+적군 핸드 유닛 수;대상=아군 필드 금속 유닛,,all_allies,modify_stats,ap=+(아군 적군 핸드 유닛 수),persistent,high,
+X03931,1,아이템장착은 아이템파괴.,activated,적군 필드 아이템 장착 유닛의 장착 아이템,,equipped_unit,destroy,target=장착 아이템,instant,medium,아이템 자체 파괴를 destroy로 표현;유닛 파괴 아님
+X03931,2,아이템미장착은 AP=0,activated,대상 수=아군 필드 아이템 장착 유닛 수;아이템 미장착 적군 유닛,,all_enemies,set_stats,ap=0,persistent,high,
+X03932,1,적군 카드는 적 필드 맨뒤 / 이동,activated,아군 백필드 모래언덕 카드 수에 해당하는 슬롯의 적군 슬롯 카드,,slot_card,move_card,destination=적군 필드 맨 뒤,instant,medium,슬롯 카드 이동을 slot_card로 표현
+X03932,2,행동불능 된다.,activated,앞 단계에서 이동한 카드가 유닛인 경우,,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,medium,이동한 카드가 유닛이 아닐 경우 적용 여부 미확정
+X03933,1,적 최고레벨 유닛 1이 아군 / 백필드 대지 지형수 이하 / Lv이면 대지 지형수만큼 데 / 미지.,activated,적 최고 레벨 유닛 레벨≤아군 백필드 대지 지형 수;피해량=대지 지형 수,,other,deal_damage,damage=아군 백필드 대지 지형 수;target=적 최고 레벨 유닛 1,instant,medium,최고 레벨 대상 선택 enum 부재
+X03933,2,파괴된 적 슬롯번호로 / 아군 맨앞 대지 지형 파괴.,activated,앞 단계로 적 유닛 파괴 시;대상 지형 슬롯=파괴된 적 유닛 슬롯 번호,,ally_backfield_terrain,destroy,,instant,medium,해당 슬롯의 아군 대지 지형만 파괴
+X03936,1,AP+2,activated,아군 필드 빛속성 유닛 전체,,all_allies,modify_stats,ap=+2,persistent,high,
+X03936,2,HP+2,activated,아군 필드 빛속성 유닛 전체,,all_allies,modify_stats,hp=+2,persistent,high,
+X03937,1,아군 필드 마법유닛 전체의 / DP=*3,activated,아군 필드 마법 유닛 전체,,all_allies,set_stats,dp=3,persistent,high,
+X03938,1,아군 필드 암흑유닛 1의 / HP=1.,activated,아군 필드 암흑 유닛 1,,ally_field_unit_1,set_stats,hp=1,persistent,high,
+X03938,2,감소된 수치로 적군 / 필드 유닛 1부터 방체 단계 / 데미지.,activated,피해량=앞 단계에서 감소한 HP 수치,,enemy_field_unit_1,deal_damage,damage=감소된 HP;order=DP→HP,instant,medium,
+X03939,1,리치로 교체된다.,activated,대상=아군 필드 최고·최저 레벨 유닛을 제외한 나머지 전체,,all_allies,transform_card,card=리치,instant,medium,최고·최저 레벨 동률 및 리치 카드의 구체적 변환 범위 미확정
+X03925,1,아군 소각장 지형을 소각.,activated,아군 소각장 지형 카드 전체,,ally_discard_pile,other,operation=지형 소각,instant,low,허용 operation에 소각장 카드 소각 전용 값 없음
+X03925,2,소각된 지형 수로,activated,증가량=소각된 지형 수,,ally_field_unit_1,modify_stats,ap=+(소각된 지형 수);hp=+(소각된 지형 수),persistent,medium,아군 유닛 1에 적용
+X03925,3,"아군 1,2 / AP/HP 상승.",activated,증가량=소각된 지형 수,,ally_field_unit_2,modify_stats,ap=+(소각된 지형 수);hp=+(소각된 지형 수),persistent,medium,아군 유닛 2에 적용
+X03934,1,아군,activated,레벨=아군 백필드 빈 공간 수+1,,ally_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1;resource=자신 속성 유소울,instant,medium,아군 핸드 유닛 1
+X03934,2,"적군 핸드 유닛 1의 / 레벨은 아군 백필드 빈공간 / +1,",activated,레벨=아군 백필드 빈 공간 수+1,,enemy_hand_unit_one,transform_card,level=아군 백필드 빈 공간 수+1;resource=자신 속성 유소울,instant,medium,적군 핸드 유닛 1
+X03935,2,아군 필드 유닛 1을 적 / 군 필드 맨 뒤에 소환.,activated,아군 필드 유닛 1,,ally_field_unit_1,move_card,destination=적군 필드 맨 뒤,instant,high,필드 유닛 이동
+X03935,3,적군 소각장 맨 뒤 유닛 1을 / 아군 필드 맨 앞에 소환.,activated,적군 소각장 맨 뒤 유닛 1,,enemy_discard_pile,create_card,destination=아군 필드 맨 앞,instant,high,
+X03935,1,아군 소각장 맨 뒤 유닛 1,activated,아군 소각장 맨 뒤 유닛 1,,ally_discard_pile,create_card,destination=적군 필드 맨 뒤,instant,medium,소각장 카드의 필드 소환
+# 허용 값 추가 후보: 최고 레벨 유닛 선택 대상 / 조건에 맞는 최고 레벨 유닛 1개체를 선택 / X03921,X03933

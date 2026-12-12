@@ -1,0 +1,4 @@
+"effect_id","effect_no","source_span","trigger","condition","cost","target","operation","value","duration","confidence","note"
+"X06030","1","아군 소각장 ""숲속의대피처"" 또는 / ""자폭공격""을 1장 삭제후 아군 필","activated","","","ally_discard_pile","discard_card","아군 소각장 숲속의대피처 또는 자폭공격 1장 삭제","instant","high","효과문 기준 분리. target ally_deck는 현재 enum에 없어 other로 처리 후 스키마 확장 검토 필요."
+"X06030","2","드 야수능력 유닛이 4레벨이하면 / AP/HP를 영구히 2, 5레벨이상이면 / AP/HP를 영구히 3 증가시킨다.","activated","","","ally_field_unit_1","modify_stats","아군 필드 야수능력 유닛이 4레벨 이하이면 AP/HP 영구 +2, 5레벨 이상이면 영구 +3","permanent","high","효과문 기준 분리. target ally_deck는 현재 enum에 없어 other로 처리 후 스키마 확장 검토 필요."
+"X06030","3","※ 발동후 아군 핸드 슬롯 1이 빈 / 공간이면 ""숲속의대피처"", 아니면 / ""자폭공격"" 아군 덱 맨위에 생성.","activated","","","other","create_card","발동 후 핸드 슬롯1이 비어 있으면 숲속의대피처, 아니면 자폭공격을 아군 덱 맨위에 생성","instant","medium","효과문 기준 분리. target ally_deck는 현재 enum에 없어 other로 처리 후 스키마 확장 검토 필요."

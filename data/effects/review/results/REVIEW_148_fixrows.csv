@@ -1,0 +1,120 @@
+effect_id,effect_no,source_span,trigger,condition,cost,target,operation,value,duration,confidence,note
+X08732,1,"마법화살 : 적 1 파괴시, 적 필드 유닛 전체 각각 DP를 2 감소시키고 (최소 -1까지 감소)",on_kill,∅,∅,all_enemies,modify_stats,dp=-2;filter=최소 -1까지 감소,n_turns:1,medium,재검수 수정
+X08732,2,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,∅,∅,self,apply_status,status=트레져헌팅;turns=2,n_turns:2,high,재검수 수정
+X08732,3,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,∅,∅,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08732,4,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,∅,∅,self,grant_skill,skill=디토네이트,permanent,high,재검수 수정
+X08732,5,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,∅,∅,all_enemies,replace_skill,skill=일반공격,instant,medium,재검수 수정
+X08732,6,자신 레벨이하인 아군 필드 행동불능 유닛 1을 행동가능으로 변경하여 아군 필드 맨 뒤로 이동시킨다.,on_kill,자신 레벨 이하인 행동불능 아군 유닛이 존재,∅,ally_field_unit_1,move_card,행동가능으로 변경 후 아군 필드 맨 뒤로 이동,instant,medium,원문에 명시된 분기·후속 효과
+X08733,1,"클레이모어 : AP 1 이상 공격시, 자신의 코인이 모두 앞면이면 상대유닛을 파괴시킨 후",on_attack,"AP 1 이상 공격, 자신의 코인이 모두 앞면",∅,enemy_field_unit_1,destroy,상대 유닛 파괴,instant,medium,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08733,2,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,∅,∅,self,apply_status,status=트레져헌팅;turns=2,n_turns:2,high,재검수 수정
+X08733,3,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,∅,∅,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08733,4,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,∅,∅,self,grant_skill,skill=디토네이트,permanent,high,재검수 수정
+X08733,5,기술봉인 상태 : 상태 해제시 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.,on_status_end,∅,∅,all_enemies,replace_skill,skill=일반공격,instant,medium,재검수 수정
+X08733,6,자신의 AP/HP를 영구히 1 증가시키고,on_attack,"AP 1 이상 공격, 자신의 코인이 모두 앞면",∅,self,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정
+X08733,7,자신에게 용맹공격기술을 부여한다.,on_attack,"AP 1 이상 공격, 자신의 코인이 모두 앞면",∅,self,grant_skill,skill=용맹공격기술,this_attack,medium,재검수 수정
+X08734,1,"브루탈비스트 : 적 1 파괴시, 파괴된 상대의 레벨이 자신 레벨 이하이면, 상대의 HP 수치의 절반 (내림)만큼 자신의 HP를 증가시킨 후",on_kill,파괴된 상대 레벨이 자신 레벨 이하,∅,self,modify_stats,hp=+(상대 HP 절반(내림)),permanent,medium,재검수 수정
+X08734,2,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,∅,∅,self,apply_status,status=트레져헌팅;turns=2,n_turns:2,high,재검수 수정
+X08734,3,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,∅,∅,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08734,4,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,∅,∅,self,grant_skill,skill=디토네이트,permanent,high,재검수 수정
+X08734,5,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,∅,∅,all_enemies,replace_skill,skill=일반공격,instant,medium,재검수 수정
+X08734,6,자신의 유지비는 1 영구히 제거하고,on_kill,파괴된 상대의 레벨이 자신 레벨 이하,∅,self,modify_upkeep,유지비-1,permanent,medium,원문에 명시된 분기·후속 효과
+X08734,7,유소울은 영구히 1 증가.,on_kill,파괴된 상대의 레벨이 자신 레벨 이하,∅,self,convert_soul,유소울+1,permanent,medium,원문에 명시된 분기·후속 효과
+X08735,1,"퍼니쉬먼트 : AP 1 이상 공격시, 상대 킬수가 3이상이면 적 핸드 지형 제외 카드 1을 ""승리의함성""으로 교체하고",on_attack,"AP 1 이상 공격, 상대 킬수 3 이상",∅,enemy_hand_card_one,transform_card,지형 제외 핸드 카드 1을 승리의함성으로 교체,instant,medium,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08735,2,섀도우오라(트레져헌팅) : ○○ - 자신에게 트레져헌팅 상태를 2턴간 부여한다.,activated,∅,∅,self,apply_status,status=트레져헌팅;turns=2,n_turns:2,high,재검수 수정
+X08735,3,"트레져헌팅 상태 : 상태 해제시, 지정된 유닛 중 랜덤한 1을 맨 뒤에 소환한다.",on_status_end,∅,∅,last_ally_field_unit,create_card,"시온, 시엔, 디아스, 프레야스타크, 탐험왕 중 랜덤 1 소환",instant,medium,섀도우 및 상태 연동 효과
+X08735,4,섀도우스킬(디토네이트) : ○ - 자신에게 디토네이트 방어기술을 영구히 추가부여한다.,activated,∅,∅,self,grant_skill,skill=디토네이트,permanent,high,재검수 수정
+X08735,5,"기술봉인 상태 : 상태 해제시, 적 필드유닛 전체의 기술을 일반공격기술로 변경한다.",on_status_end,∅,∅,all_enemies,replace_skill,skill=일반공격,instant,medium,재검수 수정
+X08735,6,상대 킬수가 2이하이면 상대의 킬수+1만큼 추가데미지를 준다.,on_attack,"AP 1 이상 공격, 상대 킬수 2 이하",∅,self,add_bonus_damage,damage=+(상대 킬수+1);filter=피해량 가산,this_attack,medium,재검수 수정
+X08736,1,패황의발호 : AP 1 이상으로 공격시 상대 소울 조건부로 패황시리즈 아이템 중 하나를 장착한다.,on_attack,"AP 1 이상 공격, 상대 소울 조건부",∅,self,equip_card,패황 시리즈 아이템 중 하나 장착,instant,low,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08736,2,해당 유닛은 소환시 패황의위엄 오라부여 능력을 가진 유닛을 제외한 아군필드 유닛 전체에게 패황의위엄 오라를 부여합니다.,on_summon,패황의위엄 오라부여 능력을 가진 유닛 제외,∅,all_allies,apply_status,status=패황의위엄오라;turns=무한턴,while_on_field,medium,재검수 수정
+X08736,3,"패황의위엄 : 상태 발동시, 자신이 덱포인트 60미만이면 AP/DP/HP를 1 증가시킨다.",on_status_start,자신 덱포인트 60 미만,∅,self,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,medium,재검수 수정
+X08736,4,"패황의망토 AP+1, 패황의갑주 AP+1, 패황의대부 HP+1, 패황의투구 HP+1, 패황의철장갑 DP+1, 패황의석궁 DP+1, 패황의전투마 AP+1.",passive,아이템 장착=패황의망토,∅,equipped_unit,modify_stats,ap=+1,while_equipped,medium,재검수 수정
+X08736,5,패황의망토 AP+1,passive,아이템 장착=패황의갑주,,equipped_unit,modify_stats,ap=+1,while_equipped,medium,재검수 추가
+X08736,6,패황의망토 AP+1,passive,아이템 장착=패황의대부,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 추가
+X08736,7,패황의망토 AP+1,passive,아이템 장착=패황의투구,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,재검수 추가
+X08736,8,패황의망토 AP+1,passive,아이템 장착=패황의철장갑,,equipped_unit,modify_stats,dp=+1,while_equipped,medium,재검수 추가
+X08736,9,패황의망토 AP+1,passive,아이템 장착=패황의석궁,,equipped_unit,modify_stats,dp=+1,while_equipped,medium,재검수 추가
+X08736,10,패황의망토 AP+1,passive,아이템 장착=패황의전투마,,equipped_unit,modify_stats,ap=+1,while_equipped,medium,재검수 추가
+X08737,1,"고대의힘 : 적 1 파괴시, 파괴한 상대의 레벨에 따라 고대시리즈 아이템 장착.",on_kill,∅,∅,self,equip_card,상대 레벨에 따른 고대 시리즈 아이템 장착,instant,medium,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08737,2,고대의지혜 상태가 바로 부여되고 해제됩니다.,on_summon,∅,∅,self,apply_status,status=고대의지혜,instant,medium,재검수 수정
+X08737,3,"고대의지혜 : 상태 해제시, 아군 필드에 자신을 제외한 덱포인트가 40이상인 유닛이 없으면 자신의 AP를 3, HP를 1 영구히 증가시키고",on_status_end,자신 제외 아군 필드에 덱포인트 40 이상 유닛이 없음,∅,self,modify_stats,ap=+3;hp=+1,permanent,medium,재검수 수정
+X08737,4,아군 필드에 자신을 제외한 덱포인트가 40이상인 유닛이 있으면 자신의 HP를 영구히 1 증가시킨다.,on_status_end,자신 제외 아군 필드에 덱포인트 40 이상 유닛이 있음,∅,self,modify_stats,hp=+1,permanent,medium,재검수 수정
+X08737,5,1레벨 유닛 파괴시 - 고대의반지.,on_kill,파괴한 상대가 1레벨 유닛,∅,self,equip_card,고대의반지 장착,instant,high,상성/레벨별 장착 효과
+X08737,6,2레벨 유닛 파괴시 - 고대의벨트.,on_kill,파괴한 상대가 2레벨 유닛,∅,self,equip_card,고대의벨트 장착,instant,high,상성/레벨별 장착 효과
+X08737,7,3레벨 유닛 파괴시 - 고대의신발.,on_kill,파괴한 상대가 3레벨 유닛,∅,self,equip_card,고대의신발 장착,instant,high,상성/레벨별 장착 효과
+X08737,8,4레벨 유닛 파괴시 - 고대의검.,on_kill,파괴한 상대가 4레벨 유닛,∅,self,equip_card,고대의검 장착,instant,high,상성/레벨별 장착 효과
+X08737,9,5레벨 유닛 파괴시 - 고대의갑옷.,on_kill,파괴한 상대가 5레벨 유닛,∅,self,equip_card,고대의갑옷 장착,instant,high,상성/레벨별 장착 효과
+X08737,10,6레벨 이상 유닛 파괴시 - 고대의투구.,on_kill,파괴한 상대가 6레벨 이상 유닛,∅,self,equip_card,고대의투구 장착,instant,high,상성/레벨별 장착 효과
+X08738,1,"무구장착 : AP 1 이상 공격시, 적 유닛의 AP와 HP 수치를 비교하여 AP 수치가 높으면 여신의투구를, HP 수치가 높으면 여신의검을 장착한다.",on_attack,"AP 1 이상 공격, 적 유닛 AP와 HP 수치 비교",∅,self,equip_card,"AP가 높으면 여신의투구, HP가 높으면 여신의검",instant,medium,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08738,2,섀도우오라(아이템삭제) : ○ - 장착한 아이템 삭제 후 자신의 무소울 1을 NCS소울 1로 영구히 변경후 자신 공체 원본상태에서 2 증가.,activated,∅,∅,self,destroy,target=장착 아이템;filter=삭제,instant,medium,재검수 수정
+X08738,3,자신의 무소울 1을 NCS소울 1로 영구히 변경,activated,∅,∅,self,convert_soul,무소울 1을 NCS소울 1로 변경,permanent,medium,보조 능력 및 상태 효과
+X08738,4,자신 공체 원본상태에서 2 증가.,activated,장착 아이템 삭제 후,∅,self,modify_stats,ap=+2;hp=+2;filter=원본 공체 기준,permanent,medium,재검수 수정
+X08738,5,"섀도우오라(소환소울감소) : ○○ - 아군 핸드 유닛과 아이템 카드의 소환소울을 모두 1소울 감소(무소울부터, 최소 1소울).",activated,∅,∅,ally_hand_all,modify_stats,"summon_soul=-1;filter=무소울부터, 최소 1소울",n_turns:1,medium,재검수 수정
+X08738,6,여신의투구 : DC+1,on_equip,여신의투구 장착,∅,equipped_unit,modify_coin,dp_coin=+1,while_equipped,high,부가·상성 효과
+X08738,7,여신의검 : HC+1,on_equip,여신의검 장착,∅,equipped_unit,modify_coin,hp_coin=+1,while_equipped,high,부가·상성 효과
+X08741,1,"자폭공격 : 자신의 AP/DP/HP를 모두 더해서 공격한다, 공격후 소멸.",on_attack,∅,∅,self,add_bonus_damage,damage=+(AP+DP+HP 합산 공격);filter=피해량 가산,this_attack,medium,재검수 수정
+X08741,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=강한증오,permanent,high,재검수 수정
+X08741,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08741,4,공격후 소멸.,on_attack,∅,∅,self,destroy,자신 파괴,instant,high,부가·상성 효과
+X08743,1,"하급중독공격 : AP1 이상 공격시, 상대 보유상태 없으면 하급중독 2턴부여, 있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소)",on_attack,"AP 1 이상 공격, 상대 보유상태 없음",∅,enemy_field_unit_1,apply_status,status=하급중독,n_turns:2,medium,재검수 수정
+X08743,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=강한증오,permanent,high,재검수 수정
+X08743,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08743,4,있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소),on_attack,상대 보유상태 있음; DP에 막히지 않음,∅,enemy_field_unit_1,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,재검수 수정
+X08743,5,있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소),on_attack,상대 보유상태 있음; DP에 막힘,,enemy_field_unit_1,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 추가
+X08745,1,"광분공격 : 공격시 자신의 HP=1, 감소한 HP가 AP에 더해진다 (추가데미지).",on_attack,∅,∅,self,set_stats,hp=1,this_attack,medium,재검수 수정
+X08745,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=강한증오,permanent,high,재검수 수정
+X08745,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08745,4,감소한 HP가 AP에 더해진다 (추가데미지).,on_attack,∅,∅,self,add_bonus_damage,damage=+(감소한 HP);filter=피해량 가산,this_attack,medium,재검수 수정
+X08746,1,"야수조련 : AP 1 이상으로 공격시 상대가 야수면 상대는 AP,DP=0.",on_attack,"AP 1 이상 공격, 상대가 야수",∅,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
+X08746,2,섀도우스킬(강한증오) : ○○ - 자신에게 강한증오 방어기술을 영구히 추가로 부여한다.,activated,∅,∅,self,grant_skill,skill=강한증오,permanent,high,재검수 수정
+X08746,3,"강한증오 : 자신 파괴시, 적 필드 유닛 전체의 AP/HP를 1 감소시킨다.",on_destroy,∅,∅,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,high,재검수 수정
+X08747,1,"앰버 : 적 1 파괴시, 상대의 레벨이 자신 레벨 이하이면, 아군 핸드 슬롯 1번의 카드를 1레벨의 펌프킹으로 교체한다.",on_kill,상대 레벨이 자신 레벨 이하,∅,ally_hand_card_one,transform_card,핸드 슬롯 1 카드를 1레벨 펌프킹으로 교체,instant,medium,주능력만 1차 기입; 원문에 병기된 부가 능력·상태·상성 효과의 행 분리 미완료
+X08747,2,퍼스트펌프킹 → 문리퍼 : AP+1.,passive,자신이 문리퍼로 변환,∅,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
+X08747,3,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,자신이 퍼스트펌프킹으로 변환,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08747,4,문리퍼 → 퍼스트펌프킹 : AP/HP+2.,passive,문리퍼가 퍼스트펌프킹으로 변환,∅,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
+X08748,1,"적 1 파괴시, 상대의 레벨이 자신 레벨 이하이면, 아군 핸드 슬롯 1번의 카드를 1레벨의 레바테인으로 교체한다.",on_kill,"적 1 파괴시, 상대 레벨이 자신 이하",∅,ally_hand_card_one,transform_card,1레벨 레바테인으로 교체,instant,medium,조건부
+X08748,2,"일반공격, +3 / -1 / +3",passive,레바테인 장착,∅,equipped_unit,modify_stats,ap=+3;dp=-1;hp=+3,while_equipped,medium,재검수 수정
+X08749,1,기선제압 : 적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_defend,적군 레벨이 아군 레벨 이하,∅,self,reduce_damage_taken,받는 데미지 1 감소,this_attack,high,핵심 능력 1차 분류; 보조 능력·공통 상태는 추가 분리 중
+X08749,2,"섀도우오라(북해의제왕) : ○○ - 자신에게 눈물꽃 장착 후, 유지비를 1 증가시킨다.",activated,이미 아이템을 장착한 경우 효과 없음,∅,self,equip_card,눈물꽃 장착,instant,medium,재검수 수정
+X08749,3,"섀도우오라(북해의제왕) : ○○ - 자신에게 눈물꽃 장착 후, 유지비를 1 증가시킨다.",activated,아이템 장착 성공,∅,self,modify_upkeep,upkeep=+1,permanent,medium,재검수 수정
+X08749,4,"눈물꽃 : ●●●, +1 / =2 / +1, +5%",passive,아이템 장착=눈물꽃,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X08749,5,"눈물꽃 : ●●●, +1 / =2 / +1, +5%",passive,아이템 장착=눈물꽃,,equipped_unit,set_stats,dp=2,while_equipped,medium,재검수 추가
+X08749,6,"눈물꽃 : ●●●, +1 / =2 / +1, +5%",passive,아이템 장착=눈물꽃,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,재검수 추가
+X08751,1,연속공격 : AP1 이상으로 공격시 AP 1 감소후 x2 의 AP로 공격한다.,on_attack,AP 1 이상 공격,∅,self,set_attack_power,attack_power=(자신 AP-1)×2,this_attack,medium,재검수 수정
+X08751,2,"섀도우오라(레플리카LX) : ○○ - 자신에게 무도회가면 장착 후, 유지비를 1 증가시킨다.",activated,이미 아이템을 장착한 경우 효과 없음,∅,self,equip_card,무도회가면 장착,instant,medium,재검수 수정
+X08751,3,"섀도우오라(레플리카LX) : ○○ - 자신에게 무도회가면 장착 후, 유지비를 1 증가시킨다.",activated,아이템 장착 성공,∅,self,modify_upkeep,upkeep=+1,permanent,medium,재검수 수정
+X08751,4,"무도회가면 : ●●○, +2 / 0 / +2, +10%",passive,아이템 장착=무도회가면,∅,equipped_unit,modify_stats,ap=+2;hp=+2,while_equipped,medium,재검수 수정
+X08751,5,"무도회가면 : ●●○, +2 / 0 / +2, +10%",passive,아이템 장착=무도회가면,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 추가
+X08752,1,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP1 이상,∅,opponent,set_stats,ap=0,n_turns:1,medium,복합
+X08752,2,"AP1 이상으로 공격시 상대는 AP=0, DP+1.",on_attack,AP1 이상,∅,opponent,modify_stats,dp=+1,n_turns:1,medium,복합
+X08752,3,자신에게 미라쥐젬 장착 후,activated,"섀도우오라(트랜스비스트) 사용, 이미 아이템 장착 시 무효",∅,self,equip_card,미라쥐젬,instant,medium,조건부 장착
+X08752,4,유지비를 1 증가시킨다.,activated,미라쥐젬 장착 성공,∅,self,modify_upkeep,upkeep=+1,permanent,high,재검수 수정
+X08752,5,"+1 / =1 / +1, +10%",passive,미라쥐젬 장착,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,medium,재검수 수정
+X08752,6,"+1 / =1 / +1, +10%",passive,미라쥐젬 장착,,equipped_unit,set_stats,dp=1,while_equipped,medium,재검수 추가
+X08752,7,"+1 / =1 / +1, +10%",passive,미라쥐젬 장착,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,재검수 추가
+X08753,1,"혼령흡수 : 공격시, 적에게 데미지를 주지 못한 경우 상대유닛은 영구히 일반공격,방어기술로 변경 후 자신의 공격과 방어특수능력을 상대유닛의 특수능력으로 변경",on_attack,적에게 데미지를 주지 못함,∅,enemy_field_unit_1,replace_skill,skill=일반공격;filter=공격기술 및 방어기술,permanent,medium,재검수 수정
+X08753,2,"섀도우오라(바스타드) : ○○ - 자신에게 헤일로 장착 후, 유지비를 1 증가시킨다.",activated,이미 아이템을 장착한 경우 효과 없음,∅,self,equip_card,헤일로 장착,instant,medium,재검수 수정
+X08753,3,"섀도우오라(바스타드) : ○○ - 자신에게 헤일로 장착 후, 유지비를 1 증가시킨다.",activated,아이템 장착 성공,∅,self,modify_upkeep,유지비+1,permanent,medium,공통 오라·상태 효과
+X08753,4,자신의 공격과 방어특수능력을 상대유닛의 특수능력으로 변경,on_attack,적에게 데미지를 주지 못함,∅,self,replace_skill,skill=자신의 공격·방어 특수능력을 상대 특수능력으로 변경,permanent,medium,재검수 수정
+X08753,5,"헤일로 : +1 / 0 / +3, +5%",passive,아이템 장착=헤일로,∅,equipped_unit,modify_stats,ap=+1;hp=+3,while_equipped,medium,재검수 수정
+X08753,6,"헤일로 : +1 / 0 / +3, +5%",passive,아이템 장착=헤일로,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,medium,재검수 추가
+X08754,1,"지니스의힘 : 적 1 파괴시, 자신에게 기호제거/기선제압으로 기술이 영구히 변경된 지니스의옷 장착.",on_kill,∅,∅,self,equip_card,item=지니스의옷;filter=기술을 기호제거/기선제압으로 변경,instant,medium,재검수 수정
+X08754,2,기호제거 : AP 1이상 공격시 상대가 보유한 모든 기호를 영구히 제거한 후 공격한다.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,remove_symbol,상대가 보유한 모든 기호 제거,permanent,high,개별 능력 분리
+X08754,3,지니스의옷 : +1 / 0 / +1,passive,아이템 장착=지니스의옷,∅,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,재검수 수정
+X08756,1,노화공격 : AP 1 이상으로 공격시 상대의 AP-2.,on_attack,AP 1 이상 공격,∅,enemy_field_unit_1,modify_stats,ap=-2,n_turns:1,high,재검수 수정
+X08756,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08756,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08757,1,자폭공격 : 자신의 AP/DP/HP를 모두 더해서 공격한다. 공격후 소멸.,on_attack,∅,∅,self,add_bonus_damage,damage=+(AP+DP+HP 합산 공격);filter=피해량 가산,this_attack,medium,재검수 수정
+X08757,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08757,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08758,1,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08758,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08759,1,"하급중독공격 : AP1 이상 공격시, 상대 보유상태 없으면 하급중독 2턴부여, 있으면 공방체 1씩 감소(DP에 막힐시 공방1씩감소).",on_attack,"AP 1 이상 공격, 상대 보유상태 없음",∅,enemy_field_unit_1,apply_status,status=하급중독,n_turns:2,medium,재검수 수정
+X08759,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08759,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08760,1,돌진공격 : 상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,∅,∅,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정
+X08760,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08760,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
+X08761,1,격노 : 방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_damaged,적군 유닛의 공격으로 HP가 감소,∅,self,modify_stats,ap=+(감소한 HP),this_attack,medium,재검수 수정
+X08761,2,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 미만",∅,ally_field_unit_1,modify_stats,ap=+1;hp=+2,n_turns:1,medium,재검수 수정
+X08761,3,"섀도우오라(투지) ○○+○○○ : 자신을 제외한 아군 필드 행동가능한 유닛 1의 덱포인트가 40미만이면 AP 1, HP 2를 증가시키고 덱포인트가 40이상 60미만이면 AP 2, HP 1을 증가시킨다.",activated,"자신 제외 아군 필드 행동가능 유닛, 덱포인트 40 이상 60 미만",∅,ally_field_unit_1,modify_stats,ap=+2;hp=+1,n_turns:1,medium,재검수 수정
