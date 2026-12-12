@@ -9410,7 +9410,7 @@ X03438,3,"아군 핸드필드에 아크엔젤, 발드르 존재시 세라핌으�
 X03439,1,아군 유닛 전체 코인이 사라지고,activated,,,all_allies,modify_coin,coin=0,n_turns:1,high,기간정리1210:R2/Q3
 X03439,2,각각의 코인수만큼 아군 유닛 AP 증가,activated,앞 단계에서 제거되기 전 각 유닛의 코인 수,,all_allies,modify_stats,ap=+(각 유닛의 기존 코인 수),n_turns:1,high,코인 제거 전 수치를 사용
 X03440,1,적군 킬수가 1이상인 유닛은 킬수가 각각의 AP가 된,activated,,,all_enemies,set_stats,ap=각 대상 자신의 킬 수;condition=킬 수≥1,n_turns:1,high,
-X03440,2,AP에 + 을 부여한다,activated,앞 단계에서 AP 설정한 적군 유닛,,all_enemies,set_symbol,ap_symbol=★,n_turns:1,high,"원문 ""+""는 ★ 기호의 오기로 읽음(X03004·X03049와 같은 판단)"
+X03440,2,AP에 + 을 부여한다,activated,앞 단계에서 AP 설정한 적군 유닛,,all_enemies,set_symbol,ap_symbol=★,n_turns:1,high,"사용자 확정 12-12: 원문 ""+""는 ★ 기호(AP에 ★ 부여)"
 X03441,1,"적군 남은 무소울이 0이면 ""아머해츨링""을 다음위치에 소환하고",activated,적군 남은 무소울=0,,next_ally_field_unit,create_card,card=아머해츨링;to=다음 위치,instant,high,적군 남은 무소울 수에 따른 상호 배타적 분기. 다음 위치 소환 규칙에 따라 아군 필드의 다음 위치를 대상으로 기록
 X03441,2,"1이상이면 ""프리즘드래곤""을 다음 위치에 소환한다",activated,적군 남은 무소울≥1,,next_ally_field_unit,create_card,card=프리즘드래곤;to=다음 위치,instant,high,적군 남은 무소울 수에 따른 상호 배타적 분기. 다음 위치 소환 규칙에 따라 아군 필드의 다음 위치를 대상으로 기록
 X03442,1,코인기호를 = 으로 바꾼다,activated,적군 유닛 레벨≥6,,all_enemies,set_symbol,coin_symbol==,n_turns:1,high,
