@@ -9434,6 +9434,7 @@ X03456,2,줄어든 코인수만큼 아군 1의 HP가 증가한다,activated,앞 
 X03457,1,행동불능된다,activated,적군 유닛 레벨≥4; HP>AP,,all_enemies,apply_status,status=행동불능,n_turns:1,high,
 X03458,1,AP = 0 이 된다,activated,적군 필드에 아이템 착용 유닛 존재; 대상은 아이템 미착용,,all_enemies,set_stats,ap=0;target=아이템 미착용 적군 유닛,n_turns:1,high,
 X03459,1,AP와 DP의 합이 HP이하인 적군 유닛은 아군 남은 LP 만큼 공/방/체가 깎인다,activated,적군 AP+DP≤HP,,all_enemies,modify_stats,ap/dp/hp=-(아군 남은 LP),n_turns:1,high,LP=Land Point; LP=0이면 감소량 0
+X03459,2,LP=0,activated,앞 단계 능력치 감소 적용 후,,own_player,modify_lp,lp=0,instant,medium,눈대조1212: 원문 끝 LP=0은 아군 LP를 0으로 만드는 것으로 읽음(앞 문장이 아군 남은 LP만큼 깎는 것이라 소모)
 X03460,1,순수한영혼으로 / 교체한다,activated,적군 맨 뒤 유닛 레벨 ≥ 5,,last_enemy_field_unit,transform_card,card=순수한영혼,instant,high,카드 교체 결과가 필드에 남으므로 persistent; 기간정리1210:R1
 X03461,1,적군 유닛 1에 / 게 HP 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 마법능력 유닛1의 레벨;order=HP,instant,high,
 X03462,1,각각 자신의 킬수x2만큼 / AP/HP를 감소 시킨후,activated,아이템 미착용 적군 유닛,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수×2);hp=-(각 대상 자신의 킬 수×2),n_turns:1,high,
