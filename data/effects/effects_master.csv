@@ -9339,8 +9339,8 @@ X03396,2,그수 이하 lv 의 아군핸드유닛 1 필드 맨뒤로 소환한다
 X03397,1,아군 1 파괴후,activated,,,ally_field_unit_1,destroy,,instant,high,
 X03397,2,아군1 능력과 같은 능력인 아군 적군 전체 유니트를 파괴한다,activated,아군 유닛1의 능력과 동일한 능력 보유,,other,destroy,targets=아군·적군 중 아군 유닛1과 같은 능력인 유닛 전체,instant,medium,비교 기준이 되는 아군 유닛1이 앞 단계에서 파괴된 뒤에도 능력 정보를 참조하는 것으로 읽히나 처리 방식은 불명확
 X03398,1,카드이름수가 공/체가 된다,activated,,,all_allies,set_stats,ap=각 유닛 카드 이름 글자 수;hp=각 유닛 카드 이름 글자 수,n_turns:1,high,
-X03399,1,아군 적군 핸드 빈공간수만큼 소각장 유닛을 소각한 후,activated,,,other,discard_card,count=아군 핸드 빈 공간 수+적군 핸드 빈 공간 수;from=소각장(진영 미확정),instant,medium,사용자 확인: 소각 수량은 양측 핸드 빈 공간 수의 합. 어느 쪽 소각장인지 원문에 없어 미확정
-X03399,2,0까지 감소시킨다,activated,앞 단계 소각 처리 후; 적 AP 감소량=아군 핸드 빈 공간 수,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 빈 공간 수);min=0,n_turns:1,medium,사용자 확인: 적 AP는 아군 핸드 빈 공간 수만큼 감소시켜 0까지 낮춤. 대상은 원문에 별도 지정이 없어 공통 앞쪽 우선 규칙으로 적군 필드 유닛1에 적용
+X03399,1,아군 적군 핸드 빈공간수만큼 소각장 유닛을 소각한 후,activated,,,ally_discard_pile,discard_card,count=아군 핸드 빈 공간 수+적군 핸드 빈 공간 수;from=아군 소각장 유닛,instant,high,사용자 확정 12-12: 소각 대상은 아군 소각장의 유닛. 수량은 양측 핸드 빈 공간 수의 합
+X03399,2,0까지 감소시킨다,activated,앞 단계 소각 처리 후; 적 AP 감소량=아군 핸드 빈 공간 수,,all_enemies,modify_stats,ap=-(아군 핸드 빈 공간 수);min=0,n_turns:1,high,사용자 확정 12-12: 적 필드 유닛 전체 AP를 각각 아군 핸드 빈 공간 수만큼 감소(최저 0)
 X03400,1,아군 필드카드수 만큼 적군 무덤 유닛 소각,activated,유닛 카드,,enemy_discard_pile,discard_card,count=아군 필드 카드 수;from=적군 소각장 유닛,instant,high,재검수 수정
 X03400,2,소각 수 x 10% 만큼 아군 유닛 전체 코인확률 증가,activated,앞 단계에서 실제 소각한 수,,all_allies,modify_coin,coin_rate=+(실제 소각 수×10%),n_turns:1,high,기간정리1210:R2/Q3
 X03401,1,적군 유닛 전체 공/방 감소,activated,,,all_enemies,modify_stats,ap/dp=-(아군·적군 필드 아이템 수 합),n_turns:1,medium,원문은 양측 필드 아이템 수를 기준으로 적군 전체의 AP/DP를 감소시킨다고 명시. 양측 필드에 존재하는 아이템 장수를 합산하는 해석. 각 적군 유닛에 동일한 합계 감소 적용
