@@ -8646,7 +8646,7 @@ X02981,2,적군 10% / 감소한다.,activated,남은 숲소울 수,,all_enemies,
 X02981,3,(남은소울 소각),activated,,,own_player,remove_soul,type=숲소울;count=남은 숲소울 전체,instant,high,숲소울은 숲유소울과 무소울로 구성
 X02982,1,1의 HP 감소.,activated,,,enemy_field_unit_1,modify_stats,hp=-(아군 장비 유닛 1의 AP),n_turns:1,medium,원문에 직접 HP 데미지 설명 없음
 X02983,1,아군 장비 1의 공방체에 / 더한다.,activated,장비능력,,ally_field_unit_1,modify_stats,ap=+(아군 야수 1 AP);dp=+(아군 야수 1 DP);hp=+(아군 야수 1 HP),n_turns:1,medium,대상 아군 장비 유닛은 첫번째 아군 장비능력 유닛으로 해석; 기간정리1210:R2/Q3
-X02984,1,AP가 2배 상승한다.,activated,아이템 착용,,other,modify_stats,ap=×2,n_turns:1,medium,아이템 장착 유닛이 대상이나 적용 진영(아군/적군) 범위가 원문에 없음; 기간정리1210:R2/Q3
+X02984,1,AP가 2배 상승한다.,activated,아이템 착용,,all_allies,modify_stats,ap=×2,n_turns:1,high,사용자확인 12-12: 아군만
 X02985,1,일반공격기술로 변한다.,activated,,,all_enemies,replace_skill,skill=일반공격,n_turns:1,high,기간정리1210:R2/Q3
 X02986,1,아군 일반공격기술 유니트 / 에게 치명공격기술을 부여 / 한다.,activated,일반공격기술,,all_allies,grant_skill,skill=치명공격,n_turns:1,high,치명공격: AP 1 이상 공격 시 상대 HP=1; 기간정리1210:R2/Q3
 X02987,1,적군 첫째 유니트의 AP가 / 적군 전체의 *AP가 된다.,activated,,,all_enemies,set_symbol,ap=*적군 유닛 1의 AP,n_turns:1,medium,*AP가 전체 적군에게 어떤 방식으로 부여되는지 원문만으로 명확하지 않음; 기간정리1210:R2/Q3
