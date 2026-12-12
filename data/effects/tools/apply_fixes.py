@@ -27,6 +27,8 @@ for i,body in ADD:
     if any(r[6]==body[4] and r[7]==body[5] and r[8]==body[6] for r in exist): continue
     no=str(max(int(r[1]) for r in exist)+1)
     idx=max(k for k,r in enumerate(rows) if r[0]==i)
-    rows.insert(idx+1,[i,no]+body); ad+=1
+    new=[i,no]+body
+    if len(rows[idx])==13: new.append(rows[idx][12])  # 발동시점 열은 같은 효과 ID의 값을 따라감
+    rows.insert(idx+1,new); ad+=1
 csv.writer(open(m,'w',encoding='utf-8',newline=''),lineterminator='\n').writerows(rows)
 print('changed',ch,'deleted',dl,'added',ad)

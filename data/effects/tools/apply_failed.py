@@ -12,7 +12,7 @@ for f,ids in files.items():
     p=B+f
     if not os.path.exists(p):continue
     for row in csv.reader(open(p,encoding='utf-8-sig')):
-        if row and row[0] in ids and len(row)==12: rows[row[0]].append(dict(zip(H,row)))
+        if row and row[0] in ids and len(row) in (12,13): rows[row[0]].append(dict(zip(H,row)))
 OPM={'grant_status':'apply_status'}
 TG={'적 필드 유닛 전체':'all_enemies','아군 필드 유닛 전체':'all_allies','all_enemy_field_units':'all_enemies','ally_field_next':'next_ally_field_unit','ally_field_last':'last_ally_field_unit'}
 out=[]

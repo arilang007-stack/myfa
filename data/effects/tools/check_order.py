@@ -12,11 +12,11 @@ lines=[l for l in open(sys.argv[2],encoding='utf-8-sig') if not l.startswith('#'
 rd=list(csv.reader(lines))
 res={}
 def rec(name,ok,detail=''): res[name]=(ok,detail)
-rec('1 헤더 일치',rd[0]==HDR)
+rec('1 헤더 일치',rd[0][:12]==HDR and rd[0][12:] in ([],['발동시점']))
 rows=[]; badcols=0
 for r in rd[1:]:
     if not r or all(not c for c in r): continue
-    if len(r)!=12: badcols+=1; continue
+    if len(r) not in (12,13): badcols+=1; continue
     rows.append(dict(zip(HDR,r)))
 rec('1 모든 행 12열',badcols==0,f'{badcols}행 불량')
 ids={r['effect_id'] for r in rows}
