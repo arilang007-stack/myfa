@@ -9967,9 +9967,9 @@ X03802,1,행동불능상태가 된다.,activated,적군 필드 맨 뒤 유닛,,l
 X03803,1,3Lv 이상의 / 유닛수로 적군 전체 공방체 / 를 나눈다.(올림),activated,나눗셈 기준=적군 필드 3레벨 이상 유닛 수,,all_enemies,set_stats,ap=ceil(현재 AP/3레벨 이상 유닛 수);dp=ceil(현재 DP/3레벨 이상 유닛 수);hp=ceil(현재 HP/3레벨 이상 유닛 수),n_turns:1,medium,각 유닛 공방체를 해당 유닛 수로 나누는 것으로 해석,방어
 X03804,1,"아군적군 필드 유닛 전체의 / 합이 홀수면 아군 전체 / 코인 50% 증가,",activated,아군·적군 필드 유닛 수 합이 홀수,,all_allies,modify_coin,coin_rate=+50%,n_turns:1,medium,코인 수 자체의 50%인지 코인 확률인지 원문만으로 불명확; C/AC/DC/HC=코인 계열(사용자 확인 12-10); 기간정리1210:R2/Q3,공격
 X03804,2,짝수면 / 적군 전체 코인 50% 감소.,activated,아군·적군 필드 유닛 수 합이 짝수,,all_enemies,modify_coin,coin_rate=-50%,n_turns:1,medium,코인 수 자체의 50%인지 코인 확률인지 원문만으로 불명확; C/AC/DC/HC=코인 계열(사용자 확인 12-10); 기간정리1210:R2/Q3,공격
-X03805,1,각자의 소각장 / 맨 아래부터의 마법 카드 / 와차례대로 교체된다.,activated,아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응,,other,other,action=각 진영 핸드 지형 카드를 해당 진영 소각장 맨 아래부터 마법 카드와 교체,instant,low,"교체가 카드 이동/서로 교환 중 어느 방식인지, 소각장 마법이 없거나 수가 부족할 때 처리 불명확",공격
-X03806,1,아군 유닛 전체 레벨 합으 / 로 적군 첫번째 유닛부터 / 공/방/체 단계별 데미지.,activated,피해량=아군 필드 유닛 전체 레벨 합;적군 1부터 순서대로,,all_enemies,deal_damage,damage=아군 필드 유닛 레벨 합;order=AP→DP→HP;start=적군 1,instant,medium,단계별 피해의 세부 산식 및 중단 조건은 원문에 없음,공격
-X03806,2,아군 유닛 각각 자신 속성 / 의 1레벨이 된다.,activated,아군 필드 유닛 전체,,all_allies,modify_level,level=1;affiliation=각 유닛 자신의 속성,n_turns:1,low,레벨을 1로 설정하는 것 외에 카드 자체/종족 변경 여부는 불명확,공격
+X03805,1,각자의 소각장 / 맨 아래부터의 마법 카드 / 와차례대로 교체된다.,activated,아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응,,other,other,"action=각 진영 핸드의 지형 카드를 순서대로, 같은 진영 소각장의 맨 아래(가장 오래된) 마법 카드와 자리 교환(지형 카드는 소각장으로 감); 소각장 마법이 모자라면 남은 지형 카드는 그대로",instant,medium,"추정(합리적 선택) 12-12: ""교체""를 핸드 지형 카드가 소각장으로 가고 소각장 마법 카드가 그 자리로 오는 것으로 읽음. 앞 번호 지형부터 소각장 맨 아래 마법부터 차례로 짝",공격
+X03806,1,아군 유닛 전체 레벨 합으 / 로 적군 첫번째 유닛부터 / 공/방/체 단계별 데미지.,activated,피해량=아군 필드 유닛 전체 레벨 합;적군 1부터 순서대로,,all_enemies,deal_damage,damage=아군 필드 유닛 레벨 합(행2 적용 전 값);order=적군 첫 유닛부터 AP→DP→HP 단계별로 소진(한 유닛을 다 소진하면 남은 피해가 다음 유닛으로 이어짐),instant,medium,추정(합리적 선택) 12-12: 샌드레이브와 같은 단계별 소진. 레벨 합은 행2로 레벨이 1이 되기 전에 계산,공격
+X03806,2,아군 유닛 각각 자신 속성 / 의 1레벨이 된다.,activated,아군 필드 유닛 전체,,all_allies,modify_level,level=1;affiliation=각 유닛 자신의 속성,n_turns:1,medium,"추정(합리적 선택) 12-12: 각 아군 유닛의 레벨이 1이 되고, 자기 속성은 유지된다고 읽음. 행1(피해) 계산이 끝난 뒤 적용",공격
 X03807,1,HP에 +부여,activated,아군 필드 맨 뒤 유닛의 킬 수=해당 유닛 레벨,,last_ally_field_unit,set_symbol,hp_symbol=★,n_turns:1,high,"사용자 확정 12-12: 원문 ""+""는 ★ 기호(+라는 기호는 없고 모두 ★)",방어
 X03808,1,자신 핸드의 유닛 수만큼 / HP가 감소한다.,activated,각 유닛 소유자의 핸드 유닛 수,,other,modify_stats,hp=-(각 소유자 핸드 유닛 수),n_turns:1,medium,아군·적군 필드 전체에 각 소유자의 핸드 유닛 수를 적용,공격
 X03809,1,"적 필드 최고 레벨 유닛1 / 이 7레벨 이상이면 스켈 / 톤으로 교체,",activated,적군 필드 최고 레벨 유닛 1의 레벨≥7,,enemy_field_unit_1,transform_card,card=스켈톤,instant,medium,최고 레벨 동률이면 공통 규칙에 따라 앞쪽 유닛 우선; 기간정리1210:R1,공방
@@ -10000,11 +10000,11 @@ X03817,1,적군 마법 1을 필드 맨뒤로 / 이동시키고,activated,적군 
 X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,transform_card,card=적군 핸드 유닛 1;replace=적군 필드 마법 1,instant,low,필드 마법 1과 핸드 유닛 1을 교체하는 것으로 분류;두 카드의 위치 처리 세부 방식은 미확정,공격
 X03818,1,3턴 동안 중급저주상태 / 를 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=중급저주;coin_rate=-30%,n_turns:3,high,부가설명: 코인확률 30퍼센트 감소,방어
 X03819,1,적 필드 2레벨 이하 유닛1 / 파괴 후,activated,적군 필드 유닛 1의 레벨≤2,,enemy_field_unit_1,destroy,,instant,high,,공격
-X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,,instant,low,'다음 유닛'의 슬롯 재지정 및 비교 기준 레벨은 원문상 모호,공격
-X03819,3,파괴수만큼 아군 킬수 증가,activated,증가량=이번 효과로 파괴한 적군 유닛 수,,other,other,kill_count=+(파괴한 적군 유닛 수),instant,low,킬 수 증가가 아군 필드 유닛별인지 플레이어 집계인지 불명확,공격
+X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,조건=바로 다음 적군 필드 유닛(앞 행에서 파괴한 뒤 맨 앞이 된 유닛)의 레벨 홀짝이 앞서 파괴한 유닛과 같으면 파괴,instant,medium,추정(합리적 선택) 12-12: 원문대로 한 번만 더 확인(최대 2기 파괴). 연쇄 반복으로 읽지 않음,공격
+X03819,3,파괴수만큼 아군 킬수 증가,activated,증가량=이번 효과로 파괴한 적군 유닛 수,,other,other,kill_count=+파괴한 적군 유닛 수;대상=아군 필드 유닛 각각,instant,medium,"추정(합리적 선택) 12-12: ""아군 킬수""를 아군 필드 유닛 각각의 킬 수에 파괴 수만큼 더하는 것으로 읽음",공격
 X03820,1,장거리공격기술 / 부여한다.,activated,아군 핸드·필드의 마법 능력 유닛 전체,,other,grant_skill,skill=장거리공격,n_turns:1,high,아군 핸드와 필드에 걸친 대상,공격
 X03821,1,적군에 각각 0 까지 AP-4.,activated,각 적군 유닛 AP를 4 감소시키되 0에서 제한,,all_enemies,modify_stats,ap=-4;min=0,n_turns:1,high,,방어
-X03821,2,남는 수치는 아군 첫 유닛 / 부터 대응하여 방체 단계 / 데미지.,activated,앞 단계에서 0 제한으로 적용되지 못한 AP 감소량,,all_allies,deal_damage,damage=적군 AP 감소 잔여량;order=DP→HP;start=아군 1,instant,low,잔여량 집계 방식 및 방체 단계별 산식 미확정,방어
+X03821,2,남는 수치는 아군 첫 유닛 / 부터 대응하여 방체 단계 / 데미지.,activated,앞 단계에서 0 제한으로 적용되지 못한 AP 감소량,,ally_field_unit_1,deal_damage,"damage=적군 유닛 k의 AP 감소 잔여량(4-감소 전 AP, 0 제한으로 못 깎은 몫);대응=적군 k번째 유닛의 잔여량이 아군 k번째 유닛에게;order=DP→HP 단계별",instant,medium,"추정(합리적 선택) 12-12: ""대응하여""를 적군 유닛 순서와 아군 유닛 순서를 1:1로 맞춘다는 뜻으로 읽음(의욕상실과 같은 순서 짝짓기)",방어
 X03822,1,공체를 / 바꾼다.,activated,아군 필드 유닛 1과 적군 필드 맨 뒤 유닛,,other,swap_stats,ally_ap<->enemy_ap;ally_hp<->enemy_hp,n_turns:1,high,두 유닛의 AP와 HP를 서로 교환,방어
 X03823,1,유닛 HP 데미지.,activated,피해량=아군 핸드·필드 야수 능력 유닛 수,,last_enemy_field_unit,deal_damage,damage=아군 핸드·필드 야수 능력 유닛 수;order=HP,instant,high,,공격
 X03824,1,행동 / 불능 상태로 맨 뒤로 이동,activated,아군·적군 각자 남은 소울 이하 레벨의 핸드 마법 1장,,other,move_card,to=각 진영 핸드 맨 뒤;status=행동불능,instant,medium,각 진영에서 각각 조건에 맞는 마법 1장을 선택;행동불능 상태를 유지한 채 핸드 맨 뒤로 이동하는 것으로 해석,공방
