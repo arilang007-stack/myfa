@@ -652,7 +652,7 @@ X00241,2,자신에게 제거한 방어기술을 영구히 추가부여,on_attack
 X00241,3,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드; 소환시 및 이후 매턴,,all_enemies,transform_card,양측 핸드·필드의 상태/섀도우 능력 유닛을 일반 유닛으로 변경,permanent,medium,
 X00242,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,hp=+3,while_equipped,high,
 X00243,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,
-X00243,2,AC+1,passive,,,own_player,modify_coin,ap_coin=+1,while_equipped,high,
+X00243,2,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,high,
 X00243,3,+15%,passive,,,equipped_unit,modify_coin,coin_rate=+15%,while_equipped,low,효과 기준 불명
 X00244,1,"적 1파괴시, 자신 HP +2",on_kill,적 1 파괴,,self,modify_stats,hp=+2,this_attack,high,
 X00245,1,"AP 1이상 공격시, 자신의 AP와 적 AP의 홀짝이 같으면 해당 적 유닛 AP=0",on_attack,AP 1이상; 자신의 AP와 적 AP 홀짝 동일,,opponent,set_stats,ap=0,n_turns:1,medium,홀짝 비교
@@ -731,7 +731,7 @@ X00293,1,+2 / =2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=2(고정);hp=
 X00294,1,+2 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=+2;hp=0,while_equipped,high,
 X00295,1,+2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+3,while_equipped,high,
 X00296,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,
-X00296,2,AC+1,passive,,,own_player,modify_coin,ap_coin=+1,while_equipped,high,
+X00296,2,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,high,
 X00296,3,+15%,passive,,,equipped_unit,modify_coin,coin_rate=+15%,while_equipped,low,증가율의 적용 기준 불명
 X00297,1,상성카드 : 스켈톤몸통,passive,,,equipped_unit,none,,instant,high,안내 문구
 X00297,2,상성효과 : AP+1.,passive,상성카드=스켈톤몸통,,self,modify_stats,ap=+1,while_on_field,medium,상성 조건부
@@ -865,7 +865,7 @@ X00365,1,0 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+2,while_e
 X00365,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,low,증가율 적용 기준 불명
 X00366,1,+2 / =1 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=1(고정);hp=+1,while_equipped,high,
 X00367,1,+2 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=0,while_equipped,high,
-X00367,2,AC+1,passive,,,own_player,modify_coin,ap_coin=+1,while_equipped,high,
+X00367,2,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,high,
 X00368,1,0 / 0 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=0,while_equipped,high,
 X00368,2,해당 카드는 3글자 카드입니다.,other,,,game,none,,instant,high,글자 수 설명
 X00369,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
@@ -5691,7 +5691,7 @@ X02100,2,+2,passive,,,equipped_unit,modify_stats,hp=+2,while_equipped,high,Claud
 X02101,1,+1 / +1 / +1,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+1,while_equipped,high,
 X02101,2,-10%,passive,,,equipped_unit,modify_coin,coin_rate=-10%,while_equipped,high,
 X02101,3,일격필살기술부여,passive,,,equipped_unit,grant_skill,skill=일격필살,while_equipped,medium,재검수 수정
-X02101,4,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1,,opponent,destroy,,instant,medium,일격필살 기술 효과
+X02101,4,적 유니트 코인이 모두 앞 면이면 상대유닛 파괴,on_attack,AP ≥ 1; 적 유닛 코인이 모두 앞면,,opponent,destroy,,instant,medium,일격필살 기술 효과
 X02102,1,+1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=+1;hp=+2,while_equipped,high,
 X02102,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,high,
 X02102,3,기선제압기술부여,passive,,,equipped_unit,grant_skill,skill=기선제압,while_equipped,medium,재검수 수정
@@ -5738,7 +5738,7 @@ X02112,1,0 / +2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+2;hp=0,while_e
 X02112,2,DP+1,passive,상성 조건 충족,,other,modify_stats,dp=+1,while_equipped,medium,상성효과; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
 X02113,1,0 / ▲2 / 0,passive,,,equipped_unit,set_symbol,symbol=▲;filter=DP;amount=2,while_equipped,high,
 X02113,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,
-X02113,3,HP+1,passive,상성 조건 충족,,other,modify_stats,hp=+1,while_equipped,medium,상성효과; 상성 지정 카드가 대상이나 현재 target 허용값에 카드명 지정 항목이 없어 other로 보류
+X02113,3,HP+1,passive,상성카드=그리핀라이더,,equipped_unit,modify_stats,hp=+1,while_equipped,medium,"눈대조1212: 상성효과, 상성카드는 그리핀라이더(장착 유닛이 대상)"
 X02114,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while_equipped,high,
 X02114,2,방어무시기술부여,passive,,,equipped_unit,grant_skill,skill=방어무시,while_equipped,medium,재검수 수정
 X02114,3,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시 기술 효과
@@ -8024,7 +8024,7 @@ X02707,2,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,medi
 X02707,3,"적 1 파괴시, 적 필드 행동가능 다음 유닛 1의 AP/DP/HP를 1씩 감소시킨다",on_kill,적 1 파괴시,,next_enemy_field_unit,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,medium,
 X02708,1,+2 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+2;dp=0;hp=+1,while_equipped,high,
 X02708,2,+10%,passive,,,equipped_unit,modify_coin,coin_rate=+10%,while_equipped,medium,퍼센트 수치를 코인율로 해석
-X02708,3,"AP 1 이상 공격시, 상대에게 방체 단계별 데미지를 준다",on_attack,AP ≥ 1,,opponent,deal_damage,방체 단계별 데미지,this_attack,low,방체 단계별 산식 미기재
+X02708,3,"AP 1 이상 공격시, 상대에게 방체 단계별 데미지를 준다",on_attack,AP ≥ 1,,opponent,pierce_dp,,this_attack,medium,눈대조1212: 관통공격 = 상대 DP도 깎는 방체 단계별 데미지(다른 관통공격 아이템과 같은 표기로 통일)
 X02709,1,-1 / +1 / +2,passive,,,equipped_unit,modify_stats,ap=-1;dp=+1;hp=+2,while_equipped,high,
 X02709,2,방어이용공격기술부여,passive,,,equipped_unit,grant_skill,skill=방어이용,while_equipped,high,재검수 수정
 X02709,3,상대의 DP를 자신의 AP에 더해,on_attack,AP ≥ 1,,self,set_attack_power,AP+상대DP,this_attack,high,
