@@ -11060,7 +11060,7 @@ X04424,1,"적 필드 유닛 전체는 코인수가 0이 되고,",activated,적�
 X04424,2,감소된 코인수만큼 아군 필드 유닛 1의 코인수 증가(최대5).,activated,앞 단계에서 제거된 코인 수,,ally_field_unit_1,modify_coin,coin=+제거된 코인 수;max=5,n_turns:1,high,"제거된 코인 수만큼 아군 필드 유닛1의 코인 수 증가, 최대 5.",공방
 X04425,1,적 필드 유닛수가 아군 필드 유닛의 DP가 된다.,activated,,,all_allies,set_stats,dp=적군 필드 유닛 수;target=아군 필드 유닛 전체,n_turns:1,high,적군 필드 유닛 수를 아군 필드 유닛 전체의 DP로 설정한다. 원문 복수 표현에 따라 아군 필드 전체 대상.,방어
 X04426,1,해당 마법 레벨과 같은 적 필드 유닛 1을 해당 마법으로 교체(행동불능).,activated,적군 필드 유닛 레벨=이 마법 레벨,,enemy_field_unit_1,transform_card,card=이 마법;status=행동불능,instant,high,동일 레벨 적군 필드 유닛1을 이 마법으로 교체.,공방
-X04426,2,실패시 1소울 증가하여 아군 핸드 빈공간에 재생성.,activated,앞 단계 교체 실패;아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=이 마법;to=아군 핸드 빈 공간;cost_change=소울 1 증가,instant,low,실패시 원문은 '1소울 증가'. 레벨 +1로 단정하지 않고 소울 비용 변경으로 보류.,공방
+X04426,2,실패시 1소울 증가하여 아군 핸드 빈공간에 재생성.,activated,앞 단계 교체 실패;아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=이 마법;to=아군 핸드 빈 공간;cost_change=무소울 +1(레벨 +1),instant,medium,"추정(합리적 선택) 12-12: ""1소울 증가""를 레벨(소울 합)이 1 올라가는 것으로 읽고, 색 소울은 정해지지 않아 무소울 1 증가로 둠",공방
 X04427,1,"아군 핸드 유닛 1파괴,",activated,아군 핸드 유닛 1 존재,,ally_hand_card_one,destroy,,instant,high,아군 핸드 유닛1 파괴.,공방
 X04427,2,아군 LP ×2.,activated,,,own_player,modify_lp,lp=현재 LP×2,instant,high,아군 LP를 2배로 변경.,공방
 X04428,1,유닛카드가 많으면 적 필드 유닛 HP-2.,activated,적군 핸드 유닛 카드 수>적군 핸드 마법 카드 수,,all_enemies,modify_stats,hp=-2,n_turns:1,high,유닛 카드가 더 많으면 적군 필드 유닛 전체 HP 2 감소.,공방
@@ -11105,7 +11105,7 @@ X04448,1,"5번, 10번 지형은 영구히 무소울 1을 추가로 생성한다.
 X04449,1,아군 필드 유닛 AP+1.,activated,,,all_allies,modify_stats,ap=+1,n_turns:2,high,아군 필드 유닛 전체 AP 1 증가.; 아이콘 아래 숫자 2=유지 2턴(사용자 확정 12-12),공격
 X04449,2,적 필드 유닛 전체에게 하급분노상태 2턴간 부여.,activated,,,all_enemies,apply_status,status=하급분노;ap=+4;dp=-2,n_turns:2,high,"적군 필드 전체에 하급분노 2턴. 상태 효과 AP+4, DP-2.",공격
 X04450,1,핸드 유닛 1 아군 필드 맨 뒤에 소환.,activated,아군 필드 유닛 능력 수≥20;아군 핸드 유닛 능력이 필드 유닛과 다름,,last_ally_field_unit,move_card,from=아군 핸드 유닛1;to=아군 필드 맨 뒤;filter=필드 유닛과 능력이 다른 유닛;status=소환,instant,medium,"아군 필드 유닛 능력 수가 20 이상이고, 필드 유닛과 능력이 다른 아군 핸드 유닛1을 아군 필드 맨 뒤에 소환. 능력 수 집계 범위는 미확정.",방어
-X04451,1,이름수 합의 차이를 비교하여 적 1부터 HP단계 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=abs(아군 필드 유닛 이름 수 합-적군 필드 유닛 이름 수 합);count=min(아군·적군 필드 유닛 수);order=HP;start=적군1,instant,low,대상 수와 이름 수 합의 집계 범위 문장 구조가 모호해 low로 표시.,공격
+X04451,1,이름수 합의 차이를 비교하여 적 1부터 HP단계 데미지,activated,,,enemy_field_unit_1,deal_damage,"n=min(아군 필드 유닛 수, 적군 필드 유닛 수);damage=|앞에서 n장 아군 유닛 이름 글자 수 합 - 앞에서 n장 적군 유닛 이름 글자 수 합|;stat=HP;적 유닛 1부터 단계별로 소진(한 유닛 HP를 다 깎으면 남은 피해가 다음 유닛으로)",instant,medium,추정(합리적 선택) 12-12: 각 진영에서 앞에서 n장씩 짝지어 이름 글자 수 합의 차이(절댓값)를 구하고 적 앞 유닛부터 HP에 단계 피해로 읽음,공격
 X04452,1,"AP=*00이 되고,",activated,적군 필드 유닛1·2·3 중 동일 특수능력 보유 유닛 2개 이상,,all_enemies,set_stats,ap=★00;filter=조건을 만족하는 적군 필드 유닛1·2·3,n_turns:1,high,조건을 만족하는 적군 유닛 AP를 고정값 ★00으로 설정.,공방
 X04452,2,DP/HP에 ▼기호를 부여한다.,activated,앞 단계 조건 충족,,all_enemies,set_symbol,"stats=DP,HP;symbol=▼;filter=앞 단계 조건 대상",n_turns:1,high,조건을 만족하는 적군 유닛 DP·HP에 ▼ 기호 부여.,공방
 X04453,1,적 핸드카드는 무소울이 모두 해당 카드 속성의 유소울로 변경된다.,activated,,,enemy_player,convert_soul,from=무소울;to=해당 카드 속성 유소울;exclude=지형,n_turns:1,high,지형을 제외한 적 핸드 카드의 무소울을 각 카드 속성의 유소울로 변경.,공방
@@ -11179,7 +11179,7 @@ X04491,3,행동불능된 유닛 레벨 차이만큼 적 전체 공방체 단계�
 X04492,1,회피상태 1턴간 부여하여 필드 다음 위치에 소환.,activated,,,next_ally_field_unit,create_card,card=지저습격;count=1;ap=아군 백필드 지형 수;hp=아군 LP;status=회피;duration=1턴;to=next,n_turns:1,high,지저습격을 임시 능력치로 생성하고 1턴 회피 부여. 회피 상태는 소울코스트 시 덱으로 이동.,공격
 X04493,1,아군 핸드 카드 1을 덱으로 이동 후,activated,적 필드 카드 이름 글자 수=아군 핸드 카드1 이름 글자 수,,own_player,move_card,from=아군 핸드 카드1;to=아군 덱,instant,high,"아군 핸드 카드1을 아군 덱으로 이동한 뒤, 그 카드와 이름 글자 수가 같은 적군 필드 카드 중 앞쪽 첫 번째를 적군 핸드로 이동한다.",방어
 X04493,2,로 이동.,activated,적 필드 카드 이름 글자 수=아군 핸드 카드1 이름 글자 수,,enemy_player,move_card,from=조건을 만족하는 적 필드 카드1;to=적군 핸드,instant,high,"아군 핸드 카드1을 아군 덱으로 이동한 뒤, 그 카드와 이름 글자 수가 같은 적군 필드 카드 중 앞쪽 첫 번째를 적군 핸드로 이동한다.",방어
-X04494,1,아군 핸드 카드 - 아군 필드 유닛수만큼 HP데미지.,activated,,,all_enemies,deal_damage,target_count=아군 핸드 카드 수-아군 필드 유닛 수;damage=동일한 차이;order=HP,instant,low,핸드 카드 수와 필드 유닛 수의 차이를 대상 수와 피해량에 동일 적용. 음수일 때 처리 불명.,공격
+X04494,1,아군 핸드 카드 - 아군 필드 유닛수만큼 HP데미지.,activated,,,all_enemies,deal_damage,"N=max(0, 아군 핸드 카드 수 - 아군 필드 유닛 수);대상=적군 필드 유닛 앞에서 N장;damage=각각 N(HP)",instant,medium,추정(합리적 선택) 12-12: 차이가 음수나 0이면 효과 없음으로 읽음. 대상 수와 피해량이 같은 N,공격
 X04495,1,아군 필드 유닛 전체 AP와 HP +3.,activated,abs(아군 백필드 지형 수-아군 덱 카드 수)≤10,,all_allies,modify_stats,ap=+3;hp=+3,n_turns:1,high,백필드 지형 수와 덱 수 차이 절대값이 10 이하이면 아군 필드 전체 AP·HP 3 증가.,공방
 X04496,1,"레벨 차이가 홀수인 유닛은 공방체 1증가,",activated,필드 유닛; 아군 필드 유닛1과의 레벨 차이 홀수,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 수정,공격
 X04496,2,"레벨 차이가 홀수인 유닛은 공방체 1증가,",activated,필드 유닛; 아군 필드 유닛1과의 레벨 차이 홀수,,all_enemies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,재검수 추가,공격
@@ -11191,7 +11191,7 @@ X04498,1,적 필드 유닛 앞에서부터 공방체 단계별 데미지.,activa
 X04499,1,"아군 필드 유닛1의 DP는 00이 되고,",activated,,,ally_field_unit_1,set_stats,dp=0,n_turns:1,high,아군 필드 유닛1 DP를 00으로 설정.,방어
 X04499,2,"감소된 수치만큼 적 필드 유닛 1,2의 공체가 감소한다.",activated,앞 단계에서 감소된 DP 수치,,enemy_field_unit_1,modify_stats,ap=-감소된 DP;hp=-감소된 DP,n_turns:1,high,재검수 수정,방어
 X04499,3,"감소된 수치만큼 적 필드 유닛 1,2의 공체가 감소한다.",activated,앞 단계에서 감소된 DP 수치,,enemy_field_unit_2,modify_stats,ap=-감소된 DP;hp=-감소된 DP,n_turns:1,high,재검수 추가,방어
-X04500,1,아군 핸드 지형 카드 전체를 함정 카드로 교체한다.,activated,,,own_player,transform_card,card=함정 카드,instant,medium,각 지형을 어떤 함정으로 바꾸는지 원문에 특정되지 않음.,공격
+X04500,1,아군 핸드 지형 카드 전체를 함정 카드로 교체한다.,activated,,,own_player,transform_card,"card=함정(M00019, 마법 카드);대상=아군 핸드 지형 카드 전체를 각각 이 카드로 교체",instant,medium,"추정(합리적 선택) 12-12: 카드 이름 ""함정""(M00019)이 있고 함정파기도 ""함정"" 생성이라 같은 카드로 읽음",공격
 X04501,1,코인효과를 C+1 효과로 영구히 변경한다.,activated,,,own_player,other,coin_effect=C+1;filter=아군 핸드 금속 아이템,permanent,high,아군 핸드 금속 아이템의 코인효과를 C+1로 영구 변경. 코인효과 변경 전용 operation이 없어 other.,공방
 X04502,1,각각 아군 필드 유닛과의 DP차이(절대값)로 HP데미지.,activated,,,all_enemies,deal_damage,damage=abs(대응 아군 유닛 DP-적군 유닛 DP);matching=마주보는 슬롯;order=HP,instant,high,마주보는 양측 유닛 DP 차이 절대값만큼 적군 유닛 HP 피해.,공방
 X04503,1,적 필드 킬 있는 유닛 각각 HP데미지.,activated,,,all_enemies,deal_damage,damage=적군 필드 킬 보유 유닛 수;filter=킬 보유 적군 유닛;order=HP,instant,high,킬을 보유한 적군 유닛 각각 해당 유닛 수만큼 HP 피해.,공방
