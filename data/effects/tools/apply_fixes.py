@@ -6,9 +6,9 @@ import csv,sys,importlib.util
 spec=importlib.util.spec_from_file_location('fx',sys.argv[1]); fx=importlib.util.module_from_spec(spec); spec.loader.exec_module(fx)
 m='effects_master.csv'
 rows=list(csv.reader(open(m,encoding='utf-8')))
-F=getattr(fx,'F',[]); DEL=set(getattr(fx,'DEL',[])); ADD=getattr(fx,'ADD',[])
+F=getattr(fx,'F',[]); DEL={(a,str(b)) for a,b in getattr(fx,'DEL',[])}; ADD=getattr(fx,'ADD',[])
 d={}
-for a,b,c,v in F: d.setdefault((a,b),[]).append((c,v))
+for a,b,c,v in F: d.setdefault((a,str(b)),[]).append((c,v))
 ch=0
 for r in rows:
     for c,v in d.get((r[0],r[1]),[]):
