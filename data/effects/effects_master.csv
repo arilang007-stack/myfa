@@ -10797,7 +10797,7 @@ X04285,2,파괴된 유닛의 레벨차이로 적필드 유닛 1데미지,activat
 X04286,1,자신의 레벨만큼 각각 공방체 감소,activated,적군 필드 유닛 Lv≤5;무소울 수>유소울 수,,all_enemies,modify_stats,ap=-각 대상 유닛 Lv;dp=-각 대상 유닛 Lv;hp=-각 대상 유닛 Lv;filter=조건 충족 유닛,n_turns:1,high,5레벨 이하이며 무소울 수가 유소울 수보다 많은 적군 유닛 각각의 AP/DP/HP를 자기 레벨만큼 감소.
 X04287,1,아군 필드 맨뒤 소환,activated,아군 핸드 장비 유닛1 Lv=적군 백필드 지형 수,,last_ally_field_unit,move_card,from=아군 핸드 장비 유닛1;to=아군 필드 맨 뒤,instant,high,적군 백필드 지형 수와 레벨이 같은 아군 핸드 장비 유닛1을 아군 필드 맨 뒤로 이동.
 X04288,1,적 마법 1이 아군 LP * 2이하 레벨이면 파괴.,activated,적군 필드 마법1 Lv≤아군 LP×2,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 마법1 레벨이 아군 LP의 2배 이하이면 파괴.
-X04288,2,LP=0,activated,앞 단계의 적군 마법 파괴 성공,,enemy_player,modify_lp,lp=0,instant,high,조건을 만족해 마법 파괴에 성공하면 적군 LP를 0으로 설정.
+X04288,2,LP=0,activated,앞 단계의 적군 마법 파괴 성공,,own_player,modify_lp,lp=0,instant,medium,눈대조1212: 원문 LP=0은 앞 문장이 아군 LP 기준이라 아군 LP로 읽음(랜드핏과 같은 판단)
 X04289,1,적 필드 6레벨 이상 야수유닛 모두 파괴.,activated,적군 필드 야수 유닛 Lv≥6,,all_enemies,destroy,filter=야수 종족;level≥6,instant,high,적군 필드 6레벨 이상 야수 유닛 전체 파괴.
 X04289,2,파괴된수만큼 적 핸드 빈공간에메마른대지 생성.,activated,앞 단계에서 파괴한 야수 유닛 수,,enemy_player,create_card,card=메마른대지;count=파괴된 야수 유닛 수;to=적군 핸드 빈 공간,instant,high,파괴된 적군 야수 유닛 수만큼 메마른대지를 적군 핸드 빈 공간에 생성.
 X04290,1,"적 필드 1번 유닛 맨뒤로이동 후,",activated,,,enemy_field_unit_1,move_card,to=적군 필드 맨 뒤,instant,high,적군 필드 유닛1을 맨 뒤로 이동.
@@ -10906,7 +10906,7 @@ X04350,1,아군 필드 2번째 유닛의HP는 1까지 감소되고,activated,,,a
 X04350,2,감소된 수치만큼 아군 1번째유닛의 HP에 더한다.,activated,앞 단계에서 감소한 HP 수치,,ally_field_unit_1,modify_stats,hp=+앞 단계에서 감소한 HP 수치,n_turns:1,high,아군 필드 유닛2의 HP 감소량만큼 아군 필드 유닛1 HP 증가.
 X04351,1,아군 핸드 유닛수 미만 레벨의 적 필드 유닛 전체파괴.,activated,적군 필드 유닛 Lv<아군 핸드 유닛 수,,all_enemies,destroy,filter=레벨이 아군 핸드 유닛 수 미만,instant,high,아군 핸드 유닛 수보다 레벨이 낮은 적군 필드 유닛 전체 파괴.
 X04352,1,"아군 핸드에 위치한 3,4레벨 유닛을 아군 필드 다음위치에 차례대로 소환 후,",activated,아군 핸드 유닛 Lv=3 또는 4,,next_ally_field_unit,move_card,target=아군 핸드 3·4레벨 유닛;to=아군 필드 다음 위치;order=핸드 순서,instant,high,아군 핸드의 3·4레벨 유닛을 아군 필드 다음 위치에 순서대로 이동.
-X04352,2,소환 유닛 수만큼 아군 다음턴의 생성 물소울 감소.,activated,앞 단계에서 소환한 유닛 수,,own_player,modify_upkeep,generated_water_soul=-앞 단계에서 소환한 유닛 수;when=next_turn,instant,high,소환한 유닛 수만큼 아군 다음 턴 생성 물소울 감소.
+X04352,2,소환 유닛 수만큼 아군 다음턴의 생성 물소울 감소.,activated,앞 단계에서 소환한 유닛 수,,own_player,remove_soul,type=물소울;count=-앞 단계에서 소환한 유닛 수;when=next_turn,instant,high,소환한 유닛 수만큼 아군 다음 턴 생성 물소울 감소.
 X04353,1,적 필드 유닛 1의 레벨로적 2 HP데미지.,activated,,,enemy_field_unit_2,deal_damage,damage=적군 필드 유닛1 Lv;order=HP,instant,high,적군 필드 유닛1의 레벨만큼 적군 필드 유닛2 HP 피해.
 X04353,2,적 필드유닛 2의 레벨로 적 1 HP데미지.,activated,,,enemy_field_unit_1,deal_damage,damage=적군 필드 유닛2 Lv;order=HP,instant,high,적군 필드 유닛2의 레벨만큼 적군 필드 유닛1 HP 피해.
 X04354,1,아군 필드 유닛 1 파괴.,activated,,,ally_field_unit_1,destroy,,instant,high,아군 필드 유닛1 파괴.
