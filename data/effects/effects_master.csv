@@ -10129,7 +10129,7 @@ X03893,2,아군 필드 / 맨 뒤 유닛에게 더한다.,activated,증가량=앞
 X03894,1,"적군필드 유닛 수가 2 이하 / 면 그수만큼 아군 필드에 / 해적단원 소환,",activated,적군 필드 유닛 수≤2;소환 수=적군 필드 유닛 수,,ally_empty_slot,create_card,card=해적단원;count=적군 필드 유닛 수;to=아군 필드,instant,high,재검수 수정,공격
 X03894,2,3 이상이면 / 해적선장 1 소환.,activated,적군 필드 유닛 수≥3,,ally_empty_slot,create_card,card=해적선장;count=1;to=아군 필드,instant,high,재검수 수정,공격
 X03895,1,적군 유닛 전체 자신의 / 무소울수 만큼 AP 감소 후,activated,각 적군 유닛 자신의 무소울 수,,all_enemies,modify_stats,ap=-(각 대상 자신의 무소울 수),n_turns:1,high,,방어
-X03895,2,하향고정 부여.,activated,앞 단계 AP 감소를 받은 적군 유닛 전체,,all_enemies,apply_status,status=하향고정,n_turns:1,medium,지속시간 별도 표기 없음: 사용자 기본 규칙 1턴 적용,방어
+X03895,2,하향고정 부여.,activated,앞 단계 AP 감소를 받은 적군 유닛 전체,,all_enemies,set_symbol,AP=▼,n_turns:1,high,사용자 확정 12-12: 하향고정=상태가 아니라 AP에 ▼ 기호를 붙여 고정(감소된 AP가 회복·증가로 돌아오지 않음),방어
 X03896,1,물소울 수가 DP가 된다.,activated,아군 필드 물속성 유닛 1의 물소울 수,,ally_field_unit_1,set_stats,dp=해당 유닛 물소울 수,n_turns:1,high,,방어
 X03897,1,적 장비/마법 유닛의 HP / 감소,activated,피해량=적군 필드 앞쪽 첫 야수 능력 유닛 AP;대상=적군 장비/마법 능력 유닛,,all_enemies,modify_stats,hp=-(적군 첫 야수 능력 유닛 AP),n_turns:1,high,,방어
 X03898,1,"아군 숲지형수 /2 만큼의 / 아군 유닛은 HP+2,",activated,대상 수=아군 숲 지형 수/2,,all_allies,modify_stats,hp=+2;count=아군 숲 지형 수/2,n_turns:1,medium,나눗셈 소수 처리 및 대상 선택 순서 미확정,방어
