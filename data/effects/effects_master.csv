@@ -8873,6 +8873,7 @@ X03114,1,HP를 4 / 감소시킨다.,activated,,,enemy_field_unit_1,deal_damage,h
 X03115,1,적군 맨 앞 유닛의 HP-3,activated,,,enemy_field_unit_1,deal_damage,hp=3,instant,high,
 X03115,2,적군 맨 뒤 유닛의 HP-2,activated,,,last_enemy_field_unit,deal_damage,hp=2,instant,high,
 X03116,1,"적군 유닛 1,2는 자신의 AP로 물리데미지를 받는다",activated,,,enemy_field_unit_1,deal_damage,physical_damage=자신의 AP,instant,medium,'자신의 AP'가 각 대상 유닛 자신의 AP인지 효과 발동 카드의 AP인지 원문만으로 확정 불가
+X03116,2,"적군 유닛 1,2는 자신의 AP로 물리데미지를 받는다",activated,,,enemy_field_unit_2,deal_damage,physical_damage=자신의 AP,instant,medium,눈대조 추가: 유닛 2 누락
 X03117,1,"적군 유닛 1,",activated,,,enemy_field_unit_1,set_stats,ap=0,n_turns:1,high,적군 유닛 1 AP를 0으로 설정; 기간정리1210:R2/Q3
 X03117,2,2는 AP=0 이된다.,activated,,,enemy_field_unit_2,set_stats,ap=0,n_turns:1,high,적군 유닛 2 AP를 0으로 설정; 기간정리1210:R2/Q3
 X03118,1,6~10번째 지형수 한 개당 / 5%씩 아군 유닛 코인 확률 / 증가,activated,6~10번째 지형 수,,all_allies,modify_coin,coin_rate=+5%*해당 지형 수,n_turns:1,medium,6~10번째 지형의 수를 세는 것으로 해석; 기간정리1210:R2/Q3
@@ -8950,6 +8951,7 @@ X03164,1,아군 마법능력 유닛 수만큼 / 맨 뒤에 파이어볼 카드�
 X03164,2,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,medium,파이어볼 특수기술
 X03165,1,"적유닛 1,2의 HP- 아군 LP",activated,,,enemy_field_unit_1,modify_stats,hp=-(아군 LP),n_turns:1,medium,
 X03165,2,다음턴 LP=0,turn_start,,,own_player,set_stats,LP=0,instant,high,다음 턴 아군 LP
+X03165,3,"적유닛 1,2의 HP- 아군 LP",activated,,,enemy_field_unit_2,modify_stats,hp=-(아군 LP),n_turns:1,medium,눈대조 추가: 유닛 2
 X03166,1,적군 유닛 전체의 위치가 / 좌우 대칭으로 바뀐다,activated,,,all_enemies,move_card,position=좌우 대칭,instant,high,
 X03167,1,아군 필드 에피소드 슬라임 / 존재시 적 필드 유닛 전체의 / 코인을 ×C2/×C2/×C2 로 / 변경한다,activated,아군 필드 에피소드 슬라임 존재,,all_enemies,modify_coin,coin=×C2/×C2/×C2,n_turns:1,medium,기간정리1210:R2/Q3
 X03168,1,특수기술을 가진 적군 유닛 / 전체에 혼란기술을 부여,activated,특수기술 보유,,all_enemies,grant_skill,skill=혼란공격,n_turns:1,high,기간정리1210:R2/Q3
@@ -8992,25 +8994,26 @@ X03190,1,아군 필드 야수1 공체 합만 / 큼 적1부터 방체 단계별 �
 X03190,2,해당 야수 소멸,activated,,,ally_field_unit_1,destroy,,instant,high,대상은 효과에 사용된 아군 야수1
 X03191,1,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,,all_allies,transform_card,card=페어리,instant,high,재검수 수정
 X03191,2,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,,all_enemies,transform_card,card=페어리,instant,high,재검수 추가
-X03192,1,"해당턴 남은 무소울과, 무 / 소울수 이하 남은 유소울 / 을 아군 다음턴에 더한다",activated,,,own_player,generate_soul,neutral_soul=남은 무소울;colored_soul=남은 무소울 수 이하 남은 유소울;when=next_turn,instant,medium,유소울 종류별 세부 적용은 원문 기준
+X03192,1,"해당턴 남은 무소울과, 무 / 소울수 이하 남은 유소울 / 을 아군 다음턴에 더한다",activated,,,own_player,generate_soul,type=무소울;count=남은 무소울;when=next_turn,instant,medium,유소울 종류별 세부 적용은 원문 기준
+X03192,2,무소울수 이하 남은 유소울을 아군 다음턴에 더한다,activated,,,own_player,generate_soul,type=유소울;count=남은 유소울(남은 무소울 수 이하까지);when=next_turn,instant,medium,눈대조 추가: 유소울 몫
 X03193,1,아군 핸드에 거미줄함정이 / 존재시 적군 전체 -3 / -3 / / 0,activated,아군 핸드에 거미줄함정 존재,,all_enemies,other,stats=-3/-3/0,n_turns:1,low,수치 순서와 효과 해석 불명확; 기간정리1210:R2/Q3
 X03194,1,적군 전체 자신의 킬 수가 / 자신의 레벨 이상인 유닛 / 은 모두 소멸한다,activated,각 적 유닛의 킬 수 ≥ 해당 유닛 레벨,,all_enemies,destroy,,instant,high,
 X03195,1,적 유닛1의 아이템을 파괴 / 하고,activated,,,enemy_field_unit_1,destroy,item=장착 아이템,instant,high,
 X03195,2,파괴된 아이템의 레벨 / 로 금속 소울을 생성한다,activated,,,own_player,generate_soul,type=금속소울;count=파괴된 아이템 레벨,instant,high,금속소울은 금속유소울+무소울
 X03196,1,아군 유닛 전체의 위치가 / 좌우 대칭으로 바뀐다,activated,,,all_allies,move_card,position=좌우 대칭,instant,high,
-X03197,1,적군 LP - 1,activated,,,enemy_player,other,LP=-1,instant,high,LP는 Land Point
-X03197,2,아군 LP - 1,activated,,,own_player,other,LP=-1,instant,high,LP는 Land Point
+X03197,1,적군 LP - 1,activated,,,enemy_player,modify_lp,lp=-1,instant,high,LP는 Land Point
+X03197,2,아군 LP - 1,activated,,,own_player,modify_lp,lp=-1,instant,high,LP는 Land Point
 X03198,1,Lv 3 이하인 적군 유닛은 / 행동불능 상태가 된다,activated,레벨 ≤ 3,,all_enemies,apply_status,status=행동불능,n_turns:1,high,기간정리1210:R2/Q3
 X03199,1,핸드의 아이템수 만큼의 / 낙석카드를 다음위치 소환,activated,,,next_ally_field_unit,create_card,card=낙석;count=핸드 아이템 수,instant,high,재검수 수정
 X03199,2,핸드의 아이템은 모두소멸,activated,,,ally_hand_all,discard_card,type=아이템;count=all,instant,high,재검수 수정
-X03199,3,적 필드 유닛 전체 2 물리데미지,on_summon,,,all_enemies,deal_damage,damage=2;type=physical,instant,high,낙석 특수기술
+X03199,3,적 필드 유닛 전체 2 물리데미지,on_summon,,,all_enemies,deal_damage,physical_damage=2,instant,high,낙석 특수기술
 X03200,1,아군 필드유닛 1과 적 필드 / 마법 1이 소멸된다,activated,,,other,destroy,targets=아군 필드 유닛1;적 필드 마법1,instant,high,
 X03201,1,총 5점을 1점씩 순차적으로 / 적유닛에 데미지를 준다,activated,,,all_enemies,deal_damage,total=5;step=1;order=순차,instant,high,분배는 적 필드 유닛 수에 따라 규칙설명대로
 X03202,1,"턴의 첫째자리수로 아군 / 유닛수만큼의 아군,적군 / 유닛은 HP가 감소한다",activated,,,all_allies,deal_damage,"hp=턴 수 첫째자리 숫자;count=min(아군 유닛 수,적군 유닛 수)",instant,high,재검수 수정
 X03202,2,"턴의 첫째자리수로 아군 / 유닛수만큼의 아군,적군 / 유닛은 HP가 감소한다",activated,,,all_enemies,deal_damage,"hp=턴 수 첫째자리 숫자;count=min(아군 유닛 수,적군 유닛 수)",instant,high,재검수 추가
 X03203,1,아군 전체 코인 +10%,activated,,,all_allies,modify_coin,coin_rate=+10%,n_turns:1,high,기간정리1210:R2/Q3
 X03203,2,hp +1,activated,,,all_allies,modify_stats,hp=+1,n_turns:1,high,기간정리1210:R2/Q3
-X03203,3,다음턴 무소울 +1,turn_start,,,own_player,generate_soul,type=무소울;count=+1,instant,high,
+X03203,3,다음턴 무소울 +1,turn_start,,,own_player,generate_soul,type=무소울;count=+1;when=next_turn,instant,high,
 X03204,1,아군 필드 스켈톤종족 유닛 / 수만큼 아군 소각장 유닛을 / 소각하고,activated,,,ally_discard_pile,destroy,count=아군 필드 스켈톤 종족 수,instant,medium,재검수 수정
 X03204,2,소각 수만큼 스 / 켈톤종족 유닛 뼈곤봉 장착,activated,,,all_allies,equip_rule,item=뼈곤봉;count=소각 수;target=스켈톤 종족,while_equipped,high,
 X03204,3,관통공격,passive,공격시,,equipped_unit,grant_skill,skill=관통공격,while_equipped,high,뼈곤봉 특수기술
@@ -9040,14 +9043,14 @@ X03215,1,아군 필드 장비유닛1의 AP / 만큼 적 필드 맨앞 맨뒤 유
 X03216,1,"아군 장비 1,2레벨 유닛중 / 킬수가 1 이상인 유닛을 / ""베테랑솔져""로 교체",activated,장비능력; 레벨 1 또는 2; 킬 수 ≥ 1,,all_allies,transform_card,card=베테랑솔져,instant,high,기간정리1210:R1
 X03217,1,적군 전체는 아군유닛 1과 / 같은 종류의 능력이 된다,activated,,,all_enemies,other,ability=아군 유닛1의 능력 종류,n_turns:1,high,능력 종류(장비·마법·야수·만능) 변경이며 소속 변경과 달라 other로 분류; 기간정리1210:R2/Q3
 X03218,1,아군 유닛 1의 공방체를 / 적군 맨앞 맨뒤 유닛에게 / 부여한다,activated,,,other,set_stats,stats=아군 유닛1의 AP/DP/HP;targets=적 맨앞·맨뒤,n_turns:1,high,부여는 동일하게 변경; 기간정리1210:R2/Q3
-X03219,1,게임턴이 4턴이 증가된다,activated,,,own_player,other,game_turn=+4,instant,high,다음 턴에 적용
-X03220,1,적군 AP 5 이하 / AP=*0,activated,적군 AP ≤ 5,,all_enemies,set_stats,ap=*0,n_turns:1,high,기간정리1210:R2/Q3
+X03219,1,게임턴이 4턴이 증가된다,activated,,,game,modify_game_turn,turn=+4;when=next_turn,instant,high,다음 턴에 적용
+X03220,1,적군 AP 5 이하 / AP=*0,activated,적군 AP ≤ 5,,all_enemies,set_symbol,ap=*0,n_turns:1,high,기간정리1210:R2/Q3
 X03220,2,DP +2,activated,적군 AP ≤ 5,,all_enemies,modify_stats,dp=+2,n_turns:1,high,기간정리1210:R2/Q3
 X03221,1,적군 모든 유닛 자신의 / 킬수 만큼 HP 감소,activated,,,all_enemies,modify_stats,hp=-(각 유닛 자신의 킬 수),n_turns:1,high,기간정리1210:R2/Q3
 X03222,1,남은 빛소울과 같은lv인 / 아군핸드유닛 전체는 / 프론트 필드로 이동된다,activated,유닛 레벨=남은 빛소울,,ally_hand_all,move_card,to=아군 프론트 필드,instant,high,
 X03223,1,"아군, 적군소각장의 유닛은 / 모두 소멸된다",activated,,,other,destroy,discard_pile_units=아군·적군 전체 제거,instant,high,소각장 카드 제거는 destroy로 분류
-X03224,1,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,,,all_allies,deal_damage,damage=적군 최고 AP;type=physical,instant,high,재검수 수정
-X03224,2,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,,,all_enemies,deal_damage,damage=적군 최고 AP;type=physical,instant,high,재검수 추가
+X03224,1,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,,,all_allies,deal_damage,physical_damage=적군 최고 AP,instant,high,재검수 수정
+X03224,2,적군 유닛중 가장 높은 AP / 만큼 아군 적군 전체 물리 / 데미지를 준다,activated,,,all_enemies,deal_damage,physical_damage=적군 최고 AP,instant,high,재검수 추가
 X03225,1,적 필드 유닛 전체 HP 1 데 / 미지,activated,,,all_enemies,deal_damage,hp=1,instant,high,
 X03225,2,아군 필드 빈공간 / 만큼의 파이어볼을 아군 필 / 드 다음 위치에 소환한다,activated,,,next_ally_field_unit,create_card,card=파이어볼;count=아군 필드 빈 공간 수;to=아군 필드 다음 위치,instant,high,재검수 수정
 X03225,3,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,,,enemy_field_unit_1,deal_damage,hp=2,instant,high,재검수 수정
@@ -9069,8 +9072,8 @@ X03231,1,아군 프론트 필드 유닛을 / 맨뒤부터 핸드 빈공간만큼
 X03231,2,이동수 / 만큼 적군행동불능이 된다,activated,아군 필드에서 핸드로 이동한 수만큼,,all_enemies,apply_status,status=행동불능;count=이동 수,n_turns:1,high,기간정리1210:R2/Q3
 X03232,1,적군 소각장 유닛을 5장 / 까지 소각 시키고,activated,유닛 카드,,enemy_discard_pile,destroy,count=최대 5,instant,high,재검수 수정
 X03232,2,소각 수 / 만큼 다음턴 금속소울생성,turn_start,,,own_player,generate_soul,type=금속소울;count=소각 수,instant,high,
-X03233,1,"아군 야수 유닛1의 코인 / 수로 상대 유닛 1,2 각각 / 방/체 단계별 데미지",activated,야수능력,,enemy_field_unit_1,deal_damage,damage=아군 야수1 코인 수;type=방체 단계별,instant,high,재검수 수정
-X03233,2,"아군 야수 유닛1의 코인 / 수로 상대 유닛 1,2 각각 / 방/체 단계별 데미지",activated,야수능력,,enemy_field_unit_2,deal_damage,damage=아군 야수1 코인 수;type=방체 단계별,instant,high,재검수 추가
+X03233,1,"아군 야수 유닛1의 코인 / 수로 상대 유닛 1,2 각각 / 방/체 단계별 데미지",activated,야수능력,,enemy_field_unit_1,deal_damage,staged=아군 야수1 코인 수,instant,high,재검수 수정
+X03233,2,"아군 야수 유닛1의 코인 / 수로 상대 유닛 1,2 각각 / 방/체 단계별 데미지",activated,야수능력,,enemy_field_unit_2,deal_damage,staged=아군 야수1 코인 수,instant,high,재검수 추가
 X03233,3,아군 야수 1 코인 = 0,activated,야수능력,,ally_field_unit_1,modify_coin,coin=0,instant,high,재검수 수정
 X03234,1,"아군 유닛수만큼 아군,적군 / AP를 각각 비교후 AP높은 / 유닛 행동불능",activated,,,other,apply_status,status=행동불능;comparison=아군·적군 유닛 대응 비교;count=아군 유닛 수,n_turns:1,medium,각 비교에서 AP가 높은 쪽 대상; 기간정리1210:R2/Q3
 X03235,1,아군 필드와 핸드의 아이템 / 수만큼 아군 유닛 AP는 상 / 승,activated,,,all_allies,modify_stats,ap=+아군 필드·핸드 아이템 수,n_turns:1,high,기간정리1210:R2/Q3
@@ -9080,14 +9083,14 @@ X03237,1,아군의 빈 공간수 만큼의 / 적군 유니트에게 아군 1의 
 X03237,2,아군1 DP = 0,activated,,,ally_field_unit_1,set_stats,dp=0,instant,high,
 X03238,1,아군 야수 능력 유니트에게 / 방어이용 기술을 부여한다,activated,야수능력,,all_allies,grant_skill,skill=방어이용,n_turns:1,high,재검수 수정
 X03239,1,아군유닛의 유지비 만큼 / 전투턴에 물소울 생성,on_soul_cost,,,own_player,generate_soul,type=물소울;count=아군 유닛 유지비 합;when=전투턴,instant,high,
-X03239,2,턴 1 감소,activated,,,own_player,other,turn=-1,instant,high,
+X03239,2,턴 1 감소,activated,,,game,modify_game_turn,turn=-1,instant,high,
 X03240,1,야수를 제외한 적군 1부터 / 남은 불소울만큼의 방/체 / 단계별 데미지를 준다,activated,야수 능력 제외,,all_enemies,deal_damage,damage=남은 불소울 수;type=방체 단계별;order=적군1부터,instant,high,
 X03241,1,아군 / 적군 유닛 전체 / 킬수가 2배가 된다,activated,,,other,modify_stats,kill_count=각 유닛 현재 킬 수×2;targets=아군·적군 전체,n_turns:1,high,기간정리1210:R2/Q3
 X03242,1,"적필드 마법1을 ""파이어볼""로 교체한다",activated,아군 백필드 생성 유소울이 모두 불소울; 적 필드 마법1 레벨 ≤ 아군 필드 유닛1 AP,,enemy_field_unit_1,transform_card,card=적 필드 마법1→파이어볼,instant,medium,대상은 적 필드의 첫 번째 마법 카드; 재작업1210(Opus)
 X03243,1,아군 유닛 전체 킬수 만큼 / 다음턴에 빛소울 생성,turn_start,,,own_player,generate_soul,type=빛소울;count=아군 전체 킬 수 합,instant,high,
 X03243,2,아군 킬수를 0으로 변경,activated,,,all_allies,reset_kill_count,kill_count=0,instant,high,재검수 수정
-X03244,1,아군 유닛 3 HP+1,activated,,,other,modify_stats,hp=+1,n_turns:1,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류; 기간정리1210:R2/Q3
-X03244,2,적군 유닛 3 HP-2,activated,,,other,modify_stats,hp=-2,n_turns:1,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류; 기간정리1210:R2/Q3
+X03244,1,아군 유닛 3 HP+1,activated,,,ally_field_unit_3,modify_stats,hp=+1,n_turns:1,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류; 기간정리1210:R2/Q3
+X03244,2,적군 유닛 3 HP-2,activated,,,enemy_field_unit_3,modify_stats,hp=-2,n_turns:1,high,원문 대상 슬롯 3은 허용 target 값에 없어 other로 보류; 기간정리1210:R2/Q3
 X03245,1,그 수만큼 각자 전투턴 빛소울 보유,activated,,,own_player,generate_soul,type=빛소울;count=아군·적군 남은 무소울 합;when=전투턴,instant,medium,재작업1210(Opus)
 X03245,2,그 수만큼 각자 전투턴 빛소울 보유,activated,,,enemy_player,generate_soul,type=빛소울;count=아군·적군 남은 무소울 합;when=전투턴,instant,medium,재작업1210(Opus)
 X03246,1,적 무덤 유닛 5장 소각,activated,,,enemy_discard_pile,destroy,count=최대 5,instant,high,재검수 수정
@@ -9099,7 +9102,7 @@ X03248,2,지형 6개 이상이면 / 6~10번째 지형 수만큼 턴 / 감소,act
 X03249,1,아군 적군 핸드 아이템 1 / 파괴 후,activated,,,other,destroy,targets=아군 핸드 아이템1;적군 핸드 아이템1,instant,high,
 X03249,2,파괴된 적 아이템 1 / 아군 1에게 장착,activated,,,ally_field_unit_1,equip_rule,item=파괴된 적 핸드 아이템1,while_equipped,high,
 X03250,1,적군 무덤 유닛 5장까지 / 소각,activated,,,enemy_discard_pile,destroy,count=최대 5,instant,high,재검수 수정
-X03250,2,소각수만큼 적 맨뒤 / 유닛 데미지,activated,,,last_enemy_field_unit,deal_damage,damage=소각된 유닛 수,instant,medium,규칙 설명상 HP 데미지; DP 무시
+X03250,2,소각수만큼 적 맨뒤 / 유닛 데미지,activated,,,last_enemy_field_unit,deal_damage,hp=소각된 유닛 수,instant,medium,규칙 설명상 HP 데미지; DP 무시
 X03251,1,아군적군 필드 유닛수만큼 / 아군 무덤에 위에서부터 / 스켈톤 추가,activated,,,ally_discard_pile,create_card,card=스켈톤;count=아군+적군 필드 유닛 수;to=소각장 위쪽,instant,low,스켈톤 카드의 공급 출처는 원문에 없음
 X03252,1,적군 필드 유닛 전체 HP-1,activated,,,all_enemies,modify_stats,hp=-1,n_turns:1,high,기간정리1210:R2/Q3
 X03252,2,아군 필드 유닛 전체 AP-1,activated,,,all_allies,modify_stats,ap=-1,n_turns:1,high,기간정리1210:R2/Q3
@@ -9128,8 +9131,12 @@ X03267,2,"적군 유닛 1,2 자신의 lv / 만큼 각각 AP가 감소된 후",ac
 X03267,3,고정된다,activated,,,enemy_field_unit_1,set_symbol,ap=*,n_turns:1,high,재검수 수정
 X03267,4,고정된다,activated,,,enemy_field_unit_2,set_symbol,ap=*,n_turns:1,high,재검수 추가
 X03268,1,아군핸드 아이템 수 이하 / lv 인 아군적군 유닛은 / 행동불능,activated,유닛 레벨 ≤ 아군 핸드 아이템 수,,other,apply_status,status=행동불능;targets=아군·적군 필드 유닛,n_turns:1,high,기간정리1210:R2/Q3
-X03269,1,"적군 유닛 1,2,3 AP,DP =0",activated,,,other,set_stats,"ap=0;dp=0;targets=적 유닛1,2,3",n_turns:1,high,기간정리1210:R2/Q3
-X03269,2,AP DP 감소수치 / 만큼 HP가 증가한다,activated,,,other,modify_stats,"hp=+(감소한 AP+DP 합);targets=적 유닛1,2,3",n_turns:1,high,기간정리1210:R2/Q3
+X03269,1,"적군 유닛 1,2,3 AP,DP =0",activated,,,enemy_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,기간정리1210:R2/Q3
+X03269,2,AP DP 감소수치 / 만큼 HP가 증가한다,activated,,,enemy_field_unit_1,modify_stats,hp=+(감소한 AP+DP 합),n_turns:1,high,기간정리1210:R2/Q3
+X03269,3,"적군 유닛 1,2,3 AP DP =0",activated,,,enemy_field_unit_2,set_stats,ap=0;dp=0,n_turns:1,high,눈대조 추가: 유닛 2
+X03269,4,"적군 유닛 1,2,3 AP DP =0",activated,,,enemy_field_unit_3,set_stats,ap=0;dp=0,n_turns:1,high,눈대조 추가: 유닛 3
+X03269,5,AP DP 감소수치만큼 HP가 증가,activated,,,enemy_field_unit_2,modify_stats,hp=+(감소한 AP+DP 합),n_turns:1,medium,눈대조 추가: 유닛 2
+X03269,6,AP DP 감소수치만큼 HP가 증가,activated,,,enemy_field_unit_3,modify_stats,hp=+(감소한 AP+DP 합),n_turns:1,medium,눈대조 추가: 유닛 3
 X03270,1,아군 적군 유닛의 합 이하 / lv의 적군 핸드 마법을 아군 / 필드 빈공간 수만큼 소멸,activated,마법 레벨 ≤ 아군·적군 필드 유닛 수 합,,enemy_hand_unit_one,destroy,count=아군 필드 빈 공간 수;target=적 핸드 마법,instant,medium,
 X03271,1,핸드 아이템 1을 파괴한 후,activated,,,own_player,destroy,item=아군 핸드 아이템1,instant,high,
 X03271,2,그 자리에 적 마법 1을 / 금속 소울로 바꾼 후 이동,activated,,,enemy_field_unit_1,transform_card,card=금속소울;from=적 마법1;to=아군 핸드,instant,low,핸드 아이템이 있던 자리의 의미가 불명확
@@ -9164,20 +9171,19 @@ X03289,1,적군 백필드의 지형수보다 / lv 높은 적군 유닛 전체 / 
 X03290,1,"아군 1,2,3 유닛의 lv합이상 / 인 적군유닛전체 행동불능",activated,"아군 유닛 1,2,3 존재; 적 유닛 레벨 ≥ 아군 1·2·3 레벨 합",,all_enemies,apply_status,status=행동불능,n_turns:1,high,기간정리1210:R2/Q3
 X03291,1,상대 핸드의 지형수만큼 / 아군유닛 AP/DP/HP / 상승한다,activated,,,all_allies,modify_stats,ap=+상대 핸드 지형 수;dp=+상대 핸드 지형 수;hp=+상대 핸드 지형 수,n_turns:1,high,기간정리1210:R2/Q3
 X03292,1,아군 유닛수 X 10% 만큼 / 아군 유닛 전체 코인확률 / 상승,activated,,,all_allies,modify_coin,coin_rate=+(아군 유닛 수×10%),n_turns:1,high,기간정리1210:R2/Q3
-X03293,1,아군 핸드에 아이템존재시,activated,아군 핸드에 아이템 존재,,own_player,other,condition=아군 핸드 아이템 존재,instant,high,조건은 다음 두 LP 처리에 적용
-X03293,2,상대 전투턴 LP 0까지 감소,activated,아군 핸드에 아이템 존재,,enemy_player,other,LP=0;timing=전투턴,instant,high,LP는 Land Point
-X03293,3,감소된만큼 아군 LP 증가,activated,아군 핸드에 아이템 존재,,own_player,other,LP=+(상대 LP 감소량),instant,high,LP는 Land Point
+X03293,2,상대 전투턴 LP 0까지 감소,activated,아군 핸드에 아이템 존재,,enemy_player,modify_lp,lp=0;when=전투턴,instant,high,LP는 Land Point
+X03293,3,감소된만큼 아군 LP 증가,activated,아군 핸드에 아이템 존재,,own_player,modify_lp,lp=+(상대 LP 감소량),instant,high,LP는 Land Point
 X03294,1,적군 1의 코인을 모두감소,activated,,,enemy_field_unit_1,modify_coin,coin=0,instant,high,
 X03294,2,감소된 만큼 아군1 코인 / 증가,activated,,,ally_field_unit_1,modify_coin,coin=+(적군1 감소 코인 수),instant,high,
 X03295,1,"상대 핸드의 지형수만큼 / 아군, 적군 유닛은 행동 / 불능이 된다",activated,,,other,apply_status,status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛,n_turns:1,high,기간정리1210:R2/Q3
 X03296,1,아군 소각장에 있는 지형을 / 소각시키고,activated,,,ally_discard_pile,destroy,target=지형 카드 전체,instant,high,
-X03296,2,그 수만큼 / 아군 LP 증가시킨다,activated,,,own_player,other,LP=+소각된 지형 수,instant,high,LP는 Land Point
+X03296,2,그 수만큼 / 아군 LP 증가시킨다,activated,,,own_player,modify_lp,lp=+소각된 지형 수,instant,high,LP는 Land Point
 X03297,1,아군 적군 핸드의 아이템과 / 아이템 장착한 유닛은 모두 / 모래언덕으로 교체,activated,,,other,transform_card,card=모래언덕;targets=양측 핸드 아이템 및 핸드의 아이템 장착 유닛,instant,medium,규칙 설명상 핸드의 아이템과 핸드에 장착된 아이템만 대상; 기간정리1210:R1
 X03298,1,"준비턴에 남은 빛 소울과 / 같은 레벨의 적군 유닛 / ""체인라이트닝""카드로 교체",activated,준비턴; 유닛 레벨=남은 빛소울,,all_enemies,transform_card,card=체인라이트닝,instant,high,재검수 수정
 X03299,1,적군 소각장에 유닛이 없는 / 경우 적군 유닛1 파괴,activated,적군 소각장 유닛 없음,,enemy_field_unit_1,destroy,,instant,high,
 X03300,1,적핸드왼쪽유닛1 아군핸드 / 로 이동,activated,,,enemy_hand_unit_one,move_card,from=적 핸드 맨 왼쪽 유닛;to=아군 핸드,instant,high,
 X03300,2,적 유닛lv 만큼 적 / 무소울 증가,activated,,,enemy_player,generate_soul,type=무소울;count=+이동 유닛 레벨,instant,high,
-X03300,3,유소울만큼 / 아군 유속성소울창 증가,activated,,,own_player,generate_soul,colored_soul=이동 유닛의 유소울 수,instant,medium,
+X03300,3,유소울만큼 / 아군 유속성소울창 증가,activated,,,own_player,generate_soul,type=유소울;count=이동 유닛의 유소울 수,instant,medium,
 X03301,1,아군 백필드 지형1 파괴,activated,,,ally_backfield_terrain,destroy,target=아군 백필드 지형1,instant,high,재검수 수정
 X03301,2,아군무덤 맨위 최고lv / 유닛 행동가능 상태로 / 필드 맨뒤에 소환한다,activated,,,last_ally_field_unit,create_card,card=아군 소각장 맨 위 최고 레벨 유닛;to=아군 필드 맨 뒤;action_state=행동가능,instant,high,재검수 수정
 X03302,1,아군 핸드유닛1의 lv 과 / 같은 lv 의 적군 필드 유닛1 / 같이 파괴한다,activated,대상 적군 유닛 레벨=아군 핸드 유닛1 레벨,,ally_hand_unit_one,destroy,count=1,instant,high,재검수 수정
@@ -9186,7 +9192,7 @@ X03303,1,아군 유닛 유지비 합만큼 / 아군 소각장 유닛 소각후,a
 X03303,2,다음턴 무소울 추가 생성,turn_start,,,own_player,generate_soul,type=무소울;count=아군 유닛 유지비 합,instant,high,
 X03304,1,아군 유닛1 소멸후,activated,,,ally_field_unit_1,destroy,,instant,high,
 X03304,2,아군 / 소각장 맨위 마법 카드 1을 / 행동불능상태로 맨뒤 소환,activated,,,last_ally_field_unit,create_card,card=아군 소각장 맨 위 마법;to=아군 필드 맨 뒤;status=행동불능,instant,high,재검수 수정
-X03305,1,아군 장비유닛 수만큼 / 상대 전투턴 LP 감소 / (LP = 0 까지,on_soul_cost,,,enemy_player,other,LP=-(아군 장비능력 유닛 수);minimum=0;timing=전투턴,instant,high,LP는 Land Point
+X03305,1,아군 장비유닛 수만큼 / 상대 전투턴 LP 감소 / (LP = 0 까지,on_soul_cost,,,enemy_player,modify_lp,lp=-(아군 장비능력 유닛 수);min=0;when=전투턴,instant,high,LP는 Land Point
 X03306,1,적군 맨뒤 유닛 1 의 / 유지비 만큼 아군 유닛 / 전체 AP/HP 증가,activated,,,all_allies,modify_stats,ap=+적군 맨 뒤 유닛 유지비;hp=+적군 맨 뒤 유닛 유지비,n_turns:1,high,기간정리1210:R2/Q3
 X03307,1,아군 필드 모든 마법 / 행동불능 시킨다,activated,,,all_allies,apply_status,status=행동불능;target=아군 필드 마법 카드,n_turns:1,high,기간정리1210:R2/Q3
 X03308,1,아군 필드 마법 유닛1 소멸,activated,마법능력,,ally_field_unit_1,destroy,,instant,high,재검수 수정
@@ -9196,14 +9202,14 @@ X03309,2,턴의 / 십의자리수는DP에더한다,activated,,,all_allies,modify
 X03310,1,"아군 백필드 ""버섯숲"" 존재 / 시 백필드에 버섯숲 2 생성",activated,아군 백필드에 버섯숲 존재,,ally_backfield_terrain,create_card,card=버섯숲;count=2;to=아군 백필드,instant,high,재검수 수정
 X03310,2,"생성 / 된 ""버섯숲""수만큼의 적 필 / 드 유닛을 ""머슈룸킹""으로 / 교체한다",activated,아군 필드 유닛 전체가 머슈룸 종족,,all_enemies,transform_card,card=머슈룸킹;count=생성된 버섯숲 수,instant,high,기간정리1210:R1
 X03311,1,AP 1 이하 인 아군 유닛 / 전체 서먼빅버드기술 부여,activated,아군 AP ≤ 1,,all_allies,grant_skill,skill=서먼빅버드;target=AP 1 이하,n_turns:1,high,기간정리1210:R2/Q3
-X03312,1,적군 유닛 전체에게 / 야수능력을 부여한다,activated,,,all_enemies,change_affiliation,ability=야수,n_turns:1,medium,능력 종류 변경이며 소속 변경과 구별 필요; 기간정리1210:R2/Q3
+X03312,1,적군 유닛 전체에게 / 야수능력을 부여한다,activated,,,all_enemies,change_race,race=야수능력,n_turns:1,medium,능력 종류 변경이며 소속 변경과 구별 필요; 기간정리1210:R2/Q3
 X03313,1,AP가 아군 유닛수 이하인 / 아군 유닛에게 광분공격기 / 술 부여,activated,아군 AP ≤ 아군 유닛 수,,all_allies,grant_skill,skill=광분공격,n_turns:1,high,기간정리1210:R2/Q3
 X03314,1,아군 아이템 착용 유닛 / 코인 확률 30% 증가한다,activated,아이템 착용,,all_allies,modify_coin,coin_rate=+30%,n_turns:1,high,기간정리1210:R2/Q3
 X03315,1,"아군,적군유닛 같은수만큼 / 각각 AP로 각각 물리 / 데미지를 준다",activated,,,other,deal_damage,damage=각 진영 유닛 AP;type=physical;count=min(아군·적군 유닛 수),instant,low,공격 주체와 상대 대상의 일대일 배분 방식 불명확
-X03316,1,턴의 일의자리수로 / 적군 전체의 공방을 각각 / 단계별 감소시킨다,activated,,,all_enemies,deal_damage,damage=턴 수 일의 자리 숫자;stats=AP/DP;type=단계별,instant,high,
+X03316,1,턴의 일의자리수로 / 적군 전체의 공방을 각각 / 단계별 감소시킨다,activated,,,all_enemies,deal_damage,"staged=턴 수 일의 자리 숫자;stats=AP,DP",instant,high,
 X03317,1,지형의 소환조건이 LP2 / 이상인 적군 지형은 / 적군핸드로 이동된다,activated,적 지형 소환 LP 조건 ≥ 2,,other,move_card,target=적군 백필드 지형;to=적 핸드,instant,high,LP는 Land Point
 X03318,1,"적군 전체 AP,DP,HP-1",activated,,,all_enemies,modify_stats,ap=-1;dp=-1;hp=-1,n_turns:1,high,기간정리1210:R2/Q3
-X03318,2,아군 LP 2 감소,activated,,,own_player,other,LP=-2,instant,high,LP는 Land Point
+X03318,2,아군 LP 2 감소,activated,,,own_player,modify_lp,lp=-2,instant,high,LP는 Land Point
 X03318,3,"아군 / 핸드에 ""모래늪"" 카드 생성",activated,,,ally_hand_all,create_card,card=모래늪;count=1,instant,high,
 X03319,1,턴수보다 lv 높은 적군 / 유닛 모두 파괴한다,activated,적 유닛 레벨 > 현재 턴 수,,all_enemies,destroy,,instant,high,
 X03320,1,준비턴에 남은 빛 소울만큼 / 적군 전체 lv 에 무소울증가,other,준비턴,,all_enemies,modify_upkeep,upkeep=+남은 빛소울 수,n_turns:1,medium,레벨에 부과되는 무소울 비용 증가로 해석; 기간정리1210:R2/Q3
@@ -9222,11 +9228,12 @@ X03327,1,아군 전체 유닛의 각각의 / 공격코인을 각각의 방/체 /
 X03328,1,아군 소각장 아이템 2장 / 소각후,activated,,,ally_discard_pile,destroy,count=아이템 2장,instant,high,
 X03328,2,아군 전체 유닛 / 방체+1,activated,,,all_allies,modify_stats,dp=+1;hp=+1,n_turns:1,high,기간정리1210:R2/Q3
 X03328,3,코인확률 +15%,activated,,,all_allies,modify_coin,coin_rate=+15%,n_turns:1,high,기간정리1210:R2/Q3
-X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemies,flip_symbol,stat=DP;symbol=-,n_turns:1,medium,기간정리1210:R2/Q3
-X03329,2,체력에 / ▼ 기호를 부여한다,activated,,,all_enemies,flip_symbol,stat=HP;symbol=▼,n_turns:1,high,기간정리1210:R2/Q3
+X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemies,set_symbol,symbol=-;filter=DP,n_turns:1,medium,기간정리1210:R2/Q3
+X03329,2,체력에 / ▼ 기호를 부여한다,activated,,,all_enemies,set_symbol,symbol=▼;filter=HP,n_turns:1,high,기간정리1210:R2/Q3
 X03330,1,"적군 1,2 lv 유닛1을 아군 / 맨뒤로 이동",activated,적 유닛 레벨 1 또는 2,,enemy_field_unit_1,move_card,to=아군 필드 맨 뒤,instant,medium,
 X03330,2,이동후 공방체 +1,activated,위 이동 성공,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,기간정리1210:R2/Q3
-X03330,3,해당유닛 lv만큼 다음턴 / 아군무소을 감소 적군 증가,turn_start,,,other,generate_soul,own_neutral_soul=-(이동 유닛 레벨);enemy_neutral_soul=+(이동 유닛 레벨),instant,high,
+X03330,3,해당유닛 lv만큼 다음턴 / 아군무소을 감소 적군 증가,turn_start,,,own_player,remove_soul,type=무소울;count=-(이동 유닛 레벨);when=next_turn,instant,high,
+X03330,4,적군 증가,turn_start,,,enemy_player,generate_soul,type=무소울;count=+(이동 유닛 레벨);when=next_turn,instant,medium,눈대조 추가: 적군 무소울 증가
 X03331,1,적군 야수 능력 HP-3,activated,야수능력,,all_enemies,modify_stats,hp=-3;target_ability=야수,n_turns:1,high,재검수 수정
 X03331,2,그 외 적군 HP-1,activated,야수능력 아님,,all_enemies,modify_stats,hp=-1;target_ability=야수 제외,n_turns:1,high,재검수 수정
 X03331,3,"남은 숲유솔 5개 이상이면 / 아군핸드 ""깊은함정"" 생성",activated,남은 숲유소울 ≥ 5,,ally_empty_slot,create_card,card=깊은함정;count=1,instant,high,재검수 수정
@@ -9240,9 +9247,10 @@ X03337,1,"적군 필드, 핸드 유닛 같은 / 수만큼 적군핸드 맨앞 �
 X03338,1,적 필드마법 1의 레벨 절반 / (내림)만큼 아군 백필드 대 / 지속성 지형 파괴 후,activated,아군 백필드 대지속성 지형 수 충분; 대지속성 지형,,ally_backfield_terrain,destroy,count=floor(적 필드 마법1 레벨/2);target=아군 백필드 대지속성 지형,instant,high,재검수 수정
 X03338,2,적 필 / 드 마법1을 파괴,activated,아군 백필드 대지속성 지형 수 충분,,enemy_field_unit_1,destroy,target=적 필드 마법1,instant,high,
 X03339,1,아군 지형수보다 적군 지형 / 수가 많을때 (적군지형수 - / 아군 지형수) 만큼 적군 / 다음턴 무소을 감소시킨다,turn_start,적군 지형 수 > 아군 지형 수,,enemy_player,generate_soul,type=무소울;count=-(적군 지형 수-아군 지형 수),instant,high,
-X03340,1,아군 적군 LP + 2,activated,,,other,other,LP=아군+2;적군+2,instant,high,LP는 Land Point
+X03340,1,아군 적군 LP + 2,activated,,,own_player,modify_lp,lp=+2,instant,high,LP는 Land Point
+X03340,2,아군 적군 LP + 2,activated,,,enemy_player,modify_lp,lp=+2,instant,high,눈대조 추가: 적군 쪽
 X03341,1,상대 남은 소울만큼 / 아군 다음턴 빛소울 생성,turn_start,,,own_player,generate_soul,type=빛소울;count=상대 남은 무소울 수,instant,high,규칙 설명상 상대 남은 무소울 기준
-X03342,1,적군 유닛 1의 카드이름수 / 만큼 적군1 방/체 단계별 / 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=적군 유닛1 카드 이름 글자 수;type=방체 단계별,instant,high,
+X03342,1,적군 유닛 1의 카드이름수 / 만큼 적군1 방/체 단계별 / 데미지,activated,,,enemy_field_unit_1,deal_damage,staged=적군 유닛1 카드 이름 글자 수,instant,high,
 X03343,1,아군 필드 유닛 전체 적군 / 과 일대일로 능력을 비교 / 후 다른능력인 경우 교체,activated,아군·적군 필드 유닛 일대일 대응,,other,other,ability_swap=능력이 서로 다를 때 교체,n_turns:1,low,능력 종류 교환; 전용 operation 없음; 기간정리1210:R2/Q3
 X03344,1,아군 백필드 생성 유소울 / 이 모두 불소울이면 적 필 / 드 유닛 전체에게 각각 방 / 체 단계별 데미지 4,activated,아군 백필드 생성 유소울 전체가 불소울,,all_enemies,deal_damage,damage=4;type=방체 단계별,instant,high,
 X03344,2,아군 남은 무소 / 울이 적 남은 무소울보다 / 많으면 데미지 수치 +1,activated,아군 남은 무소울 > 적 남은 무소울,,self,add_bonus_damage,damage=+1,instant,high,
@@ -9262,7 +9270,7 @@ X03351,2,아군 전체 AP 증가한다,activated,,,all_allies,modify_stats,ap=+�
 X03352,1,적군 lv 5 이상의 유닛 1 앞 / 데스핸드 1,activated,적군 유닛 레벨 ≥ 5; 적 필드 빈 공간 2 이상,,enemy_empty_slot,create_card,card=데스핸드;count=1;to=대상 유닛 앞,instant,high,재검수 수정
 X03352,2,맨뒤 데스푸 1 / 소환,activated,적군 유닛 레벨 ≥ 5; 적 필드 빈 공간 2 이상,,last_enemy_field_unit,create_card,card=데스푸;count=1;to=맨 뒤,instant,high,재검수 추가
 X03352,3,해당유닛 1 파괴,activated,위 소환 성공,,enemy_field_unit_1,destroy,,instant,high,
-X03353,1,적군 유닛 1의 HP로 적군 / 맨뒤부터 HP 단계별데미지,activated,,,all_enemies,deal_damage,damage=적군 유닛1 HP;type=HP 단계별;order=적군 맨 뒤부터,instant,medium,
+X03353,1,적군 유닛 1의 HP로 적군 / 맨뒤부터 HP 단계별데미지,activated,,,all_enemies,deal_damage,staged=적군 유닛1 HP;stat=HP;order=적군 맨 뒤부터,instant,medium,
 X03354,1,자신의 유소울 보다 유지비 / 가 많거나 같은 적군유닛 / 행동불능,activated,적군 유닛 유지비 ≥ 아군 유소울 수,,all_enemies,apply_status,status=행동불능,n_turns:1,medium,자신의 유소울의 기준 범위 불명확; 기간정리1210:R2/Q3
 X03355,1,아이템 장착 적군 유닛중 / 유닛의 lv 보다 아이템 lv이 / 큰 유닛은 파괴한다,activated,장착 아이템 레벨 > 유닛 레벨,,all_enemies,destroy,,instant,high,
 X03356,1,준비턴에 남은 물 소울과 / 같은 레벨의 적군 행동불능,other,준비턴; 적군 유닛 레벨=남은 물소울,,all_enemies,apply_status,status=행동불능,n_turns:1,high,기간정리1210:R2/Q3

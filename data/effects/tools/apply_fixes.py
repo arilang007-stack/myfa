@@ -18,7 +18,7 @@ dl=n0-len(rows)
 ad=0
 for i,body in ADD:
     exist=[r for r in rows if r[0]==i]
-    if any(r[2]==body[0] and r[7]==body[5] and r[8]==body[6] for r in exist): continue
+    if any(r[6]==body[4] and r[7]==body[5] and r[8]==body[6] for r in exist): continue
     no=str(max(int(r[1]) for r in exist)+1)
     idx=max(k for k,r in enumerate(rows) if r[0]==i)
     rows.insert(idx+1,[i,no]+body); ad+=1
