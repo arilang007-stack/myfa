@@ -9844,8 +9844,8 @@ X03719,1,DP/ / HP가 증가한다.,activated,아군 유닛 1과 능력이 일치
 X03720,1,자신의 코인수만큼 AP / 감소.,activated,대상=적군 마법/장비 능력 유닛;감소량=각 대상 자신의 코인 수,,all_enemies,modify_stats,ap=-(자신의 코인 수),n_turns:1,medium,,방어
 X03721,1,물리데미지 4를 준다.,activated,적 필드 맨 뒤 유닛,,last_enemy_field_unit,deal_damage,physical_damage=4,instant,high,,공격
 X03722,1,아군 1 HP +4,activated,아군 필드 유닛 1,,ally_field_unit_1,modify_stats,hp=+4,n_turns:1,high,,방어
-X03723,1,적군 마법1의 효과를 자신 / 에게 복사해서,activated,적군 필드 마법 1의 효과,,other,other,action=적군 필드 마법 1의 효과를 자신에게 복사,instant,low,효과 복사 동작의 실행 주체·형식이 원문에 추가 설명 없음,공격
-X03723,2,핸드로 / 이동한다.,activated,앞 단계에서 효과를 복사한 카드,,own_player,move_card,card=효과를 복사한 자신;to=아군 핸드,instant,medium,복사 후 핸드로 이동,공격
+X03723,1,적군 마법1의 효과를 자신 / 에게 복사해서,activated,적군 핸드의 앞에서 첫 마법카드의 효과,,other,other,action=적군 핸드 앞에서 첫 마법카드의 효과를 이 카드(다크얼터)에 복사(이름·그림은 유지),instant,medium,사용자 선택 12-12: 적 핸드의 앞에서 첫 마법. 사용자도 100% 확신은 아님,공격
+X03723,2,핸드로 / 이동한다.,activated,앞 단계에서 효과를 복사한 카드,,own_player,move_card,card=효과를 복사한 자신;to=아군 핸드,instant,medium,다크얼터가 복사한 효과로 바뀐 채 아군 핸드로 돌아옴. 추정(합리적 선택) 12-12,공격
 X03724,1,아군 유닛 각각의 코인을 / -1 하고,activated,각 아군 필드 유닛의 코인 수,,all_allies,modify_coin,coin=-1,instant,high,코인은 유닛별로 개별 판정,방어
 X03724,2,감소된 코인수만큼 / 적군 다음턴 생성 솔 감소.,activated,감소량은 아군 필드 유닛 수에 따라 1~4 소울,,enemy_player,generate_soul,soul_generation=-(아군 필드 유닛 수에 따른 1~4);when=next_turn,instant,medium,부가설명에 따라 아군 필드 유닛 수에 따라 1~4 소울로 결정;정확한 수량 대응표는 미제공,방어
 X03725,1,둘 다 파괴.,activated,적군 맨 앞과 맨 뒤 유닛의 이름 글자 수가 같음,,other,destroy,target=적군 맨 앞 및 맨 뒤 유닛,instant,high,,공격
