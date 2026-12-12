@@ -9466,7 +9466,7 @@ X03477,1,코인이 적은 쪽은 / 행동불능이된다.,activated,아군·적�
 X03478,1,HP에 *를 부여한다.,activated,아군 아이템 장착 유닛,,all_allies,set_symbol,hp=★,n_turns:1,medium,복합. HP에 ★ 기호를 부여,공격
 X03479,1,적군 유닛 전체 lv 2 증가,activated,,,all_enemies,modify_level,level=+2,n_turns:1,high,,방어
 X03479,2,AP 2 / DP 1 감소,activated,앞 단계 레벨 증가 적용 후,,all_enemies,modify_stats,ap=-2;dp=-1,n_turns:1,high,,방어
-X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계별 감소",activated,아이템 미착용 유닛,,other,modify_stats,sides=아군·적군;count=각각 상대 진영 유닛 수;stats=AP/DP/HP;method=단계별 감소;order=AP→DP→HP,n_turns:1,low,"사용자 확인: 단계별 감소는 AP부터 시작해 DP, HP 순서로 진행. 각 진영의 유닛 수를 기준으로 감소하나 세부 산식은 원문에 추가 설명 없음",공격
+X03480,1,"아군, 적군 아이템 미착용 / 유닛 각각 AP/DP/HP / 단계별 감소",activated,아이템 미착용 유닛,,other,modify_stats,"N=각 진영의 상대 유닛 수;order=AP→DP→HP 차례로 소진(AP를 먼저 깎고 0이 되면 남은 수치로 DP, 그다음 HP)",n_turns:1,high,사용자 확정 12-12: 단계별 감소=AP→DP→HP 차례로 소진,공격
 X03481,1,DP가 각각의 AP / 가 된다.,activated,아군·적군 아이템 미착용 유닛,,other,set_stats,양 진영 각 대상의 DP=자신의 AP,n_turns:1,high,아군과 적군의 아이템 미착용 유닛 각각에 적용되는 하나의 설정 효과로 통합,방어
 X03482,1,"아군 1, 2의 AP 증가",activated,,,all_allies,modify_stats,ap=+(적군 필드 유닛1 카드 이름 글자 수);slots=아군 필드 유닛1·2,n_turns:1,medium,아군 필드 유닛 1·2에 동일 수치 적용. 이름수는 카드 이름 글자 수,공격
 X03483,1,적 빈공간수만큼의 적군에 / 게 아군 빈공간수만큼 데미 / 지주고,activated,,,all_enemies,deal_damage,count=적 필드 빈 공간 수;damage=아군 필드 빈 공간 수,instant,medium,사용자 확인: 적 필드 빈 공간 수만큼 적군 유닛에게 각각 아군 필드 빈 공간 수만큼 피해를 적용,공격
