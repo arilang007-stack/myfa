@@ -9788,7 +9788,7 @@ X03689,1,"아군 유닛 1,",activated,증가량=적군 마법 1의 이름 글자
 X03689,2,2의 HP를 증 / 가시킨다.,activated,증가량=적군 마법 1의 이름 글자 수,,ally_field_unit_2,modify_stats,hp=+(적군 마법 1 이름 글자 수),n_turns:1,high,,방어
 X03690,1,적군 유닛 파괴.(LP=0),activated,아군 LP를 수만큼 적군 유닛 파괴(앞에서부터),,all_enemies,destroy,count=아군 LP(현재 LP 값);from=적 필드 앞에서부터,instant,medium,"사용자 선택 12-12: LP만큼 적 유닛 파괴(앞에서부터), 이후 아군 LP=0. 사용자도 100% 확신은 아님",공격
 X03690,2,적군 유닛 파괴.(LP=0),activated,,,own_player,modify_lp,lp=0 (파괴 수 계산 뒤 아군 LP를 0으로 만듦),instant,medium,사용자 선택 12-12: 괄호의 LP=0은 사용 후 아군 LP가 0이 되는 효과,공격
-X03691,1,다른 능력이면 각각 AP / 차이만큼 AP 증가하고 / HP 차이만큼 HP가 증가 / 한다.,activated,아군·적군 유닛을 1:1 비교;능력이 서로 다름,,other,modify_stats,ap=AP 차이;hp=HP 차이,n_turns:1,low,양쪽 중 어느 유닛에 증가시키는지 및 차이의 부호/절댓값이 불명확,공격
+X03691,1,다른 능력이면 각각 AP / 차이만큼 AP 증가하고 / HP 차이만큼 HP가 증가 / 한다.,activated,아군·적군 유닛을 앞에서부터 1:1 짝짓기;짝의 특수능력이 서로 다름,,all_allies,modify_stats,ap=+|아군AP-적AP|;hp=+|아군HP-적HP|;target=짝이 된 아군 유닛만,n_turns:1,low,"추정(합리적 선택) 12-12: 사용자 의견 ""내 유닛만 증가""(100% 확신 아님). 원문에 대상이 없어 아군만 증가로 읽음. 차이는 절댓값으로 읽음. ""각각""은 AP/HP 각각의 뜻으로 읽음",공격
 X03692,1,적핸드 빈공간수 만큼 다음 / 턴 빛소울 생성하고,activated,생성량=적군 핸드 빈 공간 수,,own_player,generate_soul,type=빛소울;count=+적군 핸드 빈 공간 수;when=next_turn,instant,high,,공방
 X03692,2,백필드 / 에 적군 핸드카드 일러스트 / 복사,activated,,,other,other,action=적군 핸드 카드의 일러스트를 백필드에 복사,instant,low,카드 효과 실행과 별개인 일러스트 복사 동작의 게임 내 처리 방식이 불명확,공방
 X03693,1,"아군 핸드 유닛,마법 카드 / 1장을 아군 필드 다음 위치 / 로 이동시킨다.",activated,"선택 인덱스=적군 남은 소울 수-아군 핸드 카드 수;원문 부가 예시: 남은 소울 7, 핸드 5장일 때 2번 카드",,ally_hand_card_one,move_card,to=아군 필드 다음 위치;card_type=유닛 또는 마법,instant,medium,부가설명의 1번부터 순서대로 계산 예시 반영,공격
