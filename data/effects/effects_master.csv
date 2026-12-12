@@ -9315,8 +9315,10 @@ X03382,1,아군 유닛1의 HP 증가한다,activated,,,ally_field_unit_1,modify_
 X03383,1,아군 전체AP 를 아군1 AP에 더하고,activated,,,ally_field_unit_1,modify_stats,ap=+(아군 필드 전체 AP 합),n_turns:1,medium,아군 유닛1 자신의 AP가 합산 대상에 포함되는지 원문상 포함
 X03383,2,아군 나머지유닛 행동불능,activated,,,all_allies,apply_status,status=행동불능;exclude=아군 유닛1,n_turns:1,high,
 X03383,3,적군 전체 DP를 적군1DP 에 더한다,activated,,,enemy_field_unit_1,modify_stats,dp=+(적군 필드 전체 DP 합),n_turns:1,medium,적군 유닛1 자신의 DP가 합산 대상에 포함되는지 원문상 포함
-X03384,1,"아군은 핸드 수로, 적군은 핸드 빈 공간 수로 자신의 소각장 카드 5장당 소각장 맨위 카드 1을 자신 덱 맨 위로 이동하고",activated,,,own_player,move_card,count=아군 핸드 수 기준 5장당 1장;적군 핸드 빈 공간 수 기준 5장당 1장;from=자신 소각장 맨 위;to=자신 덱 맨 위,instant,low,이동 장수의 기준은 아군 핸드 수와 적군 핸드 빈 공간 수. 5장 단위 미만의 나머지 처리와 각 플레이어별 실제 이동 수는 추가 확인 필요
-X03384,2,4장 소각,activated,앞 단계의 소각장 카드 이동 처리,,own_player,discard_card,count=4;from=자신 소각장,instant,low,각 플레이어별 4장인지 전체 4장인지 불명확
+X03384,1,"아군은 핸드 수로, 적군은 핸드 빈 공간 수로 자신의 소각장 카드 5장당 소각장 맨위 카드 1을 자신 덱 맨 위로 이동하고",activated,,,own_player,move_card,count=자기 핸드 카드 수(5장당 1장);from=자기 소각장 맨 위;to=자기 덱 맨 위,instant,high,사용자 확정 12-12: 아군·적군 각자 자기 소각장·덱에서 처리. 이 행=아군
+X03384,2,4장 소각,activated,앞 단계의 소각장 카드 이동 처리,,own_player,discard_card,count=4;from=자기 소각장,instant,high,사용자 확정 12-12: 각자 4장 소각. 이 행=아군
+X03384,3,"아군은 핸드 수로, 적군은 핸드 빈 공간 수로 자신의 소각장 카드 5장당 소각장 맨위 카드 1을 자신 덱 맨 위로 이동하고",activated,,,enemy_player,move_card,count=자기 핸드 빈 공간 수(5장당 1장);from=자기 소각장 맨 위;to=자기 덱 맨 위,instant,high,사용자 확정 12-12: 적군 쪽 처리(적군은 핸드 빈 공간 수 기준)
+X03384,4,4장 소각,activated,앞 단계의 소각장 카드 이동 처리,,enemy_player,discard_card,count=4;from=자기 소각장,instant,high,사용자 확정 12-12: 적군도 4장 소각
 X03385,1,아군 맨뒤 행동불능상태로 복사한다,activated,,,enemy_field_unit_1,create_card,copy=적군 아이템 장착 유닛1;to=아군 필드 맨 뒤;status=행동불능,instant,high,복사본을 생성
 X03386,1,"""병속의배"" 장착 한다",activated,준비턴; 적군 유닛 레벨 = 남은 물 소울,,all_enemies,equip_card,card=병속의배;targets=레벨이 남은 물 소울과 같은 적군 유닛 전체,while_equipped,high,
 X03387,1,아군 숲속성 유닛 자신과 같은 능력수만큼 각각 AP/HP 증가,activated,,,all_allies,modify_stats,ap/hp=+(각 숲속성 유닛과 같은 능력을 가진 아군 숲속성 유닛 수),n_turns:1,medium,'자신과 같은 능력수'의 계산 범위가 다소 모호하여 숲속성 유닛 중 동일 능력 보유 수로 해석
