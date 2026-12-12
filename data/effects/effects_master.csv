@@ -8886,7 +8886,7 @@ X03121,1,구미호로 / 교체한다.,activated,,,ally_field_unit_1,transform_ca
 X03122,1,장비능력 유닛1을 파괴.,activated,레벨 ≤2; 마법능력 또는 장비능력,,enemy_field_unit_1,destroy,count=1,instant,high,
 X03123,1,아군장비유닛1의 AP와 / DP(x2)를 HP에 더한다.,activated,장비능력,,ally_field_unit_1,modify_stats,hp=+(AP+DP*2),n_turns:1,high,기간정리1210:R2/Q3
 X03123,2,AP와 DP는 00이 된다.,activated,앞 행 적용 후,,ally_field_unit_1,set_stats,ap=0;dp=0,n_turns:1,high,00은 AP/DP 각각 0으로 해석; 기간정리1210:R2/Q3
-X03124,1,적군 AP 감소,activated,,,enemy_field_unit_1,modify_stats,ap=-(아군 야수능력 제외 유닛 수),n_turns:1,medium,적군 전체 명시가 없어 공통 대상 선택 규칙에 따라 앞쪽 첫 유닛 대상으로 기록; 기간정리1210:R2/Q3
+X03124,1,적군 AP 감소,activated,,,all_enemies,modify_stats,ap=-(아군 야수능력 제외 유닛 수),n_turns:1,high,사용자확인 12-12: 적 전체
 X03125,1,행동불능이 된다.,activated,배틀필드 유닛은 제외,,enemy_field_unit_1,apply_status,status=행동불능,instant,high,능력 규칙 설명: 배틀필드 유닛은 행동불능 되지 않음
 X03126,1,적 필드 유닛 중 홀수레벨 / 은 천벌상태 2턴간 부여,activated,레벨 홀수,,all_enemies,apply_status,status=천벌;n_turns=2,n_turns:2,high,천벌 상태: 자신의 킬 수로 공방체 나눔(올림)
 X03126,2,짝수레벨은 천벌상태 3턴을 / 부여한다.,activated,레벨 짝수,,all_enemies,apply_status,status=천벌;n_turns=3,n_turns:3,high,천벌 상태: 자신의 킬 수로 공방체 나눔(올림)
