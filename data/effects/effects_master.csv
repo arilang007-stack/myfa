@@ -9996,8 +9996,8 @@ X03815,2,감소 수치만큼 아군 핸 / 드와 필드 유닛 전체의 AP / HP
 X03815,3,해당 카드의 레벨과 아군 남은 무소울 합이 핸드 1번 슬롯 카드 레벨 이상이고 속성이 같으면 핸드 1번 슬롯 카드 필드로 소환.,passive,아군 백필드 생성 유소울이 모두 빛소울;해당 카드 레벨+아군 남은 무소울 합≥아군 핸드 1번 카드 레벨;속성 일치;마법 카드면 전투 공/방턴과 마법 공/방턴 일치,,ally_hand_card_one,summon_rule,card=아군 핸드 1번 슬롯 카드;to=아군 필드,instant,medium,제네럴마스터 유니크 공통 특수능력;해당 카드 속성에 맞는 순속성 조건을 적용,공방
 X03816,1,아군 필드 전체 유닛의 - / 코인을 제거하고,activated,아군 필드 전체 유닛의 음수 코인,,all_allies,modify_coin,coin_symbol=remove_negative,instant,medium,음수 코인 기호만 제거하는 것으로 해석,공방
 X03816,2,다음 / 위치에 다크조커 1 생성.,activated,음수 코인이 제거된 경우,,own_player,create_card,card=다크조커;to=다음 위치,instant,high,음수 코인 제거 시에만 발동;다음 위치 소환,공방
-X03817,1,적군 마법 1을 필드 맨뒤로 / 이동시키고,activated,적군 필드 마법 1,,slot_card,move_card,to=적군 필드 맨 뒤,instant,medium,대상이 적군 필드 마법 1로 제한됨,공격
-X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,transform_card,card=적군 핸드 유닛 1;replace=적군 필드 마법 1,instant,low,필드 마법 1과 핸드 유닛 1을 교체하는 것으로 분류;두 카드의 위치 처리 세부 방식은 미확정,공격
+X03817,1,적군 마법 1을 필드 맨뒤로 / 이동시키고,activated,적군 핸드의 첫 번째 마법 카드,,enemy_hand_card_one,move_card,to=적군 필드 맨 뒤,instant,medium,추정(합리적 선택) 12-12: 마법 카드를 필드로 옮긴다는 말이라 핸드의 마법 1로 읽음(필드에 마법이 놓이는 칸이 따로 있는지는 모름),공격
+X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 맨 뒤로 이동한 적군 마법 1과 적군 핸드 유닛 1,,other,transform_card,"swap=행1에서 필드 맨 뒤로 간 마법 카드 ↔ 적군 핸드 유닛 1(핸드 첫 유닛): 유닛은 필드 맨 뒤로, 마법은 그 핸드 칸으로",instant,low,"추정(합리적 선택) 12-12: ""교체""를 두 카드 자리 바꿈으로 읽음. 결과적으로 적 핸드 첫 유닛이 필드 맨 뒤에 놓이고 마법 카드는 핸드로 돌아감. 근거 약함",공격
 X03818,1,3턴 동안 중급저주상태 / 를 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=중급저주;coin_rate=-30%,n_turns:3,high,부가설명: 코인확률 30퍼센트 감소,방어
 X03819,1,적 필드 2레벨 이하 유닛1 / 파괴 후,activated,적군 필드 유닛 1의 레벨≤2,,enemy_field_unit_1,destroy,,instant,high,,공격
 X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,조건=바로 다음 적군 필드 유닛(앞 행에서 파괴한 뒤 맨 앞이 된 유닛)의 레벨 홀짝이 앞서 파괴한 유닛과 같으면 파괴,instant,medium,"사용자 동의 12-12: 사용자도 100% 확신은 없으나 이 해석(앞서 파괴한 유닛과 홀짝 비교, 최대 2기)이 맞는 것 같다고 함. 추정(합리적 선택)",공격
@@ -10011,12 +10011,14 @@ X03824,1,행동 / 불능 상태로 맨 뒤로 이동,activated,아군·적군 �
 X03825,1,나누어 적군 각각에 데미지,activated,피해량=아군 필드 유닛 1 AP/적군 필드 유닛 수,,all_enemies,deal_damage,damage=floor(아군 유닛 1 AP/적군 필드 유닛 수);order=HP,instant,high,부가설명에 HP 데미지 및 내림 처리 명시,공격
 X03826,1,아군 핸드 유닛 공방체가 / 적군 핸드 유닛 DP 합만큼 / 상승한다.,activated,증가량=적군 핸드 유닛 전체 DP 합,,ally_hand_all,modify_stats,ap=+(적군 핸드 DP 합);dp=+(적군 핸드 DP 합);hp=+(적군 핸드 DP 합),hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10),공격
 X03826,2,적군 핸드 DP=0,activated,적군 핸드 유닛 전체,,other,set_stats,dp=0,n_turns:1,high,,공격
-X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(아군 남은 LP/2),,other,create_card,card=각 진영 자신의 백필드 맨 뒤 지형;count=ceil(각자 남은 LP/2);to=각자 백필드 맨 뒤,instant,low,양 진영 각각 자기 LP 기준으로 지형 생성/소환;지형 카드 출처와 생성 방식은 원문에 명시되지 않음,방어
-X03827,2,LP=0.,activated,아군·적군 각자의 LP,,other,modify_lp,lp=0;scope=both_players,instant,high,양 진영의 LP를 각각 0으로 설정,방어
+X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(아군 남은 LP/2),,own_player,create_card,card=자기 백필드 맨 뒤 지형과 같은 지형;count=ceil(자기 남은 LP/2);to=자기 백필드 맨 뒤(빈 칸까지만),instant,medium,"추정(합리적 선택) 12-12: ""자신 백필드 맨 뒤 지형""을 그 수만큼 같은 지형으로 맨 뒤에 소환한다고 읽음. 양 진영이 각자 하므로 아군·적군 행으로 나눔. LP 계산은 두 행 모두 LP=0이 되기 전의 값으로 동시에 한다",방어
+X03827,2,LP=0.,activated,아군·적군 각자의 LP,,own_player,modify_lp,lp=0,instant,high,양 진영 LP를 0으로 하는 효과를 아군/적군 행으로 나눔(적군은 행 4); 지형 소환 계산 뒤 적용,방어
+X03827,3,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(적군 남은 LP/2),,enemy_player,create_card,card=자기 백필드 맨 뒤 지형과 같은 지형;count=ceil(자기 남은 LP/2);to=자기 백필드 맨 뒤(빈 칸까지만),instant,medium,"추정(합리적 선택) 12-12: ""자신 백필드 맨 뒤 지형""을 그 수만큼 같은 지형으로 맨 뒤에 소환한다고 읽음. 양 진영이 각자 하므로 아군·적군 행으로 나눔. LP 계산은 두 행 모두 LP=0이 되기 전의 값으로 동시에 한다",방어
+X03827,4,LP=0.,activated,적군 LP,,enemy_player,modify_lp,lp=0,instant,high,양 진영 LP를 0으로 하는 효과의 적군 몫(행2와 짝),방어
 X03828,1,아군 1의 킬수를 0으로 변경 / 후,activated,아군 필드 유닛 1,,ally_field_unit_1,other,kill_count=0,instant,medium,킬 수 설정 전용 operation이 없어 other,방어
 X03828,2,변경된 킬수 1마다 솔져1 / 을 다음 위치에 생성.,activated,생성 수=앞 단계에서 0으로 변경된 킬 수,,own_player,create_card,card=솔져;count=초기 킬 수;to=다음 위치,instant,high,다음 위치 소환,방어
-X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,set_stats,ap=★0,n_turns:1,high,맨 뒤 아군 유닛의 AP를 ★0으로 고정한다. ★는 수치 변경 불가이므로 후속 전체 아군 AP 상승에서도 이 유닛의 AP는 변하지 않는다.,공격
-X03829,2,감소수/ / 나머지 아군수(올림)로 아 / 군 전체 AP 상승.,activated,아군 필드 유닛 수≥2;증가량=맨 뒤 유닛의 AP 감소량/나머지 아군 유닛 수(올림),,all_allies,modify_stats,ap=+ceil(감소량/나머지 아군 유닛 수),n_turns:1,low,증가량은 맨 뒤 유닛의 AP 감소량을 나머지 아군 유닛 수로 나눈 값(올림). 맨 뒤 유닛은 AP=★0으로 고정되어 후속 AP 상승 대상에서 수치가 변하지 않는다. 감소량 산출 기준은 여전히 불명확.,공격
+X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,set_stats,ap=★0,n_turns:1,high,"추정(합리적 선택) 12-12: 맨 뒤 아군 유닛의 AP를 ★0으로 만들고, 줄어든 만큼(원래 AP)을 나머지 아군 유닛 수로 나눈 값(올림)을 행2에서 아군 전체 AP에 더함. ★0은 수치 변경 불가라 맨 뒤 유닛은 오르지 않음",공격
+X03829,2,감소수/ / 나머지 아군수(올림)로 아 / 군 전체 AP 상승.,activated,아군 필드 유닛 수≥2;증가량=맨 뒤 유닛의 AP 감소량/나머지 아군 유닛 수(올림),,all_allies,modify_stats,ap=+ceil(맨 뒤 유닛의 원래 AP / (아군 필드 유닛 수-1));대상=아군 필드 유닛 전체(맨 뒤 유닛은 ★0이라 변하지 않음),n_turns:1,medium,"추정(합리적 선택) 12-12: ""감소수""=맨 뒤 유닛의 AP 감소량, ""나머지 아군수""=맨 뒤 유닛을 뺀 아군 필드 유닛 수",공격
 X03830,1,아군 필드 유닛 전 / 체의 AP에 아군 필드 최저 / 랩 유닛1의 AP를 더한다.,activated,조건=아군 최고 레벨<적군 최고 레벨;증가량=아군 최저 레벨 유닛 1 AP,,all_allies,modify_stats,ap=+(아군 최저 레벨 유닛 1 AP),n_turns:1,high,최저 레벨 동률이면 앞쪽 유닛 우선,공격
 X03831,1,각각 레벨만큼 / AP 상승.,activated,각 아군 필드 유닛 자신의 레벨,,all_allies,modify_stats,ap=+(각 대상 레벨),n_turns:1,high,,공격
 X03832,1,맨 뒤로 이동.,activated,적군 필드 특수기술 보유 유닛 전체,,all_enemies,move_card,to=적군 필드 맨 뒤,instant,medium,여러 대상의 이동 순서가 원문에 명시되지 않음,공방
