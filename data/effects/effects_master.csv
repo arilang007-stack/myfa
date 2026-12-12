@@ -9719,7 +9719,7 @@ X03644,1,면 해당 유닛은 체력에 ▲ / 기호를 부여.,activated,아군
 X03644,2,면 해당 유닛은 체력에 ▲ / 기호를 부여.,activated,아군 필드 유닛2의 슬롯 번호와 레벨 홀짝이 일치,,ally_field_unit_2,set_symbol,symbol=▲;filter=HP,n_turns:1,high,재검수 추가,공격
 X03645,1,적군 짝수 레벨 유닛 AP/ / HP를 반으로 나누고,activated,적군 남은 소울이 짝수이며 0이 아님;대상 레벨 짝수,,all_enemies,set_stats,ap=현재 AP/2;hp=현재 HP/2,n_turns:1,medium,소수 처리 방식은 원문에 없음,방어
 X03645,2,남은 / 소울이 홀수면 홀수 유닛 / 에게 적용시킨다.,activated,적군 남은 소울이 홀수;대상 레벨 홀수,,all_enemies,set_stats,ap=현재 AP/2;hp=현재 HP/2,n_turns:1,medium,0은 무효;소수 처리 방식은 원문에 없음,방어
-X03646,1,수치로 옮기 / 고 기호에 마이너스를 부 / 여한다.(최대수치는 9),activated,적군 유닛의 코인 개수와 코인 수치를 합산,,all_enemies,other,action=합산한 코인 값을 수치로 이동하고 기호에 마이너스 부여;max=9,n_turns:1,low,어느 능력치에 수치를 옮기는지 및 코인 수치의 합산 방식이 불명확; 기간정리1210:R2/Q3,방어
+X03646,1,수치로 옮기 / 고 기호에 마이너스를 부 / 여한다.(최대수치는 9),activated,적군 유닛의 공/방/체 중 코인 표기가 있는 능력치,,all_enemies,other,"action=적 유닛 각 능력치에 ▼ 기호를 붙이고 코인 부분의 부호를 마이너스로 바꿈(기본 숫자는 유지);예: 공3+2c2→공▼3-4c, 방0+c2→방▼0-c2, 체6+c1→체▼6-c1(사용자 예시);max=9",n_turns:1,low,"추정 12-12: 사용자 예시(엘프집사카린)를 그대로 기록. 사용자도 100% 확신 아님. 공3+2c2→-4c 에서 ""개수+수치 합산""이 어떻게 되는지는 예시마다 달라 미확정(방0+c2→-c2는 합산 없이 부호만 바뀜). 카드 레벨은 4(암흑3+무1)로 정정함",방어
 X03647,1,"저주과""를 착용시킨다.",activated,장비를 착용한 아군·적군 유닛,,other,equip_card,card=저주과;scope=양 진영 장비 유닛,while_equipped,medium,원문 카드명 표기 그대로 유지,공격
 X03648,1,임수공격을 무솔로 변경 후,activated,아군·적군 남은 무소울 수가 같음,,other,other,action=속임수공격의 비용을 무소울로 변경,instant,low,무소울로 변경되는 비용의 구체적 필드가 허용 operation에 없어 보류,공격
 X03648,2,적군 덱으로 이동.,activated,아군·적군 남은 무소울 수가 같음,,enemy_player,move_card,card=속임수공격;to=적군 덱,instant,medium,앞 단계에서 비용을 변경한 속임수공격 이동,공격
