@@ -9854,7 +9854,8 @@ X03727,1,슬롯의 적군 유닛은 행동불 / 능된다.,activated,슬롯 번�
 X03728,1,적 킬수가 있는 유닛 1의 / 킬수 2당 버서커 하나를 / 다음 위치에 소환하고,activated,소환 수=적군 유닛 1의 킬 수/2,,own_player,create_card,card=버서커;count=적군 유닛 1 킬 수/2;to=다음 위치,instant,medium,킬 수가 홀수일 때 소수 처리 기준은 원문에 없음,공격
 X03728,2,적군 맨 뒤 파이어웜 생성.,activated,앞 단계 소환 후,,enemy_player,create_card,card=파이어웜;to=적군 필드 맨 뒤,instant,high,,공격
 X03729,1,아군 적군 전체 AP 감소.,activated,감소량=각 진영 자신의 남은 소울 수,,other,modify_stats,ally_ap=-(아군 남은 소울);enemy_ap=-(적군 남은 소울),n_turns:1,medium,양 진영 각각 자신의 남은 소울 수만큼 AP 감소,방어
-X03730,1,핸드 첫번째 유닛으로 교체,activated,교체 대상 레벨=각 진영 필드 빈 공간 수;아군·적군 필드 대상과 적군 핸드 첫 유닛,,other,transform_card,card=해당 진영/적군 핸드 첫번째 유닛,instant,low,교체되는 필드 유닛의 진영별 대응 관계가 원문만으로 불명확; 기간정리1210:R1,방어
+X03730,1,핸드 첫번째 유닛으로 교체,activated,"아군 필드 빈칸 수 = 레벨 N 일 때, 아군 필드의 레벨 N 유닛",,all_allies,transform_card,card=적군 핸드의 첫 번째 유닛으로 교체;filter=레벨=아군 필드 빈칸 수,instant,medium,사용자 선택 12-12: 각자 필드 빈칸 수와 같은 레벨의 그 진영 필드 유닛을 교체. 사용자도 100% 확신은 아님,방어
+X03730,2,아군적군 필드 빈공간 수와 같은 레벨의 아군적군 적군 핸드 첫번째 유닛으로 교체,activated,"적군 필드 빈칸 수 = 레벨 N 일 때, 적군 필드의 레벨 N 유닛",,all_enemies,transform_card,card=적군 핸드의 첫 번째 유닛으로 교체;filter=레벨=적군 필드 빈칸 수,instant,medium,사용자 선택 12-12: 적군 쪽 처리. 사용자도 100% 확신은 아님,방어
 X03731,1,AP 증가 및=DP가 된다.,activated,아군 필드 펭귄 종족 유닛 수,,all_allies,modify_stats,ap=+(아군 필드 펭귄 종족 유닛 수);dp=동일 수치로 설정,n_turns:1,medium,'=DP'가 DP 설정값을 의미하는지 원문 표기 유지,공방
 X03732,1,적군 핸드 최고 레벨 / 유닛으로 교체.,activated,적군 핸드 유닛 중 최고 레벨,,ally_field_unit_1,transform_card,card=적군 핸드 최고 레벨 유닛,instant,medium,아군 필드 아이템 장착 유닛 1 대상; 기간정리1210:R1,공격
 X03733,1,아군 유닛 1로 변경한다.,activated,적군 유닛 1과 아군 유닛 1의 능력이 다름,,enemy_field_unit_1,transform_card,card=아군 필드 유닛 1,instant,high,기간정리1210:R1,공격
