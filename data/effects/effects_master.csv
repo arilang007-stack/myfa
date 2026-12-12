@@ -9500,7 +9500,7 @@ X03495,1,필드 전체 유닛의 합으로 / 아군 적군 전체 HP 감소.,act
 X03496,1,"적군 특수기술 보유 유닛은 / AP -2, DP -2, HP-1 된다.",activated,특수기술 보유 적군 유닛,,all_enemies,modify_stats,ap=-2;dp=-2;hp=-1,n_turns:1,high,기간정리1210:R2/Q3,방어
 X03497,1,"아군 / 필드 야수 1,2레벨 유닛을",activated,남은 물소울 수량;야수 능력 보유;레벨 1~2,,all_allies,transform_card,count=남은 물소울 수;card=수륙 유닛;preserve=레벨·속성;equip=수륙지느러미,instant,medium,"남은 물소울 1개당 조건을 만족하는 아군 야수 레벨 1·2 유닛을 변환. 효과문은 '수륙 유닛', 규칙 설명은 '수룡'으로 표기가 달라 카드명은 임의로 통일하지 않음; 기간정리1210:R1",공방
 X03497,2,수륙지느러미 장착한 수륙 / 유닛으로 교체한다.,activated,앞 단계 변환 대상,,all_allies,equip_card,card=수륙지느러미;count=앞 단계에서 변환한 유닛 수,while_equipped,medium,변환한 유닛에 수륙지느러미 장착. 효과문 표기 '수륙지느러미'와 규칙 설명 표기 '수룡지느러미' 불일치 보존,공방
-X03498,1,적 유닛 각자 HP로 다음 / 필드 유닛의 AP를 깎는다.,activated,,,next_enemy_field_unit,modify_stats,ap=-(앞선 적 유닛 자신의 HP),n_turns:1,low,"각 적 유닛의 HP를 다음 필드 유닛 AP 감소량으로 사용하는 연쇄 효과로 잠정 해석. 다음 대상이 다음 적군 유닛인지, 진영을 넘어 다음 필드 유닛인지 미확정; 기간정리1210:R2/Q3",방어
+X03498,1,적 유닛 각자 HP로 다음 / 필드 유닛의 AP를 깎는다.,activated,,,next_enemy_field_unit,modify_stats,ap=-(바로 앞 적 유닛의 마법 쓰기 전 HP) 를 각 적 유닛에게(맨 앞 유닛 제외); 모든 적 유닛 동시 계산,n_turns:1,medium,추정(합리적 선택) 12-12: 무리협동과 같은 연쇄 방식: 적 유닛 각자의 HP만큼 바로 다음 적 필드 유닛의 AP를 깎음,방어
 X03499,1,아군 유닛의 코인이 뜬 수 / 로 적 전체 AP/DP/HP를 / 깎는다.,activated,,,all_enemies,modify_stats,ap/dp/hp=-(아군 필드 유닛의 표시 코인 수 합),n_turns:1,medium,'아군 유닛의 코인이 뜬 수'를 감소량으로 기록. 코인이 뜬 횟수/표시 코인 수/코인이 발생한 유닛 수 중 어느 값인지 원문만으로 확정 불가; 기간정리1210:R2/Q3,공격
 X03500,1,자신의 공/체가 된다.,activated,적군 유닛 레벨 > 양 진영 필드 빈 공간 수 합,,all_enemies,set_stats,ap=양 진영 필드 빈 공간 수 합;hp=양 진영 필드 빈 공간 수 합,n_turns:1,medium,레벨 조건을 만족한 적군 유닛의 AP/HP를 양 진영 필드 빈 공간 수 합으로 설정,공방
 X03501,1,"적군 2의 lv 미만인 아군 / 유닛에게 ""만년설삼"" 을 / 장착시킨다.",activated,아군 유닛 레벨 < 적군 필드 유닛2 레벨,,all_allies,equip_card,card=만년설삼;condition=레벨 조건 충족,while_equipped,medium,적군 필드 유닛2보다 레벨이 낮은 아군 유닛에 장착,공격
@@ -9516,8 +9516,8 @@ X03508,1,아군 1을 맨 뒤로 보낸 후,activated,,,ally_field_unit_1,move_ca
 X03508,2,행동가능이 되며,activated,앞 단계에서 맨 뒤로 이동,,ally_field_unit_1,remove_status,status=행동불능,instant,high,행동 가능 상태로 전환,공격
 X03508,3,넘어간 유 / 닛수만큼 AP 증가.,activated,앞 단계에서 이동한 유닛,,ally_field_unit_1,modify_stats,ap=+(이동 과정에서 넘어간 유닛 수),n_turns:1,high,,공격
 X03508,4,아군 1 / 넘어간 유닛 전체 행동불능,activated,앞 단계에서 이동한 유닛들,,all_allies,apply_status,status=행동불능;target=아군 필드 유닛1이 이동하며 넘어간 유닛 전체,n_turns:1,medium,아군 유닛1이 이동하며 넘어간 유닛 전체에 행동불능 부여. 상태 지속시간이 원문에 별도 표기되지 않아 사용자 확정 공통 규칙에 따라 해당 턴만 적용,공격
-X03509,1,"아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,other,set_stats,"count=min(아군 필드 유닛 수,적군 필드 유닛 수);ally_order=뒤에서부터;enemy_order=앞에서부터;stats=신선 능력치",n_turns:1,low,양 진영에서 적은 유닛 수만큼 신선 능력치 적용. 신선 능력치의 구체 AP/DP/HP 수치는 원문에 없음,방어
-X03509,2,그 수만큼 턴증가.,activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,"양 진영에서 적은 유닛 수만큼 턴을 증가시키는 것으로 원문 그대로 기록. 여기서 턴이 게임 전체 턴 수인지, 효과 지속 턴인지 불명확",방어
+X03509,1,"아군은 뒤에서부터 적군은 / 앞에서부터 ""신선"" 능력치 / 가 되고",activated,,,other,set_stats,"n=min(아군 필드 유닛 수,적군 필드 유닛 수);아군=뒤에서 n장,적군=앞에서 n장;ap=3,dp=1,hp=3(신선 카드 U00544의 능력치)",n_turns:1,medium,"추정(합리적 선택) 12-12: ""신선""은 유닛 카드 이름(U00544 AP3/DP1/HP3, 같은 이름 U07562는 HP4). 능력치만 신선 수치로 설정하고 코인은 제외로 읽음",방어
+X03509,2,그 수만큼 턴증가.,activated,,,other,modify_game_turn,"turns=+min(아군 필드 유닛 수,적군 필드 유닛 수)",instant,high,게임 전체 턴 수를 n만큼 앞당겨 증가(턴증가). 추정(합리적 선택) 12-12: n=위 행의 수,방어
 X03510,1,적군 / 유닛 1의 HP를 5 깎는다.,activated,,,enemy_field_unit_1,modify_stats,hp=-5;slot=아군 핸드 첫 번째 빈 공간 번호와 같은 적군 슬롯,n_turns:1,medium,아군 핸드에서 첫 번째 빈 슬롯의 번호와 같은 적군 필드 슬롯의 유닛1을 대상으로 HP -5. 슬롯 번호 대응으로 해석,공격
 X03511,1,적군 장비 유닛은 자신의 / AP로 HP를 깎는다.,activated,장비 능력 보유 적군 유닛,,all_enemies,modify_stats,hp=-(각 대상 자신의 AP),n_turns:1,medium,자신의 AP만큼 자신의 HP를 감소시키는 해석; 기간정리1210:R2/Q3,공격
 X03512,1,아군 유닛수만큼 적군 AP / 감소하고,activated,,,all_enemies,modify_stats,ap=-(아군 필드 유닛 수),n_turns:1,high,,방어
@@ -9544,16 +9544,16 @@ X03526,1,유소울을 / 금속소울로 변경하여,activated,아군 소각장 
 X03526,2,아군 / 핸드 빈공간에 이동시킨후,activated,앞 단계 소울 변경 성공,,ally_discard_pile,move_card,from=아군 소각장 맨 위 유닛1;to=아군 핸드 빈 공간,instant,high,,공격
 X03526,3,이동한 유닛의 유지비만큼 / 아군 다음턴 생성 무소울 / 을 최대3까지 증가시킨다.,activated,앞 단계에서 이동한 유닛 존재,,own_player,generate_soul,"soul=무소울;count=min(이동한 유닛 유지비,3);when=next_turn",instant,high,,공격
 X03527,1,턴수 끝자리와 글자수가 / 같은 적군을 파괴한다.,activated,적군 카드 이름 글자 수=현재 턴 수의 일의 자리,,all_enemies,destroy,condition=이름 글자 수가 턴 수 일의 자리와 같음,instant,high,,방어
-X03528,1,적군 1부터 순서대로 / 단계별 AP 감소,activated,,,all_enemies,modify_stats,ap=-(아군·적군 지형 수 합과 아군·적군 핸드 카드 수 합의 차);order=적군 필드1부터;method=단계별,n_turns:1,low,양 진영 지형 수와 양 진영 핸드 카드 수의 차이를 기준으로 적군 필드 1번부터 단계별 AP 감소. 차이의 방향/절댓값 적용 여부와 단계별 감소 산식은 원문만으로 미확정,방어
+X03528,1,적군 1부터 순서대로 / 단계별 AP 감소,activated,,,all_enemies,modify_stats,damage=|(아군 지형 수+적군 지형 수) - (아군 핸드 카드 수+적군 핸드 카드 수)|;stat=AP;적 필드 유닛 1부터 단계별로 소진(한 유닛 AP를 다 깎으면 남은 수치가 다음 유닛으로),n_turns:1,medium,추정(합리적 선택) 12-12: 양 진영 지형 수 합과 양 진영 핸드 카드 수 합의 차이(절댓값)로 읽음,방어
 X03529,1,상대 핸드의 모든 유니트 / AP에 *를 부여한다.,activated,,,other,set_symbol,ap=★;target=적군 핸드 유닛 전체,n_turns:1,medium,허용 target에 enemy_hand_all이 없어 other 사용. 허용값 추가 후보: enemy_hand_all / 적군 핸드 유닛 전체; 기간정리1210:R2/Q3,공방
 X03530,1,"아군 필드, 핸드 / 유닛 코인 확률 50% 증가",activated,아군·적군 필드 유닛 수 합=7,,other,modify_coin,coin_rate=+50%;target=아군 필드 및 핸드 유닛 전체,n_turns:1,medium,아군·적군 필드 유닛 합이 7일 때 아군 필드와 핸드 유닛의 코인 확률 증가; 기간정리1210:R2/Q3,방어
 X03531,1,아군 백필드 천공의성을 / 1장 파괴하고,activated,,,ally_backfield_terrain,destroy,card=천공의성;count=1,instant,high,,공격
 X03531,2,"""코크레이디"" / 2 유닛을 맨 뒤에 소환",activated,앞 단계 천공의성 파괴 성공,,other,create_card,card=코크레이디;count=2;to=아군 필드 맨 뒤,instant,medium,천공의성 파괴 성공 후 코크레이디 2장을 맨 뒤에 소환. 맨 뒤 소환은 항상 행동 가능,공격
-X03532,1,"아군 적군 각각 비교하여 / 이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,other,transform_card,sides=아군·적군 필드 유닛;condition=비교 대상 유닛과 이름 글자 수 동일;card=순수한영혼,instant,low,"아군·적군 유닛을 각각 비교해 이름 글자 수가 같은 유닛을 순수한영혼으로 교체하는 것으로 분류. 비교 짝을 같은 슬롯끼리 볼지, 양 진영 전체에서 같은 이름 수를 찾을지 원문만으로 미확정; 기간정리1210:R1",공격
+X03532,1,"아군 적군 각각 비교하여 / 이름수가 같으면 ""순수한영 / 혼""으로 교체한다.",activated,대응하는 아군·적군 유닛의 이름 글자 수 동일,,other,transform_card,조건=아군 필드 유닛과 적군 필드 유닛을 앞에서부터 순서대로 짝지어 이름 글자 수가 같은 짝;처리=그 짝의 두 유닛을 모두 순수한영혼으로 교체,instant,medium,추정(합리적 선택) 12-12: 의욕상실과 같은 순서 짝짓기(칸 번호 아닌 유닛 순서)로 읽음,공격
 X03533,1,적군 1의 이름수로 아군 / 핸드 빈공간 수만큼의 / 적군에게 물리데미지,activated,,,all_enemies,deal_damage,count=아군 핸드 빈 공간 수;damage=적군 필드 유닛1 이름 글자 수;type=물리,instant,medium,대상 적군 유닛의 선택 순서는 공통 규칙에 따라 앞쪽부터,공격
 X03534,1,적 남은 무솔이 1개 이하면 / 적 맨 뒤 유닛 파괴.,activated,적군 남은 무소울≤1,,last_enemy_field_unit,destroy,,instant,high,,공격
 X03534,2,2개 이 / 상이면 아군 맨 뒤 유닛 행 / 동불능(필드 아군 존재시),activated,적군 남은 무소울≥2;아군 필드 유닛 존재,,last_ally_field_unit,apply_status,status=행동불능,n_turns:1,medium,지속시간이 원문에 별도 표기되지 않아 사용자 확정 규칙에 따라 해당 턴만 적용,공격
-X03535,1,"킬수가 있는 적 유닛 1의 / 킬수가 적 1, 2, 3의 / -DP가 된다.",activated,킬 수가 있는 적군 유닛1,,all_enemies,set_stats,kill=-(적군 유닛1·2·3의 DP),n_turns:1,low,"킬 수가 있는 적군 유닛1의 킬 수를 적군 유닛1·2·3의 DP에 연결하는 효과로 분류. 세 DP를 합산하는지, 각각 별도 대응하는지, 결과를 킬 수에 설정하는지 산식 해석이 미확정; 기간정리1210:R2/Q3",공격
+X03535,1,"킬수가 있는 적 유닛 1의 / 킬수가 적 1, 2, 3의 / -DP가 된다.",activated,킬 수가 있는 적군 유닛1,,all_enemies,set_stats,"dp=-(킬 수가 1 이상인 적 유닛 중 가장 앞 유닛의 킬 수) 를 적 유닛 1,2,3 각각에게",n_turns:1,medium,"추정(합리적 선택) 12-12: ""킬수가 -DP가 된다""를 킬 수만큼 DP 감소로 읽음. 세 유닛 각각에게 같은 수치",공격
 X03536,1,적 소각장 킬 / 수가 가장 높은 유닛으로 / 교체한다.,activated,,,all_allies,transform_card,replace=아군 필드 최고 킬 유닛;with=적 소각장 최고 킬 유닛,instant,medium,아군 필드 최고 킬 유닛을 적 소각장 최고 킬 유닛 카드로 교체. 동률일 때 선택 순서와 소각장 카드의 소유권 이전 방식은 미기재,공격
 X03537,1,적 1의 HP가 홀수면 그 수 / 만큼 적군 DP 감소,activated,적군 필드 유닛1 HP가 홀수,,all_enemies,modify_stats,dp=-(적군 필드 유닛1의 HP),n_turns:1,high,,방어
 X03537,2,적 1의 / HP가 짝수면 그 수만큼 적 / 군 AP 감소,activated,적군 필드 유닛1 HP가 짝수,,all_enemies,modify_stats,ap=-(적군 필드 유닛1의 HP),n_turns:1,high,,방어
