@@ -9230,7 +9230,7 @@ X03327,1,아군 전체 유닛의 각각의 / 공격코인을 각각의 방/체 /
 X03328,1,아군 소각장 아이템 2장 / 소각후,activated,,,ally_discard_pile,destroy,count=아이템 2장,instant,high,
 X03328,2,아군 전체 유닛 / 방체+1,activated,,,all_allies,modify_stats,dp=+1;hp=+1,n_turns:1,high,기간정리1210:R2/Q3
 X03328,3,코인확률 +15%,activated,,,all_allies,modify_coin,coin_rate=+15%,n_turns:1,high,기간정리1210:R2/Q3
-X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemies,set_symbol,symbol=-;filter=DP,n_turns:1,medium,기간정리1210:R2/Q3
+X03329,1,적군 유닛 전체 DP 에 / - 기호를 부여,activated,,,all_enemies,set_stats,"dp=-현재DP(부호 반전, 예: DP 2 → -2)",n_turns:1,high,"기간정리1210:R2/Q3; 12-12 사용자 확정: ""-"" 기호는 별도 기호가 아니라 DP를 음수로 바꾸는 것"
 X03329,2,체력에 / ▼ 기호를 부여한다,activated,,,all_enemies,set_symbol,symbol=▼;filter=HP,n_turns:1,high,기간정리1210:R2/Q3
 X03330,1,"적군 1,2 lv 유닛1을 아군 / 맨뒤로 이동",activated,적 유닛 레벨 1 또는 2,,enemy_field_unit_1,move_card,to=아군 필드 맨 뒤,instant,medium,
 X03330,2,이동후 공방체 +1,activated,위 이동 성공,,ally_field_unit_1,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,기간정리1210:R2/Q3
