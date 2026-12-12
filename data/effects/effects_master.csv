@@ -11060,7 +11060,7 @@ X04424,1,"적 필드 유닛 전체는 코인수가 0이 되고,",activated,적�
 X04424,2,감소된 코인수만큼 아군 필드 유닛 1의 코인수 증가(최대5).,activated,앞 단계에서 제거된 코인 수,,ally_field_unit_1,modify_coin,coin=+제거된 코인 수;max=5,n_turns:1,high,"제거된 코인 수만큼 아군 필드 유닛1의 코인 수 증가, 최대 5.",공방
 X04425,1,적 필드 유닛수가 아군 필드 유닛의 DP가 된다.,activated,,,all_allies,set_stats,dp=적군 필드 유닛 수;target=아군 필드 유닛 전체,n_turns:1,high,적군 필드 유닛 수를 아군 필드 유닛 전체의 DP로 설정한다. 원문 복수 표현에 따라 아군 필드 전체 대상.,방어
 X04426,1,해당 마법 레벨과 같은 적 필드 유닛 1을 해당 마법으로 교체(행동불능).,activated,적군 필드 유닛 레벨=이 마법 레벨,,enemy_field_unit_1,transform_card,card=이 마법;status=행동불능,instant,high,동일 레벨 적군 필드 유닛1을 이 마법으로 교체.,공방
-X04426,2,실패시 1소울 증가하여 아군 핸드 빈공간에 재생성.,activated,앞 단계 교체 실패;아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=이 마법;to=아군 핸드 빈 공간;cost_change=무소울 +1(레벨 +1),instant,medium,"추정(합리적 선택) 12-12: ""1소울 증가""를 레벨(소울 합)이 1 올라가는 것으로 읽고, 색 소울은 정해지지 않아 무소울 1 증가로 둠",공방
+X04426,2,실패시 1소울 증가하여 아군 핸드 빈공간에 재생성.,activated,앞 단계 교체 실패;아군 핸드 빈 공간 존재,,ally_empty_slot,create_card,card=이 마법;to=아군 핸드 빈 공간;cost_change=대지소울 +1(레벨 +1),instant,high,"사용자 확정 12-12: ""1소울 증가""의 색은 대지 소울(이 카드가 대지 속성). 레벨은 1 올라감(추정)",공방
 X04427,1,"아군 핸드 유닛 1파괴,",activated,아군 핸드 유닛 1 존재,,ally_hand_card_one,destroy,,instant,high,아군 핸드 유닛1 파괴.,공방
 X04427,2,아군 LP ×2.,activated,,,own_player,modify_lp,lp=현재 LP×2,instant,high,아군 LP를 2배로 변경.,공방
 X04428,1,유닛카드가 많으면 적 필드 유닛 HP-2.,activated,적군 핸드 유닛 카드 수>적군 핸드 마법 카드 수,,all_enemies,modify_stats,hp=-2,n_turns:1,high,유닛 카드가 더 많으면 적군 필드 유닛 전체 HP 2 감소.,공방
