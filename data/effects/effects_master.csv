@@ -21519,16 +21519,16 @@ X08163,6,자신의 DP를 영구히 1로변경,activated,,,self,set_stats,dp=1,pe
 X08163,7,자신이 보유한 -코인을 +코인으로 영구변경시킨다,activated,,,self,modify_coin,negative_coin=positive_coin,permanent,medium,재검수 수정
 X08164,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08164,2,"적 1 파괴시, 아군 핸드 마법, 인첸트 카드 1을 소환소울을 유지한 [메테오] 마법으로 변경시킨다",on_kill,적 유닛 1 파괴; 아군 핸드 마법/인첸트 카드 존재,,ally_hand_card_one,transform_card,replacement=메테오;type=마법;preserve_summon_soul=true,instant,medium,메테오체인지
-X08164,3,불소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08164,3,불소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08164,4,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08165,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08165,2,"자신 파괴시, 아군 남은 물소울수+1만큼 아군 필드 다음 위치에 [리콜] 마법을 소환한다",on_destroy,,,next_ally_field_unit,create_card,card=리콜;count=아군 남은 물소울 수+1;to=아군 필드 다음 위치,instant,medium,옵스트럭트; 다음 위치는 기존 카드의 행동 상태를 물려받음
-X08165,3,물소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08165,3,물소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08165,4,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08166,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08166,2,적 핸드 마법 전체를 [거미줄함정] 마법으로,on_destroy,,,enemy_hand_all,transform_card,replacement=거미줄함정;type=마법;count=all;scope=적 핸드 마법,instant,medium,재검수 수정
 X08166,3,적 핸드 인첸트 전체를 [산성구름] 마법으로 변경,on_destroy,,,enemy_hand_all,transform_card,replacement=산성구름;type=마법;count=all;scope=적 핸드 인첸트,instant,medium,재검수 수정
-X08166,4,숲소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08166,4,숲소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08166,5,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08167,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08167,2,"방어시, 아군 덱 맨 위에 [아너버클러] 아이템을 생성하고",on_defend,,,own_player,create_card,card=아너버클러;to=아군 덱 맨 위,instant,high,신념의관철
@@ -21536,18 +21536,18 @@ X08167,3,(라이프전일 경우) 아군 라이프를 +1 시키고,on_defend,라
 X08167,4,자신에게 장인의명검을 장착시킨다,on_defend,,,self,equip_card,card=장인의명검,instant,high,신념의관철
 X08167,5,장인의명검 : 용맹공격,passive,아이템 장착=장인의명검,,equipped_unit,grant_skill,skill=용맹공격,while_equipped,high,재검수 수정
 X08167,6,+2 / 0 / +1,passive,아이템 장착=장인의명검,,equipped_unit,modify_stats,ap=+2;hp=+1,while_equipped,high,재검수 수정
-X08167,7,금속소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08167,7,금속소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08167,8,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08168,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08168,2,"적 1 파괴시, 아군 필드 유닛 전체의 AP/HP+2",on_kill,적 유닛 1 파괴; 자신 제외,,all_allies,modify_stats,ap=+2;hp=+2,n_turns:1,medium,와일드크라잉; 자신 제외
 X08168,3,적 필드 유닛 전체의 AP/HP-1,on_kill,적 유닛 1 파괴,,all_enemies,modify_stats,ap=-1;hp=-1,n_turns:1,medium,와일드크라잉
-X08168,4,대지소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08168,4,대지소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08168,5,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08169,1,"AP 1 이상 공격시, 아군 필드 3레벨 이하 유닛 1에게 [빛의각성] 상태를 1턴간 부여한다",on_attack,AP ≥ 1; 아군 필드 유닛 레벨 ≤ 3,,ally_field_unit_1,apply_status,status=빛의각성,n_turns:1,medium,검의주인; 조건을 만족하는 유닛 1명
 X08169,2,DP=아군 핸드 빈공간 수로 변경,on_status_start,status=빛의각성,,self,set_stats,dp=아군 핸드 빈공간 수,n_turns:1,medium,빛의각성 상태 효과
 X08169,3,HP=아군 핸드 카드 수로 증가,on_status_start,status=빛의각성,,self,modify_stats,hp=+(아군 핸드 카드 수),n_turns:1,medium,재검수 수정
 X08169,4,상태 해제시 다이아골렘 카드로 교체,on_status_end,status=빛의각성,,self,transform_card,replacement=다이아골렘,instant,medium,빛의각성 상태 종료 효과
-X08169,5,빛소울● - 적 필드 유닛 전체 AP/DP -1,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
+X08169,5,빛소울● - 적 필드 유닛 전체 AP/DP -1,activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,재검수 수정
 X08169,6,연속 사용시 사용소울 1 증가,activated,,,own_player,other,consecutive_use_soul_cost=+1,n_turns:1,low,재검수 수정
 X08170,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 게임 효과 없음; 기간정리1210:R4b
 X08170,2,흡혈공격 : AP1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP ≥ 1,,self,modify_stats,"hp=+(준 HP 데미지×50%, 올림)",this_attack,high,재검수 수정
@@ -22051,21 +22051,21 @@ X08283,2,매턴 소울코스트시,on_soul_cost,매턴 소울코스트,,self,cha
 X08283,3,상대 핸드와 필드의 4차 이하 강화 유닛의 강화 유닛 고유의 능력을 없애고 일반 유닛으로 영구히 변경,on_summon,5차 강화 카드가 프론트 필드에 소환; 이후 매턴,,all_enemies,replace_skill,skill=4차 이하 강화 유닛 고유 능력 제거 및 일반 유닛으로 변경,permanent,medium,재검수 수정
 X08284,1,자신의 AP+1,on_attack,자신보다 낮거나 같은 레벨을 공격,,self,modify_stats,ap=+1,this_attack,high,재검수 수정
 X08284,2,아군 필드 유닛 전체 워플렛 유닛으로 교체,on_status_end,섀도우카피 상태 해제,,all_allies,transform_card,아군 필드 유닛 전체를 워플렛으로 교체,instant,medium,섀도우카피
-X08284,3,적 필드 유닛 전체 AP/DP -1,activated,암흑소울● 지불,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08284,3,적 필드 유닛 전체 AP/DP -1,activated,암흑소울● 지불,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
 X08285,1,데미지의 절반(올림)만큼 자신의 공체 증가,on_attack,AP 1 이상 공격,,self,modify_stats,ap=+(ceil(가한 데미지/2));hp=+(ceil(가한 데미지/2)),this_attack,medium,재검수 수정
 X08285,2,상대의 유소울(NCS포함) 절반(내림)만큼 자신 공체 영구증가,on_kill,적 유닛 파괴,,self,modify_stats,ap=+(floor(상대 유소울 수/2));hp=+(floor(상대 유소울 수/2)),permanent,medium,재검수 수정
 X08285,3,◆ 기본코스트 : 최초발동시나 해당 유닛의 AP가 0~5 일때 무소울 1을 지불하여 AP+1.,activated,최초 발동 또는 현재 AP 0~5,섀도우:무소울1,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
 X08285,4,◆ 추가코스트1 : 섀도우펌핑 발동시 해당 유닛의 AP가 6~9 일때 무소울 2을 지불하여 AP+1.,activated,섀도우펌핑 발동; 현재 AP 6~9,,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
 X08285,5,◆ 추가코스트2 : 섀도우펌핑 발동시 해당 유닛의 AP가 10이상 일때 무소울 3을 지불하여 AP+1,activated,섀도우펌핑 발동; 현재 AP 10 이상,,self,modify_stats,ap=+1,n_turns:1,high,재검수 수정
 X08286,1,슬라임 유닛 1을 아군 필드 맨 뒤에 행동가능으로 소환,on_defend,방어시,,next_ally_field_unit,create_card,슬라임 1; AP/DP/HP/레벨=적 필드 유닛 수-1,instant,medium,서먼슬라임
-X08286,2,적 필드 유닛 전체 AP/DP -1,activated,물소울● 지불,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08286,2,적 필드 유닛 전체 AP/DP -1,activated,물소울● 지불,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
 X08287,1,동물의휴식처 파괴,on_destroy,자신 파괴시,,ally_backfield_terrain,destroy,아군 백필드 동물의휴식처 파괴,instant,high,수호자출현
 X08287,2,숲지킴이1을 아군필드 맨 뒤에 행동가능으로 소환,on_destroy,자신 파괴시; 동물의휴식처 파괴 후,,next_ally_field_unit,create_card,숲지킴이1; 공체=아군 백필드 지형 수,instant,medium,수호자출현
-X08287,3,적 필드 유닛 전체 AP/DP -1,activated,숲소울● 지불,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08287,3,적 필드 유닛 전체 AP/DP -1,activated,숲소울● 지불,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
 X08288,1,자신의 유지비를 1,on_destroy,자신 파괴시; 유지비가 1 이상,,self,modify_upkeep,유지비-1,instant,high,리컨스티튜션
 X08288,2,공체를 2 감소시킨 후,on_destroy,자신 파괴시; 유지비가 1 이상,,self,modify_stats,ap=-2;hp=-2,n_turns:1,high,재검수 수정
 X08288,3,아군 필드 맨 뒤에 행동불능으로 재생성,on_destroy,자신 파괴시; 유지비가 1 이상,,next_ally_field_unit,create_card,자신 재생성; 행동불능,instant,medium,리컨스티튜션
-X08288,4,적 필드 유닛 전체 AP/DP -1,activated,금속소울● 지불,,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
+X08288,4,적 필드 유닛 전체 AP/DP -1,activated,금속소울● 지불,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
 X08289,1,자신의 유지비를 1 증가,on_kill,적 유닛 파괴,,self,modify_upkeep,upkeep=+1,instant,high,재검수 수정
 X08289,2,라이프를 1 증가,on_kill,적 유닛 파괴; 유지비 증가 성공,,own_player,modify_life,life=+1,instant,high,재검수 수정
 X08289,3,적 필드 유닛 전체 AP/DP -1,activated,대지소울● 지불,섀도우:카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,high,재검수 수정
@@ -22073,6 +22073,7 @@ X08290,1,세븐즈소울 상태만큼 추가데미지를 주고,on_attack,AP 1 �
 X08290,2,세븐즈소울 상태 2턴 부여,on_kill,적 유닛 파괴,,self,apply_status,status=세븐즈소울;turns=2;filter=이미 있으면 2턴 증가,n_turns:2,medium,재검수 수정
 X08290,3,데미지를 감소시킨다,on_defend,방어시,,self,reduce_damage_taken,감소량=ceil(세븐즈소울 상태 턴 수/2),this_attack,medium,일곱개의총신
 X08290,4,세븐즈소울 상태가 2턴 부여되어 소환,on_summon,,,self,apply_status,status=세븐즈소울;turns=2,n_turns:2,high,재검수 수정
+X08290,5,섀도우오라 : 빛소울● - 적 필드 유닛 전체 AP/DP -1(연속 사용시 사용소울 1 증가),activated,,섀도우:카드속성소울1;연속 사용시 추가 카드속성소울1,all_enemies,modify_stats,ap=-1;dp=-1,n_turns:1,medium,12-12 누락 보충: 섀도우오라 행이 없었음
 X08291,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,hero_point=히어로 능력 카운터;value=+1,instant,high,재검수 수정
 X08291,2,적 필드 유닛 1에게 카오스 상태를 1턴 부여,activated,히어로 능력 2카운터 소비; 암흑 히어로 레벨≥11,,enemy_field_unit_1,apply_status,status=카오스;turns=1,n_turns:1,medium,재검수 수정
 X08291,3,공방-4,activated,카오스 상태 부여,,enemy_field_unit_1,modify_stats,ap=-4;dp=-4,n_turns:1,high,재검수 수정
@@ -22532,7 +22533,7 @@ X08391,6,해당 유닛에게 질투방어기술을 부여,on_status_start,질투
 X08391,7,질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다,on_defend,질투방어 보유; 방어시,,all_allies,other,받는 피해를 질투방어 보유 아군 유닛 전체가 분담,this_attack,medium,질투방어
 X08392,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,흑광의검,instant,high,프레시어스
 X08392,2,"● 만능, +2/+1/0",passive,아이템 장착=흑광의검,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08392,3,"● 만능, +2/+1/0",passive,아이템 장착=흑광의검,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08392,3,"● 만능, +2/+1/0",passive,아이템 장착=흑광의검,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08392,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08392,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08392,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22542,7 +22543,7 @@ X08392,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08392,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08393,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,크림슨스태프,instant,high,프레시어스
 X08393,2,"● 만능, +2/+1/0",passive,아이템 장착=크림슨스태프,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08393,3,"● 만능, +2/+1/0",passive,아이템 장착=크림슨스태프,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08393,3,"● 만능, +2/+1/0",passive,아이템 장착=크림슨스태프,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08393,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08393,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08393,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22552,7 +22553,7 @@ X08393,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08393,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08394,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,얼음단검,instant,high,프레시어스
 X08394,2,"● 만능, +2/+1/0",passive,아이템 장착=얼음단검,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08394,3,"● 만능, +2/+1/0",passive,아이템 장착=얼음단검,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08394,3,"● 만능, +2/+1/0",passive,아이템 장착=얼음단검,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08394,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08394,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08394,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22562,7 +22563,7 @@ X08394,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08394,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08395,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,에메랄드로드,instant,high,프레시어스
 X08395,2,"● 만능, +2/+1/0",passive,아이템 장착=에메랄드로드,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08395,3,"● 만능, +2/+1/0",passive,아이템 장착=에메랄드로드,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08395,3,"● 만능, +2/+1/0",passive,아이템 장착=에메랄드로드,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08395,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08395,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08395,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22572,7 +22573,7 @@ X08395,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08395,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08396,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,도둑의열쇠,instant,high,프레시어스
 X08396,2,"● 만능, +2/+1/0",passive,아이템 장착=도둑의열쇠,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08396,3,"● 만능, +2/+1/0",passive,아이템 장착=도둑의열쇠,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08396,3,"● 만능, +2/+1/0",passive,아이템 장착=도둑의열쇠,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08396,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08396,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08396,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22582,7 +22583,7 @@ X08396,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08396,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08397,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,대지의지팡이,instant,high,프레시어스
 X08397,2,"● 만능, +2/+1/0",passive,아이템 장착=대지의지팡이,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08397,3,"● 만능, +2/+1/0",passive,아이템 장착=대지의지팡이,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08397,3,"● 만능, +2/+1/0",passive,아이템 장착=대지의지팡이,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08397,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08397,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08397,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
@@ -22592,7 +22593,7 @@ X08397,9,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08397,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 증가,on_equip,장착 아이템 레벨이 자신 레벨 미만,,equipped_unit,equip_rule,소울 비용 면제,instant,medium,재검수 추가
 X08398,1,아군 핸드 슬롯1에 특정 아이템 생성,on_attack,AP 1 이상 공격; 핸드 슬롯1 빈 공간,,ally_hand_card_one,create_card,십자가목걸이,instant,high,프레시어스
 X08398,2,"● 만능, +2/+1/0",passive,아이템 장착=십자가목걸이,,equipped_unit,modify_stats,ap=+2;dp=+1,while_equipped,high,재검수 수정
-X08398,3,"● 만능, +2/+1/0",passive,아이템 장착=십자가목걸이,섀도우:카드속성소울1,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
+X08398,3,"● 만능, +2/+1/0",passive,아이템 장착=십자가목걸이,,equipped_unit,grant_skill,skill=만능,while_equipped,high,재검수 추가
 X08398,4,포비든소울 상태가 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
 X08398,5,"일반공격을 부여하고, 강화능력을 제거",on_status_start,동일 속성 유소울만 생성하지 않음; 포비든소울 상태,,self,grant_skill,skill=일반공격;filter=강화능력 제거,persistent,medium,재검수 수정
 X08398,6,장착 아이템 삭제 후,activated,섀도우쉬프트 소울 ● 지불,섀도우:카드속성소울1,self,destroy,target=장착 아이템;filter=삭제,instant,high,재검수 수정
