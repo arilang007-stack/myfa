@@ -9790,7 +9790,7 @@ X03690,1,적군 유닛 파괴.(LP=0),activated,아군 LP를 수만큼 적군 유
 X03690,2,적군 유닛 파괴.(LP=0),activated,,,own_player,modify_lp,lp=0 (파괴 수 계산 뒤 아군 LP를 0으로 만듦),instant,medium,사용자 선택 12-12: 괄호의 LP=0은 사용 후 아군 LP가 0이 되는 효과,공격
 X03691,1,다른 능력이면 각각 AP / 차이만큼 AP 증가하고 / HP 차이만큼 HP가 증가 / 한다.,activated,아군·적군 유닛을 앞에서부터 1:1 짝짓기;짝의 특수능력이 서로 다름,,all_allies,modify_stats,ap=+|아군AP-적AP|;hp=+|아군HP-적HP|;target=짝이 된 아군 유닛만,n_turns:1,low,"추정(합리적 선택) 12-12: 사용자 의견 ""내 유닛만 증가""(100% 확신 아님). 원문에 대상이 없어 아군만 증가로 읽음. 차이는 절댓값으로 읽음. ""각각""은 AP/HP 각각의 뜻으로 읽음",공격
 X03692,1,적핸드 빈공간수 만큼 다음 / 턴 빛소울 생성하고,activated,생성량=적군 핸드 빈 공간 수,,own_player,generate_soul,type=빛소울;count=+적군 핸드 빈 공간 수;when=next_turn,instant,high,,공방
-X03692,2,백필드 / 에 적군 핸드카드 일러스트 / 복사,activated,,,other,other,action=적군 핸드 카드의 일러스트를 백필드에 복사,instant,low,카드 효과 실행과 별개인 일러스트 복사 동작의 게임 내 처리 방식이 불명확,공방
+X03692,2,백필드 / 에 적군 핸드카드 일러스트 / 복사,activated,,,own_player,other,"action=적군 핸드 카드 전체의 그림(일러스트)을 아군 백필드에 표시;display_only=true(카드 효과 없음, 정보 확인용)",instant,medium,사용자 선택 12-12: 적 핸드 전체를 그림만 표시. 사용자도 100% 확신은 아님,공방
 X03693,1,"아군 핸드 유닛,마법 카드 / 1장을 아군 필드 다음 위치 / 로 이동시킨다.",activated,"선택 인덱스=적군 남은 소울 수-아군 핸드 카드 수;원문 부가 예시: 남은 소울 7, 핸드 5장일 때 2번 카드",,ally_hand_card_one,move_card,to=아군 필드 다음 위치;card_type=유닛 또는 마법,instant,medium,부가설명의 1번부터 순서대로 계산 예시 반영,공격
 X03694,1,다음턴 아군 빛소울 13,activated,아군 필드 카드 수=상대 필드 카드 수,,own_player,generate_soul,type=빛소울;count=+13;when=next_turn,instant,high,부가설명에 숫자 13은 두 숫자를 한 글자로 계산한다고 명시,공격
 X03695,1,적군 맨 뒤 유닛1 파괴.,activated,,,last_enemy_field_unit,destroy,,instant,high,,공격
