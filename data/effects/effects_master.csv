@@ -9658,7 +9658,8 @@ X03604,2,아군1 / 의 DP와 같은 적군 유닛 1 / 을 아군 1의 자리에 
 X03604,3,실패시 파괴.,activated,DP가 달라 이동에 실패한 경우,,enemy_field_unit_1,destroy,,instant,medium,추정(사용자 의견 반영) 12-12: 실패하면 이동 없이 적군 필드 유닛 1을 바로 파괴(내 필드로 가져오지 않음),공격
 X03605,1,아군 적군 남은 소울 합이 / 짝수면 남은 소울합으로 적 / 전체 유닛 각각의 공/방/체 / 를 차례대로 감소시키고,activated,아군·적군 남은 소울 합이 짝수,,all_enemies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,n_turns:1,medium,짝수 분기,방어
 X03605,2,홀 / 수면 아군에게 적용시킨다.,activated,아군·적군 남은 소울 합이 홀수,,all_allies,modify_stats,ap=-남은 소울 합;dp=-남은 소울 합;hp=-남은 소울 합;order=AP→DP→HP,n_turns:1,medium,홀수 분기,방어
-X03606,1,필드 유 / 닛수가 각각 상대방 핸드 / 유닛 1의 레벨수가 된다.,activated,,,other,other,ally_field_unit_count=enemy_hand_unit_1.level;enemy_field_unit_count=ally_hand_unit_1.level,n_turns:1,low,필드 유닛 수 자체를 바꾸는 실행 방식이 허용 operation에 없어 other로 보류; 기간정리1210:R2/Q3,공격
+X03606,1,필드 유닛수가 각각 상대방 핸드 유닛 1의 레벨수가 된다.,activated,아군 필드 유닛 수 기준,,enemy_hand_unit_one,modify_level,level=아군 필드 유닛 수(값으로 설정);target=적군 핸드 유닛 1,n_turns:1,medium,사용자 설명 12-12: 파괴·소환 없이 레벨만 바뀐다(각자 핸드 유닛 1의 레벨). 상대 핸드 유닛 1 레벨 = 이쪽 필드 유닛 수로 읽음. 사용자도 100% 확신은 아님,공격
+X03606,2,필드 유닛수가 각각 상대방 핸드 유닛 1의 레벨수가 된다.,activated,적군 필드 유닛 수 기준,,ally_hand_unit_one,modify_level,level=적군 필드 유닛 수(값으로 설정);target=아군 핸드 유닛 1,instant,medium,사용자 설명 12-12: 레벨만 바뀐다. 사용자도 100% 확신은 아님,공격
 X03607,1,은 지옥행인으로 교체,activated,적군 유닛의 킬 수 > 0; HP > AP,,all_enemies,transform_card,card=지옥행인,instant,high,능력_규칙설명에 제시된 지옥행인 원본 능력 수치와 별개로 카드 교체만 기록; 기간정리1210:R1,공격
 X03608,1,데미지 / 주고,activated,적군 남은 소울=0,,other,deal_damage,damage_amount=원문 미기재,instant,low,피해 대상과 피해량이 원문에 없어 보류,공격
 X03608,2,레벨1 증가 후,activated,적군 남은 소울=0,,other,modify_level,level=+1,instant,low,레벨 증가 대상이 원문에 없어 보류,공격
