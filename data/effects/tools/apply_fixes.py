@@ -1,4 +1,5 @@
 # 눈 대조 정정 적용기. 사용: python3 tools/apply_fixes.py review/fixes_xxx.py  (여러 번 실행해도 결과 같음)
+# 주의: DEL이 들어 있는 정정 파일은 한 번만 적용할 것(두 번째 적용 시 번호가 바뀌어 엉뚱한 행이 지워질 수 있음)
 # 정정 파일 형식: F=[(id,effect_no,열번호,새값)], DEL=[(id,effect_no)], ADD=[(id, [span,trigger,condition,cost,target,operation,value,duration,confidence,note])]
 # 열번호: 2 span,3 trigger,4 condition,5 cost,6 target,7 operation,8 value,9 duration,10 confidence,11 note
 import csv,sys,importlib.util
@@ -14,6 +15,11 @@ for r in rows:
         if r[c]!=v: r[c]=v; ch+=1
 n0=len(rows)
 rows=[r for r in rows if (r[0],r[1]) not in DEL]
+gone={k[0] for k in DEL}
+for i in gone:  # 지운 ID는 effect_no를 1부터 다시 매김(검사 8번)
+    k=0
+    for r in rows:
+        if r[0]==i: k+=1; r[1]=str(k)
 dl=n0-len(rows)
 ad=0
 for i,body in ADD:

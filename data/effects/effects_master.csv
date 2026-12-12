@@ -9171,8 +9171,8 @@ X03289,1,적군 백필드의 지형수보다 / lv 높은 적군 유닛 전체 / 
 X03290,1,"아군 1,2,3 유닛의 lv합이상 / 인 적군유닛전체 행동불능",activated,"아군 유닛 1,2,3 존재; 적 유닛 레벨 ≥ 아군 1·2·3 레벨 합",,all_enemies,apply_status,status=행동불능,n_turns:1,high,기간정리1210:R2/Q3
 X03291,1,상대 핸드의 지형수만큼 / 아군유닛 AP/DP/HP / 상승한다,activated,,,all_allies,modify_stats,ap=+상대 핸드 지형 수;dp=+상대 핸드 지형 수;hp=+상대 핸드 지형 수,n_turns:1,high,기간정리1210:R2/Q3
 X03292,1,아군 유닛수 X 10% 만큼 / 아군 유닛 전체 코인확률 / 상승,activated,,,all_allies,modify_coin,coin_rate=+(아군 유닛 수×10%),n_turns:1,high,기간정리1210:R2/Q3
-X03293,2,상대 전투턴 LP 0까지 감소,activated,아군 핸드에 아이템 존재,,enemy_player,modify_lp,lp=0;when=전투턴,instant,high,LP는 Land Point
-X03293,3,감소된만큼 아군 LP 증가,activated,아군 핸드에 아이템 존재,,own_player,modify_lp,lp=+(상대 LP 감소량),instant,high,LP는 Land Point
+X03293,1,상대 전투턴 LP 0까지 감소,activated,아군 핸드에 아이템 존재,,enemy_player,modify_lp,lp=0;when=전투턴,instant,high,LP는 Land Point
+X03293,2,감소된만큼 아군 LP 증가,activated,아군 핸드에 아이템 존재,,own_player,modify_lp,lp=+(상대 LP 감소량),instant,high,LP는 Land Point
 X03294,1,적군 1의 코인을 모두감소,activated,,,enemy_field_unit_1,modify_coin,coin=0,instant,high,
 X03294,2,감소된 만큼 아군1 코인 / 증가,activated,,,ally_field_unit_1,modify_coin,coin=+(적군1 감소 코인 수),instant,high,
 X03295,1,"상대 핸드의 지형수만큼 / 아군, 적군 유닛은 행동 / 불능이 된다",activated,,,other,apply_status,status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛,n_turns:1,high,기간정리1210:R2/Q3
