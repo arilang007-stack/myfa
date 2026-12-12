@@ -10204,7 +10204,7 @@ X03937,1,DP=*3,activated,아군 필드 마법 유닛 전체,,all_allies,set_stat
 X03938,1,아군 필드 암흑유닛 1의 / HP=1.,activated,아군 필드 암흑 유닛 1,,ally_field_unit_1,set_stats,hp=1,n_turns:1,high,,공격
 X03938,2,감소된 수치로 적군 / 필드 유닛 1부터 방체 단계 / 데미지.,activated,피해량=앞 단계에서 감소한 HP 수치,,enemy_field_unit_1,deal_damage,damage=감소된 HP;order=DP→HP,instant,medium,,공격
 X03939,1,리치로 교체된다.,activated,대상=아군 필드 최고·최저 레벨 유닛을 제외한 나머지 전체,,all_allies,transform_card,card=리치,instant,medium,최고·최저 레벨 동률 및 리치 카드의 구체적 변환 범위 미확정,공격
-X03940,1,기호를 +로 변경한다.,activated,아군 필드 유닛 전체,,all_allies,flip_symbol,stat=HC;symbol=+,n_turns:1,high,기간정리1210:R2/Q3,공방
+X03940,1,기호를 +로 변경한다.,activated,아군 필드 유닛 전체,,all_allies,flip_symbol,stat=HC;symbol=+,n_turns:1,high,사용자 확정 12-12 기준 동일: 코인 기호만 +로 바뀌고 코인 개수는 그대로(HC=체력코인),공방
 X03941,1,아군 필드 유닛 전체 DP=0,activated,아군 필드 유닛 전체,,all_allies,set_stats,dp=0,n_turns:1,high,,공격
 X03941,2,"감소된 수만큼 적군 1,2 / 방체 단계별 데미지.",activated,피해량=앞 단계에서 감소한 아군 전체 DP 합,,enemy_field_unit_1,deal_damage,"damage=감소된 DP 합;order=DP→HP;targets=적군 1,2",instant,medium,적군 1·2 각각 적용 여부 및 피해 분배 방식 미확정,공격
 X03942,1,아군 필드 유닛 1 파괴.,activated,아군 필드 유닛 1,,ally_field_unit_1,destroy,,instant,high,,방어
@@ -10213,8 +10213,8 @@ X03943,1,3턴간 AP 감소.,activated,각 적군 유닛별 감소량=해당 유�
 X03944,1,해당 적군 1과 핸드카드 파괴,activated,아군 핸드 카드 1 이름 글자 수=적군 맨앞 또는 맨뒤 유닛 이름 글자 수,,other,destroy,target=일치한 적군 유닛 및 아군 핸드 카드 1,instant,medium,두 위치 중 어느 쪽을 우선 선택하는지 미확정,방어
 X03945,1,아군,activated,각 유닛의 슬롯 번호 백필드 지형 속성이 유닛 속성과 다름,,all_allies,modify_stats,hp=-3,n_turns:1,medium,아군 유닛별 비교,공격
 X03945,2,속성이 서로 다를시 HP-3.,activated,각 유닛의 슬롯 번호 백필드 지형 속성이 유닛 속성과 다름,,all_enemies,modify_stats,hp=-3,n_turns:1,medium,적군 유닛별 비교,공격
-X03946,1,"유닛 1,",activated,아군 필드 유닛 1·2,,ally_field_unit_1,flip_symbol,stat=AP;symbol=x,n_turns:1,medium,아군 유닛 1·2에 각각 적용되는지 확인 필요;대상 2는 별도 행 분리 필요; 기간정리1210:R2/Q3,공격
-X03946,2,2의 AP / 코인 기호를 x 로 변경한다,activated,아군 필드 유닛 2,,ally_field_unit_2,flip_symbol,stat=AP;symbol=x,n_turns:1,medium,기간정리1210:R2/Q3,공격
+X03946,1,"아군 필드유닛 1,2의 AP / 코인 기호를 x 로 변경한다",activated,아군 필드 유닛 1·2,,ally_field_unit_1,flip_symbol,stat=AP;symbol=x,n_turns:1,high,사용자 확정 12-12: 코인 기호만 x로 바뀌고 숫자·코인 개수는 그대로. 유닛 1·2에 각각 적용(행 분리),공격
+X03946,2,"아군 필드유닛 1,2의 AP / 코인 기호를 x 로 변경한다",activated,아군 필드 유닛 2,,ally_field_unit_2,flip_symbol,stat=AP;symbol=x,n_turns:1,high,사용자 확정 12-12: 코인 기호만 x로 바뀌고 숫자·코인 개수는 그대로. 유닛 1·2에 각각 적용(행 분리),공격
 X03947,1,적 핸드유닛 1과,activated,적군 핸드 유닛 1,,enemy_hand_unit_one,apply_status,status=회피,n_turns:1,high,,공방
 X03947,2,적 필드 / 유닛 1에게 회피 상태 1턴 / 간 부여.,activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=회피,n_turns:1,high,,공방
 X03948,1,핸드 빈공간 수만큼 공방이 / 감소된다.,activated,대상 슬롯=아군 핸드 첫 번째 빈 공간 번호;감소량=아군 핸드 빈 공간 수,,other,modify_stats,ap=-(아군 핸드 빈 공간 수);dp=-(아군 핸드 빈 공간 수),n_turns:1,medium,슬롯 번호로 대상 선택하는 target enum 부재,방어
