@@ -10089,9 +10089,9 @@ X03870,1,"적군 1, 2의 유소울 합으로 / 적군 1,",activated,피해량=�
 X03870,2,2 데미지.,activated,피해량=아군 전체 불소울 합+적군 필드 유닛 1·2의 유소울 합;대상=적군 유닛 2,,enemy_field_unit_2,deal_damage,damage=아군 불소울 합+적군 1·2 유소울 합,instant,medium,데미지 유형/단계별 적용 방식 원문 미기재,방어
 X03871,1,"아군 유닛 전체 자신의 Lv / 과 AP 중 작은 수치로 AP / 감소하고,",activated,"감소량=min(각 대상 자신의 레벨, 현재 AP)",,all_allies,modify_stats,"ap=-min(자신의 Lv,현재 AP)",n_turns:1,high,,방어
 X03871,2,HP 증가한다.,activated,"증가량=min(각 대상 자신의 레벨, 현재 AP)",,all_allies,modify_stats,"hp=+min(자신의 Lv,현재 AP)",n_turns:1,medium,AP 감소 전 수치를 기준으로 HP 증가량 산정,방어
-X03872,1,"적군 유닛 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴",방어
-X03872,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴",방어
-X03872,3,3 에게 / 질식상태 부여.,activated,적군 필드 유닛 3,,enemy_field_unit_3,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:1,medium,"부가설명: 3턴 AP/DP-1, 2턴 -2, 1턴 -3;원문에 지속기간 별도 표기 없어 기본 1턴",방어
+X03872,1,"적군 유닛 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:3,high,"사용자 확정 12-12: 카드 그림 아이콘 아래 숫자 3 = 질식상태 3턴 부여. 질식은 남은 턴에 따라 AP/DP 3턴 남음 -1, 2턴 남음 -2, 1턴 남음 -3",방어
+X03872,2,"2,",activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:3,high,"사용자 확정 12-12: 카드 그림 아이콘 아래 숫자 3 = 질식상태 3턴 부여. 질식은 남은 턴에 따라 AP/DP 3턴 남음 -1, 2턴 남음 -2, 1턴 남음 -3",방어
+X03872,3,3 에게 / 질식상태 부여.,activated,적군 필드 유닛 3,,enemy_field_unit_3,apply_status,status=질식;ap/dp 감소량=상태 유지 턴에 따른 표,n_turns:3,high,"사용자 확정 12-12: 카드 그림 아이콘 아래 숫자 3 = 질식상태 3턴 부여. 질식은 남은 턴에 따라 AP/DP 3턴 남음 -1, 2턴 남음 -2, 1턴 남음 -3",방어
 X03873,1,AP와 DP=0,activated,적군 필드 유닛 레벨≥6,,all_enemies,set_stats,ap=0;dp=0,n_turns:1,high,,방어
 X03874,1,"적 1,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_1,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),n_turns:1,medium,'능력 수'의 구체적 집계 기준 불명확,방어
 X03874,2,"2,",activated,감소량=적군 필드 전체 유닛의 능력 수,,enemy_field_unit_2,modify_stats,ap=-(적군 필드 유닛 능력 수);hp=-(적군 필드 유닛 능력 수),n_turns:1,medium,'능력 수'의 구체적 집계 기준 불명확,방어
