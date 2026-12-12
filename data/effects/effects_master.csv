@@ -9775,7 +9775,7 @@ X03680,2,후 필드 맨 뒤로 이동.,activated,앞 단계에서 아이템을 �
 X03681,1,전투턴 적군 남은 소울을 / 파괴하고,activated,전투턴,,enemy_player,remove_soul,soul=적군 남은 소울 전체,instant,medium,,공격
 X03681,2,파괴된 수만큼 적 / 군 전체 각자 공방체 단계 / 별 데미지를 준다.,activated,피해량=앞 단계에서 파괴한 적군 남은 소울 수,,all_enemies,deal_damage,"damage=파괴된 소울 수;order=AP→DP→HP;each=각 적 유닛에 개별 적용, 남은 피해는 다음 단계로 이월",instant,medium,사용자 선택 12-12: 각 적 유닛에 AP→DP→HP 단계별 소진(샌드레이브와 같은 방식). 사용자도 100% 확신은 아님,공격
 X03682,1,빈공간수가 DP가 된다.,activated,,,other,set_stats,ally_dp=아군 필드 빈 공간 수;enemy_dp=적군 필드 빈 공간 수,n_turns:1,high,아군·적군 각각 자기 진영 필드의 빈 공간 수를 해당 진영 유닛의 DP로 설정.,공방
-X03683,1,"적 남은 소울 없으면 1레벨 / 증가 후 핸드에 생성시키 / 고,",activated,적군 남은 소울=0,,own_player,create_card,level=+1;to=아군 핸드;card=원문상 대상 미기재,instant,low,레벨 증가 대상 및 핸드에 생성되는 카드가 원문에 명시되지 않음,공격
+X03683,1,"적 남은 소울 없으면 1레벨 / 증가 후 핸드에 생성시키 / 고,",activated,적군 남은 소울=0,,own_player,create_card,level=+1;to=아군 핸드;card=이 마법(숲으로의복종) 자신을 레벨+1로 복사,instant,medium,사용자 선택 12-12: 이 마법을 레벨+1로 복사해 핸드에 생성(제안 선택지). 사용자도 100% 확신은 아님,공격
 X03683,2,적 남은 소울있으면 카 / 드 레벨 미만 레벨의 적군 / 유닛 파괴한다.,activated,적군 남은 소울>0;대상 유닛 레벨<카드 레벨,,all_enemies,destroy,scope=조건을 만족하는 적군 필드 유닛,instant,medium,카드 레벨 기준,공격
 X03684,1,적군1을 아군 필드 최 / 고 레벨 유닛으로 교체.,activated,적군 필드 유닛 1 레벨=아군 필드 유닛 레벨 합,,enemy_field_unit_1,transform_card,card=아군 필드 최고 레벨 유닛,instant,medium,아군 최고 레벨 동률이면 앞쪽 유닛 우선; 기간정리1210:R1,공격
 X03685,1,적군 최고레벨 야수에게 / 그 외 야수 공방체가 합산,activated,대상=적군 최고 레벨 야수,,all_enemies,modify_stats,ap=+그 외 적군 야수 AP 합;dp=+그 외 적군 야수 DP 합;hp=+그 외 적군 야수 HP 합,n_turns:1,medium,최고 레벨 동률 시 대상 선택은 앞쪽 우선,공격
