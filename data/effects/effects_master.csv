@@ -2292,8 +2292,8 @@ X01100,1,공방체 있는 모든 기호를 영구히 제거,on_enchant,,,slot_un
 X01101,1,하급빙결 상태를 2턴간 부여,on_enchant,슬롯 유닛 상태 없음,,slot_unit,apply_status,status=하급빙결,n_turns:2,high,인첸트1210(Opus)
 X01101,2,모든상태를 제거 후 APHP-2,on_enchant,상태 있음,,slot_unit,remove_status,all,instant,high,인첸트1210(Opus)
 X01101,3,모든상태를 제거 후 APHP-2,on_enchant,상태 있음,,slot_unit,modify_stats,ap=-2;hp=-2,n_turns:1,high,인첸트1210(Opus)
-X01102,1,슬롯 물속성 장비 유닛 APHP+2,on_enchant,,,slot_unit,modify_stats,ap=+2;hp=+2,n_turns:1,high,인첸트1210(Opus)
-X01102,2,슬롯 유닛의 유지비 1을 제거,on_enchant,,,slot_unit,modify_upkeep,upkeep=-1,n_turns:1,medium,기간 표시 없음; 인첸트1210(Opus)
+X01102,1,슬롯 물속성 장비 유닛 APHP+2,on_enchant,슬롯 물 속성 장비 유닛,,slot_unit,modify_stats,ap=+2;hp=+2,n_turns:1,high,인첸트1210(Opus)
+X01102,2,슬롯 유닛의 유지비 1을 제거,on_enchant,슬롯 물 속성 장비 유닛,,slot_unit,modify_upkeep,upkeep=-1,n_turns:1,medium,기간 표시 없음; 인첸트1210(Opus)
 X01103,1,하급중독 상태를 2턴간 부여,on_enchant,슬롯 유닛 상태 없음,,slot_unit,apply_status,status=하급중독,n_turns:2,high,인첸트1210(Opus)
 X01103,2,중급중독 상태를 2턴간 부여,on_enchant,상태 있음,,slot_unit,apply_status,status=중급중독,n_turns:2,high,인첸트1210(Opus)
 X01104,1,아군 백필드 푸른초원1을 꽃밭으로교체,on_enchant,슬롯 숲 유닛,,ally_backfield_terrain,transform_card,card=꽃밭;pick=푸른초원1,instant,high,인첸트1210(Opus)
@@ -2332,8 +2332,8 @@ X01128,1,슬롯 유닛을 행동불능,on_enchant,,,slot_unit,apply_status,statu
 X01128,2,아군 핸드빈공간에 시리얼킬러를 생성,on_enchant,수=킬수+1,,ally_empty_slot,create_card,card=시리얼킬러;count=킬수+1,instant,high,인첸트1210(Opus); 재검수 수정
 X01129,1,슬롯 유닛을 파괴,on_enchant,DP > 유지턴,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
 X01130,1,인챈트 유지 턴만큼 다음 턴 수를 증가,on_enchant,슬롯 카드가 유닛,,game,modify_game_turn,turn=+유지턴;when=next_turn,instant,high,인첸트1210(Opus)
-X01131,1,슬롯 숲속성 유닛을 행동불능,on_enchant,,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
-X01131,2,아군 다음턴 생성 숲소울을 증가,on_enchant,,,own_player,generate_soul,type=숲소울;count=+슬롯 레벨;when=next_turn,n_turns:1,high,인첸트1210(Opus)
+X01131,1,슬롯 숲속성 유닛을 행동불능,on_enchant,슬롯 숲 속성 유닛,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
+X01131,2,아군 다음턴 생성 숲소울을 증가,on_enchant,슬롯 숲 속성 유닛,,own_player,generate_soul,type=숲소울;count=+슬롯 레벨;when=next_turn,n_turns:1,high,인첸트1210(Opus)
 X01132,1,적 필드 유닛 중 최고 레벨유닛1에게 자신의 AP만큼 방체단계별 데미지,on_enchant,레벨 ≤ 슬롯 체력코인 수,,enemy_field_unit_1,deal_damage,staged=슬롯 AP;pick=적 최고레벨 유닛1,instant,high,인첸트1210(Opus)
 X01133,1,장착된 아이템의 레벨만큼 슬롯 유닛의 APHP가 증가,on_enchant,슬롯 레벨 > 아이템 레벨,,slot_unit,modify_stats,ap=+아이템 레벨;hp=+아이템 레벨,n_turns:1,high,인첸트1210(Opus)
 X01134,1,파괴된다,on_enchant,슬롯이 아군 최저 또는 최고 레벨; 아군 필드 유닛 ≥3,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
@@ -2376,12 +2376,12 @@ X01157,2,APHP를 3 증가,on_enchant,HP 홀수,,slot_unit,modify_stats,ap=+3;hp=
 X01158,1,유지비를 영구히 2 증가,on_enchant,슬롯과 같은 능력 아군 핸드 유닛 전체,,ally_hand_all,modify_upkeep,upkeep=+2,permanent,high,인첸트1210(Opus)
 X01159,1,슬롯 유닛의 장착 아이템을 파괴,on_enchant,,,slot_unit,destroy,card=장착 아이템,instant,high,인첸트1210(Opus)
 X01159,2,독두꺼비를 아군필드 맨 뒤에 소환,on_enchant,,,last_ally_field_unit,create_card,card=독두꺼비;ap=hp=파괴 아이템 이름수,instant,high,인첸트1210(Opus)
-X01160,1,슬롯 숲속성 유닛의 코인을 모두제거,on_enchant,,,slot_unit,modify_coin,coin=0,instant,high,재검수 수정
+X01160,1,슬롯 숲속성 유닛의 코인을 모두제거,on_enchant,슬롯 유닛 숲 속성,,slot_unit,modify_coin,coin=0,instant,high,재검수 수정
 X01160,2,제거한 코인 수만큼 슬롯 유닛의 APHP를 증가,on_enchant,슬롯 유닛 숲속성,,slot_unit,modify_stats,ap=+제거 수;hp=+제거 수,n_turns:1,high,재검수 수정
 X01161,1,유지비를 영구히 제거,on_enchant,값=장착 아이템 레벨; 최소 1레벨,,slot_unit,modify_upkeep,upkeep=-아이템 레벨,permanent,high,인첸트1210(Opus)
 X01162,1,슬롯 유닛에게HP 데미지,on_enchant,값=|레벨-유지비|,,slot_unit,deal_damage,hp=|레벨-유지비|,instant,high,인첸트1210(Opus)
 X01163,1,해당 기호를 영구히 제거,on_enchant,슬롯 유닛에 ▲·★ 있음,,slot_unit,remove_symbol,"symbols=▲,★",permanent,high,인첸트1210(Opus)
-X01163,2,해당 인챈트를 적 1번 슬롯으로이동,on_enchant,,,slot_enchant,move_card,to=적 1번 슬롯,instant,high,인첸트1210(Opus)
+X01163,2,해당 인챈트를 적 1번 슬롯으로이동,on_enchant,슬롯 유닛에 ▲·★ 있음,,slot_enchant,move_card,to=적 1번 슬롯,instant,high,인첸트1210(Opus)
 X01164,1,아군 적군 필드 유닛 전체에게 자폭공격기술을 부여,on_enchant_expire,,,all_allies,grant_skill,skill=자폭공격,n_turns:1,high,인첸트1210(Opus)
 X01164,2,아군 적군 필드 유닛 전체에게 자폭공격기술을 부여,on_enchant_expire,,,all_enemies,grant_skill,skill=자폭공격,n_turns:1,high,인첸트1210(Opus)
 X01165,1,슬롯 유닛을 순수한영혼으로 교체,on_enchant,,,slot_unit,transform_card,card=순수한영혼,instant,high,인첸트1210(Opus)
@@ -2389,7 +2389,7 @@ X01165,2,적 필드 유닛1을 순수한영혼으로교체,on_enchant,레벨 > �
 X01166,1,적 필드 유닛1의 능력에 따른 공격기술과 방어기술을 영구히 부여,on_enchant,슬롯 야수,,slot_unit,replace_skill,"copy_from=적 필드 유닛1;skills=공격기술,방어기술;능력종류 무관",permanent,high,사용자확인: 적1 카드의 공격·방어기술을 복사해 교체(영구). 예) 삼두룡이면 공격흡수·생명흡수; 인첸트1210(Opus)
 X01167,1,APHP 3 증가,on_enchant,슬롯 위 소속,,slot_unit,modify_stats,ap=+3;hp=+3,n_turns:1,high,인첸트1210(Opus)
 X01167,2,AP에고정 기호를 부여,on_enchant,,,slot_unit,set_symbol,ap_symbol=*,n_turns:1,high,인첸트1210(Opus)
-X01168,1,[맹덕신서]1을 아군 핸드 빈공간에 1 생성,on_enchant,슬롯 위 소속·아이템 장착,,ally_hand_all,create_card,card=맹덕신서;count=1,instant,high,인첸트1210(Opus)
+X01168,1,[맹덕신서]1을 아군 핸드 빈공간에 1 생성,on_enchant,슬롯 위 소속·아이템 장착,,ally_empty_slot,create_card,card=맹덕신서;count=1,instant,high,인첸트1210(Opus)
 X01169,1,슬롯유닛을 행동불능,on_enchant,슬롯 오 소속,,slot_unit,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X01169,2,슬롯 유닛과 동일한원본 유닛을 2 생성,on_enchant,슬롯 유닛 오 소속,,ally_empty_slot,create_card,card=슬롯 유닛 원본;count=2,instant,high,재검수 수정
 X01170,1,[사모] 아이템1의 레벨을 1 감소,on_enchant,슬롯 촉 소속,,ally_hand_card_one,modify_level,level=-1;pick=사모,hand_then_1turn,medium,핸드 규칙; 인첸트1210(Opus)
@@ -2398,7 +2398,7 @@ X01171,1,장착한 아이템의 공체 수치를 영구히 1씩 증가,on_enchan
 X01172,1,AP에 ▲기호를 부여,on_enchant,슬롯 군웅 소속,,slot_unit,set_symbol,symbol=▲;filter=AP,n_turns:1,high,인첸트1210(Opus)
 X01172,2,코인수를 2 증가,on_enchant,,,slot_unit,modify_coin,coin=+2,n_turns:1,high,인첸트1210(Opus)
 X01173,1,슬롯유닛을 파괴,on_enchant,슬롯 오 소속,,slot_unit,destroy,,instant,high,인첸트1210(Opus)
-X01173,2,아군 백필드빈공간에 곤륜 1을 소환,on_enchant,,,ally_backfield_terrain,create_card,card=곤륜;count=1,instant,high,인첸트1210(Opus)
+X01173,2,아군 백필드빈공간에 곤륜 1을 소환,on_enchant,슬롯 유닛 오 소속,,ally_backfield_terrain,create_card,card=곤륜;count=1,instant,high,인첸트1210(Opus)
 X01174,1,슬롯 유닛을 조커 소속으로 변경,on_enchant,조커 아님,,slot_unit,change_affiliation,affiliation=조커,n_turns:1,medium,기간 표시 없음; 인첸트1210(Opus)
 X01174,2,조롱공격을 부여,on_enchant,이미 조커,,slot_unit,grant_skill,skill=조롱공격,n_turns:1,high,인첸트1210(Opus)
 X01174,3,C-1,on_enchant,이미 조커,,slot_unit,modify_coin,coin=-1,n_turns:1,high,인첸트1210(Opus)
@@ -17489,7 +17489,7 @@ X06938,4,"백필드 지형이 짝수면 HP+2, 홀수면 AP+2, 꽉차면 AP/HP +1
 X06939,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP1 이상,,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합
 X06939,2,HP+2,passive,상성카드=조커카드,,self,modify_stats,hp=+2,while_on_field,medium,재검수 수정
 X06939,3,코인확률 -10%,passive,상성카드=조커카드,,self,modify_coin,coin_rate=-10%,while_on_field,medium,재검수 수정
-X06940,1,방어고정,passive,상성카드=카젤,,self,set_symbol,symbol=★;filter=DP,while_on_field,high,방어고정=DP에 ★ 기호(사용자확인 12-12)
+X06940,1,방어고정,passive,상성카드=카젤,,self,set_symbol,dp_symbol=*,while_on_field,high,방어고정=DP에 ★ 기호(사용자확인 12-12)
 X06941,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,
 X06941,2,상성카드 : 분홍신,passive,,,equipped_unit,none,,instant,high,효과 없음/안내
 X06942,1,AP1 이상으로 공격시 상대의 DP=0,on_attack,"AP1 이상, 상대 DP가 0 이상",,opponent,set_stats,dp=0,n_turns:1,medium,DP가 음수일 경우 효과 없음
@@ -17825,7 +17825,7 @@ X07071,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_att
 X07071,2,상성효과 : C-1,passive,상성카드=탐욕의군주,,self,modify_coin,coin=-1,while_on_field,high,재검수 추가
 X07072,1,HP+2,passive,상성카드=프라이빗아이,,self,modify_stats,hp=+2,while_on_field,medium,상성효과. 카드 종류 및 발동 조건의 세부는 원문만으로 확정하기 어려움.
 X07073,1,자신보다 높거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨≥자신 레벨,,self,modify_stats,ap=+1,this_attack,high,용맹공격.
-X07073,2,상성효과 : 방어고정,passive,상성카드=크라이글,,self,set_symbol,symbol=★;filter=DP,while_on_field,high,방어고정=DP에 ★ 기호(사용자확인 12-12); 재검수 추가
+X07073,2,상성효과 : 방어고정,passive,상성카드=크라이글,,self,set_symbol,dp_symbol=*,while_on_field,high,방어고정=DP에 ★ 기호(사용자확인 12-12); 재검수 추가
 X07074,1,화염공격기술부여,passive,상성카드=알렉퀸,,self,grant_skill,skill=화염공격,while_on_field,medium,상성효과.
 X07075,1,공격코인 -가 +코인으로 변경,passive,상성카드=레이나,,self,flip_symbol,attack_coin=-→+,while_on_field,medium,상성효과.
 X07076,1,상대의 DP를 무시하고 HP를 직접공격한다,on_attack,,,opponent,ignore_dp,,this_attack,high,방어무시.
