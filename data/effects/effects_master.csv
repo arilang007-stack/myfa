@@ -8728,7 +8728,7 @@ X03031,1,모래언덕을 / 아군 프론트필드 남은 공간,activated,,,enem
 X03032,1,=6 / =1 / =6,activated,장비능력,,all_allies,set_stats,ap=6;dp=1;hp=6,n_turns:1,high,기간정리1210:R2/Q3
 X03033,1,"적군 유니트 둘에게 / DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_1,modify_stats,dp=-3;hp=-2,n_turns:1,medium,"능력 규칙 설명: 적 필드 유닛 1, 2에 적용; 기간정리1210:R2/Q3"
 X03033,2,"DP-3, HP-2",activated,"적 필드 유닛 1, 2",,enemy_field_unit_2,modify_stats,dp=-3;hp=-2,n_turns:1,medium,기간정리1210:R2/Q3
-X03034,1,6~10번째 지형 수만큼의 / 적군에 HP-4,activated,6~10번째 지형 수만큼,,all_enemies,modify_stats,hp=-4;count=6~10번째 지형 수,n_turns:1,low,적용 대상 선택 순서와 HP 감소가 직접 데미지인지는 원문에 설명 없음
+X03034,1,6~10번째 지형 수만큼의 / 적군에 HP-4,activated,6~10번째 지형 수만큼,,all_enemies,modify_stats,hp=-4;count=아군 백필드 6~10번째 칸 지형 수;order=front_to_back,n_turns:1,high,사용자확인 12-12: 6~10번째 지형 수=아군 백필드 6~10번째 칸 지형 카드 수
 X03034,2,지형1파괴,activated,,,other,other,지형 1장 파괴,instant,low,파괴할 지형의 진영·선택 규칙이 원문에 없음
 X03035,1,"아군필드 ""넝쿨숲"" 1 파괴",activated,,,ally_backfield_terrain,destroy,card=넝쿨숲;count=1,instant,high,
 X03035,2,"아군유닛 수만큼 다음 위치 / 에 ""빈+야수고삐"" 소환",activated,아군 유닛 수,,ally_empty_slot,create_card,card=빈;count=아군 유닛 수;to=next_location,instant,high,다음 위치 소환은 행동 상태를 물려받음
