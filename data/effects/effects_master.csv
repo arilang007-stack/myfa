@@ -16998,8 +16998,8 @@ X06743,1,상대를 공격시 자신의 AP에 DP를 더해 공격,on_attack,,,sel
 X06743,2,상성효과 : HP+1,passive,상성카드=강철심장,,self,modify_stats,hp=+1,while_on_field,medium,재검수 수정
 X06744,1,AP1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다,on_attack,AP1 이상,,opponent,ignore_dp,자신 AP에 상대 DP를 더해 HP 직접 공격,this_attack,medium,복합·방어이용
 X06744,2,천사의날개 (AP+1),passive,상성카드=천사의날개,,self,modify_stats,ap=+1,while_on_field,medium,재검수 수정
-X06745,1,신성골렘 -> 세르셜가드 : AP/HP +2,passive,신성골렘과 상성,,self,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 수정
-X06745,2,세르셜가드 -> 신성골렘 : AP +2,passive,세르셜가드와 상성,,self,modify_stats,ap=+2,while_on_field,medium,재검수 수정
+X06745,1,신성골렘 -> 세르셜가드 : AP/HP +2,상성유닛=신성골렘,신성골렘과 상성,,self,modify_stats,ap=+2;hp=+2,while_on_field,high,재검수 수정
+X06745,2,세르셜가드 -> 신성골렘 : AP +2,상성유닛=신성골렘인 아군 유닛에게만 적용,세르셜가드와 상성,,all_allies,modify_stats,ap=+2,while_on_field,high,재검수 수정
 X06746,1,"자신 파괴시, 파괴시킨 유닛이 자신 레벨 미만이면 다음 위치에 해당 카드 생성",on_destroy,"자신 파괴시, 파괴시킨 유닛 레벨이 자신 미만",,ally_empty_slot,create_card,파괴시킨 유닛과 같은 카드,instant,medium,복합·다음 위치
 X06747,1,"자신 파괴시, 파괴시킨 유닛의 AP로 나머지 적군에 순차적 물리데미지",on_destroy,자신 파괴시,,all_enemies,deal_damage,파괴시킨 유닛 AP만큼 순차 물리데미지,instant,medium,복합·순차 처리
 X06748,1,"자신 파괴시, 아군 필드 맨 뒤에 폭풍우 1장 생성",on_destroy,자신 파괴시,,ally_empty_slot,create_card,"폭풍우 1장, 맨 뒤",instant,medium,맨 뒤 소환
@@ -22980,7 +22980,7 @@ X08507,2,빨간모자상인 → 빅앤트제너럴 : DP+1.,passive,상성카드=
 X08507,3,빅앤트제너럴 → 빨간모자상안 : C+1,passive,상성유닛=빨간모자상인인 아군 유닛에게만 적용,,all_allies,modify_coin,coin=+1,while_on_field,high,재검수 수정
 X08508,1,"AP 1 이상으로 공격시, 적 유닛이 상태보유 유닛이면 AP/DP=0.",on_attack,"AP 1 이상, 적 유닛이 상태보유 유닛",,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,재검수 수정
 X08508,2,신성골렘 → 세르셜가드 : AP/HP +2.,passive,상성유닛=세르셜가드인 아군 유닛에게만 적용,,all_allies,modify_stats,ap=+2;hp=+2,while_on_field,medium,재검수 추가
-X08508,3,신성골렘 → 세르셜가드 : AP/HP +2.,passive,상성카드=세르셜가드,,self,modify_stats,ap=+2,while_on_field,medium,재검수 추가
+X08508,3,신성골렘 → 세르셜가드 : AP/HP +2.,상성유닛=세르셜가드,상성카드=세르셜가드,,self,modify_stats,ap=+2,while_on_field,high,세르셜가드 -> 신성골렘 : AP +2 (받는 쪽 신성골렘)
 X08509,1,공격시 해당 히어로가 지닌 히어로 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,재검수 수정
 X08509,2,사용시 암흑소울 2 생성,activated,히어로 능력 3카운터 소비; 암흑속성 히어로 레벨≥6,,own_player,generate_soul,암흑소울 2 생성; 유소울2+무소울2,instant,high,재검수 수정
 X08509,3,포비든소울 상태를 무한턴 부여되어 소환,on_summon,,,self,apply_status,status=포비든소울;turns=무한턴,persistent,high,재검수 수정
