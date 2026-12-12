@@ -154,8 +154,8 @@ X00102,1,+1 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+1;dp=0;hp=+2,while
 X00103,1,3LP와 1무소울을 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,3LP+1무소울,ally_backfield_terrain,summon_rule,to=백필드,instant,medium,재검수 수정
 X00103,2,2속성소울(2유소울+2무소울)을 얻을 수 있는 특수지형입니다.,passive,,,own_player,generate_soul,유소울2;무소울2,while_on_field,high,재검수 수정
 X00104,1,1LP을 소모하여 백필드에 소환할 수 있고,activated,,1LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,재검수 수정
-X00105,1,2LP을 소모하여 백필드에 소환할 수 있고,on_summon,,2LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,소환 비용 및 위치
-X00105,2,2소울(1유소울+2무소울)을 얻을 수 있는 특수지형입니다.,on_summon,,,own_player,generate_soul,2소울 (유소울 1+무소울 2),instant,high,
+X00105,1,2LP을 소모하여 백필드에 소환할 수 있고,activated,,2LP,ally_backfield_terrain,summon_rule,백필드 소환,instant,high,소환 비용 및 위치
+X00105,2,2소울(1유소울+2무소울)을 얻을 수 있는 특수지형입니다.,passive,,,own_player,generate_soul,무소울2;유소울1,while_on_field,high,
 X00106,1,적 필드 마법 1의 이름 수만큼 적,activated,,,enemy_field_unit_1,deal_damage,마법1 이름 수만큼 방체 단계별 피해,instant,medium,유닛 1
 X00106,2,"필드 유닛 1,2에게 각각 방체 단 / 계별 데미지를 주고,",activated,,,enemy_field_unit_2,deal_damage,방체 단계별 데미지,instant,medium,유닛 2
 X00106,3,해당 지형 수의 차이만큼 적 백필 / 드 해당지형을 파괴한다.(최대 2),activated,적 백필드 동일 조건 지형 수가 더 많음,,enemy_backfield_terrain,destroy,지형 수 차이만큼 해당 지형 파괴; 최대 2,instant,medium,조건 비교 복합
@@ -871,19 +871,19 @@ X00368,2,해당 카드는 3글자 카드입니다.,other,,,game,none,,instant,hi
 X00369,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=0;dp=0;hp=+1,while_equipped,high,
 X00369,2,2012년 여름 대박부스터 이벤트 카드입니다.,other,,,game,none,,instant,high,이벤트 안내
 X00370,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 암흑유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00370,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 암흑유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,암흑 유소울=3,while_on_field,medium,속성 유소울 생성
+X00370,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 암흑유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,암흑 유소울=3,while_on_field,medium,속성 유소울 생성
 X00371,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 불유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00371,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 불유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,불 유소울=3,while_on_field,medium,속성 유소울 생성
+X00371,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 불유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,불 유소울=3,while_on_field,medium,속성 유소울 생성
 X00372,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 물유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00372,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 물유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,물 유소울=3,while_on_field,medium,속성 유소울 생성
+X00372,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 물유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,물 유소울=3,while_on_field,medium,속성 유소울 생성
 X00373,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 숲유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00373,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 숲유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,숲 유소울=3,while_on_field,medium,속성 유소울 생성
+X00373,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 숲유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,숲 유소울=3,while_on_field,medium,속성 유소울 생성
 X00374,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 금속유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00374,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 금속유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,금속 유소울=3,while_on_field,medium,속성 유소울 생성
+X00374,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 금속유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,금속 유소울=3,while_on_field,medium,속성 유소울 생성
 X00375,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 대지유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00375,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 대지유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,대지 유소울=3,while_on_field,medium,속성 유소울 생성
+X00375,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 대지유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,대지 유소울=3,while_on_field,medium,속성 유소울 생성
 X00376,1,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 빛유소울3만 얻을 수 있는 유솔지형입니다.",passive,LP 소모 없음,,ally_backfield_terrain,summon_rule,LP 소모 없이 백필드 소환,while_on_field,medium,소환 조건
-X00376,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 빛유소울3만 얻을 수 있는 유솔지형입니다.",turn_start,,,own_player,generate_soul,빛 유소울=3,while_on_field,medium,속성 유소울 생성
+X00376,2,"LP 소모 없이 언제나 백필드에 소환할 수 있고, 빛유소울3만 얻을 수 있는 유솔지형입니다.",passive,,,own_player,generate_soul,빛 유소울=3,while_on_field,medium,속성 유소울 생성
 X00377,1,에카마엘과 관련하여 특별한 효과를 발휘합니다.,other,,,game,none,,instant,high,사용자 확정 12-12: 에카마엘 특성이 붙은 일반 지형. 능력치 효과는 지형이 아니라 에카마엘 유닛(에카마엘 상태 규칙)이 가진다
 X00378,1,상성카드 : 아라베스크혼,passive,,,equipped_unit,none,,instant,high,안내 또는 효과 설명
 X00378,2,"상성효과 : DP+1, +10%",passive,상성카드=아라베스크혼,,self,modify_stats,dp=+1,while_on_field,medium,상성 조건부
@@ -1294,7 +1294,7 @@ X00589,2,추락상태가 없는 적필드 최고레벨 유닛 1과 함께 추락
 X00590,1,아군적군 인첸트 카드 전체를 소각,on_enchant,슬롯 번호 = 슬롯 카드 레벨인 아군·적군 인첸트,,slot_enchant,discard_card,scope=아군·적군 해당 슬롯 인첸트 전부,instant,high,인첸트1210(Opus)
 X00591,1,슬롯 유닛은 코인수감소,on_enchant,차이 = |슬롯 코인수 - 적1 코인수|,,slot_unit,modify_coin,coin=-차이;min=0,n_turns:1,high,인첸트1210(Opus)
 X00591,2,"적 필드 유닛 1은 코인수 증가(최소0, 최대 5)",on_enchant,,,enemy_field_unit_1,modify_coin,coin=+차이;max=5,n_turns:1,high,인첸트1210(Opus)
-X00592,1,슬롯유닛 레벨 이하의 아군 필드 유닛은 행동불능,on_enchant,슬롯 유닛 제외,,all_allies,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
+X00592,1,슬롯유닛 레벨 이하의 아군 필드 유닛은 행동불능,on_enchant,슬롯 유닛 제외; 레벨 ≤ 슬롯 유닛 레벨,,all_allies,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00593,1,아군 적군 필드 유닛 전체행동불능,on_enchant,레벨이 슬롯 유닛과 같음,,all_allies,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00593,2,아군 적군 필드 유닛 전체행동불능,on_enchant,레벨이 슬롯 유닛과 같음,,all_enemies,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus)
 X00594,1,슬롯카드 레벨만큼 아군 소각장 카드 소각,on_enchant,,,ally_discard_pile,discard_card,count=슬롯 카드 레벨;mode=게임 제외,instant,medium,인첸트1210(Opus)
@@ -1413,7 +1413,7 @@ X00660,2,방어 턴에는 거인의벨트 장착,on_enchant,슬롯 유닛이 자
 X00661,1,메마른대지가 아닌 지형 1을 메마른대지로 교체,on_enchant,슬롯 유닛과 다른 속성의 아군 백필드 지형,,ally_backfield_terrain,transform_card,card=메마른대지;count=1,instant,high,인첸트1210(Opus)
 X00662,1,적 슬롯에유지턴이 2턴인 헤븐즈레이 카드장착,on_enchant,적 슬롯 번호 = 슬롯 유닛 킬수,,slot_enchant,create_card,"card=헤븐즈레이(인첸트,유지턴2);to=적 슬롯(킬수번째)",instant,high,인첸트1210(Opus)
 X00662,2,슬롯 유닛 킬수 -1,on_enchant,,,slot_unit,modify_stats,kill=-1,permanent,medium,인첸트1210(Opus)
-X00663,1,치료능력을 부여,on_enchant,슬롯 유닛이 프리스트 소속,,slot_unit,grant_skill,skill=치료,n_turns:1,high,인첸트1210(Opus)
+X00663,1,치료능력을 부여,on_enchant,슬롯 유닛이 프리스트 소속,,slot_unit,grant_skill,skill=치료능력,n_turns:1,high,인첸트1210(Opus)
 X00663,2,"아군 필드유닛 전체 DP+1, HP+2",on_enchant,슬롯 유닛이 프리스트 소속,,all_allies,modify_stats,dp=+1;hp=+2,n_turns:1,high,인첸트1210(Opus)
 X00664,1,아군 필드 최고 AP유닛 1의 위치를 교체,on_enchant,,,slot_unit,move_card,swap_with=아군 필드 최고 AP 유닛1,instant,high,인첸트1210(Opus)
 X00665,1,라바소드 장착,on_enchant,슬롯 유닛 아이템 미장착,,slot_unit,equip_card,item=라바소드,while_equipped,high,인첸트1210(Opus)
@@ -8190,19 +8190,19 @@ X02765,2,1무소울을 얻을 수 있습니다.,passive,,,own_player,generate_so
 X02766,1,"LP2와 2무소울을 소모하여, 백필드에 소환할 수 있는 특수지형입니다",activated,백필드에 소환시,2LP+2무소울,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
 X02766,2,2무소울+7유소울(암흑1+불1+물1+숲1+금속+대지1+빛1)을 얻을 수 있습니다,passive,,,own_player,generate_soul,무소울2;암흑유소울1;불유소울1;물유소울1;숲유소울1;금속유소울1;대지유소울1;빛유소울1,while_on_field,medium,원문 표기 '금속'에 수량 1이 생략되어 있음
 X02767,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02767,2,1무소울+2암흑유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;암흑유소울=2,while_on_field,high,
+X02767,2,1무소울+2암흑유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;암흑유소울2,while_on_field,high,
 X02768,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02768,2,1무소울+2불유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;불유소울=2,while_on_field,high,
+X02768,2,1무소울+2불유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;불유소울2,while_on_field,high,
 X02769,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02769,2,1무소울+2물유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;물유소울=2,while_on_field,high,
+X02769,2,1무소울+2물유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;물유소울2,while_on_field,high,
 X02770,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02770,2,1무소울+2숲유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;숲유소울=2,while_on_field,high,
+X02770,2,1무소울+2숲유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;숲유소울2,while_on_field,high,
 X02771,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02771,2,1무소울+2금속유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;금속유소울=2,while_on_field,high,
+X02771,2,1무소울+2금속유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;금속유소울2,while_on_field,high,
 X02772,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02772,2,1무소울+2대지유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;대지유소울=2,while_on_field,high,
+X02772,2,1무소울+2대지유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;대지유소울2,while_on_field,high,
 X02773,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
-X02773,2,1무소울+2빛유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;빛유소울=2,while_on_field,high,
+X02773,2,1무소울+2빛유소울을 얻을 수 있는 기본지형입니다,passive,,,own_player,generate_soul,무소울1;빛유소울2,while_on_field,high,
 X02774,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
 X02774,2,1무소울+2유소울(암흑1+대지1)을 얻을 수 있는 듀얼지형입니다,passive,,,own_player,generate_soul,무소울1;암흑유소울1;대지유소울1,while_on_field,high,
 X02775,1,1LP를 소모하여 백필드에 소환할 수 있고,activated,백필드에 소환시,1LP,ally_backfield_terrain,summon_rule,to=백필드,instant,high,
@@ -8264,19 +8264,19 @@ X02801,1,"대지유소울2, 빛유소울1, 무소울2",passive,,,own_player,gene
 X02802,1,"빛유소울2, 암흑유소울1, 무소울2",passive,,,own_player,generate_soul,빛유소울2;암흑유소울1;무소울2,while_on_field,high,지형의 생성 소울 구성 설명
 X02803,1,마일리지상점이동,passive,,,self,none,,instant,high,획득처 정보; 기간정리1210:R4b
 X02804,1,LP 소모 없이 암흑 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,암흑 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02804,2,암흑 유소울2와 무소울 1을 생성합니다.,passive,,,own_player,generate_soul,암흑유소울=2;무소울1,while_on_field,high,
+X02804,2,암흑 유소울2와 무소울 1을 생성합니다.,passive,,,own_player,generate_soul,암흑유소울2;무소울1,while_on_field,high,
 X02805,1,LP 소모 없이 불 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,불 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02805,2,불 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,불유소울=2;무소울1,while_on_field,high,
+X02805,2,불 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,불유소울2;무소울1,while_on_field,high,
 X02806,1,LP 소모 없이 물 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,물 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02806,2,물 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,물유소울=2;무소울1,while_on_field,high,
+X02806,2,물 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,물유소울2;무소울1,while_on_field,high,
 X02807,1,LP 소모 없이 숲 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,숲 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02807,2,숲 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,숲유소울=2;무소울1,while_on_field,high,
+X02807,2,숲 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,숲유소울2;무소울1,while_on_field,high,
 X02808,1,LP 소모 없이 금 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,금 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02808,2,금 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,금속유소울=2;무소울1,while_on_field,high,
+X02808,2,금 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,금속유소울2;무소울1,while_on_field,high,
 X02809,1,LP 소모 없이 대지 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,대지 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02809,2,대지 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,대지유소울=2;무소울1,while_on_field,high,
+X02809,2,대지 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,대지유소울2;무소울1,while_on_field,high,
 X02810,1,LP 소모 없이 빛 유소울1과 무소울3이 있다면 백필드에 소환할 수 있는 특수지형입니다,activated,빛 유소울 1 및 무소울 3 보유,,ally_backfield_terrain,summon_rule,LP 소모 없음;to=백필드,instant,high,요구 속성 유소울 1 및 무소울 3의 보유 조건; 소모 비용으로 기재되지 않음
-X02810,2,빛 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,빛유소울=2;무소울1,while_on_field,high,
+X02810,2,빛 유소울2와 무소울1을 생성합니다,passive,,,own_player,generate_soul,빛유소울2;무소울1,while_on_field,high,
 X02811,1,아군핸드 암흑속성 유닛 1과 종족이 동일한 아군필드 암흑유닛 전체의 AP/HP 1 증가,on_soul_cost,아군 핸드 암흑속성 유닛 1과 종족이 같은 아군 필드 암흑속성 유닛 전체,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정
 X02811,2,남은 LP가 1이상이면 LP를 1 감소시킨후,on_soul_cost,남은 LP ≥ 1,,own_player,modify_lp,lp=-1,instant,high,발동 후 LP 감소
 X02811,3,자신을 생성 무소울이 1인 일반지형으로 변경,on_soul_cost,남은 LP ≥ 1,,ally_backfield_terrain,transform_card,card=일반지형;generate_soul=무소울1,instant,high,변환 후 매직랜드 효과 종료; 기간정리1210:R1
