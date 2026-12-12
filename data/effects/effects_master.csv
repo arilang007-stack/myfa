@@ -9780,7 +9780,7 @@ X03683,2,적 남은 소울있으면 카 / 드 레벨 미만 레벨의 적군 / �
 X03684,1,적군1을 아군 필드 최 / 고 레벨 유닛으로 교체.,activated,적군 필드 유닛 1 레벨=아군 필드 유닛 레벨 합,,enemy_field_unit_1,transform_card,card=아군 필드 최고 레벨 유닛,instant,medium,아군 최고 레벨 동률이면 앞쪽 유닛 우선; 기간정리1210:R1,공격
 X03685,1,적군 최고레벨 야수에게 / 그 외 야수 공방체가 합산,activated,대상=적군 최고 레벨 야수,,all_enemies,modify_stats,ap=+그 외 적군 야수 AP 합;dp=+그 외 적군 야수 DP 합;hp=+그 외 적군 야수 HP 합,n_turns:1,medium,최고 레벨 동률 시 대상 선택은 앞쪽 우선,공격
 X03685,2,그 외 야수유닛 파괴.,activated,앞 단계의 최고 레벨 야수를 제외한 나머지 적군 야수,,all_enemies,destroy,target=그 외 적군 야수 유닛,instant,high,,공격
-X03686,1,AP에서 HP를 뺀 수로 / 공/방/체를 깍는다.,activated,적군 역삼각형 유닛,,all_enemies,modify_stats,ap=-(AP-HP);dp=-(AP-HP);hp=-(AP-HP),n_turns:1,low,AP-HP가 음수일 때 감소/증가 처리 방식은 원문에 없음,방어
+X03686,1,AP에서 HP를 뺀 수로 / 공/방/체를 깍는다.,activated,적군 역삼각형 유닛(AP>HP인 유닛),,all_enemies,modify_stats,ap=-(AP-HP);dp=-(AP-HP);hp=-(AP-HP),n_turns:1,medium,"사용자 선택 12-12: 역삼각형=AP>HP, 각 유닛 AP·DP·HP를 (AP-HP)만큼 감소. AP<=HP 유닛은 대상 아님. 사용자도 100% 확신은 아님",방어
 X03687,1,AP/DP/HP를 감소시킨다.,activated,대상=적군 필드 야수;감소량=아군 필드 장비 유닛 수,,all_enemies,modify_stats,ap=-(아군 필드 장비 유닛 수);dp=-(아군 필드 장비 유닛 수);hp=-(아군 필드 장비 유닛 수),n_turns:1,high,,공방
 X03688,1,아군 3레벨 이상 유닛의 / 코인을 모두 없앤 후,activated,아군 필드 유닛 레벨≥3,,all_allies,modify_coin,coin=0,instant,high,,공격
 X03688,2,감소 / 된 코인수만큼 다음 위치 / 에 리빙코인을 생성한다.,activated,생성 수량=앞 단계에서 제거된 코인 수,,own_player,create_card,card=리빙코인;count=제거된 코인 수;to=다음 위치,instant,medium,다음 위치 소환,공격
