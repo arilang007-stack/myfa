@@ -10033,8 +10033,8 @@ X03838,1,"적군 1,",activated,적군 필드 유닛 1,,enemy_field_unit_1,apply_
 X03838,2,2에게 지옥의 불꽃 / 상태를 부여한다.,activated,적군 필드 유닛 2,,enemy_field_unit_2,apply_status,status=지옥의불꽃;initial_hp_damage=상태 적용 턴 수;turn_damage_growth=+1,n_turns:3,medium,"부가설명: 최초 부여시 적용 턴수만큼 HP 감소, 지속 턴 동안 데미지 1씩 증가;지속시간 별도 표기 없어 1턴 기본값; 아이콘 아래 숫자 3=유지 3턴(사용자 확정 12-12)",공방
 X03839,1,"적 필드 유닛1,",activated,적군 필드 유닛 1;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_1,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),n_turns:1,high,부가설명에 소수점 이하 올림 처리 명시,공방
 X03839,2,2의 공체를 / 적 필드 빈공간 수로 나눔.,activated,적군 필드 유닛 2;나눗셈 기준=적군 필드 빈 공간 수,,enemy_field_unit_2,set_stats,ap=ceil(현재 AP/적군 필드 빈 공간 수);hp=ceil(현재 HP/적군 필드 빈 공간 수),n_turns:1,high,부가설명에 소수점 이하 올림 처리 명시,공방
-X03840,1,"자신 HP로 다음 유닛의 HP / 를 증가시키고,",activated,각 유닛의 HP를 다음 유닛에게 이전/가산하는 연쇄 효과,,next_ally_field_unit,modify_stats,hp=+(앞 유닛의 현재 HP),n_turns:1,low,'자신 HP'가 각 유닛별 이전값인지 전체 기준인지 원문만으로 확정 불가,공방
-X03840,2,맨 앞 유닛 / 은 맨 뒤 유닛만큼 상승.,activated,아군 필드 맨 앞 유닛의 HP 증가량=아군 필드 맨 뒤 유닛 HP,,ally_field_unit_1,modify_stats,hp=+(맨 뒤 유닛 HP),n_turns:1,medium,,공방
+X03840,1,"자신 HP로 다음 유닛의 HP / 를 증가시키고,",activated,각 유닛의 HP를 다음 유닛에게 이전/가산하는 연쇄 효과,,all_allies,modify_stats,hp=+(바로 앞 유닛의 마법 쓰기 전 HP) 각 유닛에게(맨 앞 유닛 제외); 모든 유닛 동시 계산,n_turns:1,high,"사용자 확정 12-12(예시 A2,B3,C4): B는 A의 2를 받아 5. 각 유닛이 마법 쓰기 전 HP를 다음 유닛에 더함(동시 계산). 마지막 유닛 C는 B의 3을 받아 7이 된다고 읽음(사용자가 C는 말하지 않음, 추정)",공방
+X03840,2,맨 앞 유닛 / 은 맨 뒤 유닛만큼 상승.,activated,아군 필드 맨 앞 유닛의 HP 증가량=아군 필드 맨 뒤 유닛 HP,,ally_field_unit_1,set_stats,hp=맨 뒤 유닛의 마법 쓰기 전 HP (덧셈이 아니라 같은 값으로 설정),n_turns:1,high,"사용자 확정 12-12(예시 A2,B3,C4): 맨 앞 A는 더해지는 게 아니라 맨 뒤 C의 HP와 같은 4가 됨(set). 맨 뒤 유닛의 마법 쓰기 전 HP 기준",공방
 X03841,1,아군 장비 1의 HP와 적군 / 각각 비교 후 HP차이만큼 / AP 감소시키고,activated,감소량=아군 장비 유닛 1 HP와 각 적군 유닛 HP의 차이,,all_enemies,modify_stats,ap=-(HP 차이),n_turns:1,low,HP 차이에 절댓값을 적용하는지 원문에 명시되지 않음,방어
 X03841,2,* 부여,activated,앞 단계의 AP 감소 대상,,all_enemies,set_symbol,ap=★,n_turns:1,high,앞 단계에서 감소된 AP 수치를 ★ 기호로 고정한다. ★는 이후 수치 변경 불가.,방어
 X03842,1,"적군 1, 2에게 하급중독 / 상태,",activated,적군 필드 유닛 1·2,,enemy_field_unit_1,apply_status,status=하급중독;ap=-1;dp=-1;hp=-1,n_turns:3,high,재검수 수정,공방
