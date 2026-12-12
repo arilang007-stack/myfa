@@ -10072,7 +10072,7 @@ X03858,1,코인이 뜨지 않은 / 유닛은 모두 파괴된다.,activated,양 
 X03859,1,적군 필드 유닛 1 AP,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,ap=-(아군 핸드 유닛 1 AP),n_turns:1,high,,공방
 X03859,2,HP / 감소.,activated,감소량=아군 핸드 유닛 1 AP;대상=적군 필드 유닛 1,,enemy_field_unit_1,modify_stats,hp=-(아군 핸드 유닛 1 AP),n_turns:1,high,,공방
 X03860,1,다음턴 / 무소울 추가 생성.,activated,생성량=아군 LP 수;적용 시점=다음 턴,,own_player,generate_soul,type=무소울;count=+아군 LP;when=next_turn,instant,high,LP는 Land Point,공방
-X03861,1,10레벨까지 / 무소울이 추가되고 올라간 / 수만큼 AP 감소.,activated,대상=적 핸드 유닛 중 유소울이 가장 많은 유닛 1;레벨을 10까지 맞춤,,enemy_hand_unit_one,other,no_soul=추가량;level_cap=10;ap=-(추가된 무소울 수),hand_then_1turn,low,"무소울 추가와 레벨 증가의 정확한 관계, 추가 소울 산식이 원문만으로 불명확; 기간정리1210:R2/Q3; 기간정리1210:핸드 유닛 규칙(사용자 확인)",공방
+X03861,1,10레벨까지 / 무소울이 추가되고 올라간 / 수만큼 AP 감소.,activated,대상=적 핸드 유닛 중 유소울이 가장 많은 유닛 1;레벨을 10까지 맞춤,,enemy_hand_unit_one,other,add_neutral_soul=10-현재 레벨(0 이상); 대상 레벨이 10이 되도록 무소울 추가; ap=-(올라간 레벨 수),hand_then_1turn,medium,"추정(합리적 선택) 12-12: 레벨=유소울+무소울 합이라 보고, 무소울을 더해 레벨이 10이 되게 하며 올라간 수(10-현재 레벨)만큼 AP 감소. 유소울이 가장 많은 유닛이 여럿이면 앞 번호 우선. 이미 10레벨 이상이면 변화 없음. 기간은 기존 사용자 확인(핸드 카드 규칙) 유지",공방
 X03862,1,"적 필드 유닛1,",activated,감소량=적 필드 맨 뒤 유닛 HP,,enemy_field_unit_1,modify_stats,ap=-(적 필드 맨 뒤 유닛 HP),n_turns:1,high,,방어
 X03862,2,2 AP 감소.,activated,감소량=적 필드 맨 뒤 유닛 HP,,enemy_field_unit_2,modify_stats,ap=-(적 필드 맨 뒤 유닛 HP),n_turns:1,high,,방어
 X03862,3,▶ 1 : 상급생명회복,activated,아군 필드 프리스트 소속 유닛 수=1; 대상은 프리스트 소속 유닛,,all_allies,apply_status,status=상급생명회복,n_turns:3,high,재검수 수정,방어
