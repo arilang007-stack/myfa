@@ -8520,7 +8520,9 @@ X02903,1,아군 야수 유니트에게 / 치명공격기술을 부여한다.,act
 X02904,1,적군 전체에게 아군수 x2 / 만큼의 HP 데미지,activated,,,all_enemies,deal_damage,hp=아군 유닛 수×2,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
 X02904,2,"아군 AP -1, HP -2",activated,,,all_allies,modify_stats,ap=-1;hp=-2,n_turns:1,medium,
 X02905,1,적군 프론트필드에 남은공 / 간이 3칸 이상이면 적 전체 / HP-4,activated,적 프론트필드 빈 공간 ≥ 3,,all_enemies,deal_damage,hp=4,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소
-X02906,1,아군지형과 아군 유니트와 / 적군유니트가 같은 수로 / 파괴된다.,activated,,,other,other,아군 지형·아군 유닛·적군 유닛을 동일 수량 파괴,instant,low,각 영역에서 몇 장을 기준으로 수량을 정하는지 원문만으로 확정 불가
+X02906,1,아군지형과 아군 유니트와 / 적군유니트가 같은 수로 / 파괴된다.,activated,,,ally_backfield_terrain,destroy,"count=N;N=min(아군 필드 유닛 수,적 필드 유닛 수)",instant,medium,사용자확인 12-12(예: 아군3·적4 → 3장씩); 파괴할 카드 고르는 순서는 미확인
+X02906,2,아군지형과 아군 유니트와 적군유니트가 같은 수로 파괴된다,activated,,,all_allies,destroy,"count=N;N=min(아군 필드 유닛 수,적 필드 유닛 수)",instant,medium,사용자확인 12-12; 파괴할 카드 고르는 순서는 미확인
+X02906,3,아군지형과 아군 유니트와 적군유니트가 같은 수로 파괴된다,activated,,,all_enemies,destroy,"count=N;N=min(아군 필드 유닛 수,적 필드 유닛 수)",instant,medium,사용자확인 12-12; 파괴할 카드 고르는 순서는 미확인
 X02907,1,아군 야수 능력은 / 방어무시기술을 가진다.,activated,야수능력,,all_allies,grant_skill,skill=방어무시,n_turns:1,high,기술 설명: 상대 DP를 무시하고 HP 직접 공격; 기간정리1210:R2/Q3
 X02908,1,DP-2,activated,,,all_enemies,modify_stats,dp=-2,n_turns:1,high,
 X02909,1,"아군 필드 야수 유닛 전체, / 유소울이 2씩 증가한다.",activated,야수능력,,all_allies,modify_level,level=+2,n_turns:1,medium,규칙 설명: 숲소울로 유닛 레벨 증가. 유소울 증가를 레벨 +2로 표현; 기간정리1210:R2/Q3
