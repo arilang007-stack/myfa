@@ -336,9 +336,9 @@ X00163,6,소환시 혼의정수 상태가 1턴간 부여되어 소환됩니다,o
 X00163,7,소울코스트시 1 무소울 생성,on_soul_cost,,,own_player,generate_soul,type=무소울;count=+1,instant,medium,재검수 수정
 X00163,8,자신이 보유한 혼의정수 상태 유지턴을 1턴 증가시키고,activated,혼의정수 상태 보유,,self,modify_enchant_duration,status=혼의정수;turns=+1,n_turns:1,medium,재검수 수정
 X00163,9,혼의정수 상태가 없으면 유지턴이 2턴인 혼의정수 상태를 부여,activated,혼의정수 상태 없음,,self,apply_status,status=혼의정수;turns=2,n_turns:2,medium,재검수 수정
-X00164,1,상대 유닛의 AP를 1 영구히 감소시키고,on_attack,공격 전,,enemy_field_unit_1,modify_stats,ap=-1;filter=최소 1,permanent,medium,재검수 수정
+X00164,1,상대 유닛의 AP를 1 영구히 감소시키고,on_attack,공격 전,,enemy_field_unit_1,modify_stats,"ap=-1;ignore_symbols=▲,★,▼,*;no_floor",permanent,high,"사용자 확정 12-10: 상대 기호(▲★▼*) 무시하고 반드시 1 감소, 최소1은 하한 아님(AP0→-1, HP1→0 파괴), 감소 후 기호 유지, 데미지 아님"
 X00164,2,상대 유닛이 자신 레벨 미만이면 자신의 AP를 영구히 1 증가,on_attack,공격 전; 상대 레벨<자신 레벨,,self,modify_stats,ap=+1,permanent,medium,재검수 수정
-X00164,3,상대 유닛의 HP를 1 영구히 감소시키고,on_defend,방어 전,,enemy_field_unit_1,modify_stats,hp=-1;filter=최소 1,permanent,medium,재검수 수정
+X00164,3,상대 유닛의 HP를 1 영구히 감소시키고,on_defend,방어 전,,enemy_field_unit_1,modify_stats,"hp=-1;ignore_symbols=▲,★,▼,*;no_floor",permanent,high,"사용자 확정 12-10: 상대 기호(▲★▼*) 무시하고 반드시 1 감소, 최소1은 하한 아님(AP0→-1, HP1→0 파괴), 감소 후 기호 유지, 데미지 아님"
 X00164,4,상대 유닛이 자신 레벨 미만이면 자신의 HP를 영구히 1 증가,on_defend,방어 전; 상대 레벨<자신 레벨,,self,modify_stats,hp=+1,permanent,medium,재검수 수정
 X00165,1,"방어시, 자신의 HP가 깎인 수치만큼 AP를 상승시킨 후 상대의 유소울 절반(내림)만큼 자신의 HP를 증가시킨다.",on_defend,,,self,modify_stats,ap=+(방어 시 감소한 HP);hp=+(상대 유소울÷2 내림),this_attack,medium,재검수 수정
 X00166,1,"적 1 파괴시, 자신의 일러스트를 지정된 일러스트로 교체하고",on_kill,,,self,transform_card,지정 일러스트로 교체,instant,medium,
