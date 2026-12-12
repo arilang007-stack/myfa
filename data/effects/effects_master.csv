@@ -9608,7 +9608,7 @@ X03569,1,DP로 한다.,activated,,,ally_field_unit_1,set_stats,dp=적군 필드 
 X03570,1,해당 속성의 일반지형으로 / 변경시킨다.,activated,적군 핸드에서 최저 레벨 유닛,,enemy_hand_unit_one,transform_card,card=해당 속성의 일반지형,instant,high,최저 레벨 동률 시 공통 대상 선택 규칙에 따라 앞쪽 우선; 기간정리1210:R1,공방
 X03571,1,적 / 군 코인을 하락하고,activated,감소량=적 필드 유닛 수×5,,all_enemies,modify_coin,coin=-(적 필드 유닛 수×5),instant,medium,코인이 플레이어 자원인지 유닛별 코인인지 원문만으로 명확하지 않아 대상과 적용 단위를 보류; C/AC/DC/HC=코인 계열(사용자 확인 12-10),방어
 X03571,2,아군 / 코인을 상승한다.,activated,증가량=적 필드 유닛 수×5,,all_allies,modify_coin,coin=+(적 필드 유닛 수×5),instant,medium,C/AC/DC/HC=코인 계열(사용자 확인 12-10),방어
-X03572,1,적 유닛의 HP(풀필드적용) / 가 된다.,activated,,,all_enemies,set_stats,hp=아군 필드 빈 칸 수+적군 필드 빈 칸 수; 적군 필드 유닛 각각에 같은 값; 풀필드(빈 칸 0)여도 그대로 적용,n_turns:1,low,"추정 12-12: ""풀필드적용""은 뜻이 불분명. 필드가 가득 차서 빈 칸이 0이 되는 경우에도 같은 계산을 적용(HP 0이면 파괴)한다고 둠. 앞서 쓴 ""5칸 기준""은 근거가 없어 삭제",방어
+X03572,1,적 유닛의 HP(풀필드적용) / 가 된다.,activated,,,all_enemies,set_stats,hp=아군 필드 빈 칸 수+적군 필드 빈 칸 수; 적군 필드 유닛 각각에 같은 값; 풀필드(빈 칸 0)여도 그대로 적용,n_turns:1,medium,"추정(사용자 동의) 12-12: ""풀필드적용""=필드가 가득 차서 빈 칸이 0이 되는 경우에도 같은 계산을 적용하므로 HP 0(파괴)이 맞는 것 같다고 함(사용자도 100% 확신은 아님)",방어
 X03573,1,방/체를 / 서로 교체한다.,activated,,,ally_field_unit_1,swap_stats,dp<->hp,n_turns:1,high,,방어
 X03574,1,"슬롯의 적군 핸드 유닛은 / ""희망의소식""으로 교체",activated,아군 핸드 유닛과 같은 슬롯 번호,,other,transform_card,card=희망의소식;target=같은 슬롯의 적군 핸드 유닛,instant,medium,슬롯 대응 대상은 고정 target enum에 없어 other로 표시; 기간정리1210:R1,공격
 X03575,1,"그림을 모두 ""위로의목소 / 리""로 교체한다.",activated,,,other,none,,instant,high,카드 그림만 바꾸는 표현으로 게임 규칙상 효과가 아닌 시각 변경으로 분류; 기간정리1210:R4b,공방
