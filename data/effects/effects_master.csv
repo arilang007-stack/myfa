@@ -8540,7 +8540,7 @@ X02910,1,아군 필드유닛 모두파괴 / 후,activated,,,all_allies,destroy,c
 X02910,2,파괴된 유닛수만큼 적 / 필드 유닛 파괴.,activated,아군 파괴 유닛 수만큼,,all_enemies,destroy,count=아군 파괴 유닛 수,instant,medium,대상 선택은 필드 앞쪽부터라는 공통 규칙 적용,공격
 X02911,1,뒷면 나올 확률 50% 상승.,activated,,,all_enemies,modify_coin,coin_back_probability=+50%,n_turns:1,medium,기간정리1210:R2/Q3,방어
 X02912,1,아군 첫번째 야수의 레벨 / 이하 레벨인 적군 전체는 / AP=*0 이 된다.,activated,적군 레벨 ≤ 첫번째 아군 야수 레벨,,all_enemies,set_symbol,ap=★0,n_turns:1,medium,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,방어
-X02913,1,아군 전체 소멸,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,low,소멸은 일반 파괴와 동일한지 원문 설명에 없음,공격
+X02913,1,아군 전체 소멸,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,medium,소멸=소각장 이동 (12-11 사용자 확정),공격
 X02913,2,소멸 유닛 / 2장당 본맘모스 1장 소환.,activated,소멸한 아군 유닛 2장당 1장,,ally_empty_slot,create_card,card=본맘모스;count=floor(소멸 유닛 수/2),instant,medium,소환 위치는 원문에 명시되지 않음. 본맘모스의 카드 능력 설명은 원문에 병기됨,공격
 X02914,1,"AP-2 , DP+3",activated,레벨 ≤ 2,,all_allies,modify_stats,ap=-2;dp=+3,n_turns:1,high,기간정리1210:R2/Q3,방어
 X02915,1,적 필드 빈공간과 적 유닛 / 중 적은 수로 불의정령을 / 아군 필드에 소환하고,activated,"소환 수=min(적 필드 빈 공간 수, 적 유닛 수)",,ally_empty_slot,create_card,"card=불의정령;count=min(적 필드 빈 공간 수, 적 유닛 수);to=맨 뒤",instant,high,능력 규칙 설명: 아군 필드 맨 뒤에 행동 가능으로 소환,방어
@@ -8557,7 +8557,7 @@ X02922,1,소각장에 있는 유니트수가 / 다음턴 무소울로 생성된�
 X02922,2,소각장 유니트는 사라진다.,turn_start,다음 턴 소울 생성 처리 시,,ally_discard_pile,discard_card,count=all;from=아군 소각장;type=유닛,instant,low,소각장 유닛 카드 제거. 마스터 8장 추가 허용값 discard_card 사용,방어
 X02923,1,아이템을 착용한 적군의 / 유니트는 자신의 AP만큼 / HP에 데미지를 입는다.,activated,아이템 착용,,all_enemies,deal_damage,hp=대상 자신의 AP,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소,공격
 X02924,1,DP를 AP에 더한다.,activated,장비능력,,all_allies,set_attack_power,AP=AP+자신의 DP,n_turns:1,high,기간정리1210:R2/Q3,공격
-X02925,1,아군 유니트가 모두 소멸되 / 고,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,low,소멸은 일반 파괴와 동일한지 원문 설명에 없음,방어
+X02925,1,아군 유니트가 모두 소멸되 / 고,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,medium,소멸=소각장 이동 (12-11 사용자 확정),방어
 X02925,2,소멸된 유니트 수만큼 / 스켈론이 소환된다.,activated,소멸한 아군 유닛 수만큼,,ally_empty_slot,create_card,card=스켈톤;count=소멸 유닛 수,instant,medium,"소환 위치는 원문에 명시되지 않음; 원문 능력 표기는 '스켈톤', 설명의 카드 이름은 '스켈톤'",방어
 X02926,1,상대 유니트 전체의 AP와 / DP에 *을 부여한다.,activated,,,all_enemies,set_symbol,ap=★;dp=★,n_turns:1,high,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,방어
 X02927,1,HP6 이상인 적 필드 유닛 / 전체 ap=*0 후,activated,HP ≥ 6,,all_enemies,set_symbol,ap=★0,n_turns:1,high,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,방어
@@ -8581,7 +8581,7 @@ X02936,1,적군 야수능력 유니트의 / AP와,activated,야수능력,,all_en
 X02936,2,HP를 2 감소시킨다.,activated,야수능력,,all_enemies,deal_damage,hp=2,instant,high,재검수 추가,방어
 X02937,1,적군아군의 모든 유니트는 야수 유닛 수만큼 아군과,activated,,,all_allies,deal_damage,hp=(아군·적군 야수 유닛 수),instant,medium,HP 감소는 DP와 관계없이 직접 적용; 재검수 확인,공격
 X02937,2,야수 유닛 수만큼 아군과 적군의 HP감소.,activated,,,all_enemies,deal_damage,hp=(아군·적군 야수 유닛 수),instant,medium,HP 감소는 DP와 관계없이 직접 적용; 재검수 확인,공격
-X02938,1,아군 핸드 유닛 1 소멸시킨,activated,,,ally_hand_unit_one,other,remove_from_hand=소멸,instant,low,소멸은 파괴·소각과 별도 동작인지 원문만으로 확정 불가,공격
+X02938,1,아군 핸드 유닛 1 소멸시킨,activated,,,ally_hand_unit_one,other,remove_from_hand=소멸,instant,medium,소멸=소각장 이동 (12-11 사용자 확정),공격
 X02938,2,후 남은 아군 핸드 카드 수 / 만큼 적 전체 HP 데미지를 / 준 후,activated,아군 핸드 유닛 1 소멸 후,,all_enemies,deal_damage,hp=남은 아군 핸드 카드 수,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소,공격
 X02938,3,"소멸 카드 3레벨 이상 / 이면 아군 필드 아이템을 / 장착하지 않은 유닛 1에게 / ""스켈톤몸통"" 아이템 장착",activated,소멸시킨 핸드 유닛 레벨 ≥ 3; 아이템 미장착,,ally_field_unit_1,equip_card,card=스켈톤몸통,while_equipped,medium,,공격
 X02939,1,"적 필드유닛 1, HP-2",activated,,,enemy_field_unit_1,modify_stats,hp=-2,n_turns:1,medium,원문에 직접 HP 데미지 설명 없음,방어
@@ -8639,7 +8639,7 @@ X02968,1,"아군 유닛 1파괴,",activated,,,ally_field_unit_1,destroy,count=1,
 X02968,2,파괴된 / 유닛AP만큼 적군의 DP가 / 감소한다.,activated,앞 행에서 파괴한 유닛의 AP,,all_enemies,modify_stats,dp=-(파괴된 아군 유닛 AP),n_turns:1,medium,대상 적군 유닛 범위는 원문에서 전체/단일 여부 불명,공격
 X02969,1,아군 남은 공간만큼 파이어 / 애로우가 다음 위치에 소환,activated,아군 필드 빈 공간 수,,ally_empty_slot,create_card,card=파이어애로우;count=아군 필드 빈 공간 수;to=next_location,instant,high,능력 규칙 설명: 아군 필드 빈 공간 전체에 소환; 다음 위치 소환은 행동 상태를 물려받음,공격
 X02970,1,"아군 유니트 각각 AP는 / 유지비만큼 증가,",activated,,,all_allies,modify_stats,ap=+각 유닛의 유지비,n_turns:1,high,기간정리1210:R2/Q3,공격
-X02970,2,유지비 / 만큼 유소울 증가,activated,,,all_allies,other,각 유닛의 유소울을 유지비만큼 증가,n_turns:1,low,유닛별 유소울 증가를 실행 DB operation으로 표현할 허용값이 없음; 기간정리1210:R2/Q3,공격
+X02970,2,유지비 / 만큼 유소울 증가,activated,,,all_allies,modify_unit_soul,각 유닛의 유소울을 유지비만큼 증가,n_turns:1,medium,대상 유닛 자신의 유소울 증가,공격
 X02971,1,HP가 감소한다.,activated,,,all_enemies,modify_stats,hp=-(적군 장비능력 유닛 수),n_turns:1,medium,원문에 직접 HP 데미지 설명 없음,공격
 X02972,1,아군 유니트 AP 상승.,activated,,,all_allies,modify_stats,ap=+(적 필드 빈 공간 수),n_turns:1,medium,기간정리1210:R2/Q3,공격
 X02973,1,맨 뒷 / 자리로 보낸다.,activated,,,enemy_field_unit_1,move_card,to=적군 필드 맨 뒤,instant,high,맨 뒤로 이동,공격
@@ -8713,7 +8713,7 @@ X03017,3,상대 핸드 빈공간이 없으면 적 필드 맨 뒤 유닛 파괴.,
 X03018,1,레벨이 10이 / 된다,activated,아이템 미장착,,ally_field_unit_1,modify_level,level=1,n_turns:1,high,레벨을 10으로 설정; 기간정리1210:Q3 난쟁이축제 레벨1·그 턴만(사용자 확인; 카드원문 10),방어
 X03019,1,아군지형1을 파괴하고,activated,,,ally_backfield_terrain,destroy,count=1,instant,high,,공격
 X03019,2,적군지형1을 파괴한다,activated,,,enemy_backfield_terrain,destroy,count=1,instant,high,,공격
-X03020,1,아군 장착 아이템 소멸.,activated,,,all_allies,other,remove_equipped_items=all;mode=소멸,instant,low,소멸은 원문에 명시되나 아이템의 정확한 이동·삭제 처리 불명,방어
+X03020,1,아군 장착 아이템 소멸.,activated,,,all_allies,other,remove_equipped_items=all;mode=소멸,instant,medium,소멸=소각장 이동 (12-11 사용자 확정),방어
 X03020,2,아군 백필드 LP=1 / 지형을 고대의정글로 교체.,activated,아군 백필드 LP=1 지형,,ally_backfield_terrain,transform_card,card=고대의정글;count=소멸 아이템 수;filter=LP=1 지형,instant,high,기간정리1210:R1,방어
 X03021,1,전투 후 Soul Cost시 아군,on_soul_cost,전투 후 소울코스트,,all_allies,modify_upkeep,upkeep_payment=×2,instant,high,중복 효과 처리 안 됨,공격
 X03021,2,적군 전체유닛 유지비용을 / 2배로 지불하게 된다.,on_soul_cost,전투 후 소울코스트,,all_enemies,modify_upkeep,upkeep_payment=×2,instant,high,중복 효과 처리 안 됨,공격
