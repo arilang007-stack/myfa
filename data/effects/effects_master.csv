@@ -19513,7 +19513,7 @@ X07620,3,1차 강화 카드는 핸드에서 소각장으로 버릴 경우 사용
 X07620,4,해당 유닛에게 합심공격기술을 부여,on_status_start,status=합심,,self,grant_skill,skill=합심공격,instant,high,합심상태 설명,
 X07620,5,"AP 1 이상 공격시, 자신을 제외한 합심공격기술을 가진 아군 필드 유닛의 AP 합만큼 추가데미지를 준다.",on_attack,AP ≥ 1,,self,add_bonus_damage,damage=자신 제외 합심공격 보유 아군 필드 유닛 AP 합,this_attack,medium,합심공격 설명,
 X07620,6,해당 유닛에게 질투방어기술을 부여.,on_status_start,status=질투,,self,grant_skill,skill=질투방어,instant,high,질투상태 설명,
-X07620,7,"방어시 자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,질투방어 보유,,all_allies,other,받는 피해를 질투방어 보유 아군 필드 유닛 전체에 분배,instant,low,공유 피해의 정확한 산식·분배 규칙 미확정,
+X07620,7,"방어시 자신이 받는 데미지를, 질투방어기술을 보유한 아군 필드 유닛 전체 함께 받는다.",on_defend,질투방어 보유,,all_allies,other,직접 맞은 유닛=원래 데미지;나머지 질투방어 유닛=각각 (질투방어 보유 유닛 수) 데미지,instant,medium,"12-17 사용자 결정: 맞은 유닛은 원래 데미지, 나머지는 함께 3씩(3마리·6 예시). 3=보유 유닛 수로 해석",
 X07621,1,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다.,on_damaged,적군 레벨 ≤ 아군 레벨,,self,reduce_damage_taken,1,this_attack,high,재검수 수정,
 X07621,2,1차강화능력 : 핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성.,on_discard,핸드에서 소각장으로 버림,,own_player,generate_soul,무소울=+1,instant,high,1차 강화 유닛 공통 규칙,
 X07622,1,방어시 적군 유닛에게 자신이 공격을 받으면 자신의 HP가 깎인 수치만큼 AP 상승.,on_defend,적군 유닛에게 공격받음,,self,modify_stats,ap=+잃은 HP,this_attack,medium,방어 중 잃은 HP 수치만큼 AP 증가,
