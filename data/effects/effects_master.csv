@@ -8549,7 +8549,7 @@ X02916,1,아군야수유니트 AP= *0,activated,야수능력,,all_allies,set_sym
 X02916,2,HP= * 이 부여된다.,activated,야수능력,,all_allies,set_symbol,hp=★,n_turns:1,high,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,공격
 X02917,1,아군 백필드 빈공간수로 / 다음턴 대지 소울을 생성.,activated,다음 턴,,own_player,generate_soul,type=대지소울;count=아군 백필드 빈 공간 수;when=next_turn,instant,high,대지소울은 대지유소울 + 대지무소울,방어
 X02918,1,아군 지형수보다 높은 레벨 / 적군 유니트는 모두 파괴,activated,적군 레벨 > 아군 지형 수,,all_enemies,destroy,count=all_matching,instant,high,파괴는 카드 소각장 이동,방어
-X02919,1,서로교환한다.,activated,,,other,other,swap=아군 유닛 1↔적군 유닛 1,instant,low,서로교환의 슬롯 이동·행동 상태 처리 규칙이 원문에 없음,공격
+X02919,1,서로교환한다.,activated,,,other,other,swap=아군 유닛 1↔적군 유닛 1;같은 자리에 들어감;행동 상태 유지,instant,high,넘어온 유닛은 원래 행동 상태 그대로(행동 가능하면 바로 공격 가능). 자리=교환한 슬롯 (12-17 사용자 확정),공격
 X02920,1,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 장비능력 유닛 수 ≥ 1; 적 마법능력,,enemy_field_unit_1,destroy,count=1,instant,high,마법능력 유닛 1 대상,방어
 X02921,1,아군야수하나파괴 후,activated,야수능력,,ally_field_unit_1,destroy,count=1,instant,high,,방어
 X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,파괴한 야수의 AP/DP/HP만큼 증가; 파괴한 야수의 특수기술 부여,n_turns:1,medium,받는 것=야수의 공방체+특수기술 (12-17 사용자 확정; 지속은 원문에 없음),방어
