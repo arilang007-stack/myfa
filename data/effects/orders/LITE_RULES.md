@@ -77,3 +77,6 @@
 
 ## operation 추가 (12-17)
 change_ability(능력 종류 변경), change_deck_point, change_timing(마법 시점 변경), card_rule(조건·규칙 설명 문장), copy_ability, copy_effect, cosmetic(일러스트만), remove_card(소멸·소각·삭제), swap_ability(특수능력·상태 교환), swap_card(카드 맞교환)
+
+## target 추가 (12-17)
+both_sides(아군·적군 양쪽에 함께 적용·1:1 비교; 범위는 value에), affinity_partner(상성 효과를 받는 상대 카드)
