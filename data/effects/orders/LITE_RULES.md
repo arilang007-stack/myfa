@@ -74,3 +74,6 @@
 - 대상이 있는데 `other`로 도망감 / 쉼표가 든 칸을 따옴표로 감싸지 않음
 - `=N`을 modify로, 상대 디버프를 persistent로, C/AC/DC/HC를 other로 적음
 - 검사를 안 돌리고 "통과"라고 보고함
+
+## operation 추가 (12-17)
+change_ability(능력 종류 변경), change_deck_point, change_timing(마법 시점 변경), card_rule(조건·규칙 설명 문장), copy_ability, copy_effect, cosmetic(일러스트만), remove_card(소멸·소각·삭제), swap_ability(특수능력·상태 교환), swap_card(카드 맞교환)
