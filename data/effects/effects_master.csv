@@ -9489,7 +9489,7 @@ X03486,1,"적 필드 맨뒤 유닛1 / 일반공격,",on_attack,,,last_enemy_fiel
 X03486,2,*0/*0/▼1 변경,on_attack,,,last_enemy_field_unit,set_symbol,ap=★;dp=★;hp=▼1,n_turns:1,medium,AP/DP/HP 순서로 ★0/★0/▼1 기호·수치 변경. 복합 기호 조작,공방
 X03486,3,하여 덱 이동,on_attack,,,last_enemy_field_unit,move_card,from=적 필드 맨 뒤 유닛;to=소유자 덱,instant,high,,공방
 X03486,4,적 필드 / 유닛1 공체로 적 필드 유닛 / 전체 공체 변경,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,set_stats,ap=적 필드 유닛1의 AP;hp=적 필드 유닛1의 HP,n_turns:1,medium,재검수 수정,공방
-X03486,5,후 AP 고정.,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,other,AP 고정,n_turns:1,low,공체 변경 뒤 AP 고정 동작. 고정의 내부 구현·기호 표현은 원문만으로 특정할 수 없어 보류; 기간정리1210:R2/Q3,공방
+X03486,5,후 AP 고정.,on_defend,아군 백필드 생성 유소울이 모두 물소울,,all_enemies,modify_stats,AP에 * 기호 부여 (적 필드 유닛 전체),n_turns:1,high,"AP 고정=AP에 * 기호, 이번 턴만 (12-17 사용자 확정)",공방
 X03487,1,"적 / 1,2에게 HP데미지.",on_attack,,,enemy_field_unit_1,deal_damage,damage=ceil(아군 필드 유닛 전체 AP 합/2);order=HP,instant,high,재검수 수정,공방
 X03487,2,"적 / 1,2에게 HP데미지.",on_attack,,,enemy_field_unit_2,deal_damage,damage=ceil(아군 필드 유닛 전체 AP 합/2);order=HP,instant,high,재검수 추가,공방
 X03487,3,방어시 / 순속성 조건 충족하면 아군 / 필드유닛 수만큼 적 필드유 / 닛 전체 공방체 각각 감소.,on_defend,아군 백필드 생성 유소울이 모두 숲소울,,all_enemies,modify_stats,ap/dp/hp=-(아군 필드 유닛 수),n_turns:1,high,,공방
