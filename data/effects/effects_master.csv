@@ -11258,7 +11258,7 @@ X04530,2,"적필드 마법1 낙석으로 교체,",activated,앞 단계 아군 �
 X04530,3,골렘종족 유닛1에게,activated,앞 단계 교체 실패; 골렘종족,,ally_field_unit_1,equip_card,card=골렘의심장;target=아군 필드 골렘 종족 유닛1,while_equipped,high,재검수 수정,공방
 X04531,1,아군 핸드 엔젤종족 유닛 다음 위치 소환.,activated,아군 핸드 엔젤 유닛 레벨≤아군·적군 필드 유닛 킬 수 합,,next_ally_field_unit,move_card,from=조건을 만족하는 아군 핸드 엔젤 종족 유닛;to=아군 필드 다음 위치,instant,high,필드 양측 킬 수 합 이하 레벨의 핸드 엔젤 유닛 소환.,공격
 X04531,2,소환된 수만큼 소각장 맨 위 유닛 아군 핸드로 이동.,activated,앞 단계 소환 수; 유닛 카드,,ally_discard_pile,move_card,from=아군 소각장 맨 위 유닛;count=앞 단계 소환 수;to=아군 핸드,instant,high,재검수 수정,공격
-X04532,1,해당 마법레벨(유소울)증가 후 핸드 재생성.,activated,아군 또는 적군 핸드 카드 수/빈 공간 수 중 값이 4,,own_player,create_card,card=사신의춤;level=기존 레벨+해당 4인 수;increase_soul=유소울;to=아군 핸드 빈 공간,instant,low,핸드 카드 수·빈 공간 수 중 '4인 수'에 해당하는 수만큼 해당 마법 레벨을 유소울로 증가 후 핸드 재생성. 어떤 수치 조합인지 low 보류.,공방
+X04532,1,해당 마법레벨(유소울)증가 후 핸드 재생성.,activated,아군 또는 적군 핸드 카드 수/빈 공간 수 중 값이 4,,own_player,create_card,card=사신의춤;level=기존 레벨+(아군 핸드 수·적 핸드 수·아군 빈 칸 수·적 빈 칸 수 중 값이 4인 것의 개수);increase_soul=유소울;to=아군 핸드 빈 공간,instant,high,4인 수=네 숫자 중 4인 것의 개수 (12-17 사용자 확정),공방
 X04532,2,4인 수 없으면 해당 마법레벨x3만큼 적 필드유닛 1부터 방체 단계 데미지.,activated,앞 단계의 4인 수 조건 불충족,,enemy_field_unit_1,deal_damage,damage=이 마법 레벨×3;order=DP→HP;start=적군1,instant,high,4인 수 조건이 없으면 마법 레벨×3만큼 적군1부터 방체 단계 피해.,공방
 X04533,1,마주보는 적 필드 유닛의 공체를 절반만큼 감소시키고(올림),activated,,,all_enemies,modify_stats,ap=-ceil(마주보는 적군 AP/2);hp=-ceil(마주보는 적군 HP/2);filter=최고 레벨 아군 뱀파이어 유닛과 마주보는 적군,n_turns:1,high,최고 레벨 아군 뱀파이어 유닛과 마주보는 적군 유닛 AP·HP를 절반 올림만큼 감소.,공방
 X04533,2,감소한 수치만큼 자신 공체 증가.,activated,앞 단계에서 감소한 AP·HP 수치,,all_allies,modify_stats,ap=+각각 감소된 적 AP 수치;hp=+각각 감소된 적 HP 수치;target=해당 아군 뱀파이어 유닛,n_turns:1,high,마주보는 적의 감소된 AP·HP만큼 해당 아군 뱀파이어 유닛 공체 증가.,공방
