@@ -10326,8 +10326,8 @@ X03998,1,공/체가 된다.,activated,설정값=아군 필드 전체 빛소울 �
 X03999,1,"유닛 / 1,",activated,감소량=아군 핸드 빛속성 아이템 1 이름 글자 수,,enemy_field_unit_1,modify_stats,dp=-(아이템 이름수),n_turns:1,medium,적군 1·2·3 각각 적용,공격
 X03999,2,"2,",activated,감소량=아군 핸드 빛속성 아이템 1 이름 글자 수,,enemy_field_unit_2,modify_stats,dp=-(아이템 이름수),n_turns:1,medium,,공격
 X03999,3,3의 DP 감소.,activated,감소량=아군 핸드 빛속성 아이템 1 이름 글자 수,,enemy_field_unit_3,modify_stats,dp=-(아이템 이름수),n_turns:1,medium,,공격
-X04000,1,"삼각형 유닛은 HP-2,",activated,적군 유닛 기호=삼각형,,all_enemies,modify_stats,hp=-2,n_turns:1,high,,공방
-X04000,2,역삼각형 유닛은 AP-2,activated,적군 유닛 기호=역삼각형,,all_enemies,modify_stats,ap=-2,n_turns:1,high,,공방
+X04000,1,"삼각형 유닛은 HP-2,",activated,적군 필드 유닛 AP<HP,,all_enemies,modify_stats,hp=-2,n_turns:1,high,,공방
+X04000,2,역삼각형 유닛은 AP-2,activated,적군 필드 유닛 AP>HP,,all_enemies,modify_stats,ap=-2,n_turns:1,high,,공방
 X04000,3,공체 같은 유닛은 DP-2.,activated,적군 유닛 AP=HP,,all_enemies,modify_stats,dp=-2,n_turns:1,medium,공체 같은의 의미를 AP=HP로 해석,공방
 X04001,1,"적 두번째 유닛, 아군 빈공 / 간 수만큼 데미지.",activated,피해량=아군 필드 빈 공간 수,,enemy_field_unit_2,deal_damage,damage=아군 필드 빈 공간 수,instant,high,,공격
 X04001,2,해당 유 / 닛을 포함한 양 옆 유닛 모 / 두 중급중독상태 2턴 부여.,activated,대상=적군 유닛 2 및 양옆 유닛,,enemy_field_unit_2,apply_status,status=중급중독,n_turns:2,medium,해당 턴에는 상태 발동하지 않음;양옆 대상 범위는 필드 인접 슬롯,공격
