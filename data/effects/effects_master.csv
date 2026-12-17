@@ -8830,7 +8830,7 @@ X03081,1,아군1과 적군1중 AP가 / 낮은 쪽은 행동불능이 / 된다.,a
 X03082,1,적군 장비가 1장 이상이면,activated,적군 장비 유닛 ≥1,,last_ally_field_unit,create_card,card=스핑크스;count=1;to=맨 뒤;action=가능,instant,high,재검수 수정,방어
 X03083,1,적 필드 유닛1부터 차례대로 12 공방체 단계별 데미지를 준다,activated,,,all_enemies,deal_damage,"total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로",instant,high,합계 12를 앞 유닛부터 넣고 남으면 다음으로 (12-17 사용자 확정),공격
 X03084,1,적 3번 슬롯 카드 소멸.,activated,,,slot_card,destroy,slot=3;mode=소멸,instant,high,소멸은 해당 카드를 소각장으로 이동,공격
-X03084,2,실 / 패시 1레벨 증가해 핸드 빈 / 공간1에 재생성.,activated,앞 행의 소멸 실패,,enemy_player,create_card,card=적 3번 슬롯 카드;level=+1;to=적 핸드 빈 공간 1,instant,low,재검수 수정,공격
+X03084,2,실 / 패시 1레벨 증가해 핸드 빈 / 공간1에 재생성.,activated,앞 행의 소멸 실패,,enemy_player,create_card,card=적 3번 슬롯 카드;level=+1;to=적 핸드 빈 공간 1,instant,medium,소멸 실패 시 적 카드가 1레벨 올라 적 핸드 빈 공간에 재생성(원문대로),공격
 X03084,3,적 / 필드 유닛 전체 추락상태를 / 2턴간 부여.,activated,아군 필드에 루도비쿠스와 레스베르크 존재,,all_enemies,apply_status,status=추락,n_turns:2,high,추락 상태: 공방체 절반(내림) 감소,공격
 X03085,1,"필드1,2,3번에 위치한 아군 / 유니트는 필드번호가 각각 / DP가 된다.",activated,,,ally_field_unit_1,set_stats,dp=1,n_turns:1,high,재검수 수정,방어
 X03085,2,"필드1,2,3번에 위치한 아군 / 유니트는 필드번호가 각각 / DP가 된다.",activated,,,ally_field_unit_2,set_stats,dp=2,n_turns:1,high,재검수 추가,방어
@@ -10264,7 +10264,7 @@ X03964,1,(수치의 최대는 9),activated,아군 필드 불속성 유닛 전체
 X03965,1,"아군 핸드 유닛 1 파괴후,",activated,아군 핸드 유닛 1,,ally_hand_unit_one,destroy,,instant,high,,공방
 X03965,2,"파괴된 유닛 레벨의 1/3수 / 만큼 아군필드 다음 위치 / 에 ""데빌헤드"" 소환.(내림)",activated,소환 수=floor(파괴된 유닛 레벨/3),,next_ally_field_unit,create_card,card=데빌헤드;count=floor(파괴된 유닛 레벨/3);to=아군 필드 다음 위치,instant,high,재검수 수정,공방
 X03966,1,"""변이"" 상태를 2턴 부여하",activated,적군 필드 유닛 1 레벨>아군 필드 유닛 1 레벨,,enemy_field_unit_1,apply_status,status=변이,n_turns:2,high,,공격
-X03966,2,유소울을 NCS소울로 변 / 경하여,activated,앞 단계 변이 대상의 유소울,,enemy_field_unit_1,convert_soul,from=유소울;to=NCS소울,instant,low,재검수 수정,공격
+X03966,2,유소울을 NCS소울로 변 / 경하여,activated,앞 단계 변이 대상의 유소울,,enemy_field_unit_1,convert_soul,from=유소울;to=NCS소울,instant,medium,원문대로: 대상 유닛의 유소울을 NCS소울로,공격
 X03966,3,적덱 맨위로 이동.,activated,앞 단계 변이 대상,,enemy_field_unit_1,move_card,to=적군 덱 맨 위,instant,high,,공격
 X03967,1,"적군 / 필드 유닛 1,2의 AP/DP를 / 감소시킨다.",activated,감소량=적군 핸드 빈 공간 수,,enemy_field_unit_1,modify_stats,ap=-(적군 핸드 빈 공간 수);dp=-(적군 핸드 빈 공간 수),n_turns:1,medium,적군 유닛 1·2 각각 적용 여부 미확정,방어
 X03968,1,아군 핸드 유닛 / 1의 HP이상인 적 필드 유 / 닛1 HP데미지,activated,적군 유닛 1 HP≥아군 핸드 유닛 1 HP;피해량=아군 핸드 전체 숲소울 합,,enemy_field_unit_1,modify_stats,hp=-(아군 핸드 숲소울 합),n_turns:1,medium,HP 데미지 수치와 비교 조건을 분리 기록,공격
@@ -12405,7 +12405,7 @@ X05067,2,레벨이 같으면 DP 두배 증 / 가,activated,"아군 필드 유닛
 X05067,3,능력이 같으면 HP 두배 증가,activated,"아군 필드 유닛1,2 능력이 같음",,ally_field_unit_1,modify_stats,hp=×2,n_turns:1,medium,재검수 수정,공방
 X05067,4,세가지가 모두 동일 시 진분 / 카드 1레벨 증가하여 아군 핸드 / 빈공간 에 재생성,activated,"아군 필드 유닛1,2의 속성·레벨·능력이 모두 같음",,ally_hand_card_one,create_card,친분 카드 레벨+1; 아군 핸드 빈공간 재생성,instant,medium,복합 효과,공방
 X05068,1,아군 필드유닛 1을 적군 필드 맨 / 뒤로 행동불능 상태로 이동,activated,,,ally_field_unit_1,move_card,적군 필드 맨 뒤; 행동불능,instant,medium,복합 효과,공격
-X05068,2,잠 / 입상태와 수명상태를 3턴 간 부여,activated,,,enemy_field_unit_1,apply_status,status=잠입,n_turns:3,low,재검수 수정,공격
+X05068,2,잠 / 입상태와 수명상태를 3턴 간 부여,activated,,,last_enemy_field_unit,apply_status,status=잠입,n_turns:3,medium,상태는 적 필드 맨 뒤로 넘긴 그 유닛에게 부여(원문대로),공격
 X05068,3,수명상태,activated,,,enemy_field_unit_1,apply_status,status=수명,n_turns:3,high,재검수 추가,공격
 X05068,4,소울코스트 시 킬 수 1 증가,on_soul_cost,누명 상태 보유,,self,modify_stats,kill_count=+1,n_turns:3,medium,재검수 수정; 아이콘 아래 숫자 3=유지 3턴(사용자 확정 12-12),공격
 X05068,5,자신의 킬 수 만큼 자신 제외한 아군 필드 유닛 전체 공체 감소,passive,잠입 상태 보유,,all_allies,modify_stats,ap=-(상태 보유 유닛 킬 수);hp=-(상태 보유 유닛 킬 수);filter=자신 제외,n_turns:3,medium,재검수 수정; 아이콘 아래 숫자 3=유지 3턴(사용자 확정 12-12),공격
@@ -14604,10 +14604,10 @@ X05956,5,"핸 / 드 1번슬롯 카드를 1레벨 증가한 / NCS소울 ""카타�
 X05957,1,적 필드유닛 전체의 AP/HP를 각각 감소,activated,,,all_enemies,modify_stats,ap=-(아군 핸드 빈공간 수÷2 올림);hp=-(아군 핸드 빈공간 수÷2 올림),n_turns:1,medium,재검수 수정,방어
 X05957,2,[워터바인드] 히어로 포인트를 1 증가,activated,,,own_player,modify_hero_point,hero=워터바인드;count=+1,instant,high,재검수 수정,방어
 X05957,3,"드 1번슬롯 카드를 1레벨 증가한 / NCS소울 ""심해의결투""로 교체",activated,발동후 속성 조건 충족,,slot_card,transform_card,핸드 1번 슬롯 카드→NCS소울 심해의결투; 레벨+1,instant,medium,,방어
-X05958,1,수만큼 적 필드,activated,,,enemy_field_unit_1,deal_damage,damage=아군 핸드 카드 수;order=HP,instant,medium,재검수 수정,공격
-X05958,2,"수만큼 적 필드 야 / 수1, 장비유닛1에게 HP",activated,,,enemy_field_unit_2,deal_damage,damage=아군 핸드 카드 수;order=HP,instant,medium,재검수 수정,공격
-X05958,3,필드 야,activated,,,enemy_field_unit_3,deal_damage,damage=아군 핸드 빈공간 수;order=HP,instant,medium,재검수 수정,공격
-X05958,4,필드 야 / 수1,activated,,,other,deal_damage,damage=아군 핸드 빈공간 수;order=HP,instant,low,재검수 수정,공격
+X05958,1,수만큼 적 필드,activated,,,all_enemies,deal_damage,filter=야수능력 유닛 1;damage=아군 핸드 카드 수;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),공격
+X05958,2,"수만큼 적 필드 야 / 수1, 장비유닛1에게 HP",activated,,,all_enemies,deal_damage,filter=장비능력 유닛 1;damage=아군 핸드 카드 수;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),공격
+X05958,3,필드 야,activated,,,all_enemies,deal_damage,filter=마법능력 유닛 1;damage=아군 핸드 빈공간 수;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),공격
+X05958,4,필드 야 / 수1,activated,,,all_enemies,deal_damage,filter=만능능력 유닛 1;damage=아군 핸드 빈공간 수;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),공격
 X05958,5,[퀵폴리모프] 히어로포인트+1,activated,,,own_player,modify_hero_point,hero=퀵폴리모프;count=+1,instant,high,재검수 수정,공격
 X05958,6,"드 1번슬롯 카드를 1레벨 증가한 / NCS소울 ""원샷원킬""로 교체",activated,발동후 속성 조건 충족,,slot_card,transform_card,핸드 1번 슬롯 카드→NCS소울 원샷원킬; 레벨+1,instant,medium,,공격
 X05959,1,아군 필드 유닛1 장비변경,activated,아군 핸드 카드 수가 홀수이면,,ally_field_unit_1,equip_card,장비 변경,instant,medium,장비 선택 기준 원문 미상,공격
@@ -14674,7 +14674,7 @@ X05973,4,소속 유닛,activated,파괴된 적 필드 유닛 레벨≤4,,ally_fi
 X05974,1,의 적 필드,activated,적 필드 장비능력 유닛; 아군 필드 위치 소속 유닛 수만큼 선택,,enemy_field_unit_1,transform_card,호러이글,instant,medium,능력별 대상 선택,방어
 X05974,2,인 유닛 1과 만능 능력인 유닛1을 / 호러이글로,activated,적 필드 만능 능력 유닛; 아군 필드 위치 소속 유닛 수만큼 선택,,enemy_field_unit_2,transform_card,호러이글,instant,medium,,방어
 X05974,3,야수 능력인 유닛1에게 / 는 변이 상태를 2턴간,activated,적 필드 마법능력 유닛,,enemy_field_unit_3,apply_status,status=변이,n_turns:2,medium,재검수 수정,방어
-X05974,4,유닛 1과 야수 능력인 유닛1에게 / 는 변이 상태를 2턴간,activated,적 필드 야수 능력 유닛,,other,apply_status,status=변이,n_turns:2,low,재검수 수정,방어
+X05974,4,유닛 1과 야수 능력인 유닛1에게 / 는 변이 상태를 2턴간,activated,적 필드 야수 능력 유닛,,all_enemies,apply_status,status=변이;filter=야수능력 유닛 1,n_turns:2,medium,원문대로 대상·피해량 정리 (12-17),방어
 X05975,1,적 필드 유닛 전체에게 약점부여 상태를 3턴간 부여,activated,아군 핸드/필드 유닛이 모두 로그 소속; 아군 필드 유닛 1 이상; 약점부여 상태가 없는 유닛,,all_enemies,apply_status,status=약점부여,n_turns:3,high,재검수 수정,공방
 X05975,2,적 필드 유닛에게 이미 약점 부여 / 상태가 부여되어 있으면,activated,아군 핸드/필드 유닛이 모두 로그 소속; 대상에 약점부여 상태가 이미 있으면,,all_enemies,modify_stats,ap=-4;hp=-4,n_turns:3,high,재검수 수정; 아이콘 아래 숫자 3=유지 3턴(사용자 확정 12-12),공방
 X05976,1,적 필드 맨 뒤 유닛1의 AP/HP를 감소,activated,,,last_enemy_field_unit,modify_stats,ap=-(적 백필드 및 소각장 지형 중 이름이 용암폭포인 지형 수×2);hp=-(적 백필드 및 소각장 지형 중 이름이 용암폭포인 지형 수×2),n_turns:1,medium,재검수 수정,방어
@@ -15174,10 +15174,10 @@ X06125,3,"AP/HP를 3으로 나눔 / (내림), 속성이 다른 유닛 전체의 
 X06126,1,"슬롯에 위 / 치한 적필드 유닛을 속박상태 1턴 / 부여된 ""아쿠아스웜"" 교체",activated,아군 핸드 또는 필드에 지형 제외 듀얼카드 존재; 대상 슬롯=아군 핸드 빈공간 수,,enemy_field_unit_1,transform_card,아쿠아스웜; 속박 1턴,instant,medium,슬롯별 대상,공방
 X06126,2,"듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1",activated,발동후; 물소울 포함 듀얼유닛,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정,공방
 X06126,3,"아군 필드에 물소울이 / 포함된 듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1",activated,발동후; 물소울 포함 듀얼아이템,,equipped_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정,공방
-X06127,1,"적 필드 장비, 마법, 야수, 만능",activated,,,enemy_field_unit_1,deal_damage,damage=4;order=HP,instant,medium,재검수 수정,방어
-X06127,2,만능 / 능력인,activated,,,enemy_field_unit_2,deal_damage,damage=4;order=HP,instant,medium,재검수 수정,방어
-X06127,3,만능 / 능력인 유닛,activated,,,enemy_field_unit_3,deal_damage,damage=4;order=HP,instant,medium,재검수 수정,방어
-X06127,4,만능 / 능력인 유닛 각각,activated,,,other,deal_damage,damage=4;order=HP,instant,low,재검수 수정,방어
+X06127,1,"적 필드 장비, 마법, 야수, 만능",activated,,,all_enemies,deal_damage,filter=장비능력 유닛 1;damage=4;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),방어
+X06127,2,만능 / 능력인,activated,,,all_enemies,deal_damage,filter=마법능력 유닛 1;damage=4;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),방어
+X06127,3,만능 / 능력인 유닛,activated,,,all_enemies,deal_damage,filter=야수능력 유닛 1;damage=4;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),방어
+X06127,4,만능 / 능력인 유닛 각각,activated,,,all_enemies,deal_damage,filter=만능능력 유닛 1;damage=4;order=HP,instant,high,원문대로 대상·피해량 정리 (12-17),방어
 X06127,5,"듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1",activated,발동후; 숲소울 포함 듀얼유닛,,ally_field_unit_1,modify_stats,ap=+1;hp=+1,permanent,high,재검수 수정,방어
 X06127,6,"아군 필드에 숲소울이 / 포함된 듀얼유닛1, 듀얼아이템1의 / AP/HP를 영구히 1",activated,발동후; 숲소울 포함 듀얼아이템,,equipped_unit,modify_stats,ap=+1;hp=+1,permanent,medium,재검수 수정,방어
 X06128,1,홀짝이 / 같은 아군 필드 유닛 전체 AP/HP / 적 백필드 지형1의 이름수만큼,activated,아군 필드 유닛 이름 수 홀짝=적 백필드 지형1 이름 수 홀짝,,all_allies,modify_stats,ap=+(적 백필드 지형1 이름 수);hp=+(적 백필드 지형1 이름 수),n_turns:1,medium,재검수 수정,공방
