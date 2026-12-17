@@ -9749,7 +9749,7 @@ X03653,2,2 중 마법 능력을 / 제외한 유닛에 HP 데미지 / 를 준다.
 X03653,3,소각장 마법 소각,activated,,,ally_discard_pile,discard_card,count=아군 소각장 마법 전체;from=ally_discard_pile,instant,medium,피해 산출 후 아군 소각장 마법 소각으로 분리,방어
 X03654,1,전체 HP 증가,activated,증가량=적 필드 빈 공간 수,,all_allies,modify_stats,hp=+(적 필드 빈 공간 수),n_turns:1,high,,공방
 X03655,1,적 필드 마법 1을 파괴하고,activated,,,slot_card,destroy,side=적군;card_type=마법;slot=1,instant,high,,공격
-X03655,2,파괴된 마법의 레벨과 이 / 름 수 차이만큼 적 백필드 / 지형도 파괴한다. / ※ 발동시 적 백필드 지형 / 수 5 이하면 파괴되는 지형 / 수를 절반(올림)으로 변경.,activated,파괴한 적 마법 1의 레벨과 이름 글자 수 차이;적 백필드 지형 수 ≤ 5이면 파괴량=차이/2 올림,,enemy_backfield_terrain,destroy,count=파괴한 마법 레벨-이름 글자 수;if_terrain_count_le_5=ceil(count/2),instant,low,'차이'의 부호 처리와 지형 수 5 이하일 때 절반 적용 기준은 원문에 추가 설명이 없어 보류,공격
+X03655,2,파괴된 마법의 레벨과 이 / 름 수 차이만큼 적 백필드 / 지형도 파괴한다. / ※ 발동시 적 백필드 지형 / 수 5 이하면 파괴되는 지형 / 수를 절반(올림)으로 변경.,activated,파괴한 적 마법 1의 레벨과 이름 글자 수 차이;적 백필드 지형 수 ≤ 5이면 파괴량=차이/2 올림,,enemy_backfield_terrain,destroy,count=파괴한 마법 레벨-이름 글자 수;if_terrain_count_le_5=ceil(count/2),instant,medium,차이=큰 값-작은 값(해석). 적 백필드 지형이 5장 이하면 파괴 수를 절반(올림),공격
 X03656,1,머슈룸맨을 다음 위치에 / 소환한다.,activated,생성 HP와 무소울=아군·적군 필드 빈 공간 수의 합,,own_player,create_card,card=머슈룸맨;to=다음 위치;hp=아군+적군 필드 빈 공간 수;no_soul=아군+적군 필드 빈 공간 수,instant,medium,다음 위치 소환;공간수와 능력치의 관계는 원문에 기재된 대로 반영,공방
 X03657,1,1/2만큼 아군 다음턴 숲 / 소울 증가 (올림),activated,증가량=적 삼각형 유닛 레벨 합/2 올림,,own_player,generate_soul,type=숲소울;count=+ceil(적 삼각형 유닛 레벨 합/2);when=next_turn,instant,high,,공격
 X03658,1,아군 핸드 장비 능력 1 파 / 괴 후,activated,,,ally_hand_card_one,discard_card,count=1;card_type=장비;from=아군 핸드,instant,medium,핸드의 장비 능력 카드 1장 파괴,공격
