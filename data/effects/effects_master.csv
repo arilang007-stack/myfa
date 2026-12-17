@@ -16071,8 +16071,8 @@ X06406,2,"이동한 / 지형의 이름 수만큼 아군 필드 / 에카마엘 �
 X06406,3,"아군 필드 에카마엘 종족 유닛 1,2의 AP/HP를 증가시킨다",activated,현재 턴 수≥6; 에카마엘 종족 유닛,,ally_field_unit_2,modify_stats,ap=+이동한 지형 이름 글자 수;hp=+이동한 지형 이름 글자 수,n_turns:1,high,재검수 추가,방어
 X06407,1,"아군 필드 아이템 미장착인 에카 / 마엘 종족 유닛 1에게 ""전투식량""",activated,아이템 미장착 에카마엘 종족 유닛 1,,all_allies,equip_card,card=전투식량,while_equipped,high,재검수 수정,공방
 X06407,2,/ 아이템을 장착시킨 후 적 필드 맨 / 뒤 유닛 1을 소멸시킨다.,activated,,,last_enemy_field_unit,destroy,mode=소멸,instant,high,재검수 수정,공방
-X06408,1,아군 필드 에카마엘 종족 유닛 수 / +1만큼인 적 필드 유닛들의 DP를 / 0까지 영구히,activated,,,all_enemies,set_stats,dp=0;count=아군 필드 에카마엘 유닛 수+1;duration=permanent,permanent,medium,대상 유닛별 감소한 DP 수치로 HP를 나누는 후속 계산,공격
-X06408,2," 감소시키고, 각각 / 감소된 DP 수치만큼 대상인 적 / 필드 유닛의 HP를 나눈다.(올림)",activated,,,all_enemies,set_stats,hp=ceil(현재 HP/기존 DP);targets=앞선 DP 감소 대상,permanent,low,'감소된 DP 수치'가 기존 DP인지 실제 감소량인지 원문만으로 불명확,공격
+X06408,1,아군 필드 에카마엘 종족 유닛 수 / +1만큼인 적 필드 유닛들의 DP를 / 0까지 영구히,activated,,,all_enemies,set_stats,dp=0;count=아군 필드 에카마엘 유닛 수+1;duration=permanent,permanent,high,"대상 마릿수=에카마엘 수+1, DP 0까지 영구 감소, 깎인 DP로 HP를 나눔(올림) (12-17 사용자 확정)",공격
+X06408,2," 감소시키고, 각각 / 감소된 DP 수치만큼 대상인 적 / 필드 유닛의 HP를 나눈다.(올림)",activated,,,all_enemies,set_stats,hp=ceil(현재 HP/기존 DP);targets=앞선 DP 감소 대상,permanent,high,"대상 마릿수=에카마엘 수+1, DP 0까지 영구 감소, 깎인 DP로 HP를 나눔(올림) (12-17 사용자 확정)",공격
 X06409,1,적 필드 유닛 중 아군 필드 에카 / 마엘 유닛 수 절반(올림)만큼의 / 수치 이하의 레벨을 가진 유닛 / 전체를,activated,,,all_enemies,apply_status,status=행동불능;condition=유닛 레벨≤ceil(아군 필드 에카마엘 유닛 수/2),n_turns:1,high,,방어
 X06409,2, 행동불능시키고 행동불 / 능된 적 유닛 수 이하 레벨인 아 / 군 소각장 에카마엘 종족 유닛1 / 을 아군 핸드 빈공간에 이동.,activated,행동불능된 적 유닛 수=N,,ally_discard_pile,move_card,card=아군 소각장 에카마엘 유닛1;condition=레벨≤N;to=아군 핸드 빈공간,instant,medium,소각장 내 카드 선택 기준 미상,방어
 X06410,1,"아군 핸드 카드 1,2를 ""오닉스""를 / 장착한 ""하운트로드""로 교체한 후 / 아군",activated,"아군 핸드 카드 1,2번째",,ally_hand_all,transform_card,card=하운트로드;equip=오닉스,instant,high,재검수 수정,공방
