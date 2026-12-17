@@ -26841,7 +26841,7 @@ X09363,6,상대가 자신의 레벨보다 높은 유닛이면,on_destroy,상대 
 X09363,7,아군 백필드 지형 1을 파괴한 후 함께 파괴한다,on_destroy,상대 레벨>자신 레벨,,enemy_field_unit_1,destroy,target=상대 유닛,instant,medium,재검수 수정,
 X09363,8,"필드 소환시 ""더블드로우"" 상태가 1턴간 부여된 후 해제됩니다",on_summon,,,self,apply_status,status=더블드로우;turns=1,n_turns:1,medium,재검수 수정,
 X09363,9,"아군 덱 맨 위의 카드 1,2를 아군 핸드 빈공간으로 이동시킨다",on_status_end,더블드로우 상태 해제시,,ally_hand_card_one,move_card,"card=아군 덱 맨 위 카드 1,2;to=아군 핸드 빈공간",instant,medium,재검수 수정,
-X09364,1,아군 남은 무소울 수로 슬롯 유닛에게 HP데미지,turn_start,,,slot_unit,deal_damage,damage=아군 남은 무소울 수;order=HP,instant,low,발동 시점이 원문에 없어 추정,공방
+X09364,1,아군 남은 무소울 수로 슬롯 유닛에게 HP데미지,on_enchant,,,slot_unit,deal_damage,damage=아군 남은 무소울 수;order=HP,instant,high,카드 그림 판독: 공방턴(enchant_meta),공방
 X09365,1,슬롯 유닛을 행동불능 시키고,on_enchant,,,slot_unit,apply_status,status=행동불능,while_on_field,medium,,공방
 X09365,2,슬롯 유닛의 유지비를 인첸트 유지턴 수만큼 영구히 증가시킨다,on_enchant,,,slot_unit,modify_upkeep,amount=+(인첸트 유지턴 수),permanent,medium,,공방
 X09366,1,+4 / 0 / +2,passive,,,equipped_unit,modify_stats,ap=+4;hp=+2,while_equipped,high,,
