@@ -26480,7 +26480,7 @@ X09273,4,자신의 기술을 솔생성으로 영구히 변경한다,on_kill,"적
 X09273,5,자신 파괴시 아군 백필드에 존재하는 소원의달 지형1을 소원의보름달1로 변경한다,on_destroy,아군 백필드에 소원의달 지형 존재,,ally_backfield_terrain,transform_card,card=소원의보름달;count=1;filter=아군 백필드 소원의달 1개 교체,instant,medium,재검수 수정,
 X09274,1,소환시 탐식의시간 상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=탐식의시간;turns=3,n_turns:3,high,재검수 수정,
 X09274,2,소울 코스트시 장착 아이템을 삭제하고,on_soul_cost,탐식의시간 상태 보유,,equipped_unit,destroy,장착 아이템 삭제,instant,high,재검수 수정,
-X09274,3,장착 아이템의 이름수 절반(내림)만큼 자신의 공체를 증가시킨다,on_soul_cost,탐식의시간 상태 보유,,self,modify_stats,ap=+(장착 아이템 이름 수÷2 내림);hp=+(장착 아이템 이름 수÷2 내림),permanent,medium,재검수 수정,
+X09274,3,장착 아이템의 이름수 절반(내림)만큼 자신의 공체를 증가시킨다,on_soul_cost,탐식의시간 상태 보유,,self,modify_stats,ap=+(장착 아이템 이름 수÷2 내림);hp=+(장착 아이템 이름 수÷2 내림),permanent,high,탐식의시간: 아이템 삭제로 얻은 공체는 계속 남음 (12-17 사용자 확정),
 X09274,4,공격시 아군 소각장 아이템을 전부 삭제하고,on_attack,,,ally_discard_pile,destroy,filter=아이템 카드 전부,instant,high,재검수 수정,
 X09274,5,삭제 수만큼 공체가 영구 증가된 아페티투스,on_attack,장착 아이템 없음,,equipped_unit,equip_card,item=아페티투스;ap=+1+(삭제 아이템 수);dp=+1;hp=+1+(삭제 아이템 수),instant,medium,재검수 수정,
 X09275,1,소환시 탐식의시간 상태가 3턴간 부여되어 소환됩니다,on_summon,,,self,apply_status,status=탐식의시간;turns=3,n_turns:3,high,재검수 수정,
