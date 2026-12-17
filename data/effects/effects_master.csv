@@ -8767,7 +8767,7 @@ X03044,2,"코인수치를 / 아군 2,3 에게 부여한다.",activated,,,ally_fi
 X03044,3,"아군1의 기술과 코인수치를 / 아군 2,",activated,,,ally_field_unit_2,modify_coin,coin_value=아군 유닛 1의 코인 수치,n_turns:1,medium,코인 수치를 동일하게 설정; 기간정리1210:R2/Q3,공격
 X03044,4,3 에게 부여한다.,activated,,,ally_field_unit_3,modify_coin,coin_value=아군 유닛 1의 코인 수치,n_turns:1,medium,코인 수치를 동일하게 설정; 기간정리1210:R2/Q3,공격
 X03045,1,아군2 / 에게 생성된다.,activated,아군 유닛 2 아이템 미장착,,ally_field_unit_2,equip_card,card=아군 유닛 1의 장착 아이템 복사본,while_equipped,medium,,공방
-X03046,1,아군 1의 레벨이 적 전체 / 레벨이 된다.,activated,,,all_enemies,other,level=아군 유닛1의 레벨,n_turns:1,medium,적 유닛 모두가 아군 1의 레벨이 됨 (12-17 사용자 확정),공방
+X03046,1,아군 1의 레벨이 적 전체 / 레벨이 된다.,activated,,,all_enemies,modify_level,level=아군 유닛1의 레벨,n_turns:1,medium,적 유닛 모두가 아군 1의 레벨이 됨 (12-17 사용자 확정),공방
 X03046,2,적군은 자신 / 의 속성 소울로만 채워진다,activated,,,enemy_player,other,enemy_soul_pool=자신의 속성 소울만,n_turns:1,low,소울창의 속성 소울 제한인지 다른 상태인지 세부 규칙 미확정; 기간정리1210:R2/Q3,공방
 X03047,1,아군과,activated,유닛 레벨=준비턴 잔여 암흑소울 수,,all_allies,destroy,count=all_matching;mode=소멸,instant,high,능력 규칙 설명: 소멸은 해당 카드를 소각장으로 이동,방어
 X03047,2,적군의 / 모든 유닛 소멸,activated,유닛 레벨=준비턴 잔여 암흑소울 수,,all_enemies,destroy,count=all_matching;mode=소멸,instant,high,,방어
