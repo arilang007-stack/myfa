@@ -19822,7 +19822,7 @@ X07729,3,짝수이면 코인확률 +20%,passive,아군 백필드 지형 수 짝�
 X07730,1,"AP1이상으로 공격시, 상대 유닛의 무소울 수만큼 AP를 더해서 공격",on_attack,AP ≥ 1,,self,set_attack_power,attack_power=자신 AP+상대 유닛 무소울 수,this_attack,medium,재검수 수정,
 X07730,2,아군 백필드 지형이 홀수면 포춘 오오라 보유 유닛을 제외한 아군 필드 유닛 전체 -코인을 제외한 코인 1증가,passive,아군 백필드 지형 수 홀수; 포춘오오라 보유 유닛 제외,,all_allies,modify_coin,coin=+1;filter=-코인 제외,while_on_field,medium,재검수 수정,
 X07730,3,짝수이면 코인확률 +20%,passive,아군 백필드 지형 수 짝수; 포춘오오라 보유 유닛 제외,,all_allies,modify_coin,coin_rate=+20%,while_on_field,high,원문 대조 12-17,
-X07731,1,"AP 1이상 공격시, 정령중 하나를 아이템으로 장착한다",on_attack,AP ≥ 1,,self,equip_card,item=용기의정령|지혜의정령|사랑의정령;selection=unknown,instant,low,세 정령 중 선택 규칙(무작위/선택)이 원문에 없어 미확정. 정령별 수치·기술은 카드 속성 설명으로 별도 동작으로 분리하지 않음.,
+X07731,1,"AP 1이상 공격시, 정령중 하나를 아이템으로 장착한다",on_attack,AP ≥ 1,,self,equip_card,item=용기의정령|지혜의정령|사랑의정령;selection=random,instant,medium,추정(12-17): 세 정령 중 무작위 하나. 사용자도 기억 안 남,
 X07732,1,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=새크리파이스,persistent,medium,재검수 수정,
 X07732,2,"새크리파이스, 유니온 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=유니온,persistent,medium,재검수 추가,
 X07732,3,매턴 소울코스트시 새로 적용됩니다,on_soul_cost,매턴 소울코스트 시; 해당 상태 보유,,self,apply_status,status=새크리파이스,persistent,medium,원문 대조 완료 (12-17),
