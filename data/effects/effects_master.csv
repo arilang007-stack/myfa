@@ -10758,8 +10758,8 @@ X04248,1,이름수가 같은 카드수만큼 아군 필드 유닛전체 공방�
 X04249,1,"아군 필드 유닛의 AP가 최대 0까지 3씩 감소하고,",activated,,,all_allies,modify_stats,ap=-3;minimum_ap=0;repeat_until=0,n_turns:1,high,아군 필드 유닛 전체 AP를 0이 될 때까지 3씩 감소.,공격
 X04249,2,감소된 수치의 합만큼 적필드 최고레벨 유닛 1에게방체 단계별 데미지.,activated,,,enemy_field_unit_highest_level,deal_damage,damage=앞 단계에서 실제 감소한 아군 AP 수치 합;target=적군 필드 최고 레벨 유닛1;order=DP→HP,instant,high,재검수 수정,공격
 X04250,1,적군 핸드 빈 공간 수로아군 다음턴 물소울 생성한다.,activated,,,own_player,generate_soul,type=물 유소울;count=적군 핸드 빈 공간 수;when=next_turn,instant,high,적군 핸드 빈 공간 수만큼 아군 다음 턴 물 유소울 생성.,공격
-X04251,1,"삼각형 유닛이면 HP+3, AP-3.",activated,적군 필드 유닛이 삼각형 유닛,,all_enemies,modify_stats,hp=+3;ap=-3;filter=삼각형 유닛,n_turns:1,low,삼각형/역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.,방어
-X04251,2,"역삼각형 유닛이면 HP-3, AP+3",activated,적군 필드 유닛이 역삼각형 유닛,,all_enemies,modify_stats,hp=-3;ap=+3;filter=역삼각형 유닛,n_turns:1,low,역삼각형 유닛 판정 기준이 원문에 정의되지 않아 해당 분류를 원문 그대로 보류 표시.,방어
+X04251,1,"삼각형 유닛이면 HP+3, AP-3.",activated,적군 필드 유닛 AP<HP,,all_enemies,modify_stats,hp=+3;ap=-3,n_turns:1,high,삼각형 유닛=AP<HP (12-17 사용자 확정),방어
+X04251,2,"역삼각형 유닛이면 HP-3, AP+3",activated,적군 필드 유닛 AP>HP,,all_enemies,modify_stats,hp=-3;ap=+3,n_turns:1,high,역삼각형 유닛=AP>HP (12-17 사용자 확정),방어
 X04251,3,"공체 같으면 AP-3, HP-3",activated,적군 필드 유닛 AP=HP,,all_enemies,modify_stats,ap=-3;hp=-3,n_turns:1,high,적군 필드 유닛의 AP와 HP가 같으면 AP와 HP 각각 3 감소.,방어
 X04252,1,적 소각장 일의 자리만큼적 소각장 카드 소각하고,activated,,,enemy_discard_pile,discard_card,count=적군 소각장 카드 수의 일의 자리 숫자;selection=소각장 맨 위부터,instant,high,적군 소각장 카드 수의 일의 자리 수만큼 맨 위부터 소각.,공격
 X04252,2,소각한 수로 적 1부터 공방체 단계별 데미지.,activated,앞 단계에서 소각한 카드 수,,all_enemies,deal_damage,damage=앞 단계에서 소각한 카드 수;order=AP→DP→HP;start=적군1,instant,high,재검수 수정,공격
