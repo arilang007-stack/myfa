@@ -8552,7 +8552,7 @@ X02918,1,아군 지형수보다 높은 레벨 / 적군 유니트는 모두 파�
 X02919,1,서로교환한다.,activated,,,other,other,swap=아군 유닛 1↔적군 유닛 1,instant,low,서로교환의 슬롯 이동·행동 상태 처리 규칙이 원문에 없음,공격
 X02920,1,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 장비능력 유닛 수 ≥ 1; 적 마법능력,,enemy_field_unit_1,destroy,count=1,instant,high,마법능력 유닛 1 대상,방어
 X02921,1,아군야수하나파괴 후,activated,야수능력,,ally_field_unit_1,destroy,count=1,instant,high,,방어
-X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,공방체 증가 및 특수기술 부여,n_turns:1,low,증가 수치와 부여할 특수기술이 원문에 특정되지 않음; 규칙 설명의 '부여: 대상과 동일하게 변경'이 무엇을 가리키는지 추가 확인 필요; 기간정리1210:R2/Q3,방어
+X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,파괴한 야수의 AP/DP/HP만큼 증가; 파괴한 야수의 특수기술 부여,n_turns:1,medium,받는 것=야수의 공방체+특수기술 (12-17 사용자 확정; 지속은 원문에 없음),방어
 X02922,1,소각장에 있는 유니트수가 / 다음턴 무소울로 생성된다.,turn_start,다음 턴; 소각장 유닛 수,,own_player,generate_soul,type=무소울;count=소각장 유닛 수;when=next_turn,instant,high,,방어
 X02922,2,소각장 유니트는 사라진다.,turn_start,다음 턴 소울 생성 처리 시,,ally_discard_pile,discard_card,count=all;from=아군 소각장;type=유닛,instant,low,소각장 유닛 카드 제거. 마스터 8장 추가 허용값 discard_card 사용,방어
 X02923,1,아이템을 착용한 적군의 / 유니트는 자신의 AP만큼 / HP에 데미지를 입는다.,activated,아이템 착용,,all_enemies,deal_damage,hp=대상 자신의 AP,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소,공격
