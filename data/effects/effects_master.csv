@@ -11095,8 +11095,8 @@ X04434,2,"소각 유닛의 특수능력을 부여,",activated,앞 단계 소각 
 X04434,3,공방체 수치는 더한다.,activated,앞 단계 소각 유닛; 스켈톤종족 유닛,,ally_field_unit_1,modify_stats,ap/dp/hp=+소각 유닛의 AP/DP/HP,n_turns:1,high,재검수 수정,공방
 X04435,1,아군 필드 유닛 1의 킬수 이하 레벨인 적 핸드 유닛을 모두 소각한다.,activated,적군 핸드 유닛 레벨≤아군 필드 유닛1 킬 수; 유닛 카드,,enemy_hand_all,discard_card,target=조건을 만족하는 적군 핸드 유닛 전체,instant,high,재검수 수정,공방
 X04435,2,해당 유닛 킬수는 00이 된다.,activated,,,ally_field_unit_1,reset_kill_count,kill_count=0,instant,high,재검수 수정,공방
-X04436,1,"아군핸드카드1을 1소울 감소 후 아군핸드 빈공간 1에 생성,",activated,아군 핸드 카드1 존재;빈 공간 존재,,ally_hand_card_one,other,soul_cost=-1;source=아군 핸드 카드1;destination=아군 핸드 빈 공간1,instant,low,아군 핸드 카드1의 소울 비용을 1 감소시킨 뒤 빈 공간에 생성. 레벨과 소울 비용의 연동 규칙은 원문만으로 확정 불가.,공방
-X04436,2,적핸드카드1은 1소울(무소울) 증가 후 적 핸드빈공간1에 생성.,activated,적군 핸드 카드1 존재;빈 공간 존재,,enemy_hand_card_one,other,soul_cost=+1;added_soul=무소울;source=적군 핸드 카드1;destination=적군 핸드 빈 공간1,instant,low,적군 핸드 카드1의 소울 비용을 무소울 1 증가시킨 뒤 빈 공간에 생성. 레벨과 소울 비용의 연동 규칙은 원문만으로 확정 불가.,공방
+X04436,1,"아군핸드카드1을 1소울 감소 후 아군핸드 빈공간 1에 생성,",activated,아군 핸드 카드1 존재;빈 공간 존재,,ally_hand_card_one,modify_level,"level=max(1,기존 레벨-1);source=아군 핸드 카드1;destination=아군 핸드 빈 공간1",instant,medium,소울 증감=레벨 증감 (계시 답에 비춘 추정),공방
+X04436,2,적핸드카드1은 1소울(무소울) 증가 후 적 핸드빈공간1에 생성.,activated,적군 핸드 카드1 존재;빈 공간 존재,,enemy_hand_card_one,modify_level,level=+1;added_soul=무소울;source=적군 핸드 카드1;destination=적군 핸드 빈 공간1,instant,medium,소울 증감=레벨 증감 (계시 답에 비춘 추정),공방
 X04436,3,지형은 효과없음.,activated,대상 카드가 지형 카드,,self,none,,instant,high,지형 카드는 앞선 카드 이동·소울 변경 효과 대상에서 제외.,공방
 X04436,4,발동후 플레임샤워 카드 레벨영구증가.,activated,,,self,modify_level,level=6;permanent=true;destination=소각장,permanent,high,발동 후 플레임샤워는 6레벨로 영구 변경되어 소각장으로 이동. 보충 설명 근거.,공방
 X04437,1,자신의 AP와 DP를 곱한 값이 자신의 AP가 된다.,activated,,,other,set_stats,ap=기존 AP×기존 DP;target=아군·적군 필드 유닛 전체,n_turns:1,high,아군·적군 필드 유닛 전체 AP를 기존 AP×DP로 설정. 양 진영을 함께 가리키는 target 허용값이 없어 other.,공방
