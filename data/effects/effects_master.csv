@@ -75,7 +75,7 @@ X00065,1,공격시 상대에게 데미지를 주지 못한 경우 상대 AP=0,on
 X00066,1,+1 / 0 / +1,passive,,,equipped_unit,modify_stats,ap=+1;hp=+1,while_equipped,high,,
 X00067,1,동일한 능력의 유닛수만큼 HP증가,on_attack,동일한 능력의 유닛 수(자신 제외),,self,modify_stats,"hp=+(동일 능력 아군 유닛 수, 자신 제외)",this_attack,medium,재검수 수정,
 X00068,1,상대의 DP기호가 반대로 변환된다,on_attack,,,opponent,flip_symbol,DP 기호 반전,n_turns:1,medium,,
-X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1,permanent,medium,재검수 수정,
+X00069,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이1 영구 증가",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1,permanent,medium,재검수 수정,
 X00069,2,"소환 시, 포비든소울 상태가 무한턴 부여되어 소환됩니다",on_summon,,,self,apply_status,status=포비든소울,persistent,medium,재검수 수정,
 X00069,3,아군 생성 유소울이 상태 부여된 유닛과 동일 속성 유소울만 생성하지 않을 경우,on_status_start,아군 생성 유소울이 동일 속성 유소울만 생성하지 않음,,self,remove_ability,능력 제거,instant,medium,,
 X00070,1,상대가 상태보유 유닛이면 받는 피해 2점 감소,on_defend,상대가 상태보유 유닛,,self,reduce_damage_taken,2,instant,medium,,
@@ -175,7 +175,7 @@ X00113,1,"적 1파괴시, 아군 필드 유닛 전체 보유 무소울 1이 자�
 X00113,2,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=무소울;count=+1;when=next_turn,while_on_field,medium,재검수 수정,
 X00113,3,2차 강화 카드가 필드에 있으면 다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,type=자속성 유소울;count=+1;when=next_turn,while_on_field,medium,재검수 추가,
 X00114,1,"적 1파괴시, 아군 필드 유닛 전체 레벨1 영구 증가.",on_kill,,,all_allies,modify_level,level=+1,permanent,high,,
-X00114,2,(속성 유소울 증가),on_kill,,,all_allies,other,living_soul=+1,instant,medium,재검수 추가,
+X00114,2,(속성 유소울 증가),on_kill,,,all_allies,modify_unit_soul,living_soul=+1,instant,medium,재검수 추가,
 X00114,3,다음턴 부터 일반지형과 같이 무소울1 유소울1을 생성합니다.,turn_start,2차 강화 카드가 필드에 있음,,own_player,generate_soul,무소울 1+유소울 1,while_on_field,high,재검수 수정,
 X00115,1,"AP1 이상 공격 시, 상대 유닛의 상태 보유 수에 따라 효과 발동",on_attack,AP≥1,,enemy_field_unit_1,none,상태 보유 수에 따라 분기,instant,medium,분기 조건,
 X00115,2,상태 1개 : 해당 유닛 일반공격 부여 후 적 필드 맨 뒤로 행동불능으로 이동,on_attack,AP≥1; 상태 1개,,enemy_field_unit_1,grant_skill,skill=일반공격,n_turns:1,medium,재검수 수정,
@@ -288,7 +288,7 @@ X00152,4,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,
 X00152,5,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다",on_destroy,다음 행동가능 유닛2,,next_enemy_field_unit,modify_stats,ap=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,재검수 추가,
 X00152,6,소환시 소울링 상태가 무한턴 부여되서 소환됩니다,on_summon,,,self,apply_status,status=소울링,persistent,medium,재검수 수정,
 X00152,7,덱 일의자리 수가 홀수면 자신의 유지비를 1,on_soul_cost,덱 일의자리 홀수; 레벨<5,,self,modify_upkeep,유지비+1,permanent,medium,,
-X00152,8,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,other,type=유소울;count=+1,permanent,medium,재검수 수정,
+X00152,8,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,modify_unit_soul,type=유소울;count=+1,permanent,medium,재검수 수정,
 X00152,9,자신의 유지비 1을 유소울로 변경,on_soul_cost,레벨>=5; 덱 일의자리 홀수,,self,convert_soul,from=유지비;to=유소울;count=1,permanent,medium,재검수 수정,
 X00152,10,자신의 유소울 1을 유지비로 변경,on_soul_cost,레벨>=5; 덱 일의자리 짝수,,self,convert_soul,from=유소울;to=유지비;count=1,permanent,medium,재검수 수정,
 X00153,1,상대 유닛이 C랭크 이상이면 적 유닛은 =0 / =0 / =1,on_attack,AP 1 이상; 상대 랭크>=C,,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1,n_turns:1,medium,재검수 수정,
@@ -370,7 +370,7 @@ X00169,4,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,
 X00169,5,"자신의 유지비 수만큼 적 필드 다음 행동가능 유닛 1,2의 AP/HP를 감소시킨다",on_destroy,다음 행동가능 유닛2,,next_enemy_field_unit,modify_stats,ap=-(자신 유지비);hp=-(자신 유지비),n_turns:1,medium,재검수 추가,
 X00169,6,소환시 소울링 상태가 무한턴 부여되서 소환됩니다,on_summon,,,self,apply_status,status=소울링,persistent,medium,재검수 수정,
 X00169,7,덱 일의자리 수가 홀수면 자신의 유지비를 1,on_soul_cost,덱 일의자리 홀수; 레벨<5,,self,modify_upkeep,유지비+1,permanent,medium,,
-X00169,8,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,other,type=유소울;count=+1,permanent,medium,재검수 수정,
+X00169,8,짝수면 자신의 유소울을 1 영구히 증가시킨다,on_soul_cost,덱 일의자리 짝수; 레벨<5,,self,modify_unit_soul,type=유소울;count=+1,permanent,medium,재검수 수정,
 X00169,9,자신의 유지비 1을 유소울로 변경,on_soul_cost,레벨>=5; 덱 일의자리 홀수,,self,convert_soul,from=유지비;to=유소울;count=1,permanent,medium,재검수 수정,
 X00169,10,자신의 유소울 1을 유지비로 변경,on_soul_cost,레벨>=5; 덱 일의자리 짝수,,self,convert_soul,from=유소울;to=유지비;count=1,permanent,medium,재검수 수정,
 X00169,11,자신의 유지비 1을 영구히 제거,activated,유지비>1,섀도우:카드속성소울2,self,modify_upkeep,유지비-1,permanent,medium,,
@@ -381,7 +381,7 @@ X00170,3,"방어시, 자신과 상대 유닛의 특수기술을 영구히 일반
 X00171,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,상대 레벨<=자신 레벨,,self,modify_stats,ap=+1,this_attack,medium,재검수 수정,
 X00171,2,상대의 레벨 수치가 자신의 레벨 수치 이하이고 상대의 덱포인트가 12 이상이면,on_defend,상대 레벨<=자신 레벨; 덱포인트>=12,,enemy_field_unit_1,replace_skill,skill=일반공격;filter=상대 특수기술 대체,n_turns:1,medium,재검수 수정,
 X00171,3,방어시 데미지를 1 감소시킨다,on_defend,상대 레벨<=자신 레벨; 덱포인트>=12,,self,reduce_damage_taken,1,this_attack,medium,,
-X00172,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1,permanent,medium,재검수 수정,
+X00172,1,"자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1,permanent,medium,재검수 수정,
 X00172,2,필드 소환시 고갈상태가 3턴간 부여됩니다,on_summon,,,self,apply_status,status=고갈,n_turns:3,medium,재검수 수정,
 X00172,3,상태 해제시 아이템 미착용 유닛일 경우 파괴,on_status_end,아이템 미착용,,self,destroy,자신 파괴,instant,medium,,
 X00173,1,상대 이름 수 절반(내림)만큼 추가데미지를 준다,on_attack,AP 1 이상,,self,add_bonus_damage,damage=+(상대 이름 수÷2 내림);filter=피해량 가산,this_attack,medium,재검수 수정,
@@ -953,7 +953,7 @@ X00413,2,"AP 2이상으로 공격시, 자신의 AP 절반만큼 감소(내림), 
 X00414,1,AP 1이상 공격시 자신 AP가 상대 AP보다 낮으면 AP+2 추가공격데미지.,on_attack,AP 1 이상; 자신 AP가 상대 AP보다 낮음,,self,add_bonus_damage,damage=+2;filter=피해량 가산,this_attack,medium,AP 비교 조건,
 X00415,1,"적 1파괴시, 적 필드 행동가능 다음 유닛 1 남은 데미지로 DP 감소.(-수치까지)",on_kill,적 1 파괴,,next_enemy_field_unit,modify_stats,DP 감소=남은 데미지(음수 가능),n_turns:1,medium,남은 피해 및 음수 DP,
 X00416,1,"자신 파괴시, 듀얼 지형이 아닌 아군 핸드 숲지형은 필요 LP와 생성 무소울이 1씩 증가(LP=0지형 제외)",on_destroy,듀얼 지형 제외; LP=0 지형 제외,,ally_hand_card_one,modify_lp,lp=+1;filter=필요 LP; 듀얼 지형·LP=0 지형 제외,instant,medium,재검수 수정,
-X00416,2,"자신 파괴시, 듀얼 지형이 아닌 아군 핸드 숲지형은 필요 LP와 생성 무소울이 1씩 증가(LP=0지형 제외)",on_destroy,듀얼 지형 제외; LP=0 지형 제외,,ally_hand_card_one,other,soul_production=+1;filter=듀얼 지형·LP=0 지형 제외,instant,medium,재검수 추가,
+X00416,2,"자신 파괴시, 듀얼 지형이 아닌 아군 핸드 숲지형은 필요 LP와 생성 무소울이 1씩 증가(LP=0지형 제외)",on_destroy,듀얼 지형 제외; LP=0 지형 제외,,ally_hand_card_one,modify_soul_production,soul_production=+1;filter=듀얼 지형·LP=0 지형 제외,instant,medium,재검수 추가,
 X00417,1,"자신 파괴시, 아군 핸드수와 적군 핸드수가 일치하면 적 핸드카드 1 파괴.",on_destroy,아군 핸드 수=적군 핸드 수,,enemy_hand_card_one,destroy,적 핸드 카드 1,instant,medium,핸드 수 비교 조건,
 X00418,1,"자신 파괴시, 자신을 파괴한 유닛을 제외한 적 필드 유닛 전체에게 듀얼이 아닌 아군 핸드 대지 지형 수만큼 물리데미지를 준다.",on_destroy,자신을 파괴한 유닛 제외; 듀얼 아닌 아군 핸드 대지 지형 수,,all_enemies,deal_damage,damage=듀얼이 아닌 아군 핸드 대지 지형 수;type=physical,instant,medium,재검수 수정,
 X00419,1,"자신 파괴시, 자신과 이름수 동일한 적 필드 유닛 1 적핸드 빈공간 1로 이동(전투유닛 제외)",on_destroy,자신과 이름 수 동일; 전투 유닛 제외,,enemy_hand_card_one,move_card,적 필드 유닛 1을 적 핸드 빈 공간으로 이동,instant,medium,이름 수 비교·이동 대상,
@@ -1472,7 +1472,7 @@ X00693,1,아군 적군 마주보는 핸드 카드는 서로 무소울을 교체,
 X00694,1,해당 유닛의 이름 수만큼 AP 감소,on_enchant,,,slot_unit,modify_stats,ap=-이름수,n_turns:1,high,인첸트1210(Opus),방어
 X00694,2,감소된 AP의 절반만큼(올림) DPHP 증가,on_enchant,,,slot_unit,modify_stats,dp=+ceil(감소 AP/2);hp=+ceil(감소 AP/2),n_turns:1,high,인첸트1210(Opus),방어
 X00695,1,적 백필드대지속성 지형 1의 이름수가 되며 ▼기호 부여,on_enchant,슬롯 유닛 레벨 ≥3,,slot_unit,set_stats,ap=hp=적 백필드 대지 지형1 이름수;symbol=▼,n_turns:1,high,인첸트1210(Opus),공격
-X00696,1,이름은 상대 핸드 마법 1로 변경,on_enchant,슬롯 카드가 마법,,slot_enchant,other,rename=적 핸드 마법1 이름(효과 유지),instant,medium,인첸트1210(Opus),공방
+X00696,1,이름은 상대 핸드 마법 1로 변경,on_enchant,슬롯 카드가 마법,,slot_enchant,change_card_name,rename=적 핸드 마법1 이름(효과 유지),instant,medium,인첸트1210(Opus),공방
 X00697,1,공방어화 기술 부여,on_enchant,슬롯 유닛이 프리스트 소속,,slot_unit,grant_skill,skill=공방어화,n_turns:1,high,인첸트1210(Opus),방어
 X00697,2,AP 고정,on_enchant,,,slot_unit,set_symbol,ap_symbol=★,n_turns:1,high,인첸트1210(Opus),방어
 X00698,1,자신의 킬수 X 자신의 레벨로 공방체 단계별 데미지,on_enchant,,,slot_unit,deal_damage,staged=킬수×레벨,instant,high,인첸트1210(Opus),공방
@@ -8506,7 +8506,7 @@ X02890,1,AP+2,activated,장비능력,,all_allies,modify_stats,ap=+2,n_turns:1,hi
 X02891,1,아군 적군 홀수레벨 HP-,activated,레벨 홀수,,all_allies,deal_damage,hp=레벨,instant,medium,,공격
 X02891,2,레벨만큼 데미지,activated,레벨 홀수,,all_enemies,deal_damage,hp=레벨,instant,medium,,공격
 X02892,1,아군 필드 2레벨이하 유닛 / AP/HP를 2배 증가시키고,activated,아군 남은 숲소울 수 + 1만큼의 대상 수; 레벨 ≤ 2,,all_allies,modify_stats,ap=×2;hp=×2,n_turns:1,medium,대상 수가 아군 남은 숲소울+1로 제한됨; 기간정리1210:R2/Q3,공방
-X02892,2,아군 전체가 2레벨이하면 / 마법대상을 1 증가시킨다,activated,아군 전체 레벨 ≤ 2,,self,other,spell_target_count=+1,instant,low,마법 대상 수 조정 operation이 허용 목록에 없음,공방
+X02892,2,아군 전체가 2레벨이하면 / 마법대상을 1 증가시킨다,activated,아군 전체 레벨 ≤ 2,,self,modify_spell_target_count,spell_target_count=+1,instant,low,마법 대상 수 조정 operation이 허용 목록에 없음,공방
 X02892,3,아군 필드 2레벨이하 유닛 전체에게 거대화 상태를 2턴간 부여한다.,activated,라플레시아 히어로 능력 발동으로 효과 교체; 레벨 ≤ 2,,all_allies,apply_status,status=거대화;n_turns:2,n_turns:2,medium,"변경 효과: 거대화 상태는 레벨+3, AP×2, HP×2",공방
 X02893,1,"아군 유니트 전체 HP-1,",activated,,,all_allies,modify_stats,hp=-1,n_turns:1,medium,,방어
 X02893,2,아군 전체 아군수만큼 / DP가 상승한다.,activated,,,all_allies,modify_stats,dp=+(아군 유닛 수),n_turns:1,medium,기간정리1210:R2/Q3,방어
@@ -9810,9 +9810,9 @@ X03697,2,HP에 xC1 코 / 인을 부여한다.,activated,,,all_allies,modify_coin
 X03698,1,"레벨인 적 핸드 유닛, 마법 / 카드와",activated,카드 레벨=아군 남은 무소울 수,,enemy_hand_card_one,discard_card,count=조건에 맞는 적 핸드 유닛·마법 카드;from=enemy_hand,instant,medium,,공격
 X03698,2,"아군 핸드 지형, 아 / 이템 카드 파괴 후",activated,카드 레벨=아군 남은 무소울 수,,ally_hand_card_one,discard_card,count=조건에 맞는 아군 핸드 지형·아이템 카드;from=ally_hand,instant,medium,,공격
 X03698,3,이블익스플로수와 같 / 은 레벨 적필드 유닛1 파괴.,activated,적군 필드 유닛 1 레벨=아군 소각장 이블익스플로수 레벨,,enemy_field_unit_1,destroy,,instant,medium,,공격
-X03699,1,1의 킬수가 아군 백필드 / 지형 1의 생성 무소울수 / (최대 9)가 되고,activated,아군 1 킬 수와 적군 남은 소울 홀짝이 일치,,ally_field_unit_1,other,kill_count=아군 백필드 지형 1 생성 무소울 수;max=9,instant,low,킬 수를 지형 생성 무소울 수로 설정하는 전용 operation이 없어 other,방어
+X03699,1,1의 킬수가 아군 백필드 / 지형 1의 생성 무소울수 / (최대 9)가 되고,activated,아군 1 킬 수와 적군 남은 소울 홀짝이 일치,,ally_field_unit_1,modify_kill_count,kill_count=아군 백필드 지형 1 생성 무소울 수;max=9,instant,low,킬 수를 지형 생성 무소울 수로 설정하는 전용 operation이 없어 other,방어
 X03699,2,아군 1의 / 공/체가 된다.,activated,능력치 설정값=효과 발동 전 아군 필드 유닛 1의 킬 수,,ally_field_unit_1,set_stats,ap=효과 발동 전 킬 수;hp=효과 발동 전 킬 수,n_turns:1,medium,공/체는 AP/HP로 해석,방어
-X03699,3,(킬수 = 0),activated,앞 단계 효과 적용,,ally_field_unit_1,other,kill_count=0,instant,low,킬 수를 0으로 설정하는 전용 operation이 없어 other,방어
+X03699,3,(킬수 = 0),activated,앞 단계 효과 적용,,ally_field_unit_1,modify_kill_count,kill_count=0,instant,low,킬 수를 0으로 설정하는 전용 operation이 없어 other,방어
 X03700,1,아이템을 루비소드로 / 교체한다.,activated,아군 필드 아이템 착용 유닛,,all_allies,equip_card,card=루비소드;replace=기존 장착 아이템,while_equipped,high,,공방
 X03701,1,능력치가 된다.,activated,필드 유닛 이름 글자 수=아군 핸드 유닛 1 이름 글자 수,,other,set_stats,ap/dp/hp=아군 핸드 유닛 1의 AP/DP/HP,n_turns:1,medium,아군·적군 양쪽 필드에서 이름수가 일치하는 유닛 대상,공방
 X03702,1,행동불능상태가 된다.,activated,적군 유닛 이름 글자 수 ≤ 적 마법 1 이름 글자 수,,all_enemies,apply_status,status=행동불능,n_turns:1,high,,공격
@@ -9941,7 +9941,7 @@ X03779,1,적군 맨뒤 유닛 AP로 적군 / 맨 앞 유닛부터 단계별로 /
 X03779,2,(해당유닛 AP=0),activated,AP 수치를 사용한 적군 맨 뒤 유닛,,last_enemy_field_unit,set_stats,ap=0,n_turns:1,low,"추정(합리적 선택) 12-12: 괄호의 ""해당유닛""을 AP 수치를 가져다 쓴 맨 뒤 유닛으로 읽음(AP를 넘겨주고 0). 근거 약함",방어
 X03780,1,하급강화 상태를 부여 / 한다.,activated,아군 필드 유닛 전체,,all_allies,apply_status,status=하급강화;ap=+2,n_turns:4,high,부가설명: AP+2,공격
 X03781,1,적군 킬수보다 DP가 높은 / 적 유닛은 파괴시킨 후,activated,적군 유닛 DP>해당 유닛 킬 수,,all_enemies,destroy,,instant,high,,공격
-X03781,2,그 / 외 적 유닛 킬수 0으로 변 / 경 (0킬은 제외),activated,앞 행에서 파괴되지 않은 적군 유닛 중 킬 수가 1 이상인 유닛(0킬은 변화 없음),,all_enemies,other,kill_count=0,instant,medium,추정(합리적 선택) 12-12: 킬 수를 0으로 바꾸는 효과(0킬 유닛은 이미 0이라 영향 없음),공격
+X03781,2,그 / 외 적 유닛 킬수 0으로 변 / 경 (0킬은 제외),activated,앞 행에서 파괴되지 않은 적군 유닛 중 킬 수가 1 이상인 유닛(0킬은 변화 없음),,all_enemies,modify_kill_count,kill_count=0,instant,medium,추정(합리적 선택) 12-12: 킬 수를 0으로 바꾸는 효과(0킬 유닛은 이미 0이라 영향 없음),공격
 X03782,1,적 남은 소울 +1에 해당되 / 는슬롯의 적 필드 유닛 파 / 괴하고,activated,적군 남은 소울 수+1에 해당하는 슬롯,,slot_unit,destroy,side=적군,instant,medium,,공격
 X03782,2,아군 LP-1.,activated,앞 단계 파괴 처리와 별개,,own_player,modify_lp,lp=-1,instant,high,LP는 Land Point,공격
 X03782,3,아군 필 / 드 샌드웜이름 들어있는 카 / 드 수만큼 적 필드 유닛 전 / 체 물리데미지.,activated,피해량=아군 필드 카드 중 이름에 샌드웜이 포함된 카드 수,,all_enemies,deal_damage,physical_damage=아군 필드 샌드웜 이름 포함 카드 수,instant,high,부가설명에 아이템 장착 포함해 필드 카드 수 집계 명시,공격
@@ -9953,7 +9953,7 @@ X03787,1,"적, 아군 유닛은 덱으 / 로 보낸다.",activated,각 진영의
 X03788,1,해당하는 / 적 유닛에게 턴 일의 자리 / 수로 HP를 감소시킨다.,activated,대상 순번=현재 턴 수;피해량=턴 일의 자리 수,,slot_unit,modify_stats,side=적군;hp=-(턴 일의 자리 수),n_turns:1,medium,적군 필드 첫 번째부터 순서대로 센 슬롯 대상,공격
 X03789,1,짝수는 절반이 된다.,activated,각 적군 유닛의 AP 또는 HP가 짝수,,all_enemies,set_stats,ap=짝수인 경우 현재 AP/2;hp=짝수인 경우 현재 HP/2,n_turns:1,medium,홀수인 능력치는 변경하지 않음,공격
 X03790,1,아군 필드 맨 뒤 소환한다.,activated,선택 순번=아군 남은 소울 수;선택 유닛 레벨≤5,,own_player,create_card,card=적군 소각장 해당 순번 유닛;to=아군 필드 맨 뒤,instant,medium,소각장 맨 위부터 순번 계산,방어
-X03791,1,아군 1의 킬수를 적 전체 각 / 각 킬수에 더한 후,activated,아군 필드 유닛 1의 킬 수,,all_enemies,other,kill_count=+(아군 유닛 1 킬 수),n_turns:1,medium,킬 수를 증가시키는 전용 operation이 없어 other로 보류; 기간정리1210:R2/Q3,방어
+X03791,1,아군 1의 킬수를 적 전체 각 / 각 킬수에 더한 후,activated,아군 필드 유닛 1의 킬 수,,all_enemies,modify_kill_count,kill_count=+(아군 유닛 1 킬 수),n_turns:1,medium,킬 수를 증가시키는 전용 operation이 없어 other로 보류; 기간정리1210:R2/Q3,방어
 X03791,2,적 전체 / 자신의 킬수만큼 AP감소.,activated,감소량=각 적군 유닛 자신의 킬 수,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수),n_turns:1,high,,방어
 X03792,1,아군과 적군 핸드의 마법 / 카드수로 아군 적군 필드 / 유닛 전체 HP 데미지.,activated,피해량=각 진영 자신의 핸드 마법 카드 수;대상=각 진영 필드 전체,,other,deal_damage,damage=각 진영 자신의 핸드 마법 카드 수;scope=양 진영 필드 전체;order=HP,instant,medium,아군·적군 각자 자신의 핸드 마법 수를 기준으로 해석,방어
 X03792,2,아 / 군 핸드 마법 레벨 1 증가,activated,아군 핸드 마법 카드,,ally_hand_card_one,modify_level,level=+1;cost=유소울,instant,medium,부가설명에 레벨 증가는 유소울로 한다고 명시,방어
@@ -10011,7 +10011,7 @@ X03817,2,적군 핸드 유닛 / 1과 교체한다.,activated,앞 단계에서 �
 X03818,1,3턴 동안 중급저주상태 / 를 부여한다.,activated,적군 필드 유닛 전체,,all_enemies,apply_status,status=중급저주;coin_rate=-30%,n_turns:3,high,부가설명: 코인확률 30퍼센트 감소,방어
 X03819,1,적 필드 2레벨 이하 유닛1 / 파괴 후,activated,적군 필드 유닛 1의 레벨≤2,,enemy_field_unit_1,destroy,,instant,high,,공격
 X03819,2,다음 유닛 1의 레 / 벨 홀짝이 같으면 파괴.,activated,앞 단계 후 다음 적군 필드 유닛 1의 레벨 홀짝=앞서 파괴한 유닛의 레벨 홀짝,,enemy_field_unit_1,destroy,조건=바로 다음 적군 필드 유닛(앞 행에서 파괴한 뒤 맨 앞이 된 유닛)의 레벨 홀짝이 앞서 파괴한 유닛과 같으면 파괴,instant,medium,"사용자 동의 12-12: 사용자도 100% 확신은 없으나 이 해석(앞서 파괴한 유닛과 홀짝 비교, 최대 2기)이 맞는 것 같다고 함. 추정(합리적 선택)",공격
-X03819,3,파괴수만큼 아군 킬수 증가,activated,증가량=이번 효과로 파괴한 적군 유닛 수,,other,other,kill_count=+파괴한 적군 유닛 수;대상=아군 필드 유닛 각각,instant,medium,"추정(합리적 선택) 12-12: ""아군 킬수""를 아군 필드 유닛 각각의 킬 수에 파괴 수만큼 더하는 것으로 읽음",공격
+X03819,3,파괴수만큼 아군 킬수 증가,activated,증가량=이번 효과로 파괴한 적군 유닛 수,,other,modify_kill_count,kill_count=+파괴한 적군 유닛 수;대상=아군 필드 유닛 각각,instant,medium,"추정(합리적 선택) 12-12: ""아군 킬수""를 아군 필드 유닛 각각의 킬 수에 파괴 수만큼 더하는 것으로 읽음",공격
 X03820,1,장거리공격기술 / 부여한다.,activated,아군 핸드·필드의 마법 능력 유닛 전체,,other,grant_skill,skill=장거리공격,n_turns:1,high,아군 핸드와 필드에 걸친 대상,공격
 X03821,1,적군에 각각 0 까지 AP-4.,activated,각 적군 유닛 AP를 4 감소시키되 0에서 제한,,all_enemies,modify_stats,ap=-4;min=0,n_turns:1,high,,방어
 X03821,2,남는 수치는 아군 첫 유닛 / 부터 대응하여 방체 단계 / 데미지.,activated,앞 단계에서 0 제한으로 적용되지 못한 AP 감소량,,ally_field_unit_1,deal_damage,"damage=적군 유닛 k의 AP 감소 잔여량(4-감소 전 AP, 0 제한으로 못 깎은 몫);대응=적군 k번째 유닛의 잔여량이 아군 k번째 유닛에게;order=DP→HP 단계별",instant,medium,"추정(합리적 선택) 12-12: ""대응하여""를 적군 유닛 순서와 아군 유닛 순서를 1:1로 맞춘다는 뜻으로 읽음(의욕상실과 같은 순서 짝짓기)",방어
@@ -10025,7 +10025,7 @@ X03827,1,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 
 X03827,2,LP=0.,activated,아군·적군 각자의 LP,,own_player,modify_lp,lp=0,instant,high,양 진영 LP를 0으로 하는 효과를 아군/적군 행으로 나눔(적군은 행 4); 지형 소환 계산 뒤 적용,방어
 X03827,3,아군 적군 각자 남은 LP/2 / (올림)만큼 자신 백필드 맨 / 뒤 지형을 각자의 백필드 / 맨 뒤 소환.,activated,생성 수=ceil(적군 남은 LP/2),,enemy_player,create_card,card=자기 백필드 맨 뒤 지형과 같은 지형;count=ceil(자기 남은 LP/2);to=자기 백필드 맨 뒤(빈 칸까지만),instant,medium,"사용자 동의 12-12: 맨 뒤 지형과 같은 지형을 LP÷2(올림)장 소환 후 LP=0이라는 해석이 맞다고 함(사용자도 100% 확신은 아님, 합리적 선택). 양 진영 각자 적용",방어
 X03827,4,LP=0.,activated,적군 LP,,enemy_player,modify_lp,lp=0,instant,high,양 진영 LP를 0으로 하는 효과의 적군 몫(행2와 짝),방어
-X03828,1,아군 1의 킬수를 0으로 변경 / 후,activated,아군 필드 유닛 1,,ally_field_unit_1,other,kill_count=0,instant,medium,킬 수 설정 전용 operation이 없어 other,방어
+X03828,1,아군 1의 킬수를 0으로 변경 / 후,activated,아군 필드 유닛 1,,ally_field_unit_1,modify_kill_count,kill_count=0,instant,medium,킬 수 설정 전용 operation이 없어 other,방어
 X03828,2,변경된 킬수 1마다 솔져1 / 을 다음 위치에 생성.,activated,생성 수=앞 단계에서 0으로 변경된 킬 수,,own_player,create_card,card=솔져;count=초기 킬 수;to=다음 위치,instant,high,다음 위치 소환,방어
 X03829,1,맨 / 뒤 유닛의 AP=*0.,activated,아군 필드 유닛 수≥2,,last_ally_field_unit,set_stats,ap=★0,n_turns:1,high,"추정(합리적 선택) 12-12: 맨 뒤 아군 유닛의 AP를 ★0으로 만들고, 줄어든 만큼(원래 AP)을 나머지 아군 유닛 수로 나눈 값(올림)을 행2에서 아군 전체 AP에 더함. ★0은 수치 변경 불가라 맨 뒤 유닛은 오르지 않음",공격
 X03829,2,감소수/ / 나머지 아군수(올림)로 아 / 군 전체 AP 상승.,activated,아군 필드 유닛 수≥2;증가량=맨 뒤 유닛의 AP 감소량/나머지 아군 유닛 수(올림),,all_allies,modify_stats,ap=+ceil(맨 뒤 유닛의 원래 AP / (아군 필드 유닛 수-1));대상=아군 필드 유닛 전체(맨 뒤 유닛은 ★0이라 변하지 않음),n_turns:1,medium,"추정(합리적 선택) 12-12: ""감소수""=맨 뒤 유닛의 AP 감소량, ""나머지 아군수""=맨 뒤 유닛을 뺀 아군 필드 유닛 수",공격
@@ -10369,7 +10369,7 @@ X04022,1,아군 핸드 유닛 1파괴.,activated,아군 핸드 유닛 1장,,ally
 X04022,2,필드 슬롯번호에 있는 카드 / 소멸.,activated,앞 단계에서 파괴한 핸드 유닛의 레벨=적군 필드 슬롯 번호,,slot_card,destroy,slot_number=파괴한 유닛 레벨;mode=소멸,instant,medium,6레벨 이상 유닛 파괴 시 이 후속 효과는 발동하지 않는다는 능력_규칙설명 적용,공격
 X04023,1,저 / 주과 착용.,activated,대상 수=아군 필드 마법 유닛 수,,enemy_hand_unit_one,equip_card,item=저주과(암흑 2레벨 아이템 I00211);count=아군 필드 마법 유닛 수;대상 능력 종류 제한 없음,while_equipped,high,"저주과는 아이템(사용자 확인 12-10). 마법의 ""착용""=아이템 장착. 대상은 적 핸드 유닛이며 장비·야수·마법·공통 능력 종류와 무관하게 무조건 장착. 핸드 유닛이 필드에 올라와도 장착 유지(아이템 능력치 계속 적용)",공격
 X04024,1,레벨을 / 상승시키고,activated,증가량=아군 필드 유닛 1의 킬 수,,enemy_hand_card_one,modify_level,level=+(아군 필드 유닛 1의 킬 수),hand_then_1turn,high,기간정리1210:핸드 카드 규칙(사용자 확인 12-10),공격
-X04024,2,킬수 / 는 0으로 변경한다.,activated,아군 필드 유닛 1의 킬 수,,ally_field_unit_1,other,kill_count=0,instant,medium,킬 카운터를 설정하는 전용 operation 허용값 없음,공격
+X04024,2,킬수 / 는 0으로 변경한다.,activated,아군 필드 유닛 1의 킬 수,,ally_field_unit_1,modify_kill_count,kill_count=0,instant,medium,킬 카운터를 설정하는 전용 operation 허용값 없음,공격
 X04025,1,AP / / DP / HP 감소.,activated,감소량=아군 필드 조롱능력 유닛 수,,all_enemies,modify_stats,ap=-(아군 조롱능력 유닛 수);dp=-(아군 조롱능력 유닛 수);hp=-(아군 조롱능력 유닛 수),n_turns:1,high,,공방
 X04026,1,흡혈 / 능력 부여 후,activated,적군 장비/마법 유닛 1당,,ally_field_unit_1,grant_skill,skill=흡혈,n_turns:1,medium,,방어
 X04026,2,HP 2 증가.,activated,적군 장비/마법 유닛 1당,,ally_field_unit_1,modify_stats,hp=+2,n_turns:1,medium,적군 장비/마법 유닛마다 HP+2 적용으로 해석,방어
@@ -11273,7 +11273,7 @@ X04539,1,아군 필드 일루전종족 유닛 전체는 공방체 1 증가 후,a
 X04539,2,아군 핸드 카드수X10%로 코인확률 증가.,activated,일루전종족,,all_allies,modify_coin,coin_rate=+(아군 핸드 카드 수×10%);filter=아군 필드 일루전 종족 유닛,n_turns:1,high,재검수 수정,공방
 X04540,1,아군 필드 유닛1부터 HP=8,activated,적군 필드 유닛 HP=1,,all_allies,set_stats,hp=8;count=적군 필드 HP=1인 유닛 수;selection=아군 필드 앞에서부터,n_turns:1,high,적군 HP 1 유닛 수만큼 아군 필드 유닛1부터 HP를 8로 설정.,방어
 X04541,1,아군적군 핸드 필드 4레벨 이상 마법카드 전체 파괴.,activated,마법 카드 레벨≥4,,other,destroy,target=아군·적군 핸드·필드 마법 카드 전체,instant,high,아군·적군 핸드와 필드의 4레벨 이상 마법 카드 전체 파괴. 양 진영 전체를 가리키는 target 허용값이 없어 other.,공방
-X04542,1,"아군 핸드 숲속성 지형1은 생성 무소울이 아군 필드 빈공간만큼 증가하고,",activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,other,soul_generation=+아군 필드 빈 공간 수;target=아군 핸드 첫번째 숲속성 지형,n_turns:1,high,아군 핸드 첫 숲속성 지형의 생성 무소울 증가. 지형 수치 변경 전용 operation이 없어 other.,방어
+X04542,1,"아군 핸드 숲속성 지형1은 생성 무소울이 아군 필드 빈공간만큼 증가하고,",activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,modify_soul_production,soul_generation=+아군 필드 빈 공간 수;target=아군 핸드 첫번째 숲속성 지형,n_turns:1,high,아군 핸드 첫 숲속성 지형의 생성 무소울 증가. 지형 수치 변경 전용 operation이 없어 other.,방어
 X04542,2,증가한다.,activated,아군 핸드 첫번째 숲속성 지형1 LP≠0,,own_player,other,required_lp=+적군 필드 유닛 수+1,n_turns:1,high,아군 핸드 첫 번째 숲속성 지형의 필요 LP를 적군 필드 유닛 수+1만큼 증가시킨다. 필요 LP 변경 전용 operation이 없어 other로 기록.,방어
 X04543,1,"아군 필드 독종족 유닛 AP/HP +2,",activated,아군 필드 독 종족 유닛 1개 이상 필요; 독종족,,all_allies,modify_stats,ap=+2;hp=+2;filter=아군 필드 독 종족 유닛,n_turns:1,high,재검수 수정,방어
 X04543,2,적 필드 독종족 아닌 유닛은 AP/HP -1.,activated,아군 필드 독 종족 유닛 1개 이상 필요; 독종족이 아닌 유닛,,all_enemies,modify_stats,ap=-1;hp=-1;filter=적군 필드 독 종족이 아닌 유닛,n_turns:1,high,재검수 수정,방어
@@ -11382,7 +11382,7 @@ X04599,1,아군적군 각각 자신의 소각장 지형수를 AP로,activated,,,
 X04599,2,인첸트 카드수를 HP로,activated,,,next_enemy_field_unit,create_card,적군 불꽃의 안개; AP=자신 소각장 지형 수; HP=자신 인첸트 카드 수; 빈 필드 공간 수만큼,instant,medium,복합,공격
 X04599,3,아군 소각장 지형 절반 삭제(올림),activated,,,ally_discard_pile,destroy,소각장 지형 카드 절반(올림) 삭제,instant,medium,복합,공격
 X04600,1,아군 필드유닛 전체의 킬수 - 적 필드유닛 전체의 킬수로 적 필드유닛 전체 각각 DP감소,activated,아군 필드 유닛 킬수가 0이 아님,,all_enemies,modify_stats,dp=-(아군 총 킬수-적 총 킬수),n_turns:1,medium,재검수 수정,공격
-X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,적 DP 감소가 발생,,all_allies,other,kill_count=+(적 필드 유닛 수),instant,medium,재검수 수정,공격
+X04600,2,적 필드유닛수로 아군 필드유닛 전체 킬수가 증가,activated,적 DP 감소가 발생,,all_allies,modify_kill_count,kill_count=+(적 필드 유닛 수),instant,medium,재검수 수정,공격
 X04601,1,해당 마법카드 유소울수만큼 적핸드카드1(지형제외) 유소울 증가,activated,적 핸드 1번 카드가 지형이 아님,,enemy_hand_card_one,other,유소울 증가량=해당 마법카드 유소울 수; 최대 10레벨,instant,medium,핸드 카드 유소울 비용 증가; 전용 카드 비용 변경 operation 부재,공방
 X04601,2,증가된 카드가 유닛이면 해당 마법카드 1레벨 감소 후 핸드 빈공간1에 재생성,activated,유소울 증가 후 대상 카드가 유닛,,ally_hand_card_one,create_card,해당 마법 카드 레벨 -1; 아군 핸드 빈공간1에 재생성,instant,medium,복합,공방
 X04601,3,실패시나 1레벨 발동시 파괴,activated,재생성 실패 또는 해당 마법 레벨=1,,self,destroy,해당 마법 파괴,instant,medium,복합,공방
@@ -11577,7 +11577,7 @@ X04695,1,아군 소각장 악마의침입 카드수가 적 필드 유닛 수 이
 X04696,1,아군 핸드 유닛 1의 유지비로 적 핸드 유닛 전체 HP감소,activated,,,enemy_hand_all,modify_stats,hp=-아군 핸드 유닛1 유지비;filter=유닛,hand_then_1turn,medium,핸드 유닛 스탯 변경; 재작업1210(Opus),공격
 X04696,2,적 핸드 유닛 1의 유지비로 아군 핸드 유닛 전체 AP감소,activated,,,ally_hand_all,modify_stats,ap=-적 핸드 유닛1 유지비;filter=유닛,hand_then_1turn,medium,핸드 유닛 스탯 변경; 재작업1210(Opus),공격
 X04697,1,적핸드 첩보원의귀환 이름카드 1을 아군 필드 맨 뒤에 행동불능 이동,activated,적 핸드에 첩보원의귀환 이름 카드 존재,,last_ally_field_unit,move_card,card=적 핸드 첩보원의귀환 이름 카드1;status=행동불능,instant,high,재작업1210(Opus),공방
-X04697,2,적핸드 유닛/마법 중 최고레벨 카드 1의 이름을 첩보원의귀환으로 변경,activated,위 이동 실패시,,enemy_hand_card_one,other,change_name=첩보원의귀환;card=적 핸드 유닛·마법 중 최고 레벨 1,permanent,medium,핸드 카드 변경은 지속(사용자 확인 원칙); 재작업1210(Opus),공방
+X04697,2,적핸드 유닛/마법 중 최고레벨 카드 1의 이름을 첩보원의귀환으로 변경,activated,위 이동 실패시,,enemy_hand_card_one,change_card_name,change_name=첩보원의귀환;card=적 핸드 유닛·마법 중 최고 레벨 1,permanent,medium,핸드 카드 변경은 지속(사용자 확인 원칙); 재작업1210(Opus),공방
 X04698,1,아군 핸드 머메이드 종족 유닛 수만큼 아군 필드 물속성 유닛1부터 시엘로 카드 장착,activated,아군 필드 물속성 유닛 존재,,all_allies,equip_card,card=시엘로;count=아군 핸드 머메이드 종족 유닛 수;selection=아군 필드 물속성 유닛 앞에서부터,instant,high,아군 핸드 머메이드 종족 유닛 수만큼 물속성 아군 필드 유닛 앞에서부터 시엘로 장착.,방어
 X04699,1,아군 핸드 유닛1을 아군 필드 다음 위치에 복사 생성,activated,무소울 수와 남은 물소울 수 일치,,next_ally_field_unit,create_card,card=아군 핸드 유닛1 복사;count=1;to=next,instant,high,재검수 수정,공격
 X04699,2,일루젼디펜스 기술을 영구히 부여.,activated,무소울 수와 남은 물소울 수 일치,,next_ally_field_unit,grant_skill,skill=일루젼디펜스,permanent,high,재검수 수정,공격
@@ -12901,7 +12901,7 @@ X05266,1,아군 필드 카드 수 만큼 아군 백 / 필드 지형을 파괴,ac
 X05266,2,자신이 소환되는 슬롯 / 번호-1만큼의 체력을 영구히 / 가진 불나방 유닛을 소환,activated,아군 필드 빈공간,,ally_field_unit_1,create_card,불나방 소환; HP=소환 슬롯 번호-1; 레벨 1,instant,medium,복합; HP 영구 고정,공격
 X05267,1,아군 필드의 불 속성 장비유닛 전 / 체에게 화염무기 상태를 3턴간 부 / 여,activated,아군 필드 불속성 장비 유닛,,all_allies,apply_status,status=화염무기,n_turns:3,high,재검수 수정,공격
 X05267,2,적 필드 맨 뒤 유닛 1에게 / 킨들링 상태를 3턴간 부여,activated,적 필드 유닛 존재,,last_enemy_field_unit,apply_status,status=킨들링,n_turns:3,high,재검수 수정,공격
-X05268,1,"아군 필드 유닛 1이 불 속성 야수 / 유닛이면, 킬수+1 후",activated,아군 필드 유닛1이 불속성 야수,,ally_field_unit_1,other,kill_count=+1,instant,high,재검수 수정,공격
+X05268,1,"아군 필드 유닛 1이 불 속성 야수 / 유닛이면, 킬수+1 후",activated,아군 필드 유닛1이 불속성 야수,,ally_field_unit_1,modify_kill_count,kill_count=+1,instant,high,재검수 수정,공격
 X05268,2,광폭화 상태 / 와 데스 상태를 2턴간 부여,activated,아군 필드 유닛1이 불속성 야수,,ally_field_unit_1,apply_status,status=광폭화,n_turns:2,high,재검수 수정,공격
 X05268,3,광폭화 상태 / 와 데스 상태를 2턴간 부여,activated,아군 필드 유닛1이 불속성 야수,,ally_field_unit_1,apply_status,status=데스,n_turns:2,high,재검수 추가,공격
 X05269,1,자신 제외한 아군필드카드를 아군 / 핸드 빈공간수-1만큼 아군핸드 빈 / 공간으로 이동시키고,activated,이동 카드 중 1개는 제외,,ally_field_unit_1,move_card,자신 제외 아군 필드 카드 수=아군 핸드 빈공간 수-1만큼 아군 핸드로 이동,instant,medium,복합; 대상 선택,공격
@@ -13034,7 +13034,7 @@ X05323,2,적 필드 유닛1 연체도서장 / 부 장착 후 아군 핸드 빈�
 X05323,3,아군 핸드 빈공간 1레 / 벨 증가 재생성,activated,연체도서장부 장착 유닛 없음; 도서검색 레벨≤턴 일의 자리,,ally_hand_card_one,create_card,1레벨 증가한 도서검색 재생성,instant,high,,방어
 X05323,4,도서검색 레벨이 / 턴 1의자리 초과시 재생성 없음,activated,도서검색 레벨>현재 턴 일의 자리,,ally_hand_card_one,none,도서검색 레벨>턴 일의 자리면 재생성 없음,instant,high,효과 제한,방어
 X05324,1,아군 필드의 헤븐가이드 N랭크 이 / 상 유닛1의 무소울만큼의 적 필드 / 유닛 중 아이템을 장착하지 않은 / 적 필드 유닛에게 무작위적인 아 / 이템을 장착,activated,대상 수=아군 헤븐가이드 N랭크 이상 유닛1 무소울 수,,enemy_field_unit_1,equip_card,적 아이템 미장착 유닛에 무작위 지정 아이템 장착,instant,medium,복합; 아이템 후보 7종,공방
-X05324,2,아군 백필드 무 / 소울 생성 지형1의 생성소울을 장 / 착 아이템 수만큼 영구 증가,activated,아이템 장착 성공,,ally_backfield_terrain,other,soul_production=+(장착 아이템 수);max=9,permanent,medium,재검수 수정,공방
+X05324,2,아군 백필드 무 / 소울 생성 지형1의 생성소울을 장 / 착 아이템 수만큼 영구 증가,activated,아이템 장착 성공,,ally_backfield_terrain,modify_soul_production,soul_production=+(장착 아이템 수);max=9,permanent,medium,재검수 수정,공방
 X05325,1,아군 적군 필드 유닛은 각자 마주 / 보는 상대방 유닛과 자신이 장착 / 하고 있는 아이템을 서로 교체,activated,마주보는 양 유닛 중 하나 이상 아이템 장착,,all_allies,equip_card,마주보는 적 유닛과 장착 아이템 교체,instant,medium,복합; 양 진영,공방
 X05325,2,아군 적군 필드 유닛은 각자 마주 / 보는 상대방 유닛과 자신이 장착 / 하고 있는 아이템을 서로 교체,activated,마주보는 양 유닛 중 하나 이상 아이템 장착,,all_enemies,equip_card,마주보는 아군 유닛과 장착 아이템 교체,instant,medium,복합; 양 진영,공방
 X05326,1,아군 핸드/소각장 스컬윙어설트 / +1만큼 공체 영구히 갖는 스켈릭 / 윙 백필드 암흑지형 4장당 1씩 다 / 음위치소환,activated,아군 필드 스컬아머킹 미존재; 암흑지형 4장당 소환,,ally_field_unit_1,create_card,스켈릭윙 소환 수=아군 핸드·소각장 스컬윙어설트 수+1; AP·HP 영구 증가량 동일,instant,medium,분기 ①; 다음 위치,공격
@@ -13050,7 +13050,7 @@ X05328,4,"아군 필드에 티니 / 아 존재시 적 필드 유닛 1,2,3에 / �
 X05328,5,"아군 필드에 티니 / 아 존재시 적 필드 유닛 1,2,3에 / 게 하급,중급,상급 빙결상태 차례 / 대로 부여",activated,아군 필드 티니아 존재,,enemy_field_unit_3,apply_status,status=상급빙결,n_turns:1,high,재검수 수정,공격
 X05329,1,아군 핸드와 소각장의 만남의길 / 카드수+1만큼의 적 필드 유닛에게 / 방체2 단계별 데미지,activated,① 아군 필드 네추럴마스터 미존재; 대상 수=아군 핸드·소각장 만남의길 수+1,,enemy_field_unit_1,deal_damage,damage=2;order=DP→HP,instant,medium,재검수 수정,공격
 X05329,2,아군 필드 / 에 네추럴마스터 유닛 존재시 적 / 필드 유닛 전체 방체2 단계별 데 / 미지,activated,② 아군 필드 네추럴마스터 존재,,all_enemies,deal_damage,damage=2;order=DP→HP,instant,high,재검수 수정,공격
-X05329,3,아군 백필드 맨 뒤 지형1 / 생성 무소울을 1 증가. (최대9),activated,네추럴마스터 존재,,ally_backfield_terrain,other,soul_production=+1;max=9,n_turns:1,high,재검수 수정,공격
+X05329,3,아군 백필드 맨 뒤 지형1 / 생성 무소울을 1 증가. (최대9),activated,네추럴마스터 존재,,ally_backfield_terrain,modify_soul_production,soul_production=+1;max=9,n_turns:1,high,재검수 수정,공격
 X05330,1,적 필드 유닛1부터 아군 핸드와 / 소각장의 마법사와요정 카드 수+2 / 만큼 HP 단계별 데미지,activated,① 아군 필드 아크위자드 미존재,,enemy_field_unit_1,deal_damage,damage=마법사와요정 카드 수+2;order=HP,instant,medium,재검수 수정,공격
 X05330,2,아크위자드 1 레벨이하 적 필드 유닛 1 파괴,activated,② 아군 필드 아크위자드 존재; 적 유닛 레벨≤아크위자드 레벨,,enemy_field_unit_1,destroy,적 필드 유닛1 파괴,instant,high,분기②,공격
 X05331,1,"아군 핸드와 소각장 거인의협곡 / 카드 수+1만큼 적 필드 유닛 1,2 / 의 AP/DP감소",activated,① 아군 필드 레스베르크 미존재,,enemy_field_unit_1,modify_stats,ap=-(거인의협곡 카드 수+1);dp=-(거인의협곡 카드 수+1),n_turns:1,medium,재검수 수정,방어
@@ -13085,7 +13085,7 @@ X05342,1,아군 필드 숲속성 유닛 수+1만큼 / 의 적 필드 유닛에�
 X05342,2,대상에게 이미 중독 상태 부여 / 시 상위의 중독 상태를,activated,대상에게 이미 중독 상태,,enemy_field_unit_1,apply_status,status=중독;filter=기존 중독보다 한 단계 상위;turns=아군 필드 빈공간+1,variable_turns,medium,재검수 수정,공격
 X05343,1,아군적군 필드 유닛의 수를 서로 / 비교하여 숫자가 많은 쪽의 필드 / 유닛 전체 그 차이만큼 공체 증가,activated,아군 필드 유닛 수>적군 필드 유닛 수,,all_allies,modify_stats,AP·HP 증가량=양측 필드 유닛 수 차이,n_turns:1,medium,복합; 인원 많은 진영만,공방
 X05343,2,아군적군 필드 유닛의 수를 서로 / 비교하여 숫자가 많은 쪽의 필드 / 유닛 전체 그 차이만큼 공체 증가,activated,적군 필드 유닛 수>아군 필드 유닛 수,,all_enemies,modify_stats,AP·HP 증가량=양측 필드 유닛 수 차이,n_turns:1,medium,복합; 인원 많은 진영만,공방
-X05344,1,아군 백필드 크루네의숲 지형 카 / 드1의 생성 무소울은 영구히 1 증 / 가되고,activated,크루네의숲 지형 존재,,ally_backfield_terrain,other,soul_production=+1;max=9,permanent,high,재검수 수정,공격
+X05344,1,아군 백필드 크루네의숲 지형 카 / 드1의 생성 무소울은 영구히 1 증 / 가되고,activated,크루네의숲 지형 존재,,ally_backfield_terrain,modify_soul_production,soul_production=+1;max=9,permanent,high,재검수 수정,공격
 X05344,2,해당 카드가 생성하는 무 / 소울만큼 적 필드 유닛 1부터 방 / 체 단계별 데미지,activated,,,enemy_field_unit_1,deal_damage,damage=크루네의숲 생성 무소울;order=DP→HP,instant,medium,재검수 수정,공격
 X05345,1,아군 덱(라이프)이 적보다 적으면 / 아군 적군 덱(라이프) 차이만큼 / 적 필드 유닛 1부터 방체 단계별 / 데미지,activated,아군 덱/Life가 적보다 적음,,enemy_field_unit_1,deal_damage,damage=아군·적군 덱 또는 Life 차이;order=DP→HP,instant,medium,재검수 수정,공방
 X05345,2,많으면 그 차이만큼 아군 / 필드 유닛 1공체 증가,activated,아군 덱/Life가 적보다 많음,,ally_field_unit_1,modify_stats,ap=+(아군·적군 덱 또는 Life 차이);hp=+(아군·적군 덱 또는 Life 차이),n_turns:1,medium,재검수 수정,공방
@@ -13096,7 +13096,7 @@ X05347,2,적군필드 유닛 전체 공체-1,activated,,,all_enemies,modify_stat
 X05348,1,적 필드 카드 중 최고레벨 카드1 / 행동불능,activated,적 필드 최고레벨 카드 존재,,enemy_field_unit_highest_level,apply_status,status=행동불능,n_turns:1,high,재검수 수정,방어
 X05348,2,아군 필드 유닛1에게 / 상급 강화상태 2턴간 부여,activated,,,ally_field_unit_1,apply_status,status=상급강화,n_turns:2,high,재검수 수정,방어
 X05349,1,행동가능한 아군 필드 대지 속성 / 유닛1 행동불능,activated,행동가능한 아군 대지속성 유닛,,ally_field_unit_1,apply_status,status=행동불능,n_turns:1,high,재검수 수정,공격
-X05349,2,아군 백필드 / 맨 뒤 지형1의 생성 무소울을 영 / 구히+1(최대 9),activated,아군 대지속성 유닛 행동불능,,ally_backfield_terrain,other,terrain_neutral_soul=+1;max=9;target=아군 백필드 맨 뒤 지형 1;permanent=true,n_turns:1,high,재검수 수정,공격
+X05349,2,아군 백필드 / 맨 뒤 지형1의 생성 무소울을 영 / 구히+1(최대 9),activated,아군 대지속성 유닛 행동불능,,ally_backfield_terrain,modify_soul_production,terrain_neutral_soul=+1;max=9;target=아군 백필드 맨 뒤 지형 1;permanent=true,n_turns:1,high,재검수 수정,공격
 X05349,3,아군 LP+1,activated,아군 대지속성 유닛 행동불능,,own_player,modify_lp,lp=+1,instant,high,재검수 수정,공격
 X05350,1,거인의회개 카드 레벨에서 상대 / 핸드 카드 수를 뺀만큼 적 필드 / 유닛 전체 HP데미지,activated,,,all_enemies,deal_damage,HP 피해량=거인의회개 레벨-적 핸드 카드 수,instant,medium,복합 산식,공격
 X05351,1,적 필드 카드 중 최고레벨 카드1 / 적 핸드 빈 공간으로 이동,activated,적 핸드 빈공간 존재,,enemy_field_unit_1,move_card,적 최고레벨 카드1을 적 핸드 빈공간으로 이동,instant,high,,공격
@@ -13220,7 +13220,7 @@ X05405,1,적 필드 체력에 기호가 있는 유닛 / 1을 아군 필드 다�
 X05406,1,아군 필드 유닛 전체 아군 필드 카드 수만큼 AP가 증가,activated,아군 필드 유닛이 전부 대지 속성 장비 유닛,,all_allies,modify_stats,ap=+아군 필드 카드 수,n_turns:1,high,재작업1210(Opus),공방
 X05406,2,아군필드 카드수×5만큼 코인확률이 증가한다,activated,같은 조건,,all_allies,modify_coin,coin_rate=+(아군 필드 카드 수×5)%,n_turns:1,high,재작업1210(Opus),공방
 X05407,1,적 필드 유닛에게 카드 수만큼 각각 방체 단계별 데미지를 준 후,activated,아군 필드에 이 마법 외 마법 없음; 대상 수 = 핸드·필드 이서리얼샤 이름 카드 수,,all_enemies,deal_damage,damage=핸드·필드 이서리얼샤 이름 카드 수;order=DP→HP,instant,medium,재검수 수정,공격
-X05407,2,적 필드 카드 수만큼의 아군 핸드 카드 이름을 앞에서부터 이서리얼샤으로 변경한다,activated,,,ally_hand_all,other,change_name=이서리얼샤;count=데미지 후 적 필드 카드 수;order=앞에서부터,permanent,medium,핸드 카드 변경은 지속(사용자 확인 원칙); 재작업1210(Opus),공격
+X05407,2,적 필드 카드 수만큼의 아군 핸드 카드 이름을 앞에서부터 이서리얼샤으로 변경한다,activated,,,ally_hand_all,change_card_name,change_name=이서리얼샤;count=데미지 후 적 필드 카드 수;order=앞에서부터,permanent,medium,핸드 카드 변경은 지속(사용자 확인 원칙); 재작업1210(Opus),공격
 X05408,1,아군 핸드 카드수가 홀수일 경우 아군 필드 다음 위치에 정당한보상 2장 소환,activated,아군 핸드 카드 수 홀수; 필드 빈공간 필요,,next_ally_field_unit,create_card,card=정당한보상;count=2,instant,high,재작업1210(Opus),공격
 X05408,2,짝수일 경우 아군 필드 다음 위치에 매직피스트 2장 소환,activated,아군 핸드 카드 수 짝수; 필드 빈공간 필요,,next_ally_field_unit,create_card,card=매직피스트;count=2,instant,high,재작업1210(Opus),공격
 X05409,1,아군 적군 필드 빈 공간에 행동가능으로 삼쪽오 유닛을 소환,activated,양쪽 필드 빈공간 합 ≥ 5,,next_ally_field_unit,create_card,card=삼족오;status=행동가능;count=아군 필드 빈공간 전부,instant,high,재검수 수정,방어
@@ -14133,7 +14133,7 @@ X05800,2,대상 유닛의 타임어택기술을 시간차공격으로 영구히 
 X05801,1,아군 필드 유닛 유지비가 3이상인 유닛 수+1만큼의 적 필드 유닛의 AP/HP를 4 감소시킨다.,activated,,,all_enemies,modify_stats,ap=-4;hp=-4;count=유지비≥3 아군 유닛 수+1,n_turns:1,medium,재검수 수정,공방
 X05801,2,※ 아군 핸드/필드 유닛이 모두 / 자이언트 종족이면 감소수치와 대 / 상이 1씩 증가한다.,activated,아군 핸드/필드 유닛이 모두 자이언트 종족,,all_enemies,modify_stats,ap=-5;hp=-5;count=+1,n_turns:1,medium,재검수 수정,공방
 X05802,1,유소울이 4개 이상인 적 필드 유닛 1을 파괴한다.,activated,대상 유소울≥4,,enemy_field_unit_1,destroy,파괴,instant,high,,공격
-X05802,2,적 필드 최고 레벨 유닛1의 유소울을 영구히 1 증가시키고,activated,앞 효과 실패,,enemy_field_unit_1,other,type=유소울;count=+1,permanent,medium,재검수 수정,공격
+X05802,2,적 필드 최고 레벨 유닛1의 유소울을 영구히 1 증가시키고,activated,앞 효과 실패,,enemy_field_unit_1,modify_unit_soul,type=유소울;count=+1,permanent,medium,재검수 수정,공격
 X05802,3,"""고양이미라"" 마법의 무소울을 1 증가시켜 아군 핸드 빈공간 1에 재생성한다.",activated,앞 효과 실패,,ally_hand_card_one,create_card,고양이미라;무소울+1,instant,medium,,공격
 X05803,1,아군 핸드의 지형 카드를 모두 소각하고,activated,,,ally_hand_all,discard_card,지형 카드 전체 소각,instant,high,,공방
 X05803,2,"소각한 지형 카드 수만큼의 적 필드 유닛을 맨 뒤부터 ""순수한영혼""으로 교체한다.",activated,,,all_enemies,transform_card,순수한영혼;수=소각 지형 수;맨 뒤부터,instant,medium,,공방
@@ -14337,7 +14337,7 @@ X05874,1,"적 필드 최고 레벨 유닛1에게 ""모조단검""을 장착시�
 X05874,2,"적 핸드 유닛 1,2를 NCS 소울인 [모조단검]으로 교체한다.",activated,적 필드 최고레벨 유닛1이 이미 모조단검 장착,,enemy_hand_unit_one,transform_card,모조단검;NCS 소울,instant,medium,,공방
 X05875,1,아군 핸드에 위치한 카드1의 유소울 +1만큼 적 필드 유닛1에게 HP 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 핸드 카드1 유소울+1;order=HP,instant,medium,재검수 수정,공격
 X05875,2,마법 레벨을 1 증가시켜 아군 필드 맨뒤에 행동불능 재생성.,activated,적 필드 유닛1이 파괴되지 않음,,last_ally_field_unit,create_card,파괴되는다리;레벨+1;행동불능,instant,medium,,공격
-X05876,1,적 백필드 무소울을 1이상 생성하고,activated,,,enemy_backfield_terrain,other,soul_production=+1;filter=1 이상 생성,instant,medium,재검수 수정,공격
+X05876,1,적 백필드 무소울을 1이상 생성하고,activated,,,enemy_backfield_terrain,modify_soul_production,soul_production=+1;filter=1 이상 생성,instant,medium,재검수 수정,공격
 X05876,2,LP=2 이상인 지형1의 생성 무소울을 0으로 변경한다.,activated,적 백필드 지형 LP≥2,,enemy_backfield_terrain,other,지형 생성 무소울=0,instant,medium,,공격
 X05876,3,"아군 핸드 빈공간에 ""기암절벽"" 지형1을 생성한다.",activated,적 백필드에 조건 지형 없음,,ally_hand_card_one,create_card,기암절벽1,instant,high,,공격
 X05877,1,적 필드 유닛 전체에게 각각 자신이 보유한 [마이너스 코인]의 최대 수만큼 HP 데미지를 준 후,activated,,,all_enemies,deal_damage,damage=각 유닛 마이너스 코인 최대 수;order=HP,instant,medium,재검수 수정,공방
@@ -14714,15 +14714,15 @@ X05985,3,적 필드 유닛2에게 HP 데미지,activated,아군 핸드/필드가
 X05986,1,적 필드 유닛1과,activated,아군 필드 리빙 소속 유닛 존재; 적 필드 유닛 존재,,enemy_field_unit_1,destroy,적 필드 유닛1 및 아군 필드 리빙 소속 유닛1 파괴,instant,medium,동시 파괴,방어
 X05986,2,아군 필드 맨 뒤에 리빙캐슬 유닛1을 행동불능으로 소환,activated,파괴된 적 유닛 레벨<아군 필드 리빙 소속 유닛1 레벨; 아군 필드 빈공간≥1,,last_ally_field_unit,create_card,리빙캐슬 1; 행동불능,instant,medium,레벨 비교; 맨 뒤,방어
 X05986,3,아군 필드 리빙 소속 유닛1을 함께 파괴,activated,아군 필드 리빙 소속 유닛 존재; 적 필드 유닛 존재,,ally_field_unit_1,destroy,아군 리빙 소속 유닛1 파괴,instant,medium,적 유닛과 동시 파괴,방어
-X05987,1,아군 필드 헬시리온 소속 유닛 1의 유소울을 영구히 1 증가시킨,activated,아군 필드 헬시리온 소속 유닛 1,,all_allies,other,living_soul=+1,permanent,high,재검수 수정,공방
+X05987,1,아군 필드 헬시리온 소속 유닛 1의 유소울을 영구히 1 증가시킨,activated,아군 필드 헬시리온 소속 유닛 1,,all_allies,modify_unit_soul,living_soul=+1,permanent,high,재검수 수정,공방
 X05987,2,"아군 필드 유닛 1,2,3에게 각각 용맹 상태를 3턴간 부여한다",activated,,,ally_field_unit_1,apply_status,status=용맹,n_turns:3,high,재검수 수정,공방
 X05987,3,"아군 필드 유닛 1,2,3에게 각각 용맹 상태를 3턴간 부여한다",activated,,,ally_field_unit_2,apply_status,status=용맹,n_turns:3,high,재검수 수정,공방
 X05987,4,"아군 필드 유닛 1,2,3에게 각각 용맹 상태를 3턴간 부여한다",activated,,,ally_field_unit_3,apply_status,status=용맹,n_turns:3,high,재검수 수정,공방
 X05987,5,"아군 핸드에 위치한 ""예상밖의습격"" 마법 1의 레벨을 1 감소시킨다",activated,발동 후; 카드명=예상밖의습격,,ally_hand_card_one,modify_level,level=-1;min=2,permanent,high,재검수 수정,공방
 X05988,1,"아군 필드 유닛을 모두 행동불능 / 시킨 후, 아군 핸드",activated,,,all_allies,apply_status,status=행동불능,n_turns:1,high,재검수 수정,공격
 X05988,2,2의 레벨합만큼 적 필드 / 유닛 1부터 방체 단계별 데미지,activated,아군 필드 비스트 종족 유닛 1 이상,,all_enemies,deal_damage,"damage=아군 핸드·필드 비스트 종족 유닛1,2의 레벨 합;order=DP→HP",instant,medium,재검수 수정,공격
-X05988,3,아군 핸드 비스트,activated,발동후; 핸드 6레벨 이상 대지속성 비스트 종족 유닛,,ally_hand_unit_one,other,type=유소울;count=+2,permanent,medium,재검수 수정,공격
-X05988,4,비스트 종족,activated,발동후; 핸드 6레벨 이상 대지속성 비스트 종족 유닛,,ally_hand_unit_one,other,type=유소울;count=+2,permanent,medium,재검수 수정,공격
+X05988,3,아군 핸드 비스트,activated,발동후; 핸드 6레벨 이상 대지속성 비스트 종족 유닛,,ally_hand_unit_one,modify_unit_soul,type=유소울;count=+2,permanent,medium,재검수 수정,공격
+X05988,4,비스트 종족,activated,발동후; 핸드 6레벨 이상 대지속성 비스트 종족 유닛,,ally_hand_unit_one,modify_unit_soul,type=유소울;count=+2,permanent,medium,재검수 수정,공격
 X05989,1,"아군 소각장에 위치한 ""괴수퇴치""1을 삭제 후",activated,아군 필드 유닛이 모두 비스트 종족이고 소각장에 괴수퇴치 존재,,ally_discard_pile,destroy,card=괴수퇴치;from=소각장,instant,high,재검수 수정,공방
 X05989,2,"적 필드 유닛 1,2,3에게 위축상태와 중급중독상태를 3턴간 부여한다",activated,아군 필드 유닛이 모두 비스트 종족,,enemy_field_unit_1,apply_status,status=위축,n_turns:3,high,재검수 수정,공방
 X05989,3,"적 필드 유닛 1,2,3에게 위축상태와 중급중독상태를 3턴간 부여한다",activated,아군 필드 유닛이 모두 비스트 종족,,enemy_field_unit_2,apply_status,status=위축,n_turns:3,high,재검수 수정,공방
@@ -15372,7 +15372,7 @@ X06185,1,"콜"" 카드 1을 ""표휴""카드로 교체 / 하거나, 아군 소�
 X06185,2,"1을 ""표휴""카드로 교체 / 하거나, 아군 소각장 ""타운포탈"" / 또는 ""리콜",activated,아군 소각장에 해당 카드 2장 존재,,ally_discard_pile,destroy,타운포탈 또는 리콜 2,instant,medium,,방어
 X06185,3,후 / 적필드 유닛 1,activated,아군 소각장 타운포탈/리콜 2장 삭제 branch,,enemy_field_unit_1,move_card,무소울-1 후 적 덱으로 이동,instant,medium,자원 감소 및 이동,방어
 X06185,4,"1, 2의",activated,아군 소각장 타운포탈/리콜 2장 삭제 branch,,enemy_field_unit_2,move_card,무소울-1 후 적 덱으로 이동,instant,medium,,방어
-X06186,1,"아군 백필드 숲속성 지형1의 생성 / 무소울을 0으로 변경하고, 변경된 / 수치만큼 아군 필드",activated,,,ally_backfield_terrain,other,soul_production=0,instant,high,재검수 수정,공방
+X06186,1,"아군 백필드 숲속성 지형1의 생성 / 무소울을 0으로 변경하고, 변경된 / 수치만큼 아군 필드",activated,,,ally_backfield_terrain,modify_soul_production,soul_production=0,instant,high,재검수 수정,공방
 X06186,2,아군 필드 유닛 전체의 / AP/HP를 영구히 증가시킨다. / ※ 발동후 아군 핸드/필드,activated,,,all_allies,modify_stats,ap=+(감소한 생성 무소울 수);hp=+(감소한 생성 무소울 수),permanent,medium,재검수 수정,공방
 X06186,3,아군 핸드/필드 유닛이 / 모두 플랜트면 아군 필드,activated,아군 핸드/필드 유닛이 모두 플랜트; 아군 필드 행동가능 플랜트 유닛 1 이상,,ally_field_unit_1,transform_card,뿌리침투,instant,high,,공방
 X06187,1,아군 핸드/필드 3레벨이하 금속속 / 성 유닛1을 각각,activated,대상 금속속성 유닛 레벨≤3,,other,transform_card,메탈프릭S,instant,medium,핸드/필드 전체 대상,공방
@@ -16018,8 +16018,8 @@ X06392,2,"방체 단계별 데미 / 지(최대5)를 주고, 아군 필드 유 / 
 X06393,1,아군 핸드필드 유닛의 능력 종류 / 수가 2이상이면 적 필드 최고 킬 /,activated,아군 핸드/필드 유닛 능력 종류 수≥2; 적 필드 최고 킬 수 유닛 1,,all_enemies,apply_status,status=감전,n_turns:3,high,재검수 수정,공격
 X06393,2,수 유닛에게 감전상태와 천벌상태 / 를 각각 3턴간 부여하고 적 필드 /,activated,아군 핸드/필드 유닛 능력 종류 수≥2; 적 필드 최고 킬 수 유닛 1,,all_enemies,apply_status,status=천벌,n_turns:3,high,재검수 수정,공격
 X06393,3,"에 킬 수 있는 유닛이 없으면 적 / 필드 유닛 전체 DP1, HP2 감소.",activated,아군 핸드/필드 유닛 능력 종류 수≥2; 적 필드 킬 수 있는 유닛 없음,,all_enemies,modify_stats,dp=-1;hp=-2,n_turns:3,high,아이콘 아래 숫자 3=유지 3턴(사용자 확정 12-12),공격
-X06394,1,"아군핸드 암흑속성 카드 1과 적핸 / 드 카드 1, 2, 3의 유소울을 1",activated,,,ally_hand_card_one,other,type=유소울;count=+1;filter=암흑속성 카드1,instant,high,재검수 수정,공방
-X06394,2,증 / 가시키고 적 핸드 빈공간 수만큼 / 아군 다음턴 생성 무소울 증가.,activated,,,enemy_hand_all,other,"type=유소울;count=+1;filter=적 핸드 카드1,2,3",instant,high,재검수 수정,공방
+X06394,1,"아군핸드 암흑속성 카드 1과 적핸 / 드 카드 1, 2, 3의 유소울을 1",activated,,,ally_hand_card_one,modify_unit_soul,type=유소울;count=+1;filter=암흑속성 카드1,instant,high,재검수 수정,공방
+X06394,2,증 / 가시키고 적 핸드 빈공간 수만큼 / 아군 다음턴 생성 무소울 증가.,activated,,,enemy_hand_all,modify_unit_soul,"type=유소울;count=+1;filter=적 핸드 카드1,2,3",instant,high,재검수 수정,공방
 X06394,3,"/ ※ 아군 남은무소울 1이상, 소환 / 소울 모두 유소울이면 아군 덱 맨",activated,,,own_player,generate_soul,type=무소울;count=+(적 핸드 빈공간 수);when=next_turn,instant,high,재검수 수정,공방
 X06394,4,"/ 위에 NCS소울 재생성, 다크서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,create_card,NCS소울 재생성; 아군 덱 맨 위,instant,medium,재검수 수정,공방
 X06394,5," / 위에 NCS소울 재생성, 다크서모 / 닝 히어로+1, 아군 남은무소울=0",activated,아군 남은 무소울≥1; 소환 소울이 모두 유소울,,own_player,modify_hero_point,hero=다크소울;count=+1,instant,medium,재검수 추가,공방
@@ -16400,7 +16400,7 @@ X06529,3,삭제한 해당 아이 / 템 수의 적필드 유닛에게 삭제한 /
 X06530,1,"적 필드 유닛 수만큼 아군 소각장 / ""고대숲의연꽃"", ""성장의우리"" 아 / 이템 삭제 후",activated,,,ally_discard_pile,destroy,card=고대숲의연꽃;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정,방어
 X06530,2,"""성장의우리"" 아 / 이템 삭제 후",activated,,,ally_discard_pile,destroy,card=성장의우리;from=소각장;count=적 필드 유닛 수,instant,high,재검수 수정,방어
 X06530,3,"삭제한 아이템수+1 / 만큼 적 필드 유닛을 맨앞에서 부 / 터 행동불능시키고,",activated,앞서 아이템 삭제 성공,,all_enemies,apply_status,status=행동불능;count=삭제한 아이템 수+1;selection=앞쪽부터,n_turns:1,high,재검수 수정,방어
-X06530,4,행동불능 시킨 유닛 수만큼 적 핸드 전체 유소울을 증가시킨다,activated,행동불능 시킨 유닛 존재,,enemy_hand_all,other,living_soul=+행동불능 시킨 유닛 수,instant,high,재검수 추가,방어
+X06530,4,행동불능 시킨 유닛 수만큼 적 핸드 전체 유소울을 증가시킨다,activated,행동불능 시킨 유닛 존재,,enemy_hand_all,modify_unit_soul,living_soul=+행동불능 시킨 유닛 수,instant,high,재검수 추가,방어
 X06531,1,"아군 소각장 ""동상의열쇠"", ""비밀 / 의동상"" 아이템 수만큼의 적 필드 / 유닛에게 아이템을 장착 유닛이면 / 모든 상태 제거 후 속박1턴,",activated,아이템 장착 적 필드 유닛,,all_enemies,remove_status,status=all;count=아군 소각장 동상의열쇠+비밀의동상 수,instant,high,재검수 수정,방어
 X06531,2,"속박1턴,",activated,아이템 장착 적 필드 유닛,,all_enemies,apply_status,status=속박;count=아군 소각장 동상의열쇠+비밀의동상 수,n_turns:1,high,재검수 수정,방어
 X06531,3,미장 / 착 유닛이면 고갈상태를 1턴 부여,activated,아이템 미장착 적 필드 유닛,,all_enemies,apply_status,status=고갈;count=아군 소각장 동상의열쇠+비밀의동상 수,n_turns:1,high,재검수 수정,방어
@@ -21887,7 +21887,7 @@ X08243,2,"아군 소각장 트윙클 소속 유닛을 1 소각하고,",activated
 X08243,3,아군 핸드 빈공간 1에 트윙클전송진 생성.,activated,,,ally_empty_slot,create_card,card=트윙클전송진;count=1;to=아군 핸드 빈공간,instant,high,재검수 수정,
 X08243,4,아군 필드 트윙클 소속 유닛 전체의 AP 합 절반(내림) 만큼의 레벨 이하인 아군 핸드 트윙클 소속 유닛 1을 아군 필드 빈공간에 복사생성.,activated,트윙클전송진 사용; 핸드 유닛 레벨 ≤ 내림(아군 필드 트윙클 유닛 AP 합/2),,ally_empty_slot,create_card,card=조건에 맞는 아군 핸드 트윙클 유닛 1의 복사;count=1,instant,medium,복사 대상 선택 기준 미확정,
 X08244,1,"적 1파괴시, 적 필드 맨 뒤 유닛 1에게 카오스상태 1턴간 부여.",on_kill,적 1 파괴,,last_enemy_field_unit,apply_status,status=카오스,n_turns:1,high,,
-X08244,2,매턴 소울코스트 시 킬수가 1 감소되며,on_soul_cost,상태=카오스,,self,other,kill_count=-1,instant,low,킬 수 감소 전용 operation 부재; 허용 값 추가 후보: modify_kill_count,
+X08244,2,매턴 소울코스트 시 킬수가 1 감소되며,on_soul_cost,상태=카오스,,self,modify_kill_count,kill_count=-1,instant,low,킬 수 감소 전용 operation 부재; 허용 값 추가 후보: modify_kill_count,
 X08244,3,상태 해제시 킬수가 없으면 파괴.,on_status_end,상태=카오스; 킬 수=0,,self,destroy,,instant,medium,,
 X08244,4,최초발동시나 해당 유닛의 공체합이 0~10 일때 무소울 1을 지불하여 AP/HP+1.,activated,최초 발동 또는 공체합 0~10,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08244,5,해당 유닛의 공체합이 11~19 일때 무소울 2을 AP/HP+1.,activated,공체합 11~19,,self,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
@@ -22114,7 +22114,7 @@ X08290,5,섀도우오라 : 빛소울● - 적 필드 유닛 전체 AP/DP -1(연�
 X08291,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,재검수 수정,
 X08291,2,적 필드 유닛 1에게 카오스 상태를 1턴 부여,activated,히어로 능력 2카운터 소비; 암흑 히어로 레벨≥11,,enemy_field_unit_1,apply_status,status=카오스;turns=1,n_turns:1,medium,재검수 수정,
 X08291,3,공방-4,activated,카오스 상태 부여,,enemy_field_unit_1,modify_stats,ap=-4;dp=-4,n_turns:1,high,재검수 수정,
-X08291,4,매턴 킬수 1감소,on_soul_cost,카오스 상태 보유,,self,other,kill_count=-1,instant,medium,재검수 수정,
+X08291,4,매턴 킬수 1감소,on_soul_cost,카오스 상태 보유,,self,modify_kill_count,kill_count=-1,instant,medium,재검수 수정,
 X08291,5,킬수 없으면 파괴,on_status_end,카오스 상태 해제; 킬수=0,,self,destroy,자신 파괴,instant,high,카오스 상태,
 X08292,1,해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,재검수 수정,
 X08292,2,아군 필드 유닛 1의 킬을 1 증가,activated,히어로 능력 3카운터 소비; 불속성 히어로 레벨≥11,,ally_field_unit_1,modify_stats,kill=+1,n_turns:1,high,재검수 수정,
@@ -23795,7 +23795,7 @@ X08677,3,"방어시, 상대가 상태보유 유닛이면 받는 피해 2점 감�
 X08677,4,"AP-1, DP-1, HP-1",passive,하급 중독 상태 보유,,self,modify_stats,ap=-1;dp=-1;hp=-1,while_on_field,high,재검수 수정,
 X08677,5,HP-3,passive,중급 중독 상태 보유,,self,modify_stats,hp=-3,while_on_field,high,재검수 수정,
 X08677,6,"AP-1, DP-2, HP-4",passive,상급 중독 상태 보유,,self,modify_stats,ap=-1;dp=-2;hp=-4,while_on_field,high,재검수 수정,
-X08678,1,"AP 1 이상 공격시, 상대 킬수를 1 증가시키고 업화상태를 1턴간 부여한다.",on_attack,AP 1 이상,,opponent,other,kill_count=+1,instant,medium,재검수 수정,
+X08678,1,"AP 1 이상 공격시, 상대 킬수를 1 증가시키고 업화상태를 1턴간 부여한다.",on_attack,AP 1 이상,,opponent,modify_kill_count,kill_count=+1,instant,medium,재검수 수정,
 X08678,2,업화상태를 1턴간 부여한다.,on_attack,AP 1 이상,,opponent,apply_status,status=업화;turns=1,n_turns:1,high,재검수 수정,
 X08678,3,자신의 킬수x2로 HP 감소.,passive,업화 상태,,self,modify_stats,hp=-(자신의 킬수×2),while_on_field,medium,재검수 수정,
 X08679,1,"AP 1 이상 공격시, 상대 등급에 따라 추가데미지를 준다.",on_attack,AP 1 이상,,self,add_bonus_damage,damage=+(레전드·에픽·시크릿·아레나 +1; 이벤트·스페셜·레어 +2; 언커먼·커먼 +3);filter=피해량 가산,this_attack,medium,재검수 수정,
@@ -25142,31 +25142,31 @@ X08994,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,상�
 X08994,2,소환시 하급생명회복 상태를 1턴간 부여,on_summon,,,self,apply_status,status=하급생명회복,n_turns:1,high,재검수 추가,
 X08994,3,하급생명회복 상태 : HP+1,on_status_start,,,self,modify_stats,hp=+1,n_turns:1,high,재검수 추가,
 X08995,1,다크파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=다크 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X08995,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X08995,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X08995,3,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08995,4,"다크파워(히어로, 1카운터) : 사용시, 아군 필드 암흑속성 유닛 1,2의 AP / HP를 1만큼 증가시킵니다.",activated,"아군 필드 암흑속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08996,1,파이어파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=파이어 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X08996,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X08996,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X08996,3,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08996,4,"파이어파워(히어로, 1카운터) : 사용시, 아군 필드 불속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 불속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08997,1,워터파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=워터 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X08997,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X08997,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X08997,3,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08997,4,"워터파워(히어로, 1카운터) : 사용시, 아군 필드 물속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 물속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08998,1,포레스트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=포레스트 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X08998,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X08998,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X08998,3,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08998,4,"포레스트파워(히어로, 1카운터) : 사용시, 아군 필드 숲속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다",activated,"아군 필드 숲속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08999,1,메탈파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=메탈 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X08999,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X08999,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X08999,3,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X08999,4,"메탈파워(히어로, 1카운터) : 사용시, 아군 필드 금속속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 금속속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X09000,1,랜드파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=랜드 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X09000,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09000,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09000,3,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X09000,4,"랜드파워(히어로, 1카운터) : 사용시, 아군 필드 대지속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 대지속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X09001,1,세인트파워(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다.,on_attack,,,own_player,modify_hero_point,hero_point=세인트 히어로 능력 카운터;value=+1파워,instant,medium,재검수 수정,
-X09001,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09001,2,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09001,3,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_1,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X09001,4,"◆ 세인트파워(히어로, 1카운터) : 사용시, 아군 필드 빛속성 유닛 1,2의 AP / HP를 1만큼 증가시킨다.",activated,"아군 필드 빛속성 유닛 1,2",,ally_field_unit_2,modify_stats,ap=+1;hp=+1,n_turns:1,medium,재검수 수정,
 X09002,1,"무한의제물 : AP1이상 공격시, 적 소각장 유닛을 4장 삭제한 후 적 행동 가능한 다음 유닛 1을 ""데브""로 교체한다.",on_attack,"AP 1 이상 공격, 적 소각장 유닛 4장 이상",,enemy_discard_pile,destroy,count=4;filter=적 소각장 유닛 카드,instant,medium,재검수 수정,
@@ -25663,37 +25663,37 @@ X09133,1,필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다,o
 X09133,2,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 버마 유닛 수),persistent,medium,재검수 수정,
 X09133,3,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,,self,modify_stats,hp=+(자신 제외 핸드·필드 네퍼 유닛 수),persistent,medium,재검수 추가,
 X09133,4,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가",passive,뇌광의 유대 상태 보유,,self,modify_stats,ap=+(자신 제외 핸드·필드 티아 유닛 수);hp=+(자신 제외 핸드·필드 티아 유닛 수),persistent,medium,재검수 추가,
-X09134,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09134,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09134,2,해당 유닛은 필드 소환시 상실의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=상실의유대;turns=무한턴,persistent,high,재검수 수정,
 X09134,3,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 스니치 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 스니치 유닛 수),persistent,medium,재검수 수정,
 X09134,4,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 터스트 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 터스트 유닛 수),persistent,medium,재검수 수정,
 X09134,5,"상실의 유대 : 자신을 제외한 핸드 필드 [스니치] 유닛 수만큼 AP가 증가, [터스트] 유닛 수만큼 HP가 증가, [게프] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 게프 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 게프 유닛 수);hp=+(자신 제외 핸드·필드 게프 유닛 수),persistent,medium,재검수 수정,
-X09135,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09135,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09135,2,해당 유닛은 필드 소환시 폭염의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=폭염의유대;turns=무한턴,persistent,high,재검수 수정,
 X09135,3,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 팔리시 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 팔리시 유닛 수),persistent,medium,재검수 수정,
 X09135,4,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 베니아 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 베니아 유닛 수),persistent,medium,재검수 수정,
 X09135,5,"폭염의 유대 : 자신을 제외한 핸드 필드 [팔리시] 유닛 수만큼 AP가 증가, [베니아] 유닛 수만큼 HP가 증가, [디컨] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 디컨 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 디컨 유닛 수);hp=+(자신 제외 핸드·필드 디컨 유닛 수),persistent,medium,재검수 수정,
-X09136,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09136,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09136,2,해당 유닛은 필드 소환시 북극의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=북극의유대;turns=무한턴,persistent,high,재검수 수정,
 X09136,3,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트윈폴 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 트윈폴 유닛 수),persistent,medium,재검수 수정,
 X09136,4,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴락 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 폴락 유닛 수),persistent,medium,재검수 수정,
 X09136,5,"북극의 유대 : 자신을 제외한 핸드 필드 [트윈폴] 유닛 수만큼 AP가 증가, [폴락] 유닛 수만큼 HP가 증가, [폴칸] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 폴칸 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 폴칸 유닛 수);hp=+(자신 제외 핸드·필드 폴칸 유닛 수),persistent,medium,재검수 수정,
-X09137,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09137,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09137,2,해당 유닛은 필드 소환시 작은자의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=작은자의유대;turns=무한턴,persistent,high,재검수 수정,
 X09137,3,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 닉키 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 닉키 유닛 수),persistent,medium,재검수 수정,
 X09137,4,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 히트브로 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 히트브로 유닛 수),persistent,medium,재검수 수정,
 X09137,5,"작은자의 유대 : 자신을 제외한 핸드 필드 [닉키] 유닛 수만큼 AP가 증가, [히트브로] 유닛 수만큼 HP가 증가, [프린] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 프린 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 프린 유닛 수);hp=+(자신 제외 핸드·필드 프린 유닛 수),persistent,medium,재검수 수정,
-X09138,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09138,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09138,2,해당 유닛은 필드 소환시 기갑의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=기갑의유대;turns=무한턴,persistent,high,재검수 수정,
 X09138,3,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 엉클빅 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 엉클빅 유닛 수),persistent,medium,재검수 수정,
 X09138,4,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 레이어 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 레이어 유닛 수),persistent,medium,재검수 수정,
 X09138,5,"기갑의 유대 : 자신을 제외한 핸드 필드 [엉클빅] 유닛 수만큼 AP가 증가, [레이어] 유닛 수만큼 HP가 증가, [퍼렌] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 퍼렌 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 퍼렌 유닛 수);hp=+(자신 제외 핸드·필드 퍼렌 유닛 수),persistent,medium,재검수 수정,
-X09139,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09139,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09139,2,해당 유닛은 필드 소환시 지저의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=지저의유대;turns=무한턴,persistent,high,재검수 수정,
 X09139,3,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 슬린 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 슬린 유닛 수),persistent,medium,재검수 수정,
 X09139,4,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 드레일 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 드레일 유닛 수),persistent,medium,재검수 수정,
 X09139,5,"지저의 유대 : 자신을 제외한 핸드 필드 [슬린] 유닛 수만큼 AP가 증가, [드레일] 유닛 수만큼 HP가 증가, [트론] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 트론 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 트론 유닛 수);hp=+(자신 제외 핸드·필드 트론 유닛 수),persistent,medium,재검수 수정,
-X09140,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,other,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
+X09140,1,"커즈드밀 : 자신 파괴시, 공격한 적 필드 유닛의 무소울이 1 영구 증가.",on_destroy,,,enemy_field_unit_1,modify_unit_soul,type=무소울;count=+1;filter=공격한 적 유닛 소환 소울,permanent,medium,재검수 수정,
 X09140,2,해당 유닛은 필드 소환시 뇌광의 유대 상태가 무한턴 부여됩니다.,on_summon,,,self,apply_status,status=뇌광의유대;turns=무한턴,persistent,high,재검수 수정,
 X09140,3,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 버마 유닛 수,,self,modify_stats,ap=+(자신 제외 핸드·필드 버마 유닛 수),persistent,medium,재검수 수정,
 X09140,4,"뇌광의 유대 : 자신을 제외한 핸드 필드 [버마] 유닛 수만큼 AP가 증가, [네퍼] 유닛 수만큼 HP가 증가, [티아] 유닛 수 만큼 AP,HP가 증가.",on_status_start,자신 제외 핸드·필드 네퍼 유닛 수,,self,modify_stats,hp=+(자신 제외 핸드·필드 네퍼 유닛 수),persistent,medium,재검수 수정,
