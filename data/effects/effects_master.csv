@@ -9450,7 +9450,7 @@ X03459,2,LP=0,activated,앞 단계 능력치 감소 적용 후,,own_player,modif
 X03460,1,순수한영혼으로 / 교체한다,activated,적군 맨 뒤 유닛 레벨 ≥ 5,,last_enemy_field_unit,transform_card,card=순수한영혼,instant,high,카드 교체 결과가 필드에 남으므로 persistent; 기간정리1210:R1,공격
 X03461,1,적군 유닛 1에 / 게 HP 데미지를 준다.,activated,,,enemy_field_unit_1,deal_damage,damage=아군 필드 마법능력 유닛1의 레벨;order=HP,instant,high,,공격
 X03462,1,각각 자신의 킬수x2만큼 / AP/HP를 감소 시킨후,activated,아이템 미착용 적군 유닛,,all_enemies,modify_stats,ap=-(각 대상 자신의 킬 수×2);hp=-(각 대상 자신의 킬 수×2),n_turns:1,high,,공격
-X03462,2,적 킬수 = 0,activated,아이템 미착용 적군 유닛,,all_enemies,set_stats,kill=0,n_turns:1,low,'적 킬수'가 적 플레이어의 누적 킬수인지 적 필드 유닛별 킬수인지 원문만으로 확정할 수 없어 대상·실행 방식을 보류; 기간정리1210:R2/Q3,공격
+X03462,2,적 킬수 = 0,activated,아이템 미착용 적군 유닛,,all_enemies,set_stats,kill=0;targets=아이템 미착용 적 유닛,n_turns:1,high,대상이 된 적 유닛들의 킬수가 0 (12-17 사용자 확정),공격
 X03463,1,적 마법1 다음 유닛1 파괴.,activated,,,next_enemy_field_unit,destroy,,instant,high,적 필드 마법1의 다음 위치 유닛을 파괴,공격
 X03463,2,사신홀수 / 짝수베기 교체후,activated,발동 후 아군 핸드에 이름에 '사신'이 포함된 마법 존재; 아군 핸드 유닛1 레벨 홀짝 조건,,slot_card,transform_card,card=사신홀수베기 또는 사신짝수베기;target=적 필드 마법1,instant,medium,"복합. 능력_규칙설명에 따르면 아군 핸드 유닛1 레벨이 홀수면 사신짝수베기, 짝수면 사신홀수베기로 변경. 적 필드 마법1이 대상이며 카드 교체 결과가 유지됨; 기간정리1210:R1",공격
 X03463,3,아군 핸드 / 카드1 파괴.,activated,앞 단계의 사신 마법 존재 조건 충족 후,,ally_hand_card_one,destroy,target=아군 핸드 카드1,instant,medium,복합. 조건 분기 후 아군 핸드 카드1 파괴,공격
