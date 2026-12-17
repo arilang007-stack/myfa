@@ -8981,7 +8981,7 @@ X03176,1,마법 발동 턴수가 다음턴의 / 대지소울이 된다,activated
 X03177,1,적군전체 코인확률이 필드 / 번호 ×10 만큼 감소한다,activated,,,all_enemies,modify_coin,coin_rate=-(각 유닛 슬롯 번호×10%),n_turns:1,high,기간정리1210:R2/Q3,방어
 X03178,1,아군유닛1 코인수 만큼 / 아군유닛1 ▼DP 이 된다,activated,,,ally_field_unit_1,set_stats,dp=아군 유닛1 코인 수,n_turns:1,medium,▼DP 부여; 기간정리1210:R2/Q3,방어
 X03178,2,아군유닛1 ▼DP,activated,,,ally_field_unit_1,set_symbol,symbol=▼;filter=DP,n_turns:1,high,눈대조 추가: ▼ 기호,방어
-X03179,1,아군초기덱수 - 현재 덱 수 / 만큼 적군 장비/마법/만능 / 능력 유닛 공/방을 단계별 / 로 감소시킨다,activated,,,all_enemies,modify_stats,amount=아군 초기 덱 수-현재 덱 수;stats=AP/DP;abilities=장비/마법/만능,n_turns:1,low,단계별 감소 산식 불명; 야수 제외,공격
+X03179,1,아군초기덱수 - 현재 덱 수 / 만큼 적군 장비/마법/만능 / 능력 유닛 공/방을 단계별 / 로 감소시킨다,activated,,,all_enemies,modify_stats,amount=아군 초기 덱 수-현재 덱 수;stats=AP/DP;abilities=장비/마법/만능;mode=합계를 앞 유닛부터 0까지 깎고 남으면 다음 유닛,n_turns:1,medium,합계를 앞에서부터 나눠 깎음 (12-17 사용자 확정; AP와 DP에 각각 같은 합계 적용은 추정),공격
 X03180,1,"아군 마법능력 유닛에게 / ""글래스소드""를 장착",activated,,,all_allies,equip_rule,item=글래스소드;target=마법능력 유닛,while_equipped,high,,공격
 X03180,2,그수 / 만큼 다음턴 무소울 감소,turn_start,,,own_player,generate_soul,type=무소울;count=-(장착된 글래스소드 수),instant,medium,,공격
 X03180,3,방어무시,passive,공격시,,equipped_unit,grant_skill,skill=방어무시,while_equipped,high,글래스소드 특수기술,공격
