@@ -12962,7 +12962,7 @@ X05290,1,"아군 필 / 드 다음 위치에 눈보라, 환청, 얼 / 음돌풍, 
 X05290,2,소환된 카드 수 절 / 반(내림)만큼 아군 다음 턴 생성 / 무소울 감소,activated,,,own_player,generate_soul,type=무소울;count=-(소환 카드 수 절반(내림));when=next_turn,instant,medium,재검수 수정,공격
 X05291,1,적 필드 유닛1과 적 맨 뒤 유닛1 / 중 DP가 낮은 유닛을 행동불능시 / 키고,activated,적 필드 유닛 수≥2,,enemy_field_unit_1,apply_status,status=행동불능;filter=DP가 더 낮은 쪽(적 필드 유닛1 또는 맨 뒤 유닛),n_turns:1,medium,재검수 수정,방어
 X05291,2,DP가 동일할 경우 적 필드 / 유닛 수만큼 아군 필드 유닛 1의 / DP가 증가하고,activated,적 필드 유닛1과 맨 뒤 유닛 DP 동일,,ally_field_unit_1,modify_stats,dp=+(적 필드 유닛 수),n_turns:1,medium,재검수 수정,방어
-X05291,3,적 필드 유닛1의 / AP가 감소한다,activated,적 필드 유닛1과 맨 뒤 유닛 DP 동일,,enemy_field_unit_1,modify_stats,ap=-(미기재),n_turns:1,low,재검수 수정,방어
+X05291,3,적 필드 유닛1의 / AP가 감소한다,activated,적 필드 유닛1과 맨 뒤 유닛 DP 동일,,enemy_field_unit_1,modify_stats,ap=-(적 필드 유닛 수),n_turns:1,medium,"감소량은 앞 문장의 ""적 필드 유닛 수만큼""이 이어짐(해석)",방어
 X05292,1,턴의 일의 / 자리가 짝수면 아군 필드 빈공간 / 만큼 다음 게임턴이 증가,activated,현재 게임 턴 일의 자리 짝수,,game,modify_game_turn,다음 게임턴 증가량=아군 필드 빈공간 수,instant,medium,복합,공격
 X05292,2,홀 / 수면 일의자리만큼 아군 소각장을 / 소각하고,activated,현재 게임 턴 일의 자리 홀수,,ally_discard_pile,discard_card,아군 소각장 카드 소각 수=현재 턴 일의 자리 숫자,instant,medium,복합,공격
 X05292,3,소각한 카드 수만큼 적 / 필드 맨 뒤 유닛1 HP 데미지,activated,현재 게임 턴 일의 자리 홀수,,last_enemy_field_unit,deal_damage,damage=소각 카드 수;order=HP,instant,medium,재검수 수정,공격
