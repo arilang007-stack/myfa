@@ -15861,7 +15861,7 @@ X06337,2, HP 단계별 데미지 후 / 적 핸드에 위치한 이름 수가 4�
 X06338,1,아군적군 필드유닛 전체의 HP를 / 1 감소시킨 후 감소수치 합만큼인 / 공체를 가진,activated,,,all_allies,modify_stats,hp=-1,n_turns:1,high,재검수 수정,공방
 X06338,2,아군적군 필드유닛 전체의 HP를 / 1 감소시킨 후 감소수치 합만큼인 / 공체를 가진,activated,,,all_enemies,modify_stats,hp=-1,n_turns:1,high,재검수 추가,공방
 X06338,3,"""저승사자"" 1을 아군 / 필드 맨 뒤에 행동불능으로 소환. / ※발동시 아군필드 저승사자",activated,,,last_ally_field_unit,create_card,card=저승사자;ap/hp=감소된 HP 수치 합;to=last;action_state=disabled,instant,medium,감소 수치 합은 각 유닛의 HP-1 합으로 해석,공방
-X06338,4,"존재 / , 방어턴이면 적필드 1,2,3 각각 / 1,2,3 데미지 후 행가소환 변경.",activated,아군 필드에 저승사자 존재; 현재 방어턴,,enemy_field_unit_1,deal_damage,"damage=1,2,3;targets=적 필드 유닛1,2,3;order=HP 단계별",instant,low,"원문 '각각 1,2,3 데미지 후 행가소환 변경' 문구 오탈자/의미 불명확",공방
+X06338,4,"존재 / , 방어턴이면 적필드 1,2,3 각각 / 1,2,3 데미지 후 행가소환 변경.",activated,아군 필드에 저승사자 존재; 현재 방어턴,,enemy_field_unit_1,deal_damage,"damage=1,2,3;targets=적 필드 유닛1,2,3;order=HP 단계별",instant,medium,행가소환 변경=이번에 소환하는 저승사자를 행동가능으로 (추정),공방
 X06339,1,"적 필드에 위치한 HP가 가장 높 / 은 유닛1을 ""적용""",activated,,,enemy_field_unit_1,transform_card,to=적용;target=적 필드 최고 HP 유닛1,instant,medium,특이사항의 적룡 설명과 카드명 '적용'이 상충,공격
 X06339,2, 유닛으로 교체 / 하여 적 필드 맨 뒤에 행동가능으 / 로 이동시킨,activated,,,enemy_field_unit_1,move_card,card=변경된 유닛;to=적 필드 맨 뒤;action_state=active,instant,high,,공격
 X06339,3," 후 아군 핸드 빈공간 / 에 ""도깨비불"" 마법1을 생성한다.",activated,,,ally_hand_all,create_card,card=도깨비불 마법1;to=아군 핸드 빈공간,instant,high,,공격
@@ -16113,7 +16113,7 @@ X06422,3, 파괴 유닛의 / 이름수 절반(올림)만큼 아군 필드 / 소�
 X06423,1,아군 필드 헬시리온 소속 유닛 수 / 이하인 레벨의 아군/적군 필드 마 / 법,activated,,,slot_card,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 아군 필드 마법;to=아군 핸드 빈공간,instant,medium,재검수 수정,공방
 X06423,2,"전체를 각각 아군/적군의 핸드 / 빈공간으로 이동시킨 후, / 이동한 마법 수만큼인",activated,,,slot_card,move_card,card=레벨≤아군 필드 헬시리온 소속 유닛 수인 적 필드 마법;to=적 핸드 빈공간,instant,medium,재검수 수정,공방
 X06423,3,아군 필드 / 헬시리온 소속 유닛 공격 코인을 / +9C1로 영구히 교체한다.,activated,,,all_allies,modify_coin,attack_coin=+9C1;count=이동한 마법 수;filter=아군 필드 헬시리온 소속 유닛,permanent,high,,공방
-X06424,1,"아군 핸드필드에 빛바람용병단 소 / 속 유닛이 가장 많으면, 적 필드 / 최저레벨 유닛 1의 이름 수 절반 / (올림)만큼 적 필드 유닛 1,2,3의 / AP/HP를 나눈다.(올림)",activated,아군 핸드/필드 빛바람용병단 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,set_stats,"ap=ceil(현재 AP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));hp=ceil(현재 HP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));targets=적 필드 유닛1,2,3",n_turns:1,low,나눗셈 분모 및 대상별 적용은 원문 표현상 불명확,방어
+X06424,1,"아군 핸드필드에 빛바람용병단 소 / 속 유닛이 가장 많으면, 적 필드 / 최저레벨 유닛 1의 이름 수 절반 / (올림)만큼 적 필드 유닛 1,2,3의 / AP/HP를 나눈다.(올림)",activated,아군 핸드/필드 빛바람용병단 유닛 수가 가장 많음(전체의 절반 초과),,enemy_field_unit_1,set_stats,"ap=ceil(현재 AP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));hp=ceil(현재 HP/ceil(적 필드 최저레벨 유닛 이름 글자 수/2));targets=적 필드 유닛1,2,3",n_turns:1,medium,원문 그대로: 이름 수 절반(올림)으로 AP/HP를 나눔(올림),방어
 X06425,1,아군 핸드 슬롯 1에 위치한 카드 / 를 적 필드 또는 핸드 마법 1과 / 동일하게 1레벨 감소한 NCS소울,activated,아군 핸드 슬롯1 카드 존재,,ally_hand_card_one,transform_card,card=아군 핸드 슬롯1;to=적 필드 마법1 또는 적 핸드 마법1과 동일한 카드;level=-1;soul=NCS,instant,medium,재검수 수정,공방
 X06425,2,"/ 로 교체하고, 아군 핸드 슬롯 1에 / 카드가 없으면 적 필드 카드 1을 / 적 핸드 빈공간으로 이동시킨다.",activated,아군 핸드 슬롯1 카드 없음; 적 핸드 빈공간 존재,,enemy_field_unit_1,move_card,card=적 필드 카드1;to=적 핸드 빈공간,instant,high,,공방
 X06426,1,아군 핸드 LP=1 이하인 불속성 지 / 형 1을 아군 백필드 맨 뒤로 이동 /,activated,핸드 LP≤1 불속성 지형 1,,ally_hand_card_one,move_card,to=아군 백필드 맨 뒤,instant,high,재검수 수정,공격
