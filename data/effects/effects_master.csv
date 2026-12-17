@@ -10982,7 +10982,7 @@ X04378,3,하프데드바디로 교체한다.,activated,앞 단계에서 교체�
 X04378,4,"적 필드유닛 1,2 행동불능.",activated,앞 단계에서 적군 유닛 교체 실패,,enemy_field_unit_1,apply_status,status=행동불능,n_turns:1,high,재검수 수정,공방
 X04378,5,"적 필드유닛 1,2 행동불능.",activated,앞 단계에서 적군 유닛 교체 실패,,enemy_field_unit_2,apply_status,status=행동불능,n_turns:1,high,재검수 추가,공방
 X04378,6,망자의 휴식처 1을 생성.,activated,아군 핸드나 필드에 다크마스터 존재,,ally_backfield_terrain,create_card,card=망자의휴식처;count=1;to=아군 백필드 맨 뒤,instant,high,다크마스터가 아군 핸드나 필드에 있으면 아군 백필드 맨 뒤에 망자의 휴식처 1장 생성.,공방
-X04379,1,신비의바다 유닛을 아군 필드 다음 위치에 소환하고,activated,아군 백필드 생성 유소울이 모두 물,,next_ally_field_unit,create_card,card=신비의바다;variant=아군 핸드나 필드에 워터마스터 존재시 강화형;count=아군 백필드 파도지대 수;to=아군 필드 다음 위치,instant,high,워터마스터가 아군 핸드나 필드에 있으면 별도 추가 소환이 아니라 강화형 신비의바다 유닛으로 소환하는 분기.,공방
+X04379,1,신비의바다 유닛을 아군 필드 다음 위치에 소환하고,activated,아군 백필드 생성 유소울이 모두 물,,next_ally_field_unit,create_card,card=신비의바다;variant=아군 핸드나 필드에 워터마스터 존재시 강화형;count=아군 백필드 파도지대 수;to=아군 필드 다음 위치,instant,high,"워터마스터가 아군 핸드나 필드에 있으면 별도 추가 소환이 아니라 강화형 신비의바다 유닛으로 소환하는 분기. / 12-17 사용자 확정: 소환 대상은 DB 카드 기본형 U03653(●●●○ ▼5/0/4), 강화형 U09001(●●●○ ▼7/0/6). 둘 다 이름 신비의바다, 카드 그림은 5레벨 유닛 U06500과 같음",공방
 X04379,2,소환수가 3이상이면 아군 백필드지형 1을 심해로 교체한다.,activated,앞 단계 소환 수≥3,,ally_backfield_terrain,transform_card,card=심해;target=아군 백필드 지형1,instant,high,소환 수가 3 이상이면 아군 백필드 지형1을 심해로 교체.,공방
 X04380,1,아군 필드 유닛 1에게 2턴간 데스상태 부여,activated,,,ally_field_unit_1,apply_status,status=데스,n_turns:2,high,아군 필드 유닛1에게 데스 상태 2턴.,공격
 X04380,2,해당 유닛의 레벨 미만 적 필드 최고레벨 유닛 1에게 데스상태 2턴간 부여,activated,앞 단계 아군 유닛 레벨보다 낮은 적군 필드 유닛 중 최고 레벨,,enemy_field_unit_highest_level,apply_status,status=데스;selection=조건을 만족하는 최고 레벨 유닛;tie_break=적군 필드 앞쪽부터,n_turns:2,high,재검수 수정,공격
