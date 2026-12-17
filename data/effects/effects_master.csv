@@ -9151,7 +9151,7 @@ X03269,5,AP DP 감소수치만큼 HP가 증가,activated,,,enemy_field_unit_2,mo
 X03269,6,AP DP 감소수치만큼 HP가 증가,activated,,,enemy_field_unit_3,modify_stats,hp=+(감소한 AP+DP 합),n_turns:1,medium,눈대조 추가: 유닛 3,공격
 X03270,1,아군 적군 유닛의 합 이하 / lv의 적군 핸드 마법을 아군 / 필드 빈공간 수만큼 소멸,activated,마법 레벨 ≤ 아군·적군 필드 유닛 수 합,,enemy_hand_unit_one,destroy,count=아군 필드 빈 공간 수;target=적 핸드 마법;mode=소멸,instant,medium,,공격
 X03271,1,핸드 아이템 1을 파괴한 후,activated,,,own_player,destroy,item=아군 핸드 아이템1,instant,high,,방어
-X03271,2,그 자리에 적 마법 1을 / 금속 소울로 바꾼 후 이동,activated,,,enemy_field_unit_1,transform_card,card=금속소울;from=적 마법1;to=아군 핸드,instant,low,핸드 아이템이 있던 자리의 의미가 불명확,방어
+X03271,2,그 자리에 적 마법 1을 / 금속 소울로 바꾼 후 이동,activated,,,enemy_field_unit_1,transform_card,card=적 핸드 마법 1;to=파괴한 아이템이 있던 아군 핸드 자리;소환조건을 금속 소울로 변경,instant,medium,적 마법을 빼앗아 소환 소울을 금속으로 바꿔 가져옴 (12-17 사용자 확정),방어
 X03272,1,아군 핸드 아이템 파괴,activated,,,own_player,destroy,items=아군 핸드 아이템 전체,instant,high,,공방
 X03272,2,파괴수만큼 소각장 맨위 / 유닛 핸드로 소환,activated,,,ally_hand_all,move_card,count=파괴된 아이템 수;from=아군 소각장 맨 위 유닛;to=아군 핸드,instant,high,,공방
 X03273,1,적군 유닛 자신의 유지비 / 만큼 각각 자신의 AP DP / 감소 시킨다,activated,,,all_enemies,modify_stats,ap=-(각 유닛 유지비);dp=-(각 유닛 유지비),n_turns:1,high,기간정리1210:R2/Q3,공격
