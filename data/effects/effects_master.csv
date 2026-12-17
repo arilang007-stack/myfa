@@ -8554,7 +8554,7 @@ X02920,1,상대의 마법능력 / 유니트1을 파괴한다.,activated,아군 �
 X02921,1,아군야수하나파괴 후,activated,야수능력,,ally_field_unit_1,destroy,count=1,instant,high,,방어
 X02921,2,다음 / 유니트에 공방체 증가 / 특수기술을 부여.,activated,앞 행에서 파괴한 야수 다음 유닛,,next_ally_field_unit,other,파괴한 야수의 AP/DP/HP만큼 증가; 파괴한 야수의 특수기술 부여,n_turns:1,medium,받는 것=야수의 공방체+특수기술 (12-17 사용자 확정; 지속은 원문에 없음),방어
 X02922,1,소각장에 있는 유니트수가 / 다음턴 무소울로 생성된다.,turn_start,다음 턴; 소각장 유닛 수,,own_player,generate_soul,type=무소울;count=소각장 유닛 수;when=next_turn,instant,high,,방어
-X02922,2,소각장 유니트는 사라진다.,turn_start,다음 턴 소울 생성 처리 시,,ally_discard_pile,discard_card,count=all;from=아군 소각장;type=유닛,instant,low,소각장 유닛 카드 제거. 마스터 8장 추가 허용값 discard_card 사용,방어
+X02922,2,소각장 유니트는 사라진다.,turn_start,다음 턴 소울 생성 처리 시,,ally_discard_pile,discard_card,count=all;from=아군 소각장;type=유닛,instant,medium,"""다음 턴 무소울""이 내게 생기므로 아군 소각장의 유닛으로 봄 (해석)",방어
 X02923,1,아이템을 착용한 적군의 / 유니트는 자신의 AP만큼 / HP에 데미지를 입는다.,activated,아이템 착용,,all_enemies,deal_damage,hp=대상 자신의 AP,instant,high,능력 규칙 설명: HP 데미지는 DP와 관계없이 HP 감소,공격
 X02924,1,DP를 AP에 더한다.,activated,장비능력,,all_allies,set_attack_power,AP=AP+자신의 DP,n_turns:1,high,기간정리1210:R2/Q3,공격
 X02925,1,아군 유니트가 모두 소멸되 / 고,activated,,,all_allies,other,remove_from_field=all;mode=소멸,instant,medium,소멸=소각장 이동 (12-11 사용자 확정),방어
@@ -14965,7 +14965,10 @@ X06056,4,디스히어로 : 마법 발동후 적이 보유한 첫번째 히어로
 X06057,1,"적 필드 맨앞, 맨뒤 유닛에게 각각 방체 단계별 데미지",activated,아군 백필드 금속속성 지형 존재,,last_enemy_field_unit,deal_damage,damage=금속속성 지형1 이름 수×이름부족수;order=DP→HP,instant,medium,재검수 수정,공격
 X06057,2,"아군 백필 / 드에 위치한 LP=1이상 금속속성 / 지형1을 ""가려진하늘""로 교체",activated,아군 백필드 LP≥1 금속속성 지형 존재,,ally_backfield_terrain,transform_card,가려진하늘,instant,high,,공격
 X06057,3,디스히어로 : 마법 발동후 적이 보유한 첫번째 히어로능력을 제거한다.,activated,,,opponent,remove_hero_counter,상대가 보유한 첫번째 히어로능력 제거,instant,high,디스히어로 공통효과,공격
-X06058,1,AP/HP,activated,,,all_allies,modify_stats,ap=+(동일 능력 유닛 수);hp=+(동일 능력 유닛 수),n_turns:1,low,rules 예시: 같은 능력 유닛이 하나뿐이어도 +1. 아군 유닛 전체에 핸드 포함 여부 불명확,방어
+X06058,1,적 필드 유닛 1을 적 핸드 빈공간 / 으로 이동시킨후,activated,,,enemy_field_unit_1,move_card,적 핸드 빈공간으로 이동,instant,high,원문과 다른 행이 들어 있어 원문대로 다시 작성 (12-17),방어
+X06058,2,슬롯 번호가 1이면 적 필드 유닛 / 전체의 AP/HP를 2 감소시키고,activated,이동한 핸드 슬롯=1,,all_enemies,modify_stats,ap=-2;hp=-2,n_turns:1,high,원문과 다른 행이 들어 있어 원문대로 다시 작성 (12-17),방어
+X06058,3,슬롯 번호+1만큼 적 필드 최고레 / 벨 유닛1의 AP/HP를 감소시킨다,activated,이동한 핸드 슬롯≥2,,enemy_field_unit_highest_level,modify_stats,ap=-(슬롯 번호+1);hp=-(슬롯 번호+1),n_turns:1,high,원문과 다른 행이 들어 있어 원문대로 다시 작성 (12-17),방어
+X06058,4,디스히어로 카드,activated,,,enemy_player,remove_ability,적의 첫번째 히어로 능력 제거,permanent,high,원문과 다른 행이 들어 있어 원문대로 다시 작성 (12-17),방어
 X06059,1,"적 필드 유닛 1,2,3의 AP/HP를 / 각각 자신의 HP -",activated,대상 HP≥레벨,,enemy_field_unit_1,modify_stats,ap=-(대상 자신의 HP-레벨);hp=-(대상 자신의 HP-레벨),n_turns:1,medium,재검수 수정,방어
 X06059,2,자신의 레벨,activated,대상 HP≥레벨,,enemy_field_unit_2,modify_stats,ap=-(대상 자신의 HP-레벨);hp=-(대상 자신의 HP-레벨),n_turns:1,medium,재검수 수정,방어
 X06059,3,자신의 레벨 / 만큼,activated,대상 HP≥레벨,,enemy_field_unit_3,modify_stats,ap=-(대상 자신의 HP-레벨);hp=-(대상 자신의 HP-레벨),n_turns:1,medium,재검수 수정,방어
