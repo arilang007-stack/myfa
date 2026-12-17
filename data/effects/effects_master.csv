@@ -26721,7 +26721,7 @@ X09394,1,"적 필드 맨 앞, 맨 뒤 유닛의 HP 영구히 2 감소시킨 후"
 X09394,2,"적 필드 맨 앞, 맨 뒤 유닛의 HP 영구히 2 감소시킨 후",activated,,,last_enemy_field_unit,modify_stats,hp=-2,permanent,high,맨 뒤,공격
 X09394,3,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=세크레타(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,,공격
 X09395,1,아군 필드 유닛 전체 영구히 방 1씩 증가,activated,,,all_allies,modify_stats,dp=+1,permanent,high,,방어
-X09395,2,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=데메툼(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,,방어
+X09395,2,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=테메툼(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,,방어
 X09396,1,아군 필드 유닛 전체 영구히 공 2씩 증가,activated,,,all_allies,modify_stats,ap=+2,permanent,high,,공격
 X09396,2,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=데스티니(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,,공격
 X09397,1,적 필드 유닛 전체 영구히 공방 1씩 감소,activated,,,all_enemies,modify_stats,ap=-1;dp=-1,permanent,high,,공격
