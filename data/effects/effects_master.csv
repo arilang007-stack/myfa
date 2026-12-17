@@ -16255,7 +16255,7 @@ X06473,2,"이동 카드의 이름 수만큼 / 적 필드 유닛 1,2 각각 HP �
 X06473,3,"이동 카드의 이름부족 수만큼 적 / 필드 유닛 1,2 각각 AP 감소.",activated,아군 생성 유소울 종류≤1,,all_enemies,modify_stats,"ap=-(6-이동 카드 이름 글자 수);targets=적 필드 유닛1,2",n_turns:1,high,"이름부족 수=6-이름 글자 수 (이름 최대 6글자, 12-17 사용자 확인·카드DB와 일치)",공방
 X06474,1,아군 적군 백필드 LP=1이상 지형 / 을 1씩 파괴하고,activated,,,ally_backfield_terrain,destroy,count=LP≥1 지형 1,instant,medium,아군 백필드 대상,공격
 X06474,2,파괴된 적 지형 / 의 이름 수만큼 HP가 증가한,activated,,,enemy_backfield_terrain,destroy,count=LP≥1 지형 1,instant,medium,적 백필드 지형 파괴; 이름 길이 기반 HP 증가는 후속 생성에 적용,공격
-X06474,3,"""데 / 스클라우드""*(최대HP8)를 적 필 / 드 유닛 수 절반(올림)만큼 아군 / 필드 다음 위치에 소환한다.",activated,적 필드 유닛 존재,,next_ally_field_unit,create_card,card=데스클라우드;count=ceil(적 필드 유닛 수/2);to=next;hp_bonus=파괴된 적 지형 이름 글자 수;max_hp=8,instant,low,파괴된 적 지형이 복수일 때 이름 길이 합산 방식 불명확,공격
+X06474,3,"""데 / 스클라우드""*(최대HP8)를 적 필 / 드 유닛 수 절반(올림)만큼 아군 / 필드 다음 위치에 소환한다.",activated,적 필드 유닛 존재,,next_ally_field_unit,create_card,card=데스클라우드;count=ceil(적 필드 유닛 수/2);to=next;hp_bonus=파괴된 적 지형 이름 글자 수;max_hp=8,instant,medium,적 지형은 1개만 파괴되므로 그 지형 이름 글자 수만큼 HP 증가(최대 8). 원문 문장대로(해석),공격
 X06475,1,적 필드 최고 덱포인트 유닛 1의 / 공방체를 0/0/1로 변경하고,activated,,,enemy_field_unit_1,set_stats,ap=0;dp=0;hp=1;filter=최고 덱포인트 유닛,n_turns:1,high,재검수 수정,공격
 X06475,2,NCS / 소울로 바꿔,activated,,,enemy_field_unit_1,convert_soul,to=NCS,instant,medium,카드의 소환 소울 종류 변경,공격
 X06475,3,아군 덱 맨위로 이동,activated,,,own_player,move_card,card=변경된 적 필드 유닛1;to=아군 덱 맨 위,instant,high,,공격
