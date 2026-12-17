@@ -17662,7 +17662,7 @@ X06987,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받�
 X06988,1,"자신 레벨 이하 적 유닛 1 파괴시, 파이어볼",on_kill,파괴한 적 유닛 레벨≤자신 레벨,,last_ally_field_unit,create_card,card=파이어볼;count=1;status=행동불능,instant,medium,원문 대조 완료 (12-17),
 X06988,2,레벨 넘는 유닛 파괴시 파이어링 아군 필드 맨 뒤에 행불로 소환,on_kill,파괴한 적 유닛 레벨>자신 레벨,,last_ally_field_unit,create_card,card=파이어링;count=1;status=행동불능,instant,medium,맨 뒤 소환. 앞 분기와 구별.,
 X06988,3,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.,
-X06989,1,"적 1파괴시, 적군 핸드 마법 1은 아군 핸드 카드 1로 교체",on_kill,적 유닛 1 파괴시,,enemy_hand_card_one,transform_card,from=적군 핸드 마법 1;card=아군 핸드 카드 1,instant,low,교체의 양쪽 카드 이동·소각 결과가 원문만으로 불명확하여 처리 방식은 보류.,
+X06989,1,"적 1파괴시, 적군 핸드 마법 1은 아군 핸드 카드 1로 교체",on_kill,적 유닛 1 파괴시,,enemy_hand_card_one,transform_card,from=적군 핸드 마법 1;to=아군 핸드 카드 1의 복사본(아군 원본은 유지),permanent,high,"적 핸드 마법이 내 핸드 1번 카드의 복사본으로 바뀜, 내 카드는 그대로 (12-17 사용자 확정)",
 X06989,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,기선제압.,
 X06990,1,야수가 아닌 적군 행동 가능 다음 유닛1은 마법개구리 카드로 교체,on_kill,적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛,,next_enemy_field_unit,transform_card,to=마법개구리,instant,high,재검수 수정,
 X06990,2,적군이 아군보다 이하 레벨일 경우 데미지를 1 덜 받는다,on_damaged,상대 레벨≤자신 레벨,,self,reduce_damage_taken,1,this_attack,high,재검수 수정,
