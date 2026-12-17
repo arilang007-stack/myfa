@@ -8669,7 +8669,7 @@ X02990,1,AP3 이하 적군 유니트는,activated,AP ≤ 3,,all_enemies,set_stat
 X02990,2,=0/-2/0,activated,AP ≤ 3,,all_enemies,modify_stats,dp=-2,n_turns:1,high,,방어
 X02991,1,유지비가 2개 이상인 / 적군은,activated,유지비 ≥ 2,,all_enemies,modify_stats,ap=-2,n_turns:1,high,,방어
 X02991,2,"AP, HP -2 가 된다.",activated,유지비 ≥ 2,,all_enemies,modify_stats,hp=-2,n_turns:1,medium,원문에 직접 HP 데미지 설명 없음,방어
-X02992,1,DP가 감소.,activated,,,all_enemies,modify_stats,dp=-(대상 자신의 유속성소울 수),n_turns:1,low,'유속성소울'의 정확한 의미가 원문에 정의되지 않음,공격
+X02992,1,DP가 감소.,activated,,,all_enemies,modify_stats,dp=-(대상 자신의 속성 구슬 수),n_turns:1,high,유속성소울=대상 유닛 소환조건의 속성 구슬 수 (12-17 사용자 확정),공격
 X02993,1,"아군 ""넝쿨숲"" 1 파괴 후",activated,,,ally_backfield_terrain,destroy,card=넝쿨숲;count=1,instant,high,,공격
 X02993,2,"상대지형수 /3 (올림) 만큼 / ""빈"" 1개 다음 위치 소환",activated,ceil(상대 지형 수/3),,next_ally_field_unit,create_card,card=빈;count=ceil(상대 지형 수/3);to=next_location,instant,high,재검수 수정,공격
 X02994,1,AP/DP/HP를 +1 한다.,activated,,,all_allies,modify_stats,ap=+1;dp=+1;hp=+1,n_turns:1,high,기간정리1210:R2/Q3,공방
