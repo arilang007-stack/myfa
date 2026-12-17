@@ -10626,7 +10626,7 @@ X04162,1,"x코인이 있는 유닛의 코인률은 20%상승하고,",activated,�
 X04162,2,적군 필드 x코인이 있는 유닛의 코인률은 20% 감소한다.,activated,적군 필드 x코인 보유 유닛,,all_enemies,modify_coin,coin_rate=-20%;filter=x코인 보유 유닛,n_turns:1,high,x코인을 보유한 적군 필드 유닛의 코인 확률 20% 감소.,공방
 X04163,1,랜덤한 드래곤종족 야수 유닛 1을,activated,,,next_ally_field_unit,create_card,card=random_dragon_beast;to=next;pool_limit=2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛,instant,high,특수 설명에 따라 2007-08-01 레드해츨링까지 발매된 드래곤 종족 유닛만 소환 후보.,방어
 X04164,1,적군 마법1을 파괴한다.,activated,,,slot_card,destroy,target=적군 필드 마법1,instant,high,적군 필드 첫 번째 마법 카드 파괴.,공격
-X04164,2,체력에 -C1을부여한다.,activated,앞 단계의 적군 마법 파괴 성공,,all_enemies,other,target_count=적군 필드 마법1의 레벨;effect=적 유닛 HP에 -C1 부여,n_turns:1,low,-C1이 HP에 부여되는 코인/기호/수치 중 무엇인지 원문만으로 판별되지 않아 원문 표현을 보존.,공격
+X04164,2,체력에 -C1을부여한다.,activated,앞 단계의 적군 마법 파괴 성공,,all_enemies,modify_coin,target_count=적군 필드 마법1의 레벨;effect=적 유닛 HP에 -C1 부여,n_turns:1,medium,HP에 마이너스 코인(-C1) 부여로 읽음 (추정; 코인 표기 규칙 근거),공격
 X04164,3,실패시 적군 수만큼의 아군 유닛은 AP-1.,activated,적군 필드 마법1 파괴 실패,,all_allies,modify_stats,ap=-1;target_count=적군 유닛 수,n_turns:1,medium,마법 파괴 실패 시 적군 유닛 수만큼 아군 유닛의 AP를 각각 1 감소.,공격
 X04164,4,디스인첸트 카드 수만큼 아군적군 필드 각각의 첫번째 인첸트부터 순서대로 인첸트 카드가 파괴됩니다.,passive,,,self,deck_rule,rule=필드에 존재하면 인첸트 발동 페이즈에 디스인첸트 카드 수만큼 양 진영 첫 번째 인첸트부터 순서대로 파괴,n_turns:1,high,특수 규칙 설명에 따른 디스인첸트 카드의 필드 지속 규칙.; 기간정리1210:R3,공격
 X04165,1,자신의 이름 수가 HP가 된다.,activated,적군 HP>적군 AP,,all_enemies,set_stats,hp=각 대상 유닛 이름 글자 수;filter=HP가 AP보다 큰 적군 유닛,n_turns:1,high,조건을 만족하는 적군 유닛 각각의 HP를 자기 이름 글자 수로 설정.,공격
