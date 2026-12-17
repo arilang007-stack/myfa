@@ -27149,3 +27149,7 @@ X09491,1,★2 / 0 / +3,passive,,,equipped_unit,modify_stats,ap=★2;dp=0;hp=+3,w
 X09492,1,0 / ★1 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=★1;hp=+2,while_equipped,high,,
 X09493,1,0 / ★2 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=★2;hp=0,while_equipped,high,,
 X09494,1,0 / ★2 / +2,passive,,,equipped_unit,modify_stats,ap=0;dp=★2;hp=+2,while_equipped,high,,
+X09495,1,해당 유닛은 필드 소환시 장비오오라 상태가 4턴간 부여되어 소환됩니다.,on_summon,필드 소환,,self,apply_status,status=장비오오라,n_turns:4,high,재검수 수정,
+X09495,2,아군 필드 장비능력 유닛 수 만큼 공체 증가 (자신 포함).,passive,장비능력 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(장비능력 유닛 수);hp=+(장비능력 유닛 수),n_turns:4,medium,재검수 수정,
+X09496,1,해당 유닛은 필드 소환시 마법오오라 상태가 4턴간 부여되어 소환됩니다.,on_summon,필드 소환,,self,apply_status,status=마법오오라,n_turns:4,high,재검수 수정,
+X09496,2,아군 필드 마법능력 유닛 수 만큼 공체 증가 (자신 포함).,passive,마법능력 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(마법능력 유닛 수);hp=+(마법능력 유닛 수),n_turns:4,medium,재검수 수정,
