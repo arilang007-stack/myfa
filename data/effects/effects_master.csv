@@ -26895,3 +26895,44 @@ X09464,1,홀리아레아,unknown,,,unknown,unknown,홀리아레아 효과 설명
 X09465,1,방어강탈,on_attack,AP 1 이상 공격; 상대 유닛이 방어기술 보유,,opponent,remove_ability,kind=방어기술;count=전부,permanent,medium,,
 X09465,2,방어강탈,on_attack,AP 1 이상 공격; 상대 유닛이 방어기술 보유,,self,grant_skill,skill=제거한 방어기술,permanent,medium,,
 X09465,3,아리스콜 상태,on_status_end,아리스콜 상태 해제시,,self,transform_card,card=라비아리스(자신의 공방체를 가짐);filter=자신 파괴 후 소환,instant,medium,,
+X09466,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09467,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09467,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09467,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09468,1,"AP1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,12-17 신규카드(damkina 사이트 기준),
+X09468,2,라이징좀비 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,라이징좀비 효과: 좀비종족으로 변경하여(소속은 유지) 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09469,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09470,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09470,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09470,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09471,1,"AP1 이상으로 공격시 상대는 DP-1, HP-1",on_attack,DP에 막히지 않을 때,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,medium,12-17 신규카드(damkina 사이트 기준),
+X09471,2,헬피닉스 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,헬피닉스 효과: 아군 백필드 불지옥의계곡을 용암동굴입구로 변경 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09472,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09473,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09473,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09473,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09474,1,"적군 기술 보유 유닛이면 AP,DP = 0이 된다",on_attack,적군 기술 보유 유닛,,opponent,set_stats,ap=0;dp=0,n_turns:1,medium,12-17 신규카드(damkina 사이트 기준),
+X09474,2,일루젼미러 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,일루젼미러 효과: 아군 핸드 빈공간 수에 따라 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09475,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09476,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09476,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09476,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09477,1,자신보다 낮거나 같은 레벨을 공격시 자신의 AP+1,on_attack,자신보다 낮거나 같은 레벨을 공격시,,self,modify_stats,ap=+1,this_attack,medium,12-17 신규카드(damkina 사이트 기준),
+X09477,2,캣송 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,캣송 효과: 아군 백필드에 동물의휴식처가 존재하면 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09478,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09479,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09479,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09479,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09480,1,자신과 상대의 코인 수 차이만큼 추가데미지,on_attack,,,self,add_bonus_damage,damage=+(자신과 상대 코인 수 차이);filter=피해량 가산,this_attack,medium,12-17 신규카드(damkina 사이트 기준),
+X09480,2,타임리커버 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,타임리커버 효과: 아군 소각장에 아이템이 존재하면 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09481,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09482,1,공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승합니다,on_attack,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),공격
+X09482,2,"방어시, 아군 보유한 히어로 카운터를 1 증가",on_defend,,,own_player,modify_hero_point,hero=히어로 능력 카운터;count=+1,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09482,3,방어기술을 기선제압으로 영구 추가변경,on_defend,,,self,grant_skill,skill=기선제압,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09483,1,"상대 유닛이 DP1이상이면, AP+2/HP+1",on_attack,상대 유닛이 DP1이상,,self,modify_stats,ap=+2;hp=+1,this_attack,medium,12-17 신규카드(damkina 사이트 기준),
+X09483,2,어스쇼크 : 자신 파괴시,on_destroy,자신 파괴시,,next_ally_field_unit,create_card,어스쇼크 효과: 아군의 LP 수치에 따라 조건에 따른 유닛 소환/필드변경,instant,medium,12-17 신규카드(damkina 사이트 기준),
+X09484,1,매턴 소울 코스트 시점에서 아군 필드 숲유닛 전체 AP+1 / HP+1,on_soul_cost,아군 필드 숲속성 유닛,,all_allies,modify_stats,ap=+1;hp=+1,n_turns:1,high,12-17 신규카드(damkina 사이트 기준),
+X09485,1,아군 필드 유닛 전체 영구히 HP 2씩 증가,activated,,,all_allies,modify_stats,hp=+2,permanent,high,12-17 신규카드(damkina 사이트 기준),방어
+X09485,2,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=카르도(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,12-17 신규카드(damkina 사이트 기준),방어
+X09486,1,아군 필드 유닛 전체 영구히 공체 1씩 증가,activated,,,all_allies,modify_stats,ap=+1;hp=+1,permanent,high,12-17 신규카드(damkina 사이트 기준),공격
+X09486,2,핸드 빈공간 1에 +2/0/+2의 능력치를 지닌 같은 이름의 아이템카드를 생성,activated,핸드에 빈공간 존재,,ally_empty_slot,create_card,card=나오미(아이템);count=1;card_stats=ap=+2;dp=0;hp=+2,instant,high,12-17 신규카드(damkina 사이트 기준),공격
