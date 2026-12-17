@@ -8967,7 +8967,7 @@ X03165,3,"적유닛 1,2의 HP- 아군 LP",activated,,,enemy_field_unit_2,modify_
 X03166,1,적군 유닛 전체의 위치가 / 좌우 대칭으로 바뀐다,activated,,,all_enemies,move_card,position=좌우 대칭,instant,high,,방어
 X03167,1,아군 필드 에피소드 슬라임 / 존재시 적 필드 유닛 전체의 / 코인을 ×C2/×C2/×C2 로 / 변경한다,activated,아군 필드 에피소드 슬라임 존재,,all_enemies,modify_coin,coin=×C2/×C2/×C2,n_turns:1,medium,기간정리1210:R2/Q3,방어
 X03168,1,특수기술을 가진 적군 유닛 / 전체에 혼란기술을 부여,activated,특수기술 보유,,all_enemies,grant_skill,skill=혼란공격,n_turns:1,high,기간정리1210:R2/Q3,방어
-X03169,1,아군 치명기술 보유 유닛수 / 만큼의 적군은 =1/0/=1,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수,n_turns:1,low,대상 선정·대상 수 기준 불명확; 기간정리1210:R2/Q3,공격
+X03169,1,아군 치명기술 보유 유닛수 / 만큼의 적군은 =1/0/=1,activated,,,all_enemies,set_stats,ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수;from=적 필드 맨 앞부터,n_turns:1,medium,대상=적 필드 맨 앞부터 차례로 (12-17 사용자 확정),공격
 X03170,1,적 유닛1을 HP=1로 핸드에 / 보내고,activated,,,enemy_field_unit_1,move_card,hp=1;to=enemy_hand,instant,high,,방어
 X03170,2,해당 자리에 퓨리 / 울프 행동불능으로 소환,activated,,,enemy_field_unit_1,create_card,card=퓨리울프;to=대상 자리;status=행동불능,instant,high,재검수 수정,방어
 X03171,1,"아군 마법능력 1을 유니트 / ""트리언트""로 교체한다",activated,아군 마법능력 유닛 1,,ally_field_unit_1,transform_card,card=트리언트,instant,high,기존 장착 아이템 유지; 기간정리1210:R1,공방
