@@ -8958,7 +8958,7 @@ X03160,3,2는 행동불능,activated,,,enemy_field_unit_2,apply_status,status=�
 X03161,1,아군 소각장의 유닛 수만큼 / 상대 소각장 카드를 위에서 / 부터 소각시킨다,activated,,,enemy_discard_pile,destroy,count=아군 소각장 유닛 수만큼 소각,instant,medium,소각장 카드 제거는 destroy로 분류,공격
 X03162,1,적군1의 공/방/체 를 합해 / 짝수이면 적군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 짝수,,enemy_field_unit_1,destroy,count=1,instant,high,재검수 수정,공격
 X03162,2,홀수이면 아군1 파괴,activated,아군·적군 유닛 1 존재; 적군1 AP+DP+HP 합 홀수,,ally_field_unit_1,destroy,count=1,instant,high,재검수 수정,공격
-X03163,1,아군 맨 앞 유닛이 장착한 / 아이템 Lv 이하 적1 HP를 / 아군 1의 AP만큼 감소,activated,적1 아이템 Lv ≤ 아군 맨 앞 유닛 장착 아이템 Lv,,enemy_field_unit_1,deal_damage,hp=아군 유닛1 AP,instant,low,레벨 비교의 정확한 기준은 원문 표현 그대로 보류,공격
+X03163,1,아군 맨 앞 유닛이 장착한 / 아이템 Lv 이하 적1 HP를 / 아군 1의 AP만큼 감소,activated,적1 유닛 레벨 ≤ 아군 맨 앞 유닛의 장착 아이템 레벨,,enemy_field_unit_1,deal_damage,hp=아군 유닛1 AP,instant,medium,"""아이템 Lv 이하 적1"" = 그 아이템 레벨 이하인 적 유닛(해석)",공격
 X03164,1,아군 마법능력 유닛 수만큼 / 맨 뒤에 파이어볼 카드소환,activated,,,ally_empty_slot,create_card,card=파이어볼;count=아군 마법능력 유닛 수,instant,high,재검수 수정,공격
 X03164,2,"적군 필드 유닛 1,2,3 HP 2 데미지",on_summon,,,all_enemies,deal_damage,"hp=2;slots=1,2,3",instant,medium,파이어볼 특수기술,공격
 X03165,1,"적유닛 1,2의 HP- 아군 LP",activated,,,enemy_field_unit_1,modify_stats,hp=-(아군 LP),n_turns:1,medium,,방어
