@@ -8561,7 +8561,7 @@ X02925,1,아군 유니트가 모두 소멸되 / 고,activated,,,all_allies,other
 X02925,2,소멸된 유니트 수만큼 / 스켈론이 소환된다.,activated,소멸한 아군 유닛 수만큼,,ally_empty_slot,create_card,card=스켈톤;count=소멸 유닛 수,instant,medium,"소환 위치는 원문에 명시되지 않음; 원문 능력 표기는 '스켈톤', 설명의 카드 이름은 '스켈톤'",방어
 X02926,1,상대 유니트 전체의 AP와 / DP에 *을 부여한다.,activated,,,all_enemies,set_symbol,ap=★;dp=★,n_turns:1,high,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,방어
 X02927,1,HP6 이상인 적 필드 유닛 / 전체 ap=*0 후,activated,HP ≥ 6,,all_enemies,set_symbol,ap=★0,n_turns:1,high,★ 부여 시 외부 요인으로 능력치 변동 없음; 기간정리1210:R2/Q3,방어
-X02927,2,변동된 수 / 치의 절반(내림)만큼 대상 / 유닛에게 HP 데미지.,activated,HP ≥ 6; AP 기호 변경 후,,all_enemies,deal_damage,hp=floor(변동된 AP 수치/2),instant,low,'변동된 수치'가 AP의 기존 수치인지 다른 값인지 원문만으로 확정 불가,방어
+X02927,2,변동된 수 / 치의 절반(내림)만큼 대상 / 유닛에게 HP 데미지.,activated,HP ≥ 6; AP 기호 변경 후,,all_enemies,deal_damage,hp=floor(변동된 AP 수치/2),instant,medium,변동 수치=AP를 0으로 만들며 줄어든 기존 AP. 그 절반(내림)만큼 HP 데미지 (해석),방어
 X02928,1,적군 유니트 전체는 코인이 / C1 이 되고,activated,,,all_enemies,modify_coin,coin=C1,n_turns:1,high,기간정리1210:R2/Q3,공방
 X02928,2,코인확률 10% / 감소시킨다.,activated,,,all_enemies,modify_coin,coin_rate=-10%,n_turns:1,medium,기간정리1210:R2/Q3,공방
 X02929,1,13턴째에 사용하면,activated,게임 13턴째 사용,,all_allies,destroy,count=all,instant,high,적군 유닛에도 동일 적용,공방
