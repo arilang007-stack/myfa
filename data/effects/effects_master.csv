@@ -9008,7 +9008,7 @@ X03191,1,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 
 X03191,2,아군 남은 숲소울과 같은 / 레벨인 아군 적군 필드 유 / 닛 전체를 페어리로 교체,activated,유닛 레벨=아군 남은 숲소울,,all_enemies,transform_card,card=페어리,instant,high,재검수 추가,방어
 X03192,1,"해당턴 남은 무소울과, 무 / 소울수 이하 남은 유소울 / 을 아군 다음턴에 더한다",activated,,,own_player,generate_soul,type=무소울;count=남은 무소울;when=next_turn,instant,medium,유소울 종류별 세부 적용은 원문 기준,공방
 X03192,2,무소울수 이하 남은 유소울을 아군 다음턴에 더한다,activated,,,own_player,generate_soul,type=유소울;count=남은 유소울(남은 무소울 수 이하까지);when=next_turn,instant,medium,눈대조 추가: 유소울 몫,공방
-X03193,1,아군 핸드에 거미줄함정이 / 존재시 적군 전체 -3 / -3 / / 0,activated,아군 핸드에 거미줄함정 존재,,all_enemies,other,ap=-3;dp=-3;hp=+0,n_turns:1,high,"'-3/-3/0'=AP -3, DP -3, HP 그대로 (12-17 사용자 확정)",방어
+X03193,1,아군 핸드에 거미줄함정이 / 존재시 적군 전체 -3 / -3 / / 0,activated,아군 핸드에 거미줄함정 존재,,all_enemies,modify_stats,ap=-3;dp=-3;hp=+0,n_turns:1,high,"'-3/-3/0'=AP -3, DP -3, HP 그대로 (12-17 사용자 확정)",방어
 X03194,1,적군 전체 자신의 킬 수가 / 자신의 레벨 이상인 유닛 / 은 모두 소멸한다,activated,각 적 유닛의 킬 수 ≥ 해당 유닛 레벨,,all_enemies,destroy,mode=소멸,instant,high,,공격
 X03195,1,적 유닛1의 아이템을 파괴 / 하고,activated,,,enemy_field_unit_1,destroy,item=장착 아이템,instant,high,,공방
 X03195,2,파괴된 아이템의 레벨 / 로 금속 소울을 생성한다,activated,,,own_player,generate_soul,type=금속소울;count=파괴된 아이템 레벨,instant,high,금속소울은 금속유소울+무소울,공방
