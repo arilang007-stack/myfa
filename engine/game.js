@@ -2,7 +2,8 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned } from './effects.js';
+import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
+         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -12,17 +13,17 @@ export const DEFAULT_OPTIONS = {
 
 const other = p => 1 - p;
 
-export function newGame({ cards, decks, effects = null, seed = 1, options = {} }) {
+export function newGame({ cards, decks, effects = null, abilities = null, seed = 1, options = {} }) {
   const rng = makeRng(seed);
   const opt = { ...DEFAULT_OPTIONS, ...options };
-  const S = { cards, effects, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
+  const S = { cards, effects, ab: abilities || {}, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
   initCards(cards, effects);
   S.players = decks.map((ids, i) => ({
     i, life: opt.life, lp: 0, deck: rng.shuffle(ids.map(id => ({ id, k: S.uid++ }))),
     hand: [], field: Array(opt.slots).fill(null), back: [], grave: [],
     ench: Array.from({ length: opt.slots }, () => []),   // 칸마다 인첸트 더미 (끝 = 맨 위)
     soul: { a: {}, t: 0 }, nextSoul: { a: {}, t: 0 },
-    shuffled: false, placed: false,
+    shuffled: false, placed: false, hero: [],                // hero = 히어로 능력 [{n, c 카운터, card, need}] 최대 3종
   }));
   S.attacker = rng.int(2);           // 첫 공격자 랜덤
   for (const P of S.players) openingHand(S, P);
@@ -87,7 +88,7 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u) u.acted = u.kind === 'U' && stunned(u);   // 행동불능 상태면 이번 턴도 못 움직임
+    for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn > 1 && !refill(S, P)) { P.cannotDraw = true; }
     fillSoul(S, P);
   }
@@ -193,13 +194,19 @@ export function legalActions(S) {
     if (cd.t === 'E' && canPay(P, cd.cost)) out.push({ t: 'enchant', h });
     out.push({ t: 'burn', h });
   });
+  // 섀도우(3-6): 자기 준비 단계에 내 필드 유닛의 섀도우 버튼. 필요한 소울만 있으면 횟수 제한 없음
+  P.field.forEach((u, slot) => shadowsOf(S, u).forEach((sh, k) => {
+    if (shadowOpen(S, u, k) && canPay(P, shadowCost(S, u, k))) out.push({ t: 'shadow', slot, k });
+  }));
+  // 히어로 능력: 카운터가 다 찬 능력(효과를 아는 것만)
+  P.hero.forEach((h, k) => { if (h.card && h.need && h.c >= h.need) out.push({ t: 'hero', k }); });
   return out;
 }
 
 export function act(S, a) {
   const from = S.log.length;
   const P = S.players[actor(S)], cd = a.h != null ? C(S, P.hand[a.h]) : null;
-  const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot);
+  const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k);
   if (!ok) throw new Error('할 수 없는 행동: ' + JSON.stringify(a));
   switch (a.t) {
     case 'shuffle': {
@@ -241,6 +248,11 @@ export function act(S, a) {
       F.ench[cd.slot].push({ card: c, owner: P.i, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
       ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
     }
+    case 'shadow': {                                            // 섀도우 사용: 소울 내고 그 섀도우의 효과 실행
+      const u = P.field[a.slot]; pay(P, shadowCost(S, u, a.k));
+      useShadow(S, hooks(S), u, a.k); synergy(S, hooks(S)); checkLife(S); break;
+    }
+    case 'hero': { useHero(S, hooks(S), P.i, a.k); synergy(S, hooks(S)); checkLife(S); break; }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
       else { S.inBattle = true; battle(S); S.inBattle = false; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
@@ -417,7 +429,7 @@ function soulCost(S) {
   for (const i of [S.attacker, other(S.attacker)]) {
     const P = S.players[i];
     let up = 0;
-    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += C(S, u.card).up || 0;
+    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += upkeepOf(S, u);
     secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 다음 턴 소울 추가
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프

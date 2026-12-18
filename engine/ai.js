@@ -1,5 +1,7 @@
-// 시험용 단순 AI: 지형 1장 → 비싼 유닛부터 소환 → 아이템·마법·인첸트 → (아직 못 쓰는 카드는 버림) → 레디
+// 시험용 단순 AI: 지형 1장 → 비싼 유닛부터 소환 → 아이템·마법·인첸트 → 히어로 → 남은 소울로 섀도우(효과를 다 아는 것, 턴마다 1번, 자기 파괴 제외)
+// → (아직 못 쓰는 카드는 버림) → 레디
 import { legalActions, act } from './game.js';
+import { shadowReady } from './effects.js';
 export function playTurn(S, opts = {}) {
   const me = S.phase === 'atk' ? S.attacker : 1 - S.attacker;
   for (let guard = 0; guard < 50 && S.phase !== 'over'; guard++) {
@@ -13,6 +15,14 @@ export function playTurn(S, opts = {}) {
     // 2단계: 남은 소울로 아이템 → 마법 → 인첸트 (효과는 아직 없음, 흐름 시험용)
     const use = ['item', 'magic', 'enchant'].map(t => L.find(a => a.t === t)).find(Boolean);
     if (use) { act(S, use); continue; }
+    const hero = L.find(a => a.t === 'hero');
+    if (hero) { act(S, hero); continue; }
+    const sh = L.find(a => {
+      if (a.t !== 'shadow') return false;
+      const u = P.field[a.slot], id = u.card.id, rows = S.ab[id].sh[a.k].rows;
+      return !(u.shUse && u.shUse[a.k]) && shadowReady(S, id, a.k) && !rows.some(i => S.effects[id][i][3] === 'destroy' && S.effects[id][i][2] === 'self');
+    });
+    if (sh) { act(S, sh); continue; }
     if (opts.burnUnsupported) {
       const b = L.find(a => a.t === 'burn' && !['U', 'L'].includes(cd(a).t));
       if (b) { act(S, b); continue; }

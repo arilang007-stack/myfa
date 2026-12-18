@@ -2,7 +2,9 @@
 # {카드ID: [[trigger, condition, target, operation, value, duration, effect_id, flags], ...]}
 # flags: 'P' = 전투 기술을 데미지 계산 뒤에 적용(공격 후, 데미지를 줬을 때/못 줬을 때, 조롱공격)
 #        'B' = 지형 기본 규칙(놓는 비용·매 턴 생성 소울)을 적은 행, 엔진 기본 흐름이 처리
-import csv, json, collections, re
+import csv, json, collections, re, sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+import abilities
 COMBAT = {'on_attack', 'on_defend', 'on_kill', 'on_damaged'}
 U = csv.DictReader(open('data/effects/effects_unique.csv', encoding='utf-8-sig'))
 M = collections.defaultdict(list)
@@ -64,18 +66,48 @@ def partners(cond):
     return out
 
 out = collections.defaultdict(list)
+AB = {}                                     # 카드ID → {'sh': [섀도우], 'hero': 히어로 능력} (engine/data/abilities.json)
+def ab_of(c): return AB.setdefault(c, {'sh': []})
 for u in U:
     rows = sorted(M[u['effect_id']], key=lambda r: int(r['effect_no'] or 0))
+    # 섀도우·히어로(유닛 activated 행): 어느 섀도우/히어로 능력에 속하는지
+    tag = {}
+    if any(CARDS.get(c.strip(), {}).get('t') == 'U' for c in u['card_ids'].split(';')):
+        act = [r for r in rows if r['trigger'] == 'activated' and r['operation'] not in ('none', 'cosmetic')]
+        sh, hero, _ = abilities.parse(u['효과문'] + ' / ' + u['능력_규칙설명'], act) if act else ([], None, [])
+        for k, h in enumerate(sh):
+            for r in h['rows']: tag[id(r)] = ('S', k)
+        if hero:
+            for r in hero['rows']: tag[id(r)] = ('H', 0)
     # 조롱공격(12-18 사용자): 데미지를 준 뒤 상대 HP=1, 감소한 HP를 상대 AP에 더함 → 같은 효과의 전투 행 전부 'P'
     taunt = any(r['target'] == 'opponent' and r['value'].startswith('ap=+(감소한 HP)') for r in rows)
     for c in u['card_ids'].split(';'):
         c = c.strip()
+        if tag and CARDS.get(c, {}).get('t') == 'U':
+            A = ab_of(c); k0 = len(A['sh'])
+            for h in sh:
+                A['sh'].append({'n': h['label'], 'kind': h['kind'], 'c': h['c'], 'inc': h['inc'], 'once': h['once'], 'nr': h['nr'], 'rows': []})
+            if hero: A['hero'] = {'n': hero['n'], 'need': hero['need'], 'rows': []}
         for r in rows:
             if r['operation'] in ('none', 'cosmetic'): continue
             row = [r['trigger'], r['condition'], target(r), r['operation'], r['value'], r['duration'],
                    r['effect_id'], 'B' if base_rule(c, r) else flags(r, taunt and r['trigger'] == 'on_attack')]
+            t = tag.get(id(r)) if CARDS.get(c, {}).get('t') == 'U' else None
+            if t:                                       # 섀도우 행 'S', 히어로 능력 행 'H' + 그 능력에 행 번호 기록
+                row[7] += t[0]
+                (AB[c]['sh'][k0 + t[1]] if t[0] == 'S' else AB[c]['hero'])['rows'].append(len(out[c]))
             ps = partners(r['condition']) if r['trigger'] == 'passive' else None
             if ps: row.append(ps)                       # 9번째 = 상성 상대 [[이름, 랭크], ...]
             out[c].append(row)
 json.dump(out, open('engine/data/effects.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# 히어로 카운터 이름: 카드의 히어로 능력 이름, 없으면 특수기술 이름(랭크 C: 기술 이름 = 히어로 능력 이름, 12-17)
+for c, rs in out.items():
+    if any(r[3] == 'modify_hero_point' for r in rs) and CARDS.get(c, {}).get('t') == 'U':
+        A = ab_of(c)
+        A['hn'] = A['hero']['n'] if 'hero' in A else (CARDS[c].get('sk') or '').split('/')[0]
+AB = {c: A for c, A in AB.items() if A['sh'] or 'hero' in A or 'hn' in A}
+for A in AB.values():
+    A['sh'] = [h for h in A['sh'] if h['rows']]
+json.dump(AB, open('engine/data/abilities.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(AB), 'cards with shadow/hero', sum(len(A['sh']) for A in AB.values()), 'shadows')
 print(len(out), 'cards', sum(map(len, out.values())), 'rows')

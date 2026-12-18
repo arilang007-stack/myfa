@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy, initCards, parseCond } from '../effects.js';
+import { synergy, initCards, parseCond, supported } from '../effects.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
@@ -407,6 +407,58 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('전투 중 상대 죽어도 상성 유지', stat(F[1], 'ap'), 2);
     S.inBattle = false; synergy(S, null);
     eq('전투 끝나면 상성 끝', stat(F[1], 'ap'), 1); }
+
+  // ---------- 3-6단계: 섀도우·히어로 능력 ----------
+  { const MC6 = { ...MC, SH: { n: '그림자', t: 'U', lv: 2, at: '암흑', race: '섀도우', aff: '없음', st: '2 / 0 / 5', coin: '0 / 0 / 0', up: 2, cost: { a: {}, t: 0 } },
+                  HR: { n: '영웅', t: 'U', lv: 2, at: '물', race: '휴먼', aff: '없음', sk: '해일', st: '2 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FX6 = {
+      SH: [['activated', '', 'self', 'modify_stats', 'ap=+1;hp=+1', 'n_turns:1', 'S1', 'S'],        // 0: 펌핑 ●(연속 +●)
+           ['activated', '유지비>1', 'self', 'modify_upkeep', 'upkeep=-1', 'permanent', 'S1', 'S'],   // 1: 쉬프트 ○○ 1회성
+           ['activated', '공격턴 사용', 'enemy_field_unit_1', 'modify_stats', 'ap=-2', 'n_turns:1', 'S1', 'S']],  // 2: 오라 ○, 공격턴만
+      HR: [['on_attack', '', 'own_player', 'modify_hero_point', 'hero=히어로 능력 카운터;count=+1', 'instant', 'H1', ''],
+           ['activated', '히어로 능력 2카운터 소비', 'own_player', 'generate_soul', 'type=물 유소울;count=+2;when=this_turn', 'instant', 'H1', 'H'],
+           ['activated', '히어로 능력 2카운터 소비', 'own_player', 'generate_soul', 'type=무소울;count=+2;when=this_turn', 'instant', 'H1', 'H']] };
+    const AB6 = { SH: { sh: [{ n: '펌핑', kind: '펌핑', c: { b: 1, o: 0 }, inc: { b: 1, o: 0 }, once: false, nr: false, rows: [0] },
+                             { n: '유지비제거', kind: '쉬프트', c: { b: 0, o: 2 }, inc: null, once: true, nr: false, rows: [1] },
+                             { n: '약화', kind: '오라', c: { b: 0, o: 1 }, inc: null, once: false, nr: false, rows: [2] }] },
+                  HR: { sh: [], hero: { n: '해일의기원', need: 2, rows: [1, 2] }, hn: '해일의기원' } };
+    const mk = () => { const S = setup(); S.cards = MC6; S.ab = AB6; initCards(MC6, FX6); S.effects = FX6; return S; };
+    eq('섀도우 행은 trigger 통과', [supported(FX6.SH[0], 'U'), supported(['activated', '', 'self', 'modify_stats', 'ap=+1', 'n_turns:1', 'S1', ''], 'U')], [true, 'trigger']);
+    { const S = mk(); put(S, 0, 'SH', 0); const P = S.players[0]; P.soul = { a: { 암흑: 3 }, t: 9 };
+      const sh = () => legalActions(S).filter(a => a.t === 'shadow').map(a => a.k);
+      eq('섀도우 버튼 3개', sh(), [0, 1, 2]);
+      act(S, { t: 'shadow', slot: 0, k: 0 });
+      eq('펌핑: 속성1+총1 지불, AP+1', [P.soul.a.암흑, P.soul.t, stat(P.field[0], 'ap')], [2, 8, 3]);
+      act(S, { t: 'shadow', slot: 0, k: 0 });
+      eq('연속 사용은 ● 하나 더', [P.soul.a.암흑, P.soul.t, stat(P.field[0], 'ap')], [0, 6, 4]);
+      eq('속성 소울이 모자라면 못 씀', sh(), [1, 2]);
+      act(S, { t: 'shadow', slot: 0, k: 1 });
+      eq('쉬프트: 유지비 2→1, 1회성이라 사라짐', [P.field[0].upd, sh()], [-1, [2]]);
+      eq('적이 없으면 오라는 대상 없음', (act(S, { t: 'shadow', slot: 0, k: 2 }), S.log.filter(e => e.e === 'effect' && e.eff === 'S1').at(-1).n), 0);
+      act(S, { t: 'ready' }); put(S, 1, 'BS', 0);
+      eq('상대 준비 차례에는 내 섀도우 없음', legalActions(S).some(a => a.t === 'shadow' && S.players[1].field[a.slot] !== S.players[1].field[0]), false);
+      act(S, { t: 'ready' });
+      eq('줄어든 유지비로 소울코스트', S.log.filter(e => e.e === 'upkeep' && e.p === 0).at(-1).up, 0);   // 소환한 턴이라 0
+      // 다음 턴: 연속 사용 수 초기화(● 하나로 다시)
+      eq('다음 턴 연속 사용 초기화', P.field[0] ? P.field[0].shUse : null, {}); }
+    { const S = mk(); put(S, 0, 'SH', 0); act(S, { t: 'ready' }); put(S, 1, 'SH', 0); S.players[1].soul = { a: { 암흑: 3 }, t: 9 };
+      eq('방어턴엔 "공격턴 사용" 오라 효과 없음', (act(S, { t: 'shadow', slot: 0, k: 2 }), S.log.filter(e => e.e === 'effect' && e.eff === 'S1').at(-1).cond), false); }
+    // 종족펌핑(같은 종족 아군 수만큼 공체) + 사용 후 섀도우 능력 제거
+    { const S = mk(); S.effects = { ...FX6, SH: [...FX6.SH, ['activated', '', 'self', 'modify_stats', 'ap=+n;hp=+n;n=동일 종족 아군 필드 유닛 수(자신 제외)', 'n_turns:1', 'S2', 'S'],
+                                              ['activated', '', 'self', 'remove_ability', '모든 섀도우 능력 제거', 'instant', 'S2', 'S']] };
+      S.ab = { ...AB6, SH: { sh: [...AB6.SH.sh, { n: '종족펌핑', kind: '펌핑', c: { b: 0, o: 0 }, inc: null, once: false, nr: false, rows: [3, 4] }] } };
+      put(S, 0, 'SH', 0); put(S, 0, 'SH', 1); put(S, 0, 'BS', 2);
+      act(S, { t: 'shadow', slot: 0, k: 3 });
+      eq('종족펌핑: 같은 종족 1장 → +1, 섀도우 모두 사라짐', [stat(S.players[0].field[0], 'ap'), legalActions(S).filter(a => a.t === 'shadow' && a.slot === 0).length], [3, 0]); }
+    // 히어로: 공격하면 카운터 +1, 2가 차면 버튼 → 물 유소울 2 + 무소울 2, 카운터 0
+    { const S = mk(); put(S, 0, 'HR', 0); act(S, { t: 'ready' }); put(S, 1, 'K', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      const P = S.players[0];
+      eq('공격하면 히어로 카운터 +1', P.hero, [{ n: '해일의기원', c: 1, card: 'HR', need: 2 }]);
+      P.hero[0].c = 2; S.phase = 'atk'; S.attacker = 0; P.soul = { a: {}, t: 0 };
+      eq('카운터가 차면 히어로 버튼', legalActions(S).filter(a => a.t === 'hero'), [{ t: 'hero', k: 0 }]);
+      act(S, { t: 'hero', k: 0 });
+      eq('해일의기원: 물 2 + 총 2, 카운터 0', [P.soul.a.물, P.soul.t, P.hero[0].c], [2, 2, 0]); }
+  }
 
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
