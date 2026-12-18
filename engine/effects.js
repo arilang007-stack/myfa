@@ -413,7 +413,12 @@ function buildRule(row) {
   const [trigger, cond, target, op, value, d, , flags = ''] = row;
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
-  if (atoms.some(a => a.tf) && !/^all_/.test(target)) return 'condition';   // 대상 고르기 조건은 전체 대상(all_*)일 때만
+  if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
+  if (HANDT.test(target)) {                                         // 핸드 대상(3-12)
+    if (!handParse(op, value, d)) return 'value';
+    const gate = STRIKER.has(trigger) && /^enemy_/.test(target) && !atoms.some(a => a.noGate);
+    return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: atoms.filter(a => a.tf), gate, needFoe: atoms.some(a => a.foe), target, hand: true, run: (c, h, H) => handApply(c.S, H, c.me.owner, target, h, op, value, d) };
+  }   // 대상 고르기 조건은 전체 대상(all_*)일 때만
   if (target !== 'own_player' && target !== 'ally_backfield_terrain' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
   const dur = combatDur(d);
   if (!dur) return 'duration';
@@ -453,6 +458,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
     if (!R.atoms.every(a => a.f(c))) continue;
     c.eid = row[6]; c.src = (S.effects[me.card.id] || []).includes(row) ? me.card.id : me.item && me.item.id;
+    if (R.hand) { const L = handTargets(S, me.owner, R.target, row[3], h => R.tfs.every(a => a.tf(c, h))); for (const h of L) R.run(c, h, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: L.length }); continue; }
     let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
     if (R.tfs.length) T = T.filter(u => R.tfs.every(a => a.tf(c, u)));   // "자신과 같은 소속"·"자신 제외" 같은 대상 고르기 (3-9)
     for (const u of T) {
@@ -1278,6 +1284,7 @@ function magicSupported(row) {
   if (op === 'create_card' && target === 'own_player') { const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
   if (op === 'modify_lp' && target === 'enemy_player') return /^lp=[+\-]\d+$/.test(value) ? true : 'value';
+  if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (!TARGETS.has(target)) return undefined;
   if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
@@ -1308,6 +1315,12 @@ function magicRun(S, H, owner, row, c, ctx) {
     const m = value.replace(/\s+(?=소울)/g, '').match(SOUL_ALL); if (!m) return null;
     const n = me.soul.a[m[1]] || 0; me.soul.a[m[1]] = 0; me.soul.t = Math.max(0, me.soul.t - n);
     H.ev({ e: 'soulGone', p: owner, at: m[1], n }); return { ok: true, n: n ? 1 : 0, killed: 0 };
+  }
+  if (HANDT.test(target) && handParse(op, value, row[5])) {          // 핸드 대상(3-12)
+    const K = row[1] ? parseCond(row[1], false) : null;
+    const ok = h => !K || K.filters.every(f => { try { return f(c, h); } catch { return false; } });
+    const L = handTargets(S, owner, target, op, ok); for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
+    return { ok: true, n: L.length, killed: 0 };
   }
   if (op === 'modify_lp' && target === 'enemy_player') { foe.lp = Math.max(0, foe.lp + +value.split('=')[1]); return { ok: true, n: 1, killed: 0 }; }
   return null;
@@ -1382,4 +1395,52 @@ function symDo(H, u, op, value, dur, src) {
   if (a.rm) for (const k of a.ks) rm(k, a.rm);
   if (a.flip) for (const k of a.ks) { const cur = symOf(u, k), nw = a.flip[cur]; if (nw) { rm(k, [cur]); set(k, nw, null); } }
   H.ev({ e: 'symbol', p: u.owner, slot: u.slot, op, value });
+}
+
+// ======================= 3-12: 핸드 카드 대상 (12-19) =======================
+// 12-10 확정: 핸드 카드(유닛·마법)의 능력치·레벨·소울 변경은 핸드에 있는 동안 유지, 필드에 올린 뒤 1턴 지나면 원래대로(hand_then_1turn).
+// 핸드 카드 = {id, k, hm 능력치 변경 목록, lvOv 바뀐 레벨, costOv 바뀐 소환 비용, lvPerm 영구}. game.js makeUnit·costOf가 읽음.
+// 대상: *_hand_all = 핸드 전체, *_hand_unit_one = 앞에서부터 첫 유닛, *_hand_card_one = 앞에서부터 첫 카드(지형 제외). 조건으로 고르면 맞는 것 중 첫 장.
+const HANDT = /^(ally|enemy)_hand_(all|unit_one|card_one)$/;
+function handTargets(S, owner, target, op, ok = () => true) {
+  const m = target.match(HANDT); if (!m) return [];
+  const P = S.players[m[1] === 'ally' ? owner : 1 - owner];
+  const needU = m[2] === 'unit_one' || ['modify_stats', 'set_stats'].includes(op);
+  const L = P.hand.filter(h => { const t = S.cards[h.id].t; return (needU ? t === 'U' : t !== 'L') && ok(h); });
+  return m[2] === 'all' ? L : L.slice(0, 1);
+}
+const HAND_DUR = /^(hand_then_1turn|instant|n_turns:\d+|permanent|persistent|this_attack)$/;
+const HAND_KILL = /^(|count=1|count=1;target=아군 핸드 카드|target=아군 핸드 카드1|핸드 카드1 소각|적 핸드 카드 1 소각|아군 핸드 유닛1 파괴|소각|count=1;from=hand)$/;
+function lvArg(v) {
+  let m;
+  if ((m = v.match(/^level=([+\-])(\d+)(?:;filter=무소울부터, 최소 (\d+)레벨)?$/))) return { d: (m[1] === '-' ? -1 : 1) * +m[2], min: m[3] != null ? +m[3] : 1 };
+  if ((m = v.match(/^레벨-(\d+); 최소(\d+)$/))) return { d: -+m[1], min: +m[2] };
+  if ((m = v.match(/^level=\+(\d+);soul_type=유소울$/))) return { d: +m[1], min: 1, attr: true };
+  return null;
+}
+function handParse(op, value, dur) {
+  if (!HAND_DUR.test(dur || '')) return null;
+  if (op === 'modify_stats' || op === 'set_stats') return parseStatValue(value);
+  if (op === 'modify_level') return lvArg(value);
+  if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true } : null;
+  if (op === 'transform_card') { const n = value.replace(/^(card|to)=/, '').trim(); return !/[=;,·()]/.test(n) && nameId(n) ? { to: nameId(n) } : null; }
+  return null;
+}
+function handApply(S, H, owner, target, h, op, value, dur) {
+  const P = S.players[/^ally/.test(target) ? owner : 1 - owner], a = handParse(op, value, dur); if (!a) return;
+  const perm = /^(permanent|persistent)$/.test(dur);
+  if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
+  else if (op === 'modify_level') {
+    const cd = S.cards[h.id], c0 = h.costOv || cd.cost || { a: {}, t: cd.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t };
+    let lv = h.lvOv ?? (cd.lv || 0);
+    if (a.d < 0) for (let i = 0; i < -a.d && lv > a.min; i++) {      // 무소울부터 깎고, 없으면 속성 소울
+      const attr = Object.values(cost.a).reduce((x, y) => x + y, 0);
+      if (cost.t > attr) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; }
+      lv--;
+    }
+    else { if (a.attr && cd.at && cd.at !== '무' && cd.at !== '없음') cost.a[cd.at] = (cost.a[cd.at] || 0) + a.d; cost.t += a.d; lv += a.d; }
+    h.costOv = cost; h.lvOv = lv; if (perm) h.lvPerm = true;
+  } else if (a.kill) { const i = P.hand.indexOf(h); if (i >= 0) { P.hand.splice(i, 1); P.grave.push(h); } }
+  else if (a.to) { h.id = a.to; delete h.hm; delete h.lvOv; delete h.costOv; }
+  H.ev({ e: 'handFx', p: P.i, id: h.id, op });
 }

@@ -35,7 +35,8 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
 // ---------- 내부 도우미 ----------
 const C = (S, card) => S.cards[card.id];
 // 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
-const costOf = (S, card) => { const b = C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
+// costOv = 핸드에서 레벨이 바뀐 비용(3-12)
+const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
 const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
@@ -133,8 +134,12 @@ function makeUnit(S, P, card, slot) {
   const cd = C(S, card);
   const ctx = { B: P.back.length, H: P.hand.length, F: P.field.filter(Boolean).length, T: S.turn };
   const { base, sym, coin } = unitStats(cd, ctx);
-  return { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
-           kills: 0, summonTurn: S.turn, owner: P.i, lv: cd.lv || 0, seq: S.uid++ };
+  const u = { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
+           kills: 0, summonTurn: S.turn, owner: P.i, lv: card.lvOv ?? (cd.lv || 0), seq: S.uid++ };
+  // 핸드에서 받은 변경(3-12, 12-10 확정): 필드에 올린 그 턴까지 유지(영구라고 적힌 것은 계속)
+  for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
+  if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
+  return u;
 }
 
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
@@ -239,7 +244,7 @@ export function act(S, a) {
     }
     case 'magic': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
-      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: cd.lv || 0, owner: P.i, acted: false, placedTurn: S.turn };
+      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn };
       ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
@@ -468,6 +473,7 @@ function soulCost(S) {
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0;
+      if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));

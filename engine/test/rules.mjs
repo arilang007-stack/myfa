@@ -662,5 +662,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('지원 범위: 아이템 기호 제거', supported(['on_equip', '', 'equipped_unit', 'remove_symbol', 'symbol=▼,★', 'permanent', 'x', ''], 'I'), true);
   }
 
+  // ---------- 3-12: 핸드 카드 대상 ----------
+  { const MT = { ...T, HA: { n: '응원', t: 'U', lv: 1, race: '휴먼', st: '2 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 H3: { n: '삼렙', t: 'U', lv: 3, at: '불', race: '휴먼', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: { 불: 1 }, t: 3 } },
+                 H9: { n: '딴종족', t: 'U', lv: 1, race: '엘프', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 ML: { n: '레벨다운', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = { HA: [['on_attack', '자신과 종족이 같은 아군 유닛', 'ally_hand_all', 'modify_stats', 'ap=+1;hp=+1', 'hand_then_1turn', 'H1', '']],
+                 ML: [['activated', '', 'ally_hand_all', 'modify_level', 'level=-1;filter=무소울부터, 최소 1레벨', 'instant', 'H2', '']] };
+    const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
+    put(S, 0, 'ML', 0); put(S, 0, 'HA', 1); S.players[0].hand.push(card('H3'), card('H9'));
+    act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+    const [h3, h9] = S.players[0].hand.filter(h => h.id === 'H3' || h.id === 'H9');
+    eq('핸드: 같은 종족만 공체 +1(핸드에 남음)', [(h3.hm || []).length, (h9.hm || []).length], [2, 0]);
+    eq('핸드 레벨 -1: 무소울부터, 3레벨 → 2레벨(불1+무1)', [h3.lvOv, h3.costOv], [2, { a: { 불: 1 }, t: 2 }]);
+    eq('핸드 레벨 -1: 1레벨은 그대로(최소 1)', h9.lvOv, 1);
+    eq('지원 범위: 적 핸드 카드 1 소각', supported(['on_kill', '', 'enemy_hand_card_one', 'destroy', '적 핸드 카드 1 소각', 'instant', 'x', ''], 'U'), true);
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
