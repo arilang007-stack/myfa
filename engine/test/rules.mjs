@@ -364,5 +364,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('효과 장착', S.players[0].field[1].item.id, 'IT'); }
   }
 
+  // 상급강화: 모든 코인 +1은 그 턴만 (코인이 없는 능력치는 그대로)
+  { const MC3 = { ...MC, CU: { n: '코인유닛', t: 'U', lv: 2, at: '불', race: '휴먼', aff: '없음', st: '3 / 0 / 5', coin: '+C2 / 0 / +C1', up: 0, cost: { a: {}, t: 1 } } };
+    const S = setup(); S.cards = MC3; initCards(MC3, {}); S.effects = { MG: [R('', 'enemy_field_unit_1', 'apply_status', 'status=상급강화', 'n_turns:2')] };
+    put(S, 0, 'MG', 0); act(S, { t: 'ready' }); put(S, 1, 'CU', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+    const u = S.players[1].field[0];
+    eq('상급강화 코인 +1', [u.coinEff.ap.n, u.coinEff.dp, u.coinEff.hp.n], [3, null, 2]);
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('상태가 끝나면 코인 원래대로', u.coinEff, null); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

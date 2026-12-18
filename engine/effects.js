@@ -436,7 +436,7 @@ function synSupported(row) {
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
-  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn'); u.synRate = 0; u.coinAdd = null; }
+  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
   const give = (r, row) => {
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
@@ -632,7 +632,7 @@ const STATUS = {
   하급블라인드: { d: { ap: -2 } }, 중급블라인드: { d: { ap: -4 } },
   하급분노: { d: { ap: 4, dp: -2 } }, 중급분노: { d: { ap: 3, hp: 3, dp: -2 } },
   하급저주: { rate: -0.2 }, 중급저주: { rate: -0.3 }, 하급행운: { rate: 0.2 }, 중급행운: { rate: 0.3 },
-  하급강화: { d: { ap: 2 } }, 중급강화: { d: { ap: 2, hp: 2, dp: 1 } }, 상급강화: { d: { ap: 1, dp: 1, hp: 1 }, rate: 0.1 },   // 상급: 코인 +1은 아직
+  하급강화: { d: { ap: 2 } }, 중급강화: { d: { ap: 2, hp: 2, dp: 1 } }, 상급강화: { d: { ap: 1, dp: 1, hp: 1 }, rate: 0.1, coinN: 1 },   // 모든 코인 +1(그 턴만)
   석화: { set: { ap: 0 }, d: { dp: 1 } }, 폴리모프: { set: { ap: 0, dp: 0, hp: 2 } },
   휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
@@ -673,6 +673,7 @@ function fireStatus(S, H, u, s) {
     for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
     if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
     if (D.rate) add('rate', D.rate);
+    if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
     if (D.stun) u.acted = true;
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
   } else { H.ev({ e: 'skip', id: s.src, eff: s.eid, op: 'status', why: 'status:' + s.name }); return; }

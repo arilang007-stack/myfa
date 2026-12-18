@@ -426,6 +426,7 @@ function soulCost(S) {
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
+      u.stCoin = null;                                              // 상태로 늘린 코인 개수도 그 턴만
     }
   }
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
