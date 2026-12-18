@@ -1,0 +1,19 @@
+// 시험용 단순 AI: 지형 1장 → 비싼 유닛부터 소환 → (아직 못 쓰는 카드는 버림) → 레디
+import { legalActions, act } from './game.js';
+export function playTurn(S, opts = {}) {
+  const me = S.phase === 'atk' ? S.attacker : 1 - S.attacker;
+  for (let guard = 0; guard < 50 && S.phase !== 'over'; guard++) {
+    const cur = S.phase === 'atk' ? S.attacker : 1 - S.attacker;
+    if (cur !== me) return;
+    const L = legalActions(S), P = S.players[me], cd = a => S.cards[P.hand[a.h].id];
+    const terr = L.find(a => a.t === 'terrain');
+    if (terr) { act(S, terr); continue; }
+    const sum = L.filter(a => a.t === 'summon').sort((x, y) => (cd(y).lv || 0) - (cd(x).lv || 0) || x.slot - y.slot)[0];
+    if (sum) { act(S, sum); continue; }
+    if (opts.burnUnsupported) {
+      const b = L.find(a => a.t === 'burn' && !['U', 'L'].includes(cd(a).t));
+      if (b) { act(S, b); continue; }
+    }
+    act(S, { t: 'ready' }); return;
+  }
+}
