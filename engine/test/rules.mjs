@@ -696,5 +696,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('다른 카드는 그대로', S.players[0].hand.some(h => h.id === 'K'), true);
   }
 
+  // ---------- 3-14: 공격턴/방어턴 조건(사용자 확정: 주인의 턴 종류) ----------
+  for (const c of ['공격턴', '방어턴']) eq('지원 범위: ' + c, typeof supported(['on_attack', c, 'self', 'modify_stats', 'ap=+1', 'this_attack', 'x', ''], 'U') === 'string', false);
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

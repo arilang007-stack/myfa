@@ -1198,6 +1198,9 @@ function condAtom9(a) {
   if (/^(상대|적|적군)(유닛)?(이|가)?상태보유$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
   if ((m = a.match(/^AP(?:≤|<=)(\d+)$/)) || (m = a.match(/^AP(\d+)이하(?:공격)?$/))) return { f: c => c.ap0(c.me) <= +m[1], noGate: true };
   if (a === '상대를공격시') return { f: () => true };
+  // 3-14 (사용자 확정 12-19): 공격턴/방어턴 = 그 유닛 주인의 턴 종류(내가 공격 차례인가), 이 전투의 역할이 아님
+  if (a === '공격턴') return { f: c => c.S.attacker === c.me.owner };
+  if (a === '방어턴') return { f: c => c.S.attacker !== c.me.owner };
   if (a === 'DP에막히지않을경우') return { f: c => c.fx.through, post: true };
   if ((m = a.match(/^장착아이템이(.+)$/)) && !/아님|없/.test(m[1])) return { f: c => !!c.me.item && cdOf(c, c.me.item).n === m[1] };
   if (/^상대유닛AP\/DP에▲또는★기호$/.test(a)) return { f: c => ['ap', 'dp'].some(k => ['▲', '★'].includes(symOf(c.foe, k))), foe: true };   // 3-11
