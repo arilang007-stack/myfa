@@ -51,7 +51,7 @@
 - 026 오류: X03747#2·#3 → self, X03754#1·X03868#2·X03887#2·X03888#1 → next_ally_field_unit, X03759#2 → last_enemy_field_unit, X03761#1·#2 → ally_hand_unit_one, X03864#1 → slot_unit, X03884#1 → enemy_field_unit_highest_level, X03888#2 → next_enemy_field_unit. 애매: X03762#1, X03880#1, X03891#1.
 - 026 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 이번 요청의 처리 가능 범위는 021~026까지 완료. 021~026 합계: 맞음 1,384 / 틀림 60 / 애매 31 (총 1,475행).
-- 다음 미처리 조각은 `chunks/target_check_034.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 033번까지 결과 CSV 및 진행 통계 저장을 완료함.
+- 다음 미처리 조각은 `chunks/target_check_035.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 034번까지 결과 CSV 및 진행 통계 저장을 완료함.
 - 027: 맞음 237 / 틀림 17 / 애매 9 (총 263행).
 - 027 오류: X03908#1 → enemy_field_unit_highest_level, X03914#1 → both_sides, X03914#2 → both_sides, X03926#1 → all_enemies, X03932#2 → last_enemy_field_unit, X03933#1 → enemy_field_unit_highest_level, X03941#2 → all_enemies, X03942#2 → all_enemies, X03951#1 → all_enemies, X03957#1 → enemy_field_unit_highest_level, X03969#1 → next_ally_field_unit, X03972#1 → enemy_field_unit_highest_level, X03972#3 → all_enemies, X03981#2 → all_enemies, X03992#3 → next_ally_field_unit, X03997#1 → enemy_field_unit_highest_level, X04006#2 → equipped_unit. 애매: X03948#1, X03950#1, X03950#2, X03956#1, X03979#1, X04001#2, X04039#1, X04042#1, X04042#2.
 - 027 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
@@ -80,3 +80,5 @@
 - 034: 맞음 325 / 틀림 20 / 애매 3 (총 348행).
 - 034 오류: X04951#1 → all_enemies, X04955#3 → all_enemies, X04956#1 → all_enemies, X04957#1 → all_enemies, X04961#1 → all_enemies, X04962#2 → all_enemies, X04965#2 → ally_backfield_terrain, X04974#1 → all_enemies, X04980#2 → all_enemies, X05013#1 → slot_card, X05022#2 → all_enemies, X05024#1 → all_enemies, X05062#2 → enemy_hand_all, X05062#3 → ally_hand_all, X05063#2 → ally_empty_slot, X05068#3 → last_enemy_field_unit, X05070#1 → all_enemies, X05075#2 → all_enemies, X05083#1 → ally_field_unit_1, X05090#2 → enemy_field_unit_1. 애매: X05071#3, X05071#4, X05054#1.
 - 034 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 021~034 누계: 맞음 3,523 / 틀림 196 / 애매 85 (총 3,804행).
+- 현재 처리 완료 범위: 021~034. 다음 작업 시작 위치: 035번.
