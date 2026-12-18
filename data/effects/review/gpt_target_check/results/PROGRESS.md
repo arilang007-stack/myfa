@@ -47,3 +47,6 @@
 - 025: 맞음 222 / 틀림 11 / 애매 6 (총 239행).
 - 025 오류: X03608#3 → ally_hand_all, X03610#1 → enemy_hand_all, X03610#2 → ally_hand_all, X03711#2 → next_ally_field_unit, X03712#3·X03713#3·X03723#2 → ally_hand_all, X03723#1 → slot_card, X03728#1 → next_ally_field_unit, X03728#2 → last_enemy_field_unit, X03735#2 → last_ally_field_unit. 애매: X03597#1, X03609#1, X03608#4, X03718#1, X03725#1, X03739#1.
 - 025 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 026: 맞음 241 / 틀림 12 / 애매 3 (총 256행).
+- 026 오류: X03747#2·#3 → self, X03754#1·X03868#2·X03887#2·X03888#1 → next_ally_field_unit, X03759#2 → last_enemy_field_unit, X03761#1·#2 → ally_hand_unit_one, X03864#1 → slot_unit, X03884#1 → enemy_field_unit_highest_level, X03888#2 → next_enemy_field_unit. 애매: X03762#1, X03880#1, X03891#1.
+- 026 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
