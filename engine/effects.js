@@ -438,6 +438,12 @@ const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(
 export function synergy(S, H) {
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
   for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
+  if (!S.inBattle) auras(S, H, all);                               // 전투 중에는 오라를 다시 계산하지 않음(주는 유닛이 죽어도 그 턴은 유지, 사용자 12-18)
+  for (const u of all) if (u.aura) {
+    for (const m of u.aura.mods) u.mods.push({ ...m });
+    u.synRate += u.aura.rate;
+    if (u.aura.coin) { u.coinAdd = u.coinAdd || { ap: 0, dp: 0, hp: 0 }; for (const k in u.aura.coin) u.coinAdd[k] += u.aura.coin[k]; }
+  }
   const give = (r, row) => {
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
@@ -459,7 +465,6 @@ export function synergy(S, H) {
     if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || [])
       if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
   }
-  auras(S, H, all);
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
     if (!u.coinAdd) { u.coinEff = null; continue; }
@@ -801,6 +806,7 @@ function auraSupported(row) {
 function auras(S, H, all) {
   if (!S.effects) return;
   const Hs = H || { stat: (x, k) => x.base[k] };
+  for (const u of all) u.aura = { mods: [], rate: 0, coin: null };
   for (const u of all) {
     for (const row of S.effects[u.card.id] || []) {
       if (row[0] !== 'passive' || row[8] || auraSupported(row) !== true) continue;
@@ -812,14 +818,14 @@ function auras(S, H, all) {
       if (row[3] === 'modify_coin') {
         for (const t of T) for (const kv of row[4].split(';')) {
           const [k, x] = kv.split('=');
-          if (k === 'coin_rate') { t.synRate += +x.replace('%', '') / 100; continue; }
-          t.coinAdd = t.coinAdd || { ap: 0, dp: 0, hp: 0 };
-          for (const st of k === 'coin' ? ['ap', 'dp', 'hp'] : [k.slice(0, 2)]) t.coinAdd[st] += +x;
+          if (k === 'coin_rate') { t.aura.rate += +x.replace('%', '') / 100; continue; }
+          t.aura.coin = t.aura.coin || { ap: 0, dp: 0, hp: 0 };
+          for (const st of k === 'coin' ? ['ap', 'dp', 'hp'] : [k.slice(0, 2)]) t.aura.coin[st] += +x;
         }
         continue;
       }
       const v = parseStatValue(row[4]);
-      for (const t of T) for (const k in v) t.mods.push({ s: k, d: v[k].v, until: 'aura', src: 'aura' });
+      for (const t of T) for (const k in v) t.aura.mods.push({ s: k, d: v[k].v, until: 'aura', src: 'aura' });
     }
   }
 }

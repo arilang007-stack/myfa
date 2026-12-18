@@ -388,8 +388,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     F[0].item = { id: 'IT', k: 999 }; synergy(S, null);
     eq('아이템 장착 조건', stat(F[0], 'ap'), 3);
     eq('오라 코인 확률 +20%', [F[0].synRate, F[1].synRate, F[2].synRate], [0.2, 0.2, 0.2]);
-    // 오라를 주는 유닛이 사라지면 오라도 끝
-    F[0] = null; synergy(S, null);
+    // 전투 중에 주는 유닛이 죽어도 그 턴은 유지
+    S.inBattle = true; F[0] = null; synergy(S, null);
+    eq('전투 중 죽어도 오라 유지', stat(F[1], 'ap'), 4);
+    // 전투가 끝나면(다음 계산부터) 오라도 끝
+    S.inBattle = false; synergy(S, null);
     eq('오라 주는 쪽이 사라지면 끝', stat(F[1], 'ap'), 3); }
 
 }
