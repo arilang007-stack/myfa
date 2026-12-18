@@ -2,6 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
+import { runEffects } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -11,10 +12,10 @@ export const DEFAULT_OPTIONS = {
 
 const other = p => 1 - p;
 
-export function newGame({ cards, decks, seed = 1, options = {} }) {
+export function newGame({ cards, decks, effects = null, seed = 1, options = {} }) {
   const rng = makeRng(seed);
   const opt = { ...DEFAULT_OPTIONS, ...options };
-  const S = { cards, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
+  const S = { cards, effects, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
   S.players = decks.map((ids, i) => ({
     i, life: opt.life, lp: 0, deck: rng.shuffle(ids.map(id => ({ id, k: S.uid++ }))),
     hand: [], field: Array(opt.slots).fill(null), back: [], grave: [],
@@ -131,9 +132,10 @@ function makeUnit(S, P, card, slot) {
 // 지금 능력치 (코인 결과 flips가 있으면 코인 적용). 변화 목록 mods: {s, d, until}
 export function stat(u, k, flips) {
   let v = u.base[k];
-  for (const m of u.mods) if (m.s === k) v = applySym(u.sym[k], v, v + m.d);
+  for (const m of u.mods) if (m.s === k) v = applySym(u.sym[k], v, m.set != null ? m.set : v + m.d);
   if (flips) v = applySym(u.sym[k], v, coinDelta(v, u.coin[k], flips));
   if (k === 'hp') v -= u.dmg;
+  if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
   return v;
 }
 function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라가지 않음, ★ 안 변함
@@ -144,7 +146,8 @@ function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라
 }
 function flip(S, u, rate) {
   const n = coinCount(u.coin), f = [];
-  for (let i = 0; i < n; i++) f.push(S.rng.next() < rate ? 1 : 0);
+  const r = rate + (u.rate || 0);                            // 코인 확률 변화(아이템 +10% 등)
+  for (let i = 0; i < n; i++) f.push(S.rng.next() < r ? 1 : 0);
   return f;
 }
 function destroy(S, P, u, why) {
@@ -212,8 +215,9 @@ export function act(S, a) {
     }
     case 'item': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
-      P.field[a.slot].item = c;                                 // 장착 효과(능력치 등)는 3단계 효과 실행기에서
-      ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot }); break;
+      const u = P.field[a.slot]; u.item = c;
+      ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
+      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); break;
     }
     case 'enchant': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
@@ -273,9 +277,12 @@ function defFront(S, D) {
   return D.field.find(x => x && (x.kind === 'U' || (!x.acted && timingOk(C(S, x.card), 'def'))));
 }
 function fireMagic(S, P, m) {
-  P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장 (효과 실행은 3단계)
+  P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
+  runEffects(S, hooks(S), m.card.id, P.i, ['activated'], { src: m.card.id });
 }
+// 효과 실행기에 넘기는 도구
+const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why) => destroy(S, P, u, why), stat: (u, k) => stat(u, k) });
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
@@ -337,7 +344,9 @@ function soulCost(S) {
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
-      u.dmg = 0; u.mods = u.mods.filter(m => m.until !== 'turn');
+      u.dmg = 0; u.dpDmg = 0;
+      for (const m of u.mods) if (m.until === 'turns') m.turns--;
+      u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
     }
   }
   enchantTick(S);

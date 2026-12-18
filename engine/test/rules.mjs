@@ -37,7 +37,7 @@ function setup(h0 = [], h1 = []) {
   S.players.forEach((P, i) => { P.hand = (i ? h1 : h0).map(card); P.soul = { a: {}, t: 9 }; P.life = 50; P.back = [card('L'), card('L')]; });
   return S;
 }
-const put = (S, p, id, slot) => { const P = S.players[p]; P.hand.push(card(id)); act(S, { t: T[id].t === 'U' ? 'summon' : 'magic', h: P.hand.length - 1, slot }); };
+const put = (S, p, id, slot) => { const P = S.players[p]; P.hand.push(card(id)); act(S, { t: S.cards[id].t === 'U' ? 'summon' : 'magic', h: P.hand.length - 1, slot }); };
 const fired = S => S.log.filter(e => e.e === 'magic').map(e => `${e.p}:${T[e.id].n}`);
 // 마법은 지금 턴과 맞는 것만 놓음
 { const S = setup(['D2', 'A2']); const L = legalActions(S).filter(a => a.t === 'magic');
@@ -87,4 +87,34 @@ eq('계열 다름', canEquip({ eq: ['장비'] }, { eq: ['야수'] }), false);
 eq('만능 유닛', canEquip({ eq: ['만능'] }, { eq: ['마법'] }), true);
 eq('만능 아이템', canEquip({ eq: ['야수'] }, { eq: ['만능'] }), true);
 eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), true);
+// ---------- 3-1단계: 기본 효과 ----------
+{
+  const FX = {
+    A2: [['activated', '', 'enemy_field_unit_1', 'deal_damage', 'damage=9;order=HP', 'instant', 'X1']],
+    A3: [['activated', '', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:2', 'X2'], ['activated', '', 'enemy_field_unit_2', 'deal_damage', 'damage=4;order=DP→HP', 'instant', 'X3']],
+    I: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=+2;hp=+1', 'while_equipped', 'X4'], ['passive', '', 'equipped_unit', 'set_stats', 'dp=5', 'while_equipped', 'X5']],
+    D2: [['activated', '', 'enemy_field_unit_1', 'destroy', '', 'instant', 'X6'], ['activated', '?조건', 'all_enemies', 'destroy', '', 'instant', 'X7']],
+  };
+  const T2 = { ...T, S1: { n: '별', t: 'U', lv: 1, st: '0 / 3 / ★4', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+  const mk = () => { const S = setup(); S.cards = T2; S.effects = FX; return S; };
+  const hp = (S, p, s) => { const u = S.players[p].field[s]; return u && [u.base.hp - u.dmg, u.mods.length]; };
+  // 마법 HP 피해 9: 적 1번 유닛(체 9) 파괴, 그다음 2번 유닛 K가 막음
+  { const S = mk(); put(S, 0, 'A2', 0); act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+    eq('마법 HP 데미지로 파괴', [S.players[1].field[0], S.log.filter(e => e.e === 'destroy').map(e => e.why)], [null, ['effect']]); }
+  // 전체 AP-1 2턴 + 2번 유닛 방체 단계별 4 (DP3 → DP 3 깎고 HP 1)
+  { const S = mk(); put(S, 0, 'A3', 0); act(S, { t: 'ready' }); put(S, 1, 'K', 0); put(S, 1, 'S1', 1); act(S, { t: 'ready' });
+    const u = S.players[1].field[1];
+    eq('방체 단계별: ★HP는 줄지 않음, 유닛 남음', [!!u, u && u.mods.length], [true, 1]);
+    eq('2턴 디버프는 다음 턴에도 남음', u && u.mods[0].turns, 1); }
+  // 아이템 장착: AP+2 HP+1, DP=5 고정
+  { const S = setup(['I']); S.cards = T2; S.effects = FX; put(S, 0, 'U', 0); act(S, { t: 'item', h: 0, slot: 0 });
+    const u = S.players[0].field[0];
+    eq('아이템 수치', ['ap', 'dp', 'hp'].map(k => stat(u, k)), [3, 5, 10]); }
+  // 파괴 / ★HP 유닛은 파괴 안 됨 / 조건 있는 행은 건너뜀
+  for (const [who, alive] of [['K', false], ['S1', true]]) {
+    const S = mk(); put(S, 0, 'U', 0); act(S, { t: 'ready' }); put(S, 1, 'D2', 0); put(S, 1, who, 1); act(S, { t: 'ready' });
+    eq('파괴 ' + who, !!S.players[0].field[0], false);
+    eq('조건 행 건너뜀 ' + who, S.log.filter(e => e.e === 'skip').map(e => e.why), ['condition']);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
