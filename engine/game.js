@@ -92,10 +92,10 @@ function startTurn(S) {
     P.lp += 1; P.shuffled = false; P.placed = false;
     for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn > 1 && !refill(S, P)) { P.cannotDraw = true; }
-    fillSoul(S, P);
+    if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
-  enchantUpkeep(S);
-  tick(S, 'turn_start');                                          // 턴 시작 효과(3-8): 소울을 채운 뒤
+  enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
+  tick(S, 'turn_start');                                     // 유닛 턴 시작 효과(3-8)
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
   if (cd.length === 2) return end(S, other(S.attacker), 'nodraw');  // 둘 다 못 받으면 공격자 패배
@@ -427,7 +427,7 @@ function strike(S, P, s, Q, t, kind) {
 }
 
 // ---------- 턴 시작·소울코스트 카드 효과(3-8) ----------
-// 공격자 → 방어자, 필드 1번 칸부터(유닛, 그 유닛의 아이템), 그다음 백필드 지형 순서대로. 능력 제거(봉인)된 유닛은 자기 효과 없음
+// 공격자 → 방어자, 필드 1번 칸부터(유닛, 그 유닛의 아이템). 능력 제거(봉인)된 유닛은 자기 효과 없음. 지형은 tickBack(소울 들어올 때)
 // 그 턴에 소환한 유닛은 턴 시작 효과가 없음(필드에 있어야 함). (순서는 Claude 판단)
 function tick(S, when) {
   if (!S.effects || S.phase === 'over') return;
@@ -439,18 +439,26 @@ function tick(S, when) {
       if (!u.noAbility) runEffects(S, H, u.card.id, i, [when], { self: u, unit: u, src: u.card.id, tick: true });
       if (u.item && P.field[u.slot] === u) runEffects(S, H, u.item.id, i, [when], { self: u, unit: u, src: u.item.id, tick: true });
     }
-    for (const L of [...P.back]) runEffects(S, H, L.id, i, [when], { src: L.id, tick: true });
   }
+}
+// 특수지형 효과: 소울코스트 때 지형 소울이 들어오는 순간 함께(12-18 사용자). 백필드 순서대로, 턴 시작·소울코스트 행 모두
+function tickBack(S, P) {
+  if (!S.effects || S.phase === 'over') return;
+  const H = hooks(S);
+  for (const L of [...P.back]) runEffects(S, H, L.id, P.i, ['turn_start', 'on_soul_cost'], { src: L.id, tick: true });
 }
 
 // ---------- 소울코스트 ----------
 function soulCost(S) {
   ev(S, { e: 'phase', phase: 'soulCost' });
+  // 12-18 사용자: 소울코스트 = 지형에서 다음 턴 소울이 들어오고(특수지형 효과도 이때 함께) → 그 소울로 유닛 유지비 → (다음 턴 시작에) 인첸트 유지비
   for (const i of [S.attacker, other(S.attacker)]) {
     const P = S.players[i];
     let up = 0;
     for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += upkeepOf(S, u);
-    secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 다음 턴 소울 추가
+    secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
+    fillSoul(S, P);                                                // 지형 소울 들어옴(남은 소울은 사라짐)
+    tickBack(S, P);                                                // 특수지형 효과(턴 시작·소울코스트 행)
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
@@ -462,7 +470,7 @@ function soulCost(S) {
       u.stCoin = null;                                              // 상태로 늘린 코인 개수도 그 턴만
     }
   }
-  tick(S, 'on_soul_cost');                                        // 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
+  tick(S, 'on_soul_cost');                                   // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
   checkLife(S);

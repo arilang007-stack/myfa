@@ -541,6 +541,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const u = S.players[1].field[0];
     eq('봉인: 능력 제거 → 섀도우 버튼 없음', [!!u && u.noAbility, legalActions(S).some(a => a.t === 'shadow')], [true, false]); }
 
+  // 소울코스트 순서(12-18 사용자): 지형 소울이 들어오고(특수지형 효과도 함께) → 유닛 유지비 → 다음 턴 인첸트 유지비
+  { const MCs = { ...MC, UP: { n: '유지비2', t: 'U', lv: 2, at: '불', race: '휴먼', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 2, cost: { a: {}, t: 0 } },
+                  WL: { n: '무너지는성벽', t: 'L', lp: 1, prod: { a: { 불: 1 }, t: 1 } } };
+    const FXs = { WL: [['turn_start', '다음 턴 소울 생성 후', 'own_player', 'modify_life', 'life=-1', 'instant', 'W1', '']] };
+    const S = setup(); S.cards = MCs; S.effects = FXs; initCards(MCs, FXs);
+    const P = S.players[0]; P.back = [card('L'), card('L'), card('WL')];
+    put(S, 0, 'UP', 0); P.field[0].summonTurn = 0;                    // 지난 턴에 소환한 것으로
+    P.soul = { a: {}, t: 0 };                                          // 이번 턴 소울을 다 씀
+    act(S, { t: 'ready' }); S.players[1].back = []; act(S, { t: 'ready' });
+    const up = S.log.filter(e => e.e === 'upkeep' && e.p === 0).at(-1);
+    eq('남은 소울 0이어도 새로 들어온 소울 3으로 유지비 2', [up.paid, up.life], [2, -0]);
+    eq('특수지형 효과(라이프 -1)는 소울이 들어올 때', S.log.some(e => e.e === 'life' && e.p === 0 && e.d === -1), true);
+    eq('유지비 낸 뒤 남은 소울로 다음 턴', S.players[0].soul.t, 1); }
   // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
   { const MCt = { ...MC,
       TS: { n: '매턴오라', t: 'U', lv: 1, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
