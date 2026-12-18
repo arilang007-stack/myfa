@@ -541,5 +541,27 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const u = S.players[1].field[0];
     eq('봉인: 능력 제거 → 섀도우 버튼 없음', [!!u && u.noAbility, legalActions(S).some(a => a.t === 'shadow')], [true, false]); }
 
+  // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
+  { const MCt = { ...MC,
+      TS: { n: '매턴오라', t: 'U', lv: 1, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      SC: { n: '성장', t: 'U', lv: 3, at: '물', race: '휴먼', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      GT: { n: '성문', t: 'L', lp: 1, prod: { a: { 암흑: 1 }, t: 1 } },
+      SB: { n: '이차', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FXt = { TS: [['turn_start', '자신 제외', 'all_allies', 'modify_stats', 'ap=+2', 'while_on_field', 'T1', '']],
+                  SC: [['on_soul_cost', '현재 레벨 < 4', 'self', 'modify_level', 'level=+1', 'permanent', 'T2', '']],
+                  GT: [['on_soul_cost', '', 'own_player', 'modify_hero_point', 'hero=블랙랜드;count=+1', 'instant', 'T3', '']],
+                  SB: [['turn_start', '2차 강화 카드가 필드에 존재', 'own_player', 'generate_soul', 'type=무소울;count=+1;when=next_turn', 'while_on_field', 'T4', '']] };
+    const S = setup(); S.cards = MCt; S.effects = FXt; initCards(MCt, FXt);
+    put(S, 0, 'TS', 0); put(S, 0, 'SC', 1); S.players[0].back = [card('GT')];
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });                    // 0번 공격 턴 끝 → 소울코스트
+    const P = S.players[0], F = P.field;
+    eq('소울코스트: 레벨 +1(4 미만일 때만), 성문 블랙랜드 +1', [F[1].lv, P.hero.map(h => [h.n, h.c])], [4, [['블랙랜드', 1]]]);
+    eq('턴 시작: 자신 제외 아군 AP+2(그 턴만)', [stat(F[0], 'ap'), stat(F[1], 'ap')], [1, 3]);
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('다음 소울코스트: 레벨 4면 더 안 오름, 턴 시작 효과는 다시 한 번만', [F[1].lv, stat(F[1], 'ap'), P.hero[0].c], [4, 3, 2]);
+    F[0].noAbility = true; act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('봉인된 유닛은 턴 시작 효과 없음', stat(F[1], 'ap'), 1);
+    eq('2차 강화(존재) 행은 턴 시작에서 따로 안 돎', supported(FXt.SB[0], 'U'), true); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

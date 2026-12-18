@@ -43,7 +43,8 @@ export function parseDuration(d) {
 }
 
 // 엔진이 실행하는 비전투 시점: 마법 발동, 아이템 장착(passive·on_equip), 유닛 소환, 인첸트 발동
-const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant', 'on_status_start', 'on_status_end']);
+const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant', 'on_status_start', 'on_status_end', 'turn_start', 'on_soul_cost']);
+const TICK = ['turn_start', 'on_soul_cost'];                       // 턴 시작·소울코스트(3-8): 필드 유닛·장착 아이템·백필드 지형
 const COMBAT_T = ['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy'];
 const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'last_enemy_field_unit', 'last_ally_field_unit',
   ...[1, 2, 3, 4, 5].flatMap(n => [`enemy_field_unit_${n}`, `ally_field_unit_${n}`])]);
@@ -51,7 +52,7 @@ const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'a
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
 // t = 카드 종류(U/M/I/E/L). 주면 그 종류에서 엔진이 실제로 실행하는 시점인지도 봄(지원 범위 집계용)
 const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 건 카드의 상태 효과 행(3-4)
-const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T], U: ['on_summon', ...COMBAT_T, ...ST_T], E: ['on_enchant', ...ST_T], L: [] };
+const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
@@ -65,10 +66,14 @@ export function supported(row, t = null) {
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? true : 'value';
+  if (op === 'modify_lp' || op === 'modify_life') return target === 'own_player' && /^(lp|life)=[+\-]\d+$/.test(value) ? true : 'value';
+  if (op === 'remove_soul') return target === 'own_player' ? (soulArg(value.replace(/count=(\d)/, 'count=-$1')) ? true : 'value') : 'target';
+  if (op === 'modify_level') return target === 'self' && /^level=[+\-]\d+$/.test(value) ? true : 'value';
   if (op === 'generate_soul') return target === 'own_player' ? (soulArg(value) ? true : 'value') : 'target';
   if (op === 'modify_upkeep') return target === 'self' ? (upkeepArg(value) ? true : 'value') : 'target';
   if (op !== 'create_card' && !TARGETS.has(target)) return 'target';
   if (op === 'modify_stats' || op === 'set_stats') {
+    if (TICK.includes(trigger) && /^(while_on_field|while_equipped|persistent)$/.test(dur) && parseStatValue(value)) return true;   // 매 턴 다시 거는 효과 = 그 턴만
     if (!parseStatValue(value) && !(op === 'modify_stats' && target === 'self' && sameExpr(value))) return 'value';
     if (!parseDuration(dur)) return 'duration';
     return true;
@@ -119,6 +124,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
+    if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
@@ -127,9 +133,13 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
-    if (op === 'modify_hero_point' || op === 'generate_soul') {      // 플레이어 대상(3-6)
+    if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
+      const P = S.players[owner];
       if (op === 'modify_hero_point') heroPoint(S, H, owner, value, cardId, cond);
-      else gainSoul(S, owner, value, ctx.self || null);
+      else if (op === 'generate_soul') gainSoul(S, owner, value, ctx.self || null);
+      else if (op === 'remove_soul') gainSoul(S, owner, value.replace(/count=(\d)/, 'count=-$1'), ctx.self || null);
+      else if (op === 'modify_lp') P.lp = Math.max(0, P.lp + +value.split('=')[1]);
+      else { P.life += +value.split('=')[1]; H.ev({ e: 'life', p: owner, d: +value.split('=')[1] }); }
       step[eid] = { ok: true, n: 1, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 1 }); continue;
     }
     if (op === 'create_card') {                                       // 생성: 대상 = 놓을 자리
@@ -153,6 +163,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
   }
   if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
+  if (op === 'modify_level') { u.lv = Math.max(0, u.lv + +value.split('=')[1]); H.ev({ e: 'level', p: u.owner, slot: u.slot, lv: u.lv }); return; }   // 레벨(유소울) 영구 증감(3-8)
   if (op === 'remove_ability') {                                    // "사용 후 섀도우 능력 제거"(3-6): 자신의 섀도우 버튼이 모두 사라짐
     u.shGone = shadowsOf(S, u).map((_, k) => k); H.ev({ e: 'shadowGone', p: u.owner, slot: u.slot }); return;
   }
@@ -163,7 +174,7 @@ function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
   if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'modify_stats' || op === 'set_stats') {
-    const v = parseStatValue(value) || sameExpr(value, S, u), d = ctx.stateApp && /^n_turns:/.test(dur) ? { until: 'turn' } : parseDuration(dur);  // 상태 효과는 한 번 발동 = 그 턴
+    const v = parseStatValue(value) || sameExpr(value, S, u), d = (ctx.stateApp && /^n_turns:/.test(dur)) || (ctx.tick && /^(while_on_field|while_equipped|persistent)$/.test(dur)) ? { until: 'turn' } : parseDuration(dur);  // 상태 효과는 한 번 발동 = 그 턴
     for (const k in v) {
       const m = { s: k, until: d.until, turns: d.turns, src: ctx.src, post: !!u.flips };
       if (v[k].op === '=') { m.set = v[k].v; if (k === 'hp') u.dmg = 0; } else m.d = v[k].v;
@@ -424,7 +435,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
 
 // ---------- 2차 강화능력: 소울코스트 때 그 유닛 속성의 유소울 1과 무소울 1 생성(다음 턴 소울에 더함) ----------
 // 지형 표기 "1속성소울(1유소울+1무소울)"과 같이 유소울 = 속성 칸, 무소울 = 전체 칸
-const SECOND = /^2차\s*강화 카드가 필드에 있(음|으면)/;
+const SECOND = /^2차\s*강화 카드가 필드에 (있(음|으면)|존재)/;
 function secondSoul(v) {
   if (v === 'type=무소울;count=+1;when=next_turn') return { a: 0, t: 1 };
   if (v === 'type=자속성 유소울;count=+1;when=next_turn') return { a: 1, t: 0 };
@@ -542,6 +553,15 @@ const COND_RULES = [
   // ---- 섀도우·히어로(3-6): 비용·이름·히어로 레벨·카운터를 적은 조각은 설명(엔진이 사용 버튼에서 처리) ----
   [/[○●]|지불$|^(섀도우(펌핑|스킬|쉬프트|오라)?|비용.*)$/, () => N],
   [/^(히어로(능력)?(카운터)?\d?(카운터)?(사용|소비)?|히어로(능력)?(카운터)?\d카운터(사용|소비)?|.*히어로레벨.*|자신메인페이즈.*|카운터(≥|>=)1|아군히어로능력카운터가1이상누적)$/, () => N],
+  [/^(다음턴소울생성후|이지형이아군백필드에있음|자신이필드에존재|프론트필드에위치|매턴|매턴시작시?|소울코스트시|(소환)?다음턴부터)$/, () => N],
+  [/^(아군)?덱일의자리(홀수|짝수)$/, m => Ck(c => (c.me.deck.length % 10) % 2 === (m[2] === '홀수' ? 1 : 0))],
+  [/^(아군)?(필드|백필드)?에카마엘지형수가?(홀수|짝수)$/, m => Ck(c => c.me.back.filter(L => c.S.cards[L.id].race === '에카마엘').length % 2 === (m[3] === '홀수' ? 1 : 0))],
+  [/^(자신과)?같은속성(의)?(핸드)?유닛(또는아이템)?이?(핸드에)?존재$/, m => Ck(c => !!c.self && c.me.hand.some(h => { const d = c.S.cards[h.id]; return (d.t === 'U' || (m[4] && d.t === 'I')) && d.at === cdOf(c, c.self).at; }))],
+  [/^아군LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[2])],
+  [/^아군백필드지형(\d+)이상$/, m => Ck(c => c.me.back.length >= +m[1])],
+  [new RegExp('^아군' + AT + '속성유닛\\d$'), m => F((c, u) => cdOf(c, u).at === m[1])],
+  [/^(현재|자신)레벨(<|<=|≤|>=|≥|>)(\d+)$/, m => Ck(c => !!c.self && cmp(c.self.lv, m[2], +m[3]))],
+  [/^남은LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[2])],
   [/^((자신의)?유지비(>|≥|>=)1|최대유지비가하나남을때까지사용가능|유지비1이상남음|유지비가1보다많음)$/, () => Ck(c => !!c.self && upkeepOf(c.S, c.self) > 1)],
   // ---- 설명만 있는 조각(대상·시점을 다시 적은 것) ----
   [/^(발동후|마법발동후|발동시점원문미기재|앞쪽부터순서대로|비용○|(적군|적|아군)필드유닛전체|인첸트카드발동페이즈|매턴소울코스트시|다음턴|다음턴소울생성후|핸드에서(필드로)?(직접)?소환|필드소환|프론트필드에소환된이후|발동시)$/, () => N],
@@ -627,6 +647,10 @@ const COND_RULES = [
   [/^(상태없는유닛|상태없음|보유상태없음)$/, () => F((c, u) => !(u.st || []).length)],
   [/^(상태보유유닛|대상상태보유|상태보유)$/, () => F((c, u) => (u.st || []).length > 0)],
   [/^(대상유닛|마법대상유닛이)?(.+?)(종족|소속)(유닛)?$/, m => known(m[2], m[3]) && F((c, u) => inGroup(cdOf(c, u), m[2], m[3]))],
+  // ---- 자신이 그 상태를 가지고 있음(3-8) ----
+  [/^(status=|상태=)([^;,]+)$/, m => Ck(c => !!c.self && hasStatus(c.self, m[2]))],
+  [/^(.+?)상태(유지중|보유)?$/, m => !/[=<>≥≤]|적|아군|필드|유닛|핸드|소각장|대상|자신|없/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],
+  [/^(.+?)보유$/, m => !/[=<>≥≤]|상태|기술|능력|아이템|유닛|적|아군|필드|핸드|소각장|대상|자신/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],
 ];
 // st = 상태 효과 행(on_status_start/end): 상태 이름을 다시 적은 조각("중급강화상태 부여", "status=세력")은 설명으로 봄
 export function parseCond(cond, st = false) {
@@ -969,12 +993,14 @@ export function useHero(S, H, owner, k) {
 }
 // 소울 생성(플레이어 대상): "물 유소울 +2"는 속성만, "무소울 +2"는 총만, "물 +1"·"물소울"은 속성 1 + 총 1. when=next_turn이면 다음 턴
 function soulArg(v) {
-  const m = v.replace(/\s+/g, '').match(new RegExp('^type=' + AT + '?(유소울|소울)?(무소울)?;count=([+\\-]?\\d+|자신레벨\\+1)(;when=(this_turn|next_turn))?$'));
+  v = v.replace(/자(신)?\s*속성/, '@');                              // 자속성 = 그 카드의 속성(gainSoul에서 정함)
+  const m = v.replace(/\s+/g, '').replace('@', '불').match(new RegExp('^type=' + AT + '?(유소울|소울)?(무소울)?;count=([+\\-]?\\d+|자신레벨\\+1)(;when=(this_turn|next_turn))?$'));
   if (!m || (!m[1] && !m[3])) return null;
-  return { at: m[1] && m[1] !== '무' ? m[1] : null, only: m[2] === '유소울' ? 'a' : (m[3] || m[1] === '무') ? 't' : 'both', n: m[4], next: m[6] === 'next_turn' };
+  return { at: m[1] && m[1] !== '무' ? (v.includes('@') ? '@' : m[1]) : null, only: m[2] === '유소울' ? 'a' : (m[3] || m[1] === '무') ? 't' : 'both', n: m[4], next: m[6] === 'next_turn' };
 }
 function gainSoul(S, owner, value, self) {
   const g = soulArg(value), P = S.players[owner], box = g.next ? P.nextSoul : P.soul;
+  if (g.at === '@') { const at = self && S.cards[self.card.id].at; g.at = at && at !== '무' && at !== '없음' ? at : null; }
   const n = g.n === '자신레벨+1' ? (self ? self.lv + 1 : 0) : +g.n.replace('+', '');
   if (g.only !== 't' && g.at) box.a[g.at] = (box.a[g.at] || 0) + n;
   if (g.only !== 'a') box.t += n;

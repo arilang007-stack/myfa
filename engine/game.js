@@ -95,6 +95,7 @@ function startTurn(S) {
     fillSoul(S, P);
   }
   enchantUpkeep(S);
+  tick(S, 'turn_start');                                          // 턴 시작 효과(3-8): 소울을 채운 뒤
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
   if (cd.length === 2) return end(S, other(S.attacker), 'nodraw');  // 둘 다 못 받으면 공격자 패배
@@ -425,6 +426,23 @@ function strike(S, P, s, Q, t, kind) {
   return { gone, noCounter: fx.noCounter };
 }
 
+// ---------- 턴 시작·소울코스트 카드 효과(3-8) ----------
+// 공격자 → 방어자, 필드 1번 칸부터(유닛, 그 유닛의 아이템), 그다음 백필드 지형 순서대로. 능력 제거(봉인)된 유닛은 자기 효과 없음
+// 그 턴에 소환한 유닛은 턴 시작 효과가 없음(필드에 있어야 함). (순서는 Claude 판단)
+function tick(S, when) {
+  if (!S.effects || S.phase === 'over') return;
+  const H = hooks(S);
+  for (const i of [S.attacker, other(S.attacker)]) {
+    const P = S.players[i];
+    for (const u of [...P.field]) {
+      if (!u || u.kind !== 'U' || P.field[u.slot] !== u) continue;
+      if (!u.noAbility) runEffects(S, H, u.card.id, i, [when], { self: u, unit: u, src: u.card.id, tick: true });
+      if (u.item && P.field[u.slot] === u) runEffects(S, H, u.item.id, i, [when], { self: u, unit: u, src: u.item.id, tick: true });
+    }
+    for (const L of [...P.back]) runEffects(S, H, L.id, i, [when], { src: L.id, tick: true });
+  }
+}
+
 // ---------- 소울코스트 ----------
 function soulCost(S) {
   ev(S, { e: 'phase', phase: 'soulCost' });
@@ -444,6 +462,7 @@ function soulCost(S) {
       u.stCoin = null;                                              // 상태로 늘린 코인 개수도 그 턴만
     }
   }
+  tick(S, 'on_soul_cost');                                        // 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
   checkLife(S);
