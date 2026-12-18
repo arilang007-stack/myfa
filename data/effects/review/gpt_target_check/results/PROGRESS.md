@@ -102,3 +102,6 @@
 - 038 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 021~038 누계: 맞음 4,711 / 틀림 386 / 애매 99 (총 5,196행).
 - 현재 처리 완료 범위: 021~038. 다음 작업 시작 위치: 039번.
+- 039: 맞음 350 / 틀림 35 / 애매 4 (총 389행).
+- 039 오류: X05696#1 → all_enemies, X05710#1 → ally_field_unit_1, X05716#2 → enemy_field_unit_lowest_level, X05716#3 → enemy_field_unit_highest_level, X05724#1 → all_enemies, X05726#1 → enemy_field_unit_lowest_level, X05726#2 → enemy_field_unit_lowest_level, X05734#2 → all_enemies, X05738#1 → enemy_field_unit_highest_level, X05741#1 → enemy_hand_all, X05741#2 → ally_empty_slot, X05744#7 → ally_empty_slot, X05750#1 → all_enemies, X05757#4 → next_ally_field_unit, X05761#1 → both_sides, X05765#1 → all_enemies, X05769#2 → all_enemies, X05771#1 → all_enemies, X05780#2 → slot_card, X05780#3 → slot_card, X05790#4 → ally_empty_slot, X05791#1 → enemy_field_unit_highest_level, X05791#3 → enemy_field_unit_highest_level, X05802#3 → ally_empty_slot, X05805#1 → slot_card, X05806#1 → all_enemies, X05808#2 → all_enemies, X05810#1 → slot_card, X05813#1 → all_allies, X05815#1 → all_enemies, X05815#2 → all_enemies, X05831#1 → all_enemies, X05833#2 → all_enemies, X05835#3 → all_allies, X05844#1 → enemy_field_unit_highest_level. 애매: X05716#1, X05797#1, X05797#2, X05755#2.
+- 039 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
