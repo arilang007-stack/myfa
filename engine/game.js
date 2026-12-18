@@ -1,4 +1,4 @@
-// 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰)
+// 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
@@ -18,6 +18,7 @@ export function newGame({ cards, decks, seed = 1, options = {} }) {
   S.players = decks.map((ids, i) => ({
     i, life: opt.life, lp: 0, deck: rng.shuffle(ids.map(id => ({ id, k: S.uid++ }))),
     hand: [], field: Array(opt.slots).fill(null), back: [], grave: [],
+    ench: Array.from({ length: opt.slots }, () => []),   // 칸마다 인첸트 더미 (끝 = 맨 위)
     soul: { a: {}, t: 0 }, nextSoul: { a: {}, t: 0 },
     shuffled: false, placed: false,
   }));
@@ -29,6 +30,15 @@ export function newGame({ cards, decks, seed = 1, options = {} }) {
 
 // ---------- 내부 도우미 ----------
 const C = (S, card) => S.cards[card.id];
+// 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
+const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
+export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
+export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
+// 아이템 장착 계열(마법/사람/야수/모든). 카드 데이터에 eq가 없으면 아직 판독 전이라 제한하지 않음
+export function canEquip(ucd, icd) {
+  if (!ucd.eq || !icd.eq) return true;
+  return ucd.eq === '모든' || icd.eq === '모든' || ucd.eq === icd.eq;
+}
 function ev(S, e) { S.log.push(e); return e; }
 
 function openingHand(S, P) {
@@ -73,14 +83,15 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u && u.kind === 'U') u.acted = false;
+    for (const u of P.field) if (u) u.acted = false;
     if (S.turn > 1 && !refill(S, P)) { P.cannotDraw = true; }
     fillSoul(S, P);
   }
+  enchantUpkeep(S);
   const cd = S.players.filter(P => P.cannotDraw);
   if (cd.length === 2) return end(S, other(S.attacker), 'nodraw');  // 둘 다 못 받으면 공격자 패배
   if (cd.length === 1) return end(S, other(cd[0].i), 'nodraw');
-  checkLife(S);
+  if (checkLife(S)) return;                                   // 턴 시작 라이프 감소로 진 경우 그대로 끝(1단계 버그 수정)
   S.phase = 'atk';
   ev(S, { e: 'turn', turn: S.turn, attacker: S.attacker });
 }
@@ -136,6 +147,7 @@ function flip(S, u, rate) {
 }
 function destroy(S, P, u, why) {
   P.field[u.slot] = null; P.grave.push(u.card);
+  if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
 }
 
@@ -151,6 +163,14 @@ export function legalActions(S) {
     const cd = C(S, c);
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield) out.push({ t: 'terrain', h });
     if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
+    // 마법: 지금 턴(공격/방어)과 맞는 것만 놓을 수 있음(12-18 사용자)
+    if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
+    // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
+    if (cd.t === 'I' && canPay(P, cd.cost)) P.field.forEach((u, slot) => {
+      if (u && u.kind === 'U' && !u.item && canEquip(C(S, u.card), cd)) out.push({ t: 'item', h, slot });
+    });
+    // 인첸트: 칸·편은 카드에 정해져 있음(편 적=상대 필드). 칸이 비어 있어도 깔 수 있음
+    if (cd.t === 'E' && canPay(P, cd.cost)) out.push({ t: 'enchant', h });
     out.push({ t: 'burn', h });
   });
   return out;
@@ -183,6 +203,22 @@ export function act(S, a) {
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); break;
     }
+    case 'magic': {
+      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: cd.lv || 0, owner: P.i, acted: false, placedTurn: S.turn };
+      ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
+    }
+    case 'item': {
+      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      P.field[a.slot].item = c;                                 // 장착 효과(능력치 등)는 3단계 효과 실행기에서
+      ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot }); break;
+    }
+    case 'enchant': {
+      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
+      F.ench[cd.slot].push({ card: c, owner: P.i, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
+      ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
+    }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
       else { battle(S); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
@@ -192,16 +228,76 @@ export function act(S, a) {
   return S.log.slice(from);
 }
 
+// ---------- 인첸트 ----------
+// 턴 시작 유지비(12-18 사용자: 턴 시작에 소울이 들어오면 먼저 냄). 내가 깐 맨 위 인첸트 중
+// 이번 턴 발동하는 것(필드 주인의 공/방과 발동시점이 맞는 것)만. 깐 턴엔 없음. 못 내면 이번 배틀 작동 안 함(파괴 안 됨)
+function enchantUpkeep(S) {
+  for (const P of [S.players[S.attacker], S.players[other(S.attacker)]]) {
+    for (const F of S.players) F.ench.forEach((st, slot) => {
+      const e = st.at(-1);
+      if (!e || e.owner !== P.i || e.placedTurn >= S.turn || !timingOk(C(S, e.card), role(S, F.i))) return;
+      e.ok = P.soul.t >= e.up;
+      if (e.ok) P.soul.t -= e.up;
+      if (e.up) ev(S, { e: 'enchantUpkeep', p: P.i, field: F.i, slot, up: e.up, paid: e.ok });
+    });
+  }
+}
+// Enchant Start: 칸마다 맨 위 인첸트만, 발동시점이 맞고 유지비를 낸 것이 공개·발동 (효과 실행은 3단계)
+function enchantStart(S) {
+  ev(S, { e: 'phase', phase: 'enchant' });
+  for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => {
+    const e = st.at(-1);
+    if (!e || !timingOk(C(S, e.card), role(S, F.i))) return;
+    if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); return; }
+    e.open = true;
+    ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
+  });
+}
+// 유지턴은 칸의 모든 인첸트(아래 것 포함)가 매 턴 끝에 1씩 줄고, 0이면 깐 사람의 소각장으로
+function enchantTick(S) {
+  for (const F of S.players) F.ench.forEach((st, slot) => {
+    for (const e of st) e.keep -= 1;
+    for (const e of st.filter(x => x.keep <= 0)) {
+      S.players[e.owner].grave.push(e.card);
+      ev(S, { e: 'enchantEnd', field: F.i, slot, owner: e.owner, id: e.card.id });
+    }
+    F.ench[slot] = st.filter(x => x.keep > 0);
+  });
+}
+
 // ---------- 전투 ----------
+// 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
+function defFront(S, D) {
+  return D.field.find(x => x && (x.kind === 'U' || (!x.acted && timingOk(C(S, x.card), 'def'))));
+}
+function fireMagic(S, P, m) {
+  P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장 (효과 실행은 3단계)
+  ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
+}
+// 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
+function fireBoth(S, A, x, D, y) {
+  const list = [[A, x], [D, y]];
+  if (y.lv < x.lv) list.reverse();
+  for (const [P, m] of list) fireMagic(S, P, m);
+}
 function battle(S) {
-  ev(S, { e: 'phase', phase: 'enchant' });   // 인첸트는 2단계에서
+  enchantStart(S);
   ev(S, { e: 'phase', phase: 'battle' });
   const A = S.players[S.attacker], D = S.players[other(S.attacker)], rate = S.opt.coinRate;
   for (let s = 0; s < S.opt.slots; s++) {
     const u = A.field[s];
-    if (!u || u.kind !== 'U' || u.acted) continue;
-    const d = D.field.find(x => x && x.kind === 'U');           // 맨 앞 방어 유닛 (살아 있으면 전투창에 유지)
-    if (!d) {                                                   // 막을 유닛 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
+    if (!u || u.acted) continue;
+    if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
+      if (!timingOk(C(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
+      const y = defFront(S, D);
+      if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
+      continue;
+    }
+    if (u.kind !== 'U') continue;
+    let d = defFront(S, D);
+    for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
+    if (A.field[s] !== u) continue;                             // (3단계: 마법으로 공격 유닛이 사라진 경우)
+    if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
       if (checkLife(S)) return; continue;
@@ -219,6 +315,7 @@ function battle(S) {
   }
   ev(S, { e: 'phase', phase: 'battleEnd' });
 }
+
 function hit(S, P, target, ap, dp, from, kind) {
   if (ap <= 0) { ev(S, { e: 'hit', p: P.i, slot: target.slot, dmg: 0, kind }); return; }
   const dmg = Math.max(0, ap - Math.max(0, dp));   // DP는 깎이지 않고 매번 막음(12-18)
@@ -241,5 +338,6 @@ function soulCost(S) {
       u.dmg = 0; u.mods = u.mods.filter(m => m.until !== 'turn');
     }
   }
+  enchantTick(S);
   checkLife(S);
 }

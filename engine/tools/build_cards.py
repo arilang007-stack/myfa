@@ -24,7 +24,10 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     if c['t'] == 'U':
         c['st'] = r['공방체표기']; c['coin'] = r['코인']; c['up'] = num(r['유지비']) or 0
         c['sk'] = r['특수기술'] or '일반공격'
-    if c['t'] == 'E': c['up'] = num(r['유지비']) or 0
+    if c['t'] == 'E':
+        c['up'] = num(r['유지비']) or 0
+        c['side'] = 'foe' if r['편'] == '적' else 'own'   # 빨강=상대 필드, 파랑=아군 필드
+        c['slot'] = (num(r['칸']) or 1) - 1                # 칸 번호(1~5) → 0부터
     if c['t'] == 'L':
         c['lp'] = num(r['지형LP']) or 0; c['prod'] = prod(r['생성소울']); c['ps'] = r['생성소울']
     if r['발동시점']: c['tm'] = r['발동시점']

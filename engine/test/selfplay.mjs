@@ -12,6 +12,7 @@ for (let g = 0; g < N; g++) {
   try {
     const S = newGame({ cards, decks: [expand(a), expand(b)], seed: g + 1 });
     while (S.phase !== 'over' && S.turn < 200) playTurn(S, { burnUnsupported: true });
+    if (S.phase === 'over' && S.log.filter(e => e.e === 'end').length !== 1) throw new Error('끝 기록이 1개가 아님');
     turns += S.turn; why[S.log.at(-1).why || 'limit'] = (why[S.log.at(-1).why || 'limit'] || 0) + 1;
     wins[S.winner === -1 ? 2 : S.winner ?? 2]++;
   } catch (e) { err++; if (err < 4) console.log('오류', g, e.message); }
