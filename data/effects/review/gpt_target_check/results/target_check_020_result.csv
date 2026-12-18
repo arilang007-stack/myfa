@@ -1,0 +1,2 @@
+﻿효과ID,사용카드수,샘플카드,카드원문,능력설명,행ID,source_span,발동조건,target,operation,value,판정,올바른target,메모
+X02906,1,헬게이트소환,아군지형과 아군 유니트와 / 적군유니트가 같은 수로 / 파괴된다.,"▶ 파괴 : 해당 카드 소각장 이동, HP=0 처리이므로 ▲*HP는 파괴 안됨.",X02906#1,아군지형과 아군 유니트와 / 적군유니트가 같은 수로 / 파괴된다.,,ally_backfield_terrain,destroy,"count=N;N=min(아군 필드 유닛 수,적 필드 유닛 수);order=front_to_back",틀림,both_sides,원문은 아군 지형뿐 아니라 아군 유닛과 적군 유닛도 같은 수로 파괴한다고 명시하므로 한쪽 지형만 지정한 ally_backfield_terrain은 범위를 반영하지 못함.
