@@ -8,6 +8,6 @@
 - 3-2단계: 전투 중 특수기술(`effects.js` 아래쪽 `combatRule`·`runSkills`, `game.js`의 `fight`·`strike`). trigger on_attack(반격 때도)·on_defend·on_kill·on_damaged.
   - 한 번의 공격 순서: 코인 → 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과(flags 'P') → 파괴 판정 → 처치 기술(on_kill).
   - 능력치 = 기본 → 전투 전 변화 → 코인 → 전투 중 기술 변화(mods.post). 상대(적)에게 거는 공격기술은 AP 1 이상일 때만(매료 예외). 아이템에 공격/방어기술이 있으면 유닛 기술을 대체.
-  - duration this_attack = 그 전투만(HP는 턴 끝까지), n_turns:1 = 턴 끝, permanent = 계속. 봉쇄(sealed)는 'turn'/'perm'.
+  - duration this_attack·n_turns:1 = 배틀 동안 유지, 다음 턴 원상복구(12-18 사용자), permanent = 계속. 봉쇄(sealed)는 'turn'/'perm'.
   - `tools/build_effects.py`가 전투 행에 flags('P' = 데미지 뒤 적용)를 붙이고, "상대"를 적 필드 유닛 1로 적은 행을 opponent로 바꿈.
   - 아직 안 됨: 상태 조건(상태 보유 등), 핸드 대상(밴딩어택 등), 히어로 카운터, 능력 제거, 자신 파괴시(on_destroy).

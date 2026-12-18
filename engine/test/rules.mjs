@@ -193,7 +193,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   // 이번 전투만(this_attack) AP 변화는 전투 뒤 사라짐 / 처치 기술(적 1 파괴시)
   { const r = duel({ st: '3 / 0 / 5', fx: [row('on_attack', '', 'self', 'modify_stats', 'ap=+2', 'this_attack'), row('on_kill', '적 1 파괴시', 'self', 'modify_stats', 'hp=+2', 'n_turns:1')] }, { st: '0 / 0 / 4' });
     eq('처치 기술 발동', r.S.log.filter(e => e.e === 'skill').map(e => e.op), ['modify_stats', 'modify_stats']);
-    eq('this_attack AP는 전투 뒤 없음', r.A.mods.filter(m => m.s === 'ap').length, 0); }
+  }
+  // 전투 중 변화는 배틀 동안 유지(12-18 사용자): 방어 유닛이 공격받을 때마다 AP+1 → 두 번째 반격은 AP 3
+  { const S = setup(); const id = 'SDX', ia = 'SAX';
+    S.cards = { ...T, [ia]: { n: 'a', t: 'U', lv: 1, st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                [id]: { n: 'd', t: 'U', lv: 1, st: '1 / 0 / 20', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { [id]: [row('on_defend', '방어시', 'self', 'modify_stats', 'ap=+1', 'this_attack')] };
+    put(S, 0, ia, 0); put(S, 0, ia, 1); act(S, { t: 'ready' }); put(S, 1, id, 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+    eq('배틀 동안 누적', S.log.filter(e => e.e === 'hit' && e.kind === 'counter').map(e => e.dmg), [2, 3]);
+    eq('다음 턴 원상복구', S.players[1].field[0].mods.length, 0); }
   // 솔생성: 다음 턴 자기 속성 소울 +1
   { const S0 = duel({ st: '1 / 0 / 9', at: '불', fx: [row('on_attack', 'AP 1 이상', 'own_player', 'generate_soul', '자신 속성 소울 1', 'n_turns:1')] }, { st: '0 / 0 / 9' });
     eq('솔생성 기록', S0.S.log.filter(e => e.e === 'skill' && e.op === 'generate_soul').length, 1); }

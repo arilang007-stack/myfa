@@ -328,9 +328,7 @@ function fight(S, A, u, D, d, rate) {
   ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
-  for (const x of [u, d]) {                                    // 이번 전투만(this_attack) 변화와 코인 결과 지움
-    x.mods = x.mods.filter(m => m.until !== 'fight'); delete x.flips;
-  }
+  for (const x of [u, d]) delete x.flips;                      // 코인 결과만 지움. 기술 변화는 다음 턴에 원상복구(12-18 사용자)
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
 function strike(S, P, s, Q, t, kind) {

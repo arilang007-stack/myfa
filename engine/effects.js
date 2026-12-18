@@ -177,9 +177,9 @@ function combatDur(d) { const m = d.match(/^n_turns:(\d+)$/); return DUR_C[d] ? 
 const coinsUp = u => (u.flips || []).reduce((a, b) => a + b, 0);
 const same = (S, u, key) => S.players[u.owner].field.filter(x => x && x.kind === 'U' && x !== u && S.cards[x.card.id][key] && S.cards[x.card.id][key] !== '없음' && S.cards[x.card.id][key] === S.cards[u.card.id][key]).length;
 
-// 능력치 변화 한 건 (this_attack: AP·DP는 이번 전투만, HP는 데미지처럼 턴 끝까지 — 회복이 먼저 풀려 죽는 일 방지)
+// 능력치 변화 한 건. this_attack도 배틀이 끝날 때까지 유지되고 다음 턴(소울코스트)에 원상복구(12-18 사용자)
 function mod(H, u, k, v, set, dur) {
-  const until = dur.until === 'fight' && k === 'hp' ? 'turn' : dur.until;
+  const until = dur.until === 'fight' ? 'turn' : dur.until;
   const m = { s: k, until, turns: dur.turns, post: !!u.flips };
   if (set) m.set = v; else m.d = v;
   if (set && k === 'hp') u.dmg = 0;                    // HP를 N으로 바꾸면 지금 HP가 N (받은 데미지는 이미 반영된 것으로)
