@@ -560,6 +560,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const ev = S.log.map(e => e.e === 'phase' ? e.phase : e.e).filter(x => ['soulCost', 'upkeep', 'draw', 'turn'].includes(x));
     eq('소울코스트: 유지비 → 핸드 채우기(양쪽) → 다음 턴', ev.slice(-6), ['soulCost', 'upkeep', 'draw', 'upkeep', 'draw', 'turn']);
     eq('핸드 6장', S.players[0].hand.length, 6); }
+  // 셔플(12-18 사용자): 내 준비 차례에 1번, 라이프 -1, 카드를 낸 뒤에는 불가, 기본 무제한 턴(옵션으로 제한)
+  { const S = setup(['U', 'U']); S.turn = 10; const P = S.players[0];
+    P.deck = Array.from({ length: 10 }, () => card('L'));
+    eq('10턴에도 셔플 가능(기본 무제한)', legalActions(S).some(a => a.t === 'shuffle'), true);
+    act(S, { t: 'shuffle' });
+    eq('셔플: 라이프 -1, 핸드 다시 받음, 그 턴 1번', [P.life, legalActions(S).some(a => a.t === 'shuffle')], [49, false]);
+    const S2 = setup(['U', 'U']); act(S2, { t: 'summon', h: 0, slot: 0 });
+    eq('카드를 낸 뒤에는 셔플 불가', legalActions(S2).some(a => a.t === 'shuffle'), false);
+    const S3 = newGame({ cards: T, decks: [Array(40).fill('L'), Array(40).fill('L')], seed: 7, options: { shuffleTurns: 4 } }); S3.turn = 5;
+    eq('옵션 4턴이면 5턴엔 불가', legalActions(S3).some(a => a.t === 'shuffle'), false); }
   // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
   { const MCt = { ...MC,
       TS: { n: '매턴오라', t: 'U', lv: 1, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },

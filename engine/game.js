@@ -7,7 +7,7 @@ import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stu
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
-  shuffleTurns: 4,            // 셔플 가능 턴(원작 기본 4턴, 0=없음, Infinity=무제한)
+  shuffleTurns: Infinity,     // 셔플 가능 턴(옵션 없음/2/4/6/무제한, 기본 무제한 — 12-18 사용자)
   coinRate: 0.5,
 };
 
