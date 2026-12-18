@@ -272,6 +272,8 @@ function condAtom(a) {
   if (/^(공격전|방어전|공격시점)$/.test(a)) return { f: () => true };
   if (a === '공격후') return { f: () => true, post: true };
   if ((m = a.match(/^(상대|대상)레벨(<|>)자신레벨$/))) return { f: c => cmp(c.foe.lv, m[2], c.me.lv), foe: true };
+  if (/^(상대|대상)레벨(≤|<=)자신레벨\+2$/.test(a)) return { f: c => c.foe.lv <= c.me.lv + 2, foe: true };   // 3-19
+  if (/^적핸드빈공간(이)?(있음|존재)?$/.test(a)) return { f: c => !handFull(c.S.players[c.foe.owner]), foe: true };
   if (/^대상레벨이자신이하$/.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
   if ((m = a.match(/^상대(의)?(AP|DP|HP)(가)?(≥|>=|=|>|<|≤)(\d+)(이상)?$/))) { const k = m[2].toLowerCase(), o = m[6] ? '≥' : m[4]; return { f: c => cmp(c.stat(c.foe, k), o, +m[5]), foe: true }; }
   if ((m = a.match(/^상대의(AP|DP|HP)가(\d+)이상$/))) { const k = m[1].toLowerCase(); return { f: c => c.stat(c.foe, k) >= +m[2], foe: true }; }
@@ -410,6 +412,12 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (/^(|count=1|상대 유닛 파괴)$/.test(value)) return { phase: 'post', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill'); } };
     return 'value';
   }
+  if (op === 'move_card' && trigger === 'on_destroy' && /^(원본 카드로 적 핸드 이동|적 핸드 빈공간; 원본 카드)$/.test(value))   // 3-19: 적 유닛이 원본 카드로 적 핸드로(사용자 확정 A)
+    return { phase: 'post', retarget: 'opponent', run: (c, u, H) => {
+      const Q = c.S.players[u.owner]; if (handFull(Q) || Q.field[u.slot] !== u) return;
+      Q.field[u.slot] = null; if (u.item) { Q.grave.push(u.item); H.ev({ e: 'itemGone', p: Q.i, id: u.item.id }); }
+      handAdd(Q, { id: u.card.id, k: c.S.uid++ }); H.ev({ e: 'bounce', p: Q.i, id: u.card.id });
+    } };
   if (op === 'deal_damage' && value === 'damage=유지비;order=HP') return { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, `damage=${upOf(c, c.me)};order=HP`, 'instant', {}) };   // 3-9
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(d0) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? { phase: 'post', run: (c, u, H) => grantSkill(c.S, H, u, n, d0) } : 'value'; }
