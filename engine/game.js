@@ -2,7 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { runEffects } from './effects.js';
+import { runEffects, runSkills } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -129,11 +129,14 @@ function makeUnit(S, P, card, slot) {
            kills: 0, summonTurn: S.turn, owner: P.i, lv: cd.lv || 0 };
 }
 
-// 지금 능력치 (코인 결과 flips가 있으면 코인 적용). 변화 목록 mods: {s, d, until}
-export function stat(u, k, flips) {
+// 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
+// (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
+export function stat(u, k, flips = u.flips) {
   let v = u.base[k];
-  for (const m of u.mods) if (m.s === k) v = applySym(u.sym[k], v, m.set != null ? m.set : v + m.d);
+  const step = m => { if (m.s === k) v = applySym(u.sym[k], v, m.set != null ? m.set : v + m.d); };
+  for (const m of u.mods) if (!m.post) step(m);
   if (flips) v = applySym(u.sym[k], v, coinDelta(v, u.coin[k], flips));
+  for (const m of u.mods) if (m.post) step(m);
   if (k === 'hp') v -= u.dmg;
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
   return v;
@@ -311,26 +314,57 @@ function battle(S) {
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
       if (checkLife(S)) return; continue;
     }
-    const fu = flip(S, u, rate), fd = flip(S, d, rate);
-    const uap = stat(u, 'ap', fu), udp = stat(u, 'dp', fu), dap = stat(d, 'ap', fd), ddp = stat(d, 'dp', fd);
-    ev(S, { e: 'coin', a: { slot: s, f: fu }, d: { slot: d.slot, f: fd } });
-    hit(S, D, d, uap, ddp, s, 'attack');
-    if (stat(d, 'hp', fd) <= 0) { destroy(S, D, d, 'battle'); u.kills++; }
-    else {                                                      // 못 죽이면 반격
-      hit(S, A, u, dap, udp, d.slot, 'counter');
-      if (stat(u, 'hp', fu) <= 0) { destroy(S, A, u, 'counter'); d.kills++; continue; }
-    }
-    u.acted = true;                                             // 살아남은 공격 유닛은 자기 자리로, 행동불능
+    fight(S, A, u, D, d, rate);
+    if (A.field[s] === u) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
   }
   ev(S, { e: 'phase', phase: 'battleEnd' });
 }
 
-function hit(S, P, target, ap, dp, from, kind) {
-  if (ap <= 0) { ev(S, { e: 'hit', p: P.i, slot: target.slot, dmg: 0, kind }); return; }
-  const dmg = Math.max(0, ap - Math.max(0, dp));   // DP는 깎이지 않고 매번 막음(12-18)
-  const blocked = target.sym.hp === '★' || target.sym.hp === '▲';  // ★·▲ HP는 데미지로 줄지 않음
-  if (!blocked) target.dmg += dmg;
-  ev(S, { e: 'hit', p: P.i, slot: target.slot, dmg: blocked ? 0 : dmg, kind, from });
+// 유닛 한 쌍의 전투: 코인 → 공격 → (못 죽이고 반격 막기가 없으면) 반격. 반격도 공격(12-18 사용자)
+const alive = (S, u) => S.players[u.owner].field[u.slot] === u;
+const hpProt = u => u.sym.hp === '★' || u.sym.hp === '▲';
+function fight(S, A, u, D, d, rate) {
+  u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
+  ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
+  const r = strike(S, A, u, D, d, 'attack');
+  if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
+  for (const x of [u, d]) {                                    // 이번 전투만(this_attack) 변화와 코인 결과 지움
+    x.mods = x.mods.filter(m => m.until !== 'fight'); delete x.flips;
+  }
+}
+// s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
+function strike(S, P, s, Q, t, kind) {
+  const H = hooks(S);
+  const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, through: false,
+               lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), foeSlot: t.slot };
+  const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
+  runSkills(S, H, s, t, AT, 'seal', fx);
+  if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);
+  if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
+  if (alive(S, s)) runSkills(S, H, s, t, AT, 'pre', fx);
+  if (alive(S, s) && alive(S, t)) {
+    const ap = fx.power != null ? fx.power : stat(s, 'ap');
+    const atk = Math.max(0, ap) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
+    const dp = fx.ignoreDp ? 0 : Math.max(0, stat(t, 'dp'));    // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18)
+    let hp;
+    if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
+      const toDp = Math.min(dp, atk);
+      if (toDp && t.sym.dp !== '★' && t.sym.dp !== '▲') t.dpDmg = (t.dpDmg || 0) + toDp;
+      hp = atk - toDp;
+    } else hp = Math.max(0, atk - dp);
+    fx.through = atk > dp;
+    hp = Math.max(0, hp - fx.reduce);
+    if (atk <= 0 || hpProt(t)) hp = 0;                          // ★·▲ HP는 데미지로 줄지 않음
+    t.dmg += hp; fx.hpDmg = hp;
+    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
+    runSkills(S, H, s, t, AT, 'post', fx);
+    if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
+  }
+  let gone = !alive(S, t);
+  if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter'); gone = true; }
+  if (gone) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
+  if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
+  return { gone, noCounter: fx.noCounter };
 }
 
 // ---------- 소울코스트 ----------
@@ -345,6 +379,7 @@ function soulCost(S) {
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0;
+      if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
     }

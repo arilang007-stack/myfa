@@ -117,4 +117,85 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('조건 행 건너뜀 ' + who, S.log.filter(e => e.e === 'skip').map(e => e.why), ['condition']);
   }
 }
+
+// ---------- 3-2단계: 전투 중 특수기술 ----------
+{
+  let n = 0;
+  // 공격 유닛(0번 플레이어 1번 칸) vs 방어 유닛(1번 플레이어 1번 칸) 한 번 싸움. 코인 없음(rate로 조절)
+  function duel(a, d, { rate = 0.5, item = null, turn } = {}) {
+    const ia = 'SA' + n, id = 'SD' + n, ii = 'SI' + n; n++;
+    const U = (st, lv = 1, extra = {}) => ({ n: st, t: 'U', lv, st, coin: extra.coin || '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, sk: extra.sk, eq: extra.eq });
+    const S = setup();
+    S.cards = { ...T, [ia]: U(a.st, a.lv, a), [id]: U(d.st, d.lv, d), [ii]: { n: '템', t: 'I', lv: 1, cost: { a: {}, t: 1 } } };
+    S.effects = { [ia]: a.fx || [], [id]: d.fx || [], [ii]: item || [] };
+    S.opt.coinRate = rate; if (turn) S.turn = turn;
+    put(S, 0, ia, 0);
+    if (item) { S.players[0].hand.push(card(ii)); act(S, { t: 'item', h: S.players[0].hand.length - 1, slot: 0 }); }
+    const A = S.players[0].field[0];
+    act(S, { t: 'ready' }); put(S, 1, id, 0); const D = S.players[1].field[0];
+    S.players.forEach(P => { P.back = []; });                         // 배틀 뒤 턴이 넘어가도 시험이 끝까지 가게
+    act(S, { t: 'ready' });
+    return { S, A, D, hits: S.log.filter(e => e.e === 'hit').map(e => [e.kind, e.dmg]), alive: [S.players[0].field[0] === A, S.players[1].field[0] === D] };
+  }
+  const row = (trig, cond, tgt, op, val, dur, flags = '') => [trig, cond, tgt, op, val, dur, 'T' + trig, flags];
+  // 시험 뒤 상태는 소울코스트로 원상복구되므로 log와 직후 값으로 확인
+  const live = (S, P, u, k) => (S.players[P].field[u.slot] === u ? stat(u, k) : null);
+
+  // 흡혈: 3 데미지 → 자신 HP +2(올림). 반격 1 맞고 살아남음
+  { const r = duel({ st: '3 / 0 / 2', fx: [row('on_attack', 'AP1 이상', 'self', 'modify_stats', 'hp=+(상대에게 준 HP 데미지의 50% 올림)', 'this_attack')] }, { st: '1 / 0 / 9' });
+    eq('흡혈: 데미지 3, 반격 1', r.hits, [['attack', 3], ['counter', 1]]);
+    eq('흡혈 HP 회복으로 생존', r.alive, [true, true]); }
+  // 기본룰 ③: AP 0이면 상대에게 효과 없음 / AP 1 이상이면 약화
+  for (const [ap, want] of [[0, [1, 1]], [1, [0, 0]]]) {
+    const r = duel({ st: `${ap} / 0 / 9`, fx: [row('on_attack', '', 'opponent', 'modify_stats', 'ap=-1;dp=-1', 'n_turns:1')] }, { st: '1 / 1 / 9' });
+    eq('약화공격 AP ' + ap, [r.S.log.find(e => e.e === 'hit' && e.kind === 'counter').dmg, r.S.log.filter(e => e.e === 'skill').length], [want[0], want[0] ? 0 : 1]); }
+  // 기본룰 ⑤: 코인 던진 뒤 적용 → 상대 AP +3C1 앞면이어도 석화 AP=0 (반격 0)
+  { const r = duel({ st: '1 / 0 / 9', fx: [row('on_attack', '', 'opponent', 'set_stats', 'ap=0', 'n_turns:1')] }, { st: '2 / 5 / 9', coin: '+3C1 / 0 / 0' }, { rate: 1 });
+    eq('석화는 코인 뒤', r.hits, [['attack', 0], ['counter', 0]]); }
+  // 방어무시 / 관통(방체 단계별) / 방어이용
+  { const r = duel({ st: '4 / 0 / 9', fx: [row('on_attack', '', 'opponent', 'ignore_dp', 'HP 직접 공격', 'this_attack')] }, { st: '0 / 3 / 9' });
+    eq('방어무시', r.hits[0], ['attack', 4]); }
+  { const r = duel({ st: '4 / 0 / 9', fx: [row('on_attack', 'AP ≥ 1', 'opponent', 'pierce_dp', '', 'this_attack')] }, { st: '0 / 3 / 9' });
+    eq('관통: DP 3 깎고 HP 1', [r.hits[0], r.S.log.filter(e => e.e === 'hit')[0].atk], [['attack', 1], 4]); }
+  { const r = duel({ st: '2 / 0 / 9', fx: [row('on_attack', 'AP 1 이상 공격', 'self', 'set_attack_power', 'attack_power=자신 AP+상대 DP', 'this_attack')] }, { st: '0 / 3 / 9' });
+    eq('방어이용: AP+DP로 HP 직접', r.hits[0], ['attack', 5]); }
+  // 용맹(추가데미지 +1)은 상대 레벨이 같거나 높을 때만
+  for (const [lv, want] of [[1, 3], [2, 3], [0, 2]]) {
+    const r = duel({ st: '2 / 0 / 9', lv: 1, fx: [row('on_attack', '상대 레벨 ≥ 자신 레벨', 'self', 'add_bonus_damage', 'damage=+1', 'this_attack')] }, { st: '0 / 0 / 9', lv });
+    eq('용맹 상대 레벨 ' + lv, r.hits[0][1], want); }
+  // 추가데미지는 AP 0이어도 0(+N)
+  { const r = duel({ st: '0 / 0 / 9', fx: [row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+2', 'this_attack')] }, { st: '0 / 0 / 9' });
+    eq('0(+2)', r.hits[0][1], 2); }
+  // 장거리: HP 데미지를 주면 반격 없음, 못 주면 반격
+  for (const [dp, want] of [[0, 1], [5, 2]]) {
+    const r = duel({ st: '2 / 0 / 9', fx: [row('on_attack', '상대에게 데미지를 줌', 'opponent', 'no_counterattack', '반격받지 않음', 'this_attack')] }, { st: '1 / ' + dp + ' / 9' });
+    eq('장거리 DP ' + dp, r.hits.length, want); }
+  // 반격도 공격(12-18): 방어 유닛의 흡혈이 반격 때 발동, 공격 유닛의 방어기술(받는 데미지 -1)도 발동
+  { const r = duel({ st: '1 / 0 / 9', fx: [row('on_defend', '방어시', 'self', 'reduce_damage_taken', '1', 'this_attack')] },
+                   { st: '4 / 0 / 2', fx: [row('on_attack', 'AP1 이상', 'self', 'modify_stats', 'hp=+(상대에게 준 HP 데미지의 50% 올림)', 'this_attack')] });
+    eq('반격: 받는 데미지 -1', r.hits, [['attack', 1], ['counter', 3]]);
+    eq('반격 흡혈 기록', r.S.log.filter(e => e.e === 'skill' && e.p === 1).length, 1); }
+  // 기술봉쇄: 상대 방어기술(받는 데미지 -2)이 먼저 봉쇄됨
+  { const r = duel({ st: '3 / 0 / 9', fx: [row('on_attack', 'AP 1 이상', 'opponent', 'replace_skill', 'skill=일반공격', 'n_turns:1')] },
+                   { st: '0 / 0 / 9', fx: [row('on_defend', '방어시', 'self', 'reduce_damage_taken', '2', 'this_attack')] });
+    eq('기술봉쇄 → 감소 없음', r.hits[0], ['attack', 3]); }
+  // 조롱(12-18): AP5로 AP10·HP10 공격 → HP 1, AP 14로 반격
+  { const fx = [row('on_attack', 'AP 1 이상', 'opponent', 'set_stats', 'hp=1', 'n_turns:1', 'P'), row('on_attack', 'AP 1 이상', 'opponent', 'modify_stats', 'ap=+(감소한 HP)', 'n_turns:1', 'P')];
+    const r = duel({ st: '5 / 0 / 20', fx }, { st: '10 / 0 / 10' });
+    eq('조롱 반격 14', r.hits, [['attack', 5], ['counter', 14]]); }
+  // 광분: HP=1, 감소한 HP만큼 추가데미지
+  { const r = duel({ st: '2 / 0 / 4', fx: [row('on_attack', '', 'self', 'set_stats', 'hp=1', 'this_attack'), row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+(감소한 HP만큼 추가 데미지);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 9' });
+    eq('광분 2(+3)', r.hits[0][1], 5); }
+  // 아이템에 공격기술이 있으면 유닛 기술 대신 (기본룰 ②)
+  { const r = duel({ st: '3 / 0 / 9', fx: [row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+5', 'this_attack')] }, { st: '0 / 0 / 20' },
+                   { item: [row('on_attack', '', 'opponent', 'ignore_dp', '', 'this_attack')] });
+    eq('아이템 기술이 대체', r.hits[0][1], 3); }
+  // 이번 전투만(this_attack) AP 변화는 전투 뒤 사라짐 / 처치 기술(적 1 파괴시)
+  { const r = duel({ st: '3 / 0 / 5', fx: [row('on_attack', '', 'self', 'modify_stats', 'ap=+2', 'this_attack'), row('on_kill', '적 1 파괴시', 'self', 'modify_stats', 'hp=+2', 'n_turns:1')] }, { st: '0 / 0 / 4' });
+    eq('처치 기술 발동', r.S.log.filter(e => e.e === 'skill').map(e => e.op), ['modify_stats', 'modify_stats']);
+    eq('this_attack AP는 전투 뒤 없음', r.A.mods.filter(m => m.s === 'ap').length, 0); }
+  // 솔생성: 다음 턴 자기 속성 소울 +1
+  { const S0 = duel({ st: '1 / 0 / 9', at: '불', fx: [row('on_attack', 'AP 1 이상', 'own_player', 'generate_soul', '자신 속성 소울 1', 'n_turns:1')] }, { st: '0 / 0 / 9' });
+    eq('솔생성 기록', S0.S.log.filter(e => e.e === 'skill' && e.op === 'generate_soul').length, 1); }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
