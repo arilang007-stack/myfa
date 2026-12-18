@@ -49,15 +49,18 @@ export function canEquip(ucd, icd) {
 function ev(S, e) { S.log.push(e); return e; }
 
 function openingHand(S, P) {
-  // 처음 6장에 지형이 없으면 다시 받음 (매뉴얼). 무한 반복 방지 20회
-  for (let t = 0; t < 20; t++) {
+  // 처음 6장에 LP 1 기본 지형이 없으면 나올 때까지 자동으로 다시 섞어 받음(라이프 감소 없음, 12-18 사용자).
+  // 덱에 LP 1 지형이 아예 없으면(덱 규칙상 없어야 함) 무한 반복을 막고 그대로 시작
+  const basic = c => C(S, c).t === 'L' && (C(S, c).lp ?? 1) === 1;
+  const any = [...P.deck].some(basic);
+  let n = 0;
+  for (;;) {
     P.hand = P.deck.splice(0, S.opt.hand);
-    if (P.hand.some(c => C(S, c).t === 'L') || !P.deck.some(c => C(S, c).t === 'L')) break;
-    P.deck.push(...P.hand); P.hand = []; S.rng.shuffle(P.deck);
+    if (!any || P.hand.some(basic) || n >= 10000) break;
+    P.deck.push(...P.hand); P.hand = []; S.rng.shuffle(P.deck); n++;
   }
-  ev(S, { e: 'opening', p: P.i, n: P.hand.length });
+  ev(S, { e: 'opening', p: P.i, n: P.hand.length, redo: n });
 }
-
 function refill(S, P) {
   const need = S.opt.hand - P.hand.length;
   if (need > 0 && P.deck.length === 0) return false;           // 받을 카드 없음 → 패배

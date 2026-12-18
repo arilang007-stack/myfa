@@ -570,6 +570,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('카드를 낸 뒤에는 셔플 불가', legalActions(S2).some(a => a.t === 'shuffle'), false);
     const S3 = newGame({ cards: T, decks: [Array(40).fill('L'), Array(40).fill('L')], seed: 7, options: { shuffleTurns: 4 } }); S3.turn = 5;
     eq('옵션 4턴이면 5턴엔 불가', legalActions(S3).some(a => a.t === 'shuffle'), false); }
+  // 처음 손패: LP 1 기본 지형이 나올 때까지 자동으로 다시 받음(라이프 그대로)
+  { const TT = { ...T, SP: { n: '특수지형', t: 'L', lp: 2, prod: { a: { 불: 1 }, t: 1 } } };
+    const deck = [...Array(45).fill('U'), ...Array(4).fill('SP'), 'L'];
+    let ok = true;
+    for (let seed = 1; seed <= 30; seed++) { const S = newGame({ cards: TT, decks: [deck, deck], seed });
+      for (const P of S.players) if (!P.hand.some(c => c.id === 'L') || P.life !== 50) ok = false; }
+    eq('처음 손패에 LP 1 지형(특수지형만으로는 다시 받음), 라이프 그대로', ok, true); }
   // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
   { const MCt = { ...MC,
       TS: { n: '매턴오라', t: 'U', lv: 1, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
