@@ -67,3 +67,6 @@
 - 031: 맞음 275 / 틀림 6 / 애매 1 (총 282행).
 - 031 오류: X04500#1 → ally_hand_all, X04501#1 → ally_hand_all, X04510#1 → ally_hand_card_one, X04516#1 → ally_hand_card_one, X04516#2 → ally_hand_card_one, X04516#4 → ally_hand_card_one. 애매: X04512#1.
 - 031 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 032: 맞음 274 / 틀림 23 / 애매 7 (총 304행).
+- 032 오류: X04656#2 → ally_discard_pile, X04661#1 → both_sides, X04664#1 → enemy_field_unit_highest_level, X04669#2 → enemy_hand_all, X04674#1 → ally_hand_unit_one, X04676#2 → ally_empty_slot, X04683#1 → ally_field_unit_1, X04689#1 → all_enemies, X04689#2 → ally_empty_slot, X04697#1 → enemy_hand_card_one, X04699#1 → ally_hand_unit_one, X04722#1 → all_enemies, X04728#1 → all_enemies, X04738#1 → enemy_field_unit_highest_level, X04738#2 → ally_empty_slot, X04748#1 → all_enemies, X04748#2 → all_allies, X04750#1 → all_enemies, X04752#2 → all_enemies, X04753#1 → all_enemies, X04756#1 → all_enemies, X04760#1 → all_allies, X04773#1 → both_sides. 애매: X04673#2, X04680#1, X04680#4, X04712#1, X04712#2, X04775#1, X04782#1.
+- 032 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
