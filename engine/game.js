@@ -7,8 +7,6 @@ export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
   shuffleTurns: 4,            // 셔플 가능 턴(원작 기본 4턴, 0=없음, Infinity=무제한)
   coinRate: 0.5,
-  upkeepOnSummonTurn: true,   // 소환한 턴에도 유닛 유지비를 내는가 (사용자 확인 필요)
-  dpConsumed: false,          // 일반 공격에서 DP가 깎여 다음 공격에 줄어드는가 (사용자 확인 필요)
 };
 
 const other = p => 1 - p;
@@ -93,7 +91,7 @@ function end(S, winner, why) {
 function checkLife(S) {
   if (S.phase === 'over') return true;
   const dead = S.players.filter(P => P.life < 0);            // -1이 되는 순간 패배
-  if (dead.length === 2) { end(S, -1, 'life'); return true; } // 동시에(드묾): 무승부 표시
+  if (dead.length === 2) { end(S, other(S.attacker), 'life'); return true; } // 동시에 -1 아래 → 공격자 패배(12-18)
   if (dead.length === 1) { end(S, other(dead[0].i), 'life'); return true; }
   return false;
 }
@@ -203,7 +201,7 @@ function battle(S) {
     const u = A.field[s];
     if (!u || u.kind !== 'U' || u.acted) continue;
     const d = D.field.find(x => x && x.kind === 'U');           // 맨 앞 방어 유닛 (살아 있으면 전투창에 유지)
-    if (!d) {                                                   // 막을 유닛 없음 → 레벨만큼 라이프
+    if (!d) {                                                   // 막을 유닛 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
       if (checkLife(S)) return; continue;
@@ -223,7 +221,7 @@ function battle(S) {
 }
 function hit(S, P, target, ap, dp, from, kind) {
   if (ap <= 0) { ev(S, { e: 'hit', p: P.i, slot: target.slot, dmg: 0, kind }); return; }
-  const dmg = Math.max(0, ap - Math.max(0, dp));
+  const dmg = Math.max(0, ap - Math.max(0, dp));   // DP는 깎이지 않고 매번 막음(12-18)
   const blocked = target.sym.hp === '★' || target.sym.hp === '▲';  // ★·▲ HP는 데미지로 줄지 않음
   if (!blocked) target.dmg += dmg;
   ev(S, { e: 'hit', p: P.i, slot: target.slot, dmg: blocked ? 0 : dmg, kind, from });
@@ -235,7 +233,7 @@ function soulCost(S) {
   for (const i of [S.attacker, other(S.attacker)]) {
     const P = S.players[i];
     let up = 0;
-    for (const u of P.field) if (u && u.kind === 'U' && (S.opt.upkeepOnSummonTurn || u.summonTurn < S.turn)) up += C(S, u.card).up || 0;
+    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += C(S, u.card).up || 0;
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
