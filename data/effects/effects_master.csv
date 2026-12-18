@@ -649,7 +649,7 @@ X00240,3,"일반공격 기술부여, C-1",on_status_start,망각,,self,grant_ski
 X00240,4,C-1,on_status_start,망각,,self,modify_coin,coin=-1,n_turns:3,medium,,
 X00241,1,상대의 방어기술을 영구히 제거,on_attack,AP1 이상; 상대 방어기술 있음,,enemy_field_unit_1,remove_ability,방어기술 제거,permanent,medium,,
 X00241,2,자신에게 제거한 방어기술을 영구히 추가부여,on_attack,AP1 이상; 상대 방어기술 있음,,self,grant_skill,skill=제거한 방어기술,permanent,medium,재검수 수정,
-X00241,3,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드; 소환시 및 이후 매턴,,all_enemies,transform_card,양측 핸드·필드의 상태/섀도우 능력 유닛을 일반 유닛으로 변경,permanent,medium,,
+X00241,3,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경,on_summon,프론트 필드; 소환시 및 이후 매턴,,both_sides,transform_card,양측 핸드·필드의 상태/섀도우 능력 유닛을 일반 유닛으로 변경,permanent,medium,,
 X00242,1,0 / 0 / +3,passive,,,equipped_unit,modify_stats,hp=+3,while_equipped,high,,
 X00243,1,0 / 0 / +1,passive,,,equipped_unit,modify_stats,hp=+1,while_equipped,high,,
 X00243,2,AC+1,passive,,,equipped_unit,modify_coin,ap_coin=+1,while_equipped,high,,
@@ -1021,7 +1021,7 @@ X00445,1,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 �
 X00446,1,AP 1 이상으로 공격시 상대의 AP와 HP가 바뀐다.,on_attack,AP 1 이상,,opponent,swap_stats,AP와 HP 교환,n_turns:1,medium,수치 교환,
 X00446,2,"자신 파괴시, 상대 유닛이 섀도우 능력을 보유했을 경우 함께 파괴.",on_destroy,상대 유닛이 섀도우 능력 보유,,opponent,destroy,상대 유닛,instant,medium,섀도우 능력 조건,
 X00447,1,상대를 공격시 자신의 AP에 DP를 더해 공격.,on_attack,,,self,modify_stats,ap=+(자신 DP),this_attack,high,재검수 수정,
-X00447,2,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경.,on_summon,프론트 필드; 소환시 및 이후 매턴,,all_enemies,transform_card,양측 핸드·필드 상태/섀도우 능력 유닛 일반 유닛화,permanent,medium,,
+X00447,2,프론트 필드에 소환 시 매턴마다 아군 적군 핸드와 필드의 상태부여능력과 섀도우능력을 가진 유닛은 영구히 상태/섀도우 부여 능력을 잃고 일반 유닛으로 변경.,on_summon,프론트 필드; 소환시 및 이후 매턴,,both_sides,transform_card,양측 핸드·필드 상태/섀도우 능력 유닛 일반 유닛화,permanent,medium,,
 X00448,1,AP 1 이상으로 공격시 상대의 DP를 자신의 AP에 더해 HP를 직접 공격한다.,on_attack,AP 1 이상,,opponent,ignore_dp,직접공격 피해=자신 AP+상대 DP,this_attack,medium,DP를 더한 공격 산식,
 X00449,1,AP 1 이상으로 공격시 상대의 AP로 공격한다.,on_attack,AP 1 이상,,self,set_attack_power,공격력=상대 AP,this_attack,high,,
 X00450,1,AP 1 이상으로 공격시 상대에게 준 HP 데미지의 50%를(올림) 자신의 HP에 더한다.,on_attack,AP 1 이상,,self,modify_stats,hp=+(상대에게 준 HP 피해의 50%(올림)),this_attack,medium,재검수 수정,
@@ -1294,7 +1294,7 @@ X00588,1,해당 아이템을 파괴,on_enchant,슬롯 유닛이 아이템 장착
 X00588,2,파괴된 아이템을 적 필드 유닛 전체에게 장착,on_enchant,슬롯 유닛이 아이템 장착,,all_enemies,equip_card,item=파괴된 아이템 복사,while_equipped,high,인첸트1210(Opus); 재검수 수정: 이어지는 효과에 조건 추가,공격
 X00589,1,추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음,,slot_unit,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus),공방
 X00589,2,추락상태가 없는 적필드 최고레벨 유닛 1과 함께 추락상태 2턴간 부여,on_enchant,슬롯 유닛에 추락 없음; 대상은 추락상태가 없는 적 필드 유닛,,enemy_field_unit_highest_level,apply_status,status=추락,n_turns:2,high,인첸트1210(Opus); 추락 없는 적 필드 최고레벨 유닛 1,공방
-X00590,1,아군적군 인첸트 카드 전체를 소각,on_enchant,슬롯 번호 = 슬롯 카드 레벨인 아군·적군 인첸트,,slot_enchant,discard_card,scope=아군·적군 해당 슬롯 인첸트 전부,instant,high,인첸트1210(Opus),공방
+X00590,1,아군적군 인첸트 카드 전체를 소각,on_enchant,슬롯 번호 = 슬롯 카드 레벨인 아군·적군 인첸트,,both_sides,discard_card,scope=아군·적군 해당 슬롯 인첸트 전부,instant,high,인첸트1210(Opus),공방
 X00591,1,슬롯 유닛은 코인수감소,on_enchant,차이 = |슬롯 코인수 - 적1 코인수|,,slot_unit,modify_coin,coin=-차이;min=0,n_turns:1,high,인첸트1210(Opus),공격
 X00591,2,"적 필드 유닛 1은 코인수 증가(최소0, 최대 5)",on_enchant,,,enemy_field_unit_1,modify_coin,coin=+차이;max=5,n_turns:1,high,인첸트1210(Opus),공격
 X00592,1,슬롯유닛 레벨 이하의 아군 필드 유닛은 행동불능,on_enchant,슬롯 유닛 제외; 레벨 ≤ 슬롯 유닛 레벨,,all_allies,apply_status,status=행동불능,n_turns:1,high,인첸트1210(Opus),방어
@@ -1471,7 +1471,7 @@ X00691,1,DP+2,on_enchant,슬롯 유닛이 엘프 종족,,slot_unit,modify_stats,
 X00691,2,적 필드 유닛 AP에★기호 부여,on_enchant,대상 수=아군 핸드 엘프 유닛 수,,all_enemies,set_symbol,ap_symbol=★;count=아군 핸드 엘프 수,n_turns:1,medium,인첸트1210(Opus),방어
 X00692,1,"슬롯 마법 레벨만큼 아군 필드 유닛 1,2의 AP, DP 감소",on_enchant,슬롯 카드가 마법,,ally_field_unit_1,modify_stats,ap=-슬롯 마법 레벨;dp=-슬롯 마법 레벨,n_turns:1,high,인첸트1210(Opus),공격
 X00692,2,"슬롯 마법 레벨만큼 아군 필드 유닛 1,2의 AP, DP 감소",on_enchant,슬롯 카드가 마법,,ally_field_unit_2,modify_stats,ap=-슬롯 마법 레벨;dp=-슬롯 마법 레벨,n_turns:1,high,인첸트1210(Opus),공격
-X00693,1,아군 적군 마주보는 핸드 카드는 서로 무소울을 교체,on_enchant,슬롯 마법 무소울 수만큼의 핸드 칸,,ally_hand_all,modify_level,swap_no_soul_with=마주보는 적 핸드 카드;min=1;max=10,hand_then_1turn,medium,핸드 규칙; 인첸트1210(Opus),방어
+X00693,1,아군 적군 마주보는 핸드 카드는 서로 무소울을 교체,on_enchant,슬롯 마법 무소울 수만큼의 핸드 칸,,both_sides,modify_level,swap_no_soul_with=마주보는 적 핸드 카드;min=1;max=10,hand_then_1turn,medium,핸드 규칙; 인첸트1210(Opus),방어
 X00694,1,해당 유닛의 이름 수만큼 AP 감소,on_enchant,,,slot_unit,modify_stats,ap=-이름수,n_turns:1,high,인첸트1210(Opus),방어
 X00694,2,감소된 AP의 절반만큼(올림) DPHP 증가,on_enchant,,,slot_unit,modify_stats,dp=+ceil(감소 AP/2);hp=+ceil(감소 AP/2),n_turns:1,high,인첸트1210(Opus),방어
 X00695,1,적 백필드대지속성 지형 1의 이름수가 되며 ▼기호 부여,on_enchant,슬롯 유닛 레벨 ≥3,,slot_unit,set_stats,ap=hp=적 백필드 대지 지형1 이름수;symbol=▼,n_turns:1,high,인첸트1210(Opus),공격
@@ -1600,7 +1600,7 @@ X00767,1,슬롯 유닛 파괴,on_enchant,아군 1번 슬롯에 인첸트,,slot_u
 X00768,1,데스상태 2턴 부여,on_enchant,슬롯 유닛이 페어리,,slot_unit,apply_status,status=데스,n_turns:2,high,인첸트1210(Opus),공방
 X00768,2,사랑의씨앗 인첸트 유지턴 수만큼 각각 공체 감소,on_enchant,슬롯 유닛이 페어리 종족; 대상 수=슬롯 레벨,,all_enemies,modify_stats,ap=-유지턴;hp=-유지턴;count=슬롯 레벨,n_turns:1,high,재검수 수정,공방
 X00769,1,영구히 소울코스트시 자신과 같은 속성소울 2를 추가로 생성,on_soul_cost,아군 1번 슬롯에 금속 인첸트,,slot_unit,generate_soul,own_attr_soul=+2;timing=소울코스트,permanent,high,재검수 수정,공격
-X00770,1,아군적군 1번 슬롯 인첸트 유지턴을 증가(최대 5턴까지),on_enchant,아군 1번 슬롯에 인첸트,,slot_enchant,modify_enchant_duration,turns=+슬롯 레벨;max=5;which=아군·적군 1번 슬롯 인첸트,instant,high,인첸트1210(Opus),공격
+X00770,1,아군적군 1번 슬롯 인첸트 유지턴을 증가(최대 5턴까지),on_enchant,아군 1번 슬롯에 인첸트,,both_sides,modify_enchant_duration,turns=+슬롯 레벨;max=5;which=아군·적군 1번 슬롯 인첸트,instant,high,인첸트1210(Opus),공격
 X00771,1,적 필드 맨뒤로 행동불능으로 이동,on_enchant,아군 1번 슬롯에 인첸트; 슬롯 유소울 ≥ 무소울,,slot_unit,move_card,to=적 필드 맨 뒤;state=행동불능,instant,high,인첸트1210(Opus),공격
 X00772,1,슬롯유닛 자신의 이름 수로 공체증가,on_enchant,아군 1번 슬롯 맨 위가 대지 인첸트,,slot_unit,modify_stats,ap=+이름수;hp=+이름수,n_turns:1,high,인첸트1210(Opus),방어
 X00772,2,코인확률 20% 증가,on_enchant,아군 1번 슬롯 맨 위가 대지 속성 인첸트,,slot_unit,modify_coin,coin_rate=+20%,n_turns:1,high,재검수 수정,방어
