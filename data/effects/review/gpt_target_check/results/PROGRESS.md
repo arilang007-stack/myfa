@@ -77,3 +77,6 @@
 - 033 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 021~033 누계: 맞음 3,198 / 틀림 176 / 애매 82 (총 3,456행).
 - 현재 처리 완료 범위: 021~033. 다음 작업 시작 위치: 034번.
+- 034: 맞음 325 / 틀림 20 / 애매 3 (총 348행).
+- 034 오류: X04951#1 → all_enemies, X04955#3 → all_enemies, X04956#1 → all_enemies, X04957#1 → all_enemies, X04961#1 → all_enemies, X04962#2 → all_enemies, X04965#2 → ally_backfield_terrain, X04974#1 → all_enemies, X04980#2 → all_enemies, X05013#1 → slot_card, X05022#2 → all_enemies, X05024#1 → all_enemies, X05062#2 → enemy_hand_all, X05062#3 → ally_hand_all, X05063#2 → ally_empty_slot, X05068#3 → last_enemy_field_unit, X05070#1 → all_enemies, X05075#2 → all_enemies, X05083#1 → ally_field_unit_1, X05090#2 → enemy_field_unit_1. 애매: X05071#3, X05071#4, X05054#1.
+- 034 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
