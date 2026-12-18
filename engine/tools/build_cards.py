@@ -30,6 +30,7 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
         c['slot'] = (num(r['칸']) or 1) - 1                # 칸 번호(1~5) → 0부터
     if c['t'] == 'L':
         c['lp'] = num(r['지형LP']) or 0; c['prod'] = prod(r['생성소울']); c['ps'] = r['생성소울']
+    if r.get('장착계열'): c['eq'] = r['장착계열'].split('|')   # 장비/마법/야수/만능 (둘이 겹친 카드는 2개)
     if r['발동시점']: c['tm'] = r['발동시점']
     if r['유지턴']: c['keep'] = r['유지턴']
     if r['구슬표식']: c['mark'] = r['구슬표식']

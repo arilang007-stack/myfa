@@ -34,10 +34,12 @@ const C = (S, card) => S.cards[card.id];
 const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
-// 아이템 장착 계열(마법/사람/야수/모든). 카드 데이터에 eq가 없으면 아직 판독 전이라 제한하지 않음
+// 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
+// 값이 없는 카드(그림 판독 불가 1장)는 제한하지 않음
 export function canEquip(ucd, icd) {
   if (!ucd.eq || !icd.eq) return true;
-  return ucd.eq === '모든' || icd.eq === '모든' || ucd.eq === icd.eq;
+  if (ucd.eq.includes('만능') || icd.eq.includes('만능')) return true;
+  return ucd.eq.some(k => icd.eq.includes(k));
 }
 function ev(S, e) { S.log.push(e); return e; }
 

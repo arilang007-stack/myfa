@@ -1,6 +1,6 @@
 // 확정 규칙 시험: node engine/test/rules.mjs
 import { unitStats, coinDelta } from '../parse.js';
-import { stat, newGame, legalActions, act } from '../game.js';
+import { stat, newGame, legalActions, act, canEquip } from '../game.js';
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
 // 콜티스 B/▼0/5: 백필드 3장이면 AP 3
@@ -81,4 +81,10 @@ for (const [a, want] of [['A3', ['1:방2', '0:공3']], ['A2', ['0:공2', '1:방2
   eq('못 냄 → 작동 안 함', S.log.filter(e => /^enchant(Idle|Upkeep)?$/.test(e.e)).map(e => e.e), ['enchantUpkeep', 'enchantIdle']);
   eq('파괴 안 되고 유지턴만 줄어 소각', S.log.filter(e => e.e === 'enchantEnd').length, 1); }
 
+// 아이템 장착 계열: 같은 계열끼리, 만능은 모두, 둘 겹친 카드는 하나라도 맞으면
+eq('계열 같음', canEquip({ eq: ['장비'] }, { eq: ['장비'] }), true);
+eq('계열 다름', canEquip({ eq: ['장비'] }, { eq: ['야수'] }), false);
+eq('만능 유닛', canEquip({ eq: ['만능'] }, { eq: ['마법'] }), true);
+eq('만능 아이템', canEquip({ eq: ['야수'] }, { eq: ['만능'] }), true);
+eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), true);
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
