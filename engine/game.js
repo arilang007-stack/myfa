@@ -3,7 +3,7 @@
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
-         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero } from './effects.js';
+         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -33,6 +33,8 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
 
 // ---------- 내부 도우미 ----------
 const C = (S, card) => S.cards[card.id];
+// 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
+const costOf = (S, card) => { const b = C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
 const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
@@ -180,7 +182,7 @@ export function legalActions(S) {
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
   P.hand.forEach((c, h) => {
-    const cd = C(S, c);
+    const cd = { ...C(S, c), cost: costOf(S, c) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
     if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
@@ -199,13 +201,13 @@ export function legalActions(S) {
     if (shadowOpen(S, u, k) && canPay(P, shadowCost(S, u, k))) out.push({ t: 'shadow', slot, k });
   }));
   // 히어로 능력: 카운터가 다 찬 능력(효과를 아는 것만)
-  P.hero.forEach((h, k) => { if (h.card && h.need && h.c >= h.need) out.push({ t: 'hero', k }); });
+  P.hero.forEach((h, k) => { if (heroUsable(S, h)) out.push({ t: 'hero', k }); });
   return out;
 }
 
 export function act(S, a) {
   const from = S.log.length;
-  const P = S.players[actor(S)], cd = a.h != null ? C(S, P.hand[a.h]) : null;
+  const P = S.players[actor(S)], cd = a.h != null ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]) } : null;
   const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k);
   if (!ok) throw new Error('할 수 없는 행동: ' + JSON.stringify(a));
   switch (a.t) {

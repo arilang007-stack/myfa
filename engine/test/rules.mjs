@@ -455,6 +455,26 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       heroPoint(S, H, 0, 'hero=포레스켄드풀;count=+1', 'MG', ''); heroPoint(S, H, 0, 'hero=해일의기원;count=+1', 'HR', '');
       heroPoint(S, H, 0, 'hero=아군 보유한 모든 히어로 능력 카운터;count=+1', 'HR', '');
       eq('영웅적위업 전체 +1, 포레스켄드풀 1카운터', P.hero.map(h => [h.n, h.c, h.need]), [['포레스켄드풀', 2, 1], ['해일의기원', 2, 2]]); }
+    // 엔진 표 히어로 능력: 다크소울(1), 다크아레아(3), 포레스켄드풀(1), 마력흡수(2, 랭크 교체)
+    { const MC7 = { ...MC6, SK1: { n: '스컬시티', t: 'L', lp: 1, prod: { a: { 암흑: 1 }, t: 1 } }, SK2: { n: '해골도시', t: 'L', lp: 1, prod: { a: { 암흑: 2 }, t: 2 } },
+                    EN: { n: '에벨뷔트', t: 'U', rk: 'N', lv: 3, at: '빛', st: '1 / 0 / 3', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+                    EC: { n: '에벨뷔트', t: 'U', rk: 'C', lv: 4, at: '빛', st: '1 / 1 / 3', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+                    MZ: { n: '방마법', t: 'M', lv: 1, tm: '방어', cost: { a: {}, t: 2 } } };
+      const S = mk(); S.cards = MC7; initCards(MC7, FX6); const P = S.players[0], H = { ev: () => {} };
+      for (const v of ['다크소울', '다크아레아', '다크아레아', '다크아레아', '포레스켄드풀', '마력흡수', '마력흡수'])
+        heroPoint(S, H, 0, `hero=${v};count=+1`, 'MG', '');
+      eq('표 능력은 카드 없이도 버튼, 4번째 종류는 안 쌓임', legalActions(S).filter(a => a.t === 'hero').map(a => P.hero[a.k].n), ['다크소울', '다크아레아', '포레스켄드풀']);
+      P.soul = { a: {}, t: 0 }; act(S, { t: 'hero', k: 0 });
+      eq('다크소울: 암흑 1 + 총 1', [P.soul.a.암흑, P.soul.t], [1, 1]);
+      P.back = [card('SK1')]; P.lp = 1; act(S, { t: 'hero', k: 1 });
+      eq('다크아레아: LP 1 내고 스컬시티 → 해골도시', [P.lp, S.cards[P.back[0].id].n], [0, '해골도시']);
+      S.players[1].hand = [card('MZ')]; act(S, { t: 'hero', k: 2 });
+      eq('포레스켄드풀: 적 핸드 마법 무소울 +1', S.players[1].hand[0].costAdd, 1);
+      P.hero = []; heroPoint(S, H, 0, 'hero=마력흡수;count=+2', 'MG', '');
+      put(S, 0, 'EN', 0); act(S, { t: 'hero', k: 0 });
+      eq('마력흡수: 필드 에벨뷔트 N → C', S.cards[P.field[0].card.id].rk, 'C');
+      P.field[0] = null; P.grave = [card('EC')]; P.hand = []; P.hero[0].c = 2; act(S, { t: 'hero', k: 0 });
+      eq('필드에 없으면 소각장 1 삭제 후 핸드에 N', [P.grave.length, P.hand.map(c => S.cards[c.id].rk)], [0, ['N']]); }
     // 히어로: 공격하면 카운터 +1, 2가 차면 버튼 → 물 유소울 2 + 무소울 2, 카운터 0
     { const S = mk(); put(S, 0, 'HR', 0); act(S, { t: 'ready' }); put(S, 1, 'K', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
       const P = S.players[0];

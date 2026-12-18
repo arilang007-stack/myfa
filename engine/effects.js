@@ -919,14 +919,14 @@ export function heroPoint(S, H, owner, value, cardId, cond) {
     for (const h of P.hero) h.c = Math.max(0, h.c + a.n);
     H.ev({ e: 'heroPoint', p: owner, all: true, n: a.n }); return;
   }
-  let name = a.name;
+  let name = HERO_ALIAS[a.name] || a.name;
   if (/^(히어로)?(능력)?카운터$/.test(name)) name = (S.ab && S.ab[cardId] && S.ab[cardId].hn) || '';   // "해당 히어로가 지닌 히어로 능력"
   if (!name) return;
   let h = P.hero.find(x => x.n === name);
   if (!h) {
     if (a.n <= 0 || P.hero.length >= 3) return;                    // 최대 3종(4번째는 쌓이지 않음 — Claude 판단)
     const f = heroCard(S, name);
-    h = { n: name, c: 0, card: f ? f.card : null, need: f ? f.need : ((S.ab._need || {})[name] ?? null) }; P.hero.push(h);
+    h = { n: name, c: 0, card: f ? f.card : null, need: (HERO_FX[name] && HERO_FX[name].need) || (f ? f.need : ((S.ab._need || {})[name] ?? null)) }; P.hero.push(h);
   }
   h.c = Math.max(0, h.c + a.n);
   H.ev({ e: 'heroPoint', p: owner, name, c: h.c });
@@ -935,7 +935,8 @@ export function useHero(S, H, owner, k) {
   const h = S.players[owner].hero[k];
   h.c = 0;                                                         // 쓰면 카운터 0(12-18 확정)
   H.ev({ e: 'hero', p: owner, name: h.n, id: h.card });
-  runEffects(S, H, h.card, owner, ['activated'], { src: h.card, only: new Set(S.ab[h.card].hero.rows) });
+  if (HERO_FX[h.n]) HERO_FX[h.n].run(S, H, owner);                  // 엔진에 넣어 둔 히어로 능력(마법·지형·랭크 C가 쌓는 것)
+  else runEffects(S, H, h.card, owner, ['activated'], { src: h.card, only: new Set(S.ab[h.card].hero.rows) });
 }
 // 소울 생성(플레이어 대상): "물 유소울 +2"는 속성만, "무소울 +2"는 총만, "물 +1"·"물소울"은 속성 1 + 총 1. when=next_turn이면 다음 턴
 function soulArg(v) {
@@ -960,4 +961,42 @@ function sameExpr(value, S, u) {
   if (!S) return true;
   const n = same(S, u, kind === '종족' ? 'race' : 'aff');
   return { ap: { op: '+', v: n }, hp: { op: '+', v: n } };
+}
+
+// ---- 엔진에 직접 넣은 히어로 능력(카드 효과 행이 없는 것). 근거: 규칙_히어로능력.csv, 카드 원문(아레아), 루나틱 텍스트(랭크 교체) ----
+// 쓸 수 있는지: 필요 카운터가 있고, 효과를 아는 것(유닛 카드의 히어로 행 또는 이 표)
+export const heroUsable = (S, h) => !!h.need && h.c >= h.need && (!!HERO_FX[h.n] || !!h.card);
+const HERO_ALIAS = { 머스아레아: '어스아레아' };                    // 지나간자리 원문 표기(어스아레아의 오타)
+const HERO_FX = {};
+// 소울 계열(1카운터): 그 속성 유소울 1 + 무소울 1, 이번 턴
+for (const [n, at] of [['다크소울', '암흑'], ['파이어소울', '불'], ['워터소울', '물'], ['포레스트소울', '숲'], ['메탈소울', '금속'], ['어스소울', '대지'], ['세인트소울', '빛']])
+  HERO_FX[n] = { need: 1, run: (S, H, o) => { const P = S.players[o]; P.soul.a[at] = (P.soul.a[at] || 0) + 1; P.soul.t += 1; H.ev({ e: 'heroSoul', p: o, at, n: 1 }); } };
+// 아레아 계열(3카운터): 남은 LP 1 이상이면 LP 1 감소, 아군 백필드 [A] 1을 [B]로 변경(다음 턴 생성부터 B 기준 — Claude 판단)
+for (const [n, a, b] of [['다크아레아', '스컬시티', '해골도시'], ['파이어아레아', '강자의왕국', '고블린왕국'], ['워터아레아', '생환의도시', '갑골위문명'],
+  ['포레스아레아', '숲의안식처', '세계수의그늘'], ['메탈아레아', '초복합연구실', '이동식연구소'], ['어스아레아', '지나간자리', '솟아난호수'], ['홀리아레아', '클라우드시티', '구름도시']])
+  HERO_FX[n] = { need: 3, run: (S, H, o) => {
+    const P = S.players[o], i = P.back.findIndex(L => S.cards[L.id].n === a), to = byName(S, b, 'L');
+    if (P.lp < 1 || i < 0 || !to) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
+    P.lp -= 1; P.back[i] = { id: to, k: S.uid++, made: true }; H.ev({ e: 'terrainChange', p: o, from: a, to: b });
+  } };
+// 포레스켄드풀(1카운터, 12-18 사용자): 적 핸드 마법 카드 전체 무소울 1 증가(그 카드가 핸드에 있는 동안 계속)
+HERO_FX.포레스켄드풀 = { need: 1, run: (S, H, o) => {
+  const Q = S.players[1 - o]; let n = 0;
+  for (const c of Q.hand) if (S.cards[c.id].t === 'M') { c.costAdd = (c.costAdd || 0) + 1; n++; }
+  H.ev({ e: 'costUp', p: Q.i, n });
+} };
+// 랭크 교체(2카운터, 12-18 사용자): 아군 필드 그 유닛 1을 한 랭크 위로(N→C→B→A). 필드에 없으면 소각장의 그 유닛 1을 삭제하고 핸드 빈공간에 N
+for (const [n, who] of [['마력흡수', '에벨뷔트'], ['지옥의불길', '플랜로어'], ['워터스트림', '워터드래곤'], ['위압의포효', '루루아라크'], ['라이프콜렉트', '무명의괴도'], ['강렬한집중', '뉴제'], ['천상의벼락', '케를랑']])
+  HERO_FX[n] = { need: 2, run: (S, H, o) => {
+    const P = S.players[o], R = ['N', 'C', 'B', 'A'];
+    const u = P.field.find(x => x && x.kind === 'U' && S.cards[x.card.id].n === who && S.cards[x.card.id].rk !== 'A');
+    if (u) { const up = byName(S, who, 'U', R[R.indexOf(S.cards[u.card.id].rk) + 1]); if (up) H.transform(u, up); return; }
+    if (P.field.some(x => x && x.kind === 'U' && S.cards[x.card.id].n === who)) { H.ev({ e: 'heroFail', p: o, name: n }); return; }   // A랭크만 있음
+    const g = P.grave.findIndex(c => S.cards[c.id].n === who), N = byName(S, who, 'U', 'N');
+    if (g < 0 || !N || P.hand.length >= S.opt.hand) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
+    P.grave.splice(g, 1); P.hand.push({ id: N, k: S.uid++, made: true }); H.ev({ e: 'heroToHand', p: o, id: N });
+  } };
+function byName(S, name, t, rk) {
+  for (const id in S.cards) { const d = S.cards[id]; if (d.n === name && d.t === t && (!rk || d.rk === rk)) return id; }
+  return null;
 }
