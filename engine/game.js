@@ -2,7 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { runEffects, runSkills, secondBoost, synergy, initCards } from './effects.js';
+import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -87,7 +87,7 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u) u.acted = false;
+    for (const u of P.field) if (u) u.acted = u.kind === 'U' && stunned(u);   // 행동불능 상태면 이번 턴도 못 움직임
     if (S.turn > 1 && !refill(S, P)) { P.cannotDraw = true; }
     fillSoul(S, P);
   }
@@ -152,7 +152,8 @@ function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라
 function flip(S, u, rate) {
   const n = coinCount(u.coinEff || u.coin), f = [];
   const r = rate + (u.rate || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
-  for (let i = 0; i < n; i++) f.push(S.rng.next() < r ? 1 : 0);
+  const st = u.mods.reduce((a, m) => a + (m.s === 'rate' ? m.d : 0), 0);   // 상태로 바뀐 코인 확률(그 턴)
+  for (let i = 0; i < n; i++) f.push(S.rng.next() < r + st ? 1 : 0);
   return f;
 }
 function destroy(S, P, u, why, by = null) {
@@ -291,7 +292,7 @@ function enchantTick(S) {
 // ---------- 전투 ----------
 // 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
 function defFront(S, D) {
-  return D.field.find(x => x && (x.kind === 'U' || (!x.acted && timingOk(C(S, x.card), 'def'))));
+  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(C(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
 }
 function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
@@ -397,6 +398,7 @@ function soulCost(S) {
       u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
     }
   }
+  statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
   checkLife(S);
 }

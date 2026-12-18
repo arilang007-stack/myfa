@@ -43,14 +43,15 @@ export function parseDuration(d) {
 }
 
 // 엔진이 실행하는 비전투 시점: 마법 발동, 아이템 장착(passive·on_equip), 유닛 소환, 인첸트 발동
-const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant']);
+const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant', 'on_status_start', 'on_status_end']);
 const COMBAT_T = ['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy'];
 const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'last_enemy_field_unit', 'last_ally_field_unit',
   ...[1, 2, 3, 4, 5].flatMap(n => [`enemy_field_unit_${n}`, `ally_field_unit_${n}`])]);
 
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
 // t = 카드 종류(U/M/I/E/L). 주면 그 종류에서 엔진이 실제로 실행하는 시점인지도 봄(지원 범위 집계용)
-const RUN_BY = { M: ['activated'], I: ['passive', 'on_equip', ...COMBAT_T], U: ['on_summon', ...COMBAT_T], E: ['on_enchant'], L: [] };
+const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 건 카드의 상태 효과 행(3-4)
+const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T], U: ['on_summon', ...COMBAT_T, ...ST_T], E: ['on_enchant', ...ST_T], L: [] };
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
@@ -59,7 +60,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if (cond && !parseCond(cond)) return 'condition';
+  if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
   if (!TARGETS.has(target)) return 'target';
   if (op === 'modify_stats' || op === 'set_stats') {
     if (!parseStatValue(value)) return 'value';
@@ -69,6 +70,7 @@ export function supported(row, t = null) {
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
   if (op === 'destroy') return /^(|count=1|상대 유닛 파괴)$/.test(value) ? true : 'value';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
+  if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   return 'operation';
 }
 
@@ -102,18 +104,19 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const step = {};                                                  // 효과 ID별 앞 단계 결과 {ok, n, killed, skipped}
   for (const row of rows) {
     if (!triggers.includes(row[0])) continue;
+    if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     const eid = row[6], ok = supported(row);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
-    const K = cond ? parseCond(cond) : null, prev = step[eid];
+    const K = cond ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     const T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     let killed = 0;
-    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u; apply(S, H, u, op, value, dur, ctx); if (was && S.players[u.owner].field[u.slot] !== u) killed++; }
+    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u; apply(S, H, u, op, value, dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) killed++; }
     step[eid] = { ok: true, n: T.length, killed };
     H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
@@ -122,8 +125,13 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
 function apply(S, H, u, op, value, dur, ctx) {
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;                       // 앞 효과로 이미 사라짐
+  if (op === 'apply_status') {
+    const a = statusArg(value, dur);
+    if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
+    giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
+  }
   if (op === 'modify_stats' || op === 'set_stats') {
-    const v = parseStatValue(value), d = parseDuration(dur);
+    const v = parseStatValue(value), d = ctx.stateApp && /^n_turns:/.test(dur) ? { until: 'turn' } : parseDuration(dur);  // 상태 효과는 한 번 발동 = 그 턴
     for (const k in v) {
       const m = { s: k, until: d.until, turns: d.turns, src: ctx.src, post: !!u.flips };
       if (v[k].op === '=') { m.set = v[k].v; if (k === 'hp') u.dmg = 0; } else m.d = v[k].v;
@@ -209,6 +217,10 @@ function condAtom(a) {
   if (/^자신의AP가상대DP보다높음$/.test(a)) return { f: c => c.stat(c.me, 'ap') > c.stat(c.foe, 'dp'), foe: true };
   if (/^AP1이상공격하여상대에게데미지를줌$/.test(a)) return { f: c => c.ap0(c.me) >= 1 && c.fx.hpDmg > 0, post: true };
   if ((m = a.match(/^KILL(≥|>=)(\d+)$/))) return { f: c => (c.me.kills || 0) >= +m[2] };
+  if (/^(상대가|적유닛이|적군이|대상)?(상태보유(유닛)?|보유상태있음)$/.test(a) || /^상대보유상태있음$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
+  if (/^상대(가)?(보유)?상태(가)?없음$|^상대보유상태없음$/.test(a)) return { f: c => !(c.foe.st || []).length, foe: true };
+  if ((m = a.match(/^(상대가|적유닛이|대상에게)(.+?)상태(를)?(보유|있음)$/))) return { f: c => hasStatus(c.foe, m[2]), foe: true };
+  if ((m = a.match(/^(상대에게|대상에게)(.+?)상태(가)?없음$/))) return { f: c => !hasStatus(c.foe, m[2]), foe: true };
   if (a === '상대풀필드아님') return { f: c => !c.S.players[c.foe.owner].field.every(Boolean), foe: true };
   return null;
 }
@@ -227,7 +239,7 @@ function mod(H, u, k, v, set, dur) {
 }
 
 // 연산 → { phase: 'seal'|'pre'|'post', run(c, u, H) } 또는 안 되는 이유
-function combatOp(trigger, target, op, value, dur) {
+function combatOp(trigger, target, op, value, dur, d0) {
   const striker = STRIKER.has(trigger);
   let m;
   if (op === 'replace_skill') {
@@ -308,6 +320,7 @@ function combatOp(trigger, target, op, value, dur) {
     return 'value';
   }
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
+  if (op === 'apply_status') { const a = statusArg(value, d0); return a ? { phase: 'post', run: (c, u, H) => giveStatus(c.S, H, u, a.name, a.turns, c.src, c.eid) } : 'value'; }
   return 'operation';
 }
 
@@ -327,7 +340,7 @@ function buildRule(row) {
   if (target === 'ally_backfield_terrain' && !(op === 'destroy' && /^아군 백필드 지형 1 파괴$/.test(value))) return 'target';
   const o = target === 'ally_backfield_terrain'
     ? { phase: 'post', run: (c) => { const P = c.S.players[c.me.owner]; const L = P.back.shift(); if (L) { P.grave.push(L); c.S.log.push({ e: 'terrainGone', p: P.i, id: L.id }); } } }  // 앞(1번)부터
-    : combatOp(trigger, target, op, value, dur);
+    : combatOp(trigger, target, op, value, dur, d);
   if (typeof o === 'string') return o;
   const phase = o.phase === 'seal' ? 'seal' : (flags.includes('P') || atoms.some(a => a.post)) ? 'post' : o.phase;
   // 기본룰 ③: 공격하는 쪽이 상대(적)에게 거는 효과는 AP 1 이상일 때만 (매료공격처럼 "데미지를 못 줬을 때"는 예외)
@@ -357,6 +370,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (R.gate && c.ap0(me) < 1) continue;
     if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
     if (!R.atoms.every(a => a.f(c))) continue;
+    c.eid = row[6]; c.src = (S.effects[me.card.id] || []).includes(row) ? me.card.id : me.item && me.item.id;
     const T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
     for (const u of T) {
       if (S.players[u.owner].field[u.slot] !== u && u !== me) continue;   // 자기 자신은 파괴된 뒤에도(자신 파괴시) 기준점
@@ -548,15 +562,23 @@ const COND_RULES = [
   [/^(솔감소기술이아닌)?특수(기술|능력)보유(적군|적군필드)?(유닛)?$/, () => F((c, u) => hasSkill(c, u))],
   [/^(적군필드특수능력보유유닛|특수기술보유적군유닛)$/, () => F((c, u) => hasSkill(c, u))],
   [/^적필드▲기호보유유닛$/, () => F((c, u) => Object.values(u.sym).includes('▲'))],
+  // ---- 상태(3-4) ----
+  [/^(대상에게|대상)?(.+?)상태(가)?(없음|없는유닛|미보유)$/, m => F((c, u) => !hasStatus(u, m[2]))],
+  [/^(대상에게|대상)?(.+?)상태(를)?(보유|있음)(유닛)?$/, m => F((c, u) => hasStatus(u, m[2]))],
+  [/^(상태없는유닛|상태없음|보유상태없음)$/, () => F((c, u) => !(u.st || []).length)],
+  [/^(상태보유유닛|대상상태보유|상태보유)$/, () => F((c, u) => (u.st || []).length > 0)],
   [/^(대상유닛|마법대상유닛이)?(.+?)(종족|소속)(유닛)?$/, m => known(m[2], m[3]) && F((c, u) => inGroup(cdOf(c, u), m[2], m[3]))],
 ];
-export function parseCond(cond) {
-  if (condCache.has(cond)) return condCache.get(cond);
+// st = 상태 효과 행(on_status_start/end): 상태 이름을 다시 적은 조각("중급강화상태 부여", "status=세력")은 설명으로 봄
+export function parseCond(cond, st = false) {
+  const key = (st ? 'S|' : '') + cond;
+  if (condCache.has(key)) return condCache.get(key);
   const K = { filters: [], pos: [], checks: [], step: false };
   let ok = true;
   for (const raw of cond.split(';')) {
     const a = raw.replace(/\s+/g, '');
     if (!a) continue;
+    if (st && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
     let hit = null;
     for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m) || null; if (hit) break; } }
     if (!hit) { ok = false; break; }
@@ -566,7 +588,7 @@ export function parseCond(cond) {
     if (hit.filter) (hit.pos ? K.pos : K.filters).push(hit.filter);
   }
   const r = ok ? K : null;
-  condCache.set(cond, r); return r;
+  condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
   return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, step: prev || { ok: true, n: 0, killed: 0 } };
@@ -582,3 +604,88 @@ function pickTargets(S, owner, target, ctx, K, c) {
   } else T = resolveTargets(S, owner, target, ctx).filter(ok);
   return T.filter(u => K.pos.every(f => f(c, u)));
 }
+
+// ======================= 3-4단계: 지속 상태 =======================
+// 규칙설명.md 지속상태: 부여 즉시 1번째 발동, 그 뒤 매 소울코스트(다음 턴 맨 처음)마다 발동, 마지막 발동 다음 소울코스트에 해제.
+// 같은 상태는 새것으로 교체, 최대 3개(4번째가 오면 가장 먼저 걸린 것이 사라짐). 공격자 필드 → 방어자 필드, 필드 맨 뒤 유닛부터.
+// 상태 효과 = 상태를 건 카드의 on_status_start/end 행(같은 효과 ID)이 있으면 그것, 없으면 아래 공통 상태 표.
+const ST = s => s.replace(/\s+/g, '').replace(/상태$/, '');
+export const hasStatus = (u, n) => (u.st || []).some(x => x.name === ST(n));
+// 공통 상태(규칙설명.md 지속상태 목록·아이템빌드업). d = 이번 턴 능력치 변화, set = 이번 턴 값 변경, rate = 코인 확률(이번 턴)
+// grow = 발동할 때마다 커지는 감소(질식·한파·지옥의불꽃), end = 해제시
+const STATUS = {
+  하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
+  하급블라인드: { d: { ap: -2 } }, 중급블라인드: { d: { ap: -4 } },
+  하급분노: { d: { ap: 4, dp: -2 } }, 중급분노: { d: { ap: 3, hp: 3, dp: -2 } },
+  하급저주: { rate: -0.2 }, 중급저주: { rate: -0.3 }, 하급행운: { rate: 0.2 }, 중급행운: { rate: 0.3 },
+  하급강화: { d: { ap: 2 } }, 중급강화: { d: { ap: 2, hp: 2, dp: 1 } }, 상급강화: { d: { ap: 1, dp: 1, hp: 1 }, rate: 0.1 },   // 상급: 코인 +1은 아직
+  석화: { set: { ap: 0 }, d: { dp: 1 } }, 폴리모프: { set: { ap: 0, dp: 0, hp: 2 } },
+  휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
+  하급스트랭스: { d: { ap: 1, hp: 1 } },
+  질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
+  행동불능: { stun: true }, 스턴: { stun: true },
+  데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
+};
+// value/duration → {name, turns}. turns: Infinity = 무한
+export function statusArg(value, dur) {
+  const m = value.match(/^status=([^;]+?)(;turns=(\d+|무한턴))?$/);
+  if (!m) return null;
+  let turns;
+  if (m[3]) turns = m[3] === '무한턴' ? Infinity : +m[3];
+  else if (/^n_turns:(\d+)$/.test(dur)) turns = +dur.slice(8);
+  else if (['persistent', 'permanent', 'while_on_field'].includes(dur)) turns = Infinity;
+  else if (dur === 'instant' || dur === 'this_attack') turns = 1;
+  else return null;
+  return { name: ST(m[1]), turns };
+}
+// 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
+export function giveStatus(S, H, u, name, turns, src, eid) {
+  if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
+  u.st = (u.st || []).filter(x => x.name !== name);              // 같은 상태는 교체(해제 효과 없음 — Claude 판단)
+  if (u.st.length >= 3) { const old = u.st.shift(); H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: old.name, why: 'max3' }); }
+  const s = { name, left: turns, src, eid, n: 0, total: turns };
+  u.st.push(s);
+  H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns: turns === Infinity ? -1 : turns });
+  S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
+}
+function fireStatus(S, H, u, s) {
+  s.left--; s.n++;
+  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
+  if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
+  else if (STATUS[s.name]) {
+    const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
+    for (const k in D.set || {}) add(k, D.set[k], true);
+    for (const k in D.d || {}) add(k, D.d[k]);
+    for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
+    if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
+    if (D.rate) add('rate', D.rate);
+    if (D.stun) u.acted = true;
+    H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
+  } else { H.ev({ e: 'skip', id: s.src, eff: s.eid, op: 'status', why: 'status:' + s.name }); return; }
+  if (S.players[u.owner].field[u.slot] === u && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'status');
+}
+function endStatus(S, H, u, s) {
+  u.st = u.st.filter(x => x !== s);
+  H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: s.name, why: 'end' });
+  const P = S.players[u.owner];
+  if (s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid))
+    runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
+  const D = STATUS[s.name];
+  if (D && D.end === 'vanish' && P.field[u.slot] === u) H.destroy(P, u, 'status');                         // 데스: 소멸(★·▲도)
+  if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈
+}
+// 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
+export function statusTick(S, H) {
+  for (const i of [S.attacker, 1 - S.attacker]) {
+    const P = S.players[i];
+    for (let slot = P.field.length - 1; slot >= 0; slot--) {
+      const u = P.field[slot];
+      if (!u || u.kind !== 'U' || !u.st) continue;
+      for (const s of [...u.st]) {
+        if (P.field[slot] !== u) break;
+        if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
+      }
+    }
+  }
+}
+export const stunned = u => (u.st || []).some(x => STATUS[x.name] && STATUS[x.name].stun);

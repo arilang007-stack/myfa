@@ -309,5 +309,35 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     put(S, 0, 'BS', 0); act(S, { t: 'enchant', h: 0 }); S.players.forEach(P => { P.back = []; });
     act(S, { t: 'ready' }); act(S, { t: 'ready' });                   // 깐 턴: 유지비 0이라 발동
     eq('인첸트 슬롯 유닛', S.log.filter(e => e.e === 'effect' && e.eff === 'Z6').map(e => e.n), [1]); }
+
+  // ---------- 3-4단계: 지속 상태 ----------
+  const evs = (S, k) => S.log.filter(e => e.e === k);
+  // 하급중독 2턴: 부여 즉시 1번 → 소울코스트에 2번 → 다음 소울코스트에 해제
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=하급중독', 'n_turns:2')], [], ['BS']);
+    const u = S.players[1].field[0];
+    eq('중독 발동 2번', evs(S, 'statusFire').length, 2);
+    eq('중독 이번 턴 능력치', [stat(u, 'ap'), stat(u, 'hp')], [2, 8]);
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('중독 해제', [evs(S, 'statusGone').map(e => e.why), u.st.length, stat(u, 'ap')], [['end'], 0, 3]); }
+  // 행동불능 1턴: 그 턴 방어 못 함 → 공격 유닛이 라이프 직접 공격
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=행동불능', 'n_turns:1')], ['HU'], ['BS']);
+    eq('행동불능은 막지 못함', evs(S, 'direct').length, 1); }
+  // 최대 3개, 4번째가 오면 가장 먼저 걸린 것이 사라짐 / 같은 상태는 교체
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=하급행운', 'n_turns:3', 'A'), R('', 'enemy_field_unit_1', 'apply_status', 'status=휴식', 'n_turns:3', 'B'),
+                    R('', 'enemy_field_unit_1', 'apply_status', 'status=하급강화', 'n_turns:3', 'C'), R('', 'enemy_field_unit_1', 'apply_status', 'status=휴식', 'n_turns:3', 'D'),
+                    R('', 'enemy_field_unit_1', 'apply_status', 'status=석화', 'n_turns:3', 'E')], [], ['BS']);
+    eq('상태 최대 3개', S.players[1].field[0].st.map(x => x.name), ['하급강화', '휴식', '석화']); }
+  // 데스 2턴: 부여 턴·다음 턴 살아 있고, 그다음 소울코스트에 해제되며 소멸
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=데스', 'n_turns:2')], [], ['BS']);
+    eq('데스 아직', !!S.players[1].field[0], true);
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('데스 해제시 소멸', S.players[1].field[0], null); }
+  // 카드 자신의 상태 효과 행이 있으면 그것을 씀 (공통 표 대신)
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=중급강화', 'n_turns:2', 'Z7'),
+                    ['on_status_start', '중급강화상태 부여', 'self', 'modify_stats', 'ap=+5', 'n_turns:2', 'Z7', '']], [], ['BS']);
+    eq('카드 상태 행', stat(S.players[1].field[0], 'ap'), 8); }
+  // 상태 조건: 상태 없는 유닛만
+  { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=휴식', 'n_turns:3'), R('상태 없는 유닛', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z2')], [], ['BS', 'HU']);
+    eq('상태 없는 유닛만', S.log.filter(e => e.e === 'effect' && e.eff === 'Z2')[0].targets, [[1, 1]]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
