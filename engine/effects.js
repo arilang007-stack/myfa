@@ -42,17 +42,24 @@ export function parseDuration(d) {
   return null;                                              // this_attack 등은 전투 쪽(3-2)
 }
 
-const TARGETS = new Set(['self', 'equipped_unit', 'all_enemies', 'all_allies', 'last_enemy_field_unit', 'last_ally_field_unit',
+// 엔진이 실행하는 비전투 시점: 마법 발동, 아이템 장착(passive·on_equip), 유닛 소환, 인첸트 발동
+const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant']);
+const COMBAT_T = ['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy'];
+const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'last_enemy_field_unit', 'last_ally_field_unit',
   ...[1, 2, 3, 4, 5].flatMap(n => [`enemy_field_unit_${n}`, `ally_field_unit_${n}`])]);
 
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
-export function supported(row) {
+// t = 카드 종류(U/M/I/E/L). 주면 그 종류에서 엔진이 실제로 실행하는 시점인지도 봄(지원 범위 집계용)
+const RUN_BY = { M: ['activated'], I: ['passive', 'on_equip', ...COMBAT_T], U: ['on_summon', ...COMBAT_T], E: ['on_enchant'], L: [] };
+export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
+  if (t && !(trigger === 'turn_start' && SECOND.test(cond)) && !RUN_BY[t].includes(trigger)) return 'trigger';
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
-  if (cond) return 'condition';
+  if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
+  if (cond && !parseCond(cond)) return 'condition';
   if (!TARGETS.has(target)) return 'target';
   if (op === 'modify_stats' || op === 'set_stats') {
     if (!parseStatValue(value)) return 'value';
@@ -72,6 +79,7 @@ export function resolveTargets(S, owner, target, ctx) {
   let m;
   if (target === 'self') return ctx.self ? [ctx.self] : [];
   if (target === 'equipped_unit') return ctx.unit ? [ctx.unit] : [];
+  if (target === 'slot_unit') return ctx.slotUnit && ctx.slotUnit.kind === 'U' ? [ctx.slotUnit] : [];
   if (target === 'all_enemies') return units(foe);
   if (target === 'all_allies') return units(me);
   if (target === 'last_enemy_field_unit') return units(foe).slice(-1);
@@ -91,16 +99,23 @@ export function resolveTargets(S, owner, target, ctx) {
 // hooks: { ev(e), destroy(P, u, why), stat(u,k) } — game.js가 넘김
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const rows = (S.effects && S.effects[cardId]) || [];
+  const step = {};                                                  // 효과 ID별 앞 단계 결과 {ok, n, killed, skipped}
   for (const row of rows) {
     if (!triggers.includes(row[0])) continue;
     if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    const ok = supported(row);
-    if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: row[6], op: row[3], why: ok }); continue; }
-    const [, , target, op, value, dur] = row;
-    const T = resolveTargets(S, owner, target, ctx);
-    if (!T.length) { H.ev({ e: 'effect', id: cardId, eff: row[6], op, n: 0 }); continue; }
-    for (const u of T) apply(S, H, u, op, value, dur, ctx);
-    H.ev({ e: 'effect', id: cardId, eff: row[6], op, n: T.length, targets: T.map(u => [u.owner, u.slot]) });
+    const eid = row[6], ok = supported(row);
+    if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
+    const [, cond, target, op, value, dur] = row;
+    const K = cond ? parseCond(cond) : null, prev = step[eid];
+    // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
+    if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
+    const c = condCtx(S, H, owner, ctx, prev);
+    if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
+    const T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
+    let killed = 0;
+    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u; apply(S, H, u, op, value, dur, ctx); if (was && S.players[u.owner].field[u.slot] !== u) killed++; }
+    step[eid] = { ok: true, n: T.length, killed };
+    H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
 }
 
@@ -175,6 +190,26 @@ function condAtom(a) {
   if ((m = a.match(/^상대가(야수|마법|장비)(능력)?(이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
   if ((m = a.match(/^덱포인트>=(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
+  // ---- 3-3 2차에서 추가 ----
+  if (/^(공격전|방어전|공격시점)$/.test(a)) return { f: () => true };
+  if (a === '공격후') return { f: () => true, post: true };
+  if ((m = a.match(/^(상대|대상)레벨(<|>)자신레벨$/))) return { f: c => cmp(c.foe.lv, m[2], c.me.lv), foe: true };
+  if (/^대상레벨이자신이하$/.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
+  if ((m = a.match(/^상대(의)?(AP|DP|HP)(가)?(≥|>=|=|>|<|≤)(\d+)(이상)?$/))) { const k = m[2].toLowerCase(), o = m[6] ? '≥' : m[4]; return { f: c => cmp(c.stat(c.foe, k), o, +m[5]), foe: true }; }
+  if ((m = a.match(/^상대의(AP|DP|HP)가(\d+)이상$/))) { const k = m[1].toLowerCase(); return { f: c => c.stat(c.foe, k) >= +m[2], foe: true }; }
+  if ((m = a.match(/^(자신의)?(AP|DP|HP)(>|≥|>=|=)(\d+)$/))) { const k = m[2].toLowerCase(); return { f: c => cmp(c.stat(c.me, k), m[3], +m[4]) }; }
+  if (/^상대(유닛의)?공방체합(이)?(>20|20초과)$/.test(a)) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > 20, foe: true };
+  if ((m = a.match(/^(공격당한유닛이|상대유닛이)(야수|마법|장비)(또는(야수|마법|장비))?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).some(e => e === m[2] || e === m[4]), foe: true };
+  if (/^자신의코인(이)?전부앞면$/.test(a)) return { f: c => (c.me.flips || []).length > 0 && c.me.flips.every(x => x) };
+  if (/^(공격이)?DP에막히지않음$/.test(a)) return { f: c => c.fx.through, post: true };
+  if (/^DP에막힘$/.test(a)) return { f: c => !c.fx.through, post: true };
+  if (/^자신의AP와적AP홀짝동일$/.test(a)) return { f: c => (((c.stat(c.me, 'ap') % 2) + 2) % 2) === (((c.stat(c.foe, 'ap') % 2) + 2) % 2), foe: true };
+  if (/^적유닛HP>자신AP$/.test(a)) return { f: c => c.stat(c.foe, 'hp') > c.stat(c.me, 'ap'), foe: true };
+  if (/^자신(의)?AP가상대AP보다낮음$/.test(a)) return { f: c => c.stat(c.me, 'ap') < c.stat(c.foe, 'ap'), foe: true };
+  if (/^자신의AP가상대DP보다높음$/.test(a)) return { f: c => c.stat(c.me, 'ap') > c.stat(c.foe, 'dp'), foe: true };
+  if (/^AP1이상공격하여상대에게데미지를줌$/.test(a)) return { f: c => c.ap0(c.me) >= 1 && c.fx.hpDmg > 0, post: true };
+  if ((m = a.match(/^KILL(≥|>=)(\d+)$/))) return { f: c => (c.me.kills || 0) >= +m[2] };
+  if (a === '상대풀필드아님') return { f: c => !c.S.players[c.foe.owner].field.every(Boolean), foe: true };
   return null;
 }
 const DUR_C = { this_attack: 'fight', 'n_turns:1': 'turn', instant: 'turn', permanent: 'perm', persistent: 'perm', while_on_field: 'perm' };
@@ -405,4 +440,145 @@ export function synergy(S, H) {
       if (!c && u.coinAdd[k] && H) H.ev({ e: 'skip', id: u.card.id, op: 'modify_coin', why: 'no_coin' });
     }
   }
+}
+
+// ======================= 3-3단계 2차: 비전투 조건 해석기 =======================
+// 조건 문자열을 ';'로 나눈 조각마다 하나로 해석. 하나라도 모르는 조각이 있으면 그 행은 실행 안 함('condition').
+//  filter(c,u) = 대상 고르기(이 조건을 만족하는 유닛만), check(c) = 발동 여부(필드·소울·턴 등), step = 앞 단계 결과를 봄
+//  pos = 자리 지정("적군 필드 유닛 2")은 대상 번호를 고른 뒤 확인
+// c = { S, H, me, foe, owner, self, step }
+const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
+const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
+const cdOf = (c, x) => c.S.cards[x.card ? x.card.id : x.id];
+const fieldU = P => P.field.filter(x => x && x.kind === 'U');
+const handCd = (c, P) => P.hand.map(h => c.S.cards[h.id]);
+const condCache = new Map();
+let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
+const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
+export function initCards(cards) {
+  if (GROUPS && GROUPS.src === cards) return;
+  GROUPS = { src: cards, race: new Set(), aff: new Set(), name: new Set() };
+  for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
+  condCache.clear();
+}
+// 조건에 적힌 종족·소속·이름이 카드 DB에 있는지 (없으면 그 조각은 모르는 것으로)
+const known = (w, kind) => !GROUPS ? true : kind === '종족' ? GROUPS.race.has(w) : kind === '소속' ? GROUPS.aff.has(ALIAS[w] || w)
+  : kind === '이름' ? GROUPS.name.has(w) : GROUPS.race.has(w) || GROUPS.aff.has(ALIAS[w] || w);
+function inGroup(d, w, kind) {                                    // kind: '종족'|'소속'|''(어느 쪽이든)
+  if (!d) return false;
+  if (kind === '종족') return d.race === w;
+  if (kind === '소속') return d.aff === (ALIAS[w] || w);
+  return d.race === w || inGroup(d, w, '소속');
+}
+const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o === '>=' ? a >= b : o === '<' ? a < b : o === '>' ? a > b : a === b;
+const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
+const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
+const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
+const hasSkill = (c, u) => !u.sealed && (cdOf(c, u).sk || '일반공격') !== '일반공격';
+
+const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
+const COND_RULES = [
+  // ---- 설명만 있는 조각(대상·시점을 다시 적은 것) ----
+  [/^(발동후|마법발동후|발동시점원문미기재|앞쪽부터순서대로|비용○|(적군|적|아군)필드유닛전체|인첸트카드발동페이즈|매턴소울코스트시|다음턴|다음턴소울생성후|핸드에서(필드로)?(직접)?소환|필드소환|프론트필드에소환된이후|발동시)$/, () => N],
+  // ---- 앞 단계 ----
+  [/^(앞단계)?조건충족$/, () => ({ step: true, check: c => c.step.ok })],
+  [/^앞단계.*(실패|불충족)/, () => ({ step: true, check: c => !(c.step.ok && c.step.n > 0) })],
+  [/^(앞단계.*성공|적카드파괴성공)$/, () => ({ step: true, check: c => c.step.ok && c.step.n > 0 })],
+  [/^앞단계(에서)?(실제)?(소각|파괴)(한|처리후|된)?/, () => ({ step: true, check: c => c.step.ok })],
+  // ---- 자리 지정 ----
+  [/^(적군|적|아군)(필드)?유닛(\d)$/, m => ({ pos: true, filter: (c, u) => fieldU(sideOf(c, m[1]))[+m[3] - 1] === u })],
+  [/^자신제외(한)?$/, () => F((c, u) => u !== c.self)],
+  [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
+  // ---- 턴 ----
+  [/^Turn1의자리수(홀수|짝수)$/, m => Ck(c => (c.S.turn % 10) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^(현재)?턴(=|≥|>=)(\d+)$/, m => Ck(c => cmp(c.S.turn, m[2], +m[3]))],
+  [/^게임(\d+)턴째사용$/, m => Ck(c => c.S.turn === +m[1])],
+  [/^(자신이)?(공격|방어)(준비)?턴(사용)?$/, m => Ck(c => roleOf(c) === (m[2] === '공격' ? 'atk' : 'def'))],
+  // ---- 필드 전체 조건 (모두 ~) ----
+  [/^아군(핸드[\/·]필드|필드)유닛(이|전체가)?모두(.+?)(종족|소속)(유닛)?$/, m => known(m[3], m[4]) && Ck(c => {
+    const L = [...fieldU(c.me).map(u => cdOf(c, u)), ...(m[1] === '필드' ? [] : handCd(c, c.me).filter(d => d.t === 'U'))];
+    return L.length > 0 && L.every(d => inGroup(d, m[3], m[4]));
+  })],
+  [/^아군필드유닛(이)?모두동일한소울속성$/, () => Ck(c => { const L = fieldU(c.me); return L.length > 0 && L.every(u => cdOf(c, u).at === cdOf(c, L[0]).at); })],
+  // ---- 필드 수 조건 ----
+  [/^아군필드유닛(\d+)(개)?이상$/, m => Ck(c => fieldU(c.me).length >= +m[1])],
+  [/^아군필드유닛수=(\d+)$/, m => Ck(c => fieldU(c.me).length === +m[1])],
+  [/^(자신외아군필드유닛없음|아군필드유닛=자신뿐)$/, () => Ck(c => fieldU(c.me).every(u => u === c.self))],
+  [/^아군필드빈공간존재$/, () => Ck(c => c.me.field.some(x => !x))],
+  [/^적군필드빈칸=0$/, () => Ck(c => c.foe.field.every(Boolean))],
+  [/^적필드마법존재$/, () => Ck(c => c.foe.field.some(x => x && x.kind === 'M'))],
+  [/^아군필드아이템장착유닛(\d+)이상$/, m => Ck(c => fieldU(c.me).filter(u => u.item).length >= +m[1])],
+  [/^일반공격보유아군유닛존재$/, () => Ck(c => fieldU(c.me).some(u => !hasSkill(c, u)))],
+  [/^적필드(\d+)레벨미만유닛존재$/, m => Ck(c => fieldU(c.foe).some(u => u.lv < +m[1]))],
+  [new RegExp('^아군필드' + AT + '속성유닛(\\d+)(장|개)?이상$'), m => Ck(c => fieldU(c.me).filter(u => cdOf(c, u).at === m[1]).length >= +m[2])],
+  [/^아군필드(.+?)(종족|소속)?(유닛)?(\d+)(개|장)?이상$/, m => known(m[1], m[2] || '') && Ck(c => fieldU(c.me).filter(u => inGroup(cdOf(c, u), m[1], m[2] || '')).length >= +m[4])],
+  // ---- 소울·LP ----
+  [/^아군남은무소울(≥|>=)(\d+)$/, m => Ck(c => c.me.soul.t >= +m[2])],
+  [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
+  [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
+  [/^(아군)?남은LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[3])],
+  [new RegExp('^아군(백필드)?생성유소울(이|전체가)?모두' + AT + '(속성|소울)?(이아님)?$'), m => Ck(c => {
+    const k = Object.keys(prodOf(c, c.me)); const all = k.length > 0 && k.every(x => x === m[3]); return m[5] ? !all : all;
+  })],
+  [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(Object.keys(prodOf(c, c.me)).length, m[2], +m[3]))],
+  // ---- 백필드·핸드·소각장 ----
+  [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
+  [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => c.me.hand.length % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^아군핸드빈공간존재$/, () => Ck(c => c.me.hand.length < c.S.opt.hand)],
+  [/^(아군|적)핸드(아이템|유닛|마법)(카드)?(1)?(존재|없음|이있음|이없음|가있음|가없음)$/, m => Ck(c => {
+    const T = { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[2]], has = handCd(c, sideOf(c, m[1])).some(d => d.t === T);
+    return /없음/.test(m[5]) ? !has : has;
+  })],
+  [/^(아군|적)핸드에(아이템|유닛|마법)카드가(있음|없음)$/, m => Ck(c => { const T = { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[2]], has = handCd(c, sideOf(c, m[1])).some(d => d.t === T); return m[3] === '있음' ? has : !has; })],
+  [/^아군핸드유닛수(≥|>=)(\d+)$/, m => Ck(c => handCd(c, c.me).filter(d => d.t === 'U').length >= +m[2])],
+  [/^(적|아군)핸드(\d)번슬롯(카드존재|비어있음)$/, m => Ck(c => { const has = !!sideOf(c, m[1]).hand[+m[2] - 1]; return m[3] === '카드존재' ? has : !has; })],
+  [new RegExp('^아군소각장에' + AT + '?(속성)?(아이템|유닛|마법)존재$'), m => Ck(c => c.me.grave.some(g => { const d = c.S.cards[g.id]; return d.t === { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[3]] && (!m[1] || d.at === m[1]); }))],
+  // ---- 대상 고르기 ----
+  [/^(야수|장비|마법)능력(유닛)?(제외)?$/, m => F((c, u) => (cdOf(c, u).eq || []).includes(m[1]) !== !!m[3])],
+  [/^(기존)?아이템(미장착|미착용)(유닛\d?)?$/, () => F((c, u) => !u.item)],
+  [/^아이템(장착|착용)(유닛)?$/, () => F((c, u) => !!u.item)],
+  [new RegExp('^(대상|대상유닛)?속성=' + AT + '$'), m => F((c, u) => cdOf(c, u).at === m[2])],
+  [new RegExp('^' + AT + '속성(유닛)?$'), m => F((c, u) => cdOf(c, u).at === m[1])],
+  [/^(대상|대상유닛)?레벨(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c, u) => cmp(u.lv, m[2], +m[3]))],
+  [/^(대상)?레벨(\d+)~(\d+)$/, m => F((c, u) => u.lv >= +m[2] && u.lv <= +m[3])],
+  [/^(\d+)레벨(미만|이하|이상)$/, m => F((c, u) => m[2] === '미만' ? u.lv < +m[1] : m[2] === '이하' ? u.lv <= +m[1] : u.lv >= +m[1])],
+  [/^(적군)?AP(≤|<=|≥|>=)(\d+)$/, m => F((c, u) => cmp(c.H.stat(u, 'ap'), m[2], +m[3]))],
+  [/^대상유닛=(.+)$/, m => known(m[1], '이름') && F((c, u) => cdOf(c, u).n === m[1])],
+  [/^대상유닛이(.+?)이?아님$/, m => known(m[1], '이름') && F((c, u) => cdOf(c, u).n !== m[1])],
+  [/^(솔감소기술이아닌)?특수(기술|능력)보유(적군|적군필드)?(유닛)?$/, () => F((c, u) => hasSkill(c, u))],
+  [/^(적군필드특수능력보유유닛|특수기술보유적군유닛)$/, () => F((c, u) => hasSkill(c, u))],
+  [/^적필드▲기호보유유닛$/, () => F((c, u) => Object.values(u.sym).includes('▲'))],
+  [/^(대상유닛|마법대상유닛이)?(.+?)(종족|소속)(유닛)?$/, m => known(m[2], m[3]) && F((c, u) => inGroup(cdOf(c, u), m[2], m[3]))],
+];
+export function parseCond(cond) {
+  if (condCache.has(cond)) return condCache.get(cond);
+  const K = { filters: [], pos: [], checks: [], step: false };
+  let ok = true;
+  for (const raw of cond.split(';')) {
+    const a = raw.replace(/\s+/g, '');
+    if (!a) continue;
+    let hit = null;
+    for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m) || null; if (hit) break; } }
+    if (!hit) { ok = false; break; }
+    if (hit.noop) continue;
+    if (hit.step) K.step = true;
+    if (hit.check) K.checks.push(hit.check);
+    if (hit.filter) (hit.pos ? K.pos : K.filters).push(hit.filter);
+  }
+  const r = ok ? K : null;
+  condCache.set(cond, r); return r;
+}
+function condCtx(S, H, owner, ctx, prev) {
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, step: prev || { ok: true, n: 0, killed: 0 } };
+}
+// 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
+function pickTargets(S, owner, target, ctx, K, c) {
+  const ok = u => K.filters.every(f => f(c, u));
+  let m, T;
+  if (K.filters.length && (m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {
+    const u = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok)[+m[2] - 1]; T = u ? [u] : [];
+  } else if (K.filters.length && (m = target.match(/^last_(enemy|ally)_field_unit$/))) {
+    T = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok).slice(-1);
+  } else T = resolveTargets(S, owner, target, ctx).filter(ok);
+  return T.filter(u => K.pos.every(f => f(c, u)));
 }

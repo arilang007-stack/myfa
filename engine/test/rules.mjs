@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy } from '../effects.js';
+import { synergy, initCards, parseCond } from '../effects.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
@@ -254,5 +254,60 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('다음 턴 시엔도', [stat(se, 'ap'), se.coinEff && se.coinEff.ap.n, se.synRate], [3, 2, 0.1]);
     S.players[0].field[0] = null; synergyCheck(S);
     eq('상대가 떠나면 끝', stat(se, 'ap'), 1); }
+}
+
+// ---------- 3-3단계 2차: 비전투 조건 해석기 ----------
+{
+  const MC = { ...T,
+    BS: { n: '늑대', t: 'U', lv: 2, at: '숲', race: '비스트', aff: '없음', eq: ['야수'], st: '3 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+    HU: { n: '병사', t: 'U', lv: 4, at: '불', race: '휴먼', aff: '레인져', eq: ['장비'], st: '3 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+    MG: { n: '시험마법', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+    SU: { n: '소환시', t: 'U', lv: 1, at: '빛', race: '엔젤', aff: '없음', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+    EN: { n: '슬롯인첸트', t: 'E', lv: 1, tm: '공방', side: 'own', slot: 0, keep: '2', up: 0, cost: { a: {}, t: 1 } } };
+  const R = (cond, target, op, value, dur = 'n_turns:1', id = 'Z1') => ['activated', cond, target, op, value, dur, id, ''];
+  // 마법 하나 발동: 0번이 공격, 1번 필드에 유닛들. 반환 = 판
+  const cast = (rows, mine = [], theirs = [], extra = s => s) => {
+    const S = setup(); S.cards = MC; initCards(MC); S.effects = { MG: rows };
+    mine.forEach((id, i) => put(S, 0, id, i + 1)); put(S, 0, 'MG', 0); act(S, { t: 'ready' });
+    theirs.forEach((id, i) => put(S, 1, id, i));
+    S.players.forEach(P => { P.back = []; }); extra(S);
+    act(S, { t: 'ready' }); return S;
+  };
+  const ap = (S, p) => S.log.filter(e => e.e === 'effect' && e.n).flatMap(e => e.targets || []).filter(x => x[0] === p).map(x => x[1]);
+  eq('조각 해석', [!!parseCond('야수능력; 레벨 ≤ 2'), parseCond('계정 레벨≥51')], [true, null]);
+  // 대상 고르기: 야수능력만 / 야수능력 제외
+  { const S = cast([R('야수능력', 'all_enemies', 'modify_stats', 'ap=-3'), R('야수능력 제외', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z2')], [], ['HU', 'BS']);
+    const hit = S.log.filter(e => e.e === 'effect').map(e => [e.eff, e.targets]);
+    eq('야수능력 / 제외 나눔', hit, [['Z1', [[1, 1]]], ['Z2', [[1, 0]]]]); }
+  // 번호 대상 + 조건 = 조건 맞는 유닛 중 1번
+  { const S = cast([R('비스트 종족', 'enemy_field_unit_1', 'modify_stats', 'ap=-1')], [], ['HU', 'BS']);
+    eq('조건 맞는 유닛 중 1번', ap(S, 1), [1]); }
+  // 발동 조건: 아군 필드가 모두 레인저(레인져) 소속이면
+  for (const [mine, want] of [[['HU'], 1], [['HU', 'BS'], 0]]) {
+    const S = cast([R('아군 필드 유닛이 모두 레인저 소속', 'all_enemies', 'modify_stats', 'ap=-1')], mine, ['BS']);
+    eq('모두 레인저 ' + mine.join('+'), S.log.filter(e => e.e === 'effect' && e.eff === 'Z1')[0].n, want); }
+  // 앞 단계: 파괴 성공 / 실패 분기
+  for (const [enemy, want] of [['BS', ['Z2']], ['HU', ['Z3']]]) {
+    const S = cast([R('레벨 ≤ 2', 'enemy_field_unit_1', 'destroy', ''), R('앞 단계 파괴 성공', 'all_allies', 'modify_stats', 'ap=+1', 'n_turns:1', 'Z1'),
+                    ['activated', '앞 단계 파괴 실패', 'all_allies', 'modify_stats', 'hp=+1', 'n_turns:1', 'Z1', '']], ['V'], [enemy]);
+    const did = S.log.filter(e => e.e === 'effect' && e.n).map(e => e.op + ':' + (e.targets || []).length);
+    eq('앞 단계 ' + enemy, did, enemy === 'BS' ? ['destroy:1', 'modify_stats:1'] : ['modify_stats:1']);
+    eq('분기 결과 ' + enemy, S.log.filter(e => e.e === 'effect').map(e => e.cond === false ? '조건X' : e.n), enemy === 'BS' ? [1, 1, '조건X'] : [0, '조건X', 1]); }
+  // 앞 단계가 지원 안 되는 연산이면 뒤 단계도 건너뜀
+  { const S = cast([R('', 'all_enemies', 'grant_skill', 'skill=봉인'), R('앞 단계 조건 충족', 'all_enemies', 'modify_stats', 'ap=-1')], [], ['BS']);
+    eq('앞 단계 미지원 → 건너뜀', S.log.filter(e => e.e === 'skip').map(e => e.why), ['operation', 'step']); }
+  // 백필드 지형 수 홀짝 / 남은 무소울
+  { const S = cast([R('적 백필드 지형 수 홀수', 'all_enemies', 'modify_stats', 'ap=-1'), R('아군 남은 무소울≥100', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z2')], [], ['BS'],
+      S => { S.players[1].back = [card('L')]; });
+    eq('홀짝·무소울', S.log.filter(e => e.e === 'effect').map(e => e.n), [1, 0]); }   // 적 백필드 1장(홀수) → 발동, 무소울 100 없음
+  // 소환시 효과(on_summon): 자신 AP+2
+  { const S = setup(); S.cards = MC; initCards(MC); S.effects = { SU: [['on_summon', '', 'self', 'modify_stats', 'ap=+2', 'permanent', 'Z5', '']] };
+    put(S, 0, 'SU', 0); eq('소환시 자신 강화', stat(S.players[0].field[0], 'ap'), 3); }
+  // 인첸트: 그 칸 유닛(slot_unit)에 효과, 조건 "비스트 종족"
+  { const S = setup(['EN']); S.cards = MC; initCards(MC);
+    S.effects = { EN: [['on_enchant', '비스트 종족', 'slot_unit', 'modify_stats', 'hp=+3', 'n_turns:1', 'Z6', '']] };
+    put(S, 0, 'BS', 0); act(S, { t: 'enchant', h: 0 }); S.players.forEach(P => { P.back = []; });
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });                   // 깐 턴: 유지비 0이라 발동
+    eq('인첸트 슬롯 유닛', S.log.filter(e => e.e === 'effect' && e.eff === 'Z6').map(e => e.n), [1]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

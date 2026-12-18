@@ -2,7 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { runEffects, runSkills, secondBoost, synergy } from './effects.js';
+import { runEffects, runSkills, secondBoost, synergy, initCards } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -16,6 +16,7 @@ export function newGame({ cards, decks, effects = null, seed = 1, options = {} }
   const rng = makeRng(seed);
   const opt = { ...DEFAULT_OPTIONS, ...options };
   const S = { cards, effects, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
+  initCards(cards);
   S.players = decks.map((ids, i) => ({
     i, life: opt.life, lp: 0, deck: rng.shuffle(ids.map(id => ({ id, k: S.uid++ }))),
     hand: [], field: Array(opt.slots).fill(null), back: [], grave: [],
@@ -219,7 +220,8 @@ export function act(S, a) {
     case 'summon': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
-      ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S)); break;
+      ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
+      runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
@@ -270,6 +272,8 @@ function enchantStart(S) {
     if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); return; }
     e.open = true;
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
+    // 인첸트 효과(3-3 2차): 아군/적군은 깐 사람 기준, 슬롯 유닛 = 그 칸에 있는 유닛
+    runEffects(S, hooks(S), e.card.id, e.owner, ['on_enchant'], { slotUnit: F.field[slot], src: e.card.id });
   });
 }
 // 유지턴은 칸의 모든 인첸트(아래 것 포함)가 매 턴 끝에 1씩 줄고, 0이면 깐 사람의 소각장으로
