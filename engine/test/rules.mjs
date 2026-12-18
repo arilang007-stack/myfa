@@ -395,5 +395,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     S.inBattle = false; synergy(S, null);
     eq('오라 주는 쪽이 사라지면 끝', stat(F[1], 'ap'), 3); }
 
+  // 상성도 전투 중 상대가 죽으면 그 턴은 유지
+  { const MC5 = { ...MC, SA: { n: '시온', t: 'U', lv: 1, at: '빛', race: '휴먼', aff: '없음', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+                  SB: { n: '시엔', t: 'U', lv: 1, at: '빛', race: '휴먼', aff: '없음', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FX5 = { SA: [['passive', '상성: 시엔', 'self', 'modify_stats', 'ap=+1', 'while_on_field', 'Y1', '', [['시엔', '']]]] };
+    const S = setup(); S.cards = MC5; initCards(MC5, FX5); S.effects = FX5;
+    put(S, 0, 'SA', 1); put(S, 0, 'SB', 0); synergy(S, null);   // 시온이 먼저 있었으므로 즉시
+    const F = S.players[0].field;
+    eq('상성 적용', stat(F[1], 'ap'), 2);
+    S.inBattle = true; F[0] = null; synergy(S, null);
+    eq('전투 중 상대 죽어도 상성 유지', stat(F[1], 'ap'), 2);
+    S.inBattle = false; synergy(S, null);
+    eq('전투 끝나면 상성 끝', stat(F[1], 'ap'), 1); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

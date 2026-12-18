@@ -436,9 +436,10 @@ function synSupported(row) {
 }
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
+  if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
   for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
-  if (!S.inBattle) auras(S, H, all);                               // 전투 중에는 오라를 다시 계산하지 않음(주는 유닛이 죽어도 그 턴은 유지, 사용자 12-18)
+  auras(S, H, all);
   for (const u of all) if (u.aura) {
     for (const m of u.aura.mods) u.mods.push({ ...m });
     u.synRate += u.aura.rate;
