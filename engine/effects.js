@@ -353,6 +353,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/\((자신|기존) AP-1\)×2/.test(value)) f = (c, H) => (H.stat(c.me, 'ap') - 1) * 2;                                                 // 연속
     else if (/Turn의 1의 자리/.test(value)) f = c => c.S.turn % 10;                                                                      // 타임어택
     else if (value === '자신 AP+상대 유닛 무소울 수') f = (c, H) => H.stat(c.me, 'ap') + soulsOf(c, c.foe).w;                             // 3-9
+    else if (/^AP\+(준비턴 잔여 무소울|\(아군·적군 남은 무소울 합\))$/.test(value)) { const q = qty(value.replace(/^AP\+\(?|\)$/g, '').replace(/\s+/g, '')); if (!q) return 'value'; f = (c, H) => H.stat(c.me, 'ap') + q(c, H); }   // 3-15
     else if (value === '자신 AP+자신 DP') f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
@@ -1126,6 +1127,7 @@ const QTY = [
   [/^(상대에게)?준(HP)?(데미지|피해)$/, c => c.fx.hpDmg || 0], [/^(파괴한적유닛의HP|상대유닛HP흡수)$/, (c, H) => Math.max(0, H.stat(c.foe, 'hp') + c.foe.dmg)],
   [/^상대소각장마법수$/, c => c.S.players[c.foe.owner].grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'M').length],
   [/^(같은|동일)종족아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'race')], [/^(같은|동일)소속아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'aff')],
+  [/^(준비턴)?(아군)?(남은|잔여)무소울(수)?$/, c => c.S.players[c.me.owner].soul.t], [/^(아군·적군|양쪽)남은무소울(수)?합$/, c => c.S.players[0].soul.t + c.S.players[1].soul.t],   // 3-15 (사용자 확정: 공격하는 그 순간 값)
   [/^자신(의)?코인수$/, c => coinCount(c.me.coin)], [/^상대(의)?코인수$/, c => coinCount(c.foe.coin)],
 ];
 const qty = b => { for (const [re, f] of QTY) if (re.test(b)) return f; return null; };
@@ -1199,6 +1201,7 @@ function condAtom9(a) {
   if ((m = a.match(/^AP(?:≤|<=)(\d+)$/)) || (m = a.match(/^AP(\d+)이하(?:공격)?$/))) return { f: c => c.ap0(c.me) <= +m[1], noGate: true };
   if (a === '상대를공격시') return { f: () => true };
   // 3-14 (사용자 확정 12-19): 공격턴/방어턴 = 그 유닛 주인의 턴 종류(내가 공격 차례인가), 이 전투의 역할이 아님
+  if (a === '준비턴' || a === '준비턴잔여무소울') return { f: c => c.S.attacker === c.me.owner };   // 3-15 Claude 판단: 준비턴 = 내가 공격 차례인 턴(공격턴과 같게)
   if (a === '공격턴') return { f: c => c.S.attacker === c.me.owner };
   if (a === '방어턴') return { f: c => c.S.attacker !== c.me.owner };
   if (a === 'DP에막히지않을경우') return { f: c => c.fx.through, post: true };

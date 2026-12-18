@@ -699,5 +699,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   // ---------- 3-14: 공격턴/방어턴 조건(사용자 확정: 주인의 턴 종류) ----------
   for (const c of ['공격턴', '방어턴']) eq('지원 범위: ' + c, typeof supported(['on_attack', c, 'self', 'modify_stats', 'ap=+1', 'this_attack', 'x', ''], 'U') === 'string', false);
 
+  // ---------- 3-15: 준비턴 남은 무소울(사용자 확정: 공격하는 그 순간 값) ----------
+  for (const [v, t] of [['ap=+(준비턴 남은 무소울)', 'modify_stats'], ['AP+(아군·적군 남은 무소울 합)', 'set_attack_power'], ['attack_power=AP+준비턴 잔여 무소울', 'set_attack_power']])
+    eq('지원 범위: ' + v, supported(['on_attack', '준비턴', 'self', t, v, 'this_attack', 'x', ''], 'U'), true);
+  { const MT = { ...T, HP: { n: '사제', t: 'U', lv: 1, st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, sk: '일반공격' } };
+    const FX = { HP: [['on_attack', '준비턴', 'self', 'modify_stats', 'ap=+(준비턴 남은 무소울)', 'this_attack', 'P1', '']] };
+    const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
+    S.attacker = 0; put(S, 0, 'HP', 0); S.players[0].soul.t = 3; act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+    eq('남은 무소울 3 → 공격 때 AP +3 (효과 실행)', S.log.some(e => e.e === 'skill' && e.id === 'HP'), true);
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
