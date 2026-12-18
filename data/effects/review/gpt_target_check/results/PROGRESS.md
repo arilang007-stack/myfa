@@ -38,3 +38,6 @@
 - 022: 맞음 245 / 틀림 12 / 애매 4 (총 261행).
 - 022 오류: X03146#3·#4 → next_ally_field_unit, X03211#1·X03226#1·X03242#1 → slot_card, X03213#1·X03270#1·X03271#2 → enemy_hand_card_one, X03265#1 → equipped_unit, X03271#1 → ally_hand_card_one, X03272#1 → ally_hand_all, X03272#2 → ally_discard_pile. 애매: X03215#1, X03218#1, X03284#1·#2.
 - 022 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 023: 맞음 224 / 틀림 14 / 애매 2 (총 240행).
+- 023 오류: X03307#1 → slot_card, X03324#1 → enemy_hand_all, X03324#2·X03330#2 → last_ally_field_unit, X03331#3 → ally_hand_all, X03338#2·X03369#1 → slot_card, X03384#1·#2 → ally_discard_pile, X03384#3·#4 → enemy_discard_pile, X03424#4·X03427#4 → ally_hand_all, X03435#1 → both_sides. 애매: X03336#1, X03438#3.
+- 023 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
