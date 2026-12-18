@@ -51,7 +51,7 @@
 - 026 오류: X03747#2·#3 → self, X03754#1·X03868#2·X03887#2·X03888#1 → next_ally_field_unit, X03759#2 → last_enemy_field_unit, X03761#1·#2 → ally_hand_unit_one, X03864#1 → slot_unit, X03884#1 → enemy_field_unit_highest_level, X03888#2 → next_enemy_field_unit. 애매: X03762#1, X03880#1, X03891#1.
 - 026 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 이번 요청의 처리 가능 범위는 021~026까지 완료. 021~026 합계: 맞음 1,384 / 틀림 60 / 애매 31 (총 1,475행).
-- 다음 미처리 조각은 `chunks/target_check_027.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 026번까지 결과 CSV 및 진행 통계 저장을 완료함.
+- 다음 미처리 조각은 `chunks/target_check_033.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 032번까지 결과 CSV 및 진행 통계 저장을 완료함.
 - 027: 맞음 237 / 틀림 17 / 애매 9 (총 263행).
 - 027 오류: X03908#1 → enemy_field_unit_highest_level, X03914#1 → both_sides, X03914#2 → both_sides, X03926#1 → all_enemies, X03932#2 → last_enemy_field_unit, X03933#1 → enemy_field_unit_highest_level, X03941#2 → all_enemies, X03942#2 → all_enemies, X03951#1 → all_enemies, X03957#1 → enemy_field_unit_highest_level, X03969#1 → next_ally_field_unit, X03972#1 → enemy_field_unit_highest_level, X03972#3 → all_enemies, X03981#2 → all_enemies, X03992#3 → next_ally_field_unit, X03997#1 → enemy_field_unit_highest_level, X04006#2 → equipped_unit. 애매: X03948#1, X03950#1, X03950#2, X03956#1, X03979#1, X04001#2, X04039#1, X04042#1, X04042#2.
 - 027 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
@@ -70,3 +70,5 @@
 - 032: 맞음 274 / 틀림 23 / 애매 7 (총 304행).
 - 032 오류: X04656#2 → ally_discard_pile, X04661#1 → both_sides, X04664#1 → enemy_field_unit_highest_level, X04669#2 → enemy_hand_all, X04674#1 → ally_hand_unit_one, X04676#2 → ally_empty_slot, X04683#1 → ally_field_unit_1, X04689#1 → all_enemies, X04689#2 → ally_empty_slot, X04697#1 → enemy_hand_card_one, X04699#1 → ally_hand_unit_one, X04722#1 → all_enemies, X04728#1 → all_enemies, X04738#1 → enemy_field_unit_highest_level, X04738#2 → ally_empty_slot, X04748#1 → all_enemies, X04748#2 → all_allies, X04750#1 → all_enemies, X04752#2 → all_enemies, X04753#1 → all_enemies, X04756#1 → all_enemies, X04760#1 → all_allies, X04773#1 → both_sides. 애매: X04673#2, X04680#1, X04680#4, X04712#1, X04712#2, X04775#1, X04782#1.
 - 032 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 021~032 누계: 맞음 2,881 / 틀림 155 / 애매 74 (총 3,110행).
+- 현재 처리 완료 범위: 021~032. 다음 작업 시작 위치: 033번.
