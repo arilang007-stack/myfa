@@ -331,6 +331,7 @@ function fxSummon(S, P, id, slot, o = {}) {
   if (P.field[slot]) return null;
   const u = makeUnit(S, P, { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
   if (o.stun) u.acted = true;
+  if (o.ncs) u.ncs = true;                                          // 마스터콜링으로 생긴 유닛: 소울 구성 전부 무소울(사용자 12-19)
   ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
   runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
   return u;

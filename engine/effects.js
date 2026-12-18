@@ -421,7 +421,7 @@ function buildRule(row) {
     const make = (c, me, H) => {
       if (target === 'next_ally_field_unit') return createCard(c.S, H, me.owner, target, value, { self: me });
       const P = c.S.players[me.owner], ids = poolIds(value); if (P.hand.length >= c.S.opt.hand) return 0;
-      const id = ids[Math.floor(c.S.rng.next() * ids.length)]; P.hand.push({ id, k: c.S.uid++, made: true, by: c.eid }); H.ev({ e: 'toHand', p: me.owner, id }); return 1;
+      const id = ids[Math.floor(c.S.rng.next() * ids.length)]; P.hand.push({ id, k: c.S.uid++, made: true, by: c.eid, costOv: ncsCost(c.S, id) }); H.ev({ e: 'toHand', p: me.owner, id }); return 1;
     };
     return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
   }
@@ -912,6 +912,8 @@ function cardArg(value, t) {
 const CREATE_T = new Set(['next_ally_field_unit', 'ally_empty_slot', 'last_ally_field_unit']);
 // 3-16: 후보 목록에서 무작위로 1장 생성. "pool=이름, 이름;(to=아군 핸드 1번;)(selection=random;)grade=스페셜;count=1(;status=행동불능)"
 const POOLV = /^pool=([^;]+);(?:to=아군 핸드 1번;)?(?:selection=random;)?grade=스페셜;count=1(?:;status=행동불능)?$/;
+// 마스터콜링으로 만든 카드는 무소울만(사용자 12-19): 소환 비용에서 속성 요구를 없애고 총량은 그대로, 필드 유닛은 소울 구성이 전부 무소울
+const ncsCost = (S, id) => { const d = S.cards[id] || {}; return { a: {}, t: d.cost ? d.cost.t : (d.lv || 0) }; };
 function poolIds(value) {
   const m = value.match(POOLV); if (!m) return null;
   const ALIAS = { 그랜스마스터: '그랜드마스터' };                 // 원문 오타(Claude 판단: U02791 목록의 그랜스마스터 = 그랜드마스터)
@@ -926,7 +928,7 @@ function createCard(S, H, owner, target, value, ctx) {
   else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
   else { const me = ctx.self && ctx.self.owner === owner ? ctx.self.slot : -1; slot = F.findIndex((x, i) => !x && i > me); }
   if (slot < 0 || !id) return 0;
-  H.summon(P, id, slot, { stun: /행동불능/.test(value) });
+  H.summon(P, id, slot, { stun: /행동불능/.test(value), ncs: !!pool });
   return 1;
 }
 
@@ -1133,7 +1135,7 @@ function selfGrant(fx, eid) {
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
-const soulsOf = (c, u) => { const k = c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
+const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
 const handN = (c, P) => P.hand.length;
 const QTY = [
   [/^(자신(의)?)?AP$/, (c, H) => H.stat(c.me, 'ap')], [/^(자신(의)?)?DP$/, (c, H) => H.stat(c.me, 'dp')], [/^(자신(의)?|기존)HP$/, (c, H) => H.stat(c.me, 'hp')],
@@ -1340,7 +1342,7 @@ function magicRun(S, H, owner, row, c, ctx) {
   if (op === 'create_card' && target === 'own_player') {           // 핸드에 새로 만듦(핸드가 꽉 차면 안 생김)
     const pl = poolIds(value), id = pl ? pl[Math.floor(S.rng.next() * pl.length)] : nameId(value.match(HAND_MAKE)[1]);
     if (!id || me.hand.length >= S.opt.hand) return { ok: true, n: 0, killed: 0 };
-    me.hand.push({ id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: owner, id });
+    me.hand.push({ id, k: S.uid++, made: true, ...(pl ? { costOv: ncsCost(S, id) } : {}) }); H.ev({ e: 'toHand', p: owner, id });
     return { ok: true, n: 1, killed: 0 };
   }
   if (op === 'remove_soul' && target === 'own_player') {
