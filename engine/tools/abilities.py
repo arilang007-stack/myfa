@@ -63,6 +63,10 @@ def segments(text):
 
 
 HERO = re.compile(r'([가-힣A-Za-z]+)\s*\(\s*히어로\s*,\s*(\d)\s*카운터\s*\)')
+# 카드 글에 필요 카운터가 없는 히어로 능력: 사용자가 알려 준 값 (data/effects/USER_CONFIRMED_RULES.md)
+HERO_NEED = {'프로즌워터': 2}
+# "프로즌워터(공격기술) : 공격시 해당 히어로가 지닌 히어로 능력 카운터 수가 1 상승" → 그 히어로 능력 이름
+HERO_SKILL = re.compile(r'([가-힣A-Za-z]+)\s*\(\s*공격기술\s*\)\s*:[^/]*?히어로\s*능력\s*카운터')
 
 
 def parse(eff_text, rows):
@@ -96,6 +100,12 @@ def parse(eff_text, rows):
             if h['pos'] < pos < nxt and re.search(r'비용|소울', seg):
                 c, inc, once, nr = _cost_text(seg)
                 if c: h.update(c=c, inc=h['inc'] or inc, once=h['once'] or once, nr=h['nr'] or nr); break
+    if not hero:                                         # 이름만 있고 "(히어로, N카운터)"가 없는 능력: "★ 이름 :" 구간이 효과
+        hs = HERO_SKILL.search(eff_text)
+        if hs:
+            n = hs.group(1)
+            at = [pos for pos, seg in segs if re.match(r'\s*' + n + r'\s*:', seg)]
+            hero = {'n': n, 'need': HERO_NEED.get(n), 'pos': at[0] if at else 10 ** 9, 'rows': []}
     hero_rows, sh_rows, rest = [], [], []
     for r in rows:
         if re.search(r'히어로|카운터', r['condition']) or (hero and not heads):

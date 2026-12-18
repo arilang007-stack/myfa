@@ -74,7 +74,7 @@ for u in U:
     tag = {}
     if any(CARDS.get(c.strip(), {}).get('t') == 'U' for c in u['card_ids'].split(';')):
         act = [r for r in rows if r['trigger'] == 'activated' and r['operation'] not in ('none', 'cosmetic')]
-        sh, hero, _ = abilities.parse(u['효과문'] + ' / ' + u['능력_규칙설명'], act) if act else ([], None, [])
+        sh, hero, _ = abilities.parse(u['효과문'] + ' / ' + u['능력_규칙설명'], act)
         for k, h in enumerate(sh):
             for r in h['rows']: tag[id(r)] = ('S', k)
         if hero:
@@ -83,7 +83,7 @@ for u in U:
     taunt = any(r['target'] == 'opponent' and r['value'].startswith('ap=+(감소한 HP)') for r in rows)
     for c in u['card_ids'].split(';'):
         c = c.strip()
-        if tag and CARDS.get(c, {}).get('t') == 'U':
+        if (sh or hero) and CARDS.get(c, {}).get('t') == 'U':
             A = ab_of(c); k0 = len(A['sh'])
             for h in sh:
                 A['sh'].append({'n': h['label'], 'kind': h['kind'], 'c': h['c'], 'inc': h['inc'], 'once': h['once'], 'nr': h['nr'], 'rows': []})
@@ -105,6 +105,8 @@ for c, rs in out.items():
     if any(r[3] == 'modify_hero_point' for r in rs) and CARDS.get(c, {}).get('t') == 'U':
         A = ab_of(c)
         A['hn'] = A['hero']['n'] if 'hero' in A else (CARDS[c].get('sk') or '').split('/')[0]
+    # 텍스트에 히어로 능력이 있는 카드는 그 이름(공격기술 이름과 같음)
+    if c in AB and 'hero' in AB[c]: AB[c]['hn'] = AB[c]['hero']['n']
 AB = {c: A for c, A in AB.items() if A['sh'] or 'hero' in A or 'hn' in A}
 for A in AB.values():
     A['sh'] = [h for h in A['sh'] if h['rows']]
