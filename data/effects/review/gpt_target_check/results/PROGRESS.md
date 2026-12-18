@@ -50,3 +50,5 @@
 - 026: 맞음 241 / 틀림 12 / 애매 3 (총 256행).
 - 026 오류: X03747#2·#3 → self, X03754#1·X03868#2·X03887#2·X03888#1 → next_ally_field_unit, X03759#2 → last_enemy_field_unit, X03761#1·#2 → ally_hand_unit_one, X03864#1 → slot_unit, X03884#1 → enemy_field_unit_highest_level, X03888#2 → next_enemy_field_unit. 애매: X03762#1, X03880#1, X03891#1.
 - 026 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 이번 요청의 처리 가능 범위는 021~026까지 완료. 021~026 합계: 맞음 1,384 / 틀림 60 / 애매 31 (총 1,475행).
+- 다음 미처리 조각은 `chunks/target_check_027.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 026번까지 결과 CSV 및 진행 통계 저장을 완료함.
