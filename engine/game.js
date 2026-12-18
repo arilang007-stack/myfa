@@ -35,7 +35,7 @@ const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
 // 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
-// 값이 없는 카드(그림 판독 불가 1장)는 제한하지 않음
+// 값이 없는 카드는 제한하지 않음
 export function canEquip(ucd, icd) {
   if (!ucd.eq || !icd.eq) return true;
   if (ucd.eq.includes('만능') || icd.eq.includes('만능')) return true;
