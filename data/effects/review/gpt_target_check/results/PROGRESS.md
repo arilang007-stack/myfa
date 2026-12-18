@@ -97,3 +97,6 @@
 - 037 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 021~037 누계: 맞음 4,425 / 틀림 365 / 애매 97 (총 4,887행).
 - 현재 처리 완료 범위: 021~037. 다음 작업 시작 위치: 038번.
+- 038: 맞음 286 / 틀림 21 / 애매 2 (총 309행).
+- 038 오류: X05556#2 → enemy_empty_slot, X05563#2 → enemy_field_unit_lowest_level, X05563#3 → enemy_field_unit_lowest_level, X05563#4 → enemy_field_unit_lowest_level, X05570#1 → last_enemy_field_unit, X05596#1 → enemy_field_unit_highest_level, X05598#1 → ally_field_unit_1, X05602#1 → all_enemies, X05608#1 → all_enemies, X05612#1 → all_enemies, X05624#2 → enemy_hand_all, X05657#1 → all_enemies, X05657#2 → all_allies, X05662#3 → ally_empty_slot, X05664#1 → all_enemies, X05665#1 → enemy_hand_all, X05666#1 → enemy_hand_all, X05668#1 → all_enemies, X05669#2 → ally_field_unit_1, X05671#2 → both_sides, X05672#1 → enemy_field_unit_highest_level. 애매: X05691#2, X05663#3.
+- 038 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
