@@ -853,5 +853,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('소각장 맨 위 빛 유닛이 필드로, 소각장에서 빠짐', [!!u && u.card.id, P.grave.some(g => g.k === 999)], ['LU', false]); }
   }
 
+  { // 3-19: 랜드트랩퍼 = 유닛에게 파괴되면 상대 LP -1 (마법 등 효과로 죽으면 발동 안 함)
+    const LT = { ...T, LT: { n: '트랩퍼', t: 'U', lv: 1, at: '대지', race: '휴먼', aff: '없음', st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 BE: { n: '큰유닛', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { LT: [['on_destroy', '자신 파괴시, 상대 LP가 0보다 클 때', 'opponent', 'modify_lp', 'LP=-1', 'instant', 'L1', '']] };
+    initCards(LT, FX);
+    eq('지원 범위: 랜드트랩퍼', supported(FX.LT[0], 'U'), true);
+    { const S = setup(); S.cards = LT; S.effects = FX; initCards(LT, FX); S.attacker = 1; S.players[1].lp = 4;
+      put(S, 1, 'BE', 0); act(S, { t: 'ready' }); put(S, 0, 'LT', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      eq('트랩퍼가 맞아 죽으면 상대(1번) LP 4 → 3', S.log.filter(e => e.e === 'lp').map(e => [e.p, e.lp]), [[1, 3]]); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

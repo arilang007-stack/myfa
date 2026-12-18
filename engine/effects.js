@@ -273,6 +273,7 @@ function condAtom(a) {
   if (/^(공격전|방어전|공격시점)$/.test(a)) return { f: () => true };
   if (a === '공격후') return { f: () => true, post: true };
   if ((m = a.match(/^(상대|대상)레벨(<|>)자신레벨$/))) return { f: c => cmp(c.foe.lv, m[2], c.me.lv), foe: true };
+  if (/^상대LP가0보다(클때|큼|큰경우)$/.test(a)) return { f: c => c.S.players[c.foe.owner].lp > 0, foe: true };   // 3-19
   if (/^(상대|대상)레벨(≤|<=)자신레벨\+2$/.test(a)) return { f: c => c.foe.lv <= c.me.lv + 2, foe: true };   // 3-19
   if (/^적핸드빈공간(이)?(있음|존재)?$/.test(a)) return { f: c => !handFull(c.S.players[c.foe.owner]), foe: true };
   if (/^대상레벨이자신이하$/.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
@@ -419,6 +420,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
       Q.field[u.slot] = null; if (u.item) { Q.grave.push(u.item); H.ev({ e: 'itemGone', p: Q.i, id: u.item.id }); }
       handAdd(Q, { id: u.card.id, k: c.S.uid++ }); H.ev({ e: 'bounce', p: Q.i, id: u.card.id });
     } };
+  if (op === 'modify_lp' && target === 'opponent' && /^LP=-\d+$/i.test(value))   // 3-19: 나를 파괴한 상대 쪽 플레이어 LP 감소
+    return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { const Q = c.S.players[u.owner]; Q.lp = Math.max(0, Q.lp + +value.split('=')[1]); H.ev({ e: 'lp', p: Q.i, lp: Q.lp }); } };
   if (op === 'deal_damage' && value === 'damage=유지비;order=HP') return { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, `damage=${upOf(c, c.me)};order=HP`, 'instant', {}) };   // 3-9
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(d0) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? { phase: 'post', run: (c, u, H) => grantSkill(c.S, H, u, n, d0) } : 'value'; }
