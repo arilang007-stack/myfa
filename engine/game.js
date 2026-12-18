@@ -312,12 +312,13 @@ function fxSummon(S, P, id, slot, o = {}) {
   runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
   return u;
 }
-// 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 아이템은 유지, 행동 여부 유지)
+// 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 행동 여부 유지). 아이템은 없어짐 → 소각장(사용자 12-18)
 function fxTransform(S, u, id) {
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
-  n.item = u.item; n.acted = u.acted;
+  if (u.item) P.grave.push(u.item);
+  n.acted = u.acted;
   P.field[u.slot] = n;
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
 }

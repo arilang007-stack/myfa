@@ -357,6 +357,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     // 교체: 적 1번 유닛을 늑대로
     { const S = run([R('', 'enemy_field_unit_1', 'transform_card', '늑대')], [], ['HU']);
       eq('교체', S.cards[S.players[1].field[0].card.id].n, '늑대'); }
+    { const S = run([R('', 'ally_field_unit_1', 'equip_card', '시험검 장착'), R('', 'ally_field_unit_1', 'transform_card', '늑대', 'instant', 'Z2')], ['HU'], []);
+      const u = S.players[0].field[1]; eq('교체하면 아이템 없어짐', [S.cards[u.card.id].n, u.item || null, S.players[0].grave.some(g => g.id === 'IT')], ['늑대', null, true]); }
     // 장착: 아군 1번 유닛에 시험검
     { const S = run([R('', 'ally_field_unit_1', 'equip_card', '시험검 장착')], ['HU'], []);
       eq('효과 장착', S.players[0].field[1].item.id, 'IT'); }
