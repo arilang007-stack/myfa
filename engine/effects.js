@@ -57,12 +57,15 @@ const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
+  if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
   if (trigger === 'passive' && target === 'self' && /^(modify_stats|modify_coin)$/.test(op)) { const sm = cond.replace(/\s+/g, '').match(/^(?:상태=)?(.+?)(?:상태)?$/); if (sm && STATUS[sm[1]]) return true; }
   if (trigger === 'passive' && t === 'U' && !row[8]) return auraSupported(row);   // 유닛의 필드 오라(3-5)
   const ability = trigger === 'activated' && /[SH]/.test(flags);   // 섀도우·히어로 능력 행(3-6): 사용자가 쓸 때 실행
+  if (t === 'U' && trigger === 'on_equip' && op === 'equip_rule' && value === '소울 비용 면제' && FREE_EQ.test(cond.replace(/\s+/g, ''))) return true;   // 3-17: game.js itemCost가 처리
+  if (t === 'U' && trigger === 'on_equip' && GROWTH.has(row[6])) return true;   // 3-17: 성장 유닛 카드에 다시 적힌 장착 아이템 효과 = 아이템 카드가 처리
   if (t && !ability && !(trigger === 'turn_start' && SECOND.test(cond)) && !RUN_BY[t].includes(trigger)) return 'trigger';
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
@@ -91,6 +94,7 @@ export function supported(row, t = null) {
   if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') || poolIds(value) ? true : 'value') : 'target';
   if (op === 'transform_card') return cardArg(value, 'U') ? true : 'value';
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
+  if (op === 'equip_rule') return target === 'self' && /^item=/.test(value) && cardArg(value, 'I') ? true : 'value';   // 3-17: 성장 유닛(3턴째 정해진 아이템 장착)
   return 'operation';
 }
 
@@ -136,6 +140,8 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
+    c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
+    c.fromHand = !!ctx.fromHand;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
@@ -180,6 +186,7 @@ function apply(S, H, u, op, value, dur, ctx) {
   }
   if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
   if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
+  if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
   if (SYM_OPS.has(op)) { symDo(H, u, op, value, dur, ctx.src); return; }   // 기호(3-11)
   if (op === 'swap_stats') {                                        // AP↔HP 교환(3-10)
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'), d = parseDuration(dur) || { until: 'turn' }; u.dmg = 0;
@@ -580,8 +587,10 @@ const handCd = (c, P) => handCards(P).map(h => c.S.cards[h.id]);
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
+let GROWTH = new Set();                                          // 3-17: 성장 유닛 효과 ID(equip_rule item=…)
 export function initCards(cards, effects = null) {
   if (GROUPS && GROUPS.src === cards && (!effects || GROUPS.fx === effects)) return;
+  GROWTH = new Set(); if (effects) for (const k in effects) for (const r of effects[k]) if (r[3] === 'equip_rule' && /^item=/.test(r[4])) GROWTH.add(r[6]);
   GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
   condCache.clear();
@@ -617,7 +626,7 @@ const COND_RULES = [
   [/^남은LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[2])],
   [/^((자신의)?유지비(>|≥|>=)1|최대유지비가하나남을때까지사용가능|유지비1이상남음|유지비가1보다많음)$/, () => Ck(c => !!c.self && upkeepOf(c.S, c.self) > 1)],
   // ---- 설명만 있는 조각(대상·시점을 다시 적은 것) ----
-  [/^(발동후|마법발동후|발동시점원문미기재|앞쪽부터순서대로|비용○|(적군|적|아군)필드유닛전체|인첸트카드발동페이즈|매턴소울코스트시|다음턴|다음턴소울생성후|핸드에서(필드로)?(직접)?소환|필드소환|프론트필드에소환된이후|발동시)$/, () => N],
+  [/^(발동후|마법발동후|발동시점원문미기재|앞쪽부터순서대로|비용○|(적군|적|아군)필드유닛전체|인첸트카드발동페이즈|매턴소울코스트시|다음턴|다음턴소울생성후|필드소환|프론트필드에소환된이후|발동시)$/, () => N],
   // ---- 앞 단계 ----
   [/^(앞단계)?조건충족$/, () => ({ step: true, check: c => c.step.ok })],
   [/^앞단계.*(실패|불충족)/, () => ({ step: true, check: c => !(c.step.ok && c.step.n > 0) })],
@@ -636,9 +645,10 @@ const COND_RULES = [
   [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
-  [/^Turn1의자리수(홀수|짝수)$/, m => Ck(c => (c.S.turn % 10) % 2 === (m[1] === '홀수' ? 1 : 0))],
-  [/^(현재)?턴(=|≥|>=)(\d+)$/, m => Ck(c => cmp(c.S.turn, m[2], +m[3]))],
-  [/^게임(\d+)턴째사용$/, m => Ck(c => c.S.turn === +m[1])],
+  [/^핸드에서(필드로)?(직접)?소환(시)?$/, () => Ck(c => !!c.fromHand)],   // 3-17: 핸드에서 낸 소환만(효과로 소환된 유닛은 아님)
+  [/^Turn1의자리수(홀수|짝수)$/, m => Ck(c => ((c.turn ?? c.S.turn) % 10) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^(현재)?턴(=|≥|>=)(\d+)$/, m => Ck(c => cmp(c.turn ?? c.S.turn, m[2], +m[3]))],
+  [/^게임(\d+)턴째사용$/, m => Ck(c => (c.turn ?? c.S.turn) === +m[1])],
   [/^(자신이)?(공격|방어)(준비)?턴(사용)?$/, m => Ck(c => roleOf(c) === (m[2] === '공격' ? 'atk' : 'def'))],
   // ---- 필드 전체 조건 (모두 ~) ----
   [/^아군(핸드[\/·]필드|필드)유닛(이|전체가)?모두(.+?)(종족|소속)(유닛)?$/, m => known(m[3], m[4]) && Ck(c => {
@@ -1122,7 +1132,10 @@ function byName(S, name, t, rk) {
 
 // 만능능력(3차 강화 등): 유닛 효과에 "만능능력 부여"가 있으면 어떤 아이템이든 장착(3-7)
 const UNIV = /^skill=만능(능력)?$/;
-export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => r[3] === 'grant_skill' && UNIV.test(r[4]) && r[0] === 'passive');
+const FREE_EQ = /^장착아이템레벨(이자신레벨미만|<자신레벨)$/;
+// 3-17: "소울 비용 면제" — 자신 레벨보다 낮은 레벨의 아이템은 소울 없이 장착(그 유닛 카드의 on_equip 행). 봉인(noAbility)이면 없음
+export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && (icd.lv || 0) < u.lv && (S.effects[u.card.id] || []).some(r => r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, '')));
+export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;
@@ -1212,7 +1225,7 @@ function condAtom9(a) {
   if ((m = a.match(/^파괴한상대가(\d+)레벨유닛$/))) return { f: c => c.foe.lv === +m[1], foe: true };
   if ((m = a.match(/^자신레벨(<=|>=|≤|≥|<|>)(\d+)$/))) return { f: c => cmp(c.me.lv, m[1], +m[2]) };
   if ((m = a.match(/^유지비가(\d+)이상$/))) return { f: c => upOf(c, c.me) >= +m[1] };
-  if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => (c.S.turn === +m[1]) !== !!m[2] };
+  if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => ((c.turn ?? c.S.turn) === +m[1]) !== !!m[2] };
   if (a === '적유닛코인이모두앞면') return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
   if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m = a.match(/^상대DP\+HP>=상대레벨\+(\d+)$/))) return { f: c => c.stat(c.foe, 'dp') + c.stat(c.foe, 'hp') >= c.foe.lv + +m[1], foe: true };

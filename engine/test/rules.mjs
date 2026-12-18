@@ -751,5 +751,46 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S, { t: 'shuffle' });
     eq('셔플하면 6칸 새로 받음', [P.hand.length, handCount(P)], [6, 6]); }
 
+
+  // ---------- 3-17: 성장 유닛(3턴째 정해진 아이템 장착) · 핸드에서 소환 조건 ----------
+  { const MG = { ...T, GU: { n: '성장유닛', t: 'U', lv: 1, at: '숲', race: '엘프', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 WS: { n: '우든스카프', t: 'I', lv: 1, cost: { a: {}, t: 1 } },
+                 HS: { n: '핸드소환', t: 'U', lv: 1, at: '숲', race: '엘프', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { GU: [['turn_start', '턴=3', 'self', 'equip_rule', 'item=우든스카프', 'instant', 'G1', ''],
+                      ['on_equip', '', 'equipped_unit', 'modify_stats', 'ap=+1', 'while_equipped', 'G1', ''],
+                      ['on_summon', '현재 턴 ≥ 3; 핸드에서 소환', 'self', 'equip_rule', 'item=우든스카프', 'instant', 'G1', '']],
+                 WS: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=+1', 'while_equipped', 'W1', '']],
+                 HS: [['on_summon', '핸드에서 필드로 소환시', 'self', 'modify_stats', 'ap=+2', 'n_turns:1', 'H1', '']] };
+    initCards(MG, FX);
+    eq('지원 범위: 성장 유닛 3행(턴 시작·장착 중복 행·소환시)', FX.GU.map(r => supported(r, 'U')), [true, true, true]);
+    eq('지원 범위: 핸드에서 필드로 소환시', supported(FX.HS[0], 'U'), true);
+    eq('지원 범위: 아이템 착용 제한 없음', supported(['passive', '', 'self', 'equip_rule', '아이템 착용 제한 없음', 'while_on_field', 'x', ''], 'U'), true);
+    const mk = turn => { const S = setup(); S.cards = MG; S.effects = FX; initCards(MG, FX); if (turn) S.turn = turn; return S; };
+    { const S = mk(); put(S, 0, 'GU', 0); const u = S.players[0].field[0];
+      eq('1턴에 소환: 아이템 없음', !!u.item, false);
+      act(S, { t: 'ready' }); act(S, { t: 'ready' });                // 1턴 끝
+      eq('2턴 시작: 아직 없음', !!S.players[0].field[0].item, false);
+      act(S, { t: 'ready' }); act(S, { t: 'ready' });                // 2턴 끝 → 곧 3턴
+      const v = S.players[0].field[0];
+      eq('3턴이 되기 직전 소울코스트에 정해진 아이템 장착', [v.item && v.item.id, S.turn], ['WS', 3]);
+      eq('장착한 아이템 효과가 적용(AP 1→2)', stat(v, 'ap'), 2); }
+    { const S = mk(3); put(S, 0, 'GU', 0);
+      eq('3턴 이후 핸드에서 소환하면 바로 장착', S.players[0].field[0].item && S.players[0].field[0].item.id, 'WS'); }
+    { const S = mk(2); put(S, 0, 'GU', 0);
+      eq('2턴 핸드 소환: 아직 아님', !!S.players[0].field[0].item, false); }
+    { const S = mk(3); const u0 = put(S, 0, 'HS', 0), u = S.players[0].field[0];
+      eq('핸드에서 소환하면 조건 충족 → 능력치 +2', stat(u, 'ap'), 3); }
+  }
+
+  { const MF = { ...T, PG: { n: '펭귄장군', t: 'U', lv: 3, at: '물', race: '펭귄', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 LI: { n: '낮은템', t: 'I', lv: 2, cost: { a: {}, t: 5 } }, HI: { n: '높은템', t: 'I', lv: 3, cost: { a: {}, t: 5 } } };
+    const FXF = { PG: [['on_equip', '장착 아이템 레벨이 자신 레벨 미만', 'equipped_unit', 'equip_rule', '소울 비용 면제', 'instant', 'F1', '']] };
+    eq('지원 범위: 소울 비용 면제', supported(FXF.PG[0], 'U'), true);
+    const S = setup(); S.cards = MF; S.effects = FXF; initCards(MF, FXF); put(S, 0, 'PG', 0); S.players[0].soul = { a: {}, t: 0 };
+    handAdd(S.players[0], card('LI')); handAdd(S.players[0], card('HI'));
+    const L = legalActions(S).filter(a => a.t === 'item');
+    eq('소울이 0이어도 낮은 레벨 아이템만 장착 가능', L.map(a => S.players[0].hand[a.h].id), ['LI']);
+    act(S, L[0]); eq('소울 안 쓰고 장착', [S.players[0].field[0].item.id, S.players[0].soul.t], ['LI', 0]); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

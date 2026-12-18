@@ -5,7 +5,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { symOf, baseSym } from './effects.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
-         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll } from './effects.js';
+         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -38,6 +38,8 @@ const C = (S, card) => S.cards[card.id];
 // 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
 // costOv = 핸드에서 레벨이 바뀐 비용(3-12)
 const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
+// 아이템 장착 비용: 자신 레벨보다 낮은 아이템이 공짜인 유닛(소울 비용 면제, 3-17)이면 0
+const itemCost = (S, u, cd) => (freeEquip(S, u, cd) ? { a: {}, t: 0 } : cd.cost);
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
 const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
@@ -206,8 +208,8 @@ export function legalActions(S) {
     // 마법: 지금 턴(공격/방어)과 맞는 것만 놓을 수 있음(12-18 사용자)
     if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
     // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
-    if (cd.t === 'I' && canPay(P, cd.cost)) P.field.forEach((u, slot) => {
-      if (u && u.kind === 'U' && !u.item && (equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
+    if (cd.t === 'I') P.field.forEach((u, slot) => {
+      if (u && u.kind === 'U' && !u.item && canPay(P, itemCost(S, u, cd)) && (equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
     });
     // 인첸트: 칸·편은 카드에 정해져 있음(편 적=상대 필드). 칸이 비어 있어도 깔 수 있음
     if (cd.t === 'E' && canPay(P, cd.cost)) out.push({ t: 'enchant', h });
@@ -252,7 +254,7 @@ export function act(S, a) {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
-      runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id }); break;   // 소환시 효과(3-3 2차)
+      runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -260,8 +262,8 @@ export function act(S, a) {
       ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
-      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
-      const u = P.field[a.slot]; u.item = c;
+      const c = handTake(P, a.h); const u = P.field[a.slot]; pay(P, itemCost(S, u, cd)); P.placed = true;
+      u.item = c;
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
       runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); synergy(S, hooks(S)); break;
     }
