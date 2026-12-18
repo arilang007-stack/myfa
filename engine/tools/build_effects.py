@@ -32,6 +32,7 @@ SOUL = re.compile(r'(무|암흑|불|물|숲|금속|대지|빛)?\s*유?소울\s*=
 def same_prod(v, cd):
     p = cd.get('prod') or {'a': {}, 't': 0}
     a = collections.Counter()
+    v = re.sub(r'type=([^;]+);count=(\d+)', r'\1\2', v)          # "type=무소울;count=1" 표기도(독도)
     for k, n in SOUL.findall(v): a[k or cd['at']] += int(n)
     want = collections.Counter(p['a']); want['무'] += p['t']
     return +a == +want
