@@ -87,7 +87,7 @@ export function supported(row, t = null) {
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
-  if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') ? true : 'value') : 'target';
+  if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') || poolIds(value) ? true : 'value') : 'target';
   if (op === 'transform_card') return cardArg(value, 'U') ? true : 'value';
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
   return 'operation';
@@ -417,6 +417,14 @@ function buildRule(row) {
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
+  if (op === 'create_card' && poolIds(value) && (target === 'own_player' || target === 'next_ally_field_unit')) {   // 3-16: 후보 목록에서 무작위 생성(자신 파괴시 등)
+    const make = (c, me, H) => {
+      if (target === 'next_ally_field_unit') return createCard(c.S, H, me.owner, target, value, { self: me });
+      const P = c.S.players[me.owner], ids = poolIds(value); if (P.hand.length >= c.S.opt.hand) return 0;
+      const id = ids[Math.floor(c.S.rng.next() * ids.length)]; P.hand.push({ id, k: c.S.uid++, made: true, by: c.eid }); H.ev({ e: 'toHand', p: me.owner, id }); return 1;
+    };
+    return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
+  }
   if (HANDT.test(target)) {                                         // 핸드 대상(3-12)
     if (!handParse(op, value, d)) return 'value';
     const gate = STRIKER.has(trigger) && /^enemy_/.test(target) && !atoms.some(a => a.noGate);
@@ -459,8 +467,11 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (phase && R.phase !== phase) continue;
     if (R.gate && c.ap0(me) < 1) continue;
     if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
+    c.eid = row[6];
+    c.eid = row[6];
     if (!R.atoms.every(a => a.f(c))) continue;
     c.eid = row[6]; c.src = (S.effects[me.card.id] || []).includes(row) ? me.card.id : me.item && me.item.id;
+    if (R.make) { const n = R.make(c, me, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n }); continue; }
     if (R.hand) { const L = handTargets(S, me.owner, R.target, row[3], h => R.tfs.every(a => a.tf(c, h))); for (const h of L) R.run(c, h, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: L.length }); continue; }
     let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
     if (R.tfs.length) T = T.filter(u => R.tfs.every(a => a.tf(c, u)));   // "자신과 같은 소속"·"자신 제외" 같은 대상 고르기 (3-9)
@@ -899,9 +910,17 @@ function cardArg(value, t) {
   return name ? NAMEID.m[t + '|' + name] || null : null;
 }
 const CREATE_T = new Set(['next_ally_field_unit', 'ally_empty_slot', 'last_ally_field_unit']);
+// 3-16: 후보 목록에서 무작위로 1장 생성. "pool=이름, 이름;(to=아군 핸드 1번;)(selection=random;)grade=스페셜;count=1(;status=행동불능)"
+const POOLV = /^pool=([^;]+);(?:to=아군 핸드 1번;)?(?:selection=random;)?grade=스페셜;count=1(?:;status=행동불능)?$/;
+function poolIds(value) {
+  const m = value.match(POOLV); if (!m) return null;
+  const ALIAS = { 그랜스마스터: '그랜드마스터' };                 // 원문 오타(Claude 판단: U02791 목록의 그랜스마스터 = 그랜드마스터)
+  const ids = m[1].split(',').map(x => nameId(ALIAS[x.trim()] || x.trim()));
+  return ids.length && ids.every(Boolean) ? ids : null;
+}
 // 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
 function createCard(S, H, owner, target, value, ctx) {
-  const id = cardArg(value, 'U'), P = S.players[owner], F = P.field;
+  const pool = poolIds(value), id = pool ? pool[Math.floor(S.rng.next() * pool.length)] : cardArg(value, 'U'), P = S.players[owner], F = P.field;
   let slot = -1;
   if (target === 'ally_empty_slot') slot = F.findIndex(x => !x);
   else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
@@ -1200,6 +1219,8 @@ function condAtom9(a) {
   if (/^(상대|적|적군)(유닛)?(이|가)?상태보유$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
   if ((m = a.match(/^AP(?:≤|<=)(\d+)$/)) || (m = a.match(/^AP(\d+)이하(?:공격)?$/))) return { f: c => c.ap0(c.me) <= +m[1], noGate: true };
   if (a === '상대를공격시') return { f: () => true };
+  if (/^아군핸드1번(이|가)빈공간$/.test(a)) return { f: c => !c.S.players[c.me.owner].hand.some(h => h.by !== c.eid) };                         // 3-16 (같은 효과가 방금 만든 카드는 안 셈: 앞 단계에서 분기)
+  if (/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/.test(a)) return { f: c => c.S.players[c.me.owner].hand.some(h => h.by !== c.eid) };
   // 3-14 (사용자 확정 12-19): 공격턴/방어턴 = 그 유닛 주인의 턴 종류(내가 공격 차례인가), 이 전투의 역할이 아님
   if (a === '준비턴' || a === '준비턴잔여무소울') return { f: c => c.S.attacker === c.me.owner };   // 3-15 Claude 판단: 준비턴 = 내가 공격 차례인 턴(공격턴과 같게)
   if (a === '공격턴') return { f: c => c.S.attacker === c.me.owner };
@@ -1290,7 +1311,7 @@ function magicSupported(row) {
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target)) return TERR.test(value) ? true : 'value';
-  if (op === 'create_card' && target === 'own_player') { const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
+  if (op === 'create_card' && target === 'own_player') { if (poolIds(value)) return true; const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
   if (op === 'modify_lp' && target === 'enemy_player') return /^lp=[+\-]\d+$/.test(value) ? true : 'value';
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
@@ -1317,7 +1338,7 @@ function magicRun(S, H, owner, row, c, ctx) {
     return { ok: true, n: k, killed: k };
   }
   if (op === 'create_card' && target === 'own_player') {           // 핸드에 새로 만듦(핸드가 꽉 차면 안 생김)
-    const id = nameId(value.match(HAND_MAKE)[1]);
+    const pl = poolIds(value), id = pl ? pl[Math.floor(S.rng.next() * pl.length)] : nameId(value.match(HAND_MAKE)[1]);
     if (!id || me.hand.length >= S.opt.hand) return { ok: true, n: 0, killed: 0 };
     me.hand.push({ id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: owner, id });
     return { ok: true, n: 1, killed: 0 };
@@ -1354,6 +1375,8 @@ COND_RULES.unshift(
   [/^장비·마법·만능능력$/, () => N],
   [/^아군백필드지형수(≥|>=)(\d+)$/, m => Ck(c => c.me.back.length >= +m[2])],
   [new RegExp('^아군백필드생성유소울전체가' + SOUL_AT + '소울$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[1]); })],
+  // 3-16: 핸드 1번 칸이 비어 있음(핸드는 앞으로 당겨지므로 = 핸드가 비었음; 사용자: 비어 있지 않으면 필드로 생성)
+  [/^아군핸드1번(이|가)빈공간$/, () => Ck(c => !c.me.hand[0])], [/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/, () => Ck(c => !!c.me.hand[0])],
   // 3-13: "생성 (유)소울이 모두 X속성/소울" 표기 변형(Claude 판단: 위와 같은 뜻)
   [new RegExp('^아군백필드생성(유)?소울(이|전체가)모두' + SOUL_AT + '(속성|소울)?$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[3]); })],
   // 파괴한 적 마법 레벨 ≥N: 앞 단계에서 실제로 파괴했을 때만(3-13)

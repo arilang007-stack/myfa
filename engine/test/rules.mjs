@@ -709,5 +709,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('남은 무소울 3 → 공격 때 AP +3 (효과 실행)', S.log.some(e => e.e === 'skill' && e.id === 'HP'), true);
   }
 
+  // ---------- 3-16: 자신 파괴시 핸드 1번 칸에 따라 생성 장소가 갈림 ----------
+  { const MT = { ...T, NW: { n: '네웨토', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 PA: { n: '후보A', t: 'U', lv: 1, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 PM: { n: '후보마법', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, KL: { n: '킬러', t: 'U', lv: 1, st: '5 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { NW: [['on_destroy', '아군 핸드 1번이 빈 공간', 'own_player', 'create_card', 'pool=후보마법;to=아군 핸드 1번;selection=random;grade=스페셜;count=1', 'instant', 'N1', ''],
+                      ['on_destroy', '아군 핸드 1번이 비어 있지 않음', 'next_ally_field_unit', 'create_card', 'pool=후보A;grade=스페셜;count=1;status=행동불능', 'instant', 'N1', '']] };
+    { initCards(MT, FX); for (const r of FX.NW) eq('지원 범위: 네웨토 행', supported(r, 'U'), true); }
+    const run = hand => { const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX); S.attacker = 1;
+      put(S, 1, 'KL', 0); act(S, { t: 'ready' }); put(S, 0, 'NW', 0); for (const h of hand) S.players[0].hand.push(card(h)); act(S, { t: 'ready' }); return S; };
+    { const S = run([]); S.players[0].hand = S.players[0].hand.filter(h => h.id === 'PM' || false);
+      eq('핸드 비었을 때: 핸드에 후보마법 1장 생김(필드엔 소환 없음)', [S.log.some(e => e.e === 'toHand' && e.id === 'PM'), S.players[0].field.some(x => x && x.card && x.card.id === 'PA')], [true, false]); }
+    { const S = run(['K']);
+      eq('핸드에 카드가 있으면: 후보A가 필드에 소환(행동불능), 핸드엔 안 생김', [S.log.some(e => e.e === 'toHand' && e.id === 'PM'), S.players[0].field.some(x => x && x.card && x.card.id === 'PA')], [false, true]); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
