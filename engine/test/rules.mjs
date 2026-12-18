@@ -622,5 +622,30 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('봉인된 유닛은 턴 시작 효과 없음', stat(F[1], 'ap'), 1);
     eq('2차 강화(존재) 행은 턴 시작에서 따로 안 돎', supported(FXt.SB[0], 'U'), true); }
 
+  // ---------- 3-10: 마법 공통 장치 ----------
+  { const MT = { ...T, MK: { n: '카운터', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, BH: { n: '구멍', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+                 JB: { n: '자폭', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, TH: { n: '던지기', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
+    const r = (tg, op, val, cond = '', eid = 'K') => ['activated', cond, tg, op, val, 'instant', eid, ''];
+    const FX = { MK: [r('slot_card', 'destroy', 'target=적군 필드 마법1'), r('own_player', 'create_card', 'card=카운터;to=아군 핸드', '적 필드 마법 파괴 실패')],
+                 BH: [r('all_allies', 'destroy', 'count=all'), r('all_enemies', 'destroy', 'count=all'), r('ally_backfield_terrain', 'destroy', 'count=4;order=front_to_back')],
+                 JB: [r('all_allies', 'destroy', 'count=all'), r('all_enemies', 'destroy', 'count=아군 파괴 유닛 수', '아군 파괴 유닛 수만큼')],
+                 TH: [r('all_enemies', 'deal_damage', 'hp=아군 유닛 수×2')] };
+    const go = (mine, theirs, back0 = null) => { const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
+      mine.forEach((id, i) => id && put(S, 0, id, i)); if (back0) S.players[0].back = back0.map(card);
+      act(S, { t: 'ready' }); theirs.forEach((id, i) => id && put(S, 1, id, i)); act(S, { t: 'ready' }); return S; };
+    { const S = go(['MK'], ['D2']);
+      eq('마법 카운터: 상대 방어 마법 파괴, 그 마법은 발동 안 함', [S.log.filter(e => e.e === 'magic').map(e => e.p), S.players[1].grave.some(c => c.id === 'D2')], [[0], true]); }
+    { const S = go(['MK'], []);
+      eq('파괴 실패 → 핸드에 재생성', S.log.some(e => e.e === 'toHand' && e.id === 'MK'), true); }
+    { const S = go(['BH', 'V', 'V'], ['V', 'V'], ['L', 'L', 'L', 'L', 'L']);
+      eq('블랙홀: 양쪽 유닛 전부 + 아군 지형 4개', [S.log.filter(e => e.e === 'destroy').length, S.log.filter(e => e.e === 'terrainGone' && e.p === 0).length], [4, 4]); }
+    { const S = go(['JB', 'V', 'V'], ['V', 'V', 'V']);
+      eq('자폭공격: 아군 2 파괴 → 적 앞에서부터 2', [S.log.filter(e => e.e === 'destroy' && e.p === 1).map(e => e.slot)], [[0, 1]]); }
+    { const S = go(['TH', 'U', 'U'], ['V']);
+      eq('수식 데미지: 아군 2명×2 = HP 4 데미지', S.log.find(e => e.e === 'effect' && e.id === 'TH').n, 1);
+      eq('지원 범위: 수식 값', supported(r('all_enemies', 'deal_damage', 'hp=아군 유닛 수×2'), 'M'), true); }
+    eq('지원 범위: 감소한 AP+DP 합', supported(['activated', '', 'enemy_field_unit_1', 'modify_stats', 'hp=+(감소한 AP+DP 합)', 'n_turns:1', 'x', ''], 'M'), true);
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
