@@ -3,6 +3,7 @@ import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
 import { synergy, initCards, parseCond, supported, heroPoint } from '../effects.js';
+import { handAdd, handCount, handCards } from '../hand.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
@@ -37,10 +38,10 @@ const card = id => ({ id, k: k++ });
 function setup(h0 = [], h1 = []) {
   const S = newGame({ cards: T, decks: [Array(40).fill('L'), Array(40).fill('L')], seed: 7 });
   S.attacker = 0; S.phase = 'atk';
-  S.players.forEach((P, i) => { P.hand = (i ? h1 : h0).map(card); P.soul = { a: {}, t: 9 }; P.life = 50; P.back = [card('L'), card('L')]; });
+  S.players.forEach((P, i) => { P.hand = Array(6).fill(null); (i ? h1 : h0).forEach((id, j) => { P.hand[j] = card(id); }); P.soul = { a: {}, t: 9 }; P.life = 50; P.back = [card('L'), card('L')]; });
   return S;
 }
-const put = (S, p, id, slot) => { const P = S.players[p]; P.hand.push(card(id)); act(S, { t: S.cards[id].t === 'U' ? 'summon' : 'magic', h: P.hand.length - 1, slot }); };
+const put = (S, p, id, slot) => { const P = S.players[p], h = handAdd(P, card(id)); act(S, { t: S.cards[id].t === 'U' ? 'summon' : 'magic', h, slot }); };
 const fired = S => S.log.filter(e => e.e === 'magic').map(e => `${e.p}:${T[e.id].n}`);
 // 마법은 지금 턴과 맞는 것만 놓음
 { const S = setup(['D2', 'A2']); const L = legalActions(S).filter(a => a.t === 'magic');
@@ -65,7 +66,7 @@ for (const [a, want] of [['A3', ['1:방2', '0:공3']], ['A2', ['0:공2', '1:방2
   eq('유닛 파괴 시 아이템도 소각장', S.players[0].grave.map(c => T[c.id].n), ['약골', '칼']); }
 // 인첸트: 편·칸 고정, 맨 위만 발동, 턴 시작 유지비, 유지턴
 { const S = setup(['E1', 'E2', 'E3']);
-  act(S, { t: 'enchant', h: 0 }); act(S, { t: 'enchant', h: 0 }); act(S, { t: 'enchant', h: 0 });
+  act(S, { t: 'enchant', h: 0 }); act(S, { t: 'enchant', h: 1 }); act(S, { t: 'enchant', h: 2 });   // 칸 고정: 낸 칸만 빔
   eq('편 적 칸1 → 상대 1번 칸', [S.players[1].ench[0].length, S.players[0].ench[1].length], [1, 2]);
   act(S, { t: 'ready' }); act(S, { t: 'ready' });                    // 1턴 배틀: 내 공격턴
   const t1 = S.log.filter(e => e.e === 'enchant').map(e => T[e.id].n);
@@ -133,7 +134,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     S.effects = { [ia]: a.fx || [], [id]: d.fx || [], [ii]: item || [] };
     S.opt.coinRate = rate; if (turn) S.turn = turn;
     put(S, 0, ia, 0);
-    if (item) { S.players[0].hand.push(card(ii)); act(S, { t: 'item', h: S.players[0].hand.length - 1, slot: 0 }); }
+    if (item) { const h = handAdd(S.players[0], card(ii)); act(S, { t: 'item', h, slot: 0 }); }
     const A = S.players[0].field[0];
     act(S, { t: 'ready' }); put(S, 1, id, 0); const D = S.players[1].field[0];
     S.players.forEach(P => { P.back = []; });                         // 배틀 뒤 턴이 넘어가도 시험이 끝까지 가게
@@ -497,7 +498,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       put(S, 0, 'EN', 0); act(S, { t: 'hero', k: 0 });
       eq('마력흡수: 필드 에벨뷔트 N → C', S.cards[P.field[0].card.id].rk, 'C');
       P.field[0] = null; P.grave = [card('EC')]; P.hand = []; P.hero[0].c = 2; act(S, { t: 'hero', k: 0 });
-      eq('필드에 없으면 소각장 1 삭제 후 핸드에 N', [P.grave.length, P.hand.map(c => S.cards[c.id].rk)], [0, ['N']]); }
+      eq('필드에 없으면 소각장 1 삭제 후 핸드에 N', [P.grave.length, P.hand.filter(Boolean).map(c => S.cards[c.id].rk)], [0, ['N']]); }
     // 히어로: 공격하면 카운터 +1, 2가 차면 버튼 → 물 유소울 2 + 무소울 2, 카운터 0
     { const S = mk(); put(S, 0, 'HR', 0); act(S, { t: 'ready' }); put(S, 1, 'K', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
       const P = S.players[0];
@@ -521,7 +522,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('두 기술 카드에서 아는 기술 행을 빼면 다른 기술', [supported(FX8.MG[0], 'M'), supported(['activated', '', 'all_allies', 'grant_skill', 'skill=감마', 'n_turns:1', 'Q', ''], 'M')].map(String), ['value', 'value']);
     initCards(MC8, FX8);
     eq('베타 = 알파/베타 카드 행 - 알파 행', [supported(FX8.MG[0], 'M'), supported(['activated', '', 'all_allies', 'grant_skill', 'skill=감마', 'n_turns:1', 'Q', ''], 'M')], [true, 'value']);
-    const S = setup(); S.cards = MC8; S.effects = FX8; put(S, 0, 'UV', 0); S.players[0].hand.push(card('SW'));
+    const S = setup(); S.cards = MC8; S.effects = FX8; put(S, 0, 'UV', 0); handAdd(S.players[0], card('SW'));
     eq('만능능력 유닛은 계열이 달라도 장착', legalActions(S).some(a => a.t === 'item'), true);
   }
   // 분노한로드(12-18 사용자): 기본은 일반공격, 섀도우 쓰면 그 턴만 봉인. 봉인 공격 = 상대 기술은 그 턴만 일반공격, 능력은 영구 제거
@@ -548,7 +549,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const F = S.players[0].field, before = stat(F[1], 'ap');
     F[0].noAbility = true; synergy(S, null);
     eq('봉인: 오라 끝', [before, stat(F[1], 'ap')], [4, 3]);
-    S.players[0].hand.push(card('I')); S.cards.I = { ...S.cards.I, eq: ['장비'] };
+    handAdd(S.players[0], card('I')); S.cards.I = { ...S.cards.I, eq: ['장비'] };
     eq('봉인: 만능능력 끝(야수 아닌 아이템 못 낌)', legalActions(S).some(a => a.t === 'item' && a.slot === 0), false); }
   { const S = setup(); S.cards = MC; initCards(MC, {}); S.effects = {}; const P = S.players[0];
     const R2 = ['on_attack', 'AP1 이상', 'own_player', 'generate_soul', 'type=무소울;count=-1;when=next_turn', 'instant', 'Z', ''];
@@ -582,7 +583,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S, { t: 'summon', h: 0, slot: 0 }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
     const ev = S.log.map(e => e.e === 'phase' ? e.phase : e.e).filter(x => ['soulCost', 'upkeep', 'draw', 'turn'].includes(x));
     eq('소울코스트: 유지비 → 핸드 채우기(양쪽) → 다음 턴', ev.slice(-6), ['soulCost', 'upkeep', 'draw', 'upkeep', 'draw', 'turn']);
-    eq('핸드 6장', S.players[0].hand.length, 6); }
+    eq('핸드 6장', handCount(S.players[0]), 6); }
   // 셔플(12-18 사용자): 내 준비 차례에 1번, 라이프 -1, 카드를 낸 뒤에는 불가, 기본 무제한 턴(옵션으로 제한)
   { const S = setup(['U', 'U']); S.turn = 10; const P = S.players[0];
     P.deck = Array.from({ length: 10 }, () => card('L'));
@@ -598,7 +599,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const deck = [...Array(45).fill('U'), ...Array(4).fill('SP'), 'L'];
     let ok = true;
     for (let seed = 1; seed <= 30; seed++) { const S = newGame({ cards: TT, decks: [deck, deck], seed });
-      for (const P of S.players) if (!P.hand.some(c => c.id === 'L') || P.life !== 50) ok = false; }
+      for (const P of S.players) if (!P.hand.filter(Boolean).some(c => c.id === 'L') || P.life !== 50) ok = false; }
     eq('처음 손패에 LP 1 지형(특수지형만으로는 다시 받음), 라이프 그대로', ok, true); }
   // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
   { const MCt = { ...MC,
@@ -670,9 +671,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const FX = { HA: [['on_attack', '자신과 종족이 같은 아군 유닛', 'ally_hand_all', 'modify_stats', 'ap=+1;hp=+1', 'hand_then_1turn', 'H1', '']],
                  ML: [['activated', '', 'ally_hand_all', 'modify_level', 'level=-1;filter=무소울부터, 최소 1레벨', 'instant', 'H2', '']] };
     const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
-    put(S, 0, 'ML', 0); put(S, 0, 'HA', 1); S.players[0].hand.push(card('H3'), card('H9'));
+    put(S, 0, 'ML', 0); put(S, 0, 'HA', 1); handAdd(S.players[0], card('H3')); handAdd(S.players[0], card('H9'));
     act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
-    const [h3, h9] = S.players[0].hand.filter(h => h.id === 'H3' || h.id === 'H9');
+    const [h3, h9] = S.players[0].hand.filter(Boolean).filter(h => h.id === 'H3' || h.id === 'H9');
     eq('핸드: 같은 종족만 공체 +1(핸드에 남음)', [(h3.hm || []).length, (h9.hm || []).length], [2, 0]);
     eq('핸드 레벨 -1: 무소울부터, 3레벨 → 2레벨(불1+무1)', [h3.lvOv, h3.costOv], [2, { a: { 불: 1 }, t: 2 }]);
     eq('핸드 레벨 -1: 1레벨은 그대로(최소 1)', h9.lvOv, 1);
@@ -689,11 +690,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
     for (const r of FX.KM) eq('지원 범위: 사신의협상 행 ' + r[6], supported(r, 'M'), true);
     eq('지원 범위: 생성 유소울이 모두 불속성', supported(['activated', '아군 백필드 생성 유소울이 모두 불속성', 'enemy_field_unit_1', 'destroy', 'card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2', 'instant', 'x', ''], 'M'), true);
-    S.players[0].hand.push(card('IT'), card('K')); S.players[1].soul.t = 9; S.players[0].soul.t = 4;
+    handAdd(S.players[0], card('IT')); handAdd(S.players[0], card('K')); S.players[1].soul.t = 9; S.players[0].soul.t = 4;
     put(S, 0, 'KM', 0); act(S, { t: 'ready' }); put(S, 1, 'EM', 0); S.players[0].soul.t = 2; act(S, { t: 'ready' });
     eq('남은 무소울 2×2=4 ≥ 마법 레벨 4: 파괴됨', S.players[1].field.some(x => x && x.kind === 'M'), false);
-    eq('아이템이 있으면 1장만 옵시디언으로 교체', S.players[0].hand.filter(h => h.id === 'IX').length, 1);
-    eq('다른 카드는 그대로', S.players[0].hand.some(h => h.id === 'K'), true);
+    eq('아이템이 있으면 1장만 옵시디언으로 교체', S.players[0].hand.filter(Boolean).filter(h => h.id === 'IX').length, 1);
+    eq('다른 카드는 그대로', S.players[0].hand.filter(Boolean).some(h => h.id === 'K'), true);
   }
 
   // ---------- 3-14: 공격턴/방어턴 조건(사용자 확정: 주인의 턴 종류) ----------
@@ -717,14 +718,38 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
                       ['on_destroy', '아군 핸드 1번이 비어 있지 않음', 'next_ally_field_unit', 'create_card', 'pool=후보A;grade=스페셜;count=1;status=행동불능', 'instant', 'N1', '']] };
     { initCards(MT, FX); for (const r of FX.NW) eq('지원 범위: 네웨토 행', supported(r, 'U'), true); }
     const run = hand => { const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX); S.attacker = 1;
-      put(S, 1, 'KL', 0); act(S, { t: 'ready' }); put(S, 0, 'NW', 0); for (const h of hand) S.players[0].hand.push(card(h)); act(S, { t: 'ready' }); return S; };
-    { const S = run([]); S.players[0].hand = S.players[0].hand.filter(h => h.id === 'PM' || false);
-      eq('마스터콜링 카드는 무소울만: 속성 요구 없이 총량 2 그대로', S.players[0].hand.find(h => h.id === 'PM').costOv, { a: {}, t: 2 });
+      put(S, 1, 'KL', 0); act(S, { t: 'ready' }); put(S, 0, 'NW', 0); for (const h of hand) handAdd(S.players[0], card(h)); act(S, { t: 'ready' }); return S; };
+    { const S = run([]); S.players[0].hand = S.players[0].hand.filter(Boolean).filter(h => h.id === 'PM' || false);
+      eq('마스터콜링 카드는 무소울만: 속성 요구 없이 총량 2 그대로', S.players[0].hand.filter(Boolean).find(h => h.id === 'PM').costOv, { a: {}, t: 2 });
       eq('핸드 비었을 때: 핸드에 후보마법 1장 생김(필드엔 소환 없음)', [S.log.some(e => e.e === 'toHand' && e.id === 'PM'), S.players[0].field.some(x => x && x.card && x.card.id === 'PA')], [true, false]); }
     { const S = run(['K']);
       eq('필드에 소환된 마스터콜링 유닛은 무소울 구성', S.players[0].field.find(x => x && x.card.id === 'PA').ncs, true);
       eq('핸드에 카드가 있으면: 후보A가 필드에 소환(행동불능), 핸드엔 안 생김', [S.log.some(e => e.e === 'toHand' && e.id === 'PM'), S.players[0].field.some(x => x && x.card && x.card.id === 'PA')], [false, true]); }
+    { const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX); S.attacker = 1;          // 1번 칸을 일부러 비우고 3번 칸에 카드
+      put(S, 1, 'KL', 0); act(S, { t: 'ready' }); put(S, 0, 'NW', 0); S.players[0].hand[2] = card('K'); act(S, { t: 'ready' });
+      eq('1번 칸만 비어 있으면(3번 칸에 카드): 핸드 1번 칸에 생성', [S.players[0].hand[0] && S.players[0].hand[0].id, S.players[0].hand[2].id, S.players[0].field.some(x => x && x.card && x.card.id === 'PA')], ['PM', 'K', false]); }
   }
+
+  // ---------- 핸드 칸 고정(12-19 사용자 확정) ----------
+  { const S = setup(['U', 'K', 'V', 'U']); const P = S.players[0], ks = P.hand.map(c => c && c.k);
+    act(S, { t: 'summon', h: 2, slot: 0 });
+    eq('3번 칸 카드를 내면 3번 칸만 빔, 나머지 제자리', P.hand.map(c => c && c.k), [ks[0], ks[1], null, ks[3], null, null]);
+    eq('빈칸은 행동 목록에 안 나옴', legalActions(S).some(a => a.h === 2 && a.t !== 'swap'), false); }
+  { const S = setup(['U', 'K', 'V']); const P = S.players[0];
+    act(S, { t: 'summon', h: 0, slot: 0 }); const top = P.deck.slice(0, 4).map(c => c.k);
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('핸드 채우기: 빈칸 중 앞 칸부터, 있던 카드는 제자리', P.hand.map(c => c && (c.id === 'L' ? c.k : c.id)), [top[0], 'K', 'V', top[1], top[2], top[3]]); }
+  { const S = setup(['U', 'K', 'V', 'U', 'K', 'V']); const P = S.players[0];
+    act(S, { t: 'swap', h: 0, to: 2 });
+    eq('순서 바꾸기: 두 칸 맞바꿈', P.hand.map(c => c.id), ['V', 'K', 'U', 'U', 'K', 'V']);
+    eq('순서만 바꾼 건 셔플을 막지 않음', legalActions(S).some(a => a.t === 'shuffle'), true);
+    act(S, { t: 'burn', h: 5 });
+    eq('카드를 버리면(6장이 그대로가 아님) 셔플 불가', legalActions(S).some(a => a.t === 'shuffle'), false);
+    act(S, { t: 'swap', h: 1, to: 5 });
+    eq('빈칸으로 옮기기', [P.hand[1], P.hand[5].id], [null, 'K']); }
+  { const S = setup(['U', 'K']); const P = S.players[0]; P.deck = Array.from({ length: 10 }, () => card('L'));
+    act(S, { t: 'shuffle' });
+    eq('셔플하면 6칸 새로 받음', [P.hand.length, handCount(P)], [6, 6]); }
 
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

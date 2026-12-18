@@ -2,6 +2,7 @@
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
 import { coinCount } from './parse.js';
+import { handCards, handCount, handFull, handAdd, handRemove } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
 
@@ -420,8 +421,8 @@ function buildRule(row) {
   if (op === 'create_card' && poolIds(value) && (target === 'own_player' || target === 'next_ally_field_unit')) {   // 3-16: 후보 목록에서 무작위 생성(자신 파괴시 등)
     const make = (c, me, H) => {
       if (target === 'next_ally_field_unit') return createCard(c.S, H, me.owner, target, value, { self: me });
-      const P = c.S.players[me.owner], ids = poolIds(value); if (P.hand.length >= c.S.opt.hand) return 0;
-      const id = ids[Math.floor(c.S.rng.next() * ids.length)]; P.hand.push({ id, k: c.S.uid++, made: true, by: c.eid, costOv: ncsCost(c.S, id) }); H.ev({ e: 'toHand', p: me.owner, id }); return 1;
+      const P = c.S.players[me.owner], ids = poolIds(value); if (handFull(P)) return 0;
+      const id = ids[Math.floor(c.S.rng.next() * ids.length)]; handAdd(P, { id, k: c.S.uid++, made: true, by: c.eid, costOv: ncsCost(c.S, id) }); H.ev({ e: 'toHand', p: me.owner, id }); return 1;
     };
     return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
   }
@@ -575,7 +576,7 @@ const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
 const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
 const cdOf = (c, x) => c.S.cards[x.card ? x.card.id : x.id];
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
-const handCd = (c, P) => P.hand.map(h => c.S.cards[h.id]);
+const handCd = (c, P) => handCards(P).map(h => c.S.cards[h.id]);
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
@@ -608,7 +609,7 @@ const COND_RULES = [
   [/^(다음턴소울생성후|이지형이아군백필드에있음|자신이필드에존재|프론트필드에위치|매턴|매턴시작시?|소울코스트시|(소환)?다음턴부터)$/, () => N],
   [/^(아군)?덱일의자리(홀수|짝수)$/, m => Ck(c => (c.me.deck.length % 10) % 2 === (m[2] === '홀수' ? 1 : 0))],
   [/^(아군)?(필드|백필드)?에카마엘지형수가?(홀수|짝수)$/, m => Ck(c => c.me.back.filter(L => c.S.cards[L.id].race === '에카마엘').length % 2 === (m[3] === '홀수' ? 1 : 0))],
-  [/^(자신과)?같은속성(의)?(핸드)?유닛(또는아이템)?이?(핸드에)?존재$/, m => Ck(c => !!c.self && c.me.hand.some(h => { const d = c.S.cards[h.id]; return (d.t === 'U' || (m[4] && d.t === 'I')) && d.at === cdOf(c, c.self).at; }))],
+  [/^(자신과)?같은속성(의)?(핸드)?유닛(또는아이템)?이?(핸드에)?존재$/, m => Ck(c => !!c.self && handCards(c.me).some(h => { const d = c.S.cards[h.id]; return (d.t === 'U' || (m[4] && d.t === 'I')) && d.at === cdOf(c, c.self).at; }))],
   [/^아군LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[2])],
   [/^아군백필드지형(\d+)이상$/, m => Ck(c => c.me.back.length >= +m[1])],
   [new RegExp('^아군' + AT + '속성유닛\\d$'), m => F((c, u) => cdOf(c, u).at === m[1])],
@@ -668,8 +669,8 @@ const COND_RULES = [
   [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(Object.keys(prodOf(c, c.me)).length, m[2], +m[3]))],
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
-  [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => c.me.hand.length % 2 === (m[1] === '홀수' ? 1 : 0))],
-  [/^아군핸드빈공간존재$/, () => Ck(c => c.me.hand.length < c.S.opt.hand)],
+  [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^아군핸드빈공간존재$/, () => Ck(c => !handFull(c.me))],
   [/^(아군|적)핸드(아이템|유닛|마법)(카드)?(1)?(존재|없음|이있음|이없음|가있음|가없음)$/, m => Ck(c => {
     const T = { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[2]], has = handCd(c, sideOf(c, m[1])).some(d => d.t === T);
     return /없음/.test(m[5]) ? !has : has;
@@ -1100,7 +1101,7 @@ for (const [n, a, b] of [['다크아레아', '스컬시티', '해골도시'], ['
 // 포레스켄드풀(1카운터, 12-18 사용자): 적 핸드 마법 카드 전체 무소울 1 증가(그 카드가 핸드에 있는 동안 계속)
 HERO_FX.포레스켄드풀 = { need: 1, run: (S, H, o) => {
   const Q = S.players[1 - o]; let n = 0;
-  for (const c of Q.hand) if (S.cards[c.id].t === 'M') { c.costAdd = (c.costAdd || 0) + 1; n++; }
+  for (const c of handCards(Q)) if (S.cards[c.id].t === 'M') { c.costAdd = (c.costAdd || 0) + 1; n++; }
   H.ev({ e: 'costUp', p: Q.i, n });
 } };
 // 랭크 교체(2카운터, 12-18 사용자): 아군 필드 그 유닛 1을 한 랭크 위로(N→C→B→A). 필드에 없으면 소각장의 그 유닛 1을 삭제하고 핸드 빈공간에 N
@@ -1111,8 +1112,8 @@ for (const [n, who] of [['마력흡수', '에벨뷔트'], ['지옥의불길', '�
     if (u) { const up = byName(S, who, 'U', R[R.indexOf(S.cards[u.card.id].rk) + 1]); if (up) H.transform(u, up); return; }
     if (P.field.some(x => x && x.kind === 'U' && S.cards[x.card.id].n === who)) { H.ev({ e: 'heroFail', p: o, name: n }); return; }   // A랭크만 있음
     const g = P.grave.findIndex(c => S.cards[c.id].n === who), N = byName(S, who, 'U', 'N');
-    if (g < 0 || !N || P.hand.length >= S.opt.hand) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
-    P.grave.splice(g, 1); P.hand.push({ id: N, k: S.uid++, made: true }); H.ev({ e: 'heroToHand', p: o, id: N });
+    if (g < 0 || !N || handFull(P)) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
+    P.grave.splice(g, 1); handAdd(P, { id: N, k: S.uid++, made: true }); H.ev({ e: 'heroToHand', p: o, id: N });
   } };
 function byName(S, name, t, rk) {
   for (const id in S.cards) { const d = S.cards[id]; if (d.n === name && d.t === t && (!rk || d.rk === rk)) return id; }
@@ -1136,7 +1137,7 @@ function selfGrant(fx, eid) {
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
-const handN = (c, P) => P.hand.length;
+const handN = (c, P) => handCount(P);
 const QTY = [
   [/^(자신(의)?)?AP$/, (c, H) => H.stat(c.me, 'ap')], [/^(자신(의)?)?DP$/, (c, H) => H.stat(c.me, 'dp')], [/^(자신(의)?|기존)HP$/, (c, H) => H.stat(c.me, 'hp')],
   [/^상대(유닛)?(의)?AP$/, (c, H) => H.stat(c.foe, 'ap')], [/^상대(유닛)?(의)?DP$/, (c, H) => H.stat(c.foe, 'dp')], [/^상대(유닛)?(의)?HP$/, (c, H) => H.stat(c.foe, 'hp')],
@@ -1221,8 +1222,8 @@ function condAtom9(a) {
   if (/^(상대|적|적군)(유닛)?(이|가)?상태보유$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
   if ((m = a.match(/^AP(?:≤|<=)(\d+)$/)) || (m = a.match(/^AP(\d+)이하(?:공격)?$/))) return { f: c => c.ap0(c.me) <= +m[1], noGate: true };
   if (a === '상대를공격시') return { f: () => true };
-  if (/^아군핸드1번(이|가)빈공간$/.test(a)) return { f: c => !c.S.players[c.me.owner].hand.some(h => h.by !== c.eid) };                         // 3-16 (같은 효과가 방금 만든 카드는 안 셈: 앞 단계에서 분기)
-  if (/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/.test(a)) return { f: c => c.S.players[c.me.owner].hand.some(h => h.by !== c.eid) };
+  if (/^아군핸드1번(이|가)빈공간$/.test(a)) return { f: c => { const h = c.S.players[c.me.owner].hand[0]; return !h || h.by === c.eid; } };   // 3-16: 1번 칸이 비었나(칸 고정 12-19). 같은 효과가 방금 그 칸에 만든 카드는 안 셈(앞 단계에서 분기)
+  if (/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/.test(a)) return { f: c => { const h = c.S.players[c.me.owner].hand[0]; return !!h && h.by !== c.eid; } };
   // 3-14 (사용자 확정 12-19): 공격턴/방어턴 = 그 유닛 주인의 턴 종류(내가 공격 차례인가), 이 전투의 역할이 아님
   if (a === '준비턴' || a === '준비턴잔여무소울') return { f: c => c.S.attacker === c.me.owner };   // 3-15 Claude 판단: 준비턴 = 내가 공격 차례인 턴(공격턴과 같게)
   if (a === '공격턴') return { f: c => c.S.attacker === c.me.owner };
@@ -1263,7 +1264,7 @@ const MQ = [
   [/^전투필드\d+칸중양쪽모두빈공간수$/, c => empties(c.me) + empties(c.foe)],   // 폭풍우: 아군 빈 칸 + 적군 빈 칸(12-18 사용자: 2칸씩이면 4)
   [/^감소한AP\+DP합$/, (c, u) => (u && u.lastCut) || 0],
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
-  [/^아군핸드카드수$/, c => c.me.hand.length], [/^적(군)?핸드카드수$/, c => c.foe.hand.length],
+  [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
 ];
 function mexpr(text) {
   let s = text.replace(/\s+/g, '');
@@ -1341,8 +1342,8 @@ function magicRun(S, H, owner, row, c, ctx) {
   }
   if (op === 'create_card' && target === 'own_player') {           // 핸드에 새로 만듦(핸드가 꽉 차면 안 생김)
     const pl = poolIds(value), id = pl ? pl[Math.floor(S.rng.next() * pl.length)] : nameId(value.match(HAND_MAKE)[1]);
-    if (!id || me.hand.length >= S.opt.hand) return { ok: true, n: 0, killed: 0 };
-    me.hand.push({ id, k: S.uid++, made: true, ...(pl ? { costOv: ncsCost(S, id) } : {}) }); H.ev({ e: 'toHand', p: owner, id });
+    if (!id || handFull(me)) return { ok: true, n: 0, killed: 0 };
+    handAdd(me, { id, k: S.uid++, made: true, ...(pl ? { costOv: ncsCost(S, id) } : {}) }); H.ev({ e: 'toHand', p: owner, id });
     return { ok: true, n: 1, killed: 0 };
   }
   if (op === 'remove_soul' && target === 'own_player') {
@@ -1377,7 +1378,7 @@ COND_RULES.unshift(
   [/^장비·마법·만능능력$/, () => N],
   [/^아군백필드지형수(≥|>=)(\d+)$/, m => Ck(c => c.me.back.length >= +m[2])],
   [new RegExp('^아군백필드생성유소울전체가' + SOUL_AT + '소울$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[1]); })],
-  // 3-16: 핸드 1번 칸이 비어 있음(핸드는 앞으로 당겨지므로 = 핸드가 비었음; 사용자: 비어 있지 않으면 필드로 생성)
+  // 3-16: 핸드 1번 칸이 비어 있음(칸 고정 12-19: 진짜 1번 칸을 봄; 사용자: 비어 있지 않으면 필드로 생성)
   [/^아군핸드1번(이|가)빈공간$/, () => Ck(c => !c.me.hand[0])], [/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/, () => Ck(c => !!c.me.hand[0])],
   // 3-13: "생성 (유)소울이 모두 X속성/소울" 표기 변형(Claude 판단: 위와 같은 뜻)
   [new RegExp('^아군백필드생성(유)?소울(이|전체가)모두' + SOUL_AT + '(속성|소울)?$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[3]); })],
@@ -1450,7 +1451,7 @@ function handTargets(S, owner, target, op, ok = () => true) {
   const m = target.match(HANDT); if (!m) return [];
   const P = S.players[m[1] === 'ally' ? owner : 1 - owner];
   const needU = m[2] === 'unit_one' || ['modify_stats', 'set_stats'].includes(op);
-  const L = P.hand.filter(h => { const t = S.cards[h.id].t; return (needU ? t === 'U' : t !== 'L') && ok(h); });
+  const L = handCards(P).filter(h => { const t = S.cards[h.id].t; return (needU ? t === 'U' : t !== 'L') && ok(h); });
   return m[2] === 'all' ? L : L.slice(0, 1);
 }
 const HAND_DUR = /^(hand_then_1turn|instant|n_turns:\d+|permanent|persistent|this_attack)$/;
@@ -1485,7 +1486,7 @@ function handApply(S, H, owner, target, h, op, value, dur) {
     }
     else { if (a.attr && cd.at && cd.at !== '무' && cd.at !== '없음') cost.a[cd.at] = (cost.a[cd.at] || 0) + a.d; cost.t += a.d; lv += a.d; }
     h.costOv = cost; h.lvOv = lv; if (perm) h.lvPerm = true;
-  } else if (a.kill) { const i = P.hand.indexOf(h); if (i >= 0) { P.hand.splice(i, 1); P.grave.push(h); } }
+  } else if (a.kill) { if (handRemove(P, h)) P.grave.push(h); }   // 그 칸만 빔
   else if (a.to) { h.id = a.to; delete h.hm; delete h.lvOv; delete h.costOv; }
   H.ev({ e: 'handFx', p: P.i, id: h.id, op });
 }

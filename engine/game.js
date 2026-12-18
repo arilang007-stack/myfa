@@ -1,6 +1,7 @@
 // 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
+import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { symOf, baseSym } from './effects.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
@@ -57,17 +58,20 @@ function openingHand(S, P) {
   const any = [...P.deck].some(basic);
   let n = 0;
   for (;;) {
-    P.hand = P.deck.splice(0, S.opt.hand);
-    if (!any || P.hand.some(basic) || n >= 10000) break;
-    P.deck.push(...P.hand); P.hand = []; S.rng.shuffle(P.deck); n++;
+    deal(P);
+    if (!any || handCards(P).some(basic) || n >= 10000) break;
+    P.deck.push(...handCards(P)); S.rng.shuffle(P.deck); n++;
   }
-  ev(S, { e: 'opening', p: P.i, n: P.hand.length, redo: n });
+  ev(S, { e: 'opening', p: P.i, n: handCount(P), redo: n });
 }
+// 6칸을 비우고 덱 위에서 새로 받음(처음 손패·셔플)
+function deal(P) { P.hand = Array(SIZE).fill(null); for (let i = 0; i < SIZE && P.deck.length; i++) P.hand[i] = P.deck.shift(); }
+// 핸드 채우기: 빈칸 중 앞 칸부터(12-19 사용자). 있던 카드는 제자리
 function refill(S, P) {
-  const need = S.opt.hand - P.hand.length;
+  const need = SIZE - handCount(P);
   if (need > 0 && P.deck.length === 0) return false;           // 받을 카드 없음 → 패배
   const n = Math.min(need, P.deck.length);
-  P.hand.push(...P.deck.splice(0, n));
+  for (let i = 0; i < n; i++) handAdd(P, P.deck.shift());
   const loss = n > 0 ? n : 1;                                   // 한 장도 안 받았으면 1
   P.life -= loss;
   ev(S, { e: 'draw', p: P.i, n, life: -loss });
@@ -132,7 +136,7 @@ function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 
 
 function makeUnit(S, P, card, slot) {
   const cd = C(S, card);
-  const ctx = { B: P.back.length, H: P.hand.length, F: P.field.filter(Boolean).length, T: S.turn };
+  const ctx = { B: P.back.length, H: handCount(P), F: P.field.filter(Boolean).length, T: S.turn };
   const { base, sym, coin } = unitStats(cd, ctx);
   const u = { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
            kills: 0, summonTurn: S.turn, owner: P.i, lv: card.lvOv ?? (cd.lv || 0), seq: S.uid++ };
@@ -191,7 +195,10 @@ export function legalActions(S) {
   const P = S.players[actor(S)], out = [{ t: 'ready' }];
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
+  // 핸드 순서 바꾸기(12-19 사용자): 레디 전이면 언제든, 두 칸 맞바꿈(빈칸으로 옮기기 포함). 셔플을 막지 않음
+  for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
   P.hand.forEach((c, h) => {
+    if (!c) return;
     const cd = { ...C(S, c), cost: costOf(S, c) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
@@ -217,45 +224,49 @@ export function legalActions(S) {
 
 export function act(S, a) {
   const from = S.log.length;
-  const P = S.players[actor(S)], cd = a.h != null ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]) } : null;
-  const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k);
+  const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]) } : null;
+  const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k && x.to === a.to);
   if (!ok) throw new Error('할 수 없는 행동: ' + JSON.stringify(a));
   switch (a.t) {
     case 'shuffle': {
-      P.deck.push(...P.hand); P.hand = []; S.rng.shuffle(P.deck);
-      P.hand = P.deck.splice(0, S.opt.hand); P.life -= 1; P.shuffled = true;
+      P.deck.push(...handCards(P)); S.rng.shuffle(P.deck);
+      deal(P); P.life -= 1; P.shuffled = true;
       ev(S, { e: 'shuffle', p: P.i, life: -1 }); checkLife(S); break;
     }
-    case 'burn': {
-      const [c] = P.hand.splice(a.h, 1); P.grave.push(c);
+    case 'swap': {                                              // 핸드 두 칸 맞바꿈(카드를 쓴 것이 아님 → placed 그대로)
+      handNorm(P); [P.hand[a.h], P.hand[a.to]] = [P.hand[a.to], P.hand[a.h]];
+      ev(S, { e: 'handSwap', p: P.i, h: a.h, to: a.to }); break;
+    }
+    case 'burn': {                                              // 그 칸만 빔. 6장이 그대로가 아니므로 이후 셔플 불가
+      const c = handTake(P, a.h); P.grave.push(c); P.placed = true;
       if (cd.mark === '1') P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
       ev(S, { e: 'burn', p: P.i, id: c.id }); break;
     }
     case 'terrain': {
-      const [c] = P.hand.splice(a.h, 1); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
+      const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = cd.prod;                                       // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {
-      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
       runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
-      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn };
       ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
-      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const u = P.field[a.slot]; u.item = c;
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
       runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
-      const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
       F.ench[cd.slot].push({ card: c, owner: P.i, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
       ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
