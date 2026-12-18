@@ -265,7 +265,7 @@ function condAtom(a) {
   if ((m = a.match(/^(상대가|적유닛이|대상에게)(.+?)상태(를)?(보유|있음)$/))) return { f: c => hasStatus(c.foe, m[2]), foe: true };
   if ((m = a.match(/^(상대에게|대상에게)(.+?)상태(가)?없음$/))) return { f: c => !hasStatus(c.foe, m[2]), foe: true };
   if (a === '상대풀필드아님') return { f: c => !c.S.players[c.foe.owner].field.every(Boolean), foe: true };
-  return null;
+  return condAtom9(a);
 }
 const DUR_C = { this_attack: 'fight', 'n_turns:1': 'turn', instant: 'turn', permanent: 'perm', persistent: 'perm', while_on_field: 'perm' };
 function combatDur(d) { const m = d.match(/^n_turns:(\d+)$/); return DUR_C[d] ? { until: DUR_C[d] } : m ? { until: 'turns', turns: +m[1] } : null; }
@@ -286,6 +286,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
   const striker = STRIKER.has(trigger);
   let m;
   if (op === 'replace_skill') {
+    const rs = value.match(/^skill=([^;]+);filter=공격기술만 변경, 방어기술 유지$/);   // 코스튬리턴 등: 공격기술만 영구 교체 = 기술 부여(3-9)
+    if (rs) return combatOp(trigger, target, 'grant_skill', 'skill=' + rs[1], dur, d0);
     if (!/^skill=(일반공격|특수기술을 일반기술로 변경)/.test(value)) return 'value';
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
@@ -307,29 +309,35 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (value === 'AP-1 후 AP×2로 공격') return { phase: 'pre', run: (c, u, H) => { c.fx.power = (H.stat(c.me, 'ap') - 1) * 2; } };
     if (value === 'hp=+(상대에게 준 HP 데미지의 50%, 올림)') return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
     if (value === 'hp=+자신의 코인 뜬 수') return { phase: 'pre', run: (c, u) => mod(null, u, 'hp', coinsUp(c.me), false, dur) };
+    const sf = statFormula(value);                                        // 3-9: 수식 값("ap=-(자신 유지비)" 등)
+    if (sf) return { phase: sf.post ? 'post' : 'pre', run: (c, u, H) => {
+      for (const it of sf.items) { const v = it.sg * Math.max(0, it.f(c, H)); mod(H, u, it.k, v, false, dur); if (it.k === 'ap' && v < 0 && u === c.foe) c.fx.apCut = (c.fx.apCut || 0) - v; } } };
     return 'value';
   }
   if (op === 'add_bonus_damage') {
-    let f;
+    let f, bf;
     if ((m = value.match(/^damage=\+(\d+)(;|$)/))) { const n = +m[1]; f = () => n; }
     else if ((m = value.match(/^damage=\+\(추가 데미지 \+(\d+)\)/))) { const n = +m[1]; f = () => n; }
     else if (/^damage=(\+\(감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)) f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
+    else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += f(c, H); } };
   }
-  if (/^(|HP 직접 공격|DP 무시 후 HP 직접 공격)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
+  if (/^(|HP 직접 공격|DP 무시 후 HP 직접 ?공격)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
-    let f;
+    let f; value = value.replace(/^attack_power=/, '');
     if (op === 'pierce_dp' && /^(|DP에도 피해)$/.test(value)) return { phase: 'pre', run: c => { c.fx.staged = true; } };  // 관통 = 방체 단계별
-    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해/.test(value)) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + Math.max(0, H.stat(c.foe, 'dp')); }; // 방어이용
+    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=DP\+자신 AP$/.test(value)) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + Math.max(0, H.stat(c.foe, 'dp')); }; // 방어이용
     else if (value === '상대 AP') f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.foe, 'ap'); };                                     // 공격복제
     else if (/AP\+DP\+HP/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + H.stat(c.me, 'dp') + H.stat(c.me, 'hp');                    // 자폭
     else if (/\((자신|기존) AP-1\)×2/.test(value)) f = (c, H) => (H.stat(c.me, 'ap') - 1) * 2;                                                 // 연속
     else if (/Turn의 1의 자리/.test(value)) f = c => c.S.turn % 10;                                                                      // 타임어택
+    else if (value === '자신 AP+상대 유닛 무소울 수') f = (c, H) => H.stat(c.me, 'ap') + soulsOf(c, c.foe).w;                             // 3-9
+    else if (value === '자신 AP+자신 DP') f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }
@@ -341,10 +349,12 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/^\(자신(의)? 코인 앞면 수\)$/.test(value)) f = c => coinsUp(c.me);
     else if (/같은 종족 유닛 수\(자신 제외\)/.test(value)) f = c => same(c.S, c.me, 'race');
     else if (/동일 소속 아군 필드 유닛 수\(자신 제외\)|자신 제외 동일 소속 필드 유닛 수/.test(value)) f = c => same(c.S, c.me, 'aff');
+    else if (value === '(동일 소속 아군 유닛 수만큼)') f = c => same(c.S, c.me, 'aff');       // 3-9: 카드 글 "자신을 제외한 … 필드 유닛 수"
+    else if (value === '(동일 종족 아군 유닛 수만큼)') f = c => same(c.S, c.me, 'race');
     else return 'value';
     return { phase: 'pre', run: c => { c.fx.reduce += f(c); } };
   }
-  if (op === 'swap_stats') return value === 'AP↔HP' ? { phase: 'pre', run: (c, u, H) => {
+  if (op === 'swap_stats') return /^(AP↔HP|AP와 HP 교환)$/.test(value) ? { phase: 'pre', run: (c, u, H) => {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
   } } : 'value';
   // 능력 제거(봉인 등): 능력 = 섀도우·히어로·강화능력·상태부여(카드 원문 ※). 엔진은 그 유닛의 섀도우·2차 강화를 막음(3-7)
@@ -364,9 +374,14 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (target === 'self' && /^자신 파괴;mode=소멸$/.test(value)) return { phase: 'post', run: (c, u, H) => H.destroy(c.S.players[u.owner], u, 'self') }; // 소멸은 ★·▲도
     if (/^자신을 파괴시킨 적군 유닛 1 파괴$/.test(value))
       return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill', c.me); } };
+    if (trigger === 'on_destroy' && /^(상대 유닛 함께 파괴|함께 파괴|상대 유닛)$/.test(value))      // 3-9: 자신 파괴시 나를 파괴한 상대도 함께 파괴
+      return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill', c.me); } };
+    if (/^레벨=(자신 )?유지비인 적 (필드 )?유닛 전체 파괴$/.test(value) && target === 'all_enemies')
+      return { phase: 'post', run: (c, u, H) => { if (u.lv === upOf(c, c.me) && !hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill'); } };
     if (/^(|count=1|상대 유닛 파괴)$/.test(value)) return { phase: 'post', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill'); } };
     return 'value';
   }
+  if (op === 'deal_damage' && value === 'damage=유지비;order=HP') return { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, `damage=${upOf(c, c.me)};order=HP`, 'instant', {}) };   // 3-9
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(d0) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? { phase: 'post', run: (c, u, H) => grantSkill(c.S, H, u, n, d0) } : 'value'; }
   if (op === 'apply_status') { const a = statusArg(value, d0); return a ? { phase: 'post', run: (c, u, H) => giveStatus(c.S, H, u, a.name, a.turns, c.src, c.eid) } : 'value'; }
@@ -383,6 +398,7 @@ function buildRule(row) {
   const [trigger, cond, target, op, value, d, , flags = ''] = row;
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
+  if (atoms.some(a => a.tf) && !/^all_/.test(target)) return 'condition';   // 대상 고르기 조건은 전체 대상(all_*)일 때만
   if (target !== 'own_player' && target !== 'ally_backfield_terrain' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
   const dur = combatDur(d);
   if (!dur) return 'duration';
@@ -395,7 +411,7 @@ function buildRule(row) {
   // 기본룰 ③: 공격하는 쪽이 상대(적)에게 거는 효과는 AP 1 이상일 때만 (매료공격처럼 "데미지를 못 줬을 때"는 예외)
   const gate = STRIKER.has(trigger) && ENEMY.test(target) && !atoms.some(a => a.noGate);
   const needFoe = atoms.some(a => a.foe) || (o.retarget || target) === 'opponent';
-  return { phase, atoms, gate, needFoe, target: o.retarget || target, run: o.run };
+  return { phase, atoms, tfs: atoms.filter(a => a.tf), gate, needFoe, target: o.retarget || target, run: o.run };
 }
 
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
@@ -422,7 +438,8 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
     if (!R.atoms.every(a => a.f(c))) continue;
     c.eid = row[6]; c.src = (S.effects[me.card.id] || []).includes(row) ? me.card.id : me.item && me.item.id;
-    const T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
+    let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
+    if (R.tfs.length) T = T.filter(u => R.tfs.every(a => a.tf(c, u)));   // "자신과 같은 소속"·"자신 제외" 같은 대상 고르기 (3-9)
     for (const u of T) {
       if (S.players[u.owner].field[u.slot] !== u && u !== me) continue;   // 자기 자신은 파괴된 뒤에도(자신 파괴시) 기준점
       R.run(c, u, H);
@@ -711,7 +728,8 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
-  const m = value.match(/^status=([^;]+?)(;turns=(\d+|무한턴))?$/);
+  let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
+  if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
   if (!m) return null;
   let turns;
   if (m[3]) turns = m[3] === '무한턴' ? Infinity : +m[3];
@@ -1065,4 +1083,100 @@ let GIDX = null;
 function selfGrant(fx, eid) {
   if (!GIDX || GIDX.fx !== fx) { GIDX = { fx, s: new Set() }; for (const id in fx) for (const r of fx[id]) if ((r[7] || '').includes('G')) GIDX.s.add(r[6]); }
   return GIDX.s.has(eid);
+}
+
+// ======================= 3-9: 전투 조건·값 긴 꼬리 (12-18 밤 9) =======================
+// 짧은 수식(값 칸) → (c, H) => 수. 모르는 낱말이 하나라도 있으면 null(그 행은 안 함).
+// 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
+// "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
+const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
+const soulsOf = (c, u) => { const k = c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
+const handN = (c, P) => P.hand.length;
+const QTY = [
+  [/^(자신(의)?)?AP$/, (c, H) => H.stat(c.me, 'ap')], [/^(자신(의)?)?DP$/, (c, H) => H.stat(c.me, 'dp')], [/^(자신(의)?|기존)HP$/, (c, H) => H.stat(c.me, 'hp')],
+  [/^상대(유닛)?(의)?AP$/, (c, H) => H.stat(c.foe, 'ap')], [/^상대(유닛)?(의)?DP$/, (c, H) => H.stat(c.foe, 'dp')], [/^상대(유닛)?(의)?HP$/, (c, H) => H.stat(c.foe, 'hp')],
+  [/^자신(의)?레벨$/, c => c.me.lv], [/^(자신(의)?)?유지비$/, c => upOf(c, c.me)],
+  [/^상대유닛무소울수$/, c => soulsOf(c, c.foe).w], [/^자신(의)?유소울수$/, c => soulsOf(c, c.me).a],
+  [/^아군핸드카드수$/, c => handN(c, c.S.players[c.me.owner])], [/^적군?핸드카드수$/, c => handN(c, c.S.players[1 - c.me.owner])],
+  [/^아군\+적군핸드카드수합$/, c => handN(c, c.S.players[0]) + handN(c, c.S.players[1])],
+  [/^감소한HP$/, c => c.fx.lost.get(c.me) || 0], [/^감소한적AP수치$/, c => c.fx.apCut || 0],
+  [/^(상대에게)?준(HP)?(데미지|피해)$/, c => c.fx.hpDmg || 0], [/^(파괴한적유닛의HP|상대유닛HP흡수)$/, (c, H) => Math.max(0, H.stat(c.foe, 'hp') + c.foe.dmg)],
+  [/^상대소각장마법수$/, c => c.S.players[c.foe.owner].grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'M').length],
+  [/^(같은|동일)종족아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'race')], [/^(같은|동일)소속아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'aff')],
+  [/^자신(의)?코인수$/, c => coinCount(c.me.coin)], [/^상대(의)?코인수$/, c => coinCount(c.foe.coin)],
+];
+const qty = b => { for (const [re, f] of QTY) if (re.test(b)) return f; return null; };
+const balanced = x => { let d = 0; for (const ch of x) { if (ch === '(') d++; else if (ch === ')' && --d < 0) return false; } return d === 0; };
+function exprOf(text) {
+  let s = text.replace(/\s+/g, '').replace(/÷/g, '/');
+  while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
+  const q0 = qty(s); if (q0) return q0;
+  let m;
+  if ((m = s.match(/^abs\((.+)\)$/))) { const f = exprOf(m[1]); return f && ((c, H) => Math.abs(f(c, H))); }
+  const h = s.match(/^(.+?)(?:[x×]50%,?올림|절반\(?올림\)?)$/), d = s.match(/^(.+?)\/(\d+),?올림$/);
+  if (h || d) { const n = d ? +d[2] : 2, f = exprOf((d || h)[1]); return f && ((c, H) => Math.ceil(f(c, H) / n)); }
+  const fs = [];
+  for (const p of s.split(/(?=[+\-])/)) {
+    const sg = p[0] === '-' ? -1 : 1, body = /^[+\-]/.test(p) ? p.slice(1) : p;
+    const f = /^\d+$/.test(body) ? (() => +body) : qty(body);
+    if (!f) return null; fs.push([sg, f]);
+  }
+  return fs.length ? (c, H) => fs.reduce((t, [sg, f]) => t + sg * f(c, H), 0) : null;
+}
+const splitTop = v => { const out = []; let d = 0, cur = ''; for (const ch of v) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ';' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
+const POSTQ = /준(HP)?(데미지|피해)|파괴한적|흡수/;           // 공격 결과를 알아야 하는 값은 데미지 뒤(post)에
+// "ap=-(자신 유지비);hp=-(자신 유지비)" → {post, items:[{k, sg, f}]}
+function statFormula(value) {
+  const items = []; let post = false;
+  for (const part of splitTop(value)) {
+    const m = part.match(/^(ap|dp|hp)=([+\-])\((.+)\)$/);
+    if (!m) return null;
+    const f = exprOf(m[3]); if (!f) return null;
+    if (POSTQ.test(m[3].replace(/\s+/g, ''))) post = true;
+    items.push({ k: m[1], sg: m[2] === '-' ? -1 : 1, f });
+  }
+  return items.length ? { post, items } : null;
+}
+// "damage=+(count=같은종족 아군필드유닛수;exclude=self);filter=피해량 가산" 등 → (c, H) => 추가 데미지
+function bonusFormula(value) {
+  let v = value.replace(/;filter=.*$/, '').replace(/^damage=/, '').replace(/\s+/g, '').replace(/^\+/, ''), m;
+  if ((m = v.match(/^\(?count=(.+?)(?:;exclude=self)?\)?$/))) v = m[1];
+  const f = exprOf(v); return f && ((c, H) => Math.max(0, f(c, H)));
+}
+
+// ---- 조건 조각(공백 뺀 글자) ----  tf = 대상 고르기(all_allies 같은 전체 대상에서 이 조건에 맞는 유닛만)
+const sameKey = (c, u, key) => { const a = cdOf(c, u)[key], b = cdOf(c, c.me)[key]; return !!a && a !== '없음' && a === b; };
+const nextFoe = c => { const s = c.fx.foeSlot ?? (c.foe ? c.foe.slot : -1); return fieldU(c.S.players[1 - c.me.owner]).find(x => x.slot > s && x !== c.foe); };
+function condAtom9(a) {
+  let m;
+  if (a === '자신제외') return { f: () => true, tf: (c, u) => u !== c.me };
+  if (a === '자신과같은소속') return { f: () => true, tf: (c, u) => sameKey(c, u, 'aff') };
+  if (a === '자신과종족이같은아군유닛') return { f: () => true, tf: (c, u) => sameKey(c, u, 'race') };
+  if (a === '자신과같은속성의아군필드유닛') return { f: () => true, tf: (c, u) => sameKey(c, u, 'at') };       // 자신 포함(X00094 "자신과 동일한 속성의 아군 필드유닛 전체")
+  if (a === '자신제외동일소속아군핸드·필드유닛') return { f: () => true, tf: (c, u) => u !== c.me && sameKey(c, u, 'aff') };
+  if (/^아군필드유닛레벨(이자신레벨이하|≤자신레벨)$/.test(a)) return { f: () => true, tf: (c, u) => u.lv <= c.me.lv };
+  // 필드 위치·행동 가능
+  if (/^(다음행동가능유닛\d*|행동가능한적다음유닛존재|적필드다음유닛행동가능|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
+  if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
+  // 상대·자신 수치
+  if ((m = a.match(/^상대(유닛)?(의)?공방체합>(\d+)$/))) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > +m[3], foe: true };
+  if ((m = a.match(/^Lv(\d+)이하의적파괴시$/)) || (m = a.match(/^적레벨(?:≤|<=)(\d+)$/))) return { f: c => c.foe.lv <= +m[1], foe: true };
+  if ((m = a.match(/^파괴한상대레벨(\d+)(?:~(\d+))?$/))) return { f: c => c.foe.lv >= +m[1] && c.foe.lv <= +(m[2] || m[1]), foe: true };
+  if ((m = a.match(/^파괴한상대가(\d+)레벨유닛$/))) return { f: c => c.foe.lv === +m[1], foe: true };
+  if ((m = a.match(/^자신레벨(<=|>=|≤|≥|<|>)(\d+)$/))) return { f: c => cmp(c.me.lv, m[1], +m[2]) };
+  if ((m = a.match(/^유지비가(\d+)이상$/))) return { f: c => upOf(c, c.me) >= +m[1] };
+  if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => (c.S.turn === +m[1]) !== !!m[2] };
+  if (a === '적유닛코인이모두앞면') return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
+  if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+  if ((m = a.match(/^상대DP\+HP>=상대레벨\+(\d+)$/))) return { f: c => c.stat(c.foe, 'dp') + c.stat(c.foe, 'hp') >= c.foe.lv + +m[1], foe: true };
+  if (/^공격대상레벨(≥|>=)자신레벨$/.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
+  if (a === '자신보다낮거나같은레벨공격') return { f: c => c.foe.lv <= c.me.lv, foe: true };
+  if ((m = a.match(/^상대유닛DP(\d+)이상$/))) return { f: c => c.stat(c.foe, 'dp') >= +m[1], foe: true };
+  if (/^(상대|적|적군)(유닛)?(이|가)?상태보유$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
+  if ((m = a.match(/^AP(?:≤|<=)(\d+)$/)) || (m = a.match(/^AP(\d+)이하(?:공격)?$/))) return { f: c => c.ap0(c.me) <= +m[1], noGate: true };
+  if (a === '상대를공격시') return { f: () => true };
+  if (a === 'DP에막히지않을경우') return { f: c => c.fx.through, post: true };
+  if ((m = a.match(/^장착아이템이(.+)$/)) && !/아님|없/.test(m[1])) return { f: c => !!c.me.item && cdOf(c, c.me.item).n === m[1] };
+  if ((m = a.match(/^(.+?)히어로포인트(?:≥|>=)(\d+)$/))) return { f: c => { const h = (c.S.players[c.me.owner].hero || []).find(x => x.n === m[1]); return !!h && h.c >= +m[2]; } };
+  return null;
 }

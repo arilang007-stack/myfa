@@ -186,6 +186,29 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   { const fx = [row('on_attack', 'AP 1 이상', 'opponent', 'set_stats', 'hp=1', 'n_turns:1', 'P'), row('on_attack', 'AP 1 이상', 'opponent', 'modify_stats', 'ap=+(감소한 HP)', 'n_turns:1', 'P')];
     const r = duel({ st: '5 / 0 / 20', fx }, { st: '10 / 0 / 10' });
     eq('조롱 반격 14', r.hits, [['attack', 5], ['counter', 14]]); }
+  // ---------- 3-9: 전투 조건·값 긴 꼬리 ----------
+  // 수식 값: 상대 AP를 내 AP의 절반(올림)만큼 깎고 그 수치만큼 내 AP에 더함 (AP5 → 상대 AP 4→1, 내 AP 5→8)
+  { const r = duel({ st: '5 / 0 / 20', fx: [row('on_attack', '', 'opponent', 'modify_stats', 'ap=-(자신 AP/2, 올림)', 'n_turns:1'), row('on_attack', '', 'self', 'modify_stats', 'ap=+(감소한 적 AP 수치)', 'this_attack')] }, { st: '4 / 0 / 20' });
+    eq('AP 절반 흡수: 내 AP 8로 공격, 상대 AP 1로 반격', r.hits, [['attack', 8], ['counter', 1]]); }
+  { const r = duel({ st: '2 / 3 / 9', fx: [row('on_attack', 'AP ≥ 1', 'self', 'add_bonus_damage', 'damage=+(자신 DP-상대 DP);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 9' });
+    eq('추가 데미지 = 자신 DP − 상대 DP (2+3)', r.hits[0][1], 5); }
+  // 자신 파괴시 나를 파괴한 상대도 함께 파괴
+  { const r = duel({ st: '5 / 0 / 9' }, { st: '0 / 0 / 2', fx: [row('on_destroy', '', 'opponent', 'destroy', '상대 유닛 함께 파괴', 'instant')] });
+    eq('함께 파괴', r.alive, [false, false]); }
+  // 대상 고르기: "자신과 같은 소속; 자신 제외" → 같은 소속 아군 1명만(자기 자신과 다른 소속은 빠짐)
+  { const U9 = (n, aff, fx) => ({ n, t: 'U', lv: 1, aff, st: '2 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const S = setup(); S.cards = { ...T, QA: U9('가', '케이', 0), QB: U9('나', '케이'), QC: U9('다', '제트'), QF: U9('적', '없음') };
+    S.effects = { QA: [row('on_attack', 'AP 1이상; 자신과 같은 소속; 자신 제외', 'all_allies', 'modify_stats', 'ap=+1;hp=+1', 'n_turns:1')] };
+    initCards(S.cards, S.effects);
+    put(S, 0, 'QA', 0); put(S, 0, 'QB', 1); put(S, 0, 'QC', 2); act(S, { t: 'ready' }); put(S, 1, 'QF', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+    eq('같은 소속 아군에게만(자신 제외) 1명', S.log.filter(e => e.e === 'skill').map(e => e.n), [1]); }
+  // 조건·값이 읽히는지 (지원 범위 집계용)
+  eq('히어로 포인트 조건', supported(row('on_defend', '블랙랜드 히어로포인트≥2', 'own_player', 'modify_hero_point', 'hero=블랙랜드 히어로포인트;count=-2', 'instant'), 'U'), true);
+  eq('상태 이름만 적힌 값', supported(row('on_attack', 'AP1 이상', 'opponent', 'apply_status', '중급 중독', 'n_turns:3'), 'U'), true);
+  eq('무소울 수 공격력', supported(row('on_attack', 'AP ≥ 1', 'self', 'set_attack_power', 'attack_power=자신 AP+상대 유닛 무소울 수', 'this_attack'), 'U'), true);
+  eq('모르는 수식은 안 함', supported(row('on_attack', 'AP ≥ 1', 'self', 'modify_stats', 'ap=+(AP·HP 증가 수치)', 'this_attack'), 'U'), 'value');
+  eq('대상 고르기 조건은 전체 대상일 때만', supported(row('on_attack', '자신과 같은 소속', 'self', 'modify_stats', 'ap=+1', 'n_turns:1'), 'U'), 'condition');
+
   // 광분: HP=1, 감소한 HP만큼 추가데미지
   { const r = duel({ st: '2 / 0 / 4', fx: [row('on_attack', '', 'self', 'set_stats', 'hp=1', 'this_attack'), row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+(감소한 HP만큼 추가 데미지);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 9' });
     eq('광분 2(+3)', r.hits[0][1], 5); }
