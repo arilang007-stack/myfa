@@ -95,7 +95,6 @@ function startTurn(S) {
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
-  tick(S, 'turn_start');                                     // 유닛 턴 시작 효과(3-8)
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
   if (cd.length === 2) return end(S, other(S.attacker), 'nodraw');  // 둘 다 못 받으면 공격자 패배
@@ -470,7 +469,8 @@ function soulCost(S) {
       u.stCoin = null;                                              // 상태로 늘린 코인 개수도 그 턴만
     }
   }
-  tick(S, 'on_soul_cost');                                   // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
+  tick(S, 'turn_start');                                          // "매턴" 효과(12-18 사용자: 소울코스트 때 이미 작동) — 원상복구 뒤라 다음 턴 내내 유지
+  tick(S, 'on_soul_cost');                                        // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
   checkLife(S);
