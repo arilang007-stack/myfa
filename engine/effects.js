@@ -904,7 +904,7 @@ function heroArg(v) {
 }
 // 카운터 이름의 능력 카드 찾기(그 이름의 히어로 능력을 가진 유닛 카드)
 function heroCard(S, name) {
-  S.heroIdx = S.heroIdx || (() => { const m = {}; for (const id in S.ab || {}) { const h = S.ab[id].hero; if (h && h.rows.length && !m[h.n]) m[h.n] = { card: id, need: h.need }; } return m; })();
+  S.heroIdx = S.heroIdx || (() => { const m = {}; for (const id in S.ab || {}) { const h = S.ab[id] && S.ab[id].hero; if (h && h.rows.length && !m[h.n]) m[h.n] = { card: id, need: h.need }; } return m; })();
   return S.heroIdx[name] || null;
 }
 export function heroPoint(S, H, owner, value, cardId, cond) {
@@ -915,6 +915,10 @@ export function heroPoint(S, H, owner, value, cardId, cond) {
     for (const h of P.hero) if (h.c >= 1) h.c = Math.max(0, h.c + a.n);
     H.ev({ e: 'heroPoint', p: owner, all: true, n: a.n }); return;
   }
+  if (/^아군보유한모든/.test(a.name)) {                               // 영웅적위업: 가진 히어로 능력 전부 +N (12-18 사용자)
+    for (const h of P.hero) h.c = Math.max(0, h.c + a.n);
+    H.ev({ e: 'heroPoint', p: owner, all: true, n: a.n }); return;
+  }
   let name = a.name;
   if (/^(히어로)?(능력)?카운터$/.test(name)) name = (S.ab && S.ab[cardId] && S.ab[cardId].hn) || '';   // "해당 히어로가 지닌 히어로 능력"
   if (!name) return;
@@ -922,7 +926,7 @@ export function heroPoint(S, H, owner, value, cardId, cond) {
   if (!h) {
     if (a.n <= 0 || P.hero.length >= 3) return;                    // 최대 3종(4번째는 쌓이지 않음 — Claude 판단)
     const f = heroCard(S, name);
-    h = { n: name, c: 0, card: f ? f.card : null, need: f ? f.need : null }; P.hero.push(h);
+    h = { n: name, c: 0, card: f ? f.card : null, need: f ? f.need : ((S.ab._need || {})[name] ?? null) }; P.hero.push(h);
   }
   h.c = Math.max(0, h.c + a.n);
   H.ev({ e: 'heroPoint', p: owner, name, c: h.c });

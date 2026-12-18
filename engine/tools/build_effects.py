@@ -110,6 +110,7 @@ for c, rs in out.items():
 AB = {c: A for c, A in AB.items() if A['sh'] or 'hero' in A or 'hn' in A}
 for A in AB.values():
     A['sh'] = [h for h in A['sh'] if h['rows']]
+AB['_need'] = abilities.HERO_NEED                 # 카드 글에 없는 필요 카운터(사용자 확정·루나틱)
 json.dump(AB, open('engine/data/abilities.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(AB), 'cards with shadow/hero', sum(len(A['sh']) for A in AB.values()), 'shadows')
+print(len(AB), 'cards with shadow/hero', sum(len(A.get('sh', [])) for A in AB.values() if isinstance(A, dict)), 'shadows')
 print(len(out), 'cards', sum(map(len, out.values())), 'rows')

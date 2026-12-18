@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy, initCards, parseCond, supported } from '../effects.js';
+import { synergy, initCards, parseCond, supported, heroPoint } from '../effects.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
@@ -450,6 +450,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       put(S, 0, 'SH', 0); put(S, 0, 'SH', 1); put(S, 0, 'BS', 2);
       act(S, { t: 'shadow', slot: 0, k: 3 });
       eq('종족펌핑: 같은 종족 1장 → +1, 섀도우 모두 사라짐', [stat(S.players[0].field[0], 'ap'), legalActions(S).filter(a => a.t === 'shadow' && a.slot === 0).length], [3, 0]); }
+    // 영웅적위업: 가진 히어로 능력 전부 +1 (12-18 사용자), 카드 글에 없는 필요 수는 _need
+    { const S = mk(); S.ab = { ...AB6, _need: { 포레스켄드풀: 1 } }; const P = S.players[0], H = { ev: () => {} };
+      heroPoint(S, H, 0, 'hero=포레스켄드풀;count=+1', 'MG', ''); heroPoint(S, H, 0, 'hero=해일의기원;count=+1', 'HR', '');
+      heroPoint(S, H, 0, 'hero=아군 보유한 모든 히어로 능력 카운터;count=+1', 'HR', '');
+      eq('영웅적위업 전체 +1, 포레스켄드풀 1카운터', P.hero.map(h => [h.n, h.c, h.need]), [['포레스켄드풀', 2, 1], ['해일의기원', 2, 2]]); }
     // 히어로: 공격하면 카운터 +1, 2가 차면 버튼 → 물 유소울 2 + 무소울 2, 카운터 0
     { const S = mk(); put(S, 0, 'HR', 0); act(S, { t: 'ready' }); put(S, 1, 'K', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
       const P = S.players[0];
