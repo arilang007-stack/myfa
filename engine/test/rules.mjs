@@ -864,5 +864,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('트랩퍼가 맞아 죽으면 상대(1번) LP 4 → 3', S.log.filter(e => e.e === 'lp').map(e => [e.p, e.lp]), [[1, 3]]); }
   }
 
+  { // 3-19: 라이트스프링 = 적 필드 유닛 수만큼 적 전체 AP 감소(그 턴), 프로즌노바 = 각 유닛 유지비+1만큼
+    const LS = { ...T, LS: { n: '라이트스프링', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, FN: { n: '노바', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+                 E1: { n: '적1', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 2, cost: { a: {}, t: 1 } },
+                 E2: { n: '적2', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { LS: [['activated', '감소량=적군 필드 유닛 수', 'all_enemies', 'modify_stats', 'ap=-(적군 필드 유닛 수)', 'n_turns:1', 'LS1', '']],
+                 FN: [['activated', '', 'all_enemies', 'modify_stats', 'ap=-(자신의 유지비+1)', 'n_turns:1', 'FN1', '']] };
+    initCards(LS, FX);
+    for (const [name, M, exp] of [['라이트스프링', 'LS', [2, 2]], ['프로즌노바', 'FN', [3, 1]]]) {
+      const S = setup(); S.cards = LS; S.effects = FX; initCards(LS, FX); S.attacker = 1;
+      let seen = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === M + '1') seen = S.players[0].field.filter(Boolean).map(u => u.mods.filter(m => m.s === 'ap').reduce((t, m) => t + m.d, 0)); return pu(...x); };
+      put(S, 1, M, 3); act(S, { t: 'ready' }); put(S, 0, 'E1', 0); put(S, 0, 'E2', 1); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      const ev = S.log.filter(e => e.e === 'effect' && e.eff === M + '1');
+      eq(name + ': 적 유닛 AP 5 → ' + exp.join(','), [ev.map(e => e.n), seen], [[2], exp.map(x => -x)]);
+    }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

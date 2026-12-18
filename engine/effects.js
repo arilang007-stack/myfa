@@ -710,6 +710,7 @@ const COND_RULES = [
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
   [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^감소량=(.+)$/, () => N],   // 3-19: 값 설명(실제 값은 value 열)
   [/^아군소각장맨위카드가유닛$/, () => Ck(c => { const t = graveTop(c.S, c.me, c.src); return !!t && c.S.cards[t.id].t === 'U'; })],
   [/^앞(행|단계)에서소환한유닛이(.+?)속성$/, m => ({ step: true, check: c => c.step.sat === m[2] })],
   [/^적필드마법1레벨(≤|<=)아군필드유닛1레벨$/, () => Ck(c => { const m = c.foe.field.find(x => x && x.kind === 'M'), u = c.me.field.find(x => x && x.kind === 'U'); return !!m && !!u && m.lv <= u.lv; })],   // 3-19
@@ -1318,6 +1319,9 @@ const MQ = [
   [/^감소한AP\+DP합$/, (c, u) => (u && u.lastCut) || 0],
   [/^파괴(된|한)?(적(군)?(필드)?)?(유닛|마법)1?(의)?레벨$/, c => c.step.lv || 0],   // 3-18: 앞 단계에서 파괴한 유닛·마법의 레벨
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
+  [/^적(군)?필드유닛수$/, c => fieldU(c.foe).length], [/^아군필드유닛수$/, c => fieldU(c.me).length],   // 3-19
+  [/^자신의유지비\+(\d+)$/, (c, u, m) => (u ? upOf(c, u) : 0) + +m[1]], [/^자신의유지비$/, (c, u) => (u ? upOf(c, u) : 0)],   // 대상 유닛의 유지비
+  [/^아군(필드)?(.+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => (c.S.cards[x.card.id].sk || '').split('/').some(k => k.startsWith(m[2]))).length],
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
 ];
 function mexpr(text) {
