@@ -43,6 +43,8 @@ const itemCost = (S, u, cd) => (freeEquip(S, u, cd) ? { a: {}, t: 0 } : cd.cost)
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
 const TM = { 공격: ['atk'], 방어: ['def'], 공방: ['atk', 'def'] };
 export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
+// 핸드·필드 카드의 발동시점은 효과로 바뀔 수 있음(tmOv, 3-19)
+const Ct = (S, card) => (card.tmOv ? { ...C(S, card), tm: card.tmOv } : C(S, card));
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
 // 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
 // 값이 없는 카드는 제한하지 않음
@@ -201,7 +203,7 @@ export function legalActions(S) {
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
   P.hand.forEach((c, h) => {
     if (!c) return;
-    const cd = { ...C(S, c), cost: costOf(S, c) };
+    const cd = { ...Ct(S, c), cost: costOf(S, c) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
     if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
@@ -294,7 +296,7 @@ function enchantUpkeep(S) {
   for (const P of [S.players[S.attacker], S.players[other(S.attacker)]]) {
     for (const F of S.players) F.ench.forEach((st, slot) => {
       const e = st.at(-1);
-      if (!e || e.owner !== P.i || e.placedTurn >= S.turn || !timingOk(C(S, e.card), role(S, F.i))) return;
+      if (!e || e.owner !== P.i || e.placedTurn >= S.turn || !timingOk(Ct(S, e.card), role(S, F.i))) return;
       e.ok = P.soul.t >= e.up;
       if (e.ok) P.soul.t -= e.up;
       if (e.up) ev(S, { e: 'enchantUpkeep', p: P.i, field: F.i, slot, up: e.up, paid: e.ok });
@@ -329,7 +331,7 @@ function enchantTick(S) {
 // ---------- 전투 ----------
 // 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
 function defFront(S, D) {
-  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(C(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
+  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(Ct(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
 }
 function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
@@ -384,7 +386,7 @@ function battle(S) {
     const u = A.field[s];
     if (!u || u.acted) continue;
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
-      if (!timingOk(C(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
+      if (!timingOk(Ct(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
       const y = defFront(S, D);
       if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
       continue;
@@ -492,7 +494,7 @@ function soulCost(S) {
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
-      u.stCoin = null;                                              // 상태로 늘린 코인 개수도 그 턴만
+      u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
   }
   tick(S, 'turn_start');                                          // "매턴" 효과(12-18 사용자: 소울코스트 때 이미 작동) — 원상복구 뒤라 다음 턴 내내 유지

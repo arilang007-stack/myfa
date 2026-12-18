@@ -79,6 +79,7 @@ export function supported(row, t = null) {
   if (op === 'generate_soul') return target === 'own_player' ? (soulArg(value) ? true : 'value') : 'target';
   if (op === 'modify_upkeep') return target === 'self' ? (upkeepArg(value) ? true : 'value') : 'target';
   if (op !== 'create_card' && !TARGETS.has(target)) return 'target';
+  if (op === 'change_race') return /^(permanent|persistent)$/.test(dur) && known(value.trim(), '종족') ? true : 'value';   // 3-19
   if (op === 'modify_stats' || op === 'set_stats') {
     if (TICK.includes(trigger) && /^(while_on_field|while_equipped|persistent)$/.test(dur) && parseStatValue(value)) return true;   // 매 턴 다시 거는 효과 = 그 턴만
     if (!parseStatValue(value) && !(op === 'modify_stats' && target === 'self' && sameExpr(value))) return 'value';
@@ -186,7 +187,9 @@ function apply(S, H, u, op, value, dur, ctx) {
   }
   if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
   if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
-  if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
+  if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }
+  if (op === 'change_race') { u.raceOv = value.trim(); H.ev({ e: 'race', p: u.owner, slot: u.slot, race: u.raceOv }); return; }   // 3-19: 영구 종족 변경
+  if (op === 'set_stats' && /^coin=\d+$/.test(value)) { u.stCoinSet = +value.slice(5); synergy(S, null); return; }   // 3-19: 코인 개수를 N으로(그 턴만)   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
   if (SYM_OPS.has(op)) { symDo(H, u, op, value, dur, ctx.src); return; }   // 기호(3-11)
   if (op === 'swap_stats') {                                        // AP↔HP 교환(3-10)
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'), d = parseDuration(dur) || { until: 'turn' }; u.dmg = 0;
@@ -571,12 +574,13 @@ export function synergy(S, H) {
   }
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
-    if (!u.coinAdd) { u.coinEff = null; continue; }
+    if (!u.coinAdd && u.stCoinSet == null) { u.coinEff = null; continue; }
+    const add = u.coinAdd || { ap: 0, dp: 0, hp: 0 };
     u.coinEff = {};
     for (const k of ['ap', 'dp', 'hp']) {
       const c = u.coin[k];
-      u.coinEff[k] = c ? { ...c, n: Math.max(0, Math.min(5, c.n + u.coinAdd[k])) } : null;
-      if (!c && u.coinAdd[k] && H) H.ev({ e: 'skip', id: u.card.id, op: 'modify_coin', why: 'no_coin' });
+      u.coinEff[k] = c ? { ...c, n: Math.max(0, Math.min(5, u.stCoinSet != null ? u.stCoinSet : c.n + add[k])) } : null;
+      if (!c && (add[k] || u.stCoinSet) && H) H.ev({ e: 'skip', id: u.card.id, op: 'modify_coin', why: 'no_coin' });
     }
   }
 }
@@ -588,7 +592,7 @@ export function synergy(S, H) {
 // c = { S, H, me, foe, owner, self, step }
 const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
 const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
-const cdOf = (c, x) => c.S.cards[x.card ? x.card.id : x.id];
+const cdOf = (c, x) => { const d = c.S.cards[x.card ? x.card.id : x.id]; return x.raceOv ? { ...d, race: x.raceOv } : d; };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
 const handCd = (c, P) => handCards(P).map(h => c.S.cards[h.id]);
 const condCache = new Map();
@@ -652,6 +656,9 @@ const COND_RULES = [
   [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
+  [/^카드이름글자수=(\d+)$/, m => ({ filter: (c, u) => cdOf(c, u).n.length === +m[1], pos: true, posAll: true })],   // 3-19
+  [/^아군필드(.+?)(종족|소속)유닛$/, m => known(m[1], m[2]) && F((c, u) => inGroup(cdOf(c, u), m[1], m[2]))],
+  [/^아군핸드(.+?)(종족|소속)(마법|유닛|아이템)1?$/, m => known(m[1], m[2]) && F((c, h) => { const d = cdOf(c, h); return d.t === { 마법: 'M', 유닛: 'U', 아이템: 'I' }[m[3]] && inGroup(d, m[1], m[2]); })],   // 핸드 카드 고르기
   [/^앞단계에서파괴한아군핸드아이템카드1?$/, () => ({ step: true, check: c => !!c.step.hid })],   // 3-18
   [/^적(군)?필드(.+?)(종족|소속)?유닛(이)?(존재|없음)$/, m => known(m[2], m[3] || '') && Ck(c => fieldU(c.foe).some(u => inGroup(cdOf(c, u), m[2], m[3] || '')) === (m[5] === '존재') && (m[5] === '존재' || !c.kc))],   // 없음: 같은 효과가 앞에서 파괴해서 없어진 경우는 "없음"이 아님(발동 때 이미 없었던 경우만)   // 3-18
   [/^적(군)?(.+?)(종족|소속)?유닛1?파괴$/, m => known(m[2], m[3] || '') && ({ step: true, check: c => c.step.ok && c.step.killed > 0 })],   // 3-18: 앞 단계에서 그 종족 유닛을 파괴함
@@ -741,6 +748,7 @@ export function parseCond(cond, st = false) {
     if (!hit) { ok = false; break; }
     if (hit.noop) continue;
     if (hit.step) K.step = true;
+    if (hit.posAll) K.posAll = true;
     if (hit.check) K.checks.push(hit.check);
     if (hit.filter) (hit.pos ? K.pos : K.filters).push(hit.filter);
   }
@@ -754,6 +762,10 @@ function condCtx(S, H, owner, ctx, prev) {
 function pickTargets(S, owner, target, ctx, K, c) {
   const ok = u => K.filters.every(f => f(c, u));
   let m, T;
+  if (K.posAll && (m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {      // 3-19: 번호 칸(1·2·3번)의 유닛이 조건을 만족해야 함(조건에 맞는 N번째가 아님)
+    const u = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner])[+m[2] - 1];
+    return u && ok(u) && K.pos.every(f => f(c, u)) ? [u] : [];
+  }
   if (K.filters.length && (m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {
     const u = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok)[+m[2] - 1]; T = u ? [u] : [];
   } else if (K.filters.length && (m = target.match(/^last_(enemy|ally)_field_unit$/))) {
@@ -1314,6 +1326,7 @@ function mexpr(text) {
 }
 // 수식 값 → (c, u) => 숫자로 바꾼 값 문자열. 숫자로 이미 읽히는 값이면 null
 function magicValue(op, value) {
+  if (op === 'set_stats') { const mc = value.match(/^coin=(.+)$/); if (mc && !/^\d+$/.test(mc[1])) { const f = mexpr(mc[1]); return f && ((c, u) => 'coin=' + Math.max(0, Math.min(5, f(c, u)))); } }   // 3-19: 코인 개수 = 수식
   if (op === 'modify_stats' || op === 'set_stats') {
     if (parseStatValue(value)) return null;
     const items = [];
@@ -1509,6 +1522,7 @@ function handParse(op, value, dur) {
   if (op === 'modify_stats' || op === 'set_stats') return parseStatValue(value);
   if (op === 'modify_level') return lvArg(value);
   if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true, ...(/아이템/.test(value) ? { item: true } : {}) } : null;
+  if (op === 'modify_game_turn') { const mm = value.trim().match(/^발동시점=(공방|공격|방어)턴$/); return mm ? { tm: mm[1] } : null; }   // 3-19: 핸드 마법의 발동시점 변경
   if (op === 'transform_card' && /^item=[^=;,·()]+$/.test(value.trim())) { const n = value.trim().slice(5); return nameId(n) ? { to: nameId(n), item: true } : null; }   // 3-13: 핸드 아이템 1장을 이 아이템으로
   if (op === 'transform_card') { const n = value.replace(/^(card|to)=/, '').trim(); return !/[=;,·()]/.test(n) && nameId(n) ? { to: nameId(n) } : null; }
   return null;
@@ -1516,7 +1530,8 @@ function handParse(op, value, dur) {
 function handApply(S, H, owner, target, h, op, value, dur) {
   const P = S.players[/^ally/.test(target) ? owner : 1 - owner], a = handParse(op, value, dur); if (!a) return;
   const perm = /^(permanent|persistent)$/.test(dur);
-  if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
+  if (a.tm) h.tmOv = a.tm;
+  else if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
   else if (op === 'modify_level') {
     const cd = S.cards[h.id], c0 = h.costOv || cd.cost || { a: {}, t: cd.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t };
     let lv = h.lvOv ?? (cd.lv || 0);
