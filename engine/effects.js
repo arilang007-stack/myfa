@@ -47,7 +47,7 @@ export function parseDuration(d) {
 const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant', 'on_status_start', 'on_status_end', 'turn_start', 'on_soul_cost']);
 const TICK = ['turn_start', 'on_soul_cost'];                       // 턴 시작·소울코스트(3-8): 필드 유닛·장착 아이템·백필드 지형
 const COMBAT_T = ['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy'];
-const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'last_enemy_field_unit', 'last_ally_field_unit',
+const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'both_sides', 'last_enemy_field_unit', 'last_ally_field_unit',
   ...[1, 2, 3, 4, 5].flatMap(n => [`enemy_field_unit_${n}`, `ally_field_unit_${n}`])]);
 
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
@@ -109,6 +109,7 @@ export function resolveTargets(S, owner, target, ctx) {
   if (target === 'slot_unit') return ctx.slotUnit && ctx.slotUnit.kind === 'U' ? [ctx.slotUnit] : [];
   if (target === 'all_enemies') return units(foe);
   if (target === 'all_allies') return units(me);
+  if (target === 'both_sides') return [...units(me), ...units(foe)];   // 3-19: 양 진영 필드 유닛 전부
   if (target === 'last_enemy_field_unit') return units(foe).slice(-1);
   if (target === 'last_ally_field_unit') return units(me).slice(-1);
   if (target === 'opponent') return ctx.foe ? [ctx.foe] : [];
@@ -706,6 +707,8 @@ const COND_RULES = [
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
   [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^아군소각장맨위카드가유닛$/, () => Ck(c => { const t = graveTop(c.S, c.me, c.src); return !!t && c.S.cards[t.id].t === 'U'; })],
+  [/^앞(행|단계)에서소환한유닛이(.+?)속성$/, m => ({ step: true, check: c => c.step.sat === m[2] })],
   [/^적필드마법1레벨(≤|<=)아군필드유닛1레벨$/, () => Ck(c => { const m = c.foe.field.find(x => x && x.kind === 'M'), u = c.me.field.find(x => x && x.kind === 'U'); return !!m && !!u && m.lv <= u.lv; })],   // 3-19
   [/^아군핸드빈공간존재$/, () => Ck(c => !handFull(c.me))],
   [/^(아군|적)핸드(아이템|유닛|마법)(카드)?(1)?(존재|없음|이있음|이없음|가있음|가없음)$/, m => Ck(c => {
@@ -765,7 +768,7 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, src: ctx.src, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
@@ -1371,16 +1374,26 @@ function magicSupported(row) {
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (!TARGETS.has(target)) return undefined;
   if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
-  if (op === 'move_card' && MAGIC_BOUNCE.test(value)) return true;   // 3-19: 적 필드 마법1을 적 핸드로
+  if (op === 'move_card' && (MAGIC_BOUNCE.test(value) || MAGIC_REVIVE.test(value))) return true;   // 3-19: 적 필드 마법1을 적 핸드로
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
 }
 // 실행: 처리했으면 앞 단계 결과 {ok, n, killed}, 아니면 null
-const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/;
+// 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
+const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
+const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if (op === 'move_card' && MAGIC_REVIVE.test(value)) {            // 3-19: 소각장 맨 위 유닛을 새 카드로 필드 맨 뒤(마지막 유닛 다음 빈칸)에 소환. 빈칸 없으면 실패
+    const top = graveTop(S, me, c.src), d = top && S.cards[top.id];
+    if (!d || d.t !== 'U') return { ok: true, n: 0, killed: 0 };
+    let last = -1; me.field.forEach((x, i) => { if (x) last = i; });
+    const slot = me.field.findIndex((x, i) => !x && i > last); if (slot < 0) return { ok: true, n: 0, killed: 0 };
+    me.grave.splice(me.grave.lastIndexOf(top), 1); H.summon(me, top.id, slot, {});
+    return { ok: true, n: 1, killed: 0, sat: d.at };
+  }
   if (op === 'move_card' && MAGIC_BOUNCE.test(value)) {            // 3-19: 적 필드 첫 마법을 원본 카드로 적 핸드로(꽉 차면 아무 일 없음)
     const m = foe.field.find(x => x && x.kind === 'M');
     if (!m || handFull(foe)) return { ok: true, n: 0, killed: 0 };

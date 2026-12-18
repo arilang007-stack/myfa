@@ -839,5 +839,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('적 필드 마법이 적 핸드로 돌아감', [P0.field.some(x => x && x.card.id === 'EM'), P0.hand.some(h => h && h.id === 'EM')], [false, true]); }
   }
 
+  { // 3-19: 리절렉션 = 소각장 맨 위 유닛 소환(필드 맨 뒤), 빛 속성이면 양쪽 필드 유닛 AP/HP +2(그 턴)
+    const RS = { ...T, RE: { n: '리절', t: 'M', lv: 1, tm: '공방', cost: { a: {}, t: 1 } },
+                 LU: { n: '빛유닛', t: 'U', lv: 1, at: '빛', race: '휴먼', aff: '없음', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { RE: [['activated', '아군 소각장 맨 위 카드가 유닛', 'last_ally_field_unit', 'move_card', 'from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1', 'instant', 'R1', ''],
+                      ['activated', '앞 행에서 소환한 유닛이 빛 속성', 'both_sides', 'modify_stats', 'ap=+2;hp=+2', 'n_turns:1', 'R1', '']] };
+    initCards(RS, FX);
+    eq('지원 범위: 리절렉션', FX.RE.map(r => supported(r, 'M')), [true, true]);
+    { const S = setup(); S.cards = RS; S.effects = FX; initCards(RS, FX); S.attacker = 0;
+      S.players[0].grave.push({ id: 'LU', k: 999 });
+      put(S, 0, 'RE', 3); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+      const P = S.players[0], u = P.field.find(x => x && x.kind === 'U');
+      eq('소각장 맨 위 빛 유닛이 필드로, 소각장에서 빠짐', [!!u && u.card.id, P.grave.some(g => g.k === 999)], ['LU', false]); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
