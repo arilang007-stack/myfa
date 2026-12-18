@@ -78,7 +78,7 @@ export function supported(row, t = null) {
   if (op === 'remove_ability') return target === 'self' && /섀도우/.test(value) ? true : 'operation';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
-  if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? true : 'value'; }
+  if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
   if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') ? true : 'value') : 'target';
   if (op === 'transform_card') return cardArg(value, 'U') ? true : 'value';
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
@@ -390,7 +390,7 @@ function buildRule(row) {
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
   if (u.sealed || !S.effects) return [];
-  let own = S.effects[u.card.id] || [], it = u.item ? (S.effects[u.item.id] || []) : [];
+  let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
   if (u.gsk) { const G = u.gsk.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...u.gsk.rows]; it = it.filter(r => !G.includes(r[0])); }
@@ -795,7 +795,11 @@ const skillArg = v => {
 };
 function grantSkill(S, H, u, name, dur, src) {
   if (!u || u.kind !== 'U') return;
-  const L = skillLib(S).m[name];
+  let L = skillLib(S).m[name];
+  if (!L && src && u.card.id === src) {                             // 섀도우로 자신에게 주는 기술: 카드에 적힌 'G' 행(3-7, 봉인부여 등)
+    const rows = (S.effects[src] || []).filter(r => (r[7] || '').includes('G'));
+    if (rows.length) L = { rows, atk: rows.some(r => r[0] === 'on_attack' || r[0] === 'on_kill') };
+  }
   if (!L) { H.ev({ e: 'skip', id: u.card.id, op: 'grant_skill', why: 'skill:' + name }); return; }
   // 아이템이 주는 기술: 아이템 자신에게 그 기술 행이 있으면 그것을 씀(skillRows가 처리), 없을 때만 기술 표
   if (dur === 'while_equipped' && src) {
@@ -1028,3 +1032,10 @@ function byName(S, name, t, rk) {
 // 만능능력(3차 강화 등): 유닛 효과에 "만능능력 부여"가 있으면 어떤 아이템이든 장착(3-7)
 const UNIV = /^skill=만능(능력)?$/;
 export const equipAll = (S, id) => !!S.effects && (S.effects[id] || []).some(r => r[3] === 'grant_skill' && UNIV.test(r[4]) && r[0] === 'passive');
+
+// 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
+let GIDX = null;
+function selfGrant(fx, eid) {
+  if (!GIDX || GIDX.fx !== fx) { GIDX = { fx, s: new Set() }; for (const id in fx) for (const r of fx[id]) if ((r[7] || '').includes('G')) GIDX.s.add(r[6]); }
+  return GIDX.s.has(eid);
+}

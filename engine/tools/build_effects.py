@@ -65,6 +65,16 @@ def partners(cond):
         return None                                    # 못 찾은 이름이 있으면 실행 안 함
     return out
 
+def self_grant(rows, c):
+    # 같은 효과 안에 "섀도우로 자신에게 X 기술 부여"가 있고 카드의 특수기술에 X가 없으면 그 효과의 전투 행은 X의 행
+    sk = (CARDS.get(c, {}).get('sk') or '').split('/')
+    if sk != ['일반공격']: return False             # 자기 기술이 있는 카드는 전투 행이 자기 기술 것(행을 나눌 근거 없음)
+    for r in rows:
+        if r['trigger'] == 'activated' and r['operation'] == 'grant_skill' and r['target'] == 'self':
+            m = re.match(r'skill=([^;]+?)(\s*(공격|방어)?기술.*)?$', r['value'])
+            if m and m.group(1).strip() not in sk: return True
+    return False
+
 out = collections.defaultdict(list)
 AB = {}                                     # 카드ID → {'sh': [섀도우], 'hero': 히어로 능력} (engine/data/abilities.json)
 def ab_of(c): return AB.setdefault(c, {'sh': []})
@@ -92,6 +102,9 @@ for u in U:
             if r['operation'] in ('none', 'cosmetic'): continue
             row = [r['trigger'], r['condition'], target(r), r['operation'], r['value'], r['duration'],
                    r['effect_id'], 'B' if base_rule(c, r) else flags(r, taunt and r['trigger'] == 'on_attack')]
+            # 섀도우로 자기에게 주는 기술(예: 봉인부여 → 봉인)의 전투 행: 카드 자신의 기술이 아니므로 'G'(부여받았을 때만, 3-7 사용자)
+            if row[0] in COMBAT | {'on_destroy'} and CARDS.get(c, {}).get('t') == 'U' and self_grant(rows, c):
+                row[7] += 'G'
             t = tag.get(id(r)) if CARDS.get(c, {}).get('t') == 'U' else None
             if t:                                       # 섀도우 행 'S', 히어로 능력 행 'H' + 그 능력에 행 번호 기록
                 row[7] += t[0]

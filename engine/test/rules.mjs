@@ -501,6 +501,23 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const S = setup(); S.cards = MC8; S.effects = FX8; put(S, 0, 'UV', 0); S.players[0].hand.push(card('SW'));
     eq('만능능력 유닛은 계열이 달라도 장착', legalActions(S).some(a => a.t === 'item'), true);
   }
+  // 분노한로드(12-18 사용자): 기본은 일반공격, 섀도우 쓰면 그 턴만 봉인. 봉인 공격 = 상대 기술은 그 턴만 일반공격, 능력은 영구 제거
+  { const MCa = { ...MC, RL: { n: '분노한로드', t: 'U', lv: 1, at: '암흑', race: '휴먼', aff: '없음', sk: '일반공격', st: '1 / 0 / 20', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+                  TG: { n: '기술자', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', sk: '시험공격', st: '0 / 0 / 20', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FXa = { RL: [['activated', '비용 ○', 'self', 'grant_skill', 'skill=봉인 공격기술', 'n_turns:1', 'X72', 'S'],
+                       ['on_attack', 'AP 1 이상 공격시', 'opponent', 'replace_skill', 'skill=일반공격', 'n_turns:1', 'X72', 'G'],
+                       ['on_attack', 'AP 1 이상 공격시', 'opponent', 'remove_ability', '섀도우·히어로·강화능력·상태부여', 'permanent', 'X72', 'G']],
+                  TG: [['on_defend', '', 'self', 'modify_stats', 'dp=+1', 'n_turns:1', 'T1', '']] };
+    const go = useSh => { const S = setup(); S.cards = MCa; S.effects = FXa; initCards(MCa, FXa);
+      S.ab = { RL: { sh: [{ n: '봉인부여', kind: '스킬', c: { b: 0, o: 1 }, inc: null, once: false, nr: false, rows: [0] }] } };
+      put(S, 0, 'RL', 0); if (useSh) act(S, { t: 'shadow', slot: 0, k: 0 }); act(S, { t: 'ready' });
+      put(S, 1, 'TG', 0); S.players.forEach(Q => { Q.back = []; }); act(S, { t: 'ready' }); return S; };
+    { const S = go(false), t = S.players[1].field[0];
+      eq('섀도우 안 쓰면 일반공격(봉인 없음)', [!!t.sealed, !!t.noAbility], [false, false]); }
+    { const S = go(true), t = S.players[1].field[0], r = S.players[0].field[0];
+      eq('섀도우 쓰면 봉인: 상대 기술은 그 턴만, 능력은 영구', [t.sealed, t.noAbility, r.gsk], [undefined, true, null]);
+      eq('봉인 때 상대 방어기술 안 나감', S.log.some(e => e.e === 'skill' && e.eff === 'T1'), false); }
+  }
   { const S = setup(); S.cards = MC; initCards(MC, {}); S.effects = {}; const P = S.players[0];
     const R2 = ['on_attack', 'AP1 이상', 'own_player', 'generate_soul', 'type=무소울;count=-1;when=next_turn', 'instant', 'Z', ''];
     eq('솔감소 행 지원', supported(R2, 'U'), true);
