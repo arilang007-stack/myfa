@@ -1219,7 +1219,7 @@ const MQ = [
   [/^(아군·적군|아군적군|양쪽)?필드빈(공간|칸)수$|^남은빈공간$/, c => empties(c.me) + empties(c.foe)],
   [/^아군·적군필드빈(공간|칸)수$/, c => empties(c.me) + empties(c.foe)],
   [/^적(군)?필드빈(공간|칸)수$/, c => empties(c.foe)], [/^아군필드빈(공간|칸)수$/, c => empties(c.me)],
-  [/^전투필드\d+칸중양쪽모두빈공간수$/, c => c.me.field.filter((x, i) => !x && !c.foe.field[i]).length],   // 같은 번호 칸이 양쪽 다 빈 줄 수(Claude 판단)
+  [/^전투필드\d+칸중양쪽모두빈공간수$/, c => empties(c.me) + empties(c.foe)],   // 폭풍우: 아군 빈 칸 + 적군 빈 칸(12-18 사용자: 2칸씩이면 4)
   [/^감소한AP\+DP합$/, (c, u) => (u && u.lastCut) || 0],
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
   [/^아군핸드카드수$/, c => c.me.hand.length], [/^적(군)?핸드카드수$/, c => c.foe.hand.length],
