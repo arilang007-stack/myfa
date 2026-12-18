@@ -125,7 +125,7 @@ export function resolveTargets(S, owner, target, ctx) {
 // hooks: { ev(e), destroy(P, u, why), stat(u,k) } — game.js가 넘김
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const rows = (S.effects && S.effects[cardId]) || [];
-  const step = {};                                                  // 효과 ID별 앞 단계 결과 {ok, n, killed, skipped}
+  const step = {}, kc = {};                                         // 효과 ID별 앞 단계 결과 {ok, n, killed, skipped} / 지금까지 이 효과가 파괴한 수(3-18)
   for (let ri = 0; ri < rows.length; ri++) {
     const row = rows[ri];
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
@@ -141,9 +141,9 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
-    c.fromHand = !!ctx.fromHand;
+    c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
-    { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
+    { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
       const P = S.players[owner];
       if (op === 'modify_hero_point') heroPoint(S, H, owner, value, cardId, cond);
@@ -160,9 +160,9 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
     const mv = magicValue(op, value);
-    let killed = 0;
-    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u; apply(S, H, u, op, mv ? mv(c, u) : value, dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) killed++; }
-    step[eid] = { ok: true, n: T.length, killed };
+    let killed = 0, klv;
+    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv; apply(S, H, u, op, mv ? mv(c, u) : value, dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) klv = lv0; } }
+    step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
     H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
 }
@@ -433,6 +433,13 @@ function buildRule(row) {
     };
     return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
   }
+  if (op === 'create_card' && target === 'ally_empty_slot' && !poolIds(value) && GROUPS) {   // 3-18: 유닛이 아닌 카드는 필드에 못 놓음 → 핸드 빈칸에 생성(뷰티플라워 "핸드 빈공간에 꽃밭 1장 생성")
+    const mm = value.trim().match(/^(\S+?)( 1장| 생성)$/), id = mm && nameId(mm[1]);
+    if (id && GROUPS.src[id].t !== 'U') {
+      const make = (c, me, H) => { const P = c.S.players[me.owner]; if (handFull(P)) return 0; handAdd(P, { id, k: c.S.uid++, made: true, by: c.eid }); H.ev({ e: 'toHand', p: me.owner, id }); return 1; };
+      return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
+    }
+  }
   if (HANDT.test(target)) {                                         // 핸드 대상(3-12)
     if (!handParse(op, value, d)) return 'value';
     const gate = STRIKER.has(trigger) && /^enemy_/.test(target) && !atoms.some(a => a.noGate);
@@ -645,6 +652,10 @@ const COND_RULES = [
   [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
+  [/^앞단계에서파괴한아군핸드아이템카드1?$/, () => ({ step: true, check: c => !!c.step.hid })],   // 3-18
+  [/^적(군)?필드(.+?)(종족|소속)?유닛(이)?(존재|없음)$/, m => known(m[2], m[3] || '') && Ck(c => fieldU(c.foe).some(u => inGroup(cdOf(c, u), m[2], m[3] || '')) === (m[5] === '존재') && (m[5] === '존재' || !c.kc))],   // 없음: 같은 효과가 앞에서 파괴해서 없어진 경우는 "없음"이 아님(발동 때 이미 없었던 경우만)   // 3-18
+  [/^적(군)?(.+?)(종족|소속)?유닛1?파괴$/, m => known(m[2], m[3] || '') && ({ step: true, check: c => c.step.ok && c.step.killed > 0 })],   // 3-18: 앞 단계에서 그 종족 유닛을 파괴함
+  [/^아군(.+?)(종족|소속)?유닛$/, m => known(m[1], m[2] || '') && F((c, u) => inGroup(cdOf(c, u), m[1], m[2] || ''))],   // 3-18: 대상 고르기(아군 그 종족 유닛)
   [/^핸드에서(필드로)?(직접)?소환(시)?$/, () => Ck(c => !!c.fromHand)],   // 3-17: 핸드에서 낸 소환만(효과로 소환된 유닛은 아님)
   [/^Turn1의자리수(홀수|짝수)$/, m => Ck(c => ((c.turn ?? c.S.turn) % 10) % 2 === (m[1] === '홀수' ? 1 : 0))],
   [/^(현재)?턴(=|≥|>=)(\d+)$/, m => Ck(c => cmp(c.turn ?? c.S.turn, m[2], +m[3]))],
@@ -1259,6 +1270,8 @@ const nameId = n => {                                            // 이름 → �
   if (!NAMEANY || NAMEANY.src !== GROUPS.src) { NAMEANY = { src: GROUPS.src, m: {} }; for (const id of Object.keys(GROUPS.src).sort()) { const d = GROUPS.src[id]; if (!(d.n in NAMEANY.m)) NAMEANY.m[d.n] = id; } }
   return NAMEANY.m[n.trim()] || null;
 };
+const UNIT_KILL = /^적 필드 (.+?) (?:종족 )?유닛1 파괴$/;                  // 3-18: 적 필드의 그 종족·소속 유닛 중 앞에서 첫 유닛 파괴
+const HAND_REGEN = 'card=앞 단계에서 파괴한 아군 핸드 아이템 카드1;to=아군 핸드';   // 3-18: 성직자암살 — 파괴한 아이템을 새로 만들어 핸드에
 const KILL_LV = /^card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×(\d+)$/;   // 3-13
 const isMagicKill = (target, op, value) => op === 'destroy' && (target === 'slot_card' || target === 'enemy_field_unit_1')
   && (/^(target=)?적(군)?\s*필드\s*마법\s*1?$/.test(value) || (target === 'slot_card' && value === '') || KILL_LV.test(value));
@@ -1276,6 +1289,7 @@ const MQ = [
   [/^적(군)?필드빈(공간|칸)수$/, c => empties(c.foe)], [/^아군필드빈(공간|칸)수$/, c => empties(c.me)],
   [/^전투필드\d+칸중양쪽모두빈공간수$/, c => empties(c.me) + empties(c.foe)],   // 폭풍우: 아군 빈 칸 + 적군 빈 칸(12-18 사용자: 2칸씩이면 4)
   [/^감소한AP\+DP합$/, (c, u) => (u && u.lastCut) || 0],
+  [/^파괴(된|한)?(적(군)?(필드)?)?(유닛|마법)1?(의)?레벨$/, c => c.step.lv || 0],   // 3-18: 앞 단계에서 파괴한 유닛·마법의 레벨
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
 ];
@@ -1326,6 +1340,8 @@ const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환)$/;
 function magicSupported(row) {
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
+  { const uk = op === 'destroy' && target === 'enemy_field_unit_1' && value.match(UNIT_KILL); if (uk) return known(uk[1], '') ? true : 'value'; }   // 3-18
+  if (op === 'create_card' && target === 'own_player' && value === HAND_REGEN) return true;
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target)) return TERR.test(value) ? true : 'value';
   if (op === 'create_card' && target === 'own_player') { if (poolIds(value)) return true; const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
@@ -1347,6 +1363,17 @@ function magicRun(S, H, owner, row, c, ctx) {
     const kl = value.match(KILL_LV);                                 // 레벨 한도: 아군 남은 무소울 × N (넘으면 파괴 실패)
     if (kl && m.lv > me.soul.t * +kl[1]) return { ok: true, n: 0, killed: 0 };
     H.destroy(foe, m, 'effect'); return { ok: true, n: 1, killed: 1, lv: m.lv };
+  }
+  { const uk = op === 'destroy' && target === 'enemy_field_unit_1' && value.match(UNIT_KILL);
+    if (uk) {
+      const t = fieldU(foe).find(u => inGroup(cdOf(c, u), uk[1], ''));
+      if (!t) return { ok: true, n: 0, killed: 0 };
+      const lv = t.lv; if (!hpProtected(t)) H.destroy(foe, t, 'effect');
+      const dead = foe.field[t.slot] !== t; return { ok: true, n: 1, killed: dead ? 1 : 0, ...(dead ? { lv } : {}) };
+    } }
+  if (op === 'create_card' && target === 'own_player' && value === HAND_REGEN) {
+    const id = c.step.hid; if (!id || handFull(me)) return { ok: true, n: 0, killed: 0 };
+    handAdd(me, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: owner, id }); return { ok: true, n: 1, killed: 0 };
   }
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target) && TERR.test(value)) {   // 앞(1번)부터
     const P = target.startsWith('ally') ? me : foe, n = +((value.match(/count=(\d+)/) || [])[1] || 1); let k = 0;
@@ -1371,8 +1398,9 @@ function magicRun(S, H, owner, row, c, ctx) {
     const ok2 = pa.item ? (h => S.cards[h.id].t === 'I' && ok(h)) : ok;
     let L = handTargets(S, owner, target, op, ok2);
     if (pa.item || (pa.kill && /count=1/.test(value))) L = L.slice(0, 1);   // 3-13: 1장만
+    const hid = L[0] && L[0].id;
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
-    return { ok: true, n: L.length, killed: 0 };
+    return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
   }
   if (op === 'modify_lp' && target === 'enemy_player') { foe.lp = Math.max(0, foe.lp + +value.split('=')[1]); return { ok: true, n: 1, killed: 0 }; }
   return null;
@@ -1468,7 +1496,7 @@ function handTargets(S, owner, target, op, ok = () => true) {
   return m[2] === 'all' ? L : L.slice(0, 1);
 }
 const HAND_DUR = /^(hand_then_1turn|instant|n_turns:\d+|permanent|persistent|this_attack)$/;
-const HAND_KILL = /^(|count=1|count=1;target=아군 핸드 카드|target=아군 핸드 카드1|핸드 카드1 소각|적 핸드 카드 1 소각|아군 핸드 유닛1 파괴|소각|count=1;from=hand)$/;
+const HAND_KILL = /^(|target=아군 핸드 아이템 카드1|count=1|count=1;target=아군 핸드 카드|target=아군 핸드 카드1|핸드 카드1 소각|적 핸드 카드 1 소각|아군 핸드 유닛1 파괴|소각|count=1;from=hand)$/;
 function lvArg(v) {
   let m;
   if ((m = v.match(/^level=([+\-])(\d+)(?:;filter=무소울부터, 최소 (\d+)레벨)?$/))) return { d: (m[1] === '-' ? -1 : 1) * +m[2], min: m[3] != null ? +m[3] : 1 };
@@ -1480,7 +1508,7 @@ function handParse(op, value, dur) {
   if (!HAND_DUR.test(dur || '')) return null;
   if (op === 'modify_stats' || op === 'set_stats') return parseStatValue(value);
   if (op === 'modify_level') return lvArg(value);
-  if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true } : null;
+  if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true, ...(/아이템/.test(value) ? { item: true } : {}) } : null;
   if (op === 'transform_card' && /^item=[^=;,·()]+$/.test(value.trim())) { const n = value.trim().slice(5); return nameId(n) ? { to: nameId(n), item: true } : null; }   // 3-13: 핸드 아이템 1장을 이 아이템으로
   if (op === 'transform_card') { const n = value.replace(/^(card|to)=/, '').trim(); return !/[=;,·()]/.test(n) && nameId(n) ? { to: nameId(n) } : null; }
   return null;

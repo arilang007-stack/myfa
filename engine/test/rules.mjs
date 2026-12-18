@@ -792,5 +792,40 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('소울이 0이어도 낮은 레벨 아이템만 장착 가능', L.map(a => S.players[0].hand[a.h].id), ['LI']);
     act(S, L[0]); eq('소울 안 쓰고 장착', [S.players[0].field[0].item.id, S.players[0].soul.t], ['LI', 0]); }
 
+
+  // ---------- 3-18: 파괴한 유닛 레벨 값 · 핸드 아이템 재생성 · 핸드에 생성(꽃밭) ----------
+  { const MP = { ...T, PE: { n: '펭귄', t: 'U', lv: 3, at: '물', race: '펭귄', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 BE: { n: '큰유닛', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 TH: { n: '투척', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, FL: { n: '꽃밭', t: 'L', lp: 1, prod: { a: { 숲: 1 }, t: 1 } },
+                 BF: { n: '뷰티', t: 'U', lv: 1, at: '숲', race: '플랜트', aff: '없음', st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                 AS: { n: '암살', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = { TH: [['activated', '적 필드 펭귄 종족 유닛 존재', 'enemy_field_unit_1', 'destroy', '적 필드 펭귄 유닛1 파괴', 'instant', 'T1', ''],
+                      ['activated', '적 펭귄 유닛 파괴', 'all_enemies', 'modify_stats', 'ap=-(파괴 유닛 레벨);hp=-(파괴 유닛 레벨)', 'n_turns:1', 'T1', ''],
+                      ['activated', '적 필드 펭귄 종족 유닛 없음; 아군 펭귄 유닛', 'all_allies', 'modify_stats', 'ap=+3;hp=+3', 'n_turns:1', 'T1', '']],
+                 BF: [['on_destroy', '자신 파괴시', 'ally_empty_slot', 'create_card', '꽃밭 1장', 'instant', 'B1', '']],
+                 AS: [['activated', '', 'slot_card', 'destroy', 'target=적군 필드 마법1', 'instant', 'A1', ''],
+                      ['activated', '적 필드 마법1 파괴 실패', 'ally_hand_card_one', 'destroy', 'target=아군 핸드 아이템 카드1', 'instant', 'A1', ''],
+                      ['activated', '앞 단계에서 파괴한 아군 핸드 아이템 카드 1', 'own_player', 'create_card', 'card=앞 단계에서 파괴한 아군 핸드 아이템 카드1;to=아군 핸드', 'instant', 'A1', '']] };
+    initCards(MP, FX);
+    eq('지원 범위: 강한펭귄투척·뷰티플라워·성직자암살', [...FX.TH, ...FX.BF, ...FX.AS].map((r, i) => supported(r, i < 3 ? 'M' : i < 4 ? 'U' : 'M')), Array(7).fill(true));
+    { const S = setup(); S.cards = MP; S.effects = FX; initCards(MP, FX); S.attacker = 1;      // 시전자 = 공격자(1번), 적 = 0번
+      put(S, 1, 'TH', 3); act(S, { t: 'ready' }); put(S, 0, 'BE', 0); put(S, 0, 'PE', 1); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      const fx = S.log.filter(e => e.e === 'effect' && e.eff === 'T1');
+      eq('적 펭귄 파괴(레벨 3) 뒤 적 필드 유닛 전체 AP/HP -3, 아군 보너스는 안 줌', [S.players[0].field.filter(x => x && x.card.id === 'PE').length, fx.map(e => e.op + ':' + e.n + ':' + (e.cond === false))], [0, ['destroy:1:false', 'modify_stats:1:false', 'modify_stats:0:true']]); }
+    { const S = setup(); S.cards = MP; S.effects = FX; initCards(MP, FX); S.attacker = 1;
+      put(S, 1, 'PE', 0); put(S, 1, 'TH', 3); act(S, { t: 'ready' }); put(S, 0, 'BE', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      const fx = S.log.filter(e => e.e === 'effect' && e.eff === 'T1');
+      eq('적에 펭귄이 없으면 아군 펭귄 +3', fx.map(e => e.op + ':' + e.n + ':' + (e.cond === false)), ['destroy:0:true', 'modify_stats:0:true', 'modify_stats:1:false']); }
+    { const S = setup(); S.cards = MP; S.effects = FX; initCards(MP, FX); S.attacker = 1;
+      put(S, 1, 'BE', 0); act(S, { t: 'ready' }); put(S, 0, 'BF', 0);       // 방어자(0번) 뷰티플라워가 BE에게 맞아 죽음
+      S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      eq('뷰티플라워가 맞아 죽으면 핸드 빈칸 앞에서부터 꽃밭 1장', S.players[0].hand.filter(Boolean).map(h => h.id).filter(x => x === 'FL'), ['FL']); }
+    { const S = setup(['U', 'I']); S.cards = MP; S.effects = FX; initCards(MP, FX); S.attacker = 0;
+      const old = S.players[0].hand[1]; old.costAdd = 3;
+      put(S, 0, 'AS', 0); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+      const P = S.players[0], nw = P.hand[1];
+      eq('적 마법이 없어 실패 → 핸드 첫 아이템을 소각하고 새로 재생성(변경 없는 새 카드)', [P.grave.some(g => g.id === 'I' && g.k === old.k), nw && nw.id, nw && nw.k !== old.k, nw && nw.costAdd], [true, 'I', true, undefined]); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
