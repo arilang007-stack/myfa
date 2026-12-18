@@ -827,5 +827,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('적 마법이 없어 실패 → 핸드 첫 아이템을 소각하고 새로 재생성(변경 없는 새 카드)', [P.grave.some(g => g.id === 'I' && g.k === old.k), nw && nw.id, nw && nw.k !== old.k, nw && nw.costAdd], [true, 'I', true, undefined]); }
   }
 
+  { // 3-19: 마법봉인 = 적 필드 마법을 원본 카드로 적 핸드로
+    const MB = { ...T, SE: { n: '봉인', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, EM: { n: '적마법', t: 'M', lv: 1, tm: '방어', cost: { a: {}, t: 1 } },
+                 BE: { n: '큰유닛', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { SE: [['activated', '', 'enemy_field_unit_1', 'move_card', 'card=적 필드 마법1;to=적 핸드 빈공간', 'instant', 'S1', '']] };
+    initCards(MB, FX);
+    eq('지원 범위: 마법봉인', supported(FX.SE[0], 'M'), true);
+    { const S = setup(); S.cards = MB; S.effects = FX; initCards(MB, FX); S.attacker = 1;
+      put(S, 1, 'SE', 3); act(S, { t: 'ready' }); put(S, 0, 'EM', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      const P0 = S.players[0];
+      eq('적 필드 마법이 적 핸드로 돌아감', [P0.field.some(x => x && x.card.id === 'EM'), P0.hand.some(h => h && h.id === 'EM')], [false, true]); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

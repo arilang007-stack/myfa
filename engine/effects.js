@@ -706,6 +706,7 @@ const COND_RULES = [
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
   [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
+  [/^적필드마법1레벨(≤|<=)아군필드유닛1레벨$/, () => Ck(c => { const m = c.foe.field.find(x => x && x.kind === 'M'), u = c.me.field.find(x => x && x.kind === 'U'); return !!m && !!u && m.lv <= u.lv; })],   // 3-19
   [/^아군핸드빈공간존재$/, () => Ck(c => !handFull(c.me))],
   [/^(아군|적)핸드(아이템|유닛|마법)(카드)?(1)?(존재|없음|이있음|이없음|가있음|가없음)$/, m => Ck(c => {
     const T = { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[2]], has = handCd(c, sideOf(c, m[1])).some(d => d.t === T);
@@ -1370,14 +1371,22 @@ function magicSupported(row) {
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (!TARGETS.has(target)) return undefined;
   if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
+  if (op === 'move_card' && MAGIC_BOUNCE.test(value)) return true;   // 3-19: 적 필드 마법1을 적 핸드로
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
 }
 // 실행: 처리했으면 앞 단계 결과 {ok, n, killed}, 아니면 null
+const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/;
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if (op === 'move_card' && MAGIC_BOUNCE.test(value)) {            // 3-19: 적 필드 첫 마법을 원본 카드로 적 핸드로(꽉 차면 아무 일 없음)
+    const m = foe.field.find(x => x && x.kind === 'M');
+    if (!m || handFull(foe)) return { ok: true, n: 0, killed: 0 };
+    foe.field[m.slot] = null; handAdd(foe, { id: m.card.id, k: S.uid++ }); H.ev({ e: 'bounce', p: foe.i, id: m.card.id });
+    return { ok: true, n: 1, killed: 0 };
+  }
   if (isMagicKill(target, op, value)) {                            // 적 필드 마법 1(앞에서부터 첫 마법) 파괴
     const m = foe.field.find(x => x && x.kind === 'M');
     if (!m) return { ok: true, n: 0, killed: 0 };
