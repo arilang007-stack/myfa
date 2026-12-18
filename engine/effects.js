@@ -789,11 +789,11 @@ const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
 function auraSupported(row) {
   const [, cond, target, op, value, dur] = row;
-  if (op !== 'modify_stats') return 'operation';
+  if (op !== 'modify_stats' && op !== 'modify_coin') return 'operation';
   if (!AURA_T.has(target)) return 'target';
   if (!AURA_D.has(dur)) return 'duration';
-  const v = parseStatValue(value);
-  if (!v || Object.values(v).some(x => x.op === '=')) return 'value';
+  if (op === 'modify_coin') { if (!SYN_C.test(value)) return 'value'; }       // 코인 확률·코인 개수(상성과 같은 표기)
+  else { const v = parseStatValue(value); if (!v || Object.values(v).some(x => x.op === '=')) return 'value'; }
   const K = cond ? parseCond(cond) : null;
   if (cond && (!K || K.pos.length || K.step)) return 'condition';
   return true;
@@ -809,6 +809,15 @@ function auras(S, H, all) {
       if (!K.checks.every(f => f(c))) continue;
       const fld = c.me.field.filter(x => x && x.kind === 'U'), good = t => K.filters.every(f => f(c, t));
       const T = row[2] === 'all_allies' ? fld.filter(good) : row[2] === 'ally_field_unit_1' ? fld.filter(good).slice(0, 1) : good(u) ? [u] : [];
+      if (row[3] === 'modify_coin') {
+        for (const t of T) for (const kv of row[4].split(';')) {
+          const [k, x] = kv.split('=');
+          if (k === 'coin_rate') { t.synRate += +x.replace('%', '') / 100; continue; }
+          t.coinAdd = t.coinAdd || { ap: 0, dp: 0, hp: 0 };
+          for (const st of k === 'coin' ? ['ap', 'dp', 'hp'] : [k.slice(0, 2)]) t.coinAdd[st] += +x;
+        }
+        continue;
+      }
       const v = parseStatValue(row[4]);
       for (const t of T) for (const k in v) t.mods.push({ s: k, d: v[k].v, until: 'aura', src: 'aura' });
     }
