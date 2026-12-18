@@ -61,7 +61,7 @@ export function supported(row, t = null) {
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
-  if (!TARGETS.has(target)) return 'target';
+  if (op !== 'create_card' && !TARGETS.has(target)) return 'target';
   if (op === 'modify_stats' || op === 'set_stats') {
     if (!parseStatValue(value)) return 'value';
     if (!parseDuration(dur)) return 'duration';
@@ -71,6 +71,10 @@ export function supported(row, t = null) {
   if (op === 'destroy') return /^(|count=1|상대 유닛 파괴)$/.test(value) ? true : 'value';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
+  if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? true : 'value'; }
+  if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') ? true : 'value') : 'target';
+  if (op === 'transform_card') return cardArg(value, 'U') ? true : 'value';
+  if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
   return 'operation';
 }
 
@@ -114,6 +118,10 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
+    if (op === 'create_card') {                                       // 생성: 대상 = 놓을 자리
+      const made = createCard(S, H, owner, target, value, ctx);
+      step[eid] = { ok: true, n: made, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: made }); continue;
+    }
     const T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     let killed = 0;
     for (const u of T) { const was = S.players[u.owner].field[u.slot] === u; apply(S, H, u, op, value, dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) killed++; }
@@ -130,6 +138,9 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
   }
+  if (op === 'grant_skill') { grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
+  if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
+  if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'modify_stats' || op === 'set_stats') {
     const v = parseStatValue(value), d = ctx.stateApp && /^n_turns:/.test(dur) ? { until: 'turn' } : parseDuration(dur);  // 상태 효과는 한 번 발동 = 그 턴
     for (const k in v) {
@@ -320,6 +331,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return 'value';
   }
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
+  if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(d0) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? { phase: 'post', run: (c, u, H) => grantSkill(c.S, H, u, n, d0) } : 'value'; }
   if (op === 'apply_status') { const a = statusArg(value, d0); return a ? { phase: 'post', run: (c, u, H) => giveStatus(c.S, H, u, a.name, a.turns, c.src, c.eid) } : 'value'; }
   return 'operation';
 }
@@ -352,8 +364,10 @@ function buildRule(row) {
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
   if (u.sealed || !S.effects) return [];
-  const own = S.effects[u.card.id] || [], it = u.item ? (S.effects[u.item.id] || []) : [];
+  let own = S.effects[u.card.id] || [], it = u.item ? (S.effects[u.item.id] || []) : [];
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
+  // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
+  if (u.gsk) { const G = u.gsk.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...u.gsk.rows]; it = it.filter(r => !G.includes(r[0])); }
   const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]));
   return [...own.filter(r => triggers.includes(r[0]) && !(iA && A.includes(r[0])) && !(iD && D.includes(r[0]))),
           ...it.filter(r => triggers.includes(r[0]))];
@@ -469,9 +483,9 @@ const handCd = (c, P) => P.hand.map(h => c.S.cards[h.id]);
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
-export function initCards(cards) {
-  if (GROUPS && GROUPS.src === cards) return;
-  GROUPS = { src: cards, race: new Set(), aff: new Set(), name: new Set() };
+export function initCards(cards, effects = null) {
+  if (GROUPS && GROUPS.src === cards && (!effects || GROUPS.fx === effects)) return;
+  GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
   condCache.clear();
 }
@@ -488,7 +502,7 @@ const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o =
 const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
 const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
 const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
-const hasSkill = (c, u) => !u.sealed && (cdOf(c, u).sk || '일반공격') !== '일반공격';
+const hasSkill = (c, u) => !u.sealed && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
 const COND_RULES = [
@@ -680,12 +694,80 @@ export function statusTick(S, H) {
     const P = S.players[i];
     for (let slot = P.field.length - 1; slot >= 0; slot--) {
       const u = P.field[slot];
-      if (!u || u.kind !== 'U' || !u.st) continue;
-      for (const s of [...u.st]) {
+      if (!u || u.kind !== 'U') continue;
+      for (const s of [...(u.st || [])]) {
         if (P.field[slot] !== u) break;
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
+      if (P.field[slot] === u) skillTick(S, H, u);
     }
   }
 }
 export const stunned = u => (u.st || []).some(x => STATUS[x.name] && STATUS[x.name].stun);
+
+// ======================= 3-4단계 2차: 기술 부여·카드 생성·교체·장착 =======================
+// 기술 부여: 값 "skill=이름". 그 기술만 가진 유닛 카드의 전투 행을 기술 표로 씀(가장 행이 적은 카드). 일반공격 = 행 없음.
+const GRANT_DUR = /^(n_turns:\d+|permanent|persistent|this_attack|this_turn|instant|while_equipped)$/;
+let SKLIB = null;
+function skillLib(S) {
+  if (SKLIB && SKLIB.src === S.cards) return SKLIB;
+  SKLIB = { src: S.cards, m: { 일반공격: { rows: [], atk: true } } };
+  const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
+  for (const id in S.cards) {
+    const d = S.cards[id], nm = d.sk;
+    if (d.t !== 'U' || !nm || nm === '일반공격' || /[\/,·]/.test(nm)) continue;
+    const rows = (S.effects[id] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]);
+    if (!rows.length || rows.some(r => typeof combatRule(r) === 'string')) continue;
+    const cur = SKLIB.m[nm];
+    if (!cur || rows.length < cur.rows.length) SKLIB.m[nm] = { rows, atk: rows.some(r => A.includes(r[0])) };
+  }
+  return SKLIB;
+}
+const skillArg = v => { const m = v.match(/^skill=([^;]+)$/); return m ? m[1].trim() : null; };
+function grantSkill(S, H, u, name, dur, src) {
+  if (!u || u.kind !== 'U') return;
+  const L = skillLib(S).m[name];
+  if (!L) { H.ev({ e: 'skip', id: u.card.id, op: 'grant_skill', why: 'skill:' + name }); return; }
+  // 아이템이 주는 기술: 아이템 자신에게 그 기술 행이 있으면 그것을 씀(skillRows가 처리), 없을 때만 기술 표
+  if (dur === 'while_equipped' && src) {
+    const G = L.atk ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy'];
+    if ((S.effects[src] || []).some(r => G.includes(r[0]))) return;
+  }
+  const left = /^n_turns:(\d+)$/.test(dur) ? +dur.slice(8) : /^(this_attack|this_turn|instant)$/.test(dur) ? 1 : Infinity;
+  u.gsk = { name, rows: L.rows, atk: L.atk, left, src: dur === 'while_equipped' ? src : null };
+  if (L.atk) u.sealed = false;                                     // 새 공격기술을 얻으면 봉쇄 상태도 새 기술로
+  H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left });
+}
+// 소울코스트마다 부여 기술 남은 턴 감소 (statusTick에서 부름)
+function skillTick(S, H, u) { if (u.gsk && u.gsk.left !== Infinity && --u.gsk.left <= 0) { H.ev({ e: 'skillGone', p: u.owner, slot: u.slot, name: u.gsk.name }); u.gsk = null; } }
+
+// 카드 이름 → ID. 값: "이름", "card=이름", "item=이름", "이름 장착", 뒤에 ;count=1·;to=… 허용(그 외 조건이 붙으면 모름)
+let NAMEID = null;
+function cardArg(value, t) {
+  if (!GROUPS) return null;
+  if (!NAMEID || NAMEID.src !== GROUPS.src) {
+    NAMEID = { src: GROUPS.src, m: {} };
+    for (const id of Object.keys(GROUPS.src).sort()) { const d = GROUPS.src[id], k = d.t + '|' + d.n; if (!(k in NAMEID.m)) NAMEID.m[k] = id; }
+  }
+  const parts = value.split(';').map(x => x.trim()).filter(Boolean);
+  let name = null;
+  for (const p of parts) {
+    let m;
+    if ((m = p.match(/^(card|item)=(.+)$/)) || (m = p.match(/^()(.+?)(\s*장착)?$/)) && !/[=]/.test(p)) { if (name) return null; name = m[2].replace(/\s*장착$/, '').trim(); }
+    else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능') continue;
+    else return null;
+  }
+  return name ? NAMEID.m[t + '|' + name] || null : null;
+}
+const CREATE_T = new Set(['next_ally_field_unit', 'ally_empty_slot', 'last_ally_field_unit']);
+// 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
+function createCard(S, H, owner, target, value, ctx) {
+  const id = cardArg(value, 'U'), P = S.players[owner], F = P.field;
+  let slot = -1;
+  if (target === 'ally_empty_slot') slot = F.findIndex(x => !x);
+  else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
+  else { const me = ctx.self && ctx.self.owner === owner ? ctx.self.slot : -1; slot = F.findIndex((x, i) => !x && i > me); }
+  if (slot < 0 || !id) return 0;
+  H.summon(P, id, slot, { stun: /행동불능/.test(value) });
+  return 1;
+}

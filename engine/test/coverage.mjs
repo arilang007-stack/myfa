@@ -3,7 +3,7 @@ import fs from 'fs';
 import { supported, initCards } from '../effects.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
 const cards = rd('cards.json'), decks = rd('decks.json'), effects = rd('effects.json');
-initCards(cards);
+initCards(cards, effects);
 const ids = new Set(decks.flatMap(d => d.cards.map(([id]) => id)));
 const why = {}; let rows = 0, ok = 0, full = 0, byType = {};
 for (const id of ids) {

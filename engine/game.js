@@ -16,7 +16,7 @@ export function newGame({ cards, decks, effects = null, seed = 1, options = {} }
   const rng = makeRng(seed);
   const opt = { ...DEFAULT_OPTIONS, ...options };
   const S = { cards, effects, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
-  initCards(cards);
+  initCards(cards, effects);
   S.players = decks.map((ids, i) => ({
     i, life: opt.life, lp: 0, deck: rng.shuffle(ids.map(id => ({ id, k: S.uid++ }))),
     hand: [], field: Array(opt.slots).fill(null), back: [], grave: [],
@@ -300,7 +300,36 @@ function fireMagic(S, P, m) {
   runEffects(S, hooks(S), m.card.id, P.i, ['activated'], { src: m.card.id });
 }
 // 효과 실행기에 넘기는 도구
-const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k) });
+const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
+  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id) => fxEquip(S, u, id) });
+// ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
+// 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
+function fxSummon(S, P, id, slot, o = {}) {
+  if (P.field[slot]) return null;
+  const u = makeUnit(S, P, { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
+  if (o.stun) u.acted = true;
+  ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
+  runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
+  return u;
+}
+// 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 아이템은 유지, 행동 여부 유지)
+function fxTransform(S, u, id) {
+  const P = S.players[u.owner];
+  if (P.field[u.slot] !== u) return;
+  const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
+  n.item = u.item; n.acted = u.acted;
+  P.field[u.slot] = n;
+  ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
+}
+// 장착: 있던 아이템은 소각장으로, 새 아이템의 장착 효과 발동
+function fxEquip(S, u, id) {
+  const P = S.players[u.owner];
+  if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
+  if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
+  u.item = { id, k: S.uid++, made: true };
+  ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
+  runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id });
+}
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];

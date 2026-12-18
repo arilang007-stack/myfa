@@ -294,7 +294,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('앞 단계 ' + enemy, did, enemy === 'BS' ? ['destroy:1', 'modify_stats:1'] : ['modify_stats:1']);
     eq('분기 결과 ' + enemy, S.log.filter(e => e.e === 'effect').map(e => e.cond === false ? '조건X' : e.n), enemy === 'BS' ? [1, 1, '조건X'] : [0, '조건X', 1]); }
   // 앞 단계가 지원 안 되는 연산이면 뒤 단계도 건너뜀
-  { const S = cast([R('', 'all_enemies', 'grant_skill', 'skill=봉인'), R('앞 단계 조건 충족', 'all_enemies', 'modify_stats', 'ap=-1')], [], ['BS']);
+  { const S = cast([R('', 'all_enemies', 'card_rule', '봉인'), R('앞 단계 조건 충족', 'all_enemies', 'modify_stats', 'ap=-1')], [], ['BS']);
     eq('앞 단계 미지원 → 건너뜀', S.log.filter(e => e.e === 'skip').map(e => e.why), ['operation', 'step']); }
   // 백필드 지형 수 홀짝 / 남은 무소울
   { const S = cast([R('적 백필드 지형 수 홀수', 'all_enemies', 'modify_stats', 'ap=-1'), R('아군 남은 무소울≥100', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z2')], [], ['BS'],
@@ -339,5 +339,28 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   // 상태 조건: 상태 없는 유닛만
   { const S = cast([R('', 'enemy_field_unit_1', 'apply_status', 'status=휴식', 'n_turns:3'), R('상태 없는 유닛', 'all_enemies', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z2')], [], ['BS', 'HU']);
     eq('상태 없는 유닛만', S.log.filter(e => e.e === 'effect' && e.eff === 'Z2')[0].targets, [[1, 1]]); }
+
+  // ---------- 3-4단계 2차: 기술 부여·생성·교체·장착 ----------
+  { const MC2 = { ...MC, SK: { n: '칼잡이', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', sk: '시험공격', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+                  IT: { n: '시험검', t: 'I', lv: 1, at: '무', cost: { a: {}, t: 1 } } };
+    const FX = { SK: [['on_attack', '', 'opponent', 'modify_stats', 'dp=-9', 'n_turns:1', 'K1', '']] };
+    const run = (rows, mine, theirs) => { const S = setup(); S.cards = MC2; initCards(MC2, { ...FX, MG: rows }); S.effects = { ...FX, MG: rows };
+      mine.forEach((id, i) => put(S, 0, id, i + 1)); put(S, 0, 'MG', 0); act(S, { t: 'ready' });
+      theirs.forEach((id, i) => put(S, 1, id, i)); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' }); return S; };
+    // 기술 표(그 기술만 가진 유닛 카드의 전투 행)로 기술 부여 → 공격 때 발동
+    { const S = run([R('', 'all_allies', 'grant_skill', 'skill=시험공격', 'n_turns:1')], ['HU'], ['BS']);
+      eq('기술 부여 후 발동', [S.log.filter(e => e.e === 'grantSkill').length, S.log.some(e => e.e === 'skill' && e.eff === 'K1')], [1, true]);
+      eq('1턴 기술은 소울코스트에 사라짐', S.players[0].field[1] && S.players[0].field[1].gsk, null); }
+    // 생성: 맨 뒤에 늑대 1, 행동불능
+    { const S = run([R('', 'last_ally_field_unit', 'create_card', 'card=늑대;count=1;to=맨 뒤')], ['HU'], ['BS']);
+      eq('맨 뒤 생성', S.players[0].field.map(x => x && S.cards[x.card.id].n), [null, '병사', '늑대', null, null]); }
+    // 교체: 적 1번 유닛을 늑대로
+    { const S = run([R('', 'enemy_field_unit_1', 'transform_card', '늑대')], [], ['HU']);
+      eq('교체', S.cards[S.players[1].field[0].card.id].n, '늑대'); }
+    // 장착: 아군 1번 유닛에 시험검
+    { const S = run([R('', 'ally_field_unit_1', 'equip_card', '시험검 장착')], ['HU'], []);
+      eq('효과 장착', S.players[0].field[1].item.id, 'IT'); }
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
