@@ -339,7 +339,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   // 능력 제거(봉인 등): 능력 = 섀도우·히어로·강화능력·상태부여(카드 원문 ※). 엔진은 그 유닛의 섀도우·2차 강화를 막음(3-7)
   if (op === 'remove_ability') return /^(섀도우·히어로·강화능력·상태부여|능력 제거|유닛 능력 제거)$/.test(value) && dur.until === 'perm'
     ? { phase: 'post', run: (c, u, H) => { u.noAbility = true; H.ev({ e: 'abilityGone', p: u.owner, slot: u.slot }); } } : 'value';
-  if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => heroPoint(c.S, H, c.me.owner, value, c.me.card.id, '') } : 'value';
+  if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => { if (!c.me.noAbility) heroPoint(c.S, H, c.me.owner, value, c.me.card.id, ''); } } : 'value';   // 봉인된 유닛은 히어로 카운터 못 쌓음
   if (op === 'generate_soul' && target === 'own_player' && soulArg(value)) return { phase: 'pre', run: c => gainSoul(c.S, c.me.owner, value, c.me) };   // 솔감소 등(3-7)
   if (op === 'generate_soul') {
     if (target !== 'own_player' || !/^(자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn)$/.test(value)) return 'value';
@@ -483,7 +483,7 @@ export function synergy(S, H) {
   for (const u of all) {
     const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
     const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
-    for (const row of (S.effects && S.effects[u.card.id]) || []) {
+    for (const row of (S.effects && !u.noAbility && S.effects[u.card.id]) || []) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
       if (row[0] !== 'passive' || synSupported(row) !== true) continue;
       if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
       else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
@@ -865,6 +865,7 @@ function auras(S, H, all) {
   const Hs = H || { stat: (x, k) => x.base[k] };
   for (const u of all) u.aura = { mods: [], rate: 0, coin: null };
   for (const u of all) {
+    if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     for (const row of S.effects[u.card.id] || []) {
       if (row[0] !== 'passive' || row[8] || auraSupported(row) !== true) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
@@ -1031,7 +1032,7 @@ function byName(S, name, t, rk) {
 
 // 만능능력(3차 강화 등): 유닛 효과에 "만능능력 부여"가 있으면 어떤 아이템이든 장착(3-7)
 const UNIV = /^skill=만능(능력)?$/;
-export const equipAll = (S, id) => !!S.effects && (S.effects[id] || []).some(r => r[3] === 'grant_skill' && UNIV.test(r[4]) && r[0] === 'passive');
+export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => r[3] === 'grant_skill' && UNIV.test(r[4]) && r[0] === 'passive');
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;

@@ -518,6 +518,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('섀도우 쓰면 봉인: 상대 기술은 그 턴만, 능력은 영구', [t.sealed, t.noAbility, r.gsk], [undefined, true, null]);
       eq('봉인 때 상대 방어기술 안 나감', S.log.some(e => e.e === 'skill' && e.eff === 'T1'), false); }
   }
+  // 봉인으로 능력이 없어진 유닛: 오라·히어로 카운터·만능능력도 없음
+  { const MCb = { ...MC, AU: { n: '오라거북', t: 'U', lv: 2, at: '숲', race: '비스트', aff: '없음', eq: ['야수'], st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FXb = { AU: [['passive', '', 'all_allies', 'modify_stats', 'ap=+1', 'while_on_field', 'A1', ''], ['passive', '', 'self', 'grant_skill', 'skill=만능능력', 'while_on_field', 'A2', '']] };
+    const S = setup(); S.cards = MCb; S.effects = FXb; initCards(MCb, FXb); put(S, 0, 'AU', 0); put(S, 0, 'BS', 1); synergy(S, null);
+    const F = S.players[0].field, before = stat(F[1], 'ap');
+    F[0].noAbility = true; synergy(S, null);
+    eq('봉인: 오라 끝', [before, stat(F[1], 'ap')], [4, 3]);
+    S.players[0].hand.push(card('I')); S.cards.I = { ...S.cards.I, eq: ['장비'] };
+    eq('봉인: 만능능력 끝(야수 아닌 아이템 못 낌)', legalActions(S).some(a => a.t === 'item' && a.slot === 0), false); }
   { const S = setup(); S.cards = MC; initCards(MC, {}); S.effects = {}; const P = S.players[0];
     const R2 = ['on_attack', 'AP1 이상', 'own_player', 'generate_soul', 'type=무소울;count=-1;when=next_turn', 'instant', 'Z', ''];
     eq('솔감소 행 지원', supported(R2, 'U'), true);

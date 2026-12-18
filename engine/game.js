@@ -190,7 +190,7 @@ export function legalActions(S) {
     if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
     // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
     if (cd.t === 'I' && canPay(P, cd.cost)) P.field.forEach((u, slot) => {
-      if (u && u.kind === 'U' && !u.item && (equipAll(S, u.card.id) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
+      if (u && u.kind === 'U' && !u.item && (equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
     });
     // 인첸트: 칸·편은 카드에 정해져 있음(편 적=상대 필드). 칸이 비어 있어도 깔 수 있음
     if (cd.t === 'E' && canPay(P, cd.cost)) out.push({ t: 'enchant', h });
