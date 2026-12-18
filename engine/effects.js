@@ -55,6 +55,7 @@ const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
+  if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   if (trigger === 'passive' && t === 'U' && !row[8]) return auraSupported(row);   // 유닛의 필드 오라(3-5)
   const ability = trigger === 'activated' && /[SH]/.test(flags);   // 섀도우·히어로 능력 행(3-6): 사용자가 쓸 때 실행
@@ -151,7 +152,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
   }
-  if (op === 'grant_skill') { grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
+  if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
   if (op === 'remove_ability') {                                    // "사용 후 섀도우 능력 제거"(3-6): 자신의 섀도우 버튼이 모두 사라짐
     u.shGone = shadowsOf(S, u).map((_, k) => k); H.ev({ e: 'shadowGone', p: u.owner, slot: u.slot }); return;
   }
@@ -335,7 +336,11 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'swap_stats') return value === 'AP↔HP' ? { phase: 'pre', run: (c, u, H) => {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
   } } : 'value';
+  // 능력 제거(봉인 등): 능력 = 섀도우·히어로·강화능력·상태부여(카드 원문 ※). 엔진은 그 유닛의 섀도우·2차 강화를 막음(3-7)
+  if (op === 'remove_ability') return /^(섀도우·히어로·강화능력·상태부여|능력 제거|유닛 능력 제거)$/.test(value) && dur.until === 'perm'
+    ? { phase: 'post', run: (c, u, H) => { u.noAbility = true; H.ev({ e: 'abilityGone', p: u.owner, slot: u.slot }); } } : 'value';
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => heroPoint(c.S, H, c.me.owner, value, c.me.card.id, '') } : 'value';
+  if (op === 'generate_soul' && target === 'own_player' && soulArg(value)) return { phase: 'pre', run: c => gainSoul(c.S, c.me.owner, value, c.me) };   // 솔감소 등(3-7)
   if (op === 'generate_soul') {
     if (target !== 'own_player' || !/^(자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn)$/.test(value)) return 'value';
     return { phase: 'pre', run: c => {                                // 솔생성: 다음 턴에 자기 속성 소울 1 (속성 1 + 총 1)
@@ -428,7 +433,7 @@ function secondSoul(v) {
 }
 export function secondBoost(S, P, H) {
   for (const u of P.field) {
-    if (!u || u.kind !== 'U' || !S.effects) continue;
+    if (!u || u.kind !== 'U' || !S.effects || u.noAbility) continue;   // 능력 제거된 유닛은 2차 강화 없음
     for (const r of S.effects[u.card.id] || []) {
       if (r[0] !== 'turn_start' || !SECOND.test(r[1])) continue;
       const g = secondSoul(r[4]); if (!g) continue;
@@ -754,13 +759,32 @@ function skillLib(S) {
   if (SKLIB && SKLIB.src === S.cards) return SKLIB;
   SKLIB = { src: S.cards, m: { 일반공격: { rows: [], atk: true } } };
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
+  const ok = rows => rows.length && !rows.some(r => typeof combatRule(r) === 'string');
+  const put = (nm, rows, atk) => { const cur = SKLIB.m[nm]; if (!cur || rows.length < cur.rows.length) SKLIB.m[nm] = { rows, atk }; };
+  const combat = id => (S.effects[id] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]);
+  // 1) 기술이 하나인 카드: 그 카드의 전투 행 전부(raw = 지원 여부와 상관없이 그 기술의 행)
+  const raw = {}, key = r => r.slice(0, 6).join('|');
   for (const id in S.cards) {
     const d = S.cards[id], nm = d.sk;
     if (d.t !== 'U' || !nm || nm === '일반공격' || /[\/,·]/.test(nm)) continue;
-    const rows = (S.effects[id] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]);
-    if (!rows.length || rows.some(r => typeof combatRule(r) === 'string')) continue;
-    const cur = SKLIB.m[nm];
-    if (!cur || rows.length < cur.rows.length) SKLIB.m[nm] = { rows, atk: rows.some(r => A.includes(r[0])) };
+    const rows = combat(id); if (!rows.length) continue;
+    if (!raw[nm] || rows.length < raw[nm].length) raw[nm] = rows;
+    if (ok(rows)) put(nm, rows, rows.some(r => A.includes(r[0])));
+  }
+  // 2) 기술이 둘인 카드("A/B", 3-7): 한쪽 기술의 행을 이미 알면, 카드 전투 행에서 그 행을 뺀 나머지가 다른 쪽 기술(공격+공격도 됨).
+  //    새로 알게 된 기술로 다른 카드를 또 풀 수 있어 몇 번 반복
+  for (let pass = 0; pass < 3; pass++) for (const id in S.cards) {
+    const d = S.cards[id], two = (d.sk || '').split('/');
+    if (d.t !== 'U' || two.length !== 2) continue;
+    const rows = combat(id);
+    for (const [k, o] of [[0, 1], [1, 0]]) {
+      const kn = two[k], on = two[o];
+      if (on === '일반공격' || raw[on] && raw[on].src !== 'pair' || !(kn === '일반공격' || raw[kn])) continue;
+      const drop = new Set((raw[kn] || []).map(key)), rest = rows.filter(r => !drop.has(key(r)));
+      if (!rest.length || rest.length === rows.length && kn !== '일반공격') continue;
+      if (!raw[on] || rest.length < raw[on].length) { raw[on] = rest; raw[on].src = 'pair'; }
+      if (ok(rest)) put(on, rest, rest.some(r => A.includes(r[0])));
+    }
   }
   return SKLIB;
 }
@@ -940,13 +964,13 @@ export function useHero(S, H, owner, k) {
 }
 // 소울 생성(플레이어 대상): "물 유소울 +2"는 속성만, "무소울 +2"는 총만, "물 +1"·"물소울"은 속성 1 + 총 1. when=next_turn이면 다음 턴
 function soulArg(v) {
-  const m = v.replace(/\s+/g, '').match(new RegExp('^type=' + AT + '?(유소울|소울)?(무소울)?;count=\\+?(\\d+|자신레벨\\+1)(;when=(this_turn|next_turn))?$'));
+  const m = v.replace(/\s+/g, '').match(new RegExp('^type=' + AT + '?(유소울|소울)?(무소울)?;count=([+\\-]?\\d+|자신레벨\\+1)(;when=(this_turn|next_turn))?$'));
   if (!m || (!m[1] && !m[3])) return null;
   return { at: m[1] && m[1] !== '무' ? m[1] : null, only: m[2] === '유소울' ? 'a' : (m[3] || m[1] === '무') ? 't' : 'both', n: m[4], next: m[6] === 'next_turn' };
 }
 function gainSoul(S, owner, value, self) {
   const g = soulArg(value), P = S.players[owner], box = g.next ? P.nextSoul : P.soul;
-  const n = g.n === '자신레벨+1' ? (self ? self.lv + 1 : 0) : +g.n;
+  const n = g.n === '자신레벨+1' ? (self ? self.lv + 1 : 0) : +g.n.replace('+', '');
   if (g.only !== 't' && g.at) box.a[g.at] = (box.a[g.at] || 0) + n;
   if (g.only !== 'a') box.t += n;
 }
@@ -1000,3 +1024,7 @@ function byName(S, name, t, rk) {
   for (const id in S.cards) { const d = S.cards[id]; if (d.n === name && d.t === t && (!rk || d.rk === rk)) return id; }
   return null;
 }
+
+// 만능능력(3차 강화 등): 유닛 효과에 "만능능력 부여"가 있으면 어떤 아이템이든 장착(3-7)
+const UNIV = /^skill=만능(능력)?$/;
+export const equipAll = (S, id) => !!S.effects && (S.effects[id] || []).some(r => r[3] === 'grant_skill' && UNIV.test(r[4]) && r[0] === 'passive');

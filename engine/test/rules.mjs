@@ -485,5 +485,35 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('해일의기원: 물 2 + 총 2, 카운터 0', [P.soul.a.물, P.soul.t, P.hero[0].c], [2, 2, 0]); }
   }
 
+  // ---------- 3-7단계: 기술 표 넓히기·솔감소·봉인·만능능력 ----------
+  { const MC8 = { ...MC,
+      P1: { n: '하나', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', sk: '알파', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      P2: { n: '둘', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', sk: '알파/베타', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      UV: { n: '만능이', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', eq: ['야수'], st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      SW: { n: '칼', t: 'I', lv: 1, eq: ['장비'], cost: { a: {}, t: 0 } } };
+    const FX8 = { P1: [['on_attack', '', 'opponent', 'modify_stats', 'dp=-1', 'n_turns:1', 'Q1', '']],
+                  P2: [['on_attack', '', 'opponent', 'modify_stats', 'dp=-1', 'n_turns:1', 'Q2', ''], ['on_attack', '', 'self', 'modify_stats', 'ap=+3', 'this_attack', 'Q2', '']],
+                  UV: [['passive', '', 'self', 'grant_skill', 'skill=만능능력', 'while_on_field', 'Q3', '']],
+                  MG: [['activated', '', 'all_allies', 'grant_skill', 'skill=베타 공격기술', 'n_turns:1', 'Q4', '']] };
+    eq('두 기술 카드에서 아는 기술 행을 빼면 다른 기술', [supported(FX8.MG[0], 'M'), supported(['activated', '', 'all_allies', 'grant_skill', 'skill=감마', 'n_turns:1', 'Q', ''], 'M')].map(String), ['value', 'value']);
+    initCards(MC8, FX8);
+    eq('베타 = 알파/베타 카드 행 - 알파 행', [supported(FX8.MG[0], 'M'), supported(['activated', '', 'all_allies', 'grant_skill', 'skill=감마', 'n_turns:1', 'Q', ''], 'M')], [true, 'value']);
+    const S = setup(); S.cards = MC8; S.effects = FX8; put(S, 0, 'UV', 0); S.players[0].hand.push(card('SW'));
+    eq('만능능력 유닛은 계열이 달라도 장착', legalActions(S).some(a => a.t === 'item'), true);
+  }
+  { const S = setup(); S.cards = MC; initCards(MC, {}); S.effects = {}; const P = S.players[0];
+    const R2 = ['on_attack', 'AP1 이상', 'own_player', 'generate_soul', 'type=무소울;count=-1;when=next_turn', 'instant', 'Z', ''];
+    eq('솔감소 행 지원', supported(R2, 'U'), true);
+    S.effects = { BS: [R2] }; initCards(MC, S.effects); put(S, 0, 'BS', 0); act(S, { t: 'ready' }); put(S, 1, 'HU', 0); S.players.forEach(Q => { Q.back = []; }); act(S, { t: 'ready' });
+    eq('솔감소: 다음 턴 무소울 -1', P.soul.t, 0); }
+  { const MC9 = { ...MC, BN: { n: '봉인자', t: 'U', lv: 1, at: '불', race: '휴먼', aff: '없음', st: '1 / 0 / 20', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const FX9 = { BN: [['on_attack', 'AP 1 이상 공격시', 'opponent', 'remove_ability', '섀도우·히어로·강화능력·상태부여', 'permanent', 'B1', '']],
+                  HU: [['activated', '', 'self', 'modify_stats', 'ap=+1', 'n_turns:1', 'S1', 'S']] };
+    const S = setup(); S.cards = MC9; S.effects = FX9; initCards(MC9, FX9);
+    S.ab = { HU: { sh: [{ n: 'x', kind: '펌핑', c: { b: 0, o: 1 }, inc: null, once: false, nr: false, rows: [0] }] } };
+    put(S, 0, 'BN', 0); act(S, { t: 'ready' }); put(S, 1, 'HU', 0); S.players.forEach(Q => { Q.back = []; }); act(S, { t: 'ready' });
+    const u = S.players[1].field[0];
+    eq('봉인: 능력 제거 → 섀도우 버튼 없음', [!!u && u.noAbility, legalActions(S).some(a => a.t === 'shadow')], [true, false]); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
