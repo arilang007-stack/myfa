@@ -51,7 +51,7 @@
 - 026 오류: X03747#2·#3 → self, X03754#1·X03868#2·X03887#2·X03888#1 → next_ally_field_unit, X03759#2 → last_enemy_field_unit, X03761#1·#2 → ally_hand_unit_one, X03864#1 → slot_unit, X03884#1 → enemy_field_unit_highest_level, X03888#2 → next_enemy_field_unit. 애매: X03762#1, X03880#1, X03891#1.
 - 026 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 이번 요청의 처리 가능 범위는 021~026까지 완료. 021~026 합계: 맞음 1,384 / 틀림 60 / 애매 31 (총 1,475행).
-- 다음 미처리 조각은 `chunks/target_check_038.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 037번까지 결과 CSV 및 진행 통계 저장을 완료함.
+- 다음 미처리 조각은 `chunks/target_check_039.csv`. 요청 범위 최종 목표는 064번까지이며, 현재는 038번까지 결과 CSV 및 진행 통계 저장을 완료함.
 - 027: 맞음 237 / 틀림 17 / 애매 9 (총 263행).
 - 027 오류: X03908#1 → enemy_field_unit_highest_level, X03914#1 → both_sides, X03914#2 → both_sides, X03926#1 → all_enemies, X03932#2 → last_enemy_field_unit, X03933#1 → enemy_field_unit_highest_level, X03941#2 → all_enemies, X03942#2 → all_enemies, X03951#1 → all_enemies, X03957#1 → enemy_field_unit_highest_level, X03969#1 → next_ally_field_unit, X03972#1 → enemy_field_unit_highest_level, X03972#3 → all_enemies, X03981#2 → all_enemies, X03992#3 → next_ally_field_unit, X03997#1 → enemy_field_unit_highest_level, X04006#2 → equipped_unit. 애매: X03948#1, X03950#1, X03950#2, X03956#1, X03979#1, X04001#2, X04039#1, X04042#1, X04042#2.
 - 027 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
@@ -96,7 +96,9 @@
 - 037 오류: X05398#1 → all_enemies, X05401#1 → all_enemies, X05405#1 → enemy_field_unit_1, X05409#1 → ally_empty_slot, X05409#2 → enemy_empty_slot, X05416#1 → ally_field_unit_1, X05416#2 → ally_field_unit_1, X05422#1 → all_enemies, X05423#1 → last_ally_field_unit, X05424#3 → enemy_field_unit_highest_level, X05424#4 → enemy_field_unit_highest_level, X05425#2 → ally_empty_slot, X05427#2 → all_enemies, X05431#1 → last_ally_field_unit, X05432#1 → next_ally_field_unit, X05433#1 → all_enemies, X05436#1 → all_enemies, X05437#1 → next_ally_field_unit, X05437#2 → ally_discard_pile, X05437#3 → next_ally_field_unit, X05438#3 → ally_empty_slot, X05443#1 → ally_empty_slot, X05443#2 → enemy_empty_slot, X05444#1 → all_enemies, X05447#1 → all_enemies, X05455#2 → next_ally_field_unit, X05455#3 → next_ally_field_unit, X05459#3 → all_enemies, X05459#6 → ally_empty_slot, X05462#1 → all_enemies, X05464#2 → next_ally_field_unit, X05469#1 → all_enemies, X05473#2 → ally_empty_slot, X05485#1 → all_enemies, X05494#1 → all_enemies, X05499#1 → all_enemies, X05507#1 → all_enemies, X05508#2 → all_enemies, X05508#3 → all_enemies, X05512#1 → all_enemies, X05520#1 → ally_field_unit_1, X05520#3 → ally_field_unit_1, X05526#1 → all_enemies, X05528#2 → last_ally_field_unit, X05531#1 → all_enemies, X05532#2 → all_allies, X05534#2 → all_enemies, X05537#4 → next_ally_field_unit, X05538#1 → all_enemies, X05538#2 → all_enemies, X05539#1 → all_enemies, X05543#1 → all_enemies, X05543#3 → all_enemies. 애매: X05398#2, X05447#2, X05495#2, X05498#3, X05525#2.
 - 037 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
 - 021~037 누계: 맞음 4,425 / 틀림 365 / 애매 97 (총 4,887행).
-- 현재 처리 완료 범위: 021~037. 다음 작업 시작 위치: 038번.
+- 현재 처리 완료 범위: 021~038. 다음 작업 시작 위치: 039번.
 - 038: 맞음 286 / 틀림 21 / 애매 2 (총 309행).
 - 038 오류: X05556#2 → enemy_empty_slot, X05563#2 → enemy_field_unit_lowest_level, X05563#3 → enemy_field_unit_lowest_level, X05563#4 → enemy_field_unit_lowest_level, X05570#1 → last_enemy_field_unit, X05596#1 → enemy_field_unit_highest_level, X05598#1 → ally_field_unit_1, X05602#1 → all_enemies, X05608#1 → all_enemies, X05612#1 → all_enemies, X05624#2 → enemy_hand_all, X05657#1 → all_enemies, X05657#2 → all_allies, X05662#3 → ally_empty_slot, X05664#1 → all_enemies, X05665#1 → enemy_hand_all, X05666#1 → enemy_hand_all, X05668#1 → all_enemies, X05669#2 → ally_field_unit_1, X05671#2 → both_sides, X05672#1 → enemy_field_unit_highest_level. 애매: X05691#2, X05663#3.
 - 038 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 021~038 누계: 맞음 4,711 / 틀림 386 / 애매 99 (총 5,196행).
+- 현재 처리 완료 범위: 021~038. 다음 작업 시작 위치: 039번.
