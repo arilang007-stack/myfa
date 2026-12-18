@@ -1216,8 +1216,9 @@ const nameId = n => {                                            // 이름 → �
   if (!NAMEANY || NAMEANY.src !== GROUPS.src) { NAMEANY = { src: GROUPS.src, m: {} }; for (const id of Object.keys(GROUPS.src).sort()) { const d = GROUPS.src[id]; if (!(d.n in NAMEANY.m)) NAMEANY.m[d.n] = id; } }
   return NAMEANY.m[n.trim()] || null;
 };
+const KILL_LV = /^card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×(\d+)$/;   // 3-13
 const isMagicKill = (target, op, value) => op === 'destroy' && (target === 'slot_card' || target === 'enemy_field_unit_1')
-  && (/^(target=)?적(군)?\s*필드\s*마법\s*1?$/.test(value) || (target === 'slot_card' && value === ''));
+  && (/^(target=)?적(군)?\s*필드\s*마법\s*1?$/.test(value) || (target === 'slot_card' && value === '') || KILL_LV.test(value));
 const TERR = /^(|count=(\d+)(;order=front_to_back)?|count=1;target=(아군|적군?) 백필드 지형\s?1)$/;
 const HAND_MAKE = /^card=([^;]+);to=아군\s*핸드$/;
 const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 (전체|전부)$');
@@ -1300,6 +1301,8 @@ function magicRun(S, H, owner, row, c, ctx) {
   if (isMagicKill(target, op, value)) {                            // 적 필드 마법 1(앞에서부터 첫 마법) 파괴
     const m = foe.field.find(x => x && x.kind === 'M');
     if (!m) return { ok: true, n: 0, killed: 0 };
+    const kl = value.match(KILL_LV);                                 // 레벨 한도: 아군 남은 무소울 × N (넘으면 파괴 실패)
+    if (kl && m.lv > me.soul.t * +kl[1]) return { ok: true, n: 0, killed: 0 };
     H.destroy(foe, m, 'effect'); return { ok: true, n: 1, killed: 1, lv: m.lv };
   }
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target) && TERR.test(value)) {   // 앞(1번)부터
@@ -1321,7 +1324,11 @@ function magicRun(S, H, owner, row, c, ctx) {
   if (HANDT.test(target) && handParse(op, value, row[5])) {          // 핸드 대상(3-12)
     const K = row[1] ? parseCond(row[1], false) : null;
     const ok = h => !K || K.filters.every(f => { try { return f(c, h); } catch { return false; } });
-    const L = handTargets(S, owner, target, op, ok); for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
+    const pa = handParse(op, value, row[5]);
+    const ok2 = pa.item ? (h => S.cards[h.id].t === 'I' && ok(h)) : ok;
+    let L = handTargets(S, owner, target, op, ok2);
+    if (pa.item || (pa.kill && /count=1/.test(value))) L = L.slice(0, 1);   // 3-13: 1장만
+    for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0 };
   }
   if (op === 'modify_lp' && target === 'enemy_player') { foe.lp = Math.max(0, foe.lp + +value.split('=')[1]); return { ok: true, n: 1, killed: 0 }; }
@@ -1341,6 +1348,10 @@ COND_RULES.unshift(
   [/^장비·마법·만능능력$/, () => N],
   [/^아군백필드지형수(≥|>=)(\d+)$/, m => Ck(c => c.me.back.length >= +m[2])],
   [new RegExp('^아군백필드생성유소울전체가' + SOUL_AT + '소울$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[1]); })],
+  // 3-13: "생성 (유)소울이 모두 X속성/소울" 표기 변형(Claude 판단: 위와 같은 뜻)
+  [new RegExp('^아군백필드생성(유)?소울(이|전체가)모두' + SOUL_AT + '(속성|소울)?$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[3]); })],
+  // 파괴한 적 마법 레벨 ≥N: 앞 단계에서 실제로 파괴했을 때만(3-13)
+  [/^파괴한적(필드)?마법레벨(≥|>=)(\d+)$/, m => ({ step: true, check: c => c.step.ok && c.step.n > 0 && (c.step.lv || 0) >= +m[3] })],
 );
 
 // ======================= 3-11: 기호(★ 고정 · ▲ 상향 · ▼ 하향) 설정·제거·반전 (12-19) =======================
@@ -1425,6 +1436,7 @@ function handParse(op, value, dur) {
   if (op === 'modify_stats' || op === 'set_stats') return parseStatValue(value);
   if (op === 'modify_level') return lvArg(value);
   if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true } : null;
+  if (op === 'transform_card' && /^item=[^=;,·()]+$/.test(value.trim())) { const n = value.trim().slice(5); return nameId(n) ? { to: nameId(n), item: true } : null; }   // 3-13: 핸드 아이템 1장을 이 아이템으로
   if (op === 'transform_card') { const n = value.replace(/^(card|to)=/, '').trim(); return !/[=;,·()]/.test(n) && nameId(n) ? { to: nameId(n) } : null; }
   return null;
 }

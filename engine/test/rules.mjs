@@ -679,5 +679,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('지원 범위: 적 핸드 카드 1 소각', supported(['on_kill', '', 'enemy_hand_card_one', 'destroy', '적 핸드 카드 1 소각', 'instant', 'x', ''], 'U'), true);
   }
 
+  // ---------- 3-13: 파괴한 적 마법 레벨 · 핸드 아이템 교체 ----------
+  { const MT = { ...T, KM: { n: '협상', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+                 EM: { n: '적마법', t: 'M', lv: 4, tm: '공방', cost: { a: {}, t: 4 } },
+                 IT: { n: '낡은아이템', t: 'I', lv: 1, cost: { a: {}, t: 1 } }, IX: { n: '옵시디언', t: 'I', lv: 1, cost: { a: {}, t: 1 } } };
+    const FX = { KM: [['activated', '', 'enemy_field_unit_1', 'destroy', 'card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2', 'instant', 'K1', ''],
+                      ['activated', '조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 존재', 'ally_hand_all', 'transform_card', 'item=옵시디언', 'instant', 'K1', ''],
+                      ['activated', '조건 충족; 파괴한 적 마법 레벨≥4; 아군 핸드 아이템 없음', 'ally_hand_all', 'destroy', 'count=1;target=아군 핸드 카드', 'instant', 'K1', '']] };
+    const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
+    for (const r of FX.KM) eq('지원 범위: 사신의협상 행 ' + r[6], supported(r, 'M'), true);
+    eq('지원 범위: 생성 유소울이 모두 불속성', supported(['activated', '아군 백필드 생성 유소울이 모두 불속성', 'enemy_field_unit_1', 'destroy', 'card=적 필드 마법1;condition=마법 레벨≤아군 남은 무소울×2', 'instant', 'x', ''], 'M'), true);
+    S.players[0].hand.push(card('IT'), card('K')); S.players[1].soul.t = 9; S.players[0].soul.t = 4;
+    put(S, 0, 'KM', 0); act(S, { t: 'ready' }); put(S, 1, 'EM', 0); S.players[0].soul.t = 2; act(S, { t: 'ready' });
+    eq('남은 무소울 2×2=4 ≥ 마법 레벨 4: 파괴됨', S.players[1].field.some(x => x && x.kind === 'M'), false);
+    eq('아이템이 있으면 1장만 옵시디언으로 교체', S.players[0].hand.filter(h => h.id === 'IX').length, 1);
+    eq('다른 카드는 그대로', S.players[0].hand.some(h => h.id === 'K'), true);
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
