@@ -58,3 +58,6 @@
 - 028: 맞음 231 / 틀림 23 / 애매 12 (총 266행).
 - 028 오류: X04048#1 → all_enemies, X04052#1 → next_ally_field_unit, X04075#1 → enemy_field_unit_lowest_level, X04077#1 → both_sides, X04087#2 → ally_empty_slot, X04088#1 → all_enemies, X04093#3 → all_enemies, X04094#3 → ally_empty_slot, X04115#2 → both_sides, X04116#1 → all_enemies, X04119#1 → all_enemies, X04121#4 → ally_empty_slot, X04133#1 → all_enemies, X04152#2 → all_enemies, X04166#1 → all_enemies, X04167#1 → all_enemies, X04179#1 → slot_card, X04179#4 → both_sides, X04182#1 → all_enemies, X04187#2 → all_enemies, X04188#1 → both_sides, X04188#2 → both_sides, X04193#1 → all_enemies. 애매: X04071#1, X04103#1, X04111#1, X04148#1, X04151#1, X04151#2, X04157#1, X04181#1, X04184#1, X04185#1, X04185#2, X04192#1.
 - 028 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
+- 029: 맞음 229 / 틀림 4 / 애매 6 (총 239행).
+- 029 오류: X04202#1 → enemy_hand_all, X04206#1 → enemy_hand_all, X04210#1 → all_enemies, X04212#1 → all_enemies. 애매: X04196#1, X04197#1, X04198#1, X04203#1, X04219#1, X04220#1.
+- 029 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
