@@ -32,3 +32,6 @@
 - 결과 CSV에는 틀림·애매 행만 수록하고, 해당 행이 없는 조각은 헤더만 저장.
 - 점검 범위는 target만이며 카드 이름·수치·레벨·operation/value는 수정하지 않음.
 - 다음 작업은 사용자가 계속을 요청하면 target_check_021.csv부터 진행.
+- 021: 맞음 246 / 틀림 8 / 애매 2 (총 256행).
+- 021 오류: X03037#2 → next_ally_field_unit, X03040#2 → last_ally_field_unit, X03046#1 → ally_field_unit_1, X03069#1 → next_ally_field_unit, X03072#1 → enemy_field_unit_highest_level, X03074#1 → both_sides, X03076#2·#3 → enemy_field_unit_highest_level. 애매: X03072#2, X03096#3.
+- 021 결과 CSV에는 틀림·애매 행만 수록. target 이외 필드는 변경하지 않음.
