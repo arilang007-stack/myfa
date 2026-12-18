@@ -647,5 +647,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('지원 범위: 감소한 AP+DP 합', supported(['activated', '', 'enemy_field_unit_1', 'modify_stats', 'hp=+(감소한 AP+DP 합)', 'n_turns:1', 'x', ''], 'M'), true);
   }
 
+  // ---------- 3-11: 기호 설정·제거·반전 ----------
+  { const mk = (st, sym, mods) => ({ base: st, sym, mods, dmg: 0 });
+    eq('★0: 앞서 오른 AP도 0으로 고정', stat(mk({ ap: 3, dp: 0, hp: 5 }, { ap: '', dp: '', hp: '' }, [{ s: 'ap', d: 2 }, { s: 'sym:ap', sym: '★', v: 0 }]), 'ap'), 0);
+    eq('▲: 건 순간 값 아래로 안 내려감', stat(mk({ ap: 3, dp: 0, hp: 5 }, { ap: '', dp: '', hp: '' }, [{ s: 'sym:ap', sym: '▲', v: 3 }, { s: 'ap', d: -2 }]), 'ap'), 3);
+    eq('▼: 건 순간 값 위로 안 올라감', stat(mk({ ap: 3, dp: 0, hp: 5 }, { ap: '', dp: '', hp: '' }, [{ s: 'sym:ap', sym: '▼', v: 3 }, { s: 'ap', d: 4 }]), 'ap'), 3);
+    eq('카드 원래 ▲ 제거 → 내려감', stat(mk({ ap: 3, dp: 0, hp: 5 }, { ap: '▲', dp: '', hp: '' }, [{ s: 'symrm:ap', syms: ['▼', '★', '▲'] }, { s: 'ap', d: -2 }]), 'ap'), 1);
+    const MT = { ...T, MS: { n: '대피', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, BIG: { n: '거인', t: 'U', lv: 1, st: '9 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { MS: [['activated', '', 'all_allies', 'set_symbol', 'hp=★', 'n_turns:1', 'S1', '']] };
+    const S = setup(); S.cards = MT; S.effects = FX; initCards(MT, FX);
+    put(S, 0, 'MS', 0); put(S, 0, 'K', 1); act(S, { t: 'ready' }); put(S, 1, 'BIG', 0); act(S, { t: 'ready' });
+    eq('HP ★: 반격 9를 맞아도 살아남음', S.log.some(e => e.e === 'destroy' && e.p === 0), false);
+    eq('지원 범위: ▲,★를 ▼로', supported(['on_attack', 'AP1 이상; 상대 유닛 AP/DP에 ▲ 또는 ★ 기호', 'opponent', 'flip_symbol', '▲,★를 ▼로 변경', 'permanent', 'x', ''], 'U'), true);
+    eq('지원 범위: 아이템 기호 제거', supported(['on_equip', '', 'equipped_unit', 'remove_symbol', 'symbol=▼,★', 'permanent', 'x', ''], 'I'), true);
+  }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -2,6 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
+import { symOf, baseSym } from './effects.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
          upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll } from './effects.js';
 
@@ -139,13 +140,14 @@ function makeUnit(S, P, card, slot) {
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
 // (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
 export function stat(u, k, flips = u.flips) {
-  let v = u.base[k];
-  const step = m => { if (m.s === k) v = applySym(u.sym[k], v, m.set != null ? m.set : v + m.d); };
+  let v = u.base[k]; const bs = baseSym(u, k);
+  const step = m => { if (m.s === k) v = applySym(bs, v, m.set != null ? m.set : v + m.d); };
   for (const m of u.mods) if (!m.post) step(m);
-  if (flips) v = applySym(u.sym[k], v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
+  if (flips) v = applySym(bs, v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
   for (const m of u.mods) if (m.post) step(m);
   if (k === 'hp') v -= u.dmg;
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
+  for (const m of u.mods) if (m.s === 'sym:' + k) v = m.sym === '★' ? m.v : m.sym === '▲' ? Math.max(v, m.v) : Math.min(v, m.v);   // 효과로 건 기호(3-11): 건 순간의 값 기준
   return v;
 }
 function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라가지 않음, ★ 안 변함
@@ -384,7 +386,7 @@ function battle(S) {
 
 // 유닛 한 쌍의 전투: 코인 → 공격 → (못 죽이고 반격 막기가 없으면) 반격. 반격도 공격(12-18 사용자)
 const alive = (S, u) => S.players[u.owner].field[u.slot] === u;
-const hpProt = u => u.sym.hp === '★' || u.sym.hp === '▲';
+const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 function fight(S, A, u, D, d, rate) {
   u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
   ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
@@ -409,7 +411,7 @@ function strike(S, P, s, Q, t, kind) {
     let hp;
     if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
       const toDp = Math.min(dp, atk);
-      if (toDp && t.sym.dp !== '★' && t.sym.dp !== '▲') t.dpDmg = (t.dpDmg || 0) + toDp;
+      if (toDp && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') t.dpDmg = (t.dpDmg || 0) + toDp;
       hp = atk - toDp;
     } else hp = Math.max(0, atk - dp);
     fx.through = atk > dp;

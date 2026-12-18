@@ -177,6 +177,7 @@ function apply(S, H, u, op, value, dur, ctx) {
   }
   if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
   if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
+  if (SYM_OPS.has(op)) { symDo(H, u, op, value, dur, ctx.src); return; }   // 기호(3-11)
   if (op === 'swap_stats') {                                        // AP↔HP 교환(3-10)
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'), d = parseDuration(dur) || { until: 'turn' }; u.dmg = 0;
     u.mods.push({ s: 'ap', set: h, until: d.until, turns: d.turns, src: ctx.src }, { s: 'hp', set: a, until: d.until, turns: d.turns, src: ctx.src });
@@ -199,7 +200,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     const { n, kind } = parseDamage(value);
     if (kind === 'staged') {                                // DP부터 깎고 남은 만큼 HP
       const dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n);
-      if (toDp && u.sym.dp !== '★' && u.sym.dp !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
+      if (toDp && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
       damageHp(u, n - toDp);
     } else if (kind === 'physical') damageHp(u, Math.max(0, n - Math.max(0, H.stat(u, 'dp'))));
     else damageHp(u, n);
@@ -216,7 +217,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     u.rate = (u.rate || 0) + pct / 100;                     // 3-1: 지속은 유닛이 필드에 있는 동안
   }
 }
-const hpProtected = u => u.sym.hp === '★' || u.sym.hp === '▲';
+const hpProtected = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 function damageHp(u, n) { if (n > 0 && !hpProtected(u)) u.dmg += n; }
 
 // ======================= 3-2단계: 전투 중 특수기술 =======================
@@ -354,6 +355,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }
+  if (SYM_OPS.has(op)) return symParse(op, value) && symDur(d0) ? { phase: 'pre', run: (c, u, H) => symDo(H, u, op, value, d0, c.src) } : 'value';   // 기호(3-11)
   if (op === 'no_counterattack') return { phase: 'pre', run: c => { c.fx.noCounter = true; } };
   if (op === 'reduce_damage_taken') {
     if (striker) return 'trigger';
@@ -670,7 +672,7 @@ const COND_RULES = [
   [/^대상유닛이(.+?)이?아님$/, m => known(m[1], '이름') && F((c, u) => cdOf(c, u).n !== m[1])],
   [/^(솔감소기술이아닌)?특수(기술|능력)보유(적군|적군필드)?(유닛)?$/, () => F((c, u) => hasSkill(c, u))],
   [/^(적군필드특수능력보유유닛|특수기술보유적군유닛)$/, () => F((c, u) => hasSkill(c, u))],
-  [/^적필드▲기호보유유닛$/, () => F((c, u) => Object.values(u.sym).includes('▲'))],
+  [/^적필드▲기호보유유닛$/, () => F((c, u) => ['ap', 'dp', 'hp'].some(k => symOf(u, k) === '▲'))],
   // ---- 상태(3-4) ----
   [/^(대상에게|대상)?(.+?)상태(가)?(없음|없는유닛|미보유)$/, m => F((c, u) => !hasStatus(u, m[2]))],
   [/^(대상에게|대상)?(.+?)상태(를)?(보유|있음)(유닛)?$/, m => F((c, u) => hasStatus(u, m[2]))],
@@ -1190,6 +1192,7 @@ function condAtom9(a) {
   if (a === '상대를공격시') return { f: () => true };
   if (a === 'DP에막히지않을경우') return { f: c => c.fx.through, post: true };
   if ((m = a.match(/^장착아이템이(.+)$/)) && !/아님|없/.test(m[1])) return { f: c => !!c.me.item && cdOf(c, c.me.item).n === m[1] };
+  if (/^상대유닛AP\/DP에▲또는★기호$/.test(a)) return { f: c => ['ap', 'dp'].some(k => ['▲', '★'].includes(symOf(c.foe, k))), foe: true };   // 3-11
   if ((m = a.match(/^(.+?)히어로포인트(?:≥|>=)(\d+)$/))) return { f: c => { const h = (c.S.players[c.me.owner].hero || []).find(x => x.n === m[1]); return !!h && h.c >= +m[2]; } };
   return null;
 }
@@ -1276,6 +1279,7 @@ function magicSupported(row) {
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
   if (op === 'modify_lp' && target === 'enemy_player') return /^lp=[+\-]\d+$/.test(value) ? true : 'value';
   if (!TARGETS.has(target)) return undefined;
+  if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
@@ -1323,3 +1327,59 @@ COND_RULES.unshift(
   [/^아군백필드지형수(≥|>=)(\d+)$/, m => Ck(c => c.me.back.length >= +m[2])],
   [new RegExp('^아군백필드생성유소울전체가' + SOUL_AT + '소울$'), m => Ck(c => { const k = Object.keys(prodOf(c, c.me)); return k.length > 0 && k.every(x => x === m[1]); })],
 );
+
+// ======================= 3-11: 기호(★ 고정 · ▲ 상향 · ▼ 하향) 설정·제거·반전 (12-19) =======================
+// 효과로 건 기호 = mods {s:'sym:ap', sym, v}: 건 순간의 값 v 기준으로 ★ = v로 고정, ▲ = v 아래로 안 내려감, ▼ = v 위로 안 올라감(game.js stat 맨 끝).
+// "ap=★0"처럼 값이 있으면 그 값. 제거 = mods {s:'symrm:ap', syms}: 카드 원래 기호와 앞서 건 기호 중 그것만 없앰. 기간은 효과의 기간(그 턴/영구/장착 중).
+const SYM_OPS = new Set(['set_symbol', 'remove_symbol', 'flip_symbol']);
+const live = m => m.until !== 'turns' || m.turns > 0;
+export function baseSym(u, k) {
+  const s = u.sym[k];
+  return s && u.mods.some(m => m.s === 'symrm:' + k && live(m) && m.syms.includes(s)) ? '' : s;
+}
+export function symOf(u, k) {
+  for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym;
+  return baseSym(u, k);
+}
+const KS = t => t === 'AP/DP/HP' ? ['ap', 'dp', 'hp'] : [t.toLowerCase()];
+const SYMW = { 상향: '▲', 하향: '▼', 고정: '★' };
+function symParse(op, v) {
+  v = v.trim(); let m;
+  if (op === 'set_symbol') {
+    if (/^(ap|dp|hp)=/.test(v)) {
+      const L = []; for (const p of v.split(';')) { const q = p.match(/^(ap|dp|hp)=([★▲▼])(\d+)?$/); if (!q) return null; L.push({ k: q[1], sym: q[2], v: q[3] != null ? +q[3] : null }); }
+      return { set: L };
+    }
+    if ((m = v.match(/^symbol=([★▲▼]);filter=(AP|DP|HP|AP\/DP\/HP)$/))) return { set: KS(m[2]).map(k => ({ k, sym: m[1], v: null })) };
+    if ((m = v.match(/^stat=(AP|DP|HP);symbol=(상향|하향|고정)$/))) return { set: [{ k: m[1].toLowerCase(), sym: SYMW[m[2]], v: null }] };
+    if ((m = v.match(/^(ap|dp|hp)_symbol=([★▲▼])$/))) return { set: [{ k: m[1], sym: m[2], v: null }] };
+    return null;
+  }
+  if (op === 'remove_symbol') {
+    if ((m = v.match(/^symbol=([▼★▲](?:,[▼★▲])*)(;filter=(AP|DP|HP))?$/))) return { rm: m[1].split(','), ks: m[3] ? KS(m[3]) : ['ap', 'dp', 'hp'] };
+    if (/^(▼|symbol=▼\(AP\/DP\/HP\))$/.test(v)) return { rm: ['▼'], ks: ['ap', 'dp', 'hp'] };
+    if (v === '하향·고정 기호 제거') return { rm: ['▼', '★'], ks: ['ap', 'dp', 'hp'] };
+    return null;
+  }
+  if (op === 'flip_symbol') {
+    if (v === '▲,★를 ▼로 변경') return { flip: { '▲': '▼', '★': '▼' }, ks: ['ap', 'dp'] };
+    if (/^(DP 기호 반전|dp=반대 기호)$/.test(v)) return { flip: { '▲': '▼', '▼': '▲' }, ks: ['dp'] };
+    return null;
+  }
+  return null;
+}
+function symDur(d) {
+  if (d === 'instant') return { until: 'turn' };
+  if (d === 'while_on_field') return { until: 'perm' };
+  return parseDuration(d);
+}
+function symDo(H, u, op, value, dur, src) {
+  const a = symParse(op, value), d = symDur(dur); if (!a || !d) return;
+  const base = { until: d.until, turns: d.turns, src };
+  const set = (k, sym, v) => { const v0 = v != null ? v : H.stat(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ ...base, s: 'sym:' + k, sym, v: v0 }); };
+  const rm = (k, syms) => { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ ...base, s: 'symrm:' + k, syms }); };
+  if (a.set) for (const x of a.set) set(x.k, x.sym, x.v);
+  if (a.rm) for (const k of a.ks) rm(k, a.rm);
+  if (a.flip) for (const k of a.ks) { const cur = symOf(u, k), nw = a.flip[cur]; if (nw) { rm(k, [cur]); set(k, nw, null); } }
+  H.ev({ e: 'symbol', p: u.owner, slot: u.slot, op, value });
+}
