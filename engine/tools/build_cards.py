@@ -13,9 +13,22 @@ def cost(s):  # "암흑1 무3" -> {"a":{"암흑":1},"t":3}
         if k == '무': t = int(v)
         else: a[k] = int(v)
     return {'a': a, 't': t}
-def prod(s):  # "암흑1,무1" -> {"a":{"암흑":1},"t":1}; 매직랜드/아레아는 효과로 처리
+def prod(s):  # "암흑1,무1" -> {"a":{"암흑":1},"t":1}; 매직랜드/아레아는 효과로 처리. 무지개N = 7속성 각 N
     if not s or not re.search(r'\d', s): return None
-    return cost(s.replace(',', ''))
+    p = cost(s.replace(',', ''))
+    n = p['a'].pop('무지개', 0)
+    for k in ATTR:
+        if n: p['a'][k] = p['a'].get(k, 0) + n
+    return p
+ATTR_SHORT = {'금': '금속'}
+def land_cost(txt):  # 특수지형 놓는 비용(LP 말고 소울). 12-07 확정: LP=0 지형은 필요한 소울을 지불하고 배치
+    m = re.search(r'(?:LP\s*\d+|\d+\s*LP)\s*와\s*(\d+)\s*무소울을\s*소모', txt)
+    if m: return {'a': {}, 't': int(m.group(1))}
+    m = re.search(r'LP 소모 없이\s*(?:(\S+?)\s*유소울\s*(\d+)\s*과\s*)?(?:무소울\s*(\d+)|(\d+)\s*무소울)이 있다면', txt)
+    if m:
+        a = {ATTR_SHORT.get(m.group(1), m.group(1)): int(m.group(2))} if m.group(1) else {}
+        return {'a': a, 't': int(m.group(3) or m.group(4))}
+    return None
 out = {}
 for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     c = {'n': r['이름'], 't': T.get(r['종류'], '?'), 'at': r['속성'], 'race': r['종족'],
@@ -24,12 +37,15 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     if c['t'] == 'U':
         c['st'] = r['공방체표기']; c['coin'] = r['코인']; c['up'] = num(r['유지비']) or 0
         c['sk'] = r['특수기술'] or '일반공격'
+        if r['랭크']: c['rk'] = r['랭크']
     if c['t'] == 'E':
         c['up'] = num(r['유지비']) or 0
         c['side'] = 'foe' if r['편'] == '적' else 'own'   # 빨강=상대 필드, 파랑=아군 필드
         c['slot'] = (num(r['칸']) or 1) - 1                # 칸 번호(1~5) → 0부터
     if c['t'] == 'L':
         c['lp'] = num(r['지형LP']) or 0; c['prod'] = prod(r['생성소울']); c['ps'] = r['생성소울']
+        lc = land_cost(r['능력_규칙설명'])
+        if lc: c['cost'] = lc
     if r.get('장착계열'): c['eq'] = r['장착계열'].split('|')   # 장비/마법/야수/만능 (둘이 겹친 카드는 2개)
     if r['발동시점']: c['tm'] = r['발동시점']
     if r['유지턴']: c['keep'] = r['유지턴']

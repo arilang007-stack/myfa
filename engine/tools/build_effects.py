@@ -1,6 +1,7 @@
 # effects_unique.csv + effects_master.csv -> engine/data/effects.json
 # {카드ID: [[trigger, condition, target, operation, value, duration, effect_id, flags], ...]}
-# flags (3-2 전투 기술용): 'P' = 데미지 계산 뒤에 적용(공격 후, 데미지를 줬을 때/못 줬을 때, 조롱공격)
+# flags: 'P' = 전투 기술을 데미지 계산 뒤에 적용(공격 후, 데미지를 줬을 때/못 줬을 때, 조롱공격)
+#        'B' = 지형 기본 규칙(놓는 비용·매 턴 생성 소울)을 적은 행, 엔진 기본 흐름이 처리
 import csv, json, collections, re
 COMBAT = {'on_attack', 'on_defend', 'on_kill', 'on_damaged'}
 U = csv.DictReader(open('data/effects/effects_unique.csv', encoding='utf-8-sig'))
@@ -24,6 +25,44 @@ def flags(r, taunt):
     if re.search(r'데미지를\s*(주지|줌|준|입히)|막히', c): return 'P'
     return ''
 
+CARDS = json.load(open('engine/data/cards.json', encoding='utf-8'))   # build_cards.py 먼저
+SOUL = re.compile(r'(무|암흑|불|물|숲|금속|대지|빛)?\s*유?소울\s*=?\s*(\d+)')
+def same_prod(v, cd):
+    p = cd.get('prod') or {'a': {}, 't': 0}
+    a = collections.Counter()
+    for k, n in SOUL.findall(v): a[k or cd['at']] += int(n)
+    want = collections.Counter(p['a']); want['무'] += p['t']
+    return +a == +want
+def base_rule(cid, r):
+    # 지형의 기본 규칙(LP·소울을 내고 백필드에 놓음, 매 턴 생성 소울)을 적은 행 → 엔진 1단계가 이미 처리('B')
+    cd = CARDS.get(cid, {})
+    # 1차 강화(구슬표식 1): 핸드에서 소각장으로 버리면 무소울 1 → game.js burn이 처리
+    if cd.get('mark') == '1' and r['trigger'] == 'on_discard' and r['operation'] == 'generate_soul' \
+            and re.fullmatch(r'type=무소울;count=\+?1(;when=this_turn)?|사용\s?가능(한)? 무소울\s?(\+)?1|무소울=\+1|soul=무소울;count=1;usable=true', r['value']):
+        return True
+    if cd.get('t') != 'L' or r['trigger'] not in ('activated', 'passive'): return False
+    if r['operation'] == 'summon_rule': return True
+    if r['operation'] == 'generate_soul':
+        if r['condition'] == '1LP가 있는 경우': return True
+        return r['trigger'] == 'passive' and r['duration'] == 'while_on_field' and not r['condition'] and same_prod(r['value'], cd)
+    return False
+
+# 상성 상대 이름 풀기: "팰러딘S" → 이름 팰러딘·랭크 S, "포레스트웜[N]" → 포레스트웜·N. 이름 그대로 있는 카드가 있으면 그것(예: 다크조커S)
+NAMES = collections.defaultdict(set)
+for cd in CARDS.values(): NAMES[cd['n']].add(cd.get('rk', ''))
+SYN = re.compile(r'^상성\s?(카드|유닛)=(.+?)(인 아군 유닛에게만 적용)?$')
+def partners(cond):
+    m = SYN.match(cond)
+    if not m: return None
+    out = []
+    for w in re.split(r'[,/]', m.group(2)):
+        w = w.strip()
+        if w in NAMES: out.append([w, '']); continue
+        mm = re.fullmatch(r'(.+?)\[?([NCBAS])\]?', w)
+        if mm and mm.group(2) in NAMES.get(mm.group(1), ()): out.append([mm.group(1), mm.group(2)]); continue
+        return None                                    # 못 찾은 이름이 있으면 실행 안 함
+    return out
+
 out = collections.defaultdict(list)
 for u in U:
     rows = sorted(M[u['effect_id']], key=lambda r: int(r['effect_no'] or 0))
@@ -33,7 +72,10 @@ for u in U:
         c = c.strip()
         for r in rows:
             if r['operation'] in ('none', 'cosmetic'): continue
-            out[c].append([r['trigger'], r['condition'], target(r), r['operation'], r['value'], r['duration'],
-                           r['effect_id'], flags(r, taunt and r['trigger'] == 'on_attack')])
+            row = [r['trigger'], r['condition'], target(r), r['operation'], r['value'], r['duration'],
+                   r['effect_id'], 'B' if base_rule(c, r) else flags(r, taunt and r['trigger'] == 'on_attack')]
+            ps = partners(r['condition']) if r['trigger'] == 'passive' else None
+            if ps: row.append(ps)                       # 9번째 = 상성 상대 [[이름, 랭크], ...]
+            out[c].append(row)
 json.dump(out, open('engine/data/effects.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'cards', sum(map(len, out.values())), 'rows')

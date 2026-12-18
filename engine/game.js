@@ -2,7 +2,7 @@
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { runEffects, runSkills } from './effects.js';
+import { runEffects, runSkills, secondBoost, synergy } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -91,6 +91,7 @@ function startTurn(S) {
     fillSoul(S, P);
   }
   enchantUpkeep(S);
+  synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
   if (cd.length === 2) return end(S, other(S.attacker), 'nodraw');  // 둘 다 못 받으면 공격자 패배
   if (cd.length === 1) return end(S, other(cd[0].i), 'nodraw');
@@ -126,7 +127,7 @@ function makeUnit(S, P, card, slot) {
   const ctx = { B: P.back.length, H: P.hand.length, F: P.field.filter(Boolean).length, T: S.turn };
   const { base, sym, coin } = unitStats(cd, ctx);
   return { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
-           kills: 0, summonTurn: S.turn, owner: P.i, lv: cd.lv || 0 };
+           kills: 0, summonTurn: S.turn, owner: P.i, lv: cd.lv || 0, seq: S.uid++ };
 }
 
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
@@ -135,7 +136,7 @@ export function stat(u, k, flips = u.flips) {
   let v = u.base[k];
   const step = m => { if (m.s === k) v = applySym(u.sym[k], v, m.set != null ? m.set : v + m.d); };
   for (const m of u.mods) if (!m.post) step(m);
-  if (flips) v = applySym(u.sym[k], v, coinDelta(v, u.coin[k], flips));
+  if (flips) v = applySym(u.sym[k], v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
   for (const m of u.mods) if (m.post) step(m);
   if (k === 'hp') v -= u.dmg;
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
@@ -148,15 +149,23 @@ function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라
   return newV;
 }
 function flip(S, u, rate) {
-  const n = coinCount(u.coin), f = [];
-  const r = rate + (u.rate || 0);                            // 코인 확률 변화(아이템 +10% 등)
+  const n = coinCount(u.coinEff || u.coin), f = [];
+  const r = rate + (u.rate || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
   for (let i = 0; i < n; i++) f.push(S.rng.next() < r ? 1 : 0);
   return f;
 }
-function destroy(S, P, u, why) {
+function destroy(S, P, u, why, by = null) {
+  if (P.field[u.slot] !== u) return;
   P.field[u.slot] = null; P.grave.push(u.card);
   if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
+  synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
+  // 자신 파괴시(방어기술). by = 파괴시킨 상대 유닛(전투·기술), 없으면 상대 조건 행은 건너뜀
+  if (u.kind === 'U' && (S.depth || 0) < 10) {
+    S.depth = (S.depth || 0) + 1;
+    runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1 });
+    S.depth--;
+  }
 }
 
 // ---------- 행동 ----------
@@ -169,7 +178,8 @@ export function legalActions(S) {
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
   P.hand.forEach((c, h) => {
     const cd = C(S, c);
-    if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield) out.push({ t: 'terrain', h });
+    // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
+    if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
     if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
     // 마법: 지금 턴(공격/방어)과 맞는 것만 놓을 수 있음(12-18 사용자)
     if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
@@ -201,7 +211,7 @@ export function act(S, a) {
       ev(S, { e: 'burn', p: P.i, id: c.id }); break;
     }
     case 'terrain': {
-      const [c] = P.hand.splice(a.h, 1); P.lp -= cd.lp || 0; P.back.push(c); P.placed = true;
+      const [c] = P.hand.splice(a.h, 1); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = cd.prod;                                       // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       ev(S, { e: 'terrain', p: P.i, id: c.id }); break;
@@ -209,7 +219,7 @@ export function act(S, a) {
     case 'summon': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
-      ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); break;
+      ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S)); break;
     }
     case 'magic': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
@@ -220,7 +230,7 @@ export function act(S, a) {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
       const u = P.field[a.slot]; u.item = c;
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
-      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); break;
+      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
@@ -285,7 +295,7 @@ function fireMagic(S, P, m) {
   runEffects(S, hooks(S), m.card.id, P.i, ['activated'], { src: m.card.id });
 }
 // 효과 실행기에 넘기는 도구
-const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why) => destroy(S, P, u, why), stat: (u, k) => stat(u, k) });
+const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k) });
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
@@ -359,7 +369,7 @@ function strike(S, P, s, Q, t, kind) {
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
   }
   let gone = !alive(S, t);
-  if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter'); gone = true; }
+  if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
   if (gone) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   return { gone, noCounter: fx.noCounter };
@@ -372,6 +382,7 @@ function soulCost(S) {
     const P = S.players[i];
     let up = 0;
     for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += C(S, u.card).up || 0;
+    secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 다음 턴 소울 추가
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });

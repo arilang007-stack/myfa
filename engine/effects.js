@@ -47,7 +47,10 @@ const TARGETS = new Set(['self', 'equipped_unit', 'all_enemies', 'all_allies', '
 
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
 export function supported(row) {
-  const [trigger, cond, target, op, value, dur] = row;
+  const [trigger, cond, target, op, value, dur, , flags = ''] = row;
+  if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
+  if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
+  if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (cond) return 'condition';
   if (!TARGETS.has(target)) return 'target';
@@ -90,6 +93,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const rows = (S.effects && S.effects[cardId]) || [];
   for (const row of rows) {
     if (!triggers.includes(row[0])) continue;
+    if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     const ok = supported(row);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: row[6], op: row[3], why: ok }); continue; }
     const [, , target, op, value, dur] = row;
@@ -142,7 +146,7 @@ function damageHp(u, n) { if (n > 0 && !hpProtected(u)) u.dmg += n; }
 // 데미지 증가형 공격 → 일반), "추가데미지는 AP에 더하는 공격치, AP가 0이어도 0(+N)".
 // 12-18 사용자: 반격도 공격 → 반격하는 유닛의 공격기술, 반격받는 유닛의 방어기술 모두 발동.
 // 12-18 사용자: 조롱공격 = 데미지를 준 뒤 상대 HP=1, 감소한 HP만큼 상대 AP 증가.
-export const COMBAT = new Set(['on_attack', 'on_defend', 'on_kill', 'on_damaged']);
+export const COMBAT = new Set(['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy']);   // on_destroy = 자신 파괴시(방어기술)
 const ENEMY = /^(opponent|enemy_|all_enemies|next_enemy|last_enemy)/;
 const STRIKER = new Set(['on_attack', 'on_kill']);                 // 공격하는 쪽 기술 (나머지는 공격받는 쪽)
 const GE = /^(자신보다높거나같은레벨(을공격시?)?|(상대|대상|적|적군|공격자)레벨(≥|>=)(자신|아군)레벨|대상레벨이자신이상|상대레벨이자신레벨이상)$/;
@@ -157,8 +161,9 @@ function condAtom(a) {
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
-  if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv };
-  if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv };
+  if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
+  if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
+  if (a === '자신파괴시') return { f: () => true };
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^상대에게데미지를(줌|준경우)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
@@ -166,10 +171,10 @@ function condAtom(a) {
   if (/^자신의DP가0이아님$/.test(a)) return { f: c => c.stat(c.me, 'dp') !== 0 };
   // 상대가 특수기술(일반공격이 아닌 기술)을 가졌는지 — 봉쇄된 유닛은 일반공격
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
-    return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격' };
-  if ((m = a.match(/^상대가(야수|마법|장비)(능력)?(이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]) };
-  if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1] };
-  if ((m = a.match(/^덱포인트>=(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1] };
+    return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+  if ((m = a.match(/^상대가(야수|마법|장비)(능력)?(이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
+  if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
+  if ((m = a.match(/^덱포인트>=(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
   return null;
 }
 const DUR_C = { this_attack: 'fight', 'n_turns:1': 'turn', instant: 'turn', permanent: 'perm', persistent: 'perm', while_on_field: 'perm' };
@@ -262,6 +267,8 @@ function combatOp(trigger, target, op, value, dur) {
   }
   if (op === 'destroy') {
     if (target === 'self' && /^자신 파괴;mode=소멸$/.test(value)) return { phase: 'post', run: (c, u, H) => H.destroy(c.S.players[u.owner], u, 'self') }; // 소멸은 ★·▲도
+    if (/^자신을 파괴시킨 적군 유닛 1 파괴$/.test(value))
+      return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill', c.me); } };
     if (/^(|count=1|상대 유닛 파괴)$/.test(value)) return { phase: 'post', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill'); } };
     return 'value';
   }
@@ -279,22 +286,26 @@ function buildRule(row) {
   const [trigger, cond, target, op, value, d, , flags = ''] = row;
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
-  if (target !== 'own_player' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
+  if (target !== 'own_player' && target !== 'ally_backfield_terrain' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
   const dur = combatDur(d);
   if (!dur) return 'duration';
-  const o = combatOp(trigger, target, op, value, dur);
+  if (target === 'ally_backfield_terrain' && !(op === 'destroy' && /^아군 백필드 지형 1 파괴$/.test(value))) return 'target';
+  const o = target === 'ally_backfield_terrain'
+    ? { phase: 'post', run: (c) => { const P = c.S.players[c.me.owner]; const L = P.back.shift(); if (L) { P.grave.push(L); c.S.log.push({ e: 'terrainGone', p: P.i, id: L.id }); } } }  // 앞(1번)부터
+    : combatOp(trigger, target, op, value, dur);
   if (typeof o === 'string') return o;
   const phase = o.phase === 'seal' ? 'seal' : (flags.includes('P') || atoms.some(a => a.post)) ? 'post' : o.phase;
   // 기본룰 ③: 공격하는 쪽이 상대(적)에게 거는 효과는 AP 1 이상일 때만 (매료공격처럼 "데미지를 못 줬을 때"는 예외)
   const gate = STRIKER.has(trigger) && ENEMY.test(target) && !atoms.some(a => a.noGate);
-  return { phase, atoms, gate, target, run: o.run };
+  const needFoe = atoms.some(a => a.foe) || (o.retarget || target) === 'opponent';
+  return { phase, atoms, gate, needFoe, target: o.retarget || target, run: o.run };
 }
 
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
   if (u.sealed || !S.effects) return [];
   const own = S.effects[u.card.id] || [], it = u.item ? (S.effects[u.item.id] || []) : [];
-  const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged'];
+  const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]));
   return [...own.filter(r => triggers.includes(r[0]) && !(iA && A.includes(r[0])) && !(iD && D.includes(r[0]))),
           ...it.filter(r => triggers.includes(r[0]))];
@@ -309,14 +320,89 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (typeof R === 'string') { if (phase === 'seal' || phase === null) H.ev({ e: 'skip', id: me.card.id, eff: row[6], op: row[3], why: R }); continue; }
     if (phase && R.phase !== phase) continue;
     if (R.gate && c.ap0(me) < 1) continue;
+    if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
     if (!R.atoms.every(a => a.f(c))) continue;
-    const T = R.target === 'own_player' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
+    const T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
     for (const u of T) {
-      if (S.players[u.owner].field[u.slot] !== u) continue;
+      if (S.players[u.owner].field[u.slot] !== u && u !== me) continue;   // 자기 자신은 파괴된 뒤에도(자신 파괴시) 기준점
       R.run(c, u, H);
       // 전투 밖 유닛(다음 유닛 등)은 HP가 0 이하면 바로 파괴. 싸우는 두 유닛은 game.js가 데미지 뒤에 판정
       if (u !== me && u !== foe && S.players[u.owner].field[u.slot] === u && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'skill');
     }
     H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: T.length });
+  }
+}
+
+// ---------- 2차 강화능력: 소울코스트 때 그 유닛 속성의 유소울 1과 무소울 1 생성(다음 턴 소울에 더함) ----------
+// 지형 표기 "1속성소울(1유소울+1무소울)"과 같이 유소울 = 속성 칸, 무소울 = 전체 칸
+const SECOND = /^2차\s*강화 카드가 필드에 있(음|으면)/;
+function secondSoul(v) {
+  if (v === 'type=무소울;count=+1;when=next_turn') return { a: 0, t: 1 };
+  if (v === 'type=자속성 유소울;count=+1;when=next_turn') return { a: 1, t: 0 };
+  if (v === '무소울 1+유소울 1') return { a: 1, t: 1 };
+  return null;
+}
+export function secondBoost(S, P, H) {
+  for (const u of P.field) {
+    if (!u || u.kind !== 'U' || !S.effects) continue;
+    for (const r of S.effects[u.card.id] || []) {
+      if (r[0] !== 'turn_start' || !SECOND.test(r[1])) continue;
+      const g = secondSoul(r[4]); if (!g) continue;
+      const at = S.cards[u.card.id].at;
+      if (g.a && at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + g.a;
+      P.nextSoul.t += g.t;
+      H.ev({ e: 'effect', id: u.card.id, eff: r[6], op: 'generate_soul', n: 1 });
+    }
+  }
+}
+
+// ---------- 상성 (원작 도움말 + 12-17 확정) ----------
+// 받는 쪽: 상성카드=X + self → 자신이 받음(X가 아군 필드에 있을 때) / 상성유닛=X + all_allies → 아군 필드의 X가 받음
+// 아이템 상성(상성카드=X + equipped_unit) → 장착한 유닛이 X이면 받음
+// 시점: 이미 필드에 있던 유닛은 상대가 소환되는 즉시 받고, 새로 소환된 유닛은 다음 턴부터(시온·시엔 예). 중복 적용 없음.
+// 상대 카드가 필드를 떠나면 효과도 사라짐(while_on_field). 코인 개수 변화는 그 능력치에 코인이 있을 때만(없을 때는 미확인 → skip)
+const SYN_C = /^(coin_rate=[+\-]\d+%|(ap_coin|dp_coin|hp_coin|coin)=[+\-]\d+)(;(coin_rate=[+\-]\d+%|(ap_coin|dp_coin|hp_coin|coin)=[+\-]\d+))*$/;
+function synSupported(row) {
+  const [trig, cond, target, op, value] = row;
+  if (!row[8]) return 'condition';
+  if (!['self', 'all_allies', 'equipped_unit'].includes(target)) return 'target';
+  if (op === 'modify_stats') return parseStatValue(value) && !Object.values(parseStatValue(value)).some(x => x.op === '=') ? true : 'value';
+  if (op === 'modify_coin') return SYN_C.test(value) ? true : 'value';
+  return 'operation';
+}
+const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
+export function synergy(S, H) {
+  const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
+  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn'); u.synRate = 0; u.coinAdd = null; }
+  const give = (r, row) => {
+    const value = row[4];
+    if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
+    for (const kv of value.split(';')) {
+      const [k, x] = kv.split('=');
+      if (k === 'coin_rate') { r.synRate += +x.replace('%', '') / 100; continue; }
+      r.coinAdd = r.coinAdd || { ap: 0, dp: 0, hp: 0 };
+      for (const s of k === 'coin' ? ['ap', 'dp', 'hp'] : [k.slice(0, 2)]) r.coinAdd[s] += +x;
+    }
+  };
+  for (const u of all) {
+    const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
+    const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
+    for (const row of (S.effects && S.effects[u.card.id]) || []) {
+      if (row[0] !== 'passive' || synSupported(row) !== true) continue;
+      if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
+      else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
+    }
+    if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || [])
+      if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
+  }
+  // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
+  for (const u of all) {
+    if (!u.coinAdd) { u.coinEff = null; continue; }
+    u.coinEff = {};
+    for (const k of ['ap', 'dp', 'hp']) {
+      const c = u.coin[k];
+      u.coinEff[k] = c ? { ...c, n: Math.max(0, Math.min(5, c.n + u.coinAdd[k])) } : null;
+      if (!c && u.coinAdd[k] && H) H.ev({ e: 'skip', id: u.card.id, op: 'modify_coin', why: 'no_coin' });
+    }
   }
 }

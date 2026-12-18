@@ -1,6 +1,9 @@
 // 확정 규칙 시험: node engine/test/rules.mjs
 import { unitStats, coinDelta } from '../parse.js';
+import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
+import { synergy } from '../effects.js';
+const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
 // 콜티스 B/▼0/5: 백필드 3장이면 AP 3
@@ -205,5 +208,51 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   // 솔생성: 다음 턴 자기 속성 소울 +1
   { const S0 = duel({ st: '1 / 0 / 9', at: '불', fx: [row('on_attack', 'AP 1 이상', 'own_player', 'generate_soul', '자신 속성 소울 1', 'n_turns:1')] }, { st: '0 / 0 / 9' });
     eq('솔생성 기록', S0.S.log.filter(e => e.e === 'skill' && e.op === 'generate_soul').length, 1); }
+}
+
+// ---------- 3-3단계: 지형 비용·무지개·2차 강화·자신 파괴시·상성 ----------
+{
+  const real = JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url)));
+  eq('무지개 = 7속성 각 1', Object.keys(real.L00092.prod.a).length, 7);
+  eq('독도: LP 0 + 무소울 3', [real.L00084.lp, real.L00084.cost], [0, { a: {}, t: 3 }]);
+  eq('지하납골당: 암흑 1 + 전체 3', real.L00144.cost, { a: { 암흑: 1 }, t: 3 });
+  // 소울 2면 독도를 못 놓고, 3이면 놓으면서 3을 냄
+  for (const [t, ok] of [[2, false], [3, true]]) {
+    const S = setup(); S.cards = { ...T, DOK: real.L00084 }; const P = S.players[0];
+    P.hand = [card('DOK')]; P.soul = { a: {}, t }; P.lp = 0;
+    const can = legalActions(S).some(a => a.t === 'terrain'); eq('독도 소울 ' + t, can, ok);
+    if (can) { act(S, { t: 'terrain', h: 0 }); eq('독도 지불(놓은 턴 생성 1)', P.soul.t, 1); }
+  }
+  // 2차 강화: 소울코스트 때 다음 턴 소울에 그 속성 1 + 전체 1
+  { const S = setup(); S.cards = { ...T, TW: { n: '이와', t: 'U', at: '암흑', lv: 1, st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { TW: [['turn_start', '2차 강화 카드가 필드에 있음', 'own_player', 'generate_soul', 'type=무소울;count=+1;when=next_turn', 'while_on_field', 'Y1', ''],
+                       ['turn_start', '2차 강화 카드가 필드에 있음', 'own_player', 'generate_soul', 'type=자속성 유소울;count=+1;when=next_turn', 'while_on_field', 'Y1', '']] };
+    put(S, 0, 'TW', 0); const P = S.players[0]; P.back = []; act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('2차 강화 다음 턴 소울', [P.soul.a.암흑 || 0, P.soul.t], [1, 1]); }
+  // 자신 파괴시: 아군 다음 유닛 AP/DP/HP +1 / 파괴시킨 상대도 파괴
+  { const S = setup(); S.cards = { ...T,
+      DY: { n: '희생', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+      BK: { n: '복수', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { DY: [['on_destroy', '자신 파괴시', 'next_ally_field_unit', 'modify_stats', 'ap=+1;dp=+1;hp=+1', 'n_turns:1', 'Y2', '']],
+                  BK: [['on_destroy', '자신 파괴시', 'opponent', 'destroy', '자신을 파괴시킨 적군 유닛 1 파괴', 'instant', 'Y3', '']] };
+    put(S, 0, 'U', 0); put(S, 0, 'U', 1); S.players[0].field[0].base.ap = 3; S.players[0].field[1].base.ap = 3; act(S, { t: 'ready' });
+    put(S, 1, 'DY', 0); put(S, 1, 'BK', 1); put(S, 1, 'V', 2); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+    const D = S.log.filter(e => e.e === 'destroy').map(e => [e.p, S.cards[e.id].n]);
+    eq('자신 파괴시 발동 순서', D, [[1, '희생'], [1, '복수'], [0, '유닛']]);
+    eq('다음 유닛 +1 기록', S.log.filter(e => e.e === 'skill' && e.eff === 'Y2').length, 1); }
+  // 상성: 있던 유닛은 상대가 들어오는 즉시, 새로 들어온 유닛은 다음 턴부터
+  { const S = setup(); S.cards = { ...T,
+      SI: { n: '시온', t: 'U', lv: 1, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+      SE: { n: '시엔', t: 'U', lv: 1, st: '1 / 0 / 5', coin: '+C1 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const syn = (id, who, v) => [['passive', '상성카드=' + who, 'self', 'modify_stats', v, 'while_on_field', id, '', [[who, '']]]];
+    S.effects = { SI: syn('Y4', '시엔', 'ap=+1;hp=+1'), SE: [...syn('Y5', '시온', 'ap=+2'), ['passive', '상성카드=시온', 'self', 'modify_coin', 'ap_coin=+1;coin_rate=+10%', 'while_on_field', 'Y5', '', [['시온', '']]]] };
+    put(S, 0, 'SI', 0); const si = S.players[0].field[0];
+    put(S, 0, 'SE', 1); const se = S.players[0].field[1];
+    eq('있던 시온은 즉시', [stat(si, 'ap'), stat(si, 'hp')], [2, 6]);
+    eq('새로 온 시엔은 아직', stat(se, 'ap'), 1);
+    S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('다음 턴 시엔도', [stat(se, 'ap'), se.coinEff && se.coinEff.ap.n, se.synRate], [3, 2, 0.1]);
+    S.players[0].field[0] = null; synergyCheck(S);
+    eq('상대가 떠나면 끝', stat(se, 'ap'), 1); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
