@@ -9,4 +9,4 @@
 
 합쳐서 지운 표(필요하면 git 커밋 94a108e9 이전에서 복구): cards_cost, magic_meta, enchant_meta, card_duplicates, dual_beads_*
 
-기록용으로 남긴 것: bead_image_check_*(구슬 그림 대조 결과), cards_added_*, deckpoint_estimates_*·decklimit_estimates_*(추정값 목록)
+기록용으로 남긴 것: bead_image_check_*(구슬 그림 대조 결과), deckpoint_estimates_*·decklimit_estimates_*(추정값 목록)
