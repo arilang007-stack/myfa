@@ -554,6 +554,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('남은 소울 0이어도 새로 들어온 소울 3으로 유지비 2', [up.paid, up.life], [2, -0]);
     eq('특수지형 효과(라이프 -1)는 소울이 들어올 때', S.log.some(e => e.e === 'life' && e.p === 0 && e.d === -1), true);
     eq('유지비 낸 뒤 남은 소울로 다음 턴', S.players[0].soul.t, 1); }
+  // 핸드 채우기는 배틀 끝나고 유지비 낼 때 함께(12-18 사용자): 소울코스트 안에서 유지비 다음, 다음 턴 시작 전
+  { const S = setup(['U']); S.players.forEach(P => { P.deck = Array.from({ length: 10 }, () => card('L')); });
+    act(S, { t: 'summon', h: 0, slot: 0 }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    const ev = S.log.map(e => e.e === 'phase' ? e.phase : e.e).filter(x => ['soulCost', 'upkeep', 'draw', 'turn'].includes(x));
+    eq('소울코스트: 유지비 → 핸드 채우기(양쪽) → 다음 턴', ev.slice(-6), ['soulCost', 'upkeep', 'draw', 'upkeep', 'draw', 'turn']);
+    eq('핸드 6장', S.players[0].hand.length, 6); }
   // ---------- 3-8단계: 턴 시작·소울코스트 효과 ----------
   { const MCt = { ...MC,
       TS: { n: '매턴오라', t: 'U', lv: 1, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },

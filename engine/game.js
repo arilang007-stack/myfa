@@ -91,7 +91,6 @@ function startTurn(S) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
     for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
-    if (S.turn > 1 && !refill(S, P)) { P.cannotDraw = true; }
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
@@ -461,6 +460,7 @@ function soulCost(S) {
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
+    if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0;
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
@@ -473,5 +473,5 @@ function soulCost(S) {
   tick(S, 'on_soul_cost');                                        // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
-  checkLife(S);
+  // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
