@@ -373,5 +373,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S, { t: 'ready' }); act(S, { t: 'ready' });
     eq('상태가 끝나면 코인 원래대로', u.coinEff, null); }
 
+  // ---------- 3-5단계: 필드 오라 ----------
+  { const MC4 = { ...MC, AU: { n: '오라거북', t: 'U', lv: 2, at: '숲', race: '비스트', aff: '없음', st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+                  IT: { n: '시험검', t: 'I', lv: 1, at: '무', cost: { a: {}, t: 0 } } };
+    const FXA = { AU: [['passive', '자신과 같은 종족, 자신 제외', 'all_allies', 'modify_stats', 'ap=+1;hp=+1', 'while_on_field', 'A1', ''],
+                       ['passive', '아이템 장착=시험검', 'equipped_unit', 'modify_stats', 'ap=+2', 'while_equipped', 'A2', '']] };
+    const S = setup(); S.cards = MC4; initCards(MC4, FXA); S.effects = FXA;
+    put(S, 0, 'AU', 0); put(S, 0, 'BS', 1); put(S, 0, 'HU', 2);
+    synergy(S, null);
+    const F = S.players[0].field;
+    eq('같은 종족만, 자신 제외', [stat(F[0], 'ap'), stat(F[1], 'ap'), stat(F[1], 'hp'), stat(F[2], 'ap')], [1, 4, 10, 3]);
+    // 아이템 조건: 오라거북이 시험검을 달면 +2
+    F[0].item = { id: 'IT', k: 999 }; synergy(S, null);
+    eq('아이템 장착 조건', stat(F[0], 'ap'), 3);
+    // 오라를 주는 유닛이 사라지면 오라도 끝
+    F[0] = null; synergy(S, null);
+    eq('오라 주는 쪽이 사라지면 끝', stat(F[1], 'ap'), 3); }
+
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -56,6 +56,7 @@ export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
+  if (trigger === 'passive' && t === 'U' && !row[8]) return auraSupported(row);   // 유닛의 필드 오라(3-5)
   if (t && !(trigger === 'turn_start' && SECOND.test(cond)) && !RUN_BY[t].includes(trigger)) return 'trigger';
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
@@ -436,7 +437,7 @@ function synSupported(row) {
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
-  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
+  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
   const give = (r, row) => {
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
@@ -458,6 +459,7 @@ export function synergy(S, H) {
     if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || [])
       if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
   }
+  auras(S, H, all);
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
     if (!u.coinAdd) { u.coinEff = null; continue; }
@@ -516,6 +518,14 @@ const COND_RULES = [
   // ---- 자리 지정 ----
   [/^(적군|적|아군)(필드)?유닛(\d)$/, m => ({ pos: true, filter: (c, u) => fieldU(sideOf(c, m[1]))[+m[3] - 1] === u })],
   [/^자신제외(한)?$/, () => F((c, u) => u !== c.self)],
+  // ---- 필드 오라용(3-5): 자신과 같은 종족·소속·속성 / 장착한 아이템 이름 ----
+  [/^(자신제외,)?(동일|자신과같은)(종족|소속|속성)(,자신제외)?(아군유닛|아군필드유닛)?$/, m => F((c, u) => {
+    if ((m[1] || m[4]) && u === c.self) return false;
+    if (!c.self) return false;
+    const a = cdOf(c, u), b = cdOf(c, c.self), k = { 종족: 'race', 소속: 'aff', 속성: 'at' }[m[3]];
+    return !!a[k] && a[k] !== '없음' && a[k] === b[k];
+  })],
+  [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
   [/^Turn1의자리수(홀수|짝수)$/, m => Ck(c => (c.S.turn % 10) % 2 === (m[1] === '홀수' ? 1 : 0))],
@@ -771,4 +781,36 @@ function createCard(S, H, owner, target, value, ctx) {
   if (slot < 0 || !id) return 0;
   H.summon(P, id, slot, { stun: /행동불능/.test(value) });
   return 1;
+}
+
+// ======================= 3-5단계: 유닛의 필드 오라 (passive, 필드에 있는 동안) =======================
+// synergy()를 부를 때마다 처음부터 다시 계산(조건·대상이 바뀌면 바로 반영). 능력치 변화만 지원(modify_stats, 더하기).
+const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
+const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
+function auraSupported(row) {
+  const [, cond, target, op, value, dur] = row;
+  if (op !== 'modify_stats') return 'operation';
+  if (!AURA_T.has(target)) return 'target';
+  if (!AURA_D.has(dur)) return 'duration';
+  const v = parseStatValue(value);
+  if (!v || Object.values(v).some(x => x.op === '=')) return 'value';
+  const K = cond ? parseCond(cond) : null;
+  if (cond && (!K || K.pos.length || K.step)) return 'condition';
+  return true;
+}
+function auras(S, H, all) {
+  if (!S.effects) return;
+  const Hs = H || { stat: (x, k) => x.base[k] };
+  for (const u of all) {
+    for (const row of S.effects[u.card.id] || []) {
+      if (row[0] !== 'passive' || row[8] || auraSupported(row) !== true) continue;
+      const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
+      const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
+      if (!K.checks.every(f => f(c))) continue;
+      const fld = c.me.field.filter(x => x && x.kind === 'U'), good = t => K.filters.every(f => f(c, t));
+      const T = row[2] === 'all_allies' ? fld.filter(good) : row[2] === 'ally_field_unit_1' ? fld.filter(good).slice(0, 1) : good(u) ? [u] : [];
+      const v = parseStatValue(row[4]);
+      for (const t of T) for (const k in v) t.mods.push({ s: k, d: v[k].v, until: 'aura', src: 'aura' });
+    }
+  }
 }

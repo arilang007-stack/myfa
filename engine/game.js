@@ -216,7 +216,7 @@ export function act(S, a) {
       const [c] = P.hand.splice(a.h, 1); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = cd.prod;                                       // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
-      ev(S, { e: 'terrain', p: P.i, id: c.id }); break;
+      ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {
       const [c] = P.hand.splice(a.h, 1); pay(P, cd.cost); P.placed = true;
@@ -338,6 +338,7 @@ function fireBoth(S, A, x, D, y) {
   for (const [P, m] of list) fireMagic(S, P, m);
 }
 function battle(S) {
+  synergy(S, hooks(S));                                           // 전투 직전에 오라·상성을 한 번 더 계산
   enchantStart(S);
   ev(S, { e: 'phase', phase: 'battle' });
   const A = S.players[S.attacker], D = S.players[other(S.attacker)], rate = S.opt.coinRate;
