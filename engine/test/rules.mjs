@@ -1177,6 +1177,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('콜라이트닝: 빈 칸 1(마법 칸뿐) → 대상 0장, 최고 HP 유닛만 1', run(['MU', 'MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [5, 1, 7]);
     eq('콜라이트닝 지원', [supported(FX.CL[0], 'M'), supported(FX.CL[1], 'M')], [true, true]); }
 
+  { // 3-23: 불의가루 = 적 필드 유닛 중 AP가 자기 레벨보다 작은 유닛은 HP가 자기 DP로(DP 0이면 파괴, 사용자 확정)
+    const mk = (n, lv, ap, dp, hp) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const FC = { ...T, FD: { n: '불의가루', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, A: mk('약공3', 3, 1, 2, 8), B: mk('약공3방0', 3, 1, 0, 8), C: mk('강공', 2, 5, 3, 8), MU: mk('내유닛', 20, 0, 0, 20) };
+    const FX = { FD: [['activated', '적군 필드 유닛 AP<자신의 Lv', 'all_enemies', 'set_stats', 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨', 'n_turns:1', 'FD', '']] };
+    const run = foe => { const S = setup(); S.cards = FC; S.effects = FX; initCards(FC, FX);
+      put(S, 0, 'FD', 0); act(S, { t: 'ready' }); foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'FD' && r == null) r = S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('불의가루: AP<레벨 유닛은 HP=DP(2), AP 큰 유닛은 그대로, DP 0은 파괴', run(['A', 'C', 'B']), [2, 8, null]);
+    eq('불의가루 지원', supported(FX.FD[0], 'M'), true); }
+
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
     const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };

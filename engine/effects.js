@@ -1436,6 +1436,7 @@ function magicSupported(row) {
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) return true;   // 3-23: 장비제작
+  if (target === 'all_enemies' && op === 'set_stats' && value === FIREDUST) return parseDuration(dur) ? true : 'duration';   // 3-23: 불의가루
   if (target === 'all_enemies' && op === 'set_stats' && value === 'hp=1' && row[1] === TOPHP) return parseDuration(dur) ? true : 'duration';   // 3-23: 콜라이트닝 1행
   if (target === 'all_enemies' && op === 'deal_damage' && TOPHP_DMG.test(value)) return true;   // 3-23: 콜라이트닝 2행
   if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) return cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M') ? true : 'value';   // 3-23: 블리자드스톰
@@ -1454,6 +1455,7 @@ function magicSupported(row) {
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3-23 불의가루
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
@@ -1539,6 +1541,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     const hid = L[0] && L[0].id;
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
+  }
+  if (target === 'all_enemies' && op === 'set_stats' && value === FIREDUST) {   // 3-23 불의가루(사용자 확정 12-19: DP가 0이면 HP 0이 되어 파괴): 적 필드 유닛 중 AP가 자기 레벨보다 작은 유닛마다 HP를 자기 DP 값으로(그 턴만)
+    const L = fieldU(foe).filter(u => H.stat(u, 'ap') < u.lv); let killed = 0;
+    for (const u of L) { apply(S, H, u, 'set_stats', 'hp=' + Math.max(0, H.stat(u, 'dp')), row[5], { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
+    return { ok: true, n: L.length, killed };
   }
   if (target === 'all_enemies' && op === 'set_stats' && value === 'hp=1' && row[1] === TOPHP) {   // 3-23 콜라이트닝 1행(Claude 판단): 적 필드에서 현재 HP가 가장 높은 유닛 1장(같으면 앞쪽)의 HP를 1로(그 턴만). 줄어든 HP를 다음 행으로 넘김
     const L = fieldU(foe); if (!L.length) return { ok: true, n: 0, killed: 0 };
@@ -1626,6 +1633,7 @@ COND_RULES.unshift(
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
   [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],   // 3-23 장비제작
+  [/^적군필드유닛AP<자신의Lv$/, () => N],   // 3-23 불의가루: magicRun이 AP<레벨 유닛을 직접 고름
   [/^적필드최고HP유닛1$/, () => N],   // 3-23 콜라이트닝: magicRun이 최고 HP 유닛을 직접 고름
   // 3-23 불가침조약: 아군 백필드 생성 유소울이 모두 금속이면 레벨≤6, 아니면 레벨≤4인 특수기술 보유 적 유닛(조건 두 조각 중 앞 조각이 둘 다 처리, 뒤 조각은 표시만)
   [/^아군백필드생성유소울이모두금속소울이면적필드레벨≤6특수기술보유유닛$/, () => F((c, u) => { const k = Object.keys(prodOf(c, c.me)), pure = k.length > 0 && k.every(x => x === '금속'); return u.lv <= (pure ? 6 : 4) && hasSkill(c, u); })],
