@@ -186,6 +186,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
   }
+  if (op === 'replace_skill') { if (u.sealed !== 'perm') u.sealed = 'turn'; H.ev({ e: 'sealed', p: u.owner, slot: u.slot }); return; }   // 3-24: 기억상실(마법): 그 턴만 특수기술을 일반공격으로
   if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
   if (op === 'modify_level') { u.lv = Math.max(0, u.lv + +value.split('=')[1]); H.ev({ e: 'level', p: u.owner, slot: u.slot, lv: u.lv }); return; }   // 레벨(유소울) 영구 증감(3-8)
   if (op === 'remove_ability') {                                    // "사용 후 섀도우 능력 제거"(3-6): 자신의 섀도우 버튼이 모두 사라짐
@@ -350,7 +351,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'replace_skill') {
     const rs = value.match(/^skill=([^;]+);filter=공격기술만 변경, 방어기술 유지$/);   // 코스튬리턴 등: 공격기술만 영구 교체 = 기술 부여(3-9)
     if (rs) return combatOp(trigger, target, 'grant_skill', 'skill=' + rs[1], dur, d0);
-    if (!/^skill=(일반공격|특수기술을 일반기술로 변경)/.test(value)) return 'value';
+    if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
   if (op === 'modify_stats' || op === 'set_stats') {
@@ -1038,10 +1039,20 @@ function poolIds(value) {
 }
 // 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
 function createCard(S, H, owner, target, value, ctx) {
+  if (DONGTI.test(value)) { const n = S.players[1 - owner].field.filter(x => x && x.kind === 'U').length, nm = n === 1 ? '객귀' : n <= 3 && n >= 2 ? '원귀' : n === 4 || n === 5 ? '혼백' : null; if (!nm) return 0; value = 'card=' + nm + ';to=다음 위치'; }   // 3-24: 동티
   const pool = poolIds(value), id = pool ? pool[Math.floor(S.rng.next() * pool.length)] : cardArg(value, 'U'), P = S.players[owner], F = P.field;
   let slot = -1;
   if (target === 'ally_empty_slot') slot = F.findIndex(x => !x);
   else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
+  else if (ctx.mslot != null && !ctx.self && target === 'next_ally_field_unit') {   // 3-24(판마 FAQ 규칙_소환마법위치): 마법이 쓰인 칸의 다음 칸에 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 생성 안 됨. 다음 칸에 있던 카드가 행동불능이면 물려받음
+    const at = ctx.mslot + 1, end = F.findIndex((x, i) => !x && i >= at);
+    if (end < 0 || !id) return 0;
+    const disp = F[at], inherit = !!(disp && disp.kind === 'U' && (disp.acted || stunned(disp)));
+    for (let i = end; i > at; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
+    F[at] = null;
+    H.summon(P, id, at, { stun: /행동불능/.test(value) || inherit, ncs: !!pool });
+    return 1;
+  }
   else { const me = ctx.self && ctx.self.owner === owner ? ctx.self.slot : -1; slot = F.findIndex((x, i) => !x && i > me); }
   if (slot < 0 || !id) return 0;
   H.summon(P, id, slot, { stun: /행동불능/.test(value), ncs: !!pool });
@@ -1490,6 +1501,13 @@ function magicSupported(row) {
   if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) return true;   // 3-23: 거스트윈드
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && value === HIDEV) return true;   // 3-23: 하이딩어택
   if (op === 'deal_damage' && target === 'all_enemies' && value === JIHAD) return true;   // 3-23: 지하드
+  if (op === 'create_card' && target === 'next_ally_field_unit' && DONGTI.test(value)) return ['객귀', '원귀', '혼백'].every(n => cardArg('card=' + n, 'U')) ? true : 'value';   // 3-24: 동티
+  if (op === 'create_card' && target === 'last_ally_field_unit' && HAWK.test(value)) return cardArg('card=' + value.match(HAWK)[1], 'U') ? true : 'value';   // 3-24: 호크맨의지원
+  if (op === 'deal_damage' && target === 'enemy_field_unit_1' && MAGEV.test(value)) return true;   // 3-24: 메이거스비젼
+  if (op === 'deal_damage' && target === 'all_enemies' && value === POWNAME) return true;   // 3-24: 파워오브네임
+  if (op === 'replace_skill' && target === 'all_enemies' && value === 'skill=일반공격') return dur === 'n_turns:1' ? true : 'duration';   // 3-24: 기억상실
+  if (op === 'deal_damage' && target === 'both_sides' && value === CROSS) return true;   // 3-24: 크로스카운팅
+  if (op === 'deal_damage' && target === 'all_enemies' && value === DOOM) return true;   // 3-24: 대환란의징조
   if (op === 'move_card' && target === 'enemy_field_unit_1' && value === 'to=상대방 덱 맨 위') return true;   // 3-23: 리콜
   if (op === 'create_card' && target === 'ally_discard_pile' && BONES.test(value)) return cardArg('card=스켈톤', 'U') ? true : 'value';   // 3-23: 고대유골발견
   if (op === 'equip_card' && target === 'ally_field_unit_1' && HANDEQ.test(value)) return true;   // 3-23: 군수물자보급
@@ -1517,6 +1535,24 @@ const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
 const JIHAD = 'N=max(0, 아군 핸드 카드 수 - 아군 필드 유닛 수);대상=적군 필드 유닛 앞에서 N장;damage=각각 N(HP)';
 const HIDEV = 'damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP', BONES = /^card=스켈톤;count=아군 소각장 지형 수\+2;to=아군 소각장 맨 위$/;
+const DONGTI = /^count=1;card_by_enemy_field_count=1:객귀;2-3:원귀;4-5:혼백;to=다음 위치$/;
+const HAWK = /^card=([^;]+);count=\(적군 덱 수-아군 덱 수\)\*적군 필드 유닛 수;to=맨 뒤;action=가능$/;
+const MAGEV = /^damage=아군 필드 (\S+) 소속 유닛 수×(\d+);order=적군 필드 앞에서부터$/;
+const POWNAME = 'n=아군 필드 빈 칸 수;damage=적군 필드 앞에서 n장의 이름 글자 수 합;order=적군 1부터 DP→HP 단계별 소진';
+// 3-24: 합계 피해를 적 필드 1번 유닛부터 채우고 남으면 다음 유닛으로(거스트윈드 방식). order: 'AP→DP→HP' 또는 'DP→HP'. 한 유닛이 받는 최대 = 깎일 수 있는 AP(+)DP+HP, ★·▲ HP 유닛은 전부 받음
+function pooledDamage(S, H, foe, total, order, ctx, eid) {
+  let rem = total, n = 0, killed = 0;
+  const lim = (u, k) => (symOf(u, k) === '★' || symOf(u, k) === '▲' ? 0 : Math.max(0, H.stat(u, k)));
+  for (const u of foe.field.filter(x => x && x.kind === 'U')) {
+    if (rem <= 0) break;
+    const cap = (order === 'DP→HP' ? 0 : lim(u, 'ap')) + lim(u, 'dp') + (hpProtected(u) ? Infinity : Math.max(0, H.stat(u, 'hp')));
+    const take = Math.min(rem, cap); rem -= take; n++;
+    apply(S, H, u, 'deal_damage', `damage=${take};order=${order}`, 'instant', { ...ctx, eid0: eid }); if (foe.field[u.slot] !== u) killed++;
+  }
+  return { ok: true, n, killed };
+}
+const CROSS = 'damage=각 유닛의 AP;type=physical;pairing=같은 자리끼리 서로 동시에;count=min(아군·적군 유닛 수)';
+const DOOM = 'damage=6;order=AP→DP→HP;count=아군 핸드 빈공간 수';
 const GUST = 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로';
 const GFILT = /^(.+?);filter=아군 필드 (\S+) (종족|소속) 유닛$/;
 const H0 = (c, u) => c.H.stat(u, 'hp');
@@ -1649,6 +1685,34 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${n};order=AP→DP→HP`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
     return { ok: true, n: T.length, killed };
   }
+  if (op === 'create_card' && target === 'last_ally_field_unit' && HAWK.test(value)) {   // 3-24 호크맨의지원(Claude 판단): (적 덱 수−아군 덱 수)×적 필드 유닛 수 장의 유닛을 맨 뒤에 행동 가능으로 한 장씩(빈칸 있는 만큼만)
+    const k = Math.max(0, foe.deck.length - me.deck.length) * fieldU(foe).length; let made = 0;
+    for (let i = 0; i < k && i < 5; i++) { const m1 = createCard(S, H, owner, target, 'card=' + value.match(HAWK)[1], ctx); if (!m1) break; made += m1; }
+    return { ok: true, n: made, killed: 0 };
+  }
+  if (op === 'deal_damage' && target === 'enemy_field_unit_1' && MAGEV.test(value)) {   // 3-24 메이거스비젼(원문 "위자드소속 유닛 수×5만큼 적필드 유닛1부터 공방체 단계별 데미지", Claude 판단): 거스트윈드처럼 1번부터 채우고 남으면 다음 유닛
+    const g = value.match(MAGEV), k = fieldU(me).filter(u => inGroup(cdOf(c, u), g[1], '소속')).length * +g[2];
+    return pooledDamage(S, H, foe, k, 'AP→DP→HP', ctx, row[6]);
+  }
+  if (op === 'deal_damage' && target === 'all_enemies' && value === POWNAME) {   // 3-24 파워오브네임(원문 "아군 필드 빈공간수만큼의 적 이름수합으로 적 1부터 방/체 단계별 데미지", Claude 판단): 적 앞 n장의 이름 글자 수(띄어쓰기 뺀) 합을 DP→HP로 1번부터 이어받기
+    const n = me.field.filter(x => !x).length, k = fieldU(foe).slice(0, n).reduce((t, u) => t + c.S.cards[u.card.id].n.replace(/\s+/g, '').length, 0);
+    return pooledDamage(S, H, foe, k, 'DP→HP', ctx, row[6]);
+  }
+  if (op === 'deal_damage' && target === 'both_sides' && value === CROSS) {   // 3-24 크로스카운팅(원문 "아군,적군 유닛 같은 수만큼 각각 AP로 각각 물리 데미지", Claude 판단): 필드 유닛 앞에서부터 같은 순번끼리 짝, 짝 수 = 적은 쪽 유닛 수, AP는 발동 순간 값으로 정해 서로 동시에 물리 피해(DP가 막음)
+    const A = fieldU(me), B = fieldU(foe), n = Math.min(A.length, B.length), ap = [...A.slice(0, n), ...B.slice(0, n)].map(u => Math.max(0, H.stat(u, 'ap')));
+    let killed = 0;
+    for (let i = 0; i < n; i++) {
+      apply(S, H, B[i], 'deal_damage', `damage=${ap[i]};type=physical`, 'instant', { ...ctx, eid0: row[6] });
+      apply(S, H, A[i], 'deal_damage', `damage=${ap[n + i]};type=physical`, 'instant', { ...ctx, eid0: row[6] });
+      if (foe.field[B[i].slot] !== B[i]) killed++;
+    }
+    return { ok: true, n: 2 * n, killed };
+  }
+  if (op === 'deal_damage' && target === 'all_enemies' && value === DOOM) {   // 3-24 대환란의징조(Claude 판단): 적 필드 앞에서 (아군 핸드 빈칸 수)장의 유닛에게 각각 공방체 단계별 6 피해
+    const n = 6 - handCount(me), T = fieldU(foe).slice(0, n); let killed = 0;
+    for (const u of T) { apply(S, H, u, 'deal_damage', 'damage=6;order=AP→DP→HP', 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
+    return { ok: true, n: T.length, killed };
+  }
   if (op === 'deal_damage' && target === 'all_enemies' && value === JIHAD) {   // 3-23 지하드(Claude 판단): N = 아군 핸드 카드 수 − 아군 필드 유닛 수(0 이상). 적 필드 앞 N장 유닛에게 각각 HP 직접 피해 N
     const n = Math.max(0, handCount(me) - fieldU(me).length), T = fieldU(foe).slice(0, n); let killed = 0;
     for (const u of T) { apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
@@ -1740,6 +1804,12 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^적군덱수>아군덱수$/, () => Ck(c => c.foe.deck.length > c.me.deck.length)],   // 3-24: 호크맨의지원
+  [/^아군필드(\S+)소속유닛존재$/, m => Ck(c => fieldU(c.me).some(u => inGroup(cdOf(c, u), m[1], '소속')))],   // 3-24: 메이거스비젼
+  [/^대상수=아군필드빈공간수$/, () => Ck(() => true)],   // 3-24: 파워오브네임(설명 문구, 세는 일은 값 쪽)
+  [/^(적군필드유닛수=1객귀|2~3원귀|4~5혼백)$/, () => Ck(() => true)],   // 3-24: 동티(설명 문구, 값 쪽에서 고름)
+  [/^아군필드에(\S+)존재$/, m => Ck(c => fieldU(c.me).some(u => c.S.cards[u.card.id].n === m[1]))],   // 3-24: 트릭스터(엔젤릭아머 등 이름이 있는 아군 필드 유닛)
+  [/^아군·적군핸드카드수합=(\d+)$/, m => Ck(c => handCount(c.me) + handCount(c.foe) === +m[1])],   // 3-24: 대환란의징조
   // 3-23 매직인플렉션: 양 진영 필드 마법 수 ≥ 양 진영 필드 유닛 수. 사용자 확정 12-19: 지금 발동하는 자기 자신도 마법 1장으로 센다(발동 때는 이미 필드에서 소각장으로 가 있어서 +1)
   [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) + (c.S.cards[c.src] && c.S.cards[c.src].t === 'M' ? 1 : 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
   // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)

@@ -1392,5 +1392,66 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('아발론의섬광: 적 덱 30 > 아군 덱 25 → 빛 5', (r => r && [r.a.빛, r.t])(run('AV', ['A3'], ['E1'], 25, 30)), [5, 5]);
     eq('아발론의섬광: 덱이 같거나 적으면 발동 안 함', (r => r && [r.a.빛 || 0, r.t])(run('AV', ['A3'], ['E1'], 30, 30)), [0, 0]);
     eq('묶음 7 지원', ['OA', 'JJ', 'NJ', 'AV'].map(k => supported(FX[k][0], 'M')), [true, true, true, true]); }
+
+  { // 3-24: 묶음 8 = 오데나사스·레비아탄(기술을 일반공격으로)·기억상실·크로스카운팅·대환란의징조
+    const mk = (n, lv, ap, dp, hp, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B8 = { ...T, KS: { n: '기억상실', t: 'M', lv: 1, tm: '방어', cost: { a: {}, t: 1 } }, CC: { n: '크로스카운팅', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, DH: { n: '대환란의징조', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
+      A3: mk('내3', 1, 3, 0, 9), A4: mk('내4', 1, 4, 0, 9), E1: mk('적1', 2, 1, 0, 9), E2: mk('적2', 3, 1, 2, 9), E3: mk('적3', 2, 1, 0, 9), SK: mk('기술자', 1, 0, 0, 20, '시험공격'),
+      OD: mk('오데나사스', 1, 1, 0, 20, '기술봉쇄'), LV: mk('레비아탄', 1, 0, 0, 20, '기술방어'), AT: mk('공격수', 1, 1, 0, 20, '시험공격') };
+    const FX = {
+      KS: [['activated', '', 'all_enemies', 'replace_skill', 'skill=일반공격', 'n_turns:1', 'KS', '']],
+      CC: [['activated', '', 'both_sides', 'deal_damage', 'damage=각 유닛의 AP;type=physical;pairing=같은 자리끼리 서로 동시에;count=min(아군·적군 유닛 수)', 'instant', 'CC', '']],
+      DH: [['activated', '아군·적군 핸드 카드 수 합=6', 'all_enemies', 'deal_damage', 'damage=6;order=AP→DP→HP;count=아군 핸드 빈공간 수', 'instant', 'DH', '']],
+      SK: [['on_defend', '', 'self', 'modify_stats', 'dp=+1', 'n_turns:1', 'T1', '']],
+      AT: [['on_attack', '', 'self', 'modify_stats', 'dp=+1', 'n_turns:1', 'T2', '']],
+      OD: [['on_attack', 'AP≥1', 'opponent', 'replace_skill', 'from=특수기술;to=일반기술', 'n_turns:1', 'X07062', '']],
+      LV: [['on_defend', '', 'opponent', 'replace_skill', '특수기술을 일반공격 기술로 변경', 'n_turns:1', 'X06846', '']] };
+    const run = (mag, mine, foe, hand0, hand1, atkTurn) => { const S = setup(); S.cards = B8; S.effects = FX; initCards(B8, FX);
+      if (!atkTurn) { S.attacker = 1; S.phase = 'atk'; foe.forEach((id, i) => put(S, 1, id, i)); act(S, { t: 'ready' }); }
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); S.players[0].hand = Array(6).fill(null); (hand0 || []).forEach((id, i) => { S.players[0].hand[i] = card(id); });
+      if (atkTurn) { act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); }
+      S.players[1].hand = Array(6).fill(null); (hand1 || []).forEach((id, i) => { S.players[1].hand[i] = card(id); });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = { foe: S.players[1].field.slice(0, 3).map(u => u && u.kind === 'U' ? stat(u, 'hp') : null), my: S.players[0].field.slice(1, 4).map(u => u && u.kind === 'U' ? stat(u, 'hp') : null), sealed: S.players[1].field.slice(0, 3).map(u => u && u.kind === 'U' ? u.sealed || null : null) }; return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('기억상실: 적 유닛 전부 그 턴만 기술 봉쇄', run('KS', ['A3'], ['E1', 'E2'], [], [], false)?.sealed, ['turn', 'turn', null]);
+    eq('크로스카운팅: 같은 순번끼리 AP만큼 물리(적2 DP 2가 막음). 내3→적1 9-3, 내4→적2 9-(4-2), 내 유닛은 각 1(적2 AP 1)', run('CC', ['A3', 'A4'], ['E1', 'E2', 'E3'], [], [], true), { foe: [6, 7, 9], my: [8, 8, null], sealed: [null, null, null] });
+    eq('크로스카운팅: 적이 더 적으면 적은 쪽 수만큼만', run('CC', ['A3', 'A4'], ['E1'], [], [], true)?.foe, [6, null, null]);
+    eq('대환란의징조: 핸드 합 6, 내 빈칸 2 → 적 앞 2장에 6(AP1·HP 5): 9→4, 셋째 그대로', run('DH', ['A3'], ['E1', 'E3', 'E1'], ['A3', 'A3', 'A3', 'A3'], ['A3', 'A3'], true)?.foe, [4, 4, 9]);
+    eq('대환란의징조: 핸드 합이 6이 아니면 발동 안 함', run('DH', ['A3'], ['E1', 'E3'], ['A3', 'A3', 'A3', 'A3'], ['A3'], true)?.foe, [9, 9, null]);
+    const go = (atkId, defId) => { const S = setup(); S.cards = B8; S.effects = FX; initCards(B8, FX); put(S, 0, atkId, 0); act(S, { t: 'ready' }); put(S, 1, defId, 0); S.players.forEach(Q => { Q.back = []; }); act(S, { t: 'ready' }); return S; };
+    eq('시험 기준: 방어기술 기술자는 평소 방어기술(T1)이 나감', go('A3', 'SK').log.some(e => e.e === 'skill' && e.eff === 'T1'), true);
+    eq('오데나사스: AP 1 이상 공격시 상대 특수기술을 일반공격으로 → 방어기술 안 나감', go('OD', 'SK').log.some(e => e.e === 'skill' && e.eff === 'T1'), false);
+    eq('레비아탄: 방어할 때 공격 쪽 특수기술을 일반공격으로 → 공격기술 안 나감', go('AT', 'LV').log.some(e => e.e === 'skill' && e.eff === 'T2'), false);
+    eq('공격수 기본: 공격기술(T2)이 나감', go('AT', 'SK').log.some(e => e.e === 'skill' && e.eff === 'T2'), true);
+    eq('묶음 8 지원', [FX.KS[0], FX.CC[0], FX.DH[0]].map(r => supported(r, 'M')).concat(supported(FX.OD[0], 'U'), supported(FX.LV[0], 'U')), [true, true, true, true, true]); }
+
+  { // 3-24: 묶음 9 = 메이거스비젼·파워오브네임·호크맨의지원·동티·트릭스터 (+ 마법 "다음 위치" 생성은 마법 칸 바로 다음에 끼워 넣기)
+    const mk = (n, lv, ap, dp, hp, extra) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, ...(extra || {}) });
+    const B9 = { ...T, MV: { n: '메이거스비젼', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, PN: { n: '파워오브네임', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, HM: { n: '호크맨의지원', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, DT: { n: '동티', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
+      W1: mk('위자1', 1, 3, 0, 9, { aff: '위자드' }), W2: mk('위자2', 1, 3, 0, 9, { aff: '위자드' }), A3: mk('내3', 1, 3, 0, 9), E1: mk('적1', 2, 1, 0, 9), E2: mk('적2', 3, 1, 0, 9), E3: mk('적3', 2, 1, 0, 9),
+      HK: mk('호크파이터', 3, 3, 0, 3), GG: mk('객귀', 1, 1, 0, 1), WG: mk('원귀', 4, 0, 0, 5), HB: mk('혼백', 5, 4, 2, 6), TR: mk('트릭스터', 1, 1, 0, 5), AA: mk('엔젤릭아머', 1, 1, 0, 5) };
+    const FX = {
+      MV: [['activated', '아군 필드 위자드 소속 유닛 존재', 'enemy_field_unit_1', 'deal_damage', 'damage=아군 필드 위자드 소속 유닛 수×5;order=적군 필드 앞에서부터', 'instant', 'MV', '']],
+      PN: [['activated', '대상 수=아군 필드 빈 공간 수', 'all_enemies', 'deal_damage', 'n=아군 필드 빈 칸 수;damage=적군 필드 앞에서 n장의 이름 글자 수 합;order=적군 1부터 DP→HP 단계별 소진', 'instant', 'PN', '']],
+      HM: [['activated', '적군 덱 수 > 아군 덱 수', 'last_ally_field_unit', 'create_card', 'card=호크파이터;count=(적군 덱 수-아군 덱 수)*적군 필드 유닛 수;to=맨 뒤;action=가능', 'instant', 'HM', '']],
+      DT: [['activated', '적군 필드 유닛 수=1 객귀;2~3 원귀;4~5 혼백', 'next_ally_field_unit', 'create_card', 'count=1;card_by_enemy_field_count=1:객귀;2-3:원귀;4-5:혼백;to=다음 위치', 'instant', 'DT', '']],
+      TR: [['passive', '아군 필드에 엔젤릭아머 존재', 'self', 'modify_stats', 'ap=+1;hp=+1', 'while_on_field', 'TR', '']] };
+    const run = (mag, mine, foe, deckMe, deckFoe) => { const S = setup(); S.cards = B9; S.effects = FX; initCards(B9, FX);
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); S.players[0].hand = Array(6).fill(null);
+      if (deckMe != null) S.players[0].deck.length = deckMe; if (deckFoe != null) S.players[1].deck.length = deckFoe;
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = { foe: S.players[1].field.slice(0, 3).map(u => u && u.kind === 'U' ? stat(u, 'hp') : null), my: S.players[0].field.map(u => u && u.kind === 'U' ? S.cards[u.card.id].n : null) }; return pu(...x); };
+      act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); act(S, { t: 'ready' }); return r; };
+    eq('메이거스비젼: 위자드 2장 → 10, 적1(AP1+HP9)이 다 받고 적2는 그대로', run('MV', ['W1', 'W2'], ['E1', 'E2'])?.foe, [null, 9, null]);
+    eq('메이거스비젼: 위자드 1장 → 5, 적1 AP1+HP4 → HP 5', run('MV', ['W1', 'A3'], ['E1', 'E2'])?.foe, [5, 9, null]);
+    eq('메이거스비젼: 위자드가 없으면 발동 안 함', run('MV', ['A3'], ['E1'])?.foe, [9, null, null]);
+    eq('파워오브네임: 빈칸 4 → 앞 3장 이름 글자 2+2+2=6을 DP→HP로 적1에 → HP 3', run('PN', ['A3'], ['E1', 'E2', 'E3'])?.foe, [3, 9, 9]);
+    eq('호크맨의지원: 덱 차 1 × 적 유닛 2 = 호크파이터 2장을 맨 뒤에', run('HM', ['A3'], ['E1', 'E2'], 20, 21)?.my, [null, '내3', '호크파이터', '호크파이터', null]);
+    eq('호크맨의지원: 적 덱이 더 많지 않으면 발동 안 함', run('HM', ['A3'], ['E1', 'E2'], 20, 20)?.my, [null, '내3', null, null, null]);
+    eq('동티: 적 유닛 1장 → 객귀를 마법 칸 다음 칸에 끼워 넣고 뒤 카드는 밀림', run('DT', ['A3'], ['E1'])?.my, [null, '객귀', '내3', null, null]);
+    eq('동티: 적 유닛 3장 → 원귀', run('DT', ['A3'], ['E1', 'E2', 'E3'])?.my, [null, '원귀', '내3', null, null]);
+    { const S = setup(); S.cards = B9; S.effects = FX; initCards(B9, FX); put(S, 0, 'TR', 0);
+      const a = stat(S.players[0].field[0], 'ap'); put(S, 0, 'AA', 1); synergy(S, null);
+      eq('트릭스터: 엔젤릭아머가 아군 필드에 있으면 AP·HP +1', [a, stat(S.players[0].field[0], 'ap'), stat(S.players[0].field[0], 'hp')], [1, 2, 6]); }
+    eq('묶음 9 지원', ['MV', 'PN', 'HM', 'DT'].map(k => supported(FX[k][0], 'M')).concat(supported(FX.TR[0], 'U')), [true, true, true, true, true]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
