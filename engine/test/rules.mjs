@@ -1199,5 +1199,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('듀얼 아이템 버리면 불·물 유소울 1씩(총 +2)', burn('DI'), [{ 불: 1, 물: 1 }, 2]);
     eq('듀얼 유닛 버리면 숲·빛 1씩', burn('DU'), [{ 숲: 1, 빛: 1 }, 2]);
     eq('한 속성 아이템은 없음', burn('SI'), [{}, 0]); }
+
+  { // 3-23: 마력흡수나무 = 적 필드 마법1 레벨 ≤ 아군 필드 유닛1 레벨+1이면 파괴, 그 레벨만큼 아군 유닛1 HP 감소(1턴)
+    const MC = { ...T, MA: { n: '마력흡수나무', t: 'M', lv: 2, tm: '방어', cost: { a: {}, t: 1 } } };
+    const FX = { MA: [['activated', '적 필드 마법1 레벨 ≤ 아군 필드 유닛1 레벨+1', 'slot_card', 'destroy', 'target=적 필드 마법1', 'instant', 'MA', ''],
+                       ['activated', '앞 단계에서 적 필드 마법 파괴 성공', 'ally_field_unit_1', 'modify_stats', 'hp=-(파괴한 적 필드 마법 레벨)', 'n_turns:1', 'MA', '']] };
+    const run = foeMagic => { const S = setup(); S.cards = MC; S.effects = FX; initCards(MC, FX);
+      S.attacker = 1; S.phase = 'atk'; put(S, 1, 'U', 0); put(S, 1, foeMagic, 1); act(S, { t: 'ready' });
+      put(S, 0, 'MA', 0); put(S, 0, 'U', 1); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'MA' && e.op === 'modify_stats' && r == null) r = [S.players[1].field[1] ? 'M' : null, stat(S.players[0].field[1], 'hp')]; return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('마력흡수나무: 레벨 2 마법(≤ 유닛 레벨1+1) 파괴, 내 유닛 HP 9-2', run('A2'), [null, 7]);
+    eq('마력흡수나무: 레벨 3 마법은 파괴 못 함(HP 그대로)', run('A3'), ['M', 9]);
+    eq('마력흡수나무 지원', [supported(FX.MA[0], 'M'), supported(FX.MA[1], 'M')], [true, true]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

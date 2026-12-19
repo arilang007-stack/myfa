@@ -753,7 +753,7 @@ const COND_RULES = [
   [/^감소량=(.+)$/, () => N],   // 3-19: 값 설명(실제 값은 value 열)
   [/^아군소각장맨위카드가유닛$/, () => Ck(c => { const t = graveTop(c.S, c.me, c.src); return !!t && c.S.cards[t.id].t === 'U'; })],
   [/^앞(행|단계)에서소환한유닛이(.+?)속성$/, m => ({ step: true, check: c => c.step.sat === m[2] })],
-  [/^적필드마법1레벨(≤|<=)아군필드유닛1레벨$/, () => Ck(c => { const m = c.foe.field.find(x => x && x.kind === 'M'), u = c.me.field.find(x => x && x.kind === 'U'); return !!m && !!u && m.lv <= u.lv; })],   // 3-19
+  [/^적필드마법1레벨(≤|<=)아군필드유닛1레벨(\+(\d+))?$/, m => Ck(c => { const mg = c.foe.field.find(x => x && x.kind === 'M'), u = c.me.field.find(x => x && x.kind === 'U'); return !!mg && !!u && mg.lv <= u.lv + (+m[3] || 0); })],   // 3-19, 3-23: 마력흡수나무 "유닛1 레벨+1"
   [/^아군핸드빈공간존재$/, () => Ck(c => !handFull(c.me))],
   [/^(아군|적)핸드(아이템|유닛|마법)(카드)?(1)?(존재|없음|이있음|이없음|가있음|가없음)$/, m => Ck(c => {
     const T = { 아이템: 'I', 유닛: 'U', 마법: 'M' }[m[2]], has = handCd(c, sideOf(c, m[1])).some(d => d.t === T);
