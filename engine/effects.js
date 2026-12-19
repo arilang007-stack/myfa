@@ -121,6 +121,7 @@ export function supported(row, t = null) {
   if (op === 'remove_ability') return target === 'self' && /섀도우/.test(value) ? true : 'operation';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
+  if(op==='remove_status')return value==='status=all'&&dur==='instant'&&TARGETS.has(target)?true:'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
   if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') || poolIds(value) ? true : 'value') : 'target';
   if (op === 'transform_card') { const tg = value.match(XFORM_SK); if (tg) return cardArg(tg[1], 'U') && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[tg[2].replace(/기술$/, '')]) ? true : 'value'; return cardArg(value, 'U') ? true : 'value'; }   // 3-23: "카드;기술" = 교체 + 그 기술 부여(펭귄체인지)
@@ -247,6 +248,13 @@ function apply(S, H, u, op, value, dur, ctx) {
     const a = statusArg(value, dur);
     if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
+  }
+  if(op==='remove_status'&&value==='status=all'){
+    const removed=u.st||[];
+    if(!removed.length)return;
+    u.st=[];u.mods=u.mods.filter(m=>m.src!=='st');u.stCoin=null;
+    for(const st of removed)H.ev({e:'statusGone',p:u.owner,slot:u.slot,name:st.name,why:'remove'});
+    synergy(S,null);return;
   }
   if (op === 'replace_skill') { if (u.sealed !== 'perm') u.sealed = 'turn'; H.ev({ e: 'sealed', p: u.owner, slot: u.slot }); return; }   // 3-24: 기억상실(마법): 그 턴만 특수기술을 일반공격으로
   if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
@@ -559,6 +567,19 @@ function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
     if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
+  if(trigger==='on_destroy'&&target==='all_enemies'&&op==='remove_ability'&&d==='permanent'&&
+      /^(적군|적)필드섀도우능력보유유닛1$/.test(cond.replace(/\s+/g,''))&&value==='ability=섀도우;count=1'){
+    const make=(c,me,H)=>{
+      for(const u of fieldU(c.S.players[1-me.owner])){
+        if(u.noAbility)continue;
+        const k=shadowsOf(c.S,u).findIndex((sh,i)=>sh.c&&!(u.shGone||[]).includes(i));
+        if(k<0)continue;
+        (u.shGone=u.shGone||[]).push(k);H.ev({e:'shadowGone',p:u.owner,slot:u.slot,k});return 1;
+      }
+      return 0;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
   // 구조화된 이름 조건과 값의 이름이 일치할 때만 기존 소각장 객체를 덱으로 이동.
   if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'){
     const m=value.match(/^card=([^;]+);to=덱 맨 위$/);
@@ -841,6 +862,9 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^슬롯카드종류가(아군|적군|적)핸드에없음$/, m=>Ck(c=>!!c.slotUnit&&!handCd(c,sideOf(c,m[1])).some(d=>d.t===c.slotUnit.kind))],
+  [/^(아군|적군|적)핸드(카드)?(≤|<=|≥|>=|<|>|=)(\d+)장$/, m=>Ck(c=>cmp(handCount(sideOf(c,m[1])),m[3],+m[4]))],
+  [/^(아군|적군|적)필드에상태보유유닛존재$/, m=>F((c,u)=>u.owner===sideOf(c,m[1]).i&&!!u.st?.length)],
   // ---- 섀도우·히어로(3-6): 비용·이름·히어로 레벨·카운터를 적은 조각은 설명(엔진이 사용 버튼에서 처리) ----
   [/[○●]|지불$|^(섀도우(펌핑|스킬|쉬프트|오라)?|비용.*)$/, () => N],
   [/^(히어로(능력)?(카운터)?\d?(카운터)?(사용|소비)?|히어로(능력)?(카운터)?\d카운터(사용|소비)?|.*히어로레벨.*|자신메인페이즈.*|카운터(≥|>=)1|아군히어로능력카운터가1이상누적)$/, () => N],
@@ -1005,7 +1029,7 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
@@ -1584,6 +1608,10 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [new RegExp('^(아군)?'+AT+'(?:속성)?유닛([1-9]\\d*)(?:의)?유소울수?$'),(c,u,m)=>{
+    const x=fieldU(c.me).filter(t=>cdOf(c,t).at===m[2])[+m[3]-1];
+    return x?Object.values((cdOf(c,x).cost||{}).a||{}).reduce((n,v)=>n+v,0):0;
+  }],
   [/^동일(종족|소속)아군필드유닛수자신제외$/, (c,u,m)=> {
     if(!c.self)return 0;
     const key=m[1]==='종족'?'race':'aff', d=cdOf(c,c.self);
@@ -2057,6 +2085,12 @@ function magicRun(S, H, owner, row, c, ctx) {
     if (!m || handFull(foe)) return { ok: true, n: 0, killed: 0 };
     foe.field[m.slot] = null; handAdd(foe, { id: m.card.id, k: S.uid++ }); H.ev({ e: 'bounce', p: foe.i, id: m.card.id });
     return { ok: true, n: 1, killed: 0 };
+  }
+  if(row[0]==='on_enchant'&&target==='slot_card'&&op==='destroy'&&value===''){
+    const u=ctx.slotUnit;
+    if(!u||S.players[u.owner].field[u.slot]!==u||u.kind==='U'&&hpProtected(u))return {ok:true,n:0,killed:0};
+    H.destroy(S.players[u.owner],u,'effect');
+    return {ok:true,n:1,killed:S.players[u.owner].field[u.slot]!==u?1:0};
   }
   if (isMagicKill(target, op, value)) {                            // 적 필드 마법 1(앞에서부터 첫 마법) 파괴
     const m = foe.field.find(x => x && x.kind === 'M');

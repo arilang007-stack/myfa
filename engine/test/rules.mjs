@@ -2018,4 +2018,62 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   }
 }
 
+
+// 묶음 21: 위치 지정 파괴, 상태 해제, 속성별 소환 비용 참조, 적 능력 1개 삭제.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const hooks=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}});
+  {
+    const run=(ids,slot)=>{
+      const S=setup();const r=['on_enchant','슬롯 카드 종류가 적 핸드에 없음; 적 핸드 ≥4장','slot_card','destroy','','instant','B21E',''];
+      S.effects={E1:[r]};initCards(S.cards,S.effects);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',2);
+      const P=S.players[1];P.hand=Array.from({length:6},(_,i)=>ids[i]?card(ids[i]):null);
+      runEffects(S,hooks(S),'E1',0,['on_enchant'],{src:'E1',slotUnit:P.field[slot]});
+      return [P.field[0]?.kind??null,P.field[2]?.kind??null,P.grave.length];
+    };
+    eq('21 슬롯 파괴: 다른 종류의 카드 4장, 실제 슬롯 유닛만 파괴',run(['L','L','L','L'],0),[null,'M',1]);
+    eq('21 슬롯 파괴: 다른 종류의 카드 4장, 실제 슬롯 마법만 파괴',run(['L','L','L','L'],2),['U',null,1]);
+    eq('21 슬롯 파괴: 같은 종류가 핸드에 있으면 불발',run(['U','L','L','L'],0),['U','M',0]);
+    eq('21 슬롯 파괴: 핸드 부족',run(['L','L','L'],0),['U','M',0]);
+    eq('21 슬롯 파괴: 빈 슬롯에서는 불발',run(['L','L','L','L'],1),['U','M',0]);
+  }
+  {
+    const S=setup(),r=['activated','적 필드에 상태 보유 유닛 존재','enemy_field_unit_1','remove_status','status=all','instant','B21S','S'];
+    S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'V',4);
+    const P=S.players[1],u=P.field[2],v=P.field[4];
+    u.st=[{name:'행동불능',left:1},{name:'데스',left:1}];u.mods=[{s:'ap',d:-1,until:'turn',src:'st'},{s:'ap',d:2,until:'turn',src:'other'}];v.st=[{name:'행동불능',left:2}];
+    runEffects(S,hooks(S),'U',0,['activated'],{self:S.players[0].field[0],src:'U',only:new Set([0])});
+    eq('21 해제: 첫 상태 유닛만 해제, 기존 별도 강화 유지',[u.st.length,u.mods.map(x=>x.src),v.st.length], [0,['other'],1]);
+    eq('21 해제: 해제 즉시 종료형 상태가 파괴를 발생시키지 않음',P.field[2]===u,true);
+    eq('21 해제: 지원 판정',supported(r,'U'),true);
+  }
+  {
+    const run=(withSecond,first=2,second=3)=>{
+      const S=setup();S.cards={...T,U:{...T.U,at:'숲',cost:{a:{숲:first},t:first}},V:{...T.V,at:'숲',cost:{a:{숲:second},t:second}},K:{...T.K,at:'대지'}};
+      S.effects={A2:[['activated','','all_enemies','deal_damage','damage=min(숲 유닛1 유소울×숲 유닛2 유소울,25);order=DP→HP;count=아군 필드 유닛 수','instant','B21D','']]};initCards(S.cards,S.effects);
+      S.players[0].soul={a:{숲:100},t:100};S.players[1].soul={a:{숲:100},t:100};
+      put(S,0,'U',0);if(withSecond)put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
+      const P=S.players[1];P.field[0].base.hp=60;P.field[2].base.hp=60;P.field[4].base.hp=60;
+      runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});return P.field.filter(Boolean).map(u=>stat(u,'hp'));
+    };
+    eq('21 비용 수식: 2×3, 아군 수만큼 앞 대상 2장',run(true),[54,54,60]);
+    eq('21 비용 수식: 둘째 유닛 부재에는 0',run(false),[60,60,60]);
+    eq('21 비용 수식: 최대 25로 제한',run(true,6,6),[35,35,60]);
+  }
+  {
+    const S=setup(),r=['on_destroy','적 필드 섀도우 능력 보유 유닛 1','all_enemies','remove_ability','ability=섀도우;count=1','permanent','B21A',''];
+    S.effects={K:[r]};S.ab={V:{sh:[{c:{b:0,o:0}},{c:{b:0,o:0}}]}};initCards(S.cards,S.effects);
+    put(S,0,'K',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'V',4);
+    const u=S.players[0].field[0],P=S.players[1],v=P.field[2],other=P.field[4];
+    S.players[0].field[0]=null;
+    runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('21 적 능력 삭제: 조건 만족 첫 유닛의 첫 능력만',[v.shGone,other.shGone??[]],[[0],[]]);
+    runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('21 적 능력 삭제: 이미 삭제된 번호 제외',[v.shGone,other.shGone??[]],[[0,1],[]]);
+    runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('21 적 능력 삭제: 다음 적 대상',[v.shGone,other.shGone??[]],[[0,1],[0]]);
+    eq('21 적 능력 삭제: 지원 판정',supported(r,'U'),true);
+  }
+}
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
