@@ -1764,7 +1764,7 @@ function condAtom9(a) {
   if ((m = a.match(/^자신레벨(<=|>=|≤|≥|<|>)(\d+)$/))) return { f: c => cmp(c.me.lv, m[1], +m[2]) };
   if ((m = a.match(/^유지비가(\d+)이상$/))) return { f: c => upOf(c, c.me) >= +m[1] };
   if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => ((c.turn ?? c.S.turn) === +m[1]) !== !!m[2] };
-  if (a === '적유닛코인이모두앞면') return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
+  if (/^적(?:유닛|유니트)코인이모두앞면$/.test(a)) return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
   if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m = a.match(/^상대DP\+HP>=상대레벨\+(\d+)$/))) return { f: c => c.stat(c.foe, 'dp') + c.stat(c.foe, 'hp') >= c.foe.lv + +m[1], foe: true };
   if (/^공격대상레벨(≥|>=)자신레벨$/.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };

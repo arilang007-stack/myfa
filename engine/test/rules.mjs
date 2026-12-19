@@ -2535,4 +2535,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('35 자신과 적 피해 유지',[u.dmg,foe.dmg],[1,2]);eq('35 지속 효과 유지',v.mods.length,3);
   eq('35 복구 효과 지원',supported(r,'U'),true);
 }
+// 묶음 36: 상대 코인 전부 앞면이라는 조건의 표기 변형
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','적 유니트 코인이 모두 앞 면','opponent','modify_stats','dp=-1','this_attack','TEST36',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0];
+  const H={stat,ev:e=>S.log.push(e)};
+  const fire=f=>runSkills(S,H,u,f,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  const n=stat(v,'dp');v.flips=[];fire(v);v.flips=[1,0];fire(v);fire(null);
+  eq('36 코인이 없거나 섞여 있으면 미발동',stat(v,'dp'),n);
+  v.flips=[1,1];fire(v);eq('36 모든 코인이 앞면일 때만 발동',stat(v,'dp'),n-1);
+  delete v.flips;eq('36 조건 표기 지원',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
