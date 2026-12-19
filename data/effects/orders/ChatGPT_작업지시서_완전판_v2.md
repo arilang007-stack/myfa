@@ -48,8 +48,9 @@ node engine/test/coverage.mjs     # '지원행' 숫자 확인 (시작점: 3969)
 
 **3단계 — 이번 묶음 5장 고르기.**
 ```
-node engine/test/gap_one.mjs 80
+node engine/test/gap_one.mjs 80 --all
 ```
+**(12-19 사용자 결정: 대상은 280덱 카드만이 아니라 전체 카드 15,383장.** `--all`은 같은 막힌 효과를 가진 카드가 많은 순으로 보여 주므로, 맨 위 묶음이 한 번 고치면 가장 많은 카드가 풀린다. 시작점 확인은 `node engine/test/coverage_all.mjs`도 함께 쓴다.)
 맨 위부터 5장을 고른다(**9번의 건너뛸 카드는 제외**). 출력 한 줄은 이런 모양이다:
 `8 U03182 린 | operation | ["passive","상성유닛=자크더애로우","self","grant_skill",...]`
 (앞 숫자 = 그 카드를 쓰는 덱 수, 가운데 = 막힌 이유(condition/value/operation/target), 뒤 = 막힌 효과 행)
