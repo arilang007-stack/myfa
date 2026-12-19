@@ -2187,4 +2187,37 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   }
 }
 
+// 묶음 24: 문법과 실제 발동 동작을 독립 시험 데이터로 검증.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const setupR=(r,id='U')=>{const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9'}};S.effects={[id]:[r]};initCards(S.cards,S.effects);return S;};
+  const hooks=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u,why)=>{P.field[u.slot]=null;S.log.push({e:'destroy',why});}});
+  const fx=()=>({ap0:new Map(),lost:new Map(),hpDmg:0,noCounter:false,foeSlot:0});
+  {
+    const r=['passive','아이템 장착=칼','equipped_unit','set_stats','dp=0','while_equipped','B24A',''],S=setupR(r);
+    put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');synergyCheck(S);
+    eq('24 장착 고정 수치',stat(u,'dp'),0);u.item=null;synergyCheck(S);eq('24 장착 해제 복원',stat(u,'dp'),2);eq('24 장착 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['on_attack','','self','set_stats','dp=기존 AP;ap=0','this_attack','B24B',''],S=setupR(r);
+    put(S,0,'U',0);const u=S.players[0].field[0];runSkills(S,hooks(S),u,null,['on_attack'],'pre',fx());
+    eq('24 수치 이동은 변경 전 값 사용',[stat(u,'ap'),stat(u,'dp')],[0,3]);eq('24 수치 이동 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['on_attack','AP1 이상, 상대에게 데미지를 주면','self','no_counterattack','','this_attack','B24C',''],S=setupR(r);
+    put(S,0,'U',0);const u=S.players[0].field[0];const f=fx();runSkills(S,hooks(S),u,null,['on_attack'],'post',f);eq('24 피해 없으면 반격 허용',f.noCounter,false);
+    f.hpDmg=1;runSkills(S,hooks(S),u,null,['on_attack'],'post',f);eq('24 피해 시 반격 방지',f.noCounter,true);eq('24 피해 조건 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['on_attack','','self','destroy','mode=소멸','instant','B24D',''],S=setupR(r);
+    put(S,0,'U',0);const u=S.players[0].field[0];runSkills(S,hooks(S),u,null,['on_attack'],'post',fx());
+    eq('24 자기 소멸 처리',[S.players[0].field[0],S.log.find(e=>e.e==='destroy')?.why],[null,'effect']);eq('24 소멸 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','아군 아이템 장착 유닛','all_allies','set_symbol','hp=★','n_turns:1','B24E',''],S=setupR(r,'A2');
+    put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0];P.field[0].item=card('I');
+    runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    eq('24 장착 유닛만 대상',P.field.slice(0,2).map(u=>symOf(u,'hp')),['★','']);eq('24 장착 필터 지원',supported(r,'M'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -396,7 +396,7 @@ function condAtom(a) {
   if (a === '자신파괴시') return { f: () => true };
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
-  if (/^상대에게데미지를(줌|준경우)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
+  if (/^상대에게데미지를(줌|준경우|주면)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
   if (/^상대DP가0이상$/.test(a)) return { f: c => c.stat(c.foe, 'dp') >= 0 };
   if (/^자신의DP가0이아님$/.test(a)) return { f: c => (c.fx.dp0 && c.fx.dp0.has(c.me) ? c.fx.dp0.get(c.me) : c.stat(c.me, 'dp')) !== 0 };   // 3-23: 공격 시작 때의 DP로 판단(앞 행이 DP를 0으로 바꿔도 같은 기술의 뒷 행은 그대로 발동, 머슈르멘트)
@@ -465,6 +465,11 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
   if (op === 'modify_stats' || op === 'set_stats') {
+    if (op === 'set_stats' && target === 'self') {
+      const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=(?:기존 (AP|DP|HP)|(\d+))$/));
+      if(parts.every(Boolean)&&parts.some(x=>x[2])&&new Set(parts.map(x=>x[1])).size===parts.length)
+        return {phase:'pre',run:(c,u,H)=>{const vals=parts.map(x=>[x[1],x[2]?H.stat(u,x[2].toLowerCase()):+x[3]]);for(const [k,n] of vals)mod(H,u,k,n,true,dur);}};
+    }
     const v = parseStatValue(value);
     if (v) return { phase: 'pre', run: (c, u, H) => {
       if (v.hp && v.hp.op === '=' ) c.fx.lost.set(u, Math.max(0, H.stat(u, 'hp') - v.hp.v));   // 광분·조롱: 감소한 HP 기억
@@ -568,6 +573,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     } };
   }
   if (op === 'destroy') {
+    if (target === 'self' && value === 'mode=소멸') return { phase: 'post', run: (c,u,H)=>H.destroy(c.S.players[u.owner],u,'effect') };
     if (target === 'self' && /^자신 파괴;mode=소멸$/.test(value)) return { phase: 'post', run: (c, u, H) => H.destroy(c.S.players[u.owner], u, 'self') }; // 소멸은 ★·▲도
     if (/^자신을 파괴시킨 적군 유닛 1 파괴$/.test(value))
       return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill', c.me); } };
@@ -918,6 +924,7 @@ function stateCondition(text,withTarget){
 const COND_RULES = [
   [/^슬롯카드종류가(아군|적군|적)핸드에없음$/, m=>Ck(c=>!!c.slotUnit&&!handCd(c,sideOf(c,m[1])).some(d=>d.t===c.slotUnit.kind))],
   [/^(아군|적군|적)핸드(카드)?(≤|<=|≥|>=|<|>|=)(\d+)장$/, m=>Ck(c=>cmp(handCount(sideOf(c,m[1])),m[3],+m[4]))],
+  [/^(아군|적군|적)(?:필드)?아이템장착유닛$/, m=>F((c,u)=>u.owner===sideOf(c,m[1]).i&&!!u.item)],
   [/^(아군|적군|적)필드에상태보유유닛존재$/, m=>F((c,u)=>u.owner===sideOf(c,m[1]).i&&!!u.st?.length)],
   // ---- 섀도우·히어로(3-6): 비용·이름·히어로 레벨·카운터를 적은 조각은 설명(엔진이 사용 버튼에서 처리) ----
   [/[○●]|지불$|^(섀도우(펌핑|스킬|쉬프트|오라)?|비용.*)$/, () => N],
@@ -1329,11 +1336,15 @@ function equipGrantPlan(row){
 function auraSupported(row) {
   if(equipGrantPlan(row))return true;
   const [, cond, target, op, value, dur] = row;
-  if (op !== 'modify_stats' && op !== 'modify_coin') return 'operation';
+  if (op === 'set_stats') {
+    if(target!=='equipped_unit'||dur!=='while_equipped'||!/^아이템 장착=[^;=]+$/.test(cond))return 'condition';
+    const v=parseStatValue(value);
+    if(!v||Object.values(v).some(x=>x.op!=='='))return 'value';
+  } else if (op !== 'modify_stats' && op !== 'modify_coin') return 'operation';
   if (!AURA_T.has(target)) return 'target';
   if (!AURA_D.has(dur)) return 'duration';
   if (op === 'modify_coin') { if (!SYN_C.test(value)) return 'value'; }       // 코인 확률·코인 개수(상성과 같은 표기)
-  else { const v = parseStatValue(value); if (!v || Object.values(v).some(x => x.op === '=')) return 'value'; }
+  else if(op==='modify_stats') { const v = parseStatValue(value); if (!v || Object.values(v).some(x => x.op === '=')) return 'value'; }
   const K = cond ? parseCond(cond) : null;
   if (cond && (!K || K.pos.length || K.step)) return 'condition';
   return true;
@@ -1369,7 +1380,7 @@ function auras(S, H, all) {
         continue;
       }
       const v = parseStatValue(row[4]);
-      for (const t of T) for (const k in v) t.aura.mods.push({ s: k, d: v[k].v, until: 'aura', src: 'aura' });
+      for (const t of T) for (const k in v) t.aura.mods.push({ s: k, ...(row[3]==='set_stats'?{set:v[k].v}:{d:v[k].v}), until: 'aura', src: 'aura' });
     }
   }
 }
