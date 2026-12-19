@@ -89,7 +89,7 @@ export function supported(row, t = null) {
     return true;
   }
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
-  if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴)$/.test(value) ? true : 'value';
+  if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체)$/.test(value) ? true : 'value';
   if (op === 'remove_ability') return target === 'self' && /섀도우/.test(value) ? true : 'operation';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
@@ -855,7 +855,7 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
-  value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '').replace(/;condition=레벨≤6 및 특수기술 보유$/, '');   // 3-22/3-23: 조건 열이 대상 고르기를 이미 함(도깨비씨름·불가침조약): 조건 열이 대상 고르기를 이미 함(도깨비씨름)
+  value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '').replace(/;condition=레벨≤6 및 특수기술 보유$/, '').replace(/;target=양 진영 필드 유닛 전체$/, '');   // 3-23: 거래성립(대상은 target 열이 이미 양 진영)   // 3-22/3-23: 조건 열이 대상 고르기를 이미 함(도깨비씨름·불가침조약): 조건 열이 대상 고르기를 이미 함(도깨비씨름)
   let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
   if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
   if (!m) return null;
@@ -1373,6 +1373,8 @@ const MQ = [
   [/^자신의유지비\+(\d+)$/, (c, u, m) => (u ? upOf(c, u) : 0) + +m[1]], [/^자신의유지비$/, (c, u) => (u ? upOf(c, u) : 0)],   // 대상 유닛의 유지비
   [/^아군(필드)?(.+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => (c.S.cards[x.card.id].sk || '').split('/').some(k => k.startsWith(m[2]))).length],
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
+  [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
+  [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
 function mexpr(text) {
   let s = text.replace(/\s+/g, '');
@@ -1413,6 +1415,7 @@ function magicValue(op, value) {
   if (op === 'deal_damage') {
     if (parseDamage(value)) return null;
     let m;
+    if ((m = value.match(/^hp=round\((.+)\/(\d+)\)$/))) { const f = mexpr(m[1]), k = +m[2]; return f && k > 0 && ((c, u) => `hp=${Math.max(0, Math.floor(f(c, u) / k + 0.5))}`); }   // 3-23: 집중공격(소수점 이하 반올림)
     if ((m = value.match(/^hp=(.+)$/))) { const f = mexpr(m[1]); return f && ((c, u) => `hp=${Math.max(0, f(c, u))}`); }
     if ((m = value.match(/^(damage|physical_damage)=([^;]+)(;(order|type)=.+)?$/))) { const f = mexpr(m[2]), rest = m[3] || ''; return f && parseDamage(`${m[1]}=1${rest}`) && ((c, u) => `${m[1]}=${Math.max(0, f(c, u))}${rest}`); }   // 숫자로 바꿨을 때 읽히는 꼴만
   }
@@ -1435,6 +1438,7 @@ function magicSupported(row) {
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
+  if (op === 'equip_card' && target === 'ally_field_unit_1' && HANDEQ.test(value)) return true;   // 3-23: 군수물자보급
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) return true;   // 3-23: 장비제작
   if (target === 'all_enemies' && op === 'set_stats' && value === FIREDUST) return parseDuration(dur) ? true : 'duration';   // 3-23: 불의가루
   if (target === 'all_enemies' && op === 'set_stats' && value === 'hp=1' && row[1] === TOPHP) return parseDuration(dur) ? true : 'duration';   // 3-23: 콜라이트닝 1행
@@ -1457,6 +1461,7 @@ const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src 
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
 const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3-23 불의가루
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
+const HANDEQ = /^card=아군 핸드 아이템 1;from=ally_hand$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
 const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
@@ -1559,6 +1564,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${red};type=physical`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
     return { ok: true, n: T.length, killed };
   }
+  if (op === 'equip_card' && target === 'ally_field_unit_1' && HANDEQ.test(value)) {   // 3-23 군수물자보급(Claude 판단): 아이템 없는 아군 첫 유닛에 핸드 맨 앞 아이템을 소울 없이 장착(계열 무시, 장비제작과 같게). 핸드에서는 빠지고 소각장으로 가지 않음
+    const a = fieldU(me)[0], h = handCards(me).find(x => c.S.cards[x.id].t === 'I');
+    if (!a || a.item || !h) return { ok: true, n: 0, killed: 0 };
+    handRemove(me, h); H.equip(a, h.id); return { ok: true, n: 1, killed: 0 };
+  }
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) {   // 3-23 장비제작(사용자 확정 12-19: 장착계열이 달라도 생김): 아군 필드 첫 유닛의 아이템 복사본을 아이템 없는 둘째 유닛에 소울 없이 장착. 첫 유닛에 아이템이 없거나 둘째 유닛이 이미 끼고 있으면 불발
     const U = fieldU(me), a = U[0], b = U[1];
     if (!a || !b || !a.item || b.item) return { ok: true, n: 0, killed: 0 };
@@ -1632,7 +1642,12 @@ COND_RULES.unshift(
   // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
-  [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],   // 3-23 장비제작
+  [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],
+  [/^소수점이하반올림$/, () => N],   // 3-23: 집중공격(값이 이미 반올림)
+  [/^적군유닛레벨=아군핸드카드수$/, () => F((c, u) => u.lv === handCount(c.me))],   // 3-23: 공성전의함성(쓴 마법은 이미 필드에서 빠져 핸드 수에 안 들어감)
+  [/^아군·적군필드유닛수합(≤|<=)(\d+)$/, m => Ck(c => fieldU(c.me).length + fieldU(c.foe).length <= +m[2])],   // 3-23: 거래성립
+  [/^아군유닛1아이템미장착$/, () => Ck(c => { const a = fieldU(c.me)[0]; return !!a && !a.item; })],   // 3-23: 군수물자보급
+  [/^핸드아이템1$/, () => Ck(c => handCd(c, c.me).some(d => d.t === 'I'))],   // 3-23 장비제작
   [/^적군필드유닛AP<자신의Lv$/, () => N],   // 3-23 불의가루: magicRun이 AP<레벨 유닛을 직접 고름
   [/^적필드최고HP유닛1$/, () => N],   // 3-23 콜라이트닝: magicRun이 최고 HP 유닛을 직접 고름
   // 3-23 불가침조약: 아군 백필드 생성 유소울이 모두 금속이면 레벨≤6, 아니면 레벨≤4인 특수기술 보유 적 유닛(조건 두 조각 중 앞 조각이 둘 다 처리, 뒤 조각은 표시만)

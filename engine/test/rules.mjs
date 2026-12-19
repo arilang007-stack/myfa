@@ -1188,6 +1188,32 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('불의가루: AP<레벨 유닛은 HP=DP(2), AP 큰 유닛은 그대로, DP 0은 파괴', run(['A', 'C', 'B']), [2, 8, null]);
     eq('불의가루 지원', supported(FX.FD[0], 'M'), true); }
 
+  { // 3-23: 묶음 5장 = 집중공격·공성전의함성·거래성립·뇌물의대가·군수물자보급
+    const mk = (n, lv, ap, dp, hp, coin) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: coin || '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const BC = { ...T, ZJ: { n: '집중공격', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, GS: { n: '공성전의함성', t: 'M', lv: 2, tm: '방어', cost: { a: {}, t: 1 } }, GR: { n: '거래성립', t: 'M', lv: 2, tm: '방어', cost: { a: {}, t: 1 } }, BR: { n: '뇌물의대가', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, GM: { n: '군수물자보급', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
+      SWd: { n: '검', t: 'I', lv: 1, cost: { a: {}, t: 0 } }, A3: mk('내3', 1, 3, 0, 9), A4: mk('내4', 1, 4, 0, 9), E1: mk('적1', 2, 1, 0, 9), E2: mk('적2', 3, 1, 0, 9), E3: mk('적3', 2, 1, 0, 9), C2: mk('코인2', 1, 1, 0, 9, '+C2 / 0 / 0'), C3: mk('코인0', 1, 1, 0, 9) };
+    const FX = {
+      ZJ: [['activated', '소수점 이하 반올림', 'enemy_field_unit_1', 'deal_damage', 'hp=round(아군 전체 AP 합/2)', 'instant', 'ZJ', '']],
+      GS: [['activated', '적군 유닛 레벨 = 아군 핸드 카드 수', 'all_enemies', 'destroy', 'targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체', 'instant', 'GS', '']],
+      GR: [['activated', '아군·적군 필드 유닛 수 합≤3', 'both_sides', 'apply_status', 'status=행동불능;target=양 진영 필드 유닛 전체', 'n_turns:1', 'GR', '']],
+      BR: [['activated', '', 'all_enemies', 'deal_damage', 'damage=각 대상 자신의 코인 수;order=HP', 'instant', 'BR', '']],
+      GM: [['activated', '아군 유닛 1 아이템 미장착; 핸드 아이템 1', 'ally_field_unit_1', 'equip_card', 'card=아군 핸드 아이템 1;from=ally_hand', 'while_equipped', 'GM', '']] };
+    // me: 내 필드(0번 칸이 마법), foe: 적 필드, hand: 내 핸드, ev: 효과 이름. 효과가 일어난 순간의 적 필드 HP·상태·아이템을 돌려줌
+    const run = (mag, mine, foe, hand, atkTurn) => { const S = setup(); S.cards = BC; S.effects = FX; initCards(BC, FX);
+      if (!atkTurn) { S.attacker = 1; S.phase = 'atk'; foe.forEach((id, i) => put(S, 1, id, i)); act(S, { t: 'ready' }); }
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); S.players[0].hand = Array(6).fill(null); (hand || []).forEach((id, i) => { S.players[0].hand[i] = card(id); });
+      if (atkTurn) { act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); }
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = { foe: S.players[1].field.slice(0, 3).map(u => u && u.kind === 'U' ? stat(u, 'hp') : null), st: S.players[1].field.slice(0, 3).map(u => u && u.st ? u.st.map(x => x.name).join() : ''), my: S.players[0].field.slice(1, 4).map(u => u && u.st ? u.st.map(x => x.name).join() : ''), item: S.players[0].field.slice(1, 3).map(u => u && u.item ? u.item.id : null), hand: S.players[0].hand.filter(Boolean).length }; return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('집중공격: 아군 AP 3+4=7 → 반올림 4, 적 첫 유닛만 9→5', run('ZJ', ['A3', 'A4'], ['E1', 'E2'], [], true)?.foe, [5, 9, null]);
+    eq('공성전의함성: 핸드 2장 → 레벨 2인 적(적1·적3)만 파괴', run('GS', ['A3'], ['E1', 'E2', 'E3'], ['SWd', 'SWd'], false)?.foe, [null, 9, null]);
+    eq('거래성립: 유닛 합 3 이하 → 양쪽 모두 행동불능', [run('GR', ['A3'], ['E1', 'E2'], [], false)?.st.slice(0, 2).join('|'), run('GR', ['A3'], ['E1', 'E2'], [], false)?.my[0]], ['행동불능|행동불능', '행동불능']);
+    eq('거래성립: 유닛 합 4 → 발동 안 함', run('GR', ['A3', 'A4'], ['E1', 'E2'], [], false)?.st.join('|'), '||');
+    eq('뇌물의대가: 코인 2인 적은 2, 코인 없는 적은 0 피해', run('BR', ['A3'], ['C2', 'C3'], [], true)?.foe, [7, 9, null]);
+    eq('군수물자보급: 아이템 없는 첫 유닛에 핸드 아이템 장착, 핸드에서 빠짐', (r => [r?.item[0], r?.hand])(run('GM', ['A3'], ['E1'], ['SWd', 'SWd'], true)), ['SWd', 1]);
+    eq('군수물자보급: 핸드에 아이템이 없으면 불발', (r => [r?.item[0], r?.hand])(run('GM', ['A3'], ['E1'], ['A4'], true)), [null, 1]);
+    eq('묶음 5장 지원', ['ZJ', 'GS', 'GR', 'BR', 'GM'].map(k => supported(FX[k][0], 'M')), [true, true, true, true, true]); }
+
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
     const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };
