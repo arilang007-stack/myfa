@@ -10,10 +10,12 @@ const STATS = ['ap', 'dp', 'hp'];
 export function parseStatValue(value) {
   const out = {};
   for (const kv of value.split(';')) {
-    const [k, raw] = kv.split('=').map(s => (s || '').trim());
+    const parts=kv.split('=').map(s=>s.trim());
+    if(parts.length!==2)return null;
+    const [k, raw]=parts;
     if (!STATS.includes(k)) return null;
     const m = raw.match(/^([+\-])?(\d+)$/);
-    if (!m) return null;
+    if (!m||!Number.isSafeInteger(+m[2])) return null;
     out[k] = m[1] ? { op: '+', v: m[1] === '-' ? -+m[2] : +m[2] } : { op: '=', v: +m[2] };
   }
   return Object.keys(out).length ? out : null;
@@ -21,7 +23,9 @@ export function parseStatValue(value) {
 
 // 피해: hp=N / damage=N;order=HP|type=HP → HP 직접, order=DP→HP|type=방체 단계별 → DP부터, type=physical|physical_damage=N → DP가 막고 HP
 export function parseDamage(value) {
-  const kv = Object.fromEntries(value.split(';').map(s => s.split('=').map(x => (x || '').trim())));
+  const pairs=value.split(';').map(s=>s.split('=').map(x=>x.trim()));
+  if(pairs.some(p=>p.length!==2||!p[0])||new Set(pairs.map(p=>p[0])).size!==pairs.length)return null;
+  const kv=Object.fromEntries(pairs);
   const keys = Object.keys(kv);
   let n, kind;
   if ('hp' in kv && keys.length === 1) { n = kv.hp; kind = 'hp'; }
@@ -30,7 +34,7 @@ export function parseDamage(value) {
     n = kv.damage; const o = kv.order || kv.type || 'HP';
     kind = o === 'HP' ? 'hp' : /AP→DP→HP|^공방체/.test(o) ? 'staged3' : /DP→HP|단계별/.test(o) ? 'staged' : /^(physical|물리)$/.test(o) ? 'physical' : null;
   }
-  if (!kind || !/^\d+$/.test(n || '')) return null;
+  if (!kind || !/^\d+$/.test(n || '')||!Number.isSafeInteger(+n)) return null;
   return { n: +n, kind };
 }
 
@@ -56,6 +60,12 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
+  // 구조화된 대상 조건은 일반 대상 선택 경로에만 허용한다.
+  if(/(?:^|;)\s*target_if\(/.test(cond)){
+    const normal= (op==='modify_stats'||op==='set_stats')?parseStatValue(value):
+      op==='deal_damage'?parseDamage(value):op==='apply_status'?statusArg(value,dur):null;
+    if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
+  }
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -722,7 +732,35 @@ const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
 const hasSkill = (c, u) => !u.sealed && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
+function stateCondition(text,withTarget){
+  if(!text||text.length>512||!balanced(text))return null;
+  let d=0,at=-1,op='';
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];if(ch==='(')d++;else if(ch===')')d--;
+    else if(d===0&&/[<>=!]/.test(ch)){
+      const m=text.slice(i).match(/^(<=|>=|==|!=|<|>|=)/);
+      if(!m||at!==-1)return null;at=i;op=m[1];i+=op.length-1;
+    }
+  }
+  if(at<0)return null;
+  const leaf=s=>{
+    if(s==='turn')return c=>c.turn??c.S.turn;
+    const target=s.match(/^target\.(ap|dp|hp|level)$/);
+    if(target)return withTarget?((c,u)=>target[1]==='level'?u.lv:c.H.stat(u,target[1])):null;
+    const m=s.match(/^(ally|enemy)\.(hand|field|deck|grave|life)$/);
+    if(!m)return null;
+    return c=>{const p=m[1]==='ally'?c.me:c.foe;return m[2]==='hand'?handCount(p):m[2]==='field'?fieldU(p).length:m[2]==='life'?p.life:p[m[2]].length;};
+  };
+  const a=structuredMexpr(text.slice(0,at),leaf),b=structuredMexpr(text.slice(at+op.length),leaf);
+  if(!a||!b)return null;
+  return (c,u)=>{
+    const x=a(c,u),y=b(c,u);if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+    return op==='!='?x!==y:cmp(x,op,y);
+  };
+}
 const COND_RULES = [
+  [/^when\((.+)\)$/,m=>{const f=stateCondition(m[1],false);return f?Ck(c=>f(c,null)):null;}],
+  [/^target_if\((.+)\)$/,m=>{const f=stateCondition(m[1],true);return f?F((c,u)=>u?.kind==='U'&&f(c,u)):null;}],
   // ---- 섀도우·히어로(3-6): 비용·이름·히어로 레벨·카운터를 적은 조각은 설명(엔진이 사용 버튼에서 처리) ----
   [/[○●]|지불$|^(섀도우(펌핑|스킬|쉬프트|오라)?|비용.*)$/, () => N],
   [/^(히어로(능력)?(카운터)?\d?(카운터)?(사용|소비)?|히어로(능력)?(카운터)?\d카운터(사용|소비)?|.*히어로레벨.*|자신메인페이즈.*|카운터(≥|>=)1|아군히어로능력카운터가1이상누적)$/, () => N],
@@ -1557,28 +1595,33 @@ function structuredMexpr(s, leaf = null) {
   if (s[0] === '+' || s[0] === '-') {
     const a = structuredMexpr(s.slice(1),leaf); return a && ((c,u) => s[0] === '-' ? -a(c,u) : a(c,u));
   }
-  const unary = s.match(/^(abs|ceil|floor)\((.*)\)$/i);
+  const unary = s.match(/^(abs|ceil|floor|round)\((.*)\)$/i);
   if (unary) {
     const kind=unary[1].toLowerCase(), body=unary[2];
     if(kind==='abs') { const f=structuredMexpr(body,leaf); return f&&((c,u)=>Math.abs(f(c,u))); }
     // 양의 정수로 나누는 형태만 허용(0으로 나누는 식은 미지원).
     let depth=0,i=-1;
     for(let j=0;j<body.length;j++){const ch=body[j];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch==='/'&&depth===0){if(i!==-1)return null;i=j;}}
-    if(i<0||!/^\d+$/.test(body.slice(i+1))||+body.slice(i+1)<=0)return null;
+    if(i<0||!/^\d+$/.test(body.slice(i+1))||+body.slice(i+1)<=0||!Number.isSafeInteger(+body.slice(i+1)))return null;
     const f=structuredMexpr(body.slice(0,i),leaf), n=+body.slice(i+1);
     return f&&((c,u)=>Math[kind](f(c,u)/n));
   }
-  const fn = s.match(/^(min|max)\((.*)\)$/i);
-  if (fn) {
-    let depth = 0, comma = -1;
-    for (let i = 0; i < fn[2].length; i++) {
-      const ch = fn[2][i]; if (ch === '(') depth++; else if (ch === ')') depth--;
-      else if (ch === ',' && depth === 0) { if (comma !== -1) return null; comma = i; }
+  const fn=s.match(/^(min|max|clamp|mod)\((.*)\)$/i);
+  if(fn){
+    const name=fn[1].toLowerCase(),body=fn[2],args=[];let depth=0,at=0;
+    for(let i=0;i<body.length;i++){const ch=body[i];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch===','&&depth===0){args.push(body.slice(at,i));at=i+1;}}
+    args.push(body.slice(at));
+    if(name==='clamp'){
+      if(args.length!==3||!args.slice(1).every(x=>/^-?\d+$/.test(x)&&Number.isSafeInteger(+x))||+args[1]>+args[2])return null;
+      const f=structuredMexpr(args[0],leaf);return f&&((c,u)=>Math.min(+args[2],Math.max(+args[1],f(c,u))));
     }
-    if (comma < 0) return null;
-    const a = structuredMexpr(fn[2].slice(0, comma),leaf), b = structuredMexpr(fn[2].slice(comma+1),leaf);
-    const f = fn[1].toLowerCase() === 'min' ? Math.min : Math.max;
-    return a && b && ((c,u) => f(a(c,u),b(c,u)));
+    if(name==='mod'){
+      if(args.length!==2||!/^\d+$/.test(args[1])||!Number.isSafeInteger(+args[1])||+args[1]<=0)return null;
+      const f=structuredMexpr(args[0],leaf),n=+args[1];return f&&((c,u)=>((f(c,u)%n)+n)%n);
+    }
+    if(args.length!==2)return null;
+    const fs=args.map(x=>structuredMexpr(x,leaf));if(fs.some(f=>!f))return null;
+    return (c,u)=>Math[name](...fs.map(f=>f(c,u)));
   }
   if (/^\d+$/.test(s) && Number.isSafeInteger(+s)) return () => +s;
   if (/[+\-*×(),=;]/.test(s)) return null;

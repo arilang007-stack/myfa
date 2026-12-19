@@ -1831,4 +1831,41 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('수식 공통: 잘못된 입력 미지원 '+expr,supported(r,'U')===true,false);
   }
 }
+// 3-37: 일반 정수 연산, 구조화된 공통 조건, 잘못된 숫자 입력.
+{
+  const {parseDamage,parseStatValue}=await import('../effects.js');
+  eq('값 검증: 초과 등호 거절',parseStatValue('ap=2=9'),null);
+  eq('값 검증: 안전 정수 범위를 넘는 수치 거절',parseStatValue('ap=9007199254740992'),null);
+  eq('값 검증: 중복 피해 키 거절',parseDamage('damage=1;damage=2'),null);
+  eq('값 검증: 잘못된 피해 대입 거절',parseDamage('damage=2=3'),null);
+  eq('값 검증: 유효 피해 보존',parseDamage('damage=2;type=physical'),{n:2,kind:'physical'});
+  eq('값 검증: 기존 스탯 중복 마지막 값 처리 유지',parseStatValue('hp=+2;hp=+3'),{hp:{op:'+',v:3}});
+  const run=(cond,value,hand=2)=>{
+    const S=setup();S.effects={A2:[['activated',cond,'all_enemies','modify_stats',value,'n_turns:1','STATE_MATH','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'U',2);S.players[1].field[0].base.dp=3;S.players[1].field[2].base.dp=1;
+    const [A,B]=S.players;A.hand=Array.from({length:6},(_,i)=>i<hand?card('L'):null);
+    let got;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(es.some(e=>e.e==='effect'&&e.eff==='STATE_MATH'))got=B.field.filter(Boolean).map(u=>[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')]);return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('공통 산술: 범위 제한과 양수 나머지',run('','ap=+clamp(9,1,4);hp=+mod(-5,3)'),[[4,3,10],[5,1,10]]);
+  eq('공통 산술: 반올림',run('','ap=+round(5/2)'),[[3,3,9],[4,1,9]]);
+  eq('공통 조건: 진영 수량 비교 후 개별 대상 필터',run('when(ally.hand>=2);target_if(target.dp>1)','hp=-2'),[[0,3,7],[1,1,9]]);
+  eq('공통 조건: 전체 조건 불충족 시 변경 없음',run('when(ally.hand>=3);target_if(target.dp>1)','hp=-2'),[[0,3,9],[1,1,9]]);
+  eq('공통 조건: 중첩 수식 비교와 부등호',run('when(mod(ally.hand,2)!=1);target_if(target.dp+target.ap>=3)','hp=-1'),[[0,3,8],[1,1,9]]);
+  for(const cond of ['when(target.hp>1)','when(ally.unknown>0)','when(ally.hand>0>1)','target_if(target.unknown>0)'])
+    eq('공통 조건: 잘못된 참조 거절 '+cond,supported(['activated',cond,'all_enemies','modify_stats','hp=-1','n_turns:1','INVALID',''],'M')===true,false);
+  eq('공통 조건: 대상 필터를 영역 이동에 잘못 사용하는 경우 거절',supported(['activated','target_if(target.ap>0)','all_enemies','move_card','pattern=좌우대칭;preserve_action_state=true','instant','INVALID',''],'M')===true,false);
+  for(const v of ['ap=+mod(3,0)','ap=+clamp(3,5,1)','ap=+round(3/0)','ap=+clamp(3,1,2,3)'])
+    eq('공통 산술: 잘못된 범위 거절 '+v,supported(['activated','','all_enemies','modify_stats',v,'n_turns:1','INVALID',''],'M')===true,false);
+}
+// 3-38: 일반 엔진 상태 검사기의 정상/오류 사례.
+{
+  const {assertState}=await import('./state_audit.mjs');
+  const fails=S=>{try{assertState(S);return false;}catch{return true;}};
+  let S=setup();eq('상태 검사: 정상 게임',fails(S),false);
+  S=setup();S.players[0].hand[0]=S.players[0].deck[0];eq('상태 검사: 같은 카드 객체 중복',fails(S),true);
+  S=setup();S.players[0].hand[0]={...S.players[0].deck[0]};eq('상태 검사: 같은 카드 키 중복',fails(S),true);
+  S=setup();put(S,0,'U',0);S.players[0].field[0].slot=2;eq('상태 검사: 필드 좌표 오류',fails(S),true);
+  S=setup();S.players[0].life=NaN;eq('상태 검사: 비정상 수치',fails(S),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
