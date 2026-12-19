@@ -2220,4 +2220,29 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('24 장착 유닛만 대상',P.field.slice(0,2).map(u=>symOf(u,'hp')),['★','']);eq('24 장착 필터 지원',supported(r,'M'),true);
   }
 }
+// 묶음 25: 지속시간 표, 기존 코인 위치, 속성 자원.
+{
+  const {giveStatus,statusTick,runSkills,runEffects}=await import('../effects.js');
+  const mk=(id,r)=>{const S=setup();S.cards={...T,U:{...T.U,at:'불',coin:'+C2 / 0 / +C5'}};S.effects={[id]:[r]};initCards(S.cards,S.effects);return S;};
+  const hooks=S=>({stat,ev:e=>S.log.push(e)});
+  {
+    const r=['on_status_start','시험 상태; 남은 턴별 조건','self','modify_stats','table=1턴:HP+1;2턴이상:AP/DP+2,HP+3','n_turns:1','B25A',''],S=mk('U',r);
+    put(S,0,'U',0);const u=S.players[0].field[0];giveStatus(S,hooks(S),u,'시험',3,'U',r[6]);
+    eq('25 지속 표 상한 이상',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[3,2,12]);
+    u.mods=[];statusTick(S,hooks(S));eq('25 지속 표 두 턴',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[3,2,12]);
+    u.mods=[];statusTick(S,hooks(S));eq('25 지속 표 마지막 턴',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[1,0,10]);
+    u.mods=[];statusTick(S,hooks(S));eq('25 지속 표 종료',[u.st.length,stat(u,'hp')],[0,9]);eq('25 표 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','아군·적군 유닛의 AP/DP/HP에 코인이 부여된 위치','both_sides','modify_coin','coin=-C4;scope=AP/DP/HP에 코인이 있는 위치','n_turns:1','B25B',''],S=mk('A2',r);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    eq('25 양측 기존 코인만 감소',S.players.map(P=>{const a=P.field[0].coinEff;return [a.ap.n,a.dp,a.hp.n];}),[[0,null,1],[0,null,1]]);eq('25 코인 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_attack','AP 1 이상','own_player','generate_soul','자신과 동일한 속성 유소울=1','instant','B25C',''],S=mk('U',r);
+    put(S,0,'U',0);const P=S.players[0],u=P.field[0],t=P.soul.t,a=P.soul.a['불']||0;
+    runSkills(S,hooks(S),u,null,['on_attack'],'pre',{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('25 속성 자원만 증가',[P.soul.a['불'],P.soul.t],[a+1,t]);eq('25 자원 지원',supported(r,'U'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

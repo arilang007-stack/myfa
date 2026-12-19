@@ -73,6 +73,9 @@ function canonicalEffectRow(row){
   if(['modify_stats','deal_damage','apply_status'].includes(op)&&target==='all_enemies'&&v.includes(';count=')&&v.endsWith(';selection=적군 필드 앞에서부터'))
     v=v.slice(0,-';selection=적군 필드 앞에서부터'.length);
   if(op==='modify_coin'){
+    const scope=value.match(/^coin=([+-])C(\d+);scope=AP\/DP\/HP에 코인이 있는 위치$/);
+    if(target==='both_sides'&&scope&&row[5]==='n_turns:1'&&cond==='아군·적군 유닛의 AP/DP/HP에 코인이 부여된 위치')
+      return [tr,'',target,op,STATS.map(k=>k+'_coin='+scope[1]+scope[2]).join(';'),...row.slice(5)];
     const group=cond.replace(/\s+/g,'').match(/^아군필드(.+?)(종족|소속)유닛$/);
     if(group&&known(group[1],group[2]))v=v.split(';').map(x=>{
       const m=x.match(/^(ap_coin|dp_coin|hp_coin|coin)=([+-])(.+)$/);
@@ -103,6 +106,7 @@ export function supported(row, t = null) {
       op==='deal_damage'?parseDamage(value)||snapshotPlan(row):op==='apply_status'?statusArg(value,dur):null;
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
+  if(statusTable(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -199,6 +203,14 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    const table=statusTable(row);
+    if(table){
+      const u=ctx.self,s=ctx.activeStatus,n=s?s.left+1:0;
+      const stats=Number.isSafeInteger(n)&&(table.table.get(n)||table.tail!==null&&n>=table.tail&&table.table.get(table.tail));
+      const ok=!!(u&&s&&s.name===table.name&&stats);
+      if(ok)for(const [k,d] of Object.entries(stats))mod(H,u,k,d,false,{until:'turn'});
+      step[eid]={ok,n:ok?1:0,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:ok?1:0});continue;
+    }
     const K = cond ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
@@ -1157,10 +1169,30 @@ export function giveStatus(S, H, u, name, turns, src, eid) {
   H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns: turns === Infinity ? -1 : turns });
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
 }
+// Remaining-duration tables are defined by the effect data, never by card identity.
+function statusTable(row){
+  const [tr,cond,target,op,value,dur]=row;
+  const m=cond.match(/^([^;]+?)\s*상태;\s*남은 턴별 조건$/);
+  if(tr!=='on_status_start'||target!=='self'||op!=='modify_stats'||dur!=='n_turns:1'||!m||!value.startsWith('table='))return null;
+  const table=new Map();let tail=null;
+  const entries=value.slice(6).split(';');
+  for(const [i,entry] of entries.entries()){
+    const e=entry.match(/^(\d+)턴(이상)?:([^;]+)$/);
+    if(!e||+e[1]!==i+1||e[2]&&i!==entries.length-1)return null;
+    const stats={};
+    for(const part of e[3].split(',')){
+      const p=part.match(/^((?:AP|DP|HP)(?:\/(?:AP|DP|HP))*)([+-])(\d+)$/);
+      if(!p||!Number.isSafeInteger(+p[3]))return null;
+      for(const k of p[1].toLowerCase().split('/')){if(k in stats)return null;stats[k]=(p[2]==='-'?-1:1)*+p[3];}
+    }
+    table.set(+e[1],stats);if(e[2])tail=+e[1];
+  }
+  return {name:ST(m[1]),table,tail};
+}
 function fireStatus(S, H, u, s) {
   s.left--; s.n++;
   const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
-  if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
+  if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
     for (const k in D.set || {}) add(k, D.set[k], true);
@@ -1466,6 +1498,8 @@ export function useHero(S, H, owner, k) {
 }
 // 소울 생성(플레이어 대상): "물 유소울 +2"는 속성만, "무소울 +2"는 총만, "물 +1"·"물소울"은 속성 1 + 총 1. when=next_turn이면 다음 턴
 function soulArg(v) {
+  const same=v.match(/^자신과 동일한 속성 유소울=([+-]?\d+)$/);
+  if(same)v='type=자신 속성 유소울;count='+same[1];
   v = v.replace(/자(신)?\s*속성/, '@');                              // 자속성 = 그 카드의 속성(gainSoul에서 정함)
   const m = v.replace(/\s+/g, '').replace('@', '불').match(new RegExp('^type=' + AT + '?(유소울|소울)?(무소울)?;count=([+\\-]?\\d+|자신레벨\\+1)(;when=(this_turn|next_turn))?$'));
   if (!m || (!m[1] && !m[3])) return null;
