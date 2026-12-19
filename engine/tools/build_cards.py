@@ -49,6 +49,8 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     if r.get('장착계열'): c['eq'] = r['장착계열'].split('|')   # 장비/마법/야수/만능 (둘이 겹친 카드는 2개)
     if r['발동시점']: c['tm'] = r['발동시점']
     if r['유지턴']: c['keep'] = r['유지턴']
+    # 디스인첸트 마법(필드에 있으면 인첸트 발동 때 양 진영 첫 인첸트 파괴): 특수=디스인첸트 / 효과문 "◇ 디스인첸트 카드" / 설명 "▶ 디스인첸트 카드"
+    if c['t'] == 'M' and (r['특수'] == '디스인첸트' or re.search(r'◇\s*디스인첸트\s*카드', r['효과문']) or '▶ 디스인첸트 카드' in r['능력_규칙설명']): c['de'] = 1
     if r['구슬표식']: c['mark'] = r['구슬표식']
     out[r['카드ID']] = c
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

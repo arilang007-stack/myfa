@@ -303,9 +303,26 @@ function enchantUpkeep(S) {
     });
   }
 }
+// 디스인첸트(3-20): 필드에 디스인첸트 마법(cards.json de)이 N장 있으면 인첸트 발동 페이즈 맨 처음에
+// 양 진영 각각 첫 칸부터 인첸트가 있는 칸마다 맨 위 1장씩, 최대 N장 파괴(주인의 소각장). Claude 판단: 양 진영 필드의 마법을 모두 센다.
+function disenchant(S) {
+  let n = 0;
+  for (const F of S.players) for (const x of F.field) if (x && x.kind === 'M' && C(S, x.card).de) n++;
+  if (!n) return;
+  for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) {
+    let left = n;
+    for (let slot = 0; slot < F.ench.length && left; slot++) {
+      const st = F.ench[slot]; if (!st.length) continue;
+      const e = st.pop(); left--;
+      S.players[e.owner].grave.push(e.card);
+      ev(S, { e: 'disenchant', field: F.i, slot, owner: e.owner, id: e.card.id });
+    }
+  }
+}
 // Enchant Start: 칸마다 맨 위 인첸트만, 발동시점이 맞고 유지비를 낸 것이 공개·발동 (효과 실행은 3단계)
 function enchantStart(S) {
   ev(S, { e: 'phase', phase: 'enchant' });
+  disenchant(S);
   for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => {
     const e = st.at(-1);
     if (!e || !timingOk(C(S, e.card), role(S, F.i))) return;
@@ -336,7 +353,7 @@ function defFront(S, D) {
 function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
-  runEffects(S, hooks(S), m.card.id, P.i, ['activated'], { src: m.card.id });
+  runEffects(S, hooks(S), m.card.id, P.i, ['activated'], { src: m.card.id, mslot: m.slot });
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),

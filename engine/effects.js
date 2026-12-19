@@ -143,7 +143,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
-    c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0;
+    c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
@@ -760,7 +760,7 @@ export function parseCond(cond, st = false) {
     if (!a) continue;
     if (st && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
     let hit = null;
-    for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m) || null; if (hit) break; } }
+    for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m, cond.replace(/\s+/g, '')) || null; if (hit) break; } }
     if (!hit) { ok = false; break; }
     if (hit.noop) continue;
     if (hit.step) K.step = true;
@@ -1379,6 +1379,10 @@ function magicSupported(row) {
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
   if (op === 'modify_lp' && target === 'enemy_player') return /^lp=[+\-]\d+$/.test(value) ? true : 'value';
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
+  if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
+  if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
+  if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
+  if (op === 'create_card' && target === 'next_enemy_field_unit' && FOE_MAGIC.test(value)) return cardArg('card=' + value.match(FOE_MAGIC)[1], 'M') ? true : 'value';   // 3-20: 천계의심판
   if (!TARGETS.has(target)) return undefined;
   if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
   if (op === 'move_card' && (MAGIC_BOUNCE.test(value) || MAGIC_REVIVE.test(value))) return true;   // 3-19: 적 필드 마법1을 적 핸드로
@@ -1390,6 +1394,13 @@ function magicSupported(row) {
 // 실행: 처리했으면 앞 단계 결과 {ok, n, killed}, 아니면 null
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
+const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
+const BREED = 'card=두번째 위치 유닛 복사본;count=1;to=맨 뒤';
+// 종족번식(M00192, 사용자 확정 12-19): 칸이 딱 붙은(번호 연속) 동일 유닛 둘 → 앞에서부터 첫 쌍의 두 번째 유닛 기준. 동일 = 같은 카드(Claude 판단: 카드 ID가 같음)
+const adjSame = c => { const F = c.me.field; for (let i = 0; i + 1 < F.length; i++) if (F[i] && F[i + 1] && F[i].kind === 'U' && F[i + 1].kind === 'U' && F[i].card.id === F[i + 1].card.id) return F[i + 1]; return null; };
+const FOE_MAGIC = /^card=([^;]+);count=1;to=적 필드 다음 위치$/;
+const THROW_AP = /^amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별$/;
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
@@ -1412,7 +1423,7 @@ function magicRun(S, H, owner, row, c, ctx) {
     if (!m) return { ok: true, n: 0, killed: 0 };
     const kl = value.match(KILL_LV);                                 // 레벨 한도: 아군 남은 무소울 × N (넘으면 파괴 실패)
     if (kl && m.lv > me.soul.t * +kl[1]) return { ok: true, n: 0, killed: 0 };
-    H.destroy(foe, m, 'effect'); return { ok: true, n: 1, killed: 1, lv: m.lv };
+    H.destroy(foe, m, 'effect'); return { ok: true, n: 1, killed: 1, lv: m.lv, slot: m.slot };
   }
   { const uk = op === 'destroy' && target === 'enemy_field_unit_1' && value.match(UNIT_KILL);
     if (uk) {
@@ -1452,11 +1463,49 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
   }
+  if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) {   // 3-20(사용자 확정 12-19): 바로 뒤 칸 마법을 복사해 그 칸에 생성, 뒤 카드는 한 칸씩 밀림, 빈칸이 없으면 복사 안 됨
+    const x = nextMagic(c), F = me.field, at = c.mslot + 1, end = F.findIndex((y, i) => !y && i > at);
+    if (!x || end < 0) return { ok: true, n: 0, killed: 0 };
+    for (let i = end; i > at; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
+    F[at] = { kind: 'M', card: { id: x.card.id, k: S.uid++, made: true }, slot: at, lv: x.lv, owner: me.i, acted: false, placedTurn: S.turn };
+    H.ev({ e: 'magicMade', p: me.i, id: x.card.id, slot: at });
+    return { ok: true, n: 1, killed: 0 };
+  }
+  if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) {   // 3-20: 두 번째 유닛과 같은 카드(+장착 아이템 복사)를 맨 뒤(마지막 카드 다음 빈칸)에 소환. 빈칸 없으면 안 생김
+    const src = adjSame(c); let last = -1; me.field.forEach((x, i) => { if (x) last = i; });
+    const slot = me.field.findIndex((x, i) => !x && i > last);
+    if (!src || slot < 0) return { ok: true, n: 0, killed: 0 };
+    const nu = H.summon(me, src.card.id, slot, {});
+    if (nu && src.item) H.equip(nu, src.item.id);
+    return { ok: true, n: nu ? 1 : 0, killed: 0 };
+  }
+  if (op === 'create_card' && target === 'next_enemy_field_unit' && FOE_MAGIC.test(value)) {   // 3-20(사용자 확정 12-19): 파괴된 마법 바로 다음 칸에 마법 카드 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 생성 안 됨
+    const id = cardArg('card=' + value.match(FOE_MAGIC)[1], 'M'), F = foe.field, at = c.step.slot == null ? -1 : c.step.slot + 1;
+    const end = at < 0 ? -1 : F.findIndex((x, i) => !x && i >= at);
+    if (!id || end < 0) return { ok: true, n: 0, killed: 0 };
+    for (let i = end; i > at; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
+    F[at] = { kind: 'M', card: { id, k: S.uid++, made: true }, slot: at, lv: S.cards[id].lv || 0, owner: foe.i, acted: false, placedTurn: S.turn };
+    H.ev({ e: 'magicMade', p: foe.i, id, slot: at });
+    return { ok: true, n: 1, killed: 0 };
+  }
+  if (op === 'deal_damage' && THROW_AP.test(value)) {              // 3-20(사용자 확정 12-19): 아군 첫 (장비)능력 유닛의 현재 AP만큼, 적 맨앞·맨뒤 유닛에 방체 단계별. 유닛 1장뿐이면 1번만
+    const src = fieldU(me).find(u => (cdOf(c, u).eq || []).includes('장비'));
+    const L = fieldU(foe), T = L.length ? [...new Set([L[0], L[L.length - 1]])] : [];
+    if (!src || !T.length) return { ok: true, n: 0, killed: 0 };
+    const n = Math.max(0, H.stat(src, 'ap'));
+    for (const u of T) apply(S, H, u, 'deal_damage', `damage=${n};type=방체 단계별`, 'instant', { src: c.src });
+    return { ok: true, n: T.length, killed: 0 };
+  }
   if (op === 'modify_lp' && target === 'enemy_player') { foe.lp = Math.max(0, foe.lp + +value.split('=')[1]); return { ok: true, n: 1, killed: 0 }; }
   return null;
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^인접한아군유닛2장이동일유닛$/, () => Ck(c => !!adjSame(c))],
+  // 3-20 마법복제: 바로 뒤 칸(마법을 쓴 칸 +1)의 카드가 마법이고 마법복제가 아니며 덱포인트가 N 미만(사용자 확정 12-19: 바로 뒤 칸만 봄)
+  [/^다음위치카드가마법복제가아님$/, (m, whole) => /^다음위치카드가마법복제가아님;덱포인트<\d+$/.test(whole) ? Ck(c => { const x = nextMagic(c); return !!x && c.S.cards[x.card.id].n !== '마법복제'; }) : null],
+  [/^덱포인트<(\d+)$/, (m, whole) => /^다음위치카드가마법복제가아님;덱포인트<\d+$/.test(whole) ? Ck(c => { const x = nextMagic(c); return !!x && (c.S.cards[x.card.id].dp || 0) < +m[1]; }) : null],
+  [/^아군필드(장비|마법|야수)능력유닛존재$/, m => Ck(c => fieldU(c.me).some(u => (cdOf(c, u).eq || []).includes(m[1])))],
   [/^앞단계실패분기조건충족후/, () => ({ step: true, check: c => c.step.ok })],
   [/^(적군?)?필드마법1?파괴실패$/, () => ({ step: true, check: c => !(c.step.ok && c.step.n > 0) })],
   [/^(앞단계(의)?(적군?)?(필드)?마법1?파괴(성공|후)(시)?|앞단계파괴성공시)$/, () => ({ step: true, check: c => c.step.ok && c.step.n > 0 })],

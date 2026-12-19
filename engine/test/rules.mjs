@@ -880,5 +880,87 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     }
   }
 
+  { // 3-20: 디스인첸트 = 필드의 디스인첸트 마법 수만큼 양 진영 첫 칸부터 인첸트 1장씩 파괴(발동 전)
+    const DT = { ...T, DE: { n: '디스', t: 'M', lv: 2, tm: '공격', de: 1, cost: { a: {}, t: 1 } }, DD: { n: '디스방', t: 'M', lv: 2, tm: '방어', de: 1, cost: { a: {}, t: 1 } }, E4: { n: '적칸2공방', t: 'E', lv: 1, tm: '공방', side: 'foe', slot: 1, keep: '3', up: 0, cost: { a: {}, t: 1 } } };
+    const run = (list) => {   // list = [[플레이어, 카드]]: 공격자 마법은 먼저, 방어자 마법은 공격자 레디 뒤
+      const S = setup(['E1', 'E2', 'E4']); S.cards = DT; initCards(DT, {});
+      act(S, { t: 'enchant', h: 0 }); act(S, { t: 'enchant', h: 1 }); act(S, { t: 'enchant', h: 2 });   // 상대 1·2칸, 내 2칸
+      list.filter(x => x[0] === 0).forEach((x, i) => put(S, 0, x[1], i)); act(S, { t: 'ready' });
+      list.filter(x => x[0] === 1).forEach((x, i) => put(S, 1, x[1], i)); act(S, { t: 'ready' });
+      return [S.log.filter(e => e.e === 'disenchant').map(e => [e.field, e.slot]), S.players[1].ench.map(x => x.length), S.players[0].ench.map(x => x.length), S.players[0].grave.length];
+    };
+    eq('디스인첸트 1장(내 필드): 양쪽 첫 인첸트', run([[0, 'DE']]).slice(0, 3), [[[0, 1], [1, 0]], [0, 1, 0, 0, 0], [0, 0, 0, 0, 0]]);
+    eq('디스인첸트 1장(방어자 필드에 있어도 셈)', run([[1, 'DD']]).slice(0, 2), [[[0, 1], [1, 0]], [0, 1, 0, 0, 0]]);
+    eq('디스인첸트 2장(양 진영 1장씩): 양쪽 두 칸', run([[0, 'DE'], [1, 'DD']]).slice(0, 2), [[[0, 1], [1, 0], [1, 1]], [0, 0, 0, 0, 0]]);
+  }
+
+  { // 3-20: 양손무기투척 = 아군 첫 장비능력 유닛 AP만큼 적 맨앞·맨뒤에 방체 단계별(유닛 1장이면 1번만), 장비능력 유닛이 없으면 발동 안 함
+    const TH = { ...T, TH: { n: '양손', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+      AX: { n: '장비병', t: 'U', lv: 1, st: '4 / 0 / 9', coin: '0 / 0 / 0', up: 0, eq: ['장비'], cost: { a: {}, t: 1 } },
+      BE: { n: '야수병', t: 'U', lv: 1, st: '4 / 0 / 9', coin: '0 / 0 / 0', up: 0, eq: ['야수'], cost: { a: {}, t: 1 } },
+      T1: { n: '적1', t: 'U', lv: 1, st: '1 / 2 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { TH: [['activated', '아군 필드 장비능력 유닛 존재', 'both_sides', 'deal_damage', 'amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별', 'instant', 'TH1', '']] };
+    const run = (mine, foes) => {
+      const S = setup(); S.cards = TH; S.effects = FX; initCards(TH, FX);
+      let snap = [[0, 0]].slice(1); const pu = S.log.push.bind(S.log);
+      S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'TH1') snap = S.players[1].field.map(u => u && u.kind === 'U' ? [u.dmg, u.dpDmg || 0] : null).filter(Boolean); return pu(...x); };
+      mine.forEach((id, i) => put(S, 0, id, i)); put(S, 0, 'TH', 4); act(S, { t: 'ready' });
+      foes.forEach((id, i) => put(S, 1, id, i * 2)); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+      return snap;
+    };
+    eq('양손무기투척: 적 1장 = 1번만(앞 유닛은 먼저 유닛 공격으로 HP2, 마법으로 DP2+HP2)', run(['AX'], ['T1']), [[4, 2]]);
+    eq('양손무기투척: 적 2장 = 맨앞·맨뒤 각각', run(['AX'], ['T1', 'T1']), [[4, 2], [2, 2]]);
+    eq('양손무기투척: 장비능력 유닛 없으면 발동 안 함', run(['BE'], ['T1']), [[2, 0]]);
+  }
+
+  { // 3-20: 천계의심판 = 적 필드 마법1 파괴 후 그 칸 다음에 저스티스(마법) 생성, 뒤 카드는 밀림, 밀 빈칸이 없으면 생성 안 됨
+    const CJ = { ...T, CJ: { n: '천계의심판', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, JU: { n: '저스티스', t: 'M', lv: 2, tm: '방어', cost: { a: {}, t: 1 } } };
+    const FX = { CJ: [['activated', '', 'enemy_field_unit_1', 'destroy', 'target=적 필드 마법1', 'instant', 'CJ1', ''],
+                      ['activated', '앞 단계 적 필드 마법1 파괴 후', 'next_enemy_field_unit', 'create_card', 'card=저스티스;count=1;to=적 필드 다음 위치', 'instant', 'CJ1', '']] };
+    const run = foe => {
+      const S = setup(); S.cards = CJ; S.effects = FX; initCards(CJ, FX);
+      put(S, 0, 'CJ', 4); act(S, { t: 'ready' });
+      foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
+      act(S, { t: 'ready' });
+      return S.players[1].field.map(x => x ? (x.kind === 'M' ? 'M:' + CJ[x.card.id].n : 'U') : '-');
+    };
+    eq('천계의심판: [유닛,마법,-,유닛] → 다음 칸(3번)에 저스티스, 유닛은 4번으로 밀림', run(['V', 'D2', null, 'V']).slice(0, 5), ['U', '-', 'M:저스티스', 'U', '-']);
+    eq('천계의심판: [-,마법,유닛×3] → 밀 빈칸 없음, 생성 안 됨', run([null, 'D2', 'V', 'V', 'V']), ['-', '-', 'U', 'U', 'U']);
+  }
+
+  { // 3-20: 마법복제 = 바로 뒤 칸의 마법(마법복제 아님, 덱포인트 50 미만)을 복사해 그 칸에 생성, 뒤는 밀림, 빈칸 없으면 복사 안 됨
+    const CP = { ...T, CP: { n: '마법복제', t: 'M', lv: 1, tm: '공격', dp: 45, cost: { a: {}, t: 1 } }, X2: { n: '작은마법', t: 'M', lv: 1, tm: '공격', dp: 30, cost: { a: {}, t: 1 } },
+                 X3: { n: '큰마법', t: 'M', lv: 1, tm: '공격', dp: 60, cost: { a: {}, t: 1 } } };
+    const FX = { CP: [['activated', '다음 위치 카드가 마법복제가 아님; 덱 포인트 < 50', 'ally_empty_slot', 'create_card', 'card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location', 'instant', 'CP1', '']] };
+    const run = mine => {
+      const S = setup(); S.cards = CP; S.effects = FX; initCards(CP, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); S.players.forEach(P => { P.back = []; });
+      act(S, { t: 'ready' }); act(S, { t: 'ready' });
+      return S.log.filter(e => e.e === 'magic').map(e => CP[e.id].n);
+    };
+    eq('마법복제: 바로 뒤 마법 복사 → 두 번 발동', run(['CP', 'X2']), ['마법복제', '작은마법', '작은마법']);
+    eq('마법복제: 덱포인트 60이면 복사 안 됨', run(['CP', 'X3']), ['마법복제', '큰마법']);
+    eq('마법복제: 바로 뒤가 유닛이면 안 됨', run(['CP', 'V', 'X2']), ['마법복제', '작은마법']);
+    eq('마법복제: 바로 뒤가 마법복제면 안 됨', run(['CP', 'CP']), ['마법복제', '마법복제']);
+    eq('마법복제: 빈칸이 없으면 복사 안 됨', run(['CP', 'X2', 'V', 'V', 'V']), ['마법복제', '작은마법']);
+  }
+
+  { // 3-20: 종족번식 = 칸이 붙은 동일 유닛 둘이면 두 번째 유닛(+아이템)을 맨 뒤에 복사 소환, 사이에 빈칸이 있으면 안 생김
+    const BR = { ...T, BR: { n: '종족번식', t: 'M', lv: 1, tm: '공방', cost: { a: {}, t: 1 } } };
+    const FX = { BR: [['activated', '인접한 아군 유닛 2장이 동일 유닛', 'last_ally_field_unit', 'create_card', 'card=두번째 위치 유닛 복사본;count=1;to=맨 뒤', 'instant', 'BR1', '']] };
+    const run = (mine, withItem) => {
+      const S = setup(withItem ? ['I'] : []); S.cards = BR; S.effects = FX; initCards(BR, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); });
+      if (withItem) act(S, { t: 'item', h: 0, slot: 1 });
+      put(S, 0, 'BR', 4); S.players.forEach(P => { P.back = []; });
+      let snap = null; const pu = S.log.push.bind(S.log);
+      S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'BR1') snap = S.players[0].field.map(u => u ? (u.kind === 'M' ? 'M' : T[u.card.id].n + (u.item ? '+' + T[u.item.id].n : '')) : '-'); return pu(...x); };
+      act(S, { t: 'ready' }); act(S, { t: 'ready' });
+      return snap;
+    };
+    eq('종족번식: 붙은 동일 유닛 → 맨 뒤에 복사', run(['U', 'U', null, 'K']).slice(0, 5), ['유닛', '유닛', '-', '약골', '유닛']);
+    eq('종족번식: 두 번째 유닛의 아이템도 복사', run(['U', 'U'], true), ['유닛', '유닛+칼', '유닛+칼', '-', '-']);
+    eq('종족번식: 사이에 빈칸이 있으면 안 생김', run(['U', null, 'U']), ['유닛', '-', '유닛', '-', '-']);
+  }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
