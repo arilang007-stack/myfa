@@ -1134,5 +1134,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('펭귄체인지: 레벨이 낮거나 같은 적은 그대로(1 vs 1)', run(['PG', 'PC'], ['E1']), ['낮은적', null]);
     eq('펭귄체인지: 아군에 펭귄이 없으면 불발', run(['E1', 'PC'], ['E3']), ['높은적', null]);
     eq('펭귄체인지 지원', supported(FX.PC[0], 'M'), true); }
+
+  { // 3-23: 분신술 = 레벨 3 이하 아군 첫 유닛을 파괴하고, 같은 유닛 2장을 아군 필드 앞 빈칸에 소환
+    const mk = (n, lv) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const BC = { ...T, BD: { n: '분신술', t: 'M', lv: 2, tm: '공방', cost: { a: {}, t: 1 } }, LO: mk('낮은유닛', 2), HI: mk('높은유닛', 4) };
+    const FX = { BD: [['activated', '레벨 ≤3', 'ally_field_unit_1', 'destroy', 'count=1', 'instant', 'BD', ''],
+                       ['activated', '앞 행에서 파괴한 유닛 복사', 'ally_empty_slot', 'create_card', 'card=파괴된 아군 유닛 복사본;count=2', 'instant', 'BD', '']] };
+    const run = mine => { const S = setup(); S.cards = BC; S.effects = FX; initCards(BC, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); act(S, { t: 'ready' }); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'BD' && e.op === 'create_card' && r == null) r = S.players[0].field.map(u => u && BC[u.card.id].n); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('분신술: 레벨 2 유닛 파괴 → 같은 유닛 2장(앞 빈칸부터)', run(['LO', 'BD']), ['낮은유닛', '낮은유닛', null, null, null]);
+    eq('분신술: 레벨 4 유닛은 파괴 안 됨 → 복사 없음', run(['HI', 'BD']), ['높은유닛', null, null, null, null]);
+    eq('분신술 지원', [supported(FX.BD[0], 'M'), supported(FX.BD[1], 'M')], [true, true]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

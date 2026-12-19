@@ -170,9 +170,9 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
     const mv = magicValue(op, value);
-    let killed = 0, klv;
-    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv; apply(S, H, u, op, mv ? mv(c, u) : (mbonus && op === 'deal_damage' ? value.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : value), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) klv = lv0; } }
-    step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
+    let killed = 0, klv, kid;
+    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv, id0 = u.card.id; apply(S, H, u, op, mv ? mv(c, u) : (mbonus && op === 'deal_damage' ? value.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : value), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) { klv = lv0; kid = id0; } } }
+    step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv, kid } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
     H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
 }
@@ -1434,6 +1434,7 @@ function magicSupported(row) {
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
+  if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
   if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) return cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M') ? true : 'value';   // 3-23: 블리자드스톰
   if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) return parseDuration(dur)?.until === 'perm' ? true : 'duration';   // 3-21: 소드포징
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
@@ -1450,6 +1451,7 @@ function magicSupported(row) {
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
 const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
 const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
 // 3-21: 아이템 수치 영구 증가(소드포징). 아이템이 주는 공/방/체가 +N → 유닛 능력치에 +N, 그 아이템이 있는 동안만(아이템이 바뀌면 사라짐). Claude 판단
@@ -1533,6 +1535,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
   }
+  if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) {   // 3-23 분신술(Claude 판단): 앞 단계에서 파괴한 유닛과 같은 카드를 새 유닛으로 N장, 아군 필드 앞에서부터 빈칸에 소환(행동 가능). 장착 아이템·능력치 변화는 복사 안 함. 빈칸이 없으면 거기서 멈춤
+    const id = c.step.kid, n = +value.match(COPYKILL)[1]; let made = 0;
+    for (let i = 0; id && i < n; i++) { const slot = me.field.findIndex(x => !x); if (slot < 0 || !H.summon(me, id, slot, {})) break; made++; }
+    return { ok: true, n: made, killed: 0 };
+  }
   if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) {   // 3-23 블리자드스톰(Claude 판단): 아군 필드 빈 칸 수만큼 마법 카드를 쓴 칸 바로 다음 칸에 하나씩 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 거기서 멈춤(천계의심판·마법복제와 같은 규칙). 빈 칸 수는 발동한 마법이 비운 칸까지 세도 결과가 같음(그 칸은 생성 위치보다 앞이라 뒤로 밀 수 없음)
     const id = cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M'), F = me.field, at = c.mslot == null ? -1 : c.mslot + 1;
     let n = F.filter(x => !x).length, made = 0;
@@ -1595,6 +1602,7 @@ COND_RULES.unshift(
   [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) + (c.S.cards[c.src] && c.S.cards[c.src].t === 'M' ? 1 : 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
   // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
+  [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],
