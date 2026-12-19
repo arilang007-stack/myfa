@@ -195,7 +195,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     u.upd = (u.upd || 0) + (nv - cur); H.ev({ e: 'upkeepChange', p: u.owner, slot: u.slot, up: nv }); return;
   }
   if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
-  if (op === 'equip_card') { H.equip(u, cardArg(value, 'I')); return; }
+  if (op === 'equip_card') { if (/scope=양 진영 장비 유닛/.test(value) && u.item) return; H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'change_race') { u.raceOv = value.trim(); H.ev({ e: 'race', p: u.owner, slot: u.slot, race: u.raceOv }); return; }   // 3-19: 영구 종족 변경
   if (op === 'set_stats' && /^coin=\d+$/.test(value)) { u.stCoinSet = +value.slice(5); synergy(S, null); return; }   // 3-19: 코인 개수를 N으로(그 턴만)   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
@@ -733,6 +733,7 @@ const COND_RULES = [
     return !mine.some(f => ue.includes(f));
   })],
   [/^레벨(≥|>=)(\d+)$/, m => F((c, u) => u.lv >= +m[2])],   // 3-22: 도깨비씨름(대상 레벨 필터)
+  [/^장비를착용한아군·적군유닛$/, () => F((c, u) => (cdOf(c, u).eq || []).includes('장비') && !u.item)],   // 3-22(사용자 확정 12-19): 마녀의선물 = 장비능력 유닛(아군·적군), 이미 아이템을 낀 유닛은 제외
   [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
@@ -995,7 +996,7 @@ function cardArg(value, t) {
   for (const p of parts) {
     let m;
     if ((m = p.match(/^(card|item)=(.+)$/)) || (m = p.match(/^()(.+?)(\s*장착)?$/)) && !/[=]/.test(p)) { if (name) return null; name = m[2].replace(/\s*장착$/, '').replace(/\s+1장$/, '').trim(); }
-    else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능') continue;
+    else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능' || p === 'scope=양 진영 장비 유닛') continue;
     else return null;
   }
   return name ? NAMEID.m[t + '|' + name] || null : null;

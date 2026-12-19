@@ -1071,5 +1071,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S, { t: 'ready' });
     eq('도깨비씨름: 레벨3 유닛은 그대로, 레벨4 유닛만 상태', st, [false, true]);
     eq('값 섞임: ap=+1;dp=★1;hp=+3 지원', supported(['passive', '', 'equipped_unit', 'modify_stats', 'ap=+1;dp=★1;hp=+3', 'while_equipped', 'X', ''], 'I'), true); }
+
+  { // 3-22: 마녀의선물 = 장비능력 유닛(아군·적군) 중 아이템 없는 유닛에게 저주과 장착
+    const mk = (n, eq) => ({ n, t: 'U', lv: 1, st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, eq, cost: { a: {}, t: 1 } });
+    const WC = { ...T, WG: { n: '마녀의선물', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, AA: mk('장비A', ['장비']), AB: mk('마법B', ['마법']), SW: { n: '검', t: 'I', lv: 1, eq: ['장비'], cost: { a: {}, t: 0 } }, CU: { n: '저주과', t: 'I', lv: 1, eq: ['만능'], cost: { a: {}, t: 0 } } };
+    const FX = { WG: [['activated', '장비를 착용한 아군·적군 유닛', 'both_sides', 'equip_card', 'card=저주과;scope=양 진영 장비 유닛', 'while_equipped', 'WG1', '']] };
+    const S = setup(); S.cards = WC; S.effects = FX; initCards(WC, FX);
+    put(S, 0, 'AA', 0); put(S, 0, 'AB', 1); put(S, 0, 'WG', 4); act(S, { t: 'ready' }); put(S, 1, 'AA', 0); put(S, 1, 'AA', 1);
+    S.players[1].field[1].item = { id: 'SW', k: 999 };
+    let it = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'WG1' && it == null) it = [S.players[0].field[0], S.players[0].field[1], S.players[1].field[0], S.players[1].field[1]].map(u => u.item ? u.item.id : null); return pu(...x); };
+    act(S, { t: 'ready' });
+    eq('마녀의선물: 아군 장비유닛·적 장비유닛(맨몸)에 저주과, 마법유닛·이미 낀 유닛은 그대로', it, ['CU', null, 'CU', 'SW']); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
