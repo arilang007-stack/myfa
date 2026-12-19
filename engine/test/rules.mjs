@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy, initCards, parseCond, supported, heroPoint } from '../effects.js';
+import { synergy, initCards, parseCond, supported, heroPoint, symOf } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
@@ -293,6 +293,34 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('다음 턴 시엔도', [stat(se, 'ap'), se.coinEff && se.coinEff.ap.n, se.synRate], [3, 2, 0.1]);
     S.players[0].field[0] = null; synergyCheck(S);
     eq('상대가 떠나면 끝', stat(se, 'ap'), 1); }
+}
+
+// ---------- 3-26: 상성이 거는 기호(DP ★)·주는 기술 ----------
+{
+  const U1 = (n, st, extra = {}) => ({ n, t: 'U', lv: 1, st, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, race: '휴먼', aff: '없음', at: '불', ...extra });
+  const S = setup(); S.cards = { ...T, KG: U1('크라이글', '1 / 3 / 9'), KZ: U1('카젤', '1 / 0 / 9'), LN: U1('린', '1 / 0 / 9'), ZA: U1('자크더애로우', '1 / 0 / 9'), SK: U1('기술원', '1 / 0 / 9', { sk: '시험공격' }) };
+  const fx = {
+    KG: [['passive', '상성카드=카젤', 'self', 'set_symbol', 'dp_symbol=★', 'while_on_field', 'Y9', '', [['카젤', '']]]],
+    LN: [['passive', '상성유닛=자크더애로우', 'self', 'grant_skill', 'skill=시험공격', 'while_on_field', 'Y8', '', [['자크더애로우', '']]]],
+    SK: [['on_attack', '', 'opponent', 'modify_stats', 'dp=-9', 'n_turns:1', 'K1', '']] };
+  initCards(S.cards, fx); S.effects = fx;
+  eq('상성 기호 행은 지원', [supported(fx.KG[0], 'U'), supported(fx.LN[0], 'U')], [true, true]);
+  put(S, 0, 'KG', 0); const kg = S.players[0].field[0];
+  eq('상대 없으면 기호 없음', [symOf(kg, 'dp'), stat(kg, 'dp')], ['', 3]);
+  put(S, 0, 'KZ', 1); synergyCheck(S);
+  eq('상성 카드가 오면 DP ★', symOf(kg, 'dp'), '★');
+  kg.mods.push({ s: 'dp', d: 5, until: 'turn' });
+  eq('★이면 DP가 안 변함', stat(kg, 'dp'), 3);
+  S.players[0].field[1] = null; synergyCheck(S);
+  eq('상대가 떠나면 기호도 사라짐', [symOf(kg, 'dp'), stat(kg, 'dp')], ['', 8]);
+  put(S, 0, 'LN', 2); const ln = S.players[0].field[2];
+  eq('기술 없음', ln.gsk || null, null);
+  put(S, 0, 'ZA', 3); synergyCheck(S);
+  eq('상성 유닛이 오면 기술 부여', ln.gsk && ln.gsk.name, '시험공격');
+  synergyCheck(S);
+  eq('다시 계산해도 1개', ln.gsk && ln.gsk.name, '시험공격');
+  S.players[0].field[3] = null; synergyCheck(S);
+  eq('상대가 떠나면 기술도 사라짐', ln.gsk || null, null);
 }
 
 // ---------- 3-3단계 2차: 비전투 조건 해석기 ----------

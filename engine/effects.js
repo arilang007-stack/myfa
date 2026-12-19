@@ -605,13 +605,15 @@ function synSupported(row) {
   if (!['self', 'all_allies', 'equipped_unit'].includes(target)) return 'target';
   if (op === 'modify_stats') return parseStatValue(value) && !Object.values(parseStatValue(value)).some(x => x.op === '=') ? true : 'value';
   if (op === 'modify_coin') return SYN_C.test(value) ? true : 'value';
+  if (op === 'set_symbol') { const a = symParse('set_symbol', value); return a && a.set.every(x => x.v == null) && target === 'self' ? true : 'value'; }   // 3-26: 상성이 거는 기호(크라이글 DP★)
+  if (op === 'grant_skill') { const n = skillArg(value); return n && target === 'self' && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? true : 'value'; }   // 3-26: 상성이 주는 기술(린 서먼애로우)
   return 'operation';
 }
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
-  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
+  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; u.synSym = null; if (u.gsk && u.gsk.syn) u.gsk = null; }
   auras(S, H, all);
   for (const u of all) if (u.aura) {
     for (const m of u.aura.mods) u.mods.push({ ...m });
@@ -621,6 +623,8 @@ export function synergy(S, H) {
   const give = (r, row) => {
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
+    if (row[3] === 'set_symbol') { r.synSym = r.synSym || {}; for (const x of symParse('set_symbol', value).set) r.synSym[x.k] = x.sym; return; }   // 3-26: 상성 기호는 카드 기본 기호처럼 취급
+    if (row[3] === 'grant_skill') { if (!r.gsk) { grantSkill(S, { ev() {} }, r, skillArg(value), 'while_on_field'); if (r.gsk) r.gsk.syn = true; } return; }   // 3-26: 이미 다른 기술을 받았으면 그대로
     for (const kv of value.split(';')) {
       const [k, x] = kv.split('=');
       if (k === 'coin_rate') { r.synRate += +x.replace('%', '') / 100; continue; }
@@ -1908,7 +1912,7 @@ COND_RULES.unshift(
 const SYM_OPS = new Set(['set_symbol', 'remove_symbol', 'flip_symbol']);
 const live = m => m.until !== 'turns' || m.turns > 0;
 export function baseSym(u, k) {
-  const s = u.sym[k];
+  const s = u.sym[k] || (u.synSym && u.synSym[k]) || '';
   return s && u.mods.some(m => m.s === 'symrm:' + k && live(m) && m.syms.includes(s)) ? '' : s;
 }
 export function symOf(u, k) {
