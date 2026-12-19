@@ -1514,5 +1514,35 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'D5' && r == null) r = S.players[1].field.slice(0, 2).map(u => [stat(u, 'dp'), stat(u, 'hp')]); return pu(...x); }; act(S, { t: 'ready' });
       eq('정령의춤: 요정 2 + 각 대상 상태 수(0, 1) → DP·HP 각 -2, -3', r, [[1, 7], [0, 6]]); }
   }
+
+  { // 3-24: 묶음 12 = 워터스포어·치명독분사·사케크리에·정원관리사·귀혼부
+    const mk = (n, race, ap, dp, hp, sk, coin) => ({ n, t: 'U', lv: 1, at: '숲', race, aff: '없음', sk: sk || '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: coin || '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B12 = { ...T, WS: { n: '워터스포어', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, PS: { n: '치명독분사', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
+      MS: mk('내특수', '휴먼', 2, 0, 9, '시험공격'), MN: mk('내일반', '휴먼', 2, 0, 9), ES: mk('적특수', '휴먼', 5, 3, 9, '시험공격'), EN: mk('적일반', '휴먼', 5, 3, 9),
+      K1: mk('치명1', '휴먼', 2, 0, 9, '치명공격'), K2: mk('치명2', '휴먼', 2, 0, 9, '치명공격'), E3: mk('적3', '휴먼', 4, 3, 9),
+      SC: mk('사케크리에', '자이언트', 3, 0, 9, '자연의경고'), GG: mk('정원관리사', '페어리', 3, 0, 9, '클리브'), WK: mk('약한적', '휴먼', 1, 0, 1), NX: mk('다음적', '휴먼', 3, 3, 9), BX: mk('야수적', '야수', 3, 3, 9), FR: mk('마법개구리', '휴먼', 1, 0, 3),
+      GH: mk('귀혼유닛', '휴먼', 1, 0, 5, null, '0 / 0 / +C3'), IT: { n: '귀혼부', t: 'I', lv: 1, cost: { a: {}, t: 1 } } };
+    const FX = {
+      WS: [['activated', '특수기술 보유 유닛 전체의 수만큼; AP는 0 미만으로 내려가지 않음', 'all_enemies', 'modify_stats', 'ap=-(아군+적군 필드 특수기술 보유 유닛 수);min_ap=0', 'n_turns:1', 'W1', '']],
+      PS: [['activated', '', 'all_enemies', 'set_stats', 'ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수;from=적 필드 맨 앞부터', 'n_turns:1', 'P1', '']],
+      SC: [['on_kill', '적 1 파괴시;대상은 야수가 아닌 행동 가능 다음 유닛', 'next_enemy_field_unit', 'transform_card', 'to=마법개구리', 'instant', 'S1', '']],
+      GG: [['on_kill', '적 필드 유닛 1 파괴; 다음 유닛이 행동 가능', 'next_enemy_field_unit', 'modify_stats', 'ap=-2;dp=-2;hp=-2', 'n_turns:1', 'G1', '']],
+      IT: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=+3;dp=0;hp=+1', 'while_equipped', 'I1', ''], ['passive', '', 'equipped_unit', 'modify_coin', 'hp_coin=-1', 'while_equipped', 'I1', '']] };
+    initCards(B12, FX);
+    eq('묶음 12 지원', [FX.WS[0], FX.PS[0]].map(r => supported(r, 'M')).concat(supported(FX.SC[0], 'U'), supported(FX.GG[0], 'U'), supported(FX.IT[1], 'I')), [true, true, true, true, true]);
+    const run = (mag, mine, foe) => { const S = setup(); S.cards = B12; S.effects = FX; initCards(B12, FX); put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i));
+      let r = null, hit = false; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { { if (hit && r == null && x.some(e => e.e === 'hit' || e.e === 'phase')) r = S.players[1].field.slice(0, 3).map(u => u ? [stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')] : null); for (const e of x) if (e.e === 'effect' && e.eff === mag.replace('WS', 'W1').replace('PS', 'P1')) hit = true; } return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('워터스포어: 양쪽 특수기술 유닛 2 → 적의 특수기술 유닛만 AP 5-2, 일반 유닛은 그대로', run('WS', ['MS', 'MN'], ['ES', 'EN']), [[3, 3, 9], [5, 3, 9], null]);
+    eq('치명독분사: 아군 치명 2장 → 적 앞 2장이 AP1/DP0(HP1, 첫 장은 전투로 피해), 셋째는 그대로', run('PS', ['K1', 'K2'], ['ES', 'EN', 'E3']), [[1, 0, -1], [1, 0, 1], [4, 3, 9]]);
+    const kill = (atk, victim, next) => { const S = setup(); S.cards = B12; S.effects = FX; initCards(B12, FX); put(S, 0, atk, 0); act(S, { t: 'ready' }); put(S, 1, victim, 0); put(S, 1, next, 1); S.players.forEach(Q => { Q.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'phase' && e.phase === 'battleEnd' && r == null) { const u = S.players[1].field[1]; r = u && { n: S.cards[u.card.id].n, s: [stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')] }; } return pu(...x); }; act(S, { t: 'ready' }); return r; };
+    eq('사케크리에: 처치 → 다음 적(야수 아님)이 마법개구리로', kill('SC', 'WK', 'NX')?.n, '마법개구리');
+    eq('사케크리에: 다음 적이 야수면 그대로', kill('SC', 'WK', 'BX')?.n, '야수적');
+    eq('정원관리사: 처치 → 다음 적 AP·DP·HP -2', kill('GG', 'WK', 'NX')?.s, [1, 1, 7]);
+    { const S = setup(); S.cards = B12; S.effects = FX; initCards(B12, FX); put(S, 0, 'GH', 0); const u = S.players[0].field[0]; synergy(S, null); const before = u.coinAdd && u.coinAdd.hp || 0;
+      handAdd(S.players[0], card('IT')); act(S, { t: 'item', h: S.players[0].hand.findIndex(x => x && x.id === 'IT'), slot: 0 }); synergy(S, null);
+      eq('귀혼부: 장착 유닛 HP 코인 개수 -1', [before, S.players[0].field[0].coinAdd && S.players[0].field[0].coinAdd.hp], [0, -1]); }
+  }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

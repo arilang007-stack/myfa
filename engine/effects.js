@@ -63,6 +63,7 @@ export function supported(row, t = null) {
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
   if (trigger === 'passive' && target === 'self' && /^(modify_stats|modify_coin)$/.test(op)) { const sm = cond.replace(/\s+/g, '').match(/^(?:상태=)?(.+?)(?:상태)?$/); if (sm && STATUS[sm[1]]) return true; }
   if (trigger === 'passive' && t === 'U' && !row[8]) return auraSupported(row);   // 유닛의 필드 오라(3-5)
+  if (trigger === 'passive' && t === 'I' && op === 'modify_coin' && target === 'equipped_unit' && !row[8] && ITEM_COIN.test(row[4])) return auraSupported(row);   // 3-24: 아이템이 장착 유닛의 코인 개수를 바꿈(귀혼부)
   const ability = trigger === 'activated' && /[SH]/.test(flags);   // 섀도우·히어로 능력 행(3-6): 사용자가 쓸 때 실행
   if (t === 'U' && trigger === 'on_equip' && op === 'equip_rule' && value === '소울 비용 면제' && FREE_EQ.test(cond.replace(/\s+/g, ''))) return true;   // 3-17: game.js itemCost가 처리
   if (t === 'U' && trigger === 'on_equip' && GROWTH.has(row[6])) return true;   // 3-17: 성장 유닛 카드에 다시 적힌 장착 아이템 효과 = 아이템 카드가 처리
@@ -428,6 +429,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (value === '(아군 필드 빈공간 수 절반(내림)만큼)') f = c => Math.floor(c.S.players[c.me.owner].field.filter(x => !x).length / 2);   // 3-24: 루요(발동 순간 아군 필드의 빈 칸 수 ÷ 2 내림)
     else return 'value';
     return { phase: 'pre', run: c => { c.fx.reduce += f(c); } };
+  }
+  if (op === 'transform_card' && target === 'next_enemy_field_unit' && trigger === 'on_kill' && (m = value.match(/^to=([^=;,·()]+)$/))) {   // 3-24: 사케크리에(처치시 다음 적 유닛을 다른 유닛으로 교체, 원본 카드 기준 능력치·상태 새로)
+    const to = cardArg('card=' + m[1].trim(), 'U'); if (!to) return 'value';
+    return { phase: 'post', run: (c, u, H) => { H.transform(u, to); } };
   }
   if (op === 'swap_stats') return /^(AP↔HP|AP와 HP 교환|ap<->hp)$/.test(value) ? { phase: 'pre', run: (c, u, H) => {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
@@ -1075,6 +1080,7 @@ function createCard(S, H, owner, target, value, ctx) {
 
 // ======================= 3-5단계: 유닛의 필드 오라 (passive, 필드에 있는 동안) =======================
 // synergy()를 부를 때마다 처음부터 다시 계산(조건·대상이 바뀌면 바로 반영). 능력치 변화만 지원(modify_stats, 더하기).
+const ITEM_COIN = /^((ap|dp|hp)_coin|coin)=[+\-]\d+(;((ap|dp|hp)_coin|coin)=[+\-]\d+)*$/;   // 3-24: 개수만 바꾸는 값(coin_rate는 기존 경로)
 const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
 function auraSupported(row) {
@@ -1094,7 +1100,8 @@ function auras(S, H, all) {
   for (const u of all) u.aura = { mods: [], rate: 0, coin: null };
   for (const u of all) {
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
-    for (const row of S.effects[u.card.id] || []) {
+    const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
+    for (const row of [...(S.effects[u.card.id] || []), ...itemRows]) {
       if (row[0] !== 'passive' || row[8] || auraSupported(row) !== true) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
       const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
@@ -1349,7 +1356,8 @@ function condAtom9(a) {
   if (a === '자신제외동일소속아군핸드·필드유닛') return { f: () => true, tf: (c, u) => u !== c.me && sameKey(c, u, 'aff') };
   if (/^아군필드유닛레벨(이자신레벨이하|≤자신레벨)$/.test(a)) return { f: () => true, tf: (c, u) => u.lv <= c.me.lv };
   // 필드 위치·행동 가능
-  if (/^(다음행동가능유닛\d*|행동가능한적다음유닛존재|적필드다음유닛행동가능|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
+  if (a === '대상은야수가아닌행동가능다음유닛') return { f: c => { const n = nextFoe(c); return !!n && !n.acted && cdOf(c, n).race !== '야수'; }, foe: true };   // 3-24: 사케크리에
+  if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
   if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
   // 상대·자신 수치
   if ((m = a.match(/^상대(유닛)?(의)?공방체합>(\d+)$/))) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > +m[3], foe: true };
@@ -1404,6 +1412,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^아군\+적군필드특수기술보유유닛수$/, c => [...fieldU(c.me), ...fieldU(c.foe)].filter(u => hasSkill(c, u)).length],   // 3-24: 워터스포어
   [/^(아군(필드)?(유닛)?수|아군수)$/, c => fieldU(c.me).length],
   [/^(적(군)?(필드)?(유닛)?수|적군수)$/, c => fieldU(c.foe).length],
   [/^(아군·적군|아군적군|양쪽)?필드빈(공간|칸)수$|^남은빈공간$/, c => empties(c.me) + empties(c.foe)],
@@ -1471,6 +1480,7 @@ function magicValue(op, value) {
   if (op === 'set_stats') { const mc = value.match(/^coin=(.+)$/); if (mc && !/^\d+$/.test(mc[1])) { const f = mexpr(mc[1]); return f && ((c, u) => 'coin=' + Math.max(0, Math.min(5, f(c, u)))); } }   // 3-19: 코인 개수 = 수식
   if (op === 'modify_stats' || op === 'set_stats') {
     if (parseStatValue(value)) return null;
+    { const mw = value.match(/^ap=-\((.+)\);min_ap=0$/); if (mw) { const f = mexpr(mw[1]); return f && ((c, u) => `ap=-${Math.min(Math.max(0, f(c, u)), Math.max(0, c.H.stat(u, 'ap')))}`); } }   // 3-24: 워터스포어(AP는 0 아래로 안 내려감)
     const items = [];
     if (value === 'ap=MIN(현재 AP,현재 HP);hp=MIN(현재 AP,현재 HP)') return (c, u) => { const m = Math.max(0, Math.min(c.H.stat(u, 'ap'), c.H.stat(u, 'hp'))); return `ap=${m};hp=${m}`; };   // 3-23: 슬림밸런스
     { const mg = value.match(/^[^=;]*AP\/HP 증가량=(.+)$/); if (mg) { const f = mexpr(mg[1]); return f && ((c, u) => { const n = Math.max(0, f(c, u)); return `ap=+${n};hp=+${n}`; }); } }   // 3-23: 괴수퇴치("… AP/HP 증가량=식")
@@ -1523,6 +1533,7 @@ function magicSupported(row) {
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && MAGEV.test(value)) return true;   // 3-24: 메이거스비젼
   if (op === 'deal_damage' && target === 'all_enemies' && value === POWNAME) return true;   // 3-24: 파워오브네임
   if (op === 'replace_skill' && target === 'all_enemies' && value === 'skill=일반공격') return dur === 'n_turns:1' ? true : 'duration';   // 3-24: 기억상실
+  if (op === 'set_stats' && target === 'all_enemies' && value === POISON) return parseDuration(dur) ? true : 'duration';   // 3-24: 치명독분사
   if (op === 'deal_damage' && target === 'both_sides' && value === CROSS) return true;   // 3-24: 크로스카운팅
   if (op === 'deal_damage' && target === 'all_enemies' && value === DOOM) return true;   // 3-24: 대환란의징조
   if (op === 'move_card' && target === 'enemy_field_unit_1' && value === 'to=상대방 덱 맨 위') return true;   // 3-23: 리콜
@@ -1568,6 +1579,7 @@ function pooledDamage(S, H, foe, total, order, ctx, eid) {
   }
   return { ok: true, n, killed };
 }
+const POISON = 'ap=1;dp=0;hp=1;count=아군 치명기술 보유 유닛 수;from=적 필드 맨 앞부터';
 const CROSS = 'damage=각 유닛의 AP;type=physical;pairing=같은 자리끼리 서로 동시에;count=min(아군·적군 유닛 수)';
 const DOOM = 'damage=6;order=AP→DP→HP;count=아군 핸드 빈공간 수';
 const GUST = 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로';
@@ -1715,6 +1727,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     const n = me.field.filter(x => !x).length, k = fieldU(foe).slice(0, n).reduce((t, u) => t + c.S.cards[u.card.id].n.replace(/\s+/g, '').length, 0);
     return pooledDamage(S, H, foe, k, 'DP→HP', ctx, row[6]);
   }
+  if (op === 'set_stats' && target === 'all_enemies' && value === POISON) {   // 3-24 치명독분사(원문 "아군 치명기술 보유 유닛 수만큼의 적군은 =1/0/=1", Claude 판단): 적 필드 앞에서부터 그 수만큼의 유닛 능력치를 AP 1·DP 0·HP 1로(1턴). 치명기술 = 기술 이름에 '치명'이 들어간 것
+    const k = fieldU(me).filter(u => /치명/.test((u.gsk && u.gsk.name) || cdOf(c, u).sk || '')).length, T = fieldU(foe).slice(0, k);
+    for (const u of T) apply(S, H, u, 'set_stats', 'ap=1;dp=0;hp=1', row[5], { ...ctx, eid0: row[6] });
+    return { ok: true, n: T.length, killed: 0 };
+  }
   if (op === 'deal_damage' && target === 'both_sides' && value === CROSS) {   // 3-24 크로스카운팅(원문 "아군,적군 유닛 같은 수만큼 각각 AP로 각각 물리 데미지", Claude 판단): 필드 유닛 앞에서부터 같은 순번끼리 짝, 짝 수 = 적은 쪽 유닛 수, AP는 발동 순간 값으로 정해 서로 동시에 물리 피해(DP가 막음)
     const A = fieldU(me), B = fieldU(foe), n = Math.min(A.length, B.length), ap = [...A.slice(0, n), ...B.slice(0, n)].map(u => Math.max(0, H.stat(u, 'ap')));
     let killed = 0;
@@ -1821,6 +1838,8 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^특수기술보유유닛전체의수만큼$/, () => F((c, u) => hasSkill(c, u))],   // 3-24: 워터스포어(대상 = 특수기술 보유 유닛, 개수는 값 쪽)
+  [/^AP는0미만으로내려가지않음$/, () => Ck(() => true)],
   [/^아군필드(\S+?)종족유닛(\d+)개이상$/, m => Ck(c => fieldU(c.me).filter(u => inGroup(cdOf(c, u), m[1], '종족')).length >= +m[2])],   // 3-24: 정령의춤
   [/^아군백필드생성유소울(\d+)종류이상$/, m => Ck(c => { const k = new Set(); for (const L of c.me.back) { const pa = ((c.S.cards[L.id] || {}).prod || {}).a || {}; for (const a in pa) if (pa[a] > 0) k.add(a); } return k.size >= +m[1]; })],   // 3-24: 그린루나(백필드 지형이 만드는 유소울의 속성 종류 수)
   [/^적군덱수>아군덱수$/, () => Ck(c => c.foe.deck.length > c.me.deck.length)],   // 3-24: 호크맨의지원
