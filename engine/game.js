@@ -356,7 +356,7 @@ function defFront(S, D) {
 function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
-  runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, mslot: m.slot });
+  runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),

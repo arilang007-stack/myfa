@@ -1794,4 +1794,24 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.phase='atk';S.attacker=1;act(S,{t:'ready'});act(S,{t:'ready'});
   eq('영역 이동: 파괴 후 같은 이름의 오래된 객체를 덱 위로',got,[true,false,true,true]);
 }
+// 3-35: 영역 이동의 발동 원본 구분과 규칙 캐시 수명 점검.
+{
+  const S=setup(),P=S.players[0];
+  const row=['activated','아군 핸드 빈 공간; 최대 3장; 마법 카드','ally_discard_pile','move_card','to=ally_hand;count=min(3,핸드 빈 공간 수);order=소각장 아래부터','instant','IDENTITY',''];
+  S.effects={A2:[row]};initCards(T,S.effects);
+  put(S,0,'A2',0);const source=P.field[0].card,old=card('A2'),later=card('A3');P.grave=[old];
+  act(S,{t:'ready'});let got;
+  const push=S.log.push.bind(S.log);S.log.push=(...es)=>{
+    if(es.some(e=>e.e==='magic'&&e.id==='A2'))P.grave.push(later);
+    if(es.some(e=>e.e==='effect'&&e.eff==='IDENTITY'))got=[handCards(P).includes(old),handCards(P).includes(later),handCards(P).includes(source),P.grave.includes(source)];
+    return push(...es);
+  };
+  act(S,{t:'ready'});
+  eq('영역 이동: 발동 원본 위치가 바뀌어도 원본만 제외',got,[true,true,false,true]);
+  const named=['on_destroy','아군 소각장에 땅 존재','ally_discard_pile','move_card','card=땅;to=덱 맨 위','instant','CACHE',''];
+  const fx={K:[named]};
+  initCards(T,fx);eq('규칙 캐시: 이름 존재',supported(named,'U')===true,true);
+  initCards({...T,L:{...T.L,n:'다른 땅'}},fx);eq('규칙 캐시: 목록 변경 후 이전 해석 재사용 금지',supported(named,'U')===true,false);
+  initCards(T,fx);eq('규칙 캐시: 목록 복귀 후 재해석',supported(named,'U')===true,true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

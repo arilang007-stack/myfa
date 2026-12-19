@@ -488,7 +488,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   return 'operation';
 }
 
-const ruleCache = new WeakMap();
+let ruleCache = new WeakMap();
 // 전투 기술 행 해석 (결과는 행마다 한 번만 만듦)
 export function combatRule(row) {
   if (ruleCache.has(row)) return ruleCache.get(row);
@@ -704,6 +704,7 @@ export function initCards(cards, effects = null) {
   GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
   condCache.clear();
+  ruleCache = new WeakMap(); // 컴파일된 규칙은 현재 카드 목록에 의존한다.
 }
 // 조건에 적힌 종족·소속·이름이 카드 DB에 있는지 (없으면 그 조각은 모르는 것으로)
 const known = (w, kind) => !GROUPS ? true : kind === '종족' ? GROUPS.race.has(w) : kind === '소속' ? GROUPS.aff.has(ALIAS[w] || w)
@@ -879,7 +880,7 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, src: ctx.src, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
@@ -1786,7 +1787,7 @@ function zoneTransfer(row) {
 }
 function runZoneTransfer(S,H,c,row) {
   const p=zoneTransfer(row);if(!p)return null;let n=0;
-  const P=c.me,current=P.grave.at(-1),excluded=current&&current.id===c.src&&S.cards[current.id]?.t==='M'?current:null;
+  const P=c.me,excluded=c.sourceCard;
   for(let i=0;i<P.grave.length&&n<p.count&&!handFull(P);){
     const x=P.grave[i],d=S.cards[x.id];if(x===excluded||d?.t!==p.type||p.at&&d.at!==p.at){i++;continue;}
     P.grave.splice(i,1);handAdd(P,x);H.ev({e:'toHand',p:P.i,id:x.id});n++;
@@ -1830,8 +1831,8 @@ function runBoardAction(S, H, owner, row, c) {
   } else if (action === 'zoneSwap') {
     for (const P of [me, foe]) {
       // 소각장 순서와 핸드 슬롯을 보존하며 기존 카드 객체끼리만 교환한다.
-      const g = P.grave.map((x, i) => ({ x, i })).filter(({ x, i }) => S.cards[x.id]?.t === 'M'
-        && !(P === me && i === P.grave.length - 1 && x.id === c.src));
+      const g = P.grave.map((x, i) => ({ x, i })).filter(({ x }) => S.cards[x.id]?.t === 'M'
+        && !(P === me && x === c.sourceCard));
       let k = 0;
       for (let i = 0; i < P.hand.length && k < g.length; i++) {
         const h = P.hand[i]; if (!h || S.cards[h.id]?.t !== 'L') continue;
