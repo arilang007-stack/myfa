@@ -1482,5 +1482,37 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       const c = (ids) => ({ S, me: { back: ids.map(id => ({ id })) } });
       eq('그린루나 조건: 속성 2종류 이상', [K.checks.every(f => f(c(['G1', 'G2']))), K.checks.every(f => f(c(['G1', 'G1']))), K.checks.every(f => f(c([])))], [true, false, false]); }
   }
+
+  { // 3-24: 묶음 11 = 동귀비(DP 무시)·루요(빈칸 절반 피해 감소)·불씨의정령(DP에 막히면 무효)·포가튼(같은 종족 오라)·정령의춤
+    const mk = (n, race, ap, dp, hp) => ({ n, t: 'U', lv: 1, at: '불', race, aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B11 = { ...T, DG: mk('동귀비', '휴먼', 3, 0, 9), LY: mk('루요', '비스트', 0, 0, 9), BS: mk('불씨의정령', '엘레멘탈', 1, 0, 9), FG: mk('포가튼', '크리처', 2, 0, 9), C1: mk('같은종족', '크리처', 1, 0, 9), H1: mk('다른종족', '휴먼', 1, 0, 9),
+      WALL: mk('방벽', '휴먼', 0, 5, 9), HIT: mk('때림', '휴먼', 4, 0, 9), P1: mk('요정1', '페어리', 1, 0, 9), P2: mk('요정2', '페어리', 1, 0, 9), E1: mk('적1', '휴먼', 1, 3, 9), E2: mk('적2', '휴먼', 1, 3, 9),
+      JD: { n: '정령의춤', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = {
+      DG: [['on_attack', 'AP 1 이상', 'opponent', 'ignore_dp', 'dp=무시', 'this_attack', 'D1', '']],
+      LY: [['on_defend', '방어시', 'self', 'reduce_damage_taken', '(아군 필드 빈공간 수 절반(내림)만큼)', 'this_attack', 'D2', '']],
+      BS: [['on_attack', 'AP 1 이상; DP에 막히면 무효', 'opponent', 'modify_stats', 'dp=-1;hp=-1', 'n_turns:1', 'D3', 'P']],
+      FG: [['passive', '자신 제외', 'all_allies', 'modify_stats', 'ap=+1;hp=+1;condition=같은 종족;exclude=self', 'while_on_field', 'D4', '']],
+      JD: [['activated', '아군 필드 페어리 종족 유닛 1개 이상', 'all_enemies', 'modify_stats', 'dp=-(아군 페어리 유닛 수+각 대상 상태 수);hp=-(아군 페어리 유닛 수+각 대상 상태 수)', 'n_turns:1', 'D5', '']] };
+    initCards(B11, FX);
+    eq('묶음 11 지원', [FX.DG[0], FX.LY[0], FX.BS[0], FX.FG[0]].map(r => supported(r, 'U')).concat(supported(FX.JD[0], 'M')), [true, true, true, true, true]);
+    const fight = (atk, def) => { const S = setup(); S.cards = B11; S.effects = FX; initCards(B11, FX); put(S, 0, atk, 0); act(S, { t: 'ready' }); put(S, 1, def, 0); S.players.forEach(Q => { Q.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'phase' && e.phase === 'battleEnd' && r == null) { const d = S.players[1].field[0]; r = { d: d && stat(d, 'hp') }; } return pu(...x); };
+      act(S, { t: 'ready' }); return r; };   // HP 피해는 소울코스트 때 회복하므로 배틀이 끝난 순간에 잼
+    eq('동귀비: DP 무시 → 방벽(DP 5) 뒤 HP 9-3', fight('DG', 'WALL').d, 6);
+    eq('일반 공격은 DP 5가 막음(대조)', fight('HIT', 'WALL').d, 9);
+    eq('루요 방어: 빈칸 4 → 4 피해 중 2 감소 → HP 9-2', fight('HIT', 'LY').d, 7);
+    { const S = setup(); S.cards = B11; S.effects = FX; initCards(B11, FX); put(S, 0, 'BS', 0); act(S, { t: 'ready' }); put(S, 1, 'E1', 0); S.players.forEach(Q => { Q.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'skill' && e.eff === 'D3' && r == null) r = 1; return pu(...x); }; act(S, { t: 'ready' });
+      eq('불씨의정령: DP 3에 막혀 HP 피해가 없으면 효과 없음', r, null); }
+    { const S = setup(); S.cards = B11; S.effects = FX; initCards(B11, FX); put(S, 0, 'BS', 0); act(S, { t: 'ready' }); put(S, 1, 'H1', 0); S.players.forEach(Q => { Q.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'skill' && e.eff === 'D3' && r == null) { const d = S.players[1].field[0]; r = [stat(d, 'dp'), stat(d, 'hp')]; } return pu(...x); }; act(S, { t: 'ready' });
+      eq('불씨의정령: HP 피해가 들어가면 상대 DP-1·HP-1(HP 9-1-1)', r, [-1, 7]); }
+    { const S = setup(); S.cards = B11; S.effects = FX; initCards(B11, FX); put(S, 0, 'FG', 0); put(S, 0, 'C1', 1); put(S, 0, 'H1', 2); synergy(S, null);
+      eq('포가튼: 같은 종족 아군만 AP·HP +1(자신 제외)', S.players[0].field.slice(0, 3).map(u => [stat(u, 'ap'), stat(u, 'hp')]), [[2, 9], [2, 10], [1, 9]]); }
+    { const S = setup(); S.cards = B11; S.effects = FX; initCards(B11, FX); put(S, 0, 'JD', 0); put(S, 0, 'P1', 1); put(S, 0, 'P2', 2); act(S, { t: 'ready' }); put(S, 1, 'E1', 0); put(S, 1, 'E2', 1); S.players[1].field[1].st = [{ name: '시험상태', turns: 1 }];
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'D5' && r == null) r = S.players[1].field.slice(0, 2).map(u => [stat(u, 'dp'), stat(u, 'hp')]); return pu(...x); }; act(S, { t: 'ready' });
+      eq('정령의춤: 요정 2 + 각 대상 상태 수(0, 1) → DP·HP 각 -2, -3', r, [[1, 7], [0, 6]]); }
+  }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

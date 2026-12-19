@@ -321,6 +321,7 @@ function condAtom(a) {
   if (/^적유닛HP>자신AP$/.test(a)) return { f: c => c.stat(c.foe, 'hp') > c.stat(c.me, 'ap'), foe: true };
   if (/^자신(의)?AP가상대AP보다낮음$/.test(a)) return { f: c => c.stat(c.me, 'ap') < c.stat(c.foe, 'ap'), foe: true };
   if (/^자신의AP가상대DP보다높음$/.test(a)) return { f: c => c.stat(c.me, 'ap') > c.stat(c.foe, 'dp'), foe: true };
+  if (a === 'DP에막히면무효') return { f: c => c.fx.hpDmg > 0, post: true };   // 3-24: 불씨의정령(DP에 막혀 HP 피해가 없으면 효과 없음)
   if (/^AP1이상공격하여상대에게데미지를줌$/.test(a)) return { f: c => c.ap0(c.me) >= 1 && c.fx.hpDmg > 0, post: true };
   if ((m = a.match(/^KILL(≥|>=)(\d+)$/))) return { f: c => (c.me.kills || 0) >= +m[2] };
   if (/^(상대가|적유닛이|적군이|대상)?(상태보유(유닛)?|보유상태있음)$/.test(a) || /^상대보유상태있음$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
@@ -393,7 +394,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += f(c, H); } };
   }
-  if (/^(|HP 직접 공격|DP 무시 후 HP 직접 ?공격)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
+  if (/^(|HP 직접 공격|DP 무시 후 HP 직접 ?공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
     let f; value = value.replace(/^attack_power=/, '');
@@ -424,6 +425,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/동일 소속 아군 필드 유닛 수\(자신 제외\)|자신 제외 동일 소속 필드 유닛 수/.test(value)) f = c => same(c.S, c.me, 'aff');
     else if (value === '(동일 소속 아군 유닛 수만큼)') f = c => same(c.S, c.me, 'aff');       // 3-9: 카드 글 "자신을 제외한 … 필드 유닛 수"
     else if (value === '(동일 종족 아군 유닛 수만큼)') f = c => same(c.S, c.me, 'race');
+    else if (value === '(아군 필드 빈공간 수 절반(내림)만큼)') f = c => Math.floor(c.S.players[c.me.owner].field.filter(x => !x).length / 2);   // 3-24: 루요(발동 순간 아군 필드의 빈 칸 수 ÷ 2 내림)
     else return 'value';
     return { phase: 'pre', run: c => { c.fx.reduce += f(c); } };
   }
@@ -661,6 +663,10 @@ const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비�
 let GROWTH = new Set();                                          // 3-17: 성장 유닛 효과 ID(equip_rule item=…)
 export function initCards(cards, effects = null) {
   if (GROUPS && GROUPS.src === cards && (!effects || GROUPS.fx === effects)) return;
+  if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: 오라 값 끝의 "condition=같은 종족;exclude=self" → 조건 열로(포가튼)
+    const m = r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_stats' && r[4].match(/^(.*?);condition=(같은|자신과 같은) (종족|소속);exclude=self$/);
+    if (m) { r[4] = m[1]; r[1] = '자신 제외, 동일 ' + m[3]; }
+  }
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
     let m;
     if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }
@@ -1427,6 +1433,8 @@ const MQ = [
 MQ.push(
   [/^적(군)?유닛수$/, c => fieldU(c.foe).length], [/^아군유닛수$/, c => fieldU(c.me).length],   // 3-24: 오아시스발견 계열
   [/^적군덱수$/, c => c.foe.deck.length], [/^아군덱수$/, c => c.me.deck.length],
+  [/^아군(?!필드|핸드)(\S+?)유닛수$/, (c, u, m) => fieldU(c.me).filter(x => inGroup(cdOf(c, x), m[1], '종족')).length],   // 3-24: 정령의춤(아군 페어리 유닛 수)
+  [/^각대상(유닛)?상태수$/, (c, u) => (u && u.st ? u.st.length : 0)],
   [/^소각장유닛수$/, c => c.me.grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'U').length],
 );
 // 3-24 마법의 "다음 턴 소울 생성"(지친그림자·오아시스발견·농지개척·아발론의섬광·시체소각·희망의소식·버려진아이·혼령부활 1행): DB는 turn_start 시점이지만 값이 when=next_turn이라
@@ -1813,6 +1821,7 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^아군필드(\S+?)종족유닛(\d+)개이상$/, m => Ck(c => fieldU(c.me).filter(u => inGroup(cdOf(c, u), m[1], '종족')).length >= +m[2])],   // 3-24: 정령의춤
   [/^아군백필드생성유소울(\d+)종류이상$/, m => Ck(c => { const k = new Set(); for (const L of c.me.back) { const pa = ((c.S.cards[L.id] || {}).prod || {}).a || {}; for (const a in pa) if (pa[a] > 0) k.add(a); } return k.size >= +m[1]; })],   // 3-24: 그린루나(백필드 지형이 만드는 유소울의 속성 종류 수)
   [/^적군덱수>아군덱수$/, () => Ck(c => c.foe.deck.length > c.me.deck.length)],   // 3-24: 호크맨의지원
   [/^아군필드(\S+)소속유닛존재$/, m => Ck(c => fieldU(c.me).some(u => inGroup(cdOf(c, u), m[1], '소속')))],   // 3-24: 메이거스비젼
