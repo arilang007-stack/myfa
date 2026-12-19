@@ -1120,5 +1120,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('블리자드스톰: 뒤 유닛은 밀려나고(칸 1~4에 유닛+눈보라 3장), 발동 4번', run(['BS', 'V', null, null]).length, 4);
     eq('블리자드스톰: 뒤가 꽉 차면 생성 없음', run(['BS', 'V', 'V', 'V', 'V']), ['블리자드']);
     eq('블리자드스톰 지원', supported(FX.BS[0], 'M'), true); }
+
+  { // 3-23: 펭귄체인지 = 적 필드 첫 유닛이 아군 필드 첫 펭귄 유닛보다 레벨이 높으면 그 유닛을 펭귄매지션으로 교체하고 자폭공격 기술을 영구 부여
+    const mk = (n, lv, race, sk) => ({ n, t: 'U', lv, at: '물', race, aff: '없음', sk: sk || '일반공격', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const PC = { ...T, PC: { n: '펭귄체인지', t: 'M', lv: 2, tm: '공방', cost: { a: {}, t: 1 } }, PG: mk('펭귄병', 1, '펭귄'), E1: mk('낮은적', 1, '휴먼'), E3: mk('높은적', 3, '휴먼'), PM: mk('펭귄매지션', 5, '펭귄'), ZB: mk('폭탄병', 1, '휴먼', '자폭공격') };
+    const FX = { PC: [['activated', '적 대상 레벨>아군 필드 펭귄 유닛1 레벨', 'enemy_field_unit_1', 'transform_card', '펭귄매지션;자폭공격기술', 'instant', 'PC1', '']],
+                 ZB: [['on_attack', 'AP ≥ 1', 'opponent', 'modify_stats', 'dp=-9', 'n_turns:1', 'ZB1', '']] };
+    const run = (mine, foe) => { const S = setup(); S.cards = PC; S.effects = FX; initCards(PC, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); act(S, { t: 'ready' }); foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'PC1' && r == null) { const u = S.players[1].field[0]; r = [PC[u.card.id].n, u.gsk ? u.gsk.name : null]; } return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('펭귄체인지: 높은 레벨 적 → 펭귄매지션 + 자폭공격', run(['PG', 'PC'], ['E3']), ['펭귄매지션', '자폭공격']);
+    eq('펭귄체인지: 레벨이 낮거나 같은 적은 그대로(1 vs 1)', run(['PG', 'PC'], ['E1']), ['낮은적', null]);
+    eq('펭귄체인지: 아군에 펭귄이 없으면 불발', run(['E1', 'PC'], ['E3']), ['높은적', null]);
+    eq('펭귄체인지 지원', supported(FX.PC[0], 'M'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

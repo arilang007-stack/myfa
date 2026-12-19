@@ -95,7 +95,7 @@ export function supported(row, t = null) {
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
   if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') || poolIds(value) ? true : 'value') : 'target';
-  if (op === 'transform_card') return cardArg(value, 'U') ? true : 'value';
+  if (op === 'transform_card') { const tg = value.match(XFORM_SK); if (tg) return cardArg(tg[1], 'U') && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[tg[2].replace(/기술$/, '')]) ? true : 'value'; return cardArg(value, 'U') ? true : 'value'; }   // 3-23: "카드;기술" = 교체 + 그 기술 부여(펭귄체인지)
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
   if (op === 'equip_rule') return target === 'self' && /^item=/.test(value) && cardArg(value, 'I') ? true : 'value';   // 3-17: 성장 유닛(3턴째 정해진 아이템 장착)
   return 'operation';
@@ -194,7 +194,11 @@ function apply(S, H, u, op, value, dur, ctx) {
     const a = upkeepArg(value), cur = upkeepOf(S, u), nv = Math.max(a.min, cur + a.d);
     u.upd = (u.upd || 0) + (nv - cur); H.ev({ e: 'upkeepChange', p: u.owner, slot: u.slot, up: nv }); return;
   }
-  if (op === 'transform_card') { H.transform(u, cardArg(value, 'U')); return; }
+  if (op === 'transform_card') {
+    const tg = value.match(XFORM_SK);
+    if (tg) { H.transform(u, cardArg(tg[1], 'U')); const nu = S.players[u.owner].field[u.slot]; if (nu && nu !== u) grantSkill(S, H, nu, tg[2].replace(/기술$/, ''), 'permanent', null); return; }   // 3-23: 새 유닛에게 기술 영구 부여
+    H.transform(u, cardArg(value, 'U')); return;
+  }
   if (op === 'equip_card') { if (/scope=양 진영 장비 유닛/.test(value) && u.item) return; H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'change_race') { u.raceOv = value.trim(); H.ev({ e: 'race', p: u.owner, slot: u.slot, race: u.raceOv }); return; }   // 3-19: 영구 종족 변경
@@ -925,6 +929,7 @@ export const stunned = u => (u.st || []).some(x => STATUS[x.name] && STATUS[x.na
 
 // ======================= 3-4단계 2차: 기술 부여·카드 생성·교체·장착 =======================
 // 기술 부여: 값 "skill=이름". 그 기술만 가진 유닛 카드의 전투 행을 기술 표로 씀(가장 행이 적은 카드). 일반공격 = 행 없음.
+const XFORM_SK = /^([^;=]+);([^;=]+기술)$/;   // 3-23 펭귄체인지: "펭귄매지션;자폭공격기술"
 const GRANT_DUR = /^(n_turns:\d+|permanent|persistent|this_attack|this_turn|instant|while_equipped)$/;
 let SKLIB = null;
 function skillLib(S) {
@@ -1588,6 +1593,8 @@ function magicRun(S, H, owner, row, c, ctx) {
 COND_RULES.unshift(
   // 3-23 매직인플렉션: 양 진영 필드 마법 수 ≥ 양 진영 필드 유닛 수. 사용자 확정 12-19: 지금 발동하는 자기 자신도 마법 1장으로 센다(발동 때는 이미 필드에서 소각장으로 가 있어서 +1)
   [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) + (c.S.cards[c.src] && c.S.cards[c.src].t === 'M' ? 1 : 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
+  // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)
+  [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],
