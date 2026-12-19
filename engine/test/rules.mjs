@@ -1060,5 +1060,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     let hp = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'PM1' && hp == null) hp = S.players[1].field.slice(0, 2).map(u => stat(u, 'hp')); return pu(...x); };
     act(S, { t: 'ready' });
     eq('폴리모프: 핸드 첫 비만능=장비 → 장비 유닛은 그대로(HP9), 마법 유닛은 HP2', hp, [9, 2]); }
+
+  { // 3-22: 도깨비씨름(레벨 4 이상 적만 행동불능) + 숫자·기호 섞인 값(카룸무의외투)
+    const mk = (n, lv) => ({ n, t: 'U', lv, st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const DC = { ...T, DG: { n: '도깨비씨름', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, L3: mk('삼렙', 3), L4: mk('사렙', 4) };
+    const FX = { DG: [['activated', '레벨 ≥4', 'all_enemies', 'apply_status', 'status=행동불능;condition=level>=4', 'instant', 'DG1', '']] };
+    const S = setup(); S.cards = DC; S.effects = FX; initCards(DC, FX);
+    put(S, 0, 'DG', 4); act(S, { t: 'ready' }); put(S, 1, 'L3', 0); put(S, 1, 'L4', 1);
+    let st = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'DG1' && st == null) st = S.players[1].field.slice(0, 2).map(u => !!(u.st && u.st.some(x => x.name === '행동불능'))); return pu(...x); };
+    act(S, { t: 'ready' });
+    eq('도깨비씨름: 레벨3 유닛은 그대로, 레벨4 유닛만 상태', st, [false, true]);
+    eq('값 섞임: ap=+1;dp=★1;hp=+3 지원', supported(['passive', '', 'equipped_unit', 'modify_stats', 'ap=+1;dp=★1;hp=+3', 'while_equipped', 'X', ''], 'I'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

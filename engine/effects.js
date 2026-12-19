@@ -81,6 +81,7 @@ export function supported(row, t = null) {
   if (op === 'modify_upkeep') return target === 'self' ? (upkeepArg(value) ? true : 'value') : 'target';
   if (op !== 'create_card' && !TARGETS.has(target)) return 'target';
   if (op === 'change_race') return /^(permanent|persistent)$/.test(dur) && known(value.trim(), '종족') ? true : 'value';   // 3-19
+  if (op === 'modify_stats' && mixSym(value)) return parseDuration(dur) ? true : 'duration';   // 3-22: 숫자와 기호가 섞인 값("ap=+1;dp=★1;hp=+3")
   if (op === 'modify_stats' || op === 'set_stats') {
     if (TICK.includes(trigger) && /^(while_on_field|while_equipped|persistent)$/.test(dur) && parseStatValue(value)) return true;   // 매 턴 다시 거는 효과 = 그 턴만
     if (!parseStatValue(value) && !(op === 'modify_stats' && target === 'self' && sameExpr(value))) return 'value';
@@ -205,6 +206,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(P, u, 'effect');
     return;
   }
+  if (op === 'modify_stats' && mixSym(value)) { const mx = mixSym(value); apply(S, H, u, op, mx.num, dur, ctx); symDo(H, u, 'set_symbol', mx.sym, dur, ctx.src); return; }   // 3-22
   if (op === 'modify_stats' || op === 'set_stats') {
     const b0 = { ap: H.stat(u, 'ap'), dp: H.stat(u, 'dp') };
     const v = parseStatValue(value) || sameExpr(value, S, u), d = (ctx.stateApp && /^n_turns:/.test(dur)) || (ctx.tick && /^(while_on_field|while_equipped|persistent)$/.test(dur)) ? { until: 'turn' } : parseDuration(dur);  // 상태 효과는 한 번 발동 = 그 턴
@@ -237,6 +239,11 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (d && d.until !== 'perm' && d.until !== 'equip') { u.mods.push({ s: 'rate', d: pct / 100, until: d.until, turns: d.turns, src: ctx.src }); return; }   // n턴 = 그 턴(들)만(3-10)
     u.rate = (u.rate || 0) + pct / 100;                     // 3-1: 지속은 유닛이 필드에 있는 동안
   }
+}
+function mixSym(value) {   // "ap=+1;dp=★1;hp=+3" → {num:'ap=+1;hp=+3', sym:'dp=★1'}
+  const num = [], sym = [];
+  for (const p of value.split(';')) { if (/^(ap|dp|hp)=[★▲▼]\d*$/.test(p.trim())) sym.push(p.trim()); else if (/^(ap|dp|hp)=[+\-]\d+$/.test(p.trim())) num.push(p.trim()); else return null; }
+  return num.length && sym.length ? { num: num.join(';'), sym: sym.join(';') } : null;
 }
 const hpProtected = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 function damageHp(u, n) { if (n > 0 && !hpProtected(u)) u.dmg += n; }
@@ -725,6 +732,7 @@ const COND_RULES = [
     const mine = h.eq.filter(f => f !== '만능'), ue = cdOf(c, u).eq || [];
     return !mine.some(f => ue.includes(f));
   })],
+  [/^레벨(≥|>=)(\d+)$/, m => F((c, u) => u.lv >= +m[2])],   // 3-22: 도깨비씨름(대상 레벨 필터)
   [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
@@ -840,6 +848,7 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
+  value = value.replace(/;condition=level>=\d+$/, '');   // 3-22: 조건 열이 대상 고르기를 이미 함(도깨비씨름)
   let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
   if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
   if (!m) return null;
