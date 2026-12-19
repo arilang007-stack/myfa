@@ -699,6 +699,19 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='ally_field_unit_1'&&op==='modify_stats'){
+    const m=cond.replace(/\s+/g,'').match(/^AP또는HP가(\d+)이하인수치가있는아군필드유닛$/),v=value.match(/^ap=×([1-9]\d*);hp=×([1-9]\d*)$/),dur=combatDur(d);
+    if(m&&v&&dur&&[+m[1],+v[1],+v[2]].every(Number.isSafeInteger)){
+      const make=(c,me,H)=>{
+        const u=fieldU(c.S.players[me.owner]).find(x=>H.stat(x,'ap')<=+m[1]||H.stat(x,'hp')<=+m[1]);
+        if(!u)return 0;
+        const a=H.stat(u,'ap'),h=H.stat(u,'hp'),av=a*(+v[1]-1),hv=h*(+v[2]-1);
+        if(!Number.isSafeInteger(av)||!Number.isSafeInteger(hv))return 0;
+        mod(H,u,'ap',av,false,dur);mod(H,u,'hp',hv,false,dur);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='equip_card'&&d==='instant'&&cond.replace(/\s+/g,'')==='아군필드다음유닛이아이템미장착'){
     const m=value.match(/^([^();]+?)\s+\(AP[+\-]?\d+\/DP[+\-]?\d+\/HP[+\-]?\d+\)$/),id=m&&cardArg('item='+m[1].trim(),'I');
     if(id){

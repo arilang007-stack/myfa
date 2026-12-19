@@ -2715,4 +2715,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('49 원본 객체 소각장 이동',P.grave.slice(-2),[first,second]);
   eq('49 지원 판정',supported(r,'U'),true);
 }
+// 묶음 50: 조건 충족 유닛의 현재 수치에 배수 적용
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','AP 또는 HP가 5 이하인 수치가 있는 아군 필드 유닛','ally_field_unit_1','modify_stats','ap=×2;hp=×2','n_turns:1','TEST50',''];
+  const S=setup();S.cards={...T,V:{...T.V,st:'6 / 0 / 9'},K:{...T.K,st:'4 / 0 / 8'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);put(S,0,'K',3);
+  const P=S.players[0],u=P.field[0],v=P.field[1],k=P.field[2],w=P.field[3],H={stat,ev:e=>S.log.push(e)};
+  P.field[0]=null;k.dmg=2;
+  runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('50 첫 일치 대상의 현재 AP·HP 두 배',[stat(v,'ap'),stat(k,'ap'),stat(k,'hp'),stat(w,'ap')],[6,8,12,4]);
+  eq('50 피해와 기간 보존',[k.dmg,k.mods.every(m=>m.until==='turn')],[2,true]);eq('50 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
