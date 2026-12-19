@@ -60,10 +60,16 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 export function supported(row, t = null) {
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
+  // 명시적 대상 선택은 단순한 활성화 유닛 효과에서만 허용한다.
+  if(/(?:^|;)\s*select\(/.test(cond)){
+    const normal= (op==='modify_stats'||op==='set_stats')?parseStatValue(value)||snapshotPlan(row):
+      op==='deal_damage'?parseDamage(value)||snapshotPlan(row):op==='apply_status'?STATUS[statusArg(value,dur)?.name]:op==='destroy'&&value==='';
+    if(trigger!=='activated'||!['all_allies','all_enemies','both_sides'].includes(target)||!normal||!parseCond(cond)?.selection||(op==='deal_damage'||op==='destroy'?dur!=='instant':!parseDuration(dur)))return 'condition';
+  }
   // 구조화된 대상 조건은 일반 대상 선택 경로에만 허용한다.
   if(/(?:^|;)\s*target_if\(/.test(cond)){
-    const normal= (op==='modify_stats'||op==='set_stats')?parseStatValue(value):
-      op==='deal_damage'?parseDamage(value):op==='apply_status'?statusArg(value,dur):null;
+    const normal= (op==='modify_stats'||op==='set_stats')?parseStatValue(value)||snapshotPlan(row):
+      op==='deal_damage'?parseDamage(value)||snapshotPlan(row):op==='apply_status'?statusArg(value,dur):null;
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
@@ -168,7 +174,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     if (op === 'add_bonus_damage' && row[0] === 'activated' && S.cards[cardId].t === 'M') { step[eid] = prev || { ok: true, n: 0, killed: 0 }; continue; }   // 위에서 미리 더함
-    { const r = snapshotPlan(row)?null:magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
+    { const r = snapshotPlan(row)||K?.selection?null:magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
       const P = S.players[owner];
       if (op === 'modify_hero_point') heroPoint(S, H, owner, value, cardId, cond);
@@ -768,6 +774,25 @@ const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
 const hasSkill = (c, u) => !u.sealed && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
+function selectionCondition(text){
+  if(!text||text.length>128||!balanced(text))return null;
+  const args=expressionArgs(text);
+  if(args.length!==2||!/^(first|last|(?:highest|lowest)\.(?:ap|dp|hp|level))$/.test(args[0]))return null;
+  const m=args[1].match(/^(ally|enemy)\.(hand|field|deck|grave)$/);
+  const limit=/^\d+$/.test(args[1])&&Number.isSafeInteger(+args[1])?()=>+args[1]:
+    m?c=>{const p=m[1]==='ally'?c.me:c.foe;return m[2]==='hand'?handCount(p):m[2]==='field'?fieldU(p).length:p[m[2]].length;}:null;
+  return limit?{order:args[0],limit}:null;
+}
+function selectTargets(T,plan,c){
+  const n=plan.limit(c);if(!Number.isSafeInteger(n)||n<=0)return [];
+  if(plan.order==='first')return T.slice(0,n);
+  if(plan.order==='last')return T.slice().reverse().slice(0,n);
+  const [dir,k]=plan.order.split('.');
+  const values=T.map((u,i)=>({u,i,n:k==='level'?u.lv:c.H.stat(u,k)}));
+  if(values.some(x=>!Number.isFinite(x.n)))return [];
+  values.sort((a,b)=>(dir==='highest'?b.n-a.n:a.n-b.n)||a.i-b.i);
+  return values.slice(0,n).map(x=>x.u);
+}
 function stateCondition(text,withTarget){
   if(!text||text.length>512||!balanced(text))return null;
   const group=text.match(/^(all|any|not)\((.*)\)$/);
@@ -948,7 +973,11 @@ export function parseCond(cond, st = false) {
   for (const raw of cond.split(';')) {
     const a = raw.replace(/\s+/g, '');
     if (!a) continue;
-    if (st && !/^(when|target_if)\(/.test(a) && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
+    if (st && !/^(when|target_if|select)\(/.test(a) && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
+    if(/^select\(/.test(a)){
+      const m=a.match(/^select\((.+)\)$/),sel=m&&selectionCondition(m[1]);
+      if(!sel||K.selection){ok=false;break;}K.selection=sel;continue;
+    }
     let hit = null;
     if(/^(when|target_if)\(/.test(a)){
       const m=a.match(/^(when|target_if)\((.+)\)$/),f=m&&stateCondition(m[2],m[1]==='target_if');
@@ -980,7 +1009,8 @@ function pickTargets(S, owner, target, ctx, K, c) {
   } else if (K.filters.length && (m = target.match(/^last_(enemy|ally)_field_unit$/))) {
     T = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok).slice(-1);
   } else T = resolveTargets(S, owner, target, ctx).filter(ok);
-  return T.filter(u => K.pos.every(f => f(c, u)));
+  T=T.filter(u=>K.pos.every(f=>f(c,u)));
+  return K.selection?selectTargets(T,K.selection,c):T;
 }
 
 // ======================= 3-4단계: 지속 상태 =======================

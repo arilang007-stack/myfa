@@ -1927,4 +1927,28 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('수치 실행: 전투 수식 오류 기록',S.log.some(e=>e.e==='skip'&&e.eff==='COMBAT_NUMERIC'&&e.why==='numeric_runtime'),true);
   }
 }
+// 3-41: 구조화된 공통 대상 선택. 새로운 카드 데이터 없이 시험.
+{
+  const run=(cond,hand=2,target='all_enemies',op='modify_stats',value='hp=-1')=>{
+    const S=setup();S.effects={A2:[['activated',cond,target,op,value,op==='deal_damage'?'instant':'n_turns:1','SELECT','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);put(S,0,'U',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'U',4);
+    const [A,B]=S.players;A.hand=Array.from({length:6},(_,i)=>i<hand?card('L'):null);
+    B.field[0].base.hp=5;B.field[2].base.hp=8;B.field[4].base.hp=8;
+    B.field[0].base.dp=2;B.field[2].base.dp=0;B.field[4].base.dp=1;
+    let got;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{const e=es.find(e=>e.e==='effect'&&e.eff==='SELECT');if(e)got=e.targets||[];return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('대상 선택: 최고 HP 동률은 원래 순서',run('select(highest.hp,2)'),[[1,2],[1,4]]);
+  eq('대상 선택: 최저 DP',run('select(lowest.dp,2)'),[[1,2],[1,4]]);
+  eq('대상 선택: 첫 빈칸 제외',run('select(first,2)'),[[1,0],[1,2]]);
+  eq('대상 선택: 뒤에서부터',run('select(last,2)'),[[1,4],[1,2]]);
+  eq('대상 선택: 동적 한도',run('select(highest.hp,ally.hand)',1),[[1,2]]);
+  eq('대상 선택: 0장 한도',run('select(first,ally.hand)',0),[]);
+  eq('대상 선택: 필터를 먼저 적용',run('target_if(target.dp>=1);select(highest.hp,1)'),[[1,4]]);
+  eq('대상 선택: 양쪽 전체에서 가장 높은 HP',run('select(highest.hp,1)',2,'both_sides'),[[0,1]]);
+  eq('대상 선택: 선택 후 동적 값 스냅샷',run('target_if(target.hp>=5);select(lowest.hp,2)',2,'all_enemies','deal_damage','damage=적군 필드 유닛 수;snapshot=true'),[[1,0],[1,2]]);
+  for(const cond of ['select(highest.unknown,1)','select(first,-1)','select(first,1);select(last,1)','select(first,unknown)'])
+    eq('대상 선택: 알 수 없는 선택 조건 거절 '+cond,supported(['activated',cond,'all_enemies','modify_stats','hp=-1','n_turns:1','INVALID',''],'M')===true,false);
+  eq('대상 선택: 단일 위치 대상에 범위 선택 잘못 사용',supported(['activated','select(first,2)','enemy_field_unit_1','modify_stats','hp=-1','n_turns:1','INVALID',''],'M')===true,false);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
