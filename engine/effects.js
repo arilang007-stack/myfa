@@ -28,7 +28,7 @@ export function parseDamage(value) {
   else if ('physical_damage' in kv && keys.length === 1) { n = kv.physical_damage; kind = 'physical'; }
   else if ('damage' in kv && keys.every(k => ['damage', 'order', 'type'].includes(k))) {
     n = kv.damage; const o = kv.order || kv.type || 'HP';
-    kind = o === 'HP' ? 'hp' : /AP→DP→HP|^공방체/.test(o) ? 'staged3' : /DP→HP|단계별/.test(o) ? 'staged' : o === 'physical' ? 'physical' : null;
+    kind = o === 'HP' ? 'hp' : /AP→DP→HP|^공방체/.test(o) ? 'staged3' : /DP→HP|단계별/.test(o) ? 'staged' : /^(physical|물리)$/.test(o) ? 'physical' : null;
   }
   if (!kind || !/^\d+$/.test(n || '')) return null;
   return { n: +n, kind };
@@ -172,9 +172,13 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     }
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
-    const mv = magicValue(op, value);
+    const limited = limitedDamage(row), actualValue = limited ? limited.damage : value;
+    if (limited) T = T.slice(0, Math.max(0, Math.floor(limited.amount(c, null))));
+    const mv = magicValue(op, actualValue);
+    // 개수 제한 피해는 대상을 먼저 고르고 피해량을 함께 계산한다.
+    const snapshot = limited && mv ? T.map(u => mv(c,u)) : null;
     let killed = 0, klv, kid;
-    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv, id0 = u.card.id; apply(S, H, u, op, mv ? mv(c, u) : (mbonus && op === 'deal_damage' ? value.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : value), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) { klv = lv0; kid = id0; } } }
+    for (const [i,u] of T.entries()) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv, id0 = u.card.id; apply(S, H, u, op, mv ? (snapshot ? snapshot[i] : mv(c,u)) : (mbonus && op === 'deal_damage' ? actualValue.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : actualValue), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) { klv = lv0; kid = id0; } } }
     step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv, kid } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
     H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
@@ -1466,6 +1470,14 @@ const MQ = [
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
 MQ.push(
+  [/^(아군|적군|적)(필드)?(유닛)?([1-9]\d*)(의)?(카드)?이름글자수$/, (c,u,m) => {
+    const x=fieldU(sideOf(c,m[1]))[+m[4]-1]; return x ? Array.from((cdOf(c,x).n||'').replace(/\s+/g,'')).length : 0;
+  }],
+  // 공통 순번 참조: 빈 슬롯을 제외한 유닛 순서, 없는 순번은 0.
+  [/^(아군|적군|적)(필드)?(유닛)?([1-9]\d*)(의)?(AP|DP|HP|Lv|레벨|코인수)$/, (c,u,m) => {
+    const x=fieldU(sideOf(c,m[1]))[+m[4]-1]; if(!x)return 0;
+    return /^(Lv|레벨)$/.test(m[6]) ? x.lv : m[6]==='코인수' ? coinCount(x.coinEff||x.coin) : Math.max(0,c.H.stat(x,m[6].toLowerCase()));
+  }],
   [/^적(군)?유닛수$/, c => fieldU(c.foe).length], [/^아군유닛수$/, c => fieldU(c.me).length],   // 3-24: 오아시스발견 계열
   [/^적군덱수$/, c => c.foe.deck.length], [/^아군덱수$/, c => c.me.deck.length],
   [/^아군(?!필드|핸드)(\S+?)유닛수$/, (c, u, m) => fieldU(c.me).filter(x => inGroup(cdOf(c, x), m[1], '종족')).length],   // 3-24: 정령의춤(아군 페어리 유닛 수)
@@ -1581,6 +1593,21 @@ function magicValue(op, value) {
   }
   return null;
 }
+// 일반 피해와 대상 수는 별개로 해석한다. 알려진 플레이어 수량이나 정수만 허용.
+function limitedDamage(row) {
+  const [trigger,,target,op,value,dur]=row;
+  if(trigger!=='activated'||op!=='deal_damage'||dur!=='instant'||!['all_allies','all_enemies'].includes(target))return null;
+  const pieces=value.split(';').map(x=>x.trim()), counts=pieces.filter(x=>x.startsWith('count='));
+  if(counts.length!==1)return null;
+  const raw=counts[0].slice(6).replace(/\s+/g,'');
+  if(!/^(?:\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?유닛수|필드빈(?:공간|칸)수))$/.test(raw))return null;
+  const amount=mexpr(raw), parts=pieces.filter(x=>!x.startsWith('count='));
+  const keys=parts.map(x=>x.split('=')[0]);
+  if(new Set(keys).size!==keys.length||keys.includes('order')&&keys.includes('type'))return null;
+  const damage=parts.join(';');
+  if(!amount||!(parseDamage(damage)||magicValue(op,damage)))return null;
+  return {amount,damage};
+}
 const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환|ap<->dp|AP↔DP)$/;
 // 지원 여부(비전투). undefined = 이 장치와 상관없는 행
 function magicSupported(row) {
@@ -1626,6 +1653,7 @@ function magicSupported(row) {
   if (op === 'move_card' && (MAGIC_BOUNCE.test(value) || MAGIC_REVIVE.test(value))) return true;   // 3-19: 적 필드 마법1을 적 핸드로
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
+  if (limitedDamage(row)) return true;
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
 }

@@ -1692,4 +1692,25 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('전투 수식: 명시적 AP 대입은 상대 방어 유지',run('set_attack_power','AP=상대 AP',{item:true,foeAp:4,foeDp:2}).slice(0,2),[4,2]);
   eq('전투 조건: 공격 AP 표기',run('modify_stats','ap=+2',{cond:'공격 AP≥1',foeDp:0}).slice(0,2),[3,3]);
 }
+// 3-30: 공통 순번 값과 개수 제한 피해. 기존 시험 카드만 사용.
+{
+  const run=(op,value,target='all_enemies',opts={})=>{
+    const S=setup();S.cards={...T,K:{...T.K,n:'가 나 다 라'}};S.effects={A2:[['activated','',target,op,value,op==='deal_damage'?'instant':'n_turns:1','GENERIC_LIMIT','']]};initCards(S.cards,S.effects);
+    put(S,0,'A2',0);put(S,0,'U',2);const a=S.players[0].field[2];a.base.ap=2;a.base.dp=3;a.base.hp=4;
+    if(opts.second){put(S,0,'U',4);S.players[0].field[4].base.ap=5;}
+    act(S,{t:'ready'});put(S,1,opts.firstWeak?'K':'U',0);put(S,1,'U',2);put(S,1,'U',4);
+    const [A,B]=S.players;A.hand=Array.from({length:6},(_,i)=>i<(opts.hand??4)?card('L'):null);B.hand=Array.from({length:6},(_,i)=>i<3?card('L'):null);
+    if(opts.dp)B.field[2].base.dp=2;
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='GENERIC_LIMIT'))got=B.field.map(u=>u?[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')]:null);return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('순번 참조: 빈 필드 제외하고 두 번째 아군 AP',run('modify_stats','ap=+(아군 필드 유닛2 AP)','enemy_field_unit_1',{second:true})[0],[6,0,9]);
+  eq('순번 참조: 존재하지 않는 대상의 수치 0',run('modify_stats','ap=+(아군 필드 유닛3 AP)','enemy_field_unit_1')[0],[1,0,9]);
+  eq('순번 참조: 첫 아군 AP/DP/HP',run('modify_stats','ap=+(아군1 AP);dp=+(아군1 DP);hp=+(아군1 HP)','enemy_field_unit_1')[0],[3,3,13]);
+  eq('제한 피해: 대상 수만큼 앞에서부터, 사이 빈 슬롯 제외',run('deal_damage','count=아군 핸드 빈 공간 수;damage=2;order=HP').filter(Boolean).map(x=>x[2]),[7,7,9]);
+  eq('제한 피해: 핸드가 가득 차면 0장',run('deal_damage','count=아군 핸드 빈 공간 수;damage=2;order=HP','all_enemies',{hand:6}).filter(Boolean).map(x=>x[2]),[9,9,9]);
+  eq('제한 피해: 먼저 선택한 순번 값은 파괴 후 바뀌지 않음',run('deal_damage','count=2;damage=적군 필드 유닛1 이름 글자 수;type=물리','all_enemies',{firstWeak:true,dp:true}),[null,null,[1,2,7],null,[1,0,9]]);
+  const row=['activated','','all_enemies','deal_damage','count=알수없는값;damage=1','instant','X',''];
+  eq('제한 피해: 알 수 없는 수량 미지원',supported(row,'M')===true,false);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
