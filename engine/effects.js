@@ -2360,6 +2360,7 @@ function runZoneTransfer(S,H,c,row) {
 // 서로 다른 카드를 같은 연산으로 처리한다. 정의된 조건·대상·지속·값 형태만 허용한다.
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
+  if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if (op === 'modify_coin' && target === 'both_sides' && !cond && value === 'paired_slot_coin_count=swap') return 'coinSwap';
   if (op === 'move_card' && target === 'all_enemies' && !cond && value === 'pattern=좌우대칭;preserve_action_state=true') return 'mirror';
@@ -2369,10 +2370,17 @@ function boardAction(row) {
     && value === 'action=각 진영 핸드의 지형 카드를 순서대로, 같은 진영 소각장의 맨 아래(가장 오래된) 마법 카드와 자리 교환(지형 카드는 소각장으로 감); 소각장 마법이 모자라면 남은 지형 카드는 그대로') return 'zoneSwap';
   return null;
 }
-function runBoardAction(S, H, owner, row, c) {
+function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if (action==='statusDiscard'){
+    const name=row[1].replace(/ 해제$/,'').trim(),limit=+row[4].match(/최대 (\d+)장/)[1];
+    if(ctx?.stName!==name)return {ok:false,n:0,killed:0};
+    const L=handCards(me).filter(h=>S.cards[h.id]?.t!=='L').slice(0,limit);
+    for(const h of L)if(handRemove(me,h)){me.grave.push(h);n++;H.ev({e:'handFx',p:owner,id:h.id,op:row[3]});}
+    return {ok:true,n,killed:0};
+  }
   if (action === 'coinSwap') {
     // 실제 배틀에서는 synergy를 다시 계산하지 않으므로 현재 코인에도 즉시 반영한다.
     const setCount = (u, count) => {
@@ -2508,7 +2516,7 @@ function magicRun(S, H, owner, row, c, ctx) {
     return pooledDamage(S,H,foe,Math.max(0,amount),ordered.order,ctx,row[6]);
   }
   const zone=runZoneTransfer(S,H,c,row);if(zone)return zone;
-  const board = runBoardAction(S, H, owner, row, c); if (board) return board;
+  const board = runBoardAction(S, H, owner, row, c, ctx); if (board) return board;
   const pair=runStatPair(S,H,c,row,ctx);if(pair)return pair;
   if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)
     if (row[1].trim() === '적군 덱 수 > 아군 덱 수' && !(foe.deck.length > me.deck.length)) return { ok: false, n: 0, killed: 0 };

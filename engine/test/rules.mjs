@@ -2701,4 +2701,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('48 다음 유닛에만 아이템 장착',[v.item?.id,!!k.item],['I',false]);
   eq('48 지원 판정',supported(r,'U'),true);
 }
+// 묶음 49: 지정 상태 해제시에만 정해진 수의 핸드 카드 소각
+{
+  const {runEffects,statusTick}=await import('../effects.js');
+  const r=['on_status_end','시험흡수 해제','ally_hand_card_one','discard_card','아군 핸드 최대 2장 소각','instant','TEST49',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+  P.hand=[card('L'),card('V'),null,card('I'),card('K'),null];const first=P.hand[1],second=P.hand[3];
+  runEffects(S,H,'U',0,['on_status_end'],{self:u,stName:'다른상태',eid:'TEST49'});
+  eq('49 다른 상태 해제는 불발',P.hand[1]===first,true);
+  u.st=[{name:'시험흡수',left:0,src:'U',eid:'TEST49'}];statusTick(S,H);
+  eq('49 앞에서 최대 두 카드만 소각 및 슬롯 보존',P.hand.map(h=>h?.id??null),['L',null,null,null,'K',null]);
+  eq('49 원본 객체 소각장 이동',P.grave.slice(-2),[first,second]);
+  eq('49 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
