@@ -58,7 +58,14 @@ const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'a
 // t = 카드 종류(U/M/I/E/L). 주면 그 종류에서 엔진이 실제로 실행하는 시점인지도 봄(지원 범위 집계용)
 const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 건 카드의 상태 효과 행(3-4)
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
+function bindGroupCount(row) {
+  const [trigger,cond,target,op,value]=row;
+  const m=cond.replace(/\s+/g,'').match(/^동일(종족|소속)아군필드유닛수\(자신제외\)=N$/);
+  if(!m||trigger!=='activated'||target!=='self'||op!=='modify_stats'||!value.split(';').every(v=>/^(ap|dp|hp)=[+-]N$/.test(v)))return row;
+  return [trigger,'',target,op,value.replace(/N/g,'(동일'+m[1]+'아군필드유닛수자신제외)'),...row.slice(5)];
+}
 export function supported(row, t = null) {
+  row=bindGroupCount(row);
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   // 명시적 대상 선택은 단순한 활성화 유닛 효과에서만 허용한다.
   if(/(?:^|;)\s*select\(/.test(cond)){
@@ -158,7 +165,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!K0 || K0.checks.every(f => f(c0))) mbonus += +r[4].match(/\d+/)[0];
   }
   for (let ri = 0; ri < rows.length; ri++) {
-    const row = rows[ri];
+    const row = bindGroupCount(rows[ri]);
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
@@ -196,6 +203,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if(limited){
       const n=limited.amount(c,null);
       if(!Number.isSafeInteger(n)){H.ev({e:'skip',id:cardId,eff:eid,op,why:'numeric_runtime'});step[eid]={skipped:true,ok:false,n:0,killed:0};continue;}
+      if(limited.abilities)T=T.filter(u=>(cdOf(c,u).eq||[]).some(a=>limited.abilities.includes(a)));
       T=T.slice(0,Math.max(0,n));
     }
     const mv=magicValue(op,actualValue);
@@ -590,7 +598,7 @@ function buildRule(row) {
   if (target !== 'own_player' && target !== 'ally_backfield_terrain' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
   const dur = combatDur(d);
   if (!dur) return 'duration';
-  if (target === 'ally_backfield_terrain' && !(op === 'destroy' && /^아군 백필드 지형 1 파괴$/.test(value))) return 'target';
+  if (target === 'ally_backfield_terrain' && !(op === 'destroy' && /^(아군 백필드 지형 1 파괴|지형 1개)$/.test(value))) return 'target';
   const o = target === 'ally_backfield_terrain'
     ? { phase: 'post', run: (c) => { const P = c.S.players[c.me.owner]; const L = P.back.shift(); if (L) { P.grave.push(L); c.S.log.push({ e: 'terrainGone', p: P.i, id: L.id }); } } }  // 앞(1번)부터
     : combatOp(trigger, target, op, value, dur, d);
@@ -1576,6 +1584,15 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^동일(종족|소속)아군필드유닛수자신제외$/, (c,u,m)=> {
+    if(!c.self)return 0;
+    const key=m[1]==='종족'?'race':'aff', d=cdOf(c,c.self);
+    return d[key]&&d[key]!=='없음'?fieldU(c.me).filter(x=>x!==c.self&&cdOf(c,x)[key]===d[key]).length:0;
+  }],
+  [/^(아군|적군|적)(?:백필드)?(\d+)~(\d+)번째지형수$/, (c,u,m)=>{
+    const a=+m[2],b=+m[3];return a>=1&&b>=a?sideOf(c,m[1]).back.slice(a-1,b).length:NaN;
+  }],
+  [/^(아군|적군|적)(?:필드|전체)?유닛유지비합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((sum,x)=>sum+upkeepOf(c.S,x),0)],
   // 진영별 카드 종류 수와 능력치 합계, 정수 수식에 재사용.
   [/^(아군|적군|적)핸드(지형|유닛|아이템|마법)(카드)?수$/, (c,u,m) =>
     handCd(c,sideOf(c,m[1])).filter(d=>d&&d.t===({지형:'L',유닛:'U',아이템:'I',마법:'M'}[m[2]])).length],
@@ -1783,16 +1800,23 @@ function limitedEffect(row) {
   if(counts.length!==1)return null;
   const raw=counts[0].slice(6).replace(/\s+/g,'');
   const atom='(?:\\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?(?:'+AT+'속성)?유닛수|필드빈(?:공간|칸)수))';
-  if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw))return null;
+  const range=/^(아군|적군|적)(?:백필드)?([1-9]\d*)~([1-9]\d*)번째지형수$/.exec(raw);
+  if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw)&&!(range&&+range[2]<=+range[3]&&+range[3]<=10))return null;
   const amount=mexpr(raw), parts=pieces.filter(x=>!x.startsWith('count='));
   const keys=parts.map(x=>x.split('=')[0]);
   if(new Set(keys).size!==keys.length||keys.includes('order')&&keys.includes('type'))return null;
-  const actual=parts.join(';');
+  const filter=parts.find(x=>x.startsWith('target_ability='));
+  let abilities=null;
+  if(filter){
+    if(op!=='apply_status'||!/^target_ability=(장비|마법|야수)(·(장비|마법|야수))*$/.test(filter))return null;
+    abilities=filter.slice('target_ability='.length).split('·');
+  }
+  const actual=parts.filter(x=>x!==filter).join(';');
   const recognized=op==='deal_damage' ? parseDamage(actual)||magicValue(op,actual)
     : op==='apply_status' ? /^status=[^;]+(?:;turns=\d+)?$/.test(actual) && STATUS[statusArg(actual,dur)?.name]
     : parseStatValue(actual)||magicValue(op,actual);
   if(!amount||!recognized)return null;
-  return {amount,value:actual};
+  return {amount,value:actual,abilities};
 }
 // 교환은 두 유닛의 서로 다른 능력치에도 적용할 수 있다. 양쪽 원래 값을 먼저 읽는다.
 function statPair(row) {
@@ -1820,6 +1844,13 @@ function levelList(value) {
 }
 const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환|ap<->dp|AP↔DP)$/;
 // 지원 여부(비전투). undefined = 이 장치와 상관없는 행
+function orderedDamage(row){
+  const [trigger,cond,target,op,value,dur]=row;
+  if(trigger!=='activated'||cond||target!=='all_enemies'||op!=='deal_damage'||dur!=='instant')return null;
+  const m=value.match(/^damage=([^;]+);type=(방체 단계별|공방체 단계별);order=적군 유닛1부터$/);
+  const amount=m&&mexpr(m[1]);
+  return amount?{amount,order:m[2]==='방체 단계별'?'DP→HP':'AP→DP→HP'}:null;
+}
 function magicSupported(row) {
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
@@ -1865,7 +1896,7 @@ function magicSupported(row) {
   if (op==='destroy'&&levelList(value)) return true;
   if (statPair(row)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
-  if (limitedEffect(row)) return true;
+  if (limitedEffect(row)||orderedDamage(row)) return true;
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
 }
@@ -1987,6 +2018,12 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const ordered=orderedDamage(row);
+  if(ordered){
+    const amount=ordered.amount(c,null);
+    if(!Number.isSafeInteger(amount)){H.ev({e:'skip',id:c.src,eff:row[6],op,why:'numeric_runtime'});return {ok:false,n:0,killed:0};}
+    return pooledDamage(S,H,foe,Math.max(0,amount),ordered.order,ctx,row[6]);
+  }
   const zone=runZoneTransfer(S,H,c,row);if(zone)return zone;
   const board = runBoardAction(S, H, owner, row, c); if (board) return board;
   const pair=runStatPair(S,H,c,row,ctx);if(pair)return pair;

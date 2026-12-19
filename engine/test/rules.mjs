@@ -1966,4 +1966,56 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('게임 환경: 다른 목록으로 전환하면 해당 규칙 재검사',supported(fx.K[0],'U')===true,false);
   legalActions(A);eq('게임 환경: 다시 전환해도 기존 규칙 복구',supported(fx.K[0],'U')===true,true);
 }
+
+// 묶음 20: 수량 변수, 지형 순번 범위, 능력 제한, 합계 피해와 지형 1개 파괴.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const row=(cond,target,op,value,dur='n_turns:1',flag='')=>['activated',cond,target,op,value,dur,'B20',flag];
+  const mk=()=>{const S=setup();S.cards={...T,U:{...T.U,race:'시험A',aff:'시험X',eq:['장비']},V:{...T.V,race:'시험B',aff:'시험X',eq:['마법']},K:{...T.K,race:'시험A',aff:'시험Y',eq:['야수']}};return S;};
+  const hooks=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}});
+  {
+    const S=mk(),r=row('동일 종족 아군 필드 유닛 수(자신 제외)=N','self','modify_stats','ap=+N;hp=+N','n_turns:1','S');
+    S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'U',0);
+    const u=S.players[0].field[0];runEffects(S,hooks(S),'U',0,['activated'],{self:u,src:'U',only:new Set([0])});
+    eq('20 수량 변수: 자기 자신·다른 종족·적군 제외',[stat(u,'ap'),stat(u,'hp')],[2,10]);
+    eq('20 수량 변수: 지원 판정',supported(r,'U'),true);
+    S.players[0].field[1]=null;const before=stat(u,'ap');runEffects(S,hooks(S),'U',0,['activated'],{self:u,src:'U',only:new Set([0])});
+    eq('20 수량 변수: 같은 종족 없으면 증가 없음',stat(u,'ap'),before);
+    eq('20 수량 변수: 잘못된 값 지원 금지',supported(row(r[1],'self','modify_stats','ap=+unknown','n_turns:1','S'),'U')===true,false);
+  }
+  {
+    const run=n=>{
+      const S=mk(),r=row('','all_enemies','apply_status','status=행동불능;count=아군 6~10번째 지형 수;target_ability=장비·마법');
+      S.effects={A2:[r]};initCards(S.cards,S.effects);act(S,{t:'ready'});
+      put(S,1,'K',0);put(S,1,'U',1);put(S,1,'V',2);put(S,1,'U',4);
+      S.players[0].back=Array.from({length:n},()=>card('L'));
+      runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+      return S.players[1].field.map(u=>u?!!u.st?.some(x=>x.name==='행동불능'):null);
+    };
+    eq('20 개수+능력: 조건에 맞는 앞 2장만',run(7),[false,true,true,null,false]);
+    eq('20 개수+능력: 범위에 지형 없으면 적용 없음',run(5),[false,false,false,null,false]);
+    eq('20 개수+능력: 전체 범위보다 많아도 실제 대상만',run(10),[false,true,true,null,true]);
+    eq('20 개수+능력: 알 수 없는 능력 거절',supported(row('','all_enemies','apply_status','status=행동불능;count=아군 6~10번째 지형 수;target_ability=unknown'),'M')===true,false);
+  }
+  {
+    const S=mk(),r=row('','all_enemies','deal_damage','damage=아군 전체 유닛 유지비 합;type=방체 단계별;order=적군 유닛1부터','instant');
+    S.cards.U={...S.cards.U,up:4};S.effects={A2:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);put(S,1,'V',4);
+    S.players[0].field[0].upd=2;const B=S.players[1];B.field[0].base.dp=2;B.field[2].base.dp=1;
+    runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    eq('20 합계 피해: 실제 유지비 6, 방어 먼저, 앞 유닛부터 소진',B.field.map(u=>u?[stat(u,'dp'),stat(u,'hp')]:null),[null,null,[0,7],null,[0,9]]);
+    eq('20 합계 피해: 지원 판정',supported(r,'M'),true);
+  }
+  {
+    const S=mk(),r=['on_destroy','자신 파괴시','ally_backfield_terrain','destroy','지형 1개','instant','B20T',''];
+    S.effects={K:[r]};initCards(S.cards,S.effects);put(S,0,'K',0);const P=S.players[0],u=P.field[0],first=P.back[0],last=P.back[1];
+    P.field[0]=null;
+    runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('20 지형 파괴: 맨 앞 원본만 소각',[P.back[0]===last,P.grave.includes(first),P.back.length],[true,true,1]);
+    eq('20 지형 파괴: 지원 판정',supported(r,'U'),true);
+    P.back=[];runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('20 지형 파괴: 빈 백필드에 변화 없음',P.grave.length,1);
+  }
+}
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
