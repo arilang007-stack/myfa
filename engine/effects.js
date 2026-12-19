@@ -506,6 +506,14 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
+  if (op === 'move_card' && target === 'last_enemy_field_unit' && d0 === 'instant' && value === '필드 맨 뒤') {
+    return {phase:'post',run:(c,u,H)=>{
+      const F=c.S.players[u.owner].field,from=u.slot,to=F.findLastIndex(Boolean)+1;
+      if(F[from]!==u||to>=F.length||F[to])return;
+      F[from]=null;F[to]=u;u.slot=to;
+      synergy(c.S,null);H.ev({e:'fieldMove',p:u.owner,from,to});
+    }};
+  }
   if (op === 'modify_unit_soul' && d0 === 'permanent' && /^type=무소울;count=\+[1-9]\d*$/.test(value)) {
     const n=+value.split('=')[2];
     if (!Number.isSafeInteger(n)) return 'value';

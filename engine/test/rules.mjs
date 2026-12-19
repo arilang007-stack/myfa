@@ -2589,4 +2589,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('39 원본 상대 카드 비용 불변',S.cards.V.cost,{a:{불:1},t:3});
   eq('39 지원 판정',supported(r,'U'),true);
 }
+// 묶음 40: 필드 유닛 이동은 카드 객체와 상태를 그대로 유지
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','상대 풀필드 아님','last_enemy_field_unit','move_card','필드 맨 뒤','instant','TEST40',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'D2',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[1],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  P.field[0]=null;v.dmg=1;v.item=card('I');v.acted=true;
+  runSkills(S,H,u,Q.field[0],['on_destroy'],null,fx);
+  eq('40 마지막 유닛을 전체 카드 다음 위치로 이동',Q.field.map(x=>x?.card.id??null),['V',null,'D2','V',null]);
+  eq('40 객체 및 상태 보존',[Q.field[3]===v,v.slot,v.dmg,v.item.id,v.acted],[true,3,1,'I',true]);
+  runSkills(S,H,u,Q.field[0],['on_destroy'],null,fx);runSkills(S,H,u,Q.field[0],['on_destroy'],null,fx);
+  eq('40 마지막 공간 이후 이동 불가',v.slot,4);eq('40 이동 지원',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
