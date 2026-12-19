@@ -1189,5 +1189,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('불가침조약: 금속 지형만 → 레벨 6 이하 특수기술 유닛(2,5) 행동불능', go(['LM']), [true, true, false, false]);
     eq('불가침조약: 금속이 아니면 → 레벨 4 이하 특수기술(2)만', go(['L']), [true, false, false, false]);
     eq('불가침조약 지원', supported(FX.NA[0], 'M'), true); }
+
+  { // 3-23: 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 핸드에서 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11), 한 속성이면 없음
+    const DC = { ...T, DI: { n: '듀얼아이템', t: 'I', lv: 3, cost: { a: { 불: 1, 물: 2 }, t: 5 } }, SI: { n: '단색아이템', t: 'I', lv: 2, cost: { a: { 불: 2 }, t: 3 } },
+                 DU: { n: '듀얼유닛', t: 'U', lv: 2, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: { 숲: 1, 빛: 1 }, t: 3 } } };
+    const burn = id => { const S = newGame({ cards: DC, decks: [Array(40).fill('L'), Array(40).fill('L')], seed: 7 }); S.attacker = 0; S.phase = 'atk';
+      const P = S.players[0]; P.hand = [card(id), null, null, null, null, null]; P.soul = { a: {}, t: 0 };
+      act(S, { t: 'burn', h: 0 }); return [P.soul.a, P.soul.t]; };
+    eq('듀얼 아이템 버리면 불·물 유소울 1씩(총 +2)', burn('DI'), [{ 불: 1, 물: 1 }, 2]);
+    eq('듀얼 유닛 버리면 숲·빛 1씩', burn('DU'), [{ 숲: 1, 빛: 1 }, 2]);
+    eq('한 속성 아이템은 없음', burn('SI'), [{}, 0]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

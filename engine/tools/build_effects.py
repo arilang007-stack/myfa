@@ -43,6 +43,10 @@ def base_rule(cid, r):
     if cd.get('mark') == '1' and r['trigger'] == 'on_discard' and r['operation'] == 'generate_soul' \
             and re.fullmatch(r'type=무소울;count=\+?1(;when=this_turn)?|사용\s?가능(한)? 무소울\s?(\+)?1|무소울=\+1|soul=무소울;count=1;usable=true', r['value']):
         return True
+    # 듀얼 유닛·아이템(소환 소울 속성이 2개 이상)을 핸드에서 소각장으로 버리면 소환 소울 구성의 속성별 유소울 1씩(사용자 확정 12-11) → game.js burn이 처리
+    if r['trigger'] == 'on_discard' and r['operation'] == 'generate_soul' and re.search(r'듀얼|아이템', r['condition'] + r['source_span']) \
+            and re.fullmatch(r'(type=)?(카드 )?소환 소울(에)? ?구성(된|의)? ?(속성별 )?유소울(;count=(\+1|속성별 (각 )?1))?(;when=this_turn)?( ?\+1)?', r['value']):
+        return True
     # 디스인첸트 공통 규칙(필드에 있으면 인첸트 발동 때 양 진영 첫 인첸트를 장수만큼 파괴) → game.js disenchant가 처리
     if cd.get('de') and r['trigger'] in ('passive', 'on_status_start') and re.search(r'디스인첸트 카드|카드 1장당, 아군 필드 1장', r['condition'] + r['value'] + r['source_span']) \
             and re.search(r'인첸트', r['condition'] + r['value'] + r['source_span']) and r['operation'] in ('destroy', 'deck_rule'): return True
