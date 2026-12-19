@@ -2245,4 +2245,37 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('25 속성 자원만 증가',[P.soul.a['불'],P.soul.t],[a+1,t]);eq('25 자원 지원',supported(r,'U'),true);
   }
 }
+// 묶음 26: 장착 상성, 고정 기호, 처치 대상 수치 및 복합 존재 조건.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=(id,r)=>{const S=setup();S.cards={...T,U:{...T.U,n:'시험유닛',rk:'N',race:'시험종',st:'3 / 2 / 9'},V:{...T.V,n:'시험유닛',rk:'A',race:'시험종'},K:{...T.K,lv:6,race:'시험종'}};S.effects={[id]:[r]};initCards(S.cards,S.effects);return S;};
+  const hooks=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}});
+  {
+    const r=['passive','상성카드=시험유닛N; 칼 장착','equipped_unit','modify_stats','ap=+2;hp=+2','while_equipped','B26A',''],S=mk('I',r);
+    put(S,0,'U',0);put(S,0,'V',1);const [u,v]=S.players[0].field;u.item=card('I');v.item=card('I');
+    runEffects(S,hooks(S),'I',0,['passive'],{unit:u,src:'I'});synergyCheck(S);
+    eq('26 장착 상성 정확한 등급만 적용',[stat(u,'ap'),stat(v,'ap')],[5,0]);
+    synergyCheck(S);eq('26 장착 상성 중복 방지',stat(u,'ap'),5);u.item=null;synergyCheck(S);eq('26 장착 상성 해제',stat(u,'ap'),3);eq('26 장착 상성 지원',supported(r,'I'),true);
+    const rev=[...r];rev[1]='칼 장착; 상성카드=시험유닛';S.effects.I=[rev];u.item=card('I');synergyCheck(S);eq('26 조건 순서 또는 무등급',[stat(u,'ap'),stat(v,'ap')],[5,2]);
+  }
+  {
+    const r=['passive','','equipped_unit','modify_stats','ap=+1;dp=0;hp=6(고정)','while_equipped','B26B',''],S=mk('I',r);
+    put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');runEffects(S,hooks(S),'I',0,['passive'],{unit:u,src:'I'});
+    eq('26 장착 중 고정 기호',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp'),symOf(u,'hp')],[4,2,6,'★']);
+    u.item=null;u.mods=u.mods.filter(m=>m.src!=='I');eq('26 장착 고정 해제',[stat(u,'ap'),stat(u,'hp'),symOf(u,'hp')],[3,9,'']);eq('26 장착 고정 지원',supported(r,'I'),true);
+  }
+  {
+    const r=['on_kill','적 1 파괴시','all_enemies','modify_stats','ap=-(파괴된 유닛 DP);dp=-(파괴된 유닛 DP);hp=-(파괴된 유닛 DP)','n_turns:1','B26C',''],S=mk('U',r);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);
+    const P=S.players[0],Q=S.players[1],killed=Q.field[0],survivor=Q.field[1];Q.field[0]=null;
+    runSkills(S,hooks(S),P.field[0],killed,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});
+    eq('26 처치 대상 수치 참조',[stat(survivor,'ap'),stat(survivor,'dp'),stat(survivor,'hp')],[-2,-2,7]);eq('26 처치 수치 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','아군 핸드/필드에 시험유닛 존재 또는 아군 필드 6레벨 이상 시험종 존재 시','enemy_field_unit_2','destroy','count=1','instant','B26D',''];
+    const run=(which)=>{const S=mk('A2',r);if(which==='hand')S.players[0].hand=[card('U'),null,null,null,null,null];if(which==='field')put(S,0,'K',0);
+      act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});return S.players[1].field[1]===null;};
+    eq('26 복합 존재 조건 OR',[run('hand'),run('field'),run('none')],[true,true,false]);eq('26 복합 조건 지원',supported(r,'M'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

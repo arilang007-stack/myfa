@@ -60,6 +60,11 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='passive'&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&value.includes('(고정)')){
+    const parts=value.split(';');
+    if(parts.every(x=>/^(ap|dp|hp)=(?:[+-]?\d+|\d+\(고정\))$/.test(x)))
+      return [tr,cond,target,op,parts.map(x=>x.replace(/=(\d+)\(고정\)$/,'=★$1')).join(';'),...row.slice(5)];
+  }
   if(tr!=='activated')return row;
   let v=value;
   if(op==='modify_stats'){
@@ -110,6 +115,7 @@ export function supported(row, t = null) {
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
+  if(itemPartnerPlan(row))return true;
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
   if (trigger === 'passive' && target === 'self' && /^(modify_stats|modify_coin)$/.test(op)) { const sm = cond.replace(/\s+/g, '').match(/^(?:상태=)?(.+?)(?:상태)?$/); if (sm && STATUS[sm[1]]) return true; }
@@ -198,7 +204,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
-    if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
+    if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
@@ -502,6 +508,11 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (value === 'AP-1 후 AP×2로 공격') return { phase: 'pre', run: (c, u, H) => { c.fx.power = (H.stat(c.me, 'ap') - 1) * 2; } };
     if (value === 'hp=+(상대에게 준 HP 데미지의 50%, 올림)' || value === 'hp=+ceil(상대에게 준 HP 데미지×50%)' || value === 'hp=+(준 HP 데미지의 50%(올림))') return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
     if (value === 'hp=+자신의 코인 뜬 수') return { phase: 'pre', run: (c, u) => mod(null, u, 'hp', coinsUp(c.me), false, dur) };
+    if(trigger==='on_kill'&&op==='modify_stats'&&target==='all_enemies'){
+      const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=([+-])\(파괴된 유닛 (AP|DP|HP)\)$/));
+      if(parts.every(Boolean)&&new Set(parts.map(x=>x[1])).size===parts.length)
+        return {phase:'post',run:(c,u,H)=>{if(c.foe)for(const p of parts)mod(H,u,p[1],(p[2]==='-'?-1:1)*Math.max(0,H.stat(c.foe,p[3].toLowerCase())),false,dur);}};
+    }
     const sf = statFormula(value);                                        // 3-9: 수식 값("ap=-(자신 유지비)" 등)
     if (sf) return { phase: sf.post ? 'post' : 'pre', run: (c, u, H) => {
       for(const it of sf.items){const v=it.sg*Math.max(0,it.f(c,H));
@@ -776,6 +787,18 @@ function synSupported(row) {
   if (op === 'grant_skill') { const n = skillArg(value); return n && target === 'self' && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? true : 'value'; }   // 3-26: 상성이 주는 기술(린 서먼애로우)
   return 'operation';
 }
+function itemPartnerPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='passive'||target!=='equipped_unit'||op!=='modify_stats'||dur!=='while_equipped'||row[8]||!cond.includes('상성카드='))return null;
+  const parts=cond.split(';').map(x=>x.trim());
+  if(parts.length!==2)return null;
+  const partner=parts.find(x=>x.startsWith('상성카드='))?.slice(5),item=parts.find(x=>x.endsWith(' 장착'))?.slice(0,-3);
+  const stats=parseStatValue(value);
+  if(!partner||!item||!cardArg('item='+item,'I')||!stats||Object.values(stats).some(x=>x.op!=='+' ))return null;
+  const rank=partner.match(/^(.+)([NSABC])$/);
+  const ps=cardArg('card='+partner,'U')?[[partner,'']]:rank&&cardArg('card='+rank[1],'U')?[[rank[1],rank[2]]]:null;
+  return ps?{item,ps}:null;
+}
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
   initCards(S.cards,S.effects);
@@ -812,8 +835,11 @@ export function synergy(S, H) {
       if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
       else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
     }
-    if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || [])
+    if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || []) {
+      const plan=itemPartnerPlan(row);
+      if(plan){if(S.cards[u.item.id].n===plan.item&&isPartner(S,u,plan.ps))give(u,row);continue;}
       if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
+    }
   }
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
@@ -983,6 +1009,9 @@ const COND_RULES = [
   [/^(현재)?턴(=|≥|>=)(\d+)$/, m => Ck(c => cmp(c.turn ?? c.S.turn, m[2], +m[3]))],
   [/^게임(\d+)턴째사용$/, m => Ck(c => (c.turn ?? c.S.turn) === +m[1])],
   [/^(자신이)?(공격|방어)(준비)?턴(사용)?$/, m => Ck(c => roleOf(c) === (m[2] === '공격' ? 'atk' : 'def'))],
+  [/^아군핸드\/필드에(.+?)존재또는아군필드(\d+)레벨이상(.+?)존재시$/, m=>known(m[1],'이름')&&known(m[3],'')&&Ck(c=>
+    [...handCd(c,c.me),...fieldU(c.me).map(u=>cdOf(c,u))].some(d=>d.t==='U'&&d.n===m[1])||
+    fieldU(c.me).some(u=>u.lv>=+m[2]&&inGroup(cdOf(c,u),m[3],'')))],
   // ---- 필드 전체 조건 (모두 ~) ----
   [/^아군(핸드[\/·]필드|필드)유닛(이|전체가)?모두(.+?)(종족|소속)(유닛)?$/, m => known(m[3], m[4]) && Ck(c => {
     const L = [...fieldU(c.me).map(u => cdOf(c, u)), ...(m[1] === '필드' ? [] : handCd(c, c.me).filter(d => d.t === 'U'))];
