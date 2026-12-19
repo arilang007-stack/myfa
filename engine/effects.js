@@ -855,7 +855,7 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
-  value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '');   // 3-22: 조건 열이 대상 고르기를 이미 함(도깨비씨름)
+  value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '').replace(/;condition=레벨≤6 및 특수기술 보유$/, '');   // 3-22/3-23: 조건 열이 대상 고르기를 이미 함(도깨비씨름·불가침조약): 조건 열이 대상 고르기를 이미 함(도깨비씨름)
   let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
   if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
   if (!m) return null;
@@ -1627,6 +1627,9 @@ COND_RULES.unshift(
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
   [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],   // 3-23 장비제작
   [/^적필드최고HP유닛1$/, () => N],   // 3-23 콜라이트닝: magicRun이 최고 HP 유닛을 직접 고름
+  // 3-23 불가침조약: 아군 백필드 생성 유소울이 모두 금속이면 레벨≤6, 아니면 레벨≤4인 특수기술 보유 적 유닛(조건 두 조각 중 앞 조각이 둘 다 처리, 뒤 조각은 표시만)
+  [/^아군백필드생성유소울이모두금속소울이면적필드레벨≤6특수기술보유유닛$/, () => F((c, u) => { const k = Object.keys(prodOf(c, c.me)), pure = k.length > 0 && k.every(x => x === '금속'); return u.lv <= (pure ? 6 : 4) && hasSkill(c, u); })],
+  [/^아니면레벨≤4특수기술보유유닛$/, () => N],
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],

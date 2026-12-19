@@ -1176,5 +1176,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('콜라이트닝: 빈 칸 5 → 대상 4장 한도(적 유닛 2장 모두 맞음)', run(['CL'], ['H5', 'H9', 'H7']), [null, 1, null]);
     eq('콜라이트닝: 빈 칸 1(마법 칸뿐) → 대상 0장, 최고 HP 유닛만 1', run(['MU', 'MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [5, 1, 7]);
     eq('콜라이트닝 지원', [supported(FX.CL[0], 'M'), supported(FX.CL[1], 'M')], [true, true]); }
+
+  { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
+    const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };
+    const FX = { NA: [['activated', '아군 백필드 생성 유소울이 모두 금속소울이면 적 필드 레벨≤6 특수기술 보유 유닛; 아니면 레벨≤4 특수기술 보유 유닛', 'all_enemies', 'apply_status', 'status=행동불능;condition=레벨≤6 및 특수기술 보유', 'n_turns:1', 'NA1', '']] };
+    const go = back => { const S = setup(); S.cards = NC; S.effects = FX; initCards(NC, FX);
+      S.attacker = 1; S.phase = 'atk'; put(S, 1, 'S2', 0); put(S, 1, 'S5', 1); put(S, 1, 'S7', 2); put(S, 1, 'N3', 3); act(S, { t: 'ready' });
+      put(S, 0, 'NA', 0); put(S, 0, 'V', 1); S.players[0].back = back.map(card);
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'NA1' && r == null) r = S.players[1].field.slice(0, 4).map(u => !!(u.st && u.st.some(z => z.name === '행동불능'))); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('불가침조약: 금속 지형만 → 레벨 6 이하 특수기술 유닛(2,5) 행동불능', go(['LM']), [true, true, false, false]);
+    eq('불가침조약: 금속이 아니면 → 레벨 4 이하 특수기술(2)만', go(['L']), [true, false, false, false]);
+    eq('불가침조약 지원', supported(FX.NA[0], 'M'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
