@@ -502,6 +502,15 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
+  if (op === 'modify_unit_soul' && d0 === 'permanent' && /^type=무소울;count=\+[1-9]\d*$/.test(value)) {
+    const n=+value.split('=')[2];
+    if (!Number.isSafeInteger(n)) return 'value';
+    return {phase:'pre',run:(c,u,H)=>{
+      u.lv+=n; if(u.lvBack!=null)u.lvBack+=n;
+      u.neutralAdd=(u.neutralAdd||0)+n;
+      H.ev({e:'level',p:u.owner,slot:u.slot,lv:u.lv});
+    }};
+  }
   if (op === 'reset_stats' && target === 'all_allies' && value === '자신 제외 아군 전체 능력치 원상복구' && d0 === 'instant') {
     return { phase:'pre', run:(c,u,H)=>{
       if(u===c.me)return;
@@ -1668,7 +1677,7 @@ function selfGrant(fx, eid) {
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
-const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
+const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
   [/^동일능력아군유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>

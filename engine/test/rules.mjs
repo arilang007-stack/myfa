@@ -2549,4 +2549,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   v.flips=[1,1];fire(v);eq('36 모든 코인이 앞면일 때만 발동',stat(v,'dp'),n-1);
   delete v.flips;eq('36 조건 표기 지원',supported(r,'U'),true);
 }
+// 묶음 37: 필드 유닛의 영구 무소울 증가는 레벨과 무소울 수에 반영
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','','enemy_field_unit_1','modify_unit_soul','type=무소울;count=+1','permanent','TEST37',''];
+  const q=['on_attack','','self','modify_stats','hp=+(상대 유닛 무소울 수)','this_attack','TEST37Q',''];
+  const S=setup();S.cards={...T,V:{...T.V,cost:{a:{불:1},t:1}}};S.effects={U:[r],K:[q]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'K',1);act(S,{t:'ready'});S.players[1].soul.a.불=2;put(S,1,'V',1);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],k=P.field[1],a=Q.field[1],b=Q.field[2],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  const soul0=JSON.parse(JSON.stringify(Q.soul));P.field[0]=null;runSkills(S,H,u,b,['on_destroy'],null,fx);
+  eq('37 첫 상대 유닛에만 영구 레벨 증가',[a.lv,b.lv],[2,1]);
+  eq('37 속성 구성 및 플레이어 소울 불변',[S.cards.V.cost,Q.soul],[{a:{불:1},t:1},soul0]);
+  const hp=stat(k,'hp');runSkills(S,H,k,a,['on_attack'],'pre',fx);eq('37 수량 참조에도 증분 반영',stat(k,'hp'),hp+1);
+  eq('37 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
