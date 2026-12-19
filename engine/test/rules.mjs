@@ -2492,4 +2492,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     Q.grave.push(card('L'));runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});eq('32 맨 위가 유닛이 아니면 불발',P.field[2],null);eq('32 소각장 생성 지원',supported(r,'U'),true);
   }
 }
+// 묶음 33: 같은 활성 능력의 다른 아군 수를 세는 전투 수식
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','동일한 능력의 유닛 수(자신 제외)','self','modify_stats','hp=+(동일 능력 아군 유닛 수, 자신 제외)','this_attack','TEST33',''];
+  const S=setup();S.cards={...T};S.effects={U:[r],V:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);put(S,0,'K',3);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],foe=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};
+  P.field[2].sealed='turn';const hp=stat(u,'hp');
+  runSkills(S,H,u,foe,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  eq('33 같은 활성 능력의 다른 아군만 합산',stat(u,'hp'),hp+1);
+  P.field[1].noAbility=true;runSkills(S,H,u,foe,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  eq('33 능력 제거된 아군과 상대는 제외',stat(u,'hp'),hp+1);
+  eq('33 동일 능력 수식 지원',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

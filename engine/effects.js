@@ -430,6 +430,7 @@ function condAtom(a) {
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
   if (/^(자신의HP감소|공격시HP감소)$/.test(a)) return {f:c=>(c.fx.lost.get(c.me)||0)>0};
   if (a === '자신파괴시') return { f: () => true };
+  if (a === '동일한능력의유닛수(자신제외)') return { f: () => true }; // 수량은 효과 값에서 계산
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^상대에게데미지를(줌|준경우|주면)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
@@ -1661,6 +1662,8 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^동일능력아군유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
+    u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid)).length],
   ...['불','물','숲','금속','대지','빛','암흑','무'].map(at => [new RegExp('^자신제외아군(필드)?'+at+'속성유닛수$'), c =>
     fieldU(c.S.players[c.me.owner]).filter(u=>u!==c.me && cdOf(c,u).at===at).length]),
   [/^아군(필드)?유닛수$/, c => fieldU(c.S.players[c.me.owner]).length],
