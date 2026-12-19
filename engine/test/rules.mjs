@@ -1642,4 +1642,32 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S,{t:'ready'}); eq('수식: 피해는 선택된 대상에게만 적용',got,[9,3]);
   }
 }
+// 3-28: 공통 숫자 비교와 공격력 수식. 기존 시험용 카드 정의만 사용.
+{
+  const run=(cond,ownUnits=2,ownHand=2,enemyHand=4)=>{
+    const S=setup(); S.effects={A2:[['activated',cond,'all_enemies','modify_stats','ap=+2','n_turns:1','NUMERIC','']]}; initCards(T,S.effects);
+    put(S,0,'A2',0); for(let i=0;i<ownUnits;i++)put(S,0,'U',i+1);
+    act(S,{t:'ready'}); put(S,1,'K',0); put(S,1,'U',2);
+    const [A,B]=S.players;
+    A.hand=Array.from({length:6},(_,i)=>i<ownHand?card('L'):null);
+    B.hand=Array.from({length:6},(_,i)=>i<enemyHand?card('L'):null);
+    B.field[2].base.dp=3;
+    B.field[2].coin={ap:null,dp:null,hp:{op:'+',per:1,n:2}}; B.field[2].coinEff=null;
+    let got=null; const push=S.log.push.bind(S.log); S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='NUMERIC'))got=[stat(B.field[0],'ap'),stat(B.field[2],'ap')];return push(...es);};
+    act(S,{t:'ready'}); return got;
+  };
+  eq('공통 비교: HP 이하 대상만',run('HP ≤ 3'),[2,1]);
+  eq('공통 비교: DP 초과 대상만',run('DP > 1'),[0,3]);
+  eq('공통 비교: 현재 아군 유닛 수 조건 참/거짓',[run('아군 필드 유닛 수≥2',2),run('아군 필드 유닛 수≥2',1)],[[2,3],[0,1]]);
+  eq('공통 비교: 아군 핸드 수의 경계',[run('아군 핸드 카드 수≤2',2,2),run('아군 핸드 카드 수≤2',2,3)],[[2,3],[0,1]]);
+  eq('공통 비교: 상대 핸드 수의 경계',[run('적 핸드≥4장',2,2,4),run('적 핸드≥4장',2,2,3)],[[2,3],[0,1]]);
+  eq('공통 비교: 해당 능력치 코인 없음',run('HP 코인 수=0'),[2,1]);
+  for(const id of ['U','I']){
+    const S=setup(); S.effects={[id]:[['on_attack','','self','set_attack_power','AP+DP','this_attack','POWER','']]}; initCards(T,S.effects);
+    put(S,0,'U',0); S.players[0].field[0].base.dp=2;
+    if(id==='I'){const h=handAdd(S.players[0],card('I'));act(S,{t:'item',h,slot:0});}
+    act(S,{t:'ready'}); put(S,1,'V',0); act(S,{t:'ready'});
+    eq('공통 공격 수식 '+id,S.log.find(e=>e.e==='hit'&&e.kind==='attack')?.atk,3);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

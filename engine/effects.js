@@ -408,7 +408,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/Turn의 1의 자리/.test(value)) f = c => c.S.turn % 10;                                                                      // 타임어택
     else if (value === '자신 AP+상대 유닛 무소울 수') f = (c, H) => H.stat(c.me, 'ap') + soulsOf(c, c.foe).w;                             // 3-9
     else if (/^AP\+(준비턴 잔여 무소울|\(아군·적군 남은 무소울 합\))$/.test(value)) { const q = qty(value.replace(/^AP\+\(?|\)$/g, '').replace(/\s+/g, '')); if (!q) return 'value'; f = (c, H) => H.stat(c.me, 'ap') + q(c, H); }   // 3-15
-    else if (value === '자신 AP+자신 DP') f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
+    else if (/^(?:자신 )?AP\+(?:자신 )?DP$/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }
@@ -828,6 +828,11 @@ const COND_RULES = [
   [/^(status=|상태=)([^;,]+)$/, m => Ck(c => !!c.self && hasStatus(c.self, m[2]))],
   [/^(.+?)상태(유지중|보유)?$/, m => !/[=<>≥≤]|적|아군|필드|유닛|핸드|소각장|대상|자신|없/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],
   [/^(.+?)보유$/, m => !/[=<>≥≤]|상태|기술|능력|아이템|유닛|적|아군|필드|핸드|소각장|대상|자신/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],
+  // 공통 숫자 조건: 소유자와 대상을 분리하고, 비교값은 현재 상태에서 읽는다.
+  [/^(아군|적군|적)핸드(카드)?수?(≤|<=|≥|>=|<|>|=)(\d+)(장)?$/, m => Ck(c => cmp(handCount(sideOf(c,m[1])),m[3],+m[4]))],
+  [/^(아군|적군|적)필드유닛수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => Ck(c => cmp(fieldU(sideOf(c,m[1])).length,m[2],+m[3]))],
+  [/^(AP|DP|HP)코인수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind === 'U' && cmp((u.coinEff || u.coin || {})[m[1].toLowerCase()]?.n || 0,m[2],+m[3]))],
+  [/^(AP|DP|HP)(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind==='U' && cmp(c.H.stat(u,m[1].toLowerCase()),m[2],+m[3]))],
 ];
 // st = 상태 효과 행(on_status_start/end): 상태 이름을 다시 적은 조각("중급강화상태 부여", "status=세력")은 설명으로 봄
 export function parseCond(cond, st = false) {
