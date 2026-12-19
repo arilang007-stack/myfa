@@ -1670,4 +1670,26 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('공통 공격 수식 '+id,S.log.find(e=>e.e==='hit'&&e.kind==='attack')?.atk,3);
   }
 }
+// 3-29: 공통 전투 수식의 입력 표기와 현재 전투 수치. 기존 시험 카드로만 확인.
+{
+  const run=(op,value,{selfDp=2,foeDp=3,foeAp=4,coin=0,rate=0,allies=false,item=false,cond='AP≥1'}={})=>{
+    const S=setup(); S.cards={...T,U:{...T.U,at:'숲',aff:'시험소속'},V:{...T.V,at:'숲',aff:'시험소속'},K:{...T.K,at:'물',aff:'기타'}};
+    S.effects={[item?'I':'U']:[['on_attack',cond,'self',op,value,'this_attack','FORMULA_COMBAT','']]}; initCards(S.cards,S.effects);
+    S.opt.coinRate=rate;put(S,0,'U',0);const a=S.players[0].field[0];a.base.dp=selfDp;
+    if(coin){a.coin={ap:{op:'+',per:1,n:coin},dp:null,hp:null};a.coinEff=null;}
+    if(item){const h=handAdd(S.players[0],card('I'));act(S,{t:'item',h,slot:0});}
+    if(allies){put(S,0,'V',1);put(S,0,'K',2);}
+    act(S,{t:'ready'});put(S,1,'V',0);const b=S.players[1].field[0];b.base.dp=foeDp;b.base.ap=foeAp;
+    let hp=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(hp===null&&es.some(e=>e.e==='skill'&&e.eff==='FORMULA_COMBAT'))hp=stat(a,'hp');return push(...es);};
+    act(S,{t:'ready'});const hit=S.log.find(e=>e.e==='hit'&&e.kind==='attack'&&e.from===0);
+    return [hit?.atk,hit?.dmg,hp];
+  };
+  eq('전투 수식: 상대 DP 별칭과 절댓값',run('add_bonus_damage','damage=abs(자신 DP-적 DP)',{selfDp:2,foeDp:5}).slice(0,2),[4,0]);
+  eq('전투 수식: 괄호 없는 현재 코인 앞면 수',run('modify_stats','ap=+자신 코인 앞면 수;hp=+자신 코인 앞면 수',{coin:2,rate:1,foeDp:0}),[5,5,11]);
+  eq('전투 수식: 코인 전부 뒷면',run('modify_stats','ap=+자신 코인 앞면 수;hp=+자신 코인 앞면 수',{coin:2,rate:0,foeDp:0}),[1,1,9]);
+  eq('전투 수식: 자신 제외 속성별 필드 수',run('modify_stats','ap=+(자신 제외 아군 필드 숲 속성 유닛 수);hp=+(자신 제외 아군 필드 숲 속성 유닛 수)',{allies:true,foeDp:0}),[2,2,10]);
+  eq('전투 수식: 자신 제외 같은 소속 수',run('add_bonus_damage','damage=+(자신 제외 같은 소속 아군 필드 유닛 수);filter=피해량 가산',{allies:true,foeDp:0}).slice(0,2),[2,2]);
+  eq('전투 수식: 명시적 AP 대입은 상대 방어 유지',run('set_attack_power','AP=상대 AP',{item:true,foeAp:4,foeDp:2}).slice(0,2),[4,2]);
+  eq('전투 조건: 공격 AP 표기',run('modify_stats','ap=+2',{cond:'공격 AP≥1',foeDp:0}).slice(0,2),[3,3]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

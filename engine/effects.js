@@ -283,7 +283,7 @@ const LE = /^(자신보다낮거나같은레벨(을공격시?)?|(상대|적|적�
 function condAtom(a) {
   let m;
   if (a === '') return { f: () => true };
-  if ((m = a.match(/^AP(?:≥|>=)?(\d+)(?:이상)?(?:으로)?(?:공격시?|공격)?$/))) { const n = +m[1]; return { f: c => c.ap0(c.me) >= n }; }
+  if ((m = a.match(/^(?:공격)?AP(?:≥|>=)?(\d+)(?:이상)?(?:으로)?(?:공격시?|공격)?$/))) { const n = +m[1]; return { f: c => c.ap0(c.me) >= n }; }
   if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0 };
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
@@ -400,6 +400,9 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
     let f; value = value.replace(/^attack_power=/, '');
+    // 명시적인 능력치 대입은 공격력만 교체하고 방어 규칙은 유지한다.
+    const assign = op === 'set_attack_power' && value.match(/^AP=(자신|상대|적군|적) ?(AP|DP|HP)$/);
+    if (assign) return { phase: 'pre', run: (c,u,H) => { const from=assign[1]==='자신'?c.me:c.foe; c.fx.power=from?H.stat(from,assign[2].toLowerCase()):0; } };
     if (op === 'pierce_dp' && /^(|DP에도 피해)$/.test(value)) return { phase: 'pre', run: c => { c.fx.staged = true; } };  // 관통 = 방체 단계별
     if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=DP\+자신 AP$/.test(value)) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + Math.max(0, H.stat(c.foe, 'dp')); }; // 방어이용
     else if (value === '상대 AP') f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.foe, 'ap'); };                                     // 공격복제
@@ -1299,8 +1302,17 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  ...['불','물','숲','금속','대지','빛','암흑','무'].map(at => [new RegExp('^자신제외아군(필드)?'+at+'속성유닛수$'), c =>
+    fieldU(c.S.players[c.me.owner]).filter(u=>u!==c.me && cdOf(c,u).at===at).length]),
+  [/^아군(필드)?유닛수$/, c => fieldU(c.S.players[c.me.owner]).length],
+  [/^적(군)?(필드)?유닛수$/, c => fieldU(c.S.players[1-c.me.owner]).length],
+  [/^아군핸드빈(공간|칸)수$/, c => Math.max(0,HAND_SIZE-handCount(c.S.players[c.me.owner]))],
+  [/^적(군)?핸드빈(공간|칸)수$/, c => Math.max(0,HAND_SIZE-handCount(c.S.players[1-c.me.owner]))],
+  [/^자신(의)?코인(앞면|뜬)수$/, c => coinsUp(c.me)],
+  [/^자신제외(같은|동일)종족아군(필드)?유닛수$/, c => same(c.S,c.me,'race')],
+  [/^자신제외(같은|동일)소속아군(필드)?유닛수$/, c => same(c.S,c.me,'aff')],
   [/^(자신(의)?)?AP$/, (c, H) => H.stat(c.me, 'ap')], [/^(자신(의)?)?DP$/, (c, H) => H.stat(c.me, 'dp')], [/^(자신(의)?|기존)HP$/, (c, H) => H.stat(c.me, 'hp')],
-  [/^상대(유닛)?(의)?AP$/, (c, H) => H.stat(c.foe, 'ap')], [/^상대(유닛)?(의)?DP$/, (c, H) => H.stat(c.foe, 'dp')], [/^상대(유닛)?(의)?HP$/, (c, H) => H.stat(c.foe, 'hp')],
+  [/^(상대|적군|적)(유닛)?(의)?AP$/, (c, H) => c.foe ? H.stat(c.foe, 'ap') : 0], [/^(상대|적군|적)(유닛)?(의)?DP$/, (c, H) => c.foe ? H.stat(c.foe, 'dp') : 0], [/^(상대|적군|적)(유닛)?(의)?HP$/, (c, H) => c.foe ? H.stat(c.foe, 'hp') : 0],
   [/^자신(의)?레벨$/, c => c.me.lv], [/^(자신(의)?)?유지비$/, c => upOf(c, c.me)],
   [/^상대유닛무소울수$/, c => soulsOf(c, c.foe).w], [/^자신(의)?유소울수$/, c => soulsOf(c, c.me).a],
   [/^아군핸드카드수$/, c => handN(c, c.S.players[c.me.owner])], [/^적군?핸드카드수$/, c => handN(c, c.S.players[1 - c.me.owner])],
@@ -1338,7 +1350,7 @@ const POSTQ = /준(HP)?(데미지|피해)|파괴한적|흡수/;           // 공
 function statFormula(value) {
   const items = []; let post = false;
   for (const part of splitTop(value)) {
-    const m = part.match(/^(ap|dp|hp)=([+\-])\((.+)\)$/);
+    const m = part.match(/^(ap|dp|hp)=([+\-])(.+)$/);
     if (!m) return null;
     const f = exprOf(m[3]); if (!f) return null;
     if (POSTQ.test(m[3].replace(/\s+/g, ''))) post = true;
