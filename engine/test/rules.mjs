@@ -2076,4 +2076,68 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   }
 }
 
+
+// 묶음 22: 실제 동적 수량·대상 한도·코인 개수 변동 회귀시험.
+{
+  const {runEffects}=await import('../effects.js');
+  const row=(cond,target,op,value,dur='n_turns:1')=>['activated',cond,target,op,value,dur,'B22',''];
+  const mk=()=>{
+    const S=setup();
+    S.cards={...T,U:{...T.U,n:'시험A',race:'시험종',sk:'일반공격',coin:'+C1 / 0 / +C1',cost:{a:{빛:1},t:1}},
+      V:{...T.V,n:'시험B',race:'다른종',sk:'시험기술',coin:'0 / 0 / +C1'},
+      K:{...T.K,n:'청색',race:'시험종',st:'0 / 0 / 9',coin:'+C1 / 0 / 0'}};
+    S.players.forEach(p=>{p.soul={a:{빛:30},t:30};});return S;
+  };
+  const cast=(S,r)=>{
+    S.effects={A2:[r]};initCards(S.cards,S.effects);
+    runEffects(S,{stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}},'A2',0,['activated'],{src:'A2'});
+  };
+  {
+    const S=mk();put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);
+    const r=row('','all_enemies','modify_stats','AP-=일반공격 기술 보유 아군 수;HP 동일');
+    cast(S,r);const B=S.players[1];eq('22 일반기술 수: 아군 일반공격 2장만 반영',B.field.filter(Boolean).map(u=>[stat(u,'ap'),stat(u,'hp')]),[[-1,7],[-2,7]]);
+    eq('22 일반기술 수: 인식',supported(r,'M'),true);
+  }
+  {
+    const S=mk();put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
+    const B=S.players[1];for(const u of B.field.filter(Boolean))u.base.dp=4;
+    const r=row('','all_enemies','modify_stats','dp=-(적 필드 유닛 수-1);hp=-(적 필드 빈공간 수);count=아군 필드 빛소울 보유 유닛 수+1;selection=적군 필드 앞에서부터');
+    cast(S,r);
+    eq('22 빛 비용 수와 앞 순번: 2장만 방어·체력 감소',B.field.filter(Boolean).map(u=>[stat(u,'dp'),stat(u,'hp')]),[[2,7],[2,7],[4,9]]);
+  }
+  {
+    const S=mk();put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);put(S,1,'V',4);
+    const B=S.players[1];S.players[0].hand=Array.from({length:6},(_,i)=>i<4?card('L'):null);B.field[0].base.dp=1;
+    const r=row('','all_enemies','deal_damage','방체 단계별=적 필드 유닛1 이름 수;대상 수=아군 핸드 빈공간 수','instant');
+    cast(S,r);
+    eq('22 이름 길이와 빈 핸드: 첫 이름 2글자, 앞 두 대상에 적용',B.field.filter(Boolean).map(u=>[stat(u,'dp'),stat(u,'hp')]),[[0,8],[0,7],[0,9]]);
+  }
+  {
+    const S=mk();put(S,0,'U',0);put(S,0,'K',1);put(S,0,'V',2);const A=S.players[0];
+    const r=row('아군 필드 시험종 종족 유닛','all_allies','modify_coin','ap_coin=+아군 필드 시험종 수;hp_coin=+아군 필드 시험종 수');
+    S.inBattle=true;cast(S,r);
+    eq('22 코인 수식: 전투 중 즉시 2개 증가·없는 코인은 생성하지 않음',A.field.slice(0,3).map(u=>[u.coinEff?.ap?.n??u.coin.ap?.n??0,u.coinEff?.hp?.n??u.coin.hp?.n??0]),[[3,3],[3,0],[0,1]]);
+    S.inBattle=false;synergyCheck(S);
+    eq('22 코인 수식: 재평가에서 중복 증가 없음',A.field[0].coinEff.ap.n,3);
+    act(S,{t:'ready'});act(S,{t:'ready'});
+    eq('22 코인 수식: 다음 턴 초기화',A.field[0]?.coinEff?.ap?.n??A.field[0]?.coin.ap?.n,1);
+    eq('22 코인 수식: 여러 턴 표기는 미지원',supported([...r.slice(0,5),'n_turns:2',...r.slice(6)],'M')===true,false);
+  }
+  {
+    const S=mk();put(S,0,'V',0);put(S,0,'U',1);put(S,0,'K',2);const A=S.players[0];
+    cast(S,row('아군 필드 시험종 종족 유닛 1 이상','ally_field_unit_1','modify_stats','ap=+(시험종 종족 유닛 수);dp=+(시험종 종족 유닛 수);hp=+(시험종 종족 유닛 수)'));
+    eq('22 종족 수: 같은 종족 두 장을 세고 첫 유닛에만 적용',[stat(A.field[0],'ap'),stat(A.field[0],'dp'),stat(A.field[0],'hp'),stat(A.field[1],'ap')],[2,2,11,1]);
+  }
+  {
+    const run=mixed=>{
+      const S=mk();put(S,0,'U',0);put(S,0,mixed?'V':'K',1);act(S,{t:'ready'});put(S,1,'V',0);
+      S.players[0].hand=[card('U'),card('K'),card('V'),card('L'),null,null];
+      cast(S,row('아군 필드 유닛이 모두 시험종 종족','all_enemies','deal_damage','damage=아군 핸드/필드 시험종 종족 유닛 수-1;order=DP→HP','instant'));
+      return stat(S.players[1].field[0],'hp');
+    };
+    eq('22 핸드와 필드 종족 수: 필드 2장+핸드 2장-1',run(false),6);
+    eq('22 핸드와 필드 종족 수: 필드에 다른 종족 있으면 불발',run(true),9);
+  }
+}
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

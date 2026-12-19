@@ -58,6 +58,30 @@ const TARGETS = new Set(['self', 'equipped_unit', 'slot_unit', 'all_enemies', 'a
 // t = 카드 종류(U/M/I/E/L). 주면 그 종류에서 엔진이 실제로 실행하는 시점인지도 봄(지원 범위 집계용)
 const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 건 카드의 상태 효과 행(3-4)
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
+function canonicalEffectRow(row){
+  const [tr,cond,target,op,value]=row;
+  if(tr!=='activated')return row;
+  let v=value;
+  if(op==='modify_stats'){
+    const m=v.match(/^AP-=([^;]+);HP 동일$/);
+    if(m)v='ap=-('+m[1]+');hp=-('+m[1]+')';
+  }
+  if(op==='deal_damage'){
+    const m=v.match(/^방체 단계별=([^;]+);대상 수=([^;]+)$/);
+    if(m)v='damage='+m[1]+';order=DP→HP;count='+m[2];
+  }
+  if(['modify_stats','deal_damage','apply_status'].includes(op)&&target==='all_enemies'&&v.includes(';count=')&&v.endsWith(';selection=적군 필드 앞에서부터'))
+    v=v.slice(0,-';selection=적군 필드 앞에서부터'.length);
+  if(op==='modify_coin'){
+    const group=cond.replace(/\s+/g,'').match(/^아군필드(.+?)(종족|소속)유닛$/);
+    if(group&&known(group[1],group[2]))v=v.split(';').map(x=>{
+      const m=x.match(/^(ap_coin|dp_coin|hp_coin|coin)=([+-])(.+)$/);
+      return m&&m[3].replace(/\s+/g,'')==='아군필드'+group[1]+'수'
+        ?m[1]+'='+m[2]+'아군필드'+group[1]+group[2]+'유닛수':x;
+    }).join(';');
+  }
+  return v===value?row:[tr,cond,target,op,v,...row.slice(5)];
+}
 function bindGroupCount(row) {
   const [trigger,cond,target,op,value]=row;
   const m=cond.replace(/\s+/g,'').match(/^동일(종족|소속)아군필드유닛수\(자신제외\)=N$/);
@@ -65,7 +89,7 @@ function bindGroupCount(row) {
   return [trigger,'',target,op,value.replace(/N/g,'(동일'+m[1]+'아군필드유닛수자신제외)'),...row.slice(5)];
 }
 export function supported(row, t = null) {
-  row=bindGroupCount(row);
+  row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
   // 명시적 대상 선택은 단순한 활성화 유닛 효과에서만 허용한다.
   if(/(?:^|;)\s*select\(/.test(cond)){
@@ -166,7 +190,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!K0 || K0.checks.every(f => f(c0))) mbonus += +r[4].match(/\d+/)[0];
   }
   for (let ri = 0; ri < rows.length; ri++) {
-    const row = bindGroupCount(rows[ri]);
+    const row = canonicalEffectRow(bindGroupCount(rows[ri]));
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
@@ -237,7 +261,7 @@ function validEvaluated(op,value){
     return !!parseStatValue(value)||op==='set_stats'&&!!coin&&Number.isSafeInteger(+coin[1]);
   }
   if(op==='modify_coin'){
-    const m=value.match(/^coin_rate=([+-]\d+)%$/);return !!m&&Number.isSafeInteger(+m[1]);
+    const m=value.match(/^coin_rate=([+-]\d+)%$/);return !!m&&Number.isSafeInteger(+m[1])||!!coinCountParts(value);
   }
   return false;
 }
@@ -322,6 +346,17 @@ function apply(S, H, u, op, value, dur, ctx) {
     return;
   }
   if (op === 'modify_coin') {
+    const counts=coinCountParts(value);
+    if(counts){
+      for(const [k,n] of counts)if(u.coin[k]){
+        u.mods.push({s:'coin_'+k,d:n,until:'turn',src:ctx.src});
+        if(S.inBattle){u.coinAdd=u.coinAdd||{ap:0,dp:0,hp:0};u.coinAdd[k]+=n;}
+      }
+      if(S.inBattle){
+        if(u.coinAdd)u.coinEff=Object.fromEntries(STATS.map(k=>[k,u.coin[k]?{...u.coin[k],n:Math.max(0,Math.min(5,u.stCoinSet??u.coin[k].n+u.coinAdd[k]))}:null]));
+      }else synergy(S,null);
+      return;
+    }
     const pct = +value.match(/([+\-]\d+)%/)[1], d = parseDuration(dur);
     if (d && d.until !== 'perm' && d.until !== 'equip') { u.mods.push({ s: 'rate', d: pct / 100, until: d.until, turns: d.turns, src: ctx.src }); return; }   // n턴 = 그 턴(들)만(3-10)
     u.rate = (u.rate || 0) + pct / 100;                     // 3-1: 지속은 유닛이 필드에 있는 동안
@@ -717,6 +752,10 @@ export function synergy(S, H) {
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
   for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; u.synSym = null; if (u.gsk && u.gsk.syn) u.gsk = null; }
+  for(const u of all)for(const m of u.mods)if(/^coin_(ap|dp|hp)$/.test(m.s)){
+    u.coinAdd=u.coinAdd||{ap:0,dp:0,hp:0};
+    u.coinAdd[m.s.slice(5)]+=m.d;
+  }
   auras(S, H, all);
   for (const u of all) if (u.aura) {
     for (const m of u.aura.mods) u.mods.push({ ...m });
@@ -1608,6 +1647,13 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적)핸드[\/·]필드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>{
+    const p=sideOf(c,m[1]);
+    return known(m[2],m[3])?fieldU(p).filter(x=>inGroup(cdOf(c,x),m[2],m[3])).length+handCd(c,p).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length:NaN;
+  }],
+  [/^(?:(아군|적군|적)(?:필드)?)?([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>known(m[2],m[3])?fieldU(sideOf(c,m[1]||'아군')).filter(x=>inGroup(cdOf(c,x),m[2],m[3])).length:NaN],
+  [new RegExp('^(아군|적군|적)(?:필드)?'+AT+'소울보유유닛수$'),(c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>((cdOf(c,x).cost||{}).a||{})[m[2]]>0).length],
+  [/^일반공격기술보유(아군|적군|적)수$/,(c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>(x.gsk?.name||cdOf(c,x).sk||'일반공격')==='일반공격').length],
   [new RegExp('^(아군)?'+AT+'(?:속성)?유닛([1-9]\\d*)(?:의)?유소울수?$'),(c,u,m)=>{
     const x=fieldU(c.me).filter(t=>cdOf(c,t).at===m[2])[+m[3]-1];
     return x?Object.values((cdOf(c,x).cost||{}).a||{}).reduce((n,v)=>n+v,0):0;
@@ -1664,7 +1710,7 @@ const MQ = [
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
 MQ.push(
-  [/^(아군|적군|적)(필드)?(유닛)?([1-9]\d*)(의)?(카드)?이름글자수$/, (c,u,m) => {
+  [/^(아군|적군|적)(필드)?(유닛)?([1-9]\d*)(의)?(카드)?이름(?:글자)?수$/, (c,u,m) => {
     const x=fieldU(sideOf(c,m[1]))[+m[4]-1]; return x ? Array.from((cdOf(c,x).n||'').replace(/\s+/g,'')).length : 0;
   }],
   // 공통 순번 참조: 빈 슬롯을 제외한 유닛 순서, 없는 순번은 0.
@@ -1780,7 +1826,22 @@ function legacyMexpr(text) {
   return fs.length ? (c, u) => fs.reduce((t, [sg, g]) => t + sg * g(c, u), 0) : null;
 }
 // 수식 값 → (c, u) => 숫자로 바꾼 값 문자열. 숫자로 이미 읽히는 값이면 null
+function coinCountParts(value,expression=false){
+  const parts=value.split(';'),result=[],seen=new Set();
+  for(const part of parts){
+    const m=part.match(/^(ap|dp|hp)_coin=([+-])(.+)$/);
+    if(!m||seen.has(m[1]))return null;
+    seen.add(m[1]);
+    if(expression){const f=mexpr(m[3]);if(!f)return null;result.push([m[1],m[2],f]);}
+    else{if(!/^\d+$/.test(m[3])||!Number.isSafeInteger(+m[3]))return null;result.push([m[1],m[2]==='-'?-Number(m[3]):Number(m[3])]);}
+  }
+  return result.length?result:null;
+}
 function magicValue(op, value) {
+  if(op==='modify_coin'&&!coinCountParts(value)){
+    const parts=coinCountParts(value,true);
+    if(parts)return (c,u)=>parts.map(([k,sign,f])=>k+'_coin='+sign+Math.max(0,f(c,u))).join(';');
+  }
   if (op === 'set_stats') { const mc = value.match(/^coin=(.+)$/); if (mc && !/^\d+$/.test(mc[1])) { const f = mexpr(mc[1]); return f && ((c, u) => 'coin=' + Math.max(0, Math.min(5, f(c, u)))); } }   // 3-19: 코인 개수 = 수식
   if (op === 'modify_stats' || op === 'set_stats') {
     if (parseStatValue(value)) return null;
@@ -1827,7 +1888,7 @@ function limitedEffect(row) {
   const pieces=value.split(';').map(x=>x.trim()), counts=pieces.filter(x=>x.startsWith('count='));
   if(counts.length!==1)return null;
   const raw=counts[0].slice(6).replace(/\s+/g,'');
-  const atom='(?:\\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?(?:'+AT+'속성)?유닛수|필드빈(?:공간|칸)수))';
+  const atom='(?:\\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?(?:'+AT+'속성)?유닛수|(?:필드)?'+AT+'소울보유유닛수|필드빈(?:공간|칸)수))';
   const range=/^(아군|적군|적)(?:백필드)?([1-9]\d*)~([1-9]\d*)번째지형수$/.exec(raw);
   if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw)&&!(range&&+range[2]<=+range[3]&&+range[3]<=10))return null;
   const amount=mexpr(raw), parts=pieces.filter(x=>!x.startsWith('count='));
@@ -1924,6 +1985,7 @@ function magicSupported(row) {
   if (op==='destroy'&&levelList(value)) return true;
   if (statPair(row)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
+  if(op==='modify_coin'&&coinCountParts(value,true))return row[0]==='activated'&&dur==='n_turns:1'?true:'duration';
   if (limitedEffect(row)||orderedDamage(row)) return true;
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
