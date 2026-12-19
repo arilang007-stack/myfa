@@ -2,7 +2,7 @@
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
 import { coinCount } from './parse.js';
-import { handCards, handCount, handFull, handAdd, handRemove } from './hand.js';
+import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
 
@@ -1417,6 +1417,10 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  // 핸드가 짧은 배열이어도 고정 슬롯 수로 빈 칸을 센다.
+  [/^아군핸드빈(공간|칸)수$/, c => Math.max(0, HAND_SIZE - handCount(c.me))],
+  [/^적(군)?핸드빈(공간|칸)수$/, c => Math.max(0, HAND_SIZE - handCount(c.foe))],
+  [/^(아군[+·]적군|양쪽)핸드빈(공간|칸)수(합)?$/, c => Math.max(0, HAND_SIZE - handCount(c.me)) + Math.max(0, HAND_SIZE - handCount(c.foe))],
   [/^아군\+적군필드특수기술보유유닛수$/, c => [...fieldU(c.me), ...fieldU(c.foe)].filter(u => hasSkill(c, u)).length],   // 3-24: 워터스포어
   [/^(아군(필드)?(유닛)?수|아군수)$/, c => fieldU(c.me).length],
   [/^(적(군)?(필드)?(유닛)?수|적군수)$/, c => fieldU(c.foe).length],
@@ -1461,7 +1465,55 @@ function mtsOk(row) {
   if (!m || !soulArg(value.replace(/count=[^;]+/, 'count=1'))) return 'value';
   return /^\+?\d+$/.test(m[1]) || mexpr(m[1]) ? true : 'value';
 }
+// 기존 수식을 우선하고, 괄호·정수 사칙의 일부·최솟값/최댓값을 공통 문법으로 확장한다.
+// 임의 문장이나 실행 가능한 코드를 해석하지 않는다. 모르는 피연산자가 있으면 null.
 function mexpr(text) {
+  return legacyMexpr(text) || structuredMexpr(text.replace(/\s+/g, ''));
+}
+function structuredMexpr(s) {
+  if (!s || !balanced(s) || s.length > 512) return null;
+  while (s[0] === '(' && s.endsWith(')') && balanced(s.slice(1, -1))) s = s.slice(1, -1);
+  if (!s) return null;
+  // 괄호 밖의 마지막 이항 연산부터 나누면 우선순위와 왼쪽 결합이 유지된다.
+  const operator = chars => {
+    let depth = 0, last = -1;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      else if (depth === 0 && i > 0 && chars.includes(ch) && !'+-*×,'.includes(s[i-1])) last = i;
+    }
+    return last;
+  };
+  for (const chars of ['+-', '*×']) {
+    const i = operator(chars);
+    if (i < 0) continue;
+    const a = structuredMexpr(s.slice(0, i)), b = structuredMexpr(s.slice(i+1));
+    if (!a || !b) return null;
+    const op = s[i];
+    return (c,u) => op === '+' ? a(c,u)+b(c,u) : op === '-' ? a(c,u)-b(c,u) : a(c,u)*b(c,u);
+  }
+  if (s[0] === '+' || s[0] === '-') {
+    const a = structuredMexpr(s.slice(1)); return a && ((c,u) => s[0] === '-' ? -a(c,u) : a(c,u));
+  }
+  const fn = s.match(/^(min|max)\((.*)\)$/i);
+  if (fn) {
+    let depth = 0, comma = -1;
+    for (let i = 0; i < fn[2].length; i++) {
+      const ch = fn[2][i]; if (ch === '(') depth++; else if (ch === ')') depth--;
+      else if (ch === ',' && depth === 0) { if (comma !== -1) return null; comma = i; }
+    }
+    if (comma < 0) return null;
+    const a = structuredMexpr(fn[2].slice(0, comma)), b = structuredMexpr(fn[2].slice(comma+1));
+    const f = fn[1].toLowerCase() === 'min' ? Math.min : Math.max;
+    return a && b && ((c,u) => f(a(c,u),b(c,u)));
+  }
+  if (/^\d+$/.test(s) && Number.isSafeInteger(+s)) return () => +s;
+  if (/[+\-*×(),=;]/.test(s)) return null;
+  for (const [re,g] of MQ) { const m = s.match(re); if (m) return (c,u) => g(c,u,m); }
+  return null;
+}
+function legacyMexpr(text) {
   let s = text.replace(/\s+/g, '');
   while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
   for (const [re, g] of MQ) { const m = s.match(re); if (m) return (c, u) => g(c, u, m); }   // 통째로 한 양("감소한AP+DP합")
