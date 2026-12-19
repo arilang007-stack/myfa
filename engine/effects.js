@@ -172,7 +172,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     }
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
-    const limited = limitedDamage(row), actualValue = limited ? limited.damage : value;
+    const limited = limitedEffect(row), actualValue = limited ? limited.value : value;
     if (limited) T = T.slice(0, Math.max(0, Math.floor(limited.amount(c, null))));
     const mv = magicValue(op, actualValue);
     // 개수 제한 피해는 대상을 먼저 고르고 피해량을 함께 계산한다.
@@ -840,6 +840,8 @@ const COND_RULES = [
   [/^(아군|적군|적)필드유닛수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => Ck(c => cmp(fieldU(sideOf(c,m[1])).length,m[2],+m[3]))],
   [/^(AP|DP|HP)코인수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind === 'U' && cmp((u.coinEff || u.coin || {})[m[1].toLowerCase()]?.n || 0,m[2],+m[3]))],
   [/^(AP|DP|HP)(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind==='U' && cmp(c.H.stat(u,m[1].toLowerCase()),m[2],+m[3]))],
+  [/^(아군|적군|적)(필드)?유닛수(≤|<=|≥|>=|<|>|=)(아군|적군|적)(필드)?유닛수$/, m =>
+    Ck(c=>cmp(fieldU(sideOf(c,m[1])).length,m[3],fieldU(sideOf(c,m[4])).length))],
 ];
 // st = 상태 효과 행(on_status_start/end): 상태 이름을 다시 적은 조각("중급강화상태 부여", "status=세력")은 설명으로 봄
 export function parseCond(cond, st = false) {
@@ -1438,6 +1440,8 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [new RegExp('^(아군|적군|적)(필드)?'+AT+'속성유닛수$'), (c,u,m) =>
+    fieldU(sideOf(c,m[1])).filter(x=>cdOf(c,x).at===m[3]).length],
   // 핸드가 짧은 배열이어도 고정 슬롯 수로 빈 칸을 센다.
   [/^아군핸드빈(공간|칸)수$/, c => Math.max(0, HAND_SIZE - handCount(c.me))],
   [/^적(군)?핸드빈(공간|칸)수$/, c => Math.max(0, HAND_SIZE - handCount(c.foe))],
@@ -1454,7 +1458,7 @@ const MQ = [
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
   [/^적(군)?필드유닛수$/, c => fieldU(c.foe).length], [/^아군필드유닛수$/, c => fieldU(c.me).length],   // 3-19
   [/^자신의유지비\+(\d+)$/, (c, u, m) => (u ? upOf(c, u) : 0) + +m[1]], [/^자신의유지비$/, (c, u) => (u ? upOf(c, u) : 0)],   // 대상 유닛의 유지비
-  [/^아군(필드)?(.+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => (c.S.cards[x.card.id].sk || '').split('/').some(k => k.startsWith(m[2]))).length],
+  [/^아군(필드)?([^+\-*×(),;=<>]+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => (c.S.cards[x.card.id].sk || '').split('/').some(k => k.startsWith(m[2]))).length],
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
   [/^감소된AP$/, (c, u) => (u && u.lastCut) || 0],   // 3-23: 희생방어(앞 단계가 줄인 AP, 같은 유닛)
   [/^아군핸드유닛레벨합$/, c => handCd(c, c.me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0)],   // 3-23: 하이딩어택
@@ -1480,7 +1484,7 @@ MQ.push(
   }],
   [/^적(군)?유닛수$/, c => fieldU(c.foe).length], [/^아군유닛수$/, c => fieldU(c.me).length],   // 3-24: 오아시스발견 계열
   [/^적군덱수$/, c => c.foe.deck.length], [/^아군덱수$/, c => c.me.deck.length],
-  [/^아군(?!필드|핸드)(\S+?)유닛수$/, (c, u, m) => fieldU(c.me).filter(x => inGroup(cdOf(c, x), m[1], '종족')).length],   // 3-24: 정령의춤(아군 페어리 유닛 수)
+  [/^아군(?!필드|핸드)([^\s+\-*×(),;=<>]+?)유닛수$/, (c, u, m) => fieldU(c.me).filter(x => inGroup(cdOf(c, x), m[1], '종족')).length],   // 3-24: 정령의춤(아군 페어리 유닛 수)
   [/^각대상(유닛)?상태수$/, (c, u) => (u && u.st ? u.st.length : 0)],
   [/^소각장유닛수$/, c => c.me.grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'U').length],
 );
@@ -1593,20 +1597,25 @@ function magicValue(op, value) {
   }
   return null;
 }
-// 일반 피해와 대상 수는 별개로 해석한다. 알려진 플레이어 수량이나 정수만 허용.
-function limitedDamage(row) {
+// 대상 수와 효과 값을 별개로 해석한다. 알려진 플레이어 수량 및 단순 합·차만 허용.
+function limitedEffect(row) {
   const [trigger,,target,op,value,dur]=row;
-  if(trigger!=='activated'||op!=='deal_damage'||dur!=='instant'||!['all_allies','all_enemies'].includes(target))return null;
+  if(trigger!=='activated'||!['deal_damage','modify_stats','set_stats','apply_status'].includes(op)||!['all_allies','all_enemies'].includes(target))return null;
+  if(op==='deal_damage' ? dur!=='instant' : !parseDuration(dur))return null;
   const pieces=value.split(';').map(x=>x.trim()), counts=pieces.filter(x=>x.startsWith('count='));
   if(counts.length!==1)return null;
   const raw=counts[0].slice(6).replace(/\s+/g,'');
-  if(!/^(?:\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?유닛수|필드빈(?:공간|칸)수))$/.test(raw))return null;
+  const atom='(?:\\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?(?:'+AT+'속성)?유닛수|필드빈(?:공간|칸)수))';
+  if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw))return null;
   const amount=mexpr(raw), parts=pieces.filter(x=>!x.startsWith('count='));
   const keys=parts.map(x=>x.split('=')[0]);
   if(new Set(keys).size!==keys.length||keys.includes('order')&&keys.includes('type'))return null;
-  const damage=parts.join(';');
-  if(!amount||!(parseDamage(damage)||magicValue(op,damage)))return null;
-  return {amount,damage};
+  const actual=parts.join(';');
+  const recognized=op==='deal_damage' ? parseDamage(actual)||magicValue(op,actual)
+    : op==='apply_status' ? /^status=[^;]+(?:;turns=\d+)?$/.test(actual) && STATUS[statusArg(actual,dur)?.name]
+    : parseStatValue(actual)||magicValue(op,actual);
+  if(!amount||!recognized)return null;
+  return {amount,value:actual};
 }
 const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환|ap<->dp|AP↔DP)$/;
 // 지원 여부(비전투). undefined = 이 장치와 상관없는 행
@@ -1653,7 +1662,7 @@ function magicSupported(row) {
   if (op === 'move_card' && (MAGIC_BOUNCE.test(value) || MAGIC_REVIVE.test(value))) return true;   // 3-19: 적 필드 마법1을 적 핸드로
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
-  if (limitedDamage(row)) return true;
+  if (limitedEffect(row)) return true;
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
   return undefined;
 }

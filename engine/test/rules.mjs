@@ -1713,4 +1713,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const row=['activated','','all_enemies','deal_damage','count=알수없는값;damage=1','instant','X',''];
   eq('제한 피해: 알 수 없는 수량 미지원',supported(row,'M')===true,false);
 }
+// 3-31: 공통 수량 제한을 상태·능력치에 재사용.
+{
+  const run=(op,value,cond='',n=1)=>{
+    const S=setup();S.cards={...T,U:{...T.U,at:'금속'},V:{...T.V,at:'숲'}};S.effects={A2:[['activated',cond,'all_enemies',op,value,op==='apply_status'?'instant':'n_turns:1','LIMIT_GENERIC','']]};initCards(S.cards,S.effects);
+    put(S,0,'A2',0);for(let i=0;i<n;i++)put(S,0,'U',i+1);
+    act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);const B=S.players[1];let got=null;
+    const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='LIMIT_GENERIC'))got=B.field.filter(Boolean).map(u=>[stat(u,'ap'),stat(u,'hp'),(u.st||[]).some(t=>t.name==='행동불능')]);return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('수량 제한: 속성 개수만큼 능력치 변화',run('modify_stats','hp=-2;count=아군 필드 금속 속성 유닛 수','',2).map(x=>x[1]),[7,7,9]);
+  eq('수량 제한: 전체 수의 차만큼 상태 적용',run('apply_status','status=행동불능;count=적군 유닛 수-아군 필드 유닛 수','적군 필드 유닛 수 > 아군 필드 유닛 수',1).map(x=>x[2]),[true,true,false]);
+  eq('수량 제한: 수의 차가 0이면 미적용',run('apply_status','status=행동불능;count=적군 유닛 수-아군 필드 유닛 수','적군 필드 유닛 수 > 아군 필드 유닛 수',3).map(x=>x[2]),[false,false,false]);
+  eq('수량 수식: 두 진영 유닛 수를 덧셈으로 계산',run('modify_stats','ap=+(아군유닛수+적군유닛수)','',1).map(x=>x[0]),[4,4,4]);
+  const r=['activated','','all_enemies','apply_status','status=미등록상태;count=1','instant','X',''];
+  eq('수량 제한: 미등록 상태 미지원',supported(r,'M')===true,false);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
