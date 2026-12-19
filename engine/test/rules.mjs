@@ -1106,5 +1106,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('매직인플렉션: 적 마법 있음(자기 포함 2 ≥ 유닛 2) → 양쪽 필드 비어짐', runIt(true), [0, 0]);
     eq('매직인플렉션: 자기만(1 < 유닛 2) → 아무 일 없음(유닛 1+1)', runIt(false), [1, 1]);
     eq('매직인플렉션 지원', supported(FX.MI[0], 'M'), true); }
+
+  { // 3-23: 블리자드스톰 = 아군 필드 빈 칸 수만큼 눈보라(마법)를 다음 칸에 생성, 뒤 카드는 밀림, 밀 칸이 없으면 멈춤
+    const BC = { ...T, BS: { n: '블리자드', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, SN: { n: '눈보라', t: 'M', lv: 1, tm: '공방', cost: { a: {}, t: 1 } } };
+    const FX = { BS: [['activated', '', 'ally_empty_slot', 'create_card', 'card=눈보라;count=아군 필드 빈 공간 수;to=다음 위치', 'instant', 'BS1', '']] };
+    const run = mine => {
+      const S = setup(); S.cards = BC; S.effects = FX; initCards(BC, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); S.players.forEach(P => { P.back = []; });
+      act(S, { t: 'ready' }); act(S, { t: 'ready' });
+      return S.log.filter(e => e.e === 'magic').map(e => BC[e.id].n);
+    };
+    eq('블리자드스톰: 필드 5칸 중 자기 칸 뒤 4칸이 비어 눈보라 4장', run(['BS']), ['블리자드', '눈보라', '눈보라', '눈보라', '눈보라']);
+    eq('블리자드스톰: 뒤 유닛은 밀려나고(칸 1~4에 유닛+눈보라 3장), 발동 4번', run(['BS', 'V', null, null]).length, 4);
+    eq('블리자드스톰: 뒤가 꽉 차면 생성 없음', run(['BS', 'V', 'V', 'V', 'V']), ['블리자드']);
+    eq('블리자드스톰 지원', supported(FX.BS[0], 'M'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -1429,6 +1429,7 @@ function magicSupported(row) {
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
+  if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) return cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M') ? true : 'value';   // 3-23: 블리자드스톰
   if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) return parseDuration(dur)?.until === 'perm' ? true : 'duration';   // 3-21: 소드포징
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
   if (op === 'create_card' && target === 'next_enemy_field_unit' && FOE_MAGIC.test(value)) return cardArg('card=' + value.match(FOE_MAGIC)[1], 'M') ? true : 'value';   // 3-20: 천계의심판
@@ -1444,6 +1445,7 @@ function magicSupported(row) {
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
 const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
 // 3-21: 아이템 수치 영구 증가(소드포징). 아이템이 주는 공/방/체가 +N → 유닛 능력치에 +N, 그 아이템이 있는 동안만(아이템이 바뀌면 사라짐). Claude 판단
 const ITEMV = /^item_(ap|dp|hp)=[+\-]\d+(;item_(ap|dp|hp)=[+\-]\d+)*$/;
@@ -1525,6 +1527,17 @@ function magicRun(S, H, owner, row, c, ctx) {
     const hid = L[0] && L[0].id;
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
+  }
+  if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) {   // 3-23 블리자드스톰(Claude 판단): 아군 필드 빈 칸 수만큼 마법 카드를 쓴 칸 바로 다음 칸에 하나씩 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 거기서 멈춤(천계의심판·마법복제와 같은 규칙). 빈 칸 수는 발동한 마법이 비운 칸까지 세도 결과가 같음(그 칸은 생성 위치보다 앞이라 뒤로 밀 수 없음)
+    const id = cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M'), F = me.field, at = c.mslot == null ? -1 : c.mslot + 1;
+    let n = F.filter(x => !x).length, made = 0;
+    while (id && at >= 0 && made < n) {
+      const end = F.findIndex((x, i) => !x && i >= at); if (end < 0) break;
+      for (let i = end; i > at; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
+      F[at] = { kind: 'M', card: { id, k: S.uid++, made: true }, slot: at, lv: S.cards[id].lv || 0, owner: me.i, acted: false, placedTurn: S.turn };
+      H.ev({ e: 'magicMade', p: me.i, id, slot: at }); made++;
+    }
+    return { ok: true, n: made, killed: 0 };
   }
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) {   // 3-20(사용자 확정 12-19): 바로 뒤 칸 마법을 복사해 그 칸에 생성, 뒤 카드는 한 칸씩 밀림, 빈칸이 없으면 복사 안 됨
     const x = nextMagic(c), F = me.field, at = c.mslot + 1, end = F.findIndex((y, i) => !y && i > at);
