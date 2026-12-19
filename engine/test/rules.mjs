@@ -2067,11 +2067,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const u=S.players[0].field[0],P=S.players[1],v=P.field[2],other=P.field[4];
     S.players[0].field[0]=null;
     runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
-    eq('21 적 능력 삭제: 조건 만족 첫 유닛의 첫 능력만',[v.shGone,other.shGone??[]],[[0],[]]);
+    eq('21 적 능력 삭제: 조건 만족 첫 유닛의 섀도우 능력 전부(사용자 확정 12-19)',[v.shGone,other.shGone??[]],[[0,1],[]]);
     runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
-    eq('21 적 능력 삭제: 이미 삭제된 번호 제외',[v.shGone,other.shGone??[]],[[0,1],[]]);
+    eq('21 적 능력 삭제: 이미 삭제된 유닛은 건너뛰고 다음 유닛 전부',[v.shGone,other.shGone??[]],[[0,1],[0,1]]);
     runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
-    eq('21 적 능력 삭제: 다음 적 대상',[v.shGone,other.shGone??[]],[[0,1],[0]]);
+    eq('21 적 능력 삭제: 더 지울 능력이 없으면 변화 없음',[v.shGone,other.shGone??[]],[[0,1],[0,1]]);
     eq('21 적 능력 삭제: 지원 판정',supported(r,'U'),true);
   }
 }
