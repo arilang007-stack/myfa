@@ -702,6 +702,18 @@ function buildRule(row) {
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
   }
+  if(trigger==='on_destroy'&&target==='ally_hand_unit_one'&&op==='transform_card'&&d==='instant'&&!cond&&value==='파괴시킨 유닛으로 교체 (소울 유지)'){
+    const make=(c,me,H)=>{
+      const id=c.foe?.card.id,cd=id&&c.S.cards[id],h=handTargets(c.S,me.owner,target,op)[0];
+      if(cd?.t!=='U'||!h)return 0;
+      const old=c.S.cards[h.id],k=h.costOv||old.cost||{a:{},t:old.lv||0};
+      const cost={a:{...k.a},t:k.t+(h.costAdd||0)},lv=h.lvOv??old.lv??cost.t;
+      h.id=id;h.costOv=cost;h.lvOv=lv;h.lvPerm=true;
+      delete h.hm;delete h.affOv;delete h.costAdd;
+      H.ev({e:'handFx',p:me.owner,id,op});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&
       /^자신파괴(?:시)?$/.test(cond.replace(/\s+/g,''))&&value.replace(/\s+/g,'')==='자신과같은소속'){
     const make=(c,me,H)=>{

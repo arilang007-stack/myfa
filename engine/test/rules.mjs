@@ -2574,4 +2574,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.back=[];giveStatus(S,H,v,'시험상태',3,'U','TEST38');eq('38 생성 속성 없음은 단일 조건 불충족',v.noAbility,true);
   eq('38 기존 상태 자체 유지',u.st.length,1);eq('38 지원 판정',supported(r,'U'),true);
 }
+// 묶음 39: 전투 상대를 참조하여 핸드 카드 종류를 변경하되 원래 비용 유지
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','','ally_hand_unit_one','transform_card','파괴시킨 유닛으로 교체 (소울 유지)','instant','TEST39',''];
+  const S=setup();S.cards={...T,V:{...T.V,lv:3,cost:{a:{불:1},t:3}}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});S.players[1].soul.a.불=1;put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  P.field[0]=null;P.hand=[card('L'),null,card('K'),card('U'),null,null];
+  const h=P.hand[2];h.costOv={a:{물:1},t:2};h.lvOv=2;
+  runSkills(S,H,u,null,['on_destroy'],null,fx);eq('39 상대 미존재시 무변경',h.id,'K');
+  runSkills(S,H,u,v,['on_destroy'],null,fx);
+  eq('39 핸드 첫 유닛만 교체하고 비용 유지',[h.id,h.lvOv,h.costOv,P.hand[3].id,P.hand[1]],[v.card.id,2,{a:{물:1},t:2},'U',null]);
+  eq('39 원본 상대 카드 비용 불변',S.cards.V.cost,{a:{불:1},t:3});
+  eq('39 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
