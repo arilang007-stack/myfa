@@ -1752,4 +1752,23 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S,{t:'ready'});eq('정수 수식: 상태 종료 후 영구 수치 변동',got,[4,12]);
   }
 }
+// 3-33: 공통 두 참조 수치 교환 및 구조화된 레벨 선택. 기존 시험 카드만 사용.
+{
+  const swap=expr=>{
+    const S=setup();S.effects={A2:[['activated','','both_sides','swap_stats',expr,'n_turns:1','PAIR','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);put(S,0,'U',2);const a=S.players[0].field[2];a.base.ap=2;
+    act(S,{t:'ready'});put(S,1,'V',3);const b=S.players[1].field[3];
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='PAIR'))got=[stat(a,'ap'),stat(b,'hp'),a.mods.map(x=>x.until),b.mods.map(x=>x.until)];return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('두 수치 교환: 순번과 빈칸, 원래 두 값을 동시에 교체',swap('ally1.ap<->enemy1.hp'),[9,2,['turn'],['turn']]);
+  eq('두 수치 교환: 참조 대상 없으면 양쪽 모두 유지',swap('ally2.ap<->enemy1.hp'),[2,9,[],[]]);
+  {
+    const S=setup();S.effects={A2:[['activated','양 진영 필드 유닛 중 레벨 2 또는 3','both_sides','destroy','condition=level in {2,3}','instant','LEVELS','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);put(S,0,'U',1);put(S,0,'U',3);S.players[0].field[1].lv=2;
+    act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);S.players[1].field[0].lv=3;
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='LEVELS'))got=S.players.map(P=>P.field.map(u=>u?.lv??null));return push(...es);};
+    act(S,{t:'ready'});eq('레벨 목록 선택: 지정된 레벨만 양 진영에서 제거',got,[[null,null,null,1,null],[null,null,1,null,null]]);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

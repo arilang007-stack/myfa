@@ -171,6 +171,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       step[eid] = { ok: true, n: made, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: made }); continue;
     }
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
+    const levels=op==='destroy'&&levelList(value);if(levels)T=T.filter(u=>levels.has(u.lv));
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
     const limited = limitedEffect(row), actualValue = limited ? limited.value : value;
     if (limited) T = T.slice(0, Math.max(0, Math.floor(limited.amount(c, null))));
@@ -842,6 +843,8 @@ const COND_RULES = [
   [/^(AP|DP|HP)(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind==='U' && cmp(c.H.stat(u,m[1].toLowerCase()),m[2],+m[3]))],
   [/^(아군|적군|적)(필드)?유닛수(≤|<=|≥|>=|<|>|=)(아군|적군|적)(필드)?유닛수$/, m =>
     Ck(c=>cmp(fieldU(sideOf(c,m[1])).length,m[3],fieldU(sideOf(c,m[4])).length))],
+  [/^(아군|적군|적|양진영)필드유닛중레벨(\d+(?:또는\d+)+)$/, m => F((c,u)=>
+    u.kind==='U'&&(m[1]==='양진영'||u.owner===sideOf(c,m[1]).i)&&m[2].split('또는').map(Number).includes(u.lv))],
 ];
 // st = 상태 효과 행(on_status_start/end): 상태 이름을 다시 적은 조각("중급강화상태 부여", "status=세력")은 설명으로 봄
 export function parseCond(cond, st = false) {
@@ -1637,6 +1640,30 @@ function limitedEffect(row) {
   if(!amount||!recognized)return null;
   return {amount,value:actual};
 }
+// 교환은 두 유닛의 서로 다른 능력치에도 적용할 수 있다. 양쪽 원래 값을 먼저 읽는다.
+function statPair(row) {
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='activated'||cond||target!=='both_sides'||op!=='swap_stats'||!/^n_turns:[1-9]\d*$/.test(dur))return null;
+  const m=value.match(/^(ally|enemy)([1-9]\d*)\.(ap|dp|hp)<->(ally|enemy)([1-9]\d*)\.(ap|dp|hp)$/);
+  return m&&{a:[m[1],+m[2]-1,m[3]],b:[m[4],+m[5]-1,m[6]],dur:parseDuration(dur)};
+}
+function runStatPair(S,H,c,row,ctx) {
+  const p=statPair(row);if(!p)return null;
+  const get=r=>fieldU(r[0]==='ally'?c.me:c.foe)[r[1]];
+  const a=get(p.a),b=get(p.b);if(!a||!b)return {ok:true,n:0,killed:0};
+  const ka=p.a[2],kb=p.b[2];if(a===b&&ka===kb)return {ok:true,n:0,killed:0};
+  const av=H.stat(a,ka),bv=H.stat(b,kb);
+  for(const [u,k,v] of [[a,ka,bv],[b,kb,av]]) {
+    if(k==='hp')u.dmg=0;
+    u.mods.push({s:k,set:v,until:p.dur.until,turns:p.dur.turns,src:ctx.src,post:!!u.flips});
+  }
+  let killed=0;
+  for(const u of new Set([a,b]))if(H.stat(u,'hp')<=0&&!hpProtected(u)&&S.players[u.owner].field[u.slot]===u){H.destroy(S.players[u.owner],u,'effect');killed++;}
+  return {ok:true,n:new Set([a,b]).size,killed};
+}
+function levelList(value) {
+  const m=value.match(/^condition=level in \{(\d+(?:,\s*\d+)*)\}$/);return m&&new Set(m[1].split(',').map(Number));
+}
 const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환|ap<->dp|AP↔DP)$/;
 // 지원 여부(비전투). undefined = 이 장치와 상관없는 행
 function magicSupported(row) {
@@ -1681,6 +1708,8 @@ function magicSupported(row) {
   if (SYM_OPS.has(op)) return symParse(op, value) ? (symDur(dur) ? true : 'duration') : 'value';   // 3-11
   if (op === 'move_card' && (MAGIC_BOUNCE.test(value) || MAGIC_REVIVE.test(value))) return true;   // 3-19: 적 필드 마법1을 적 핸드로
   if (op === 'destroy' && /^(count=all|target=(아군|적군?) 필드 유닛\s?1|count=아군 파괴 유닛 수)$/.test(value)) return true;
+  if (op==='destroy'&&levelList(value)) return true;
+  if (statPair(row)) return true;
   if (op === 'swap_stats') return SWAP.test(value) ? (parseDuration(dur) ? true : 'duration') : 'value';
   if (limitedEffect(row)) return true;
   if (magicValue(op, value)) return (op === 'deal_damage' || parseDuration(dur)) ? true : 'duration';
@@ -1783,6 +1812,7 @@ function runBoardAction(S, H, owner, row, c) {
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
   const board = runBoardAction(S, H, owner, row, c); if (board) return board;
+  const pair=runStatPair(S,H,c,row,ctx);if(pair)return pair;
   if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)
     if (row[1].trim() === '적군 덱 수 > 아군 덱 수' && !(foe.deck.length > me.deck.length)) return { ok: false, n: 0, killed: 0 };
     const k = value.match(/count=([^;]+);when=next_turn$/)[1], f = /^\+?\d+$/.test(k) ? () => +k : mexpr(k);
