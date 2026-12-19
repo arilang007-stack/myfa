@@ -452,6 +452,7 @@ function condAtom(a) {
   if (/^적핸드빈공간(이)?(있음|존재)?$/.test(a)) return { f: c => !handFull(c.S.players[c.foe.owner]), foe: true };
   if (/^대상레벨이자신이하$/.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
   if ((m = a.match(/^상대(의)?(AP|DP|HP)(가)?(≥|>=|=|>|<|≤)(\d+)(이상)?$/))) { const k = m[2].toLowerCase(), o = m[6] ? '≥' : m[4]; return { f: c => cmp(c.stat(c.foe, k), o, +m[5]), foe: true }; }
+  if ((m = a.match(/^상대유닛이(AP|DP|HP)(\d+)이상$/))) { const k=m[1].toLowerCase(), n=+m[2]; return { f:c=>c.stat(c.foe,k)>=n, foe:true }; }
   if ((m = a.match(/^상대의(AP|DP|HP)가(\d+)이상$/))) { const k = m[1].toLowerCase(); return { f: c => c.stat(c.foe, k) >= +m[2], foe: true }; }
   if ((m = a.match(/^(자신의)?(AP|DP|HP)(>|≥|>=|=)(\d+)$/))) { const k = m[2].toLowerCase(); return { f: c => cmp(c.stat(c.me, k), m[3], +m[4]) }; }
   if (/^상대(유닛의)?공방체합(이)?(>20|20초과)$/.test(a)) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > 20, foe: true };

@@ -2506,4 +2506,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('33 능력 제거된 아군과 상대는 제외',stat(u,'hp'),hp+1);
   eq('33 동일 능력 수식 지원',supported(r,'U'),true);
 }
+// 묶음 34: 상대의 현재 방어력 하한 조건
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','상대 유닛이 DP1이상','self','modify_stats','ap=+2;hp=+1','this_attack','TEST34',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],foe=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};
+  const fire=f=>runSkills(S,H,u,f,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  const original=[stat(u,'ap'),stat(u,'hp')];
+  fire(foe);fire(null);eq('34 방어 수치 미달 또는 상대 없음',[stat(u,'ap'),stat(u,'hp')],original);
+  foe.mods.push({s:'dp',d:1,until:'turn'});fire(foe);
+  eq('34 방어 수치 경계 충족 시 공격자 강화',[stat(u,'ap'),stat(u,'hp')],[original[0]+2,original[1]+1]);
+  eq('34 상대 수치 조건 지원',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
