@@ -754,6 +754,7 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(op==='destroy'&&target==='all_enemies'&&value==='조건 일치 적군 필드 유닛 전체'&&cond.replace(/\s+/g,'')==='적군필드유닛레벨=자신유지비')value='';
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
@@ -1793,6 +1794,7 @@ const sameKey = (c, u, key) => { const a = cdOf(c, u)[key], b = cdOf(c, c.me)[ke
 const nextFoe = c => { const s = c.fx.foeSlot ?? (c.foe ? c.foe.slot : -1); return fieldU(c.S.players[1 - c.me.owner]).find(x => x.slot > s && x !== c.foe); };
 function condAtom9(a) {
   let m;
+  if (a === '적군필드유닛레벨=자신유지비') return { f:()=>true, tf:(c,u)=>u.owner!==c.me.owner&&u.lv===upkeepOf(c.S,c.me) };
   if (a === '자신제외') return { f: () => true, tf: (c, u) => u !== c.me };
   if (a === '자신과같은소속') return { f: () => true, tf: (c, u) => sameKey(c, u, 'aff') };
   if (a === '자신과같은종족') return { f: () => true, tf: (c, u) => sameKey(c, u, 'race') };

@@ -2614,4 +2614,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,u,null,['on_kill'],null,fx);eq('41 같은 이름 지정 등급으로 교체',[calls,P.field[0].card.id],[['V'],'V']);
   eq('41 지원 판정',supported(r,'U'),true);
 }
+// 묶음 42: 현재 유지비와 레벨 비교를 통한 대상 선별
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','적군 필드 유닛 레벨=자신 유지비','all_enemies','destroy','조건 일치 적군 필드 유닛 전체','instant','TEST42',''];
+  const S=setup();S.cards={...T,U:{...T.U,up:1},V:{...T.V,lv:2,cost:{a:{},t:2}}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0];u.upd=1;P.field[0]=null;
+  const H={stat,ev:e=>S.log.push(e),destroy:(p,x)=>{p.field[x.slot]=null;}};
+  Q.field[2].sym.hp='★';runSkills(S,H,u,Q.field[0],['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('42 현재 유지비와 일치하는 보호 없는 유닛만 선택',Q.field.map(x=>x?.card.id??null),['K',null,'V',null,null]);
+  eq('42 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
