@@ -425,7 +425,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else return 'value';
     return { phase: 'pre', run: c => { c.fx.reduce += f(c); } };
   }
-  if (op === 'swap_stats') return /^(AP↔HP|AP와 HP 교환)$/.test(value) ? { phase: 'pre', run: (c, u, H) => {
+  if (op === 'swap_stats') return /^(AP↔HP|AP와 HP 교환|ap<->hp)$/.test(value) ? { phase: 'pre', run: (c, u, H) => {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
   } } : 'value';
   // 능력 제거(봉인 등): 능력 = 섀도우·히어로·강화능력·상태부여(카드 원문 ※). 엔진은 그 유닛의 섀도우·2차 강화를 막음(3-7)
@@ -735,6 +735,7 @@ const COND_RULES = [
   [/^아군필드유닛수=(\d+)$/, m => Ck(c => fieldU(c.me).length === +m[1])],
   [/^(자신외아군필드유닛없음|아군필드유닛=자신뿐)$/, () => Ck(c => fieldU(c.me).every(u => u === c.self))],
   [/^아군필드빈공간존재$/, () => Ck(c => c.me.field.some(x => !x))],
+  [/^아군필드빈공간수$/, () => N],   // 3-23: 불소나기(수를 말하는 조각, 개수는 값에서 셈)
   [/^적군필드빈칸=0$/, () => Ck(c => c.foe.field.every(Boolean))],
   [/^적필드마법존재$/, () => Ck(c => c.foe.field.some(x => x && x.kind === 'M'))],
   [/^아군필드아이템장착유닛(\d+)이상$/, m => Ck(c => fieldU(c.me).filter(u => u.item).length >= +m[1])],
@@ -1399,6 +1400,7 @@ const MQ = [
   [/^각대상(유닛)?(자신)?의?(AP|DP|HP)$/, (c, u, m) => (u ? c.H.stat(u, m[3].toLowerCase()) : 0)],   // 3-23: 어검술
   [/^아군남은(.+)소울수$/, (c, u, m) => (c.me.soul && c.me.soul.a && c.me.soul.a[m[1]]) || 0],   // 3-23: 페어리소환(속성 소울 수)
   [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
+  [/^적(군)?유닛1카드이름글자수$/, c => { const u = fieldU(c.foe)[0]; return u ? c.S.cards[u.card.id].n.replace(/\s+/g, '').length : 0; }],   // 3-23: 신의외침(띄어쓰기 뺀 글자 수)
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
 function mexpr(text) {
@@ -1444,6 +1446,7 @@ function magicValue(op, value) {
   if (op === 'deal_damage') {
     if (parseDamage(value)) return null;
     let m;
+    if ((m = value.match(/^staged=(.+)$/))) { const f = mexpr(m[1]); return f && ((c, u) => `damage=${Math.max(0, f(c, u))};order=DP→HP`); }   // 3-23: 신의외침(방체 단계별 DP→HP)
     if ((m = value.match(/^hp=round\((.+)\/(\d+)\)$/))) { const f = mexpr(m[1]), k = +m[2]; return f && k > 0 && ((c, u) => `hp=${Math.max(0, Math.floor(f(c, u) / k + 0.5))}`); }   // 3-23: 집중공격(소수점 이하 반올림)
     if ((m = value.match(/^hp=(.+)$/))) { const f = mexpr(m[1]); return f && ((c, u) => `hp=${Math.max(0, f(c, u))}`); }
     if ((m = value.match(/^(damage|physical_damage)=([^;]+)(;(order|type)=.+)?$/))) { const f = mexpr(m[2]), rest = m[3] || ''; return f && parseDamage(`${m[1]}=1${rest}`) && ((c, u) => `${m[1]}=${Math.max(0, f(c, u))}${rest}`); }   // 숫자로 바꿨을 때 읽히는 꼴만
@@ -1470,6 +1473,8 @@ function magicSupported(row) {
   if (op === 'set_stats' && target === 'all_allies' && GFILT.test(value)) { const g = value.match(GFILT); return parseStatValue(g[1]) && known(g[2], g[3]) ? (parseDuration(dur) ? true : 'duration') : 'value'; }   // 3-23: 생물연구소(값 끝의 "filter=아군 필드 X 종족 유닛")
   if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) return true;   // 3-23: 거스트윈드
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && value === HIDEV) return true;   // 3-23: 하이딩어택
+  if (op === 'deal_damage' && target === 'all_enemies' && value === JIHAD) return true;   // 3-23: 지하드
+  if (op === 'move_card' && target === 'enemy_field_unit_1' && value === 'to=상대방 덱 맨 위') return true;   // 3-23: 리콜
   if (op === 'create_card' && target === 'ally_discard_pile' && BONES.test(value)) return cardArg('card=스켈톤', 'U') ? true : 'value';   // 3-23: 고대유골발견
   if (op === 'equip_card' && target === 'ally_field_unit_1' && HANDEQ.test(value)) return true;   // 3-23: 군수물자보급
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) return true;   // 3-23: 장비제작
@@ -1494,6 +1499,7 @@ const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src 
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
 const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3-23 불의가루
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
+const JIHAD = 'N=max(0, 아군 핸드 카드 수 - 아군 필드 유닛 수);대상=적군 필드 유닛 앞에서 N장;damage=각각 N(HP)';
 const HIDEV = 'damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP', BONES = /^card=스켈톤;count=아군 소각장 지형 수\+2;to=아군 소각장 맨 위$/;
 const GUST = 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로';
 const GFILT = /^(.+?);filter=아군 필드 (\S+) (종족|소속) 유닛$/;
@@ -1501,7 +1507,7 @@ const H0 = (c, u) => c.H.stat(u, 'hp');
 const HANDEQ = /^card=아군 핸드 아이템 1;from=ally_hand$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
-const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
+const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=(다음 위치|next_location)$/;
 const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
 // 3-21: 아이템 수치 영구 증가(소드포징). 아이템이 주는 공/방/체가 +N → 유닛 능력치에 +N, 그 아이템이 있는 동안만(아이템이 바뀌면 사라짐). Claude 판단
 const ITEMV = /^item_(ap|dp|hp)=[+\-]\d+(;item_(ap|dp|hp)=[+\-]\d+)*$/;
@@ -1620,6 +1626,18 @@ function magicRun(S, H, owner, row, c, ctx) {
     const n = handCd(c, me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0), T = fieldU(foe).slice(0, 2); let killed = 0;
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${n};order=AP→DP→HP`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
     return { ok: true, n: T.length, killed };
+  }
+  if (op === 'deal_damage' && target === 'all_enemies' && value === JIHAD) {   // 3-23 지하드(Claude 판단): N = 아군 핸드 카드 수 − 아군 필드 유닛 수(0 이상). 적 필드 앞 N장 유닛에게 각각 HP 직접 피해 N
+    const n = Math.max(0, handCount(me) - fieldU(me).length), T = fieldU(foe).slice(0, n); let killed = 0;
+    for (const u of T) { apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
+    return { ok: true, n: T.length, killed };
+  }
+  if (op === 'move_card' && target === 'enemy_field_unit_1' && value === 'to=상대방 덱 맨 위') {   // 3-23 리콜(Claude 판단): 적 필드 첫 유닛을 원본 카드로 그 주인의 덱 맨 위로(아이템은 소각장). 덱 맨 위 = 다음에 뽑는 카드
+    const u = fieldU(foe)[0];
+    if (!u) return { ok: true, n: 0, killed: 0 };
+    foe.field[u.slot] = null; if (u.item) foe.grave.push(u.item);
+    foe.deck.unshift({ id: u.card.id, k: S.uid++ }); H.ev({ e: 'toDeck', p: foe.i, id: u.card.id });
+    return { ok: true, n: 1, killed: 0 };
   }
   if (op === 'create_card' && target === 'ally_discard_pile' && BONES.test(value)) {   // 3-23 고대유골발견(Claude 판단): 아군 소각장의 지형 카드 수+2장의 스켈톤 유닛 카드를 소각장 맨 위(끝)에 쌓음. 쓴 마법은 지형이 아니라 세지 않음
     const id = cardArg('card=스켈톤', 'U'), n = me.grave.filter(x => c.S.cards[x.id].t === 'L').length + 2;

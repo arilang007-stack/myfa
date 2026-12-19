@@ -223,6 +223,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   { const mush = st => duel({ st, fx: [row('on_attack', 'AP 1 이상 공격, 자신의 DP가 0이 아님', 'self', 'set_stats', 'dp=0', 'this_attack'), row('on_attack', 'AP 1 이상 공격, 자신의 DP가 0이 아님', 'self', 'modify_stats', 'hp=+(감소한 DP+1)', 'this_attack')] }, { st: '4 / 0 / 20' });
     eq('머슈르멘트: DP 3→0(3 감소) → HP +4 → 반격 4를 버팀', mush('2 / 3 / 3').alive[0], true);
     eq('머슈르멘트: 원래 DP가 0이면 발동 안 함 → 반격 4에 죽음', mush('2 / 0 / 3').alive[0], false); }
+  // 3-23: 묶음 6 = 혼돈의검(공격시 AP↔HP 교환)
+  eq('혼돈의검: AP 2 / HP 6 → 교환으로 AP 6로 때림', duel({ st: '2 / 0 / 6', fx: [row('on_attack', 'AP ≥ 1', 'self', 'swap_stats', 'ap<->hp', 'this_attack')] }, { st: '0 / 0 / 20' }).hits[0][1], 6);
   // 광분: HP=1, 감소한 HP만큼 추가데미지
   { const r = duel({ st: '2 / 0 / 4', fx: [row('on_attack', '', 'self', 'set_stats', 'hp=1', 'this_attack'), row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+(감소한 HP만큼 추가 데미지);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 9' });
     eq('광분 2(+3)', r.hits[0][1], 5); }
@@ -1315,6 +1317,26 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('생물연구소: 아군 크리처 유닛만 AP 7·HP 7', run('SY', ['CR', 'P1'], ['E1'])?.my.slice(0, 2).map(u => u.slice(0, 4)), [['CR', 7, 0, 7], ['P1', 2, 0, 9]]);
     eq('묶음 4 지원', Object.keys(FX).map(k => supported(FX[k][0], 'M')), Object.keys(FX).map(() => true)); }
 
+  { // 3-23: 묶음 6 = 신의외침·지하드·리콜·불소나기
+    const mk = (n, ap, dp, hp) => ({ n, t: 'U', lv: 1, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B6 = { ...T, NG: { n: '신의외침', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, JH: { n: '지하드', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, RC: { n: '리콜', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, FS: { n: '불소나기', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, FA: { n: '파이어애로우', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+      A3: mk('내3', 3, 0, 9), E1: mk('가나다라', 1, 0, 9), E2: mk('적2', 1, 0, 9), E3: mk('적3', 1, 0, 9) };
+    const FX = {
+      NG: [['activated', '', 'enemy_field_unit_1', 'deal_damage', 'staged=적군 유닛1 카드 이름 글자 수', 'instant', 'NG', '']],
+      JH: [['activated', '', 'all_enemies', 'deal_damage', 'N=max(0, 아군 핸드 카드 수 - 아군 필드 유닛 수);대상=적군 필드 유닛 앞에서 N장;damage=각각 N(HP)', 'instant', 'JH', '']],
+      RC: [['activated', '', 'enemy_field_unit_1', 'move_card', 'to=상대방 덱 맨 위', 'instant', 'RC', '']],
+      FS: [['activated', '아군 필드 빈 공간 수', 'ally_empty_slot', 'create_card', 'card=파이어애로우;count=아군 필드 빈 공간 수;to=next_location', 'instant', 'FS', '']] };
+    const run = (mag, mine, foe, hand) => { const S = setup(); S.cards = B6; S.effects = FX; initCards(B6, FX);
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i));
+      S.players[0].hand = Array(6).fill(null); (hand || []).forEach((id, i) => { S.players[0].hand[i] = card(id); });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = { foe: S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null), deck: S.players[1].deck[0] && S.players[1].deck[0].id, slot0: !!S.players[1].field[0] }; return pu(...x); };
+      act(S, { t: 'ready' }); return { r, S }; };
+    eq('신의외침: 이름 "가나다라" 4글자 → HP 9→5', run('NG', ['A3'], ['E1', 'E2'], []).r.foe[0], 5);
+    eq('지하드: 핸드 3장 − 아군 유닛 1 = 2 → 적 앞 2장 각각 2 피해, 셋째는 그대로', run('JH', ['A3'], ['E1', 'E2', 'E3'], ['A3', 'A3', 'A3']).r.foe, [7, 7, 9]);
+    eq('지하드: 핸드가 유닛 수 이하면 피해 없음', run('JH', ['A3'], ['E1', 'E2'], ['A3']).r.foe, [9, 9, null]);
+    { const q = run('RC', ['A3'], ['E1', 'E2'], []); eq('리콜: 적 첫 유닛이 상대 덱 맨 위로(필드에서 사라짐)', [q.r.deck, q.r.slot0], ['E1', false]); }
+    eq('불소나기: 불소나기 뒤에 파이어애로우가 생겨 발동', run('FS', [], [], []).S.log.filter(e => e.e === 'magic').length > 1, true);
+  }
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
     const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };
