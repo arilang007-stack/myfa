@@ -502,6 +502,14 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
+  if (op === 'reset_stats' && target === 'all_allies' && value === '자신 제외 아군 전체 능력치 원상복구' && d0 === 'instant') {
+    return { phase:'pre', run:(c,u,H)=>{
+      if(u===c.me)return;
+      u.mods=u.mods.filter(m=>!STATS.includes(m.s)||m.until!=='turn'||['st','syn','aura'].includes(m.src)||!!(u.item&&m.src===u.item.id));
+      u.dmg=0;u.apDmg=0;u.dpDmg=0;
+      if(H.stat(u,'hp')<=0&&!hpProtected(u))H.destroy(c.S.players[u.owner],u,'effect');
+    }};
+  }
   if (op === 'modify_stats' || op === 'set_stats') {
     if (op === 'set_stats' && target === 'self') {
       const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=(?:(?:기존 )?(AP|DP|HP)|(\d+))$/));

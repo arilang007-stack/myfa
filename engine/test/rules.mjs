@@ -2520,4 +2520,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('34 방어 수치 경계 충족 시 공격자 강화',[stat(u,'ap'),stat(u,'hp')],[original[0]+2,original[1]+1]);
   eq('34 상대 수치 조건 지원',supported(r,'U'),true);
 }
+// 묶음 35: 아군의 일시적 능력치 변화 복구, 자기 및 지속 효과 보존
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','','all_allies','reset_stats','자신 제외 아군 전체 능력치 원상복구','instant','TEST35',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);
+  const [u,v,w]=S.players[0].field,foe=S.players[1].field[0];
+  u.dmg=1;foe.dmg=2;v.dmg=3;v.apDmg=1;v.dpDmg=1;
+  v.mods.push({s:'ap',d:2,until:'turn'},{s:'dp',d:2,until:'perm'},{s:'hp',d:1,until:'turns',turns:2},{s:'hp',d:2,until:'turn',src:'st'});
+  w.mods.push({s:'hp',d:-3,until:'turn'});
+  runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  eq('35 일시 변화 및 피해 복구',[stat(v,'ap'),stat(v,'dp'),stat(v,'hp'),stat(w,'hp')],[0,2,12,9]);
+  eq('35 자신과 적 피해 유지',[u.dmg,foe.dmg],[1,2]);eq('35 지속 효과 유지',v.mods.length,3);
+  eq('35 복구 효과 지원',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
