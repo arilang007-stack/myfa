@@ -2637,4 +2637,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('43 동레벨 증감 없음',fire(2,2),[1,9]);eq('43 상대 레벨이 높음',fire(2,5),[4,12]);eq('43 아군 레벨이 높음',fire(4,2),[3,11]);
   eq('43 지원 판정',supported(r,'U'),true);
 }
+// 묶음 44: 양쪽 현재 방어력과 체력 합 비교
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP1 이상; 상대 DP+HP > 자신의 DP+HP','opponent','modify_stats','ap=-(자신 유지비);hp=-(자신 유지비)','n_turns:1','TEST44',''];
+  const S=setup();S.cards={...T,U:{...T.U,up:1}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};
+  const fire=()=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  fire();eq('44 합계가 같으면 미발동',stat(v,'hp'),9);
+  v.mods.push({s:'dp',d:2,until:'turn'});fire();eq('44 상대 합계가 높을 때만 실행',stat(v,'hp'),8);
+  u.mods.push({s:'ap',set:0,until:'turn'});fire();eq('44 AP 미달은 불발',stat(v,'hp'),8);
+  eq('44 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

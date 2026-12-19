@@ -1808,6 +1808,7 @@ function condAtom9(a) {
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
   if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
   // 상대·자신 수치
+  if ((m=a.match(/^상대DP\+HP(>|<|≥|≤|=|>=|<=)자신의DP\+HP$/))) return {f:c=>cmp(c.stat(c.foe,'dp')+c.stat(c.foe,'hp'),m[1],c.stat(c.me,'dp')+c.stat(c.me,'hp')),foe:true};
   if ((m = a.match(/^상대(유닛)?(의)?공방체합>(\d+)$/))) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > +m[3], foe: true };
   if ((m = a.match(/^Lv(\d+)이하의적파괴시$/)) || (m = a.match(/^적레벨(?:≤|<=)(\d+)$/))) return { f: c => c.foe.lv <= +m[1], foe: true };
   if ((m = a.match(/^파괴한상대레벨(\d+)(?:~(\d+))?$/))) return { f: c => c.foe.lv >= +m[1] && c.foe.lv <= +(m[2] || m[1]), foe: true };
