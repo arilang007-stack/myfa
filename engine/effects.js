@@ -71,6 +71,7 @@ export function supported(row, t = null) {
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
+  if (op === 'add_bonus_damage' && t === 'M' && trigger === 'activated') return target === 'self' && /^damage=\+\d+$/.test(value) ? true : 'value';   // 3-22: 마법 "발동시 조건이면 데미지 +N"(플레어윈드): 같은 카드의 피해 행에 더함
   { const mx = magicSupported(row); if (mx !== undefined) return mx; }   // 3-10: 마법 공통 장치
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? true : 'value';
   if (op === 'modify_lp' || op === 'modify_life') return target === 'own_player' && /^(lp|life)=[+\-]\d+$/.test(value) ? true : 'value';
@@ -127,7 +128,12 @@ export function resolveTargets(S, owner, target, ctx) {
 // hooks: { ev(e), destroy(P, u, why), stat(u,k) } — game.js가 넘김
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const rows = (S.effects && S.effects[cardId]) || [];
-  const step = {}, kc = {};                                         // 효과 ID별 앞 단계 결과 {ok, n, killed, skipped} / 지금까지 이 효과가 파괴한 수(3-18)
+  const step = {}, kc = {};                                         // 효과 ID별
+  let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
+  for (const r of rows) if (r[3] === 'add_bonus_damage' && r[0] === 'activated' && triggers.includes('activated') && supported(r, 'M') === true && S.cards[cardId].t === 'M') {
+    const K0 = r[1] ? parseCond(r[1], false) : null, c0 = condCtx(S, H, owner, ctx, undefined); c0.turn = S.turn; c0.mslot = ctx.mslot;
+    if (!K0 || K0.checks.every(f => f(c0))) mbonus += +r[4].match(/\d+/)[0];
+  }
   for (let ri = 0; ri < rows.length; ri++) {
     const row = rows[ri];
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
@@ -135,7 +141,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
-    const eid = row[6], ok = supported(row);
+    const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && row[3] === 'add_bonus_damage' ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
     const K = cond ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
@@ -145,6 +151,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
     c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
+    if (op === 'add_bonus_damage' && row[0] === 'activated' && S.cards[cardId].t === 'M') { step[eid] = prev || { ok: true, n: 0, killed: 0 }; continue; }   // 위에서 미리 더함
     { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
       const P = S.players[owner];
@@ -163,7 +170,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
     const mv = magicValue(op, value);
     let killed = 0, klv;
-    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv; apply(S, H, u, op, mv ? mv(c, u) : value, dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) klv = lv0; } }
+    for (const u of T) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv; apply(S, H, u, op, mv ? mv(c, u) : (mbonus && op === 'deal_damage' ? value.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : value), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) klv = lv0; } }
     step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
     H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
   }
@@ -712,6 +719,7 @@ const COND_RULES = [
   [/^아군필드(.+?)(종족|소속)?(유닛)?(\d+)(개|장)?이상$/, m => known(m[1], m[2] || '') && Ck(c => fieldU(c.me).filter(u => inGroup(cdOf(c, u), m[1], m[2] || '')).length >= +m[4])],
   // ---- 소울·LP ----
   [/^아군남은무소울(≥|>=)(\d+)$/, m => Ck(c => c.me.soul.t >= +m[2])],
+  [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
   [/^(아군)?남은LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[3])],
@@ -1396,6 +1404,7 @@ function magicSupported(row) {
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target)) return TERR.test(value) ? true : 'value';
   if (op === 'create_card' && target === 'own_player') { if (poolIds(value)) return true; const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
   if (op === 'remove_soul' && target === 'own_player' && SOUL_ALL.test(value.replace(/\s+(?=소울)/g, ''))) return true;
+  if (op === 'deck_rule' && target === 'enemy_player' && SAND.test(value)) return nameId(value.match(SAND)[1]) ? true : 'value';   // 3-22: 모래의바다
   if (op === 'modify_lp' && target === 'enemy_player') return /^lp=[+\-]\d+$/.test(value) ? true : 'value';
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
@@ -1422,6 +1431,7 @@ const itemBoost = (u, value) => { if (!u.item) return 0; for (const p of value.s
 const BREED = 'card=두번째 위치 유닛 복사본;count=1;to=맨 뒤';
 // 종족번식(M00192, 사용자 확정 12-19): 칸이 딱 붙은(번호 연속) 동일 유닛 둘 → 앞에서부터 첫 쌍의 두 번째 유닛 기준. 동일 = 같은 카드(Claude 판단: 카드 ID가 같음)
 const adjSame = c => { const F = c.me.field; for (let i = 0; i + 1 < F.length; i++) if (F[i] && F[i + 1] && F[i].kind === 'U' && F[i + 1].kind === 'U' && F[i].card.id === F[i + 1].card.id) return F[i + 1]; return null; };
+const SAND = /^add_to_top=([^;]+);count=아군 프론트필드 빈 공간 수$/;
 const FOE_MAGIC = /^card=([^;]+);count=1;to=적 필드 다음 위치$/;
 const THROW_AP = /^amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별$/;
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
@@ -1522,6 +1532,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     const n = Math.max(0, H.stat(src, 'ap'));
     for (const u of T) apply(S, H, u, 'deal_damage', `damage=${n};type=방체 단계별`, 'instant', { src: c.src });
     return { ok: true, n: T.length, killed: 0 };
+  }
+  if (op === 'deck_rule' && target === 'enemy_player' && SAND.test(value)) {   // 3-22: 상대 덱 맨 위에 그 카드를 아군 프론트필드 빈칸 수만큼 추가(쓴 마법은 이미 비어 있음, Claude 판단)
+    const id = nameId(value.match(SAND)[1]), n = me.field.filter(x => !x).length;
+    for (let i = 0; i < n; i++) foe.deck.unshift({ id, k: c.S.uid++ });
+    return { ok: true, n, killed: 0 };
   }
   if (op === 'modify_lp' && target === 'enemy_player') { foe.lp = Math.max(0, foe.lp + +value.split('=')[1]); return { ok: true, n: 1, killed: 0 }; }
   return null;

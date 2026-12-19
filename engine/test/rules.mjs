@@ -1027,5 +1027,27 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     put(S, 0, 'AL', 0); put(S, 0, 'AL', 1); put(S, 0, 'AL', 2); act(S, { t: 'ready' }); put(S, 1, 'U', 0); act(S, { t: 'ready' });
     const hit = S.log.find(e => e.e === 'hit' && e.kind === 'attack' && e.from === 0);
     eq('연합공격: 다른 같은능력 2명 → 2+2=4', hit && hit.atk, 4); }
+
+  { // 3-22: 모래의바다 = 상대 덱 맨 위에 모래언덕을 (아군 프론트필드 빈칸 수)장 추가
+    const SC = { ...T, SS: { n: '모래의바다', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, SD: { n: '모래언덕', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { SS: [['activated', '', 'enemy_player', 'deck_rule', 'add_to_top=모래언덕;count=아군 프론트필드 빈 공간 수', 'instant', 'SS1', '']] };
+    const S = setup(); S.cards = SC; S.effects = FX; initCards(SC, FX);
+    put(S, 0, 'SS', 4); put(S, 0, 'V', 0); act(S, { t: 'ready' });
+    const before = S.players[1].deck.length; act(S, { t: 'ready' });
+    const P1 = S.players[1], top = [...P1.deck, ...P1.hand].filter(x => x && x.id === 'SD').length;   // 같은 턴 끝 핸드 채우기로 뽑혔을 수 있어 핸드 포함
+    eq('모래의바다: 빈칸 4칸(쓴 마법 칸 포함) → 모래언덕 4장이 상대 덱·핸드로', top, 4); }
+
+  { // 3-22: 플레어윈드 = 아군 남은 무소울 > 적 남은 무소울이면 피해 4 → 5
+    const FC = { ...T, FW: { n: '플레어윈드', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = { FW: [['activated', '', 'all_enemies', 'deal_damage', 'damage=4;type=방체 단계별', 'instant', 'FW1', ''],
+                      ['activated', '아군 남은 무소울 > 적 남은 무소울', 'self', 'add_bonus_damage', 'damage=+1', 'instant', 'FW2', '']] };
+    const run = (my, foe) => {
+      const S = setup(); S.cards = FC; S.effects = FX; initCards(FC, FX);
+      put(S, 0, 'FW', 4); act(S, { t: 'ready' }); put(S, 1, 'U', 0); S.players[0].soul.t = my; S.players[1].soul.t = foe;
+      let d = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'FW1' && d == null) { const U1 = S.players[1].field[0]; d = U1 ? U1.dmg : null; } return pu(...x); };
+      act(S, { t: 'ready' }); return d;
+    };
+    const a = run(5, 1), b = run(1, 5);
+    eq('플레어윈드: 소울 많으면 피해 한 칸 더(5 > 4)', a - b, 1); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
