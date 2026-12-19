@@ -1436,6 +1436,8 @@ function magicSupported(row) {
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) return true;   // 3-23: 장비제작
+  if (target === 'all_enemies' && op === 'set_stats' && value === 'hp=1' && row[1] === TOPHP) return parseDuration(dur) ? true : 'duration';   // 3-23: 콜라이트닝 1행
+  if (target === 'all_enemies' && op === 'deal_damage' && TOPHP_DMG.test(value)) return true;   // 3-23: 콜라이트닝 2행
   if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) return cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M') ? true : 'value';   // 3-23: 블리자드스톰
   if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) return parseDuration(dur)?.until === 'perm' ? true : 'duration';   // 3-21: 소드포징
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
@@ -1452,6 +1454,7 @@ function magicSupported(row) {
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
 const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
@@ -1537,6 +1540,18 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
   }
+  if (target === 'all_enemies' && op === 'set_stats' && value === 'hp=1' && row[1] === TOPHP) {   // 3-23 콜라이트닝 1행(Claude 판단): 적 필드에서 현재 HP가 가장 높은 유닛 1장(같으면 앞쪽)의 HP를 1로(그 턴만). 줄어든 HP를 다음 행으로 넘김
+    const L = fieldU(foe); if (!L.length) return { ok: true, n: 0, killed: 0 };
+    const top = L.reduce((b, u) => (H.stat(u, 'hp') > H.stat(b, 'hp') ? u : b)), before = H.stat(top, 'hp');
+    apply(S, H, top, 'set_stats', 'hp=1', row[5], { ...ctx, eid0: row[6] });
+    return { ok: true, n: 1, killed: 0, top, red: Math.max(0, before - H.stat(top, 'hp')) };
+  }
+  if (target === 'all_enemies' && op === 'deal_damage' && TOPHP_DMG.test(value)) {   // 3-23 콜라이트닝 2행(Claude 판단): 최고 HP 유닛을 뺀 적 유닛 중 앞에서부터 (아군 필드 빈 칸 수 − 1)장에게, 줄어든 HP만큼 물리 데미지. 빈 칸 수는 발동한 마법이 비운 칸까지 셈(폭풍우 등 기존 방식과 같음)
+    const n = Math.max(0, empties(me) - 1), red = c.step.red || 0;
+    const T = c.step.top ? fieldU(foe).filter(u => u !== c.step.top).slice(0, n) : []; let killed = 0;
+    for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${red};type=physical`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
+    return { ok: true, n: T.length, killed };
+  }
   if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) {   // 3-23 장비제작(사용자 확정 12-19: 장착계열이 달라도 생김): 아군 필드 첫 유닛의 아이템 복사본을 아이템 없는 둘째 유닛에 소울 없이 장착. 첫 유닛에 아이템이 없거나 둘째 유닛이 이미 끼고 있으면 불발
     const U = fieldU(me), a = U[0], b = U[1];
     if (!a || !b || !a.item || b.item) return { ok: true, n: 0, killed: 0 };
@@ -1611,6 +1626,7 @@ COND_RULES.unshift(
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
   [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],   // 3-23 장비제작
+  [/^적필드최고HP유닛1$/, () => N],   // 3-23 콜라이트닝: magicRun이 최고 HP 유닛을 직접 고름
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],

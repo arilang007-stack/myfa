@@ -1162,5 +1162,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('장비제작: 둘째가 이미 아이템이면 불발', run(true, true), ['SW', 'I']);
     eq('장비제작: 첫째에 아이템 없으면 불발', run(false, false), [null, null]);
     eq('장비제작 지원', supported(FX.EM[0], 'M'), true); }
+
+  { // 3-23: 콜라이트닝 = 적 최고 HP 유닛 HP=1, 그 유닛을 뺀 적 유닛 중 앞에서부터 (아군 빈 칸 수−1)장에게 줄어든 HP만큼 물리 데미지
+    const mk = (n, hp) => ({ n, t: 'U', lv: 1, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: '0 / 0 / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const LC = { ...T, CL: { n: '콜라이트닝', t: 'M', lv: 5, tm: '공격', cost: { a: {}, t: 1 } }, H5: mk('체5', 5), H9: mk('체9', 9), H7: mk('체7', 7), MU: mk('내유닛', 20) };
+    const FX = { CL: [['activated', '적 필드 최고 HP 유닛 1', 'all_enemies', 'set_stats', 'hp=1', 'n_turns:1', 'CL', ''],
+                       ['activated', '', 'all_enemies', 'deal_damage', 'damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical', 'instant', 'CL', '']] };
+    const run = (mine, foe) => { const S = setup(); S.cards = LC; S.effects = FX; initCards(LC, FX);
+      mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); act(S, { t: 'ready' }); foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'CL' && e.op === 'deal_damage' && r == null) r = S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('콜라이트닝: 빈 칸 2(마법 칸 포함) → 대상 1장: 체5가 8 물리 피해로 파괴, 체9→1, 체7 그대로', run(['MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [null, 1, 7]);
+    eq('콜라이트닝: 빈 칸 5 → 대상 4장 한도(적 유닛 2장 모두 맞음)', run(['CL'], ['H5', 'H9', 'H7']), [null, 1, null]);
+    eq('콜라이트닝: 빈 칸 1(마법 칸뿐) → 대상 0장, 최고 HP 유닛만 1', run(['MU', 'MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [5, 1, 7]);
+    eq('콜라이트닝 지원', [supported(FX.CL[0], 'M'), supported(FX.CL[1], 'M')], [true, true]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
