@@ -448,7 +448,7 @@ function condAtom(a) {
     return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m = a.match(/^상대가(야수|마법|장비)(능력)?(이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
-  if ((m = a.match(/^덱포인트>=(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
+  if ((m = a.match(/^(?:상대)?덱포인트(?:>=|≥)(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
   // ---- 3-3 2차에서 추가 ----
   if (/^(공격전|방어전|공격시점)$/.test(a)) return { f: () => true };
   if (a === '공격후') return { f: () => true, post: true };

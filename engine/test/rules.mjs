@@ -2663,4 +2663,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   u.mods=[];P.hand=[card('K'),card('A2'),null,null,null,null];fire();eq('45 일치 카드 없으면 미발동',stat(u,'ap'),1);
   eq('45 지원 판정',supported(r,'U'),true);
 }
+// 묶음 46: 상대 카드 포인트 하한 조건
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','상대 덱포인트≥60','opponent','apply_status','status=스턴','n_turns:2','TEST46',''];
+  const S=setup();S.cards={...T,V:{...T.V,dp:59}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  runSkills(S,H,u,v,['on_defend'],null,fx);eq('46 하한 미달은 불발',v.st?.length||0,0);
+  S.cards.V.dp=60;runSkills(S,H,u,v,['on_defend'],null,fx);
+  eq('46 하한 도달 시 상태 발동',[v.st?.[0]?.name,v.acted],['스턴',true]);
+  eq('46 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
