@@ -683,6 +683,20 @@ function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
     if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
+  if(trigger==='on_kill'&&target==='self'&&op==='transform_card'&&d==='instant'){
+    const a=cond.replace(/\s+/g,'').match(/^동일한이름의([SABC])랭크유닛존재$/);
+    const b=value.replace(/\s+/g,'').match(/^동일이름([SABC])랭크유닛$/);
+    if(a&&b&&a[1]===b[1]){
+      const make=(c,me,H)=>{
+        const cd=c.S.cards[me.card.id];
+        if(!cd||cd.rk===a[1]||c.S.players[me.owner].field[me.slot]!==me)return 0;
+        const id=Object.keys(c.S.cards).find(k=>{const t=c.S.cards[k];return t.t==='U'&&t.n===cd.n&&t.rk===a[1];});
+        if(!id)return 0;
+        H.transform(me,id);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='create_card'&&d==='instant'&&value==='적군 소각장 맨 위 유닛 1장'&&cond.replace(/\s+/g,'')==='자신파괴시'){
     const make=(c,me,H)=>{const g=c.S.players[1-me.owner].grave.at(-1),d=g&&c.S.cards[g.id];if(d?.t!=='U')return 0;
       const P=c.S.players[me.owner],slot=P.field.findIndex((x,i)=>i>me.slot&&!x);if(slot<0)return 0;H.summon(P,g.id,slot,{});return 1;};

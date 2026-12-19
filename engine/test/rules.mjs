@@ -2603,4 +2603,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,u,Q.field[0],['on_destroy'],null,fx);runSkills(S,H,u,Q.field[0],['on_destroy'],null,fx);
   eq('40 마지막 공간 이후 이동 불가',v.slot,4);eq('40 이동 지원',supported(r,'U'),true);
 }
+// 묶음 41: 같은 이름의 지정 등급 유닛으로 교체
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_kill','동일한 이름의 S랭크 유닛 존재','self','transform_card','동일 이름 S랭크 유닛','instant','TEST41',''];
+  const S=setup();S.cards={...T,U:{...T.U,n:'시험유닛',rk:'N'},V:{...T.V,n:'시험유닛',rk:'S'},K:{...T.K,n:'다른유닛',rk:'N'}};S.effects={U:[r],K:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'K',1);const P=S.players[0],u=P.field[0],k=P.field[1],calls=[];
+  const H={stat,ev:e=>S.log.push(e),transform:(x,id)=>{calls.push(id);P.field[x.slot]={...x,card:card(id)};}},fx={ap0:new Map(),lost:new Map()};
+  runSkills(S,H,k,null,['on_kill'],null,fx);eq('41 동일 이름 지정 등급이 없으면 불발',calls,[]);
+  runSkills(S,H,u,null,['on_kill'],null,fx);eq('41 같은 이름 지정 등급으로 교체',[calls,P.field[0].card.id],[['V'],'V']);
+  eq('41 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
