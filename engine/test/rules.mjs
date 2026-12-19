@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy, initCards, parseCond, supported, heroPoint } from '../effects.js';
+import { synergy, initCards, parseCond, supported, heroPoint, symOf } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
@@ -293,6 +293,34 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('다음 턴 시엔도', [stat(se, 'ap'), se.coinEff && se.coinEff.ap.n, se.synRate], [3, 2, 0.1]);
     S.players[0].field[0] = null; synergyCheck(S);
     eq('상대가 떠나면 끝', stat(se, 'ap'), 1); }
+}
+
+// ---------- 3-26: 상성이 거는 기호(DP ★)·주는 기술 ----------
+{
+  const U1 = (n, st, extra = {}) => ({ n, t: 'U', lv: 1, st, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, race: '휴먼', aff: '없음', at: '불', ...extra });
+  const S = setup(); S.cards = { ...T, KG: U1('크라이글', '1 / 3 / 9'), KZ: U1('카젤', '1 / 0 / 9'), LN: U1('린', '1 / 0 / 9'), ZA: U1('자크더애로우', '1 / 0 / 9'), SK: U1('기술원', '1 / 0 / 9', { sk: '시험공격' }) };
+  const fx = {
+    KG: [['passive', '상성카드=카젤', 'self', 'set_symbol', 'dp_symbol=★', 'while_on_field', 'Y9', '', [['카젤', '']]]],
+    LN: [['passive', '상성유닛=자크더애로우', 'self', 'grant_skill', 'skill=시험공격', 'while_on_field', 'Y8', '', [['자크더애로우', '']]]],
+    SK: [['on_attack', '', 'opponent', 'modify_stats', 'dp=-9', 'n_turns:1', 'K1', '']] };
+  initCards(S.cards, fx); S.effects = fx;
+  eq('상성 기호 행은 지원', [supported(fx.KG[0], 'U'), supported(fx.LN[0], 'U')], [true, true]);
+  put(S, 0, 'KG', 0); const kg = S.players[0].field[0];
+  eq('상대 없으면 기호 없음', [symOf(kg, 'dp'), stat(kg, 'dp')], ['', 3]);
+  put(S, 0, 'KZ', 1); synergyCheck(S);
+  eq('상성 카드가 오면 DP ★', symOf(kg, 'dp'), '★');
+  kg.mods.push({ s: 'dp', d: 5, until: 'turn' });
+  eq('★이면 DP가 안 변함', stat(kg, 'dp'), 3);
+  S.players[0].field[1] = null; synergyCheck(S);
+  eq('상대가 떠나면 기호도 사라짐', [symOf(kg, 'dp'), stat(kg, 'dp')], ['', 8]);
+  put(S, 0, 'LN', 2); const ln = S.players[0].field[2];
+  eq('기술 없음', ln.gsk || null, null);
+  put(S, 0, 'ZA', 3); synergyCheck(S);
+  eq('상성 유닛이 오면 기술 부여', ln.gsk && ln.gsk.name, '시험공격');
+  synergyCheck(S);
+  eq('다시 계산해도 1개', ln.gsk && ln.gsk.name, '시험공격');
+  S.players[0].field[3] = null; synergyCheck(S);
+  eq('상대가 떠나면 기술도 사라짐', ln.gsk || null, null);
 }
 
 // ---------- 3-3단계 2차: 비전투 조건 해석기 ----------
@@ -1543,6 +1571,44 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     { const S = setup(); S.cards = B12; S.effects = FX; initCards(B12, FX); put(S, 0, 'GH', 0); const u = S.players[0].field[0]; synergy(S, null); const before = u.coinAdd && u.coinAdd.hp || 0;
       handAdd(S.players[0], card('IT')); act(S, { t: 'item', h: S.players[0].hand.findIndex(x => x && x.id === 'IT'), slot: 0 }); synergy(S, null);
       eq('귀혼부: 장착 유닛 HP 코인 개수 -1', [before, S.players[0].field[0].coinAdd && S.players[0].field[0].coinAdd.hp], [0, -1]); }
+  }
+}
+// 3-27: 공통 보드 연산 묶음 — 기존 시험 카드(T.A2, T.U 등)를 재사용한다.
+{
+  const rows = {"M00765":["activated","","both_sides","modify_coin","paired_slot_coin_count=swap","instant","X03626",""],"M00944":["activated","아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응","both_sides","swap_card","action=각 진영 핸드의 지형 카드를 순서대로, 같은 진영 소각장의 맨 아래(가장 오래된) 마법 카드와 자리 교환(지형 카드는 소각장으로 감); 소각장 마법이 모자라면 남은 지형 카드는 그대로","instant","X03805",""],"M01585":["activated","","all_enemies","move_card","pattern=좌우대칭;preserve_action_state=true","instant","X04445",""],"M03421":["activated","마법 발동 후","enemy_player","remove_ability","hero_ability=첫 번째 적 히어로 능력 제거","instant","X06272",""],"M03424":["activated","마법 발동 후","enemy_player","remove_ability","hero_ability=첫 번째 적 히어로 능력 제거","instant","X06275",""]};
+  eq('공통 보드 연산 5개 행 지원', Object.values(rows).map(r => supported(r, 'M')), [true,true,true,true,true]);
+  const prep = id => { const S = setup(); S.effects = { A2: [rows[id]] }; initCards(T, S.effects); put(S, 0, 'A2', 0); return S; };
+  const effect = (S, id, read) => {
+    let result = null; const push = S.log.push.bind(S.log);
+    S.log.push = (...es) => { if (result === null && es.some(e => e.e === 'effect' && e.eff === rows[id][6])) result = read(); return push(...es); };
+    act(S, { t: 'ready' }); return result;
+  };
+  { const S = prep('M00765'); put(S, 0, 'U', 1); put(S, 0, 'U', 2); put(S, 0, 'U', 3);
+    act(S, { t: 'ready' }); put(S, 1, 'U', 1); put(S, 1, 'U', 2); put(S, 1, 'U', 4);
+    const coin = (u, n) => { u.coin = { ap: n ? { op: '+', per: 2, n } : null, dp: null, hp: n ? { op: '-', per: 1, n } : null }; u.coinEff = null; };
+    const [A,B] = S.players; [2,1,5].forEach((n,i) => coin(A.field[i+1], n)); coin(B.field[1],4); coin(B.field[2],0); coin(B.field[4],3);
+    const counts = P => P.field.map(u => u && u.kind === 'U' ? Math.max(0,...Object.values(u.coinEff || u.coin).map(x => x?.n || 0)) : null);
+    eq('코인 교환: 같은 슬롯만, 기본 코인 없는 능력치는 생성 안 됨', effect(S, 'M00765', () => [counts(A),counts(B)]), [[null,4,0,5,null],[null,2,0,null,3]]);
+    eq('코인 교환: 다음 턴 임시 설정 삭제', S.players.every(P => P.field.filter(u=>u && u.kind==='U').every(u=>u.stCoinSet==null)), true);
+  }
+  { const S = prep('M00944'); act(S, { t: 'ready' }); const [A,B] = S.players;
+    const a=[card('L'),card('I'),card('L'),card('L')], b=[card('L'),card('U')];
+    A.hand=[a[0],null,a[1],a[2],a[3],null]; B.hand=[null,b[0],null,b[1],null,null];
+    const ag=[card('U'),card('A3'),card('L'),card('D2')], bg=[card('D2'),card('U'),card('A3')]; A.grave=ag.slice(); B.grave=bg.slice();
+    const snap=()=> ({ah:A.hand.map(x=>x?.k??null),bh:B.hand.map(x=>x?.k??null),ag:A.grave.slice(0,4).map(x=>x.k),bg:B.grave.map(x=>x.k)});
+    eq('영역 교환: 앞 핸드 슬롯과 오래된 소각장 카드 순서, 부족한 경우 유지', effect(S,'M00944',snap), {
+      ah:[ag[1].k,null,a[1].k,ag[3].k,a[3].k,null],bh:[null,bg[0].k,null,b[1].k,null,null],ag:[ag[0].k,a[0].k,ag[2].k,a[2].k],bg:[b[0].k,bg[1].k,bg[2].k]});
+  }
+  { const S=prep('M01585'); act(S,{t:'ready'}); put(S,1,'U',0); put(S,1,'V',2); put(S,1,'K',3);
+    const P=S.players[1], original=P.field.slice(); original[0].acted=true;
+    eq('좌우반전: 빈칸 포함, 카드 객체와 행동 상태 및 슬롯 번호 유지',effect(S,'M01585',()=>P.field.map((u,i)=>u ? [u===original[4-i],u.slot,!!u.acted] : null)),[null,[true,1,false],[true,2,false],null,[true,4,true]]);
+  }
+  for (const id of ['M03421','M03424']) {
+    const S=prep(id); act(S,{t:'ready'}); const [A,B]=S.players;
+    A.hero=[{n:'A',c:1}]; B.hero=[{n:'B1',c:2},{n:'B2',c:4},{n:'B3',c:6}];
+    eq(`${id}: 상대 첫 능력만 제거`,effect(S,id,()=>[A.hero.map(h=>[h.n,h.c]),B.hero.map(h=>[h.n,h.c])]),[[['A',1]],[['B2',4],['B3',6]]]);
+    const empty=prep(id); act(empty,{t:'ready'});
+    eq(`${id}: 상대 보유 능력이 없으면 변화 없음`,effect(empty,id,()=>empty.players[1].hero.length),0);
   }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

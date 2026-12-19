@@ -72,6 +72,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
+  if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
   if (op === 'add_bonus_damage' && t === 'M' && trigger === 'activated') return target === 'self' && /^damage=\+\d+$/.test(value) ? true : 'value';   // 3-22: 마법 "발동시 조건이면 데미지 +N"(플레어윈드): 같은 카드의 피해 행에 더함
   { const mx = magicSupported(row); if (mx !== undefined) return mx; }   // 3-10: 마법 공통 장치
@@ -605,13 +606,15 @@ function synSupported(row) {
   if (!['self', 'all_allies', 'equipped_unit'].includes(target)) return 'target';
   if (op === 'modify_stats') return parseStatValue(value) && !Object.values(parseStatValue(value)).some(x => x.op === '=') ? true : 'value';
   if (op === 'modify_coin') return SYN_C.test(value) ? true : 'value';
+  if (op === 'set_symbol') { const a = symParse('set_symbol', value); return a && a.set.every(x => x.v == null) && target === 'self' ? true : 'value'; }   // 3-26: 상성이 거는 기호(크라이글 DP★)
+  if (op === 'grant_skill') { const n = skillArg(value); return n && target === 'self' && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? true : 'value'; }   // 3-26: 상성이 주는 기술(린 서먼애로우)
   return 'operation';
 }
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
-  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; }
+  for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; u.synSym = null; if (u.gsk && u.gsk.syn) u.gsk = null; }
   auras(S, H, all);
   for (const u of all) if (u.aura) {
     for (const m of u.aura.mods) u.mods.push({ ...m });
@@ -621,6 +624,8 @@ export function synergy(S, H) {
   const give = (r, row) => {
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
+    if (row[3] === 'set_symbol') { r.synSym = r.synSym || {}; for (const x of symParse('set_symbol', value).set) r.synSym[x.k] = x.sym; return; }   // 3-26: 상성 기호는 카드 기본 기호처럼 취급
+    if (row[3] === 'grant_skill') { if (!r.gsk) { grantSkill(S, { ev() {} }, r, skillArg(value), 'while_on_field'); if (r.gsk) r.gsk.syn = true; } return; }   // 3-26: 이미 다른 기술을 받았으면 그대로
     for (const kv of value.split(';')) {
       const [k, x] = kv.split('=');
       if (k === 'coin_rate') { r.synRate += +x.replace('%', '') / 100; continue; }
@@ -1601,8 +1606,57 @@ const FOE_MAGIC = /^card=([^;]+);count=1;to=적 필드 다음 위치$/;
 const THROW_AP = /^amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별$/;
 const VANISH = /^condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장$/;
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
+// 서로 다른 카드를 같은 연산으로 처리한다. 정의된 조건·대상·지속·값 형태만 허용한다.
+function boardAction(row) {
+  const [trigger, cond, target, op, value, dur] = row;
+  if (trigger !== 'activated' || dur !== 'instant') return null;
+  if (op === 'modify_coin' && target === 'both_sides' && !cond && value === 'paired_slot_coin_count=swap') return 'coinSwap';
+  if (op === 'move_card' && target === 'all_enemies' && !cond && value === 'pattern=좌우대칭;preserve_action_state=true') return 'mirror';
+  if (op === 'remove_ability' && target === 'enemy_player' && cond.replace(/\s+/g, '') === '마법발동후' && value === 'hero_ability=첫 번째 적 히어로 능력 제거') return 'heroRemove';
+  if (op === 'swap_card' && target === 'both_sides'
+    && cond === '아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응'
+    && value === 'action=각 진영 핸드의 지형 카드를 순서대로, 같은 진영 소각장의 맨 아래(가장 오래된) 마법 카드와 자리 교환(지형 카드는 소각장으로 감); 소각장 마법이 모자라면 남은 지형 카드는 그대로') return 'zoneSwap';
+  return null;
+}
+function runBoardAction(S, H, owner, row, c) {
+  const action = boardAction(row); if (!action) return null;
+  const me = S.players[owner], foe = S.players[1 - owner];
+  let n = 0;
+  if (action === 'coinSwap') {
+    // 실제 배틀에서는 synergy를 다시 계산하지 않으므로 현재 코인에도 즉시 반영한다.
+    const setCount = (u, count) => {
+      u.stCoinSet = count;
+      u.coinEff = Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, u.coin[k] ? { ...u.coin[k], n: count } : null]));
+    };
+    me.field.forEach((a, i) => {
+      const b = foe.field[i]; if (!a || !b || a.kind !== 'U' || b.kind !== 'U') return;
+      const an = coinCount(a.coinEff || a.coin), bn = coinCount(b.coinEff || b.coin);
+      setCount(a, bn); setCount(b, an); n += 2;
+    });
+  } else if (action === 'mirror') {
+    const last = foe.field.length - 1;
+    foe.field.reverse();
+    foe.field.forEach((x, i) => { if (x) { x.slot = i; if (i !== last - i) n++; } });
+  } else if (action === 'heroRemove') {
+    const h = (foe.hero || []).shift();
+    if (h) { n = 1; H.ev({ e: 'heroRemoved', p: foe.i, name: h.n }); }
+  } else if (action === 'zoneSwap') {
+    for (const P of [me, foe]) {
+      // 소각장 순서와 핸드 슬롯을 보존하며 기존 카드 객체끼리만 교환한다.
+      const g = P.grave.map((x, i) => ({ x, i })).filter(({ x, i }) => S.cards[x.id]?.t === 'M'
+        && !(P === me && i === P.grave.length - 1 && x.id === c.src));
+      let k = 0;
+      for (let i = 0; i < P.hand.length && k < g.length; i++) {
+        const h = P.hand[i]; if (!h || S.cards[h.id]?.t !== 'L') continue;
+        const { x, i: j } = g[k++]; P.hand[i] = x; P.grave[j] = h; n++;
+      }
+    }
+  }
+  return { ok: true, n, killed: 0 };
+}
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const board = runBoardAction(S, H, owner, row, c); if (board) return board;
   if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)
     if (row[1].trim() === '적군 덱 수 > 아군 덱 수' && !(foe.deck.length > me.deck.length)) return { ok: false, n: 0, killed: 0 };
     const k = value.match(/count=([^;]+);when=next_turn$/)[1], f = /^\+?\d+$/.test(k) ? () => +k : mexpr(k);
@@ -1908,7 +1962,7 @@ COND_RULES.unshift(
 const SYM_OPS = new Set(['set_symbol', 'remove_symbol', 'flip_symbol']);
 const live = m => m.until !== 'turns' || m.turns > 0;
 export function baseSym(u, k) {
-  const s = u.sym[k];
+  const s = u.sym[k] || (u.synSym && u.synSym[k]) || '';
   return s && u.mods.some(m => m.s === 'symrm:' + k && live(m) && m.syms.includes(s)) ? '' : s;
 }
 export function symOf(u, k) {
