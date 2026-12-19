@@ -4,29 +4,30 @@ import { legalActions, act } from './game.js';
 import { shadowReady } from './effects.js';
 export function playTurn(S, opts = {}) {
   const me = S.phase === 'atk' ? S.attacker : 1 - S.attacker;
+  const perform=a=>{act(S,a);opts.afterAction?.(S,a);};
   for (let guard = 0; guard < 50 && S.phase !== 'over'; guard++) {
     const cur = S.phase === 'atk' ? S.attacker : 1 - S.attacker;
     if (cur !== me) return;
     const L = legalActions(S), P = S.players[me], cd = a => S.cards[P.hand[a.h].id];
     const terr = L.find(a => a.t === 'terrain');
-    if (terr) { act(S, terr); continue; }
+    if (terr) { perform(terr); continue; }
     const sum = L.filter(a => a.t === 'summon').sort((x, y) => (cd(y).lv || 0) - (cd(x).lv || 0) || x.slot - y.slot)[0];
-    if (sum) { act(S, sum); continue; }
+    if (sum) { perform(sum); continue; }
     // 2단계: 남은 소울로 아이템 → 마법 → 인첸트 (효과는 아직 없음, 흐름 시험용)
     const use = ['item', 'magic', 'enchant'].map(t => L.find(a => a.t === t)).find(Boolean);
-    if (use) { act(S, use); continue; }
+    if (use) { perform(use); continue; }
     const hero = L.find(a => a.t === 'hero');
-    if (hero) { act(S, hero); continue; }
+    if (hero) { perform(hero); continue; }
     const sh = L.find(a => {
       if (a.t !== 'shadow') return false;
       const u = P.field[a.slot], id = u.card.id, rows = S.ab[id].sh[a.k].rows;
       return !(u.shUse && u.shUse[a.k]) && shadowReady(S, id, a.k) && !rows.some(i => S.effects[id][i][3] === 'destroy' && S.effects[id][i][2] === 'self');
     });
-    if (sh) { act(S, sh); continue; }
+    if (sh) { perform(sh); continue; }
     if (opts.burnUnsupported) {
       const b = L.find(a => a.t === 'burn' && !['U', 'L'].includes(cd(a).t));
-      if (b) { act(S, b); continue; }
+      if (b) { perform(b); continue; }
     }
-    act(S, { t: 'ready' }); return;
+    perform({ t: 'ready' }); return;
   }
 }

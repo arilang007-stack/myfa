@@ -1868,4 +1868,39 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S=setup();put(S,0,'U',0);S.players[0].field[0].slot=2;eq('상태 검사: 필드 좌표 오류',fails(S),true);
   S=setup();S.players[0].life=NaN;eq('상태 검사: 비정상 수치',fails(S),true);
 }
+// 3-39: 공통 논리 조건 및 명시적 동시 값 평가. 기존 시험용 객체만 사용.
+{
+  const {playTurn}=await import('../ai.js');
+  const pred=(cond,P=setup())=>{
+    const K=parseCond(cond);if(!K)return null;
+    const c={S:P,me:P.players[0],foe:P.players[1],H:{stat},turn:P.turn};
+    return K.checks.every(f=>f(c));
+  };
+  eq('논리 조건: all의 조건 모두 참',pred('when(all(ally.hand=0,enemy.deck>0))'),true);
+  eq('논리 조건: all의 일부 거짓',pred('when(all(ally.hand=0,enemy.deck=0))'),false);
+  eq('논리 조건: any와 not의 중첩',pred('when(any(ally.hand>0,not(enemy.deck=0)))'),true);
+  eq('논리 조건: 중첩 산술 쉼표 구분',pred('when(all(min(2,3)=2,mod(5,2)=1))'),true);
+  for(const c of ['when(all(ally.hand=0))','when(not(ally.hand=0,enemy.deck=0))','when(any(ally.hand=0,unknown=1))','when(unknown○>1)'])
+    eq('논리 조건: 잘못된 명시형은 미지원 '+c,pred(c),null);
+  const run=(snapshot,cond='')=>{
+    const S=setup();const value='damage=적군 필드 유닛 수;order=HP'+(snapshot?';snapshot=true':'');
+    S.effects={A2:[['activated',cond,'all_enemies','deal_damage',value,'instant','SNAP','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'U',2);
+    const B=S.players[1];let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(es.some(e=>e.e==='effect'&&e.eff==='SNAP'))got=B.field.map(u=>u?stat(u,'hp'):null);return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('동적 값 순차 평가: 기존 순서 유지',run(false),[null,null,8,null,null]);
+  eq('동적 값 동시 평가: 첫 대상 소멸 전에 모든 값을 읽음',run(true),[null,null,7,null,null]);
+  eq('동적 값 동시 평가: 전체 조건이 거짓이면 미적용',run(true,'when(ally.hand>99)'),[1,null,9,null,null]);
+  eq('동적 값 동시 평가: 알 수 없는 식 거절',supported(['activated','','all_enemies','deal_damage','damage=unknown;snapshot=true','instant','SNAP',''],'M')===true,false);
+  eq('동적 값 동시 평가: 비지원 트리거 거절',supported(['on_summon','','all_enemies','deal_damage','damage=적군 필드 유닛 수;snapshot=true','instant','SNAP',''],'U')===true,false);
+  const S=setup();let observed=0;playTurn(S,{afterAction:(s,a)=>{if(s===S&&a.t)observed++;}});
+  eq('상태 검사: 행동 후 콜백 실제 실행',observed>0,true);
+}
+{
+  const S=setup();S.players[0].life=NaN;
+  const c={S,me:S.players[0],foe:S.players[1],H:{stat}};
+  eq('논리 조건: 비정상 값의 부정은 참이 되지 않음',parseCond('when(not(ally.life>0))').checks[0](c),false);
+  eq('논리 조건: 상태 설명 처리에서 잘못된 명시 조건은 통과 금지',parseCond('when(unknown상태)',true),null);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

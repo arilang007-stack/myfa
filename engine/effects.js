@@ -85,6 +85,7 @@ export function supported(row, t = null) {
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
+  if(value.endsWith(';snapshot=true'))return snapshotPlan(row)?true:'value';
   if (op === 'add_bonus_damage' && t === 'M' && trigger === 'activated') return target === 'self' && /^damage=\+\d+$/.test(value) ? true : 'value';   // 3-22: 마법 "발동시 조건이면 데미지 +N"(플레어윈드): 같은 카드의 피해 행에 더함
   { const mx = magicSupported(row); if (mx !== undefined) return mx; }   // 3-10: 마법 공통 장치
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? true : 'value';
@@ -167,7 +168,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     if (op === 'add_bonus_damage' && row[0] === 'activated' && S.cards[cardId].t === 'M') { step[eid] = prev || { ok: true, n: 0, killed: 0 }; continue; }   // 위에서 미리 더함
-    { const r = magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
+    { const r = snapshotPlan(row)?null:magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)
       const P = S.players[owner];
       if (op === 'modify_hero_point') heroPoint(S, H, owner, value, cardId, cond);
@@ -184,11 +185,11 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     let T = K ? pickTargets(S, owner, target, ctx, K, c) : resolveTargets(S, owner, target, ctx);
     const levels=op==='destroy'&&levelList(value);if(levels)T=T.filter(u=>levels.has(u.lv));
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
-    const limited = limitedEffect(row), actualValue = limited ? limited.value : value;
-    if (limited) T = T.slice(0, Math.max(0, Math.floor(limited.amount(c, null))));
-    const mv = magicValue(op, actualValue);
-    // 개수 제한 피해는 대상을 먼저 고르고 피해량을 함께 계산한다.
-    const snapshot = limited && mv ? T.map(u => mv(c,u)) : null;
+    const limited=limitedEffect(row),plan=snapshotPlan(row),actualValue=limited?limited.value:plan?plan.value:value;
+    if(limited)T=T.slice(0,Math.max(0,Math.floor(limited.amount(c,null))));
+    const mv=magicValue(op,actualValue);
+    // 명시적 스냅샷은 대상 전체의 동적 값을 첫 적용 전에 확정한다.
+    const snapshot=(limited||plan)&&mv?T.map(u=>mv(c,u)):null;
     let killed = 0, klv, kid;
     for (const [i,u] of T.entries()) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv, id0 = u.card.id; apply(S, H, u, op, mv ? (snapshot ? snapshot[i] : mv(c,u)) : (mbonus && op === 'deal_damage' ? actualValue.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : actualValue), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) { klv = lv0; kid = id0; } } }
     step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv, kid } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
@@ -734,6 +735,16 @@ const hasSkill = (c, u) => !u.sealed && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
 function stateCondition(text,withTarget){
   if(!text||text.length>512||!balanced(text))return null;
+  const group=text.match(/^(all|any|not)\((.*)\)$/);
+  if(group){
+    const args=expressionArgs(group[2]);
+    if(group[1]==='not'?args.length!==1:args.length<2||args.length>16)return null;
+    const predicates=args.map(x=>stateCondition(x,withTarget));if(predicates.some(p=>!p))return null;
+    return (c,u)=>{
+      const values=predicates.map(p=>p(c,u));if(values.some(v=>v==null))return null;
+      return group[1]==='not'?!values[0]:group[1]==='all'?values.every(Boolean):values.some(Boolean);
+    };
+  }
   let d=0,at=-1,op='';
   for(let i=0;i<text.length;i++){
     const ch=text[i];if(ch==='(')d++;else if(ch===')')d--;
@@ -754,13 +765,11 @@ function stateCondition(text,withTarget){
   const a=structuredMexpr(text.slice(0,at),leaf),b=structuredMexpr(text.slice(at+op.length),leaf);
   if(!a||!b)return null;
   return (c,u)=>{
-    const x=a(c,u),y=b(c,u);if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+    const x=a(c,u),y=b(c,u);if(!Number.isFinite(x)||!Number.isFinite(y))return null;
     return op==='!='?x!==y:cmp(x,op,y);
   };
 }
 const COND_RULES = [
-  [/^when\((.+)\)$/,m=>{const f=stateCondition(m[1],false);return f?Ck(c=>f(c,null)):null;}],
-  [/^target_if\((.+)\)$/,m=>{const f=stateCondition(m[1],true);return f?F((c,u)=>u?.kind==='U'&&f(c,u)):null;}],
   // ---- 섀도우·히어로(3-6): 비용·이름·히어로 레벨·카운터를 적은 조각은 설명(엔진이 사용 버튼에서 처리) ----
   [/[○●]|지불$|^(섀도우(펌핑|스킬|쉬프트|오라)?|비용.*)$/, () => N],
   [/^(히어로(능력)?(카운터)?\d?(카운터)?(사용|소비)?|히어로(능력)?(카운터)?\d카운터(사용|소비)?|.*히어로레벨.*|자신메인페이즈.*|카운터(≥|>=)1|아군히어로능력카운터가1이상누적)$/, () => N],
@@ -904,9 +913,12 @@ export function parseCond(cond, st = false) {
   for (const raw of cond.split(';')) {
     const a = raw.replace(/\s+/g, '');
     if (!a) continue;
-    if (st && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
+    if (st && !/^(when|target_if)\(/.test(a) && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
     let hit = null;
-    for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m, cond.replace(/\s+/g, '')) || null; if (hit) break; } }
+    if(/^(when|target_if)\(/.test(a)){
+      const m=a.match(/^(when|target_if)\((.+)\)$/),f=m&&stateCondition(m[2],m[1]==='target_if');
+      if(f)hit=m[1]==='when'?Ck(c=>f(c,null)===true):F((c,u)=>u?.kind==='U'&&f(c,u)===true);
+    }else for (const [re, mk] of COND_RULES) { const m = a.match(re); if (m) { hit = mk(m, cond.replace(/\s+/g, '')) || null; if (hit) break; } }
     if (!hit) { ok = false; break; }
     if (hit.noop) continue;
     if (hit.step) K.step = true;
@@ -1568,6 +1580,11 @@ function mtsOk(row) {
 function mexpr(text) {
   return legacyMexpr(text) || structuredMexpr(text.replace(/\s+/g, ''));
 }
+function expressionArgs(body){
+  const args=[];let depth=0,at=0;
+  for(let i=0;i<body.length;i++){const ch=body[i];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch===','&&depth===0){args.push(body.slice(at,i));at=i+1;}}
+  args.push(body.slice(at));return args;
+}
 function structuredMexpr(s, leaf = null) {
   if (!s || !balanced(s) || s.length > 512) return null;
   while (s[0] === '(' && s.endsWith(')') && balanced(s.slice(1, -1))) s = s.slice(1, -1);
@@ -1608,9 +1625,7 @@ function structuredMexpr(s, leaf = null) {
   }
   const fn=s.match(/^(min|max|clamp|mod)\((.*)\)$/i);
   if(fn){
-    const name=fn[1].toLowerCase(),body=fn[2],args=[];let depth=0,at=0;
-    for(let i=0;i<body.length;i++){const ch=body[i];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch===','&&depth===0){args.push(body.slice(at,i));at=i+1;}}
-    args.push(body.slice(at));
+    const name=fn[1].toLowerCase(),args=expressionArgs(fn[2]);
     if(name==='clamp'){
       if(args.length!==3||!args.slice(1).every(x=>/^-?\d+$/.test(x)&&Number.isSafeInteger(+x))||+args[1]>+args[2])return null;
       const f=structuredMexpr(args[0],leaf);return f&&((c,u)=>Math.min(+args[2],Math.max(+args[1],f(c,u))));
@@ -1681,6 +1696,14 @@ function magicValue(op, value) {
   return null;
 }
 // 대상 수와 효과 값을 별개로 해석한다. 알려진 플레이어 수량 및 단순 합·차만 허용.
+function snapshotPlan(row){
+  const [trigger,,target,op,value,dur]=row;
+  if(trigger!=='activated'||!['all_allies','all_enemies','both_sides'].includes(target)||!['modify_stats','set_stats','deal_damage'].includes(op)||!value.endsWith(';snapshot=true'))return null;
+  const actual=value.slice(0,-';snapshot=true'.length);
+  if(actual.includes('snapshot=')||actual.includes('count='))return null;
+  if(op==='deal_damage'?dur!=='instant':!parseDuration(dur))return null;
+  return magicValue(op,actual)?{value:actual}:null;
+}
 function limitedEffect(row) {
   const [trigger,,target,op,value,dur]=row;
   if(trigger!=='activated'||!['deal_damage','modify_stats','set_stats','apply_status'].includes(op)||!['all_allies','all_enemies'].includes(target))return null;

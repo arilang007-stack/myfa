@@ -51,7 +51,7 @@ function run(n){
     try{
       const S=newGame({cards,effects,abilities,decks:[expand(decks[g%decks.length]),expand(decks[(g*7+3)%decks.length])],seed:g+1});
       assertState(S);checks++;
-      while(S.phase!=='over'&&S.turn<200){playTurn(S,{burnUnsupported:true});assertState(S);checks++;}
+      while(S.phase!=='over'&&S.turn<200)playTurn(S,{burnUnsupported:true,afterAction:state=>{assertState(state);checks++;}});
     }catch(e){errors++;if(errors<=5)console.log('Integrity error',g,e.message);}
   }
   console.log({games:n,checks,errors});if(errors)process.exitCode=1;
