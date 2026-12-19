@@ -1611,4 +1611,35 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq(`${id}: 상대 보유 능력이 없으면 변화 없음`,effect(empty,id,()=>empty.players[1].hero.length),0);
   }
 }
+// 3-28: 공통 수식 엔진 — 기존 시험용 카드 정의를 그대로 사용한다.
+{
+  const rowOf=(expr)=>['activated','','all_enemies','modify_stats','ap=+('+expr+')','n_turns:1','FORMULA',''];
+  const run=(expr,own=2,enemy=4)=>{
+    const S=setup(), row=rowOf(expr);
+    S.effects={A2:[row]}; initCards(T,S.effects);
+    put(S,0,'A2',0); act(S,{t:'ready'}); put(S,1,'U',0);
+    const [A,B]=S.players;
+    A.hand=Array.from({length:6},(_,i)=>i<own?card('L'):null);
+    B.hand=Array.from({length:6},(_,i)=>i<enemy?card('L'):null);
+    let got=null; const push=S.log.push.bind(S.log);
+    S.log.push=(...es)=>{ if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='FORMULA')) got=stat(B.field[0],'ap'); return push(...es); };
+    act(S,{t:'ready'}); return got;
+  };
+  eq('수식: 내 핸드 빈칸 4개',run('아군 핸드 빈 공간 수'),5);
+  eq('수식: 상대 핸드 빈칸 2개',run('적군 핸드 빈 칸 수'),3);
+  eq('수식: 양쪽 핸드 빈칸 합 6개',run('양쪽 핸드 빈 칸 수 합'),7);
+  eq('수식: 양쪽 핸드 가득 참',run('아군+적군 핸드 빈 공간 수',6,6),1);
+  eq('수식: 괄호·최솟값·최댓값 중첩',run('max(1,min(10,2*(아군 핸드 빈 칸 수-1)-1))'),6);
+  eq('수식: 곱셈 우선 및 뺄셈 순서', [run('max(0,3-2*2)'),run('max(0,(3-2)*2)'),run('max(0,8-3-2)')],[1,3,4]);
+  eq('수식: 알 수 없는 값·잘못된 구문은 미지원',
+    ['max(1,알수없는값)','max(1,2,3)','max(1,2','min(,1)'].map(x=>supported(rowOf(x),'M')),['value','value','value','value']);
+  {
+    const S=setup(); S.effects={A2:[['activated','','last_enemy_field_unit','deal_damage','damage=양쪽 핸드 빈 공간 수;order=HP','instant','FORMULA_DAMAGE','']]}; initCards(T,S.effects);
+    put(S,0,'A2',0); act(S,{t:'ready'}); put(S,1,'U',0); put(S,1,'U',2);
+    const [A,B]=S.players; A.hand=[card('L'),null,card('L'),null,null,null]; B.hand=[card('L'),card('L'),null,card('L'),card('L'),null];
+    let got=null; const push=S.log.push.bind(S.log);
+    S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='FORMULA_DAMAGE'))got=[stat(B.field[0],'hp'),stat(B.field[2],'hp')];return push(...es);};
+    act(S,{t:'ready'}); eq('수식: 피해는 선택된 대상에게만 적용',got,[9,3]);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
