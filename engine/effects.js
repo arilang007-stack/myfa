@@ -2,7 +2,6 @@
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
 import { coinCount } from './parse.js';
-import { compileFormula } from './formula.js';
 import { handCards, handCount, handFull, handAdd, handRemove } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
@@ -1458,20 +1457,6 @@ function mtsOk(row) {
   return /^\+?\d+$/.test(m[1]) || mexpr(m[1]) ? true : 'value';
 }
 function mexpr(text) {
-  // Explicit opt-in syntax for independently designed cards. Never reinterpret legacy values.
-  const calc = text.trim().match(/^calc\((.*)\)$/s);
-  if (calc) {
-    const f = compileFormula(calc[1]);
-    return f && ((c, u) => f({
-      ally_units: fieldU(c.me).length, enemy_units: fieldU(c.foe).length,
-      ally_hand: handCount(c.me), enemy_hand: handCount(c.foe),
-      ally_deck: c.me.deck.length, enemy_deck: c.foe.deck.length,
-      turn: c.turn ?? c.S.turn, target_level: u ? u.lv : 0,
-      target_ap: u ? c.H.stat(u, 'ap') : 0,
-      target_dp: u ? c.H.stat(u, 'dp') : 0,
-      target_hp: u ? c.H.stat(u, 'hp') : 0,
-    }));
-  }
   let s = text.replace(/\s+/g, '');
   while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
   for (const [re, g] of MQ) { const m = s.match(re); if (m) return (c, u) => g(c, u, m); }   // 통째로 한 양("감소한AP+DP합")

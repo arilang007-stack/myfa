@@ -1545,45 +1545,4 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       eq('귀혼부: 장착 유닛 HP 코인 개수 -1', [before, S.players[0].field[0].coinAdd && S.players[0].field[0].coinAdd.hp], [0, -1]); }
   }
 }
-// Custom formula effects — synthetic cards; no existing card database entries.
-{
-  const unit = (n, ap, dp, hp, lv = 1) => ({ n, t: 'U', lv, st: `${ap} / ${dp} / ${hp}`, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
-  const mk = n => ({ n, t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } });
-  const C = { ...T, A1: unit('시험유닛A', 2, 1, 10, 2), A2X: unit('시험유닛B', 1, 2, 10),
-    E1X: unit('시험유닛C', 5, 1, 10), E2X: unit('시험유닛D', 1, 4, 10),
-    C01: mk('커스텀시험 A'), C02: mk('커스텀시험 B'), C03: mk('커스텀시험 C'),
-    C04: mk('커스텀시험 D'), C05: mk('커스텀시험 E') };
-  const row = (id, target, op, value, duration = 'n_turns:1') => ['activated', '', target, op, value, duration, id, ''];
-  const FX = {
-    C01: [row('CF1', 'all_allies', 'modify_stats', 'dp=+calc(min(4,ally_units*2+1))')],
-    C02: [row('CF2', 'all_enemies', 'modify_stats', 'ap=-calc(max(0,target_ap-2))')],
-    C03: [row('CF3', 'all_enemies', 'set_stats', 'dp=calc(abs(ally_units-enemy_units)+1)')],
-    C04: [row('CF4', 'all_enemies', 'deal_damage', 'hp=calc(max(0,4-target_dp))', 'instant')],
-    C05: [row('CF5', 'ally_field_unit_1', 'modify_stats', 'ap=+calc(target_level+1);hp=+calc(min(3,enemy_hand))')],
-  };
-  initCards(C, FX);
-  eq('커스텀 수식 5종 지원', Object.values(FX).map(([r]) => supported(r, 'M')), [true, true, true, true, true]);
-  const run = (mag, mine, foe, hand = []) => {
-    const S = setup([], hand); S.cards = C; S.effects = FX; initCards(C, FX);
-    put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1));
-    act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i));
-    let result = null; const push = S.log.push.bind(S.log);
-    S.log.push = (...events) => {
-      if (result === null && events.some(e => e.e === 'effect' && e.eff === FX[mag][0][6])) {
-        result = S.players.map(P => P.field.filter(u => u && u.kind === 'U').map(u => ['ap','dp','hp'].map(k => stat(u, k))));
-      }
-      return push(...events);
-    };
-    act(S, { t: 'ready' }); return result;
-  };
-  eq('커스텀 A: 곱셈 우선순위, 최소값 상한', run('C01', ['A1','A2X'], ['E1X'])?.[0], [[2,5,10],[1,6,10]]);
-  eq('커스텀 A: 유닛 한 장이면 3 증가', run('C01', ['A1'], [])?.[0], [[2,4,10]]);
-  eq('커스텀 B: 대상별 계산, 감소량 0 처리', run('C02', [], ['E1X','E2X'])?.[1], [[2,1,10],[1,4,10]]);
-  eq('커스텀 C: 절댓값으로 능력치 설정', run('C03', ['A1'], ['E1X','E2X'])?.[1], [[5,2,10],[1,2,10]]);
-  eq('커스텀 D: 피해량 3 또는 0', run('C04', [], ['E1X','E2X'])?.[1], [[5,1,7],[1,4,10]]);
-  eq('커스텀 E: 복합 수식, 대상 한 장만', run('C05', ['A1','A2X'], [], ['L','L','L','L'])?.[0], [[5,1,13],[1,2,10]]);
-  eq('커스텀 E: 상대 핸드 빈 상태', run('C05', ['A1'], [])?.[0], [[5,1,10]]);
-  const invalid = ['unknown_variable', 'Math.max(1,2)', '1/0', 'min(1)', '1+','(1+2','1,2','9999999999','1;2','-'.repeat(65)+'1'];
-  eq('커스텀 수식: 미지원·잘못된 문장은 거부', invalid.map(x => supported(row('CFX','all_allies','modify_stats',`dp=+calc(${x})`), 'M')), invalid.map(() => 'value'));
-}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
