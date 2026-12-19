@@ -66,6 +66,7 @@ export function supported(row, t = null) {
   const ability = trigger === 'activated' && /[SH]/.test(flags);   // 섀도우·히어로 능력 행(3-6): 사용자가 쓸 때 실행
   if (t === 'U' && trigger === 'on_equip' && op === 'equip_rule' && value === '소울 비용 면제' && FREE_EQ.test(cond.replace(/\s+/g, ''))) return true;   // 3-17: game.js itemCost가 처리
   if (t === 'U' && trigger === 'on_equip' && GROWTH.has(row[6])) return true;   // 3-17: 성장 유닛 카드에 다시 적힌 장착 아이템 효과 = 아이템 카드가 처리
+  if (t === 'M' && trigger === 'turn_start' && !SECOND.test(cond)) return mtsOk(row);   // 3-24: 마법의 "다음 턴 소울 생성" 행(발동 때 다음 턴 소울 상자에 넣음)
   if (t && !ability && !(trigger === 'turn_start' && SECOND.test(cond)) && !RUN_BY[t].includes(trigger)) return 'trigger';
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
@@ -142,7 +143,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
-    const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && row[3] === 'add_bonus_damage' ? 'M' : null);
+    const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
     const K = cond ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
@@ -1403,6 +1404,21 @@ const MQ = [
   [/^적(군)?유닛1카드이름글자수$/, c => { const u = fieldU(c.foe)[0]; return u ? c.S.cards[u.card.id].n.replace(/\s+/g, '').length : 0; }],   // 3-23: 신의외침(띄어쓰기 뺀 글자 수)
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
+MQ.push(
+  [/^적(군)?유닛수$/, c => fieldU(c.foe).length], [/^아군유닛수$/, c => fieldU(c.me).length],   // 3-24: 오아시스발견 계열
+  [/^적군덱수$/, c => c.foe.deck.length], [/^아군덱수$/, c => c.me.deck.length],
+  [/^소각장유닛수$/, c => c.me.grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'U').length],
+);
+// 3-24 마법의 "다음 턴 소울 생성"(지친그림자·오아시스발견·농지개척·아발론의섬광·시체소각·희망의소식·버려진아이·혼령부활 1행): DB는 turn_start 시점이지만 값이 when=next_turn이라
+// 마법을 발동한 순간에 다음 턴 소울 상자에 넣는다(Claude 판단). 개수 수식은 발동 순간 기준. 음수는 0.
+const MTS_COND = /^(|다음 턴|적군 덱 수 > 아군 덱 수)$/;
+function mtsOk(row) {
+  const [, cond, target, op, value] = row;
+  if (op !== 'generate_soul' || target !== 'own_player' || !MTS_COND.test(cond.trim())) return 'trigger';
+  const m = value.match(/count=([^;]+);when=next_turn$/);
+  if (!m || !soulArg(value.replace(/count=[^;]+/, 'count=1'))) return 'value';
+  return /^\+?\d+$/.test(m[1]) || mexpr(m[1]) ? true : 'value';
+}
 function mexpr(text) {
   let s = text.replace(/\s+/g, '');
   while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
@@ -1522,6 +1538,12 @@ const VANISH = /^condition=양 진영 필드 마법 카드 수≥양 진영 필�
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)
+    if (row[1].trim() === '적군 덱 수 > 아군 덱 수' && !(foe.deck.length > me.deck.length)) return { ok: false, n: 0, killed: 0 };
+    const k = value.match(/count=([^;]+);when=next_turn$/)[1], f = /^\+?\d+$/.test(k) ? () => +k : mexpr(k);
+    gainSoul(S, owner, value.replace(/count=[^;]+/, 'count=' + Math.max(0, f(c, null))), null);
+    return { ok: true, n: 1, killed: 0 };
+  }
   if (op === 'move_card' && row[0] === 'activated' && VANISH.test(value)) {   // 3-23: 양 진영 필드 카드(유닛·마법, 유닛의 아이템 포함)를 전부 각 주인의 소각장으로. '파괴'가 아니라 이동이라 파괴시 효과 없음(Claude 판단). 조건은 위에서 이미 검사
     let n = 0;
     for (const P of S.players) P.field.forEach((x, i) => {

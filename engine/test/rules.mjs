@@ -1372,5 +1372,25 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('마력흡수나무: 레벨 2 마법(≤ 유닛 레벨1+1) 파괴, 내 유닛 HP 9-2', run('A2'), [null, 7]);
     eq('마력흡수나무: 레벨 3 마법은 파괴 못 함(HP 그대로)', run('A3'), ['M', 9]);
     eq('마력흡수나무 지원', [supported(FX.MA[0], 'M'), supported(FX.MA[1], 'M')], [true, true]); }
+
+  { // 3-24: 묶음 7 = 마법 "다음 턴 소울 생성" 계열(오아시스발견·지친그림자·농지개척·아발론의섬광·시체소각 2행)
+    const mk = (n, lv) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const BC = { ...T, OA: { n: '오아시스발견', t: 'M', at: '물', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, JJ: { n: '지친그림자', t: 'M', at: '암흑', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, NJ: { n: '농지개척', t: 'M', at: '금속', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, AV: { n: '아발론의섬광', t: 'M', at: '빛', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, A3: mk('내3', 1), E1: mk('적1', 2), E2: mk('적2', 3) };
+    const FX = {
+      OA: [['turn_start', '다음 턴', 'own_player', 'generate_soul', 'type=물소울;count=3;when=next_turn', 'instant', 'OA', '']],
+      JJ: [['turn_start', '다음 턴', 'own_player', 'generate_soul', 'type=암흑소울;count=적군 유닛 수;when=next_turn', 'instant', 'JJ', '']],
+      NJ: [['turn_start', '다음 턴', 'own_player', 'generate_soul', 'type=금속소울;count=아군 유닛 수;when=next_turn', 'instant', 'NJ', '']],
+      AV: [['turn_start', '적군 덱 수 > 아군 덱 수', 'own_player', 'generate_soul', 'type=빛소울;count=적군 덱 수-아군 덱 수;when=next_turn', 'instant', 'AV', '']] };
+    const run = (mag, mine, foe, deckMe, deckFoe) => { const S = setup(); S.cards = BC; S.effects = FX; initCards(BC, FX);
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); S.players[0].hand = Array(6).fill(null);
+      if (deckMe != null) S.players[0].deck.length = deckMe; if (deckFoe != null) S.players[1].deck.length = deckFoe;
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) { const N = S.players[0].nextSoul; r = { a: { ...N.a }, t: N.t }; } return pu(...x); };
+      act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); act(S, { t: 'ready' }); return r; };
+    eq('오아시스발견: 다음 턴 물 유소울 3 + 총 3', run('OA', ['A3'], ['E1']), { a: { 물: 3 }, t: 3 });
+    eq('지친그림자: 적 유닛 2장 → 다음 턴 암흑 2', (r => r && [r.a.암흑, r.t])(run('JJ', ['A3'], ['E1', 'E2'])), [2, 2]);
+    eq('농지개척: 아군 유닛 1장 → 금속 1', (r => r && [r.a.금속, r.t])(run('NJ', ['A3'], ['E1'])), [1, 1]);
+    eq('아발론의섬광: 적 덱 30 > 아군 덱 25 → 빛 5', (r => r && [r.a.빛, r.t])(run('AV', ['A3'], ['E1'], 25, 30)), [5, 5]);
+    eq('아발론의섬광: 덱이 같거나 적으면 발동 안 함', (r => r && [r.a.빛 || 0, r.t])(run('AV', ['A3'], ['E1'], 30, 30)), [0, 0]);
+    eq('묶음 7 지원', ['OA', 'JJ', 'NJ', 'AV'].map(k => supported(FX[k][0], 'M')), [true, true, true, true]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
