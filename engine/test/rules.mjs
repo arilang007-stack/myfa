@@ -1082,5 +1082,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     let it = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'WG1' && it == null) it = [S.players[0].field[0], S.players[0].field[1], S.players[1].field[0], S.players[1].field[1]].map(u => u.item ? u.item.id : null); return pu(...x); };
     act(S, { t: 'ready' });
     eq('마녀의선물: 아군 장비유닛·적 장비유닛(맨몸)에 저주과, 마법유닛·이미 낀 유닛은 그대로', it, ['CU', null, 'CU', 'SW']); }
+
+  { // 3-22: 사냥준비 = 레인져 소속 아군에게만 숲잠입(백필드 가을의물든숲 수만큼 AP/HP)
+    const mk = (n, aff) => ({ n, t: 'U', lv: 1, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, aff, cost: { a: {}, t: 1 } });
+    const HC = { ...T, HP: { n: '사냥준비', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, RG: mk('레인져유닛', '레인져'), XX: mk('타소속유닛', '기사단'), FO: { n: '가을의물든숲', t: 'L', lp: 1, prod: { a: { 숲: 1 }, t: 1 } } };
+    const FX = { HP: [['activated', '레인져 소속', 'all_allies', 'apply_status', 'status=숲잠입;filter=AP/HP+(가을의물든숲 수)', 'n_turns:2', 'HP1', '']] };
+    const S = setup(); S.cards = HC; S.effects = FX; initCards(HC, FX);
+    put(S, 0, 'RG', 0); put(S, 0, 'XX', 1); put(S, 0, 'HP', 4); S.players[0].back = [card('FO'), card('FO')];
+    let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'HP1' && r == null) r = S.players[0].field.slice(0, 2).map(u => [stat(u, 'ap'), stat(u, 'hp')]); return pu(...x); };
+    act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('사냥준비: 레인져 유닛만 AP/HP +2(숲 2장), 타 소속은 그대로', r, [[3, 7], [1, 5]]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

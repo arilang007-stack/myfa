@@ -734,6 +734,7 @@ const COND_RULES = [
   })],
   [/^레벨(≥|>=)(\d+)$/, m => F((c, u) => u.lv >= +m[2])],   // 3-22: 도깨비씨름(대상 레벨 필터)
   [/^장비를착용한아군·적군유닛$/, () => F((c, u) => (cdOf(c, u).eq || []).includes('장비') && !u.item)],   // 3-22(사용자 확정 12-19): 마녀의선물 = 장비능력 유닛(아군·적군), 이미 아이템을 낀 유닛은 제외
+  [/^레인[져저]소속$/, () => F((c, u) => cdOf(c, u).aff === '레인져')],   // 3-22: 사냥준비(DB 조건 열이 비어 있던 것을 원문대로 채움)
   [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
@@ -841,6 +842,7 @@ const STATUS = {
   하급강화: { d: { ap: 2 } }, 중급강화: { d: { ap: 2, hp: 2, dp: 1 } }, 상급강화: { d: { ap: 1, dp: 1, hp: 1 }, rate: 0.1, coinN: 1 },   // 모든 코인 +1(그 턴만)
   석화: { set: { ap: 0 }, d: { dp: 1 } }, 폴리모프: { set: { ap: 0, dp: 0, hp: 2 } },
   트랜스랭크: { end: 'rankdown' },   // 3-21: 해제되면 한 단계 낮은 랭크 카드로 교체(+트랜스랭크 5턴, C가 되면 부여 안 함)
+  숲잠입: { forest: true },   // 3-22: 아군 백필드 가을의물든숲 수만큼 AP/HP 증가 + 장거리공격 부여(매 소울코스트 다시, 그 턴만)
   휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
   질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
@@ -849,7 +851,7 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
-  value = value.replace(/;condition=level>=\d+$/, '');   // 3-22: 조건 열이 대상 고르기를 이미 함(도깨비씨름)
+  value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '');   // 3-22: 조건 열이 대상 고르기를 이미 함(도깨비씨름)
   let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
   if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
   if (!m) return null;
@@ -882,6 +884,7 @@ function fireStatus(S, H, u, s) {
     for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
     if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
     if (D.rate) add('rate', D.rate);
+    if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
     if (D.stun) u.acted = true;
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });

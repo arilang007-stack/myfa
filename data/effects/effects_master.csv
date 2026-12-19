@@ -14087,7 +14087,7 @@ X05782,5,"적 백필드 지형이 홀수면, 적 필드 유닛 1,2,3에게 HP 4 
 X05782,6,"적 백필드 지형이 홀수면, 적 필드 유닛 1,2,3에게 HP 4 데미지.",activated,적 백필드 지형 수 홀수,,enemy_field_unit_3,deal_damage,damage=4;order=HP,instant,high,재검수 수정,공방
 X05782,7,데미지를 1 증가시키고,activated,아군 핸드/필드 레인저 소속 유닛이 최다,,all_enemies,deal_damage,damage=+1;filter=피해량 가산,instant,medium,재검수 수정,공방
 X05782,8,아군 필드 유닛 1에게 클랜상태를 3턴 부여.,activated,아군 핸드/필드 레인저 소속 유닛이 최다,,ally_field_unit_1,apply_status,status=클랜,n_turns:3,high,재검수 수정,공방
-X05783,1,아군 필드 레인져 소속 유닛 전체에게 숲잠입 상태를 2턴간 부여.,activated,,,all_allies,apply_status,status=숲잠입;filter=AP/HP+(가을의물든숲 수),n_turns:2,medium,재검수 수정,공방
+X05783,1,아군 필드 레인져 소속 유닛 전체에게 숲잠입 상태를 2턴간 부여.,activated,레인져 소속,,all_allies,apply_status,status=숲잠입;filter=AP/HP+(가을의물든숲 수),n_turns:2,medium,재검수 수정,공방
 X05784,1,"아군 필드 브로커/콜렉터 소속 유 / 닛 수만큼 아군 필드 브로커/콜렉 / 터 유닛 전체의 코인 수를 증가시 / 키고 코인기호를 +로 변경한 후,",activated,아군 필드 브로커/콜렉터 소속 유닛 1 이상,,all_allies,modify_coin,coin=+(아군 필드 브로커/콜렉터 소속 유닛 수);symbol=+,n_turns:1,medium,재검수 수정,공방
 X05784,2,아군 적군 필드 유닛 전체에게 각각 자신의 코인부족 수(5-코인수)만큼 HP 데미지를 준다.,activated,,,all_allies,deal_damage,damage=5-자신 코인 수;order=HP,instant,medium,재검수 수정,공방
 X05784,3,아군 적군 필드 유닛 전체에게 각각 자신의 코인부족 수(5-코인수)만큼 HP 데미지를 준다.,activated,,,all_enemies,deal_damage,damage=5-자신 코인 수;order=HP,instant,medium,재검수 수정,공방
