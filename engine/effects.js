@@ -639,9 +639,11 @@ function buildRule(row) {
     const make=(c,me,H)=>{
       for(const u of fieldU(c.S.players[1-me.owner])){
         if(u.noAbility)continue;
-        const k=shadowsOf(c.S,u).findIndex((sh,i)=>sh.c&&!(u.shGone||[]).includes(i));
-        if(k<0)continue;
-        (u.shGone=u.shGone||[]).push(k);H.ev({e:'shadowGone',p:u.owner,slot:u.slot,k});return 1;
+        // 12-19 사용자 확정(B): 그 유닛의 섀도우 능력을 전부 영구 제거(첫 한 개만이 아님)
+        const ks=[];shadowsOf(c.S,u).forEach((sh,i)=>{if(sh.c&&!(u.shGone||[]).includes(i))ks.push(i);});
+        if(!ks.length)continue;
+        for(const k of ks){(u.shGone=u.shGone||[]).push(k);H.ev({e:'shadowGone',p:u.owner,slot:u.slot,k});}
+        return 1;
       }
       return 0;
     };
