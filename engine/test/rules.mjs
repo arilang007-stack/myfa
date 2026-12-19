@@ -2456,4 +2456,40 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});eq('31 첫 행동 가능 유닛 하나만 교체',Q.field.slice(0,3).map(u=>u.card.id),['V','K','V']);eq('31 행동 가능 교체 지원',supported(r,'U'),true);
   }
 }
+// 묶음 32: 마법 교체, 같은 종류 다음 위치, 원본 카드 ID의 복사와 덱 반환.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,L:{...T.L,prod:{a:{불:1},t:1}},A2:{...T.A2,n:'시험마법',lv:2},A3:{...T.A3,n:'새마법'},U:{...T.U,n:'동명이름',race:'시험종',dp:20,st:'4 / 0 / 9'},V:{...T.V,n:'동명이름',race:'시험종',dp:20,lv:2},K:{...T.K,race:'시험종',dp:60}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e),summon:(P,id,slot,o)=>{P.field[slot]={kind:'U',card:card(id),owner:P.i,slot,mods:[],st:[],acted:!!o.stun,lv:S.cards[id].lv};}});
+  {
+    const r=['activated','아군 백필드 생성 유소울이 모두 불소울; 적 필드 마법1 레벨 ≤ 아군 필드 유닛1 AP','enemy_field_unit_1','transform_card','card=적 필드 마법1→새마법','instant','B32A',''];
+    const S=mk({A2:[r]});put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',1);put(S,1,'D2',2);
+    const Q=S.players[1];runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});eq('32 첫 마법만 교체, 유닛 유지',Q.field.slice(0,3).map(u=>u.card.id),['V','A3','D2']);
+    Q.field[1].lv=7;runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});eq('32 마법 레벨 조건 미충족',Q.field[1].lv,7);eq('32 마법 교체 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_enchant','슬롯 카드와 같은 종류의 아군 필드 카드 중 다음 위치 1장(다른 종류 카드는 건너뜀)','next_ally_field_unit','transform_card','card=새마법','instant','B32B',''];
+    const S=mk({E2:[r]});put(S,0,'U',0);put(S,0,'A2',1);put(S,0,'V',2);const P=S.players[0];P.field[2].item=card('I');
+    runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:P.field[0]});eq('32 같은 종류 다음 카드만 교체',[P.field[0].card.id,P.field[1].card.id,P.field[2].kind,P.field[2].card.id,P.grave.at(-1)?.id],['U','A2','M','A3','I']);eq('32 다음 종류 지원',supported(r,'E'),true);
+  }
+  {
+    const r=['activated','아군 필드 5레벨 이하·엑포인트 50 미만 시험종 유닛 존재','ally_field_unit_1','create_card','조건에 맞는 시험종 유닛과 동일한 유닛 복사 소환','instant','B32C',''];
+    const S=mk({A2:[r]});put(S,0,'K',0);put(S,0,'V',1);const P=S.players[0];const original=P.field[1].card;
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2',mslot:2});eq('32 점수 제한 및 정확한 카드 ID 복사',[P.field[3]?.card.id,P.field[1].card===original],['V',true]);
+    eq('32 복사 객체 분리',P.field[3].card===original,false);eq('32 조건 복사 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['activated','발동 마법 Lv<3','enemy_player','create_card','card=시험마법; soul=NCS;level=+1;to=random;shuffle_deck=true','instant','B32D',''];
+    const S=mk({A2:[r]});const Q=S.players[1],n=Q.deck.length;
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2',sourceCard:card('A2')});
+    const x=Q.deck.find(h=>h.id==='A2');eq('32 상대 덱에 무속성 레벨 증가 카드',[Q.deck.length,x?.lvOv,x?.costOv],[n+1,3,{a:{},t:3}]);
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2',sourceCard:x});eq('32 레벨 제한에서 재생성 중단',Q.deck.length,n+1);eq('32 덱 생성 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_destroy','자신 파괴시','next_ally_field_unit','create_card','적군 소각장 맨 위 유닛 1장','instant','B32E',''];
+    const S=mk({U:[r]});put(S,0,'U',0);const P=S.players[0],Q=S.players[1],u=P.field[0];P.field[0]=null;const g=card('V');Q.grave.push(g);
+    runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});eq('32 소각장 원본 보존과 다음 위치 복사',[P.field[1]?.card.id,Q.grave.at(-1)===g],['V',true]);
+    Q.grave.push(card('L'));runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});eq('32 맨 위가 유닛이 아니면 불발',P.field[2],null);eq('32 소각장 생성 지원',supported(r,'U'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

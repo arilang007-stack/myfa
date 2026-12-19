@@ -143,7 +143,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -232,7 +232,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       if(ok)for(const [k,d] of Object.entries(stats))mod(H,u,k,d,false,{until:'turn'});
       step[eid]={ok,n:ok?1:0,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:ok?1:0});continue;
     }
-    const K = cond&&!copySourcePlan(row) ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
+    const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row) ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
@@ -652,6 +652,11 @@ function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
     if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
+  if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='create_card'&&d==='instant'&&value==='적군 소각장 맨 위 유닛 1장'&&cond.replace(/\s+/g,'')==='자신파괴시'){
+    const make=(c,me,H)=>{const g=c.S.players[1-me.owner].grave.at(-1),d=g&&c.S.cards[g.id];if(d?.t!=='U')return 0;
+      const P=c.S.players[me.owner],slot=P.field.findIndex((x,i)=>i>me.slot&&!x);if(slot<0)return 0;H.summon(P,g.id,slot,{});return 1;};
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='all_enemies'&&op==='transform_card'&&d==='instant'&&cond.replace(/\s+/g,'')==='적필드행동가능유닛'){
     const m=value.match(/^to=([^;]+);count=1$/),id=m&&cardArg('card='+m[1],'U');
     if(id){
@@ -1404,7 +1409,7 @@ function poolIds(value) {
 // 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
 function createCard(S, H, owner, target, value, ctx) {
   if (DONGTI.test(value)) { const n = S.players[1 - owner].field.filter(x => x && x.kind === 'U').length, nm = n === 1 ? '객귀' : n <= 3 && n >= 2 ? '원귀' : n === 4 || n === 5 ? '혼백' : null; if (!nm) return 0; value = 'card=' + nm + ';to=다음 위치'; }   // 3-24: 동티
-  const pool = poolIds(value), id = pool ? pool[Math.floor(S.rng.next() * pool.length)] : cardArg(value, 'U'), P = S.players[owner], F = P.field;
+  const pool = poolIds(value), id = ctx.copyId&&S.cards[ctx.copyId]?.t==='U'?ctx.copyId:pool ? pool[Math.floor(S.rng.next() * pool.length)] : cardArg(value, 'U'), P = S.players[owner], F = P.field;
   let slot = -1;
   if (target === 'ally_empty_slot') slot = F.findIndex(x => !x);
   else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
@@ -2124,6 +2129,28 @@ function copySourcePlan(row){
   }
   return null;
 }
+function fieldChangePlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(dur!=='instant')return null;
+  if(tr==='activated'&&target==='enemy_field_unit_1'&&op==='transform_card'){
+    const m=cond.match(new RegExp('^아군 백필드 생성 유소울이 모두 '+AT+'소울; 적 필드 마법1 레벨 ≤ 아군 필드 유닛1 AP$'));
+    const v=value.match(/^card=적 필드 마법1→([^;]+)$/),id=v&&cardArg('card='+v[1],'M');
+    if(m&&id)return {kind:'enemyMagic',at:m[1],id};
+  }
+  if(tr==='on_enchant'&&target==='next_ally_field_unit'&&op==='transform_card'&&cond==='슬롯 카드와 같은 종류의 아군 필드 카드 중 다음 위치 1장(다른 종류 카드는 건너뜀)'){
+    const id=cardArg(value,'M');if(id)return {kind:'nextSame',id};
+  }
+  if(tr==='activated'&&target==='ally_field_unit_1'&&op==='create_card'){
+    const m=cond.match(/^아군 필드 (\d+)레벨 이하·(?:덱|엑)포인트 (\d+) 미만 ([^;]+) 유닛 존재$/);
+    if(m&&known(m[3],'종족')&&value==='조건에 맞는 '+m[3]+' 유닛과 동일한 유닛 복사 소환')return {kind:'groupCopy',lv:+m[1],dp:+m[2],group:m[3]};
+  }
+  if(tr==='activated'&&target==='enemy_player'&&op==='create_card'){
+    const m=cond.match(/^발동 마법 Lv<(\d+)$/),v=value.match(/^card=([^;]+);\s*soul=NCS;level=\+1;to=random;shuffle_deck=true$/);
+    const id=v&&cardArg('card='+v[1],'M');
+    if(m&&id)return {kind:'deckCopy',lv:+m[1],id};
+  }
+  return null;
+}
 function magicSupported(row) {
   if(nextUnitsByHand(row))return true;
   if(row[0]==='on_enchant'&&row[2]==='slot_unit'&&row[3]==='equip_card'&&row[4]==='item=랜덤'&&row[5]==='while_equipped'&&row[1]==='슬롯 유닛이 아이템 미장착')return true;
@@ -2297,6 +2324,37 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const change=fieldChangePlan(row);
+  if(change){
+    const no={ok:true,n:0,killed:0},yes={ok:true,n:1,killed:0};
+    if(change.kind==='enemyMagic'||change.kind==='nextSame'){
+      let u;
+      if(change.kind==='enemyMagic'){
+        const prod=Object.keys(prodOf(c,me)),a=fieldU(me)[0];u=foe.field.find(x=>x?.kind==='M');
+        if(!a||!u||!prod.length||!prod.every(x=>x===change.at)||u.lv>H.stat(a,'ap'))return no;
+      }else{
+        const src=ctx.slotUnit;
+        if(!src||src.owner!==owner||me.field[src.slot]!==src)return no;
+        u=me.field.find(x=>x&&x.slot>src.slot&&x.kind===src.kind);if(!u)return no;
+      }
+      const P=S.players[u.owner],slot=u.slot;
+      if(u.item)P.grave.push(u.item);
+      P.field[slot]={kind:'M',card:{id:change.id,k:S.uid++,made:true},slot,owner:P.i,lv:S.cards[change.id].lv||0,acted:!!u.acted,placedTurn:S.turn};
+      H.ev({e:'transform',p:P.i,slot,from:u.card.id,id:change.id});return yes;
+    }
+    if(change.kind==='groupCopy'){
+      const u=fieldU(me).find(x=>x.lv<=change.lv&&cdOf(c,x).dp<change.dp&&inGroup(cdOf(c,x),change.group,'종족'));
+      if(!u||c.mslot==null)return no;
+      const n=createCard(S,H,owner,'next_ally_field_unit','card='+S.cards[u.card.id].n,{...ctx,copyId:u.card.id});
+      return {ok:true,n,killed:0};
+    }
+    if(change.kind==='deckCopy'){
+      const d=S.cards[ctx.src],lv=ctx.sourceCard?.lvOv??d?.lv;
+      if(ctx.src!==change.id||!Number.isSafeInteger(lv)||lv>=change.lv||lv<0)return no;
+      const h={id:change.id,k:S.uid++,made:true,lvOv:lv+1,lvPerm:true,costOv:{a:{},t:lv+1}};
+      foe.deck.push(h);S.rng.shuffle(foe.deck);H.ev({e:'toDeck',p:foe.i,id:h.id});return yes;
+    }
+  }
   const sourceCopy=copySourcePlan(row);
   if(sourceCopy){
     const F=me.field;let id,at,source;
