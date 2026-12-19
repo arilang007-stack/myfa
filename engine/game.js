@@ -196,6 +196,7 @@ function destroy(S, P, u, why, by = null) {
 export function actor(S) { return S.phase === 'atk' ? S.attacker : other(S.attacker); }
 
 export function legalActions(S) {
+  initCards(S.cards,S.effects);
   if (S.phase === 'over') return [];
   const P = S.players[actor(S)], out = [{ t: 'ready' }];
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });

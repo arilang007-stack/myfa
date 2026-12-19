@@ -149,6 +149,7 @@ export function resolveTargets(S, owner, target, ctx) {
 // ---------- 실행 ----------
 // hooks: { ev(e), destroy(P, u, why), stat(u,k) } — game.js가 넘김
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
+  initCards(S.cards,S.effects);
   const rows = (S.effects && S.effects[cardId]) || [];
   const step = {}, kc = {};                                         // 효과 ID별
   let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
@@ -615,6 +616,7 @@ export function skillRows(S, u, triggers) {
 
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
 export function runSkills(S, H, me, foe, triggers, phase, fx) {
+  initCards(S.cards,S.effects);
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };
   for (const row of skillRows(S, me, triggers)) {
     if (me.sealed) return;                                        // 앞에서 봉쇄됨
@@ -682,6 +684,7 @@ function synSupported(row) {
 }
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
 export function synergy(S, H) {
+  initCards(S.cards,S.effects);
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
   const all = S.players.flatMap(P => P.field.filter(x => x && x.kind === 'U'));
   for (const u of all) { u.mods = u.mods.filter(m => m.src !== 'syn' && m.src !== 'aura'); u.synRate = 0; u.coinAdd = u.stCoin ? { ...u.stCoin } : null; u.synSym = null; if (u.gsk && u.gsk.syn) u.gsk = null; }
@@ -742,7 +745,7 @@ let GROUPS = null;                                               // 종족·소�
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
 let GROWTH = new Set();                                          // 3-17: 성장 유닛 효과 ID(equip_rule item=…)
 export function initCards(cards, effects = null) {
-  if (GROUPS && GROUPS.src === cards && (!effects || GROUPS.fx === effects)) return;
+  if (GROUPS && GROUPS.src === cards && GROUPS.fx === effects) return;
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: 오라 값 끝의 "condition=같은 종족;exclude=self" → 조건 열로(포가튼)
     const m = r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_stats' && r[4].match(/^(.*?);condition=(같은|자신과 같은) (종족|소속);exclude=self$/);
     if (m) { r[4] = m[1]; r[1] = '자신 제외, 동일 ' + m[3]; }

@@ -1951,4 +1951,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('대상 선택: 알 수 없는 선택 조건 거절 '+cond,supported(['activated',cond,'all_enemies','modify_stats','hp=-1','n_turns:1','INVALID',''],'M')===true,false);
   eq('대상 선택: 단일 위치 대상에 범위 선택 잘못 사용',supported(['activated','select(first,2)','enemy_field_unit_1','modify_stats','hp=-1','n_turns:1','INVALID',''],'M')===true,false);
 }
+// 3-42: 번갈아 실행되는 게임의 규칙 환경 분리.
+{
+  const fx={K:[['on_destroy','아군 소각장에 땅 존재','ally_discard_pile','move_card','card=땅;to=덱 맨 위','instant','CONTEXT','']]};
+  const A=setup();A.effects=fx;initCards(A.cards,A.effects);
+  put(A,0,'K',2);act(A,{t:'ready'});put(A,1,'U',0);A.players[1].field[0].base.ap=5;
+  const old=card('L');A.players[0].grave=[old];
+  const B=setup();B.cards={...T,L:{...T.L,n:'다른 땅'}};B.effects=fx;initCards(B.cards,B.effects);
+  eq('게임 환경: 두 번째 목록에서 누락된 정의는 미지원',supported(fx.K[0],'U')===true,false);
+  A.phase='atk';A.attacker=1;let received=false;const push=A.log.push.bind(A.log);A.log.push=(...es)=>{if(es.some(e=>e.e==='toDeck'))received=A.players[0].deck[0]===old;return push(...es);};
+  act(A,{t:'ready'});act(A,{t:'ready'});
+  eq('게임 환경: 다른 게임 실행 후 첫 게임 규칙 복귀',received,true);
+  const {legalActions}=await import('../game.js');legalActions(B);
+  eq('게임 환경: 다른 목록으로 전환하면 해당 규칙 재검사',supported(fx.K[0],'U')===true,false);
+  legalActions(A);eq('게임 환경: 다시 전환해도 기존 규칙 복구',supported(fx.K[0],'U')===true,true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
