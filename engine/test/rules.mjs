@@ -1453,5 +1453,34 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       const a = stat(S.players[0].field[0], 'ap'); put(S, 0, 'AA', 1); synergy(S, null);
       eq('트릭스터: 엔젤릭아머가 아군 필드에 있으면 AP·HP +1', [a, stat(S.players[0].field[0], 'ap'), stat(S.players[0].field[0], 'hp')], [1, 2, 6]); }
     eq('묶음 9 지원', ['MV', 'PN', 'HM', 'DT'].map(k => supported(FX[k][0], 'M')).concat(supported(FX.TR[0], 'U')), [true, true, true, true, true]); }
+
+  { // 3-24: 묶음 10 = 레니이닛(4턴째 성장 유닛 표기)·힘노틱크리처·그린루나·농민
+    const mk = (n, race, ap, hp, coin) => ({ n, t: 'U', lv: 1, at: '숲', race, aff: '없음', sk: '일반공격', st: ap + ' / 0 / ' + hp, coin: coin || '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B10 = { ...T, LN: mk('레니이닛', '페어리', 1, 4), SW: mk('섀도우울프', '비스트', 1, 4), YJ: { n: '야자열매', t: 'I', lv: 1, cost: { a: {}, t: 1 } }, PB: { n: '포이즌벌룬', t: 'I', lv: 1, cost: { a: {}, t: 1 } },
+      HN: mk('힘노틱크리처', '크리처', 2, 9), C1: mk('같은종족', '크리처', 1, 9), H1: mk('다른종족', '휴먼', 1, 9), FA: mk('농민', '휴먼', 2, 3, '+C1 / 0 / 0'),
+      LU: mk('그린루나', '엘프', 6, 4), G1: { n: '숲땅', t: 'L', lp: 1, prod: { a: { 숲: 1 }, t: 1 } }, G2: { n: '물땅', t: 'L', lp: 1, prod: { a: { 물: 1 }, t: 1 } } };
+    const FX = {
+      LN: [['turn_start', '성장 유닛; 소환 후 4턴째; 기존 아이템 미장착', 'self', 'equip_card', 'card=야자열매', 'while_equipped', 'X1', '']],
+      SW: [['on_summon', '성장 유닛; 4턴째; 기존 아이템 미장착', 'self', 'equip_card', 'item=포이즌벌룬;turn=4;filter=기존 아이템 미장착 시', 'instant', 'X2', '']],
+      HN: [['on_attack', 'AP ≥ 1', 'all_allies', 'modify_stats', 'ap=+1;hp=+1;condition=자신과 같은 종족;exclude=self', 'n_turns:1', 'X7170', '']],
+      FA: [['on_summon', '핸드에서 필드로 소환시', 'self', 'apply_status', 'status=코인증여;turns=2', 'n_turns:2', 'X6712', ''], ['passive', '코인증여 상태', 'self', 'modify_coin', 'coin=+2', 'n_turns:2', 'X6712', '']],
+      LU: [['on_status_start', '아군 백필드 생성 유소울 2종류 이상', 'self', 'modify_upkeep', 'upkeep=+2', 'permanent', 'X8621', '']] };
+    initCards(B10, FX);
+    eq('묶음 10 지원', [FX.LN[0], FX.SW[0], FX.HN[0], FX.FA[0], FX.FA[1], FX.LU[0]].map((r, i) => supported(r, 'U')), [true, true, true, true, true, true]);
+    const mkS = turn => { const S = setup(); S.cards = B10; S.effects = FX; initCards(B10, FX); if (turn) S.turn = turn; return S; };
+    { const S = mkS(4); put(S, 0, 'SW', 0); eq('섀도우울프(4턴 표기): 4턴 핸드 소환 → 바로 포이즌벌룬 장착', S.players[0].field[0].item && S.players[0].field[0].item.id, 'PB'); }
+    { const S = mkS(3); put(S, 0, 'SW', 0); eq('섀도우울프: 3턴 핸드 소환 → 아직 아님', !!S.players[0].field[0].item, false); }
+    { const S = mkS(); put(S, 0, 'LN', 0); for (let i = 0; i < 6; i++) act(S, { t: 'ready' });   // 3턴 끝 → 곧 4턴
+      eq('레니이닛(턴 시작 표기): 4턴이 되기 직전 소울코스트에 야자열매 장착', [S.players[0].field[0] && S.players[0].field[0].item && S.players[0].field[0].item.id, S.turn], ['YJ', 4]); }
+    { const S = mkS(); put(S, 0, 'HN', 0); put(S, 0, 'C1', 1); put(S, 0, 'H1', 2); act(S, { t: 'ready' });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'skill' && e.eff === 'X7170' && r == null) r = S.players[0].field.slice(0, 3).map(u => u ? [stat(u, 'ap'), stat(u, 'hp')] : null); return pu(...x); };
+      put(S, 1, 'U', 0); act(S, { t: 'ready' });
+      eq('힘노틱크리처: 공격시 같은 종족 아군만 AP·HP +1(자신 제외)', r, [[2, 9], [2, 10], [1, 9]]); }
+    { const S = mkS(); put(S, 0, 'FA', 0); const u = S.players[0].field[0];
+      eq('농민: 핸드에서 소환하면 코인증여(코인 개수 +2)', u.st && u.st.map(x => x.name).join(), '코인증여'); }
+    { const K = parseCond('아군 백필드 생성 유소울 2종류 이상', true), S = setup(); S.cards = B10;
+      const c = (ids) => ({ S, me: { back: ids.map(id => ({ id })) } });
+      eq('그린루나 조건: 속성 2종류 이상', [K.checks.every(f => f(c(['G1', 'G2']))), K.checks.every(f => f(c(['G1', 'G1']))), K.checks.every(f => f(c([])))], [true, false, false]); }
+  }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -478,7 +478,9 @@ export function combatRule(row) {
   const r = buildRule(row); ruleCache.set(row, r); return r;
 }
 function buildRule(row) {
-  const [trigger, cond, target, op, value, d, , flags = ''] = row;
+  let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
+    if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
@@ -659,6 +661,11 @@ const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비�
 let GROWTH = new Set();                                          // 3-17: 성장 유닛 효과 ID(equip_rule item=…)
 export function initCards(cards, effects = null) {
   if (GROUPS && GROUPS.src === cards && (!effects || GROUPS.fx === effects)) return;
+  if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
+    let m;
+    if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }
+    else if (r[0] === 'on_summon' && r[3] === 'equip_card' && /^성장 유닛; \d+턴째; 기존 아이템 미장착$/.test(r[1]) && (m = r[4].match(/^item=([^;]+);turn=(\d+);filter=기존 아이템 미장착 시$/))) { r[1] = `현재 턴 ≥ ${m[2]}; 핸드에서 소환`; r[3] = 'equip_rule'; r[4] = 'item=' + m[1]; r[5] = 'instant'; }
+  }
   GROWTH = new Set(); if (effects) for (const k in effects) for (const r of effects[k]) if (r[3] === 'equip_rule' && /^item=/.test(r[4])) GROWTH.add(r[6]);
   GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
@@ -867,6 +874,7 @@ const STATUS = {
   휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
   질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
+  코인증여: { coinN: 2 },   // 3-24: 농민(핸드에서 소환 2턴간 "coin=+2" = 코인 개수 +2, 그 턴만)
   행동불능: { stun: true }, 스턴: { stun: true },
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
 };
@@ -1329,6 +1337,7 @@ function condAtom9(a) {
   let m;
   if (a === '자신제외') return { f: () => true, tf: (c, u) => u !== c.me };
   if (a === '자신과같은소속') return { f: () => true, tf: (c, u) => sameKey(c, u, 'aff') };
+  if (a === '자신과같은종족') return { f: () => true, tf: (c, u) => sameKey(c, u, 'race') };
   if (a === '자신과종족이같은아군유닛') return { f: () => true, tf: (c, u) => sameKey(c, u, 'race') };
   if (a === '자신과같은속성의아군필드유닛') return { f: () => true, tf: (c, u) => sameKey(c, u, 'at') };       // 자신 포함(X00094 "자신과 동일한 속성의 아군 필드유닛 전체")
   if (a === '자신제외동일소속아군핸드·필드유닛') return { f: () => true, tf: (c, u) => u !== c.me && sameKey(c, u, 'aff') };
@@ -1804,6 +1813,7 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^아군백필드생성유소울(\d+)종류이상$/, m => Ck(c => { const k = new Set(); for (const L of c.me.back) { const pa = ((c.S.cards[L.id] || {}).prod || {}).a || {}; for (const a in pa) if (pa[a] > 0) k.add(a); } return k.size >= +m[1]; })],   // 3-24: 그린루나(백필드 지형이 만드는 유소울의 속성 종류 수)
   [/^적군덱수>아군덱수$/, () => Ck(c => c.foe.deck.length > c.me.deck.length)],   // 3-24: 호크맨의지원
   [/^아군필드(\S+)소속유닛존재$/, m => Ck(c => fieldU(c.me).some(u => inGroup(cdOf(c, u), m[1], '소속')))],   // 3-24: 메이거스비젼
   [/^대상수=아군필드빈공간수$/, () => Ck(() => true)],   // 3-24: 파워오브네임(설명 문구, 세는 일은 값 쪽)
