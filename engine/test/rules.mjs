@@ -2383,4 +2383,43 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('29 피해 받은 대상 수와 생명 조건',[run(3,9),run(2,9),run(3,5)],[8,9,5]);eq('29 대상 수 조건 지원',supported(r,'M'),true);
   }
 }
+// 묶음 30: 수량 제한, 다음 위치 소환, 단일 생성, 물리 슬롯, 무작위 장착.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,U:{...T.U,n:'시험유닛',at:'금속',race:'시험종',eq:['장비']},V:{...T.V,at:'물',eq:['마법']},K:{...T.K,n:'작은것',at:'금속',race:'시험종'},I:{...T.I,eq:['장비']},J:{...T.I,n:'다른도구',eq:['마법']}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);},
+    summon:(P,id,slot,o)=>{P.field[slot]={kind:'U',card:card(id),owner:P.i,slot,acted:!!o.stun,mods:[],st:[],base:{ap:0,dp:0,hp:9},coin:{},dmg:0};},
+    canEquip:(u,d)=>canEquip(S.cards[u.card.id],d),equip:(u,id)=>{u.item=card(id);}});
+  {
+    const r=['activated','','all_enemies','deal_damage','damage=아군 필드+핸드 시험종 수 합;order=DP→HP;count=6-아군 핸드 시험종 수','instant','B30A',''];
+    const S=mk({A2:[r]});put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);
+    S.players[0].hand=[card('U'),card('K'),card('U'),card('K'),null,null];runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});
+    eq('30 핸드 종족 수 제한과 합산 피해',S.players[1].field.slice(0,3).map(u=>stat(u,'hp')),[4,4,9]);eq('30 수량 제한 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['activated','','next_ally_field_unit','create_card','card=작은것;count=아군 핸드 금속 유닛 수;to=next','instant','B30B',''];
+    const S=mk({A2:[r]});put(S,0,'V',1);const P=S.players[0];P.hand=[card('U'),card('K'),card('V'),card('I'),null,null];
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2',mslot:0});
+    eq('30 수량만큼 다음 위치 생성과 뒤 카드 이동',P.field.map(u=>u?.card.id??null),[null,'K','K','V',null]);eq('30 생성 후 핸드 유지',P.hand.filter(Boolean).length,4);eq('30 다음 위치 생성 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_destroy','','next_ally_field_unit','create_card','작은것 1','instant','B30C',''];
+    const S=mk({U:[r]});put(S,0,'U',0);const P=S.players[0],u=P.field[0];P.field[0]=null;
+    runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('30 단일 생성 표기',[P.field[0],P.field[1]?.card.id],[null,'K']);eq('30 생성 표기 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','적 필드 슬롯 번호=아군 필드 빈 공간 수','slot_card','apply_status','status=행동불능','n_turns:1','B30D',''];
+    const S=mk({A2:[r]});put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});
+    eq('30 슬롯 번호는 빈칸 포함 고정 위치',[!!S.players[1].field[0].acted,!!S.players[1].field[2].acted],[false,true]);eq('30 슬롯 상태 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_enchant','슬롯 유닛이 아이템 미장착','slot_unit','equip_card','item=랜덤','while_equipped','B30E',''];
+    const S=mk({E2:[r]});put(S,0,'U',1);const u=S.players[0].field[1];runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:u});
+    eq('30 호환 아이템만 무작위 장착',u.item?.id,'I');const original=u.item;runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:u});
+    eq('30 이미 장착된 경우 교체 안 함',u.item===original,true);eq('30 무작위 장착 지원',supported(r,'E'),true);
+    const S2=mk({E2:[r]});act(S2,{t:'enchant',h:handAdd(S2.players[0],card('E2'))});put(S2,0,'U',1);act(S2,{t:'ready'});act(S2,{t:'ready'});
+    eq('30 실제 인첸트 경로 장착',S2.players[0].field[1]?.item?.id,'I');
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

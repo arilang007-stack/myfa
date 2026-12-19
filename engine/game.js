@@ -361,7 +361,7 @@ function fireMagic(S, P, m) {
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
-  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id) => fxEquip(S, u, id) });
+  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id) => fxEquip(S, u, id), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {

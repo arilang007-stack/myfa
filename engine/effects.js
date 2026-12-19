@@ -73,6 +73,10 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(tr==='activated'&&op==='deal_damage'&&target==='all_enemies'&&!cond){
+    const group=v.match(/^damage=아군 필드\+핸드 ([^;]+) 수 합;order=(AP→DP→HP|DP→HP|HP);count=(\d+)-아군 핸드 \1 수$/);
+    if(group&&known(group[1],'종족'))v='damage=아군 핸드/필드 '+group[1]+' 종족 유닛 수;order='+group[2]+';count='+group[3]+'-아군 핸드 '+group[1]+' 종족 유닛 수';
+  }
   if(tr==='activated'&&op==='modify_stats'&&target==='both_sides'&&cond==='양 진영 필드에서 동일 레벨 유닛이 2장 이상'&&v==='sides=아군·적군 필드;condition=동일 레벨 유닛이 2장 이상;ap/dp/hp=-(각 대상 자신의 이름 글자 수)')
     v=STATS.map(k=>k+'=-(각 대상 자신의 이름 글자 수)').join(';');
   if(tr==='activated'&&op==='modify_stats'&&target==='all_enemies'&&cond==='적군 유닛은 킬 수가 있음;감소량=|아군 유닛 1의 킬 수-각 적군 유닛의 킬 수|'&&v==='ap=-절대값 차이;dp=-절대값 차이;hp=-절대값 차이')
@@ -973,6 +977,8 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^슬롯유닛이아이템미장착$/,()=>Ck(c=>c.slotUnit?.kind==='U'&&!c.slotUnit.item)],
+  [/^적필드슬롯번호=아군필드빈공간수$/,()=>Ck(c=>empties(c.me)>0)],
   [/^슬롯카드종류가(아군|적군|적)핸드에없음$/, m=>Ck(c=>!!c.slotUnit&&!handCd(c,sideOf(c,m[1])).some(d=>d.t===c.slotUnit.kind))],
   [/^(아군|적군|적)핸드(카드)?(≤|<=|≥|>=|<|>|=)(\d+)장$/, m=>Ck(c=>cmp(handCount(sideOf(c,m[1])),m[3],+m[4]))],
   [/^(아군|적군|적)(?:필드)?아이템장착유닛$/, m=>F((c,u)=>u.owner===sideOf(c,m[1]).i&&!!u.item)],
@@ -1373,7 +1379,7 @@ function cardArg(value, t) {
     else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능' || p === 'scope=양 진영 장비 유닛') continue;
     else return null;
   }
-  return name ? NAMEID.m[t + '|' + name] || null : null;
+  return name ? NAMEID.m[t + '|' + name] || (t==='U'&&/ 1$/.test(name)?NAMEID.m[t+'|'+name.slice(0,-2)]:null) || null : null;
 }
 const CREATE_T = new Set(['next_ally_field_unit', 'ally_empty_slot', 'last_ally_field_unit']);
 // 3-16: 후보 목록에서 무작위로 1장 생성. "pool=이름, 이름;(to=아군 핸드 1번;)(selection=random;)grade=스페셜;count=1(;status=행동불능)"
@@ -1775,6 +1781,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적)핸드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>known(m[2],m[3])?handCd(c,sideOf(c,m[1])).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length:NaN],
   [/^각대상자신의이름글자수$/,(c,u)=>u?Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length:0],
   [/^아군유닛([1-9]\d*)킬수$/,(c,u,m)=>fieldU(c.me)[+m[1]-1]?.kills||0],
   [/^각대상킬수$/,(c,u)=>u?.kills||0],
@@ -2023,7 +2030,8 @@ function limitedEffect(row) {
   const raw=counts[0].slice(6).replace(/\s+/g,'');
   const atom='(?:\\d+|(?:아군|적군|적)(?:핸드(?:카드수|빈(?:공간|칸)수)|(?:필드)?(?:'+AT+'속성)?유닛수|(?:필드)?'+AT+'소울보유유닛수|필드빈(?:공간|칸)수))';
   const range=/^(아군|적군|적)(?:백필드)?([1-9]\d*)~([1-9]\d*)번째지형수$/.exec(raw);
-  if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw)&&!(range&&+range[2]<=+range[3]&&+range[3]<=10))return null;
+  const groupCount=raw.match(/^\d+-아군핸드(.+?)(종족|소속)유닛수$/);
+  if(!new RegExp('^'+atom+'(?:[+-]'+atom+')*$').test(raw)&&!(range&&+range[2]<=+range[3]&&+range[3]<=10)&&!(groupCount&&known(groupCount[1],groupCount[2])))return null;
   const amount=mexpr(raw), parts=pieces.filter(x=>!x.startsWith('count='));
   const keys=parts.map(x=>x.split('=')[0]);
   if(new Set(keys).size!==keys.length||keys.includes('order')&&keys.includes('type'))return null;
@@ -2084,7 +2092,16 @@ function handMagicDestroy(row){
   return tr==='activated'&&target==='enemy_hand_unit_one'&&op==='destroy'&&dur==='instant'&&
     cond.replace(/\s+/g,'')==='마법레벨≤아군·적군필드유닛수합'&&value==='count=아군 필드 빈 공간 수;target=적 핸드 마법;mode=소멸';
 }
+function nextUnitsByHand(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='activated'||cond||target!=='next_ally_field_unit'||op!=='create_card'||dur!=='instant')return null;
+  const m=value.match(new RegExp('^card=([^;]+);count=아군 핸드 '+AT+'(?:속성)? 유닛 수;to=next$'));
+  const id=m&&cardArg('card='+m[1],'U');return id?{id,at:m[2],name:m[1]}:null;
+}
 function magicSupported(row) {
+  if(nextUnitsByHand(row))return true;
+  if(row[0]==='on_enchant'&&row[2]==='slot_unit'&&row[3]==='equip_card'&&row[4]==='item=랜덤'&&row[5]==='while_equipped'&&row[1]==='슬롯 유닛이 아이템 미장착')return true;
+  if(row[0]==='activated'&&row[2]==='slot_card'&&row[3]==='apply_status'&&row[1]==='적 필드 슬롯 번호=아군 필드 빈 공간 수')return statusArg(row[4],row[5])?true:'value';
   if(handMagicDestroy(row))return true;
   if(copyFieldSkill(row))return true;
   const [, , target, op, value, dur] = row;
@@ -2254,6 +2271,26 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const nextUnits=nextUnitsByHand(row);
+  if(nextUnits){
+    const n=handCd(c,me).filter(d=>d.t==='U'&&d.at===nextUnits.at).length;
+    if(c.mslot==null)return {ok:false,n:0,killed:0};
+    let made=0;
+    for(let i=0;i<n;i++){const k=createCard(S,H,owner,target,'card='+nextUnits.name,{...ctx,mslot:c.mslot+i});if(!k)break;made+=k;}
+    return {ok:true,n:made,killed:0};
+  }
+  if(row[0]==='on_enchant'&&target==='slot_unit'&&op==='equip_card'&&value==='item=랜덤'&&row[1]==='슬롯 유닛이 아이템 미장착'){
+    const u=ctx.slotUnit;
+    if(!u||u.kind!=='U'||u.item||!H.canEquip)return {ok:true,n:0,killed:0};
+    const ids=Object.keys(S.cards).sort().filter(id=>S.cards[id].t==='I'&&H.canEquip(u,S.cards[id]));
+    if(!ids.length)return {ok:true,n:0,killed:0};
+    H.equip(u,ids[Math.floor(S.rng.next()*ids.length)]);return {ok:true,n:1,killed:0};
+  }
+  if(row[0]==='activated'&&target==='slot_card'&&op==='apply_status'&&row[1]==='적 필드 슬롯 번호=아군 필드 빈 공간 수'){
+    const u=foe.field[empties(me)-1],a=statusArg(value,row[5]);
+    if(!u||u.kind!=='U'||!a)return {ok:true,n:0,killed:0};
+    giveStatus(S,H,u,a.name,a.turns,ctx.src,row[6]);return {ok:true,n:1,killed:0};
+  }
   if(handMagicDestroy(row)){
     const T=handCards(foe).filter(h=>S.cards[h.id].t==='M').slice(0,empties(me));
     for(const h of T)handApply(S,H,owner,'enemy_hand_all',h,'destroy','','instant');
