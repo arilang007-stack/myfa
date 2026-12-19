@@ -1214,6 +1214,33 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('군수물자보급: 핸드에 아이템이 없으면 불발', (r => [r?.item[0], r?.hand])(run('GM', ['A3'], ['E1'], ['A4'], true)), [null, 1]);
     eq('묶음 5장 지원', ['ZJ', 'GS', 'GR', 'BR', 'GM'].map(k => supported(FX[k][0], 'M')), [true, true, true, true, true]); }
 
+  { // 3-23: 묶음 2 = 희생방어·오우거마울·하이딩어택·고대유골발견
+    const mk = (n, lv, ap, dp, hp) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const B2 = { ...T, SB: { n: '희생방어', t: 'M', lv: 2, tm: '방어', cost: { a: {}, t: 1 } }, HA: { n: '하이딩어택', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, AB: { n: '고대유골발견', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, OG: { n: '오우거마울', t: 'I', lv: 1, cost: { a: {}, t: 1 } },
+      SK: mk('스켈톤', 1, 1, 0, 3), A3: mk('내3', 1, 3, 0, 9), H3: mk('핸3', 3, 1, 0, 9), H2: mk('핸2', 2, 1, 0, 9), D5: mk('방5', 1, 1, 5, 9), E1: mk('적1', 2, 1, 0, 9), E2: mk('적2', 3, 1, 0, 9), E3: mk('적3', 2, 1, 0, 9) };
+    const FX = {
+      SB: [['activated', '', 'ally_field_unit_1', 'set_stats', 'ap=0', 'n_turns:1', 'SB', ''], ['activated', '증가량=앞 단계에서 감소한 AP', 'ally_field_unit_1', 'modify_stats', 'hp=+(감소된 AP)', 'n_turns:1', 'SB', '']],
+      HA: [['activated', '피해량=아군 핸드 유닛 레벨 합;대상 수 최대 2', 'enemy_field_unit_1', 'deal_damage', 'damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP', 'instant', 'HA', '']],
+      AB: [['activated', '', 'ally_discard_pile', 'create_card', 'card=스켈톤;count=아군 소각장 지형 수+2;to=아군 소각장 맨 위', 'instant', 'AB', '']],
+      OG: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=★8;dp=0;hp=+1', 'while_equipped', 'OG', '']] };
+    // 마법을 0번 칸에 놓고 효과가 다 끝난 순간(마지막 효과 기록)의 모습을 돌려줌
+    const run = (mag, mine, foe, hand, grave, lastOp) => { const S = setup(); S.cards = B2; S.effects = FX; initCards(B2, FX);
+      if (mag === 'SB') { S.attacker = 1; S.phase = 'atk'; foe.forEach((id, i) => put(S, 1, id, i)); act(S, { t: 'ready' }); put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); }
+      else { put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); }
+      S.players[0].hand = Array(6).fill(null); (hand || []).forEach((id, i) => { S.players[0].hand[i] = card(id); }); if (grave) S.players[0].grave = grave.map(id => card(id));
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && e.op === lastOp && r == null) { const u1 = S.players[0].field[1]; r = { my: u1 && u1.kind === 'U' ? [stat(u1, 'ap'), stat(u1, 'hp')] : null, foe: S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null), sk: S.players[0].grave.filter(x => x.id === 'SK').length }; } return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('희생방어: 첫 유닛 AP 3→0, 줄어든 3만큼 HP 9→12', run('SB', ['A3'], ['E1'], [], null, 'modify_stats')?.my, [0, 12]);
+    eq('하이딩어택: 핸드 유닛 레벨 3+2=5 → 적 앞 2장 각각 5 피해(9→4), 셋째는 그대로', run('HA', ['A3'], ['E1', 'E2', 'E3'], ['H3', 'H2'], null, 'deal_damage')?.foe, [4, 4, 9]);
+    eq('하이딩어택: 적이 1장뿐이면 1장만', run('HA', ['A3'], ['E1'], ['H3'], null, 'deal_damage')?.foe, [6, null, null]);
+    eq('고대유골발견: 소각장 지형 1장 → 스켈톤 3장', run('AB', ['A3'], ['E1'], [], ['L', 'A3'], 'create_card')?.sk, 3);
+    eq('고대유골발견: 소각장에 지형 없으면 스켈톤 2장', run('AB', ['A3'], ['E1'], [], ['A3'], 'create_card')?.sk, 2);
+    { const S = setup(['OG']); S.cards = B2; S.effects = FX; initCards(B2, FX); put(S, 0, 'D5', 0); act(S, { t: 'item', h: 0, slot: 0 }); const u = S.players[0].field[0];
+      eq('오우거마울: AP ★8, 0은 변화 없음(DP 5 유지), HP +1', ['ap', 'dp', 'hp'].map(k => stat(u, k)), [8, 5, 10]); }
+    { const FX2 = { OG: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=+3;dp=0;hp=+1', 'while_equipped', 'OG', '']] }; const S = setup(['OG']); S.cards = B2; S.effects = FX2; initCards(B2, FX2); put(S, 0, 'D5', 0); act(S, { t: 'item', h: 0, slot: 0 }); const u = S.players[0].field[0];
+      eq('아이템 "+3 / 0 / +1": DP 0은 변화 없음', ['ap', 'dp', 'hp'].map(k => stat(u, k)), [4, 5, 10]); }
+    eq('묶음 2 지원', [['SB', 0], ['SB', 1], ['HA', 0], ['AB', 0]].map(([k, i]) => supported(FX[k][i], 'M')).concat(supported(FX.OG[0], 'I')), [true, true, true, true, true]); }
+
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
     const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };
