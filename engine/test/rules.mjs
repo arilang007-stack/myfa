@@ -1147,5 +1147,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('분신술: 레벨 2 유닛 파괴 → 같은 유닛 2장(앞 빈칸부터)', run(['LO', 'BD']), ['낮은유닛', '낮은유닛', null, null, null]);
     eq('분신술: 레벨 4 유닛은 파괴 안 됨 → 복사 없음', run(['HI', 'BD']), ['높은유닛', null, null, null, null]);
     eq('분신술 지원', [supported(FX.BD[0], 'M'), supported(FX.BD[1], 'M')], [true, true]); }
+
+  { // 3-23: 장비제작(사용자 확정 12-19: 장착계열 달라도 생김) = 아군 첫 유닛의 장착 아이템 복사본이 아이템 없는 둘째 유닛에게 생겨 장착
+    const mk = (n, eq) => ({ n, t: 'U', lv: 1, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: '1 / 0 / 9', coin: '0 / 0 / 0', up: 0, eq, cost: { a: {}, t: 1 } });
+    const EC = { ...T, EM: { n: '장비제작', t: 'M', lv: 3, tm: '공방', cost: { a: {}, t: 1 } }, EQ: mk('장비유닛', ['장비']), MG: mk('마법유닛', ['마법']), SW: { n: '검', t: 'I', lv: 1, eq: ['장비'], cost: { a: {}, t: 1 } } };
+    const FX = { EM: [['activated', '아군 유닛 2 아이템 미장착', 'ally_field_unit_2', 'equip_card', 'card=아군 유닛 1의 장착 아이템 복사본', 'while_equipped', 'EM1', '']] };
+    const run = (item1, item2) => { const S = setup(); S.cards = EC; S.effects = FX; initCards(EC, FX);
+      put(S, 0, 'EQ', 0); put(S, 0, 'MG', 1); put(S, 0, 'EM', 2);
+      if (item1) S.players[0].field[0].item = card('SW'); if (item2) S.players[0].field[1].item = card('I');
+      act(S, { t: 'ready' }); S.players.forEach(P => { P.back = []; });
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'EM1' && r == null) r = S.players[0].field.slice(0, 2).map(u => u.item ? u.item.id : null); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('장비제작: 마법유닛에도 검 복사본 장착(계열 무시)', run(true, false), ['SW', 'SW']);
+    eq('장비제작: 둘째가 이미 아이템이면 불발', run(true, true), ['SW', 'I']);
+    eq('장비제작: 첫째에 아이템 없으면 불발', run(false, false), [null, null]);
+    eq('장비제작 지원', supported(FX.EM[0], 'M'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

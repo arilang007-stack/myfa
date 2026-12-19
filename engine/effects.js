@@ -1435,6 +1435,7 @@ function magicSupported(row) {
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
+  if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) return true;   // 3-23: 장비제작
   if (op === 'create_card' && target === 'ally_empty_slot' && MAKE_MAGICS.test(value)) return cardArg('card=' + value.match(MAKE_MAGICS)[1], 'M') ? true : 'value';   // 3-23: 블리자드스톰
   if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) return parseDuration(dur)?.until === 'perm' ? true : 'duration';   // 3-21: 소드포징
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
@@ -1451,6 +1452,7 @@ function magicSupported(row) {
 // 소각장 맨 위 카드(지금 쓰는 마법 자신은 빼고)
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
+const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
 const MAKE_MAGICS = /^card=([^;]+);count=아군 필드 빈 공간 수;to=다음 위치$/;
 const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
@@ -1535,6 +1537,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const h of L) handApply(S, H, owner, target, h, op, value, row[5]);
     return { ok: true, n: L.length, killed: 0, ...(hid && pa.kill && pa.item ? { hid } : {}) };   // 3-18: 파괴한 핸드 아이템 이름을 앞 단계 결과로
   }
+  if (op === 'equip_card' && target === 'ally_field_unit_2' && COPYITEM.test(value)) {   // 3-23 장비제작(사용자 확정 12-19: 장착계열이 달라도 생김): 아군 필드 첫 유닛의 아이템 복사본을 아이템 없는 둘째 유닛에 소울 없이 장착. 첫 유닛에 아이템이 없거나 둘째 유닛이 이미 끼고 있으면 불발
+    const U = fieldU(me), a = U[0], b = U[1];
+    if (!a || !b || !a.item || b.item) return { ok: true, n: 0, killed: 0 };
+    H.equip(b, a.item.id); return { ok: true, n: 1, killed: 0 };
+  }
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) {   // 3-23 분신술(Claude 판단): 앞 단계에서 파괴한 유닛과 같은 카드를 새 유닛으로 N장, 아군 필드 앞에서부터 빈칸에 소환(행동 가능). 장착 아이템·능력치 변화는 복사 안 함. 빈칸이 없으면 거기서 멈춤
     const id = c.step.kid, n = +value.match(COPYKILL)[1]; let made = 0;
     for (let i = 0; id && i < n; i++) { const slot = me.field.findIndex(x => !x); if (slot < 0 || !H.summon(me, id, slot, {})) break; made++; }
@@ -1603,6 +1610,7 @@ COND_RULES.unshift(
   // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술
+  [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],   // 3-23 장비제작
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],
