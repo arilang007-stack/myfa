@@ -1007,5 +1007,25 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       S.players.forEach(P => { P.life = 50; while (P.deck.length < 20) P.deck.push(card('L')); }); act(S, { t: 'ready' });
     }
     eq('트랜스랭크: S → A → B → C 순서(C는 상태 없음)', seen, [['TS', '트랜스랭크'], ['TA', '트랜스랭크'], ['TB', '트랜스랭크'], ['TC', '']]); }
+
+  { // 3-22: 하이파 = 자신 파괴시 아군 다음 유닛 코인 +1(그 턴만)
+    const S = setup(); S.cards = { ...T, HY: { n: '하이파', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+      CO: { n: '코인유닛', t: 'U', lv: 1, st: '1 / 0 / 9', coin: '+C1 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { HY: [['on_destroy', '', 'next_ally_field_unit', 'modify_coin', 'coin=+1', 'instant', 'HY1', '']] }; initCards(S.cards, S.effects);
+    put(S, 0, 'U', 0); S.players[0].field[0].base.ap = 3; act(S, { t: 'ready' });
+    put(S, 1, 'HY', 0); put(S, 1, 'CO', 1); S.players.forEach(P => { P.back = []; });
+    let n = null; const pu = S.log.push.bind(S.log);
+    S.log.push = (...x) => { for (const e of x) if (e.e === 'skip' && e.id === 'CO' && n == null) n = S.players[1].field[1].coinEff && S.players[1].field[1].coinEff.ap && S.players[1].field[1].coinEff.ap.n; return pu(...x); };
+    act(S, { t: 'ready' });
+    eq('하이파: 다음 유닛 AP 코인 1개 → 2개', n, 2); }
+
+  { // 3-22: 연합공격(같은 능력 다른 아군 수) + 파이브플레임(싸운 적 제외 전체 HP 피해)
+    const S = setup(); S.cards = { ...T, AL: { n: '연합', t: 'U', lv: 1, st: '2 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } },
+      FF: { n: '파이브플레임', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 0 } } };
+    const A = ['on_attack', '아군 필드 내 자신과 동일한 능력의 유닛 수', 'self', 'add_bonus_damage', 'damage=+(동일 능력 아군 유닛 수만큼);filter=피해량 가산', 'this_attack', 'X00030', ''];
+    S.effects = { AL: [A], FF: [['on_destroy', '', 'all_enemies', 'deal_damage', '피해량=자신 코인 앞면 수; 적 전투 유닛 제외', 'instant', 'X00386', '']] }; initCards(S.cards, S.effects);
+    put(S, 0, 'AL', 0); put(S, 0, 'AL', 1); put(S, 0, 'AL', 2); act(S, { t: 'ready' }); put(S, 1, 'U', 0); act(S, { t: 'ready' });
+    const hit = S.log.find(e => e.e === 'hit' && e.kind === 'attack' && e.from === 0);
+    eq('연합공격: 다른 같은능력 2명 → 2+2=4', hit && hit.atk, 4); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

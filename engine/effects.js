@@ -258,6 +258,7 @@ function condAtom(a) {
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
   if (a === '자신파괴시') return { f: () => true };
+  if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^상대에게데미지를(줌|준경우)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
@@ -353,6 +354,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)) f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
+    else if (/^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && (c.S.effects[x.card.id] || []).some(r => r[3] === 'add_bonus_damage' && /동일한? 능력/.test(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += f(c, H); } };
@@ -374,6 +376,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }
   if (SYM_OPS.has(op)) return symParse(op, value) && symDur(d0) ? { phase: 'pre', run: (c, u, H) => symDo(H, u, op, value, d0, c.src) } : 'value';   // 기호(3-11)
+  if (op === 'modify_coin' && /^coin=\+\d+$/.test(value)) {   // 3-22: 코인 개수 +N(그 턴만, 코인이 없는 능력치는 그대로) — 하이파(자신 파괴시 다음 유닛)
+    const n = +value.slice(6);
+    return { phase: 'pre', run: (c, u) => { const o = u.stCoin || { ap: 0, dp: 0, hp: 0 }; u.stCoin = { ap: o.ap + n, dp: o.dp + n, hp: o.hp + n }; synergy(c.S, null); } };
+  }
   if (op === 'no_counterattack') return { phase: 'pre', run: c => { c.fx.noCounter = true; } };
   if (op === 'reduce_damage_taken') {
     if (striker) return 'trigger';
@@ -423,6 +429,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'modify_lp' && target === 'opponent' && /^LP=-\d+$/i.test(value))   // 3-19: 나를 파괴한 상대 쪽 플레이어 LP 감소
     return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { const Q = c.S.players[u.owner]; Q.lp = Math.max(0, Q.lp + +value.split('=')[1]); H.ev({ e: 'lp', p: Q.i, lp: Q.lp }); } };
   if (op === 'deal_damage' && value === 'damage=유지비;order=HP') return { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, `damage=${upOf(c, c.me)};order=HP`, 'instant', {}) };   // 3-9
+  if (op === 'deal_damage' && target === 'all_enemies' && value === '피해량=자신 코인 앞면 수; 적 전투 유닛 제외')   // 3-22: 파이브플레임(자신 파괴시, 싸운 적 유닛 빼고 적 전체 HP 피해)
+    return { phase: 'post', run: (c, u, H) => { if (u !== c.foe) apply(c.S, H, u, op, `damage=${coinsUp(c.me)};order=HP`, 'instant', {}); } };
   if (op === 'deal_damage') return parseDamage(value) ? { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, value, 'instant', {}) } : 'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(d0) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n]) ? { phase: 'post', run: (c, u, H) => grantSkill(c.S, H, u, n, d0) } : 'value'; }
   if (op === 'apply_status') { const a = statusArg(value, d0); return a ? { phase: 'post', run: (c, u, H) => giveStatus(c.S, H, u, a.name, a.turns, c.src, c.eid) } : 'value'; }
