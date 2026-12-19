@@ -2347,4 +2347,40 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('28 다음 턴 자원에 이름 글자 수',[A.nextSoul.t-t,A.nextSoul.a['대지']-a,A.soul.t],[4,4,now]);eq('28 자원 수식 지원',supported(r,'M'),true);
   }
 }
+// 묶음 29: 장착 코인, 레벨 일치, 처치 수 차, 능력 존재 및 이전 피해 대상.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,L:{...T.L,prod:{a:{불:1},t:1}},U:{...T.U,n:'시험 유닛',rk:'N',coin:'+C2 / 0 / 0',st:'6 / 6 / 12'},V:{...T.V,n:'막이',lv:2,st:'6 / 6 / 12'},K:{...T.K,n:'작은것',lv:1,st:'6 / 6 / 12'}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}});
+  {
+    const r=['passive','칼 장착; 상성카드=시험 유닛N','equipped_unit','modify_coin','ap_coin=+1','while_equipped','B29A',''];
+    const S=mk({I:[r]});put(S,0,'U',0);put(S,0,'K',1);const [u,v]=S.players[0].field;u.item=card('I');v.item=card('I');
+    runEffects(S,H(S),'I',0,['passive'],{src:'I',unit:u});synergyCheck(S);
+    eq('29 장착 코인 등급 일치',[u.coinEff.ap.n,v.coinEff?.ap??null],[3,null]);synergyCheck(S);eq('29 장착 코인 중복 없음',u.coinEff.ap.n,3);u.item=null;synergyCheck(S);
+    eq('29 장착 코인 제거 시 복구',(u.coinEff||u.coin).ap.n,2);eq('29 장착 코인 지원',supported(r,'I'),true);
+  }
+  {
+    const r=['activated','양 진영 필드에서 동일 레벨 유닛이 2장 이상','both_sides','modify_stats','sides=아군·적군 필드;condition=동일 레벨 유닛이 2장 이상;ap/dp/hp=-(각 대상 자신의 이름 글자 수)','n_turns:1','B29B',''];
+    const S=mk({A2:[r]});put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});
+    eq('29 같은 레벨만 각 이름 길이 감소',[...S.players[0].field.slice(0,2),S.players[1].field[0]].map(u=>[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')]),[[2,2,8],[6,6,12],[3,3,9]]);eq('29 레벨 조건 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['activated','적군 유닛은 킬 수가 있음;감소량=|아군 유닛 1의 킬 수-각 적군 유닛의 킬 수|','all_enemies','modify_stats','ap=-절대값 차이;dp=-절대값 차이;hp=-절대값 차이','n_turns:1','B29C',''];
+    const S=mk({A2:[r]});put(S,0,'U',0);S.players[0].field[0].kills=2;act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'K',2);const q=S.players[1].field;q[0].kills=5;q[1].kills=1;
+    runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});eq('29 처치 수 차와 0킬 제외',q.slice(0,3).map(u=>stat(u,'ap')),[3,5,6]);eq('29 킬 수 차 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_destroy','상대 유닛이 섀도우 능력 보유','opponent','destroy','상대 유닛','instant','B29D',''];
+    const run=mode=>{const S=mk({U:[r]});put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];S.ab={V:{sh:mode==='none'?[]:[{c:{b:1,o:0}}]}};if(mode==='removed')v.shGone=[0];if(mode==='sealed')v.noAbility=true;
+      S.players[0].field[0]=null;runSkills(S,H(S),u,v,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});return S.players[1].field[0]===null;};
+    eq('29 능력 보유 여부',[run('yes'),run('none'),run('removed'),run('sealed')],[true,false,false,false]);eq('29 능력 조건 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','아군 백필드 생성 유소울이 모두 불; 적 필드 데미지 대상 수=3; 아군 라이프>5','own_player','modify_life','life=-1','instant','B29E',''];
+    const rows=[1,2,3].map(i=>['activated','아군 백필드 생성 유소울이 모두 불','enemy_field_unit_'+i,'deal_damage','damage=4;type=HP','instant','B29E','']);
+    const run=(n,life)=>{const S=mk({A2:[...rows,r]});S.players[0].life=life;act(S,{t:'ready'});for(let i=0;i<n;i++)put(S,1,'U',i);runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});return S.players[0].life;};
+    eq('29 피해 받은 대상 수와 생명 조건',[run(3,9),run(2,9),run(3,5)],[8,9,5]);eq('29 대상 수 조건 지원',supported(r,'M'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

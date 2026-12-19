@@ -73,6 +73,10 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(tr==='activated'&&op==='modify_stats'&&target==='both_sides'&&cond==='양 진영 필드에서 동일 레벨 유닛이 2장 이상'&&v==='sides=아군·적군 필드;condition=동일 레벨 유닛이 2장 이상;ap/dp/hp=-(각 대상 자신의 이름 글자 수)')
+    v=STATS.map(k=>k+'=-(각 대상 자신의 이름 글자 수)').join(';');
+  if(tr==='activated'&&op==='modify_stats'&&target==='all_enemies'&&cond==='적군 유닛은 킬 수가 있음;감소량=|아군 유닛 1의 킬 수-각 적군 유닛의 킬 수|'&&v==='ap=-절대값 차이;dp=-절대값 차이;hp=-절대값 차이')
+    return [tr,'적군 유닛은 킬 수가 있음;아군 유닛1 존재',target,op,STATS.map(k=>k+'=-abs(아군 유닛1 킬 수-각 대상 킬 수)').join(';'),...row.slice(5)];
   if(op==='modify_stats'){
     const m=v.match(/^AP-=([^;]+);HP 동일$/);
     if(m)v='ap=-('+m[1]+');hp=-('+m[1]+')';
@@ -199,7 +203,7 @@ export function resolveTargets(S, owner, target, ctx) {
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const rows = (S.effects && S.effects[cardId]) || [];
-  const step = {}, kc = {};                                         // 효과 ID별
+  const step = {}, kc = {}, damageTargets={};                                         // 효과 ID별
   let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
   for (const r of rows) if (r[3] === 'add_bonus_damage' && r[0] === 'activated' && triggers.includes('activated') && supported(r, 'M') === true && S.cards[cardId].t === 'M') {
     const K0 = r[1] ? parseCond(r[1], false) : null, c0 = condCtx(S, H, owner, ctx, undefined); c0.turn = S.turn; c0.mslot = ctx.mslot;
@@ -228,7 +232,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
-    c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;
+    c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;c.damageTargets=damageTargets[eid]??=new Set();
     if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     if (op === 'add_bonus_damage' && row[0] === 'activated' && S.cards[cardId].t === 'M') { step[eid] = prev || { ok: true, n: 0, killed: 0 }; continue; }   // 위에서 미리 더함
     { const r = snapshotPlan(row)||K?.selection?null:magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
@@ -269,6 +273,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       }
       const was=S.players[u.owner].field[u.slot]===u,lv0=u.lv,id0=u.card.id;
       apply(S,H,u,op,val,dur,{...ctx,eid0:eid});applied.push(u);
+      if(was&&op==='deal_damage'&&u.owner!==owner)c.damageTargets.add(u);
       if(was&&S.players[u.owner].field[u.slot]!==u){killed++;if(klv==null){klv=lv0;kid=id0;}}
     }
     step[eid]={ok:!invalid||applied.length>0,n:applied.length,killed,...(invalid&&!applied.length?{skipped:true}:{}),...(klv!=null?{lv:klv,kid}:{})};
@@ -414,6 +419,7 @@ function condAtom(a) {
   if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0 };
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
+  if(a==='상대유닛이섀도우능력보유')return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
@@ -796,12 +802,12 @@ function synSupported(row) {
 }
 function itemPartnerPlan(row){
   const [tr,cond,target,op,value,dur]=row;
-  if(tr!=='passive'||target!=='equipped_unit'||op!=='modify_stats'||dur!=='while_equipped'||row[8]||!cond.includes('상성카드='))return null;
+  if(tr!=='passive'||target!=='equipped_unit'||!['modify_stats','modify_coin'].includes(op)||dur!=='while_equipped'||row[8]||!cond.includes('상성카드='))return null;
   const parts=cond.split(';').map(x=>x.trim());
   if(parts.length!==2)return null;
   const partner=parts.find(x=>x.startsWith('상성카드='))?.slice(5),item=parts.find(x=>x.endsWith(' 장착'))?.slice(0,-3);
   const stats=parseStatValue(value);
-  if(!partner||!item||!cardArg('item='+item,'I')||!stats||Object.values(stats).some(x=>x.op!=='+' ))return null;
+  if(!partner||!item||!cardArg('item='+item,'I')||(op==='modify_stats'?(!stats||Object.values(stats).some(x=>x.op!=='+')):!SYN_C.test(value)))return null;
   const rank=partner.match(/^(.+)([NSABC])$/);
   const ps=cardArg('card='+partner,'U')?[[partner,'']]:rank&&cardArg('card='+rank[1],'U')?[[rank[1],rank[2]]]:null;
   return ps?{item,ps}:null;
@@ -1032,6 +1038,11 @@ const COND_RULES = [
   [/^아군필드유닛(이)?모두동일한소울속성$/, () => Ck(c => { const L = fieldU(c.me); return L.length > 0 && L.every(u => cdOf(c, u).at === cdOf(c, L[0]).at); })],
   [/^아군유닛([1-9](?:,[1-9])+)존재$/,m=>Ck(c=>m[1].split(',').every(i=>!!fieldU(c.me)[+i-1]))],
   [/^적유닛레벨(≥|>=)아군([1-9](?:·[1-9])+)레벨합$/,m=>F((c,u)=>{const a=m[2].split('·').map(i=>fieldU(c.me)[+i-1]);return u.owner===c.foe.i&&a.every(Boolean)&&u.lv>=a.reduce((n,x)=>n+x.lv,0);})],
+  [/^양진영필드에서동일레벨유닛이(\d+)장이상$/,m=>F((c,u)=>[...fieldU(c.me),...fieldU(c.foe)].filter(x=>x.lv===u.lv).length>=+m[1])],
+  [/^적군유닛은킬수가있음$/,()=>F((c,u)=>u.owner===c.foe.i&&u.kills>0)],
+  [/^아군유닛1존재$/,()=>Ck(c=>fieldU(c.me).length>0)],
+  [/^적필드데미지대상수=(\d+)$/,m=>Ck(c=>c.damageTargets?.size===+m[1])],
+  [/^아군라이프(>|≥|>=)(\d+)$/,m=>Ck(c=>cmp(c.me.life,m[1],+m[2]))],
   // ---- 필드 수 조건 ----
   [/^아군필드유닛(\d+)(개)?이상$/, m => Ck(c => fieldU(c.me).length >= +m[1])],
   [/^아군필드유닛수=(\d+)$/, m => Ck(c => fieldU(c.me).length === +m[1])],
@@ -1764,6 +1775,9 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^각대상자신의이름글자수$/,(c,u)=>u?Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length:0],
+  [/^아군유닛([1-9]\d*)킬수$/,(c,u,m)=>fieldU(c.me)[+m[1]-1]?.kills||0],
+  [/^각대상킬수$/,(c,u)=>u?.kills||0],
   [/^(아군|적군|적)([1-9]\d*)카드이름글자수$/,(c,u,m)=>{const x=sideOf(c,m[1]).field.filter(Boolean)[+m[2]-1];return x?Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length:0;}],
   [/^(아군|적군|적)핸드[\/·]필드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>{
     const p=sideOf(c,m[1]);
