@@ -1756,7 +1756,7 @@ const QTY = [
   [/^방어시감소한HP$/, c => c.fx.hpDmg || 0],
   [/^상대유소울$/, c => c.foe ? soulsOf(c,c.foe).a : 0],
   [/^레벨차이$/, c => c.foe ? Math.abs(c.me.lv-c.foe.lv) : 0],
-  [/^동일능력아군유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
+  [/^동일능력아군(?:필드)?유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
     u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid)).length],
   ...['불','물','숲','금속','대지','빛','암흑','무'].map(at => [new RegExp('^자신제외아군(필드)?'+at+'속성유닛수$'), c =>
     fieldU(c.S.players[c.me.owner]).filter(u=>u!==c.me && cdOf(c,u).at===at).length]),

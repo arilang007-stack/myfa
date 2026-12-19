@@ -2751,4 +2751,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,u,v,['on_attack'],'post',fx);eq('52 방어에 막힌 뒤에만 발동',[stat(v,'ap'),stat(v,'dp')],[1,1]);
   eq('52 지원 판정',supported(r,'I'),true);
 }
+// 묶음 53: 동일 능력 아군 필드 수량의 표기 변형
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1','self','modify_stats','hp=+(동일 능력 아군 필드 유닛 수, 자신 제외)','this_attack','TEST53',''];
+  const S=setup();S.cards={...T};S.effects={U:[r],V:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);put(S,0,'K',3);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],v=P.field[1],w=P.field[2],H={stat,ev:e=>S.log.push(e)};
+  const fire=()=>runSkills(S,H,u,S.players[1].field[0],['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+  w.sealed='turn';fire();eq('53 자신 상대 및 봉쇄 유닛 제외',stat(u,'hp'),10);
+  v.noAbility=true;fire();eq('53 능력 제거 유닛 제외',stat(u,'hp'),10);
+  eq('53 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
