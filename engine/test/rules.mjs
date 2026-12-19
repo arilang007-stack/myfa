@@ -2422,4 +2422,38 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('30 실제 인첸트 경로 장착',S2.players[0].field[1]?.item?.id,'I');
   }
 }
+// 묶음 31: 원본 카드 선택, 빈 슬롯, 현재 레벨 및 행동 가능 대상.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,A2:{...T.A2,at:'불',dp:20},A3:{...T.A3,at:'숲',dp:20},U:{...T.U,at:'숲',dp:30},V:{...T.V,at:'숲',dp:30,lv:2},K:{...T.K,n:'작은것',at:'숲',dp:30,lv:4}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e),summon:(P,id,slot)=>{P.field[slot]={kind:'U',card:card(id),owner:P.i,slot,mods:[],st:[],acted:false,lv:S.cards[id].lv};},transform:(u,id)=>{S.players[u.owner].field[u.slot]={...u,card:card(id)};}});
+  {
+    const r=['on_enchant','슬롯 불 마법; 레벨 < 아군 핸드 수; 덱포인트 <50','next_ally_field_unit','create_card','card=슬롯 마법 복사','instant','B31A',''];
+    const S=mk({E2:[r]});put(S,0,'A2',0);put(S,0,'U',1);const P=S.players[0];P.hand=[card('U'),card('U'),card('V'),null,null,null];
+    const source=P.field[0];runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:source});eq('31 마법 복사 뒤 카드 이동',P.field.map(u=>u?.card.id??null),['A2','A2','U',null,null]);
+    eq('31 원본 객체 유지와 새 객체',[P.field[0]===source,P.field[1].card===source.card],[true,false]);
+    P.hand=[card('U'),null,null,null,null,null];runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:source});eq('31 핸드 수 기준 미충족',P.field.filter(Boolean).length,3);eq('31 슬롯 복사 지원',supported(r,'E'),true);
+  }
+  {
+    const r=['on_enchant','아군 필드 카드 ≥3장, 모두 같은 종류·숲속성·6레벨 이하·덱포인트 50 미만','last_ally_field_unit','create_card','card=슬롯 카드 복사;to=아군 필드 맨 뒤','instant','B31B',''];
+    const S=mk({E2:[r]});put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);const P=S.players[0],source=P.field[1];
+    runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:source});eq('31 조건 충족 시 슬롯 유닛을 맨 뒤에 복사',P.field.map(u=>u?.card.id??null),['U','V','K','V',null]);
+    S.cards.K={...S.cards.K,dp:50};runEffects(S,H(S),'E2',0,['on_enchant'],{src:'E2',slotUnit:source});eq('31 포인트 상한 미충족',P.field[4],null);eq('31 맨 뒤 복사 지원',supported(r,'E'),true);
+  }
+  {
+    const r=['activated','','ally_hand_card_one','create_card','filter=불 속성 마법;to=next','instant','B31C',''];
+    const S=mk({A3:[r]});put(S,0,'U',1);const P=S.players[0];P.hand=[card('V'),card('A3'),card('A2'),null,null,null];const original=P.hand[2];
+    runEffects(S,H(S),'A3',0,['activated'],{src:'A3',mslot:0});eq('31 핸드 지정 속성 마법 복사와 원본 보존',[P.field[1].card.id,P.field[2].card.id,P.hand[2]===original],['A2','U',true]);eq('31 핸드 복사 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_equip','아군 필드 1·2레벨 유닛','all_allies','modify_stats','ap=+2;hp=+2','n_turns:1','B31D',''];
+    const S=mk({I:[r]});put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);runEffects(S,H(S),'I',0,['on_equip'],{src:'I',unit:S.players[0].field[0]});eq('31 지정 레벨 집합만 강화',S.players[0].field.slice(0,3).map(u=>stat(u,'ap')),[3,2,0]);eq('31 레벨 집합 지원',supported(r,'I'),true);
+  }
+  {
+    const r=['on_destroy','적 필드 행동가능 유닛','all_enemies','transform_card','to=작은것;count=1','instant','B31E',''];
+    const S=mk({U:[r]});put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);
+    const P=S.players[0],Q=S.players[1],u=P.field[0];P.field[0]=null;Q.field[0].acted=true;
+    runSkills(S,H(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});eq('31 첫 행동 가능 유닛 하나만 교체',Q.field.slice(0,3).map(u=>u.card.id),['V','K','V']);eq('31 행동 가능 교체 지원',supported(r,'U'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
