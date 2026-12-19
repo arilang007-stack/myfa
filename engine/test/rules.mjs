@@ -2563,4 +2563,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const hp=stat(k,'hp');runSkills(S,H,k,a,['on_attack'],'pre',fx);eq('37 수량 참조에도 증분 반영',stat(k,'hp'),hp+1);
   eq('37 지원 판정',supported(r,'U'),true);
 }
+// 묶음 38: 생산 속성 종류 조건에 따른 능력 활성 여부
+{
+  const {runEffects,giveStatus,statusTick}=await import('../effects.js');
+  const r=['on_status_start','아군 생성 유소울이 동일 속성 유소울만 생성하지 않음','self','remove_ability','능력 제거','instant','TEST38',''];
+  const S=setup();S.cards={...T,L2:{...T.L,prod:{a:{불:1},t:1}}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'U',1);const P=S.players[0],[u,v]=P.field,H={stat,ev:e=>S.log.push(e)};
+  giveStatus(S,H,u,'시험상태',3,'U','TEST38');eq('38 단일 생성 속성은 능력 유지',!!u.noAbility,false);
+  P.back.push(card('L2'));statusTick(S,H);eq('38 복수 생성 속성은 능력 제거',u.noAbility,true);
+  P.back=[];giveStatus(S,H,v,'시험상태',3,'U','TEST38');eq('38 생성 속성 없음은 단일 조건 불충족',v.noAbility,true);
+  eq('38 기존 상태 자체 유지',u.st.length,1);eq('38 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

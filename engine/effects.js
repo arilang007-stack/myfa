@@ -167,7 +167,7 @@ export function supported(row, t = null) {
   }
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
   if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체|selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체|targets=조건을 만족하는 아이템 장착 적군 유닛)$/.test(value) ? true : 'value';
-  if (op === 'remove_ability') return target === 'self' && /섀도우/.test(value) ? true : 'operation';
+  if (op === 'remove_ability') return target === 'self' && (/섀도우/.test(value) || (ST_T.includes(trigger) && value === '능력 제거' && dur === 'instant')) ? true : 'operation';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   if(op==='remove_status')return value==='status=all'&&dur==='instant'&&TARGETS.has(target)?true:'value';
@@ -317,6 +317,10 @@ function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'replace_skill') { if (u.sealed !== 'perm') u.sealed = 'turn'; H.ev({ e: 'sealed', p: u.owner, slot: u.slot }); return; }   // 3-24: 기억상실(마법): 그 턴만 특수기술을 일반공격으로
   if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
   if (op === 'modify_level') { u.lv = Math.max(0, u.lv + +value.split('=')[1]); H.ev({ e: 'level', p: u.owner, slot: u.slot, lv: u.lv }); return; }   // 레벨(유소울) 영구 증감(3-8)
+  if (op === 'remove_ability' && value === '능력 제거') {
+    if (!u.noAbility) { u.noAbility=true; synergy(S,null); H.ev({e:'abilityGone',p:u.owner,slot:u.slot}); }
+    return;
+  }
   if (op === 'remove_ability') {                                    // "사용 후 섀도우 능력 제거"(3-6): 자신의 섀도우 버튼이 모두 사라짐
     u.shGone = shadowsOf(S, u).map((_, k) => k); H.ev({ e: 'shadowGone', p: u.owner, slot: u.slot }); return;
   }
@@ -1115,6 +1119,7 @@ const COND_RULES = [
   [new RegExp('^아군(백필드)?생성유소울(이|전체가)?모두' + AT + '(속성|소울)?(이아님)?$'), m => Ck(c => {
     const k = Object.keys(prodOf(c, c.me)); const all = k.length > 0 && k.every(x => x === m[3]); return m[5] ? !all : all;
   })],
+  [/^아군생성유소울이동일속성유소울만생성하지않음$/, () => Ck(c => Object.values(prodOf(c,c.me)).filter(n=>n>0).length!==1)],
   [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(Object.keys(prodOf(c, c.me)).length, m[2], +m[3]))],
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
