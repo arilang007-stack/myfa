@@ -2312,4 +2312,39 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     v.mods=[];runSkills(S,H(S),u,null,['on_attack'],'pre',fx());eq('27 감소 없는 경우 불발',[stat(v,'ap'),stat(v,'hp')],[0,9]);eq('27 감소량 조건 지원',supported(r,'I'),true);
   }
 }
+// 묶음 28: 피해량 조건, 이름 비교, 대상 상한, 핸드 소각 및 다음 턴 자원.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,L:{...T.L,at:'숲'},U:{...T.U,n:'시험 유닛',lv:1},V:{...T.V,n:'막이',lv:3}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e),destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);}});
+  {
+    const r=['on_attack','공격시 HP 감소','self','add_bonus_damage','damage=+(감소한 HP)','this_attack','B28A',''],r0=['on_attack','','self','set_stats','hp=1','this_attack','B28A',''];
+    const S=mk({I:[r0,r]});put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');const f={ap0:new Map(),lost:new Map(),foeSlot:-1,bonus:0};
+    runSkills(S,H(S),u,null,['on_attack'],'pre',f);eq('28 실제 감소량만 공격 가산',f.bonus,8);eq('28 HP 감소 조건 지원',supported(r,'I'),true);
+  }
+  {
+    const r=['activated','적군 필드 유닛1 이름 글자 수 > 레벨','enemy_field_unit_1','destroy','','instant','B28B',''];
+    const run=first=>{const S=mk({A2:[r]});act(S,{t:'ready'});put(S,1,first,0);put(S,1,'U',1);runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});return S.players[1].field.slice(0,2).map(x=>x===null);};
+    eq('28 이름 수 조건 첫 유닛만 적용',run('U'),[true,false]);eq('28 첫 유닛 불충족하면 다른 유닛 미선택',run('V'),[false,false]);eq('28 이름 조건 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['activated','아군 백필드 지형 전체가 숲 지형;적군 필드 유닛 HP>아군 백필드 지형 수','all_enemies','destroy','count=max2;filter=HP가 아군 백필드 지형 수보다 높은 적군 필드 유닛','instant','B28C',''];
+    const run=mixed=>{const S=mk({A2:[r]});if(mixed)S.cards={...S.cards,L:{...S.cards.L,at:'물'}};initCards(S.cards,S.effects);
+      act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'U',1);put(S,1,'U',2);put(S,1,'U',3);runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});return S.players[1].field.slice(0,4).map(x=>x===null);};
+    eq('28 조건 맞는 앞 두 장만 파괴',run(false),[false,true,true,false]);eq('28 다른 속성 지형이면 불발',run(true),[false,false,false,false]);eq('28 대상 한도 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['activated','마법 레벨 ≤ 아군·적군 필드 유닛 수 합','enemy_hand_unit_one','destroy','count=아군 필드 빈 공간 수;target=적 핸드 마법;mode=소멸','instant','B28D',''];
+    const run=enough=>{const S=mk({A2:[r]});const A=S.players[0],B=S.players[1];if(enough){for(let i=0;i<A.field.length-1;i++)put(S,0,'U',i);}
+      B.hand=[card('U'),card('A2'),null,card('A3'),card('I'),null];runEffects(S,H(S),'A2',0,['activated'],{src:'A2',sourceCard:card('A2')});return [B.hand.map(h=>h?.id??null),B.grave.map(h=>h.id)];};
+    eq('28 빈칸 한 개면 첫 마법 소각',run(true),[['U',null,null,'A3','I',null],['A2']]);
+    eq('28 레벨 조건 불충족하면 불발',run(false),[['U','A2',null,'A3','I',null],[]]);eq('28 핸드 소각 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['turn_start','','own_player','generate_soul','type=대지소울;count=적군1 카드 이름 글자 수','instant','B28E',''];
+    const S=mk({A2:[r]});act(S,{t:'ready'});put(S,1,'U',2);const A=S.players[0],t=A.nextSoul.t,a=A.nextSoul.a['대지']||0,now=A.soul.t;
+    runEffects(S,H(S),'A2',0,['turn_start'],{src:'A2'});
+    eq('28 다음 턴 자원에 이름 글자 수',[A.nextSoul.t-t,A.nextSoul.a['대지']-a,A.soul.t],[4,4,now]);eq('28 자원 수식 지원',supported(r,'M'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -65,7 +65,13 @@ function canonicalEffectRow(row){
     if(parts.every(x=>/^(ap|dp|hp)=(?:[+-]?\d+|\d+\(고정\))$/.test(x)))
       return [tr,cond,target,op,parts.map(x=>x.replace(/=(\d+)\(고정\)$/,'=★$1')).join(';'),...row.slice(5)];
   }
+  if(tr==='turn_start'&&target==='own_player'&&op==='generate_soul'&&row[5]==='instant'&&!cond&&/^type=[^;]+;count=적군1 카드 이름 글자 수$/.test(value))
+    return [tr,cond,target,op,value+';when=next_turn',...row.slice(5)];
   if(tr!=='activated')return row;
+  if(op==='destroy'&&target==='all_enemies'&&row[5]==='instant'&&cond.replace(/\s+/g,'').endsWith(';적군필드유닛HP>아군백필드지형수')){
+    const cap=value.match(/^count=max(\d+);filter=HP가 아군 백필드 지형 수보다 높은 적군 필드 유닛$/);
+    if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
+  }
   let v=value;
   if(op==='modify_stats'){
     const m=v.match(/^AP-=([^;]+);HP 동일$/);
@@ -411,7 +417,7 @@ function condAtom(a) {
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
-  if (a === '자신의HP감소') return {f:c=>(c.fx.lost.get(c.me)||0)>0};
+  if (/^(자신의HP감소|공격시HP감소)$/.test(a)) return {f:c=>(c.fx.lost.get(c.me)||0)>0};
   if (a === '자신파괴시') return { f: () => true };
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
@@ -1014,6 +1020,10 @@ const COND_RULES = [
   [/^아군핸드\/필드에(.+?)존재또는아군필드(\d+)레벨이상(.+?)존재시$/, m=>known(m[1],'이름')&&known(m[3],'')&&Ck(c=>
     [...handCd(c,c.me),...fieldU(c.me).map(u=>cdOf(c,u))].some(d=>d.t==='U'&&d.n===m[1])||
     fieldU(c.me).some(u=>u.lv>=+m[2]&&inGroup(cdOf(c,u),m[3],'')))],
+  [/^적군필드유닛1이름글자수>레벨$/,()=>({posAll:true,pos:true,filter:(c,u)=>u.owner===c.foe.i&&Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length>u.lv})],
+  [new RegExp('^아군백필드지형전체가'+AT+'지형$'),m=>Ck(c=>c.me.back.length>0&&c.me.back.every(x=>cdOf(c,x).at===m[1]))],
+  [/^적군필드유닛HP>아군백필드지형수$/,()=>F((c,u)=>u.owner===c.foe.i&&c.H.stat(u,'hp')>c.me.back.length)],
+  [/^마법레벨(≤|<=)아군·적군필드유닛수합$/,()=>Ck(c=>{const d=c.S.cards[c.src];return d?.t==='M'&&(c.sourceCard?.lvOv??d.lv)<=fieldU(c.me).length+fieldU(c.foe).length;})],
   // ---- 필드 전체 조건 (모두 ~) ----
   [/^아군(핸드[\/·]필드|필드)유닛(이|전체가)?모두(.+?)(종족|소속)(유닛)?$/, m => known(m[3], m[4]) && Ck(c => {
     const L = [...fieldU(c.me).map(u => cdOf(c, u)), ...(m[1] === '필드' ? [] : handCd(c, c.me).filter(d => d.t === 'U'))];
@@ -1754,6 +1764,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적)([1-9]\d*)카드이름글자수$/,(c,u,m)=>{const x=sideOf(c,m[1]).field.filter(Boolean)[+m[2]-1];return x?Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length:0;}],
   [/^(아군|적군|적)핸드[\/·]필드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>{
     const p=sideOf(c,m[1]);
     return known(m[2],m[3])?fieldU(p).filter(x=>inGroup(cdOf(c,x),m[2],m[3])).length+handCd(c,p).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length:NaN;
@@ -1990,7 +2001,8 @@ function snapshotPlan(row){
 }
 function limitedEffect(row) {
   const [trigger,,target,op,value,dur]=row;
-  if(trigger!=='activated'||!['deal_damage','modify_stats','set_stats','apply_status'].includes(op)||!['all_allies','all_enemies'].includes(target))return null;
+  if(trigger!=='activated'||!['deal_damage','modify_stats','set_stats','apply_status','destroy'].includes(op)||!['all_allies','all_enemies'].includes(target))return null;
+  if(op==='destroy')return dur==='instant'&&/^count=\d+$/.test(value)&&row[1].replace(/\s+/g,'').endsWith(';적군필드유닛HP>아군백필드지형수')?{amount:()=>+value.slice(6),value:'',abilities:null}:null;
   if(op==='deal_damage' ? dur!=='instant' : !parseDuration(dur))return null;
   const pieces=value.split(';').map(x=>x.trim()), counts=pieces.filter(x=>x.startsWith('count='));
   if(counts.length!==1)return null;
@@ -2053,7 +2065,13 @@ function copyFieldSkill(row){
   return tr==='activated'&&!cond&&['all_allies','all_enemies','both_sides'].includes(target)&&op==='grant_skill'&&dur==='n_turns:1'&&m
     ?{index:m[1]==='첫번째'?0:parseInt(m[1],10)-1,side:m[2]}:null;
 }
+function handMagicDestroy(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='activated'&&target==='enemy_hand_unit_one'&&op==='destroy'&&dur==='instant'&&
+    cond.replace(/\s+/g,'')==='마법레벨≤아군·적군필드유닛수합'&&value==='count=아군 필드 빈 공간 수;target=적 핸드 마법;mode=소멸';
+}
 function magicSupported(row) {
+  if(handMagicDestroy(row))return true;
   if(copyFieldSkill(row))return true;
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
@@ -2222,6 +2240,11 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if(handMagicDestroy(row)){
+    const T=handCards(foe).filter(h=>S.cards[h.id].t==='M').slice(0,empties(me));
+    for(const h of T)handApply(S,H,owner,'enemy_hand_all',h,'destroy','','instant');
+    return {ok:true,n:T.length,killed:T.length};
+  }
   const copied=copyFieldSkill(row);
   if(copied){
     const source=fieldU(sideOf(c,copied.side))[copied.index];
