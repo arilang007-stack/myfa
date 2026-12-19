@@ -2140,4 +2140,51 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   }
 }
 
+
+// 묶음 23: 기술 참조와 장착 조건, 개별 카드 객체의 영구 소속 변경.
+{
+  const {runEffects,runSkills,skillRows}=await import('../effects.js');
+  const mk=()=>{
+    const S=setup();S.cards={...T,U:{...T.U,aff:'시험A',sk:'시험공격',eq:['장비']},V:{...T.V,aff:'시험B',eq:['장비']},K:{...T.K,aff:'시험A'},I:{...T.I,n:'시험도구',eq:['장비']}};
+    return S;
+  };
+  const attack=['on_attack','AP≥1','self','modify_stats','ap=+1','this_attack','B23ATK',''];
+  const hooks=S=>({stat,ev:e=>S.log.push(e)});
+  {
+    const S=mk(),r=['activated','','all_enemies','grant_skill','skill=첫번째 아군 유닛의 특수기술','n_turns:1','B23M',''];
+    S.effects={U:[attack],A2:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+    runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    const B=S.players[1];
+    eq('23 기술 복사: 첫 아군의 실제 기술과 한 턴 지속',B.field.filter(Boolean).map(u=>[u.gsk?.name,u.gsk?.left,skillRows(S,u,['on_attack']).map(r=>r[6])]),[['시험공격',1,['B23ATK']],['시험공격',1,['B23ATK']]]);
+    S.players[0].field[0].sealed='turn';B.field[0].gsk=null;B.field[2].gsk=null;
+    runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    eq('23 기술 복사: 봉쇄된 첫 유닛은 복사하지 않음',B.field.filter(Boolean).map(u=>u.gsk??null),[null,null]);
+    eq('23 기술 복사: 지원 판정',supported(r,'M'),true);
+  }
+  {
+    const S=mk(),r=['passive','아이템 장착=시험도구','equipped_unit','grant_skill','skill=시험공격','while_equipped','B23I',''];
+    S.effects={U:[attack],V:[r]};initCards(S.cards,S.effects);put(S,0,'V',0);const u=S.players[0].field[0];u.item=card('I');
+    synergyCheck(S);
+    eq('23 장착 기술: 맞는 도구 장착 시 실제 기술 부여',[u.gsk?.name,u.gsk?.src,skillRows(S,u,['on_attack']).map(r=>r[6])],['시험공격','I',['B23ATK']]);
+    u.sealed='turn';synergyCheck(S);
+    eq('23 장착 기술: 다시 계산해도 봉쇄 해제하지 않음',u.sealed,'turn');
+    u.item=null;synergyCheck(S);
+    eq('23 장착 기술: 도구 제거 시 기술 해제',u.gsk,null);
+    eq('23 장착 기술: 지원 판정',supported(r,'U'),true);
+  }
+  {
+    const S=mk(),r=['on_destroy','자신 파괴시','ally_hand_unit_one','change_affiliation','자신과 같은 소속','permanent','B23A',''];
+    S.effects={K:[r],A2:[['activated','아군 시험A 소속 유닛','all_allies','modify_stats','ap=+2','n_turns:1','B23AF','']]};initCards(S.cards,S.effects);
+    put(S,0,'K',0);const P=S.players[0],u=P.field[0],h=card('V'),other=card('V');P.field[0]=null;P.hand=[card('L'),h,other,null,null,null];P.grave.push(u.card);
+    runSkills(S,hooks(S),u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:-1});
+    eq('23 소속 변경: 첫 핸드 유닛 객체만 변경, 같은 ID 다른 카드 불변',[h.affOv,other.affOv??null,S.cards.V.aff],['시험A',null,'시험B']);
+    act(S,{t:'summon',h:1,slot:0});act(S,{t:'summon',h:2,slot:1});
+    runEffects(S,hooks(S),'A2',0,['activated'],{src:'A2'});
+    eq('23 소속 변경: 소환 후 실제 효과 대상에 반영',[stat(P.field[0],'ap'),stat(P.field[1],'ap')],[2,0]);
+    eq('23 소속 변경: 원래 카드 객체 보존',P.field[0].card===h,true);
+    eq('23 소속 변경: 지원 판정',supported(r,'U'),true);
+  }
+}
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

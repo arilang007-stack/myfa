@@ -439,7 +439,10 @@ function condAtom(a) {
 const DUR_C = { this_attack: 'fight', 'n_turns:1': 'turn', instant: 'turn', permanent: 'perm', persistent: 'perm', while_on_field: 'perm' };
 function combatDur(d) { const m = d.match(/^n_turns:(\d+)$/); return DUR_C[d] ? { until: DUR_C[d] } : m ? { until: 'turns', turns: +m[1] } : null; }
 const coinsUp = u => (u.flips || []).reduce((a, b) => a + b, 0);
-const same = (S, u, key) => S.players[u.owner].field.filter(x => x && x.kind === 'U' && x !== u && S.cards[x.card.id][key] && S.cards[x.card.id][key] !== '없음' && S.cards[x.card.id][key] === S.cards[u.card.id][key]).length;
+const same = (S,u,key)=>{
+  const c={S},group=cdOf(c,u)[key];
+  return group&&group!=='없음'?fieldU(S.players[u.owner]).filter(x=>x!==u&&cdOf(c,x)[key]===group).length:0;
+};
 
 // 능력치 변화 한 건. this_attack도 배틀이 끝날 때까지 유지되고 다음 턴(소울코스트)에 원상복구(12-18 사용자)
 function mod(H, u, k, v, set, dur) {
@@ -612,6 +615,15 @@ function buildRule(row) {
         (u.shGone=u.shGone||[]).push(k);H.ev({e:'shadowGone',p:u.owner,slot:u.slot,k});return 1;
       }
       return 0;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
+  if(trigger==='on_destroy'&&target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&
+      /^자신파괴(?:시)?$/.test(cond.replace(/\s+/g,''))&&value.replace(/\s+/g,'')==='자신과같은소속'){
+    const make=(c,me,H)=>{
+      const aff=cdOf(c,me).aff,h=handTargets(c.S,me.owner,target,op)[0];
+      if(!aff||aff==='없음'||!h)return 0;
+      h.affOv=aff;H.ev({e:'handAffiliation',p:me.owner,id:h.id,aff});return 1;
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
   }
@@ -805,9 +817,12 @@ export function synergy(S, H) {
 // c = { S, H, me, foe, owner, self, step }
 const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
 const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
-const cdOf = (c, x) => { const d = c.S.cards[x.card ? x.card.id : x.id]; return x.raceOv ? { ...d, race: x.raceOv } : d; };   // 3-19: 효과로 영구히 바뀐 종족
+const cdOf = (c, x) => {
+  const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
+  return x.raceOv||aff!=null?{...d,...(x.raceOv?{race:x.raceOv}:{}),...(aff!=null?{aff}:{})}:d;
+};   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
-const handCd = (c, P) => handCards(P).map(h => c.S.cards[h.id]);
+const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
@@ -1305,7 +1320,14 @@ function createCard(S, H, owner, target, value, ctx) {
 const ITEM_COIN = /^((ap|dp|hp)_coin|coin)=[+\-]\d+(;((ap|dp|hp)_coin|coin)=[+\-]\d+)*$/;   // 3-24: 개수만 바꾸는 값(coin_rate는 기존 경로)
 const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
+function equipGrantPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='passive'||target!=='equipped_unit'||op!=='grant_skill'||dur!=='while_equipped'||row[8])return null;
+  const m=cond.match(/^아이템 장착=([^;=]+)$/),name=skillArg(value);
+  return m&&name&&cardArg('item='+m[1],'I')&&(!GROUPS?.fx||skillLib({cards:GROUPS.src,effects:GROUPS.fx}).m[name])?{item:m[1],name}:null;
+}
 function auraSupported(row) {
+  if(equipGrantPlan(row))return true;
   const [, cond, target, op, value, dur] = row;
   if (op !== 'modify_stats' && op !== 'modify_coin') return 'operation';
   if (!AURA_T.has(target)) return 'target';
@@ -1321,10 +1343,17 @@ function auras(S, H, all) {
   const Hs = H || { stat: (x, k) => x.base[k] };
   for (const u of all) u.aura = { mods: [], rate: 0, coin: null };
   for (const u of all) {
+    // 장착 조건 기술은 실제 장착 카드가 바뀌거나 능력이 제거될 때만 해제한다.
+    const plan=!u.noAbility&&u.item?(S.effects[u.card.id]||[]).map(equipGrantPlan).find(p=>p&&p.item===S.cards[u.item.id].n):null;
+    if(u.gsk?.equipAura&&(!plan||u.gsk.src!==u.item?.id||u.gsk.name!==plan.name))u.gsk=null;
+    if(plan&&!u.gsk){
+      grantSkill(S,{ev(){}},u,plan.name,'while_equipped',u.item.id);
+      if(u.gsk)u.gsk.equipAura=true;
+    }
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const row of [...(S.effects[u.card.id] || []), ...itemRows]) {
-      if (row[0] !== 'passive' || row[8] || auraSupported(row) !== true) continue;
+      if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
       const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
       if (!K.checks.every(f => f(c))) continue;
@@ -1940,7 +1969,14 @@ function orderedDamage(row){
   const amount=m&&mexpr(m[1]);
   return amount?{amount,order:m[2]==='방체 단계별'?'DP→HP':'AP→DP→HP'}:null;
 }
+function copyFieldSkill(row){
+  const [tr,cond,target,op,value,dur]=row;
+  const m=value.match(/^skill=(첫번째|[1-9]\d*번째) (아군|적군) 유닛의 특수기술$/);
+  return tr==='activated'&&!cond&&['all_allies','all_enemies','both_sides'].includes(target)&&op==='grant_skill'&&dur==='n_turns:1'&&m
+    ?{index:m[1]==='첫번째'?0:parseInt(m[1],10)-1,side:m[2]}:null;
+}
 function magicSupported(row) {
+  if(copyFieldSkill(row))return true;
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
   { const uk = op === 'destroy' && target === 'enemy_field_unit_1' && value.match(UNIT_KILL); if (uk) return known(uk[1], '') ? true : 'value'; }   // 3-18
@@ -2108,6 +2144,16 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const copied=copyFieldSkill(row);
+  if(copied){
+    const source=fieldU(sideOf(c,copied.side))[copied.index];
+    if(!source||source.sealed)return {ok:true,n:0,killed:0};
+    const name=(source.gsk?.name||cdOf(c,source).sk||'').split('/').find(n=>n&&n!=='일반공격'&&skillLib(S).m[n]);
+    if(!name)return {ok:true,n:0,killed:0};
+    const T=resolveTargets(S,owner,target,ctx);
+    for(const u of T)grantSkill(S,H,u,name,row[5],ctx.src);
+    return {ok:true,n:T.length,killed:0};
+  }
   const ordered=orderedDamage(row);
   if(ordered){
     const amount=ordered.amount(c,null);
