@@ -1814,4 +1814,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   initCards({...T,L:{...T.L,n:'다른 땅'}},fx);eq('규칙 캐시: 목록 변경 후 이전 해석 재사용 금지',supported(named,'U')===true,false);
   initCards(T,fx);eq('규칙 캐시: 목록 복귀 후 재해석',supported(named,'U')===true,true);
 }
+// 3-36: 공통 수식 평가기 — 전투의 수량 참조에는 동일한 산술 문법 사용.
+{
+  const run=expr=>{
+    const S=setup();S.effects={U:[['on_attack','AP≥1','self','modify_stats','ap=+('+expr+')','this_attack','MATH','']]};initCards(T,S.effects);
+    put(S,0,'U',0);S.players[0].field[0].base.dp=2;
+    act(S,{t:'ready'});put(S,1,'V',0);S.players[1].field[0].base.dp=0;
+    act(S,{t:'ready'});return S.log.find(e=>e.e==='hit'&&e.kind==='attack'&&e.from===0)?.atk;
+  };
+  eq('수식 공통: 곱셈 우선순위',run('2+3*2'),9);
+  eq('수식 공통: 괄호와 현재 스탯',run('(자신 DP+1)*2'),7);
+  eq('수식 공통: 중첩 min/max 및 올림',run('max(2,min(4,ceil((자신 DP+3)/2)))'),4);
+  eq('수식 공통: 내림과 음수 절댓값',run('floor(abs(2-7)/2)'),3);
+  for(const expr of ['ceil(5/0)','(2+3','미등록값*2','5/0,올림']){
+    const r=['on_attack','AP≥1','self','modify_stats','ap=+('+expr+')','this_attack','BAD_MATH',''];
+    eq('수식 공통: 잘못된 입력 미지원 '+expr,supported(r,'U')===true,false);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

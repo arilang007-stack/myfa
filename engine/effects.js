@@ -1349,13 +1349,17 @@ const QTY = [
 const qty = b => { for (const [re, f] of QTY) if (re.test(b)) return f; return null; };
 const balanced = x => { let d = 0; for (const ch of x) { if (ch === '(') d++; else if (ch === ')' && --d < 0) return false; } return d === 0; };
 function exprOf(text) {
-  let s = text.replace(/\s+/g, '').replace(/÷/g, '/');
+  const s=text.replace(/\s+/g, '').replace(/÷/g, '/');
+  if(!s||s.length>512||!balanced(s))return null;
+  return legacyCombatExpr(s)||structuredMexpr(s,qty);
+}
+function legacyCombatExpr(s) {
   while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
   const q0 = qty(s); if (q0) return q0;
   let m;
   if ((m = s.match(/^abs\((.+)\)$/))) { const f = exprOf(m[1]); return f && ((c, H) => Math.abs(f(c, H))); }
   const h = s.match(/^(.+?)(?:[x×]50%,?올림|절반\(?올림\)?)$/), d = s.match(/^(.+?)\/(\d+),?올림$/);
-  if (h || d) { const n = d ? +d[2] : 2, f = exprOf((d || h)[1]); return f && ((c, H) => Math.ceil(f(c, H) / n)); }
+  if (h || d) { const n = d ? +d[2] : 2, f = exprOf((d || h)[1]); return n>0 && f ? ((c, H) => Math.ceil(f(c, H) / n)) : null; }
   const fs = [];
   for (const p of s.split(/(?=[+\-])/)) {
     const sg = p[0] === '-' ? -1 : 1, body = /^[+\-]/.test(p) ? p.slice(1) : p;
@@ -1526,10 +1530,11 @@ function mtsOk(row) {
 function mexpr(text) {
   return legacyMexpr(text) || structuredMexpr(text.replace(/\s+/g, ''));
 }
-function structuredMexpr(s) {
+function structuredMexpr(s, leaf = null) {
   if (!s || !balanced(s) || s.length > 512) return null;
   while (s[0] === '(' && s.endsWith(')') && balanced(s.slice(1, -1))) s = s.slice(1, -1);
   if (!s) return null;
+  if (leaf) { const f=leaf(s); if(f)return f; }
   // 괄호 밖의 마지막 이항 연산부터 나누면 우선순위와 왼쪽 결합이 유지된다.
   const operator = chars => {
     let depth = 0, last = -1;
@@ -1544,23 +1549,23 @@ function structuredMexpr(s) {
   for (const chars of ['+-', '*×']) {
     const i = operator(chars);
     if (i < 0) continue;
-    const a = structuredMexpr(s.slice(0, i)), b = structuredMexpr(s.slice(i+1));
+    const a = structuredMexpr(s.slice(0, i),leaf), b = structuredMexpr(s.slice(i+1),leaf);
     if (!a || !b) return null;
     const op = s[i];
     return (c,u) => op === '+' ? a(c,u)+b(c,u) : op === '-' ? a(c,u)-b(c,u) : a(c,u)*b(c,u);
   }
   if (s[0] === '+' || s[0] === '-') {
-    const a = structuredMexpr(s.slice(1)); return a && ((c,u) => s[0] === '-' ? -a(c,u) : a(c,u));
+    const a = structuredMexpr(s.slice(1),leaf); return a && ((c,u) => s[0] === '-' ? -a(c,u) : a(c,u));
   }
   const unary = s.match(/^(abs|ceil|floor)\((.*)\)$/i);
   if (unary) {
     const kind=unary[1].toLowerCase(), body=unary[2];
-    if(kind==='abs') { const f=structuredMexpr(body); return f&&((c,u)=>Math.abs(f(c,u))); }
+    if(kind==='abs') { const f=structuredMexpr(body,leaf); return f&&((c,u)=>Math.abs(f(c,u))); }
     // 양의 정수로 나누는 형태만 허용(0으로 나누는 식은 미지원).
     let depth=0,i=-1;
     for(let j=0;j<body.length;j++){const ch=body[j];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch==='/'&&depth===0){if(i!==-1)return null;i=j;}}
     if(i<0||!/^\d+$/.test(body.slice(i+1))||+body.slice(i+1)<=0)return null;
-    const f=structuredMexpr(body.slice(0,i)), n=+body.slice(i+1);
+    const f=structuredMexpr(body.slice(0,i),leaf), n=+body.slice(i+1);
     return f&&((c,u)=>Math[kind](f(c,u)/n));
   }
   const fn = s.match(/^(min|max)\((.*)\)$/i);
@@ -1571,12 +1576,13 @@ function structuredMexpr(s) {
       else if (ch === ',' && depth === 0) { if (comma !== -1) return null; comma = i; }
     }
     if (comma < 0) return null;
-    const a = structuredMexpr(fn[2].slice(0, comma)), b = structuredMexpr(fn[2].slice(comma+1));
+    const a = structuredMexpr(fn[2].slice(0, comma),leaf), b = structuredMexpr(fn[2].slice(comma+1),leaf);
     const f = fn[1].toLowerCase() === 'min' ? Math.min : Math.max;
     return a && b && ((c,u) => f(a(c,u),b(c,u)));
   }
   if (/^\d+$/.test(s) && Number.isSafeInteger(+s)) return () => +s;
   if (/[+\-*×(),=;]/.test(s)) return null;
+  if (leaf) return null;
   for (const [re,g] of MQ) { const m = s.match(re); if (m) return (c,u) => g(c,u,m); }
   return null;
 }
