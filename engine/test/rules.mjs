@@ -2650,4 +2650,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   u.mods.push({s:'ap',set:0,until:'turn'});fire();eq('44 AP 미달은 불발',stat(v,'hp'),8);
   eq('44 지원 판정',supported(r,'U'),true);
 }
+// 묶음 45: 같은 속성의 핸드 유닛 및 아이템 수를 턴마다 집계
+{
+  const {runEffects}=await import('../effects.js');
+  const r=['turn_start','같은 속성 유닛 또는 아이템이 핸드에 존재','self','modify_stats','ap=+(해당 카드 수+1);hp=+(해당 카드 수+1)','while_on_field','TEST45',''];
+  const S=setup();S.cards={...T,U:{...T.U,at:'불'},V:{...T.V,at:'불'},I:{...T.I,at:'불'},K:{...T.K,at:'물'},A2:{...T.A2,at:'불'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+  const fire=()=>runEffects(S,H,'U',0,['turn_start'],{self:u,src:'U',tick:true});
+  P.hand=[card('V'),card('I'),card('K'),card('A2'),null,null];fire();
+  eq('45 대상 종류 및 속성만 집계',[stat(u,'ap'),stat(u,'hp')],[4,12]);
+  eq('45 증감은 해당 턴만 유지',u.mods.every(m=>m.until==='turn'),true);
+  u.mods=[];P.hand=[card('K'),card('A2'),null,null,null,null];fire();eq('45 일치 카드 없으면 미발동',stat(u,'ap'),1);
+  eq('45 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

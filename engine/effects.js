@@ -67,6 +67,8 @@ function canonicalEffectRow(row){
   }
   if(tr==='turn_start'&&target==='own_player'&&op==='generate_soul'&&row[5]==='instant'&&!cond&&/^type=[^;]+;count=적군1 카드 이름 글자 수$/.test(value))
     return [tr,cond,target,op,value+';when=next_turn',...row.slice(5)];
+  if(tr==='turn_start'&&target==='self'&&op==='modify_stats'&&row[5]==='while_on_field'&&cond.replace(/\s+/g,'')==='같은속성유닛또는아이템이핸드에존재'&&value==='ap=+(해당 카드 수+1);hp=+(해당 카드 수+1)')
+    return [tr,cond,target,op,value.replaceAll('해당 카드 수','같은속성핸드유닛아이템수'),'n_turns:1',...row.slice(6)];
   if(tr!=='activated')return row;
   if(op==='destroy'&&target==='all_enemies'&&row[5]==='instant'&&cond.replace(/\s+/g,'').endsWith(';적군필드유닛HP>아군백필드지형수')){
     const cap=value.match(/^count=max(\d+);filter=HP가 아군 백필드 지형 수보다 높은 적군 필드 유닛$/);
@@ -1861,6 +1863,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^같은속성핸드유닛아이템수$/,(c,u)=>u?handCd(c,c.me).filter(d=>['U','I'].includes(d.t)&&d.at===cdOf(c,u).at).length:0],
   [/^(아군|적군|적)핸드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>known(m[2],m[3])?handCd(c,sideOf(c,m[1])).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length:NaN],
   [/^각대상자신의이름글자수$/,(c,u)=>u?Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length:0],
   [/^아군유닛([1-9]\d*)킬수$/,(c,u,m)=>fieldU(c.me)[+m[1]-1]?.kills||0],
