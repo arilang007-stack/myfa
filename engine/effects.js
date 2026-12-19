@@ -1720,6 +1720,7 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^레벨차이$/, c => c.foe ? Math.abs(c.me.lv-c.foe.lv) : 0],
   [/^동일능력아군유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
     u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid)).length],
   ...['불','물','숲','금속','대지','빛','암흑','무'].map(at => [new RegExp('^자신제외아군(필드)?'+at+'속성유닛수$'), c =>

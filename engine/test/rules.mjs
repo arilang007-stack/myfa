@@ -2626,4 +2626,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('42 현재 유지비와 일치하는 보호 없는 유닛만 선택',Q.field.map(x=>x?.card.id??null),['K',null,'V',null,null]);
   eq('42 지원 판정',supported(r,'U'),true);
 }
+// 묶음 43: 두 전투 유닛의 레벨 차이 절댓값
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1','self','modify_stats','ap=+(레벨 차이);hp=+(레벨 차이)','this_attack','TEST43',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};
+  const fire=(a,b)=>{u.lv=a;v.lv=b;u.mods=[];runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});return [stat(u,'ap'),stat(u,'hp')];};
+  eq('43 동레벨 증감 없음',fire(2,2),[1,9]);eq('43 상대 레벨이 높음',fire(2,5),[4,12]);eq('43 아군 레벨이 높음',fire(4,2),[3,11]);
+  eq('43 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
