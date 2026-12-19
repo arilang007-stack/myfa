@@ -1903,4 +1903,28 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('논리 조건: 비정상 값의 부정은 참이 되지 않음',parseCond('when(not(ally.life>0))').checks[0](c),false);
   eq('논리 조건: 상태 설명 처리에서 잘못된 명시 조건은 통과 금지',parseCond('when(unknown상태)',true),null);
 }
+// 3-40: 런타임 수치 검증. 안전 정수 밖의 결과는 상태에 쓰지 않는다.
+{
+  const run=(op,value)=>{
+    const S=setup();S.effects={A2:[['activated','','all_enemies',op,value,op==='deal_damage'?'instant':'n_turns:1','NUMERIC_RUNTIME','']]};initCards(T,S.effects);
+    put(S,0,'A2',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'U',2);const B=S.players[1];let got=null;
+    const push=S.log.push.bind(S.log);S.log.push=(...es)=>{
+      if(es.some(e=>e.e==='effect'&&e.eff==='NUMERIC_RUNTIME'))got=B.field.map(u=>u?[stat(u,'ap'),stat(u,'hp')]:null);
+      return push(...es);
+    };
+    act(S,{t:'ready'});
+    return {got,skip:S.log.filter(e=>e.e==='skip'&&e.eff==='NUMERIC_RUNTIME'&&e.why==='numeric_runtime').length,n:S.log.find(e=>e.e==='effect'&&e.eff==='NUMERIC_RUNTIME')?.n??0};
+  };
+  eq('수치 실행: 범위를 벗어난 피해는 중단하고 나머지 상태 보존',run('deal_damage','damage=9007199254740991*2'),{got:[[0,1],null,[1,9],null,null],skip:2,n:0});
+  eq('수치 실행: 잘못된 능력치 변화는 기록 후 건너뜀',run('modify_stats','ap=+(9007199254740991*2)'),{got:[[0,1],null,[1,9],null,null],skip:2,n:0});
+  eq('수치 실행: 순차 계산은 유효한 대상만 반영',run('deal_damage','damage=HP*2000000000000000'),{got:[null,null,[1,9],null,null],skip:1,n:1});
+  const snap=run('deal_damage','damage=HP*2000000000000000;snapshot=true');
+  eq('수치 실행: 스냅샷에 비정상 값 하나라도 있으면 전체 적용 금지',[snap.skip,snap.n],[1,0]);
+  {
+    const S=setup();S.effects={U:[['on_attack','AP≥1','self','modify_stats','ap=+(9007199254740991*2)','this_attack','COMBAT_NUMERIC','']]};initCards(T,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);act(S,{t:'ready'});
+    eq('수치 실행: 전투 수식 오류가 공격력에 반영되지 않음',S.log.find(e=>e.e==='hit'&&e.kind==='attack'&&e.from===0)?.atk,1);
+    eq('수치 실행: 전투 수식 오류 기록',S.log.some(e=>e.e==='skip'&&e.eff==='COMBAT_NUMERIC'&&e.why==='numeric_runtime'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

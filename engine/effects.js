@@ -186,17 +186,45 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const levels=op==='destroy'&&levelList(value);if(levels)T=T.filter(u=>levels.has(u.lv));
     if (op === 'destroy' && value === 'count=아군 파괴 유닛 수') T = T.slice(0, (prev && prev.killed) || 0);   // 자폭공격: 앞 단계에서 파괴된 수만큼 앞에서부터(3-10)
     const limited=limitedEffect(row),plan=snapshotPlan(row),actualValue=limited?limited.value:plan?plan.value:value;
-    if(limited)T=T.slice(0,Math.max(0,Math.floor(limited.amount(c,null))));
+    if(limited){
+      const n=limited.amount(c,null);
+      if(!Number.isSafeInteger(n)){H.ev({e:'skip',id:cardId,eff:eid,op,why:'numeric_runtime'});step[eid]={skipped:true,ok:false,n:0,killed:0};continue;}
+      T=T.slice(0,Math.max(0,n));
+    }
     const mv=magicValue(op,actualValue);
     // 명시적 스냅샷은 대상 전체의 동적 값을 첫 적용 전에 확정한다.
     const snapshot=(limited||plan)&&mv?T.map(u=>mv(c,u)):null;
-    let killed = 0, klv, kid;
-    for (const [i,u] of T.entries()) { const was = S.players[u.owner].field[u.slot] === u, lv0 = u.lv, id0 = u.card.id; apply(S, H, u, op, mv ? (snapshot ? snapshot[i] : mv(c,u)) : (mbonus && op === 'deal_damage' ? actualValue.replace(/damage=(\d+)/, (_, n) => 'damage=' + (+n + mbonus)) : actualValue), dur, { ...ctx, eid0: eid }); if (was && S.players[u.owner].field[u.slot] !== u) { killed++; if (klv == null) { klv = lv0; kid = id0; } } }
-    step[eid] = { ok: true, n: T.length, killed, ...(klv != null ? { lv: klv, kid } : {}) }; kc[eid] = (kc[eid] || 0) + killed;
-    H.ev({ e: 'effect', id: cardId, eff: eid, op, n: T.length, ...(T.length ? { targets: T.map(u => [u.owner, u.slot]) } : {}) });
+    if(snapshot&&snapshot.some(v=>!validEvaluated(op,v))){
+      H.ev({e:'skip',id:cardId,eff:eid,op,why:'numeric_runtime'});step[eid]={skipped:true,ok:false,n:0,killed:0};continue;
+    }
+    let killed=0,klv,kid,invalid=0;const applied=[];
+    for(const [i,u] of T.entries()){
+      const val=mv?(snapshot?snapshot[i]:mv(c,u)):(mbonus&&op==='deal_damage'?actualValue.replace(/damage=(\d+)/,(_,n)=>'damage='+(+n+mbonus)):actualValue);
+      if((mv||mbonus&&op==='deal_damage')&&!validEvaluated(op,val)){
+        H.ev({e:'skip',id:cardId,eff:eid,op,why:'numeric_runtime',target:[u.owner,u.slot]});invalid++;continue;
+      }
+      const was=S.players[u.owner].field[u.slot]===u,lv0=u.lv,id0=u.card.id;
+      apply(S,H,u,op,val,dur,{...ctx,eid0:eid});applied.push(u);
+      if(was&&S.players[u.owner].field[u.slot]!==u){killed++;if(klv==null){klv=lv0;kid=id0;}}
+    }
+    step[eid]={ok:!invalid||applied.length>0,n:applied.length,killed,...(invalid&&!applied.length?{skipped:true}:{}),...(klv!=null?{lv:klv,kid}:{})};
+    kc[eid]=(kc[eid]||0)+killed;
+    H.ev({e:'effect',id:cardId,eff:eid,op,n:applied.length,...(applied.length?{targets:applied.map(u=>[u.owner,u.slot])}:{})});
   }
 }
 
+function validEvaluated(op,value){
+  if(typeof value!=='string')return false;
+  if(op==='deal_damage')return !!parseDamage(value);
+  if(op==='modify_stats'||op==='set_stats'){
+    const coin=value.match(/^coin=(\d+)$/);
+    return !!parseStatValue(value)||op==='set_stats'&&!!coin&&Number.isSafeInteger(+coin[1]);
+  }
+  if(op==='modify_coin'){
+    const m=value.match(/^coin_rate=([+-]\d+)%$/);return !!m&&Number.isSafeInteger(+m[1]);
+  }
+  return false;
+}
 function apply(S, H, u, op, value, dur, ctx) {
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;                       // 앞 효과로 이미 사라짐
@@ -251,7 +279,7 @@ function apply(S, H, u, op, value, dur, ctx) {
     return;
   }
   if (op === 'deal_damage') {
-    const { n, kind } = parseDamage(value);
+    const parsed=parseDamage(value);if(!parsed)return;const {n,kind}=parsed;
     if (kind === 'staged3') {                               // 3-23(사용자 확정 12-12 "공방체 단계별 = AP→DP→HP"): AP부터 깎고 남은 만큼 DP, 그다음 HP. ★·▲ 능력치는 안 깎임. 깎인 AP·DP는 그 턴이 끝나면 원래대로
       const ap = Math.max(0, H.stat(u, 'ap')), toAp = Math.min(ap, n), dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n - toAp);
       if (toAp && symOf(u, 'ap') !== '★' && symOf(u, 'ap') !== '▲') u.apDmg = (u.apDmg || 0) + toAp;
@@ -357,6 +385,7 @@ const same = (S, u, key) => S.players[u.owner].field.filter(x => x && x.kind ===
 
 // 능력치 변화 한 건. this_attack도 배틀이 끝날 때까지 유지되고 다음 턴(소울코스트)에 원상복구(12-18 사용자)
 function mod(H, u, k, v, set, dur) {
+  if(!Number.isSafeInteger(v))return;
   const until = dur.until === 'fight' ? 'turn' : dur.until;
   const m = { s: k, until, turns: dur.turns, post: !!u.flips };
   if (set) m.set = v; else m.d = v;
@@ -397,7 +426,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (value === 'hp=+자신의 코인 뜬 수') return { phase: 'pre', run: (c, u) => mod(null, u, 'hp', coinsUp(c.me), false, dur) };
     const sf = statFormula(value);                                        // 3-9: 수식 값("ap=-(자신 유지비)" 등)
     if (sf) return { phase: sf.post ? 'post' : 'pre', run: (c, u, H) => {
-      for (const it of sf.items) { const v = it.sg * Math.max(0, it.f(c, H)); mod(H, u, it.k, v, false, dur); if (it.k === 'ap' && v < 0 && u === c.foe) c.fx.apCut = (c.fx.apCut || 0) - v; } } };
+      for(const it of sf.items){const v=it.sg*Math.max(0,it.f(c,H));
+        if(!Number.isSafeInteger(v)){H.ev({e:'skip',id:c.me.card.id,eff:c.eid,op,why:'numeric_runtime'});continue;}
+        mod(H,u,it.k,v,false,dur);if(it.k==='ap'&&v<0&&u===c.foe)c.fx.apCut=(c.fx.apCut||0)-v;
+      } } };
     return 'value';
   }
   if (op === 'add_bonus_damage') {
@@ -411,7 +443,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && (c.S.effects[x.card.id] || []).some(r => r[3] === 'add_bonus_damage' && /동일한? 능력/.test(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
-    return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += f(c, H); } };
+    return {phase:'pre',run:(c,u,H)=>{const n=f(c,H);
+      if(!Number.isSafeInteger(n)||!Number.isSafeInteger(c.fx.bonus+n)){H.ev({e:'skip',id:c.me.card.id,eff:c.eid,op,why:'numeric_runtime'});return;}
+      c.fx.bonus+=n;
+    }};
   }
   if (/^(|HP 직접 공격|DP 무시 후 HP 직접 ?공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
@@ -1401,7 +1436,7 @@ const balanced = x => { let d = 0; for (const ch of x) { if (ch === '(') d++; el
 function exprOf(text) {
   const s=text.replace(/\s+/g, '').replace(/÷/g, '/');
   if(!s||s.length>512||!balanced(s))return null;
-  return legacyCombatExpr(s)||structuredMexpr(s,qty);
+  return safeNumeric(legacyCombatExpr(s)||structuredMexpr(s,qty));
 }
 function legacyCombatExpr(s) {
   while (/^\(.*\)$/.test(s) && balanced(s.slice(1, -1))) s = s.slice(1, -1);
@@ -1577,8 +1612,11 @@ function mtsOk(row) {
 }
 // 기존 수식을 우선하고, 괄호·정수 사칙의 일부·최솟값/최댓값을 공통 문법으로 확장한다.
 // 임의 문장이나 실행 가능한 코드를 해석하지 않는다. 모르는 피연산자가 있으면 null.
+function safeNumeric(f){
+  return f&&((...args)=>{const n=f(...args);return Number.isSafeInteger(n)?n:NaN;});
+}
 function mexpr(text) {
-  return legacyMexpr(text) || structuredMexpr(text.replace(/\s+/g, ''));
+  return safeNumeric(legacyMexpr(text)||structuredMexpr(text.replace(/\s+/g,'')));
 }
 function expressionArgs(body){
   const args=[];let depth=0,at=0;
@@ -1922,7 +1960,9 @@ function magicRun(S, H, owner, row, c, ctx) {
   if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)
     if (row[1].trim() === '적군 덱 수 > 아군 덱 수' && !(foe.deck.length > me.deck.length)) return { ok: false, n: 0, killed: 0 };
     const k = value.match(/count=([^;]+);when=next_turn$/)[1], f = /^\+?\d+$/.test(k) ? () => +k : mexpr(k);
-    gainSoul(S, owner, value.replace(/count=[^;]+/, 'count=' + Math.max(0, f(c, null))), null);
+    const amount=f(c,null);
+    if(!Number.isSafeInteger(amount)){H.ev({e:'skip',id:c.src,eff:row[6],op,why:'numeric_runtime'});return {ok:false,n:0,killed:0,skipped:true};}
+    gainSoul(S,owner,value.replace(/count=[^;]+/,'count='+Math.max(0,amount)),null);
     return { ok: true, n: 1, killed: 0 };
   }
   if (op === 'move_card' && row[0] === 'activated' && VANISH.test(value)) {   // 3-23: 양 진영 필드 카드(유닛·마법, 유닛의 아이템 포함)를 전부 각 주인의 소각장으로. '파괴'가 아니라 이동이라 파괴시 효과 없음(Claude 판단). 조건은 위에서 이미 검사
