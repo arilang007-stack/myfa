@@ -2278,4 +2278,38 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('26 복합 존재 조건 OR',[run('hand'),run('field'),run('none')],[true,true,false]);eq('26 복합 조건 지원',supported(r,'M'),true);
   }
 }
+// 묶음 27: 현재 수치 복사, 아군 속성, 순번 조건, 기술 개수, 감소량 전달.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const mk=effects=>{const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9',at:'불'},V:{...T.V,at:'불',lv:3},K:{...T.K,at:'물',lv:5}};S.effects=effects;initCards(S.cards,S.effects);return S;};
+  const H=S=>({stat,ev:e=>S.log.push(e)});
+  const fx=()=>({ap0:new Map(),lost:new Map(),foeSlot:0,bonus:0});
+  {
+    const r=['on_attack','','self','set_stats','dp=AP','this_attack','B27A',''],r2=[...r];r2[4]='ap=0';
+    const S=mk({I:[r,r2]});put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');
+    runSkills(S,H(S),u,null,['on_attack'],'pre',fx());
+    eq('27 장착 기술 수치 순서',[stat(u,'ap'),stat(u,'dp')],[0,3]);eq('27 수치 복사 지원',supported(r,'I'),true);
+  }
+  {
+    const r=['passive','아군 필드 동일 속성 유닛; 자신 제외','all_allies','modify_stats','ap=+1;hp=+1','while_on_field','B27B',''];
+    const S=mk({U:[r]});put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);synergyCheck(S);
+    eq('27 자신 제외 동일 속성',S.players[0].field.slice(0,3).map(u=>stat(u,'ap')),[3,1,0]);eq('27 속성 오라 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['activated','아군 유닛 1,2,3 존재; 적 유닛 레벨 ≥ 아군 1·2·3 레벨 합','all_enemies','apply_status','status=행동불능','n_turns:1','B27C',''];
+    const run=three=>{const S=mk({A2:[r]});put(S,0,'U',0);put(S,0,'U',2);if(three)put(S,0,'U',4);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);runEffects(S,H(S),'A2',0,['activated'],{src:'A2'});return S.players[1].field.slice(0,2).map(u=>!!u.acted);};
+    eq('27 세 유닛 레벨 합 이상만 대상',run(true),[false,true]);eq('27 세 유닛 없으면 불발',run(false),[false,false]);eq('27 순번 합 지원',supported(r,'M'),true);
+  }
+  {
+    const r=['on_attack','AP ≥ 1','self','add_bonus_damage','damage=+(count=동일 능력 아군 필드 유닛 수);filter=피해량 가산','this_attack','B27D',''];
+    const S=mk({U:[r],V:[r]});put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);const P=S.players[0],f=fx();runSkills(S,H(S),P.field[0],null,['on_attack'],'pre',f);
+    eq('27 동일 기술 다른 유닛 수',f.bonus,1);P.field[1].noAbility=true;const g=fx();runSkills(S,H(S),P.field[0],null,['on_attack'],'pre',g);eq('27 능력 제거된 카드는 제외',g.bonus,0);eq('27 개수 가산 지원',supported(r,'U'),true);
+  }
+  {
+    const r=['on_attack','AP ≥ 1; 자신의 HP 감소','next_ally_field_unit','modify_stats','ap=+(감소한 HP);hp=+(감소한 HP)','n_turns:1','B27E',''],r0=['on_attack','AP ≥ 1','self','set_stats','hp=1','this_attack','B27E',''];
+    const S=mk({I:[r0,r]});put(S,0,'U',0);put(S,0,'V',1);const [u,v]=S.players[0].field;u.item=card('I');
+    runSkills(S,H(S),u,null,['on_attack'],'pre',fx());eq('27 앞 행 실제 HP 감소량 전달',[stat(u,'hp'),stat(v,'ap'),stat(v,'hp')],[1,8,17]);
+    v.mods=[];runSkills(S,H(S),u,null,['on_attack'],'pre',fx());eq('27 감소 없는 경우 불발',[stat(v,'ap'),stat(v,'hp')],[0,9]);eq('27 감소량 조건 지원',supported(r,'I'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

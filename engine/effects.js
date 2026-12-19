@@ -411,6 +411,7 @@ function condAtom(a) {
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
+  if (a === '자신의HP감소') return {f:c=>(c.fx.lost.get(c.me)||0)>0};
   if (a === '자신파괴시') return { f: () => true };
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
@@ -484,7 +485,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   }
   if (op === 'modify_stats' || op === 'set_stats') {
     if (op === 'set_stats' && target === 'self') {
-      const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=(?:기존 (AP|DP|HP)|(\d+))$/));
+      const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=(?:(?:기존 )?(AP|DP|HP)|(\d+))$/));
       if(parts.every(Boolean)&&parts.some(x=>x[2])&&new Set(parts.map(x=>x[1])).size===parts.length)
         return {phase:'pre',run:(c,u,H)=>{const vals=parts.map(x=>[x[1],x[2]?H.stat(u,x[2].toLowerCase()):+x[3]]);for(const [k,n] of vals)mod(H,u,k,n,true,dur);}};
     }
@@ -529,7 +530,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)) f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
-    else if (/^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && (c.S.effects[x.card.id] || []).some(r => r[3] === 'add_bonus_damage' && /동일한? 능력/.test(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
+    else if (/^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)||/^damage=\+\(count=동일 능력 아군 필드 유닛 수\);filter=피해량 가산$/.test(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && (c.S.effects[x.card.id] || []).some(r => r[3] === 'add_bonus_damage' && /동일한? 능력/.test(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
     return {phase:'pre',run:(c,u,H)=>{const n=f(c,H);
@@ -994,6 +995,7 @@ const COND_RULES = [
     const a = cdOf(c, u), b = cdOf(c, c.self), k = { 종족: 'race', 소속: 'aff', 속성: 'at' }[m[3]];
     return !!a[k] && a[k] !== '없음' && a[k] === b[k];
   })],
+  [/^아군필드동일속성유닛$/,()=>F((c,u)=>!!c.self&&u.owner===c.owner&&cdOf(c,u).at===cdOf(c,c.self).at)],
   [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
@@ -1018,6 +1020,8 @@ const COND_RULES = [
     return L.length > 0 && L.every(d => inGroup(d, m[3], m[4]));
   })],
   [/^아군필드유닛(이)?모두동일한소울속성$/, () => Ck(c => { const L = fieldU(c.me); return L.length > 0 && L.every(u => cdOf(c, u).at === cdOf(c, L[0]).at); })],
+  [/^아군유닛([1-9](?:,[1-9])+)존재$/,m=>Ck(c=>m[1].split(',').every(i=>!!fieldU(c.me)[+i-1]))],
+  [/^적유닛레벨(≥|>=)아군([1-9](?:·[1-9])+)레벨합$/,m=>F((c,u)=>{const a=m[2].split('·').map(i=>fieldU(c.me)[+i-1]);return u.owner===c.foe.i&&a.every(Boolean)&&u.lv>=a.reduce((n,x)=>n+x.lv,0);})],
   // ---- 필드 수 조건 ----
   [/^아군필드유닛(\d+)(개)?이상$/, m => Ck(c => fieldU(c.me).length >= +m[1])],
   [/^아군필드유닛수=(\d+)$/, m => Ck(c => fieldU(c.me).length === +m[1])],
