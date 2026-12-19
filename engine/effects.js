@@ -448,6 +448,10 @@ function buildRule(row) {
     };
     return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
   }
+  if (op === 'create_card' && target === 'next_ally_field_unit' && !poolIds(value) && GROUPS && cardArg(value, 'U')) {   // 3-21: 자신 파괴시 "이름 1장" 유닛 생성(데스자르 → 데스애쉬): 자신 뒤쪽 첫 빈칸
+    const make = (c, me, H) => createCard(c.S, H, me.owner, target, value, { self: me });
+    return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: [], gate: false, needFoe: atoms.some(a => a.foe), target: 'own_player', make };
+  }
   if (op === 'create_card' && target === 'ally_empty_slot' && !poolIds(value) && GROUPS) {   // 3-18: 유닛이 아닌 카드는 필드에 못 놓음 → 핸드 빈칸에 생성(뷰티플라워 "핸드 빈공간에 꽃밭 1장 생성")
     const mm = value.trim().match(/^(\S+?)( 1장| 생성)$/), id = mm && nameId(mm[1]);
     if (id && GROUPS.src[id].t !== 'U') {
@@ -805,6 +809,7 @@ const STATUS = {
   하급저주: { rate: -0.2 }, 중급저주: { rate: -0.3 }, 하급행운: { rate: 0.2 }, 중급행운: { rate: 0.3 },
   하급강화: { d: { ap: 2 } }, 중급강화: { d: { ap: 2, hp: 2, dp: 1 } }, 상급강화: { d: { ap: 1, dp: 1, hp: 1 }, rate: 0.1, coinN: 1 },   // 모든 코인 +1(그 턴만)
   석화: { set: { ap: 0 }, d: { dp: 1 } }, 폴리모프: { set: { ap: 0, dp: 0, hp: 2 } },
+  트랜스랭크: { end: 'rankdown' },   // 3-21: 해제되면 한 단계 낮은 랭크 카드로 교체(+트랜스랭크 5턴, C가 되면 부여 안 함)
   휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
   질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
@@ -859,6 +864,11 @@ function endStatus(S, H, u, s) {
     runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
   const D = STATUS[s.name];
   if (D && D.end === 'vanish' && P.field[u.slot] === u) H.destroy(P, u, 'status');                         // 데스: 소멸(★·▲도)
+  if (D && D.end === 'rankdown' && P.field[u.slot] === u) {                                                   // 트랜스랭크: S→A→B→C
+    const cd = S.cards[u.card.id], LOW = { S: 'A', A: 'B', B: 'C' }, lo = LOW[cd.rk];
+    const id = lo && Object.keys(S.cards).find(k => S.cards[k].t === 'U' && S.cards[k].n === cd.n && S.cards[k].rk === lo);
+    if (id) { H.transform(u, id); const nu = P.field[u.slot]; if (nu && nu !== u && lo !== 'C') giveStatus(S, H, nu, '트랜스랭크', 5, null, null); }
+  }
   if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈
 }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
@@ -953,7 +963,7 @@ function cardArg(value, t) {
   let name = null;
   for (const p of parts) {
     let m;
-    if ((m = p.match(/^(card|item)=(.+)$/)) || (m = p.match(/^()(.+?)(\s*장착)?$/)) && !/[=]/.test(p)) { if (name) return null; name = m[2].replace(/\s*장착$/, '').trim(); }
+    if ((m = p.match(/^(card|item)=(.+)$/)) || (m = p.match(/^()(.+?)(\s*장착)?$/)) && !/[=]/.test(p)) { if (name) return null; name = m[2].replace(/\s*장착$/, '').replace(/\s+1장$/, '').trim(); }
     else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능') continue;
     else return null;
   }
@@ -1351,6 +1361,7 @@ function magicValue(op, value) {
     const items = [];
     for (const part of splitTop(value)) {
       let m;
+      if ((m = part.match(/^(ap|dp)=-현재(AP|DP)\(부호 반전\)$/))) { const k2 = m[1]; items.push([k2, (c, u) => { const d = -2 * c.H.stat(u, k2); return (d < 0 ? '-' : '+') + Math.abs(d); }]); continue; }   // 3-21(사용자 확정 12-19 홀오브어비스): 부호가 반대로(음수)
       if ((m = part.match(/^(ap|dp|hp)=floor\((ap|dp|hp)\/(.+)\)$/))) { const f = mexpr(m[3]), k2 = m[2]; if (!f) return null; items.push([m[1], (c, u) => String(Math.floor(c.H.stat(u, k2) / Math.max(1, f(c, u))))]); continue; }
       if ((m = part.match(/^(ap|dp|hp)=([+\-])(.+)$/)) && !/^\d+$/.test(m[3])) { const f = mexpr(m[3]), sg = m[2]; if (!f) return null; items.push([m[1], (c, u) => sg + Math.max(0, f(c, u))]); continue; }
       if ((m = part.match(/^(ap|dp|hp)=([+\-]?\d+)$/))) { const v = m[2]; items.push([m[1], () => v]); continue; }
@@ -1381,6 +1392,7 @@ function magicSupported(row) {
   if (HANDT.test(target)) return handParse(op, value, dur) ? true : 'value';   // 핸드 대상(3-12)
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
+  if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) return parseDuration(dur)?.until === 'perm' ? true : 'duration';   // 3-21: 소드포징
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) return true;   // 3-20: 종족번식
   if (op === 'create_card' && target === 'next_enemy_field_unit' && FOE_MAGIC.test(value)) return cardArg('card=' + value.match(FOE_MAGIC)[1], 'M') ? true : 'value';   // 3-20: 천계의심판
   if (!TARGETS.has(target)) return undefined;
@@ -1396,6 +1408,9 @@ function magicSupported(row) {
 const graveTop = (S, P, src) => { let i = P.grave.length - 1; if (i >= 0 && src && P.grave[i].id === src && S.cards[src] && S.cards[src].t === 'M') i--; return P.grave[i]; };
 const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot + 1]; return x && x.kind === 'M' ? x : null; };
 const COPY_MAGIC = /^card=아군 필드 다음 위치의 마법 복사본;count=1;to=next_location$/;
+// 3-21: 아이템 수치 영구 증가(소드포징). 아이템이 주는 공/방/체가 +N → 유닛 능력치에 +N, 그 아이템이 있는 동안만(아이템이 바뀌면 사라짐). Claude 판단
+const ITEMV = /^item_(ap|dp|hp)=[+\-]\d+(;item_(ap|dp|hp)=[+\-]\d+)*$/;
+const itemBoost = (u, value) => { if (!u.item) return 0; for (const p of value.split(';')) { const [k, v] = p.split('='); u.mods.push({ s: k.slice(5), d: +v, until: 'perm', src: u.item.id }); } return 1; };
 const BREED = 'card=두번째 위치 유닛 복사본;count=1;to=맨 뒤';
 // 종족번식(M00192, 사용자 확정 12-19): 칸이 딱 붙은(번호 연속) 동일 유닛 둘 → 앞에서부터 첫 쌍의 두 번째 유닛 기준. 동일 = 같은 카드(Claude 판단: 카드 ID가 같음)
 const adjSame = c => { const F = c.me.field; for (let i = 0; i + 1 < F.length; i++) if (F[i] && F[i + 1] && F[i].kind === 'U' && F[i + 1].kind === 'U' && F[i].card.id === F[i + 1].card.id) return F[i + 1]; return null; };
@@ -1471,6 +1486,10 @@ function magicRun(S, H, owner, row, c, ctx) {
     H.ev({ e: 'magicMade', p: me.i, id: x.card.id, slot: at });
     return { ok: true, n: 1, killed: 0 };
   }
+  if (op === 'modify_stats' && target === 'equipped_unit' && ITEMV.test(value)) {   // 3-21: 아군 필드에서 아이템을 장착한 유닛 전부
+    let n = 0; for (const u of fieldU(me)) n += itemBoost(u, value);
+    return { ok: true, n, killed: 0 };
+  }
   if (op === 'create_card' && target === 'last_ally_field_unit' && value === BREED) {   // 3-20: 두 번째 유닛과 같은 카드(+장착 아이템 복사)를 맨 뒤(마지막 카드 다음 빈칸)에 소환. 빈칸 없으면 안 생김
     const src = adjSame(c); let last = -1; me.field.forEach((x, i) => { if (x) last = i; });
     const slot = me.field.findIndex((x, i) => !x && i > last);
@@ -1501,6 +1520,9 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
+  [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
+  [/^아군필드에서아이템을장착한유닛$/, () => N],
   [/^인접한아군유닛2장이동일유닛$/, () => Ck(c => !!adjSame(c))],
   // 3-20 마법복제: 바로 뒤 칸(마법을 쓴 칸 +1)의 카드가 마법이고 마법복제가 아니며 덱포인트가 N 미만(사용자 확정 12-19: 바로 뒤 칸만 봄)
   [/^다음위치카드가마법복제가아님$/, (m, whole) => /^다음위치카드가마법복제가아님;덱포인트<\d+$/.test(whole) ? Ck(c => { const x = nextMagic(c); return !!x && c.S.cards[x.card.id].n !== '마법복제'; }) : null],

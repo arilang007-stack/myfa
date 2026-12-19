@@ -962,5 +962,50 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('종족번식: 두 번째 유닛의 아이템도 복사', run(['U', 'U'], true), ['유닛', '유닛+칼', '유닛+칼', '-', '-']);
     eq('종족번식: 사이에 빈칸이 있으면 안 생김', run(['U', null, 'U']), ['유닛', '-', '유닛', '-', '-']);
   }
+
+  { // 3-21: 데스자르 = 자신 파괴시 "데스애쉬 1장"을 자기 뒤쪽 첫 빈칸에 생성
+    const S = setup(); S.cards = { ...T, DZ: { n: '데스자르', t: 'U', lv: 1, st: '0 / 0 / 1', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } },
+      DA: { n: '데스애쉬', t: 'U', lv: 1, st: '0 / 0 / 3', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { DZ: [['on_destroy', '자신 파괴시', 'next_ally_field_unit', 'create_card', '데스애쉬 1장', 'instant', 'DZ1', '']] }; initCards(S.cards, S.effects);
+    put(S, 0, 'U', 0); S.players[0].field[0].base.ap = 3; act(S, { t: 'ready' });
+    put(S, 1, 'DZ', 0); S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' });
+    eq('데스자르: 파괴되면 다음 칸에 데스애쉬', S.players[1].field.map(u => u ? S.cards[u.card.id].n : '-').slice(0, 3), ['-', '데스애쉬', '-']); }
+
+  { // 3-21: 소드포징 = 아군 필드에서 아이템을 장착한 유닛 전부 공방체 +1(그 아이템이 있는 동안 영구), 아이템 없는 유닛은 그대로
+    const SF = { ...T, SF: { n: '소드포징', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = { SF: [['activated', '아군 필드에서 아이템을 장착한 유닛', 'equipped_unit', 'modify_stats', 'item_ap=+1;item_dp=+1;item_hp=+1', 'permanent', 'SF1', '']] };
+    const S = setup(['I']); S.cards = SF; S.effects = FX; initCards(SF, FX);
+    put(S, 0, 'U', 0); put(S, 0, 'U', 1); act(S, { t: 'item', h: 0, slot: 0 }); put(S, 0, 'SF', 4);
+    const st = u => [stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')];
+    const b0 = [S.players[0].field[0], S.players[0].field[1]].map(st);
+    let a1 = null; const pu = S.log.push.bind(S.log);
+    S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'SF1') a1 = [S.players[0].field[0], S.players[0].field[1]].map(st); return pu(...x); };
+    act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+    eq('소드포징: 아이템 유닛만 +1/+1/+1', a1.map((x, i) => x.map((v, j) => v - b0[i][j])), [[1, 1, 1], [0, 0, 0]]); }
+
+  { // 3-21: 홀오브어비스 = 이름 글자 수가 적 핸드 카드 수와 같은 유닛은 제외, 나머지 적 전체 AP·DP 부호 반대로(음수, 그 턴)
+    const HA = { ...T, HA: { n: '홀', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } },
+      U2: { n: '가나', t: 'U', lv: 1, st: '5 / 3 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } }, U3: { n: '가나다', t: 'U', lv: 1, st: '5 / 3 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    const FX = { HA: [['activated', '적군 핸드 카드 수와 적군 필드 카드 이름 수가 일치하는 유닛 제외', 'all_enemies', 'set_stats', 'ap=-현재AP(부호 반전);dp=-현재DP(부호 반전)', 'n_turns:1', 'HA1', '']] };
+    const S = setup(); S.cards = HA; S.effects = FX; initCards(HA, FX);
+    put(S, 0, 'HA', 4); act(S, { t: 'ready' });
+    put(S, 1, 'U2', 0); put(S, 1, 'U3', 1); S.players[1].hand = Array(6).fill(null); handAdd(S.players[1], card('L')); handAdd(S.players[1], card('L')); handAdd(S.players[1], card('L'));   // 적 핸드 3장
+    let snap = null; const pu = S.log.push.bind(S.log);
+    S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'HA1') snap = S.players[1].field.slice(0, 2).map(u => [stat(u, 'ap'), stat(u, 'dp')]); return pu(...x); };
+    act(S, { t: 'ready' });
+    eq('홀오브어비스: 이름 2자는 음수, 이름 3자(=핸드 3장)는 제외', snap, [[-5, -3], [5, 3]]); }
+
+  { // 3-21: 트랜스랭크 = S랭크는 소환 시 5턴 상태, 해제되면 한 단계 낮은 랭크(A→B)로 교체되며 다시 5턴, C가 되면 상태 없음
+    const rk = (n, r, lv) => ({ n, t: 'U', rk: r, lv, st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
+    const TR = { ...T, TS: rk('커시드', 'S', 1), TA: rk('커시드', 'A', 3), TB: rk('커시드', 'B', 6), TC: rk('커시드', 'C', 4) };
+    const FX = { TS: [['on_summon', 'S랭크 카드', 'self', 'apply_status', 'status=트랜스랭크', 'n_turns:5', 'TS1', '']] };
+    const S = setup(); S.cards = TR; S.effects = FX; initCards(TR, FX);
+    put(S, 0, 'TS', 0); const seen = [];
+    for (let i = 0; i < 120 && S.phase !== 'over'; i++) {
+      const u = S.players[0].field[0]; const id = u && u.card.id;
+      if (id && seen.at(-1)?.[0] !== id) seen.push([id, (u.st || []).map(x => x.name).join(',')]);
+      S.players.forEach(P => { P.life = 50; while (P.deck.length < 20) P.deck.push(card('L')); }); act(S, { t: 'ready' });
+    }
+    eq('트랜스랭크: S → A → B → C 순서(C는 상태 없음)', seen, [['TS', '트랜스랭크'], ['TA', '트랜스랭크'], ['TB', '트랜스랭크'], ['TC', '']]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
