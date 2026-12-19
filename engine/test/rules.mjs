@@ -2687,4 +2687,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('47 피해량과 속성 수 절반 내림 반영',[stat(u,'ap'),stat(u,'hp')],[4,7]);
   eq('47 지원 판정',supported(r,'U'),true);
 }
+// 묶음 48: 설명이 붙은 아이템 이름과 다음 유닛의 빈 장착 슬롯
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','아군 필드 다음 유닛이 아이템 미장착','next_ally_field_unit','equip_card','시험장비 (AP+1/DP0/HP+2)','instant','TEST48',''];
+  const S=setup();S.cards={...T,I:{...T.I,n:'시험장비'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'A2',1);put(S,0,'V',2);put(S,0,'K',3);
+  const P=S.players[0],u=P.field[0],v=P.field[2],k=P.field[3],H={stat,ev:e=>S.log.push(e),equip:(x,id)=>{x.item=card(id);}};
+  P.field[0]=null;v.item=card('I');const first=v.item;
+  runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('48 기존 장착 시 건너뛰지 않음',[v.item===first,!!k.item],[true,false]);
+  delete v.item;runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('48 다음 유닛에만 아이템 장착',[v.item?.id,!!k.item],['I',false]);
+  eq('48 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

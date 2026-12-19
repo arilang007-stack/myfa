@@ -699,6 +699,17 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='equip_card'&&d==='instant'&&cond.replace(/\s+/g,'')==='아군필드다음유닛이아이템미장착'){
+    const m=value.match(/^([^();]+?)\s+\(AP[+\-]?\d+\/DP[+\-]?\d+\/HP[+\-]?\d+\)$/),id=m&&cardArg('item='+m[1].trim(),'I');
+    if(id){
+      const make=(c,me,H)=>{
+        const u=fieldU(c.S.players[me.owner]).find(x=>x.slot>me.slot);
+        if(!u||u.item)return 0;
+        H.equip(u,id);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='create_card'&&d==='instant'&&value==='적군 소각장 맨 위 유닛 1장'&&cond.replace(/\s+/g,'')==='자신파괴시'){
     const make=(c,me,H)=>{const g=c.S.players[1-me.owner].grave.at(-1),d=g&&c.S.cards[g.id];if(d?.t!=='U')return 0;
       const P=c.S.players[me.owner],slot=P.field.findIndex((x,i)=>i>me.slot&&!x);if(slot<0)return 0;H.summon(P,g.id,slot,{});return 1;};
