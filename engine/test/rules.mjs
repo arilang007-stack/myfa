@@ -1729,4 +1729,27 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const r=['activated','','all_enemies','apply_status','status=미등록상태;count=1','instant','X',''];
   eq('수량 제한: 미등록 상태 미지원',supported(r,'M')===true,false);
 }
+// 3-32: 공통 정수 반올림과 종류별 영역 수량. 기존 시험 카드만 사용.
+{
+  const run=expr=>{
+    const S=setup();S.cards={...T,U:{...T.U,up:5}};S.effects={A2:[['activated','','all_enemies','modify_stats','ap=+('+expr+')','n_turns:1','ROUND','']]};initCards(S.cards,S.effects);
+    put(S,0,'A2',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);
+    const [A,B]=S.players;A.hand=[card('A2'),null,card('D2'),card('L'),null,null];B.hand=[null,card('A3'),card('I'),null,null,null];
+    B.field[0].base.dp=3;B.field[2].base.dp=2;
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='ROUND'))got=stat(B.field[0],'ap');return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  eq('정수 수식: 올림·내림·절댓값',[run('ceil(5/2)'),run('floor(5/2)'),run('abs(아군필드유닛수-적군필드유닛수)')],[4,3,2]);
+  eq('정수 수식: 대상 유지비',[run('ceil(자신 유지비 수/2)'),run('floor((AP+HP)/2)')],[4,6]);
+  eq('정수 수식: 종류별 핸드 카드 수와 필드 합',[run('아군·적군 핸드 마법 수 합'),run('적군 필드 DP 합')],[4,6]);
+  eq('정수 수식: 0으로 나누는 식 미지원',supported(['activated','','all_enemies','modify_stats','ap=+ceil(5/0)','n_turns:1','X',''],'M')===true,false);
+  {
+    const S=setup();S.cards={...T,U:{...T.U,up:5}};S.effects={A2:[
+      ['activated','','all_enemies','apply_status','status=행동불능','n_turns:1','ENDROUND',''],
+      ['on_status_end','행동불능 상태 해제','self','modify_stats','ap=+(ceil(자신 유지비 수/2));hp=+(ceil(자신 유지비 수/2))','permanent','ENDROUND','']]};
+    initCards(S.cards,S.effects);put(S,0,'A2',0);act(S,{t:'ready'});put(S,1,'U',0);
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='ENDROUND'&&e.op==='modify_stats')){const u=S.players[1].field[0];got=[stat(u,'ap'),stat(u,'hp')];}return push(...es);};
+    act(S,{t:'ready'});eq('정수 수식: 상태 종료 후 영구 수치 변동',got,[4,12]);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

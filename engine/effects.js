@@ -1440,6 +1440,15 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  // 진영별 카드 종류 수와 능력치 합계, 정수 수식에 재사용.
+  [/^(아군|적군|적)핸드(지형|유닛|아이템|마법)(카드)?수$/, (c,u,m) =>
+    handCd(c,sideOf(c,m[1])).filter(d=>d&&d.t===({지형:'L',유닛:'U',아이템:'I',마법:'M'}[m[2]])).length],
+  [/^(아군[+·]적군|양쪽)핸드(지형|유닛|아이템|마법)(카드)?수합?$/, (c,u,m) =>
+    [...handCd(c,c.me),...handCd(c,c.foe)].filter(d=>d&&d.t===({지형:'L',유닛:'U',아이템:'I',마법:'M'}[m[2]])).length],
+  [/^(아군[+·]적군|양쪽)(필드)?유닛수합?$/, c=>fieldU(c.me).length+fieldU(c.foe).length],
+  [/^(아군|적군|적)(필드)?(유닛)?(AP|DP|HP)합$/, (c,u,m) =>
+    fieldU(sideOf(c,m[1])).reduce((sum,x)=>sum+Math.max(0,c.H.stat(x,m[4].toLowerCase())),0)],
+  [/^자신(의)?유지비수?$/, (c,u)=>u?upOf(c,u):0],
   [new RegExp('^(아군|적군|적)(필드)?'+AT+'속성유닛수$'), (c,u,m) =>
     fieldU(sideOf(c,m[1])).filter(x=>cdOf(c,x).at===m[3]).length],
   // 핸드가 짧은 배열이어도 고정 슬롯 수로 빈 칸을 센다.
@@ -1528,6 +1537,17 @@ function structuredMexpr(s) {
   }
   if (s[0] === '+' || s[0] === '-') {
     const a = structuredMexpr(s.slice(1)); return a && ((c,u) => s[0] === '-' ? -a(c,u) : a(c,u));
+  }
+  const unary = s.match(/^(abs|ceil|floor)\((.*)\)$/i);
+  if (unary) {
+    const kind=unary[1].toLowerCase(), body=unary[2];
+    if(kind==='abs') { const f=structuredMexpr(body); return f&&((c,u)=>Math.abs(f(c,u))); }
+    // 양의 정수로 나누는 형태만 허용(0으로 나누는 식은 미지원).
+    let depth=0,i=-1;
+    for(let j=0;j<body.length;j++){const ch=body[j];if(ch==='(')depth++;else if(ch===')')depth--;else if(ch==='/'&&depth===0){if(i!==-1)return null;i=j;}}
+    if(i<0||!/^\d+$/.test(body.slice(i+1))||+body.slice(i+1)<=0)return null;
+    const f=structuredMexpr(body.slice(0,i)), n=+body.slice(i+1);
+    return f&&((c,u)=>Math[kind](f(c,u)/n));
   }
   const fn = s.match(/^(min|max)\((.*)\)$/i);
   if (fn) {
