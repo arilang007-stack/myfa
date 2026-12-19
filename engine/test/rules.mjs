@@ -2727,4 +2727,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('50 첫 일치 대상의 현재 AP·HP 두 배',[stat(v,'ap'),stat(k,'ap'),stat(k,'hp'),stat(w,'ap')],[6,8,12,4]);
   eq('50 피해와 기간 보존',[k.dmg,k.mods.every(m=>m.until==='turn')],[2,true]);eq('50 지원 판정',supported(r,'U'),true);
 }
+// 묶음 51: 모든 색 속성 생성은 다음 턴 속성 칸에만 예약
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','','own_player','generate_soul','type=모든 속성;count=1;when=next_turn','instant','TEST51',''];
+  const S=setup();S.cards={...T};S.effects={I:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  u.item=card('I');const before=JSON.parse(JSON.stringify(P.soul)),t=P.nextSoul.t;
+  P.nextSoul.a.불=2;runSkills(S,H,u,null,['on_defend'],'pre',fx);
+  eq('51 일곱 속성 예약량 누적',P.nextSoul.a,{불:3,물:1,숲:1,금속:1,대지:1,빛:1,암흑:1});
+  eq('51 총 소울 및 이번 턴 자원 불변',[P.nextSoul.t,P.soul],[t,before]);
+  eq('51 지원 판정',supported(r,'I'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

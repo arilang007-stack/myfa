@@ -637,6 +637,13 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'remove_ability') return /^(섀도우·히어로·강화능력·상태부여|능력 제거|유닛 능력 제거)$/.test(value) && dur.until === 'perm'
     ? { phase: 'post', run: (c, u, H) => { u.noAbility = true; H.ev({ e: 'abilityGone', p: u.owner, slot: u.slot }); } } : 'value';
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => { if (!c.me.noAbility) heroPoint(c.S, H, c.me.owner, value, c.me.card.id, ''); } } : 'value';   // 봉인된 유닛은 히어로 카운터 못 쌓음
+  if(op==='generate_soul'&&target==='own_player'&&d0==='instant'&&(m=value.match(/^type=모든 속성;count=([1-9]\d*);when=next_turn$/))&&Number.isSafeInteger(+m[1])){
+    const n=+m[1];
+    return {phase:'pre',run:c=>{
+      const a=c.S.players[c.me.owner].nextSoul.a;
+      for(const at of ['불','물','숲','금속','대지','빛','암흑'])a[at]=(a[at]||0)+n;
+    }};
+  }
   if (op === 'generate_soul' && target === 'own_player' && soulArg(value)) return { phase: 'pre', run: c => gainSoul(c.S, c.me.owner, value, c.me) };   // 솔감소 등(3-7)
   if (op === 'generate_soul') {
     if (target !== 'own_player' || !/^(자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn)$/.test(value)) return 'value';
