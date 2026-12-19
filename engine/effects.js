@@ -1419,6 +1419,7 @@ function magicSupported(row) {
   const [, , target, op, value, dur] = row;
   if (isMagicKill(target, op, value)) return true;
   { const uk = op === 'destroy' && target === 'enemy_field_unit_1' && value.match(UNIT_KILL); if (uk) return known(uk[1], '') ? true : 'value'; }   // 3-18
+  if (op === 'move_card' && target === 'both_sides' && row[0] === 'activated' && VANISH.test(value)) return true;   // 3-23: 매직인플렉션
   if (op === 'create_card' && target === 'own_player' && value === HAND_REGEN) return true;
   if (op === 'destroy' && /^(ally|enemy)_backfield_terrain$/.test(target)) return TERR.test(value) ? true : 'value';
   if (op === 'create_card' && target === 'own_player') { if (poolIds(value)) return true; const m = value.match(HAND_MAKE); return m && nameId(m[1]) ? true : 'value'; }
@@ -1453,9 +1454,19 @@ const adjSame = c => { const F = c.me.field; for (let i = 0; i + 1 < F.length; i
 const SAND = /^add_to_top=([^;]+);count=아군 프론트필드 빈 공간 수$/;
 const FOE_MAGIC = /^card=([^;]+);count=1;to=적 필드 다음 위치$/;
 const THROW_AP = /^amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별$/;
+const VANISH = /^condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장$/;
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if (op === 'move_card' && row[0] === 'activated' && VANISH.test(value)) {   // 3-23: 양 진영 필드 카드(유닛·마법, 유닛의 아이템 포함)를 전부 각 주인의 소각장으로. '파괴'가 아니라 이동이라 파괴시 효과 없음(Claude 판단). 조건은 위에서 이미 검사
+    let n = 0;
+    for (const P of S.players) P.field.forEach((x, i) => {
+      if (!x) return;
+      if (x.kind === 'U' && x.item) P.grave.push(x.item);
+      P.grave.push(x.card); P.field[i] = null; n++; H.ev({ e: 'vanish', p: P.i, slot: i, id: x.card.id });
+    });
+    return { ok: true, n, killed: 0 };
+  }
   if (op === 'move_card' && MAGIC_REVIVE.test(value)) {            // 3-19: 소각장 맨 위 유닛을 새 카드로 필드 맨 뒤(마지막 유닛 다음 빈칸)에 소환. 빈칸 없으면 실패
     const top = graveTop(S, me, c.src), d = top && S.cards[top.id];
     if (!d || d.t !== 'U') return { ok: true, n: 0, killed: 0 };
@@ -1562,6 +1573,8 @@ function magicRun(S, H, owner, row, c, ctx) {
 }
 // 조건 조각(앞에 끼워 넣어 기존 규칙보다 먼저 봄)
 COND_RULES.unshift(
+  // 3-23 매직인플렉션: 양 진영 필드 마법 수 ≥ 양 진영 필드 유닛 수. 사용자 확정 12-19: 지금 발동하는 자기 자신도 마법 1장으로 센다(발동 때는 이미 필드에서 소각장으로 가 있어서 +1)
+  [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) + (c.S.cards[c.src] && c.S.cards[c.src].t === 'M' ? 1 : 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
   [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],

@@ -1092,5 +1092,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'HP1' && r == null) r = S.players[0].field.slice(0, 2).map(u => [stat(u, 'ap'), stat(u, 'hp')]); return pu(...x); };
     act(S, { t: 'ready' }); act(S, { t: 'ready' });
     eq('사냥준비: 레인져 유닛만 AP/HP +2(숲 2장), 타 소속은 그대로', r, [[3, 7], [1, 5]]); }
+
+  { // 3-23: 매직인플렉션 = 양 진영 필드 마법 수(자기 자신 포함, 사용자 확정 12-19) ≥ 유닛 수이면 필드 카드 전부 각자 소각장으로
+    const MC = { ...T, MI: { n: '매직인플렉션', t: 'M', lv: 3, tm: '공격', cost: { a: {}, t: 1 } } };
+    const FX = { MI: [['activated', '양 진영 필드 마법 카드 수 ≥ 양 진영 필드 유닛 수', 'both_sides', 'move_card', 'condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장', 'instant', 'MI1', '']] };
+    const runIt = foeMagic => {
+      const S = setup(); S.cards = MC; S.effects = FX; initCards(MC, FX);
+      put(S, 0, 'U', 0); put(S, 0, 'MI', 1); act(S, { t: 'ready' }); put(S, 1, 'V', 0); if (foeMagic) put(S, 1, 'D2', 1);
+      let seen = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'MI1' && seen == null) seen = S.players.map(P => P.field.filter(Boolean).length); return pu(...x); };
+      act(S, { t: 'ready' });
+      return seen;
+    };
+    eq('매직인플렉션: 적 마법 있음(자기 포함 2 ≥ 유닛 2) → 양쪽 필드 비어짐', runIt(true), [0, 0]);
+    eq('매직인플렉션: 자기만(1 < 유닛 2) → 아무 일 없음(유닛 1+1)', runIt(false), [1, 1]);
+    eq('매직인플렉션 지원', supported(FX.MI[0], 'M'), true); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
