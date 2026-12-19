@@ -1722,6 +1722,8 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^방어시감소한HP$/, c => c.fx.hpDmg || 0],
+  [/^상대유소울$/, c => c.foe ? soulsOf(c,c.foe).a : 0],
   [/^레벨차이$/, c => c.foe ? Math.abs(c.me.lv-c.foe.lv) : 0],
   [/^동일능력아군유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
     u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid)).length],
@@ -1763,6 +1765,7 @@ function legacyCombatExpr(s) {
   if ((m = s.match(/^abs\((.+)\)$/))) { const f = exprOf(m[1]); return f && ((c, H) => Math.abs(f(c, H))); }
   const h = s.match(/^(.+?)(?:[x×]50%,?올림|절반\(?올림\)?)$/), d = s.match(/^(.+?)\/(\d+),?올림$/);
   if (h || d) { const n = d ? +d[2] : 2, f = exprOf((d || h)[1]); return n>0 && f ? ((c, H) => Math.ceil(f(c, H) / n)) : null; }
+  if ((m=s.match(/^(.+?)\/(\d+),?내림$/))) { const f=exprOf(m[1]),n=+m[2]; return f&&Number.isSafeInteger(n)&&n>0?((c,H)=>Math.floor(f(c,H)/n)):null; }
   const fs = [];
   for (const p of s.split(/(?=[+\-])/)) {
     const sg = p[0] === '-' ? -1 : 1, body = /^[+\-]/.test(p) ? p.slice(1) : p;
@@ -1772,7 +1775,7 @@ function legacyCombatExpr(s) {
   return fs.length ? (c, H) => fs.reduce((t, [sg, f]) => t + sg * f(c, H), 0) : null;
 }
 const splitTop = v => { const out = []; let d = 0, cur = ''; for (const ch of v) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ';' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
-const POSTQ = /준(HP)?(데미지|피해)|파괴한적|흡수/;           // 공격 결과를 알아야 하는 값은 데미지 뒤(post)에
+const POSTQ = /준(HP)?(데미지|피해)|파괴한적|흡수|방어시감소한HP/;           // 공격 결과를 알아야 하는 값은 데미지 뒤(post)에
 // "ap=-(자신 유지비);hp=-(자신 유지비)" → {post, items:[{k, sg, f}]}
 function statFormula(value) {
   const items = []; let post = false;

@@ -2675,4 +2675,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('46 하한 도달 시 상태 발동',[v.st?.[0]?.name,v.acted],['스턴',true]);
   eq('46 지원 판정',supported(r,'U'),true);
 }
+// 묶음 47: 실제 방어 피해와 상대 속성 비용 수량의 내림
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','','self','modify_stats','ap=+(방어 시 감소한 HP);hp=+(상대 유소울÷2 내림)','this_attack','TEST47',''];
+  const S=setup();S.cards={...T,V:{...T.V,cost:{a:{불:3},t:4},lv:4}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});S.players[1].soul.a.불=3;put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map(),hpDmg:3};
+  runSkills(S,H,u,v,['on_defend'],'pre',fx);eq('47 피해 적용 전에는 미발동',stat(u,'ap'),1);
+  u.dmg=3;runSkills(S,H,u,v,['on_defend'],'post',fx);
+  eq('47 피해량과 속성 수 절반 내림 반영',[stat(u,'ap'),stat(u,'hp')],[4,7]);
+  eq('47 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
