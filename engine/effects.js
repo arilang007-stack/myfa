@@ -72,6 +72,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
+  if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
   if (op === 'add_bonus_damage' && t === 'M' && trigger === 'activated') return target === 'self' && /^damage=\+\d+$/.test(value) ? true : 'value';   // 3-22: 마법 "발동시 조건이면 데미지 +N"(플레어윈드): 같은 카드의 피해 행에 더함
@@ -497,6 +498,15 @@ function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
     if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
+  // 구조화된 이름 조건과 값의 이름이 일치할 때만 기존 소각장 객체를 덱으로 이동.
+  if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'){
+    const m=value.match(/^card=([^;]+);to=덱 맨 위$/);
+    if(m&&cond.replace(/\s+/g,'')==='아군소각장에'+m[1].replace(/\s+/g,'')+'존재'&&(!GROUPS||nameId(m[1]))){
+      const make=(c,me,H)=>{const P=c.S.players[me.owner],i=P.grave.findIndex(x=>c.S.cards[x.id]?.n===m[1]);
+        if(i<0)return 0;const x=P.grave.splice(i,1)[0];P.deck.unshift(x);H.ev({e:'toDeck',p:P.i,id:x.id});return 1;};
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
@@ -1761,6 +1771,28 @@ const FOE_MAGIC = /^card=([^;]+);count=1;to=적 필드 다음 위치$/;
 const THROW_AP = /^amount=아군 첫 장비능력 유닛 AP;targets=적 맨앞·맨뒤;type=방체 단계별$/;
 const VANISH = /^condition=양 진영 필드 마법 카드 수≥양 진영 필드 유닛 수;from=양 진영 필드 카드 전체;to=각 소유자 소각장$/;
 const MAGIC_BOUNCE = /^card=적 필드 마법1;to=적 핸드 빈공간$/, MAGIC_REVIVE = /^from=아군 소각장 맨 위;to=아군 필드 맨 뒤;count=1$/;
+// 공통 소각장 회수: 종류·속성·최대수가 명확한 형태만 지원한다.
+function zoneTransfer(row) {
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='activated'||target!=='ally_discard_pile'||op!=='move_card'||dur!=='instant')return null;
+  const a=cond.replace(/\s+/g,'').match(/^아군핸드빈공간;최대(\d+)장;(유닛|지형|아이템|마법)카드$/),
+        b=value.replace(/\s+/g,'').match(/^to=ally_hand;count=min\((\d+),핸드빈공간수\);order=소각장아래부터$/);
+  const types={유닛:'U',지형:'L',아이템:'I',마법:'M'};
+  if(a&&b&&a[1]===b[1])return {count:+a[1],type:types[a[2]]};
+  const c=cond.replace(/\s+/g,'').match(new RegExp('^아군소각장에'+AT+'속성(유닛|지형|아이템|마법)존재$')),
+        d=value.replace(/\s+/g,'').match(new RegExp('^card='+AT+'속성(유닛|지형|아이템|마법)1;from=소각장;to=아군핸드빈공간$'));
+  if(c&&d&&c[1]===d[1]&&c[2]===d[2])return {count:1,type:types[c[2]],at:c[1]};
+  return null;
+}
+function runZoneTransfer(S,H,c,row) {
+  const p=zoneTransfer(row);if(!p)return null;let n=0;
+  const P=c.me,current=P.grave.at(-1),excluded=current&&current.id===c.src&&S.cards[current.id]?.t==='M'?current:null;
+  for(let i=0;i<P.grave.length&&n<p.count&&!handFull(P);){
+    const x=P.grave[i],d=S.cards[x.id];if(x===excluded||d?.t!==p.type||p.at&&d.at!==p.at){i++;continue;}
+    P.grave.splice(i,1);handAdd(P,x);H.ev({e:'toHand',p:P.i,id:x.id});n++;
+  }
+  return {ok:true,n,killed:0};
+}
 // 서로 다른 카드를 같은 연산으로 처리한다. 정의된 조건·대상·지속·값 형태만 허용한다.
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
@@ -1811,6 +1843,7 @@ function runBoardAction(S, H, owner, row, c) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const zone=runZoneTransfer(S,H,c,row);if(zone)return zone;
   const board = runBoardAction(S, H, owner, row, c); if (board) return board;
   const pair=runStatPair(S,H,c,row,ctx);if(pair)return pair;
   if (row[0] === 'turn_start' && op === 'generate_soul' && S.cards[ctx.src] && S.cards[ctx.src].t === 'M') {                  // 3-24: 다음 턴 소울 생성(마법)

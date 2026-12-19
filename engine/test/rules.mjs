@@ -1771,4 +1771,27 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S,{t:'ready'});eq('레벨 목록 선택: 지정된 레벨만 양 진영에서 제거',got,[[null,null,null,1,null],[null,null,1,null,null]]);
   }
 }
+// 3-34: 공통 영역 이동. 이미 있는 시험 카드 객체를 그대로 옮긴다.
+{
+  const run=(cond,value,ids,occupied)=>{
+    const S=setup();S.cards={...T,I:{...T.I,at:'불'},U:{...T.U,at:'물'}};
+    S.effects={A2:[['activated',cond,'ally_discard_pile','move_card',value,'instant','ZONE','']]};initCards(S.cards,S.effects);
+    put(S,0,'A2',0);act(S,{t:'ready'});const P=S.players[0];
+    const old=ids.map(card);P.grave=old.slice();P.hand=Array.from({length:6},(_,i)=>i<occupied?card('L'):null);
+    let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='ZONE'))got={hand:handCards(P).map(x=>old.indexOf(x)).filter(i=>i>=0),grave:P.grave.map(x=>old.indexOf(x)),n:es.find(e=>e.e==='effect'&&e.eff==='ZONE').n};return push(...es);};
+    act(S,{t:'ready'});return got;
+  };
+  const cond='아군 핸드 빈 공간; 최대 3장; 유닛 카드',value='to=ally_hand;count=min(3,핸드 빈 공간 수);order=소각장 아래부터';
+  eq('영역 이동: 종류 일치, 오래된 객체부터 빈칸만큼 회수',run(cond,value,['I','U','V','K'],4),{hand:[1,2],grave:[0,3,-1],n:2});
+  eq('영역 이동: 가득 찬 핸드는 변경 없음',run(cond,value,['U'],6),{hand:[],grave:[0,-1],n:0});
+  eq('영역 이동: 속성 및 종류 일치',run('아군 소각장에 불속성 아이템 존재','card=불속성 아이템 1;from=소각장;to=아군 핸드 빈공간',['U','I','I'],0),{hand:[1],grave:[0,2,-1],n:1});
+  eq('영역 이동: 현재 발동한 카드를 제외',run('아군 핸드 빈 공간; 최대 3장; 마법 카드',value,['A2'],0),{hand:[0],grave:[-1],n:1});
+  eq('영역 이동: 불일치 최대 수는 미지원',supported(['activated',cond,'ally_discard_pile','move_card',value.replace('min(3','min(2'),'instant','Z',''],'M')===true,false);
+  const S=setup();S.effects={K:[['on_destroy','아군 소각장에 땅 존재','ally_discard_pile','move_card','card=땅;to=덱 맨 위','instant','ZONE_DECK','']]};initCards(T,S.effects);
+  put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'U',0);S.players[1].field[0].base.ap=5;
+  const P=S.players[0],a=card('L'),b=card('I'),c=card('L');P.grave=[a,b,c];let got=null;
+  const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='toDeck'))got=[P.deck[0]===a,P.grave.includes(a),P.grave.includes(b),P.grave.includes(c)];return push(...es);};
+  S.phase='atk';S.attacker=1;act(S,{t:'ready'});act(S,{t:'ready'});
+  eq('영역 이동: 파괴 후 같은 이름의 오래된 객체를 덱 위로',got,[true,false,true,true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
