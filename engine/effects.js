@@ -89,7 +89,7 @@ export function supported(row, t = null) {
     return true;
   }
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
-  if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체)$/.test(value) ? true : 'value';
+  if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체|selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체|targets=조건을 만족하는 아이템 장착 적군 유닛)$/.test(value) ? true : 'value';
   if (op === 'remove_ability') return target === 'self' && /섀도우/.test(value) ? true : 'operation';
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
@@ -204,6 +204,11 @@ function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'change_race') { u.raceOv = value.trim(); H.ev({ e: 'race', p: u.owner, slot: u.slot, race: u.raceOv }); return; }   // 3-19: 영구 종족 변경
   if (op === 'set_stats' && /^coin=\d+$/.test(value)) { u.stCoinSet = +value.slice(5); synergy(S, null); return; }   // 3-19: 코인 개수를 N으로(그 턴만)   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
   if (SYM_OPS.has(op)) { symDo(H, u, op, value, dur, ctx.src); return; }   // 기호(3-11)
+  if (op === 'swap_stats' && /^(ap<->dp|AP↔DP)$/.test(value)) {          // 3-23: 어딜리시(AP↔DP 교환, 그 턴만)
+    const a = H.stat(u, 'ap'), dd = H.stat(u, 'dp'), d = parseDuration(dur) || { until: 'turn' };
+    u.mods.push({ s: 'ap', set: dd, until: d.until, turns: d.turns, src: ctx.src }, { s: 'dp', set: a, until: d.until, turns: d.turns, src: ctx.src });
+    return;
+  }
   if (op === 'swap_stats') {                                        // AP↔HP 교환(3-10)
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'), d = parseDuration(dur) || { until: 'turn' }; u.dmg = 0;
     u.mods.push({ s: 'ap', set: h, until: d.until, turns: d.turns, src: ctx.src }, { s: 'hp', set: a, until: d.until, turns: d.turns, src: ctx.src });
@@ -1385,6 +1390,9 @@ const MQ = [
   [/^적(군)?필드유닛1(의)?(Lv|레벨)$/, c => (fieldU(c.foe)[0] || {}).lv || 0],   // 3-23: 신병교육
   [/^각아군유닛의유소울수$/, (c, u) => (u ? Object.values((cdOf(c, u).cost || {}).a || {}).reduce((t, n) => t + n, 0) : 0)],   // 3-23: 신병교육(소환 소울 구성의 속성 소울 수)
   [/^턴십의자리수$/, c => Math.floor((c.S.turn % 100) / 10)], [/^일의자리수$/, c => c.S.turn % 10],   // 3-23: 시간의칼날
+  [/^아군유닛1(의)?AP$/, c => { const a = fieldU(c.me)[0]; return a ? Math.max(0, c.H.stat(a, 'ap')) : 0; }],   // 3-23: 좀비의습격
+  [/^각대상(유닛)?(자신)?의?(AP|DP|HP)$/, (c, u, m) => (u ? c.H.stat(u, m[3].toLowerCase()) : 0)],   // 3-23: 어검술
+  [/^아군남은(.+)소울수$/, (c, u, m) => (c.me.soul && c.me.soul.a && c.me.soul.a[m[1]]) || 0],   // 3-23: 페어리소환(속성 소울 수)
   [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
@@ -1413,8 +1421,11 @@ function magicValue(op, value) {
   if (op === 'modify_stats' || op === 'set_stats') {
     if (parseStatValue(value)) return null;
     const items = [];
+    if (value === 'ap=MIN(현재 AP,현재 HP);hp=MIN(현재 AP,현재 HP)') return (c, u) => { const m = Math.max(0, Math.min(c.H.stat(u, 'ap'), c.H.stat(u, 'hp'))); return `ap=${m};hp=${m}`; };   // 3-23: 슬림밸런스
+    { const mg = value.match(/^[^=;]*AP\/HP 증가량=(.+)$/); if (mg) { const f = mexpr(mg[1]); return f && ((c, u) => { const n = Math.max(0, f(c, u)); return `ap=+${n};hp=+${n}`; }); } }   // 3-23: 괴수퇴치("… AP/HP 증가량=식")
     for (const part of splitTop(value)) {
       let m;
+      if (op === 'set_stats' && (m = part.match(/^(ap|dp|hp)=([^+\-\d].*)$/))) { const f = mexpr(m[2]), k2 = m[1]; if (!f) return null; items.push([k2, (c, u) => String(Math.max(0, f(c, u)))]); continue; }   // 3-23: 지옥의경계(식으로 정한 값으로 바꿈)
       if ((m = part.match(/^(ap|dp)=-현재(AP|DP)\(부호 반전\)$/))) { const k2 = m[1]; items.push([k2, (c, u) => { const d = -2 * c.H.stat(u, k2); return (d < 0 ? '-' : '+') + Math.abs(d); }]); continue; }   // 3-21(사용자 확정 12-19 홀오브어비스): 부호가 반대로(음수)
       if ((m = part.match(/^(ap|dp|hp)=floor\((ap|dp|hp)\/(.+)\)$/))) { const f = mexpr(m[3]), k2 = m[2]; if (!f) return null; items.push([m[1], (c, u) => String(Math.floor(c.H.stat(u, k2) / Math.max(1, f(c, u))))]); continue; }
       if ((m = part.match(/^(ap|dp|hp)=([+\-])(.+)$/)) && !/^\d+$/.test(m[3])) { const f = mexpr(m[3]), sg = m[2]; if (!f) return null; items.push([m[1], (c, u) => sg + Math.max(0, f(c, u))]); continue; }
@@ -1423,6 +1434,7 @@ function magicValue(op, value) {
     }
     return items.length ? (c, u) => items.map(([k, g]) => `${k}=${g(c, u)}`).join(';') : null;
   }
+  if (op === 'modify_coin') { const mc = value.match(/^coin_rate=([+\-])\((.+)×(\d+)%\)$/); if (mc) { const f = mexpr(mc[2]), pc = +mc[3]; return f && ((c, u) => `coin_rate=${mc[1]}${Math.max(0, f(c, u)) * pc}%`); } }   // 3-23: 배수의진
   if (op === 'modify_coin') { const m = value.match(/^coin_back_probability=([+\-])(\d+)%$/); return m && (() => `coin_rate=${m[1] === '+' ? '-' : '+'}${m[2]}%`); }   // 뒷면 확률 +N% = 코인 확률 -N%
   if (op === 'deal_damage') {
     if (parseDamage(value)) return null;
@@ -1433,7 +1445,7 @@ function magicValue(op, value) {
   }
   return null;
 }
-const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환)$/;
+const SWAP = /^(ap<->hp|AP↔HP|AP와 HP 교환|ap<->dp|AP↔DP)$/;
 // 지원 여부(비전투). undefined = 이 장치와 상관없는 행
 function magicSupported(row) {
   const [, , target, op, value, dur] = row;
@@ -1450,6 +1462,7 @@ function magicSupported(row) {
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
+  if (op === 'set_stats' && target === 'all_allies' && GFILT.test(value)) { const g = value.match(GFILT); return parseStatValue(g[1]) && known(g[2], g[3]) ? (parseDuration(dur) ? true : 'duration') : 'value'; }   // 3-23: 생물연구소(값 끝의 "filter=아군 필드 X 종족 유닛")
   if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) return true;   // 3-23: 거스트윈드
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && value === HIDEV) return true;   // 3-23: 하이딩어택
   if (op === 'create_card' && target === 'ally_discard_pile' && BONES.test(value)) return cardArg('card=스켈톤', 'U') ? true : 'value';   // 3-23: 고대유골발견
@@ -1478,6 +1491,8 @@ const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
 const HIDEV = 'damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP', BONES = /^card=스켈톤;count=아군 소각장 지형 수\+2;to=아군 소각장 맨 위$/;
 const GUST = 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로';
+const GFILT = /^(.+?);filter=아군 필드 (\S+) (종족|소속) 유닛$/;
+const H0 = (c, u) => c.H.stat(u, 'hp');
 const HANDEQ = /^card=아군 핸드 아이템 1;from=ally_hand$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
@@ -1580,6 +1595,11 @@ function magicRun(S, H, owner, row, c, ctx) {
     const T = c.step.top ? fieldU(foe).filter(u => u !== c.step.top).slice(0, n) : []; let killed = 0;
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${red};type=physical`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
     return { ok: true, n: T.length, killed };
+  }
+  if (op === 'set_stats' && target === 'all_allies' && GFILT.test(value)) {   // 3-23 생물연구소(Claude 판단): 아군 필드 유닛 중 그 종족·소속인 유닛마다 값으로 바꿈(그 턴만)
+    const g = value.match(GFILT), L = fieldU(me).filter(u => inGroup(cdOf(c, u), g[2], g[3]));
+    for (const u of L) apply(S, H, u, 'set_stats', g[1], row[5], { ...ctx, eid0: row[6] });
+    return { ok: true, n: L.length, killed: 0 };
   }
   if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) {   // 3-23 거스트윈드(사용자 확정 12-17: 합계 12를 1번부터 넣고 남으면 다음 유닛으로. 한 유닛이 받는 양 = 깎일 수 있는 AP+DP+HP, 파괴되면 남은 양은 다음 유닛으로. ★·▲ HP 유닛은 전부 받음)
     let rem = 12, n = 0, killed = 0;
@@ -1685,6 +1705,12 @@ COND_RULES.unshift(
   [/^(피해량=아군핸드유닛레벨합|대상수최대2)$/, () => N],   // 3-23: 하이딩어택(magicRun이 앞 2장을 고름)
   [/^피해량=현재턴의십의자리수\+일의자리수$/, () => N],   // 3-23: 시간의칼날
   [/^아군(장비|마법|야수)능력유닛1$/, m => F((c, u) => (cdOf(c, u).eq || []).includes(m[1]))],   // 3-23: 트리언트변신(조건에 맞는 첫 유닛이 대상)
+  [/^각적군유닛의AP와HP중낮은값$/, () => N],   // 3-23: 슬림밸런스
+  [/^장비능력보유적군유닛$/, () => F((c, u) => (cdOf(c, u).eq || []).includes('장비'))],   // 3-23: 어검술
+  [/^적유닛레벨>현재턴수$/, () => F((c, u) => u.lv > c.S.turn)],   // 3-23: 타임익스펠
+  [/^현재턴수mod적군유닛HP=0$/, () => F((c, u) => H0(c, u) > 0 && c.S.turn % H0(c, u) === 0)],   // 3-23: 데스티네이션(현재 HP로 나눈 나머지)
+  [/^아이템레벨\+유닛레벨(≥|>=)(\d+)$/, m => F((c, u) => !!u.item && (c.S.cards[u.item.id].lv || 0) + u.lv >= +m[2])],   // 3-23: 장비먹는나무
+  [/^적군유닛이름글자수≤적마법1이름글자수$/, () => F((c, u) => { const m = c.foe.field.find(x => x && x.kind === 'M'); return !!m && cdOf(c, u).n.replace(/\s+/g, '').length <= c.S.cards[m.card.id].n.replace(/\s+/g, '').length; })],   // 3-23: 스펠리액션
   [/^소수점이하반올림$/, () => N],   // 3-23: 집중공격(값이 이미 반올림)
   [/^적군유닛레벨=아군핸드카드수$/, () => F((c, u) => u.lv === handCount(c.me))],   // 3-23: 공성전의함성(쓴 마법은 이미 필드에서 빠져 핸드 수에 안 들어감)
   [/^아군·적군필드유닛수합(≤|<=)(\d+)$/, m => Ck(c => fieldU(c.me).length + fieldU(c.foe).length <= +m[2])],   // 3-23: 거래성립

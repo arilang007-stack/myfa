@@ -1267,6 +1267,41 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('거스트윈드: 첫 유닛(AP1+HP9=10)이 파괴되면 남은 2가 다음 유닛으로(AP 1 → HP 1)', run('GW', ['P1'], ['E2', 'E3'])?.foe, [null, ['E3', 0, 0, 8], null]);
     eq('묶음 3 지원', ['WT', 'NB', 'TB', 'TR', 'GW'].map(k => supported(FX[k][0], 'M')), [true, true, true, true, true]); }
 
+  { // 3-23: 묶음 4 = 어딜리시·슬림밸런스·지옥의경계·좀비의습격·어검술·배수의진·괴수퇴치·페어리소환·타임익스펠·데스티네이션·장비먹는나무·스펠리액션·생물연구소
+    const mk = (n, lv, ap, dp, hp, extra) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 }, ...(extra || {}) });
+    const names = { DL: '어딜리시', SL: '슬림밸런스', HB: '지옥의경계', ZS: '좀비의습격', EG: '어검술', BS: '배수의진', GS: '괴수퇴치', FS: '페어리소환', TE: '타임익스펠', DS: '데스티네이션', JM: '장비먹는나무', SR: '스펠리액션', SY: '생물연구소' };
+    const B4 = { ...T, EM: { n: '마법세글자', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, IT: { n: '아이템', t: 'I', lv: 4, cost: { a: {}, t: 1 } }, IL: { n: '아이템작', t: 'I', lv: 3, cost: { a: {}, t: 1 } },
+      A4: mk('내4', 1, 4, 0, 9), P1: mk('평범', 1, 2, 0, 9), BE: mk('비스트', 1, 1, 0, 9, { race: '비스트' }), FA: mk('페어리', 1, 1, 0, 9, { race: '페어리' }), CR: mk('크리처', 1, 1, 0, 9, { race: '크리처' }),
+      E1: mk('적1', 3, 2, 3, 9), E2: mk('적2', 2, 1, 0, 9), E3: mk('길고긴이름의유닛', 2, 5, 0, 3), W1: mk('적무기', 2, 4, 0, 9, { eq: ['장비'] }) };
+    Object.keys(names).forEach(k => { B4[k] = { n: names[k], t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }; });
+    const R = (cond, tg, op, v, d, id) => ['activated', cond, tg, op, v, d || 'n_turns:1', id];
+    const FX = { DL: [R('', 'all_enemies', 'swap_stats', 'ap<->dp', 0, 'DL')], SL: [R('각 적군 유닛의 AP와 HP 중 낮은 값', 'all_enemies', 'set_stats', 'ap=MIN(현재 AP,현재 HP);hp=MIN(현재 AP,현재 HP)', 0, 'SL')],
+      HB: [R('', 'all_enemies', 'set_stats', 'hp=적군 핸드 카드 수;ap=아군 핸드 카드 수', 0, 'HB')], ZS: [R('', 'enemy_field_unit_1', 'deal_damage', 'physical_damage=아군 유닛 1 AP', 'instant', 'ZS')],
+      EG: [R('장비 능력 보유 적군 유닛', 'all_enemies', 'modify_stats', 'hp=-(각 대상 자신의 AP)', 0, 'EG')], BS: [R('', 'all_allies', 'modify_coin', 'coin_rate=+(아군 유닛 수×10%)', 0, 'BS')],
+      GS: [R('아군 필드 비스트 종족 유닛', 'all_allies', 'modify_stats', '비스트 종족 AP/HP 증가량=적 필드 유닛 수+1', 0, 'GS')], FS: [R('아군 필드 페어리 종족 유닛', 'all_allies', 'modify_stats', 'ap=+아군 남은 숲소울 수;hp=+아군 남은 숲소울 수', 0, 'FS')],
+      TE: [R('적 유닛 레벨 > 현재 턴 수', 'all_enemies', 'destroy', '', 'instant', 'TE')], DS: [R('현재 턴 수 mod 적군 유닛 HP=0', 'all_enemies', 'destroy', 'selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체', 'instant', 'DS')],
+      JM: [R('아이템 레벨+유닛 레벨 ≥ 6', 'all_enemies', 'destroy', 'targets=조건을 만족하는 아이템 장착 적군 유닛', 'instant', 'JM')], SR: [R('적군 유닛 이름 글자 수 ≤ 적 마법 1 이름 글자 수', 'all_enemies', 'apply_status', 'status=행동불능', 0, 'SR')],
+      SY: [R('', 'all_allies', 'set_stats', 'ap=7;hp=7;filter=아군 필드 크리처 종족 유닛', 0, 'SY')] };
+    const one = u => u && u.kind === 'U' ? [u.card.id, stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp'), (u.st || []).map(x => x.name).join()] : null;
+    const run = (mag, mine, foe, o = {}) => { const S = setup(); S.cards = B4; S.effects = FX; initCards(B4, FX); S.players.forEach(P => { P.soul = { a: { 불: 20 }, t: 60 }; });
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i));
+      if (o.turn) S.turn = o.turn; if (o.soul) S.players[0].soul = o.soul; if (o.mutate) o.mutate(S);
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = { my: S.players[0].field.slice(1, 4).map(one), foe: S.players[1].field.slice(0, 3).map(one) }; return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('어딜리시: 적 AP 2·DP 3이 서로 바뀜', run('DL', ['P1'], ['E1'])?.foe[0].slice(0, 4), ['E1', 3, 2, 9]);
+    eq('슬림밸런스: AP·HP 중 낮은 값으로 둘 다(2/3/9 → 2/3/2, 5/0/3 → 3/0/3)', run('SL', ['P1'], ['E1', 'E3'])?.foe.slice(0, 2).map(u => u.slice(0, 4)), [['E1', 2, 3, 2], ['E3', 3, 0, 3]]);
+    eq('지옥의경계: 적 HP=적 핸드 수 3, AP=내 핸드 수 2', run('HB', ['P1'], ['E1'], { mutate: S => { S.players[0].hand = [card('P1'), card('P1')].concat(Array(4).fill(null)); S.players[1].hand = [card('P1'), card('P1'), card('P1')].concat(Array(3).fill(null)); } })?.foe[0].slice(0, 4), ['E1', 2, 3, 3]);
+    eq('좀비의습격: 아군 첫 유닛 AP 4 → 적 DP 3이 막고 HP 9→8', run('ZS', ['A4'], ['E1'])?.foe[0].slice(0, 4), ['E1', 2, 3, 8]);
+    eq('어검술: 장비능력 적만 자기 AP만큼 HP 감소(4 → 5), 아닌 적은 그대로', run('EG', ['P1'], ['W1', 'E2'])?.foe.slice(0, 2).map(u => u.slice(0, 4)), [['W1', 4, 0, 5], ['E2', 1, 0, 9]]);
+    eq('괴수퇴치: 비스트 유닛만 AP·HP +(적 유닛 수 2 + 1)', run('GS', ['BE', 'P1'], ['E1', 'E2'])?.my.slice(0, 2).map(u => u.slice(0, 4)), [['BE', 4, 0, 12], ['P1', 2, 0, 9]]);
+    eq('페어리소환: 페어리 유닛만 AP·HP +(남은 숲소울 3)', run('FS', ['FA', 'P1'], ['E1'], { soul: { a: { 숲: 3 }, t: 9 } })?.my.slice(0, 2).map(u => u.slice(0, 4)), [['FA', 4, 0, 12], ['P1', 2, 0, 9]]);
+    eq('타임익스펠: 턴 2 → 레벨 3인 적만 파괴(레벨 2는 남음)', run('TE', ['P1'], ['E1', 'E2'], { turn: 2 })?.foe.map(u => u && u[0]), [null, 'E2', null]);
+    eq('데스티네이션: 턴 6 → HP가 6의 약수인 적(HP 3)만 파괴', run('DS', ['P1'], ['E1', 'E3'], { turn: 6 })?.foe.map(u => u && u[0]), ['E1', null, null]);
+    eq('장비먹는나무: 아이템 레벨+유닛 레벨 ≥ 6인 적만 파괴(4+3=7 파괴, 3+2=5 남음)', run('JM', ['P1'], ['E1', 'E2'], { mutate: S => { S.players[1].field[0].item = { id: 'IT', k: 91 }; S.players[1].field[1].item = { id: 'IL', k: 92 }; } })?.foe.map(u => u && u[0]), [null, 'E2', null]);
+    eq('스펠리액션: 적 마법 이름 5글자 이하 이름의 적만 행동불능', run('SR', ['P1'], ['E1', 'E3'], { mutate: S => { S.players[1].field[3] = { kind: 'M', card: { id: 'EM', k: 93 }, slot: 3, lv: 2, owner: 1, acted: false, placedTurn: 0 }; } })?.foe.slice(0, 2).map(u => u[4]), ['행동불능', '']);
+    eq('생물연구소: 아군 크리처 유닛만 AP 7·HP 7', run('SY', ['CR', 'P1'], ['E1'])?.my.slice(0, 2).map(u => u.slice(0, 4)), [['CR', 7, 0, 7], ['P1', 2, 0, 9]]);
+    eq('묶음 4 지원', Object.keys(FX).map(k => supported(FX[k][0], 'M')), Object.keys(FX).map(() => true)); }
+
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
     const NC = { ...T, NA: { n: '불가침조약', t: 'M', lv: 3, tm: '방어', cost: { a: {}, t: 1 } }, LM: { n: '쇠땅', t: 'L', lp: 1, prod: { a: { 금속: 1 }, t: 1 } }, S2: mk('기술2', 2, '시험공격'), S5: mk('기술5', 5, '시험공격'), S7: mk('기술7', 7, '시험공격'), N3: mk('평타3', 3) };
