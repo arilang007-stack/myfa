@@ -719,6 +719,12 @@ const COND_RULES = [
   [/^아군필드(.+?)(종족|소속)?(유닛)?(\d+)(개|장)?이상$/, m => known(m[1], m[2] || '') && Ck(c => fieldU(c.me).filter(u => inGroup(cdOf(c, u), m[1], m[2] || '')).length >= +m[4])],
   // ---- 소울·LP ----
   [/^아군남은무소울(≥|>=)(\d+)$/, m => Ck(c => c.me.soul.t >= +m[2])],
+  [/^만능제외아군핸드유닛1과능력이다른적군필드유닛$/, () => F((c, u) => {   // 3-22(사용자 확정 12-19 A): 능력 = 장착계열(장비·마법·야수). 핸드 첫 비(非)만능 유닛과 겹치는 계열이 없는 적 유닛. 적이 만능이면 계열이 겹치지 않으므로 대상(Claude 판단)
+    const h = handCards(c.me).map(x => c.S.cards[x.id]).find(d => d.t === 'U' && (d.eq || []).some(f => f !== '만능'));
+    if (!h) return false;
+    const mine = h.eq.filter(f => f !== '만능'), ue = cdOf(c, u).eq || [];
+    return !mine.some(f => ue.includes(f));
+  })],
   [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],

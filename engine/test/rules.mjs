@@ -1049,5 +1049,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     };
     const a = run(5, 1), b = run(1, 5);
     eq('플레어윈드: 소울 많으면 피해 한 칸 더(5 > 4)', a - b, 1); }
+
+  { // 3-22: 폴리모프 = 핸드 첫 비만능 유닛과 장착계열이 다른 적 유닛에게만 상태
+    const mk = (n, eq) => ({ n, t: 'U', lv: 1, st: '5 / 0 / 9', coin: '0 / 0 / 0', up: 0, eq, cost: { a: {}, t: 1 } });
+    const PC = { ...T, PM: { n: '폴리모프', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } }, QA: mk('장비유닛', ['장비']), QB: mk('마법유닛', ['마법']), QU: mk('만능유닛', ['만능']), QH: mk('핸드유닛', ['장비']) };
+    const FX = { PM: [['activated', '만능 제외 아군 핸드 유닛 1과 능력이 다른 적군 필드 유닛', 'all_enemies', 'apply_status', 'status=폴리모프', 'n_turns:2', 'PM1', '']] };
+    const S = setup(); S.cards = PC; S.effects = FX; initCards(PC, FX);
+    handAdd(S.players[0], card('QU')); handAdd(S.players[0], card('QH'));
+    put(S, 0, 'PM', 4); act(S, { t: 'ready' }); put(S, 1, 'QA', 0); put(S, 1, 'QB', 1);
+    let hp = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'PM1' && hp == null) hp = S.players[1].field.slice(0, 2).map(u => stat(u, 'hp')); return pu(...x); };
+    act(S, { t: 'ready' });
+    eq('폴리모프: 핸드 첫 비만능=장비 → 장비 유닛은 그대로(HP9), 마법 유닛은 HP2', hp, [9, 2]); }
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
