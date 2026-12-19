@@ -440,7 +440,7 @@ function fight(S, A, u, D, d, rate) {
 function strike(S, P, s, Q, t, kind) {
   const H = hooks(S);
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, through: false,
-               lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), foeSlot: t.slot };
+               lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   runSkills(S, H, s, t, AT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);

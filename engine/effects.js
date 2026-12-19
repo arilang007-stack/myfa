@@ -292,7 +292,7 @@ function condAtom(a) {
   if (/^상대에게데미지를(줌|준경우)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
   if (/^상대DP가0이상$/.test(a)) return { f: c => c.stat(c.foe, 'dp') >= 0 };
-  if (/^자신의DP가0이아님$/.test(a)) return { f: c => c.stat(c.me, 'dp') !== 0 };
+  if (/^자신의DP가0이아님$/.test(a)) return { f: c => (c.fx.dp0 && c.fx.dp0.has(c.me) ? c.fx.dp0.get(c.me) : c.stat(c.me, 'dp')) !== 0 };   // 3-23: 공격 시작 때의 DP로 판단(앞 행이 DP를 0으로 바꿔도 같은 기술의 뒷 행은 그대로 발동, 머슈르멘트)
   // 상대가 특수기술(일반공격이 아닌 기술)을 가졌는지 — 봉쇄된 유닛은 일반공격
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
     return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
@@ -356,10 +356,13 @@ function combatOp(trigger, target, op, value, dur, d0) {
     const v = parseStatValue(value);
     if (v) return { phase: 'pre', run: (c, u, H) => {
       if (v.hp && v.hp.op === '=' ) c.fx.lost.set(u, Math.max(0, H.stat(u, 'hp') - v.hp.v));   // 광분·조롱: 감소한 HP 기억
+      if (v.dp && v.dp.op === '=') { (c.fx.lostDp = c.fx.lostDp || new Map()).set(u, Math.max(0, H.stat(u, 'dp') - v.dp.v)); }   // 3-23: 머슈르멘트(바뀐 DP가 줄어든 만큼 기억)
       for (const k in v) mod(H, u, k, v[k].v, v[k].op === '=', dur);
     } };
     if (/^hp=\+\((상대에게 )?준 HP 데미지(의 50% 올림|×50%, 올림)\)$/.test(value))
       return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
+    if (op === 'set_stats' && value === 'hp=1;filter=감소한 HP만큼 추가 피해') return { phase: 'pre', run: (c, u, H) => {   // 3-23 블러드곡스(광분과 같음, 한 줄): HP를 1로 바꾸고 줄어든 만큼 추가 데미지
+      const lost = Math.max(0, H.stat(u, 'hp') - 1); c.fx.lost.set(u, lost); mod(H, u, 'hp', 1, true, dur); c.fx.bonus += lost; } };
     if (value === 'ap=+(감소한 HP)') {
       if (target === 'opponent') return { phase: 'post', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };  // 조롱
       if (striker) return { phase: 'pre', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };              // 광분
@@ -368,7 +371,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (value === 'ap=+(자신 DP)') return { phase: 'pre', run: (c, u, H) => { c.fx.bonus += Math.max(0, H.stat(c.me, 'dp')); } };   // 돌진: 추가데미지
     if (value === 'hp=기존 AP') return { phase: 'pre', run: (c, u, H) => mod(null, u, 'hp', H.stat(u, 'ap'), true, dur) };
     if (value === 'AP-1 후 AP×2로 공격') return { phase: 'pre', run: (c, u, H) => { c.fx.power = (H.stat(c.me, 'ap') - 1) * 2; } };
-    if (value === 'hp=+(상대에게 준 HP 데미지의 50%, 올림)') return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
+    if (value === 'hp=+(상대에게 준 HP 데미지의 50%, 올림)' || value === 'hp=+ceil(상대에게 준 HP 데미지×50%)' || value === 'hp=+(준 HP 데미지의 50%(올림))') return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
     if (value === 'hp=+자신의 코인 뜬 수') return { phase: 'pre', run: (c, u) => mod(null, u, 'hp', coinsUp(c.me), false, dur) };
     const sf = statFormula(value);                                        // 3-9: 수식 값("ap=-(자신 유지비)" 등)
     if (sf) return { phase: sf.post ? 'post' : 'pre', run: (c, u, H) => {
@@ -379,7 +382,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     let f, bf;
     if ((m = value.match(/^damage=\+(\d+)(;|$)/))) { const n = +m[1]; f = () => n; }
     else if ((m = value.match(/^damage=\+\(추가 데미지 \+(\d+)\)/))) { const n = +m[1]; f = () => n; }
-    else if (/^damage=(\+\(감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
+    else if (/^damage=(\+\(감소한 HP|\+\(자신의 감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)) f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
@@ -1258,7 +1261,9 @@ const QTY = [
   [/^상대유닛무소울수$/, c => soulsOf(c, c.foe).w], [/^자신(의)?유소울수$/, c => soulsOf(c, c.me).a],
   [/^아군핸드카드수$/, c => handN(c, c.S.players[c.me.owner])], [/^적군?핸드카드수$/, c => handN(c, c.S.players[1 - c.me.owner])],
   [/^아군\+적군핸드카드수합$/, c => handN(c, c.S.players[0]) + handN(c, c.S.players[1])],
-  [/^감소한HP$/, c => c.fx.lost.get(c.me) || 0], [/^감소한적AP수치$/, c => c.fx.apCut || 0],
+  [/^(감소한HP|(자신(의)?)?HP감소량)$/, c => c.fx.lost.get(c.me) || 0], [/^감소한DP$/, c => (c.fx.lostDp && c.fx.lostDp.get(c.me)) || 0],   // 3-23: 광신도·머슈르멘트
+  [/^현재Turn의1의자리수$/, c => c.S.turn % 10],   // 3-23: 설원경비대장
+  [/^감소한적AP수치$/, c => c.fx.apCut || 0],
   [/^(상대에게)?준(HP)?(데미지|피해)$/, c => c.fx.hpDmg || 0], [/^(파괴한적유닛의HP|상대유닛HP흡수)$/, (c, H) => Math.max(0, H.stat(c.foe, 'hp') + c.foe.dmg)],
   [/^상대소각장마법수$/, c => c.S.players[c.foe.owner].grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'M').length],
   [/^(같은|동일)종족아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'race')], [/^(같은|동일)소속아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'aff')],

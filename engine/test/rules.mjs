@@ -210,6 +210,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('모르는 수식은 안 함', supported(row('on_attack', 'AP ≥ 1', 'self', 'modify_stats', 'ap=+(AP·HP 증가 수치)', 'this_attack'), 'U'), 'value');
   eq('대상 고르기 조건은 전체 대상일 때만', supported(row('on_attack', '자신과 같은 소속', 'self', 'modify_stats', 'ap=+1', 'n_turns:1'), 'U'), 'condition');
 
+  // 3-23: 묶음 5 = 플레임뱀프·카운트(준 HP 데미지 절반 올림만큼 HP 회복)·광분의열매·광신도·블러드곡스(광분류)·설원경비대장(턴 1의 자리)·머슈르멘트(줄어든 DP+1만큼 HP)
+  { const heal = v => duel({ st: '3 / 0 / 3', fx: [row('on_attack', 'AP ≥ 1', 'self', 'modify_stats', v, 'this_attack')] }, { st: '4 / 0 / 20' });
+    eq('플레임뱀프: 3 피해 → HP +2 → HP 5로 반격 4를 버팀', heal('hp=+ceil(상대에게 준 HP 데미지×50%)').alive[0], true);
+    eq('카운트: 같은 효과(준 HP 데미지의 50% 올림)', heal('hp=+(준 HP 데미지의 50%(올림))').alive[0], true);
+    eq('회복 없으면 반격 4에 HP 3이 죽음(대조)', duel({ st: '3 / 0 / 3' }, { st: '4 / 0 / 20' }).alive[0], false); }
+  { const fr = [row('on_attack', '', 'self', 'set_stats', 'hp=1', 'this_attack')];
+    eq('광분의열매: HP 4→1(3 감소) → 추가 데미지 3 → 2+3=5', duel({ st: '2 / 0 / 4', fx: [...fr, row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+(자신의 감소한 HP)', 'this_attack')] }, { st: '0 / 0 / 20' }).hits[0][1], 5);
+    eq('광신도: 줄어든 HP 3만큼 AP 증가 → 5', duel({ st: '2 / 0 / 4', fx: [...fr, row('on_attack', '', 'self', 'modify_stats', 'ap=+(HP 감소량)', 'this_attack')] }, { st: '0 / 0 / 20' }).hits[0][1], 5);
+    eq('블러드곡스: 한 줄로 HP=1 + 줄어든 3만큼 추가 데미지 → 5', duel({ st: '2 / 0 / 4', fx: [row('on_attack', '', 'self', 'set_stats', 'hp=1;filter=감소한 HP만큼 추가 피해', 'this_attack')] }, { st: '0 / 0 / 20' }).hits[0][1], 5); }
+  eq('설원경비대장: 턴 13 → 1의 자리 3만큼 추가 데미지 → 2+3=5', duel({ st: '2 / 0 / 9', fx: [row('on_attack', 'AP ≥ 1', 'self', 'add_bonus_damage', 'damage=+(현재 Turn의 1의 자리 수);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 20' }, { turn: 13 }).hits[0][1], 5);
+  { const mush = st => duel({ st, fx: [row('on_attack', 'AP 1 이상 공격, 자신의 DP가 0이 아님', 'self', 'set_stats', 'dp=0', 'this_attack'), row('on_attack', 'AP 1 이상 공격, 자신의 DP가 0이 아님', 'self', 'modify_stats', 'hp=+(감소한 DP+1)', 'this_attack')] }, { st: '4 / 0 / 20' });
+    eq('머슈르멘트: DP 3→0(3 감소) → HP +4 → 반격 4를 버팀', mush('2 / 3 / 3').alive[0], true);
+    eq('머슈르멘트: 원래 DP가 0이면 발동 안 함 → 반격 4에 죽음', mush('2 / 0 / 3').alive[0], false); }
   // 광분: HP=1, 감소한 HP만큼 추가데미지
   { const r = duel({ st: '2 / 0 / 4', fx: [row('on_attack', '', 'self', 'set_stats', 'hp=1', 'this_attack'), row('on_attack', '', 'self', 'add_bonus_damage', 'damage=+(감소한 HP만큼 추가 데미지);filter=피해량 가산', 'this_attack')] }, { st: '0 / 0 / 9' });
     eq('광분 2(+3)', r.hits[0][1], 5); }
