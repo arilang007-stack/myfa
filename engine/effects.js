@@ -465,7 +465,7 @@ function condAtom(a) {
   if ((m = a.match(/^(공격당한유닛이|상대유닛이)(야수|마법|장비)(또는(야수|마법|장비))?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).some(e => e === m[2] || e === m[4]), foe: true };
   if (/^자신의코인(이)?전부앞면$/.test(a)) return { f: c => (c.me.flips || []).length > 0 && c.me.flips.every(x => x) };
   if (/^(공격이)?DP에막히지않음$/.test(a)) return { f: c => c.fx.through, post: true };
-  if (/^DP에막힘$/.test(a)) return { f: c => !c.fx.through, post: true };
+  if (/^(?:공격이)?DP에막힘$/.test(a)) return { f: c => !c.fx.through, post: true };
   if (/^자신의AP와적AP홀짝동일$/.test(a)) return { f: c => (((c.stat(c.me, 'ap') % 2) + 2) % 2) === (((c.stat(c.foe, 'ap') % 2) + 2) % 2), foe: true };
   if (/^적유닛HP>자신AP$/.test(a)) return { f: c => c.stat(c.foe, 'hp') > c.stat(c.me, 'ap'), foe: true };
   if (/^자신(의)?AP가상대AP보다낮음$/.test(a)) return { f: c => c.stat(c.me, 'ap') < c.stat(c.foe, 'ap'), foe: true };

@@ -2739,4 +2739,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('51 총 소울 및 이번 턴 자원 불변',[P.nextSoul.t,P.soul],[t,before]);
   eq('51 지원 판정',supported(r,'I'),true);
 }
+// 묶음 52: 방어력에 막힌 공격의 결과 조건
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1; 공격이 DP에 막힘','opponent','modify_stats','ap=-1;dp=-1','n_turns:1','TEST52',''];
+  const S=setup();S.cards={...T,V:{...T.V,st:'2 / 2 / 9'}};S.effects={I:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map(),through:true,hpDmg:0};u.item=card('I');
+  runSkills(S,H,u,v,['on_attack'],'post',fx);eq('52 관통했으나 피해 감소된 경우 미발동',stat(v,'dp'),2);
+  fx.through=false;runSkills(S,H,u,v,['on_attack'],'pre',fx);eq('52 결과 판정 전 미발동',stat(v,'dp'),2);
+  runSkills(S,H,u,v,['on_attack'],'post',fx);eq('52 방어에 막힌 뒤에만 발동',[stat(v,'ap'),stat(v,'dp')],[1,1]);
+  eq('52 지원 판정',supported(r,'I'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
