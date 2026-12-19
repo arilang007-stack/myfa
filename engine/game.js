@@ -159,6 +159,7 @@ export function stat(u, k, flips = u.flips) {
   if (flips) v = applySym(bs, v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
   for (const m of u.mods) if (m.post) step(m);
   if (k === 'hp') v -= u.dmg;
+  if (k === 'ap' && u.apDmg) v -= u.apDmg;                    // 공방체 단계별 데미지로 깎인 AP(3-23)
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
   for (const m of u.mods) if (m.s === 'sym:' + k) v = m.sym === '★' ? m.v : m.sym === '▲' ? Math.max(v, m.v) : Math.min(v, m.v);   // 효과로 건 기호(3-11): 건 순간의 값 기준
   return v;
@@ -508,7 +509,7 @@ function soulCost(S) {
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
-      u.dmg = 0; u.dpDmg = 0;
+      u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;

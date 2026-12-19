@@ -28,7 +28,7 @@ export function parseDamage(value) {
   else if ('physical_damage' in kv && keys.length === 1) { n = kv.physical_damage; kind = 'physical'; }
   else if ('damage' in kv && keys.every(k => ['damage', 'order', 'type'].includes(k))) {
     n = kv.damage; const o = kv.order || kv.type || 'HP';
-    kind = o === 'HP' ? 'hp' : /DP→HP|단계별/.test(o) ? 'staged' : o === 'physical' ? 'physical' : null;
+    kind = o === 'HP' ? 'hp' : /AP→DP→HP|^공방체/.test(o) ? 'staged3' : /DP→HP|단계별/.test(o) ? 'staged' : o === 'physical' ? 'physical' : null;
   }
   if (!kind || !/^\d+$/.test(n || '')) return null;
   return { n: +n, kind };
@@ -226,7 +226,12 @@ function apply(S, H, u, op, value, dur, ctx) {
   }
   if (op === 'deal_damage') {
     const { n, kind } = parseDamage(value);
-    if (kind === 'staged') {                                // DP부터 깎고 남은 만큼 HP
+    if (kind === 'staged3') {                               // 3-23(사용자 확정 12-12 "공방체 단계별 = AP→DP→HP"): AP부터 깎고 남은 만큼 DP, 그다음 HP. ★·▲ 능력치는 안 깎임. 깎인 AP·DP는 그 턴이 끝나면 원래대로
+      const ap = Math.max(0, H.stat(u, 'ap')), toAp = Math.min(ap, n), dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n - toAp);
+      if (toAp && symOf(u, 'ap') !== '★' && symOf(u, 'ap') !== '▲') u.apDmg = (u.apDmg || 0) + toAp;
+      if (toDp && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
+      damageHp(u, n - toAp - toDp);
+    } else if (kind === 'staged') {                                // DP부터 깎고 남은 만큼 HP
       const dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n);
       if (toDp && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
       damageHp(u, n - toDp);
@@ -1376,6 +1381,10 @@ const MQ = [
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
   [/^감소된AP$/, (c, u) => (u && u.lastCut) || 0],   // 3-23: 희생방어(앞 단계가 줄인 AP, 같은 유닛)
   [/^아군핸드유닛레벨합$/, c => handCd(c, c.me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0)],   // 3-23: 하이딩어택
+  [/^아군장비유닛1의AP$/, (c, u) => { const a = fieldU(c.me).find(x => (cdOf(c, x).eq || []).includes('장비')); return a ? Math.max(0, c.H.stat(a, 'ap')) : 0; }],   // 3-23: 무기투척(양손무기투척과 같은 "첫 장비능력 유닛")
+  [/^적(군)?필드유닛1(의)?(Lv|레벨)$/, c => (fieldU(c.foe)[0] || {}).lv || 0],   // 3-23: 신병교육
+  [/^각아군유닛의유소울수$/, (c, u) => (u ? Object.values((cdOf(c, u).cost || {}).a || {}).reduce((t, n) => t + n, 0) : 0)],   // 3-23: 신병교육(소환 소울 구성의 속성 소울 수)
+  [/^턴십의자리수$/, c => Math.floor((c.S.turn % 100) / 10)], [/^일의자리수$/, c => c.S.turn % 10],   // 3-23: 시간의칼날
   [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
@@ -1441,6 +1450,7 @@ function magicSupported(row) {
   if (op === 'deal_damage' && THROW_AP.test(value)) return true;   // 3-20: 양손무기투척
   if (op === 'create_card' && target === 'ally_empty_slot' && COPY_MAGIC.test(value)) return true;   // 3-20: 마법복제
   if (op === 'create_card' && target === 'ally_empty_slot' && COPYKILL.test(value)) return true;   // 3-23: 분신술
+  if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) return true;   // 3-23: 거스트윈드
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && value === HIDEV) return true;   // 3-23: 하이딩어택
   if (op === 'create_card' && target === 'ally_discard_pile' && BONES.test(value)) return cardArg('card=스켈톤', 'U') ? true : 'value';   // 3-23: 고대유골발견
   if (op === 'equip_card' && target === 'ally_field_unit_1' && HANDEQ.test(value)) return true;   // 3-23: 군수물자보급
@@ -1467,6 +1477,7 @@ const nextMagic = c => { const x = c.mslot == null ? null : c.me.field[c.mslot +
 const FIREDUST = 'hp=각 대상 유닛의 DP;filter=AP<자신의 레벨';   // 3-23 불의가루
 const TOPHP = '적 필드 최고 HP 유닛 1', TOPHP_DMG = /^damage=최고 HP 유닛 HP 감소량; 대상 수=아군 필드 빈공간 수-1; 최고 HP 대상 제외;type=physical$/;
 const HIDEV = 'damage=아군 핸드 유닛 레벨 합;order=AP→DP→HP', BONES = /^card=스켈톤;count=아군 소각장 지형 수\+2;to=아군 소각장 맨 위$/;
+const GUST = 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로';
 const HANDEQ = /^card=아군 핸드 아이템 1;from=ally_hand$/;
 const COPYITEM = /^card=아군 유닛 1의 장착 아이템 복사본$/;
 const COPYKILL = /^card=파괴된 아군 유닛 복사본;count=(\d+)$/;
@@ -1570,6 +1581,16 @@ function magicRun(S, H, owner, row, c, ctx) {
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${red};type=physical`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
     return { ok: true, n: T.length, killed };
   }
+  if (op === 'deal_damage' && target === 'all_enemies' && value === GUST) {   // 3-23 거스트윈드(사용자 확정 12-17: 합계 12를 1번부터 넣고 남으면 다음 유닛으로. 한 유닛이 받는 양 = 깎일 수 있는 AP+DP+HP, 파괴되면 남은 양은 다음 유닛으로. ★·▲ HP 유닛은 전부 받음)
+    let rem = 12, n = 0, killed = 0;
+    for (const u of fieldU(foe)) {
+      if (rem <= 0) break;
+      const cap = (symOf(u, 'ap') === '★' || symOf(u, 'ap') === '▲' ? 0 : Math.max(0, H.stat(u, 'ap'))) + (symOf(u, 'dp') === '★' || symOf(u, 'dp') === '▲' ? 0 : Math.max(0, H.stat(u, 'dp'))) + (hpProtected(u) ? Infinity : Math.max(0, H.stat(u, 'hp')));
+      const take = Math.min(rem, cap); rem -= take; n++;
+      apply(S, H, u, 'deal_damage', `damage=${take};order=AP→DP→HP`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++;
+    }
+    return { ok: true, n, killed };
+  }
   if (op === 'deal_damage' && target === 'enemy_field_unit_1' && value === HIDEV) {   // 3-23 하이딩어택(Claude 판단): 아군 핸드 유닛 레벨 합만큼, 적 필드 앞 2장에게 각각 방체 단계별 피해
     const n = handCd(c, me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0), T = fieldU(foe).slice(0, 2); let killed = 0;
     for (const u of T) { apply(S, H, u, 'deal_damage', `damage=${n};order=AP→DP→HP`, 'instant', { ...ctx, eid0: row[6] }); if (foe.field[u.slot] !== u) killed++; }
@@ -1662,6 +1683,8 @@ COND_RULES.unshift(
   [/^아군유닛2아이템미장착$/, () => Ck(c => { const b = fieldU(c.me)[1]; return !!b && !b.item; })],
   [/^증가량=앞단계에서감소한AP$/, () => N],   // 3-23: 희생방어(값이 앞 단계 AP 감소량을 읽음)
   [/^(피해량=아군핸드유닛레벨합|대상수최대2)$/, () => N],   // 3-23: 하이딩어택(magicRun이 앞 2장을 고름)
+  [/^피해량=현재턴의십의자리수\+일의자리수$/, () => N],   // 3-23: 시간의칼날
+  [/^아군(장비|마법|야수)능력유닛1$/, m => F((c, u) => (cdOf(c, u).eq || []).includes(m[1]))],   // 3-23: 트리언트변신(조건에 맞는 첫 유닛이 대상)
   [/^소수점이하반올림$/, () => N],   // 3-23: 집중공격(값이 이미 반올림)
   [/^적군유닛레벨=아군핸드카드수$/, () => F((c, u) => u.lv === handCount(c.me))],   // 3-23: 공성전의함성(쓴 마법은 이미 필드에서 빠져 핸드 수에 안 들어감)
   [/^아군·적군필드유닛수합(≤|<=)(\d+)$/, m => Ck(c => fieldU(c.me).length + fieldU(c.foe).length <= +m[2])],   // 3-23: 거래성립

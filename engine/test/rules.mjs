@@ -1231,8 +1231,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && e.op === lastOp && r == null) { const u1 = S.players[0].field[1]; r = { my: u1 && u1.kind === 'U' ? [stat(u1, 'ap'), stat(u1, 'hp')] : null, foe: S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null), sk: S.players[0].grave.filter(x => x.id === 'SK').length }; } return pu(...x); };
       act(S, { t: 'ready' }); return r; };
     eq('희생방어: 첫 유닛 AP 3→0, 줄어든 3만큼 HP 9→12', run('SB', ['A3'], ['E1'], [], null, 'modify_stats')?.my, [0, 12]);
-    eq('하이딩어택: 핸드 유닛 레벨 3+2=5 → 적 앞 2장 각각 5 피해(9→4), 셋째는 그대로', run('HA', ['A3'], ['E1', 'E2', 'E3'], ['H3', 'H2'], null, 'deal_damage')?.foe, [4, 4, 9]);
-    eq('하이딩어택: 적이 1장뿐이면 1장만', run('HA', ['A3'], ['E1'], ['H3'], null, 'deal_damage')?.foe, [6, null, null]);
+    eq('하이딩어택: 핸드 유닛 레벨 3+2=5 → 적 앞 2장 각각 5 피해(AP 1 먼저 깎고 HP 9→5), 셋째는 그대로', run('HA', ['A3'], ['E1', 'E2', 'E3'], ['H3', 'H2'], null, 'deal_damage')?.foe, [5, 5, 9]);
+    eq('하이딩어택: 적이 1장뿐이면 1장만(피해 3: AP 1 + HP 2)', run('HA', ['A3'], ['E1'], ['H3'], null, 'deal_damage')?.foe, [7, null, null]);
     eq('고대유골발견: 소각장 지형 1장 → 스켈톤 3장', run('AB', ['A3'], ['E1'], [], ['L', 'A3'], 'create_card')?.sk, 3);
     eq('고대유골발견: 소각장에 지형 없으면 스켈톤 2장', run('AB', ['A3'], ['E1'], [], ['A3'], 'create_card')?.sk, 2);
     { const S = setup(['OG']); S.cards = B2; S.effects = FX; initCards(B2, FX); put(S, 0, 'D5', 0); act(S, { t: 'item', h: 0, slot: 0 }); const u = S.players[0].field[0];
@@ -1240,6 +1240,32 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     { const FX2 = { OG: [['passive', '', 'equipped_unit', 'modify_stats', 'ap=+3;dp=0;hp=+1', 'while_equipped', 'OG', '']] }; const S = setup(['OG']); S.cards = B2; S.effects = FX2; initCards(B2, FX2); put(S, 0, 'D5', 0); act(S, { t: 'item', h: 0, slot: 0 }); const u = S.players[0].field[0];
       eq('아이템 "+3 / 0 / +1": DP 0은 변화 없음', ['ap', 'dp', 'hp'].map(k => stat(u, k)), [4, 5, 10]); }
     eq('묶음 2 지원', [['SB', 0], ['SB', 1], ['HA', 0], ['AB', 0]].map(([k, i]) => supported(FX[k][i], 'M')).concat(supported(FX.OG[0], 'I')), [true, true, true, true, true]); }
+
+  { // 3-23: 묶음 3 = 무기투척·신병교육·시간의칼날·트리언트변신·거스트윈드 (+ 공방체 단계별 AP→DP→HP)
+    const mk = (n, lv, ap, dp, hp, extra) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: { 불: 2 }, t: 3 }, ...(extra || {}) });
+    const B3 = { ...T, WT: { n: '무기투척', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, NB: { n: '신병교육', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, TB: { n: '시간의칼날', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, TR: { n: '트리언트변신', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, GW: { n: '거스트윈드', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
+      TT: mk('트리언트', 3, 2, 2, 7), W1: mk('무기꾼', 1, 4, 0, 9, { eq: ['장비'] }), M1: mk('마법꾼', 1, 1, 0, 9, { eq: ['마법'] }), P1: mk('평범', 1, 2, 0, 9), E1: mk('적1', 3, 2, 3, 9), E2: mk('적2', 2, 1, 0, 9), E3: mk('적3', 2, 1, 0, 9) };
+    const FX = {
+      WT: [['activated', '', 'enemy_field_unit_1', 'modify_stats', 'hp=-(아군 장비 유닛 1의 AP)', 'n_turns:1', 'WT', '']],
+      NB: [['activated', '', 'all_allies', 'modify_stats', 'ap=+적군 필드 유닛1 Lv;hp=+각 아군 유닛의 유소울 수', 'n_turns:1', 'NB', '']],
+      TB: [['activated', '피해량=현재 턴의 십의 자리수+일의 자리수', 'enemy_field_unit_1', 'deal_damage', 'damage=턴 십의 자리수+일의 자리수;order=DP→HP', 'instant', 'TB', '']],
+      TR: [['activated', '아군 마법능력 유닛 1', 'ally_field_unit_1', 'transform_card', 'card=트리언트', 'instant', 'TR', '']],
+      GW: [['activated', '', 'all_enemies', 'deal_damage', 'total=12;order=AP→DP→HP;from=적 필드 유닛 1부터, 남은 데미지는 다음 유닛으로', 'instant', 'GW', '']] };
+    const snap = S => { const f = P => P.field.slice(1, 4).map(u => u && u.kind === 'U' ? [u.card.id, stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')] : null); return { my: f(S.players[0]), foe: S.players[1].field.slice(0, 3).map(u => u && u.kind === 'U' ? [u.card.id, stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')] : null) }; };
+    const run = (mag, mine, foe, turn) => { const S = setup(); S.cards = B3; S.effects = FX; initCards(B3, FX); S.players.forEach(P => { P.soul = { a: { 불: 20 }, t: 60 }; });
+      put(S, 0, mag, 0); mine.forEach((id, i) => put(S, 0, id, i + 1)); act(S, { t: 'ready' }); foe.forEach((id, i) => put(S, 1, id, i)); if (turn) S.turn = turn;
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === mag && r == null) r = snap(S); return pu(...x); };
+      act(S, { t: 'ready' }); return r; };
+    eq('무기투척: 아군 장비능력 유닛 AP 4 → 적 첫 유닛 HP 9→5', run('WT', ['P1', 'W1'], ['E1'])?.foe[0], ['E1', 2, 3, 5]);
+    eq('무기투척: 장비능력 유닛이 없으면 0', run('WT', ['P1'], ['E1'])?.foe[0], ['E1', 2, 3, 9]);
+    eq('신병교육: 적 첫 유닛 레벨 3만큼 AP, 각자 유소울 2만큼 HP', run('NB', ['P1', 'W1'], ['E1'])?.my.slice(0, 2), [['P1', 5, 0, 11], ['W1', 7, 0, 11]]);
+    eq('시간의칼날: 턴 12 → 1+2=3 피해(DP 3 먼저 → HP 그대로)', (r => r?.foe[0])(run('TB', ['P1'], ['E1'], 12)), ['E1', 2, 0, 9]);
+    eq('시간의칼날: 턴 9 → 0+9=9 피해(DP 3, HP 6)', (r => r?.foe[0])(run('TB', ['P1'], ['E1'], 9)), ['E1', 2, 0, 3]);
+    eq('트리언트변신: 조건에 맞는 첫 유닛(마법꾼)만 변신', (r => r?.my.map(u => u && u[0]))(run('TR', ['P1', 'M1'], ['E1'])), ['P1', 'TT', null]);
+    eq('트리언트변신: 마법능력 유닛이 없으면 불발', (r => r?.my.map(u => u && u[0]))(run('TR', ['P1'], ['E1'])), ['P1', null, null]);
+    eq('거스트윈드: 합계 12를 앞에서부터(적1: AP2+DP3+HP9=14라 12 전부 받음 → AP0 DP0 HP2), 뒤는 그대로', run('GW', ['P1'], ['E1', 'E2'])?.foe, [['E1', 0, 0, 2], ['E2', 1, 0, 9], null]);
+    eq('거스트윈드: 첫 유닛(AP1+HP9=10)이 파괴되면 남은 2가 다음 유닛으로(AP 1 → HP 1)', run('GW', ['P1'], ['E2', 'E3'])?.foe, [null, ['E3', 0, 0, 8], null]);
+    eq('묶음 3 지원', ['WT', 'NB', 'TB', 'TR', 'GW'].map(k => supported(FX[k][0], 'M')), [true, true, true, true, true]); }
 
   { // 3-23: 불가침조약 = 아군 백필드 생성 유소울이 모두 금속이면 레벨 6 이하, 아니면 4 이하의 특수기술 보유 적 유닛이 행동불능(1턴)
     const mk = (n, lv, sk) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: sk || '일반공격', st: '0 / 0 / 9', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } });
