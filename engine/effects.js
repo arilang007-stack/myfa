@@ -445,7 +445,8 @@ function condAtom(a) {
   if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^상대에게데미지를(줌|준경우|주면)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
-  if (/^상대DP가0이상$/.test(a)) return { f: c => c.stat(c.foe, 'dp') >= 0 };
+  if((m=a.match(/^(?:상대|대상)DP(?:가)?(\d+)이상$/))||(m=a.match(/^(?:상대|대상)DP(?:>=|≥)(\d+)$/)))
+    return {foe:true,f:c=>c.stat(c.foe,'dp')>=+m[1]};
   if (/^자신의DP가0이아님$/.test(a)) return { f: c => (c.fx.dp0 && c.fx.dp0.has(c.me) ? c.fx.dp0.get(c.me) : c.stat(c.me, 'dp')) !== 0 };   // 3-23: 공격 시작 때의 DP로 판단(앞 행이 DP를 0으로 바꿔도 같은 기술의 뒷 행은 그대로 발동, 머슈르멘트)
   // 상대가 특수기술(일반공격이 아닌 기술)을 가졌는지 — 봉쇄된 유닛은 일반공격
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))

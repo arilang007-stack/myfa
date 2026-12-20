@@ -2929,4 +2929,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('66 교환만',run('AP↔DP'),[true,2,5,9]);
   eq('66 보호 수치 유지',run('AP와 DP 교환 후 AP=0','★5 / 2 / 9'),[true,5,5,9]);
 }
+// 묶음 67: 방어력 하한 조건의 일반 숫자 비교
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(cond,dp)=>{
+    const r=['on_attack','AP 1 이상; '+cond,'self','modify_stats','ap=+1;hp=+2','this_attack','TEST67',''];
+    const S=setup();S.cards={...T,V:{...T.V,st:`0 / ${dp??0} / 9`}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});if(dp!=null)put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});
+    return [supported(r,'U'),stat(u,'ap'),stat(u,'hp')];
+  };
+  for(const label of ['상대 DP1 이상','대상 DP가 1 이상','상대 DP>=1'])
+    eq('67 DP 하한 '+label,[0,1,3,null].map(dp=>run(label,dp)),[[true,1,9],[true,2,11],[true,2,11],[true,1,9]]);
+  eq('67 기존 0 하한 유지',run('상대 DP가0 이상',0),[true,2,11]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
