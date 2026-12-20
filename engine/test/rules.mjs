@@ -4672,4 +4672,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...T,U:{...T.U,at:'물'}};S.effects={I:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');P.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul);
  const fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('192 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);eq('192 다음턴 속성1 총1',[P.nextSoul,JSON.stringify(P.soul)],[{a:{물:1},t:1},now]);
 }
+// 묶음 193: 장비 또는 야수 중급중독
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I01024','U03723','U03906'];initCards(cards,real);eq('193 실제 3장',ids.map(id=>real[id].every(r=>supported(r,id[0])===true)),Array(3).fill(true));
+ const fire=(type,n)=>{const S=setup();S.cards={...T,V:{...T.V,eq:[type]}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,n]]),lost:new Map()});return [!!v.st?.some(x=>x.name==='중급중독'),stat(v,'hp')];};
+ eq('193 장비',fire('장비',1),[true,6]);eq('193 야수',fire('야수',1),[true,6]);eq('193 마법 제외',fire('마법',1),[false,9]);eq('193 AP0 제외',fire('장비',0),[false,9]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

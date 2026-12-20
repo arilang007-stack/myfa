@@ -651,7 +651,7 @@ function condAtom(a) {
   if ((m = a.match(/^상대의(AP|DP|HP)가(\d+)이상$/))) { const k = m[1].toLowerCase(); return { f: c => c.stat(c.foe, k) >= +m[2], foe: true }; }
   if ((m = a.match(/^(자신의)?(AP|DP|HP)(>|≥|>=|=)(\d+)$/))) { const k = m[2].toLowerCase(); return { f: c => cmp(c.stat(c.me, k), m[3], +m[4]) }; }
   if (/^상대(유닛의)?공방체합(이)?(>20|20초과)$/.test(a)) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > 20, foe: true };
-  if ((m = a.match(/^(공격당한유닛이|상대유닛이)(야수|마법|장비)(또는(야수|마법|장비))?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).some(e => e === m[2] || e === m[4]), foe: true };
+  if ((m = a.match(/^(공격당한유닛이|상대유닛이|상대가)(야수|마법|장비)(또는(야수|마법|장비))?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).some(e => e === m[2] || e === m[4]), foe: true };
   if((m=a.match(/^자신의코인(?:이)?(?:전부|모두)(앞면|뒷면)$/))){
     const front=m[1]==='앞면';
     return {f:c=>(c.me.flips||[]).length>0&&c.me.flips.every(x=>front?!!x:x===0||x===false)};
