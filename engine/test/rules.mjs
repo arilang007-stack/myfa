@@ -2889,4 +2889,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const n=S.log.length;fire(1);eq('63 상태 없는 대상 변화 없음',S.log.length,n);
   eq('63 지원 판정',supported(r,'U'),true);
 }
+// 묶음 64: 일반 방어 단계별 피해 연산의 표기 변형
+{
+  const {runSkills}=await import('../effects.js');
+  for(const text of ['DP에도 피해','상대 DP 감소','상대DP감소']){
+    const r=['on_attack','AP 1 이상','opponent','pierce_dp',text,'this_attack','TEST64',''];
+    const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    const fire=n=>{const fx={ap0:new Map([[u,n]]),lost:new Map(),staged:false,ignoreDp:false};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.staged,fx.ignoreDp];};
+    eq('64 AP 미달 미발동 '+text,fire(0),[false,false]);eq('64 DP 먼저 피해 '+text,fire(1),[true,false]);
+    eq('64 지원 판정 '+text,supported(r,'U'),true);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
