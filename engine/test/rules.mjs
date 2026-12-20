@@ -4285,4 +4285,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.item=null;eq('149 제거 후 방어 복구',skillRows(S,u,['on_destroy']).length,1);
  initCards(cards,real);eq('149 전체 12장 지원',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(12).fill(true));
 }
+
+// 묶음 150: 코인 상태 수치 설명행, 중복 부여 방지
+{
+ const {giveStatus,statusTick,runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U04755','U04757','U04767','U04768','U04769','U04770','U04820','U04821','U04822'];
+ const S=setup();S.cards={...T,U:{...T.U,coin:'+C1 / 0 / +C1'}};S.effects={U:ids.slice(0,3).map(id=>real[id].find(r=>r[0]==='passive'))};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+ giveStatus(S,H,u,'중급저주',1,null,null);runEffects(S,H,'U',0,['passive'],{self:u});
+ eq('150 중급저주 확률 한 번',[u.mods.filter(m=>m.s==='rate').length,u.mods.find(m=>m.s==='rate')?.d],[1,-0.3]);
+ u.mods=[];statusTick(S,H);eq('150 한 턴 코인확률 종료',u.st.length,0);
+ giveStatus(S,H,u,'하급행운',3,null,null);eq('150 하급행운 확률 +20%',u.mods.find(m=>m.s==='rate')?.d,0.2);
+ giveStatus(S,H,u,'코인증여',3,null,null);runEffects(S,H,'U',0,['passive'],{self:u});eq('150 코인증여 중복 없음',[u.stCoin.ap,u.stCoin.hp,u.coinEff.ap.n,u.coinEff.hp.n],[2,2,3,3]);
+ initCards(cards,real);eq('150 아홉 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(9).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

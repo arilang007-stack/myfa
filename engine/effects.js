@@ -180,7 +180,7 @@ export function supported(row, t = null) {
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
   if(soulStatusDescription(row)||discardSoulDescription(row,t))return true;
-  if(statusTable(row)||clanStatusPlan(row)||passiveStatusStats(row))return true;
+  if(statusTable(row)||clanStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -287,7 +287,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row))continue; // 상태 틱에서 전환
+    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -1752,6 +1752,14 @@ export function giveStatus(S, H, u, name, turns, src, eid) {
 }
 // Remaining-duration tables are defined by the effect data, never by card identity.
 // 상태의 수치 설명행(실제 적용은 상태 틱에서 한 번).
+function passiveStatusCoin(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='passive'||target!=='self'||op!=='modify_coin'||!/^n_turns:[1-9]\d*$/.test(dur)||row[8])return false;
+  const m=cond.match(/^status=([^;]+)$/),D=m&&STATUS[m[1]];
+  if(!D)return false;
+  const rate=value.match(/^coin_rate=([+-]\d+)%$/),count=value.match(/^coin=([+-]\d+)$/);
+  return !!(rate&&D.rate===+rate[1]/100||count&&D.coinN===+count[1]);
+}
 function passiveStatusStats(row){
   const [tr,cond,target,op,value,dur]=row;
   if(tr!=='passive'||target!=='self'||op!=='modify_stats'||!/^n_turns:[1-9]\d*$/.test(dur)||row[8])return false;
