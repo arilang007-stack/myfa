@@ -2824,4 +2824,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(1);eq('58 처음 유닛만 현재 소속 적용',[P.hand[2].affOv,P.hand[3].affOv,P.hand[1].affOv],['현재소속',undefined,undefined]);
   eq('58 지원 판정',supported(r,'U'),true);
 }
+// 묶음 59: 일반 대상 조건의 능력 보유 표기 공통 의미
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,mode)=>{
+    const r=['on_attack',label,'opponent','set_stats','ap=0;dp=0;hp=2','n_turns:1','TEST59',''];
+    const S=setup();S.cards={...T,V:{...T.V,st:'2 / 2 / 9'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    S.ab={V:{sh:mode==='none'?[]:[{c:{b:1,o:0}}]}};
+    if(mode==='removed')v.shGone=[0];if(mode==='sealed')v.noAbility=true;
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});
+    return [supported(r,'U'),stat(v,'hp')];
+  };
+  for(const label of ['상대 유닛이 섀도우 능력 보유','대상 유닛이 섀도우 능력 보유']){
+    eq('59 능력 조건 표기 및 활성 상태 '+label,['yes','none','removed','sealed'].map(mode=>run(label,mode)),[[true,2],[true,9],[true,9],[true,9]]);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

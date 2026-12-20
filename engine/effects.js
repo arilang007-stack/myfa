@@ -430,7 +430,7 @@ function condAtom(a) {
   if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0 };
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
-  if(a==='상대유닛이섀도우능력보유')return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
+  if(/^(?:상대|대상)유닛이섀도우능력보유$/.test(a))return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if ((m=a.match(/^상대유닛([NCBAS])랭크(이상|이하)$/))) {
     const order=['N','C','B','A','S'],min=order.indexOf(m[1]),ge=m[2]==='이상';
