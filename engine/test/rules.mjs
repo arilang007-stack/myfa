@@ -4753,4 +4753,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=id=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);const u=S.players[0].field[0],hp=stat(u,'hp');u.item=card('I');runEffects(S,{stat,ev:e=>S.log.push(e)},'I',0,['passive'],{unit:u,src:'I'});return [stat(u,'ap'),stat(u,'dp'),symOf(u,'ap'),symOf(u,'dp'),stat(u,'hp')===hp];};
  eq('203 공방 고정 HP 유지',ids.map(fire),[[9,0,'★','★',true],[8,0,'★','★',true]]);
 }
+// 묶음 204: 행동가능 첫 아군 공격력 증가
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['M00273','M00282'];initCards(cards,real);eq('204 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),[true,true]);
+ const fire=(id,acted,enemy=true)=>{const S=setup();S.effects={A2:real[id]};put(S,0,'U',0);put(S,0,'U',1);act(S,{t:'ready'});if(enemy)put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=P.field[1],w=S.players[1].field[0];P.hand=[card('L'),null,card('L'),null,card('L'),null];u.acted=acted;v.acted=false;const before=[stat(u,'ap'),stat(v,'ap')],expected=id===ids[0]?3:w?Math.max(0,stat(w,'ap')):0;runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated']);return [[stat(u,'ap')-before[0],stat(v,'ap')-before[1]],expected];};
+ for(const id of ids){const a=fire(id,false);eq('204 첫 유닛만 '+id,a[0],[a[1],0]);eq('204 행동완료 미발동 '+id,fire(id,true)[0],[0,0]);}eq('204 상대 없음',fire(ids[1],false,false)[0],[0,0]);
+}
+// 200번 전수 지원 집계에서 추가로 풀린 동일 문구 2장
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')+Math.max(0,stat(v,'dp'))];};
+ for(const id of ['U08121','U08332']){const a=fire(id,1);eq('200 추가 방어이용 '+id,a.slice(0,2),[a[2],true]);eq('200 추가 AP0 '+id,fire(id,0).slice(0,2),[null,false]);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

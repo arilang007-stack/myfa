@@ -1738,6 +1738,7 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^아군유닛1행동가능$/, () => Ck(c => {const u=fieldU(c.me)[0];return !!u&&!u.acted&&!stunned(u);})],
   [/^적필드홀수번째유닛\(1,3,5\)$/,()=>F((c,u)=>u.owner===c.foe.i&&[0,2,4].includes(fieldU(c.foe).indexOf(u)))],
   [/^아군(장비|마법|야수)능력유닛수(≥|>=|≤|<=|>|<|=)(\d+)$/,m=>Ck(c=>cmp(fieldU(c.me).filter(u=>(cdOf(c,u).eq||[]).includes(m[1])).length,m[2],+m[3]))],
   [/^적(장비|마법|야수)능력$/,m=>F((c,u)=>u.owner===c.foe.i&&(cdOf(c,u).eq||[]).includes(m[1]))],
@@ -2738,6 +2739,8 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^자신의핸드카드수$/, c => handCount(c.me)],
+  [/^적군유닛1AP$/, c => {const u=fieldU(c.foe)[0];return u?Math.max(0,c.H.stat(u,'ap')):0;}],
   [/^발동유닛레벨$/, c => c.self?.lv || 0],
   [/^아군핸드마법능력유닛수$/,c=>handCd(c,c.me).filter(d=>d.t==='U'&&(d.eq||[]).includes('마법')).length],
   [/^같은이름첫글자아군필드유닛수$/,(c,u)=>{
