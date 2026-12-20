@@ -3689,4 +3689,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   x.item=card('I');fire(ids[6]);eq('112 아이템 장착만 교체',[Q.field[0].card.id,Q.field[1]===y,Q.field[2]===z],['PURE',true,true]);
   eq('112 일곱 마법 지원',ids.map(id=>supported(real[id][0],'M')),Array(7).fill(true));
 }
+// 묶음 113: 슬롯·이름·레벨 기반 대상 선택
+{
+  const {runEffects,stunned}=await import('../effects.js');
+  const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00779','M00941','M01057','M01215','M00643'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'두글',lv:2,at:'암흑'},V:{...T.V,n:'한',lv:1},K:{...T.K,n:'세글자',lv:3},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'U',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'K',4);
+  const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  P.soul.t=3;fire(ids[0]);eq('113 슬롯3 행동불능',[stunned(Q.field[0]),stunned(Q.field[2])],[false,true]);
+  fire(ids[1]);eq('113 마지막 유닛 행동불능',stunned(Q.field[4]),true);
+  P.hand=[card('U'),card('U'),null,null,null,null];fire(ids[2]);eq('113 이름2 파괴',Q.field[0],null);
+  fire(ids[3]);eq('113 최저 레벨 파괴',Q.field[2],null);
+  put(S,1,'V',0);put(S,1,'U',1);fire(ids[4]);eq('113 빈칸과 카드 수 중 작은 값 이하',[Q.field[0],Q.field[1],Q.field[4]?.lv],[null,null,3]);
+  eq('113 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

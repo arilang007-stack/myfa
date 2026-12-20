@@ -2836,7 +2836,14 @@ function boardAction(row) {
     if(op==='modify_stats'&&!cond&&value==='ap=-(해당 유닛 앞 슬롯 전체 카드 레벨 합);hp=-(해당 유닛 앞 슬롯 전체 카드 레벨 합);filter=배틀 필드 마법 제외')return 'prefixLevelDebuff';
     if(op==='set_stats'&&cond==='적군 필드 유닛 레벨≥6'&&value==='ap=0;dp=0')return 'highLevelZero';
   }
+  if(trigger==='activated'&&dur==='n_turns:1'&&op==='apply_status'){
+    if(target==='slot_unit'&&cond==='슬롯 번호=아군 남은 무소울 수'&&value==='side=적군;status=행동불능')return 'soulSlotStun';
+    if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
+  }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='destroy'&&target==='all_enemies'&&cond==='적군 유닛 레벨 ≤ min(아군 필드 빈 공간 수, 아군 필드 카드 수)'&&value==='condition=레벨이 위 기준 이하인 적군 유닛 전체')return 'huntLevel';
+  if(op==='destroy'&&target==='enemy_field_unit_1'&&cond==='적군 유닛 이름 글자 수=아군 핸드 남은 암흑 카드 수'&&!value)return 'nameDestroy';
+  if(op==='destroy'&&target==='enemy_field_unit_lowest_level'&&!cond&&value==='selection=최저 레벨 유닛 1')return 'lowestDestroy';
   if(op==='generate_soul'&&target==='own_player'&&cond==='생성량=아군 LP 수;적용 시점=다음 턴'&&value==='type=무소울;count=+아군 LP;when=next_turn')return 'lpNextSoul';
   if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=아군·적군 핸드 빈 공간 수 합;대상=이름 글자 수가 가장 긴 적군 유닛 전체'&&value==='damage=아군·적군 핸드 빈 공간 수 합;order=HP')return 'longestNameHp';
   if(op==='transform_card'&&target==='all_enemies'&&cond==='아이템 장착 적군 유닛'&&value==='card=순수한영혼'&&cardArg('순수한영혼','U'))return 'itemTransform';
@@ -2868,6 +2875,17 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='soulSlotStun'||action==='lastStun'){
+    const u=action==='soulSlotStun'?foe.field[me.soul.t-1]:fieldU(foe).at(-1);
+    if(u?.kind!=='U')return {ok:false,n:0,killed:0};
+    giveStatus(S,H,u,'행동불능',1,ctx.src,row[6]);return {ok:true,n:1,killed:0};
+  }
+  if(['huntLevel','nameDestroy','lowestDestroy'].includes(action)){
+    const E=fieldU(foe),limit=Math.min(empties(me),me.field.filter(Boolean).length),dark=handCd(c,me).filter(d=>d.at==='암흑').length;
+    const T=action==='huntLevel'?E.filter(u=>u.lv<=limit):action==='nameDestroy'?E.filter(u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length===dark).slice(0,1):[...E].sort((a,b)=>a.lv-b.lv).slice(0,1);
+    for(const u of T)if(!hpProtected(u)){H.destroy(foe,u,'effect');n++;}
+    return {ok:true,n,killed:n};
+  }
   if(action==='killGateDebuff'||action==='largeHpStun'||action==='noItemDefense'||action==='magicDefense'||action==='longestNameHp'){
     const E=fieldU(foe),A=fieldU(me),len=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
     let T=E,value=row[4];
