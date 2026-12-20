@@ -773,6 +773,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
   }
   if (SYM_OPS.has(op)) return symParse(op, value) && symDur(d0) ? { phase: 'pre', run: (c, u, H) => symDo(H, u, op, value, d0, c.src) } : 'value';   // 기호(3-11)
+  if(op==='modify_coin'&&['on_attack','on_destroy'].includes(trigger)&&['all_allies','all_enemies'].includes(target)&&d0==='n_turns:1'&&(m=value.match(/^coin_rate=([+-]\d+)%$/))){
+    const n=+m[1]/100;
+    return {phase:trigger==='on_destroy'?'post':'pre',run:(c,u)=>u.mods.push({s:'rate',d:n,until:'turn',src:c.src})};
+  }
   if (op === 'modify_coin' && /^coin=\+\d+$/.test(value)) {   // 3-22: 코인 개수 +N(그 턴만, 코인이 없는 능력치는 그대로) — 하이파(자신 파괴시 다음 유닛)
     const n = +value.slice(6);
     return { phase: 'pre', run: (c, u) => { const o = u.stCoin || { ap: 0, dp: 0, hp: 0 }; u.stCoin = { ap: o.ap + n, dp: o.dp + n, hp: o.hp + n }; synergy(c.S, null); } };
@@ -877,6 +881,13 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&op==='modify_coin'&&d==='n_turns:1'&&
+     ((target==='all_allies'&&cond==='자신 파괴'&&value==='coin_rate=+50%')||
+      (target==='all_enemies'&&!cond&&value==='coin_rate=-50%;condition=행동가능 유닛'))){
+    const enemy=target==='all_enemies',n=enemy?-0.5:0.5;
+    return {phase:'post',atoms:[],tfs:enemy?[{tf:(c,u)=>!u.acted}]:[],gate:false,needFoe:true,target,
+      run:(c,u)=>u.mods.push({s:'rate',d:n,until:'turn',src:c.src})};
+  }
   if(trigger==='on_destroy'&&cond==='아군 핸드 빈공간 존재'&&target==='ally_empty_slot'&&op==='create_card'&&d==='instant'){
     const m=value.match(/^random_one=([^;]+);to=아군 핸드 빈공간$/),names=m?.[1].split(','),ids=names?.map(n=>cardArg(n,'M'));
     if(ids?.length===5&&ids.every(Boolean)&&new Set(ids).size===5){

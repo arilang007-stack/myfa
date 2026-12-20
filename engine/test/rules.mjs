@@ -4609,4 +4609,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const ids=['U04696','U04697','U04699','U04701'];initCards(cards,real);eq('183 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
  const S=setup();S.cards={...T,U:{...T.U,at:'물'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};P.nextSoul={a:{},t:0};secondBoost(S,P,H);eq('183 유소울과 무소울 각1',P.nextSoul,{a:{물:1},t:1});const now=JSON.stringify(P.soul);runEffects(S,H,'U',0,['on_soul_cost'],{self:u,unit:u,tick:true});eq('183 중복 생성 없음',[P.nextSoul,JSON.stringify(P.soul)],[{a:{물:1},t:1},now]);u.noAbility=true;secondBoost(S,P,H);eq('183 능력 제거 미발동',P.nextSoul,{a:{물:1},t:1});
 }
+// 묶음 184: 전투 중 코인 확률 변동
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U00948','U05412','U07115','U03305'];initCards(cards,real);eq('184 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.effects={U:real[ids[0]],V:real[ids[3]]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);const P=S.players[0],Q=S.players[1],u=P.field[0],w=P.field[1],v=Q.field[0],z=Q.field[1],H={stat,ev:e=>S.log.push(e)},rate=x=>x.mods.filter(m=>m.s==='rate').reduce((n,m)=>n+m.d,0);
+ const fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('184 AP0 미발동',[rate(w),rate(z)],[0,0]);fire(1);eq('184 양 진영 확률 변화',[rate(u),rate(w),rate(v),rate(z)],[.2,.2,-.2,-.2]);
+ P.field[1]=null;z.acted=true;runSkills(S,H,w,v,['on_destroy'],null,{ap0:new Map(),lost:new Map()});eq('184 파괴시 행동가능 적군만',[rate(v),rate(z)],[-.7,-.2]);eq('184 턴 종료 해제',v.mods.filter(m=>m.s==='rate').every(m=>m.until==='turn'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
