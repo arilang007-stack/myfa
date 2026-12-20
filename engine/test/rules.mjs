@@ -3144,4 +3144,28 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const e=run('','all_enemies','deal_damage','damage=각 적군 유닛의 유지비와 코인 수의 차이;order=HP','instant');
   eq('83 유지비와 코인 차이',[e.ok,e.dmg],[true,[0,0,2,2,2]]);
 }
+// 묶음 84: 현재 능력치 곱셈, 고정 기호 및 숫자 비교 대상.
+{
+  const {runEffects,symOf}=await import('../effects.js');
+  const run=(cond,target,op,value,dur,prepare)=>{
+    const r=['activated',cond,target,op,value,dur,'TEST84',''];
+    const S=setup();S.cards={...T,U:{...T.U,n:'가나',st:'3 / 2 / 9'},V:{...T.V,n:'다라',st:'6 / 2 / 10'},K:{...T.K,n:'마',st:'2 / 1 / 7'}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'U',2);const P=S.players[0],Q=S.players[1],a=P.field[0],b=P.field[2],x=Q.field[0],y=Q.field[2];a.lv=2;b.lv=2;
+    if(prepare)prepare(P,Q,a,b,x,y);
+    runEffects(S,{stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;p.grave.push(u.card);}},'A2',0,['activated'],{src:'A2'});
+    return {ok:supported(r,'M'),ap:[a,b,x,y].map(u=>stat(u,'ap')),hp:[a,b,x,y].map(u=>stat(u,'hp')),sym:[a,b,x,y].map(u=>symOf(u,'hp')),symAP:symOf(x,'ap'),alive:[Q.field[0]!==null,Q.field[2]!==null]};
+  };
+  const a=run('아이템 착용','all_allies','modify_stats','ap=×2','n_turns:1',(P,Q,a)=>{a.item=card('I');});
+  eq('84 장비 착용 대상만 두 배',[a.ok,a.ap],[true,[6,2,6,3]]);
+  const b=run('아군 필드 유닛 이름 글자 수=자신의 Lv','all_allies','modify_stats','ap=×2;hp=×2;filter=이름 글자 수와 레벨이 같은 유닛','n_turns:1');
+  eq('84 이름 길이 일치 대상만 두 배',[b.ok,b.ap,b.hp],[true,[6,2,6,3],[18,7,10,9]]);
+  const c=run('적군 필드 유닛 1','enemy_field_unit_1','set_stats','ap=★0','n_turns:1');
+  eq('84 명시 고정값',[c.ok,c.ap,c.symAP],[true,[3,2,0,3],'★']);
+  const d=run('아군 필드 유닛 Lv=아군 핸드 카드 수','all_allies','set_symbol','hp=★;filter=아군 핸드 카드 수와 레벨이 같은 유닛','n_turns:1',(P,Q,a,b)=>{P.hand=[card('L'),card('I'),null,null,null,null];b.lv=1;});
+  eq('84 핸드 수와 대상 레벨',[d.ok,d.sym],[true,['★','','','']]);
+  const e=run('적군 필드 유닛1 AP≤5','enemy_field_unit_1','destroy','','instant');
+  eq('84 첫 유닛 조건 불충족 때 뒤 유닛 파괴 금지',[e.ok,e.alive],[true,[true,true]]);
+  const f=run('적군 필드 유닛1 AP≤5','enemy_field_unit_1','destroy','','instant',(P,Q,a,b,x)=>{x.mods.push({s:'ap',d:-1,until:'turn'});});
+  eq('84 첫 유닛 경계 포함',[f.ok,f.alive],[true,[false,true]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

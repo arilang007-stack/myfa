@@ -75,6 +75,11 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='set_stats'&&/^(?:ap|dp|hp)=★\d+(?:;(?:ap|dp|hp)=★\d+)*$/.test(v))return [tr,cond,target,'set_symbol',v,...row.slice(5)];
+  if(op==='modify_stats'&&target==='all_allies'&&cond.replace(/\s+/g,'')==='아군필드유닛이름글자수=자신의Lv'&&v.endsWith(';filter=이름 글자 수와 레벨이 같은 유닛'))
+    v=v.slice(0,-';filter=이름 글자 수와 레벨이 같은 유닛'.length);
+  if(op==='set_symbol'&&target==='all_allies'&&cond.replace(/\s+/g,'')==='아군필드유닛Lv=아군핸드카드수'&&v.endsWith(';filter=아군 핸드 카드 수와 레벨이 같은 유닛'))
+    v=v.slice(0,-';filter=아군 핸드 카드 수와 레벨이 같은 유닛'.length);
   if(op==='modify_stats'&&target==='both_sides'&&v.endsWith(';sides=아군·적군 필드 전체'))
     v=v.slice(0,-';sides=아군·적군 필드 전체'.length);
   if(op==='deal_damage'&&target==='both_sides'){
@@ -1138,6 +1143,11 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^아이템착용$/,()=>F((c,u)=>u.kind==='U'&&!!u.item)],
+  [/^아군필드유닛이름글자수=자신의Lv$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length===u.lv)],
+  [/^아군필드유닛Lv=아군핸드카드수$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&u.lv===handCount(c.me))],
+  [/^(아군|적군|적)필드유닛([1-9]\d*)(AP|DP|HP)(≤|<=|≥|>=|<|>|=)(\d+)$/,m=>({pos:true,posAll:true,filter:(c,u)=>fieldU(sideOf(c,m[1]))[+m[2]-1]===u&&cmp(c.H.stat(u,m[3].toLowerCase()),m[4],+m[5])})],
+
   [/^슬롯유닛이아이템미장착$/,()=>Ck(c=>c.slotUnit?.kind==='U'&&!c.slotUnit.item)],
   [/^적필드슬롯번호=아군필드빈공간수$/,()=>Ck(c=>empties(c.me)>0)],
   [/^슬롯카드종류가(아군|적군|적)핸드에없음$/, m=>Ck(c=>!!c.slotUnit&&!handCd(c,sideOf(c,m[1])).some(d=>d.t===c.slotUnit.kind))],
@@ -2170,6 +2180,9 @@ function magicValue(op, value) {
     { const mg = value.match(/^[^=;]*AP\/HP 증가량=(.+)$/); if (mg) { const f = mexpr(mg[1]); return f && ((c, u) => { const n = Math.max(0, f(c, u)); return `ap=+${n};hp=+${n}`; }); } }   // 3-23: 괴수퇴치("… AP/HP 증가량=식")
     for (const part of splitTop(value)) {
       let m;
+      if(op==='modify_stats'&&(m=part.match(/^(ap|dp|hp)=×([2-9])$/))){
+        const k=m[1],factor=+m[2];items.push([k,(c,u)=>{const d=c.H.stat(u,k)*(factor-1);return (d<0?'-':'+')+Math.abs(d);}]);continue;
+      }
       if (op === 'set_stats' && (m = part.match(/^(ap|dp|hp)=([^+\-\d].*)$/))) { const f = mexpr(m[2]), k2 = m[1]; if (!f) return null; items.push([k2, (c, u) => String(Math.max(0, f(c, u)))]); continue; }   // 3-23: 지옥의경계(식으로 정한 값으로 바꿈)
       if ((m = part.match(/^(ap|dp)=-현재(AP|DP)\(부호 반전\)$/))) { const k2 = m[1]; items.push([k2, (c, u) => { const d = -2 * c.H.stat(u, k2); return (d < 0 ? '-' : '+') + Math.abs(d); }]); continue; }   // 3-21(사용자 확정 12-19 홀오브어비스): 부호가 반대로(음수)
       if ((m = part.match(/^(ap|dp|hp)=floor\((ap|dp|hp)\/(.+)\)$/))) { const f = mexpr(m[3]), k2 = m[2]; if (!f) return null; items.push([m[1], (c, u) => String(Math.floor(c.H.stat(u, k2) / Math.max(1, f(c, u))))]); continue; }
