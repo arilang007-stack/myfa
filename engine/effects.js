@@ -203,7 +203,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
+  if((!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -311,7 +311,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
+    if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row)||equipRuleVariant(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -1412,12 +1412,17 @@ function secondSoul(v) {
   if (v === '무소울 1+유소울 1') return { a: 1, t: 1 };
   return null;
 }
+function secondBoostRow(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_soul_cost'&&!cond&&target==='own_player'&&op==='generate_soul'&&value==='자신 속성 유소울=+1;무소울=+1'&&dur==='instant';
+}
 export function secondBoost(S, P, H) {
   for (const u of P.field) {
     if (!u || u.kind !== 'U' || !S.effects || u.noAbility) continue;   // 능력 제거된 유닛은 2차 강화 없음
     for (const r of S.effects[u.card.id] || []) {
-      if (r[0] !== 'turn_start' || !SECOND.test(r[1])) continue;
-      const g = secondSoul(r[4]); if (!g) continue;
+      const alternate=secondBoostRow(r);
+      if (!alternate&&(r[0] !== 'turn_start' || !SECOND.test(r[1]))) continue;
+      const g = alternate?{a:1,t:1}:secondSoul(r[4]); if (!g) continue;
       const at = S.cards[u.card.id].at;
       if (g.a && at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + g.a;
       P.nextSoul.t += g.t;

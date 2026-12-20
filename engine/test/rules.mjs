@@ -4603,4 +4603,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();const id=ids[0];S.cards={...T,U:{...T.U,n:cards[id].n},I:cards.I00969,J:cards.I00964};S.effects={U:real[id],I:real.I00969,J:real.I00964};put(S,0,'U',0);const u=S.players[0].field[0],h=stat(u,'hp');u.item=card('I');synergyCheck(S);eq('182 양쪽 같은 상성 중복 없음',stat(u,'hp'),h+1);u.item=card('J');synergyCheck(S);eq('182 다른 아이템 미발동',stat(u,'hp'),h);u.item=null;synergyCheck(S);eq('182 제거 후 복귀',stat(u,'hp'),h);
  S.cards.U.n=cards[ids[1]].n;S.effects.U=real[ids[1]];u.item=card('J');const d=stat(u,'dp');synergyCheck(S);eq('182 유닛 장착 상성',stat(u,'dp'),d+1);u.item=null;synergyCheck(S);eq('182 상성 제거',stat(u,'dp'),d);
 }
+// 묶음 183: 2차 강화 소울코스트 표기
+{
+ const {secondBoost,runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U04696','U04697','U04699','U04701'];initCards(cards,real);eq('183 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,at:'물'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};P.nextSoul={a:{},t:0};secondBoost(S,P,H);eq('183 유소울과 무소울 각1',P.nextSoul,{a:{물:1},t:1});const now=JSON.stringify(P.soul);runEffects(S,H,'U',0,['on_soul_cost'],{self:u,unit:u,tick:true});eq('183 중복 생성 없음',[P.nextSoul,JSON.stringify(P.soul)],[{a:{물:1},t:1},now]);u.noAbility=true;secondBoost(S,P,H);eq('183 능력 제거 미발동',P.nextSoul,{a:{물:1},t:1});
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
