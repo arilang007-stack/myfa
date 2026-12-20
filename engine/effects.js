@@ -3005,10 +3005,9 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   if(['slotAllySwap','slotFireHand','slotWaterDefenseCut','slotKillLevelDamage'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotAllySwap'){
-      if(u.owner!==owner)return {ok:false,n:0,killed:0};
       const T=fieldU(me),eqKey=v=>[...(cdOf(c,v).eq||[])].sort().join('|'),v=row[1]?T.find(v=>v.lv>u.lv&&eqKey(v)===eqKey(u)):T.reduce((best,v)=>!best||H.stat(v,'ap')>H.stat(best,'ap')?v:best,null);
       if(!v||v===u)return {ok:false,n:0,killed:0};
-      const a=u.slot,b=v.slot;me.field[a]=v;me.field[b]=u;v.slot=a;u.slot=b;H.ev({e:'swap',p:owner,slots:[a,b]});return {ok:true,n:2,killed:0};
+      const a=u.slot,b=v.slot,P=S.players[u.owner],Q=S.players[v.owner];P.field[a]=v;Q.field[b]=u;v.slot=a;u.slot=b;v.owner=P.i;u.owner=Q.i;H.ev({e:'swap',p:owner,slots:[a,b],sides:[P.i,Q.i]});return {ok:true,n:2,killed:0};
     }
     if(action==='slotFireHand'){
       const count=fieldSoulBase(S,u).a.불||0,id=cardArg('산불','M');for(;n<count&&!handFull(me);n++)handAdd(me,{id,k:S.uid++,made:true});return {ok:!!n,n,killed:0};

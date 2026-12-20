@@ -4002,6 +4002,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.hand=Array(6).fill(null);fire(ids[1]);eq('132 불 유소울2 산불 생성',[P.hand[0]?.id,P.hand[1]?.id,P.hand[2]],['FIRE','FIRE',null]);
   fire(ids[3]);eq('132 물 슬롯 HP12 적 DP 감소',stat(x,'dp'),-11);
   u.kills=3;fire(ids[4]);eq('132 킬3 레벨3 공방체 9 단계 피해',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,0,9]);
+  x.lv=2;runEffects(S,H,ids[0],0,['on_enchant'],{src:ids[0],slotUnit:x});
+  eq('132 실제 적 슬롯과 아군 교환',[x.owner,x.slot,v.owner,v.slot,P.field[0]===x,Q.field[1]===v],[0,0,1,1,true,true]);
+  runEffects(S,H,ids[2],0,['on_enchant'],{src:ids[2],slotUnit:v});
+  eq('132 적 슬롯 최고 AP 아군과 교환',[v.owner,v.slot,w.owner,w.slot,P.field[2]===v,Q.field[1]===w],[0,2,1,1,true,true]);
   eq('132 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
