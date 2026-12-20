@@ -163,6 +163,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('관통: DP 3 깎고 HP 1', [r.hits[0], r.S.log.filter(e => e.e === 'hit')[0].atk], [['attack', 1], 4]); }
   { const r = duel({ st: '2 / 0 / 9', fx: [row('on_attack', 'AP 1 이상 공격', 'self', 'set_attack_power', 'attack_power=자신 AP+상대 DP', 'this_attack')] }, { st: '0 / 3 / 9' });
     eq('방어이용: AP+DP로 HP 직접', r.hits[0], ['attack', 5]); }
+  // 묶음 61: 일반 방어력 무시 규칙의 공백 표기와 AP=0 확인
+  for(const label of ['HP 직접공격','HP직접공격','DP 무시 후 HP 직접공격']) {
+    const fx=[row('on_attack','','opponent','ignore_dp',label,'this_attack')];
+    const r=duel({st:'4 / 0 / 9',fx},{st:'0 / 8 / 9'});
+    eq('61 방어 무시 '+label,r.hits[0],['attack',4]);
+    eq('61 공격력 0 '+label,duel({st:'0 / 0 / 9',fx},{st:'0 / 8 / 9'}).hits[0],['attack',0]);
+  }
   // 용맹(추가데미지 +1)은 상대 레벨이 같거나 높을 때만
   for (const [lv, want] of [[1, 3], [2, 3], [0, 2]]) {
     const r = duel({ st: '2 / 0 / 9', lv: 1, fx: [row('on_attack', '상대 레벨 ≥ 자신 레벨', 'self', 'add_bonus_damage', 'damage=+1', 'this_attack')] }, { st: '0 / 0 / 9', lv });

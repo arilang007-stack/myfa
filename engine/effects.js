@@ -592,7 +592,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       c.fx.bonus+=n;
     }};
   }
-  if (/^(|HP 직접 공격|DP 무시 후 HP 직접 ?공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
+  if (/^(|HP\s*직접\s*공격|DP\s*무시\s*후\s*HP\s*직접\s*공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
     let f; value = value.replace(/^attack_power=/, '');
