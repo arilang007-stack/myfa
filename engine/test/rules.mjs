@@ -4429,4 +4429,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],h=handAdd(P,card(ids[0]));
  act(S,{t:'burn',h});eq('161 아군 두 유닛 HP 증가',[stat(P.field[0],'hp'),stat(P.field[1],'hp')],[10,10]);eq('161 소각장 이동',P.grave.at(-1).id,ids[0]);
 }
+// 묶음 162: 장착 유닛 복제, 다음 칸 끼워넣기
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'I'+String(1671+i).padStart(5,'0'));initCards(cards,real);eq('162 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1];u.item=card(ids[0]);
+ const H={stat,ev:e=>S.log.push(e),summon:(P,id,slot)=>P.field[slot]={...u,card:card(id),slot,item:null,mods:[],dmg:0}};
+ const fire=lv=>{u.lv=lv;runEffects(S,H,ids[0],0,['on_equip'],{unit:u,src:ids[0]});};
+ fire(3);eq('162 레벨3 미발동',v.slot,1);fire(2);eq('162 다음 칸 복제',[P.field[1].card.id,P.field[1].item,v.slot],['U',null,2]);
+ P.field[3]={kind:'M',slot:3};P.field[4]={kind:'M',slot:4};fire(2);eq('162 필드 가득 차면 미발동',v.slot,2);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

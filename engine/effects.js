@@ -207,7 +207,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row)||equipUnitCopy(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -2858,6 +2858,10 @@ function fieldChangePlan(row){
   }
   return null;
 }
+function equipUnitCopy(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_equip'&&cond==='장착한 유닛 레벨 2 이하'&&target==='next_ally_field_unit'&&op==='create_card'&&value==='card=장착 유닛 복사본;count=1;to=필드 다음 위치;item=미장착'&&dur==='instant';
+}
 function doubleChain(row){
   const [tr,cond,target,op,value,dur]=row;
   return tr==='on_equip'&&cond==='아이템 장착시'&&target==='ally_field_unit_1'&&op==='equip_card'&&value==='card=장착 아이템과 동일한 아이템'&&dur==='instant';
@@ -4037,6 +4041,15 @@ function runBoardAction(S, H, owner, row, c, ctx) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if(equipUnitCopy(row)){
+    const u=ctx.unit,F=me.field,no={ok:true,n:0,killed:0};
+    if(!u||u.owner!==owner||F[u.slot]!==u||u.lv>2||!u.item)return no;
+    const at=u.slot+1,end=F.findIndex((x,i)=>i>=at&&!x);
+    if(end<0)return no;
+    for(let i=end;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}
+    F[at]=null;H.summon(me,u.card.id,at,{});
+    return {ok:true,n:1,killed:0};
+  }
   if(doubleChain(row)){
     const u=ctx.unit,v=fieldU(me).find(x=>x!==u&&!x.item),id=u?.item?.id;
     if(ctx.skipDoubleChain||!id||id!==ctx.src||!v||me.field[u.slot]!==u)return {ok:true,n:0,killed:0};
