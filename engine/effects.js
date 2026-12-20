@@ -569,6 +569,12 @@ function combatOp(trigger, target, op, value, dur, d0) {
     }};
   }
   if (op === 'modify_stats' || op === 'set_stats') {
+    if(op==='set_stats'&&target==='all_enemies'&&(m=value.replace(/\s+/g,'').match(/^(ap|dp|hp)=각기존수치÷2(올림|내림)$/))){
+      const k=m[1],round=m[2]==='올림'?Math.ceil:Math.floor;
+      return {phase:'pre',run:(c,u,H)=>mod(H,u,k,Math.max(0,round(H.stat(u,k)/2)),true,dur)};
+    }
+    if(op==='modify_stats'&&target==='self'&&trigger==='on_defend'&&value.replace(/\s+/g,'')==='ap=+잃은HP')
+      return {phase:'post',run:(c,u,H)=>mod(H,u,'ap',Math.max(0,c.fx.hpDmg||0),false,dur)};
     if (op === 'set_stats' && target === 'self') {
       const count=value.replace(/\s+/g,'').match(/^(ap|dp)=자신제외아군필드유닛수$/);
       if(count)return {phase:'pre',run:(c,u,H)=>mod(H,u,count[1],fieldU(c.S.players[u.owner]).filter(x=>x!==u).length,true,dur)};
@@ -1845,6 +1851,7 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^체력코인수\(최대3\)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
   [/^자신(?:의)?킬수$/,c=>Math.max(0,c.me.kills||0)],
   [/^방어시감소한HP$/, c => c.fx.hpDmg || 0],
   [/^상대유소울$/, c => c.foe ? soulsOf(c,c.foe).a : 0],
@@ -2971,6 +2978,7 @@ function symParse(op, v) {
       const L = []; for (const p of v.split(';')) { const q = p.match(/^(ap|dp|hp)=([★▲▼])(\d+)?$/); if (!q) return null; L.push({ k: q[1], sym: q[2], v: q[3] != null ? +q[3] : null }); }
       return { set: L };
     }
+    if ((m=v.match(/^symbol=([★▲▼]);filter=(AP|DP|HP);amount=(\d+)$/))&&Number.isSafeInteger(+m[3]))return {set:[{k:m[2].toLowerCase(),sym:m[1],v:+m[3]}]};
     if ((m = v.match(/^symbol=([★▲▼]);filter=(AP|DP|HP|AP\/DP\/HP)$/))) return { set: KS(m[2]).map(k => ({ k, sym: m[1], v: null })) };
     if ((m = v.match(/^stat=(AP|DP|HP);symbol=(상향|하향|고정)$/))) return { set: [{ k: m[1].toLowerCase(), sym: SYMW[m[2]], v: null }] };
     if ((m = v.match(/^(ap|dp|hp)_symbol=([★▲▼])$/))) return { set: [{ k: m[1], sym: m[2], v: null }] };

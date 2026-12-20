@@ -3254,4 +3254,30 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('87 빈 슬롯 제외 홀수번째 유닛과 턴 끝자리',spell(r5,S=>S.turn=13),[true,[12,9,12,9]]);
   eq('87 턴 일의 자리 0',spell(r5,S=>S.turn=20),[true,[12,12,12,12]]);
 }
+// 묶음 88: 명시 기호 수치와 현재 능력치/피해량 산술.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  for(const [k,sym,n,expected] of [['AP','▲',5,5],['AP','▲',3,3],['DP','▼',3,3]]){
+    const r=['passive','','equipped_unit','set_symbol',`symbol=${sym};filter=${k};amount=${n}`,'while_equipped','TEST88S',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:'2 / 6 / 12'}};S.effects={I:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');
+    runEffects(S,{stat,ev:e=>S.log.push(e)},'I',0,['passive'],{unit:u,src:'I'});
+    const key=k.toLowerCase();eq('88 기호 한계 '+sym+n,[supported(r,'I'),stat(u,key),symOf(u,key)],[true,expected,sym]);
+    u.item=null;u.mods=u.mods.filter(m=>m.src!=='I');eq('88 장착 해제 '+sym+n,[stat(u,key),symOf(u,key)],[key==='ap'?2:6,'']);
+  }
+  const run=(r,prep,phase='pre')=>{
+    const S=setup();S.cards={...T,U:{...T.U,st:'4 / 2 / 12'},V:{...T.V,st:'5 / 2 / 12'},K:{...T.K,st:'3 / 2 / 12'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);const u=S.players[0].field[0],x=S.players[1].field[0],y=S.players[1].field[2],fx={ap0:new Map([[u,4]]),lost:new Map(),hpDmg:0,foeSlot:0};
+    if(prep)prep(u,x,y,fx);
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,x,[r[0]],phase,fx);
+    return [supported(r,'U'),stat(u,'ap'),stat(u,'hp'),stat(x,'ap'),stat(y,'ap')];
+  };
+  const r=['on_attack','AP3 이상','all_enemies','set_stats','ap=각 기존 수치÷2 올림','n_turns:1','TEST88A',''];
+  eq('88 각 대상 현재 AP 절반, 자기 제외',run(r),[true,4,12,3,2]);
+  const d=['on_defend','적군 유닛에게 공격받음','self','modify_stats','ap=+잃은 HP','this_attack','TEST88B',''];
+  eq('88 피해량만큼 방어 후 상승',run(d,(u,x,y,fx)=>fx.hpDmg=3,'post'),[true,7,12,5,3]);
+  eq('88 피해량 0',run(d,null,'post'),[true,4,12,5,3]);
+  const c=['on_attack','','self','modify_stats','hp=+(체력코인 수(최대3))','this_attack','TEST88C',''];
+  eq('88 유효 HP 코인 상한',run(c,u=>u.coinEff={...u.coin,hp:{op:'+',per:1,n:5}}),[true,4,15,5,3]);
+  eq('88 코인 없으면 0',run(c),[true,4,12,5,3]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
