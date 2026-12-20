@@ -4483,4 +4483,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.noAbility=true;eq('167 능력 제거',[equipAll(S,u),freeEquip(S,u,{lv:3})],[false,false]);
  u.noAbility=false;u.card.id='U07042';eq('167 면제 표기 변형',freeEquip(S,u,{lv:3}),true);
 }
+// 묶음 168: 자신을 파괴한 유닛 상대 필드 맨 뒤 이동
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'U'+String(8015+i).padStart(5,'0'));initCards(cards,real);eq('168 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...T,U:cards[ids[0]]};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_destroy')};initCards(S.cards,S.effects);
+ S.players[0].soul={a:{암흑:99,불:99,물:99,숲:99,금속:99,대지:99,빛:99},t:99};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);
+ const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],w=Q.field[1],H={stat,ev:e=>S.log.push(e)};P.field[0]=null;
+ const fire=()=>runSkills(S,H,u,v,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+ fire();eq('168 처치 유닛만 맨 뒤로',[v.slot,v.acted,w.slot],[2,true,1]);
+ Q.field=[v,w,{...w,slot:2},{...w,slot:3},{...w,slot:4}];v.slot=0;v.acted=false;fire();eq('168 풀필드 미발동',[v.slot,v.acted],[0,false]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

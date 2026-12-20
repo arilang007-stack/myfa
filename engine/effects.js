@@ -861,6 +861,20 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&cond==='자신 파괴시; 상대 필드 풀필드가 아닐 때'&&target==='last_enemy_field_unit'&&op==='move_card'&&value==='행동불능으로 변경 후 상대 필드 맨 뒤로 이동'&&d==='instant'){
+    const make=(c,me,H)=>{
+      const u=c.foe,P=c.S.players[1-me.owner],F=P.field;
+      if(!u||u.owner!==P.i||F[u.slot]!==u||F.every(Boolean))return 0;
+      const from=u.slot,last=F.findLastIndex(Boolean);
+      u.acted=true;
+      if(from===last)return 1;
+      F[from]=null;let at=F.findLastIndex(Boolean)+1;
+      if(at>=F.length){const hole=F.findLastIndex(x=>!x);for(let i=hole;i<F.length-1;i++){F[i]=F[i+1];if(F[i])F[i].slot=i;}at=F.length-1;}
+      F[at]=u;u.slot=at;synergy(c.S,null);H.ev({e:'fieldMove',p:P.i,from,to:at});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_attack'&&target==='all_allies'&&op==='reset_stats'&&d==='instant'&&
     ((cond==='AP ≥ 1'&&['','다른 아군 전체 능력치 원래대로'].includes(value))||
     (cond==='AP ≥ 1; 자신 제외'&&value==='stats=original')||(cond==='AP1 이상; 자신 제외'&&!value))){
