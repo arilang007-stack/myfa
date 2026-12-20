@@ -3923,4 +3923,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   Q.hand=[card('I'),card('I'),card('I'),null,null,null];fire(ids[0],m);eq('127 같은 레벨 핸드 수 미변환',P.field[2]?.card.id,'A3');Q.hand[2]=null;fire(ids[0],m);eq('127 마법 레벨 초과 변환',P.field[2]?.card.id,'BIG');
   eq('127 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
 }
+// 묶음 128: 슬롯 레벨·수치와 앞 유닛
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00013','E00014','E00021','E00022','E00034'];
+  const S=setup();S.cards={...T,U:{...T.U,lv:4,st:'5 / 3 / 12'},V:{...T.V,lv:2,st:'4 / 1 / 10'},A3:{...T.A3,cost:{a:{물:2},t:3}},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{물:9},t:99};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'U',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],x=Q.field[0],y=Q.field[2],z=Q.field[4],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  fire(ids[0],u);eq('128 적 1~3 레벨 차',[stat(x,'ap'),stat(y,'ap'),stat(z,'ap')],[2,2,5]);
+  fire(ids[1],u);eq('128 적 앞 두 공방체 복사',[stat(x,'ap'),stat(y,'dp'),stat(y,'hp'),stat(z,'dp')],[5,3,12,3]);
+  fire(ids[2],m);eq('128 슬롯 마법 레벨3 증가',[stat(x,'ap'),stat(y,'hp'),stat(z,'ap')],[8,15,8]);
+  fire(ids[4],m);eq('128 슬롯 마법 색2 무1 증가',[stat(u,'hp'),stat(v,'ap')],[14,5]);
+  fire(ids[3],u);eq('128 레벨4 행동불능',u.st.some(s=>s.name==='행동불능'),true);
+  fire(ids[3],v);eq('128 레벨2 파괴',P.field[1],null);
+  eq('128 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

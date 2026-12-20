@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(/^enemy_field_unit_[1-3]$/.test(target)&&op==='modify_stats'&&dur==='n_turns:1'&&cond==='각 적 유닛 레벨 ≤ 슬롯 유닛 레벨'&&value==='ap=-(슬롯 레벨-대상 레벨)')return 'slotOrdinalCut';
+    if(/^enemy_field_unit_[12]$/.test(target)&&op==='set_stats'&&dur==='n_turns:1'&&!cond&&value==='ap=슬롯AP;dp=슬롯DP;hp=슬롯HP')return 'slotOrdinalCopy';
+    if(/^enemy_field_unit_[1-3]$/.test(target)&&op==='modify_stats'&&dur==='n_turns:1'&&cond==='슬롯 카드가 마법'&&value==='ap=+슬롯 마법 레벨;hp=+슬롯 마법 레벨')return 'slotOrdinalMagic';
+    if(/^ally_field_unit_[12]$/.test(target)&&op==='modify_stats'&&dur==='n_turns:1'&&cond==='슬롯 카드가 마법'&&value==='hp=+슬롯 마법 유소울 수;ap=+슬롯 마법 무소울 수')return 'slotOrdinalSouls';
+    if(target==='slot_unit'&&((op==='destroy'&&cond==='슬롯 유닛 레벨 1~2'&&!value&&dur==='instant')||(op==='apply_status'&&cond==='슬롯 유닛 레벨 3~4'&&value==='status=행동불능'&&dur==='n_turns:1')))return 'slotLevelGate';
     if(target==='slot_unit'&&op==='deal_damage'&&!cond&&value==='hp=적 소각장 지형 수'&&dur==='instant')return 'slotGraveLandDamage';
     if(target==='own_player'&&op==='generate_soul'&&cond==='슬롯 카드가 마법'&&value==='type=물소울;count=+슬롯 마법 유소울 수;when=next_turn'&&dur==='n_turns:1')return 'slotMagicColoredSoul';
     if(target==='slot_unit'&&op==='set_stats'&&!cond&&value==='dp=턴 십의자리;hp=턴 일의자리'&&dur==='n_turns:1')return 'slotTurnDigits';
@@ -2979,6 +2984,22 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='slotLevelGate'){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    const kill=row[3]==='destroy';if(kill?(u.lv<1||u.lv>2):(u.lv<3||u.lv>4))return {ok:false,n:0,killed:0};
+    if(kill)H.destroy(S.players[u.owner],u,'effect');else apply(S,H,u,row[3],row[4],row[5],ctx);
+    return {ok:true,n:1,killed:kill?1:0};
+  }
+  if(['slotOrdinalCut','slotOrdinalCopy','slotOrdinalMagic','slotOrdinalSouls'].includes(action)){
+    const u=ctx.slotUnit,magic=['slotOrdinalMagic','slotOrdinalSouls'].includes(action);if(u?.kind!==(magic?'M':'U'))return {ok:false,n:0,killed:0};
+    const v=fieldU(action==='slotOrdinalSouls'?me:foe)[+row[2].slice(-1)-1];if(!v)return {ok:false,n:0,killed:0};
+    let value;
+    if(action==='slotOrdinalCut'){if(v.lv>u.lv)return {ok:false,n:0,killed:0};value='ap=-'+(u.lv-v.lv);}
+    if(action==='slotOrdinalCopy')value=STATS.map(k=>k+'='+H.stat(u,k)).join(';');
+    if(action==='slotOrdinalMagic')value='ap=+'+u.lv+';hp=+'+u.lv;
+    if(action==='slotOrdinalSouls'){const {a,w}=soulsOf(c,u);value='hp=+'+a+';ap=+'+w;}
+    apply(S,H,v,row[3],value,row[5],ctx);return {ok:true,n:1,killed:S.players[v.owner].field[v.slot]===v?0:1};
+  }
   if(['slotGraveLandDamage','slotMagicColoredSoul','slotTurnDigits','slotEnemyMagicDestroy','slotOtherPhysical'].includes(action)){
     const u=ctx.slotUnit,magic=['slotMagicColoredSoul','slotEnemyMagicDestroy'].includes(action);if(!u||u.kind!==(magic?'M':'U'))return {ok:false,n:0,killed:0};
     if(action==='slotMagicColoredSoul'){gainSoul(S,owner,'type=물소울;count='+soulsOf(c,u).a+';when=next_turn',null);return {ok:true,n:1,killed:0};}
