@@ -2835,6 +2835,11 @@ function slotEnchantKeep(S,u,owner,src){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='all_allies'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛; 대상 수=아군 필드 카드 수+1-유지턴'&&value==='ap=+유지턴;hp=+유지턴;count=필드 카드 수+1-유지턴'&&dur==='n_turns:1')return 'slotKeepFieldBoost';
+    if(target==='slot_unit'&&op==='equip_card'&&cond==='이 인첸트 유지턴 + 아군 백필드 물 지형 수 = 8'&&value==='item=시서펜트갈기'&&dur==='while_equipped'&&cardArg(value,'I'))return 'slotKeepWaterEquip';
+    if(target==='slot_unit'&&op==='destroy'&&cond==='DP > 유지턴'&&!value&&dur==='instant')return 'slotKeepDefenseKill';
+    if(target==='slot_unit'&&op==='apply_status'&&cond==='슬롯 레벨 ≤ 유지턴+1'&&value==='status=행동불능'&&dur==='n_turns:1')return 'slotKeepLevelStun';
+    if(target==='slot_unit'&&op==='apply_status'&&cond==='슬롯 레인져 소속'&&value==='status=중급강화;turns=남은 유지턴'&&dur==='variable_turns')return 'slotKeepRangerBuff';
     if(target==='slot_unit'&&op==='deal_damage'&&!cond&&value==='physical=이 인첸트 유지턴;max=9'&&dur==='instant')return 'slotKeepPhysical';
     if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛'&&value==='dp=+유지턴;ap=+유지턴×2;hp=+유지턴×2'&&dur==='n_turns:1')return 'slotKeepBoost';
     if(target==='all_enemies'&&op==='deal_damage'&&cond==='대상 수=슬롯 DP'&&value==='hp=유지턴;count=슬롯 DP'&&dur==='instant')return 'slotKeepDefenseDamage';
@@ -3045,6 +3050,25 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotKeepFieldBoost','slotKeepWaterEquip','slotKeepDefenseKill','slotKeepLevelStun','slotKeepRangerBuff'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};
+    if(action==='slotKeepWaterEquip'){
+      if(k+me.back.filter(h=>S.cards[h.id].at==='물').length!==8)return {ok:false,n:0,killed:0};H.equip(u,cardArg(row[4],'I'));return {ok:true,n:1,killed:0};
+    }
+    if(action==='slotKeepDefenseKill'){
+      if(H.stat(u,'dp')<=k)return {ok:false,n:0,killed:0};H.destroy(S.players[u.owner],u,'effect');return {ok:true,n:1,killed:1};
+    }
+    if(action==='slotKeepLevelStun'){
+      if(u.lv>k+1)return {ok:false,n:0,killed:0};apply(S,H,u,row[3],row[4],row[5],ctx);return {ok:true,n:1,killed:0};
+    }
+    if(action==='slotKeepRangerBuff'){
+      if(!['레인져','레인저'].includes(cdOf(c,u).aff))return {ok:false,n:0,killed:0};
+      giveStatus(S,H,u,'중급강화',k,ctx.src,row[6]);return {ok:true,n:1,killed:0};
+    }
+    const T=fieldU(me).slice(0,Math.max(0,me.field.filter(Boolean).length+1-k));
+    for(const v of T)apply(S,H,v,'modify_stats','ap=+'+k+';hp=+'+k,row[5],ctx);return {ok:!!T.length,n:T.length,killed:0};
+  }
   if(['slotKeepPhysical','slotKeepBoost','slotKeepDefenseDamage','slotKeepDruidDamage','slotKeepEqualCut'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};

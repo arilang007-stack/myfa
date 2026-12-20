@@ -4137,4 +4137,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4],3);eq('140 레벨 불일치 미발동',stat(x,'ap'),6);fire(ids[4],2);eq('140 레벨 동일 유지턴2 앞둘 공방4 감소',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[2,-1,6]);
   eq('140 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 141: 잔여 유지턴 조건·강화·장착
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00380','E00251','E00643','E00493','E00492'];const S=setup();
+  S.cards={...T,U:{...T.U,aff:'레인져',lv:3,st:'5 / 3 / 12'},V:{...T.V,st:'4 / 2 / 10'},W:{...T.L,at:'물'},MANE:{...T.I,n:'시서펜트갈기'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A2',2);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},equip:(u,id)=>u.item=card(id)};
+  const fire=(id,k,t=u)=>{S.players[t.owner].ench[t.slot]=[{card:card(id),owner:0,keep:k}];return runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:t});};
+  fire(ids[0],3);eq('141 필드카드3+1-유지3 앞 하나 강화',[stat(u,'ap'),stat(v,'ap')],[8,4]);
+  P.back=[card('W'),card('W'),card('W')];fire(ids[1],4);eq('141 합7 미장착',u.item,undefined);fire(ids[1],5);eq('141 합8 장착',u.item.id,'MANE');
+  fire(ids[3],1,u);eq('141 레벨3 유지1 미발동',u.st?.some(s=>s.name==='행동불능')||false,false);fire(ids[3],2,u);eq('141 유지2+1 행동불능',u.st.some(s=>s.name==='행동불능'),true);
+  fire(ids[4],3);eq('141 레인져 강화3턴',[u.st.find(s=>s.name==='중급강화')?.total,stat(u,'ap')],[3,10]);
+  fire(ids[2],2,x);eq('141 DP2 유지2 파괴 없음',Q.field[0],x);fire(ids[2],1,x);eq('141 DP2 유지1 파괴',Q.field[0],null);
+  eq('141 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
