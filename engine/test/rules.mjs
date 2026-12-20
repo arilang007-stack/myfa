@@ -4729,4 +4729,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const b=fire(ids[1]);eq('199 양쪽 유지비로 설정',b.after.slice(0,3),[2,0,0]);
  const c=fire(ids[2]);eq('199 적 AP 고정0 HP 감소',c.after.slice(2),[0,c.before[3]-5]);
 }
+// 묶음 200: 상대 DP를 AP에 더한 직접 공격
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U07478','U07583','U08212'];
+ initCards(cards,real);eq('200 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')+Math.max(0,stat(v,'dp'))];};
+ for(const id of ids){const a=fire(id,1);eq('200 직접 공격 '+id,a.slice(0,2),[a[2],true]);eq('200 AP0 제외 '+id,fire(id,0).slice(0,2),[null,false]);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

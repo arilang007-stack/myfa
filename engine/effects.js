@@ -828,7 +828,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     const assign = op === 'set_attack_power' && value.replace(/\s+/g,'').match(/^(?:AP|공격력)=(자신|상대|적군|적)(AP|DP|HP)$/);
     if (assign) return { phase: 'pre', run: (c,u,H) => { const from=assign[1]==='자신'?c.me:c.foe; c.fx.power=from?H.stat(from,assign[2].toLowerCase()):0; } };
     if (op === 'pierce_dp' && /^(|DP에도피해|상대DP감소)$/.test(value.replace(/\s+/g,''))) return { phase: 'pre', run: c => { c.fx.staged = true; } };  // 관통 = 방체 단계별
-    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=(?:상대 )?DP\+자신 AP$/.test(value)||/^(?:자신)?AP\+상대DP$/.test(value.replace(/\s+/g,''))) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + (c.foe?Math.max(0, H.stat(c.foe, 'dp')):0); }; // 방어이용
+    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=(?:상대 )?DP\+자신 AP$|^상대 DP를 자신의 AP에 더해 HP 직접 공격$/.test(value)||/^(?:자신)?AP\+상대DP$/.test(value.replace(/\s+/g,''))) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + (c.foe?Math.max(0, H.stat(c.foe, 'dp')):0); }; // 방어이용
     else if (value === '상대 AP') f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.foe, 'ap'); };                                     // 공격복제
     else if (/AP\+DP\+HP/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + H.stat(c.me, 'dp') + H.stat(c.me, 'hp');                    // 자폭
     else if ((/\((자신|기존) AP-1\)×2/.test(value)||/^(?:공격AP=)?\((?:자신|기존|현재)AP-1\)[*×x]2$/.test(value.replace(/\s+/g,'')))) f = (c, H) => (H.stat(c.me, 'ap') - 1) * 2;                                                 // 연속
