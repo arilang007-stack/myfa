@@ -644,6 +644,11 @@ function mod(H, u, k, v, set, dur) {
 }
 
 // 연산 → { phase: 'seal'|'pre'|'post', run(c, u, H) } 또는 안 되는 이유
+function unionBonus(value){
+  return /^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)||
+    /^damage=\+\((?:count=)?동일 능력 아군 필드 유닛 수\);filter=피해량 가산$/.test(value)||
+    value==='damage=+(아군 필드 내 자신과 동일한 능력의 유닛 수);filter=피해량 가산';
+}
 function combatOp(trigger, target, op, value, dur, d0) {
   const striker = STRIKER.has(trigger);
   let m;
@@ -737,7 +742,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)) f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
-    else if (/^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)||/^damage=\+\(count=동일 능력 아군 필드 유닛 수\);filter=피해량 가산$/.test(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && (c.S.effects[x.card.id] || []).some(r => r[3] === 'add_bonus_damage' && /동일한? 능력/.test(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
+    else if (unionBonus(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && skillRows(c.S,x,['on_attack']).some(r=>r[3]==='add_bonus_damage'&&unionBonus(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
     return {phase:'pre',run:(c,u,H)=>{const n=f(c,H);

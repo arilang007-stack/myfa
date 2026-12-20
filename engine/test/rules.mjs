@@ -4589,4 +4589,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.effects={U:real[ids[3]],V:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e)};
  P.nextSoul={a:{},t:0};Q.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul),fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('180 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);const a=Object.fromEntries(['불','물','숲','금속','대지','빛','암흑'].map(k=>[k,1]));eq('180 공격 다음 턴 7속성 및 무소울',P.nextSoul,{a,t:1});eq('180 현재 소울 불변',JSON.stringify(P.soul),now);runSkills(S,H,v,u,['on_defend'],'pre',{ap0:new Map([[v,0]]),lost:new Map()});eq('180 방어 AP0 다음 턴 7속성',Q.nextSoul,{a,t:0});
 }
+// 묶음 181: 연합공격 수량 문구 변형
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I01296','I01307','I01316','U05263','U03020','U03032','U03136','U03180'];initCards(cards,real);eq('181 실제 8장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(8).fill(true));
+ const S=setup();S.cards={...T,I:cards[ids[0]]};S.effects={U:real[ids[4]].filter(r=>r[0]==='on_attack'),I:real[ids[0]]};put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'U',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};P.field[2].item=card('I');
+ const fire=()=>{const fx={ap0:new Map([[u,1]]),lost:new Map(),bonus:0};runSkills(S,H,u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('181 다른 아군 2명(장착 포함)',fire(),2);P.field[1].sealed='turn';eq('181 봉쇄 제외',fire(),1);P.field[2].item=null;eq('181 자기 및 적 제외',fire(),0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
