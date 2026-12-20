@@ -265,7 +265,10 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!K0 || K0.checks.every(f => f(c0))) mbonus += +r[4].match(/\d+/)[0];
   }
   for (let ri = 0; ri < rows.length; ri++) {
-    const row = canonicalEffectRow(bindGroupCount(rows[ri]));
+    let row = canonicalEffectRow(bindGroupCount(rows[ri]));
+    if(row[0]==='activated'&&row[1]===''&&row[2]==='all_enemies'&&row[3]==='set_stats'&&row[4]==='ap=1;hp=1'&&row[5]==='n_turns:1'&&rows.some(r=>r[6]===row[6]&&r[3]==='deal_damage'&&r[4]==='damage=3;order=HP;count=비조롱공격 조커 유닛 수'))
+      row=[...row.slice(0,4),'ap=1;hp=1;count=조롱공격 조커 유닛 수',...row.slice(5)];
+
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
@@ -2850,9 +2853,19 @@ function boardAction(row) {
   if(trigger==='activated'&&dur==='n_turns:1'&&op==='modify_stats'&&target==='all_allies'&&!cond&&value==='ap=+아군 소각장 맨 위 카드 레벨;hp=+동일 수;filter=아군 필드 흡혈 유닛')return 'graveVampireBoost';
   if(trigger==='activated'&&dur==='while_equipped'&&op==='equip_card'&&target==='all_allies'&&cond==='리자드종족'&&/^card=[^;]+;filter=리자드 종족 유닛$/.test(value)&&cardArg(value.split(';')[0],'I'))return 'lizardEquip';
   if(trigger==='activated'&&dur==='n_turns:1'&&op==='set_symbol'&&target==='all_enemies'&&cond==='적군 레벨 ≤ 첫번째 아군 야수 레벨'&&value==='ap=★0')return 'beastLevelSymbol';
+  if(trigger==='activated'&&dur==='n_turns:1'){
+    if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='아군 필드 유닛1 빛속성 장비유닛'&&value==='ap=-(아군 빛속성 지형 수 절반(올림));dp=-(아군 빛속성 지형 수 절반(올림));count=아군 유닛 AP 절반(올림)')return 'lightEquipDebuff';
+    if(target==='all_enemies'&&op==='set_stats'&&!cond&&value==='ap=1;hp=1;count=조롱공격 조커 유닛 수')return 'jokerTaunt';
+    if(target==='all_enemies'&&op==='modify_stats'&&!cond&&value==='ap=-(특수기술 보유 적 유닛 수)')return 'skillApCut';
+    if(target==='ally_field_unit_1'&&op==='modify_stats'&&!cond&&value==='ap=+(감소된 AP);hp=+(감소된 AP)')return 'earthCutBoost';
+    if(target==='all_allies'&&op==='modify_coin'&&!cond&&value==='coin_rate=+(파괴 마법 레벨×5%)')return 'destroyedMagicCoin';
+  }
+  if(trigger==='activated'&&dur==='n_turns:3'&&op==='apply_status'&&target==='all_allies'&&!cond&&value==='status=중급강화;count=방패강타 카드 수+1')return 'guardBoost';
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if(op==='transform_card'&&target==='all_enemies'&&cond==='적군 필드 유닛 무소울 비용≥4'&&value==='card=아포칼리움;filter=무소울 비용 4 이상'&&cardArg('아포칼리움','U'))return 'neutralCostTransform';
   if(op==='discard_card'&&target==='enemy_hand_all'&&cond==='아군 핸드 카드 수=적군 핸드 카드 수'&&value==='target=적군 핸드 전체')return 'equalHandDiscard';
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=3;order=HP;count=비조롱공격 조커 유닛 수')return 'jokerOtherDamage';
+  if(op==='destroy'&&target==='slot_card'&&cond==='적 필드 마법1 레벨<아군·적군 핸드 빈공간 수'&&value==='적 필드 마법1')return 'handSpaceMagicDestroy';
   if(op==='destroy'&&target==='slot_card'&&!cond&&value==='적 필드 50 덱포인트 이상 마법1')return 'pointMagicDestroy';
   if(op==='swap_stats'&&target==='ally_field_unit_1'&&!cond&&value==='아군 AP↔적 유닛1 HP')return 'crossApHp';
   if(op==='destroy'&&target==='both_sides'&&cond==='아군 핸드 카드 1 이름 글자 수=적군 맨앞 또는 맨뒤 유닛 이름 글자 수'&&value==='target=일치한 적군 유닛 및 아군 핸드 카드 1')return 'endNameDestroy';
@@ -2916,6 +2929,39 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='lightEquipDebuff'){
+    const u=fieldU(me)[0];if(!u||cdOf(c,u).at!=='빛'||!(cdOf(c,u).eq||[]).includes('장비'))return {ok:false,n:0,killed:0};
+    const T=fieldU(foe).slice(0,Math.max(0,Math.ceil(H.stat(u,'ap')/2))),d=Math.ceil(me.back.filter(h=>S.cards[h.id].at==='빛').length/2);
+    for(const v of T)apply(S,H,v,'modify_stats','ap=-'+d+';dp=-'+d,row[5],ctx);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='jokerTaunt'||action==='jokerOtherDamage'){
+    const isTaunt=u=>(u.gsk?.name||cdOf(c,u).sk||'').split('/').includes('조롱공격'),count=fieldU(me).filter(u=>cdOf(c,u).aff==='조커'&&(action==='jokerTaunt'?isTaunt(u):!isTaunt(u))).length,T=fieldU(foe).slice(0,count);
+    for(const u of T)apply(S,H,u,action==='jokerTaunt'?'set_stats':'deal_damage',action==='jokerTaunt'?'ap=1;hp=1':'hp=3',row[5],ctx);
+    return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
+  if(action==='guardBoost'){
+    const count=1+[...handCards(me),...me.grave].filter(h=>S.cards[h.id].n==='방패강타').length,T=fieldU(me).filter(u=>cdOf(c,u).aff==='가드').slice(0,count);
+    for(const u of T)giveStatus(S,H,u,'중급강화',3,ctx.src,row[6]);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='skillApCut'){
+    const T=fieldU(foe).filter(u=>!u.noAbility&&hasSkill(c,u)),old=T.map(u=>H.stat(u,'ap'));let cut=0;
+    for(const [i,u] of T.entries()){apply(S,H,u,'modify_stats','ap=-'+T.length,row[5],ctx);cut+=Math.max(0,old[i]-H.stat(u,'ap'));}
+    return {ok:true,n:T.length,killed:0,cut};
+  }
+  if(action==='earthCutBoost'){
+    const u=fieldU(me).find(u=>cdOf(c,u).at==='대지'),d=c.step?.cut;
+    if(!u||!Number.isSafeInteger(d))return {ok:false,n:0,killed:0};
+    apply(S,H,u,'modify_stats','ap=+'+d+';hp=+'+d,row[5],ctx);return {ok:true,n:1,killed:0};
+  }
+  if(action==='handSpaceMagicDestroy'){
+    const u=foe.field.find(u=>u?.kind==='M'),space=HAND_SIZE*2-handCount(me)-handCount(foe);
+    if(!u||u.lv>=space)return {ok:false,n:0,killed:0};
+    foe.field[u.slot]=null;foe.grave.push(u.card);H.ev({e:'magicGone',p:foe.i,id:u.card.id});return {ok:true,n:1,killed:1,magicLevel:u.lv};
+  }
+  if(action==='destroyedMagicCoin'){
+    const d=c.step?.magicLevel;if(!Number.isSafeInteger(d))return {ok:false,n:0,killed:0};
+    const T=fieldU(me);for(const u of T)apply(S,H,u,'modify_coin','coin_rate=+'+(d*5)+'%',row[5],ctx);return {ok:true,n:T.length,killed:0};
+  }
   if(action==='beastLevelSymbol'){
     const u=fieldU(me).find(u=>(cdOf(c,u).eq||[]).includes('야수'));if(!u)return {ok:false,n:0,killed:0};
     const T=fieldU(foe).filter(v=>v.lv<=u.lv);for(const v of T)apply(S,H,v,'set_symbol','ap=★0',row[5],ctx);return {ok:true,n:T.length,killed:0};

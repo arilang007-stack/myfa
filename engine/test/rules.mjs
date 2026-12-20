@@ -3797,4 +3797,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.hand[1]=card('U');fire(ids[2]);eq('119 핸드 수 동일 전부 소각',[handCount(Q),Q.grave.slice(-2).map(h=>h.id)],[0,['M1','I']]);
   eq('119 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
+// 묶음 120: 복합 마법의 대상 및 앞 단계 결과
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M02530','M02926','M02253','M02768','M02100'];
+  const S=setup();S.cards={...T,U:{...T.U,at:'빛',eq:['장비'],aff:'조커',sk:'조롱공격',st:'4 / 2 / 9'},V:{...T.V,at:'대지',aff:'조커',sk:'특수',st:'3 / 3 / 9'},K:{...T.K,aff:'가드',sk:'일반공격',st:'2 / 1 / 9'},W:{...T.L,at:'빛'},TW:{...T.U,aff:'트윙클'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'K',2);put(S,1,'D2',3);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],k=P.field[2],x=Q.field[0],y=Q.field[1],z=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  P.back=[card('W'),card('W'),card('W')];fire(ids[0]);eq('120 빛 장비 AP절반 대상2 지형 절반2',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[2,1,2]);
+  fire(ids[3]);eq('120 실제 특수기술 적 AP 감소와 대지 강화',[stat(x,'ap'),stat(y,'ap'),stat(z,'ap'),stat(v,'ap'),stat(v,'hp')],[0,-1,2,7,13]);
+  fire(ids[2]);eq('120 가드만 중급강화',[stat(k,'ap'),stat(k,'hp'),stat(u,'hp')],[4,11,9]);
+  fire(ids[4]);eq('120 마법 레벨2 파괴 뒤 코인확률 +10%',[Q.field[3],u.mods.some(m=>m.s==='rate'&&m.d===0.1)],[null,true]);
+  fire(ids[1]);eq('120 조롱공격 첫 적 변경 후 비조롱 한 장 피해',[Q.field[0],stat(y,'hp'),stat(z,'hp')],[null,9,9]);
+  eq('120 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
