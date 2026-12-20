@@ -2844,6 +2844,7 @@ function boardAction(row) {
     if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
   }
   if(trigger==='activated'&&dur==='n_turns:1'&&op==='modify_stats'&&target==='all_allies'&&!cond&&value==='ap=+아군 소각장 맨 위 카드 레벨;hp=+동일 수;filter=아군 필드 흡혈 유닛')return 'graveVampireBoost';
+  if(trigger==='activated'&&dur==='while_equipped'&&op==='equip_card'&&target==='all_allies'&&cond==='리자드종족'&&/^card=[^;]+;filter=리자드 종족 유닛$/.test(value)&&cardArg(value.split(';')[0],'I'))return 'lizardEquip';
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if(op==='destroy'&&target==='slot_card'&&!cond&&value==='적 필드 50 덱포인트 이상 마법1')return 'pointMagicDestroy';
   if(op==='swap_stats'&&target==='ally_field_unit_1'&&!cond&&value==='아군 AP↔적 유닛1 HP')return 'crossApHp';
@@ -2862,6 +2863,12 @@ function boardAction(row) {
   if(op==='move_card'&&target==='ally_empty_slot'&&cond==='아군 핸드 빈 공간≥2'&&value==='from=적군 소각장 맨 위 카드1·2;to=아군 핸드;count=2;soul=NCS')return 'graveNcsHand';
   if(op==='move_card'&&target==='ally_field_unit_1'&&!cond&&value==='to=아군 필드 맨 뒤;action=가능')return 'readyMoveLast';
   if(op==='move_card'&&target==='all_enemies'&&cond==='적군 유닛 킬 수=아군 필드 유닛 수'&&value==='to=적군 덱;condition=킬 수가 아군 유닛 수와 같음')return 'killCountDeck';
+  if(op==='create_card'){
+    if(target==='last_ally_field_unit'&&cond==='아군 필드 리자드 종족 유닛 수≥2'&&value==='card=첫 번째 리자드 유닛의 복사본;count=1;to=last')return 'lizardCopy';
+    if(target==='enemy_field_unit_1'&&!cond&&value==='copy=적군 아이템 장착 유닛1;to=아군 필드 맨 뒤;status=행동불능')return 'equippedEnemyCopy';
+    if(target==='enemy_discard_pile'&&cond==='적군 소각장 맨 위 마법 카드 1'&&value==='card=적군 소각장 맨 위 마법 1;to=아군 필드 다음 위치')return 'graveMagicCopy';
+    if(target==='next_ally_field_unit'&&!cond&&value==='card=고블린 자폭병;count=abs(아군 핸드 지형 카드 수-적군 핸드 지형 카드 수);to=아군 필드 다음 위치'&&cardArg('고블린자폭병','U'))return 'terrainHandDifferenceSummon';
+  }
   if(op==='create_card'){
     if(target==='next_ally_field_unit'&&cond==='아군 지형 수 ≤ 적군 지형 수'&&/^card=[^;]+;count=1;to=next_location$/.test(value)&&cardArg(value.split(';')[0],'U'))return 'terrainCountSummon';
     if(target==='last_ally_field_unit'&&cond==='아군 백필드 물 속성 지형 수=9'&&/^card=[^;]+;count=1;to=맨 뒤$/.test(value)&&cardArg(value,'U'))return 'waterNineSummon';
@@ -2902,6 +2909,28 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='lizardEquip'){
+    const id=cardArg(row[4].split(';')[0],'I'),T=fieldU(me).filter(u=>cdOf(c,u).race==='리자드');
+    for(const u of T)H.equip(u,id);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='lizardCopy'||action==='equippedEnemyCopy'){
+    const L=fieldU(me).filter(u=>cdOf(c,u).race==='리자드'),u=action==='lizardCopy'?(L.length>=2?L[0]:null):fieldU(foe).find(x=>x.item);
+    if(!u)return {ok:false,n:0,killed:0};
+    n=createCard(S,H,owner,'last_ally_field_unit',action==='equippedEnemyCopy'?'행동불능':'',{...ctx,copyId:u.card.id});
+    return {ok:true,n,killed:0};
+  }
+  if(action==='graveMagicCopy'){
+    const h=foe.grave.findLast(h=>S.cards[h.id].t==='M'),F=me.field,at=ctx.mslot==null?-1:ctx.mslot+1,end=F.findIndex((x,i)=>!x&&i>=at);
+    if(!h||at<0||end<0)return {ok:false,n:0,killed:0};
+    for(let i=end;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}
+    F[at]={kind:'M',card:{id:h.id,k:S.uid++,made:true},slot:at,owner,lv:S.cards[h.id].lv||0,acted:false,placedTurn:S.turn};H.ev({e:'magicMade',p:owner,id:h.id,slot:at});
+    return {ok:true,n:1,killed:0};
+  }
+  if(action==='terrainHandDifferenceSummon'){
+    const count=Math.abs(handCd(c,me).filter(d=>d.t==='L').length-handCd(c,foe).filter(d=>d.t==='L').length);
+    for(let i=0;i<count;i++){const k=createCard(S,H,owner,'next_ally_field_unit','고블린자폭병',{...ctx,mslot:ctx.mslot==null?undefined:ctx.mslot+i});if(!k)break;n+=k;}
+    return {ok:true,n,killed:0};
+  }
   if(action==='graveVampireBoost'){
     const h=me.grave.findLast(x=>x!==ctx.sourceCard),d=h?(h.lvOv??S.cards[h.id].lv??0):0;
     const T=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&(u.gsk?.name||cdOf(c,u).sk||'').split('/').some(s=>s.startsWith('흡혈')));

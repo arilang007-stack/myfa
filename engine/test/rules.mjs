@@ -3766,4 +3766,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   Q.hand=[card('A3'),card('E1'),card('I'),card('A2'),card('A2'),null];fire(ids[4]);eq('117 레벨≤3 마법·인첸트 빈칸만큼',[...Q.hand.map(h=>h?.id||null)],[null,null,'I',null,'A2',null]);
   eq('117 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
 }
+// 묶음 118: 조건 소환·장착·복제
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M01219','M01128','M01719','M01470','M00524'];
+  const S=setup();S.cards={...T,U:{...T.U,race:'리자드'},V:{...T.V,race:'리자드'},G:{...T.K,n:'고블린자폭병'},COR:{...T.I,n:'푸른산호뿔'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv};return p.field[slot];},equip:(u,id)=>u.item=card(id)};
+  const fire=(id,mslot=0)=>runEffects(S,H,id,0,['activated'],{src:id,mslot});
+  fire(ids[0]);eq('118 첫 리자드 복제',P.field[2]?.card.id,'U');
+  Q.field[2].item=card('I');fire(ids[4]);eq('118 아이템 적 유닛 원본 복제 행동불능',[P.field[3]?.card.id,P.field[3]?.acted],['V',true]);
+  fire(ids[3]);eq('118 리자드 전부 장착',P.field.slice(0,4).map(x=>x.item?.id),['COR','COR','COR','COR']);
+  P.field.fill(null);Q.grave=[card('A3'),card('K')];fire(ids[1]);eq('118 적 소각장 최상단 마법 복제',[P.field[1]?.card.id,Q.grave.length],['A3',2]);
+  P.hand=[card('L'),card('L'),null,null,null,null];Q.hand=Array(6).fill(null);fire(ids[2]);eq('118 지형 수 차이 소환',P.field.slice(1,4).map(x=>x?.card.id),['G','G','A3']);
+  eq('118 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
