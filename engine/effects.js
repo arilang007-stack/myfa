@@ -61,6 +61,9 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='activated'&&!cond&&target==='ally_empty_slot'&&op==='create_card'&&row[5]==='instant'&&/^card=[^;]+;count=아군 필드 빈 공간 수;to=next$/.test(value))
+    return [tr,cond,target,op,value.replace(/;to=next$/,';to=next_location'),...row.slice(5)];
+
   if(tr==='passive'&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&value.includes('(고정)')){
     const parts=value.split(';');
     if(parts.every(x=>/^(ap|dp|hp)=(?:[+-]?\d+|\d+\(고정\))$/.test(x)))
@@ -2841,6 +2844,12 @@ function boardAction(row) {
     if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
   }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='create_card'){
+    if(target==='next_ally_field_unit'&&cond==='아군 지형 수 ≤ 적군 지형 수'&&/^card=[^;]+;count=1;to=next_location$/.test(value)&&cardArg(value.split(';')[0],'U'))return 'terrainCountSummon';
+    if(target==='last_ally_field_unit'&&cond==='아군 백필드 물 속성 지형 수=9'&&/^card=[^;]+;count=1;to=맨 뒤$/.test(value)&&cardArg(value,'U'))return 'waterNineSummon';
+    if(target==='last_ally_field_unit'&&cond==='적군 필드 유닛 1 레벨=아군·적군 핸드 빈 공간 수의 합'&&value==='card=적군 필드 유닛 1 복사;to=아군 필드 맨 뒤;state=행동가능')return 'handSpaceCopy';
+    if(target==='next_ally_field_unit'&&cond==='생성 수=ceil(적군 필드 마법 1 레벨/2)'&&/^card=[^;]+;count=ceil\(적군 필드 마법 1 레벨\/2\);to=아군 필드 다음 위치$/.test(value)&&cardArg(value.split(';')[0],'U'))return 'halfMagicSummon';
+  }
   if(op==='destroy'&&target==='all_enemies'&&cond==='적군 유닛 레벨 ≤ min(아군 필드 빈 공간 수, 아군 필드 카드 수)'&&value==='condition=레벨이 위 기준 이하인 적군 유닛 전체')return 'huntLevel';
   if(op==='destroy'&&target==='enemy_field_unit_1'&&cond==='적군 유닛 이름 글자 수=아군 핸드 남은 암흑 카드 수'&&!value)return 'nameDestroy';
   if(op==='destroy'&&target==='enemy_field_unit_lowest_level'&&!cond&&value==='selection=최저 레벨 유닛 1')return 'lowestDestroy';
@@ -2875,6 +2884,17 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='terrainCountSummon'||action==='waterNineSummon'||action==='handSpaceCopy'||action==='halfMagicSummon'){
+    if(action==='terrainCountSummon'&&me.back.length>foe.back.length||action==='waterNineSummon'&&me.back.filter(x=>S.cards[x.id].at==='물').length!==9)return {ok:false,n:0,killed:0};
+    const src=fieldU(foe)[0];
+    if(action==='handSpaceCopy'&&(!src||src.lv!==HAND_SIZE*2-handCount(me)-handCount(foe)))return {ok:false,n:0,killed:0};
+    const count=action==='halfMagicSummon'?Math.ceil((foe.field.find(x=>x?.kind==='M')?.lv||0)/2):1;
+    for(let i=0;i<count;i++){
+      const k=createCard(S,H,owner,row[2],row[4].split(';')[0],{...ctx,...(action==='handSpaceCopy'?{copyId:src.card.id}:{}) ,mslot:ctx.mslot==null?undefined:ctx.mslot+i});
+      if(!k)break;n+=k;
+    }
+    return {ok:true,n,killed:0};
+  }
   if(action==='soulSlotStun'||action==='lastStun'){
     const u=action==='soulSlotStun'?foe.field[me.soul.t-1]:fieldU(foe).at(-1);
     if(u?.kind!=='U')return {ok:false,n:0,killed:0};

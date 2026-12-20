@@ -3705,4 +3705,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   put(S,1,'V',0);put(S,1,'U',1);fire(ids[4]);eq('113 빈칸과 카드 수 중 작은 값 이하',[Q.field[0],Q.field[1],Q.field[4]?.lv],[null,null,3]);
   eq('113 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
+// 묶음 114: 조건 소환 및 위치 지정
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00249','M01195','M00894','M00938','M01209'];
+  const S=setup();S.cards={...T,U:{...T.U,lv:2},UNI:{...T.U,n:'유니콘'},DR:{...T.U,n:'화룡'},ROOT:{...T.U,n:'루트포레스트'},CALL:{...T.A2,n:'신의외침'},W:{...T.L,at:'물'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv};return p.field[slot];}};
+  const fire=(id,slot=0)=>runEffects(S,H,id,0,['activated'],{src:id,mslot:slot});
+  P.back.push(card('L'));fire(ids[0]);eq('114 지형 더 많으면 불발',P.field[1],null);
+  P.back.pop();fire(ids[0]);eq('114 유니콘 다음 위치',P.field[1]?.card.id,'UNI');
+  P.back=Array.from({length:9},()=>card('W'));fire(ids[1]);eq('114 물 지형9 화룡 맨 뒤',P.field[2]?.card.id,'DR');
+  H.summon(Q,'U',0,{});P.hand=Array.from({length:6},()=>card('I'));Q.hand=[card('I'),card('I'),card('I'),card('I'),null,null];fire(ids[2]);eq('114 핸드 빈칸2 복사',[P.field[3]?.card.id,P.field[3]?.acted],['U',false]);
+  P.field.fill(null);Q.field[1]={kind:'M',card:card('A3'),lv:3,slot:1,owner:1};fire(ids[3]);eq('114 마법 레벨3 두 장 다음 위치',P.field.slice(1,3).map(x=>x?.card.id),['ROOT','ROOT']);
+  P.field.fill(null);fire(ids[4]);eq('114 마법 4장 생성 및 원 슬롯 빈칸',P.field.map(x=>x?.card.id||null),[null,'CALL','CALL','CALL','CALL']);
+  eq('114 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
