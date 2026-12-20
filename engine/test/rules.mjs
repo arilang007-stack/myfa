@@ -2787,4 +2787,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,u,v,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:1});
   eq('55 표기 변형도 상대 슬롯 맨 위만 제거',[Q.ench[1].length,Q.grave.at(-1)===a.card],[0,true]);eq('55 지원 판정',supported(r,'U'),true);
 }
+// 묶음 56: 핸드 유닛 및 아이템의 비용 감소, 최소값과 우선순위
+{
+  const {runEffects}=await import('../effects.js');
+  const r=['activated','','ally_hand_all','modify_unit_soul','유닛·아이템 소환소울-1; 무소울부터, 최소 1소울','instant','TEST56','S'];
+  const S=setup();S.cards={...T,V:{...T.V,lv:3,cost:{a:{불:1},t:3}},I:{...T.I,lv:2,cost:{a:{물:2},t:2}}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+  P.hand=[card('L'),card('V'),card('I'),card('A2'),card('K'),null];
+  runEffects(S,H,'U',0,['activated'],{self:u,src:'U',only:new Set([0])});
+  eq('56 무소울 우선 및 없으면 유소울 감소',P.hand.slice(1,3).map(h=>[h.lvOv,h.costOv]),[[2,{a:{불:1},t:2}],[1,{a:{물:1},t:1}]]);
+  eq('56 지형 마법 제외 및 최소 비용',[P.hand[0].costOv,P.hand[3].costOv,P.hand[4].lvOv],[undefined,undefined,1]);
+  eq('56 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

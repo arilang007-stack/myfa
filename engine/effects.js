@@ -2920,7 +2920,7 @@ function handTargets(S, owner, target, op, ok = () => true) {
   const m = target.match(HANDT); if (!m) return [];
   const P = S.players[m[1] === 'ally' ? owner : 1 - owner];
   const needU = m[2] === 'unit_one' || ['modify_stats', 'set_stats'].includes(op);
-  const L = handCards(P).filter(h => { const t = S.cards[h.id].t; return (needU ? t === 'U' : t !== 'L') && ok(h); });
+  const L = handCards(P).filter(h => { const t = S.cards[h.id].t; return (needU ? t === 'U' : op==='modify_unit_soul' ? ['U','I'].includes(t) : t !== 'L') && ok(h); });
   return m[2] === 'all' ? L : L.slice(0, 1);
 }
 const HAND_DUR = /^(hand_then_1turn|instant|n_turns:\d+|permanent|persistent|this_attack)$/;
@@ -2936,6 +2936,7 @@ function handParse(op, value, dur) {
   if (!HAND_DUR.test(dur || '')) return null;
   if (op === 'modify_stats' || op === 'set_stats') return parseStatValue(value);
   if (op === 'modify_level') return lvArg(value);
+  if(op==='modify_unit_soul'&&value==='유닛·아이템 소환소울-1; 무소울부터, 최소 1소울'&&dur==='instant')return {d:-1,min:1};
   if (op === 'destroy' || op === 'discard_card') return HAND_KILL.test(value.trim()) ? { kill: true, ...(/아이템/.test(value) ? { item: true } : {}) } : null;
   if (op === 'modify_game_turn') { const mm = value.trim().match(/^발동시점=(공방|공격|방어)턴$/); return mm ? { tm: mm[1] } : null; }   // 3-19: 핸드 마법의 발동시점 변경
   if (op === 'transform_card' && /^item=[^=;,·()]+$/.test(value.trim())) { const n = value.trim().slice(5); return nameId(n) ? { to: nameId(n), item: true } : null; }   // 3-13: 핸드 아이템 1장을 이 아이템으로
@@ -2947,7 +2948,7 @@ function handApply(S, H, owner, target, h, op, value, dur) {
   const perm = /^(permanent|persistent)$/.test(dur);
   if (a.tm) h.tmOv = a.tm;
   else if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) if (!(op === 'modify_stats' && a[k].op === '=' && a[k].v === 0)) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
-  else if (op === 'modify_level') {
+  else if (op === 'modify_level' || op==='modify_unit_soul') {
     const cd = S.cards[h.id], c0 = h.costOv || cd.cost || { a: {}, t: cd.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t };
     let lv = h.lvOv ?? (cd.lv || 0);
     if (a.d < 0) for (let i = 0; i < -a.d && lv > a.min; i++) {      // 무소울부터 깎고, 없으면 속성 소울
