@@ -3007,4 +3007,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('72 모두 뒷면 '+label,[[0,0],[false,false],[0,1],[1,1],[]].map(x=>run(label,x)),[[true,0],[true,0],[true,5],[true,5],[true,5]]);
   eq('72 기존 전체 앞면 유지',[[1,1],[1,0],[]].map(x=>run('자신의 코인 전부 앞면',x)),[[true,0],[true,5],[true,5]]);
 }
+// 묶음 73: 기존 다음 턴 속성 자원 예약의 자연어 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,n)=>{
+    const r=['on_attack','','own_player','generate_soul',label,'instant','TEST73',''];
+    const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const P=S.players[0],u=P.field[0],before=JSON.stringify(P.soul),t=P.nextSoul.t;
+    P.nextSoul.a.불=2;runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+    eq('73 속성별 예약량 '+label,P.nextSoul.a,{불:2+n,물:n,숲:n,금속:n,대지:n,빛:n,암흑:n});
+    eq('73 기존 총량·현재 자원 유지 '+label,[P.nextSoul.t,JSON.stringify(P.soul),supported(r,'U')],[t,before,true]);
+  };
+  run('다음 턴 모든 속성 유소울 각 1',1);run('다음턴 모든 속성 유소울 각 2',2);run('type=모든 속성;count=1;when=next_turn',1);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
