@@ -4422,4 +4422,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);const P=S.players[0],H={stat,ev:e=>S.log.push(e)};
  P.grave=[];runEffects(S,H,'M03612',0,['activated'],{src:'M03612'});eq('156 엘프 없으면 소각장 생성 안 함',P.grave.length,0);
 }
+// 묶음 161: 손에서 직접 버린 아이템의 아군 HP 증가
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'I'+String(1656+i).padStart(5,'0'));initCards(cards,real);eq('161 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],h=handAdd(P,card(ids[0]));
+ act(S,{t:'burn',h});eq('161 아군 두 유닛 HP 증가',[stat(P.field[0],'hp'),stat(P.field[1],'hp')],[10,10]);eq('161 소각장 이동',P.grave.at(-1).id,ids[0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

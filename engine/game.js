@@ -252,7 +252,8 @@ export function act(S, a) {
       if (cd.mark === '1') P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
       if ((cd.t === 'U' || cd.t === 'I') && cd.cost && Object.keys(cd.cost.a || {}).length >= 2)   // 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11). 속성 소울 1 = 속성 1 + 총 1
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
-      ev(S, { e: 'burn', p: P.i, id: c.id }); break;
+      ev(S, { e: 'burn', p: P.i, id: c.id });
+      runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
     }
     case 'terrain': {
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;

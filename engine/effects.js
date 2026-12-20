@@ -154,6 +154,10 @@ function bindGroupCount(row) {
   return [trigger,'',target,op,value.replace(/N/g,'(동일'+m[1]+'아군필드유닛수자신제외)'),...row.slice(5)];
 }
 // game.js의 burn 기본 규칙(듀얼·1차 강화)을 명시한 설명행.
+function discardHpPlan(row,t=null){
+  const [tr,cond,target,op,value,dur]=row;
+  return (!t||t==='I')&&tr==='on_discard'&&cond==='아군 핸드에서 소각장으로 버릴 때'&&target==='all_allies'&&op==='modify_stats'&&value==='hp=+1'&&dur==='n_turns:1';
+}
 function discardSoulDescription(row,t=null){
   const [tr,cond,target,op,value,dur]=row;
   if(t&&!['I','U'].includes(t)||tr!=='on_discard'||target!=='own_player'||op!=='generate_soul'||dur!=='instant')return false;
@@ -179,7 +183,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(soulStatusDescription(row)||discardSoulDescription(row,t)||asjCoinDescription(row))return true;
+  if(soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -293,6 +297,11 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    if(discardHpPlan(row,S.cards[cardId].t)){
+      const P=S.players[owner],h=ctx.sourceCard,T=ctx.fromHand&&h?.id===cardId&&P.grave.includes(h)?fieldU(P):[];
+      for(const u of T)mod(H,u,'hp',1,false,{until:'turn'});
+      H.ev({e:'effect',id:cardId,eff:eid,op,n:T.length});continue;
+    }
     if(clanStatusPlan(row)){
       const u=ctx.self,st=ctx.activeStatus,P=S.players[owner],aff=u&&cdOf({S},u).aff;
       const ok=!!(u&&st?.name==='클랜'&&P.field[u.slot]===u);
