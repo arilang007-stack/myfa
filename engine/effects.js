@@ -783,14 +783,16 @@ function buildRule(row) {
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
   }
-  if(trigger==='on_destroy'&&target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&
-      /^자신파괴(?:시)?$/.test(cond.replace(/\s+/g,''))&&value.replace(/\s+/g,'')==='자신과같은소속'){
+  if(target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&
+      ((trigger==='on_destroy'&&/^자신파괴(?:시)?$/.test(cond.replace(/\s+/g,'')))||
+      (trigger==='on_attack'&&/^AP(?:≥|>=)1$/.test(cond.replace(/\s+/g,''))))&&
+      /^자신과(?:같은|동일한)소속$/.test(value.replace(/\s+/g,''))){
     const make=(c,me,H)=>{
       const aff=cdOf(c,me).aff,h=handTargets(c.S,me.owner,target,op)[0];
       if(!aff||aff==='없음'||!h)return 0;
       h.affOv=aff;H.ev({e:'handAffiliation',p:me.owner,id:h.id,aff});return 1;
     };
-    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    return {phase:trigger==='on_attack'?'pre':'post',atoms:[],tfs:[],gate:trigger==='on_attack',needFoe:false,target:'own_player',make};
   }
   // 구조화된 이름 조건과 값의 이름이 일치할 때만 기존 소각장 객체를 덱으로 이동.
   if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'){

@@ -2812,4 +2812,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.cards.V.rk='C';fire();eq('57 경계 등급 포함',[stat(v,'ap'),stat(v,'dp'),stat(v,'hp')],[0,0,1]);
   v.mods=[];S.cards.V.rk='S';fire();eq('57 상위 등급 포함',stat(v,'hp'),1);eq('57 지원 판정',supported(r,'U'),true);
 }
+// 묶음 58: 공격 조건에서 현재 소속을 핸드 첫 유닛에 전달
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1','ally_hand_unit_one','change_affiliation','자신과 동일한 소속','permanent','TEST58',''];
+  const S=setup();S.cards={...T,U:{...T.U,aff:'시험소속'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+  P.hand=[card('L'),card('I'),card('V'),card('K'),null,null];u.card.affOv='현재소속';
+  const fire=n=>runSkills(S,H,u,null,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});
+  fire(0);eq('58 공격 하한 미달',P.hand[2].affOv,undefined);
+  fire(1);eq('58 처음 유닛만 현재 소속 적용',[P.hand[2].affOv,P.hand[3].affOv,P.hand[1].affOv],['현재소속',undefined,undefined]);
+  eq('58 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
