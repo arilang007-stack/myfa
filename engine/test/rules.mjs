@@ -4795,4 +4795,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=id=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],before=JSON.stringify(P.soul);P.nextSoul={a:{불:2},t:3};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',{ap0:new Map([[u,0]]),lost:new Map()});return [P.nextSoul,JSON.stringify(P.soul)===before];};
  for(const id of ids)eq('209 방어시 다음턴 7속성 '+id,fire(id),[{a:{불:3,물:1,숲:1,금속:1,대지:1,빛:1,암흑:1},t:3},true]);
 }
+// 묶음 210: AP 홀짝 예측
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03513','U03736'];initCards(cards,real);eq('210 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;v.base.ap=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,a]]),lost:new Map()});return stat(v,'ap');};
+ eq('210 같은 홀짝 및 AP조건',[fire(ids[0],3,5),fire(ids[1],4,2),fire(ids[0],3,4),fire(ids[1],0,2)],[0,0,4,2]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
