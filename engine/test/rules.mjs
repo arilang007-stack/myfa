@@ -2943,4 +2943,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('67 DP 하한 '+label,[0,1,3,null].map(dp=>run(label,dp)),[[true,1,9],[true,2,11],[true,2,11],[true,1,9]]);
   eq('67 기존 0 하한 유지',run('상대 DP가0 이상',0),[true,2,11]);
 }
+// 묶음 68: 등록 상태의 이름 표기 및 실제 발동 상태 확인
+{
+  const {giveStatus}=await import('../effects.js');
+  const r=['on_status_start','하급 강화','self','modify_stats','ap=+3;hp=+2','n_turns:1','TEST68',''];
+  const run=name=>{
+    const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0];
+    giveStatus(S,{stat,ev:e=>S.log.push(e)},u,name,2,'U',r[6]);
+    return [supported(r,'U'),stat(u,'ap'),stat(u,'hp')];
+  };
+  eq('68 등록 상태 이름 정상 발동',run('하급강화'),[true,4,11]);
+  eq('68 다른 상태에는 발동하지 않음',run('상급강화'),[true,1,9]);
+  eq('68 미등록 이름 제외',parseCond('미등록 시험 이름',true),null);
+  eq('68 비상태 행의 이름은 조건으로 읽지 않음',parseCond('하급 강화',false),null);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

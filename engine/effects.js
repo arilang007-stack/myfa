@@ -1285,6 +1285,8 @@ export function parseCond(cond, st = false) {
     const a = raw.replace(/\s+/g, '');
     if (!a) continue;
     if (st && !/^(when|target_if|select)\(/.test(a) && /^((상태|status)=.+|.+상태(부여|발동시?|해제시?|보유|중)?|해당상태보유)$/.test(a)) continue;
+    // 등록된 상태 이름만 적힌 행은 실제로 발동한 상태와 일치해야 한다.
+    if(st&&Object.hasOwn(STATUS,a)){K.checks.push(c=>ST(c.stName||'')===a);continue;}
     if(/^select\(/.test(a)){
       const m=a.match(/^select\((.+)\)$/),sel=m&&selectionCondition(m[1]);
       if(!sel||K.selection){ok=false;break;}K.selection=sel;continue;
@@ -1305,7 +1307,7 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, stName:ctx.stName, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
