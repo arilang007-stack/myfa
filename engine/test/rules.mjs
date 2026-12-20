@@ -3458,4 +3458,26 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.cards.U.n='북해의병사';fire();eq('99 카드명별 매핑',calls.at(-1),[2,'Y2']);
   S.cards.U.rk='B';fire();eq('99 해당 랭크 아니면 불발',calls.length,2);
 }
+// 묶음 100: 마법 대상 구별, 현재 수량 및 소각장 이동.
+{
+  const {runEffects}=await import('../effects.js');
+  const rs=[
+    ['activated','','all_allies','apply_status','status=행동불능;target=아군 필드 마법 카드','n_turns:1','TEST100A',''],
+    ['activated','','both_sides','destroy','targets=아군 필드 유닛1;적 필드 마법1;mode=소멸','instant','TEST100B',''],
+    ['activated','적군 유닛 Lv=아군 LP 또는 적군 LP','all_enemies','destroy','selection=레벨이 아군 또는 적군 LP와 같은 적군 필드 유닛 전체','instant','TEST100C',''],
+    ['activated','피해량=적군 유닛 수','all_enemies','deal_damage','damage=적군 필드 유닛 수;target_condition=적군 장비 또는 마법 종류 유닛 각각','instant','TEST100D',''],
+    ['activated','','all_enemies','deal_damage','damage=아군 최고 레벨 야수1 AP-(아군 필드 유닛 수+적군 필드 유닛 수);order=DP→HP','instant','TEST100E','']
+  ];
+  const run=(i,prep)=>{
+    const S=setup();S.cards={...T,U:{...T.U,eq:['야수'],lv:3,st:'10 / 2 / 12'},V:{...T.V,eq:['장비'],lv:2,st:'2 / 2 / 12'},K:{...T.K,eq:['마법'],lv:1,st:'1 / 2 / ★12'}};S.effects={A3:[rs[i]]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'A2',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'U',1);put(S,1,'K',2);put(S,1,'D2',3);
+    const P=S.players[0],Q=S.players[1];if(prep)prep(P,Q);const H={stat,ev:e=>S.log.push(e),destroy:(p,u,why)=>{p.field[u.slot]=null;p.grave.push(u.card);}};
+    runEffects(S,H,'A3',0,['activated'],{src:'A3'});return [supported(rs[i],'M'),P,Q];
+  };
+  let [ok,P,Q]=run(0);eq('100 아군 마법만 행동불능',[ok,P.field[0].acted,P.field[2].acted,Q.field[3].acted],[true,false,true,false]);
+  [ok,P,Q]=run(1);eq('100 지정 카드만 소멸',[ok,P.field[0],P.grave.at(-1).id,Q.field[3],Q.grave.at(-1).id,Q.field[0].card.id],[true,null,'U',null,'D2','V']);
+  [ok,P,Q]=run(2,(p,q)=>{p.lp=2;q.lp=1;});eq('100 레벨이 LP와 같아도 보호 HP 유지',[ok,Q.field[0],Q.field[1].card.id,Q.field[2].card.id],[true,null,'U','K']);
+  [ok,P,Q]=run(3);eq('100 장비/마법 유닛에만 HP 피해 및 보호 HP',[ok,...Q.field.slice(0,3).map(t=>stat(t,'hp'))],[true,9,12,12]);
+  [ok,P,Q]=run(4);eq('100 최고 레벨 야수 AP에서 양측 수 차감 후 단계별 피해',[ok,...Q.field.slice(0,3).map(t=>[stat(t,'dp'),stat(t,'hp')])],[true,[0,8],[0,8],[0,12]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

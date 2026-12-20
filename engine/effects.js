@@ -2669,7 +2669,12 @@ function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(statusEndEquip(row))return 'statusEquip';
   if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
+  if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='destroy'&&target==='both_sides'&&!cond&&value==='targets=아군 필드 유닛1;적 필드 마법1;mode=소멸')return 'dualVanish';
+  if(op==='destroy'&&target==='all_enemies'&&cond==='적군 유닛 Lv=아군 LP 또는 적군 LP'&&value==='selection=레벨이 아군 또는 적군 LP와 같은 적군 필드 유닛 전체')return 'lpLevelDestroy';
+  if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=적군 유닛 수'&&value==='damage=적군 필드 유닛 수;target_condition=적군 장비 또는 마법 종류 유닛 각각')return 'abilityCountDamage';
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=아군 최고 레벨 야수1 AP-(아군 필드 유닛 수+적군 필드 유닛 수);order=DP→HP')return 'beastLevelDamage';
   if (op === 'modify_coin' && target === 'both_sides' && !cond && value === 'paired_slot_coin_count=swap') return 'coinSwap';
   if (op === 'move_card' && target === 'all_enemies' && !cond && value === 'pattern=좌우대칭;preserve_action_state=true') return 'mirror';
   if (op === 'remove_ability' && target === 'enemy_player' && cond.replace(/\s+/g, '') === '마법발동후' && value === 'hero_ability=첫 번째 적 히어로 능력 제거') return 'heroRemove';
@@ -2682,6 +2687,32 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='magicStun'){
+    for(const m of me.field)if(m?.kind==='M'){m.acted=true;n++;}return {ok:true,n,killed:0};
+  }
+  if(action==='dualVanish'){
+    const u=fieldU(me)[0],m=foe.field.find(x=>x?.kind==='M');
+    if(u){H.destroy(me,u,'effect');n++;}
+    if(m){foe.field[m.slot]=null;foe.grave.push(m.card);H.ev({e:'magicGone',p:foe.i,id:m.card.id});n++;}
+    return {ok:true,n,killed:n};
+  }
+  if(action==='lpLevelDestroy'){
+    for(const u of fieldU(foe))if((u.lv===me.lp||u.lv===foe.lp)&&!hpProtected(u)){H.destroy(foe,u,'effect');n++;}
+    return {ok:true,n,killed:n};
+  }
+  if(action==='abilityCountDamage'||action==='beastLevelDamage'){
+    const T=fieldU(foe),A=fieldU(me);let damage=T.length;
+    if(action==='beastLevelDamage'){
+      const x=A.filter(u=>(cdOf(c,u).eq||[]).includes('야수')).sort((a,b)=>b.lv-a.lv)[0];
+      if(!x)return {ok:true,n:0,killed:0};
+      damage=Math.max(0,H.stat(x,'ap')-A.length-T.length);
+    }
+    for(const u of T){
+      if(action==='abilityCountDamage'&&!(cdOf(c,u).eq||[]).some(k=>k==='장비'||k==='마법'))continue;
+      apply(S,H,u,'deal_damage','damage='+damage+';order='+(action==='beastLevelDamage'?'DP→HP':'HP'),'instant',{});n++;
+    }
+    return {ok:true,n,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
   if(action==='statusEquip'){
     const p=statusEndEquip(row),u=ctx.self||ctx.unit;
     if(ST(ctx.stName||'')!==p.name||!u||me.field[u.slot]!==u)return {ok:false,n:0,killed:0};
