@@ -2829,6 +2829,14 @@ function duplicateStatusItem(row,rows){
 }
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
+  if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 유닛이 일루전 종족'&&value==='ap=+코인수;hp=+코인수'&&dur==='n_turns:1')return 'slotIllusionCoins';
+    if(target==='all_allies'&&op==='modify_stats'&&cond==='대상 수=아군 핸드 빈공간 수'&&value==='ap=+슬롯 코인수;count=아군 핸드 빈공간 수'&&dur==='n_turns:1')return 'slotCoinBoost';
+    if(target==='all_allies'&&op==='modify_stats'&&cond==='대상 수=슬롯 레벨'&&value==='ap=-슬롯 레벨;dp=-슬롯 레벨;count=슬롯 레벨'&&dur==='n_turns:1')return 'slotLevelCut';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='대상 수=슬롯 마법 레벨'&&value==='dp=+2;hp=+2;count=슬롯 마법 레벨'&&dur==='n_turns:1')return 'slotMagicBoost';
+    if(target==='slot_unit'&&op==='deal_damage'&&!cond&&value==='physical=게임 턴 일의자리수'&&dur==='instant')return 'slotTurnDamage';
+    if(target==='slot_unit'&&op==='set_stats'&&cond==='슬롯 유닛 AP와 HP 차이 ≥3'&&value==='ap=1;hp=1'&&dur==='n_turns:1')return 'slotApHpDifference';
+  }
   if(statusEndEquip(row))return 'statusEquip';
   if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
   if(trigger==='activated'&&target==='both_sides'&&op==='apply_status'&&!cond&&value==='status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛'&&dur==='n_turns:1')return 'terrainStun';
@@ -2950,6 +2958,19 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotIllusionCoins','slotCoinBoost','slotLevelCut','slotMagicBoost','slotTurnDamage','slotApHpDifference'].includes(action)){
+    const u=ctx.slotUnit;
+    if(!u||u.kind!==(action==='slotMagicBoost'?'M':'U'))return {ok:false,n:0,killed:0};
+    let T=[u],value=row[4],d=0;
+    if(action==='slotIllusionCoins'){if(!['일루전','일루젼'].includes(cdOf(c,u).race))return {ok:false,n:0,killed:0};d=coinCount(u.coinEff||u.coin||{});value='ap=+'+d+';hp=+'+d;}
+    if(action==='slotCoinBoost'){d=coinCount(u.coinEff||u.coin||{});T=fieldU(me).slice(0,HAND_SIZE-handCount(me));value='ap=+'+d;}
+    if(action==='slotLevelCut'){d=u.lv;T=fieldU(me).slice(0,d);value='ap=-'+d+';dp=-'+d;}
+    if(action==='slotMagicBoost'){T=fieldU(foe).slice(0,u.lv);value='dp=+2;hp=+2';}
+    if(action==='slotTurnDamage')value='physical_damage='+(S.turn%10);
+    if(action==='slotApHpDifference'&&Math.abs(H.stat(u,'ap')-H.stat(u,'hp'))<3)return {ok:false,n:0,killed:0};
+    for(const v of T)apply(S,H,v,row[3],value,row[5],ctx);
+    return {ok:true,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(action==='singleCruxEquip'){
     const T=fieldU(me);if(T.length!==1||cdOf(c,T[0]).aff!=='크룩스교국')return {ok:false,n:0,killed:0};
     H.equip(T[0],cardArg(row[4],'I'));return {ok:true,n:1,killed:0};

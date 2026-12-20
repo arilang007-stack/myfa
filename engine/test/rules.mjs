@@ -3843,4 +3843,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.deck=[];fire(ids[3]);eq('122 덱+핸드≤10 빈칸 채움',[handCount(P),P.field.map(t=>t?.card.id)], [6,['U','V','PVT','PVT','PVT']]);
   eq('122 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
 }
+// 묶음 123: 슬롯 기준 인첸트 수치
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00169','E00228','E00229','E00232','E00020','E00046'];
+  const S=setup();S.cards={...T,U:{...T.U,race:'일루젼',lv:2,st:'3 / 2 / 12',coin:'+C2 / 0 / 0'},V:{...T.V,st:'2 / 1 / 9'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',3);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);put(S,1,'D2',3);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],w=P.field[3],x=Q.field[0],y=Q.field[1],z=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  fire(ids[0]);eq('123 일루전 코인수 강화',[stat(u,'ap'),stat(u,'hp')],[5,14]);
+  P.hand=[card('I'),card('I'),card('I'),card('I'),null,null];fire(ids[1]);eq('123 빈 핸드2 AP 강화',[stat(u,'ap'),stat(v,'ap'),stat(w,'ap')],[7,4,2]);
+  fire(ids[2]);eq('123 슬롯 레벨2 대상 AP DP 감소',[stat(u,'ap'),stat(v,'dp'),stat(w,'ap')],[5,-1,2]);
+  fire(ids[3],Q.field[3]);eq('123 마법레벨2 적 강화',[stat(x,'dp'),stat(y,'hp'),stat(z,'hp')],[3,11,9]);
+  S.turn=7;fire(ids[4]);eq('123 턴7 물리피해',stat(u,'hp'),7);
+  fire(ids[5]);eq('123 공체차이2 미발동',[stat(u,'ap'),stat(u,'hp')],[5,7]);
+  fire(ids[5],v);eq('123 공체차이≥3 변경',[stat(v,'ap'),stat(v,'hp')],[1,1]);
+  eq('123 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
