@@ -706,6 +706,16 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='slot_enchant'&&op==='destroy'&&d==='instant'&&!cond&&value==='적 필드 슬롯의 인첸트 1'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[1-me.owner],slot=c.fx.foeSlot??c.foe?.slot;
+      if(c.foe?.owner!==P.i||!Number.isInteger(slot))return 0;
+      const e=P.ench?.[slot]?.pop();if(!e)return 0;
+      c.S.players[e.owner].grave.push(e.card);
+      H.ev({e:'disenchant',field:P.i,slot,owner:e.owner,id:e.card.id});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='ally_field_unit_1'&&op==='modify_stats'){
     const m=cond.replace(/\s+/g,'').match(/^AP또는HP가(\d+)이하인수치가있는아군필드유닛$/),v=value.match(/^ap=×([1-9]\d*);hp=×([1-9]\d*)$/),dur=combatDur(d);
     if(m&&v&&dur&&[+m[1],+v[1],+v[2]].every(Number.isSafeInteger)){

@@ -2763,4 +2763,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   v.noAbility=true;fire();eq('53 능력 제거 유닛 제외',stat(u,'hp'),10);
   eq('53 지원 판정',supported(r,'U'),true);
 }
+// 묶음 54: 전투 상대 슬롯의 맨 위 인첸트 하나를 소유자 소각장으로
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','','slot_enchant','destroy','적 필드 슬롯의 인첸트 1','instant','TEST54',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[2],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map(),foeSlot:2};
+  P.field[0]=null;const a={card:card('E2'),owner:1},b={card:card('E1'),owner:0},other={card:card('E3'),owner:1};Q.ench[2]=[a,b];Q.ench[0]=[other];
+  runSkills(S,H,u,null,['on_destroy'],null,fx);eq('54 상대가 없으면 불발',Q.ench[2].length,2);
+  runSkills(S,H,u,v,['on_destroy'],null,fx);
+  eq('54 상대 슬롯 맨 위 한 장만 제거',[Q.ench[2],Q.ench[0]],[[a],[other]]);eq('54 인첸트 소유자의 소각장',[P.grave.at(-1)===b.card,Q.grave.includes(b.card)],[true,false]);
+  eq('54 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
