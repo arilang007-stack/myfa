@@ -540,6 +540,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
   }
   if (op === 'modify_stats' || op === 'set_stats') {
     if (op === 'set_stats' && target === 'self') {
+      const count=value.replace(/\s+/g,'').match(/^(ap|dp)=자신제외아군필드유닛수$/);
+      if(count)return {phase:'pre',run:(c,u,H)=>mod(H,u,count[1],fieldU(c.S.players[u.owner]).filter(x=>x!==u).length,true,dur)};
       const parts=value.split(';').map(x=>x.match(/^(ap|dp|hp)=(?:(?:기존 )?(AP|DP|HP)|(\d+))$/));
       if(parts.every(Boolean)&&parts.some(x=>x[2])&&new Set(parts.map(x=>x[1])).size===parts.length)
         return {phase:'pre',run:(c,u,H)=>{const vals=parts.map(x=>[x[1],x[2]?H.stat(u,x[2].toLowerCase()):+x[3]]);for(const [k,n] of vals)mod(H,u,k,n,true,dur);}};

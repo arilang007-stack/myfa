@@ -2981,4 +2981,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['HP 직접 피해=DP+자신 AP','HP 직접 피해=상대 DP+자신 AP'])
     eq('70 직접 피해 합산 '+label,[0,2,7].map(dp=>run(label,dp)),[[true,true,3],[true,true,5],[true,true,10]]);
 }
+// 묶음 71: 일반 아군 수량의 능력치 대입
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP 1이상','self','set_stats','dp=자신 제외 아군 필드 유닛 수','this_attack','TEST71',''];
+  const S=setup();S.cards={...T,U:{...T.U,st:'2 / 7 / 9'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],v=S.players[1].field[0];
+  const fire=()=>{u.mods=[];runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,2]]),lost:new Map()});return stat(u,'dp');};
+  eq('71 다른 아군 두 유닛',fire(),2);
+  P.field[2]={kind:'M',card:card('A2'),slot:2,owner:0};eq('71 비유닛 제외',fire(),1);
+  P.field[1]=null;eq('71 자신 및 적군 제외',fire(),0);
+  eq('71 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
