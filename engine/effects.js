@@ -432,6 +432,10 @@ function condAtom(a) {
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
   if(a==='상대유닛이섀도우능력보유')return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
+  if ((m=a.match(/^상대유닛([NCBAS])랭크(이상|이하)$/))) {
+    const order=['N','C','B','A','S'],min=order.indexOf(m[1]),ge=m[2]==='이상';
+    return {foe:true,f:c=>{const n=order.indexOf(cdOf(c,c.foe).rk);return n>=0&&(ge?n>=min:n<=min);}};
+  }
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
   if (/^(자신의HP감소|공격시HP감소)$/.test(a)) return {f:c=>(c.fx.lost.get(c.me)||0)>0};

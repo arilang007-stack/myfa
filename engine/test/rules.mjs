@@ -2799,4 +2799,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('56 지형 마법 제외 및 최소 비용',[P.hand[0].costOv,P.hand[3].costOv,P.hand[4].lvOv],[undefined,undefined,1]);
   eq('56 지원 판정',supported(r,'U'),true);
 }
+// 묶음 57: 상대 유닛 등급 하한 비교
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1; 상대 유닛 C랭크 이상','opponent','set_stats','ap=0;dp=0;hp=1','n_turns:1','TEST57',''];
+  const S=setup();S.cards={...T,V:{...T.V,st:'2 / 2 / 9',rk:'N'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+  const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
+  const fire=()=>runSkills(S,H,u,v,['on_attack'],'pre',fx);
+  fire();eq('57 하위 등급 제외',stat(v,'hp'),9);
+  S.cards.V.rk=undefined;fire();eq('57 등급 없음 제외',stat(v,'hp'),9);
+  S.cards.V.rk='C';fire();eq('57 경계 등급 포함',[stat(v,'ap'),stat(v,'dp'),stat(v,'hp')],[0,0,1]);
+  v.mods=[];S.cards.V.rk='S';fire();eq('57 상위 등급 포함',stat(v,'hp'),1);eq('57 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
