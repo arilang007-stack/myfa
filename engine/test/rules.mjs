@@ -2901,4 +2901,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('64 지원 판정 '+text,supported(r,'U'),true);
   }
 }
+// 묶음 65: 기존 동일 그룹 수량형 피해 감소에 종족 표기 추가
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','자신 제외 동일 종족 아군 필드 유닛 수','self','reduce_damage_taken','(동일 종족 유닛 수)','this_attack','TEST65',''];
+  const S=setup();S.cards={...T,U:{...T.U,race:'A',aff:'X'},V:{...T.V,race:'A',aff:'Y'},K:{...T.K,race:'B',aff:'X'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],v=S.players[1].field[0];
+  const fire=()=>{const fx={ap0:new Map(),lost:new Map(),reduce:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',fx);return fx.reduce;};
+  eq('65 종족만 비교, 아군만 자신 제외',fire(),1);
+  S.cards.K.race='A';eq('65 같은 종족 두 유닛',fire(),2);
+  S.cards.U.race='없음';eq('65 종족 없음',fire(),0);
+  eq('65 지원 판정',supported(r,'U'),true);
+  const bad=[...r];bad[4]='(동일 소속 유닛 수)';eq('65 범위 불일치 미지원',supported(bad,'U')!==true,true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
