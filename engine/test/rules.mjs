@@ -4705,4 +4705,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  eq('196 공포공격',[fire(ids[1],1),fire(ids[1],2),fire(ids[1],3)],[1,1,0]);
  eq('196 기술감지',[fire(ids[2],2,'광분공격'),fire(ids[2],2,'일반공격'),fire(ids[2],2,'광분공격',0)],[1,0,0]);
 }
+// 묶음 197: 다음 턴 자기 속성 소울 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00877','I00915'];initCards(cards,real);eq('197 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(2).fill(true));
+ const fire=(id,at,n)=>{const S=setup();S.cards={...T,U:{...T.U,at}};S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];u.item=card('I');P.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul);runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return [P.nextSoul,JSON.stringify(P.soul)===now];};
+ eq('197 불 속성',fire(ids[0],'불',1),[{a:{불:1},t:1},true]);eq('197 AP0',fire(ids[0],'불',0),[{a:{},t:0},true]);eq('197 무 속성',fire(ids[1],'무',1),[{a:{},t:1},true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
