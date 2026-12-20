@@ -3606,4 +3606,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   run(0);eq('107 AP0 미발동',P.hand[0].hm,undefined);run(2);eq('107 같은 종족 아군 필드 및 핸드만 강화',[stat(u,'ap'),stat(v,'ap'),P.hand[0].hm?.length,P.hand[1].hm],[2,3,2,undefined]);
   eq('107 지원 확인',[a,b,c,d].map(r=>supported(r,'M')).concat(supported(e,'U')),[true,true,true,true,true]);
 }
+// 묶음 108: 열사 상태 소울코스트마다 유소울에서 유지비 전환.
+{
+  const {giveStatus,statusTick,upkeepOf,runEffects}=await import('../effects.js');
+  const r=['on_soul_cost','열사상태 보유','self','convert_soul','from=유소울;to=유지비;count=1','instant','TEST108',''];
+  const m=['activated','','all_enemies','apply_status','status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체','persistent','TEST108M',''];
+  const S=setup();S.cards={...T,U:{...T.U,at:'불',lv:3,up:0,cost:{a:{불:3},t:3}}};S.effects={U:[r],A2:[m]};initCards(S.cards,S.effects);S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);
+  const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+  giveStatus(S,H,u,'열사',2,'U','TEST108');
+  eq('108 즉시 미전환',[supported(r,'U'),supported(m,'M'),upkeepOf(S,u)],[true,true,0]);
+  runEffects(S,H,'U',0,['on_soul_cost'],{self:u,tick:true});statusTick(S,H);
+  eq('108 첫 코스트 전환',[upkeepOf(S,u),u.soulOv,u.lv],[1,{a:{불:2},t:3},3]);
+  statusTick(S,H);eq('108 두 번째 코스트 종료',[upkeepOf(S,u),u.soulOv.a.불,u.st.length],[2,1,0]);
+  statusTick(S,H);eq('108 종료 후 유지',upkeepOf(S,u),2);
+  runEffects(S,H,'A2',1,['activated'],{src:'A2'});statusTick(S,H);statusTick(S,H);
+  eq('108 마법 열사 및 유소울 0 하한',[upkeepOf(S,u),u.soulOv.a.불],[3,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

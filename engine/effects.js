@@ -162,6 +162,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
+  if(soulStatusDescription(row)==='열사')return true;
   if(statusTable(row)||clanStatusPlan(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -262,6 +263,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
+    if(soulStatusDescription(row)==='열사')continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -1641,6 +1643,7 @@ function swordStatusPlan(row){
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
 const STATUS = {
+  열사: {}, // 소울코스트 때만 변환
   소드마스터: {},
   결계해제: {}, // 인첸트 발동 페이즈의 공통 상태 효과
   하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
@@ -1660,6 +1663,7 @@ const STATUS = {
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
+  if(value==='status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체')value='status=열사';
   value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '').replace(/;condition=레벨≤6 및 특수기술 보유$/, '').replace(/;target=양 진영 필드 유닛 전체$/, '');   // 3-23: 거래성립(대상은 target 열이 이미 양 진영)   // 3-22/3-23: 조건 열이 대상 고르기를 이미 함(도깨비씨름·불가침조약): 조건 열이 대상 고르기를 이미 함(도깨비씨름)
   let m = value.match(/^status=([^;]+?)(;turns=\+?(\d+|무한턴))?$/);
   if (!m && /^[가-힣]+( [가-힣]+)?$/.test(value) && STATUS[ST(value)]) m = [null, value];   // "중급 중독"처럼 이름만 적힌 것(공통 상태 표에 있는 것만, 3-9)
@@ -1754,6 +1758,7 @@ export function statusTick(S, H) {
       if (!u || u.kind !== 'U') continue;
       for (const s of [...(u.st || [])]) {
         if (P.field[slot] !== u) break;
+        if(s.name==='열사')convertFieldSoul(S,H,u,false);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
       if (P.field[slot] === u) skillTick(S, H, u);
@@ -2116,8 +2121,29 @@ function selfGrant(fx, eid) {
 // 짧은 수식(값 칸) → (c, H) => 수. 모르는 낱말이 하나라도 있으면 null(그 행은 안 함).
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
-const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
-const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : (u.card.episodeBack?u.card.costOv:c.S.cards[u.card.id].cost); const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
+const upOf = (c, u) => upkeepOf(c.S,u);
+function fieldSoulBase(S,u){
+  const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
+  return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
+}
+function convertFieldSoul(S,H,u,toColor){
+  const k=fieldSoulBase(S,u),at=S.cards[u.card.id].at,colored=Object.values(k.a).reduce((a,b)=>a+b,0),up=upkeepOf(S,u);
+  if(toColor){
+    if(k.t<=colored||!['불','물','숲','금속','대지','빛','암흑'].includes(at))return 0;
+    k.a[at]=(k.a[at]||0)+1;if(up>0)u.upd=(u.upd||0)-1;
+  }else{
+    const a=k.a[at]>0?at:Object.keys(k.a).find(x=>k.a[x]>0);if(!a)return 0;
+    k.a[a]--;u.upd=(u.upd||0)+1;
+  }
+  u.soulOv=k;delete u.neutralAdd;
+  H.ev({e:'soulConvert',p:u.owner,slot:u.slot,toColor});return 1;
+}
+function soulStatusDescription(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr==='on_soul_cost'&&cond==='열사상태 보유'&&target==='self'&&op==='convert_soul'&&value==='from=유소울;to=유지비;count=1'&&dur==='instant')return '열사';
+  return null;
+}
+const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
 const handN = (c, P) => handCount(P);
 const QTY = [
   [/^체력코인수\(최대3\)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
