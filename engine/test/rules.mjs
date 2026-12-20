@@ -4503,4 +4503,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  P.hand=[a,null,b,c,null,null];P.field[0]=null;runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
  eq('169 무소울 우선',[a.lvOv,a.costOv],[2,{a:{불:1},t:2}]);eq('169 최소1 및 비대상',[b.lvOv,c.lvOv],[1,undefined]);eq('169 핸드 순서 보존',P.hand[2]===b,true);
 }
+// 묶음 170: 장착 중 DP★0 고정
+{
+ const {runEffects,symOf}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00120','I00159','I00195','I00243','I00267','I00513'];initCards(cards,real);eq('170 실제 6장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(6).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,st:'1 / 3 / 9'},I:cards[ids[0]]};S.effects={I:real[ids[0]].filter(r=>r[4]==='dp=★0')};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');
+ runEffects(S,H,'I',0,['passive'],{unit:u,src:'I'});eq('170 고정 0',[stat(u,'dp'),symOf(u,'dp')],[0,'★']);
+ u.mods.push({s:'dp',d:5,until:'turn'});eq('170 상승 무효',stat(u,'dp'),0);
+ u.mods=u.mods.filter(m=>m.src!=='I');u.item=null;eq('170 장착 해제 후 원래 기호',symOf(u,'dp'),'');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
