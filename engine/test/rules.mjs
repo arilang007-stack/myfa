@@ -4238,4 +4238,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.mods=[];P.hand=[];statusTick(S,H);eq('146 클랜 수 갱신',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[2,0,10]);
  initCards(cards,real);eq('146 실제 카드 전부 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(18).fill(true));
 }
+
+// 묶음 147: 파괴 시 자신의 레벨 이하 양쪽 유닛에게 기술 부여(분리된 두 행).
+{
+ const {runSkills,statusTick}=await import('../effects.js'),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+ const ids=Array.from({length:14},(_,i)=>'U'+String(5013+i).padStart(5,'0'));
+ const r=real[ids[0]].filter(r=>r[3]==='grant_skill');
+ const a=['on_attack','','self','set_attack_power','AP+DP+HP 합계','this_attack','TEST147','P'],b=['on_attack','','self','destroy','자신;mode=소멸','instant','TEST147','P'];
+ const S=setup();S.cards={...T,U:{...T.U,lv:2},K:{...T.K,lv:3},Z:{...T.U,sk:'자폭공격',lv:2}};S.effects={U:r,Z:[a,b]};initCards(S.cards,S.effects);
+ put(S,0,'U',0);put(S,0,'Z',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',1);
+ const P=S.players[0],Q=S.players[1],u=P.field[0],z=P.field[1],x=Q.field[0],H={stat,ev:e=>S.log.push(e)};
+ P.field[0]=null;runSkills(S,H,u,x,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+ eq('147 양 진영 동일 이하 레벨만',[z.gsk?.name,P.field[2].gsk?.name,x.gsk?.name,Q.field[1].gsk?.name],['자폭공격',undefined,'자폭공격',undefined]);
+ eq('147 두 행 중복 부여 없음',S.log.filter(e=>e.e==='grantSkill').length,2);
+ statusTick(S,H);eq('147 한 턴 뒤 해제',[z.gsk,x.gsk],[null,null]);
+ initCards(cards,real);eq('147 14장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(14).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

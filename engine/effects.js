@@ -853,11 +853,14 @@ function buildRule(row) {
   }
   if(trigger==='on_attack'&&target==='self'&&op==='set_attack_power'&&value==='AP+DP+HP 합계'&&d==='this_attack'&&!cond)
     return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{c.fx.power=STATS.reduce((n,k)=>n+H.stat(u,k),0);}};
-  if(trigger==='on_destroy'&&target==='all_allies'&&op==='grant_skill'&&cond.replace(/\s+/g,'')==='대상레벨<=자신레벨'&&value==='skill=자폭공격;filter=양측 필드 대상'&&d==='n_turns:1'&&GROUPS?.fx){
+  const bothExplode=target==='all_allies'&&cond.replace(/\s+/g,'')==='대상레벨<=자신레벨'&&value==='skill=자폭공격;filter=양측 필드 대상';
+  const splitExplode=['all_allies','all_enemies'].includes(target)&&cond.replace(/\s+/g,'')==='유닛레벨≤자신레벨'&&value==='skill=자폭공격';
+  if(trigger==='on_destroy'&&op==='grant_skill'&&(bothExplode||splitExplode)&&d==='n_turns:1'&&GROUPS?.fx){
     const available=Object.keys(GROUPS.src).some(id=>GROUPS.src[id].sk==='자폭공격'&&(GROUPS.fx[id]||[]).some(r=>r[0]==='on_attack'&&r[3]==='destroy'&&r[4]==='자신;mode=소멸'));
     if(available){
       const make=(c,me,H)=>{
-        const ts=c.S.players.flatMap(fieldU).filter(x=>x!==me&&x.lv<=me.lv);
+        const sides=bothExplode?c.S.players:[c.S.players[target==='all_allies'?me.owner:1-me.owner]];
+        const ts=sides.flatMap(fieldU).filter(x=>x!==me&&x.lv<=me.lv);
         for(const u of ts)grantSkill(c.S,H,u,'자폭공격',d,null);
         return ts.length;
       };
