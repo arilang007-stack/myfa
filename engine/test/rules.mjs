@@ -4298,4 +4298,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  giveStatus(S,H,u,'코인증여',3,null,null);runEffects(S,H,'U',0,['passive'],{self:u});eq('150 코인증여 중복 없음',[u.stCoin.ap,u.stCoin.hp,u.coinEff.ap.n,u.coinEff.hp.n],[2,2,3,3]);
  initCards(cards,real);eq('150 아홉 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(9).fill(true));
 }
+
+// 묶음 151: 전투 장착(처치, 복사, 랜덤)
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U03299','U03304','U04195','U05012','U06236','U07188'],S=setup();
+ const names=['산타의썰매','정령의갑주','고대의반지','고대의벨트','고대의신발','고대의검','고대의갑옷','고대의투구','용기의정령','지혜의정령','사랑의정령','산호창','거인의곤봉','붉은이슬','허수아비','모조단검'];
+ S.cards={...T,...Object.fromEntries(names.map((n,i)=>['IT'+i,{...T.I,n}])),...Object.fromEntries(ids.map(id=>[id,T.U]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id].filter(r=>r[3]==='equip_card')]));initCards(S.cards,S.effects);
+ put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e),equip:(u,id)=>u.item=card(id)};
+ const fire=(id,tr,phase=null,ap=1)=>{u.card.id=id;runSkills(S,H,u,v,[tr],phase,{ap0:new Map([[u,ap]]),lost:new Map()});};
+ Q.hand=[card('L'),card('IT4'),null,null,null,null];fire(ids[0],'on_attack','pre');eq('151 복사 적 핸드 유지',[u.item.id,Q.hand[1].id],['IT4','IT4']);
+ fire(ids[1],'on_kill');eq('151 처치 썰매',u.item.id,'IT0');v.lv=7;fire(ids[2],'on_kill');eq('151 레벨6 이상 투구',u.item.id,'IT7');
+ fire(ids[3],'on_attack','pre');eq('151 정령 랜덤 후보', ['IT8','IT9','IT10'].includes(u.item.id),true);
+ fire(ids[4],'on_attack','pre');eq('151 선물 공격 전 없음',v.item,undefined);fire(ids[4],'on_attack','post');eq('151 공격 후 지정 후보',['IT11','IT12','IT13','IT14','IT15'].includes(v.item.id),true);
+ fire(ids[5],'on_kill');eq('151 정령 갑주 장착',u.item.id,'IT1');fire(ids[3],'on_attack','pre',0);eq('151 AP0 미발동',u.item.id,'IT1');
+ initCards(cards,real);eq('151 실제 6장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

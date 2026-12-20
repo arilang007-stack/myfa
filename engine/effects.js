@@ -896,6 +896,27 @@ function buildRule(row) {
         return post((c,me,H)=>{const P=c.S.players[me.owner],i=next(P,me);if(i<0||!P.grave.some(h=>c.S.cards[h.id]?.t==='I'))return 0;const u=H.summon(P,cardArg('클락아울','U'),i,{});if(u&&P.field[i]===u)H.equip(u,cardArg('수리도구','I'));return 1;});
     }
   }
+
+  if(op==='equip_card'&&d==='instant'){
+    const cc=cond.replace(/\s+/g,''),at=trigger==='on_attack'&&cc==='AP≥1',kill=trigger==='on_kill'&&['적1파괴시','적유닛1파괴'].includes(cc);
+    const ready=(c,u)=>u&&c.S.players[u.owner].field[u.slot]===u;
+    const equip=(c,H,u,id)=>{if(!id||!ready(c,u))return 0;H.equip(u,id);return 1;};
+    const rule=(make,gate=false,phase='post',needFoe=false)=>({phase,atoms:[],tfs:[],gate,needFoe,target:'own_player',make});
+    if(kill&&target==='self'){
+      const id=cardArg(value,'I');
+      if(id&&/^(?:card=)?[^;]+$/.test(value))return rule((c,me,H)=>equip(c,H,me,id));
+      if(value==='레벨별 고대시리즈 아이템'){
+        const ids=['고대의반지','고대의벨트','고대의신발','고대의검','고대의갑옷','고대의투구'].map(n=>cardArg(n,'I'));
+        if(ids.every(Boolean))return rule((c,me,H)=>equip(c,H,me,ids[Math.min(6,c.foe?.lv||0)-1]),false,'post',true);
+      }
+    }
+    if(at&&target==='self'&&value==='copy=enemy_hand_item_one')return rule((c,me,H)=>equip(c,H,me,handCards(c.S.players[1-me.owner]).find(h=>c.S.cards[h.id]?.t==='I')?.id),true,'pre');
+    if(at){
+      const m=target==='self'?value.match(/^item=([^;]+);selection=random$/):target==='opponent'?value.match(/^random_one=([^;]+)$/):null;
+      const ids=m&&m[1].split(/[|,]/).map(n=>cardArg(n,'I'));
+      if(ids?.length&&ids.every(Boolean))return rule((c,me,H)=>{const u=target==='self'?me:c.foe;if(!ready(c,u))return 0;return equip(c,H,u,ids[Math.floor(c.S.rng.next()*ids.length)]);},true,target==='self'?'pre':'post',target==='opponent');
+    }
+  }
   if(trigger==='on_kill'&&d==='instant'){
     const cc=cond.replace(/\s+/g,'');
     const item=value.match(/^([^();]+)\(아이템\)$/);
