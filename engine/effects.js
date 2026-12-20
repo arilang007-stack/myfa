@@ -153,6 +153,16 @@ function bindGroupCount(row) {
   if(!m||trigger!=='activated'||target!=='self'||op!=='modify_stats'||!value.split(';').every(v=>/^(ap|dp|hp)=[+-]N$/.test(v)))return row;
   return [trigger,'',target,op,value.replace(/N/g,'(동일'+m[1]+'아군필드유닛수자신제외)'),...row.slice(5)];
 }
+// game.js의 burn 기본 규칙(듀얼·1차 강화)을 명시한 설명행.
+function discardSoulDescription(row,t=null){
+  const [tr,cond,target,op,value,dur]=row;
+  if(t&&!['I','U'].includes(t)||tr!=='on_discard'||target!=='own_player'||op!=='generate_soul'||dur!=='instant')return false;
+  return (cond==='핸드에서 소각장으로 버릴 때'&&value==='유소울=소환 소울 구성 속성별 1')
+    ||(cond==='핸드에서 소각장으로 버릴 경우'&&value==='type=소환 소울 구성 속성별 유소울;count=+1;when=this_turn')
+    ||(cond==='자신의 핸드에서 소각장으로 이동'&&value==='type=무소울;count=1;usable=true')
+    ||(cond==='해당 유닛 카드를 핸드에서 소각장으로 버림'&&value==='무소울=1;사용가능')
+    ||(cond==='1차 강화 유닛이 핸드에서 소각장으로 이동'&&value==='무소울=1;usable=true');
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -169,7 +179,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(soulStatusDescription(row))return true;
+  if(soulStatusDescription(row)||discardSoulDescription(row,t))return true;
   if(statusTable(row)||clanStatusPlan(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -277,7 +287,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(soulStatusDescription(row))continue; // 상태 틱에서 전환
+    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);

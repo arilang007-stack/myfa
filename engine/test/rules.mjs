@@ -4208,4 +4208,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));initCards(cards,real);
  eq('144 전체 16장 지원',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(16).fill(true));
 }
+
+// 묶음 145: 실제 듀얼/1차 강화 카드의 소각 효과, 중복 발동 없음.
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00377','I00378','I00379','I00380','I00381','I00382','I01483','I01484','I01485','I01486','I01487','I01488','I01489','U05600','U05897','U07954','U07955','U07956','U07957'];
+ for(const id of ids){
+   const S=newGame({cards:{...T,[id]:cards[id]},effects:{[id]:real[id]},decks:[Array(40).fill('L'),Array(40).fill('L')],seed:7});S.attacker=0;S.phase='atk';
+   const P=S.players[0],d=cards[id],attrs=Object.keys(d.cost.a),expected=attrs.length>=2?Object.fromEntries(attrs.map(k=>[k,1])):{};
+   const total=Object.keys(expected).length+(d.mark==='1'?1:0);
+   P.hand=[card(id),null,null,null,null,null];P.soul={a:{},t:0};
+   act(S,{t:'burn',h:0});runEffects(S,{ev:e=>S.log.push(e)},id,0,['on_discard'],{sourceCard:P.grave.at(-1)});
+   eq('145 실제 소각 '+id,[P.soul.a,P.soul.t,P.grave.at(-1).id],[expected,total,id]);
+ }
+ initCards(cards,real);eq('145 전체 19장 지원',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(19).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
