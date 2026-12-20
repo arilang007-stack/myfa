@@ -4582,4 +4582,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const ids=['U08223','U08224','U08227','U08228','U08229'];initCards(cards,real);eq('179 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
  for(const id of ids){const S=newGame({cards:{...T,[id]:cards[id]},effects:{[id]:real[id]},decks:[Array(40).fill('L'),Array(40).fill('L')],seed:7});S.attacker=0;S.phase='atk';const P=S.players[0];P.hand=[card(id),null,null,null,null,null];P.soul={a:{},t:0};act(S,{t:'burn',h:0});runEffects(S,{ev:e=>S.log.push(e)},id,0,['on_discard'],{sourceCard:P.grave.at(-1)});eq('179 소각 무소울1 '+id,[P.soul.t,P.grave.at(-1).id],[1,id]);}
 }
+// 묶음 180: 다음 턴 모든 속성 유소울
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U01197','U03991','U06519','U07379'];initCards(cards,real);eq('180 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.effects={U:real[ids[3]],V:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e)};
+ P.nextSoul={a:{},t:0};Q.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul),fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('180 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);const a=Object.fromEntries(['불','물','숲','금속','대지','빛','암흑'].map(k=>[k,1]));eq('180 공격 다음 턴 7속성 및 무소울',P.nextSoul,{a,t:1});eq('180 현재 소울 불변',JSON.stringify(P.soul),now);runSkills(S,H,v,u,['on_defend'],'pre',{ap0:new Map([[v,0]]),lost:new Map()});eq('180 방어 AP0 다음 턴 7속성',Q.nextSoul,{a,t:0});
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
