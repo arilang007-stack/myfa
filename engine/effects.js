@@ -150,7 +150,7 @@ export function supported(row, t = null) {
       op==='deal_damage'?parseDamage(value)||snapshotPlan(row):op==='apply_status'?statusArg(value,dur):null;
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
-  if(statusTable(row))return true;
+  if(statusTable(row)||clanStatusPlan(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -253,6 +253,16 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    if(clanStatusPlan(row)){
+      const u=ctx.self,st=ctx.activeStatus,P=S.players[owner],aff=u&&cdOf({S},u).aff;
+      const ok=!!(u&&st?.name==='클랜'&&P.field[u.slot]===u);
+      if(ok){
+        const members=[...fieldU(P).map(x=>cdOf({S},x)),...handCd({S},P)].filter(x=>x.t==='U'&&x.aff===aff).length;
+        const n=Math.min(10,members);
+        for(const [k,d] of [['ap',Math.floor((n+2)/3)],['hp',Math.floor((n+1)/3)],['dp',Math.floor(n/3)]])if(d)mod(H,u,k,d,false,{until:'turn'});
+      }
+      step[eid]={ok,n:ok?1:0,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:ok?1:0});continue;
+    }
     const table=statusTable(row);
     if(table){
       const u=ctx.self,s=ctx.activeStatus,n=s?s.left+1:0;
@@ -1490,6 +1500,10 @@ export function giveStatus(S, H, u, name, turns, src, eid) {
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
 }
 // Remaining-duration tables are defined by the effect data, never by card identity.
+function clanStatusPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_status_start'&&cond==='클랜 상태'&&target==='self'&&op==='modify_stats'&&value==='동일 소속 유닛 수별 공방체 단계 증가(1~10)'&&dur==='while_on_field';
+}
 function statusTable(row){
   const [tr,cond,target,op,value,dur]=row;
   const m=cond.match(/^([^;]+?)\s*상태;\s*남은 턴별 조건$/);

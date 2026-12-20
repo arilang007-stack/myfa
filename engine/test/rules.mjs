@@ -3364,4 +3364,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('93 수치 불일치 비지원 '+name,supported([...b.slice(0,4),'coin_rate=+99%',...b.slice(5)],'U'),'duration');
   }
 }
+// 묶음 94: 3턴 상태, 아군 필드와 핸드의 동일 소속 수.
+{
+  const {statusTick,giveStatus}=await import('../effects.js');
+  const r=['on_status_start','클랜 상태','self','modify_stats','동일 소속 유닛 수별 공방체 단계 증가(1~10)','while_on_field','TEST94',''];
+  const S=setup();S.cards={...T,U:{...T.U,aff:'A'},V:{...T.V,aff:'A'},K:{...T.K,aff:'B'},I:{...T.I,aff:'A'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+  P.hand=[card('V'),card('K'),card('I'),null,null,null];giveStatus(S,H,u,'클랜',3,'U','TEST94');
+  eq('94 자신·아군 필드·핸드 유닛만 세기',[supported(r,'U'),stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[true,2,1,10]);
+  u.mods=[];P.hand[1].affOv='A';P.hand[3]=card('V');statusTick(S,H);eq('94 현재 소속 변경 반영',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[3,1,11]);
+  u.mods=[];P.hand=Array(6).fill(null);P.field[1]=null;statusTick(S,H);eq('94 남은 자신 한 장',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[2,0,9]);
+  u.mods=[];statusTick(S,H);eq('94 상태 만료',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp'),u.st.length],[1,0,9,0]);
+  P.hand=Array.from({length:6},()=>card('V'));for(let j=1;j<5;j++)P.field[j]={...u,card:card('V'),slot:j};giveStatus(S,H,u,'클랜',3,'U','TEST94');eq('94 열 장 상한',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[5,3,12]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
