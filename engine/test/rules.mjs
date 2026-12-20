@@ -4041,4 +4041,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[0],v);eq('134 아군1 인첸트 적 슬롯 파괴',Q.field[0],null);
   eq('134 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 135: 슬롯 레벨·동일 카드·지형 교체
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00175','E00219','E00264','E00274','E00162'];const S=setup();
+  S.cards={...T,U:{...T.U,at:'불',lv:3,st:'4 / 2 / 12'},V:{...T.V,lv:2},L:{...T.L,at:'불'},W:{...T.L,at:'물'},DRY:{...T.L,n:'메마른대지',at:'대지'},SKY:{...T.L,n:'창공',at:'빛'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'D2',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  P.back=[card('L'),card('DRY'),card('W')];fire(ids[0],x);eq('135 다른 속성·메마른대지 제외',[...P.back.map(h=>h.id)],['L','DRY','DRY']);
+  P.hand=[card('U'),card('V'),card('A3'),card('U'),null,null];fire(ids[3],m);eq('135 동일 레벨 앞2 창공 교체',P.hand.map(h=>h?.id),['SKY','V','SKY','U',undefined,undefined]);
+  fire(ids[2],m);eq('135 마법 레벨 이상 행동불능',[u.st?.some(s=>s.name==='행동불능'),v.st?.some(s=>s.name==='행동불능')||false],[true,false]);
+  fire(ids[1],y);eq('135 핸드 레벨 일치 적 마법 파괴',Q.field[1],null);
+  fire(ids[4],x);eq('135 동일 아군 핸드·필드 및 적 슬롯 파괴',[P.field[0],Q.field[0],P.hand[3]],[null,null,null]);
+  eq('135 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

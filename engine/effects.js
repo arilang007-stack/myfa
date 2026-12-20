@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='ally_backfield_terrain'&&op==='transform_card'&&cond==='슬롯 유닛과 다른 속성의 아군 백필드 지형'&&value==='card=메마른대지;count=1'&&dur==='instant'&&cardArg('메마른대지','L'))return 'slotDifferentLand';
+    if(target==='slot_card'&&op==='destroy'&&cond==='아군 핸드에 슬롯 카드와 같은 레벨 카드 있음'&&!value&&dur==='instant')return 'slotHandMatchKill';
+    if(target==='all_allies'&&op==='apply_status'&&cond==='레벨 ≥ 슬롯 마법 레벨'&&value==='status=행동불능'&&dur==='n_turns:1')return 'slotMagicLevelStun';
+    if(target==='ally_hand_all'&&op==='transform_card'&&cond==='슬롯 카드가 마법; 슬롯 마법과 같은 레벨'&&value==='card=창공;pick=핸드 1,2'&&dur==='instant'&&cardArg('창공','L'))return 'slotSkyHand';
+    if(target==='slot_unit'&&op==='destroy'&&!cond&&value==='also=아군 핸드·필드 동일 유닛'&&dur==='instant')return 'slotDuplicateKill';
     if(target==='slot_unit'&&op==='destroy'&&cond==='아군 1번 슬롯에 인첸트'&&!value&&dur==='instant')return 'slotOwnEnchantKill';
     if(target==='all_enemies'&&op==='modify_stats'&&cond==='아군 1번 슬롯에 인첸트'&&value==='ap=+슬롯 레벨;hp=+슬롯 레벨'&&dur==='n_turns:1')return 'slotOwnEnchantEnemyBoost';
     if(target==='slot_unit'&&op==='modify_stats'&&cond==='아군 1번 슬롯에 인첸트'&&value==='ap=dp=hp=+필드 마법 수×2'&&dur==='n_turns:1')return 'slotOwnEnchantMagicBoost';
@@ -3011,6 +3016,29 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotDifferentLand','slotHandMatchKill','slotMagicLevelStun','slotSkyHand','slotDuplicateKill'].includes(action)){
+    const u=ctx.slotUnit;if(!u||!['U','M'].includes(u.kind)||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotDifferentLand'){
+      if(u.kind!=='U')return {ok:false,n:0,killed:0};const i=me.back.findIndex(h=>S.cards[h.id].n!=='메마른대지'&&S.cards[h.id].at!==cdOf(c,u).at);
+      if(i<0)return {ok:false,n:0,killed:0};me.back[i]={id:cardArg('메마른대지','L'),k:S.uid++,made:true};return {ok:true,n:1,killed:0};
+    }
+    if(action==='slotHandMatchKill'){
+      if(!handCards(me).some(h=>S.cards[h.id].t!=='L'&&(h.lvOv??S.cards[h.id].lv)===u.lv))return {ok:false,n:0,killed:0};
+      const P=S.players[u.owner];if(u.kind==='U')H.destroy(P,u,'effect');else{P.field[u.slot]=null;P.grave.push(u.card);H.ev({e:'magicGone',p:P.i,id:u.card.id});}return {ok:true,n:1,killed:1};
+    }
+    if(action==='slotMagicLevelStun'){
+      if(u.kind!=='M')return {ok:false,n:0,killed:0};const T=fieldU(me).filter(v=>v.lv>=u.lv);
+      for(const v of T)apply(S,H,v,row[3],row[4],row[5],ctx);return {ok:!!T.length,n:T.length,killed:0};
+    }
+    if(action==='slotSkyHand'){
+      if(u.kind!=='M')return {ok:false,n:0,killed:0};const T=handCards(me).filter(h=>S.cards[h.id].t!=='L'&&(h.lvOv??S.cards[h.id].lv)===u.lv).slice(0,2);
+      for(const h of T)me.hand[me.hand.indexOf(h)]={id:cardArg('창공','L'),k:S.uid++,made:true};return {ok:!!T.length,n:T.length,killed:0};
+    }
+    if(u.kind!=='U')return {ok:false,n:0,killed:0};const F=fieldU(me).filter(v=>v!==u&&v.card.id===u.card.id),L=handCards(me).filter(h=>h.id===u.card.id);
+    if(!F.length&&!L.length)return {ok:false,n:0,killed:0};
+    for(const h of L){handRemove(me,h);me.grave.push(h);}for(const v of [...F,u])H.destroy(S.players[v.owner],v,'effect');n=F.length+L.length+1;
+    return {ok:true,n,killed:n};
+  }
   if(['slotOwnEnchantKill','slotOwnEnchantEnemyBoost','slotOwnEnchantMagicBoost','slotUnitConditionalTransform'].includes(action)){
     const u=ctx.slotUnit;if(!u||u.kind!=='U'&&(action!=='slotOwnEnchantEnemyBoost'||u.kind!=='M')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotUnitConditionalTransform'){
