@@ -4153,4 +4153,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[2],2,x);eq('141 DP2 유지2 파괴 없음',Q.field[0],x);fire(ids[2],1,x);eq('141 DP2 유지1 파괴',Q.field[0],null);
   eq('141 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 142: 유지턴 레벨·카드 유형·공격코인
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00263','E00654','E00278','E00075','E00473'];const S=setup();
+  S.cards={...T,U:{...T.U,at:'불',lv:5,cost:{a:{불:3},t:5},coin:'+C3 / 0 / 0',st:'5 / 2 / 12'},V:{...T.V,n:'두글',lv:2,st:'4 / 2 / 10'},A3:{...T.A3,at:'불',cost:{a:{불:1},t:3}},DEMON:{...T.U,n:'기월락'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'A3',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',1);put(S,1,'V',3);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],m=P.field[1],x=Q.field[0],y=Q.field[1],z=Q.field[3],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},transform:(u,id)=>{S.players[u.owner].field[u.slot]={...u,card:card(id)};}};
+  const fire=(id,k,t=u)=>{S.players[t.owner].ench[t.slot]=[{card:card(id),owner:0,keep:k}];return runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:t});};
+  P.hand=[card('I'),card('A3'),card('A3'),null,null,null];fire(ids[0],2,m);eq('142 첫 불 마법 레벨 최소1',[P.hand[1].lvOv,P.hand[2].lvOv],[1,undefined]);
+  fire(ids[3],2,m);eq('142 같은 종류 레벨2 적 마법 행동불능',[y.acted,x.st?.length||0],[true,0]);
+  fire(ids[3],2,u);eq('142 같은 종류 레벨2 적 유닛 행동불능',[x.st.some(s=>s.name==='행동불능'),z.st.some(s=>s.name==='행동불능')],[true,true]);
+  fire(ids[4],1);eq('142 공격코인3 유지턴1 HP 피해',[stat(x,'hp'),stat(z,'hp')],[7,10]);
+  fire(ids[1],4);eq('142 레벨 유지 차1 이름2 미파괴',Q.field[0],x);fire(ids[1],3);eq('142 차2 이름2 파괴',Q.field[0],null);
+  fire(ids[2],4);eq('142 유소울3 유지4 불발',P.field[0],u);fire(ids[2],3);eq('142 유소울3 유지3 지정 교체',P.field[0].card.id,'DEMON');
+  eq('142 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

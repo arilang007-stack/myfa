@@ -2835,6 +2835,11 @@ function slotEnchantKeep(S,u,owner,src){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='ally_hand_card_one'&&op==='modify_level'&&cond==='슬롯 마법이 불 속성'&&value==='level=-이 인첸트 유지턴;pick=불 마법1'&&dur==='hand_then_1turn')return 'slotKeepFireHandCut';
+    if(target==='enemy_field_unit_1'&&op==='destroy'&&cond==='|슬롯 레벨-유지턴| ≥ 적1 이름수'&&!value&&dur==='instant')return 'slotKeepNameKill';
+    if(target==='slot_unit'&&op==='transform_card'&&cond==='아군 1번 슬롯에 인첸트; 슬롯 유소울 ≥ 이 인첸트 유지턴'&&dur==='instant'&&cardArg(value,'U'))return 'slotKeepSoulTransform';
+    if(target==='all_enemies'&&op==='apply_status'&&cond==='슬롯 카드와 같은 종류의 적 필드 카드 중 레벨 = 이 인첸트 유지턴'&&value==='status=행동불능'&&dur==='n_turns:1')return 'slotKeepKindStun';
+    if(target==='all_enemies'&&op==='deal_damage'&&cond==='슬롯 불; 대상 수=유지턴'&&value==='hp=슬롯 공격코인 수;count=유지턴'&&dur==='instant')return 'slotKeepFireCoinDamage';
     if(target==='all_allies'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛; 대상 수=아군 필드 카드 수+1-유지턴'&&value==='ap=+유지턴;hp=+유지턴;count=필드 카드 수+1-유지턴'&&dur==='n_turns:1')return 'slotKeepFieldBoost';
     if(target==='slot_unit'&&op==='equip_card'&&cond==='이 인첸트 유지턴 + 아군 백필드 물 지형 수 = 8'&&value==='item=시서펜트갈기'&&dur==='while_equipped'&&cardArg(value,'I'))return 'slotKeepWaterEquip';
     if(target==='slot_unit'&&op==='destroy'&&cond==='DP > 유지턴'&&!value&&dur==='instant')return 'slotKeepDefenseKill';
@@ -3050,6 +3055,30 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotKeepFireHandCut','slotKeepNameKill','slotKeepSoulTransform','slotKeepKindStun','slotKeepFireCoinDamage'].includes(action)){
+    const u=ctx.slotUnit;if(!u||!['U','M'].includes(u.kind)||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};
+    if(action==='slotKeepFireHandCut'){
+      if(u.kind!=='M'||cdOf(c,u).at!=='불')return {ok:false,n:0,killed:0};const h=handCards(me).find(h=>S.cards[h.id].t==='M'&&S.cards[h.id].at==='불');
+      if(!h)return {ok:false,n:0,killed:0};handApply(S,H,owner,'ally_hand_card_one',h,'modify_level','level=-'+k+';filter=무소울부터, 최소 1레벨',row[5]);return {ok:true,n:1,killed:0};
+    }
+    if(action==='slotKeepKindStun'){
+      const T=foe.field.filter(v=>v?.kind===u.kind&&v.lv===k);
+      for(const v of T)if(v.kind==='M')v.acted=true;else apply(S,H,v,'apply_status',row[4],row[5],ctx);
+      return {ok:!!T.length,n:T.length,killed:0};
+    }
+    if(u.kind!=='U')return {ok:false,n:0,killed:0};
+    if(action==='slotKeepNameKill'){
+      const v=fieldU(foe)[0];if(!v||Math.abs(u.lv-k)<Array.from(cdOf(c,v).n.replace(/\s+/g,'')).length)return {ok:false,n:0,killed:0};
+      H.destroy(foe,v,'effect');return {ok:true,n:1,killed:1};
+    }
+    if(action==='slotKeepSoulTransform'){
+      if(!me.ench[0]?.length||soulsOf(c,u).a<k)return {ok:false,n:0,killed:0};
+      H.transform(u,cardArg(row[4],'U'));return {ok:true,n:1,killed:0};
+    }
+    if(cdOf(c,u).at!=='불')return {ok:false,n:0,killed:0};const T=fieldU(foe).slice(0,k),d=(u.coinEff||u.coin)?.ap?.n||0;
+    for(const v of T)apply(S,H,v,'deal_damage','hp='+d,'instant',ctx);return {ok:!!T.length,n:T.length,killed:T.filter(v=>foe.field[v.slot]!==v).length};
+  }
   if(['slotKeepFieldBoost','slotKeepWaterEquip','slotKeepDefenseKill','slotKeepLevelStun','slotKeepRangerBuff'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};
