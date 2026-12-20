@@ -4712,4 +4712,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,at,n)=>{const S=setup();S.cards={...T,U:{...T.U,at}};S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];u.item=card('I');P.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul);runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return [P.nextSoul,JSON.stringify(P.soul)===now];};
  eq('197 불 속성',fire(ids[0],'불',1),[{a:{불:1},t:1},true]);eq('197 AP0',fire(ids[0],'불',0),[{a:{},t:0},true]);eq('197 무 속성',fire(ids[1],'무',1),[{a:{},t:1},true]);
 }
+// 묶음 198: 슬롯 상태 유무 분기
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['E00617','E00740'];initCards(cards,real);eq('198 상태 분기 효과 지원',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),[true,true]);
+ const fire=(id,has)=>{const S=setup();S.cards={...T,E:cards[id]};S.effects={E:real[id]};put(S,0,'U',0);const u=S.players[0].field[0];u.st=has?[{name:'휴식',left:2}]:[];runEffects(S,{stat,ev:e=>S.log.push(e)},'E',0,['on_enchant'],{slotUnit:u});return u.st.filter(x=>x.name!=='휴식').map(x=>[x.name,x.total]);};
+ eq('198 빈 상태 하급만',fire(ids[0],false),[['하급중독',2]]);eq('198 상태 중급만',fire(ids[0],true),[['중급중독',2]]);
+ eq('198 빈 상태 망각 중급',fire(ids[1],false),[['망각',2],['중급중독',2]]);eq('198 상태 망각 상급',fire(ids[1],true),[['망각',2],['상급중독',2]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

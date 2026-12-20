@@ -217,6 +217,12 @@ function enchantLandPlan(row){
   if(tr==='on_enchant_expire'&&cond==='인첸트 유지턴=0'&&target==='own_player'&&op==='generate_soul'&&(m=value.match(/^type=무소울;count=\+아군 ([^;]+) 수;when=next_turn$/))&&cardArg(m[1],'L'))return {name:m[1],stats:false};
   return null;
 }
+// Slot-state branches use the state at entry, not state granted by an earlier branch.
+function slotStateBranch(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_enchant'||target!=='slot_unit'||op!=='apply_status'||! /^(?:슬롯 유닛 )?상태 (있음|없음)$/.test(cond)||!/^status=(?:하급중독|중급중독|상급중독|망각)(?:,(?:하급중독|중급중독|상급중독|망각))*$/.test(value)||!/^n_turns:[1-9]\d*$/.test(dur))return null;
+  return {has:cond.endsWith('있음'),names:value.slice(7).split(','),turns:+dur.slice(8)};
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -259,6 +265,7 @@ export function supported(row, t = null) {
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
   if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row)||equipUnitCopy(row)||namedHandItem(row))return true;
   if (zoneTransfer(row)) return true;
+  if (slotStateBranch(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
   if(value.endsWith(';snapshot=true'))return snapshotPlan(row)?true:'value';
@@ -322,6 +329,7 @@ export function resolveTargets(S, owner, target, ctx) {
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const rows = (S.effects && S.effects[cardId]) || [];
+  const slotHadState=!!ctx.slotUnit?.st?.length;
   const step = {}, kc = {}, damageTargets={};                                         // 효과 ID별
   let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
   for (const r of rows) if (r[3] === 'add_bonus_damage' && r[0] === 'activated' && triggers.includes('activated') && supported(r, 'M') === true && S.cards[cardId].t === 'M') {
@@ -348,6 +356,12 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    const slotBranch=slotStateBranch(row);
+    if(slotBranch){
+      const u=ctx.slotUnit,valid=u?.kind==='U'&&S.players[u.owner].field[u.slot]===u&&slotHadState===slotBranch.has;
+      if(valid)for(const name of slotBranch.names)giveStatus(S,H,u,name,slotBranch.turns,cardId,eid);
+      H.ev({e:'effect',id:cardId,eff:eid,op,n:valid?1:0});continue;
+    }
     const landPlan=enchantLandPlan(row);
     if(landPlan){
       const P=S.players[owner],u=ctx.slotUnit,n=P.back.filter(x=>S.cards[x.id].n===landPlan.name).length;
