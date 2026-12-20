@@ -4625,4 +4625,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 즉시 망각',[...count()],[1,0,0]);for(let i=0;i<2;i++){u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('185 유지 '+i,count(),[1,0,0]);}
  u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);synergyCheck(S);eq('185 4턴째 코인 기술 복귀',count(),[2,1,3]);S.inBattle=true;giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 배틀 중 즉시 코인 감소',count(),[1,0,0]);giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 상태 갱신 중복 감소 없음',count(),[1,0,0]);
 }
+// 묶음 186: 플래툰어택
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U07255','U07261','U07267','U07269'];initCards(cards,real);eq('186 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,aff:'A'},V:{...T.V,aff:'A'},K:{...T.K,aff:'B'},I:{...T.I,aff:'A'}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],a=P.field[1],b=P.field[2],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};P.hand=[card('V'),null,card('K'),card('I'),null,null];const cur=()=>[u,a,b,v].map(x=>[stat(x,'ap'),stat(x,'hp')]);const old=cur();
+ const fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('186 AP0 미발동',cur(),old);fire(1);eq('186 같은 소속 다른 아군만',cur(),old.map((x,i)=>i===1?x.map(n=>n+1):x));eq('186 핸드 유닛만',P.hand.map(h=>h?.hm?.length||0),[2,0,0,0,0,0]);eq('186 핸드 효과 영구 아님',P.hand[0].hm.every(m=>!m.perm),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

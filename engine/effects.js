@@ -886,6 +886,17 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&cond.replace(/\s+/g,'')==='AP1이상공격;자신제외같은소속아군핸드·필드유닛'&&value==='ap=+1;hp=+1'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner],aff=cdOf(c,me).aff;if(!aff||aff==='없음')return 0;
+      const T=fieldU(P).filter(u=>u!==me&&cdOf(c,u).aff===aff);
+      for(const u of T)for(const k of ['ap','hp'])mod(H,u,k,1,false,{until:'turn'});
+      const hands=handCards(P).filter(h=>c.S.cards[h.id].t==='U'&&cdOf(c,h).aff===aff);
+      for(const h of hands)handApply(c.S,H,me.owner,'ally_hand_all',h,op,value,'hand_then_1turn');
+      return T.length+hands.length;
+    };
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&op==='modify_coin'&&d==='n_turns:1'&&
      ((target==='all_allies'&&cond==='자신 파괴'&&value==='coin_rate=+50%')||
       (target==='all_enemies'&&!cond&&value==='coin_rate=-50%;condition=행동가능 유닛'))){
