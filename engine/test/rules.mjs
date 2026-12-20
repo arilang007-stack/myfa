@@ -3549,4 +3549,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('104 상태 코스트마다 0/홀/짝 장착',calls,['I','J2','J3']);
   u.st=[];statusTick(S,H);eq('104 상태 제거 후 불발',calls.length,3);
 }
+// 묶음 105: 원본 에피소드 필터, 유지비 우선 레벨 감소 및 원상복구.
+{
+  const {runSkills,upkeepOf}=await import('../effects.js');
+  const {episodeOneToFifteen}=await import('../data/card-types.js');
+  const r=['on_destroy','에피소드 1~15; 카드 레벨 최소 1','ally_hand_card_one','modify_level','level=-2;filter=유지비부터 감소','instant','TEST105',''];
+  const id='U00001',S=setup();S.cards={...T,[id]:{...T.V,at:'불',lv:4,up:2,cost:{a:{불:2},t:4}}};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);
+  const P=S.players[0],u=P.field[0],h=card(id);P.hand=[card('V'),null,h,null,null,null];
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('105 에피소드 및 유지비 우선 감소',[supported(r,'U'),episodeOneToFifteen(id),h.lvOv,h.episodeUp,h.costOv,P.hand[0].lvOv],[true,true,2,2,{a:{불:2},t:2},undefined]);
+  fire();fire();eq('105 최소 레벨 1 및 이후 유소울 차감',[h.lvOv,h.episodeUp,h.costOv],[1,2,{a:{불:1},t:1}]);
+  P.soul={a:{불:9},t:9};act(S,{t:'summon',h:2,slot:1});const v=P.field[1];eq('105 필드에 감소 레벨·유지비 반영',[v.lv,upkeepOf(S,v)],[1,0]);
+  act(S,{t:'ready'});act(S,{t:'ready'});eq('105 다음 턴 원래 레벨·유지비',[v.lv,upkeepOf(S,v),v.card.episodeBack],[4,2,undefined]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

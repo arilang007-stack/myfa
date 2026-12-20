@@ -147,6 +147,10 @@ function makeUnit(S, P, card, slot) {
   // 핸드에서 받은 변경(3-12, 12-10 확정): 필드에 올린 그 턴까지 유지(영구라고 적힌 것은 계속)
   for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
+  if(card.episodeBack){
+    u.handUp=card.episodeUp||0;
+    if(card.episodeBack.perm&&card.episodeBack.lv!=null)u.lvBack=card.episodeBack.lv;
+  }
   return u;
 }
 
@@ -496,6 +500,13 @@ function tickBack(S, P) {
 }
 
 // ---------- 소울코스트 ----------
+function restoreEpisodeCard(card){
+  if(!card?.episodeBack)return false;
+  const b=card.episodeBack;
+  for(const [k,v] of [['lvOv',b.lv],['lvPerm',b.perm],['costOv',b.cost],['costAdd',b.add]])if(v==null)delete card[k];else card[k]=v;
+  delete card.episodeBack;delete card.episodeUp;
+  return true;
+}
 function soulCost(S) {
   ev(S, { e: 'phase', phase: 'soulCost' });
   // 12-18 사용자: 소울코스트 = 지형에서 다음 턴 소울이 들어오고(특수지형 효과도 이때 함께) → 그 소울로 유닛 유지비 → (다음 턴 시작에) 인첸트 유지비
@@ -509,9 +520,15 @@ function soulCost(S) {
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
+    for(const card of [...P.grave,...P.deck,...P.back,...P.ench.flat().map(e=>e.card)])restoreEpisodeCard(card);
+    for(const u of P.field)if(u){
+      if(u.kind==='M'&&restoreEpisodeCard(u.card))u.lv=u.card.lvOv??(C(S,u.card).lv||0);
+      if(u.item)restoreEpisodeCard(u.item);
+    }
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
+      if(restoreEpisodeCard(u.card))delete u.handUp;
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;

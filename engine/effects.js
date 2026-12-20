@@ -1,4 +1,4 @@
-import { dispelMagic } from './data/card-types.js';
+import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
@@ -889,6 +889,23 @@ function buildRule(row) {
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
+  }
+  if(trigger==='on_destroy'&&target==='ally_hand_card_one'&&op==='modify_level'&&d==='instant'&&cond==='에피소드 1~15; 카드 레벨 최소 1'&&value==='level=-2;filter=유지비부터 감소'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner],h=handCards(P).find(h=>episodeOneToFifteen(h.id)&&Number.isInteger(h.lvOv??c.S.cards[h.id]?.lv));
+      if(!h)return 0;
+      const cd=c.S.cards[h.id],lv=h.lvOv??cd.lv,base=h.costOv||cd.cost||{a:{},t:lv};
+      const cost={a:{...base.a},t:base.t+(h.costAdd||0)},delta=Math.min(2,Math.max(0,lv-1),Math.max(0,cost.t));
+      if(!delta)return 0;
+      const neutral=Math.max(0,cost.t-Object.values(cost.a).reduce((a,b)=>a+b,0)),fromNeutral=Math.min(delta,neutral);
+      const fromUp=Math.min(fromNeutral,Math.max(0,(cd.up||0)-(h.episodeUp||0)));
+      for(let n=delta-fromNeutral;n>0;n--){const k=Object.keys(cost.a).find(k=>cost.a[k]>0);if(!k)break;cost.a[k]--;}
+      cost.t-=delta;
+      if(!h.episodeBack)h.episodeBack={lv:h.lvOv,perm:h.lvPerm,cost:h.costOv,add:h.costAdd};
+      h.lvOv=lv-delta;h.costOv=cost;h.episodeUp=(h.episodeUp||0)+fromUp;delete h.costAdd;delete h.lvPerm;
+      H.ev({e:'handFx',p:P.i,id:h.id,op});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
   }
   if(trigger==='on_destroy'&&target==='enemy_hand_all'&&op==='modify_upkeep'&&d==='instant'&&cond==='적 핸드 디스펠 타입 마법'&&value==='무소울=+2'){
     const make=(c,me,H)=>{
@@ -1926,7 +1943,7 @@ function auras(S, H, all) {
 // 규칙설명.md "히어로 능력 안내"(카운터가 차면 히어로 창 버튼, 최대 3종). 데이터: engine/data/abilities.json (tools/build_effects.py)
 // 섀도우 비용: c = {b: 카드 속성 소울 수, o: 무 소울 수}. ● = 그 속성 1 + 총 1, ○ = 총 1 (유닛 소환 비용과 같은 방식)
 // 연속 사용: inc가 적힌 섀도우만 한 번 쓸 때마다 inc만큼 늘고, 다음 턴에 원래대로(게임기획.md 임시 규칙). nr = 같은 턴에 두 번째부터 효과 없음 → 한 턴 1번
-export const upkeepOf = (S, u) => Math.max(0, (S.cards[u.card.id].up || 0) + (u.upd || 0));
+export const upkeepOf = (S, u) => Math.max(0, (S.cards[u.card.id].up || 0) + (u.upd || 0) - (u.handUp || 0));
 function upkeepArg(v) {
   const m = v.replace(/\s+/g, '').match(/^(?:upkeep=|유지비)([+\-]\d+)(;min=(\d))?$/);
   return m ? { d: +m[1], min: m[3] ? +m[3] : 0 } : null;
@@ -2086,7 +2103,7 @@ function selfGrant(fx, eid) {
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
-const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
+const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : (u.card.episodeBack?u.card.costOv:c.S.cards[u.card.id].cost); const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
   [/^체력코인수\(최대3\)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
