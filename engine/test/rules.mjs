@@ -4764,4 +4764,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')+Math.max(0,stat(v,'dp'))];};
  for(const id of ['U08121','U08332']){const a=fire(id,1);eq('200 추가 방어이용 '+id,a.slice(0,2),[a[2],true]);eq('200 추가 AP0 '+id,fire(id,0).slice(0,2),[null,false]);}
 }
+// 묶음 205: 방어력 차이 추가 피해
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I01294','I01318'];initCards(cards,real);eq('205 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
+ const fire=(id,a,b,n)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.item=card('I');u.base.dp=a;v.base.dp=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};
+ eq('205 절대차이 및 AP조건',[fire(ids[0],1,5,1),fire(ids[1],5,1,1),fire(ids[0],3,3,1),fire(ids[1],5,1,0)],[4,4,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
