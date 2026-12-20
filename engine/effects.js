@@ -179,7 +179,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(soulStatusDescription(row)||discardSoulDescription(row,t))return true;
+  if(soulStatusDescription(row)||discardSoulDescription(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -287,7 +287,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row))continue; // 상태 틱에서 전환
+    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -1726,7 +1726,7 @@ function swordStatusPlan(row){
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
 const STATUS = {
-  열사: {}, 응축: {}, // 소울코스트 때만 변환
+  열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
   광폭화: { dynamic:'kills' }, 인커리지: { dynamic:'difference' }, 클랜: { dynamic:'clan' },
   장비오오라: { dynamic:'장비' }, 마법오오라: { dynamic:'마법' }, 야수오오라: { dynamic:'야수' },
   소드마스터: {},
@@ -1773,6 +1773,10 @@ export function giveStatus(S, H, u, name, turns, src, eid) {
 }
 // Remaining-duration tables are defined by the effect data, never by card identity.
 // 상태의 수치 설명행(실제 적용은 상태 틱에서 한 번).
+function asjCoinDescription(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_soul_cost'&&cond==='status=아스지어'&&target==='self'&&op==='modify_coin'&&value==='coin=+1'&&dur==='permanent';
+}
 function passiveStatusCoin(row){
   const [tr,cond,target,op,value,dur]=row;
   if(tr!=='passive'||target!=='self'||op!=='modify_coin'||!/^n_turns:[1-9]\d*$/.test(dur)||row[8])return false;
@@ -1881,6 +1885,13 @@ export function statusTick(S, H) {
       if (!u || u.kind !== 'U') continue;
       for (const s of [...(u.st || [])]) {
         if (P.field[slot] !== u) break;
+        if(s.name==='아스지어'){
+          for(const k of STATS)if(u.coin[k]){
+            const m=u.mods.find(m=>m.s==='coin_'+k&&m.src==='asjier'&&m.until==='perm');
+            if(m)m.d=Math.min(5,m.d+1);else u.mods.push({s:'coin_'+k,d:1,src:'asjier',until:'perm'});
+          }
+          synergy(S,null);H.ev({e:'statusCoinGrow',p:u.owner,slot:u.slot});
+        }
         if(s.name==='열사')convertFieldSoul(S,H,u,false);
         if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);

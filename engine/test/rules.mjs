@@ -4314,4 +4314,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  fire(ids[5],'on_kill');eq('151 정령 갑주 장착',u.item.id,'IT1');fire(ids[3],'on_attack','pre',0);eq('151 AP0 미발동',u.item.id,'IT1');
  initCards(cards,real);eq('151 실제 6장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
 }
+
+// 묶음 152: 아스지어 상태는 소울코스트마다 코인 누적(최대5)
+{
+ const {giveStatus,statusTick,runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U03740','U03742','U03743','U03744','U03745'],S=setup();S.cards={...T,U:{...T.U,coin:'+C1 / 0 / -C2'}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_summon'||r[0]==='on_soul_cost')};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+ eq('152 소환 즉시 증가 없음',[u.st[0].name,u.coinEff?.ap?.n??u.coin.ap.n],['아스지어',1]);
+ runEffects(S,H,'U',0,['on_soul_cost'],{self:u,tick:true});statusTick(S,H);eq('152 코인1 누적, 중복 없음',[u.coinEff.ap.n,u.coinEff.dp,u.coinEff.hp.n],[2,null,3]);
+ statusTick(S,H);eq('152 다음 코스트 누적',[u.coinEff.ap.n,u.coinEff.hp.n],[3,4]);for(let n=0;n<6;n++)statusTick(S,H);eq('152 코인 5 상한',[u.coinEff.ap.n,u.coinEff.hp.n],[5,5]);
+ u.st=[];statusTick(S,H);synergy(S,null);eq('152 상태 해제 후 증가 유지',[u.coinEff.ap.n,u.coinEff.hp.n],[5,5]);
+ initCards(cards,real);eq('152 다섯 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
