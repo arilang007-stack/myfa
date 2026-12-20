@@ -901,6 +901,18 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='transform_card'&&d==='instant'&&!cond&&value==='속성/카드명별 지정 유닛으로 교체'){
+    const names={'어둠의지배자':'에스메랄다','폭염장군':'룬블레이더','북해의병사':'미스트레이디','숲의전사':'페어리퀸','친위대장':'스니크솔져','협곡의주인':'코론','신성한조력자':'살리만'};
+    if(Object.values(names).every(n=>cardArg(n,'U'))){
+      const make=(c,me,H)=>{
+        const cd=cdOf(c,me),id=cd.rk==='A'&&cardArg(names[cd.n]||'','U');
+        const u=fieldU(c.S.players[me.owner]).find(x=>x.slot>me.slot);
+        if(!id||!u||u.acted||stunned(u))return 0;
+        H.transform(u,id);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'&&
       cond.replace(/\s+/g,'')==='최대2개;아군핸드빈공간있음'&&
       value.replace(/\s+/g,'')==='소각장맨위유닛최대2장을아군핸드빈공간'){

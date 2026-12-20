@@ -3444,4 +3444,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.cards.U.at='빛';fire();eq('98 비아이템 없는 핸드 불발',[P.hand[2].id,Q.hand[2].id],['J1','J1']);
   P.hand[5]=card('V');S.cards.U.at='무';fire();eq('98 무속성은 매핑 없음',P.hand[5].id,'V');
 }
+// 묶음 99: 파괴된 카드명 및 랭크에 대응한 다음 유닛 교체.
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','','next_ally_field_unit','transform_card','속성/카드명별 지정 유닛으로 교체','instant','TEST99',''];
+  const names=['에스메랄다','룬블레이더','미스트레이디','페어리퀸','스니크솔져','코론','살리만'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'폭염장군',rk:'A'},...Object.fromEntries(names.map((n,i)=>['Y'+i,{...T.V,n}]))};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);put(S,0,'V',2);put(S,0,'V',3);
+  const P=S.players[0],u=P.field[0],x=P.field[2],y=P.field[3],calls=[];P.field[0]=null;
+  const H={stat,ev:e=>S.log.push(e),transform:(t,id)=>{calls.push([t.slot,id]);P.field[t.slot]={...t,card:card(id)};}};
+  const fire=()=>runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  x.acted=true;fire();eq('99 다음 유닛 행동불능이면 불발',calls,[]);
+  x.acted=false;fire();eq('99 빈 슬롯 지나 지정 카드로 교체',[supported(r,'U'),calls,P.field[1],P.field[2].card.id,P.field[3]===y],[true,[[2,'Y1']],null,'Y1',true]);
+  S.cards.U.n='북해의병사';fire();eq('99 카드명별 매핑',calls.at(-1),[2,'Y2']);
+  S.cards.U.rk='B';fire();eq('99 해당 랭크 아니면 불발',calls.length,2);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
