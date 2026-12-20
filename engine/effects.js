@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='ap=+ceil(턴 일의자리/2);hp=+ceil(턴 일의자리/2)'&&dur==='n_turns:1')return 'slotHalfTurn';
+    if(/^ally_field_unit_[12]$/.test(target)&&op==='modify_stats'&&cond==='슬롯 카드가 마법'&&value==='ap=-슬롯 마법 레벨;dp=-슬롯 마법 레벨'&&dur==='n_turns:1')return 'slotOrdinalMagicCut';
+    if(target==='all_allies'&&op==='modify_stats'&&dur==='n_turns:1'&&((cond==='슬롯 카드가 유닛'&&value==='hp=-슬롯 킬수')||(cond==='슬롯 카드가 마법'&&value==='ap=-슬롯 마법 레벨')))return 'slotKindCut';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='대상 수=슬롯 숲 유소울 수'&&value==='ap=-슬롯 무소울;dp=-슬롯 무소울;count=슬롯 숲 유소울'&&dur==='n_turns:1')return 'slotForestCut';
+    if(target==='all_allies'&&op==='modify_stats'&&cond==='값=슬롯 빛 유소울'&&value==='ap=+슬롯 빛유소울;hp=+슬롯 빛유소울;exclude=슬롯'&&dur==='n_turns:1')return 'slotLightBoost';
     if(target==='slot_unit'&&op==='move_card'&&dur==='instant'&&((cond==='자신보다 레벨 높고 능력 같은 아군 필드 유닛1'&&value==='swap_with=조건 맞는 아군 필드 유닛1')||(!cond&&value==='swap_with=아군 필드 최고 AP 유닛1')))return 'slotAllySwap';
     if(target==='ally_hand_all'&&op==='create_card'&&cond==='수=슬롯 유닛 불 유소울 수'&&value==='card=산불;count=슬롯 불유소울 수'&&dur==='instant'&&cardArg('산불','M'))return 'slotFireHand';
     if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='슬롯 유닛이 물속성'&&value==='dp=-슬롯 유닛 HP'&&dur==='n_turns:1')return 'slotWaterDefenseCut';
@@ -3002,6 +3007,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotHalfTurn','slotOrdinalMagicCut','slotKindCut','slotForestCut','slotLightBoost'].includes(action)){
+    const u=ctx.slotUnit,magic=action==='slotOrdinalMagicCut'||action==='slotKindCut'&&row[1]==='슬롯 카드가 마법';
+    if(u?.kind!==(magic?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    let T=[u],value;
+    if(action==='slotHalfTurn'){const d=Math.ceil(S.turn%10/2);value='ap=+'+d+';hp=+'+d;}
+    if(action==='slotOrdinalMagicCut'){T=fieldU(me).slice(+row[2].slice(-1)-1,+row[2].slice(-1));value='ap=-'+u.lv+';dp=-'+u.lv;}
+    if(action==='slotKindCut'){T=fieldU(me);value=magic?'ap=-'+u.lv:'hp=-'+(u.kills||0);}
+    if(action==='slotForestCut'){const d=soulsOf(c,u).w;T=fieldU(foe).slice(0,fieldSoulBase(S,u).a.숲||0);value='ap=-'+d+';dp=-'+d;}
+    if(action==='slotLightBoost'){const d=fieldSoulBase(S,u).a.빛||0;T=fieldU(me).filter(v=>v!==u);value='ap=+'+d+';hp=+'+d;}
+    for(const v of T)apply(S,H,v,'modify_stats',value,row[5],ctx);
+    return {ok:!!T.length,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(['slotAllySwap','slotFireHand','slotWaterDefenseCut','slotKillLevelDamage'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotAllySwap'){

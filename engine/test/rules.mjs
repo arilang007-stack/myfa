@@ -4008,4 +4008,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('132 적 슬롯 최고 AP 아군과 교환',[v.owner,v.slot,w.owner,w.slot,P.field[2]===v,Q.field[1]===w],[0,2,1,1,true,true]);
   eq('132 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 133: 슬롯 자원·턴·종류별 수치
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00198','E00206','E00197','E00254','E00301'];const S=setup();
+  S.cards={...T,U:{...T.U,lv:5,cost:{a:{숲:2,빛:1},t:5},st:'6 / 3 / 12'},V:{...T.V,st:'5 / 2 / 10'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{숲:9,빛:9},t:99};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],x=Q.field[0],y=Q.field[2],z=Q.field[4],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  S.turn=27;fire(ids[0]);eq('133 턴7 절반 올림',[stat(u,'ap'),stat(u,'hp')],[10,16]);
+  fire(ids[1],m);eq('133 앞 둘 마법 레벨만큼 공방 감소',[stat(u,'ap'),stat(v,'dp')],[7,-1]);
+  u.kills=2;fire(ids[2]);eq('133 슬롯 유닛 킬수 HP 감소',[stat(u,'hp'),stat(v,'hp')],[14,8]);fire(ids[2],m);eq('133 슬롯 마법 AP 감소',[stat(u,'ap'),stat(v,'ap')],[4,-1]);
+  fire(ids[3]);eq('133 숲2 무2 적 앞 둘 감소',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[3,0,5]);
+  fire(ids[4]);eq('133 빛1 슬롯 제외 공체 증가',[stat(u,'ap'),stat(v,'ap'),stat(v,'hp')],[4,0,9]);
+  eq('133 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
