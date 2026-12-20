@@ -3892,4 +3892,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[5],u);eq('125 길단 지정 목록 아이템 장착',names.includes(S.cards[u.item?.id]?.n),true);
   eq('125 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
 }
+// 묶음 126: 슬롯 마법 레벨·유소울과 핸드
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00052','E00027','E00058','E00025','E00037'];
+  const S=setup();S.cards={...T,U:{...T.U,lv:4,at:'불',cost:{a:{불:1},t:4}},V:{...T.V,lv:3,at:'금속',cost:{a:{금속:1},t:3},st:'5 / 2 / 12'},A3:{...T.A3,at:'금속',cost:{a:{금속:1},t:3}},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{불:9,금속:9},t:99};put(S,0,'U',0);put(S,0,'A3',1);act(S,{t:'ready'});S.players[1].soul={a:{불:9,금속:9},t:99};put(S,1,'V',0);put(S,1,'K',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],m=P.field[1],v=Q.field[0],z=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  Q.hand=[card('V'),card('K'),card('I'),null,null,null];fire(ids[1],u);eq('126 적 같은 종류 절반 레벨 감소',[Q.hand[0].lvOv,Q.hand[1].lvOv,Q.hand[2].lvOv],[1,1,undefined]);
+  P.hand=[card('V'),card('A2'),card('K'),card('K'),card('U'),card('I')];fire(ids[2],u);eq('126 아군 같은 종류 유소울 증가',[P.hand[0].lvOv,P.hand[0].costOv.a.금속,P.hand[1].lvOv],[4,2,undefined]);
+  fire(ids[3],m);eq('126 마법보다 낮은 레벨 최대3장 소각',P.hand.map(h=>h?.id),['V',undefined,undefined,undefined,'U','I']);
+  fire(ids[4],m);eq('126 유소울 동일 적만 공체 감소',[stat(v,'ap'),stat(v,'hp'),stat(z,'hp')],[1,8,1]);
+  Q.back=Array.from({length:S.opt.backfield-2},()=>card('L'));fire(ids[0],m);eq('126 빈 백필드 부족 미파괴',P.field[1]?.card.id,'A3');Q.back.pop();fire(ids[0],m);eq('126 빈 백필드3 마법 파괴',P.field[1],null);
+  eq('126 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

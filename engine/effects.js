@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_card'&&op==='destroy'&&dur==='instant'&&cond==='슬롯 마법 레벨 ≤ 적 백필드 빈공간 수'&&!value)return 'slotMagicBackDestroy';
+    if(target==='enemy_hand_all'&&op==='modify_level'&&cond==='적 핸드 카드 중 슬롯 카드와 종류가 같은 것'&&value==='level=-ceil(슬롯 레벨/2);min=1'&&dur==='hand_then_1turn')return 'slotHandLevelCut';
+    if(target==='ally_hand_all'&&op==='modify_level'&&cond==='슬롯 카드와 종류가 같은 아군 핸드 카드'&&value==='summon_soul=+1(카드 속성 유소울)'&&dur==='hand_then_1turn')return 'slotHandLevelBoost';
+    if(target==='ally_hand_all'&&op==='discard_card'&&cond==='슬롯 카드가 마법; 레벨 < 슬롯 마법 레벨'&&value==='type=마법·유닛;max=3'&&dur==='instant')return 'slotHandDiscard';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='슬롯이 금속 마법; 유소울 수가 같은 적 필드 유닛'&&value==='ap=-(슬롯 레벨+1);hp=-(슬롯 레벨+1)'&&dur==='n_turns:1')return 'slotMetalSoulCut';
     if(target==='slot_card'&&op==='transform_card'&&dur==='instant'&&['슬롯 마법이 홀수 레벨','슬롯 마법 레벨 ≤3'].includes(cond)&&cardArg(value,'M'))return 'slotMagicTransform';
     if(target==='slot_card'&&op==='destroy'&&dur==='instant'&&cond==='슬롯 마법 레벨 = 적 핸드 카드 수'&&!value)return 'slotMagicHandDestroy';
     if(target==='enemy_field_unit_1'&&op==='move_card'&&dur==='instant'&&cond==='적 필드 마법1의 이름수 또는 레벨 = 슬롯 유닛'&&value==='card=적 필드 마법1;to=적 핸드 빈공간')return 'slotMagicBounce';
@@ -2969,6 +2974,24 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotHandLevelCut','slotHandLevelBoost','slotHandDiscard','slotMetalSoulCut'].includes(action)){
+    const u=ctx.slotUnit;if(!u||!['U','M'].includes(u.kind))return {ok:false,n:0,killed:0};
+    if(action==='slotMetalSoulCut'){
+      if(u.kind!=='M'||cdOf(c,u).at!=='금속')return {ok:false,n:0,killed:0};
+      const T=fieldU(foe).filter(v=>soulsOf(c,v).a===soulsOf(c,u).a),d=u.lv+1;
+      for(const v of T)apply(S,H,v,'modify_stats','ap=-'+d+';hp=-'+d,row[5],ctx);
+      return {ok:!!T.length,n:T.length,killed:T.filter(v=>foe.field[v.slot]!==v).length};
+    }
+    if(action==='slotHandDiscard'){
+      if(u.kind!=='M')return {ok:false,n:0,killed:0};
+      const T=handCards(me).filter(h=>['U','M'].includes(S.cards[h.id].t)&&(h.lvOv??S.cards[h.id].lv)<u.lv).slice(0,3);
+      for(const h of T)handApply(S,H,owner,'ally_hand_all',h,'discard_card','','instant');
+      return {ok:!!T.length,n:T.length,killed:T.length};
+    }
+    const cut=action==='slotHandLevelCut',P=cut?foe:me,T=handCards(P).filter(h=>S.cards[h.id].t===u.kind);
+    for(const h of T)handApply(S,H,owner,cut?'enemy_hand_all':'ally_hand_all',h,'modify_level',cut?'level=-'+Math.ceil(u.lv/2)+';filter=무소울부터, 최소 1레벨':'level=+1;soul_type=유소울',row[5]);
+    return {ok:!!T.length,n:T.length,killed:0};
+  }
   if(action==='emptySlotDiscard'){
     if(ctx.slotUnit?.kind==='U')return {ok:false,n:0,killed:0};
     const h=handCards(me).find(h=>S.cards[h.id].t!=='L');if(!h)return {ok:false,n:0,killed:0};handRemove(me,h);me.grave.push(h);return {ok:true,n:1,killed:1};
@@ -2982,11 +3005,11 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     if(u?.kind!=='U'||!m||handFull(foe)||(u.lv!==m.lv&&len(u)!==len(m)))return {ok:false,n:0,killed:0};
     foe.field[m.slot]=null;handAdd(foe,m.card);return {ok:true,n:1,killed:0};
   }
-  if(action==='slotMagicTransform'||action==='slotMagicHandDestroy'){
+  if(['slotMagicTransform','slotMagicHandDestroy','slotMagicBackDestroy'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='M')return {ok:false,n:0,killed:0};const P=S.players[u.owner];
     if(P.field[u.slot]!==u)return {ok:false,n:0,killed:0};
-    if(action==='slotMagicHandDestroy'){
-      if(u.lv!==handCount(foe))return {ok:false,n:0,killed:0};
+    if(action==='slotMagicHandDestroy'||action==='slotMagicBackDestroy'){
+      if(action==='slotMagicHandDestroy'?u.lv!==handCount(foe):u.lv>S.opt.backfield-foe.back.length)return {ok:false,n:0,killed:0};
       P.field[u.slot]=null;P.grave.push(u.card);H.ev({e:'magicGone',p:P.i,id:u.card.id});return {ok:true,n:1,killed:1};
     }
     if(row[1]==='슬롯 마법이 홀수 레벨'?u.lv%2!==1:u.lv>3)return {ok:false,n:0,killed:0};
