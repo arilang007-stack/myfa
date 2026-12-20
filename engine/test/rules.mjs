@@ -4569,4 +4569,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.effects={U:real[ids[0]].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(v,'ap'),h=stat(v,'hp');
  const fire=n=>runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('177 AP0 미발동',stat(v,'hp'),h);fire(1);eq('177 감소량만 AP 증가',[stat(v,'hp'),stat(v,'ap')],[1,a+h-1]);fire(1);eq('177 HP1 추가 증가 없음',stat(v,'ap'),a+h-1);
 }
+// 묶음 178: 기술간파 조건
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00940','I00950','U05903','U06292'];initCards(cards,real);eq('178 실제 4장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(4).fill(true));
+ const S=setup();S.cards={...T,V:{...T.V,st:'3 / 2 / 9',sk:'일반공격'}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(v,'ap'),d=stat(v,'dp');
+ const fire=()=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});fire();eq('178 일반공격 미발동',[stat(v,'ap'),stat(v,'dp')],[a,d]);S.cards.V.sk='흡혈공격';v.sealed='turn';fire();eq('178 봉쇄 미발동',stat(v,'ap'),a);v.sealed=null;fire();eq('178 기술 보유 AP DP0',[stat(v,'ap'),stat(v,'dp')],[0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
