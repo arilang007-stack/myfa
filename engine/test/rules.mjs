@@ -3075,4 +3075,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   Q.hand=[land,null,null,null,null,null];P.hand=[card('L'),null,null,null,null,null];const n=Q.grave.length;fire();eq('78 적격 카드 없을 때 유지',[Q.hand[0]===land,Q.grave.length],[true,n]);
   eq('78 지원 판정',supported(r,'U'),true);
 }
+// 묶음 79: 기존 공격력 대입식의 자연어 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,ap)=>{
+    const r=['on_attack','AP 1 이상','self','set_attack_power',label,'this_attack','TEST79',''];
+    const S=setup();S.cards={...T,V:{...T.V,st:`${ap} / 2 / 9`}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,1]]),lost:new Map(),power:null,ignoreDp:false};
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [supported(r,'U'),fx.power,fx.ignoreDp];
+  };
+  for(const label of ['AP=상대 AP','공격력=상대 AP'])eq('79 공격력 대입 '+label,[0,3,7].map(ap=>run(label,ap)),[[true,0,false],[true,3,false],[true,7,false]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
