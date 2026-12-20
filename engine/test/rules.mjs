@@ -4679,4 +4679,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(type,n)=>{const S=setup();S.cards={...T,V:{...T.V,eq:[type]}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,n]]),lost:new Map()});return [!!v.st?.some(x=>x.name==='중급중독'),stat(v,'hp')];};
  eq('193 장비',fire('장비',1),[true,6]);eq('193 야수',fire('야수',1),[true,6]);eq('193 마법 제외',fire('마법',1),[false,9]);eq('193 AP0 제외',fire('장비',0),[false,9]);
 }
+// 묶음 194: 일반공격이 아닌 상대 추가 피해
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I01259','U04881','U05268'];initCards(cards,real);eq('194 실제 3장',ids.map(id=>real[id].every(r=>supported(r,id[0])===true)),Array(3).fill(true));
+ const fire=(sk,ap,sealed=false)=>{const S=setup();S.cards={...T,V:{...T.V,sk}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(sealed)v.sealed='turn';const fx={ap0:new Map([[u,ap]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};
+ eq('194 특수기술',fire('광분공격',1),1);eq('194 일반공격',fire('일반공격',1),0);eq('194 AP0',fire('광분공격',0),0);eq('194 봉쇄',fire('광분공격',1,true),0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
