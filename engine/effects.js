@@ -867,6 +867,35 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+
+  // 필드 생성: 원문에서 지정된 카드·순서·시점이 확정된 경우만.
+  if(op==='create_card'&&d==='instant'){
+    const post=make=>({phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make});
+    const rankId=(name,rank)=>Object.keys(GROUPS?.src||{}).find(id=>GROUPS.src[id].t==='U'&&GROUPS.src[id].n===name&&GROUPS.src[id].rk===rank);
+    const next=(P,me)=>P.field.findIndex((x,i)=>i>me.slot&&!x);
+    const last=P=>{const i=P.field.findLastIndex(Boolean)+1;return i<P.field.length?i:-1;};
+    const magic=(c,H,P,id,slot,acted)=>{P.field[slot]={kind:'M',card:{id,k:c.S.uid++,made:true},owner:P.i,slot,lv:c.S.cards[id].lv||0,acted,placedTurn:c.S.turn};H.ev({e:'magicMade',p:P.i,id,slot});};
+    if(trigger==='on_kill'&&target==='last_ally_field_unit'&&cond==='적 1 파괴시'&&value==='card=헬크로스;count=1;status=행동불능'&&cardArg('헬크로스','M')){
+      return post((c,me,H)=>{const P=c.S.players[me.owner],i=last(P);if(i<0)return 0;magic(c,H,P,cardArg('헬크로스','M'),i,true);return 1;});
+    }
+    if(trigger==='on_attack'&&target==='next_ally_field_unit'&&cond==='AP1이상'&&value==='마법눈덩이 수=남은 소울×2, 다음 위치'&&cardArg('마법눈덩이','M')){
+      return {...post((c,me,H)=>{const P=c.S.players[me.owner],n=Math.max(0,2*P.soul.t);let made=0;for(let i=me.slot+1;i<P.field.length&&made<n;i++)if(!P.field[i]){magic(c,H,P,cardArg('마법눈덩이','M'),i,false);made++;}return made;}),gate:true};
+    }
+    if(trigger==='on_destroy'&&target==='last_ally_field_unit'&&cond==='자신 파괴시'&&value==='cards=펭귄솔져>펭귄대장>시프펭귄>펭귄아처 순;count=자신 킬 수'){
+      const ids=['펭귄솔져','펭귄대장','시프펭귄','펭귄아처'].map(n=>cardArg(n,'U'));
+      if(ids.every(Boolean))return post((c,me,H)=>{const P=c.S.players[me.owner];let n=0;for(const id of ids.slice(0,Math.max(0,me.kills||0))){const i=last(P);if(i<0)break;H.summon(P,id,i,{});n++;}return n;});
+    }
+    if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&cond==='자신 파괴시'){
+      if(value==='card=적군 핸드 1번 카드 속성별: 암·불·물·대지=악령퇴치자B; 숲·금속·빛·무=빛의무녀'&&rankId('악령퇴치자','B')&&cardArg('빛의무녀','U'))
+        return post((c,me,H)=>{const P=c.S.players[me.owner],h=c.S.players[1-me.owner].hand[0],at=h&&c.S.cards[h.id]?.at,i=next(P,me);if(i<0||!h)return 0;const id=['암흑','불','물','대지'].includes(at)?rankId('악령퇴치자','B'):['숲','금속','빛','무','무속성'].includes(at)?cardArg('빛의무녀','U'):null;if(!id)return 0;H.summon(P,id,i,{});return 1;});
+      if(value==='캣송 효과: 아군 백필드에 동물의휴식처가 존재하면 조건에 따른 유닛 소환/필드변경'){
+        const ids=[cardArg('캣히어로','U'),cardArg('와일드캣','U'),cardArg('아리에츠','U'),rankId('아리에츠','A')];
+        if(ids.every(Boolean))return post((c,me,H)=>{const P=c.S.players[me.owner],n=P.back.filter(h=>c.S.cards[h.id]?.n==='동물의휴식처').length,i=next(P,me);if(i<0||!n)return 0;H.summon(P,ids[Math.min(n,4)-1],i,{});return 1;});
+      }
+      if(value==='타임리커버 효과: 아군 소각장에 아이템이 존재하면 조건에 따른 유닛 소환/필드변경'&&cardArg('클락아울','U')&&cardArg('수리도구','I'))
+        return post((c,me,H)=>{const P=c.S.players[me.owner],i=next(P,me);if(i<0||!P.grave.some(h=>c.S.cards[h.id]?.t==='I'))return 0;const u=H.summon(P,cardArg('클락아울','U'),i,{});if(u&&P.field[i]===u)H.equip(u,cardArg('수리도구','I'));return 1;});
+    }
+  }
   if(trigger==='on_kill'&&d==='instant'){
     const cc=cond.replace(/\s+/g,'');
     const item=value.match(/^([^();]+)\(아이템\)$/);

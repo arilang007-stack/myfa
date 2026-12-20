@@ -4254,4 +4254,23 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  statusTick(S,H);eq('147 한 턴 뒤 해제',[z.gsk,x.gsk],[null,null]);
  initCards(cards,real);eq('147 14장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(14).fill(true));
 }
+
+// 묶음 148: 처치/파괴 및 공격 시 필드 카드 생성
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U03516','U02116','U03256','U06662','U06650','U06654'],S=setup();
+ const mk=(n,t='U',rk)=>({...T[t==='M'?'A2':t==='I'?'I':'U'],n,t,rk});
+ S.cards={...T,HC:mk('헬크로스','M'),SN:mk('마법눈덩이','M'),P1:mk('펭귄솔져'),P2:mk('펭귄대장'),P3:mk('시프펭귄'),P4:mk('펭귄아처'),B:mk('악령퇴치자','U','B'),LIT:mk('빛의무녀'),C1:mk('캣히어로'),C2:mk('와일드캣'),C3:mk('아리에츠'),C4:mk('아리에츠','U','A'),CAT:{...T.L,n:'동물의휴식처'},OWL:mk('클락아울'),TOOL:mk('수리도구','I'),DARK:{...T.L,at:'암흑'},...Object.fromEntries(ids.map(id=>[id,T.U]))};
+ S.effects=Object.fromEntries(ids.map(id=>[id,real[id].filter(r=>r[3]==='create_card')]));initCards(S.cards,S.effects);
+ put(S,0,'U',0);const P=S.players[0],Q=S.players[1],u=P.field[0],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>p.field[slot]={kind:'U',card:card(id),owner:p.i,slot,acted:!!o.stun},equip:(u,id)=>u.item=card(id)};
+ const fire=(id,tr)=>{u.card.id=id;runSkills(S,H,u,null,[tr],null,{ap0:new Map([[u,1]]),lost:new Map()});};
+ fire(ids[0],'on_kill');eq('148 헬크로스 맨 뒤 행동불능',[P.field[1].card.id,P.field[1].acted],['HC',true]);
+ P.soul.t=1;fire(ids[1],'on_attack');eq('148 남은소울1 마법 두 장',P.field.slice(2,4).map(x=>x?.card.id),['SN','SN']);
+ P.field.fill(null);u.kills=3;fire(ids[2],'on_destroy');eq('148 펭귄 순서 및 킬 수',P.field.map(x=>x?.card.id||null),['P1','P2','P3',null,null]);
+ P.field.fill(null);Q.hand=[null,card('DARK'),null,null,null,null];fire(ids[3],'on_destroy');eq('148 핸드 슬롯1 비어있으면 미발동',P.field[1],null);
+ Q.hand[0]=card('DARK');fire(ids[3],'on_destroy');eq('148 암흑 핸드 악령퇴치자 B',P.field[1].card.id,'B');
+ P.field.fill(null);P.back=Array.from({length:4},()=>card('CAT'));fire(ids[4],'on_destroy');eq('148 휴식처4 아리에츠 A',P.field[1].card.id,'C4');
+ P.field.fill(null);P.grave=[card('I')];fire(ids[5],'on_destroy');eq('148 소각장 아이템 존재 장착 소환',[P.field[1].card.id,P.field[1].item.id],['OWL','TOOL']);
+ initCards(cards,real);eq('148 여섯 카드 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
