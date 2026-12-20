@@ -787,6 +787,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     let f, bf;
     if ((m = value.match(/^damage=\+(\d+)(;|$)/))) { const n = +m[1]; f = () => n; }
     else if ((m = value.match(/^damage=\+\(추가 데미지 \+(\d+)\)/))) { const n = +m[1]; f = () => n; }
+    else if ((m = value.match(/^damage=\+\((\d+) 추가 데미지\);filter=피해량 가산$/))) { const n = +m[1]; f = () => n; }
     else if (/^damage=(\+\(감소한 HP|\+\(자신의 감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));

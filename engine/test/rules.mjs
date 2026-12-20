@@ -4696,4 +4696,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  fire(ids[0]);eq('195 고정 감소',Q.nextSoul.t,-2);fire(ids[1]);eq('195 최고 유지비 감소',Q.nextSoul.t,-5);fire(ids[2]);eq('195 같은 이름 길이 지형 두 장',Q.nextSoul.t,-7);
  Q.hand.fill(null);Q.back=[];fire(ids[1]);fire(ids[2]);eq('195 대상 없음 및 현재 소울 불변',[Q.nextSoul,P.nextSoul,JSON.stringify(Q.soul)],[{a:{불:1},t:-7},{a:{},t:0},now]);
 }
+// 묶음 196: 추가 피해 수치 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U07858','U07859','U07861'];initCards(cards,real);eq('196 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(3).fill(true));
+ const fire=(id,lv,sk,ap=1)=>{const S=setup();S.cards={...T,V:{...T.V,sk}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.lv=2;v.lv=lv;const fx={ap0:new Map([[u,ap]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};
+ eq('196 용맹공격',[fire(ids[0],1),fire(ids[0],2),fire(ids[0],3),fire(ids[0],3,undefined,0)],[0,1,1,0]);
+ eq('196 공포공격',[fire(ids[1],1),fire(ids[1],2),fire(ids[1],3)],[1,1,0]);
+ eq('196 기술감지',[fire(ids[2],2,'광분공격'),fire(ids[2],2,'일반공격'),fire(ids[2],2,'광분공격',0)],[1,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
