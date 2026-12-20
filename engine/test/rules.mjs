@@ -4512,4 +4512,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.mods.push({s:'dp',d:5,until:'turn'});eq('170 상승 무효',stat(u,'dp'),0);
  u.mods=u.mods.filter(m=>m.src!=='I');u.item=null;eq('170 장착 해제 후 원래 기호',symOf(u,'dp'),'');
 }
+// 묶음 171: 연속공격 x 표기 변형
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00149','I00544','I00989','I01043','I01258','I01346'];initCards(cards,real);eq('171 실제 6장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(6).fill(true));
+ const S=setup();S.effects={I:real[ids[0]].filter(r=>r[0]==='on_attack')};initCards(S.cards,S.effects);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.item=card('I');u.mods=[];u.apDmg=0;u.flips=null;u.sym={};u.base.ap=4;
+ const fire=ap=>{const fx={ap0:new Map([[u,ap]]),lost:new Map()};runSkills(S,{stat:(x,k)=>x===u&&k==='ap'?u.base.ap:stat(x,k),ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.power;};
+ eq('171 AP4 공격력6',fire(4),6);eq('171 AP0 미발동',fire(0),undefined);u.base.ap=1;eq('171 AP1 공격력0',fire(1),0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
