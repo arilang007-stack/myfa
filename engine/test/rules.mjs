@@ -4273,4 +4273,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  P.field.fill(null);P.grave=[card('I')];fire(ids[5],'on_destroy');eq('148 소각장 아이템 존재 장착 소환',[P.field[1].card.id,P.field[1].item.id],['OWL','TOOL']);
  initCards(cards,real);eq('148 여섯 카드 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
 }
+
+// 묶음 149: 일반방어와 동일한 장착 방어기술은 특수 방어만 대체
+{
+ const {runEffects,skillRows}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:12},(_,i)=>'I'+String(1526+i).padStart(5,'0'));
+ const A=['on_attack','','self','modify_stats','ap=+1','this_attack','TEST149',''],D=['on_destroy','','next_ally_field_unit','modify_stats','hp=+1','n_turns:1','TEST149',''];
+ const S=setup();S.cards={...T,...Object.fromEntries(ids.map(id=>[id,{...T.I,n:cards[id].n}]))};S.effects={U:[A,D],...Object.fromEntries(ids.map(id=>[id,real[id]]))};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+ eq('149 장착 전 특수 방어',skillRows(S,u,['on_destroy']).length,1);
+ for(const id of ids){u.item=card(id);u.mods=[];runEffects(S,H,id,0,['passive'],{unit:u,src:id});eq('149 장착 방어 대체 '+id,[u.gsk?.name,skillRows(S,u,['on_destroy']).length,skillRows(S,u,['on_attack']).length,stat(u,'hp')],['일반방어',0,1,10]);}
+ u.item=null;eq('149 제거 후 방어 복구',skillRows(S,u,['on_destroy']).length,1);
+ initCards(cards,real);eq('149 전체 12장 지원',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(12).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

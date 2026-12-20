@@ -1199,8 +1199,10 @@ export function skillRows(S, u, triggers) {
   let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
-  if (u.gsk) { const G = u.gsk.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...u.gsk.rows]; it = it.filter(r => !G.includes(r[0])); }
-  const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]));
+  const g=u.gsk?.name==='일반방어'&&u.gsk.src&&u.gsk.src!==u.item?.id?null:u.gsk;
+  if (g) { const G = g.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...g.rows]; it = it.filter(r => !G.includes(r[0])); }
+  const normalDefense=(!g||g.atk)&&it.some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]==='grant_skill'&&r[4]==='skill=해당 방어기술;effect=일반방어와 동일'&&r[5]==='while_equipped');
+  const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]))||normalDefense;
   return [...own.filter(r => triggers.includes(r[0]) && !(iA && A.includes(r[0])) && !(iD && D.includes(r[0]))),
           ...it.filter(r => triggers.includes(r[0]))];
 }
@@ -1879,7 +1881,7 @@ const GRANT_DUR = /^(n_turns:\d+|permanent|persistent|this_attack|this_turn|inst
 let SKLIB = null;
 function skillLib(S) {
   if (SKLIB && SKLIB.src === S.cards) return SKLIB;
-  SKLIB = { src: S.cards, m: { 일반공격: { rows: [], atk: true } } };
+  SKLIB = { src: S.cards, m: { 일반공격: { rows: [], atk: true }, 일반방어: { rows: [], atk: false } } };
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   const ok = rows => rows.length && !rows.some(r => typeof combatRule(r) === 'string');
   const put = (nm, rows, atk) => { const cur = SKLIB.m[nm]; if (!cur || rows.length < cur.rows.length) SKLIB.m[nm] = { rows, atk }; };
@@ -1912,6 +1914,7 @@ function skillLib(S) {
 }
 // "skill=봉인 공격기술", "skill=주엘박스 공격기술 추가", "skill=아바타카피(방어기술)", "skill=기선제압;type=방어기술" → 기술 이름만
 const skillArg = v => {
+  if(v==='skill=해당 방어기술;effect=일반방어와 동일')return '일반방어';
   const m = v.match(/^skill=([^;]+)(;(type|filter)=[^;]*)?$/);
   return m ? m[1].replace(/\((공격|방어)?기술\)$/, '').replace(/\s*(공격|방어)?\s*기술(\s*추가)?$/, '').trim() || null : null;
 };
