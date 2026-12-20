@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='능력별(장비 AP/마법 DP/야수 HP)=-아군 핸드 수'&&dur==='n_turns:1')return 'slotAbilityHandCut';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='슬롯 유닛; 이름수가 같은 적 필드 유닛'&&value==='ap=-메마른대지 수;dp=-ceil(수/2)'&&dur==='n_turns:1')return 'slotNameLandCut';
+    if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='ap=+(6-이름수);hp=+(6-이름수)'&&dur==='n_turns:1')return 'slotNameLengthBoost';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 버드'&&value==='ap=+아군 핸드 수;hp=+아군 핸드 빈공간'&&dur==='n_turns:1')return 'slotBirdHandBoost';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 레벨 > 아이템 레벨'&&value==='ap=+아이템 레벨;hp=+아이템 레벨'&&dur==='n_turns:1')return 'slotItemLevelBoost';
     if(target==='all_allies'&&op==='modify_stats'&&cond==='슬롯 카드가 마법; 대상 수=마법 레벨'&&value==='ap=-적 핸드 수;dp=-적 핸드 수;count=마법 레벨'&&dur==='n_turns:1')return 'slotMagicHandCountCut';
     if(target==='ally_field_unit_1'&&op==='modify_stats'&&cond==='슬롯 카드가 마법'&&value==='ap=-마법 레벨;hp=-마법 레벨'&&dur==='n_turns:1')return 'slotMagicFirstCut';
     if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='슬롯 불 장비'&&value==='hp=-슬롯 유지비'&&dur==='n_turns:1')return 'slotFireUpkeepCut';
@@ -3025,6 +3030,19 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotAbilityHandCut','slotNameLandCut','slotNameLengthBoost','slotBirdHandBoost','slotItemLevelBoost'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    const len=v=>Array.from(cdOf(c,v).n.replace(/\s+/g,'')).length;
+    let T=[u],value;
+    if(action==='slotAbilityHandCut'){
+      const eq=cdOf(c,u).eq||[],d=handCount(me);value=[['장비','ap'],['마법','dp'],['야수','hp']].filter(([a])=>eq.includes(a)).map(([,k])=>k+'=-'+d).join(';');if(!value)return {ok:false,n:0,killed:0};
+    }
+    if(action==='slotNameLandCut'){const d=me.back.filter(h=>S.cards[h.id].n==='메마른대지').length;T=fieldU(foe).filter(v=>len(v)===len(u));value='ap=-'+d+';dp=-'+Math.ceil(d/2);}
+    if(action==='slotNameLengthBoost'){const d=6-len(u);value='ap='+ (d>=0?'+':'')+d+';hp='+(d>=0?'+':'')+d;}
+    if(action==='slotBirdHandBoost'){if(cdOf(c,u).race!=='버드')return {ok:false,n:0,killed:0};const d=handCount(me);value='ap=+'+d+';hp=+'+(HAND_SIZE-d);}
+    if(action==='slotItemLevelBoost'){const d=u.item&& (u.item.lvOv??S.cards[u.item.id].lv);if(!Number.isInteger(d)||u.lv<=d)return {ok:false,n:0,killed:0};value='ap=+'+d+';hp=+'+d;}
+    for(const v of T)apply(S,H,v,'modify_stats',value,row[5],ctx);return {ok:!!T.length,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(['slotMagicHandCountCut','slotMagicFirstCut','slotFireUpkeepCut','slotMetalItemBoost','slotDefenseBoost'].includes(action)){
     const u=ctx.slotUnit,magic=['slotMagicHandCountCut','slotMagicFirstCut'].includes(action);
     if(u?.kind!==(magic?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};

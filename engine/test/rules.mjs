@@ -4089,4 +4089,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4],u);eq('137 슬롯 DP1 적 전체 공방 증가',[stat(x,'ap'),stat(y,'dp')],[6,3]);
   eq('137 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 138: 슬롯 능력·이름·핸드·아이템 레벨
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00539','E00551','E00622','E00624','E00647'];const S=setup();
+  S.cards={...T,U:{...T.U,n:'두글',eq:['장비','야수'],race:'버드',lv:4,st:'5 / 3 / 12'},V:{...T.V,n:'두자',st:'4 / 2 / 12'},K:{...T.K,n:'세글자',st:'3 / 2 / 10'},I:{...T.I,lv:2},DRY:{...T.L,n:'메마른대지'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u});
+  P.hand=[card('I'),card('I'),card('L'),null,null,null];fire(ids[0]);eq('138 장비 야수 AP HP 감소',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[2,3,9]);
+  P.back=[card('DRY'),card('DRY'),card('DRY')];fire(ids[1]);eq('138 동일 이름수 메마른대지3 공방 감소',[stat(x,'ap'),stat(x,'dp'),stat(y,'ap')],[1,0,3]);
+  fire(ids[2]);eq('138 이름 부족4 공체 증가',[stat(u,'ap'),stat(u,'hp')],[6,13]);
+  fire(ids[3]);eq('138 버드 핸드3 빈칸3 증가',[stat(u,'ap'),stat(u,'hp')],[9,16]);
+  fire(ids[4]);eq('138 미장착 미발동',stat(u,'ap'),9);u.item=card('I');fire(ids[4]);eq('138 아이템 레벨2 증가',[stat(u,'ap'),stat(u,'hp')],[11,18]);
+  eq('138 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
