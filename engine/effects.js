@@ -828,6 +828,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
     let f; value = value.replace(/^attack_power=/, '');
+    if(op==='set_attack_power'&&/^(?:자신 )?AP\+준비턴에 남은 무소울(?: 수)?$/.test(value))value='AP+준비턴 잔여 무소울';
     // 명시적인 능력치 대입은 공격력만 교체하고 방어 규칙은 유지한다.
     const assign = op === 'set_attack_power' && value.replace(/\s+/g,'').match(/^(?:AP|공격력)=(자신|상대|적군|적)(AP|DP|HP)$/);
     if (assign) return { phase: 'pre', run: (c,u,H) => { const from=assign[1]==='자신'?c.me:c.foe; c.fx.power=from?H.stat(from,assign[2].toLowerCase()):0; } };
@@ -2708,7 +2709,7 @@ function condAtom9(a) {
   if (/^아군핸드1번(이|가)빈공간$/.test(a)) return { f: c => { const h = c.S.players[c.me.owner].hand[0]; return !h || h.by === c.eid; } };   // 3-16: 1번 칸이 비었나(칸 고정 12-19). 같은 효과가 방금 그 칸에 만든 카드는 안 셈(앞 단계에서 분기)
   if (/^아군핸드1번(이|가)(빈공간이아님|비어있지않음)$/.test(a)) return { f: c => { const h = c.S.players[c.me.owner].hand[0]; return !!h && h.by !== c.eid; } };
   // 3-14 (사용자 확정 12-19): 공격턴/방어턴 = 그 유닛 주인의 턴 종류(내가 공격 차례인가), 이 전투의 역할이 아님
-  if (a === '준비턴' || a === '준비턴잔여무소울') return { f: c => c.S.attacker === c.me.owner };   // 3-15 Claude 판단: 준비턴 = 내가 공격 차례인 턴(공격턴과 같게)
+  if (a === '준비턴' || a === '준비턴잔여무소울' || a === '준비턴에남은무소울수') return { f: c => c.S.attacker === c.me.owner };   // 3-15 Claude 판단: 준비턴 = 내가 공격 차례인 턴(공격턴과 같게)
   if (a === '공격턴') return { f: c => c.S.attacker === c.me.owner };
   if (a === '방어턴') return { f: c => c.S.attacker !== c.me.owner };
   if (a === 'DP에막히지않을경우') return { f: c => c.fx.through, post: true };

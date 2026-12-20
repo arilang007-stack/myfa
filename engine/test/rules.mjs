@@ -4777,4 +4777,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  let a=fire(ids[0],'야수',1,'pre');eq('206 야수조련',a[1],[0,0,a[0][2]]);a=fire(ids[1],'야수',1,'pre');eq('206 제압 공격전 무변화',a[1],a[0]);eq('206 제압 공격후',fire(ids[1],'야수',1,'post')[1],[0,0,1]);
  a=fire(ids[1],'마법',1,'post');eq('206 마법 제외',a[1],a[0]);a=fire(ids[1],'야수',0,'post');eq('206 AP0 제외',a[1],a[0]);eq('206 야수 추가피해',[fire(ids[2],'야수',1,'pre')[2],fire(ids[2],'장비',1,'pre')[2]],[2,0]);
 }
+// 묶음 207: 준비턴 남은 소울 공격력 합산
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I00346','I00376'];initCards(cards,real);eq('207 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
+ const fire=(id,n,own)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];u.item=card('I');P.soul={a:{},t:n};S.attacker=own?0:1;const fx={ap0:new Map([[u,1]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,stat(u,'ap'),P.soul.t];};
+ for(const id of ids){const a=fire(id,3,true),b=fire(id,0,true);eq('207 남은 소울 가산 '+id,a,[a[1]+3,a[1],3]);eq('207 남은 소울 0 '+id,b,[b[1],b[1],0]);eq('207 상대 공격턴 제외 '+id,fire(id,3,false)[0],null);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
