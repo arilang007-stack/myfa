@@ -3583,4 +3583,27 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire('Z1');eq('106 뒤부터 HP 순차 피해',[Q.field[2],Q.field[1],stat(Q.field[0],'hp')],[null,null,7]);
   eq('106 다섯 카드 지원',[a,b,c,c2,d,e].map(r=>supported(r,'M')),[true,true,true,true,true,true]);
 }
+// 묶음 107: 분배 피해, 카드 순서, 지형 교환 및 종족 버프.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const a=['activated','','all_enemies','deal_damage','total=5;step=1;order=순차','instant','TEST107A',''];
+  const b=['activated','','enemy_field_unit_1','move_card','일루젼 유닛 수 절반(올림)만큼 적 필드 카드를 순서대로 맨 뒤로 이동; 행동불능','instant','TEST107B',''];
+  const c=['activated','','both_sides','apply_status','status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛','n_turns:1','TEST107C',''];
+  const d=['activated','아군 LP≠0;대상 지형 존재','both_sides','swap_card','ally=아군 백필드 물속성 지형1·2;enemy=적군 백필드 비물속성 지형1·2','instant','TEST107D',''];
+  const d2=['activated','앞 단계 교환 실패','own_player','generate_soul','type=물;count=2;when=next_turn','instant','TEST107D',''];
+  const e=['on_attack','AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛','all_allies','modify_stats','ap=+1;hp=+1','n_turns:1','TEST107E',''];
+  const S=setup();S.cards={...T,U:{...T.U,race:'일루젼',st:'2 / 0 / 12'},V:{...T.V,race:'일루젼',st:'2 / 0 / 12'},K:{...T.K,race:'기타',st:'2 / 0 / 12'},W:{...T.L,at:'물'},L:{...T.L,at:'불'}};S.effects={A2:[a],A3:[b],D2:[c],W:[d,d2],U:[e]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'K',3);put(S,1,'D2',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],y=Q.field[2],z=Q.field[3],m=Q.field[4],H={stat,ev:t=>S.log.push(t)};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire('A2');eq('107 세 유닛 2,2,1 직접 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,10,11]);
+  fire('A3');eq('107 처음 카드 뒤로 이동 및 행동불능',[Q.field[0]===y,Q.field[1],Q.field[2]===z,Q.field[3]===m,Q.field[4]===x,x.acted],[true,null,true,true,true,true]);
+  Q.hand=[card('L'),null,null,null,null,null];fire('D2');eq('107 상대 지형 한 장 기준 양쪽 첫 유닛',[u.acted,v.acted,y.acted,z.acted],[true,false,true,false]);
+  P.lp=2;const a1=card('W'),a2=card('W'),b1=card('L'),b2=card('L');P.back=[a1,card('L'),a2];Q.back=[b1,card('W'),b2];
+  fire('W');eq('107 선택된 지형 슬롯끼리 교환',[P.back[0]===b1,P.back[2]===b2,Q.back[0]===a1,Q.back[2]===a2],[true,true,true,true]);
+  P.lp=0;P.nextSoul={a:{},t:0};fire('W');eq('107 실패시 다음 턴 물소울',[P.nextSoul.a.물,P.nextSoul.t],[2,2]);
+  P.hand=[card('V'),card('K'),null,null,null,null];const run=ap=>runSkills(S,H,u,y,['on_attack'],'pre',{ap0:new Map([[u,ap]]),lost:new Map()});
+  run(0);eq('107 AP0 미발동',P.hand[0].hm,undefined);run(2);eq('107 같은 종족 아군 필드 및 핸드만 강화',[stat(u,'ap'),stat(v,'ap'),P.hand[0].hm?.length,P.hand[1].hm],[2,3,2,undefined]);
+  eq('107 지원 확인',[a,b,c,d].map(r=>supported(r,'M')).concat(supported(e,'U')),[true,true,true,true,true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

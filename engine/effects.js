@@ -895,6 +895,15 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&cond==='AP≥1; 자신과 같은 종족; 자신 제외; 아군 핸드/필드 유닛'&&value==='ap=+1;hp=+1'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner],race=cdOf(c,me).race;let n=0;
+      for(const u of fieldU(P))if(u!==me&&cdOf(c,u).race===race){apply(c.S,H,u,op,value,d,{});n++;}
+      for(const h of handCards(P)){const cd=cdOf(c,h);if(cd.t==='U'&&cd.race===race){handApply(c.S,H,me.owner,'ally_hand_all',h,op,value,'hand_then_1turn');n++;}}
+      return n;
+    };
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='ally_hand_card_one'&&op==='modify_level'&&d==='instant'&&cond==='에피소드 1~15; 카드 레벨 최소 1'&&value==='level=-2;filter=유지비부터 감소'){
     const make=(c,me,H)=>{
       const P=c.S.players[me.owner],h=handCards(P).find(h=>episodeOneToFifteen(h.id)&&Number.isInteger(h.lvOv??c.S.cards[h.id]?.lv));
@@ -2776,11 +2785,15 @@ function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(statusEndEquip(row))return 'statusEquip';
   if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
+  if(trigger==='activated'&&target==='both_sides'&&op==='apply_status'&&!cond&&value==='status=행동불능;count=상대 핸드 지형 수;targets=아군·적군 필드 유닛'&&dur==='n_turns:1')return 'terrainStun';
   if(trigger==='activated'&&target==='all_allies'&&op==='modify_stats'&&cond==='야수능력'&&value==='ap=+(아군 야수 유닛 수);step=-1;order=필드 앞에서부터'&&dur==='n_turns:1')return 'beastStep';
   if(trigger==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&!cond&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn')return null;
   if(trigger==='activated'&&target==='enemy_hand_all'&&op==='transform_card'&&cond==='적군 핸드 마법;무속성 마법 제외'&&value==='암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이'&&dur==='permanent'&&value.split(';').every(x=>cardArg(x.split('=')[1],'M')))return 'attributeMagic';
   if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='total=5;step=1;order=순차')return 'fiveRoundDamage';
+  if(op==='move_card'&&target==='enemy_field_unit_1'&&!cond&&value==='일루젼 유닛 수 절반(올림)만큼 적 필드 카드를 순서대로 맨 뒤로 이동; 행동불능')return 'illusionMove';
+  if(op==='swap_card'&&target==='both_sides'&&cond==='아군 LP≠0;대상 지형 존재'&&value==='ally=아군 백필드 물속성 지형1·2;enemy=적군 백필드 비물속성 지형1·2')return 'terrainPair';
   if(op==='move_card'&&target==='all_allies'&&!cond&&value==='targets=아군 필드 유닛 전체;to=아군 핸드;order=왼쪽부터')return 'allyBounce';
   if(op==='transform_card'&&target==='all_enemies'&&cond==='킬 수가 있는 적군 필드 유닛 전체;각 증가량=자신의 킬 수 절반 올림'&&value==='card=순수한영혼;ap_bonus=ceil(자신의 킬 수/2)'&&cardArg('순수한영혼','U'))return 'killTransform';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='staged=적군 유닛1 HP;stat=HP;order=적군 맨 뒤부터')return 'reverseHpChain';
@@ -2800,6 +2813,32 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='fiveRoundDamage'){
+    const T=fieldU(foe);
+    for(const [i,u] of T.entries()){
+      const d=Math.floor(5/T.length)+(i<5%T.length?1:0);if(d){apply(S,H,u,'deal_damage','hp='+d,'instant',{});n++;}
+    }
+    return {ok:true,n,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
+  if(action==='illusionMove'){
+    const F=foe.field,slots=F.map((x,i)=>x?i:-1).filter(i=>i>=0),cards=slots.map(i=>F[i]),count=Math.min(cards.length,Math.ceil(fieldU(me).filter(u=>cdOf(c,u).race==='일루젼'||cdOf(c,u).race==='일루전').length/2));
+    const moved=cards.slice(0,count),rest=cards.slice(count).concat(moved);
+    rest.forEach((x,i)=>{F[slots[i]]=x;x.slot=slots[i];});
+    for(const u of moved){u.acted=true;if(u.kind==='U')giveStatus(S,H,u,'행동불능',1,null,null);}
+    return {ok:true,n:moved.length,killed:0};
+  }
+  if(action==='terrainStun'){
+    const count=handCd(c,foe).filter(x=>x.t==='L').length;
+    const T=[...fieldU(me).slice(0,count),...fieldU(foe).slice(0,count)];
+    for(const u of T)giveStatus(S,H,u,'행동불능',1,c.src,row[6]);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='terrainPair'){
+    const a=me.back.map((x,i)=>S.cards[x.id].at==='물'?i:-1).filter(i=>i>=0).slice(0,2),
+          b=foe.back.map((x,i)=>S.cards[x.id].at!=='물'?i:-1).filter(i=>i>=0).slice(0,2);
+    if(me.lp===0||a.length<2||b.length<2)return {ok:false,n:0,killed:0};
+    for(let i=0;i<2;i++){[me.back[a[i]],foe.back[b[i]]]=[foe.back[b[i]],me.back[a[i]]];n++;}
+    synergy(S,null);return {ok:true,n,killed:0};
+  }
   if(action==='beastStep'){
     const T=fieldU(me).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));
     for(const [i,u] of T.entries())mod(H,u,'ap',T.length-i,false,{until:'turn'});
