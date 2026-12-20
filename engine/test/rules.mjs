@@ -4652,4 +4652,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...T,L:{...T.L,n:'고대지하신전'},B:{...T.L,n:'다른 지형'}};S.effects={E3:real[ids[0]]};put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)},a=stat(u,'ap'),h=stat(u,'hp');P.back=[card('L'),card('B'),card('L')];runEffects(S,H,'E3',0,['on_enchant'],{slotUnit:u,src:'E3'});eq('189 지정 지형 2장 공체2',[stat(u,'ap'),stat(u,'hp')],[a+2,h+2]);
  P.ench[0]=[{card:card('E3'),owner:0,keep:1,ok:true,up:0,placedTurn:S.turn}];act(S,{t:'ready'});act(S,{t:'ready'});eq('189 만료 후 다음 턴 무소울2 추가',P.soul.t,5);eq('189 소각 1회',P.grave.filter(h=>h.id==='E3').length,1);
 }
+// 묶음 190: 핫윈드
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U04259','U04260','U04261','U04262'];initCards(cards,real);eq('190 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.cards={...T,A2:{...T.A2,at:'불',cost:{a:{불:1},t:2}},E3:{...T.E3,at:'물',cost:{a:{물:1},t:1}}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_destroy')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e)};P.field[0]=null;Q.hand=[card('V'),null,card('A2'),card('E3'),null,null];
+ const fire=foe=>runSkills(S,H,u,foe,['on_destroy'],null,{ap0:new Map(),lost:new Map()});fire(null);eq('190 상대 없이 미발동',Q.hand[2].costOv,undefined);fire(v);eq('190 첫 대상 유소울2',[Q.hand[2].costOv,Q.hand[2].lvOv,Q.hand[2].lvPerm],[{a:{불:3},t:4},4,true]);eq('190 나머지 카드 무변화',[Q.hand[0].costOv,Q.hand[3].costOv],[undefined,undefined]);Q.hand[2]=null;fire(v);eq('190 인첸트 유소울2',Q.hand[3].costOv,{a:{물:3},t:3});
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
