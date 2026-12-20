@@ -186,7 +186,7 @@ export function supported(row, t = null) {
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
   if(soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
-  if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
+  if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -303,6 +303,13 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       const P=S.players[owner],h=ctx.sourceCard,T=ctx.fromHand&&h?.id===cardId&&P.grave.includes(h)?fieldU(P):[];
       for(const u of T)mod(H,u,'hp',1,false,{until:'turn'});
       H.ev({e:'effect',id:cardId,eff:eid,op,n:T.length});continue;
+    }
+    const lord=lordishPlan(row);
+    if(lord){
+      const u=ctx.self,P=S.players[owner],Q=S.players[1-owner],at=P.field.findIndex(x=>!x);
+      const valid=u&&u.card.id===cardId&&P.field[u.slot]===u&&ctx.activeStatus?.name==='로드리쉬'&&fieldU(Q).length>=3&&at>=0;
+      if(valid)H.summon(P,lord,at,{});
+      H.ev({e:'effect',id:cardId,eff:eid,op,n:valid?1:0});continue;
     }
     if(climaxStatusPlan(row)){
       const u=ctx.self,P=S.players[owner],valid=u&&P.field[u.slot]===u&&ctx.activeStatus?.name==='클라이맥스';
@@ -1866,6 +1873,15 @@ function passiveStatusStats(row){
   const n=+m[1],want={ap:Math.floor((n+2)/3),hp:Math.floor((n+1)/3),dp:Math.floor(n/3)};
   const keys=Object.keys(want).filter(k=>want[k]);
   return keys.length===Object.keys(parsed).length&&keys.every(k=>parsed[k]?.op==='+'&&parsed[k].v===want[k]);
+}
+function lordishPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_status_start'||cond!=='로드리쉬 상태 발동; 적 필드 유닛 3 이상'||target!=='ally_empty_slot'||op!=='create_card'||dur!=='instant')return null;
+  const m=value.match(/^card=([^;]+);count=1;card_stats=([^;]+)(?:;card_skill=([^;]+))?$/),id=m&&cardArg(m[1],'U'),d=id&&GROUPS?.src[id];
+  if(!d||d.lv!==1||d.sk!==(m[3]||'일반공격'))return null;
+  const a=d.st?.split('/').map(x=>x.trim()),b=d.coin?.split('/').map(x=>x.trim());
+  if(a?.length!==3||b?.length!==3||a.map((x,i)=>x+(b[i]==='0'?'':b[i])).join('/').replace(/\s+/g,'')!==m[2].replace(/\s+/g,''))return null;
+  return id;
 }
 function climaxStatusPlan(row){
   const [tr,cond,target,op,value,dur]=row;

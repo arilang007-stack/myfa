@@ -4465,4 +4465,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  P.deck.length=19;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('165 덱19 HP-1',[stat(u,'hp'),u.st.length],[8,1]);
  P.deck.length=9;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('165 덱9 감소0',stat(u,'hp'),9);
 }
+// 묶음 166: 고유 로드리쉬 상태의 지정 유닛 생성
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'U'+String(6981+i).padStart(5,'0'));initCards(cards,real);eq('166 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const P=S.players[0],u=P.field[0],id=ids[0],eid=real[id].find(r=>r[0]==='on_status_start')[6];
+ const H={stat,ev:e=>S.log.push(e),summon:(P,id,slot)=>{P.field[slot]={kind:'U',card:card(id),slot,owner:P.i};}};
+ const fire=()=>runEffects(S,H,id,0,['on_status_start'],{self:u,eid,activeStatus:{name:'로드리쉬'}});
+ u.card.id=id;fire();eq('166 적 2명 미발동',P.field[1],null);put(S,1,'V',2);u.card.id='U';fire();eq('166 복사 상태 미발동',P.field[1],null);u.card.id=id;fire();eq('166 적 3명 지정 소환',S.cards[P.field[1].card.id].n,'비르투스');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
