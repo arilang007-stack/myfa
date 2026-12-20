@@ -2969,4 +2969,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['상대 능력이 마법 능력','상대가 마법능력','대상 능력이 마법능력'])
     eq('69 능력 계열 비교 '+label,[['마법'],['야수','마법'],['장비'],[],null].map(eqs=>run(label,eqs)),[[true,3],[true,3],[true,0],[true,0],[true,0]]);
 }
+// 묶음 70: 기존 직접 피해 합산식의 방어력 대상 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,dp)=>{
+    const r=['on_attack','AP 1 이상','opponent','pierce_dp',label,'this_attack','TEST70',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:'3 / 0 / 9'},V:{...T.V,st:`0 / ${dp} / 9`}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,3]]),lost:new Map(),ignoreDp:false,power:null};
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [supported(r,'U'),fx.ignoreDp,fx.power];
+  };
+  for(const label of ['HP 직접 피해=DP+자신 AP','HP 직접 피해=상대 DP+자신 AP'])
+    eq('70 직접 피해 합산 '+label,[0,2,7].map(dp=>run(label,dp)),[[true,true,3],[true,true,5],[true,true,10]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
