@@ -192,6 +192,11 @@ function forgetDescription(row){
   if(target!=='self'||dur!=='n_turns:3'||!((op==='modify_coin'&&value==='coin=-1')||(op==='grant_skill'&&value==='skill=일반공격')))return false;
   return tr==='passive'&&cond==='망각상태 보유'||tr==='on_status_start'&&(['망각','상태=망각'].includes(cond)||!cond&&Object.values(GROUPS?.fx||{}).some(rs=>rs.some(r=>r[6]===eid&&r[3]==='apply_status'&&/^status=망각(?:;turns=3)?$/.test(r[4]))));
 }
+function gatherMindDescription(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_soul_cost'&&cond==='게더마인드 상태 보유'&&target==='self'&&dur==='persistent'&&
+    (op==='modify_upkeep'&&value==='유지비 증가량=현재 턴의 십의 자리수'||op==='modify_stats'&&value==='ap=+(자신의 유지비);hp=+(자신의 유지비)');
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -208,7 +213,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
+  if(gatherMindDescription(row)||forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -316,6 +321,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
+    if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row)||equipRuleVariant(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
@@ -2028,6 +2034,7 @@ function statusTable(row){
 }
 function fireStatus(S, H, u, s) {
   s.left--; s.n++;
+  if(s.name==='게더마인드'){H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});return;}
   if(s.name==='망각'){
     // 해당 상태가 유지되는 동안만 모든 특수공격/방어 기술과 코인 1개를 억제.
     const previous=u.mods.filter(m=>m.forget);
@@ -2108,6 +2115,13 @@ export function statusTick(S, H) {
             if(m)m.d=Math.min(5,m.d+1);else u.mods.push({s:'coin_'+k,d:1,src:'asjier',until:'perm'});
           }
           synergy(S,null);H.ev({e:'statusCoinGrow',p:u.owner,slot:u.slot});
+        }
+        if(s.name==='게더마인드'&&s.left>0){
+          const n=Math.floor(S.turn/10)%10;
+          u.upd=(u.upd||0)+n;const up=upkeepOf(S,u);
+          u.mods=u.mods.filter(m=>!m.gatherMind);
+          for(const k of ['ap','hp'])u.mods.push({s:k,d:up,until:'turn',src:'st',gatherMind:true});
+          H.ev({e:'upkeepChange',p:u.owner,slot:u.slot,up});
         }
         if(s.name==='열사')convertFieldSoul(S,H,u,false);
         if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
