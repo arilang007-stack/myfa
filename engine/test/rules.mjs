@@ -4386,4 +4386,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(ap,hpDmg)=>runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,ap]]),hpDmg,lost:new Map()});
  fire(0,3);eq('157 AP0 미발동',stat(u,'hp'),9);fire(1,0);eq('157 피해0',stat(u,'hp'),9);fire(1,3);eq('157 피해3 올림',stat(u,'hp'),11);
 }
+// 묶음 158: 치료능력 표기 변형
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00309','I00802','I00945','I01552','U01210'];initCards(cards,real);eq('158 실제 5장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(5).fill(true));
+ const S=setup();S.cards={...T,I:{...T.U,t:'I'}};S.effects={I:real[ids[0]].filter(r=>r[3]==='reset_stats')};initCards(S.cards,S.effects);put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);
+ const u=S.players[0].field[0],a=S.players[0].field[1],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');u.dmg=2;a.dmg=3;a.mods.push({s:'ap',d:-1,until:'turn'});
+ const fire=ap=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,ap]]),lost:new Map()});
+ fire(0);eq('158 AP0 회복 안 함',a.dmg,3);fire(1);eq('158 다른 아군 회복',[u.dmg,a.dmg,a.mods.length],[2,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

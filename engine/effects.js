@@ -819,6 +819,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='all_allies'&&op==='reset_stats'&&d==='instant'&&
+    ((cond==='AP ≥ 1'&&['','다른 아군 전체 능력치 원래대로'].includes(value))||
+    (cond==='AP ≥ 1; 자신 제외'&&value==='stats=original')||(cond==='AP1 이상; 자신 제외'&&!value))){
+    cond='AP ≥ 1';value='자신 제외 아군 전체 능력치 원상복구';
+  }
   if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대에게 준 HP 데미지'&&target==='self'&&op==='modify_stats'&&value==='hp=+(준 HP 데미지의 50%, 올림)'&&d==='this_attack'){
     cond='AP ≥ 1';value='hp=+(상대에게 준 HP 데미지의 50%, 올림)';
   }
