@@ -4807,4 +4807,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,n,a)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.base.ap=a;const before=stat(u,'ap'),fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')===before];};
  eq('211 공격력 복제 및 DP 정상',[fire(ids[0],1,8),fire(ids[1],1,0),fire(ids[0],0,8)],[[8,false,true],[0,false,true],[null,false,true]]);
 }
+// 묶음 212: 마주보는 상대와 AP 비교
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U02921','U03091'];initCards(cards,real);eq('212 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b,foe=true)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const u=S.players[0].field[0],v=S.players[1].field[1];u.base.ap=a;S.players[1].field[0].base.ap=99;v.base.ap=b;const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe?v:null,['on_attack'],'pre',{ap0:new Map([[u,a]]),lost:new Map()});return stat(u,'ap')-before;};
+ eq('212 실제 대면 상대와 비교',[fire(ids[0],5,4),fire(ids[1],4,5),fire(ids[0],4,4),fire(ids[1],0,-1),fire(ids[0],5,4,false)],[3,0,0,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
