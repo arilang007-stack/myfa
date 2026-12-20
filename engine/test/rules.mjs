@@ -3751,4 +3751,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[5]);eq('116 이름 합5 방체 단계',[Q.field[0],stat(y,'hp')],[null,12]);
   eq('116 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(6).fill(true));
 }
+// 묶음 117: 소각장·능력치 교환·마법 및 핸드 파괴
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M01650','M03385','M02766','M01084','M02815'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'두글',sk:'흡혈공격',st:'3 / 0 / 9'},V:{...T.V,n:'다섯글자',st:'2 / 0 / 8'},K:{...T.K,n:'세글자'},A2:{...T.A2,dp:20},A3:{...T.A3,dp:50},D2:{...T.D2,dp:55},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',1);put(S,1,'D2',2);put(S,1,'K',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,sourceCard)=>runEffects(S,H,id,0,['activated'],{src:id,sourceCard});
+  const source=card(ids[0]);P.grave=[card('A3'),source];fire(ids[0],source);eq('117 소각장 이전 레벨3 흡혈만',[stat(u,'ap'),stat(u,'hp'),stat(v,'ap')],[6,12,2]);
+  fire(ids[1]);eq('117 50DP 이상 첫 마법 파괴',[Q.field[1],Q.field[2]?.card.id,Q.grave.at(-1)?.id],[null,'D2','D2']);
+  fire(ids[2]);eq('117 아군 AP와 적 HP 교환',[stat(u,'ap'),stat(x,'hp')],[8,6]);
+  P.hand=[card('K'),null,null,null,null,null];fire(ids[3]);eq('117 이름 일치 뒤 유닛 및 핸드 파괴',[Q.field[4],P.hand[0],P.grave.at(-1)?.id],[null,null,'K']);
+  Q.hand=[card('A3'),card('E1'),card('I'),card('A2'),card('A2'),null];fire(ids[4]);eq('117 레벨≤3 마법·인첸트 빈칸만큼',[...Q.hand.map(h=>h?.id||null)],[null,null,'I',null,'A2',null]);
+  eq('117 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

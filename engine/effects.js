@@ -2843,7 +2843,12 @@ function boardAction(row) {
     if(target==='slot_unit'&&cond==='슬롯 번호=아군 남은 무소울 수'&&value==='side=적군;status=행동불능')return 'soulSlotStun';
     if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
   }
+  if(trigger==='activated'&&dur==='n_turns:1'&&op==='modify_stats'&&target==='all_allies'&&!cond&&value==='ap=+아군 소각장 맨 위 카드 레벨;hp=+동일 수;filter=아군 필드 흡혈 유닛')return 'graveVampireBoost';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='destroy'&&target==='slot_card'&&!cond&&value==='적 필드 50 덱포인트 이상 마법1')return 'pointMagicDestroy';
+  if(op==='swap_stats'&&target==='ally_field_unit_1'&&!cond&&value==='아군 AP↔적 유닛1 HP')return 'crossApHp';
+  if(op==='destroy'&&target==='both_sides'&&cond==='아군 핸드 카드 1 이름 글자 수=적군 맨앞 또는 맨뒤 유닛 이름 글자 수'&&value==='target=일치한 적군 유닛 및 아군 핸드 카드 1')return 'endNameDestroy';
+  if(op==='destroy'&&target==='enemy_hand_all'&&!cond&&value==='적 핸드 마법/인첸트;레벨≤양 진영 필드 유닛 수;수=아군 필드 빈공간 수;mode=소멸')return 'handMagicEnchantDestroy';
   if(op==='deal_damage'){
     if(target==='all_enemies'&&cond==='적군 유닛이 장비 또는 야수 능력 보유; HP>6'&&value==='damage=각 대상 자신의 AP;target=self')return 'ownApDamage';
     if(target==='all_enemies'&&cond==='대칭 슬롯의 적군 유닛이 아이템 미장착;피해량=대응 아군 아이템 레벨'&&value==='damage=대칭 아군 유닛 장착 아이템 레벨;order=AP→DP→HP')return 'pairedItemDamage';
@@ -2897,6 +2902,34 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='graveVampireBoost'){
+    const h=me.grave.findLast(x=>x!==ctx.sourceCard),d=h?(h.lvOv??S.cards[h.id].lv??0):0;
+    const T=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&(u.gsk?.name||cdOf(c,u).sk||'').split('/').some(s=>s.startsWith('흡혈')));
+    for(const u of T)apply(S,H,u,'modify_stats','ap=+'+d+';hp=+'+d,row[5],ctx);
+    return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='pointMagicDestroy'){
+    const m=foe.field.find(x=>x?.kind==='M'&&S.cards[x.card.id].dp>=50);if(!m)return {ok:false,n:0,killed:0};
+    foe.field[m.slot]=null;foe.grave.push(m.card);H.ev({e:'magicGone',p:foe.i,id:m.card.id});return {ok:true,n:1,killed:1};
+  }
+  if(action==='crossApHp'){
+    const a=fieldU(me)[0],b=fieldU(foe)[0];if(!a||!b)return {ok:false,n:0,killed:0};
+    const ap=Math.max(0,H.stat(a,'ap')),hp=Math.max(0,H.stat(b,'hp'));
+    apply(S,H,a,'set_stats','ap='+hp,'instant',ctx);apply(S,H,b,'set_stats','hp='+ap,'instant',ctx);
+    return {ok:true,n:2,killed:foe.field[b.slot]!==b?1:0};
+  }
+  if(action==='endNameDestroy'){
+    const h=me.hand[0],E=fieldU(foe);if(!h||!E.length)return {ok:false,n:0,killed:0};
+    const len=x=>Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length,u=[E[0],E.at(-1)].find(x=>len(x)===len(h));
+    if(!u)return {ok:false,n:0,killed:0};
+    handRemove(me,h);me.grave.push(h);if(!hpProtected(u)){H.destroy(foe,u,'effect');n++;}
+    return {ok:true,n:1+n,killed:n};
+  }
+  if(action==='handMagicEnchantDestroy'){
+    const lv=fieldU(me).length+fieldU(foe).length,T=handCards(foe).filter(h=>['M','E'].includes(S.cards[h.id].t)&&(h.lvOv??S.cards[h.id].lv)<=lv).slice(0,empties(me));
+    for(const h of T){handRemove(foe,h);foe.grave.push(h);n++;}
+    return {ok:true,n,killed:n};
+  }
   if(['ownApDamage','pairedItemDamage','symbolApPool','beastPairDamage','elementalDamage','namePoolDamage'].includes(action)){
     const A=fieldU(me),E=fieldU(foe),len=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
     if(action==='symbolApPool'){const u=A.find(u=>symOf(u,'ap'));return pooledDamage(S,H,foe,u?Math.max(0,H.stat(u,'ap')):0,'AP→DP→HP',ctx,row[6]);}
