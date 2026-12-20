@@ -819,6 +819,9 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대에게 준 HP 데미지'&&target==='self'&&op==='modify_stats'&&value==='hp=+(준 HP 데미지의 50%, 올림)'&&d==='this_attack'){
+    cond='AP ≥ 1';value='hp=+(상대에게 준 HP 데미지의 50%, 올림)';
+  }
   if(trigger==='on_kill'&&!cond&&target==='all_allies'&&op==='convert_soul'&&value==='각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경'&&d==='permanent'){
     const make=(c,me,H)=>fieldU(c.S.players[me.owner]).reduce((n,u)=>n+convertFieldSoul(c.S,H,u,true),0);
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};

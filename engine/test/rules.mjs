@@ -4376,4 +4376,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const n=P.grave.length;runEffects(S,H,ids[1],0,['activated']);eq('156 필드 수 생성',P.grave.length-n,3);
  u.kills=2;const m=P.grave.length;runEffects(S,H,ids[4],0,['activated']);eq('156 킬 수 두 배',P.grave.length-m,4);
 }
+// 묶음 157: 흡혈 공격 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00350','I00383','I00392','I00426','I00486','I00663','I00709','I00842'];
+ initCards(cards,real);eq('157 실제 8장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(8).fill(true));
+ const S=setup();S.cards={...T,I:{...T.U,t:'I'}};S.effects={I:real[ids[0]].filter(r=>r[0]==='on_attack')};initCards(S.cards,S.effects);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);
+ const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');
+ const fire=(ap,hpDmg)=>runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,ap]]),hpDmg,lost:new Map()});
+ fire(0,3);eq('157 AP0 미발동',stat(u,'hp'),9);fire(1,0);eq('157 피해0',stat(u,'hp'),9);fire(1,3);eq('157 피해3 올림',stat(u,'hp'),11);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
