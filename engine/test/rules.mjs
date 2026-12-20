@@ -3298,4 +3298,24 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('89 핸드 첫 유닛의 소속과 후속 증가',[d.affOv,b.affOv,b.hm,a.affOv],[undefined,'시험소속',[{s:'ap',d:1,perm:true}],undefined]);
   eq('89 소속 변경 지원',supported(r2,'U'),true);
 }
+// 묶음 90: 공격의 단계별 방어와 후속 유닛 물리 피해.
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(r,ap=6,kills=4)=>{
+    const S=setup();S.cards={...T,U:{...T.U,st:'6 / 2 / 12'},V:{...T.V,st:'3 / 2 / 12'},K:{...T.K,st:'2 / 2 / 12'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+    const u=S.players[0].field[0],x=S.players[1].field[0],y=S.players[1].field[2],fx={ap0:new Map([[u,ap]]),lost:new Map(),foeSlot:0};
+    u.kills=kills;u.mods.push({s:'ap',d:ap-6,until:'turn'});
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,x,[r[0]],null,fx);
+    return [supported(r,'U'),!!fx.staged,stat(x,'hp'),stat(y,'dp'),stat(y,'hp')];
+  };
+  const a=['on_attack','AP 1 이상','opponent','deal_damage','방체 단계별 피해','instant','TEST90A',''];
+  eq('90 일반 공격 대신 단계별 공격',run(a),[true,true,12,2,12]);
+  eq('90 AP0 단계별 공격 불가',run(a,0),[true,false,12,2,12]);
+  const b=['on_destroy','자신 파괴시','next_enemy_field_unit','deal_damage','자신 AP만큼 물리데미지','instant','TEST90B',''];
+  eq('90 파괴시 다음 적 유닛 물리 피해',run(b),[true,false,12,2,8]);
+  const c=['on_attack','AP 1이상','next_enemy_field_unit','deal_damage','자신 KILL 수만큼 물리데미지','instant','TEST90C',''];
+  eq('90 현재 킬 수 피해, 빈 슬롯 제외',run(c),[true,false,12,2,10]);
+  eq('90 킬 수 0 피해 없음',run(c,6,0),[true,false,12,2,12]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

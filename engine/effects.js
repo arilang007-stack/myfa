@@ -733,6 +733,16 @@ function combatOp(trigger, target, op, value, dur, d0) {
     } };
   if (op === 'modify_lp' && target === 'opponent' && /^LP=-\d+$/i.test(value))   // 3-19: 나를 파괴한 상대 쪽 플레이어 LP 감소
     return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { const Q = c.S.players[u.owner]; Q.lp = Math.max(0, Q.lp + +value.split('=')[1]); H.ev({ e: 'lp', p: Q.i, lp: Q.lp }); } };
+  if (op === 'deal_damage' && trigger === 'on_attack' && target === 'opponent' && value === '방체 단계별 피해' && d0 === 'instant')
+    return {phase:'pre',run:c=>{c.fx.staged=true;}};
+  if (op === 'deal_damage' && ['on_attack','on_destroy'].includes(trigger) && target === 'next_enemy_field_unit' && d0 === 'instant' &&
+      (m=value.replace(/\s+/g,'').match(/^자신(?:의)?(AP|KILL수)만큼물리데미지$/))) {
+    const key=m[1];
+    return {phase:trigger==='on_destroy'?'post':'pre',run:(c,u,H)=>{
+      const n=Math.max(0,key==='AP'?H.stat(c.me,'ap'):(c.me.kills||0));
+      if(Number.isSafeInteger(n))apply(c.S,H,u,op,'physical_damage='+n,'instant',{});
+    }};
+  }
   if (op === 'deal_damage' && value === 'damage=유지비;order=HP') return { phase: 'pre', run: (c, u, H) => apply(c.S, H, u, op, `damage=${upOf(c, c.me)};order=HP`, 'instant', {}) };   // 3-9
   if (op === 'deal_damage' && target === 'all_enemies' && value === '피해량=자신 코인 앞면 수; 적 전투 유닛 제외')   // 3-22: 파이브플레임(자신 파괴시, 싸운 적 유닛 빼고 적 전체 HP 피해)
     return { phase: 'post', run: (c, u, H) => { if (u !== c.foe) apply(c.S, H, u, op, `damage=${coinsUp(c.me)};order=HP`, 'instant', {}); } };
