@@ -886,6 +886,21 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='both_sides'&&op==='transform_card'&&d==='instant'&&cond==='아이템이 아닌 핸드카드; 파괴된 유닛 속성'&&value==='핸드 카드 1을 속성별 지정 아이템으로 교체'){
+    const names={암흑:'속임수의반지',불:'트리플스피어',물:'지혜의투구',숲:'플로라의반지',금속:'유리가면',대지:'대지의건틀렛',빛:'영광의망토'};
+    if(Object.values(names).every(n=>cardArg(n,'I'))){
+      const make=(c,me,H)=>{
+        const id=cardArg(names[cdOf(c,me).at]||'','I');if(!id)return 0;
+        let n=0;
+        for(const P of [c.S.players[me.owner],c.S.players[1-me.owner]]){
+          const slot=P.hand.findIndex(h=>h&&c.S.cards[h.id]?.t!=='I');if(slot<0)continue;
+          const h=P.hand[slot];P.hand[slot]={id,k:h.k,made:true};H.ev({e:'handFx',p:P.i,id,op});n++;
+        }
+        return n;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'&&
       cond.replace(/\s+/g,'')==='최대2개;아군핸드빈공간있음'&&
       value.replace(/\s+/g,'')==='소각장맨위유닛최대2장을아군핸드빈공간'){

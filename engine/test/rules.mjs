@@ -3430,4 +3430,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('97 소속 방어 분기',['없음','다른소속','크룩스교국'].map(defend),[0,1,2]);
   eq('97 지원 확인',[a,b,c,d].map(r=>supported(r,'M')).concat(supported(e,'U')),[true,true,true,true,true]);
 }
+// 묶음 98: 파괴된 유닛의 속성으로 양측 첫 비아이템 핸드를 교체.
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','아이템이 아닌 핸드카드; 파괴된 유닛 속성','both_sides','transform_card','핸드 카드 1을 속성별 지정 아이템으로 교체','instant','TEST98',''];
+  const names=['속임수의반지','트리플스피어','지혜의투구','플로라의반지','유리가면','대지의건틀렛','영광의망토'];
+  const S=setup();S.cards={...T,U:{...T.U,at:'불'},...Object.fromEntries(names.map((n,i)=>['J'+i,{...T.I,n}]))};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],a=card('V'),b=card('A2'),x=card('I'),y=card('I');
+  P.hand=[x,null,a,card('K'),null,null];Q.hand=[null,y,b,card('L'),null,null];a.costAdd=3;a.hm=[{s:'ap',d:2}];
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('98 양측 첫 비아이템 슬롯만 교체',[supported(r,'U'),P.hand[0]===x,P.hand[1],P.hand[2].id,P.hand[2].k,P.hand[2].costAdd,P.hand[2].hm,Q.hand[2].id,Q.hand[3].id],[true,true,null,'J1',a.k,undefined,undefined,'J1','L']);
+  S.cards.U.at='물';fire();eq('98 다른 속성, 아이템 건너뜀',[P.hand[3].id,Q.hand[3].id],['J2','J2']);
+  S.cards.U.at='빛';fire();eq('98 비아이템 없는 핸드 불발',[P.hand[2].id,Q.hand[2].id],['J1','J1']);
+  P.hand[5]=card('V');S.cards.U.at='무';fire();eq('98 무속성은 매핑 없음',P.hand[5].id,'V');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
