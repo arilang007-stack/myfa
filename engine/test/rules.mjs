@@ -3098,4 +3098,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['자신의 AP>상대 DP','자신의 AP가 상대 DP보다 높음'])eq('80 엄격 비교 '+label,[2,3,4,null].map(dp=>run(label,dp)),[[true,8],[true,9],[true,9],[true,null]]);
   eq('80 이상 경계 포함',[2,3,4].map(dp=>run('자신 AP>=대상 DP',dp)),[[true,8],[true,8],[true,9]]);
 }
+// 묶음 81: 일반 적 유닛 유지 비용과 아군 속성 자원량 비교
+{
+  const {runEffects}=await import('../effects.js');
+  const r=['activated','적군 유닛 유지비 ≥ 아군 유소울 수','all_enemies','apply_status','status=행동불능','n_turns:1','TEST81',''];
+  const S=setup();S.cards={...T,U:{...T.U,up:1},V:{...T.V,up:2},K:{...T.K,up:0}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+  put(S,0,'V',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'K',2);const P=S.players[0],Q=S.players[1];Q.field[2].upd=3;
+  P.soul={a:{불:1,물:1},t:8};runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated'],{src:'A2'});
+  eq('81 유지비 경계 및 현재 변동 적용',Q.field.slice(0,3).map(u=>u.st?.some(s=>s.name==='행동불능')||false),[false,true,true]);
+  eq('81 아군 제외',P.field[0].st?.length||0,0);eq('81 자원 불변',P.soul,{a:{불:1,물:1},t:8});
+  eq('81 지원 판정',supported(r,'M'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

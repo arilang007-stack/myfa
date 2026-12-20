@@ -1231,6 +1231,7 @@ const COND_RULES = [
   [/^레인[져저]소속$/, () => F((c, u) => cdOf(c, u).aff === '레인져')],   // 3-22: 사냥준비(DB 조건 열이 비어 있던 것을 원문대로 채움)
   [/^아군남은무소울>적남은무소울$/, () => Ck(c => c.me.soul.t > c.foe.soul.t)],   // 3-22: 플레어윈드
   [/^(속성)?유소울(\d+)이상$/, m => Ck(c => Object.values(c.me.soul.a).reduce((a, b) => a + b, 0) >= +m[2])],
+  [/^적(?:군)?(?:필드)?유닛유지비(>=|<=|≥|≤|>|<|=)아군유소울수$/,m=>F((c,u)=>u.kind==='U'&&u.owner===c.foe.i&&cmp(upkeepOf(c.S,u),m[1],Object.values(c.me.soul.a).reduce((a,b)=>a+b,0)))],
   [/^(속성)?유소울보유$/, () => Ck(c => Object.values(c.me.soul.a).some(v => v > 0))],
   [/^(아군)?남은LP(≥|>=)(\d+)$/, m => Ck(c => c.me.lp >= +m[3])],
   [new RegExp('^아군(백필드)?생성유소울(이|전체가)?모두' + AT + '(속성|소울)?(이아님)?$'), m => Ck(c => {
