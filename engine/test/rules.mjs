@@ -3720,4 +3720,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.field.fill(null);fire(ids[4]);eq('114 마법 4장 생성 및 원 슬롯 빈칸',P.field.map(x=>x?.card.id||null),[null,'CALL','CALL','CALL','CALL']);
   eq('114 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
+// 묶음 115: 지형·핸드·덱 이동
+{
+  const {runEffects,giveStatus,stunned}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00902','M00884','M01469','M00189','M00873'];
+  const S=setup();S.cards={...T,L0:{...T.L,lp:0},DUNE:{...T.L,n:'모래언덕'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',3);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[3],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e)};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  Q.back=[card('L0'),card('L'),card('L')];Q.hand=[card('A2'),null,null,null,null,null];fire(ids[0]);eq('115 LP0 제외 지형 한 장 교체',Q.back.map(x=>x.id),['L0','DUNE','L']);
+  P.hand=[card('U'),card('I'),card('V'),null,null,null];fire(ids[1]);eq('115 핸드1 종류만 복제',P.hand.map(x=>x?.id||null),['U','I','U',null,null,null]);
+  Q.grave=[card('I'),card('U')];fire(ids[2]);eq('115 소각장 위부터 NCS',[Q.grave.length,P.hand[3].id,P.hand[4].id,P.hand[3].costOv],[0,'U','I',{a:{},t:1}]);
+  giveStatus(S,H,u,'행동불능',1,null,null);fire(ids[3]);eq('115 맨 뒤 행동가능',[P.field[2]===v,P.field[3]===u,u.slot,stunned(u),u.acted],[true,true,3,false,false]);
+  x.kills=2;y.kills=1;const old=Q.deck.length;fire(ids[4]);eq('115 킬 수 일치 덱 회수',[Q.field[0],Q.field[2]===y,Q.deck.length,Q.deck.some(h=>h.id==='U')],[null,true,old+1,true]);
+  eq('115 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

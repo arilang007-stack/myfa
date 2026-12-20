@@ -2844,6 +2844,11 @@ function boardAction(row) {
     if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
   }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='transform_card'&&target==='enemy_backfield_terrain'&&cond==='교체 수=적 핸드 마법 카드 수;대상=적군 백필드 LP≥1 지형'&&/^card=[^;]+;count=적 핸드 마법 카드 수$/.test(value)&&cardArg(value.split(';')[0],'L'))return 'handMagicTerrain';
+  if(op==='move_card'&&target==='ally_hand_all'&&cond==='아군 핸드 1번 카드와 카드 종류(유닛·마법 등)가 같은 다른 아군 핸드 카드'&&value==='copy=핸드 1번 카드로 바꿈(같은 종류의 다른 핸드 카드 전부를 핸드 1번 카드와 같은 카드로 교체)')return 'sameTypeHandCopy';
+  if(op==='move_card'&&target==='ally_empty_slot'&&cond==='아군 핸드 빈 공간≥2'&&value==='from=적군 소각장 맨 위 카드1·2;to=아군 핸드;count=2;soul=NCS')return 'graveNcsHand';
+  if(op==='move_card'&&target==='ally_field_unit_1'&&!cond&&value==='to=아군 필드 맨 뒤;action=가능')return 'readyMoveLast';
+  if(op==='move_card'&&target==='all_enemies'&&cond==='적군 유닛 킬 수=아군 필드 유닛 수'&&value==='to=적군 덱;condition=킬 수가 아군 유닛 수와 같음')return 'killCountDeck';
   if(op==='create_card'){
     if(target==='next_ally_field_unit'&&cond==='아군 지형 수 ≤ 적군 지형 수'&&/^card=[^;]+;count=1;to=next_location$/.test(value)&&cardArg(value.split(';')[0],'U'))return 'terrainCountSummon';
     if(target==='last_ally_field_unit'&&cond==='아군 백필드 물 속성 지형 수=9'&&/^card=[^;]+;count=1;to=맨 뒤$/.test(value)&&cardArg(value,'U'))return 'waterNineSummon';
@@ -2884,6 +2889,32 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='handMagicTerrain'){
+    const count=handCd(c,foe).filter(d=>d.t==='M').length,id=cardArg(row[4].split(';')[0],'L');
+    for(let i=0;i<foe.back.length&&n<count;i++)if(S.cards[foe.back[i].id].lp>=1){foe.back[i]={id,k:S.uid++,made:true};n++;}
+    synergy(S,null);return {ok:true,n,killed:0};
+  }
+  if(action==='sameTypeHandCopy'){
+    const h=me.hand[0];if(!h)return {ok:false,n:0,killed:0};const t=S.cards[h.id].t;
+    for(let i=1;i<me.hand.length;i++)if(me.hand[i]&&S.cards[me.hand[i].id].t===t){me.hand[i]={id:h.id,k:S.uid++,made:true};n++;}
+    return {ok:true,n,killed:0};
+  }
+  if(action==='graveNcsHand'){
+    if(HAND_SIZE-handCount(me)<2||foe.grave.length<2)return {ok:false,n:0,killed:0};
+    for(let i=0;i<2;i++){const h=foe.grave.pop();handAdd(me,{id:h.id,k:h.k,costOv:ncsCost(S,h.id)});n++;}
+    return {ok:true,n,killed:0};
+  }
+  if(action==='readyMoveLast'){
+    const u=fieldU(me)[0];if(!u)return {ok:false,n:0,killed:0};
+    const F=me.field,last=F.findLastIndex(Boolean);for(let i=u.slot;i<last;i++){F[i]=F[i+1];if(F[i])F[i].slot=i;}
+    F[last]=u;u.slot=last;u.acted=false;u.st=(u.st||[]).filter(s=>s.name!=='행동불능');
+    synergy(S,null);return {ok:true,n:1,killed:0};
+  }
+  if(action==='killCountDeck'){
+    const count=fieldU(me).length,T=fieldU(foe).filter(u=>u.kills===count);
+    for(const u of T){foe.field[u.slot]=null;if(u.item)foe.grave.push(u.item);foe.deck.unshift({id:u.card.id,k:S.uid++});n++;}
+    if(n)S.rng.shuffle(foe.deck);synergy(S,null);return {ok:true,n,killed:0};
+  }
   if(action==='terrainCountSummon'||action==='waterNineSummon'||action==='handSpaceCopy'||action==='halfMagicSummon'){
     if(action==='terrainCountSummon'&&me.back.length>foe.back.length||action==='waterNineSummon'&&me.back.filter(x=>S.cards[x.id].at==='물').length!==9)return {ok:false,n:0,killed:0};
     const src=fieldU(foe)[0];
