@@ -3907,4 +3907,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   Q.back=Array.from({length:S.opt.backfield-2},()=>card('L'));fire(ids[0],m);eq('126 빈 백필드 부족 미파괴',P.field[1]?.card.id,'A3');Q.back.pop();fire(ids[0],m);eq('126 빈 백필드3 마법 파괴',P.field[1],null);
   eq('126 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 127: 슬롯 마법 변환, 턴 수치, 소각장 및 물리 피해
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00130','E00137','E00138','E00139','E00168','E00120'];
+  const S=setup();S.cards={...T,U:{...T.U,st:'4 / 3 / 12'},V:{...T.V,st:'2 / 1 / 12'},A3:{...T.A3,at:'물',cost:{a:{물:2},t:3}},BIG:{...T.A2,n:'빅어스'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{물:9},t:99};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'D2',0);put(S,1,'D2',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  Q.grave=[card('L'),card('I'),card('L')];fire(ids[1],u);eq('127 적 소각장 지형2 HP 피해',stat(u,'hp'),10);
+  P.nextSoul={a:{},t:0};fire(ids[2],m);eq('127 슬롯 마법 유소울2 다음 물소울',[P.nextSoul.a.물,P.nextSoul.t],[2,2]);
+  S.turn=24;fire(ids[3],u);eq('127 턴24 방체2/4',[stat(u,'dp'),stat(u,'hp')],[2,4]);
+  fire(ids[5],u);eq('127 슬롯 제외 아군 물리피해',[stat(u,'hp'),stat(v,'hp')],[4,9]);
+  Q.field[0].lv=4;fire(ids[4],m);eq('127 첫 적 마법 레벨 초과시 다음 마법도 유지',Q.field.slice(0,2).map(x=>x?.card.id),['D2','D2']);Q.field[0].lv=3;fire(ids[4],m);eq('127 첫 적 마법 레벨 이하 파괴',[Q.field[0],Q.field[1]?.card.id],[null,'D2']);
+  Q.hand=[card('I'),card('I'),card('I'),null,null,null];fire(ids[0],m);eq('127 같은 레벨 핸드 수 미변환',P.field[2]?.card.id,'A3');Q.hand[2]=null;fire(ids[0],m);eq('127 마법 레벨 초과 변환',P.field[2]?.card.id,'BIG');
+  eq('127 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
