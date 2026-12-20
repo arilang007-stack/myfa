@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='enemy_field_unit_1'&&op==='destroy'&&cond==='슬롯 길단 소속·아이템 장착'&&value==='pick=레벨 ≤ 아이템 레벨 적 유닛1'&&dur==='instant')return 'slotGuildItemKill';
+    if(target==='slot_unit'&&op==='deal_damage'&&cond==='값=|레벨-유지비|'&&value==='hp=|레벨-유지비|'&&dur==='instant')return 'slotUpkeepDifference';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛; 값=적 백필드 가을의물든숲 수'&&value==='ap=-수;hp=-수'&&dur==='n_turns:1')return 'slotEnemyAutumnCut';
+    if(target==='all_allies'&&op==='modify_stats'&&!cond&&value==='ap=-슬롯 레벨;min=0;exclude=슬롯'&&dur==='n_turns:1')return 'slotAllyApFloor';
+    if(target==='slot_unit'&&op==='modify_stats'&&dur==='n_turns:1'&&((cond==='노블 소속'&&value==='hp=+5')||(cond==='노블 아님'&&value==='hp=+3')))return 'slotNobleBoost';
     if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='능력별(장비 AP/마법 DP/야수 HP)=-아군 핸드 수'&&dur==='n_turns:1')return 'slotAbilityHandCut';
     if(target==='all_enemies'&&op==='modify_stats'&&cond==='슬롯 유닛; 이름수가 같은 적 필드 유닛'&&value==='ap=-메마른대지 수;dp=-ceil(수/2)'&&dur==='n_turns:1')return 'slotNameLandCut';
     if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='ap=+(6-이름수);hp=+(6-이름수)'&&dur==='n_turns:1')return 'slotNameLengthBoost';
@@ -3030,6 +3035,22 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotGuildItemKill','slotUpkeepDifference','slotEnemyAutumnCut','slotAllyApFloor','slotNobleBoost'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotGuildItemKill'){
+      if(cdOf(c,u).aff!=='길단'||!u.item)return {ok:false,n:0,killed:0};const lv=u.item.lvOv??S.cards[u.item.id].lv,v=fieldU(foe).find(v=>v.lv<=lv);
+      if(!v)return {ok:false,n:0,killed:0};H.destroy(foe,v,'effect');return {ok:true,n:1,killed:1};
+    }
+    if(action==='slotAllyApFloor'){
+      const T=fieldU(me).filter(v=>v!==u);
+      for(const v of T)apply(S,H,v,'modify_stats','ap=-'+Math.min(u.lv,Math.max(0,H.stat(v,'ap'))),row[5],ctx);return {ok:!!T.length,n:T.length,killed:0};
+    }
+    let value;
+    if(action==='slotUpkeepDifference')value='hp='+Math.abs(u.lv-upkeepOf(S,u));
+    if(action==='slotEnemyAutumnCut'){const d=foe.back.filter(h=>S.cards[h.id].n==='가을의물든숲').length;value='ap=-'+d+';hp=-'+d;}
+    if(action==='slotNobleBoost'){if((cdOf(c,u).aff==='노블')!==(row[1]==='노블 소속'))return {ok:false,n:0,killed:0};value=row[4];}
+    apply(S,H,u,row[3],value,row[5],ctx);return {ok:true,n:1,killed:S.players[u.owner].field[u.slot]===u?0:1};
+  }
   if(['slotAbilityHandCut','slotNameLandCut','slotNameLengthBoost','slotBirdHandBoost','slotItemLevelBoost'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     const len=v=>Array.from(cdOf(c,v).n.replace(/\s+/g,'')).length;

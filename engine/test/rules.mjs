@@ -4105,4 +4105,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4]);eq('138 미장착 미발동',stat(u,'ap'),9);u.item=card('I');fire(ids[4]);eq('138 아이템 레벨2 증가',[stat(u,'ap'),stat(u,'hp')],[11,18]);
   eq('138 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 139: 소속·유지비·지형·AP 하한
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00438','E00676','E00709','E00724','E00722'];const S=setup();
+  S.cards={...T,U:{...T.U,aff:'길단',lv:4,up:1,st:'6 / 2 / 15'},V:{...T.V,aff:'노블',lv:1,st:'3 / 2 / 10'},K:{...T.K,lv:5,st:'5 / 2 / 10'},I:{...T.I,lv:2},AUT:{...T.L,n:'가을의물든숲'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  fire(ids[0]);eq('139 미장착 파괴 없음',Q.field[2],y);u.item=card('I');fire(ids[0]);eq('139 아이템2 이하 적만 파괴',[Q.field[0]===x,Q.field[2]],[true,null]);
+  fire(ids[1]);eq('139 레벨4 유지비1 차3 피해',stat(u,'hp'),12);
+  Q.back=[card('AUT'),card('AUT')];fire(ids[2]);eq('139 적 가을숲2 공체 감소',[stat(u,'ap'),stat(u,'hp')],[4,10]);
+  fire(ids[3]);eq('139 슬롯 제외 AP 하한0',[stat(u,'ap'),stat(v,'ap')],[4,0]);
+  fire(ids[4]);fire(ids[4],v);eq('139 노블 5 기타3 HP 증가',[stat(u,'hp'),stat(v,'hp')],[13,15]);
+  eq('139 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
