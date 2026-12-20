@@ -266,6 +266,10 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   }
   for (let ri = 0; ri < rows.length; ri++) {
     let row = canonicalEffectRow(bindGroupCount(rows[ri]));
+    if(row[0]==='activated'&&row[3]==='modify_stats'&&row[5]==='n_turns:1'&&rows.some(r=>r[6]===row[6]&&r[3]==='replace_skill'&&r[4]==='skill=일반공격;count=아군 핸드/필드 대지속성 유닛 수')){
+      if(row[2]==='enemy_field_unit_1'&&row[4]==='ap=-적 필드 유닛 수;dp=-적 필드 유닛 수;hp=-적 필드 유닛 수')row=[...row.slice(0,4),row[4]+';scope=앞 단계 대상',...row.slice(5)];
+      if(row[2]==='ally_field_unit_1'&&row[4]==='ap=+적 필드 유닛 수;hp=+적 필드 유닛 수')row=[...row.slice(0,4),row[4]+';scope=첫 대지 유닛',...row.slice(5)];
+    }
     if(row[0]==='activated'&&row[1]===''&&row[2]==='all_enemies'&&row[3]==='set_stats'&&row[4]==='ap=1;hp=1'&&row[5]==='n_turns:1'&&rows.some(r=>r[6]===row[6]&&r[3]==='deal_damage'&&r[4]==='damage=3;order=HP;count=비조롱공격 조커 유닛 수'))
       row=[...row.slice(0,4),'ap=1;hp=1;count=조롱공격 조커 유닛 수',...row.slice(5)];
 
@@ -297,7 +301,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       if(ok)for(const [k,d] of Object.entries(stats))mod(H,u,k,d,false,{until:'turn'});
       step[eid]={ok,n:ok?1:0,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:ok?1:0});continue;
     }
-    const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row) ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
+    const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row)&&boardAction(row)!=='otherMonsterMagicDestroy' ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if(row[0]==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn'&&prev?.returned){
       const P=S.players[owner],L=prev.returned.filter(h=>P.hand.includes(h));
@@ -2866,9 +2870,19 @@ function boardAction(row) {
     if(op==='modify_stats'&&target==='slot_unit'&&cond==='대상 순번=현재 턴 수;피해량=턴 일의 자리 수'&&value==='side=적군;hp=-(턴 일의 자리 수)')return 'turnIndexHp';
     if(op==='set_stats'&&target==='all_enemies'&&!cond&&value==='ap=1;hp=1;count=치명공격 보유 아군 유닛 수')return 'lethalCountSet';
   }
+  if(trigger==='activated'&&dur==='while_equipped'&&op==='equip_card'&&target==='ally_field_unit_1'&&cond==='아군 필드 유닛 수=1; 해당 유닛 크룩스교국 소속'&&cardArg(value,'I'))return 'singleCruxEquip';
+  if(trigger==='activated'&&dur==='permanent'&&op==='modify_stats'&&target==='all_allies'&&cond==='몬스터 종족 유닛'&&value==='ap=+floor((아군 핸드+필드 몬스터 종족 유닛 수)/2);hp=+floor((아군 핸드+필드 몬스터 종족 유닛 수)/2)')return 'monsterBoost';
+  if(trigger==='activated'&&dur==='n_turns:1'&&!cond){
+    if(op==='replace_skill'&&target==='enemy_field_unit_1'&&value==='skill=일반공격;count=아군 핸드/필드 대지속성 유닛 수')return 'earthSealCount';
+    if(op==='modify_stats'&&target==='enemy_field_unit_1'&&value==='ap=-적 필드 유닛 수;dp=-적 필드 유닛 수;hp=-적 필드 유닛 수;scope=앞 단계 대상')return 'earthSealDebuff';
+    if(op==='modify_stats'&&target==='ally_field_unit_1'&&value==='ap=+적 필드 유닛 수;hp=+적 필드 유닛 수;scope=첫 대지 유닛')return 'earthSealBuff';
+  }
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if(op==='transform_card'&&target==='all_enemies'&&cond==='적군 필드 유닛 무소울 비용≥4'&&value==='card=아포칼리움;filter=무소울 비용 4 이상'&&cardArg('아포칼리움','U'))return 'neutralCostTransform';
   if(op==='discard_card'&&target==='enemy_hand_all'&&cond==='아군 핸드 카드 수=적군 핸드 카드 수'&&value==='target=적군 핸드 전체')return 'equalHandDiscard';
+  if(op==='create_card'&&target==='ally_empty_slot'&&cond==='적군 필드 카드1 레벨<아군·적군 핸드 카드 수 합'&&value==='적 필드 카드1 복사; 아군 필드 맨 뒤; 행동불능')return 'fieldFirstCopyLast';
+  if(op==='create_card'&&target==='last_ally_field_unit'&&cond==='아군 덱 카드 수+아군 핸드 카드 수≤10'&&value==='card=프라이빗아이;count=1;to=아군 필드 맨 뒤'&&cardArg('프라이빗아이','U'))return 'lowDeckFill';
+  if(op==='destroy'&&target==='all_allies'&&cond==='아군 필드에 자신을 제외한 몬스터그로잉 마법 존재'&&!value)return 'otherMonsterMagicDestroy';
   if(op==='generate_soul'&&target==='own_player'&&cond==='앞 단계 발동 후 다음 턴'&&/^type=[^;]+;count=\d+;when=next_turn$/.test(value)&&soulArg(value))return 'afterDiscardSoul';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=헬크로스 카드 수+2;order=DP→HP;count=헬크로스 카드 수;filter=최대 5')return 'graveHellDamage';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=3;order=HP;count=비조롱공격 조커 유닛 수')return 'jokerOtherDamage';
@@ -2936,6 +2950,47 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='singleCruxEquip'){
+    const T=fieldU(me);if(T.length!==1||cdOf(c,T[0]).aff!=='크룩스교국')return {ok:false,n:0,killed:0};
+    H.equip(T[0],cardArg(row[4],'I'));return {ok:true,n:1,killed:0};
+  }
+  if(action==='monsterBoost'){
+    const T=fieldU(me).filter(u=>cdOf(c,u).race==='몬스터'),d=Math.floor((T.length+handCd(c,me).filter(x=>x.t==='U'&&x.race==='몬스터').length)/2);
+    for(const u of T)apply(S,H,u,'modify_stats','ap=+'+d+';hp=+'+d,'permanent',ctx);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='otherMonsterMagicDestroy'){
+    const T=me.field.filter(u=>u?.kind==='M'&&u.card!==ctx.sourceCard&&S.cards[u.card.id].n==='몬스터그로잉');
+    for(const u of T){me.field[u.slot]=null;me.grave.push(u.card);H.ev({e:'magicGone',p:me.i,id:u.card.id});}return {ok:true,n:T.length,killed:T.length};
+  }
+  if(action==='earthSealCount'){
+    const E=fieldU(foe),count=fieldU(me).filter(u=>cdOf(c,u).at==='대지').length+handCd(c,me).filter(d=>d.t==='U'&&d.at==='대지').length,T=E.slice(0,count);
+    for(const u of T)apply(S,H,u,'replace_skill','skill=일반공격',row[5],ctx);
+    return {ok:true,n:T.length,killed:0,earthTargets:T,earthCount:E.length};
+  }
+  if(action==='earthSealDebuff'){
+    const T=c.step?.earthTargets,d=c.step?.earthCount;if(!T||!Number.isSafeInteger(d))return {ok:false,n:0,killed:0};
+    for(const u of T)if(foe.field[u.slot]===u)apply(S,H,u,'modify_stats','ap=-'+d+';dp=-'+d+';hp=-'+d,row[5],ctx);
+    return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length,earthCount:d};
+  }
+  if(action==='earthSealBuff'){
+    const u=fieldU(me).find(u=>cdOf(c,u).at==='대지'),d=c.step?.earthCount;if(!u||!Number.isSafeInteger(d))return {ok:false,n:0,killed:0};
+    apply(S,H,u,'modify_stats','ap=+'+d+';hp=+'+d,row[5],ctx);return {ok:true,n:1,killed:0};
+  }
+  if(action==='fieldFirstCopyLast'){
+    const u=foe.field.find(Boolean),F=me.field,slot=F.findLastIndex(Boolean)+1;
+    if(!u||u.lv>=handCount(me)+handCount(foe)||slot>=F.length)return {ok:false,n:0,killed:0};
+    if(u.kind==='U')H.summon(me,u.card.id,slot,{stun:true});
+    else if(u.kind==='M'){F[slot]={kind:'M',card:{id:u.card.id,k:S.uid++,made:true},slot,owner,lv:S.cards[u.card.id].lv||0,acted:true,placedTurn:S.turn};H.ev({e:'magicMade',p:owner,id:u.card.id,slot});}
+    else return {ok:false,n:0,killed:0};
+    return {ok:true,n:1,killed:0};
+  }
+  if(action==='lowDeckFill'){
+    if(me.deck.length+handCount(me)>10)return {ok:false,n:0,killed:0};
+    const id=cardArg('프라이빗아이','U');
+    while(!handFull(me)){handAdd(me,{id,k:S.uid++,made:true});n++;}
+    for(let i=0;i<me.field.length;i++)if(!me.field[i]){H.summon(me,id,i,{});n++;}
+    return {ok:true,n,killed:0};
+  }
   if(action==='afterItemEquip'){
     const u=fieldU(me)[0],id=cardArg(row[4],'I');if(!u||!c.step?.hid)return {ok:false,n:0,killed:0};
     H.equip(u,id);return {ok:true,n:1,killed:0};

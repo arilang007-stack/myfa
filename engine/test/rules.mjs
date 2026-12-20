@@ -3828,4 +3828,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[2]);eq('121 치명 기술 영구 부여 및 적 앞 한 장 변경',[u.gsk?.name,u.gsk?.left,stat(x,'ap'),stat(x,'hp'),stat(y,'hp')],['치명공격',Infinity,1,1,2]);
   eq('121 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
 }
+// 묶음 122: 필드 복제 및 소속·종족 처리
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M02197','M03406','M03669','M01485','M03358'];
+  const S=setup();S.cards={...T,U:{...T.U,at:'대지',race:'몬스터',aff:'크룩스교국',st:'3 / 2 / 12'},V:{...T.V,st:'4 / 3 / 10'},PVT:{...T.U,n:'프라이빗아이'},TAL:{...T.I,n:'탈렌티움'},...Object.fromEntries(ids.map(id=>[id,T.A2])),M03669:{...T.A2,n:'몬스터그로잉'}};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',3);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[1],z=Q.field[3],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},equip:(u,id)=>u.item=card(id),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv};return p.field[slot];}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire(ids[4]);eq('122 크룩스 단독 장착',[u.item?.id,stat(u,'ap'),stat(u,'hp')],['TAL',6,15]);
+  P.hand=[card('U'),card('U'),null,null,null,null];fire(ids[1]);eq('122 대지 세 장 대상 봉쇄 감소 및 강화',[x.sealed,y.sealed,z.sealed,stat(x,'hp'),stat(u,'ap')],['turn','turn','turn',7,9]);
+  P.field[2]={kind:'M',card:card('M03669'),slot:2,lv:2,owner:0};fire(ids[2]);eq('122 몬스터 수 절반 강화와 다른 마법 파괴',[stat(u,'ap'),P.field[2],P.grave.at(-1)?.id],[10,null,'M03669']);
+  fire(ids[0]);eq('122 첫 적 카드 행동불능 복사',[P.field[1]?.card.id,P.field[1]?.acted],['V',true]);
+  P.deck=[];fire(ids[3]);eq('122 덱+핸드≤10 빈칸 채움',[handCount(P),P.field.map(t=>t?.card.id)], [6,['U','V','PVT','PVT','PVT']]);
+  eq('122 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
