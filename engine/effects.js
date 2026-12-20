@@ -203,7 +203,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -2849,6 +2849,12 @@ function fieldChangePlan(row){
   }
   return null;
 }
+function equipMagicPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_equip'||cond!=='장착 유닛 레벨에 따라'||target!=='ally_empty_slot'||op!=='create_card'||dur!=='instant')return null;
+  const m=value.match(/^Lv1-2=([^;]+);Lv3-4=([^;]+);Lv5\+=([^;]+);to=장착유닛 앞$/);
+  const ids=m&&m.slice(1).map(n=>cardArg(n,'M'));return ids?.every(Boolean)?ids:null;
+}
 function graveCreatePlan(row){
   const [tr,cond,target,op,value,dur]=row;
   if(target!=='ally_discard_pile'||op!=='create_card'||dur!=='instant')return null;
@@ -4018,6 +4024,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const equipMagic=equipMagicPlan(row);
+  if(equipMagic){
+    const u=ctx.unit,F=me.field,no={ok:true,n:0,killed:0};
+    if(!u||u.owner!==owner||F[u.slot]!==u||u.lv<1)return no;
+    const id=equipMagic[u.lv<=2?0:u.lv<=4?1:2];
+    let at=u.slot;
+    if(at>0&&!F[at-1])at--;
+    else {const end=F.findIndex((x,i)=>i>at&&!x);if(end<0)return no;
+      for(let i=end;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}}
+    F[at]={kind:'M',card:{id,k:S.uid++,made:true},slot:at,owner,lv:S.cards[id].lv||0,acted:false,placedTurn:S.turn};
+    H.ev({e:'magicMade',p:owner,id,slot:at});return {ok:true,n:1,killed:0};
+  }
   const grave=graveCreatePlan(row);
   if(grave){
     let ids=[];

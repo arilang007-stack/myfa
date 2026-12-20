@@ -4395,4 +4395,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=ap=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,ap]]),lost:new Map()});
  fire(0);eq('158 AP0 회복 안 함',a.dmg,3);fire(1);eq('158 다른 아군 회복',[u.dmg,a.dmg,a.mods.length],[2,0,0]);
 }
+// 묶음 159: 장착 유닛 레벨별 앞쪽 마법 생성
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'I'+String(1177+i).padStart(5,'0'));initCards(cards,real);eq('159 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1],H={stat,ev:e=>S.log.push(e)};
+ const fire=lv=>{u.lv=lv;runEffects(S,H,ids[0],0,['on_equip'],{unit:u,src:ids[0]});};
+ fire(2);eq('159 레벨2 앞에 생성',[S.cards[P.field[0].card.id].n,u.slot,v.slot],['데스노트',1,2]);
+ P.field[0]=null;fire(4);eq('159 레벨4 앞 빈칸',[S.cards[P.field[0].card.id].n,u.slot],['마왕강림',1]);
+ P.field[0]=null;fire(5);eq('159 레벨5',S.cards[P.field[0].card.id].n,'소울드레인');
+ P.field[3]={kind:'M',slot:3};P.field[4]={kind:'M',slot:4};fire(2);eq('159 빈칸 없으면 유지',S.cards[P.field[0].card.id].n,'소울드레인');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
