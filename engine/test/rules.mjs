@@ -3622,4 +3622,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runEffects(S,H,'A2',1,['activated'],{src:'A2'});statusTick(S,H);statusTick(S,H);
   eq('108 마법 열사 및 유소울 0 하한',[upkeepOf(S,u),u.soulOv.a.불],[3,0]);
 }
+// 묶음 109: 무소울의 자속성 전환 및 응축.
+{
+  const {giveStatus,statusTick,upkeepOf,runSkills}=await import('../effects.js');
+  const r=['on_kill','','all_allies','convert_soul','각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경','permanent','TEST109',''];
+  const q=['on_soul_cost','응축상태 보유','equipped_unit','convert_soul','from=유지비;to=유소울;count=1','instant','TEST109I',''];
+  const S=setup();S.cards={...T,U:{...T.U,at:'불',up:1,lv:3,cost:{a:{불:1},t:3}},V:{...T.V,at:'물',up:0,lv:2,cost:{a:{물:2},t:2}}};S.effects={U:[r],I:[q]};initCards(S.cards,S.effects);S.players[0].soul={a:{불:9,물:9},t:99};put(S,0,'U',0);put(S,0,'V',1);
+  const [u,v]=S.players[0].field,H={stat,ev:e=>S.log.push(e)};v.ncs=true;
+  const fire=()=>runSkills(S,H,u,null,['on_kill'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('109 유지비 먼저 및 NCS 전환',[supported(r,'U'),supported(q,'I'),upkeepOf(S,u),u.soulOv,v.soulOv],[true,true,0,{a:{불:2},t:3},{a:{물:1},t:2}]);
+  fire();fire();eq('109 무소울 부족 하한',[u.soulOv,v.soulOv,u.lv,v.lv],[{a:{불:3},t:3},{a:{물:2},t:2},3,2]);
+  giveStatus(S,H,u,'열사',2,null,null);statusTick(S,H);statusTick(S,H);eq('109 열사로 2 유지비',upkeepOf(S,u),2);
+  giveStatus(S,H,u,'응축',2,'I','TEST109I');eq('109 응축 즉시 미전환',upkeepOf(S,u),2);
+  statusTick(S,H);statusTick(S,H);eq('109 두 번 응축',[upkeepOf(S,u),u.soulOv.a.불],[0,3]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -162,7 +162,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(soulStatusDescription(row)==='열사')return true;
+  if(soulStatusDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -263,7 +263,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(soulStatusDescription(row)==='열사')continue; // 상태 틱에서 전환
+    if(soulStatusDescription(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -795,6 +795,10 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&!cond&&target==='all_allies'&&op==='convert_soul'&&value==='각 유닛 무소울 1을 자신 속성 유소울로; NCS는 유지비 먼저 변경'&&d==='permanent'){
+    const make=(c,me,H)=>fieldU(c.S.players[me.owner]).reduce((n,u)=>n+convertFieldSoul(c.S,H,u,true),0);
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
   // 수량의 범위가 조건·값으로 분리된 경우 기존 수량형 피해감소로 정규화.
   if(op==='reduce_damage_taken'&&target==='self'){
     const a=cond.replace(/\s+/g,'').match(/^자신제외동일(소속|종족)아군필드유닛수$/);
@@ -1643,7 +1647,7 @@ function swordStatusPlan(row){
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
 const STATUS = {
-  열사: {}, // 소울코스트 때만 변환
+  열사: {}, 응축: {}, // 소울코스트 때만 변환
   소드마스터: {},
   결계해제: {}, // 인첸트 발동 페이즈의 공통 상태 효과
   하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
@@ -1759,6 +1763,7 @@ export function statusTick(S, H) {
       for (const s of [...(u.st || [])]) {
         if (P.field[slot] !== u) break;
         if(s.name==='열사')convertFieldSoul(S,H,u,false);
+        if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
       if (P.field[slot] === u) skillTick(S, H, u);
@@ -2141,6 +2146,7 @@ function convertFieldSoul(S,H,u,toColor){
 function soulStatusDescription(row){
   const [tr,cond,target,op,value,dur]=row;
   if(tr==='on_soul_cost'&&cond==='열사상태 보유'&&target==='self'&&op==='convert_soul'&&value==='from=유소울;to=유지비;count=1'&&dur==='instant')return '열사';
+  if(tr==='on_soul_cost'&&['응축상태 보유','응축상태 유지 중'].includes(cond)&&['self','equipped_unit'].includes(target)&&op==='convert_soul'&&value==='from=유지비;to=유소울;count=1'&&dur==='instant')return '응축';
   return null;
 }
 const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
