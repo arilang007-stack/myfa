@@ -187,6 +187,11 @@ function firstBoostDescription(row,t){
   const [tr,cond,target,op,value,dur]=row;
   return t==='U'&&tr==='passive'&&!cond&&target==='self'&&op==='grant_skill'&&value==='skill=1차 강화능력'&&dur==='while_on_field';
 }
+function forgetDescription(row){
+  const [tr,cond,target,op,value,dur,eid]=row;
+  if(target!=='self'||dur!=='n_turns:3'||!((op==='modify_coin'&&value==='coin=-1')||(op==='grant_skill'&&value==='skill=일반공격')))return false;
+  return tr==='passive'&&cond==='망각상태 보유'||tr==='on_status_start'&&(['망각','상태=망각'].includes(cond)||!cond&&Object.values(GROUPS?.fx||{}).some(rs=>rs.some(r=>r[6]===eid&&r[3]==='apply_status'&&/^status=망각(?:;turns=3)?$/.test(r[4]))));
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -203,7 +208,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if((!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
+  if(forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -587,7 +592,7 @@ function condAtom(a) {
   // 상대가 특수기술(일반공격이 아닌 기술)을 가졌는지 — 봉쇄된 유닛은 일반공격
   if (a === '적군유닛이기술보유') return {foe:true,f:c=>!c.foe.sealed&&(skillRows(c.S,c.foe,['on_attack','on_defend','on_destroy','on_kill','on_damaged']).length>0||hasSkill(c,c.foe))};
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
-    return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+    return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m = a.match(/^(?:상대|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
   if ((m = a.match(/^(?:상대)?덱포인트(?:>=|≥)(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
@@ -1373,7 +1378,7 @@ function buildRule(row) {
 
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
-  if (u.sealed || !S.effects) return [];
+  if (u.sealed || u.st?.some(s=>s.name==='망각') || !S.effects) return [];
   let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
@@ -1588,7 +1593,7 @@ const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o =
 const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
 const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
 const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
-const hasSkill = (c, u) => !u.sealed && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
+const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
 function selectionCondition(text){
@@ -2012,6 +2017,19 @@ function statusTable(row){
 }
 function fireStatus(S, H, u, s) {
   s.left--; s.n++;
+  if(s.name==='망각'){
+    // 해당 상태가 유지되는 동안만 모든 특수공격/방어 기술과 코인 1개를 억제.
+    const previous=u.mods.filter(m=>m.forget);
+    u.mods=u.mods.filter(m=>!m.forget);
+    for(const k of STATS)if(u.coin[k])u.mods.push({s:'coin_'+k,d:-1,until:'turn',src:'st',forget:true});
+    if(S.inBattle){
+      u.coinAdd=u.coinAdd||{ap:0,dp:0,hp:0};
+      for(const m of previous)u.coinAdd[m.s.slice(5)]-=m.d;
+      for(const k of STATS)if(u.coin[k])u.coinAdd[k]--;
+      u.coinEff=Object.fromEntries(STATS.map(k=>[k,u.coin[k]?{...u.coin[k],n:Math.max(0,Math.min(5,u.stCoinSet??u.coin[k].n+u.coinAdd[k]))}:null]));
+    }else synergy(S,null);
+    H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});return;
+  }
   if(s.name==='소드마스터'&&s.n>1){
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
@@ -2582,7 +2600,7 @@ function condAtom9(a) {
   if ((m = a.match(/^유지비가(\d+)이상$/))) return { f: c => upOf(c, c.me) >= +m[1] };
   if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => ((c.turn ?? c.S.turn) === +m[1]) !== !!m[2] };
   if (/^적(?:유닛|유니트)코인이모두앞면$/.test(a)) return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
-  if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+  if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m = a.match(/^상대DP\+HP>=상대레벨\+(\d+)$/))) return { f: c => c.stat(c.foe, 'dp') + c.stat(c.foe, 'hp') >= c.foe.lv + +m[1], foe: true };
   if (/^공격대상레벨(≥|>=)자신레벨$/.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (a === '자신보다낮거나같은레벨공격') return { f: c => c.foe.lv <= c.me.lv, foe: true };

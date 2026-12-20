@@ -4617,4 +4617,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('184 AP0 미발동',[rate(w),rate(z)],[0,0]);fire(1);eq('184 양 진영 확률 변화',[rate(u),rate(w),rate(v),rate(z)],[.2,.2,-.2,-.2]);
  P.field[1]=null;z.acted=true;runSkills(S,H,w,v,['on_destroy'],null,{ap0:new Map(),lost:new Map()});eq('184 파괴시 행동가능 적군만',[rate(v),rate(z)],[-.7,-.2]);eq('184 턴 종료 해제',v.mods.filter(m=>m.s==='rate').every(m=>m.until==='turn'),true);
 }
+// 묶음 185: 망각 3턴 기술 차단, 코인 수 감소
+{
+ const {giveStatus,statusTick,skillRows}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U05715','U05722','U05743','U07818'];initCards(cards,real);eq('185 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
+ const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};u.coin={ap:{n:2},dp:{n:1},hp:null};const count=()=>[u.coinEff?.ap?.n??u.coin.ap.n,u.coinEff?.dp?.n??u.coin.dp.n,skillRows(S,u,['on_attack','on_defend']).length];
+ giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 즉시 망각',[...count()],[1,0,0]);for(let i=0;i<2;i++){u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('185 유지 '+i,count(),[1,0,0]);}
+ u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);synergyCheck(S);eq('185 4턴째 코인 기술 복귀',count(),[2,1,3]);S.inBattle=true;giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 배틀 중 즉시 코인 감소',count(),[1,0,0]);giveStatus(S,H,u,'망각',3,'U','X07983');eq('185 상태 갱신 중복 감소 없음',count(),[1,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
