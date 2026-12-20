@@ -2861,9 +2861,16 @@ function boardAction(row) {
     if(target==='all_allies'&&op==='modify_coin'&&!cond&&value==='coin_rate=+(파괴 마법 레벨×5%)')return 'destroyedMagicCoin';
   }
   if(trigger==='activated'&&dur==='n_turns:3'&&op==='apply_status'&&target==='all_allies'&&!cond&&value==='status=중급강화;count=방패강타 카드 수+1')return 'guardBoost';
+  if(trigger==='activated'&&dur==='while_equipped'&&op==='equip_card'&&target==='ally_field_unit_1'&&cond==='앞 단계에서 핸드 아이템 파괴 후'&&cardArg(value,'I'))return 'afterItemEquip';
+  if(trigger==='activated'&&dur==='n_turns:1'){
+    if(op==='modify_stats'&&target==='slot_unit'&&cond==='대상 순번=현재 턴 수;피해량=턴 일의 자리 수'&&value==='side=적군;hp=-(턴 일의 자리 수)')return 'turnIndexHp';
+    if(op==='set_stats'&&target==='all_enemies'&&!cond&&value==='ap=1;hp=1;count=치명공격 보유 아군 유닛 수')return 'lethalCountSet';
+  }
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if(op==='transform_card'&&target==='all_enemies'&&cond==='적군 필드 유닛 무소울 비용≥4'&&value==='card=아포칼리움;filter=무소울 비용 4 이상'&&cardArg('아포칼리움','U'))return 'neutralCostTransform';
   if(op==='discard_card'&&target==='enemy_hand_all'&&cond==='아군 핸드 카드 수=적군 핸드 카드 수'&&value==='target=적군 핸드 전체')return 'equalHandDiscard';
+  if(op==='generate_soul'&&target==='own_player'&&cond==='앞 단계 발동 후 다음 턴'&&/^type=[^;]+;count=\d+;when=next_turn$/.test(value)&&soulArg(value))return 'afterDiscardSoul';
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=헬크로스 카드 수+2;order=DP→HP;count=헬크로스 카드 수;filter=최대 5')return 'graveHellDamage';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=3;order=HP;count=비조롱공격 조커 유닛 수')return 'jokerOtherDamage';
   if(op==='destroy'&&target==='slot_card'&&cond==='적 필드 마법1 레벨<아군·적군 핸드 빈공간 수'&&value==='적 필드 마법1')return 'handSpaceMagicDestroy';
   if(op==='destroy'&&target==='slot_card'&&!cond&&value==='적 필드 50 덱포인트 이상 마법1')return 'pointMagicDestroy';
@@ -2929,6 +2936,28 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='afterItemEquip'){
+    const u=fieldU(me)[0],id=cardArg(row[4],'I');if(!u||!c.step?.hid)return {ok:false,n:0,killed:0};
+    H.equip(u,id);return {ok:true,n:1,killed:0};
+  }
+  if(action==='afterDiscardSoul'){
+    if(!c.step?.n)return {ok:false,n:0,killed:0};
+    gainSoul(S,owner,row[4],null);return {ok:true,n:1,killed:0};
+  }
+  if(action==='turnIndexHp'){
+    const T=fieldU(foe),u=T[(S.turn-1)%T.length],d=S.turn%10;
+    if(!u)return {ok:false,n:0,killed:0};
+    apply(S,H,u,'modify_stats','hp=-'+d,row[5],ctx);return {ok:true,n:1,killed:foe.field[u.slot]!==u?1:0};
+  }
+  if(action==='lethalCountSet'){
+    const count=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&(u.gsk?.name||cdOf(c,u).sk||'').split('/').includes('치명공격')).length,T=fieldU(foe).slice(0,count);
+    for(const u of T)apply(S,H,u,'set_stats','ap=1;hp=1',row[5],ctx);return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
+  if(action==='graveHellDamage'){
+    const count=me.grave.filter(h=>S.cards[h.id].n==='헬크로스').length,T=fieldU(foe).slice(0,count),d=Math.min(5,count+2);
+    for(const u of T)apply(S,H,u,'deal_damage','damage='+d+';order=DP→HP','instant',ctx);
+    return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
   if(action==='lightEquipDebuff'){
     const u=fieldU(me)[0];if(!u||cdOf(c,u).at!=='빛'||!(cdOf(c,u).eq||[]).includes('장비'))return {ok:false,n:0,killed:0};
     const T=fieldU(foe).slice(0,Math.max(0,Math.ceil(H.stat(u,'ap')/2))),d=Math.ceil(me.back.filter(h=>S.cards[h.id].at==='빛').length/2);

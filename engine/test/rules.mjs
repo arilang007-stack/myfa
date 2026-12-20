@@ -3812,4 +3812,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[1]);eq('120 조롱공격 첫 적 변경 후 비조롱 한 장 피해',[Q.field[0],stat(y,'hp'),stat(z,'hp')],[null,9,9]);
   eq('120 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
 }
+// 묶음 121: 소비 후 후속 처리·계수 피해
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00556','M00615','M02752','M02764','M00927'];
+  const S=setup();S.cards={...T,U:{...T.U,st:'3 / 0 / 12'},V:{...T.V,st:'4 / 1 / 10'},Z:{...T.U,sk:'치명공격'},LONG:{...T.I,n:'롱소드'},HELL:{...T.A2,n:'헬크로스'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects={...Object.fromEntries(ids.map(id=>[id,real[id]])),Z:real.U00035};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[2],z=Q.field[4],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},equip:(u,id)=>u.item=card(id)};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  P.hand=Array(6).fill(null);P.nextSoul={a:{},t:0};fire(ids[0]);eq('121 핸드 비용 없으면 생성 불발',P.nextSoul.t,0);
+  P.hand=[card('V'),card('I'),null,null,null,null];fire(ids[0]);eq('121 카드 소각 후 빛소울4',[P.nextSoul.a.빛,P.nextSoul.t,P.hand[0]],[4,4,null]);
+  fire(ids[1]);eq('121 아이템 소각 성공 후 장착',[P.hand[1],u.item?.id],[null,'LONG']);
+  S.turn=5;fire(ids[4]);eq('121 턴5 두번째 유닛 HP-5',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,5,10]);
+  P.grave.push(card('HELL'),card('HELL'));fire(ids[3]);eq('121 헬크로스2 앞 두 유닛 방체4',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[7,2,10]);
+  fire(ids[2]);eq('121 치명 기술 영구 부여 및 적 앞 한 장 변경',[u.gsk?.name,u.gsk?.left,stat(x,'ap'),stat(x,'hp'),stat(y,'hp')],['치명공격',Infinity,1,1,2]);
+  eq('121 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
