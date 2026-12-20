@@ -874,7 +874,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   }
   if (op === 'generate_soul' && target === 'own_player' && soulArg(value)) return { phase: 'pre', run: c => gainSoul(c.S, c.me.owner, value, c.me) };   // 솔감소 등(3-7)
   if (op === 'generate_soul') {
-    if (target !== 'own_player' || !/^(자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn)$/.test(value)) return 'value';
+    if (target !== 'own_player' || !/^(자신의 속성 소울=1;when=next_turn|자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn)$/.test(value)) return 'value';
     return { phase: 'pre', run: c => {                                // 솔생성: 다음 턴에 자기 속성 소울 1 (속성 1 + 총 1)
       const P = c.S.players[c.me.owner], at = c.S.cards[c.me.card.id].at;
       if (at && at !== '무') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + 1;

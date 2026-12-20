@@ -4665,4 +4665,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const ids=['I00965','I00966','I00967','I00968','I00973','I00975'];initCards(cards,real);eq('191 실제 6장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(6).fill(true));
  const S=setup();S.cards={...T,U:{...T.U,n:'골렘제작자'},I:cards.I00967};S.effects={U:real.U03086,I:real.I00967};put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1],a=stat(u,'ap'),b=stat(v,'ap');u.item=card('I');v.item=card('I');synergyCheck(S);eq('191 명시 상성만 및 중복 방지',[stat(u,'ap'),stat(v,'ap')],[a+1,b]);u.item=null;synergyCheck(S);eq('191 장착 해제',stat(u,'ap'),a);
 }
+// 묶음 192: 다음 턴 자기 속성 소울
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00467','I00636','I00747'];initCards(cards,real);eq('192 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(3).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,at:'물'}};S.effects={I:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');P.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul);
+ const fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('192 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);eq('192 다음턴 속성1 총1',[P.nextSoul,JSON.stringify(P.soul)],[{a:{물:1},t:1},now]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
