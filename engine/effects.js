@@ -861,6 +861,16 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&cond==='자신파괴시'&&target==='ally_hand_all'&&op==='modify_level'&&d==='instant'){
+    const m=value.match(/^level=-1;filter=아군 핸드 ([^;]+), 무소울부터 감소$/);
+    const names=m?.[1].split('·');
+    if(names?.length===7&&new Set(names).size===7&&names.every(n=>cardArg(n,'M'))){
+      const make=(c,me,H)=>{const T=handCards(c.S.players[me.owner]).filter(h=>c.S.cards[h.id]?.t==='M'&&names.includes(c.S.cards[h.id].n));
+        for(const h of T)handApply(c.S,H,me.owner,'ally_hand_all',h,'modify_level','level=-1','instant');return T.length;};
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
+
   if(trigger==='on_destroy'&&cond==='자신 파괴시; 상대 필드 풀필드가 아닐 때'&&target==='last_enemy_field_unit'&&op==='move_card'&&value==='행동불능으로 변경 후 상대 필드 맨 뒤로 이동'&&d==='instant'){
     const make=(c,me,H)=>{
       const u=c.foe,P=c.S.players[1-me.owner],F=P.field;

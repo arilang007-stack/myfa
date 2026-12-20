@@ -4494,4 +4494,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  fire();eq('168 처치 유닛만 맨 뒤로',[v.slot,v.acted,w.slot],[2,true,1]);
  Q.field=[v,w,{...w,slot:2},{...w,slot:3},{...w,slot:4}];v.slot=0;v.acted=false;fire();eq('168 풀필드 미발동',[v.slot,v.acted],[0,false]);
 }
+// 묶음 169: 자신 파괴 시 지정 마법 핸드 레벨 감소
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'U'+String(8582+i).padStart(5,'0'));initCards(cards,real);eq('169 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects={...real,U:real[ids[0]].filter(r=>r[0]==='on_destroy')};initCards(S.cards,S.effects);put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+ const find=n=>Object.keys(cards).find(id=>cards[id].n===n&&cards[id].t==='M'),a=card(find('마음속음영')),b=card(find('화룡의공포')),c=card('V');a.lvOv=3;a.costOv={a:{불:1},t:3};b.lvOv=1;b.costOv={a:{불:1},t:1};
+ P.hand=[a,null,b,c,null,null];P.field[0]=null;runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+ eq('169 무소울 우선',[a.lvOv,a.costOv],[2,{a:{불:1},t:2}]);eq('169 최소1 및 비대상',[b.lvOv,c.lvOv],[1,undefined]);eq('169 핸드 순서 보존',P.hand[2]===b,true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
