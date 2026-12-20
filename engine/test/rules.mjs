@@ -3972,4 +3972,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4]);eq('130 지정 인첸트 없으면 유지',P.field[0],u);Q.ench[0].push({card:card('POR')});fire(ids[4]);eq('130 적 지정 인첸트 맨 위 파괴',P.field[0],null);
   eq('130 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 131: 슬롯 수치·종족·백필드
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00116','E00119','E00135','E00141','E00147'];const S=setup();
+  S.cards={...T,U:{...T.U,race:'엘프',aff:'연합국',st:'4 / 2 / 12'},V:{...T.V,race:'엘프',aff:'연합국',st:'5 / 1 / 9'},K:{...T.K,race:'인간',aff:'연합국',st:'2 / 1 / 9'},VINE:{...T.L,n:'넝쿨숲'},POUCH:{...T.E1,n:'대지의주머니'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A2',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[2],m=P.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  x.item=card('I');fire(ids[0]);eq('131 장착 적만 공방체 증가',[stat(x,'ap'),stat(x,'dp'),stat(x,'hp'),stat(y,'ap')],[9,3,21,2]);
+  S.turn=24;fire(ids[2]);eq('131 턴24 동일 수치만 0',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,0,12]);
+  P.back=[card('VINE'),card('L'),card('VINE')];fire(ids[3]);eq('131 마지막 넝쿨숲3 공체 고정',[stat(u,'ap'),stat(u,'hp')],[3,3]);
+  P.hand=[card('V'),card('K'),card('I'),null,null,null];fire(ids[4]);eq('131 종족 또는 소속 중복 없이3',[stat(u,'ap'),stat(u,'hp')],[6,6]);
+  fire(ids[1],m);eq('131 맨 위 지정 인첸트 없을 때',P.field[2],m);Q.ench[0].push({card:card('POUCH')});fire(ids[1],m);eq('131 지정 인첸트 마법 파괴',P.field[2],null);
+  eq('131 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

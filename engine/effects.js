@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='all_enemies'&&op==='modify_stats'&&!cond&&value==='ap=+슬롯AP;dp=+슬롯DP;hp=+슬롯HP;scope=아이템 장착 유닛'&&dur==='n_turns:1')return 'slotEquippedBoost';
+    if(target==='slot_card'&&op==='destroy'&&cond==='적 1번 슬롯 맨 위가 대지의주머니; 슬롯 카드가 마법'&&!value&&dur==='instant')return 'slotPouchKill';
+    if(target==='slot_unit'&&op==='set_stats'&&cond==='공방체 중 턴 십의자리 또는 일의자리와 같은 수치'&&value==='matching_stats=0'&&dur==='n_turns:1')return 'slotMatchingDigits';
+    if(target==='slot_unit'&&op==='set_stats'&&cond==='슬롯 유닛이 엘프 종족'&&value==='ap=hp=아군 백필드 맨 뒤 넝쿨숲 슬롯 번호'&&dur==='n_turns:1')return 'slotElfVine';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='값=같은 종족 또는 소속인 아군 핸드+필드 유닛 수(자신 제외)'&&value==='ap=+해당 수;hp=+해당 수'&&dur==='n_turns:1')return 'slotKinBoost';
     if(target==='enemy_empty_slot'&&op==='create_card'&&cond==='수=2-슬롯 유닛 DP'&&value==='card=낙석;count=2-슬롯 DP;to=적 핸드 빈공간'&&dur==='instant'&&cardArg('낙석','M'))return 'slotRockHand';
     if(target==='enemy_field_unit_1'&&op==='deal_damage'&&cond==='슬롯 유닛이 야수; 적 1번 슬롯이 유닛'&&value==='staged=슬롯 유닛 AP'&&dur==='instant')return 'slotBeastDamage';
     if(target==='enemy_field_unit_1'&&op==='deal_damage'&&cond==='슬롯 유닛이 아이템 장착'&&value==='hp=슬롯 AP×킬수'&&dur==='instant')return 'slotKillDamage';
@@ -2993,6 +2998,25 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotEquippedBoost','slotPouchKill','slotMatchingDigits','slotElfVine','slotKinBoost'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!==(action==='slotPouchKill'?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotPouchKill'){
+      if(S.cards[foe.ench[0]?.at(-1)?.card.id]?.n!=='대지의주머니')return {ok:false,n:0,killed:0};
+      const P=S.players[u.owner];P.field[u.slot]=null;P.grave.push(u.card);H.ev({e:'magicGone',p:P.i,id:u.card.id});return {ok:true,n:1,killed:1};
+    }
+    let T=[u],value;
+    if(action==='slotEquippedBoost'){T=fieldU(foe).filter(v=>v.item);value=STATS.map(k=>k+'=+'+Math.max(0,H.stat(u,k))).join(';');}
+    if(action==='slotMatchingDigits'){const digits=[Math.floor(S.turn/10)%10,S.turn%10];value=STATS.filter(k=>digits.includes(H.stat(u,k))).map(k=>k+'=0').join(';');if(!value)return {ok:false,n:0,killed:0};}
+    if(action==='slotElfVine'){
+      if(cdOf(c,u).race!=='엘프')return {ok:false,n:0,killed:0};
+      const d=me.back.map(h=>S.cards[h.id].n).lastIndexOf('넝쿨숲')+1;if(!d)return {ok:false,n:0,killed:0};value='ap='+d+';hp='+d;
+    }
+    if(action==='slotKinBoost'){
+      const d=cdOf(c,u),same=v=>{const q=cdOf(c,v);return q.t==='U'&&((d.race&&d.race!=='없음'&&q.race===d.race)||(d.aff&&d.aff!=='없음'&&q.aff===d.aff));};
+      const n=[...fieldU(me).filter(v=>v!==u),...handCards(me)].filter(same).length;value='ap=+'+n+';hp=+'+n;
+    }
+    for(const v of T)apply(S,H,v,row[3],value,row[5],ctx);return {ok:!!T.length,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(['slotRockHand','slotBeastDamage','slotKillDamage','slotSymbolKill','slotPortraitKill'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotRockHand'){const count=Math.max(0,2-H.stat(u,'dp')),id=cardArg('낙석','M');for(;n<count&&!handFull(foe);n++)handAdd(foe,{id,k:S.uid++,made:true});return {ok:!!n,n,killed:0};}
