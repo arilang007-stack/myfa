@@ -4439,4 +4439,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  fire(3);eq('162 레벨3 미발동',v.slot,1);fire(2);eq('162 다음 칸 복제',[P.field[1].card.id,P.field[1].item,v.slot],['U',null,2]);
  P.field[3]={kind:'M',slot:3};P.field[4]={kind:'M',slot:4};fire(2);eq('162 필드 가득 차면 미발동',v.slot,2);
 }
+// 묶음 163: 지정 동명 아이템 핸드 생성
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'M'+String(2637+i).padStart(5,'0'));initCards(cards,real);eq('163 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);const P=S.players[0],H={stat,ev:e=>S.log.push(e)};P.hand=[card('U'),null,card('V'),null,null,null];
+ runEffects(S,H,ids[0],0,['activated']);eq('163 첫 빈칸 동명 아이템',S.cards[P.hand[1].id].n,'에브게니아');eq('163 생성 아이템 능력치',real[P.hand[1].id][0][4],'ap=+2;hp=+2');
+ P.hand=Array.from({length:6},()=>card('U'));runEffects(S,H,ids[1],0,['activated']);eq('163 핸드 가득 차면 생성 안 함',P.hand.map(h=>h.id),Array(6).fill('U'));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -207,7 +207,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row)||equipUnitCopy(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row)||equipUnitCopy(row)||namedHandItem(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -2858,6 +2858,13 @@ function fieldChangePlan(row){
   }
   return null;
 }
+function namedHandItem(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='activated'||cond!=='핸드에 빈공간 존재'||target!=='ally_empty_slot'||op!=='create_card'||dur!=='instant')return null;
+  const m=value.match(/^card=([^;]+)\(아이템\);count=1;card_stats=ap=\+2;dp=0;hp=\+2$/),id=m&&cardArg(m[1],'I');
+  // 생성 아이템 자체의 DB 장착 수치가 요청과 동일해야 함.
+  const rs=id&&GROUPS?.fx?.[id];return rs?.length===1&&rs[0][0]==='passive'&&rs[0][2]==='equipped_unit'&&rs[0][3]==='modify_stats'&&rs[0][4]==='ap=+2;hp=+2'&&rs[0][5]==='while_equipped'?id:null;
+}
 function equipUnitCopy(row){
   const [tr,cond,target,op,value,dur]=row;
   return tr==='on_equip'&&cond==='장착한 유닛 레벨 2 이하'&&target==='next_ally_field_unit'&&op==='create_card'&&value==='card=장착 유닛 복사본;count=1;to=필드 다음 위치;item=미장착'&&dur==='instant';
@@ -4041,6 +4048,12 @@ function runBoardAction(S, H, owner, row, c, ctx) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const itemId=namedHandItem(row);
+  if(itemId){
+    if(handFull(me))return {ok:true,n:0,killed:0};
+    handAdd(me,{id:itemId,k:S.uid++,made:true});H.ev({e:'toHand',p:owner,id:itemId});
+    return {ok:true,n:1,killed:0};
+  }
   if(equipUnitCopy(row)){
     const u=ctx.unit,F=me.field,no={ok:true,n:0,killed:0};
     if(!u||u.owner!==owner||F[u.slot]!==u||u.lv>2||!u.item)return no;
