@@ -3063,4 +3063,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['공격 AP=(현재 AP-1)*2','(자신 AP-1)×2','공격 AP=(기존 AP-1)×2'])
     eq('77 공격력 계산 '+label,[0,1,3,5].map(ap=>run(label,ap)),[[true,null],[true,0],[true,4],[true,8]]);
 }
+// 묶음 78: 일반 양쪽 핸드 수량 비교와 기존 단일 카드 제거
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','아군 핸드 수=적군 핸드 수','enemy_hand_card_one','destroy','적 핸드 카드 1','instant','TEST78',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const P=S.players[0],Q=S.players[1],u=P.field[0],land=card('L'),a=card('V'),b=card('I');
+  P.hand=[card('L'),card('K'),null,null,null,null];Q.hand=[land,null,a,b,null,null];P.field[0]=null;
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('78 수량 다를 때 유지',Q.hand.filter(Boolean).length,3);
+  P.hand[3]=card('I');fire();eq('78 앞쪽 비지형 한 장만 기존 객체 이동',[Q.hand[0]===land,Q.hand[2]===null,Q.hand[3]===b,Q.grave.at(-1)===a],[true,true,true,true]);
+  Q.hand=[land,null,null,null,null,null];P.hand=[card('L'),null,null,null,null,null];const n=Q.grave.length;fire();eq('78 적격 카드 없을 때 유지',[Q.hand[0]===land,Q.grave.length],[true,n]);
+  eq('78 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

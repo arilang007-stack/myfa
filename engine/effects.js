@@ -429,6 +429,8 @@ function condAtom(a) {
   if ((m = a.match(/^(?:공격)?AP(?:≥|>=)?(\d+)(?:이상)?(?:으로)?(?:공격시?|공격)?$/))) { const n = +m[1]; return { f: c => c.ap0(c.me) >= n }; }
   if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0 };
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
+  if((m=a.match(/^아군핸드(?:카드)?수(=|>=|<=|≥|≤|>|<)적(?:군)?핸드(?:카드)?수$/)))
+    return {f:c=>cmp(handCount(c.S.players[c.me.owner]),m[1],handCount(c.S.players[1-c.me.owner]))};
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
   if(/^(?:상대|대상)유닛이섀도우능력보유$/.test(a))return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
@@ -832,6 +834,7 @@ function buildRule(row) {
     }
   }
   if(op==='destroy'&&target==='all_enemies'&&value==='조건 일치 적군 필드 유닛 전체'&&cond.replace(/\s+/g,'')==='적군필드유닛레벨=자신유지비')value='';
+  if(target==='enemy_hand_card_one'&&(op==='destroy'||op==='discard_card')&&/^적핸드카드1$/.test(value.replace(/\s+/g,'')))value='count=1';
   const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
