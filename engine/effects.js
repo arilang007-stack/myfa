@@ -61,6 +61,10 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='activated'&&!cond&&target==='enemy_hand_all'&&op==='transform_card'&&row[5]==='instant'&&value==='target=적군 핸드 마법 전체;mapping=암흑:라이프드레인,불:파이어월,물:눈보라,숲:함정,금속:백일몽,대지:모래지옥,빛:홀리힐,이벤트:마법눈덩이;exclude=무속성 마법')
+    return [tr,'적군 핸드 마법;무속성 마법 제외',target,op,'암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이','permanent',...row.slice(6)];
+  if(tr==='activated'&&!cond&&target==='all_enemies'&&op==='move_card'&&row[5]==='instant'&&value==='position=좌우 대칭')
+    return [tr,cond,target,op,'pattern=좌우대칭;preserve_action_state=true',...row.slice(5)];
   if(tr==='activated'&&!cond&&target==='ally_empty_slot'&&op==='create_card'&&row[5]==='instant'&&/^card=[^;]+;count=아군 필드 빈 공간 수;to=next$/.test(value))
     return [tr,cond,target,op,value.replace(/;to=next$/,';to=next_location'),...row.slice(5)];
 
@@ -2845,7 +2849,10 @@ function boardAction(row) {
   }
   if(trigger==='activated'&&dur==='n_turns:1'&&op==='modify_stats'&&target==='all_allies'&&!cond&&value==='ap=+아군 소각장 맨 위 카드 레벨;hp=+동일 수;filter=아군 필드 흡혈 유닛')return 'graveVampireBoost';
   if(trigger==='activated'&&dur==='while_equipped'&&op==='equip_card'&&target==='all_allies'&&cond==='리자드종족'&&/^card=[^;]+;filter=리자드 종족 유닛$/.test(value)&&cardArg(value.split(';')[0],'I'))return 'lizardEquip';
+  if(trigger==='activated'&&dur==='n_turns:1'&&op==='set_symbol'&&target==='all_enemies'&&cond==='적군 레벨 ≤ 첫번째 아군 야수 레벨'&&value==='ap=★0')return 'beastLevelSymbol';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='transform_card'&&target==='all_enemies'&&cond==='적군 필드 유닛 무소울 비용≥4'&&value==='card=아포칼리움;filter=무소울 비용 4 이상'&&cardArg('아포칼리움','U'))return 'neutralCostTransform';
+  if(op==='discard_card'&&target==='enemy_hand_all'&&cond==='아군 핸드 카드 수=적군 핸드 카드 수'&&value==='target=적군 핸드 전체')return 'equalHandDiscard';
   if(op==='destroy'&&target==='slot_card'&&!cond&&value==='적 필드 50 덱포인트 이상 마법1')return 'pointMagicDestroy';
   if(op==='swap_stats'&&target==='ally_field_unit_1'&&!cond&&value==='아군 AP↔적 유닛1 HP')return 'crossApHp';
   if(op==='destroy'&&target==='both_sides'&&cond==='아군 핸드 카드 1 이름 글자 수=적군 맨앞 또는 맨뒤 유닛 이름 글자 수'&&value==='target=일치한 적군 유닛 및 아군 핸드 카드 1')return 'endNameDestroy';
@@ -2909,6 +2916,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='beastLevelSymbol'){
+    const u=fieldU(me).find(u=>(cdOf(c,u).eq||[]).includes('야수'));if(!u)return {ok:false,n:0,killed:0};
+    const T=fieldU(foe).filter(v=>v.lv<=u.lv);for(const v of T)apply(S,H,v,'set_symbol','ap=★0',row[5],ctx);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='neutralCostTransform'){
+    const T=fieldU(foe).filter(u=>soulsOf(c,u).w>=4),id=cardArg('아포칼리움','U');
+    for(const u of T)H.transform(u,id);return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='equalHandDiscard'){
+    if(handCount(me)!==handCount(foe))return {ok:false,n:0,killed:0};
+    const T=handCards(foe);for(const h of T){handRemove(foe,h);foe.grave.push(h);}return {ok:true,n:T.length,killed:T.length};
+  }
   if(action==='lizardEquip'){
     const id=cardArg(row[4].split(';')[0],'I'),T=fieldU(me).filter(u=>cdOf(c,u).race==='리자드');
     for(const u of T)H.equip(u,id);return {ok:true,n:T.length,killed:0};

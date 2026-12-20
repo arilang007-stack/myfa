@@ -3781,4 +3781,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.hand=[card('L'),card('L'),null,null,null,null];Q.hand=Array(6).fill(null);fire(ids[2]);eq('118 지형 수 차이 소환',P.field.slice(1,4).map(x=>x?.card.id),['G','G','A3']);
   eq('118 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
+// 묶음 119: 필드 대칭·기호·핸드 교체
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00305','M01413','M01562','M03603','M00050'],names=['라이프드레인','파이어월','눈보라','함정','백일몽','모래지옥','홀리힐','마법눈덩이'];
+  const S=setup();S.cards={...T,U:{...T.U,lv:2,eq:['야수']},V:{...T.V,lv:3,cost:{a:{},t:4}},APO:{...T.K,n:'아포칼리움'},A2:{...T.A2,at:'불'},...Object.fromEntries(names.map((n,i)=>['M'+i,{...T.A2,n}])),...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);
+  const P=S.players[0],Q=S.players[1],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),transform:(u,id)=>Q.field[u.slot]={...u,card:card(id)}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  y.acted=true;fire(ids[0]);eq('119 좌우 대칭과 행동 유지',[Q.field[4]===x,Q.field[3]===y,y.acted],[true,true,true]);
+  fire(ids[4]);eq('119 첫 야수 레벨 이하 AP★0',[stat(x,'ap'),symOf(x,'ap'),symOf(y,'ap')],[0,'★','']);
+  fire(ids[1]);eq('119 무소울4 이상 교체',[Q.field[3].card.id,Q.field[4]===x],['APO',true]);
+  P.hand=[card('I'),null,null,null,null,null];Q.hand=[card('A2'),card('I'),null,null,null,null];fire(ids[2]);eq('119 핸드 수 불일치 불발',Q.hand[0].id,'A2');
+  fire(ids[3]);eq('119 속성 마법만 교체',[Q.hand[0].id,Q.hand[1].id],['M1','I']);
+  P.hand[1]=card('U');fire(ids[2]);eq('119 핸드 수 동일 전부 소각',[handCount(Q),Q.grave.slice(-2).map(h=>h.id)],[0,['M1','I']]);
+  eq('119 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
