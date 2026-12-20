@@ -4736,4 +4736,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')+Math.max(0,stat(v,'dp'))];};
  for(const id of ids){const a=fire(id,1);eq('200 직접 공격 '+id,a.slice(0,2),[a[2],true]);eq('200 AP0 제외 '+id,fire(id,0).slice(0,2),[null,false]);}
 }
+// 묶음 201: 파괴시 상대 섀도우 보유 판정
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U06579','U06583','U06584'];initCards(cards,real);eq('201 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const fire=(mode)=>{const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];S.ab={V:{sh:mode==='none'?[]:[{c:{b:1,o:0}}]}};if(mode==='removed')v.shGone=[0];if(mode==='sealed')v.noAbility=true;let n=0;runSkills(S,{stat,ev:e=>S.log.push(e),destroy:(P,w)=>{if(w===v)n++;}},u,mode==='nofoe'?null:v,['on_destroy'],null,{ap0:new Map(),lost:new Map()});return n;};
+ eq('201 상대 섀도우만 파괴',['yes','none','removed','sealed','nofoe'].map(fire),[1,0,0,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

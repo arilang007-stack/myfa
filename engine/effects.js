@@ -632,7 +632,7 @@ function condAtom(a) {
   if((m=a.match(/^아군핸드(?:카드)?수(=|>=|<=|≥|≤|>|<)적(?:군)?핸드(?:카드)?수$/)))
     return {f:c=>cmp(handCount(c.S.players[c.me.owner]),m[1],handCount(c.S.players[1-c.me.owner]))};
   if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
-  if(/^(?:상대|대상)유닛이섀도우능력보유$/.test(a))return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
+  if(/^(?:상대|대상)유닛이섀도우능력(?:을)?보유$/.test(a))return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if ((m=a.match(/^(?:상대|대상)(?:유닛)?(?:([NCBAS])랭크(이상|이하)|랭크(>=|≤|<=|≥)([NCBAS]))$/))) {
     const order=['N','C','B','A','S'],min=order.indexOf(m[1]??m[4]),ge=['이상','>=','≥'].includes(m[2]??m[3]);
