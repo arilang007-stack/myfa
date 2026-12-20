@@ -4528,4 +4528,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const hp0=stat(u,'hp');giveStatus(S,H,u,'하급연합',2,null,null);eq('172 동일 능력 아군1',stat(u,'hp'),hp0+1);
  P.field[1]=null;u.mods=u.mods.filter(m=>m.src!=='st');statusTick(S,H);eq('172 자신 제외 및 갱신',stat(u,'hp'),hp0);
 }
+// 묶음 173: 장착 AP 고정 수치
+{
+ const {runEffects,symOf}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00220','I00247','I00260','I00330','I00739'];initCards(cards,real);eq('173 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(5).fill(true));
+ const S=setup();S.cards={...T,I:cards[ids[0]]};S.effects={I:real[ids[0]].filter(r=>r[4]==='ap=★8')};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};u.item=card('I');
+ runEffects(S,H,'I',0,['passive'],{unit:u,src:'I'});eq('173 AP8 고정',[stat(u,'ap'),symOf(u,'ap')],[8,'★']);u.mods.push({s:'ap',d:-5,until:'turn'});eq('173 감소 무효',stat(u,'ap'),8);
+ u.mods=u.mods.filter(m=>m.src!=='I');u.item=null;eq('173 장착 해제',symOf(u,'ap'),'');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
