@@ -3276,6 +3276,11 @@ function slotEnchantKeep(S,u,owner,src){
 }
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
+  if(trigger==='activated'&&target==='enemy_player'&&op==='remove_soul'&&dur==='instant'){
+    if(!cond&&/^type=무소울;count=-\d+;when=next_turn$/.test(value))return 'enemyNextNeutralFixed';
+    if(cond==='감소량=적 핸드 유닛 중 최고 유지비'&&value==='type=무소울;count=-(적 핸드 최고 유지비);when=next_turn')return 'enemyNextNeutralUpkeep';
+    if(!cond&&value==='type=무소울;count=-(이름 글자 수가 적군 지형1과 같은 적군 지형 수);when=next_turn')return 'enemyNextNeutralLandName';
+  }
   if(trigger==='on_enchant'){
     if(target==='ally_hand_card_one'&&op==='modify_level'&&cond==='슬롯 마법이 불 속성'&&value==='level=-이 인첸트 유지턴;pick=불 마법1'&&dur==='hand_then_1turn')return 'slotKeepFireHandCut';
     if(target==='enemy_field_unit_1'&&op==='destroy'&&cond==='|슬롯 레벨-유지턴| ≥ 적1 이름수'&&!value&&dur==='instant')return 'slotKeepNameKill';
@@ -3509,6 +3514,16 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action.startsWith('enemyNextNeutral')){
+    if(action==='enemyNextNeutralFixed')n=Number(row[4].match(/count=-(\d+)/)[1]);
+    else if(action==='enemyNextNeutralUpkeep')n=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id]?.t==='U').map(h=>Math.max(0,(S.cards[h.id].up||0)-(h.episodeUp||0))));
+    else if(action==='enemyNextNeutralLandName'){
+      const len=h=>Array.from((S.cards[h.id]?.n||'').replace(/\s+/g,'')).length;
+      if(foe.back.length)n=foe.back.filter(h=>len(h)===len(foe.back[0])).length;
+    }
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(foe.nextSoul.t-n))return {ok:false,n:0,killed:0};
+    foe.nextSoul.t-=n;return {ok:true,n:n?1:0,killed:0};
+  }
   if(['lastRotate','lastPair','lastStatusPair','lastPairEnd','lastGiant','lastPenguin'].includes(action)){
     const no={ok:false,n:0,killed:0},yes=n=>({ok:true,n,killed:0});
     // 같은 점유칸을 유지하며, 첫 유닛을 제외한 카드의 상대 순서를 유지한다.

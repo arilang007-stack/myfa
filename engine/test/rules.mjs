@@ -4686,4 +4686,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(sk,ap,sealed=false)=>{const S=setup();S.cards={...T,V:{...T.V,sk}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(sealed)v.sealed='turn';const fx={ap0:new Map([[u,ap]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};
  eq('194 특수기술',fire('광분공격',1),1);eq('194 일반공격',fire('일반공격',1),0);eq('194 AP0',fire('광분공격',0),0);eq('194 봉쇄',fire('광분공격',1,true),0);
 }
+// 묶음 195: 적 다음 턴 무소울 감소
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['M00020','M00798','M01207'];initCards(cards,real);eq('195 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(3).fill(true));
+ const S=setup();S.cards={...cards,...T,U:{...T.U,up:4},V:{...T.V,up:2},L:{...T.L,n:'나무'},L2:{...T.L,n:'돌산'},L3:{...T.L,n:'바다밑'}};S.effects=real;const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e)};
+ Q.hand=[{...card('U'),episodeUp:1},card('V'),card('A2'),null,null,null];Q.back=[card('L'),card('L2'),card('L3')];P.nextSoul={a:{},t:0};Q.nextSoul={a:{불:1},t:0};const now=JSON.stringify(Q.soul);
+ const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+ fire(ids[0]);eq('195 고정 감소',Q.nextSoul.t,-2);fire(ids[1]);eq('195 최고 유지비 감소',Q.nextSoul.t,-5);fire(ids[2]);eq('195 같은 이름 길이 지형 두 장',Q.nextSoul.t,-7);
+ Q.hand.fill(null);Q.back=[];fire(ids[1]);fire(ids[2]);eq('195 대상 없음 및 현재 소울 불변',[Q.nextSoul,P.nextSoul,JSON.stringify(Q.soul)],[{a:{불:1},t:-7},{a:{},t:0},now]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
