@@ -4223,4 +4223,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  }
  initCards(cards,real);eq('145 전체 19장 지원',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(19).fill(true));
 }
+
+// 묶음 146: 상태 설명을 실제 공통 상태 틱으로 연결
+{
+ const {giveStatus,statusTick}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U04756','U04758','U04761','U05170','U05177','U05247','U05303','U05311','U05315','U05319','U06288','U06289','U06290','U06291','U06293','U06294','U07027','U07908'];
+ const S=setup();S.cards={...T,U:{...T.U,aff:'A',eq:['장비','야수']},V:{...T.V,aff:'A',eq:['장비','마법']},K:{...T.K,aff:'B',eq:['마법']}};S.effects={};initCards(S.cards,S.effects);
+ put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);
+ const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)},fresh=(name,n=3)=>{u.mods=[];u.st=[];giveStatus(S,H,u,name,n,null,null);return [stat(u,'ap'),stat(u,'dp'),stat(u,'hp')];};
+ eq('146 중급분노',fresh('중급분노'),[4,-2,12]);eq('146 중급강화',fresh('중급강화'),[3,1,11]);eq('146 휴식',fresh('휴식'),[1,0,11]);
+ u.kills=3;eq('146 광폭화 킬3',fresh('광폭화'),[6,0,14]);u.kills=4;u.mods=[];statusTick(S,H);eq('146 광폭화 재계산',stat(u,'ap'),7);
+ eq('146 인커리지 절댓값',fresh('인커리지'),[2,0,10]);eq('146 장비오오라',fresh('장비오오라'),[3,0,11]);eq('146 마법오오라',fresh('마법오오라'),[2,0,10]);eq('146 야수오오라',fresh('야수오오라'),[2,0,10]);
+ P.hand=[card('V'),card('K'),card('I'),null,null,null];eq('146 클랜 핸드 필드 자신 포함',fresh('클랜'),[2,1,10]);
+ u.mods=[];P.hand=[];statusTick(S,H);eq('146 클랜 수 갱신',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[2,0,10]);
+ initCards(cards,real);eq('146 실제 카드 전부 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(18).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

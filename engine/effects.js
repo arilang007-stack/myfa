@@ -180,7 +180,7 @@ export function supported(row, t = null) {
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
   if(soulStatusDescription(row)||discardSoulDescription(row,t))return true;
-  if(statusTable(row)||clanStatusPlan(row))return true;
+  if(statusTable(row)||clanStatusPlan(row)||passiveStatusStats(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -287,7 +287,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
-    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t))continue; // 상태 틱에서 전환
+    if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
@@ -1672,6 +1672,8 @@ function swordStatusPlan(row){
 }
 const STATUS = {
   열사: {}, 응축: {}, // 소울코스트 때만 변환
+  광폭화: { dynamic:'kills' }, 인커리지: { dynamic:'difference' }, 클랜: { dynamic:'clan' },
+  장비오오라: { dynamic:'장비' }, 마법오오라: { dynamic:'마법' }, 야수오오라: { dynamic:'야수' },
   소드마스터: {},
   결계해제: {}, // 인첸트 발동 페이즈의 공통 상태 효과
   하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
@@ -1715,6 +1717,25 @@ export function giveStatus(S, H, u, name, turns, src, eid) {
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
 }
 // Remaining-duration tables are defined by the effect data, never by card identity.
+// 상태의 수치 설명행(실제 적용은 상태 틱에서 한 번).
+function passiveStatusStats(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='passive'||target!=='self'||op!=='modify_stats'||!/^n_turns:[1-9]\d*$/.test(dur)||row[8])return false;
+  const name=cond.replace(/^status=/,'').replace(/\s*상태(?: 보유)?$/,'');
+  const d=STATUS[name]?.d,parsed=parseStatValue(value);
+  if(d&&parsed&&Object.keys(d).length===Object.keys(parsed).length&&Object.entries(d).every(([k,v])=>parsed[k]?.op==='+'&&parsed[k].v===v))return true;
+  if(name==='광폭화'&&value==='ap=+(kill+2);hp=+(kill+2)')return true;
+  if(name==='인커리지'&&value==='ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수))')return true;
+  for(const ab of ['장비','마법','야수']){
+    if(cond===ab+'능력 아군 필드 유닛 수(자신 포함)'&&value==='ap=+('+ab+'능력 유닛 수);hp=+('+ab+'능력 유닛 수)')return true;
+    if(cond===ab+'오오라 상태'&&value==='ap=+(아군 필드 '+ab+'능력 유닛 수만큼 증가);hp=+(아군 필드 '+ab+'능력 유닛 수만큼 증가)')return true;
+  }
+  const m=cond.match(/^(?:아군 필드\+핸드의 동일 소속 유닛 수\(자신 포함\); unit_count=|동일 소속 아군 필드·핸드 유닛 수=)([1-9]|10)$/);
+  if(!m||!parsed)return false;
+  const n=+m[1],want={ap:Math.floor((n+2)/3),hp:Math.floor((n+1)/3),dp:Math.floor(n/3)};
+  const keys=Object.keys(want).filter(k=>want[k]);
+  return keys.length===Object.keys(parsed).length&&keys.every(k=>parsed[k]?.op==='+'&&parsed[k].v===want[k]);
+}
 function clanStatusPlan(row){
   const [tr,cond,target,op,value,dur]=row;
   return tr==='on_status_start'&&cond==='클랜 상태'&&target==='self'&&op==='modify_stats'&&value==='동일 소속 유닛 수별 공방체 단계 증가(1~10)'&&dur==='while_on_field';
@@ -1750,6 +1771,17 @@ function fireStatus(S, H, u, s) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
     for (const k in D.set || {}) add(k, D.set[k], true);
     for (const k in D.d || {}) add(k, D.d[k]);
+    if(D.dynamic){
+      const P=S.players[u.owner],Q=S.players[1-u.owner],c={S},a=fieldU(P);
+      if(D.dynamic==='clan'){
+        const aff=cdOf(c,u).aff,n=Math.min(10,[...a.map(x=>cdOf(c,x)),...handCd(c,P)].filter(x=>x.t==='U'&&x.aff===aff).length);
+        for(const [k,v] of [['ap',Math.floor((n+2)/3)],['hp',Math.floor((n+1)/3)],['dp',Math.floor(n/3)]])if(v)add(k,v);
+      }else{
+        const n=D.dynamic==='kills'?(u.kills||0)+2:D.dynamic==='difference'?Math.abs(a.length-fieldU(Q).length):a.filter(x=>(cdOf(c,x).eq||[]).includes(D.dynamic)).length;
+        if(n){add('ap',n);add('hp',n);}
+      }
+    }
+
     for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
     if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
     if (D.rate) add('rate', D.rate);
