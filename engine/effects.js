@@ -75,6 +75,9 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='apply_status'&&target==='all_enemies'&&v==='status=하급중독;ap=-1;dp=-1;hp=-1')v='status=하급중독';
+  if(op==='modify_coin'&&target==='all_allies'&&v==='coin_rate=+(적군 필드 유닛 AP+DP+HP 수치 합)')
+    v='coin_rate=+(적군 필드 AP 합+적군 필드 DP 합+적군 필드 HP 합×1%)';
   if(op==='set_stats'&&target==='all_allies'&&!cond&&/^(?:ap|dp|hp)=적군 필드 최고 (?:AP|DP|HP)$/.test(v))
     return [tr,'적군 필드 유닛 수≥1',target,op,v,...row.slice(5)];
   if(op==='destroy'&&target==='all_enemies'&&cond.replace(/\s+/g,'')==='아군필드유닛수=아군남은무소울수'&&v==='selection=적군 필드 최고 레벨 유닛1')
@@ -1150,9 +1153,13 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^아군(장비|마법|야수)능력유닛수(≥|>=|≤|<=|>|<|=)(\d+)$/,m=>Ck(c=>cmp(fieldU(c.me).filter(u=>(cdOf(c,u).eq||[]).includes(m[1])).length,m[2],+m[3]))],
+  [/^적(장비|마법|야수)능력$/,m=>F((c,u)=>u.owner===c.foe.i&&(cdOf(c,u).eq||[]).includes(m[1]))],
+  [/^아군(AP|DP|HP)(≤|<=|≥|>=|<|>|=)아군유닛수$/,m=>F((c,u)=>u.owner===c.me.i&&cmp(c.H.stat(u,m[1].toLowerCase()),m[2],fieldU(c.me).length))],
+
   [/^대상=아군필드(장비|마법|야수)능력유닛과같은슬롯의적군유닛$/,m=>F((c,u)=>{const x=c.me.field[u.slot];return u.owner===c.foe.i&&x?.kind==='U'&&(cdOf(c,x).eq||[]).includes(m[1]);})],
   [/^마주보는아군유닛존재$/,()=>F((c,u)=>u.owner===c.foe.i&&c.me.field[u.slot]?.kind==='U')],
-  [/^아군필드유닛수=아군남은무소울수$/,()=>Ck(c=>fieldU(c.me).length===Math.max(0,c.me.soul.t-Object.values(c.me.soul.a).reduce((a,b)=>a+b,0)))],
+  [/^아군필드유닛수=아군남은무소울수$/,()=>Ck(c=>fieldU(c.me).length===c.me.soul.t)],
   [/^적군필드유닛(AP|DP|HP)=적군남은소울수$/,m=>F((c,u)=>u.owner===c.foe.i&&c.H.stat(u,m[1].toLowerCase())===c.foe.soul.t)],
 
   [/^아이템착용$/,()=>F((c,u)=>u.kind==='U'&&!!u.item)],

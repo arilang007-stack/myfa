@@ -3175,7 +3175,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const r=['activated',cond,target,op,value,dur,'TEST85',''];
     const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 12',eq:['마법']},V:{...T.V,st:'6 / 5 / 12'},K:{...T.K,st:'2 / 1 / 12',eq:['장비']}};S.effects={A2:[r]};initCards(S.cards,S.effects);
     put(S,0,'U',0);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'U',1);put(S,1,'V',2);const P=S.players[0],Q=S.players[1],a=P.field[0],b=P.field[2],x=Q.field[0],y=Q.field[1],z=Q.field[2];
-    x.lv=3;y.lv=4;z.lv=4;P.soul={a:{불:1},t:3};Q.soul={a:{불:2},t:5};
+    x.lv=3;y.lv=4;z.lv=4;P.soul={a:{불:1},t:2};Q.soul={a:{불:2},t:5};
     if(prepare)prepare(P,Q,a,b,x,y,z);
     runEffects(S,{stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;p.grave.push(u.card);}},'A2',0,['activated'],{src:'A2'});
     return {ok:supported(r,'M'),ap:[a,b,x,y,z].map(u=>stat(u,'ap')),dmg:[a,b,x,y,z].map(u=>u.dmg),alive:[0,1,2].map(i=>Q.field[i]!==null)};
@@ -3188,11 +3188,37 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('85 적 없으면 변화 없음',[b0.ok,b0.ap.slice(0,2)],[true,[3,2]]);
   const c=run('아군 필드 유닛 수=아군 남은 무소울 수','all_enemies','destroy','selection=적군 필드 최고 레벨 유닛1','instant');
   eq('85 무소울 비교와 최고 레벨 동률 앞쪽',[c.ok,c.alive],[true,[true,false,true]]);
-  const c0=run('아군 필드 유닛 수=아군 남은 무소울 수','all_enemies','destroy','selection=적군 필드 최고 레벨 유닛1','instant',(P)=>P.soul.t=4);
+  const c0=run('아군 필드 유닛 수=아군 남은 무소울 수','all_enemies','destroy','selection=적군 필드 최고 레벨 유닛1','instant',(P)=>P.soul.t=3);
   eq('85 조건 불충족',[c0.ok,c0.alive],[true,[true,true,true]]);
   const d=run('적군 필드 유닛 DP=적군 남은 소울 수','all_enemies','destroy','selection=DP와 적군 남은 소울 수가 같은 유닛 전체','instant');
   eq('85 적 총 소울 수와 대상 DP',[d.ok,d.alive],[true,[false,true,false]]);
   const e=run('','all_enemies','deal_damage','damage=abs(대응 아군 유닛 DP-적군 유닛 DP);matching=마주보는 슬롯;order=HP','instant');
   eq('85 대응 유닛만 피해 및 절댓값',[e.ok,e.dmg],[true,[0,0,3,0,4]]);
+}
+// 묶음 86: 능력 보유 및 수량 조건, 알려진 상태의 중복 수치.
+{
+  const {runEffects}=await import('../effects.js');
+  const run=(cond,target,op,value,dur,prepare)=>{
+    const r=['activated',cond,target,op,value,dur,'TEST86',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:'2 / 2 / 12',eq:['장비'],sk:'일반공격'},V:{...T.V,st:'3 / 2 / 12',eq:['마법'],sk:'일반공격'},K:{...T.K,st:'1 / 1 / 12',eq:['마법'],sk:'광분공격'}};S.effects={A2:[r],K:[['on_attack','','self','add_bonus_damage','damage=+1','this_attack','TEST86S','']]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'K',2);
+    const P=S.players[0],Q=S.players[1],a=P.field[0],b=P.field[1],x=Q.field[0],y=Q.field[1],z=Q.field[2];x.lv=1;y.lv=2;z.lv=2;
+    P.hand=[card('U'),card('V'),null,null,null,null];
+    if(prepare)prepare(S,P,Q,a,b,x,y,z);
+    runEffects(S,{stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;p.grave.push(u.card);}},'A2',0,['activated'],{src:'A2'});
+    return {ok:supported(r,'M'),alive:[0,1,2].map(i=>Q.field[i]!==null),ap:[a,b].map(u=>stat(u,'ap')),hp:[a,b,x,y,z].map(u=>stat(u,'hp')),st:[a,b,x,y,z].map(u=>u.st?.map(s=>s.name)||[]),gsk:[a,b].map(u=>u.gsk?.name||null),rate:[a,b].map(u=>u.mods.filter(m=>m.s==='rate').map(m=>m.d))};
+  };
+  const a=run('아군 장비능력 유닛 수 ≥ 1; 적 마법능력','enemy_field_unit_1','destroy','count=1','instant');
+  eq('86 마법 능력 첫 대상만',[a.ok,a.alive],[true,[true,false,true]]);
+  const a0=run('아군 장비능력 유닛 수 ≥ 1; 적 마법능력','enemy_field_unit_1','destroy','count=1','instant',(S,P)=>P.field[0]=null);
+  eq('86 필요 능력 없으면 미발동',[a0.ok,a0.alive],[true,[true,true,true]]);
+  const a2=run('아군 장비능력 유닛 수 ≥ 2','ally_field_unit_1','set_symbol','ap=★0','n_turns:1',(S)=>{S.cards.V.eq=['장비'];});
+  eq('86 장비 능력 두 장 경계',[a2.ok,a2.ap],[true,[0,3]]);
+  const b=run('적군 필드 유닛 전체','all_enemies','apply_status','status=하급중독;ap=-1;dp=-1;hp=-1','n_turns:3');
+  eq('86 상태 중복 수치 적용 없음',[b.ok,b.st,b.hp],[true,[[],[],['하급중독'],['하급중독'],['하급중독']],[12,12,11,11,11]]);
+  const c=run('아군 AP ≤ 아군 유닛 수','all_allies','grant_skill','skill=광분공격','n_turns:1');
+  eq('86 유닛 수 경계 대상',[c.ok,c.gsk],[true,['광분공격',null]]);
+  const d=run('','all_allies','modify_coin','coin_rate=+(적군 필드 유닛 AP+DP+HP 수치 합)','n_turns:1');
+  eq('86 능력치 합계 퍼센트',[d.ok,d.rate],[true,[[0.47],[0.47]]]);
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
