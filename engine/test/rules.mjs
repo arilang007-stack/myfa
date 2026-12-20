@@ -3349,4 +3349,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('92 다른 명세 지원하지 않음',supported([...b.slice(0,4),'칼 (○; AP+9/DP0/HP+2)',...b.slice(5)],'U'),'value');
   eq('92 상태 미지원 로그 없음',S.log.filter(e=>e.e==='skip'&&e.eff==='TEST92').length,0);
 }
+// 묶음 93: 상태 코인 확률의 중복되지 않는 적용.
+{
+  const {runEffects,statusTick}=await import('../effects.js');
+  for(const [name,n] of [['하급행운',20],['하급저주',-20]]){
+    const a=['on_summon','핸드에서 필드로 직접 소환','self','apply_status','status='+name,'n_turns:2','TEST93',''];
+    const b=['passive',name+' 상태 보유','self','modify_coin','coin_rate='+(n>0?'+':'')+n+'%','n_turns:2','TEST93',''];
+    const S=setup();S.effects={U:[a,b]};initCards(S.cards,S.effects);put(S,0,'U',0);
+    const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+    synergy(S,H);eq('93 직접 소환 '+name,[supported(b,'U'),u.st[0]?.left,u.mods.filter(m=>m.s==='rate').map(m=>m.d),u.aura.rate],[true,1,[n/100],0]);
+    u.mods=[];statusTick(S,H);eq('93 두 번째 턴 '+name,u.mods.filter(m=>m.s==='rate').map(m=>m.d),[n/100]);
+    u.mods=[];statusTick(S,H);eq('93 만료 '+name,[u.st.length,u.mods.length],[0,0]);
+    runEffects(S,H,'U',0,['on_summon'],{self:u,unit:u,fromHand:false});eq('93 효과 소환 제외 '+name,u.st.length,0);
+    eq('93 수치 불일치 비지원 '+name,supported([...b.slice(0,4),'coin_rate=+99%',...b.slice(5)],'U'),'duration');
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

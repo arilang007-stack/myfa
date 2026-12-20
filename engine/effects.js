@@ -158,6 +158,10 @@ export function supported(row, t = null) {
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
   if (trigger === 'passive' && target === 'self' && /^(modify_stats|modify_coin)$/.test(op)) { const sm = cond.replace(/\s+/g, '').match(/^(?:상태=)?(.+?)(?:상태)?$/); if (sm && STATUS[sm[1]]) return true; }
+  if(trigger==='passive'&&target==='self'&&op==='modify_coin'&&/^n_turns:[1-9]\d*$/.test(dur)){
+    const m=cond.replace(/\s+/g,'').match(/^(.+?)상태보유$/),n=value.match(/^coin_rate=([+-]\d+)%$/);
+    if(m&&n&&STATUS[m[1]]?.rate===+n[1]/100)return true; // 상태 자체의 코인 확률과 동일한 설명 행
+  }
   if (trigger === 'passive' && t === 'U' && !row[8]) return auraSupported(row);   // 유닛의 필드 오라(3-5)
   if (trigger === 'passive' && t === 'I' && op === 'modify_coin' && target === 'equipped_unit' && !row[8] && ITEM_COIN.test(row[4])) return auraSupported(row);   // 3-24: 아이템이 장착 유닛의 코인 개수를 바꿈(귀혼부)
   const ability = trigger === 'activated' && /[SH]/.test(flags);   // 섀도우·히어로 능력 행(3-6): 사용자가 쓸 때 실행
