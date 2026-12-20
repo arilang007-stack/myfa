@@ -2830,6 +2830,10 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(['all_allies','all_enemies'].includes(target)&&op==='apply_status'&&value==='status=행동불능'&&dur==='n_turns:1'&&['HP ≥ 슬롯 유닛 HP+5','레벨이 슬롯 유닛과 같음'].includes(cond))return 'slotCompareStun';
+    if(target==='all_allies'&&op==='apply_status'&&value==='status=행동불능'&&dur==='n_turns:1'&&cond==='슬롯 유닛 제외; 레벨 ≤ 슬롯 유닛 레벨')return 'slotCompareStun';
+    if(target==='slot_unit'&&op==='equip_card'&&cond==='슬롯 유닛 아이템 미장착'&&dur==='while_equipped'&&cardArg(value,'I'))return 'slotEmptyEquip';
+    if(target==='all_enemies'&&op==='modify_stats'&&!cond&&value==='ap=-슬롯 레벨;dp=-슬롯 레벨'&&dur==='n_turns:1')return 'slotLevelEnemyCut';
     if(/^enemy_field_unit_[1-3]$/.test(target)&&op==='modify_stats'&&dur==='n_turns:1'&&cond==='각 적 유닛 레벨 ≤ 슬롯 유닛 레벨'&&value==='ap=-(슬롯 레벨-대상 레벨)')return 'slotOrdinalCut';
     if(/^enemy_field_unit_[12]$/.test(target)&&op==='set_stats'&&dur==='n_turns:1'&&!cond&&value==='ap=슬롯AP;dp=슬롯DP;hp=슬롯HP')return 'slotOrdinalCopy';
     if(/^enemy_field_unit_[1-3]$/.test(target)&&op==='modify_stats'&&dur==='n_turns:1'&&cond==='슬롯 카드가 마법'&&value==='ap=+슬롯 마법 레벨;hp=+슬롯 마법 레벨')return 'slotOrdinalMagic';
@@ -2984,6 +2988,13 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotCompareStun','slotEmptyEquip','slotLevelEnemyCut'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotEmptyEquip'){if(u.item)return {ok:false,n:0,killed:0};H.equip(u,cardArg(row[4],'I'));return {ok:true,n:1,killed:0};}
+    const T=fieldU(row[2]==='all_allies'?me:foe).filter(v=>action==='slotLevelEnemyCut'||(row[1]==='HP ≥ 슬롯 유닛 HP+5'?H.stat(v,'hp')>=H.stat(u,'hp')+5:row[1]==='레벨이 슬롯 유닛과 같음'?v.lv===u.lv:v!==u&&v.lv<=u.lv));
+    for(const v of T)apply(S,H,v,row[3],action==='slotLevelEnemyCut'?'ap=-'+u.lv+';dp=-'+u.lv:row[4],row[5],ctx);
+    return {ok:!!T.length,n:T.length,killed:0};
+  }
   if(action==='slotLevelGate'){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     const kill=row[3]==='destroy';if(kill?(u.lv<1||u.lv>2):(u.lv<3||u.lv>4))return {ok:false,n:0,killed:0};

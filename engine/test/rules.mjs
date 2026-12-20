@@ -3939,4 +3939,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[3],v);eq('128 레벨2 파괴',P.field[1],null);
   eq('128 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 129: 슬롯 비교 행동불능·장착
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00048','E00105','E00106','E00108','E00163'];const S=setup();
+  S.cards={...T,U:{...T.U,lv:3,st:'4 / 2 / 5'},V:{...T.V,lv:3,st:'6 / 4 / 11'},K:{...T.K,lv:4,st:'5 / 3 / 9'},AM:{...T.I,n:'악마의아뮬렛'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],w=P.field[2],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),equip:(u,id)=>u.item=card(id)};
+  const fire=id=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u}),st=t=>t.st?.some(s=>s.name==='행동불능')||false;
+  fire(ids[0]);eq('129 HP5차 행동불능',[st(u),st(v),st(w),st(x),st(y)],[false,true,false,true,false]);
+  for(const t of [u,v,w,x,y])t.st=[];fire(ids[1]);eq('129 슬롯 제외 레벨 이하',[st(u),st(v),st(w)],[false,true,false]);
+  for(const t of [u,v,w,x,y])t.st=[];fire(ids[2]);eq('129 양측 같은 레벨만',[st(u),st(v),st(w),st(x),st(y)],[true,true,false,true,false]);
+  fire(ids[3]);eq('129 빈 장착칸',u.item.id,'AM');u.item=card('I');fire(ids[3]);eq('129 기존 아이템 보존',u.item.id,'I');
+  u.st=[];fire(ids[4]);eq('129 슬롯 행동불능 적 공방 감소',[st(u),stat(x,'ap'),stat(y,'dp')],[true,3,0]);
+  eq('129 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
