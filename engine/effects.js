@@ -2844,6 +2844,14 @@ function boardAction(row) {
     if(target==='last_enemy_field_unit'&&cond==='적군 필드 맨 뒤 유닛'&&value==='status=행동불능')return 'lastStun';
   }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='deal_damage'){
+    if(target==='all_enemies'&&cond==='적군 유닛이 장비 또는 야수 능력 보유; HP>6'&&value==='damage=각 대상 자신의 AP;target=self')return 'ownApDamage';
+    if(target==='all_enemies'&&cond==='대칭 슬롯의 적군 유닛이 아이템 미장착;피해량=대응 아군 아이템 레벨'&&value==='damage=대칭 아군 유닛 장착 아이템 레벨;order=AP→DP→HP')return 'pairedItemDamage';
+    if(target==='all_enemies'&&cond==='아군 필드 유닛 중 AP 기호 보유'&&value==='damage=AP 기호 보유 아군 유닛1 AP;order=AP→DP→HP;start=적군 앞에서부터')return 'symbolApPool';
+    if(target==='enemy_field_unit_1'&&cond==='적 필드 유닛 1,2의 AP합 ≤ 아군 필드 야수 유닛 1의 방체합'&&value==='damage=아군 야수 유닛 1 AP;type=physical')return 'beastPairDamage';
+    if(target==='all_enemies'&&cond==='적 필드 유닛, 대상 수 = 핸드·소각장 재의의식 수+1'&&value==='damage=아군 엘레멘탈 유닛1 이름 글자 수+공격코인 수;order=AP→DP→HP;count=핸드·소각장 재의의식 수+1;start=적 필드 앞에서부터')return 'elementalDamage';
+    if(target==='enemy_field_unit_1'&&!cond&&value==='damage=적 필드 유닛 이름 수 합;order=DP→HP;count=아군 필드 빈공간 수')return 'namePoolDamage';
+  }
   if(op==='transform_card'&&target==='enemy_backfield_terrain'&&cond==='교체 수=적 핸드 마법 카드 수;대상=적군 백필드 LP≥1 지형'&&/^card=[^;]+;count=적 핸드 마법 카드 수$/.test(value)&&cardArg(value.split(';')[0],'L'))return 'handMagicTerrain';
   if(op==='move_card'&&target==='ally_hand_all'&&cond==='아군 핸드 1번 카드와 카드 종류(유닛·마법 등)가 같은 다른 아군 핸드 카드'&&value==='copy=핸드 1번 카드로 바꿈(같은 종류의 다른 핸드 카드 전부를 핸드 1번 카드와 같은 카드로 교체)')return 'sameTypeHandCopy';
   if(op==='move_card'&&target==='ally_empty_slot'&&cond==='아군 핸드 빈 공간≥2'&&value==='from=적군 소각장 맨 위 카드1·2;to=아군 핸드;count=2;soul=NCS')return 'graveNcsHand';
@@ -2889,6 +2897,26 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['ownApDamage','pairedItemDamage','symbolApPool','beastPairDamage','elementalDamage','namePoolDamage'].includes(action)){
+    const A=fieldU(me),E=fieldU(foe),len=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
+    if(action==='symbolApPool'){const u=A.find(u=>symOf(u,'ap'));return pooledDamage(S,H,foe,u?Math.max(0,H.stat(u,'ap')):0,'AP→DP→HP',ctx,row[6]);}
+    if(action==='namePoolDamage'){return pooledDamage(S,H,foe,E.slice(0,empties(me)).reduce((n,u)=>n+len(u),0),'DP→HP',ctx,row[6]);}
+    let T=E,values=[],order='HP';
+    if(action==='ownApDamage'){T=E.filter(u=>(cdOf(c,u).eq||[]).some(a=>a==='장비'||a==='야수')&&H.stat(u,'hp')>6);values=T.map(u=>H.stat(u,'ap'));}
+    if(action==='pairedItemDamage'){T=E.filter(u=>!u.item&&me.field[u.slot]?.kind==='U'&&me.field[u.slot].item);values=T.map(u=>S.cards[me.field[u.slot].item.id].lv||0);order='AP→DP→HP';}
+    if(action==='beastPairDamage'){
+      const u=A.find(u=>(cdOf(c,u).eq||[]).includes('야수'));T=E.slice(0,2);
+      if(!u||T.reduce((n,v)=>n+Math.max(0,H.stat(v,'ap')),0)>H.stat(u,'dp')+H.stat(u,'hp'))return {ok:false,n:0,killed:0};
+      values=T.map(()=>H.stat(u,'ap'));order='physical';
+    }
+    if(action==='elementalDamage'){
+      const u=A.find(u=>cdOf(c,u).race==='엘레멘탈');if(!u)return {ok:false,n:0,killed:0};
+      T=E.slice(0,1+[...handCards(me),...me.grave].filter(h=>S.cards[h.id].n==='재의의식').length);
+      values=T.map(()=>len(u)+((u.coinEff||u.coin).ap?.n||0));order='AP→DP→HP';
+    }
+    for(const [i,u] of T.entries())apply(S,H,u,'deal_damage','damage='+Math.max(0,values[i])+';order='+order,'instant',{});
+    return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
   if(action==='handMagicTerrain'){
     const count=handCd(c,foe).filter(d=>d.t==='M').length,id=cardArg(row[4].split(';')[0],'L');
     for(let i=0;i<foe.back.length&&n<count;i++)if(S.cards[foe.back[i].id].lp>=1){foe.back[i]={id,k:S.uid++,made:true};n++;}

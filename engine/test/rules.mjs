@@ -3735,4 +3735,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   x.kills=2;y.kills=1;const old=Q.deck.length;fire(ids[4]);eq('115 킬 수 일치 덱 회수',[Q.field[0],Q.field[2]===y,Q.deck.length,Q.deck.some(h=>h.id==='U')],[null,true,old+1,true]);
   eq('115 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
+// 묶음 116: 수치·슬롯·종족 조건 피해
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00588','M01017','M01639','M01869','M02237','M02817'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'정령',st:'▲5 / 4 / 20',eq:['야수'],race:'엘레멘탈',coin:'+C2 / 0 / 0'},V:{...T.V,n:'적 하나',st:'3 / 1 / 20',eq:['장비']},K:{...T.K,n:'적둘',st:'2 / 1 / 20'},I:{...T.I,lv:5},R:{...T.A2,n:'재의의식'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire(ids[0]);eq('116 장비 HP>6 자신 AP 피해',[stat(x,'hp'),stat(y,'hp')],[17,20]);
+  u.item=card('I');fire(ids[1]);eq('116 대칭 장착 레벨5 공방체',[stat(x,'ap'),stat(x,'dp'),stat(x,'hp'),stat(y,'hp')],[0,0,16,20]);
+  fire(ids[2]);eq('116 AP 기호 유닛5 단계 피해',stat(x,'hp'),11);
+  fire(ids[3]);eq('116 야수 AP5 양쪽 물리 피해',[stat(x,'hp'),stat(y,'hp')],[6,16]);
+  P.grave=[card('R')];fire(ids[4]);eq('116 정령 이름2 코인2 공방체',[stat(x,'hp'),stat(y,'hp'),stat(y,'ap'),stat(y,'dp')],[2,15,0,0]);
+  fire(ids[5]);eq('116 이름 합5 방체 단계',[Q.field[0],stat(y,'hp')],[null,12]);
+  eq('116 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
