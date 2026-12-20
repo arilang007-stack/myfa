@@ -2,7 +2,7 @@ import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
-import { coinCount } from './parse.js';
+import { coinCount, unitStats } from './parse.js';
 import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
@@ -2822,7 +2822,12 @@ function boardAction(row) {
   if(trigger==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&!cond&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn')return null;
   if(trigger==='activated'&&target==='enemy_hand_all'&&op==='transform_card'&&cond==='적군 핸드 마법;무속성 마법 제외'&&value==='암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이'&&dur==='permanent'&&value.split(';').every(x=>cardArg(x.split('=')[1],'M')))return 'attributeMagic';
   if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
+  if(trigger==='activated'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&!cond&&value==='ap=-(바로 앞 적 유닛의 마법 쓰기 전 HP) 를 각 적 유닛에게(맨 앞 유닛 제외); 모든 적 유닛 동시 계산'&&dur==='n_turns:1')return 'chainAp';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=아군 필드 숲속성 유닛 1·2·3의 AP 합;적군 필드 유닛 1부터'&&value==='damage=아군 숲속성 유닛 1·2·3 AP 합;order=AP→DP→HP;start=적군 1')return 'forestChain';
+  if(op==='deal_damage'&&target==='enemy_field_unit_1'&&cond==='피해량=floor(아군 필드 유닛 1 AP/2)+floor? (아군 필드 유닛 1 HP/2)'&&value==='damage=floor((아군 유닛 1 AP+아군 유닛 1 HP)/2);order=HP')return 'halfApHp';
+  if(op==='deal_damage'&&target==='enemy_field_unit_1'&&!cond&&value==='damage=아군 백필드 물속성 지형 수-적군 필드 유닛 전체의 양수 DP 합;order=HP 단계별;start=적군1')return 'waterHpChain';
+  if(op==='deal_damage'&&target==='all_enemies'&&cond==='적 필드 유닛 레벨 1 또는 2; 특수능력 보유'&&value==='damage=아군 핸드 금속 유닛1 AP;type=physical')return 'scoutDamage';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='total=5;step=1;order=순차')return 'fiveRoundDamage';
   if(op==='move_card'&&target==='enemy_field_unit_1'&&!cond&&value==='일루젼 유닛 수 절반(올림)만큼 적 필드 카드를 순서대로 맨 뒤로 이동; 행동불능')return 'illusionMove';
   if(op==='swap_card'&&target==='both_sides'&&cond==='아군 LP≠0;대상 지형 존재'&&value==='ally=아군 백필드 물속성 지형1·2;enemy=적군 백필드 비물속성 지형1·2')return 'terrainPair';
@@ -2845,6 +2850,35 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='chainAp'){
+    const T=fieldU(foe),hp=T.map(u=>Math.max(0,H.stat(u,'hp')));
+    for(let i=1;i<T.length;i++)mod(H,T[i],'ap',-hp[i-1],false,{until:'turn'});
+    return {ok:true,n:Math.max(0,T.length-1),killed:0};
+  }
+  if(action==='forestChain'){
+    const total=fieldU(me).filter(u=>cdOf(c,u).at==='숲').slice(0,3).reduce((n,u)=>n+Math.max(0,H.stat(u,'ap')),0);
+    return pooledDamage(S,H,foe,total,'AP→DP→HP',ctx,row[6]);
+  }
+  if(action==='halfApHp'){
+    const u=fieldU(me)[0],v=fieldU(foe)[0];if(!u||!v)return {ok:false,n:0,killed:0};
+    const d=Math.max(0,Math.floor((H.stat(u,'ap')+H.stat(u,'hp'))/2));
+    apply(S,H,v,'deal_damage','hp='+d,'instant',{});return {ok:true,n:1,killed:foe.field[v.slot]!==v?1:0};
+  }
+  if(action==='waterHpChain'){
+    const T=fieldU(foe);let rest=Math.max(0,me.back.filter(h=>S.cards[h.id].at==='물').length-T.reduce((n,u)=>n+Math.max(0,H.stat(u,'dp')),0)),killed=0;
+    for(const u of T){if(!rest||hpProtected(u))break;const d=Math.min(rest,Math.max(0,H.stat(u,'hp')));if(!d)continue;
+      apply(S,H,u,'deal_damage','hp='+d,'instant',{});rest-=d;n++;if(foe.field[u.slot]!==u)killed++;
+    }
+    return {ok:true,n,killed};
+  }
+  if(action==='scoutDamage'){
+    const h=handCards(me).find(h=>S.cards[h.id].t==='U'&&S.cards[h.id].at==='금속');if(!h)return {ok:false,n:0,killed:0};
+    const st=unitStats(S.cards[h.id],{B:me.back.length,H:handCount(me),F:me.field.filter(Boolean).length,T:S.turn});
+    const d=Math.max(0,H.stat({...st,mods:(h.hm||[]).map(x=>({...x})),dmg:0},'ap'));
+    const T=fieldU(foe).filter(u=>[1,2].includes(u.lv)&&!u.noAbility&&hasSkill(c,u));
+    for(const u of T)apply(S,H,u,'deal_damage','physical_damage='+d,'instant',{});
+    return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
   if(action==='fiveRoundDamage'){
     const T=fieldU(foe);
     for(const [i,u] of T.entries()){
