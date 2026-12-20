@@ -3411,4 +3411,23 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,z,x,['on_attack'],'pre',fx);eq('96 공격 전 합산, 아직 살아 있음',[supported(a,'U'),supported(b,'U'),fx.power,fx.ignoreDp,P.field[1]===z],[true,true,12,false,true]);
   runSkills(S,H,z,x,['on_attack'],'post',fx);eq('96 고정 HP도 공격 후 소각장 이동',[P.field[1],P.grave.at(-1)===z.card,S.log.at(-2)?.why],[null,true,'effect']);
 }
+// 묶음 97: 그룹별 이름 수, 핸드 장착계열 수, 상태 중복 및 소속 방어.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const a=['activated','아군 필드 유닛 이름 첫 글자가 같은 유닛 존재','all_allies','modify_stats','ap=+N;dp=+N;hp=+N;N=이름 첫 글자가 같은 아군 필드 유닛 수','n_turns:1','TEST97A',''];
+  const b=['activated','증가량=아군 핸드 마법 능력 유닛 수','all_enemies','modify_stats','dp=+(아군 핸드 마법 능력 유닛 수)','n_turns:1','TEST97B',''];
+  const c=['activated','감소량=각 적군 유닛의 증가 후 DP','all_enemies','modify_stats','hp=-(각 대상 DP)','n_turns:1','TEST97B',''];
+  const d=['activated','아군 필드 유닛 전체','all_allies','apply_status','status=하급행운;coin_rate=+20%','n_turns:4','TEST97D',''];
+  const e=['on_defend','공격 유닛 소속이 있으면 피해 1 감소; 크룩스교국 소속이면 피해 2 감소','self','reduce_damage_taken','소속 존재=1; 크룩스교국=2','this_attack','TEST97E',''];
+  const S=setup();S.cards={...T,U:{...T.U,n:'가나',eq:['마법'],st:'1 / 2 / 12'},V:{...T.V,n:'가다',eq:['장비'],st:'1 / 3 / 12'},K:{...T.K,n:'나가',st:'1 / 1 / 12'}};S.effects={A2:[a],A3:[b,c],D2:[d],U:[e]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);
+  const P=S.players[0],Q=S.players[1],H={stat,ev:x=>S.log.push(x)},u=P.field[0],v=P.field[1],k=P.field[2],x=Q.field[0],y=Q.field[1];
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire('A2');eq('97 이름 첫 글자 그룹만 강화',[u,v,k].map(t=>[stat(t,'ap'),stat(t,'dp'),stat(t,'hp')]),[[3,4,14],[3,5,14],[1,1,12]]);
+  P.hand=[card('U'),card('U'),card('V'),card('A2'),null,null];fire('A3');eq('97 핸드 능력 수 및 증가 후 DP',[x,y].map(t=>[stat(t,'dp'),stat(t,'hp')]),[[4,8],[5,7]]);
+  fire('D2');eq('97 상태 확률 한 번만 적용',[u.st[0]?.left,u.mods.filter(m=>m.s==='rate').map(m=>m.d)],[3,[0.2]]);
+  const defend=aff=>{x.affOv=aff;const fx={ap0:new Map(),lost:new Map(),reduce:0};runSkills(S,H,u,x,['on_defend'],'pre',fx);return fx.reduce;};
+  eq('97 소속 방어 분기',['없음','다른소속','크룩스교국'].map(defend),[0,1,2]);
+  eq('97 지원 확인',[a,b,c,d].map(r=>supported(r,'M')).concat(supported(e,'U')),[true,true,true,true,true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

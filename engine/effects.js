@@ -69,6 +69,16 @@ function canonicalEffectRow(row){
     return [tr,cond,target,op,value+';when=next_turn',...row.slice(5)];
   if(tr==='turn_start'&&target==='self'&&op==='modify_stats'&&row[5]==='while_on_field'&&cond.replace(/\s+/g,'')==='같은속성유닛또는아이템이핸드에존재'&&value==='ap=+(해당 카드 수+1);hp=+(해당 카드 수+1)')
     return [tr,cond,target,op,value.replaceAll('해당 카드 수','같은속성핸드유닛아이템수'),'n_turns:1',...row.slice(6)];
+  if(tr==='activated'&&op==='apply_status'&&target==='all_allies'){
+    const m=value.match(/^status=([^;]+);coin_rate=([+-]\d+)%$/);
+    if(m&&STATUS[ST(m[1])]?.rate===+m[2]/100)return [tr,cond,target,op,'status='+m[1],...row.slice(5)];
+  }
+  if(tr==='activated'&&op==='modify_stats'&&target==='all_enemies'&&
+    ((cond==='증가량=아군 핸드 마법 능력 유닛 수'&&value==='dp=+(아군 핸드 마법 능력 유닛 수)')||
+     (cond==='감소량=각 적군 유닛의 증가 후 DP'&&value==='hp=-(각 대상 DP)')))
+    return [tr,'',target,op,value,...row.slice(5)];
+  if(tr==='activated'&&op==='modify_stats'&&target==='all_allies'&&cond==='아군 필드 유닛 이름 첫 글자가 같은 유닛 존재'&&value==='ap=+N;dp=+N;hp=+N;N=이름 첫 글자가 같은 아군 필드 유닛 수')
+    return [tr,'',target,op,STATS.map(k=>k+'=+(같은 이름 첫 글자 아군 필드 유닛 수)').join(';'),...row.slice(5)];
   if(tr!=='activated')return row;
   if(op==='destroy'&&target==='all_enemies'&&row[5]==='instant'&&cond.replace(/\s+/g,'').endsWith(';적군필드유닛HP>아군백필드지형수')){
     const cap=value.match(/^count=max(\d+);filter=HP가 아군 백필드 지형 수보다 높은 적군 필드 유닛$/);
@@ -795,6 +805,12 @@ function buildRule(row) {
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
+  }
+  if(trigger==='on_defend'&&target==='self'&&op==='reduce_damage_taken'&&d==='this_attack'&&
+      cond==='공격 유닛 소속이 있으면 피해 1 감소; 크룩스교국 소속이면 피해 2 감소'&&value==='소속 존재=1; 크룩스교국=2'){
+    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:true,target:'self',run:c=>{
+      const a=cdOf(c,c.foe).aff;c.fx.reduce+=a&&a!=='없음'?(inGroup(cdOf(c,c.foe),'크룩스교국','소속')?2:1):0;
+    }};
   }
   if(trigger==='on_attack'&&target==='self'&&op==='set_attack_power'&&value==='AP+DP+HP 합계'&&d==='this_attack'&&!cond)
     return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{c.fx.power=STATS.reduce((n,k)=>n+H.stat(u,k),0);}};
@@ -2107,6 +2123,13 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^아군핸드마법능력유닛수$/,c=>handCd(c,c.me).filter(d=>d.t==='U'&&(d.eq||[]).includes('마법')).length],
+  [/^같은이름첫글자아군필드유닛수$/,(c,u)=>{
+    const first=u&&Array.from(cdOf(c,u).n||'')[0];if(!first)return 0;
+    const n=fieldU(c.me).filter(x=>Array.from(cdOf(c,x).n||'')[0]===first).length;
+    return n>=2?n:0;
+  }],
+
   [/^자신의유소울수$/, (c,u)=>u?.kind==='U'?soulsOf(c,u).a:0],
   [/^적군필드최고(AP|DP|HP)$/, (c,u,m)=>Math.max(0,...fieldU(c.foe).map(x=>c.H.stat(x,m[1].toLowerCase())))],
   [/^대응아군유닛(AP|DP|HP)$/, (c,u,m)=>{const x=u&&c.me.field[u.slot];return x?.kind==='U'?c.H.stat(x,m[1].toLowerCase()):0;}],
