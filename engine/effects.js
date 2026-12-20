@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_card'&&op==='transform_card'&&dur==='instant'&&['슬롯 마법이 홀수 레벨','슬롯 마법 레벨 ≤3'].includes(cond)&&cardArg(value,'M'))return 'slotMagicTransform';
+    if(target==='slot_card'&&op==='destroy'&&dur==='instant'&&cond==='슬롯 마법 레벨 = 적 핸드 카드 수'&&!value)return 'slotMagicHandDestroy';
+    if(target==='enemy_field_unit_1'&&op==='move_card'&&dur==='instant'&&cond==='적 필드 마법1의 이름수 또는 레벨 = 슬롯 유닛'&&value==='card=적 필드 마법1;to=적 핸드 빈공간')return 'slotMagicBounce';
+    if(target==='ally_hand_card_one'&&op==='destroy'&&dur==='instant'&&cond==='슬롯에 유닛이 없음'&&value==='count=1')return 'emptySlotDiscard';
+    if(target==='slot_unit'&&op==='equip_card'&&dur==='while_equipped'&&cond==='슬롯 유닛이 길단 소속'&&/^item=랜덤\([^()]+\)$/.test(value)&&value.slice(8,-1).split('·').every(x=>cardArg(x,'I')))return 'slotGuildEquip';
     if(target==='own_player'&&op==='generate_soul'&&!cond&&value==='type=빛소울;count=+슬롯 유닛 유소울 수;when=next_turn'&&dur==='n_turns:1')return 'slotColoredSoul';
     if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='적 필드 유닛1 이름수 = 슬롯 유닛 이름수'&&value==='ap=-3;hp=-3'&&dur==='n_turns:1')return 'slotNameCut';
     if(target==='all_allies'&&op==='deal_damage'&&cond==='슬롯 카드가 마법'&&value==='hp=슬롯 마법 레벨'&&dur==='instant')return 'slotMagicHp';
@@ -2964,6 +2969,30 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='emptySlotDiscard'){
+    if(ctx.slotUnit?.kind==='U')return {ok:false,n:0,killed:0};
+    const h=handCards(me).find(h=>S.cards[h.id].t!=='L');if(!h)return {ok:false,n:0,killed:0};handRemove(me,h);me.grave.push(h);return {ok:true,n:1,killed:1};
+  }
+  if(action==='slotGuildEquip'){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||cdOf(c,u).aff!=='길단')return {ok:false,n:0,killed:0};
+    const ids=row[4].slice(8,-1).split('·').map(x=>cardArg(x,'I'));H.equip(u,ids[Math.floor(S.rng.next()*ids.length)]);return {ok:true,n:1,killed:0};
+  }
+  if(action==='slotMagicBounce'){
+    const u=ctx.slotUnit,m=foe.field.find(x=>x?.kind==='M'),len=x=>Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length;
+    if(u?.kind!=='U'||!m||handFull(foe)||(u.lv!==m.lv&&len(u)!==len(m)))return {ok:false,n:0,killed:0};
+    foe.field[m.slot]=null;handAdd(foe,m.card);return {ok:true,n:1,killed:0};
+  }
+  if(action==='slotMagicTransform'||action==='slotMagicHandDestroy'){
+    const u=ctx.slotUnit;if(u?.kind!=='M')return {ok:false,n:0,killed:0};const P=S.players[u.owner];
+    if(P.field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotMagicHandDestroy'){
+      if(u.lv!==handCount(foe))return {ok:false,n:0,killed:0};
+      P.field[u.slot]=null;P.grave.push(u.card);H.ev({e:'magicGone',p:P.i,id:u.card.id});return {ok:true,n:1,killed:1};
+    }
+    if(row[1]==='슬롯 마법이 홀수 레벨'?u.lv%2!==1:u.lv>3)return {ok:false,n:0,killed:0};
+    const id=cardArg(row[4],'M'),slot=u.slot;
+    P.field[slot]={kind:'M',card:{id,k:S.uid++,made:true},slot,owner:P.i,lv:S.cards[id].lv||0,acted:!!u.acted,placedTurn:S.turn};H.ev({e:'transform',p:P.i,slot,from:u.card.id,id});return {ok:true,n:1,killed:0};
+  }
   if(['slotColoredSoul','slotNameCut','slotMagicHp','slotKillCut','slotWaveCut','slotItemBoost'].includes(action)){
     const u=ctx.slotUnit;if(!u||u.kind!==(action==='slotMagicHp'?'M':'U'))return {ok:false,n:0,killed:0};
     if(action==='slotColoredSoul'){const d=soulsOf(c,u).a;gainSoul(S,owner,'type=빛소울;count='+d+';when=next_turn',null);return {ok:true,n:1,killed:0};}

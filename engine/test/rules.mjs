@@ -3876,4 +3876,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[5]);eq('124 미장착 불발',stat(u,'ap'),3);u.item=card('I');fire(ids[5]);eq('124 아이템 장착 강화',[stat(u,'ap'),stat(u,'hp'),u.mods.some(m=>m.src==='I'&&m.until==='perm')],[5,10,true]);
   eq('124 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
 }
+// 묶음 125: 슬롯 마법 교체·회수 및 선택 장착
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00017','E00010','E00032','E00033','E00170','E00072'],names=['킬러나이프','크로스보우','핼버드','캐논','미스릴갑옷','투석기','발리스타','목조전차'];
+  const S=setup();S.cards={...T,U:{...T.U,aff:'길단',lv:2},ACID:{...T.A2,n:'산성구름'},FIRE:{...T.A3,n:'지옥의화염'},...Object.fromEntries(names.map((n,i)=>['I'+i,{...T.I,n}])),...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'D2',0);put(S,1,'D2',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],H={stat,ev:e=>S.log.push(e),equip:(u,id)=>u.item=card(id)};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  P.hand=[card('L'),card('I'),null,null,null,null];fire(ids[0],u);eq('125 슬롯 유닛 있으면 미소각',P.hand[1].id,'I');fire(ids[0],null);eq('125 빈 슬롯 소각',P.hand[1],null);
+  Q.hand=Array(6).fill(null);fire(ids[1],u);eq('125 레벨 일치 마법 회수',[Q.field[0],Q.hand[0].id],[null,'D2']);
+  const m=Q.field[1];m.lv=3;m.acted=true;fire(ids[2],m);eq('125 홀수 마법 교체',[Q.field[1]?.card.id,Q.field[1]?.acted],['FIRE',true]);
+  fire(ids[4],Q.field[1]);eq('125 3이하 마법 산성구름',Q.field[1]?.card.id,'ACID');
+  Q.hand[1]=card('I');fire(ids[3],Q.field[1]);eq('125 레벨과 적 핸드 수 동일 마법 파괴',[Q.field[1],Q.grave.at(-1)?.id],[null,'ACID']);
+  fire(ids[5],u);eq('125 길단 지정 목록 아이템 장착',names.includes(S.cards[u.item?.id]?.n),true);
+  eq('125 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
