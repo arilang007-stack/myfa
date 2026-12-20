@@ -2994,4 +2994,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.field[1]=null;eq('71 자신 및 적군 제외',fire(),0);
   eq('71 지원 판정',supported(r,'U'),true);
 }
+// 묶음 72: 기존 전체 코인 조건에서 앞면·뒷면 비교
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,flips)=>{
+    const r=['on_attack','AP 1 이상; '+label,'opponent','set_stats','dp=0','this_attack','TEST72',''];
+    const S=setup();S.cards={...T,V:{...T.V,st:'0 / 5 / 9'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.flips=flips;
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});return [supported(r,'U'),stat(v,'dp')];
+  };
+  for(const label of ['자신의 코인이 모두 뒷면','자신의 코인 전부 뒷면'])
+    eq('72 모두 뒷면 '+label,[[0,0],[false,false],[0,1],[1,1],[]].map(x=>run(label,x)),[[true,0],[true,0],[true,5],[true,5],[true,5]]);
+  eq('72 기존 전체 앞면 유지',[[1,1],[1,0],[]].map(x=>run('자신의 코인 전부 앞면',x)),[[true,0],[true,5],[true,5]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
