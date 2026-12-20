@@ -4520,4 +4520,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=ap=>{const fx={ap0:new Map([[u,ap]]),lost:new Map()};runSkills(S,{stat:(x,k)=>x===u&&k==='ap'?u.base.ap:stat(x,k),ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.power;};
  eq('171 AP4 공격력6',fire(4),6);eq('171 AP0 미발동',fire(0),undefined);u.base.ap=1;eq('171 AP1 공격력0',fire(1),0);
 }
+// 묶음 172: 하급연합 장착 상태의 동일 능력 유닛 수
+{
+ const {giveStatus,statusTick}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:6},(_,i)=>'I'+String(1541+i).padStart(5,'0'));initCards(cards,real);eq('172 실제 6장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(6).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,eq:['야수']},V:{...T.V,eq:['장비']}};S.effects={};initCards(S.cards,S.effects);put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+ const hp0=stat(u,'hp');giveStatus(S,H,u,'하급연합',2,null,null);eq('172 동일 능력 아군1',stat(u,'hp'),hp0+1);
+ P.field[1]=null;u.mods=u.mods.filter(m=>m.src!=='st');statusTick(S,H);eq('172 자신 제외 및 갱신',stat(u,'hp'),hp0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

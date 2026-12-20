@@ -1833,6 +1833,7 @@ function swordStatusPlan(row){
 }
 const STATUS = {
   열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
+  하급연합: { dynamic:'union' },
   광폭화: { dynamic:'kills' }, 인커리지: { dynamic:'difference' }, 클랜: { dynamic:'clan' },
   장비오오라: { dynamic:'장비' }, 마법오오라: { dynamic:'마법' }, 야수오오라: { dynamic:'야수' },
   소드마스터: {},
@@ -1898,6 +1899,7 @@ function passiveStatusStats(row){
   const d=STATUS[name]?.d,parsed=parseStatValue(value);
   if(d&&parsed&&Object.keys(d).length===Object.keys(parsed).length&&Object.entries(d).every(([k,v])=>parsed[k]?.op==='+'&&parsed[k].v===v))return true;
   if(name==='광폭화'&&value==='ap=+(kill+2);hp=+(kill+2)')return true;
+  if(name==='하급연합'&&value==='ap=+(동일 능력 아군 유닛 수);hp=+(동일 능력 아군 유닛 수)')return true;
   if(name==='인커리지'&&value==='ap=+(abs(적군 필드 유닛 수-아군 필드 유닛 수));hp=+(abs(적군 필드 유닛 수-아군 필드 유닛 수))')return true;
   for(const ab of ['장비','마법','야수']){
     if(cond===ab+'능력 아군 필드 유닛 수(자신 포함)'&&value==='ap=+('+ab+'능력 유닛 수);hp=+('+ab+'능력 유닛 수)')return true;
@@ -1969,6 +1971,10 @@ function fireStatus(S, H, u, s) {
       if(D.dynamic==='clan'){
         const aff=cdOf(c,u).aff,n=Math.min(10,[...a.map(x=>cdOf(c,x)),...handCd(c,P)].filter(x=>x.t==='U'&&x.aff===aff).length);
         for(const [k,v] of [['ap',Math.floor((n+2)/3)],['hp',Math.floor((n+1)/3)],['dp',Math.floor(n/3)]])if(v)add(k,v);
+      }else if(D.dynamic==='union'){
+        const key=x=>[...(cdOf(c,x).eq||[])].sort().join('|'),k=key(u);
+        const n=k?a.filter(x=>x!==u&&key(x)===k).length:0;
+        if(n){add('ap',n);add('hp',n);}
       }else{
         const n=D.dynamic==='kills'?(u.kills||0)+2:D.dynamic==='difference'?Math.abs(a.length-fieldU(Q).length):a.filter(x=>(cdOf(c,x).eq||[]).includes(D.dynamic)).length;
         if(n){add('ap',n);add('hp',n);}
