@@ -4819,4 +4819,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,n,hpDmg,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.base.ap=5;const fx={ap0:new Map([[u,n]]),lost:new Map(),hpDmg};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,fx);return stat(v,'ap');};
  for(const id of ids)eq('213 피해0 후 적용 '+id,[fire(id,0,0,'post'),fire(id,1,1,'post'),fire(id,1,0,'pre')],[0,5,5]);
 }
+// 묶음 214: 일반공격 전환 기간과 AP0 예외
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U01086','U07854'];initCards(cards,real);eq('214 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],before=[stat(v,'ap'),stat(v,'hp')],fx={ap0:new Map([[u,n]]),lost:new Map()},H={stat,ev:e=>S.log.push(e)};runSkills(S,H,u,v,['on_attack'],'seal',fx);runSkills(S,H,u,v,['on_attack'],'pre',fx);return [v.sealed||null,stat(v,'ap')-before[0],stat(v,'hp')-before[1]];};
+ eq('214 일반공격 일시/영구 및 AP조건',[fire(ids[0],1),fire(ids[0],0),fire(ids[1],0),fire(ids[1],1)],[['turn',0,0],[null,0,0],['perm',-3,-3],[null,0,0]]);
+ eq('214 AP0 이하 짧은 표기',fire('U06873',0),['perm',-3,-3]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

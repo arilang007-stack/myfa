@@ -633,7 +633,7 @@ function condAtom(a) {
   let m;
   if (a === '') return { f: () => true };
   if ((m = a.match(/^(?:공격)?AP(?:≥|>=)?(\d+)(?:이상)?(?:으로)?(?:공격시?|공격)?$/))) { const n = +m[1]; return { f: c => c.ap0(c.me) >= n }; }
-  if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0 };
+  if (a === 'AP0이하') return { f: c => c.ap0(c.me) <= 0, noGate: true };
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if((m=a.match(/^아군핸드(?:카드)?수(=|>=|<=|≥|≤|>|<)적(?:군)?핸드(?:카드)?수$/)))
     return {f:c=>cmp(handCount(c.S.players[c.me.owner]),m[1],handCount(c.S.players[1-c.me.owner]))};
@@ -732,7 +732,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'replace_skill') {
     const rs = value.match(/^skill=([^;]+);filter=공격기술만 변경, 방어기술 유지$/);   // 코스튬리턴 등: 공격기술만 영구 교체 = 기술 부여(3-9)
     if (rs) return combatOp(trigger, target, 'grant_skill', 'skill=' + rs[1], dur, d0);
-    if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
+    if (!/^(skill=(일반공격|특수기술을 일반기술로 변경)|from=특수기술;to=일반기술|특수기술을 일반공격 기술로 변경|skill=특수기술을 일반공격기술로 변경)/.test(value)) return 'value';   // 3-24: 오데나사스·레비아탄 표기 변형
     return { phase: 'seal', run: (c, u) => { u.sealed = dur.until === 'perm' ? 'perm' : 'turn'; } };
   }
   if (op === 'move_card' && target === 'last_enemy_field_unit' && d0 === 'instant' && value === '필드 맨 뒤') {
