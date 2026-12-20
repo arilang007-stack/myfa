@@ -2306,7 +2306,7 @@ function soulStatusDescription(row){
   if(tr==='on_soul_cost'&&target==='self'&&op==='convert_soul'){
     if(cond==='응축상태 보유'&&value==='from=유지비 1;to=유소울 1'&&dur==='instant')return '응축';
     if(cond==='응축상태'&&value==='from=유지비;to=유소울;count=1'&&/^n_turns:[1-9]\d*$/.test(dur))return '응축';
-    if(!cond&&value==='from=자신 유소울 1;to=유지비(무소울)'&&dur==='instant')return '열사';
+    if(['','열사상태 보유'].includes(cond)&&value==='from=자신 유소울 1;to=유지비(무소울)'&&dur==='instant')return '열사';
   }
 
   return null;

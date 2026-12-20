@@ -4352,4 +4352,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  statusTick(S,H);eq('154 다음 틱 남은 턴',b.st[0].left,2);
  initCards(cards,real);eq('154 실제 3장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(3).fill(true));
 }
+
+// 묶음 155: 열사 상태 설명의 조건 표기 변형
+{
+ const {runEffects,statusTick,upkeepOf}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U08331','U08333','U08334','U08335','U08336'],S=setup();S.cards={...T,U:{...T.U,at:'불',lv:3,up:0,cost:{a:{불:3},t:3}}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_summon'||r[0]==='on_soul_cost')};initCards(S.cards,S.effects);S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+ eq('155 열사와 휴식 즉시 부여, 소울 아직 그대로',[u.st.map(s=>s.name),upkeepOf(S,u),stat(u,'hp')],[['열사','휴식'],0,11]);
+ runEffects(S,H,'U',0,['on_soul_cost'],{self:u,tick:true});statusTick(S,H);eq('155 첫 소울코스트 단 한 번',[upkeepOf(S,u),u.soulOv.a.불],[1,2]);
+ runEffects(S,H,'U',0,['on_soul_cost'],{self:u,tick:true});statusTick(S,H);eq('155 열사 종료 후 더 변환 안 함',[upkeepOf(S,u),u.soulOv.a.불],[1,2]);
+ initCards(cards,real);eq('155 전체 다섯 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
