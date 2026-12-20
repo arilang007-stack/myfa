@@ -4742,4 +4742,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(mode)=>{const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];S.ab={V:{sh:mode==='none'?[]:[{c:{b:1,o:0}}]}};if(mode==='removed')v.shGone=[0];if(mode==='sealed')v.noAbility=true;let n=0;runSkills(S,{stat,ev:e=>S.log.push(e),destroy:(P,w)=>{if(w===v)n++;}},u,mode==='nofoe'?null:v,['on_destroy'],null,{ap0:new Map(),lost:new Map()});return n;};
  eq('201 상대 섀도우만 파괴',['yes','none','removed','sealed','nofoe'].map(fire),[1,0,0,0,0]);
 }
+// 묶음 202: 발동 유닛 레벨 기준 섀도우
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U05188','U05189','U05190'];initCards(cards,real);eq('202 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});S.players[1].soul.t=30;for(let j=0;j<4;j++)put(S,1,'V',j);const P=S.players[0],u=P.field[0],Q=S.players[1];u.lv=2;const before=Q.field.slice(0,4).map(v=>[stat(v,'ap'),stat(v,'dp')]);let killed=false;const H={stat,ev:e=>S.log.push(e),destroy:(p,v)=>{if(v===u){killed=true;p.field[v.slot]=null;}}};runEffects(S,H,'U',0,['activated'],{self:u,src:'U',only:new Set([2,3,4,5])});eq('202 앞 3장 공방 감소 및 자기파괴',[Q.field.slice(0,4).map(v=>[stat(v,'ap'),stat(v,'dp')]),killed],[before.map((a,i)=>a.map(n=>i<3?n-2:n)),true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

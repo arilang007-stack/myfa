@@ -62,6 +62,9 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='activated'&&!cond&&/^enemy_field_unit_[123]$/.test(target)&&op==='modify_stats'&&value==='ap=-자신 레벨;dp=-자신 레벨'&&row[5]==='n_turns:1'&&row[7]?.includes('S'))
+    return [tr,cond,target,op,'ap=-발동유닛레벨;dp=-발동유닛레벨',...row.slice(5)];
+
   if(tr==='activated'&&op==='set_attack_power'){
     if(target==='all_allies'&&cond==='장비능력'&&value==='AP=AP+자신의 DP'&&row[5]==='n_turns:1')return [tr,cond,target,'modify_stats','ap=+DP',...row.slice(5)];
     if(['all_allies','all_enemies'].includes(target)&&!cond&&value==='AP=자신의 유지비'&&row[5]==='instant')return [tr,cond,target,'set_stats','ap=자신의 유지비',...row.slice(5)];
@@ -2735,6 +2738,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^발동유닛레벨$/, c => c.self?.lv || 0],
   [/^아군핸드마법능력유닛수$/,c=>handCd(c,c.me).filter(d=>d.t==='U'&&(d.eq||[]).includes('마법')).length],
   [/^같은이름첫글자아군필드유닛수$/,(c,u)=>{
     const first=u&&Array.from(cdOf(c,u).n||'')[0];if(!first)return 0;
