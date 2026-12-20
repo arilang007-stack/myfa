@@ -4474,4 +4474,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=()=>runEffects(S,H,id,0,['on_status_start'],{self:u,eid,activeStatus:{name:'로드리쉬'}});
  u.card.id=id;fire();eq('166 적 2명 미발동',P.field[1],null);put(S,1,'V',2);u.card.id='U';fire();eq('166 복사 상태 미발동',P.field[1],null);u.card.id=id;fire();eq('166 적 3명 지정 소환',S.cards[P.field[1].card.id].n,'비르투스');
 }
+// 묶음 167: 낮은 레벨 아이템 장착비 면제 변형
+{
+ const {freeEquip,equipAll}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U01669','U02895','U02896','U02897','U02898','U02900','U03698','U04411','U04413','U04705','U05983','U07042','U07043','U07044','U07047','U07783','U07785','U07787','U07789'];
+ initCards(cards,real);eq('167 실제 장착 변형',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(ids.length).fill(true));
+ const S={cards,effects:real},u={card:{id:'U07783'},lv:4};eq('167 3차 만능 및 낮은 레벨 무료',[equipAll(S,u),freeEquip(S,u,{lv:3}),freeEquip(S,u,{lv:4})],[true,true,false]);
+ u.noAbility=true;eq('167 능력 제거',[equipAll(S,u),freeEquip(S,u,{lv:3})],[false,false]);
+ u.noAbility=false;u.card.id='U07042';eq('167 면제 표기 변형',freeEquip(S,u,{lv:3}),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

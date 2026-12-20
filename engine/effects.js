@@ -156,6 +156,15 @@ function bindGroupCount(row) {
   return [trigger,'',target,op,value.replace(/N/g,'(동일'+m[1]+'아군필드유닛수자신제외)'),...row.slice(5)];
 }
 // game.js의 burn 기본 규칙(듀얼·1차 강화)을 명시한 설명행.
+function equipRuleVariant(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(target!=='self'||op!=='equip_rule')return null;
+  if(tr==='passive'&&['3차 강화 유닛',''].includes(cond)&&value==='item_level_limit=none'&&['while_on_field','n_turns:1'].includes(dur))return 'all';
+  if(['on_equip','passive'].includes(tr)&&dur==='while_on_field'&&
+     ((value==='soul_cost=0'&&['장착 아이템 레벨<자신 레벨;3차 강화 유닛','장착 아이템 레벨<자신 레벨'].includes(cond))||
+      (value==='소울 비용 0'&&cond==='장착 아이템 레벨이 자기 레벨 미만')))return 'free';
+  return null;
+}
 function discardHpPlan(row,t=null){
   const [tr,cond,target,op,value,dur]=row;
   return (!t||t==='I')&&tr==='on_discard'&&cond==='아군 핸드에서 소각장으로 버릴 때'&&target==='all_allies'&&op==='modify_stats'&&value==='hp=+1'&&dur==='n_turns:1';
@@ -190,7 +199,7 @@ export function supported(row, t = null) {
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
-  if(itemPartnerPlan(row))return true;
+  if(itemPartnerPlan(row)||(!t||t==='U')&&equipRuleVariant(row))return true;
   if(swordStatusPlan(row))return true;
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
@@ -294,7 +303,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
-    if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
+    if(swordStatusPlan(row)||equipRuleVariant(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
@@ -2334,8 +2343,8 @@ function byName(S, name, t, rk) {
 const UNIV = /^skill=만능(능력)?$/;
 const FREE_EQ = /^장착아이템레벨(이자신레벨미만|<자신레벨)$/;
 // 3-17: "소울 비용 면제" — 자신 레벨보다 낮은 레벨의 아이템은 소울 없이 장착(그 유닛 카드의 on_equip 행). 봉인(noAbility)이면 없음
-export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && (icd.lv || 0) < u.lv && (S.effects[u.card.id] || []).some(r => r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, '')));
-export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
+export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && (icd.lv || 0) < u.lv && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, '')));
+export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;
