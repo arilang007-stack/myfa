@@ -4554,4 +4554,12 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  fire(null);eq('175 상대 없으면 미발동',handCount(P),1);fire(v);eq('175 지정 마법 첫 빈칸',['라이프드레인','소울드레인','데스메리오트','네크로멘싱','영혼교체'].includes(S.cards[P.hand[1]?.id]?.n),true);
  P.hand=Array.from({length:6},()=>card('V'));fire(v);eq('175 핸드 가득 차면 미발동',P.hand.every(h=>h.id==='V'),true);
 }
+// 묶음 176: 공격 후 DP 기호 반전
+{
+ const {symOf,runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00221','U04893','U04919','U08180'];initCards(cards,real);eq('176 실제 4장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(4).fill(true));
+ const S=setup();S.effects={U:real[ids[1]].filter(r=>r[3]==='flip_symbol')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};
+ v.sym.dp='▲';const fx={ap0:new Map([[u,1]]),lost:new Map()};runSkills(S,H,u,v,['on_attack'],'pre',fx);eq('176 공격 전 미반전',symOf(v,'dp'),'▲');runSkills(S,H,u,v,['on_attack'],'post',fx);eq('176 공격 후 반전',symOf(v,'dp'),'▼');
+ v.mods=[];v.sym.dp='★';runSkills(S,H,u,v,['on_attack'],'post',fx);eq('176 고정 유지',symOf(v,'dp'),'★');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

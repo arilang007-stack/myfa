@@ -4649,12 +4649,13 @@ function symParse(op, v) {
   }
   if (op === 'flip_symbol') {
     if (v === '▲,★를 ▼로 변경') return { flip: { '▲': '▼', '★': '▼' }, ks: ['ap', 'dp'] };
-    if (/^(DP 기호 반전|dp=반대 기호)$/.test(v)) return { flip: { '▲': '▼', '▼': '▲' }, ks: ['dp'] };
+    if (/^(DP 기호 반전|dp=반대 기호|symbol=DP)$/.test(v)) return { flip: { '▲': '▼', '▼': '▲' }, ks: ['dp'] };
     return null;
   }
   return null;
 }
 function symDur(d) {
+  if (d === 'this_attack') return { until: 'fight' };
   if (d === 'instant') return { until: 'turn' };
   if (d === 'while_on_field') return { until: 'perm' };
   return parseDuration(d);
