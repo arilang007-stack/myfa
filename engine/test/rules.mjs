@@ -3109,4 +3109,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('81 아군 제외',P.field[0].st?.length||0,0);eq('81 자원 불변',P.soul,{a:{불:1,물:1},t:8});
   eq('81 지원 판정',supported(r,'M'),true);
 }
+// 묶음 82: 대상별 능력치 코인 수 합산의 일반 피해 수식
+{
+  const {runEffects}=await import('../effects.js');
+  const r=['activated','HP 코인 수=0','both_sides','deal_damage','damage=각 대상 유닛 AP 코인 수+DP 코인 수;target=아군·적군 필드 유닛 전체;order=HP','instant','TEST82',''];
+  const S=setup();S.cards={...T,U:{...T.U,st:'2 / 3 / 12',coin:'+1C2 / +1C1 / 0'},V:{...T.V,st:'2 / 3 / 12',coin:'+1C3 / +1C2 / +1C1'},K:{...T.K,st:'2 / 3 / 12',coin:'+1C1 / +1C3 / 0'}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',1);const a=S.players[0].field[0],b=S.players[1].field[0],c=S.players[1].field[1];
+  c.coinEff={...c.coin,ap:{op:'+',per:1,n:2}};
+  runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated'],{src:'A2'});
+  eq('82 HP 코인 없는 유닛별 합산 및 유효 코인 수',[a.dmg,b.dmg,c.dmg],[3,0,5]);eq('82 지원 판정',supported(r,'M'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

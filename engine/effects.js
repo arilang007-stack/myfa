@@ -75,6 +75,10 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='deal_damage'&&target==='both_sides'){
+    const m=v.replace(/\s+/g,'').match(/^damage=각대상(?:유닛)?(AP|DP|HP)코인수\+(AP|DP|HP)코인수;target=아군·적군필드유닛전체;order=(HP|DP→HP|AP→DP→HP)$/);
+    if(m)v=`damage=각대상${m[1]}코인수+각대상${m[2]}코인수;order=${m[3]}`;
+  }
   if(tr==='activated'&&op==='deal_damage'&&target==='all_enemies'&&!cond){
     const group=v.match(/^damage=아군 필드\+핸드 ([^;]+) 수 합;order=(AP→DP→HP|DP→HP|HP);count=(\d+)-아군 핸드 \1 수$/);
     if(group&&known(group[1],'종족'))v='damage=아군 핸드/필드 '+group[1]+' 종족 유닛 수;order='+group[2]+';count='+group[3]+'-아군 핸드 '+group[1]+' 종족 유닛 수';
@@ -2015,6 +2019,7 @@ const MQ = [
   [/^아군남은(.+)소울수$/, (c, u, m) => (c.me.soul && c.me.soul.a && c.me.soul.a[m[1]]) || 0],   // 3-23: 페어리소환(속성 소울 수)
   [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
   [/^적(군)?유닛1카드이름글자수$/, c => { const u = fieldU(c.foe)[0]; return u ? c.S.cards[u.card.id].n.replace(/\s+/g, '').length : 0; }],   // 3-23: 신의외침(띄어쓰기 뺀 글자 수)
+  [/^각대상(?:유닛)?(?:의)?(AP|DP|HP)코인수$/, (c,u,m)=>u?(u.coinEff||u.coin||{})[m[1].toLowerCase()]?.n||0:0],
   [/^각대상(유닛)?자신의코인수$/, (c, u) => (u ? coinCount(u.coinEff || u.coin) : 0)],   // 3-23: 뇌물의대가
 ];
 MQ.push(
