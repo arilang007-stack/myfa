@@ -77,7 +77,7 @@ function canonicalEffectRow(row){
   }
   if(tr==='on_equip'&&target==='self'&&op==='modify_stats'&&row[5]==='while_equipped'&&/^아이템=[^;=]+$/.test(cond)&&cardArg('item='+cond.slice(4),'I'))
     return ['passive','아이템 장착='+cond.slice(4),target,op,value,...row.slice(5)];
-  if(tr==='passive'&&!cond&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&(value==='dp=★0'||/^ap=★\d+$/.test(value)))
+  if(tr==='passive'&&!cond&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&(value==='dp=★0'||/^ap=★\d+(?:;dp=★0)?$/.test(value)))
     return [tr,cond,target,'set_symbol',value,...row.slice(5)];
   if(tr==='on_summon'&&!cond&&target==='self'&&op==='apply_status'&&value==='status=클라이맥스'&&row[5]==='n_turns:1')
     return [tr,cond,target,op,value,'persistent',...row.slice(6)];
