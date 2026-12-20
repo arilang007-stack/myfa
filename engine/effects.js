@@ -61,6 +61,8 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='on_summon'&&!cond&&target==='self'&&op==='apply_status'&&value==='status=클라이맥스'&&row[5]==='n_turns:1')
+    return [tr,cond,target,op,value,'persistent',...row.slice(6)];
   if(tr==='activated'&&!cond&&target==='enemy_hand_all'&&op==='transform_card'&&row[5]==='instant'&&value==='target=적군 핸드 마법 전체;mapping=암흑:라이프드레인,불:파이어월,물:눈보라,숲:함정,금속:백일몽,대지:모래지옥,빛:홀리힐,이벤트:마법눈덩이;exclude=무속성 마법')
     return [tr,'적군 핸드 마법;무속성 마법 제외',target,op,'암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이','permanent',...row.slice(6)];
   if(tr==='activated'&&!cond&&target==='all_enemies'&&op==='move_card'&&row[5]==='instant'&&value==='position=좌우 대칭')
@@ -184,7 +186,7 @@ export function supported(row, t = null) {
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
   if(soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
-  if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
+  if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
@@ -301,6 +303,11 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       const P=S.players[owner],h=ctx.sourceCard,T=ctx.fromHand&&h?.id===cardId&&P.grave.includes(h)?fieldU(P):[];
       for(const u of T)mod(H,u,'hp',1,false,{until:'turn'});
       H.ev({e:'effect',id:cardId,eff:eid,op,n:T.length});continue;
+    }
+    if(climaxStatusPlan(row)){
+      const u=ctx.self,P=S.players[owner],valid=u&&P.field[u.slot]===u&&ctx.activeStatus?.name==='클라이맥스';
+      if(valid){const n=Math.floor(P.deck.length/10)%10;for(const k of ['ap','hp'])mod(H,u,k,-n,false,{until:'turn'});}
+      H.ev({e:'effect',id:cardId,eff:eid,op,n:valid?1:0});continue;
     }
     const tame=tamingStatusPlan(row);
     if(tame){
@@ -1859,6 +1866,10 @@ function passiveStatusStats(row){
   const n=+m[1],want={ap:Math.floor((n+2)/3),hp:Math.floor((n+1)/3),dp:Math.floor(n/3)};
   const keys=Object.keys(want).filter(k=>want[k]);
   return keys.length===Object.keys(parsed).length&&keys.every(k=>parsed[k]?.op==='+'&&parsed[k].v===want[k]);
+}
+function climaxStatusPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_status_start'&&!cond&&target==='self'&&op==='modify_stats'&&value==='ap=-(아군 덱 장수의 십의 자리 수);hp=-(아군 덱 장수의 십의 자리 수)'&&dur==='n_turns:1';
 }
 function tamingStatusPlan(row){
   const [tr,cond,target,op,value,dur]=row;

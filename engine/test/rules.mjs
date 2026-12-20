@@ -4456,4 +4456,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('164 아군 1명 공체 증가',[stat(u,'ap'),stat(u,'hp')],[2,10]);
  u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('164 증가 누적 없음',[stat(u,'ap'),stat(u,'hp')],[2,10]);
 }
+// 묶음 165: 클라이맥스 덱 장수 십의 자리 갱신
+{
+ const {statusTick}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'U'+String(6311+i).padStart(5,'0'));initCards(cards,real);eq('165 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(7).fill(true));
+ const S=setup();S.effects={U:real[ids[0]].filter(r=>r[0]==='on_summon'||r[0]==='on_status_start')};initCards(S.cards,S.effects);const P=S.players[0];P.deck=Array.from({length:32},()=>card('V'));put(S,0,'U',0);const u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+ eq('165 소환 직후 덱32 HP-3',[stat(u,'hp'),u.st[0].total],[6,Infinity]);
+ P.deck.length=19;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('165 덱19 HP-1',[stat(u,'hp'),u.st.length],[8,1]);
+ P.deck.length=9;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('165 덱9 감소0',stat(u,'hp'),9);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
