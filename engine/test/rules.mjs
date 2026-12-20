@@ -4121,4 +4121,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4]);fire(ids[4],v);eq('139 노블 5 기타3 HP 증가',[stat(u,'hp'),stat(v,'hp')],[13,15]);
   eq('139 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 140: 실제 남은 인첸트 유지턴
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00044','E00411','E00419','E00422','E00456'];const S=setup();
+  S.cards={...T,U:{...T.U,aff:'드루이드',lv:2,st:'5 / 2 / 18'},V:{...T.V,aff:'드루이드',st:'6 / 3 / 15'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[2],z=Q.field[4],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,keep)=>{P.ench[0]=[{card:card(id),owner:0,keep}];return runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u});};
+  fire(ids[0],12);eq('140 유지턴 피해 상한9 물리피해',stat(u,'hp'),11);
+  fire(ids[1],2);eq('140 유지턴2 방2 공체4 증가',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[9,4,15]);
+  fire(ids[2],3);eq('140 DP4 적 3장 유지턴3 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[12,12,12]);
+  Q.hand=[card('V'),card('V'),card('I'),null,null,null];fire(ids[3],2);eq('140 드루이드 핸드2 앞둘 HP 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,10,12]);
+  fire(ids[4],3);eq('140 레벨 불일치 미발동',stat(x,'ap'),6);fire(ids[4],2);eq('140 레벨 동일 유지턴2 앞둘 공방4 감소',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[2,-1,6]);
+  eq('140 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

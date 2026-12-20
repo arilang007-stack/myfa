@@ -2827,9 +2827,19 @@ function duplicateStatusItem(row,rows){
   if(row[0]!=='passive'||row[2]!=='equipped_unit'||row[3]!=='modify_stats'||row[5]!=='while_equipped')return false;
   return rows.some(x=>{const p=statusEndEquip(x);return p&&x[6]===row[6]&&row[1]===GROUPS.src[p.id].n+' 장착'&&row[4]===p.stats;});
 }
+// 현재 발동 중인 인첸트의 잔여 턴만 사용한다. 카드 기본 유지턴과 구분.
+function slotEnchantKeep(S,u,owner,src){
+  const e=S.players[u.owner].ench[u.slot]?.at(-1);
+  return e?.owner===owner&&e.card.id===src&&Number.isInteger(e.keep)&&e.keep>0?e.keep:null;
+}
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='deal_damage'&&!cond&&value==='physical=이 인첸트 유지턴;max=9'&&dur==='instant')return 'slotKeepPhysical';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛'&&value==='dp=+유지턴;ap=+유지턴×2;hp=+유지턴×2'&&dur==='n_turns:1')return 'slotKeepBoost';
+    if(target==='all_enemies'&&op==='deal_damage'&&cond==='대상 수=슬롯 DP'&&value==='hp=유지턴;count=슬롯 DP'&&dur==='instant')return 'slotKeepDefenseDamage';
+    if(target==='all_enemies'&&op==='deal_damage'&&cond==='슬롯 드루이드; 대상 수=유지턴'&&value==='hp=적 핸드 드루이드 유닛 수;count=유지턴'&&dur==='instant')return 'slotKeepDruidDamage';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='유지턴 = 슬롯 레벨; 대상 수=유지턴'&&value==='ap=-유지턴×2;dp=-유지턴×2;count=유지턴'&&dur==='n_turns:1')return 'slotKeepEqualCut';
     if(target==='enemy_field_unit_1'&&op==='destroy'&&cond==='슬롯 길단 소속·아이템 장착'&&value==='pick=레벨 ≤ 아이템 레벨 적 유닛1'&&dur==='instant')return 'slotGuildItemKill';
     if(target==='slot_unit'&&op==='deal_damage'&&cond==='값=|레벨-유지비|'&&value==='hp=|레벨-유지비|'&&dur==='instant')return 'slotUpkeepDifference';
     if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 카드가 유닛; 값=적 백필드 가을의물든숲 수'&&value==='ap=-수;hp=-수'&&dur==='n_turns:1')return 'slotEnemyAutumnCut';
@@ -3035,6 +3045,17 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotKeepPhysical','slotKeepBoost','slotKeepDefenseDamage','slotKeepDruidDamage','slotKeepEqualCut'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};
+    let T=[u],value;
+    if(action==='slotKeepPhysical')value='physical_damage='+Math.min(9,k);
+    if(action==='slotKeepBoost')value='dp=+'+k+';ap=+'+2*k+';hp=+'+2*k;
+    if(action==='slotKeepDefenseDamage'){T=fieldU(foe).slice(0,Math.max(0,H.stat(u,'dp')));value='hp='+k;}
+    if(action==='slotKeepDruidDamage'){if(cdOf(c,u).aff!=='드루이드')return {ok:false,n:0,killed:0};T=fieldU(foe).slice(0,k);value='hp='+handCd(c,foe).filter(v=>v.t==='U'&&v.aff==='드루이드').length;}
+    if(action==='slotKeepEqualCut'){if(u.lv!==k)return {ok:false,n:0,killed:0};T=fieldU(foe).slice(0,k);value='ap=-'+2*k+';dp=-'+2*k;}
+    for(const v of T)apply(S,H,v,row[3],value,row[5],ctx);return {ok:!!T.length,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(['slotGuildItemKill','slotUpkeepDifference','slotEnemyAutumnCut','slotAllyApFloor','slotNobleBoost'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotGuildItemKill'){
