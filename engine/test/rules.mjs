@@ -2915,4 +2915,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('65 지원 판정',supported(r,'U'),true);
   const bad=[...r];bad[4]='(동일 소속 유닛 수)';eq('65 범위 불일치 미지원',supported(bad,'U')!==true,true);
 }
+// 묶음 66: 기존 능력치 교환과 명시적 후속 대입의 조합
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,stats='5 / 2 / 9')=>{
+    const r=['on_attack','','self','swap_stats',label,'this_attack','TEST66',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:stats}};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);
+    const u=S.players[0].field[0];runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_attack'],'pre',{ap0:new Map(),lost:new Map()});
+    return [supported(r,'U'),stat(u,'ap'),stat(u,'dp'),stat(u,'hp')];
+  };
+  eq('66 교환 후 AP 0',run('AP와 DP 교환 후 AP=0'),[true,0,5,9]);
+  eq('66 교환 후 DP 0',run('AP와 DP 교환 후 DP=0'),[true,2,0,9]);
+  eq('66 교환만',run('AP↔DP'),[true,2,5,9]);
+  eq('66 보호 수치 유지',run('AP와 DP 교환 후 AP=0','★5 / 2 / 9'),[true,5,5,9]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

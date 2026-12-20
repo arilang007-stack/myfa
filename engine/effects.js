@@ -634,6 +634,14 @@ function combatOp(trigger, target, op, value, dur, d0) {
     const to = cardArg('card=' + m[1].trim(), 'U'); if (!to) return 'value';
     return { phase: 'post', run: (c, u, H) => { H.transform(u, to); } };
   }
+  if(op==='swap_stats'&&(m=value.replace(/\s+/g,'').match(/^(?:AP↔DP|AP와DP교환|ap<->dp)(?:후(AP|DP)=0)?$/))){
+    const zero=m[1]?.toLowerCase();
+    return {phase:'pre',run:(c,u,H)=>{
+      const a=H.stat(u,'ap'),dd=H.stat(u,'dp');
+      mod(H,u,'ap',dd,true,dur);mod(H,u,'dp',a,true,dur);
+      if(zero)mod(H,u,zero,0,true,dur);
+    }};
+  }
   if (op === 'swap_stats') return /^(AP↔HP|AP와 HP 교환|ap<->hp)$/.test(value) ? { phase: 'pre', run: (c, u, H) => {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
   } } : 'value';
