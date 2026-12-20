@@ -3480,4 +3480,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   [ok,P,Q]=run(3);eq('100 장비/마법 유닛에만 HP 피해 및 보호 HP',[ok,...Q.field.slice(0,3).map(t=>stat(t,'hp'))],[true,9,12,12]);
   [ok,P,Q]=run(4);eq('100 최고 레벨 야수 AP에서 양측 수 차감 후 단계별 피해',[ok,...Q.field.slice(0,3).map(t=>[stat(t,'dp'),stat(t,'hp')])],[true,[0,8],[0,8],[0,12]]);
 }
+// 묶음 101: 인첸트 페이즈 상태가 정확히 해당 슬롯의 맨 위만 제거.
+{
+  const {enchantStateStart,statusTick}=await import('../effects.js');
+  const a=['on_summon','필드 소환','self','apply_status','status=결계해제','n_turns:3','TEST101',''];
+  const b=['on_enchant','결계해제상태 보유; 인첸트카드 발동 페이즈','slot_enchant','destroy','슬롯 맨 위 인첸트카드 1','instant','TEST101',''];
+  const S=setup();S.effects={U:[a,b]};initCards(S.cards,S.effects);put(S,0,'U',1);put(S,0,'V',2);const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e)};
+  const low={card:card('E2'),owner:0,keep:3,ok:true},top={card:card('E3'),owner:1,keep:3,ok:true},other={card:card('E2'),owner:0,keep:3,ok:true};
+  P.ench[1]=[low,top];P.ench[2]=[other];enchantStateStart(S,H);
+  eq('101 정확한 슬롯 맨 위만 실제 소유자 소각장',[supported(b,'U'),P.ench[1][0]===low,P.ench[1].length,P.ench[2][0]===other,Q.grave.at(-1)===top.card],[true,true,1,true,true]);
+  statusTick(S,H);statusTick(S,H);statusTick(S,H);enchantStateStart(S,H);eq('101 만료 후 미제거',P.ench[1].length,1);
+  const B=setup();B.effects={U:[a,b]};initCards(B.cards,B.effects);put(B,0,'U',1);B.players[0].ench[1]=[{card:card('E2'),owner:0,keep:3,ok:true},{card:card('E3'),owner:0,keep:3,ok:true}];
+  act(B,{t:'ready'});act(B,{t:'ready'});
+  const logs=B.log.filter(e=>e.e==='disenchant'||e.e==='enchant');eq('101 실제 페이즈에서 먼저 제거 후 아래 발동',logs.map(e=>[e.e,e.id]),[['disenchant','E3'],['enchant','E2']]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

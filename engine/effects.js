@@ -160,6 +160,7 @@ export function supported(row, t = null) {
       op==='deal_damage'?parseDamage(value)||snapshotPlan(row):op==='apply_status'?statusArg(value,dur):null;
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
+  if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
   if(statusTable(row)||clanStatusPlan(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -1543,6 +1544,7 @@ export const hasStatus = (u, n) => (u.st || []).some(x => x.name === ST(n));
 // 공통 상태(규칙설명.md 지속상태 목록·아이템빌드업). d = 이번 턴 능력치 변화, set = 이번 턴 값 변경, rate = 코인 확률(이번 턴)
 // grow = 발동할 때마다 커지는 감소(질식·한파·지옥의불꽃), end = 해제시
 const STATUS = {
+  결계해제: {}, // 인첸트 발동 페이즈의 공통 상태 효과
   하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
   하급블라인드: { d: { ap: -2 } }, 중급블라인드: { d: { ap: -4 } },
   하급분노: { d: { ap: 4, dp: -2 } }, 중급분노: { d: { ap: 3, hp: 3, dp: -2 } },
@@ -1653,6 +1655,18 @@ export function statusTick(S, H) {
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
       if (P.field[slot] === u) skillTick(S, H, u);
+    }
+  }
+}
+// 발동 전 상태 보유 유닛마다 그 슬롯의 맨 위 인첸트 한 장만 제거한다.
+export function enchantStateStart(S,H){
+  for(const i of [S.attacker,1-S.attacker]){
+    const P=S.players[i];
+    for(const u of fieldU(P)){
+      if(!hasStatus(u,'결계해제'))continue;
+      const e=P.ench?.[u.slot]?.pop();if(!e)continue;
+      S.players[e.owner].grave.push(e.card);
+      H.ev({e:'disenchant',field:i,slot:u.slot,owner:e.owner,id:e.card.id,why:'status'});
     }
   }
 }

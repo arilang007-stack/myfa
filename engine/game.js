@@ -4,7 +4,7 @@ import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { symOf, baseSym } from './effects.js';
-import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned,
+import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -327,6 +327,7 @@ function disenchant(S) {
 function enchantStart(S) {
   ev(S, { e: 'phase', phase: 'enchant' });
   disenchant(S);
+  enchantStateStart(S,hooks(S));
   for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => {
     const e = st.at(-1);
     if (!e || !timingOk(C(S, e.card), role(S, F.i))) return;
