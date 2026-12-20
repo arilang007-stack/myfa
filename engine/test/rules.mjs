@@ -4024,4 +4024,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4]);eq('133 빛1 슬롯 제외 공체 증가',[stat(u,'ap'),stat(v,'ap'),stat(v,'hp')],[4,0,9]);
   eq('133 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 134: 인첸트 위치 조건과 유닛 교체
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00281','E00287','E00288','E00236','E00193'];const S=setup();
+  S.cards={...T,U:{...T.U,st:'4 / 2 / 12'},V:{...T.V,st:'5 / 1 / 10'},BAL:{...T.U,n:'발록'},NEW:{...T.U,n:'뉴트리엘'},CR:{...T.E1,n:'크리스탈타워'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'A2',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],m=P.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},transform:(u,id)=>{S.players[u.owner].field[u.slot]={...u,card:card(id),item:null};}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  fire(ids[2]);eq('134 아군 1번 인첸트 없으면 불발',stat(u,'ap'),4);
+  P.ench[0].push({card:card('E1')});fire(ids[2]);eq('134 양측 마법2 공방체4 증가',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[8,6,16]);
+  fire(ids[1],m);eq('134 슬롯 마법 레벨2 적 공체 증가',[stat(v,'ap'),stat(v,'hp')],[7,12]);
+  fire(ids[3]);eq('134 적 인첸트 없으면 유지',P.field[0],u);Q.ench[0].push({card:card('CR')});fire(ids[3]);eq('134 지정 인첸트 발록 교체',P.field[0].card.id,'BAL');
+  const b=P.field[0];fire(ids[4],b);eq('134 미장착 미변환',P.field[0],b);b.item=card('I');fire(ids[4],b);eq('134 장착 조건 뉴트리엘',P.field[0].card.id,'NEW');
+  fire(ids[0],v);eq('134 아군1 인첸트 적 슬롯 파괴',Q.field[0],null);
+  eq('134 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

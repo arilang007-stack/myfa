@@ -2830,6 +2830,10 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='destroy'&&cond==='아군 1번 슬롯에 인첸트'&&!value&&dur==='instant')return 'slotOwnEnchantKill';
+    if(target==='all_enemies'&&op==='modify_stats'&&cond==='아군 1번 슬롯에 인첸트'&&value==='ap=+슬롯 레벨;hp=+슬롯 레벨'&&dur==='n_turns:1')return 'slotOwnEnchantEnemyBoost';
+    if(target==='slot_unit'&&op==='modify_stats'&&cond==='아군 1번 슬롯에 인첸트'&&value==='ap=dp=hp=+필드 마법 수×2'&&dur==='n_turns:1')return 'slotOwnEnchantMagicBoost';
+    if(target==='slot_unit'&&op==='transform_card'&&dur==='instant'&&cardArg(value,'U')&&['적 1번 슬롯 맨 위가 크리스타타워','적 1번 슬롯 맨 위가 크리스탈타워','슬롯 유닛이 아이템 장착'].includes(cond))return 'slotUnitConditionalTransform';
     if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='ap=+ceil(턴 일의자리/2);hp=+ceil(턴 일의자리/2)'&&dur==='n_turns:1')return 'slotHalfTurn';
     if(/^ally_field_unit_[12]$/.test(target)&&op==='modify_stats'&&cond==='슬롯 카드가 마법'&&value==='ap=-슬롯 마법 레벨;dp=-슬롯 마법 레벨'&&dur==='n_turns:1')return 'slotOrdinalMagicCut';
     if(target==='all_allies'&&op==='modify_stats'&&dur==='n_turns:1'&&((cond==='슬롯 카드가 유닛'&&value==='hp=-슬롯 킬수')||(cond==='슬롯 카드가 마법'&&value==='ap=-슬롯 마법 레벨')))return 'slotKindCut';
@@ -3007,6 +3011,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotOwnEnchantKill','slotOwnEnchantEnemyBoost','slotOwnEnchantMagicBoost','slotUnitConditionalTransform'].includes(action)){
+    const u=ctx.slotUnit;if(!u||u.kind!=='U'&&(action!=='slotOwnEnchantEnemyBoost'||u.kind!=='M')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotUnitConditionalTransform'){
+      const ok=row[1]==='슬롯 유닛이 아이템 장착'?!!u.item:S.cards[foe.ench[0]?.at(-1)?.card.id]?.n==='크리스탈타워';
+      if(!ok)return {ok:false,n:0,killed:0};H.transform(u,cardArg(row[4],'U'));return {ok:true,n:1,killed:0};
+    }
+    if(!me.ench[0]?.length)return {ok:false,n:0,killed:0};
+    if(action==='slotOwnEnchantKill'){H.destroy(S.players[u.owner],u,'effect');return {ok:true,n:1,killed:1};}
+    const T=action==='slotOwnEnchantEnemyBoost'?fieldU(foe):[u],d=action==='slotOwnEnchantEnemyBoost'?u.lv:2*[...me.field,...foe.field].filter(v=>v?.kind==='M').length;
+    const value='ap=+'+d+';hp=+'+d+(action==='slotOwnEnchantMagicBoost'?';dp=+'+d:'');
+    for(const v of T)apply(S,H,v,'modify_stats',value,row[5],ctx);return {ok:!!T.length,n:T.length,killed:0};
+  }
   if(['slotHalfTurn','slotOrdinalMagicCut','slotKindCut','slotForestCut','slotLightBoost'].includes(action)){
     const u=ctx.slotUnit,magic=action==='slotOrdinalMagicCut'||action==='slotKindCut'&&row[1]==='슬롯 카드가 마법';
     if(u?.kind!==(magic?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
