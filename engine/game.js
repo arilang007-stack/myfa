@@ -350,6 +350,8 @@ function enchantTick(S) {
     for (const e of st.filter(x => x.keep <= 0)) {
       S.players[e.owner].grave.push(e.card);
       ev(S, { e: 'enchantEnd', field: F.i, slot, owner: e.owner, id: e.card.id });
+      if(e===st.at(-1)&&e.open&&e.ok&&timingOk(C(S,e.card),role(S,F.i)))
+        runEffects(S,hooks(S),e.card.id,e.owner,['on_enchant_expire'],{slotUnit:F.field[slot],src:e.card.id,expire:true});
     }
     F.ench[slot] = st.filter(x => x.keep > 0);
   });

@@ -4638,4 +4638,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const ids=['U06526','U06527','U06528','U06530'];initCards(cards,real);eq('187 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
  const S=setup();S.cards={...T,U:{...T.U,up:1}};S.effects={U:real[ids[0]]};put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(u,'ap'),h=stat(u,'hp');S.turn=12;giveStatus(S,H,u,'게더마인드',Infinity,'U','X08316');eq('187 소환 직후 비용 유지',upkeepOf(S,u),1);runEffects(S,H,'U',0,['on_soul_cost'],{self:u,unit:u,tick:true});statusTick(S,H);eq('187 비용부터 증가 후 공체',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[2,a+2,h+2]);S.turn=23;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('187 다음 턴 비용4 공체4',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[4,a+4,h+4]);
 }
+// 묶음 188: 인첸트 유지턴 만료 파괴
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['E00060','E00611','E00639'];initCards(cards,real);eq('188 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(3).fill(true));
+ const fire=(id,ok=true,keep=1)=>{const S=setup();S.cards={...T,E3:{...T.E3}};S.effects={E3:real[id]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);S.players[0].field[2].lv=2;S.players[0].ench[0]=[{card:card('E3'),owner:0,keep,ok,up:0,placedTurn:S.turn}];act(S,{t:'ready'});act(S,{t:'ready'});return S.players[0].field.slice(0,3).map(Boolean);};
+ eq('188 만료 아군 전체 파괴',fire(ids[0]),[false,false,false]);eq('188 슬롯만 파괴',fire(ids[1]),[false,true,true]);eq('188 같은 레벨 다른 유닛만 파괴',fire(ids[2]),[true,false,true]);eq('188 미납 만료 미발동',fire(ids[0],false),[true,true,true]);eq('188 유지턴 남으면 미발동',fire(ids[0],true,2),[true,true,true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

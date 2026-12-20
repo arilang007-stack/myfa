@@ -197,6 +197,13 @@ function gatherMindDescription(row){
   return tr==='on_soul_cost'&&cond==='게더마인드 상태 보유'&&target==='self'&&dur==='persistent'&&
     (op==='modify_upkeep'&&value==='유지비 증가량=현재 턴의 십의 자리수'||op==='modify_stats'&&value==='ap=+(자신의 유지비);hp=+(자신의 유지비)');
 }
+function expireDestroyPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_enchant_expire'||op!=='destroy'||dur!=='instant')return null;
+  if(!cond&&!value&&['all_allies','slot_card'].includes(target))return target;
+  if(cond==='슬롯 유닛 제외'&&target==='all_allies'&&value==='filter=레벨 = 슬롯 레벨')return 'sameLevel';
+  return null;
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -213,7 +220,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(gatherMindDescription(row)||forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
+  if(expireDestroyPlan(row)||gatherMindDescription(row)||forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -328,6 +335,14 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    const expire=expireDestroyPlan(row);
+    if(expire){
+      const P=S.players[owner],u=ctx.slotUnit;
+      const valid=u&&S.players[u.owner].field[u.slot]===u;
+      const T=expire==='slot_card'?(valid?[u]:[]):expire==='sameLevel'?(valid&&u.kind==='U'?fieldU(P).filter(x=>x!==u&&x.lv===u.lv):[]):fieldU(P);
+      let n=0;for(const x of T)if(x.kind!=='U'||!hpProtected(x)){H.destroy(S.players[x.owner],x,'effect');n++;}
+      H.ev({e:'effect',id:cardId,eff:eid,op,n});continue;
+    }
     if(discardHpPlan(row,S.cards[cardId].t)){
       const P=S.players[owner],h=ctx.sourceCard,T=ctx.fromHand&&h?.id===cardId&&P.grave.includes(h)?fieldU(P):[];
       for(const u of T)mod(H,u,'hp',1,false,{until:'turn'});
