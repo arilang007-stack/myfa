@@ -910,6 +910,17 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+
+  if(trigger==='on_destroy'&&cond==='자신 파괴'&&op==='apply_status'&&d==='variable_turns'){
+    const m=value.match(/^status=(하급행운|하급강화|하급저주);turns=아군 (?:전투턴 )?남은 무소울 수$/);
+    if(m&&((target==='all_allies'&&m[1]!=='하급저주')||(target==='all_enemies'&&m[1]==='하급저주'))){
+      const make=(c,me,H)=>{const S=c.S,P=S.players[me.owner],turns=P.soul.t;
+        if(!Number.isSafeInteger(turns)||turns<=0)return 0;
+        const T=fieldU(S.players[target==='all_allies'?me.owner:1-me.owner]).filter(u=>u!==me);
+        for(const u of T)giveStatus(S,H,u,m[1],turns,c.src,c.eid);return T.length;};
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(op==='equip_card'&&d==='instant'){
     const cc=cond.replace(/\s+/g,''),at=trigger==='on_attack'&&cc==='AP≥1',kill=trigger==='on_kill'&&['적1파괴시','적유닛1파괴'].includes(cc);
     const ready=(c,u)=>u&&c.S.players[u.owner].field[u.slot]===u;

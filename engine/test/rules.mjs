@@ -4338,4 +4338,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  }
  initCards(cards,real);eq('153 실제 6장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
 }
+
+// 묶음 154: 자신 파괴 시 잔여 무소울만큼 양 진영 상태 부여
+{
+ const {runSkills,statusTick}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U04196','U04197','U04198'],S=setup();S.cards={...T,...Object.fromEntries(ids.map(id=>[id,T.U]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id].filter(r=>r[3]==='apply_status')]));initCards(S.cards,S.effects);
+ put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],a=P.field[1],b=Q.field[0],H={stat,ev:e=>S.log.push(e)};
+ P.field[0]=null;const fire=(id,n)=>{u.card.id=id;P.soul={a:{},t:n};runSkills(S,H,u,b,['on_destroy'],null,{ap0:new Map(),lost:new Map()});};
+ fire(ids[0],0);eq('154 잔여0 미발동',a.st?.length||0,0);
+ fire(ids[0],3);eq('154 아군 행운3',[a.st[0].name,a.st[0].total,b.st?.length||0],['하급행운',3,0]);
+ fire(ids[1],2);eq('154 아군 강화2',[a.st[1].name,a.st[1].total,stat(a,'ap')],['하급강화',2,2]);
+ fire(ids[2],4);eq('154 적군 저주4',[b.st[0].name,b.st[0].total],['하급저주',4]);
+ statusTick(S,H);eq('154 다음 틱 남은 턴',b.st[0].left,2);
+ initCards(cards,real);eq('154 실제 3장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(3).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
