@@ -728,7 +728,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     } };
   }
   if (op === 'destroy') {
-    if (target === 'self' && value === 'mode=소멸') return { phase: 'post', run: (c,u,H)=>H.destroy(c.S.players[u.owner],u,'effect') };
+    if (target === 'self' && /^(?:자신;)?mode=소멸$/.test(value)) return { phase: 'post', run: (c,u,H)=>H.destroy(c.S.players[u.owner],u,'effect') };
     if (target === 'self' && /^자신 파괴;mode=소멸$/.test(value)) return { phase: 'post', run: (c, u, H) => H.destroy(c.S.players[u.owner], u, 'self') }; // 소멸은 ★·▲도
     if (/^자신을 파괴시킨 적군 유닛 1 파괴$/.test(value))
       return { phase: 'post', retarget: 'opponent', run: (c, u, H) => { if (!hpProtected(u)) H.destroy(c.S.players[u.owner], u, 'skill', c.me); } };
@@ -792,6 +792,19 @@ function buildRule(row) {
         const id=Object.keys(c.S.cards).find(k=>{const t=c.S.cards[k];return t.t==='U'&&t.n===cd.n&&t.rk===a[1];});
         if(!id)return 0;
         H.transform(me,id);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
+  if(trigger==='on_attack'&&target==='self'&&op==='set_attack_power'&&value==='AP+DP+HP 합계'&&d==='this_attack'&&!cond)
+    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{c.fx.power=STATS.reduce((n,k)=>n+H.stat(u,k),0);}};
+  if(trigger==='on_destroy'&&target==='all_allies'&&op==='grant_skill'&&cond.replace(/\s+/g,'')==='대상레벨<=자신레벨'&&value==='skill=자폭공격;filter=양측 필드 대상'&&d==='n_turns:1'&&GROUPS?.fx){
+    const available=Object.keys(GROUPS.src).some(id=>GROUPS.src[id].sk==='자폭공격'&&(GROUPS.fx[id]||[]).some(r=>r[0]==='on_attack'&&r[3]==='destroy'&&r[4]==='자신;mode=소멸'));
+    if(available){
+      const make=(c,me,H)=>{
+        const ts=c.S.players.flatMap(fieldU).filter(x=>x!==me&&x.lv<=me.lv);
+        for(const u of ts)grantSkill(c.S,H,u,'자폭공격',d,null);
+        return ts.length;
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }

@@ -3395,4 +3395,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   while(P.field.findLastIndex(Boolean)<P.field.length-1)fire();
   const n=P.field.filter(Boolean).length;fire();eq('95 맨 뒤 빈칸 없으면 불발',P.field.filter(Boolean).length,n);
 }
+// 묶음 96: 공격력 합산은 공격 전, 자기 소멸은 공격 후; 양 진영에 기술 부여.
+{
+  const {runSkills}=await import('../effects.js');
+  const a=['on_attack','','self','set_attack_power','AP+DP+HP 합계','this_attack','TEST96A','P'];
+  const b=['on_attack','','self','destroy','자신;mode=소멸','instant','TEST96A','P'];
+  const r=['on_destroy','대상 레벨<=자신 레벨','all_allies','grant_skill','skill=자폭공격;filter=양측 필드 대상','n_turns:1','TEST96B',''];
+  const S=setup();S.cards={...T,U:{...T.U,lv:2},K:{...T.K,lv:3},Z:{...T.U,n:'시험폭발',sk:'자폭공격',st:'1 / 2 / ★9'}};S.effects={U:[r],Z:[a,b]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'Z',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],z=P.field[1],x=Q.field[0],y=Q.field[1];P.field[0]=null;
+  const H={stat,ev:e=>S.log.push(e),destroy:(p,t,why)=>{p.field[t.slot]=null;p.grave.push(t.card);S.log.push({e:'testDestroy',why});}};
+  runSkills(S,H,u,x,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('96 양측 낮은 레벨 유닛에 기술',[supported(r,'U'),z.gsk?.name,x.gsk?.name,y.gsk?.name],[true,'자폭공격','자폭공격',undefined]);
+  const fx={ap0:new Map([[z,1]]),lost:new Map(),power:null,ignoreDp:false};
+  runSkills(S,H,z,x,['on_attack'],'pre',fx);eq('96 공격 전 합산, 아직 살아 있음',[supported(a,'U'),supported(b,'U'),fx.power,fx.ignoreDp,P.field[1]===z],[true,true,12,false,true]);
+  runSkills(S,H,z,x,['on_attack'],'post',fx);eq('96 고정 HP도 공격 후 소각장 이동',[P.field[1],P.grave.at(-1)===z.card,S.log.at(-2)?.why],[null,true,'effect']);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
