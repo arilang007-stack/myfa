@@ -2840,4 +2840,19 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('59 능력 조건 표기 및 활성 상태 '+label,['yes','none','removed','sealed'].map(mode=>run(label,mode)),[[true,2],[true,9],[true,9],[true,9]]);
   }
 }
+// 묶음 60: 등급 비교의 자연어 및 기호 표기를 통일
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,rank)=>{
+    const r=['on_attack','AP 1 이상; '+label,'opponent','set_stats','ap=0;dp=0;hp=3','n_turns:1','TEST60',''];
+    const S=setup();S.cards={...T,V:{...T.V,st:'2 / 2 / 9',rk:rank}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});
+    return [supported(r,'U'),stat(v,'hp')];
+  };
+  for(const label of ['상대 랭크>=C','대상 랭크≥C','상대 유닛 C랭크 이상'])
+    eq('60 등급 하한 '+label,['N','C','A',undefined].map(rank=>run(label,rank)),[[true,9],[true,3],[true,3],[true,9]]);
+  for(const label of ['상대 랭크<=C','대상 랭크≤C','대상 유닛 C랭크 이하'])
+    eq('60 등급 상한 '+label,['N','C','A',undefined].map(rank=>run(label,rank)),[[true,3],[true,3],[true,9],[true,9]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
