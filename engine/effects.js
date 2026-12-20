@@ -62,6 +62,9 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='activated'&&!cond&&['enemy_field_unit_1','ally_field_unit_2','ally_field_unit_3'].includes(target)&&op==='set_stats'&&value==='ap,dp,hp=아군 유닛 1과 동일'&&row[5]==='n_turns:1')
+    return [tr,'아군 유닛 1 존재',target,op,'ap=아군유닛1AP;dp=아군유닛1DP;hp=아군유닛1HP',...row.slice(5)];
+
   if(tr==='activated'&&!cond&&/^enemy_field_unit_[123]$/.test(target)&&op==='modify_stats'&&value==='ap=-자신 레벨;dp=-자신 레벨'&&row[5]==='n_turns:1'&&row[7]?.includes('S'))
     return [tr,cond,target,op,'ap=-발동유닛레벨;dp=-발동유닛레벨',...row.slice(5)];
 
@@ -2820,7 +2823,7 @@ const MQ = [
   [/^적(군)?필드유닛1(의)?(Lv|레벨)$/, c => (fieldU(c.foe)[0] || {}).lv || 0],   // 3-23: 신병교육
   [/^각아군유닛의유소울수$/, (c, u) => (u ? Object.values((cdOf(c, u).cost || {}).a || {}).reduce((t, n) => t + n, 0) : 0)],   // 3-23: 신병교육(소환 소울 구성의 속성 소울 수)
   [/^턴십의자리수$/, c => Math.floor((c.S.turn % 100) / 10)], [/^일의자리수$/, c => c.S.turn % 10],   // 3-23: 시간의칼날
-  [/^아군유닛1(의)?AP$/, c => { const a = fieldU(c.me)[0]; return a ? Math.max(0, c.H.stat(a, 'ap')) : 0; }],   // 3-23: 좀비의습격
+  [/^아군유닛1(의)?(AP|DP|HP)$/, (c,u,m) => { const a = fieldU(c.me)[0]; return a ? Math.max(0,c.H.stat(a,m[2].toLowerCase())) : 0; }],   // 3-23: 좀비의습격
   [/^각대상(유닛)?(자신)?의?(AP|DP|HP)$/, (c, u, m) => (u ? c.H.stat(u, m[3].toLowerCase()) : 0)],   // 3-23: 어검술
   [/^아군남은(.+)소울수$/, (c, u, m) => (c.me.soul && c.me.soul.a && c.me.soul.a[m[1]]) || 0],   // 3-23: 페어리소환(속성 소울 수)
   [/^아군전체AP합$/, c => fieldU(c.me).reduce((t, x) => t + Math.max(0, c.H.stat(x, 'ap')), 0)],   // 3-23: 집중공격(필드 유닛의 현재 AP 합)
