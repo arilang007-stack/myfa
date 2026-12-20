@@ -167,6 +167,7 @@ export function supported(row, t = null) {
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
   if (op === 'grant_skill' && UNIV.test(value)) return true;     // 만능능력 = 아이템 장착 제한 없음(장착 규칙, game.js canEquip이 처리)
   if(itemPartnerPlan(row))return true;
+  if(swordStatusPlan(row))return true;
   if (trigger === 'passive' && /^상성/.test(cond)) return synSupported(row);
   // 상태 설명을 다시 적은 행("하급행운 상태"·"상태=하급중독" → 그 상태 효과): 공통 상태 표가 처리(3-12)
   if (trigger === 'passive' && target === 'self' && /^(modify_stats|modify_coin)$/.test(op)) { const sm = cond.replace(/\s+/g, '').match(/^(?:상태=)?(.+?)(?:상태)?$/); if (sm && STATUS[sm[1]]) return true; }
@@ -261,6 +262,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
+    if(swordStatusPlan(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
@@ -1168,8 +1170,17 @@ export function secondBoost(S, P, H) {
 // 시점: 이미 필드에 있던 유닛은 상대가 소환되는 즉시 받고, 새로 소환된 유닛은 다음 턴부터(시온·시엔 예). 중복 적용 없음.
 // 상대 카드가 필드를 떠나면 효과도 사라짐(while_on_field). 코인 개수 변화는 그 능력치에 코인이 있을 때만(없을 때는 미확인 → skip)
 const SYN_C = /^(coin_rate=[+\-]\d+%|(ap_coin|dp_coin|hp_coin|coin)=[+\-]\d+)(;(coin_rate=[+\-]\d+%|(ap_coin|dp_coin|hp_coin|coin)=[+\-]\d+))*$/;
+function orPartnerPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='passive'||target!=='self'||op!=='modify_stats'||dur!=='while_on_field'||row[8])return null;
+  const m=cond.match(/^상성아이템=([^;]+?) 또는 상성유니트=([^;]+)$/),v=parseStatValue(value);
+  if(!m||!v||Object.values(v).some(x=>x.op!=='+'||x.v<0))return null;
+  const ps=m[2].split('·').map(x=>[x,'']);
+  return cardArg(m[1],'I')&&ps.every(([x])=>cardArg(x,'U'))?{item:m[1],ps}:null;
+}
 function synSupported(row) {
   const [trig, cond, target, op, value] = row;
+  if(orPartnerPlan(row))return true;
   if (!row[8]) return 'condition';
   if (!['self', 'all_allies', 'equipped_unit'].includes(target)) return 'target';
   if (op === 'modify_stats') return parseStatValue(value) && !Object.values(parseStatValue(value)).some(x => x.op === '=') ? true : 'value';
@@ -1223,6 +1234,13 @@ export function synergy(S, H) {
     const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
     for (const row of (S.effects && !u.noAbility && S.effects[u.card.id]) || []) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
       if (row[0] !== 'passive' || synSupported(row) !== true) continue;
+      const plan=orPartnerPlan(row);
+      if(plan){
+        const item=u.item&&S.cards[u.item.id].n===plan.item,
+          duplicate=item&&(S.effects[u.item.id]||[]).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
+        if(!duplicate&&(item||field.some(p=>p!==u&&isPartner(S,p,plan.ps)&&ready(u,p))))give(u,row);
+        continue;
+      }
       if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
       else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
     }
@@ -1584,7 +1602,15 @@ const ST = s => s.replace(/\s+/g, '').replace(/상태$/, '');
 export const hasStatus = (u, n) => (u.st || []).some(x => x.name === ST(n));
 // 공통 상태(규칙설명.md 지속상태 목록·아이템빌드업). d = 이번 턴 능력치 변화, set = 이번 턴 값 변경, rate = 코인 확률(이번 턴)
 // grow = 발동할 때마다 커지는 감소(질식·한파·지옥의불꽃), end = 해제시
+function swordStatusPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_soul_cost'||cond||target!=='self'||op!=='equip_card'||dur!=='while_equipped')return null;
+  const m=value.match(/^0킬 ([^;]+); 홀수 ([^;]+); 짝수 ([^;]+)$/);
+  if(!m)return null;
+  const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
+}
 const STATUS = {
+  소드마스터: {},
   결계해제: {}, // 인첸트 발동 페이즈의 공통 상태 효과
   하급중독: { d: { ap: -1, dp: -1, hp: -1 } }, 중급중독: { d: { hp: -3 } }, 상급중독: { d: { ap: -1, dp: -2, hp: -4 } },
   하급블라인드: { d: { ap: -2 } }, 중급블라인드: { d: { ap: -4 } },
@@ -1651,6 +1677,10 @@ function statusTable(row){
 }
 function fireStatus(S, H, u, s) {
   s.left--; s.n++;
+  if(s.name==='소드마스터'&&s.n>1){
+    const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
+    if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
+  }
   const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
   if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {

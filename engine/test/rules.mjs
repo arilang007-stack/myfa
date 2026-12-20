@@ -3529,4 +3529,24 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire();eq('103 반복 비용 누적 및 원래 속성 비용 보존',[x.costAdd,y.costAdd,S.cards[a].cost,S.cards[b].cost],[4,5,{a:{불:1},t:1},{a:{물:2},t:2}]);
   eq('103 데이터 분류 수',dispelMagic.size,103);
 }
+// 묶음 104: OR 상성과 킬 수에 따른 상태 장착.
+{
+  const {statusTick,runEffects}=await import('../effects.js');
+  const a=['passive','상성아이템=칼 또는 상성유니트=유닛·막이','self','modify_stats','dp=+1','while_on_field','TEST104A',''];
+  const b=['passive','상성카드=유닛','equipped_unit','modify_stats','dp=+1','while_equipped','TEST104I','',[['유닛','']]];
+  const st=['on_summon','','self','apply_status','status=소드마스터','persistent','TEST104B',''];
+  const r=['on_soul_cost','','self','equip_card','0킬 칼; 홀수 검2; 짝수 검3','while_equipped','TEST104B',''];
+  const S=setup();S.cards={...T,J2:{...T.I,n:'검2'},J3:{...T.I,n:'검3'}};S.effects={U:[a,st,r],I:[b]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1],calls=[];
+  const H={stat,ev:e=>S.log.push(e),equip:(t,id)=>{calls.push(id);t.item=card(id);}};
+  synergy(S,H);eq('104 같은 편 기존 유닛 상성',[supported(a,'U'),stat(u,'dp')],[true,1]);
+  u.item=card('I');synergy(S,H);eq('104 아이템과 유닛 양쪽 상성 중복 없음',stat(u,'dp'),1);
+  P.field[1]=null;synergy(S,H);eq('104 아이템 단독 상성',stat(u,'dp'),1);
+  u.item=null;synergy(S,H);eq('104 양쪽 없으면 해제',stat(u,'dp'),0);
+  eq('104 상태 장착 소환 당일 미발동',[supported(r,'U'),u.st[0]?.name,calls],[true,'소드마스터',[]]);
+  runEffects(S,H,'U',0,['on_soul_cost'],{self:u,unit:u,tick:true});statusTick(S,H);
+  u.kills=1;statusTick(S,H);u.kills=2;statusTick(S,H);
+  eq('104 상태 코스트마다 0/홀/짝 장착',calls,['I','J2','J3']);
+  u.st=[];statusTick(S,H);eq('104 상태 제거 후 불발',calls.length,3);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
