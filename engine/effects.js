@@ -2823,7 +2823,16 @@ function boardAction(row) {
   if(trigger==='activated'&&target==='enemy_hand_all'&&op==='transform_card'&&cond==='적군 핸드 마법;무속성 마법 제외'&&value==='암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이'&&dur==='permanent'&&value.split(';').every(x=>cardArg(x.split('=')[1],'M')))return 'attributeMagic';
   if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
   if(trigger==='activated'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&!cond&&value==='ap=-(바로 앞 적 유닛의 마법 쓰기 전 HP) 를 각 적 유닛에게(맨 앞 유닛 제외); 모든 적 유닛 동시 계산'&&dur==='n_turns:1')return 'chainAp';
+  if(trigger==='activated'&&dur==='n_turns:1'&&target==='all_enemies'){
+    if(op==='set_stats'&&cond==='적군 HP ≥ 5'&&value==='hp=floor(현재 HP/2)')return 'halfEnemyHp';
+    if(op==='modify_stats'&&!cond&&value==='ap/dp=-(특수기술 보유 적군 필드 유닛 수)')return 'skillCountDebuff';
+    if(op==='modify_stats'&&cond==='피해량=적군 핸드 최고 레벨 마법 카드 레벨'&&value==='hp=-(적군 핸드 최고 레벨 마법 카드 레벨)')return 'handMagicHp';
+    if(op==='modify_stats'&&!cond&&value==='ap=-(해당 유닛 앞 슬롯 전체 카드 레벨 합);hp=-(해당 유닛 앞 슬롯 전체 카드 레벨 합);filter=배틀 필드 마법 제외')return 'prefixLevelDebuff';
+    if(op==='set_stats'&&cond==='적군 필드 유닛 레벨≥6'&&value==='ap=0;dp=0')return 'highLevelZero';
+  }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='hp=floor(아군 백필드 지형 수/2)')return 'earthquakeHp';
+  if(op==='destroy'&&target==='both_sides'&&cond==='대상=아군·적군 필드의 레벨 3 또는 4 유닛'&&!value)return 'levelThreeFour';
   if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=아군 필드 숲속성 유닛 1·2·3의 AP 합;적군 필드 유닛 1부터'&&value==='damage=아군 숲속성 유닛 1·2·3 AP 합;order=AP→DP→HP;start=적군 1')return 'forestChain';
   if(op==='deal_damage'&&target==='enemy_field_unit_1'&&cond==='피해량=floor(아군 필드 유닛 1 AP/2)+floor? (아군 필드 유닛 1 HP/2)'&&value==='damage=floor((아군 유닛 1 AP+아군 유닛 1 HP)/2);order=HP')return 'halfApHp';
   if(op==='deal_damage'&&target==='enemy_field_unit_1'&&!cond&&value==='damage=아군 백필드 물속성 지형 수-적군 필드 유닛 전체의 양수 DP 합;order=HP 단계별;start=적군1')return 'waterHpChain';
@@ -2850,6 +2859,22 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='halfEnemyHp'||action==='skillCountDebuff'||action==='handMagicHp'||action==='prefixLevelDebuff'||action==='highLevelZero'||action==='earthquakeHp'){
+    const T=fieldU(foe),skills=T.filter(u=>!u.noAbility&&hasSkill(c,u)).length,
+      maxMagic=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id].t==='M').map(h=>h.lvOv??S.cards[h.id].lv??0));
+    const vals=T.map(u=>action==='halfEnemyHp'?Math.floor(H.stat(u,'hp')/2):action==='skillCountDebuff'?skills:action==='handMagicHp'?maxMagic:action==='prefixLevelDebuff'?foe.field.slice(0,u.slot).filter(Boolean).reduce((a,x)=>a+(x.lv||0),0):Math.floor(me.back.length/2));
+    for(const [i,u] of T.entries()){
+      const v=vals[i];if(action==='halfEnemyHp'&&H.stat(u,'hp')<5||action==='highLevelZero'&&u.lv<6)continue;
+      const val=action==='halfEnemyHp'?'hp='+v:action==='skillCountDebuff'?'ap=-'+v+';dp=-'+v:action==='handMagicHp'?'hp=-'+v:action==='prefixLevelDebuff'?'ap=-'+v+';hp=-'+v:action==='highLevelZero'?'ap=0;dp=0':'hp='+v;
+      if(foe.field[u.slot]===u){apply(S,H,u,row[3],val,row[5],ctx);n++;}
+    }
+    return {ok:true,n,killed:T.filter(u=>foe.field[u.slot]!==u).length};
+  }
+  if(action==='levelThreeFour'){
+    const T=[...fieldU(me),...fieldU(foe)].filter(u=>u.lv===3||u.lv===4);
+    for(const u of T){if(!hpProtected(u)){H.destroy(S.players[u.owner],u,'effect');n++;}}
+    return {ok:true,n,killed:n};
+  }
   if(action==='chainAp'){
     const T=fieldU(foe),hp=T.map(u=>Math.max(0,H.stat(u,'hp')));
     for(let i=1;i<T.length;i++)mod(H,T[i],'ap',-hp[i-1],false,{until:'turn'});

@@ -3652,4 +3652,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   put(S,1,'V',0);put(S,1,'K',1);P.hand=[card('V'),null,null,null,null,null];fire(ids[4]);eq('110 특수능력 1,2레벨 물리 피해',[stat(Q.field[0],'hp'),stat(Q.field[1],'hp')],[2,1]);
   eq('110 다섯 마법 지원',ids.map(id=>supported(real[id][0],'M')),[true,true,true,true,true]);
 }
+// 묶음 111: 능력치, 슬롯 앞 레벨 합, 레벨 파괴.
+{
+  const {runEffects}=await import('../effects.js');
+  const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00025','M00347','M00688','M01102','M02049','M01013','M01177'];
+  const S=setup();S.cards={...T,U:{...T.U,lv:3,st:'7 / 4 / 12',sk:'특수'},V:{...T.V,lv:6,st:'6 / 3 / 20'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'D2',1);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=Q.field[0],v=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire(ids[0]);eq('111 지형 절반 HP 피해',[stat(u,'hp'),stat(v,'hp')],[11,19]);
+  fire(ids[1]);eq('111 HP 반감',[stat(u,'hp'),stat(v,'hp')],[5,9]);
+  fire(ids[2]);eq('111 특수기술 수 AP DP 감소',[stat(u,'ap'),stat(u,'dp'),stat(v,'ap'),stat(v,'dp')],[6,3,5,2]);
+  Q.hand=[card('A3'),null,null,null,null,null];fire(ids[3]);eq('111 최고 핸드 마법 레벨',[stat(u,'hp'),stat(v,'hp')],[2,6]);
+  fire(ids[4]);eq('111 앞 유닛·마법 레벨 합',[stat(u,'hp'),stat(v,'hp'),stat(v,'ap')],[2,1,0]);
+  fire(ids[5]);eq('111 레벨6만 AP DP 0',[stat(u,'ap'),stat(v,'ap'),stat(v,'dp')],[6,0,0]);
+  fire(ids[6]);eq('111 양측 레벨3 파괴',[P.field[0],Q.field[0],Q.field[2]===v],[null,null,true]);
+  eq('111 일곱 마법 지원',ids.map(id=>supported(real[id][0],'M')),Array(7).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
