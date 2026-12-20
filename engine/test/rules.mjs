@@ -3086,4 +3086,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   };
   for(const label of ['AP=상대 AP','공격력=상대 AP'])eq('79 공격력 대입 '+label,[0,3,7].map(ap=>run(label,ap)),[[true,0,false],[true,3,false],[true,7,false]]);
 }
+// 묶음 80: 일반 양측 능력치 비교의 기호 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,dp)=>{
+    const r=['on_attack','AP 1 이상; '+label,'opponent','modify_stats','hp=-1','n_turns:1','TEST80','P'];
+    const S=setup();S.cards={...T,U:{...T.U,st:'3 / 0 / 9'},V:{...T.V,st:`0 / ${dp??0} / 9`}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});if(dp!=null)put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'post',{ap0:new Map([[u,3]]),lost:new Map()});return [supported(r,'U'),v?stat(v,'hp'):null];
+  };
+  for(const label of ['자신의 AP>상대 DP','자신의 AP가 상대 DP보다 높음'])eq('80 엄격 비교 '+label,[2,3,4,null].map(dp=>run(label,dp)),[[true,8],[true,9],[true,9],[true,null]]);
+  eq('80 이상 경계 포함',[2,3,4].map(dp=>run('자신 AP>=대상 DP',dp)),[[true,8],[true,8],[true,9]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
