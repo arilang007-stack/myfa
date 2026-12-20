@@ -3221,4 +3221,37 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const d=run('','all_allies','modify_coin','coin_rate=+(적군 필드 유닛 AP+DP+HP 수치 합)','n_turns:1');
   eq('86 능력치 합계 퍼센트',[d.ok,d.rate],[true,[[0.47],[0.47]]]);
 }
+// 묶음 87: 전투 수식 및 각 대상의 소환 자원·유닛 순번 참조.
+{
+  const {runEffects,runSkills}=await import('../effects.js');
+  const combat=(r,prep,item=false)=>{
+    const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 12'},V:{...T.V,st:'4 / 5 / 12'},K:{...T.K,st:'2 / 5 / 12'}};S.effects=item?{I:[r]}:{U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);const u=S.players[0].field[0],x=S.players[1].field[0],y=S.players[1].field[2];if(item)u.item=card('I');if(prep)prep(u,x,y);
+    const fx={ap0:new Map([[u,stat(u,'ap')]]),lost:new Map(),power:null,ignoreDp:false,foeSlot:x.slot};
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,x,['on_attack'],'pre',fx);
+    return [supported(r,item?'I':'U'),fx.power,fx.ignoreDp,stat(x,'dp'),stat(y,'dp'),stat(y,'hp')];
+  };
+  const r1=['on_attack','AP ≥ 1','self','set_attack_power','AP+상대DP','this_attack','TEST87A',''];
+  eq('87 공백 없는 기존 공격력 식',combat(r1),[true,8,true,5,5,12]);
+  eq('87 장착 아이템의 공격 기술',combat(r1,null,true),[true,8,true,5,5,12]);
+  eq('87 공격력 0일 때 장착 기술 미발동',combat(r1,u=>u.mods.push({s:'ap',d:-3,until:'turn'}),true),[true,null,false,5,5,12]);
+  const r2=['on_attack','상대를 공격시','self','set_attack_power','attack_power=자신 AP+자신 DP×2','this_attack','TEST87B',''];
+  eq('87 자기 DP 두 배 합산, 일반 방어 유지',combat(r2),[true,7,false,5,5,12]);
+  eq('87 현재 자기 DP 사용',combat(r2,(u)=>u.mods.push({s:'dp',d:2,until:'turn'})),[true,11,false,5,5,12]);
+  const r3=['on_attack','AP ≥ 1','next_enemy_field_unit','modify_stats','dp=-(자신 킬 수+1);hp=-(자신 킬 수+1)','n_turns:1','TEST87C',''];
+  eq('87 0킬이어도 다음 유닛만 감소',combat(r3),[true,null,false,5,4,11]);
+  eq('87 현재 킬 수 및 빈 슬롯 건너뛰기',combat(r3,(u)=>u.kills=2),[true,null,false,5,2,9]);
+  const spell=(r,prep)=>{
+    const S=setup();S.cards={...T,U:{...T.U,st:'2 / 2 / 12',cost:{a:{},t:1}},V:{...T.V,st:'3 / 2 / 12',cost:{a:{},t:2}},K:{...T.K,st:'1 / 1 / 12',cost:{a:{},t:1}}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'K',3);const a=S.players[0].field[0],x=S.players[1].field[0],y=S.players[1].field[2],z=S.players[1].field[3];
+    if(prep)prep(S,a,x,y,z);
+    runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated'],{src:'A2'});
+    return [supported(r,'M'),[a,x,y,z].map(u=>stat(u,'hp'))];
+  };
+  const r4=['activated','','all_enemies','modify_stats','hp=-(자신의 유소울 수)','n_turns:1','TEST87D',''];
+  eq('87 각 대상의 속성 소환비와 총량 구분',spell(r4,(S,a,x,y,z)=>{S.cards.U.cost={a:{불:1},t:3};S.cards.V.cost={a:{물:2,빛:1},t:4};S.cards.K.cost={a:{불:1},t:1};z.ncs=true;}),[true,[12,11,9,12]]);
+  const r5=['activated','적 필드 홀수번째 유닛(1,3,5)','all_enemies','deal_damage','damage=현재 턴 수의 일의 자리 숫자;filter=적군 홀수번째 필드 유닛;order=HP','instant','TEST87E',''];
+  eq('87 빈 슬롯 제외 홀수번째 유닛과 턴 끝자리',spell(r5,S=>S.turn=13),[true,[12,9,12,9]]);
+  eq('87 턴 일의 자리 0',spell(r5,S=>S.turn=20),[true,[12,12,12,12]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

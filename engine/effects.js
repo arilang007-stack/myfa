@@ -75,6 +75,8 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='deal_damage'&&target==='all_enemies'&&cond.replace(/\s+/g,'')==='적필드홀수번째유닛(1,3,5)'&&v==='damage=현재 턴 수의 일의 자리 숫자;filter=적군 홀수번째 필드 유닛;order=HP')
+    v='damage=일의자리수;order=HP';
   if(op==='apply_status'&&target==='all_enemies'&&v==='status=하급중독;ap=-1;dp=-1;hp=-1')v='status=하급중독';
   if(op==='modify_coin'&&target==='all_allies'&&v==='coin_rate=+(적군 필드 유닛 AP+DP+HP 수치 합)')
     v='coin_rate=+(적군 필드 AP 합+적군 필드 DP 합+적군 필드 HP 합×1%)';
@@ -635,13 +637,14 @@ function combatOp(trigger, target, op, value, dur, d0) {
     const assign = op === 'set_attack_power' && value.replace(/\s+/g,'').match(/^(?:AP|공격력)=(자신|상대|적군|적)(AP|DP|HP)$/);
     if (assign) return { phase: 'pre', run: (c,u,H) => { const from=assign[1]==='자신'?c.me:c.foe; c.fx.power=from?H.stat(from,assign[2].toLowerCase()):0; } };
     if (op === 'pierce_dp' && /^(|DP에도피해|상대DP감소)$/.test(value.replace(/\s+/g,''))) return { phase: 'pre', run: c => { c.fx.staged = true; } };  // 관통 = 방체 단계별
-    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=(?:상대 )?DP\+자신 AP$/.test(value)) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + Math.max(0, H.stat(c.foe, 'dp')); }; // 방어이용
+    if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=(?:상대 )?DP\+자신 AP$/.test(value)||/^(?:자신)?AP\+상대DP$/.test(value.replace(/\s+/g,''))) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + (c.foe?Math.max(0, H.stat(c.foe, 'dp')):0); }; // 방어이용
     else if (value === '상대 AP') f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.foe, 'ap'); };                                     // 공격복제
     else if (/AP\+DP\+HP/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + H.stat(c.me, 'dp') + H.stat(c.me, 'hp');                    // 자폭
     else if ((/\((자신|기존) AP-1\)×2/.test(value)||/^(?:공격AP=)?\((?:자신|기존|현재)AP-1\)[*×]2$/.test(value.replace(/\s+/g,'')))) f = (c, H) => (H.stat(c.me, 'ap') - 1) * 2;                                                 // 연속
     else if (/Turn의 1의 자리/.test(value)) f = c => c.S.turn % 10;                                                                      // 타임어택
     else if (value === '자신 AP+상대 유닛 무소울 수') f = (c, H) => H.stat(c.me, 'ap') + soulsOf(c, c.foe).w;                             // 3-9
     else if (/^AP\+(준비턴 잔여 무소울|\(아군·적군 남은 무소울 합\))$/.test(value)) { const q = qty(value.replace(/^AP\+\(?|\)$/g, '').replace(/\s+/g, '')); if (!q) return 'value'; f = (c, H) => H.stat(c.me, 'ap') + q(c, H); }   // 3-15
+    else if (op==='set_attack_power'&&/^(?:자신)?AP\+(?:자신)?DP[×*]2$/.test(value.replace(/\s+/g,''))) f=(c,H)=>H.stat(c.me,'ap')+2*Math.max(0,H.stat(c.me,'dp'));
     else if (/^(?:자신 )?AP\+(?:자신 )?DP$/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + Math.max(0, H.stat(c.me, 'dp'));
     else return 'value';
     return { phase: 'pre', run: (c, u, H) => { c.fx.power = f(c, H); } };
@@ -1153,6 +1156,7 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^적필드홀수번째유닛\(1,3,5\)$/,()=>F((c,u)=>u.owner===c.foe.i&&[0,2,4].includes(fieldU(c.foe).indexOf(u)))],
   [/^아군(장비|마법|야수)능력유닛수(≥|>=|≤|<=|>|<|=)(\d+)$/,m=>Ck(c=>cmp(fieldU(c.me).filter(u=>(cdOf(c,u).eq||[]).includes(m[1])).length,m[2],+m[3]))],
   [/^적(장비|마법|야수)능력$/,m=>F((c,u)=>u.owner===c.foe.i&&(cdOf(c,u).eq||[]).includes(m[1]))],
   [/^아군(AP|DP|HP)(≤|<=|≥|>=|<|>|=)아군유닛수$/,m=>F((c,u)=>u.owner===c.me.i&&cmp(c.H.stat(u,m[1].toLowerCase()),m[2],fieldU(c.me).length))],
@@ -1841,6 +1845,7 @@ const upOf = (c, u) => c.S.cards[u.card.id].up || 0;
 const soulsOf = (c, u) => { const k = u.ncs ? { a: {}, t: (c.S.cards[u.card.id].cost || { t: 0 }).t } : c.S.cards[u.card.id].cost; const a = k ? Object.values(k.a || {}).reduce((x, y) => x + y, 0) : 0; return { a, w: Math.max(0, (k ? k.t : 0) - a + (u.neutralAdd || 0)) }; };
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^자신(?:의)?킬수$/,c=>Math.max(0,c.me.kills||0)],
   [/^방어시감소한HP$/, c => c.fx.hpDmg || 0],
   [/^상대유소울$/, c => c.foe ? soulsOf(c,c.foe).a : 0],
   [/^레벨차이$/, c => c.foe ? Math.abs(c.me.lv-c.foe.lv) : 0],
@@ -1985,6 +1990,7 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^자신의유소울수$/, (c,u)=>u?.kind==='U'?soulsOf(c,u).a:0],
   [/^적군필드최고(AP|DP|HP)$/, (c,u,m)=>Math.max(0,...fieldU(c.foe).map(x=>c.H.stat(x,m[1].toLowerCase())))],
   [/^대응아군유닛(AP|DP|HP)$/, (c,u,m)=>{const x=u&&c.me.field[u.slot];return x?.kind==='U'?c.H.stat(x,m[1].toLowerCase()):0;}],
 
