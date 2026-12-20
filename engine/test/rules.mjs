@@ -4801,4 +4801,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,a,b)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;v.base.ap=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,a]]),lost:new Map()});return stat(v,'ap');};
  eq('210 같은 홀짝 및 AP조건',[fire(ids[0],3,5),fire(ids[1],4,2),fire(ids[0],3,4),fire(ids[1],0,2)],[0,0,4,2]);
 }
+// 묶음 211: 공격복제, 상대 방어력은 정상 적용
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U01143','U02611'];initCards(cards,real);eq('211 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,a)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.base.ap=a;const before=stat(u,'ap'),fx={ap0:new Map([[u,n]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')===before];};
+ eq('211 공격력 복제 및 DP 정상',[fire(ids[0],1,8),fire(ids[1],1,0),fire(ids[0],0,8)],[[8,false,true],[0,false,true],[null,false,true]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -957,6 +957,7 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='opponent'&&op==='copy_ability'&&value==='상대 AP를 사용해 공격'&&d==='this_attack'){op='set_attack_power';value='AP=상대AP';}
   if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대=야수'&&target==='opponent'&&op==='set_stats'&&value==='hp=1'&&d==='n_turns:1')flags+='P';
   if(trigger==='on_destroy'&&target==='enemy_hand_card_one'&&op==='modify_level'&&d==='permanent'&&cond==='자신 파괴; 적 핸드 마법/인첸트 1장'&&value==='level=+2;soul_type=유소울'){
     const make=(c,me,H)=>{
