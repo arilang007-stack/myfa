@@ -4073,4 +4073,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4],m);eq('136 마법은 미장착 첫 적 저주과',y.item?.id,'IT7');fire(ids[4]);eq('136 유닛은 미장착 첫 아군 저주과',v.item?.id,'IT7');
   eq('136 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 137: 슬롯 마법·유지비·아이템 수·방어
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00361','E00482','E00529','E00564','E00578'];const S=setup();
+  S.cards={...T,U:{...T.U,at:'불',eq:['장비'],up:2,st:'6 / 4 / 12'},V:{...T.V,at:'금속',st:'5 / 3 / 10'},K:{...T.K,st:'3 / 2 / 10'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A2',2);put(S,0,'K',4);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],w=P.field[4],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  Q.hand=[card('I'),card('U'),card('L'),null,null,null];fire(ids[0],m);eq('137 레벨2 아군 앞2 적 핸드3 공방 감소',[stat(u,'ap'),stat(v,'dp'),stat(w,'ap')],[3,0,3]);
+  fire(ids[1],m);eq('137 첫 아군 레벨만큼 공체 감소',[stat(u,'ap'),stat(u,'hp'),stat(v,'hp')],[1,10,10]);
+  u.upd=1;fire(ids[2],u);eq('137 불 장비 유지비3 HP 감소',[stat(x,'hp'),stat(y,'hp')],[7,10]);
+  P.hand=[card('I'),card('I'),card('L'),null,null,null];fire(ids[3],v);eq('137 금속 핸드 아이템2+1 증가',[stat(v,'ap'),stat(v,'hp')],[5,13]);
+  fire(ids[4],u);eq('137 슬롯 DP1 적 전체 공방 증가',[stat(x,'ap'),stat(y,'dp')],[6,3]);
+  eq('137 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
