@@ -2862,4 +2862,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['상대 랭크<=C','대상 랭크≤C','대상 유닛 C랭크 이하'])
     eq('60 등급 상한 '+label,['N','C','A',undefined].map(rank=>run(label,rank)),[[true,3],[true,3],[true,9],[true,9]]);
 }
+// 묶음 62: 동일 소속의 아군 수를 사용하는 피해 감소 정규화
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','자신 제외 동일 소속 아군 필드 유닛 수','self','reduce_damage_taken','(동일 소속 유닛 수)','this_attack','TEST62',''];
+  const S=setup();S.cards={...T,U:{...T.U,aff:'A'},V:{...T.V,aff:'A'},K:{...T.K,aff:'B'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);
+  const P=S.players[0],u=P.field[0],v=S.players[1].field[0];
+  const fire=()=>{const fx={ap0:new Map(),lost:new Map(),reduce:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',fx);return fx.reduce;};
+  eq('62 아군만 자신 제외',fire(),1);
+  P.field[2].card.affOv='A';eq('62 현재 소속 적용',fire(),2);
+  u.card.affOv='없음';eq('62 소속 없으면 0',fire(),0);
+  eq('62 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

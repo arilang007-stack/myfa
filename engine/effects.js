@@ -694,6 +694,12 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  // 수량의 범위가 조건·값으로 분리된 경우 기존 수량형 피해감소로 정규화.
+  if(op==='reduce_damage_taken'&&target==='self'&&
+      /^자신제외동일소속아군필드유닛수$/.test(cond.replace(/\s+/g,''))&&
+      /^\(동일소속유닛수\)$/.test(value.replace(/\s+/g,''))){
+    cond='';value='(동일 소속 아군 유닛 수만큼)';
+  }
   { const em = value.match(/^(.*?);condition=([^;]+);exclude=self$/);   // 3-24: 값 끝에 붙은 "condition=자신과 같은 종족;exclude=self" = 대상 고르기 조건(힘노틱크리처)
     if (em && target === 'all_allies') { value = em[1]; cond = (cond ? cond + ';' : '') + em[2] + ';자신제외'; } }
   if(trigger==='on_kill'&&target==='self'&&op==='transform_card'&&d==='instant'){
