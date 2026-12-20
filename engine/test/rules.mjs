@@ -4057,4 +4057,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[4],x);eq('135 동일 아군 핸드·필드 및 적 슬롯 파괴',[P.field[0],Q.field[0],P.hand[3]],[null,null,null]);
   eq('135 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 136: 슬롯 종족·턴·레벨별 장착
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00087','E00174','E00299','E00332','E00485'],names=['제스터캡','거인의곤봉','거인의벨트','사막의보석','스컬건틀렛','스컬윙아머','스컬오닉스','저주과'];const S=setup();
+  S.cards={...T,U:{...T.U,n:'두글',race:'자이언트',aff:'샌드',at:'암흑',lv:2},V:{...T.V,n:'두자'},...Object.fromEntries(names.map((n,i)=>['IT'+i,{...T.I,n}])),...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A2',2);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),equip:(u,id)=>u.item=card(id)};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  fire(ids[0]);eq('136 같은 이름길이 첫 적 장착',[x.item?.id,y.item?.id],['IT0',undefined]);
+  fire(ids[1]);eq('136 자이언트 공격턴 곤봉',u.item.id,'IT1');S.attacker=1;fire(ids[1]);eq('136 방어턴 벨트',u.item.id,'IT2');
+  fire(ids[2]);eq('136 샌드 지정 장착',u.item.id,'IT3');
+  fire(ids[3]);eq('136 암흑 레벨2 건틀렛 데스3',[u.item.id,u.st?.find(s=>s.name==='데스')?.total],['IT4',3]);u.lv=4;fire(ids[3]);eq('136 레벨4 윙아머',u.item.id,'IT5');u.lv=5;fire(ids[3]);eq('136 레벨5 오닉스',u.item.id,'IT6');
+  fire(ids[4],m);eq('136 마법은 미장착 첫 적 저주과',y.item?.id,'IT7');fire(ids[4]);eq('136 유닛은 미장착 첫 아군 저주과',v.item?.id,'IT7');
+  eq('136 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

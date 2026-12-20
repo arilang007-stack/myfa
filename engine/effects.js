@@ -2830,6 +2830,10 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='enemy_field_unit_1'&&op==='equip_card'&&cond==='이름수가 슬롯 유닛과 같은 적 필드 유닛1'&&dur==='while_equipped'&&cardArg(value,'I'))return 'slotNameEquip';
+    if(target==='slot_unit'&&op==='equip_card'&&dur==='while_equipped'&&['슬롯 유닛이 자이언트 종족; 공격턴','슬롯 유닛이 자이언트 종족; 방어턴','슬롯 유닛이 샌드 소속'].includes(cond)&&cardArg(value,'I'))return 'slotRaceEquip';
+    if(target==='slot_unit'&&cond==='슬롯 암흑 유닛; 1~2 스컬건틀릿 / 3~4 스컬윙아머 / 5+ 스컬오닉스'&&['스컬건틀렛','스컬윙아머','스컬오닉스'].every(n=>cardArg(n,'I'))&&((op==='equip_card'&&value==='item=레벨별 스컬 아이템'&&dur==='while_equipped')||(op==='apply_status'&&value==='status=데스'&&dur==='n_turns:3')))return 'slotSkullEquip';
+    if(op==='equip_card'&&dur==='while_equipped'&&cardArg('저주과','I')&&((target==='enemy_field_unit_1'&&cond==='슬롯 카드가 마법'&&value==='item=저주과;pick=아이템 미장착 적 유닛1')||(target==='ally_field_unit_1'&&cond==='슬롯 카드가 유닛'&&value==='item=저주과;pick=아이템 미장착 아군 유닛1')))return 'slotFruitEquip';
     if(target==='ally_backfield_terrain'&&op==='transform_card'&&cond==='슬롯 유닛과 다른 속성의 아군 백필드 지형'&&value==='card=메마른대지;count=1'&&dur==='instant'&&cardArg('메마른대지','L'))return 'slotDifferentLand';
     if(target==='slot_card'&&op==='destroy'&&cond==='아군 핸드에 슬롯 카드와 같은 레벨 카드 있음'&&!value&&dur==='instant')return 'slotHandMatchKill';
     if(target==='all_allies'&&op==='apply_status'&&cond==='레벨 ≥ 슬롯 마법 레벨'&&value==='status=행동불능'&&dur==='n_turns:1')return 'slotMagicLevelStun';
@@ -3016,6 +3020,21 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotNameEquip','slotRaceEquip','slotSkullEquip','slotFruitEquip'].includes(action)){
+    const u=ctx.slotUnit,magic=action==='slotFruitEquip'&&row[1]==='슬롯 카드가 마법';if(u?.kind!==(magic?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    let v=u,id=cardArg(row[4],'I');
+    if(action==='slotNameEquip'){const len=v=>Array.from(cdOf(c,v).n.replace(/\s+/g,'')).length;v=fieldU(foe).find(v=>len(v)===len(u));}
+    if(action==='slotRaceEquip'){
+      if(row[1]==='슬롯 유닛이 샌드 소속'?cdOf(c,u).aff!=='샌드':cdOf(c,u).race!=='자이언트'||(row[1].endsWith('공격턴')!==(u.owner===S.attacker)))return {ok:false,n:0,killed:0};
+    }
+    if(action==='slotSkullEquip'){
+      if(cdOf(c,u).at!=='암흑'||u.lv<1)return {ok:false,n:0,killed:0};
+      if(row[3]==='apply_status'){apply(S,H,u,row[3],row[4],row[5],ctx);return {ok:true,n:1,killed:0};}
+      id=cardArg(u.lv<=2?'스컬건틀렛':u.lv<=4?'스컬윙아머':'스컬오닉스','I');
+    }
+    if(action==='slotFruitEquip'){v=fieldU(magic?foe:me).find(v=>!v.item);id=cardArg('저주과','I');}
+    if(!v||!id)return {ok:false,n:0,killed:0};H.equip(v,id);return {ok:true,n:1,killed:0};
+  }
   if(['slotDifferentLand','slotHandMatchKill','slotMagicLevelStun','slotSkyHand','slotDuplicateKill'].includes(action)){
     const u=ctx.slotUnit;if(!u||!['U','M'].includes(u.kind)||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotDifferentLand'){
