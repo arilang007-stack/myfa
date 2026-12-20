@@ -2957,4 +2957,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('68 미등록 이름 제외',parseCond('미등록 시험 이름',true),null);
   eq('68 비상태 행의 이름은 조건으로 읽지 않음',parseCond('하급 강화',false),null);
 }
+// 묶음 69: 기존 대상 능력 계열 조건의 표현 변형
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,eqs)=>{
+    const r=['on_attack','AP 1 이상; '+label,'self','add_bonus_damage','damage=+3','this_attack','TEST69',''];
+    const S=setup();S.cards={...T,V:{...T.V,eq:eqs}};S.effects={U:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);act(S,{t:'ready'});if(eqs!=null)put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+    const fx={ap0:new Map([[u,1]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [supported(r,'U'),fx.bonus];
+  };
+  for(const label of ['상대 능력이 마법 능력','상대가 마법능력','대상 능력이 마법능력'])
+    eq('69 능력 계열 비교 '+label,[['마법'],['야수','마법'],['장비'],[],null].map(eqs=>run(label,eqs)),[[true,3],[true,3],[true,0],[true,0],[true,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
