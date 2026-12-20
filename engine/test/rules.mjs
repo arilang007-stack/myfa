@@ -4813,4 +4813,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,a,b,foe=true)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const u=S.players[0].field[0],v=S.players[1].field[1];u.base.ap=a;S.players[1].field[0].base.ap=99;v.base.ap=b;const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe?v:null,['on_attack'],'pre',{ap0:new Map([[u,a]]),lost:new Map()});return stat(u,'ap')-before;};
  eq('212 실제 대면 상대와 비교',[fire(ids[0],5,4),fire(ids[1],4,5),fire(ids[0],4,4),fire(ids[1],0,-1),fire(ids[0],5,4,false)],[3,0,0,0,0]);
 }
+// 묶음 213: HP 피해를 못 줬을 때 상대 AP 설정
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U01088','U02894','U06821'];initCards(cards,real);eq('213 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const fire=(id,n,hpDmg,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.base.ap=5;const fx={ap0:new Map([[u,n]]),lost:new Map(),hpDmg};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,fx);return stat(v,'ap');};
+ for(const id of ids)eq('213 피해0 후 적용 '+id,[fire(id,0,0,'post'),fire(id,1,1,'post'),fire(id,1,0,'pre')],[0,5,5]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

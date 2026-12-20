@@ -651,7 +651,7 @@ function condAtom(a) {
   if (a === '자신파괴시') return { f: () => true };
   if (a === '동일한능력의유닛수(자신제외)') return { f: () => true }; // 수량은 효과 값에서 계산
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
-  if (/^상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
+  if (/^(?:공격시)?상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^상대에게데미지를(줌|준경우|주면)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
   if((m=a.match(/^(?:상대|대상)DP(?:가)?(\d+)이상$/))||(m=a.match(/^(?:상대|대상)DP(?:>=|≥)(\d+)$/)))
@@ -958,6 +958,7 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='opponent'&&op==='set_attack_power'&&value==='attack_power=0'&&d==='n_turns:1'&&/^(?:공격시)?상대에게데미지를주지못(?:한경우|함)$/.test(cond.replace(/\s+/g,''))){op='set_stats';value='ap=0';}
   if(trigger==='on_attack'&&target==='opponent'&&op==='copy_ability'&&value==='상대 AP를 사용해 공격'&&d==='this_attack'){op='set_attack_power';value='AP=상대AP';}
   if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대=야수'&&target==='opponent'&&op==='set_stats'&&value==='hp=1'&&d==='n_turns:1')flags+='P';
   if(trigger==='on_destroy'&&target==='enemy_hand_card_one'&&op==='modify_level'&&d==='permanent'&&cond==='자신 파괴; 적 핸드 마법/인첸트 1장'&&value==='level=+2;soul_type=유소울'){
