@@ -638,6 +638,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     const a = H.stat(u, 'ap'), h = H.stat(u, 'hp'); u.dmg = 0; mod(null, u, 'ap', h, true, dur); mod(null, u, 'hp', a, true, dur);
   } } : 'value';
   // 능력 제거(봉인 등): 능력 = 섀도우·히어로·강화능력·상태부여(카드 원문 ※). 엔진은 그 유닛의 섀도우·2차 강화를 막음(3-7)
+  // 기존 상태 제거 연산 재사용: 상태만 즉시 제거하고 별도 효과는 유지.
+  if(op==='remove_status'&&/^(?:status=all|보유상태)$/.test(value.replace(/\s+/g,''))&&
+      (d0==='instant'||d0==='permanent'))
+    return {phase:'pre',run:(c,u,H)=>apply(c.S,H,u,op,'status=all','instant',{})};
   if (op === 'remove_ability') return /^(섀도우·히어로·강화능력·상태부여|능력 제거|유닛 능력 제거)$/.test(value) && dur.until === 'perm'
     ? { phase: 'post', run: (c, u, H) => { u.noAbility = true; H.ev({ e: 'abilityGone', p: u.owner, slot: u.slot }); } } : 'value';
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => { if (!c.me.noAbility) heroPoint(c.S, H, c.me.owner, value, c.me.card.id, ''); } } : 'value';   // 봉인된 유닛은 히어로 카운터 못 쌓음

@@ -2875,4 +2875,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   u.card.affOv='없음';eq('62 소속 없으면 0',fire(),0);
   eq('62 지원 판정',supported(r,'U'),true);
 }
+// 묶음 63: 일반 상태 제거 연산을 전투 효과에서도 재사용
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP 1이상; 적 유닛이 상태 보유','opponent','remove_status','보유 상태','permanent','TEST63',''];
+  const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];
+  v.st=[{name:'시험상태A',turns:2},{name:'시험상태B',turns:1}];v.mods=[{s:'ap',d:2,src:'st',until:'turn'},{s:'dp',d:1,src:'other',until:'turn'}];v.stCoin={ap:1,dp:0,hp:0};
+  const fire=n=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});
+  fire(0);eq('63 AP 조건 미달 상태 유지',v.st.length,2);
+  fire(1);eq('63 상태만 제거 및 외부 효과 유지',[v.st.length,v.mods.some(m=>m.src==='st'),v.mods.some(m=>m.src==='other'),v.stCoin],[0,false,true,null]);
+  eq('63 상태 제거 이벤트',S.log.filter(e=>e.e==='statusGone').map(e=>[e.name,e.why]),[['시험상태A','remove'],['시험상태B','remove']]);
+  const n=S.log.length;fire(1);eq('63 상태 없는 대상 변화 없음',S.log.length,n);
+  eq('63 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
