@@ -1,3 +1,4 @@
+import { dispelMagic } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
@@ -886,6 +887,17 @@ function buildRule(row) {
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
+  }
+  if(trigger==='on_destroy'&&target==='enemy_hand_all'&&op==='modify_upkeep'&&d==='instant'&&cond==='적 핸드 디스펠 타입 마법'&&value==='무소울=+2'){
+    const make=(c,me,H)=>{
+      const Q=c.S.players[1-me.owner];let n=0;
+      for(const h of handCards(Q)){
+        if(c.S.cards[h.id]?.t!=='M'||!dispelMagic.has(h.id))continue;
+        h.costAdd=(h.costAdd||0)+2;H.ev({e:'handFx',p:Q.i,id:h.id,op});n++;
+      }
+      return n;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
   }
   if(trigger==='on_destroy'&&target==='both_sides'&&op==='transform_card'&&d==='instant'&&cond==='아이템이 아닌 핸드카드; 파괴된 유닛 속성'&&value==='핸드 카드 1을 속성별 지정 아이템으로 교체'){
     const names={암흑:'속임수의반지',불:'트리플스피어',물:'지혜의투구',숲:'플로라의반지',금속:'유리가면',대지:'대지의건틀렛',빛:'영광의망토'};

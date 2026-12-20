@@ -3515,4 +3515,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('102 높은 레벨 건너뛰고 현재 낮아진 레벨의 카드 복제',[P.field[3]?.card.id,Q.hand[3]===h],['V',true]);
 
 }
+// 묶음 103: 실제 DB 분류의 디스펠 마법만 무소울 비용 증가.
+{
+  const {runSkills}=await import('../effects.js');
+  const {dispelMagic}=await import('../data/card-types.js');
+  const [a,b]=[...dispelMagic];
+  const r=['on_destroy','적 핸드 디스펠 타입 마법','enemy_hand_all','modify_upkeep','무소울=+2','instant','TEST103',''];
+  const S=setup();S.cards={...T,[a]:{...T.A2,cost:{a:{불:1},t:1}},[b]:{...T.A2,cost:{a:{물:2},t:2}}};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=card(a),y=card(b),z=card('A2'),w=card('V');
+  P.hand=[card(a),null,null,null,null,null];Q.hand=[x,null,y,z,w,null];y.costAdd=1;
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('103 실제 분류의 적 마법만 대상',[supported(r,'U'),x.costAdd,y.costAdd,z.costAdd,w.costAdd,P.hand[0].costAdd],[true,2,3,undefined,undefined,undefined]);
+  fire();eq('103 반복 비용 누적 및 원래 속성 비용 보존',[x.costAdd,y.costAdd,S.cards[a].cost,S.cards[b].cost],[4,5,{a:{불:1},t:1},{a:{물:2},t:2}]);
+  eq('103 데이터 분류 수',dispelMagic.size,103);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
