@@ -2823,6 +2823,12 @@ function boardAction(row) {
   if(trigger==='activated'&&target==='enemy_hand_all'&&op==='transform_card'&&cond==='적군 핸드 마법;무속성 마법 제외'&&value==='암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이'&&dur==='permanent'&&value.split(';').every(x=>cardArg(x.split('=')[1],'M')))return 'attributeMagic';
   if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
   if(trigger==='activated'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&!cond&&value==='ap=-(바로 앞 적 유닛의 마법 쓰기 전 HP) 를 각 적 유닛에게(맨 앞 유닛 제외); 모든 적 유닛 동시 계산'&&dur==='n_turns:1')return 'chainAp';
+  if(trigger==='activated'&&dur==='n_turns:1'){
+    if(op==='modify_stats'&&target==='all_enemies'&&cond==='적군 필드에 킬 수 1 이상인 유닛 존재'&&value==='ap=-2;dp=-2;hp=-1')return 'killGateDebuff';
+    if(op==='apply_status'&&target==='all_enemies'&&cond==='적군 유닛 레벨≥4; HP>AP'&&value==='status=행동불능')return 'largeHpStun';
+    if(op==='set_stats'&&target==='both_sides'&&cond==='아군·적군 아이템 미착용 유닛'&&value==='양 진영 각 대상의 DP=자신의 AP')return 'noItemDefense';
+    if(op==='set_symbol'&&target==='all_allies'&&cond==='아군 필드 마법 유닛 전체'&&value==='dp=★3')return 'magicDefense';
+  }
   if(trigger==='activated'&&dur==='n_turns:1'&&target==='all_enemies'){
     if(op==='set_stats'&&cond==='적군 HP ≥ 5'&&value==='hp=floor(현재 HP/2)')return 'halfEnemyHp';
     if(op==='modify_stats'&&!cond&&value==='ap/dp=-(특수기술 보유 적군 필드 유닛 수)')return 'skillCountDebuff';
@@ -2831,6 +2837,9 @@ function boardAction(row) {
     if(op==='set_stats'&&cond==='적군 필드 유닛 레벨≥6'&&value==='ap=0;dp=0')return 'highLevelZero';
   }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='generate_soul'&&target==='own_player'&&cond==='생성량=아군 LP 수;적용 시점=다음 턴'&&value==='type=무소울;count=+아군 LP;when=next_turn')return 'lpNextSoul';
+  if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=아군·적군 핸드 빈 공간 수 합;대상=이름 글자 수가 가장 긴 적군 유닛 전체'&&value==='damage=아군·적군 핸드 빈 공간 수 합;order=HP')return 'longestNameHp';
+  if(op==='transform_card'&&target==='all_enemies'&&cond==='아이템 장착 적군 유닛'&&value==='card=순수한영혼'&&cardArg('순수한영혼','U'))return 'itemTransform';
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='hp=floor(아군 백필드 지형 수/2)')return 'earthquakeHp';
   if(op==='destroy'&&target==='both_sides'&&cond==='대상=아군·적군 필드의 레벨 3 또는 4 유닛'&&!value)return 'levelThreeFour';
   if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=아군 필드 숲속성 유닛 1·2·3의 AP 합;적군 필드 유닛 1부터'&&value==='damage=아군 숲속성 유닛 1·2·3 AP 합;order=AP→DP→HP;start=적군 1')return 'forestChain';
@@ -2859,6 +2868,28 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='killGateDebuff'||action==='largeHpStun'||action==='noItemDefense'||action==='magicDefense'||action==='longestNameHp'){
+    const E=fieldU(foe),A=fieldU(me),len=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
+    let T=E,value=row[4];
+    if(action==='killGateDebuff'&&!E.some(u=>u.kills>=1))return {ok:false,n:0,killed:0};
+    if(action==='largeHpStun')T=E.filter(u=>u.lv>=4&&H.stat(u,'hp')>H.stat(u,'ap'));
+    if(action==='noItemDefense')T=[...A,...E].filter(u=>!u.item);
+    if(action==='magicDefense')T=A.filter(u=>(cdOf(c,u).eq||[]).includes('마법'));
+    if(action==='longestNameHp'){
+      const max=Math.max(0,...E.map(len));T=E.filter(u=>len(u)===max);value='hp='+(HAND_SIZE*2-handCount(me)-handCount(foe));
+    }
+    const values=T.map(u=>action==='noItemDefense'?'dp='+Math.max(0,H.stat(u,'ap')):value);
+    for(const [i,u] of T.entries())apply(S,H,u,row[3],values[i],row[5],ctx);
+    return {ok:true,n:T.length,killed:T.filter(u=>S.players[u.owner].field[u.slot]!==u).length};
+  }
+  if(action==='lpNextSoul'){
+    me.nextSoul.t+=Math.max(0,me.lp);return {ok:true,n:1,killed:0};
+  }
+  if(action==='itemTransform'){
+    const id=cardArg('순수한영혼','U'),T=fieldU(foe).filter(u=>u.item);
+    for(const u of T)H.transform(u,id);
+    return {ok:true,n:T.length,killed:0};
+  }
   if(action==='halfEnemyHp'||action==='skillCountDebuff'||action==='handMagicHp'||action==='prefixLevelDebuff'||action==='highLevelZero'||action==='earthquakeHp'){
     const T=fieldU(foe),skills=T.filter(u=>!u.noAbility&&hasSkill(c,u)).length,
       maxMagic=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id].t==='M').map(h=>h.lvOv??S.cards[h.id].lv??0));

@@ -3670,4 +3670,23 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[6]);eq('111 양측 레벨3 파괴',[P.field[0],Q.field[0],Q.field[2]===v],[null,null,true]);
   eq('111 일곱 마법 지원',ids.map(id=>supported(real[id][0],'M')),Array(7).fill(true));
 }
+// 묶음 112: 조건, 기호, 다음 턴 소울 및 교체.
+{
+  const {runEffects,stunned}=await import('../effects.js');
+  const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00324','M00596','M00620','M01077','M01000','M01003','M00509'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'긴 유닛 이름',lv:4,st:'4 / 1 / 20',eq:['마법']},V:{...T.V,n:'짧음',lv:3,st:'2 / 2 / 20'},PURE:{...T.V,n:'순수한영혼'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'U',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],y=Q.field[1],z=Q.field[2];
+  const H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},transform:(u,id)=>{Q.field[u.slot]={...u,card:card(id)};}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire(ids[0]);eq('112 킬 없으면 불발',stat(x,'ap'),4);x.kills=1;fire(ids[0]);eq('112 킬 조건 전체 감소',[stat(x,'ap'),stat(y,'hp')],[2,19]);
+  fire(ids[1]);eq('112 레벨4 HP>AP 행동불능',[stunned(x),stunned(y),stunned(z)],[true,false,true]);
+  v.item=card('I');fire(ids[2]);eq('112 아이템 없는 유닛 DP=AP',[stat(u,'dp'),stat(v,'dp'),stat(x,'dp')],[4,2,2]);
+  fire(ids[3]);eq('112 마법계열 DP 고정',[stat(u,'dp'),symOf(u,'dp'),symOf(v,'dp')],[3,'★','']);
+  P.lp=4;P.nextSoul={a:{},t:0};fire(ids[4]);eq('112 LP만큼 다음 턴',[P.nextSoul.t,P.soul.t],[4,7]);
+  P.hand=[card('V'),null,null,null,null,null];Q.hand=[card('V'),card('V'),null,null,null,null];fire(ids[5]);eq('112 최장 이름 동률 HP 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,19,10]);
+  x.item=card('I');fire(ids[6]);eq('112 아이템 장착만 교체',[Q.field[0].card.id,Q.field[1]===y,Q.field[2]===z],['PURE',true,true]);
+  eq('112 일곱 마법 지원',ids.map(id=>supported(real[id][0],'M')),Array(7).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
