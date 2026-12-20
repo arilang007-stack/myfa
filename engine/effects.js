@@ -706,7 +706,7 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
-  if(trigger==='on_destroy'&&target==='slot_enchant'&&op==='destroy'&&d==='instant'&&!cond&&value==='적 필드 슬롯의 인첸트 1'){
+  if(trigger==='on_destroy'&&target==='slot_enchant'&&op==='destroy'&&d==='instant'&&!cond&&/^적필드슬롯(?:의)?인첸트1(?:파괴)?$/.test(value.replace(/\s+/g,''))){
     const make=(c,me,H)=>{
       const P=c.S.players[1-me.owner],slot=c.fx.foeSlot??c.foe?.slot;
       if(c.foe?.owner!==P.i||!Number.isInteger(slot))return 0;
