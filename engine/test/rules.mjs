@@ -3168,4 +3168,31 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const f=run('적군 필드 유닛1 AP≤5','enemy_field_unit_1','destroy','','instant',(P,Q,a,b,x)=>{x.mods.push({s:'ap',d:-1,until:'turn'});});
   eq('84 첫 유닛 경계 포함',[f.ok,f.alive],[true,[false,true]]);
 }
+// 묶음 85: 진영별 자원 수량 비교 및 마주보는 슬롯 참조.
+{
+  const {runEffects}=await import('../effects.js');
+  const run=(cond,target,op,value,dur,prepare)=>{
+    const r=['activated',cond,target,op,value,dur,'TEST85',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 12',eq:['마법']},V:{...T.V,st:'6 / 5 / 12'},K:{...T.K,st:'2 / 1 / 12',eq:['장비']}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'U',1);put(S,1,'V',2);const P=S.players[0],Q=S.players[1],a=P.field[0],b=P.field[2],x=Q.field[0],y=Q.field[1],z=Q.field[2];
+    x.lv=3;y.lv=4;z.lv=4;P.soul={a:{불:1},t:3};Q.soul={a:{불:2},t:5};
+    if(prepare)prepare(P,Q,a,b,x,y,z);
+    runEffects(S,{stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;p.grave.push(u.card);}},'A2',0,['activated'],{src:'A2'});
+    return {ok:supported(r,'M'),ap:[a,b,x,y,z].map(u=>stat(u,'ap')),dmg:[a,b,x,y,z].map(u=>u.dmg),alive:[0,1,2].map(i=>Q.field[i]!==null)};
+  };
+  const a=run('대상=아군 필드 마법 능력 유닛과 같은 슬롯의 적군 유닛','all_enemies','set_stats','ap=0','n_turns:1');
+  eq('85 같은 물리 슬롯 및 능력 조건',[a.ok,a.ap],[true,[3,2,0,3,6]]);
+  const b=run('','all_allies','set_stats','ap=적군 필드 최고 AP','n_turns:1');
+  eq('85 상대 최고 공격력 적용',[b.ok,b.ap],[true,[6,6,6,3,6]]);
+  const b0=run('','all_allies','set_stats','ap=적군 필드 최고 AP','n_turns:1',(P,Q)=>Q.field.fill(null));
+  eq('85 적 없으면 변화 없음',[b0.ok,b0.ap.slice(0,2)],[true,[3,2]]);
+  const c=run('아군 필드 유닛 수=아군 남은 무소울 수','all_enemies','destroy','selection=적군 필드 최고 레벨 유닛1','instant');
+  eq('85 무소울 비교와 최고 레벨 동률 앞쪽',[c.ok,c.alive],[true,[true,false,true]]);
+  const c0=run('아군 필드 유닛 수=아군 남은 무소울 수','all_enemies','destroy','selection=적군 필드 최고 레벨 유닛1','instant',(P)=>P.soul.t=4);
+  eq('85 조건 불충족',[c0.ok,c0.alive],[true,[true,true,true]]);
+  const d=run('적군 필드 유닛 DP=적군 남은 소울 수','all_enemies','destroy','selection=DP와 적군 남은 소울 수가 같은 유닛 전체','instant');
+  eq('85 적 총 소울 수와 대상 DP',[d.ok,d.alive],[true,[false,true,false]]);
+  const e=run('','all_enemies','deal_damage','damage=abs(대응 아군 유닛 DP-적군 유닛 DP);matching=마주보는 슬롯;order=HP','instant');
+  eq('85 대응 유닛만 피해 및 절댓값',[e.ok,e.dmg],[true,[0,0,3,0,4]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

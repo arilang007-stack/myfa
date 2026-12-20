@@ -75,6 +75,13 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='set_stats'&&target==='all_allies'&&!cond&&/^(?:ap|dp|hp)=적군 필드 최고 (?:AP|DP|HP)$/.test(v))
+    return [tr,'적군 필드 유닛 수≥1',target,op,v,...row.slice(5)];
+  if(op==='destroy'&&target==='all_enemies'&&cond.replace(/\s+/g,'')==='아군필드유닛수=아군남은무소울수'&&v==='selection=적군 필드 최고 레벨 유닛1')
+    return [tr,cond+';select(highest.level,1)',target,op,'',...row.slice(5)];
+  if(op==='destroy'&&target==='all_enemies'&&cond.replace(/\s+/g,'')==='적군필드유닛DP=적군남은소울수'&&v==='selection=DP와 적군 남은 소울 수가 같은 유닛 전체')v='';
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&v==='damage=abs(대응 아군 유닛 DP-적군 유닛 DP);matching=마주보는 슬롯;order=HP')
+    return [tr,'마주보는 아군 유닛 존재',target,op,'damage=abs(대응 아군 유닛 DP-각 대상 DP);order=HP',...row.slice(5)];
   if(op==='set_stats'&&/^(?:ap|dp|hp)=★\d+(?:;(?:ap|dp|hp)=★\d+)*$/.test(v))return [tr,cond,target,'set_symbol',v,...row.slice(5)];
   if(op==='modify_stats'&&target==='all_allies'&&cond.replace(/\s+/g,'')==='아군필드유닛이름글자수=자신의Lv'&&v.endsWith(';filter=이름 글자 수와 레벨이 같은 유닛'))
     v=v.slice(0,-';filter=이름 글자 수와 레벨이 같은 유닛'.length);
@@ -1143,6 +1150,11 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^대상=아군필드(장비|마법|야수)능력유닛과같은슬롯의적군유닛$/,m=>F((c,u)=>{const x=c.me.field[u.slot];return u.owner===c.foe.i&&x?.kind==='U'&&(cdOf(c,x).eq||[]).includes(m[1]);})],
+  [/^마주보는아군유닛존재$/,()=>F((c,u)=>u.owner===c.foe.i&&c.me.field[u.slot]?.kind==='U')],
+  [/^아군필드유닛수=아군남은무소울수$/,()=>Ck(c=>fieldU(c.me).length===Math.max(0,c.me.soul.t-Object.values(c.me.soul.a).reduce((a,b)=>a+b,0)))],
+  [/^적군필드유닛(AP|DP|HP)=적군남은소울수$/,m=>F((c,u)=>u.owner===c.foe.i&&c.H.stat(u,m[1].toLowerCase())===c.foe.soul.t)],
+
   [/^아이템착용$/,()=>F((c,u)=>u.kind==='U'&&!!u.item)],
   [/^아군필드유닛이름글자수=자신의Lv$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length===u.lv)],
   [/^아군필드유닛Lv=아군핸드카드수$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&u.lv===handCount(c.me))],
@@ -1966,6 +1978,9 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^적군필드최고(AP|DP|HP)$/, (c,u,m)=>Math.max(0,...fieldU(c.foe).map(x=>c.H.stat(x,m[1].toLowerCase())))],
+  [/^대응아군유닛(AP|DP|HP)$/, (c,u,m)=>{const x=u&&c.me.field[u.slot];return x?.kind==='U'?c.H.stat(x,m[1].toLowerCase()):0;}],
+
   [/^각유닛의보유코인수$/, (c,u)=>u?coinCount(u.coinEff||u.coin||{}):0],
   [/^각대상의필드슬롯번호$/, (c,u)=>u?c.S.players[u.owner].field.indexOf(u)+1:0],
   [/^각적군유닛의유지비와코인수의차이$/, (c,u)=>u&&u.owner===c.foe.i?Math.abs(upkeepOf(c.S,u)-coinCount(u.coinEff||u.coin||{})):0],
