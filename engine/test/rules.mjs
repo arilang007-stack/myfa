@@ -4362,4 +4362,18 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  runEffects(S,H,'U',0,['on_soul_cost'],{self:u,tick:true});statusTick(S,H);eq('155 열사 종료 후 더 변환 안 함',[upkeepOf(S,u),u.soulOv.a.불],[1,2]);
  initCards(cards,real);eq('155 전체 다섯 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
 }
+// 묶음 156: 소각장에 새 카드 복사/생성
+{
+ const {runEffects,runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['E00691','M00390','M00461','M00489','M00561','M03607','U03188','U05483'];
+ initCards(cards,real);eq('156 실제 소각장 생성 8장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(8).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);
+ put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+ P.grave=[];Q.hand=[card('U'),null,card('V'),null,null,null];
+ runEffects(S,H,ids[0],0,['on_enchant'],{slotUnit:u});eq('156 슬롯 복사',P.grave.map(h=>h.id),['U']);
+ runEffects(S,H,ids[2],0,['activated']);eq('156 적 핸드와 필드 복사',P.grave.map(h=>h.id),['U','U','V','V']);
+ P.hand=[card('V'),null,null,null,null,null];runEffects(S,H,ids[3],0,['activated']);eq('156 소각장 아래 복사',P.grave[0].id,'V');
+ const n=P.grave.length;runEffects(S,H,ids[1],0,['activated']);eq('156 필드 수 생성',P.grave.length-n,3);
+ u.kills=2;const m=P.grave.length;runEffects(S,H,ids[4],0,['activated']);eq('156 킬 수 두 배',P.grave.length-m,4);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

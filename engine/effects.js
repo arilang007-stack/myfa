@@ -203,7 +203,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row)||fieldChangePlan(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -868,6 +868,12 @@ function buildRule(row) {
     }
   }
 
+  const grave=graveCreatePlan(row);
+  if(grave&&['kills','foeLevel'].includes(grave.kind)){
+    const make=(c,me,H)=>{const n=grave.kind==='kills'?5*(me.kills||0):c.foe?.lv||0;
+      return Number.isSafeInteger(n)&&n>0?addGraveCopies(c.S,H,c.S.players[me.owner],Array(n).fill(grave.id)):0;};
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:grave.kind==='foeLevel',target:'own_player',make};
+  }
   // 필드 생성: 원문에서 지정된 카드·순서·시점이 확정된 경우만.
   if(op==='create_card'&&d==='instant'){
     const post=make=>({phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make});
@@ -2835,6 +2841,25 @@ function fieldChangePlan(row){
   }
   return null;
 }
+function graveCreatePlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(target!=='ally_discard_pile'||op!=='create_card'||dur!=='instant')return null;
+  if(tr==='on_enchant'&&!cond&&value==='card=슬롯 카드 복사;count=1')return {kind:'slot'};
+  if(tr==='activated'&&!cond){
+    if(value==='copy=적군 핸드·필드 유닛 전체;to=아군 소각장 맨 위;order=맨 앞부터')return {kind:'enemyCopy'};
+    if(value==='copy=아군 핸드 유닛 전체;to=아군 소각장 맨 아래;order=순서대로')return {kind:'handBottom'};
+    const m=value.match(/^card=([^;]+);count=(아군\+적군 필드 유닛 수|아군 전체 유닛 킬 수 합×2|1);to=(소각장 위쪽|아군 소각장 맨 위|top)$/);
+    if(m&&nameId(m[1]))return {kind:m[2],id:nameId(m[1])};
+  }
+  if(tr==='on_destroy'&&!cond&&value==='card=고스트;count=킬수x5;to=top'&&cardArg('고스트','U'))return {kind:'kills',id:cardArg('고스트','U')};
+  if(tr==='on_kill'&&cond==='적 유닛 파괴'&&value==='card=죽음의대지;count=파괴된 적 유닛 레벨'&&cardArg('죽음의대지','L'))return {kind:'foeLevel',id:cardArg('죽음의대지','L')};
+  return null;
+}
+function addGraveCopies(S,H,P,ids,bottom=false){
+  const cards=ids.filter(id=>S.cards[id]).map(id=>({id,k:S.uid++,made:true}));
+  if(bottom)P.grave.unshift(...cards);else for(const h of cards)P.grave.push(h);
+  H.ev({e:'toGrave',p:P.i,n:cards.length});return cards.length;
+}
 function magicSupported(row) {
   if(nextUnitsByHand(row))return true;
   if(row[0]==='on_enchant'&&row[2]==='slot_unit'&&row[3]==='equip_card'&&row[4]==='item=랜덤'&&row[5]==='while_equipped'&&row[1]==='슬롯 유닛이 아이템 미장착')return true;
@@ -3985,6 +4010,16 @@ function runBoardAction(S, H, owner, row, c, ctx) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  const grave=graveCreatePlan(row);
+  if(grave){
+    let ids=[];
+    if(grave.kind==='slot'){const u=ctx.slotUnit;if(u&&u.owner===owner&&me.field[u.slot]===u)ids=[u.card.id];}
+    else if(grave.kind==='enemyCopy')ids=[...handCards(foe).filter(h=>S.cards[h.id].t==='U').map(h=>h.id),...fieldU(foe).map(u=>u.card.id)];
+    else if(grave.kind==='handBottom')ids=handCards(me).filter(h=>S.cards[h.id].t==='U').map(h=>h.id);
+    else {const n=grave.kind==='1'?1:grave.kind==='아군+적군 필드 유닛 수'?fieldU(me).length+fieldU(foe).length:grave.kind==='아군 전체 유닛 킬 수 합×2'?2*fieldU(me).reduce((a,u)=>a+(u.kills||0),0):0;
+      if(Number.isSafeInteger(n)&&n>0)ids=Array(n).fill(grave.id);}
+    return {ok:true,n:addGraveCopies(S,H,me,ids,grave.kind==='handBottom'),killed:0};
+  }
   const change=fieldChangePlan(row);
   if(change){
     const no={ok:true,n:0,killed:0},yes={ok:true,n:1,killed:0};
