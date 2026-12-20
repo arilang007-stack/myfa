@@ -2830,6 +2830,10 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='slot_unit'&&op==='move_card'&&dur==='instant'&&((cond==='자신보다 레벨 높고 능력 같은 아군 필드 유닛1'&&value==='swap_with=조건 맞는 아군 필드 유닛1')||(!cond&&value==='swap_with=아군 필드 최고 AP 유닛1')))return 'slotAllySwap';
+    if(target==='ally_hand_all'&&op==='create_card'&&cond==='수=슬롯 유닛 불 유소울 수'&&value==='card=산불;count=슬롯 불유소울 수'&&dur==='instant'&&cardArg('산불','M'))return 'slotFireHand';
+    if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='슬롯 유닛이 물속성'&&value==='dp=-슬롯 유닛 HP'&&dur==='n_turns:1')return 'slotWaterDefenseCut';
+    if(target==='slot_unit'&&op==='deal_damage'&&!cond&&value==='staged=킬수×레벨'&&dur==='instant')return 'slotKillLevelDamage';
     if(target==='all_enemies'&&op==='modify_stats'&&!cond&&value==='ap=+슬롯AP;dp=+슬롯DP;hp=+슬롯HP;scope=아이템 장착 유닛'&&dur==='n_turns:1')return 'slotEquippedBoost';
     if(target==='slot_card'&&op==='destroy'&&cond==='적 1번 슬롯 맨 위가 대지의주머니; 슬롯 카드가 마법'&&!value&&dur==='instant')return 'slotPouchKill';
     if(target==='slot_unit'&&op==='set_stats'&&cond==='공방체 중 턴 십의자리 또는 일의자리와 같은 수치'&&value==='matching_stats=0'&&dur==='n_turns:1')return 'slotMatchingDigits';
@@ -2998,6 +3002,24 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotAllySwap','slotFireHand','slotWaterDefenseCut','slotKillLevelDamage'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotAllySwap'){
+      if(u.owner!==owner)return {ok:false,n:0,killed:0};
+      const T=fieldU(me),eqKey=v=>[...(cdOf(c,v).eq||[])].sort().join('|'),v=row[1]?T.find(v=>v.lv>u.lv&&eqKey(v)===eqKey(u)):T.reduce((best,v)=>!best||H.stat(v,'ap')>H.stat(best,'ap')?v:best,null);
+      if(!v||v===u)return {ok:false,n:0,killed:0};
+      const a=u.slot,b=v.slot;me.field[a]=v;me.field[b]=u;v.slot=a;u.slot=b;H.ev({e:'swap',p:owner,slots:[a,b]});return {ok:true,n:2,killed:0};
+    }
+    if(action==='slotFireHand'){
+      const count=fieldSoulBase(S,u).a.불||0,id=cardArg('산불','M');for(;n<count&&!handFull(me);n++)handAdd(me,{id,k:S.uid++,made:true});return {ok:!!n,n,killed:0};
+    }
+    if(action==='slotWaterDefenseCut'){
+      const v=fieldU(foe)[0];if(cdOf(c,u).at!=='물'||!v)return {ok:false,n:0,killed:0};
+      apply(S,H,v,row[3],'dp=-'+Math.max(0,H.stat(u,'hp')),row[5],ctx);return {ok:true,n:1,killed:0};
+    }
+    apply(S,H,u,'deal_damage','damage='+Math.max(0,(u.kills||0)*u.lv)+';order=AP→DP→HP','instant',ctx);
+    return {ok:true,n:1,killed:S.players[u.owner].field[u.slot]===u?0:1};
+  }
   if(['slotEquippedBoost','slotPouchKill','slotMatchingDigits','slotElfVine','slotKinBoost'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!==(action==='slotPouchKill'?'M':'U')||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotPouchKill'){

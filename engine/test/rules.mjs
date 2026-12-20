@@ -3988,4 +3988,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[1],m);eq('131 맨 위 지정 인첸트 없을 때',P.field[2],m);Q.ench[0].push({card:card('POUCH')});fire(ids[1],m);eq('131 지정 인첸트 마법 파괴',P.field[2],null);
   eq('131 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 132: 슬롯 교환과 소울·킬 계수
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00036','E00167','E00178','E00180','E00212'];const S=setup();
+  S.cards={...T,U:{...T.U,eq:['야수'],at:'물',lv:3,cost:{a:{불:2},t:3},st:'4 / 2 / 12'},V:{...T.V,eq:['야수'],lv:4,st:'5 / 1 / 10'},K:{...T.K,eq:['장비'],lv:5,st:'8 / 1 / 9'},FIRE:{...T.A2,n:'산불'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'V',2);put(S,0,'K',4);act(S,{t:'ready'});put(S,1,'V',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[2],w=P.field[4],x=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u});
+  v.acted=true;fire(ids[0]);eq('132 동일 능력 높은 레벨 교환',[u.slot,v.slot,v.acted,P.field[0]===v],[2,0,true,true]);
+  fire(ids[2]);eq('132 최고 AP와 교환',[u.slot,w.slot,P.field[4]===u],[4,2,true]);
+  P.hand=Array(6).fill(null);fire(ids[1]);eq('132 불 유소울2 산불 생성',[P.hand[0]?.id,P.hand[1]?.id,P.hand[2]],['FIRE','FIRE',null]);
+  fire(ids[3]);eq('132 물 슬롯 HP12 적 DP 감소',stat(x,'dp'),-11);
+  u.kills=3;fire(ids[4]);eq('132 킬3 레벨3 공방체 9 단계 피해',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,0,9]);
+  eq('132 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
