@@ -3377,4 +3377,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   u.mods=[];statusTick(S,H);eq('94 상태 만료',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp'),u.st.length],[1,0,9,0]);
   P.hand=Array.from({length:6},()=>card('V'));for(let j=1;j<5;j++)P.field[j]={...u,card:card('V'),slot:j};giveStatus(S,H,u,'클랜',3,'U','TEST94');eq('94 열 장 상한',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[5,3,12]);
 }
+// 묶음 95: 처치시 장착 및 마법 카드 생성.
+{
+  const {runSkills}=await import('../effects.js');
+  const a=['on_kill','적 1 파괴','self','equip_card','칼(아이템)','instant','TEST95A',''];
+  const b=['on_kill','적 1 파괴; 대상 아이템 미착용','enemy_field_unit_1','equip_card','칼','instant','TEST95B',''];
+  const c=['on_kill','적 1 파괴','last_ally_field_unit','create_card','공2; 행동불능','instant','TEST95C',''];
+  const S=setup();S.effects={U:[a,b,c]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);put(S,1,'V',3);
+  const P=S.players[0],Q=S.players[1],u=P.field[0];Q.field[0].acted=true;Q.field[1].item=card('I');
+  const H={stat,ev:e=>S.log.push(e),equip:(x,id)=>{x.item=card(id);}};
+  const fire=()=>runSkills(S,H,u,null,['on_kill'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('95 세 효과 지원',[a,b,c].map(r=>supported(r,'U')),[true,true,true]);
+  eq('95 자기 장착 및 첫 행동가능 미착용 적',[u.item?.id,Q.field[0].item,Q.field[2].item?.id,Q.field[3].item],[ 'I',null,'I',null]);
+  eq('95 맨 뒤 마법은 행동불능 및 빈 슬롯 유지',[P.field[1],P.field[3]?.card.id,P.field[3]?.acted],[null,'A2',true]);
+  fire();eq('95 다음 적 선택 및 마지막 위치',[Q.field[3].item?.id,P.field[4]?.card.id],['I','A2']);
+  while(P.field.findLastIndex(Boolean)<P.field.length-1)fire();
+  const n=P.field.filter(Boolean).length;fire();eq('95 맨 뒤 빈칸 없으면 불발',P.field.filter(Boolean).length,n);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

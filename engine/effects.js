@@ -796,6 +796,33 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_kill'&&d==='instant'){
+    const cc=cond.replace(/\s+/g,'');
+    const item=value.match(/^([^();]+)\(아이템\)$/);
+    if(target==='self'&&op==='equip_card'&&cc==='적1파괴'&&item&&cardArg(item[1],'I')){
+      const id=cardArg(item[1],'I');
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>H.equip(u,id)};
+    }
+    if(target==='enemy_field_unit_1'&&op==='equip_card'&&cc==='적1파괴;대상아이템미착용'&&cardArg(value,'I')){
+      const id=cardArg(value,'I'),make=(c,me,H)=>{
+        const u=fieldU(c.S.players[1-me.owner]).find(x=>!x.item&&!x.acted&&!stunned(x));if(!u)return 0;
+        H.equip(u,id);return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+    if(target==='last_ally_field_unit'&&op==='create_card'&&cc==='적1파괴'&&/^[^;]+; 행동불능$/.test(value)){
+      const id=cardArg(value.split(';')[0],'M');
+      if(id){
+        const make=(c,me,H)=>{
+          const P=c.S.players[me.owner],F=P.field,slot=F.findLastIndex(Boolean)+1;
+          if(slot>=F.length)return 0;
+          F[slot]={kind:'M',card:{id,k:c.S.uid++,made:true},owner:me.owner,slot,lv:c.S.cards[id].lv||0,acted:true,placedTurn:c.S.turn};
+          H.ev({e:'magicMade',p:P.i,id,slot});return 1;
+        };
+        return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+      }
+    }
+  }
   if(trigger==='on_destroy'&&target==='slot_enchant'&&op==='destroy'&&d==='instant'&&!cond&&/^적필드슬롯(?:의)?인첸트1(?:파괴)?$/.test(value.replace(/\s+/g,''))){
     const make=(c,me,H)=>{
       const P=c.S.players[1-me.owner],slot=c.fx.foeSlot??c.foe?.slot;
