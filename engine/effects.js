@@ -894,7 +894,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   if (op === 'remove_ability') return /^(섀도우·히어로·강화능력·상태부여|능력 제거|유닛 능력 제거)$/.test(value) && dur.until === 'perm'
     ? { phase: 'post', run: (c, u, H) => { u.noAbility = true; H.ev({ e: 'abilityGone', p: u.owner, slot: u.slot }); } } : 'value';
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? { phase: 'post', run: (c, u, H) => { if (!c.me.noAbility) heroPoint(c.S, H, c.me.owner, value, c.me.card.id, ''); } } : 'value';   // 봉인된 유닛은 히어로 카운터 못 쌓음
-  if(op==='generate_soul'&&target==='own_player'&&['instant','n_turns:1'].includes(d0)&&((m=value.match(/^type=모든 속성(?: 유소울)?;count=\+?([1-9]\d*);when=next_turn$/))||(m=value.replace(/\s+/g,'').match(/^다음턴모든속성유소울각([1-9]\d*)$/)))&&Number.isSafeInteger(+m[1])){
+  if(op==='generate_soul'&&target==='own_player'&&['instant','n_turns:1'].includes(d0)&&((m=value.match(/^type=모든 속성(?: 유소울)?;count=\+?([1-9]\d*);when=next_turn$/))||(m=value.replace(/\s+/g,'').match(/^다음턴모든속성유소울각([1-9]\d*)$/))||(trigger==='on_defend'&&(m=value.replace(/\s+/g,'').match(/^모든속성유소울각\+([1-9]\d*)$/))))&&Number.isSafeInteger(+m[1])){
     const n=+m[1];
     return {phase:'pre',run:c=>{
       const a=c.S.players[c.me.owner].nextSoul.a;

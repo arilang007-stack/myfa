@@ -4789,4 +4789,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,empty=false)=>{const S=setup();S.effects={A2:real[id]};if(!empty){put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);put(S,0,'V',3);}act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const P=S.players[0],Q=S.players[1],a=P.field[0],arr=[...P.field.slice(0,4),...Q.field.slice(0,2)].filter(Boolean),stats=u=>['ap','dp','hp'].map(k=>stat(u,k));if(a)a.base={ap:7,dp:4,hp:8};const before=arr.map(stats);runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated']);return [before,arr.map(stats)];};
  let [before,after]=fire(ids[0]);eq('208 적 첫 유닛만 복제',after,before.map((v,i)=>i===4?before[0]:v));[before,after]=fire(ids[1]);eq('208 아군 둘 셋만 복제',after,before.map((v,i)=>i===1||i===2?before[0]:v));[before,after]=fire(ids[0],true);eq('208 원본 없음 미발동',after,before);
 }
+// 묶음 209: 방어시 다음 턴 모든 속성 유소울
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U00941','U03486'];initCards(cards,real);eq('209 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=id=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],before=JSON.stringify(P.soul);P.nextSoul={a:{불:2},t:3};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',{ap0:new Map([[u,0]]),lost:new Map()});return [P.nextSoul,JSON.stringify(P.soul)===before];};
+ for(const id of ids)eq('209 방어시 다음턴 7속성 '+id,fire(id),[{a:{불:3,물:1,숲:1,금속:1,대지:1,빛:1,암흑:1},t:3},true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
