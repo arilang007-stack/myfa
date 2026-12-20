@@ -4170,4 +4170,24 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[2],4);eq('142 유소울3 유지4 불발',P.field[0],u);fire(ids[2],3);eq('142 유소울3 유지3 지정 교체',P.field[0].card.id,'DEMON');
   eq('142 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+
+// 묶음 143: 필드 맨 뒤 이동, 양방향 동시 교환
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['M00111','M00534','M02016','M02142','M02539'],S=setup();
+  S.cards={...T,U:{...T.U,n:'거인',race:'자이언트',lv:4},V:{...T.V,n:'작은',race:'펭귄',lv:1,st:'4 / 1 / 10'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],a=P.field[0],b=Q.field[0],d=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire(ids[0]);eq('143 첫 적 뒤 이동, 점유칸 유지',[Q.field[0]===d,Q.field[2]===b,b.slot],[true,true,2]);
+  fire(ids[1]);eq('143 양쪽 첫 유닛 동시 교환',[P.field[0]===d,Q.field[0]===b,Q.field[2]===a,d.owner,a.owner],[true,true,true,0,1]);
+  fire(ids[3]);eq('143 상태 없음 교환 실패',[P.field[0]===d,Q.field[0]===b],[true,true]);
+  b.st=[{name:'행동불능',left:1}];fire(ids[3]);eq('143 상태 조건 동시 교환',[P.field[0]===b,Q.field[2]===d,b.owner,d.owner],[true,true,0,1]);
+  P.hand=[card('V'),null,null,null,null,null];fire(ids[4]);eq('143 펭귄 DP 일치 이동',[P.field[1]===d,d.owner,d.acted],[true,0,true]);
+  // 자이언트 조건은 새 필드에서 검증
+  P.field=[a,null,null,null,null];a.owner=0;a.slot=0;Q.field=[b,null,null,null,null];b.owner=1;b.slot=0;b.st=[];
+  fire(ids[2]);eq('143 자이언트 레벨 이름 일치 이동',[P.field[1]===b,Q.field[0],b.owner,b.acted],[true,null,0,true]);
+  eq('143 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

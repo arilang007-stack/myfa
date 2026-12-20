@@ -301,7 +301,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       if(ok)for(const [k,d] of Object.entries(stats))mod(H,u,k,d,false,{until:'turn'});
       step[eid]={ok,n:ok?1:0,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:ok?1:0});continue;
     }
-    const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row)&&boardAction(row)!=='otherMonsterMagicDestroy' ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
+    const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row)&&!['otherMonsterMagicDestroy','lastStatusPair','lastPairEnd','lastPenguin'].includes(boardAction(row)) ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
     if(row[0]==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn'&&prev?.returned){
       const P=S.players[owner],L=prev.returned.filter(h=>P.hand.includes(h));
@@ -2983,6 +2983,18 @@ function boardAction(row) {
     if(op==='modify_stats'&&target==='ally_field_unit_1'&&value==='ap=+적 필드 유닛 수;hp=+적 필드 유닛 수;scope=첫 대지 유닛')return 'earthSealBuff';
   }
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='move_card'){
+    if(!cond&&target==='enemy_field_unit_1'&&value==='to=적군 필드 맨 뒤')return 'lastRotate';
+    if(!cond&&target==='ally_field_unit_1'&&value==='to=적군 필드 맨 뒤')return 'lastPair';
+    if(!cond&&target==='enemy_field_unit_1'&&value==='to=아군 필드 맨 뒤')return 'lastPairEnd';
+    if(cond==='아군 필드 유닛1에 상태 없음; 적군 필드 유닛1에 상태 있음'){
+      if(target==='ally_field_unit_1'&&value==='적군 필드 맨 뒤로 이동')return 'lastStatusPair';
+      if(target==='enemy_field_unit_1'&&value==='아군 필드 맨 뒤로 이동')return 'lastPairEnd';
+    }
+    if(!cond&&target==='all_enemies'&&value==='아군 자이언트 유닛1 레벨 미만 및 이름수 일치; 아군 필드 맨 뒤; 행동불능')return 'lastGiant';
+    if(cond==='아군 핸드·필드 유닛 모두 펭귄 종족; 아군 필드 펭귄 유닛1 이상'&&target==='enemy_field_unit_1'&&value==='DP가 아군 필드 펭귄 종족 유닛 수와 같은 적 유닛을 아군 필드 맨 뒤로 이동; 행동불능')return 'lastPenguin';
+  }
+
   if(op==='transform_card'&&target==='all_enemies'&&cond==='적군 필드 유닛 무소울 비용≥4'&&value==='card=아포칼리움;filter=무소울 비용 4 이상'&&cardArg('아포칼리움','U'))return 'neutralCostTransform';
   if(op==='discard_card'&&target==='enemy_hand_all'&&cond==='아군 핸드 카드 수=적군 핸드 카드 수'&&value==='target=적군 핸드 전체')return 'equalHandDiscard';
   if(op==='create_card'&&target==='ally_empty_slot'&&cond==='적군 필드 카드1 레벨<아군·적군 핸드 카드 수 합'&&value==='적 필드 카드1 복사; 아군 필드 맨 뒤; 행동불능')return 'fieldFirstCopyLast';
@@ -3055,6 +3067,33 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['lastRotate','lastPair','lastStatusPair','lastPairEnd','lastGiant','lastPenguin'].includes(action)){
+    const no={ok:false,n:0,killed:0},yes=n=>({ok:true,n,killed:0});
+    // 같은 점유칸을 유지하며, 첫 유닛을 제외한 카드의 상대 순서를 유지한다.
+    const replaceLast=(P,u,v)=>{const slots=P.field.flatMap((x,i)=>x?[i]:[]),cards=P.field.filter(x=>x&&x!==u).concat(v);slots.forEach((i,j)=>{const x=cards[j];P.field[i]=x;x.slot=i;x.owner=P.i;});};
+    if(action==='lastPairEnd')return c.step.pairMoved?yes(0):no;
+    if(action==='lastRotate'){
+      const u=fieldU(foe)[0];if(!u)return no;replaceLast(foe,u,u);synergy(S,null);return yes(1);
+    }
+    if(action==='lastPair'||action==='lastStatusPair'){
+      const a=fieldU(me)[0],b=fieldU(foe)[0];if(!a||!b)return no;
+      if(action==='lastStatusPair'&&(a.st?.length||!b.st?.length))return no;
+      replaceLast(me,a,b);replaceLast(foe,b,a);synergy(S,null);return {...yes(2),pairMoved:true};
+    }
+    let u;
+    if(action==='lastGiant'){
+      const a=fieldU(me).find(x=>cdOf(c,x).race==='자이언트');
+      if(a){const len=x=>Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length;u=fieldU(foe).find(x=>x.lv<a.lv&&len(x)===len(a));}
+    }else{
+      const a=fieldU(me),all=[...a.map(x=>cdOf(c,x)),...handCd(c,me).filter(x=>x.t==='U')];
+      if(a.length&&all.every(x=>x.race==='펭귄'))u=fieldU(foe).find(x=>H.stat(x,'dp')===a.length);
+    }
+    const last=me.field.findLastIndex(Boolean)+1;
+    if(!u||last>=me.field.length)return no;
+    foe.field[u.slot]=null;me.field[last]=u;u.owner=me.i;u.slot=last;u.acted=true;
+    giveStatus(S,H,u,'행동불능',1,c.src,row[6]);synergy(S,null);return yes(1);
+  }
+
   if(['slotKeepFireHandCut','slotKeepNameKill','slotKeepSoulTransform','slotKeepKindStun','slotKeepFireCoinDamage'].includes(action)){
     const u=ctx.slotUnit;if(!u||!['U','M'].includes(u.kind)||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     const k=slotEnchantKeep(S,u,owner,ctx.src);if(k===null)return {ok:false,n:0,killed:0};
