@@ -3040,4 +3040,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   for(const label of ['hp=+(상대에게 준 HP 피해의 50%(올림))','hp=+(상대에게 준 HP 데미지의 50% 올림)','hp=+(준 HP 데미지×50%, 올림)'])
     eq('75 회복량 올림 '+label,[0,1,2,3,4].map(x=>run(label,x)),[[true,9],[true,10],[true,10],[true,11],[true,11]]);
 }
+// 묶음 76: 일반 발동 유닛의 현재 수치만큼 대상 수치 증가
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_kill','적 1 파괴','next_ally_field_unit','modify_stats','ap=자신 AP만큼 증가','n_turns:1','TEST76',''];
+  const S=setup();S.cards={...T,U:{...T.U,st:'3 / 0 / 9'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],w=P.field[2];
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('76 다음 아군 유닛만 증가',[stat(u,'ap'),stat(w,'ap'),stat(v,'ap')],[3,3,0]);
+  u.mods.push({s:'ap',d:2,until:'turn'});fire();eq('76 발동 시 현재 수치 사용',stat(w,'ap'),8);
+  P.field[2]=null;fire();eq('76 대상 없음 안전',stat(u,'ap'),5);
+  eq('76 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

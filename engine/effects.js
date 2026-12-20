@@ -574,6 +574,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
       if(parts.every(Boolean)&&new Set(parts.map(x=>x[1])).size===parts.length)
         return {phase:'post',run:(c,u,H)=>{if(c.foe)for(const p of parts)mod(H,u,p[1],(p[2]==='-'?-1:1)*Math.max(0,H.stat(c.foe,p[3].toLowerCase())),false,dur);}};
     }
+    if(op==='modify_stats'&&(m=value.replace(/\s+/g,'').match(/^(ap|dp|hp)=자신(?:의)?(AP|DP|HP)만큼증가$/))){
+      const k=m[1],source=m[2].toLowerCase();
+      return {phase:trigger==='on_kill'||trigger==='on_destroy'?'post':'pre',run:(c,u,H)=>mod(H,u,k,Math.max(0,H.stat(c.me,source)),false,dur)};
+    }
     const sf = statFormula(value);                                        // 3-9: 수식 값("ap=-(자신 유지비)" 등)
     if (sf) return { phase: sf.post ? 'post' : 'pre', run: (c, u, H) => {
       for(const it of sf.items){const v=it.sg*Math.max(0,it.f(c,H));
