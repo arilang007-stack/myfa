@@ -3119,4 +3119,29 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated'],{src:'A2'});
   eq('82 HP 코인 없는 유닛별 합산 및 유효 코인 수',[a.dmg,b.dmg,c.dmg],[3,0,5]);eq('82 지원 판정',supported(r,'M'),true);
 }
+// 묶음 83: 대상별 현재 코인 수, 슬롯 번호 및 양쪽 대상 수량.
+{
+  const {runEffects}=await import('../effects.js');
+  const run=(cond,target,op,value,dur)=>{
+    const r=['activated',cond,target,op,value,dur,'TEST83',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:'2 / 3 / 12',coin:'+1C2 / +1C1 / 0',up:4},V:{...T.V,st:'2 / 3 / 12',coin:'+1C3 / +1C1 / 0',up:1},K:{...T.K,st:'2 / 3 / 12',coin:'0 / 0 / 0',up:2}};S.effects={A2:[r]};initCards(S.cards,S.effects);
+    put(S,0,'U',0);put(S,0,'K',3);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',2);put(S,1,'K',3);
+    const a=S.players[0].field[0],b=S.players[0].field[3],x=S.players[1].field[0],y=S.players[1].field[2],z=S.players[1].field[3];
+    a.coinEff={...a.coin,ap:{op:'+',per:1,n:3}};
+    runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated'],{src:'A2'});
+    return {ok:supported(r,'M'),ap:[a,b,x,y,z].map(u=>stat(u,'ap')),hp:[a,b,x,y,z].map(u=>stat(u,'hp')),dmg:[a,b,x,y,z].map(u=>u.dmg)};
+  };
+  const a=run('','all_allies','modify_stats','ap=+(각 유닛의 보유 코인 수)','n_turns:1');
+  eq('83 유효 코인 수 및 대상', [a.ok,a.ap],[true,[5,2,2,2,2]]);
+  const b=run('','all_allies','modify_stats','ap=+(각 대상의 필드 슬롯 번호)','n_turns:1');
+  eq('83 빈 슬롯 포함 번호',[b.ok,b.ap],[true,[3,6,2,2,2]]);
+  const f=run('','all_enemies','set_stats','ap=각 대상의 필드 슬롯 번호','n_turns:1');
+  eq('83 슬롯 번호 대입',[f.ok,f.ap],[true,[2,2,1,3,4]]);
+  const c=run('대상별 코인 수≤2','all_enemies','modify_stats','hp=-3','n_turns:1');
+  eq('83 코인 경계 및 적만',[c.ok,c.hp],[true,[12,12,9,12,9]]);
+  const d=run('','both_sides','modify_stats','hp=-(아군·적군 필드 유닛 수 합);sides=아군·적군 필드 전체','n_turns:1');
+  eq('83 양쪽 유닛 수',[d.ok,d.hp],[true,[7,7,7,7,7]]);
+  const e=run('','all_enemies','deal_damage','damage=각 적군 유닛의 유지비와 코인 수의 차이;order=HP','instant');
+  eq('83 유지비와 코인 차이',[e.ok,e.dmg],[true,[0,0,2,2,2]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

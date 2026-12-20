@@ -75,6 +75,8 @@ function canonicalEffectRow(row){
     if(cap)return [tr,cond,target,op,'count='+cap[1],...row.slice(5)];
   }
   let v=value;
+  if(op==='modify_stats'&&target==='both_sides'&&v.endsWith(';sides=아군·적군 필드 전체'))
+    v=v.slice(0,-';sides=아군·적군 필드 전체'.length);
   if(op==='deal_damage'&&target==='both_sides'){
     const m=v.replace(/\s+/g,'').match(/^damage=각대상(?:유닛)?(AP|DP|HP)코인수\+(AP|DP|HP)코인수;target=아군·적군필드유닛전체;order=(HP|DP→HP|AP→DP→HP)$/);
     if(m)v=`damage=각대상${m[1]}코인수+각대상${m[2]}코인수;order=${m[3]}`;
@@ -1287,6 +1289,7 @@ const COND_RULES = [
   // 공통 숫자 조건: 소유자와 대상을 분리하고, 비교값은 현재 상태에서 읽는다.
   [/^(아군|적군|적)핸드(카드)?수?(≤|<=|≥|>=|<|>|=)(\d+)(장)?$/, m => Ck(c => cmp(handCount(sideOf(c,m[1])),m[3],+m[4]))],
   [/^(아군|적군|적)필드유닛수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => Ck(c => cmp(fieldU(sideOf(c,m[1])).length,m[2],+m[3]))],
+  [/^대상별코인수(≤|<=|≥|>=|<|>|=)(\d+)$/, m=>F((c,u)=>u.kind==='U'&&cmp(coinCount(u.coinEff||u.coin||{}),m[1],+m[2]))],
   [/^(AP|DP|HP)코인수(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind === 'U' && cmp((u.coinEff || u.coin || {})[m[1].toLowerCase()]?.n || 0,m[2],+m[3]))],
   [/^(AP|DP|HP)(≤|<=|≥|>=|<|>|=)(\d+)$/, m => F((c,u) => u.kind==='U' && cmp(c.H.stat(u,m[1].toLowerCase()),m[2],+m[3]))],
   [/^(아군|적군|적)(필드)?유닛수(≤|<=|≥|>=|<|>|=)(아군|적군|적)(필드)?유닛수$/, m =>
@@ -1953,6 +1956,9 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^각유닛의보유코인수$/, (c,u)=>u?coinCount(u.coinEff||u.coin||{}):0],
+  [/^각대상의필드슬롯번호$/, (c,u)=>u?c.S.players[u.owner].field.indexOf(u)+1:0],
+  [/^각적군유닛의유지비와코인수의차이$/, (c,u)=>u&&u.owner===c.foe.i?Math.abs(upkeepOf(c.S,u)-coinCount(u.coinEff||u.coin||{})):0],
   [/^같은속성핸드유닛아이템수$/,(c,u)=>u?handCd(c,c.me).filter(d=>['U','I'].includes(d.t)&&d.at===cdOf(c,u).at).length:0],
   [/^(아군|적군|적)핸드([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>known(m[2],m[3])?handCd(c,sideOf(c,m[1])).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length:NaN],
   [/^각대상자신의이름글자수$/,(c,u)=>u?Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length:0],
