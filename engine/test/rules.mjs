@@ -3052,4 +3052,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.field[2]=null;fire();eq('76 대상 없음 안전',stat(u,'ap'),5);
   eq('76 지원 판정',supported(r,'U'),true);
 }
+// 묶음 77: 기존 공격력 수식에서 현재값 및 곱셈 기호 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,ap)=>{
+    const r=['on_attack','AP1 이상','self','set_attack_power',label,'this_attack','TEST77',''];
+    const S=setup();S.cards={...T,U:{...T.U,st:`${ap} / 0 / 9`}};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],fx={ap0:new Map([[u,ap]]),lost:new Map(),power:null};
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_attack'],'pre',fx);return [supported(r,'U'),fx.power];
+  };
+  for(const label of ['공격 AP=(현재 AP-1)*2','(자신 AP-1)×2','공격 AP=(기존 AP-1)×2'])
+    eq('77 공격력 계산 '+label,[0,1,3,5].map(ap=>run(label,ap)),[[true,null],[true,0],[true,4],[true,8]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
