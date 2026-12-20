@@ -1,3 +1,4 @@
+import { affinityPartners } from './data/affinity-partners.js';
 import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
@@ -61,6 +62,10 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='passive'&&cond==='상성 조건 충족'&&target==='affinity_partner'&&op==='modify_stats'&&row[5]==='while_equipped'&&affinityPartners[row[6]]){
+    const name=affinityPartners[row[6]];
+    return [tr,'상성카드='+name,'equipped_unit',op,value,...row.slice(5,8),[[name,'']]];
+  }
   if(tr==='on_equip'&&target==='self'&&op==='modify_stats'&&row[5]==='while_equipped'&&/^아이템=[^;=]+$/.test(cond)&&cardArg('item='+cond.slice(4),'I'))
     return ['passive','아이템 장착='+cond.slice(4),target,op,value,...row.slice(5)];
   if(tr==='passive'&&!cond&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&(value==='dp=★0'||/^ap=★\d+$/.test(value)))
@@ -1576,14 +1581,15 @@ export function synergy(S, H) {
       const plan=orPartnerPlan(row);
       if(plan){
         const item=u.item&&S.cards[u.item.id].n===plan.item,
-          duplicate=item&&(S.effects[u.item.id]||[]).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
+          duplicate=item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
         if(!duplicate&&(item||field.some(p=>p!==u&&isPartner(S,p,plan.ps)&&ready(u,p))))give(u,row);
         continue;
       }
       if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
       else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
     }
-    if (u.item) for (const row of (S.effects && S.effects[u.item.id]) || []) {
+    if (u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
+      const row=canonicalEffectRow(raw);
       const plan=itemPartnerPlan(row);
       if(plan){if(S.cards[u.item.id].n===plan.item&&isPartner(S,u,plan.ps))give(u,row);continue;}
       if (row[0] === 'passive' && row[2] === 'equipped_unit' && synSupported(row) === true && isPartner(S, u, row[8])) give(u, row);
@@ -2343,7 +2349,7 @@ function auras(S, H, all) {
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
       const row=canonicalEffectRow(raw);
-      if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
+      if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
       if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true || duplicateStatusItem(row,S.effects[u.card.id]||[])) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
       const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };

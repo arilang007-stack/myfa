@@ -135,3 +135,6 @@ AB['_need'] = abilities.HERO_NEED                 # 카드 글에 없는 필요 
 json.dump(AB, open('engine/data/abilities.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(AB), 'cards with shadow/hero', sum(len(A.get('sh', [])) for A in AB.values() if isinstance(A, dict)), 'shadows')
 print(len(out), 'cards', sum(map(len, out.values())), 'rows')
+# Refresh the derived name metadata for item affinity rows.
+import runpy
+runpy.run_path(os.path.join(os.path.dirname(__file__), 'build_affinity_partners.py'))

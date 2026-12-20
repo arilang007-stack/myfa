@@ -4659,4 +4659,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...T,A2:{...T.A2,at:'불',cost:{a:{불:1},t:2}},E3:{...T.E3,at:'물',cost:{a:{물:1},t:1}}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_destroy')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e)};P.field[0]=null;Q.hand=[card('V'),null,card('A2'),card('E3'),null,null];
  const fire=foe=>runSkills(S,H,u,foe,['on_destroy'],null,{ap0:new Map(),lost:new Map()});fire(null);eq('190 상대 없이 미발동',Q.hand[2].costOv,undefined);fire(v);eq('190 첫 대상 유소울2',[Q.hand[2].costOv,Q.hand[2].lvOv,Q.hand[2].lvPerm],[{a:{불:3},t:4},4,true]);eq('190 나머지 카드 무변화',[Q.hand[0].costOv,Q.hand[3].costOv],[undefined,undefined]);Q.hand[2]=null;fire(v);eq('190 인첸트 유소울2',Q.hand[3].costOv,{a:{물:3},t:3});
 }
+// 묶음 191: 원문 명시 상성 상대 데이터 연결
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00965','I00966','I00967','I00968','I00973','I00975'];initCards(cards,real);eq('191 실제 6장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(6).fill(true));
+ const S=setup();S.cards={...T,U:{...T.U,n:'골렘제작자'},I:cards.I00967};S.effects={U:real.U03086,I:real.I00967};put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1],a=stat(u,'ap'),b=stat(v,'ap');u.item=card('I');v.item=card('I');synergyCheck(S);eq('191 명시 상성만 및 중복 방지',[stat(u,'ap'),stat(v,'ap')],[a+1,b]);u.item=null;synergyCheck(S);eq('191 장착 해제',stat(u,'ap'),a);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
