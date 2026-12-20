@@ -3494,4 +3494,25 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   act(B,{t:'ready'});act(B,{t:'ready'});
   const logs=B.log.filter(e=>e.e==='disenchant'||e.e==='enchant');eq('101 실제 페이즈에서 먼저 제거 후 아래 발동',logs.map(e=>[e.e,e.id]),[['disenchant','E3'],['enchant','E2']]);
 }
+// 묶음 102: 파괴시 다른 유닛 피해, 이름 비교 회수, 레벨 비교 복제.
+{
+  const {runSkills}=await import('../effects.js');
+  const a=['on_destroy','자신을 파괴한 유닛 제외; 듀얼 아닌 아군 핸드 대지 지형 수','all_enemies','deal_damage','damage=듀얼이 아닌 아군 핸드 대지 지형 수;type=physical','instant','TEST102A',''];
+  const b=['on_destroy','자신과 이름 수 동일; 전투 유닛 제외','enemy_hand_card_one','move_card','적 필드 유닛 1을 적 핸드 빈 공간으로 이동','instant','TEST102B',''];
+  const c=['on_destroy','대상 상대 유닛 레벨 ≤ 자신 레벨','ally_field_unit_1','create_card','상대 핸드 유닛 1 복사','instant','TEST102C',''];
+  const S=setup();S.cards={...T,U:{...T.U,n:'두 글',lv:2,st:'2 / 1 / 12'},V:{...T.V,n:'두자',lv:3,st:'1 / 1 / 12'},K:{...T.K,n:'한자',lv:1,st:'1 / 1 / 12'},L:{...T.L,at:'대지',prod:{a:{대지:1},t:1}},LD:{...T.L,at:'대지',prod:{a:{대지:1,물:1},t:2}}};S.effects={U:[a,b,c]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'K',1);put(S,1,'V',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[1],z=Q.field[2];P.field[0]=null;y.item=card('I');
+  P.hand=[card('L'),card('LD'),card('L'),null,null,null];const h=card('V');h.lvOv=1;Q.hand=[card('I'),null,card('V'),h,null,null];
+  const H={stat,ev:e=>S.log.push(e),summon:(p,id,slot)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i};}};
+  runSkills(S,H,u,x,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('102 듀얼 제외 수량 및 전투 상대 제외',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[12,11,11]);
+  eq('102 글자 수 비교 대상만 빈 핸드 슬롯으로 회수',[Q.field[1],Q.hand[1]?.id,Q.grave.at(-1)?.id,Q.field[0]===x],[null,'K','I',true]);
+  eq('102 현재 핸드 레벨 비교 후 실제 복제 및 원본 유지',[P.field[2]?.card.id,Q.hand[3]===h,P.field[0],Q.hand[2]?.id],['K',true,null,'V']);
+  eq('102 세 효과 지원',[a,b,c].map(r=>supported(r,'U')),[true,true,true]);
+  S.effects={U:[c]};initCards(S.cards,S.effects);Q.hand[1]=null;
+  runSkills(S,H,u,x,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  eq('102 높은 레벨 건너뛰고 현재 낮아진 레벨의 카드 복제',[P.field[3]?.card.id,Q.hand[3]===h],['V',true]);
+
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

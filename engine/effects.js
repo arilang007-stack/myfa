@@ -914,6 +914,35 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='all_enemies'&&op==='deal_damage'&&d==='instant'&&cond==='자신을 파괴한 유닛 제외; 듀얼 아닌 아군 핸드 대지 지형 수'&&value==='damage=듀얼이 아닌 아군 핸드 대지 지형 수;type=physical'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner],Q=c.S.players[1-me.owner];
+      const n=handCd(c,P).filter(x=>x.t==='L'&&x.at==='대지'&&Object.keys(x.prod?.a||{}).length<=1).length;
+      const ts=fieldU(Q).filter(u=>u!==c.foe);
+      for(const u of ts)apply(c.S,H,u,op,'physical_damage='+n,'instant',{});
+      return ts.length;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
+  if(trigger==='on_destroy'&&target==='enemy_hand_card_one'&&op==='move_card'&&d==='instant'&&cond==='자신과 이름 수 동일; 전투 유닛 제외'&&value==='적 필드 유닛 1을 적 핸드 빈 공간으로 이동'){
+    const make=(c,me,H)=>{
+      const Q=c.S.players[1-me.owner];if(handFull(Q))return 0;
+      const size=u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length;
+      const u=fieldU(Q).find(x=>x!==c.foe&&size(x)===size(me));if(!u)return 0;
+      Q.field[u.slot]=null;if(u.item){Q.grave.push(u.item);H.ev({e:'itemGone',p:Q.i,id:u.item.id});}
+      handAdd(Q,{id:u.card.id,k:c.S.uid++});synergy(c.S,null);H.ev({e:'bounce',p:Q.i,id:u.card.id});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
+  if(trigger==='on_destroy'&&target==='ally_field_unit_1'&&op==='create_card'&&d==='instant'&&cond==='대상 상대 유닛 레벨 ≤ 자신 레벨'&&value==='상대 핸드 유닛 1 복사'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner],Q=c.S.players[1-me.owner];
+      const h=handCards(Q).find(h=>{const d=c.S.cards[h.id];return d?.t==='U'&&(h.lvOv??d.lv??0)<=me.lv;});
+      const slot=P.field.findIndex((u,i)=>i>me.slot&&!u);
+      if(!h||slot<0)return 0;H.summon(P,h.id,slot,{});return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'&&
       cond.replace(/\s+/g,'')==='최대2개;아군핸드빈공간있음'&&
       value.replace(/\s+/g,'')==='소각장맨위유닛최대2장을아군핸드빈공간'){
