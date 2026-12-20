@@ -3562,4 +3562,25 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.soul={a:{불:9},t:9};act(S,{t:'summon',h:2,slot:1});const v=P.field[1];eq('105 필드에 감소 레벨·유지비 반영',[v.lv,upkeepOf(S,v)],[1,0]);
   act(S,{t:'ready'});act(S,{t:'ready'});eq('105 다음 턴 원래 레벨·유지비',[v.lv,upkeepOf(S,v),v.card.episodeBack],[4,2,undefined]);
 }
+// 묶음 106: 명시된 카드 교체, 순번 강화, 핸드 이동과 후속 효과.
+{
+  const {runEffects}=await import('../effects.js');
+  const a=['activated','야수능력','all_allies','modify_stats','ap=+(아군 야수 유닛 수);step=-1;order=필드 앞에서부터','n_turns:1','TEST106A',''];
+  const b=['activated','적군 핸드 마법;무속성 마법 제외','enemy_hand_all','transform_card','암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이','permanent','TEST106B',''];
+  const c=['activated','','all_allies','move_card','targets=아군 필드 유닛 전체;to=아군 핸드;order=왼쪽부터','instant','TEST106C',''];
+  const c2=['activated','','ally_hand_all','modify_stats','ap=+1;hp=+1','hand_then_1turn','TEST106C',''];
+  const d=['activated','킬 수가 있는 적군 필드 유닛 전체;각 증가량=자신의 킬 수 절반 올림','all_enemies','transform_card','card=순수한영혼;ap_bonus=ceil(자신의 킬 수/2)','instant','TEST106D',''];
+  const e=['activated','','all_enemies','deal_damage','staged=적군 유닛1 HP;stat=HP;order=적군 맨 뒤부터','instant','TEST106E',''];
+  const names=['라이프드레인','파이어월','눈보라','함정','백일몽','모래지옥','홀리힐','마법눈덩이'];
+  const S=setup();S.cards={...T,U:{...T.U,eq:['야수'],st:'1 / 0 / 9'},V:{...T.V,eq:['야수'],st:'1 / 0 / 4'},K:{...T.K,st:'1 / 0 / 3'},A2:{...T.A2,at:'불'},A3:{...T.A3,at:'무'},PURE:{...T.U,n:'순수한영혼'},...Object.fromEntries(names.map((n,i)=>['Z'+i,{...T.A2,n}]))};S.effects={A2:[a],A3:[b],D2:[c,c2],Z0:[d],Z1:[e]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'K',1);put(S,0,'V',3);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);put(S,1,'K',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[3],k=P.field[1],x=Q.field[0],y=Q.field[1],z=Q.field[2],H={stat,ev:t=>S.log.push(t),destroy:(p,t)=>{p.field[t.slot]=null;p.grave.push(t.card);},transform:(t,id)=>{Q.field[t.slot]={...t,card:card(id),mods:[],base:{ap:1,dp:0,hp:9}};}};
+  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
+  fire('A2');eq('106 야수 순번 강화',[stat(u,'ap'),stat(k,'ap'),stat(v,'ap')],[3,1,2]);
+  Q.hand=[card('A2'),card('A3'),card('V'),null,null,null];fire('A3');eq('106 속성 마법에만 교체',[Q.hand[0].id,Q.hand[1].id,Q.hand[2].id],['Z1','A3','V']);
+  P.hand=[card('V'),null,card('I'),card('V'),card('V'),null];fire('D2');eq('106 실제 이동 두 장만 AP HP 증가',[P.field[0],P.field[1],P.field[3]===v,P.hand[1].hm?.length,P.hand[5].hm?.length,P.hand[0].hm],[null,null,true,2,2,undefined]);
+  x.kills=3;y.kills=0;fire('Z0');eq('106 킬 보유 유닛만 교체 및 올림',[Q.field[0].card.id,stat(Q.field[0],'ap'),Q.field[1]===y],['PURE',3,true]);
+  fire('Z1');eq('106 뒤부터 HP 순차 피해',[Q.field[2],Q.field[1],stat(Q.field[0],'hp')],[null,null,7]);
+  eq('106 다섯 카드 지원',[a,b,c,c2,d,e].map(r=>supported(r,'M')),[true,true,true,true,true,true]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

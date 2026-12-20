@@ -287,6 +287,11 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     }
     const K = cond&&!copySourcePlan(row)&&!fieldChangePlan(row) ? parseCond(cond, ST_T.includes(row[0])) : null, prev = step[eid];
     // 앞 단계를 보는 행인데 앞 단계가 실행 안 됐으면(지원 안 함) 같이 건너뜀
+    if(row[0]==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn'&&prev?.returned){
+      const P=S.players[owner],L=prev.returned.filter(h=>P.hand.includes(h));
+      for(const h of L)handApply(S,H,owner,target,h,op,value,dur);
+      step[eid]={ok:true,n:L.length,killed:0};H.ev({e:'effect',id:cardId,eff:eid,op,n:L.length});continue;
+    }
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
@@ -2771,8 +2776,14 @@ function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(statusEndEquip(row))return 'statusEquip';
   if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
+  if(trigger==='activated'&&target==='all_allies'&&op==='modify_stats'&&cond==='야수능력'&&value==='ap=+(아군 야수 유닛 수);step=-1;order=필드 앞에서부터'&&dur==='n_turns:1')return 'beastStep';
+  if(trigger==='activated'&&target==='ally_hand_all'&&op==='modify_stats'&&!cond&&value==='ap=+1;hp=+1'&&dur==='hand_then_1turn')return null;
+  if(trigger==='activated'&&target==='enemy_hand_all'&&op==='transform_card'&&cond==='적군 핸드 마법;무속성 마법 제외'&&value==='암흑=라이프드레인;불=파이어월;물=눈보라;숲=함정;금속=백일몽;대지=모래지옥;빛=홀리힐;이벤트=마법눈덩이'&&dur==='permanent'&&value.split(';').every(x=>cardArg(x.split('=')[1],'M')))return 'attributeMagic';
   if(trigger==='activated'&&target==='all_allies'&&op==='apply_status'&&!cond&&value==='status=행동불능;target=아군 필드 마법 카드'&&dur==='n_turns:1')return 'magicStun';
   if (trigger !== 'activated' || dur !== 'instant') return null;
+  if(op==='move_card'&&target==='all_allies'&&!cond&&value==='targets=아군 필드 유닛 전체;to=아군 핸드;order=왼쪽부터')return 'allyBounce';
+  if(op==='transform_card'&&target==='all_enemies'&&cond==='킬 수가 있는 적군 필드 유닛 전체;각 증가량=자신의 킬 수 절반 올림'&&value==='card=순수한영혼;ap_bonus=ceil(자신의 킬 수/2)'&&cardArg('순수한영혼','U'))return 'killTransform';
+  if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='staged=적군 유닛1 HP;stat=HP;order=적군 맨 뒤부터')return 'reverseHpChain';
   if(op==='destroy'&&target==='both_sides'&&!cond&&value==='targets=아군 필드 유닛1;적 필드 마법1;mode=소멸')return 'dualVanish';
   if(op==='destroy'&&target==='all_enemies'&&cond==='적군 유닛 Lv=아군 LP 또는 적군 LP'&&value==='selection=레벨이 아군 또는 적군 LP와 같은 적군 필드 유닛 전체')return 'lpLevelDestroy';
   if(op==='deal_damage'&&target==='all_enemies'&&cond==='피해량=적군 유닛 수'&&value==='damage=적군 필드 유닛 수;target_condition=적군 장비 또는 마법 종류 유닛 각각')return 'abilityCountDamage';
@@ -2789,6 +2800,47 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='beastStep'){
+    const T=fieldU(me).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));
+    for(const [i,u] of T.entries())mod(H,u,'ap',T.length-i,false,{until:'turn'});
+    return {ok:true,n:T.length,killed:0};
+  }
+  if(action==='attributeMagic'){
+    const ids=Object.fromEntries(row[4].split(';').map(s=>{const [at,name]=s.split('=');return [at,cardArg(name,'M')];}));
+    for(const [slot,h] of foe.hand.entries()){
+      const d=h&&S.cards[h.id],id=d?.t==='M'&&ids[d.at];if(!id)continue;
+      foe.hand[slot]={id,k:h.k,made:true};H.ev({e:'handFx',p:foe.i,id,op:row[3]});n++;
+    }
+    return {ok:true,n,killed:0};
+  }
+  if(action==='allyBounce'){
+    const returned=[];
+    for(const u of fieldU(me)){
+      if(handFull(me))break;
+      me.field[u.slot]=null;
+      if(u.item){me.grave.push(u.item);H.ev({e:'itemGone',p:me.i,id:u.item.id});}
+      const h={id:u.card.id,k:S.uid++};handAdd(me,h);returned.push(h);H.ev({e:'bounce',p:me.i,id:h.id});
+    }
+    synergy(S,null);return {ok:true,n:returned.length,killed:0,returned};
+  }
+  if(action==='killTransform'){
+    const id=cardArg('순수한영혼','U');
+    for(const u of fieldU(foe)){
+      if(!(u.kills>0))continue;
+      const bonus=Math.ceil(u.kills/2),slot=u.slot;H.transform(u,id);
+      const x=foe.field[slot];if(x&&x!==u){mod(H,x,'ap',bonus,false,{until:'turn'});n++;}
+    }
+    return {ok:true,n,killed:0};
+  }
+  if(action==='reverseHpChain'){
+    const T=fieldU(foe);let left=T.length?Math.max(0,H.stat(T[0],'hp')):0,killed=0;
+    for(const u of T.reverse()){
+      if(left<=0||hpProtected(u))break;
+      const d=Math.min(left,Math.max(0,H.stat(u,'hp')));if(!d)continue;
+      apply(S,H,u,'deal_damage','hp='+d,'instant',{});left-=d;n++;if(foe.field[u.slot]!==u)killed++;
+    }
+    return {ok:true,n,killed};
+  }
   if(action==='magicStun'){
     for(const m of me.field)if(m?.kind==='M'){m.acted=true;n++;}return {ok:true,n,killed:0};
   }
