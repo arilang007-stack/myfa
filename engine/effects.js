@@ -863,6 +863,18 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&cond==='아군 핸드 빈공간 존재'&&target==='ally_empty_slot'&&op==='create_card'&&d==='instant'){
+    const m=value.match(/^random_one=([^;]+);to=아군 핸드 빈공간$/),names=m?.[1].split(','),ids=names?.map(n=>cardArg(n,'M'));
+    if(ids?.length===5&&ids.every(Boolean)&&new Set(ids).size===5){
+      const make=(c,me,H)=>{const S=c.S,P=S.players[me.owner],cd=S.cards[me.card.id];
+        if(c.src!==me.card.id||!cd.sk?.includes('매직스크롤')||handFull(P))return 0;
+        const id=ids[Math.floor(S.rng.next()*ids.length)];
+        handAdd(P,{id,k:S.uid++,made:true});H.ev({e:'toHand',p:me.owner,id});return 1;
+      };
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+    }
+  }
+
   if(trigger==='on_destroy'&&cond==='자신 파괴'&&op==='modify_stats'&&d==='n_turns:1'&&
      ((target==='next_enemy_field_unit'&&value==='ap=-1;dp=-1;hp=-1')||(target==='next_ally_field_unit'&&value==='ap=+1;dp=+1;hp=+1'))){
     const sign=target==='next_enemy_field_unit'?-1:1;

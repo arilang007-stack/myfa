@@ -4545,4 +4545,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,foe)=>{u.item=card(id);runSkills(S,H,u,foe,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});};
  const h=stat(b,'hp'),ah=stat(a,'hp');fire('I',null);eq('174 상대 없으면 미발동',stat(b,'hp'),h);fire('I',v);eq('174 상대 다음 유닛 HP-1',stat(b,'hp'),h-1);fire('J',v);eq('174 아군 다음 유닛 HP+1',stat(a,'hp'),ah+1);
 }
+// 묶음 175: 고유 매직스크롤 핸드 생성
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U05905','U05906','U05908','U05909','U05910'];initCards(cards,real);eq('175 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
+ const S=setup();S.cards={...cards,...T,U:{...T.U,sk:'매직스크롤'}};S.effects={...real,U:real[ids[0]].filter(r=>r[0]==='on_destroy')};initCards(S.cards,S.effects);put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};P.field[0]=null;P.hand=[card('V'),null,null,null,null,null];
+ const fire=foe=>runSkills(S,H,u,foe,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+ fire(null);eq('175 상대 없으면 미발동',handCount(P),1);fire(v);eq('175 지정 마법 첫 빈칸',['라이프드레인','소울드레인','데스메리오트','네크로멘싱','영혼교체'].includes(S.cards[P.hand[1]?.id]?.n),true);
+ P.hand=Array.from({length:6},()=>card('V'));fire(v);eq('175 핸드 가득 차면 미발동',P.hand.every(h=>h.id==='V'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
