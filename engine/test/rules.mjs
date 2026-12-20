@@ -4576,4 +4576,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...T,V:{...T.V,st:'3 / 2 / 9',sk:'일반공격'}};S.effects={U:real[ids[0]].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(v,'ap'),d=stat(v,'dp');
  const fire=()=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,1]]),lost:new Map()});fire();eq('178 일반공격 미발동',[stat(v,'ap'),stat(v,'dp')],[a,d]);S.cards.V.sk='흡혈공격';v.sealed='turn';fire();eq('178 봉쇄 미발동',stat(v,'ap'),a);v.sealed=null;fire();eq('178 기술 보유 AP DP0',[stat(v,'ap'),stat(v,'dp')],[0,0]);
 }
+// 묶음 179: 1차 강화 표시와 실제 소각
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U08223','U08224','U08227','U08228','U08229'];initCards(cards,real);eq('179 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
+ for(const id of ids){const S=newGame({cards:{...T,[id]:cards[id]},effects:{[id]:real[id]},decks:[Array(40).fill('L'),Array(40).fill('L')],seed:7});S.attacker=0;S.phase='atk';const P=S.players[0];P.hand=[card(id),null,null,null,null,null];P.soul={a:{},t:0};act(S,{t:'burn',h:0});runEffects(S,{ev:e=>S.log.push(e)},id,0,['on_discard'],{sourceCard:P.grave.at(-1)});eq('179 소각 무소울1 '+id,[P.soul.t,P.grave.at(-1).id],[1,id]);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
