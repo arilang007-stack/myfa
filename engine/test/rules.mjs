@@ -3955,4 +3955,21 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   u.st=[];fire(ids[4]);eq('129 슬롯 행동불능 적 공방 감소',[st(u),stat(x,'ap'),stat(y,'dp')],[true,3,0]);
   eq('129 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
+// 묶음 130: 슬롯 자원·기호·피해
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00040','E00057','E00067','E00070','E00079'];const S=setup();
+  S.cards={...T,U:{...T.U,eq:['야수'],st:'4 / 0 / 12'},V:{...T.V,st:'5 / 2 / 12'},K:{...T.K,st:'★2 / 0 / 9'},ROCK:{...T.A2,n:'낙석'},POR:{...T.E1,n:'축복의초상화'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'K',1);act(S,{t:'ready'});put(S,1,'V',1);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],k=P.field[1],v=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  Q.hand=Array(6).fill(null);fire(ids[0]);eq('130 DP0 낙석2',[Q.hand[0]?.id,Q.hand[1]?.id],['ROCK','ROCK']);
+  fire(ids[1]);eq('130 적 물리 슬롯1이 비면 미발동',stat(v,'hp'),12);
+  Q.field[0]=v;Q.field[1]=null;v.slot=0;fire(ids[1]);eq('130 야수 AP 방체 피해',[stat(v,'dp'),stat(v,'hp')],[0,10]);
+  fire(ids[2]);eq('130 미장착 무피해',stat(v,'hp'),10);u.item=card('I');u.kills=2;fire(ids[2]);eq('130 장착 AP×킬2 HP피해',stat(v,'hp'),2);
+  fire(ids[3],k);eq('130 기호 유닛 파괴',P.field[1],null);
+  fire(ids[4]);eq('130 지정 인첸트 없으면 유지',P.field[0],u);Q.ench[0].push({card:card('POR')});fire(ids[4]);eq('130 적 지정 인첸트 맨 위 파괴',P.field[0],null);
+  eq('130 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -2830,6 +2830,11 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='enemy_empty_slot'&&op==='create_card'&&cond==='수=2-슬롯 유닛 DP'&&value==='card=낙석;count=2-슬롯 DP;to=적 핸드 빈공간'&&dur==='instant'&&cardArg('낙석','M'))return 'slotRockHand';
+    if(target==='enemy_field_unit_1'&&op==='deal_damage'&&cond==='슬롯 유닛이 야수; 적 1번 슬롯이 유닛'&&value==='staged=슬롯 유닛 AP'&&dur==='instant')return 'slotBeastDamage';
+    if(target==='enemy_field_unit_1'&&op==='deal_damage'&&cond==='슬롯 유닛이 아이템 장착'&&value==='hp=슬롯 AP×킬수'&&dur==='instant')return 'slotKillDamage';
+    if(target==='slot_unit'&&op==='destroy'&&!value&&dur==='instant'&&cond==='공방체에 기호 있음')return 'slotSymbolKill';
+    if(target==='slot_unit'&&op==='destroy'&&!value&&dur==='instant'&&cond==='적 1번 슬롯 맨 위 인첸트가 축복의초상화')return 'slotPortraitKill';
     if(['all_allies','all_enemies'].includes(target)&&op==='apply_status'&&value==='status=행동불능'&&dur==='n_turns:1'&&['HP ≥ 슬롯 유닛 HP+5','레벨이 슬롯 유닛과 같음'].includes(cond))return 'slotCompareStun';
     if(target==='all_allies'&&op==='apply_status'&&value==='status=행동불능'&&dur==='n_turns:1'&&cond==='슬롯 유닛 제외; 레벨 ≤ 슬롯 유닛 레벨')return 'slotCompareStun';
     if(target==='slot_unit'&&op==='equip_card'&&cond==='슬롯 유닛 아이템 미장착'&&dur==='while_equipped'&&cardArg(value,'I'))return 'slotEmptyEquip';
@@ -2988,6 +2993,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotRockHand','slotBeastDamage','slotKillDamage','slotSymbolKill','slotPortraitKill'].includes(action)){
+    const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    if(action==='slotRockHand'){const count=Math.max(0,2-H.stat(u,'dp')),id=cardArg('낙석','M');for(;n<count&&!handFull(foe);n++)handAdd(foe,{id,k:S.uid++,made:true});return {ok:!!n,n,killed:0};}
+    if(['slotSymbolKill','slotPortraitKill'].includes(action)){
+      if(action==='slotSymbolKill'?!STATS.some(k=>symOf(u,k)):S.cards[foe.ench[0]?.at(-1)?.card.id]?.n!=='축복의초상화')return {ok:false,n:0,killed:0};
+      H.destroy(S.players[u.owner],u,'effect');return {ok:true,n:1,killed:1};
+    }
+    const beast=action==='slotBeastDamage',v=beast?foe.field[0]:fieldU(foe)[0];
+    if(v?.kind!=='U'||(beast?!(cdOf(c,u).eq||[]).includes('야수'):!u.item))return {ok:false,n:0,killed:0};
+    const ap=Math.max(0,H.stat(u,'ap')),value=beast?'damage='+ap+';order=DP→HP':'hp='+ap*(u.kills||0);
+    apply(S,H,v,'deal_damage',value,'instant',ctx);return {ok:true,n:1,killed:foe.field[v.slot]===v?0:1};
+  }
   if(['slotCompareStun','slotEmptyEquip','slotLevelEnemyCut'].includes(action)){
     const u=ctx.slotUnit;if(u?.kind!=='U'||S.players[u.owner].field[u.slot]!==u)return {ok:false,n:0,killed:0};
     if(action==='slotEmptyEquip'){if(u.item)return {ok:false,n:0,killed:0};H.equip(u,cardArg(row[4],'I'));return {ok:true,n:1,killed:0};}
