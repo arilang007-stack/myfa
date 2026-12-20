@@ -203,7 +203,7 @@ export function supported(row, t = null) {
   if (trigger === 'turn_start' && SECOND.test(cond)) return secondSoul(value) ? true : 'value';
   if (COMBAT.has(trigger)) { const c = combatRule(row); return typeof c === 'string' ? c : true; }
   if (!RUN.has(trigger)) return 'trigger';                 // 엔진이 아직 이 시점에 효과를 실행하지 않음
-  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row))return true;
+  if(copySourcePlan(row)||fieldChangePlan(row)||graveCreatePlan(row)||equipMagicPlan(row)||doubleChain(row))return true;
   if (zoneTransfer(row)) return true;
   if (boardAction(row)) return true;                       // 공통 보드·플레이어·영역 연산
   if (cond && !parseCond(cond, ST_T.includes(trigger))) return 'condition';
@@ -2849,6 +2849,10 @@ function fieldChangePlan(row){
   }
   return null;
 }
+function doubleChain(row){
+  const [tr,cond,target,op,value,dur]=row;
+  return tr==='on_equip'&&cond==='아이템 장착시'&&target==='ally_field_unit_1'&&op==='equip_card'&&value==='card=장착 아이템과 동일한 아이템'&&dur==='instant';
+}
 function equipMagicPlan(row){
   const [tr,cond,target,op,value,dur]=row;
   if(tr!=='on_equip'||cond!=='장착 유닛 레벨에 따라'||target!=='ally_empty_slot'||op!=='create_card'||dur!=='instant')return null;
@@ -4024,6 +4028,11 @@ function runBoardAction(S, H, owner, row, c, ctx) {
 }
 function magicRun(S, H, owner, row, c, ctx) {
   const [, , target, op, value] = row, me = S.players[owner], foe = S.players[1 - owner];
+  if(doubleChain(row)){
+    const u=ctx.unit,v=fieldU(me).find(x=>x!==u&&!x.item),id=u?.item?.id;
+    if(ctx.skipDoubleChain||!id||id!==ctx.src||!v||me.field[u.slot]!==u)return {ok:true,n:0,killed:0};
+    H.equip(v,id,{skipDoubleChain:true});return {ok:true,n:1,killed:0};
+  }
   const equipMagic=equipMagicPlan(row);
   if(equipMagic){
     const u=ctx.unit,F=me.field,no={ok:true,n:0,killed:0};
@@ -4038,6 +4047,8 @@ function magicRun(S, H, owner, row, c, ctx) {
   }
   const grave=graveCreatePlan(row);
   if(grave){
+    // 같은 효과의 종족 필수 조건이 DB의 생성 행에는 생략된 경우.
+    if(grave.kind==='1'&&['이방인포획','엘프의고향'].includes(S.cards[grave.id]?.n)&&!fieldU(me).some(u=>inGroup(cdOf(c,u),'엘프','종족')))return {ok:true,n:0,killed:0};
     let ids=[];
     if(grave.kind==='slot'){const u=ctx.slotUnit;if(u&&u.owner===owner&&me.field[u.slot]===u)ids=[u.card.id];}
     else if(grave.kind==='enemyCopy')ids=[...handCards(foe).filter(h=>S.cards[h.id].t==='U').map(h=>h.id),...fieldU(foe).map(u=>u.card.id)];

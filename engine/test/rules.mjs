@@ -4406,4 +4406,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  P.field[0]=null;fire(5);eq('159 레벨5',S.cards[P.field[0].card.id].n,'소울드레인');
  P.field[3]={kind:'M',slot:3};P.field[4]={kind:'M',slot:4};fire(2);eq('159 빈칸 없으면 유지',S.cards[P.field[0].card.id].n,'소울드레인');
 }
+// 묶음 160: 더블체인은 첫 미장착 아군 한 명에게만 복사
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'I'+String(1649+i).padStart(5,'0'));initCards(cards,real);eq('160 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);put(S,0,'U',2);put(S,0,'V',3);
+ const P=S.players[0],a=P.field[0],u=P.field[1],b=P.field[2],c=P.field[3],id=ids[0];u.item=card(id);a.item=card(id);
+ const H={stat,ev:e=>S.log.push(e),equip:(v,id,o)=>{v.item=card(id);runEffects(S,H,id,0,['on_equip'],{unit:v,src:id,...o});}};
+ runEffects(S,H,id,0,['on_equip'],{unit:u,src:id});eq('160 첫 미장착 유닛만',[a.item.id,b.item?.id,c.item?.id??null],[id,id,null]);
+ runEffects(S,H,id,0,['on_equip'],{unit:b,src:id,skipDoubleChain:true});eq('160 복사 연쇄 금지',c.item??null,null);
+}
+// 156 추가 검증: 엘프 필수 조건은 생성 행에도 적용
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);const P=S.players[0],H={stat,ev:e=>S.log.push(e)};
+ P.grave=[];runEffects(S,H,'M03612',0,['activated'],{src:'M03612'});eq('156 엘프 없으면 소각장 생성 안 함',P.grave.length,0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

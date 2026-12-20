@@ -366,7 +366,7 @@ function fireMagic(S, P, m) {
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
-  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id) => fxEquip(S, u, id), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
+  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id, o) => fxEquip(S, u, id, o), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
@@ -389,13 +389,13 @@ function fxTransform(S, u, id) {
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
 }
 // 장착: 있던 아이템은 소각장으로, 새 아이템의 장착 효과 발동
-function fxEquip(S, u, id) {
+function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
   u.item = { id, k: S.uid++, made: true };
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
-  runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id });
+  runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
 }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
