@@ -4190,4 +4190,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[2]);eq('143 자이언트 레벨 이름 일치 이동',[P.field[1]===b,Q.field[0],b.owner,b.acted],[true,null,0,true]);
   eq('143 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(5).fill(true));
 }
+
+// 묶음 144: 응축/열사 설명행은 기존 상태 틱에서만 처리.
+{
+ const {giveStatus,statusTick,upkeepOf,runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+ const ids=['I01046','I01047','I01049','I01050','U03508','U03509','U03510','U03511','U03512','U08178','U08179','U08181','U08182','U08183','U08184','U08330'];
+ const S=setup();S.cards={...T,U:{...T.U,at:'불',up:2,lv:3,cost:{a:{불:1},t:3}}};
+ const rows=[real.I01046,real.U03508,real.U08178].map(x=>x.find(r=>r[3]==='convert_soul'));
+ S.effects={U:[rows[1],rows[2]],I:[rows[0]]};initCards(S.cards,S.effects);
+ S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
+ runEffects(S,H,'U',0,['on_soul_cost'],{self:u});eq('144 상태 없음 변환 금지',upkeepOf(S,u),2);
+ giveStatus(S,H,u,'응축',2,null,null);runEffects(S,H,'U',0,['on_soul_cost'],{self:u});runEffects(S,H,'I',0,['on_soul_cost'],{self:u});statusTick(S,H);
+ eq('144 응축 한 번만 전환',[upkeepOf(S,u),u.soulOv.a.불],[1,2]);statusTick(S,H);eq('144 응축 종료',[upkeepOf(S,u),u.soulOv.a.불],[0,3]);
+ giveStatus(S,H,u,'열사',1,null,null);runEffects(S,H,'U',0,['on_soul_cost'],{self:u});statusTick(S,H);statusTick(S,H);
+ eq('144 열사 한 번만 전환',[upkeepOf(S,u),u.soulOv.a.불],[1,2]);
+ // 실제 데이터 지원 여부는 전체 카드로 초기화 후 확인
+ const cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));initCards(cards,real);
+ eq('144 전체 16장 지원',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(16).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

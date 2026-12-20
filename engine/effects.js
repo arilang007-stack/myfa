@@ -2161,6 +2161,13 @@ function soulStatusDescription(row){
   const [tr,cond,target,op,value,dur]=row;
   if(tr==='on_soul_cost'&&cond==='열사상태 보유'&&target==='self'&&op==='convert_soul'&&value==='from=유소울;to=유지비;count=1'&&dur==='instant')return '열사';
   if(tr==='on_soul_cost'&&['응축상태 보유','응축상태 유지 중'].includes(cond)&&['self','equipped_unit'].includes(target)&&op==='convert_soul'&&value==='from=유지비;to=유소울;count=1'&&dur==='instant')return '응축';
+  // 상태 자체를 설명하는 DB 표기 변형: 실제 상태의 틱만 실행하여 중복 전환을 방지한다.
+  if(tr==='on_soul_cost'&&target==='self'&&op==='convert_soul'){
+    if(cond==='응축상태 보유'&&value==='from=유지비 1;to=유소울 1'&&dur==='instant')return '응축';
+    if(cond==='응축상태'&&value==='from=유지비;to=유소울;count=1'&&/^n_turns:[1-9]\d*$/.test(dur))return '응축';
+    if(!cond&&value==='from=자신 유소울 1;to=유지비(무소울)'&&dur==='instant')return '열사';
+  }
+
   return null;
 }
 const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
