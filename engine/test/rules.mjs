@@ -4562,4 +4562,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  v.sym.dp='▲';const fx={ap0:new Map([[u,1]]),lost:new Map()};runSkills(S,H,u,v,['on_attack'],'pre',fx);eq('176 공격 전 미반전',symOf(v,'dp'),'▲');runSkills(S,H,u,v,['on_attack'],'post',fx);eq('176 공격 후 반전',symOf(v,'dp'),'▼');
  v.mods=[];v.sym.dp='★';runSkills(S,H,u,v,['on_attack'],'post',fx);eq('176 고정 유지',symOf(v,'dp'),'★');
 }
+// 묶음 177: 조롱공격 감소한 HP 조건
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00349','I00370','I00512','I00643'];initCards(cards,real);eq('177 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(4).fill(true));
+ const S=setup();S.effects={U:real[ids[0]].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(v,'ap'),h=stat(v,'hp');
+ const fire=n=>runSkills(S,H,u,v,['on_attack'],'post',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('177 AP0 미발동',stat(v,'hp'),h);fire(1);eq('177 감소량만 AP 증가',[stat(v,'hp'),stat(v,'ap')],[1,a+h-1]);fire(1);eq('177 HP1 추가 증가 없음',stat(v,'ap'),a+h-1);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

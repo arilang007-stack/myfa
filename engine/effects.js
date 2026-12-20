@@ -566,6 +566,7 @@ function condAtom(a) {
   }
   if (GE.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (LE.test(a)) return { f: c => c.foe.lv <= c.me.lv, foe: true };
+  if (a === '조롱공격으로HP감소') return {foe:true,post:true,f:c=>(c.fx.lost.get(c.foe)||0)>0};
   if (/^(자신의HP감소|공격시HP감소)$/.test(a)) return {f:c=>(c.fx.lost.get(c.me)||0)>0};
   if (a === '자신파괴시') return { f: () => true };
   if (a === '동일한능력의유닛수(자신제외)') return { f: () => true }; // 수량은 효과 값에서 계산
@@ -4655,7 +4656,7 @@ function symParse(op, v) {
   return null;
 }
 function symDur(d) {
-  if (d === 'this_attack') return { until: 'fight' };
+  if (d === 'this_attack') return { until: 'turn' };
   if (d === 'instant') return { until: 'turn' };
   if (d === 'while_on_field') return { until: 'perm' };
   return parseDuration(d);
