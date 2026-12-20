@@ -62,6 +62,12 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='activated'&&op==='set_attack_power'){
+    if(target==='all_allies'&&cond==='장비능력'&&value==='AP=AP+자신의 DP'&&row[5]==='n_turns:1')return [tr,cond,target,'modify_stats','ap=+DP',...row.slice(5)];
+    if(['all_allies','all_enemies'].includes(target)&&!cond&&value==='AP=자신의 유지비'&&row[5]==='instant')return [tr,cond,target,'set_stats','ap=자신의 유지비',...row.slice(5)];
+    if(target==='all_enemies'&&!cond&&value==='AP=★=0'&&row[5]==='instant')return [tr,cond,target,'set_symbol','ap=★0',...row.slice(5)];
+  }
+
   if(tr==='passive'&&cond==='상성 조건 충족'&&target==='affinity_partner'&&op==='modify_stats'&&row[5]==='while_equipped'&&affinityPartners[row[6]]){
     const name=affinityPartners[row[6]];
     return [tr,'상성카드='+name,'equipped_unit',op,value,...row.slice(5,8),[[name,'']]];

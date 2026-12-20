@@ -4720,4 +4720,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  eq('198 빈 상태 하급만',fire(ids[0],false),[['하급중독',2]]);eq('198 상태 중급만',fire(ids[0],true),[['중급중독',2]]);
  eq('198 빈 상태 망각 중급',fire(ids[1],false),[['망각',2],['중급중독',2]]);eq('198 상태 망각 상급',fire(ids[1],true),[['망각',2],['상급중독',2]]);
 }
+// 묶음 199: 마법 공격력 설정 표기
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['M00062','M02770','M03034'];initCards(cards,real);eq('199 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),[true,true,true]);
+ const fire=id=>{const S=setup();S.cards={...T,U:{...T.U,eq:['장비'],up:2},V:{...T.V,eq:['야수'],up:0},A2:cards[id]};S.effects={A2:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);const a=S.players[0].field[0],b=S.players[0].field[1],v=S.players[1].field[0],before=[stat(a,'ap'),stat(a,'dp'),stat(b,'ap'),stat(v,'hp')];runEffects(S,{stat,ev:e=>S.log.push(e)},'A2',0,['activated']);return {before,after:[stat(a,'ap'),stat(b,'ap'),stat(v,'ap'),stat(v,'hp')]};};
+ const a=fire(ids[0]);eq('199 장비 AP에 DP 더함',[a.after[0],a.after[1]],[a.before[0]+a.before[1],a.before[2]]);
+ const b=fire(ids[1]);eq('199 양쪽 유지비로 설정',b.after.slice(0,3),[2,0,0]);
+ const c=fire(ids[2]);eq('199 적 AP 고정0 HP 감소',c.after.slice(2),[0,c.before[3]-5]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
