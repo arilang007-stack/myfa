@@ -4770,4 +4770,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,a,b,n)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.item=card('I');u.base.dp=a;v.base.dp=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};
  eq('205 절대차이 및 AP조건',[fire(ids[0],1,5,1),fire(ids[1],5,1,1),fire(ids[0],3,3,1),fire(ids[1],5,1,0)],[4,4,0,0]);
 }
+// 묶음 206: 야수에게만 적용, 야수제압은 공격 후
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I00959','I01063','I01193'];initCards(cards,real);eq('206 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true,true]);
+ const fire=(id,eqt,n,phase)=>{const S=setup();S.cards={...T,V:{...T.V,eq:[eqt]}};S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],before=['ap','dp','hp'].map(k=>stat(v,k)),fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.item=card('I');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,fx);return [before,['ap','dp','hp'].map(k=>stat(v,k)),fx.bonus];};
+ let a=fire(ids[0],'야수',1,'pre');eq('206 야수조련',a[1],[0,0,a[0][2]]);a=fire(ids[1],'야수',1,'pre');eq('206 제압 공격전 무변화',a[1],a[0]);eq('206 제압 공격후',fire(ids[1],'야수',1,'post')[1],[0,0,1]);
+ a=fire(ids[1],'마법',1,'post');eq('206 마법 제외',a[1],a[0]);a=fire(ids[1],'야수',0,'post');eq('206 AP0 제외',a[1],a[0]);eq('206 야수 추가피해',[fire(ids[2],'야수',1,'pre')[2],fire(ids[2],'장비',1,'pre')[2]],[2,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -658,6 +658,7 @@ function condAtom(a) {
   if (a === '적군유닛이기술보유') return {foe:true,f:c=>!c.foe.sealed&&(skillRows(c.S,c.foe,['on_attack','on_defend','on_destroy','on_kill','on_damaged']).length>0||hasSkill(c,c.foe))};
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
     return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+  if ((m=a.match(/^상대=(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m = a.match(/^(?:상대|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
   if ((m = a.match(/^(?:상대)?덱포인트(?:>=|≥)(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
@@ -952,6 +953,7 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대=야수'&&target==='opponent'&&op==='set_stats'&&value==='hp=1'&&d==='n_turns:1')flags+='P';
   if(trigger==='on_destroy'&&target==='enemy_hand_card_one'&&op==='modify_level'&&d==='permanent'&&cond==='자신 파괴; 적 핸드 마법/인첸트 1장'&&value==='level=+2;soul_type=유소울'){
     const make=(c,me,H)=>{
       const P=c.S.players[1-me.owner],h=handCards(P).find(x=>['M','E'].includes(c.S.cards[x.id].t)&&['불','물','숲','금속','대지','빛','암흑'].includes(c.S.cards[x.id].at));
