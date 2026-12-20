@@ -863,6 +863,20 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&cond==='자신 파괴'&&op==='modify_stats'&&d==='n_turns:1'&&
+     ((target==='next_enemy_field_unit'&&value==='ap=-1;dp=-1;hp=-1')||(target==='next_ally_field_unit'&&value==='ap=+1;dp=+1;hp=+1'))){
+    const sign=target==='next_enemy_field_unit'?-1:1;
+    const make=(c,me,H)=>{
+      if(!c.foe)return 0;
+      const t=resolveTargets(c.S,me.owner,target,{self:me,foe:c.foe,foeSlot:c.fx.foeSlot})[0];
+      if(!t)return 0;
+      for(const k of STATS)mod(H,t,k,sign,false,{until:'turn'});
+      if(H.stat(t,'hp')<=0&&!hpProtected(t))H.destroy(c.S.players[t.owner],t,'skill');
+      return 1;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_destroy'&&cond==='자신파괴시'&&target==='ally_hand_all'&&op==='modify_level'&&d==='instant'){
     const m=value.match(/^level=-1;filter=아군 핸드 ([^;]+), 무소울부터 감소$/);
     const names=m?.[1].split('·');

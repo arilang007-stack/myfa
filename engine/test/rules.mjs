@@ -4536,4 +4536,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  runEffects(S,H,'I',0,['passive'],{unit:u,src:'I'});eq('173 AP8 고정',[stat(u,'ap'),symOf(u,'ap')],[8,'★']);u.mods.push({s:'ap',d:-5,until:'turn'});eq('173 감소 무효',stat(u,'ap'),8);
  u.mods=u.mods.filter(m=>m.src!=='I');u.item=null;eq('173 장착 해제',symOf(u,'ap'),'');
 }
+// 묶음 174: 증오/헌신 방어 조건 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['I00826','I01009','I01019','I01261','I01311'];initCards(cards,real);eq('174 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(5).fill(true));
+ const S=setup();S.cards={...T,I:cards[ids[0]],J:cards[ids[1]]};S.effects={I:real[ids[0]].filter(r=>r[0]==='on_destroy'),J:real[ids[1]].filter(r=>r[0]==='on_destroy')};initCards(S.cards,S.effects);put(S,0,'U',0);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);
+ const P=S.players[0],Q=S.players[1],u=P.field[0],a=P.field[2],v=Q.field[0],b=Q.field[2],H={stat,ev:e=>S.log.push(e)};P.field[0]=null;
+ const fire=(id,foe)=>{u.item=card(id);runSkills(S,H,u,foe,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});};
+ const h=stat(b,'hp'),ah=stat(a,'hp');fire('I',null);eq('174 상대 없으면 미발동',stat(b,'hp'),h);fire('I',v);eq('174 상대 다음 유닛 HP-1',stat(b,'hp'),h-1);fire('J',v);eq('174 아군 다음 유닛 HP+1',stat(a,'hp'),ah+1);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
