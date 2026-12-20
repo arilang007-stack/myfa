@@ -4645,4 +4645,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,ok=true,keep=1)=>{const S=setup();S.cards={...T,E3:{...T.E3}};S.effects={E3:real[id]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);S.players[0].field[2].lv=2;S.players[0].ench[0]=[{card:card('E3'),owner:0,keep,ok,up:0,placedTurn:S.turn}];act(S,{t:'ready'});act(S,{t:'ready'});return S.players[0].field.slice(0,3).map(Boolean);};
  eq('188 만료 아군 전체 파괴',fire(ids[0]),[false,false,false]);eq('188 슬롯만 파괴',fire(ids[1]),[false,true,true]);eq('188 같은 레벨 다른 유닛만 파괴',fire(ids[2]),[true,false,true]);eq('188 미납 만료 미발동',fire(ids[0],false),[true,true,true]);eq('188 유지턴 남으면 미발동',fire(ids[0],true,2),[true,true,true]);
 }
+// 묶음 189: 지정 지형 수 인첸트
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'E'+String(817+i).padStart(5,'0'));initCards(cards,real);eq('189 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(7).fill(true));
+ const S=setup();S.cards={...T,L:{...T.L,n:'고대지하신전'},B:{...T.L,n:'다른 지형'}};S.effects={E3:real[ids[0]]};put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)},a=stat(u,'ap'),h=stat(u,'hp');P.back=[card('L'),card('B'),card('L')];runEffects(S,H,'E3',0,['on_enchant'],{slotUnit:u,src:'E3'});eq('189 지정 지형 2장 공체2',[stat(u,'ap'),stat(u,'hp')],[a+2,h+2]);
+ P.ench[0]=[{card:card('E3'),owner:0,keep:1,ok:true,up:0,placedTurn:S.turn}];act(S,{t:'ready'});act(S,{t:'ready'});eq('189 만료 후 다음 턴 무소울2 추가',P.soul.t,5);eq('189 소각 1회',P.grave.filter(h=>h.id==='E3').length,1);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

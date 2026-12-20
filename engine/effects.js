@@ -204,6 +204,14 @@ function expireDestroyPlan(row){
   if(cond==='슬롯 유닛 제외'&&target==='all_allies'&&value==='filter=레벨 = 슬롯 레벨')return 'sameLevel';
   return null;
 }
+function enchantLandPlan(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(dur!=='n_turns:1')return null;
+  let m;
+  if(tr==='on_enchant'&&cond==='슬롯 카드가 유닛'&&target==='slot_unit'&&op==='modify_stats'&&(m=value.match(/^ap=\+아군 ([^;]+) 수;hp=\+같음$/))&&cardArg(m[1],'L'))return {name:m[1],stats:true};
+  if(tr==='on_enchant_expire'&&cond==='인첸트 유지턴=0'&&target==='own_player'&&op==='generate_soul'&&(m=value.match(/^type=무소울;count=\+아군 ([^;]+) 수;when=next_turn$/))&&cardArg(m[1],'L'))return {name:m[1],stats:false};
+  return null;
+}
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -220,7 +228,7 @@ export function supported(row, t = null) {
     if(!RUN.has(trigger)||!TARGETS.has(target)||!normal)return 'condition';
   }
   if(trigger==='on_enchant'&&target==='slot_enchant'&&op==='destroy'&&dur==='instant'&&cond==='결계해제상태 보유; 인첸트카드 발동 페이즈'&&value==='슬롯 맨 위 인첸트카드 1')return true;
-  if(expireDestroyPlan(row)||gatherMindDescription(row)||forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
+  if(enchantLandPlan(row)||expireDestroyPlan(row)||gatherMindDescription(row)||forgetDescription(row)||(!t||t==='U')&&secondBoostRow(row)||firstBoostDescription(row,t)||soulStatusDescription(row)||discardSoulDescription(row,t)||discardHpPlan(row,t)||asjCoinDescription(row))return true;
   if(statusTable(row)||clanStatusPlan(row)||tamingStatusPlan(row)||climaxStatusPlan(row)||lordishPlan(row)||passiveStatusStats(row)||passiveStatusCoin(row))return true;
   if (flags.includes('B')) return true;                   // 지형 기본 규칙: game.js가 처리
   if (op === 'equip_rule' && target === 'self' && trigger === 'passive' && value === '아이템 착용 제한 없음') return true;   // 3-17: 장착 제한 없음(equipAll)
@@ -335,6 +343,14 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
+    const landPlan=enchantLandPlan(row);
+    if(landPlan){
+      const P=S.players[owner],u=ctx.slotUnit,n=P.back.filter(x=>S.cards[x.id].n===landPlan.name).length;
+      if(landPlan.stats&&u?.kind==='U'&&S.players[u.owner].field[u.slot]===u){
+        for(const k of ['ap','hp'])mod(H,u,k,n,false,{until:'turn'});
+      }else if(!landPlan.stats&&ctx.expire)P.soul.t+=n; // 만료는 다음 턴 소울이 들어온 뒤 실행.
+      H.ev({e:'effect',id:cardId,eff:eid,op,n});continue;
+    }
     const expire=expireDestroyPlan(row);
     if(expire){
       const P=S.players[owner],u=ctx.slotUnit;
