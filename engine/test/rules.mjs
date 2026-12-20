@@ -4325,4 +4325,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  u.st=[];statusTick(S,H);synergy(S,null);eq('152 상태 해제 후 증가 유지',[u.coinEff.ap.n,u.coinEff.hp.n],[5,5]);
  initCards(cards,real);eq('152 다섯 장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
 }
+
+// 묶음 153: 고유 도플갱어, 무랭크 에피소드 판본 선택.
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U05898','U05899','U05900','U05901','U05902','U05904'],to=['U00492','U00493','U00494','U00495','U00496','U00498'];
+ for(let j=0;j<ids.length;j++){
+   const id=ids[j],n=to[j],S=setup();S.cards={...T,[id]:{...T.U,n:cards[id].n,sk:cards[id].sk},[n]:cards[n]};S.effects={[id]:real[id].filter(r=>r[3]==='transform_card')};initCards(S.cards,S.effects);
+   put(S,0,id,0);put(S,0,'V',2);const P=S.players[0],u=P.field[0],v=P.field[2],H={stat,ev:e=>S.log.push(e),transform:(x,id)=>P.field[x.slot]={...x,card:card(id)}};
+   P.field[0]=null;runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});eq('153 에피소드 교체 '+id,P.field[2].card.id,n);
+   P.field[2]=v;const stolen={...u,card:card('U'),gsk:{rows:S.effects[id],atk:false}};runSkills(S,H,stolen,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});eq('153 복사 고유기술 미발동 '+id,P.field[2]===v,true);
+ }
+ initCards(cards,real);eq('153 실제 6장 지원',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

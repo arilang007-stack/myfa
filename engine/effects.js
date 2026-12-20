@@ -897,6 +897,19 @@ function buildRule(row) {
     }
   }
 
+
+  if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='transform_card'&&d==='instant'&&GROUPS&&cond==='아군 필드 다음 위치 유닛 존재'){
+    const m=value.match(/^card=([^;]+);card_type=에피소드 카드$/),name=m?.[1];
+    // 랭크 미지정 에피소드 카드는 무랭크 판본으로 한정한다.
+    const ids=name?Object.keys(GROUPS.src).filter(id=>episodeOneToFifteen(id)&&GROUPS.src[id].t==='U'&&GROUPS.src[id].n===name&&!GROUPS.src[id].rk):[];
+    if(ids.length===1){
+      const make=(c,me,H)=>{const S=c.S,cd=S.cards[me.card.id];
+        // 고유특능: 다른 카드에 복사된 도플갱어는 발동하지 않는다.
+        if(c.src!==me.card.id||cd.n!==name||!cd.sk?.split('/').includes('도플갱어'))return 0;
+        const v=fieldU(S.players[me.owner]).find(x=>x.slot>me.slot);if(!v)return 0;H.transform(v,ids[0]);return 1;};
+      return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+    }
+  }
   if(op==='equip_card'&&d==='instant'){
     const cc=cond.replace(/\s+/g,''),at=trigger==='on_attack'&&cc==='AP≥1',kill=trigger==='on_kill'&&['적1파괴시','적유닛1파괴'].includes(cc);
     const ready=(c,u)=>u&&c.S.players[u.owner].field[u.slot]===u;
