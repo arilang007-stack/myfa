@@ -4447,4 +4447,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  runEffects(S,H,ids[0],0,['activated']);eq('163 첫 빈칸 동명 아이템',S.cards[P.hand[1].id].n,'에브게니아');eq('163 생성 아이템 능력치',real[P.hand[1].id][0][4],'ap=+2;hp=+2');
  P.hand=Array.from({length:6},()=>card('U'));runEffects(S,H,ids[1],0,['activated']);eq('163 핸드 가득 차면 생성 안 함',P.hand.map(h=>h.id),Array(6).fill('U'));
 }
+// 묶음 164: 테이밍 상태 매 턴 아군 수 적용
+{
+ const {runEffects,statusTick}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=Array.from({length:7},(_,i)=>'U'+String(3561+i).padStart(5,'0'));initCards(cards,real);eq('164 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(7).fill(true));
+ const S=setup();S.effects={U:real[ids[0]].filter(r=>r[0]==='on_summon'||r[0]==='on_status_start')};initCards(S.cards,S.effects);put(S,0,'U',0);const P=S.players[0],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
+ eq('164 혼자일 때 공방0',[stat(u,'ap'),stat(u,'dp')],[0,0]);put(S,0,'V',1);
+ u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('164 아군 1명 공체 증가',[stat(u,'ap'),stat(u,'hp')],[2,10]);
+ u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('164 증가 누적 없음',[stat(u,'ap'),stat(u,'hp')],[2,10]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
