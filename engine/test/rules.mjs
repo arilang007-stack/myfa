@@ -3331,4 +3331,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   P.hand[2]=null;fire();eq('91 빈칸 1개면 1개만 이동',[P.hand[2]===a,P.grave.map(x=>x.id)],[true,[m.id,i.id]]);
   P.hand[4]=null;fire();eq('91 유닛 없는 소각장 불발',[P.hand[4],P.grave.map(x=>x.id)],[null,[m.id,i.id]]);
 }
+// 묶음 92: 상태 만료에 따른 장착, 아이템 효과의 중복 방지.
+{
+  const {runEffects,statusTick}=await import('../effects.js');
+  const a=['on_summon','','self','apply_status','status=시험','n_turns:3','TEST92',''];
+  const b=['on_status_end','시험 상태 해제','self','equip_card','칼 (○; AP+1/DP0/HP+2)','instant','TEST92',''];
+  const c=['passive','칼 장착','equipped_unit','modify_stats','ap=+1;hp=+2','while_equipped','TEST92',''];
+  const d=['passive','','equipped_unit','modify_stats','ap=+1;hp=+2','while_equipped','TEST92I',''];
+  const S=setup();S.cards={...T};S.effects={U:[a,b,c],I:[d]};initCards(S.cards,S.effects);
+  const H={stat,ev:e=>S.log.push(e),equip:(u,id)=>{u.item=card(id);runEffects(S,H,id,u.owner,['passive'],{unit:u,src:id});}};
+  put(S,0,'U',0);const u=S.players[0].field[0];
+  eq('92 장착 명세 검증',supported(b,'U'),true);
+  eq('92 소환 후 남은 상태와 미장착',[u.st[0]?.left,!!u.item],[2,false]);
+  statusTick(S,H);statusTick(S,H);eq('92 세 턴 동안 미장착',[u.st[0]?.left,!!u.item],[0,false]);
+  statusTick(S,H);synergy(S,H);eq('92 만료 한 번 장착, 중복 없이 수치 적용',[u.st.length,u.item?.id,stat(u,'ap'),stat(u,'hp')],[0,'I',2,11]);
+  statusTick(S,H);synergy(S,H);eq('92 다음 턴 중복 없음',[stat(u,'ap'),stat(u,'hp')],[2,11]);
+  eq('92 다른 명세 지원하지 않음',supported([...b.slice(0,4),'칼 (○; AP+9/DP0/HP+2)',...b.slice(5)],'U'),'value');
+  eq('92 상태 미지원 로그 없음',S.log.filter(e=>e.e==='skip'&&e.eff==='TEST92').length,0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

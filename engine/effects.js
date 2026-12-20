@@ -1520,6 +1520,8 @@ function fireStatus(S, H, u, s) {
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
     if (D.stun) u.acted = true;
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
+  } else if((S.effects?.[s.src]||[]).some(r=>r[6]===s.eid&&statusEndEquip(r)?.name===s.name)){
+    H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});
   } else { H.ev({ e: 'skip', id: s.src, eff: s.eid, op: 'status', why: 'status:' + s.name }); return; }
   if (S.players[u.owner].field[u.slot] === u && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'status');
 }
@@ -1712,7 +1714,7 @@ function auras(S, H, all) {
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const row of [...(S.effects[u.card.id] || []), ...itemRows]) {
-      if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true) continue;
+      if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true || duplicateStatusItem(row,S.effects[u.card.id]||[])) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
       const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
       if (!K.checks.every(f => f(c))) continue;
@@ -2539,8 +2541,25 @@ function runZoneTransfer(S,H,c,row) {
   return {ok:true,n,killed:0};
 }
 // 서로 다른 카드를 같은 연산으로 처리한다. 정의된 조건·대상·지속·값 형태만 허용한다.
+function statusEndEquip(row){
+  const [tr,cond,target,op,value,dur]=row;
+  if(tr!=='on_status_end'||target!=='self'||op!=='equip_card'||dur!=='instant'||!GROUPS?.fx)return null;
+  const a=cond.match(/^([^;]+?) 상태 해제$/),b=value.match(/^([^();]+?) \((○+); AP([+-]?\d+)\/DP([+-]?\d+)\/HP([+-]?\d+)\)$/);
+  if(!a||!b)return null;
+  const id=cardArg('item='+b[1],'I'),d=GROUPS.src[id];
+  if(!d||d.cost?.t!==b[2].length||Object.values(d.cost.a||{}).some(v=>v))return null;
+  const r=(GROUPS.fx[id]||[]).filter(x=>x[0]==='passive'&&!x[1]&&x[2]==='equipped_unit'&&x[3]==='modify_stats'&&x[5]==='while_equipped');
+  if(r.length!==1)return null;
+  const v=parseStatValue(r[0][4]);if(!v||STATS.some((k,i)=>(v[k]?.v||0)!==+b[i+3]||v[k]&&v[k].op==='='))return null;
+  return {name:ST(a[1]),id,stats:r[0][4]};
+}
+function duplicateStatusItem(row,rows){
+  if(row[0]!=='passive'||row[2]!=='equipped_unit'||row[3]!=='modify_stats'||row[5]!=='while_equipped')return false;
+  return rows.some(x=>{const p=statusEndEquip(x);return p&&x[6]===row[6]&&row[1]===GROUPS.src[p.id].n+' 장착'&&row[4]===p.stats;});
+}
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
+  if(statusEndEquip(row))return 'statusEquip';
   if(trigger==='on_status_end'&&dur==='instant'&&target==='ally_hand_card_one'&&op==='discard_card'&&/^[^;]+ 해제$/.test(cond)&&/^아군 핸드 최대 [1-6]장 소각$/.test(value))return 'statusDiscard';
   if (trigger !== 'activated' || dur !== 'instant') return null;
   if (op === 'modify_coin' && target === 'both_sides' && !cond && value === 'paired_slot_coin_count=swap') return 'coinSwap';
@@ -2555,6 +2574,11 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(action==='statusEquip'){
+    const p=statusEndEquip(row),u=ctx.self||ctx.unit;
+    if(ST(ctx.stName||'')!==p.name||!u||me.field[u.slot]!==u)return {ok:false,n:0,killed:0};
+    H.equip(u,p.id);return {ok:true,n:1,killed:0};
+  }
   if (action==='statusDiscard'){
     const name=row[1].replace(/ 해제$/,'').trim(),limit=+row[4].match(/최대 (\d+)장/)[1];
     if(ctx?.stName!==name)return {ok:false,n:0,killed:0};
