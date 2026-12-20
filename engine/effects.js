@@ -61,6 +61,8 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='on_equip'&&target==='self'&&op==='modify_stats'&&row[5]==='while_equipped'&&/^아이템=[^;=]+$/.test(cond)&&cardArg('item='+cond.slice(4),'I'))
+    return ['passive','아이템 장착='+cond.slice(4),target,op,value,...row.slice(5)];
   if(tr==='passive'&&!cond&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&(value==='dp=★0'||/^ap=★\d+$/.test(value)))
     return [tr,cond,target,'set_symbol',value,...row.slice(5)];
   if(tr==='on_summon'&&!cond&&target==='self'&&op==='apply_status'&&value==='status=클라이맥스'&&row[5]==='n_turns:1')
@@ -2241,7 +2243,9 @@ function auras(S, H, all) {
     }
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
-    for (const row of [...(S.effects[u.card.id] || []), ...itemRows]) {
+    for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
+      const row=canonicalEffectRow(raw);
+      if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
       if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true || duplicateStatusItem(row,S.effects[u.card.id]||[])) continue;
       const K = row[1] ? parseCond(row[1]) : { filters: [], checks: [] };
       const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };

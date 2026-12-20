@@ -4596,4 +4596,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...T,I:cards[ids[0]]};S.effects={U:real[ids[4]].filter(r=>r[0]==='on_attack'),I:real[ids[0]]};put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'U',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)};P.field[2].item=card('I');
  const fire=()=>{const fx={ap0:new Map([[u,1]]),lost:new Map(),bonus:0};runSkills(S,H,u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('181 다른 아군 2명(장착 포함)',fire(),2);P.field[1].sealed='turn';eq('181 봉쇄 제외',fire(),1);P.field[2].item=null;eq('181 자기 및 적 제외',fire(),0);
 }
+// 묶음 182: 특정 아이템 장착 상성
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const ids=['U02887','U03069','U03086'];initCards(cards,real);eq('182 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(3).fill(true));
+ const S=setup();const id=ids[0];S.cards={...T,U:{...T.U,n:cards[id].n},I:cards.I00969,J:cards.I00964};S.effects={U:real[id],I:real.I00969,J:real.I00964};put(S,0,'U',0);const u=S.players[0].field[0],h=stat(u,'hp');u.item=card('I');synergyCheck(S);eq('182 양쪽 같은 상성 중복 없음',stat(u,'hp'),h+1);u.item=card('J');synergyCheck(S);eq('182 다른 아이템 미발동',stat(u,'hp'),h);u.item=null;synergyCheck(S);eq('182 제거 후 복귀',stat(u,'hp'),h);
+ S.cards.U.n=cards[ids[1]].n;S.effects.U=real[ids[1]];u.item=card('J');const d=stat(u,'dp');synergyCheck(S);eq('182 유닛 장착 상성',stat(u,'dp'),d+1);u.item=null;synergyCheck(S);eq('182 상성 제거',stat(u,'dp'),d);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
