@@ -3318,4 +3318,17 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('90 현재 킬 수 피해, 빈 슬롯 제외',run(c),[true,false,12,2,10]);
   eq('90 킬 수 0 피해 없음',run(c,6,0),[true,false,12,2,12]);
 }
+// 묶음 91: 파괴시 소각장 위쪽 유닛을 실제 핸드 빈칸으로 이동.
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_destroy','최대 2개; 아군 핸드 빈공간 있음','ally_discard_pile','move_card','소각장 맨 위 유닛 최대 2장을 아군 핸드 빈공간','instant','TEST91',''];
+  const S=setup();S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);
+  const P=S.players[0],u=P.field[0],a=card('U'),b=card('V'),m=card('A2'),i=card('I'),f=card('K');
+  P.field[0]=null;P.grave=[a,b,m,u.card,i];P.hand=[f,null,f,null,f,f];
+  const fire=()=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
+  fire();eq('91 위쪽 유닛 두 개 및 빈 슬롯만 사용',[supported(r,'U'),P.hand[1]===u.card,P.hand[3]===b,P.grave.map(x=>x.id)],[true,true,true,[a.id,m.id,i.id]]);
+  fire();eq('91 핸드 가득 차면 불발',P.grave.map(x=>x.id),[a.id,m.id,i.id]);
+  P.hand[2]=null;fire();eq('91 빈칸 1개면 1개만 이동',[P.hand[2]===a,P.grave.map(x=>x.id)],[true,[m.id,i.id]]);
+  P.hand[4]=null;fire();eq('91 유닛 없는 소각장 불발',[P.hand[4],P.grave.map(x=>x.id)],[null,[m.id,i.id]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

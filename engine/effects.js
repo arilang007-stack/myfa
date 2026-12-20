@@ -816,6 +816,19 @@ function buildRule(row) {
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
     }
   }
+  if(trigger==='on_destroy'&&target==='ally_discard_pile'&&op==='move_card'&&d==='instant'&&
+      cond.replace(/\s+/g,'')==='최대2개;아군핸드빈공간있음'&&
+      value.replace(/\s+/g,'')==='소각장맨위유닛최대2장을아군핸드빈공간'){
+    const make=(c,me,H)=>{
+      const P=c.S.players[me.owner];let n=0;
+      for(let i=P.grave.length-1;i>=0&&n<2&&!handFull(P);i--){
+        const x=P.grave[i];if(c.S.cards[x.id]?.t!=='U')continue;
+        P.grave.splice(i,1);handAdd(P,x);H.ev({e:'toHand',p:P.i,id:x.id});n++;
+      }
+      return n;
+    };
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
+  }
   if(trigger==='on_destroy'&&target==='next_ally_field_unit'&&op==='create_card'&&d==='instant'&&value==='적군 소각장 맨 위 유닛 1장'&&cond.replace(/\s+/g,'')==='자신파괴시'){
     const make=(c,me,H)=>{const g=c.S.players[1-me.owner].grave.at(-1),d=g&&c.S.cards[g.id];if(d?.t!=='U')return 0;
       const P=c.S.players[me.owner],slot=P.field.findIndex((x,i)=>i>me.slot&&!x);if(slot<0)return 0;H.summon(P,g.id,slot,{});return 1;};
