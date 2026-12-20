@@ -2830,6 +2830,12 @@ function duplicateStatusItem(row,rows){
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
   if(trigger==='on_enchant'){
+    if(target==='own_player'&&op==='generate_soul'&&!cond&&value==='type=빛소울;count=+슬롯 유닛 유소울 수;when=next_turn'&&dur==='n_turns:1')return 'slotColoredSoul';
+    if(target==='enemy_field_unit_1'&&op==='modify_stats'&&cond==='적 필드 유닛1 이름수 = 슬롯 유닛 이름수'&&value==='ap=-3;hp=-3'&&dur==='n_turns:1')return 'slotNameCut';
+    if(target==='all_allies'&&op==='deal_damage'&&cond==='슬롯 카드가 마법'&&value==='hp=슬롯 마법 레벨'&&dur==='instant')return 'slotMagicHp';
+    if(target==='all_allies'&&op==='modify_stats'&&!cond&&value==='ap=-슬롯 유닛 킬수'&&dur==='n_turns:1')return 'slotKillCut';
+    if(target==='slot_unit'&&op==='modify_stats'&&!cond&&value==='dp=-적 백필드 파도지대 수;hp=-적 백필드 파도지대 수'&&dur==='n_turns:1')return 'slotWaveCut';
+    if(target==='slot_unit'&&op==='modify_stats'&&!cond&&ITEMV.test(value)&&dur==='permanent')return 'slotItemBoost';
     if(target==='slot_unit'&&op==='modify_stats'&&cond==='슬롯 유닛이 일루전 종족'&&value==='ap=+코인수;hp=+코인수'&&dur==='n_turns:1')return 'slotIllusionCoins';
     if(target==='all_allies'&&op==='modify_stats'&&cond==='대상 수=아군 핸드 빈공간 수'&&value==='ap=+슬롯 코인수;count=아군 핸드 빈공간 수'&&dur==='n_turns:1')return 'slotCoinBoost';
     if(target==='all_allies'&&op==='modify_stats'&&cond==='대상 수=슬롯 레벨'&&value==='ap=-슬롯 레벨;dp=-슬롯 레벨;count=슬롯 레벨'&&dur==='n_turns:1')return 'slotLevelCut';
@@ -2958,6 +2964,18 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
   let n = 0;
+  if(['slotColoredSoul','slotNameCut','slotMagicHp','slotKillCut','slotWaveCut','slotItemBoost'].includes(action)){
+    const u=ctx.slotUnit;if(!u||u.kind!==(action==='slotMagicHp'?'M':'U'))return {ok:false,n:0,killed:0};
+    if(action==='slotColoredSoul'){const d=soulsOf(c,u).a;gainSoul(S,owner,'type=빛소울;count='+d+';when=next_turn',null);return {ok:true,n:1,killed:0};}
+    if(action==='slotItemBoost')return {ok:true,n:itemBoost(u,row[4]),killed:0};
+    let T=[u],value=row[4];
+    if(action==='slotNameCut'){const len=x=>Array.from(cdOf(c,x).n.replace(/\s+/g,'')).length;T=fieldU(foe).filter(v=>len(v)===len(u)).slice(0,1);}
+    if(action==='slotMagicHp'){T=fieldU(me);value='hp='+u.lv;}
+    if(action==='slotKillCut'){T=fieldU(me);value='ap=-'+(u.kills||0);}
+    if(action==='slotWaveCut'){const d=foe.back.filter(h=>S.cards[h.id].n==='파도지대').length;value='dp=-'+d+';hp=-'+d;}
+    for(const v of T)apply(S,H,v,row[3],value,row[5],ctx);
+    return {ok:true,n:T.length,killed:T.filter(v=>S.players[v.owner].field[v.slot]!==v).length};
+  }
   if(['slotIllusionCoins','slotCoinBoost','slotLevelCut','slotMagicBoost','slotTurnDamage','slotApHpDifference'].includes(action)){
     const u=ctx.slotUnit;
     if(!u||u.kind!==(action==='slotMagicBoost'?'M':'U'))return {ok:false,n:0,killed:0};

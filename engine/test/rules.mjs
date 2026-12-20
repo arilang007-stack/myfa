@@ -3860,4 +3860,20 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[5],v);eq('123 공체차이≥3 변경',[stat(v,'ap'),stat(v,'hp')],[1,1]);
   eq('123 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
 }
+// 묶음 124: 슬롯 유닛 정보·지형과 아이템
+{
+  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+  const ids=['E00007','E00009','E00015','E00043','E00045','E00396'];
+  const S=setup();S.cards={...T,U:{...T.U,n:'두글',cost:{a:{불:2},t:3},st:'5 / 4 / 12'},V:{...T.V,n:'두자',st:'5 / 2 / 12'},W:{...T.L,n:'파도지대'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',2);
+  const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
+  const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  P.nextSoul={a:{},t:0};fire(ids[0]);eq('124 유소울2 다음 빛소울',[P.nextSoul.a.빛,P.nextSoul.t],[2,2]);
+  fire(ids[1]);eq('124 같은 이름 길이 적 AP HP 감소',[stat(x,'ap'),stat(x,'hp')],[2,9]);
+  fire(ids[2],Q.field[2]);eq('124 슬롯 마법 레벨 HP 피해',[stat(u,'hp'),stat(v,'hp')],[10,10]);
+  u.kills=2;fire(ids[3]);eq('124 슬롯 킬2 아군 공 감소',[stat(u,'ap'),stat(v,'ap')],[3,3]);
+  Q.back=[card('W'),card('W')];fire(ids[4]);eq('124 파도지대2 방체 감소',[stat(u,'dp'),stat(u,'hp')],[2,8]);
+  fire(ids[5]);eq('124 미장착 불발',stat(u,'ap'),3);u.item=card('I');fire(ids[5]);eq('124 아이템 장착 강화',[stat(u,'ap'),stat(u,'hp'),u.mods.some(m=>m.src==='I'&&m.until==='perm')],[5,10,true]);
+  eq('124 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
