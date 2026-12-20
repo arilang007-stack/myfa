@@ -3029,4 +3029,15 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('74 아군 필드만 자신 제외',fire(),1);P.field[1]=null;eq('74 적군 같은 소속 제외',fire(),0);
   eq('74 지원 판정',supported(r,'U'),true);
 }
+// 묶음 75: 기존 절반 피해 회복 수식의 표기 정규화
+{
+  const {runSkills}=await import('../effects.js');
+  const run=(label,hpDmg)=>{
+    const r=['on_attack','AP1 이상','self','modify_stats',label,'this_attack','TEST75',''];
+    const S=setup();S.cards={...T};S.effects={U:[r]};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0];
+    runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_attack'],'post',{ap0:new Map([[u,1]]),lost:new Map(),hpDmg});return [supported(r,'U'),stat(u,'hp')];
+  };
+  for(const label of ['hp=+(상대에게 준 HP 피해의 50%(올림))','hp=+(상대에게 준 HP 데미지의 50% 올림)','hp=+(준 HP 데미지×50%, 올림)'])
+    eq('75 회복량 올림 '+label,[0,1,2,3,4].map(x=>run(label,x)),[[true,9],[true,10],[true,10],[true,11],[true,11]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

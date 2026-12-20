@@ -555,7 +555,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       if (v.dp && v.dp.op === '=') { (c.fx.lostDp = c.fx.lostDp || new Map()).set(u, Math.max(0, H.stat(u, 'dp') - v.dp.v)); }   // 3-23: 머슈르멘트(바뀐 DP가 줄어든 만큼 기억)
       for (const k in v) mod(H, u, k, v[k].v, v[k].op === '=', dur);
     } };
-    if (/^hp=\+\((상대에게 )?준 HP 데미지(의 50% 올림|×50%, 올림)\)$/.test(value))
+    if (/^hp=\+\((?:상대에게)?준HP(?:데미지|피해)(?:의50%(?:올림|\(올림\))|×50%,올림)\)$/.test(value.replace(/\s+/g,'')))
       return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
     if (op === 'set_stats' && value === 'hp=1;filter=감소한 HP만큼 추가 피해') return { phase: 'pre', run: (c, u, H) => {   // 3-23 블러드곡스(광분과 같음, 한 줄): HP를 1로 바꾸고 줄어든 만큼 추가 데미지
       const lost = Math.max(0, H.stat(u, 'hp') - 1); c.fx.lost.set(u, lost); mod(H, u, 'hp', 1, true, dur); c.fx.bonus += lost; } };
