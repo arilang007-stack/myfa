@@ -3019,4 +3019,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   };
   run('다음 턴 모든 속성 유소울 각 1',1);run('다음턴 모든 속성 유소울 각 2',2);run('type=모든 속성;count=1;when=next_turn',1);
 }
+// 묶음 74: 기존 그룹 수량형 감소식의 필드 표기
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_defend','자신 제외 동일 소속 아군 필드 유닛 수','self','reduce_damage_taken','(동일 소속 필드 유닛 수)','this_attack','TEST74',''];
+  const S=setup();S.cards={...T,U:{...T.U,aff:'A'},V:{...T.V,aff:'A'},K:{...T.K,aff:'B'}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];
+  const fire=()=>{const fx={ap0:new Map(),lost:new Map(),reduce:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',fx);return fx.reduce;};
+  eq('74 아군 필드만 자신 제외',fire(),1);P.field[1]=null;eq('74 적군 같은 소속 제외',fire(),0);
+  eq('74 지원 판정',supported(r,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
