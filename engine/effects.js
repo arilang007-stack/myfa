@@ -845,6 +845,33 @@ function buildRule(row) {
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
   }
+  if(trigger==='on_attack'&&target==='ally_hand_all'&&op==='convert_soul'&&d==='permanent'&&
+      /^AP(?:≥|>=)1$/.test(cond.replace(/\s+/g,''))&&value==='from=무소울;to=자신의 속성 유소울;count=1'){
+    const make=(c,me,H)=>{
+      let n=0;
+      for(const h of handCards(c.S.players[me.owner])){
+        const cd=c.S.cards[h.id];
+        if(cd.t!=='U'||!['불','물','숲','금속','대지','빛','암흑'].includes(cd.at))continue;
+        const base=h.costOv||cd.cost;if(!base)continue;
+        const a={...base.a},total=base.t+(h.costAdd||0),colored=Object.values(a).reduce((sum,v)=>sum+v,0);
+        if(!Number.isSafeInteger(total)||total<=colored)continue;
+        a[cd.at]=(a[cd.at]||0)+1;h.costOv={a,t:total};delete h.costAdd;
+        H.ev({e:'handFx',p:me.owner,id:h.id,op});n++;
+      }
+      return n;
+    };
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+  }
+  if(trigger==='on_attack'&&target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&/^AP(?:≥|>=)1$|^AP1이상$/.test(cond.replace(/\s+/g,''))){
+    const m=value.match(/^affiliation=([^;=]+)$/);
+    if(m&&known(m[1],'소속')){
+      const make=(c,me,H)=>{
+        const h=handTargets(c.S,me.owner,target,op)[0];if(!h)return 0;
+        h.affOv=ALIAS[m[1]]||m[1];H.ev({e:'handAffiliation',p:me.owner,id:h.id,aff:h.affOv});return 1;
+      };
+      return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+    }
+  }
   if(target==='ally_hand_unit_one'&&op==='change_affiliation'&&d==='permanent'&&
       ((trigger==='on_destroy'&&/^자신파괴(?:시)?$/.test(cond.replace(/\s+/g,'')))||
       (trigger==='on_attack'&&/^AP(?:≥|>=)1$/.test(cond.replace(/\s+/g,''))))&&

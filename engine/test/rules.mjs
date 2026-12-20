@@ -3280,4 +3280,22 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('88 유효 HP 코인 상한',run(c,u=>u.coinEff={...u.coin,hp:{op:'+',per:1,n:5}}),[true,4,15,5,3]);
   eq('88 코인 없으면 0',run(c),[true,4,12,5,3]);
 }
+// 묶음 89: 핸드 객체의 영구 속성 비용 교체 및 소속 변경.
+{
+  const {runSkills}=await import('../effects.js');
+  const r=['on_attack','AP≥1','ally_hand_all','convert_soul','from=무소울;to=자신의 속성 유소울;count=1','permanent','TEST89A',''];
+  const S=setup();S.cards={...T,U:{...T.U,at:'불',st:'3 / 0 / 12',cost:{a:{불:1},t:3}},V:{...T.V,at:'물',cost:{a:{물:1},t:1}},K:{...T.K,at:'무',cost:{a:{},t:2}}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  S.players[0].soul={a:{불:8},t:20};put(S,0,'U',0);const P=S.players[0],u=P.field[0],a=card('U'),b=card('V'),c=card('K'),d=card('A2');
+  b.costAdd=1;P.hand=[a,null,b,d,c,null];
+  const fire=(ap=3)=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,null,['on_attack'],'pre',{ap0:new Map([[u,ap]]),lost:new Map()});
+  fire(0);eq('89 AP0 비용 불변',a.costOv,undefined);
+  fire();eq('89 대상의 고유 속성 및 총량 보존',[a.costOv,b.costOv,c.costOv,d.costOv,b.costAdd],[{a:{불:2},t:3},{a:{물:2},t:2},undefined,undefined,undefined]);
+  fire();fire();eq('89 반복 교체의 무소울 바닥',[a.costOv,b.costOv,P.hand[0]===a,P.hand[1]],[{a:{불:3},t:3},{a:{물:2},t:2},true,null]);
+  eq('89 DB 원본 불변',[S.cards.U.cost,S.cards.V.cost],[{a:{불:1},t:3},{a:{물:1},t:1}]);eq('89 비용 교체 지원',supported(r,'U'),true);
+  const r2=['on_attack','AP 1 이상','ally_hand_unit_one','change_affiliation','affiliation=시험소속','permanent','TEST89B',''];
+  S.cards={...S.cards,K:{...S.cards.K,aff:'시험소속'}};S.effects={U:[r2,['on_attack','AP 1 이상','ally_hand_unit_one','modify_stats','ap=+1','permanent','TEST89B','']]};initCards(S.cards,S.effects);
+  P.hand=[d,null,b,a,c,null];fire();
+  eq('89 핸드 첫 유닛의 소속과 후속 증가',[d.affOv,b.affOv,b.hm,a.affOv],[undefined,'시험소속',[{s:'ap',d:1,perm:true}],undefined]);
+  eq('89 소속 변경 지원',supported(r2,'U'),true);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
