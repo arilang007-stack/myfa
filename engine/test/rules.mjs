@@ -4940,4 +4940,10 @@ ids=['U07068','U08595'];initCards(cards,real);eq('234 실제 2장',ids.map(id=>r
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03989','U04338','U06446','U06507','U07639'];initCards(cards,real);eq('235 실제 5장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(5).fill(true));
  const fire=(id,lv,dmg)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.lv=lv;v.dmg=dmg;const before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [stat(u,'hp')-before,u.mods.some(m=>m.s==='hp'&&m.until==='turn')];};for(const id of ids)eq('235 처치 HP '+id,[fire(id,2,10),fire(id,3,10)],[[9,true],[0,false]]);
 }
+// 묶음 236
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U03386','U05411'];initCards(cards,real);eq('236 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b,done)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const u=S.players[0].field[0],[v,w]=S.players[1].field;w.base={ap:5,dp:5,hp:9};w.acted=done;S.players[0].lp=a;S.players[1].lp=b;const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return st().map((x,i)=>x-before[i]);};for(const id of ids)eq('236 절대 LP차 '+id,[fire(id,5,2,false),fire(id,2,5,false),fire(id,3,3,false),fire(id,5,2,true)],[[-3,-3,-3],[-3,-3,-3],[0,0,0],[0,0,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

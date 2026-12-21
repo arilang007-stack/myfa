@@ -965,6 +965,9 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&d==='n_turns:1'&&/^(?:적1파괴시|적유닛파괴)$/.test(cond.replace(/\s+/g,''))&&['ap=-LP차이;dp=-LP차이;hp=-LP차이','ap=-|아군 LP-적군 LP|;dp=-|아군 LP-적군 LP|;hp=-|아군 LP-적군 LP|'].includes(value)){
+    cond='적 1 파괴시; 다음 유닛이 행동 가능';value='ap=-LP차이;dp=-LP차이;hp=-LP차이';
+  }
   if(trigger==='on_kill'&&target==='self'&&op==='modify_stats'&&value==='파괴한 적 HP만큼 HP 증가'&&d==='n_turns:1')value='hp=+(파괴한 적 HP)';
   if(trigger==='on_attack'&&target==='self'&&op==='add_bonus_damage'&&cond==='상대 레벨 수치가 자신 레벨 수치 이상'&&value==='damage=+1;filter=피해량 가산')cond='AP ≥ 1; '+cond;
   if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='apply_status'&&d==='n_turns:1'&&value==='status=행동불능'&&/^적군(?:유닛)?1파괴시$/.test(cond.replace(/\s+/g,'')))cond='적 1 파괴시; 다음 유닛이 행동 가능';
@@ -2621,6 +2624,7 @@ function soulStatusDescription(row){
 const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^LP차이$/,c=>Math.abs(c.S.players[c.me.owner].lp-c.S.players[1-c.me.owner].lp)],
   [/^(?:체력코인수\(최대3\)|자신의체력코인수,최대3)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
   [/^자신(?:의)?킬수$/,c=>Math.max(0,c.me.kills||0)],
   [/^방어시감소한HP$/, c => c.fx.hpDmg || 0],
