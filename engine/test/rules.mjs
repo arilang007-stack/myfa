@@ -5021,4 +5021,10 @@ ids=['U06370','U06752'];initCards(cards,real);eq('247 실제 2장',ids.map(id=>r
 ids=['U07150','U06817'];initCards(cards,real);eq('248 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n,h,lands,turn)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];u.base.ap=5;P.hand=Array.from({length:6},(_,i)=>i<h?card('U'):null);P.back=Array.from({length:lands},()=>card('L'));S.turn=turn;const st=()=>['ap','dp','hp'].map(k=>stat(u,k)),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((x,i)=>x-before[i]);};eq('248 핸드 절반',[fire(ids[0],2,5,0,1),fire(ids[0],1,5,0,1)],[[ -2,2,2],[0,0,0]]);eq('248 턴 지형 홀짝',[fire(ids[1],1,0,3,17),fire(ids[1],1,0,4,17),fire(ids[1],0,0,3,17)],[[2,0,2],[0,0,0],[0,0,0]]);
 }
+// 묶음 249
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U03545'];initCards(cards,real);eq('249 실제 카드',real[ids[0]].every(r=>supported(r,'U')===true),true);
+ const fire=(ap,dp,sym='')=>{const S=setup();S.cards={...T,U:{...T.U,st:ap+' / 0 / 9'},V:{...T.V,st:'0 / '+sym+dp+' / 9'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0];let hp;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(es.some(e=>e.e==='phase'&&e.phase==='battleEnd')&&hp===undefined)hp=stat(u,'hp');return push(...es);};act(S,{t:'ready'});return [hp,S.log.find(e=>e.e==='hit'&&e.kind==='attack')?.dmg];};eq('249 실제 방체 피해 흡혈',[fire(5,3),fire(2,3),fire(0,3),fire(3,3,'★')],[[12,2],[10,0],[9,0],[9,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

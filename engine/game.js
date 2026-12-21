@@ -448,7 +448,7 @@ function fight(S, A, u, D, d, rate) {
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
 function strike(S, P, s, Q, t, kind) {
   const H = hooks(S);
-  const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, through: false,
+  const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
   runSkills(S, H, s, t, AT, 'seal', fx);
@@ -462,7 +462,7 @@ function strike(S, P, s, Q, t, kind) {
     let hp;
     if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
       const toDp = Math.min(dp, atk);
-      if (toDp && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') t.dpDmg = (t.dpDmg || 0) + toDp;
+      if (toDp && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') { const before=stat(t,'dp');t.dpDmg = (t.dpDmg || 0) + toDp;fx.dpDmg=Math.max(0,before-stat(t,'dp')); }
       hp = atk - toDp;
     } else hp = Math.max(0, atk - dp);
     fx.through = atk > dp;

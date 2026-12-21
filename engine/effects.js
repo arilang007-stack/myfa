@@ -791,6 +791,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       const lost = Math.max(0, H.stat(u, 'hp') - 1); c.fx.lost.set(u, lost); mod(H, u, 'hp', 1, true, dur); c.fx.bonus += lost; } };
     if(trigger==='on_defend'&&target==='self'&&['ap=+감소한 HP','ap=+(깎인 HP 수치)'].includes(value))return {phase:'post',run:(c,u)=>mod(null,u,'ap',Math.max(0,c.fx.hpDmg||0),false,dur)};
     if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&value==='hp=-(floor(상대 HP 감소량/2))')return {phase:'post',run:(c,u,H)=>mod(H,u,'hp',-Math.floor((c.fx.lost.get(c.foe)||0)/2),false,dur)};
+    if(trigger==='on_attack'&&target==='self'&&value==='hp=+(준 DP·HP 데미지 합x50%, 올림)')return {phase:'post',run:(c,u)=>mod(null,u,'hp',Math.ceil(((c.fx.dpDmg||0)+(c.fx.hpDmg||0))/2),false,dur)};
     if (value === 'ap=+(감소한 HP)') {
       if (target === 'opponent') return { phase: 'post', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };  // 조롱
       if (striker) return { phase: 'pre', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };              // 광분
