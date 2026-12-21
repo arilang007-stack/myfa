@@ -4911,4 +4911,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U08285','U08592','U08593'];initCards(cards,real);eq('230 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
  const fire=(id,a,b,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.lv=a;v.lv=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};for(const [i,id] of ids.entries())eq('230 레벨 '+id,[fire(id,3,2,1),fire(id,3,3,1),fire(id,3,4,1),fire(id,3,3,0)],i===0?[2,2,0,2]:i===1?[1,1,0,1]:[0,1,1,0]);
 }
+// 묶음 231
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U05594','U08112'];initCards(cards,real);eq('231 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;w.acted=acted;w.base={ap:3,dp:3,hp:9};const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [st().map((x,i)=>x-before[i]),[v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false)];};eq('231 다음 유닛 수치',[fire(ids[0],false),fire(ids[0],true)],[[[-1,-1,-1],[false,false,false]],[[0,0,0],[false,false,false]]]);eq('231 다음 유닛 행동불능',[fire(ids[1],false),fire(ids[1],true)],[[[0,0,0],[false,true,false]],[[0,0,0],[false,false,false]]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
