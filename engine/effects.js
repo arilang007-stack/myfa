@@ -3641,6 +3641,9 @@ function boardAction(row) {
   if(trigger==='activated'&&op==='move_card'&&!cond&&dur==='instant'){
     if(target==='all_allies'&&value==='position=좌우 대칭')return 'allyUnitMirror';
     if(target==='both_sides'&&value==='swap=아군 소각장<->적군 소각장')return 'gravePileSwap';
+    if(target==='enemy_field_unit_1'&&value==='swap=적군 필드 마법1↔적군 핸드 마법1')return 'enemyMagicSwap';
+    if(target==='both_sides'&&value==='targets=아군·적군 필드 레벨 유닛1,2;to=상대 핸드;restore=원래 능력')return 'lowLevelCrossHand';
+
   }
 
   if (op === 'remove_ability' && target === 'enemy_player' && cond.replace(/\s+/g, '') === '마법발동후' && value === 'hero_ability=첫 번째 적 히어로 능력 제거') return 'heroRemove';
@@ -4423,6 +4426,21 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     }
   } else if (action === 'gravePileSwap') {
     n=me.grave.length+foe.grave.length;[me.grave,foe.grave]=[foe.grave,me.grave];
+  } else if (action === 'enemyMagicSwap') {
+    const m=foe.field.find(x=>x?.kind==='M'),i=foe.hand.findIndex(h=>h&&S.cards[h.id]?.t==='M');
+    if(m&&i>=0){
+      const h=foe.hand[i];foe.hand[i]=m.card;
+      foe.field[m.slot]={kind:'M',card:h,slot:m.slot,lv:h.lvOv??(S.cards[h.id].lv||0),owner:foe.i,acted:false,placedTurn:S.turn};
+      H.ev({e:'bounce',p:foe.i,id:m.card.id});H.ev({e:'magicSet',p:foe.i,id:h.id,slot:m.slot,hidden:true});n=2;
+    }
+  } else if (action === 'lowLevelCrossHand') {
+    for(const [P,Q] of [[me,foe],[foe,me]])for(const u of fieldU(P)){
+      if(![1,2].includes(u.lv)||handFull(Q))continue;
+      P.field[u.slot]=null;
+      if(u.item){P.grave.push(u.item);H.ev({e:'itemGone',p:P.i,id:u.item.id});}
+      handAdd(Q,{id:u.card.id,k:S.uid++});H.ev({e:'bounce',p:Q.i,id:u.card.id});n++;
+    }
+    if(n)synergy(S,null);
   } else if (action === 'heroRemove') {
     const h = (foe.hero || []).shift();
     if (h) { n = 1; H.ev({ e: 'heroRemoved', p: foe.i, name: h.n }); }
