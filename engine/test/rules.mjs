@@ -4842,4 +4842,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills,symOf}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U07393','U07594'];initCards(cards,real);eq('217 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,sym,n,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.sym.dp=sym;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map()});return symOf(v,'dp');};eq('217 반전 및 조건',[fire(ids[0],'▲',1,'post'),fire(ids[1],'▼',1,'post'),fire(ids[0],'★',1,'post'),fire(ids[0],'▲',0,'post'),fire(ids[1],'▲',1,'pre')],['▼','▲','★','▲','▲']);
 }
+// 묶음 218: AP가 DP보다 높을 때 공격 후 방체 감소
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U08128','U08590'];initCards(cards,real);eq('218 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;v.base.dp=b;const before=[stat(v,'dp'),stat(v,'hp')];runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,a]]),lost:new Map()});return [stat(v,'dp')-before[0],stat(v,'hp')-before[1]];};eq('218 공격 후 비교 조건',[fire(ids[0],4,2,'post'),fire(ids[1],4,4,'post'),fire(ids[1],2,4,'post'),fire(ids[0],4,2,'pre'),fire(ids[0],0,-1,'post')],[[-1,-1],[0,0],[0,0],[0,0],[0,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -689,7 +689,7 @@ function condAtom(a) {
   if(a==='자신AP>마주보는적1AP')return {f:c=>c.stat(c.me,'ap')>c.stat(c.foe,'ap'),foe:true};
   if (/^적유닛HP>자신AP$/.test(a)) return { f: c => c.stat(c.foe, 'hp') > c.stat(c.me, 'ap'), foe: true };
   if (/^자신(의)?AP가상대AP보다낮음$/.test(a)) return { f: c => c.stat(c.me, 'ap') < c.stat(c.foe, 'ap'), foe: true };
-  if (/^자신의AP가상대DP보다높음$/.test(a)) return { f: c => c.stat(c.me, 'ap') > c.stat(c.foe, 'dp'), foe: true };
+  if (/^자신의AP가상대DP보다(높음|높으면)$/.test(a)) return { f: c => c.stat(c.me, 'ap') > c.stat(c.foe, 'dp'), foe: true };
   if((m=a.match(/^자신(?:의)?(AP|DP|HP)(>=|<=|≥|≤|>|<|=)(?:상대|대상)(?:의)?(AP|DP|HP)$/)))
     return {foe:true,f:c=>cmp(c.stat(c.me,m[1].toLowerCase()),m[2],c.stat(c.foe,m[3].toLowerCase()))};
   if (a === 'DP에막히면무효') return { f: c => c.fx.hpDmg > 0, post: true };   // 3-24: 불씨의정령(DP에 막혀 HP 피해가 없으면 효과 없음)
