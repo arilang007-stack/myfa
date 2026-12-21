@@ -966,6 +966,8 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_defend'&&target==='all_enemies'&&op==='apply_status'&&cond==='상대 유닛이 자신을 공격'&&value==='status=데스'&&d==='n_turns:2'){target='opponent';cond='방어시';}
+
   if(trigger==='on_destroy'&&target==='next_enemy_field_unit'&&op==='set_stats'&&cond==='자신 파괴'&&value==='ap=0'&&d==='instant'){cond='자신 파괴시; 다음 유닛이 행동 가능';d='n_turns:1';}
 
   if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&d==='n_turns:1'&&/^(?:적1파괴시|적유닛파괴)$/.test(cond.replace(/\s+/g,''))&&['ap=-LP차이;dp=-LP차이;hp=-LP차이','ap=-|아군 LP-적군 LP|;dp=-|아군 LP-적군 LP|;hp=-|아군 LP-적군 LP|'].includes(value)){
@@ -2720,6 +2722,8 @@ function condAtom9(a) {
   // 필드 위치·행동 가능
   if (a === '대상은야수가아닌행동가능다음유닛') return { f: c => { const n = nextFoe(c); return !!n && !n.acted && cdOf(c, n).race !== '야수'; }, foe: true };   // 3-24: 사케크리에
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|다음적유닛이행동가능|적필드행동가능다음유닛|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
+  if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot);return !!u&&!u.acted&&!stunned(u);}};
+  if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};
   if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
   // 상대·자신 수치
   if ((m=a.match(/^상대DP\+HP(>|<|≥|≤|=|>=|<=)자신의DP\+HP$/))) return {f:c=>cmp(c.stat(c.foe,'dp')+c.stat(c.foe,'hp'),m[1],c.stat(c.me,'dp')+c.stat(c.me,'hp')),foe:true};
