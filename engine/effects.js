@@ -790,6 +790,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (op === 'set_stats' && value === 'hp=1;filter=감소한 HP만큼 추가 피해') return { phase: 'pre', run: (c, u, H) => {   // 3-23 블러드곡스(광분과 같음, 한 줄): HP를 1로 바꾸고 줄어든 만큼 추가 데미지
       const lost = Math.max(0, H.stat(u, 'hp') - 1); c.fx.lost.set(u, lost); mod(H, u, 'hp', 1, true, dur); c.fx.bonus += lost; } };
     if(trigger==='on_defend'&&target==='self'&&['ap=+감소한 HP','ap=+(깎인 HP 수치)'].includes(value))return {phase:'post',run:(c,u)=>mod(null,u,'ap',Math.max(0,c.fx.hpDmg||0),false,dur)};
+    if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&value==='hp=-(floor(상대 HP 감소량/2))')return {phase:'post',run:(c,u,H)=>mod(H,u,'hp',-Math.floor((c.fx.lost.get(c.foe)||0)/2),false,dur)};
     if (value === 'ap=+(감소한 HP)') {
       if (target === 'opponent') return { phase: 'post', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };  // 조롱
       if (striker) return { phase: 'pre', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };              // 광분
@@ -2748,6 +2749,8 @@ function condAtom9(a) {
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|다음적유닛이행동가능|적필드행동가능다음유닛|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
   if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot);return !!u&&!u.acted&&!stunned(u);}};
   if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};
+  if(a==='배틀필드유닛제외')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe};
+  if(a==='상대유닛생존')return {foe:true,post:true,f:c=>!!c.foe&&c.stat(c.foe,'hp')>0};
   if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
   // 상대·자신 수치
   if ((m=a.match(/^상대DP\+HP(>|<|≥|≤|=|>=|<=)자신의DP\+HP$/))) return {f:c=>cmp(c.stat(c.foe,'dp')+c.stat(c.foe,'hp'),m[1],c.stat(c.me,'dp')+c.stat(c.me,'hp')),foe:true};

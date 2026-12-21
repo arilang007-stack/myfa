@@ -5009,4 +5009,10 @@ ids=['U05396','U06819'];initCards(cards,real);eq('244 실제 2장',ids.map(id=>r
 ids=['U05467','U06274','I00810'];initCards(cards,real);eq('246 실제 3장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true,true]);
  const fire=(id,type,through,dmg,n,phase)=>{const S=setup();const item=id.startsWith('I');S.cards={...T,V:{...T.V,eq:[type]}};S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(item)u.item=card('I');v.base={ap:3,dp:4,hp:9};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map(),hpDmg:dmg,through});return ['ap','dp','hp'].map(k=>stat(v,k));};eq('246 주문제압',[fire(ids[0],'마법',true,1,1,'post'),fire(ids[0],'장비',true,1,1,'post'),fire(ids[0],'마법',true,1,1,'pre')],[[0,0,1],[3,4,9],[3,4,9]]);eq('246 화염공격',[fire(ids[1],'마법',true,1,1,'post'),fire(ids[1],'마법',false,0,1,'post')],[[3,3,8],[3,4,9]]);eq('246 매료',[fire(ids[2],'마법',false,0,0,'post'),fire(ids[2],'마법',true,1,1,'post')],[[0,4,9],[3,4,9]]);
 }
+// 묶음 247
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U06370','U06752'];initCards(cards,real);eq('247 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,dmg)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],vs=S.players[1].field.slice(0,3),v=vs[1];for(const x of vs)x.base={ap:5,dp:3,hp:9};const fx={ap0:new Map([[u,n]]),lost:new Map(),foeSlot:1},H={stat,ev:e=>S.log.push(e)};runSkills(S,H,u,v,['on_attack'],'pre',fx);v.dmg=dmg;runSkills(S,H,u,v,['on_attack'],'post',fx);return vs.map(x=>['ap','dp','hp'].map(k=>stat(x,k)));};eq('247 배틀필드 제외',fire(ids[0],1,0),[[2,0,6],[5,3,9],[2,0,6]]);eq('247 생존시 다음',[fire(ids[1],1,0),fire(ids[1],1,1)],[[[5,3,9],[5,3,1],[5,3,5]],[[5,3,9],[5,3,0],[5,3,9]]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
