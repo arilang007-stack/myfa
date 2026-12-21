@@ -4969,4 +4969,9 @@ ids=['U04918','U05417'];initCards(cards,real);eq('238 실제 2장',ids.map(id=>r
 ids=['I00558','I01045'];initCards(cards,real);eq('239 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
  const fire=(id,dmg,phase)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.item=card('I');const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],phase,{ap0:new Map([[u,0]]),lost:new Map(),hpDmg:dmg});return stat(u,'ap')-before;};for(const id of ids)eq('239 격노 '+id,[fire(id,4,'post'),fire(id,0,'post'),fire(id,4,'pre')],[4,0,0]);
 }
+// 묶음 240: 추가 피해 수식
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03394','U05415'];initCards(cards,real);eq('240 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b,turn,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.base.dp=a;v.base.dp=b;S.turn=turn;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('240 DP 차이',[fire(ids[0],2,5,17,1),fire(ids[0],5,2,17,1),fire(ids[0],5,5,17,1),fire(ids[0],5,2,17,0)],[3,3,0,0]);eq('240 턴 일의자리',[fire(ids[1],2,5,17,1),fire(ids[1],2,5,20,1),fire(ids[1],2,5,17,0)],[7,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
