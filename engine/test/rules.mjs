@@ -4998,4 +4998,9 @@ ids=['U00441','U05397'];initCards(cards,real);eq('243 실제 2장',ids.map(id=>r
 ids=['U05396','U06819'];initCards(cards,real);eq('244 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,lv)=>{const S=setup();S.cards={...T,V:{...T.V,n:'세 글자'}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=5;u.base.dp=7;u.lv=3;v.lv=lv;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',{ap0:new Map([[u,0]]),lost:new Map()});return [stat(u,'ap'),stat(u,'dp')];};eq('244 이름 글자수',fire(ids[0],4),[5,3]);eq('244 절반 올림',[fire(ids[1],2),fire(ids[1],3) ],[[3,4],[5,7]]);
 }
+// 묶음 245: 능력치 대입 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I00528','U03118','U03232'];initCards(cards,real);eq('245 실제 3장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true,true]);
+ const fire=(id,n)=>{const S=setup();const item=id.startsWith('I');S.cards={...T,V:{...T.V,n:'세 글자'}};S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(item)u.item=card('I');u.base.ap=5;u.base.dp=7;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[item?'on_defend':'on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return [stat(u,'ap'),stat(u,'dp')];};eq('245 이름 글자수',fire(ids[0],0),[5,3]);eq('245 공방어화',fire(ids[1],1),[0,5]);eq('245 방어지원',[fire(ids[2],1),fire(ids[2],0)],[[5,2],[5,7]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
