@@ -2626,6 +2626,7 @@ function soulStatusDescription(row){
 const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^적유닛유소울수?$/,c=>c.foe?soulsOf(c,c.foe).a:0],
   [/^LP차이$/,c=>Math.abs(c.S.players[c.me.owner].lp-c.S.players[1-c.me.owner].lp)],
   [/^(?:체력코인수\(최대3\)|자신의체력코인수,최대3)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
   [/^자신(?:의)?킬수$/,c=>Math.max(0,c.me.kills||0)],
