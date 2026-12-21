@@ -4857,4 +4857,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U05907','U06822'];initCards(cards,real);eq('220 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,type,n,phase)=>{const S=setup();S.cards={...T,V:{...T.V,eq:[type]}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],st=()=>['ap','dp','hp'].map(k=>stat(v,k)),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map()});return [before,st()];};let a=fire(ids[0],'마법',1,'pre');eq('220 마법 봉쇄',a[1],[0,0,a[0][2]]);eq('220 마법 제압',fire(ids[1],'마법',1,'post')[1],[0,0,1]);for(const s of [fire(ids[0],'야수',1,'pre'),fire(ids[1],'마법',1,'pre'),fire(ids[1],'마법',0,'post')])eq('220 제외',s[0],s[1]);
 }
+// 묶음 221: HP 피해의 절반 올림 흡혈
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03741','U03784'];initCards(cards,real);eq('221 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,hpDmg,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map(),hpDmg});return stat(u,'hp')-before;};for(const id of ids)eq('221 흡혈 조건 '+id,[fire(id,1,3,'post'),fire(id,1,4,'post'),fire(id,1,0,'post'),fire(id,0,3,'post'),fire(id,1,3,'pre')],[2,2,0,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
