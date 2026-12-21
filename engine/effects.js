@@ -965,6 +965,7 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&target==='self'&&op==='modify_stats'&&value==='파괴한 적 HP만큼 HP 증가'&&d==='n_turns:1')value='hp=+(파괴한 적 HP)';
   if(trigger==='on_attack'&&target==='self'&&op==='add_bonus_damage'&&cond==='상대 레벨 수치가 자신 레벨 수치 이상'&&value==='damage=+1;filter=피해량 가산')cond='AP ≥ 1; '+cond;
   if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='apply_status'&&d==='n_turns:1'&&value==='status=행동불능'&&/^적군(?:유닛)?1파괴시$/.test(cond.replace(/\s+/g,'')))cond='적 1 파괴시; 다음 유닛이 행동 가능';
   if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='AP ≥ 1; 공격받은 적 유닛의 킬 수 기준'&&value==='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)'&&d==='n_turns:1'){cond='AP ≥ 1; 다음 유닛이 행동 가능';}
@@ -2645,7 +2646,7 @@ const QTY = [
   [/^(감소한HP|(자신(의)?)?HP감소량)$/, c => c.fx.lost.get(c.me) || 0], [/^감소한DP$/, c => (c.fx.lostDp && c.fx.lostDp.get(c.me)) || 0],   // 3-23: 광신도·머슈르멘트
   [/^현재Turn의1의자리수$/, c => c.S.turn % 10],   // 3-23: 설원경비대장
   [/^감소한적AP수치$/, c => c.fx.apCut || 0],
-  [/^(상대에게)?준(HP)?(데미지|피해)$/, c => c.fx.hpDmg || 0], [/^(파괴한적유닛의HP|상대유닛HP흡수)$/, (c, H) => Math.max(0, H.stat(c.foe, 'hp') + c.foe.dmg)],
+  [/^(상대에게)?준(HP)?(데미지|피해)$/, c => c.fx.hpDmg || 0], [/^(파괴한적유닛의HP|파괴한적HP|파괴한상대HP|상대유닛HP흡수)$/, (c, H) => c.foe?Math.max(0, H.stat(c.foe, 'hp') + (c.foe.dmg||0)):0],
   [/^상대소각장마법수$/, c => c.S.players[c.foe.owner].grave.filter(x => c.S.cards[x.id] && c.S.cards[x.id].t === 'M').length],
   [/^(같은|동일)종족아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'race')], [/^(같은|동일)소속아군(필드)?유닛수(\(자신제외\))?$/, c => same(c.S, c.me, 'aff')],
   [/^(준비턴)?(아군)?(남은|잔여)무소울(수)?$/, c => c.S.players[c.me.owner].soul.t], [/^(아군·적군|양쪽)남은무소울(수)?합$/, c => c.S.players[0].soul.t + c.S.players[1].soul.t],   // 3-15 (사용자 확정: 공격하는 그 순간 값)
@@ -2715,7 +2716,7 @@ function condAtom9(a) {
   // 상대·자신 수치
   if ((m=a.match(/^상대DP\+HP(>|<|≥|≤|=|>=|<=)자신의DP\+HP$/))) return {f:c=>cmp(c.stat(c.foe,'dp')+c.stat(c.foe,'hp'),m[1],c.stat(c.me,'dp')+c.stat(c.me,'hp')),foe:true};
   if ((m = a.match(/^상대(유닛)?(의)?공방체합>(\d+)$/))) return { f: c => ['ap', 'dp', 'hp'].reduce((t, k) => t + c.stat(c.foe, k), 0) > +m[3], foe: true };
-  if ((m = a.match(/^Lv(\d+)이하의적파괴시$/)) || (m = a.match(/^적레벨(?:≤|<=)(\d+)$/))) return { f: c => c.foe.lv <= +m[1], foe: true };
+  if ((m = a.match(/^Lv(\d+)이하(?:의)?적파괴(?:시)?$/)) || (m = a.match(/^(?:적|상대)레벨(?:≤|<=)(\d+)$/))) return { f: c => c.foe.lv <= +m[1], foe: true };
   if ((m = a.match(/^파괴한상대레벨(\d+)(?:~(\d+))?$/))) return { f: c => c.foe.lv >= +m[1] && c.foe.lv <= +(m[2] || m[1]), foe: true };
   if ((m = a.match(/^파괴한상대가(\d+)레벨유닛$/))) return { f: c => c.foe.lv === +m[1], foe: true };
   if ((m = a.match(/^자신레벨(<=|>=|≤|≥|<|>)(\d+)$/))) return { f: c => cmp(c.me.lv, m[1], +m[2]) };
