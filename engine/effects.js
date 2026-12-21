@@ -723,7 +723,8 @@ function mod(H, u, k, v, set, dur) {
 
 // 연산 → { phase: 'seal'|'pre'|'post', run(c, u, H) } 또는 안 되는 이유
 function unionBonus(value){
-  return /^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)||
+  return ['damage=+(동일 능력 유닛 수)','damage=동일 능력 아군 필드 유닛 수','damage=동일 능력 아군 유닛 수','damage=+(아군 필드 내 동일 능력 유닛 수);filter=피해량 가산'].includes(value)||
+    /^damage=\+\((동일한? 능력(의)? 아군 유닛 수(만큼)?)\)/.test(value)||
     /^damage=\+\((?:count=)?동일 능력 아군 필드 유닛 수\);filter=피해량 가산$/.test(value)||
     value==='damage=+(아군 필드 내 자신과 동일한 능력의 유닛 수);filter=피해량 가산';
 }

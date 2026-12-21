@@ -4900,4 +4900,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I01648','U03058'];initCards(cards,real);eq('228 실제 2장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true]);
  const fire=(id,acted)=>{const S=setup();const item=id.startsWith('I');S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;if(item)u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('228 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,false]]);
 }
+// 묶음 229: 연합공격 동일 능력 문구
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I00879','U03918','U04473','U06310'];initCards(cards,real);eq('229 실제 4장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),Array(4).fill(true));
+ for(const id of ids){const S=setup();const item=id.startsWith('I');S.effects={U:real[item?ids[1]:id].filter(r=>r[0]==='on_attack'),I:real[ids[0]]};put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'U',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];if(item){u.card.id='V';u.item=card('I');}P.field[2].item=card('I');
+ const fire=n=>{const fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('229 아군만 '+id,[fire(1),fire(0)],[2,0]);P.field[1].noAbility=true;eq('229 능력 제거 '+id,fire(1),1);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
