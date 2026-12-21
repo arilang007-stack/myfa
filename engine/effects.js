@@ -969,7 +969,7 @@ function buildRule(row) {
     };
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
   }
-  if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&cond.replace(/\s+/g,'')==='AP1이상공격;자신제외같은소속아군핸드·필드유닛'&&value==='ap=+1;hp=+1'){
+  if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&/^(?:AP1이상공격;자신제외같은소속아군핸드·필드유닛|AP≥1;자신과같은소속;자신제외;아군핸드\/필드유닛)$/.test(cond.replace(/\s+/g,''))&&value==='ap=+1;hp=+1'){
     const make=(c,me,H)=>{
       const P=c.S.players[me.owner],aff=cdOf(c,me).aff;if(!aff||aff==='없음')return 0;
       const T=fieldU(P).filter(u=>u!==me&&cdOf(c,u).aff===aff);
