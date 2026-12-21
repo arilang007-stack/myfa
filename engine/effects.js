@@ -968,6 +968,9 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&target==='next_ally_field_unit'&&op==='apply_status'&&cond==='적 1 파괴; 대상이 행동 가능'&&value==='status=하급분노'&&d==='n_turns:3')cond='적 1 파괴; 다음 아군 유닛 행동 가능';
+  if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='AP ≥ 1; 대상 유닛의 킬 수=N'&&value==='ap=-N;dp=-N;hp=-N'&&d==='n_turns:1'){cond='AP ≥ 1; 공격받은 적 유닛의 킬 수 기준';value='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)';}
+
   if(trigger==='on_defend'&&target==='self'&&op==='set_stats'&&cond==='적군 유닛 이름수'&&value==='dp=적군 유닛 이름수'&&d==='this_attack'){cond='';value='dp=공격한 적 유닛의 이름 글자 수';}
   if(trigger==='on_attack'&&target==='self'&&op==='set_stats'&&d==='this_attack'){
     if(value==='dp=현재 AP;ap=0')value='dp=기존 AP;ap=0';

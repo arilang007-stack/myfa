@@ -5027,4 +5027,9 @@ ids=['U07150','U06817'];initCards(cards,real);eq('248 실제 2장',ids.map(id=>r
 ids=['U03545'];initCards(cards,real);eq('249 실제 카드',real[ids[0]].every(r=>supported(r,'U')===true),true);
  const fire=(ap,dp,sym='')=>{const S=setup();S.cards={...T,U:{...T.U,st:ap+' / 0 / 9'},V:{...T.V,st:'0 / '+sym+dp+' / 9'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0];let hp;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(es.some(e=>e.e==='phase'&&e.phase==='battleEnd')&&hp===undefined)hp=stat(u,'hp');return push(...es);};act(S,{t:'ready'});return [hp,S.log.find(e=>e.e==='hit'&&e.kind==='attack')?.dmg];};eq('249 실제 방체 피해 흡혈',[fire(5,3),fire(2,3),fire(0,3),fire(3,3,'★')],[[12,2],[10,0],[9,0],[9,0]]);
 }
+// 묶음 250: 다음 위치 효과
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I01157','I01176'];initCards(cards,real);eq('250 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
+ const fire=(id,done)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;u.item=card('I');v.kills=2;x.base={ap:4,dp:5,hp:9};w.acted=x.acted=done;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [(w.st||[]).map(s=>s.name),['ap','dp','hp'].map(k=>stat(x,k))];};eq('250 파이어송',[fire(ids[0],false),fire(ids[0],true)],[[['하급분노'],[4,5,9]],[[],[4,5,9]]]);eq('250 다음 적',[fire(ids[1],false),fire(ids[1],true)],[[[],[2,3,7]],[[],[4,5,9]]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
