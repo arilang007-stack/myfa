@@ -4847,4 +4847,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U08128','U08590'];initCards(cards,real);eq('218 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,a,b,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;v.base.dp=b;const before=[stat(v,'dp'),stat(v,'hp')];runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,a]]),lost:new Map()});return [stat(v,'dp')-before[0],stat(v,'hp')-before[1]];};eq('218 공격 후 비교 조건',[fire(ids[0],4,2,'post'),fire(ids[1],4,4,'post'),fire(ids[1],2,4,'post'),fire(ids[0],4,2,'pre'),fire(ids[0],0,-1,'post')],[[-1,-1],[0,0],[0,0],[0,0],[0,0]]);
 }
+// 묶음 219: 공격 피해를 주었을 때 반격 방지
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U05253','U05275'];initCards(cards,real);eq('219 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,hpDmg,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),hpDmg,noCounter:false};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,fx);return fx.noCounter;};for(const id of ids)eq('219 반격 방지 피해 조건 '+id,[fire(id,1,1,'post'),fire(id,1,0,'post'),fire(id,0,1,'post'),fire(id,1,1,'pre')],[true,false,false,false]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
