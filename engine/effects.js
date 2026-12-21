@@ -966,6 +966,12 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='ally_hand_unit_one'&&op==='modify_stats'&&d==='hand_then_1turn'&&cond==='AP 1 이상 공격; 아군 핸드 유닛 존재'&&value==='ap=+1;dp=+1;hp=+1')cond='AP ≥ 1';
+  if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&cond==='AP 1 이상'&&value==='핸드·필드 야수 능력 유닛 AP=+1;HP=+1'){
+    const make=(c,me,H)=>{const P=c.S.players[me.owner],T=fieldU(P).filter(u=>(cdOf(c,u).eq||[]).includes('야수')),hs=handCards(P).filter(h=>c.S.cards[h.id].t==='U'&&(c.S.cards[h.id].eq||[]).includes('야수'));for(const u of T)for(const k of ['ap','hp'])mod(H,u,k,1,false,{until:'turn'});for(const h of hs)handApply(c.S,H,me.owner,'ally_hand_all',h,op,'ap=+1;hp=+1','hand_then_1turn');return T.length+hs.length;};
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+  }
+
   if(trigger==='on_defend'&&target==='all_enemies'&&op==='apply_status'&&cond==='상대 유닛이 자신을 공격'&&value==='status=데스'&&d==='n_turns:2'){target='opponent';cond='방어시';}
 
   if(trigger==='on_destroy'&&target==='next_enemy_field_unit'&&op==='set_stats'&&cond==='자신 파괴'&&value==='ap=0'&&d==='instant'){cond='자신 파괴시; 다음 유닛이 행동 가능';d='n_turns:1';}
