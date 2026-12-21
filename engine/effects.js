@@ -652,7 +652,7 @@ function condAtom(a) {
   if (a === '자신파괴시') return { f: () => true };
   if (a === '동일한능력의유닛수(자신제외)') return { f: () => true }; // 수량은 효과 값에서 계산
   if (a === '아군필드내자신과동일한능력의유닛수') return { f: () => true };   // 3-22: 설명 문구(세는 일은 값 쪽)
-  if (/^(?:공격시)?상대에게데미지를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
+  if (/^(?:공격시|공격이)?상대에게(?:데미지|피해)를주지못(한경우|함)$/.test(a)) return { f: c => c.fx.hpDmg === 0, post: true, noGate: true }; // 매료공격: "공격시"(AP 조건 없음)
   if (/^((상대에게|공격으로)데미지를(줌|준경우|주면)|HP피해발생)$/.test(a)) return { f: c => c.fx.hpDmg > 0, post: true };
   if (/^DP에막히지않(을때|음)$/.test(a)) return { f: c => c.fx.through, post: true };
   if((m=a.match(/^(?:상대|대상)DP(?:가)?(\d+)이상$/))||(m=a.match(/^(?:상대|대상)DP(?:>=|≥)(\d+)$/)))
@@ -662,7 +662,7 @@ function condAtom(a) {
   if (a === '적군유닛이기술보유') return {foe:true,f:c=>!c.foe.sealed&&(skillRows(c.S,c.foe,['on_attack','on_defend','on_destroy','on_kill','on_damaged']).length>0||hasSkill(c,c.foe))};
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
     return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
-  if ((m=a.match(/^상대(?:카드종류)?=(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
+  if ((m=a.match(/^상대(?:카드(?:종류)?)?=(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m=a.match(/^(?:상대|대상)(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m = a.match(/^(?:상대(?:의)?|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
@@ -685,7 +685,7 @@ function condAtom(a) {
     const front=m[1]==='앞면';
     return {f:c=>(c.me.flips||[]).length>0&&c.me.flips.every(x=>front?!!x:x===0||x===false)};
   }
-  if (/^(공격이)?DP에막히지않음$/.test(a)) return { f: c => c.fx.through, post: true };
+  if (/^(상대공격이|공격이)?DP에막히지않음$/.test(a)) return { f: c => c.fx.through, post: true };
   if (/^(?:공격이)?DP에막힘$/.test(a)) return { f: c => !c.fx.through, post: true };
   if (/^(?:자신의AP와적AP(?:의)?홀짝(?:동일|이같음)|자신과상대(?:의)?AP(?:의)?홀짝(?:이)?동일)$/.test(a)) return { f: c => (((c.stat(c.me, 'ap') % 2) + 2) % 2) === (((c.stat(c.foe, 'ap') % 2) + 2) % 2), foe: true };
   if(a==='자신AP>마주보는적1AP')return {f:c=>c.stat(c.me,'ap')>c.stat(c.foe,'ap'),foe:true};
