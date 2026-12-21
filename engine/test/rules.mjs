@@ -5064,4 +5064,14 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  eq('255 실제 남은 피해와 음수 DP',[fire(8),fire(3),fire(2)],[ -2,3,3]);
  const {runSkills}=await import('../effects.js');const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);const u=S.players[0].field[0],[v,w]=S.players[1].field;w.acted=true;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0,overkill:6});eq('255 행동완료 대상 제외',stat(w,'dp'),0);
 }
+// 묶음 256
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))), ids=['I00073','I00664','U03518','I00068','I00213'];initCards(cards,real);
+ eq('256 실제 5장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true,true,true,true]);
+ const affinity=(id,names,ranks)=>{const S=setup();S.cards={...T,U:{...T.U,n:names[0],rk:ranks[0]},V:{...T.V,n:names[1],rk:ranks[1]},K:{...T.K,n:names[2],rk:ranks[2]},I:{...T.I,n:cards[id].n}};S.effects={I:real[id]};const us=[];for(const [i,x] of ['U','V','K'].entries()){put(S,0,x,i);us.push(S.players[0].field[i]);}const before=us.map(u=>stat(u,'hp'));for(const u of us)u.item=card('I');synergyCheck(S);const first=us.map((u,i)=>stat(u,'hp')-before[i]);synergyCheck(S);const again=us.map((u,i)=>stat(u,'hp')-before[i]);us[0].item=null;synergyCheck(S);return [first,again,stat(us[0],'hp')-before[0]];};
+ eq('256 두 상성 이름과 장착 해제',affinity(ids[0],['포레스트웜','트리트몬스터','일반'],['N','','']),[[1,1,0],[1,1,0],0]);
+ eq('256 상성 대상 등급',affinity(ids[1],['오버로드렌더','오버로드렌더','일반'],['N','A','']),[[2,0,0],[2,0,0],0]);
+ eq('256 추가 상성 대상', [affinity(ids[3],['히드라','데몬스네이크','일반'],['','','']),affinity(ids[4],['타락천사','다크엘프','일반'],['','',''])], [[[1,1,0],[1,1,0],0],[[1,1,0],[1,1,0],0]]);
+ const S=setup();S.cards={...T,U:{...T.U,eq:['장비']},K:{...T.K,eq:['장비']},V:{...T.V,eq:['야수'],st:'3 / 2 / 9'}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);put(S,1,'K',2);const u=S.players[0].field[0],[k,v,w]=S.players[1].field;S.players[1].field[0]=null;runSkills(S,{stat,ev:e=>S.log.push(e)},u,k,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});v.mods.push({s:'ap',d:5,until:'turn'});eq('256 야수만 공방 고정',[stat(v,'ap'),stat(v,'dp'),symOf(v,'ap'),symOf(v,'dp'),symOf(w,'ap')],[0,0,'★','★','']);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -74,6 +74,11 @@ function canonicalEffectRow(row){
     if(target==='all_enemies'&&!cond&&value==='AP=★=0'&&row[5]==='instant')return [tr,cond,target,'set_symbol','ap=★0',...row.slice(5)];
   }
 
+  if(tr==='passive'&&target==='equipped_unit'&&op==='modify_stats'&&row[5]==='while_equipped'&&!row[8]){
+    const names=cond.split(' 또는 '),stats=parseStatValue(value);
+    if(names.length===2&&stats&&Object.values(stats).every(x=>x.op==='+')&&names.every(n=>cardArg('card='+n,'U')))
+      return [tr,'상성카드='+names.join('·'),target,op,value,...row.slice(5,8),names.map(n=>[n,''])];
+  }
   if(tr==='passive'&&cond==='상성 조건 충족'&&target==='affinity_partner'&&op==='modify_stats'&&row[5]==='while_equipped'&&affinityPartners[row[6]]){
     const name=affinityPartners[row[6]];
     return [tr,'상성카드='+name,'equipped_unit',op,value,...row.slice(5,8),[[name,'']]];
@@ -969,6 +974,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&target==='all_enemies'&&op==='modify_stats'&&cond==='대상은 적 필드 야수 유닛'&&value==='ap=×0;dp=×0'&&d==='n_turns:1'){
+    const make=(c,me,H)=>{const T=fieldU(c.S.players[1-me.owner]).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));for(const u of T)symDo(H,u,'set_symbol','ap=★0;dp=★0',d,c.src);return T.length;};
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='적 1 파괴'&&value==='DP 감소=남은 데미지(음수 가능)'&&d==='n_turns:1'){
     const make=(c,me,H)=>{const n=c.fx.overkill||0,u=nextFoe(c);if(!n||!u||u.acted||stunned(u))return 0;mod(H,u,'dp',-n,false,{until:'turn'});return 1;};
     return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
@@ -1646,8 +1656,8 @@ function synSupported(row) {
 }
 function itemPartnerPlan(row){
   const [tr,cond,target,op,value,dur]=row;
-  if(tr!=='passive'||target!=='equipped_unit'||!['modify_stats','modify_coin'].includes(op)||dur!=='while_equipped'||row[8]||!cond.includes('상성카드='))return null;
-  const parts=cond.split(';').map(x=>x.trim());
+  if(tr!=='passive'||target!=='equipped_unit'||!['modify_stats','modify_coin'].includes(op)||dur!=='while_equipped'||row[8]||!/(?:상성카드|상성효과 대상)=/.test(cond))return null;
+  const parts=cond.replace('상성효과 대상=','상성카드=').split(';').map(x=>x.trim());
   if(parts.length!==2)return null;
   const partner=parts.find(x=>x.startsWith('상성카드='))?.slice(5),item=parts.find(x=>x.endsWith(' 장착'))?.slice(0,-3);
   const stats=parseStatValue(value);
