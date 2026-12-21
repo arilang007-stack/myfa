@@ -306,7 +306,9 @@ export function supported(row, t = null) {
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
   if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체|selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체|targets=조건을 만족하는 아이템 장착 적군 유닛)$/.test(value) ? true : 'value';
   if (op === 'remove_ability') return target === 'self' && (/섀도우/.test(value) || (ST_T.includes(trigger) && value === '능력 제거' && dur === 'instant')) ? true : 'operation';
+  if (op === 'modify_coin' && /^coin=\+\d+$/.test(value) && dur === 'n_turns:1' && ['activated','on_soul_cost'].includes(trigger)) return true;   // 3-29: 그 턴만 코인 개수 +N
   if (op === 'modify_coin') return /^coin_rate=[+\-]\d+%$/.test(value) ? true : 'value';
+  if (t === 'I' && op === 'grant_skill' && value === 'skill=용의서약' && target === 'equipped_unit' && dur === 'while_equipped') return true;   // 3-29: 효과는 같은 아이템의 on_destroy 행
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   if(op==='remove_status')return value==='status=all'&&dur==='instant'&&TARGETS.has(target)?true:'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
@@ -314,6 +316,8 @@ export function supported(row, t = null) {
   if (op === 'transform_card') { const tg = value.match(XFORM_SK); if (tg) return cardArg(tg[1], 'U') && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[tg[2].replace(/기술$/, '')]) ? true : 'value'; return cardArg(value, 'U') ? true : 'value'; }   // 3-23: "카드;기술" = 교체 + 그 기술 부여(펭귄체인지)
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
   if (op === 'equip_rule') return target === 'self' && /^item=/.test(value) && cardArg(value, 'I') ? true : 'value';   // 3-17: 성장 유닛(3턴째 정해진 아이템 장착)
+  if (op === 'reset_stats' && trigger === 'activated' && target === 'all_allies' && RESTORE.test(value) && dur === 'instant') return true;   // 3-29: 큐어·오로라베리어
+  if (op === 'convert_soul' && trigger === 'on_enchant' && target === 'slot_unit' && value === 'from=무소울1;to=자신 속성 유소울' && dur === 'permanent') return true;   // 3-29: 황금들판
   return 'operation';
 }
 
@@ -520,6 +524,16 @@ function apply(S, H, u, op, value, dur, ctx) {
     if (ctx.stateApp && ctx.stName === a.name) return;            // 상태 효과 행에 적힌 "이 상태를 건다"는 다시 걸지 않음
     giveStatus(S, H, u, a.name, a.turns, ctx.src, ctx.eid0); return;
   }
+  if (op === 'reset_stats' && RESTORE.test(value)) {                 // 3-29: 받은 피해·그 턴/상태 변화·상태를 지움. 아이템·상성·오라·영구 변화는 유지
+    for (const st of u.st || []) H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: st.name, why: 'remove' });
+    u.st = []; u.dmg = 0; u.apDmg = 0; u.dpDmg = 0; u.stCoin = null; u.stCoinSet = null;
+    u.mods = u.mods.filter(m => m.until === 'perm' || m.until === 'equip' || ['syn', 'aura'].includes(m.src) || !!(u.item && m.src === u.item.id));
+    synergy(S, null); return;
+  }
+  if (op === 'convert_soul' && value === 'from=무소울1;to=자신 속성 유소울') {   // 3-29: 카드 글은 "유지비1 → 속성 유소울"(DB의 무소울1과 다름, 카드 글을 따름)
+    if (upkeepOf(S, u) > 0) convertFieldSoul(S, H, u, true);
+    return;
+  }
   if(op==='remove_status'&&value==='status=all'){
     const removed=u.st||[];
     if(!removed.length)return;
@@ -597,7 +611,8 @@ function apply(S, H, u, op, value, dur, ctx) {
     return;
   }
   if (op === 'modify_coin') {
-    const counts=coinCountParts(value);
+    const all=value.match(/^coin=(\+\d+)$/);                       // 3-29: coin=+N = 코인이 있는 능력치 전부
+    const counts=coinCountParts(all?['ap','dp','hp'].map(k=>k+'_coin='+all[1]).join(';'):value);
     if(counts){
       for(const [k,n] of counts)if(u.coin[k]){
         u.mods.push({s:'coin_'+k,d:n,until:'turn',src:ctx.src});
@@ -2395,6 +2410,7 @@ function cardArg(value, t) {
   }
   return name ? NAMEID.m[t + '|' + name] || (t==='U'&&/ 1$/.test(name)?NAMEID.m[t+'|'+name.slice(0,-2)]:null) || null : null;
 }
+const RESTORE = /^restore=original_stats_and_status(;remove_status_magic=true)?$/;
 const CREATE_T = new Set(['next_ally_field_unit', 'ally_empty_slot', 'last_ally_field_unit']);
 // 3-16: 후보 목록에서 무작위로 1장 생성. "pool=이름, 이름;(to=아군 핸드 1번;)(selection=random;)grade=스페셜;count=1(;status=행동불능)"
 const POOLV = /^pool=([^;]+);(?:to=아군 핸드 1번;)?(?:selection=random;)?grade=스페셜;count=1(?:;status=행동불능)?$/;

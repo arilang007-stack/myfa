@@ -5089,4 +5089,21 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  const S=make();act(S,{t:'ready'});put(S,1,'D2',1);put(S,1,'D2',3);const Q=S.players[1],old=Q.field[1].card,other=Q.field[3],h=card('A3');h.lvOv=4;Q.hand=[card('U'),null,h,card('D2'),null,null];const soul=Q.soul.t;fire(S,ids[0]);eq('258 첫 마법 슬롯과 레벨 교환',[Q.hand[2]===old,Q.field[1].card===h,Q.field[1].lv,Q.field[3]===other,Q.soul.t===soul],[true,true,4,true,true]);Q.hand=Array(6).fill(null);fire(S,ids[0]);eq('258 핸드 마법 없으면 유지',Q.field[1].card===h,true);
  const A=make();put(A,0,'U',0);put(A,0,'K',1);put(A,0,'V',2);act(A,{t:'ready'});put(A,1,'V',0);const [P,R]=A.players,u=P.field[0],v=P.field[2];u.item=card('I');u.card.hm=[{s:'ap',d:9}];R.hand=[card('L'),null,card('L'),card('L'),card('L'),card('L')];P.hand=Array(6).fill(null);fire(A,ids[1]);eq('258 상대 핸드 원본 이동/공간 제한',[R.hand[1].id,R.hand[1].hm??null,P.field[0],P.field[2]===v,P.field[1].card.id,P.grave.at(-1).id,P.hand[0].id,R.field[0]],[ 'U',null,null,true,'K','I','V',null]);
 }
+// 3-29 Claude 5장
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));initCards(cards,real);
+ const {runEffects}=await import('../effects.js'),ids=['M00228','M00199','E00778','I00818','U05207','L00119'];
+ eq('3-29 실제 6장 지원',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),ids.map(()=>true));
+ const make=(x={})=>{const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9',...x}};return S;};const H=S=>({stat,ev:e=>S.log.push(e)});
+ for(const id of ['M00228','M00199']){const S=make();S.effects={[id]:real[id]};S.cards[id]=T.A2;put(S,0,'U',0);const u=S.players[0].field[0];u.item=card('I');u.dmg=4;u.st=[{name:'중급중독',turns:2}];u.mods.push({s:'ap',d:-2,until:'turn'},{s:'dp',d:1,until:'perm'},{s:'ap',d:1,until:'equip',src:'I'});runEffects(S,H(S),id,0,['activated'],{src:id});eq('3-29 원상태 '+id,[stat(u,'ap'),stat(u,'dp'),stat(u,'hp'),u.st.length],[4,3,9,0]);}
+ {const S=make({at:'빛',up:1,cost:{a:{},t:3}});S.effects={E:real.E00778};S.cards.E=T.E2;const u0=(put(S,0,'U',1),S.players[0].field[1]);const f=()=>runEffects(S,H(S),'E',0,['on_enchant'],{src:'E',slotUnit:u0});f();eq('3-29 유지비→유소울',u0.soulOv,{a:{빛:1},t:3});}
+ {const S=make({coin:'+C1 / 0 / +C1',at:'대지'});S.effects={L:real.L00119};S.cards={...S.cards,L:{...T.L,n:cards.L00119.n}};put(S,0,'U',0);const u=S.players[0].field[0];runEffects(S,H(S),'L',0,['on_soul_cost'],{src:'L'});eq('3-29 대지 코인 +1',[u.coin.ap.n,u.mods.filter(m=>m.s.startsWith('coin_')).map(m=>m.s+m.d).sort()],[1,['coin_ap1','coin_hp1']]);}
+}
+// 3-29 특수지형 효과가 소울코스트 원상복구 뒤에도 다음 턴 동안 남음
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9',coin:'+C1 / 0 / +C2',at:'대지'},L2:{...T.L,n:cards.L00119.n,ps:'매직랜드'}};initCards(S.cards,real);S.effects={L2:real.L00119};put(S,0,'U',0);S.players[0].back=[card('L2'),card('L')];const u=S.players[0].field[0];
+ const turn=()=>{const t=S.turn;for(let n=0;n<4&&S.turn===t;n++)act(S,{t:'ready'});return u.mods.map(m=>m.s+m.d+(m.fresh?'!':'')).sort();};
+ eq('3-29 지형 코인 유지, 누적 없음',[turn(),turn()],[['coin_ap1','coin_hp1'],['coin_ap1','coin_hp1']]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

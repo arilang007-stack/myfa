@@ -520,7 +520,9 @@ function soulCost(S) {
     for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += upkeepOf(S, u);
     secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
     fillSoul(S, P);                                                // 지형 소울 들어옴(남은 소울은 사라짐)
+    const before = new Set(S.players.flatMap(q => q.field.flatMap(u => u?.mods || [])));
     tickBack(S, P);                                                // 특수지형 효과(턴 시작·소울코스트 행)
+    for (const q of S.players) for (const u of q.field) for (const m of u?.mods || []) if (m.until === 'turn' && !before.has(m)) m.fresh = true;   // 3-29: 바로 아래 원상복구에서 지우지 않고 다음 턴 동안 유지
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프
     ev(S, { e: 'upkeep', p: i, up, paid, life: -(up - paid) });
@@ -536,10 +538,13 @@ function soulCost(S) {
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
-      u.mods = u.mods.filter(m => m.until !== 'turn' && !(m.until === 'turns' && m.turns <= 0));
+      u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
       u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
   }
+  // 두 번째 진영의 원상복구까지 끝난 뒤 표시를 지움(다음 소울코스트에는 보통처럼 사라짐)
+  for (const q of S.players) for (const u of q.field) for (const m of u?.mods || []) delete m.fresh;
+  synergy(S, hooks(S));
   tick(S, 'turn_start');                                          // "매턴" 효과(12-18 사용자: 소울코스트 때 이미 작동) — 원상복구 뒤라 다음 턴 내내 유지
   tick(S, 'on_soul_cost');                                        // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
