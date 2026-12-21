@@ -819,7 +819,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/^damage=(\+\(감소한 HP|\+\(자신의 감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
-    else if (/DP 수치 차이/.test(value)||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
+    else if (/DP 수치 차이/.test(value)||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산'||value==='damage=+(DP 차이);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
     else if (unionBonus(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && skillRows(c.S,x,['on_attack']).some(r=>r[3]==='add_bonus_damage'&&unionBonus(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';

@@ -4832,4 +4832,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const fire=(id,a)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;const fx={ap0:new Map([[u,a]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')];};
  for(const id of ids)eq('215 두 배 공격 '+id,[fire(id,4),fire(id,1),fire(id,0)],[[6,false,4],[0,false,1],[null,false,0]]);
 }
+// 묶음 216: DP 차이 추가 피해 표기
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U06538','U07317'];initCards(cards,real);eq('216 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,a,b,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.base.dp=a;v.base.dp=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('216 DP 절대 차이',[fire(ids[0],1,5,1),fire(ids[1],5,1,1),fire(ids[0],3,3,1),fire(ids[1],5,1,0)],[4,4,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
