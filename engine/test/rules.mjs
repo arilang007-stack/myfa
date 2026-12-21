@@ -4906,4 +4906,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  for(const id of ids){const S=setup();const item=id.startsWith('I');S.effects={U:real[item?ids[1]:id].filter(r=>r[0]==='on_attack'),I:real[ids[0]]};put(S,0,'U',0);put(S,0,'U',1);put(S,0,'V',2);act(S,{t:'ready'});put(S,1,'U',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0];if(item){u.card.id='V';u.item=card('I');}P.field[2].item=card('I');
  const fire=n=>{const fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('229 아군만 '+id,[fire(1),fire(0)],[2,0]);P.field[1].noAbility=true;eq('229 능력 제거 '+id,fire(1),1);}
 }
+// 묶음 230: 상대 레벨 수치 비교
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U08285','U08592','U08593'];initCards(cards,real);eq('230 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const fire=(id,a,b,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.lv=a;v.lv=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};for(const [i,id] of ids.entries())eq('230 레벨 '+id,[fire(id,3,2,1),fire(id,3,3,1),fire(id,3,4,1),fire(id,3,3,0)],i===0?[2,2,0,2]:i===1?[1,1,0,1]:[0,1,1,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
