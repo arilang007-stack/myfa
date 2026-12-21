@@ -830,6 +830,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/DP 수치 차이/.test(value)||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산'||value==='damage=+(DP 차이);filter=피해량 가산'||value==='damage=+(value=적DP-자신DP);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
     else if(['damage=+(턴 일의 자리 수만큼 추가 데미지);filter=피해량 가산','damage=+(Turn의 1의 자리수);filter=피해량 가산'].includes(value))f=c=>c.S.turn%10;
     else if(value==='damage=+(상대 무소울 수만큼 AP 추가);filter=피해량 가산')f=c=>c.foe?soulsOf(c,c.foe).w:0;
+    else if(value==='damage=+(적군 유닛 Kill 수만큼);filter=피해량 가산')f=c=>Math.max(0,c.foe?.kills||0);
     else if (unionBonus(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && skillRows(c.S,x,['on_attack']).some(r=>r[3]==='add_bonus_damage'&&unionBonus(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
     else return 'value';
@@ -968,6 +969,8 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='AP ≥ 1'&&value==='ap=+(아군 숲 속성 유닛 수);hp=+(아군 숲 속성 유닛 수)')value='ap=+(자신 제외 아군 숲 속성 유닛 수);hp=+(자신 제외 아군 숲 속성 유닛 수)';
+
   if(trigger==='on_attack'&&op==='modify_stats'&&d==='n_turns:1'&&cond.replace(/\s+/g,'')==='AP1이상'&&((target==='all_enemies'&&value==='AP/DP=-공격 대상 DP')||(target==='all_allies'&&value==='hp=적군 DP만큼 증가'))){
     const enemy=target==='all_enemies',make=(c,me,H)=>{const n=Math.max(0,H.stat(c.foe,'dp')),T=fieldU(c.S.players[enemy?1-me.owner:me.owner]);for(const u of T)for(const k of enemy?['ap','dp']:['hp'])mod(H,u,k,enemy?-n:n,false,{until:'turn'});return T.length;};
     return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:true,target:'own_player',make};

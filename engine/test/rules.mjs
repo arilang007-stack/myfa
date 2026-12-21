@@ -5038,4 +5038,10 @@ ids=['U03545'];initCards(cards,real);eq('249 실제 카드',real[ids[0]].every(r
 ids=['U00561','U02560'];initCards(cards,real);eq('251 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;v.base.dp=3;x.base.dp=5;v.base.ap=x.base.ap=6;const st=()=>[u,w,v,x].map(a=>['ap','dp','hp'].map(k=>stat(a,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('251 전체 동일 DP',[fire(ids[0],1),fire(ids[0],0)],[[[0,0,0],[0,0,0],[-3,-3,0],[-3,-3,0]],Array(4).fill([0,0,0])]);eq('251 아군 HP',fire(ids[1],1),[[0,0,3],[0,0,3],[0,0,0],[0,0,0]]);
 }
+// 묶음 252
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['I01159','U00940'];initCards(cards,real);eq('252 실제 2장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true]);
+ const fire=(id,n,k)=>{const S=setup();const item=id.startsWith('I');S.cards={...T,U:{...T.U,at:'숲'},V:{...T.V,at:'숲'},K:{...T.K,at:'불'}};S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(item)u.item=card('I');v.kills=k;const st=()=>['ap','hp'].map(k=>stat(u,k)),before=st(),fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.bonus,...st().map((x,i)=>x-before[i])];};eq('252 숲 자신 제외',[fire(ids[0],1,5),fire(ids[0],0,5)],[[0,1,1],[0,0,0]]);eq('252 상대 킬',[fire(ids[1],1,4),fire(ids[1],0,4),fire(ids[1],1,0)],[[4,0,0],[4,0,0],[0,0,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
