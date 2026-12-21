@@ -4826,4 +4826,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  eq('214 일반공격 일시/영구 및 AP조건',[fire(ids[0],1),fire(ids[0],0),fire(ids[1],0),fire(ids[1],1)],[['turn',0,0],[null,0,0],['perm',-3,-3],[null,0,0]]);
  eq('214 AP0 이하 짧은 표기',fire('U06873',0),['perm',-3,-3]);
 }
+// 묶음 215: AP-1 후 두 배 공격력
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03788','U03894','U03970','U04181'];initCards(cards,real);eq('215 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true,true]);
+ const fire=(id,a)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=a;const fx={ap0:new Map([[u,a]]),lost:new Map(),power:null};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.power,!!fx.ignoreDp,stat(u,'ap')];};
+ for(const id of ids)eq('215 두 배 공격 '+id,[fire(id,4),fire(id,1),fire(id,0)],[[6,false,4],[0,false,1],[null,false,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
