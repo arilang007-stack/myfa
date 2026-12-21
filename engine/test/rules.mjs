@@ -4923,4 +4923,10 @@ ids=['U05594','U08112'];initCards(cards,real);eq('231 실제 2장',ids.map(id=>r
 ids=['U07930','U05736'];initCards(cards,real);eq('232 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n,hp,coins,phase)=>{const S=setup();S.effects={U:real[id].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.coinEff={hp:{op:'+',per:1,n:coins}};const before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map(),hpDmg:hp});return stat(u,'hp')-before;};eq('232 절반 올림',[fire(ids[0],1,3,0,'post'),fire(ids[0],1,0,0,'post'),fire(ids[0],0,3,0,'post'),fire(ids[0],1,3,0,'pre')],[2,0,0,0]);eq('232 코인 상한',[fire(ids[1],1,0,2,'pre'),fire(ids[1],1,0,5,'pre'),fire(ids[1],1,0,0,'pre')],[2,3,0]);
 }
+// 묶음 233
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U08292','U07780','U07806'];initCards(cards,real);eq('233 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true,true]);
+ const fire=(id,a,b,type,n,phase)=>{const S=setup();S.cards={...T,V:{...T.V,eq:[type]}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.base.ap=a;v.base.ap=b;v.base.dp=3;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,fx);return [fx.bonus,stat(v,'ap'),stat(v,'dp'),stat(v,'hp')];};eq('233 홀짝',[fire(ids[0],3,5,'야수',3,'pre'),fire(ids[0],2,5,'야수',2,'pre')],[[0,0,3,9],[0,5,3,9]]);eq('233 야수 숙련',[fire(ids[1],1,3,'야수',1,'pre'),fire(ids[1],1,3,'장비',1,'pre')],[[2,3,3,9],[0,3,3,9]]);eq('233 마법 제압',[fire(ids[2],1,3,'마법',1,'post'),fire(ids[2],1,3,'마법',1,'pre')],[[0,0,0,1],[0,3,3,9]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

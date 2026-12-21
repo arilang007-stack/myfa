@@ -664,7 +664,7 @@ function condAtom(a) {
     return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
   if ((m=a.match(/^상대(?:카드종류)?=(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m=a.match(/^(?:상대|대상)(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
-  if ((m = a.match(/^(?:상대|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
+  if ((m = a.match(/^(?:상대(?:의)?|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
   if ((m = a.match(/^상대AP가(\d+)이상$/))) return { f: c => c.stat(c.foe, 'ap') >= +m[1], foe: true };
   if ((m = a.match(/^(?:상대)?덱포인트(?:>=|≥)(\d+)$/))) return { f: c => (c.S.cards[c.foe.card.id].dp || 0) >= +m[1], foe: true };
   // ---- 3-3 2차에서 추가 ----
@@ -687,7 +687,7 @@ function condAtom(a) {
   }
   if (/^(공격이)?DP에막히지않음$/.test(a)) return { f: c => c.fx.through, post: true };
   if (/^(?:공격이)?DP에막힘$/.test(a)) return { f: c => !c.fx.through, post: true };
-  if (/^(?:자신의AP와적AP(?:의)?홀짝(?:동일|이같음)|자신과상대AP홀짝동일)$/.test(a)) return { f: c => (((c.stat(c.me, 'ap') % 2) + 2) % 2) === (((c.stat(c.foe, 'ap') % 2) + 2) % 2), foe: true };
+  if (/^(?:자신의AP와적AP(?:의)?홀짝(?:동일|이같음)|자신과상대(?:의)?AP(?:의)?홀짝(?:이)?동일)$/.test(a)) return { f: c => (((c.stat(c.me, 'ap') % 2) + 2) % 2) === (((c.stat(c.foe, 'ap') % 2) + 2) % 2), foe: true };
   if(a==='자신AP>마주보는적1AP')return {f:c=>c.stat(c.me,'ap')>c.stat(c.foe,'ap'),foe:true};
   if (/^적유닛HP>자신AP$/.test(a)) return { f: c => c.stat(c.foe, 'hp') > c.stat(c.me, 'ap'), foe: true };
   if (/^자신(의)?AP가상대AP보다낮음$/.test(a)) return { f: c => c.stat(c.me, 'ap') < c.stat(c.foe, 'ap'), foe: true };
