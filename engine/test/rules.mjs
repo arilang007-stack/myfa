@@ -4917,4 +4917,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 ids=['U05594','U08112'];initCards(cards,real);eq('231 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;w.acted=acted;w.base={ap:3,dp:3,hp:9};const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [st().map((x,i)=>x-before[i]),[v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false)];};eq('231 다음 유닛 수치',[fire(ids[0],false),fire(ids[0],true)],[[[-1,-1,-1],[false,false,false]],[[0,0,0],[false,false,false]]]);eq('231 다음 유닛 행동불능',[fire(ids[1],false),fire(ids[1],true)],[[[0,0,0],[false,true,false]],[[0,0,0],[false,false,false]]]);
 }
+// 묶음 232
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U07930','U05736'];initCards(cards,real);eq('232 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,hp,coins,phase)=>{const S=setup();S.effects={U:real[id].filter(r=>r[0]==='on_attack')};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.coinEff={hp:{op:'+',per:1,n:coins}};const before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map(),hpDmg:hp});return stat(u,'hp')-before;};eq('232 절반 올림',[fire(ids[0],1,3,0,'post'),fire(ids[0],1,0,0,'post'),fire(ids[0],0,3,0,'post'),fire(ids[0],1,3,0,'pre')],[2,0,0,0]);eq('232 코인 상한',[fire(ids[1],1,0,2,'pre'),fire(ids[1],1,0,5,'pre'),fire(ids[1],1,0,0,'pre')],[2,3,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
