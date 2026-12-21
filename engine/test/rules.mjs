@@ -5074,4 +5074,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  eq('256 추가 상성 대상', [affinity(ids[3],['히드라','데몬스네이크','일반'],['','','']),affinity(ids[4],['타락천사','다크엘프','일반'],['','',''])], [[[1,1,0],[1,1,0],0],[[1,1,0],[1,1,0],0]]);
  const S=setup();S.cards={...T,U:{...T.U,eq:['장비']},K:{...T.K,eq:['장비']},V:{...T.V,eq:['야수'],st:'3 / 2 / 9'}};S.effects={U:real[ids[2]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);put(S,1,'K',2);const u=S.players[0].field[0],[k,v,w]=S.players[1].field;S.players[1].field[0]=null;runSkills(S,{stat,ev:e=>S.log.push(e)},u,k,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});v.mods.push({s:'ap',d:5,until:'turn'});eq('256 야수만 공방 고정',[stat(v,'ap'),stat(v,'dp'),symOf(v,'ap'),symOf(v,'dp'),symOf(w,'ap')],[0,0,'★','★','']);
 }
+// 묶음 257
+{
+ const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['M00322','M00335'];initCards(cards,real);eq('257 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),[true,true]);
+ const S=setup();S.cards={...T,...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A2',3);const P=S.players[0],Q=S.players[1],a=P.field[0],b=P.field[1],m=P.field[3];a.acted=true;a.dmg=2;a.item=card('I');
+ const H={stat,ev:e=>S.log.push(e)};runEffects(S,H,ids[1],0,['activated'],{src:ids[1]});eq('257 아군 유닛만 대칭, 상태 유지',[P.field[4]===a,a.slot,a.acted,a.dmg,a.item.id,P.field[1]===b,P.field[3]===m,P.field[0]===null],[true,4,true,2,'I',true,true,true]);
+ const oldA=[card('K'),card(ids[0])],oldB=[card('L'),card('V')];P.grave=oldA;Q.grave=oldB;runEffects(S,H,ids[0],0,['activated'],{src:ids[0],sourceCard:oldA[1]});eq('257 소각장 순서와 카드 객체 교환',[P.grave===oldB,Q.grave===oldA,Q.grave[1].id],[true,true,ids[0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
