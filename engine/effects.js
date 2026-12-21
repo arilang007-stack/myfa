@@ -637,7 +637,7 @@ function condAtom(a) {
   if (a === 'AP<자신레벨') return { f: c => c.ap0(c.me) < c.me.lv };
   if((m=a.match(/^아군핸드(?:카드)?수(=|>=|<=|≥|≤|>|<)적(?:군)?핸드(?:카드)?수$/)))
     return {f:c=>cmp(handCount(c.S.players[c.me.owner]),m[1],handCount(c.S.players[1-c.me.owner]))};
-  if (/^(방어시|공격시|방어중|방어중피격|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
+  if (/^(방어시|공격시|방어중|방어중피격|방어중HP감소량|적군유닛에게공격받음|적군유닛공격으로HP감소)$/.test(a)) return { f: () => true };
   if(/^(?:상대|대상)유닛이섀도우능력(?:을)?보유$/.test(a))return {foe:true,f:c=>!c.foe.noAbility&&shadowsOf(c.S,c.foe).some((_,i)=>!c.foe.shGone?.includes(i))};
   if (/^(적|적유닛|적필드유닛)1?파괴시?$/.test(a)) return { f: () => true };
   if ((m=a.match(/^(?:상대|대상)(?:유닛)?(?:([NCBAS])랭크(이상|이하)|랭크(>=|≤|<=|≥)([NCBAS]))$/))) {
@@ -789,6 +789,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
     if (op === 'set_stats' && value === 'hp=1;filter=감소한 HP만큼 추가 피해') return { phase: 'pre', run: (c, u, H) => {   // 3-23 블러드곡스(광분과 같음, 한 줄): HP를 1로 바꾸고 줄어든 만큼 추가 데미지
       const lost = Math.max(0, H.stat(u, 'hp') - 1); c.fx.lost.set(u, lost); mod(H, u, 'hp', 1, true, dur); c.fx.bonus += lost; } };
+    if(trigger==='on_defend'&&target==='self'&&['ap=+감소한 HP','ap=+(깎인 HP 수치)'].includes(value))return {phase:'post',run:(c,u)=>mod(null,u,'ap',Math.max(0,c.fx.hpDmg||0),false,dur)};
     if (value === 'ap=+(감소한 HP)') {
       if (target === 'opponent') return { phase: 'post', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };  // 조롱
       if (striker) return { phase: 'pre', run: (c, u) => mod(null, u, 'ap', c.fx.lost.get(u) || 0, false, dur) };              // 광분

@@ -4963,4 +4963,10 @@ ids=['I00768','I00818'];initCards(cards,real);eq('237 완전 지원 I00768',real
 ids=['U04918','U05417'];initCards(cards,real);eq('238 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,a,t,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.soulOv={a:{불:a},t};S.players[1].soul.a={불:99};const st=()=>['ap','hp'].map(k=>stat(u,k)),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((x,i)=>x-before[i]);};for(const id of ids)eq('238 유소울 절반 '+id,[fire(id,3,5,1),fire(id,4,5,1),fire(id,0,5,1),fire(id,3,5,0)],[[2,2],[2,2],[0,0],[0,0]]);
 }
+// 묶음 239
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['I00558','I01045'];initCards(cards,real);eq('239 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
+ const fire=(id,dmg,phase)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.item=card('I');const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],phase,{ap0:new Map([[u,0]]),lost:new Map(),hpDmg:dmg});return stat(u,'ap')-before;};for(const id of ids)eq('239 격노 '+id,[fire(id,4,'post'),fire(id,0,'post'),fire(id,4,'pre')],[4,0,0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
