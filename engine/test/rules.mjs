@@ -5044,4 +5044,10 @@ ids=['U00561','U02560'];initCards(cards,real);eq('251 실제 2장',ids.map(id=>r
 ids=['I01159','U00940'];initCards(cards,real);eq('252 실제 2장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true]);
  const fire=(id,n,k)=>{const S=setup();const item=id.startsWith('I');S.cards={...T,U:{...T.U,at:'숲'},V:{...T.V,at:'숲'},K:{...T.K,at:'불'}};S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];if(item)u.item=card('I');v.kills=k;const st=()=>['ap','hp'].map(k=>stat(u,k)),before=st(),fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.bonus,...st().map((x,i)=>x-before[i])];};eq('252 숲 자신 제외',[fire(ids[0],1,5),fire(ids[0],0,5)],[[0,1,1],[0,0,0]]);eq('252 상대 킬',[fire(ids[1],1,4),fire(ids[1],0,4),fire(ids[1],1,0)],[[4,0,0],[4,0,0],[0,0,0]]);
 }
+// 묶음 253
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U05430','U06816'];initCards(cards,real);eq('253 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n,a,soul,done,names)=>{const S=setup();S.cards={...T,L1:{...T.L,n:names[0]},L2:{...T.L,n:names[1]}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const P=S.players[0],Q=S.players[1],u=P.field[0],[v,w]=Q.field;w.base.ap=a;w.acted=done;P.soul.t=soul;P.back=[card('L1')];Q.back=[card('L2')];const before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_attack':'on_defend'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:0});return [stat(w,'ap'),stat(u,'hp')-before];};eq('253 홀짝 다음 대상',[fire(ids[0],1,3,5,false,['가','나']),fire(ids[0],1,3,4,false,['가','나']),fire(ids[0],1,3,5,true,['가','나'])],[[0,0],[3,0],[3,0]]);eq('253 이름 차이',[fire(ids[1],0,3,5,false,['가나다라','나']),fire(ids[1],0,3,5,false,['가','나'])],[[3,3],[3,1]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

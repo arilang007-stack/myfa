@@ -969,6 +969,10 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_defend'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='방어시'&&value==='hp=+(아군·적군 백필드 맨 뒤 지형 이름 수 차이);filter=최소1'){
+    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{const L=c.S.players.map(p=>p.back.at(-1));if(L.some(x=>!x))return;const N=L.map(x=>[...c.S.cards[x.id].n.replace(/\s+/g,'')].length);mod(H,u,'hp',Math.max(1,Math.abs(N[0]-N[1])),false,{until:'fight'});}};
+  }
+
   if(trigger==='on_attack'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='AP ≥ 1'&&value==='ap=+(아군 숲 속성 유닛 수);hp=+(아군 숲 속성 유닛 수)')value='ap=+(자신 제외 아군 숲 속성 유닛 수);hp=+(자신 제외 아군 숲 속성 유닛 수)';
 
   if(trigger==='on_attack'&&op==='modify_stats'&&d==='n_turns:1'&&cond.replace(/\s+/g,'')==='AP1이상'&&((target==='all_enemies'&&value==='AP/DP=-공격 대상 DP')||(target==='all_allies'&&value==='hp=적군 DP만큼 증가'))){
@@ -2762,6 +2766,7 @@ function condAtom9(a) {
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|다음적유닛이행동가능|적필드행동가능다음유닛|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
   if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot);return !!u&&!u.acted&&!stunned(u);}};
   if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};
+  if(a==='대상AP홀짝=아군남은무소울홀짝')return {foe:true,f:c=>{const u=nextFoe(c);return !!u&&!u.acted&&!stunned(u)&&Math.abs(c.stat(u,'ap')%2)===c.S.players[c.me.owner].soul.t%2;}};
   if(a==='배틀필드유닛제외')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe};
   if(a==='상대유닛생존')return {foe:true,post:true,f:c=>!!c.foe&&c.stat(c.foe,'hp')>0};
   if(a==='지형수와턴일의자리홀짝동일')return {f:c=>c.S.players[c.me.owner].back.length%2===c.S.turn%2};
