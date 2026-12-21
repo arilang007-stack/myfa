@@ -969,6 +969,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='enemy_field_unit_1'&&op==='modify_stats'&&d==='n_turns:1'&&cond==='아군 필드 머시너리 소속 유닛 수'&&value==='dp=-(머시너리 소속 아군 수);hp=-(머시너리 소속 아군 수)'){
+    const make=(c,me,H)=>{const n=fieldU(c.S.players[me.owner]).filter(u=>cdOf(c,u).aff==='머시너리').length,t=fieldU(c.S.players[1-me.owner]).find(u=>!u.acted&&!stunned(u));if(!t)return 0;for(const k of ['dp','hp'])mod(H,t,k,-n,false,{until:'turn'});if(H.stat(t,'hp')<=0&&!hpProtected(t))H.destroy(c.S.players[t.owner],t,'skill');return 1;};
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
+  }
+
   if(trigger==='on_defend'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='방어시'&&value==='hp=+(아군·적군 백필드 맨 뒤 지형 이름 수 차이);filter=최소1'){
     return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{const L=c.S.players.map(p=>p.back.at(-1));if(L.some(x=>!x))return;const N=L.map(x=>[...c.S.cards[x.id].n.replace(/\s+/g,'')].length);mod(H,u,'hp',Math.max(1,Math.abs(N[0]-N[1])),false,{until:'fight'});}};
   }

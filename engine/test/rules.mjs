@@ -5050,4 +5050,10 @@ ids=['I01159','U00940'];initCards(cards,real);eq('252 실제 2장',ids.map(id=>r
 ids=['U05430','U06816'];initCards(cards,real);eq('253 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n,a,soul,done,names)=>{const S=setup();S.cards={...T,L1:{...T.L,n:names[0]},L2:{...T.L,n:names[1]}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const P=S.players[0],Q=S.players[1],u=P.field[0],[v,w]=Q.field;w.base.ap=a;w.acted=done;P.soul.t=soul;P.back=[card('L1')];Q.back=[card('L2')];const before=stat(u,'hp');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_attack':'on_defend'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:0});return [stat(w,'ap'),stat(u,'hp')-before];};eq('253 홀짝 다음 대상',[fire(ids[0],1,3,5,false,['가','나']),fire(ids[0],1,3,4,false,['가','나']),fire(ids[0],1,3,5,true,['가','나'])],[[0,0],[3,0],[3,0]]);eq('253 이름 차이',[fire(ids[1],0,3,5,false,['가나다라','나']),fire(ids[1],0,3,5,false,['가','나'])],[[3,3],[3,1]]);
 }
+// 묶음 254
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r=>supported(r,'U')===true),true);
+ const fire=(n,done)=>{const S=setup();S.cards={...T,U:{...T.U,aff:'머시너리'},V:{...T.V,aff:'머시너리'},K:{...T.K,aff:'없음'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],vs=S.players[1].field.slice(0,3);vs[0].acted=done;for(const v of vs)v.base.dp=5;const st=()=>vs.map(v=>['dp','hp'].map(k=>stat(v,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,vs[0],['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('254 행동가능 첫 적',[fire(1,false),fire(1,true),fire(0,false)],[[[-2,-2],[0,0],[0,0]],[[0,0],[-2,-2],[0,0]],[[0,0],[0,0],[0,0]]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
