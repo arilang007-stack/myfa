@@ -2654,6 +2654,7 @@ function soulStatusDescription(row){
 const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
 const handN = (c, P) => handCount(P);
 const QTY = [
+  [/^아군핸드카드수절반\(내림\)$/,c=>Math.floor(handCount(c.S.players[c.me.owner])/2)],
   [/^적유닛유소울수?$/,c=>c.foe?soulsOf(c,c.foe).a:0],
   [/^LP차이$/,c=>Math.abs(c.S.players[c.me.owner].lp-c.S.players[1-c.me.owner].lp)],
   [/^(?:체력코인수\(최대3\)|자신의체력코인수,최대3)$/,c=>Math.min(3,(c.me.coinEff||c.me.coin||{}).hp?.n||0)],
@@ -2751,6 +2752,7 @@ function condAtom9(a) {
   if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};
   if(a==='배틀필드유닛제외')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe};
   if(a==='상대유닛생존')return {foe:true,post:true,f:c=>!!c.foe&&c.stat(c.foe,'hp')>0};
+  if(a==='지형수와턴일의자리홀짝동일')return {f:c=>c.S.players[c.me.owner].back.length%2===c.S.turn%2};
   if (a === '아군필드다음위치유닛존재') return { f: c => fieldU(c.S.players[c.me.owner]).some(x => x.slot > c.me.slot) };
   // 상대·자신 수치
   if ((m=a.match(/^상대DP\+HP(>|<|≥|≤|=|>=|<=)자신의DP\+HP$/))) return {f:c=>cmp(c.stat(c.foe,'dp')+c.stat(c.foe,'hp'),m[1],c.stat(c.me,'dp')+c.stat(c.me,'hp')),foe:true};
