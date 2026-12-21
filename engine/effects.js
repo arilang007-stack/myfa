@@ -761,6 +761,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
     }};
   }
   if (op === 'modify_stats' || op === 'set_stats') {
+    if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&value==='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)'&&d0==='n_turns:1')return {phase:'pre',run:(c,u,H)=>{const n=Math.max(0,c.foe?.kills||0);for(const k of STATS)mod(H,u,k,-n,false,dur);}};
+
     if(op==='set_stats'&&target==='all_enemies'&&(m=value.replace(/\s+/g,'').match(/^(ap|dp|hp)=각기존수치÷2(올림|내림)$/))){
       const k=m[1],round=m[2]==='올림'?Math.ceil:Math.floor;
       return {phase:'pre',run:(c,u,H)=>mod(H,u,k,Math.max(0,round(H.stat(u,k)/2)),true,dur)};
@@ -958,6 +960,7 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='AP ≥ 1; 공격받은 적 유닛의 킬 수 기준'&&value==='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)'&&d==='n_turns:1'){cond='AP ≥ 1; 다음 유닛이 행동 가능';}
   if(trigger==='on_attack'&&target==='opponent'&&op==='set_attack_power'&&value==='attack_power=0'&&d==='n_turns:1'&&/^(?:공격시)?상대에게데미지를주지못(?:한경우|함)$/.test(cond.replace(/\s+/g,''))){op='set_stats';value='ap=0';}
   if(trigger==='on_attack'&&target==='opponent'&&op==='copy_ability'&&value==='상대 AP를 사용해 공격'&&d==='this_attack'){op='set_attack_power';value='AP=상대AP';}
   if(trigger==='on_attack'&&cond==='AP ≥ 1; 상대=야수'&&target==='opponent'&&op==='set_stats'&&value==='hp=1'&&d==='n_turns:1')flags+='P';
