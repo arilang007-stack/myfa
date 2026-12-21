@@ -5032,4 +5032,10 @@ ids=['U03545'];initCards(cards,real);eq('249 실제 카드',real[ids[0]].every(r
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I01157','I01176'];initCards(cards,real);eq('250 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),[true,true]);
  const fire=(id,done)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;u.item=card('I');v.kills=2;x.base={ap:4,dp:5,hp:9};w.acted=x.acted=done;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [(w.st||[]).map(s=>s.name),['ap','dp','hp'].map(k=>stat(x,k))];};eq('250 파이어송',[fire(ids[0],false),fire(ids[0],true)],[[['하급분노'],[4,5,9]],[[],[4,5,9]]]);eq('250 다음 적',[fire(ids[1],false),fire(ids[1],true)],[[[],[2,3,7]],[[],[4,5,9]]]);
 }
+// 묶음 251
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U00561','U02560'];initCards(cards,real);eq('251 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;v.base.dp=3;x.base.dp=5;v.base.ap=x.base.ap=6;const st=()=>[u,w,v,x].map(a=>['ap','dp','hp'].map(k=>stat(a,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('251 전체 동일 DP',[fire(ids[0],1),fire(ids[0],0)],[[[0,0,0],[0,0,0],[-3,-3,0],[-3,-3,0]],Array(4).fill([0,0,0])]);eq('251 아군 HP',fire(ids[1],1),[[0,0,3],[0,0,3],[0,0,0],[0,0,0]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

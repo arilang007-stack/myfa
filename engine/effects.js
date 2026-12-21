@@ -968,6 +968,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&op==='modify_stats'&&d==='n_turns:1'&&cond.replace(/\s+/g,'')==='AP1이상'&&((target==='all_enemies'&&value==='AP/DP=-공격 대상 DP')||(target==='all_allies'&&value==='hp=적군 DP만큼 증가'))){
+    const enemy=target==='all_enemies',make=(c,me,H)=>{const n=Math.max(0,H.stat(c.foe,'dp')),T=fieldU(c.S.players[enemy?1-me.owner:me.owner]);for(const u of T)for(const k of enemy?['ap','dp']:['hp'])mod(H,u,k,enemy?-n:n,false,{until:'turn'});return T.length;};
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_kill'&&target==='next_ally_field_unit'&&op==='apply_status'&&cond==='적 1 파괴; 대상이 행동 가능'&&value==='status=하급분노'&&d==='n_turns:3')cond='적 1 파괴; 다음 아군 유닛 행동 가능';
   if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='AP ≥ 1; 대상 유닛의 킬 수=N'&&value==='ap=-N;dp=-N;hp=-N'&&d==='n_turns:1'){cond='AP ≥ 1; 공격받은 적 유닛의 킬 수 기준';value='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)';}
 
