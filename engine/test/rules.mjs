@@ -5056,4 +5056,12 @@ ids=['U05430','U06816'];initCards(cards,real);eq('253 실제 2장',ids.map(id=>r
 ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r=>supported(r,'U')===true),true);
  const fire=(n,done)=>{const S=setup();S.cards={...T,U:{...T.U,aff:'머시너리'},V:{...T.V,aff:'머시너리'},K:{...T.K,aff:'없음'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],vs=S.players[1].field.slice(0,3);vs[0].acted=done;for(const v of vs)v.base.dp=5;const st=()=>vs.map(v=>['dp','hp'].map(k=>stat(v,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,vs[0],['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('254 행동가능 첫 적',[fire(1,false),fire(1,true),fire(0,false)],[[[-2,-2],[0,0],[0,0]],[[0,0],[-2,-2],[0,0]],[[0,0],[0,0],[0,0]]]);
 }
+// 묶음 255
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U03337','U05606'];initCards(cards,real);
+ eq('255 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(ap,done=false)=>{const S=setup();S.cards={...T,U:{...T.U,st:ap+' / 0 / 9'},K:{...T.K,st:'0 / 1 / 2'},V:{...T.V,st:'0 / 3 / 9'}};S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);const w=S.players[1].field[1];w.acted=done;let got;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(es.some(e=>e.e==='phase'&&e.phase==='battleEnd')&&got===undefined)got=stat(w,'dp');return push(...es);};act(S,{t:'ready'});return got;};
+ eq('255 실제 남은 피해와 음수 DP',[fire(8),fire(3),fire(2)],[ -2,3,3]);
+ const {runSkills}=await import('../effects.js');const S=setup();S.effects={U:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',1);const u=S.players[0].field[0],[v,w]=S.players[1].field;w.acted=true;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0,overkill:6});eq('255 행동완료 대상 제외',stat(w,'dp'),0);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -969,6 +969,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='적 1 파괴'&&value==='DP 감소=남은 데미지(음수 가능)'&&d==='n_turns:1'){
+    const make=(c,me,H)=>{const n=c.fx.overkill||0,u=nextFoe(c);if(!n||!u||u.acted||stunned(u))return 0;mod(H,u,'dp',-n,false,{until:'turn'});return 1;};
+    return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_attack'&&target==='enemy_field_unit_1'&&op==='modify_stats'&&d==='n_turns:1'&&cond==='아군 필드 머시너리 소속 유닛 수'&&value==='dp=-(머시너리 소속 아군 수);hp=-(머시너리 소속 아군 수)'){
     const make=(c,me,H)=>{const n=fieldU(c.S.players[me.owner]).filter(u=>cdOf(c,u).aff==='머시너리').length,t=fieldU(c.S.players[1-me.owner]).find(u=>!u.acted&&!stunned(u));if(!t)return 0;for(const k of ['dp','hp'])mod(H,t,k,-n,false,{until:'turn'});if(H.stat(t,'hp')<=0&&!hpProtected(t))H.destroy(c.S.players[t.owner],t,'skill');return 1;};
     return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:false,target:'own_player',make};
