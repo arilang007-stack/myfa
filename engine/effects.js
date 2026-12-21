@@ -966,6 +966,13 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_defend'&&target==='self'&&op==='set_stats'&&d==='this_attack'&&!cond&&value==='dp=공격한 적 유닛의 이름 글자 수'){
+    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:true,target:'self',run:(c,u,H)=>mod(H,u,'dp',[...cdOf(c,c.foe).n.replace(/\s+/g,'')].length,true,{until:'fight'})};
+  }
+  if(trigger==='on_defend'&&target==='self'&&op==='set_stats'&&d==='this_attack'&&cond==='방어시; 상대 레벨<자신 레벨'&&value==='ap=각 기존 수치÷2 올림;dp=각 기존 수치÷2 올림'){
+    return {phase:'pre',atoms:[{f:c=>c.foe.lv<c.me.lv}],tfs:[],gate:false,needFoe:true,target:'self',run:(c,u,H)=>{const a=Math.ceil(H.stat(u,'ap')/2),b=Math.ceil(H.stat(u,'dp')/2);mod(H,u,'ap',a,true,{until:'fight'});mod(H,u,'dp',b,true,{until:'fight'});}};
+  }
+
   if(trigger==='on_attack'&&target==='all_enemies'&&op==='modify_stats'&&d==='n_turns:1'&&/^AP(?:≥|>=)?1(?:이상)?$/.test(cond.replace(/\s+/g,''))&&['DP 감소량=모든 필드 빈공간 수','dp=-(전체 필드 빈공간 수);filter=다음 위치부터'].includes(value)){
     const make=(c,me,H)=>{if(!c.foe)return 0;const n=c.S.players.reduce((t,P)=>t+empties(P),0),T=fieldU(c.S.players[1-me.owner]).filter(u=>u.slot>(c.fx.foeSlot??c.foe.slot));for(const u of T)mod(H,u,'dp',-n,false,{until:'turn'});return T.length;};
     return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:true,target:'own_player',make};

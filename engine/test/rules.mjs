@@ -4992,4 +4992,10 @@ ids=['U07152','U07069'];initCards(cards,real);eq('242 실제 2장',ids.map(id=>r
 ids=['U00441','U05397'];initCards(cards,real);eq('243 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],vs=S.players[1].field.slice(0,3);for(const v of vs)v.base.dp=20;const count=S.players.reduce((t,p)=>t+p.field.filter(x=>!x).length,0);runSkills(S,{stat,ev:e=>S.log.push(e)},u,vs[1],['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:1});return [vs.map(v=>stat(v,'dp')-20),count];};for(const id of ids){let [a,k]=fire(id,1);eq('243 다음 위치 '+id,a,[0,0,-k]);eq('243 AP0 '+id,fire(id,0)[0],[0,0,0]);}
 }
+// 묶음 244
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U05396','U06819'];initCards(cards,real);eq('244 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,lv)=>{const S=setup();S.cards={...T,V:{...T.V,n:'세 글자'}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];u.base.ap=5;u.base.dp=7;u.lv=3;v.lv=lv;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',{ap0:new Map([[u,0]]),lost:new Map()});return [stat(u,'ap'),stat(u,'dp')];};eq('244 이름 글자수',fire(ids[0],4),[5,3]);eq('244 절반 올림',[fire(ids[1],2),fire(ids[1],3) ],[[3,4],[5,7]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
