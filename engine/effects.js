@@ -3638,6 +3638,11 @@ function boardAction(row) {
   if(op==='deal_damage'&&target==='all_enemies'&&!cond&&value==='damage=아군 최고 레벨 야수1 AP-(아군 필드 유닛 수+적군 필드 유닛 수);order=DP→HP')return 'beastLevelDamage';
   if (op === 'modify_coin' && target === 'both_sides' && !cond && value === 'paired_slot_coin_count=swap') return 'coinSwap';
   if (op === 'move_card' && target === 'all_enemies' && !cond && value === 'pattern=좌우대칭;preserve_action_state=true') return 'mirror';
+  if(trigger==='activated'&&op==='move_card'&&!cond&&dur==='instant'){
+    if(target==='all_allies'&&value==='position=좌우 대칭')return 'allyUnitMirror';
+    if(target==='both_sides'&&value==='swap=아군 소각장<->적군 소각장')return 'gravePileSwap';
+  }
+
   if (op === 'remove_ability' && target === 'enemy_player' && cond.replace(/\s+/g, '') === '마법발동후' && value === 'hero_ability=첫 번째 적 히어로 능력 제거') return 'heroRemove';
   if (op === 'swap_card' && target === 'both_sides'
     && cond === '아군·적군 핸드의 지형 카드 전체;각 소유자의 소각장 맨 아래부터 마법 카드와 순서 대응'
@@ -4409,6 +4414,15 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     const last = foe.field.length - 1;
     foe.field.reverse();
     foe.field.forEach((x, i) => { if (x) { x.slot = i; if (i !== last - i) n++; } });
+  } else if (action === 'allyUnitMirror') {
+    // 유닛만 대칭 위치로 이동. 반대편 칸에 마법이 있으면 덮어쓰지 않는다.
+    const F=me.field;
+    for(let i=0,j=F.length-1;i<j;i++,j--){
+      const a=F[i],b=F[j];if((a&&a.kind!=='U')||(b&&b.kind!=='U'))continue;
+      F[i]=b;F[j]=a;if(a){a.slot=j;n++;}if(b){b.slot=i;n++;}
+    }
+  } else if (action === 'gravePileSwap') {
+    n=me.grave.length+foe.grave.length;[me.grave,foe.grave]=[foe.grave,me.grave];
   } else if (action === 'heroRemove') {
     const h = (foe.hero || []).shift();
     if (h) { n = 1; H.ev({ e: 'heroRemoved', p: foe.i, name: h.n }); }
