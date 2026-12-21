@@ -4837,4 +4837,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U06538','U07317'];initCards(cards,real);eq('216 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,a,b,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};u.base.dp=a;v.base.dp=b;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return fx.bonus;};eq('216 DP 절대 차이',[fire(ids[0],1,5,1),fire(ids[1],5,1,1),fire(ids[0],3,3,1),fire(ids[1],5,1,0)],[4,4,0,0]);
 }
+// 묶음 217: 공격 후 DP 방향 기호 반전
+{
+ const {runSkills,symOf}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U07393','U07594'];initCards(cards,real);eq('217 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,sym,n,phase)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.sym.dp=sym;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],phase,{ap0:new Map([[u,n]]),lost:new Map()});return symOf(v,'dp');};eq('217 반전 및 조건',[fire(ids[0],'▲',1,'post'),fire(ids[1],'▼',1,'post'),fire(ids[0],'★',1,'post'),fire(ids[0],'▲',0,'post'),fire(ids[1],'▲',1,'pre')],['▼','▲','★','▲','▲']);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

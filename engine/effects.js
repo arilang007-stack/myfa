@@ -4821,7 +4821,7 @@ function symParse(op, v) {
   }
   if (op === 'flip_symbol') {
     if (v === '▲,★를 ▼로 변경') return { flip: { '▲': '▼', '★': '▼' }, ks: ['ap', 'dp'] };
-    if (/^(DP 기호 반전|dp=반대 기호|symbol=DP)$/.test(v)) return { flip: { '▲': '▼', '▼': '▲' }, ks: ['dp'] };
+    if (/^((?:상대 )?DP 기호 반전|dp=반대 기호|symbol=DP)$/.test(v)) return { flip: { '▲': '▼', '▼': '▲' }, ks: ['dp'] };
     return null;
   }
   return null;
