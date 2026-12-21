@@ -966,6 +966,11 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_attack'&&target==='all_enemies'&&op==='modify_stats'&&d==='n_turns:1'&&/^AP(?:≥|>=)?1(?:이상)?$/.test(cond.replace(/\s+/g,''))&&['DP 감소량=모든 필드 빈공간 수','dp=-(전체 필드 빈공간 수);filter=다음 위치부터'].includes(value)){
+    const make=(c,me,H)=>{if(!c.foe)return 0;const n=c.S.players.reduce((t,P)=>t+empties(P),0),T=fieldU(c.S.players[1-me.owner]).filter(u=>u.slot>(c.fx.foeSlot??c.foe.slot));for(const u of T)mod(H,u,'dp',-n,false,{until:'turn'});return T.length;};
+    return {phase:'pre',atoms:[],tfs:[],gate:true,needFoe:true,target:'own_player',make};
+  }
+
   if(trigger==='on_attack'&&target==='ally_hand_unit_one'&&op==='modify_stats'&&d==='hand_then_1turn'&&cond==='AP 1 이상 공격; 아군 핸드 유닛 존재'&&value==='ap=+1;dp=+1;hp=+1')cond='AP ≥ 1';
   if(trigger==='on_attack'&&target==='all_allies'&&op==='modify_stats'&&d==='n_turns:1'&&cond==='AP 1 이상'&&value==='핸드·필드 야수 능력 유닛 AP=+1;HP=+1'){
     const make=(c,me,H)=>{const P=c.S.players[me.owner],T=fieldU(P).filter(u=>(cdOf(c,u).eq||[]).includes('야수')),hs=handCards(P).filter(h=>c.S.cards[h.id].t==='U'&&(c.S.cards[h.id].eq||[]).includes('야수'));for(const u of T)for(const k of ['ap','hp'])mod(H,u,k,1,false,{until:'turn'});for(const h of hs)handApply(c.S,H,me.owner,'ally_hand_all',h,op,'ap=+1;hp=+1','hand_then_1turn');return T.length+hs.length;};

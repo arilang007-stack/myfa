@@ -4986,4 +4986,10 @@ ids=['U03332','U04492','U05427'];initCards(cards,real);eq('241 실제 3장',ids.
 ids=['U07152','U07069'];initCards(cards,real);eq('242 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,n)=>{const S=setup();S.cards={...T,U:{...T.U,eq:['야수']},V:{...T.V,eq:['장비']}};S.effects={U:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],[u,w]=P.field,v=S.players[1].field[0];P.hand=[card('I'),card('U'),card('V'),null,null,null];const st=()=>[u,w].map(x=>['ap','hp'].map(k=>stat(x,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return [st().map((a,i)=>a.map((x,j)=>x-before[i][j])),P.hand.slice(0,3).map(h=>(h.hm||[]).map(m=>[m.s,m.d,m.perm]))];};eq('242 블레스',fire(ids[0],1),[[[0,0],[0,0]],[[],[['ap',1,false],['dp',1,false],['hp',1,false]],[]]]);eq('242 하울링',fire(ids[1],1),[[[1,1],[0,0]],[[],[['ap',1,false],['hp',1,false]],[]]]);eq('242 AP0',fire(ids[1],0),[[[0,0],[0,0]],[[],[],[]]]);
 }
+// 묶음 243
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['U00441','U05397'];initCards(cards,real);eq('243 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
+ const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],vs=S.players[1].field.slice(0,3);for(const v of vs)v.base.dp=20;const count=S.players.reduce((t,p)=>t+p.field.filter(x=>!x).length,0);runSkills(S,{stat,ev:e=>S.log.push(e)},u,vs[1],['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:1});return [vs.map(v=>stat(v,'dp')-20),count];};for(const id of ids){let [a,k]=fire(id,1);eq('243 다음 위치 '+id,a,[0,0,-k]);eq('243 AP0 '+id,fire(id,0)[0],[0,0,0]);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
