@@ -468,6 +468,7 @@ function strike(S, P, s, Q, t, kind) {
     fx.through = atk > dp;
     hp = Math.max(0, hp - fx.reduce);
     if (atk <= 0 || hpProt(t)) hp = 0;                          // ★·▲ HP는 데미지로 줄지 않음
+    fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
     ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
     runSkills(S, H, s, t, AT, 'post', fx);
