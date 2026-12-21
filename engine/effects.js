@@ -825,6 +825,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
     else if (/DP 수치 차이/.test(value)||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산'||value==='damage=+(DP 차이);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
+    else if(value==='damage=+(턴 일의 자리 수만큼 추가 데미지);filter=피해량 가산')f=c=>c.S.turn%10;
     else if(value==='damage=+(상대 무소울 수만큼 AP 추가);filter=피해량 가산')f=c=>c.foe?soulsOf(c,c.foe).w:0;
     else if (unionBonus(value)) f = c => fieldU(c.S.players[c.me.owner]).filter(x => x !== c.me && !x.noAbility && skillRows(c.S,x,['on_attack']).some(r=>r[3]==='add_bonus_damage'&&unionBonus(r[4]))).length;   // 3-22(사용자 확정 12-19 A): 연합공격 = 같은 능력 가진 다른 아군 유닛 수(자신 제외)
     else if ((bf = bonusFormula(value))) f = bf;                          // 3-9
@@ -2638,7 +2639,7 @@ const QTY = [
   [/^(자신(의)?)?AP$/, (c, H) => H.stat(c.me, 'ap')], [/^(자신(의)?)?DP$/, (c, H) => H.stat(c.me, 'dp')], [/^(자신(의)?|기존)HP$/, (c, H) => H.stat(c.me, 'hp')],
   [/^(상대|적군|적)(유닛)?(의)?AP$/, (c, H) => c.foe ? H.stat(c.foe, 'ap') : 0], [/^(상대|적군|적)(유닛)?(의)?DP$/, (c, H) => c.foe ? H.stat(c.foe, 'dp') : 0], [/^(상대|적군|적)(유닛)?(의)?HP$/, (c, H) => c.foe ? H.stat(c.foe, 'hp') : 0],
   [/^자신(의)?레벨$/, c => c.me.lv], [/^(자신(의)?)?유지비$/, c => upOf(c, c.me)],
-  [/^상대유닛무소울수$/, c => soulsOf(c, c.foe).w], [/^자신(의)?유소울수$/, c => soulsOf(c, c.me).a],
+  [/^상대(?:유닛)?무소울수$/, c => c.foe?soulsOf(c, c.foe).w:0], [/^자신(의)?유소울수$/, c => soulsOf(c, c.me).a],
   [/^아군핸드카드수$/, c => handN(c, c.S.players[c.me.owner])], [/^적군?핸드카드수$/, c => handN(c, c.S.players[1 - c.me.owner])],
   [/^아군\+적군핸드카드수합$/, c => handN(c, c.S.players[0]) + handN(c, c.S.players[1])],
   [/^(감소한HP|(자신(의)?)?HP감소량)$/, c => c.fx.lost.get(c.me) || 0], [/^감소한DP$/, c => (c.fx.lostDp && c.fx.lostDp.get(c.me)) || 0],   // 3-23: 광신도·머슈르멘트
