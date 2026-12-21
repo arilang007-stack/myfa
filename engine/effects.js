@@ -965,12 +965,14 @@ export function combatRule(row) {
 }
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  if(trigger==='on_destroy'&&target==='next_enemy_field_unit'&&op==='set_stats'&&cond==='자신 파괴'&&value==='ap=0'&&d==='instant'){cond='자신 파괴시; 다음 유닛이 행동 가능';d='n_turns:1';}
+
   if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&d==='n_turns:1'&&/^(?:적1파괴시|적유닛파괴)$/.test(cond.replace(/\s+/g,''))&&['ap=-LP차이;dp=-LP차이;hp=-LP차이','ap=-|아군 LP-적군 LP|;dp=-|아군 LP-적군 LP|;hp=-|아군 LP-적군 LP|'].includes(value)){
     cond='적 1 파괴시; 다음 유닛이 행동 가능';value='ap=-LP차이;dp=-LP차이;hp=-LP차이';
   }
   if(trigger==='on_kill'&&target==='self'&&op==='modify_stats'&&value==='파괴한 적 HP만큼 HP 증가'&&d==='n_turns:1')value='hp=+(파괴한 적 HP)';
   if(trigger==='on_attack'&&target==='self'&&op==='add_bonus_damage'&&cond==='상대 레벨 수치가 자신 레벨 수치 이상'&&value==='damage=+1;filter=피해량 가산')cond='AP ≥ 1; '+cond;
-  if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='apply_status'&&d==='n_turns:1'&&value==='status=행동불능'&&/^적군(?:유닛)?1파괴시$/.test(cond.replace(/\s+/g,'')))cond='적 1 파괴시; 다음 유닛이 행동 가능';
+  if(trigger==='on_kill'&&target==='next_enemy_field_unit'&&op==='apply_status'&&d==='n_turns:1'&&['status=행동불능','status=행동불능;count=1'].includes(value)&&/^(?:적군(?:유닛)?1파괴시|적유닛1파괴)$/.test(cond.replace(/\s+/g,''))){cond='적 1 파괴시; 다음 유닛이 행동 가능';value='status=행동불능';}
   if(trigger==='on_attack'&&target==='next_enemy_field_unit'&&op==='modify_stats'&&cond==='AP ≥ 1; 공격받은 적 유닛의 킬 수 기준'&&value==='ap=-(공격받은 적 유닛 킬 수);dp=-(공격받은 적 유닛 킬 수);hp=-(공격받은 적 유닛 킬 수)'&&d==='n_turns:1'){cond='AP ≥ 1; 다음 유닛이 행동 가능';}
   if(trigger==='on_attack'&&target==='opponent'&&op==='set_attack_power'&&value==='attack_power=0'&&d==='n_turns:1'&&/^(?:공격시)?상대에게데미지를주지못(?:한경우|함)$/.test(cond.replace(/\s+/g,''))){op='set_stats';value='ap=0';}
   if(trigger==='on_attack'&&target==='opponent'&&op==='copy_ability'&&value==='상대 AP를 사용해 공격'&&d==='this_attack'){op='set_attack_power';value='AP=상대AP';}

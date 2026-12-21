@@ -4946,4 +4946,15 @@ ids=['U07068','U08595'];initCards(cards,real);eq('234 실제 2장',ids.map(id=>r
 ids=['U03386','U05411'];initCards(cards,real);eq('236 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=(id,a,b,done)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const u=S.players[0].field[0],[v,w]=S.players[1].field;w.base={ap:5,dp:5,hp:9};w.acted=done;S.players[0].lp=a;S.players[1].lp=b;const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return st().map((x,i)=>x-before[i]);};for(const id of ids)eq('236 절대 LP차 '+id,[fire(id,5,2,false),fire(id,2,5,false),fire(id,3,3,false),fire(id,5,2,true)],[[-3,-3,-3],[-3,-3,-3],[0,0,0],[0,0,0]]);
 }
+// 묶음 237
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
+ids=['I00768','I00818'];initCards(cards,real);eq('237 완전 지원 I00768',real[ids[0]].every(r=>supported(r,'I')===true),true);eq('237 I00818 실행행',real[ids[1]].filter(r=>['on_kill','on_destroy'].includes(r[0])).map(r=>supported(r,'I')),[true,true]);
+ const fire=(id,acted)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('237 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,false]]);
+}
+// 237 용의서약: 파괴시 다음 적 유닛 AP0
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
+ const fire=(acted,foe)=>{const S=setup();S.effects={I:real.I00818};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const u=S.players[0].field[0],[v,w]=S.players[1].field;u.item=card('I');w.base.ap=3;w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe?v:null,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});return stat(w,'ap');};eq('237 용의서약 조건',[fire(false,true),fire(true,true),fire(false,false)],[0,3,3]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
