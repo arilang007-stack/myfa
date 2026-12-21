@@ -4884,4 +4884,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const P=S.players[0],u=P.field[0],v=S.players[1].field[0];P.hand=[card('U'),card('A3'),card('E1'),null,null,null];const h=P.hand[1];h.costOv={a:{불:1},t:3};
  const fire=n=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('225 AP0',h.lvOv,undefined);fire(1);eq('225 무소울 우선',[h.lvOv,h.costOv,h.lvPerm,P.hand[2].lvOv],[2,{a:{불:1},t:2},true,undefined]);fire(1);eq('225 최저 2 및 첫 대상',[h.lvOv,P.hand[2].lvOv],[2,undefined]);
 }
+// 묶음 226: 대상 계열 표기 연결
+{
+ const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U04087','U04095','U04252','U04159','U04166','U04232'];initCards(cards,real);eq('226 실제 카드',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(6).fill(true));
+ const fire=(id,type,n)=>{const S=setup();S.cards={...T,V:{...T.V,st:'3 / 2 / 9',eq:[type]}};S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.bonus,stat(v,'ap'),stat(v,'dp')];};
+ for(const [i,id] of ids.entries()){const type=['야수','마법','장비','야수','장비','마법'][i];eq('226 대상 '+id,[fire(id,type,1),fire(id,'없음',1),fire(id,type,0)],[i<3?[2,3,2]:[0,0,0],[0,3,2],[0,3,2]]);}
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
