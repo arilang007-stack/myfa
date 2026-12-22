@@ -454,7 +454,8 @@ function customApi(S, H, owner, dur, ctx = {}) {
 }
 function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', ctx);
-  x.self = ctx.self; x.killer = ctx.killer || null; x.why = ctx.why;
+  x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
+  x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
   f(x);
   const r = (S.effects[cardId] || [])[0] || [];
   H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
@@ -469,9 +470,10 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     return;
   }
   // 인첸트 직접 코드: CUSTOM[id] = { on: x => ..., end: x => ... } (x.su = 슬롯 유닛, x.slot = 칸, x.side = 깔린 편)
-  if (custom?.on_summon && triggers.includes('on_summon') && !ctx.eid && !ctx.only) {
-    unitCustom(S, H, cardId, owner, custom.on_summon, ctx);
-    triggers = triggers.filter(t => t !== 'on_summon');
+  // 유닛 직접 코드: 해당 시점 키가 있으면 그 시점의 카드 행 대신 실행
+  if (custom && typeof custom === 'object' && !ctx.eid && !ctx.only) for (const t of ['on_summon', 'turn_start', 'turn_end', 'on_soul_cost']) if (custom[t] && triggers.includes(t) && S.cards[cardId].t === 'U') {
+    unitCustom(S, H, cardId, owner, custom[t], ctx);
+    triggers = triggers.filter(v => v !== t);
     if (!triggers.length) return;
   }
   if (custom && typeof custom === 'object' && (custom.on || custom.end) && !ctx.eid && !ctx.only) {
@@ -1801,13 +1803,15 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };
   let rows = skillRows(S, me, triggers);
-  const cu = triggers.includes('on_destroy') && (phase === null) && CUSTOM[me.card.id]?.on_destroy;
-  if (cu) {   // 카드 자신의 방어기술이 아이템·부여 기술로 바뀌지 않았을 때만
-    const own = S.effects[me.card.id] || [];
-    if (rows.some(r => own.includes(r) && r[0] === 'on_destroy')) {
-      rows = rows.filter(r => !(own.includes(r) && r[0] === 'on_destroy'));
-      unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: foe, why: fx.why, src: me.card.id, sourceCard: me.card });
-    }
+  // 유닛 직접 코드(전투 시점). 카드 자신의 기술이 아이템·부여 기술로 바뀌지 않았을 때만, 정해진 단계에서 한 번
+  for (const t of ['on_attack', 'on_defend', 'on_damaged', 'on_kill', 'on_destroy']) {
+    const cu = triggers.includes(t) && CUSTOM[me.card.id]?.[t];
+    if (!cu) continue;
+    const own = S.effects[me.card.id] || [], mine = r => own.includes(r) && r[0] === t;
+    if (!rows.some(mine)) continue;
+    rows = rows.filter(r => !mine(r));
+    if (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' ? 'post' : 'pre'))
+      unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
   }
   for (const row of rows) {
     if (me.sealed) return;                                        // 앞에서 봉쇄됨
