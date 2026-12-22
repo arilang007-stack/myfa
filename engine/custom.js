@@ -36,6 +36,7 @@ import CUSTOM_B from './custom_b.js';
 import CUSTOM_C from './custom_c.js';
 import CUSTOM_D from './custom_d.js';
 import CUSTOM_U from './custom_u.js';
+import CUSTOM_G from './custom_g.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -712,5 +713,5 @@ export const CUSTOM = {
 };
 
 // 3-85: 생성·교체 마법 분담 구현
-for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B, ...CUSTOM_C, ...CUSTOM_D, ...CUSTOM_U })) if (!CUSTOM[k]) CUSTOM[k] = v;
+for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B, ...CUSTOM_C, ...CUSTOM_D, ...CUSTOM_U, ...CUSTOM_G })) if (!CUSTOM[k]) CUSTOM[k] = v;
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)
