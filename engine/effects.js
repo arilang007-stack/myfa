@@ -3033,6 +3033,11 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적)(?:필드)?유닛([1-9])(?:과|와)동일(종족|소속)(?:의)?(?:아군|적군)?(?:필드)?유닛수$/, (c,u,m)=>{
+    const a=fieldU(sideOf(c,m[1])),x=a[+m[2]-1];if(!x)return 0;
+    const key=m[3]==='종족'?'race':'aff',v=cdOf(c,x)[key];
+    return v&&v!=='없음'?a.filter(y=>cdOf(c,y)[key]===v).length:0;
+  }],
   [/^(아군|적군|적|상대)(?:필드)?(?:유닛)?(?:전체)?(이름(?:글자)?수|레벨|유지비|유소울)(?:수)?합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((n,x)=>n+(m[2]==='레벨'?x.lv||0:m[2]==='유지비'?upOf(c,x):m[2]==='유소울'?soulsOf(c,x).a:nameLen(cdOf(c,x))),0)],
   [/^(?:아군)?(?:필드)?(머메이드|고스트|샌드|프리스트|자이언트|비스트|뱀파이어|에카마엘|루나틱|연합국|촉나라|페어리|플랜트)(?:종족|소속)?(?:유닛)?(레벨|HP|AP)합$/, (c,u,m)=>fieldU(c.me).filter(x=>inGroup(cdOf(c,x),m[1],'')).reduce((n,x)=>n+unitQty(c,x,m[2]),0)],
   [/^(아군|적군|적|상대)(?:백필드)?(불|물|숲|금속|대지|빛|암흑)속성지형수$/, (c,u,m)=>sideOf(c,m[1]).back.filter(L=>cdOf(c,L).at===m[2]).length],
