@@ -424,7 +424,9 @@ function customApi(S, H, owner, dur, ctx = {}) {
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
-    status: (L, name, turns) => { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, null, null); },
+    status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
+      const src = ctx.unitSrc || null, row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
+      for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); },
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
     stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); u.item = null; synergy(S, null); } },
     toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
@@ -452,8 +454,17 @@ function customApi(S, H, owner, dur, ctx = {}) {
     hp: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
   };
 }
+// 상태를 건 카드의 직접 코드 { on_status_start, on_status_end }. x.self = 상태가 걸린 유닛, x.stName, x.state = {left, n, total}
+// false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
+function statusHook(S, H, u, s, key) {
+  const f = s.src && S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key];
+  if (!f) return false;
+  const r = unitCustom(S, H, s.src, u.owner, f, { self: u, unit: u, src: s.src, sourceCard: u.card.id === s.src ? u.card : undefined, stName: s.name, state: s });
+  return r === 'table' ? r : r !== false;
+}
 function unitCustom(S, H, cardId, owner, f, ctx) {
-  const x = customApi(S, H, owner, 'n_turns:1', ctx);
+  const x = customApi(S, H, owner, 'n_turns:1', S.cards[cardId]?.t === 'U' ? { ...ctx, unitSrc: cardId } : ctx);
+  x.stName = ctx.stName; x.state = ctx.state;
   x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
   x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
   // 기술 표에 없는 기술을 직접 코드로 부여: 동작은 CUSTOM[cardId].skills[name] = { on_attack, on_attack_post, on_defend, … }. 기본은 그 턴만
@@ -461,9 +472,11 @@ function unitCustom(S, H, cardId, owner, f, ctx) {
   // 직접 코드 기술을 '추가로' 부여(원래 기술은 그대로, 필드에 있는 동안). 동작은 grantOwn과 같은 skills[name]
   x.addOwn = (L, name) => { for (const u of L) if (x.live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === cardId)) { u.xsk = [...(u.xsk || []), { name, from: cardId }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } };
   x.heroUp = (n = 1, name = '카운터') => heroPoint(S, H, owner, `hero=${name};count=+${n}`, cardId, '');   // '카운터' = 이 카드의 히어로 능력
-  f(x);
+  const out = f(x);
+  if (out === false) return false;
   const r = (S.effects[cardId] || [])[0] || [];
   H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
+  return out;
 }
 // ---------- 아이템 직접 코드: CUSTOM[아이템ID] = { on_equip, turn_start, on_soul_cost, passive, on_attack, on_hit, on_defend, on_damaged, on_kill, on_destroy } ----------
 // x = customApi 도우미 + x.self(장착 유닛)·x.item·x.direct(핸드에서 직접 장착). 공격(on_attack·on_hit·on_kill)/방어(on_defend·on_damaged·on_destroy) 중
@@ -2587,7 +2600,9 @@ function fireStatus(S, H, u, s) {
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
   const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
-  if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
+  const hook = statusHook(S, H, u, s, 'on_status_start');
+  if (hook && hook !== 'table') H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
+  else if (rows.length && !hook) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
     for (const k in D.set || {}) add(k, D.set[k], true);
@@ -2620,7 +2635,7 @@ function fireStatus(S, H, u, s) {
     if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
     if (D.handMagic) { const n = handCards(S.players[u.owner]).filter(h => ['M', 'E'].includes(S.cards[h.id].t)).length; if (n) { add('ap', D.handMagic * n); add('hp', D.handMagic * n); } }
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
-  } else if((S.effects?.[s.src]||[]).some(r=>r[6]===s.eid&&statusEndEquip(r)?.name===s.name)){
+  } else if(CUSTOM[s.src]?.on_status_end||(S.effects?.[s.src]||[]).some(r=>r[6]===s.eid&&statusEndEquip(r)?.name===s.name)){
     H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});
   } else { H.ev({ e: 'skip', id: s.src, eff: s.eid, op: 'status', why: 'status:' + s.name }); return; }
   if (S.players[u.owner].field[u.slot] === u && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'status');
@@ -2629,7 +2644,7 @@ function endStatus(S, H, u, s) {
   u.st = u.st.filter(x => x !== s);
   H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: s.name, why: 'end' });
   const P = S.players[u.owner];
-  if (s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid))
+  if (!statusHook(S, H, u, s, 'on_status_end') && s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid))
     runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
   const D = STATUS[s.name];
   if (D && D.endInto && P.field[u.slot] === u) { const id = cardArg(D.endInto, 'U'); if (id) H.transform(u, id); }

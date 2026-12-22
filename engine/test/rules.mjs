@@ -4,6 +4,7 @@ import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip, fxTransform } from '../game.js';
 import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
+import { CUSTOM } from '../custom.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; console.log('틀림', name, got, '≠', want); } };
@@ -5291,4 +5292,35 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     eq('조개갑옷 상성 ' + name, stat(u, 'ap') - a, want);
   }
 }
+// 상태 시작/종료 시점의 유닛 직접 코드: 상태를 건 카드(src)의 코드를 부름
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '상태시험' } }; S.effects = { ZZ: [
+    ['on_summon', '', 'self', 'apply_status', 'status=시험', 'n_turns:2', 'Z1', ''],
+    ['on_status_start', '', 'self', 'modify_stats', 'ap=+5', 'n_turns:1', 'Z1', ''],
+    ['on_status_end', '', 'self', 'destroy', '', 'instant', 'Z1', '']] };
+  initCards(S.cards, S.effects);
+  let start = 0, end = 0;
+  CUSTOM.ZZ = { on_summon: x => x.status([x.self], '시험', 2), on_status_start: x => { start++; x.add([x.self], { ap: 1 }); }, on_status_end: x => { end++; x.add([x.self], { hp: 1 }); } };
+  put(S, 0, 'ZZ', 0);
+  const u = S.players[0].field[0];
+  eq('직접 코드가 건 상태에 src·효과 ID가 남음', [u.st[0].src, u.st[0].eid], ['ZZ', 'Z1']);
+  eq('상태 시작: 직접 코드만 실행(효과 행은 중복 실행 안 함)', [start, stat(u, 'ap')], [1, 2]);
+  for (let i = 0; i < 4; i++) act(S, { t: 'ready' });
+  eq('상태 종료: 직접 코드만 실행(파괴 행은 실행 안 함)', [start, end, S.players[0].field[0] === u], [2, 1, true]);
+  delete CUSTOM.ZZ; }
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '상태시험' } }; S.effects = { ZZ: [
+    ['on_summon', '', 'self', 'apply_status', 'status=하급강화', 'n_turns:1', 'Z2', ''],
+    ['on_status_start', '', 'self', 'modify_stats', 'ap=+5', 'n_turns:1', 'Z2', '']] };
+  initCards(S.cards, S.effects);
+  CUSTOM.ZZ = { on_status_start: x => false };
+  put(S, 0, 'ZZ', 0);
+  eq('직접 코드가 false면 기존 효과 행대로', stat(S.players[0].field[0], 'ap'), 6);
+  delete CUSTOM.ZZ; }
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '상태시험' } }; S.effects = { ZZ: [
+    ['on_summon', '', 'self', 'apply_status', 'status=하급강화', 'n_turns:1', 'Z3', ''],
+    ['on_status_start', '', 'self', 'modify_stats', 'ap=+5', 'n_turns:1', 'Z3', '']] };
+  initCards(S.cards, S.effects);
+  CUSTOM.ZZ = { on_status_start: x => 'table' };
+  put(S, 0, 'ZZ', 0);
+  eq("직접 코드가 'table'이면 공통 상태 표", stat(S.players[0].field[0], 'ap'), 3);
+  delete CUSTOM.ZZ; }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
