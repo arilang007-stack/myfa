@@ -3347,7 +3347,34 @@ function normalizeDamageValue(value){
   const parts=v.split(';').map(x=>x.trim()).filter(x=>!/^(start=(1|적군 ?1|적 필드 유닛 ?1)|order=앞쪽부터)$/.test(x));
   return parts.map(x=>x.replace(/^type=(물리)$/,'type=physical')).join(';');
 }
+// 3-51: 카드별로 표기가 다른 능력치 지정 마법
+function specialSet(value) {
+  const empty = P => P.field.filter(x => !x).length, side = (c, u) => u.owner === c.me.i ? c.me : c.foe;
+  const all = (k, n) => k.map(x => `${x}=${Math.max(0, n)}`).join(';');
+  const first = (c, u, n) => fieldU(side(c, u)).indexOf(u) < n;
+  switch (value) {
+    case 'ally_dp=아군 필드 빈 공간 수;enemy_dp=적군 필드 빈 공간 수': return (c, u) => all(['dp'], empty(side(c, u)));
+    case 'ally_unit_1.ap/dp/hp=아군 필드 빈 공간 수;enemy_unit_1.ap/dp/hp=적군 필드 빈 공간 수':
+      return (c, u) => first(c, u, 1) ? all(['ap', 'dp', 'hp'], empty(side(c, u))) : 'ap=+0';
+    case 'ally_unit_1_and_2.ap=적군 소각장 맨 위 유닛 HP;ally_unit_1_and_2.hp=적군 소각장 맨 위 유닛 HP':
+      return (c, u) => { const top = [...c.foe.grave].reverse().find(x => c.S.cards[x.id].t === 'U');
+        return top && u.owner === c.me.i && first(c, u, 2) ? all(['ap', 'hp'], parseInt(String(c.S.cards[top.id].st).split('/')[2], 10) || 0) : 'ap=+0'; };
+    case 'ap=각 유닛 카드 이름 글자 수;hp=각 유닛 카드 이름 글자 수': return (c, u) => all(['ap', 'hp'], nameLen(cdOf(c, u)));
+    case 'hp=아군 필드 빈 칸 수+적군 필드 빈 칸 수; 적군 필드 유닛 각각에 같은 값; 풀필드(빈 칸 0)여도 그대로 적용': return c => all(['hp'], empty(c.me) + empty(c.foe));
+    case 'ap=게임 턴의 일의 자리 숫자': return c => all(['ap'], c.S.turn % 10);
+    case 'dp=적군 필드 유닛 수;target=아군 필드 유닛 전체': return c => all(['dp'], fieldU(c.foe).length);
+    case 'ap=기존 AP×기존 DP;target=아군·적군 필드 유닛 전체': return (c, u) => all(['ap'], c.H.stat(u, 'ap') * c.H.stat(u, 'dp'));
+    case 'ap=평균(아군 필드 유닛 AP);dp=평균(아군 필드 유닛 DP);hp=평균(아군 필드 유닛 HP)': {
+      let memo = null;
+      return c => { const key = c.S.uid + ':' + c.S.turn + ':' + c.S.log.length; const a = fieldU(c.me);
+        if (!memo || memo.S !== c.S || memo.c !== c) memo = { S: c.S, c, v: ['ap', 'dp', 'hp'].map(k => `${k}=${Math.floor(a.reduce((n, x) => n + c.H.stat(x, k), 0) / Math.max(1, a.length))}`).join(';') };
+        return memo.v; };
+    }
+  }
+  return null;
+}
 function magicValue(op, value) {
+  if (op === 'set_stats') { const f = specialSet(value); if (f) return f; }
   if(op==='modify_stats'){const n=normalizeStatValue(value);if(n!==value){if(parseStatValue(n))return ()=>n;value=n;}}
   if(op==='modify_coin'&&!coinCountParts(value)){
     const parts=coinCountParts(value,true);
