@@ -1,7 +1,7 @@
 // 확정 규칙 시험: node engine/test/rules.mjs
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
-import { stat, newGame, legalActions, act, canEquip } from '../game.js';
+import { stat, newGame, legalActions, act, canEquip, fxTransform } from '../game.js';
 import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 const synergyCheck = S => synergy(S, null);
@@ -5232,5 +5232,21 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   act(S, { t: 'ready' }); put(S, 1, 'U', 0); const w = S.players[1].field[0], d = stat(u, 'ap'), e = stat(w, 'ap');
   E.giveStatus(S, H, w, '하급중독', 2, 'U07664', 'X00181');
   eq('건 쪽 유닛은 그대로, 중독된 유닛만 감소', [stat(u, 'ap') - d, stat(w, 'ap') - e], [0, -1]);
+}
+// 3-80: 유닛 → 필드 마법 교체(보물개봉 M02482, 이머전시퓨전 M03437)
+{ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const id = n => Object.keys(C).find(k => C[k].n === n);
+  const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects);
+  const H = { ev: () => {}, stat: (x, k) => stat(x, k) };
+  put(S, 0, 'U', 0); S.players[1].field[0] = { kind: 'M', card: { id: 'M02577', k: 1 }, slot: 0, owner: 1, lv: 3, acted: false };
+  const hooks = { ...H, transform: (u, to) => fxTransform(S, u, to) };
+  runEffects(S, hooks, 'M02482', 0, ['activated'], { src: 'M02482' });
+  const m = S.players[0].field[0];
+  eq('보물개봉: 유닛이 적 마법 카드로', [m.kind, m.card.id, S.players[1].field[0]?.card.id], ['M', 'M02577', 'M02577']);
+  put(S, 0, 'V', 1); S.players[0].hand[0] = { id: id('파이널퓨전'), k: 2 };
+  runEffects(S, hooks, 'M03437', 0, ['activated'], { src: 'M03437' });
+  const n = S.players[0].field[1];
+  eq('이머전시퓨전: 핸드는 베타, 유닛은 울티밋퓨전 마법', [C[S.players[0].hand[0].id].n, n.kind, C[n.card.id].n], ['베타', 'M', '울티밋퓨전']);
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

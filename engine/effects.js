@@ -390,7 +390,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     // 3-73: 새로 만들기·바꾸기·핸드에서 버리기
     make: (name, where = 'next', n = 1, stun = false, side = owner) => { const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, side === owner ? ctx : {}) || 0; return made; },
-    morph: (L, name) => { const id = cardArg(name, 'U'); if (id) for (const u of L) if (live(u)) H.transform(u, id); },
+    morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id); },
     morphTo: (u, id) => { if (live(u)) H.transform(u, id); },
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
     discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },

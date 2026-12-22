@@ -2,7 +2,7 @@
 // A/B 아군·적 필드 유닛(앞부터), kill 파괴, hp/dmg 피해, add 증감, set 지정(값이 함수면 유닛별, 적용 전에 모두 계산)
 const all = (v, k = ['ap', 'dp', 'hp']) => Object.fromEntries(k.map(s => [s, v]));
 const sum = (a, f) => a.reduce((n, u) => n + f(u), 0);
-const mine = (x, n) => x.hand(x.me).some(d => d.n === n) || x.A.some(u => x.d(u).n === n);   // 아군 핸드/필드에 이름 n
+const mine = (x, n) => x.hand(x.me).some(d => d.n === n) || x.A.some(u => x.d(u).n === n) || x.magics(x.me).some(m => x.card(m.card).n === n);   // 아군 핸드/필드에 이름 n
 // M03551~M03557: 적 마법 1 이름수만큼 적 1,2 방체 단계 피해 + LP 소모 없이 무소울 생성 지형 차이만큼(최대 2) 적 지형 파괴
 function manaLands(x) {
   const m = x.magics(x.foe)[0];
