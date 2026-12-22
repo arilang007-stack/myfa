@@ -347,7 +347,7 @@ function enchantStart(S) {
     e.open = true;
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
     // 인첸트 효과(3-3 2차): 아군/적군은 깐 사람 기준, 슬롯 유닛 = 그 칸에 있는 유닛
-    runEffects(S, hooks(S), e.card.id, e.owner, ['on_enchant'], { slotUnit: F.field[slot], src: e.card.id });
+    runEffects(S, hooks(S), e.card.id, e.owner, ['on_enchant'], { slotUnit: F.field[slot], src: e.card.id, slot, field: F.i, sourceCard: e.card });
   });
 }
 // 유지턴은 칸의 모든 인첸트(아래 것 포함)가 매 턴 끝에 1씩 줄고, 0이면 깐 사람의 소각장으로
@@ -358,7 +358,7 @@ function enchantTick(S) {
       S.players[e.owner].grave.push(e.card);
       ev(S, { e: 'enchantEnd', field: F.i, slot, owner: e.owner, id: e.card.id });
       if(e===st.at(-1)&&e.open&&e.ok&&timingOk(C(S,e.card),role(S,F.i)))
-        runEffects(S,hooks(S),e.card.id,e.owner,['on_enchant_expire'],{slotUnit:F.field[slot],src:e.card.id,expire:true});
+        runEffects(S,hooks(S),e.card.id,e.owner,['on_enchant_expire'],{slotUnit:F.field[slot],src:e.card.id,expire:true,slot,field:F.i,sourceCard:e.card});
     }
     F.ench[slot] = st.filter(x => x.keep > 0);
   });

@@ -455,11 +455,24 @@ function customApi(S, H, owner, dur, ctx = {}) {
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const custom = CUSTOM[cardId];
-  if (custom && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
+  if (typeof custom === 'function' && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
     const r = (S.effects[cardId] || [])[0] || [];
     custom(customApi(S, H, owner, r[5] && r[5] !== 'instant' ? r[5] : 'n_turns:1', ctx));
     H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
     return;
+  }
+  // 인첸트 직접 코드: CUSTOM[id] = { on: x => ..., end: x => ... } (x.su = 슬롯 유닛, x.slot = 칸, x.side = 깔린 편)
+  if (custom && typeof custom === 'object' && !ctx.eid && !ctx.only) {
+    const f = triggers.includes('on_enchant_expire') ? custom.end : triggers.includes('on_enchant') ? custom.on : null;
+    if (f) {
+      const x = customApi(S, H, owner, 'n_turns:1', ctx);
+      x.slot = ctx.slot; x.side = S.players[ctx.field ?? owner];
+      Object.defineProperty(x, 'su', { get: () => { const u = x.side.field[ctx.slot]; return u && u.kind === 'U' ? u : null; } });
+      f(x);
+      const r = (S.effects[cardId] || [])[0] || [];
+      H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
+    }
+    if (triggers.includes('on_enchant') || triggers.includes('on_enchant_expire')) return;
   }
   const rows = (S.effects && S.effects[cardId]) || [];
   const slotHadState=!!ctx.slotUnit?.st?.length;
