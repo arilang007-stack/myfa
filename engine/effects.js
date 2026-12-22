@@ -2239,6 +2239,18 @@ const STATUS = {
   야수화: { ability: '야수' }, 마법화: { ability: '마법' },
   금욕: { fn: ({ S, u }) => { const n = upkeepOf(S, u); if (n > 0) gainSoul(S, u.owner, 'type=무소울;count=+' + n, u); } },
   정화: { endInto: '순수한영혼' }, 화염영혼: { endInto: '지옥행인' },
+  스피시즈: { fn: ({ S, u, add }) => {
+    const P = S.players[u.owner], c = { S }, race = cdOf(c, u).race; if (!race || race === '없음') return;
+    const n = Math.min(10, [...fieldU(P).map(x => cdOf(c, x)), ...handCd(c, P)].filter(d => d.t === 'U' && d.race === race).length); if (!n) return;
+    add('ap', [1, 1, 1, 2, 2, 2, 3, 3, 3, 4][n - 1]); const dp = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3][n - 1], hp = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3][n - 1]; if (dp) add('dp', dp); if (hp) add('hp', hp);
+  } },
+  훈련: { fn: ({ S, u, add }) => { const n = fieldU(S.players[u.owner]).filter(x => hasStatus(x, '훈련')).length; if (n) for (const k of STATS) add(k, n); } },
+  세이크리드: { fn: ({ S, u, add }) => { const c = { S }, at = cdOf(c, u).at, n = handCd(c, S.players[u.owner]).filter(d => ['U', 'I'].includes(d.t) && d.at === at).length + 1; add('ap', n); add('hp', n); } },
+  하급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) add('hp', 1); } },
+  중급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) { add('ap', 1); add('hp', 1); } } },
+  불안정: { fn: ({ S, add }) => { for (const k of ['ap', 'hp']) add(k, 1 + Math.floor(S.rng.next() * 7), true); } },
+  중급불안정: { fn: ({ S, add }) => { for (const k of STATS) add(k, Math.floor(S.rng.next() * 5), true); } },
+  그로잉: { fn: ({ S, u, s }) => { if (s.n > 1 && u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
