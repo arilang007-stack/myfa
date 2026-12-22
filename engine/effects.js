@@ -3373,7 +3373,39 @@ function specialSet(value) {
   }
   return null;
 }
+// 3-52: 카드별 능력치 증감 마법
+function specialMod(value) {
+  const L = ['ap', 'dp', 'hp'];
+  const up = (k, n) => k.map(x => `${x}=+${Math.max(0, n)}`).join(';'), dn = (k, n) => k.map(x => `${x}=-${Math.max(0, n)}`).join(';'), no = 'ap=+0';
+  const side = (c, u) => u.owner === c.me.i ? c.me : c.foe, idx = (c, u) => fieldU(side(c, u)).indexOf(u);
+  const len = (c, x) => x ? nameLen(cdOf(c, x)) : 0, soul = P => P.soul.t;
+  const coins = (c, P) => fieldU(P).filter(x => x.item).length;
+  switch (value) {
+    case 'hp=+(준비턴에 남은 무소울 수)': return c => up(['hp'], Math.max(0, c.me.soul.t - Object.values(c.me.soul.a).reduce((n, v) => n + v, 0)));
+    case 'hp=-(적군 유닛1 레벨);exclude=적군 유닛1': return (c, u) => { const a = fieldU(c.foe)[0]; return a && u !== a ? dn(['hp'], a.lv || 0) : no; };
+    case 'dp=-ceil(각 대상 자신의 AP/2);targets=양측 아이템 미착용 유닛': return (c, u) => u.item ? no : dn(['dp'], Math.ceil(c.H.stat(u, 'ap') / 2));
+    case 'hp=-floor(각 대상 카드 이름 글자 수/2)': return (c, u) => u.item ? no : dn(['hp'], Math.floor(len(c, u) / 2));
+    case 'ap=+(적군 필드 유닛1 카드 이름 글자 수);slots=아군 필드 유닛1·2': return (c, u) => idx(c, u) < 2 ? up(['ap'], len(c, fieldU(c.foe)[0])) : no;
+    case 'ap=max(0,각 대상 AP-각 대상 레벨);dp=max(0,각 대상 DP-각 대상 레벨)': return (c, u) => dn(['ap', 'dp'], u.lv || 0);
+    case 'ap=+(적군 핸드 첫 번째 카드 레벨);slots=아군 필드 유닛1·2·3': return (c, u) => { const h = handCd(c, c.foe)[0]; return idx(c, u) < 3 && h ? up(['ap'], h.lv || 0) : no; };
+    case 'ap=+(적 필드 마법1 이름 글자 수);hp=+(적 필드 마법1 이름 글자 수)': return c => up(['ap', 'hp'], len(c, c.foe.field.find(x => x && x.kind === 'M')));
+    case 'ally_ap=-(아군 남은 소울);enemy_ap=-(적군 남은 소울)': return (c, u) => dn(['ap'], soul(side(c, u)));
+    case 'hp=-(턴 십의 자리수)': return c => dn(['hp'], Math.floor(c.S.turn / 10) % 10);
+    case 'ap=-(아군 필드 아이템 착용 유닛 수×2);dp=-(아군 필드 아이템 착용 유닛 수×2);filter=적군 아이템 미착용 유닛': return (c, u) => u.item ? no : dn(['ap', 'dp'], 2 * coins(c, c.me));
+    case 'ap=+아군 백필드 요정의도시 지형 수;hp=+아군 백필드 요정의도시 지형 수;filter=숲 속성 마법 능력 유닛':
+      return (c, u) => { const d = cdOf(c, u); return d.at === '숲' && (d.eq || []).includes('마법') ? up(['ap', 'hp'], c.me.back.filter(x => cdOf(c, x).n === '요정의도시').length) : no; };
+    case 'hp=+각 대상 유닛 자신의 숲 유소울 수': return (c, u) => up(['hp'], cdOf(c, u).cost?.a?.숲 || 0);
+    case 'ap=+아군 소각장 지형 수;hp=+아군 소각장 지형 수': return c => up(['ap', 'hp'], c.me.grave.filter(x => c.S.cards[x.id].t === 'L').length);
+    case 'ap=-적군 필드 유닛 종족 수;hp=-적군 필드 유닛 소속 수': return c => { const n = k => new Set(fieldU(c.foe).map(x => cdOf(c, x)[k]).filter(v => v && v !== '없음')).size; return dn(['ap'], n('race')) + ';' + dn(['hp'], n('aff')); };
+    case 'dp=+ceil(각 유닛 AP/2);filter=아군 필드 루나틱 소속 유닛': return (c, u) => cdOf(c, u).aff === '루나틱' ? up(['dp'], Math.ceil(c.H.stat(u, 'ap') / 2)) : no;
+    case 'DP 감소=적 유닛과 아군 유닛1 이름 글자 수 차이': return (c, u) => { const a = fieldU(c.me)[0]; return a ? dn(['dp'], Math.abs(len(c, u) - len(c, a))) : no; };
+    case 'ap=+(각 대상 이름 글자 수와 레벨 중 큰 값);hp=+(각 대상 이름 글자 수와 레벨 중 큰 값)': return (c, u) => up(['ap', 'hp'], Math.max(len(c, u), u.lv || 0));
+    case 'AP·HP 감소량=슬롯 번호와 레벨이 일치하는 아군 필드 유닛 수': return c => dn(['ap', 'hp'], fieldU(c.me).filter(x => x.slot + 1 === x.lv).length);
+  }
+  return null;
+}
 function magicValue(op, value) {
+  if (op === 'modify_stats') { const f = specialMod(value); if (f) return f; }
   if (op === 'set_stats') { const f = specialSet(value); if (f) return f; }
   if(op==='modify_stats'){const n=normalizeStatValue(value);if(n!==value){if(parseStatValue(n))return ()=>n;value=n;}}
   if(op==='modify_coin'&&!coinCountParts(value)){
