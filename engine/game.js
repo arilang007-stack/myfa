@@ -551,3 +551,4 @@ function soulCost(S) {
   enchantTick(S);
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
+export { hooks };   // 점검 도구(engine/test/noop_*.mjs)용
