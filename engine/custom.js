@@ -472,7 +472,7 @@ export const CUSTOM = {
   M02538: x => { if (!x.B.length) return; const n = Math.max(...x.B.map(u => x.st(u, 'dp'))); x.add(x.B.slice(0, 2), all(-n)); },
   M02572: x => { if (!x.B.length) return; const n = Math.ceil(Math.max(...x.B.map(u => u.lv)) / 2); x.add(x.B.slice(0, 2), { ap: -n, dp: -n }); },
   M02595: x => { if (!x.onlyField(d => d.at === '대지')) return; x.hp(x.B, x.A.length); x.add(x.A, { ap: u => -x.len(u) }); },
-  M02598: x => { if (x.A.length < 20 || !x.onlyField(d => d.at === '빛')) return; x.hp1([...x.A, ...x.B].filter(u => x.st(u, 'ap') >= 50), u => u.lv); },
+  M02598: x => { if (x.A.length < 2 || !x.onlyField(d => d.at === '빛')) return; x.hp1([...x.A, ...x.B].filter(u => x.st(u, 'ap') >= 50), u => u.lv); },
   M02602: x => { const e = x.B[x.B.length - 1]; if (!e) return; const n = x.st(e, 'hp') - 1; if (n > 0) { x.set([e], { hp: 1 }); x.add(x.A.slice(0, 1), { ap: n, hp: n }); } },
   M02618: x => { const plan = []; for (const a of x.A) { const e = x.facing(a); if (!e) continue; const p = x.coins(a), q = x.coins(e); if (p > q) plan.push([a, p]); else if (q > p) plan.push([e, q]); } for (const [u, n] of plan) x.add([u], { hp: -n }); },
   M02625: x => x.A.filter(u => x.d(u).at === '물').slice(0, 2).forEach((u, i) => { const e = x.B[i]; if (e) x.dmg([e], x.st(u, 'ap'), ['ap', 'dp', 'hp']); }),
@@ -607,7 +607,7 @@ export const CUSTOM = {
   M02563: x => { const n = x.back(x.me, '가로수') + 1; x.hp(x.B.slice(0, 2), n); x.swapLand(x.me, '가로수', '버섯숲'); },
   M02564: x => { const n = x.hand(x.me).filter(d => d.t === 'I' && d.at === '금속').length; if (n) x.morph(x.B.slice(0, n), '리빙소드'); x.swapHand(x.me, d => d.t === 'I', '리빙소드', 1); },
   M02571: x => { const n = x.A.filter(u => x.d(u).race === '유니콘').length; if (n >= 3) x.make('노바', 'empty', 1); else if (n) x.frontMagic(x.idOf('체인라이트닝', 'M'));
-    if ((x.me.soul.a.빛 || 0) >= 20) x.addHand(x.me, x.cardAt(x.idOf('유니콘스펠', 'M'), 2)); },
+    if ((x.me.soul.a.빛 || 0) >= 2) x.addHand(x.me, x.cardAt(x.idOf('유니콘스펠', 'M'), 2)); },
   M02600: x => { const L = x.A.filter(u => x.d(u).aff === '노블'); if (!L.length) return; const n = Math.ceil(sum(L, u => x.up(u)) / 2); x.morph(x.B.filter(u => u.lv <= n), '농민'); const k = x.foe.field.filter(u => u && u.kind === 'U').filter(u => x.d(u).n === '농민').length; if (k) x.add(x.A.slice(0, 1), { ap: k, hp: k }); },
   M02624: x => { const a = x.A.find(u => x.d(u).at === '불'); if (!a) return; const lv = a.lv, i = a.slot; x.morph([a], '이프리트'); if (x.me.field[i] !== a) x.addT([x.me.field[i]], { ap: lv, hp: lv }, 'permanent'); },
   M02703: x => { const n = x.back(x.me, '요정의숲'); if (!n) return; x.add(x.B, { ap: -n, dp: -n }); x.swapLand(x.me, '요정의숲', '꽃밭'); },
@@ -700,6 +700,12 @@ export const CUSTOM = {
   M03104: x => { const n = Math.floor((Math.floor(x.me.deck.length / 10) % 10 + x.me.grave.length % 10) / 2); if (n) { x.add(x.B.slice(0, 1), { ap: -n, hp: -n }); x.add(x.A.slice(0, 2), { ap: n, hp: n }); } x.hero('그레이브파워'); ncsAgain(x, '다크라이트닝'); },
   M03107: x => { const n = x.hand(x.me).length, m = x.handEmpty(x.me), one = k => x.B.find(u => x.eq(u, k)); if (n) x.hp([...new Set([one('야수'), one('장비')])].filter(Boolean), n); if (m) x.hp([...new Set([one('마법'), one('만능')])].filter(Boolean), m); x.hero('퀵폴리모프'); ncsAgain(x, '원샷원킬'); },
   M03109: x => { x.make('샌드가고일', 'next', 1); if (x.me.lp >= 1) x.summonAt(Object.keys(x.S.cards).find(k => x.S.cards[k].n === '바위정령' && x.S.cards[k].rk === 'N'), 'next'); x.hero('빅샌드트랩'); ncsAgain(x, '압도적인힘'); },
+  // 3-87: 글의 "20이상"은 "2이상" (M02580 원문 사용자 확인, 12-22)
+  M02580: x => { const lv = x.srcLv(); x.dmg(x.B.slice(0, 1), lv); for (let i = 0; i < lv; i++) x.me.grave.push({ id: x.idOf('묘지', 'L'), k: x.S.uid++, made: true }); if (lv < 3 && x.empty(x.me) >= 2) x.addHand(x.me, x.cardAt(x.idOf('해골부대준비', 'M'), lv + 1)); },
+  M02612: x => { const n = x.me.back.filter(c => x.card(c).n === '푸른초원').length + 1; x.add(x.A.filter(u => x.d(u).at === '숲'), { ap: n, hp: n }); if (x.me.soul.t - Object.values(x.me.soul.a).reduce((s, v) => s + v, 0) >= 2) x.swapLand(x.me, '푸른초원', '요정의도시', 1); },
+  M02615: x => { const n = x.A.filter(u => x.d(u).race === '크리처').length + 1; x.add(x.B.slice(0, 1), { ap: -n, hp: -n }); if (x.A.filter(u => x.d(u).aff === '블라토브').length >= 2) x.addHand(x.me, x.cardAt(x.idOf('시계병사수리', 'M'), x.srcLv())); },
+  M02621: x => { if (x.A.filter(u => x.d(u).aff === '트윈클').length < 2) return; const n = x.magics(x.foe).reduce((a, m) => a + m.lv, 0) + 1; x.add(x.A, { ap: n, hp: n }); },
+  M01590: x => { const have = new Set(x.A.flatMap(u => x.d(u).eq || [])); if (have.size < 2) return; const i = x.me.hand.findIndex(h => h && x.card(h).t === 'U' && (x.card(h).eq || []).length && !x.card(h).eq.some(e => have.has(e))); if (i >= 0 && x.summonAt(x.me.hand[i].id, 'last')) x.me.hand[i] = null; },
 };
 
 // 3-85: 생성·교체 마법 분담 구현
