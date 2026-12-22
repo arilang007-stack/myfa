@@ -2679,7 +2679,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map()};
   runSkills(S,H,u,v,['on_defend'],null,fx);eq('46 하한 미달은 불발',v.st?.length||0,0);
   S.cards.V.dp=60;runSkills(S,H,u,v,['on_defend'],null,fx);
-  eq('46 하한 도달 시 상태 발동',[v.st?.[0]?.name,v.acted],['스턴',true]);
+  eq('46 하한 도달 시 상태 발동',[v.st?.[0]?.name,!!v.acted],['스턴',false]);
   eq('46 지원 판정',supported(r,'U'),true);
 }
 // 묶음 47: 실제 방어 피해와 상대 속성 비용 수량의 내림
@@ -5214,5 +5214,20 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const S = setup(); put(S, 0, 'U', 0); const u = S.players[0].field[0]; u.lv = 3;
   const c = { S, H: { stat: (x, k) => stat(x, k) }, me: S.players[0], foe: S.players[1], self: null };
   eq('대상 레벨 비교', ['대상 레벨≤3', '대상 레벨<3'].map(x => E.parseCond(x).filters.every(f => f(c, u))), [true, false]);
+}
+// 3-39: 스턴 = AP-2·DP-1·HP-2 + 혼란공격 (사용자 확정 12-22)
+{
+  const E = await import('../effects.js');
+  const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects);
+  const H = { ev: () => {}, stat: (x, k) => stat(x, k) };
+  put(S, 0, 'U', 0); const u = S.players[0].field[0];
+  const b = ['ap', 'dp', 'hp'].map(k => stat(u, k));
+  E.giveStatus(S, H, u, '스턴', 3, 'M02885', 'x');
+  eq('스턴 수치·기술', [...['ap', 'dp', 'hp'].map((k, i) => stat(u, k) - b[i]), u.gsk?.name, !!u.acted], [-2, -1, -2, '혼란공격', false]);
+  put(S, 0, 'V', 1); const v = S.players[0].field[1], c = ['ap', 'dp', 'hp'].map(k => stat(v, k));
+  E.giveStatus(S, H, v, '스턴', 2, 'U07051', 'X00162');
+  eq('본골렘이 건 스턴은 대상 자신에게', ['ap', 'dp', 'hp'].map((k, i) => stat(v, k) - c[i]), [-2, -1, -2]);
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

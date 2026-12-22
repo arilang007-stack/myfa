@@ -2209,7 +2209,7 @@ const STATUS = {
   질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
   코인증여: { coinN: 2 },   // 3-24: 농민(핸드에서 소환 2턴간 "coin=+2" = 코인 개수 +2, 그 턴만)
   행동불능: { stun: true },
-  스턴: { stun: true },
+  스턴: { d: { ap: -2, dp: -1, hp: -2 }, skill: '혼란공격' },   // 3-39(사용자 확정 12-22): 행동불능이 아니라 AP-2·DP-1·HP-2 + 혼란공격 부여(상태 지속 동안)
   추락: { half: true }, 마력약화: { handMagic: -1 }, 소울링크: {},
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
@@ -2335,7 +2335,7 @@ function fireStatus(S, H, u, s) {
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
-  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
+  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid && !(s.name === '스턴' && /^스턴 ?상태$/.test(r[1]))) : [];   // 3-39: '스턴상태' 행은 상태 설명(실제 적용은 STATUS)
   if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };
@@ -2361,6 +2361,7 @@ function fireStatus(S, H, u, s) {
     if (D.rate) add('rate', D.rate);
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
+    if (D.skill) grantSkill(S, H, u, D.skill, 'n_turns:1', null);
     if (D.stun) u.acted = true;
     if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
     if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
