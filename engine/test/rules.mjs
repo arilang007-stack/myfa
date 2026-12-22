@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip } from '../game.js';
-import { synergy, initCards, parseCond, supported, heroPoint, symOf } from '../effects.js';
+import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 const synergyCheck = S => synergy(S, null);
 let ok = 0, bad = 0;
@@ -5112,5 +5112,25 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9',coin:'+C1 / 0 / 0',at:'빛'},V:{...T.V,coin:'-C1 / 0 / 0',at:'빛'},K:{...T.K,coin:'+C1 / 0 / 0',at:'불'},L2:{...T.L,n:cards.L00172.n,ps:'매직랜드'}};initCards(S.cards,real);S.effects={L2:real.L00172};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);S.players[0].back=[card('L2'),card('L')];
  const t=S.turn;for(let n=0;n<4&&S.turn===t;n++)act(S,{t:'ready'});
  eq('3-30 구름위다리 코인율',S.players[0].field.slice(0,3).map(u=>u.mods.filter(m=>m.s==='rate').map(m=>m.d)),[[0.1],[-0.1],[]]);
+}
+// 3-31: 슬롯 유닛의 기술·상태를 보는 인첸트
+{
+  const F = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const run = (id, sk, st = []) => {
+    const cards = { ...JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url))), ...T, W: { ...T.U, n: '기술유닛', sk }, 위치캣: T.V, [id]: { n: id, t: 'E', lv: 1, side: 'own', slot: 0, keep: '2', cost: { a: {}, t: 1 } } };
+    const S = newGame({ cards, decks: [Array(40).fill('L'), Array(40).fill('L')], effects: F, seed: 7 });
+    const u = { kind: 'U', card: { id: 'W', k: 1 }, slot: 0, base: { ap: 1, dp: 0, hp: 9 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, kills: 0, owner: 0, lv: 1, summonTurn: 0, st: st.map(name => ({ name, turns: 2 })) };
+    S.players[0].field[0] = u;
+    runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k), destroy: () => {}, transform: () => { u.changed = true; }, summon: () => {}, equip: () => {} }, id, 0, ['on_enchant'], { slotUnit: u, src: id });
+    return { u, ap: stat(u, 'ap'), sk: u.gsk?.name || sk, st: (u.st || []).map(x => x.name) };
+  };
+  eq('의문의방 저주공격 +3', [run('E00667', '저주공격').ap, run('E00667', '일반공격').ap], [4, 1]);
+  eq('의문의방 부여', run('E00667', '일반공격').sk, '저주공격');
+  eq('궁병훈련소 1회째는 장거리만', run('E00710', '일반공격').sk, '장거리공격');
+  eq('궁병훈련소 장거리면 포인트블랭크', run('E00710', '장거리공격').sk, '포인트블랭크');
+  eq('이름모를성 노화공격', run('E00458', '노화공격').st.includes('상급강화'), true);
+  eq('프로즌트리 빙결 있음', run('E00476', '일반공격', ['중급빙결']).st.includes('행동불능'), true);
+  eq('프로즌트리 빙결 없음', run('E00476', '일반공격').st, ['하급빙결']);
+  eq('마녀용품점', [!!run('E00668', '일반공격', ['하급중독']).u.changed, !!run('E00668', '일반공격').u.changed], [true, false]);
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

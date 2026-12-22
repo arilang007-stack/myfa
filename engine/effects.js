@@ -62,6 +62,8 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  if(tr==='on_enchant'&&target==='slot_unit'&&op==='grant_skill'&&cond==='미보유'&&value.startsWith('skill='))return [tr,'미보유 '+value.slice(6),...row.slice(2)];
+  if(tr==='on_enchant'&&target==='slot_unit'&&op==='replace_skill'&&cond==='이미 장거리'&&value==='skill=포인트블랭크')return [tr,cond,target,'grant_skill',...row.slice(4)];
   if(tr==='activated'&&!cond&&['enemy_field_unit_1','ally_field_unit_2','ally_field_unit_3'].includes(target)&&op==='set_stats'&&value==='ap,dp,hp=아군 유닛 1과 동일'&&row[5]==='n_turns:1')
     return [tr,'아군 유닛 1 존재',target,op,'ap=아군유닛1AP;dp=아군유닛1DP;hp=아군유닛1HP',...row.slice(5)];
 
@@ -351,6 +353,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const rows = (S.effects && S.effects[cardId]) || [];
   const slotHadState=!!ctx.slotUnit?.st?.length;
+  if (ctx.slotUnit?.kind === 'U') ctx.slotSk0 = ctx.slotUnit.gsk?.name || S.cards[ctx.slotUnit.card.id].sk || '일반공격';   // 3-31: 처리 전 기술
   const step = {}, kc = {}, damageTargets={};                                         // 효과 ID별
   let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
   for (const r of rows) if (r[3] === 'add_bonus_damage' && r[0] === 'activated' && triggers.includes('activated') && supported(r, 'M') === true && S.cards[cardId].t === 'M') {
@@ -1751,6 +1754,7 @@ export function synergy(S, H) {
 // c = { S, H, me, foe, owner, self, step }
 const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
 const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
+const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
   return x.raceOv||aff!=null?{...d,...(x.raceOv?{race:x.raceOv}:{}),...(aff!=null?{aff}:{})}:d;
@@ -1850,6 +1854,14 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  // ---- 3-31: 슬롯 유닛의 기술·상태를 보는 인첸트 조건(자신(self)이 없어 늘 거짓이던 것) ----
+  [/^(?:슬롯)?(저주공격|노화공격)보유$/, m => F((c, u) => skNameOf(c, u) === m[1])],
+  [/^(저주공격)아님$/, m => F((c, u) => skNameOf(c, u) !== m[1])],
+  [/^미보유(.+)$/, m => F((c, u) => c.slotSk0 !== m[1])],
+  [/^이미장거리$/, () => F(c => c.slotSk0 === '장거리공격')],
+  [/^슬롯유닛에빙결상태있음$/, () => F((c, u) => (u.st || []).some(x => x.name.includes('빙결')))],
+  [/^빙결없음$/, () => F((c, u) => !(u.st || []).some(x => x.name.includes('빙결')))],
+  [/^슬롯유닛상태있음$/, () => F((c, u) => (u.st || []).length > 0)],
   [/^아군유닛1행동가능$/, () => Ck(c => {const u=fieldU(c.me)[0];return !!u&&!u.acted&&!stunned(u);})],
   [/^적필드홀수번째유닛\(1,3,5\)$/,()=>F((c,u)=>u.owner===c.foe.i&&[0,2,4].includes(fieldU(c.foe).indexOf(u)))],
   [/^아군(장비|마법|야수)능력유닛수(≥|>=|≤|<=|>|<|=)(\d+)$/,m=>Ck(c=>cmp(fieldU(c.me).filter(u=>(cdOf(c,u).eq||[]).includes(m[1])).length,m[2],+m[3]))],
@@ -2059,7 +2071,7 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, stName:ctx.stName, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, slotSk0:ctx.slotSk0, stName:ctx.stName, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
