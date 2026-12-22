@@ -5133,4 +5133,13 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('프로즌트리 빙결 없음', run('E00476', '일반공격').st, ['하급빙결']);
   eq('마녀용품점', [!!run('E00668', '일반공격', ['하급중독']).u.changed, !!run('E00668', '일반공격').u.changed], [true, false]);
 }
+// 3-32: 아쿠아에이드 (카드 +3 / =1 / 0) — HP는 그대로
+{
+  const C = JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url))), F = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const S = newGame({ cards: { ...C, ...T }, decks: [Array(40).fill('L'), Array(40).fill('L')], effects: F, seed: 7 });
+  const u = { kind: 'U', card: { id: 'U', k: 1 }, slot: 0, base: { ap: 1, dp: 0, hp: 9 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, kills: 0, owner: 0, lv: 1, summonTurn: 0 };
+  S.players[0].field[0] = u;
+  runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k) }, 'I01694', 0, ['passive'], { unit: u, src: 'I01694' });
+  eq('아쿠아에이드', [stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')], [4, 1, 9]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
