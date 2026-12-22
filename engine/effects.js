@@ -2242,6 +2242,7 @@ const STATUS = {
   야수화: { ability: '야수' }, 마법화: { ability: '마법' },
   금욕: { fn: ({ S, u }) => { const n = upkeepOf(S, u); if (n > 0) gainSoul(S, u.owner, 'type=무소울;count=+' + n, u); } },
   망각: { skill: '일반공격' },
+  중급망각: { skill: '일반공격', fn: ({ u, add }) => { for (const k of STATS) if (u.coin[k]) add('coin_' + k, u.coin[k].op === '-' ? 1 : -1); } },   // 3-49
   엘븐송: { fn: ({ S, u, s, add }) => { const n = s.left === Infinity ? 3 : s.left, v = cdOf({ S }, u).race === '엘프' ? n : -n; add('ap', v); add('hp', v); } },
   정화: { endInto: '순수한영혼' }, 화염영혼: { endInto: '지옥행인' },
   스피시즈: { fn: ({ S, u, add }) => {
