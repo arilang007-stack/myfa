@@ -3404,7 +3404,34 @@ function specialMod(value) {
   }
   return null;
 }
+// 3-53: 카드별 피해 수치 마법
+function specialDamage(value) {
+  const base = value.split(';')[0];
+  const len = (c, x) => x ? nameLen(cdOf(c, x)) : 0, st = (c, x, k) => Math.max(0, c.H.stat(x, k)), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
+  const mine = c => fieldU(c.me), foe = c => fieldU(c.foe), has = (c, x, e) => (cdOf(c, x).eq || []).includes(e);
+  const hp = f => (c, u) => `damage=${Math.max(0, f(c, u))};order=HP`, st2 = f => (c, u) => `damage=${Math.max(0, f(c, u))};order=DP→HP`,
+    st3 = f => (c, u) => `damage=${Math.max(0, f(c, u))};order=AP→DP→HP`;
+  switch (base) {
+    case 'damage=아군 필드 마법능력 유닛1의 레벨': return hp(c => mine(c).find(x => has(c, x, '마법'))?.lv || 0);
+    case 'damage=아군 핸드 유닛의 장비·마법·야수 능력 종류 수': return hp(c => ['장비', '마법', '야수'].filter(e => handCd(c, c.me).some(d => d.t === 'U' && (d.eq || []).includes(e))).length);
+    case 'amount=abs(아군 필드 유닛 이름 글자 수 합-적군 필드 유닛 이름 글자 수 합)': return st3(c => Math.abs(sum(mine(c), x => len(c, x)) - sum(foe(c), x => len(c, x))));
+    case 'amount=적군 필드 최고 HP': return st2(c => Math.max(0, ...foe(c).map(x => st(c, x, 'hp'))));
+    case 'damage=아군 핸드 야수 유닛의 유소울 수 합': return st3(c => sum(handCd(c, c.me).filter(d => d.t === 'U' && (d.eq || []).includes('야수')), d => Object.values(d.cost?.a || {}).reduce((n, v) => n + v, 0)));
+    case 'damage=(아군 필드 유닛1 AP+적군 필드 유닛1 AP)의 일의 자리': return st2(c => ((mine(c)[0] ? st(c, mine(c)[0], 'ap') : 0) + (foe(c)[0] ? st(c, foe(c)[0], 'ap') : 0)) % 10);
+    case 'damage=min(아군 백필드 에카마엘 지형 수,5)': return st2(c => Math.min(5, c.me.back.filter(x => cdOf(c, x).n.includes('에카마엘')).length));
+    case 'damage=아군 필드 최고 DP 절댓값-적군 필드 최고 DP 절댓값': { const top = (c, a) => Math.max(0, ...a.map(x => Math.abs(c.H.stat(x, 'dp')))); return hp(c => top(c, mine(c)) - top(c, foe(c))); }
+    case 'damage=아군 필드 비스트 종족 유닛들의 유소울 합': return hp(c => sum(mine(c).filter(x => cdOf(c, x).race === '비스트'), x => Object.values(cdOf(c, x).cost?.a || {}).reduce((n, v) => n + v, 0)));
+    case 'damage=아군 전체 AP+DP 합-적 전체 AP 합': return st3(c => sum(mine(c), x => st(c, x, 'ap') + st(c, x, 'dp')) - sum(foe(c), x => st(c, x, 'ap')));
+    case 'damage=아군 남은 대지소울-헬시리온 유닛1 레벨': return st2(c => (c.me.soul.a.대지 || 0) - (mine(c).find(x => cdOf(c, x).n.includes('헬시리온'))?.lv || 0));
+    case 'damage=아군 필드 유닛1 이름 글자 수+아군 백필드 창공 수': return st3(c => len(c, mine(c)[0]) + c.me.back.filter(x => cdOf(c, x).n === '창공').length);
+    case '방체 단계별 피해량=적 필드 유닛1·2 킬수 곱': return st2(c => (foe(c)[0]?.kills || 0) * (foe(c)[1]?.kills || 0));
+    case '방체 단계별 피해=아군 유닛1과 적 유닛1의 레벨 차': return st2(c => mine(c)[0] && foe(c)[0] ? Math.abs((mine(c)[0].lv || 0) - (foe(c)[0].lv || 0)) : 0);
+    case '방체 단계별 피해': return value === '방체 단계별 피해; 수치=행동불능 아군 유닛 수×2' ? st2(c => 2 * mine(c).filter(stunned).length) : null;
+  }
+  return null;
+}
 function magicValue(op, value) {
+  if (op === 'deal_damage') { const f = specialDamage(value); if (f) return f; }
   if (op === 'modify_stats') { const f = specialMod(value); if (f) return f; }
   if (op === 'set_stats') { const f = specialSet(value); if (f) return f; }
   if(op==='modify_stats'){const n=normalizeStatValue(value);if(n!==value){if(parseStatValue(n))return ()=>n;value=n;}}
