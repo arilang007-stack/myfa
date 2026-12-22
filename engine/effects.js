@@ -2238,6 +2238,8 @@ const STATUS = {
   라이즈업: { skill: '라이즈업' },
   야수화: { ability: '야수' }, 마법화: { ability: '마법' },
   금욕: { fn: ({ S, u }) => { const n = upkeepOf(S, u); if (n > 0) gainSoul(S, u.owner, 'type=무소울;count=+' + n, u); } },
+  망각: { skill: '일반공격' },
+  엘븐송: { fn: ({ S, u, s, add }) => { const n = s.left === Infinity ? 3 : s.left, v = cdOf({ S }, u).race === '엘프' ? n : -n; add('ap', v); add('hp', v); } },
   정화: { endInto: '순수한영혼' }, 화염영혼: { endInto: '지옥행인' },
   스피시즈: { fn: ({ S, u, add }) => {
     const P = S.players[u.owner], c = { S }, race = cdOf(c, u).race; if (!race || race === '없음') return;
@@ -2270,6 +2272,7 @@ export function statusArg(value, dur) {
 // 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
 export function giveStatus(S, H, u, name, turns, src, eid) {
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
+  { const parts = name.split(/[+,]/).map(ST); if (parts.length > 1 && parts.every(p => STATUS[p])) { for (const p of parts) giveStatus(S, H, u, p, turns, src, eid); return; } }   // 3-44: '망각+하급행운'처럼 묶인 상태
   u.st = (u.st || []).filter(x => x.name !== name);              // 같은 상태는 교체(해제 효과 없음 — Claude 판단)
   if (u.st.length >= 3) { const old = u.st.shift(); H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: old.name, why: 'max3' }); }
   const s = { name, left: turns, src, eid, n: 0, total: turns };
