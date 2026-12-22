@@ -394,6 +394,8 @@ function customApi(S, H, owner, dur, ctx = {}) {
     morphTo: (u, id) => { if (live(u)) H.transform(u, id); },
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
     discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },
+    swapHand: (P, f, name, n = 99) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (!id) return 0; let k = 0; for (const h of handCards(P)) { if (k >= n) break; if (f(cdOf({ S }, h))) { h.id = id; h.made = true; k++; } } return k; },
+    swapLand: (P, from, to, n = 1) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === to); if (!id) return; let k = 0; for (const L of P.back) { if (k >= n) break; if (S.cards[L.id].n === from) { L.id = id; k++; } } if (k) synergy(S, null); },
     coin: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'modify_coin', ['ap', 'dp', 'hp'].map(k => `${k}_coin=${n > 0 ? '+' : ''}${n}`).join(';'), 'n_turns:1', {}); },
     coinSet: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_stats', `coin=${n}`, 'n_turns:1', {}); },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
