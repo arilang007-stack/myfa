@@ -5,7 +5,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
+         giveStatus, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -95,10 +95,11 @@ function fillSoul(S, P) {
   for (const k in P.nextSoul.a) a[k] = Math.max(0, (a[k] || 0) + P.nextSoul.a[k]);
   t = Math.max(0, t + P.nextSoul.t);
   P.soul = { a, t }; P.nextSoul = { a: {}, t: 0 };
+  if (P.nextAll) { const n = P.nextN ?? t; P.soul = { a: { [P.nextAll]: n }, t: n }; delete P.nextAll; delete P.nextN; }   // 3-90: 다음 소울은 모두 그 속성
 }
 
 function startTurn(S) {
-  S.turn++;
+  S.turn = Math.max(1, S.turn + 1 + (S.turnAdd || 0)); delete S.turnAdd;   // 3-90: 턴 수 증감 효과
   const order = [S.attacker, other(S.attacker)];
   for (const i of order) {
     const P = S.players[i];
@@ -152,7 +153,19 @@ function makeUnit(S, P, card, slot) {
     u.handUp=card.episodeUp||0;
     if(card.episodeBack.perm&&card.episodeBack.lv!=null)u.lvBack=card.episodeBack.lv;
   }
+  // 핸드 카드에 저장한 값(3-90): hsym 기호, hcoin 코인 칸 교체, hup 유지비 증감
+  if (card.hsym) u.sym = { ...u.sym, ...card.hsym };
+  if (card.hcoin) u.coin = { ...u.coin, ...card.hcoin };
+  if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
+  for (const k in card.hadd || {}) u.base[k] = Math.max(0, u.base[k] + card.hadd[k]);
+  if (card.hup) u.upd = card.hup;
+  if (card.noShadow) u.shGone = [0, 1, 2, 3];
   return u;
+}
+// 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
+function handExtras(S, u, card) {
+  if (card.gear) { const g = card.gear; delete card.gear; fxEquip(S, u, g); }
+  if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); }
 }
 
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
@@ -215,7 +228,7 @@ export function legalActions(S) {
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
   P.hand.forEach((c, h) => {
     if (!c) return;
-    const cd = { ...Ct(S, c), cost: costOf(S, c) };
+    const cd = { ...Ct(S, c), cost: costOf(S, c), ...(c.lpOv != null && { lp: c.lpOv }) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
     if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
@@ -240,7 +253,7 @@ export function legalActions(S) {
 
 export function act(S, a) {
   const from = S.log.length;
-  const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]) } : null;
+  const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]), ...(P.hand[a.h].lpOv != null && { lp: P.hand[a.h].lpOv }) } : null;
   const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k && x.to === a.to);
   if (!ok) throw new Error('할 수 없는 행동: ' + JSON.stringify(a));
   switch (a.t) {
@@ -262,8 +275,8 @@ export function act(S, a) {
       runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
     }
     case 'terrain': {
-      const c = handTake(P, a.h); delete c.prodOv; P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
-      const pr = cd.prod;                                       // 내려놓은 그 턴부터 소울 생성
+      const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
+      const pr = c.prodOv || cd.prod;                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
@@ -271,7 +284,7 @@ export function act(S, a) {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
-      if (c.gear) fxEquip(S, u, c.gear);                            // 3-36: 핸드에서 받은 아이템(아이템전수)
+      handExtras(S, u, c);                                          // 3-36·3-90: 핸드에서 받은 아이템·상태
       runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
@@ -379,7 +392,7 @@ function fireMagic(S, P, m) {
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
-  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id, o) => fxEquip(S, u, id, o), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
+  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
@@ -533,8 +546,9 @@ function soulCost(S) {
   for (const i of [S.attacker, other(S.attacker)]) {
     const P = S.players[i];
     let up = 0;
-    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += upkeepOf(S, u);
-    secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
+    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += u.upFree ? 0 : upkeepOf(S, u) * (S.upDouble === S.turn ? 2 : 1);   // 3-90: 그 턴의 유지비 면제·2배
+    for (const u of P.field) if (u) delete u.upFree;
+    if (!P.nextAll) secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
     fillSoul(S, P);                                                // 지형 소울 들어옴(남은 소울은 사라짐)
     const before = new Set(S.players.flatMap(q => q.field.flatMap(u => u?.mods || [])));
     tickBack(S, P);                                                // 특수지형 효과(턴 시작·소울코스트 행)
@@ -556,6 +570,8 @@ function soulCost(S) {
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
       delete u.eqOv;                                                // 3-36: 그 턴만 바뀐 능력
+      if (u.coinBack) { u.coin = u.coinBack; delete u.coinBack; }   // 3-90: 그 턴만 바뀐 코인
+      if (u.soulBack) { u.soulOv = u.soulBack.v; delete u.soulBack; }   // 3-90: 그 턴만 바뀐 소울 구성
       u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
   }

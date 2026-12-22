@@ -421,6 +421,10 @@ function customApi(S, H, owner, dur, ctx = {}) {
     summonAt: (card, where, o = {}) => { const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((x, j) => !x && j > (ctx.mslot ?? -1)); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
     newLand: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === 'L'); if (!id || P.back.length >= S.opt.backfield) return false; P.back.push({ id, k: S.uid++, made: true }); H.ev({ e: 'terrain', p: P.i, id }); synergy(S, null); return true; },
+    // 3-90: 필드 코인을 그 턴만 바꿈(f(칸, 능력치) → 새 칸|null|undefined=그대로), 핸드에서 나온 유닛의 저장값 적용
+    coinTurn: (L, f) => { for (const u of L) if (live(u) && u.kind === 'U') { const n = {}; for (const k of STATS) { const v = f(u.coin[k], k, u); n[k] = v === undefined ? u.coin[k] : v; } u.coinBack = u.coinBack || u.coin; u.coin = n; const add = u.coinAdd; u.coinEff = add || u.stCoinSet != null ? Object.fromEntries(STATS.map(k => [k, n[k] ? { ...n[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? n[k].n + (add?.[k] || 0))) } : null])) : null; } },
+    handExtras: (u, card) => H.handExtras(u, card),
+    soulTurn: (u, soul) => { if (!live(u)) return; u.soulBack = u.soulBack || { v: u.soulOv }; u.soulOv = soul; },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
@@ -564,6 +568,11 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     x.land = L; Object.assign(x, extraApi(S, H, cardId, owner));
     if (custom.soul(x) !== false) { const r = (S.effects[cardId] || [])[0] || []; H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 }); }
     return;
+  }
+  // 마법 직접 코드 { activated, on_discard }: 버릴 때 효과가 있는 마법(3-90)
+  if (custom && typeof custom === 'object' && !ctx.eid && !ctx.only && S.cards[cardId]?.t === 'M') {
+    const t = ['activated', 'on_discard'].find(v => custom[v] && triggers.includes(v));
+    if (t) { custom[t](customApi(S, H, owner, 'n_turns:1', ctx)); const r = (S.effects[cardId] || [])[0] || []; H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 }); return; }
   }
   // 인첸트 직접 코드: CUSTOM[id] = { on: x => ..., end: x => ... } (x.su = 슬롯 유닛, x.slot = 칸, x.side = 깔린 편)
   // 유닛 직접 코드: 해당 시점 키가 있으면 그 시점의 카드 행 대신 실행
