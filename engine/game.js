@@ -154,6 +154,7 @@ function makeUnit(S, P, card, slot) {
     if(card.episodeBack.perm&&card.episodeBack.lv!=null)u.lvBack=card.episodeBack.lv;
   }
   // 핸드 카드에 저장한 값(3-90): hsym 기호, hcoin 코인 칸 교체, hup 유지비 증감
+  if (card.handTurn) { u.symBack = u.sym; u.baseBack = { ...u.base }; u.coinBack = u.coin; }   // 핸드에서 바꾼 기본값·기호·코인: 올린 턴까지
   if (card.hsym) u.sym = { ...u.sym, ...card.hsym };
   if (card.hcoin) u.coin = { ...u.coin, ...card.hcoin };
   if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
@@ -575,6 +576,8 @@ function soulCost(S) {
       u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
       delete u.eqOv;                                                // 3-36: 그 턴만 바뀐 능력
       if (u.coinBack) { u.coin = u.coinBack; delete u.coinBack; }   // 3-90: 그 턴만 바뀐 코인
+      if (u.symBack) { u.sym = u.symBack; delete u.symBack; }
+      if (u.baseBack) { u.base = u.baseBack; delete u.baseBack; }
       if (u.soulBack) { u.soulOv = u.soulBack.v; delete u.soulBack; }   // 3-90: 그 턴만 바뀐 소울 구성
       u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
