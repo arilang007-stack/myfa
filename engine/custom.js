@@ -46,6 +46,7 @@ import CUSTOM_I from './custom_i.js';
 import CUSTOM_J from './custom_j.js';
 import CUSTOM_P from './custom_p.js';
 import CUSTOM_Y from './custom_y.js';
+import CUSTOM_Z from './custom_z.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
 
@@ -728,5 +729,6 @@ for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B, ...CUSTOM_C, ...
 for (const [k, v] of Object.entries({ ...CUSTOM_Q })) CUSTOM[k] = { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_P)) CUSTOM[k] = { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_Y)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, v] of Object.entries(CUSTOM_Z)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 복사 일부만 됨
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)

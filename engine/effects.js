@@ -411,7 +411,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     ncsCast: () => !!ctx.sourceCard?.costOv && !Object.values(ctx.sourceCard.costOv.a || {}).some(n => n > 0),
     idOf: (name, t) => Object.keys(S.cards).find(k => S.cards[k].n === name && (!t || S.cards[k].t === t)),
     hero: name => heroPoint(S, H, owner, `hero=${name};count=+1`, ctx.src, ''),
-    attrKinds: () => { const A = new Set(); for (const L of me.back) for (const [k, v] of Object.entries(S.cards[L.id].prod?.a || {})) if (v > 0) A.add(k); return A.size; },
+    attrKinds: () => { const A = new Set(); for (const L of me.back) for (const [k, v] of Object.entries((L.prodOv || S.cards[L.id].prod)?.a || {})) if (v > 0) A.add(k); return A.size; },
     // 레벨을 바꾼 카드(오르면 무소울 비용 증가, 내리면 무소울부터 감소). ncs = 속성 요구 없음
     cardAt: (id, lv, ncs) => { const cd = S.cards[id], c0 = cd.cost || { a: {}, t: cd.lv || 0 }, cost = ncs ? { a: {}, t: c0.t } : { a: { ...c0.a }, t: c0.t }; let d = lv - (cd.lv || 0); cost.t += Math.max(0, d); for (; d < 0; d++) { const n = Object.values(cost.a).reduce((x, y) => x + y, 0); if (cost.t > n) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; } } const h = { id, k: S.uid++, made: true }; if (ncs || lv !== cd.lv) Object.assign(h, { lvOv: lv, lvPerm: true, costOv: cost }); return h; },
     setHand: (P, i, card) => { handNorm(P); P.hand[i] = card; H.ev({ e: 'toHand', p: P.i, id: card.id }); },
@@ -478,6 +478,29 @@ function unitCustom(S, H, cardId, owner, f, ctx) {
   H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
   return out;
 }
+// 지형·인첸트 직접 코드에 더하는 도우미
+function extraApi(S, H, cardId, owner) {
+  const live = u => S.players[u.owner].field[u.slot] === u;
+  return {
+    apply: (t, op, value, dur = 'n_turns:1') => apply(S, H, t, op, value, dur, { src: cardId }),
+    stat: (t, k) => H.stat(t, k),
+    upkeep: t => upkeepOf(S, t),
+    soul: t => { const k = fieldSoulBase(S, t); return { a: { ...k.a }, t: k.t }; },
+    setSoul: (t, soul) => { t.soulOv = soul; delete t.neutralAdd; },
+    prod: L => L.prodOv || S.cards[L.id].prod || { a: {}, t: 0 },
+    setProd: (L, a, t) => { L.prodOv = { a: { ...a }, t }; synergy(S, null); },
+    setLand: (L, id) => { L.id = id; delete L.prodOv; synergy(S, null); },
+    heroAdd: (name, n = 1) => heroPoint(S, H, owner, `hero=${name};count=+${n}`, cardId, ''),
+    heroCount: name => (S.players[owner].hero || []).find(h => h.n === name)?.c || 0,
+    reap: L => { for (const t of L) if (live(t) && t.kind === 'U' && H.stat(t, 'hp') <= 0 && !hpProtected(t)) H.destroy(S.players[t.owner], t, 'effect'); },
+    summonOn: (P, card, slot, o) => H.summon(P, card, slot, o || {}),
+    // 이 카드의 CUSTOM[id].skills[name] 동작을 가진 기술 부여(유닛 직접 코드의 grantOwn과 같음)
+    grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: cardId }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
+    addOwn: (L, name) => { for (const u of L) if (live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === cardId)) { u.xsk = [...(u.xsk || []), { name, from: cardId }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } },
+    // 기술 표의 두 기술을 한 유닛에 함께(공격+방어)
+    grantPair: (u, atkName, defName) => { const m = skillLib(S).m, a = m[atkName], d = m[defName]; if (!a || !d || !live(u)) return false; u.gsk = { name: atkName + '/' + defName, rows: [...a.rows, ...d.rows], atk: true, both: true, left: 1, src: null }; u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name: u.gsk.name, turns: 1 }); return true; },
+  };
+}
 // ---------- 아이템 직접 코드: CUSTOM[아이템ID] = { on_equip, turn_start, on_soul_cost, passive, on_attack, on_hit, on_defend, on_damaged, on_kill, on_destroy } ----------
 // x = customApi 도우미 + x.self(장착 유닛)·x.item·x.direct(핸드에서 직접 장착). 공격(on_attack·on_hit·on_kill)/방어(on_defend·on_damaged·on_destroy) 중
 // 한 키라도 있으면 그 쪽 기술은 아이템 직접 코드가 대신함. atkIf(S,u)=false면 공격 쪽은 대신하지 않음. noSkill = 아이템의 전투 행을 기술로 쓰지 않음
@@ -531,6 +554,17 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
     return;
   }
+  // 지형 직접 코드: CUSTOM[지형ID] = { soul: x => ..., magicLand } — 소울코스트(지형 소울이 들어온 직후). x.land = 그 지형
+  if (custom?.soul && ctx.land && S.cards[cardId]?.t === 'L' && !ctx.eid && !ctx.only) {
+    const P = S.players[owner], L = ctx.land;
+    // 생성량이 바뀐 지형(일반지형화)은 효과를 잃음. 매직랜드는 한 번의 소울코스트에 맨 앞의 것 하나만(앞 것이 일반지형이 되어도 뒤 것은 다음부터)
+    if (!P.back.includes(L) || L.prodOv || custom.magicLand && P.magicTurn === S.turn) return;
+    if (custom.magicLand) P.magicTurn = S.turn;
+    const x = customApi(S, H, owner, 'n_turns:1', ctx);
+    x.land = L; Object.assign(x, extraApi(S, H, cardId, owner));
+    if (custom.soul(x) !== false) { const r = (S.effects[cardId] || [])[0] || []; H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 }); }
+    return;
+  }
   // 인첸트 직접 코드: CUSTOM[id] = { on: x => ..., end: x => ... } (x.su = 슬롯 유닛, x.slot = 칸, x.side = 깔린 편)
   // 유닛 직접 코드: 해당 시점 키가 있으면 그 시점의 카드 행 대신 실행
   if (custom && typeof custom === 'object' && !ctx.eid && !ctx.only) for (const t of ['on_summon', 'turn_start', 'turn_end', 'on_soul_cost']) if (custom[t] && triggers.includes(t) && S.cards[cardId].t === 'U') {
@@ -551,6 +585,9 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (f) {
       const x = customApi(S, H, owner, 'n_turns:1', ctx);
       x.slot = ctx.slot; x.side = S.players[ctx.field ?? owner];
+      Object.assign(x, extraApi(S, H, cardId, owner));
+      x.srcCard = ctx.sourceCard;
+      x.entry = () => x.side.ench?.[x.slot]?.find(e => e.card === ctx.sourceCard) || null;   // 발동 중인 인첸트(깔린 정보: keep·owner)
       Object.defineProperty(x, 'su', { get: () => { const u = x.side.field[ctx.slot]; return u && u.kind === 'U' ? u : null; } });
       f(x);
       const r = (S.effects[cardId] || [])[0] || [];
@@ -1935,6 +1972,7 @@ function secondBoostRow(row){
 export function secondBoost(S, P, H) {
   for (const u of P.field) {
     if (!u || u.kind !== 'U' || !S.effects || u.noAbility) continue;   // 능력 제거된 유닛은 2차 강화 없음
+    if (u.soulGen) { const at = S.cards[u.card.id].at; if (u.soulGen.a && at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + u.soulGen.a; P.nextSoul.t += u.soulGen.t; }   // 효과로 얻은 '소울코스트시 생성'
     for (const r of S.effects[u.card.id] || []) {
       const alternate=secondBoostRow(r);
       if (!alternate&&(r[0] !== 'turn_start' || !SECOND.test(r[1]))) continue;
@@ -2092,7 +2130,7 @@ function inGroup(d, w, kind) {                                    // kind: '종�
   return d.race === w || inGroup(d, w, '소속');
 }
 const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o === '>=' ? a >= b : o === '<' ? a < b : o === '>' ? a > b : a === b;
-const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
+const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = L.prodOv || c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
 const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
 const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
 const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';

@@ -5335,4 +5335,27 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   giveStatus(S,H,u,'검의부름',1,null,null); S.attacker=0; statusTick(S,H);
   const want={암흑:'데모닉나이트',불:'자일',물:'블루맨',숲:'킬러픽시',금속:'전장의광전사',대지:'오크',빛:'선더스피어맨'}[S.cards.U00329.at];
   eq('검의부름: 해제시 속성별 유닛 소환',made,want?[want]:[]); }
+// Z조: 지형 직접 코드·생성량 변경, 인첸트 남은 유지턴, 게임에서 삭제는 처치가 아님
+{ const S = setup(); S.cards = { ...T, ZL: { n: '마법땅', t: 'L', lp: 0 }, ZM: { n: '마법땅2', t: 'L', lp: 0 } }; S.effects = {};
+  let ran = [];
+  CUSTOM.ZL = { magicLand: true, soul: x => { ran.push('ZL'); x.setProd(x.land, { 불: 2 }, 2); } };
+  CUSTOM.ZM = { magicLand: true, soul: x => { ran.push('ZM'); } };
+  S.players[0].back = [card('ZL'), card('ZM')];
+  for (let i = 0; i < 2; i++) act(S, { t: 'ready' });
+  eq('지형 직접 코드: 매직랜드는 맨 앞 것만', ran, ['ZL']);
+  for (let i = 0; i < 2; i++) act(S, { t: 'ready' });
+  eq('일반지형이 된 뒤에는 다음 매직랜드가 작동', ran, ['ZL', 'ZM']);
+  eq('바뀐 생성량으로 소울이 들어옴', S.players[0].soul.a.불, 2);
+  delete CUSTOM.ZL; delete CUSTOM.ZM; }
+{ const S = setup(); S.cards = { ...T, ZE: { ...T.E2, n: '삭제', tm: '공방', slot: 0, side: 'foe', keep: '5' } }; S.effects = {};
+  put(S, 0, 'U', 0); act(S, { t: 'ready' }); put(S, 1, 'U', 0);
+  CUSTOM.ZE = { on: x => x.grantOwn([x.su], '삭제방어', false, Infinity), skills: { 삭제방어: { on_defend: x => { x.S.players[x.self.owner].field[x.self.slot] = null; x.fx.removed = true; } } } };
+  S.players[1].ench[0] = [{ card: { ...card('ZE'), keepOv: 5 }, owner: 0, keep: 5, up: 0, placedTurn: 0, ok: true, open: false }];
+  const u = S.players[0].field[0];
+  act(S, { t: 'ready' });
+  eq('인첸트가 준 직접 코드 방어기술: 삭제, 처치 수 그대로', [S.players[1].field[0], u.kills], [null, 0]);
+  delete CUSTOM.ZE; }
+{ const S = setup([], []); const c = { ...card('E2'), keepOv: 2 }; S.players[0].hand[0] = c; S.players[0].soul = { a: {}, t: 5 };
+  act(S, { t: 'enchant', h: 0 });
+  eq('남은 유지턴(keepOv)을 이어받고 한 번만 씀', [S.players[0].ench[1][0]?.keep, c.keepOv], [2, undefined]); }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -86,7 +86,7 @@ function fillSoul(S, P) {
   // 매 턴 지형 생성량으로 새로 채움 + 이전 턴 효과로 예약된 증감 (12-18 확정)
   const a = {}; let t = 0;
   for (const L of P.back) {
-    const pr = C(S, L).prod; if (!pr) continue;
+    const pr = L.prodOv || C(S, L).prod; if (!pr) continue;   // prodOv = 효과로 바뀐 지형 생성량
     for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k];
     t += pr.t;
   }
@@ -262,7 +262,7 @@ export function act(S, a) {
       runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
     }
     case 'terrain': {
-      const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
+      const c = handTake(P, a.h); delete c.prodOv; P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = cd.prod;                                       // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
@@ -288,7 +288,8 @@ export function act(S, a) {
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
-      F.ench[cd.slot].push({ card: c, owner: P.i, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
+      F.ench[cd.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
+      delete c.keepOv;                                          // 옮겨진 인첸트의 남은 유지턴은 한 번만
       ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
     }
     case 'shadow': {                                            // 섀도우 사용: 소울 내고 그 섀도우의 효과 실행
@@ -342,7 +343,7 @@ function enchantStart(S) {
   enchantStateStart(S,hooks(S));
   for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => {
     const e = st.at(-1);
-    if (!e || !timingOk(C(S, e.card), role(S, F.i))) return;
+    if (!e || !timingOk(Ct(S, e.card), role(S, F.i))) return;
     if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); return; }
     e.open = true;
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
@@ -356,8 +357,10 @@ function enchantTick(S) {
     for (const e of st) e.keep -= 1;
     for (const e of st.filter(x => x.keep <= 0)) {
       S.players[e.owner].grave.push(e.card);
+      const tm = e.card.tmEnch ? e.card.tmOv : null;           // 인첸트가 스스로 바꾼 발동 시점: 소각장에 가면 원래대로
+      if (tm) { delete e.card.tmOv; delete e.card.tmEnch; }
       ev(S, { e: 'enchantEnd', field: F.i, slot, owner: e.owner, id: e.card.id });
-      if(e===st.at(-1)&&e.open&&e.ok&&timingOk(C(S,e.card),role(S,F.i)))
+      if(e===st.at(-1)&&e.open&&e.ok&&timingOk(tm?{...C(S,e.card),tm}:Ct(S,e.card),role(S,F.i)))
         runEffects(S,hooks(S),e.card.id,e.owner,['on_enchant_expire'],{slotUnit:F.field[slot],src:e.card.id,expire:true,slot,field:F.i,sourceCard:e.card});
     }
     F.ench[slot] = st.filter(x => x.keep > 0);
@@ -489,7 +492,7 @@ function strike(S, P, s, Q, t, kind) {
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
-  if (gone) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
+  if (gone && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   return { gone, noCounter: fx.noCounter };
 }
@@ -513,7 +516,7 @@ function tick(S, when) {
 function tickBack(S, P) {
   if (!S.effects || S.phase === 'over') return;
   const H = hooks(S);
-  for (const L of [...P.back]) runEffects(S, H, L.id, P.i, ['turn_start', 'on_soul_cost'], { src: L.id, tick: true });
+  for (const L of [...P.back]) runEffects(S, H, L.id, P.i, ['turn_start', 'on_soul_cost'], { src: L.id, tick: true, land: L });
 }
 
 // ---------- 소울코스트 ----------
