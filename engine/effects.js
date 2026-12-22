@@ -475,6 +475,7 @@ function statusHook(S, H, u, s, key) {
 function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', S.cards[cardId]?.t === 'U' ? { ...ctx, unitSrc: cardId } : ctx);
   x.stName = ctx.stName; x.state = ctx.state;
+  x.fromHand = !!ctx.fromHand;                                  // 직접 코드의 '핸드에서 소환' 조건
   x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
   x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
   // 기술 표에 없는 기술을 직접 코드로 부여: 동작은 CUSTOM[cardId].skills[name] = { on_attack, on_attack_post, on_defend, … }. 기본은 그 턴만
@@ -2987,6 +2988,7 @@ function auras(S, H, all) {
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
       const row=canonicalEffectRow(raw);
+      if(CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
       if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
       if (fortuneRow(row)) {
         const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
