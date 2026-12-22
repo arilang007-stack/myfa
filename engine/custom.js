@@ -44,6 +44,7 @@ import CUSTOM_G from './custom_g.js';
 import CUSTOM_H from './custom_h.js';
 import CUSTOM_I from './custom_i.js';
 import CUSTOM_J from './custom_j.js';
+import CUSTOM_Q from './custom_q.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -721,5 +722,6 @@ export const CUSTOM = {
 
 // 3-85: 생성·교체 마법 분담 구현
 for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B, ...CUSTOM_C, ...CUSTOM_D, ...CUSTOM_U, ...CUSTOM_G, ...CUSTOM_L, ...CUSTOM_N, ...CUSTOM_K, ...CUSTOM_M, ...CUSTOM_H, ...CUSTOM_I, ...CUSTOM_J })) if (!CUSTOM[k]) CUSTOM[k] = v;
+for (const [k, v] of Object.entries(CUSTOM_Q)) CUSTOM[k] = { ...(CUSTOM[k] || {}), ...v };
 for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 복사 일부만 됨
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)

@@ -5249,4 +5249,20 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const n = S.players[0].field[1];
   eq('이머전시퓨전: 핸드는 베타, 유닛은 울티밋퓨전 마법', [C[S.players[0].hand[0].id].n, n.kind, C[n.card.id].n], ['베타', 'M', '울티밋퓨전']);
 }
+// ---------- 유닛 직접 코드의 섀도우(능력별)·히어로·부여 기술 ----------
+{ const L = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const cards = L('cards.json'), effects = L('effects.json'), abilities = L('abilities.json');
+  const land = Object.keys(cards).find(i => cards[i].t === 'L');
+  const run = id => { const S = newGame({ cards, effects, abilities, decks: [Array(40).fill(land), Array(40).fill(land)], seed: 7 });
+    S.attacker = 0; S.phase = 'atk'; const P = S.players[0]; P.hand = Array(6).fill(null); P.hero = [];
+    P.soul = { a: Object.fromEntries(['불', '물', '숲', '금속', '대지', '빛', '암흑'].map(c => [c, 30])), t: 300 };
+    act(S, { t: 'summon', h: handAdd(P, card(id)), slot: 0 }); P.hand = Array(6).fill(null); P.hand[0] = card(id); return { S, P }; };
+  { const { S, P } = run('U05506'); act(S, legalActions(S).find(a => a.t === 'shadow' && a.k === 0));
+    eq('직접 코드 섀도우: 핸드 카드1 → 소울콜링', cards[P.hand[0].id].n, '소울콜링'); }
+  { const { S, P } = run('U07967'); P.hero = [{ n: '다크파워', c: 1, need: 1, card: 'U07967' }];
+    const u = P.field[0], ap = stat(u, 'ap'), hp = stat(u, 'hp'); act(S, { t: 'hero', k: 0 });
+    eq('직접 코드 히어로: 암흑 유닛 AP/HP+1, 카운터 0', [stat(u, 'ap') - ap, stat(u, 'hp') - hp, P.hero[0].c], [1, 1, 0]); }
+  { const { S, P } = run('U07340'); act(S, legalActions(S).find(a => a.t === 'shadow' && a.k === 0));
+    eq('직접 코드 기술 추가 부여', P.field[0].xsk?.map(x => x.name), ['강한증오']); }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

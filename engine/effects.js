@@ -425,7 +425,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, null, null); },
-    grant: (L, name) => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, 'n_turns:1', null); },
+    grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
     stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); u.item = null; synergy(S, null); } },
     toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
     toDeck: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); } synergy(S, null); },
@@ -456,6 +456,11 @@ function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', ctx);
   x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
   x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
+  // 기술 표에 없는 기술을 직접 코드로 부여: 동작은 CUSTOM[cardId].skills[name] = { on_attack, on_attack_post, on_defend, … }. 기본은 그 턴만
+  x.grantOwn = (L, name, atk = true, left = 1) => { for (const u of L) if (x.live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: cardId }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } };
+  // 직접 코드 기술을 '추가로' 부여(원래 기술은 그대로, 필드에 있는 동안). 동작은 grantOwn과 같은 skills[name]
+  x.addOwn = (L, name) => { for (const u of L) if (x.live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === cardId)) { u.xsk = [...(u.xsk || []), { name, from: cardId }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } };
+  x.heroUp = (n = 1, name = '카운터') => heroPoint(S, H, owner, `hero=${name};count=+${n}`, cardId, '');   // '카운터' = 이 카드의 히어로 능력
   f(x);
   const r = (S.effects[cardId] || [])[0] || [];
   H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
@@ -1813,6 +1818,12 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' ? 'post' : 'pre'))
       unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
   }
+  const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
+  if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || [])]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
+    const t = key.replace('_post', '');                           // on_attack_post = 데미지를 준 뒤
+    if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' || key !== t ? 'post' : 'pre')))
+      unitCustom(S, H, g.from, me.owner, f, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: g.from });
+  }
   for (const row of rows) {
     if (me.sealed) return;                                        // 앞에서 봉쇄됨
     const R = combatRule(row);
@@ -2877,10 +2888,13 @@ export function useShadow(S, H, u, k) {
   u.shUse = u.shUse || {}; u.shUse[k] = (u.shUse[k] || 0) + 1;
   if (sh.once) (u.shGone = u.shGone || []).push(k);
   H.ev({ e: 'shadow', p: u.owner, slot: u.slot, id: u.card.id, k, name: sh.n || sh.kind });
-  runEffects(S, H, u.card.id, u.owner, ['activated'], { self: u, src: u.card.id, only: new Set(sh.rows) });
+  const f = shadowFn(u.card.id, k);                    // 유닛 직접 코드 CUSTOM[id].shadow[k]가 있으면 그 능력의 행 대신 실행
+  if (f) unitCustom(S, H, u.card.id, u.owner, f, { self: u, src: u.card.id, sourceCard: u.card, mslot: u.slot });
+  else runEffects(S, H, u.card.id, u.owner, ['activated'], { self: u, src: u.card.id, only: new Set(sh.rows) });
 }
+const shadowFn = (id, k) => CUSTOM[id]?.shadow?.[k] || null;
 // 섀도우 행이 모두 지원되는가(AI·시험용)
-export const shadowReady = (S, id, k) => S.ab[id].sh[k].rows.every(i => supported(S.effects[id][i], 'U') === true);
+export const shadowReady = (S, id, k) => !!shadowFn(id, k) || S.ab[id].sh[k].rows.every(i => supported(S.effects[id][i], 'U') === true);
 
 // ---- 히어로: P.hero = [{n 이름, c 카운터, card 능력 카드, need 필요 카운터}] 최대 3종 ----
 function heroArg(v) {
@@ -2889,7 +2903,7 @@ function heroArg(v) {
 }
 // 카운터 이름의 능력 카드 찾기(그 이름의 히어로 능력을 가진 유닛 카드)
 function heroCard(S, name) {
-  S.heroIdx = S.heroIdx || (() => { const m = {}; for (const id in S.ab || {}) { const h = S.ab[id] && S.ab[id].hero; if (h && h.rows.length && !m[h.n]) m[h.n] = { card: id, need: h.need }; } return m; })();
+  S.heroIdx = S.heroIdx || (() => { const m = {}; for (const id in S.ab || {}) { const h = S.ab[id] && S.ab[id].hero; if (h && (h.rows.length || CUSTOM[id]?.hero) && !m[h.n]) m[h.n] = { card: id, need: h.need }; } return m; })();
   return S.heroIdx[name] || null;
 }
 export function heroPoint(S, H, owner, value, cardId, cond) {
@@ -2921,6 +2935,7 @@ export function useHero(S, H, owner, k) {
   h.c = 0;                                                         // 쓰면 카운터 0(12-18 확정)
   H.ev({ e: 'hero', p: owner, name: h.n, id: h.card });
   if (HERO_FX[h.n]) HERO_FX[h.n].run(S, H, owner);                  // 엔진에 넣어 둔 히어로 능력(마법·지형·랭크 C가 쌓는 것)
+  else if (CUSTOM[h.card]?.hero) unitCustom(S, H, h.card, owner, CUSTOM[h.card].hero, { src: h.card });   // 유닛 직접 코드(x.self 없음)
   else runEffects(S, H, h.card, owner, ['activated'], { src: h.card, only: new Set(S.ab[h.card].hero.rows) });
 }
 // 소울 생성(플레이어 대상): "물 유소울 +2"는 속성만, "무소울 +2"는 총만, "물 +1"·"물소울"은 속성 1 + 총 1. when=next_turn이면 다음 턴
