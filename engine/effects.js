@@ -383,7 +383,12 @@ function customApi(S, H, owner, dur, ctx = {}) {
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
     mu: P => Math.max(0, P.soul.t - Object.values(P.soul.a).reduce((n, v) => n + v, 0)),
-    kill: L => { for (const u of L) if (live(u) && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'effect'); },
+    kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
+    vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
+    // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
+    pool: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP', keys = order.toLowerCase().split('→'); for (const u of L) { if (n <= 0) break; if (!live(u)) continue; const k = Math.min(n, keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0)); if (k <= 0) continue; apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', {}); n -= k; } },
+    symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
+    onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
     addT: (L, spec, t) => { const keep = dur; dur = t; run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')); dur = keep; },
     nlen: data => nameLen(data),
@@ -430,7 +435,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     only: f => { const L = [...handCd(c, me).filter(x => x.t === 'U'), ...fieldU(me).map(d)]; return L.length > 0 && L.every(f); },
     back: (P, n) => P.back.filter(x => S.cards[x.id].n === n).length,
     coinN: (u, k) => (u.coinEff || u.coin || {})[k]?.n || 0,
-    pureSoul: at => { const a = me.soul.a; return (a[at] || 0) > 0 && Object.entries(a).every(([k, v]) => k === at || !v); },
+    pureSoul: at => { const a = prodOf(c, me); return (a[at] || 0) > 0 && Object.entries(a).every(([k, v]) => k === at || !(v > 0)); },   // 백필드 '생성' 유소울
     land: P => { const L = P.back.shift(); if (L) { P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     hp1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
     skill: u => u.gsk?.name || d(u).sk || '일반공격', stun: u => stunned(u),
@@ -438,10 +443,10 @@ function customApi(S, H, owner, dur, ctx = {}) {
     neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
-    base: data => { const [ap, dp, hp] = String(data.st || '0/0/0').split('/').map(v => parseInt(v, 10) || 0); return { ap, dp, hp }; },
+    base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
     phys: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     set: (L, spec) => run(L, spec, 'set_stats', kv => kv.map(([k, v]) => `${k}=${Math.max(0, v)}`).join(';')),
-    dmg: (L, n, order) => { const plan = L.map(u => [u, typeof n === 'function' ? n(u) : n]); for (const [u, v] of plan) if (v > 0 && live(u)) apply(S, H, u, 'deal_damage', `damage=${v};order=${order}`, 'instant', {}); },
+    dmg: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP'; const plan = L.map(u => [u, typeof n === 'function' ? n(u) : n]); for (const [u, v] of plan) if (v > 0 && live(u)) apply(S, H, u, 'deal_damage', `damage=${v};order=${order}`, 'instant', {}); },
     hp: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
   };
 }
