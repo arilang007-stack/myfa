@@ -377,7 +377,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     for (const [u, kv] of plan) { const val = fmt(kv); if (val && live(u)) apply(S, H, u, op, val, dur, {}); }
   };
   return {
-    S, me, foe, turn: S.turn, A: fieldU(me), B: fieldU(foe), d, card: x => S.cards[x.id],
+    S, me, foe, turn: S.turn, mslot: ctx.mslot, A: fieldU(me), B: fieldU(foe), d, card: x => S.cards[x.id],
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
     up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
@@ -434,14 +434,19 @@ function customApi(S, H, owner, dur, ctx = {}) {
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
-      const src = ctx.unitSrc || null, row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
+      const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
       for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); },
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
+    grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: ctx.src }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
+    addOwn: (L, name) => { for (const u of L) if (live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === ctx.src)) { u.xsk = [...(u.xsk || []), { name, from: ctx.src }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } },
     stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); u.item = null; synergy(S, null); } },
     toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
     toDeck: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); } synergy(S, null); },
     toBack: L => { for (const u of L) { const F = S.players[u.owner].field; if (!live(u)) continue; const last = F.findLastIndex(Boolean); if (u.slot === last) continue; F[u.slot] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = u.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } } synergy(S, null); },
-    equip: (u, id) => { if (live(u) && id) H.equip(u, id, {}); },
+    equip: (u, id, o) => { if (live(u) && id) H.equip(u, id, o || {}); },
+    toNeutral: u => { if (live(u)) convertFieldSoul(S, H, u, false); },
+    toColor: u => { if (live(u)) convertFieldSoul(S, H, u, true); },
+    cast: id => { if ((S.castDepth || 0) > 1) return; S.castDepth = (S.castDepth || 0) + 1; try { runEffects(S, H, id, owner, ['activated'], { ...ctx, src: id, sourceCard: { ...ctx.sourceCard, id } }); } finally { S.castDepth--; if (!S.castDepth) delete S.castDepth; } },   // 다른 마법과 같은 효과
     handMod: (P, f, spec) => { let k = 0; for (const h of handCards(P)) if (f(cdOf({ S }, h))) { h.hm = h.hm || []; for (const [s, d] of Object.entries(spec)) h.hm.push({ s, d, perm: true }); k++; if (k >= (spec.max || 99)) break; } return k; },
     toFront: u => { const F = S.players[u.owner].field; if (!live(u) || !u.slot) return; for (let i = u.slot; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; u.slot = 0; synergy(S, null); },
     magics: P => P.field.filter(x => x && x.kind === 'M'), has: (u, n) => !!u.st?.some(s => s.name === n),
@@ -466,6 +471,12 @@ function customApi(S, H, owner, dur, ctx = {}) {
 // 상태를 건 카드의 직접 코드 { on_status_start, on_status_end }. x.self = 상태가 걸린 유닛, x.stName, x.state = {left, n, total}
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
 function statusHook(S, H, u, s, key) {
+  const own = s.src && CUSTOM[s.src]?.statuses?.[s.name];          // 카드가 직접 정의한 상태 { on, end }
+  if (own) {
+    const g = own[key === 'on_status_start' ? 'on' : 'end'];
+    if (g) unitCustom(S, H, s.src, u.owner, g, { self: u, unit: u, src: s.src, stName: s.name, state: s });
+    return true;
+  }
   // 카드별 상태 정의 CUSTOM[id].states[이름] = { start, end } (건 카드 종류와 무관, 다른 카드의 같은 이름 상태에는 영향 없음)
   const f = s.src && (CUSTOM[s.src]?.states?.[s.name]?.[key === 'on_status_start' ? 'start' : 'end'] || S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key]);
   if (!f) return false;
@@ -1965,8 +1976,8 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
   if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || [])]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
-    const t = key.replace('_post', '');                           // on_attack_post = 데미지를 준 뒤
-    if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' || key !== t ? 'post' : 'pre')))
+    const t = key.replace(/_(post|seal)$/, ''), at = key.endsWith('_post') || t === 'on_damaged' ? 'post' : key.endsWith('_seal') ? 'seal' : 'pre';   // on_attack_post = 데미지를 준 뒤, _seal = 방어기술보다 먼저
+    if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === at))
       unitCustom(S, H, g.from, me.owner, f, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: g.from });
   }
   for (const row of rows) {
@@ -2757,6 +2768,7 @@ function endStatus(S, H, u, s) {
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
 export function statusTick(S, H) {
   const seen = new Set(), here = u => S.players[u.owner].field[u.slot] === u;   // 상태로 상대 필드에 옮겨 가도 한 번만, 남은 상태도 처리
+  for (const P of S.players) for (const u of P.field) if (u?.xsk?.some(s => s.turn)) u.xsk = u.xsk.filter(s => !s.turn);   // 그 턴만 추가된 직접 코드 기술
   for (const i of [S.attacker, 1 - S.attacker]) {
     const P = S.players[i];
     for (let slot = P.field.length - 1; slot >= 0; slot--) {
@@ -2786,6 +2798,8 @@ export function statusTick(S, H) {
       if (here(u)) skillTick(S, H, u);
     }
   }
+  // 상태가 끝난 뒤 옮길 것(속박의 편 이동): 두 편을 다 돈 다음에 옮겨야 같은 유닛의 상태가 두 번 돌지 않음
+  if (S.after) { const L = S.after; delete S.after; for (const f of L) f(); synergy(S, null); }
 }
 // 발동 전 상태 보유 유닛마다 그 슬롯의 맨 위 인첸트 한 장만 제거한다.
 export function enchantStateStart(S,H){

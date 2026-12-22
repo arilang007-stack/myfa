@@ -27,6 +27,7 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
     soul: { a: {}, t: 0 }, nextSoul: { a: {}, t: 0 },
     shuffled: false, placed: false, hero: [],                // hero = 히어로 능력 [{n, c 카운터, card, need}] 최대 3종
   }));
+  for (const P of S.players) P.deck0 = P.deck.length;
   S.attacker = rng.int(2);           // 첫 공격자 랜덤
   for (const P of S.players) openingHand(S, P);
   startTurn(S);
@@ -149,6 +150,7 @@ function makeUnit(S, P, card, slot) {
   for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
   if (card.gsk) u.gsk = { ...card.gsk };                            // 3-35: 핸드에서 받은 기술(튜터)
+  if (card.xsk) u.xsk = card.xsk.map(s => ({ ...s }));                // 핸드에서 추가로 받은 기술
   if(card.episodeBack){
     u.handUp=card.episodeUp||0;
     if(card.episodeBack.perm&&card.episodeBack.lv!=null)u.lvBack=card.episodeBack.lv;
@@ -162,12 +164,12 @@ function makeUnit(S, P, card, slot) {
   if (card.hup) u.upd = card.hup;
   if (card.noShadow) u.shGone = [0, 1, 2, 3];
   if (card.hkills) { u.kills = card.hkills; delete card.hkills; }     // 핸드에서 받은 킬수
-  if (card.raceOv) u.raceOv = card.raceOv;                            // 핸드 카드의 바뀐 종족
+  for (const k of ['raceOv', 'affOv', 'atOv']) if (card[k]) u[k] = card[k];   // 핸드 카드의 바뀐 종족·소속·속성
   return u;
 }
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
 function handExtras(S, u, card) {
-  if (card.gear) { const g = card.gear; delete card.gear; fxEquip(S, u, g); }
+  if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
   if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); }
 }
 
@@ -239,7 +241,7 @@ export function legalActions(S) {
     if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
     // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
     if (cd.t === 'I') P.field.forEach((u, slot) => {
-      if (u && u.kind === 'U' && !u.item && canPay(P, itemCost(S, u, cd)) && (equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
+      if (u && u.kind === 'U' && !u.item && canPay(P, itemCost(S, u, cd)) && (P.hand[h]?.eqAny || equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
     });
     // 인첸트: 칸·편은 카드에 정해져 있음(편 적=상대 필드). 칸이 비어 있어도 깔 수 있음
     if (cd.t === 'E' && canPay(P, cd.cost)) out.push({ t: 'enchant', h });
@@ -298,6 +300,7 @@ export function act(S, a) {
     case 'item': {
       const c = handTake(P, a.h); const u = P.field[a.slot]; pay(P, itemCost(S, u, cd)); P.placed = true;
       u.item = c;
+      itemPlus(u);
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
       runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); synergy(S, hooks(S)); break;
     }
@@ -400,7 +403,7 @@ const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, 
 // 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
   if (P.field[slot]) return null;
-  const u = makeUnit(S, P, { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
+  const u = makeUnit(S, P, o.card || { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
   if (o.stun) u.acted = true;
   if (o.ncs) u.ncs = true;                                          // 마스터콜링으로 생긴 유닛: 소울 구성 전부 무소울(사용자 12-19)
   ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
@@ -428,9 +431,12 @@ function fxEquip(S, u, id, o = {}) {
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
   u.item = { id, k: S.uid++, made: true };
+  if (o.plus) u.item.plus = { ...o.plus };
+  itemPlus(u);
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
 }
+function itemPlus(u) { for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
@@ -488,7 +494,7 @@ function strike(S, P, s, Q, t, kind) {
   if (alive(S, s)) runSkills(S, H, s, t, AT, 'pre', fx);
   if (alive(S, s) && alive(S, t)) {
     const ap = fx.power != null ? fx.power : stat(s, 'ap');
-    const atk = Math.max(0, ap) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
+    const atk = (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
     const dp = fx.ignoreDp ? 0 : Math.max(0, stat(t, 'dp'));    // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18)
     let hp;
     if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
