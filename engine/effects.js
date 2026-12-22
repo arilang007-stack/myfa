@@ -369,7 +369,7 @@ function statusSelfRow(row, rows, name) {
   const applied = rows.some(a => a[3] === 'apply_status' && a[6] === row[6] && FOE_TARGET.test(a[2]) && a[4].split(';')[0] === 'status=' + name);
   return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
 }
-function customApi(S, H, owner, dur) {
+function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
   const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
@@ -388,6 +388,12 @@ function customApi(S, H, owner, dur) {
     addT: (L, spec, t) => { const keep = dur; dur = t; run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')); dur = keep; },
     nlen: data => nameLen(data),
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
+    // 3-73: 새로 만들기·바꾸기·핸드에서 버리기
+    make: (name, where = 'next', n = 1, stun = false, side = owner) => { const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, side === owner ? ctx : {}) || 0; return made; },
+    morph: (L, name) => { const id = cardArg(name, 'U'); if (id) for (const u of L) if (live(u)) H.transform(u, id); },
+    morphTo: (u, id) => { if (live(u)) H.transform(u, id); },
+    give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
+    discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },
     coin: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'modify_coin', ['ap', 'dp', 'hp'].map(k => `${k}_coin=${n > 0 ? '+' : ''}${n}`).join(';'), 'n_turns:1', {}); },
     coinSet: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_stats', `coin=${n}`, 'n_turns:1', {}); },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
@@ -424,7 +430,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   const custom = CUSTOM[cardId];
   if (custom && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
     const r = (S.effects[cardId] || [])[0] || [];
-    custom(customApi(S, H, owner, r[5] && r[5] !== 'instant' ? r[5] : 'n_turns:1'));
+    custom(customApi(S, H, owner, r[5] && r[5] !== 'instant' ? r[5] : 'n_turns:1', ctx));
     H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
     return;
   }
