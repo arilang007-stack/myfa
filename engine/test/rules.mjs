@@ -5208,4 +5208,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   E.runEffects(S, H, 'M00323', 0, ['activated'], {});
   eq('살인의추억 킬 수', [stat(a, 'hp') - hp[0], stat(b, 'hp') - hp[1]], [2, 0]);
 }
+// 3-38: 대상 레벨 비교 조건
+{
+  const E = await import('../effects.js');
+  const S = setup(); put(S, 0, 'U', 0); const u = S.players[0].field[0]; u.lv = 3;
+  const c = { S, H: { stat: (x, k) => stat(x, k) }, me: S.players[0], foe: S.players[1], self: null };
+  eq('대상 레벨 비교', ['대상 레벨≤3', '대상 레벨<3'].map(x => E.parseCond(x).filters.every(f => f(c, u))), [true, false]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -1952,6 +1952,11 @@ const COND_RULES = [
   [/^아군필드유닛수=아군남은무소울수$/,()=>Ck(c=>fieldU(c.me).length===c.me.soul.t)],
   [/^적군필드유닛(AP|DP|HP)=적군남은소울수$/,m=>F((c,u)=>u.owner===c.foe.i&&c.H.stat(u,m[1].toLowerCase())===c.foe.soul.t)],
 
+  // 3-38: 대상의 레벨·능력치를 수식과 비교
+  [/^(?:대상(?:적(?:군)?)?(?:필드)?(?:유닛)?(?:의)?|각대상(?:의)?|각적(?:군)?(?:필드)?유닛(?:의)?)(레벨|AP|DP|HP|이름글자수|유지비)(≤|≥|<=|>=|<|>|=)(.+)$/, m=>{
+    const f=mexpr(m[3]);
+    return f&&F((c,t)=>t?.kind==='U'&&cmp(unitQty(c,t,m[1]),m[2],f(c,t)));
+  }],
   [/^아이템착용$/,()=>F((c,u)=>u.kind==='U'&&!!u.item)],
   [/^아군필드유닛이름글자수=자신의Lv$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length===u.lv)],
   [/^아군필드유닛Lv=아군핸드카드수$/,()=>F((c,u)=>u.kind==='U'&&u.owner===c.me.i&&u.lv===handCount(c.me))],
@@ -2557,7 +2562,11 @@ function equipGrantPlan(row){
 // 3-35: 포춘오오라(-코인 제외 코인 +1). 오오라 보유 유닛은 받지 않음
 const FORTUNE = /^아군 백필드 지형 수 홀수[;,] 포춘오오라 보유 유닛 제외$/;
 const fortuneRow = r => r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_coin' && r[4] === 'coin=+1;filter=-코인 제외' && FORTUNE.test(r[1]);
+// 3-38: 지형 수 짝수일 때의 포춘오오라(코인 확률 +N%)
+const FORTUNE_EVEN = /^아군 백필드 지형 수 짝수[;,] 포춘오오라 보유 유닛 제외$/;
+const fortuneEvenRow = r => r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_coin' && /^coin_rate=\+\d+%$/.test(r[4]) && FORTUNE_EVEN.test(r[1]);
 function auraSupported(row) {
+  if (fortuneEvenRow(row)) return row[5] === 'while_on_field' ? true : 'duration';
   if (fortuneRow(row)) return row[5] === 'while_on_field' ? true : 'duration';
   if(equipGrantPlan(row))return true;
   const [, cond, target, op, value, dur] = row;
@@ -2599,6 +2608,12 @@ function auras(S, H, all) {
           t.aura.coin = t.aura.coin || { ap: 0, dp: 0, hp: 0 };
           for (const k of STATS) if (t.coin[k] && t.coin[k].op !== '-') t.aura.coin[k] += 1;
         }
+        continue;
+      }
+      if (fortuneEvenRow(row)) {
+        const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
+        if (!parseCond('아군 백필드 지형 수 짝수').checks.every(f => f(c))) continue;
+        for (const t of c.me.field) if (t && t.kind === 'U' && !(S.effects[t.card.id] || []).some(r => fortuneRow(r) || fortuneEvenRow(r))) t.aura.rate += parseInt(row[4].slice('coin_rate=+'.length), 10) / 100;
         continue;
       }
       if (row[0] !== 'passive' || row[8] || row[3]==='grant_skill'||auraSupported(row) !== true || duplicateStatusItem(row,S.effects[u.card.id]||[])) continue;
@@ -2979,6 +2994,7 @@ const MQ = [
   [/^(아군|적군|적|상대)(?:필드)?(?:유닛)?(?:전체)?(이름(?:글자)?수|레벨|유지비|유소울)(?:수)?합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((n,x)=>n+(m[2]==='레벨'?x.lv||0:m[2]==='유지비'?upOf(c,x):m[2]==='유소울'?soulsOf(c,x).a:nameLen(cdOf(c,x))),0)],
   [/^(?:아군)?(?:필드)?(머메이드|고스트|샌드|프리스트|자이언트|비스트|뱀파이어|에카마엘|루나틱|연합국|촉나라|페어리|플랜트)(?:종족|소속)?(?:유닛)?(레벨|HP|AP)합$/, (c,u,m)=>fieldU(c.me).filter(x=>inGroup(cdOf(c,x),m[1],'')).reduce((n,x)=>n+unitQty(c,x,m[2]),0)],
   [/^(아군|적군|적|상대)(?:백필드)?(불|물|숲|금속|대지|빛|암흑)속성지형수$/, (c,u,m)=>sideOf(c,m[1]).back.filter(L=>cdOf(c,L).at===m[2]).length],
+  [/^(아군|적군|적|상대)(?:백필드)?(만월의밤|연옥|요정의도시|모래언덕|물의근원지|창공|가을의물든숲)(?:지형|카드)?수$/, (c,u,m)=>sideOf(c,m[1]).back.filter(L=>cdOf(c,L).n.replace(/\s+/g,'')===m[2]).length],
   // 3-37: 마법 수치 표현. '자신'은 발동 유닛이 있으면 그 유닛, 마법 카드면 대상 유닛
   [/^(각(?:대상|유닛|적군유닛)?(?:자신)?의?|자신의?|대상(?:자신)?의?)(유지비|킬수|레벨|AP|DP|HP|이름글자수|코인수|보유코인수|유소울수|슬롯번호)$/, (c,u,m)=>{
     const x=m[1].startsWith('자신')&&c.self?c.self:u;
