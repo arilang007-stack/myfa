@@ -283,7 +283,7 @@ export function act(S, a) {
       const c = handTake(P, a.h); const u = P.field[a.slot]; pay(P, itemCost(S, u, cd)); P.placed = true;
       u.item = c;
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
-      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id }); synergy(S, hooks(S)); break;
+      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;

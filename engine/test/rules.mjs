@@ -5265,4 +5265,30 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   { const { S, P } = run('U07340'); act(S, legalActions(S).find(a => a.t === 'shadow' && a.k === 0));
     eq('직접 코드 기술 추가 부여', P.field[0].xsk?.map(x => x.name), ['강한증오']); }
 }
+// R조: 아이템 직접 코드
+{ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const id = (n, t) => Object.keys(C).find(k => C[k].n === n && C[k].t === t);
+  const mk = () => { const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects); return S; };
+  // 아이템빌드업: 핸드에서 직접 장착할 때만 클랜 3턴
+  for (const direct of [true, false]) {
+    const S = mk(), noble = Object.keys(C).find(k => C[k].t === 'U' && C[k].aff === '노블');
+    put(S, 0, 'U', 0); const u = S.players[0].field[0]; u.card = { id: noble, k: 1 };
+    u.item = { id: 'I00308', k: 2 };
+    runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k) }, 'I00308', 0, ['passive', 'on_equip'], { unit: u, src: 'I00308', direct });
+    eq('윙부츠 빌드업 직접=' + direct, (u.st || []).map(s => s.name), direct ? ['클랜'] : []);
+  }
+  // 자폭공격 아이템: 능력치 합으로 공격하고 소멸
+  { const S = mk(); put(S, 0, 'U', 0); act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+    const S2 = mk(); put(S2, 0, 'U', 0); S2.players[0].field[0].item = { id: 'I00777', k: 3 }; act(S2, { t: 'ready' }); put(S2, 1, 'V', 0); act(S2, { t: 'ready' });
+    eq('데스봄: 공격 후 소멸, 적 HP는 합(10)만큼', [S2.players[0].field[0], S2.players[1].field[0]], [null, null]);
+  }
+  // 상성 직접 코드: 장착 유닛 이름이 상성카드일 때만
+  for (const [name, want] of [['조개병', 0], ['리자드맨', 1]]) {
+    const S = mk(); put(S, 0, 'U', 0); const u = S.players[0].field[0];
+    if (want) u.card = { id: id('리자드맨', 'U'), k: 4 };
+    const a = stat(u, 'ap'); u.item = { id: 'I00047', k: 5 }; synergyCheck(S);
+    eq('조개갑옷 상성 ' + name, stat(u, 'ap') - a, want);
+  }
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
