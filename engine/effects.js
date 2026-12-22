@@ -660,7 +660,8 @@ function mixSym(value) {   // "ap=+1;dp=★1;hp=+3" → {num:'ap=+1;hp=+3', sym:
   return num.length && sym.length ? { num: num.join(';'), sym: sym.join(';') } : null;
 }
 const hpProtected = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
-function damageHp(u, n) { if (n > 0 && !hpProtected(u)) u.dmg += n; }
+export const frail = u => !!u.st?.some(s => s.name === '허약');
+function damageHp(u, n) { if (n > 0 && !hpProtected(u)) u.dmg += frail(u) ? n * 2 : n; }
 
 // ======================= 3-2단계: 전투 중 특수기술 =======================
 // 근거: 게임기획.md 특수공격기술 기본룰(유닛 하나에 하나, 아이템 기술이 유닛 기술을 대체, 상대에게 효과는 AP 1 이상,
@@ -2201,6 +2202,7 @@ function swordStatusPlan(row){
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
 const STATUS = {
+  허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
   열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
   하급연합: { dynamic:'union' },
   광폭화: { dynamic:'kills' }, 인커리지: { dynamic:'difference' }, 클랜: { dynamic:'clan' },
