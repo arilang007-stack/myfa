@@ -382,7 +382,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
-    mu: P => Math.max(0, P.soul.t - Object.values(P.soul.a).reduce((n, v) => n + v, 0)),
+    mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
     vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
     // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
@@ -403,7 +403,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },
     swapHand: (P, f, name, n = 99) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (!id) return 0; let k = 0; for (const h of handCards(P)) { if (k >= n) break; if (f(cdOf({ S }, h))) { h.id = id; h.made = true; k++; } } return k; },
     swapLand: (P, from, to, n = 1) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === to); if (!id) return; let k = 0; for (const L of P.back) { if (k >= n) break; if (S.cards[L.id].n === from) { L.id = id; k++; } } if (k) synergy(S, null); },
-    coin: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'modify_coin', ['ap', 'dp', 'hp'].map(k => `${k}_coin=${n > 0 ? '+' : ''}${n}`).join(';'), 'n_turns:1', {}); },
+    coin: (L, n) => { n = Math.max(-9, Math.min(9, n | 0)); if (!n) return; for (const u of L) if (live(u)) apply(S, H, u, 'modify_coin', ['ap', 'dp', 'hp'].map(k => `${k}_coin=${n > 0 ? '+' : ''}${n}`).join(';'), 'n_turns:1', {}); },
     coinSet: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_stats', `coin=${n}`, 'n_turns:1', {}); },
     // 3-81: 히어로 포인트·NCS 교체·재생성·지형 생성
     src: ctx.sourceCard, attacking: () => S.attacker === owner,
