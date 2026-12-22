@@ -468,7 +468,7 @@ function statusHook(S, H, u, s, key) {
 }
 function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', S.cards[cardId]?.t === 'U' ? { ...ctx, unitSrc: cardId } : ctx);
-  x.stName = ctx.stName; x.state = ctx.state;
+  x.stName = ctx.stName; x.state = ctx.state; x.fromHand = !!ctx.fromHand;
   x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
   x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
   // 기술 표에 없는 기술을 직접 코드로 부여: 동작은 CUSTOM[cardId].skills[name] = { on_attack, on_attack_post, on_defend, … }. 기본은 그 턴만
@@ -2124,7 +2124,7 @@ const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
 const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
-  return x.raceOv||x.eqOv||x.atOv||aff!=null?{...d,...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
+  return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
 const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
