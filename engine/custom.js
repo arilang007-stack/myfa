@@ -445,7 +445,7 @@ export const CUSTOM = {
   M02618: x => { const plan = []; for (const a of x.A) { const e = x.facing(a); if (!e) continue; const p = x.coins(a), q = x.coins(e); if (p > q) plan.push([a, p]); else if (q > p) plan.push([e, q]); } for (const [u, n] of plan) x.add([u], { hp: -n }); },
   M02625: x => x.A.filter(u => x.d(u).at === '물').slice(0, 2).forEach((u, i) => { const e = x.B[i]; if (e) x.dmg([e], x.st(u, 'ap'), ['ap', 'dp', 'hp']); }),
   M02650: x => { const L = x.A.filter(u => x.d(u).race === '독'); x.add(L, x.B.some(u => x.eq(u, '마법')) ? { ap: 4, hp: 4 } : { ap: 4 }); },
-  M02665: x => { const a = x.A.find(u => x.d(u).aff === '오'), e = x.B[0]; if (!a || !e) return; x.hp([e], a.lv); if (x.live(e)) x.hp(x.B.slice(1), x.st(e, 'hp')); },
+  M02665: x => { const a = x.A.find(u => x.d(u).aff === '오나라'), e = x.B[0]; if (!a || !e) return; x.hp([e], a.lv); if (x.live(e)) x.hp(x.B.slice(1), x.st(e, 'hp')); },
   M02683: x => { const a = x.A.find(u => x.d(u).aff === '루나틱'); if (!a) return; const n = x.st(a, 'hp') - 1; if (n > 0) { x.set([a], { hp: 1 }); x.dmg([...x.B].reverse(), Math.min(12, n), ['hp']); } },
   M02723: x => x.dmg(x.B, x.turn === 13 ? 13 : 4, ['hp']),
   M02737: x => { const a = x.A.find(u => x.d(u).race === '비스트'); if (!a) return; const n = x.st(a, 'ap') + x.st(a, 'dp') + x.st(a, 'hp'); x.status([a], '행동불능', 1); x.dmg(x.B, n, ['ap', 'dp', 'hp']); },
@@ -475,6 +475,6 @@ export const CUSTOM = {
   M03315: x => { if (!x.grave(x.me, '모래지옥')) return; x.add(x.B.slice(0, 3), all(-3)); x.add(x.A.filter(u => x.d(u).aff === '샌드').slice(0, 1), all(1)); },
   M03355: x => { const has = u => x.d(u).aff && x.d(u).aff !== '없음'; x.add(x.B.filter(u => !has(u)), { ap: -1, hp: -1 }); x.add(x.B.filter(has), { ap: -2, hp: -1 }); },
   M03381: x => { const a = x.A[0]; if (!a) return; const e = x.B.find(u => x.kind(u) !== x.kind(a)); if (!e) return; x.status([e], '추락', 99); const n = Math.floor(x.len(e) / 2); if (n) x.add(x.B.filter(u => !x.has(u, '추락')), { ap: -n, hp: -n }); },
-  M03393: x => { const n = Math.floor(x.A.filter(u => x.d(u).aff === '촉').length * 1.5); if (n) x.hp(x.B, n); const k = x.empty(x.me) * 2; if (k) x.add(x.A, { ap: k, hp: k }); },
+  M03393: x => { const n = Math.floor(x.A.filter(u => x.d(u).aff === '촉나라').length * 1.5); if (n) x.hp(x.B, n); const k = x.empty(x.me) * 2; if (k) x.add(x.A, { ap: k, hp: k }); },
   M03446: x => { const L = x.A.filter(u => x.len(u) === u.lv); if (!L.length) return; x.add(L, { ap: u => x.st(u, 'ap'), hp: u => x.st(u, 'hp') }); x.hp(x.B.slice(0, 2), L.length + 1); },
 };
