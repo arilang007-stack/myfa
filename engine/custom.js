@@ -10,6 +10,17 @@ function manaLands(x) {
   const ok = c => { const d = x.S.cards[c.id]; return !d.lp && d.prod && d.prod.t - Object.values(d.prod.a || {}).reduce((n, v) => n + v, 0) >= 1; };
   x.dropLands(x.foe, ok, Math.min(2, x.foe.back.filter(ok).length - x.me.back.filter(ok).length));
 }
+// M03339~M03345: 생성 유소울이 한 속성뿐이고 (남은 무소울, 적 핸드 유닛 1 레벨)의 홀짝이 다르면 LP+2, 아니면 마법 1장 맨 뒤 행동불능
+function manaOdd(x, at, name) {
+  if (!x.pureSoul(at)) return;
+  const h = x.hand(x.foe).find(d => d.t === 'U');
+  if (h && x.mu(x.me) % 2 !== h.lv % 2) x.me.life += 2; else x.make(name, 'last', 1, true);
+}
+// M03458~M03464: 적 핸드 3레벨 이하 마법 1 소각 → 아군 핸드 1을 name으로, 실패하면(지형 수 적 ≥ 아군) 적 LP0 지형 파괴
+function burnMagic(x, name) {
+  if (x.discard(x.foe, d => d.t === 'M' && d.lv <= 3)) x.swapHand(x.me, () => true, name, 1);
+  else if (x.foe.back.length >= x.me.back.length) x.dropLands(x.foe, l => !x.card(l).lp, 1);
+}
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
   M00039: x => x.add(x.A.filter(u => x.eq(u, '장비')), { ap: x.me.soul.a.불 || 0 }),
@@ -611,4 +622,25 @@ export const CUSTOM = {
   M03217: x => { const m = x.magics(x.foe).find(u => x.card(u.card).lv <= 3); if (!m) return x.give(x.me, '해골던지기'); const lv = x.card(m.card).lv; x.kill([m]); for (const u of x.B.filter(u => u.lv % 2 !== lv % 2)) x.dmg([u], lv + 1, ['dp', 'hp']); },
   M03218: x => { const m = x.magics(x.foe).find(u => x.card(u.card).lv <= 3); if (!m) return x.give(x.me, '파이어볼'); const lv = x.card(m.card).lv; x.kill([m]); x.hp(x.B.slice(0, 2), lv); },
   M03230: x => { const h = x.hand(x.me); const n = x.A.filter((u, i) => h[i] && x.len(u) === x.nlen(h[i])).length; if (n) x.add(x.A, all(n)); },
+  M03295: x => { if (!x.pureSoul('불')) return x.give(x.me, '용암동굴입구'); const n = Math.min(2, Math.floor(x.foe.lp / 3)); for (let i = 0; i < n; i++) x.land(x.foe); },
+  M03319: x => { const h = x.hand(x.foe).find(d => d.t === 'M'); if (!h) return; if (x.swapHand(x.foe, d => d.t === 'M', '귀족의관', 1) && h.lv > 1) x.hp(x.B, h.lv - 1); },
+  M03339: x => manaOdd(x, '암흑', '조커의조롱'),
+  M03340: x => manaOdd(x, '불', '파이어볼'),
+  M03341: x => manaOdd(x, '물', '프로즌아머'),
+  M03342: x => manaOdd(x, '숲', '종족번식'),
+  M03343: x => manaOdd(x, '금속', '신병교육'),
+  M03344: x => manaOdd(x, '대지', '샌드베리어'),
+  M03345: x => manaOdd(x, '빛', '헤븐더스트'),
+  M03352: x => { const n = Math.min(2, x.A.filter(u => x.d(u).at === '빛' && (x.st(u, 'ap') === 7 || x.st(u, 'hp') === 7)).length); if (!n) return; const k = x.B.slice(0, n); x.morph(k, '샤먼캣'); if (k.length) x.add(x.A, all(k.length)); },
+  M03359: x => { let n = 3; for (const u of x.B) { if (n <= 0) break; const k = Math.min(n, x.st(u, 'hp')); x.hp([u], k); n -= k; } },
+  M03389: x => { if (!x.only(d => d.aff === '위나라')) return; const h = x.hand(x.foe).find(d => d.t === 'U'); if (!h) return; let n = Math.min(12, x.base(h).hp * 2); for (const u of x.B) { if (n <= 0) break; const k = Math.min(n, x.st(u, 'hp')); x.hp([u], k); n -= k; } },
+  M03409: x => { let k = 0; for (const n of ['컨트롤러', '키뇨엘', '다키엘', '카르디엘'].slice(0, x.B.length)) k += x.make(n, 'next', 1); x.me.life -= Math.floor(k / 2); },
+  M03432: x => { if (x.A.some(u => x.d(u).aff === '위자드')) x.make('리빙소드', 'next', x.handEmpty(x.foe)); },
+  M03437: x => { if (mine(x, '빅뱅') || x.me.grave.some(c => x.card(c).n === '빅뱅')) return; if (x.swapHand(x.me, d => d.n === '시그마캐논포' || d.n === '파이널퓨전', '베타', 1) > 0 && x.A[0]) x.morph([x.A[0]], '울티밋퓨전'); },
+  M03448: x => { if (x.magics(x.me).length <= 1 && x.empty(x.foe) === 0) x.kill(x.B); else x.swapHand(x.me, () => true, '벼랑끝버티기', 1); },
+  M03458: x => burnMagic(x, '해골던지기'),
+  M03459: x => burnMagic(x, '더블파이어'),
+  M03461: x => burnMagic(x, '슬림밸런스'),
+  M03462: x => burnMagic(x, '뇌물의대가'),
+  M03464: x => burnMagic(x, '참전'),
 };
