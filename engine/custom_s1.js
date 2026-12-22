@@ -195,7 +195,7 @@ const robber = { drop: ['on_attack'], atkSeal: rob, skills: { 강탈방어: {
   on_defend: stolen('on_defend'), on_damaged_post: stolen('on_damaged'),
   on_destroy: x => { const c = CUSTOM[x.self.stolen]; (c?.on_destroy || c?.selfDie)?.(x); },
 } } };
-reg('05925 05939 05960', robber);
+reg('05925 05939 05960 05932 05946 05953 05967', robber);
 reg('07010', { ...robber, passive: a => {
   for (const u of a.field()) if (Object.values(a.card(u).cost?.a || {}).filter(n => n > 0).length >= 2) a.add({ ap: 1, dp: 1, hp: 1 }, u);
 } });

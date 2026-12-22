@@ -2087,22 +2087,33 @@ export function synergy(S, H) {
       for (const s of k === 'coin' ? ['ap', 'dp', 'hp'] : [k.slice(0, 2)]) r.coinAdd[s] += +x;
     }
   };
-  for (const u of all) {
+  // 같은 상성 관계가 두 카드에 모두 적힌 경우(한쪽은 self, 상대는 all_allies) 한 번만: self 행을 먼저 처리
+  const got = new Map(), synKeys = (name, row) => row[3] === 'modify_stats' || row[3] === 'modify_coin'
+    ? row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: `${name}|${row[3]}|${kv}` }))
+    : [{ kv: row[4], key: `${name}|${row[3]}|${row[4]}` }];
+  for (const pass of ['self', 'all_allies']) for (const u of all) {
     const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
     const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
     for (const row of (S.effects && !u.noAbility && S.effects[u.card.id]) || []) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
-      if (row[0] !== 'passive' || synSupported(row) !== true) continue;
+      if (row[0] !== 'passive' || synSupported(row) !== true || CUSTOM[u.card.id]?.skipSyn?.(row)) continue;
       const plan=orPartnerPlan(row);
+      if ((pass === 'all_allies') !== (!plan && row[2] === 'all_allies')) continue;
       if(plan){
         const item=u.item&&S.cards[u.item.id].n===plan.item,
           duplicate=item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8]));
         if(!duplicate&&(item||field.some(p=>p!==u&&isPartner(S,p,plan.ps)&&ready(u,p))))give(u,row);
         continue;
       }
-      if (row[2] === 'self') { if (field.some(p => p !== u && isPartner(S, p, row[8]) && ready(u, p))) give(u, row); }
-      else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) give(p, row);
+      if (row[2] === 'self') {
+        const L = field.filter(p => p !== u && isPartner(S, p, row[8]) && ready(u, p));
+        if (L.length) { give(u, row); for (const p of L) { if (!got.has(u)) got.set(u, new Set()); for (const x of synKeys(S.cards[p.card.id].n, row)) got.get(u).add(x.key); } }
+      }
+      else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) {
+        const rest = synKeys(S.cards[u.card.id].n, row).filter(x => !got.get(p)?.has(x.key));
+        if (rest.length) give(p, [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)]);
+      }
     }
-    if (u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
+    if (pass === 'self' && u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
       const row=canonicalEffectRow(raw);
       const plan=itemPartnerPlan(row);
       if(plan){if(S.cards[u.item.id].n===plan.item&&isPartner(S,u,plan.ps))give(u,row);continue;}
@@ -2987,6 +2998,7 @@ function auras(S, H, all) {
     CUSTOM[u.card.id]?.passive?.(itemAura(S, u));                   // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
+      if (CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;
       const row=canonicalEffectRow(raw);
       if(CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
       if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
