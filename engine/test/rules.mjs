@@ -5195,4 +5195,17 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   E.runSkills(S, H, a, null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: -1 });
   eq('아이템전수(불)', C[P.hand[0].gear]?.n, '번자켓');
 }
+// 3-37: 마법 수치 표현(킬 수·증가량 표기)
+{
+  const E = await import('../effects.js');
+  const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects);
+  const H = { ev: () => {}, stat: (x, k) => stat(x, k) };
+  put(S, 0, 'U', 0); put(S, 0, 'V', 1);
+  const a = S.players[0].field[0], b = S.players[0].field[1]; a.kills = 2;
+  const hp = [stat(a, 'hp'), stat(b, 'hp')];
+  E.runEffects(S, H, 'M00323', 0, ['activated'], {});
+  eq('살인의추억 킬 수', [stat(a, 'hp') - hp[0], stat(b, 'hp') - hp[1]], [2, 0]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

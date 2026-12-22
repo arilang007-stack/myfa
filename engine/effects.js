@@ -2976,6 +2976,37 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적|상대)(?:필드)?(?:유닛)?(?:전체)?(이름(?:글자)?수|레벨|유지비|유소울)(?:수)?합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((n,x)=>n+(m[2]==='레벨'?x.lv||0:m[2]==='유지비'?upOf(c,x):m[2]==='유소울'?soulsOf(c,x).a:nameLen(cdOf(c,x))),0)],
+  [/^(?:아군)?(?:필드)?(머메이드|고스트|샌드|프리스트|자이언트|비스트|뱀파이어|에카마엘|루나틱|연합국|촉나라|페어리|플랜트)(?:종족|소속)?(?:유닛)?(레벨|HP|AP)합$/, (c,u,m)=>fieldU(c.me).filter(x=>inGroup(cdOf(c,x),m[1],'')).reduce((n,x)=>n+unitQty(c,x,m[2]),0)],
+  [/^(아군|적군|적|상대)(?:백필드)?(불|물|숲|금속|대지|빛|암흑)속성지형수$/, (c,u,m)=>sideOf(c,m[1]).back.filter(L=>cdOf(c,L).at===m[2]).length],
+  // 3-37: 마법 수치 표현. '자신'은 발동 유닛이 있으면 그 유닛, 마법 카드면 대상 유닛
+  [/^(각(?:대상|유닛|적군유닛)?(?:자신)?의?|자신의?|대상(?:자신)?의?)(유지비|킬수|레벨|AP|DP|HP|이름글자수|코인수|보유코인수|유소울수|슬롯번호)$/, (c,u,m)=>{
+    const x=m[1].startsWith('자신')&&c.self?c.self:u;
+    if(!x)return 0;
+    switch(m[2]){
+      case '유지비': return upOf(c,x);
+      case '킬수': return x.kills||0;
+      case '레벨': return x.lv||0;
+      case '이름글자수': return nameLen(cdOf(c,x));
+      case '코인수': case '보유코인수': return coinCount(x.coinEff||x.coin||{});
+      case '유소울수': return soulsOf(c,x).a;
+      case '슬롯번호': return x.slot+1;
+      default: return Math.max(0,c.H.stat(x,m[2].toLowerCase()));
+    }
+  }],
+  [/^(?:각(?:대상|유닛)(?:자신)?의?|자신의?)(불|물|숲|금속|대지|빛|암흑)(?:속성)?유소울수$/, (c,u,m)=>u?((fieldSoulBase(c.S,u).a||{})[m[1]]||0):0],
+  [/^(아군|적군|적|상대)(?:필드)?(장비|마법|야수)(?:능력)?유닛수$/, (c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>(cdOf(c,x).eq||[]).includes(m[2])).length],
+  [/^(아군|적군|적|상대)(?:필드)?(?:유닛)?전체(AP|DP|HP)합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((n,x)=>n+Math.max(0,c.H.stat(x,m[2].toLowerCase())),0)],
+  [/^(아군|적군|적|상대)(?:필드)?맨(앞|뒤)유닛(?:의)?(유지비|레벨|AP|DP|HP)$/, (c,u,m)=>{const a=fieldU(sideOf(c,m[1]));return unitQty(c,m[2]==='앞'?a[0]:a.at(-1),m[3]);}],
+  [/^(아군|적군|적|상대)(?:필드)?유닛([1-9])(?:의)?(유지비|레벨|AP|DP|HP|이름글자수|킬수)$/, (c,u,m)=>unitQty(c,fieldU(sideOf(c,m[1]))[+m[2]-1],m[3])],
+  [/^(?:현재)?턴(?:수)?(?:의)?일의자리(?:숫자|수)?$/, c=>c.S.turn%10],
+  [/^(?:현재)?턴(?:수)?(?:의)?십의자리(?:숫자|수)?$/, c=>Math.floor(c.S.turn/10)%10],
+  [/^(아군|적군|적|상대)(?:필드)?유닛킬수합$/, (c,u,m)=>fieldU(sideOf(c,m[1])).reduce((n,x)=>n+(x.kills||0),0)],
+  [/^(아군|적군|적|상대)(?:백필드)?지형속성종류수$/, (c,u,m)=>new Set(sideOf(c,m[1]).back.map(L=>cdOf(c,L).at).filter(Boolean)).size],
+  [/^(아군|적군|적|상대)(?:필드)?아이템착용유닛수$/, (c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>x.item).length],
+  [/^아군[+·]적군필드아이템(?:총)?수합?$/, c=>[...fieldU(c.me),...fieldU(c.foe)].filter(x=>x.item).length],
+  [/^각(?:대상|유닛)장착아이템레벨$/, (c,u)=>u?.item?(c.S.cards[u.item.id].lv||0):0],
+  [/^상대핸드(지형|유닛|아이템|마법)(?:카드)?수$/, (c,u,m)=>handCd(c,c.foe).filter(d=>d&&d.t===({지형:'L',유닛:'U',아이템:'I',마법:'M'}[m[1]])).length],
   [/^자신의핸드카드수$/, c => handCount(c.me)],
   [/^적군유닛1AP$/, c => {const u=fieldU(c.foe)[0];return u?Math.max(0,c.H.stat(u,'ap')):0;}],
   [/^발동유닛레벨$/, c => c.self?.lv || 0],
@@ -3190,7 +3221,38 @@ function coinCountParts(value,expression=false){
   }
   return result.length?result:null;
 }
+const nameLen = d => Array.from((d?.n||'').replace(/\s+/g,'')).length;
+function unitQty(c,x,k){
+  if(!x)return 0;
+  if(k==='유지비')return upOf(c,x);
+  if(k==='레벨')return x.lv||0;
+  if(k==='이름글자수')return nameLen(cdOf(c,x));
+  if(k==='킬수')return x.kills||0;
+  return Math.max(0,c.H.stat(x,k.toLowerCase()));
+}
+// 3-37: '증가량/감소량=식', 'AP+=식', 'ap/dp=-식' 표기를 ap=±(식) 꼴로 바꾼다('단계별'은 다른 처리라 제외)
+function normalizeStatValue(value){
+  const out=[];
+  for(const part of splitTop(value)){
+    let m;
+    if((m=part.match(/^\s*((?:AP|DP|HP)(?:\s*[·\/]\s*(?:AP|DP|HP))*)\s*(?:각각\s*)?(?:추가\s*)?(증가량|감소량|감소)\s*=\s*(.+)$/))){
+      const sg=m[2]==='증가량'?'+':'-';
+      for(const k of m[1].split(/[·\/]/))out.push(`${k.trim().toLowerCase()}=${sg}(${m[3]})`);
+    }else if((m=part.match(/^\s*(AP|DP|HP)\s*([+\-])=\s*(.+)$/))) out.push(`${m[1].toLowerCase()}=${m[2]}(${m[3]})`);
+    else if((m=part.match(/^\s*((?:ap|dp|hp)(?:\/(?:ap|dp|hp))+)=([+\-])(.+)$/))) for(const k of m[1].split('/'))out.push(`${k}=${m[2]}${m[3]}`);
+    else out.push(part);
+  }
+  return out.join(';');
+}
+// 3-37: 피해 표기 정리('HP 피해량=식', '방체 단계별 피해량=식', '앞쪽부터/start=적군1'은 기본 순서라 뺀다)
+function normalizeDamageValue(value){
+  let v=value.replace(/절대값\(/g,'abs(').replace(/\|([^|]+)\|/g,'abs($1)');
+  v=v.replace(/^HP ?(?:피해량)?=/,'hp=').replace(/^방체 단계별 피해량=([^;]+)/,'damage=$1;order=DP→HP').replace(/^공방체 단계별=([^;]+)/,'damage=$1;order=AP→DP→HP');
+  const parts=v.split(';').map(x=>x.trim()).filter(x=>!/^(start=(1|적군 ?1|적 필드 유닛 ?1)|order=앞쪽부터)$/.test(x));
+  return parts.map(x=>x.replace(/^type=(물리)$/,'type=physical')).join(';');
+}
 function magicValue(op, value) {
+  if(op==='modify_stats'){const n=normalizeStatValue(value);if(n!==value){if(parseStatValue(n))return ()=>n;value=n;}}
   if(op==='modify_coin'&&!coinCountParts(value)){
     const parts=coinCountParts(value,true);
     if(parts)return (c,u)=>parts.map(([k,sign,f])=>k+'_coin='+sign+Math.max(0,f(c,u))).join(';');
@@ -3219,6 +3281,7 @@ function magicValue(op, value) {
   if (op === 'modify_coin') { const mc = value.match(/^coin_rate=([+\-])\((.+)×(\d+)%\)$/); if (mc) { const f = mexpr(mc[2]), pc = +mc[3]; return f && ((c, u) => `coin_rate=${mc[1]}${Math.max(0, f(c, u)) * pc}%`); } }   // 3-23: 배수의진
   if (op === 'modify_coin') { const m = value.match(/^coin_back_probability=([+\-])(\d+)%$/); return m && (() => `coin_rate=${m[1] === '+' ? '-' : '+'}${m[2]}%`); }   // 뒷면 확률 +N% = 코인 확률 -N%
   if (op === 'deal_damage') {
+    { const n=normalizeDamageValue(value); if(n!==value){ if(parseDamage(n))return ()=>n; value=n; } }
     if (parseDamage(value)) return null;
     let m;
     if ((m = value.match(/^staged=(.+)$/))) { const f = mexpr(m[1]); return f && ((c, u) => `damage=${Math.max(0, f(c, u))};order=DP→HP`); }   // 3-23: 신의외침(방체 단계별 DP→HP)
