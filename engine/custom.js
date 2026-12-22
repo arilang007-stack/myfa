@@ -31,6 +31,8 @@ function stepHp(x, n) { for (const u of x.B) { if (n <= 0) break; const k = Math
 const named = n => d => d.n === n;
 // 에피소드 1·2의 대지 유닛(M02824)
 const EP12_EARTH = new Set(["U00037", "U00038", "U00039", "U00040", "U00041", "U00042", "U00043", "U00044", "U00045", "U00050", "U00053", "U00058", "U00078", "U00092", "U00093", "U00094", "U00095", "U00104", "U00149", "U00150", "U00151", "U00152", "U00153", "U00154", "U00155", "U00156", "U00157", "U00162", "U00205", "U00206", "U00207", "U00208", "U00209", "U00210", "U00211", "U00212", "U00213", "U00253", "U00254", "U00255", "U00256", "U00257", "U00258", "U00259", "U00260", "U00261", "U00319", "U00320", "U00321", "U00322", "U00324", "U00325", "U00326", "U00327", "U00328", "U00344", "U00347", "U03925"]);
+import CUSTOM_B from './custom_b.js';
+
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
   M00039: x => x.add(x.A.filter(u => x.eq(u, '장비')), { ap: x.me.soul.a.불 || 0 }),
@@ -698,3 +700,6 @@ export const CUSTOM = {
   M03107: x => { const n = x.hand(x.me).length, m = x.handEmpty(x.me), one = k => x.B.find(u => x.eq(u, k)); if (n) x.hp([...new Set([one('야수'), one('장비')])].filter(Boolean), n); if (m) x.hp([...new Set([one('마법'), one('만능')])].filter(Boolean), m); x.hero('퀵폴리모프'); ncsAgain(x, '원샷원킬'); },
   M03109: x => { x.make('샌드가고일', 'next', 1); if (x.me.lp >= 1) x.summonAt(Object.keys(x.S.cards).find(k => x.S.cards[k].n === '바위정령' && x.S.cards[k].rk === 'N'), 'next'); x.hero('빅샌드트랩'); ncsAgain(x, '압도적인힘'); },
 };
+
+// 3-85: 생성·교체 마법 분담 구현
+for (const [k, v] of Object.entries(CUSTOM_B)) if (!CUSTOM[k]) CUSTOM[k] = v;

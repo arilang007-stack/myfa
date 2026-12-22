@@ -2651,11 +2651,13 @@ function cardArg(value, t) {
   if (!GROUPS) return null;
   if (!NAMEID || NAMEID.src !== GROUPS.src) {
     NAMEID = { src: GROUPS.src, m: {} };
-    for (const id of Object.keys(GROUPS.src).sort()) { const d = GROUPS.src[id], k = d.t + '|' + d.n; if (!(k in NAMEID.m)) NAMEID.m[k] = id; }
+    for (const id of Object.keys(GROUPS.src).sort()) {
+      const d = GROUPS.src[id], k = d.t + '|' + d.n; if (!(k in NAMEID.m)) NAMEID.m[k] = id; }
   }
   const parts = value.split(';').map(x => x.trim()).filter(Boolean);
   let name = null;
   for (const p of parts) {
+    if (p === '행동불능') continue;
     let m;
     if ((m = p.match(/^(card|item)=(.+)$/)) || (m = p.match(/^()(.+?)(\s*장착)?$/)) && !/[=]/.test(p)) { if (name) return null; name = m[2].replace(/\s*장착$/, '').replace(/\s+1장$/, '').trim(); }
     else if (/^count=1$/.test(p) || /^to=(맨\s*뒤|last|next|다음\s*위치)$/.test(p) || p === '행동불능' || p === 'scope=양 진영 장비 유닛') continue;
