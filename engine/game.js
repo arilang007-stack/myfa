@@ -160,6 +160,8 @@ function makeUnit(S, P, card, slot) {
   for (const k in card.hadd || {}) u.base[k] = Math.max(0, u.base[k] + card.hadd[k]);
   if (card.hup) u.upd = card.hup;
   if (card.noShadow) u.shGone = [0, 1, 2, 3];
+  if (card.hkills) { u.kills = card.hkills; delete card.hkills; }     // 핸드에서 받은 킬수
+  if (card.raceOv) u.raceOv = card.raceOv;                            // 핸드 카드의 바뀐 종족
   return u;
 }
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)

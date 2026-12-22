@@ -425,6 +425,11 @@ function customApi(S, H, owner, dur, ctx = {}) {
     coinTurn: (L, f) => { for (const u of L) if (live(u) && u.kind === 'U') { const n = {}; for (const k of STATS) { const v = f(u.coin[k], k, u); n[k] = v === undefined ? u.coin[k] : v; } u.coinBack = u.coinBack || u.coin; u.coin = n; const add = u.coinAdd; u.coinEff = add || u.stCoinSet != null ? Object.fromEntries(STATS.map(k => [k, n[k] ? { ...n[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? n[k].n + (add?.[k] || 0))) } : null])) : null; } },
     handExtras: (u, card) => H.handExtras(u, card),
     soulTurn: (u, soul) => { if (!live(u)) return; u.soulBack = u.soulBack || { v: u.soulOv }; u.soulOv = soul; },
+    // 건 카드(src)를 남겨 상태를 검: 그 카드의 states 정의가 쓰임
+    bestow: (L, name, turns, src) => { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, null); },
+    handCoin: h => ({ ...unitStats(S.cards[h.id], { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).coin, ...h.hcoin }),
+    skillEntry: name => { const L = skillLib(S).m[name]; return L ? { name, rows: L.rows, atk: L.atk, left: Infinity, src: null } : null; },
+    prod: L => L.prodOv || S.cards[L.id].prod || { a: {}, t: 0 },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
@@ -461,14 +466,15 @@ function customApi(S, H, owner, dur, ctx = {}) {
 // 상태를 건 카드의 직접 코드 { on_status_start, on_status_end }. x.self = 상태가 걸린 유닛, x.stName, x.state = {left, n, total}
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
 function statusHook(S, H, u, s, key) {
-  const f = s.src && S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key];
+  // 카드별 상태 정의 CUSTOM[id].states[이름] = { start, end } (건 카드 종류와 무관, 다른 카드의 같은 이름 상태에는 영향 없음)
+  const f = s.src && (CUSTOM[s.src]?.states?.[s.name]?.[key === 'on_status_start' ? 'start' : 'end'] || S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key]);
   if (!f) return false;
   const r = unitCustom(S, H, s.src, u.owner, f, { self: u, unit: u, src: s.src, sourceCard: u.card.id === s.src ? u.card : undefined, stName: s.name, state: s });
   return r === 'table' ? r : r !== false;
 }
 function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', S.cards[cardId]?.t === 'U' ? { ...ctx, unitSrc: cardId } : ctx);
-  x.stName = ctx.stName; x.state = ctx.state; x.fromHand = !!ctx.fromHand;
+  x.stName = ctx.stName; x.state = ctx.state;
   x.self = ctx.self || ctx.unit; x.killer = ctx.killer || null; x.why = ctx.why;
   x.other = ctx.other || null; x.fx = ctx.fx || null; x.ap = ctx.ap;   // 전투 시점: 상대 유닛, 이번 공격 정보(fx.bonus·fx.reduce), 자신의 시작 AP
   // 기술 표에 없는 기술을 직접 코드로 부여: 동작은 CUSTOM[cardId].skills[name] = { on_attack, on_attack_post, on_defend, … }. 기본은 그 턴만
@@ -563,7 +569,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   if (custom?.soul && ctx.land && S.cards[cardId]?.t === 'L' && !ctx.eid && !ctx.only) {
     const P = S.players[owner], L = ctx.land;
     // 생성량이 바뀐 지형(일반지형화)은 효과를 잃음. 매직랜드는 한 번의 소울코스트에 맨 앞의 것 하나만(앞 것이 일반지형이 되어도 뒤 것은 다음부터)
-    if (!P.back.includes(L) || L.prodOv || custom.magicLand && P.magicTurn === S.turn) return;
+    if (!P.back.includes(L) || L.prodOv && !L.prodKeep || custom.magicLand && P.magicTurn === S.turn) return;
     if (custom.magicLand) P.magicTurn = S.turn;
     const x = customApi(S, H, owner, 'n_turns:1', ctx);
     x.land = L; Object.assign(x, extraApi(S, H, cardId, owner));
@@ -598,7 +604,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       Object.assign(x, extraApi(S, H, cardId, owner));
       x.srcCard = ctx.sourceCard;
       x.entry = () => x.side.ench?.[x.slot]?.find(e => e.card === ctx.sourceCard) || null;   // 발동 중인 인첸트(깔린 정보: keep·owner)
-      Object.defineProperty(x, 'su', { get: () => { const u = x.side.field[ctx.slot]; return u && u.kind === 'U' ? u : null; } });
+      Object.defineProperty(x, 'su', { get: () => { const u = ctx.slot != null ? x.side.field[ctx.slot] : ctx.slotUnit; return u && u.kind === 'U' ? u : null; } });
       f(x);
       const r = (S.effects[cardId] || [])[0] || [];
       H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
@@ -624,6 +630,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if(row[0]==='activated'&&row[1]===''&&row[2]==='all_enemies'&&row[3]==='set_stats'&&row[4]==='ap=1;hp=1'&&row[5]==='n_turns:1'&&rows.some(r=>r[6]===row[6]&&r[3]==='deal_damage'&&r[4]==='damage=3;order=HP;count=비조롱공격 조커 유닛 수'))
       row=[...row.slice(0,4),'ap=1;hp=1;count=조롱공격 조커 유닛 수',...row.slice(5)];
 
+    if (CUSTOM[cardId]?.skipRow?.(row)) continue;                    // 직접 코드가 대신하는 행
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
@@ -2124,7 +2131,7 @@ const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
 const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
-  return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
+  return x.raceOv||x.eqOv||x.atOv||aff!=null?{...d,...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
 const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
@@ -2736,13 +2743,15 @@ function endStatus(S, H, u, s) {
 }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
 export function statusTick(S, H) {
+  const seen = new Set(), here = u => S.players[u.owner].field[u.slot] === u;   // 상태로 상대 필드에 옮겨 가도 한 번만, 남은 상태도 처리
   for (const i of [S.attacker, 1 - S.attacker]) {
     const P = S.players[i];
     for (let slot = P.field.length - 1; slot >= 0; slot--) {
       const u = P.field[slot];
-      if (!u || u.kind !== 'U') continue;
+      if (!u || u.kind !== 'U' || seen.has(u)) continue;
+      seen.add(u);
       for (const s of [...(u.st || [])]) {
-        if (P.field[slot] !== u) break;
+        if (!here(u)) break;
         if(s.name==='아스지어'){
           for(const k of STATS)if(u.coin[k]){
             const m=u.mods.find(m=>m.s==='coin_'+k&&m.src==='asjier'&&m.until==='perm');
@@ -2761,7 +2770,7 @@ export function statusTick(S, H) {
         if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
-      if (P.field[slot] === u) skillTick(S, H, u);
+      if (here(u)) skillTick(S, H, u);
     }
   }
 }
