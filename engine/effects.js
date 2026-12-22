@@ -321,6 +321,7 @@ export function supported(row, t = null) {
   if (op === 'apply_status') return statusArg(value, dur) ? true : 'value';
   if(op==='remove_status')return value==='status=all'&&dur==='instant'&&TARGETS.has(target)?true:'value';
   if (op === 'grant_skill') { const n = skillArg(value); return n && GRANT_DUR.test(dur) && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[n] || selfGrant(GROUPS.fx, row[6])) ? true : 'value'; }
+  if (op === 'create_card' && (target === 'ally_empty_slot' || target === 'next_ally_field_unit') && magicMakePlan(value)) return true;
   if (op === 'create_card') return CREATE_T.has(target) ? (cardArg(value, 'U') || poolIds(value) ? true : 'value') : 'target';
   if (op === 'transform_card') { const tg = value.match(XFORM_SK); if (tg) return cardArg(tg[1], 'U') && (!GROUPS || !GROUPS.fx || skillLib({ cards: GROUPS.src, effects: GROUPS.fx }).m[tg[2].replace(/기술$/, '')]) ? true : 'value'; return cardArg(value, 'U') ? true : 'value'; }   // 3-23: "카드;기술" = 교체 + 그 기술 부여(펭귄체인지)
   if (op === 'equip_card') return cardArg(value, 'I') ? true : 'value';
@@ -2572,7 +2573,24 @@ function poolIds(value) {
   return ids.length && ids.every(Boolean) ? ids : null;
 }
 // 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
+// 3-45: 'card=마법카드;count=수식' — 필드 빈칸에 마법 카드를 그 수만큼(마법 칸 뒤부터)
+function magicMakePlan(value) {
+  const m = value.match(/^card=([^;]+);count=([^;]+)(;to=(next|next_location|아군 필드 빈 ?공간))?$/);
+  if (!m) return null;
+  const id = cardArg('card=' + m[1], 'M'), f = id && mexpr(m[2]);
+  return f ? { id, f } : null;
+}
 function createCard(S, H, owner, target, value, ctx) {
+  const mk = (target === 'ally_empty_slot' || target === 'next_ally_field_unit') && magicMakePlan(value);
+  if (mk) {
+    const P = S.players[owner], c = condCtx(S, H, owner, ctx, undefined), n = mk.f(c, null);
+    let made = 0;
+    for (let i = (ctx.mslot ?? -1) + 1; i < P.field.length && made < n; i++) if (!P.field[i]) {
+      P.field[i] = { kind: 'M', card: { id: mk.id, k: S.uid++, made: true }, owner: P.i, slot: i, lv: S.cards[mk.id].lv || 0, acted: false, placedTurn: S.turn };
+      H.ev({ e: 'magicMade', p: P.i, id: mk.id, slot: i }); made++;
+    }
+    return made;
+  }
   if (DONGTI.test(value)) { const n = S.players[1 - owner].field.filter(x => x && x.kind === 'U').length, nm = n === 1 ? '객귀' : n <= 3 && n >= 2 ? '원귀' : n === 4 || n === 5 ? '혼백' : null; if (!nm) return 0; value = 'card=' + nm + ';to=다음 위치'; }   // 3-24: 동티
   const pool = poolIds(value), id = ctx.copyId&&S.cards[ctx.copyId]?.t==='U'?ctx.copyId:pool ? pool[Math.floor(S.rng.next() * pool.length)] : cardArg(value, 'U'), P = S.players[owner], F = P.field;
   let slot = -1;
