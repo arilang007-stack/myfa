@@ -2188,7 +2188,7 @@ function pickTargets(S, owner, target, ctx, K, c) {
 // 규칙설명.md 지속상태: 부여 즉시 1번째 발동, 그 뒤 매 소울코스트(다음 턴 맨 처음)마다 발동, 마지막 발동 다음 소울코스트에 해제.
 // 같은 상태는 새것으로 교체, 최대 3개(4번째가 오면 가장 먼저 걸린 것이 사라짐). 공격자 필드 → 방어자 필드, 필드 맨 뒤 유닛부터.
 // 상태 효과 = 상태를 건 카드의 on_status_start/end 행(같은 효과 ID)이 있으면 그것, 없으면 아래 공통 상태 표.
-const ST = s => s.replace(/\s+/g, '').replace(/상태$/, '');
+const ST = s => s.replace(/\s+/g, '').replace(/\(.*\)$/, '').replace(/상태$/, '');   // '중급블라인드(AP-4)' 같은 괄호 설명은 이름에서 뺌
 export const hasStatus = (u, n) => (u.st || []).some(x => x.name === ST(n));
 // 공통 상태(규칙설명.md 지속상태 목록·아이템빌드업). d = 이번 턴 능력치 변화, set = 이번 턴 값 변경, rate = 코인 확률(이번 턴)
 // grow = 발동할 때마다 커지는 감소(질식·한파·지옥의불꽃), end = 해제시
@@ -2223,6 +2223,22 @@ const STATUS = {
   추락: { half: true }, 마력약화: { handMagic: -1 }, 소울링크: {},
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
+  // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
+  하급빙결: { d: { ap: -2, dp: 2, hp: -2 } }, 중급빙결: { d: { ap: -3, dp: 3, hp: -3 } }, 상급빙결: { d: { ap: -4, dp: 4, hp: -4 } },
+  하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 } },
+  만취: { d: { ap: -3, dp: -2, hp: 1 }, rate: 0.2 },
+  중급스트랭스: { d: { ap: 2, hp: 2 } }, 상급스트랭스: { d: { ap: 3, hp: 3 } }, 중급스트렝스: { d: { ap: 2, hp: 2 } }, 상급스트렝스: { d: { ap: 3, hp: 3 } }, 하급스트렝스: { d: { ap: 1, hp: 1 } },
+  감전: { skill: '일반공격', fn: ({ s, add }) => { const n = s.left === Infinity ? 4 : s.left; add('dp', -n); add('hp', -n); } },
+  참: { fn: ({ S, add }) => add('ap', -(S.turn % 10)) },
+  업화: { fn: ({ u, add }) => { if (u.kills) add('hp', -2 * u.kills); } },
+  폭주: { fn: ({ u, add }) => { const n = Math.abs(4 - (u.kills || 0)); add('ap', n); add('hp', n); } },
+  천벌: { fn: ({ H, u, add }) => { const k = u.kills || 0; if (k > 1) for (const st of STATS) { const v = H.stat(u, st); if (v > 0) add(st, Math.ceil(v / k) - v); } } },
+  키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1]][Math.min(4, Math.max(1, s.left)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
+  중급광폭화: { dynamic: 'kills', skill: '광분공격' },
+  라이즈업: { skill: '라이즈업' },
+  야수화: { ability: '야수' }, 마법화: { ability: '마법' },
+  금욕: { fn: ({ S, u }) => { const n = upkeepOf(S, u); if (n > 0) gainSoul(S, u.owner, 'type=무소울;count=+' + n, u); } },
+  정화: { endInto: '순수한영혼' }, 화염영혼: { endInto: '지옥행인' },
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
@@ -2372,6 +2388,8 @@ function fireStatus(S, H, u, s) {
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
     if (D.skill) grantSkill(S, H, u, D.skill, 'n_turns:1', null);
+    if (D.fn) D.fn({ S, H, u, s, add });
+    if (D.ability) u.eqOv = [D.ability];
     if (D.stun) u.acted = true;
     if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
     if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
@@ -2389,6 +2407,7 @@ function endStatus(S, H, u, s) {
   if (s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid))
     runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
   const D = STATUS[s.name];
+  if (D && D.endInto && P.field[u.slot] === u) { const id = cardArg(D.endInto, 'U'); if (id) H.transform(u, id); }
   if (D && D.end === 'vanish' && P.field[u.slot] === u) H.destroy(P, u, 'status');                         // 데스: 소멸(★·▲도)
   if (D && D.end === 'rankdown' && P.field[u.slot] === u) {                                                   // 트랜스랭크: S→A→B→C
     const cd = S.cards[u.card.id], LOW = { S: 'A', A: 'B', B: 'C' }, lo = LOW[cd.rk];
