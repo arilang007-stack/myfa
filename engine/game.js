@@ -266,6 +266,7 @@ export function act(S, a) {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
+      if (c.gear) fxEquip(S, u, c.gear);                            // 3-36: 핸드에서 받은 아이템(아이템전수)
       runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
@@ -540,6 +541,7 @@ function soulCost(S) {
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
+      delete u.eqOv;                                                // 3-36: 그 턴만 바뀐 능력
       u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
   }

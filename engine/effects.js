@@ -53,7 +53,7 @@ export function parseDuration(d) {
 const RUN = new Set(['activated', 'passive', 'on_equip', 'on_summon', 'on_enchant', 'on_status_start', 'on_status_end', 'turn_start', 'on_soul_cost']);
 const TICK = ['turn_start', 'on_soul_cost'];                       // 턴 시작·소울코스트(3-8): 필드 유닛·장착 아이템·백필드 지형
 const COMBAT_T = ['on_attack', 'on_defend', 'on_kill', 'on_damaged', 'on_destroy'];
-const TARGETS = new Set(['enemy_field_unit_highest_level', 'self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'both_sides', 'last_enemy_field_unit', 'last_ally_field_unit',
+const TARGETS = new Set(['enemy_field_unit_highest_level', 'enemy_field_unit_lowest_level', 'self', 'equipped_unit', 'slot_unit', 'all_enemies', 'all_allies', 'both_sides', 'last_enemy_field_unit', 'last_ally_field_unit',
   ...[1, 2, 3, 4, 5].flatMap(n => [`enemy_field_unit_${n}`, `ally_field_unit_${n}`])]);
 
 // 이 행을 지금 엔진이 실행할 수 있나? (지원 범위 집계에도 씀)
@@ -242,6 +242,10 @@ function slotStateBranch(row){
   if(tr!=='on_enchant'||target!=='slot_unit'||op!=='apply_status'||! /^(?:슬롯 유닛 )?상태 (있음|없음)$/.test(cond)||!/^status=(?:하급중독|중급중독|상급중독|망각)(?:,(?:하급중독|중급중독|상급중독|망각))*$/.test(value)||!/^n_turns:[1-9]\d*$/.test(dur))return null;
   return {has:cond.endsWith('있음'),names:value.slice(7).split(','),turns:+dur.slice(8)};
 }
+// 3-36: 필드 유닛 레벨 ±N(그 턴만), 야수 능력 부여(그 턴만)
+const turnLevelRow = r => r[0] === 'activated' && r[3] === 'modify_level' && r[5] === 'n_turns:1' && /^level=\+\d+$/.test(r[4]) && ['all_allies', 'ally_field_unit_1'].includes(r[2]) && (!r[1] || !!parseCond(r[1], false));
+const turnAbilityRow = r => r[0] === 'activated' && r[3] === 'change_race' && r[4] === 'race=야수능력' && r[5] === 'n_turns:1' && ['all_allies', 'all_enemies'].includes(r[2]) && !r[1];
+const attrEquipEndRow = r => r[0] === 'on_status_end' && !r[1] && r[2] === 'self' && r[3] === 'equip_card' && r[4] === '속성별 지정 아이템 장착';
 export function supported(row, t = null) {
   row=canonicalEffectRow(bindGroupCount(row));
   const [trigger, cond, target, op, value, dur, , flags = ''] = row;
@@ -294,6 +298,7 @@ export function supported(row, t = null) {
   if (op === 'modify_hero_point') return target === 'own_player' && heroArg(value) ? true : 'value';
   if (op === 'modify_lp' || op === 'modify_life') return target === 'own_player' && /^(lp|life)=[+\-]\d+$/.test(value) ? true : 'value';
   if (op === 'remove_soul') return target === 'own_player' ? (soulArg(value.replace(/count=(\d)/, 'count=-$1')) ? true : 'value') : 'target';
+  if (turnLevelRow(row) || turnAbilityRow(row)) return true;
   if (op === 'modify_level') return target === 'self' && /^level=[+\-]\d+$/.test(value) ? true : 'value';
   if (op === 'generate_soul') return target === 'own_player' ? (soulArg(value) ? true : 'value') : 'target';
   if (op === 'modify_upkeep') return target === 'self' ? (upkeepArg(value) ? true : 'value') : 'target';
@@ -307,6 +312,7 @@ export function supported(row, t = null) {
     return true;
   }
   if (op === 'deal_damage') return parseDamage(value) ? true : 'value';
+  if (attrEquipEndRow(row)) return true;
   if (op === 'destroy') return /^(|count=1|상대 유닛 파괴|자신 파괴|targets=레벨이 아군 핸드 카드 수와 같은 적군 유닛 전체|selection=턴 수를 HP로 나눈 나머지가 0인 적군 유닛 전체|targets=조건을 만족하는 아이템 장착 적군 유닛)$/.test(value) ? true : 'value';
   if (op === 'remove_ability') return target === 'self' && (/섀도우/.test(value) || (ST_T.includes(trigger) && value === '능력 제거' && dur === 'instant')) ? true : 'operation';
   if (op === 'modify_coin' && /^coin=\+\d+$/.test(value) && dur === 'n_turns:1' && ['activated','on_soul_cost'].includes(trigger)) return true;   // 3-29: 그 턴만 코인 개수 +N
@@ -336,6 +342,7 @@ export function resolveTargets(S, owner, target, ctx) {
   if (target === 'all_allies') return units(me);
   if (target === 'both_sides') return [...units(me), ...units(foe)];   // 3-19: 양 진영 필드 유닛 전부
   if (target === 'last_enemy_field_unit') return units(foe).slice(-1);
+  if (target === 'enemy_field_unit_lowest_level') { const L = units(foe); return L.length ? [L.reduce((a, b) => (b.lv < a.lv ? b : a))] : []; }
   if (target === 'enemy_field_unit_highest_level') { const L = units(foe); return L.length ? [L.reduce((a, b) => (b.lv > a.lv ? b : a))] : []; }   // 3-35: 같은 레벨이면 앞쪽
   if (target === 'last_ally_field_unit') return units(me).slice(-1);
   if (target === 'opponent') return ctx.foe ? [ctx.foe] : [];
@@ -379,6 +386,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
     if(swordStatusPlan(row)||equipRuleVariant(row))continue; // 상태 틱에서만 처리하여 중복 장착 방지
     if (row[0] === 'turn_start' && SECOND.test(row[1])) continue;     // 2차 강화: secondBoost가 처리
+    if (attrEquipEndRow(row)) { const u = ctx.self, id = u && attrItem(S, u), ok = !!(id && S.players[u.owner].field[u.slot] === u); if (ok) H.equip(u, id); H.ev({ e: 'effect', id: cardId, eff: row[6], op: row[3], n: ok ? 1 : 0 }); continue; }
     const eid = row[6], ok = supported(row, S.cards[cardId].t === 'M' && (row[3] === 'add_bonus_damage' || row[0] === 'turn_start') ? 'M' : null);
     if (ok !== true) { H.ev({ e: 'skip', id: cardId, eff: eid, op: row[3], why: ok }); step[eid] = { skipped: true }; continue; }
     const [, cond, target, op, value, dur] = row;
@@ -548,6 +556,8 @@ function apply(S, H, u, op, value, dur, ctx) {
   }
   if (op === 'replace_skill') { if (u.sealed !== 'perm') u.sealed = 'turn'; H.ev({ e: 'sealed', p: u.owner, slot: u.slot }); return; }   // 3-24: 기억상실(마법): 그 턴만 특수기술을 일반공격으로
   if (op === 'grant_skill') { if (!UNIV.test(value)) grantSkill(S, H, u, skillArg(value), dur, ctx.src); return; }
+  if (op === 'modify_level' && dur === 'n_turns:1') { if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(0, u.lv + +value.split('=')[1]); H.ev({ e: 'level', p: u.owner, slot: u.slot, lv: u.lv }); return; }   // 3-36: 그 턴만
+  if (op === 'change_race' && value === 'race=야수능력') { u.eqOv = ['야수']; H.ev({ e: 'race', p: u.owner, slot: u.slot, race: '야수능력' }); return; }   // 3-36: 그 턴만 야수 능력
   if (op === 'modify_level') { u.lv = Math.max(0, u.lv + +value.split('=')[1]); H.ev({ e: 'level', p: u.owner, slot: u.slot, lv: u.lv }); return; }   // 레벨(유소울) 영구 증감(3-8)
   if (op === 'remove_ability' && value === '능력 제거') {
     if (!u.noAbility) { u.noAbility=true; synergy(S,null); H.ev({e:'abilityGone',p:u.owner,slot:u.slot}); }
@@ -864,7 +874,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
       c.fx.bonus+=n;
     }};
   }
-  if (/^(|HP\s*직접\s*공격|DP\s*무시\s*후\s*HP\s*직접\s*공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
+  if (/^(|HP\s*직접\s*공격|DP\s*무시\s*후\s*HP\s*직접\s*공격|DP\s*무시,\s*HP\s*직접\s*공격|dp=무시)$/.test(value) && (op === 'ignore_dp' || (op === 'pierce_dp' && value)))
     return { phase: 'pre', run: c => { c.fx.ignoreDp = true; } };
   if (op === 'pierce_dp' || op === 'set_attack_power' || op === 'ignore_dp') {
     let f; value = value.replace(/^attack_power=/, '');
@@ -993,6 +1003,10 @@ export function combatRule(row) {
   const r = buildRule(row); ruleCache.set(row, r); return r;
 }
 // 3-35: 전투 기술 묶음(소울링크 부활·튜터·상태 제거·장착)
+// 속성별 정해진 아이템(카드 글). 속성 = 기술을 가진 유닛 자신의 속성
+const ATTR_ITEM = { 암흑: '조커의마스크', 불: '번자켓', 물: '인어선수상', 숲: '마지막잎새', 금속: '헤비엑스', 대지: '거인의벨트', 빛: '샤이닝플라워' };
+const ATTR_V = '속성별 지정 아이템 장착';
+const attrItem = (S, u) => cardArg(ATTR_ITEM[S.cards[u.card.id].at] || '', 'I');
 const TUTOR_C = '아군 핸드 슬롯 1번 카드가 유닛';
 function rule335(row) {
   const [trigger, cond, target, op, value, d] = row;
@@ -1014,6 +1028,23 @@ function rule335(row) {
       if (!rows.length) return 0;
       h.gsk = { name, rows, atk: rows.some(r => r[0] === 'on_attack' || r[0] === 'on_kill'), both: true, left: Infinity, src: null }; return 1;
     }, 'pre');
+  if (trigger === 'on_destroy' && !cond && target === 'ally_hand_unit_one' && op === 'equip_card' && value === ATTR_V)
+    return own((c, me) => {
+      const id = attrItem(c.S, me), h = handCards(c.S.players[me.owner]).find(x => c.S.cards[x.id].t === 'U'); if (!id || !h) return 0;
+      h.gear = id; return 1;
+    });
+  if ((trigger === 'on_kill' || trigger === 'on_attack') && target === 'self' && op === 'equip_card') {
+    const m = value.match(/^card=([^;]+)(;장착 후 일러스트 변경)?$/), id = m && cardArg(m[1], 'I');
+    if (id && (trigger === 'on_kill' && /^적 1 파괴시$/.test(cond) && d === 'while_equipped' || trigger === 'on_attack' && cond === 'AP 1 이상 공격' && d === 'instant'))
+      return own((c, me, H) => { if (me.item?.id === id) return 0; H.equip(me, id); return 1; }, 'post', trigger === 'on_attack');
+  }
+  if (trigger === 'on_destroy' && target === 'enemy_backfield_terrain' && op === 'destroy' && !cond && d === 'instant' && (value === 'count=1;condition=유소울 미생성' || value === '적 백필드 지형 중 유소울을 생성하지 않는 지형 1 파괴'))
+    return own((c, me, H) => {
+      const F = c.S.players[1 - me.owner], i = F.back.findIndex(L => !Object.values(c.S.cards[L.id].prod?.a || {}).some(n => n > 0));
+      if (i < 0) return 0; const [L] = F.back.splice(i, 1); F.grave.push(L); H.ev({ e: 'landGone', p: F.i, id: L.id }); synergy(c.S, null); return 1;
+    });
+  if (trigger === 'on_destroy' && target === 'opponent' && op === 'apply_status' && value === 'status=표적' && d === 'n_turns:3' && cond === '적 필드에 표적상태 보유 유닛 없음')
+    return { ...own((c, me, H) => { const t = c.foe; if (!t || fieldU(c.S.players[t.owner]).some(x => hasStatus(x, '표적'))) return 0; giveStatus(c.S, H, t, '표적', 3, c.src, c.eid); return 1; }), needFoe: true };
   if (trigger === 'on_attack' && target === 'opponent' && op === 'remove_status' && (value === 'status=해당 상태' && d === 'permanent' || value === '해당 상태 제거' && d === 'permanent' || value === 'status=전체' && d === 'instant') && /^AP ≥ 1(; 적 유닛이 상태보유 유닛)?$|^AP 1 이상(, 적 유닛이 상태보유| 공격)?$/.test(cond))
     return { ...own((c, me, H) => {
       const t = c.foe; if (!t?.st?.length) return 0;
@@ -1804,7 +1835,7 @@ const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
 const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
-  return x.raceOv||aff!=null?{...d,...(x.raceOv?{race:x.raceOv}:{}),...(aff!=null?{aff}:{})}:d;
+  return x.raceOv||x.eqOv||aff!=null?{...d,...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
 const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
@@ -1901,6 +1932,7 @@ function stateCondition(text,withTarget){
   };
 }
 const COND_RULES = [
+  [/^아군핸드또는필드에"리라텐위자드"존재$/, () => Ck(c => [...handCards(c.me), ...fieldU(c.me).map(u => u.card)].some(h => c.S.cards[h.id].n === '리라텐위자드'))],   // 3-36
   // ---- 3-31: 슬롯 유닛의 기술·상태를 보는 인첸트 조건(자신(self)이 없어 늘 거짓이던 것) ----
   [/^(?:슬롯)?(저주공격|노화공격)보유$/, m => F((c, u) => skNameOf(c, u) === m[1])],
   [/^(저주공격)아님$/, m => F((c, u) => skNameOf(c, u) !== m[1])],
@@ -2174,6 +2206,7 @@ const STATUS = {
   행동불능: { stun: true },
   스턴: { stun: true },
   추락: { half: true }, 마력약화: { handMagic: -1 }, 소울링크: {},
+  표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
 };
 // value/duration → {name, turns}. turns: Infinity = 무한
@@ -2324,6 +2357,7 @@ function fireStatus(S, H, u, s) {
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
     if (D.stun) u.acted = true;
+    if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
     if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
     if (D.handMagic) { const n = handCards(S.players[u.owner]).filter(h => ['M', 'E'].includes(S.cards[h.id].t)).length; if (n) { add('ap', D.handMagic * n); add('hp', D.handMagic * n); } }
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });

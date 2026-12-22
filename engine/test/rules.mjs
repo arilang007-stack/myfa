@@ -5181,4 +5181,18 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('튜터', P.hand[0].gsk?.name, '방어이용');
   eq('듀얼 무료', [E.freeEquip(S, { card: { id: 'U07018' }, lv: 1 }, { lv: 3, cost: { a: { 암흑: 1, 물: 1 }, t: 3 } }), E.freeEquip(S, { card: { id: 'U07018' }, lv: 9 }, { lv: 2, cost: { a: { 암흑: 2 }, t: 2 } })], [true, false]);
 }
+// 3-36: 속성 아이템 전수·표적 이동·그 턴 레벨
+{
+  const E = await import('../effects.js');
+  const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects);
+  const H = { ev: () => {}, stat: (x, k) => stat(x, k) };
+  put(S, 0, 'V', 0); put(S, 0, 'U', 1);
+  const P = S.players[0], a = P.field[1];
+  E.giveStatus(S, H, a, '표적', 3, 'x', 'x'); eq('표적 맨 앞', P.field[0] === a, true);
+  a.card = { id: 'U05651', k: 1 }; P.hand = [card('U'), null, null, null, null, null];
+  E.runSkills(S, H, a, null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: -1 });
+  eq('아이템전수(불)', C[P.hand[0].gear]?.n, '번자켓');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
