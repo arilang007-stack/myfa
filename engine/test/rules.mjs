@@ -5161,4 +5161,24 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('축지법', run('M00647', 'activated').last, true);
   eq('리제너레이션', run('E00056', 'on_enchant').top, 'U');
 }
+// 3-35: 추락·상태 제거·소울링크 부활·튜터·듀얼 무료·포춘오오라
+{
+  const E = await import('../effects.js');
+  const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json');
+  const S = setup(); S.cards = { ...C, ...T }; S.effects = FX; initCards(S.cards, S.effects);
+  const H = { ev: () => {}, stat: (x, k) => stat(x, k), summon: (P, id, slot, o) => { P.field[slot] = { kind: 'U', card: { id }, slot, owner: P.i, acted: !!o.stun, mods: [], base: { ap: 0, dp: 0, hp: 1 }, sym: {}, coin: {}, dmg: 0, lv: 1 }; } };
+  put(S, 0, 'U', 0); put(S, 0, 'V', 1);
+  const P = S.players[0], a = P.field[0], b = P.field[1];
+  b.lv = 3; eq('최고레벨 대상', E.resolveTargets(S, 1, 'enemy_field_unit_highest_level', {})[0] === b, true);
+  E.giveStatus(S, H, a, '추락', 2, 'x', 'x'); eq('추락 절반', stat(a, 'hp'), 4);
+  const run = (me, foe, t) => E.runSkills(S, H, me, foe, t, null, { ap0: new Map(), lost: new Map(), foeSlot: foe?.slot ?? -1 });
+  act(S, { t: 'ready' }); put(S, 1, 'U', 0); const f = S.players[1].field[0];
+  f.st = [{ name: '소울링크', left: 2 }];
+  b.card = { id: 'U07630', k: 1 }; P.field[1] = null; P.grave.push(b.card); run(b, f, ['on_destroy']);
+  eq('소울링크 부활', [P.field[1]?.card.id, P.field[1]?.acted, P.grave.length], ['U07630', true, 0]);
+  a.card = { id: 'U04188', k: 2 }; a.st = []; f.card = { id: 'U03346', k: 3 }; P.hand[0] = card('U'); run(a, f, ['on_defend']);
+  eq('튜터', P.hand[0].gsk?.name, '방어이용');
+  eq('듀얼 무료', [E.freeEquip(S, { card: { id: 'U07018' }, lv: 1 }, { lv: 3, cost: { a: { 암흑: 1, 물: 1 }, t: 3 } }), E.freeEquip(S, { card: { id: 'U07018' }, lv: 9 }, { lv: 2, cost: { a: { 암흑: 2 }, t: 2 } })], [true, false]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

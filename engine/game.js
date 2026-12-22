@@ -147,6 +147,7 @@ function makeUnit(S, P, card, slot) {
   // 핸드에서 받은 변경(3-12, 12-10 확정): 필드에 올린 그 턴까지 유지(영구라고 적힌 것은 계속)
   for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
+  if (card.gsk) u.gsk = { ...card.gsk };                            // 3-35: 핸드에서 받은 기술(튜터)
   if(card.episodeBack){
     u.handUp=card.episodeUp||0;
     if(card.episodeBack.perm&&card.episodeBack.lv!=null)u.lvBack=card.episodeBack.lv;
