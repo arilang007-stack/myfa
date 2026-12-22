@@ -358,6 +358,15 @@ export function resolveTargets(S, owner, target, ctx) {
 
 // ---------- 실행 ----------
 // hooks: { ev(e), destroy(P, u, why), stat(u,k) } — game.js가 넘김
+// 3-39: 상대에게 건 상태의 설명 행('중급망각 | enemy_field_unit_1 | 코인 변경')은 상태에 걸린 유닛 자신에게 적용한다
+const FOE_TARGET = /^(opponent|enemy_field_unit_(\d|one|highest_level|lowest_level)|last_enemy_field_unit|all_enemies)$/;
+function statusSelfRow(row, rows, name) {
+  const [tr, cond, target, op] = row;
+  if (tr !== 'on_status_start' && tr !== 'on_status_end') return row;
+  if (!FOE_TARGET.test(target) || !['modify_stats', 'set_stats', 'modify_coin', 'grant_skill', 'replace_skill'].includes(op) || !cond.replace(/\s+/g, '').includes(name)) return row;
+  const applied = rows.some(a => a[3] === 'apply_status' && a[6] === row[6] && FOE_TARGET.test(a[2]) && a[4].split(';')[0] === 'status=' + name);
+  return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
+}
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const rows = (S.effects && S.effects[cardId]) || [];
@@ -371,6 +380,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   }
   for (let ri = 0; ri < rows.length; ri++) {
     let row = canonicalEffectRow(bindGroupCount(rows[ri]));
+    if (ctx.stateApp && ctx.stName) row = statusSelfRow(row, rows, ctx.stName);
     if(row[0]==='activated'&&row[3]==='modify_stats'&&row[5]==='n_turns:1'&&rows.some(r=>r[6]===row[6]&&r[3]==='replace_skill'&&r[4]==='skill=일반공격;count=아군 핸드/필드 대지속성 유닛 수')){
       if(row[2]==='enemy_field_unit_1'&&row[4]==='ap=-적 필드 유닛 수;dp=-적 필드 유닛 수;hp=-적 필드 유닛 수')row=[...row.slice(0,4),row[4]+';scope=앞 단계 대상',...row.slice(5)];
       if(row[2]==='ally_field_unit_1'&&row[4]==='ap=+적 필드 유닛 수;hp=+적 필드 유닛 수')row=[...row.slice(0,4),row[4]+';scope=첫 대지 유닛',...row.slice(5)];
@@ -2335,7 +2345,7 @@ function fireStatus(S, H, u, s) {
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
-  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid && !(s.name === '스턴' && /^스턴 ?상태$/.test(r[1]))) : [];   // 3-39: '스턴상태' 행은 상태 설명(실제 적용은 STATUS)
+  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
   if (rows.length) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
   else if (STATUS[s.name]) {
     const D = STATUS[s.name], add = (k, v, set) => { const m = { s: k, until: 'turn', src: 'st' }; if (set) m.set = v; else m.d = v; if (set && k === 'hp') u.dmg = 0; u.mods.push(m); };

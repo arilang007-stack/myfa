@@ -5229,5 +5229,8 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   put(S, 0, 'V', 1); const v = S.players[0].field[1], c = ['ap', 'dp', 'hp'].map(k => stat(v, k));
   E.giveStatus(S, H, v, '스턴', 2, 'U07051', 'X00162');
   eq('본골렘이 건 스턴은 대상 자신에게', ['ap', 'dp', 'hp'].map((k, i) => stat(v, k) - c[i]), [-2, -1, -2]);
+  act(S, { t: 'ready' }); put(S, 1, 'U', 0); const w = S.players[1].field[0], d = stat(u, 'ap'), e = stat(w, 'ap');
+  E.giveStatus(S, H, w, '하급중독', 2, 'U07664', 'X00181');
+  eq('건 쪽 유닛은 그대로, 중독된 유닛만 감소', [stat(u, 'ap') - d, stat(w, 'ap') - e], [0, -1]);
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
