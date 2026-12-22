@@ -2411,6 +2411,7 @@ function swordStatusPlan(row){
   if(!m)return null;
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
+const SWORD_CALL = { 암흑: '데모닉나이트', 불: '자일', 물: '블루맨', 숲: '킬러픽시', 금속: '전장의광전사', 대지: '오크', 빛: '선더스피어맨' };
 const STATUS = {
   새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
@@ -2445,6 +2446,12 @@ const STATUS = {
   } },
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
+  // 3-106: 카드 글(★)에 뜻이 적힌 상태
+  속박: { back: true },   // 매턴 소울코스트시에 필드 맨 뒤로 이동
+  검의부름: { end: 'swordCall' },   // 해제시 유닛 속성에 따른 2레벨 유닛을 아군 필드 빈공간에 소환
+  환청: { fn: ({ H, u, add }) => { const a = Math.max(0, H.stat(u, 'ap')), h = Math.max(0, H.stat(u, 'hp')); add('ap', h, true); add('hp', a, true); } },   // 공체를 서로 바꾼다
+  고독: { end: 'lonely' },   // 해제시 자신을 제외한 아군 필드 유닛 전부 파괴
+  돌연변이: { fn: ({ s, add }) => { const n = (s.total === Infinity ? 1 : s.total) * 2; add('ap', n); add('hp', n); }, end: 'mutant' },   // 유지턴×2만큼 공체 증가, 해제시 1턴간 AP-2/DP-2
   // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
   하급빙결: { d: { ap: -2, dp: 2, hp: -2 } }, 중급빙결: { d: { ap: -3, dp: 3, hp: -3 } }, 상급빙결: { d: { ap: -4, dp: 4, hp: -4 } },
   하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 } },
@@ -2632,6 +2639,7 @@ function fireStatus(S, H, u, s) {
     if (D.ability) u.eqOv = [D.ability];
     if (D.stun) u.acted = true;
     if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; F[u.slot] = null; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
+    if (D.back) { const F = S.players[u.owner].field, last = F.findLastIndex(Boolean); if (F[u.slot] === u && u.slot !== last) { const from = u.slot; F[from] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = from; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } H.ev({ e: 'fieldMove', p: u.owner, from, to: u.slot }); synergy(S, null); } }
     if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
     if (D.handMagic) { const n = handCards(S.players[u.owner]).filter(h => ['M', 'E'].includes(S.cards[h.id].t)).length; if (n) { add('ap', D.handMagic * n); add('hp', D.handMagic * n); } }
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
@@ -2654,6 +2662,9 @@ function endStatus(S, H, u, s) {
     const id = lo && Object.keys(S.cards).find(k => S.cards[k].t === 'U' && S.cards[k].n === cd.n && S.cards[k].rk === lo);
     if (id) { H.transform(u, id); const nu = P.field[u.slot]; if (nu && nu !== u && lo !== 'C') giveStatus(S, H, nu, '트랜스랭크', 5, null, null); }
   }
+  if (D && D.end === 'swordCall' && P.field[u.slot] === u) { const n = SWORD_CALL[cdOf({ S }, u).at], slot = P.field.findIndex(x => !x), id = n && cardArg(n, 'U'); if (id && slot >= 0) H.summon(P, id, slot, {}); }
+  if (D && D.end === 'lonely' && P.field[u.slot] === u) for (const v of fieldU(P)) if (v !== u && P.field[v.slot] === v && !hpProtected(v)) H.destroy(P, v, 'status');
+  if (D && D.end === 'mutant' && P.field[u.slot] === u) u.mods.push({ s: 'ap', d: -2, until: 'turn', src: 'st' }, { s: 'dp', d: -2, until: 'turn', src: 'st' });
   if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈
 }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터

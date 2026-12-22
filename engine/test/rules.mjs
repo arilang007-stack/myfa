@@ -5323,4 +5323,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   put(S, 0, 'ZZ', 0);
   eq("직접 코드가 'table'이면 공통 상태 표", stat(S.players[0].field[0], 'ap'), 3);
   delete CUSTOM.ZZ; }
+// 3-106: 카드 글에 뜻이 적힌 상태
+{ const {giveStatus,statusTick}=await import('../effects.js'); const H={ev(){},stat,destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);},summon:(P,id,slot)=>{const v={kind:'U',card:{id,k:k++},slot,owner:P.i,base:{ap:1,dp:0,hp:3},sym:{ap:'',dp:'',hp:''},coin:{},mods:[],dmg:0,lv:2,kills:0};P.field[slot]=v;return v;}};
+  const S=setup(); initCards(S.cards,{}); S.effects={}; put(S,0,'U',0); put(S,0,'U',1); const [a,b]=S.players[0].field;
+  giveStatus(S,H,a,'속박',1,null,null); eq('속박: 맨 뒤로 이동',[S.players[0].field.indexOf(a)>S.players[0].field.indexOf(b),a.slot===S.players[0].field.indexOf(a)],[true,true]);
+  const ap=stat(b,'ap'),hp=stat(b,'hp'); giveStatus(S,H,b,'환청',1,null,null); eq('환청: 공체 교환',[stat(b,'ap'),stat(b,'hp')],[hp,ap]);
+  b.mods=[]; b.st=[]; giveStatus(S,H,b,'돌연변이',2,null,null); eq('돌연변이: 유지턴×2 증가',[stat(b,'ap')-ap,stat(b,'hp')-hp],[4,4]);
+  b.mods=[]; b.st=[]; giveStatus(S,H,b,'고독',1,null,null); S.attacker=0; statusTick(S,H); eq('고독: 해제시 다른 아군 파괴',[S.players[0].field.includes(a),S.players[0].field.includes(b)],[false,true]); }
+{ const {giveStatus,statusTick}=await import('../effects.js'); const real=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))); const S=setup(); const C=real.cards||real; initCards(S.cards,{}); S.effects={}; put(S,0,'U',0); const u=S.players[0].field[0]; S.cards={...S.cards,...C}; u.card={id:'U00329',k:k++}; initCards(S.cards,{});
+  const made=[]; const H={ev(){},stat,destroy(){},summon:(P,id,slot)=>{made.push(S.cards[id].n);return null;}};
+  giveStatus(S,H,u,'검의부름',1,null,null); S.attacker=0; statusTick(S,H);
+  const want={암흑:'데모닉나이트',불:'자일',물:'블루맨',숲:'킬러픽시',금속:'전장의광전사',대지:'오크',빛:'선더스피어맨'}[S.cards.U00329.at];
+  eq('검의부름: 해제시 속성별 유닛 소환',made,want?[want]:[]); }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
