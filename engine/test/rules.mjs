@@ -5142,4 +5142,23 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k) }, 'I01694', 0, ['passive'], { unit: u, src: 'I01694' });
   eq('아쿠아에이드', [stat(u, 'ap'), stat(u, 'dp'), stat(u, 'hp')], [4, 1, 9]);
 }
+// 3-34: 유닛 단순 이동(핸드·덱·필드 뒤)
+{
+  const C = JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url))), F = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const run = (id, trig, full = false) => {
+    const S = newGame({ cards: { ...C, ...T }, decks: [Array(40).fill('L'), Array(40).fill('L')], effects: F, seed: 7 });
+    const mkU = slot => ({ kind: 'U', card: { id: 'U', k: slot + 1 }, slot, base: { ap: 1, dp: 0, hp: 9 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, kills: 0, owner: 0, lv: 1, summonTurn: 0 });
+    const P = S.players[0], a = mkU(0), b = mkU(1); P.field[0] = a; P.field[1] = b;
+    P.hand = Array(6).fill(null); if (full) P.hand = Array.from({ length: 6 }, (_, i) => ({ id: 'L', k: 100 + i }));
+    S.players[1].hand = Array(6).fill(null);
+    const n = P.deck.length;
+    runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k) }, id, 0, [trig], { src: id, slotUnit: a });
+    return { gone: P.field[0] !== a, last: P.field[1] === a, mine: handCards(P).filter(h => h.id === 'U').length, foe: handCards(S.players[1]).filter(h => h.id === 'U').length, deck: P.deck.length - n, top: P.deck[0]?.id };
+  };
+  eq('히어로슬라이', [run('M00367', 'activated').mine, run('M00367', 'activated', true).gone], [1, false]);
+  eq('버려진아이', run('M00398', 'activated').foe, 1);
+  eq('마지막이별', run('M01899', 'activated').deck, 1);
+  eq('축지법', run('M00647', 'activated').last, true);
+  eq('리제너레이션', run('E00056', 'on_enchant').top, 'U');
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

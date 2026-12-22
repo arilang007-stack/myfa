@@ -1534,7 +1534,9 @@ function buildRule(row) {
   }
   if(op==='destroy'&&target==='all_enemies'&&value==='조건 일치 적군 필드 유닛 전체'&&cond.replace(/\s+/g,'')==='적군필드유닛레벨=자신유지비')value='';
   if(target==='enemy_hand_card_one'&&(op==='destroy'||op==='discard_card')&&/^적핸드카드1$/.test(value.replace(/\s+/g,'')))value='count=1';
-  const atoms = cond.replace(/\s+/g, '').split(/[;,]/).map(condAtom);
+  // 3-33: '자신 파괴'는 on_destroy 발동시점을 되풀이한 설명이라 조건에서 뺌
+  const parts = cond.replace(/\s+/g, '').split(/[;,]/).filter(x => !(trigger === 'on_destroy' && /^자신파괴(시)?$/.test(x)));
+  const atoms = (parts.length ? parts : ['']).map(condAtom);
   if (atoms.some(a => !a)) return 'condition';
   if (atoms.some(a => a.tf) && !/^all_/.test(target) && !HANDT.test(target)) return 'condition';
   if (op === 'create_card' && poolIds(value) && (target === 'own_player' || target === 'next_ally_field_unit')) {   // 3-16: 후보 목록에서 무작위 생성(자신 파괴시 등)
@@ -3438,8 +3440,40 @@ function slotEnchantKeep(S,u,owner,src){
   const e=S.players[u.owner].ench[u.slot]?.at(-1);
   return e?.owner===owner&&e.card.id===src&&Number.isInteger(e.keep)&&e.keep>0?e.keep:null;
 }
+// 3-34: 유닛 한 장을 핸드·덱·필드 뒤로 옮기는 단순 이동. 표에 적힌 값만 지원(문구를 넓게 해석하지 않음).
+const MOVE_ALLY1 = {
+  'to=아군 핸드 빈 공간':'hand', '아군 핸드로 이동':'hand', '아군 핸드 빈공간1':'hand', '아군 핸드 빈공간':'hand',
+  'to=적 핸드':'foeHand', '적 핸드 빈공간1':'foeHand', '아군 덱 맨 아래':'deckBottom',
+  'from=아군 필드 유닛1;to=아군 필드 맨 뒤':'back', '아군 필드 맨 뒤; 행동가능':'backReady',
+};
+function simpleMove(row) {
+  const [tr, cond, target, op, value, dur] = row;
+  if (op !== 'move_card' || cond || dur !== 'instant') return null;
+  if (tr === 'activated' && target === 'ally_field_unit_1') return MOVE_ALLY1[value] || null;
+  if (tr === 'on_enchant' && target === 'slot_unit' && value === 'to=아군 덱 맨 위') return 'deckTop';
+  return null;
+}
+function runSimpleMove(S, H, to, u) {
+  const no = { ok: false, n: 0, killed: 0 }; if (!u || u.kind !== 'U') return no;
+  const P = S.players[u.owner], F = P.field; if (F[u.slot] !== u) return no;
+  if (to === 'back' || to === 'backReady') {
+    const last = F.findLastIndex(Boolean); for (let i = u.slot; i < last; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; }
+    F[last] = u; u.slot = last;
+    if (to === 'backReady') { u.acted = false; u.st = (u.st || []).filter(x => x.name !== '행동불능'); }
+  } else {
+    const D = to === 'foeHand' ? S.players[1 - u.owner] : P;
+    if ((to === 'hand' || to === 'foeHand') && handFull(D)) return no;      // 핸드가 가득 차면 그대로(추정)
+    F[u.slot] = null;
+    if (u.item) { P.grave.push(u.item); H.ev({ e: 'itemGone', p: P.i, id: u.item.id }); }   // 장착 아이템은 주인 소각장(추정)
+    const h = { id: u.card.id, k: S.uid++ };
+    if (to === 'deckTop') D.deck.unshift(h); else if (to === 'deckBottom') D.deck.push(h); else handAdd(D, h);
+    H.ev({ e: to.startsWith('deck') ? 'toDeck' : 'bounce', p: D.i, id: h.id });
+  }
+  synergy(S, null); return { ok: true, n: 1, killed: 0 };
+}
 function boardAction(row) {
   const [trigger, cond, target, op, value, dur] = row;
+  if (simpleMove(row)) return 'simpleMove';
   if(trigger==='activated'&&target==='enemy_player'&&op==='remove_soul'&&dur==='instant'){
     if(!cond&&/^type=무소울;count=-\d+;when=next_turn$/.test(value))return 'enemyNextNeutralFixed';
     if(cond==='감소량=적 핸드 유닛 중 최고 유지비'&&value==='type=무소울;count=-(적 핸드 최고 유지비);when=next_turn')return 'enemyNextNeutralUpkeep';
@@ -3685,6 +3719,7 @@ function boardAction(row) {
 function runBoardAction(S, H, owner, row, c, ctx) {
   const action = boardAction(row); if (!action) return null;
   const me = S.players[owner], foe = S.players[1 - owner];
+  if (action === 'simpleMove') return runSimpleMove(S, H, simpleMove(row), row[2] === 'slot_unit' ? c.slotUnit : fieldU(me)[0]);
   let n = 0;
   if(action.startsWith('enemyNextNeutral')){
     if(action==='enemyNextNeutralFixed')n=Number(row[4].match(/count=-(\d+)/)[1]);
