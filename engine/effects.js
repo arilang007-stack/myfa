@@ -2011,6 +2011,8 @@ const COND_RULES = [
   [/^(상태보유유닛|대상상태보유|상태보유)$/, () => F((c, u) => (u.st || []).length > 0)],
   [/^(대상유닛|마법대상유닛이)?(.+?)(종족|소속)(유닛)?$/, m => known(m[2], m[3]) && F((c, u) => inGroup(cdOf(c, u), m[2], m[3]))],
   // ---- 자신이 그 상태를 가지고 있음(3-8) ----
+  [/^\+코인보유$/, () => F((c, u) => ['ap','dp','hp'].some(k => u.coin?.[k]?.op === '+' && u.coin[k].n > 0))],   // 3-30: 구름위다리(상태 이름이 아니라 + 코인)
+  [/^아군빛속성유닛1,2,3중-코인만보유한유닛$/, () => F((c, u) => { const k = Object.values(u.coin || {}).filter(x => x && x.n > 0); return cdOf(c, u).at === '빛' && c.me.field.filter(x => x && x.kind === 'U').indexOf(u) < 3 && k.length > 0 && k.every(x => x.op === '-'); })],
   [/^(status=|상태=)([^;,]+)$/, m => Ck(c => !!c.self && hasStatus(c.self, m[2]))],
   [/^(.+?)상태(유지중|보유)?$/, m => !/[=<>≥≤]|적|아군|필드|유닛|핸드|소각장|대상|자신|없/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],
   [/^(.+?)보유$/, m => !/[=<>≥≤]|상태|기술|능력|아이템|유닛|적|아군|필드|핸드|소각장|대상|자신/.test(m[1]) && Ck(c => !!c.self && hasStatus(c.self, m[1]))],

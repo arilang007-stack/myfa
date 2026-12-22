@@ -5106,4 +5106,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  const turn=()=>{const t=S.turn;for(let n=0;n<4&&S.turn===t;n++)act(S,{t:'ready'});return u.mods.map(m=>m.s+m.d+(m.fresh?'!':'')).sort();};
  eq('3-29 지형 코인 유지, 누적 없음',[turn(),turn()],[['coin_ap1','coin_hp1'],['coin_ap1','coin_hp1']]);
 }
+// 3-30 구름위다리: +코인 유닛 +10%, -코인만 있는 유닛 -10%
+{
+ const real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
+ const S=setup();S.cards={...T,U:{...T.U,st:'3 / 2 / 9',coin:'+C1 / 0 / 0',at:'빛'},V:{...T.V,coin:'-C1 / 0 / 0',at:'빛'},K:{...T.K,coin:'+C1 / 0 / 0',at:'불'},L2:{...T.L,n:cards.L00172.n,ps:'매직랜드'}};initCards(S.cards,real);S.effects={L2:real.L00172};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'K',2);S.players[0].back=[card('L2'),card('L')];
+ const t=S.turn;for(let n=0;n<4&&S.turn===t;n++)act(S,{t:'ready'});
+ eq('3-30 구름위다리 코인율',S.players[0].field.slice(0,3).map(u=>u.mods.filter(m=>m.s==='rate').map(m=>m.d)),[[0.1],[-0.1],[]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
