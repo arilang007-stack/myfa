@@ -197,7 +197,7 @@ function flip(S, u, rate) {
 }
 function destroy(S, P, u, why, by = null) {
   if (P.field[u.slot] !== u) return;
-  P.field[u.slot] = null; P.grave.push(u.card);
+  P.field[u.slot] = null; P.grave.push(u.card); u.dead = true;
   if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
   synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
@@ -505,7 +505,7 @@ function strike(S, P, s, Q, t, kind) {
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
-  if (gone && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
+  if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   return { gone, noCounter: fx.noCounter };
 }
@@ -541,6 +541,8 @@ function restoreEpisodeCard(card){
   return true;
 }
 function soulCost(S) {
+  tick(S, 'turn_end');                                            // 배틀이 끝난 뒤, 소울코스트 전("N턴마다" 성장 등)
+  synergy(S, hooks(S));
   ev(S, { e: 'phase', phase: 'soulCost' });
   // 12-18 사용자: 소울코스트 = 지형에서 다음 턴 소울이 들어오고(특수지형 효과도 이때 함께) → 그 소울로 유닛 유지비 → (다음 턴 시작에) 인첸트 유지비
   for (const i of [S.attacker, other(S.attacker)]) {

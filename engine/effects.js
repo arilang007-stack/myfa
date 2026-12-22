@@ -475,6 +475,7 @@ function unitCustom(S, H, cardId, owner, f, ctx) {
   x.grantOwn = (L, name, atk = true, left = 1) => { for (const u of L) if (x.live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: cardId }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } };
   // 직접 코드 기술을 '추가로' 부여(원래 기술은 그대로, 필드에 있는 동안). 동작은 grantOwn과 같은 skills[name]
   x.addOwn = (L, name) => { for (const u of L) if (x.live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === cardId)) { u.xsk = [...(u.xsk || []), { name, from: cardId }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } };
+  x.slay = L => { for (const u of L) if (x.live(u) && u.kind === 'U' && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'skill', x.self); };   // HP 0 이하를 기술로 파괴(자신 파괴 기술 발동)
   x.heroUp = (n = 1, name = '카운터') => heroPoint(S, H, owner, `hero=${name};count=+${n}`, cardId, '');   // '카운터' = 이 카드의 히어로 능력
   const out = f(x);
   if (out === false) return false;
@@ -1914,6 +1915,17 @@ export function skillRows(S, u, triggers) {
           ...it.filter(r => triggers.includes(r[0]))];
 }
 
+// 유닛 카드 자신의 그 쪽(atk/def) 기술이 그대로인가: 봉쇄·망각·부여 기술·아이템 기술이면 false
+function ownSkill(S, u, side) {
+  if (u.sealed || u.st?.some(s => s.name === '망각')) return false;
+  const g = u.gsk;
+  if (g && (g.both || (g.atk ? 'atk' : 'def') === side) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return false;
+  if (!u.item) return true;
+  const T = side === 'atk' ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy'], code = CUSTOM[u.item.id];
+  if (code && Object.keys(ITEM_KEYS).some(k => code[k] && ITEM_SIDE[side].includes(ITEM_KEYS[k][0]))) return false;
+  return !!code?.noSkill || !(S.effects[u.item.id] || []).some(r => T.includes(r[0]));
+}
+
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
 export function runSkills(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
@@ -1933,6 +1945,14 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     rows = rows.filter(r => !mine(r));
     if (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' ? 'post' : 'pre'))
       unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
+  }
+  // 시점 직접 코드: 카드 행이 없어도 그 단계에서 실행. atkSeal(공격 때 방어기술보다 먼저)·atkHit(데미지를 준 뒤)·atkKill(상대 처치)·selfDie(자신 파괴).
+  // drop = 카드 글과 시점이 달라 쓰지 않는 행의 발동시점. 그 쪽 기술이 아이템·부여 기술로 바뀌었으면 실행 안 함
+  const cc = CUSTOM[me.card.id];
+  if (cc?.drop) { const own = S.effects[me.card.id] || []; rows = rows.filter(r => !(cc.drop.includes(r[0]) && own.includes(r))); }
+  for (const [key, on, at, side] of [['atkSeal', 'on_attack', 'seal', 'atk'], ['atkHit', 'on_attack', 'post', 'atk'], ['atkKill', 'on_kill', null, 'atk'], ['selfDie', 'on_destroy', null, 'def']]) {
+    if (!cc?.[key] || !triggers.includes(on) || phase !== at || !ownSkill(S, me, side)) continue;
+    unitCustom(S, H, me.card.id, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
   if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || [])]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
@@ -2954,6 +2974,7 @@ function auras(S, H, all) {
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const ip = u.item && CUSTOM[u.item.id]?.passive;                 // 아이템 직접 코드(장착 중 상성 등)
     if (ip) ip(itemAura(S, u));
+    CUSTOM[u.card.id]?.passive?.(itemAura(S, u));                   // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
       const row=canonicalEffectRow(raw);

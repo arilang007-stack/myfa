@@ -5358,4 +5358,23 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 { const S = setup([], []); const c = { ...card('E2'), keepOv: 2 }; S.players[0].hand[0] = c; S.players[0].soul = { a: {}, t: 5 };
   act(S, { t: 'enchant', h: 0 });
   eq('남은 유지턴(keepOv)을 이어받고 한 번만 씀', [S.players[0].ench[1][0]?.keep, c.keepOv], [2, undefined]); }
+// ---------- 시점 직접 코드: atkSeal·atkHit·atkKill·drop·passive·turn_end, 킬 수 ----------
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '시점', st: '2 / 0 / 9' } }; S.effects = { ZZ: [['on_destroy', '', 'own_player', 'generate_soul', 'x', 'instant', 'Z4', '']] };
+  initCards(S.cards, S.effects); const log = [];
+  CUSTOM.ZZ = { atkHit: x => log.push(['hit', x.other.dmg]), turn_end: x => log.push(['end', x.turn]), passive: a => a.add({ ap: 1 }) };
+  put(S, 0, 'ZZ', 0); act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+  eq('유닛 상시 직접 코드 + 데미지 뒤 시점 + turn_end', log, [['hit', 3], ['end', 1]]);
+  delete CUSTOM.ZZ; }
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '처치', st: '5 / 0 / 9' } }; S.effects = { ZZ: [['on_destroy', '', 'own_player', 'generate_soul', 'x', 'instant', 'Z5', '']] };
+  initCards(S.cards, S.effects); let n = 0;
+  CUSTOM.ZZ = { drop: ['on_destroy'], atkKill: () => n++ };
+  put(S, 0, 'ZZ', 0); const u = S.players[0].field[0]; act(S, { t: 'ready' }); put(S, 1, 'K', 0); act(S, { t: 'ready' });
+  eq('행 없는 처치 직접 코드', [n, u.kills], [1, 1]);
+  delete CUSTOM.ZZ; }
+{ const S = setup(); S.cards = { ...T, ZZ: { ...T.U, n: '되돌림', st: '1 / 0 / 9' } }; S.effects = { ZZ: [['on_attack', '', 'opponent', 'modify_stats', 'ap=-1', 'n_turns:1', 'Z6', '']] };
+  initCards(S.cards, S.effects);
+  CUSTOM.ZZ = { atkSeal: x => x.toDeck([x.other]) };
+  put(S, 0, 'ZZ', 0); const u = S.players[0].field[0]; act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
+  eq('공격 중 덱으로 옮긴 상대는 킬이 아님', [u.kills, S.players[1].field[0]], [0, null]);
+  delete CUSTOM.ZZ; }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
