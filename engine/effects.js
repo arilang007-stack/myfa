@@ -2575,10 +2575,10 @@ function poolIds(value) {
 // 유닛 생성: 다음 위치 = 자신 뒤쪽 첫 빈칸, 맨 뒤 = 마지막 유닛 다음 빈칸, 빈칸 = 앞에서부터 첫 빈칸. 빈칸 없으면 생성 안 함
 // 3-45: 'card=마법카드;count=수식' — 필드 빈칸에 마법 카드를 그 수만큼(마법 칸 뒤부터)
 function magicMakePlan(value) {
-  const m = value.match(/^card=([^;]+);count=([^;]+)(;to=(next|next_location|아군 필드 빈 ?공간))?$/);
+  const m = value.match(/^card=([^;]+);count=([^;]+)(;to=(next|next_location|아군 필드 빈 ?공간))?$/) || value.match(/^([가-힣]+) 소환 수=([^;]+)$/);
   if (!m) return null;
-  const id = cardArg('card=' + m[1], 'M'), f = id && mexpr(m[2]);
-  return f ? { id, f } : null;
+  const mid = cardArg('card=' + m[1], 'M'), id = mid || cardArg('card=' + m[1], 'U'), f = id && mexpr(m[2]);
+  return f ? { id, f, unit: !mid } : null;
 }
 function createCard(S, H, owner, target, value, ctx) {
   const mk = (target === 'ally_empty_slot' || target === 'next_ally_field_unit') && magicMakePlan(value);
@@ -2586,6 +2586,7 @@ function createCard(S, H, owner, target, value, ctx) {
     const P = S.players[owner], c = condCtx(S, H, owner, ctx, undefined), n = mk.f(c, null);
     let made = 0;
     for (let i = (ctx.mslot ?? -1) + 1; i < P.field.length && made < n; i++) if (!P.field[i]) {
+      if (mk.unit) { H.summon(P, mk.id, i, {}); made++; continue; }
       P.field[i] = { kind: 'M', card: { id: mk.id, k: S.uid++, made: true }, owner: P.i, slot: i, lv: S.cards[mk.id].lv || 0, acted: false, placedTurn: S.turn };
       H.ev({ e: 'magicMade', p: P.i, id: mk.id, slot: i }); made++;
     }
@@ -3054,6 +3055,8 @@ const SOUL_ALL = new RegExp('^soul=' + SOUL_AT + '소울;count=남은 \\1소울 
 // 마법 수식에 쓰는 양. c = 비전투 조건 문맥 {S, H, me, foe}, u = 지금 대상 유닛
 const empties = P => P.field.filter(x => !x).length;
 const MQ = [
+  [/^(아군|적군|적)?핸드(?:의)?([가-힣]+?)(종족|소속)유닛(?:카드)?수$/, (c,u,m)=>handCd(c,sideOf(c,m[1]||'아군')).filter(d=>d.t==='U'&&inGroup(d,m[2],m[3])).length],
+  [/^(아군|적군|적)?핸드(?:의)?(불|물|숲|금속|대지|빛|암흑)속성마법(?:카드)?수$/, (c,u,m)=>handCd(c,sideOf(c,m[1]||'아군')).filter(d=>d.t==='M'&&d.at===m[2]).length],
   [/^(아군|적군|적)(?:필드)?유닛([1-9])(?:과|와)동일(종족|소속)(?:의)?(?:아군|적군)?(?:필드)?유닛수$/, (c,u,m)=>{
     const a=fieldU(sideOf(c,m[1])),x=a[+m[2]-1];if(!x)return 0;
     const key=m[3]==='종족'?'race':'aff',v=cdOf(c,x)[key];
