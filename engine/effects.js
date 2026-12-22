@@ -1,3 +1,4 @@
+import { CUSTOM } from './custom.js';
 import { affinityPartners } from './data/affinity-partners.js';
 import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
@@ -368,8 +369,36 @@ function statusSelfRow(row, rows, name) {
   const applied = rows.some(a => a[3] === 'apply_status' && a[6] === row[6] && FOE_TARGET.test(a[2]) && a[4].split(';')[0] === 'status=' + name);
   return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
 }
+function customApi(S, H, owner, dur) {
+  const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
+  const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
+  const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
+    const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, typeof v === 'function' ? v(u) : v])]);
+    for (const [u, kv] of plan) { const val = fmt(kv); if (val && live(u)) apply(S, H, u, op, val, dur, {}); }
+  };
+  return {
+    S, me, foe, turn: S.turn, A: fieldU(me), B: fieldU(foe), d, card: x => S.cards[x.id],
+    st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
+    up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
+    coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
+    hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
+    mu: P => Math.max(0, P.soul.t - Object.values(P.soul.a).reduce((n, v) => n + v, 0)),
+    kill: L => { for (const u of L) if (live(u) && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'effect'); },
+    add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
+    set: (L, spec) => run(L, spec, 'set_stats', kv => kv.map(([k, v]) => `${k}=${Math.max(0, v)}`).join(';')),
+    dmg: (L, n, order) => { const plan = L.map(u => [u, typeof n === 'function' ? n(u) : n]); for (const [u, v] of plan) if (v > 0 && live(u)) apply(S, H, u, 'deal_damage', `damage=${v};order=${order}`, 'instant', {}); },
+    hp: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
+  };
+}
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
+  const custom = CUSTOM[cardId];
+  if (custom && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
+    const r = (S.effects[cardId] || [])[0] || [];
+    custom(customApi(S, H, owner, r[5] && r[5] !== 'instant' ? r[5] : 'n_turns:1'));
+    H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
+    return;
+  }
   const rows = (S.effects && S.effects[cardId]) || [];
   const slotHadState=!!ctx.slotUnit?.st?.length;
   if (ctx.slotUnit?.kind === 'U') ctx.slotSk0 = ctx.slotUnit.gsk?.name || S.cards[ctx.slotUnit.card.id].sk || '일반공격';   // 3-31: 처리 전 기술
