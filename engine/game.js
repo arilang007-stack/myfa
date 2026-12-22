@@ -192,7 +192,7 @@ function destroy(S, P, u, why, by = null) {
   // 사용자 12-19: 마법·아이템 효과로 파괴되면 "자신 파괴시"(방어기술)는 발동하지 않음(전투·기술로 맞아 죽을 때만)
   if (u.kind === 'U' && why !== 'effect' && (S.depth || 0) < 10) {
     S.depth = (S.depth || 0) + 1;
-    runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1 });
+    runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1, why });
     // 3-50: 새크리파이스 상태
     if (by && by.kind === 'U' && by.owner !== u.owner && by.lv > u.lv && u.st?.some(s => s.name === '새크리파이스') && P.back.length && alive(S, by)) {
       const L = P.back.shift(); P.grave.push(L); ev(S, { e: 'terrainGone', p: P.i, id: L.id });

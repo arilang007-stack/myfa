@@ -33,6 +33,7 @@ const named = n => d => d.n === n;
 const EP12_EARTH = new Set(["U00037", "U00038", "U00039", "U00040", "U00041", "U00042", "U00043", "U00044", "U00045", "U00050", "U00053", "U00058", "U00078", "U00092", "U00093", "U00094", "U00095", "U00104", "U00149", "U00150", "U00151", "U00152", "U00153", "U00154", "U00155", "U00156", "U00157", "U00162", "U00205", "U00206", "U00207", "U00208", "U00209", "U00210", "U00211", "U00212", "U00213", "U00253", "U00254", "U00255", "U00256", "U00257", "U00258", "U00259", "U00260", "U00261", "U00319", "U00320", "U00321", "U00322", "U00324", "U00325", "U00326", "U00327", "U00328", "U00344", "U00347", "U03925"]);
 import CUSTOM_A from './custom_a.js';
 import CUSTOM_B from './custom_b.js';
+import CUSTOM_U from './custom_u.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -709,4 +710,4 @@ export const CUSTOM = {
 };
 
 // 3-85: 생성·교체 마법 분담 구현
-for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B })) if (!CUSTOM[k]) CUSTOM[k] = v;
+for (const [k, v] of Object.entries({ ...CUSTOM_A, ...CUSTOM_B, ...CUSTOM_U })) if (!CUSTOM[k]) CUSTOM[k] = v;

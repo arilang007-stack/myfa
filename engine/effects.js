@@ -452,6 +452,13 @@ function customApi(S, H, owner, dur, ctx = {}) {
     hp: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
   };
 }
+function unitCustom(S, H, cardId, owner, f, ctx) {
+  const x = customApi(S, H, owner, 'n_turns:1', ctx);
+  x.self = ctx.self; x.killer = ctx.killer || null; x.why = ctx.why;
+  f(x);
+  const r = (S.effects[cardId] || [])[0] || [];
+  H.ev({ e: 'effect', id: cardId, eff: r[6], op: r[3], n: 1 });
+}
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const custom = CUSTOM[cardId];
@@ -462,7 +469,12 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     return;
   }
   // 인첸트 직접 코드: CUSTOM[id] = { on: x => ..., end: x => ... } (x.su = 슬롯 유닛, x.slot = 칸, x.side = 깔린 편)
-  if (custom && typeof custom === 'object' && !ctx.eid && !ctx.only) {
+  if (custom?.on_summon && triggers.includes('on_summon') && !ctx.eid && !ctx.only) {
+    unitCustom(S, H, cardId, owner, custom.on_summon, ctx);
+    triggers = triggers.filter(t => t !== 'on_summon');
+    if (!triggers.length) return;
+  }
+  if (custom && typeof custom === 'object' && (custom.on || custom.end) && !ctx.eid && !ctx.only) {
     const f = triggers.includes('on_enchant_expire') ? custom.end : triggers.includes('on_enchant') ? custom.on : null;
     if (f) {
       const x = customApi(S, H, owner, 'n_turns:1', ctx);
@@ -1788,7 +1800,16 @@ export function skillRows(S, u, triggers) {
 export function runSkills(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };
-  for (const row of skillRows(S, me, triggers)) {
+  let rows = skillRows(S, me, triggers);
+  const cu = triggers.includes('on_destroy') && (phase === null) && CUSTOM[me.card.id]?.on_destroy;
+  if (cu) {   // 카드 자신의 방어기술이 아이템·부여 기술로 바뀌지 않았을 때만
+    const own = S.effects[me.card.id] || [];
+    if (rows.some(r => own.includes(r) && r[0] === 'on_destroy')) {
+      rows = rows.filter(r => !(own.includes(r) && r[0] === 'on_destroy'));
+      unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: foe, why: fx.why, src: me.card.id, sourceCard: me.card });
+    }
+  }
+  for (const row of rows) {
     if (me.sealed) return;                                        // 앞에서 봉쇄됨
     const R = combatRule(row);
     if (typeof R === 'string') { if (phase === 'seal' || phase === null) H.ev({ e: 'skip', id: me.card.id, eff: row[6], op: row[3], why: R }); continue; }
