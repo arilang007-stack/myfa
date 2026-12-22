@@ -2283,6 +2283,14 @@ const STATUS = {
   행동불능: { stun: true },
   스턴: { d: { ap: -2, dp: -1, hp: -2 }, skill: '혼란공격' },   // 3-39(사용자 확정 12-22): 행동불능이 아니라 AP-2·DP-1·HP-2 + 혼란공격 부여(상태 지속 동안)
   추락: { half: true }, 마력약화: { handMagic: -1 }, 소울링크: {},
+  // 3-72: 규칙_상태.csv에 적힌 상태 추가(직접 짠 마법이 거는데 효과가 없던 것)
+  마력강화: { handMagic: 1 },
+  패닉: { fn: ({ u, add }) => { if (u.kills) add('ap', -2 * u.kills); } },
+  오키쉬: { fn: ({ S, u, add }) => {
+    const c = { S }, n = [...fieldU(S.players[0]), ...fieldU(S.players[1])].filter(x => cdOf(c, x).race === '오크').length; if (!n) return;
+    const orc = cdOf(c, u).race === '오크', v = orc ? n : -n; add('ap', v); add('hp', v);
+    if (orc) for (const k of STATS) if (u.coin[k]) add('coin_' + k, 1);
+  } },
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
   // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
