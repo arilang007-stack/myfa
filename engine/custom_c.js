@@ -41,9 +41,9 @@ const graveList = (x, P, f) => P.grave.filter(c => c !== x.src && f(x.card(c), c
 
 // ---- 필드 ----
 // name을 n장 만들고 새로 생긴 필드 객체를 돌려줌
-function born(x, name, where = 'next', n = 1, stun = false, side = x.me.i) {
+function born(x, name, where = 'next', n = 1, stun = false, side = x.me.i, cid) {
   nid(x, name); const F = x.S.players[side].field, old = new Set(F);
-  x.make(name, where, n, false, side);   // make의 행동불능 인자는 유닛 생성에 실패(helpers.md) → 만든 뒤 직접 지정
+  x.make(name, where, n, false, side, cid);   // make의 행동불능 인자는 유닛 생성에 실패(helpers.md) → 만든 뒤 직접 지정
   const out = F.filter(o => o && !old.has(o)); if (stun) for (const o of out) o.acted = true;
   return out;
 }
@@ -60,7 +60,7 @@ function swapU(x, u, id, keepItem = false) {
 }
 // 카드 객체(레벨·소환소울·핸드 변화 포함)를 필드에 놓음
 function put(x, c, where = 'next', stun = false, side = x.me.i) {
-  const d = x.card(c); let [u] = born(x, d.n, where, 1, stun, side); if (!u) return null;
+  const d = x.card(c); let [u] = born(x, d.n, where, 1, stun, side, d.t === 'U' ? c.id : undefined); if (!u) return null;
   if (u.kind === 'U' && u.card.id !== c.id) u = swapU(x, u, c.id);
   u.card = c; u.lv = c.lvOv ?? d.lv ?? 0;
   if (u.kind === 'U') {

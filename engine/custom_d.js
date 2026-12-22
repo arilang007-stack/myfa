@@ -49,7 +49,7 @@ function born(x, what, where = 'next', o = {}) {
   if (where === 'front' ? false : !room(F, target(x, F, where))) return null;
   let u;
   if (unit && side === x.me.i) u = x.summonAt(id, 'next');
-  else { x.make(name, 'empty', 1, false, side); u = F[free]; if (u && u.card.id !== id) { x.morphTo(u, id); u = F[free]; } }
+  else { x.make(name, 'empty', 1, false, side, unit ? id : undefined); u = F[free]; if (u && u.card.id !== id) { x.morphTo(u, id); u = F[free]; } }
   if (!u || !x.live(u)) return null;
   if (where !== 'empty') { F[u.slot] = null; insert(F, u, target(x, F, where)); }
   if (o.stun) u.acted = true;

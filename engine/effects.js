@@ -394,9 +394,9 @@ function customApi(S, H, owner, dur, ctx = {}) {
     nlen: data => nameLen(data),
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     // 3-73: 새로 만들기·바꾸기·핸드에서 버리기
-    make: (name, where = 'next', n = 1, stun = false, side = owner) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
+    make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
       if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((x, j) => !x && j > (ctx.mslot ?? -1)); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
-      const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, side === owner ? ctx : {}) || 0; return made; },
+      const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, { ...(side === owner ? ctx : {}), ...(cid && { copyId: cid }) }) || 0; return made; },
     morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id); },
     morphTo: (u, id) => { if (live(u)) H.transform(u, id); },
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },

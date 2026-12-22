@@ -14,7 +14,7 @@ const fieldOf = P => P.field.filter(u => u && u.kind === 'U');
 function born(x, id, where = 'next', { stun = false, P = x.me } = {}) {
   if (!id) return null;
   const old = new Set(P.field);
-  if (!x.make(x.S.cards[id].n, where, 1, false, P.i)) return null;   // make(…, stun=true)는 유닛이면 항상 실패(effects.js cardArg) → 만든 뒤 행동불능 지정
+  if (!x.make(x.S.cards[id].n, where, 1, false, P.i, id)) return null;   // make(…, stun=true)는 유닛이면 항상 실패(effects.js cardArg) → 만든 뒤 행동불능 지정
   let u = P.field.find(v => v && v.kind === 'U' && !old.has(v));
   if (u && u.card.id !== id) { const at = u.slot; x.morphTo(u, id); u = P.field[at]; }
   if (u && stun) u.acted = true;
