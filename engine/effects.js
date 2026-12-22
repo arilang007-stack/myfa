@@ -2202,6 +2202,7 @@ function swordStatusPlan(row){
   const ids=m.slice(1).map(n=>cardArg(n,'I'));return ids.every(Boolean)?ids:null;
 }
 const STATUS = {
+  새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
   열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
   하급연합: { dynamic:'union' },

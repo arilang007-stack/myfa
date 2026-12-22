@@ -193,6 +193,11 @@ function destroy(S, P, u, why, by = null) {
   if (u.kind === 'U' && why !== 'effect' && (S.depth || 0) < 10) {
     S.depth = (S.depth || 0) + 1;
     runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1 });
+    // 3-50: 새크리파이스 상태
+    if (by && by.kind === 'U' && by.owner !== u.owner && by.lv > u.lv && u.st?.some(s => s.name === '새크리파이스') && P.back.length && alive(S, by)) {
+      const L = P.back.shift(); P.grave.push(L); ev(S, { e: 'terrainGone', p: P.i, id: L.id });
+      destroy(S, S.players[by.owner], by, 'skill', u);
+    }
     S.depth--;
   }
 }
