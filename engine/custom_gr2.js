@@ -105,9 +105,10 @@ M.M02371 = act(x => { const ms = x.magics(x.me).filter(m => m.card.id !== 'M0237
 M.M02375 = act(x => { const B = u => G(u, 'free') ? 2 : G(u, 'common') ? 3 : G(u, 'uncommon') ? 4 : G(u, 'special', 'unique') ? 5 : 0;
   const L = x.A.filter(u => EP12.has(u.card.id)); x.add(L, { ap: B, hp: B }); });
 
-M.M02418 = act(x => { if (fld(x.me).some(u => G(u, 'secret', 'epic', 'legend') || ['A', 'S'].includes(cd(x, u.card).rk))) return;
-  // 업그레이드 카드도 카드마다 등급이 있음(12-23 사용자). 같은 이름의 원본 카드가 있으면 그 등급, 없으면 0점(등급 자료 없음)
+M.M02418 = act(x => {
   const G = (u, ...L) => { const id = u.card.id; let g = gradeOf(id); if (g === 'upgrade') g = Object.keys(x.S.cards).filter(k => x.S.cards[k].n === x.S.cards[id].n).map(gradeOf).find(v => v && v !== 'upgrade') || g; return L.includes(g) || (g === 'ikazen' && L.includes('unique')); };
+  if (fld(x.me).some(u => G(u, 'secret', 'epic', 'legend') || ['A', 'S'].includes(cd(x, u.card).rk))) return;
+  // 업그레이드 카드도 카드마다 등급이 있음(12-23 사용자). 같은 이름의 원본 카드가 있으면 그 등급, 없으면 0점(등급 자료 없음)
   const P = u => G(u, 'common', 'uncommon') ? 1 : G(u, 'rare', 'special', 'event') ? 3 : G(u, 'unique', 'secret', 'epic') ? 5 : G(u, 'legend') ? 7 : 0;
   const R = u => ({ C: 1, B: 1, A: 2, S: 2 })[x.d(u).rk] || 0;
   x.dmg(x.B, u => P(u) + R(u), 'DP→HP'); });
