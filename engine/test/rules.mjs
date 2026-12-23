@@ -5493,4 +5493,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   act(S, { t: 'ready' });
   eq('폭풍우 양쪽 같은 피해', [got[0] > 0, got[0] === got[1]], [true, true]); }
 
+// 12-24: 유닛 글의 아이템 설명 행은 아이템 수치와 겹쳐 두 번 붙지 않음(엘프소녀)
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const S = setup(['U05776', 'I00920']); S.cards = { ...T, U05776: { ...T.U, n: '엘프소녀', st: '2 / 1 / 3' }, I00920: { ...T.I, n: '우든스카프', eq: ['만능'] } };
+  S.effects = { U05776: E.U05776.filter(r => r[1].startsWith('아이템 장착=')), I00920: E.I00920 }; initCards(S.cards, S.effects);
+  act(S, { t: 'summon', h: 0, slot: 0 }); act(S, { t: 'item', h: 1, slot: 0 }); synergy(S, null);
+  eq('엘프소녀 우든스카프 HP는 한 번만', stat(S.players[0].field[0], 'hp'), 4); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
