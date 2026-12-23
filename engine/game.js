@@ -156,6 +156,7 @@ function makeUnit(S, P, card, slot) {
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
   if (card.skillCard) u.skillCard = card.skillCard;              // 핸드에서 교환·복사한 특수능력
   if (card.gsk) u.gsk = { ...card.gsk };                            // 3-35: 핸드에서 받은 기술(튜터)
+  if (card.gsk?.once) delete card.gsk;                              // 한 번만 적용(빛의예지): 필드에서 한 턴 지나면 원래 기술
   if (card.xsk) u.xsk = card.xsk.map(s => ({ ...s }));                // 핸드에서 추가로 받은 기술
   if(card.episodeBack){
     u.handUp=card.episodeUp||0;

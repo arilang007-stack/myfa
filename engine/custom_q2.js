@@ -208,10 +208,13 @@ reg('06721', {
   drop: ['on_attack'],
   atkSeal: x => {
     if (x.st(x.self, 'ap') < 1) return;
+    // 한 번의 공격에서 ①→②→③이 이어짐(12-24 사용자 확인)
     const E = x.me.ench[1], aur = x.idOf('희망의오로라', 'E'), hel = x.idOf('발키리투구', 'I');
     if (!E.some(e => e.card.id === aur)) { const d = x.S.cards[aur]; E.push({ card: { id: aur, k: x.S.uid++, made: true }, owner: x.me.i, keep: +d.keep || 1, up: 0, placedTurn: x.S.turn, ok: true, open: false }); }
-    else if (x.self.item?.id !== hel) x.equip(x.self, hel);
-    else { x.make('비상', 'next', 1); const id = x.idOf('비상', 'M'); if (!x.me.hand.some(c => c && c.id === id)) x.addHand(x.me, { id, k: x.S.uid++, made: true }); }
+    if (x.self.item?.id !== hel) x.equip(x.self, hel);
+    if (x.self.item?.id !== hel) return;
+    x.make('비상', 'next', 1);
+    const id = x.idOf('비상', 'M'); if (!x.me.hand.some(c => c && c.id === id)) x.addHand(x.me, { id, k: x.S.uid++, made: true });
   },
   shadow: [x => {
     const i = x.foe.hand.findIndex(c => c && SNOW.includes(x.card(c).n)); if (i < 0) return false;
@@ -292,11 +295,11 @@ reg('08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬�
 // 어스마스터·세인트마스터 힘의원천
 const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); } });
 reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));
-// 빛의예지의 핸드 쪽: 적 핸드에서 일반공격이 아닌 첫 유닛의 기술도 일반공격으로(필드 상대는 카드 행). 핸드 카드는 그 턴만이면 효과가 없어 영구로 처리
+// 빛의예지의 핸드 쪽: 적 핸드에서 일반공격이 아닌 첫 유닛의 기술도 일반공격으로(필드 상대는 카드 행). 핸드에 있는 동안 유지, 필드에 올라와 한 턴 지나면 원래대로(12-24 사용자 확인)
 reg('08393', { atkSeal: x => {
   if (x.st(x.self, 'ap') < 1) return;
   const special = h => h && x.card(h).t === 'U' && !/^(일반공격)?$/.test(h.gsk?.name ?? x.card(h).sk ?? '');
-  const h = x.foe.hand.find(special); if (h) h.gsk = { name: '일반공격', rows: [], atk: true, left: null, src: null };
+  const h = x.foe.hand.find(special); if (h) h.gsk = { name: '일반공격', rows: [], atk: true, left: 1, src: null, once: true };
 } });
 
 // 루스: 홀리인첸트 해제 → 시크릿 상태 8종 중 1종 3턴
