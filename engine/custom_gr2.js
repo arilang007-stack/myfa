@@ -10,7 +10,7 @@ const UP3 = new Set('01667 01668 01669 01670 01671 01672 01673 01860 01861 01862
 
 // ---------- 등급 ----------
 const CODE = { 0: 'common', 1: 'uncommon', 2: 'rare', 3: 'special', 5: 'event', 6: 'free', 8: 'ikazen', 9: 'legend', 21: 'secret', 22: 'epic', 이벤트: 'event' };
-const gradeOf = id => {
+export const gradeOf = id => {
   const c = RARITY[id];
   if (c !== '4') return CODE[c] || '';
   return UNIQ4.has(id) ? 'unique' : SPEC4.has(id) ? 'special' : EVENT4.has(id) ? 'event' : 'upgrade';

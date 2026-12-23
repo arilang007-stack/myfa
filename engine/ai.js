@@ -21,7 +21,7 @@ export function playTurn(S, opts = {}) {
     const sh = L.find(a => {
       if (a.t !== 'shadow') return false;
       const u = P.field[a.slot], id = u.card.id, rows = S.ab[id].sh[a.k].rows;
-      return !(u.shUse && u.shUse[a.k]) && shadowReady(S, id, a.k) && !rows.some(i => S.effects[id][i][3] === 'destroy' && S.effects[id][i][2] === 'self');
+      return !(u.shUse && u.shUse[a.k]) && shadowReady(S, id, a.k) && !rows.some(i => S.effects[id]?.[i]?.[3] === 'destroy' && S.effects[id]?.[i]?.[2] === 'self');
     });
     if (sh) { perform(sh); continue; }
     if (opts.burnUnsupported) {
