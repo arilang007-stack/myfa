@@ -113,8 +113,8 @@ M.U04686 = { ...S2.U04685, synRows: [['passive', '상성유닛=수상한메이�
 // ---------- 파이어업킵(소환 즉시 해제) ----------
 reg('05759', { on_summon: x => {
   const h = x.foe.hand.filter(c => c && x.card(c).t === 'U').sort((a, b) => (b.lvOv ?? x.card(b).lv) - (a.lvOv ?? x.card(a).lv))[0];
-  if (h && (h.lvOv ?? x.card(h).lv) > 2) h.hst = [...(h.hst || []).filter(s => s.name !== '속박'), { name: '속박', turns: 1 }];
-  else x.status([x.self], '중급분노', Infinity);
+  if (h) h.hst = [...(h.hst || []).filter(s => s.name !== '속박'), { name: '속박', turns: 1 }];   // 속박은 항상 부여
+  if (!h || (h.lvOv ?? x.card(h).lv) <= 2) x.status([x.self], '중급분노', Infinity);
 } });
 
 // ---------- 포춘 오오라 ----------
@@ -136,7 +136,8 @@ reg('08606', { drop: ['on_attack'], atkHit: x => { if (x.ap >= 1 && x.fx.hpDmg >
 copy('05236', FA3.U05291);                                            // 중급 히어로
 copy('08478', S2.U08482);                                             // 볼륨셀렉트
 reg('08478', { rows: R => R.map(r => r[3] === 'swap_stats' ? [...r.slice(0, 4), 'AP↔HP', ...r.slice(5)] : r) });
-copy('01529', S2.U01530);                                             // 포비든파워
+// 포비든파워: U01529는 효과 행에 '소환시 상태 부여'가 없어 직접 부여. 동일 속성이면 AP/HP+2, 아니면 HP 절반(custom_s1 형제 카드 U01531)
+M.U01529 = { ...S1.U01531, on_summon: x => x.status([x.self], '포비든파워', Infinity), skipRow: r => r[0] === 'passive' };
 
 // ---------- 관통공격 + 상성(카드 행) ----------
 reg('06730', { rows: R => R.map(r => r[3] === 'pierce_dp' ? [...r.slice(0, 4), '', ...r.slice(5)] : r) });
@@ -262,19 +263,19 @@ reg('03652', { drop: ['on_attack'], atkSeal: x => {
 reg('07674', { drop: ['on_destroy'], selfDie: x => {
   const stu = d => d.aff === '스튜던트';
   for (const u of x.A) if (u !== x.self && stu(x.d(u))) {
-    if (x.up(u) >= 1) { u.upd = (u.upd || 0) - 1; const d = x.d(u), c0 = u.soulOv || u.card.costOv || d.cost || { a: {}, t: 0 }, k = { a: { ...c0.a }, t: c0.t + 1 }; if (d.at !== '무') k.a[d.at] = (k.a[d.at] || 0) + 1; u.soulOv = k; }
+    if (x.up(u) >= 1) { u.upd = (u.upd || 0) - 1; const d = x.d(u), c0 = u.soulOv || u.card.costOv || d.cost || { a: {}, t: 0 }, k = { a: { ...c0.a }, t: c0.t + 1 }; if (d.at !== '무' && d.at !== '없음') k.a[d.at] = (k.a[d.at] || 0) + 1; u.soulOv = k; }
     x.addT([u], { ap: 2, hp: 2 }, 'permanent');
   }
   for (const c of x.me.hand) if (c && x.card(c).t === 'U' && stu(x.card(c))) {
     const d = x.card(c);
-    if ((d.up || 0) + (c.hup || 0) >= 1) { c.hup = (c.hup || 0) - 1; const c0 = c.costOv || d.cost || { a: {}, t: 0 }, k = { a: { ...c0.a }, t: c0.t + 1 }; if (d.at !== '무') k.a[d.at] = (k.a[d.at] || 0) + 1; c.costOv = k; }
+    if ((d.up || 0) + (c.hup || 0) >= 1) { c.hup = (c.hup || 0) - 1; const c0 = c.costOv || d.cost || { a: {}, t: 0 }, k = { a: { ...c0.a }, t: c0.t + 1 }; if (d.at !== '무' && d.at !== '없음') k.a[d.at] = (k.a[d.at] || 0) + 1; c.costOv = k; }
     c.hm = [...(c.hm || []), { s: 'ap', d: 2, perm: true }, { s: 'hp', d: 2, perm: true }];
   }
 } });
 
 // ---------- 일해라 · 절해라 ----------
 reg('08344', { drop: ['on_kill', 'on_destroy'],
-  atkKill: x => { const t = x.A.find(u => u !== x.self && u.lv < x.self.lv && (u.acted || x.stun(u))); if (t) { x.set([t], { hp: 1 }); t.acted = false; } },
+  atkKill: x => { const t = x.A.find(u => u !== x.self && u.lv < x.self.lv && (u.acted || x.stun(u))); if (t) { x.set([t], { hp: 1 }); t.acted = false; if (t.st) t.st = t.st.filter(s => s.name !== '행동불능'); } },
   selfDie: x => {
     const lv = c => c.lvOv ?? x.card(c).lv ?? 0; let best = -1;
     x.foe.hand.forEach((c, i) => { if (c && (best < 0 || lv(c) > lv(x.foe.hand[best]))) best = i; });
@@ -305,7 +306,7 @@ reg('07192', {
 // ---------- 기간틱브뤼즈(추락·봉인) + 포스오버 ----------
 reg('07284', {
   rows: () => [],                                                    // 행은 쓰지 않음(상태 해석 시 함께 실행되는 것 방지)
-  atkSeal: x => { const o = x.other; if (x.ap < 1 || !o || x.st(o, 'dp') + x.st(o, 'hp') - (o.dmg || 0) <= x.ap) return; x.status([o], '추락', 2); x.status([o], '봉인', 2); },
+  atkSeal: x => { const o = x.other; if (x.ap < 1 || !o || x.st(o, 'dp') + x.st(o, 'hp') <= x.ap) return; x.status([o], '추락', 2); x.status([o], '봉인', 2); },
   statuses: { 봉인: { on: x => { const u = x.self; u.gsk = { name: '일반공격', rows: [], atk: true, both: true, left: 1, src: null }; u.card.noStSh = true; u.card.noEnh = true; } } },
   shadow: [x => { const t = x.B.reduce((m, u) => ((u.st?.length || 0) > (m?.st?.length || 0) ? u : m), null); if (!t) return; const n = t.st.length; t.st = []; x.add([x.self], { ap: n, hp: n }); }],
 });

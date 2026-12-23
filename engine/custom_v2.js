@@ -103,14 +103,14 @@ M.M02567 = x => { const n = x.A.filter(u => u.item).length + 1; x.dmg(x.B, n, 'D
 M.M02895 = x => {
   const cannon = 'M02859', n = HC(x.me).filter(c => cd(x, c).n === '시그마캐논포' && cd(x, c).t === 'M').length;
   const arm = () => { const u = x.A.find(v => x.d(v).n === '기가스XG'); if (!u) return false; x.breakItem(u); x.equip(u, 'I01333', { plus: { ap: 5, hp: 5 } }); return true; };
-  const stunMagic = (name, card) => { const F = x.me.field, i = F.findIndex((v, j) => !v && j > (x.mslot ?? -1)); if (i < 0) return false; F[i] = { kind: 'M', card, owner: x.me.i, slot: i, lv: x.S.cards[card.id].lv || 0, acted: true, placedTurn: x.S.turn }; return true; };
+  const stunMagic = (name, card) => { const F = x.me.field, i = F.findIndex(v => !v); if (i < 0) return false; F[i] = { kind: 'M', card, owner: x.me.i, slot: i, lv: x.S.cards[card.id].lv || 0, acted: true, placedTurn: x.S.turn }; return true; };
   let ok = false;
   if (n === 1) ok = arm();
   else if (n === 2) ok = stunMagic('울티밋퓨전', { id: 'M02577', k: x.S.uid++, made: true });
   else if (n >= 3) { ok = arm(); if (ok) x.make('시그마캐논포', 'next', 1); }
   if (!ok) { const i = x.me.grave.findLastIndex(c => c.id === cannon), F = x.me.field, at = F.findLastIndex(Boolean) + 1;
     if (i >= 0 && at < F.length) { const [c] = x.me.grave.splice(i, 1); F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: x.S.cards[c.id].lv || 0, acted: true, placedTurn: x.S.turn }; } }
-  const h = HC(x.me).find(c => c.id === cannon); if (h) x.me.hand[x.me.hand.indexOf(h)] = null;
+  const h = HC(x.me).find(c => c.id === cannon); if (h) toGraveHand(x.me, h);   // 소각 = 소각장으로
 };
 
 // ---------- 3 ----------
@@ -147,7 +147,9 @@ M.M03307 = x => { if (x.A.length && x.A.every(u => x.d(u).race === '크리처'))
   const i = x.me.grave.findLastIndex(c => c.id === 'I00611'); if (i >= 0 && x.handEmpty(x.me)) x.addHand(x.me, x.me.grave.splice(i, 1)[0]); };
 M.M03413 = x => { const c = HC(x.foe)[0]; if (!c) return; const n = Math.ceil(nlen(x, c) / 2);
   const u = nextUnit(x, 'U03130'); if (!u) return; u.card.aura4 = true; u.base.ap += n; u.base.hp += n; };
-M.M03536 = x => { const L = x.A.filter(u => x.d(u).race === '섀도우' || x.d(u).aff === '그레미어'); if (!x.A.length || L.length * 2 <= x.A.length) return;
+M.M03536 = x => { const L = x.A.filter(u => x.d(u).race === '섀도우' || x.d(u).aff === '그레미어'); // '가장 많으면' = 다른 어떤 종족·소속보다 적지 않으면(동률 포함, custom_i mostRace와 같음)
+  const C = {}; for (const u of x.A) if (!L.includes(u)) for (const k of [x.d(u).race, x.d(u).aff]) if (k && k !== '없음') C[k] = (C[k] || 0) + 1;
+  if (!L.length || L.length < Math.max(0, ...Object.values(C))) return;
   const B = x.B; x.add(B, { ap: -2, hp: -2 }); if (L.filter(x.live).length >= 2 && B.filter(u => !x.live(u)).length <= 1 && x.A[0]) x.addOwn([x.A[0]], '증오확산'); };
 M.M03536 = { activated: M.M03536, skills: { 증오확산: { on_defend: x => { const t = x.other; if (!t) return; const nx = x.S.players[t.owner].field.find((v, i) => i > t.slot && v?.kind === 'U' && !v.acted); x.add([t, nx].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); } } } };
 M.M03642 = {
@@ -160,8 +162,9 @@ M.M03802 = x => { const isL = c => cd(x, c).t === 'L', n = x.me.back.length + x.
   const d = Math.min(10, n); if (d) x.dmg(x.B, d, 'AP→DP→HP');
   const s = sum(x.B.map(u => KS.filter(k => x.symOf(u, k)).length));
   const u = lastUnit(x, 'U08488'); if (u) { u.base.ap = s; u.base.hp = s; }
-  const h = HC(x.me).slice().sort((p, q) => lv(x, q) - lv(x, p))[0]; if (h) x.me.hand[x.me.hand.indexOf(h)] = { id: 'I01714', k: x.S.uid++, made: true }; if (h) x.me.grave.push(h); };
-M.M03808 = x => { const L = [...x.A.map(x.d), ...hu(x, x.me).map(c => cd(x, c))], k = L.filter(d => d.aff === '네크로멘서').length; if (!k || k * 2 <= L.length) return;
+  const h = HC(x.me).slice().sort((p, q) => lv(x, q) - lv(x, p))[0]; if (h) x.me.hand[x.me.hand.indexOf(h)] = { id: 'I01714', k: x.S.uid++, made: true }; };   // '교체'
+M.M03808 = x => { const L = [...x.A.map(x.d), ...hu(x, x.me).map(c => cd(x, c))], k = L.filter(d => d.aff === '네크로멘서').length; const C = {}; for (const d of L) if (d.aff && d.aff !== '없음') C[d.aff] = (C[d.aff] || 0) + 1;
+  if (!k || k < Math.max(...Object.values(C))) return;   // '가장 많으면'(동률 포함)
   const i = x.me.grave.findLastIndex(c => cd(x, c).t === 'U' && cd(x, c).aff === '네크로멘서'), F = x.me.field; if (i < 0 || F.findLastIndex(Boolean) + 1 >= F.length) return;
   const m = x.me.grave.findLast(c => cd(x, c).t === 'M' && cd(x, c).aff === '네크로멘서');
   const [c] = x.me.grave.splice(i, 1); c.lead = true; const u = lastUnit(x, c.id, { card: c }); if (!u) { x.me.grave.push(c); return; }

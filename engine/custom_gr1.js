@@ -420,8 +420,9 @@ reg('08561', {
 });
 // 데우스마키나: 기계신의평정 · 기계신의힘 · 섀도우쉬프트
 reg('08395', {
-  on_attack: x => {
-    for (const u of x.B) { u.sealed = 'perm'; u.gsk = null; }
+  drop: ['on_attack'],                                              // 방어기술까지 없애므로 다른 기술 봉쇄처럼 방어기술보다 먼저
+  atkSeal: x => {
+    for (const u of x.B) { u.sealed = 'perm'; u.gsk = null; u.xsk = []; }
     x.grantOwn([x.self], '기술파괴', true, Infinity);
   },
   skills: { 기술파괴: { on_attack_seal: breaker } },
