@@ -143,3 +143,169 @@ M.M03768 = x => {
   const c = units(x, x.me)[0], e = x.skillEntry('리크리에이트'); if (c && e) c.gsk = e;
   x.hero('메탈켄드풀');
 };
+
+// ---------- 유닛 ----------
+const reg = (ids, def) => { for (const id of ids.split(' ')) M['U' + id] = { ...(M['U' + id] || {}), ...def }; };
+const perm = (x, u, v) => x.addT([u], v, 'permanent');
+const handUnit = x => x.me.hand.find(h => h && x.card(h).t === 'U');
+const colored = cost => Object.values(cost?.a || {}).reduce((a, b) => a + b, 0);
+
+// 아스지어: 자신 파괴시 적 핸드 마법 1장을 일천sp로
+reg('02271', { on_destroy: x => { const i = x.foe.hand.findIndex(h => h && x.card(h).t === 'M'); if (i >= 0) x.setHand(x.foe, i, { id: x.idOf('일천sp', 'I'), k: x.S.uid++, made: true }); } });
+
+// 죽음의기사 레벨링: 턴의 1의 자리 = 레벨, 능력치는 그 턴만
+const LV_STATS = { 1: [-1, -1, -1], 2: [-1, 0, -1], 3: [-1, 0, 0], 4: [0, 0, 0], 5: [0, 0, 1], 6: [0, 1, 1], 7: [1, 1, 1], 8: [1, 1, 2], 9: [1, 2, 2], 0: [2, 2, 2] };
+reg('04586', { on_soul_cost: x => { const d = x.S.turn % 10, [ap, dp, hp] = LV_STATS[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
+
+// 섀도우쉬프터: 스킬(페어리콜 또는 정령의도움 중 무작위, 그 턴), 쉬프트(하급강화 또는 하급생명회복 영구)
+const SPIRITS = ['용기의정령', '지혜의정령', '사랑의정령'];
+const pick = (x, L) => L[Math.floor(x.S.rng.next() * L.length)];
+reg('05186', {
+  shadow: [undefined,
+    x => { x.grantOwn([x.self], '정령의도움'); },
+    x => { x.bestow([x.self], pick(x, ['하급강화', '하급생명회복']), Infinity, 'U05186'); }],
+  skills: { 정령의도움: { on_attack: x => { if (x.ap >= 1) x.equip(x.self, x.idOf(pick(x, SPIRITS), 'I')); } } },
+});
+
+// 소울테이머: 처치시 핸드 유닛 1의 무소울 수만큼 n차 강화(기존 능력 제거)
+const tame = x => {
+  const h = handUnit(x); if (!h) return;
+  const c = h.costOv || x.card(h).cost, n = c ? c.t - colored(c) : 0; if (n < 1) return;
+  for (const k of ['gsk', 'xsk', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4']) delete h[k];
+  Object.assign(h, { plain: true, noStSh: true, noShadow: true, blank: true, [['enh1', 'enh2', 'enh3', 'aura4', 'enh5'][Math.min(5, n) - 1]]: true });
+};
+const takeKin = x => { const h = handUnit(x); if (!h) return false; const d = x.card(h); x.self.raceOv = h.raceOv || d.race; x.self.affOv = h.affOv ?? d.aff; };
+const cutUp = x => { x.self.upd = (x.self.upd || 0) - 1; };
+const eatItem = x => { if (!x.self.item) return false; const n = Math.ceil((x.card(x.self.item).lv || 0) / 2); x.breakItem(x.self); perm(x, x.self, { ap: n, hp: n }); };
+reg('05237 05238 05239 05240 05241', { on_kill: tame });
+reg('05238 05239', { shadow: [undefined, takeKin] });
+reg('05241', { shadow: [eatItem] });
+const sh = o => ({ n: '', kind: '쉬프트', c: { b: 0, o }, inc: null, once: false, nr: false, rows: [] });
+reg('05237', {
+  ab: { sh: [sh(1), sh(2), sh(1)] }, shadow: [takeKin, cutUp, eatItem],
+  on_summon: x => { const keep = Math.floor(x.S.rng.next() * 3); x.self.shGone = [0, 1, 2].filter(k => k !== keep); },
+});
+
+// 퀴르아: 창조의오른손(레벨별 골렘), 창조물의복종(골렘이 대신 피해), 창조물강화
+const golem = x => x.A.find(u => u !== x.self && x.d(u).race === '골렘');
+reg('06720', {
+  on_kill: x => { const lv = x.other?.lv || 0; x.make(lv <= 3 ? '샌드가고일' : lv <= 6 ? '사이클롭골렘' : '에메스', 'next', 1); },
+  defHit: x => { const d = x.fx.hpDmg, g = golem(x); if (!g || !(d > 0)) return; x.self.dmg -= d; x.fx.hpDmg = 0; x.hp([g], d); },
+  drop: ['on_defend'],
+  shadow: [x => {
+    const u = x.A[0]; if (!u) return false;
+    if (x.d(u).n === '퀴르아') x.status([u], '하급스트랭스', 1);
+    else if (x.d(u).race === '골렘') x.bestow([u], '에메스', 2, 'U06720');
+    else x.status([u], '중급강화', 1);
+  }],
+  states: { 에메스: { start: x => { const u = x.self; if (x.d(u).race !== '골렘' || u.item) return; const n = x.st(u, 'dp'); if (n) x.add([u], { ap: n, hp: n }); } } },
+});
+
+// 에녹: 성지화(단계별), 인첸트리저브
+const SNOW = ['매직블랙홀', '파이어플래쉬', '스펠카운터', '이그조스트리', '성직자암살', '회오리장막', '천계의심판', '킬링타임', '화룡의분노', '프로즌노바', '그룹차징', '불가침조약', '지축변경', '그리핀출몰'];
+reg('06721', {
+  drop: ['on_attack'],
+  atkSeal: x => {
+    if (x.st(x.self, 'ap') < 1) return;
+    const E = x.me.ench[1], aur = x.idOf('희망의오로라', 'E'), hel = x.idOf('발키리투구', 'I');
+    if (!E.some(e => e.card.id === aur)) { const d = x.S.cards[aur]; E.push({ card: { id: aur, k: x.S.uid++, made: true }, owner: x.me.i, keep: +d.keep || 1, up: 0, placedTurn: x.S.turn, ok: true, open: false }); }
+    else if (x.self.item?.id !== hel) x.equip(x.self, hel);
+    else { x.make('비상', 'next', 1); const id = x.idOf('비상', 'M'); if (!x.me.hand.some(c => c && c.id === id)) x.addHand(x.me, { id, k: x.S.uid++, made: true }); }
+  },
+  shadow: [x => {
+    const i = x.foe.hand.findIndex(c => c && SNOW.includes(x.card(c).n)); if (i < 0) return false;
+    x.setHand(x.foe, i, { id: x.idOf('마법눈덩이', 'M'), k: x.S.uid++, made: true }); x.foe.nextSoul.t -= 1;
+  }],
+});
+
+// 라리슈어: 전쟁의주인(상대 핸드 마법을 내 필드 맨 뒤에 행동불능). 균형의수호자(최상위 기술방어)는 game.js
+reg('06794', {
+  drop: ['on_kill', 'on_defend'],
+  atkKill: x => {
+    const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'), F = x.me.field, at = F.findLastIndex(Boolean) + 1;
+    if (i < 0 || at >= F.length) return;
+    const c = x.foe.hand[i]; x.foe.hand[i] = null;
+    F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: true, placedTurn: x.S.turn };
+  },
+});
+
+// 테자로샤: 차원연결, 차원의틈, 중급 차원봉쇄(짝/홀)
+const seal = parity => ({
+  on_summon: x => x.bestow([x.self], '중급차원봉쇄', 1, x.self.card.id),
+  states: { 중급차원봉쇄: { end: x => {
+    const kinds = new Set(x.me.back.flatMap(L => Object.entries(x.prod(L).a || {}).filter(([, v]) => v > 0).map(([k]) => k))); if (kinds.size >= 2) return;
+    const m = x.magics(x.foe).find(m => m.lv % 2 === parity), i = x.foe.hand.findIndex(c => !c); if (!m || i < 0) return;
+    x.foe.field[m.slot] = null; x.setHand(x.foe, i, m.card);
+  } } },
+  drop: ['on_kill', 'on_destroy'],
+  atkKill: x => {
+    const n = x.me.hand.filter(Boolean).length, c = x.foe.hand.find(c => c && x.card(c).t === 'U' && (c.lvOv ?? x.card(c).lv) <= n); if (!c) return;
+    const F = x.me.field, u = x.summonAt(c.id, 'last', { card: { ...c, k: x.S.uid++, made: true }, stun: true }); if (!u) return;
+    x.grant([x.self], '기술봉쇄', 'permanent');
+    x.me.nextSoul.t -= Math.floor(colored(c.costOv || x.card(c).cost) / 2);
+  },
+  selfDie: x => {
+    const t = x.killer, i = x.foe.hand.findIndex(c => !c); if (!t || i < 0 || !x.live(t) || t.lv > x.self.lv + 2) return;
+    x.foe.field[t.slot] = null; if (t.item) x.foe.grave.push(t.item); x.setHand(x.foe, i, { id: t.card.id, k: t.card.k });
+  },
+});
+reg('06988', seal(0)); reg('07628', seal(1));
+
+// 천상의군주: 천상의검(카드 DB에 없는 아이템이라 처음 쓸 때 등록)
+const SWORD = 'T_SKYSWORD';
+const sword = x => {
+  x.S.cards[SWORD] = x.S.cards[SWORD] || { t: 'I', n: '천상의검', at: '빛', race: '없음', aff: '없음', lv: 2, cost: { a: {}, t: 2 }, eq: ['만능'] };
+  x.S.effects[SWORD] = x.S.effects[SWORD] || [['on_equip', '', 'equipped_unit', 'modify_stats', 'ap=+1;dp=+1;hp=+1', 'while_equipped', 'T', '']];
+  return SWORD;
+};
+M[SWORD] = { on_kill: x => perm(x, x.self, { ap: 1 }) };
+reg('07703', {
+  shadow: [x => x.equip(x.self, sword(x)), undefined],
+});
+M.U07703.shadow[1] = x => {
+  if (x.self.item?.id !== SWORD) return false;
+  const m = x.magics(x.foe)[0];
+  if (m) x.setHand(x.me, 0, x.cardAt(m.card.id, x.card(m.card).lv || 0, true));
+  x.breakItem(x.self); cutUp(x);
+};
+
+// 판타지마스터: 기술파괴 추가 피해, 한계구현
+reg('07755', {
+  atkSeal: x => { if (x.st(x.self, 'ap') < 1 || !x.other) return; x.fx.bonus += x.skill(x.other).split('/').filter(s => s && !/^일반(공격|방어)$/.test(s)).length; },
+  drop: ['on_destroy'],
+  selfDie: x => {
+    if (x.me.hand[0]) { x.addHand(x.me, { id: x.idOf('시작의소녀', 'U'), k: x.S.uid++, made: true }); return; }
+    if (!x.me.hand.some(c => !c)) return;
+    const u = x.A.find(u => u !== x.self && !u.acted && !u.item); if (u) x.equip(u, x.idOf('용의조각상', 'I'));
+  },
+});
+
+// 마스터 4종: 강자의환영(유소울을 없애고 5레벨 무소울 복제, 섀도우 없음)
+const phantom = x => {
+  const u = x.self, c = u.soulOv || u.card.costOv || x.card(u.card).cost; if (colored(c) < 1) return false;
+  const F = x.me.field, i = F.findIndex(v => !v); if (i < 0) return false;
+  u.soulOv = { a: {}, t: c.t - colored(c) };
+  x.summonIn(x.me, { id: u.card.id, k: x.S.uid++, made: true, lvOv: 5, lvPerm: true, costOv: { a: {}, t: 5 }, noStSh: true }, i);
+};
+reg('08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬프트', c: { b: 0, o: 3 }, inc: null, once: false, nr: false, rows: [] }] }, shadow: [phantom] });
+// 어스마스터·세인트마스터 힘의원천
+const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); } });
+reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));
+
+// 루스: 홀리인첸트 해제 → 시크릿 상태 8종 중 1종 3턴
+const SECRET = ['응축', '테이밍', '아스지어', '제물', '트랜지션', '상승', '그로잉', '새크리파이스'];
+const union = x => { const u = x.self, d = x.d(u), L = x.A.filter(v => v !== u), r = L.filter(v => x.d(v).race === d.race).length, a = d.aff === '없음' ? 0 : L.filter(v => x.d(v).aff === d.aff).length; if (r || a) x.add([u], { ap: r, hp: r, dp: a }); };
+reg('05764', { states: {
+  홀리인첸트: { end: x => { const s = pick(x, SECRET); x.bestow([x.self], s, 3, 'U05764'); if (s === '새크리파이스') x.bestow([x.self], '유니온', 3, 'U05764'); } },
+  유니온: { start: union },
+  테이밍: { start: x => { const n = x.A.filter(v => v !== x.self).length; if (n) x.add([x.self], { ap: n, hp: n }); else x.set([x.self], { ap: 0, dp: 0 }); } },
+  제물: {
+    start: x => { const c = x.me.hand[0], s = x.state; if (!c) { s.left -= 1; return; } x.me.hand[0] = null; x.me.grave.push(c); const t = x.card(c).t; s.left += t === 'E' ? 3 : 2; if (t === 'U') perm(x, x.self, { ap: 1 }); else if (t === 'I') perm(x, x.self, { dp: 1 }); else if (t === 'M') perm(x, x.self, { hp: 1 }); },
+    end: x => x.vanish([x.self]),
+  },
+  트랜지션: { start: x => { const n = x.hand(x.me).length, name = n === 1 || n === 2 ? '기술간파' : n === 3 || n === 4 ? '흡혈공격' : n === 5 ? '석화공격' : null; if (name) x.grant([x.self], name, 'n_turns:2'); } },
+  상승: { start: x => { const left = x.state.left; if (left === 3) x.symbol([x.self], 'hp_symbol='); else if (left === 2) x.symbol([x.self], 'ap_symbol=▲'); else if (left === 1) x.symbol([x.self], 'dp_symbol=▲'); } },
+} });
+
+// 기가스XG(4차): 울티밋디비전
+reg('05702', { drop: ['on_destroy'], selfDie: x => { const n = Math.floor((x.self.kills || 0) / 2), order = ['베타', '알파', '델타', '감마']; for (let i = 0; i < n; i++) x.summonAt(x.idOf(order[i % 4], 'U'), 'last'); } });

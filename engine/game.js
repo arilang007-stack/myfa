@@ -514,6 +514,7 @@ function strike(S, P, s, Q, t, kind) {
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
+  if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
   runSkills(S, H, s, t, AT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
