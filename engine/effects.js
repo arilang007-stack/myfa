@@ -468,7 +468,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     pureSoul: at => { const a = prodOf(c, me); return (a[at] || 0) > 0 && Object.entries(a).every(([k, v]) => k === at || !(v > 0)); },   // 백필드 '생성' 유소울
     land: P => { const L = P.back.shift(); if (L) { P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     hp1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
-    skill: u => u.gsk?.name || d(u).sk || '일반공격', stun: u => stunned(u),
+    skill: u => u.gsk?.name || (u.skillCard ? S.cards[u.skillCard].sk : d(u).sk) || '일반공격', stun: u => stunned(u),
     facing: u => foe.field[u.slot]?.kind === 'U' ? foe.field[u.slot] : null,
     neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
@@ -590,7 +590,7 @@ const ITEM_SIDE = { atk: ['on_attack', 'on_kill'], def: ['on_defend', 'on_damage
 // 이번 시점에 돌릴 아이템 직접 코드를 고르고, 그 코드가 맡는 쪽의 기술 행은 뺌
 function itemSkills(S, me, rows) {
   if (me.sealed || me.st?.some(s => s.name === '망각')) return { rows, list: [] };
-  const list = [], g = me.gsk, iid = me.item?.id;
+  const list = [], g = me.gsk, iid = me.item?.id ?? me.absorbed;
   const take = (code, id, side) => {
     const keys = Object.keys(ITEM_KEYS).filter(k => code?.[k] && ITEM_SIDE[side].includes(ITEM_KEYS[k][0]));
     if (!keys.length || side === 'atk' && code.atkIf && !code.atkIf(S, me)) return;
@@ -598,7 +598,7 @@ function itemSkills(S, me, rows) {
     for (const k of keys) list.push({ id, f: code[k], trigger: ITEM_KEYS[k][0], phase: ITEM_KEYS[k][1] });
   };
   if (g?.by) take(CUSTOM[g.by]?.skill, g.by, 'atk');
-  if (iid && CUSTOM[iid] && !me.item.noSkill) for (const side of ['atk', 'def']) {
+  if (iid && CUSTOM[iid] && !me.item?.noSkill) for (const side of ['atk', 'def']) {
     const covered = g && g.src !== iid && (g.both || (g.atk ? 'atk' : 'def') === side);   // 다른 곳에서 얻은 기술이 우선
     if (!covered) take(CUSTOM[iid], iid, side);
   }
@@ -1043,7 +1043,7 @@ function condAtom(a) {
   if ((m = a.match(/^KILL(≥|>=)(\d+)$/))) return { f: c => (c.me.kills || 0) >= +m[2] };
   if (/^(상대가|적유닛이|적군이|대상)?(상태보유(유닛)?|보유상태있음)$/.test(a) || /^상대보유상태있음$/.test(a)) return { f: c => (c.foe.st || []).length > 0, foe: true };
   if (/^상대(가)?(보유)?상태(가)?없음$|^상대보유상태없음$/.test(a)) return { f: c => !(c.foe.st || []).length, foe: true };
-  if ((m = a.match(/^(상대가|적유닛이|대상에게)(.+?)상태(를)?(보유|있음)$/))) return { f: c => hasStatus(c.foe, m[2]), foe: true };
+  if ((m = a.match(/^(상대가|적유닛이|대상에게)(?:이미)?(.+?)상태(를)?(보유|있음)$/))) return { f: c => hasStatus(c.foe, m[2]), foe: true };
   if ((m = a.match(/^(상대에게|대상에게)(.+?)상태(가)?없음$/))) return { f: c => !hasStatus(c.foe, m[2]), foe: true };
   if (a === '상대풀필드아님') return { f: c => !c.S.players[c.foe.owner].field.every(Boolean), foe: true };
   return condAtom9(a);
@@ -1973,12 +1973,13 @@ function buildRule(row) {
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
   if (u.sealed || u.st?.some(s=>s.name==='망각') || !S.effects) return [];
-  let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item && !CUSTOM[u.item.id]?.noSkill && !u.item.noSkill ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
+  let own = (S.effects[u.skillCard || u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (!CUSTOM[u.item.id]?.noSkill && !u.item.noSkill ? (S.effects[u.item.id] || []) : []) : u.absorbed && !CUSTOM[u.absorbed]?.noSkill ? (S.effects[u.absorbed] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
   const g=u.gsk?.name==='일반방어'&&u.gsk.src&&u.gsk.src!==u.item?.id?null:u.gsk;
   if (g) { const G = g.both ? [...A, ...D] : g.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...g.rows]; it = it.filter(r => !G.includes(r[0])); }
   const normalDefense=(!g||g.atk)&&it.some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]==='grant_skill'&&r[4]==='skill=해당 방어기술;effect=일반방어와 동일'&&r[5]==='while_equipped');
+  if (u.item?.skillCard) { const add = (S.effects[u.item.skillCard] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]); it = [...it.filter(r => !add.some(a => (A.includes(a[0]) ? A : D).includes(r[0]))), ...add]; }
   if (u.item?.fire && (!g || !g.atk || g.src === u.item.id)) { const L = skillLib(S).m['화염공격']; if (L) it = [...it.filter(r => !A.includes(r[0])), ...L.rows]; }   // 마검의지배: 화염공격이 영구 부여된 브륜힐트(아이템의 원래 공격기술 대신)
   const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]))||normalDefense;
   return [...own.filter(r => triggers.includes(r[0]) && !(iA && A.includes(r[0])) && !(iD && D.includes(r[0]))),
@@ -2003,6 +2004,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   const pre = phase === 'seal' && triggers.includes('on_attack') && !me.sealed && !me.noAbility && CUSTOM[me.card.id]?.preAttack;   // R1: 공격 직전에 기술을 바꾸는 카드
   if (pre) unitCustom(S, H, me.card.id, me.owner, pre, { self: me, other: foe, fx, src: me.card.id });
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };
+  const sid = me.item?.skillCard || me.skillCard || me.card.id;     // 교환·복사로 바뀐 특수능력의 원래 카드
   let rows = skillRows(S, me, triggers);
   const items = itemSkills(S, me, rows); rows = items.rows;
   for (const it of items.list) if (triggers.includes(it.trigger) && phase === it.phase && S.cards[it.id]) {
@@ -2011,21 +2013,21 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   }
   // 유닛 직접 코드(전투 시점). 카드 자신의 기술이 아이템·부여 기술로 바뀌지 않았을 때만, 정해진 단계에서 한 번
   for (const t of ['on_attack', 'on_defend', 'on_damaged', 'on_kill', 'on_destroy']) {
-    const cu = triggers.includes(t) && CUSTOM[me.card.id]?.[t];
+    const cu = triggers.includes(t) && CUSTOM[sid]?.[t];
     if (!cu) continue;
-    const own = S.effects[me.card.id] || [], mine = r => own.includes(r) && r[0] === t;
+    const own = S.effects[sid] || [], mine = r => own.includes(r) && r[0] === t;
     if (!rows.some(mine)) continue;
     rows = rows.filter(r => !mine(r));
     if (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === (t === 'on_damaged' ? 'post' : 'pre'))
-      unitCustom(S, H, me.card.id, me.owner, cu, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
+      unitCustom(S, H, sid, me.owner, cu, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: sid, sourceCard: me.card });
   }
   // 시점 직접 코드: 카드 행이 없어도 그 단계에서 실행. atkSeal(공격 때 방어기술보다 먼저)·atkHit(데미지를 준 뒤)·atkKill(상대 처치)·selfDie(자신 파괴).
   // drop = 카드 글과 시점이 달라 쓰지 않는 행의 발동시점. 그 쪽 기술이 아이템·부여 기술로 바뀌었으면 실행 안 함
-  const cc = CUSTOM[me.card.id];
-  if (cc?.drop) { const own = S.effects[me.card.id] || []; rows = rows.filter(r => !(cc.drop.includes(r[0]) && own.includes(r))); }
+  const cc = CUSTOM[sid];
+  if (cc?.drop) { const own = S.effects[sid] || []; rows = rows.filter(r => !(cc.drop.includes(r[0]) && own.includes(r))); }
   for (const [key, on, at, side] of [['atkSeal', 'on_attack', 'seal', 'atk'], ['atkHit', 'on_attack', 'post', 'atk'], ['atkKill', 'on_kill', null, 'atk'], ['selfDie', 'on_destroy', null, 'def'], ['defPre', 'on_defend', 'pre', 'def'], ['defHit', 'on_damaged', 'post', 'def']]) {
     if (!cc?.[key] || !triggers.includes(on) || phase !== at || !ownSkill(S, me, side)) continue;
-    unitCustom(S, H, me.card.id, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
+    unitCustom(S, H, sid, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: sid, sourceCard: me.card });
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
   if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || [])]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
@@ -2044,7 +2046,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     c.eid = row[6];
     c.eid = row[6];
     if (!R.atoms.every(a => a.f(c))) continue;
-    c.eid = row[6]; c.src = (S.effects[me.card.id] || []).includes(row) ? me.card.id : me.item && me.item.id;
+    c.eid = row[6]; c.src = (S.effects[sid] || []).includes(row) ? sid : me.item && me.item.id;
     if (R.make) { const n = R.make(c, me, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n }); continue; }
     if (R.hand) { const L = handTargets(S, me.owner, R.target, row[3], h => R.tfs.every(a => a.tf(c, h))); for (const h of L) R.run(c, h, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: L.length }); continue; }
     let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
@@ -2277,7 +2279,7 @@ const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o =
 const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = L.prodOv || c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
 const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
 const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
-const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && (u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격') !== '일반공격';
+const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && (u.gsk ? u.gsk.name : (u.skillCard ? c.S.cards[u.skillCard].sk : cdOf(c, u).sk) || '일반공격') !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
 function selectionCondition(text){
@@ -2595,6 +2597,7 @@ function swordStatusPlan(row){
 }
 const SWORD_CALL = { 암흑: '데모닉나이트', 불: '자일', 물: '블루맨', 숲: '킬러픽시', 금속: '전장의광전사', 대지: '오크', 빛: '선더스피어맨' };
 const STATUS = {
+  변이: { fn: ({ S, H, u, s }) => mutate(S, H, u, s) },
   아이컨택: {},   // HP 데미지 두 배(game.js strike)
   새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
@@ -2667,6 +2670,17 @@ const STATUS = {
   중급불안정: { fn: ({ S, add }) => { for (const k of STATS) add(k, Math.floor(S.rng.next() * 5), true); } },
   그로잉: { fn: ({ S, u, s }) => { if (s.n > 1 && u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
 };
+// 변이 대상 후보: 덱에 넣을 수 있는(덱포인트가 있는) 다른 유닛 카드 전체에서 무작위
+export const mutantPool = (S, id) => Object.keys(S.cards).filter(k => k !== id && S.cards[k].t === 'U' && S.cards[k].dp != null);
+function mutate(S, H, u, s) {
+  const P = S.players[u.owner]; if (P.field[u.slot] !== u) return;
+  const L = mutantPool(S, u.card.id); if (!L.length) return;
+  const item = s.keepItem ? u.item : null; if (item) u.item = null;
+  const worn = item ? u.mods.filter(m => m.until === 'equip' || m.src === item.id) : [], rate = u.rate;
+  H.transform(u, L[Math.floor(S.rng.next() * L.length)]);
+  const n = P.field[u.slot]; if (!n || n === u) { if (item) u.item = item; return; }
+  n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); if (rate) n.rate = rate; }
+}
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
   if(value==='status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체')value='status=열사';

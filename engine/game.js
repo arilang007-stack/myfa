@@ -154,6 +154,7 @@ function makeUnit(S, P, card, slot) {
   // 핸드에서 받은 변경(3-12, 12-10 확정): 필드에 올린 그 턴까지 유지(영구라고 적힌 것은 계속)
   for (const m of card.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (card.lvOv != null && !card.lvPerm) u.lvBack = cd.lv || 0;
+  if (card.skillCard) u.skillCard = card.skillCard;              // 핸드에서 교환·복사한 특수능력
   if (card.gsk) u.gsk = { ...card.gsk };                            // 3-35: 핸드에서 받은 기술(튜터)
   if (card.xsk) u.xsk = card.xsk.map(s => ({ ...s }));                // 핸드에서 추가로 받은 기술
   if(card.episodeBack){
@@ -179,7 +180,7 @@ function makeUnit(S, P, card, slot) {
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
 function handExtras(S, u, card) {
   if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
-  if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); }
+  if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }
 
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
@@ -283,7 +284,7 @@ export function act(S, a) {
     }
     case 'burn': {                                              // 그 칸만 빔. 6장이 그대로가 아니므로 이후 셔플 불가
       const c = handTake(P, a.h); P.grave.push(c); P.placed = true;
-      if (cd.mark === '1' && !c.noEnh || c.enh1) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
+      if (((cd.mark === '1' || c.boost1) && !c.noEnh) || c.enh1) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
       if ((cd.t === 'U' || cd.t === 'I') && cd.cost && Object.keys(cd.cost.a || {}).length >= 2)   // 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11). 속성 소울 1 = 속성 1 + 총 1
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
       ev(S, { e: 'burn', p: P.i, id: c.id });
@@ -312,7 +313,7 @@ export function act(S, a) {
       u.item = c;
       itemPlus(u);
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
-      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); synergy(S, hooks(S)); break;
+      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); itemAdjust(u); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -442,11 +443,17 @@ function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
-  u.item = { id, k: S.uid++, made: true };
+  u.item = o.card || { id, k: S.uid++, made: true };
   if (o.plus) u.item.plus = { ...o.plus };
   itemPlus(u);
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
+  itemAdjust(u);
+}
+function itemAdjust(u) {
+  const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
+  if (it.flip) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
+  if (it.coinPlus) { u.rate = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
 }
 function itemPlus(u) { if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
@@ -597,6 +604,7 @@ function soulCost(S) {
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
       delete u.eqOv;                                                // 3-36: 그 턴만 바뀐 능력
+      if (u.eqPerm) u.eqOv = [...u.eqPerm];                        // 영구 장비변경(황금과권력)
       if (u.coinBack) { u.coin = u.coinBack; delete u.coinBack; }   // 3-90: 그 턴만 바뀐 코인
       if (u.symBack) { u.sym = u.symBack; delete u.symBack; }
       if (u.baseBack) { u.base = u.baseBack; delete u.baseBack; }
