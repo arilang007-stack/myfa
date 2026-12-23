@@ -837,4 +837,51 @@ M.E00556 = { on: x => {
   else x.equip(u, id);
 } };
 
+// ---------- 12-23 사용자 확인 ----------
+// 남은자의슬픔: 대상 이름의 유닛이 행동불능되면, 파괴한 적을 NCS소울로 아군 핸드에
+M.M01466 = x => {
+  const a = x.A[0]; if (!a) return;
+  x.status([a], '행동불능', 1);
+  const L = x.B.filter(u => Math.abs(u.lv - a.lv) === 1);
+  x.kill(L);
+  if (!['스렌', '계약의복수자', '에린', '플레임댄서'].includes(x.d(a).n)) return;
+  for (const u of L) {
+    const i = x.foe.grave.indexOf(u.card); if (x.live(u) || i < 0) continue;
+    const c = x.foe.grave[i];
+    if (x.addHand(x.me, { ...c, costOv: { a: {}, t: x.d(u).cost?.t ?? u.lv } })) x.foe.grave.splice(i, 1);
+  }
+};
+// 깜짝시험: 마법이 놓인 필드의 주인이 다음 턴 무소울 감소
+M.M01850 = x => {
+  for (const [from, to] of [[x.me, x.foe], [x.foe, x.me]]) {
+    const c = [...from.grave].reverse().find(c => c !== x.src && x.card(c).t === 'M' && x.card(c).n !== '깜짝시험'); if (!c) continue;
+    const was = new Set(to.field);
+    x.make(x.card(c).n, 'last', 1, true, to.i);
+    const m = to.field.find(v => v && !was.has(v)); if (!m) continue;
+    from.grave.splice(from.grave.indexOf(c), 1);
+    to.nextSoul.t -= m.slot + 1;
+  }
+};
+// 마그마케이브: 파괴한 유닛의 킬수만큼 마그마애쉬
+M.E00376 = { on: x => {
+  const u = x.su; if (!u || x.d(u).at !== '불') return;
+  const n = u.kills || 0; x.kill([u]); if (n && !x.live(u)) x.make('마그마애쉬', 'next', n);
+} };
+// 오아시스생성
+M.E00566 = { on: x => {
+  const u = x.su; if (!u || x.d(u).at !== '대지') return;
+  const n = Math.ceil(x.me.back.filter(L => x.S.cards[L.id].n === '오아시스').length / 2); if (!n) return;
+  x.me.lp += n;
+  x.me.nextSoul.a.대지 = (x.me.nextSoul.a.대지 || 0) + n; x.me.nextSoul.t += n;
+  x.S.turnAdd = (x.S.turnAdd || 0) + n;
+} };
+// 대지의속박: 파괴한 적의 슬롯 번호와 같은 번호의 아군 백필드 지형 파괴
+M.M01073 = x => {
+  if (!x.B.length) return;
+  const e = x.B.reduce((m, u) => u.lv > m.lv ? u : m), n = x.me.back.filter(L => x.S.cards[L.id].at === '대지').length;
+  if (!n || e.lv > n) return;
+  const slot = e.slot; x.hp([e], n);
+  const L = x.me.back[slot]; if (!x.live(e) && L) x.dropLands(x.me, v => v === L, 1);
+};
+
 export default M;
