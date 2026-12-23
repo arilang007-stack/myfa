@@ -1,4 +1,5 @@
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
+import { pawangName } from './series.js';
 import { dispelMagic } from './data/card-types.js';
 import { stat as unitStat } from './game.js';
 const M = {};
@@ -611,10 +612,9 @@ full('07331', {
 });
 
 // 패황
-const HW = ['I00725', 'I00720', 'I00723', 'I00721', 'I00724', 'I00722', 'I00719'];
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
-  atkSeal: atk1((x, o) => { if (!o) return; const id = HW[Math.max(1, Math.min(7, o.lv)) - 1]; if (x.self.item) x.breakItem(x.self); x.equip(x.self, id); }),
+  atkSeal: x => { const n = pawangName(x); if (x.st(x.self, 'ap') < 1 || !n) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); },
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });

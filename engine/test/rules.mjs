@@ -5415,5 +5415,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const s = unit(id('스퀘어서번트', 'U'), 0, 0);
   run('M03158');
   eq('저격표식: 교체 대상이 없어도 AP+2·패황의발호', [stat(s, 'ap'), s.xsk?.map(k => k.name)], [4, ['패황의발호']]);
+  // 서먼레전드·패황의발호: 상대 남은 소울로 장착 (12-23)
+  const { legendName, pawangName } = await import('../series.js');
+  const by = t => ({ foe: { soul: { t } } });
+  eq('서먼레전드 소울 0~8', [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => legendName(by(t))), [null, '전설의반지', '전설의검', '전설의방패', '전설의갑옷', '전설의왕관', '전설의신발', '전설의목걸이', null]);
+  eq('패황의발호 소울 0·1·7·8', [0, 1, 7, 8].map(t => pawangName(by(t))), [null, '패황의철장갑', '패황의투구', null]);
+  P.field = [null, null, null, null, null]; Q.soul = { a: {}, t: 2 };
+  const s2 = unit(id('스퀘어서번트', 'U'), 0, 0); unit(jo, 1, 0); s2.xsk = [{ name: '패황의발호', from: 'M03158' }];
+  const { CUSTOM: CU } = await import('../custom.js');
+  let got = null;
+  CU.M03158.skills.패황의발호.on_attack({ ap: 3, foe: Q, self: s2, idOf: (n) => n, equip: (u, i) => { got = i; } });
+  eq('패황의발호: 상대 남은 소울 2 → 갑주', got, '패황의갑주');
 }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

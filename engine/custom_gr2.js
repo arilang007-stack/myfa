@@ -1,4 +1,5 @@
 // GR2: 등급(레어도)을 쓰는 마법·인첸트. x = effects.js customApi 도우미. custom.js가 있는 engine/ 기준 경로
+import { legendName } from './series.js';
 import RARITY from './data/rarity.js';
 const M = {};
 // 레어도 4(유니크 또는 업그레이드 등이 섞임)의 실제 희귀도 — fmlunatic.com 상세검색(희귀도) 12-23 확인. 여기 없는 4는 업그레이드 취급
@@ -243,8 +244,7 @@ M.M03296 = act(x => { const h = HC(x.foe).find(c => cd(x, c).t === 'M' && G(c, '
   if (h && magicNext(x, h, false)) { x.foe.hand[x.foe.hand.indexOf(h)] = null; return; }
   nextSoul(x.me, '물'); });
 
-// 서먼레전드: 공격한 적 유닛 레벨에 따른 전설 아이템(U01718 원문 행과 같은 표)
-const LEGEND = ['전설의반지', '전설의방패', '전설의갑옷', '전설의목걸이', '전설의왕관', '전설의신발', '전설의검'];
+// 서먼레전드: 상대 남은 소울에 따른 전설 아이템(series.js)
 M.M03508 = {
   activated: x => { if (!x.B.length) return; const dp = u => u.dpOv ?? x.d(u).dp ?? 0;
     const a = x.B.filter(u => dp(u) < 60).length, b = x.B.length - a, big = x.B.some(u => G(u, 'epic', 'legend'));
@@ -252,7 +252,7 @@ M.M03508 = {
     for (let i = 0; i < n; i++) { const c = x.cardAt('U02051', x.S.cards.U02051.lv, true), u = x.summonAt(c.id, 'next', { card: c }); if (!u) break;
       u.atOv = '무'; u.base.ap += a; u.base.hp += b; last = u; }
     if (last && big) { x.addT([last], { ap: 3, hp: 3 }, 'permanent'); x.addOwn([last], '서먼레전드'); } },
-  skills: { 서먼레전드: { on_attack: x => { const t = x.other; if (x.ap < 1 || !t) return; const id = x.idOf(LEGEND[Math.min(7, Math.max(1, t.lv)) - 1], 'I'); if (id) x.equip(x.self, id); } } },
+  skills: { 서먼레전드: { on_attack: x => { const n = legendName(x); if (x.ap < 1 || !n) return; const id = x.idOf(n, 'I'); if (id) x.equip(x.self, id); } } },
 };
 
 M.M03533 = act(x => { const n = Math.max(1, x.B.length + sum(x.magics(x.foe).map(m => m.lv)));

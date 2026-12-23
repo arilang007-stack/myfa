@@ -1,4 +1,5 @@
 // Q조: 섀도우·히어로 능력 유닛 직접 코드. shadow[k] = abilities.json의 sh[k], hero = 히어로 능력, skills = x.grantOwn으로 준 기술
+import { legendName } from './series.js';
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
 const P = {};
 const ids = s => s.split(/[\s,]+/).filter(Boolean).map(v => 'U' + v);
@@ -175,9 +176,10 @@ P.U06439 = { on_kill: x => { const i = x.foe.hand.findIndex(h => h && x.card(h).
 P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 
 // ---------- 전설의기사 ----------
-const LEGEND = [['전설의반지', 'hp'], ['전설의방패', 'ap'], ['전설의갑옷', 'hp'], ['전설의목걸이', 'ap'], ['전설의왕관', 'ap'], ['전설의신발', 'dp'], ['전설의검', 'hp']];
+const AFF = { 전설의반지: 'hp', 전설의검: 'hp', 전설의방패: 'ap', 전설의갑옷: 'hp', 전설의왕관: 'ap', 전설의신발: 'dp', 전설의목걸이: 'ap' };
+P.U01718 = { on_attack: x => { const n = legendName(x); if (x.ap < 1 || !n) return; const id = x.idOf(n, 'I'); if (id) x.equip(x.self, id); } };
 P.U06472 = {
-  on_attack: x => { if (x.ap < 1 || !x.other || x.other.lv < 1) return; const [name, s] = LEGEND[Math.min(7, x.other.lv) - 1], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); },
+  on_attack: x => { const name = legendName(x); if (x.ap < 1 || !name) return; const s = AFF[name], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); },
   shadow: [x => { const n = x.B.every(u => u.lv <= x.self.lv) ? 2 : 1; x.add([x.self], { ap: n, hp: n }); }],
 };
 

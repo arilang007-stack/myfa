@@ -1,4 +1,5 @@
 // R2: 마법·인첸트·아이템 남은 카드 (custom_v2.js 형식, x = effects.js customApi 도우미)
+import { pawangName } from './series.js';
 import { gradeOf } from './custom_gr2.js';
 const M = {};
 const KS = ['ap', 'dp', 'hp'];
@@ -927,8 +928,7 @@ M.M01217 = x => {
 // 저격표식: 적의 아이템 없는 유닛 1·아이템 장착 유닛 1을 스퀘어맨으로 교체(원래 카드는 아군 핸드에 NCS소울로).
 // 그 뒤 아군 핸드/필드의 '스퀘어' 유닛에게 패황의발호와 AP+2(그 턴) — 교체 대상이 없어도 발동(사용자 확정)
 M.M03158 = { skills: { 패황의발호: { on_attack: x => {
-  if (!(x.ap >= 1) || !x.other) return;
-  const n = ['패황의철장갑', '패황의갑주', '패황의망토', '패황의대부', '패황의전투마', '패황의석궁', '패황의투구'][Math.min(7, Math.max(1, x.other.lv)) - 1];
+  const n = pawangName(x); if (!(x.ap >= 1) || !n) return;
   x.equip(x.self, x.idOf(n, 'I'));
 } } }, activated: x => {
   const sq = c => cname(x, c).includes('스퀘어');
