@@ -377,6 +377,7 @@ function statusSelfRow(row, rows, name) {
 function unwear(u) {
   const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
 }
+const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09419']);
 function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
@@ -2064,6 +2065,8 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (typeof R === 'string') { if (phase === 'seal' || phase === null) H.ev({ e: 'skip', id: me.card.id, eff: row[6], op: row[3], why: R }); continue; }
     if (phase && R.phase !== phase) continue;
     if (R.gate && c.ap0(me) < 1) continue;
+    // 방어흡수·공격복제·타임어택·소울트렌스·분기공격: 조건 칸이 비어 있어도 카드 글은 'AP 1 이상 공격시'(12-24 사용자 확정)
+    if (row[0] === 'on_attack' && AP1_ROWS.has(row[6]) && c.ap0(me) < 1) continue;
     if (R.needFoe && !foe) continue;                               // 상대가 없는 경우(마법으로 파괴 등)
     c.eid = row[6];
     c.eid = row[6];
