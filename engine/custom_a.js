@@ -397,7 +397,7 @@ Object.assign(P_, {
     else { toss(x, x.me, c); for (const u of x.B.slice(0, n)) x.dmg([u], u.lv, ['dp', 'hp']); } },
   M01825: x => { const a = x.A.find(u => x.d(u).aff === '노블'); if (!a) return; const e = x.B.find(u => x.up(u) > x.up(a)); if (!e) return; const n = swapU(x, e, nid(x, '농민', 'U')); if (n && n !== e && a.kills) x.status([n], '하급분노', a.kills); },
   M01826: x => { const a = x.A.find(u => x.eq(u, '장비')); if (!a) return; const id = nid(x, '그리드에그', 'E'), d = x.S.cards[id];
-    for (const [P, n] of [[x.me, ys(x, a.card)], [x.foe, ms(x, a.card)]]) for (let i = 0; i < Math.min(n, P.ench.length); i++) P.ench[i].push({ card: { id, k: x.S.uid++, made: true }, owner: x.me.i, keep: 1, up: d.up || 0, placedTurn: x.turn, ok: true, open: false }); },
+    for (const [P, n] of [[x.me, ys(x, a.card)], [x.foe, ms(x, a.card)]]) for (let i = 0; i < Math.min(n, P.ench.length); i++) P.ench[i].push({ card: { id, k: x.S.uid++, made: true }, owner: x.placer ?? x.me.i, keep: 1, up: d.up || 0, placedTurn: x.turn, ok: true, open: false }); },
   M01830: x => { const lv = x.srcLv(), m = x.magics(x.foe)[0]; if (m) { const n = lv * ys(x, m.card); if (n) x.pool(x.B, n, 'HP'); } else if (lv < 3 && !x.me.hand[0]) x.setHand(x.me, 0, mk(x, self(x), { lv: lv + 1 })); },
   M01833: x => { if (!x.A.some(u => x.d(u).aff === '네크로멘서')) return; const n = x.A.filter(u => x.d(u).aff === '네크로멘서').length + hcards(x.me).filter(c => x.card(c).aff === '네크로멘서').length;
     const [c] = takeTop(x, x.me, d => d.t === 'U'); if (!c) return; const u = put(x, c); if (!u) x.me.grave.push(c); else x.addT([u], { ap: n, hp: n }, 'permanent'); },

@@ -652,7 +652,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const f = triggers.includes('on_enchant_expire') ? custom.end : triggers.includes('on_enchant') ? custom.on : null;
     if (f) {
       const x = customApi(S, H, owner, 'n_turns:1', ctx);
-      x.slot = ctx.slot; x.side = S.players[ctx.field ?? owner];
+      x.slot = ctx.slot; x.side = S.players[ctx.field ?? owner]; x.placer = ctx.placer ?? owner;
       Object.assign(x, extraApi(S, H, cardId, owner));
       x.srcCard = ctx.sourceCard;
       x.entry = () => x.side.ench?.[x.slot]?.find(e => e.card === ctx.sourceCard) || null;   // 발동 중인 인첸트(깔린 정보: keep·owner)

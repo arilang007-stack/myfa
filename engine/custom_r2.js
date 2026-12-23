@@ -609,7 +609,7 @@ M.M03805 = x => {
   const u = x.summonAt(find(x, '파동학자'), 'last'); if (u && n) perm(x, [u], { ap: n, hp: n });
   const id = token(x, 'T_RECIPE', { t: 'E', n: '파동조리법', at: '금속', lv: 3, side: 'own', slot: 1, keep: '2', up: 0, tm: '공방', cost: { a: { 금속: 3 }, t: 3 } });
   x.S.effects[id] = x.S.effects[id] || [];
-  x.me.ench[1].push({ card: newCard(x, id), owner: x.me.i, keep: 2, up: 0, placedTurn: x.S.turn, ok: true, open: false });
+  x.me.ench[1].push({ card: newCard(x, id), owner: x.placer ?? x.me.i, keep: 2, up: 0, placedTurn: x.S.turn, ok: true, open: false });
 };
 // 유사의무법자
 M.M03813 = x => {

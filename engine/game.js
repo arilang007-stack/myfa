@@ -382,10 +382,12 @@ function enchantStart(S) {
     if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); return; }
     e.open = true;
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
-    // 인첸트 효과(3-3 2차): 아군/적군은 깐 사람 기준, 슬롯 유닛 = 그 칸에 있는 유닛
-    runEffects(S, hooks(S), e.card.id, e.owner, ['on_enchant'], { slotUnit: F.field[slot], src: e.card.id, slot, field: F.i, sourceCard: e.card });
+    // 인첸트 효과의 아군/적군 = enchSide 기준, 슬롯 유닛 = 그 칸에 있는 유닛
+    runEffects(S, hooks(S), e.card.id, enchSide(S, F, e), ['on_enchant'], { placer: e.owner, slotUnit: F.field[slot], src: e.card.id, slot, field: F.i, sourceCard: e.card });
   });
 }
+// 인첸트 효과문의 '아군' = 상대 필드에 까는(칸=적) 카드는 깔린 쪽(12-24 사용자 확정), 내 필드용 카드는 깐 사람
+const enchSide = (S, F, e) => C(S, e.card).side === 'foe' ? F.i : e.owner;
 // 유지턴은 칸의 모든 인첸트(아래 것 포함)가 매 턴 끝에 1씩 줄고, 0이면 깐 사람의 소각장으로
 function enchantTick(S) {
   for (const F of S.players) F.ench.forEach((st, slot) => {
@@ -396,7 +398,7 @@ function enchantTick(S) {
       if (tm) { delete e.card.tmOv; delete e.card.tmEnch; }
       ev(S, { e: 'enchantEnd', field: F.i, slot, owner: e.owner, id: e.card.id });
       if(e===st.at(-1)&&e.open&&e.ok&&timingOk(tm?{...C(S,e.card),tm}:Ct(S,e.card),role(S,F.i)))
-        runEffects(S,hooks(S),e.card.id,e.owner,['on_enchant_expire'],{slotUnit:F.field[slot],src:e.card.id,expire:true,slot,field:F.i,sourceCard:e.card});
+        runEffects(S,hooks(S),e.card.id,enchSide(S,F,e),['on_enchant_expire'],{placer:e.owner,slotUnit:F.field[slot],src:e.card.id,expire:true,slot,field:F.i,sourceCard:e.card});
     }
     F.ench[slot] = st.filter(x => x.keep > 0);
   });

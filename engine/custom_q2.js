@@ -210,7 +210,7 @@ reg('06721', {
     if (x.st(x.self, 'ap') < 1) return;
     // 한 번의 공격에서 ①→②→③이 이어짐(12-24 사용자 확인)
     const E = x.me.ench[1], aur = x.idOf('희망의오로라', 'E'), hel = x.idOf('발키리투구', 'I');
-    if (!E.some(e => e.card.id === aur)) { const d = x.S.cards[aur]; E.push({ card: { id: aur, k: x.S.uid++, made: true }, owner: x.me.i, keep: +d.keep || 1, up: 0, placedTurn: x.S.turn, ok: true, open: false }); }
+    if (!E.some(e => e.card.id === aur)) { const d = x.S.cards[aur]; E.push({ card: { id: aur, k: x.S.uid++, made: true }, owner: x.placer ?? x.me.i, keep: +d.keep || 1, up: 0, placedTurn: x.S.turn, ok: true, open: false }); }
     if (x.self.item?.id !== hel) x.equip(x.self, hel);
     if (x.self.item?.id !== hel) return;
     x.make('비상', 'next', 1);

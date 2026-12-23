@@ -163,7 +163,7 @@ reg('07224 07226 07228 07230', {
 reg('08657 08660 08663', { on_destroy: pick(K, 'U08658').on_destroy, on_status_start: pick(P, 'U07566').on_status_start });
 reg('07574 07576 07578', { ...pick(P, 'U07566'), on_summon: x => {
   const id = x.idOf('스타폴', 'E'), F = x.foe; if (!id || !F.ench?.[0]) return;
-  F.ench[0].push({ card: { id, k: x.S.uid++, made: true }, owner: x.me.i, keep: 2, up: 0, placedTurn: x.turn, ok: true, open: false });
+  F.ench[0].push({ card: { id, k: x.S.uid++, made: true }, owner: x.placer ?? x.me.i, keep: 2, up: 0, placedTurn: x.turn, ok: true, open: false });
 } });
 
 // ---------- 능력분쇄(섀도우 쉬프트는 영구) ----------

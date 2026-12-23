@@ -25,7 +25,7 @@ const sign = op => o => ({ ...o, op });
 const rev = o => ({ ...o, op: o.op === '+' ? '-' : o.op === '-' ? '+' : o.op });
 const enchantOn = (x, F, slot, name, keep) => {
   const id = x.idOf(name, 'E'); if (!id || slot >= F.ench.length) return false;
-  F.ench[slot].push({ card: { id, k: x.S.uid++, made: true }, owner: x.me.i, keep, up: x.S.cards[id].up || 0, placedTurn: x.S.turn, ok: true, open: false });
+  F.ench[slot].push({ card: { id, k: x.S.uid++, made: true }, owner: x.placer ?? x.me.i, keep, up: x.S.cards[id].up || 0, placedTurn: x.S.turn, ok: true, open: false });
   return true;
 };
 Object.assign(M, {
