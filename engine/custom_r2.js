@@ -796,4 +796,45 @@ const shift = (id, hp) => ({ on_equip: x => { const u = x.self, n = mutate(x, u,
 M.I01479 = shift('I01479', 1);
 M.I01482 = shift('I01482', 2);
 
+// ---------- 12-23 사용자 확인: 순환공격=순화공격, 강한공포충격=강한공포, 금록=금욕, 일반SP=일만sp ----------
+// 아발론의영광
+M.M02636 = {
+  activated: x => {
+    const k = x.me.soul.a;
+    if (!(k.빛 > 0) || Object.entries(k).some(([c, n]) => c !== '빛' && n > 0)) return;
+    let n = x.me.back.length;
+    for (const u of x.B) { if (n <= 0) break; const d = Math.min(n, x.st(u, 'hp')); x.hp([u], d); n -= d; }
+    x.dropLands(x.me, () => true, 1);
+  },
+  on_discard: x => { const L = x.A.filter(u => x.d(u).at === '빛'); x.add(L, { ap: 1 }); x.grant(L, '순화능력'); },
+};
+// 조여드는공포
+M.M02130 = x => {
+  const n = x.A.length; if (!n) return;
+  for (const [L, d] of [[x.B, -n], [x.A, n]]) for (const u of L) { if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(0, u.lv + d); }
+  x.grant(x.A, '강한공포');
+};
+// 무사훈련
+M.M02767 = x => {
+  const L = x.A.filter(u => x.d(u).at === '금속' && x.eq(u, '장비')).slice(0, x.me.soul.a.금속 || 0);
+  if (!L.length) return;
+  const slots = L.map(u => u.slot);
+  x.morph(L, '싸울아비');
+  x.status(slots.map(i => x.me.field[i]).filter(u => u && x.d(u).n === '싸울아비'), '금욕', 1);
+};
+// 갑옷벗기기
+M.M02566 = x => {
+  const e = x.B.length ? x.B.reduce((m, u) => u.lv > m.lv ? u : m) : null;
+  const id = x.idOf('일만sp', 'I');
+  for (const u of [...x.A.slice(0, 2), e]) if (u && !u.item && x.live(u)) x.equip(u, id);
+  if (e && x.live(e)) { const d = -Math.ceil(e.lv / 2); x.add([e], { ap: d, dp: d }); }
+};
+// 어둠의문
+M.E00556 = { on: x => {
+  const u = x.su; if (!u || !['브로커', '갬블러'].includes(x.d(u).aff)) return;
+  const id = x.idOf('일만sp', 'I');
+  if (u.item?.id === id) for (let i = 0; i < 3; i++) x.me.grave.push({ id, k: x.S.uid++, made: true });
+  else x.equip(u, id);
+} };
+
 export default M;

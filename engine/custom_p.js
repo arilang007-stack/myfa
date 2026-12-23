@@ -458,6 +458,11 @@ const P = {
   }),
   U08310: engraver(x => { const d = x.turn % 10; if (d <= 4) { if (x.other) x.add([x.other], { ap: -4 }); } else x.fx.bonus += Math.floor(d / 2); }),
   U08311: engraver(x => { const u = nextReady(x); if (u) grantPerm(x, u, '리벤지'); }, { on_destroy: x => { const k = x.killer; if (k && k.lv <= x.self.lv) x.kill([k]); } }),
+  // 라쉬레트(12-23 확인: 낙뢰·감전 각 1턴)
+  U08312: engraver(x => { const u = nextReady(x); if (u) x.status([u], '낙뢰', 1); const e = x.B[x.B.length - 1]; if (e) x.status([e], '감전', 1); }, {
+    statuses: { 낙뢰: {
+      on: x => { const v = x.state.left + 1; for (const [k, d] of [['ap', 3 * v], ['hp', v]]) x.add([x.self], { [k]: d }); },
+      end: x => { if (!x.live(x.self)) return; x.add([x.self], { ap: -1, dp: -1, hp: -1 }); x.grant([x.self], '일반공격'); } } } }),
   U08313: engraver(x => {
     const [a, b] = x.B; if (!a || !b) return;
     const p = x.d(a), q = x.d(b);
