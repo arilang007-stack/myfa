@@ -2168,7 +2168,7 @@ const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
 const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
-  return x.raceOv||x.eqOv||x.atOv||aff!=null?{...d,...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
+  return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
 const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
