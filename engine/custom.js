@@ -106,7 +106,7 @@ export const CUSTOM = {
   M00494: x => x.kill(x.B.filter(u => u.item && x.ilv(u) > u.lv)),
   M00532: x => x.add(x.B.filter(u => u.item && x.ilv(u) > x.coins(u)), all(u => -x.coins(u))),
   M00549: x => { if (sum(x.A, u => u.lv) > sum(x.B, u => u.lv)) x.kill(x.B.slice(0, 1)); },
-  M00569: x => x.add(x.A, { hp: u => Math.floor(u.lv / 2) }),
+  M00569: x => x.add(x.A, { hp: u => Math.ceil(u.lv / 2) }),
   M00572: x => x.set(x.B.filter(u => x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp') >= 15), { ap: 1, hp: 1 }),
   M00591: x => x.add(x.B.filter(u => x.up(u) >= 3), { ap: -x.A.length, hp: -x.A.length }),
   M00592: x => x.add(x.B.filter(u => x.st(u, 'hp') > x.raw(u, 'ap')), { hp: u => -x.st(u, 'ap') }),

@@ -5457,4 +5457,12 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   runEffects(S, { ev: () => {}, stat, destroy: () => {} }, id, 0, ['activated'], { src: id });
   eq('AP↔DP 교환에서 마이너스 DP 유지', [stat(e, 'ap'), stat(e, 'dp')], [-3, 0]); }
 
+// 12-24: 살아남은 방어 유닛은 앞 칸에 새 유닛이 생겨도 전투창에 남음 (첫 공격 유닛의 공격 뒤 앞 칸에 새 유닛)
+{ const S = setup(); S.cards = { ...T, W: { ...T.V, n: '버팀' }, X: { ...T.U, n: '부름' } };
+  put(S, 0, 'X', 0); put(S, 0, 'U', 1); act(S, { t: 'ready' }); put(S, 1, 'W', 1);
+  const D = S.players[1], w = D.field[1]; let called = 0;
+  CUSTOM.X = { on_attack: x => { called++; D.field[0] = { ...w, mods: [], slot: 0, dmg: 0 }; } };
+  S.effects = { X: [['on_attack', '', 'self', 'custom', '', 'instant', 'X#1']] }; act(S, { t: 'ready' }); delete CUSTOM.X;
+  eq('전투창 유지', [called, S.log.filter(e => e.e === 'hit' && e.kind === 'attack').map(e => e.slot)], [1, [1, 1]]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

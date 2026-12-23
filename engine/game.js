@@ -406,6 +406,11 @@ function enchantTick(S) {
 }
 
 // ---------- 전투 ----------
+// 한 번 싸우고 살아남은 방어 유닛은 앞에 새 유닛·마법이 생겨도 전투창에 계속 남음(12-18 사용자). 파괴·교체·이동·행동불능이면 다시 앞에서부터
+function held(S, D) {
+  const u = S.window;
+  return u && u.owner === D.i && D.field[S.windowSlot] === u && !stunned(u) ? u : null;
+}
 // 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
 function defFront(S, D) {
   return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(Ct(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
@@ -480,13 +485,13 @@ function battle(S) {
     if (!u || u.acted) continue;
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
       if (!timingOk(Ct(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
-      const y = defFront(S, D);
+      const y = held(S, D) || defFront(S, D);
       if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
       continue;
     }
     if (u.kind !== 'U') continue;
-    let d = defFront(S, D);
-    for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
+    let d = held(S, D) || defFront(S, D);
+    for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (A.field[s] !== u) continue;                             // (3단계: 마법으로 공격 유닛이 사라진 경우)
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
@@ -509,7 +514,7 @@ function fight(S, A, u, D, d, rate) {
   for (const x of [u, d]) x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
-  S.window = alive(S, d) ? d : null;                          // 살아남은 방어 유닛은 전투창에 남음
+  S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
   for (const x of [u, d]) delete x.flips;                      // 코인 결과만 지움. 기술 변화는 다음 턴에 원상복구(12-18 사용자)
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
