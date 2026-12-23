@@ -650,6 +650,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (ctx.stName && otherStatusRow(rows, row, ctx.stName)) continue;   // 같은 효과의 다른 상태용 행
+    if (ctx.stName && ctx.stName !== '각성' && row[1].startsWith('각성 상태')) continue;   // 같은 효과 ID의 각성 행이 '고갈' 대상에게도 실행되던 것 (A2 점검)
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
@@ -2188,6 +2189,17 @@ export function initCards(cards, effects = null) {
     else if (r[0] === 'on_summon' && r[3] === 'equip_card' && /^성장 유닛; \d+턴째; 기존 아이템 미장착$/.test(r[1]) && (m = r[4].match(/^item=([^;]+);turn=(\d+);filter=기존 아이템 미장착 시$/))) { r[1] = `현재 턴 ≥ ${m[2]}; 핸드에서 소환`; r[3] = 'equip_rule'; r[4] = 'item=' + m[1]; r[5] = 'instant'; }
   }
   if (effects) for (const k in effects) for (const r of effects[k]) if (r[0] === 'on_destroy' && r[1] === 'Lv2 이하의 적 파괴시' && r[3] === 'modify_stats') { r[0] = 'on_kill'; r[1] = '적 레벨 ≤ 2'; }   // 컨슘은 적 파괴시
+  if (effects) for (const k in effects) for (const r of effects[k]) {   // 글의 '상대 (유닛)'은 전투 상대인데 행의 대상이 적 1번·적 전체인 것 (A2 점검)
+    if ((r[0] === 'on_attack' || r[0] === 'on_destroy') && r[2] === 'all_enemies' && r[3] === 'apply_status' && /^AP ≥ 1; 상대 유닛이 장비 또는 야수$|^자신 파괴시; 상대 레벨>자신 레벨$/.test(r[1])) r[2] = 'opponent';
+    if ((r[0] === 'on_attack' || r[0] === 'on_destroy') && r[2] === 'enemy_field_unit_1' && /^(?:자신 파괴시; )?상대 레벨[<>]자신 레벨$|^상대가 (?:상태보유 유닛|상급 빙결상태 보유)$|^상대 유닛 공방체 합>20$|상대가 중독상태 보유$|상대 보유상태 있음/.test(r[1])) r[2] = 'opponent';
+  }
+  if (effects) for (const k in effects) if (effects[k].some(r => r[0] === 'on_attack' && r[1] === 'AP1 이상' && r[2] === 'ally_hand_all' && r[4] === 'ap=+1;hp=+1'))   // 플래툰어택·밴딩어택 행에 「자신과 같은 소속/종족, 자신 제외」가 빠진 카드 (A2 점검)
+    for (const r of effects[k]) if (r[0] === 'on_attack' && r[1] === 'AP1 이상' && (r[2] === 'ally_hand_all' || r[2] === 'all_allies') && r[4] === 'ap=+1;hp=+1') r[1] = `AP 1 이상; 자신과 같은 ${String(cards?.[k]?.sk).includes('밴딩') ? '종족' : '소속'}; 자신 제외`;
+  for (const k of Object.keys(effects || {})) {   // 상태 효과를 '상태 시작' 행으로도 적어 두 번 걸리거나 다른 상태에 새는 카드 (A2 점검)
+    const base = k.split('+')[0];
+    if ((base === 'U08315' || base === 'U08330') && effects[k].some(r => r[0] === 'on_status_start')) effects[k] = effects[k].filter(r => !(r[0] === 'on_status_start' && r[2] === 'self'));   // 스턴·휴식은 상태 표가 처리
+    else if (base === 'U07583') for (const r of effects[k]) if (r[0] === 'on_status_start' && r[2] === 'self') { r[0] = 'passive'; r[1] = r[4] === 'coin_rate=-20%' ? 'status=하급저주' : 'status=중급행운'; }
+  }
   GROWTH = new Set(); if (effects) for (const k in effects) for (const r of effects[k]) if (r[3] === 'equip_rule' && /^item=/.test(r[4])) GROWTH.add(r[6]);
   GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
@@ -4467,8 +4479,8 @@ function runBoardAction(S, H, owner, row, c, ctx) {
       const u=fieldU(foe)[0];if(!u)return no;replaceLast(foe,u,u);synergy(S,null);return yes(1);
     }
     if(action==='lastPair'||action==='lastStatusPair'){
-      const a=fieldU(me)[0],b=fieldU(foe)[0];if(!a||!b)return no;
-      if(action==='lastStatusPair'&&(a.st?.length||!b.st?.length))return no;
+      const s=action==='lastStatusPair';   // 훈장수여: 조건에 맞는 첫 유닛끼리 (확정 규칙 46행)
+      const a=fieldU(me).find(x=>!s||!x.st?.length),b=fieldU(foe).find(x=>!s||x.st?.length);if(!a||!b)return no;
       replaceLast(me,a,b);replaceLast(foe,b,a);synergy(S,null);return {...yes(2),pairMoved:true};
     }
     let u;
