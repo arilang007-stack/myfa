@@ -6,7 +6,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -167,6 +167,8 @@ function makeUnit(S, P, card, slot) {
   if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
   for (const k in card.hadd || {}) u.base[k] = Math.max(0, u.base[k] + card.hadd[k]);
   if (card.hup) u.upd = card.hup;
+  if (card.enh2) u.soulGen = { a: 1, t: 1 };                    // R1: 효과로 얻은 2차 강화
+  if (card.blank) u.noAbility = true;                          // 능력이 제거된 카드(소울테이밍)
   if (card.plain) u.sealed = 'perm';                            // 특수기술이 일반공격으로 바뀐 카드
   if (card.hpT) u.base.hp = S.turn % 10;                        // 핸드에서 받은 HP 'T' 표기(소환 턴의 일의 자리)
   if (card.noShadow) u.shGone = [0, 1, 2, 3];
@@ -281,7 +283,7 @@ export function act(S, a) {
     }
     case 'burn': {                                              // 그 칸만 빔. 6장이 그대로가 아니므로 이후 셔플 불가
       const c = handTake(P, a.h); P.grave.push(c); P.placed = true;
-      if (cd.mark === '1' && !c.noEnh) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
+      if (cd.mark === '1' && !c.noEnh || c.enh1) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
       if ((cd.t === 'U' || cd.t === 'I') && cd.cost && Object.keys(cd.cost.a || {}).length >= 2)   // 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11). 속성 소울 1 = 속성 1 + 총 1
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
       ev(S, { e: 'burn', p: P.i, id: c.id });
@@ -298,7 +300,7 @@ export function act(S, a) {
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
       handExtras(S, u, c);                                          // 3-36·3-90: 핸드에서 받은 아이템·상태
-      runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
+      if (!c.blank) runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -402,7 +404,8 @@ function defFront(S, D) {
 function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
-  runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
+  if (!magicWatch(S, hooks(S), P.i, m.card)) runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
+  delete S.stageBoost; delete S.physToHp;
   magicUsed(S, hooks(S), P.i, m.card);
 }
 // 효과 실행기에 넘기는 도구
@@ -416,7 +419,7 @@ function fxSummon(S, P, id, slot, o = {}) {
   if (o.stun) u.acted = true;
   if (o.ncs) u.ncs = true;                                          // 마스터콜링으로 생긴 유닛: 소울 구성 전부 무소울(사용자 12-19)
   ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
-  runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
+  if (!u.card.blank) runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
   return u;
 }
 // 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 행동 여부 유지). 아이템은 없어짐 → 소각장(사용자 12-18)
@@ -445,7 +448,7 @@ function fxEquip(S, u, id, o = {}) {
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
 }
-function itemPlus(u) { for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
+function itemPlus(u) { if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];

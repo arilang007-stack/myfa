@@ -411,6 +411,9 @@ function customApi(S, H, owner, dur, ctx = {}) {
     coinSet: (L, n) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_stats', `coin=${n}`, 'n_turns:1', {}); },
     // 3-81: 히어로 포인트·NCS 교체·재생성·지형 생성
     src: ctx.sourceCard, attacking: () => S.attacker === owner,
+    // R1: 지정 칸에 소환(어느 편이든), 모든 히어로 카운터 증감
+    summonIn: (P, card, i, o = {}) => (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
+    heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
     srcLv: () => ctx.sourceCard?.lvOv ?? (S.cards[ctx.src]?.lv || 0),
     ncsCast: () => !!ctx.sourceCard?.costOv && !Object.values(ctx.sourceCard.costOv.a || {}).some(n => n > 0),
     idOf: (name, t) => Object.keys(S.cards).find(k => S.cards[k].n === name && (!t || S.cards[k].t === t)),
@@ -493,6 +496,21 @@ function statusHook(S, H, u, s, key) {
   return r === 'table' ? r : r !== false;
 }
 // 마법 발동 뒤: 히어로 능력 등이 걸어 둔 '이번 턴 마법 사용 시' 처리(P.magicHook = {turn, id}, CUSTOM[id].onMagic)
+// R1: 이번 턴 히어로 능력이 마법 처리를 바꿈. P.watch = [{turn, id}], CUSTOM[id].watch(x, card, caster) → true면 원래 효과 대신
+export function magicWatch(S, H, caster, card) {
+  if (card.ovw && CUSTOM[card.ovw]?.watch) {   // 영구히 효과가 바뀐 마법 카드
+    let done = false;
+    unitCustom(S, H, card.ovw, caster, x => { done = CUSTOM[card.ovw].watch(x, card, caster) === true; return done; }, { src: card.ovw });
+    if (done) return true;
+  }
+  for (const P of S.players) for (const w of P.watch || []) {
+    if (w.turn !== S.turn) continue;
+    let done = false; const f = CUSTOM[w.id]?.watch;
+    if (f) unitCustom(S, H, w.id, P.i, x => { done = f(x, card, caster) === true; return done; }, { src: w.id });
+    if (done) return true;
+  }
+  return false;
+}
 export function magicUsed(S, H, owner, card) {
   const h = S.players[owner].magicHook, f = h && h.turn === S.turn && CUSTOM[h.id]?.onMagic;
   if (f) unitCustom(S, H, h.id, owner, x => f(x, card), { src: h.id });
@@ -508,6 +526,10 @@ function unitCustom(S, H, cardId, owner, f, ctx) {
   // 직접 코드 기술을 '추가로' 부여(원래 기술은 그대로, 필드에 있는 동안). 동작은 grantOwn과 같은 skills[name]
   x.addOwn = (L, name) => { for (const u of L) if (x.live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === cardId)) { u.xsk = [...(u.xsk || []), { name, from: cardId }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } };
   x.slay = L => { for (const u of L) if (x.live(u) && u.kind === 'U' && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'skill', x.self); };   // HP 0 이하를 기술로 파괴(자신 파괴 기술 발동)
+  x.setLand = (L, id) => { L.id = id; delete L.prodOv; synergy(S, null); };
+  x.shadowsOf = u => shadowsOf(S, u);
+  x.setProd = (L, a, t) => { L.prodOv = { a: { ...a }, t }; synergy(S, null); };
+  x.symOp = (L, op, v, d = 'instant') => { for (const u of L) if (x.live(u)) apply(S, H, u, op, v, d, {}); };
   x.heroUp = (n = 1, name = '카운터') => heroPoint(S, H, owner, `hero=${name};count=+${n}`, cardId, '');   // '카운터' = 이 카드의 히어로 능력
   const out = f(x);
   if (out === false) return false;
@@ -812,6 +834,10 @@ function validEvaluated(op,value){
   return false;
 }
 function apply(S, H, u, op, value, dur, ctx) {
+  if (op === 'deal_damage' && typeof value === 'string') {
+    if (S.physToHp && value.startsWith('physical_damage=')) value = value.replace('physical_damage=', 'hp=');
+    if (S.stageBoost && /^damage=\d+;order=/.test(value)) value = value.replace(/\d+/, n => +n + S.stageBoost);
+  }
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;                       // 앞 효과로 이미 사라짐
   if (op === 'apply_status') {
@@ -1973,6 +1999,9 @@ function ownSkill(S, u, side) {
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
 export function runSkills(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
+  if (me.noDef && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
+  const pre = phase === 'seal' && triggers.includes('on_attack') && !me.sealed && !me.noAbility && CUSTOM[me.card.id]?.preAttack;   // R1: 공격 직전에 기술을 바꾸는 카드
+  if (pre) unitCustom(S, H, me.card.id, me.owner, pre, { self: me, other: foe, fx, src: me.card.id });
   const c = { S, me, foe, fx, ap0: u => (fx.ap0.has(u) ? fx.ap0.get(u) : H.stat(u, 'ap')), stat: H.stat };
   let rows = skillRows(S, me, triggers);
   const items = itemSkills(S, me, rows); rows = items.rows;
@@ -1994,7 +2023,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   // drop = 카드 글과 시점이 달라 쓰지 않는 행의 발동시점. 그 쪽 기술이 아이템·부여 기술로 바뀌었으면 실행 안 함
   const cc = CUSTOM[me.card.id];
   if (cc?.drop) { const own = S.effects[me.card.id] || []; rows = rows.filter(r => !(cc.drop.includes(r[0]) && own.includes(r))); }
-  for (const [key, on, at, side] of [['atkSeal', 'on_attack', 'seal', 'atk'], ['atkHit', 'on_attack', 'post', 'atk'], ['atkKill', 'on_kill', null, 'atk'], ['selfDie', 'on_destroy', null, 'def']]) {
+  for (const [key, on, at, side] of [['atkSeal', 'on_attack', 'seal', 'atk'], ['atkHit', 'on_attack', 'post', 'atk'], ['atkKill', 'on_kill', null, 'atk'], ['selfDie', 'on_destroy', null, 'def'], ['defPre', 'on_defend', 'pre', 'def'], ['defHit', 'on_damaged', 'post', 'def']]) {
     if (!cc?.[key] || !triggers.includes(on) || phase !== at || !ownSkill(S, me, side)) continue;
     unitCustom(S, H, me.card.id, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: me.card.id, sourceCard: me.card });
   }
@@ -2113,6 +2142,8 @@ export function synergy(S, H) {
     if (!v.card.aura4 && all.some(u => u !== v && u.owner === v.owner && u.card.aura4)) { const n = P.back.length; if (n >= S.opt.backfield) { add('ap', 1); add('hp', 1); } else add(n % 2 ? 'ap' : 'hp', 2); }
     for (const u of all) if (u !== v && u.owner === v.owner && u.card.lead) { const a = S.cards[u.card.id].aff; if (a && a !== '없음' && (v.affOv ?? S.cards[v.card.id].aff) === a) { add('ap', 1); add('hp', 1); } }
   }
+  // R1: 효과로 얻은 5차 강화(소울테이밍) — 상대 핸드·필드 유닛의 강화 능력 영구 제거
+  for (const u of all) if (u.card.enh5 && (!u.noAbility || u.card.blank)) { const o = S.players[1 - u.owner]; for (const v of all) if (v.owner !== u.owner) v.card.noEnh = true; for (const h of o.hand) if (h && S.cards[h.id].t === 'U') h.noEnh = true; }
   // 카드에 저장한 유닛 상성(물방울속진실 등): 상대 카드가 아군 필드에 있으면 공방체+n
   for (const u of all) for (const p of u.card.pair || []) if (all.some(v => v !== u && v.owner === u.owner && v.card.k === p.k)) for (const k of STATS) u.mods.push({ s: k, d: p.n, until: 'syn', src: 'syn' });
   for (const u of all) if (u.aura) {
@@ -3014,7 +3045,7 @@ function createCard(S, H, owner, target, value, ctx) {
 }
 
 // 덱에 들어갈 때 카드 직접 코드(onDeck)가 있으면 실행
-export function deckInit(S, card) { const f = CUSTOM[card.id]?.onDeck; if (f) f(card, S.rng, S.cards[card.id]); }
+export function deckInit(S, card) { const f = CUSTOM[card.id]?.onDeck; if (f) f(card, S.rng, S.cards[card.id], S.cards); }
 
 // ======================= 3-5단계: 유닛의 필드 오라 (passive, 필드에 있는 동안) =======================
 // synergy()를 부를 때마다 처음부터 다시 계산(조건·대상이 바뀌면 바로 반영). 능력치 변화만 지원(modify_stats, 더하기).
@@ -3288,8 +3319,8 @@ const FREE_EQ = /^장착아이템레벨(이자신레벨미만|<자신레벨)$/;
 // 3-17: "소울 비용 면제" — 자신 레벨보다 낮은 레벨의 아이템은 소울 없이 장착(그 유닛 카드의 on_equip 행). 봉인(noAbility)이면 없음
 const dualFreeRow = r => r[0] === 'on_equip' && r[1] === '듀얼아이템 레벨 3 이하' && r[3] === 'equip_rule' && r[4] === '3레벨 이하 듀얼아이템 소울 비용 0';   // 3-35
 const isDual = icd => Object.values(icd.cost?.a || {}).filter(n => n > 0).length >= 2;
-export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
-export const equipAll = (S, u) => !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
+export const freeEquip = (S, u, icd) => !!u.card.enh3 && (!u.noAbility || u.card.blank) && (icd.lv || 0) < u.lv || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
+export const equipAll = (S, u) => !!u.card.enh3 && (!u.noAbility || u.card.blank) || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;
