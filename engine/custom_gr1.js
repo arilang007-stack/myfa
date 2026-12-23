@@ -7,7 +7,7 @@ const ids = s => s.split(/\s+/).filter(Boolean).map(v => 'U' + v);
 const reg = (list, def) => { for (const id of ids(list)) M[id] = { ...(M[id] || {}), ...def }; };
 
 // ---------- 등급 ----------
-// 등급 판정은 GR2(engine/custom_gr2.js)와 동일: CSV 코드 기준, 코드 4만 아래 목록으로 유니크/스페셜/이벤트를 가르고 나머지는 업그레이드('up')
+// 등급 판정: DB 레어도 코드 = 카드 그림에 인쇄된 등급(12-23)
 // 코드 4 = 유니크(카드 그림에 UNIQUE로 인쇄, 12-23 확인). U06501·U06502만 그림이 EVENT.
 const rar = id => { const c = RAR[id] ?? ''; return id === 'U06501' || id === 'U06502' ? '5' : c; };
 const isUniq = id => rar(id) === '4' || rar(id) === '8';   // 이카젠은 유니크 범주(GR2와 동일)
