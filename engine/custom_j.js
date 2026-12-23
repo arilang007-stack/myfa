@@ -28,8 +28,9 @@ const self = x => x.src?.id;
 // ---- 능력치 (기간 표기 없음 = 그 턴만) ----
 const add = (x, L, spec) => x.addT(L, spec, 'n_turns:1');
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
+const floor0 = (k, n) => (k === 'hp' ? Math.max(0, n) : n);   // AP·DP는 음수 가능, HP만 0까지
 function set(x, L, spec, p = false) {
-  const plan = L.filter(x.live).map(u => [u, Object.entries(spec).map(([k, v]) => [k, Math.max(0, typeof v === 'function' ? v(u) : v)])]);
+  const plan = L.filter(x.live).map(u => [u, Object.entries(spec).map(([k, v]) => [k, floor0(k, typeof v === 'function' ? v(u) : v)])]);
   for (const [u, kv] of plan) { for (const [k, v] of kv) { u.mods.push({ s: k, set: v, until: p ? 'perm' : 'turn' }); if (k === 'hp') u.dmg = 0; if (k === 'ap') u.apDmg = 0; if (k === 'dp') u.dpDmg = 0; }
     if (x.st(u, 'hp') <= 0) x.kill([u]); }
 }

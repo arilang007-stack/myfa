@@ -91,7 +91,7 @@ const landName = n => d => d.n === n;
 
 // 마법의 상태 유지턴(n_turns:2 등)이 능력치 변화에 섞이지 않게: 기간 없는 증감은 그 턴만(12-22)
 const addT = (x, L, spec) => x.addT(L, spec, 'n_turns:1');
-function setT(x, L, spec) { for (const u of L) { if (!x.live(u)) continue; for (const [s, v] of Object.entries(spec)) { u.mods.push({ s, set: Math.max(0, v), until: 'turn', src: x.src?.id }); if (s === 'hp') u.dmg = 0; } if (x.st(u, 'hp') <= 0 && !['★', '▲'].includes(symK(u, 'hp'))) x.kill([u]); } }
+function setT(x, L, spec) { for (const u of L) { if (!x.live(u)) continue; for (const [s, v] of Object.entries(spec)) { u.mods.push({ s, set: s === 'hp' ? Math.max(0, v) : v, until: 'turn', src: x.src?.id }); if (s === 'hp') u.dmg = 0; } if (x.st(u, 'hp') <= 0 && !['★', '▲'].includes(symK(u, 'hp'))) x.kill([u]); } }
 
 // ---- 1묶음 ----
 function destroyByLv(x, L, f) { const t = L.find(f); if (t) x.kill([t]); }

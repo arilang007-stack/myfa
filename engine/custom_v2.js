@@ -72,7 +72,7 @@ M.M00625 = x => {
 M.M00645 = x => { const e = ht(x, x.foe, 'M')[0], a = ht(x, x.me, 'M')[0]; if (!e || !a) return; const c = a.costOv || cd(x, a).cost; a.lvOv = lv(x, a); a.lvPerm = true; a.costOv = c; a.id = e.id; };
 M.M00648 = x => { const n = Math.min(x.A.length, x.B.length); if (!n) return; const L = [...x.A.slice(-n), ...x.B.slice(0, n)], id = x.idOf('신선', 'U'), s = x.base(x.S.cards[id]), coin = x.handCoin({ id });
   x.set(L, s); x.coinTurn(L, (o, k) => coin[k]); x.S.turnAdd = (x.S.turnAdd || 0) + n; };
-M.M00662 = x => { const m = x.magics(x.foe)[0]; if (!m || !m.lv) return; const f = k => u => Math.floor(x.st(u, k) / m.lv); x.set(x.B, { ap: f('ap'), dp: f('dp'), hp: f('hp') }); };
+M.M00662 = x => { const m = x.magics(x.foe)[0]; if (!m || !m.lv) return; const f = k => u => Math.ceil(x.st(u, k) / m.lv); x.set(x.B, { ap: f('ap'), dp: f('dp'), hp: f('hp') }); };
 M.M00675 = x => { const u = x.A.slice().sort((p, q) => (q.kills || 0) - (p.kills || 0))[0]; if (!u) return; let best = null;
   for (let i = x.foe.grave.length - 1; i >= 0; i--) { const c = x.foe.grave[i]; if (cd(x, c).t === 'U' && (!best || (c.gk || 0) > (best.gk || 0))) best = c; } if (best) x.morphTo(u, best.id); };
 M.M00687 = x => { if (!pure(x, '대지')) return; const n = x.mu(x.me); x.vanish(x.B.filter(u => x.len(u) === n)); x.land(x.me); };

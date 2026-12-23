@@ -1076,7 +1076,9 @@ function unionBonus(value){
     /^damage=\+\((?:count=)?동일 능력 아군 필드 유닛 수\);filter=피해량 가산$/.test(value)||
     value==='damage=+(아군 필드 내 자신과 동일한 능력의 유닛 수);filter=피해량 가산';
 }
+let CUR_EFF = '';   // 지금 만들고 있는 전투 규칙의 효과 ID
 function combatOp(trigger, target, op, value, dur, d0) {
+  const effId = CUR_EFF;
   const striker = STRIKER.has(trigger);
   let m;
   if (op === 'replace_skill') {
@@ -1130,7 +1132,10 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (v) return { phase: 'pre', run: (c, u, H) => {
       if (v.hp && v.hp.op === '=' ) c.fx.lost.set(u, Math.max(0, H.stat(u, 'hp') - v.hp.v));   // 광분·조롱: 감소한 HP 기억
       if (v.dp && v.dp.op === '=') { (c.fx.lostDp = c.fx.lostDp || new Map()).set(u, Math.max(0, H.stat(u, 'dp') - v.dp.v)); }   // 3-23: 머슈르멘트(바뀐 DP가 줄어든 만큼 기억)
-      for (const k in v) mod(H, u, k, v[k].v, v[k].op === '=', dur);
+      for (const k in v) {
+        if (k === 'dp' && v[k].op === '=' && v[k].v === 0 && H.stat(u, 'dp') < 0 && shieldBreak(c.S).has(effId)) continue;   // 방패파괴: 음수 DP는 그대로(12-17 확정)
+        mod(H, u, k, v[k].v, v[k].op === '=', dur);
+      }
     } };
     if (/^hp=\+\((?:상대에게)?준HP(?:데미지|피해)(?:의50%(?:올림|\(올림\))|×50%,올림|의절반올림)\)$/.test(value.replace(/\s+/g,'')))
       return { phase: 'post', run: (c, u) => mod(null, u, 'hp', Math.ceil(c.fx.hpDmg / 2), false, dur) };
@@ -1312,6 +1317,17 @@ function combatOp(trigger, target, op, value, dur, d0) {
 
 let ruleCache = new WeakMap();
 // 전투 기술 행 해석 (결과는 행마다 한 번만 만듦)
+// 방패파괴 기술의 효과 ID 모음(카드 기술 칸이 방패파괴인 유닛의 'dp=0' 공격 행)
+const SHIELD = new WeakMap();
+function shieldBreak(S) {
+  let set = SHIELD.get(S.cards);
+  if (!set) {
+    set = new Set();
+    for (const id in S.cards) if (S.cards[id].sk === '방패파괴') for (const r of S.effects[id] || []) if (r[0] === 'on_attack' && r[4] === 'dp=0') set.add(r[6]);
+    SHIELD.set(S.cards, set);
+  }
+  return set;
+}
 export function combatRule(row) {
   if (ruleCache.has(row)) return ruleCache.get(row);
   const r = buildRule(row); ruleCache.set(row, r); return r;
@@ -1381,6 +1397,7 @@ function rule335(row) {
 
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
+  CUR_EFF = row[6];
   { const r = rule335(row); if (r) return r; }
   if(trigger==='on_kill'&&target==='all_enemies'&&op==='modify_stats'&&cond==='대상은 적 필드 야수 유닛'&&value==='ap=×0;dp=×0'&&d==='n_turns:1'){
     const make=(c,me,H)=>{const T=fieldU(c.S.players[1-me.owner]).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));for(const u of T)symDo(H,u,'set_symbol','ap=★0;dp=★0',d,c.src);return T.length;};

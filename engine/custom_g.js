@@ -11,8 +11,9 @@ const tri = (x, u) => x.st(u, 'ap') < x.st(u, 'hp'), inv = (x, u) => x.st(u, 'ap
 const add = (x, L, spec) => x.addT(L, spec, 'n_turns:1');
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
 // 값 지정(그 턴만). 값이 함수면 유닛별, 모두 계산한 뒤 적용
+const floor0 = (k, n) => (k === 'hp' ? Math.max(0, n) : n);   // AP·DP는 음수 가능, HP만 0까지
 function set(x, L, spec, until = 'turn') {
-  const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, Math.max(0, typeof v === 'function' ? v(u) : v)])]);
+  const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, floor0(k, typeof v === 'function' ? v(u) : v)])]);
   for (const [u, kv] of plan) {
     if (!x.live(u)) continue;
     for (const [k, v] of kv) { if (k === 'hp') u.dmg = 0; else if (k === 'ap') u.apDmg = 0; else u.dpDmg = 0; u.mods.push({ s: k, set: v, until }); }
@@ -207,7 +208,7 @@ export default {
   M00413: x => { const i = x.me.back.findIndex(L => x.card(L).at === '대지'); if (i < 0) return; const [L] = x.me.back.splice(i, 1); x.foe.deck.unshift(L); sync(x); if (x.B[0]) x.kill([x.B[0]]); },
   M00415: x => { for (const u of [...x.A, ...x.B]) setLv(u, t1(x)); },
   M00416: x => coinAdd(x, x.A, x.me.soul.t),
-  M00417: x => { const L = [...x.A, ...x.B]; if (!L.length) return; set(x, L, Object.fromEntries(S3.map(k => [k, Math.floor(sum(L, u => x.st(u, k)) / L.length)]))); },
+  M00417: x => { const L = [...x.A, ...x.B]; if (!L.length) return; set(x, L, Object.fromEntries(S3.map(k => [k, Math.ceil(sum(L, u => x.st(u, k)) / L.length)]))); },
   M00420: x => { const L = x.A.filter(u => x.skill(u) === '자폭공격'); add(x, L, { ap: 1, dp: 1, hp: 2 }); rate(x, L, 0.2); },
   M00421: x => { const g = gv(x, x.me, d => d.t === 'U'), k = Math.floor(g.length / 2); x.me.lp += k; erase(x, x.me, topG(x, x.me, d => d.t === 'U', 2 * k)); },
   M00432: x => { if (!hc(x.me).some(c => isT(x, c, 'I'))) return; const n = Math.max(0, x.foe.lp); x.foe.lp -= n; x.me.lp += n; },
@@ -309,7 +310,7 @@ export default {
   M00725: x => { const n = Math.min(x.me.back.length, x.foe.back.length, 10); for (let i = 5; i < n; i++) [x.me.back[i], x.foe.back[i]] = [x.foe.back[i], x.me.back[i]]; sync(x); },
   M00726: x => { const n = x.me.soul.t; if (!n) return; stun(x, [...x.A, ...x.B].filter(u => x.eq(u, '장비') || x.eq(u, n % 2 ? '야수' : '마법'))); },
   M00727: x => { const a = x.A[0], c = hU(x, x.foe)[0]; if (!a || !c || lvOf(x, c) >= a.lv) return; const i = lastSlot(x.me); if (i < 0) return; unhand(x.foe, c); x.make(x.card(c).n, 'last', 1, false, x.me.i, c.id); const u = x.me.field[i]; if (u) stun(x, [u]); stun(x, [a]); },
-  M00728: x => { for (const c of hU(x, x.foe).slice(0, x.handEmpty(x.me))) { const b = hbase(x, c); for (const k of S3) hset(c, k, Math.floor(b[k] / 2)); } },
+  M00728: x => { for (const c of hU(x, x.foe).slice(0, x.handEmpty(x.me))) { const b = hbase(x, c); for (const k of S3) hset(c, k, Math.ceil(b[k] / 2)); } },
   M00733: x => { const n = sum(x.B, u => x.st(u, 'dp')) + (x.only(d => d.aff === '가드') ? 2 : 0); add(x, x.A, { hp: n }); set(x, x.B, { dp: 0 }); },
   M00735: x => { for (const u of x.B) { set(x, [u], { hp: u.lv }); sym(x, [u], ['hp'], '▼', u.lv); } },
   M00740: x => { const P = [...x.A, ...x.B].map(u => [u, x.coins(u)]).filter(p => p[1]); x.coinSet(P.map(p => p[0]), 0); for (const [u, n] of P) add(x, [u], { dp: -n }); },
@@ -322,7 +323,7 @@ export default {
   M00756: x => { const n = hc(x.foe).length, a = x.handEmpty(x.me), b = hc(x.me).length; const L = x.B.filter(u => u.slot + 1 === a || u.slot + 1 === b); x.hp(L, n); },
   M00757: x => { for (const u of x.B.filter(u => S3.some(k => hasSym(u, k)))) { const n = x.coins(u); if (n) add(x, [u], { ap: -n, hp: -n }); } },
   M00761: x => { if (x.me.soul.t + x.foe.soul.t <= 0) return; const n = drain(x.me) + drain(x.foe); x.hp(x.B, n); x.land(x.me); },
-  M00762: x => { const n = x.empty(x.foe), m = x.B.length; if (!n) return; x.kill([...x.A, ...x.B].filter(u => u.lv <= m).slice(0, n)); },
+  M00762: x => { const n = x.empty(x.foe), m = x.B.length; if (!n) return; x.kill([x.A, x.B].flatMap(L => L.filter(u => u.lv <= m).slice(0, n))); },
   M00763: x => { const e = x.B[0], a = x.A[0]; if (!e || !a) return; const n = x.coins(e); if (!n) return; x.coinSet([e], 0); add(x, [a], { hp: n }); },
   M00767: x => { const n = x.empty(x.foe); for (const u of x.B.filter(u => x.skill(u) !== '일반공격')) x.dmg([u], n + u.slot + 1, ['dp', 'hp']); },
   M00770: x => { const front = (from, c) => { unhand(from, c); const F = from.field, at = F.findIndex(v => !v); if (at < 0) { from.grave.push(c); return; } for (let i = at; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = { kind: 'M', card: c, owner: from.i, slot: 0, lv: lvOf(x, c), acted: false, placedTurn: x.turn }; };
@@ -414,11 +415,11 @@ export default {
   M01031: x => { const H = hU(x, x.me); if (H.length < 2) return; for (const c of H) toss(x, x.me, c); x.kill([...x.A, ...x.B]); },
   M01033: x => { const a = x.A.at(-1); if (!a) return; let n = 0; for (const e of x.B) { const k = x.up(e); n += k; e.upd = (e.upd || 0) - k; } a.upd = (a.upd || 0) + n; },
   M01035: x => { for (const u of x.B) { const n = x.neutral(u); if (n) add(x, [u], { ap: -n }); sym(x, [u], ['ap'], '▼'); } },
-  M01038: x => { const n = Math.floor(x.me.back.filter(L => x.card(L).at === '숲').length / 2); if (!n) return; add(x, x.A.slice(0, n), { hp: 2 }); if (x.B[0]) add(x, [x.B[0]], { ap: -n }); },
+  M01038: x => { const n = Math.ceil(x.me.back.filter(L => x.card(L).at === '숲').length / 2); if (!n) return; add(x, x.A.slice(0, n), { hp: 2 }); if (x.B[0]) add(x, [x.B[0]], { ap: -n }); },
   M01041: x => nx(x.me, 2 * (hands(x, x.me, d => d.t === 'I').length + x.A.filter(u => u.item).length)),
   M01042: x => { const n = sum(x.A, u => x.coins(u)) - sum(x.B, u => x.coins(u)); if (n > 0) x.pool(x.B, n); },
   M01044: x => { const f = x.foe.back.length - 1; if (f < 0 || !x.me.back.length) return; [x.foe.back[f], x.me.back[0]] = [x.me.back[0], x.foe.back[f]]; sync(x); },
-  M01047: x => { const n = x.me.soul.t, e = n > 0 ? x.B[n - 1] : null; if (!e) return; const k = Math.floor(Object.values(x.foe.soul.a).reduce((p, q) => p + q, 0) / 2); x.hp([e], k); stun(x, [e]); },
+  M01047: x => { const n = x.me.soul.t, e = n > 0 ? x.B[n - 1] : null; if (!e) return; const k = Math.ceil(Object.values(x.foe.soul.a).reduce((p, q) => p + q, 0) / 2); x.hp([e], k); stun(x, [e]); },
   M01049: x => { const e = x.B.find(u => !u.item); if (e) equipN(x, [e], '초콜릿'); },
   M01052: x => stun(x, x.B.filter(u => S3.some(k => hasSym(u, k)))),
   M01054: x => { const P = [0, 1].filter(i => x.A[i] && x.B[i]).map(i => [x.A[i], x.B[i], x.coins(x.A[i]), x.coins(x.B[i])]); for (const [a, e, ca, ce] of P) { x.coinSet([a], ce); x.coinSet([e], ca); } },

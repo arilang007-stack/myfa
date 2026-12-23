@@ -5377,4 +5377,22 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   put(S, 0, 'ZZ', 0); const u = S.players[0].field[0]; act(S, { t: 'ready' }); put(S, 1, 'V', 0); act(S, { t: 'ready' });
   eq('공격 중 덱으로 옮긴 상대는 킬이 아님', [u.kills, S.players[1].field[0]], [0, null]);
   delete CUSTOM.ZZ; }
+// ---------- 사용자 확정 규칙 (실제 카드 데이터) ----------
+{ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json'); initCards(C, FX);
+  const { runSkills } = await import('../effects.js');
+  const sb = Object.keys(C).find(id => C[id].t === 'U' && C[id].sk === '방패파괴');
+  const unit = (id, owner, dp) => ({ kind: 'U', card: { id, k: owner + 1 }, slot: 0, owner, base: { ap: 4, dp, hp: 20 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, acted: false, lv: 1, kills: 0 });
+  const hit = dp => { const S = newGame({ cards: C, effects: FX, decks: [Array(40).fill('L00071'), Array(40).fill('L00071')], seed: 3 }); S.effects = FX;
+    const a = unit(sb, 0, 0), t = unit('U00329', 1, dp); S.players[0].field[0] = a; S.players[1].field[0] = t;
+    runSkills(S, { ev: () => {}, stat, destroy: () => {} }, a, t, ['on_attack'], 'pre', { bonus: 0, reduce: 0, lost: new Map(), ap0: new Map([[a, 4]]), dp0: new Map([[t, dp]]) });
+    return stat(t, 'dp'); };
+  eq('방패파괴: 양수 DP는 0, 음수 DP는 그대로', [hit(3), hit(-2)], [0, -2]);
+  const U = (lv, ap) => ({ lv, v: { ap, dp: 0, hp: 1 }, mods: [] });
+  const A = [U(1, 1), U(1, 2)], B = [U(1, 2), U(1, 2)]; let dead = [];
+  CUSTOM.M00762({ A, B, foe: {}, empty: () => 1, kill: L => dead = L });
+  eq('천계의빛: 아군·적군 각각 빈칸 수만큼', dead, [A[0], B[0]]);
+  CUSTOM.M00417({ A, B: [B[0]], live: () => true, st: (u, k) => u.v[k], kill: () => {} });
+  eq('동등한힘: 평균은 올림', A[0].mods.map(m => [m.s, m.set]), [['ap', 2], ['dp', 0], ['hp', 1]]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
