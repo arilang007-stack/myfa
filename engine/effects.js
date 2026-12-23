@@ -1923,8 +1923,12 @@ function buildRule(row) {
   // 기본룰 ③: 공격하는 쪽이 상대(적)에게 거는 효과는 AP 1 이상일 때만 (매료공격처럼 "데미지를 못 줬을 때"는 예외)
   // 같은 글의 어택/디펜브레스·치료능력 행 중 'AP 1 이상' 조건이 빠진 행도 같은 게이트
   const gate = STRIKER.has(trigger) && (ENEMY.test(target) || value === '자신 제외 아군 전체 능력치 원상복구') && !atoms.some(a => a.noGate);
-  const needFoe = atoms.some(a => a.foe) || (o.retarget || target) === 'opponent';
-  return { phase, atoms, tfs: atoms.filter(a => a.tf), gate, needFoe, target: o.retarget || target, run: o.run };
+  // 자신 파괴시의 "상대 유닛·공격한 유닛"은 적 필드 1번이 아니라 나를 파괴한 유닛(2·3번 유닛에게 파괴될 수 있음)
+  const byKiller = trigger === 'on_destroy' && target === 'enemy_field_unit_1' && (op === 'destroy' && !/적 필드 유닛/.test(value)
+    || op === 'apply_status' && (/^status=고갈/.test(value) || value === 'status=행동불능' && /풀필드/.test(row[1])));
+  const retarget = o.retarget || (byKiller ? 'opponent' : null);
+  const needFoe = atoms.some(a => a.foe) || (retarget || target) === 'opponent';
+  return { phase, atoms, tfs: atoms.filter(a => a.tf), gate, needFoe, target: retarget || target, run: o.run };
 }
 
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
@@ -2113,8 +2117,9 @@ export function synergy(S, H) {
   for (const pass of ['self', 'all_allies']) for (const u of all) {
     const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
     const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
-    for (const row of (S.effects && !u.noAbility && S.effects[u.card.id]) || []) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
-      if (row[0] !== 'passive' || synSupported(row) !== true || CUSTOM[u.card.id]?.skipSyn?.(row)) continue;
+    const synList = !S.effects || u.noAbility ? [] : [...(S.effects[u.card.id] || []).filter(r => !CUSTOM[u.card.id]?.skipSyn?.(r)), ...(CUSTOM[u.card.id]?.synRows || [])];
+    for (const row of synList) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
+      if (row[0] !== 'passive' || synSupported(row) !== true) continue;
       const plan=orPartnerPlan(row);
       if ((pass === 'all_allies') !== (!plan && row[2] === 'all_allies')) continue;
       if(plan){
@@ -2182,6 +2187,7 @@ export function initCards(cards, effects = null) {
     if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }
     else if (r[0] === 'on_summon' && r[3] === 'equip_card' && /^성장 유닛; \d+턴째; 기존 아이템 미장착$/.test(r[1]) && (m = r[4].match(/^item=([^;]+);turn=(\d+);filter=기존 아이템 미장착 시$/))) { r[1] = `현재 턴 ≥ ${m[2]}; 핸드에서 소환`; r[3] = 'equip_rule'; r[4] = 'item=' + m[1]; r[5] = 'instant'; }
   }
+  if (effects) for (const k in effects) for (const r of effects[k]) if (r[0] === 'on_destroy' && r[1] === 'Lv2 이하의 적 파괴시' && r[3] === 'modify_stats') { r[0] = 'on_kill'; r[1] = '적 레벨 ≤ 2'; }   // 컨슘은 적 파괴시
   GROWTH = new Set(); if (effects) for (const k in effects) for (const r of effects[k]) if (r[3] === 'equip_rule' && /^item=/.test(r[4])) GROWTH.add(r[6]);
   GROUPS = { src: cards, fx: effects, race: new Set(), aff: new Set(), name: new Set() };
   for (const k in cards) { const d = cards[k]; GROUPS.race.add(d.race); GROUPS.aff.add(d.aff); GROUPS.name.add(d.n); }
@@ -2519,6 +2525,7 @@ function swordStatusPlan(row){
 }
 const SWORD_CALL = { 암흑: '데모닉나이트', 불: '자일', 물: '블루맨', 숲: '킬러픽시', 금속: '전장의광전사', 대지: '오크', 빛: '선더스피어맨' };
 const STATUS = {
+  아이컨택: {},   // HP 데미지 두 배(game.js strike)
   새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
   열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적

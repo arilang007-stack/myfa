@@ -62,6 +62,7 @@ import CUSTOM_FM4 from './custom_fm4.js';
 import CUSTOM_S3 from './custom_s3.js';
 import CUSTOM_FA3 from './custom_fa3.js';
 import CUSTOM_FA1 from './custom_fa1.js';
+import CUSTOM_FA4 from './custom_fa4.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
 
@@ -760,5 +761,6 @@ for (const [k, v] of Object.entries(CUSTOM_FM4)) CUSTOM[k] = typeof v === 'funct
 for (const [k, v] of Object.entries(CUSTOM_S3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_FA3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_FA1)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, v] of Object.entries(CUSTOM_FA4)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 복사 일부만 됨
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)
