@@ -1,3 +1,4 @@
+import { ARTIST } from './data/artist.js';
 import { CUSTOM } from './custom.js';
 import { affinityPartners } from './data/affinity-partners.js';
 import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
@@ -2165,6 +2166,9 @@ export function synergy(S, H) {
     if (!v.card.aura4 && all.some(u => u !== v && u.owner === v.owner && u.card.aura4)) { const n = P.back.length; if (n >= S.opt.backfield) { add('ap', 1); add('hp', 1); } else add(n % 2 ? 'ap' : 'hp', 2); }
     for (const u of all) if (u !== v && u.owner === v.owner && u.card.lead) { const a = S.cards[u.card.id].aff; if (a && a !== '없음' && (v.affOv ?? S.cards[v.card.id].aff) === a) { add('ap', 1); add('hp', 1); } }
   }
+  // 아티스트 오라(녹스·데스레이피어): 자신을 제외한 같은 작가의 아군 필드 유닛 AP/HP+1
+  for (const u of all) { const L = u.card.id === 'U06627' ? ARTIST.NOX : u.card.id === 'U06897' ? ARTIST.SD : null; if (!L || u.noAbility) continue;
+    for (const v of all) if (v !== u && v.owner === u.owner && L.includes(v.card.id)) v.mods.push({ s: 'ap', d: 1, until: 'syn', src: 'syn' }, { s: 'hp', d: 1, until: 'syn', src: 'syn' }); }
   // R1: 효과로 얻은 5차 강화(소울테이밍) — 상대 핸드·필드 유닛의 강화 능력 영구 제거
   for (const u of all) if (u.card.enh5 && (!u.noAbility || u.card.blank)) { const o = S.players[1 - u.owner]; for (const v of all) if (v.owner !== u.owner) v.card.noEnh = true; for (const h of o.hand) if (h && S.cards[h.id].t === 'U') h.noEnh = true; }
   // 카드에 저장한 유닛 상성(물방울속진실 등): 상대 카드가 아군 필드에 있으면 공방체+n

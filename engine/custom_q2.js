@@ -1,3 +1,4 @@
+import { ARTIST } from './data/artist.js';
 import RELEASE from './data/release.js';
 import { gradeOf } from './custom_gr2.js';
 import S2 from './custom_s2.js';
@@ -309,3 +310,30 @@ reg('05764', { states: {
 
 // 기가스XG(4차): 울티밋디비전
 reg('05702', { drop: ['on_destroy'], selfDie: x => { const n = Math.floor((x.self.kills || 0) / 2), order = ['베타', '알파', '델타', '감마']; for (let i = 0; i < n; i++) x.summonAt(x.idOf(order[i % 4], 'U'), 'last'); } });
+
+// 녹스: 서먼녹스(핸드 1번 슬롯 소각 후 지정 20종 중 1장 행동가능 소환)
+reg('06627', { drop: ['on_kill'], atkKill: x => {
+  if (!x.me.hand[0] || !x.me.field.some(v => !v)) return;
+  x.me.grave.push(x.me.hand[0]); x.me.hand[0] = null;
+  x.summonAt(pick(x, ARTIST.NOX20), 'next');
+} });
+
+// 영광의티아라·공훈훈장: 장착 유닛의 작가가 SD면 글로리어스 4턴(3렙 이하 유소울+2·HP+1, 4렙 이상 유지비-1·AP+1)
+const glory = id => ({
+  on_equip: x => {
+    const u = x.self; if (!u || !ARTIST.SD.includes(u.card.id) || u.st?.some(s => s.name === '글로리어스')) return;
+    if (u.lv <= 3) {
+      const base = u.soulOv || u.card.costOv || x.card(u.card).cost, a = { ...base.a }, at = x.d(u).at;
+      if (at && at !== '무' && at !== '없음') a[at] = (a[at] || 0) + 2;
+      u.glorySoul = { prev: u.soulOv }; u.soulOv = { a, t: base.t + 2 };
+      x.add([u], { hp: 1 }, 'n_turns:4');
+    } else { u.upd = (u.upd || 0) - 1; u.gloryUp = true; x.add([u], { ap: 1 }, 'n_turns:4'); }
+    x.bestow([u], '글로리어스', 4, id);
+  },
+  statuses: { 글로리어스: { end: x => {
+    const u = x.self;
+    if (u.glorySoul) { u.soulOv = u.glorySoul.prev; delete u.glorySoul; }
+    if (u.gloryUp) { u.upd = (u.upd || 0) + 1; delete u.gloryUp; }
+  } } },
+});
+M.I01455 = glory('I01455'); M.I01456 = glory('I01456');
