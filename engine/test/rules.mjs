@@ -5478,4 +5478,19 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   S.effects = { X: [['on_attack', '', 'self', 'custom', '', 'instant', 'X#1']] }; act(S, { t: 'ready' }); delete CUSTOM.X;
   eq('전투창 유지', [called, S.log.filter(e => e.e === 'hit' && e.kind === 'attack').map(e => e.slot)], [1, [1, 1]]); }
 
+// 12-24: 방어 마법으로 행동불능이 된 공격 유닛은 직접 공격하지 않음(평화선언)
+{ const fx = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url))).M00241;
+  const S = setup(); S.cards = { ...T, M00241: { ...T.D2, n: '평화선언' } }; S.effects = { M00241: fx }; initCards(S.cards, S.effects);
+  put(S, 0, 'U', 0); act(S, { t: 'ready' }); put(S, 1, 'M00241', 0); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+  eq('행동불능 공격 유닛은 직접 공격 안 함', [S.log.filter(e => e.e === 'magic').length, S.log.filter(e => e.e === 'direct').length], [1, 0]); }
+
+// 12-24: 폭풍우의 빈 칸 수는 한 번만 셈(양쪽 피해가 같음)
+{ const fx = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url))).M00015;
+  const S = setup(); S.cards = { ...T, M00015: { ...T.A2, n: '폭풍우', tm: '공방' } }; S.effects = { M00015: fx }; initCards(S.cards, S.effects);
+  put(S, 0, 'K', 1); put(S, 0, 'V', 2); act(S, { t: 'ready' }); S.players[1].hand = Array(6).fill(null); put(S, 1, 'M00015', 0); put(S, 1, 'V', 1);
+  const got = []; const push = S.log.push.bind(S.log);
+  S.log.push = e => { if (e.e === 'effect' && e.id === 'M00015' && !got.length) got.push(9 - stat(S.players[0].field[2], 'hp'), 9 - stat(S.players[1].field[1], 'hp')); return push(e); };
+  act(S, { t: 'ready' });
+  eq('폭풍우 양쪽 같은 피해', [got[0] > 0, got[0] === got[1]], [true, true]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

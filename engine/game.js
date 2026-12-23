@@ -494,7 +494,7 @@ function battle(S) {
     if (u.kind !== 'U') continue;
     let d = held(S, D) || defFront(S, D);
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
-    if (A.field[s] !== u) continue;                             // (3단계: 마법으로 공격 유닛이 사라진 경우)
+    if (A.field[s] !== u || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });

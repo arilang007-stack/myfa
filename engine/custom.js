@@ -89,6 +89,7 @@ export const CUSTOM = {
   M00152: x => x.add(x.B, { dp: -(x.me.soul.a.물 || 0) }),
   M00188: x => { const n = x.hand(x.me).filter(d => d.t === 'I').length; x.vanish(x.B.filter(u => u.lv <= n)); },
   M00195: x => x.hp(x.B, [...x.A, ...x.B].filter(u => u.item).length),
+  M00015: x => { const n = x.empty(x.me) + x.empty(x.foe); x.add([...x.A, ...x.B], { hp: -n }); },   // 빈 칸은 한 번만 센다
   M00208: x => x.set(x.B.slice(0, x.handEmpty(x.me)), Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, u => x.part(u, k, 2, Math.ceil)]))),
   M00246: x => { const a = x.A.find(u => x.eq(u, '야수')), b = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (a && b) x.add([a], { ap: x.st(b, 'ap') }); },
   M00261: x => x.kill(x.B.filter(u => u.lv <= 2 && (x.eq(u, '마법') || x.eq(u, '장비'))).slice(0, 1)),
