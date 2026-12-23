@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip, fxTransform } from '../game.js';
-import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf } from '../effects.js';
+import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf, customApi } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 import { CUSTOM } from '../custom.js';
 const synergyCheck = S => synergy(S, null);
@@ -314,6 +314,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
     eq('배틀 뒤 사라짐', stat(si, 'hp'), 5); }
 }
+
+// 마이너스 AP·DP의 절반: 크기를 나누고 부호 유지(내림 -3→-1, 올림 -3→-2) (12-24 사용자)
+{ const S = setup(); S.cards = { ...T, N: { n: '음수', t: 'U', lv: 1, st: '5 / -3 / 8', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+  put(S, 0, 'N', 0); const u = S.players[0].field[0]; u.mods.push({ s: 'dp', d: -3 - stat(u, 'dp'), until: 'perm' }); const x = customApi(S, { stat }, 0, 'n_turns:1', {});
+  eq('절반 내림·올림', [x.part(u, 'dp', 2, Math.floor), x.part(u, 'dp', 2, Math.ceil), x.part(u, 'ap', 2, Math.floor), x.part(u, 'ap', 2, Math.ceil)], [-1, -2, 2, 3]); }
 
 // ---------- 3-26: 상성이 거는 기호(DP ★)·주는 기술 ----------
 {
@@ -5404,7 +5409,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const A = [U(1, 1), U(1, 2)], B = [U(1, 2), U(1, 2)]; let dead = [];
   CUSTOM.M00762({ A, B, foe: {}, empty: () => 1, kill: L => dead = L });
   eq('천계의빛: 아군·적군 각각 빈칸 수만큼', dead, [A[0], B[0]]);
-  CUSTOM.M00417({ A, B: [B[0]], live: () => true, st: (u, k) => u.v[k], kill: () => {} });
+  CUSTOM.M00417({ A, B: [B[0]], live: () => true, st: (u, k) => u.v[k], raw: (u, k) => u.v[k], kill: () => {} });
   eq('동등한힘: 평균은 올림', A[0].mods.map(m => [m.s, m.set]), [['ap', 2], ['dp', 0], ['hp', 1]]);
 }
 // ---------- 12-23 사용자 답 ----------

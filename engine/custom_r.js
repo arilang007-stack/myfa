@@ -238,7 +238,7 @@ export default {
   I01364: { on_equip: noUpkeep },
 
   // ---------- 요리 ----------
-  I01713: cook('배합술사', x => { const t = top(x); if (t) x.set([t], { ap: Math.ceil(x.st(t, 'ap') / 2), hp: Math.ceil(x.st(t, 'hp') / 2) }); }),
+  I01713: cook('배합술사', x => { const t = top(x); if (t) x.set([t], { ap: x.part(t, 'ap', 2, Math.ceil), hp: Math.ceil(x.st(t, 'hp') / 2) }); }),
   I01714: cook('악마요리사', x => { const t = top(x); if (t) x.add([t], { dp: -x.st(x.self, 'ap') }); }),
   I01715: cook('거북요리사', x => { const t = top(x); if (t) while (x.toNeutral(t)); }),
   I01717: merge(partner(['파동학자'], x => x.add({ ap: 1, hp: 1 })), { on_equip: x => {

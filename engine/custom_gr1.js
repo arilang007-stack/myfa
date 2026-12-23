@@ -448,7 +448,7 @@ reg('08642', {
   statuses: { 고대의힘축척: force },
   on_attack: x => {
     const o = x.other; if (!o || STATS.reduce((n, k) => n + Math.max(0, x.st(o, k)), 0) < 18) return;
-    x.set([o], Object.fromEntries(STATS.map(k => [k, Math.ceil(Math.max(0, x.st(o, k)) / 2)])));
+    x.set([o], Object.fromEntries(STATS.map(k => [k, x.part(o, k, 2, Math.ceil)])));
   },
   on_destroy: x => {
     const u = x.self, card = u.card; if (u.base.hp === 1) return;

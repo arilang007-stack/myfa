@@ -184,14 +184,14 @@ FIX.M03742 = x => { const W = x.A.filter(u => x.d(u).race === '웜'); for (const
 // M03747: 페이트 유닛 수 — 기술이 둘인 유닛 포함
 FIX.M03747 = x => { const has = s => String(s || '').split(/[\/,·]/).includes('페이트'), f = () => x.A.filter(u => hasSk(x, u, '페이트')).length;
   const n = f() + x.me.hand.filter(c => c && x.card(c).t === 'U' && has(c.gsk?.name || x.card(c).sk)).length + x.me.grave.filter(c => c !== x.src && x.card(c).t === 'U' && has(x.card(c).sk)).length;
-  if (x.A[0] && n) x.add([x.A[0]], { ap: n, hp: n }); x.set(x.B.slice(0, f()), { ap: u => Math.floor(x.st(u, 'ap') / 2), hp: u => Math.floor(x.st(u, 'hp') / 2) }); };
+  if (x.A[0] && n) x.add([x.A[0]], { ap: n, hp: n }); x.set(x.B.slice(0, f()), { ap: u => x.part(u, 'ap', 2, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / 2) }); };
 // M03758: 소속 오타 '비술로' → 데이터의 '비슐로'(아무것도 안 되던 것)
 FIX.M03758 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!(P.filter(d => d.aff === '비슐로').length * 2 > P.length)) return; let k = 0;
   if (x.foe.back.some(l => x.card(l).n === '용암폭포')) { x.dropLands(x.foe, l => x.card(l).n === '용암폭포', 1); k++; }
   for (let i = x.me.grave.length - 1; i >= 0; i--) if (x.me.grave[i] !== x.src && x.card(x.me.grave[i]).n === '미노망치병') { x.me.grave.splice(i, 1); k++; break; }
   for (const t of x.foe.field.filter(Boolean).slice(0, k)) if (t.kind === 'U') x.vanish([t]); else x.kill([t]); };
 // M03791: 영구 표시 없는 자폭공격 부여는 그 턴만
-FIX.M03791 = x => { const n = 2 * x.A.filter(u => x.d(u).race === '고블린').length, L = x.B.slice(0, n); x.set(L, { ap: u => Math.ceil(x.st(u, 'ap') / 2), hp: u => Math.ceil(x.st(u, 'hp') / 2) }); x.grant(L.filter(x.live), '자폭공격'); };
+FIX.M03791 = x => { const n = 2 * x.A.filter(u => x.d(u).race === '고블린').length, L = x.B.slice(0, n); x.set(L, { ap: u => x.part(u, 'ap', 2, Math.ceil), hp: u => Math.ceil(x.st(u, 'hp') / 2) }); x.grant(L.filter(x.live), '자폭공격'); };
 // M03812: 영구 표시 없는 타임어택 부여는 그 턴만(코인 =C1 변경은 질문)
 FIX.M03812 = x => { const bl = d => d.aff === '블라토브'; if (x.turn % 10 <= 4) { const n = x.A.filter(u => bl(x.d(u))).length + x.me.hand.filter(c => c && x.card(c).t === 'U' && bl(x.card(c))).length, L = x.B.slice(0, n); x.grant(L, '타임어택'); for (const u of L) if (x.live(u)) u.coin = { ...u.coin, ap: { op: '=', per: 1, n: 1 } }; }
   else { const n = Math.min(9, x.me.grave.filter(c => c !== x.src && bl(x.card(c)) && ['M', 'E'].includes(x.card(c).t)).length); if (n) x.pool(x.B, n, ['hp']); } };

@@ -332,7 +332,7 @@ Object.assign(P_, {
   M02525: x => { const a = x.A[0]; if (!a || x.d(a).at !== '불') return; const n = Math.min(5, x.burn(x.me, (d, c) => d.t === 'M' && c !== x.src, 999)); if (n) x.addT([a], { ap: n, hp: n }, 'permanent'); },
   M02528: x => { const two = x.A.length && unitDefs(x).every(d => d.race === '크리처'); const T = x.B.slice(0, two ? 2 : turnTens(x) + 1); for (const u of T) x.dmg([u], x.st(u, 'ap'), ['dp', 'hp']); x.add(U(x).slice(0, 1), { ap: turnDigit(x) }); },
   M02529: x => { const plus = turnTens(x) + (hasUnit(x, '샌드웜') ? 2 : 0); x.dmg(x.B, u => x.up(u) + plus, ['dp', 'hp']); },
-  M02535: x => { const n = x.A.length, e = x.B.find(hasSym); if (!e || !n) return; x.set([e], { ap: Math.floor(x.st(e, 'ap') / n), hp: Math.floor(x.st(e, 'hp') / n) }); },
+  M02535: x => { const n = x.A.length, e = x.B.find(hasSym); if (!e || !n) return; x.set([e], { ap: x.part(e, 'ap', n, Math.floor), hp: Math.floor(x.st(e, 'hp') / n) }); },
   M02537: x => { if (!x.A.length || !x.A.every(u => x.d(u).at === '물')) return; const F = ['하급빙결', '중급빙결', '상급빙결'];
     for (const [u, dp] of [...x.A, ...x.B].map(u => [u, x.st(u, 'dp')])) { const had = F.reduce((m, s, i) => x.has(u, s) ? i : m, -1);
       if (had === 2) { u.st.find(s => s.name === F[2]).left += 2; continue; } const k = had >= 0 ? had + 1 : dp >= 3 ? 2 : dp === 2 ? 1 : 0; if (had >= 0) u.st = u.st.filter(s => !F.includes(s.name)); x.status([u], F[k], 2); } },
@@ -380,7 +380,7 @@ Object.assign(P_, {
   M02648: x => { const n = race(x, '리자드').length; if (n) x.add(x.B.slice(0, n + 1), { ap: -n, hp: -n }); const C = {}; for (const d of unitDefs(x)) C[d.aff] = (C[d.aff] || 0) + 1;
     if (C.아스크긴 && C.아스크긴 === Math.max(...Object.values(C))) equipNew(x, x.A[0], '고래뼈'); },
   M02651: x => { for (const u of x.B.slice(0, attr(x, '숲').length + 1)) poison(x, u, 0, 3, 2, true); },
-  M02652: x => { const k = kinds(x, aff(x, '칭고르')); if (k) x.set(x.B, { ap: u => Math.floor(x.st(u, 'ap') / k), hp: u => Math.floor(x.st(u, 'hp') / k) }); const c = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).aff === '칭고르'); if (c) c.tmOv = '공방'; },
+  M02652: x => { const k = kinds(x, aff(x, '칭고르')); if (k) x.set(x.B, { ap: u => x.part(u, 'ap', k, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / k) }); const c = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).aff === '칭고르'); if (c) c.tmOv = '공방'; },
   M02654: x => { if (!x.A.length || !x.A.every(u => x.d(u).race === '놀')) return; const L = x.B.filter(u => u.st?.length); for (const u of L) stripSt(u); x.status(x.A, L.length === 0 ? '하급강화' : L.length <= 2 ? '중급강화' : '상급강화', 2); },
   M02656: x => { const n = cnt(x, '유니콘의축복') + 1; x.add(x.B.slice(0, n), { ap: -n, hp: -n }); if (x.A.length && x.A.every(u => x.d(u).race === '유니콘')) x.add(x.A, { ap: half(n), hp: half(n) }); },
   M02657: x => { const E = race(x, '엔젤'); if (!E.length) return; const L = E.filter(u => !u.item); x.add(L, { hp: u => x.colored(u), ap: u => x.neutral(u) }); const T = x.B.slice(0, E.length); x.add(T, { hp: u => -x.colored(u), ap: u => -x.neutral(u) }); x.grant(T.filter(x.live), '일반공격'); },

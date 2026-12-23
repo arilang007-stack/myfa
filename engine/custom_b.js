@@ -289,7 +289,7 @@ const CARDS = {
   M03115: x => { const lv = x.srcLv(), all = x.only(d => d.aff === '블라토브'); for (let i = 0; i < lv; i++) { const u = bornN(x, '타임키퍼'); if (!u) break; grantP(x, [u], '자폭공격'); if (all) keep(x, [u], { ap: 2, hp: 2, dp: 1 }); }
     if (lv < 3 && x.pureSoul('금속') && x.mu(x.me) >= 2 && slot1(x)) x.setHand(x.me, 0, lvCard(x, 'M03115', lv + 1)); },
   M03265: x => { if (x.srcLv() === 1) return tower(x, '워치타워'); const n = x.hand(x.foe).length + 1; mod(x, x.B.slice(0, 1), { ap: -n, hp: -n }); },
-  M03266: x => { if (x.srcLv() === 1) return tower(x, '전투막사'); const e = x.B[0]; if (!e) return; grantP(x, [e], '자폭공격'); x.set([e], Object.fromEntries(symKeys.map(k => [k, u => Math.floor(x.st(u, k) / 2)]))); },
+  M03266: x => { if (x.srcLv() === 1) return tower(x, '전투막사'); const e = x.B[0]; if (!e) return; grantP(x, [e], '자폭공격'); x.set([e], Object.fromEntries(symKeys.map(k => [k, u => x.part(u, k, 2, Math.floor)]))); },
   M03267: x => { if (x.srcLv() === 1) return tower(x, '멘탈타워'); const a = x.A[0]; if (!a) return; x.set([a], { dp: x.handEmpty(x.foe) }); const n = Math.ceil(x.hand(x.foe).length / 2); if (n) mod(x, [a], { hp: n }); },
   M03268: x => { if (x.srcLv() === 1) return tower(x, '풍차'); const L = x.B.slice(0, 3); x.grant(L, '일반공격'); mod(x, L, { ap: -2 }); },
   M03269: x => { if (x.srcLv() === 1) return tower(x, '아케인타워'); const e = x.B.at(-1); if (!e) return; e.sym = { ap: '', dp: '', hp: '' }; e.mods = e.mods.filter(m => !/^sym/.test(m.s)); e.synSym = null;
@@ -300,7 +300,7 @@ const CARDS = {
     const e = x.B.find(u => u.item); if (!e || x.handEmpty(x.me) < 1) return; const id = e.item.id; if (x.addHand(x.me, x.cardAt(id, Math.ceil((x.S.cards[id].lv || 0) / 2), true))) { e.item = null; resync(x); } },
   M03273: x => { if (!x.A.length || !(hasDual(x) || x.only(d => d.aff === '클레제스츄악'))) return; const n = Math.ceil(x.B.length / 2); let k = 0; for (let i = 0; i < n; i++) if (bornN(x, '프라이트너')) k++; if (k) mod(x, x.B.slice(0, 1), { ap: -2 * k, hp: -2 * k }); },
   M03274: x => { const d = ekaSwap(x); if (!d) return; const same = x.B.filter(u => { const at = x.d(u).at; return at === d.at || at === '없음'; }), other = x.B.filter(u => !same.includes(u));
-    for (const [L, n] of [[same, 3], [other, 2]]) x.set(L, { ap: u => Math.floor(x.st(u, 'ap') / n), hp: u => Math.floor(x.st(u, 'hp') / n) }); },
+    for (const [L, n] of [[same, 3], [other, 2]]) x.set(L, { ap: u => x.part(u, 'ap', n, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / n) }); },
   M03279: x => { const d = ekaSwap(x); if (d) { const a = x.A.find(u => x.d(u).at === d.at); if (a) { x.status([a], '상급스트랭스', 3); x.status([a], '중급강화', 3); } x.status(x.A.filter(u => x.d(u).at !== d.at), '중급강화', 3); }
     dualBonus(x, '빛'); },
   M03280: x => { const n = hu(x).filter(d => d.aff === '네크로멘서').length, u = bornN(x, '섀도우멘서'); if (!u) return; if (n) keep(x, [u], { ap: n, hp: n });
@@ -350,7 +350,7 @@ const CARDS = {
   M03376: x => { const [a, b] = x.A; if (!a || !b) return;
     if (x.d(a).n === x.d(b).n) { const item = b.item?.id, v = { ap: x.st(b, 'ap') + 1, hp: x.st(b, 'hp') + 1, dp: x.raw(b, 'dp') }; const u = born(x, b.card.id, 'last'); if (!u) return; if (item) x.equip(u, item);
       keep(x, [u], { ap: v.ap - x.st(u, 'ap'), hp: v.hp - x.st(u, 'hp') }); return; }
-    const e = x.B[0], n = x.handEmpty(x.foe); if (e && n) x.set([e], { ap: Math.floor(x.st(e, 'ap') / n), hp: Math.floor(x.st(e, 'hp') / n) }); },
+    const e = x.B[0], n = x.handEmpty(x.foe); if (e && n) x.set([e], { ap: x.part(e, 'ap', n, Math.floor), hp: Math.floor(x.st(e, 'hp') / n) }); },
   M03384: x => { const L = x.foe.back.at(-1); if (!L) return; const len = x.nlen(x.card(L)); for (const s of [len, 6 - len]) { const c = s > 0 && x.foe.hand[s - 1]; if (c) { x.foe.hand[s - 1] = null; x.foe.grave.push(c); } }
     L.id = x.idOf('균열의경계', 'L'); resync(x); },
   M03392: x => { const h = x.me.hand.find(Boolean); if (h) { unhand(x.me, h); x.me.grave.push(h); } const a = x.A[0]; if (!a) return;
@@ -523,7 +523,7 @@ const CARDS = {
   M03801: x => { const k = HF(x).length; if (k) x.pool([...x.B].reverse().slice(0, k), Math.min(10, k * 2), 'HP'); if (fieldOf(x.foe).length) { const u = bornN(x, '배합술사', 'last'); if (u) grantP(x, [u], '기술간파'); }
     swapTop(x, '수상한향신료'); },
   M03803: x => { const L = [...hu(x), ...x.hand(x.foe).filter(d => d.t === 'U'), ...x.A.map(x.d), ...x.B.map(x.d)], k = new Set(L.map(d => [...(d.eq || [])].sort().join())).size; if (!k) return;
-    x.set(x.B, { ap: u => Math.floor(x.st(u, 'ap') / k), hp: u => Math.floor(x.st(u, 'hp') / k) }); const u = bornN(x, '거북요리사', 'last'); if (!u) return; setBase(u, { ap: k, dp: 1, hp: k }); u.lv = k; u.soulOv = { a: { 물: k }, t: k }; },
+    x.set(x.B, { ap: u => x.part(u, 'ap', k, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / k) }); const u = bornN(x, '거북요리사', 'last'); if (!u) return; setBase(u, { ap: k, dp: 1, hp: k }); u.lv = k; u.soulOv = { a: { 물: k }, t: k }; },
   M03804: x => { const n = new Set([...x.hand(x.me).map(d => d.t), ...x.me.field.filter(Boolean).map(v => x.card(v.card).t)]).size; if (!n) return; mod(x, x.A, { ap: n, hp: n });
     const k = Math.min(n, x.handEmpty(x.me), x.empty(x.me)), id = idU(x, '신록의무녀'); for (let i = 0; i < k; i++) { born(x, id, 'empty'); x.addHand(x.me, { id, k: x.S.uid++, made: true }); } },
   M03807: x => { const L = [...x.hand(x.me), ...x.me.field.filter(Boolean).map(v => x.card(v.card))].filter(d => d.t !== 'L'), g = new Map(); for (const d of L) g.set(d.lv, (g.get(d.lv) || 0) + 1); if (!g.size) return;
@@ -532,11 +532,11 @@ const CARDS = {
   M03815: x => { const c = x.back(x.me, '만월의밤'); if (!c) return; const e = x.foe.field.find(v => v && v.lv % 2 === c % 2 && v.lv <= 6); if (e) x.kill([e]); if (!e || x.live(e)) x.newLand(x.me, '만월의밤'); addGrave(x, x.me, '흐르는달', 1); },
   M03823: x => { const f = d => d.t === 'U' && d.at === '불' && d.lv === 1, n = Math.min(6, x.A.filter(u => f(x.d(u))).length + gv(x, x.me, f).length); if (n) x.pool(x.B, n, 'HP');
     for (const c of gv(x, x.me, f).reverse().slice(0, 2)) if (x.handEmpty(x.me)) { takeGrave(x.me, c); x.addHand(x.me, c); } },
-  M03824: x => { const water = d => d.t === 'U' && d.at === '물', n = HF(x).filter(water).length; if (!n) return; const e = hi(x.B.filter(u => u.lv <= n)); if (e) x.set([e], { ap: u => Math.floor(x.st(u, 'ap') / n), dp: u => Math.floor(x.st(u, 'dp') / n), hp: u => Math.floor(x.st(u, 'hp') / n) });
+  M03824: x => { const water = d => d.t === 'U' && d.at === '물', n = HF(x).filter(water).length; if (!n) return; const e = hi(x.B.filter(u => u.lv <= n)); if (e) x.set([e], { ap: u => x.part(u, 'ap', n, Math.floor), dp: u => x.part(u, 'dp', n, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / n) });
     const a = lo(x.A.filter(u => water(x.d(u)))); if (a) mod(x, [a], { ap: x.st(a, 'ap'), hp: x.st(a, 'hp') }); },
   M03829: x => { const n = sum(x.A.slice(0, 2), u => (u.soulOv || x.d(u).cost)?.a?.암흑 || 0); if (n) mod(x, x.B.slice(0, 2), { ap: -n, dp: -n }); const a = lo(x.A.filter(u => x.d(u).at === '암흑')); if (a) mod(x, [a], { ap: 2, hp: 2 }); seed(x); },
   M03830: x => { const f = d => d.t === 'U' && d.at === '불' && d.lv === 1, L = gv(x, x.me, f), n = Math.min(6, L.length); if (n) x.pool(x.B, n, 'DP→HP'); if (L.length && x.handEmpty(x.me)) { takeGrave(x.me, L.at(-1)); x.addHand(x.me, L.at(-1)); } seed(x); },
-  M03831: x => { const water = d => d.t === 'U' && d.at === '물', n = HF(x).filter(water).length, f = x.A.filter(u => water(x.d(u))).length; if (!f) return; const e = hi(x.B.filter(u => u.lv <= n)); if (e) x.set([e], { ap: u => Math.floor(x.st(u, 'ap') / f), hp: u => Math.floor(x.st(u, 'hp') / f) });
+  M03831: x => { const water = d => d.t === 'U' && d.at === '물', n = HF(x).filter(water).length, f = x.A.filter(u => water(x.d(u))).length; if (!f) return; const e = hi(x.B.filter(u => u.lv <= n)); if (e) x.set([e], { ap: u => x.part(u, 'ap', f, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / f) });
     const a = lo(x.A.filter(u => water(x.d(u)))); mod(x, [a], { ap: x.st(a, 'ap'), hp: x.st(a, 'hp') }); },
   M03832: x => { const n = x.B.length; if (!n) return; const L = x.A.filter(u => x.d(u).at === '숲').slice(0, Math.min(3, n)); if (!L.length) return; mod(x, L, { ap: n, hp: n }); x.symbol(L, 'ap=▲');
     const h = lo(x.me.hand.filter(c => c && x.card(c).t === 'U' && x.card(c).at === '숲'), c => c.lvOv ?? x.card(c).lv); if (h) h.hm = [...(h.hm || []), { s: 'dp', d: L.length, perm: true }]; },

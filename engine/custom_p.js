@@ -375,7 +375,7 @@ const P = {
     on_status_end: x => { if (x.stName !== '리턴') return false; x.self.split = true; perm(x, [x.self], { ap: 2, hp: 2 }); },
     on_destroy: x => {
       if (!x.self.split) return;
-      const half = Object.fromEntries(STATS.map(k => [k, Math.ceil(Math.max(0, x.st(x.self, k)) / 2)]));
+      const half = Object.fromEntries(STATS.map(k => [k, x.part(x.self, k, 2, Math.ceil)]));
       if (x.st(x.self, 'hp') <= 0) half.hp = Math.ceil((x.self.base.hp || 0) / 2);
       const u = born(x, x.idOf('작은도주', 'U'), 'empty'); if (u) permSet(u, half);
     },
@@ -439,7 +439,7 @@ const P = {
   U08306: engraver(x => {
     const t = x.other; if (!t || t.kind !== 'U') return;
     const n = Math.abs(x.len(x.self) - x.len(t));
-    if (n) x.fx.bonus += n; else x.set([t], { ap: Math.floor(x.st(t, 'ap') / 2), hp: Math.floor(x.st(t, 'hp') / 2) });
+    if (n) x.fx.bonus += n; else x.set([t], { ap: x.part(t, 'ap', 2, Math.floor), hp: Math.floor(x.st(t, 'hp') / 2) });
   }),
   U08307: engraver(x => { const u = x.B.find(u => u !== x.other && u.slot > (x.other ? x.other.slot : -1) && !u.acted); if (u) x.hp([u], 4); }),
   U08308: engraver(x => {

@@ -844,7 +844,7 @@ full('08640', {
   atkSeal: x => {
     const o = tgt(x);
     if (x.attacking()) { if (!o) return; const before = x.st(o, 'ap'); x.symOp([o], 'set_symbol', 'ap=▼2'); x.fx.bonus += Math.ceil(Math.max(0, before - x.st(o, 'ap')) / 2); }
-    else { const t = units(x.foe).find(u => u !== o); if (t) x.set([t], { ap: Math.ceil(x.st(t, 'ap') / 2) }); }
+    else { const t = units(x.foe).find(u => u !== o); if (t) x.set([t], { ap: x.part(t, 'ap', 2, Math.ceil) }); }
   },
   selfDie: x => {
     const k = x.killer || x.other;

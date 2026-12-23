@@ -378,7 +378,7 @@ function unwear(u) {
   const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
 }
 const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09419']);
-function customApi(S, H, owner, dur, ctx = {}) {
+export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
   const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
@@ -387,7 +387,9 @@ function customApi(S, H, owner, dur, ctx = {}) {
   };
   return {
     S, me, foe, turn: S.turn, mslot: ctx.mslot, A: fieldU(me), B: fieldU(foe), d, card: x => S.cards[x.id],
-    raw: (u, k) => H.stat(u, k),   // 지금 값 그대로(AP·DP 마이너스 가능): 비교·합계·값 옮기기
+    raw: (u, k) => H.stat(u, k),
+    // 능력치를 n으로 나눈 값: 마이너스는 크기를 나누고 부호 유지(-3의 절반: 내림 -1, 올림 -2)
+    part: (u, k, n, round) => { const v = H.stat(u, k); return Math.sign(v) * round(Math.abs(v) / n) || 0; },   // 지금 값 그대로(AP·DP 마이너스 가능): 비교·합계·값 옮기기
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
     up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
@@ -3963,7 +3965,7 @@ function magicValue(op, value) {
       }
       if (op === 'set_stats' && (m = part.match(/^(ap|dp|hp)=([^+\-\d].*)$/))) { const f = mexpr(m[2]), k2 = m[1]; if (!f) return null; items.push([k2, (c, u) => String(Math.max(0, f(c, u)))]); continue; }   // 3-23: 지옥의경계(식으로 정한 값으로 바꿈)
       if ((m = part.match(/^(ap|dp)=-현재(AP|DP)\(부호 반전\)$/))) { const k2 = m[1]; items.push([k2, (c, u) => { const d = -2 * c.H.stat(u, k2); return (d < 0 ? '-' : '+') + Math.abs(d); }]); continue; }   // 3-21(사용자 확정 12-19 홀오브어비스): 부호가 반대로(음수)
-      if ((m = part.match(/^(ap|dp|hp)=floor\((ap|dp|hp)\/(.+)\)$/))) { const f = mexpr(m[3]), k2 = m[2]; if (!f) return null; items.push([m[1], (c, u) => String(Math.floor(c.H.stat(u, k2) / Math.max(1, f(c, u))))]); continue; }
+      if ((m = part.match(/^(ap|dp|hp)=floor\((ap|dp|hp)\/(.+)\)$/))) { const f = mexpr(m[3]), k2 = m[2]; if (!f) return null; items.push([m[1], (c, u) => String(Math.trunc(c.H.stat(u, k2) / Math.max(1, f(c, u))))]); continue; }
       if ((m = part.match(/^(ap|dp|hp)=([+\-])(.+)$/)) && !/^\d+$/.test(m[3])) { const f = mexpr(m[3]), sg = m[2]; if (!f) return null; items.push([m[1], (c, u) => sg + Math.max(0, f(c, u))]); continue; }
       if ((m = part.match(/^(ap|dp|hp)=([+\-]?\d+)$/))) { const v = m[2]; items.push([m[1], () => v]); continue; }
       return null;
