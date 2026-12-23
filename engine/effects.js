@@ -606,7 +606,7 @@ function itemSkills(S, me, rows) {
 }
 export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
-  const custom = CUSTOM[cardId];
+  const custom = CUSTOM[cardId] ?? CUSTOM[S.cards[cardId]?.alias];   // alias = 이름만 바뀐 카드의 원래 카드
   if (typeof custom === 'function' && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
     const r = (S.effects[cardId] || [])[0] || [];
     custom(customApi(S, H, owner, r[5] && r[5] !== 'instant' ? r[5] : 'n_turns:1', ctx));
@@ -1975,6 +1975,7 @@ export function skillRows(S, u, triggers) {
   if (u.sealed || u.st?.some(s=>s.name==='망각') || !S.effects) return [];
   let own = (S.effects[u.skillCard || u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (!CUSTOM[u.item.id]?.noSkill && !u.item.noSkill ? (S.effects[u.item.id] || []) : []) : u.absorbed && !CUSTOM[u.absorbed]?.noSkill ? (S.effects[u.absorbed] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
+  if (u.item && u.absorbed && !CUSTOM[u.absorbed]?.noSkill) for (const side of [A, D]) if (!it.some(r => side.includes(r[0]))) it = [...it, ...(S.effects[u.absorbed] || []).filter(r => side.includes(r[0]))];   // 무기의영혼화로 흡수한 기술은 새 아이템을 껴도 남음
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
   const g=u.gsk?.name==='일반방어'&&u.gsk.src&&u.gsk.src!==u.item?.id?null:u.gsk;
   if (g) { const G = g.both ? [...A, ...D] : g.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...g.rows]; it = it.filter(r => !G.includes(r[0])); }
@@ -2030,7 +2031,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     unitCustom(S, H, sid, me.owner, cc[key], { self: me, killer: on === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: sid, sourceCard: me.card });
   }
   const g = me.gsk;                                               // 직접 코드로 부여받은 기술(x.grantOwn)
-  if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || [])]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
+  if (!me.sealed && !me.st?.some(s => s.name === '망각')) for (const g of [...(me.gsk?.from ? [me.gsk] : []), ...(me.xsk || []).filter(s => !s.ik || s.ik === me.item?.k)]) for (const [key, f] of Object.entries(CUSTOM[g.from]?.skills?.[g.name] || {})) {
     const t = key.replace(/_(post|seal)$/, ''), at = key.endsWith('_post') || t === 'on_damaged' ? 'post' : key.endsWith('_seal') ? 'seal' : 'pre';   // on_attack_post = 데미지를 준 뒤, _seal = 방어기술보다 먼저
     if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === at))
       unitCustom(S, H, g.from, me.owner, f, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: g.from });
@@ -3793,7 +3794,7 @@ function coinCountParts(value,expression=false){
   }
   return result.length?result:null;
 }
-const nameLen = d => Array.from((d?.n||'').replace(/\s+/g,'')).length;
+const nameLen = d => d?.nl ?? Array.from((d?.n||'').replace(/\s+/g,'')).length;
 function unitQty(c,x,k){
   if(!x)return 0;
   if(k==='유지비')return upOf(c,x);

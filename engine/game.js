@@ -318,7 +318,7 @@ export function act(S, a) {
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
-      F.ench[cd.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: cd.up || 0, placedTurn: S.turn, ok: true, open: false });
+      F.ench[cd.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
       delete c.keepOv;                                          // 옮겨진 인첸트의 남은 유지턴은 한 번만
       ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
     }
@@ -452,10 +452,10 @@ function fxEquip(S, u, id, o = {}) {
 }
 function itemAdjust(u) {
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
-  if (it.flip) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
+  for (let k = 0; k < (+it.flip || 0); k++) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
   if (it.coinPlus) { u.rate = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
 }
-function itemPlus(u) { if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
+function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => t.ik === u.item.k && t.name === s.name)) u.xsk = [...(u.xsk || []), { ...s, ik: u.item.k }]; if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
@@ -554,6 +554,7 @@ function tick(S, when) {
       if (!u || u.kind !== 'U' || P.field[u.slot] !== u) continue;
       if (!u.noAbility) runEffects(S, H, u.card.id, i, [when], { self: u, unit: u, src: u.card.id, tick: true });
       if (u.item && P.field[u.slot] === u) runEffects(S, H, u.item.id, i, [when], { self: u, unit: u, src: u.item.id, tick: true });
+      if (u.absorbed && P.field[u.slot] === u) runEffects(S, H, u.absorbed, i, [when], { self: u, unit: u, src: u.absorbed, tick: true });   // 무기의영혼화로 흡수한 매턴 능력
     }
   }
 }
