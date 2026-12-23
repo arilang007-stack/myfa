@@ -305,6 +305,14 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('다음 턴 시엔도', [stat(se, 'ap'), se.coinEff && se.coinEff.ap.n, se.synRate], [3, 2, 0.1]);
     S.players[0].field[0] = null; synergyCheck(S);
     eq('상대가 떠나면 끝', stat(se, 'ap'), 1); }
+  // 상성: 준비 단계에 상대가 파괴돼도 그 배틀까지 남고, 배틀 뒤 사라짐
+  { const S = setup(); S.cards = { ...T, SI: { n: '시온', t: 'U', lv: 1, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } }, SE: { n: '시엔', t: 'U', lv: 1, st: '1 / 0 / 5', coin: '0 / 0 / 0', up: 0, cost: { a: {}, t: 1 } } };
+    S.effects = { SI: [['passive', '상성카드=시엔', 'self', 'modify_stats', 'hp=+1', 'while_on_field', 'Y4', '', [['시엔', '']]]] };
+    put(S, 0, 'SI', 0); put(S, 0, 'SE', 1); const [si, se] = S.players[0].field;
+    S.players[0].field[1] = null; S.players[0].left = [se]; synergyCheck(S);
+    eq('파괴된 상대: 이번 턴 유지', stat(si, 'hp'), 6);
+    S.players.forEach(P => { P.back = []; }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
+    eq('배틀 뒤 사라짐', stat(si, 'hp'), 5); }
 }
 
 // ---------- 3-26: 상성이 거는 기호(DP ★)·주는 기술 ----------

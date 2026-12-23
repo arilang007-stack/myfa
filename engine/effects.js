@@ -2185,7 +2185,9 @@ export function synergy(S, H) {
     u.synRate += u.aura.rate;
     if (u.aura.coin) { u.coinAdd = u.coinAdd || { ap: 0, dp: 0, hp: 0 }; for (const k in u.aura.coin) u.coinAdd[k] += u.aura.coin[k]; }
   }
+  const gone = S.players.flatMap(P => P.left || []);   // 이번 턴 파괴된 상성 상대: 주는 쪽으로만 계속 센다
   const give = (r, row) => {
+    if (gone.includes(r)) return;
     const value = row[4];
     if (row[3] === 'modify_stats') { const v = parseStatValue(value); for (const k in v) r.mods.push({ s: k, d: v[k].v, until: 'syn', src: 'syn' }); return; }
     if (row[3] === 'set_symbol') { r.synSym = r.synSym || {}; for (const x of symParse('set_symbol', value).set) r.synSym[x.k] = x.sym; return; }   // 3-26: 상성 기호는 카드 기본 기호처럼 취급
@@ -2201,8 +2203,8 @@ export function synergy(S, H) {
   const got = new Map(), synKeys = (name, row) => row[3] === 'modify_stats' || row[3] === 'modify_coin'
     ? row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: `${name}|${row[3]}|${kv}` }))
     : [{ kv: row[4], key: `${name}|${row[3]}|${row[4]}` }];
-  for (const pass of ['self', 'all_allies']) for (const u of all) {
-    const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
+  for (const pass of ['self', 'all_allies']) for (const u of [...all, ...gone]) {
+    const field = [...S.players[u.owner].field.filter(x => x && x.kind === 'U'), ...(S.players[u.owner].left || [])];
     const ready = (r, s) => r.summonTurn < S.turn || s.seq > r.seq;      // 받는 쪽이 먼저 있었으면 즉시
     const synList = !S.effects || u.noAbility ? [] : [...(S.effects[u.card.id] || []).filter(r => !CUSTOM[u.card.id]?.skipSyn?.(r)), ...(CUSTOM[u.card.id]?.synRows || [])];
     for (const row of synList) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
@@ -2221,7 +2223,7 @@ export function synergy(S, H) {
       }
       else if (row[2] === 'all_allies') for (const p of field) if (p !== u && isPartner(S, p, row[8]) && ready(p, u)) {
         const rest = synKeys(S.cards[u.card.id].n, row).filter(x => !got.get(p)?.has(x.key));
-        if (rest.length) give(p, [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)]);
+        if (rest.length) { give(p, [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)]); if (!got.has(p)) got.set(p, new Set()); for (const x of rest) got.get(p).add(x.key); }   // 같은 상성 카드가 2장이어도 한 번
       }
     }
     if (pass === 'self' && u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {

@@ -113,6 +113,7 @@ function startTurn(S) {
     for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
+  for (const P of S.players) delete P.left;
   enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
@@ -219,6 +220,7 @@ function flip(S, u, rate) {
 function destroy(S, P, u, why, by = null) {
   if (P.field[u.slot] !== u) return;
   P.field[u.slot] = null; P.grave.push(u.card); u.dead = true;
+  if (!S.inBattle) (P.left = P.left || []).push(u);     // 준비 단계 등에서 파괴: 상성 상대로는 이번 배틀 끝까지 남음
   u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
   if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
@@ -335,7 +337,7 @@ export function act(S, a) {
     case 'hero': { useHero(S, hooks(S), P.i, a.k); synergy(S, hooks(S)); checkLife(S); break; }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
-      else { S.inBattle = true; battle(S); S.inBattle = false; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
+      else { S.inBattle = true; battle(S); S.inBattle = false; for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
       break;
     }
   }
