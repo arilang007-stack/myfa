@@ -105,12 +105,12 @@ const heritage = x => {
 const absorb = {                                              // 공격흡수·생명흡수
   on_attack: x => {
     const o = x.other; if (!o) return;
-    if (gate(x) && x.st(o, 'ap') > 1) x.addT([o], { ap: -1 }, 'permanent');
+    if (gate(x)) x.drain(o, 'ap');
     if (o.lv < x.self.lv) x.addT([x.self], { ap: 1 }, 'permanent');
   },
   on_defend: x => {
     const o = x.other; if (!o) return;
-    if (x.st(o, 'hp') > 1) x.addT([o], { hp: -1 }, 'permanent');
+    x.drain(o, 'hp');
     if (o.lv < x.self.lv) x.addT([x.self], { hp: 1 }, 'permanent');
   },
 };

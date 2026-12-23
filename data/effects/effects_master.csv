@@ -27153,3 +27153,5 @@ X09495,1,해당 유닛은 필드 소환시 장비오오라 상태가 4턴간 부
 X09495,2,아군 필드 장비능력 유닛 수 만큼 공체 증가 (자신 포함).,passive,장비능력 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(장비능력 유닛 수);hp=+(장비능력 유닛 수),n_turns:4,medium,재검수 수정,
 X09496,1,해당 유닛은 필드 소환시 마법오오라 상태가 4턴간 부여되어 소환됩니다.,on_summon,필드 소환,,self,apply_status,status=마법오오라,n_turns:4,high,재검수 수정,
 X09496,2,아군 필드 마법능력 유닛 수 만큼 공체 증가 (자신 포함).,passive,마법능력 아군 필드 유닛 수(자신 포함),,self,modify_stats,ap=+(마법능력 유닛 수);hp=+(마법능력 유닛 수),n_turns:4,medium,재검수 수정,
+X07854,6,중급 에카마엘상태 : 에카마엘 지형수가 홀수일 경우 AP+3 HP+1,turn_start,에카마엘 지형 수 홀수,,self,modify_stats,ap=+3;hp=+1,while_on_field,high,12-24 공통규칙 대조에서 추가,
+X07854,7,중급 에카마엘상태 : 에카마엘 지형수가 짝수일 경우 AP+1 HP+3,turn_start,에카마엘 지형 수 짝수,,self,modify_stats,ap=+1;hp=+3,while_on_field,high,12-24 공통규칙 대조에서 추가,

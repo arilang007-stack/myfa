@@ -399,6 +399,8 @@ function customApi(S, H, owner, dur, ctx = {}) {
     symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
     onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
+    // 공격흡수·생명흡수: ▲▼★ 무시, 하한 없음(AP -1, HP 0 → 파괴). 데미지가 아님(12-10 확정)
+    drain: (u, k) => { if (!u || !live(u)) return; u.mods.push({ s: k, d: -1, until: 'perm', force: true, post: !!u.flips, src: ctx.src }); if (k === 'hp' && H.stat(u, 'hp') <= 0) H.destroy(S.players[u.owner], u, 'skill'); },
     addT: (L, spec, t) => { const keep = dur; dur = t; run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')); dur = keep; },
     nlen: data => nameLen(data),
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
@@ -912,6 +914,7 @@ function apply(S, H, u, op, value, dur, ctx) {
       const m = { s: k, until: d.until, turns: d.turns, src: ctx.src, post: !!u.flips };
       if (op === 'modify_stats' && v[k].op === '=' && v[k].v === 0) continue;   // 3-23(버그 수정): "+3 / 0 / +1"의 0은 그 능력치 변화 없음(set_stats "ap=0"만 0으로 바꿈)
       if (v[k].op === '=') { m.set = v[k].v; if (k === 'hp') u.dmg = 0; } else m.d = v[k].v;
+      if (m.d != null && /ignore_symbols=/.test(value)) m.force = true;   // 공격흡수·생명흡수: 상대의 ▲▼★ 무시(12-10 확정)
       u.mods.push(m);
     }
     u.lastCut = Math.max(0, b0.ap - H.stat(u, 'ap')) + Math.max(0, b0.dp - H.stat(u, 'dp'));   // 부푼몸: 감소한 AP+DP 합

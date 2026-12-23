@@ -192,7 +192,7 @@ function handExtras(S, u, card) {
 // (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
 export function stat(u, k, flips = u.flips) {
   let v = u.base[k]; const bs = baseSym(u, k);
-  const step = m => { if (m.s === k) v = applySym(bs, v, m.set != null ? m.set : v + m.d); };
+  const step = m => { if (m.s === k && !m.force) v = applySym(bs, v, m.set != null ? m.set : v + m.d); };
   for (const m of u.mods) if (!m.post) step(m);
   if (flips) v = applySym(bs, v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
   for (const m of u.mods) if (m.post) step(m);
@@ -200,6 +200,7 @@ export function stat(u, k, flips = u.flips) {
   if (k === 'ap' && u.apDmg) v -= u.apDmg;                    // 공방체 단계별 데미지로 깎인 AP(3-23)
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
   for (const m of u.mods) if (m.s === 'sym:' + k) v = m.sym === '★' ? m.v : m.sym === '▲' ? Math.max(v, m.v) : Math.min(v, m.v);   // 효과로 건 기호(3-11): 건 순간의 값 기준
+  for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
 function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라가지 않음, ★ 안 변함

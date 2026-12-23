@@ -173,8 +173,8 @@ const ep13 = id => EP13.some(([p, a, b]) => id[0] === p && +id.slice(1) >= a && 
 
 // 공격흡수 / 생명흡수
 const absorb = {
-  on_attack: x => { const o = foeU(x); if (!o) return; if (x.st(o, 'ap') > 1) mod(x, o, { ap: -1 }, true); if (o.lv < x.self.lv) mod(x, x.self, { ap: 1 }, true); },
-  on_defend: x => { const o = x.other; if (!o) return; if (x.st(o, 'hp') > 1) mod(x, o, { hp: -1 }, true); if (o.lv < x.self.lv) mod(x, x.self, { hp: 1 }, true); },
+  on_attack: x => { const o = foeU(x); if (!o) return; x.drain(o, 'ap'); if (o.lv < x.self.lv) mod(x, x.self, { ap: 1 }, true); },
+  on_defend: x => { const o = x.other; if (!o) return; x.drain(o, 'hp'); if (o.lv < x.self.lv) mod(x, x.self, { hp: 1 }, true); },
 };
 
 export default {

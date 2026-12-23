@@ -90,7 +90,7 @@ put('U07041', { on_kill: x => {
 } });
 put('U07048', { on_attack: x => { if (x.ap < 1) return; const n = x.A.filter(u => u !== x.self && !u.noAbility && !u.sealed && x.skill(u).split('/').includes('연합방어')).length; if (n) x.add([x.self], { hp: n }); } });
 // 공격흡수: 상대 AP 감소는 AP 1 이상 공격일 때만(기본룰 ③)
-for (const id of ['U07095', 'U07099']) put(id, { on_attack: x => { const o = x.other; if (!o) return; if (x.ap >= 1 && x.st(o, 'ap') > 1) x.addT([o], { ap: -1 }, 'permanent'); if (o.lv < x.self.lv) x.addT([x.self], { ap: 1 }, 'permanent'); } });
+for (const id of ['U07095', 'U07099']) put(id, { on_attack: x => { const o = x.other; if (!o) return; if (x.ap >= 1) x.drain(o, 'ap'); if (o.lv < x.self.lv) x.addT([x.self], { ap: 1 }, 'permanent'); } });
 // 아이템 설명 행의 이중 적용
 for (const id of ['U07070', 'U07124']) put(id, { skipRow: itemDesc });
 // 탈렌적성자: 아이템 없이 +3이 붙고, 공격기술이 '적성자'로 바뀌지 않았음

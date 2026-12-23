@@ -118,11 +118,11 @@ const soulRing = x => {
   else levelUp(x, u);
 };
 const drainStat = x => {
-  if (x.ap >= 1 && x.other && x.st(x.other, 'ap') > 1) x.addT([x.other], { ap: -1 }, 'permanent');
+  if (x.ap >= 1 && x.other) x.drain(x.other, 'ap');
   if (x.other && x.other.lv < x.self.lv) x.addT([x.self], { ap: 1 }, 'permanent');
 };
 const drainLife = x => {
-  if (x.other && x.st(x.other, 'hp') > 1) x.addT([x.other], { hp: -1 }, 'permanent');
+  if (x.other) x.drain(x.other, 'hp');
   if (x.other && x.other.lv < x.self.lv) x.addT([x.self], { hp: 1 }, 'permanent');
 };
 const random = (x, L) => L[Math.floor(x.S.rng.next() * L.length)];

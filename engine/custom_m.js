@@ -281,12 +281,12 @@ export default {
   U07098: {
     on_attack: x => {
       const o = x.other; if (!atk(x)) return;
-      if (x.st(o, 'ap') > 1) x.addT([o], { ap: -1 }, 'permanent');
+      x.drain(o, 'ap');
       if (o.lv < x.self.lv) x.addT([x.self], { ap: 1 }, 'permanent');
     },
     on_defend: x => {
       const o = x.other; if (!o) return;
-      if (x.st(o, 'hp') > 1) x.addT([o], { hp: -1 }, 'permanent');
+      x.drain(o, 'hp');
       if (o.lv < x.self.lv) x.addT([x.self], { hp: 1 }, 'permanent');
     },
   },
