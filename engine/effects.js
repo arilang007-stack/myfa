@@ -1218,6 +1218,8 @@ function combatOp(trigger, target, op, value, dur, d0) {
       for(const at of ['불','물','숲','금속','대지','빛','암흑'])a[at]=(a[at]||0)+n;
     }};
   }
+  // 점검(A1): 아이템 솔생성 "자신 속성 유소울"도 유닛 솔생성과 같이 속성 소울 1(속성 1 + 총 1) — 카드 글 "자신의 속성 소울 1개"
+  if (trigger === 'on_attack' && value === 'type=자신 속성 유소울;count=1;when=next_turn') value = 'type=자신 속성;count=1;when=next_turn';
   if (op === 'generate_soul' && target === 'own_player' && soulArg(value)) return { phase: 'pre', run: c => gainSoul(c.S, c.me.owner, value, c.me) };   // 솔감소 등(3-7)
   if (op === 'generate_soul') {
     if (target !== 'own_player' || !/^(자신의 속성 소울=1;when=next_turn|자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn|type=자신의 속성;count=1;when=next_turn)$/.test(value)) return 'value';
@@ -2170,6 +2172,7 @@ const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비�
 let GROWTH = new Set();                                          // 3-17: 성장 유닛 효과 ID(equip_rule item=…)
 export function initCards(cards, effects = null) {
   if (GROUPS && GROUPS.src === cards && GROUPS.fx === effects) return;
+  if (effects) for (const k in CUSTOM) if (CUSTOM[k]?.rows && effects[k]) effects[k] = CUSTOM[k].rows(effects[k]);   // 점검(A1): 직접 코드의 행 바로잡기(effects.json 파일은 그대로)
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: 오라 값 끝의 "condition=같은 종족;exclude=self" → 조건 열로(포가튼)
     const m = r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_stats' && r[4].match(/^(.*?);condition=(같은|자신과 같은) (종족|소속);exclude=self$/);
     if (m) { r[4] = m[1]; r[1] = '자신 제외, 동일 ' + m[3]; }
@@ -3024,9 +3027,17 @@ function auras(S, H, all) {
     if (ip) ip(itemAura(S, u));
     CUSTOM[u.card.id]?.passive?.(itemAura(S, u));                   // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
+    // 점검(A1): 같은 상성이 아이템 행(synergy가 줌)과 유닛 카드의 '○○ 장착' 행에 둘 다 적혀 있으면 한 번만
+    const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
+    const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
       if (CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;
-      const row=canonicalEffectRow(raw);
+      let row=canonicalEffectRow(raw);
+      if (fromItem.size && !itemRows.includes(raw) && row[0] === 'passive' && ['self', 'equipped_unit'].includes(row[2]) && /^modify_(stats|coin)$/.test(row[3]) && /장착/.test(row[1]) && row[1].includes(itemName)) {
+        const rest = synKv(row).filter(x => !fromItem.has(x.key));
+        if (!rest.length) continue;
+        row = [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)];
+      }
       if(CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
       if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
       if (fortuneRow(row)) {
