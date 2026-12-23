@@ -236,7 +236,7 @@ M.U07705 = { atkSeal: x => { if (x.ap < 1) return; for (const u of x.B.slice(0, 
   shadow: [x => x.status(x.A.filter(u => u !== x.self && !x.has(u, '중급분노')).slice(0, 2), '중급분노', 1)] };
 M.U08056 = { drop: ['on_destroy'], selfDie: x => { const n = x.graveN(x.foe, d => d.t === 'U' && d.aff === '카투칸'); if (!n) return;
   for (const u of born(x, () => x.summonAt('U03170', 'last', { card: nk(x, 'U03170'), stun: true }))) x.set([u], { ap: n, hp: n }); } };
-M.U08058 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.filter(u => !u.item).sort((a, b) => b.lv - a.lv)[0]; if (t) x.equip(t, 'I00193'); } };
+M.U08058 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.filter(u => !u.item).sort((a, b) => b.lv - a.lv)[0]; if (t) x.equip(t, 'I00193', { card: { id: 'I00193', k: x.S.uid++, made: true, textOf: 'U08058' } }); } };
 M.U08380 = { on_attack: x => { if (x.ap < 1) return; const g = gr(x.self.card); x.fx.bonus += x.A.filter(u => u !== x.self && gr(u.card) !== g).length; },
   on_defend: x => { const t = handUnits(x, x.me)[0]; if (!t) return; const e = x.B.find(u => (x.card(u.card).dp || 0) > (cd(x, t[0]).dp || 0)); if (e) x.setHand(x.me, t[1], nk(x, e.card.id)); } };
 M.U08561 = { drop: ['on_attack', 'on_destroy'],

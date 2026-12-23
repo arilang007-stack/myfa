@@ -3101,7 +3101,7 @@ export function deckInit(S, card) { const f = CUSTOM[card.id]?.onDeck; if (f) f(
 // synergy()를 부를 때마다 처음부터 다시 계산(조건·대상이 바뀌면 바로 반영). 능력치 변화만 지원(modify_stats, 더하기).
 const ITEM_COIN = /^((ap|dp|hp)_coin|coin)=[+\-]\d+(;((ap|dp|hp)_coin|coin)=[+\-]\d+)*$/;   // 3-24: 개수만 바꾸는 값(coin_rate는 기존 경로)
 // 유닛 글의 '○○ 아이템' 설명이 '아이템 장착=' 행으로도 적혀 수치가 두 번 붙던 유닛(2차 점검). '장착 시/상성' 보너스가 있는 유닛은 넣지 않는다
-const ITEM_DESC = new Set(('U05773 U05774 U05775 U05776 U05777 U05778 U05779 U05813 U05814 U06285 U06367 U06441 U06442 U06594 U06612 U06613 U06614 U06616 U06617 U07347 U07545 U07671 U07672 U07708 U07756 U07757 U07775 U07981 U08152 U08155 U08156 U08157 U08158 U08177 U08203').split(' '));
+const ITEM_DESC = new Set(('U05773 U05774 U05775 U05776 U05777 U05778 U05779 U05813 U05814 U06285 U06367 U06441 U06442 U06594 U06612 U06613 U06614 U06616 U06617 U07347 U07545 U07671 U07672 U07708 U07756 U07757 U07775 U07981 U08152 U08155 U08156 U08157 U08158 U08177 U08203 U06708 U06709 U06710 U06711 U06712 U06713 U06714 U08058').split(' '));
 const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
 function equipGrantPlan(row){

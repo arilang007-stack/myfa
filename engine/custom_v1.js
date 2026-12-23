@@ -71,7 +71,7 @@ reg('07468', {
 
 // ---------- 프레시어스: 핸드 슬롯1에 전용 아이템 · 포비든소울(일반공격+강화능력 제거) · 쉬프트 ----------
 for (const [id, name] of [['06709', '크림슨스태프'], ['06711', '에메랄드로드'], ['06713', '대지의지팡이']]) reg(id, {
-  on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { id: i, k: x.S.uid++, made: true }); },
+  on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { id: i, k: x.S.uid++, made: true, textOf: 'U' + id }); },
   on_status_start: x => { if (x.stName !== '포비든소울') return false; if (!x.pureSoul(x.self.atOv || x.d(x.self).at)) { x.grant([x.self], '일반공격'); x.self.card.noEnh = true; } },
   shadow: FU1.U06708.shadow,
 });

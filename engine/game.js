@@ -321,7 +321,7 @@ export function act(S, a) {
       u.item = c;
       itemPlus(u);
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
-      runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); itemAdjust(u); synergy(S, hooks(S)); break;
+      const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); cardTextItem(S, u, rate); itemAdjust(u); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -462,8 +462,19 @@ function fxEquip(S, u, id, o = {}) {
   if (o.plus) u.item.plus = { ...o.plus };
   itemPlus(u);
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
+  const rate = u.rate;
   runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
+  cardTextItem(S, u, rate);
   itemAdjust(u);
+}
+// 12-24 사용자 확정: 유닛이 만들어 낸 아이템은 그 유닛 카드 글의 수치(card.textOf = 만든 유닛). 원래 있는 아이템은 자기 수치 그대로
+function cardTextItem(S, u, rate) {
+  const it = u.item; if (!it?.textOf) return;
+  const row = (S.effects[it.textOf] || []).find(r => r[0] === 'passive' && r[3] === 'modify_stats' && r[1] === '아이템 장착=' + S.cards[it.id].n);
+  if (!row) return;
+  u.mods = u.mods.filter(m => !(m.src === it.id && m.until === 'equip'));
+  u.rate = rate;
+  for (const kv of row[4].split(';')) { const [s, v] = kv.split('='); u.mods.push({ s, d: Number(v), until: 'equip', src: it.id }); }
 }
 function itemAdjust(u) {
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;

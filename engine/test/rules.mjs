@@ -5500,4 +5500,18 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   act(S, { t: 'summon', h: 0, slot: 0 }); act(S, { t: 'item', h: 1, slot: 0 }); synergy(S, null);
   eq('엘프소녀 우든스카프 HP는 한 번만', stat(S.players[0].field[0], 'hp'), 4); }
 
+// 12-24 사용자 확정: 니헤르베가 만든 흑광의검은 카드 글 수치(+2/+1/0), 원래 흑광의검은 자기 수치
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  for (const made of [true, false]) {
+    const S = setup(['U06708', 'I00673']); S.cards = { ...T, U06708: { ...T.U, n: '니헤르베', st: '7 / 1 / 4' }, I00673: { ...T.I, n: '흑광의검', eq: ['만능'] } };
+    S.effects = { U06708: E.U06708.filter(r => r[1].startsWith('아이템 장착=')), I00673: E.I00673 }; initCards(S.cards, S.effects);
+    act(S, { t: 'summon', h: 0, slot: 0 });
+    const u = S.players[0].field[0], base = ['ap', 'dp', 'hp'].map(k => stat(u, k));
+    if (made) CUSTOM.U06708.on_attack({ ap: 1, S, me: S.players[0], idOf: () => 'I00673', setHand: (P, i, c) => { P.hand[i] = c; } });
+    const h = made ? 0 : 1;
+    act(S, { t: 'item', h, slot: 0 }); synergy(S, null);
+    const got = ['ap', 'dp', 'hp'].map((k, i) => stat(u, k) - base[i]);
+    if (made) eq('만든 흑광의검 +2/+1/0', got, [2, 1, 0]); else eq('원래 흑광의검은 자기 수치', got[0], 3);
+  } }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
