@@ -566,6 +566,8 @@ function tickBack(S, P) {
 }
 
 // ---------- 소울코스트 ----------
+const restoreSkill = (o, w) => { if (w.gsk) o.gsk = w.gsk; else delete o.gsk; if (w.skillCard) o.skillCard = w.skillCard; else delete o.skillCard; };
+function restoreSwapCard(c) { const w = c.swapBack; restoreSkill(c, w); for (const k of ['hset', 'hsym']) if (w[k]) c[k] = w[k]; else delete c[k]; delete c.swapBack; }
 function restoreEpisodeCard(card){
   if(!card?.episodeBack)return false;
   const b=card.episodeBack;
@@ -596,6 +598,7 @@ function soulCost(S) {
       if(u.kind==='M'&&restoreEpisodeCard(u.card))u.lv=u.card.lvOv??(C(S,u.card).lv||0);
       if(u.item)restoreEpisodeCard(u.item);
     }
+    for (const c of P.hand) if (c?.swapBack) restoreSwapCard(c);     // 핸드 유닛과의 교환도 그 턴만(12-23 사용자)
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
@@ -609,6 +612,8 @@ function soulCost(S) {
       if (u.coinBack) { u.coin = u.coinBack; delete u.coinBack; }   // 3-90: 그 턴만 바뀐 코인
       if (u.symBack) { u.sym = u.symBack; delete u.symBack; }
       if (u.baseBack) { u.base = u.baseBack; delete u.baseBack; }
+      if (u.skillBack) { restoreSkill(u, u.skillBack); delete u.skillBack; }   // 그 턴만 바뀐 특수능력
+      if (u.card.swapBack) { const w = u.card.swapBack; u.base = { ...w.body.base }; u.sym = { ...w.body.sym }; restoreSkill(u, w); restoreSwapCard(u.card); }
       if (u.soulBack) { u.soulOv = u.soulBack.v; delete u.soulBack; }   // 3-90: 그 턴만 바뀐 소울 구성
       u.stCoin = null; u.stCoinSet = null;                          // 상태로 늘린 코인 개수도 그 턴만
     }
