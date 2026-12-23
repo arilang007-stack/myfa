@@ -136,7 +136,7 @@ export function canPay(P, cost) {
   return true;
 }
 function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 + 총 1, 무 구슬 = 총 1 (cost.t가 총량)
-  for (const k in cost.a) P.soul.a[k] -= cost.a[k];
+  for (const k in cost.a) P.soul.a[k] = (P.soul.a[k] || 0) - cost.a[k];   // 비용이 0으로 깎인 속성은 소울에 칸이 없을 수 있음(NaN 방지)
   P.soul.t -= cost.t;
 }
 

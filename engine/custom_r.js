@@ -368,7 +368,7 @@ export default {
   I00368: { on_destroy: lionRevive },
   I00873: { on_destroy: x => { if (x.killer) x.morph([x.killer], '평화의비둘기'); } },
   I00893: { on_destroy: x => { if (x.why !== 'status' && x.landAt(x.me, '숲')) x.summonAt(x.self.card.id, 'last'); } },
-  I00924: { on_destroy: x => { const u = nextAlly(x, u => x.d(u).at === '금속' && !x.stun(u) && !u.acted); if (u) x.equip(u, x.item); } },
+  I00924: { on_destroy: x => { const u = nextAlly(x, u => x.d(u).at === '금속' && !x.stun(u) && !u.acted); if (u) x.regive(x.self.item, [u]); } },
   I01171: { on_destroy: x => x.status(x.A.filter(u => u !== x.self && u.lv <= x.self.lv), '광폭화', 2) },
   I01172: { on_destroy: x => {
     const id = x.idOf('풍생수', 'U'), t = x.S.cards[id].cost?.t || 0;
@@ -444,7 +444,7 @@ export default {
     const u = x.summonAt(x.self.card.id, 'last', { stun: true });
     if (u) u.gsk = { name: '일반공격', rows: [], atk: true, left: Infinity, src: null };
   } },
-  I01712: { on_destroy: x => { const u = nextAlly(x); if (u) x.equip(u, x.item); } },
+  I01712: { on_destroy: x => { const u = nextAlly(x); if (u) x.regive(x.self.item, [u]); } },
   I01731: merge(symbolItem, { on_destroy: lionRevive }),
   I01733: symbolItem,
 };

@@ -121,7 +121,7 @@ for (const id of Object.keys(LANDS)) put(id, {
   hero: x => {
     x.summonAt(id, 'empty');
     const c = x.me.hand.find(c => c && x.card(c).at === LAND_AT[id] && (c.lvOv ?? x.card(c).lv) >= 4); if (!c) return;
-    const k = c.costOv || x.card(c).cost, cost = { a: { ...k.a }, t: k.t };
+    const k = c.costOv || x.card(c).cost || { a: {}, t: 0 }, cost = { a: { ...k.a }, t: k.t };   // 비용이 없는 카드도 있음
     if (cost.t > sum(Object.values(cost.a))) cost.t--; else { const a = Object.keys(cost.a).find(a => cost.a[a] > 0); if (a) { cost.a[a]--; cost.t--; } }
     c.lvOv = (c.lvOv ?? x.card(c).lv) - 1; c.lvPerm = true; c.costOv = cost;
   },

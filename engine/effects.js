@@ -430,6 +430,9 @@ function customApi(S, H, owner, dur, ctx = {}) {
     handCoin: h => ({ ...unitStats(S.cards[h.id], { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).coin, ...h.hcoin }),
     skillEntry: name => { const L = skillLib(S).m[name]; return L ? { name, rows: L.rows, atk: L.atk, left: Infinity, src: null } : null; },
     prod: L => L.prodOv || S.cards[L.id].prod || { a: {}, t: 0 },
+    // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
+    regive(it, L) { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); },
+    ungrave: it => { for (const P of S.players) { const i = P.grave.indexOf(it); if (i >= 0) P.grave.splice(i, 1); } },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,

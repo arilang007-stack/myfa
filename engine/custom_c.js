@@ -269,7 +269,7 @@ Object.assign(P_, {
   E00096: { on: x => { const u = x.su; if (u) x.add([u], all3(-1)); else if (mg(x) && !lastMove(x)) copySelf(x, x.me, x.slot + 1, x.slot + 1); } },
   E00097: { on: x => { const u = x.su; if (!u) return; const eq = x.d(u).eq || []; if (eq[0] === '장비') x.equip(u, nid(x, '조개방패', 'I')); else if (eq[0] === '야수') x.equip(u, nid(x, '대형조개껍질', 'I')); else if (eq.includes('마법') || eq.includes('만능')) { const a = hcards(x.me).find(c => isT(x, c, 'U')), b = hcards(x.foe).find(c => isT(x, c, 'U')); if (a) gear(x, a, '대형조개껍질'); if (b) gear(x, b, '조개방패'); } } },
   E00100: { on: x => { const u = x.su; if (!u) return; const n = yc(x, u); if (!n || n !== nc(x, u)) return; x.add(x.foe.field.slice(0, 2).filter(v => v && v.kind === 'U'), all3(-n)); } },
-  E00101: { on: x => { const u = x.su; if (!u || !u.item) return; const id = u.item.id; x.breakItem(u); for (const v of x.B) x.equip(v, id); } },
+  E00101: { on: x => { const u = x.su; if (!u || !u.item) return; const it = u.item; x.breakItem(u); x.regive(it, x.B); } },
   E00102: { on: x => { const u = x.su; if (!u || x.has(u, '추락')) return; const v = maxBy(x.B.filter(v => v !== u && !x.has(v, '추락')), v => v.lv); if (v) x.status([u, v], '추락', 2); } },
   E00103: { on: x => { const o = sc(x); if (!o) return; const s = o.lv - 1; if (s < 0) return; for (const P of x.S.players) for (const e of [...(P.ench[s] || [])]) burnE(x, e); } },
   E00104: { on: x => { const u = x.su, v = x.B[0]; if (!u || !v || u === v) return; const n = Math.abs(x.coins(u) - x.coins(v)); if (!n) return; x.coin([u], -n); x.coin([v], n); } },

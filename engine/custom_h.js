@@ -179,7 +179,7 @@ Object.assign(P, {
   M01454: x => { const n = x.me.soul.a.빛 || 0; if (!n) return; x.me.soul.a.빛 = 0; x.me.soul.t -= n; x.pool(x.B, n); },
   M01455: x => { const n = x.A.filter(u => x.skill(u) === '일반공격').length; const L = x.B.filter(u => x.skill(u) !== '일반공격').slice(0, n), k = L.length; if (!k) return; x.grant(L, '일반공격'); x.add(x.B, { ap: -k }); rate(x, alive(x, x.B), -10 * k); },
   M01456: x => { const c = hf(x, x.me, d => d.t === 'U' && d.race === '에카마엘')[0]; if (!c) return; const n = S3.reduce((s, k) => s + hstat(x, c, k), 0); toss(x, x.me, c); x.pool(x.B, n); },
-  M01460: x => { const c = hf(x, x.me, itemC)[0]; if (!c) return; const lv = lvOf(x, c); toss(x, x.me, c); for (const u of x.A.filter(u => x.d(u).race === '에카마엘' && u.lv >= lv)) x.equip(u, c.id); },
+  M01460: x => { const c = hf(x, x.me, itemC)[0]; if (!c) return; const lv = lvOf(x, c); toss(x, x.me, c); x.regive(c, x.A.filter(u => x.d(u).race === '에카마엘' && u.lv >= lv)); },
   M01461: x => { const L = x.A.filter(u => x.d(u).race === '에카마엘'); x.coin(L, 1); rate(x, L, 50); },
   M01463: x => { const a = best(x.A, u => u.lv), e = best(x.B, u => u.lv); if (!a || !e) return; const lv = a.lv; x.hp([e], lv); if (x.live(e) && x.st(e, 'hp') <= lv) { x.foe.field[e.slot] = null; if (e.item) x.foe.grave.push(e.item); x.me.grave.push(e.card); sync(x); } },
   M01464: x => rate(x, x.A, x.turn % 2 ? 50 : -50),

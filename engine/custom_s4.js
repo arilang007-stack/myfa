@@ -180,8 +180,9 @@ Z.E00575 = { on: x => {
 } };
 Z.E00580 = { on: x => {
   const u = x.su; if (!u?.item || x.d(u).at !== '대지') return;
-  const id = u.item.id; x.breakItem(u);
-  for (const h of hands(x, x.me, d => d.at === '대지').slice(0, 2)) h.gear = id;
+  const it = u.item, H = hands(x, x.me, d => d.at === '대지').slice(0, 2); x.breakItem(u);
+  for (const h of H) h.gear = it.id;
+  if (H.length) x.ungrave(it);
 } };
 Z.E00581 = { states: { 누명: { start: x => { x.self.kills = (x.self.kills || 0) + 1; } } }, on: x => {
   const u = x.su; if (u && isE(x.d(u), '야수') && x.A.length) x.bestow([u], '누명', x.A.length, 'E00581');
