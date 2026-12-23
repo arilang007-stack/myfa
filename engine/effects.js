@@ -369,6 +369,10 @@ function statusSelfRow(row, rows, name) {
   const applied = rows.some(a => a[3] === 'apply_status' && a[6] === row[6] && FOE_TARGET.test(a[2]) && a[4].split(';')[0] === 'status=' + name);
   return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
 }
+// 유닛에게서 아이템을 떼면 그 아이템이 주던 능력치·기술도 함께 없어짐(교체 장착 fxEquip과 같게)
+function unwear(u) {
+  const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
+}
 function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
@@ -433,7 +437,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
     regive(it, L) { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); },
     ungrave: it => { for (const P of S.players) { const i = P.grave.indexOf(it); if (i >= 0) P.grave.splice(i, 1); } },
-    live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); u.item = null; synergy(S, null); } },
+    live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
@@ -442,7 +446,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
     grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: ctx.src }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
     addOwn: (L, name) => { for (const u of L) if (live(u) && u.kind === 'U' && !u.xsk?.some(s => s.name === name && s.from === ctx.src)) { u.xsk = [...(u.xsk || []), { name, from: ctx.src }]; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: -1 }); } },
-    stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); u.item = null; synergy(S, null); } },
+    stripItems: L => { for (const u of L) if (u.item && !handFull(foe)) { handAdd(foe, u.item); H.ev({ e: 'toHand', p: foe.i, id: u.item.id }); unwear(u); synergy(S, null); } },
     toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
     toDeck: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); } synergy(S, null); },
     toBack: L => { for (const u of L) { const F = S.players[u.owner].field; if (!live(u)) continue; const last = F.findLastIndex(Boolean); if (u.slot === last) continue; F[u.slot] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = u.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } } synergy(S, null); },
