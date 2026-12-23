@@ -646,6 +646,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
+    if (ctx.stName && otherStatusRow(rows, row, ctx.stName)) continue;   // 같은 효과의 다른 상태용 행
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
@@ -1150,7 +1151,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (assign) return { phase: 'pre', run: (c,u,H) => { const from=assign[1]==='자신'?c.me:c.foe; c.fx.power=from?H.stat(from,assign[2].toLowerCase()):0; } };
     if (op === 'pierce_dp' && /^(|DP에도피해|상대DP감소)$/.test(value.replace(/\s+/g,''))) return { phase: 'pre', run: c => { c.fx.staged = true; } };  // 관통 = 방체 단계별
     if (/자신 AP\+상대 DP|자신 AP에 상대 DP를 더해|^AP\+상대 DP$|^HP 직접 피해=(?:상대 )?DP\+자신 AP$|^상대 DP를 자신의 AP에 더해 HP 직접 공격$/.test(value)||/^(?:자신)?AP\+상대DP$/.test(value.replace(/\s+/g,''))) f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.me, 'ap') + (c.foe?Math.max(0, H.stat(c.foe, 'dp')):0); }; // 방어이용
-    else if (value === '상대 AP') f = (c, H) => { c.fx.ignoreDp = true; return H.stat(c.foe, 'ap'); };                                     // 공격복제
+    else if (value === '상대 AP') f = (c, H) => H.stat(c.foe, 'ap');   // 공격복제: 공격력만 대입, 상대 DP는 그대로 막는다(확정 규칙)
     else if (/AP\+DP\+HP/.test(value)) f = (c, H) => H.stat(c.me, 'ap') + H.stat(c.me, 'dp') + H.stat(c.me, 'hp');                    // 자폭
     else if ((/\((자신|기존) AP-1\)×2/.test(value)||/^(?:공격AP=)?\((?:자신|기존|현재)?AP-1\)[*×x]2$/.test(value.replace(/\s+/g,'')))) f = (c, H) => (H.stat(c.me, 'ap') - 1) * 2;                                                 // 연속
     else if (/Turn의 1의 자리/.test(value)) f = c => c.S.turn % 10;                                                                      // 타임어택
@@ -1902,7 +1903,7 @@ function buildRule(row) {
   }
   if (HANDT.test(target)) {                                         // 핸드 대상(3-12)
     if (!handParse(op, value, d)) return 'value';
-    const gate = STRIKER.has(trigger) && /^enemy_/.test(target) && !atoms.some(a => a.noGate);
+    const gate = STRIKER.has(trigger) && (/^enemy_/.test(target) || target === 'ally_hand_unit_one' && d === 'hand_then_1turn' && /^(ap|dp)=\+1$/.test(value)) && !atoms.some(a => a.noGate);   // 어택/디펜브레스
     return { phase: flags.includes('P') || atoms.some(a => a.post) ? 'post' : 'pre', atoms, tfs: atoms.filter(a => a.tf), gate, needFoe: atoms.some(a => a.foe), target, hand: true, run: (c, h, H) => handApply(c.S, H, c.me.owner, target, h, op, value, d) };
   }   // 대상 고르기 조건은 전체 대상(all_*)일 때만
   if (target !== 'own_player' && target !== 'ally_backfield_terrain' && !TARGETS.has(target) && !['opponent', 'next_enemy_field_unit', 'next_ally_field_unit'].includes(target)) return 'target';
@@ -1915,7 +1916,8 @@ function buildRule(row) {
   if (typeof o === 'string') return o;
   const phase = o.phase === 'seal' ? 'seal' : (flags.includes('P') || atoms.some(a => a.post)) ? 'post' : o.phase;
   // 기본룰 ③: 공격하는 쪽이 상대(적)에게 거는 효과는 AP 1 이상일 때만 (매료공격처럼 "데미지를 못 줬을 때"는 예외)
-  const gate = STRIKER.has(trigger) && ENEMY.test(target) && !atoms.some(a => a.noGate);
+  // 같은 글의 어택/디펜브레스·치료능력 행 중 'AP 1 이상' 조건이 빠진 행도 같은 게이트
+  const gate = STRIKER.has(trigger) && (ENEMY.test(target) || value === '자신 제외 아군 전체 능력치 원상복구') && !atoms.some(a => a.noGate);
   const needFoe = atoms.some(a => a.foe) || (o.retarget || target) === 'opponent';
   return { phase, atoms, tfs: atoms.filter(a => a.tf), gate, needFoe, target: o.retarget || target, run: o.run };
 }
@@ -2704,7 +2706,7 @@ function fireStatus(S, H, u, s) {
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
-  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid) : [];
+  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid && !otherStatusRow(S.effects[s.src], r, s.name)) : [];
   const hook = statusHook(S, H, u, s, 'on_status_start');
   if (hook && hook !== 'table') H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
   else if (rows.length && !hook) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
@@ -2746,11 +2748,18 @@ function fireStatus(S, H, u, s) {
   } else { H.ev({ e: 'skip', id: s.src, eff: s.eid, op: 'status', why: 'status:' + s.name }); return; }
   if (S.players[u.owner].field[u.slot] === u && H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(S.players[u.owner], u, 'status');
 }
+// 한 카드가 상태를 여럿 걸 때, 다른 상태 이름이 조건에 적힌 on_status_* 행은 이 상태의 행이 아님
+function otherStatusRow(rows, row, name) {
+  if (!/^on_status_/.test(row[0])) return false;
+  const c = row[1].replace(/\s/g, ''), n = name.replace(/\s/g, '');
+  if (c.includes(n)) return false;
+  return rows.some(r => { if (r[3] !== 'apply_status' || r[6] !== row[6]) return false; const o = /status=([^;]+)/.exec(r[4])?.[1].replace(/\s/g, ''); return !!o && o !== n && c.includes(o); });
+}
 function endStatus(S, H, u, s) {
   u.st = u.st.filter(x => x !== s);
   H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: s.name, why: 'end' });
   const P = S.players[u.owner];
-  if (!statusHook(S, H, u, s, 'on_status_end') && s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid))
+  if (!statusHook(S, H, u, s, 'on_status_end') && s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid && !otherStatusRow(S.effects[s.src], r, s.name)))
     runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
   const D = STATUS[s.name];
   if (D && D.endInto && P.field[u.slot] === u) { const id = cardArg(D.endInto, 'U'); if (id) H.transform(u, id); }
@@ -3266,7 +3275,7 @@ const QTY = [
   [/^상대유소울$/, c => c.foe ? soulsOf(c,c.foe).a : 0],
   [/^레벨차이$/, c => c.foe ? Math.abs(c.me.lv-c.foe.lv) : 0],
   [/^동일능력아군(?:필드)?유닛수,자신제외$/, c => fieldU(c.S.players[c.me.owner]).filter(u =>
-    u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid)).length],
+    u !== c.me && !u.noAbility && skillRows(c.S, u, ['on_attack']).some(r => r[6] === c.eid || r[2] === 'self' && r[3] === 'modify_stats' && /^hp=\+\(동일 ?능력/.test(r[4]))).length],   // 연합방어: 카드 묶음이 달라도 같은 기술
   ...['불','물','숲','금속','대지','빛','암흑','무'].map(at => [new RegExp('^자신제외아군(필드)?'+at+'속성유닛수$'), c =>
     fieldU(c.S.players[c.me.owner]).filter(u=>u!==c.me && cdOf(c,u).at===at).length]),
   [/^아군(필드)?유닛수$/, c => fieldU(c.S.players[c.me.owner]).length],
