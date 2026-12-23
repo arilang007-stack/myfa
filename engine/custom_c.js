@@ -178,7 +178,7 @@ function moveField(x, u, side, where, stun) {
 function stunU(x, L) { for (const u of L) if (x.live(u)) { if (u.kind === 'U') x.status([u], '행동불능', 1); else u.acted = true; } }
 const inc = (x, L, spec) => x.addT(L, spec, PERM);
 function rate(x, L, d, perm) { for (const u of L) if (x.live(u) && u.kind === 'U') u.mods.push(perm ? { s: 'rate', d, until: 'perm', src: 'ench' } : { s: 'rate', d, until: 'turns', turns: 1, src: 'ench' }); }
-function symP(x, u, k, sym, v) { if (x.live(u)) u.mods.push({ s: 'sym:' + k, sym, v: v ?? x.st(u, k), until: 'perm', src: 'ench' }); }
+function symP(x, u, k, sym, v) { if (x.live(u)) u.mods.push({ s: 'sym:' + k, sym, v: v ?? x.raw(u, k), until: 'perm', src: 'ench' }); }
 function give1(x, L, name) { for (const u of L) if (x.live(u)) grantPerm(x, u, name); }
 // 유닛·마법을 name 카드로 교체(마법↔마법, 유닛→유닛/마법, 마법→유닛)
 function become(x, o, name) {
@@ -279,7 +279,7 @@ Object.assign(P_, {
   E00111: { on: x => { const m = mg(x); if (m && isAt(x, m, '불')) sm(x, '파이어아이스', 'front'); } },
   E00112: { on: x => { const o = sc(x); if (!o) return; const [c] = takeTop(x, x.me, d => d.t === 'U' && x.nlen(d) === nl(x, o)); if (c) x.pool(x.B, x.base(x.card(c)).ap, 'AP'); } },
   E00113: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '드루이드') return; const L = [0, 2, 4].map(i => x.foe.field[i]).filter(v => v && v.kind === 'U'); x.set(L, { ap: 0 }); x.hp(L, 3); } },
-  E00114: { on: x => { const u = x.su; if (!u) return; const sums = []; for (const v of x.B.filter(v => v !== u && v.lv <= u.lv)) { const n = x.st(v, 'ap') + x.st(v, 'hp'); if (killOne(x, v)) sums.push(n); } for (const n of sums) { const [m] = sm(x, '디멘션매터', 'last', 1, { side: x.foe.i }); if (m) setBase(m, { ap: n, hp: n }); } } },
+  E00114: { on: x => { const u = x.su; if (!u) return; const sums = []; for (const v of x.B.filter(v => v !== u && v.lv <= u.lv)) { const n = x.raw(v, 'ap') + x.st(v, 'hp'); if (killOne(x, v)) sums.push(n); } for (const n of sums) { const [m] = sm(x, '디멘션매터', 'last', 1, { side: x.foe.i }); if (m) setBase(m, { ap: n, hp: n }); } } },
   E00115: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲' || !x.eq(u, '야수')) return; const L = x.me.back.find(l => { const d = x.card(l); return d.lp >= 1 && d.at === '금속' && d.n !== '마구간'; }); if (L) turn(x, L, nid(x, '마구간', 'L')); } },
   E00117: { on: x => { const u = x.su; if (!u || !hasEn(x, x.foe, 0, '하늘문') || !noItem(x, u, '번개의모래')) return; const k = x.kind(u); for (const c of hcards(x.me)) if (isT(x, c, 'U') && [...(x.card(c).eq || [])].sort().join() === k) gear(x, c, '번개의모래'); } },
   E00118: { on: x => { const o = sc(x); if (!o) return; const t = o.kind, len = nl(x, o); const L = x.foe.field.filter(v => v && v !== o && v.kind === t && nl(x, v) === len); if (!L.length) return; const lo = minBy(L, lvF), hi = maxBy(L, lvF); x.kill([...new Set([o, lo, hi])]); } },
@@ -408,7 +408,7 @@ Object.assign(P_, {
   E00302: { on: x => { const u = x.su; if (!u) return; stunU(x, [u]); const n = x.len(u); if (n === 6) return; const v = x.foe.field[n - 1]; if (v && v !== u) stunU(x, [v]); } },
   E00303: { on: x => { const o = sc(x); if (!o || lastMove(x)) return; moveField(x, o, x.me.i, 'last', true); moveSelf(x, x.side, x.slot + 1); } },
   E00304: { on: x => { const u = x.su; if (!u || x.d(u).race !== '고스트' || x.d(u).n === '포트고스트') return; const lv = u.lv, k = nc(x, u); if (!killOne(x, u)) return; for (const n of sm(x, '포트고스트', 'next', k)) { setBase(n, { ap: lv, hp: lv }); upAdd(x, n, 1 - x.up(n)); } } },
-  E00306: { on: x => { const u = x.su; if (!u) return; const dp = x.st(u, 'dp'); if (dp <= 0) return; x.set([u], { dp: 0 }); if (x.st(u, 'dp') !== 0) return; const n = dp + (uSoul(x, u).a?.불 || 0); x.add([u], { ap: n, hp: n }); } },
+  E00306: { on: x => { const u = x.su; if (!u) return; const dp = x.st(u, 'dp'); if (dp <= 0) return; x.set([u], { dp: 0 }); if (x.raw(u, 'dp') !== 0) return; const n = dp + (uSoul(x, u).a?.불 || 0); x.add([u], { ap: n, hp: n }); } },
   E00307: { on: x => { const m = mg(x); if (m && m.lv >= 3) m.lv = 1; } },
   E00309: { on: x => { const o = sc(x); if (!o || lastMove(x)) return; const u = x.su, n = u ? (x.eq(u, '야수') ? 3 : x.eq(u, '장비') ? 2 : x.eq(u, '마법') ? 1 : 0) : 0; if (n) x.add([u], all3(-n)); else copySelf(x, x.me, x.slot + 1); } },
   E00310: { on: x => { const u = x.su; if (!u) return; const n = (u.st || []).reduce((a, s) => a + (s.left === Infinity ? 9 : Math.max(0, s.left)), 0); if (n) x.hp([u], n); else if (!(u.st || []).length) x.status([u], '하급중독', 3); } },
@@ -436,7 +436,7 @@ Object.assign(P_, {
   E00336: { on: x => { const m = mg(x); if (!m || freeHand(x.me) < 1) return; x.side.field[x.slot] = null; x.addHand(x.me, m.card); x.add(x.A.slice(0, 2), { ap: m.lv, hp: m.lv }); } },
   E00337: { on: x => { if (lastMove(x)) return; if (x.su) x.status([x.su], '중급중독', keep(x) + 1); copySelf(x, x.foe, x.slot + 1); } },
   E00338: { on: x => { const u = x.su; if (!u) return; stunU(x, [u]); const n = x.len(u), L = x.foe.back.find(l => x.nlen(x.card(l)) === n); if (L) x.dropLands(x.foe, l => l === L, 1); neutralNext(x.foe, 2); } },
-  E00339: { on: x => { const u = x.su; if (!u || x.d(u).at !== '금속' || !u.item) return; const v = x.side.field.slice(x.slot + 1).find(v => v && v.kind === 'U' && x.d(v).at === '금속'); if (!v) return; setBase(v, { ap: x.st(u, 'ap'), dp: x.st(u, 'dp'), hp: x.st(u, 'hp') }); stunU(x, [u, v]); } },
+  E00339: { on: x => { const u = x.su; if (!u || x.d(u).at !== '금속' || !u.item) return; const v = x.side.field.slice(x.slot + 1).find(v => v && v.kind === 'U' && x.d(v).at === '금속'); if (!v) return; setBase(v, { ap: x.raw(u, 'ap'), dp: x.raw(u, 'dp'), hp: x.st(u, 'hp') }); stunU(x, [u, v]); } },
   E00340: { on: x => { const u = x.su; if (!u || lastMove(x)) return; stunU(x, [u]); const k = x.kind(u), v = x.B.find(v => v !== u && v.lv === u.lv && x.kind(v) === k); if (v && killOne(x, v)) moveSelf(x, x.foe, 0); } },
   E00341: { on: x => { const m = mg(x); if (!m || !isAt(x, m, '대지')) return; stunU(x, [m]); sm(x, '골든라이언', 'next', Math.ceil((costOf(x, m.card).a?.대지 || 0) / 2)); } },
   E00342: { on: x => { const m = mg(x); if (!m) return; const from = m.slot; if (!moveField(x, m, x.me.i, 'last', true)) return; const d = Math.abs(m.slot - from); if (d) x.add(x.A.slice(0, 1), { ap: d, hp: d }); } },

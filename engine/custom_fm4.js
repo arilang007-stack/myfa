@@ -20,7 +20,7 @@ FIX.M03012 = x => {
   const DEF_SK = new Set('자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
   const sk = u => skills(x, u).filter(s => !['일반공격', '일반방어'].includes(s));
   const A = x.B.filter(u => sk(u).some(s => !DEF_SK.has(s))), D = x.B.filter(u => sk(u).some(s => DEF_SK.has(s)));
-  const down = (L, keys, spec) => { x.add(L, spec); for (const u of L) if (x.live(u)) for (const k of keys) { const v = x.st(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); } };
+  const down = (L, keys, spec) => { x.add(L, spec); for (const u of L) if (x.live(u)) for (const k of keys) { const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); } };
   down(A, ['ap'], { ap: -2 }); down(D, ['dp', 'hp'], { dp: -2, hp: -2 });
 };
 // M03013: 효과로 '부여된' ▲도 대상(카드 기본 ▲만 보던 것)
@@ -201,9 +201,9 @@ FIX.M03825 = x => { const n = Math.min(4, x.foe.field.filter(u => u?.kind === 'U
   if (c) { c.hm = [...(c.hm || []), { s: 'dp', d: T.length, perm: true }]; if ((x.card(c).up || 0) + (c.hup || 0) > 0) c.hup = (c.hup || 0) - 1; } };
 // M03827: 씨앗 생성은 다음 단계 카드(과격한지도)의 효과 — 이 카드 글에는 없음
 FIX.M03827 = x => { const a = x.A.filter(u => x.d(u).at === '대지').sort((p, q) => p.lv - q.lv)[0], b = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!a || !b) return;
-  const A = Object.fromEntries(K3.map(k => [k, x.st(a, k)])), B = Object.fromEntries(K3.map(k => [k, x.st(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); };
+  const A = Object.fromEntries(K3.map(k => [k, x.raw(a, k)])), B = Object.fromEntries(K3.map(k => [k, x.raw(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); };
 // M03834: 영구 표시 없는 능력치·기술 교체는 그 턴만
-FIX.M03834 = x => { const low = L => L.slice().sort((p, q) => p.lv - q.lv)[0], a = low(x.A.filter(u => x.d(u).at === '대지')), e = low(x.B); if (!a || !e) return; const va = K3.map(k => x.st(a, k)), ve = K3.map(k => x.st(e, k)), sa = x.skill(a), se = x.skill(e);
+FIX.M03834 = x => { const low = L => L.slice().sort((p, q) => p.lv - q.lv)[0], a = low(x.A.filter(u => x.d(u).at === '대지')), e = low(x.B); if (!a || !e) return; const va = K3.map(k => x.raw(a, k)), ve = K3.map(k => x.raw(e, k)), sa = x.skill(a), se = x.skill(e);
   x.add([a], Object.fromEntries(K3.map((k, i) => [k, ve[i] - va[i]]))); x.add([e], Object.fromEntries(K3.map((k, i) => [k, va[i] - ve[i]]))); if (sa !== se) { x.grant([a], se); x.grant([e], sa); }
   x.add(x.B.slice(0, 1), { dp: -(a.lv + e.lv) }); if (!x.me.hand[0]) x.setHand(x.me, 0, { id: x.idOf('씨앗', 'I'), k: x.S.uid++, made: true }); };
 // M03844: 영구 표시 없는 일반공격 부여는 그 턴만

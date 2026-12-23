@@ -61,7 +61,7 @@ M.M00642 = x => { const n = HC(x.me).length + HC(x.foe).length + x.me.back.lengt
 M.U06110 = { hero: x => { x.me.magicMode = { ...x.me.magicMode, 석병팔진: true }; } };   // 에반스 히어로: 석병팔진 마법 효과 교체
 
 // ---------- 2 ----------
-const sumStat = (x, u) => KS.reduce((n, k) => n + x.st(u, k), 0);
+const sumStat = (x, u) => KS.reduce((n, k) => n + x.raw(u, k), 0);
 // 핸드 유닛 앞에서부터 단계별 합계 피해(order 순). HP가 0이 되면 소각
 const handPool = (x, P, n, order) => { for (const c of hu(x, P)) { if (n <= 0) break; for (const k of order) { const d = Math.min(n, Math.max(0, hstat(x, c, k))); if (d) { hmod(c, k, -d); n -= d; } } if (hstat(x, c, 'hp') <= 0) toGraveHand(P, c); } };
 const topUnit = (x, P) => P.grave.findLast(c => cd(x, c).t === 'U');
@@ -120,7 +120,7 @@ const stunMagicBack = (x, id) => { const F = x.me.field, i = F.findLastIndex(Boo
 M.M02508 = {
   activated: x => { const u = x.A.find(v => x.skill(v) === '자폭공격'); if (!u) return; x.grantOwn([u], '연쇄폭발', true, Infinity);
     const a = x.empty(x.me); if (a) x.add([u], { ap: a, hp: a }); const b = x.empty(x.foe); if (b) u.mods.push({ s: 'rate', d: b * 0.05, until: 'turn' }); },
-  skills: { 연쇄폭발: { on_attack: x => { const u = x.self; if (x.ap < 1) return; const n = x.st(u, 'ap') + x.st(u, 'dp') + x.st(u, 'hp'); x.pool(x.B.slice(0, 3), n, 'DP→HP'); x.fx.noAp = true; x.vanish([u]); } } },
+  skills: { 연쇄폭발: { on_attack: x => { const u = x.self; if (x.ap < 1) return; const n = x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp'); x.pool(x.B.slice(0, 3), n, 'DP→HP'); x.fx.noAp = true; x.vanish([u]); } } },
 };
 const charm = eq => ({ on_attack_post: x => { const t = x.other, u = x.self; if (x.ap < 1 || !t || !x.live(t) || !x.eq(t, eq) || x.st(t, 'hp') <= 0 || x.handEmpty(x.me) < 1) return;
   const c = t.card, d = x.card(c); c.affOv = x.d(u).aff; c.costOv = { a: {}, t: d.cost?.t ?? d.lv ?? 0 }; x.foe.field[t.slot] = null; if (t.item) x.foe.grave.push(t.item); x.addHand(x.me, c); x.fx.removed = true; } });

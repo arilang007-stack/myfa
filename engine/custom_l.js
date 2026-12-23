@@ -203,7 +203,7 @@ export default {
       x.fx.bonus += before - x.st(o, 'ap');
     },
   },
-  U03191: { on_attack: x => { if (gate(x) && x.other && x.st(x.self, 'ap') < x.st(x.other, 'ap')) x.toDeck([x.other]); } },
+  U03191: { on_attack: x => { if (gate(x) && x.other && x.raw(x.self, 'ap') < x.raw(x.other, 'ap')) x.toDeck([x.other]); } },
   U03218: {
     on_destroy: x => {
       const names = { 장비: '하프데드바디', 마법: '데스핸드', 야수: '데스호넷', 만능: '데스스피릿' };

@@ -149,10 +149,10 @@ const swapUnits = (x, a, b) => { turnOnly(a); turnOnly(b); const A = bodyOfUnit(
 M.M01262 = x => { const a = x.A.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (!a) return; const b = x.B.find(v => v.lv >= a.lv); if (b) swapUnits(x, a, b); };
 // 무기의영혼화: 아이템의 공방체·코인·특수능력을 흡수하고 다시 장착 가능
 M.M01281 = x => { for (const u of x.A.filter(v => v.item)) {
-  const id = u.item.id, st = KS.map(k => x.st(u, k)), coin = { ...u.coin }, add = u.coinAdd;
+  const id = u.item.id, st = KS.map(k => x.raw(u, k)), coin = { ...u.coin }, add = u.coinAdd;
   const eff = u.coinEff ? { ...u.coinEff } : null, rate = u.rate;
   x.breakItem(u);
-  KS.forEach((k, i) => { const d = st[i] - x.st(u, k); if (d) u.mods.push({ s: k, d, until: 'perm', src: 'absorb' }); });
+  KS.forEach((k, i) => { const d = st[i] - x.raw(u, k); if (d) u.mods.push({ s: k, d, until: 'perm', src: 'absorb' }); });
   if (eff) u.coin = Object.fromEntries(KS.map(k => [k, eff[k] || coin[k]]));
   if (rate) u.rate = rate;
   u.absorbed = id;
@@ -888,11 +888,11 @@ M.M01073 = x => {
 // 오장원의별: DP(촉나라 아이템이면 AP도) 부호를 마이너스로
 M.E00605 = { on: x => {
   const u = x.su; if (!u || x.d(u).aff !== '촉나라') return;
-  const mine = x.st(u, 'dp'), neg = v => -Math.abs(v);
-  const hi = x.B.filter(v => x.st(v, 'dp') > mine).slice(0, 2);
-  const lo = u.item && x.S.cards[u.item.id].aff === '촉나라' ? x.B.filter(v => x.st(v, 'dp') <= mine).slice(0, 2) : [];
-  for (const v of hi) x.set([v], { dp: neg(x.st(v, 'dp')) });
-  for (const v of lo) x.set([v], { ap: neg(x.st(v, 'ap')), dp: neg(x.st(v, 'dp')) });
+  const mine = x.raw(u, 'dp'), neg = v => -Math.abs(v);
+  const hi = x.B.filter(v => x.raw(v, 'dp') > mine).slice(0, 2);
+  const lo = u.item && x.S.cards[u.item.id].aff === '촉나라' ? x.B.filter(v => x.raw(v, 'dp') <= mine).slice(0, 2) : [];
+  for (const v of hi) x.set([v], { dp: neg(x.raw(v, 'dp')) });
+  for (const v of lo) x.set([v], { ap: neg(x.raw(v, 'ap')), dp: neg(x.raw(v, 'dp')) });
 } };
 // 유황비: 이름이 같은 지형끼리·유닛끼리 센 장수
 M.M01309 = x => {

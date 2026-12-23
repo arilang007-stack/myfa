@@ -7,7 +7,7 @@ const handUnit = x => x.me.hand.find(h => h && x.card(h).t === 'U');
 // 리제너레이션(풀제네레이트): '추가부여'인데 원래 공격기술을 덮어썼고, 행 실행은 HP 증가가 빠졌음 → 추가 기술로 직접 구현
 // (증가수치만큼의 추가데미지는 questions.md)
 const regenSkill = { 리제너레이션: { on_attack: x => {
-  const u = x.self; if (x.ap < 1 || x.st(u, 'ap') >= u.lv) return;
+  const u = x.self; if (x.ap < 1 || x.raw(u, 'ap') >= u.lv) return;
   const up = x.up(u); x.add([u], { ap: u.lv, hp: up });
 } } };
 const regenSummon = x => {

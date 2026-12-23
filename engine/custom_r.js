@@ -6,7 +6,7 @@ const newCard = (x, id) => ({ id, k: x.S.uid++, made: true });
 const colorless = at => !at || at === '무' || at === '없음';
 const foeU = x => x.ap >= 1 && x.other && x.live(x.other) ? x.other : null;
 const mod = (x, u, spec, perm = false) => { if (u && x.live(u)) for (const [s, d] of Object.entries(spec)) if (d) u.mods.push({ s, d, until: perm ? 'perm' : 'turn', post: !!u.flips, src: x.item }); };
-const sum3 = (x, u) => x.st(u, 'ap') + x.st(u, 'dp') + x.st(u, 'hp');
+const sum3 = (x, u) => x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp');
 const after = x => { const s = x.other ? x.other.slot : x.fx.foeSlot; return x.B.filter(u => u.slot > s); };
 const nextAlly = (x, f = () => true) => x.A.find(u => u !== x.self && u.slot > x.self.slot && f(u));
 const handAt = (x, P, f) => P.hand.findIndex(h => h && f(x.card(h), h));
@@ -304,7 +304,7 @@ export default {
     on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + x.neutral(o); },
     passive: x => { if (x.name === '고대의기사') x.add({ dp: 1 }); },
   },
-  I01065: { on_attack: x => { x.fx.power = x.st(x.self, 'ap') + x.st(x.self, 'dp'); } },
+  I01065: { on_attack: x => { x.fx.power = x.raw(x.self, 'ap') + x.raw(x.self, 'dp'); } },
   I01133: { on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + x.neutral(o); } },
   I01142: { on_attack: x => { if (x.ap >= 1) x.fx.power = Math.max(0, x.st(x.self, 'ap') - 1) * 2; } },
   I01158: { on_attack: x => {
@@ -413,7 +413,7 @@ export default {
   I00526: { on_defend: x => { const n = x.B.filter(u => x.skill(u) !== '일반공격').length; mod(x, x.self, { ap: n, hp: n }); } },
   I00527: { on_defend: x => mod(x, x.self, { hp: (x.self.flips || []).filter(Boolean).length }) },
   I00529: { on_defend: x => { if (x.other && x.self.lv > x.other.lv) x.fx.reduce += x.self.lv - x.other.lv; } },
-  I00530: { on_defend: x => { if (x.other && x.st(x.other, 'ap') <= Math.floor((x.st(x.self, 'dp') + x.st(x.self, 'hp')) / 2)) x.fx.reduce += 1e6; } },
+  I00530: { on_defend: x => { if (x.other && x.raw(x.other, 'ap') <= Math.floor((x.raw(x.self, 'dp') + x.st(x.self, 'hp')) / 2)) x.fx.reduce += 1e6; } },
   I00562: { on_damaged: x => { if (x.live(x.self)) { x.status([x.self], '행동불능', 1); x.toBack([x.self]); } } },
   I01508: { on_destroy: x => {
     let n = x.self.kills || 0; const id = x.idOf('성탄절선물', 'I');
@@ -434,7 +434,7 @@ export default {
   I01548: { on_destroy: x => { const u = x.B.find(u => !x.stun(u) && !u.acted); if (u) x.status([u], '행동불능', 1); } },
   I01554: { on_defend: x => {
     const n = x.hand(x.me).length;
-    if (x.st(x.self, 'ap') === n || x.st(x.self, 'hp') === n) mod(x, x.self, { ap: Math.ceil(n / 2), hp: Math.ceil(n / 2) });
+    if (x.raw(x.self, 'ap') === n || x.st(x.self, 'hp') === n) mod(x, x.self, { ap: Math.ceil(n / 2), hp: Math.ceil(n / 2) });
   } },
   I01614: { on_destroy: x => {
     const u = x.summonAt('U03508', 'last', { stun: true, ncs: true });

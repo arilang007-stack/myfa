@@ -31,7 +31,7 @@ const born = (x, name, where, stun = false, side = x.me.i, cid) => { const F = x
 // 필드 객체를 다른 진영 맨 뒤로
 const cross = (x, u, P) => { if (!x.live(u)) return false; const i = P.field.findLastIndex(Boolean) + 1; if (i >= P.field.length) return false; x.S.players[u.owner].field[u.slot] = null; P.field[i] = u; u.owner = P.i; u.slot = i; return true; };
 const permMod = (u, k, set) => u.mods.push({ s: k, set, until: 'perm' });
-const permSym = (x, u, k, sym) => { const has = u.mods.some(m => m.s === 'sym:' + k) || u.sym?.[k] || u.synSym?.[k]; if (!has) u.mods.push({ s: 'sym:' + k, sym, v: x.st(u, k), until: 'perm' }); };
+const permSym = (x, u, k, sym) => { const has = u.mods.some(m => m.s === 'sym:' + k) || u.sym?.[k] || u.synSym?.[k]; if (!has) u.mods.push({ s: 'sym:' + k, sym, v: x.raw(u, k), until: 'perm' }); };
 const grantPerm = (x, u, name) => { x.grant([u], name); if (u.gsk?.name === name) u.gsk.left = Infinity; };
 const allHeads = u => !!u?.flips?.length && u.flips.every(Boolean);
 const heads = u => (u?.flips || []).filter(Boolean).length;
@@ -331,7 +331,7 @@ export default {
     on_attack: x => {
       if (x.ap < 1 || !x.other) return;
       const n = x.st(x.other, 'ap');
-      if (n > x.st(x.self, 'ap')) { x.fx.power = n; x.fx.ignoreDp = true; }   // 공격복제(엔진의 '상대 AP'와 같음)
+      if (n > x.raw(x.self, 'ap')) { x.fx.power = n; x.fx.ignoreDp = true; }   // 공격복제(엔진의 '상대 AP'와 같음)
     },
     on_destroy: x => { const k = x.killer; if (!k) return; if (k.lv < x.self.lv) x.kill([k]); else if (k.lv > x.self.lv) x.status([k], '고갈', 3); },
   },

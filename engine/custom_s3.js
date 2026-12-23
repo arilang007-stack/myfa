@@ -224,7 +224,7 @@ P.M02232 = x => { const t = x.B[0]; if (!t || !x.eq(t, '야수') || t.lv > (x.me
 P.M02282 = x => { const a = x.A.find(u => x.d(u).race === '엔젤'); if (!a || !toHandFree(x)) return; x.toHand([a]); const t = x.B.slice().sort((p, q) => p.lv - q.lv)[0]; if (t) { x.status([t], '속박', 1); capture(x, t); } };
 // 유적의지킴이
 P.M02288 = {
-  activated: x => { const G = x.A.filter(u => x.d(u).race === '골렘'); for (const u of G.filter(u => !u.item)) x.status([u], '에메스', x.st(u, 'dp') <= 2 ? 3 : 2);
+  activated: x => { const G = x.A.filter(u => x.d(u).race === '골렘'); for (const u of G.filter(u => !u.item)) x.status([u], '에메스', x.raw(u, 'dp') <= 2 ? 3 : 2);
     if (!G.length) return; const kinds = new Set(G.flatMap(u => x.d(u).eq || [])).size; x.dmg(x.B.slice(0, G.length + 1), G.length + kinds, 'DP→HP'); },
   statuses: { 에메스: { on: x => { const u = x.self; if (x.d(u).race !== '골렘' || u.item) return; const n = x.st(u, 'dp'); smod(u, 'ap', n); smod(u, 'hp', n); } } },
 };
@@ -357,7 +357,7 @@ const POISON = { 하급중독: '중급중독', 중급중독: '상급중독', 상
 P.M02576 = {
   activated: x => { const G = x.A.filter(u => x.d(u).race === '버그'); x.addOwn(G, '동귀어진'); for (const u of G) for (const s of u.xsk || []) if (s.name === '동귀어진') s.turn = true; if (!x.A.some(u => x.d(u).race === '버그' && x.d(u).aff === '로드')) return;
     for (const u of x.B.slice(0, 2)) { const old = u.st?.find(s => POISON[s.name]); if (old) u.st = u.st.filter(s => s !== old); x.status([u], old ? POISON[old.name] : '하급중독', 3); } },
-  skills: { 동귀어진: { on_defend: x => { const u = x.self; if (!x.other || !x.live(u)) return; const n = sum(KS.map(k => x.st(u, k))); x.fx.noAp = true; x.fx.bonus = 0; x.dmg([x.other], n, 'DP→HP'); x.vanish([u]); } } },
+  skills: { 동귀어진: { on_defend: x => { const u = x.self; if (!x.other || !x.live(u)) return; const n = sum(KS.map(k => x.raw(u, k))); x.fx.noAp = true; x.fx.bonus = 0; x.dmg([x.other], n, 'DP→HP'); x.vanish([u]); } } },
 };
 // 화염무기발견
 P.M02584 = x => { let n = 0; x.me.hand.forEach((c, i) => { if (!c || !FIRE_ITEMS.has(c.id)) return; x.setHand(x.me, i, newCard(x, 'U03750', { gear: c.id, gearPlus: c.plus })); n++; });
@@ -517,7 +517,7 @@ P.M03312 = {
 // 드래곤블러드
 P.M03061 = {
   activated: x => { x.grantOwn(x.A, '괴수봉인'); if (x.A.some(u => bisl(x.d(u).aff))) x.add(x.A, { ap: 2 }); },
-  skills: { 괴수봉인: { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !x.live(t)) return; const tot = u => sum(KS.map(k => x.st(u, k))); if (tot(t) > tot(x.self)) x.set([t], { ap: 0, dp: 0 }); } } },
+  skills: { 괴수봉인: { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !x.live(t)) return; const tot = u => sum(KS.map(k => x.raw(u, k))); if (tot(t) > tot(x.self)) x.set([t], { ap: 0, dp: 0 }); } } },
 };
 // 흡혈부작용: AP 1 이상 공격하면 준 HP 데미지의 절반(올림)만큼 자신의 HP 감소
 const drawback = { on_attack_post: x => { const n = Math.ceil((x.fx.hpDmg || 0) / 2); if (x.ap >= 1 && n > 0 && x.live(x.self)) { x.hp([x.self], n); } } };
@@ -662,7 +662,7 @@ P.M03216 = {
   activated: x => { if (!x.A.length || !x.A.every(u => x.d(u).race === '엔젤') || !x.me.field.includes(null)) return; const i = x.me.back.findIndex(c => x.card(c).n === '성당내부'); if (i < 0) return;
     const [L] = x.me.back.splice(i, 1); x.me.grave.push(L); x.S.log.push({ e: 'terrainGone', p: x.me.i, id: L.id }); x.status(spawned(x.me, () => x.make('엔젤나이트', 'next', 1, false, x.me.i, 'U00424')), '디바인', 4); },
   statuses: { 디바인: { on: x => { const u = x.self; u.mods.push({ s: 'sym:hp', sym: '★', v: x.st(u, 'hp'), until: 'turn', src: 'st' }); x.grantOwn([u], '디바인디펜스', false, x.state.n === 1 ? 1 : 2); } } },
-  skills: { 디바인디펜스: { on_defend: x => { const o = x.other; if (o && x.st(o, 'ap') > Math.min(8, x.st(x.self, 'dp') + x.st(x.self, 'hp'))) illusionDef.on_defend(x); } } },
+  skills: { 디바인디펜스: { on_defend: x => { const o = x.other; if (o && x.raw(o, 'ap') > Math.min(8, x.raw(x.self, 'dp') + x.st(x.self, 'hp'))) illusionDef.on_defend(x); } } },
 };
 // 바다의부름·신속한탐험: 듀얼 카드(지형 제외, 두 속성 이상의 소환 소울)
 const dual = d => d.t !== 'L' && Object.values(d.cost?.a || {}).filter(v => v > 0).length >= 2;
@@ -933,7 +933,7 @@ P.M03809 = {
 };
 // 살아있는운석
 const blaze = P.M03281.statuses.화염;
-const fix = (x, u, k, sym) => u.mods.push({ s: 'sym:' + k, sym, v: x.st(u, k), until: 'turn' });
+const fix = (x, u, k, sym) => u.mods.push({ s: 'sym:' + k, sym, v: x.raw(u, k), until: 'turn' });
 P.M03816 = {
   activated: x => { const L = x.A.filter(u => x.d(u).at === '불'); for (const u of L) fix(x, u, 'ap', '▲'); const T = x.B.slice(0, L.length); for (const u of T) { fix(x, u, 'ap', '▼'); fix(x, u, 'dp', '▼'); } x.status(T, '화염', 1); },
   statuses: { 화염: blaze },

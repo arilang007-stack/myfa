@@ -271,7 +271,7 @@ Z.I01403 = { on_equip: x => {
   const u = x.self; if (x.d(u).race !== '로드') return;
   symOff(u); x.status([u], '스피시즈', 3); resync(x);
 }, on_destroy: x => {
-  const k = x.killer || x.other; if (k && x.live(k) && K3.reduce((n, s) => n + x.st(k, s), 0) > 20) x.kill([k]);
+  const k = x.killer || x.other; if (k && x.live(k) && K3.reduce((n, s) => n + x.raw(k, s), 0) > 20) x.kill([k]);
 } };
 const pang = next => ({ start: () => {}, end: x => {
   const [name, st] = next, id = x.idOf(name, 'U'), n = id && x.summonAt(id, 'last'); if (n && st) x.bestow([n], st, 2, 'I01421');

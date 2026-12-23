@@ -306,7 +306,7 @@ reg('07192', {
 // ---------- 기간틱브뤼즈(추락·봉인) + 포스오버 ----------
 reg('07284', {
   rows: () => [],                                                    // 행은 쓰지 않음(상태 해석 시 함께 실행되는 것 방지)
-  atkSeal: x => { const o = x.other; if (x.ap < 1 || !o || x.st(o, 'dp') + x.st(o, 'hp') <= x.ap) return; x.status([o], '추락', 2); x.status([o], '봉인', 2); },
+  atkSeal: x => { const o = x.other; if (x.ap < 1 || !o || x.raw(o, 'dp') + x.st(o, 'hp') <= x.ap) return; x.status([o], '추락', 2); x.status([o], '봉인', 2); },
   statuses: { 봉인: { on: x => { const u = x.self; u.gsk = { name: '일반공격', rows: [], atk: true, both: true, left: 1, src: null }; u.card.noStSh = true; u.card.noEnh = true; } } },
   shadow: [x => { const t = x.B.reduce((m, u) => ((u.st?.length || 0) > (m?.st?.length || 0) ? u : m), null); if (!t) return; const n = t.st.length; t.st = []; x.add([x.self], { ap: n, hp: n }); }],
 });

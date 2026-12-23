@@ -146,7 +146,7 @@ export default {
   U03224: { on_attack: x => {
     if (x.ap < 1) return;
     const metal = x.pureSoul('금속'), u = spawn(x, '전투마', 'next'); if (!u) return;
-    const same = x.other && x.st(x.other, 'ap') === x.st(u, 'ap');
+    const same = x.other && x.raw(x.other, 'ap') === x.raw(u, 'ap');
     if (!metal) x.status([u], '데스', 1);
     if (same) x.equip(u, x.idOf('철제안장', 'I'));
   } },
@@ -158,7 +158,7 @@ export default {
     }
   } },
   U03345: { on_attack: x => {
-    if (!atk(x) || x.st(x.other, 'ap') < x.st(x.self, 'hp')) return;
+    if (!atk(x) || x.raw(x.other, 'ap') < x.st(x.self, 'hp')) return;
     x.swapLand(x.me, '파도지대', '바닷속풍경');
     x.set([x.other], { ap: 0, dp: 0 });
   } },
@@ -214,7 +214,7 @@ export default {
   U05393: { on_kill: x => { if (x.other) x.make(x.other.lv <= x.self.lv ? '파이어볼' : '파이어링', 'last', 1, true); } },
   U05401: { on_defend: x => { const n = x.B.filter(u => x.live(u) && x.skill(u) !== '일반공격').length; x.add([x.self], { ap: n, hp: n }); } },
   U05405: { on_defend: x => { const n = hand(x.me).filter(h => x.card(h).t === 'M').length; x.add([x.self], { ap: n, hp: n }); x.grant([x.self], '재생능력'); } },
-  U05419: { on_defend: x => { if (x.other && x.st(x.other, 'ap') <= (x.st(x.self, 'dp') + x.st(x.self, 'hp')) / 2) x.fx.reduce += 999; } },
+  U05419: { on_defend: x => { if (x.other && x.raw(x.other, 'ap') <= (x.raw(x.self, 'dp') + x.st(x.self, 'hp')) / 2) x.fx.reduce += 999; } },
   U05433: { on_attack: x => {
     if (!atk(x)) return;
     const k = x.other.kills || 0, n = k + 1;
@@ -255,7 +255,7 @@ export default {
   },
   U06715: { on_defend: x => {
     const s = x.self.st?.find(s => s.name === '예지');
-    if (!x.other || !s || s.left <= 0 || x.st(x.other, 'ap') < 6) return;
+    if (!x.other || !s || s.left <= 0 || x.raw(x.other, 'ap') < 6) return;
     s.left--; x.fx.reduce += Math.max(0, x.st(x.other, 'ap') - x.st(x.self, 'dp'));   // 추가 데미지는 그대로
   } },
   U06748: { on_attack: x => {

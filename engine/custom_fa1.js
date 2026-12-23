@@ -62,7 +62,7 @@ FIX.M02891 = { activated: x => x.status(x.B.slice(0, count(x, u => race(x, u) ==
 FIX.M02796 = { activated: x => { const n = count(x, u => race(x, u) === '고블린'); if (n) x.status(x.B.filter(u => u.lv % 2 === n % 2), '추락', 1); } };
 FIX.M01873 = { activated: x => {
   const n = x.foe.soul.t - Object.values(x.foe.soul.a).reduce((a, b) => a + b, 0);
-  x.status(x.B.filter(u => x.st(u, 'dp') === n), '속박', 1);
+  x.status(x.B.filter(u => x.raw(u, 'dp') === n), '속박', 1);
 } };
 FIX.M01886 = { activated: x => x.status([...top(x.A), ...top(x.B)], '금욕', 4) };
 FIX.M01999 = { activated: x => {

@@ -41,7 +41,7 @@ const heroBonus = n => {
 };
 const hero = x => { if (x.stName !== '히어로') return false; const at = attr(x, x.self); if (x.pureSoul(at)) x.add([x.self], st3(heroBonus(prodOf(x, x.me)[at]))); };
 const skin = x => { if (x.ap < 1) return; const n = x.st(x.self, 'dp'); x.set([x.self], { dp: 0 }); x.add([x.self], { hp: n + 1 }); };
-const skin0 = x => { if (x.ap >= 1 && x.st(x.self, 'dp') > 0) skin(x); };
+const skin0 = x => { if (x.ap >= 1 && x.raw(x.self, 'dp') > 0) skin(x); };
 
 // ---------- 랭크결박 ----------
 const RANK = { S: 4, A: 3, B: 2, C: 1 };
@@ -80,7 +80,7 @@ const offerEnd = name => x => { if (x.stName !== name) return false; x.vanish([x
 const offering = (extra = {}) => ({ ...extra, on_status_start: offer, on_status_end: offerEnd('제물') });
 const offering2 = (extra = {}) => ({ ...extra, on_status_start: offer2, on_status_end: offerEnd('중급제물') });
 const counterAtk = x => { const t = x.other; if (!t) return; const n = Math.ceil(x.ap / 2), before = x.st(t, 'ap'); x.add([t], { ap: -n }); x.add([x.self], { ap: before - x.st(t, 'ap') }); };
-const predict = x => { const t = x.other; if (x.ap >= 1 && t && x.ap % 2 === x.st(t, 'ap') % 2) x.set([t], { ap: 0 }); };
+const predict = x => { const t = x.other; if (x.ap >= 1 && t && x.ap % 2 === x.raw(t, 'ap') % 2) x.set([t], { ap: 0 }); };
 
 // ---------- 블리츠 / 금욕 ----------
 const blitz = x => {
@@ -233,11 +233,11 @@ const engraveEnd = x => {
   if (e) { const n = Math.abs(e.lv - x.self.lv); if (n) x.add([x.self], { ap: -n, hp: -n }); }
 };
 const dominate = x => giveOwn(x, x.B, '영혼각인', 1);
-const thorn = x => { if (x.st(x.self, 'ap') <= 4) x.set([x.self], { ap: 8 }); };
+const thorn = x => { if (x.raw(x.self, 'ap') <= 4) x.set([x.self], { ap: 8 }); };
 const thornCard = { on_defend: thorn, on_status_end: engraveEnd };
 const ward = x => {
   const t = x.other; if (!t || t.kind !== 'U' || !x.has(t, '영혼각인')) return;
-  const v = STATS.map(k => x.st(t, k)), i = v.indexOf(Math.max(...v)), k = STATS[i], n = k === 'hp' ? Math.min(3, v[i] - 1) : 3;
+  const v = STATS.map(k => x.raw(t, k)), i = v.indexOf(Math.max(...v)), k = STATS[i], n = k === 'hp' ? Math.min(3, v[i] - 1) : 3;
   if (n > 0) perm(x, [t], { [k]: -n });
 };
 const soulAtk = f => x => { if (x.ap >= 4) f(x); };
@@ -263,7 +263,7 @@ const P = {
   U06113: honorCard('다르마라자'), U06114: honorCard('카오스제너럴'),
   U06115: honorCard('소울메이즈', { on_attack: counterAtk }),
   U06116: honorCard('가이아', { on_attack: skin0 }), U06117: honorCard('파소에'), U06118: honorCard('사라센'),
-  U06119: honorCard('포', { on_attack: x => { if (x.ap >= 1 && x.other && x.st(x.other, 'ap') >= 5) x.set([x.other], { ap: 0, dp: 0 }); } }),
+  U06119: honorCard('포', { on_attack: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'ap') >= 5) x.set([x.other], { ap: 0, dp: 0 }); } }),
   U07031: honorCard('가이아', { on_attack: skin0 }), U07033: honorCard('가이아', { on_attack: skin0 }),
 
   U03977: offering(), U03978: offering(), U03979: offering({ on_attack: counterAtk }),
@@ -447,7 +447,7 @@ const P = {
       let down = false;
       for (const k of STATS) {
         if (!(u.sym?.[k] || u.synSym?.[k] || u.mods.some(m => m.s === 'sym:' + k))) continue;
-        const v = x.st(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); down = true;
+        const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); down = true;
       }
       if (down) x.add([u], { ap: -2 });
     }
@@ -554,7 +554,7 @@ Object.assign(P, {
     const h = x.me.hero?.find(h => h.n === '그레이브파워'); if (h) h.c = Math.max(0, h.c - 1);
   } },
   U07430: landCard({ on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.st?.length) { t.st = []; t.mods = t.mods.filter(m => m.src !== 'st'); } } }),
-  U06814: { on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.kind === 'U' && x.st(t, 'ap') < x.st(t, 'hp')) x.set([t], { hp: x.st(t, 'ap') }); }, on_status_start: tableFor('중급디바') },
+  U06814: { on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.kind === 'U' && x.raw(t, 'ap') < x.st(t, 'hp')) x.set([t], { hp: x.st(t, 'ap') }); }, on_status_start: tableFor('중급디바') },
   U06815: { on_attack: x => { const t = x.other; if (x.ap >= 1 && t && x.d(t).at !== attr(x, x.self)) x.add([x.self], { ap: 2 }); }, on_status_start: tableFor('중급디바') },
   U07061: support, U07062: support,
   U07566: summer, U07567: summer, U07568: summer, U07569: summer, U07570: summer, U07571: summer, U07572: summer,

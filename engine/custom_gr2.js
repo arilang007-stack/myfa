@@ -237,7 +237,7 @@ M.M03254 = act(x => { const ok = d => d.aff === '브로커' || d.aff === '콜렉
 
 M.M03256 = act(x => { if (!x.A.length) return; const c = x.me.hand[0];
   if (c && cd(x, c).t === 'M' && cd(x, c).race === '골렘' && G(c, 'special')) { x.setHand(x.me, 0, newCard(x, x.idOf('골렘의심장', 'I'))); const m = x.magics(x.foe)[0]; if (m) x.kill([m]); return; }
-  const n = Math.min(15, sum(x.A.filter(u => x.d(u).race === '골렘').slice(0, 2).map(u => x.st(u, 'dp') + x.st(u, 'hp'))));
+  const n = Math.min(15, sum(x.A.filter(u => x.d(u).race === '골렘').slice(0, 2).map(u => x.raw(u, 'dp') + x.st(u, 'hp'))));
   if (n) x.pool(x.B.slice(0, 2), n, 'AP→DP→HP'); });
 
 M.M03296 = act(x => { const h = HC(x.foe).find(c => cd(x, c).t === 'M' && G(c, 'special'));

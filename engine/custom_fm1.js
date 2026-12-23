@@ -68,5 +68,5 @@ export default {
     const a = x.card(c).at; c.costOv = { a: { [a]: 1 }, t: 1 }; c.lvOv = 1; delete c.lvPerm; },
   M01074: x => { const lv = x.S.opt.backfield - x.me.back.length + 1; for (const P of [x.me, x.foe]) { const c = hu(x, P)[0]; if (!c) continue; const a = x.card(c).at; c.costOv = { a: { [a]: lv }, t: lv }; c.lvOv = lv; delete c.lvPerm; } },
   // 핸드에 준 공/방/체/코인은 필드에 올린 턴까지(engine.patch: handTurn)
-  M01096: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!t) return; const st = Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, x.st(t, k)])); for (const c of hu(x, x.me).slice(0, 2)) { c.hset = { ...c.hset, ...st }; c.hcoin = JSON.parse(JSON.stringify(t.coin)); c.handTurn = true; } },
+  M01096: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!t) return; const st = Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, x.raw(t, k)])); for (const c of hu(x, x.me).slice(0, 2)) { c.hset = { ...c.hset, ...st }; c.hcoin = JSON.parse(JSON.stringify(t.coin)); c.handTurn = true; } },
 };

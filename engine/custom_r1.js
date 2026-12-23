@@ -216,11 +216,11 @@ for (const [id, name] of [['06635', '마력흡수'], ['06639', '지옥의불길'
 hz('06660', {});
 full('06661', { atkSeal: counter, defPre: x => { if (x.self.heroDef) return; x.self.heroDef = true; x.heroAll(1); x.grant([x.self], '기선제압', 'permanent'); } });
 full('06638', {
-  atkSeal: x => { if (x.st(x.self, 'ap') < 1) return; const t = x.other || x.B[0]; if (t) x.add([t], { ap: -2, dp: -2 }); },
+  atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const t = x.other || x.B[0]; if (t) x.add([t], { ap: -2, dp: -2 }); },
   selfDie: x => { const c = x.self.card, i = x.me.grave.indexOf(c); if (i < 0 || freeHand(x.me) < 0) return; x.me.grave.splice(i, 1); c.hadd = { ap: (c.hadd?.ap || 0) - 1, hp: (c.hadd?.hp || 0) - 1 }; c.raceOv = '좀비'; x.addHand(x.me, c); },
 });
 full('06658', {
-  atkSeal: x => { const t = x.other || x.B[0]; if (x.st(x.self, 'ap') >= 1 && t && x.st(t, 'dp') >= 1) x.add([x.self], { ap: 2, hp: 1 }); },
+  atkSeal: x => { const t = x.other || x.B[0]; if (x.raw(x.self, 'ap') >= 1 && t && x.raw(t, 'dp') >= 1) x.add([x.self], { ap: 2, hp: 1 }); },
   selfDie: x => { const id = ['U04247', 'U03969', 'U01297', 'U06230'][Math.max(0, Math.min(3, x.me.lp))]; x.make(x.S.cards[id].n, 'next', 1, false, x.me.i, id); },
 });
 
@@ -247,7 +247,7 @@ force('07422', 'M00325', 2, '암흑', {
   selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.lv <= 2).slice(0, 2)) x.morphTo(u, 'U04421'); },
 });
 force('07423', 'M00678', 2, '불', {
-  atkSeal: x => { if (forbidden(x) || x.st(x.self, 'ap') < 1) return; const t = x.A.find(u => x.d(u).at === '불' && !x.has(u, '돌연변이')); if (!t) return; delayed(x, t, '돌연변이', 2, null); x.add([x.self], AH(1)); },
+  atkSeal: x => { if (forbidden(x) || x.raw(x.self, 'ap') < 1) return; const t = x.A.find(u => x.d(u).at === '불' && !x.has(u, '돌연변이')); if (!t) return; delayed(x, t, '돌연변이', 2, null); x.add([x.self], AH(1)); },
   selfDie: x => { const i = x.me.hand.findIndex(Boolean); if (i < 0) return; x.me.grave.push(x.me.hand[i]); x.me.hand[i] = null; const k = x.killer || x.other; if (k) x.kill([k]); },
 });
 force('07424', 'M02512', 3, '물', {
@@ -260,7 +260,7 @@ force('07426', 'M00221', 2, '금속', {
 });
 force('07428', 'M01369', 1, '빛', {
   atkSeal: x => {
-    const o = x.other || x.B[0]; if (forbidden(x) || !o || x.st(x.self, 'ap') < 1) return;
+    const o = x.other || x.B[0]; if (forbidden(x) || !o || x.raw(x.self, 'ap') < 1) return;
     const k = o.kills || 0;
     if (k % 2) x.add(x.A, AH(k + 1)); else handTurn(x, x.me, d => d.t === 'U', AH(k + 1));
   },
@@ -279,7 +279,7 @@ const ripple = { atkKill: x => { const t = nextFoe(x, x.other); if (t) { x.add([
 sg('07493', { atkSeal: x => { const o = x.other || x.B[0]; if (o && o.lv <= x.self.lv) x.fx.bonus += 1; } });
 sg('07494', ripple);
 sg('07495', { selfDie: x => { const k = x.killer || x.other; if (k && k.st?.length) x.kill([k]); } });
-sg('07496', { atkSeal: x => { if (x.st(x.self, 'ap') < 1) return; const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => skillName(x, u) === s).length; } });
+sg('07496', { atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => skillName(x, u) === s).length; } });
 sg('07497', { defPre: x => { x.fx.reduce += units(x.foe).filter(u => u.st?.length).length; } });
 sg('07498', { defPre: x => { if (x.other && x.other.lv <= x.self.lv) x.fx.reduce += 1; } });
 sg('07499', ripple);
@@ -356,7 +356,7 @@ const mutSt = { 변이: { on: mutate } };
 const chaosSt = { 카오스: { on: x => { if (x.state.n > 1) x.self.kills = Math.max(0, (x.self.kills || 0) - 1); }, end: x => { if (!x.self.kills) x.kill([x.self]); } } };
 full('03327', {
   atkSeal: x => {
-    if (x.st(x.self, 'ap') < 1) return;
+    if (x.raw(x.self, 'ap') < 1) return;
     const L = handOf(x, x.foe, d => d.t === 'U'); if (!L.length) return;
     const hi = L.reduce((a, b) => (lvOf(x, b) > lvOf(x, a) ? b : a)), lo = L.reduce((a, b) => (lvOf(x, b) < lvOf(x, a) ? b : a));
     const put = (h, name) => { h.hst = [...(h.hst || []).filter(s => s.name !== name), { name, turns: 2, src: 'U03327' }]; };
@@ -367,13 +367,13 @@ full('03327', {
 full('05632', { selfDie: x => { const k = x.killer || x.other; if (k) x.status([k], '변이', 1); }, statuses: mutSt });
 full('05891', {
   skipSyn: undefined,
-  atkSeal: x => { const t = x.other || x.B[0]; if (!t || x.st(x.self, 'ap') < 1) return; if (x.has(t, '변이')) x.kill([t]); else delayed(x, t, '변이', 2, 'U05891'); },
+  atkSeal: x => { const t = x.other || x.B[0]; if (!t || x.raw(x.self, 'ap') < 1) return; if (x.has(t, '변이')) x.kill([t]); else delayed(x, t, '변이', 2, 'U05891'); },
   statuses: mutSt,
 });
 
 // ======================= 낱장 =======================
 const tgt = x => x.other || x.B[0];
-const atk1 = f => x => { if (x.st(x.self, 'ap') < 1) return; return f(x, tgt(x)); };
+const atk1 = f => x => { if (x.raw(x.self, 'ap') < 1) return; return f(x, tgt(x)); };
 const toGrave = (P, i) => { const c = P.hand[i]; if (!c) return null; P.hand[i] = null; P.grave.push(c); return c; };
 const firstHand = (x, P, f = () => true) => P.hand.findIndex(h => h && f(x.card(h), h));
 const PLAIN = '일반공격';
@@ -418,7 +418,7 @@ full('05034', {
   ab: { sh: [{ n: '페어리콜', kind: '스킬', c: { b: 0, o: 2 }, inc: null, once: false, nr: false, rows: [] }] },
   shadow: [x => { x.addOwn([x.self], '페어리콜'); const s = x.self.xsk?.find(s => s.name === '페어리콜'); if (s) s.turn = true; }],
   skills: { 페어리콜: { on_attack: x => {
-    if (x.st(x.self, 'ap') < 1 || x.me.grave.length < 3) return;
+    if (x.raw(x.self, 'ap') < 1 || x.me.grave.length < 3) return;
     const u = born(x, randOf(x, ['사랑의정령', '용기의정령', '지혜의정령']), 'next'); if (u) x.me.grave.splice(-3, 3);
   } } },
 });
@@ -471,14 +471,14 @@ full('06515', {
   shadow: [x => { const i = firstHand(x, x.me, d => d.at === '물'); if (i < 0) return false; x.setHand(x.me, i, made(x, 'M00566')); }],
 });
 full('06707', {
-  atkHit: atk1((x, o) => { if (o && x.live(o) && x.st(o, 'ap') >= 5) x.set([o], { ap: 0, dp: 0 }); }),
+  atkHit: atk1((x, o) => { if (o && x.live(o) && x.raw(o, 'ap') >= 5) x.set([o], { ap: 0, dp: 0 }); }),
   selfDie: x => { x.status(x.A.filter(u => u !== x.self && !u.st?.length), '합심', 3); x.status(units(x.foe), '질투', 3); },
   statuses: {
     합심: { on: x => x.addOwn([x.self], '합심공격'), end: x => { x.self.xsk = x.self.xsk?.filter(s => s.name !== '합심공격'); } },
     질투: { on: x => x.addOwn([x.self], '질투방어'), end: x => { x.self.xsk = x.self.xsk?.filter(s => s.name !== '질투방어'); } },
   },
   skills: {
-    합심공격: { on_attack: x => { if (x.st(x.self, 'ap') >= 1) x.fx.bonus += x.A.filter(u => u !== x.self && u.xsk?.some(s => s.name === '합심공격')).reduce((s, u) => s + x.st(u, 'ap'), 0); } },
+    합심공격: { on_attack: x => { if (x.raw(x.self, 'ap') >= 1) x.fx.bonus += x.A.filter(u => u !== x.self && u.xsk?.some(s => s.name === '합심공격')).reduce((s, u) => s + x.st(u, 'ap'), 0); } },
     질투방어: { on_damaged: x => { const n = x.fx.hpDmg; if (n > 0) for (const u of x.A) if (u !== x.self && u.xsk?.some(s => s.name === '질투방어')) { x.hp([u], n); x.slay([u]); } } },
   },
 });
@@ -614,7 +614,7 @@ full('07331', {
 // 패황
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
-  atkSeal: x => { const n = pawangName(x); if (x.st(x.self, 'ap') < 1 || !n) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); },
+  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); },
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });
@@ -622,7 +622,7 @@ const stripSym = (x, L) => x.symOp(L, 'remove_symbol', 'symbol=▼,★,▲', 'pe
 full('07353', {
   atkKill: x => { if (x.self.item) x.breakItem(x.self); x.equip(x.self, 'I00576'); },
   // 지니스의옷의 '지니스화'(그림 바꾸기) 행 때문에 카드 자신의 공격 시점 코드는 안 돌므로 공격 직전에 실행
-  preAttack: x => { if (x.self.item?.id === 'I00576' && !x.self.gsk?.atk && x.other && x.st(x.self, 'ap') >= 1) stripSym(x, [x.other]); },
+  preAttack: x => { if (x.self.item?.id === 'I00576' && !x.self.gsk?.atk && x.other && x.raw(x.self, 'ap') >= 1) stripSym(x, [x.other]); },
   defPre: x => { if (x.other && x.other.lv <= x.self.lv) x.fx.reduce += 1; },
 });
 full('07565', {
@@ -657,8 +657,8 @@ full('07708', {
 });
 full('07709', {
   skipSyn: undefined,
-  atkSeal: x => { const o = tgt(x); if (o && x.st(x.self, 'ap') <= 0) x.kill([o]); },
-  defPre: x => { if (x.other && x.st(x.other, 'ap') >= 5) x.addT([x.self], AH(1), 'permanent'); },
+  atkSeal: x => { const o = tgt(x); if (o && x.raw(x.self, 'ap') <= 0) x.kill([o]); },
+  defPre: x => { if (x.other && x.raw(x.other, 'ap') >= 5) x.addT([x.self], AH(1), 'permanent'); },
   shadow: [x => delayed(x, x.self, '계승의식', 2, 'U07709')],
   statuses: { 계승의식: { end: x => { const u = born(x, '코론', 'empty'); if (u) x.status([u], '응축', 1); } } },
 });
@@ -688,7 +688,7 @@ full('07976', {
   shadow: [despair, doubt], skills: doubtSk,
   defPre: x => {
     const t = x.A.find(u => u !== x.self && u.slot > x.self.slot && !u.acted); if (!t) return;
-    const stats = Object.fromEntries(STATS.map(k => [k, x.st(x.self, k)])), slot = t.slot;
+    const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
     x.morphTo(t, 'U07976'); const n = x.me.field[slot]; if (!n || n === t) return;
     x.set([n], stats); plainPerm(x, x.self); plainPerm(x, n);
   },
@@ -848,10 +848,10 @@ full('08640', {
   },
   selfDie: x => {
     const k = x.killer || x.other;
-    if (k) { const hset = Object.fromEntries(STATS.map(s => [s, x.st(k, s)])); const c = made(x, 'U08641', { hset }); if (place(x, c, 'last')) { const u = x.me.field.find(u => u?.card === c); if (u) x.status([u], '아리스콜', 3); } }
+    if (k) { const hset = Object.fromEntries(STATS.map(s => [s, x.raw(k, s)])); const c = made(x, 'U08641', { hset }); if (place(x, c, 'last')) { const u = x.me.field.find(u => u?.card === c); if (u) x.status([u], '아리스콜', 3); } }
     for (const h of hcards(x.me)) { const lv = lvOf(x, h); if (lv > 2) { const c = x.cardAt(h.id, lv - 1); Object.assign(h, { lvOv: lv - 1, costOv: c.costOv }); } }
   },
-  statuses: { 아리스콜: { end: x => { const u = x.self, hset = Object.fromEntries(STATS.map(s => [s, x.st(u, s)])), i = u.slot; x.vanish([u]); x.summonIn(x.me, made(x, 'U08640', { hset }), i); } } },
+  statuses: { 아리스콜: { end: x => { const u = x.self, hset = Object.fromEntries(STATS.map(s => [s, x.raw(u, s)])), i = u.slot; x.vanish([u]); x.summonIn(x.me, made(x, 'U08640', { hset }), i); } } },
 });
 full('08632', { on_summon: x => {
   const mine = [...x.me.field.filter(u => u?.kind === 'M').map(u => u.card), ...hcards(x.me)];
@@ -891,7 +891,7 @@ full('03795', {
 });
 // 상성
 full('03186', { preAttack: x => { if (x.A.some(u => x.d(u).n === '크루세이더')) x.addOwn([x.self], '순화공격'); else if (x.self.xsk) x.self.xsk = x.self.xsk.filter(s => s.name !== '순화공격'); },
-  skills: { 순화공격: { on_attack_post: x => { const o = x.other; if (x.st(x.self, 'ap') >= 1 && o && x.live(o) && x.st(o, 'ap') >= 5) x.set([o], { ap: 0, dp: 0 }); } } } });
+  skills: { 순화공격: { on_attack_post: x => { const o = x.other; if (x.raw(x.self, 'ap') >= 1 && o && x.live(o) && x.raw(o, 'ap') >= 5) x.set([o], { ap: 0, dp: 0 }); } } } });
 full('03273', { onDeck: (card, rng, data, cards) => { const L = Object.keys(cards).filter(k => cards[k].t === 'U' && cards[k].lv === 1 && k !== 'U03273'); card.id = L[rng.int(L.length)]; } });
 full('08204', {
   defPre: x => {

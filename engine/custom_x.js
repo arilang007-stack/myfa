@@ -95,7 +95,7 @@ P.U07147 = {
 };
 const kend = {
   drop: ['on_attack'],
-  atkHit: x => { x.addT([x.self], { ap: x.st(x.self, 'ap') > 1 ? -1 : 0 }, 'permanent'); if (x.other && x.live(x.other)) x.add([x.other], { ap: -2 }); },
+  atkHit: x => { x.addT([x.self], { ap: x.raw(x.self, 'ap') > 1 ? -1 : 0 }, 'permanent'); if (x.other && x.live(x.other)) x.add([x.other], { ap: -2 }); },
   on_defend: x => { if (x.st(x.self, 'hp') > 1) x.addT([x.self], { hp: -1 }, 'permanent'); const o = x.other; if (o && x.live(o)) { x.add([o], { hp: -1 }); x.slay([o]); } },
   shadow: [x => {
     const u = x.self, up = Math.max(0, (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0)), stated = !!u.st?.length;
@@ -109,7 +109,7 @@ const kend = {
 reg('08447 08449 08451', kend);
 P.U07339 = {
   drop: ['on_destroy'],
-  on_attack: x => { x.fx.power = x.st(x.self, 'ap') + x.st(x.self, 'dp') + x.st(x.self, 'hp'); },
+  on_attack: x => { x.fx.power = x.raw(x.self, 'ap') + x.raw(x.self, 'dp') + x.st(x.self, 'hp'); },
   atkHit: x => x.vanish([x.self]),
   selfDie: x => { if (!x.self.hate) return; x.add(x.B, { ap: -1, hp: -1 }); x.slay(x.B); },
   shadow: [x => { x.self.hate = true; }],

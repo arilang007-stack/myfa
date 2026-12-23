@@ -62,7 +62,7 @@ Object.assign(M, {
     on_discard: x => { const n = x.src?.stone; if (n) x.me.soul.t += n; } },
   M01080: x => onCoin(x, x.A, ['hp'], sign('+')),
   M01086: x => onCoin(x, x.A.slice(0, 2), ['ap'], sign('x')),
-  M01096: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!t) return; const st = Object.fromEntries(KS.map(k => [k, x.st(t, k)]));
+  M01096: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!t) return; const st = Object.fromEntries(KS.map(k => [k, x.raw(t, k)]));
     for (const c of hu(x, x.me).slice(0, 2)) { hset(c, st); c.hcoin = JSON.parse(JSON.stringify(t.coin)); } },
   M01104: x => onCoin(x, x.A.filter(u => x.d(u).at === '불'), ['ap'], o => ({ ...o, per: Math.min(9, o.per * 2) })),
   M01113: x => { const c = hu(x, x.me)[0]; if (c) hst(c, '코인증여', 3); },
@@ -342,7 +342,7 @@ Object.assign(M, {
       const c = hu(x, x.me).filter(c => x.card(c).at === '숲').sort((p, q) => lv(x, p) - lv(x, q))[0]; if (c) { hmod(c, 'dp', T.length); if ((x.card(c).up || 0) + (c.hup || 0) > 0) c.hup = (c.hup || 0) - 1; } }
     if (!x.me.hand[0]) x.setHand(x.me, 0, { id: x.idOf('씨앗', 'I'), k: x.S.uid++, made: true }); },
   M03827: x => { const a = x.A.filter(u => x.d(u).at === '대지').sort((p, q) => p.lv - q.lv)[0], b = x.B.slice().sort((p, q) => q.lv - p.lv)[0];
-    if (a && b) { const A = Object.fromEntries(KS.map(k => [k, x.st(a, k)])), B = Object.fromEntries(KS.map(k => [k, x.st(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); }
+    if (a && b) { const A = Object.fromEntries(KS.map(k => [k, x.raw(a, k)])), B = Object.fromEntries(KS.map(k => [k, x.raw(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); }
     if (!x.me.hand[0]) x.setHand(x.me, 0, { id: x.idOf('씨앗', 'I'), k: x.S.uid++, made: true }); },
   M03828: x => { for (const u of x.A.filter(u => x.d(u).at === '빛' && !x.up(u))) { const n = x.colored(u); if (n) x.addT([u], { ap: n, hp: n }, 'permanent'); }
     for (const u of x.A.filter(u => x.d(u).at === '빛')) if (x.up(u)) u.upd = (u.upd || 0) - 1; for (const c of hu(x, x.me).filter(c => x.card(c).at === '빛')) if ((x.card(c).up || 0) + (c.hup || 0) > 0) c.hup = (c.hup || 0) - 1;

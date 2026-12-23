@@ -387,6 +387,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
   };
   return {
     S, me, foe, turn: S.turn, mslot: ctx.mslot, A: fieldU(me), B: fieldU(foe), d, card: x => S.cards[x.id],
+    raw: (u, k) => H.stat(u, k),   // 지금 값 그대로(AP·DP 마이너스 가능): 비교·합계·값 옮기기
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
     up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
@@ -395,7 +396,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
     vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
     // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
-    pool: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP', keys = order.toLowerCase().split('→'); for (const u of L) { if (n <= 0) break; if (!live(u)) continue; const k = Math.min(n, keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0)); if (k <= 0) continue; apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', {}); n -= k; } },
+    pool: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP', keys = order.toLowerCase().split('→'); for (const u of L) { if (n <= 0) break; if (!live(u)) continue; const k = Math.min(n, keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0) + (keys.includes('dp') && keys.includes('hp') ? Math.min(0, H.stat(u, 'dp')) : 0)); if (k <= 0) continue; apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', {}); n -= k; } },
     symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
     onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
@@ -4219,7 +4220,7 @@ function pooledDamage(S, H, foe, total, order, ctx, eid) {
   const lim = (u, k) => (symOf(u, k) === '★' || symOf(u, k) === '▲' ? 0 : Math.max(0, H.stat(u, k)));
   for (const u of foe.field.filter(x => x && x.kind === 'U')) {
     if (rem <= 0) break;
-    const cap = (order === 'DP→HP' ? 0 : lim(u, 'ap')) + lim(u, 'dp') + (hpProtected(u) ? Infinity : Math.max(0, H.stat(u, 'hp')));
+    const cap = (order === 'DP→HP' ? 0 : lim(u, 'ap')) + lim(u, 'dp') + (hpProtected(u) ? Infinity : Math.max(0, H.stat(u, 'hp') + Math.min(0, H.stat(u, 'dp'))));
     const take = Math.min(rem, cap); rem -= take; n++;
     apply(S, H, u, 'deal_damage', `damage=${take};order=${order}`, 'instant', { ...ctx, eid0: eid }); if (foe.field[u.slot] !== u) killed++;
   }

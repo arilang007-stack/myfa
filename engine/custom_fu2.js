@@ -358,7 +358,7 @@ const chapterAura = a => {
 for (const id of ['U08497', 'U08501']) put(id, { passive: chapterAura });
 // 연합공격 추가데미지 / 분기공격이 빠짐
 put('U08498', { on_attack: x => { if (x.ap >= 1) x.fx.bonus += x.A.filter(u => u !== x.self && !u.noAbility && (x.S.effects[u.card.id] || []).some(r => r[0] === 'on_attack' && r[3] === 'add_bonus_damage' && r[4].includes('동일'))).length; } });
-put('U08500', { on_attack: x => { if (x.ap >= 1 && x.other && x.st(x.other, 'dp') >= 1) x.add([x.self], { ap: 2, hp: 1 }); } });
+put('U08500', { on_attack: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'dp') >= 1) x.add([x.self], { ap: 2, hp: 1 }); } });
 
 // ---------- c11 ----------
 // 전력봉인이 거는 중급열사의 상태 효과가 08658·08662에는 없었음

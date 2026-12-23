@@ -52,7 +52,7 @@ export default {
   M01754: x => x.pool(x.B, (x.B[0]?.kills || 0) * (x.B[1]?.kills || 0), 'DP→HP'),
   M01897: x => { const a = x.A[0], e = x.B[0]; if (a && e) x.pool(x.B, Math.abs(a.lv - e.lv), 'DP→HP'); },
   M01943: x => x.pool(x.B, 2 * act(x).length, 'DP→HP'),
-  M02033: x => x.pool(x.B, sum(x.A, u => x.st(u, 'ap') + x.st(u, 'dp')) - sum(x.B, u => x.st(u, 'ap')), 'AP→DP→HP'),
+  M02033: x => x.pool(x.B, sum(x.A, u => x.raw(u, 'ap') + x.raw(u, 'dp')) - sum(x.B, u => x.st(u, 'ap')), 'AP→DP→HP'),
   M02079: x => { const h = first(x.A, u => x.d(u).aff === '헬시리온'); if (!h) return; x.add([h], { ap: x.len(h), hp: x.len(h) }); x.pool(x.B, (x.me.soul.a.대지 || 0) - h.lv, 'DP→HP'); },
   M02233: x => x.pool([...x.B].reverse(), (x.A[0] ? x.len(x.A[0]) : 0) + x.back(x.me, '창공'), 'AP→DP→HP'),
   M02700: x => { const e = x.B.at(-1); if (e) x.pool(x.B, Math.abs(sum(x.A.filter(u => x.d(u).race === '머메이드'), u => u.lv) - e.lv), 'HP'); },

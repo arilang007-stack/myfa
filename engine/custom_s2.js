@@ -373,7 +373,7 @@ P.U07024 = { atkHit: charmAtk };
 
 // ---------- 섬광의검술 + 각성 ----------
 P.U06865 = {
-  on_attack: x => { const o = x.other; if (o && x.ap >= 1 && x.st(o, 'ap') > x.ap) x.fx.power = x.st(o, 'ap'); },
+  on_attack: x => { const o = x.other; if (o && x.ap >= 1 && x.raw(o, 'ap') > x.ap) x.fx.power = x.st(o, 'ap'); },
   on_status_end: x => {
     if (x.stName !== '각성') return false;
     const u = x.self, n = Math.ceil(Math.max(0, (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0)) / 2);

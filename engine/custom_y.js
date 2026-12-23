@@ -71,7 +71,7 @@ reg('06238 06240 06242 06244', { on_attack: x => { if (x.ap >= 1) for (const h o
 // ---------- 공포 · 음파 · 예측공격(선택지원 유닛 등) ----------
 P.U07058 = { on_attack: x => { if (x.other && x.other.lv <= x.self.lv) x.add([x.self], { ap: 1 }); } };
 P.U07060 = { on_attack: x => { if (x.ap < 1) return; const u = nextFoe(x); if (u) x.add([u], { ap: -2, dp: -2 }); } };
-const predict = x => { const o = x.other; if (o && x.ap >= 1 && x.ap % 2 === x.st(o, 'ap') % 2) x.set([o], { ap: 0 }); };
+const predict = x => { const o = x.other; if (o && x.ap >= 1 && x.ap % 2 === x.raw(o, 'ap') % 2) x.set([o], { ap: 0 }); };
 reg('07064 08416 08501', { on_attack: predict });
 P.U07036 = { on_attack: x => { if (x.ap >= 1 && x.other && x.skill(x.other) !== '일반공격') x.fx.bonus += 1; } };
 

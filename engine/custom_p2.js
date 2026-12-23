@@ -207,9 +207,9 @@ for (const n of [5129, 5131, 5133, 5135]) M['U0' + n] = {
   on_destroy: x => x.grant([...x.A, ...x.B].filter(u => u !== x.self && u.lv <= x.self.lv), '자폭공격'),
   shadow: [graveSummon] };
 for (let n = 5108; n <= 5114; n++) M['U0' + n] = { shadow: [graveSummon] };
-M.U06716 = { on_attack: x => { if (x.ap >= 1 && x.other && x.st(x.other, 'ap') > x.st(x.self, 'ap')) x.fx.bonus += x.st(x.other, 'ap'); },
+M.U06716 = { on_attack: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'ap') > x.raw(x.self, 'ap')) x.fx.bonus += x.st(x.other, 'ap'); },
   shadow: [x => { const u = x.self; if (x.st(u, 'hp') <= 1) return; perm(x, [u], { ap: -1, dp: -1, hp: -1 });
-    for (const c of born(x, () => x.summonAt(u.card.id, 'next', { card: nk(x, u.card.id) }))) { x.set([c], { ap: x.st(u, 'ap'), dp: x.st(u, 'dp'), hp: x.st(u, 'hp') }); x.grant([c], '연합공격', 'n_turns:99'); c.shGone = [0]; } }] };
+    for (const c of born(x, () => x.summonAt(u.card.id, 'next', { card: nk(x, u.card.id) }))) { x.set([c], { ap: x.raw(u, 'ap'), dp: x.raw(u, 'dp'), hp: x.st(u, 'hp') }); x.grant([c], '연합공격', 'n_turns:99'); c.shGone = [0]; } }] };
 M.U06842 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.find(u => ['epic', 'secret'].includes(gr(u.card))); if (t) x.kill([t]); },
   shadow: [x => x.add(x.A, { ap: 2, hp: 2 })] };
 M.U06870 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1 && x.other) x.grant([x.other], '일반공격', 'n_turns:99'); },

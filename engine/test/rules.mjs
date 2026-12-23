@@ -5448,4 +5448,13 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   S.players.forEach(P => { P.back = []; }); put(S, 0, 'U05322', 4); act(S, { t: 'ready' }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
   const u = S.players[0].field.find(Boolean); eq('중급 에카마엘 짝수, 쌓이지 않음', u && [stat(u, 'ap'), stat(u, 'hp')], [1, 12]); }
 
+// 12-24: 카드별 코드도 마이너스 AP·DP를 0으로 읽지 않음(비교·값 옮기기)
+{ const { default: B } = await import('../custom_b.js');
+  const id = Object.keys(B).find(k => String(B[k]).includes("ap: u => x.raw(u, 'dp'), dp: u => x.raw(u, 'ap')"));
+  const fx = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)))[id];
+  const S = setup(); S.cards = { ...T, [id]: { ...T.A2, n: '교환' } }; S.effects = { [id]: fx }; initCards(S.cards, S.effects);
+  act(S, { t: 'ready' }); put(S, 1, 'V', 0); const e = S.players[1].field[0]; e.mods.push({ s: 'dp', d: -3, until: 'turn' });
+  runEffects(S, { ev: () => {}, stat, destroy: () => {} }, id, 0, ['activated'], { src: id });
+  eq('AP↔DP 교환에서 마이너스 DP 유지', [stat(e, 'ap'), stat(e, 'dp')], [-3, 0]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

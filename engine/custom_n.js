@@ -214,7 +214,7 @@ export default {
     for (const k of ['dp', 'hp']) mod(x, u, { [k]: Math.max(0, u.base[k] - x.st(u, k)) });
   } },
   U03354: { on_attack: x => { if (!att(x)) return; x.fx.power = x.hand(x.foe).length; x.set([x.self], { hp: x.hand(x.me).length }); } },
-  U03381: { on_destroy: x => { const n = heads(x); x.status(x.B.filter(u => x.st(u, 'dp') === n), '행동불능', 1); } },
+  U03381: { on_destroy: x => { const n = heads(x); x.status(x.B.filter(u => x.raw(u, 'dp') === n), '행동불능', 1); } },
   U03514: { on_attack: x => { x.fx.power = x.st(x.self, 'ap') + x.mu(x.me); } },
   U03687: { on_destroy: x => { const n = heads(x), u = x.A.find(u => u.slot > x.self.slot && !u.acted); if (n && u) x.status([u], '하급행운', n); } },
   U04074: { on_attack: x => { if (!att(x)) return; const d = x.st(x.self, 'dp'); if (!d) return; x.set([x.self], { dp: 0 }); mod(x, x.self, { hp: d + 1 }); } },
@@ -265,8 +265,8 @@ export default {
   U06198: {
     on_attack: x => {
       const o = foeU(x); if (!o) return;
-      const sum = u => ['ap', 'dp', 'hp'].reduce((a, k) => a + x.st(u, k), 0);
-      if (sum(o) > sum(x.self)) x.set([x.self], { ap: x.st(o, 'ap'), dp: x.st(o, 'dp'), hp: x.st(o, 'hp') });
+      const sum = u => ['ap', 'dp', 'hp'].reduce((a, k) => a + x.raw(u, k), 0);
+      if (sum(o) > sum(x.self)) x.set([x.self], { ap: x.raw(o, 'ap'), dp: x.raw(o, 'dp'), hp: x.st(o, 'hp') });
     },
     on_summon: x => { x.status([x.self], '체인징컬러', Infinity); changeColor(x); },
     on_soul_cost: changeColor,
@@ -306,7 +306,7 @@ export default {
   },
   U06593: { on_defend: x => {
     const n = x.hand(x.me).length;
-    if (x.st(x.self, 'ap') === n || x.st(x.self, 'hp') === n) { const v = Math.ceil(n / 2); mod(x, x.self, { ap: v, hp: v }); }
+    if (x.raw(x.self, 'ap') === n || x.st(x.self, 'hp') === n) { const v = Math.ceil(n / 2); mod(x, x.self, { ap: v, hp: v }); }
   } },
   U06642: { on_destroy: x => {
     if (!x.me.back.some(c => x.card(c).n === '불지옥의계곡')) return;

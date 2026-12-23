@@ -166,7 +166,7 @@ const soulCross = x => { if (x.ap < 1 || !x.other) return; const c = x.d(x.other
 reg('06396 06398 06400 06402 06404 06406 06408', { on_attack: noop, shadow: [x => x.grantOwn([x.self], '소울크로스')], skills: { 소울크로스: { on_attack: soulCross } } });
 
 // ---------- 공체합에 따라 비용이 늘어나는 섀도우펌핑(1 → 11 이상 2 → 20 이상 3) ----------
-const tierPump = x => { const u = x.self, sum = x.st(u, 'ap') + x.st(u, 'hp'), more = sum >= 20 ? 2 : sum >= 11 ? 1 : 0; if (x.me.soul.t < more) { x.me.soul.t += 1; return; } x.me.soul.t -= more; x.add([u], { ap: 1, hp: 1 }); };
+const tierPump = x => { const u = x.self, sum = x.raw(u, 'ap') + x.st(u, 'hp'), more = sum >= 20 ? 2 : sum >= 11 ? 1 : 0; if (x.me.soul.t < more) { x.me.soul.t += 1; return; } x.me.soul.t -= more; x.add([u], { ap: 1, hp: 1 }); };
 const firstUnit = (x, f) => x.me.hand.find(h => h && x.card(h).t === 'U' && f(x.card(h), h));
 P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadow: [tierPump] };
 const magicLast = (x, name) => { const F = x.me.field, i = F.findLastIndex(Boolean) + 1, id = x.idOf(name, 'M'); if (id && i < F.length) F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: true, placedTurn: x.turn }; };
@@ -184,7 +184,7 @@ P.U06472 = {
 };
 
 // ---------- 히어로(루나틱 카드 글) ----------
-P.U06495 = { hero: x => { if (!x.B.length) return; const top = x.B.reduce((m, u) => x.st(u, 'ap') > x.st(m, 'ap') ? u : m); x.status([top], '열사', 3); x.grantOwn(x.A.slice(0, 1), '환상폭발', false); }, skills: { 환상폭발: { on_destroy: x => { if (x.killer?.st?.length) x.kill([x.killer]); } } } };
+P.U06495 = { hero: x => { if (!x.B.length) return; const top = x.B.reduce((m, u) => x.raw(u, 'ap') > x.raw(m, 'ap') ? u : m); x.status([top], '열사', 3); x.grantOwn(x.A.slice(0, 1), '환상폭발', false); }, skills: { 환상폭발: { on_destroy: x => { if (x.killer?.st?.length) x.kill([x.killer]); } } } };
 P.U06514 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'), C = x.S.cards, id = Object.keys(C).find(k => C[k].n === '티니아' && C[k].rk === 'N'); if (h && id) keepSoul(x, h, id); } };
 P.U06606 = { hero: x => { const id = x.idOf('파이어링', 'M'); const a = x.me.hand.findIndex(Boolean); if (a >= 0) x.setHand(x.me, a, x.cardAt(id, 2, true)); const b = x.foe.hand.findIndex(h => h && x.card(h).t !== 'L'); if (b >= 0) x.setHand(x.foe, b, x.cardAt(id, 5, true)); } };
 P.U06608 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const sk = x.card(h).sk || '일반공격'; x.status(x.B.filter(u => x.skill(u) === sk).slice(0, 1), '폴리모프', 2); } };
@@ -362,7 +362,7 @@ P.U07282 = { on_defend: tenacious, shadow: [x => { const u = highest(x, '표적'
 
 // ---------- 손패·소각장 계열(08394·08403·08417·08603) ----------
 const symNow = (u, k) => [...u.mods].reverse().find(m => m.s === 'sym:' + k)?.sym ?? (u.sym?.[k] || u.synSym?.[k] || '');
-const setSym = (x, u, k, sym, v) => { const val = v ?? x.st(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v: val, until: 'perm' }); };
+const setSym = (x, u, k, sym, v) => { const val = v ?? x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v: val, until: 'perm' }); };
 P.U08394 = {
   on_attack: x => { if (x.ap < 1 || !x.me.hand[0]) return; const t = x.card(x.me.hand[0]).t; if (t === 'L') return; const G = x.foe.grave; for (let i = G.length - 1; i >= 0; i--) if (x.card(G[i]).t === t) { const n = G[i].lvOv ?? x.card(G[i]).lv ?? 0; G.splice(i, 1); if (n) x.add([x.self], { ap: n }); return; } },
   on_destroy: x => { if (!x.me.hand.some(h => !h)) return; const colored = c => Object.values((c.costOv || x.card(c).cost)?.a || {}).reduce((a, v) => a + v, 0); let best = null; for (const c of x.foe.grave) if (colored(c) > 0 && (!best || colored(c) >= colored(best))) best = c; if (!best) return; x.foe.grave.splice(x.foe.grave.indexOf(best), 1); x.addHand(x.me, x.cardAt(best.id, best.lvOv ?? x.card(best).lv, true)); },
