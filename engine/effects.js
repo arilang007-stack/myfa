@@ -430,7 +430,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     handExtras: (u, card) => H.handExtras(u, card),
     soulTurn: (u, soul) => { if (!live(u)) return; u.soulBack = u.soulBack || { v: u.soulOv }; u.soulOv = soul; },
     // 건 카드(src)를 남겨 상태를 검: 그 카드의 states 정의가 쓰임
-    bestow: (L, name, turns, src) => { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, null); },
+    bestow: (L, name, turns, src) => { if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return; for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, null); },
     handCoin: h => ({ ...unitStats(S.cards[h.id], { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).coin, ...h.hcoin }),
     symOf: (u, k) => symOf(u, k),
     skillEntry: name => { const L = skillLib(S).m[name]; return L ? { name, rows: L.rows, atk: L.atk, left: Infinity, src: null } : null; },
@@ -442,6 +442,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
+      if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return;
       const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
       for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); },
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
@@ -651,6 +652,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
       row=[...row.slice(0,4),'ap=1;hp=1;count=조롱공격 조커 유닛 수',...row.slice(5)];
 
     if (CUSTOM[cardId]?.skipRow?.(row)) continue;                    // 직접 코드가 대신하는 행
+    if (row[3] === 'apply_status' && muted(ctx.unit || ctx.self, cardId)) continue;
     if (ctx.only ? !ctx.only.has(ri) : /[SH]/.test(row[7] || '')) continue;   // 섀도우·히어로 행은 그 능력을 쓸 때만
     if (!triggers.includes(row[0])) continue;
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
@@ -1999,6 +2001,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
   }
   for (const row of rows) {
     if (me.sealed) return;                                        // 앞에서 봉쇄됨
+    if (row[3] === 'apply_status' && muted(me, me.card.id)) continue;
     const R = combatRule(row);
     if (typeof R === 'string') { if (phase === 'seal' || phase === null) H.ev({ e: 'skip', id: me.card.id, eff: row[6], op: row[3], why: R }); continue; }
     if (phase && R.phase !== phase) continue;
@@ -2037,7 +2040,7 @@ function secondBoostRow(row){
 }
 export function secondBoost(S, P, H) {
   for (const u of P.field) {
-    if (!u || u.kind !== 'U' || !S.effects || u.noAbility) continue;   // 능력 제거된 유닛은 2차 강화 없음
+    if (!u || u.kind !== 'U' || !S.effects || u.noAbility || u.card.noEnh) continue;   // 능력 제거된 유닛은 2차 강화 없음
     if (u.soulGen) { const at = S.cards[u.card.id].at; if (u.soulGen.a && at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + u.soulGen.a; P.nextSoul.t += u.soulGen.t; }   // 효과로 얻은 '소울코스트시 생성'
     for (const r of S.effects[u.card.id] || []) {
       const alternate=secondBoostRow(r);
@@ -2168,6 +2171,12 @@ export function synergy(S, H) {
       u.coinEff[k] = c ? { ...c, n: Math.max(0, Math.min(5, u.stCoinSet != null ? u.stCoinSet : c.n + add[k])) } : null;
       if (!c && (add[k] || u.stCoinSet) && H) H.ev({ e: 'skip', id: u.card.id, op: 'modify_coin', why: 'no_coin' });
     }
+  }
+  for (const u of all) {                                             // 상성으로 코인 기호가 바뀌는 카드(레이나·플리퍼, 페리온·리름)
+    const f = !u.noAbility && CUSTOM[u.card.id]?.coinFix; if (!f) continue;
+    const field = S.players[u.owner].field.filter(x => x && x.kind === 'U');
+    const has = name => field.some(p => p !== u && !p.noAbility && S.cards[p.card.id].n === name && (u.summonTurn < S.turn || p.seq > u.seq));
+    const next = f(has, u.coinEff || u.coin); if (next) u.coinEff = next;
   }
 }
 
@@ -3045,6 +3054,9 @@ function itemAura(S, u) {
     coin: (spec, t = u) => { t.aura.coin = t.aura.coin || { ap: 0, dp: 0, hp: 0 }; for (const [k, v] of Object.entries(spec)) t.aura.coin[k] += v; },
     rate: (v, t = u) => { t.aura.rate += v; } };
 }
+const ENH4 = /^U(0216[6-9]|0217[0-2]|0370[3-9]|05702|066(2[89]|3[0-4]))$/;
+// 6차 강화로 상태 부여 능력을 잃은 유닛 자신의 능력인가
+const muted = (u, cardId) => !!u?.card?.noStSh && u.card.id === cardId;
 function auras(S, H, all) {
   if (!S.effects) return;
   const Hs = H || { stat: (x, k) => x.base[k] };
@@ -3060,13 +3072,15 @@ function auras(S, H, all) {
     if (u.noAbility) continue;                                       // 봉인: 오라 같은 유닛 능력도 영구 제거(3-7)
     const ip = u.item && CUSTOM[u.item.id]?.passive;                 // 아이템 직접 코드(장착 중 상성 등)
     if (ip) ip(itemAura(S, u));
-    CUSTOM[u.card.id]?.passive?.(itemAura(S, u));                   // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
+    const lost4 = !!u.card.noEnh && ENH4.test(u.card.id);             // 5차 강화에 4차 오라를 잃은 유닛
+    if (!lost4) CUSTOM[u.card.id]?.passive?.(itemAura(S, u));         // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
     const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     // 점검(A1): 같은 상성이 아이템 행(synergy가 줌)과 유닛 카드의 '○○ 장착' 행에 둘 다 적혀 있으면 한 번만
     const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
     const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
       if (CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;
+      if (lost4 && !itemRows.includes(raw)) continue;
       let row=canonicalEffectRow(raw);
       if (fromItem.size && !itemRows.includes(raw) && row[0] === 'passive' && ['self', 'equipped_unit'].includes(row[2]) && /^modify_(stats|coin)$/.test(row[3]) && /장착/.test(row[1]) && row[1].includes(itemName)) {
         const rest = synKv(row).filter(x => !fromItem.has(x.key));
@@ -3130,7 +3144,7 @@ export function shadowCost(S, u, k) {
   if (b && at && at !== '무' && at !== '없음') a[at] = b;
   return { a, t: b + o };
 }
-export function shadowsOf(S, u) { return (u && u.kind === 'U' && S.ab && S.ab[u.card.id] && S.ab[u.card.id].sh) || []; }
+export function shadowsOf(S, u) { return (u && u.kind === 'U' && !u.card.noStSh && S.ab && S.ab[u.card.id] && S.ab[u.card.id].sh) || []; }
 // 쓸 수 있는 섀도우인가(소울은 game.js가 확인). 1회성은 쓰면 사라짐, nr은 그 턴 1번
 export function shadowOpen(S, u, k) {
   const sh = shadowsOf(S, u)[k];
@@ -3268,8 +3282,8 @@ const FREE_EQ = /^장착아이템레벨(이자신레벨미만|<자신레벨)$/;
 // 3-17: "소울 비용 면제" — 자신 레벨보다 낮은 레벨의 아이템은 소울 없이 장착(그 유닛 카드의 on_equip 행). 봉인(noAbility)이면 없음
 const dualFreeRow = r => r[0] === 'on_equip' && r[1] === '듀얼아이템 레벨 3 이하' && r[3] === 'equip_rule' && r[4] === '3레벨 이하 듀얼아이템 소울 비용 0';   // 3-35
 const isDual = icd => Object.values(icd.cost?.a || {}).filter(n => n > 0).length >= 2;
-export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
-export const equipAll = (S, u) => !!S.effects && !u.noAbility && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
+export const freeEquip = (S, u, icd) => !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
+export const equipAll = (S, u) => !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;

@@ -4,6 +4,7 @@ import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
+import { CUSTOM } from './custom.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
 
@@ -18,6 +19,9 @@ const other = p => 1 - p;
 export function newGame({ cards, decks, effects = null, abilities = null, seed = 1, options = {} }) {
   const rng = makeRng(seed);
   const opt = { ...DEFAULT_OPTIONS, ...options };
+  // 직접 코드가 주는 능력 항목(abilities.json에 빠진 섀도우): CUSTOM[id].ab
+  const extra = Object.entries(CUSTOM).filter(([, v]) => v?.ab);
+  if (extra.length) abilities = { ...(abilities || {}), ...Object.fromEntries(extra.map(([k, v]) => [k, { ...(abilities?.[k] || {}), ...v.ab }])) };
   const S = { cards, effects, ab: abilities || {}, rng, opt, turn: 0, phase: 'atk', winner: null, log: [], uid: 1 };
   initCards(cards, effects);
   S.players = decks.map((ids, i) => ({
@@ -277,7 +281,7 @@ export function act(S, a) {
     }
     case 'burn': {                                              // 그 칸만 빔. 6장이 그대로가 아니므로 이후 셔플 불가
       const c = handTake(P, a.h); P.grave.push(c); P.placed = true;
-      if (cd.mark === '1') P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
+      if (cd.mark === '1' && !c.noEnh) P.soul.t += 1;                     // 1차 강화 카드 버리면 무소울 +1
       if ((cd.t === 'U' || cd.t === 'I') && cd.cost && Object.keys(cd.cost.a || {}).length >= 2)   // 듀얼 유닛·아이템(소환 소울 속성 2개 이상)을 버리면 구성 속성별 유소울 1씩 바로(사용자 확정 12-11). 속성 소울 1 = 속성 1 + 총 1
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
       ev(S, { e: 'burn', p: P.i, id: c.id });
