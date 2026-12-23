@@ -166,7 +166,7 @@ function makeUnit(S, P, card, slot) {
   if (card.hsym) u.sym = { ...u.sym, ...card.hsym };
   if (card.hcoin) u.coin = { ...u.coin, ...card.hcoin };
   if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
-  for (const k in card.hadd || {}) u.base[k] = Math.max(0, u.base[k] + card.hadd[k]);
+  for (const k in card.hadd || {}) u.base[k] = k === 'hp' ? Math.max(0, u.base[k] + card.hadd[k]) : u.base[k] + card.hadd[k];
   if (card.hup) u.upd = card.hup;
   if (card.enh2) u.soulGen = { a: 1, t: 1 };                    // R1: 효과로 얻은 2차 강화
   if (card.blank) u.noAbility = true;                          // 능력이 제거된 카드(소울테이밍)
@@ -517,11 +517,11 @@ function strike(S, P, s, Q, t, kind) {
   if (alive(S, s) && alive(S, t)) {
     const ap = fx.power != null ? fx.power : stat(s, 'ap');
     const atk = (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
-    const dp = fx.ignoreDp ? 0 : Math.max(0, stat(t, 'dp'));    // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18)
+    const dp = fx.ignoreDp ? 0 : stat(t, 'dp');                 // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18). 마이너스 DP는 그만큼 더 아픔(12-23)
     let hp;
     if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
       const toDp = Math.min(dp, atk);
-      if (toDp && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') { const before=stat(t,'dp');t.dpDmg = (t.dpDmg || 0) + toDp;fx.dpDmg=Math.max(0,before-stat(t,'dp')); }
+      if (toDp > 0 && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') { const before=stat(t,'dp');t.dpDmg = (t.dpDmg || 0) + toDp;fx.dpDmg=Math.max(0,before-stat(t,'dp')); }
       hp = atk - toDp;
     } else hp = Math.max(0, atk - dp);
     fx.through = atk > dp;

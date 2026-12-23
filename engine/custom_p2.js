@@ -231,7 +231,7 @@ M.U07279 = { drop: ['on_kill'],
   atkKill: x => { const n = x.me.back.filter(L => x.card(L).n === '묘지').length; if (!n) return; const b = x.base(x.S.cards.U06612); const h = nk(x, 'U06612'); push(h, { ap: n - b.ap, hp: n - b.hp }); x.addHand(x.me, h); },
   statuses: { 부활의그림자: { on: x => { if (!x.A.some(u => u.card.id === 'U07279')) x.morphTo(x.self, 'U07279'); } } },
   shadow: [x => { const t = x.A.find(u => u !== x.self && !x.has(u, '부활의그림자')); if (t) x.status([t], '부활의그림자', 4); }] };
-M.U07705 = { atkSeal: x => { if (x.ap < 1) return; for (const u of x.B.slice(0, 2)) { let hit = false; for (const k of KS) if (['▲', '★'].includes(x.symOf(u, k))) { u.sym = { ...u.sym, [k]: '▼' }; hit = true; } if (hit) { x.set([u], { dp: 3 }); u.sym = { ...u.sym, dp: '-' }; } } },
+M.U07705 = { atkSeal: x => { if (x.ap < 1) return; for (const u of x.B.slice(0, 2)) { for (const k of KS) if (['▲', '★'].includes(x.symOf(u, k))) { u.sym = { ...u.sym, [k]: '▼' }; } u.mods.push({ s: 'dp', set: -3, until: 'perm', post: !!u.flips }); } },
   on_defend: x => { if (!x.other) return; const n = Math.abs(x.st(x.other, 'dp')); x.add([x.self], { ap: n, hp: n }); },
   shadow: [x => x.status(x.A.filter(u => u !== x.self && !x.has(u, '중급분노')).slice(0, 2), '중급분노', 1)] };
 M.U08056 = { drop: ['on_destroy'], selfDie: x => { const n = x.graveN(x.foe, d => d.t === 'U' && d.aff === '카투칸'); if (!n) return;
@@ -251,7 +251,8 @@ M.U08395 = { drop: ['on_destroy'], atkHit: x => x.grant([x.self], '기술파괴'
 
 for (let n = 8381; n <= 8386; n++) M['U0' + n] = M.U08380;
 // 마스터 계열: 공격 효과만(방어의 '속성별 특정 마법'은 글에 없고 섀도우쉬프트 항목도 없음)
-M.U08387 = { on_attack: x => { const o = x.other; if (!o) return; if (x.st(o, 'dp') === 0) x.set([o], { dp: 2 }); o.sym = { ...o.sym, dp: '-' }; } };
+const fixDp = (o, v) => { o.mods.push({ s: 'dp', set: v, until: 'perm', post: !!o.flips }); };
+M.U08387 = { on_attack: x => { const o = x.other; if (!o) return; const d = x.st(o, 'dp'); fixDp(o, d === 0 ? -2 : -Math.abs(d)); } };
 M.U08388 = { on_attack: x => { const o = x.other; if (!o) return; x.add([o], { dp: -1 }); x.fx.bonus += Math.abs(x.self.lv - o.lv); } };
 M.U08389 = { on_attack: x => { x.fx.bonus += x.B.reduce((n, u) => n + Math.max(0, x.st(u, 'dp')), 0); } };
 M.U08390 = { on_attack: x => { const n = Math.ceil(x.A.length / 2); x.me.nextSoul.a.숲 = (x.me.nextSoul.a.숲 || 0) + n; x.me.nextSoul.t += n; } };

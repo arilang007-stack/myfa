@@ -884,4 +884,20 @@ M.M01073 = x => {
   const L = x.me.back[slot]; if (!x.live(e) && L) x.dropLands(x.me, v => v === L, 1);
 };
 
+// 오장원의별: DP(촉나라 아이템이면 AP도) 부호를 마이너스로
+M.E00605 = { on: x => {
+  const u = x.su; if (!u || x.d(u).aff !== '촉나라') return;
+  const mine = x.st(u, 'dp'), neg = v => -Math.abs(v);
+  const hi = x.B.filter(v => x.st(v, 'dp') > mine).slice(0, 2);
+  const lo = u.item && x.S.cards[u.item.id].aff === '촉나라' ? x.B.filter(v => x.st(v, 'dp') <= mine).slice(0, 2) : [];
+  for (const v of hi) x.set([v], { dp: neg(x.st(v, 'dp')) });
+  for (const v of lo) x.set([v], { ap: neg(x.st(v, 'ap')), dp: neg(x.st(v, 'dp')) });
+} };
+// 유황비: 이름이 같은 지형끼리·유닛끼리 센 장수
+M.M01309 = x => {
+  const same = names => names.filter(n => names.indexOf(n) !== names.lastIndexOf(n)).length;
+  const n = same(x.me.back.map(L => x.S.cards[L.id].n)) + same(x.A.map(u => x.d(u).n));
+  if (n) x.hp(x.B, n);
+};
+
 export default M;

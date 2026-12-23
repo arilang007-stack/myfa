@@ -793,3 +793,4 @@ for (const [k, v] of Object.entries(CUSTOM_R1)) CUSTOM[k] = typeof v === 'functi
 for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 복사 일부만 됨
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)
 for (const [k, v] of Object.entries(CUSTOM_R2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack };   // 같은 글(12-23)

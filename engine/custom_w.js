@@ -198,7 +198,7 @@ Object.assign(M, {
     if (n) x.add(x.B.slice(0, 3), { ap: u => -Math.min(n, x.st(u, 'ap')) }); },
   M02993: x => { const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (t) x.status([t], '하급석화', 3); if (!x.A.some(u => x.d(u).race === '아티팩트')) return;
     const c = hu(x, x.me).find(c => x.card(c).race === '아티팩트'); if (c) gear(x, c, '오닉스'); else x.give(x.me, '오닉스'); },
-  M03013: x => { for (const u of x.B) for (const k of ['ap', 'dp']) if (u.sym?.[k] === '▲') u.base[k] = Math.max(0, u.base[k] - 2);
+  M03013: x => { for (const u of x.B) for (const k of ['ap', 'dp']) if (u.sym?.[k] === '▲') u.base[k] -= 2;
     for (const c of hu(x, x.foe)) { const st = String(x.card(c).st).split('/'); ['ap', 'dp'].forEach((k, i) => { if ((c.hsym?.[k] ?? st[i]?.trim()[0]) === '▲') { hadd(c, k, -2); } }); }
     const l = x.srcLv(); x.add(x.A, { ap: l, hp: l }); if (l < 2 && !x.me.back.some(L => sum(Object.values(prodOf(x, L).a)) > 0)) x.addHand(x.me, x.cardAt(selfId(x), l + 1)); },
   M03025: x => { const L = x.foe.back.find(l => neu(x, l) >= 1 && (x.card(l).lp || 0) >= 2); if (L) setNeu(x, L, 0); else x.give(x.me, '기암절벽'); },

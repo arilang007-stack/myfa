@@ -26,7 +26,7 @@ FIX.M03012 = x => {
 // M03013: 효과로 '부여된' ▲도 대상(카드 기본 ▲만 보던 것)
 FIX.M03013 = x => {
   const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
-  for (const u of x.B) for (const k of ['ap', 'dp']) if (symNow(u, k) === '▲') u.base[k] = Math.max(0, u.base[k] - 2);
+  for (const u of x.B) for (const k of ['ap', 'dp']) if (symNow(u, k) === '▲') u.base[k] -= 2;
   for (const c of x.foe.hand.filter(c => c && x.card(c).t === 'U')) { const st = String(x.card(c).st).split('/'); ['ap', 'dp'].forEach((k, i) => { if ((c.hsym?.[k] ?? st[i]?.trim()[0]) === '▲') c.hadd = { ...c.hadd, [k]: (c.hadd?.[k] || 0) - 2 }; }); }
   const l = x.srcLv(); x.add(x.A, { ap: l, hp: l });
   if (l < 2 && !x.me.back.some(L => Object.values((L.prodOv || x.card(L).prod)?.a || {}).reduce((n, v) => n + v, 0) > 0)) x.addHand(x.me, x.cardAt(x.src?.id, l + 1));

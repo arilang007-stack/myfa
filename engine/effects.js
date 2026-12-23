@@ -17,6 +17,7 @@ export function parseStatValue(value) {
     if(parts.length!==2)return null;
     const [k, raw]=parts;
     if (!STATS.includes(k)) return null;
+    if (/^@-\d+$/.test(raw)) { out[k] = { op: '=', v: +raw.slice(1) }; continue; }   // 마이너스 값으로 '설정'(x.set, 12-23)
     const m = raw.match(/^([+\-])?(\d+)$/);
     if (!m||!Number.isSafeInteger(+m[2])) return null;
     out[k] = m[1] ? { op: '+', v: m[1] === '-' ? -+m[2] : +m[2] } : { op: '=', v: +m[2] };
@@ -477,7 +478,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
     phys: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
-    set: (L, spec) => run(L, spec, 'set_stats', kv => kv.map(([k, v]) => `${k}=${Math.max(0, v)}`).join(';')),
+    set: (L, spec) => run(L, spec, 'set_stats', kv => kv.map(([k, v]) => `${k}=${k === 'hp' ? Math.max(0, v) : v < 0 ? '@' + v : v}`).join(';')),
     dmg: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP'; const plan = L.map(u => [u, typeof n === 'function' ? n(u) : n]); for (const [u, v] of plan) if (v > 0 && live(u)) apply(S, H, u, 'deal_damage', `damage=${v};order=${order}`, 'instant', {}); },
     hp: (L, n) => { for (const u of L) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
   };
@@ -918,15 +919,15 @@ function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'deal_damage') {
     const parsed=parseDamage(value);if(!parsed)return;const {n,kind}=parsed;
     if (kind === 'staged3') {                               // 3-23(사용자 확정 12-12 "공방체 단계별 = AP→DP→HP"): AP부터 깎고 남은 만큼 DP, 그다음 HP. ★·▲ 능력치는 안 깎임. 깎인 AP·DP는 그 턴이 끝나면 원래대로
-      const ap = Math.max(0, H.stat(u, 'ap')), toAp = Math.min(ap, n), dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n - toAp);
+      const ap = Math.max(0, H.stat(u, 'ap')), toAp = Math.min(ap, n), dp = H.stat(u, 'dp'), toDp = n - toAp > 0 ? Math.min(dp, n - toAp) : 0;
       if (toAp && symOf(u, 'ap') !== '★' && symOf(u, 'ap') !== '▲') u.apDmg = (u.apDmg || 0) + toAp;
-      if (toDp && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
+      if (toDp > 0 && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
       damageHp(u, n - toAp - toDp);
     } else if (kind === 'staged') {                                // DP부터 깎고 남은 만큼 HP
-      const dp = Math.max(0, H.stat(u, 'dp')), toDp = Math.min(dp, n);
-      if (toDp && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
+      const dp = H.stat(u, 'dp'), toDp = n > 0 ? Math.min(dp, n) : 0;
+      if (toDp > 0 && symOf(u, 'dp') !== '★' && symOf(u, 'dp') !== '▲') u.dpDmg = (u.dpDmg || 0) + toDp;
       damageHp(u, n - toDp);
-    } else if (kind === 'physical') damageHp(u, Math.max(0, n - Math.max(0, H.stat(u, 'dp'))));
+    } else if (kind === 'physical') damageHp(u, n > 0 ? Math.max(0, n - H.stat(u, 'dp')) : 0);
     else damageHp(u, n);
     if (H.stat(u, 'hp') <= 0 && !hpProtected(u)) H.destroy(P, u, 'effect');
     return;

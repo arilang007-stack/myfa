@@ -156,7 +156,7 @@ Object.assign(P_, {
     if (turns) for (const u of x.B.slice(0, n)) { const s = ['하급중독', '중급중독', '상급중독'].findIndex(s => x.has(u, s)); x.status([u], s < 0 ? '하급중독' : s === 0 ? '중급중독' : '상급중독', turns); }
     const [c] = take(x, x.me, named('버섯증식')); if (c) for (const u of x.A.filter(u => x.d(u).race === '머슈룸').slice(0, 2)) equip(x, u, '광분의열매'); },
   M03066: x => { const up = new Set(x.B.filter(u => x.up(u) === 0 && x.st(u, 'hp') >= 5).slice(0, 3)); const plan = x.B.slice(0, 3).map(u => [u, Math.max(1, x.up(u) + (up.has(u) ? 3 : 0) + half(x.colored(u)))]); for (const [u, n] of plan) x.hp([u], n); },
-  M03067: x => { const n = gc(x, x.me, named('풀어택')).length; if (n) add(x, x.B.slice(0, n), { dp: -1 }); const k = take(x, x.foe, d => d.t === 'U', F(x.me).length + F(x.foe).length).length; if (k) x.pool(F(x.foe), k, PHYS); },
+  M03067: x => { const n = gc(x, x.me, named('풀어택')).length; if (n) x.set(x.B.slice(0, n), { dp: -1 }); const k = take(x, x.foe, d => d.t === 'U', F(x.me).length + F(x.foe).length).length; if (k) x.pool(F(x.foe), k, PHYS); },
   M03068: x => { const E = cards(x.foe).slice(0, 2), a = x.A.slice(0, 2); if (E.length < 2 || !a.length || sum(E, o => o.lv) !== sum(a, u => u.lv)) return; a[0].acted = true; x.kill(E); },
   M03069: x => { if (x.turn % 2 === 0) { for (const u of x.B) { const keys = K3.filter(k => u.coin[k]?.op === '-'); if (!keys.length) continue; const n = Math.max(...keys.map(k => u.coin[k].n)); if (n) x.hp([u], n); if (x.live(u)) for (const k of keys) u.mods.push({ s: 'coin_' + k, d: 1, until: 'turn' }); } }
     else { const L = x.A.filter(u => K3.some(k => u.coin[k]) && K3.every(k => u.coin[k]?.op !== '-')); for (const [u, n] of L.map(u => [u, x.coins(u)])) if (n) add(x, [u], { ap: n }); x.coin(L, 1); } },
