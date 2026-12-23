@@ -292,6 +292,12 @@ reg('08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬�
 // 어스마스터·세인트마스터 힘의원천
 const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); } });
 reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));
+// 빛의예지의 핸드 쪽: 적 핸드에서 일반공격이 아닌 첫 유닛의 기술도 일반공격으로(필드 상대는 카드 행). 핸드 카드는 그 턴만이면 효과가 없어 영구로 처리
+reg('08393', { atkSeal: x => {
+  if (x.st(x.self, 'ap') < 1) return;
+  const special = h => h && x.card(h).t === 'U' && !/^(일반공격)?$/.test(h.gsk?.name ?? x.card(h).sk ?? '');
+  const h = x.foe.hand.find(special); if (h) h.gsk = { name: '일반공격', rows: [], atk: true, left: null, src: null };
+} });
 
 // 루스: 홀리인첸트 해제 → 시크릿 상태 8종 중 1종 3턴
 const SECRET = ['응축', '테이밍', '아스지어', '제물', '트랜지션', '상승', '그로잉', '새크리파이스'];
