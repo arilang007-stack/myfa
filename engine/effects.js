@@ -2591,7 +2591,7 @@ const STATUS = {
   업화: { fn: ({ u, add }) => { if (u.kills) add('hp', -2 * u.kills); } },
   폭주: { fn: ({ u, add }) => { const n = Math.abs(4 - (u.kills || 0)); add('ap', n); add('hp', n); } },
   천벌: { fn: ({ H, u, add }) => { const k = u.kills || 0; if (k > 1) for (const st of STATS) { const v = H.stat(u, st); if (v > 0) add(st, Math.ceil(v / k) - v); } } },
-  키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1]][Math.min(4, Math.max(1, s.left)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
+  키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]][Math.min(9, Math.max(1, s.left)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
   중급광폭화: { dynamic: 'kills', skill: '광분공격' },
   라이즈업: { skill: '라이즈업' },
   야수화: { ability: '야수' }, 마법화: { ability: '마법' },
