@@ -722,7 +722,7 @@ export const CUSTOM = {
   M00140: x => { if (x.empty(x.foe) >= 3) x.make('산불', 'empty', 1, false, x.foe.i); },
   M00161: x => { const metal = c => x.card(c).at === '금속', n = x.me.back.filter(metal).length; if (!n) return; x.make('농민', 'next', n); x.dropLands(x.me, metal, n); for (let i = 0; i < n; i++) x.newLand(x.me, '메마른대지'); },
   M00162: x => { const L = x.A.filter(u => u.item); for (const u of L) x.breakItem(u); if (L.length) x.make('아이언골렘', 'next', L.length); },
-  M00163: x => { const e = x.empty(x.me); if (!e || x.me.grave.length < 3 * e) return; x.burn(x.me, () => true, 3 * e); x.make('스컬기마병', 'next', e); },
+  M00163: x => { const e = x.me.field.filter((u, i) => !u && i > (x.mslot ?? -1)).length; if (!e || x.me.grave.length < 3 * e) return; x.burn(x.me, () => true, 3 * e); x.make('스컬기마병', 'next', e); },
   M00164: x => { let e = x.empty(x.me); for (const h of x.me.hand.filter(Boolean)) { const d = x.card(h); if (e > 0 && d.t === 'U' && d.lv <= 2 && x.summonAt(h.id, 'next')) { x.me.hand[x.me.hand.indexOf(h)] = null; e--; } } },
   M00197: x => { const n = x.hand(x.me).filter(d => d.t === 'L').length; if (!n) return; x.make('머드크립터', 'next', n); x.discard(x.me, d => d.t === 'L'); },
   M00203: x => { const n = x.A.length, old = x.A; if (!n) return; const k = x.make('데몬', 'last', n); if (k) x.hp(old, k + 1); },

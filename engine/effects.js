@@ -2064,8 +2064,9 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (triggers.includes(t) && (t === 'on_kill' || t === 'on_destroy' ? phase === null : phase === at))
       unitCustom(S, H, g.from, me.owner, f, { self: me, killer: t === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why, src: g.from });
   }
+  let selfSeal;   // 같은 기술의 '자신과 상대' 봉인: 자신이 먼저 봉인돼도 상대 행은 실행(비아르트)
   for (const row of rows) {
-    if (me.sealed) return;                                        // 앞에서 봉쇄됨
+    if (me.sealed && !(row[3] === 'replace_skill' && row[6] === selfSeal)) return;   // 앞에서 봉쇄됨
     if (row[3] === 'apply_status' && muted(me, me.card.id)) continue;
     const R = combatRule(row);
     if (typeof R === 'string') { if (phase === 'seal' || phase === null) H.ev({ e: 'skip', id: me.card.id, eff: row[6], op: row[3], why: R }); continue; }
@@ -2078,6 +2079,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     c.eid = row[6];
     if (!R.atoms.every(a => a.f(c))) continue;
     c.eid = row[6]; c.src = (S.effects[sid] || []).includes(row) ? sid : me.item && me.item.id;
+    if (row[3] === 'replace_skill' && row[2] === 'self') selfSeal = row[6];
     if (R.make) { const n = R.make(c, me, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n }); continue; }
     if (R.hand) { const L = handTargets(S, me.owner, R.target, row[3], h => R.tfs.every(a => a.tf(c, h))); for (const h of L) R.run(c, h, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: L.length }); continue; }
     let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
@@ -2282,7 +2284,8 @@ export function initCards(cards, effects = null) {
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
     let m;
     if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }
-    else if (r[0] === 'on_summon' && r[3] === 'equip_card' && /^성장 유닛; \d+턴째; 기존 아이템 미장착$/.test(r[1]) && (m = r[4].match(/^item=([^;]+);turn=(\d+);filter=기존 아이템 미장착 시$/))) { r[1] = `현재 턴 ≥ ${m[2]}; 핸드에서 소환`; r[3] = 'equip_rule'; r[4] = 'item=' + m[1]; r[5] = 'instant'; }
+    else if (r[0] === 'on_summon' && r[3] === 'equip_card' && /^성장 유닛; \d+턴째; 기존 아이템 미장착$/.test(r[1]) && (m = r[4].match(/^item=([^;]+);turn=(\d+);filter=기존 아이템 미장착 시$/))) { r[1] = `현재 턴 ≥ ${m[2]}; 핸드에서 소환`; r[3] = 'equip_rule'; r[4] = 'item=' + m[1]; r[5] = 'instant';
+      if (!effects[k].some(x => x[0] === 'turn_start' && x[3] === 'equip_rule')) effects[k].push(['turn_start', `턴=${m[2]}`, 'self', 'equip_rule', 'item=' + m[1], 'instant', r[6], '']); }   // 필드에서 4턴을 맞은 경우(섀도우울프·페어닉스)
   }
   if (effects) for (const k in effects) for (const r of effects[k]) if (r[0] === 'on_destroy' && r[1] === 'Lv2 이하의 적 파괴시' && r[3] === 'modify_stats') { r[0] = 'on_kill'; r[1] = '적 레벨 ≤ 2'; }   // 컨슘은 적 파괴시
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 글의 '상대 (유닛)'은 전투 상대인데 행의 대상이 적 1번·적 전체인 것 (A2 점검)

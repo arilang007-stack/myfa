@@ -5514,4 +5514,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     if (made) eq('만든 흑광의검 +2/+1/0', got, [2, 1, 0]); else eq('원래 흑광의검은 자기 수치', got[0], 3);
   } }
 
+// 12-24 2차 점검: 비아르트 양쪽 봉인 행, 4턴 성장 유닛의 필드 장착, 광기의암살자 감소 대상
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const F = Object.fromEntries(['U06612', 'U06613', 'U06267'].map(k => [k, E[k].map(r => [...r])])); initCards({}, F);
+  eq('섀도우울프·페어닉스 4턴 행', ['U06612', 'U06613'].map(k => F[k].some(r => r[0] === 'turn_start' && r[3] === 'equip_rule')), [true, true]);
+  eq('광기의암살자 감소는 상대 유닛', F.U06267.filter(r => r[3] === 'modify_stats' && r[0] === 'on_attack')[0][2], 'opponent'); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
