@@ -6,7 +6,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
+         giveStatus, deckInit, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -403,6 +403,7 @@ function fireMagic(S, P, m) {
   P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
   runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
+  magicUsed(S, hooks(S), P.i, m.card);
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),

@@ -70,6 +70,7 @@ import CUSTOM_FTa from './custom_fta.js';
 import CUSTOM_V2 from './custom_v2.js';
 import CUSTOM_V1 from './custom_v1.js';
 import CUSTOM_GR2 from './custom_gr2.js';
+import CUSTOM_GR1 from './custom_gr1.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
 
@@ -783,5 +784,6 @@ CUSTOM.M00498 = x => {
   for (let i = 0; i < Math.floor(n / 3); i++) { const F = () => x.S.players[x.me.i].field.filter(Boolean), before = new Set(F()); x.make('스웜', 'last', 1); const u = F().find(u => !before.has(u)); if (u && !u.item) x.equip(u, item); }
 };
 for (const [k, v] of Object.entries(CUSTOM_GR2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, v] of Object.entries(CUSTOM_GR1)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 복사 일부만 됨
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)

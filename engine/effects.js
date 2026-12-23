@@ -492,6 +492,11 @@ function statusHook(S, H, u, s, key) {
   const r = unitCustom(S, H, s.src, u.owner, f, { self: u, unit: u, src: s.src, sourceCard: u.card.id === s.src ? u.card : undefined, stName: s.name, state: s });
   return r === 'table' ? r : r !== false;
 }
+// 마법 발동 뒤: 히어로 능력 등이 걸어 둔 '이번 턴 마법 사용 시' 처리(P.magicHook = {turn, id}, CUSTOM[id].onMagic)
+export function magicUsed(S, H, owner, card) {
+  const h = S.players[owner].magicHook, f = h && h.turn === S.turn && CUSTOM[h.id]?.onMagic;
+  if (f) unitCustom(S, H, h.id, owner, x => f(x, card), { src: h.id });
+}
 function unitCustom(S, H, cardId, owner, f, ctx) {
   const x = customApi(S, H, owner, 'n_turns:1', S.cards[cardId]?.t === 'U' ? { ...ctx, unitSrc: cardId } : ctx);
   x.stName = ctx.stName; x.state = ctx.state;
@@ -3137,6 +3142,7 @@ function upkeepArg(v) {
   return m ? { d: +m[1], min: m[3] ? +m[3] : 0 } : null;
 }
 export function shadowCost(S, u, k) {
+  const dyn = CUSTOM[u.card.id]?.shadowCost?.(S, u, k); if (dyn) return dyn;   // 능력치에 따라 비용이 달라지는 섀도우(미지의여왕)
   const sh = S.ab[u.card.id].sh[k], n = (u.shUse && u.shUse[k]) || 0;
   if (!sh.c) return null;
   const b = sh.c.b + (sh.inc ? sh.inc.b * n : 0), o = sh.c.o + (sh.inc ? sh.inc.o * n : 0);
