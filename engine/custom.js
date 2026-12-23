@@ -1,3 +1,4 @@
+import CUSTOM_Q2 from './custom_q2.js';
 import CUSTOM_R2 from './custom_r2.js';
 // 3-54: 문장이 한 장뿐인 마법은 카드별로 직접 구현. x = effects.js가 만드는 도우미
 // A/B 아군·적 필드 유닛(앞부터), kill 파괴, hp/dmg 피해, add 증감, set 지정(값이 함수면 유닛별, 적용 전에 모두 계산)
@@ -794,3 +795,4 @@ for (const k of ['M01262', 'M01475', 'M01995']) delete CUSTOM[k];   // 기술 �
 delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(일부 구현)
 for (const [k, v] of Object.entries(CUSTOM_R2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack };   // 같은 글(12-23)
+for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
