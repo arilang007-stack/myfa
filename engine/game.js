@@ -179,6 +179,10 @@ function makeUnit(S, P, card, slot) {
 }
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
 function handExtras(S, u, card) {
+  if (card.turnGift) {                                             // 핸드 카드에 그 턴만 준 AP·기술(저격표식)
+    const g = card.turnGift; delete card.turnGift;
+    if (g.turn === S.turn) { u.mods.push({ s: 'ap', d: g.ap, until: 'turn' }); u.xsk = [...(u.xsk || []), g.skill]; }
+  }
   if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
   if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }

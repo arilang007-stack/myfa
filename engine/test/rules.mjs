@@ -5395,4 +5395,25 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   CUSTOM.M00417({ A, B: [B[0]], live: () => true, st: (u, k) => u.v[k], kill: () => {} });
   eq('동등한힘: 평균은 올림', A[0].mods.map(m => [m.s, m.set]), [['ap', 2], ['dp', 0], ['hp', 1]]);
 }
+// ---------- 12-23 사용자 답 ----------
+{ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
+  const C = rd('cards.json'), FX = rd('effects.json'); initCards(C, FX);
+  const { runEffects } = await import('../effects.js'); const { hooks } = await import('../game.js');
+  const id = (n, t) => Object.keys(C).find(k => C[k].n === n && C[k].t === t);
+  const S = newGame({ cards: C, effects: FX, decks: [Array(40).fill('L00071'), Array(40).fill('L00071')], seed: 3 }); S.effects = FX;
+  const [P, Q] = S.players, run = m => runEffects(S, hooks(S), m, 0, ['activated'], { src: m });
+  P.hand = [{ id: id('스퀘어가드', 'U'), k: 1 }, { id: 'L00071', k: 2 }, null, null, null, null];
+  Q.hand = [{ id: id('티니아', 'U'), k: 3 }, null, null, null, null, null]; P.lp = 2;
+  run('M00800');
+  eq('대륙변경: 지형 빼고 맞바꿈·레벨 유지·LP-2', [P.hand[0].id, Q.hand[0].id, P.hand[0].lvOv, P.hand[1].id, P.lp], [id('티니아', 'U'), id('스퀘어가드', 'U'), C[id('스퀘어가드', 'U')].lv, 'L00071', 0]);
+  const unit = (cid, o, slot) => (S.players[o].field[slot] = { kind: 'U', card: { id: cid, k: S.uid++ }, slot, owner: o, base: { ap: 2, dp: 0, hp: 20 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, acted: false, lv: C[cid].lv, kills: 0, summonTurn: 0 });
+  const jo = Object.keys(C).find(k => C[k].t === 'U' && C[k].sk === '조롱공격'), big = Object.keys(C).find(k => C[k].t === 'U' && C[k].lv === 5 && Object.values(C[k].cost?.a || {})[0] === 2);
+  unit(jo, 0, 0); const e = unit(big, 1, 0);
+  run('M01217');
+  eq('공연의대가: 적 무소울 3 이동·HP 3 데미지', [e.lv, stat(e, 'hp')], [2, 17]);
+  P.field = [null, null, null, null, null]; Q.field = [null, null, null, null, null]; P.hand = [null, null, null, null, null, null];
+  const s = unit(id('스퀘어서번트', 'U'), 0, 0);
+  run('M03158');
+  eq('저격표식: 교체 대상이 없어도 AP+2·패황의발호', [stat(s, 'ap'), s.xsk?.map(k => k.name)], [4, ['패황의발호']]);
+}
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

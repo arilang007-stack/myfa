@@ -900,4 +900,52 @@ M.M01309 = x => {
   if (n) x.hp(x.B, n);
 };
 
+// ---------- 12-23 사용자 답으로 구현 ----------
+// 대륙변경: 지형을 뺀 양쪽 핸드 카드를 앞에서부터 LP 수만큼 1:1로 맞바꿈, 각 자리의 레벨·소환 소울은 유지, 그다음 LP-2
+M.M00800 = x => {
+  const pick = P => P.hand.map((c, i) => [c, i]).filter(([c]) => c && cd(x, c).t !== 'L').slice(0, Math.max(0, x.me.lp));
+  const A = pick(x.me), B = pick(x.foe);
+  const keep = c => ({ lvOv: lv(x, c), lvPerm: true, costOv: c.costOv || cd(x, c).cost || { a: {}, t: lv(x, c) } });
+  for (let i = 0; i < Math.min(A.length, B.length); i++) {
+    const [a, s] = A[i], [b, t] = B[i], ka = keep(a), kb = keep(b);
+    x.setHand(x.me, s, { ...b, ...ka }); x.setHand(x.foe, t, { ...a, ...kb });
+  }
+  x.me.lp = Math.max(0, x.me.lp - 2);
+};
+// 공연의대가: 조롱공격 아군과 마주 보는 적의 무소울(유지비)을 그 아군에게 이동(적 레벨 최소 1), 옮긴 수만큼 적 HP 데미지. 그 턴만
+M.M01217 = x => {
+  const soul = u => u.soulOv || (u.ncs ? { a: {}, t: x.d(u).cost?.t || 0 } : u.card.costOv || x.d(u).cost) || { a: {}, t: 0 };
+  const move = (u, n) => { const k = soul(u); x.soulTurn(u, { a: { ...k.a }, t: k.t + n }); if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(0, u.lv + n); };
+  for (const a of x.A.filter(u => x.skill(u) === '조롱공격')) {
+    const e = x.B.find(u => u.slot === a.slot);
+    if (!e) continue;
+    const k = soul(e), n = Math.min(k.t - sum(Object.values(k.a)), k.t - 1);
+    if (n <= 0) continue;
+    move(e, -n); move(a, n); x.hp([e], n);
+  }
+};
+// 저격표식: 적의 아이템 없는 유닛 1·아이템 장착 유닛 1을 스퀘어맨으로 교체(원래 카드는 아군 핸드에 NCS소울로).
+// 그 뒤 아군 핸드/필드의 '스퀘어' 유닛에게 패황의발호와 AP+2(그 턴) — 교체 대상이 없어도 발동(사용자 확정)
+M.M03158 = { skills: { 패황의발호: { on_attack: x => {
+  if (!(x.ap >= 1) || !x.other) return;
+  const n = ['패황의철장갑', '패황의갑주', '패황의망토', '패황의대부', '패황의전투마', '패황의석궁', '패황의투구'][Math.min(7, Math.max(1, x.other.lv)) - 1];
+  x.equip(x.self, x.idOf(n, 'I'));
+} } }, activated: x => {
+  const sq = c => cname(x, c).includes('스퀘어');
+  if (!units(x.me).some(u => uname(x, u).includes('스퀘어')) && !hu(x, x.me).some(sq)) return;
+  const id = find(x, '스퀘어맨');
+  for (const u of [x.B.find(u => !u.item), x.B.find(u => u.item)]) {
+    if (!u || !id) continue;
+    const old = u.card;
+    x.morphTo(u, id);
+    const k = old.costOv || cd(x, old).cost || { a: {}, t: cd(x, old).lv || 0 };
+    x.addHand(x.me, { ...old, k: x.S.uid++, made: true, costOv: { a: {}, t: k.t } });
+  }
+  const L = x.A.filter(u => uname(x, u).includes('스퀘어'));
+  const gift = { name: '패황의발호', from: 'M03158', turn: true };
+  for (const u of L) u.xsk = [...(u.xsk || []).filter(s => s.name !== gift.name), { ...gift }];
+  x.add(L, { ap: 2 });
+  for (const c of hu(x, x.me).filter(sq)) c.turnGift = { turn: x.S.turn, ap: 2, skill: { ...gift } };
+} };
+
 export default M;
