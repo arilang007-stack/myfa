@@ -5,7 +5,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
+         giveStatus, deckInit, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -28,6 +28,7 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
     shuffled: false, placed: false, hero: [],                // hero = 히어로 능력 [{n, c 카운터, card, need}] 최대 3종
   }));
   for (const P of S.players) P.deck0 = P.deck.length;
+  for (const P of S.players) for (const c of P.deck) deckInit(S, c);   // 덱에 들어갈 때 정해지는 값(랜덤 레벨 등)
   S.attacker = rng.int(2);           // 첫 공격자 랜덤
   for (const P of S.players) openingHand(S, P);
   startTurn(S);
@@ -162,6 +163,8 @@ function makeUnit(S, P, card, slot) {
   if (card.hset) Object.assign(u.base, card.hset);                 // 기본 능력치 교체(기호와 무관)
   for (const k in card.hadd || {}) u.base[k] = Math.max(0, u.base[k] + card.hadd[k]);
   if (card.hup) u.upd = card.hup;
+  if (card.plain) u.sealed = 'perm';                            // 특수기술이 일반공격으로 바뀐 카드
+  if (card.hpT) u.base.hp = S.turn % 10;                        // 핸드에서 받은 HP 'T' 표기(소환 턴의 일의 자리)
   if (card.noShadow) u.shGone = [0, 1, 2, 3];
   if (card.hkills) { u.kills = card.hkills; delete card.hkills; }     // 핸드에서 받은 킬수
   for (const k of ['raceOv', 'affOv', 'atOv']) if (card[k]) u[k] = card[k];   // 핸드 카드의 바뀐 종족·소속·속성
@@ -203,6 +206,7 @@ function flip(S, u, rate) {
 function destroy(S, P, u, why, by = null) {
   if (P.field[u.slot] !== u) return;
   P.field[u.slot] = null; P.grave.push(u.card); u.dead = true;
+  u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
   if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
   synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
@@ -469,6 +473,7 @@ function battle(S) {
     fight(S, A, u, D, d, rate);
     if (A.field[s] === u) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
   }
+  S.window = null;
   ev(S, { e: 'phase', phase: 'battleEnd' });
 }
 
@@ -478,8 +483,10 @@ const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 function fight(S, A, u, D, d, rate) {
   u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
   ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
+  for (const x of [u, d]) x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
+  S.window = alive(S, d) ? d : null;                          // 살아남은 방어 유닛은 전투창에 남음
   for (const x of [u, d]) delete x.flips;                      // 코인 결과만 지움. 기술 변화는 다음 턴에 원상복구(12-18 사용자)
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술

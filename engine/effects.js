@@ -432,6 +432,7 @@ function customApi(S, H, owner, dur, ctx = {}) {
     // 건 카드(src)를 남겨 상태를 검: 그 카드의 states 정의가 쓰임
     bestow: (L, name, turns, src) => { for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, null); },
     handCoin: h => ({ ...unitStats(S.cards[h.id], { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).coin, ...h.hcoin }),
+    symOf: (u, k) => symOf(u, k),
     skillEntry: name => { const L = skillLib(S).m[name]; return L ? { name, rows: L.rows, atk: L.atk, left: Infinity, src: null } : null; },
     prod: L => L.prodOv || S.cards[L.id].prod || { a: {}, t: 0 },
     // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
@@ -569,7 +570,7 @@ function itemSkills(S, me, rows) {
     for (const k of keys) list.push({ id, f: code[k], trigger: ITEM_KEYS[k][0], phase: ITEM_KEYS[k][1] });
   };
   if (g?.by) take(CUSTOM[g.by]?.skill, g.by, 'atk');
-  if (iid && CUSTOM[iid]) for (const side of ['atk', 'def']) {
+  if (iid && CUSTOM[iid] && !me.item.noSkill) for (const side of ['atk', 'def']) {
     const covered = g && g.src !== iid && (g.both || (g.atk ? 'atk' : 'def') === side);   // 다른 곳에서 얻은 기술이 우선
     if (!covered) take(CUSTOM[iid], iid, side);
   }
@@ -1939,7 +1940,7 @@ function buildRule(row) {
 // 유닛의 지금 기술 행: 기술 봉쇄면 없음, 아이템에 공격(방어)기술이 있으면 유닛의 공격(방어)기술을 대체 (기본룰 ②)
 export function skillRows(S, u, triggers) {
   if (u.sealed || u.st?.some(s=>s.name==='망각') || !S.effects) return [];
-  let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item && !CUSTOM[u.item.id]?.noSkill ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
+  let own = (S.effects[u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item && !CUSTOM[u.item.id]?.noSkill && !u.item.noSkill ? (S.effects[u.item.id] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
   const g=u.gsk?.name==='일반방어'&&u.gsk.src&&u.gsk.src!==u.item?.id?null:u.gsk;
@@ -2098,6 +2099,14 @@ export function synergy(S, H) {
     u.coinAdd[m.s.slice(5)]+=m.d;
   }
   auras(S, H, all);
+  // 카드에 붙은 오라: aura4 = 4차 강화(자신 외 아군: 백필드 꽉 참 AP/HP+1, 짝수 HP+2, 홀수 AP+2), lead = 리더쉽오오라(자신 제외 같은 소속 AP/HP+1)
+  for (const v of all) {
+    const P = S.players[v.owner], add = (k, d) => v.mods.push({ s: k, d, until: 'syn', src: 'syn' });
+    if (!v.card.aura4 && all.some(u => u !== v && u.owner === v.owner && u.card.aura4)) { const n = P.back.length; if (n >= S.opt.backfield) { add('ap', 1); add('hp', 1); } else add(n % 2 ? 'ap' : 'hp', 2); }
+    for (const u of all) if (u !== v && u.owner === v.owner && u.card.lead) { const a = S.cards[u.card.id].aff; if (a && a !== '없음' && (v.affOv ?? S.cards[v.card.id].aff) === a) { add('ap', 1); add('hp', 1); } }
+  }
+  // 카드에 저장한 유닛 상성(물방울속진실 등): 상대 카드가 아군 필드에 있으면 공방체+n
+  for (const u of all) for (const p of u.card.pair || []) if (all.some(v => v !== u && v.owner === u.owner && v.card.k === p.k)) for (const k of STATS) u.mods.push({ s: k, d: p.n, until: 'syn', src: 'syn' });
   for (const u of all) if (u.aura) {
     for (const m of u.aura.mods) u.mods.push({ ...m });
     u.synRate += u.aura.rate;
@@ -2989,6 +2998,9 @@ function createCard(S, H, owner, target, value, ctx) {
   H.summon(P, id, slot, { stun: /행동불능/.test(value), ncs: !!pool });
   return 1;
 }
+
+// 덱에 들어갈 때 카드 직접 코드(onDeck)가 있으면 실행
+export function deckInit(S, card) { const f = CUSTOM[card.id]?.onDeck; if (f) f(card, S.rng, S.cards[card.id]); }
 
 // ======================= 3-5단계: 유닛의 필드 오라 (passive, 필드에 있는 동안) =======================
 // synergy()를 부를 때마다 처음부터 다시 계산(조건·대상이 바뀌면 바로 반영). 능력치 변화만 지원(modify_stats, 더하기).
