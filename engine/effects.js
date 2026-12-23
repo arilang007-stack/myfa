@@ -63,6 +63,8 @@ const ST_T = ['on_status_start', 'on_status_end'];                // 상태를 �
 const RUN_BY = { M: ['activated', ...ST_T], I: ['passive', 'on_equip', ...COMBAT_T, ...ST_T, ...TICK], U: ['on_summon', ...COMBAT_T, ...ST_T, ...TICK], E: ['on_enchant', ...ST_T], L: [...TICK] };
 function canonicalEffectRow(row){
   const [tr,cond,target,op,value]=row;
+  // 계정 레벨은 최고 레벨로 봄(12-23 사용자): 51 이상 조건은 항상 참
+  if(tr==='activated'&&cond==='계정 레벨≥51'&&op==='destroy')return [tr,'',target,op,'count=1;order=front_to_back',...row.slice(5)];
   if(tr==='on_enchant'&&target==='slot_unit'&&op==='grant_skill'&&cond==='미보유'&&value.startsWith('skill='))return [tr,'미보유 '+value.slice(6),...row.slice(2)];
   if(tr==='on_enchant'&&target==='slot_unit'&&op==='replace_skill'&&cond==='이미 장거리'&&value==='skill=포인트블랭크')return [tr,cond,target,'grant_skill',...row.slice(4)];
   if(tr==='activated'&&!cond&&['enemy_field_unit_1','ally_field_unit_2','ally_field_unit_3'].includes(target)&&op==='set_stats'&&value==='ap,dp,hp=아군 유닛 1과 동일'&&row[5]==='n_turns:1')

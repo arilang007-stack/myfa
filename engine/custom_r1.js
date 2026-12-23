@@ -922,3 +922,16 @@ full('07707', {
   shadow: [x => { if (units(x.foe).some(isFollower)) return false; const t = units(x.foe).find(u => u.lv >= 2); if (!t) return false; x.grantOwn([t], '추종자', true, 1); }],
   skills: { 추종자: { on_attack_seal: x => { if (x.other && x.d(x.other).aff === '로드') x.set([x.self], { ap: 0, dp: 0 }); } } },
 });
+
+// ======================= 레벨시너지 (계정 레벨 최고 = 71 이상: AP/HP -1, 12-23 사용자) =======================
+// 2차 강화는 카드의 turn_start 소울 행을 secondBoost가 처리한다.
+reg('07272 07273 07274 07275 07276 07277 07278', {
+  skipRow: r => r[0] === 'on_status_start',
+  on_summon: x => x.status([x.self], '레벨시너지', Infinity),
+  statuses: { 레벨시너지: { on: x => {
+    const u = x.self; u.forbidden = !x.pureSoul(u.atOv || x.d(u).at);
+    if (u.forbidden) { u.card.noEnh = true; x.grant([u], '일반공격', 'permanent'); if (u.gsk) u.gsk.forbid = true; }
+    else if (u.gsk?.forbid) u.gsk = null;
+    if (!u.lvSyn) { u.lvSyn = true; x.addT([u], { ap: -1, hp: -1 }, 'permanent'); }
+  } } },
+});
