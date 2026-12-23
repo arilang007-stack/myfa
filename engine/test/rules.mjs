@@ -79,12 +79,16 @@ for (const [a, want] of [['A3', ['1:방2', '0:공3']], ['A2', ['0:공2', '1:방2
   act(S, { t: 'ready' }); act(S, { t: 'ready' });
   const t2 = S.log.filter(e => e.e === 'enchant').slice(1).map(e => T[e.id].n);
   eq('2턴: E1·E2 발동', t2.sort(), ['내칸2공방', '적칸1공격'].sort());
-  eq('E1 유지턴 2 → 2턴 끝 소각(깐 사람 소각장)', [S.players[1].ench[0].length, S.players[0].grave.length], [0, 2]); }
+  eq('E1(공격용) 방어턴엔 안 줄어 2턴 끝에 1턴 남음', S.players[1].ench[0].map(e => e.keep), [1]);
+  for (let i = 0; i < 4; i++) { S.players[0].field = S.players[0].field.map(() => null); S.players[1].field = S.players[1].field.map(() => null); act(S, { t: 'ready' }); }
+  eq('E1 두 번째 발동 턴 끝에 소각(깐 사람 소각장)', [S.players[1].ench[0].length, S.players[0].grave.some(c => c.id === 'E1')], [0, true]); }
 // 유지비 못 내면 그 배틀 작동 안 함, 파괴 안 됨
 { const S = setup(['E1']); act(S, { t: 'enchant', h: 0 }); S.players[0].back = [];
   for (let i = 0; i < 4; i++) act(S, { t: 'ready' });
   eq('못 냄 → 작동 안 함', S.log.filter(e => /^enchant(Idle|Upkeep)?$/.test(e.e)).map(e => e.e), ['enchantUpkeep', 'enchantIdle']);
-  eq('파괴 안 되고 유지턴만 줄어 소각', S.log.filter(e => e.e === 'enchantEnd').length, 1); }
+  eq('파괴 안 되고 유지턴만 줄어듦', S.players[1].ench[0].map(e => e.keep), [1]);
+  for (let i = 0; i < 4; i++) act(S, { t: 'ready' });
+  eq('유지턴 다 되면 소각', S.log.filter(e => e.e === 'enchantEnd').length, 1); }
 
 // 아이템 장착 계열: 같은 계열끼리, 만능은 모두, 둘 겹친 카드는 하나라도 맞으면
 eq('계열 같음', canEquip({ eq: ['장비'] }, { eq: ['장비'] }), true);

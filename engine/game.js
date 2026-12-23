@@ -388,10 +388,10 @@ function enchantStart(S) {
 }
 // 인첸트 효과문의 '아군' = 상대 필드에 까는(칸=적) 카드는 깔린 쪽(12-24 사용자 확정), 내 필드용 카드는 깐 사람
 const enchSide = (S, F, e) => C(S, e.card).side === 'foe' ? F.i : e.owner;
-// 유지턴은 칸의 모든 인첸트(아래 것 포함)가 매 턴 끝에 1씩 줄고, 0이면 깐 사람의 소각장으로
+// 유지턴은 자기 발동 시점의 턴(깔린 쪽 기준 공격/방어턴, 공방은 매 턴)이 끝날 때만 1씩 줄고(아래 깔린 것·유지비 못 낸 것도), 0이면 깐 사람의 소각장으로 (12-10 확정, 12-24 재확인)
 function enchantTick(S) {
   for (const F of S.players) F.ench.forEach((st, slot) => {
-    for (const e of st) e.keep -= 1;
+    for (const e of st) if (timingOk(Ct(S, e.card), role(S, F.i))) e.keep -= 1;
     for (const e of st.filter(x => x.keep <= 0)) {
       S.players[e.owner].grave.push(e.card);
       const tm = e.card.tmEnch ? e.card.tmOv : null;           // 인첸트가 스스로 바꾼 발동 시점: 소각장에 가면 원래대로
