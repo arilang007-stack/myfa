@@ -241,7 +241,7 @@ champion('07125', {
       return;
     }
     const n = Math.min(4, (x.self.kills || 0) + 2); x.add([x.self], { ap: n, hp: n });
-    x.grantOwn([x.self], '어둠의부름', true, Infinity); x.self.darkSkip = true;   // 바꾼 그 처치에는 발동 안 함
+    x.grantOwn([x.self], '어둠의부름'); x.self.darkSkip = true;   // 바꾼 그 처치에는 발동 안 함
   },
   skills: { 어둠의부름: { on_kill: x => {
     if (x.self.darkSkip) { delete x.self.darkSkip; return; }
@@ -295,7 +295,7 @@ champion('07130', { on_kill: x => {
   const L = B.slice(0, 5).find(other), named = L || B.find(other);
   if (named) { const n = Math.ceil(x.nlen(x.card(named)) / 2); x.add([x.self], { ap: n, hp: n }); }
   if (L) { x.swapLand(x.foe, x.card(L).n, '가뭄든황무지'); delete L.prodOv; }
-  x.grant([x.self], '돌진공격'); if (x.self.gsk?.name === '돌진공격') x.self.gsk.left = Infinity;
+  x.grant([x.self], '돌진공격');   // 지속 표기 없음 → 그 턴만
 } });
 // 프링콘: 평화의갈구
 champion('07131', { on_kill: x => {

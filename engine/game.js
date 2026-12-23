@@ -426,7 +426,7 @@ function fxSummon(S, P, id, slot, o = {}) {
 // 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 행동 여부 유지). 아이템은 없어짐 → 소각장(사용자 12-18)
 export function fxTransform(S, u, id) {
   const P = S.players[u.owner];
-  if (P.field[u.slot] !== u) return;
+  if (P.field[u.slot] !== u || CUSTOM[u.card.id]?.noMorph) return;   // noMorph: 다른 카드로 변경되지 않는 유닛
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
     P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn };
