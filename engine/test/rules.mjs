@@ -5628,4 +5628,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const f = n => { const S = C.scene({ F: [[{ id: 'U08395' }], []], grave: [[], ['U08403', 'U08404']] }), P = S.players[0]; P.soul = { a: {}, t: n }; S.phase = 'atk'; const can = C.legalActions(S).some(a => a.t === 'shadow'); if (can) C.act(S, { t: 'shadow', slot: 0, k: 0 }); return [can, P.soul.t, P.field.filter(u => u && u.card.id !== 'U08395').length]; };
   eq('기계신의등장 소울 2면 못 씀', f(2)[0], false); eq('기계신의등장 ○○○', f(3), [true, 0, 2]); }
 
+// 12-24 사용자 확정: 사열식은 실제로 나온 수로 2 이하 판정
+{ const C = await import('../../tools/check2/core.mjs'); const g = C.dummy({ aff: '가드' }), e = C.dummy();
+  const f = (n, fill) => { const S = C.scene({ hand: [['M03527', ...Array(n).fill(g)], []], F: [Array(fill).fill({ id: e }), []] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: fill }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); const L = S.players[0].field.filter(u => u && C.cards[u.card.id].n === '세인트가디언'); return [L.length, L.filter(u => u.st?.some(s => s.name === '중급생명회복')).length]; };
+  eq('사열식', [f(2, 0), f(3, 0), f(4, 3)], [[2, 2], [3, 0], [2, 2]]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

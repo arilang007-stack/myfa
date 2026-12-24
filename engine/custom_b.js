@@ -434,7 +434,7 @@ const CARDS = {
   M03518: x => { const zero = l => x.card(l).lp === 0; if (x.foe.back.some(zero)) return x.dropLands(x.foe, zero, 1); const i = x.me.hand.findIndex(Boolean); if (i >= 0) x.setHand(x.me, i, x.cardAt(x.idOf('달토끼', 'U'), 1, true)); },
   M03522: x => { const a = x.A.find(u => x.d(u).race === '뮤턴트'); if (!a || !x.handEmpty(x.me)) return; const card = a.card; x.toHand([a]); if (x.live(a)) return; upSoul(x, card);
     x.make('청홍의불꽃', 'next', 1); x.make('괴력발산', 'next', 1); },
-  M03527: x => { const n = HF(x).filter(d => d.aff === '가드').length, L = []; for (let i = 0; i < n; i++) { const u = bornN(x, '세인트가디언', 'last'); if (u) L.push(u); } if (n <= 2) x.status(L, '중급생명회복', 2); },
+  M03527: x => { const n = HF(x).filter(d => d.aff === '가드').length, L = []; for (let i = 0; i < n; i++) { const u = bornN(x, '세인트가디언', 'last'); if (u) L.push(u); } if (L.length <= 2) x.status(L, '중급생명회복', 2); },
   M03535: x => { const i = x.me.hand.findIndex(Boolean); if (i < 0) return; const id = x.idOf('이르베브', 'U'); x.setHand(x.me, i, x.cardAt(id, 2, true));
     const L = x.B.slice(0, 3); x.hp(L, 2); x.set(L, { dp: 0 }); x.symbol(L, 'dp=▼0'); },
   M03540: x => { x.status(x.A.filter(u => x.eq(u, '장비')), '만취', 1); x.status(x.B, '만취', 4); const n = [...x.A, ...x.B].filter(u => x.has(u, '만취')).length;
