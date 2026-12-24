@@ -9,4 +9,5 @@ const who=(s,l)=>(s.a.includes(l)||!s.u[l]);
 M('M03372','불3 마법 뒤 유닛',{slot:1,a:[u('앞'),u('뒤'),u('끝')],e:[u('ㄱ')],soul:S(3),aH:['U 손']},{skip:['a','aG','a1.act','NEW','eL','*.s','e','eG'],f:s=>s.a.includes('a1')&&!s.a.includes('a2')&&s.a.includes('a3')?'':'필드 '+s.a});
 M('M03372','불3 뒤가 행불',{slot:0,a:[u('가'),u('나')],e:[u('ㄱ')],soul:S(3),aH:['U 손'],prep:off(1)},{skip:['a','aG','a1.act','NEW','eL','*.s','e','eG'],f:s=>s.a.includes('a1')&&!s.a.includes('a2')?'':'필드 '+s.a});
 M('M03372','불3 뒤에 유닛 없음',{slot:1,a:[u('앞')],e:[u('ㄱ')],soul:S(3),aH:['U 손']},{skip:['a1.act']});
+for(const [t,L,want,gr] of [['신규 2장',['M03372'],0,0],['신규 3장',['M03372','M03372'],0,1],['기존 1장',['M01599'],0,1]]) M('M03372','필드 '+t,{slot:0,a:[u('가'),...L],e:[u('ㄱ')],soul:S(2),aH:['U 손','U 둘']},{skip:['aH','*.s','a','aG','a2.act','a3.act','e1.s'],f:s=>{const n=s.a.filter(l=>s.u[l].n==='헬크로스').length+s.aG.filter(v=>v==='헬크로스').length;return n===want+gr?'':'남은 헬크로스 '+n}});
 end();

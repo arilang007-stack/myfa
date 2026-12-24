@@ -114,6 +114,7 @@ FIX.M03371 = x => { const already = x.A.filter(u => hasSk(x, u, '저주공격'))
   if (g) for (const P of [x.me, x.foe]) for (const c of P.hand) if (c && x.card(c).t === 'U') c.gsk = { ...g }; x.add(already, { ap: 2, hp: 2 }); };
 // M03372: "다음 유닛"은 마법 뒤 칸의 행동 가능 유닛
 FIX.M03372 = x => { const n = x.me.grave.filter(c => c !== x.src && x.card(c).n === '헬크로스').length; if (n) { const d = Math.min(5, n + 2), T = x.B.slice(0, n); x.phys(T, d); x.add(T, { dp: -1 }); }
+  { const F = x.me.field, i = F.findIndex(m => m?.kind === 'M' && m.card !== x.src && m.card.id === 'M03372'); if (i >= 0) F[i] = null; }   // '헬크로스N'(신규 = 이 카드)이 필드에 또 있으면 1장 삭제, 소각장에도 안 감(12-25 사용자 해석)
   if ((x.me.soul.a.불 || 0) <= 2) x.setHand(x.me, 0, { id: 'M01599', k: x.S.uid++, made: true });   // 설명 '추가로 소환되는 헬크로스는 기존의 헬크로스'
   else { const at = x.S.log.findLast(e => e.e === 'magic' && e.p === x.me.i)?.slot ?? -1, a = x.me.field.find(u => u && u.kind === 'U' && u.slot > at && !u.acted && !x.stun(u)); if (a) x.morphTo(a, 'M01599'); } };
 // M03432: 소환된 리빙소드의 '자폭공격'은 그 유닛의 성질(그 턴만 붙던 것)
