@@ -114,8 +114,8 @@ FIX.M03371 = x => { const already = x.A.filter(u => hasSk(x, u, '저주공격'))
   if (g) for (const P of [x.me, x.foe]) for (const c of P.hand) if (c && x.card(c).t === 'U') c.gsk = { ...g }; x.add(already, { ap: 2, hp: 2 }); };
 // M03372: "다음 유닛"은 마법 뒤 칸의 행동 가능 유닛
 FIX.M03372 = x => { const n = x.me.grave.filter(c => c !== x.src && x.card(c).n === '헬크로스').length; if (n) { const d = Math.min(5, n + 2), T = x.B.slice(0, n); x.phys(T, d); x.add(T, { dp: -1 }); }
-  if ((x.me.soul.a.불 || 0) <= 2) x.setHand(x.me, 0, { id: x.src?.id, k: x.S.uid++, made: true });
-  else { const at = x.S.log.findLast(e => e.e === 'magic' && e.p === x.me.i)?.slot ?? -1, a = x.me.field.find(u => u && u.kind === 'U' && u.slot > at && !u.acted && !x.stun(u)); if (a) x.morph([a], '헬크로스'); } };
+  if ((x.me.soul.a.불 || 0) <= 2) x.setHand(x.me, 0, { id: 'M01599', k: x.S.uid++, made: true });   // 설명 '추가로 소환되는 헬크로스는 기존의 헬크로스'
+  else { const at = x.S.log.findLast(e => e.e === 'magic' && e.p === x.me.i)?.slot ?? -1, a = x.me.field.find(u => u && u.kind === 'U' && u.slot > at && !u.acted && !x.stun(u)); if (a) x.morphTo(a, 'M01599'); } };
 // M03432: 소환된 리빙소드의 '자폭공격'은 그 유닛의 성질(그 턴만 붙던 것)
 FIX.M03432 = x => { if (!x.A.some(u => x.d(u).aff === '위자드')) return; const old = new Set(x.me.field); x.make('리빙소드', 'next', x.handEmpty(x.foe)); for (const u of x.me.field) if (u && !old.has(u)) { x.grant([u], '자폭공격'); if (u.gsk) u.gsk.left = Infinity; u.affOv = '위자드'; u.atOv = '불'; } };
 // M03436: 기술이 둘인 유닛도 치명공격 보유로 판정
