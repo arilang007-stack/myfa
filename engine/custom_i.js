@@ -106,7 +106,10 @@ const SPGEM = new Set('오천만SP,삼천만SP,천만SP,오백만SP,삼백만SP,
 // 필드 유닛을 상대/자기 핸드로(아이템은 원래 주인 소각장)
 function takeToHand(x, u, P, ncs) { if (!x.live(u) || !x.handEmpty(P)) return false; const O = x.S.players[u.owner]; O.field[u.slot] = null; if (u.item) O.grave.push(u.item); x.addHand(P, ncs ? ncsCard(x, u.card) : u.card); return true; }
 // 종족이 가장 많은가(핸드+필드 유닛)
-const mostRace = (x, r) => { const C = {}; for (const d of unitDefs(x)) C[d.race] = (C[d.race] || 0) + 1; return !!C[r] && C[r] === Math.max(...Object.values(C)); };
+// 가장 많은 종족: 동률이면 종족 번호가 앞선 쪽(12-25 원작 확인). 앞번호만 적음, 나머지는 모두 아티팩트보다 뒤
+const RACE_NO = '골렘 독 뱀파이어 일루젼 휴먼 엔젤 크리처 놀 버드 좀비 고스트 스켈톤 머미 섀도우 아티팩트'.split(' ');
+const mostRace = (x, r) => { const C = {}, no = k => { const i = RACE_NO.indexOf(k); return i < 0 ? 99 : i; }; for (const d of unitDefs(x)) C[d.race] = (C[d.race] || 0) + 1;
+  return !!C[r] && Object.entries(C).every(([k, v]) => k === r || v < C[r] || v === C[r] && no(k) > no(r)); };
 // 핸드 카드 1장의 레벨을 n 낮춤(최소 min)
 function lvDown(x, name, n = 1, P = x.me) { const c = HC(P).find(c => x.card(c).n === name); if (c && lvOf(x, c) > 0) relv(x, c, Math.max(0, lvOf(x, c) - n)); }
 const setTiming = (x, f, n = 99) => { for (const c of HC(x.me).filter(c => f(x.card(c))).slice(0, n)) c.tmOv = '공방'; };

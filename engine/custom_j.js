@@ -365,7 +365,8 @@ Object.assign(P_, {
     if (diff && o && x.handEmpty(x.foe)) { if (o.kind === 'U') toHandOf(x, o, x.foe); else { x.foe.field[o.slot] = null; x.addHand(x.foe, o.card); } } },
   M03391: x => { const o = d => d.aff === '오나라'; if (!fieldAll(x, o) || !hc(x.me).some(c => o(x.card(c)))) return; const a = x.A.at(-1); x.status([a], '데스', 4); const n = Math.min(25, sum(K3, k => x.raw(a, k))); if (n) x.pool(x.B.slice(0, 2), n); },
   M03396: x => { const g = d => d.aff === '군웅', n = hf(x, x.me, g); if (n) { add(x, x.A.filter(u => g(x.d(u))), AH(n)); if (x.B[0]) add(x, [x.B[0]], AH(-n)); }
-    if (hf(x, x.me, d => d.n.includes('여포')) && hf(x, x.me, d => d.n.includes('초선')) && x.handEmpty(x.me)) { const [c] = take(x, x.me, named('초절무쌍')); if (c) x.addHand(x.me, c); } },
+    if (hf(x, x.me, d => ['여포', '여포봉선', '초선', '폐월초선'].includes(d.n)) && x.handEmpty(x.me)) {   // 넷 중 1장만 있으면 됨(12-25 원작 확인)
+      const [c] = take(x, x.me, named('초절무쌍')); if (c) x.addHand(x.me, c); } },
   M03398: x => { if (!allU(x, d => d.aff === '오나라') || !x.back(x.me, '곤륜')) return; const a = x.A.length, b = x.B.length; x.vanish([...x.A, ...x.B]); const n = Math.floor((b - a) / 2); if (n <= 0) return; for (const c of hc(x.me).slice(0, n)) toss(x, x.me, c); x.dropLands(x.me, l => x.card(l).n === '곤륜', n); },
   M03399: x => { if (!fieldAll(x, d => d.aff === '오나라')) return; const n = x.back(x.me, '곤륜'); if (!n) return; x.hp(x.B.slice(0, n), 6); x.dropLands(x.me, l => x.card(l).n === '곤륜', 1); },
   M03400: x => { const a = x.A.find(u => !u.item); if (a) { sym(x, [a], ['ap'], '▲', true); equip(x, a, '초콜릿'); } if (hf(x, x.me, d => d.n === '로맨틱페어리')) { const t = x.B.at(-1); if (t) { equip(x, t, '초콜릿'); t.acted = true; } } },

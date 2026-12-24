@@ -77,6 +77,7 @@ import CUSTOM_P2 from './custom_p2.js';
 import CUSTOM_R1 from './custom_r1.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
+import CUSTOM_O1 from './custom_o1.js';
 import CUSTOM_X3, { SHADOW_ADD, SAME, FORBID_ALL, FORBID_ENH, forbidAll, forbidEnh } from './custom_x3.js';
 
 export const CUSTOM = {
@@ -486,7 +487,7 @@ export const CUSTOM = {
   M01780: x => { const a = x.A.find(u => x.d(u).race === '휴먼'), b = x.A.find(u => x.d(u).race === '엔젤'); if (!a || !b) return; const v = u => ({ ap: x.st(u, 'ap'), hp: x.st(u, 'hp') }), p = v(a), q = v(b); x.add([a], q); x.add([b], p); },
   M01799: x => { if (!x.A.length) return; const a = x.A.reduce((m, u) => u.lv > m.lv ? u : m), n = x.st(a, 'hp') - Math.floor(x.st(a, 'hp') / 2); if (!n) return; x.add([a], { hp: -n }); x.add(x.B, { ap: -n }); },
   M01804: x => { const L = x.A.filter(u => x.d(u).race === '에카마엘'); x.add(L, { ap: u => (u.kills || 0) + 1, dp: u => (u.kills || 0) + 1 }); x.grant(L, '흡혈공격'); },
-  M01827: x => { let n = 0; for (const u of x.A) { const k = x.coins(u); if (k && x.raw(u, 'dp') > 0) { n++; x.add([u], { dp: -k }); } } x.grant(x.B.slice(0, n), '방어이용'); },
+  M01827: x => { let n = 0; for (const u of x.A) { const k = x.coins(u); if (k) { n++; x.add([u], { dp: -k }); } } x.grant(x.B.slice(0, n), '방어이용'); },
   M01843: x => { const L = [...x.A, ...x.B]; x.set(L.filter(u => !x.neutral(u)), { ap: 0 }); x.set(L.filter(u => !x.colored(u)), { hp: 0 }); },
   M01851: x => { const L = [...x.A, ...x.B]; x.add(L, { ap: u => -x.colored(u), hp: u => -x.neutral(u) }); },
   M01905: x => { const a = x.A.find(u => x.d(u).at === '숲'); if (!a) return; const c = a.coinEff || a.coin || {}, p = x.coinN(a, 'ap'), q = x.coinN(a, 'hp'), [e, f] = x.B; if (e && p) x.hp([e], p); if (f && q) x.hp([f], q); },
@@ -808,6 +809,7 @@ for (const [k, v] of Object.entries(CUSTOM_R2)) CUSTOM[k] = typeof v === 'functi
 CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack };   // 같은 글(12-23)
 for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, v] of Object.entries(CUSTOM_O1)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };
 { const f = CUSTOM.U08206.on_soul_cost; CUSTOM.U08206 = { ...CUSTOM.U08206, on_soul_cost: undefined, on_status_start: x => (x.stName === '켄드제압' ? void f(x) : false) }; }   // 켄드제압: 걸 때 바로 한 번 포함 3번
