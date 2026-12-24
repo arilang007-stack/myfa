@@ -215,7 +215,7 @@ reg('07725 07726 07727 07728 07729 07730 07731', {
     x => { if (!x.B.length) return; const dp = u => u.dpOv ?? x.card(u.card).dp ?? 0, t = x.B.reduce((a, b) => (dp(b) > dp(a) ? b : a));
       x.status([t], '침식', 3); x.self.ekaGiver = true; x.self.shGone = [0, 1]; }],
   statuses: { 침식: erosion },
-  turn_start: x => { if (x.self.ekaGiver) x.add([x.self], ekaLands(x) % 2 ? { ap: 1 } : { hp: 1 }); },
+  turn_start: x => { const n = x.self.ekaGiver ? ekaLands(x) : 0; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); },
 });
 
 // ---------- 아이템: 3차 강화 페널티(열사·데스) ----------

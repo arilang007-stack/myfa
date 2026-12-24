@@ -190,7 +190,7 @@ const invader = { on: x => {
   t.raceOv = '에카마엘'; t.card.raceOv = '에카마엘';
   x.status([t], '하급에카마엘', Infinity);
 } };
-const lowEka = { on: x => x.add([x.self], ekaLands(x, x.me) % 2 ? { ap: 1 } : { hp: 1 }) };
+const lowEka = { on: x => { const n = ekaLands(x, x.me); if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); } };
 // 침식 해제: 종족 에카마엘, AP/HP +1(영구) 뒤 건 쪽 핸드로
 const erosion = { end: x => {
   const u = x.self; u.raceOv = '에카마엘'; u.card.raceOv = '에카마엘';

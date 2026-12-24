@@ -5455,11 +5455,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   put(S, 0, 'ST', 0); act(S, { t: 'ready' }); put(S, 1, 'U07095', 0); act(S, { t: 'ready' });
   eq('생명흡수로 ★1 HP는 0이 되어 파괴', [S.players[0].field[0], S.players[0].grave.length], [null, 1]); }
 
-// 12-24: 차원의작은신 중급 에카마엘 (지형 0 = 짝수 → AP+1 HP+3)
+// 12-24: 차원의작은신 중급 에카마엘 (지형 0개는 보너스 없음, 12-24 사용자 확정)
 { const fx = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url))).U05322.filter(r => r[0] === 'turn_start');
   const S = setup(); S.cards = { ...T, U05322: { ...T.U, st: '0 / 0 / 9' } }; S.effects = { U05322: fx }; initCards(S.cards, S.effects);
   S.players.forEach(P => { P.back = []; }); put(S, 0, 'U05322', 4); act(S, { t: 'ready' }); act(S, { t: 'ready' }); act(S, { t: 'ready' });
-  const u = S.players[0].field.find(Boolean); eq('중급 에카마엘 짝수, 쌓이지 않음', u && [stat(u, 'ap'), stat(u, 'hp')], [1, 12]); }
+  const u = S.players[0].field.find(Boolean); eq('중급 에카마엘 지형 0 보너스 없음', u && [stat(u, 'ap'), stat(u, 'hp')], [0, 9]); }
 
 // 12-24: 카드별 코드도 마이너스 AP·DP를 0으로 읽지 않음(비교·값 옮기기)
 { const { default: B } = await import('../custom_b.js');

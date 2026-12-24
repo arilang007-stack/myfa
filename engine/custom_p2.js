@@ -18,7 +18,7 @@ M.M01748 = x => { let n = x.A.length; for (let i = x.me.grave.length - 1; i >= 0
   const u = x.summonAt(c.id, 'last', { card: c, stun: true }); if (!u) break; x.me.grave.splice(i, 1); n--; } };
 // 급속진화: 중급 에카마엘 상태 3턴(지형 수 홀수 AP+3 HP+1 / 짝수 AP+1 HP+3). 덱에 넣을 때 1~6레벨 무작위
 const eka = { on: x => { const n = x.me.back.filter(L => x.S.cards[L.id].race === '에카마엘').length, odd = n % 2 === 1 && x.me.back.length < x.S.opt.backfield;
-  x.add([x.self], odd ? { ap: 3, hp: 1 } : { ap: 1, hp: 3 }); } };
+  if (n) x.add([x.self], odd ? { ap: 3, hp: 1 } : { ap: 1, hp: 3 }); } };   // 지형 0개는 보너스 없음(12-24)
 M.M01806 = {
   onDeck: (c, rng) => { const n = 1 + Math.floor(rng.next() * 6); c.lvOv = n; c.lvPerm = true; c.costOv = { a: {}, t: n }; },
   activated: x => { const L = x.A.filter(u => x.d(u).race === '에카마엘'); for (const u of L) if (u.st) u.st = u.st.filter(s => !s.name.includes('에카마엘')); x.status(L, '중급에카마엘', 3); },

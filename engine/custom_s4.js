@@ -288,7 +288,7 @@ Z.I01431 = { skipRow: stateRow(/약탈/), states: { 약탈 }, on_equip: x => {
   symOff(x.self); x.bestow([x.self], '약탈', 2, 'I01431'); resync(x);
 } };
 Z.I01480 = { on_equip: x => { const u = x.self; u.raceOv = '에카마엘'; u.affOv = '에카마엘'; x.bestow([u], '중급에카마엘', Infinity, 'I01480'); },
-  states: { 중급에카마엘: { start: x => { const odd = x.me.back.filter(L => x.card(L).race === '에카마엘').length % 2; x.add([x.self], odd ? { ap: 3, hp: 1 } : { ap: 1, hp: 3 }); } } } };
+  states: { 중급에카마엘: { start: x => { const odd = x.me.back.filter(L => x.card(L).race === '에카마엘').length; if (odd) x.add([x.self], odd % 2 ? { ap: 3, hp: 1 } : { ap: 1, hp: 3 }); } } } };
 const DEF_SK = new Set('자이언트킬링 서먼데스애쉬 실드오오라 그린그로우 크로스카운트 랜드루인 워킹우드 서먼빅버드 무지개솔변환 코인플레임 에코카피 시체부활 블러드스윕 기술방어 기선제압 헌신방어 코인양도 컨슘 매혹능력 마스터콜링 증오능력 달부수기 펭귄탈출기술 불길한예감 유전자변이 예측방어 랜드스크림 포이즌더스트 주시능력 스포트라이트 중급코인양도 격노 튜터 클로버 하트 스페이드 핫윈드 얼라이디펜스 레이셜디펜스 커즈드밀 룬워드 사기증진 씰브레이커 코인디펜스 소울익스플로 장비압도 야수압도 주문압도 환상압도 환상폭발 네이밍디펜스 데스메모리 돌연변이확산 비기전수 리사이클매직 연합국의의지 망명 그림자폭발 블러드밤 기술제거 빙결의대지 절대의지배자 차원의틈 방어자세 아르슬만축제 강한격노 구원자의인장 에피소드링크 소녀의장난감 희생봉인 반격준비 영혼의사슬 강한헌신방어 소울번 영웅적위업 캣송 타임리커버 글리터윈드'.split(' '));
 const hasDef = (x, h) => (h.gsk ? DEF_SK.has(h.gsk.name) : false) || skNames(x.card(h).sk).some(s => DEF_SK.has(s));
 Z.I01515 = { on_defend: x => {

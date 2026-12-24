@@ -225,8 +225,8 @@ const CARDS = {
     const m = magicAt(x, name, 'last', { side: x.foe }); if (!m) return; unhand(x.me, h); const n = x.A.filter(u => x.d(u).aff === '마법학교').length;
     for (const c of x.foe.field.filter(Boolean).slice(0, n)) if (c !== m) x.morphTo(c, m.card.id); },
   M02922: x => { const has = x.me.hand.some(c => c && x.card(c).t === 'I'); if (has) x.swapHand(x.me, d => d.t === 'I', '킬러나이프', 1); const n = x.handEmpty(x.me); x.phys(x.B.slice(0, n), has ? 5 : 3); },
-  M02927: x => { const R = x.A.filter(u => x.d(u).aff === '로그'); if (!R.length) return; const a = R.at(-1), first = R[0], n = x.st(a, 'ap'); if (x.B.length) x.dmg(x.B.slice(-1), n, 'DP→HP'); x.hp(x.B.slice(0, 1), x.st(first, 'ap'));
-    if (R.length >= 2 && x.onlyField(d => d.aff === '로그')) { const h = slot1(x); if (h && x.card(h).aff === '로그') x.setHand(x.me, 0, lvCard(x, 'M02927', x.srcLv() + 1)); } },
+  M02927: x => { const R = x.A.filter(u => x.d(u).aff === '로그'); if (R.length < 2) return; const a = R.at(-1), first = R[0], n = x.st(a, 'ap'); if (x.B.length) x.dmg(x.B.slice(-1), n, 'DP→HP'); x.hp(x.B.slice(0, 1), x.st(first, 'ap'));
+    if (x.onlyField(d => d.aff === '로그')) { const h = slot1(x); if (h && x.card(h).aff === '로그') x.setHand(x.me, 0, lvCard(x, 'M02927', x.srcLv() + 1)); } },
   M02929: x => { const c = x.back(x.me, '물의근원지'); if (!c) return; x.dropLands(x.me, l => x.card(l).n === '물의근원지', c); let n = Math.floor(c / 2);
     const marine = HF(x).filter(d => d.race === '마린').length, on = marine >= 3; if (on) n = Math.ceil(n / 2);
     x.kill(x.foe.field.filter(Boolean).slice(0, n)); if (on) swapL(x, x.me, d => d.n === '심해', '물의근원지', x.A.filter(u => x.d(u).race === '마린').length); },
