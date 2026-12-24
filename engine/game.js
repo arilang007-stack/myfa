@@ -487,7 +487,7 @@ function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => 
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
   if (y.lv < x.lv) list.reverse();
-  for (const [P, m] of list) if (P.field[m.slot] === m) fireMagic(S, P, m);   // 먼저 발동한 마법이 상대 마법을 파괴했으면 발동 안 함(3-10)
+  for (const [P, m] of list) if (P.field[m.slot] === m && !m.acted) fireMagic(S, P, m);   // 먼저 발동한 마법이 상대 마법을 파괴했거나 행동불능으로 만들었으면 발동 안 함(3-10)
 }
 function battle(S) {
   synergy(S, hooks(S));                                           // 전투 직전에 오라·상성을 한 번 더 계산
