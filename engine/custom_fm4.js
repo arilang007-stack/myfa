@@ -141,7 +141,7 @@ FIX.M03483 = x => { const a = x.A.find(u => x.d(u).at === '숲'); if (!a) return
 FIX.M03496 = x => { const f = x.A.filter(u => hasSk(x, u, '화염공격')).length, g = x.A.filter(u => hasSk(x, u, '광분공격')).length;
   for (const [n, sk, spec] of [[f, '화염공격', { ap: 3 }], [g, '광분공격', { hp: 1 }]]) for (let i = 0; i < n; i++) { const old = new Set(x.me.field); x.make('파이어래빗', 'next', 1); const u = x.me.field.find(o => o && !old.has(o)); if (!u) break; x.grant([u], sk); if (u.gsk) u.gsk.left = Infinity; x.addT([u], spec, 'permanent'); } };
 // M03497: 흡혈공격 판정 — 기술이 둘인 유닛 포함
-FIX.M03497 = x => { if (!x.A.length || !x.A.every(u => hasSk(x, u, '흡혈공격'))) return; const c = x.foe.hand.find(c => c && x.card(c).t === 'U');
+FIX.M03497 = x => { if (!x.A.length || !x.A.every(u => hasSk(x, u, '흡혈공격'))) return; const c = x.foe.hand.find(c => c && x.card(c).t === 'U' && !c.gear);   // gear = 핸드에서 아이템을 장착한 유닛(대상 아님)
   if (c) { const old = new Set(x.me.field); x.make(x.card(c).n, 'last', 1, false, x.me.i, c.id); const u = x.me.field.find(o => o && !old.has(o)); if (!u) return;
     u.card = c; u.lv = c.lvOv ?? x.card(c).lv ?? 0; if (c.lvOv != null && !c.lvPerm) u.lvBack = x.card(c).lv || 0; for (const m of c.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' }); if (c.gsk) u.gsk = { ...c.gsk };
     x.foe.hand[x.foe.hand.indexOf(c)] = null; x.equip(u, x.idOf('블러드로즈', 'I')); } else if (!x.A[0].item) x.equip(x.A[0], x.idOf('피흘리는방패', 'I')); };
