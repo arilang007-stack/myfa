@@ -4557,7 +4557,7 @@ X01812,7,클랜상태 3턴 부여,on_equip,클레제스츄악 소속 유닛 장�
 X01813,1,0 / +1 / 0,passive,,,equipped_unit,modify_stats,ap=0;dp=+1;hp=0,while_equipped,high,,
 X01813,2,+5%,passive,,,equipped_unit,modify_coin,coin_rate=+5%,while_equipped,high,,
 X01813,3,컨슘공격기술부여,passive,,,equipped_unit,grant_skill,skill=컨슘,while_equipped,high,,
-X01813,4,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,Lv2 이하의 적 파괴,,self,modify_stats,hp=+(파괴한 상대 유닛의 HP),n_turns:1,medium,파괴된 적 유닛의 HP를 흡수,
+X01813,4,"Lv2 이하의 적 파괴시, 상대 유닛 HP 흡수",on_kill,적 레벨 ≤ 2,,self,modify_stats,hp=+(파괴한 적 유닛의 HP),n_turns:1,medium,파괴된 적 유닛의 HP를 흡수,
 X01813,5,"DP+1 : 데몬, 그레이터데몬",passive,"상성카드=데몬, 그레이터데몬",,equipped_unit,modify_stats,dp=+1,while_equipped,high,,
 X01813,6,AP+1 HP+2 : 데몬하운드,passive,상성카드=데몬하운드,,equipped_unit,modify_stats,ap=+1;hp=+2,while_equipped,high,,
 X01813,7,"상성카드 : 데몬, 그레이터데몬, 데몬하운드",passive,,,equipped_unit,none,,instant,high,기간정리1210:R4b,
