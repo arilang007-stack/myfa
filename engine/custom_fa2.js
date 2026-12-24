@@ -52,7 +52,7 @@ export default {
   M01382: x => x.pool(x.B, ((x.A[0] ? x.st(x.A[0], 'ap') : 0) + (x.B[0] ? x.st(x.B[0], 'ap') : 0)) % 10, 'DP→HP'),
   M01445: x => x.pool(x.B, sum(x.A, u => soulN(x, u)) - sum(x.B, u => soulN(x, u)), 'DP→HP'),
   M01507: x => { const a = x.A.at(-1), e = x.B[0]; if (a && e) x.pool(x.B, x.st(a, 'ap') - x.st(e, 'ap'), 'DP→HP'); },
-  M01544: x => x.pool(x.B, sum(x.A.filter(u => x.d(u).n.includes('에카마엘')), u => u.lv), 'DP→HP'),
+  M01544: x => x.pool(x.B, sum(x.A.filter(u => x.d(u).race === '에카마엘'), u => u.lv), 'DP→HP'),
   M01725: x => { const g = x.A.filter(u => x.d(u).at === '숲'); if (g.length < 2) return; x.pool(x.B.slice(0, x.A.length), Math.min(25, soulN(x, g[0]) * soulN(x, g[1])), 'AP→DP→HP'); },
   M01754: x => x.pool(x.B, (x.B[0]?.kills || 0) * (x.B[1]?.kills || 0), 'DP→HP'),
   M01897: x => { const a = x.A[0], e = x.B[0]; if (a && e) x.pool(x.B, Math.abs(a.lv - e.lv), 'DP→HP'); },

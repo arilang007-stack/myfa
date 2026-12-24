@@ -3548,7 +3548,7 @@ function condAtom9(a) {
   if (a === '자신제외동일소속아군핸드·필드유닛') return { f: () => true, tf: (c, u) => u !== c.me && sameKey(c, u, 'aff') };
   if (/^아군필드유닛레벨(이자신레벨이하|≤자신레벨)$/.test(a)) return { f: () => true, tf: (c, u) => u.lv <= c.me.lv };
   // 필드 위치·행동 가능
-  if (a === '대상은야수가아닌행동가능다음유닛') return { f: c => { const n = nextFoe(c); return !!n && !n.acted && cdOf(c, n).race !== '야수'; }, foe: true };   // 3-24: 사케크리에
+  if (a === '대상은야수가아닌행동가능다음유닛') return { f: c => { const n = nextFoe(c); return !!n && !n.acted && cdOf(c, n).race !== '야수' && !(n.eqOv || cdOf(c, n).eq || []).includes('야수'); }, foe: true };   // 3-24: 사케크리에
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|다음적유닛이행동가능|적필드행동가능다음유닛|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
   if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot);return !!u&&!u.acted&&!stunned(u);}};
   if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};

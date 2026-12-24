@@ -751,7 +751,7 @@ export const CUSTOM = {
   M02580: x => { const lv = x.srcLv(); x.dmg(x.B.slice(0, 1), lv); for (let i = 0; i < lv; i++) x.me.grave.push({ id: x.idOf('묘지', 'L'), k: x.S.uid++, made: true }); if (lv < 3 && x.empty(x.me) >= 2) x.addHand(x.me, x.cardAt(x.idOf('해골부대준비', 'M'), lv + 1)); },
   M02612: x => { const n = x.me.back.filter(c => x.card(c).n === '푸른초원').length + 1; x.add(x.A.filter(u => x.d(u).at === '숲'), { ap: n, hp: n }); if (x.me.soul.t - Object.values(x.me.soul.a).reduce((s, v) => s + v, 0) >= 2) x.swapLand(x.me, '푸른초원', '요정의도시', 1); },
   M02615: x => { const n = x.A.filter(u => x.d(u).race === '크리처').length + 1; x.add(x.B.slice(0, 1), { ap: -n, hp: -n }); if (x.A.filter(u => x.d(u).aff === '블라토브').length >= 2) x.addHand(x.me, x.cardAt(x.idOf('시계병사수리', 'M'), x.srcLv())); },
-  M02621: x => { if (x.A.filter(u => x.d(u).aff === '트윈클').length < 2) return; const n = x.magics(x.foe).reduce((a, m) => a + m.lv, 0) + 1; x.add(x.A, { ap: n, hp: n }); },
+  M02621: x => { if (x.A.filter(u => x.d(u).aff === '트윙클').length < 2) return; const n = x.magics(x.foe).reduce((a, m) => a + m.lv, 0) + 1; x.add(x.A, { ap: n, hp: n }); },
   M01590: x => { const have = new Set(x.A.flatMap(u => x.d(u).eq || [])); if (have.size < 2) return; const i = x.me.hand.findIndex(h => h && x.card(h).t === 'U' && (x.card(h).eq || []).length && !x.card(h).eq.some(e => have.has(e))); if (i >= 0 && x.summonAt(x.me.hand[i].id, 'last')) x.me.hand[i] = null; },
 };
 
