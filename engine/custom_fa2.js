@@ -32,7 +32,7 @@ export default {
   M00094: x => { const L = x.A.filter(u => x.eq(u, '장비')); if (L.length < 2) return; x.symbol(L.slice(0, 2), 'ap=★0'); x.kill(x.B.slice(0, 1)); },
   M00176: x => { const a = x.A[0]; if (!a) return; const e = first(x.B, u => u.lv >= a.lv); if (!e) return; x.kill([e]); x.status([a], '행동불능', 1); },
   M00217: x => { const u = first(x.A, v => !v.item), i = x.me.hand.findIndex(h => h && x.card(h).t === 'I'); if (!u || i < 0) return; const h = x.me.hand[i]; x.me.hand[i] = null; x.equip(u, h.id); },
-  M00655: x => { const id = x.idOf('악마의아뮬렛', 'I'); for (const u of x.A.filter(v => x.len(v) === 6 && !v.item).slice(0, 3)) x.equip(u, id); },
+  M00655: x => { const id = x.idOf('악마의아뮬렛', 'I'); for (const u of x.A.slice(0, 3).filter(v => x.len(v) === 6 && !v.item)) x.equip(u, id); },
   M01898: x => { const t = [...x.B].reverse().find(u => !u.item); if (!t) return; x.equip(t, x.idOf('저주과', 'I')); x.status(x.A, '하급저주', 2); },
 
   // ── 수량이 0 또는 다르게 계산되던 것 ──

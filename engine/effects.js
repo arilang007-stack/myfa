@@ -792,6 +792,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     }
     if (K && K.step && (!prev || prev.skipped)) { H.ev({ e: 'skip', id: cardId, eff: eid, op, why: 'step' }); step[eid] = { skipped: true }; continue; }
     const c = condCtx(S, H, owner, ctx, prev);
+    if (prev?.lv) step['lv:' + eid] = prev.lv; else if (prev && step['lv:' + eid]) c.step = { ...c.step, lv: step['lv:' + eid] };   // 앞에서 파괴한 마법의 레벨은 뒤 행도 봄(이그조스트리 적 코인이 0이 되던 것)
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
     c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;c.damageTargets=damageTargets[eid]??=new Set();
     if (K && !K.checks.every(f => f(c))) { step[eid] = prev && /파괴한 적 마법 레벨/.test(cond) ? prev : { ok: false, n: 0, killed: 0 };   /* 사신의협상 계열: 아이템 있음/없음 갈래가 같은 '파괴한 마법'을 봄 */ H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
