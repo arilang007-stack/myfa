@@ -5693,4 +5693,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     const rows = JSON.parse((await import('fs')).readFileSync(new URL('../data/effects.json', import.meta.url))).U04256;
     eq('배틀프리스트: 견습생 몫 상성 행 없음', rows.filter(r => r[1] === '상성카드=트윙클견습생' && r[2] === 'self').length, 0);
   }
+// 아이언월: AP+2/HP-2, 유닛 3 = 1~3번 전부(12-24 사용자)
+{ const C = await import('../../tools/check2/core.mjs');
+  const rows = JSON.parse((await import('fs')).readFileSync(new URL('../data/effects.json', import.meta.url))).M00573;
+  eq('아이언월', rows.map(r => r[2] + ':' + r[4]), [1, 2, 3].map(n => 'ally_field_unit_' + n + ':ap=+2').concat([1, 2, 3].map(n => 'enemy_field_unit_' + n + ':hp=-2'))); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
