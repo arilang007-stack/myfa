@@ -5610,4 +5610,12 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('3차 강화는 낮은 레벨 아이템 공짜', ['U01671', 'U01861'].map(id => { const S = C.scene({ F: [[{ id }], []], hand: [[d({ t: 'I', n: '템', lv: 1, eq: ['야수'], at: '물', cost: { a: { 물: 1 }, t: 1 } })], []] }); S.phase = 'atk'; S.players[0].soul = { a: {}, t: 0 }; return C.legalActions(S).some(a => a.t === 'item'); }), [true, true]);
   eq('5차 강화가 적 강화 제거(불그림자)', st('U07012', 5, L('불', 9), { b: [{ id: 'U01318' }] }).players[1].field[0].card.noEnh, true); }
 
+// 12-24 사용자가 준 원문: 로어 마크 비용 ●(자신 속성 1), DP는 ★0. 마크드레인은 오블리비언보다 먼저, 봉인보다 늦게
+{ const C = await import('../../tools/check2/core.mjs'); const cost = (id, at) => { const S = C.scene({ F: [[{ id }], [{ id: C.dummy({ st: '2 / ▲3 / 6' }) }]] }); const P = S.players[0]; P.soul = { a: { [at]: 1 }, t: 1 }; S.phase = 'atk';
+    const can = C.legalActions(S).some(a => a.t === 'shadow'); if (can) C.act(S, { t: 'shadow', slot: 0, k: 0 }); const u = S.players[1].field[0]; return [can, P.soul.t, C.stat(u, 'ap'), C.stat(u, 'dp'), C.stat(u, 'hp'), u.mods.find(m => m.s === 'sym:dp')?.sym]; };
+  for (const [id, at] of [['U08403', '암흑'], ['U08404', '불'], ['U08405', '물'], ['U08406', '숲'], ['U08407', '금속'], ['U08408', '대지'], ['U08409', '빛']]) eq('로어 마크 ' + id, cost(id, at), [true, 0, 2, 0, 6, '★']);
+  eq('로어 마크는 다른 속성 소울로 못 씀', cost('U08403', '불')[0], false);
+  const S = C.scene({ F: [[{ id: 'U07081' }], [{ id: 'U08409' }]] }), d = S.players[1].field[0], b = C.stat(d, 'ap'); d.mods.push({ s: 't', until: 'perm' }); d.mods.push({ s: 'hp', d: 40, until: 'perm' }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' });
+  eq('마크드레인은 오블리비언보다 먼저', [C.stat(d, 'ap') - b, d.st.some(s => s.name === '중급망각')], [2, true]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
