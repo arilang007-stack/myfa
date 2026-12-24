@@ -5643,4 +5643,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const S = C.scene({ F: [[{ id: C.dummy() }], [{ id: C.dummy() }]], hand: [['M00409'], [C.dummy({ t: 'M', lv: 1 }), C.dummy({ t: 'M', lv: 2 }), C.dummy({ t: 'M', lv: 3 }), C.dummy()]] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: 1 }); C.turn(S);
   eq('네추럴블레스는 레벨 2 이하 적 마법만', S.players[1].grave.map(c => S.cards[c.id].lv).sort(), [1, 2]); }
 
+// 상성 보너스는 상대 카드가 있을 때만(메이·라바라파이마·리자드수험생)
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = (...ids) => { const S = C.scene({ turn: 2, F: [ids, []] }); C.turn(S); const u = C.unit(S, S.players[0].field[0]); return [u.ap, u.dp, u.hp]; };
+  eq('메이 상성', [f('U03328'), f('U03328', 'U02336')], [[8, 2, 7], [8, 3, 7]]); eq('라바라파이마 상성', [f('U03628'), f('U03628', 'U01159')], [[3, 0, 3], [5, 0, 3]]); eq('리자드수험생 혼자', f('U03234'), [2, 0, 1]);
+  const S = C.scene({ F: [['U03234'], []] }); C.equip(S, 0, 'I00850', 0); const u = C.unit(S, S.players[0].field[0]); eq('수험생의거울 상성은 한 번만', [u.ap, u.dp, u.hp], [4, 0, 4]); }
+
+// "N턴 추가 부여"는 남은 턴에 더함(키스멧·카르마·예지)
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = (id, name) => { const S = C.scene({ F: [[id], [C.dummy({ st: '1 / 0 / 1' }), C.dummy({ st: '3 / 1 / 30' })]] }); let left; const push = S.log.push.bind(S.log); S.log.push = e => { if (e.e === 'phase' && e.phase === 'battleEnd') left = S.players[0].field[0]?.st?.find(s => s.name === name)?.left; return push(e); }; C.turn(S); return left; };
+  eq('키스멧 추가 부여', ['U03590', 'U03591', 'U03593', 'U03595'].map(i => f(i, '키스멧')), [4, 4, 4, 4]); eq('카르마 추가 부여', ['U03589', 'U03592', 'U03594'].map(i => f(i, '카르마')), [2, 2, 2]);
+  const S = C.scene({ F: [['U06715'], []] }); const P = S.players[0]; const b = P.field[0].st.find(s => s.name === '예지').left; S.phase = 'atk'; C.act(S, { t: 'shadow', slot: 0, k: 0 }); eq('미래예측은 예지 +1', P.field[0].st.find(s => s.name === '예지').left, b + 1); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

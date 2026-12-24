@@ -89,4 +89,10 @@ put(['U07081', 'U07083', 'U07085', 'U07087'], { on_soul_cost: x => {
   if (x.self.st?.find(s => s.name === '혼의정수')?.left > 0) x.me.soul.t += 1;
 } });
 
+// 키스멧어택·카르마어택·미래예측 "N턴 추가 부여": 남은 턴에 더함(교체가 아님). 데이터 행(turns=+N)은 같은 상태를 새 턴 수로 덮어써서 직접 코드로
+const extra = (ids, name, n) => put(ids, { skipRow: r => r[0] === 'on_kill' && r[4].startsWith(`status=${name};turns=+`), on_kill: x => bump(x, name, n) });
+extra(['U03590', 'U03591', 'U03593', 'U03595'], '키스멧', 2);
+extra(['U03589', 'U03592', 'U03594'], '카르마', 1);
+put(['U06715'], { shadow: [x => bump(x, '예지', 1)] });
+
 export default F;
