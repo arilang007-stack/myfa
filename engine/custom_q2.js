@@ -65,7 +65,7 @@ M.E00680 = { on: x => {
 } };
 
 // ---------- 마법 ----------
-const token = (x, id, def) => { x.S.cards[id] = x.S.cards[id] || { race: '없음', aff: '없음', dp: null, sk: '일반공격', up: 0, ...def }; return id; };
+const token = (x, id, def) => { if (!x.S.cards[id]) { const n = def.n.replace(/[SN]$/, ''), b = Object.entries(x.S.cards).find(([k, v]) => k[0] === (def.t || 'U') && k[1] !== '_' && (v.n === def.n || v.n === n))?.[1]; if (b) def = { race: b.race, aff: b.aff, ...def }; } x.S.cards[id] = x.S.cards[id] || { race: '없음', aff: '없음', dp: null, sk: '일반공격', up: 0, ...def }; return id; };
 const units = (x, P) => P.hand.filter(c => c && x.card(c).t === 'U');
 const nameOfU = (x, u) => u.nameOv || x.d(u).n;
 
