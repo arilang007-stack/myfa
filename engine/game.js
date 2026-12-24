@@ -220,7 +220,8 @@ function flip(S, u, rate) {
 }
 function destroy(S, P, u, why, by = null) {
   if (P.field[u.slot] !== u) return;
-  P.field[u.slot] = null; P.grave.push(u.card); u.dead = true;
+  // 마법 효과가 도는 동안 파괴된 카드는 효과가 끝날 때까지 자기 칸을 차지함(12-25 원작 확인)
+  P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); u.dead = true;
   if (!S.inBattle) (P.left = P.left || []).push(u);     // 준비 단계 등에서 파괴: 상성 상대로는 이번 배틀 끝까지 남음
   u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
   if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
@@ -419,10 +420,13 @@ function defFront(S, D) {
   return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(Ct(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
 }
 function fireMagic(S, P, m) {
-  P.field[m.slot] = null; P.grave.push(m.card);              // 발동 후 소각장
+  // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
+  m.acted = true; S.casting = (S.casting || 0) + 1;
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
   if (!magicWatch(S, hooks(S), P.i, m.card)) runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
   delete S.stageBoost; delete S.physToHp;
+  if (!--S.casting) for (const Q of S.players) for (let i = 0; i < Q.field.length; i++) if (Q.field[i]?.kind === 'X') Q.field[i] = null;
+  const at = P.field.indexOf(m); if (at >= 0) { P.field[at] = null; P.grave.push(m.card); }
   magicUsed(S, hooks(S), P.i, m.card);
 }
 // 효과 실행기에 넘기는 도구
@@ -660,4 +664,4 @@ function soulCost(S) {
   enchantTick(S);
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
-export { hooks };   // 점검 도구(engine/test/noop_*.mjs)용
+export { hooks, fireMagic };   // 점검 도구(engine/test/noop_*.mjs)용

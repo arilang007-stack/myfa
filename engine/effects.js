@@ -634,7 +634,20 @@ function itemSkills(S, me, rows) {
   }
   return { rows, list };
 }
-export function runEffects(S, ...a) { S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) settleSwaps(S); } }
+export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleUpkeep(S, q); } } }
+// 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
+// 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
+const paintOf = (S, u) => Object.values(fieldSoulBase(S, u).a).reduce((a, b) => a + b, 0);
+function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u)]); return m; }
+function settleUpkeep(S, m) {
+  if (m) for (const [u, [up, lv, c]] of m) {
+    if (S.players[u.owner].field[u.slot] !== u) continue;
+    const du = upkeepOf(S, u) - up, dl = u.lv - lv, dc = paintOf(S, u) - c;
+    if (dl === dc + du) continue;
+    if (du && dl === dc) { u.lv = Math.max(0, u.lv + du); if (u.soulOv) u.soulOv = { a: { ...u.soulOv.a }, t: u.soulOv.t + du }; else u.neutralAdd = (u.neutralAdd || 0) + du; }
+    else if (!du && !u.ncs) u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), dl - dc);
+  }
+}
 function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const custom = CUSTOM[cardId] ?? CUSTOM[S.cards[cardId]?.alias];   // alias = 이름만 바뀐 카드의 원래 카드
@@ -2060,7 +2073,7 @@ function ownSkill(S, u, side) {
 }
 
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
-export function runSkills(S, ...a) { S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { if (!--S.fxDepth) settleSwaps(S); } }
+export function runSkills(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleUpkeep(S, q); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   if (me.noDef && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
