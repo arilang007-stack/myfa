@@ -424,6 +424,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // R1: 지정 칸에 소환(어느 편이든), 모든 히어로 카운터 증감
     summonIn: (P, card, i, o = {}) => (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
     heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
+    // 발동 중인 마법 자신도 '아군 필드 카드'로 셈(12-24 사용자): 필드에서 빠진 상태면 1
+    selfOut: () => ctx.sourceCard && !me.field.some(v => v?.card === ctx.sourceCard) ? 1 : 0,
     srcLv: () => ctx.sourceCard?.lvOv ?? (S.cards[ctx.src]?.lv || 0),
     ncsCast: () => !!ctx.sourceCard?.costOv && !Object.values(ctx.sourceCard.costOv.a || {}).some(n => n > 0),
     idOf: (name, t) => Object.keys(S.cards).find(k => S.cards[k].n === name && (!t || S.cards[k].t === t)),
@@ -5177,7 +5179,8 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     giveStatus(S,H,u,'행동불능',1,ctx.src,row[6]);return {ok:true,n:1,killed:0};
   }
   if(['huntLevel','nameDestroy','lowestDestroy'].includes(action)){
-    const E=fieldU(foe),limit=Math.min(empties(me),me.field.filter(Boolean).length),dark=handCd(c,me).filter(d=>d.at==='암흑').length;
+    const own=action==='huntLevel'&&ctx.sourceCard&&!me.field.some(v=>v?.card===ctx.sourceCard)?1:0;
+    const E=fieldU(foe),limit=Math.min(empties(me)-own,me.field.filter(Boolean).length+own),dark=handCd(c,me).filter(d=>d.at==='암흑').length;
     const T=action==='huntLevel'?E.filter(u=>u.lv<=limit):action==='nameDestroy'?E.filter(u=>Array.from(cdOf(c,u).n.replace(/\s+/g,'')).length===dark).slice(0,1):[...E].sort((a,b)=>a.lv-b.lv).slice(0,1);
     for(const u of T)if(!hpProtected(u)){H.destroy(foe,u,'effect');n++;}
     return {ok:true,n,killed:n};

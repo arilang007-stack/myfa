@@ -138,7 +138,7 @@ M.M03006 = act(x => { const n = fld(x.foe).length, sk = d => d.race === '스켈�
   if (n) { x.add(x.A.slice(0, k), { ap: n, hp: n }); x.add(x.B.slice(0, k), { ap: -n, hp: -n }); }
   x.me.grave.push(newCard(x, 'U06679')); });
 
-M.M03039 = act(x => { if (fld(x.me).length + fld(x.foe).length <= 6) {
+M.M03039 = act(x => { if (fld(x.me).length + x.selfOut() + fld(x.foe).length <= 6) {
     const big = x.handEmpty(x.me) + x.handEmpty(x.foe) === 6, u = x.summonAt('U00179', 'next');
     if (u && big) x.addT([u], { ap: 6, hp: 6 }, 'permanent'); }
   if (rareLand(x)) nextSoul(x.me, '불'); });

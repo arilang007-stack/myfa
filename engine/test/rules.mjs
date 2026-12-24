@@ -5676,4 +5676,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     const push = S.log.push.bind(S.log); let hit = false; S.log.push = e => { if (e.e === 'phase' && e.phase === 'battleEnd') hit ||= S.players[1].field.some(x => x?.kind === 'M') || S.players[1].grave.some(c => S.cards[c.id].n === '홀리레인'); return push(e); }; C.turn(S); return hit; };
   eq('칠월칠석 합7', [go(3), go(4)], [true, false]); }
 
+// 필드 카드 수를 세는 마법은 자신도 셈(12-24 사용자): 의문의행렬(아군2+적3+자신=6), 비틀그루핑 빈 공간
+{ const C = await import('../../tools/check2/core.mjs'); const u = () => C.dummy({ st: '2 / 1 / 20' });
+  const go = (id, n, m) => { const S = C.scene({ atk: 1, hand: [[id], []], F: [[null, ...Array.from({ length: n }, u)], Array.from({ length: m }, u)] }); S.phase = 'def'; C.act(S, { t: 'magic', h: 0, slot: 0 });
+    const push = S.log.push.bind(S.log); let got; S.log.push = e => { if (!got && e.e === 'phase' && e.phase === 'battleEnd') got = S.players.map(P => P.field.filter(x => x && x.kind === 'U').map(x => C.unit(S, x))); return push(e); }; C.turn(S); return got; };
+  eq('의문의행렬 합6은 자신 포함', go('M02044', 2, 3)[0].map(v => v.ap), [8, 8]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

@@ -92,7 +92,7 @@ M.M01437 = x => { const L = x.A.slice(0, 2); x.kill(L); const n = sum(L.filter(u
   handPool(x, x.foe, n, ['hp']); x.status(x.B.filter(u => u.lv <= n), '행동불능', 1); };
 M.M01581 = x => { for (const c of hu(x, x.foe)) { c.hpT = true; } };
 M.M01770 = x => { const a = topUnit(x, x.me)?.gk || 0, b = topUnit(x, x.foe)?.gk || 0; if (a) x.add(x.A, { ap: a, hp: a }); if (b) x.add(x.B, { ap: -b, hp: -b }); };
-M.M01965 = x => { const n = [HC(x.me).length, HC(x.foe).length, x.me.field.filter(Boolean).length, x.foe.field.filter(Boolean).length].filter(v => v === 4).length; for (const c of hu(x, x.foe).slice(0, n)) hst(c, '데스', 1); };
+M.M01965 = x => { const n = [HC(x.me).length, HC(x.foe).length, x.me.field.filter(Boolean).length + x.selfOut(), x.foe.field.filter(Boolean).length].filter(v => v === 4).length; for (const c of hu(x, x.foe).slice(0, n)) hst(c, '데스', 1); };
 M.M02010 = x => { const g = P => P.grave.filter(c => cd(x, c).t === 'U' && c.gst).length, a = g(x.me), b = g(x.foe); if (a) x.set(x.A, { ap: a }); if (b) x.pool(x.B, b, 'DP→HP'); };
 M.M02404 = {
   onDeck: (c, rng) => { const n = 1 + Math.floor(rng.next() * 6); c.lvOv = n; c.lvPerm = true; c.costOv = { a: {}, t: n }; },

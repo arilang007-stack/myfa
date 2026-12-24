@@ -262,7 +262,7 @@ P.M02362 = {
 P.M02372 = x => { const c = ht(x, x.me, 'M').find(c => EP4_MAGIC.has(c.id)); if (!c) return; const at = x.card(c).at, n = Math.ceil(lv(x, c) / 2), slot = x.me.hand.indexOf(c);
   x.me.hand[slot] = null; let k = 0; for (let i = 0; i < x.me.hand.length && k < 2; i++) if (i !== slot && !x.me.hand[i]) { x.setHand(x.me, i, newCard(x, c.id, { lvOv: n, lvPerm: true, costOv: { a: { [at]: n }, t: n } })); k++; } };
 // 환영검술
-P.M02388 = x => { const u = x.A[0]; if (!u || !EP4_METAL.has(u.card.id)) return; const id = u.card.id, turns = x.me.field.filter(c => c && !(c.kind === 'M' && c.slot === x.mslot)).length - 1;
+P.M02388 = x => { const u = x.A[0]; if (!u || !EP4_METAL.has(u.card.id)) return; const id = u.card.id, turns = x.me.field.filter(Boolean).length + x.selfOut() - 1;
   x.kill([u]); if (x.live(u) || turns <= 0) return; const made = []; for (let i = 0; i < x.me.field.length; i++) if (!x.me.field[i]) made.push(...spawned(x.me, () => x.make(x.S.cards[id].n, 'empty', 1, false, x.me.i, id))); x.status(made, '데스', turns); };
 // 동쪽해안도시
 const SEA = d => d.aff === '파이레트' || d.aff === '세일러';

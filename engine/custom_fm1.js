@@ -54,7 +54,7 @@ export default {
   M00907: x => handStatus(x, '하급저주'),
   M00913: x => handStatus(x, '하급블라인드'),
   // 아군 LP(랜드포인트) 감소. 라이프가 아님
-  M00921: x => { const e = x.foe.field[x.foe.soul.t]; if (e?.kind === 'U') x.kill([e]); x.me.lp = Math.max(0, x.me.lp - 1); const n = x.me.field.filter(u => u && (x.card(u.card).n.includes('샌드웜') || u.item && x.card(u.item).n.includes('샌드웜'))).length; x.phys(x.foe.field.filter(u => u && u.kind === 'U'), n); },
+  M00921: x => { const e = x.foe.field[x.foe.soul.t]; if (e?.kind === 'U') x.kill([e]); x.me.lp = Math.max(0, x.me.lp - 1); const n = x.me.field.filter(u => u && (x.card(u.card).n.includes('샌드웜') || u.item && x.card(u.item).n.includes('샌드웜'))).length + x.selfOut(); x.phys(x.foe.field.filter(u => u && u.kind === 'U'), n); },
   // -코인 제거는 그 턴
   M00955: x => { const neg = x.A.filter(u => ['ap', 'dp', 'hp'].some(k => u.coin[k]?.op === '-')); if (!neg.length) return; x.coinTurn(neg, o => (o?.op === '-' ? null : undefined)); x.make('다크조커', 'next', 1); },
   // 핸드 마법 유닛에게도

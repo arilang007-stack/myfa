@@ -131,7 +131,7 @@ Object.assign(M, {
     coinT(x, L, (o, k, u) => (o ? { ...o, per: Math.min(9, o.per + x.colored(u)) } : undefined)); x.status(L, '하급행운', 3); },
   M02277: x => { const a = x.A[0]; if (!a) return; const L = x.B.filter(u => u.lv <= a.lv); onCoin(x, L, ['ap'], sign('-')); x.status(L, '망각', 2); },
   M02347: x => { const id = x.idOf('슬리그의술', 'I'), cost = { a: {}, t: x.S.cards[id].cost.t }, add = (P, n) => { for (let i = 0; i < n; i++) P.deck.unshift({ id, k: x.S.uid++, made: true, costOv: cost }); };
-    add(x.me, x.me.field.filter(Boolean).length); add(x.foe, x.empty(x.me)); x.foe.lp += 1; },
+    add(x.me, x.me.field.filter(Boolean).length + x.selfOut()); add(x.foe, x.empty(x.me)); x.foe.lp += 1; },
 });
 delete M.M01787;
 const fr = (x, L) => L.filter(Boolean);
@@ -332,7 +332,7 @@ Object.assign(M, {
   M03796: x => { const band = '빛바람용병단'; const u = x.A.find(u => x.d(u).aff === band); if (u) equip(x, u, '홀리스피어'); else { const c = hu(x, x.me).find(c => x.card(c).aff === band); if (c) gear(x, c, '홀리스피어'); }
     const t = x.B[0]; if (t) equip(x, t, '홀리스피어'); else { const c = hu(x, x.foe)[0]; if (c) gear(x, c, '홀리스피어'); }
     const n = [...x.A, ...x.B].filter(o => o.item).length, v = x.B.filter(b => b.lv <= n).sort((p, q) => q.lv - p.lv)[0]; if (v) { const l = v.lv; x.kill([v]); if (!x.live(v)) nextSoul(x.me, null, l); } },
-  M03806: x => { const n = Math.floor(new Set([...hc(x.me).map(c => x.nlen(x.card(c))), ...x.me.field.filter(Boolean).map(u => x.nlen(x.card(u.card)))]).size / 2), L = x.me.back.at(-1); if (!L || !n || neu(x, L) >= 9) return;
+  M03806: x => { const n = Math.floor(new Set([...hc(x.me).map(c => x.nlen(x.card(c))), ...x.me.field.filter(Boolean).map(u => x.nlen(x.card(u.card))), ...(x.selfOut() ? [x.nlen(x.card(x.src))] : [])]).size / 2), L = x.me.back.at(-1); if (!L || !n || neu(x, L) >= 9) return;
     const before = neu(x, L); setNeu(x, L, before + n); const up = neu(x, L) - before, T = x.B.slice(0, up); x.status(T, '만취', 2); const o = born(x, '주류창고지기', 'last'); if (o && T.length) x.addT([o], { ap: T.length, hp: T.length }, 'permanent');
     const c = hc(x.me).filter(c => x.card(c).t !== 'L').sort((p, q) => lv(x, q) - lv(x, p))[0]; if (c) x.me.hand[x.me.hand.indexOf(c)] = { id: x.idOf('오크통', 'I'), k: x.S.uid++, made: true }; },
   M03814: x => { if (!most(x, d => d.aff === '프리스트')) return; let n = 0; for (const u of [...x.A, ...x.B]) if (u.st?.length) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; n++; }

@@ -211,7 +211,7 @@ Object.assign(P_, {
   M00871: x => { const a = x.A.find(u => u.item), h = maxBy(hcards(x.foe).filter(c => isT(x, c, 'U')), c => lvOf(x, c)); if (a && h) swapU(x, a, h.id); },
   M00874: x => { const t = x.B.find(u => u.item); if (!t) return; x.breakItem(t); born(x, '나이트', 'last'); },
   M00893: x => { const n = x.handEmpty(x.foe); if (!n) return; const k = born(x, '아이스실드', 'next', n).length; x.me.nextSoul.a.물 = (x.me.nextSoul.a.물 || 0) - k; x.me.nextSoul.t -= k; },
-  M00896: x => { const n = x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length; x.morph([...x.A, ...x.B].filter(u => u.lv === n), '그린몽구스'); },
+  M00896: x => { const n = x.selfOut() + x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length; x.morph([...x.A, ...x.B].filter(u => u.lv === n), '그린몽구스'); },
   M00898: x => { const u = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (u && gone(x, u)) born(x, '폭탄돌격', 'last', 1, false, x.foe.i); },
   M00909: x => { const n = x.me.soul.a.불 || 0; x.me.soul.a.불 = 0; x.me.soul.t = Math.max(0, x.me.soul.t - n); born(x, ['파이어애로우', '파이어볼', '드래곤브레스', '파이어링', '무간지옥', '불소나기'][Math.min(5, n)]); },
   M00929: x => { const n = x.me.soul.t; if (n < 1) return; const U = x.foe.grave.filter(c => isT(x, c, 'U')), c = U[U.length - n]; if (!c || x.card(c).lv > 5) return; x.foe.grave.splice(x.foe.grave.indexOf(c), 1); if (!put(x, c, 'last')) x.foe.grave.push(c); },
@@ -257,8 +257,7 @@ Object.assign(P_, {
   M01204: x => { const n = x.me.soul.a.금속 || 0; if (n) x.morph(x.A.filter(u => x.d(u).at === '금속' && x.eq(u, '장비')).slice(0, n), '싸울아비'); },
   M01208: x => { const H = hcards(x.foe).filter(c => isT(x, c, 'U')).slice(0, x.A.length), G = graveList(x, x.foe, d => d.t === 'U'); H.forEach((c, i) => { if (G[i]) turn(x, c, G[i].id); }); },
   M01210: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const n = lvOf(x, c); toss(x, x.me, c); if (n) born(x, '신선', 'last', n); },
-  M01211: x => { const self = x.me.field.some(u => u?.card === x.src) ? 0 : 1;   // 자신도 필드 카드로 셈(12-24 사용자)
-    if (self + x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length !== 7 || x.me.back.length !== 7) return; const id = nid(x, '홀리레인', 'M');
+  M01211: x => { if (x.selfOut() + x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length !== 7 || x.me.back.length !== 7) return; const id = nid(x, '홀리레인', 'M');
     for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } },
   M01212: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const u = put(x, c); if (u) { x.me.hand[x.me.hand.indexOf(c)] = null; x.status([u], '데스', 4); } },
   M01218: x => { for (const L of [x.A, x.B]) if (L[0] && L[1]) swapU(x, L[0], L[1].card.id); },
@@ -537,7 +536,7 @@ Object.assign(P_, {
   M02400: x => { if (!x.only(d => d.aff === '드루이드')) return; x.phys(x.B.slice(0, 2), x.A.length + 1); const id = nid(x, '드루이드바드', 'U'); for (const u of x.A.filter(u => u.lv <= 3)) { const n = swapU(x, u, id); if (n && n !== u) { setLv(n, 2); x.status([n], '상급강화', 3); } } },
   M02407: x => { const a = x.A[0]; if (!a || x.d(a).aff !== '네크로멘서' || x.handEmpty(x.me) < 1) return; const c = a.card, k = costOf(x, c), n = ms(x, c); c.costOv = { a: { ...k.a, 암흑: (k.a.암흑 || 0) + n }, t: k.t }; c.lvOv = a.lv; c.lvPerm = true; x.toHand([a]);
     for (let i = 0; i < n; i++) { const [u] = born(x, '스켈톤', 'empty'); if (!u) break; x.toFront(u); } },
-  M02408: x => { const n = x.me.field.filter(Boolean).length; if (n) killLand(x, x.me, () => true, n); for (const u of born(x, '불나방', 'empty', x.empty(x.me))) { setBase(u, { hp: u.slot }); setLv(u, 1); if (!u.slot) die(x, u); } },
+  M02408: x => { const n = x.me.field.filter(Boolean).length + x.selfOut(); if (n) killLand(x, x.me, () => true, n); for (const u of born(x, '불나방', 'empty', x.empty(x.me))) { setBase(u, { hp: u.slot }); setLv(u, 1); if (!u.slot) die(x, u); } },
   M02412: x => { const m = x.magics(x.me).find(m => m.lv >= 2 && x.card(m.card).at === '물' && x.card(m.card).n !== '풍랑'), t = x.foe.field.find(Boolean); if (!m) return; const id = nid(x, '폭풍우', 'M');
     for (const o of [m, t].filter(Boolean)) { if (o.kind === 'U') swapU(x, o, id); else x.morphTo(o, id); } x.me.lp = Math.max(0, x.me.lp - 1); },
   M02413: x => { if (!x.A.length || !x.A.every(u => x.d(u).at === '물' && x.eq(u, '장비'))) return; x.morph(x.B.slice(0, x.A.length), '블러드샤크'); for (const u of x.A) grantPerm(x, u, '야수제압'); },

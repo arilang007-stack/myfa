@@ -142,7 +142,7 @@ Object.assign(P_, {
   M03045: x => { clearSt(x, x.B); x.status(x.B.filter(u => x.eq(u, '장비')), '중급중독', 2); x.status(x.B.filter(u => x.eq(u, '마법')), '중급블라인드', 2); },
   M03046: x => { const a = x.A.filter(u => x.skill(u) === '돌진공격'), b = x.A.filter(u => x.skill(u) === '실드어택'), L = x.B.slice(0, a.length + b.length + 1); if (a.length && b.length) x.dmg(L, 4, PHYS); else x.phys(L, 4); },
   M03048: x => { const n = x.A.filter(u => x.skill(u) === '매료공격').length; if (!n) return; const L = x.B.slice(0, n); unsym(x, L, K3, ['★', '▲']); set(x, L, { ap: 0 }); add(x, L.filter(x.live), { hp: -3 }); },
-  M03049: x => { const n = cards(x.me).filter(o => x.card(o.card).at === '빛').length + cards(x.foe).length; if (n === 7) x.dmg(x.B.slice(0, 3), 7, PHYS); else x.hp(x.B.slice(0, 2), 3); },
+  M03049: x => { const n = cards(x.me).filter(o => x.card(o.card).at === '빛').length + x.selfOut() + cards(x.foe).length; if (n === 7) x.dmg(x.B.slice(0, 3), 7, PHYS); else x.hp(x.B.slice(0, 2), 3); },
   M03052: x => { const [u] = born(x, '뮤즈에라토'); if (!u) return; const at = ['암흑', '불', '물', '숲', '금속', '대지', '빛'][Math.floor(x.S.rng.next() * 7)]; u.atOv = at; const t = cards(x.foe).find(o => (o.kind === 'U' ? x.d(o) : x.card(o.card)).at === at); if (t) x.kill([t]); },
   M03055: x => { const n = x.handEmpty(x.me), t = n && x.foe.field[n - 1]; if (!t || t.kind !== 'U' || !equip(x, t, '모래시계') || !x.live(t)) return; const il = x.ilv(t);
     if (t.lv < il) { x.status([t], '데스', 1); x.status([t], '스턴', 1); } else if (t.lv > il) toHandOf(x, t, x.me, true); else x.status([t], '행동불능', 1); },
