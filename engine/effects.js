@@ -482,7 +482,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     pureSoul: at => { const a = prodOf(c, me); return (a[at] || 0) > 0 && Object.entries(a).every(([k, v]) => k === at || !(v > 0)); },   // 백필드 '생성' 유소울
     land: P => { const L = P.back.shift(); if (L) { P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     hp1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
-    skill: u => u.gsk?.name || (u.skillCard ? S.cards[u.skillCard].sk : d(u).sk) || '일반공격', stun: u => stunned(u),
+    skill: u => skNow(S, u), stun: u => stunned(u),
     facing: u => foe.field[u.slot]?.kind === 'U' ? foe.field[u.slot] : null,
     neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
@@ -683,7 +683,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (snap.enemy || snap.ally) ctx = { ...ctx, numSnap: snap };
   }
   const slotHadState=!!ctx.slotUnit?.st?.length;
-  if (ctx.slotUnit?.kind === 'U') ctx.slotSk0 = ctx.slotUnit.gsk?.name || S.cards[ctx.slotUnit.card.id].sk || '일반공격';   // 3-31: 처리 전 기술
+  if (ctx.slotUnit?.kind === 'U') ctx.slotSk0 = skNow(S, ctx.slotUnit);   // 3-31: 처리 전 기술
   const step = {}, kc = {}, damageTargets={};                                         // 효과 ID별
   let mbonus = 0;                                                   // 3-22: 마법의 "조건이면 피해 +N" 행은 같은 카드 피해 행에 미리 더함
   for (const r of rows) if (r[3] === 'add_bonus_damage' && r[0] === 'activated' && triggers.includes('activated') && supported(r, 'M') === true && S.cards[cardId].t === 'M') {
@@ -1028,7 +1028,7 @@ function condAtom(a) {
   // 상대가 특수기술(일반공격이 아닌 기술)을 가졌는지 — 봉쇄된 유닛은 일반공격
   if (a === '적군유닛이기술보유') return {foe:true,f:c=>!c.foe.sealed&&(skillRows(c.S,c.foe,['on_attack','on_defend','on_destroy','on_kill','on_damaged']).length>0||hasSkill(c,c.foe))};
   if (/^(적군기술보유유닛|적유닛이일반공격유닛이아님|상대가일반공격유닛이아님|상대가특수(능력|기술)(을)?보유)$/.test(a))
-    return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+    return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && skNow(c.S, c.foe) !== '일반공격', foe: true };
   if ((m=a.match(/^상대(?:카드(?:종류)?)?=(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m=a.match(/^(?:상대|대상)(야수|마법|장비)$/)))return {f:c=>(c.S.cards[c.foe.card.id].eq||[]).includes(m[1]),foe:true};
   if ((m = a.match(/^(?:상대(?:의)?|대상)(?:가|능력이)(야수|마법|장비)(?:능력)?(?:이면)?$/))) return { f: c => (c.S.cards[c.foe.card.id].eq || []).includes(m[1]), foe: true };
@@ -2285,7 +2285,7 @@ export function synergy(S, H) {
 // c = { S, H, me, foe, owner, self, step }
 const ATTRS = ['불', '물', '숲', '금속', '대지', '빛', '암흑', '무'];
 const AT = '(불|물|숲|금속|대지|빛|암흑|무)';
-const skNameOf = (c, u) => u.gsk ? u.gsk.name : cdOf(c, u).sk || '일반공격';
+const skNameOf = (c, u) => skNow(c.S, u);
 const cdOf = (c, x) => {
   const d=c.S.cards[x.card?x.card.id:x.id],aff=x.affOv??x.card?.affOv;
   return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
@@ -2351,7 +2351,7 @@ const cmp = (a, o, b) => o === '≤' || o === '<=' ? a <= b : o === '≥' || o =
 const prodOf = (c, P) => { const a = {}; for (const L of P.back) { const pr = L.prodOv || c.S.cards[L.id].prod; if (pr) for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k]; } return a; };
 const sideOf = (c, w) => /^(적|적군|상대)$/.test(w) ? c.foe : c.me;
 const roleOf = c => (c.owner === c.S.attacker ? 'atk' : 'def');
-const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && (u.gsk ? u.gsk.name : (u.skillCard ? c.S.cards[u.skillCard].sk : cdOf(c, u).sk) || '일반공격') !== '일반공격';
+const hasSkill = (c, u) => !u.sealed && !u.st?.some(s=>s.name==='망각') && skNow(c.S, u) !== '일반공격';
 
 const F = f => ({ filter: f }), Ck = f => ({ check: f }), N = { noop: true };
 function selectionCondition(text){
@@ -3039,6 +3039,20 @@ function skillLib(S) {
   return SKLIB;
 }
 // "skill=봉인 공격기술", "skill=주엘박스 공격기술 추가", "skill=아바타카피(방어기술)", "skill=기선제압;type=방어기술" → 기술 이름만
+// 지금 가진 기술 이름('A/B'). 아이템을 껴서 생긴 기술도 특수기술로 셈(12-24 사용자 확정). 같은 쪽(공격·방어) 기술은 나중에 얻은 것이 이김: 부여 > 아이템 > 카드
+function itemSkNames(S, u) {
+  if (!u.item || u.item.noSkill) return [];
+  return (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && !r[1] && r[2] === 'equipped_unit' && r[3] === 'grant_skill' && r[5] === 'while_equipped').flatMap(r => (r[4].match(/^skill=([가-힣A-Za-z\/]+)$/)?.[1] || '').split('/')).filter(n => n && n !== '만능능력');
+}
+export function skNow(S, u) {
+  const own = ((u.skillCard ? S.cards[u.skillCard] : S.cards[u.card.id])?.sk || '일반공격'), it = itemSkNames(S, u);
+  if (!it.length) return u.gsk?.name || own;
+  const atk = n => skillLib(S).m[n]?.atk ?? !(S.effects[u.item.id] || []).some(r => ['on_defend', 'on_damaged', 'on_destroy'].includes(r[0]));
+  const add = (L, N) => { const side = new Set(N.map(atk)); return [...L.filter(n => !side.has(atk(n))), ...N]; };
+  let L = add(own.split('/'), it);
+  if (u.gsk) { if (u.gsk.both) return u.gsk.name; L = add(it.filter(n => u.gsk.src !== u.item.id), [u.gsk.name]); }
+  L = [...new Set(L)].filter(n => n !== '일반공격' && n !== '일반방어'); return L.join('/') || '일반공격';
+}
 const skillArg = v => {
   if(v==='skill=해당 방어기술;effect=일반방어와 동일')return '일반방어';
   const m = v.match(/^skill=([^;]+)(;(type|filter)=[^;]*)?$/);
@@ -3577,7 +3591,7 @@ function condAtom9(a) {
   if ((m = a.match(/^유지비가(\d+)이상$/))) return { f: c => upOf(c, c.me) >= +m[1] };
   if ((m = a.match(/^턴이(\d+)턴(이아님)?$/))) return { f: c => ((c.turn ?? c.S.turn) === +m[1]) !== !!m[2] };
   if (/^적(?:유닛|유니트)코인이모두앞면$/.test(a)) return { f: c => (c.foe.flips || []).length > 0 && c.foe.flips.every(x => x), foe: true };
-  if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && (c.S.cards[c.foe.card.id].sk || '일반공격') !== '일반공격', foe: true };
+  if (/^(적군이?|상대가|적유닛이?|적)(특수)?(기술|능력)보유(유닛)?$/.test(a)) return { f: c => !c.foe.sealed && !c.foe.st?.some(s=>s.name==='망각') && skNow(c.S, c.foe) !== '일반공격', foe: true };
   if ((m = a.match(/^상대DP\+HP>=상대레벨\+(\d+)$/))) return { f: c => c.stat(c.foe, 'dp') + c.stat(c.foe, 'hp') >= c.foe.lv + +m[1], foe: true };
   if (/^공격대상레벨(≥|>=)자신레벨$/.test(a)) return { f: c => c.foe.lv >= c.me.lv, foe: true };
   if (a === '자신보다낮거나같은레벨공격') return { f: c => c.foe.lv <= c.me.lv, foe: true };
@@ -3694,7 +3708,7 @@ const MQ = [
   }],
   [/^(?:(아군|적군|적)(?:필드)?)?([\p{L}\p{N}]+?)(종족|소속)유닛수$/u,(c,u,m)=>known(m[2],m[3])?fieldU(sideOf(c,m[1]||'아군')).filter(x=>inGroup(cdOf(c,x),m[2],m[3])).length:NaN],
   [new RegExp('^(아군|적군|적)(?:필드)?'+AT+'소울보유유닛수$'),(c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>((cdOf(c,x).cost||{}).a||{})[m[2]]>0).length],
-  [/^일반공격기술보유(아군|적군|적)수$/,(c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>(x.gsk?.name||cdOf(c,x).sk||'일반공격')==='일반공격').length],
+  [/^일반공격기술보유(아군|적군|적)수$/,(c,u,m)=>fieldU(sideOf(c,m[1])).filter(x=>skNow(c.S,x)==='일반공격').length],
   [new RegExp('^(아군)?'+AT+'(?:속성)?유닛([1-9]\\d*)(?:의)?유소울수?$'),(c,u,m)=>{
     const x=fieldU(c.me).filter(t=>cdOf(c,t).at===m[2])[+m[3]-1];
     return x?Object.values((cdOf(c,x).cost||{}).a||{}).reduce((n,v)=>n+v,0):0;
@@ -3735,7 +3749,7 @@ const MQ = [
   [/^(현재|대상(자신)?의?)?(AP|DP|HP)$/, (c, u, m) => u ? c.H.stat(u, m[3].toLowerCase()) : 0],
   [/^적(군)?필드유닛수$/, c => fieldU(c.foe).length], [/^아군필드유닛수$/, c => fieldU(c.me).length],   // 3-19
   [/^자신의유지비\+(\d+)$/, (c, u, m) => (u ? upOf(c, u) : 0) + +m[1]], [/^자신의유지비$/, (c, u) => (u ? upOf(c, u) : 0)],   // 대상 유닛의 유지비
-  [/^아군(필드)?([^+\-*×(),;=<>]+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => (c.S.cards[x.card.id].sk || '').split('/').some(k => k.startsWith(m[2]))).length],
+  [/^아군(필드)?([^+\-*×(),;=<>]+?)능력유닛수$/, (c, u, m) => fieldU(c.me).filter(x => skNow(c.S, x).split('/').some(k => k.startsWith(m[2]))).length],
   [/^아군핸드카드수$/, c => handCount(c.me)], [/^적(군)?핸드카드수$/, c => handCount(c.foe)],
   [/^감소된AP$/, (c, u) => (u && u.lastCut) || 0],   // 3-23: 희생방어(앞 단계가 줄인 AP, 같은 유닛)
   [/^아군핸드유닛레벨합$/, c => handCd(c, c.me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0)],   // 3-23: 하이딩어택
@@ -5030,7 +5044,7 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     apply(S,H,u,'modify_stats','hp=-'+d,row[5],ctx);return {ok:true,n:1,killed:foe.field[u.slot]!==u?1:0};
   }
   if(action==='lethalCountSet'){
-    const count=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&(u.gsk?.name||cdOf(c,u).sk||'').split('/').includes('치명공격')).length,T=fieldU(foe).slice(0,count);
+    const count=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&skNow(c.S,u).split('/').includes('치명공격')).length,T=fieldU(foe).slice(0,count);
     for(const u of T)apply(S,H,u,'set_stats','ap=1;hp=1',row[5],ctx);return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
   }
   if(action==='graveHellDamage'){
@@ -5044,7 +5058,7 @@ function runBoardAction(S, H, owner, row, c, ctx) {
     for(const v of T)apply(S,H,v,'modify_stats','ap=-'+d+';dp=-'+d,row[5],ctx);return {ok:true,n:T.length,killed:0};
   }
   if(action==='jokerTaunt'||action==='jokerOtherDamage'){
-    const isTaunt=u=>(u.gsk?.name||cdOf(c,u).sk||'').split('/').includes('조롱공격'),count=fieldU(me).filter(u=>cdOf(c,u).aff==='조커'&&(action==='jokerTaunt'?isTaunt(u):!isTaunt(u))).length,T=fieldU(foe).slice(0,count);
+    const isTaunt=u=>skNow(c.S,u).split('/').includes('조롱공격'),count=fieldU(me).filter(u=>cdOf(c,u).aff==='조커'&&(action==='jokerTaunt'?isTaunt(u):!isTaunt(u))).length,T=fieldU(foe).slice(0,count);
     for(const u of T)apply(S,H,u,action==='jokerTaunt'?'set_stats':'deal_damage',action==='jokerTaunt'?'ap=1;hp=1':'hp=3',row[5],ctx);
     return {ok:true,n:T.length,killed:T.filter(u=>foe.field[u.slot]!==u).length};
   }
@@ -5107,7 +5121,7 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   }
   if(action==='graveVampireBoost'){
     const h=me.grave.findLast(x=>x!==ctx.sourceCard),d=h?(h.lvOv??S.cards[h.id].lv??0):0;
-    const T=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&(u.gsk?.name||cdOf(c,u).sk||'').split('/').some(s=>s.startsWith('흡혈')));
+    const T=fieldU(me).filter(u=>!u.noAbility&&!u.sealed&&skNow(c.S,u).split('/').some(s=>s.startsWith('흡혈')));
     for(const u of T)apply(S,H,u,'modify_stats','ap=+'+d+';hp=+'+d,row[5],ctx);
     return {ok:true,n:T.length,killed:0};
   }
@@ -5712,7 +5726,7 @@ function magicRun(S, H, owner, row, c, ctx) {
     return pooledDamage(S, H, foe, k, 'DP→HP', ctx, row[6]);
   }
   if (op === 'set_stats' && target === 'all_enemies' && value === POISON) {   // 3-24 치명독분사(원문 "아군 치명기술 보유 유닛 수만큼의 적군은 =1/0/=1", Claude 판단): 적 필드 앞에서부터 그 수만큼의 유닛 능력치를 AP 1·DP 0·HP 1로(1턴). 치명기술 = 기술 이름에 '치명'이 들어간 것
-    const k = fieldU(me).filter(u => /치명/.test((u.gsk && u.gsk.name) || cdOf(c, u).sk || '')).length, T = fieldU(foe).slice(0, k);
+    const k = fieldU(me).filter(u => /치명/.test(skNow(c.S, u))).length, T = fieldU(foe).slice(0, k);
     for (const u of T) apply(S, H, u, 'set_stats', 'ap=1;dp=0;hp=1', row[5], { ...ctx, eid0: row[6] });
     return { ok: true, n: T.length, killed: 0 };
   }

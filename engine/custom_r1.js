@@ -28,7 +28,7 @@ const place = (x, card, where = 'empty', P = x.me, o = {}) => { const i = where 
 const colored = k => Object.values(k?.a || {}).reduce((a, b) => a + b, 0);
 const costOfC = (x, h) => h.costOv || x.card(h).cost || { a: {}, t: 0 };
 const neutralOf = (x, h) => { const c = costOfC(x, h); return c.t - colored(c) + (h.costAdd || 0); };
-const skillName = (x, u) => u.gsk?.name || x.d(u).sk || '일반공격';
+const skillName = (x, u) => x.skill(u);
 const MODS = ['lvOv', 'lvPerm', 'costOv', 'costAdd', 'hm', 'gsk', 'xsk', 'tmOv', 'gear', 'hst', 'hsym', 'hcoin', 'hset', 'hadd', 'hup', 'handTurn', 'hkills', 'hpT', 'noShadow', 'plain', 'raceOv', 'affOv', 'atOv', 'eqAny', 'noEnh', 'noStSh', 'blank', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4', 'teach', 'plus'];
 const turnInto = (card, id, extra = {}) => { for (const k of MODS) delete card[k]; Object.assign(card, { id, made: true }, extra); return card; };
 const turnHm = (card, spec) => { card.hm = [...(card.hm || []), ...Object.entries(spec).map(([s, d]) => ({ s, d }))]; };   // '영구' 없는 핸드 변화: 필드에 올린 그 턴까지

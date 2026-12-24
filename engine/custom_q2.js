@@ -37,7 +37,10 @@ M.E00430 = { on: x => {
 M.E00449 = { skills: { 더블디펜스: { on_damaged: x => S2.U02951.on_damaged(x) } }, on: x => {
   const m = slotMagic(x); if (!m) return;
   const d = x.S.cards[m.card.id], n = Object.values((m.card.costOv || d.cost)?.a || {}).reduce((a, b) => a + b, 0), lv = m.lv || 0;
-  if (n) x.make('산성구름', 'empty', n, false, x.foe.i);
+  if (n) {   // '맨 앞에 생성' = 있던 카드를 뒤로 밀고 맨 앞(12-24 사용자)
+    const old = new Set(x.foe.field); x.make('산성구름', 'empty', n, false, x.foe.i);
+    for (const u of x.foe.field.filter(v => v && !old.has(v))) x.toFront(u);
+  }
   x.grantOwn(x.A.slice(0, lv), '더블디펜스', false);
 } };
 // 다크포탈: 소각장 수 차이로 망각의숲 생성 또는 적 감소 + 아군 소각장 절반(올림)
