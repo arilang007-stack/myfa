@@ -3105,7 +3105,7 @@ function createCard(S, H, owner, target, value, ctx) {
   let slot = -1;
   if (target === 'ally_empty_slot') slot = F.findIndex(x => !x);
   else if (target === 'last_ally_field_unit') { let last = -1; F.forEach((x, i) => { if (x) last = i; }); slot = F.findIndex((x, i) => !x && i > last); }
-  else if (ctx.mslot != null && !ctx.self && target === 'next_ally_field_unit') {   // 3-24(판마 FAQ 규칙_소환마법위치): 마법이 쓰인 칸의 다음 칸에 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 생성 안 됨. 다음 칸에 있던 카드가 행동불능이면 물려받음
+  else if (ctx.mslot != null && !ctx.self && target === 'next_ally_field_unit') {   // 3-24(원작 FAQ 규칙_소환마법위치): 마법이 쓰인 칸의 다음 칸에 생성, 뒤 카드는 한 칸씩 밀림, 밀 빈칸이 없으면 생성 안 됨. 다음 칸에 있던 카드가 행동불능이면 물려받음
     const at = ctx.mslot + 1, end = F.findIndex((x, i) => !x && i >= at);
     if (end < 0 || !id) return 0;
     const disp = F[at], inherit = !!(disp && disp.kind === 'U' && (disp.acted || stunned(disp)));
