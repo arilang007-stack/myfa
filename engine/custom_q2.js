@@ -291,7 +291,7 @@ const phantom = x => {
   u.soulOv = { a: {}, t: c.t - colored(c) };
   x.summonIn(x.me, { id: u.card.id, k: x.S.uid++, made: true, lvOv: 5, lvPerm: true, costOv: { a: {}, t: 5 }, noStSh: true }, i);
 };
-reg('08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬프트', c: { b: 0, o: 3 }, inc: null, once: false, nr: false, rows: [] }] }, shadow: [phantom] });
+reg('08387 08388 08389 08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬프트', c: { b: 0, o: 3 }, inc: null, once: false, nr: false, rows: [] }] }, shadow: [phantom] });
 // 어스마스터·세인트마스터 힘의원천
 const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); } });
 reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));

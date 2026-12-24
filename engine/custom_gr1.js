@@ -52,6 +52,7 @@ const graveSummon = x => {
 reg('05108 05109 05110 05111 05112 05113 05114', { shadow: [graveSummon] });
 // 뫼비우스·소울익스플로는 형제 카드(U05130) 코드
 reg('05129 05131 05133 05135', { on_attack: Y.U05130.on_attack, on_destroy: Y.U05130.on_destroy, shadow: [graveSummon] });
+reg('05130 05132 05134', { shadow: [graveSummon] });
 
 // ======================= 영수: 베리어블어택 · 신비의영단 =======================
 reg('08380 08381 08382 08383 08384 08385 08386', {

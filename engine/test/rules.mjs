@@ -5587,4 +5587,16 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('숲의예언서', wear('I01211', { sk: '재생능력' }).sk, '강한재생'); eq('하피의깃털 호드', /스피시즈/.test(wear('I01403', { race: '호드' }).st), true);
   const S = C.scene({ F: [[C.dummy({ eq: ['만능'], n: '앞' }), C.byName('파동학자', 'U')[0]], []] }), h0 = C.unit(S, S.players[0].field[1]).hp; C.equip(S, 0, 'I01717', 1); eq('파동조리기 상성 한 번만', C.unit(S, S.players[0].field[1]).hp - h0, 3); }
 
+// 12-24 유닛 섀도우 점검에서 나온 오류
+{ const C = await import('../../tools/check2/core.mjs'), AT = ['불', '물', '대지', '숲', '빛', '암흑', '금속'];
+  const use = (id, k = 0, times = 1, o = {}) => { const S = C.scene({ back: o.back || [], hand: o.h || [[], []], grave: o.g || [[], []], F: [[{ id }], o.b || []] }); S.phase = 'atk'; S.players.forEach(P => { P.soul = { a: Object.fromEntries(AT.map(a => [a, 40])), t: 200 }; });
+    const cost = []; for (let i = 0; i < times; i++) { const t0 = S.players[0].soul.t; try { C.act(S, { t: 'shadow', slot: 0, k }); cost.push(t0 - S.players[0].soul.t); } catch { cost.push('X'); } } return { S, cost, u: S.players[0].field[0] }; };
+  eq('섀도우 연속 비용은 두 번째부터 그대로', use('U05188', 0, 4).cost, [2, 3, 3, 3]);
+  eq('빠졌던 섀도우 버튼', ['U07984', 'U08055', 'U08339', 'U08387', 'U08388', 'U05012', 'U07325', 'U08352', 'U07320', 'U05197'].map(id => use(id).cost[0]), [3, 2, 2, 3, 3, 1, 2, use('U08359').cost[0], 2, 2]);
+  const up = [{ id: C.dummy({ n: '가', st: '▲5 / 2 / 9' }) }, { id: C.dummy({ n: '나', st: '▲4 / 2 / 9' }) }];
+  eq('전의상실은 다음 ▲ 유닛으로', use('U08230', 0, 2, { b: up }).S.players[1].field.filter(Boolean).map(u => u.mods.some(m => m.s === 'symrm:ap')), [true, true]);
+  eq('섀도우로 받는 기술은 카드 기술이 아님', ['U07338', 'U07974', 'U06774', 'U07754'].map(id => C.cards[id].sk), ['저주공격', '무한의제물', '일반공격', '수호일격/수호희생']);
+  const f = [{ id: C.dummy({ n: '적', st: '5 / 2 / 9', sk: '흡혈공격', dp: 100 }) }];
+  eq('절대의지 중급망각', use('U08149', 0, 1, { b: f }).S.players[1].field[0].gsk?.name, '일반공격'); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

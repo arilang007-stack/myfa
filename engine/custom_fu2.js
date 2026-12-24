@@ -100,7 +100,7 @@ put('U07160', {
   skills: { 적성자: { on_attack: adept } },
 });
 // 전의상실: ▲ 기호가 있는 적의 ▲만 제거(카드 행은 적 1번의 ▼★▲ 전부)
-const demoralize = x => { const u = x.B.find(u => Object.values({ ...u.sym, ...u.synSym }).includes('▲') || u.mods.some(m => m.s.startsWith('sym:') && m.sym === '▲')); if (u) for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } };
+const demoralize = x => { const u = x.B.find(u => ['ap', 'dp', 'hp'].some(k => x.symOf(u, k) === '▲')); if (u) for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } };
 for (const n of [163, 164, 165, 166, 167, 168, 169]) put('U07' + n, { shadow: [demoralize] });
 // 신앙의힘: 소속 표기는 '크룩스교국'
 for (const id of ['U07172', 'U07174']) put(id, { on_destroy: x => {
@@ -151,8 +151,6 @@ for (const id of ['U07320', 'U07323', 'U07327']) put(id, { on_status_end: hunt }
 for (const id of ['U07333']) put(id, { on_status_end: hunt });
 // 장착 아이템 설명 행의 이중 적용(눈물꽃·무도회가면·미라쥐젬·레바테인)
 for (const id of ['U07346', 'U07347', 'U07349', 'U07350', 'U07351']) put(id, { skipRow: itemDesc });
-// 퍼스트펌프킹 → 문리퍼 : AP+1
-put('U07345', { passive: a => { for (const t of a.field()) if (t !== a.self && a.card(t.card).n === '문리퍼') a.add({ ap: 1 }, t); } });
 // 소울링(07361 계열): 유소울 증가에 레벨 상승이 빠짐, 디펜스 대상 오류
 for (const n of [361, 362, 363, 364, 365, 366, 367]) put('U07' + n, { on_soul_cost: soulingCost, on_destroy: soulingDef });
 // 하급중독공격: 상대에게 상태가 있으면 공방체 -1 쪽이 없었음
@@ -160,10 +158,17 @@ put('U07371', { on_attack: x => { if (x.ap >= 1 && x.other) x.fx.a2had = !!x.oth
 // 로페츤·바람의여왕: 포비든소울, 섀도우오라(세력)
 const faction = (name, lv) => x => {
   const i = x.me.hand.findIndex(c => c && !['무', '없음'].includes(x.card(c).at)), id = x.idOf(name, 'M'); if (i < 0 || !id) return;
-  x.setHand(x.me, i, x.cardAt(id, lv, true)); x.self.shGone = [0, 1];
+  x.setHand(x.me, i, Object.assign(x.cardAt(id, lv, true), { lvPerm: true, atOv: x.d(x.self).at, costOv: { a: {}, t: lv } })); x.self.shGone = [0, 1];
 };
-put('U07425', { on_status_start: forbidden, shadow: [faction('사령관의부재', 2)] });
-put('U07427', { on_status_start: forbidden, shadow: [faction('리절렉션', 3)] });
+// 섀도우는 남는다(글: 일반공격 부여, 강화능력 제거. 형제 카드 07422 등과 같게)
+const forbidKeep = x => {
+  if (x.stName !== '포비든소울') return false;
+  const u = x.self, bad = !x.pureSoul(u.atOv || x.d(u).at); u.forbidden = bad;
+  if (!bad) { if (u.gsk?.forbid) u.gsk = null; return; }
+  u.card.noEnh = true; x.grant([u], '일반공격', 'permanent'); if (u.gsk) u.gsk.forbid = true;
+};
+put('U07425', { on_status_start: forbidKeep, shadow: [faction('사령관의부재', 2)] });
+put('U07427', { on_status_start: forbidKeep, shadow: [faction('리절렉션', 3)] });
 // 네임드파워: 상태 발동·해제 효과가 빠짐
 const LORD = { 암흑: '로드메로웰리', 불: '로드파휴비트', 물: '로드시아나크', 숲: '로드웨이그피', 금속: '로드세베리프', 대지: '로드다위로알', 빛: '로드아리베프' };
 for (const n of [465, 466, 467, 469, 470, 471]) put('U07' + n, {

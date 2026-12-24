@@ -68,7 +68,7 @@ export function check(id) {
   // 2) 기술
   let T = text(id);
   if (t === 'U') { const sk = b.특수기술, miss = parts(sk).filter(s => !SK[s]);
-    if (miss.length) r.unseen.push('기술 ' + miss.join(',')); else { const q = duels(id, SPECIAL[id]?.sk || sk, {}); add('기술 ' + sk + ` (${q.n}판)`, q.bad); if (q.small.length) r.small = `${sk}: ${q.small.length}판에서 데미지는 맞고 싸운 뒤 자기 AP 숫자만 다름 (${q.small[0].join(' ')})`; } }
+    if (miss.length) r.unseen.push('기술 ' + miss.join(',')); else if (!process.env.NODUEL) { const q = duels(id, SPECIAL[id]?.sk || sk, {}); add('기술 ' + sk + ` (${q.n}판)`, q.bad); if (q.small.length) r.small = `${sk}: ${q.small.length}판에서 데미지는 맞고 싸운 뒤 자기 AP 숫자만 다름 (${q.small[0].join(' ')})`; } }
   // 3) 글 조각: 아는 문장은 검사하고 지움. 남는 글 = 안 본 글
   const env = { id, x, b, T, d, dummy, duels, SK, parts, add, r, ...C };
   for (const c of [...(SPECIAL[id] ? [SPECIAL[id]] : []), ...CLAUSES]) { if (c.types && !c.types.includes(t)) continue;

@@ -1,5 +1,5 @@
 # cards_full.csv -> engine/data/cards.json (엔진에 필요한 열만)
-import csv, json, re, sys
+import csv, json, os, re, sys
 src = sys.argv[1] if len(sys.argv) > 1 else 'data/cards_full.csv'
 dst = sys.argv[2] if len(sys.argv) > 2 else 'engine/data/cards.json'
 T = {'유닛': 'U', '마법': 'M', '아이템': 'I', '인첸트': 'E', '지형': 'L'}
@@ -53,5 +53,10 @@ for r in csv.DictReader(open(src, encoding='utf-8-sig')):
     if c['t'] == 'M' and (r['특수'] == '디스인첸트' or re.search(r'◇\s*디스인첸트\s*카드', r['효과문']) or '▶ 디스인첸트 카드' in r['능력_규칙설명']): c['de'] = 1
     if r['구슬표식']: c['mark'] = r['구슬표식']
     out[r['카드ID']] = c
+# 12-24: DB '특수기술' 칸에는 섀도우로 받는 기술도 적혀 있다 → 카드 그림에 적힌 기술(sk)과 따로 둔다(skx = 둘 다)
+innate = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../data/card_innate_skills.csv')
+for r in csv.DictReader(open(innate, encoding='utf-8')):
+    c = out.get(r['카드ID'])
+    if c: c['skx'] = c['sk']; c['sk'] = r['카드그림기술']
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'cards ->', dst)

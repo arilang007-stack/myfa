@@ -2294,13 +2294,13 @@ export function initCards(cards, effects = null) {
   // 12-24 사용자 확정(비아르트): 섀도우스킬로 부여받는 기술은 쓴 뒤에만 발동 → 카드의 그 전투 행은 부여용('G')
   if (effects) for (const k in effects) if (effects[k].some(r => r[0] === 'activated' && r[3] === 'grant_skill' && /^skill=(기술제거|능력분쇄|기술봉쇄)/.test(r[4]))) {
     // 부여받는 기술과 다른 자기 기술(리에네트의 저주공격 등)이 있으면 자기 기술 행은 그대로 두고 부여받는 기술의 행만 표시
-    const give = effects[k].filter(r => r[0] === 'activated' && r[3] === 'grant_skill').map(r => r[4]).join(), other = (cards[k]?.sk || '').split('/').some(s => s && s !== '일반공격' && !give.includes(s));
+    const give = effects[k].filter(r => r[0] === 'activated' && r[3] === 'grant_skill').map(r => r[4]).join(), other = (cards[k]?.skx || cards[k]?.sk || '').split('/').some(s => s && s !== '일반공격' && !give.includes(s));
     for (const r of effects[k]) if ((!other || r[3] === 'replace_skill') && ['on_attack', 'on_defend', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G';
   }
   // 같은 규칙(12-24): 자기 기술이 전부 섀도우스킬로 받는 것뿐인 유닛(노커·본에고소드·페리오니크 계열, 카드 그림에 기술 없음)도 쓴 뒤에만
   if (effects) for (const k in effects) { if (cards[k]?.t !== 'U') continue;
     const give = effects[k].filter(r => r[0] === 'activated' && r[3] === 'grant_skill' && (r[7] || '').includes('S')).map(r => r[4]).join();
-    if (!/skill=(자이언트킬링|솔생성|방어무시|방어이용)/.test(give) || !(cards[k].sk || '').split('/').every(s => s && give.includes(s))) continue;
+    if (!/skill=(자이언트킬링|솔생성|방어무시|방어이용)/.test(give) || !(cards[k].skx || cards[k].sk || '').split('/').every(s => s && give.includes(s))) continue;
     for (const r of effects[k]) if (['on_attack', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G'; }
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
     let m;
@@ -2863,7 +2863,7 @@ function fireStatus(S, H, u, s) {
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
-  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid && !otherStatusRow(S.effects[s.src], r, s.name)) : [];
+  const rows = s.src && S.effects ? (S.effects[s.src] || []).filter(r => r[0] === 'on_status_start' && r[6] === s.eid && !CUSTOM[s.src]?.skipRow?.(r) && !otherStatusRow(S.effects[s.src], r, s.name)) : [];   // skipRow 행만 있으면 공통 상태 표로
   const hook = statusHook(S, H, u, s, 'on_status_start');
   if (hook && hook !== 'table') H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
   else if (rows.length && !hook) runEffects(S, H, s.src, u.owner, ['on_status_start'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name, activeStatus:s });
@@ -2996,7 +2996,7 @@ function skillLib(S) {
   // 1) 기술이 하나인 카드: 그 카드의 전투 행 전부(raw = 지원 여부와 상관없이 그 기술의 행)
   const raw = {}, key = r => r.slice(0, 6).join('|');
   for (const id in S.cards) {
-    const d = S.cards[id], nm = d.sk;
+    const d = S.cards[id], nm = d.skx || d.sk;
     if (d.t !== 'U' || !nm || nm === '일반공격' || /[\/,·]/.test(nm)) continue;
     const rows = combat(id); if (!rows.length) continue;
     if (!raw[nm] || rows.length < raw[nm].length) raw[nm] = rows;
@@ -3005,7 +3005,7 @@ function skillLib(S) {
   // 2) 기술이 둘인 카드("A/B", 3-7): 한쪽 기술의 행을 이미 알면, 카드 전투 행에서 그 행을 뺀 나머지가 다른 쪽 기술(공격+공격도 됨).
   //    새로 알게 된 기술로 다른 카드를 또 풀 수 있어 몇 번 반복
   for (let pass = 0; pass < 3; pass++) for (const id in S.cards) {
-    const d = S.cards[id], two = (d.sk || '').split('/');
+    const d = S.cards[id], two = (d.skx || d.sk || '').split('/');
     if (d.t !== 'U' || two.length !== 2) continue;
     const rows = combat(id);
     for (const [k, o] of [[0, 1], [1, 0]]) {
@@ -3245,7 +3245,7 @@ function auras(S, H, all) {
 // 근거: 규칙설명.md "섀도우"(카드 오른쪽 위 버튼, 필요한 소울, 속성소울 = 유소울+무소울 함께), 게임기획.md 섀도우·히어로,
 // 규칙설명.md "히어로 능력 안내"(카운터가 차면 히어로 창 버튼, 최대 3종). 데이터: engine/data/abilities.json (tools/build_effects.py)
 // 섀도우 비용: c = {b: 카드 속성 소울 수, o: 무 소울 수}. ● = 그 속성 1 + 총 1, ○ = 총 1 (유닛 소환 비용과 같은 방식)
-// 연속 사용: inc가 적힌 섀도우만 한 번 쓸 때마다 inc만큼 늘고, 다음 턴에 원래대로(게임기획.md 임시 규칙). nr = 같은 턴에 두 번째부터 효과 없음 → 한 턴 1번
+// 연속 사용: inc가 적힌 섀도우만 두 번째부터 매번 기본 + inc(더 늘지 않음, 12-12 확정), 다음 턴에 원래대로. nr = 같은 턴에 두 번째부터 효과 없음 → 한 턴 1번
 export const upkeepOf = (S, u) => Math.max(0, (S.cards[u.card.id].up || 0) + (u.upd || 0) - (u.handUp || 0));
 function upkeepArg(v) {
   const m = v.replace(/\s+/g, '').match(/^(?:upkeep=|유지비)([+\-]\d+)(;min=(\d))?$/);
@@ -3253,7 +3253,7 @@ function upkeepArg(v) {
 }
 export function shadowCost(S, u, k) {
   const dyn = CUSTOM[u.card.id]?.shadowCost?.(S, u, k); if (dyn) return dyn;   // 능력치에 따라 비용이 달라지는 섀도우(미지의여왕)
-  const sh = S.ab[u.card.id].sh[k], n = (u.shUse && u.shUse[k]) || 0;
+  const sh = S.ab[u.card.id].sh[k], n = u.shUse?.[k] ? 1 : 0;   // 두 번째부터는 몇 번째든 '기본 + 추가'에서 더 늘지 않음(사용자 12-12)
   if (!sh.c) return null;
   const b = sh.c.b + (sh.inc ? sh.inc.b * n : 0), o = sh.c.o + (sh.inc ? sh.inc.o * n : 0);
   const at = S.cards[u.card.id].at, a = {};

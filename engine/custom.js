@@ -77,6 +77,7 @@ import CUSTOM_P2 from './custom_p2.js';
 import CUSTOM_R1 from './custom_r1.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
+import CUSTOM_X3, { SHADOW_ADD } from './custom_x3.js';
 
 export const CUSTOM = {
   M00035: x => x.set(x.A, { dp: x.mu(x.me) }),
@@ -798,3 +799,5 @@ delete CUSTOM.E00472;   // 핸드 유닛 특수능력 2개면 부여가 빠짐(�
 for (const [k, v] of Object.entries(CUSTOM_R2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack };   // 같은 글(12-23)
 for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }

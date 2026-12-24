@@ -299,26 +299,25 @@ const cursedMeal = attr => ({ on_attack: x => x.heroUp(1), on_destroy: x => { co
 for (const [id, a] of [['07967', '암흑'], ['07968', '불'], ['07969', '물'], ['07970', '숲'], ['07971', '금속'], ['07972', '대지'], ['07973', '빛']]) reg(id, cursedMeal(a));
 
 // ---------- 아바크라자크·워렉카가르 ----------
-const unUp = x => { const u = x.B.find(u => Object.values({ ...u.sym, ...u.synSym }).includes('▲') || u.mods.some(m => m.s.startsWith('sym:') && m.sym === '▲')); if (u) for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } };
+const unUp = x => { const u = x.B.find(u => ['ap', 'dp', 'hp'].some(k => x.symOf(u, k) === '▲')); if (u) for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } };
 const giveDoubt = x => x.grantOwn(x.B.slice(-1), '의문공격');
 const doubtSkills = { 의문공격: { on_attack: doubt } };
 P.U07974 = {
-  on_attack: x => { doubt(x); if (x.me.field[x.self.slot] !== x.self || x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && nextFoeReady(x), id = x.idOf('데브', 'U'); if (u && id) x.morph(u, id); },
+  on_attack: x => { if (x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && nextFoeReady(x), id = x.idOf('데브', 'U'); if (u && id) x.morph(u, id); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };
-P.U07975 = { on_kill: x => x.make('헬파이어', 'last', 1), on_attack: doubt, shadow: [unUp, giveDoubt], skills: doubtSkills };
+P.U07975 = { on_kill: x => x.make('헬파이어', 'last', 1), shadow: [unUp, giveDoubt], skills: doubtSkills };
 
 
 // ---------- 의문공격 마왕급(07977~07979) ----------
 const stillOn = x => x.me.field[x.self.slot] === x.self;
 const perm = (u, spec) => { for (const [s, v] of Object.entries(spec)) u.mods.push({ s, set: v, until: 'perm' }); };
 P.U07977 = {
-  on_attack: x => { doubt(x); if (!stillOn(x) || x.ap < 1) return; if (x.A.some(u => x.d(u).n === '아츠카에삭')) { x.add([x.self], { ap: 2, hp: 2 }); return; } const u = x.summonAt(x.idOf('아츠카에삭', 'U'), 'next'); if (u) perm(u, { ap: 3, dp: 1, hp: 3 }); },
+  on_attack: x => { if (x.ap < 1) return; if (x.A.some(u => x.d(u).n === '아츠카에삭')) { x.add([x.self], { ap: 2, hp: 2 }); return; } const u = x.summonAt(x.idOf('아츠카에삭', 'U'), 'next'); if (u) perm(u, { ap: 3, dp: 1, hp: 3 }); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };
-P.U07978 = { on_attack: x => { doubt(x); if (stillOn(x) && x.other) x.status([x.other], '고갈', 1); }, shadow: [unUp, giveDoubt], skills: doubtSkills };
+P.U07978 = { on_attack: x => { if (x.other) x.status([x.other], '고갈', 1); }, shadow: [unUp, giveDoubt], skills: doubtSkills };
 P.U07979 = {
-  on_attack: doubt,
   on_kill: x => { const H = x.me === x.foe ? [] : x.foe.hand, id = x.idOf('메마른대지', 'L'); if (id && H.filter(h => h && x.card(h).n === '메마른대지').length < 2) { const i = H.findIndex(h => h && x.card(h).n !== '메마른대지'); if (i >= 0) x.setHand(x.foe, i, { id, k: x.S.uid++, made: true }); } const n = H.filter(h => h && x.card(h).t === 'L').length + 1; x.add([x.self], { ap: n, hp: n }); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };

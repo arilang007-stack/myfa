@@ -1,0 +1,17 @@
+// 유닛끼리의 상성 줄("가 → 나 : AP+1, HP+1 +10%") 전부를 진짜 카드 두 장으로 확인. node tools/check2/synergy.mjs
+import * as C from './core.mjs';
+const { cards, DB, scene, dummy, effects } = C, K = ['ap', 'dp', 'hp', 'ca', 'cd', 'ch', 'rate'], L = ['AP', 'DP', 'HP', 'AC', 'DC', 'HC', '%'];
+const cn = s => { const m = (s || '').match(/([+-])1C(-?\d+)/); return m ? (m[1] === '-' ? -1 : 1) * m[2] : 0; }, vec = u => u && [u.ap, u.dp, u.hp, ...u.c.split('/').map(cn), u.rate];
+const G = { AP: [0], DP: [1], HP: [2], AC: [3], DC: [4], HC: [5], C: [3, 4, 5], 공체: [0, 2], 공방체: [0, 1, 2], 방체: [1, 2], 공방: [0, 1] };
+export function parseEff(s) { const v = [0, 0, 0, 0, 0, 0, 0]; let r = s; r = r.replace(/((?:공방체|공방|공체|방체|AP|DP|HP|AC|DC|HC|C)(?:\s*[\/,]\s*(?:AP|DP|HP|AC|DC|HC|C))*)\s*([+-]\s*\d+)(?!\s*%|\d)/gi, (_, a, n) => { for (const k of a.toUpperCase().split(/[\/,]/)) for (const i of G[k.trim()] || []) v[i] += +n.replace(/\s/g, ''); return ''; }); r = r.replace(/(?:코인 ?확률|코인 ?률|코인)?\s*([+-]?\s*\d+)\s*%/g, (_, n) => { v[6] += +n.replace(/\s/g, '') / 100; return ''; }); return { v, left: r.replace(/[\s,.\/:+]/g, '') }; }
+const fix = { 루니틱비스트: '루나틱비스트', 매니암: '메니암', 모이지쿠이: '모아지쿠이', 빨간모자상안: '빨간모자상인', 힘노틱크리쳐: '힘노틱크리처' };
+const res = s => { const q = s.replace(/[\[\]\s]/g, '').match(/^(.*?)([NABCSHR])?$/), n = fix[q[1]] || q[1]; return { n, rk: q[2] || '', ids: C.byName(n + (q[2] || ''), 'U').concat(q[2] ? C.byName(n, 'U').filter(i => DB[i].랭크 === q[2]) : []) }; };
+let CO = 2; const soft = id => { const x = cards[id]; cards[id] = { ...x, st: '9 / 9 / 9', coin: Array(3).fill('+C' + CO).join(' / '), up: 0, lv: 3 }; return () => { cards[id] = x; }; };
+const test = (a, b) => { const back = [soft(a), a !== b ? soft(b) : () => {}]; try { const z = dummy({ n: '남남', up: 0 }), run = F => { const S = scene({ turn: 2, back: [['ZL' + (cards[b].at || '불'), 'ZL' + (cards[b].at || '불')].map(v => cards[v] ? v : 'ZL불'), ['ZL물']], F: [F, []] }); C.turn(S); return vec(C.unit(S, S.players[0].field[1])); }; const p = run([a, b]), q = run([z, b]); return p && q ? p.map((v, i) => +(v - q[i]).toFixed(2)) : null; } finally { back.reverse().forEach(f => f()); } };
+let n = 0, bad = 0; const seen = new Set();
+for (const id of Object.keys(DB)) { if (id[0] !== 'U') continue; const T = DB[id].능력_규칙설명;
+  for (const m of T.matchAll(/([가-힣]{1,9}(?: ?\[?[NABCSHR]\]?)?)\s*(?:->|→)\s*([가-힣]{1,9}(?: ?\[?[NABCSHR]\]?)?)\s*:\s*([^\n▶☆★]*?)(?=\n|▶|☆|★|$|[가-힣]{2,9}(?: ?\[?[NABCSHR]\]?)?\s*(?:->|→))/g)) {
+    const A = res(m[1]), B = res(m[2]), e = parseEff(m[3]); if (!e.v.some(Boolean)) continue; if (!A.ids.length || !B.ids.length) { const k = m[1] + m[2]; if (!seen.has(k)) { seen.add(k); console.log(`? ${id} ${DB[id].이름} | ${m[0].trim().slice(0, 70)} | 카드 못 찾음(아이템·마법 상대일 수 있음)`); } continue; }
+    const as = DB[id].이름 === A.n && A.ids.includes(id) ? [id] : [...new Set(A.ids)], bs = DB[id].이름 === B.n && B.ids.includes(id) ? [id] : [...new Set(B.ids)]; n++; CO = e.v.slice(3, 6).some(v => v < 0) ? 5 : 2; let got = [], ok = false; for (const a of as.slice(0, 7)) for (const b of bs.slice(0, 7)) { const g = test(a, b); got.push(a + '→' + b + ':' + g); if (g && g.every((v, i) => Math.abs(v - e.v[i]) < 1e-6)) ok = true; }
+    if (!ok) { bad++; const k = got[0]; if (!seen.has(k)) { seen.add(k); console.log(`■ ${id} ${DB[id].이름} | ${m[0].trim().slice(0, 80)} | 글 ${e.v} | ${got.slice(0, 2).join(' ')}${e.left ? ' | 남은글 ' + e.left.slice(0, 30) : ''}`); } } } }
+console.log(`상성 줄 ${n} / 다름 ${bad}`);

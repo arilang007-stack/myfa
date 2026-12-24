@@ -239,7 +239,7 @@ export default {
 
   // ---------- 요리 ----------
   I01713: cook('배합술사', x => { const t = top(x); if (t) x.set([t], { ap: x.part(t, 'ap', 2, Math.ceil), hp: Math.ceil(x.st(t, 'hp') / 2) }); }),
-  I01714: cook('악마요리사', x => { const t = top(x); if (t) x.add([t], { dp: -x.st(x.self, 'ap') }); }),
+  I01714: cook('악마요리사', x => { const t = top(x); if (t) x.add([t], { dp: -x.st(t, 'ap') }); }),
   I01715: cook('거북요리사', x => { const t = top(x); if (t) while (x.toNeutral(t)); }),
   I01717: { on_equip: x => {
     if (!x.direct) return;
@@ -247,7 +247,7 @@ export default {
     if (i >= 0) { const h = x.me.hand[i]; h.hm = [...(h.hm || []), { s: 'ap', d: 3 }]; }
     x.add(x.A.slice(0, 1), { ap: 3 });
   } },
-  I01719: cook('은혜의신관', x => { const t = top(x); if (t) x.add([t], { ap: -x.self.lv }); }),
+  I01719: cook('은혜의신관', x => { const t = top(x); if (t) x.add([t], { ap: -t.lv }); }),
   I01729: { on_equip: x => { if (x.direct && x.upkeep(x.self) > 0) x.self.upd = (x.self.upd || 0) - 1; } },
   I01738: { on_equip: x => {
     if (!x.direct) return;
