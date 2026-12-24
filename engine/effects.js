@@ -2762,6 +2762,11 @@ export function statusArg(value, dur) {
 export function giveStatus(S, H, u, name, turns, src, eid) {
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
   { const parts = name.split(/[+,]/).map(ST); if (parts.length > 1 && parts.every(p => STATUS[p])) { for (const p of parts) giveStatus(S, H, u, p, turns, src, eid); return; } }   // 3-44: '망각+하급행운'처럼 묶인 상태
+  if (name === '빙결' || name === '상위빙결') {                  // 빙결: 없으면 하급, 이미 있으면 한 단계 위(상급은 상급 유지) — 빙결공격 카드 글
+    const has = n => u.st?.some(x => x.name === n);
+    name = has('상급빙결') || has('중급빙결') ? '상급빙결' : has('하급빙결') ? '중급빙결' : '하급빙결';
+    u.st = (u.st || []).filter(x => !/빙결$/.test(x.name));
+  }
   u.st = (u.st || []).filter(x => x.name !== name);              // 같은 상태는 교체(해제 효과 없음 — Claude 판단)
   if (u.st.length >= 3) { const old = u.st.shift(); H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: old.name, why: 'max3' }); }
   const s = { name, left: turns, src, eid, n: 0, total: turns };

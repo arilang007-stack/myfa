@@ -5682,4 +5682,15 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     const push = S.log.push.bind(S.log); let got; S.log.push = e => { if (!got && e.e === 'phase' && e.phase === 'battleEnd') got = S.players.map(P => P.field.filter(x => x && x.kind === 'U').map(x => C.unit(S, x))); return push(e); }; C.turn(S); return got; };
   eq('의문의행렬 합6은 자신 포함', go('M02044', 2, 3)[0].map(v => v.ap), [8, 8]); }
 
+  { // 2차 1601~2600 점검에서 고친 것
+    const C = await import('../../tools/check2/core.mjs');
+    const id = n => C.byName(n)[0];
+    const S = C.scene({ F: [[null, id('라푸시누'), C.dummy({})], [C.dummy({ st: '0/0/90' })]] });
+    const names = () => (S.players[0].field[2].st || []).map(x => x.name).join();
+    const { giveStatus } = await import('../effects.js');
+    const u = S.players[0].field[2];
+    for (const want of ['하급빙결', '중급빙결', '상급빙결', '상급빙결']) { giveStatus(S, { ev: () => {}, stat: () => 1, destroy: () => {} }, u, '빙결', 2); eq('빙결 단계 ' + want, names(), want); }
+    const rows = JSON.parse((await import('fs')).readFileSync(new URL('../data/effects.json', import.meta.url))).U04256;
+    eq('배틀프리스트: 견습생 몫 상성 행 없음', rows.filter(r => r[1] === '상성카드=트윙클견습생' && r[2] === 'self').length, 0);
+  }
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
