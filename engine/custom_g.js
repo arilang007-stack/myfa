@@ -209,7 +209,7 @@ export default {
   M00415: x => { for (const u of [...x.A, ...x.B]) setLv(u, t1(x)); },
   M00416: x => coinAdd(x, x.A, x.me.soul.t),
   M00417: x => { const L = [...x.A, ...x.B]; if (!L.length) return; set(x, L, Object.fromEntries(S3.map(k => [k, Math.ceil(sum(L, u => x.raw(u, k)) / L.length)]))); },
-  M00420: x => { const L = x.A.filter(u => x.skill(u) === '자폭공격'); add(x, L, { ap: 1, dp: 1, hp: 2 }); rate(x, L, 0.2); },
+  M00420: x => { const L = x.A.filter(u => x.skill(u).split('/').includes('자폭공격')); add(x, L, { ap: 1, dp: 1, hp: 2 }); rate(x, L, 0.2); },
   M00421: x => { const g = gv(x, x.me, d => d.t === 'U'), k = Math.floor(g.length / 2); x.me.lp += k; erase(x, x.me, topG(x, x.me, d => d.t === 'U', 2 * k)); },
   M00432: x => { if (!hc(x.me).some(c => isT(x, c, 'I'))) return; const n = Math.max(0, x.foe.lp); x.foe.lp -= n; x.me.lp += n; },
   M00433: x => { const e = x.B[0], a = x.A[0]; if (!e || !a) return; const n = x.coins(e); if (!n) return; x.coinSet([e], 0); coinAdd(x, [a], n); },

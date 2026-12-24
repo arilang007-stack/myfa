@@ -249,7 +249,7 @@ P.M02345 = {
 // 열번째실험자
 const setNormal = (x, u, left = Infinity) => { u.gsk = { name: '일반공격', rows: [], atk: true, left, src: null }; };
 P.M02357 = {
-  activated: x => { const L = x.A.filter(u => x.skill(u) === '증오능력'); if (!L.length) return; for (const u of x.B.slice(0, L.length + 1)) setNormal(x, u, 1); x.grantOwn(L, '증오확산', false); },
+  activated: x => { const L = x.A.filter(u => x.skill(u).split('/').includes('증오능력')); if (!L.length) return; for (const u of x.B.slice(0, L.length + 1)) setNormal(x, u, 1); x.grantOwn(L, '증오확산', false); },
   // 방어시 자신을 공격한 유닛과 그 다음 행동 가능한 적 유닛 1은 AP/DP/HP -1
   skills: { 증오확산: { on_defend: x => { if (!x.other) return; const t = x.B.find(v => v !== x.other && v.slot > x.other.slot && !v.acted && !x.stun(v)); x.add([x.other, t].filter(Boolean), all(-1)); } } },
 };
@@ -407,7 +407,7 @@ P.M02747 = { activated: x => { const o = x.A.find(u => u.gsk?.name === LINK); if
   const F = x.me.field, at = F.findIndex(v => !v); if (at < 0) return; x.me.hand[x.me.hand.indexOf(c)] = null; const u = x.summonAt(c.id, 'next', { card: c }); if (u) { u.acted = false; x.handExtras(u, c); } }, skills: { [LINK]: link } };
 // 대치
 P.M02792 = {
-  activated: x => { const V = x.A.filter(u => x.d(u).race === '뱀파이어'); if (!V.length) return; x.grantOwn(V.filter(u => x.skill(u) !== '흡혈공격'), '흡혈확산공격', true, Infinity); const n = x.A.filter(u => x.skill(u) === '흡혈확산공격').length; x.status(x.B.slice(0, n + 1), '위축', 2); },
+  activated: x => { const V = x.A.filter(u => x.d(u).race === '뱀파이어'); if (!V.length) return; x.grantOwn(V.filter(u => !x.skill(u).split('/').includes('흡혈공격')), '흡혈확산공격', true, Infinity); const n = x.A.filter(u => x.skill(u).split('/').includes('흡혈확산공격')).length; x.status(x.B.slice(0, n + 1), '위축', 2); },
   statuses: { 위축: { on: x => { const u = x.self; smod(u, 'ap', -(x.state.left + 1)); u.mods.push({ s: 'sym:ap', sym: '▼', v: x.st(u, 'ap'), until: 'turn', src: 'st' }); } } },
   skills: { 흡혈확산공격: { on_attack_post: x => { const n = Math.ceil((x.fx.hpDmg || 0) / 2); if (x.ap >= 1 && n > 0 && x.live(x.self)) x.add([x.self], { ap: n, hp: n }); } } },
 };
@@ -452,7 +452,7 @@ P.M02940 = {
 // 시계탑광장
 const timeD = { on_defend: x => { x.fx.reduce += Math.floor((x.turn % 10) / 3); } };
 const timeGap = { on_attack: x => { if (x.ap >= 1) x.fx.bonus += x.turn % 10; } };
-P.M02949 = { activated: x => { const L = x.A.filter(u => x.skill(u) === '타임어택'), c = hu(x, x.me).find(c => x.card(c).sk === '타임어택'), gap = x.A.filter(u => x.d(u).aff === '블라토브').length >= 2;
+P.M02949 = { activated: x => { const L = x.A.filter(u => x.skill(u).split('/').includes('타임어택')), c = hu(x, x.me).find(c => x.card(c).sk === '타임어택'), gap = x.A.filter(u => x.d(u).aff === '블라토브').length >= 2;
   x.addOwn(L, '타임디펜스'); if (c) c.xsk = [{ name: '타임디펜스', from: 'M02949' }];
   if (!gap) return; x.grantOwn(L, '시간차공격', true, Infinity); if (c) c.gsk = { name: '시간차공격', rows: [], atk: true, left: Infinity, src: null, from: 'M02949' }; }, skills: { 타임디펜스: timeD, 시간차공격: timeGap } };
 // 숙명

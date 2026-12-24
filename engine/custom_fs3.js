@@ -77,7 +77,7 @@ P.M02984 = { statuses: { 트랜스폼: { on: x => { const u = x.self, k = soulOf
 
 // 시계탑광장: "추가 부여" — 핸드 유닛의 다른 추가 기술을 지우지 않음
 const addSk = (c, name, from) => { c.xsk = [...(c.xsk || []).filter(s => s.name !== name), { name, from }]; };
-P.M02949 = { activated: x => { const L = x.A.filter(u => x.skill(u) === '타임어택'), c = ht(x, x.me, 'U').find(c => x.card(c).sk === '타임어택'), gap = x.A.filter(u => x.d(u).aff === '블라토브').length >= 2;
+P.M02949 = { activated: x => { const L = x.A.filter(u => x.skill(u).split('/').includes('타임어택')), c = ht(x, x.me, 'U').find(c => x.card(c).sk === '타임어택'), gap = x.A.filter(u => x.d(u).aff === '블라토브').length >= 2;
   x.addOwn(L, '타임디펜스'); if (c) addSk(c, '타임디펜스', 'M02949');
   if (!gap) return; x.grantOwn(L, '시간차공격', true, Infinity); if (c) c.gsk = { name: '시간차공격', rows: [], atk: true, left: Infinity, src: null, from: 'M02949' }; } };
 // 운명의심판: 마찬가지

@@ -429,7 +429,7 @@ const blockEven = x => {
 const soulCut = x => { if (x.ap >= 1) x.me.nextSoul.t -= 1; };
 reg('06990 06992 06994 06996 06998 07000 07002', {
   drop: ['on_attack'], atkSeal: breakSkills, on_summon: blockEven,
-  shadow: [x => x.grantOwn(x.B.filter(u => x.skill(u) !== '일반공격' && x.skill(u) !== '솔감소'), '솔감소', true, 1)],
+  shadow: [x => x.grantOwn(x.B.filter(u => x.skill(u) !== '일반공격' && !x.skill(u).split('/').includes('솔감소')), '솔감소', true, 1)],
   skills: { 솔감소: { on_attack: soulCut } },
 });
 

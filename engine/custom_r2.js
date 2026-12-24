@@ -917,7 +917,7 @@ M.M00800 = x => {
 M.M01217 = x => {
   const soul = u => u.soulOv || (u.ncs ? { a: {}, t: x.d(u).cost?.t || 0 } : u.card.costOv || x.d(u).cost) || { a: {}, t: 0 };
   const move = (u, n) => { const k = soul(u); x.soulTurn(u, { a: { ...k.a }, t: k.t + n }); if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(0, u.lv + n); };
-  for (const a of x.A.filter(u => x.skill(u) === '조롱공격')) {
+  for (const a of x.A.filter(u => x.skill(u).split('/').includes('조롱공격'))) {
     const e = x.B.find(u => u.slot === a.slot);
     if (!e) continue;
     const k = soul(e), n = Math.min(k.t - sum(Object.values(k.a)), k.t - 1);

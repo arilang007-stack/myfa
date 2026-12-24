@@ -328,7 +328,7 @@ export default {
   U06976: { on_destroy: heritage, on_soul_cost: () => {} },   // 열사는 statusTick이 처리
   U06980: { on_destroy: heritage, on_soul_cost: () => {} },
   U07019: { on_attack: x => { if (x.other && x.other.lv <= x.self.lv) mod(x, x.self, { ap: 1 }); } },
-  U07048: { on_attack: x => { if (att(x)) mod(x, x.self, { hp: x.A.filter(u => u !== x.self && !u.noAbility && x.skill(u) === '연합방어').length }); } },
+  U07048: { on_attack: x => { if (att(x)) mod(x, x.self, { hp: x.A.filter(u => u !== x.self && !u.noAbility && x.skill(u).split('/').includes('연합방어')).length }); } },
   U07095: absorb,
   U07099: absorb,
   U07103: { on_kill: x => {

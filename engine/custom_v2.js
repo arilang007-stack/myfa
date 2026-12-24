@@ -118,7 +118,7 @@ const EP12_FIRE = new Set(["U00011", "U00012", "U00013", "U00014", "U00015", "U0
 const toHandCard = (x, u) => { x.toHand([u]); return !x.live(u); };
 const stunMagicBack = (x, id) => { const F = x.me.field, i = F.findLastIndex(Boolean) + 1; if (i >= F.length) return false; F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: true, placedTurn: x.S.turn }; return true; };
 M.M02508 = {
-  activated: x => { const u = x.A.find(v => x.skill(v) === '자폭공격'); if (!u) return; x.grantOwn([u], '연쇄폭발', true, Infinity);
+  activated: x => { const u = x.A.find(v => x.skill(v).split('/').includes('자폭공격')); if (!u) return; x.grantOwn([u], '연쇄폭발', true, Infinity);
     const a = x.empty(x.me); if (a) x.add([u], { ap: a, hp: a }); const b = x.empty(x.foe); if (b) u.mods.push({ s: 'rate', d: b * 0.05, until: 'turn' }); },
   skills: { 연쇄폭발: { on_attack: x => { const u = x.self; if (x.ap < 1) return; const n = x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp'); x.pool(x.B.slice(0, 3), n, 'DP→HP'); x.fx.noAp = true; x.vanish([u]); } } },
 };
