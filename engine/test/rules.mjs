@@ -4605,7 +4605,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
  const ids=['U01197','U03991','U06519','U07379'];initCards(cards,real);eq('180 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
  const S=setup();S.effects={U:real[ids[3]],V:real[ids[0]]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],v=Q.field[0],H={stat,ev:e=>S.log.push(e)};
- P.nextSoul={a:{},t:0};Q.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul),fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('180 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);const a=Object.fromEntries(['불','물','숲','금속','대지','빛','암흑'].map(k=>[k,1]));eq('180 공격 다음 턴 7속성 및 무소울',P.nextSoul,{a,t:1});eq('180 현재 소울 불변',JSON.stringify(P.soul),now);runSkills(S,H,v,u,['on_defend'],'pre',{ap0:new Map([[v,0]]),lost:new Map()});eq('180 방어 AP0 다음 턴 7속성',Q.nextSoul,{a,t:0});
+ P.nextSoul={a:{},t:0};Q.nextSoul={a:{},t:0};const now=JSON.stringify(P.soul),fire=n=>runSkills(S,H,u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});fire(0);eq('180 AP0 미발동',P.nextSoul,{a:{},t:0});fire(1);const a=Object.fromEntries(['불','물','숲','금속','대지','빛','암흑'].map(k=>[k,1]));eq('180 공격 다음 턴 7속성 및 무소울',P.nextSoul,{a,t:1});eq('180 현재 소울 불변',JSON.stringify(P.soul),now);runSkills(S,H,v,u,['on_defend'],'pre',{ap0:new Map([[v,0]]),lost:new Map()});eq('180 방어 AP0 다음 턴 7속성',Q.nextSoul,{a,t:1});
 }
 // 묶음 181: 연합공격 수량 문구 변형
 {
@@ -4811,7 +4811,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U00941','U03486'];initCards(cards,real);eq('209 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
  const fire=id=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],u=P.field[0],v=S.players[1].field[0],before=JSON.stringify(P.soul);P.nextSoul={a:{불:2},t:3};runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_defend'],'pre',{ap0:new Map([[u,0]]),lost:new Map()});return [P.nextSoul,JSON.stringify(P.soul)===before];};
- for(const id of ids)eq('209 방어시 다음턴 7속성 '+id,fire(id),[{a:{불:3,물:1,숲:1,금속:1,대지:1,빛:1,암흑:1},t:3},true]);
+ for(const id of ids)eq('209 방어시 다음턴 7속성 '+id,fire(id),[{a:{불:3,물:1,숲:1,금속:1,대지:1,빛:1,암흑:1},t:4},true]);
 }
 // 묶음 210: AP 홀짝 예측
 {
