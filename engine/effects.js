@@ -463,6 +463,11 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     moveTo: (u, P, at, stun) => { const Q = S.players[u.owner]; if (!live(u) || P !== Q && P.field.filter(Boolean).length >= P.field.length) return null; Q.field[u.slot] = null; compactSide(Q.field); const F = P.field; compactSide(F); const m = F.filter(Boolean).length, i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = u; u.slot = i; u.owner = P.i; if (stun != null) u.acted = stun; H.ev({ e: 'moved', p: P.i, slot: i, id: u.card.id }); synergy(S, null); return u; },
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
+    // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
+    blank: u => Math.max(0, u.lv - paintOf(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }),
+    // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
+    tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
+    tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
     // 핸드에서 꺼내기
     takeHand: (P, h) => { handRemove(P, h); return h; }, hands: P => handCards(P), hd: h => cdOf({ S }, h),
     heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
