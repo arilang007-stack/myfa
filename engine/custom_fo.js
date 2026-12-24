@@ -173,7 +173,7 @@ for (let i = 1581; i <= 1587; i++) {
 // 렐릭파워 7종: 직접 장착 때만
 for (let i = 1605; i <= 1611; i++) {
   const id = 'I0' + i;
-  FIX[id] = { on_equip: x => { const u = x.self; if (!x.direct || !(x.d(u).dp <= 20)) return; x.bestow([u], '렐릭파워', 3, id); x.status([u], '중급스트렝스', 3); } };
+  FIX[id] = { on_equip: x => { const u = x.self; if (!x.direct || !(x.d(u).dp <= 20)) return; x.bestow([u], '렐릭파워', 3, id); x.status([u], '중급스트랭스', 3); } };
 }
 // 탈렌티움세검: 카드 글의 "크록스교국"은 유닛 DB의 소속 표기(크룩스교국·크롯스교국)와 달라 한 번도 발동하지 않음
 FIX.I01565 = { on_equip: x => { const u = x.self; if (!x.direct || !['크룩스교국', '크롯스교국', '크록스교국'].includes(x.d(u).aff)) return; x.apply(u, 'remove_symbol', 'symbol=▼,★', 'permanent'); x.status([u], '클랜', 3); } };
