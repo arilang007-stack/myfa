@@ -5633,4 +5633,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const f = (n, fill) => { const S = C.scene({ hand: [['M03527', ...Array(n).fill(g)], []], F: [Array(fill).fill({ id: e }), []] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: fill }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); const L = S.players[0].field.filter(u => u && C.cards[u.card.id].n === '세인트가디언'); return [L.length, L.filter(u => u.st?.some(s => s.name === '중급생명회복')).length]; };
   eq('사열식', [f(2, 0), f(3, 0), f(4, 3)], [[2, 2], [3, 0], [2, 2]]); }
 
+// 12-24 사용자 확정: 크릭 화염공격도 DP에 막히면 무효(다른 화염공격 카드와 같은 결과)
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = (id, dp) => { const S = C.scene({ F: [[{ id }], [{ id: C.dummy({ st: `0 / ${dp} / 9` }) }]] }), u = S.players[0].field[0]; u.mods.push({ s: 'ap', d: 6 - C.stat(u, 'ap'), until: 'perm' }); S.phase = 'atk'; S.log = []; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); return S.log.find(e => e.e === 'hit' && e.kind === 'attack').dmg; };
+  eq('크릭 화염공격', [6, 5, 4].map(d => f('U08433', d)), [0, 1, 2]); eq('다른 화염공격과 같음', [6, 5, 4].map(d => f('U08658', d)), [0, 1, 2]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

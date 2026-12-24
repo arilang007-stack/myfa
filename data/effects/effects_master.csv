@@ -26391,7 +26391,7 @@ X09237,6,공체를 1증가시킨다,activated,,,self,modify_stats,ap=+1;hp=+1,pe
 X09238,1,"AP 1 이상으로 공격시, 적 다음 유닛 HP-1",on_attack,,,next_enemy_field_unit,modify_stats,hp=-1,n_turns:1,high,,
 X09239,1,"AP 1 이상으로 공격시 상대 AP-2 , DP-2",on_attack,,,opponent,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정,
 X09239,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정,
-X09240,1,"AP 1 이상 공격시, 상대는 DP-1, HP-1이 된다",on_attack,,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,재검수 수정,
+X09240,1,"AP 1 이상 공격시, 상대는 DP-1, HP-1이 된다",on_attack,DP에 막히지 않을 때,,opponent,modify_stats,dp=-1;hp=-1,n_turns:1,high,12-24 사용자 확정,
 X09240,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정,
 X09241,1,"AP 1 이상으로 공격시, 적군 필드 다음 유닛 AP/DP -2",on_attack,,,next_enemy_field_unit,modify_stats,ap=-2;dp=-2,n_turns:1,high,재검수 수정,
 X09241,2,핸드에서 소각장으로 버릴 경우 사용가능한 무소울 1을 생성,on_discard,핸드에서 소각장으로 버릴 경우,,own_player,generate_soul,type=무소울;count=+1;when=this_turn,instant,medium,재검수 수정,
