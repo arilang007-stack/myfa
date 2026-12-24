@@ -48,5 +48,79 @@ reg('07336', { shadow: [
   },
   x => { for (const h of x.me.hand) if (h && 'UI'.includes(x.card(h).t)) { const c = h.costOv || x.card(h).cost || { a: {}, t: 0 }; if (c.t <= 1) continue; const a = { ...c.a }, col = Object.values(a).reduce((n, v) => n + v, 0); if (c.t <= col) { const k = Object.keys(a).find(k => a[k] > 0); if (k) a[k]--; } h.costOv = { a, t: c.t - 1 }; } },
 ] });
+
+// ===== 상태 효과가 빠져 있던 카드(같은 상태의 다른 카드는 되고 있었음) =====
+// 레벨링: 끝자리 = 레벨. 1·2·3·0은 글, 4~9는 사용자 추정(죽음의기사 04586과 같은 표)
+const LV = [[2, 2, 2], [-1, -1, -1], [-1, 0, -1], [-1, 0, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1], [1, 1, 2], [1, 2, 2]];
+reg('04587 04588 04589 04590 04591 04592', { on_soul_cost: x => { const d = x.S.turn % 10, [ap, dp, hp] = LV[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
+// 상승: 남은 턴 5 = AP ★, 4 = DP ★, 3 = HP 기호 삭제, 2 = AP ▲, 1 = DP ▲ (6 이상·0은 없음)
+const RISE = { 5: 'ap_symbol=★', 4: 'dp_symbol=★', 3: 'hp_symbol=', 2: 'ap_symbol=▲', 1: 'dp_symbol=▲' };
+reg('04470 04471 04472 04473 04474 04475 04476', { states: { 상승: { start: x => { const s = RISE[x.state.left]; if (x.state.left === 3) x.symOp([x.self], 'remove_symbol', 'symbol=▼,★,▲;filter=HP', 'n_turns:1'); else if (s) x.symbol([x.self], s); } } } });
+// 쉐이프쉬프팅: 적 필드 유닛이 더 많으면 변경 유닛, 아니면 기본 유닛
+const shift = (base, name) => x => {
+  if (x.stName !== '쉐이프쉬프팅') return false;
+  const u = x.self, want = x.B.length > x.A.length ? x.idOf(name, 'U') : base;
+  if (!want || u.card.id === want) return;
+  x.morphTo(u, want);
+  const n = x.me.field[u.slot];
+  if (n && n !== u && n.kind === 'U') { x.status([n], '쉐이프쉬프팅', Infinity); }
+};
+for (const [id, name] of [['U04180', '라오스크'], ['U04184', '실버드래곤'], ['U04186', '골드드래곤']]) P[id] = { on_status_start: shift(id, name) };
+// 히어로 · 중급히어로
+const heroBonus = n => { if (n < 1) return [0, 0, 0]; if (n <= 5) return [1, 0, 0]; if (n <= 10) return [0, 0, 1]; if (n <= 15) return [1, 0, 1]; const v = [1, 1, 1]; for (let k = 17; k <= Math.min(30, n); k++) v[(k - 17) % 3] += 1; return v; };
+const heroSt = x => {
+  if (!['히어로', '중급히어로'].includes(x.stName)) return false;
+  const u = x.self, at = u.atOv || x.d(u).at, prod = L => (L.prodOv || x.S.cards[L.id].prod)?.a || {};
+  if (x.pureSoul(at)) { const [ap, dp, hp] = heroBonus(x.me.back.reduce((s, L) => s + (prod(L)[at] || 0), 0)); x.add([u], { ap, dp, hp }); }
+  if (x.stName !== '중급히어로') return;
+  const n = x.me.back.filter(L => { const e = Object.entries(prod(L)).filter(([, v]) => v > 0); return e.length > 0 && e.every(([k]) => k === at); }).length;
+  const coin = n >= 10 ? { ap: 2, dp: 2, hp: 2 } : n >= 8 ? { ap: 2, hp: 2 } : n >= 6 ? { ap: 1, dp: 1, hp: 1 } : n >= 1 ? { ap: 1, hp: 1 } : {};
+  for (const [k, d] of Object.entries(coin)) u.mods.push({ s: 'coin_' + k, d, until: 'turn', src: 'st' });
+  if (n >= 10) u.mods.push({ s: 'rate', d: 0.05, until: 'turn', src: 'st' });
+};
+reg('05036 05136 05380 05391 03734 03737', { on_status_start: heroSt });
+
+// 브레스(고르툴 04879과 같은 글)
+const breath = x => { if (!x.has(x.self, '브레스') || !x.me.hand[0] || !(x.self.kills > 0)) return; x.self.kills--; const id = x.idOf('드래곤브레스', 'M'); x.setHand(x.me, 0, x.cardAt(id, x.S.cards[id].lv, true)); };
+reg('04880 04881', { on_soul_cost: breath });
+// 스콜라: 킬수 1 줄이고 핸드 빈칸에 매지컬스태프(무소울, 중급생명회복 3턴). 소환 뒤 소울이 금속소울로 돌아오는 것은 무소울 그대로 둠
+reg('04882 04885', { on_soul_cost: x => {
+  if (!x.has(x.self, '스콜라') || !(x.self.kills > 0) || !x.handEmpty(x.me)) return;
+  x.self.kills--; const c = x.cardAt('U00895', 1, true); c.st = [{ name: '중급생명회복', left: 3, src: x.self.card.id, eid: null, n: 0, total: 3 }]; x.addHand(x.me, c);
+} });
+reg('01531 01533 01674', { skipRow: r => r[0] === 'passive' && /포비든파워|생성 유소울/.test(r[1]) });
+// 눈높이교육: 걸 때 바로 한 번, 그 뒤 매 소울코스트
+reg('06522', { passive: undefined, on_status_start: x => {
+  if (x.stName !== '눈높이교육') return false;
+  const u = x.self, k = u.soulOv || x.d(u).cost || { a: {}, t: 0 }, n = Math.max(0, k.t + (u.neutralAdd || 0) - Object.values(k.a || {}).reduce((p, q) => p + q, 0));
+  x.add(x.B.filter(o => o.lv <= n), { ap: -3, dp: -3 });
+} });
+reg('05702', { skipSyn: r => r[0] === 'passive' && /지형 수/.test(r[1]) });
+reg('08505', { skipRow: r => r[0] === 'on_soul_cost' });
+// 열매맺기(엔트): 킬 0 체력의사과, 1~2 홍과, 3 이상 황금사과. 있으면 교체
+reg('04358', { on_status_start: x => { if (x.stName !== '열매맺기') return false; const k = x.self.kills || 0; x.equip(x.self, x.idOf(k >= 3 ? '황금사과' : k ? '홍과' : '체력의사과', 'I')); } });
+// 유대: 상태를 걸 때 바로 한 번, 그 뒤 매 소울코스트(형제 카드 08244~08250과 같게)
+const bond = (ap, hp, both) => ({ passive: undefined, on_status_start: x => {
+  if (!x.stName.endsWith('유대')) return false;
+  const L = [...x.me.hand.filter(Boolean).map(c => x.card(c)), ...x.A.filter(u => u !== x.self).map(u => x.d(u))].filter(d => d.t === 'U');
+  const n = v => L.filter(d => d.n === v).length, a = n(ap) + n(both), h = n(hp) + n(both); if (a || h) x.add([x.self], { ap: a, hp: h });
+} });
+reg('08252', bond('팔리시', '베니아', '디컨')); reg('08237', bond('스니치', '터스트', '게프')); reg('08239', bond('트윈폴', '폴락', '폴칸')); reg('08241', bond('엉클빅', '레이어', '퍼렌')); reg('08243', bond('버마', '네퍼', '티아'));
+
+// 같은 글인데 한쪽만 구현된 것: [받는 카드들, 주는 카드, 항목들]
+export const SAME = [
+  ['U07012 U07014 U07016', 'U07011', ['on_summon', 'turn_start']],   // 5차 강화(적 1~4차 강화 능력 제거)
+  ['U05702', 'U06630', ['passive']],   // 4차 강화 오오라: 자신이 아니라 자신을 뺀 아군에게
+  ['U01529 U01531 U01533 U01674', 'U01530', ['on_status_start', 'passive']],   // 포비든파워: 걸 때 바로 한 번
+  ['U08397 U08399 U08401', 'U08396', ['on_summon', 'on_destroy', 'statuses']],   // 운명의퍼즐 · 후폭풍
+  ['U06297 U06299 U06301 U06303', 'U06296', ['on_summon']],   // 드로우카드
+  ['U08505', 'U08506', ['on_summon', 'statuses', 'on_soul_cost']],   // 탐식의시간(다음 턴부터 3턴, 그 턴만 증가)
+];
+// 포비든소울(다른 상태는 원래 처리로). 글이 두 가지: '능력을 제거' / '일반공격을 부여하고, 강화능력을 제거'
+const pureOf = x => x.pureSoul(x.self.atOv || x.d(x.self).at);
+export const FORBID_ALL = 'U04333 U04334';
+export const FORBID_ENH = 'U06708 U06709 U06710 U06711 U06712 U06713 U06714 U06722 U06723 U06724 U06725 U06726 U06727 U06728 U06876 U06877 U06878 U06879 U06880 U06881 U06882 U07025 U07231 U07232 U07233 U07234 U07235 U07236 U07237';
+export const forbidAll = x => { if (pureOf(x) || x.self.noAbility) return; x.self.noAbility = true; x.S.log.push({ e: 'abilityGone', p: x.self.owner, slot: x.self.slot }); };
+export const forbidEnh = x => { const u = x.self; if (pureOf(x)) { if (u.gsk?.forbid) u.gsk = null; return; } u.card.noEnh = true; x.grant([u], '일반공격', 'permanent'); if (u.gsk) u.gsk.forbid = true; };
 export const SHADOW_ADD = { U07281: [1, mirage], U08174: [1, mirage] };
 export default P;

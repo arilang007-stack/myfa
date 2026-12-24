@@ -62,7 +62,7 @@ export function check(id) {
   const add = (what, e) => (e && e.length ? r.bad.push([what, e]) : r.ok.push(what));
   // 1) 기본 값: DB와 엔진 자료
   const stat0 = []; const cmp = (k, a, v) => { if (clean(String(a ?? '')) !== clean(String(v ?? ''))) stat0.push(`${k} DB:${a} 엔진:${v}`); };
-  cmp('속성', b.속성 === '없음' ? '' : b.속성, x.at === '없음' || x.at === '무' ? '' : x.at); cmp('레벨', b.레벨, x.lv); if (t === 'U') { cmp('종족', b.종족, x.race); cmp('소속', b.계열, x.aff); cmp('공방체', b.공방체표기, x.st); cmp('코인', b.코인, x.coin); cmp('기술', b.특수기술, x.sk); cmp('계열', b.장착계열, (x.eq || []).join('|')); }
+  cmp('속성', b.속성 === '없음' ? '' : b.속성, x.at === '없음' || x.at === '무' ? '' : x.at); cmp('레벨', b.레벨, x.lv); if (t === 'U') { cmp('종족', b.종족, x.race); cmp('소속', b.계열, x.aff); cmp('공방체', b.공방체표기, x.st); cmp('코인', b.코인, x.coin); cmp('기술', b.특수기술, x.skx || x.sk); cmp('계열', b.장착계열, (x.eq || []).join('|')); }
   if (t === 'E' || t === 'M') cmp('발동', b.발동시점, x.tm); if (t === 'E') { cmp('유지턴', b.유지턴, x.keep); cmp('편', b.편, x.side === 'foe' ? '적' : '아군'); cmp('칸', b.칸, x.slot + 1); }
   add('기본 값', stat0);
   // 2) 기술

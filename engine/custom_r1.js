@@ -383,7 +383,7 @@ const ench = (x, fieldSide, slot, id, owner) => { const cd = x.S.cards[id]; x.S.
 const colorUp = (x, h) => {   // 유지비 1 → 자기 속성 유소울(무속성이면 NCS)
   const d = x.card(h); if ((d.up || 0) + (h.hup || 0) < 1) return false;
   const c = costOfC(x, h), a = { ...c.a }; if (d.at && d.at !== '무' && d.at !== '없음') a[d.at] = (a[d.at] || 0) + 1;
-  h.hup = (h.hup || 0) - 1; h.costOv = { a, t: c.t + 1 };
+  h.hup = (h.hup || 0) - 1; h.costOv = { a, t: c.t };   // 총 소울(레벨)은 그대로(유지비 무소울 1이 유소울로 바뀜)
 };
 const maxProd = x => { const a = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(x.prod(L).a || {})) a[k] = (a[k] || 0) + v; return Object.entries(a).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])[0]?.[0]; };
 const colorSelf = x => { const k = maxProd(x); if (!k) return; x.self.atOv = k; x.self.card.atOv = k; };

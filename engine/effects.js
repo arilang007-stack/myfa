@@ -3398,8 +3398,10 @@ const FREE_EQ = /^장착아이템레벨(이자신레벨미만|<자신레벨)$/;
 // 3-17: "소울 비용 면제" — 자신 레벨보다 낮은 레벨의 아이템은 소울 없이 장착(그 유닛 카드의 on_equip 행). 봉인(noAbility)이면 없음
 const dualFreeRow = r => r[0] === 'on_equip' && r[1] === '듀얼아이템 레벨 3 이하' && r[3] === 'equip_rule' && r[4] === '3레벨 이하 듀얼아이템 소울 비용 0';   // 3-35
 const isDual = icd => Object.values(icd.cost?.a || {}).filter(n => n > 0).length >= 2;
-export const freeEquip = (S, u, icd) => !!u.card.enh3 && (!u.noAbility || u.card.blank) && (icd.lv || 0) < u.lv || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
-export const equipAll = (S, u) => !!u.card.enh3 && (!u.noAbility || u.card.blank) || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
+// 글은 3차 강화인데 효과 행에 '소울 비용 면제'가 없던 유닛(12-24)
+const ENH3 = new Set(['U01671', 'U01672', 'U01861', 'U01862', 'U01864', 'U02068', 'U02899', 'U03701', 'U06709', 'U06711', 'U06713']);
+export const freeEquip = (S, u, icd) => ENH3.has(u.card.id) && !u.noAbility && !u.card.noEnh && (icd.lv || 0) < u.lv || !!u.card.enh3 && (!u.noAbility || u.card.blank) && (icd.lv || 0) < u.lv || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => dualFreeRow(r) ? (icd.lv || 0) <= 3 && isDual(icd) : (icd.lv || 0) < u.lv && (equipRuleVariant(r)==='free'||r[0] === 'on_equip' && r[3] === 'equip_rule' && r[4] === '소울 비용 면제' && FREE_EQ.test(r[1].replace(/\s+/g, ''))));
+export const equipAll = (S, u) => ENH3.has(u.card.id) && !u.noAbility && !u.card.noEnh || !!u.card.enh3 && (!u.noAbility || u.card.blank) || !!S.effects && !u.noAbility && !u.card.noEnh && (S.effects[u.card.id] || []).some(r => equipRuleVariant(r)==='all'||r[0] === 'passive' && ((r[3] === 'grant_skill' && UNIV.test(r[4])) || (r[3] === 'equip_rule' && r[4] === '아이템 착용 제한 없음')));
 
 // 효과 ID에 'G' 행(섀도우로 자신에게 주는 기술의 행)이 있는가
 let GIDX = null;

@@ -314,7 +314,7 @@ reg('05764', { states: {
     end: x => x.vanish([x.self]),
   },
   트랜지션: { start: x => { const n = x.hand(x.me).length, name = n === 1 || n === 2 ? '기술간파' : n === 3 || n === 4 ? '흡혈공격' : n === 5 ? '석화공격' : null; if (name) x.grant([x.self], name, 'n_turns:2'); } },
-  상승: { start: x => { const left = x.state.left; if (left === 3) x.symbol([x.self], 'hp_symbol='); else if (left === 2) x.symbol([x.self], 'ap_symbol=▲'); else if (left === 1) x.symbol([x.self], 'dp_symbol=▲'); } },
+  상승: { start: x => { const left = x.state.left; if (left === 3) x.symOp([x.self], 'remove_symbol', 'symbol=▼,★,▲;filter=HP', 'n_turns:1'); else if (left === 2) x.symbol([x.self], 'ap_symbol=▲'); else if (left === 1) x.symbol([x.self], 'dp_symbol=▲'); } },
 } });
 
 // 기가스XG(4차): 울티밋디비전
