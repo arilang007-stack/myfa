@@ -5698,4 +5698,12 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const rows = JSON.parse((await import('fs')).readFileSync(new URL('../data/effects.json', import.meta.url))).M00573;
   eq('아이언월', rows.map(r => r[2] + ':' + r[4]), [1, 2, 3].map(n => 'ally_field_unit_' + n + ':ap=+2').concat([1, 2, 3].map(n => 'enemy_field_unit_' + n + ':hp=-2'))); }
 
+// 1224 2차 점검: 매직뮤지션 아리아, 리에네트 응축, 람히르 상성
+{ const C = await import('../../tools/check2/core.mjs');
+  const sum = (id, back) => { const S = C.scene({ hand: [[id], []], back }); C.act(S, { t: 'summon', h: 0, slot: 0 }); return C.unit(S, S.players[0].field[0]); };
+  eq('매직뮤지션 아리아 → 카룸무', sum('U04209', [['ZL불', 'ZL불', 'ZL물'], []]).n, '카룸무');
+  eq('리에네트 응축', sum('U07790').st.startsWith('응축'), true);
+  const S = C.scene({ F: [['U03926', C.byName('리틀람히르')[0]], [C.dummy({})]] }), v = C.unit(S, S.players[0].field[0]);
+  eq('람히르 상성', [v.ap, v.hp], [8, 8]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
