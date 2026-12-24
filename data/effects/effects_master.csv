@@ -22837,7 +22837,7 @@ X08398,10,삭제된 아이템 레벨의 절반(올림) 만큼 영구히 공체 �
 X08399,1,상대의 AP가 6이상이면 예지 상태의 유지턴을 1 감소시키고 데미지를 받지 않음,on_defend,상대 AP≥6,,self,reduce_damage_taken,all,this_attack,medium,재검수 수정,
 X08399,2,상대의 AP가 6이상이면 예지 상태의 유지턴을 1 감소시키고 데미지를 받지 않음,on_defend,상대 AP≥6,,self,apply_status,status=예지;turns=-1,this_attack,medium,재검수 추가,
 X08399,3,자신에게 예지 상태를 1턴 추가 부여,activated,섀도우쉬프트 미래예측 소울 ●● 지불,섀도우:카드속성소울2,self,apply_status,status=예지;turns=+1,n_turns:1,high,재검수 수정,
-X08399,4,소환시 예지 상태가 4턴 부여,on_summon,,,self,apply_status,status=예지;turns=4,n_turns:4,high,재검수 수정,
+X08399,4,소환시 예지 상태가 4턴 부여,on_summon,,,self,apply_status,status=예지;turns=3,n_turns:4,high,재검수 수정,
 X08400,1,"방어 유닛의 AP가 자신의 AP보다 높으면, 상대의 AP만큼 추가데미지",on_attack,AP 1 이상 공격; 방어 유닛 AP>자신 AP,,self,add_bonus_damage,damage=+(추가 피해=상대 AP);filter=피해량 가산,this_attack,medium,재검수 수정,
 X08400,2,자신의 공체를 영구히 1 감소,activated,섀도우오라 불꽃의분열 소울 ●●; HP>1,섀도우:카드속성소울2,self,modify_stats,ap=-1;hp=-1,permanent,high,재검수 수정,
 X08400,3,현재의 자신과 공방체가 동일한 유닛 1을 아군 필드 다음위치에 소환,activated,섀도우 없음; 공격기술 연합공격; HP>1,,next_ally_field_unit,create_card,자신과 동일 AP/DP/HP·연합공격 유닛 소환,instant,medium,불꽃의분열,

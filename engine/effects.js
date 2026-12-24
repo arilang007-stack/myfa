@@ -2851,6 +2851,8 @@ function statusTable(row){
   return {name:ST(m[1]),table,tail};
 }
 function fireStatus(S, H, u, s) {
+  // 예지는 턴이 지나도 줄지 않고 천리안이 발동할 때만 줄어듦(12-24 사용자)
+  if (s.name === '예지') { H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name }); return; }
   s.left--; s.n++;
   if(s.name==='게더마인드'){H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});return;}
   if(s.name==='망각'){
