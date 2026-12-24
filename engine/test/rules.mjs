@@ -5520,4 +5520,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('섀도우울프·페어닉스 4턴 행', ['U06612', 'U06613'].map(k => F[k].some(r => r[0] === 'turn_start' && r[3] === 'equip_rule')), [true, true]);
   eq('광기의암살자 감소는 상대 유닛', F.U06267.filter(r => r[3] === 'modify_stats' && r[0] === 'on_attack')[0][2], 'opponent'); }
 
+// 12-24 사용자 확정: 섀도우스킬로 부여받는 기술제거는 쓴 뒤에만
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const F = { U07383: E.U07383.map(r => [...r]) }; initCards({}, F);
+  eq('비아르트 방어 행은 부여용', F.U07383.filter(r => r[0] === 'on_defend').map(r => r[7].includes('G')), [true, true]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

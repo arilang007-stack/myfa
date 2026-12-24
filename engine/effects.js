@@ -2281,6 +2281,9 @@ export function initCards(cards, effects = null) {
     const m = r[0] === 'passive' && r[2] === 'all_allies' && r[3] === 'modify_stats' && r[4].match(/^(.*?);condition=(같은|자신과 같은) (종족|소속);exclude=self$/);
     if (m) { r[4] = m[1]; r[1] = '자신 제외, 동일 ' + m[3]; }
   }
+  // 12-24 사용자 확정(비아르트): 섀도우스킬로 부여받는 기술은 쓴 뒤에만 발동 → 카드의 그 전투 행은 부여용('G')
+  if (effects) for (const k in effects) if (effects[k].some(r => r[0] === 'activated' && r[3] === 'grant_skill' && /^skill=(기술제거|능력분쇄|기술봉쇄)/.test(r[4])))
+    for (const r of effects[k]) if (['on_attack', 'on_defend', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G';
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
     let m;
     if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }
@@ -3018,7 +3021,9 @@ function grantSkill(S, H, u, name, dur, src) {
     if ((S.effects[src] || []).some(r => G.includes(r[0]))) return;
   }
   const left = /^n_turns:(\d+)$/.test(dur) ? +dur.slice(8) : /^(this_attack|this_turn|instant)$/.test(dur) ? 1 : Infinity;
-  u.gsk = { name, rows: L.rows, atk: L.atk, left, src: dur === 'while_equipped' ? src : null };
+  const p = u.gsk, own = src && src === u.card.id ? src : null;
+  u.gsk = { name, rows: L.rows, atk: L.atk, left, src: dur === 'while_equipped' ? src : null, own };
+  if (own && p?.own === own && p.atk !== L.atk) Object.assign(u.gsk, { rows: [...p.rows, ...L.rows], atk: true, both: true });   // 섀도우 하나가 공격+방어 기술을 함께 줌(무력화)
   if (L.atk) u.sealed = false;                                     // 새 공격기술을 얻으면 봉쇄 상태도 새 기술로
   H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left });
 }
