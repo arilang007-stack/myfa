@@ -338,6 +338,10 @@ export function supported(row, t = null) {
 
 // ---------- 대상 ----------
 const units = P => P.field.filter(x => x && x.kind === 'U');      // 앞(1번)부터, 행동불능 여부 상관없음(12-18 확정)
+// '행동가능 다음 유닛'이라고 적힌 효과(효과 ID + e 적군 / a 아군)
+const READY_NEXT = new Set('X00055e X00152e X00166a X00166e X00169e X00233a X00251e X00315a X00415e X00420e X00422a X00441e X00465e X01929e X01972e X01973e X02022e X02054e X02072a X02311e X02481a X02565e X02567e X02671e X02707e X06736a X06736e X06990e X07050e X07095a X07131e X07144e X07150e X07152e X07199a X07209e X07263a X07328e X07391e X07677e X07708e X07744e X07875e X07891e X07896e X07910e X07911e X07951e X07966e X07975e X07983e X07989a X08204e X08206e X08272e X08279a X08451a X08475e X08520e X08521a X08610e X08628a X08643e X08654a X08654e X08724a X08731a X08779e X08780e X08787e X08789e X08821e X08864e X08865a X08866a X08912e X08951e X08982e X09002e X09004a X09072e X09146e X09157e X09174a X09175a X09196e X09203a X09223e X09224e X09298e X09318e X09405e X09417e X09432a X09432e'.split(' '));
+const readyRow = (row, foe) => READY_NEXT.has(row[6] + (foe ? 'e' : 'a'));
+const readyCtx = row => row[2].startsWith('next_') && readyRow(row, row[2] === 'next_enemy_field_unit') ? { ready: true, nth: +(row[1].match(/다음 행동가능 유닛(\d)$/)?.[1] || 1) } : null;
 export function resolveTargets(S, owner, target, ctx) {
   const me = S.players[owner], foe = S.players[1 - owner];
   let m;
@@ -353,8 +357,10 @@ export function resolveTargets(S, owner, target, ctx) {
   if (target === 'last_ally_field_unit') return units(me).slice(-1);
   if (target === 'opponent') return ctx.foe ? [ctx.foe] : [];
   // 다음 유닛 = 전투 상대(파괴됐으면 그 자리) 뒤 / 자신 뒤의 첫 유닛
-  if (target === 'next_enemy_field_unit') { const s = ctx.foeSlot ?? (ctx.foe ? ctx.foe.slot : -1); return units(foe).filter(u => u.slot > s && u !== ctx.foe).slice(0, 1); }
-  if (target === 'next_ally_field_unit') { const s = ctx.self ? ctx.self.slot : -1; return units(me).filter(u => u.slot > s).slice(0, 1); }
+  // ctx.ready = 글이 '행동가능 다음 유닛': 행동 못 하는 유닛은 건너뜀(12-24 사용자). nth = 다음 행동가능 유닛 1·2
+  const rd = u => !ctx.ready || (!u.acted && !stunned(u)), nt = (ctx.nth || 1) - 1;
+  if (target === 'next_enemy_field_unit') { const s = ctx.foeSlot ?? (ctx.foe ? ctx.foe.slot : -1); return units(foe).filter(u => u.slot > s && u !== ctx.foe && rd(u)).slice(nt, nt + 1); }
+  if (target === 'next_ally_field_unit') { const s = ctx.self ? ctx.self.slot : -1; return units(me).filter(u => u.slot > s && rd(u)).slice(nt, nt + 1); }
   if ((m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {
     const snap = ctx.numSnap?.[m[1]];   // 1·2·3번을 함께 치는 마법: 앞 번호가 죽어도 번호는 발동 순간 그대로(12-24 점검)
     if (snap) { const v = snap[+m[2] - 1]; return v && S.players[v.owner].field[v.slot] === v ? [v] : []; }
@@ -1540,7 +1546,7 @@ function buildRule(row) {
     const sign=target==='next_enemy_field_unit'?-1:1;
     const make=(c,me,H)=>{
       if(!c.foe)return 0;
-      const t=resolveTargets(c.S,me.owner,target,{self:me,foe:c.foe,foeSlot:c.fx.foeSlot})[0];
+      const t=resolveTargets(c.S,me.owner,target,{self:me,foe:c.foe,foeSlot:c.fx.foeSlot,ready:READY_NEXT.has(c.eid+(target==='next_enemy_field_unit'?'e':'a'))})[0];
       if(!t)return 0;
       for(const k of STATS)mod(H,t,k,sign,false,{until:'turn'});
       if(H.stat(t,'hp')<=0&&!hpProtected(t))H.destroy(c.S.players[t.owner],t,'skill');
@@ -1827,8 +1833,8 @@ function buildRule(row) {
     if(Object.values(names).every(n=>cardArg(n,'U'))){
       const make=(c,me,H)=>{
         const cd=cdOf(c,me),id=cd.rk==='A'&&cardArg(names[cd.n]||'','U');
-        const u=fieldU(c.S.players[me.owner]).find(x=>x.slot>me.slot);
-        if(!id||!u||u.acted||stunned(u))return 0;
+        const u=fieldU(c.S.players[me.owner]).find(x=>x.slot>me.slot&&!x.acted&&!stunned(x));   // 행동가능 다음 유닛(건너뜀)
+        if(!id||!u)return 0;
         H.transform(u,id);return 1;
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:false,target:'own_player',make};
@@ -2098,7 +2104,7 @@ export function runSkills(S, H, me, foe, triggers, phase, fx) {
     if (row[3] === 'replace_skill' && row[2] === 'self') selfSeal = row[6];
     if (R.make) { const n = R.make(c, me, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n }); continue; }
     if (R.hand) { const L = handTargets(S, me.owner, R.target, row[3], h => R.tfs.every(a => a.tf(c, h))); for (const h of L) R.run(c, h, H); H.ev({ e: 'skill', p: me.owner, slot: me.slot, id: me.card.id, eff: row[6], op: row[3], n: L.length }); continue; }
-    let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot });
+    let T = R.target === 'own_player' || R.target === 'ally_backfield_terrain' ? [me] : resolveTargets(S, me.owner, R.target, { self: me, foe, foeSlot: fx.foeSlot, ...readyCtx(row) });
     if (R.tfs.length) T = T.filter(u => R.tfs.every(a => a.tf(c, u)));   // "자신과 같은 소속"·"자신 제외" 같은 대상 고르기 (3-9)
     for (const u of T) {
       if (S.players[u.owner].field[u.slot] !== u && u !== me) continue;   // 자기 자신은 파괴된 뒤에도(자신 파괴시) 기준점
@@ -3561,7 +3567,7 @@ function bonusFormula(value) {
 
 // ---- 조건 조각(공백 뺀 글자) ----  tf = 대상 고르기(all_allies 같은 전체 대상에서 이 조건에 맞는 유닛만)
 const sameKey = (c, u, key) => { const a = cdOf(c, u)[key], b = cdOf(c, c.me)[key]; return !!a && a !== '없음' && a === b; };
-const nextFoe = c => { const s = c.fx.foeSlot ?? (c.foe ? c.foe.slot : -1); return fieldU(c.S.players[1 - c.me.owner]).find(x => x.slot > s && x !== c.foe); };
+const nextFoe = c => { const s = c.fx.foeSlot ?? (c.foe ? c.foe.slot : -1); return fieldU(c.S.players[1 - c.me.owner]).find(x => x.slot > s && x !== c.foe && (!READY_NEXT.has(c.eid + 'e') || (!x.acted && !stunned(x)))); };
 function condAtom9(a) {
   let m;
   if (a === '적군필드유닛레벨=자신유지비') return { f:()=>true, tf:(c,u)=>u.owner!==c.me.owner&&u.lv===upkeepOf(c.S,c.me) };
@@ -3575,7 +3581,7 @@ function condAtom9(a) {
   // 필드 위치·행동 가능
   if (a === '대상은야수가아닌행동가능다음유닛') return { f: c => { const n = nextFoe(c); return !!n && !n.acted && cdOf(c, n).race !== '야수' && !(n.eqOv || cdOf(c, n).eq || []).includes('야수'); }, foe: true };   // 3-24: 사케크리에
   if (/^(다음행동가능유닛\d*|다음유닛이행동가능|행동가능한적다음유닛존재|적필드다음유닛행동가능|다음적유닛이행동가능|적필드행동가능다음유닛|대상은행동가능)$/.test(a)) return { f: c => { const n = nextFoe(c); return !!n && !n.acted; }, foe: true };
-  if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot);return !!u&&!u.acted&&!stunned(u);}};
+  if(a==='다음아군유닛행동가능')return {f:c=>{const u=fieldU(c.S.players[c.me.owner]).find(x=>x.slot>c.me.slot&&(!READY_NEXT.has(c.eid+'a')||(!x.acted&&!stunned(x))));return !!u&&!u.acted&&!stunned(u);}};
   if(a==='적유닛레벨<파괴된유닛레벨')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe&&u.lv<c.foe.lv};
   if(a==='대상AP홀짝=아군남은무소울홀짝')return {foe:true,f:c=>{const u=nextFoe(c);return !!u&&!u.acted&&!stunned(u)&&Math.abs(c.stat(u,'ap')%2)===c.S.players[c.me.owner].soul.t%2;}};
   if(a==='배틀필드유닛제외')return {foe:true,f:c=>!!c.foe,tf:(c,u)=>u!==c.foe};

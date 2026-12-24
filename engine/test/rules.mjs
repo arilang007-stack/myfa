@@ -3471,10 +3471,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const P=S.players[0],u=P.field[0],x=P.field[2],y=P.field[3],calls=[];P.field[0]=null;
   const H={stat,ev:e=>S.log.push(e),transform:(t,id)=>{calls.push([t.slot,id]);P.field[t.slot]={...t,card:card(id)};}};
   const fire=()=>runSkills(S,H,u,null,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
-  x.acted=true;fire();eq('99 다음 유닛 행동불능이면 불발',calls,[]);
-  x.acted=false;fire();eq('99 빈 슬롯 지나 지정 카드로 교체',[supported(r,'U'),calls,P.field[1],P.field[2].card.id,P.field[3]===y],[true,[[2,'Y1']],null,'Y1',true]);
+  x.acted=true;fire();eq('99 다음 유닛 행동불능이면 건너뜀(12-24 사용자)',calls,[[3,'Y1']]);
+  x.acted=false;fire();eq('99 빈 슬롯 지나 지정 카드로 교체',[supported(r,'U'),calls,P.field[1],P.field[2].card.id,P.field[3]===y],[true,[[3,'Y1'],[2,'Y1']],null,'Y1',false]);
   S.cards.U.n='북해의병사';fire();eq('99 카드명별 매핑',calls.at(-1),[2,'Y2']);
-  S.cards.U.rk='B';fire();eq('99 해당 랭크 아니면 불발',calls.length,2);
+  S.cards.U.rk='B';fire();eq('99 해당 랭크 아니면 불발',calls.length,3);
 }
 // 묶음 100: 마법 대상 구별, 현재 수량 및 소각장 이동.
 {
@@ -4888,7 +4888,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 // 묶음 223: 맞은 상대 킬수로 다음 위치 유닛 감소
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U04819','U06506'];initCards(cards,real);eq('223 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,k,n,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;v.kills=k;w.kills=8;w.acted=acted;const st=()=>[v,w,z].map(x=>['ap','dp','hp'].map(t=>stat(x,t))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:0});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};const same=[[0,0,0],[0,0,0],[0,0,0]];for(const id of ids)eq('223 맞은 적 킬수만 '+id,[fire(id,2,1,false),fire(id,2,1,true),fire(id,2,0,false),fire(id,0,1,false)],[[[0,0,0],[-2,-2,-2],[0,0,0]],same,same,same]);
+ const fire=(id,k,n,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;v.kills=k;w.kills=8;w.acted=acted;const st=()=>[v,w,z].map(x=>['ap','dp','hp'].map(t=>stat(x,t))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map(),foeSlot:0});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};const same=[[0,0,0],[0,0,0],[0,0,0]];for(const id of ids)eq('223 맞은 적 킬수만 '+id,[fire(id,2,1,false),fire(id,2,1,true),fire(id,2,0,false),fire(id,0,1,false)],[[[0,0,0],[-2,-2,-2],[0,0,0]],[[0,0,0],[0,0,0],[-2,-2,-2]],same,same]);
 }
 // 묶음 224: 상대 유닛 무소울 수만큼 공격 가산
 {
@@ -4916,7 +4916,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 // 묶음 228: 용의권능
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['I01648','U03058'];initCards(cards,real);eq('228 실제 2장',ids.map(id=>real[id].every(r=>supported(r,cards[id].t)===true)),[true,true]);
- const fire=(id,acted)=>{const S=setup();const item=id.startsWith('I');S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;if(item)u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('228 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,false]]);
+ const fire=(id,acted)=>{const S=setup();const item=id.startsWith('I');S.effects=item?{I:real[id]}:{U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;if(item)u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('228 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,true]]);
 }
 // 묶음 229: 연합공격 동일 능력 문구
 {
@@ -4933,7 +4933,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
 ids=['U05594','U08112'];initCards(cards,real);eq('231 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;w.acted=acted;w.base={ap:3,dp:3,hp:9};const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [st().map((x,i)=>x-before[i]),[v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false)];};eq('231 다음 유닛 수치',[fire(ids[0],false),fire(ids[0],true)],[[[-1,-1,-1],[false,false,false]],[[0,0,0],[false,false,false]]]);eq('231 다음 유닛 행동불능',[fire(ids[1],false),fire(ids[1],true)],[[[0,0,0],[false,true,false]],[[0,0,0],[false,false,false]]]);
+ const fire=(id,acted)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;w.acted=acted;w.base={ap:3,dp:3,hp:9};const st=()=>['ap','dp','hp'].map(k=>stat(w,k));const before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,[id===ids[0]?'on_kill':'on_attack'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [st().map((x,i)=>x-before[i]),[v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false)];};eq('231 다음 유닛 수치',[fire(ids[0],false),fire(ids[0],true)],[[[-1,-1,-1],[false,false,false]],[[0,0,0],[false,false,false]]]);eq('231 다음 유닛 행동불능',[fire(ids[1],false),fire(ids[1],true)],[[[0,0,0],[false,true,false]],[[0,0,0],[false,false,true]]]);
 }
 // 묶음 232
 {
@@ -4968,7 +4968,7 @@ ids=['U03386','U05411'];initCards(cards,real);eq('236 실제 2장',ids.map(id=>r
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
 ids=['I00768','I00818'];initCards(cards,real);eq('237 완전 지원 I00768',real[ids[0]].every(r=>supported(r,'I')===true),true);eq('237 I00818 실행행',real[ids[1]].filter(r=>['on_kill','on_destroy'].includes(r[0])).map(r=>supported(r,'I')),[true,true]);
- const fire=(id,acted)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('237 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,false]]);
+ const fire=(id,acted)=>{const S=setup();S.effects={I:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);put(S,1,'V',2);const u=S.players[0].field[0],[v,w,z]=S.players[1].field;u.item=card('I');w.acted=acted;runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_kill'],null,{ap0:new Map([[u,1]]),lost:new Map(),foeSlot:0});return [v,w,z].map(x=>x.st?.some(s=>s.name==='행동불능')||false);};for(const id of ids)eq('237 다음 유닛 '+id,[fire(id,false),fire(id,true)],[[false,true,false],[false,false,true]]);
 }
 // 237 용의서약: 파괴시 다음 적 유닛 AP0
 {

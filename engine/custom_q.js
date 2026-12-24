@@ -303,7 +303,7 @@ const unUp = x => { const u = x.B.find(u => ['ap', 'dp', 'hp'].some(k => x.symOf
 const giveDoubt = x => x.grantOwn(x.B.slice(-1), '의문공격');
 const doubtSkills = { 의문공격: { on_attack: doubt } };
 P.U07974 = {
-  on_attack: x => { if (x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && nextFoeReady(x), id = x.idOf('데브', 'U'); if (u && id) x.morph(u, id); },
+  on_attack: x => { if (x.ap < 1) return; if (x.foe.grave.filter(c => x.card(c).t === 'U').length < 4) return; x.burn(x.foe, d => d.t === 'U', 4); const u = x.fx && nextFoeReady(x), id = x.idOf('데브', 'U'); if (u && id) x.morphTo(u, id); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };
 P.U07975 = { on_kill: x => x.make('헬파이어', 'last', 1), shadow: [unUp, giveDoubt], skills: doubtSkills };
