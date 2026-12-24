@@ -226,7 +226,7 @@ const PART = {
   E00560: { on: x => { const u = x.su; if (!u || x.d(u).at !== '물') return; const n = x.raw(u, 'ap'), e = x.B.find(e => x.raw(e, 'ap') > n); if (e) x.set([e], { ap: 0, dp: 0 }); } },
   E00561: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲' || !x.eq(u, '야수')) return; grant(x, u, '치명공격'); x.add([u], eqv(x.A.filter(v => x.d(v).at === '숲' && x.eq(v, '야수')).length, AH)); } },
   E00562: { on: x => { const u = x.su; if (!u) return; const n = x.st(u, 'ap'); if (n) x.add([u], { ap: n, dp: -n }); } },
-  E00563: { on: x => { const u = x.su; if (!u || !['브로커', '콜렉터'].includes(x.d(u).aff)) return; const gem = ['탄자나이트', '다이아몬드', '루비', '에메랄드', '사파이어', '토파즈']; const n = x.graveN(x.me, d => gem.includes(d.n) || /^(오천|삼천|천|오백|삼백|백|오십|삼십|십|오만|삼만|일만|오|삼|일)(만|천)?SP$/.test(d.n)); if (n > 10) x.hp(x.B.slice(0, 1), n - 10); } },
+  E00563: { on: x => { const u = x.su; if (!u || !['브로커', '콜렉터'].includes(x.d(u).aff)) return; const gem = ['탄자나이트', '다이아몬드', '루비', '에메랄드', '사파이어', '토파즈']; const n = x.graveN(x.me, d => gem.includes(d.n) || /^[가-힣]+sp$/i.test(d.n)); if (n > 10) x.hp(x.B.slice(0, 1), n - 10); } },
   E00565: { on: x => { const u = x.su; if (!u || x.d(u).at !== '대지' || x.d(u).race !== '자이언트') return; const n = neu(x, u); if (!n) return; x.hp(x.B.slice(0, 1), n); const k = soul(x, u); setSoul(u, k.a, k.t - 1); } },
   E00567: { on: x => { const u = x.su; if (!u || !x.B.length || !x.B.every(e => x.d(e).aff === '마법학교') || x.grave(x.foe, '마법따라하기')) return; for (const v of [u, ...x.B.slice(0, 2)]) wear(x, v, '입학추천서'); } },
   E00568: { on: x => { const u = x.su; if (u && x.d(u).race === '버드') grant(x, u, '서먼빅버드'); } },

@@ -5573,4 +5573,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   for (const id in A) for (const i of [...(A[id].sh || []).flatMap(s => s.rows || []), ...(A[id].hero?.rows || [])]) if (E[id] && !/[SH]/.test(E[id][i]?.[7] || '')) bad.push(id);
   eq('능력표 줄 번호', [...new Set(bad)].slice(0, 10), []); }
 
+// 12-24 인첸트 묶음 검사에서 나온 오류
+{ const { observeE } = await import('../../tools/check2/observe_ench.mjs'), r = (id, n) => Object.fromEntries(observeE(id).res)[n] || '';
+  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우2사라짐/.test(r('E00643', '큰유닛')), /행불:true/.test(r('E00493', '맞는유닛')), /기월락/.test(r('E00278', '인첸트조건'))], [true, true, true, true]);
+  eq('리제너레이션 상태 유지', /하급생명회복/.test(r('E00056', '맞는유닛')), true);
+  eq('무기상의뒷문', /적1 H9→6/.test(r('E00563', '맞춤:SP/보석 13장')), true);
+  eq('독성포자 마법', /적1 H/.test(r('E00140', '맞춤:유소울2(마법)')), true); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

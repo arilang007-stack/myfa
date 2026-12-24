@@ -4320,10 +4320,10 @@ function duplicateStatusItem(row,rows){
   if(row[0]!=='passive'||row[2]!=='equipped_unit'||row[3]!=='modify_stats'||row[5]!=='while_equipped')return false;
   return rows.some(x=>{const p=statusEndEquip(x);return p&&x[6]===row[6]&&row[1]===GROUPS.src[p.id].n+' 장착'&&row[4]===p.stats;});
 }
-// 현재 발동 중인 인첸트의 잔여 턴만 사용한다. 카드 기본 유지턴과 구분.
+// 현재 발동 중인 인첸트의 잔여 턴만 사용한다. 카드 기본 유지턴과 구분. 깐 사람은 안 따짐(상대 필드에 까는 카드는 깐 사람과 칸 주인이 다름).
 function slotEnchantKeep(S,u,owner,src){
   const e=S.players[u.owner].ench[u.slot]?.at(-1);
-  return e?.owner===owner&&e.card.id===src&&Number.isInteger(e.keep)&&e.keep>0?e.keep:null;
+  return e&&e.card.id===src&&Number.isInteger(e.keep)&&e.keep>0?e.keep:null;
 }
 // 3-34: 유닛 한 장을 핸드·덱·필드 뒤로 옮기는 단순 이동. 표에 적힌 값만 지원(문구를 넓게 해석하지 않음).
 const MOVE_ALLY1 = {

@@ -95,9 +95,14 @@ M.E00129 = { on: x => { const u = x.su; if (!u) return; const n = x.coins(u); if
   const h = HC(x.me).find(c => cd(x, c).t === 'U'); if (!h) return; const now = x.handCoin(h), out = { ...h.hcoin };
   for (const k of KS) if (now[k]) out[k] = { ...now[k], n: Math.min(5, now[k].n + n) }; h.hcoin = out; } };
 // 독성포자: 슬롯 유닛 유소울 수만큼의 (앞쪽) 아군 백필드 지형이 만드는 무소울 합 = 적 1,2 HP 피해
-M.E00140 = { on: x => { const u = x.su; if (!u) return; const n = x.colored(u);
+M.E00140 = { on: x => { const c = x.side?.field[x.slot]; if (!c) return;   // '슬롯 카드': 마법도 됨
+  const n = c.kind === 'U' ? x.colored(c) : Object.values((c.card.costOv || x.card(c.card).cost)?.a || {}).reduce((m, v) => m + v, 0);
   const d = x.me.back.slice(0, n).reduce((a, L) => { const p = x.prod(L); return a + Math.max(0, p.t - Object.values(p.a || {}).reduce((m, v) => m + v, 0)); }, 0);
   if (d) x.hp(x.B.slice(0, 2), d); } };
+// 리제너레이션: 무한턴 하급생명회복을 지닌 채 아군 덱 맨 위로(다시 소환되면 상태가 적용됨. 상태를 지니지 않으면 글의 앞부분이 뜻이 없어서 Claude 판단)
+M.E00056 = { on: x => { const u = x.su; if (!u) return; const P = x.S.players[u.owner]; if (P.field[u.slot] !== u) return;
+  P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift({ id: u.card.id, k: x.S.uid++, hst: [{ name: '하급생명회복', turns: Infinity }] });
+  x.S.log?.push({ e: 'toDeck', p: P.i, id: u.card.id }); } };
 // 화염의강: 업화·누명 3턴, 다음 칸이 비어 있으면 이 인첸트를 복사 생성
 M.E00375 = { on: x => { const u = x.su; if (u) x.status([u], '업화+누명', 3);
   const st = x.side.ench?.[x.slot + 1], e = x.entry(); if (st && !st.length && e) st.push({ card: { id: 'E00375', k: x.S.uid++, made: true }, owner: e.owner, keep: +x.S.cards.E00375.keep || 1, up: x.S.cards.E00375.up || 0, placedTurn: x.turn, ok: false, open: false }); },
