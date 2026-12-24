@@ -234,4 +234,80 @@ P.M01299 = x => { if (!landN(x, x.me, '대지')) return; x.dropLands(x.me, L => 
 P.M01343 = x => { const u = x.B.reduce((m, v) => (!m || x.raw(v, 'ap') < x.raw(m, 'ap') ? v : m), null); if (u && x.raw(u, 'ap') <= 3) die(x, u); };
 P.M01366 = x => { const L = x.A; if (L.length < 3) return; x.symbol([L[2]], 'hp=★'); die(x, L[0]); die(x, L[1]); };
 
+// ---------- 5. 두 번째 묶음 ----------
+const alive2 = Q => Q.field.filter(u => u?.kind === 'U');                 // 지금 남아 있는 유닛(파괴된 자리는 빼고 다시 셈)
+const nth = (x, Q, n) => alive2(Q)[n - 1];
+const par = (a, b) => (a - b) % 2 === 0;
+const handBase = (x, h) => { const b = { ...x.base(cd(x, h)) }; for (const m of h.hm || []) if (m.set != null) b[m.s] = m.set; else if (m.d) b[m.s] += m.d; for (const [k, v] of Object.entries(h.hadd || {})) if (k in b) b[k] += v; return b; };
+const ncs = (x, h) => { const n = lvH(x, h), k = h.costOv || cd(x, h).cost || { a: {}, t: n }; setH(h, { a: {}, t: k.t ?? n }, n); return h; };
+P.M01307 = x => { const n = landN(x, x.me, '불') - sum(x.B, u => Math.max(0, x.raw(u, 'dp'))); if (n > 0) x.pool(x.B, n, ['hp']); };
+P.M01309 = x => { let n = 0; for (const u of x.A) { const L = x.me.back[u.slot]; if (L && x.nlen(cd(x, L)) === x.len(u)) n++; } if (n) x.add(x.B, { hp: -n }); };
+P.M01314 = x => { const n = Math.trunc((x.A.filter(u => x.d(u).at === '숲').length + 1) / 2); for (let i = 0; i < n && i < x.foe.back.length; i++) landTo(x, x.foe, i, '요정의숲'); };
+P.M01357 = x => { const u = x.A.find(v => x.d(v).race === '프로그'); if (!u) return; for (const h of handU(x, x.foe)) if (par(lvH(x, h), u.lv)) { x.foe.hand[x.foe.hand.indexOf(h)] = newCard(x, x.idOf('마법개구리', 'U')); x.foe.grave.push(h); } };
+P.M01375 = x => { const h = handU(x, x.me)[0]; if (h) { const n = lvH(x, h), b = handBase(x, h); x.set(x.B.filter(u => u.lv >= n).slice(0, 2), { ap: b.ap, dp: b.dp, hp: b.hp }); } const p = x.A.find(u => x.d(u).race === '펭귄'); if (p && !p.item) x.equip(p, x.idOf('펭귄깃발', 'I')); };
+P.M01393 = x => { const u = x.B.at(-1), H = handU(x, x.foe); if (!u || !H.length) return; x.tradeHand(u, x.foe, H.reduce((m, h) => (lvH(x, h) < lvH(x, m) ? h : m))); };
+P.M01395 = x => { const A = x.A, B = x.B; for (let i = 0; i < Math.min(A.length, B.length); i++) if (x.skill(A[i]) === '흡혈공격') { const d = Math.abs(A[i].lv - B[i].lv); if (d) x.add([B[i]], { hp: -d }); } };
+P.M01398 = x => { const n = x.me.back.length; if (n <= 1 || !room(x, x.me)) return; const h = handU(x, x.me).find(c => lvH(x, c) === n && (cd(x, c).eq || []).some(e => e === '마법' || e === '장비')); if (!h) return; x.putAt(x.me, next(x), x.takeHand(x.me, h)); x.addHand(x.me, x.me.back.shift()); };
+P.M01399 = x => { const f = d => (d.eq || []).includes('야수'), H = handU(x, x.me).filter(h => f(cd(x, h)) && lvH(x, h) >= 6); if (!H.length) return; for (const u of x.B) if (has(x, u, '야수') && u.lv >= 6) die(x, u); for (const h of H.slice(0, 5)) toss(x, x.me, h); };
+P.M01403 = x => { for (const [Q, G] of [[x.me, x.foe.grave], [x.foe, x.me.grave]]) for (const h of handU(x, Q)) { const i = G.findLastIndex(c => cd(x, c).t === 'I'); if (i < 0) break; const [c] = G.splice(i, 1); Q.hand[Q.hand.indexOf(h)] = ncs(x, c); Q.grave.push(h); } };
+P.M01410 = x => { for (const [Q, at] of [[x.me, next(x)], [x.foe, 0]]) { const h = handU(x, Q)[0], u = alive2(Q)[0]; if (h && u && room(x, Q) && x.len(u) === x.nlen(cd(x, h))) x.putAt(Q, at, x.takeHand(Q, h), { stun: true }); } };
+P.M01417 = x => { [2, 1, 2, 1, 2].forEach((n, i) => { const u = nth(x, x.foe, i + 1); if (u) x.add([u], { hp: -n }); }); };
+P.M01419 = x => { const a = x.A[0]; if (!a) return; const n = x.own(a), b = x.B.find(u => u.lv - x.blank(u) === n); if (b) stop([a, b]); };
+P.M01420 = x => { const u = x.A.find(v => !v.acted); if (!u) return; const a = x.own(u), b = x.blank(u), p = nth(x, x.foe, 1); if (p) x.add([p], { hp: -a }); const q = nth(x, x.foe, 2); if (q) x.add([q], { hp: -b }); x.toDeck([u]); };
+P.M01428 = x => { const m = x.magics(x.foe)[0]; if (m && (m.lv || 0) <= x.me.lp * 2) x.kill([m]); x.me.lp = 0; };
+P.M01436 = x => { const [a, b] = x.B; if (!b) return; const p = x.raw(a, 'dp'), q = x.raw(b, 'dp'); x.set([b], { ap: p }); x.set([a], { ap: q }); };
+AFTER.M01437 = (x, old) => { if (x.A.length >= 2) old(x); };
+P.M01444 = x => { const h = handU(x, x.me)[0]; if (!h) return; const n = lvH(x, h); if (room(x, x.foe)) x.putAt(x.foe, end(x.foe), x.takeHand(x.me, h), { stun: true }); for (const m of x.hands(x.foe).filter(c => cd(x, c).t === 'M' && lvH(x, c) <= n)) if (room(x, x.me)) x.putAt(x.me, next(x), x.takeHand(x.foe, m)); };
+P.M01450 = x => { const L = x.me.back.pop(); if (!L) return; x.me.grave.push(L); const n = x.nlen(cd(x, L)), h = handU(x, x.me).find(c => x.nlen(cd(x, c)) === n); if (h && room(x, x.me)) x.putAt(x.me, end(x.me), x.takeHand(x.me, h)); };
+P.M01454 = x => { const n = x.me.soul.a.빛 || 0; if (n > 0) { x.pool(x.B, n); x.me.soul.a.빛 = 0; } };
+AFTER.M01462 = (x, old) => { if (x.A.some(u => x.d(u).race === '에카마엘')) old(x); };
+P.M01463 = x => { const a = top(x.A, u => u.lv), b = top(x.B, u => u.lv); if (!a || !b) return; if (a.lv < x.raw(b, 'hp')) { x.add([b], { hp: -a.lv }); return; } x.me.grave.push(x.pull(b)); };
+P.M01469 = x => { for (let i = 0; i < 2 && x.handEmpty(x.me) && x.foe.grave.length; i++) x.addHand(x.me, ncs(x, x.foe.grave.pop())); };
+P.M01493 = x => { const [a, b] = x.B; if (!b) return; const p = a.lv, q = b.lv; x.add([b], { hp: -p }); x.add([a], { hp: -q }); };
+
+const DH = ['dp', 'hp'];
+const upLv = (x, u, n) => { n = Math.min(n, 10 - u.lv); if (n > 0) { u.lvBack ??= u.lv; u.lv += n; } return Math.max(0, n); };   // 그 턴만 유소울 레벨 증가
+P.M01512 = x => { const A = x.A, B = x.B; for (let i = 0; i < Math.min(A.length, B.length); i++) { const k = x.colors(A[i]).빛 || 0; if (k > 0) x.dmg([B[i]], Math.abs(k - x.raw(B[i], 'dp')), DH); } };
+P.M01524 = x => { let n = 0; for (const u of x.A) if (x.skill(u) === '흡혈공격') { n += upLv(x, u, x.own(u)); x.grant([u], '일반공격'); } if (n) x.dmg(x.B.slice(0, 2), n, DH); };
+P.M01529 = x => { const u = x.B[0]; if (!u || !room(x, x.me)) return; const n = x.len(u), H = x.hands(x.foe).filter(h => cd(x, h).t === 'M' && lvH(x, h) < n); if (!H.length) return; x.putAt(x.me, end(x.me), x.takeHand(x.foe, H.reduce((m, h) => (lvH(x, h) > lvH(x, m) ? h : m))), { stun: true }); };
+P.M01530 = x => { const u = x.B.find(v => Math.abs(x.raw(v, 'ap') - x.raw(v, 'hp')) >= 4); if (u) die(x, u); };
+P.M01570 = x => { const u = x.B[0], n = Math.max(0, x.me.soul.t); if (!u || u.lv > n) return; die(x, u); x.me.soul.t = 0; };
+P.M01578 = x => { const a = x.A[0]; if (!a || !room(x, x.me)) return; const b = x.B.find(v => [x.raw(a, 'ap'), x.raw(a, 'hp')].includes(x.raw(v, 'hp'))); if (!b) return; x.moveTo(b, x.me, end(x.me), false); x.moveTo(a, x.foe, end(x.foe), false); };
+P.M01584 = x => { const f = u => -Math.abs(x.own(u) - x.up(u)); x.add(x.B, { ap: f, dp: f, hp: f }); };
+P.M01596 = x => { const B = x.B; x.A.filter(u => x.d(u).at === '암흑').slice(0, 2).forEach((u, i) => { const n = x.raw(u, 'ap') + x.raw(u, 'dp') + x.raw(u, 'hp') - 1; x.set([u], { ap: 0, dp: 0, hp: 1 }); if (B[i] && n > 0) x.dmg([B[i]], n); }); };
+P.M01619 = x => { const u = x.A[0], n = u ? x.raw(u, 'dp') : 0; if (n <= 0) return; die(x, u); x.dmg(x.B, n, DH); };
+P.M01621 = x => { const u = x.A[0]; if (!u || !room(x, x.me)) return; const n = x.raw(u, 'ap'); die(x, u); const c = topU(x, x.me, (d, c) => (c.lvOv ?? d.lv) === n); if (c) x.putAt(x.me, next(x), c); };
+P.M01629 = x => { const u = x.B.at(-1), h = handU(x, x.me)[0]; if (!u || !h || x.own(u) !== (x.me.soul.a.금속 || 0)) return; const i = x.me.hand.indexOf(h); x.me.hand[i] = ncs(x, x.pull(u)); x.me.grave.push(h); };
+P.M01633 = x => { const n = x.me.lp; if (n <= 0 || !room(x, x.me)) return; const u = x.putAt(x.me, next(x), x.idOf('지저습격', 'U')); if (!u) return; u.base = { ...u.base, ap: x.me.back.length, hp: n }; x.status([u], '회피', 1); };
+P.M01643 = x => { const A = x.A, B = x.B; for (let i = 0; i < Math.min(A.length, B.length); i++) { const d = Math.abs(x.raw(A[i], 'dp') - x.raw(B[i], 'dp')); if (d) x.add([B[i]], { hp: -d }); } };
+P.M01656 = x => { let n = 0; for (const k of ALLAT) { n += Math.max(0, x.foe.soul.a[k] || 0); x.foe.soul.a[k] = 0; } x.me.soul.a.숲 = (x.me.soul.a.숲 || 0) + n; x.me.soul.t += n; };
+P.M01659 = x => { let n = Math.min(x.B.length, x.me.soul.a.금속 || 0); for (const u of x.B) { const h = x.me.hand[u.slot]; if (n > 0 && h && cd(x, h).at === '금속' && lvH(x, h) > 0) { x.dmg([u], lvH(x, h)); n--; } } };
+P.M01669 = x => { const f = d => d.race === '독', a = x.A.find(u => f(x.d(u))), h = handU(x, x.me).find(c => f(cd(x, c))), B = x.B; if (a && B[0]) x.dmg([B[0]], x.raw(a, 'ap'), DH); if (!h || !B.length || B.length <= 1 && a) return; x.dmg([B.at(-1)], handBase(x, h).ap, DH); (h.hm = h.hm || []).push({ s: 'ap', set: 0, perm: true }); };
+P.M01671 = x => { const h = handU(x, x.me).find(c => cd(x, c).race === '골렘'), id = x.idOf('골렘의심장', 'I'); if (!h) return; { x.me.hand[x.me.hand.indexOf(h)] = newCard(x, id); x.me.grave.push(h); const m = x.magics(x.foe)[0]; if (m) { const i = m.slot; x.foe.field[i] = null; x.foe.grave.push(m.card); x.putAt(x.foe, i, x.idOf('낙석', 'M')); return; } } const u = x.A.find(v => x.d(v).race === '골렘' && !v.item); if (u) x.equip(u, id); };
+P.M01579 = x => { const n = x.srcLv(), h = x.hands(x.foe).find(c => 'UM'.includes(cd(x, c).t) && lvH(x, c) < n); if (h && room(x, x.me)) { x.putAt(x.me, end(x.me), x.takeHand(x.foe, h), { stun: true }); return; } if (x.handEmpty(x.me)) x.addHand(x.me, gainH(x, self(x), 1)); };
+
+// 수치·소울을 정해서 만든 유닛: v = {ap, dp, hp}, k = 유소울 {속성: 수}, up = 무소울(유지비)
+const born = (x, Q, at, name, v, k, up, o = {}) => { const id = x.idOf(name, 'U'), n = Math.min(10, sum(Object.values(k), c => c) + up), u = x.putAt(Q, at, { id, k: x.S.uid++, made: true, costOv: { a: k, t: n }, lvOv: n, lvPerm: true }, o); if (!u) return null; u.base = { ...u.base, ...v }; u.lv = n; u.upd = up - (x.card(u.card).up || 0) + (u.handUp || 0); return u; };
+const bestH = (x, Q, f = () => true) => handU(x, Q).filter(h => f(cd(x, h), h)).reduce((m, h) => (!m || lvH(x, h) > lvH(x, m) ? h : m), null);
+P.M01685 = x => { for (const Q of [x.me, x.foe]) { const h = bestH(x, Q); if (!h || !room(x, Q)) continue; const u = x.putAt(Q, end(Q), x.takeHand(Q, h), { stun: false }); if (u && Q === x.me && x.d(u).n === '레아이이르') x.status([u], '중급강화', 2); } };
+AFTER.M01689 = (x, old) => { if (x.A.some(u => x.d(u).race === '비스트')) old(x); };
+P.M01699 = x => { const H = handU(x, x.me).filter(h => cd(x, h).race === '뮤턴트'), n = H.length; for (const h of H) toss(x, x.me, h); for (const [Q, at] of [[x.me, next(x)], [x.foe, 0]]) for (let i = Math.min(n, room(x, Q)); i > 0; i--) x.putAt(Q, at, x.idOf('볼케이노', 'M')); };
+P.M01735 = x => { const t = u => x.d(u).aff === '트윙클', a = x.A.find(t), b = x.A.find(u => !t(u)); if (a && b) { const n = x.raw(a, 'ap') + x.raw(b, 'ap'); if (n > 0) x.pool(x.B.slice(0, 2), n, DH); } };
+P.M01736 = x => { const n = x.srcLv(), u = room(x, x.me) ? x.B.find(v => x.own(v) === n) : null; if (u) { x.putAt(x.me, next(x), { ...u.card, k: x.S.uid++, made: true }); return; } const h = x.me.hand[0]; if (h) { x.me.hand[0] = gainH(x, self(x), 1, '빛'); x.me.grave.push(h); } };
+P.M01752 = x => { const [a, b] = x.A; if (!b || room(x, x.foe) < 2) return; const n = a.lv + b.lv; x.moveTo(b, x.foe, end(x.foe), false); x.moveTo(a, x.foe, end(x.foe), false); let m = null; for (const u of alive2(x.foe)) if (u.lv >= (m ? m.lv : n)) m = u; if (m) x.moveTo(m, x.me, end(x.me), false); };
+P.M01755 = x => { let ap = 0, hp = 0, a = 0, b = 0; const u = x.A.find(v => v.lv <= 5), h = handU(x, x.me).find(c => lvH(x, c) <= 5); if (u) { a = u.lv; ap += x.raw(u, 'ap'); hp += x.raw(u, 'hp'); die(x, u); } if (h) { const v = handBase(x, h); b = lvH(x, h); ap += v.ap; hp += v.hp; toss(x, x.me, h); } if (hp > 0 && room(x, x.me)) born(x, x.me, next(x), '극과극의영혼', { ap, hp }, { 빛: a }, b); };
+P.M01756 = x => { const u = x.A[0], n = x.srcLv(); if (u && !(u.kills > 0)) { die(x, u); if (room(x, x.foe) && n < 10) { x.putAt(x.foe, 0, gainH(x, self(x), 1), { stun: false }); return; } } turnGain(x, x.foe, n, '빛'); };
+P.M01767 = x => { const a = handU(x, x.foe)[0]; if (!a) return; for (const h of x.hands(x.foe)) if (h !== a && cd(x, h).t !== 'L') { x.foe.hand[x.foe.hand.indexOf(h)] = { ...a, k: x.S.uid++, made: true }; x.foe.grave.push(h); } };
+P.M01768 = x => { x.A.forEach((u, i) => { const e = x.B[i]; if (e && x.d(u).race === '일루젼') { const n = x.coins(u); if (n) x.add([e], { ap: -n, hp: -n }); } }); };
+P.M01771 = x => { x.me.soul.a.숲 = 2 * (x.me.soul.a.숲 || 0); };
+P.M01795 = x => { if (x.B.length < 3) return; const c = ALLAT.map(a => x.B.filter(u => x.d(u).at === a).length); if (c.every(n => n === c[0])) return; const m = Math.max(...c), keep = [ALLAT[c.indexOf(m)], ALLAT[c.lastIndexOf(m)]]; for (const u of x.B) if (!keep.includes(x.d(u).at)) die(x, u); };
+P.M01808 = x => { const E = x.A.filter(u => x.d(u).race === '에카마엘'), L = x.B.slice(0, E.length), n = L.length; if (!n) return; x.set(L, { ap: 0, hp: 1 }); x.status(E.slice(0, n), '데스', 2); };
+P.M01811 = x => { const m = x.magics(x.foe)[0]; if (!m) return; const i = m.slot; x.foe.field[i] = null; x.foe.grave.push(m.card); x.putAt(x.foe, i, x.idOf('하울링피어', 'M')); many(x, '메리어플로', Math.min(room(x, x.me), x.B.length), 'U'); };
+P.M01850 = x => { const take = Q => { const i = Q.grave.findLastIndex(c => c !== x.src && cd(x, c).t === 'M' && cd(x, c).n !== '깜짝시험'); return i < 0 ? null : Q.grave.splice(i, 1)[0]; }; for (const [Q, R] of [[x.me, x.foe], [x.foe, x.me]]) if (room(x, R)) { const c = take(Q); if (c) { x.putAt(R, end(R), c, { stun: true }); Q.nextSoul.t -= end(R); } } };
+P.M01879 = x => { const h = x.hands(x.me)[0]; if (!h) return; const n = x.nlen(cd(x, h)), u = top(x.B.filter(v => x.len(v) === n), v => v.lv); if (!u) return; x.status([u], '표적', 2); if (u.lv <= 5 && !x.me.hand[0]) x.me.hand[0] = gainH(x, self(x), 1); };
+P.M01883 = x => { const i = x.me.back.findIndex(L => cd(x, L).at === '대지'); if (i < 0) return; const ap = x.graveN(x.me, d => d.t === 'U'); x.me.grave.push(x.me.back.splice(i, 1)[0]); if (!room(x, x.me)) return; const b = x.turn % 10; let a = Math.trunc(x.turn / 10) % 10; if (a + b > 10) a = 10 - b; const u = born(x, x.me, next(x), '모래의형상화', { ap, dp: handU(x, x.me).length, hp: x.me.back.length + 1 }, { 대지: b }, a); if (u) x.status([u], '속박', 2); };
+P.M01915 = x => { const a = x.hands(x.me)[0], b = x.hands(x.foe)[0], t1 = a && cd(x, a).t, t2 = b && cd(x, b).t, h = x.hands(x.me).find(c => cd(x, c).t === t2); if (h) toss(x, x.me, h); if (t1) for (const c of x.hands(x.foe).filter(c => cd(x, c).t === t1).slice(0, 2)) toss(x, x.foe, c); };
+P.M01917 = x => { if (x.A.length >= 2) x.status(x.A.slice(0, 2), '합심', 3); };
+P.M01918 = x => { if (x.B.length >= 2) x.status(x.B.slice(0, 2), '질투', 3); };
+
 export default P;

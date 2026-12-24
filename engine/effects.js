@@ -468,6 +468,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
+    // 필드에서 뽑기(어디로 갈지는 부른 쪽이 정함)
+    pull: u => { if (!live(u)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (u.item) Q.grave.push(u.item); compactSide(Q.field); synergy(S, null); return u.card; },
     // 핸드에서 꺼내기
     takeHand: (P, h) => { handRemove(P, h); return h; }, hands: P => handCards(P), hd: h => cdOf({ S }, h),
     heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
