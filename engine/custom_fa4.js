@@ -113,6 +113,8 @@ put('U04677', { on_status_start: majority('듀엣', seven(['U04678', 'U04679', '
 put('U05086', { on_status_start: majority('트리오', seven(['U05087', 'U05088', 'U05089', 'U05090', 'U05091', 'U05092', 'U05093'])) });
 
 // 커즈드밀: "공격한 적 유닛"의 무소울 +1 (적 필드 1번이 아니라 나를 파괴한 유닛)
+// 포비든소울: 생성 유소울이 자신 속성만이 아니면 능력 제거(전야 시리즈)
+put('U04593 U04595 U04597 U04599 U04601 U04603 U04605 U04614 U04616 U04618 U04620 U04622 U04624 U04626 U07436 U07437 U07438 U07439 U07440 U07441 U07442', { on_status_start: x => { if (x.stName !== '포비든소울') return false; if (!x.pureSoul(x.d(x.self).at) && !x.self.noAbility) { x.self.noAbility = true; x.S.log.push({ e: 'abilityGone', p: x.self.owner, slot: x.self.slot }); } } });
 put('U04593 U04595 U04597 U04599 U04601 U04603 U04605 U04614 U04616 U04618 U04620 U04622 U04624 U04626 U07436 U07437 U07438 U07439 U07440 U07441 U07442', { on_destroy: x => { const k = x.killer; if (k && x.live(k)) { k.neutralAdd = (k.neutralAdd || 0) + 1; k.lv += 1; } } });
 
 export default F;
