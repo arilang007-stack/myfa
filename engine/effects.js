@@ -782,7 +782,7 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     const c = condCtx(S, H, owner, ctx, prev);
     c.turn = row[0] === 'turn_start' ? S.turn + 1 : S.turn;           // 3-17: 턴 시작 효과는 소울코스트 때 미리 도는 것 → 곧 시작하는 턴 기준
     c.fromHand = !!ctx.fromHand; c.kc = kc[eid] || 0; c.mslot = ctx.mslot;c.damageTargets=damageTargets[eid]??=new Set();
-    if (K && !K.checks.every(f => f(c))) { step[eid] = { ok: false, n: 0, killed: 0 }; H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
+    if (K && !K.checks.every(f => f(c))) { step[eid] = prev && /파괴한 적 마법 레벨/.test(cond) ? prev : { ok: false, n: 0, killed: 0 };   /* 사신의협상 계열: 아이템 있음/없음 갈래가 같은 '파괴한 마법'을 봄 */ H.ev({ e: 'effect', id: cardId, eff: eid, op, n: 0, cond: false }); continue; }
     if (op === 'add_bonus_damage' && row[0] === 'activated' && S.cards[cardId].t === 'M') { step[eid] = prev || { ok: true, n: 0, killed: 0 }; continue; }   // 위에서 미리 더함
     { const r = snapshotPlan(row)||K?.selection?null:magicRun(S, H, owner, row, c, ctx); if (r) { step[eid] = r; kc[eid] = (kc[eid] || 0) + (r.killed || 0); H.ev({ e: 'effect', id: cardId, eff: eid, op, n: r.n }); continue; } }   // 3-10
     if (['modify_hero_point', 'generate_soul', 'remove_soul', 'modify_lp', 'modify_life'].includes(op)) {      // 플레이어 대상(3-6, 3-8)

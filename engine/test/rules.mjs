@@ -5546,4 +5546,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   { const S = go('U02408', '0 / 0 / 1', ['9 / 0 / 9', '3 / 0 / 9']); put(S, 0, 'F0', 0); put(S, 0, 'F1', 1); act(S, { t: 'ready' }); put(S, 1, 'U02408', 0); put(S, 1, 'W', 1); act(S, { t: 'ready' }); eq('코인양도: 다음 싸움에서 코인 3개', S.log.filter(e => e.e === 'coin').map(e => e.d.f.length)[1], 3); }
   eq('그림에만 적힌 기술 12장', ['U05295', 'U05299', 'U05303', 'U05307', 'U05311', 'U05315', 'U05319', 'U05775', 'U05776', 'U05777', 'U05779', 'U01328'].filter(k => !E[k].some(r => r[0] === 'on_attack')), []); }
 
+// 12-24 마법 관찰표: 사신의협상 계열 7장 — 4레벨 이상 마법을 파괴했고 핸드에 아이템이 없으면 핸드 카드 1 소각
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url))), C0 = JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url)));
+  const got = ['M03421', 'M03422', 'M03423', 'M03424', 'M03425', 'M03426', 'M03427'].map(id => { const S = setup(); S.cards = { ...C0, ...T, [id]: { ...C0[id], cost: { a: {}, t: 1 } }, M4: { n: '큰마법', t: 'M', lv: 4, tm: '공격', cost: { a: {}, t: 4 } }, L: { ...T.L, prod: { a: { [C0[id].at]: 1 }, t: 1 } } };
+    S.effects = { [id]: E[id].map(r => [...r]) }; initCards(S.cards, S.effects); put(S, 0, 'M4', 0); S.players[0].field[0].card.tmOv = '방어'; put(S, 0, 'U', 1); act(S, { t: 'ready' }); S.players[1].hand[0] = card('U'); S.players[1].hand[1] = card('U'); S.players[1].hand[2] = card(id); act(S, { t: 'magic', h: 2, slot: 0 }); act(S, { t: 'ready' });
+    return S.players[1].grave.filter(c => c.id === 'U').length; });
+  eq('사신의협상 계열: 아이템 없으면 핸드 1장 소각', got, [1, 1, 1, 1, 1, 1, 1]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
