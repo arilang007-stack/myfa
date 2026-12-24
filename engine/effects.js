@@ -356,6 +356,8 @@ export function resolveTargets(S, owner, target, ctx) {
   if (target === 'next_enemy_field_unit') { const s = ctx.foeSlot ?? (ctx.foe ? ctx.foe.slot : -1); return units(foe).filter(u => u.slot > s && u !== ctx.foe).slice(0, 1); }
   if (target === 'next_ally_field_unit') { const s = ctx.self ? ctx.self.slot : -1; return units(me).filter(u => u.slot > s).slice(0, 1); }
   if ((m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {
+    const snap = ctx.numSnap?.[m[1]];   // 1·2·3번을 함께 치는 마법: 앞 번호가 죽어도 번호는 발동 순간 그대로(12-24 점검)
+    if (snap) { const v = snap[+m[2] - 1]; return v && S.players[v.owner].field[v.slot] === v ? [v] : []; }
     const u = units(m[1] === 'enemy' ? foe : me)[+m[2] - 1];
     return u ? [u] : [];
   }
@@ -672,6 +674,14 @@ export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
     if (triggers.includes('on_enchant') || triggers.includes('on_enchant_expire')) return;
   }
   const rows = (S.effects && S.effects[cardId]) || [];
+  if (S.cards[cardId]?.t === 'M' && triggers.includes('activated') && !ctx.eid) {
+    const snap = {};
+    for (const [side, P] of [['enemy', S.players[1 - owner]], ['ally', S.players[owner]]]) {
+      const R = rows.filter(r => r[0] === 'activated' && new RegExp(`^${side}_field_unit_\\d$`).test(r[2]));
+      if (new Set(R.map(r => r[2])).size >= 2 && new Set(R.map(r => r[3])).size === 1) snap[side] = units(P);
+    }
+    if (snap.enemy || snap.ally) ctx = { ...ctx, numSnap: snap };
+  }
   const slotHadState=!!ctx.slotUnit?.st?.length;
   if (ctx.slotUnit?.kind === 'U') ctx.slotSk0 = ctx.slotUnit.gsk?.name || S.cards[ctx.slotUnit.card.id].sk || '일반공격';   // 3-31: 처리 전 기술
   const step = {}, kc = {}, damageTargets={};                                         // 효과 ID별
@@ -2457,7 +2467,7 @@ const COND_RULES = [
   [/^(앞단계.*성공|적카드파괴성공)$/, () => ({ step: true, check: c => c.step.ok && c.step.n > 0 })],
   [/^앞단계(에서)?(실제)?(소각|파괴)(한|처리후|된)?/, () => ({ step: true, check: c => c.step.ok })],
   // ---- 자리 지정 ----
-  [/^(적군|적|아군)(필드)?유닛(\d)$/, m => ({ pos: true, filter: (c, u) => fieldU(sideOf(c, m[1]))[+m[3] - 1] === u })],
+  [/^(적군|적|아군)(필드)?유닛(\d)$/, m => ({ pos: true, filter: (c, u) => (c.numSnap?.[m[1] === '아군' ? 'ally' : 'enemy'] || fieldU(sideOf(c, m[1])))[+m[3] - 1] === u })],
   [/^자신제외(한)?$/, () => F((c, u) => u !== c.self)],
   // ---- 필드 오라용(3-5): 자신과 같은 종족·소속·속성 / 장착한 아이템 이름 ----
   [/^(자신제외,)?(동일|자신과같은)(종족|소속|속성)(,자신제외)?(아군유닛|아군필드유닛)?$/, m => F((c, u) => {
@@ -2623,18 +2633,18 @@ export function parseCond(cond, st = false) {
   condCache.set(key, r); return r;
 }
 function condCtx(S, H, owner, ctx, prev) {
-  return { S, H, owner, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, slotSk0:ctx.slotSk0, stName:ctx.stName, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
+  return { S, H, owner, numSnap: ctx.numSnap, me: S.players[owner], foe: S.players[1 - owner], self: ctx.self || ctx.unit || null, slotUnit:ctx.slotUnit||null, slotSk0:ctx.slotSk0, stName:ctx.stName, src: ctx.src, sourceCard: ctx.sourceCard, step: prev || { ok: true, n: 0, killed: 0 } };
 }
 // 조건이 대상 고르기를 하면: 그 편 유닛 중 조건을 만족하는 것들에서 번호(1번/맨 뒤)를 고름. 자리 지정 조각은 고른 뒤 확인
 function pickTargets(S, owner, target, ctx, K, c) {
   const ok = u => K.filters.every(f => f(c, u));
   let m, T;
   if (K.posAll && (m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {      // 3-19: 번호 칸(1·2·3번)의 유닛이 조건을 만족해야 함(조건에 맞는 N번째가 아님)
-    const u = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner])[+m[2] - 1];
-    return u && ok(u) && K.pos.every(f => f(c, u)) ? [u] : [];
+    const u = (ctx.numSnap?.[m[1]] || fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]))[+m[2] - 1];
+    return u && S.players[u.owner].field[u.slot] === u && ok(u) && K.pos.every(f => f(c, u)) ? [u] : [];
   }
   if (K.filters.length && (m = target.match(/^(enemy|ally)_field_unit_(\d)$/))) {
-    const u = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok)[+m[2] - 1]; T = u ? [u] : [];
+    const u = (ctx.numSnap?.[m[1]] || fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner])).filter(ok)[+m[2] - 1]; T = u && S.players[u.owner].field[u.slot] === u ? [u] : [];
   } else if (K.filters.length && (m = target.match(/^last_(enemy|ally)_field_unit$/))) {
     T = fieldU(S.players[m[1] === 'enemy' ? 1 - owner : owner]).filter(ok).slice(-1);
   } else T = resolveTargets(S, owner, target, ctx).filter(ok);
