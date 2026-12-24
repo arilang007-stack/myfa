@@ -13,7 +13,7 @@ const byName = (x, n, t) => x.idOf(n, t);
 // 미스틱컴파스: 슬롯 마법 파괴, 파괴한 마법 레벨 절반(올림) 장수의 마법봉인
 M.E00054 = { on: x => { const m = slotMagic(x); if (!m) return; const n = Math.ceil((m.lv || 0) / 2); x.kill([m]); if (n) x.make('마법봉인', 'next', n, false, x.side.i); } };
 // 인퍼노게이트: 슬롯 마법 → 파이어볼, 크랙드데몬 소환
-M.E00094 = { on: x => { const m = slotMagic(x); if (!m) return; const id = byName(x, '파이어볼', 'M'); m.card = { id, k: x.S.uid++, made: true }; m.lv = x.S.cards[id].lv; x.make('크랙드데몬', 'next', 1); } };
+M.E00094 = { on: x => { const m = slotMagic(x); if (!m) return; const id = byName(x, '파이어볼', 'M'); x.side.grave.push(m.card); m.card = { id, k: x.S.uid++, made: true }; m.lv = x.S.cards[id].lv; x.make('크랙드데몬', 'next', 1); } };
 // 불정령계: 불속성 엘레멘탈 → 무소울 전부 불유소울, 무소울이 없으면 정령의서클릿
 M.E00188 = { on: x => {
   const u = x.su; if (!u || x.d(u).at !== '불' || x.d(u).race !== '엘레멘탈') return;

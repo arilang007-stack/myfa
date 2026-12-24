@@ -427,7 +427,7 @@ function fireMagic(S, P, m) {
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
-  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id) => fxTransform(S, u, id), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
+  summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id, o) => fxTransform(S, u, id, o), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
@@ -440,9 +440,14 @@ function fxSummon(S, P, id, slot, o = {}) {
   return u;
 }
 // 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 행동 여부 유지). 아이템은 없어짐 → 소각장(사용자 12-18)
-export function fxTransform(S, u, id) {
+// 원래 카드는 소각장으로 감(12-25 원작 확인). 상태로 바뀔 때(S.stTick)는 사라짐. since = 이 번호 이후 만들어진 유닛은 소환 도중 맞춤이라 제외
+export function fxTransform(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u || CUSTOM[u.card.id]?.noMorph) return;   // noMorph: 다른 카드로 변경되지 않는 유닛
+  if (!S.stTick && !(o.since != null && u.seq >= o.since)) {
+    if (u.kind === 'U') { u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length; }
+    P.grave.push(u.card); (S.swapped = S.swapped || []).push([u.card, P.i]);
+  }
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
     P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn };

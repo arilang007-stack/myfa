@@ -258,7 +258,7 @@ Object.assign(P_, {
   M01208: x => { const H = hcards(x.foe).filter(c => isT(x, c, 'U')).slice(0, x.A.length), G = graveList(x, x.foe, d => d.t === 'U'); H.forEach((c, i) => { if (G[i]) turn(x, c, G[i].id); }); },
   M01210: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const n = lvOf(x, c); toss(x, x.me, c); if (n) born(x, '신선', 'last', n); },
   M01211: x => { if (x.selfOut() + x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length !== 7 || x.me.back.length !== 7) return; const id = nid(x, '홀리레인', 'M');
-    for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } },
+    for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { x.foe.grave.push(u.card); u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } },
   M01212: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const u = put(x, c); if (u) { x.me.hand[x.me.hand.indexOf(c)] = null; x.status([u], '데스', 4); } },
   M01218: x => { for (const L of [x.A, x.B]) if (L[0] && L[1]) swapU(x, L[0], L[1].card.id); },
   M01221: x => { const n = x.me.soul.a.숲 || 0; x.me.soul.a.숲 = 0; x.me.soul.t = Math.max(0, x.me.soul.t - n); born(x, ['올가미함정', '거미줄함정', '통나무함정', '가시덤불', '거대함정'][Math.min(4, n)]); },
@@ -385,7 +385,7 @@ Object.assign(P_, {
     for (const c of hcards(x.foe)) if (n > 0 && isT(x, c, 'U') && lvOf(x, c) >= 4) { turn(x, c, id); c.costOv = { a: {}, t: x.S.cards[id].lv }; n--; } },
   M01811: x => { const m = x.magics(x.foe)[0]; if (m) x.morphTo(m, nid(x, '하울링피어', 'M')); if (x.B.length) born(x, '메리어플로', 'next', x.B.length); },
   M01812: x => { if (x.handEmpty(x.me) + x.handEmpty(x.foe) > 4 || x.foe.field.filter(Boolean).length !== 4) return; const id = nid(x, '저주의진혼곡', 'M');
-    for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } x.me.grave.splice(0, x.me.grave.length); },
+    for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { x.foe.grave.push(u.card); u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } x.me.grave.splice(0, x.me.grave.length); },
   M01813: x => { if (!x.A.some(u => x.d(u).aff === '네크로멘서')) return; const k = Math.max(0, ...x.B.map(u => u.kills || 0)); if (!k) return; for (const u of x.B.filter(u => u.kills === k)) { const n = swapU(x, u, nid(x, '고스트', 'U')); if (n && n !== u) x.status([n], '하급저주', 1); } },
   M01814: x => { const a = maxBy(x.A.filter(u => u.kills > 0), u => u.kills); if (!a) return; const n = a.kills; born(x, '버닝파이어', 'next', n); a.kills = Math.ceil(n / 2); },
   M01815: x => { const H = hcards(x.me).filter(c => isT(x, c, 'U') && lvOf(x, c) <= 3).slice(0, x.empty(x.me));
@@ -409,7 +409,7 @@ Object.assign(P_, {
 });
 Object.assign(P_, {
   M01852: x => { const c = hcards(x.me).find(c => isT(x, c, 'M') && x.card(c).at === '빛'); if (!c) return; const [m] = born(x, x.card(c).n, 'empty', 1, false, x.foe.i); if (!m) return; m.card = c; m.lv = lvOf(x, c); x.me.hand[x.me.hand.indexOf(c)] = null; x.toFront(m);
-    let n = Math.min(2, x.A.filter(u => x.d(u).aff === '마법학교').length); for (const t of x.foe.field.filter(t => t && t !== m)) { if (n-- <= 0) break; if (t.kind === 'U') swapU(x, t, c.id); else { t.card = mk(x, c.id); t.lv = x.card(c).lv; } } },
+    let n = Math.min(2, x.A.filter(u => x.d(u).aff === '마법학교').length); for (const t of x.foe.field.filter(t => t && t !== m)) { if (n-- <= 0) break; if (t.kind === 'U') swapU(x, t, c.id); else { x.foe.grave.push(t.card); t.card = mk(x, c.id); t.lv = x.card(c).lv; } } },
   M01856: x => { const n = x.A.filter(u => x.d(u).race === '고블린').length; if (n) born(x, ['피닉스', '비슐로피닉스', '피닉스로드'][Math.min(3, n) - 1]); },
   M01857: x => { const n = x.A.filter(u => x.d(u).aff === '위자드').length; if (n) born(x, ['블리자드스톰', '차원의이동', '마인드컨트롤'][Math.min(3, n) - 1]); },
   M01860: x => { const n = x.A.filter(u => x.d(u).race === '페어리').length; if (n) for (const u of x.A) u.mods.push({ s: 'rate', d: n / 10, until: 'turn' }); if ((x.me.soul.a.숲 || 0) === 1) regenField(x, x.srcLv()); },

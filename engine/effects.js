@@ -385,9 +385,19 @@ function statusSelfRow(row, rows, name) {
 function unwear(u) {
   const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
 }
+// 교체로 소각장에 넣은 원래 카드가 효과 안에서 다른 곳(핸드·덱·필드·백필드)으로도 옮겨졌으면 소각장 쪽을 뺌. 소각장에 두 번 들어간 것도 한 장으로
+export function settleSwaps(S) {
+  const L = S.swapped; if (!L) return; S.swapped = null;
+  for (const [card, i] of L) {
+    const g = S.players[i].grave, at = g.lastIndexOf(card); if (at < 0) continue;
+    const same = c => c && (c === card || c.k === card.k); let n = 0;
+    for (const P of S.players) { for (const Z of [P.hand, P.deck, P.back, P.grave]) n += Z.filter(same).length; for (const u of P.field) if (u && (same(u.card) || same(u.item))) n++; }
+    if (n > 1) g.splice(at, 1);
+  }
+}
 const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09419']);
 export function customApi(S, H, owner, dur, ctx = {}) {
-  const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined);
+  const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
   const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
     const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, typeof v === 'function' ? v(u) : v])]);
@@ -419,8 +429,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
       if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((x, j) => !x && j > (ctx.mslot ?? -1)); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
       const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, { ...(side === owner ? ctx : {}), ...(cid && { copyId: cid }) }) || 0; return made; },
-    morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id); },
-    morphTo: (u, id) => { if (live(u)) H.transform(u, id); },
+    morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id, { since: born0 }); },
+    morphTo: (u, id) => { if (live(u)) H.transform(u, id, { since: born0 }); },
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
     discard: (P, f) => { const h = handCards(P).find(c => f(cdOf({ S }, c))); if (!h) return null; const d = cdOf({ S }, h); handRemove(P, h); P.grave.push(h); return d; },
     swapHand: (P, f, name, n = 99) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (!id) return 0; let k = 0; for (const h of handCards(P)) { if (k >= n) break; if (f(cdOf({ S }, h))) { h.id = id; h.made = true; k++; } } return k; },
@@ -624,7 +634,8 @@ function itemSkills(S, me, rows) {
   }
   return { rows, list };
 }
-export function runEffects(S, H, cardId, owner, triggers, ctx = {}) {
+export function runEffects(S, ...a) { S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) settleSwaps(S); } }
+function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {
   initCards(S.cards,S.effects);
   const custom = CUSTOM[cardId] ?? CUSTOM[S.cards[cardId]?.alias];   // alias = 이름만 바뀐 카드의 원래 카드
   if (typeof custom === 'function' && triggers.includes('activated') && !ctx.expire && !ctx.eid && !ctx.only) {
@@ -2049,7 +2060,8 @@ function ownSkill(S, u, side) {
 }
 
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
-export function runSkills(S, H, me, foe, triggers, phase, fx) {
+export function runSkills(S, ...a) { S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { if (!--S.fxDepth) settleSwaps(S); } }
+function runSkills0(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   if (me.noDef && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
   const pre = phase === 'seal' && triggers.includes('on_attack') && !me.sealed && !me.noAbility && CUSTOM[me.card.id]?.preAttack;   // R1: 공격 직전에 기술을 바꾸는 카드
@@ -2776,7 +2788,8 @@ export function statusArg(value, dur) {
   return { name: ST(m[1]), turns };
 }
 // 상태 걸기 (src = 건 카드 ID, eid = 건 효과 ID)
-export function giveStatus(S, H, u, name, turns, src, eid) {
+export function giveStatus(...a) { const S = a[0]; S.stTick = (S.stTick || 0) + 1; try { return giveStatus0(...a); } finally { S.stTick--; } }
+function giveStatus0(S, H, u, name, turns, src, eid) {
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
   { const parts = name.split(/[+,]/).map(ST); if (parts.length > 1 && parts.every(p => STATUS[p])) { for (const p of parts) giveStatus(S, H, u, p, turns, src, eid); return; } }   // 3-44: '망각+하급행운'처럼 묶인 상태
   if (name === '빙결' || name === '상위빙결') {                  // 빙결: 없으면 하급, 이미 있으면 한 단계 위(상급은 상급 유지) — 빙결공격 카드 글
@@ -2958,7 +2971,8 @@ function endStatus(S, H, u, s) {
   if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈
 }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
-export function statusTick(S, H) {
+export function statusTick(S, H) { S.stTick = (S.stTick || 0) + 1; try { statusTick0(S, H); } finally { S.stTick--; settleSwaps(S); } }
+function statusTick0(S, H) {
   const seen = new Set(), here = u => S.players[u.owner].field[u.slot] === u;   // 상태로 상대 필드에 옮겨 가도 한 번만, 남은 상태도 처리
   for (const P of S.players) for (const u of P.field) if (u?.xsk?.some(s => s.turn)) u.xsk = u.xsk.filter(s => !s.turn);   // 그 턴만 추가된 직접 코드 기술
   for (const i of [S.attacker, 1 - S.attacker]) {
