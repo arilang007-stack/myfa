@@ -5623,4 +5623,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const f = (aff, n) => { const S = C.scene({ F: [[{ id: 'U07160' }], []], hand: [[C.dummy({ aff })], []] }), P = S.players[0]; P.soul = { a: {}, t: n }; S.phase = 'atk'; const b = C.unit(S, P.field[0]).aff; const can = C.legalActions(S).some(a => a.t === 'shadow' && a.k === 1); if (can) C.act(S, { t: 'shadow', slot: 0, k: 1 }); const e = C.unit(S, P.field[0]).aff; return [can, P.soul.t, e === b ? '그대로' : e]; };
   eq('소속변경 ○1', f('다크로어', 1), [true, 0, '다크로어']); eq('소속변경 소울 0이면 못 씀', f('다크로어', 0)[0], false); eq('세 소속이 아니면 안 바뀜', f('가드', 1)[2], '그대로'); }
 
+// 12-24 사용자가 준 원문: 데우스마키나 기계신의등장 = ○○○
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = n => { const S = C.scene({ F: [[{ id: 'U08395' }], []], grave: [[], ['U08403', 'U08404']] }), P = S.players[0]; P.soul = { a: {}, t: n }; S.phase = 'atk'; const can = C.legalActions(S).some(a => a.t === 'shadow'); if (can) C.act(S, { t: 'shadow', slot: 0, k: 0 }); return [can, P.soul.t, P.field.filter(u => u && u.card.id !== 'U08395').length]; };
+  eq('기계신의등장 소울 2면 못 씀', f(2)[0], false); eq('기계신의등장 ○○○', f(3), [true, 0, 2]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
