@@ -201,6 +201,8 @@ export const CUSTOM = {
   M01383: x => { if ([...x.hand(x.me), ...x.hand(x.foe)].filter(d => d.t === 'U' && (d.eq || []).includes('장비')).length + [...x.A, ...x.B].filter(u => x.eq(u, '장비')).length >= 7) x.dmg(x.B, 7, 'AP→DP→HP'); },
   M01385: x => { if (x.B.length >= 2 && new Set(x.B.map(u => x.d(u).race)).size === 1) x.set(x.B, { ap: x.empty(x.foe), hp: x.empty(x.foe) }); },
   M01388: x => { const h = x.hand(x.me), n = x.A.filter((u, i) => h[i] && x.nlen(h[i]) === x.len(u)).length; x.add(x.A, all(n)); },
+  M00354: x => { const a = x.A.find(u => x.eq(u, '장비')); if (!a) return; let n = x.st(a, 'ap'); if (x.d(a).at !== '금속') n = Math.ceil(n / 2); if (n > 0) x.dmg([...new Set([x.B[0], x.B.at(-1)].filter(Boolean))], n, ['dp', 'hp']); },
+  M00178: x => { const c = x.me.grave.filter(c => c !== x.src).at(-1); if (!c || x.card(c).t !== 'U') return; const u = x.summonAt(c.id, 'last', { card: c }); if (!u) return; const k = x.me.grave.indexOf(c); if (k >= 0) x.me.grave.splice(k, 1); if (x.d(u).at === '빛') x.add([u], { ap: 2, hp: 2 }); },
   M01395: x => { for (const a of x.A.filter(u => x.skill(u).split('/').includes('흡혈공격'))) { const e = x.facing(a); if (e) x.dmg([e], Math.abs(a.lv - e.lv), 'HP'); } },
   M01411: x => x.dmg(x.B.slice(0, 2), Math.abs(x.hand(x.foe).length - x.turn % 10), 'DP→HP'),
   M01414: x => { if (x.A.length >= 3) { const n = sum(x.A.slice(0, 3), u => u.lv); x.kill(x.B.filter(u => u.lv === n)); } },

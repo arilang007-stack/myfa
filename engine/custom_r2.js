@@ -801,8 +801,7 @@ M.I01482 = shift('I01482', 2);
 // 아발론의영광
 M.M02636 = {
   activated: x => {
-    const k = x.me.soul.a;
-    if (!(k.빛 > 0) || Object.entries(k).some(([c, n]) => c !== '빛' && n > 0)) return;
+    if (!x.pureSoul('빛')) return;   // '생성 유소울' = 백필드 지형이 만드는 유소울(카드 설명, 12-24)
     let n = x.me.back.length;
     for (const u of x.B) { if (n <= 0) break; const d = Math.min(n, x.st(u, 'hp')); x.hp([u], d); n -= d; }
     x.dropLands(x.me, () => true, 1);
