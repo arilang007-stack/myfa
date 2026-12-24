@@ -20,6 +20,8 @@ const selfToLand = x => { const i = hc(x, x.me, d => d.t === 'L'); if (i >= 0 &&
 const wishMoon = x => { if (x.me.hand[0] && x.card(x.me.hand[0]).t === 'L') toHandCard(x, x.me, 0, '소원의달', 'L'); };
 
 export default {
+  // 뮬도다(12-24 사용자 확정): 필드 유닛은 그 턴만, 핸드 유닛은 필드에 나온 턴이 끝날 때까지 일반공격
+  U03329: { on_kill: x => { for (const u of x.B) if (u.sealed !== 'perm') u.sealed = 'turn'; for (const c of x.foe.hand) if (c && x.card(c).t === 'U') c.sealHand = true; } },
   U00391: { on_destroy: x => { const u = nextAlly(x); if (u && x.self.dmg > 0) x.add([u], { ap: x.self.dmg }); } },
   U00396: { on_destroy: x => { const n = x.card(x.self.card).cost?.t || 0; x.me.nextSoul.t += n; } },
   U00436: { on_destroy: x => { const k = x.killer; if (k && k.lv < x.self.lv) x.make(x.card(k.card).n, 'next', 1); } },

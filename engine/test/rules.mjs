@@ -5525,4 +5525,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const F = { U07383: E.U07383.map(r => [...r]) }; initCards({}, F);
   eq('비아르트 방어 행은 부여용', F.U07383.filter(r => r[0] === 'on_defend').map(r => r[7].includes('G')), [true, true]); }
 
+// 12-24 사용자 확정: 뮬도다 — 필드는 그 턴만, 핸드 유닛은 나온 턴까지
+{ const S = setup(['U']); const a = { sealed: false }, h = { id: 'U', k: 1 };
+  CUSTOM.U03329.on_kill({ B: [a], foe: { hand: [h, null] }, card: c => S.cards[c.id] });
+  S.players[0].hand[0].sealHand = true; act(S, { t: 'summon', h: 0, slot: 0 });
+  eq('뮬도다 필드·핸드', [a.sealed, h.sealHand, S.players[0].field[0].sealed], ['turn', true, 'turn']); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
