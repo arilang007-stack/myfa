@@ -5618,4 +5618,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const S = C.scene({ F: [[{ id: 'U07081' }], [{ id: 'U08409' }]] }), d = S.players[1].field[0], b = C.stat(d, 'ap'); d.mods.push({ s: 't', until: 'perm' }); d.mods.push({ s: 'hp', d: 40, until: 'perm' }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' });
   eq('마크드레인은 오블리비언보다 먼저', [C.stat(d, 'ap') - b, d.st.some(s => s.name === '중급망각')], [2, true]); }
 
+// 12-24 사용자 결정: 에리슈키갈 소속변경 = ○ 1
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = (aff, n) => { const S = C.scene({ F: [[{ id: 'U07160' }], []], hand: [[C.dummy({ aff })], []] }), P = S.players[0]; P.soul = { a: {}, t: n }; S.phase = 'atk'; const b = C.unit(S, P.field[0]).aff; const can = C.legalActions(S).some(a => a.t === 'shadow' && a.k === 1); if (can) C.act(S, { t: 'shadow', slot: 0, k: 1 }); const e = C.unit(S, P.field[0]).aff; return [can, P.soul.t, e === b ? '그대로' : e]; };
+  eq('소속변경 ○1', f('다크로어', 1), [true, 0, '다크로어']); eq('소속변경 소울 0이면 못 씀', f('다크로어', 0)[0], false); eq('세 소속이 아니면 안 바뀜', f('가드', 1)[2], '그대로'); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
