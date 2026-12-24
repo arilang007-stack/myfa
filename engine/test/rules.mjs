@@ -2,7 +2,7 @@
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
 import { stat, newGame, legalActions, act, canEquip, fxTransform } from '../game.js';
-import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf, customApi } from '../effects.js';
+import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf, customApi, skillRows } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 import { CUSTOM } from '../custom.js';
 const synergyCheck = S => synergy(S, null);
@@ -5530,5 +5530,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   CUSTOM.U03329.on_kill({ B: [a], foe: { hand: [h, null] }, card: c => S.cards[c.id] });
   S.players[0].hand[0].sealHand = true; act(S, { t: 'summon', h: 0, slot: 0 });
   eq('뮬도다 필드·핸드', [a.sealed, h.sealHand, S.players[0].field[0].sealed], ['turn', true, 'turn']); }
+
+// 12-24 사용자 확정: 포비든소울로 능력이 제거되면 커즈드밀도 없음
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const u = { card: { id: 'U04599' }, st: [{ name: '포비든소울' }] }, S = { effects: E };
+  const n = () => skillRows(S, u, ['on_destroy']).length;
+  const a = n(); u.noAbility = true; eq('전야 능력 제거 뒤 커즈드밀 없음', [a, n()], [1, 0]); }
 
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
