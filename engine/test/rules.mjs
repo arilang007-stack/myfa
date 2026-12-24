@@ -5670,4 +5670,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   let got; const push = S.log.push.bind(S.log); S.log.push = e => { if (!got && e.e === 'coin') got = C.unit(S, S.players[0].field.find(u => u && u.kind === 'U')).c; return push(e); }; C.turn(S);
   eq('코인 수 5', got, '+1C5/0/+1C5'); }
 
+// 칠월칠석 합 7은 자신도 셈(12-24 사용자): 자신1+아군3+적3
+{ const C = await import('../../tools/check2/core.mjs'); const u = () => C.dummy({ st: '2 / 1 / 20' });
+  const go = k => { const S = C.scene({ atk: 1, hand: [['M01211'], []], back: [Array(7).fill('ZL불'), ['ZL불']], F: [[null, ...Array.from({ length: k }, u)], [u(), u(), u()]] }); S.phase = 'def'; C.act(S, { t: 'magic', h: 0, slot: 0 });
+    const push = S.log.push.bind(S.log); let hit = false; S.log.push = e => { if (e.e === 'phase' && e.phase === 'battleEnd') hit ||= S.players[1].field.some(x => x?.kind === 'M') || S.players[1].grave.some(c => S.cards[c.id].n === '홀리레인'); return push(e); }; C.turn(S); return hit; };
+  eq('칠월칠석 합7', [go(3), go(4)], [true, false]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

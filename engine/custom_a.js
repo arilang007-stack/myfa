@@ -257,7 +257,8 @@ Object.assign(P_, {
   M01204: x => { const n = x.me.soul.a.금속 || 0; if (n) x.morph(x.A.filter(u => x.d(u).at === '금속' && x.eq(u, '장비')).slice(0, n), '싸울아비'); },
   M01208: x => { const H = hcards(x.foe).filter(c => isT(x, c, 'U')).slice(0, x.A.length), G = graveList(x, x.foe, d => d.t === 'U'); H.forEach((c, i) => { if (G[i]) turn(x, c, G[i].id); }); },
   M01210: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const n = lvOf(x, c); toss(x, x.me, c); if (n) born(x, '신선', 'last', n); },
-  M01211: x => { if (x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length !== 7 || x.me.back.length !== 7) return; const id = nid(x, '홀리레인', 'M');
+  M01211: x => { const self = x.me.field.some(u => u?.card === x.src) ? 0 : 1;   // 자신도 필드 카드로 셈(12-24 사용자)
+    if (self + x.me.field.filter(Boolean).length + x.foe.field.filter(Boolean).length !== 7 || x.me.back.length !== 7) return; const id = nid(x, '홀리레인', 'M');
     for (const u of x.foe.field.filter(Boolean)) { if (u.kind === 'U') swapU(x, u, id); else { u.card = mk(x, id); u.lv = x.S.cards[id].lv; } } },
   M01212: x => { const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const u = put(x, c); if (u) { x.me.hand[x.me.hand.indexOf(c)] = null; x.status([u], '데스', 4); } },
   M01218: x => { for (const L of [x.A, x.B]) if (L[0] && L[1]) swapU(x, L[0], L[1].card.id); },
