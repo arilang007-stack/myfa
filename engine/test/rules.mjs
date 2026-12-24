@@ -5638,4 +5638,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const f = (id, dp) => { const S = C.scene({ F: [[{ id }], [{ id: C.dummy({ st: `0 / ${dp} / 9` }) }]] }), u = S.players[0].field[0]; u.mods.push({ s: 'ap', d: 6 - C.stat(u, 'ap'), until: 'perm' }); S.phase = 'atk'; S.log = []; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); return S.log.find(e => e.e === 'hit' && e.kind === 'attack').dmg; };
   eq('크릭 화염공격', [6, 5, 4].map(d => f('U08433', d)), [0, 1, 2]); eq('다른 화염공격과 같음', [6, 5, 4].map(d => f('U08658', d)), [0, 1, 2]); }
 
+// 네추럴블레스: 대상 마법의 레벨 ≤ 양쪽 유닛 수
+{ const C = await import('../../tools/check2/core.mjs');
+  const S = C.scene({ F: [[{ id: C.dummy() }], [{ id: C.dummy() }]], hand: [['M00409'], [C.dummy({ t: 'M', lv: 1 }), C.dummy({ t: 'M', lv: 2 }), C.dummy({ t: 'M', lv: 3 }), C.dummy()]] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: 1 }); C.turn(S);
+  eq('네추럴블레스는 레벨 2 이하 적 마법만', S.players[1].grave.map(c => S.cards[c.id].lv).sort(), [1, 2]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

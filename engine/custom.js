@@ -804,3 +804,6 @@ for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[i
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };
 { const f = CUSTOM.U08206.on_soul_cost; CUSTOM.U08206 = { ...CUSTOM.U08206, on_soul_cost: undefined, on_status_start: x => (x.stName === '켄드제압' ? void f(x) : false) }; }   // 켄드제압: 걸 때 바로 한 번 포함 3번
 for (const [ids, f] of [[FORBID_ALL, forbidAll], [FORBID_ENH, forbidEnh]]) for (const id of ids.split(' ')) { const old = CUSTOM[id]?.on_status_start; CUSTOM[id] = { ...(CUSTOM[id] || {}), on_status_start: x => (x.stName === '포비든소울' ? f(x) : old ? old(x) : false) }; }
+// 네추럴블레스: 양쪽 필드 유닛 수 이하 레벨의 적 핸드 마법을 아군 필드 빈칸 수만큼 소각장으로(전에는 이 마법의 레벨로 조건을 봐서 거의 발동 안 함)
+CUSTOM.M00409 = x => { const lim = x.A.length + x.B.length, n = x.me.field.filter(s => !s).length;
+  for (const h of x.foe.hand.filter(h => h && x.card(h).t === 'M' && (h.lvOv ?? x.card(h).lv) <= lim).slice(0, n)) { x.foe.hand[x.foe.hand.indexOf(h)] = null; x.foe.grave.push(h); } };
