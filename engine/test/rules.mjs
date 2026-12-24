@@ -5580,4 +5580,11 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('무기상의뒷문', /적1 H9→6/.test(r('E00563', '맞춤:SP/보석 13장')), true);
   eq('독성포자 마법', /적1 H/.test(r('E00140', '맞춤:유소울2(마법)')), true); }
 
+// 12-24 아이템 묶음 검사에서 나온 오류
+{ const { checkItem } = await import('../../tools/check2/observe_item.mjs'), C = await import('../../tools/check2/core.mjs');
+  eq('아이템 수치', ['I00032', 'I00318', 'I00356', 'I01388', 'I01394', 'I00298', 'I00120'].flatMap(i => checkItem(i).bad.filter(b => /글:|했을/.test(b))), []);
+  const wear = (id, o) => { const S = C.scene({ F: [[C.dummy({ eq: ['만능'], ...o })], []] }); C.equip(S, 0, id, 0); return C.unit(S, S.players[0].field[0]); };
+  eq('숲의예언서', wear('I01211', { sk: '재생능력' }).sk, '강한재생'); eq('하피의깃털 호드', /스피시즈/.test(wear('I01403', { race: '호드' }).st), true);
+  const S = C.scene({ F: [[C.dummy({ eq: ['만능'], n: '앞' }), C.byName('파동학자', 'U')[0]], []] }), h0 = C.unit(S, S.players[0].field[1]).hp; C.equip(S, 0, 'I01717', 1); eq('파동조리기 상성 한 번만', C.unit(S, S.players[0].field[1]).hp - h0, 3); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

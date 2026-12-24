@@ -5914,7 +5914,8 @@ function symDur(d) {
 function symDo(H, u, op, value, dur, src) {
   const a = symParse(op, value), d = symDur(dur); if (!a || !d) return;
   const base = { until: d.until, turns: d.turns, src };
-  const set = (k, sym, v) => { const v0 = v != null ? v : H.stat(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ ...base, s: 'sym:' + k, sym, v: v0 }); };
+  const set = (k, sym, v) => { const v0 = v != null ? v : H.stat(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); if (v != null && sym !== '★') u.mods.push({ ...base, s: k, set: v });   // ▲N·▼N: N으로 정해지면서 기호가 붙음(사용자 12-03 확정)
+    u.mods.push({ ...base, s: 'sym:' + k, sym, v: v0 }); };
   const rm = (k, syms) => { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ ...base, s: 'symrm:' + k, syms }); };
   if (a.set) for (const x of a.set) set(x.k, x.sym, x.v);
   if (a.rm) for (const k of a.ks) rm(k, a.rm);

@@ -147,7 +147,7 @@ FIX.I01149 = { passive: null, on_equip: x => { const u = x.self; x.grant([u], '�
 for (const [id, skill, turns] of [['I01226', '저주공격', 3], ['I01227', '화염공격', 3], ['I01228', '방어이용', 3], ['I01229', '치명공격', 3], ['I01230', '용맹공격', 3], ['I01231', '석화공격', 3], ['I01232', '관통공격', 3], ['I01444', '기술봉쇄', 4]])
   FIX[id] = { on_equip: x => { const u = x.self; if (x.direct && (x.d(u).sk || '일반공격').split('/').includes(skill)) x.bestow([u], '스킬서포트', turns, id); } };
 // 하피의깃털: 다른 빌드업과 같이 핸드에서 직접 장착할 때만
-FIX.I01403 = { on_equip: x => { const u = x.self; if (!x.direct || x.d(u).race !== '로드') return; x.apply(u, 'remove_symbol', 'symbol=▼,★', 'permanent'); x.status([u], '스피시즈', 3); x.toBack([]); } };
+FIX.I01403 = { on_equip: x => { const u = x.self; if (!x.direct || x.d(u).race !== '호드') return; x.apply(u, 'remove_symbol', 'symbol=▼,★', 'permanent'); x.status([u], '스피시즈', 3); x.toBack([]); } };
 // 팡팡큐브·변이의물약·상징의깃발: 아이템빌드업은 직접 장착 때만
 FIX.I01421 = { on_equip: x => { if (x.direct) x.bestow([x.self], ['하급팡팡', '중급팡팡', '상급팡팡'][Math.floor(x.S.rng.next() * 3)], 1, 'I01421'); } };
 FIX.I01430 = { on_equip: x => { if (!x.direct || !x.A.every(a => x.d(a).aff === '로그')) return; x.apply(x.self, 'remove_symbol', 'symbol=▼,★', 'permanent'); x.status([x.self], '돌연변이', 2); x.toBack([]); } };

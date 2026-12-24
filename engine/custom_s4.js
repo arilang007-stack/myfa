@@ -268,7 +268,7 @@ Z.I01381 = { on_destroy: x => {
   x.addHand(x.me, { id: c.id, k: x.S.uid++, made: true, raceOv: '좀비', hadd: { ...h, ap: (h.ap || 0) - 1, hp: (h.hp || 0) - 1 }, ...(c.affOv != null ? { affOv: c.affOv } : {}) });
 } };
 Z.I01403 = { on_equip: x => {
-  const u = x.self; if (x.d(u).race !== '로드') return;
+  const u = x.self; if (x.d(u).race !== '호드') return;
   symOff(u); x.status([u], '스피시즈', 3); resync(x);
 }, on_destroy: x => {
   const k = x.killer || x.other; if (k && x.live(k) && K3.reduce((n, s) => n + x.raw(k, s), 0) > 20) x.kill([k]);

@@ -190,7 +190,7 @@ export default {
   } }),
   I01209: teach(['화염공격'], '화염확산', { on_attack: x => { const o = foeU(x); if (o) mod(x, o, x.has(o, '킨들링') ? { ap: -2, dp: -2, hp: -2 } : { dp: -2 }); } }),
   I01210: teach(['약화공격'], '집단약화', { on_attack: x => { if (x.ap >= 1) x.add(x.B, { ap: -1, dp: -1 }); } }),
-  I01211: teach(['재생공격', '재생능력'], '강한재생', hpCoinRegen),
+  I01211: teach(['재생공격', '재생'], '강한재생', hpCoinRegen),
   I01212: teach(['강철화', '강철화공격'], '아이언클래드', { on_attack: x => {
     if (x.ap < 2) return; const n = Math.floor((x.hand(x.me).length) / 2); mod(x, x.self, { ap: -2, dp: n, hp: n });
   } }),
@@ -241,12 +241,12 @@ export default {
   I01713: cook('배합술사', x => { const t = top(x); if (t) x.set([t], { ap: x.part(t, 'ap', 2, Math.ceil), hp: Math.ceil(x.st(t, 'hp') / 2) }); }),
   I01714: cook('악마요리사', x => { const t = top(x); if (t) x.add([t], { dp: -x.st(x.self, 'ap') }); }),
   I01715: cook('거북요리사', x => { const t = top(x); if (t) while (x.toNeutral(t)); }),
-  I01717: merge(partner(['파동학자'], x => x.add({ ap: 1, hp: 1 })), { on_equip: x => {
+  I01717: { on_equip: x => {
     if (!x.direct) return;
     const i = handAt(x, x.me, d => d.t === 'U');
     if (i >= 0) { const h = x.me.hand[i]; h.hm = [...(h.hm || []), { s: 'ap', d: 3 }]; }
     x.add(x.A.slice(0, 1), { ap: 3 });
-  } }),
+  } },
   I01719: cook('은혜의신관', x => { const t = top(x); if (t) x.add([t], { ap: -x.self.lv }); }),
   I01729: { on_equip: x => { if (x.direct && x.upkeep(x.self) > 0) x.self.upd = (x.self.upd || 0) - 1; } },
   I01738: { on_equip: x => {
