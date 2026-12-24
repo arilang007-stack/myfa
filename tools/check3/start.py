@@ -1,14 +1,34 @@
-import json,random,os,re,subprocess,glob,csv
+# 3차 점검 한 묶음 준비: python3 tools/check3/start.py [장수=100]
+# 다음 카드(덱에 많이 쓰인 순 → 번호순, 글이 같은 카드는 대표 1장)를 뽑고, 엔진 "복사본"에만 오류를 몰래 심음. 심은 위치는 채점 전까지 열어 보지 말 것.
+import json,random,os,re,subprocess,glob,csv,sys,shutil,collections
+S=os.path.abspath(os.path.dirname(__file__)+'/../..'); W='/tmp/check3'; M=W+'/mut'; N=int(sys.argv[1]) if len(sys.argv)>1 else 100
+shutil.rmtree(W,ignore_errors=True); os.makedirs(M); shutil.copytree(S+'/engine',M+'/engine'); shutil.copytree(S+'/tools',M+'/tools'); os.symlink(S+'/data',M+'/data')
 rnd=random.Random(int.from_bytes(os.urandom(8),'big'))
-S='/home/claude/myfa'; M='/tmp/bt/mut'
 C=json.load(open(S+'/engine/data/cards.json')); E=json.load(open(M+'/engine/data/effects.json'))
 R={list(r.values())[0]:r for r in csv.DictReader(open(S+'/data/cards_full.csv',encoding='utf-8-sig'))}
-seen=set(json.load(open('/tmp/s200/rank.json'))[:917])|set(open('/tmp/s100/ids.txt').read().split())|set(open('/tmp/s200/ids.txt').read().split())
-ok=[i for i in C if C[i]['t'] in 'UMIE' and i in R and i not in seen and len((R[i]['효과문']+R[i]['능력_규칙설명']).strip())>8]
-pick=[]
-for t,n in (('M',31),('U',27),('I',12),('E',10)): pick+=rnd.sample([i for i in ok if C[i]['t']==t],n)
+done={r['번호'] for r in csv.DictReader(open(S+'/data/effects/점검3차_기록.csv'))}
+cnt=collections.Counter()
+def walk(o):
+    if isinstance(o,str): cnt[o]+=o in C
+    elif isinstance(o,list):
+        if len(o)==2 and isinstance(o[0],str) and o[0] in C and isinstance(o[1],int): cnt[o[0]]+=o[1]
+        else: [walk(v) for v in o]
+    elif isinstance(o,dict):
+        for k,v in o.items():
+            if k in C and isinstance(v,int): cnt[k]+=v
+            else: walk(v)
+walk(json.load(open(S+'/engine/data/decks.json')))
+key=lambda i:(C[i]['t'],C[i].get('sk') or '',re.sub(r'[\s/.,]','',R[i]['효과문']+R[i]['능력_규칙설명']))
+order=sorted((i for i in C if C[i]['t'] in 'UMIE' and i in R),key=lambda i:(-cnt[i],i))
+seen={key(i) for i in done if i in R}; pick=[]; same=collections.defaultdict(list)
+for i in order: same[key(i)].append(i)
+for i in order:
+    k=key(i)
+    if len(k[2])<4 or k in seen: continue
+    seen.add(k); pick.append(i)
+    if len(pick)==N: break
 def act(ids):
-    r=subprocess.run(['node','/tmp/bt/active.mjs',M,*ids],capture_output=True,text=True)
+    r=subprocess.run(['node',S+'/tools/check3/active.mjs',M,*ids],capture_output=True,text=True)
     return json.loads(r.stdout) if r.returncode==0 else None
 base=act(pick)
 def mutrow(i):
@@ -87,7 +107,7 @@ for i in pick:
             open(f,'w').write(s)
     if not done: skipped.append(i)
 json.dump(E,open(M+'/engine/data/effects.json','w'),ensure_ascii=False,separators=(',',':'))
-json.dump({'planted':planted,'skipped':skipped},open('/tmp/bt/.secret.json','w'),ensure_ascii=False,indent=1)
-rnd.shuffle(pick); json.dump(pick,open('/tmp/bt/pick.json','w'))
-a=act(pick); assert a and 30<=len(planted)<=55
-print('심기 끝 (개수·위치 비공개)')
+json.dump({'planted':planted,'skipped':skipped},open(W+'/.secret.json','w'),ensure_ascii=False,indent=1)
+json.dump({'pick':pick,'same':{i:[j for j in same[key(i)] if j!=i] for i in pick}},open(W+'/pick.json','w'),ensure_ascii=False)
+assert act(pick)
+print('준비 끝:',len(pick),'장. 글 보기: python3 tools/check3/show.py 0 30')
