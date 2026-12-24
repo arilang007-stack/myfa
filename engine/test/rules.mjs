@@ -5537,4 +5537,13 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const n = () => skillRows(S, u, ['on_destroy']).length;
   const a = n(); u.noAbility = true; eq('전야 능력 제거 뒤 커즈드밀 없음', [a, n()], [1, 0]); }
 
+// 12-24 묶음 검사: 조롱·제압은 이미 죽을 상대를 HP 1로 살리지 않음, 실드어택은 DP 차이의 크기, 코인양도는 같은 배틀의 다음 싸움부터
+{ const E = JSON.parse(fs.readFileSync(new URL('../data/effects.json', import.meta.url)));
+  const go = (id, me, foes, ids = [id]) => { const S = setup(); S.cards = { ...T, [id]: { ...T.U, n: id, eq: ['장비'], st: me }, W: { ...T.U, eq: ['장비'], coin: '+C2 / 0 / +C1', st: '2 / 0 / 60' } }; foes.forEach((st, i) => { S.cards['F' + i] = { ...T.U, eq: ['장비'], st }; });
+    S.effects = Object.fromEntries([[id, E[id].map(r => [...r])]]); initCards(S.cards, S.effects); return S; };
+  for (const id of ['U04709', 'U02048']) { const S = go(id, '5 / 0 / 9', ['1 / 1 / 2']); put(S, 0, id, 0); act(S, { t: 'ready' }); put(S, 1, 'F0', 0); act(S, { t: 'ready' }); eq(id + ' 처치한 상대는 살아나지 않음', S.players[1].field[0], null); }
+  { const S = go('U05904', '5 / 1 / 9', ['0 / 3 / 9']); put(S, 0, 'U05904', 0); act(S, { t: 'ready' }); put(S, 1, 'F0', 0); act(S, { t: 'ready' }); eq('아크엔젤 실드어택: 상대 DP가 높아도 차이만큼', S.log.find(e => e.e === 'hit').dmg, 4); }
+  { const S = go('U02408', '0 / 0 / 1', ['9 / 0 / 9', '3 / 0 / 9']); put(S, 0, 'F0', 0); put(S, 0, 'F1', 1); act(S, { t: 'ready' }); put(S, 1, 'U02408', 0); put(S, 1, 'W', 1); act(S, { t: 'ready' }); eq('코인양도: 다음 싸움에서 코인 3개', S.log.filter(e => e.e === 'coin').map(e => e.d.f.length)[1], 3); }
+  eq('그림에만 적힌 기술 12장', ['U05295', 'U05299', 'U05303', 'U05307', 'U05311', 'U05315', 'U05319', 'U05775', 'U05776', 'U05777', 'U05779', 'U01328'].filter(k => !E[k].some(r => r[0] === 'on_attack')), []); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

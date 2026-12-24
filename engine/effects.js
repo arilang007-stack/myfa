@@ -1138,9 +1138,11 @@ function combatOp(trigger, target, op, value, dur, d0) {
     }
     const v = parseStatValue(value);
     if (v) return { phase: 'pre', run: (c, u, H) => {
+      const dying = target !== 'self' && v.hp && v.hp.op === '=' && H.stat(u, 'hp') <= 0 && !hpProtected(u);   // 이미 죽을 상대는 HP=1로 살아나지 않음(조롱공격 12-18 확정, 제압 계열도 같게)
       if (v.hp && v.hp.op === '=' ) c.fx.lost.set(u, Math.max(0, H.stat(u, 'hp') - v.hp.v));   // 광분·조롱: 감소한 HP 기억
       if (v.dp && v.dp.op === '=') { (c.fx.lostDp = c.fx.lostDp || new Map()).set(u, Math.max(0, H.stat(u, 'dp') - v.dp.v)); }   // 3-23: 머슈르멘트(바뀐 DP가 줄어든 만큼 기억)
       for (const k in v) {
+        if (k === 'hp' && dying) continue;
         if (k === 'dp' && v[k].op === '=' && v[k].v === 0 && H.stat(u, 'dp') < 0 && shieldBreak(c.S).has(effId)) continue;   // 방패파괴: 음수 DP는 그대로(12-17 확정)
         mod(H, u, k, v[k].v, v[k].op === '=', dur);
       }
@@ -1187,7 +1189,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     else if (/^damage=(\+\(감소한 HP|\+\(자신의 감소한 HP|자신 HP 감소량|\+\(공격 전 HP-1\))/.test(value)) f = c => c.fx.lost.get(c.me) || 0;   // 광분
     else if (/코인 수 차이|abs\(자신 코인 수-상대 코인 수\)/.test(value)) f = c => Math.abs(coinCount(c.me.coin) - coinCount(c.foe.coin));   // X00410 확정
     else if (/자신 DP만큼/.test(value)) f = (c, H) => Math.max(0, H.stat(c.me, 'dp'));
-    else if (/DP 수치 차이/.test(value)||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산'||value==='damage=+(DP 차이);filter=피해량 가산'||value==='damage=+(value=적DP-자신DP);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
+    else if (/DP 수치 차이/.test(value)||value==='damage=+(자신 DP-상대 DP);filter=피해량 가산'||value==='damage=+(자신과 상대의 DP 차이);filter=피해량 가산'||value==='damage=+(DP 차이);filter=피해량 가산'||value==='damage=+(value=적DP-자신DP);filter=피해량 가산') f = (c, H) => Math.abs(H.stat(c.me, 'dp') - H.stat(c.foe, 'dp'));
     else if(['damage=+(턴 일의 자리 수만큼 추가 데미지);filter=피해량 가산','damage=+(Turn의 1의 자리수);filter=피해량 가산'].includes(value))f=c=>c.S.turn%10;
     else if(value==='damage=+(상대 무소울 수만큼 AP 추가);filter=피해량 가산')f=c=>c.foe?soulsOf(c,c.foe).w:0;
     else if(value==='damage=+(적군 유닛 Kill 수만큼);filter=피해량 가산')f=c=>Math.max(0,c.foe?.kills||0);
@@ -1227,7 +1229,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
   }
   if (op === 'modify_coin' && /^coin=\+\d+$/.test(value)) {   // 3-22: 코인 개수 +N(그 턴만, 코인이 없는 능력치는 그대로) — 하이파(자신 파괴시 다음 유닛)
     const n = +value.slice(6);
-    return { phase: 'pre', run: (c, u) => { const o = u.stCoin || { ap: 0, dp: 0, hp: 0 }; u.stCoin = { ap: o.ap + n, dp: o.dp + n, hp: o.hp + n }; synergy(c.S, null); } };
+    return { phase: 'pre', run: (c, u) => { const o = u.stCoin || { ap: 0, dp: 0, hp: 0 }; u.stCoin = { ap: o.ap + n, dp: o.dp + n, hp: o.hp + n }; battleCoin(c.S, u, n); synergy(c.S, null); } };
   }
   if (op === 'no_counterattack') return { phase: 'pre', run: c => { c.fx.noCounter = true; } };
   if (op === 'reduce_damage_taken') {
@@ -2162,6 +2164,13 @@ function itemPartnerPlan(row){
   return ps?{item,ps}:null;
 }
 const isPartner = (S, u, ps) => { const cd = S.cards[u.card.id]; return ps.some(([n, rk]) => cd.n === n && (!rk || cd.rk === rk)); };
+// 전투 중에는 synergy가 다시 계산하지 않으므로, 전투 중에 늘어난 코인 개수는 여기서 바로 반영(코인양도 등)
+function battleCoin(S, u, n) {
+  if (!S.inBattle) return;
+  u.coinAdd = u.coinAdd || { ap: 0, dp: 0, hp: 0 };
+  for (const k of STATS) u.coinAdd[k] += n;
+  u.coinEff = Object.fromEntries(STATS.map(k => [k, u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? u.coin[k].n + u.coinAdd[k])) } : null]));
+}
 export function synergy(S, H) {
   initCards(S.cards,S.effects);
   if (S.inBattle) return;                                         // 전투 중에는 상성·오라를 다시 계산하지 않음: 주는 쪽이 죽어도 그 전투 턴은 유지(사용자 12-18)
@@ -2873,7 +2882,7 @@ function fireStatus(S, H, u, s) {
     if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
     if (D.rate) add('rate', D.rate);
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
-    if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; synergy(S, null); }
+    if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; battleCoin(S, u, D.coinN); synergy(S, null); }
     if (D.skill) grantSkill(S, H, u, D.skill, 'n_turns:1', null);
     if (D.fn) D.fn({ S, H, u, s, add });
     if (D.ability) u.eqOv = [D.ability];

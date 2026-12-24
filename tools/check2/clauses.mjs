@@ -55,8 +55,8 @@ export const CLAUSES = [
         if (!o2.length) return [[`상성 ${m[1]}→${m[2]}`, []]]; out.push(...o2); } finally { e.cards[q] = keep; } } }
     return [[`상성 ${m[1]}→${m[2]}`, out]]; } },
   { re: /[▶☆]?\s*상성효과 ?:?\.?/, types: 'U' },
-  { name: '성장', types: 'U', re: /▶ 성장 유닛 : (\d)턴 ?째 정해진 아이템 장착\.\s*▶ 장착아이템 : ([가-힣]+) ?: ?[●○]*,? ?(?:만능|야수|장비|마법)?,? ?([가-힣]+공격)?,? ?([^\n▶]+?)\.?(?=\n|▶|$)/, run: (m, e) => {
-    const k = +m[1], w = m[4].split('/').map(s => +s.trim()), out = [], W = { ap: w[0], dp: w[1], hp: w[2] };
+  { name: '성장', types: 'U', re: /▶ 성장 유닛 : (\d)턴 ?째 정해진 아이템 장착\.\s*▶ 장착아이템 : ([가-힣]+) ?: ?[●○]*,? ?(?:(?:만능|야수|장비|마법)\/?)*,? ?([가-힣]+공격)?,? ?([^\n▶]+?)\.?(?=\n|▶|$)/, run: (m, e) => {
+    const k = +m[1], seg = m[4].split(','), w = seg[0].split('/').map(s => +s.trim()), out = [], rest = seg.slice(1).join(','), pc = rest.match(/([+-]\d+)%/), W = { ...delta(rest), ap: w[0], dp: w[1], hp: w[2], rate: pc ? pc[1] / 100 : 0 };
     const go = (t0, n, id) => withX(e, { up: 0 }, () => { const S = e.scene({ turn: t0, F: [[], []] }); e.place(S, 0, { id, old: false }, 0); for (let i = 0; i < n; i++) e.turn(S); return e.unit(S, S.players[0].field[0]); });
     for (const [t0, n, on] of [[k - 1, 0, 0], [k - 1, 1, 1], [k - 2, 1, 0], [k - 2, 2, 1], [k, 0, 1], [k + 2, 0, 1]]) { if (t0 < 1) continue; const a = go(t0, n, twin(e, { up: 0 })), b = go(t0, n, e.id); if ((b.item === m[2]) !== !!on) out.push(`${t0}턴 소환 ${n}턴 뒤: 아이템 ${b.item || '없음'}`); else out.push(...cmpD(a, b, on ? W : {}, `${t0}턴 소환 ${n}턴 뒤 `)); }
     if (m[3] && m[3] !== e.b.특수기술) { const it = e.byName(m[2], 'I')[0]; const a = withX(e, { up: 0, st: '4 / 1 / 9', coin: '0 / 0 / 0' }, () => { const S = e.scene({ turn: k + 2, F: [[], [e.d({ st: '3 / 0 / 9' })]] }); e.place(S, 0, { id: e.id, old: false }, 0); S.log.length = 0; e.turn(S); return S.first.F; }); if (m[3] === '석화공격') { if (a[1][0].ap !== 0 || a[1][0].dp !== 1) out.push('석화공격이 안 됨'); } else out.push('아이템 기술 ' + m[3] + ' 싸움 확인 못 함'); }
@@ -82,6 +82,8 @@ const nm = L => L.map(u => u && (u.n || 'M:' + u.M));
 const RX = /^[\s\S]*$/;
 export const SPECIAL = {
   U07719: { sk: '일반공격', re: /(?!)/ },
+  // DB 특수기술 칸은 카드 글(장착 아이템·상태 설명)에서 온 값이고, 카드 그림에는 기술 이름이 없음 = 일반공격
+  ...Object.fromEntries('U05773 U05778 U05808 U05809 U05813 U03177 U07718 U07720 U07721 U07722 U07723 U07724 U06672 U06673 U06674 U06675 U06676 U06677 U06678 U08274 U08275 U08276 U08277'.split(' ').map(k => [k, { sk: '일반공격', re: /(?!)/ }])),
   U05196: { name: '님블스피어 섀도우', re: RX, run: (m, e) => { const out = [], r = e.d({ race: e.x.race, st: '1 / 0 / 5' }), z = e.d({ st: '1 / 0 / 5' });
     for (const [L, n] of [[[r, r, z], 2], [[z], 0], [[r], 1]]) withX(e, {}, () => { const S = e.scene({ F: [[e.id, ...L], []] }), a = e.snap(S).F[0][0]; cost(out, '펌핑 1번째', shadow(e, S, 0), 2, 2); out.push(...cmpD(a, e.snap(S).F[0][0], { ap: n, hp: n }, `같은 종족 ${n}: `)); cost(out, '펌핑 2번째', shadow(e, S, 0), 3, 3); });
     withX(e, {}, () => { const S = e.scene({ F: [[e.id, z, z], []] }), a = e.snap(S).F[0]; cost(out, '오라', shadow(e, S, 1), 3, 3); const b = e.snap(S).F[0]; out.push(...cmpD(a[0], b[0], {}, '오라 자신 '), ...cmpD(a[1], b[1], { ap: 1, dp: 1, hp: 1 }, '오라 대상 '), ...cmpD(a[2], b[2], {}, '오라 둘째 ')); }); return [['섀도우 2개', out]]; } },
