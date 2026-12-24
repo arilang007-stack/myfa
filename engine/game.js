@@ -427,6 +427,7 @@ function fireMagic(S, P, m) {
   delete S.stageBoost; delete S.physToHp;
   if (!--S.casting) for (const Q of S.players) for (let i = 0; i < Q.field.length; i++) if (Q.field[i]?.kind === 'X') Q.field[i] = null;
   const at = P.field.indexOf(m); if (at >= 0) { P.field[at] = null; P.grave.push(m.card); }
+  if (S.inBattle) compact(S);
   magicUsed(S, hooks(S), P.i, m.card);
 }
 // 효과 실행기에 넘기는 도구
@@ -498,14 +499,29 @@ function fireBoth(S, A, x, D, y) {
   if (y.lv < x.lv) list.reverse();
   for (const [P, m] of list) if (P.field[m.slot] === m && !m.acted) fireMagic(S, P, m);   // 먼저 발동한 마법이 상대 마법을 파괴했거나 행동불능으로 만들었으면 발동 안 함(3-10)
 }
+// 필드에 빈자리가 생기면 뒤 카드가 앞으로 당겨짐(매뉴얼, 12-25 원작 확인). 인첸트는 칸에 붙어 있어 움직이지 않음
+function compact(S) {
+  if (S.casting || S.opt.fixed) return;                          // fixed: 빈칸을 둔 채 확인하는 시험용
+  for (const P of S.players) {
+    const F = P.field, L = F.filter(Boolean); if (F.slice(0, L.length).every(Boolean)) continue;
+    for (let i = 0; i < F.length; i++) { F[i] = L[i] || null; if (F[i]) F[i].slot = i; }
+  }
+  if (S.window) S.windowSlot = S.window.slot;
+}
 function battle(S) {
+  compact(S);
   synergy(S, hooks(S));                                           // 전투 직전에 오라·상성을 한 번 더 계산
   enchantStart(S);
   ev(S, { e: 'phase', phase: 'battle' });
   const A = S.players[S.attacker], D = S.players[other(S.attacker)], rate = S.opt.coinRate;
-  for (let s = 0; s < S.opt.slots; s++) {
+  // 차례: 이미 지나간 카드들 바로 다음 칸. 앞 카드가 사라져 당겨지거나 뒤로 옮겨져도 건너뛰거나 두 번 하지 않음
+  const next = L => { let n = -1; for (const x of L.slice(0, -1)) n = Math.max(n, A.field.indexOf(x)); return n + 1 + (L.length && A.field[n + 1] === L.at(-1) ? 1 : 0); };
+  let past = [];
+  for (let s = 0; s < S.opt.slots; compact(S), s = S.opt.fixed ? s + 1 : next(past)) {
+    past = A.field.slice(0, s + 1);
     const u = A.field[s];
-    if (!u || u.acted) continue;
+    if (!u) { if (S.opt.fixed) continue; break; }
+    if (u.acted) continue;
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
       if (!timingOk(Ct(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
       const y = held(S, D) || defFront(S, D);
@@ -515,14 +531,14 @@ function battle(S) {
     if (u.kind !== 'U') continue;
     let d = held(S, D) || defFront(S, D);
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
-    if (A.field[s] !== u || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
+    if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
       if (checkLife(S)) return; continue;
     }
     fight(S, A, u, D, d, rate);
-    if (A.field[s] === u) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
+    if (alive(S, u)) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
   }
   S.window = null;
   ev(S, { e: 'phase', phase: 'battleEnd' });

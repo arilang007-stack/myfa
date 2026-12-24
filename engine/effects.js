@@ -5880,8 +5880,8 @@ COND_RULES.unshift(
   [/^(적군필드유닛수=1객귀|2~3원귀|4~5혼백)$/, () => Ck(() => true)],   // 3-24: 동티(설명 문구, 값 쪽에서 고름)
   [/^아군필드에(\S+)존재$/, m => Ck(c => fieldU(c.me).some(u => c.S.cards[u.card.id].n === m[1]))],   // 3-24: 트릭스터(엔젤릭아머 등 이름이 있는 아군 필드 유닛)
   [/^아군·적군핸드카드수합=(\d+)$/, m => Ck(c => handCount(c.me) + handCount(c.foe) === +m[1])],   // 3-24: 대환란의징조
-  // 3-23 매직인플렉션: 양 진영 필드 마법 수 ≥ 양 진영 필드 유닛 수. 사용자 확정 12-19: 지금 발동하는 자기 자신도 마법 1장으로 센다(발동 때는 이미 필드에서 소각장으로 가 있어서 +1)
-  [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) + (c.S.cards[c.src] && c.S.cards[c.src].t === 'M' ? 1 : 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
+  // 3-23 매직인플렉션: 양 진영 필드 마법 수 ≥ 양 진영 필드 유닛 수. 사용자 확정 12-19: 지금 발동하는 자기 자신도 마법 1장으로 센다(효과 중에는 아직 필드에 있음)
+  [/^양진영필드마법카드수(≥|>=)양진영필드유닛수$/, () => Ck(c => c.S.players.reduce((n, P) => n + P.field.filter(x => x && x.kind === 'M').length, 0) >= c.S.players.reduce((n, P) => n + fieldU(P).length, 0))],
   // 3-23 펭귄체인지: 적 필드 첫 유닛 레벨 > 아군 필드 첫 펭귄 종족 유닛 레벨(펭귄이 없으면 조건 불충족, Claude 판단)
   [/^적대상레벨>아군필드펭귄유닛1레벨$/, () => Ck(c => { const a = fieldU(c.foe)[0], b = fieldU(c.me).find(u => cdOf(c, u).race === '펭귄'); return !!a && !!b && a.lv > b.lv; })],
   [/^앞행에서파괴한유닛복사$/, () => ({ step: true, check: c => c.step.ok && c.step.killed > 0 && !!c.step.kid })],   // 3-23 분신술

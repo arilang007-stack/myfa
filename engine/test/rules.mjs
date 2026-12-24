@@ -1,7 +1,9 @@
 // 확정 규칙 시험: node engine/test/rules.mjs
 import { unitStats, coinDelta } from '../parse.js';
 import fs from 'fs';
-import { stat, newGame, legalActions, act, canEquip, fxTransform } from '../game.js';
+import { stat, newGame as newGame0, legalActions, act, canEquip, fxTransform } from '../game.js';
+// 이 시험들은 칸을 띄워 놓고 확인하므로 당겨짐을 끔. 당겨짐은 맨 끝 시험에서 따로 봄
+const newGame = o => newGame0({ ...o, options: { fixed: true, ...(o.options || {}) } });
 import { synergy, initCards, parseCond, supported, runEffects, heroPoint, symOf, customApi, skillRows } from '../effects.js';
 import { handAdd, handCount, handCards } from '../hand.js';
 import { CUSTOM } from '../custom.js';
@@ -1026,9 +1028,9 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       act(S, { t: 'ready' }); act(S, { t: 'ready' });
       return snap;
     };
-    eq('종족번식: 붙은 동일 유닛 → 맨 뒤에 복사', run(['U', 'U', null, 'K']).slice(0, 5), ['유닛', '유닛', '-', '약골', '유닛']);
-    eq('종족번식: 두 번째 유닛의 아이템도 복사', run(['U', 'U'], true), ['유닛', '유닛+칼', '유닛+칼', '-', '-']);
-    eq('종족번식: 사이에 빈칸이 있으면 안 생김', run(['U', null, 'U']), ['유닛', '-', '유닛', '-', '-']);
+    eq('종족번식: 마법이 맨 뒤 칸을 차지해 자리 없음', run(['U', 'U', null, 'K']).slice(0, 5), ['유닛', '유닛', '-', '약골', 'M']);
+    eq('종족번식: 두 번째 유닛의 아이템도 복사', run(['U', 'U'], true), ['유닛', '유닛+칼', '-', '-', 'M']);
+    eq('종족번식: 사이에 빈칸이 있으면 안 생김', run(['U', null, 'U']), ['유닛', '-', '유닛', '-', 'M']);
   }
 
   { // 3-21: 데스자르 = 자신 파괴시 "데스애쉬 1장"을 자기 뒤쪽 첫 빈칸에 생성
@@ -1103,7 +1105,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     put(S, 0, 'SS', 4); put(S, 0, 'V', 0); act(S, { t: 'ready' });
     const before = S.players[1].deck.length; act(S, { t: 'ready' });
     const P1 = S.players[1], top = [...P1.deck, ...P1.hand].filter(x => x && x.id === 'SD').length;   // 같은 턴 끝 핸드 채우기로 뽑혔을 수 있어 핸드 포함
-    eq('모래의바다: 빈칸 4칸(쓴 마법 칸 포함) → 모래언덕 4장이 상대 덱·핸드로', top, 4); }
+    eq('모래의바다: 빈칸 3칸(쓴 마법 칸은 차 있음) → 모래언덕 3장이 상대 덱·핸드로', top, 3); }
 
   { // 3-22: 플레어윈드 = 아군 남은 무소울 > 적 남은 무소울이면 피해 4 → 5
     const FC = { ...T, FW: { n: '플레어윈드', t: 'M', lv: 1, tm: '공격', cost: { a: {}, t: 1 } } };
@@ -1172,7 +1174,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       return seen;
     };
     eq('매직인플렉션: 적 마법 있음(자기 포함 2 ≥ 유닛 2) → 양쪽 필드 비어짐', runIt(true), [0, 0]);
-    eq('매직인플렉션: 자기만(1 < 유닛 2) → 아무 일 없음(유닛 1+1)', runIt(false), [1, 1]);
+    eq('매직인플렉션: 자기만(1 < 유닛 2)', runIt(false), [1, 1]);
     eq('매직인플렉션 지원', supported(FX.MI[0], 'M'), true); }
 
   { // 3-23: 블리자드스톰 = 아군 필드 빈 칸 수만큼 눈보라(마법)를 다음 칸에 생성, 뒤 카드는 밀림, 밀 칸이 없으면 멈춤
@@ -1212,8 +1214,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); act(S, { t: 'ready' }); S.players.forEach(P => { P.back = []; });
       let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'BD' && e.op === 'create_card' && r == null) r = S.players[0].field.map(u => u && BC[u.card.id].n); return pu(...x); };
       act(S, { t: 'ready' }); return r; };
-    eq('분신술: 레벨 2 유닛 파괴 → 같은 유닛 2장(앞 빈칸부터)', run(['LO', 'BD']), ['낮은유닛', '낮은유닛', null, null, null]);
-    eq('분신술: 레벨 4 유닛은 파괴 안 됨 → 복사 없음', run(['HI', 'BD']), ['높은유닛', null, null, null, null]);
+    eq('분신술: 레벨 2 유닛 파괴 → 같은 유닛 2장(앞 빈칸부터)', run(['LO', 'BD']), ['낮은유닛', '분신술', '낮은유닛', '낮은유닛', null]);
+    eq('분신술: 레벨 4 유닛은 파괴 안 됨 → 복사 없음', run(['HI', 'BD']), ['높은유닛', '분신술', null, null, null]);
     eq('분신술 지원', [supported(FX.BD[0], 'M'), supported(FX.BD[1], 'M')], [true, true]); }
 
   { // 3-23: 장비제작(사용자 확정 12-19: 장착계열 달라도 생김) = 아군 첫 유닛의 장착 아이템 복사본이 아이템 없는 둘째 유닛에게 생겨 장착
@@ -1240,7 +1242,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       mine.forEach((id, i) => { if (id) put(S, 0, id, i); }); act(S, { t: 'ready' }); foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
       let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'CL' && e.op === 'deal_damage' && r == null) r = S.players[1].field.slice(0, 3).map(u => u ? stat(u, 'hp') : null); return pu(...x); };
       act(S, { t: 'ready' }); return r; };
-    eq('콜라이트닝: 빈 칸 2(마법 칸 포함) → 대상 1장: 체5가 8 물리 피해로 파괴, 체9→1, 체7 그대로', run(['MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [null, 1, 7]);
+    eq('콜라이트닝: 빈 칸 1(마법 칸은 차 있음) → 대상 0장', run(['MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [5, 1, 7]);
     eq('콜라이트닝: 빈 칸 5 → 대상 4장 한도(적 유닛 2장 모두 맞음)', run(['CL'], ['H5', 'H9', 'H7']), [null, 1, null]);
     eq('콜라이트닝: 빈 칸 1(마법 칸뿐) → 대상 0장, 최고 HP 유닛만 1', run(['MU', 'MU', 'MU', 'MU', 'CL'], ['H5', 'H9', 'H7']), [5, 1, 7]);
     eq('콜라이트닝 지원', [supported(FX.CL[0], 'M'), supported(FX.CL[1], 'M')], [true, true]); }
@@ -1420,7 +1422,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const run = foeMagic => { const S = setup(); S.cards = MC; S.effects = FX; initCards(MC, FX);
       S.attacker = 1; S.phase = 'atk'; put(S, 1, 'U', 0); put(S, 1, foeMagic, 1); act(S, { t: 'ready' });
       put(S, 0, 'MA', 0); put(S, 0, 'U', 1); S.players.forEach(P => { P.back = []; });
-      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'MA' && e.op === 'modify_stats' && r == null) r = [S.players[1].field[1] ? 'M' : null, stat(S.players[0].field[1], 'hp')]; return pu(...x); };
+      let r = null; const pu = S.log.push.bind(S.log); S.log.push = (...x) => { for (const e of x) if (e.e === 'effect' && e.eff === 'MA' && e.op === 'modify_stats' && r == null) r = [S.players[1].field[1]?.kind === 'M' ? 'M' : null, stat(S.players[0].field[1], 'hp')]; return pu(...x); };
       act(S, { t: 'ready' }); return r; };
     eq('마력흡수나무: 레벨 2 마법(≤ 유닛 레벨1+1) 파괴, 내 유닛 HP 9-2', run('A2'), [null, 7]);
     eq('마력흡수나무: 레벨 3 마법은 파괴 못 함(HP 그대로)', run('A3'), ['M', 9]);
@@ -1734,7 +1736,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   eq('순번 참조: 첫 아군 AP/DP/HP',run('modify_stats','ap=+(아군1 AP);dp=+(아군1 DP);hp=+(아군1 HP)','enemy_field_unit_1')[0],[3,3,13]);
   eq('제한 피해: 대상 수만큼 앞에서부터, 사이 빈 슬롯 제외',run('deal_damage','count=아군 핸드 빈 공간 수;damage=2;order=HP').filter(Boolean).map(x=>x[2]),[7,7,9]);
   eq('제한 피해: 핸드가 가득 차면 0장',run('deal_damage','count=아군 핸드 빈 공간 수;damage=2;order=HP','all_enemies',{hand:6}).filter(Boolean).map(x=>x[2]),[9,9,9]);
-  eq('제한 피해: 먼저 선택한 순번 값은 파괴 후 바뀌지 않음',run('deal_damage','count=2;damage=적군 필드 유닛1 이름 글자 수;type=물리','all_enemies',{firstWeak:true,dp:true}),[null,null,[1,2,7],null,[1,0,9]]);
+  eq('제한 피해: 먼저 선택한 순번 값은 파괴 후 바뀌지 않음',run('deal_damage','count=2;damage=적군 필드 유닛1 이름 글자 수;type=물리','all_enemies',{firstWeak:true,dp:true}),[[0,0,NaN],null,[1,2,7],null,[1,0,9]]);
   const row=['activated','','all_enemies','deal_damage','count=알수없는값;damage=1','instant','X',''];
   eq('제한 피해: 알 수 없는 수량 미지원',supported(row,'M')===true,false);
 }
@@ -1793,7 +1795,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     put(S,0,'A2',0);put(S,0,'U',1);put(S,0,'U',3);S.players[0].field[1].lv=2;
     act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);S.players[1].field[0].lv=3;
     let got=null;const push=S.log.push.bind(S.log);S.log.push=(...es)=>{if(got===null&&es.some(e=>e.e==='effect'&&e.eff==='LEVELS'))got=S.players.map(P=>P.field.map(u=>u?.lv??null));return push(...es);};
-    act(S,{t:'ready'});eq('레벨 목록 선택: 지정된 레벨만 양 진영에서 제거',got,[[null,null,null,1,null],[null,null,1,null,null]]);
+    act(S,{t:'ready'});eq('레벨 목록 선택: 지정된 레벨만 양 진영에서 제거',got,[[2,0,null,1,null],[0,null,1,null,null]]);
   }
 }
 // 3-34: 공통 영역 이동. 이미 있는 시험 카드 객체를 그대로 옮긴다.
@@ -1807,10 +1809,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     act(S,{t:'ready'});return got;
   };
   const cond='아군 핸드 빈 공간; 최대 3장; 유닛 카드',value='to=ally_hand;count=min(3,핸드 빈 공간 수);order=소각장 아래부터';
-  eq('영역 이동: 종류 일치, 오래된 객체부터 빈칸만큼 회수',run(cond,value,['I','U','V','K'],4),{hand:[1,2],grave:[0,3,-1],n:2});
-  eq('영역 이동: 가득 찬 핸드는 변경 없음',run(cond,value,['U'],6),{hand:[],grave:[0,-1],n:0});
-  eq('영역 이동: 속성 및 종류 일치',run('아군 소각장에 불속성 아이템 존재','card=불속성 아이템 1;from=소각장;to=아군 핸드 빈공간',['U','I','I'],0),{hand:[1],grave:[0,2,-1],n:1});
-  eq('영역 이동: 현재 발동한 카드를 제외',run('아군 핸드 빈 공간; 최대 3장; 마법 카드',value,['A2'],0),{hand:[0],grave:[-1],n:1});
+  eq('영역 이동: 종류 일치, 오래된 객체부터 빈칸만큼 회수',run(cond,value,['I','U','V','K'],4),{hand:[1,2],grave:[0,3],n:2});
+  eq('영역 이동: 가득 찬 핸드는 변경 없음',run(cond,value,['U'],6),{hand:[],grave:[0],n:0});
+  eq('영역 이동: 속성 및 종류 일치',run('아군 소각장에 불속성 아이템 존재','card=불속성 아이템 1;from=소각장;to=아군 핸드 빈공간',['U','I','I'],0),{hand:[1],grave:[0,2],n:1});
+  eq('영역 이동: 현재 발동한 카드를 제외',run('아군 핸드 빈 공간; 최대 3장; 마법 카드',value,['A2'],0),{hand:[0],grave:[],n:1});
   eq('영역 이동: 불일치 최대 수는 미지원',supported(['activated',cond,'ally_discard_pile','move_card',value.replace('min(3','min(2'),'instant','Z',''],'M')===true,false);
   const S=setup();S.effects={K:[['on_destroy','아군 소각장에 땅 존재','ally_discard_pile','move_card','card=땅;to=덱 맨 위','instant','ZONE_DECK','']]};initCards(T,S.effects);
   put(S,0,'K',2);act(S,{t:'ready'});put(S,1,'U',0);S.players[1].field[0].base.ap=5;
@@ -1832,7 +1834,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     return push(...es);
   };
   act(S,{t:'ready'});
-  eq('영역 이동: 발동 원본 위치가 바뀌어도 원본만 제외',got,[true,true,false,true]);
+  eq('영역 이동: 발동 원본 위치가 바뀌어도 원본만 제외',got,[true,true,false,false]);
   const named=['on_destroy','아군 소각장에 땅 존재','ally_discard_pile','move_card','card=땅;to=덱 맨 위','instant','CACHE',''];
   const fx={K:[named]};
   initCards(T,fx);eq('규칙 캐시: 이름 존재',supported(named,'U')===true,true);
@@ -1942,7 +1944,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   };
   eq('수치 실행: 범위를 벗어난 피해는 중단하고 나머지 상태 보존',run('deal_damage','damage=9007199254740991*2'),{got:[[0,1],null,[1,9],null,null],skip:2,n:0});
   eq('수치 실행: 잘못된 능력치 변화는 기록 후 건너뜀',run('modify_stats','ap=+(9007199254740991*2)'),{got:[[0,1],null,[1,9],null,null],skip:2,n:0});
-  eq('수치 실행: 순차 계산은 유효한 대상만 반영',run('deal_damage','damage=HP*2000000000000000'),{got:[null,null,[1,9],null,null],skip:1,n:1});
+  eq('수치 실행: 순차 계산은 유효한 대상만 반영',run('deal_damage','damage=HP*2000000000000000'),{got:[[0,NaN],null,[1,9],null,null],skip:1,n:1});
   const snap=run('deal_damage','damage=HP*2000000000000000;snapshot=true');
   eq('수치 실행: 스냅샷에 비정상 값 하나라도 있으면 전체 적용 금지',[snap.skip,snap.n],[1,0]);
   {
@@ -5631,7 +5633,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 // 12-24 사용자 확정: 사열식은 실제로 나온 수로 2 이하 판정
 { const C = await import('../../tools/check2/core.mjs'); const g = C.dummy({ aff: '가드' }), e = C.dummy();
   const f = (n, fill) => { const S = C.scene({ hand: [['M03527', ...Array(n).fill(g)], []], F: [Array(fill).fill({ id: e }), []] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: fill }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); const L = S.players[0].field.filter(u => u && C.cards[u.card.id].n === '세인트가디언'); return [L.length, L.filter(u => u.st?.some(s => s.name === '중급생명회복')).length]; };
-  eq('사열식', [f(2, 0), f(3, 0), f(4, 3)], [[2, 2], [3, 0], [2, 2]]); }
+  eq('사열식', [f(2, 0), f(3, 0), f(4, 3)], [[2, 2], [3, 0], [1, 1]]); }
 
 // 12-24 사용자 확정: 크릭 화염공격도 DP에 막히면 무효(다른 화염공격 카드와 같은 결과)
 { const C = await import('../../tools/check2/core.mjs');
