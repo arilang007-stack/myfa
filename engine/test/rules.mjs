@@ -5664,4 +5664,10 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('아이템 상성 검게변한바위·각성의열매', [f('U05234', 'I01117'), f('U05202', 'I01152')], [[1, 0, 0], [0, 1, 3]]);
   eq('아이템 상성 천도복숭아·마스터링·천상의은사', [f('U01307', 'I00484'), f('U03008', 'I00670'), f('U01866', 'I01011')], [[1, 0, 0], [2, 0, 0], [1, 0, 1]]); }
 
+// 전투 중에 "코인 수를 N으로" 바꾸면 그 전투에 바로 반영(일확천금·협박)
+{ const C = await import('../../tools/check2/core.mjs');
+  const S = C.scene({ hand: [['M01408'], []], F: [[null, C.dummy({ coin: '+1C2 / 0 / +1C1', st: '2 / 0 / 20' })], [C.dummy({ st: '1 / 0 / 20' })]] }); S.phase = 'atk'; C.act(S, { t: 'magic', h: 0, slot: 0 });
+  let got; const push = S.log.push.bind(S.log); S.log.push = e => { if (!got && e.e === 'coin') got = C.unit(S, S.players[0].field.find(u => u && u.kind === 'U')).c; return push(e); }; C.turn(S);
+  eq('코인 수 5', got, '+1C5/0/+1C5'); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

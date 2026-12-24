@@ -896,7 +896,7 @@ function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'equip_card') { if (/scope=양 진영 장비 유닛/.test(value) && u.item) return; H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'equip_rule') { if (!u.item) H.equip(u, cardArg(value, 'I')); return; }
   if (op === 'change_race') { u.raceOv = value.trim(); H.ev({ e: 'race', p: u.owner, slot: u.slot, race: u.raceOv }); return; }   // 3-19: 영구 종족 변경
-  if (op === 'set_stats' && /^coin=\d+$/.test(value)) { u.stCoinSet = +value.slice(5); synergy(S, null); return; }   // 3-19: 코인 개수를 N으로(그 턴만)   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
+  if (op === 'set_stats' && /^coin=\d+$/.test(value)) { u.stCoinSet = +value.slice(5); battleCoin(S, u, 0); synergy(S, null); return; }   // 3-19: 코인 개수를 N으로(그 턴만)   // 3-17 Claude 판단: 이미 아이템이 있으면 장착 안 함
   if (SYM_OPS.has(op)) { symDo(H, u, op, value, dur, ctx.src); return; }   // 기호(3-11)
   if (op === 'swap_stats' && /^(ap<->dp|AP↔DP)$/.test(value)) {          // 3-23: 어딜리시(AP↔DP 교환, 그 턴만)
     const a = H.stat(u, 'ap'), dd = H.stat(u, 'dp'), d = parseDuration(dur) || { until: 'turn' };
