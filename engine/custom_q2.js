@@ -65,7 +65,7 @@ M.E00680 = { on: x => {
 } };
 
 // ---------- 마법 ----------
-const token = (x, id, def) => { if (!x.S.cards[id]) { const n = def.n.replace(/[SN]$/, ''), b = Object.entries(x.S.cards).find(([k, v]) => k[0] === (def.t || 'U') && k[1] !== '_' && (v.n === def.n || v.n === n))?.[1]; if (b) def = { race: b.race, aff: b.aff, ...def }; } x.S.cards[id] = x.S.cards[id] || { race: '없음', aff: '없음', dp: null, sk: '일반공격', up: 0, ...def }; return id; };
+const token = (x, id, def) => { if (!x.S.cards[id]) { const n = def.n.replace(/[SN]$/, ''), b = Object.entries(x.S.cards).find(([k, v]) => k[0] === (def.t || 'U') && k[1] !== '_' && (v.n === def.n || v.n === n))?.[1]; if (b) def = { race: b.race, aff: b.aff, ...def }; if (def.up == null && def.cost) def = { ...def, up: Math.max(0, def.cost.t - Object.values(def.cost.a || {}).reduce((p, q) => p + q, 0)) }; } x.S.cards[id] = x.S.cards[id] || { race: '없음', aff: '없음', dp: null, sk: '일반공격', up: 0, ...def }; return id; };
 const units = (x, P) => P.hand.filter(c => c && x.card(c).t === 'U');
 const nameOfU = (x, u) => u.nameOv || x.d(u).n;
 
@@ -102,7 +102,7 @@ M.M03334 = x => {
 // 짓궂은운명: 3레벨 이하 금속 유닛 핸드·필드 1장씩 메탈프릭S(이미 메탈프릭S면 무도회가면), 핸드 수가 같으면 공격 시점으로 덱 맨 위에 재생성
 M.M03336 = x => {
   const same = x.me.hand.filter(Boolean).length === x.foe.hand.filter(Boolean).length;
-  const id = token(x, 'T_METALFREAK', { t: 'U', n: '메탈프릭S', at: '금속', lv: 3, cost: { a: { 금속: 1 }, t: 3 }, st: '▲1 / 1 / 6', coin: 'xC3 / 0 / +C2', sk: '치명공격', eq: ['장비'] });
+  const id = token(x, 'T_METALFREAK', { t: 'U', n: '메탈프릭S', aff: '머시너리', at: '금속', lv: 3, cost: { a: { 금속: 1 }, t: 3 }, st: '▲1 / 1 / 6', coin: 'xC3 / 0 / +C2', sk: '치명공격', eq: ['장비'] });
   const fit = (d, lv) => d.at === '금속' && lv <= 3;
   const h = x.me.hand.find(c => c && x.card(c).t === 'U' && fit(x.card(c), c.lvOv ?? x.card(c).lv));
   const f = x.A.find(u => fit(x.d(u), u.lv));
