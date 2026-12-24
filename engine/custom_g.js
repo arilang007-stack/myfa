@@ -130,7 +130,7 @@ export default {
   M00125: x => { const e = x.B[0]; if (e) sym(x, x.B, ['ap'], '★', x.st(e, 'ap')); },
   M00133: x => { for (const u of [...x.A, ...x.B]) x.breakItem(u); },
   M00155: x => { const e = x.B.at(-1); if (!e) return; if (hc(x.foe).length >= x.S.opt.hand) x.kill([e]); else x.toHand([e]); },
-  M00156: x => { const a = x.A[0]; if (a && !a.item) setLv(a, 10); },
+  M00156: x => { const a = x.A[0]; if (a && !a.item) setLv(a, 1); },
   M00160: x => { const s = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (!s) return; const L = x.A.filter(u => u !== s && x.eq(u, '야수')); set(x, L, { ap: x.raw(s, 'ap') }); const sk = x.skill(s); x.coinSet(L, x.coins(s)); x.grant(L, sk); },
   M00165: x => now(x.me, x.A.length * 2, '불'),
   M00166: x => { for (const u of x.A) setLv(u, u.lv + 2); },

@@ -6,7 +6,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -59,7 +59,8 @@ export function canEquip(ucd, icd) {
   if (ucd.eq.includes('만능') || icd.eq.includes('만능')) return true;
   return ucd.eq.some(k => icd.eq.includes(k));
 }
-function ev(S, e) { S.log.push(e); return e; }
+const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 'summon', 'magicMade']);
+function ev(S, e) { S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e; }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
 function openingHand(S, P) {
   // 처음 6장에 LP 1 기본 지형이 없으면 나올 때까지 자동으로 다시 섞어 받음(라이프 감소 없음, 12-18 사용자).
@@ -201,7 +202,8 @@ export function stat(u, k, flips = u.flips) {
   if (k === 'hp') v -= u.dmg;
   if (k === 'ap' && u.apDmg) v -= u.apDmg;                    // 공방체 단계별 데미지로 깎인 AP(3-23)
   if (k === 'dp' && u.dpDmg) v -= u.dpDmg;                    // 방체 단계별 데미지로 깎인 DP
-  for (const m of u.mods) if (m.s === 'sym:' + k) v = m.sym === '★' ? m.v : m.sym === '▲' ? Math.max(v, m.v) : Math.min(v, m.v);   // 효과로 건 기호(3-11): 건 순간의 값 기준
+  let had = bs;                                                 // 이미 기호가 있으면 새 기호는 안 붙고, 그 기호가 허락하는 방향일 때 값만 바뀜(12-25 원작 확인: ▲는 더 클 때만, ▼는 더 작을 때만)
+  for (const m of u.mods) if (m.s === 'sym:' + k) { if (had) { v = applySym(had, v, m.v); continue; } had = m.sym; v = m.sym === '★' ? m.v : m.sym === '▲' ? Math.max(v, m.v) : Math.min(v, m.v); }   // 효과로 건 기호(3-11): 건 순간의 값 기준
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
@@ -421,10 +423,11 @@ function defFront(S, D) {
 }
 function fireMagic(S, P, m) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
-  m.acted = true; S.casting = (S.casting || 0) + 1;
+  m.acted = true; S.casting = (S.casting || 0) + 1; const was = S.castM; S.castM = m;
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
   if (!magicWatch(S, hooks(S), P.i, m.card)) runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
   delete S.stageBoost; delete S.physToHp;
+  S.castM = was;
   if (!--S.casting) for (const Q of S.players) for (let i = 0; i < Q.field.length; i++) if (Q.field[i]?.kind === 'X') Q.field[i] = null;
   const at = P.field.indexOf(m); if (at >= 0) { P.field[at] = null; P.grave.push(m.card); }
   if (S.inBattle) compact(S);
@@ -451,7 +454,7 @@ export function fxTransform(S, u, id, o = {}) {
   if (P.field[u.slot] !== u || CUSTOM[u.card.id]?.noMorph) return;   // noMorph: 다른 카드로 변경되지 않는 유닛
   if (!S.stTick && !(o.since != null && u.seq >= o.since)) {
     if (u.kind === 'U') { u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length; }
-    P.grave.push(u.card); (S.swapped = S.swapped || []).push([u.card, P.i]);
+    const G = swapGrave(S, P); G.push(u.card); (S.swapped = S.swapped || []).push([u.card, G]);
   }
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
@@ -501,7 +504,7 @@ function fireBoth(S, A, x, D, y) {
 }
 // 필드에 빈자리가 생기면 뒤 카드가 앞으로 당겨짐(매뉴얼, 12-25 원작 확인). 인첸트는 칸에 붙어 있어 움직이지 않음
 function compact(S) {
-  if (S.casting || S.opt.fixed) return;                          // fixed: 빈칸을 둔 채 확인하는 시험용
+  if (S.opt.fixed) return;                          // fixed: 빈칸을 둔 채 확인하는 시험용
   for (const P of S.players) {
     const F = P.field, L = F.filter(Boolean); if (F.slice(0, L.length).every(Boolean)) continue;
     for (let i = 0; i < F.length; i++) { F[i] = L[i] || null; if (F[i]) F[i].slot = i; }

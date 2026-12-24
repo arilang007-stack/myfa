@@ -1174,7 +1174,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       return seen;
     };
     eq('매직인플렉션: 적 마법 있음(자기 포함 2 ≥ 유닛 2) → 양쪽 필드 비어짐', runIt(true), [0, 0]);
-    eq('매직인플렉션: 자기만(1 < 유닛 2)', runIt(false), [1, 1]);
+    eq('매직인플렉션: 자기만(1 < 유닛 2)', runIt(false), [2, 1]);
     eq('매직인플렉션 지원', supported(FX.MI[0], 'M'), true); }
 
   { // 3-23: 블리자드스톰 = 아군 필드 빈 칸 수만큼 눈보라(마법)를 다음 칸에 생성, 뒤 카드는 밀림, 밀 칸이 없으면 멈춤
@@ -5615,7 +5615,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 // 12-24 사용자가 준 원문: 로어 마크 비용 ●(자신 속성 1), DP는 ★0. 마크드레인은 오블리비언보다 먼저, 봉인보다 늦게
 { const C = await import('../../tools/check2/core.mjs'); const cost = (id, at) => { const S = C.scene({ F: [[{ id }], [{ id: C.dummy({ st: '2 / ▲3 / 6' }) }]] }); const P = S.players[0]; P.soul = { a: { [at]: 1 }, t: 1 }; S.phase = 'atk';
     const can = C.legalActions(S).some(a => a.t === 'shadow'); if (can) C.act(S, { t: 'shadow', slot: 0, k: 0 }); const u = S.players[1].field[0]; return [can, P.soul.t, C.stat(u, 'ap'), C.stat(u, 'dp'), C.stat(u, 'hp'), u.mods.find(m => m.s === 'sym:dp')?.sym]; };
-  for (const [id, at] of [['U08403', '암흑'], ['U08404', '불'], ['U08405', '물'], ['U08406', '숲'], ['U08407', '금속'], ['U08408', '대지'], ['U08409', '빛']]) eq('로어 마크 ' + id, cost(id, at), [true, 0, 2, 0, 6, '★']);
+  for (const [id, at] of [['U08403', '암흑'], ['U08404', '불'], ['U08405', '물'], ['U08406', '숲'], ['U08407', '금속'], ['U08408', '대지'], ['U08409', '빛']]) eq('로어 마크 ' + id, cost(id, at), [true, 0, 2, 3, 6, '★']);
   eq('로어 마크는 다른 속성 소울로 못 씀', cost('U08403', '불')[0], false);
   const S = C.scene({ F: [[{ id: 'U07081' }], [{ id: 'U08409' }]] }), d = S.players[1].field[0], b = C.stat(d, 'ap'); d.mods.push({ s: 't', until: 'perm' }); d.mods.push({ s: 'hp', d: 40, until: 'perm' }); S.phase = 'atk'; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' });
   eq('마크드레인은 오블리비언보다 먼저', [C.stat(d, 'ap') - b, d.st.some(s => s.name === '중급망각')], [2, true]); }
