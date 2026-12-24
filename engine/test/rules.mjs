@@ -3729,13 +3729,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['M00249','M01195','M00894','M00938','M01209'];
-  const S=setup();S.cards={...T,U:{...T.U,lv:2},UNI:{...T.U,n:'유니콘'},DR:{...T.U,n:'화룡'},ROOT:{...T.U,n:'루트포레스트'},CALL:{...T.A2,n:'신의외침'},W:{...T.L,at:'물'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  const S=setup();S.cards={...T,U:{...T.U,lv:2},UNI:{...T.U,n:'유니콘'},DR:{...T.U,n:'화룡'},ROOT:{...T.U,n:'루트포레스트'},CALL:{...T.A2,n:'신의외침'},W:{...T.L,at:'불'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv};return p.field[slot];}};
   const fire=(id,slot=0)=>runEffects(S,H,id,0,['activated'],{src:id,mslot:slot});
   P.back.push(card('L'));fire(ids[0]);eq('114 지형 더 많으면 불발',P.field[1],null);
   P.back.pop();fire(ids[0]);eq('114 유니콘 다음 위치',P.field[1]?.card.id,'UNI');
-  P.back=Array.from({length:9},()=>card('W'));fire(ids[1]);eq('114 물 지형9 화룡 맨 뒤',P.field[2]?.card.id,'DR');
-  H.summon(Q,'U',0,{});P.hand=Array.from({length:6},()=>card('I'));Q.hand=[card('I'),card('I'),card('I'),card('I'),null,null];fire(ids[2]);eq('114 핸드 빈칸2 복사',[P.field[3]?.card.id,P.field[3]?.acted],['U',false]);
+  P.back=Array.from({length:9},()=>card('W'));fire(ids[1]);eq('114 불 지형9 화룡 맨 뒤(12-25 원작)',P.field.findLast(Boolean)?.card.id,'DR');
+  H.summon(Q,'U',0,{});P.hand=Array.from({length:6},()=>card('I'));Q.hand=[card('I'),card('I'),card('I'),card('I'),null,null];fire(ids[2]);{const w=P.field.find(x=>x?.card.id==='U');eq('114 핸드 빈칸2 복사',[w?.card.id,w?.acted],['U',false]);}
   P.field.fill(null);Q.field[1]={kind:'M',card:card('A3'),lv:3,slot:1,owner:1};fire(ids[3]);eq('114 마법 레벨3 두 장 다음 위치',P.field.slice(1,3).map(x=>x?.card.id),['ROOT','ROOT']);
   P.field.fill(null);fire(ids[4]);eq('114 마법 4장 생성 및 원 슬롯 빈칸',P.field.map(x=>x?.card.id||null),[null,'CALL','CALL','CALL','CALL']);
   eq('114 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
@@ -3797,8 +3797,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[0]);eq('118 첫 리자드 복제',P.field[2]?.card.id,'U');
   Q.field[2].item=card('I');fire(ids[4]);eq('118 아이템 적 유닛 원본 복제 행동불능',[P.field[3]?.card.id,P.field[3]?.acted],['V',true]);
   fire(ids[3]);eq('118 리자드 전부 장착',P.field.slice(0,4).map(x=>x.item?.id),['COR','COR','COR','COR']);
-  P.field.fill(null);Q.grave=[card('A3'),card('K')];fire(ids[1]);eq('118 적 소각장 최상단 마법 복제',[P.field[1]?.card.id,Q.grave.length],['A3',2]);
-  P.hand=[card('L'),card('L'),null,null,null,null];Q.hand=Array(6).fill(null);fire(ids[2]);eq('118 지형 수 차이 소환',P.field.slice(1,4).map(x=>x?.card.id),['G','G','A3']);
+  P.field.fill(null);Q.grave=[card('A3'),card('K')];fire(ids[1]);eq('118 적 소각장 맨 위 마법을 가져옴(12-25 원작)',[P.field.find(Boolean)?.card.id,Q.grave.length],['A3',1]);P.field.fill(null);
+  P.hand=[card('L'),card('L'),null,null,null,null];Q.hand=Array(6).fill(null);fire(ids[2]);eq('118 지형 수 차이 소환',P.field.slice(1,3).map(x=>x?.card.id),['G','G']);
   eq('118 지원 카드',ids.map(id=>supported(real[id][0],'M')),Array(5).fill(true));
 }
 // 묶음 119: 필드 대칭·기호·핸드 교체
