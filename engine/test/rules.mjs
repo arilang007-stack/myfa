@@ -3668,7 +3668,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[0]);eq('110 앞 적 HP로 다음 AP 감소',[stat(x,'ap'),stat(y,'ap'),stat(z,'ap')],[1,3,0]);
   P.field[0].mods.push({s:'ap',d:1});P.field[2].mods.push({s:'ap',d:1});fire(ids[1]);eq('110 숲 AP 합 단계 피해',[Q.field[0],Q.field[1],stat(z,'hp')],[null,null,7]);
   fire(ids[2]);eq('110 공체 합 절반 직접 피해',stat(z,'hp'),1);
-  P.back=[card('W'),card('W')];fire(ids[3]);eq('110 물 지형 HP 피해',Q.field[2],null);
+  S.cards.W.at='불';P.back=[card('W'),card('W')];fire(ids[3]);S.cards.W.at='물';eq('110 불 지형 HP 피해(12-25 원작)',Q.field[2],null);
   put(S,1,'V',0);put(S,1,'K',1);P.hand=[card('V'),null,null,null,null,null];fire(ids[4]);eq('110 특수능력 1,2레벨 물리 피해',[stat(Q.field[0],'hp'),stat(Q.field[1],'hp')],[2,1]);
   eq('110 다섯 마법 지원',ids.map(id=>supported(real[id][0],'M')),[true,true,true,true,true]);
 }
