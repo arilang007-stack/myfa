@@ -423,11 +423,11 @@ function defFront(S, D) {
 }
 function fireMagic(S, P, m) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
-  m.acted = true; S.casting = (S.casting || 0) + 1; const was = S.castM; S.castM = m;
+  m.acted = true; S.casting = (S.casting || 0) + 1; const was = S.castM; S.castM = m; const made = S.castMade; S.castMade = 0;
   ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
   if (!magicWatch(S, hooks(S), P.i, m.card)) runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
   delete S.stageBoost; delete S.physToHp;
-  S.castM = was;
+  S.castM = was; S.castMade = made;
   if (!--S.casting) for (const Q of S.players) for (let i = 0; i < Q.field.length; i++) if (Q.field[i]?.kind === 'X') Q.field[i] = null;
   const at = P.field.indexOf(m); if (at >= 0) { P.field[at] = null; P.grave.push(m.card); }
   if (S.inBattle) compact(S);

@@ -397,6 +397,13 @@ export function settleSwaps(S) {
 }
 const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09419']);
 // 지금 발동 중인 마법의 칸(앞 카드가 빠져 당겨지면 같이 바뀜)
+// 마법이 '다음 위치'에 만드는 카드의 칸: 마법 바로 다음(여러 장이면 만든 순서대로), 뒤 카드는 한 칸씩 밀림. 자리가 없으면 -1 (12-25 원작 확인)
+function nextSlot(S, ctx, side, F) {
+  const b = castSlot(S, ctx); if (!S.castM || b == null || side !== S.castM.owner) return F.findIndex((x, j) => !x && j > (b ?? -1));
+  const at = b + 1 + (S.castMade || 0), end = F.findIndex((x, i) => !x && i >= Math.min(at, F.filter(Boolean).length)); if (end < 0) return -1;
+  const to = Math.min(at, end); for (let i = end; i > to; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
+  F[to] = null; S.castMade = (S.castMade || 0) + 1; return to;
+}
 const castSlot = (S, ctx) => (S.castM && ctx.sourceCard === S.castM.card ? S.castM.slot : ctx.mslot);
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
@@ -429,7 +436,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     // 3-73: 새로 만들기·바꾸기·핸드에서 버리기
     make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
-      if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((x, j) => !x && j > (castSlot(S, ctx) ?? -1)); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
+      if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, side, F); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
       const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, { ...(side === owner ? ctx : {}), ...(cid && { copyId: cid }) }) || 0; return made; },
     morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id, { since: born0 }); },
     morphTo: (u, id) => { if (live(u)) H.transform(u, id, { since: born0 }); },
@@ -457,7 +464,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
-    summonAt: (card, where, o = {}) => { const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((x, j) => !x && j > (castSlot(S, ctx) ?? -1)); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
+    summonAt: (card, where, o = {}) => { const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, me.i, F); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
     newLand: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === 'L'); if (!id || P.back.length >= S.opt.backfield) return false; P.back.push({ id, k: S.uid++, made: true }); H.ev({ e: 'terrain', p: P.i, id }); synergy(S, null); return true; },
     // 3-90: 필드 코인을 그 턴만 바꿈(f(칸, 능력치) → 새 칸|null|undefined=그대로), 핸드에서 나온 유닛의 저장값 적용
@@ -501,7 +508,10 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     land: P => { const L = P.back.shift(); if (L) { P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     hp1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `hp=${n}`, 'instant', {}); },
     skill: u => skNow(S, u), stun: u => stunned(u),
-    facing: u => foe.field[u.slot]?.kind === 'U' ? foe.field[u.slot] : null,
+    // 마주보는 유닛 = 칸 번호가 아니라 유닛끼리 센 순서가 같은 상대 유닛(마법 카드는 세지 않음, 12-25 원작 확인)
+    facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
+    // 유소울 합(NCS 포함) = 레벨 - 유지비
+    own: u => Math.max(0, u.lv - upkeepOf(S, u)),
     neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
@@ -2473,8 +2483,8 @@ const COND_RULES = [
   [/^적(장비|마법|야수)능력$/,m=>F((c,u)=>u.owner===c.foe.i&&(cdOf(c,u).eq||[]).includes(m[1]))],
   [/^아군(AP|DP|HP)(≤|<=|≥|>=|<|>|=)아군유닛수$/,m=>F((c,u)=>u.owner===c.me.i&&cmp(c.H.stat(u,m[1].toLowerCase()),m[2],fieldU(c.me).length))],
 
-  [/^대상=아군필드(장비|마법|야수)능력유닛과같은슬롯의적군유닛$/,m=>F((c,u)=>{const x=c.me.field[u.slot];return u.owner===c.foe.i&&x?.kind==='U'&&(cdOf(c,x).eq||[]).includes(m[1]);})],
-  [/^마주보는아군유닛존재$/,()=>F((c,u)=>u.owner===c.foe.i&&c.me.field[u.slot]?.kind==='U')],
+  [/^대상=아군필드(장비|마법|야수)능력유닛과같은슬롯의적군유닛$/,m=>F((c,u)=>{const x=fieldU(c.me)[fieldU(c.foe).indexOf(u)];return u.owner===c.foe.i&&!!x&&(cdOf(c,x).eq||[]).includes(m[1]);})],
+  [/^마주보는아군유닛존재$/,()=>F((c,u)=>u.owner===c.foe.i&&!!fieldU(c.me)[fieldU(c.foe).indexOf(u)])],
   [/^아군필드유닛수=아군남은무소울수$/,()=>Ck(c=>fieldU(c.me).length===c.me.soul.t)],
   [/^적군필드유닛(AP|DP|HP)=적군남은소울수$/,m=>F((c,u)=>u.owner===c.foe.i&&c.H.stat(u,m[1].toLowerCase())===c.foe.soul.t)],
 

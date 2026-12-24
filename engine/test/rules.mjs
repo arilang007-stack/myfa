@@ -3213,7 +3213,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const d=run('적군 필드 유닛 DP=적군 남은 소울 수','all_enemies','destroy','selection=DP와 적군 남은 소울 수가 같은 유닛 전체','instant');
   eq('85 적 총 소울 수와 대상 DP',[d.ok,d.alive],[true,[false,true,false]]);
   const e=run('','all_enemies','deal_damage','damage=abs(대응 아군 유닛 DP-적군 유닛 DP);matching=마주보는 슬롯;order=HP','instant');
-  eq('85 대응 유닛만 피해 및 절댓값',[e.ok,e.dmg],[true,[0,0,3,0,4]]);
+  eq('85 대응 유닛만 피해 및 절댓값(n번째 유닛끼리, 12-25 원작)',[e.ok,e.dmg],[true,[0,0,3,2,0]]);
 }
 // 묶음 86: 능력 보유 및 수량 조건, 알려진 상태의 중복 수치.
 {
@@ -3702,7 +3702,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
   fire(ids[0]);eq('112 킬 없으면 불발',stat(x,'ap'),4);x.kills=1;fire(ids[0]);eq('112 킬 조건 전체 감소',[stat(x,'ap'),stat(y,'hp')],[2,19]);
   fire(ids[1]);eq('112 레벨4 HP>AP 행동불능',[stunned(x),stunned(y),stunned(z)],[true,false,true]);
-  v.item=card('I');fire(ids[2]);eq('112 아이템 없는 유닛 DP=AP',[stat(u,'dp'),stat(v,'dp'),stat(x,'dp')],[4,2,2]);
+  v.item=card('I');fire(ids[2]);eq('112 M00620 원작 계산(12-25)',[stat(u,'dp'),stat(v,'dp'),stat(x,'dp')],[1,2,-1]);
   fire(ids[3]);eq('112 마법계열 DP 고정',[stat(u,'dp'),symOf(u,'dp'),symOf(v,'dp')],[3,'★','']);
   P.lp=4;P.nextSoul={a:{},t:0};fire(ids[4]);eq('112 LP만큼 다음 턴',[P.nextSoul.t,P.soul.t],[4,7]);
   P.hand=[card('V'),null,null,null,null,null];Q.hand=[card('V'),card('V'),null,null,null,null];fire(ids[5]);eq('112 최장 이름 동률 HP 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,19,10]);
@@ -5411,8 +5411,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const A = [U(1, 1), U(1, 2)], B = [U(1, 2), U(1, 2)]; let dead = [];
   CUSTOM.M00762({ A, B, foe: {}, empty: () => 1, kill: L => dead = L });
   eq('천계의빛: 아군·적군 각각 빈칸 수만큼', dead, [A[0], B[0]]);
-  CUSTOM.M00417({ A, B: [B[0]], live: () => true, st: (u, k) => u.v[k], raw: (u, k) => u.v[k], kill: () => {} });
-  eq('동등한힘: 평균은 올림', A[0].mods.map(m => [m.s, m.set]), [['ap', 2], ['dp', 0], ['hp', 1]]);
+  { let got; const cp = f => f; CUSTOM.M00417({ A, B: [B[0]], raw: (u, k) => u.v[k], set: (L, o) => got = o }); eq('동등한힘: 평균은 버림(12-25 원작)', got, { ap: 1, dp: 0, hp: 1 }); }
 }
 // ---------- 12-23 사용자 답 ----------
 { const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
