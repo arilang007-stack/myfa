@@ -15,21 +15,21 @@ function duelScenes(x) {
   const atk = {
     기본: {}, 막힘: { foe: W({ st: '3 / 9 / 9' }) }, 적낮은레벨: { foe: W({ lv: 2 }) }, 적높은레벨: { foe: W({ lv: 4 }) }, 적상태: { foe: { id: W({}), st: '더미' } }, 막힘상태: { foe: { id: W({ st: '3 / 9 / 9' }), st: '더미' } },
     적변이: { foe: { id: W({}), st: '변이' } }, 적기술: { foe: W({ sk: '시험기술' }) }, 적마법계열: { foe: W({ eq: ['마법'] }) }, 적야수: { foe: W({ eq: ['야수'] }) }, 공0: { me: '0 / 1 / 8' }, 공1: { me: '1 / 1 / 8', foe: W({ st: '3 / 0 / 9' }) }, 방0: { foe: W({ st: '3 / 0 / 9' }) },
-    처치: { foe: W({ st: '3 / 1 / 2' }) }, 처치높은레벨: { foe: W({ st: '3 / 1 / 2', lv: 5 }) }, 처치적아이템: { foe: W({ st: '3 / 1 / 2' }), hand2: ['I00598'] }, 같은편: { ally: [mate, mate, none], hand: [mate, none, 'I00598'] }, 공1상태: { me: '1 / 1 / 8', foe: { id: W({ st: '3 / 0 / 9' }), st: '더미' } }, 턴7: { turn: 7 }, 턴10: { turn: 10 }, 반격사망: { foe: W({ st: '30 / 2 / 9' }) }, 혼자: { ally: [], foe2: null },
+    처치: { foe: W({ st: '3 / 1 / 2' }) }, 처치높은레벨: { foe: W({ st: '3 / 1 / 2', lv: 5 }) }, 처치적아이템: { foe: W({ st: '3 / 1 / 2' }), hand2: ['I00598'] }, 같은편: { ally: [mate, mate, none], hand: [mate, none, 'I00598'] }, 공1상태: { me: '1 / 1 / 8', foe: { id: W({ st: '3 / 0 / 9' }), st: '더미' } }, 턴7: { turn: 7 }, 턴10: { turn: 10 }, 적강함: { foe: W({ st: '7 / 2 / 9' }) }, 처치낮은레벨: { foe: W({ st: '3 / 1 / 2', lv: 2 }) }, 적랭크: { foe: W({ rk: 'B' }) }, 적소울: { foe: W({ cost: { a: { 물: 1 }, t: 3 }, up: 2 }) }, 코인수: { mc: '+C1 / 0 / 0', foe: W({ coin: '+C3 / 0 / 0' }) }, 코인앞: { coin: 1, only: /코인버스트|일격필살|코인디펜스|^일반공격$/, mc: '+C2 / 0 / 0', foe: W({ coin: '+C3 / 0 / 0' }) }, 동료: { only: /연합/, ally: ['X', 'X', none] }, 적둘다기술: { foe: W({ sk: '시험기술' }), foe2: W({ sk: '시험기술', st: '1 / 1 / 7' }) }, 반격사망: { foe: W({ st: '30 / 2 / 9' }) }, 혼자: { ally: [], foe2: null },
   };
   const def = {
     방어기본: {}, 방어같은편: { ally: [mate, mate, none] }, 방어적높음: { foe: W({ lv: 4 }) }, 방어적낮음: { foe: W({ lv: 2 }) }, 적소속: { foe: W({ aff: '다른소속' }) }, 다크로어: { foe: W({ aff: '다크로어' }) }, 방어적기술: { foe: W({ sk: '시험기술' }) },
-    파괴됨: { foe: W({ st: '30 / 2 / 9' }) }, 파괴됨코인: { foe: W({ st: '30 / 2 / 9' }), ally: [d({ st: '2 / 1 / 6', coin: '+C2 / 0 / +C1' }), none] }, 파괴됨지형적음: { foe: W({ st: '30 / 2 / 9' }), back2: 4 }, 파괴됨지형많음: { foe: W({ st: '30 / 2 / 9' }), back2: 1 }, 파괴됨유지비: { foe: W({ st: '30 / 2 / 9', up: 2 }) }, 파괴됨상태: { foe: { id: W({ st: '30 / 2 / 9' }), st: '더미' } }, 파괴됨혼자: { foe: W({ st: '30 / 2 / 9' }), ally: [], foe2: null }, 파괴됨핸드: { foe: W({ st: '30 / 2 / 9' }), hand: ['I00598', none, mate] },
+    파괴됨: { foe: W({ st: '30 / 2 / 9' }) }, 방어적상태: { foe: { id: W({ st: '6 / 2 / 9' }), st: '더미' } }, 방어코인앞: { coin: 1, only: /코인디펜스|코인버스트|일격필살/, mc: '+C2 / 0 / 0', foe: W({ st: '6 / 2 / 9' }) }, 파괴됨약함: { foe: W({ st: '12 / 0 / 5' }) }, 파괴됨유지비같음: { foe: W({ st: '30 / 2 / 9', lv: 1 }), foe2: d({ st: '1 / 1 / 7', lv: 1 }) }, 파괴됨높음: { foe: W({ st: '30 / 2 / 9', lv: 6 }) }, 파괴됨조금높음: { foe: W({ st: '30 / 2 / 9', lv: 5 }) }, 파괴됨덱포: { foe: W({ st: '30 / 2 / 9', dp: 70 }) }, 파괴됨셋: { foe: W({ st: '30 / 2 / 9' }), foe2: d({ st: '1 / 1 / 7' }), foe3: d({ st: '2 / 1 / 6', lv: 5 }) }, 파괴됨코인: { foe: W({ st: '30 / 2 / 9' }), ally: [d({ st: '2 / 1 / 6', coin: '+C2 / 0 / +C1' }), none] }, 파괴됨지형적음: { foe: W({ st: '30 / 2 / 9' }), back2: 4 }, 파괴됨지형많음: { foe: W({ st: '30 / 2 / 9' }), back2: 1 }, 파괴됨유지비: { foe: W({ st: '30 / 2 / 9', up: 2 }) }, 파괴됨상태: { foe: { id: W({ st: '30 / 2 / 9' }), st: '더미' } }, 파괴됨혼자: { foe: W({ st: '30 / 2 / 9' }), ally: [], foe2: null }, 파괴됨핸드: { foe: W({ st: '30 / 2 / 9' }), hand: ['I00598', none, mate] },
   };
   const out = []; for (const [n, o] of Object.entries(atk)) out.push({ n, atk: 0, ...base, ...o }); for (const [n, o] of Object.entries(def)) out.push({ n, atk: 1, ...base, foe: W({ st: '6 / 2 / 9' }), ...o }); return out;
 }
-const norm = (s, loose = []) => ({ F: s.F.map(L => L.map(u => u && (u.morph ? { n: u.morph } : { n: u.n, ap: u.ap, dp: u.dp, hp: u.hp, st: u.st, item: u.item, soul: u.soul, c: u.c, aff: u.aff, sk: u.sk === '봉쇄' || u.sk === '일반공격' ? '봉쇄' : '' }))), H: s.H, G: s.G, B: s.B, D: s.D, life: s.life });
+const norm = (s, loose = []) => ({ F: s.F.map(L => L.map(u => u && (u.morph ? { n: u.morph } : { n: u.n, ap: u.ap, dp: u.dp, hp: u.hp, st: u.st, item: u.item, soul: u.soul, c: u.c, aff: u.aff, sk: u.sk === '봉쇄' || u.sk === '일반공격' ? '봉쇄' : u.sk }))), H: s.H, G: s.G, B: s.B, D: s.D, life: s.life, next: s.next.map(n => Object.entries(n).filter(e => e[1]).map(e => e.join('')).sort().join(' ')) });
 function diff(want, got, w) {
   const out = [], K = (p, a, b) => { if (a !== b) out.push(`${p} 글:${a ?? '-'} 실제:${b ?? '-'}`); };
   want.F.forEach((L, p) => L.forEach((u, i) => { const g = got.F[p][i], nm = `${p === w.me ? '아군' : '적'}${i + 1}`; if (!u || !g) return K(nm, u?.n, g?.n); if (u.n !== g.n) return K(nm, u.n, g.n); if (Object.keys(u).length === 1 || w.skip?.some(x => x[0] === p && x[1] === i)) { if (u.item) K(nm + ' 아이템', u.item, g.item); return; }
     for (const k of Object.keys(u)) { if (k === 'st' && /\*/.test(u.st)) { K(nm + ' 상태', u.st.split(':')[0], g.st.split(':')[0]); continue; } if (k === 'sk' && u.n && w.skNoise) continue; K(nm + ' ' + { ap: 'AP', dp: 'DP', hp: 'HP', st: '상태', item: '아이템', soul: '무소울증가', c: '코인', aff: '소속', sk: '기술' }[k], u[k], g[k]); } }));
   for (const k of ['H', 'G', 'B', 'D']) want[k].forEach((L, p) => K((p === w.me ? '아군' : '적') + { H: '핸드', G: '소각장', B: '지형', D: '덱위' }[k], JSON.stringify(L), JSON.stringify(got[k][p])));
-  want.life.forEach((v, p) => K('라이프' + p, v, got.life[p])); return out;
+  want.next.forEach((v, p) => K((p === w.me ? '아군' : '적') + '다음소울', v, got.next[p])); want.life.forEach((v, p) => K('라이프' + p, v, got.life[p])); return out;
 }
 // 유닛 X(또는 아이템을 든 더미)를 모든 판에서 싸우게 하고 기술 사전과 비교
 export function duels(id, sk, o = {}) {
@@ -38,14 +38,16 @@ export function duels(id, sk, o = {}) {
   const grow = /성장 ?유닛/.test(T) && !o.item;
   for (const s of duelScenes(x)) {
     if (grow) { if (s.turn) continue; s.turn = 2; }
-    cards[id] = { ...x, st: s.me, coin: '0 / 0 / 0', lv: 3, sk: x.sk }; const at = 'ZL' + (['불', '물', '대지', '숲', '빛', '암흑', '금속'].includes(x.at) ? x.at : '불');
+    if (s.only && !sk.split('/').some(k => s.only.test(k))) continue;
+    const mya = ['불', '물', '대지', '숲', '빛', '암흑', '금속'].includes(x.at) ? { [x.at]: 2 } : {};
+    cards[id] = { ...x, st: s.me, coin: s.mc || '0 / 0 / 0', lv: 3, sk: x.sk, cost: { a: mya, t: 3 }, up: 1 }; const at = 'ZL' + (['불', '물', '대지', '숲', '빛', '암흑', '금속'].includes(x.at) ? x.at : '불');
     try {
-      const S = scene({ turn: s.turn, atk: s.atk, back: [Array(2).fill(at), Array(s.back2 ?? 2).fill('ZL물')], hand: [s.hand || [], s.hand2 || []], grave: [grave, []], F: [[{ id, item: o.item }, ...s.ally], [s.foe, s.foe2].filter(Boolean)] });
-      const G0 = effects[id]; turn(S); if (!S.first) { bad.push([s.n, '싸움이 없음']); continue; } n++;
+      const S = scene({ turn: s.turn, atk: s.atk, coin: s.coin, back: [Array(2).fill(at), Array(s.back2 ?? 2).fill('ZL물')], hand: [s.hand || [], s.hand2 || []], grave: [grave, []], F: [[{ id, item: o.item }, ...s.ally.map(v => (v === 'X' ? id : v))], [s.foe, s.foe2, s.foe3].filter(Boolean)] });
+      S.players[0].soul = { a: {}, t: 2 }; S.players[1].soul = { a: {}, t: 3 }; turn(S); if (!S.first) { bad.push([s.n, '싸움이 없음']); continue; } n++;
       const U = v => Object.keys(cards).find(i => cards[i].n === v);
       const isUnit = (h, race) => { const i = U(h.split('|')[0]); return cards[i]?.t === 'U' && (!race || cards[i].race === race); };
-      const r = duel(S.pre, s.atk, u => ({ race: cards[u.id].race, eq: cards[u.id].eq || [], upk: cards[u.id].up || 0, skn: u.sk === '봉쇄' ? '일반공격' : u.id === id ? sk : cards[u.id].sk === '시험기술' ? '시험기술' : '일반공격' }),
-        { turn: s.turn ?? 5, text: T, isUnit, affOf: v => cards[U(v)]?.aff, foeItem: (s.hand2 || []).length ? cards[s.hand2[0]].n : null });
+      const r = duel(S.pre, s.atk, u => ({ race: cards[u.id].race, eq: cards[u.id].eq || [], upk: cards[u.id].up || 0, at: cards[u.id].at, rk: cards[u.id].rk, dkp: cards[u.id].dp || 0, a: Object.values(cards[u.id].cost?.a || {}).reduce((p, q) => p + q, 0), w: (cards[u.id].cost?.t || 0) - Object.values(cards[u.id].cost?.a || {}).reduce((p, q) => p + q, 0), cc: Math.max(0, ...(cards[u.id].coin || '').split('/').map(v => +(v.match(/C(\d)/)?.[1] || 0))), skn: u.sk === '봉쇄' ? '일반공격' : u.id === id ? sk : cards[u.id].sk === '시험기술' ? '시험기술' : '일반공격' }),
+        { turn: s.turn ?? 5, heads: s.coin === 1, soulLeft: [2, 3], text: T, isUnit, affOf: v => cards[U(v)]?.aff, foeItem: (s.hand2 || []).length ? cards[s.hand2[0]].n : null });
       const w = { me: 0, skip: r.loose.map(u => [u.p, u.i]) }, W = norm(r.snap), Gx = norm(S.first);
       if (r.stage) { const g = Gx.G[0], j = W.G[0].filter(v => /^조커/.test(v)).length - g.filter(v => /^조커/.test(v)).length; if (j === 2) W.G[0] = g; const i = Gx.F[0].findIndex((u, k) => u && !W.F[0][k]); if (i >= 0 && ['다크조커', '퀘스천걸', '그레이브가드', '갬블러조커', '시간의조커'].includes(Gx.F[0][i].n)) { Gx.F[0][i] = null; W.F[0].forEach((u, k) => { if (u && Gx.F[0][k]) { u.ap = Gx.F[0][k].ap; u.hp = Gx.F[0][k].hp; } }); } }
       const e = diff(W, Gx, w); if (e.length) (e.every(v => /^아군1 AP /.test(v)) ? small : bad).push([s.n, e.slice(0, 4).join(' / ')]);

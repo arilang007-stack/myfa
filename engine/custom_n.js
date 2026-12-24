@@ -215,7 +215,7 @@ export default {
   } },
   U03354: { on_attack: x => { if (!att(x)) return; x.fx.power = x.hand(x.foe).length; x.set([x.self], { hp: x.hand(x.me).length }); } },
   U03381: { on_destroy: x => { const n = heads(x); x.status(x.B.filter(u => x.raw(u, 'dp') === n), '행동불능', 1); } },
-  U03514: { on_attack: x => { x.fx.power = x.st(x.self, 'ap') + x.mu(x.me); } },
+  U03514: { on_attack: x => { if (x.S.attacker !== x.self.owner) return; x.fx.power = x.st(x.self, 'ap') + x.mu(x.me); } },
   U03687: { on_destroy: x => { const n = heads(x), u = x.A.find(u => u.slot > x.self.slot && !u.acted); if (n && u) x.status([u], '하급행운', n); } },
   U04074: { on_attack: x => { if (!att(x)) return; const d = x.st(x.self, 'dp'); if (!d) return; x.set([x.self], { dp: 0 }); mod(x, x.self, { hp: d + 1 }); } },
   U04208: { on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + neutral(x, o); } },

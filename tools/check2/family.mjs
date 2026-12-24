@@ -1,0 +1,8 @@
+// 기술 묶음 검사: node tools/check2/family.mjs [기술,기술…]  — 정답표에 있는 기술만 가진 유닛 전체를 돌려 기술별로 맞음/다름을 셈(글 조각은 안 봄)
+import * as C from './core.mjs'; import { duels } from './check.mjs'; import { SK, parts } from './skills.mjs';
+import { SPECIAL } from './clauses.mjs';
+const only = process.argv[2]?.split(','), T = {}; let n = 0;
+for (const id in C.DB) { const r = C.DB[id]; if (process.env.PART && +id.slice(1) % 2 !== +process.env.PART) continue; if (r.종류 !== '유닛' || !r.특수기술) continue; const sk = SPECIAL[id]?.sk || r.특수기술, P = parts(sk); if (!P.every(s => SK[s]) || (only && !P.some(s => only.includes(s)))) continue; if (!P.every(s => s === '일반공격' || C.text(id).replace(/\s/g, '').includes(s))) { (globalThis.nodef ||= []).push(r.이름 + '(' + r.특수기술 + ')'); continue; } n++;
+  let q; try { q = duels(id, sk); } catch (e) { q = { bad: [['오류', e.message]], small: [] }; } const g = (T[sk] ||= { ok: 0, small: 0, bad: {} });
+  if (q.bad.length) { const k = q.bad.slice(0, 5).map(b => b[0]).join(',') + ' (' + q.bad.length + ')'; (g.bad[k] ||= []).push([r.이름 + id, q.bad[0].join(': ')]); } else if (q.small.length) g.small++; else g.ok++; }
+console.log('유닛', n, '· 카드 글에 기술 정의가 없어 뺀 것(카드 그림 확인)', (globalThis.nodef || []).length, (globalThis.nodef || []).slice(0, 60).join(' ')); for (const [s, g] of Object.entries(T).sort((a, b) => Object.values(b[1].bad).flat().length - Object.values(a[1].bad).flat().length)) { const m = Object.values(g.bad).flat().length; if (!m && !process.env.ALL) continue; console.log(`${s} 맞음 ${g.ok} 작은차이 ${g.small} 다름 ${m}`); for (const [k, v] of Object.entries(g.bad).sort((a, b) => b[1].length - a[1].length).slice(0, 4)) console.log(`   ${v.length}장 ${k} | ${v.slice(0, 4).map(x => x[0]).join(' ')} | ${v[0][1].slice(0, 230)}`); }

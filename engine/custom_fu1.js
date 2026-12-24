@@ -84,7 +84,7 @@ const remember = {
 };
 
 // 연합공격: 같은 연합공격을 지닌 '다른' 아군 유닛 수만큼(확정 규칙, 자신 제외)
-const unionAtk = x => { const k = x.kind(x.self); if (x.ap >= 1 && k) x.fx.bonus += x.A.filter(u => u !== x.self && x.live(u) && !u.noAbility && x.kind(u) === k).length; };
+const unionAtk = x => { if (x.ap >= 1) x.fx.bonus += x.A.filter(u => u !== x.self && x.live(u) && !u.noAbility && !u.sealed && (x.skill(u) || '').split('/').includes('연합공격')).length; };   // '동일한 능력' = 연합공격(사용자 확정 12-19), 장비·마법·야수 계열이 아님
 
 // 프레시어스 4장: 포비든소울(일반공격 부여)과 섀도우쉬프트가 빠져 있었음. 포비든소울 처리는 U06722 계열과 같은 방식
 const precious = {

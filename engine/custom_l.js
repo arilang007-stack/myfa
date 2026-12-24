@@ -302,7 +302,7 @@ export default {
     },
     on_destroy: x => { x.grant([...x.A, ...x.B].filter(u => u !== x.self && u.lv <= x.self.lv), '자폭공격'); },
   },
-  U05227: { on_attack: x => { x.fx.power = x.st(x.self, 'ap') + x.mu(x.me); } },
+  U05227: { on_attack: x => { if (x.S.attacker !== x.self.owner) return; x.fx.power = x.st(x.self, 'ap') + x.mu(x.me); } },
   U05392: { on_defend: x => { if (x.other && x.st(x.other, 'ap') % 2 === 0) x.fx.reduce += 999; } },
   U05399: {
     on_kill: x => {

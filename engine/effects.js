@@ -1282,7 +1282,7 @@ function combatOp(trigger, target, op, value, dur, d0) {
     if (target !== 'own_player' || !/^(자신의 속성 소울=1;when=next_turn|자신 속성 소울 1|자신 속성 유소울=1|type=자속성 유소울;count=\+1;when=next_turn|type=자신 속성;count=1;when=next_turn|type=자신의 속성;count=1;when=next_turn)$/.test(value)) return 'value';
     return { phase: 'pre', run: c => {                                // 솔생성: 다음 턴에 자기 속성 소울 1 (속성 1 + 총 1)
       const P = c.S.players[c.me.owner], at = c.S.cards[c.me.card.id].at;
-      if (at && at !== '무') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + 1;
+      if (at && at !== '무' && at !== '없음') P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + 1;
       P.nextSoul.t += 1;
     } };
   }
@@ -2292,8 +2292,16 @@ export function initCards(cards, effects = null) {
     if (m) { r[4] = m[1]; r[1] = '자신 제외, 동일 ' + m[3]; }
   }
   // 12-24 사용자 확정(비아르트): 섀도우스킬로 부여받는 기술은 쓴 뒤에만 발동 → 카드의 그 전투 행은 부여용('G')
-  if (effects) for (const k in effects) if (effects[k].some(r => r[0] === 'activated' && r[3] === 'grant_skill' && /^skill=(기술제거|능력분쇄|기술봉쇄)/.test(r[4])))
-    for (const r of effects[k]) if (['on_attack', 'on_defend', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G';
+  if (effects) for (const k in effects) if (effects[k].some(r => r[0] === 'activated' && r[3] === 'grant_skill' && /^skill=(기술제거|능력분쇄|기술봉쇄)/.test(r[4]))) {
+    // 부여받는 기술과 다른 자기 기술(리에네트의 저주공격 등)이 있으면 자기 기술 행은 그대로 두고 부여받는 기술의 행만 표시
+    const give = effects[k].filter(r => r[0] === 'activated' && r[3] === 'grant_skill').map(r => r[4]).join(), other = (cards[k]?.sk || '').split('/').some(s => s && s !== '일반공격' && !give.includes(s));
+    for (const r of effects[k]) if ((!other || r[3] === 'replace_skill') && ['on_attack', 'on_defend', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G';
+  }
+  // 같은 규칙(12-24): 자기 기술이 전부 섀도우스킬로 받는 것뿐인 유닛(노커·본에고소드·페리오니크 계열, 카드 그림에 기술 없음)도 쓴 뒤에만
+  if (effects) for (const k in effects) { if (cards[k]?.t !== 'U') continue;
+    const give = effects[k].filter(r => r[0] === 'activated' && r[3] === 'grant_skill' && (r[7] || '').includes('S')).map(r => r[4]).join();
+    if (!/skill=(자이언트킬링|솔생성|방어무시|방어이용)/.test(give) || !(cards[k].sk || '').split('/').every(s => s && give.includes(s))) continue;
+    for (const r of effects[k]) if (['on_attack', 'on_destroy'].includes(r[0]) && !(r[7] || '').includes('G')) r[7] = (r[7] || '') + 'G'; }
   if (effects) for (const k in effects) for (const r of effects[k]) {   // 3-24: "4턴째" 성장 유닛(섀도우울프·레니이닛 등 7장)은 DB가 다른 표기 → 3턴째 성장 유닛과 같은 형태(equip_rule item=이름, 턴=N / 현재 턴 ≥ N)로 맞춤. 같은 규칙(카드 글 "N턴째 정해진 아이템 장착, 핸드에서 소환하면 바로 적용, 기존 아이템 있으면 장착 안 함")
     let m;
     if (r[0] === 'turn_start' && r[3] === 'equip_card' && (m = r[1].match(/^성장 유닛; 소환 후 (\d+)턴째; 기존 아이템 미장착$/)) && /^card=/.test(r[4])) { r[1] = `턴=${m[1]}`; r[3] = 'equip_rule'; r[4] = 'item=' + r[4].slice(5); r[5] = 'instant'; }

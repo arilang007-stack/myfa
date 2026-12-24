@@ -92,7 +92,7 @@ const blitz = x => {
 const blitzEnd = x => { if (x.stName !== '블리츠') return false; };
 const blitzCard = (extra = {}) => ({ ...extra, on_status_start: blitz, on_status_end: blitzEnd });
 const abstain = (extra = {}) => ({ ...blitzCard(extra), on_soul_cost: () => {} });
-const unionAtk = x => { if (x.ap < 1) return; const k = x.kind(x.self), n = x.A.filter(u => x.skill(u) === x.skill(x.self)).length; if (n) x.fx.bonus += n; };
+const unionAtk = x => { if (x.ap < 1) return; const k = x.kind(x.self), n = x.A.filter(u => u !== x.self && x.skill(u) === x.skill(x.self)).length; if (n) x.fx.bonus += n; };
 
 // ---------- 포비든소울 ----------
 const impure = x => !x.pureSoul(attr(x, x.self));
@@ -263,7 +263,7 @@ const P = {
   U06113: honorCard('다르마라자'), U06114: honorCard('카오스제너럴'),
   U06115: honorCard('소울메이즈', { on_attack: counterAtk }),
   U06116: honorCard('가이아', { on_attack: skin0 }), U06117: honorCard('파소에'), U06118: honorCard('사라센'),
-  U06119: honorCard('포', { on_attack: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'ap') >= 5) x.set([x.other], { ap: 0, dp: 0 }); } }),
+  U06119: honorCard('포', { atkHit: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'ap') >= 5) x.set([x.other], { ap: 0, dp: 0 }); } }),
   U07031: honorCard('가이아', { on_attack: skin0 }), U07033: honorCard('가이아', { on_attack: skin0 }),
 
   U03977: offering(), U03978: offering(), U03979: offering({ on_attack: counterAtk }),

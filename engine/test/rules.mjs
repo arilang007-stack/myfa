@@ -5553,4 +5553,24 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     return S.players[1].grave.filter(c => c.id === 'U').length; });
   eq('사신의협상 계열: 아이템 없으면 핸드 1장 소각', got, [1, 1, 1, 1, 1, 1, 1]); }
 
+// 12-24 기술 묶음 검사(유닛 6,970장)에서 고친 것
+{ const R = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url))), E = R('effects.json'), C0 = R('cards.json');
+  const go = (id, st, foe, o = {}) => { const S = setup(); S.cards = { ...C0, ...T, [id]: { ...C0[id], st, coin: '0 / 0 / 0', cost: { a: {}, t: 1 }, up: 0 }, F0: { ...T.U, eq: ['장비'], aff: '없음', race: '없음', st: foe }, F1: { ...T.U, st: '4 / 1 / 9' } }; S.effects = { [id]: E[id].map(r => [...r]) }; initCards(S.cards, S.effects);
+    put(S, 0, id, 0); if (o.pair) put(S, 0, id, 1); act(S, { t: 'ready' }); put(S, 1, 'F0', 0); put(S, 1, 'F1', 1); act(S, { t: 'ready' }); return S; };
+  const hit = S => S.log.find(e => e.e === 'hit').dmg;
+  eq('솔생성은 AP 1 이상만, 속성+총 1', ['0 / 0 / 9', '2 / 0 / 9'].map(st => { const S = go('U00329', st, '0 / 0 / 9'); return S.log.filter(e => e.e === 'skill' && e.op === 'generate_soul').length; }), [0, 1]);
+  eq('물구나무는 AP 1 이상만', hit(go('U01390', '0 / 0 / 9', '0 / 0 / 9')), 0);
+  eq('연합공격은 자신을 세지 않음(타르칸·후우)', ['U06175', 'U07496'].map(id => hit(go(id, '5 / 0 / 9', '0 / 0 / 9'))), [5, 5]);
+  eq('리에네트 저주공격은 섀도우를 안 써도 발동', hit(go('U07790', '5 / 0 / 9', '4 / 2 / 9')), 5);
+  eq('순화능력은 데미지 뒤(은혜의신관·알프레드)', ['U08493', 'U06119'].map(id => hit(go(id, '5 / 0 / 20', '6 / 2 / 9'))), [3, 3]);
+  eq('화염공격 DP 감소는 데미지 뒤(히드라·화염의악마)', ['U04696', 'U06121'].map(id => hit(go(id, '5 / 0 / 9', '0 / 2 / 9'))), [3, 3]);
+  eq('하급중독공격은 데미지 뒤(케브에피)', hit(go('U06666', '5 / 0 / 9', '0 / 2 / 9')), 3);
+  eq('섀도우로 받는 기술은 쓰기 전에 없음(페리오니크·본에고소드)', [hit(go('U07732', '5 / 0 / 9', '0 / 2 / 9')), go('U08134', '5 / 0 / 9', '0 / 2 / 9').log.some(e => e.op === 'generate_soul')], [3, false]);
+  eq('아로스아벨 방어무시', hit(go('U04183', '5 / 0 / 9', '0 / 4 / 9')), 5); }
+
+// 12-24: abilities.json이 가리키는 줄이 실제 섀도우·히어로 줄인지(효과 줄을 앞에 끼워 넣으면 어긋남)
+{ const R = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url))), E = R('effects.json'), A = R('abilities.json'), bad = [];
+  for (const id in A) for (const i of [...(A[id].sh || []).flatMap(s => s.rows || []), ...(A[id].hero?.rows || [])]) if (E[id] && !/[SH]/.test(E[id][i]?.[7] || '')) bad.push(id);
+  eq('능력표 줄 번호', [...new Set(bad)].slice(0, 10), []); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);

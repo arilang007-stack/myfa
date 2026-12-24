@@ -156,7 +156,7 @@ put('U07345', { passive: a => { for (const t of a.field()) if (t !== a.self && a
 // 소울링(07361 계열): 유소울 증가에 레벨 상승이 빠짐, 디펜스 대상 오류
 for (const n of [361, 362, 363, 364, 365, 366, 367]) put('U07' + n, { on_soul_cost: soulingCost, on_destroy: soulingDef });
 // 하급중독공격: 상대에게 상태가 있으면 공방체 -1 쪽이 없었음
-put('U07371', { on_attack: x => { const t = x.other; if (x.ap < 1 || !t) return; if (t.st?.length) x.add([t], { ap: -1, dp: -1, hp: -1 }); else x.status([t], '하급중독', 2); } });
+put('U07371', { on_attack: x => { if (x.ap >= 1 && x.other) x.fx.a2had = !!x.other.st?.length; }, atkHit: x => { const t = x.other; if (x.ap < 1 || !t || x.fx.a2had === undefined || !x.live(t)) return; if (x.fx.a2had) x.add([t], x.fx.through ? { ap: -1, dp: -1, hp: -1 } : { ap: -1, dp: -1 }); else x.status([t], '하급중독', 2); } });
 // 로페츤·바람의여왕: 포비든소울, 섀도우오라(세력)
 const faction = (name, lv) => x => {
   const i = x.me.hand.findIndex(c => c && !['무', '없음'].includes(x.card(c).at)), id = x.idOf(name, 'M'); if (i < 0 || !id) return;

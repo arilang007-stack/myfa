@@ -333,8 +333,8 @@ export default {
     if (x.self.item?.id !== id) return x.equip(x.self, id);
     const u = x.A.find(u => u !== x.self && x.live(u) && !u.acted && !x.stun(u) && !u.item); if (u) x.equip(u, id);
   } },
-  U07803: { on_attack: x => {
-    if (!atk(x)) return;
+  U07803: { atkHit: x => {   // 조롱공격은 데미지 뒤, 살아 있는 상대만(12-18 사용자 확정)
+    if (!atk(x) || !x.other || !x.live(x.other)) return;
     const h = x.st(x.other, 'hp'); if (h <= 1) return;
     x.set([x.other], { hp: 1 }); x.add([x.other], { ap: h - 1 });
   } },

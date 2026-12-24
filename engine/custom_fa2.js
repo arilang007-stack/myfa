@@ -16,10 +16,15 @@ const dying = x => { const k = x.killer; if (!k) return; if (k.lv < x.self.lv) x
 const rage = x => { if (x.ap < 1 || !x.other) return; const dp = x.st(x.other, 'dp'); if (dp >= 1) x.add([x.self], dp >= 2 ? { ap: 4, hp: 2 } : { ap: 2, hp: 1 }); };
 
 const poisonAtk = {
-  on_attack: x => { if (x.ap < 1 || !x.other) return; x.fx.a2had = !!x.other.st?.length; if (!x.fx.a2had) x.status([x.other], '하급중독', 2); },
-  atkHit: x => { if (x.ap >= 1 && x.fx.a2had && x.other) x.add([x.other], x.fx.through ? { ap: -1, dp: -1, hp: -1 } : { ap: -1, dp: -1 }); },
+  on_attack: x => { if (x.ap < 1 || !x.other) return; x.fx.a2had = !!x.other.st?.length; },   // 상태 부여는 다른 상태 부여 공격기술처럼 데미지 뒤(그랑과 같게)
+  atkHit: x => { if (x.ap < 1 || !x.other || x.fx.a2had === undefined) return; if (!x.fx.a2had) { if (x.live(x.other)) x.status([x.other], '하급중독', 2); return; } if (x.other) x.add([x.other], x.fx.through ? { ap: -1, dp: -1, hp: -1 } : { ap: -1, dp: -1 }); },
 };
+// 영체화(페리오니크 계열): 처음엔 방어무시, 이미 방어무시면 방어이용을 영구 부여
+const spirit = { shadow: [x => x.grant([x.self], ['방어무시', '방어이용'].includes(x.self.gsk?.name) ? '방어이용' : '방어무시', 'permanent')] };
 export default {
+  U07732: spirit, U07733: spirit, U07734: spirit, U07735: spirit, U07736: spirit, U07737: spirit, U07738: spirit,
+  // 문실러: 클라이맥스 줄이 상대에게 건 중급중독의 효과로 잘못 쓰이던 것 분리
+  U06314: { rows: R => R.map(r => (r[0] === 'on_status_start' ? ['passive', r[1], r[2], r[3], r[4], r[5], r[6], 'B'] : r)), on_status_start: x => { if (x.stName !== '클라이맥스') return false; const n = Math.floor(x.me.deck.length / 10) % 10; if (n) x.add([x.self], { ap: -n, hp: -n }); } },
   U06760: { on_attack: rage, on_destroy: dying },
   U06864: { on_attack: rage },
 
@@ -119,7 +124,7 @@ export default {
   // 「적 필드 행동가능 다음 유닛」: 행동불능·행동완료 유닛은 건너뜀
   U08112: { on_attack: x => { const t = x.B.find(u => x.other && u.slot > x.other.slot && !u.acted && !x.stun(u)); if (t) x.status([t], '행동불능', 1); } },
   // 하급중독공격: 「상대 보유상태 없으면 하급중독, 있으면 감소(DP에 막히면 공방만)」 — 둘 중 하나만
-  U05894: poisonAtk, U06666: poisonAtk, U07341: poisonAtk,
+  U05894: poisonAtk, U06666: poisonAtk, U07341: poisonAtk, U06534: poisonAtk,
   // 더블소울: 글은 「다음턴 생성 소울 +2 (자신의 속성)」
   U04925: { on_attack: x => { if (x.ap < 1) return; const at = x.d(x.self).at; if (at && at !== '무') x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + 2; } },
 };

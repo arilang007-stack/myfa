@@ -46,7 +46,7 @@ export function equip(S, p, id, slot) { const P = S.players[p], ph = S.phase; S.
   try { act(S, { t: 'item', h, slot }); } catch (e) { P.hand[h] = null; S.phase = ph; return false; } S.phase = ph; return true; }
 export function enchant(S, owner, id) { const P = S.players[owner], ph = S.phase; S.phase = owner === S.attacker ? 'atk' : 'def'; P.soul = big(); const H = P.hand; P.hand = [mk(id), null, null, null, null, null]; act(S, { t: 'enchant', h: 0 }); P.hand = H; S.phase = ph; }
 const V = v => (v === Infinity ? '∞' : v);
-export const unit = (S, u) => u && (u.kind === 'M' ? { M: cards[u.card.id].n } : { n: cards[u.card.id].n, id: u.card.id, ap: stat(u, 'ap'), dp: stat(u, 'dp'), hp: stat(u, 'hp'), rate: +(((u.rate || 0) + (u.synRate || 0) + u.mods.reduce((a, m) => a + (m.s === 'rate' ? m.d : 0), 0)).toFixed(3)),
+export const unit = (S, u) => u && (u.kind === 'M' ? { M: cards[u.card.id].n } : { n: cards[u.card.id].n, id: u.card.id, ap: stat(u, 'ap', null), dp: stat(u, 'dp', null), hp: stat(u, 'hp', null), rate: +(((u.rate || 0) + (u.synRate || 0) + u.mods.reduce((a, m) => a + (m.s === 'rate' ? m.d : 0), 0)).toFixed(3)),
   c: ['ap', 'dp', 'hp'].map(s => { const c = (u.coinEff || u.coin)?.[s]; return c ? c.op + c.per + 'C' + c.n : '0'; }).join('/'), st: (u.st || []).map(s => s.name + ':' + V(s.left)).join(',') || '', item: u.item ? cards[u.item.id].n : '', soul: u.neutralAdd || 0, lv: u.lv, up: u.upd || 0,
   sk: u.sealed || u.noAbility ? '봉쇄' : u.gsk?.name || '', na: !!u.noAbility, xs: (u.xsk || []).map(s => s.name).join(','), aff: u.affOv || cards[u.card.id].aff });
 const hc = c => c && [cards[c.id].n, c.affOv || cards[c.id].aff, (c.hm || []).map(m => m.s + (m.set != null ? '=' + m.set : (m.d > 0 ? '+' : '') + m.d)).join(' ')].join('|');

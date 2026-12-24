@@ -279,7 +279,7 @@ const ripple = { atkKill: x => { const t = nextFoe(x, x.other); if (t) { x.add([
 sg('07493', { atkSeal: x => { const o = x.other || x.B[0]; if (o && o.lv <= x.self.lv) x.fx.bonus += 1; } });
 sg('07494', ripple);
 sg('07495', { selfDie: x => { const k = x.killer || x.other; if (k && k.st?.length) x.kill([k]); } });
-sg('07496', { atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => skillName(x, u) === s).length; } });
+sg('07496', { atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => u !== x.self && skillName(x, u) === s).length; } });
 sg('07497', { defPre: x => { x.fx.reduce += units(x.foe).filter(u => u.st?.length).length; } });
 sg('07498', { defPre: x => { if (x.other && x.other.lv <= x.self.lv) x.fx.reduce += 1; } });
 sg('07499', ripple);
@@ -767,7 +767,7 @@ full('08454', {
 full('08469', {
   on_summon: x => { if (!x.self.card.clone) delayed(x, x.self, '신모공', 1, 'U08469'); },
   statuses: { 신모공: { on: x => { const n = x.self.kills || 0; x.self.kills = 0; for (let i = 0; i < n && firstFree(x.me) >= 0; i++) place(x, made(x, 'U08469', { clone: true, noShadow: true, hset: { ap: 3, dp: 0, hp: 2 }, lvOv: 1, lvPerm: true, costOv: { a: {}, t: 1 } })); } } },
-  atkSeal: atk1(x => { const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => skillName(x, u) === s).length; }),
+  atkSeal: atk1(x => { const s = skillName(x, x.self); x.fx.bonus += x.A.filter(u => u !== x.self && skillName(x, u) === s).length; }),
   selfDie: x => { const t = x.A.find(u => u !== x.self && u.slot > x.self.slot); if (t) x.coin([t], 1); },
   shadow: [x => {
     const i = firstHand(x, x.me); if (i < 0) return false; toGrave(x.me, i);
