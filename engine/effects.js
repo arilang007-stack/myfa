@@ -398,6 +398,7 @@ export function settleSwaps(S) {
 const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09419']);
 // 지금 발동 중인 마법의 칸(앞 카드가 빠져 당겨지면 같이 바뀜)
 // 마법이 '다음 위치'에 만드는 카드의 칸: 마법 바로 다음(여러 장이면 만든 순서대로), 뒤 카드는 한 칸씩 밀림. 자리가 없으면 -1 (12-25 원작 확인)
+function compactSide(F) { let k = 0; for (let i = 0; i < F.length; i++) if (F[i]) { const u = F[i]; F[i] = null; F[k] = u; u.slot = k++; } }
 function nextSlot(S, ctx, side, F) {
   const b = castSlot(S, ctx); if (!S.castM || b == null || side !== S.castM.owner) return F.findIndex((x, j) => !x && j > (b ?? -1));
   const at = b + 1 + (S.castMade || 0), end = F.findIndex((x, i) => !x && i >= Math.min(at, F.filter(Boolean).length)); if (end < 0) return -1;
@@ -450,6 +451,20 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     src: ctx.sourceCard, attacking: () => S.attacker === owner,
     // R1: 지정 칸에 소환(어느 편이든), 모든 히어로 카운터 증감
     summonIn: (P, card, i, o = {}) => (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
+    // 필드 at칸에 끼워 넣기(뒤 카드는 한 칸씩 밀림, 자리가 없으면 실패). 원작의 '필드 삽입'과 같음
+    putAt: (P, at, card, o = {}) => { const F = P.field, n = F.findLastIndex(Boolean) + 1; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length || n < 0) return null; const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null;
+      const c0 = typeof card === 'string' ? { id: card, k: S.uid++, made: true } : card; if (S.cards[c0.id].t === 'M') { F[i] = { kind: 'M', card: c0, owner: P.i, slot: i, lv: c0.lvOv ?? S.cards[c0.id].lv ?? 0, acted: !!o.stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: P.i, id: c0.id, slot: i }); return F[i]; }
+      H.summon(P, c0.id, i, { ...o, card: c0 }); return F[i]; },
+    // 레벨을 n으로 하고 전부 자기 속성 유소울로(유지비 0). perm이 아니면 그 턴만
+    paint: (u, n, perm, at = d(u).at) => { if (!live(u)) return; n = Math.max(0, Math.min(10, n)); if (!perm) { u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.updBack ??= u.upd || 0; }
+      u.lv = n; u.soulOv = { a: at && at !== '무' && at !== '없음' ? { [at]: n } : {}, t: n }; delete u.neutralAdd; u.upd = -(S.cards[u.card.id].up || 0) + (u.handUp || 0); },
+    addUp: (u, n) => { n = Math.min(n, 10 - u.lv); if (live(u) && n) { u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), n); } },
+    // 필드 카드를 뽑아 다른 편(또는 같은 편) 필드 at칸에 끼워 넣음. stun: true 행동불능 / false 행동가능 / 없으면 그대로
+    moveTo: (u, P, at, stun) => { const Q = S.players[u.owner]; if (!live(u) || P !== Q && P.field.filter(Boolean).length >= P.field.length) return null; Q.field[u.slot] = null; compactSide(Q.field); const F = P.field; compactSide(F); const m = F.filter(Boolean).length, i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = u; u.slot = i; u.owner = P.i; if (stun != null) u.acted = stun; H.ev({ e: 'moved', p: P.i, slot: i, id: u.card.id }); synergy(S, null); return u; },
+    // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
+    handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
+    // 핸드에서 꺼내기
+    takeHand: (P, h) => { handRemove(P, h); return h; }, hands: P => handCards(P), hd: h => cdOf({ S }, h),
     heroAll: n => heroPoint(S, H, owner, `hero=아군 보유한 모든 히어로 능력 카운터;count=+${n}`, ctx.src, ''),
     // 발동 중인 마법 자신도 '아군 필드 카드'로 셈(12-24 사용자): 필드에서 빠진 상태면 1
     selfOut: () => ctx.sourceCard && !me.field.some(v => v?.card === ctx.sourceCard) ? 1 : 0,
@@ -650,7 +665,7 @@ export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fx
 // 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
 // 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
 const paintOf = (S, u) => Object.values(fieldSoulBase(S, u).a).reduce((a, b) => a + b, 0);
-function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u)]); m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
+function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
 // 교체로 밀려난 핸드·지형 카드도 소각장으로 감(12-25 원작 확인): 같은 칸의 카드가 다른 카드로 바뀌었는데 원래 카드가 아무 데도 없으면 소각장에 넣음
 function settleZones(S, m) {
   if (!m || S.stTick) return; const all = new Set();
@@ -664,14 +679,23 @@ function settleZones(S, m) {
 const SWAP_MINE = new Set('M02722 M02785 M02020 M02408 M02417 M00774 M03336 M03338 M02846 M02900 M02983 M01823 M03801 M03804 M03805 M03806 M03807 M02319 M02323 M01452 M01463 M03712 M03771 M03021 M03105 M03106 M03108 M03110 M03127 M03197 M01152 M03418 M03420 M03438 M03458 M03459 M03461 M03464 M03475 M03478 M00418 M02614 M01924 M02534 M02586 M01006 M01094 M01666 M01689 M03503 M03518 M03535 M03597 M02104 M02172 M00869 M03206 M03274 M03279 M03290'.split(' '));
 export const swapGrave = (S, P) => (S.castM && SWAP_MINE.has(S.castM.card.id) ? S.players[S.castM.owner] : P).grave;
 function settleUpkeep(S, m) {
-  if (m) for (const [u, [up, lv, c]] of m) {
+  // 소울 구성을 통째로 정한 유닛(새로 만든 카드 포함): 유지비 = 남는 무소울
+  const fit = (u, k) => { const a = Object.values(k.a || {}).reduce((x, y) => x + y, 0); if (a > 0 && k.t === u.lv) { u.upd = Math.max(0, k.t - a) - (S.cards[u.card.id].up || 0) + (u.handUp || 0); return true; } };
+  if (m && S.castM) for (const P of S.players) for (const u of P.field) if (u?.kind === 'U' && !m.has(u) && u.card.costOv && !u.ncs && !m.zones.some(q => q[0].some(o => o && o[0] === u.card))) fit(u, u.card.costOv);
+  if (m) for (const [u, [up, lv, c, ov]] of m) {
     if (S.players[u.owner].field[u.slot] !== u) continue;
+    if (S.castM && u.soulOv && u.soulOv !== ov && upkeepOf(S, u) === up && lv === c + up && !u.neutralAdd) { const b = u.upd || 0; if (fit(u, u.soulOv)) { if (u.soulBack) u.updBack ??= b; continue; } }
     const du = upkeepOf(S, u) - up, dl = u.lv - lv, dc = paintOf(S, u) - c, ncs = lv - c - up, left = u.lv - paintOf(S, u) - upkeepOf(S, u);
     if (left === ncs || left >= 0 && left < ncs) continue;                      // 이미 맞음 / NCS 무소울이 유소울로 바뀐 경우
     const put = n => { u.lv = Math.max(0, u.lv + n); if (du && dl !== du) { if (u.soulOv) u.soulOv = { a: { ...u.soulOv.a }, t: u.soulOv.t + du }; else u.neutralAdd = (u.neutralAdd || 0) + du; } };
     if (!dl) put(dc + du); else if (dl === dc) put(du); else if (dl === du) put(dc);
-    else if (!du && !u.ncs) u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), dl - dc);
-    if (u.lv > 10) { const over = u.lv - 10; u.lv = 10; u.upd = (u.upd || 0) - Math.min(over, upkeepOf(S, u)); }   // 레벨(소울 합)은 10까지(12-25 원작 확인)
+    else if (!du && !u.ncs && S.castM && dl > dc && S.castM.card.id !== 'M00459') {   // 마법의 '레벨 증가'는 자기 속성 유소울이 느는 것(유지비 그대로, 12-25 원작 확인)
+      const at = S.cards[u.card.id].at, k = fieldSoulBase(S, u), n = dl - dc; if (u.lvBack != null) u.soulBack = u.soulBack || { v: u.soulOv };
+      u.soulOv = { a: { ...k.a, [at]: (k.a[at] || 0) + n }, t: k.t + (k.t < u.lv ? n : 0) }; delete u.neutralAdd;
+    } else if (!du && !u.ncs) u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), dl - dc);
+    if (u.lv > 10) { let over = u.lv - 10; u.lv = 10;
+      const k = u.soulOv && fieldSoulBase(S, u); if (k) for (const [at, n] of Object.entries(k.a)) { const cut = Math.min(over, Math.max(0, paintOf(S, u) - c), n); if (cut > 0) { k.a[at] -= cut; k.t -= cut; over -= cut; u.soulOv = k; delete u.neutralAdd; } }   // 늘던 유소울이 10에서 멈춤
+      u.upd = (u.upd || 0) - Math.min(over, upkeepOf(S, u)); }   // 레벨(소울 합)은 10까지(12-25 원작 확인)
   }
 }
 function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {

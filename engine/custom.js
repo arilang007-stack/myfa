@@ -78,7 +78,7 @@ import CUSTOM_R1 from './custom_r1.js';
 import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
 import CUSTOM_O1 from './custom_o1.js';
-import CUSTOM_O2 from './custom_o2.js';
+import CUSTOM_O2, { AFTER } from './custom_o2.js';
 import CUSTOM_X3, { SHADOW_ADD, SAME, FORBID_ALL, FORBID_ENH, forbidAll, forbidEnh } from './custom_x3.js';
 
 export const CUSTOM = {
@@ -810,6 +810,7 @@ for (const [k, v] of Object.entries(CUSTOM_R2)) CUSTOM[k] = typeof v === 'functi
 CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack };   // 같은 글(12-23)
 for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const [k, f] of Object.entries(AFTER)) { const old = CUSTOM[k]; CUSTOM[k] = typeof old === 'function' ? x => f(x, old) : { ...old, on_cast: undefined }; if (typeof old !== 'function') throw new Error('AFTER ' + k); }   // 먼저 있던 코드를 돌리고 덧붙임
 for (const L of [CUSTOM_O1, CUSTOM_O2]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };

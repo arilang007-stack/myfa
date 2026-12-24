@@ -660,6 +660,7 @@ function soulCost(S) {
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
       if(restoreEpisodeCard(u.card))delete u.handUp;
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
+      if (u.updBack != null) { u.upd = u.updBack; delete u.updBack; }   // 그 턴만 바뀐 유지비
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
       u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
