@@ -126,5 +126,5 @@ export default {
   // 하급중독공격: 「상대 보유상태 없으면 하급중독, 있으면 감소(DP에 막히면 공방만)」 — 둘 중 하나만
   U05894: poisonAtk, U06666: poisonAtk, U07341: poisonAtk, U06534: poisonAtk,
   // 더블소울: 글은 「다음턴 생성 소울 +2 (자신의 속성)」
-  U04925: { on_attack: x => { if (x.ap < 1) return; const at = x.d(x.self).at; if (at && at !== '무') x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + 2; } },
+  U04925: { on_attack: x => { if (x.ap < 1) return; const at = x.d(x.self).at; if (at && at !== '무') x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + 2; x.me.nextSoul.t += 2; } },
 };

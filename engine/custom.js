@@ -202,6 +202,10 @@ export const CUSTOM = {
   M01385: x => { if (x.B.length >= 2 && new Set(x.B.map(u => x.d(u).race)).size === 1) x.set(x.B, { ap: x.empty(x.foe), hp: x.empty(x.foe) }); },
   M01388: x => { const h = x.hand(x.me), n = x.A.filter((u, i) => h[i] && x.nlen(h[i]) === x.len(u)).length; x.add(x.A, all(n)); },
   M00493: x => x.status(x.B.filter(u => x.up(u) >= x.colored(u)), '행동불능', 1),   // 각 적 유닛 자신의 유소울과 비교(12-24 사용자)
+  // '적 행동가능 다음 유닛' = 행동 못 하는 유닛은 건너뛰고 그 뒤의 첫 행동가능 유닛(12-24 사용자). 초음파 계열 3장
+  U03547: { on_attack: x => { if (x.ap < 1 || !x.other) return; const t = x.B.find(u => u !== x.other && u.slot > x.other.slot && !u.acted && !x.stun(u)); if (t) x.add([t], { ap: -3, dp: -3 }); } },
+  U03653: { on_attack: x => { if (x.ap < 1 || !x.other) return; const t = x.B.find(u => u !== x.other && u.slot > x.other.slot && !u.acted && !x.stun(u)); if (t) x.add([t], { ap: -3, dp: -3 }); } },
+  U09001: { on_attack: x => { if (x.ap < 1 || !x.other) return; const t = x.B.find(u => u !== x.other && u.slot > x.other.slot && !u.acted && !x.stun(u)); if (t) x.add([t], { ap: -3, dp: -3 }); } },
   M00354: x => { const a = x.A.find(u => x.eq(u, '장비')); if (!a) return; let n = x.st(a, 'ap'); if (x.d(a).at !== '금속') n = Math.ceil(n / 2); if (n > 0) x.dmg([...new Set([x.B[0], x.B.at(-1)].filter(Boolean))], n, ['dp', 'hp']); },
   M00178: x => { const c = x.me.grave.filter(c => c !== x.src).at(-1); if (!c || x.card(c).t !== 'U') return; const u = x.summonAt(c.id, 'last', { card: c }); if (!u) return; const k = x.me.grave.indexOf(c); if (k >= 0) x.me.grave.splice(k, 1); if (x.d(u).at === '빛') x.add([u], { ap: 2, hp: 2 }); },
   M01395: x => { for (const a of x.A.filter(u => x.skill(u).split('/').includes('흡혈공격'))) { const e = x.facing(a); if (e) x.dmg([e], Math.abs(a.lv - e.lv), 'HP'); } },
