@@ -5655,4 +5655,13 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('키스멧 추가 부여', ['U03590', 'U03591', 'U03593', 'U03595'].map(i => f(i, '키스멧')), [4, 4, 4, 4]); eq('카르마 추가 부여', ['U03589', 'U03592', 'U03594'].map(i => f(i, '카르마')), [2, 2, 2]);
   const S = C.scene({ F: [['U06715'], []] }); const P = S.players[0]; const b = P.field[0].st.find(s => s.name === '예지').left; S.phase = 'atk'; C.act(S, { t: 'shadow', slot: 0, k: 0 }); eq('미래예측은 예지 +1', P.field[0].st.find(s => s.name === '예지').left, b + 1); }
 
+// 아이템 상성이 실제로 붙는지(장착으로 늘어난 AP/DP/HP가 상성 없는 유닛보다 큰 만큼)
+{ const C = await import('../../tools/check2/core.mjs');
+  const f = (u, it) => { const keep = C.cards[u]; C.cards[u] = { ...keep, eq: ['만능'] };
+    const run = x => { const S = C.scene({ F: [[x], []] }); C.equip(S, 0, it, 0); const b = C.unit(S, S.players[0].field[0]); return [b.ap, b.dp, b.hp]; };
+    const a = run(u), b = run(C.dummy({ n: '무관', st: keep.st, coin: keep.coin, eq: ['만능'], at: keep.at })); C.cards[u] = keep; return a.map((v, i) => v - b[i]); };
+  eq('아이템 상성 라바소드·본쏘우·그린애플크림', [f('U05217', 'I00982'), f('U05216', 'I01074'), f('U05232', 'I01086')], [[3, 0, 1], [2, 0, 2], [2, 0, 1]]);
+  eq('아이템 상성 검게변한바위·각성의열매', [f('U05234', 'I01117'), f('U05202', 'I01152')], [[1, 0, 0], [0, 1, 3]]);
+  eq('아이템 상성 천도복숭아·마스터링·천상의은사', [f('U01307', 'I00484'), f('U03008', 'I00670'), f('U01866', 'I01011')], [[1, 0, 0], [2, 0, 0], [1, 0, 1]]); }
+
 console.log(`규칙 시험 ${ok}개 통과, ${bad}개 틀림`);
