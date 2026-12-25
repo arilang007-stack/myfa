@@ -466,7 +466,7 @@ Object.assign(P_, {
     toHandOf(x, a, x.me); for (const t of T) { if (t.kind === 'U') toHandOf(x, t, x.foe); else if (x.handEmpty(x.foe)) { x.foe.field[t.slot] = null; x.addHand(x.foe, t.card); } }
     const k = x.magics(x.me).filter(m => ['타운포탈', '리콜'].includes(nameOf(x, m))).length; for (const c of hc(x.foe).slice(0, k)) toss(x, x.foe, c); },
   M03578: x => { if (!x.A.length || !majority(x, d => d.aff === '솔져') || !x.B.length) return; const t = x.B.length % 2 ? x.B[1] : x.B[0]; if (!t) return; const n = ceil2(x.len(t)); x.kill([t]); if (!x.live(t)) add(x, x.A.filter(u => x.d(u).aff === '솔져'), AH(n)); },
-  M03579: x => { const H = x.A.filter(u => x.d(u).aff === '헬시리온'), n = H.length; if (!n) return; let k = 0; for (const P of [x.me, x.foe]) for (const m of x.magics(P)) if (m.lv <= n && x.handEmpty(P)) { P.field[m.slot] = null; x.addHand(P, m.card); k++; }
+  M03579: x => { const H = x.A.filter(u => x.d(u).aff === '헬시리온'), n = H.length; if (!n) return; let k = 0; for (const P of [x.me, x.foe]) for (const m of x.magics(P)) if (m !== x.S.castM && m.lv <= n && x.handEmpty(P)) { P.field[m.slot] = null; x.addHand(P, m.card); k++; }
     for (const u of H.slice(0, k)) u.coin = { ...u.coin, ap: { op: '+', per: 9, n: 1 } }; },
   M03580: x => { if (!majority(x, d => d.aff === '빛바람용병단') || !x.B.length) return; const d = ceil2(x.len(minBy(x.B, u => u.lv))); if (d > 1) set(x, x.B.slice(0, 3), { ap: u => x.part(u, 'ap', d, Math.ceil), hp: u => Math.ceil(x.st(u, 'hp') / d) }); },
   M03582: x => { const c = hc(x.me).find(c => { const d = x.card(c); return d.t === 'L' && d.at === '불' && (d.lp || 0) <= 1; }); if (c && x.me.back.length < x.S.opt.backfield) { x.me.hand[x.me.hand.indexOf(c)] = null; x.me.back.push(c); }

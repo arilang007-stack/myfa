@@ -226,7 +226,7 @@ P.M00921 = x => { const n0 = x.foe.soul.t, e = n0 >= 0 && n0 < 5 ? x.foe.field[n
 const landN = (x, Q, at) => Q.back.filter(L => cd(x, L).at === at).length;
 const ALLAT = ['암흑', '불', '물', '숲', '금속', '대지', '빛'];
 const setH = (h, k, n) => { h.costOv = k; h.lvOv = n; h.lvPerm = true; };
-AFTER.M01030 = (x, old) => { const P = x.A.map((a, i) => [a, x.B[i]]).filter(p => p[1]).map(([a, b]) => [a, b.lv, x.up(b), x.colors(b), { ap: x.raw(b, 'ap'), dp: x.raw(b, 'dp'), hp: x.raw(b, 'hp') }]); old(x); for (const [a, n, up, k, v] of P) if (x.live(a)) { x.set([a], v); a.soulBack ??= { v: undefined }; a.soulOv = { a: k, t: n }; delete a.neutralAdd; a.updBack ??= a.upd || 0; a.upd = up - (x.card(a.card).up || 0) + (a.handUp || 0); a.lv = n; } };
+const m1030 = (x, old) => { const P = x.A.map((a, i) => [a, x.B[i]]).filter(p => p[1]).map(([a, b]) => [a, b.lv, x.up(b), x.colors(b), { ap: x.raw(b, 'ap'), dp: x.raw(b, 'dp'), hp: x.raw(b, 'hp') }]); old(x); for (const [a, n, up, k, v] of P) if (x.live(a)) { x.set([a], v); a.soulBack ??= { v: undefined }; a.soulOv = { a: k, t: n }; delete a.neutralAdd; a.updBack ??= a.upd || 0; a.upd = up - (x.card(a.card).up || 0) + (a.handUp || 0); a.lv = n; } };
 P.M01035 = x => { for (const u of x.B) { const n = x.up(u); if (n) x.add([u], { ap: -n }); x.symbol([u], 'ap=▼'); } };
 P.M01038 = x => { const n = Math.trunc(landN(x, x.me, '숲') / 2); if (!n) return; x.add(x.A.slice(0, n), { hp: 2 }); x.add(x.B.slice(0, 1), { ap: -n }); };
 P.M01045 = x => { const n = 6 - x.hands(x.me).length; if (n > 0) { const h = self(x); setH(h, { a: {}, t: n }, n); x.addHand(x.me, h); } };
@@ -638,7 +638,7 @@ P.M03664 = x => { const n = Math.max(1, Math.floor([...x.A.map(u => x.d(u)), ...
 P.M03667 = x => { const f = d => d.aff === '마르힐라', i = x.me.grave.findLastIndex(c => cd(x, c).t === 'U' && f(cd(x, c)) && (cd(x, c).sk || '').split('/').includes('페이트')); if (i < 0 || !x.handEmpty(x.me)) return; x.addHand(x.me, x.me.grave.splice(i, 1)[0]); const n = x.A.filter(u => f(x.d(u))).length + handU(x, x.me).filter(h => f(cd(x, h))).length + 1; if (x.B[0]) x.add([x.B[0]], { ap: -n, hp: -n }); };
 P.M03670 = x => { const u = x.A.find(v => x.d(v).race === '펭귄'); if (!u) return; const n = u.lv; u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); x.status([u], '속박', 1); if (room(x, x.foe)) x.moveTo(u, x.foe, end(x.foe), true); x.pool(alive2(x.foe).slice(0, 2), n, DH); };
 AFTER.M03674 = (x, old) => { const f = c => cd(x, c).n === '운명의검출현', c = x.me.grave.findLast(f), i = x.me.grave.indexOf(c), n = x.me.grave.filter(f).length; old(x); if (c && x.me.grave.filter(f).length < n) x.me.grave.splice(Math.min(i, x.me.grave.length), 0, c); };
-P.M03683 = x => { const c = x.me.field[0]; if (c?.kind === 'U') x.add([c], { hp: -(x.A.length + 1) }); x.grant(x.A, '기술파괴'); };
+P.M03683 = x => { const c = x.me.field[0]; if (c?.kind === 'U') x.add([c], { hp: -(x.A.length + 1) }); x.grantOwn(x.A, '기술파괴', true, 1); };
 P.M03684 = x => { const f = c => ['I01656', 'I01663'].includes(c.id); let n = x.me.grave.filter(f).length, k = 0; for (const u of x.B) { if (n <= 0 || !room(x, x.me)) break; if (u.lv > 3) continue; x.moveTo(u, x.me, next(x)); u.acted = false; n--; k++; } while (k-- > 0) x.me.grave.splice(x.me.grave.findLastIndex(f), 1); };
 P.M03687 = x => { const f = c => ['고대숲의연꽃', '성장의우리'].includes(cd(x, c).n) && cd(x, c).t === 'I'; let k = 0; for (let i = 0; i < x.B.length; i++) { const j = x.me.grave.findLastIndex(f); if (j < 0) break; x.me.grave.splice(j, 1); k++; } if (!k) return; const L = x.B.slice(0, k + 1); stop(L); for (const h of x.hands(x.foe)) if (cd(x, h).t !== 'L') gainH(x, h, L.length, cd(x, h).at === '없음' ? undefined : cd(x, h).at); };
 P.M03690 = x => { const f = c => ['황혼의검', '여명의검'].includes(cd(x, c).n) && cd(x, c).t === 'I', n = x.me.grave.filter(f).length; let k = 0; for (const u of x.B) { if (k >= n || !room(x, x.me)) break; const v = x.putAt(x.me, end(x.me), { ...u.card, k: x.S.uid++, made: true }); if (v) k++; } while (k-- > 0) x.me.grave.splice(x.me.grave.findLastIndex(f), 1); };
@@ -955,5 +955,33 @@ P.M02185 = x => {
   if (b && !(fire(a) && fire(b))) return; if (b) go(b, T[1]); if (fire(a)) go(a, T[0]);
 };
 AFTER.M02122 = (x, old) => { const h = handU(x, x.me).find(c => cd(x, c).race === '비스트'); old(x); const i = x.me.grave.findLastIndex(c => cd(x, c).n === '포가튼'); if (i >= 0 && room(x, x.me)) { const [c] = x.me.grave.splice(i, 1); x.putAt(x.me, end(x.me), c); } };
+
+// ── 코인·기술까지 비교해서 맞춘 것(12-25 밤) ──
+const skOf = u => ({ gsk: u.gsk ? { ...u.gsk } : null, sc: u.skillCard || (u.card || u).id, xsk: (u.xsk || []).map(s => ({ ...s })), sealed: !!u.sealed });
+const putSk = (u, s) => { u.gsk = s.gsk ? { ...s.gsk } : null; if (s.sc === u.card.id) delete u.skillCard; else u.skillCard = s.sc; u.xsk = s.xsk.map(v => ({ ...v })); u.sealed = s.sealed; };
+const SK3 = ['ap', 'dp', 'hp'], maxC = u => Math.max(0, ...SK3.map(k => (u.coin[k]?.per ? u.coin[k].n || 0 : 0)));
+const coins = (x, u, f) => x.coinTurn([u], f);
+AFTER.M01030 = (x, old0) => { const P1 = x.A.map((a, i) => [a, x.B[i]]).filter(p => p[1]).map(([a, b]) => [a, skOf(b)]); m1030(x, old0); for (const [a, s] of P1) if (x.live(a)) putSk(a, s); };
+P.M00366 = x => { const c = handU(x, x.me)[0]; if (!c) return; const b = handBase(x, c), s = skOf(c); for (const u of x.A) { x.add([u], { ap: b.ap, hp: b.hp }); putSk(u, s); } toss(x, x.me, c); };
+P.M00504 = x => { const L = x.A.map((a, i) => [a, x.B[i]]).filter(p => p[1]).map(([a, b]) => [a, b, skOf(a), skOf(b)]); for (const [a, b, p, q] of L) { putSk(a, q); putSk(b, p); } };
+AFTER.M03743 = (x, old) => { if (handU(x, x.me).some(h => cd(x, h).aff === '뮬도다')) old(x); };
+AFTER.M03732 = (x, old) => { const had = new Set(x.B.filter(u => u.item)); old(x); for (const u of x.B) if (had.has(u) && u.item?.id === 'I00193') u.item.noSkill = true; };
+P.M00153 = P.M01994 = x => { for (const u of x.B) { const n = Math.min(5, maxC(u)); if (n) coins(x, u, c => (c ? { ...c, op: '-' } : { op: '-', per: 1, n })); } };
+P.M00785 = x => { for (const u of x.B) coins(x, u, c => (c ? { op: '-', per: Math.min(9, c.per * c.n), n: 1 } : undefined)); };
+P.M00855 = x => { for (const u of [...x.A, ...x.B]) coins(x, u, c => (c ? { op: '-', per: 1, n: 4 } : undefined)); };
+P.M00827 = x => { const u = x.A.find(v => v.lv >= 3); if (!u) return; const n = Math.min(room(x, x.me), maxC(u)); coins(x, u, c => (c ? null : undefined)); for (let i = 0; i < n; i++) x.putAt(x.me, next(x), 'U00346'); };
+P.M00765 = x => { x.A.forEach((a, i) => { const b = x.B[i]; if (!b) return; const p = { ...a.coin }, q = { ...b.coin }; coins(x, a, (c, k) => q[k] || null); coins(x, b, (c, k) => p[k] || null); }); };
+const coinAll = (x, u, d) => coins(x, u, c => { if (!c) return undefined; const n = Math.min(5, c.n + d); return n > 0 ? { ...c, n } : null; });
+P.M00879 = x => { const e = x.B[0]; if (!e) return; const n = maxC(e); for (const u of x.A) coinAll(x, u, n - maxC(u)); };
+P.M00583 = x => { let n = 0; for (const u of x.A) { const k = maxC(u); n += k; coinAll(x, u, -k); } for (; n > 0; n--) { const c = topU(x, x.foe); if (!c) break; x.me.grave.push(c); } };
+P.M01058 = x => { const h = handU(x, x.me)[0]; if (!h) return; const n = lvH(x, h); toss(x, x.me, h); for (const u of [...x.A, ...x.B]) { const at = x.d(u).at, d = ['암흑', '불'].includes(at) ? n : ['금속', '빛'].includes(at) ? -n : 0; if (d) coinAll(x, u, d); } };
+P.M01408 = x => { x.set(x.A, { ap: 0 }); for (const u of x.A) coins(x, u, (c, k) => (c && k === 'ap' ? { ...c, n: 5 } : undefined)); };
+P.M00710 = x => { const n = x.B.length * 0.05; for (const u of x.A) u.mods.push({ s: 'rate', d: n, until: 'turn' }); for (const u of x.B) u.mods.push({ s: 'rate', d: -n, until: 'turn' }); };   // 개수가 아니라 앞면 확률
+P.M01525 = x => { for (const u of x.A) if (x.d(u).at === '불') { const n = ['dp', 'hp'].reduce((s, k) => s + (u.coin[k]?.op === '-' ? u.coin[k].n : 0), 0); if (n) coins(x, u, (c, k) => (!c ? undefined : k === 'ap' ? { ...c, n: Math.min(5, c.n + n) } : c.op === '-' ? null : undefined)); } };
+P.M03774 = x => {   // ×·= 코인은 그대로. 아군은 공격력·체력 코인만
+  const go = (L, d, S) => { for (const u of L) u.coin = Object.fromEntries(SK3.map(k => { const c = u.coin[k]; if (!c || !S.includes(k) || !'+-'.includes(c.op)) return [k, c]; const n = Math.min(5, c.n + (c.op === '+' ? d : -d)); return [k, n > 0 ? { ...c, n } : null]; })); };
+  go(x.A, 2, ['ap', 'hp']); go(x.B, -2, SK3);
+};
+AFTER.M03337 = (x, old) => { const u = x.A.filter(v => x.d(v).race === '놀').at(-1), c0 = u && Object.fromEntries(SK3.map(k => [k, u.coin[k] ? { ...u.coin[k] } : null])); old(x); if (u && x.live(u)) u.mods = u.mods.filter(m => !String(m.s).startsWith('coin_') || m.until !== 'perm'); if (u && x.live(u)) u.coin = Object.fromEntries(SK3.map(k => [k, c0[k] ? { ...c0[k], per: Math.min(9, c0[k].per + 1) } : c0[k]])); };
 
 export default P;

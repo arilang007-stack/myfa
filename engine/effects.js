@@ -4,6 +4,7 @@ import { AFF, AFF_KEEP } from './data/affinity.js';
 import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
 import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
+import { SKILL_ADD } from './data/skill-add.js';
 import { ARTIST } from './data/artist.js';
 import { CUSTOM, STATUS_ALL } from './custom.js';
 import { affinityPartners } from './data/affinity-partners.js';
@@ -561,8 +562,11 @@ export function customApi(S, H, owner, dur, ctx = {}) {
 }
 // 상태를 건 카드의 직접 코드 { on_status_start, on_status_end }. x.self = 상태가 걸린 유닛, x.stName, x.state = {left, n, total}
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
-function statusHook(S, H, u, s, key) {
-  const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name];          // 카드가 직접 정의한 상태 { on, end }
+let ANY_ST = null;   // 상태는 누가 걸었든 똑같이 돎(12-25 원작 확인): 건 카드에 정의가 없으면 같은 이름 상태를 정의한 다른 카드 것을 씀
+function anyStatus(name) { if (!ANY_ST) { ANY_ST = new Map(); for (const c of Object.values(CUSTOM)) for (const [n, d] of Object.entries(c?.statuses || {})) if (Object.keys(d).length && !ANY_ST.has(n)) ANY_ST.set(n, d); } return ANY_ST.get(name) || null; }
+function statusHook(S, H, u, s, key) { const m = skillMark([u]), was = u.gsk, r = statusHook0(S, H, u, s, key); soloSkills(m); if (u.gsk && u.gsk !== was && u.gsk.left === 2) u.gsk.left = 1; return r; }   // 상태가 주는 기술은 그 턴만(다음 소울코스트에 다시 걸림)
+function statusHook0(S, H, u, s, key) {
+  const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name] || !STATUS[s.name] && !(s.src && (CUSTOM[s.src]?.states?.[s.name] || (S.effects?.[s.src] || []).some(r => r[0].startsWith('on_status') && r[6] === s.eid))) && anyStatus(s.name);          // 카드가 직접 정의한 상태 { on, end }
   if (own) {
     const g = own[key === 'on_status_start' ? 'on' : 'end'];
     if (g) unitCustom(S, H, s.src || u.card.id, u.owner, g, { self: u, unit: u, src: s.src || u.card.id, stName: s.name, state: s });
@@ -687,9 +691,16 @@ export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fx
 // 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
 // 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
 const paintOf = (S, u) => Object.values(fieldSoulBase(S, u).a).reduce((a, b) => a + b, 0);
-function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
+function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.skills = S.castM?.card.id[0] === 'M' && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
 // 교체로 밀려난 핸드·지형 카드도 소각장으로 감(12-25 원작 확인): 같은 칸의 카드가 다른 카드로 바뀌었는데 원래 카드가 아무 데도 없으면 소각장에 넣음
+// '부여'는 두 기술 칸을 다 바꿈: 새로 받은 기술에 solo 표시(반대쪽 기술은 일반이 됨)
+const skillMark = L => new Map(L.filter(u => u?.kind === 'U').map(u => [u, [u.gsk, new Set(u.xsk || [])]]));
+function soloSkills(m) {
+  if (!m) return;
+  for (const [u, [g, X]] of m) { if (u.gsk && u.gsk !== g && !u.gsk.both && !u.gsk.syn && !u.gsk.src) u.gsk.solo = true; const N = (u.xsk || []).filter(s => !X.has(s)); if (N.length) { const t = {}; for (const s of N) s.solo = t; } }   // 한꺼번에 받은 둘(공격+방어)은 서로 지우지 않음
+}
 function settleZones(S, m) {
+  if (m) { soloSkills(m.skills); if (S.castM?.card.id[0] === 'M') for (const P of S.players) for (const u of P.field) if (u?.gsk?.name === '일반공격' && u.gsk.atk && !u.gsk.both && !u.gsk.src && !u.gsk.syn) u.gsk.solo ||= true; }
   if (!m || S.stTick) return; const all = new Set();
   for (const P of S.players) { for (const Z of [P.hand, P.back, P.grave, P.deck]) for (const c of Z) if (c) all.add(c); for (const u of P.field) if (u) { all.add(u.card); if (u.item) all.add(u.item); } for (const st of P.ench) for (const e of st) all.add(e.card); }
   S.players.forEach((P, p) => m.zones[p].forEach((old, z) => { const Z = z ? P.back : P.hand;
@@ -2126,10 +2137,11 @@ export function skillRows(S, u, triggers) {
   if (u.item && u.absorbed && !CUSTOM[u.absorbed]?.noSkill) for (const side of [A, D]) if (!it.some(r => side.includes(r[0]))) it = [...it, ...(S.effects[u.absorbed] || []).filter(r => side.includes(r[0]))];   // 무기의영혼화로 흡수한 기술은 새 아이템을 껴도 남음
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
   const g=u.gsk?.name==='일반방어'&&u.gsk.src&&u.gsk.src!==u.item?.id?null:u.gsk;
-  if (g) { const G = g.both ? [...A, ...D] : g.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...g.rows]; it = it.filter(r => !G.includes(r[0])); }
+  if (g) { const G = g.both || g.solo ? [...A, ...D] : g.atk ? A : D; own = [...own.filter(r => !G.includes(r[0])), ...g.rows]; it = it.filter(r => !G.includes(r[0])); }
   const normalDefense=(!g||g.atk)&&it.some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]==='grant_skill'&&r[4]==='skill=해당 방어기술;effect=일반방어와 동일'&&r[5]==='while_equipped');
   if (u.item?.skillCard) { const add = (S.effects[u.item.skillCard] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]); it = [...it.filter(r => !add.some(a => (A.includes(a[0]) ? A : D).includes(r[0]))), ...add]; }
   if (u.item?.fire && (!g || !g.atk || g.src === u.item.id)) { const L = skillLib(S).m['화염공격']; if (L) it = [...it.filter(r => !A.includes(r[0])), ...L.rows]; }   // 마검의지배: 화염공격이 영구 부여된 브륜힐트(아이템의 원래 공격기술 대신)
+  for (const [side, atk] of [[A, true], [D, false]]) if (u.xsk?.length && xSide(u, atk)) { own = own.filter(r => !side.includes(r[0])); it = it.filter(r => !side.includes(r[0])); }
   const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]))||normalDefense, both = !!itemSkill(u);
   return [...own.filter(r => triggers.includes(r[0]) && !((iA || both) && A.includes(r[0])) && !((iD || both) && D.includes(r[0]))),
           ...it.filter(r => triggers.includes(r[0]))];
@@ -2141,7 +2153,7 @@ export const itemSkill = u => u.item && !u.item.noSkill && !u.item.skillCard && 
 function ownSkill(S, u, side) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return false;
   const g = u.gsk;
-  if (g && (g.both || (g.atk ? 'atk' : 'def') === side) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return false;
+  if (g && (g.both || g.solo || (g.atk ? 'atk' : 'def') === side) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return false;
   if (!u.item) return true;
   if (itemSkill(u)) return false;
   const T = side === 'atk' ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy'], code = CUSTOM[u.item.id];
@@ -2150,11 +2162,21 @@ function ownSkill(S, u, side) {
 }
 
 // 원작식 기술(skills_o.js): 지금 가진 공격(방어)기술 이름이 표에 있으면 카드 행 대신 원작 계산식으로. 데미지 앞 단계에서 한 번만 실행
+// 추가로 받은 기술이 차지하는 쪽: 원작은 공격기술 칸·방어기술 칸이 하나씩이라 '추가 부여'도 같은 쪽의 원래 기술을 대신함(12-25 원작 확인)
+export function xSide(u, atk) {
+  let hit = null;
+  for (const g of u.xsk || []) { if (g.ik && g.ik !== u.item?.k) continue;
+    const K = Object.keys(CUSTOM[g.from]?.skills?.[g.name] || {}), a = K.length ? K.some(k => /^on_(attack|kill)/.test(k)) : g.name in ATK, d = K.length ? K.some(k => /^on_(defend|damaged|destroy)/.test(k)) : !a && (g.name in DEF || g.name in MID);
+    if (atk ? a : d) hit = { name: g.name, table: !K.length, solo: g.solo }; else if (g.solo && (a || d) && !(hit && hit.solo === g.solo)) hit = { name: atk ? '일반공격' : '일반방어', table: true }; }
+  return hit;
+}
 export function skillName(S, u, atk) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return '일반공격';
   const g = u.gsk; if (g && (g.both || !!g.atk === atk) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return g.from ? null : g.name;
-  const it = itemSkill(u); if (it && !u.xsk?.length) return it[atk ? 0 : 1] || (atk ? '일반공격' : '일반방어');
-  if (!ownSkill(S, u, atk ? 'atk' : 'def') || u.absorbed || u.xsk?.length) return null;
+  if (g?.solo && !xSide(u, atk)) return atk ? '일반공격' : '일반방어';
+  const xs = xSide(u, atk); if (xs) return xs.table ? xs.name : null;
+  const it = itemSkill(u); if (it) return it[atk ? 0 : 1] || (atk ? '일반공격' : '일반방어');
+  if (!ownSkill(S, u, atk ? 'atk' : 'def') || u.absorbed) return null;
   const c = S.cards[u.skillCard || u.card.id], p = String(c.sk || '').split('/').map(s => s.trim());
   if (p.length === 2) return p[atk ? 0 : 1];
   if (p.length !== 1) return null;
@@ -2164,7 +2186,7 @@ export function skillName(S, u, atk) {
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
 function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const name = skillName(S, u, atk), id = u.skillCard || u.card.id; if (!name) return null;
-  const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u);
+  const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u) || xSide(u, atk);
   return !granted && !u.sealed && T[id] || T[name] || null;
 }
 function originalSkill(S, H, me, foe, atk, phase, fx) {
@@ -2820,7 +2842,7 @@ const STATUS = {
   } },
   유니온: { fn: ({ S, u, add }) => { const c = { S }, L = fieldU(S.players[u.owner]).filter(v => v !== u), r = L.filter(v => cdOf(c, v).race === cdOf(c, u).race).length, a = L.filter(v => cdOf(c, v).aff === cdOf(c, u).aff).length; if (r) { add('ap', r); add('hp', r); } if (a) add('dp', a); } },
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
-  열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
+  열사: {}, 응축: {}, 아스지어: { fn: ({ S, u }) => { if (S.stTick) return; for (const k of STATS) if (u.coin[k]) { const m = u.mods.find(m => m.s === 'coin_' + k && m.src === 'asjier' && m.until === 'perm'); if (m) m.d = Math.min(5, m.d + 1); else u.mods.push({ s: 'coin_' + k, d: 1, src: 'asjier', until: 'perm' }); } } },   // 걸린 순간에도 한 번 // 소울코스트 때만 변환/누적
   하급연합: { dynamic:'union' },
   광폭화: { dynamic:'kills' }, 인커리지: { dynamic:'difference' }, 클랜: { dynamic:'clan' },
   장비오오라: { dynamic:'장비' }, 마법오오라: { dynamic:'마법' }, 야수오오라: { dynamic:'야수' },
@@ -2834,7 +2856,7 @@ const STATUS = {
   석화: { set: { ap: 0 }, d: { dp: 1 } }, 폴리모프: { set: { ap: 0, dp: 0, hp: 2 } },
   트랜스랭크: { end: 'rankdown' },   // 3-21: 해제되면 한 단계 낮은 랭크 카드로 교체(+트랜스랭크 5턴, C가 되면 부여 안 함)
   숲잠입: { forest: true },   // 3-22: 아군 백필드 가을의물든숲 수만큼 AP/HP 증가 + 장거리공격 부여(매 소울코스트 다시, 그 턴만)
-  휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
+  휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4, coin_hp: 1 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
   질식: { left4: ['ap', 'dp'] }, 한파: { left4: ['dp', 'hp'] }, 지옥의불꽃: { fire: true },
   코인증여: { coinN: 2 },   // 3-24: 농민(핸드에서 소환 2턴간 "coin=+2" = 코인 개수 +2, 그 턴만)
@@ -2862,7 +2884,9 @@ const STATUS = {
   마력강화: { handMagic: 1 },
   패닉: { fn: ({ u, add }) => { if (u.kills) add('ap', -2 * u.kills); } },
   오키쉬: { fn: ({ S, u, add }) => {
-    const c = { S }, n = [...fieldU(S.players[0]), ...fieldU(S.players[1])].filter(x => cdOf(c, x).race === '오크').length; if (!n) return;
+    const c = { S }, n = [...fieldU(S.players[0]), ...fieldU(S.players[1])].filter(x => cdOf(c, x).race === '오크').length;
+    if (cdOf(c, u).race !== '오크') for (const k of STATS) if (u.coin[k]) add('coin_' + k, -1);   // 오크가 아니면 코인 -1(오크 수와 상관없음)
+    if (!n) return;
     const orc = cdOf(c, u).race === '오크', v = orc ? n : -n; add('ap', v); add('hp', v);
     if (orc) for (const k of STATS) if (u.coin[k]) add('coin_' + k, 1);
   } },
@@ -3080,7 +3104,7 @@ function fireStatus(S, H, u, s) {
     if (D.rate) add('rate', D.rate);
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; battleCoin(S, u, D.coinN); synergy(S, null); }
-    if (D.skill) grantSkill(S, H, u, D.skill, 'n_turns:1', null);
+    if (D.skill) { grantSkill(S, H, u, D.skill, 'n_turns:1', null); if (u.gsk && !u.gsk.both) u.gsk.solo = true; }
     if (D.fn) D.fn({ S, H, u, s, add });
     if (D.race) { if (!('raceBack' in u)) u.raceBack = u.raceOv; u.raceOv = D.race; }
     if (D.ability) u.eqOv = [D.ability];
@@ -3152,7 +3176,7 @@ function statusTick0(S, H) {
     for (let slot = P.field.length - 1; slot >= 0; slot--) {
       const u = P.field[slot];
       if (!u || u.kind !== 'U' || seen.has(u)) continue;
-      seen.add(u);
+      seen.add(u); skillTick(S, H, u);   // 지난 턴 기술이 먼저 끝나고, 상태가 주는 기술은 이번 턴에 씀
       for (const s of [...(u.st || [])]) {
         if (!here(u)) break;
         if(s.name==='아스지어'&&!(s.late&&s.left<=0)){
@@ -3167,7 +3191,6 @@ function statusTick0(S, H) {
         if(s.name==='응축'&&!late0&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
-      if (here(u)) skillTick(S, H, u);
     }
   }
   // 상태가 끝난 뒤 옮길 것(속박의 편 이동): 두 편을 다 돈 다음에 옮겨야 같은 유닛의 상태가 두 번 돌지 않음
@@ -3248,6 +3271,7 @@ const skillArg = v => {
 function grantSkill(S, H, u, name, dur, src) {
   if (!u || u.kind !== 'U') return;
   let L = skillLib(S).m[name];
+  if (!L) { const n = [name, name.replace(/기술$/, ''), name.replace(/공격(기술)?$/, '')].find(n => skillLib(S).m[n] || n in ATK || n in DEF || n in MID); if (n) { name = n; L = skillLib(S).m[n] || { rows: [], atk: n in ATK }; } }   // 원작 계산식 표에만 있는 기술
   if (!L && src && u.card.id === src) {                             // 섀도우로 자신에게 주는 기술: 카드에 적힌 'G' 행(3-7, 봉인부여 등)
     const rows = (S.effects[src] || []).filter(r => (r[7] || '').includes('G'));
     if (rows.length) L = { rows, atk: rows.some(r => r[0] === 'on_attack' || r[0] === 'on_kill') };

@@ -167,7 +167,7 @@ P.M01930 = {
 };
 // 댄스강습소
 P.M01941 = {
-  activated: x => { const L = x.A.filter(u => x.d(u).aff === '노블'); x.coin(L, 1); x.coinTurn(L, (o, k) => (k === 'ap' && o ? { ...o, op: 'x' } : undefined)); x.grantOwn(L, '매료공격'); },
+  activated: x => { const L = x.A.filter(u => x.d(u).aff === '노블'); x.coinTurn(L, (o, k) => (k === 'ap' && o ? { ...o, op: 'x', n: Math.min(5, o.n + 1) } : undefined)); x.grantOwn(L, '매료공격'); },
   skills: { 매료공격: { on_attack_post: x => { if (x.other && x.live(x.other) && !x.fx.hpDmg && !x.fx.dpDmg) x.set([x.other], { ap: 0 }); } } },
 };
 // 폭약화
@@ -501,7 +501,7 @@ P.M03035 = {
 };
 // 아스크긴
 const ASK = '아스크긴';
-const askin = plus => ({ on: x => { const u = x.self, mine = x.d(u).aff === ASK, n = (Math.floor(x.me.deck.length / 10) % 10) + plus, v = mine ? n : -n; smod(u, 'ap', v); smod(u, 'hp', v); if (plus) x.coin([u], mine ? 1 : -1); } });
+const askin = plus => ({ on: x => { const u = x.self, mine = x.d(u).aff === ASK, n = (Math.floor(x.me.deck.length / 10) % 10) + plus, v = mine ? n : -n; smod(u, 'ap', v); smod(u, 'hp', v); if (plus) for (const k of ['ap', 'dp', 'hp']) if (u.coin[k]?.op === (mine ? '+' : '-')) u.mods.push({ s: 'coin_' + k, d: 1, until: 'turn', src: 'st' }); } });
 P.M03040 = {
   activated: x => { if (!x.A.length || !x.A.every(u => x.d(u).aff === ASK)) return; const n = x.hand(x.me).filter(d => d.n === '출정').length + x.grave(x.me, '출정') + 1;
     for (const u of [...x.A.slice(0, n), ...x.B.slice(0, n)]) x.status([u], u.st?.some(s => /^(하급|중급)아스크(긴|린)$/.test(s.name)) ? '중급아스크긴' : '하급아스크긴', 3); },
@@ -857,7 +857,7 @@ P.M03849 = {
   skills: { 페이크페이트: fakeFate },
 };
 // 투척분쇄
-P.M03732 = x => { if (!most(x, '라티노반')) return; for (const u of x.B) if (!u.item) x.equip(u, 'I00193'); else { x.breakItem(u); u.mods = u.mods.filter(m => !m.src || m.src === 'st' || x.S.cards[m.src]?.t !== 'I'); if (u.gsk?.src && x.S.cards[u.gsk.src]?.t === 'I') u.gsk = null; x.equip(u, 'I00193', { plus: { ap: -5, dp: 1, hp: -4 } }); } };
+P.M03732 = x => { if (!most(x, '라티노반')) return; for (const u of x.B) if (!u.item) x.equip(u, 'I00193'); else { x.breakItem(u); u.mods = u.mods.filter(m => !m.src || m.src === 'st' || x.S.cards[m.src]?.t !== 'I'); if (u.gsk?.src && x.S.cards[u.gsk.src]?.t === 'I') u.gsk = null; x.equip(u, 'I00193', { plus: { ap: -5, dp: 1, hp: -4 } }); if (u.item) u.item.noSkill = true; } };
 // 비밀의공포
 P.M03688 = {
   activated: x => { const key = c => ['동상의열쇠', '비밀의동상'].includes(x.card(c).n), T = x.B.slice(0, x.me.grave.filter(key).length); let k = 0;

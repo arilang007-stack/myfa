@@ -27,6 +27,7 @@ const always = f => k => { if (k.ap < 1) return; f(k); k.hit(k.n()); };
 
 ATK.치명공격 = k => { if (k.ap < 1) return; const n = k.n() * (k.x.has(k.foe, '허약') ? 2 : 1); if (n < k.HP) k.t.hp = ['=', 1]; else k.t.hp = ['-', k.n()]; };
 ATK.약화공격 = surv(k => { k.t.ap = ['-', 1]; k.t.dp = ['-', 1]; });
+ATK.속박공격 = surv(k => k.x.status([k.foe], '속박', 1));
 ATK.석화공격 = surv(k => { k.t.ap = ['=', 0]; k.t.dp = ['+', 1]; });
 ATK.저주공격 = surv(k => { k.t.ap = ['-', 2]; k.t.dp = ['-', 2]; });
 ATK.혼란공격 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.alive(n)) return void k.hit(n); const h = k.HP - (k.safe ? 0 : Math.max(0, n)); k.t.ap = ['=', h]; k.t.hp = ['=', k.sym('hp') === '▼' && h < k.AP ? h : k.AP]; };

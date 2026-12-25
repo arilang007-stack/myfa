@@ -577,7 +577,7 @@ M.M03525 = x => {
 const fireUnit = (x, sk) => /화염공격|광분공격/.test(sk);
 M.M03537 = x => {
   const cards = [...HC(x.me), ...x.me.field.filter(Boolean).map(v => v.card)];
-  if (!cards.some(c => c !== x.src && cd(x, c).n !== '불의노래' && (TYPE.화염광분.has(c.id) || cd(x, c).t === 'U' && fireUnit(x, cd(x, c).sk || '')))) return;
+  if (!cards.some(c => c !== x.src && cd(x, c).n !== '불의노래' && TYPE.화염광분.has(c.id))) return;   // 유닛은 타입이 없어 세지 않음(원작)
   const fire = x.skillEntry('화염공격'); if (!fire) return;
   const add = (own, ownName) => ({ name: (ownName && ownName !== '일반공격' ? ownName + '/' : '') + '화염공격', rows: [...own, ...fire.rows], atk: true, left: Infinity, src: null });
   const atkRows = id => (x.S.effects[id] || []).filter(r => ['on_attack', 'on_kill'].includes(r[0]));
