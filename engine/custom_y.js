@@ -109,7 +109,7 @@ const breath = x => {
   const u = x.self, id = x.idOf('용의숨결', 'I'); if (!id) return;
   if (u.item?.id !== id) x.equip(u, id);
   if (u.item?.id !== id) return;
-  x.addOwn([u], '디토네이트');
+  x.addOwn([u], '디토네이트'); if (u.xsk?.length) u.xsk.at(-1).add = true;
   if (x.other && x.other.lv >= u.lv) u.mods.push({ s: 'ap', d: 1, until: 'perm', src: id }, { s: 'hp', d: 1, until: 'perm', src: id });
 };
 const grow = x => { if (x.stName !== '그로우쉬프트') return false; const u = x.self; u.upd = (u.upd || 0) + 1; perm(x, [u], all(1)); };
@@ -198,14 +198,14 @@ P.U08337 = {
 // ---------- 운명의퍼즐 유닛: 동전 · 후폭풍 ----------
 const after = x => { const n = upkeep(x, x.self); if (n) x.hp(x.B.slice(0, 2), n); };
 const coinPerm = (u, k, d) => { if (u.coin?.[k]) u.mods.push({ s: 'coin_' + k, d, until: 'perm' }); };
-P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) u.coin = { ...u.coin, dp: { n: 2, op: '-' } }; }, on_destroy: after };
+P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) u.coin = { ...u.coin, dp: { n: 2, op: '-', per: 2 } }; }, on_destroy: after };
 P.U08399 = {
   on_attack: x => {
     const L = x.A.map(u => Math.max(0, ...Object.values(u.coin || {}).map(c => c?.n || 0).filter(n => n <= 5))); if (!L.length) return;   // 유닛마다 가장 많은 코인 수
     x.add(x.A.filter(u => u !== x.self), { ap: Math.min(...L), hp: Math.max(...L) });
   }, on_destroy: after,
 };
-P.U08401 = { on_attack: x => { const u = x.A.find(u => u !== x.self && u.slot > x.self.slot); if (u) for (const k of STATS) if (u.coin?.[k] && u.coin[k].op !== '-') coinPerm(u, k, 1); }, on_destroy: after };
+P.U08401 = { on_attack: x => { const u = x.A.find(u => u !== x.self && u.slot > x.self.slot); if (u) for (const k of STATS) if (k !== 'dp' && u.coin?.[k]?.n && u.coin[k].op !== '-') u.coin = { ...u.coin, [k]: { ...u.coin[k], per: Math.min(9, (u.coin[k].per ?? 1) + 1) } }; }, on_destroy: after };   // 코인 수가 아니라 수치(+1C → +2C)
 
 // ---------- 기타 ----------
 P.U07041 = {
@@ -284,7 +284,7 @@ P.U00946 = {
 };
 P.U03707 = { on_attack: x => { if (x.ap >= 1 && x.other && x.eq(x.other, '장비')) x.set([x.other], { ap: 0, dp: 0 }); } };
 P.U03599 = { on_attack: x => { if (x.ap < 1) return; const id = x.idOf(['용기의정령', '지혜의정령', '사랑의정령'][Math.floor(x.S.rng.next() * 3)], 'I'); if (id) x.equip(x.self, id); } };
-P.U05630 = { on_kill: x => { const u = x.B.find(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)); if (u) u.coin = Object.fromEntries(Object.entries(x.self.coin).map(([k, c]) => [k, c && { ...c }])); } };
+P.U05630 = { on_kill: x => { const u = x.B.find(u => u !== x.other && !u.acted); if (u) u.coin = Object.fromEntries(Object.entries(x.self.coin).map(([k, c]) => [k, c && { ...c }])); } };
 P.U08605 = { on_destroy: x => { const id = x.idOf('바이스스피어', 'I'); if (id) x.addHand(x.me, newCard(x, id)); } };
 // 어드바이즈: 글에 적힌 조합만(불/로그 → 변이의물약, 불/뮤턴트 → 괴력발산)
 const advise = (kind, val, name, t) => x => { const d = x.d(x.self), id = x.idOf(name, t); if (id && d.at === '불' && d[kind] === val) x.addHand(x.me, newCard(x, id)); };

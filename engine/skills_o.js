@@ -171,7 +171,7 @@ ATK.미지의검술 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if
 // 선물: 무작위가 아니라 (내 필드×3 + 적 필드 빈칸×2 + 2 + 내 지형 + 내 소각장×3 + 턴×2)를 5로 나눈 나머지로 정해짐(원작)
 ATK.선물전달 = surv(k => { if (k.safe || k.foe.item) return; const c = P => P.field.filter(Boolean).length; give(k, k.foe, [200133, 200024, 200165, 200022, 200740][(c(k.P) * 3 + (5 - c(k.Q)) * 2 + 2 + k.P.back.length + k.P.grave.length * 3 + k.x.S.turn * 2) % 5]); });
 ATK.대지의왕 = plus1(k => { if (k.me.card.id !== 'U03220') return 0; let a = T(landsOf(k, k.P, '대지') / 3); if (a > 0 && !(k.P.back.length && k.P.back.every(c => k.x.card(c).at === '대지'))) a--; if (a > 0) k.self({ ap: ['+', a], hp: ['+', a] }); return Math.max(0, a); });
-ATK.진실규명 = always(k => { if (k.x.blank(k.foe) > spendColor(k.x.colors(k.foe))) { k.foe.noAbility = true; k.x.status([k.foe], '고독', 3); } });
+ATK.진실규명 = always(k => { if (k.x.blank(k.foe) > spendColor(k.x.colors(k.foe))) { k.foe.nameOv = '유력용의자'; k.x.status([k.foe], '고독', 3); } });
 
 // ---------- 297~398번 ----------
 const fieldNo = (k, P) => P.field.filter(u => u && u !== k.me && u !== k.foe).reduce((n, u) => n + no(u), 0)   /* 싸우는 두 유닛은 필드에서 빠져 있음(원작) */, backNo = (k, P) => P.back.reduce((n, c) => n + (+String(c.id).slice(1)), 0);
@@ -246,7 +246,7 @@ ATK.자연의분노 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; k.hit(k.n()); const L = k.P.back.find(c => c.id === 'L00088'); if (L) k.x.setLand(L, 'L00018');
   put(k, L ? [, 101236, 105879, 105221, 100945, 100140, 104857, 100439][Math.min(k.LV, 8)] || 0 : 101236);
 };
-ATK.사형선고 = k => { if (k.ap < 1) return; const n = k.n(); if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
+ATK.사형선고 = k => { if (k.ap < 1) return; const n = k.n(); k.x.grant([k.foe], '일반공격'); if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
 ATK.아티팩트 = onWin(k => { const i = NO(k.me) - 7187; if (!k.me.item && i >= 0 && i < 7) give(k, k.me, 201509 + i); });
 ATK.제피엘의파편 = onWin(k => { if (k.P.hand[0]) return; const v = fieldNo(k, k.Q) + fieldNo(k, k.P) + hc(k.P) + backNo(k, k.Q); k.x.setHand(k.P, 0, { id: ID([100002, 100217, 101199, 101916, 105890, 107210, 302694, 103689, 105215][v % 9]), k: k.x.S.uid++, made: true }); });
 ATK.기간틱브뤼즈 = k => { if (k.ap < 1) return; k.hit(k.n()); if (k.ap < k.HP + k.DP) k.x.status([k.foe], '추락', 2), k.x.status([k.foe], '봉인', 2); };
@@ -302,7 +302,7 @@ ATK.U08340 = k => {   // 암흑/금속: 피닉스스톰이 있으면 버리고 �
   if (i >= 0) { k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null; } else if (n < k.HP) { Object.assign(k.t, { ap: ['=', 2], dp: ['=', 1], hp: ['=', 2] }); return; }
   k.hit(n); };
 ATK.U08507 = k => { const c = k.me.coin?.ap, h = c?.op === '-' && handU(k, k.Q); if (h) { h.hup = (h.hup || 0) + c.n; const d = k.x.hd(h), lv = Math.min(10, (h.lvOv ?? d.lv) + c.n), q = h.costOv || d.cost || { a: {} }; h.costOv = { a: { ...q.a }, t: lv }; h.lvOv = lv; h.lvPerm = true; } if (k.ap > 0) k.hit(k.n()); };
-ATK.U08547 = k => { const u = mate(k); if (u) { k.x.add([u], { dp: 2 }); k.x.grant([u], '돌진공격'); } k.hit(k.n()); };
+ATK.U08547 = k => { const u = mate(k); if (u) { k.x.add([u], { dp: 2 }); k.x.grant([u], '돌진공격'); if (u.gsk) u.gsk.add = true; } k.hit(k.n()); };   // 추가부여: 방어기술은 그대로
 ATK.U08563 = k => { const w = k.B.find(u => u.item?.id === 'I01729'); if (w) k.x.set([w], { hp: 0 }); else { const u = k.B.find(bare); if (u) { const a = k.x.raw(u, 'ap'), h = k.x.raw(u, 'hp'); k.x.equip(u, 'I01729'); k.x.add([u], { ap: a - k.x.raw(u, 'ap'), hp: h - k.x.raw(u, 'hp') }); } } k.hit(k.n()); };
 ATK.U08566 = always(k => { for (let i = Math.min(k.P.soul.t + 1, room(k, k.P)); i > 0; i--) put(k, 301005); });
 ATK.U08599 = always(k => { k.P.nextSoul.t = half(k.LV); });
@@ -471,3 +471,5 @@ MID.바다의지원 = die(k => {
   const v = put(k, 100523); if (v) { v.soulOv = { a: {}, t: v.lv }; v.upd = v.lv - (k.x.card({ id: 'U00523' }).up || 0); }
 });
 MID.숲의분노 = die(k => { if (k.P.back.length <= k.Q.back.length) return; k.P.back.pop(); if (k.Q.back.length < 10) k.Q.back.push({ id: 'L00022', k: k.x.S.uid++, made: true }); });
+// 카드 글에 적힌 기술이 상태·아이템으로 받아야 생기는 것이고, 타고난 공격기술은 없는 유닛(12-26 원작 확인)
+for (const n of ['04685', '04686', '04687', '05773', '05808']) ATK['U' + n] = k => k.hit(k.n());

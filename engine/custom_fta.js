@@ -13,7 +13,7 @@ const regenSkill = { 리제너레이션: { on_attack: x => {
 const regenSummon = x => {
   if (!x.fromHand || !x.A.length) return;
   const L = [...x.A].sort((a, b) => a.lv - b.lv);
-  for (const u of new Set([L[0], L.at(-1)])) x.addOwn([u], '리제너레이션');
+  for (const u of new Set([L[0], L.find(u => u.lv === L.at(-1).lv)])) x.addOwn([u], '리제너레이션');
 };
 put(range('U', 8410, 8415), { on_summon: regenSummon, skills: regenSkill });
 

@@ -137,8 +137,9 @@ const neutralAp = x => { const n = neutralOf(x, x.self); if (x.ap >= 1 && n) x.a
 const soulUse = x => neutralToColor(x, x.self);
 const tactic = (x, kind) => {
   const h = hand(x.me).find(h => x.card(h).t === 'U');
-  if (h) h.gsk = { name: '일반공격', rows: [], atk: true, both: true, left: 1, src: null };
-  x.grant(x.B, kind);
+  if (!h) return;   // 핸드에 유닛이 없으면 아무 일도 없음. 적은 공격·방어기술 둘 다 일반으로
+  h.gsk = { name: '일반공격', rows: [], atk: true, both: true, left: 1, src: null };
+  x.grant(x.B, '일반공격');
 };
 const lastLandName = (x, P) => (P.back.length ? x.nlen(x.card(P.back.at(-1))) : 0);
 const kendScale = x => { if (x.ap >= 1) x.fx.bonus += Math.abs(lastLandName(x, x.me) - lastLandName(x, x.foe)); };

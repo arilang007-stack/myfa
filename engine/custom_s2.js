@@ -102,7 +102,7 @@ reg('03341 05633', {
 });
 
 // ---------- 조커코인 · 울티밋플러그 · 밴딩어택 ----------
-P.U03353 = { drop: ['on_kill'], atkKill: x => { if (!x.other) return; const u = x.B.find(u => !u.acted && u.slot > x.other.slot); if (u) x.coinTurn([u], (c, k) => x.self.coin[k]); } };
+P.U03353 = { drop: ['on_kill'], atkKill: x => { if (!x.other) return; const u = x.B.find(u => u !== x.other && !u.acted); if (u) x.coinTurn([u], (c, k) => x.self.coin[k]); } };
 P.U03519 = {
   drop: ['on_attack', 'on_kill', 'on_destroy'],
   passive: a => a.rate(-0.05),   // 카드 행의 코인 확률 +5%는 울티밋매터(아이템) 쪽 효과라 상쇄

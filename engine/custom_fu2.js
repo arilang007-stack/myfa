@@ -343,7 +343,7 @@ put('U08416', { on_summon: x => {
   if (!x.fromHand || !x.A.length) return;
   const L = [...x.A].sort((a, b) => a.lv - b.lv);
   const rows = (x.S.effects.U07306 || []).filter(r => r[0] === 'on_attack');
-  for (const u of new Set([L[0], L.at(-1)])) u.gsk = { name: '리제너레이션', rows, atk: true, left: Infinity, src: null };
+  for (const u of new Set([L[0], L.find(u => u.lv === L.at(-1).lv)])) u.gsk = { name: '리제너레이션', rows, atk: true, left: Infinity, src: null };
 } });
 // 챕터 오라 누락(컨슘·예측공격 챕터 카드)
 const CHAPTER = [[3796, 3919], [3926, 4350], [4358, 5563], [5571, 5814], [5868, 6126], [6163, 6659], [6663, 6689], [6691, 7160], [7163, 7200], [7202, 7238], [7271, 7301], [7304, 7350], [7352, 7450], [7465, 7527], [7564, 7754], [7756, 7981], [7983, 8028], [8030, 8486], [8495, 8608], [8610, 8632], [8640, 8640], [8642, 8673]];

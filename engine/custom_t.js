@@ -183,11 +183,11 @@ const fate = {
 };
 reg('08396 08398 08400 08402', fate);
 reg('08396', { on_attack: x => { const t = nextFoe(x); if (t) coinTo(x, t, 'hp', { op: '-', per: 1, n: 5 }); } });
-reg('08398', { on_attack: x => { const a = nextAlly(x); if (a) x.status([a], '중급행운', 2); const f = x.B.find(u => !u.st?.some(s => s.name === '중급망각')); if (f) x.status([f], '중급망각', 2); } });
+reg('08398', { on_attack: x => { const a = nextAlly(x); if (a) x.status([a], '중급행운', 2); const no = u => !u.st?.some(s => s.name === '중급망각'), f = x.other && x.live(x.other) && no(x.other) ? x.other : x.B.find(u => u !== x.other && no(u)); if (f) x.status([f], '중급망각', 2); } });   // 싸우는 상대 먼저
 reg('08400', { on_attack: x => { const a = nextAlly(x); if (!a) return;
   if (a.coin.ap?.op === '-') coinTo(x, a, 'ap', { ...a.coin.ap, op: '+' });
   else for (const k of STATS) if (a.coin[k]) coinTo(x, a, k, { ...a.coin[k], n: Math.min(5, a.coin[k].n + 1) }); } });
-reg('08402', { on_attack: x => x.coinTurn(x.A, c => (!c ? undefined : c.op === '+' ? { ...c, n: Math.min(5, c.n + 1), per: c.per + 1 } : c.op === '-' ? { ...c, n: Math.max(0, c.n - 1), per: Math.max(0, c.per - 1) } : undefined)) });
+reg('08402', { on_attack: x => x.coinTurn(x.A, c => (!c ? undefined : c.op === '+' ? { ...c, n: Math.min(5, c.n + 1), per: c.per + 1 } : c.op === '-' ? { ...c, n: Math.max(0, c.n - 1), per: Math.max(1, c.per - 1) } : undefined)) });
 
 // ---------- 마력감지 · 마력폭발 ----------
 const sumLv = L => L.reduce((n, v) => n + v, 0);
@@ -204,7 +204,7 @@ reg('08611 08612 08613 08614 08615 08616 08617', {
 // ---------- 풀제네레이트 ----------
 const regen = x => { if (!x.fromHand || !x.A.length) return; const L = [...x.A].sort((a, b) => a.lv - b.lv);
   const rows = (x.S.effects.U07306 || []).filter(r => r[0] === 'on_attack');
-  for (const u of new Set([L[0], L.at(-1)])) u.gsk = { name: '리제너레이션', rows, atk: true, left: Infinity, src: null }; };
+  for (const u of new Set([L[0], L.find(u => u.lv === L.at(-1).lv)])) u.gsk = { name: '리제너레이션', rows, atk: true, left: Infinity, src: null }; };
 reg('08410 08411 08412 08413 08414 08415', { on_summon: regen });
 
 // ---------- 카타엘류: 트라이브오라 / 침식 ----------

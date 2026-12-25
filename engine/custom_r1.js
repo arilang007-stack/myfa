@@ -495,20 +495,20 @@ full('06719', {
   shadow: [x => { const t = x.B.find(u => !u.item); if (!t) return false; x.status([t], '고갈', 2); }],
   statuses: { 고갈: { end: x => { if (!x.self.item) x.kill([x.self]); } } },
 });
-// 트랜지션: 공격 직전 핸드 수에 따라 기술 결정(0~2·6장은 카드 고유의 처치 기술)
-const transition = x => { const n = hcards(x.me).length, name = n === 3 || n === 4 ? '흡혈공격' : n === 5 ? '석화공격' : null; if (x.self.gsk?.trans) x.self.gsk = null; if (!name) return; x.grant([x.self], name); if (x.self.gsk) x.self.gsk.trans = true; };
+// 중급트랜지션: 상태가 발동할 때(소울코스트) 핸드 수에 따라 그 턴의 공격기술 결정(0~2·6장은 카드 고유의 처치 기술). 방어기술은 그대로
+const transition = own => ({ 중급트랜지션: { on: x => { const n = hcards(x.me).length, name = n === 3 || n === 4 ? '흡혈공격' : n === 5 ? '석화공격' : null; if (name) x.grant([x.self], name, 'n_turns:2'); else x.grantOwn([x.self], own, true, 2); } } });
 full('06799', {
-  preAttack: transition,
+  statuses: transition('무기의부름'),
   defPre: x => { if (x.other?.st?.length) x.fx.reduce += 2; },
-  atkKill: x => {
+  skills: { 무기의부름: { on_kill: x => {
     const it = x.me.grave.find(c => { const d = x.card(c); return d.t === 'I' && d.at === '금속' && (d.lv || 0) <= x.self.lv; });
     const others = x.A.filter(u => u !== x.self);
     if (it) x.regive(it, others); else if (others[0]) x.equip(others[0], 'I00078');
-  },
+  } } },
 });
 full('06795', {
-  preAttack: transition,
-  atkKill: x => { for (const u of units(x.foe).filter(u => u !== x.other && u.lv >= x.self.lv)) x.morphTo(u, 'U02024'); },
+  statuses: transition('영혼탐색'),
+  skills: { 영혼탐색: { on_kill: x => { for (const u of units(x.foe).filter(u => u !== x.other && u.lv >= x.self.lv)) x.morphTo(u, 'U02024'); } } },
   selfDie: x => x.status(units(x.foe).slice(0, 2), '중급망각', 2),
 });
 // 에카마엘

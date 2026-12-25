@@ -564,19 +564,20 @@ export function customApi(S, H, owner, dur, ctx = {}) {
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
 let ANY_ST = null;   // 상태는 누가 걸었든 똑같이 돎(12-25 원작 확인): 건 카드에 정의가 없으면 같은 이름 상태를 정의한 다른 카드 것을 씀
 function anyStatus(name) { if (!ANY_ST) { ANY_ST = new Map(); for (const c of Object.values(CUSTOM)) for (const [n, d] of Object.entries(c?.statuses || {})) if (Object.keys(d).length && !ANY_ST.has(n)) ANY_ST.set(n, d); } return ANY_ST.get(name) || null; }
-function statusHook(S, H, u, s, key) { const m = skillMark([u]), was = u.gsk, r = statusHook0(S, H, u, s, key); if (s.name !== '세력') soloSkills(m); if (u.gsk && u.gsk !== was && u.gsk.left === 2) u.gsk.left = 1; return r; }   // 상태가 주는 기술은 그 턴만(다음 소울코스트에 다시 걸림)
+// 기술을 '추가'로 주는 상태: 반대쪽(공격·방어) 기술은 그대로 둠. 나머지 상태의 부여는 둘 다 바꿈
+const ADDST = new Set('세력 중급광폭화 라이즈업 트랜지션 중급트랜지션 트랜스포메이션 차원의진화'.split(' '));
+function statusHook(S, H, u, s, key) { const m = skillMark([u]), was = u.gsk, r = statusHook0(S, H, u, s, key); if (!ADDST.has(s.name)) soloSkills(m); if (u.gsk && u.gsk !== was && u.gsk.left === 2) u.gsk.left = 1; return r; }   // 상태가 주는 기술은 그 턴만(다음 소울코스트에 다시 걸림)
 function statusHook0(S, H, u, s, key) {
-  const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name] || !STATUS[s.name] && !(s.src && (CUSTOM[s.src]?.states?.[s.name] || (S.effects?.[s.src] || []).some(r => r[0].startsWith('on_status') && r[6] === s.eid))) && anyStatus(s.name);          // 카드가 직접 정의한 상태 { on, end }
-  if (own) {
-    const g = own[key === 'on_status_start' ? 'on' : 'end'];
-    if (g) unitCustom(S, H, s.src || u.card.id, u.owner, g, { self: u, unit: u, src: s.src || u.card.id, stName: s.name, state: s });
-    return true;
-  }
+  // any = 다른 카드에 정의된 같은 이름 상태. 건 카드에 제 처리가 있으면 그것이 먼저
+  const run = own => { const g = own[key === 'on_status_start' ? 'on' : 'end']; if (g) unitCustom(S, H, s.src || u.card.id, u.owner, g, { self: u, unit: u, src: s.src || u.card.id, stName: s.name, state: s }); return true; };
+  const any = !STATUS[s.name] && !(s.src && (CUSTOM[s.src]?.states?.[s.name] || (S.effects?.[s.src] || []).some(r => r[0].startsWith('on_status') && r[6] === s.eid))) && anyStatus(s.name);
+  const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name] || !(S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key]) && any;          // 카드가 직접 정의한 상태 { on, end }
+  if (own) return run(own);
   // 카드별 상태 정의 CUSTOM[id].states[이름] = { start, end } (건 카드 종류와 무관, 다른 카드의 같은 이름 상태에는 영향 없음)
   const f = s.src && (CUSTOM[s.src]?.states?.[s.name]?.[key === 'on_status_start' ? 'start' : 'end'] || S.cards[s.src]?.t === 'U' && CUSTOM[s.src]?.[key]);
-  if (!f) return false;
+  if (!f) return any ? run(any) : false;
   const r = unitCustom(S, H, s.src, u.owner, f, { self: u, unit: u, src: s.src, sourceCard: u.card.id === s.src ? u.card : undefined, stName: s.name, state: s });
-  return r === 'table' ? r : r !== false;
+  return r === 'table' ? r : r !== false || (any ? run(any) : false);
 }
 // 마법 발동 뒤: 히어로 능력 등이 걸어 둔 '이번 턴 마법 사용 시' 처리(P.magicHook = {turn, id}, CUSTOM[id].onMagic)
 // R1: 이번 턴 히어로 능력이 마법 처리를 바꿈. P.watch = [{turn, id}], CUSTOM[id].watch(x, card, caster) → true면 원래 효과 대신
@@ -697,7 +698,7 @@ function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (c
 const skillMark = L => new Map(L.filter(u => u?.kind === 'U').map(u => [u, [u.gsk, new Set(u.xsk || [])]]));
 function soloSkills(m) {
   if (!m) return;
-  for (const [u, [g, X]] of m) { if (u.gsk && u.gsk !== g && !u.gsk.both && !u.gsk.syn && !u.gsk.src) u.gsk.solo = true; const N = (u.xsk || []).filter(s => !X.has(s)); if (N.length) { const t = {}; for (const s of N) s.solo = t; } }   // 한꺼번에 받은 둘(공격+방어)은 서로 지우지 않음
+  for (const [u, [g, X]] of m) { if (u.gsk && u.gsk !== g && !u.gsk.both && !u.gsk.syn && !u.gsk.src && !u.gsk.add) u.gsk.solo = true; const N = (u.xsk || []).filter(s => !X.has(s) && !s.add); if (N.length) { const t = {}; for (const s of N) s.solo = t; } }   // 한꺼번에 받은 둘(공격+방어)은 서로 지우지 않음
 }
 function settleZones(S, m) {
   if (m) { soloSkills(m.skills); if (S.castM?.card.id[0] === 'M') for (const P of S.players) for (const u of P.field) if (u?.gsk?.name === '일반공격' && u.gsk.atk && !u.gsk.both && !u.gsk.src && !u.gsk.syn) u.gsk.solo ||= true; }
@@ -2207,7 +2208,7 @@ export function midSkill(S, H, me, foe, fx, hit) {
   me.midDone = true; return k;
 }
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
-export function runSkills(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
+export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   if (triggers.includes('on_attack') || triggers.includes('on_defend')) { const r = originalSkill(S, H, me, foe, triggers.includes('on_attack'), phase, fx); if (r) return; }
@@ -3102,9 +3103,9 @@ function fireStatus(S, H, u, s) {
     for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
     if (D.fire && cur < 6) add('hp', -(6 - cur));
     if (D.rate) add('rate', D.rate);
-    if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
+    if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); if (u.gsk?.name === '장거리공격') u.gsk.solo = true; }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; battleCoin(S, u, D.coinN); synergy(S, null); }
-    if (D.skill) { grantSkill(S, H, u, D.skill, 'n_turns:1', null); if (u.gsk && !u.gsk.both) u.gsk.solo = true; }
+    if (D.skill) { grantSkill(S, H, u, D.skill, 'n_turns:1', null); if (u.gsk && !u.gsk.both && !ADDST.has(s.name)) u.gsk.solo = true; }
     if (D.fn) D.fn({ S, H, u, s, add });
     if (D.race) { if (!('raceBack' in u)) u.raceBack = u.raceOv; u.raceOv = D.race; }
     if (D.ability) u.eqOv = [D.ability];
