@@ -121,7 +121,7 @@ P.M01750 = x => { const m = x.magics(x.foe)[0]; if (!m) return; const n = x.me.g
 // 알리바이
 P.M01775 = {
   activated: x => x.status(x.A.slice(0, 1), '정예', 3),
-  statuses: { 정예: { on: x => { const u = x.self, s = x.state; if (s.val == null) s.val = Math.min(10, Math.max(0, ...Object.values(x.me.soul.a))); const n = s.val; if (!n) return; smod(u, 'ap', n); smod(u, 'hp', n); const k = cost(x, u); k.t += n; lvTurn(u, u.lv + n); x.soulTurn(u, k); } } },
+  statuses: { 정예: { on: x => { const u = x.self, s = x.state; if (s.val == null) s.val = Math.min(10, Math.max(0, ...Object.values(x.me.soul.a))); const n = s.val; if (!n) return; smod(u, 'ap', n); smod(u, 'hp', n); const k = cost(x, u), g = Math.min(n, 10 - u.lv); if (g <= 0) return; k.t += g; lvTurn(u, u.lv + g); x.soulTurn(u, k); } } },
 };
 // 선전포고
 P.M01800 = {
@@ -150,7 +150,7 @@ P.M03746 = { activated: x => { const me = x.A.find(u => x.d(u).race === '미어�
 // 뒤늦은도착
 const contractHand = x => hc(x.me).find(c => c.hst?.some(s => s.name === '계약' && s.src === 'M01871'));
 P.M01871 = {
-  activated: x => { x.status(x.A.slice(0, 1), '계약', 3); x.status(x.A.slice(0, 1), '계약해지', 3); const c = hu(x, x.me)[0]; if (c) hst(c, 'M01871', '계약', 3); },
+  activated: x => { const c = hu(x, x.me)[0]; if (c) hst(c, 'M01871', '계약', 3); x.status(x.A.slice(0, 1), '계약', 3); x.status(x.A.slice(0, 1), '계약해지', 3); },
   statuses: {
     계약: { on: x => { const c = contractHand(x); if (c) smod(x.self, 'ap', x.base(x.card(c)).ap); } },
     계약해지: { end: x => { const u = x.self; if (!x.live(u)) return; x.vanishSelf = true; x.kill([u]); if (x.live(u)) return; const c = contractHand(x), F = x.me.field, at = F.findLastIndex(Boolean) + 1; if (!c || at >= F.length) return;
@@ -768,7 +768,7 @@ P.M03468 = {
 // 소중한부화
 const EGG = { I01227: '피닉스', I00352: '티라노', I00773: '파소에피닉스', I00612: '샌드비스트' };
 P.M03472 = {
-  activated: x => { if (!x.pureSoul('빛')) return; const u = x.A.at(-1); if (u) { const ids = Object.keys(EGG); x.equip(u, ids[Math.floor(x.S.rng.next() * ids.length)]); x.status([u], '에그그로잉', 1); }
+  activated: x => { const u = x.A.at(-1); if (u && !u.item) { const ids = Object.keys(EGG); x.equip(u, ids[Math.floor(x.S.rng.next() * ids.length)]); x.status([u], '에그그로잉', 1); }
     const t = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (t) { t.acted = true; x.status([t], '중급망각', 3); } },
   statuses: { 에그그로잉: { end: x => { const u = x.self, name = u.item && EGG[u.item.id]; if (!name || !x.live(u)) return; const L = spawned(x.me, () => x.make(name, 'empty', 1)); for (const v of L) v.atOv = '빛'; } } },
 };

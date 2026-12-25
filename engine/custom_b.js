@@ -86,7 +86,9 @@ function dualBonus(x, at) {
 const EKA = x => Object.keys(x.S.cards).filter(k => x.S.cards[k].t === 'L' && x.S.cards[k].race === '에카마엘');
 // 지형 1(맨 앞)을 무작위 에카마엘 지형으로. 바꾼 지형 데이터
 function ekaSwap(x) {
-  const L = x.me.back[0]; if (!L) return null; const pool = EKA(x); L.id = pool[Math.floor(x.S.rng.next() * pool.length)]; resync(x); return x.card(L);
+  const L = x.me.back[0]; if (!L) return null; // 원작: 내 백필드 번호 합 + 적 필드 번호 합으로 정해짐
+  const pool = ['L00121', 'L00122', 'L00123', 'L00124', 'L00125', 'L00126', 'L00127', 'L00128', 'L00173'], num = c => (/^[LUIME]\d{5}$/.test(c.id) ? 'LUIME'.indexOf(c.id[0]) * 1e5 + +c.id.slice(1) : 0);
+  const k = x.me.back.reduce((n, c) => n + num(c), 0) + x.foe.field.reduce((n, c) => n + (c && c.kind !== 'X' ? num(c.card) : 0), 0); L.id = pool[k % 9]; resync(x); return x.card(L);
 }
 const isRaceOrAff = (d, v) => d.race === v || d.aff === v;
 
