@@ -310,7 +310,9 @@ Object.assign(P_, {
     for (const u of lo) if (swapU(x, u, nid(x, '콰지트', 'U')) !== u) n++; for (const u of hi) if (swapU(x, u, nid(x, '카오스마스터', 'U')) !== u) n++;
     if (n) x.morph(x.B.slice(0, n), '하프데드바디'); else x.status(x.B.slice(0, 2), '행동불능', 1); if (dark) x.newLand(x.me, '망자의휴식처'); },
   M01519: x => { if (!x.pureSoul('물')) return; const n = x.back(x.me, '파도지대'); if (!n) return; const strong = inAlly(x, '워터마스터'), L = born(x, '신비의바다', 'next', n);
-    let k = L.length; if (strong) for (const u of L) swapU(x, u, 'U09001'); if (k >= 3 && x.me.back[0]) setLand(x, x.me.back[0], '심해'); },
+    // 강화형은 다른 카드가 아니라 같은 카드에 4레벨(물3 무1)·AP 7·HP 6을 덮어쓴 것(원작). 코인·기호·기술은 그대로
+    const k = L.length; if (strong) for (const u of L) { setBase(u, { ap: 7, dp: 0, hp: 6 }); u.lv = 4; u.soulOv = { a: { 물: 3 }, t: 4 }; u.card.lvOv = 4; u.card.lvPerm = true; u.card.costOv = { a: { 물: 3 }, t: 4 }; }
+    if (k >= 3 && x.me.back[0]) setLand(x, x.me.back[0], '심해'); },
   M01527: x => { const P = x.A.filter(u => x.d(u).race === '펭귄'), b = P.find(u => x.d(u).n !== (P[0] && x.d(P[0]).n)); if (!b) return; if (![P[0], b].map(u => die(x, u)).every(Boolean)) return;
     const [u] = born(x, '펭귄전함대', 'empty'); if (u) { x.toFront(u); u.kills = 2; } },
   M01532: x => { const n = hcards(x.me).filter(c => isT(x, c, 'I')), k = n.length; if (!k) return; for (const u of x.B.slice(-k)) { const nu = swapU(x, u, nid(x, '스퀘어맨', 'U')); if (nu && nu !== u) x.equip(nu, n[0].id); } },
