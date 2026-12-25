@@ -144,8 +144,8 @@ put('04586 04587 04588 04589 04590 04591 04592', { on_soul_cost: x => {
   else { up = -Math.min(-n, d.up || 0); n -= up; for (const a of AT) while (n < 0 && k.a[a] > 0) { k.a[a]--; n++; } }
   k.t = u.lv; u.soulOv = k; u.upd = (u.upd || 0) - (u.lvUp || 0) + up; u.lvUp = up; x.add([u], { ap, dp, hp });
 } });
-// 버튼(완벽한위장): 자신을 뺀 아군 필드에서 가장 많은 종족·소속(앞쪽 먼저)으로
-put('06200', { on_summon: x => {
-  const top = f => { const m = new Map(); for (const u of x.A) if (u !== x.self) { const v = f(u); if (v !== '없음') m.set(v, (m.get(v) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; };
+// 완벽한위장: 자신을 뺀 아군 필드에서 가장 많은 종족·소속으로(없음은 세지 않음, 같으면 무작위)
+put('06199 06200 07877 07878 07879 07880 07881 07882 07883', { on_summon: x => {
+  const top = f => { const m = new Map(); for (const u of x.A) if (u !== x.self) { const v = f(u); if (v && v !== '없음') m.set(v, (m.get(v) || 0) + 1); } const n = Math.max(0, ...m.values()), L = [...m].filter(e => e[1] === n); return L[Math.floor(x.S.rng.next() * L.length)]?.[0]; };
   const r = top(u => u.raceOv || x.d(u).race), a = top(u => u.affOv || x.d(u).aff); if (r) x.self.raceOv = r; if (a) x.self.affOv = a;
 } });

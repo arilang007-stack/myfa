@@ -33,7 +33,7 @@ const gsk2 = (u, o) => { if (u?.gsk) Object.assign(u.gsk, o); };
 
 // ============================== 지형 ==============================
 const land = (soul, magic = true) => ({ soul, magicLand: magic });
-const burn = (x, at) => { const s = x.me.soul; if ((s.a[at] || 0) < 1 || s.t < 1) return false; s.a[at]--; s.t--; return true; };
+const burn = (x, at) => { const s = x.me.soul; if ((s.a[at] || 0) < 1 || s.t < 1) return false; s.a[at]--; return true; };
 const plain = x => x.setProd(x.land, {}, 1);                                  // 생성 무소울 1인 일반지형
 const lpPlain = x => { if (x.me.lp >= 1) { x.me.lp -= 1; plain(x); } };
 const ofAt = (x, L, at) => L.filter(u => x.d(u).at === at);
@@ -76,7 +76,7 @@ Object.assign(Z, { L00188: heroLand('암흑', '블랙랜드'), L00189: heroLand(
 // 생성 유소울이 모두 X: X 2소울, 라이프-1(최소 1), LP-1(0이면 다음 턴 LP 0) 후 일반지형
 const pureLand = at => land(x => {
   if (!x.pureSoul(at)) return false;
-  x.me.soul.a[at] = (x.me.soul.a[at] || 0) + 2; x.me.soul.t += 2;
+  const N = x.me.nextSoul; N.a[at] = (N.a[at] || 0) + 2; N.t += 2;   // 바로 뒤에 들어오는 다음 턴 소울에 더함
   if (x.me.life > 1) x.me.life -= 1;
   x.me.lp -= 1; plain(x);
 });

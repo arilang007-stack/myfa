@@ -171,7 +171,9 @@ const fate = {
     on: x => {
       const u = x.self; let n = 0;
       const lv = c => c.lvOv ?? x.card(c).lv;
-      x.me.hand.forEach((c, i) => { const d = x.foe.hand[i]; if (c && d && x.card(c).lv != null && lv(c) % 2 === lv(d) % 2) n++; });
+      const HU = P => P.hand.filter(h => h && x.card(h).t === 'U'), foeH = HU(x.foe);
+      HU(x.me).forEach((c, i) => { const d = foeH[i];   // 유닛끼리 앞에서부터 짝지음(원작)
+        if (c && d && x.card(c).lv != null && lv(c) % 2 === lv(d) % 2) n++; });
       const k = soulOf(x, u), at = x.d(u).at, total = colored(k) + n, half = Math.ceil(total / 2);
       if (n) { const a = { ...k.a }; a[at] = (a[at] || 0) + n; x.soulTurn(u, { a, t: k.t + n }); }
       if (half) x.add([u], AH(half));

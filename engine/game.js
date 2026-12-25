@@ -647,10 +647,11 @@ function tick(S, when) {
   }
 }
 // 특수지형 효과: 소울코스트 때 지형 소울이 들어오는 순간 함께(12-18 사용자). 백필드 순서대로, 턴 시작·소울코스트 행 모두
-function tickBack(S, P) {
+// 매직랜드만은 새 소울이 들어오기 전에 발동해, 소각하는 유소울은 이번 턴에 쓰고 남은 것(12-25 원작 확인)
+function tickBack(S, P, magic) {
   if (!S.effects || S.phase === 'over') return;
   const H = hooks(S);
-  for (const L of [...P.back]) runEffects(S, H, L.id, P.i, ['turn_start', 'on_soul_cost'], { src: L.id, tick: true, land: L });
+  for (const L of [...P.back]) if (!!CUSTOM[L.id]?.magicLand === magic) runEffects(S, H, L.id, P.i, ['turn_start', 'on_soul_cost'], { src: L.id, tick: true, land: L });
 }
 
 // ---------- 소울코스트 ----------
@@ -674,9 +675,10 @@ function soulCost(S) {
     for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += u.upFree ? 0 : upkeepOf(S, u) * (S.upDouble === S.turn ? 2 : 1);   // 3-90: 그 턴의 유지비 면제·2배
     for (const u of P.field) if (u) delete u.upFree;
     if (!P.nextAll) secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
-    fillSoul(S, P);                                                // 지형 소울 들어옴(남은 소울은 사라짐)
     const before = new Set(S.players.flatMap(q => q.field.flatMap(u => u?.mods || [])));
-    tickBack(S, P);                                                // 특수지형 효과(턴 시작·소울코스트 행)
+    tickBack(S, P, true);
+    fillSoul(S, P);                                                // 지형 소울 들어옴(남은 소울은 사라짐)
+    tickBack(S, P, false);                                                // 특수지형 효과(턴 시작·소울코스트 행)
     for (const q of S.players) for (const u of q.field) for (const m of u?.mods || []) if (m.until === 'turn' && !before.has(m)) m.fresh = true;   // 3-29: 바로 아래 원상복구에서 지우지 않고 다음 턴 동안 유지
     const paid = Math.min(up, Math.max(0, P.soul.t)); P.soul.t -= paid;
     if (up > paid) P.life -= up - paid;                           // 모자란 만큼 라이프

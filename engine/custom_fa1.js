@@ -138,7 +138,7 @@ FIX.M03447 = { activated: x => {
 } };
 // 매직랜드 L00115~120·172: 소각할 유소울이 없어도 발동해 소울이 음수가 됐고, "X속성 유닛" 대신 앞자리 유닛에게 걸렸음
 // (다른 매직랜드의 직접 코드 custom_z.js와 같은 방식)
-const burn = (x, k) => { const v = x.me.soul; if ((v.a[k] || 0) < 1 || v.t < 1) return false; v.a[k]--; v.t--; return true; };
+const burn = (x, k) => { const v = x.me.soul; if ((v.a[k] || 0) < 1 || v.t < 1) return false; v.a[k]--; return true; };
 const land = (k, f) => ({ magicLand: true, soul: x => { if (!burn(x, k)) return false; f(x, x.A.filter(u => x.d(u).at === k)); } });
 FIX.L00115 = land('불', (x, L) => x.add(L.slice(0, 2), { ap: 1 }));
 FIX.L00116 = land('물', x => x.add(x.B.slice(0, 2), { ap: -1 }));

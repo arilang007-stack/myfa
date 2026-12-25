@@ -177,9 +177,10 @@ M.M03808 = x => { const L = [...x.A.map(x.d), ...hu(x, x.me).map(c => cd(x, c))]
 // 균열의경계: 효과 글 없음(에카마엘 상태·마법의 대상 지형이라는 분류뿐). 지형 자체는 아무 일도 하지 않음
 M.L00173 = { soul: () => false };
 M.L00209 = { magicLand: true, soul: x => {
-  if (x.me.back.some(L => { const p = x.prod(L); return Object.values(p.a || {}).some(n => n > 0); })) return false;
-  const u = x.A.find(u => !colorAt(x.d(u).at)); if (u) x.add([u], { ap: 1, hp: 1 });
-  if (x.me.lp >= 5) { x.me.lp -= 1; x.land.prodOv = { a: {}, t: 1 }; }
+  const pure = !x.me.back.some(L => { const p = x.prod(L); return Object.values(p.a || {}).some(n => n > 0); });
+  const u = pure && x.A.find(u => !colorAt(x.d(u).at)); if (u) x.add([u], { ap: 1, hp: 1 });
+  if (x.me.back.length >= 5 && x.me.lp >= 1) { x.me.lp -= 1;   // 백필드 지형 5 이상(원작)
+    x.land.prodOv = { a: {}, t: 1 }; }
 } };
 M.E00672 = { on: x => { const u = x.su; if (!u) return; const key = d => [...(d.eq || [])].sort().join(); const k = key(x.d(u)); if (!k) return; for (const c of hu(x, x.me)) if (key(cd(x, c)) === k) c.hup = (c.hup || 0) + 2; } };
 
