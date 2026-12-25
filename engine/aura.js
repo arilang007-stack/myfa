@@ -3,6 +3,7 @@
 // 같은 종류의 오라를 가진 유닛은 서로 받지 않고, 오라 유닛이 여럿이어도 한 번만 걸린다.
 import { AURA, EP12, EP46, CHAPTER, NOT_LEGEND } from './data/aura-units.js';
 import { ARTIST } from './data/artist.js';
+AURA.T_XG4 = 2;                                             // 울티밋퓨전 4마리 이상
 const STAY = new Set([2, 70]);                              // 6차 강화(상태·섀도우 능력 제거)에도 남는 오라
 export const auraType = u => {
   if (!u || u.kind !== 'U') return 0; if (u.card.aura4) return 2; if (u.card.lead) return 19; if (u.noAbility || u.card.blank) return 0;

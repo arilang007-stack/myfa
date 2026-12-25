@@ -208,7 +208,7 @@ Object.assign(M, {
   M03085: x => { if (![...hu(x, x.me).map(c => x.card(c)), ...x.A.map(x.d)].every(d => d.aff === '크룩스교국')) return;
     const i = x.me.hand.findIndex(c => !c), t = x.foe.field[i]; if (i >= 0 && t?.kind === 'U') { t.acted = true; enchantOn(x, x.foe, i, '성역의결계', 2); }
     if (hc(x.me).length <= 3) { const c = hu(x, x.me).find(c => x.card(c).aff === '크룩스교국'); if (c) x.me.hand[x.me.hand.indexOf(c)] = { id: x.idOf('성역의문', 'M'), k: x.S.uid++, made: true }; } },
-  M03151: x => { const f = x.foe.field.find(Boolean); if (!f) return; const names = ['메이', '메사', '메이의수호병', '메사의수호병', '불꽃의자매', '해변의메이', '해변의메사', '여름의메이', '여름의메사', '파티의자매', '전야의자매'];
+  M03151: x => { const f = x.foe.field.find(Boolean); if (!f) return; const names = ['메이', '메사', '메이의수호병', '메사의수호병', '불꽃의자매', '해변의메이', '해변의메사', '여름의메이', '여름의메사', '파티의자매', '전야의자매', '불량학생메사'];
     const rel = hu(x, x.me).some(c => names.includes(x.card(c).n)) || x.A.some(u => names.includes(x.d(u).n));
     const name = f.lv % 2 ? '메이의수호병' : '메사의수호병', l = x.card({ id: x.idOf(name, 'U') }).lv;
     if (rel) x.morph(x.B.filter(u => u.lv < l).sort((p, q) => q.lv - p.lv).slice(0, 2), '파이어애로우'); x.make(name, 'next', 1); },

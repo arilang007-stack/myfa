@@ -110,8 +110,8 @@ function swapTop(x, name) { const L = x.me.hand.filter(Boolean); if (!L.length) 
 function seed(x) { if (!x.me.hand[0]) x.setHand(x.me, 0, { id: x.idOf('씨앗', 'I'), k: x.S.uid++, made: true }); }
 
 const CARDS = {
-  M02460: x => { const e = x.B.at(-1), s = x.A.find(u => x.d(u).n === '스나이퍼'), lv = x.srcLv(), own = Object.values(castCost(x).a || {}).reduce((a, b) => a + b, 0);
-    const n = own + (s ? sum(symKeys, k => x.coinN(s, k)) : 0); if (e && n) mod(x, [e], { ap: -n, hp: -n });
+  M02460: x => { const e = x.B.at(-1), s = x.A.find(u => x.d(u).n === '스나이퍼' && x.d(u).rk), lv = x.srcLv(), own = Object.values(castCost(x).a || {}).reduce((a, b) => a + b, 0);
+    const n = own + (s ? Math.max(...symKeys.map(k => x.coinN(s, k))) : 0);   /* 유닛의 코인 수 = 가장 큰 값 */ if (e && n) mod(x, [e], { ap: -n, hp: -n });
     if ((x.me.soul.a.금속 || 0) === lv) regen(x, 'M02460', lv + 1, { attr: '금속' }); },
   M02464: x => { const a = x.A.find(u => u.lv >= 3 && x.d(u).aff === '샌드'); if (!a) return; const n = x.neutral(a), c = a.card; x.toHand([a]); if (x.live(a)) return;
     for (const name of ['모래회오리', '모래지옥', '샌드레이브', '샌드트랩'].slice(0, n)) x.make(name, 'empty', 1);
@@ -189,7 +189,7 @@ const CARDS = {
   M02658: x => { const ok = d => d.t === 'U' && ['C', 'B', 'A', 'S'].includes(d.rk);
     for (const P of [x.me, x.foe]) x.discard(P, ok);
     for (const L of [x.A, x.B]) { const u = L.find(v => ok(x.d(v))); if (u) x.kill([u]); }
-    const lv = x.srcLv() - 1; if (lv >= 1 && fieldOf(x.me).some(u => ['시몬', '시엔'].includes(x.d(u).n))) regen(x, 'M02658', lv); },
+    const lv = x.srcLv() - 1; if (lv >= 1 && fieldOf(x.me).some(u => ['시온', '시엔'].includes(x.d(u).n))) regen(x, 'M02658', lv); },
   M02677: x => { const L = x.me.hand.filter(c => c && x.card(c).aff === '오나라').slice(0, 2); if (L.length < 2) return; const units = L.filter(c => x.card(c).t === 'U').length, to = x.idOf('곤륜', 'L');
     for (const c of L) x.setHand(x.me, x.me.hand.indexOf(c), { id: to, k: x.S.uid++, made: true });
     const e = hi(x.B); if (!e) return; const u = born(x, e.card.id, 'last'); if (!u) return; u.affOv = '오나라'; keep(x, [u], { ap: units, hp: L.length - units }); },

@@ -95,7 +95,7 @@ reg('06522', { passive: undefined, on_status_start: x => {
   const u = x.self, k = u.soulOv || x.d(u).cost || { a: {}, t: 0 }, n = Math.max(0, k.t + (u.neutralAdd || 0) - Object.values(k.a || {}).reduce((p, q) => p + q, 0));
   x.add(x.B.filter(o => o.lv <= n), { ap: -3, dp: -3 });
 } });
-reg('05702', { skipSyn: r => r[0] === 'passive' && /지형 수/.test(r[1]) });
+reg('05702', { skipRow: r => r[0] === 'passive', skipSyn: r => r[0] === 'passive' });   // 기본 카드에는 4차 강화 오오라가 없음. 4마리 이상 합체(T_XG4)만 가짐(원작)
 reg('08505', { skipRow: r => r[0] === 'on_soul_cost' });
 // 열매맺기(엔트): 킬 0 체력의사과, 1~2 홍과, 3 이상 황금사과. 있으면 교체
 reg('04358', { on_status_start: x => { if (x.stName !== '열매맺기') return false; const k = x.self.kills || 0; x.equip(x.self, x.idOf(k >= 3 ? '황금사과' : k ? '홍과' : '체력의사과', 'I')); } });
@@ -110,7 +110,6 @@ reg('08252', bond('팔리시', '베니아', '디컨')); reg('08237', bond('스�
 // 같은 글인데 한쪽만 구현된 것: [받는 카드들, 주는 카드, 항목들]
 export const SAME = [
   ['U07012 U07014 U07016', 'U07011', ['on_summon', 'turn_start']],   // 5차 강화(적 1~4차 강화 능력 제거)
-  ['U05702', 'U06630', ['passive']],   // 4차 강화 오오라: 자신이 아니라 자신을 뺀 아군에게
   ['U01529 U01531 U01533 U01674', 'U01530', ['on_status_start', 'passive']],   // 포비든파워: 걸 때 바로 한 번
   ['U08397 U08399 U08401', 'U08396', ['on_summon', 'on_destroy', 'statuses']],   // 운명의퍼즐 · 후폭풍
   ['U06297 U06299 U06301 U06303', 'U06296', ['on_summon']],   // 드로우카드

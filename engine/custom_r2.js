@@ -361,7 +361,7 @@ M.M02565 = {
     if (who === '알파') perm(x, L, { hp: 1 });
     if (who === '베타') for (const u of L) { u.sym = { ...u.sym, ap: '▲' }; }
     if (who === '감마') for (const u of L) u.upd = (u.upd || 0) - Math.min(1, x.up(u));
-    if (who === '델타' && L.length) x.add(x.B, { ap: -L.length });
+    if (who === '델타') x.add(x.B, { ap: -(L.length + 1) });   // 소환된 유닛도 셈(원작)
     if (who === '오메가') x.bestow(L, '트랜지션', Infinity, 'M02565');
   },
   // 트랜지션: 아군 핸드 카드 수에 따른 공격기술(1~2 기술간파, 3~4 흡혈공격, 5 석화공격 — 0·6장은 유닛마다 다른 기술이라 없음)
@@ -404,7 +404,7 @@ M.M02586 = x => {
 M.M02653 = {
   activated: x => {
     const names = ['린', '자크더애로우', '작은성주', '성주의아들'];
-    if (x.A.some(u => names.includes(x.d(u).n))) { const T = x.B.slice(0, 2); x.dmg(T, 4, 'DP→HP'); if (T[0] && x.live(T[0])) x.equip(T[0], find(x, '킬러나이프', 'I')); }   // 장착은 '대상유닛1'
+    const own = x.A.find(u => names.includes(x.d(u).n)); if (own) { if (!own.item) x.equip(own, find(x, '킬러나이프', 'I')); x.dmg(x.B.slice(0, 2), 4, 'DP→HP'); }   // 원작: 칼은 넷 중 맨 앞 아군이 장착
     const z = x.A.find(u => x.d(u).n === '자크더애로우'); if (!z) return;
     z.atOv = '암흑'; x.grantOwn([z], '이블애로우', true, Infinity);   // 공격기술이 이블애로우로 영구 변경
     if ([...x.A.map(x.d), ...hu(x, x.me).map(c => cd(x, c))].some(d => ['린', '작은성주', '성주의아들'].includes(d.n))) perm(x, [z], { ap: 3, hp: 3 });

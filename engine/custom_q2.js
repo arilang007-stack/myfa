@@ -86,7 +86,7 @@ M.M02468 = x => {
   const n = [...x.me.hand, ...x.me.grave].filter(c => c && x.card(c).n === '스컬윙어설트').length + 1;
   const want = Math.floor(x.me.back.filter(L => x.card(L).at === '암흑').length / 4), king = x.A.find(u => x.d(u).n === '스컬아머킹');
   let made = 0;
-  for (let i = 0; i < want; i++) { const u = x.summonAt(x.idOf('스켈릭웜', 'U'), 'next'); if (!u) break; u.base.ap += n; u.base.hp += n; made++; }
+  for (let i = 0; i < want; i++) { const u = x.summonAt(x.idOf('스켈릭웜', 'U'), 'next'); if (!u) break; u.base.ap = n; u.base.hp = n; made++; }
   if (king && made) { x.addT([king], { ap: made * 2, hp: made * 2 }, 'permanent'); king.upd = (king.upd || 0) - made; }
 };
 // 리콜크래쉬: 핸드 타운포탈/리콜 → 표류, 없으면 소각장 2장 제거 후 적 1·2를 무소울 -1해 덱으로
