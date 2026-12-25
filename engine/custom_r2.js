@@ -615,9 +615,8 @@ M.M03805 = x => {
 M.M03813 = x => {
   const sand = d => d.aff === '샌드';
   const c = HC(x.me).find(c => sand(cd(x, c))), u = x.A.find(v => sand(x.d(v)));
-  if (!c && !u) return;
-  let level;
-  if (c) { level = lv(x, c); toGraveHand(x.me, c); } else { level = u.lv; x.kill([u]); if (x.live(u)) return; }
+  if (!c || !u) return;   // 원작: 핸드와 필드에 다 있어야 하고 두 카드의 레벨을 더함
+  const level = lv(x, c) + u.lv; toGraveHand(x.me, c); x.vanish([u]);
   if (level >= 8) {
     const id = token(x, 'T_SANDWORM_A', { n: '샌드웜A', at: '대지', lv: 8, st: '7 / 1 / 8', coin: '+3C1 / +C1 / +2C1', eq: ['야수'], cost: { a: { 대지: 6 }, t: 8 } });
     const t = x.summonAt(id, 'last'); if (t) x.status([t], '중급스트렝스', 4);

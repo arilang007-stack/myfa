@@ -1,3 +1,4 @@
+import { ST_YES, ST_NO } from './stshadow.js';
 import { mostOf } from './most.js';
 // J조: 마법(피해·능력치·상태·이동). import 없음 — custom.js에 그대로 병합 가능
 const P_ = {};
@@ -526,13 +527,13 @@ Object.assign(P_, {
 const hu = (x, P) => hc(P).filter(c => is(x, c, 'U'));
 const handAp = (x, c) => { let v = parseInt(String(x.card(c).st || '').split('/')[0].replace(/[^\d]/g, ''), 10) || 0; for (const m of c.hm || []) if (m.s === 'ap') v = m.set ?? v + m.d; return v; };
 // 아군·적 핸드에 상태 부여 능력 또는 섀도우를 가진 유닛이 없음
-const quiet = x => ![...hu(x, x.me), ...hu(x, x.foe)].some(c => x.S.ab?.[c.id]?.sh?.length || (x.S.effects[c.id] || []).some(r => r[3] === 'apply_status'));
+const quiet = x => ![...hu(x, x.me), ...hu(x, x.foe), ...x.A.map(u => u.card), ...x.B.map(u => u.card)].some(c => ST_YES.has(c.id) || !ST_NO.has(c.id) && (x.S.ab?.[c.id]?.sh?.length || (x.S.effects[c.id] || []).some(r => r[3] === 'apply_status')));   // 원작은 필드 유닛도 봄
 const meer = (x, u) => x.d(u).race === '미어캣';
 const trio = (x, ...n) => { const on = x.A.filter(u => n.includes(x.d(u).n)); return on.length ? { on, k: hf(x, x.me, named(...n)) } : null; };
 Object.assign(P_, {
   M03691: x => { if (!quiet(x)) return; const [c] = take(x, x.me, d => d.t === 'U'); if (c && !put(x, c, 'last')) x.me.grave.push(c); },
   M03692: x => { if (!quiet(x)) return; const n = hu(x, x.me).length + hu(x, x.foe).length; if (n) x.dmg(x.B.slice(0, 2), n, PHYS); },
-  M03693: x => { if (!quiet(x)) return; const n = hu(x, x.me).length; if (n > 1) set(x, x.B, { ap: u => x.part(u, 'ap', n, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / n) }); },
+  M03693: x => { if (!quiet(x)) return; const n = hu(x, x.me).length; if (n > 1) set(x, x.B, { ap: u => x.part(u, 'ap', n, Math.floor), dp: u => Math.trunc(x.raw(u, 'dp') / n), hp: u => Math.floor(x.st(u, 'hp') / n) }); },
   M03694: x => { if (!quiet(x)) return; let k = 0; for (const c of hu(x, x.foe)) if (toss(x, x.foe, c)) k++; x.me.nextSoul.t -= k; },
   M03695: x => { if (!quiet(x)) return; const [p, q] = x.B, a = x.A[0], h = hu(x, x.me)[0]; const n = a ? x.st(a, 'ap') : 0, m = h ? handAp(x, h) : 0; if (p && n) x.dmg([p], n, PHYS); if (q && m) x.dmg([q], m, PHYS); },
   M03696: x => { if (!quiet(x)) return; const L = x.B.slice(0, hu(x, x.me).length); set(x, L, { ap: 0, dp: 0 }); sym(x, L, ['ap', 'dp'], '★'); },

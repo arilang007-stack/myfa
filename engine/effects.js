@@ -2792,7 +2792,7 @@ const STATUS = {
   회피: { end: 'toDeck' },
   데모닉: { race: '데몬', fn: ({ S, u, add }) => { const c = { S }, n = fieldU(S.players[1 - u.owner]).filter(v => cdOf(c, v).race === '데몬').length; if (n) add('dp', -n); } },
   // 원작 상태 함수를 1~6턴으로 걸어 본 값(12-25)
-  드림워터: { d: { hp: 3 } }, 램프: { d: { ap: -2, dp: 2 } }, 공격증폭: { d: { ap: 4 } }, 체력증폭: { d: { hp: 3 } },
+  드림워터: { d: { hp: 3 } }, 화염: { d: { ap: -1, dp: -1, hp: -1 } }, 램프: { d: { ap: -2, dp: 2 } }, 공격증폭: { d: { ap: 4 } }, 체력증폭: { d: { hp: 3 } },
   카르마: { fn: ({ s, add }) => { const t = Math.min(9, s.left + 1); add('ap', -Math.floor((t + 2) / 3)); add('dp', -Math.floor((t + 1) / 3)); add('hp', -Math.floor(t / 3)); } },
   암흑성장: { fn: ({ s, add }) => { const t = s.left + 1; if (t < 20) { add('ap', t); add('hp', t); } } },
   위축: { fn: ({ s, add }) => add('ap', -Math.min(9, s.left + 1)) },

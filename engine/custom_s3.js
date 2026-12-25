@@ -831,7 +831,7 @@ P.M03674 = {
   activated: x => { const G = x.me.grave; if (!graveTake(x, ['운명의검출현'])) return;
     const top = f => G.map((c, i) => [c, i]).filter(([c]) => x.card(c).t === 'U' && f(c)).sort((a, b) => lv(x, b[0]) - lv(x, a[0]))[0];
     const a = top(c => c.fate || String(x.card(c).sk || '').includes('페이트') || c.xsk?.some(s => s.name === '페이트'));
-    if (a && x.me.field.includes(null)) { G.splice(a[1], 1); const L = spawned(x.me, () => x.summonAt(a[0].id, 'next', { card: a[0] })); for (const u of L) x.handExtras(u, a[0]); }
+    if (a && x.me.field.includes(null)) { G.splice(a[1], 1); const L = spawned(x.me, () => x.summonAt(a[0].id, 'last', { card: a[0] })); for (const u of L) x.handExtras(u, a[0]); }
     const b = top(c => x.card(c).aff === '마르힐라'); if (b) { b[0].xsk = [{ name: '페이트', from: 'M03674' }]; b[0].fate = true; } },
   skills: { 페이트: fateSk },
 };
@@ -852,7 +852,7 @@ const fakeFate = { on_destroy: x => { x.addT(x.B.filter(u => x.d(u).aff === '마
 P.M03849 = {
   activated: x => { const M = x.A.filter(u => x.d(u).aff === '마르힐라'); if (!M.length) return; const n = M.length;
     x.addOwn(x.B.slice(0, n), '페이크페이트'); for (const c of hu(x, x.foe).slice(0, n)) c.xsk = [...(c.xsk || []).filter(s => s.name !== '페이크페이트'), { name: '페이크페이트', from: 'M03849' }];
-    const F = ['페이트', '페이크페이트'], has = (sk, xsk) => [...String(sk || '').split('/'), ...(xsk || []).map(s => s.name)].filter(k => F.includes(k)).length;
+    const F = ['페이트', '페이크페이트'], has = (sk, xsk) => [...String(sk || '').split('/'), ...(xsk || []).map(s => s.name)].some(k => F.includes(k)) ? 1 : 0;
     const k = sum([x.me, x.foe].flatMap(Q => [...hu(x, Q).map(c => has(x.card(c).sk, c.xsk)), ...Q.field.filter(u => u?.kind === 'U').map(u => has(x.skill(u), u.xsk))])); if (k) x.add(M.slice(0, 1), { ap: k, hp: k }); },
   skills: { 페이크페이트: fakeFate },
 };
