@@ -226,7 +226,7 @@ const noop = () => {};
 const pen = (id, o = {}) => { M[id] = { on_soul_cost: noop, turn_start: noop, ...o, on_equip: chain(penalty, o.on_equip) }; };
 const KARMA = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]];
 const karma = { on_kill: x => { const u = x.self, s = u.st?.find(v => v.name === '카르마'); if (s) { s.left++; s.total++; } else x.status([u], '카르마', 1); },
-  statuses: { 카르마: { on: x => { const [ap, dp, hp] = KARMA[Math.min(9, Math.max(1, x.state.left)) - 1]; x.add([x.self], { ap: -ap, dp: -dp, hp: -hp }); } } } };
+  statuses: { 카르마: { on: x => { const [ap, dp, hp] = KARMA[Math.min(9, Math.max(1, x.state.left + 1)) - 1]; x.add([x.self], { ap: -ap, dp: -dp, hp: -hp }); } } } };
 for (let i = 1465; i <= 1471; i++) pen('I0' + i, karma);
 pen('I01491');
 pen('I01492', { on_attack: x => { if (x.ap < 1) return; const u = x.self, n = Math.min(4, (u.kills || 0) + 1); x.add([u], AH(n)); u.kills = (u.kills || 0) + 1; } });

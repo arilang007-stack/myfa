@@ -26,7 +26,6 @@ const soulOf = (x, u) => { const d = x.card(u.card), k = u.soulOv || (u.ncs ? { 
 const setSoul = (u, k) => { u.soulOv = k; delete u.neutralAdd; };
 const upkeep = (x, u) => Math.max(0, (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0));
 // 유소울/NCS 소울 1 제거(최소 1레벨)
-const loseSoul = (x, u) => { const k = soulOf(x, u); if (k.t <= 1 || u.lv <= 1) return; const c = Object.keys(k.a).find(c => k.a[c] > 0); if (c) k.a[c]--; k.t--; u.lv--; setSoul(u, k); };
 const prodOf = (x, P) => { const a = {}; for (const L of P.back) for (const [k, v] of Object.entries(x.S.cards[L.id].prod?.a || {})) a[k] = (a[k] || 0) + v; return a; };
 
 // ---------- 히어로(생성 유소울이 모두 같은 속성) ----------
@@ -488,7 +487,7 @@ const majority = map => x => {
 const majorStatus = (name, map) => ({ on_status_start: x => { if (x.stName !== name) return false; majority(map)(x); } });
 const lateSummer = x => {
   if (x.stName !== '중급열사') return false;
-  loseSoul(x, x.self); x.self.upd = (x.self.upd || 0) + 1; x.add([x.self], { dp: -1 });
+  return;   // 실제 효과는 custom_us.js ST_ALL
 };
 const holiday = x => {
   const h = x.me.hand.filter(c => c && x.card(c).t === 'U' && (c.lvOv ?? x.card(c).lv) >= 3).sort((a, b) => (b.lvOv ?? x.card(b).lv) - (a.lvOv ?? x.card(a).lv))[0];
@@ -501,7 +500,7 @@ const frost = {
   on_destroy: x => { const k = x.killer; if (k && x.live(k)) silent(x, k, '동사', x.self.lv <= 4 ? 1 : 2, x.self.card.id); },
   on_soul_cost: () => {},
   on_status_start: x => {
-    if (x.stName === '동사') { loseSoul(x, x.self); x.self.upd = (x.self.upd || 0) + 1; x.add([x.self], { ap: -2 }); return; }
+    if (x.stName === '동사') return;   // custom_us.js ST_ALL
     return forbid(x);
   },
 };

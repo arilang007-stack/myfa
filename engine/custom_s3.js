@@ -238,7 +238,7 @@ P.M02295 = x => { const t = x.B[0]; if (!t) return; const G = x.me.grave; if (x.
 // 안개의미로숲
 P.M02343 = {
   activated: x => { const L = Math.ceil(x.me.back.length / 3), n = x.me.back.filter(c => x.card(c).at === '숲').length; if (!n) return;
-    x.status(x.A.some(u => nm(x, u) === '작은요정') ? x.B.filter(u => u.lv > x.A.length) : x.B.filter(u => u.lv >= L), '업보', n); },
+    x.status(x.A.some(u => nm(x, u) === '작은요정') ? x.B.filter(u => u.lv >= x.A.length) : x.B.filter(u => u.lv >= L), '업보', n); },
   statuses: { 업보: { on: x => { const u = x.self, d = Math.abs((x.state.total === Infinity ? 9 : x.state.total) - x.st(u, 'ap')); smod(u, 'hp', -d); } } },
 };
 // 스며드는위험

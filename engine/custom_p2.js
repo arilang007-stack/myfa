@@ -57,7 +57,7 @@ M.M02443 = {
 };
 // 쇼크앤드피어: 화염상태 = 남은 유지턴 절반(올림)만큼 공방체 감소, 해제시 공방체 절반(내림) 감소
 const burning = {
-  on: x => x.add([x.self], all(-Math.ceil(x.state.left / 2))),
+  on: x => x.add([x.self], all(-Math.ceil((x.state.left + 1) / 2))),
   end: x => { const u = x.self; x.addT([u], Object.fromEntries(KS.map(k => [k, -Math.floor(x.st(u, k) / 2)])), 'permanent'); },
 };
 M.M03126 = { activated: x => {

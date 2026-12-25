@@ -5,7 +5,7 @@ import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
 import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
 import { ARTIST } from './data/artist.js';
-import { CUSTOM } from './custom.js';
+import { CUSTOM, STATUS_ALL } from './custom.js';
 import { affinityPartners } from './data/affinity-partners.js';
 import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 실행기 (3-1단계: 조건 없는 기본 효과 / 3-2단계: 전투 중 특수기술 — 맨 아래)
@@ -500,6 +500,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
+    summonSlot: (card, i) => H.summon(me, card, i, {}),
     summonAt: (card, where, o = {}) => { const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, me.i, F); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
     newLand: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === 'L'); if (!id || P.back.length >= S.opt.backfield) return false; P.back.push({ id, k: S.uid++, made: true }); H.ev({ e: 'terrain', p: P.i, id }); synergy(S, null); return true; },
@@ -561,10 +562,10 @@ export function customApi(S, H, owner, dur, ctx = {}) {
 // 상태를 건 카드의 직접 코드 { on_status_start, on_status_end }. x.self = 상태가 걸린 유닛, x.stName, x.state = {left, n, total}
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
 function statusHook(S, H, u, s, key) {
-  const own = s.src && CUSTOM[s.src]?.statuses?.[s.name];          // 카드가 직접 정의한 상태 { on, end }
+  const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name];          // 카드가 직접 정의한 상태 { on, end }
   if (own) {
     const g = own[key === 'on_status_start' ? 'on' : 'end'];
-    if (g) unitCustom(S, H, s.src, u.owner, g, { self: u, unit: u, src: s.src, stName: s.name, state: s });
+    if (g) unitCustom(S, H, s.src || u.card.id, u.owner, g, { self: u, unit: u, src: s.src || u.card.id, stName: s.name, state: s });
     return true;
   }
   // 카드별 상태 정의 CUSTOM[id].states[이름] = { start, end } (건 카드 종류와 무관, 다른 카드의 같은 이름 상태에는 영향 없음)
@@ -3030,6 +3031,7 @@ function statusTable(row){
 }
 function fireStatus(S, H, u, s) {
   s.left--; s.n++;
+  // 열사·응축은 어느 카드도 거는 순간에는 발동시키지 않음(원작 확인 12-25)
   if(s.name==='망각'){
     // 해당 상태가 유지되는 동안만 모든 특수공격/방어 기술과 코인 1개를 억제.
     const previous=u.mods.filter(m=>m.forget);
@@ -3114,7 +3116,7 @@ function endStatus(S, H, u, s) {
   if (!statusHook(S, H, u, s, 'on_status_end') && s.src && S.effects && (S.effects[s.src] || []).some(r => r[0] === 'on_status_end' && r[6] === s.eid && !otherStatusRow(S.effects[s.src], r, s.name)))
     runEffects(S, H, s.src, u.owner, ['on_status_end'], { self: u, unit: u, slotUnit: u, src: s.src, eid: s.eid, stateApp: true, stName: s.name });
   const D = STATUS[s.name];
-  if (D && D.endInto && P.field[u.slot] === u) { const id = cardArg(D.endInto, 'U'); if (id) H.transform(u, id); }
+  if (D && D.endInto && P.field[u.slot] === u) { const id = cardArg(D.endInto, 'U'); if (id) { const t = S.stTick; S.stTick = 0; H.transform(u, id); S.stTick = t; } }   // 정화·화염영혼: 원래 카드는 소각장으로(원작)
   if (D && D.end === 'vanish' && P.field[u.slot] === u) H.destroy(P, u, 'status');                         // 데스: 소멸(★·▲도)
   if (D && D.end === 'rankdown' && P.field[u.slot] === u) {                                                   // 트랜스랭크: S→A→B→C
     const cd = S.cards[u.card.id], LOW = { S: 'A', A: 'B', B: 'C' }, lo = LOW[cd.rk];

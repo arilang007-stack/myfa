@@ -59,7 +59,7 @@ import CUSTOM_FU2 from './custom_fu2.js';
 import CUSTOM_FO from './custom_fo.js';
 import CUSTOM_IO from './custom_io.js';
 import { SHADOW, STATES } from './custom_sh.js';
-import { UNIT, SKIP, WRAP, ONE_LAND } from './custom_us.js';
+import { UNIT, SKIP, WRAP, ONE_LAND, ST_END, ST_ALL } from './custom_us.js';
 import CUSTOM_FU1 from './custom_fu1.js';
 import CUSTOM_FM1 from './custom_fm1.js';
 import CUSTOM_FM2 from './custom_fm2.js';
@@ -830,6 +830,8 @@ for (const [ids, f] of [[FORBID_ALL, forbidAll], [FORBID_ENH, forbidEnh]]) for (
 CUSTOM.M00409 = x => { const lim = x.A.length + x.B.length, n = x.me.field.filter(s => !s).length;
   for (const h of x.foe.hand.filter(h => h && x.card(h).t === 'M' && (h.lvOv ?? x.card(h).lv) <= lim).slice(0, n)) { x.foe.hand[x.foe.hand.indexOf(h)] = null; x.foe.grave.push(h); } };
 for (const [k, v] of Object.entries(UNIT)) CUSTOM[k] = { ...(CUSTOM[k] || {}), ...v, ...(v.statuses ? { statuses: { ...CUSTOM[k]?.statuses, ...v.statuses } } : {}) };
+export const STATUS_ALL = ST_ALL;
+for (const [k, [n, w]] of Object.entries(ST_END)) { const st = CUSTOM[k].statuses; CUSTOM[k] = { ...CUSTOM[k], statuses: { ...st, [n]: { ...st[n], end: w(st[n].end) } } }; }
 for (const id of ONE_LAND) CUSTOM[id] = { ...CUSTOM[id], magicLand: true };
 for (const [k, w] of Object.entries(WRAP)) CUSTOM[k] = { ...CUSTOM[k], on_summon: w(CUSTOM[k].on_summon) };
 for (const [k, f] of Object.entries(SKIP)) { const old = CUSTOM[k]?.skipRow; CUSTOM[k] = { ...(CUSTOM[k] || {}), skipRow: r => f(r) || !!old?.(r) }; }

@@ -153,3 +153,45 @@ put('06199 06200 07877 07878 07879 07880 07881 07882 07883', { on_summon: x => {
 export const ONE_LAND = 'L00138 L00278 L00279 L00280 L00281 L00282 L00283 L00284'.split(' ');
 // 상성을 카드 행이 다른 말로 한 번 더 적어 둔 것(보너스는 data/affinity.js가 줌)
 put('02964 03128 03157 03474', { passive: undefined });
+
+// ---------- 상태가 풀릴 때(12-25 원작 대조) ----------
+// 바뀐 원래 카드가 소각장에 가는 상태: 그린웜성장·파소에연금술·평온 (정화·화염영혼은 effects.js)
+const toGraveEnd = f => x => { const t = x.S.stTick; x.S.stTick = 0; try { return f(x); } finally { x.S.stTick = t; } };
+export const ST_END = { M03297: ['그린웜성장', toGraveEnd], M03054: ['파소에연금술', toGraveEnd], U06671: ['평온', toGraveEnd] };
+// 상태는 누가 걸었든 똑같이 돈다(원작). ST_ALL에 있는 상태는 카드별 옛 정의보다 먼저 씀(effects.js statusHook)
+const insertAfter = (x, u, id) => {   // u 바로 뒤에 끼워 넣기
+  const F = x.me.field, L = F.filter(Boolean); if (L.length >= F.length) return null;
+  const at = L.indexOf(u) + 1; F.fill(null); L.forEach((v, i) => { const j = i < at ? i : i + 1; F[j] = v; v.slot = j; });
+  return x.S && x.summonSlot(id, at);
+};
+const smod = (u, o) => { for (const [k, v] of Object.entries(o)) if (v) u.mods.push({ s: k, d: v, until: 'turn', src: 'st' }); };   // 상태가 주는 증감
+const newest = (x, id) => { const F = x.me.field, old = new Set(F.filter(Boolean)); x.summonAt(id, 'last'); return F.find(v => v && v.kind === 'U' && !old.has(v)) || null; };
+const soulToUp = x => {               // 유소울(없으면 NCS) 1 → 유지비 1. 레벨은 그대로, 바꿀 것이 없으면 false
+  const u = x.self, d = x.card(u.card), k0 = u.soulOv || (u.ncs ? { a: {}, t: d.cost?.t || 0 } : u.card.costOv || d.cost) || { a: {}, t: 0 }, k = { a: { ...k0.a }, t: k0.t + (u.neutralAdd || 0) };
+  const c = Object.keys(k.a).find(q => k.a[q] > 0), up = Math.max(0, (d.up || 0) + (u.upd || 0) - (u.handUp || 0));
+  if (!c && u.lv - up <= 0) return false;            // NCS = 레벨 - 유소울 - 유지비
+  if (c) k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; return true;
+};
+const KARMA = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]];
+const leftNow = x => x.state.left === Infinity ? 9 : x.state.left + 1;
+const eat1 = x => {                   // 제물(하급): 핸드 1을 먹고 영구 능력치. 빈 칸이면 1턴 더 줄고, 남은 턴이 없으면 그 자리에서 소멸
+  const s = x.state, c = x.me.hand[0], t = c && x.card(c).t;
+  if (!t) { if (s.left > 0) s.left--; else x.vanish([x.self]); return; }
+  x.me.hand[0] = null; x.me.grave.push(c); s.left += t === 'E' ? 3 : 2;
+  if (t === 'U' || t === 'I' || t === 'M') x.addT([x.self], t === 'U' ? { ap: 1 } : t === 'I' ? { dp: 1 } : { hp: 1 }, 'permanent');
+};
+const hatchOf = (id, st) => ({ on: noop, end: x => { if (!x.empty(x.me)) return; const u = newest(x, id); if (u && st) x.bestow([u], st, 2, 'M03120'); } });
+export const ST_ALL = {
+  중급열사: { on: x => { if (soulToUp(x)) smod(x.self, { dp: -1 }); }, end: noop },
+  동사: { on: x => { if (soulToUp(x)) smod(x.self, { ap: -2 }); }, end: noop },
+  화염: { on: x => { const n = Math.ceil(leftNow(x) / 2); smod(x.self, { ap: -n, dp: -n, hp: -n }); },
+    end: x => { const u = x.self; x.addT([u], Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, -Math.floor(Math.max(0, x.st(u, k)) / 2)])), 'permanent'); } },
+  카르마: { on: x => { const [a, d, h] = KARMA[Math.min(9, Math.max(1, leftNow(x))) - 1]; smod(x.self, { ap: -a, dp: -d, hp: -h }); }, end: noop },
+  업보: { on: x => { const d = Math.abs(leftNow(x) - x.st(x.self, 'ap')); if (d) smod(x.self, { hp: -d }); }, end: noop },
+  클론: { on: noop, end: x => { const u = x.self; if (!x.live(u) || !x.me.back.length || !x.empty(x.me)) return; x.land(x.me); insertAfter(x, u, u.card.id); } },
+  불의수호자: { on: noop, end: x => { if (!x.empty(x.me)) return; if (x.B.length <= 2) { newest(x, 'U02957'); return; } const u = newest(x, 'U03665'); if (u) x.bestow([u], '중급강화', 3, null); } },
+  하급팡팡: hatchOf('U05659', null), 중급팡팡: hatchOf('U03322', '하급팡팡'), 상급팡팡: hatchOf('U03153', '중급팡팡'),
+  데모닉: { on: x => { const u = x.self; u.raceOv = '데몬'; const n = x.B.filter(v => (v.raceOv || x.d(v).race) === '데몬').length; if (n) smod(u, { dp: -n }); }, end: noop },   // 종족은 풀린 뒤에도 데몬
+  제물: { on: eat1, end: x => x.vanish([x.self]) },
+  침식: { on: noop, end: x => { const u = x.self; u.raceOv = '에카마엘'; x.addT([u], { ap: 1, hp: 1 }, 'permanent'); if (x.handEmpty(x.foe)) x.handTo(u, x.foe); } },
+};
