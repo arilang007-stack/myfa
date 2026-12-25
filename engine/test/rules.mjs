@@ -4153,7 +4153,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[0],12);eq('140 유지턴 피해 상한9 물리피해',stat(u,'hp'),11);
   fire(ids[1],2);eq('140 유지턴2 방2 공체4 증가',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[9,4,15]);
   fire(ids[2],3);eq('140 DP4 적 3장 유지턴3 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[12,12,12]);
-  Q.hand=[card('V'),card('V'),card('I'),null,null,null];fire(ids[3],2);eq('140 드루이드 핸드2 앞둘 HP 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,10,12]);
+  P.hand=[card('V'),card('V'),card('I'),null,null,null];fire(ids[3],2);eq('140 드루이드 핸드2 앞둘 HP 피해',[stat(x,'hp'),stat(y,'hp'),stat(z,'hp')],[10,10,12]);
   fire(ids[4],3);eq('140 레벨 불일치 미발동',stat(x,'ap'),6);fire(ids[4],2);eq('140 레벨 동일 유지턴2 앞둘 공방4 감소',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[2,-1,6]);
   eq('140 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
