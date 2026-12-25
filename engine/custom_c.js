@@ -1,3 +1,4 @@
+import { openNext } from './nextslot.js';
 // C조 인첸트 구현. on = 발동 페이즈마다, end = 유지턴 만료. import 없음 — custom.js에 병합 가능
 const P_ = {};
 const S3 = ['ap', 'dp', 'hp'];
@@ -136,7 +137,7 @@ function copySelf(x, P, s, turns) {
 function spot(x, side, where) {
   const F = x.S.players[side].field;
   if (where === 'front') return F.findIndex(o => !o) >= 0 ? 0 : -1;
-  const i = where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex((o, j) => !o && j > x.slot);
+  const i = where === 'last' ? F.findLastIndex(Boolean) + 1 : F.findIndex(o => !o);
   return i >= 0 && i < F.length && !F[i] ? i : -1;
 }
 function place(x, u, side, where) {   // 이미 필드에 있는(빈칸에 막 만든) 객체를 원하는 위치로
@@ -147,6 +148,7 @@ function place(x, u, side, where) {   // 이미 필드에 있는(빈칸에 막 �
     for (let i = h; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
     F[0] = u; u.slot = 0; return true;
   }
+  if (where === 'next') { F[u.slot] = null; const i = openNext(x, F); if (i < 0) return false; F[i] = u; u.slot = i; return true; }
   F[u.slot] = null; const i = spot(x, side, where); F[u.slot] = u;
   return i >= 0 && relocate(x, u, side, i);
 }

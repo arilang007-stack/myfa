@@ -1,3 +1,4 @@
+import CUSTOM_OE, { AFTER_E } from './custom_oe.js';
 import CUSTOM_Q2 from './custom_q2.js';
 import CUSTOM_R2 from './custom_r2.js';
 // 3-54: 문장이 한 장뿐인 마법은 카드별로 직접 구현. x = effects.js가 만드는 도우미
@@ -812,6 +813,9 @@ for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'functi
 for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, f] of Object.entries(AFTER)) { const old = CUSTOM[k]; const key = typeof old === 'function' ? null : ['activated', 'magic', 'cast'].find(q => typeof old?.[q] === 'function'); if (typeof old !== 'function' && !key) throw new Error('AFTER ' + k); CUSTOM[k] = key ? { ...old, [key]: x => f(x, old[key]) } : x => f(x, old); }   // 먼저 있던 코드를 돌리고 덧붙임
 for (const L of [CUSTOM_O1, CUSTOM_O2]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v !== 'function' ? { ...(CUSTOM[k] || {}), ...v } : CUSTOM[k] && typeof CUSTOM[k] === 'object' ? { ...CUSTOM[k], activated: v, magic: undefined, cast: undefined } : v;   // 상태·기술 정의는 그대로 두고 발동 효과만 바꿈
+for (const [k, f] of Object.entries(CUSTOM_OE)) CUSTOM[k] = { ...(typeof CUSTOM[k] === 'object' ? CUSTOM[k] : {}), on: f };   // 인첸트: 상태·만료 효과는 그대로 두고 발동 효과만 바꿈
+delete CUSTOM.E00511.states;
+for (const [k, f] of Object.entries(AFTER_E)) { const old = CUSTOM[k]?.on; if (!old) throw new Error('AFTER ' + k); CUSTOM[k] = { ...CUSTOM[k], on: x => f(x, old) }; }
 for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };
 { const f = CUSTOM.U08206.on_soul_cost; CUSTOM.U08206 = { ...CUSTOM.U08206, on_soul_cost: undefined, on_status_start: x => (x.stName === '켄드제압' ? void f(x) : false) }; }   // 켄드제압: 걸 때 바로 한 번 포함 3번

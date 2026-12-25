@@ -1,3 +1,4 @@
+import { openNext } from './nextslot.js';
 // S4조: 아이템·인첸트 직접 코드. import 없음 — engine/custom_z.js와 같은 형식 (engine.patch 필요)
 const Z = {};
 const AH = v => ({ ap: v, hp: v });
@@ -14,7 +15,7 @@ const skNames = s => (s || '일반공격').split('/');
 const hands = (x, P, f = () => true) => P.hand.filter(h => h && x.card(h).t === 'U' && f(x.hand({ hand: [h] })[0], h));
 const resync = x => x.toBack([]);
 const dual = d => Object.values(d.cost?.a || {}).filter(v => v > 0).length >= 2;
-const nextFree = (x, F) => F.findIndex((v, i) => !v && i > x.slot);
+const nextFree = (x, F) => openNext(x, F);
 const addTurn = (x, n) => { x.S.turnAdd = (x.S.turnAdd || 0) + n; };
 const hmAdd = (h, spec) => { h.hm = h.hm || []; for (const [s, d] of Object.entries(spec)) h.hm.push({ s, d }); };
 // 인첸트를 다른 칸으로. 옮긴 페이즈에는 다시 발동하지 않음

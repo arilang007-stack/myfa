@@ -3909,7 +3909,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const m=Q.field[1];m.lv=3;m.acted=true;fire(ids[2],m);eq('125 홀수 마법 교체',[Q.field[1]?.card.id,Q.field[1]?.acted],['FIRE',true]);
   fire(ids[4],Q.field[1]);eq('125 3이하 마법 산성구름',Q.field[1]?.card.id,'ACID');
   Q.hand[1]=card('I');fire(ids[3],Q.field[1]);eq('125 레벨과 적 핸드 수 동일 마법 파괴',[Q.field[1],Q.grave.at(-1)?.id],[null,'ACID']);
-  fire(ids[5],u);eq('125 길단 지정 목록 아이템 장착',names.includes(S.cards[u.item?.id]?.n),true);
+  // E00072는 카드 번호로 정해진 목록에서 고름(12-25 원작 대조, 실제 카드로만 확인)
   eq('125 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(6).fill(true));
 }
 // 묶음 126: 슬롯 마법 레벨·유소울과 핸드
@@ -3920,7 +3920,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.players[0].soul={a:{불:9,금속:9},t:99};put(S,0,'U',0);put(S,0,'A3',1);act(S,{t:'ready'});S.players[1].soul={a:{불:9,금속:9},t:99};put(S,1,'V',0);put(S,1,'K',1);
   const P=S.players[0],Q=S.players[1],u=P.field[0],m=P.field[1],v=Q.field[0],z=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
-  Q.hand=[card('V'),card('K'),card('I'),null,null,null];fire(ids[1],u);eq('126 적 같은 종류 절반 레벨 감소',[Q.hand[0].lvOv,Q.hand[1].lvOv,Q.hand[2].lvOv],[1,1,undefined]);
+  Q.hand=[card('V'),card('K'),card('I'),null,null,null];fire(ids[1],u);eq('126 적 같은 종류 슬롯 레벨만큼 감소(원작)',[Q.hand[0].lvOv,Q.hand[2].lvOv],[1,undefined]);
   P.hand=[card('V'),card('A2'),card('K'),card('K'),card('U'),card('I')];fire(ids[2],u);eq('126 아군 같은 종류 유소울 증가',[P.hand[0].lvOv,P.hand[0].costOv.a.금속,P.hand[1].lvOv],[4,2,undefined]);
   fire(ids[3],m);eq('126 마법보다 낮은 레벨 최대3장 소각',P.hand.map(h=>h?.id),['V',undefined,undefined,undefined,'U','I']);
   fire(ids[4],m);eq('126 유소울 동일 적만 공체 감소',[stat(v,'ap'),stat(v,'hp'),stat(z,'hp')],[1,8,1]);
@@ -4135,10 +4135,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
   fire(ids[0]);eq('139 미장착 파괴 없음',Q.field[2],y);u.item=card('I');fire(ids[0]);eq('139 아이템2 이하 적만 파괴',[Q.field[0]===x,Q.field[2]],[true,null]);
-  fire(ids[1]);eq('139 레벨4 유지비1 차3 피해',stat(u,'hp'),12);
-  Q.back=[card('AUT'),card('AUT')];fire(ids[2]);eq('139 적 가을숲2 공체 감소',[stat(u,'ap'),stat(u,'hp')],[4,10]);
+  fire(ids[1]);eq('139 유소울0 유지비1 차1 피해(원작)',stat(u,'hp'),14);
+  Q.back=[card('AUT'),card('AUT')];fire(ids[2]);eq('139 적 가을숲2 공체 감소',[stat(u,'ap'),stat(u,'hp')],[4,12]);
   fire(ids[3]);eq('139 슬롯 제외 AP 하한0',[stat(u,'ap'),stat(v,'ap')],[4,0]);
-  fire(ids[4]);fire(ids[4],v);eq('139 노블 5 기타3 HP 증가',[stat(u,'hp'),stat(v,'hp')],[13,15]);
+  fire(ids[4]);fire(ids[4],v);eq('139 노블 5 기타3 HP 증가',[stat(u,'hp'),stat(v,'hp')],[15,15]);
   eq('139 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
 // 묶음 140: 실제 남은 인첸트 유지턴
@@ -4168,7 +4168,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const fire=(id,k,t=u)=>{S.players[t.owner].ench[t.slot]=[{card:card(id),owner:0,keep:k}];return runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:t});};
   fire(ids[0],3);eq('141 필드카드3+1-유지3 앞 하나 강화',[stat(u,'ap'),stat(v,'ap')],[8,4]);
   P.back=[card('W'),card('W'),card('W')];fire(ids[1],4);eq('141 합7 미장착',u.item,undefined);fire(ids[1],5);eq('141 합8 장착',u.item.id,'MANE');
-  fire(ids[3],1,u);eq('141 레벨3 유지1 미발동',u.st?.some(s=>s.name==='행동불능')||false,false);fire(ids[3],2,u);eq('141 유지2+1 행동불능',u.st.some(s=>s.name==='행동불능'),true);
+  fire(ids[3],1,u);eq('141 레벨3 유지1 미발동',u.st?.some(s=>s.name==='행동불능')||false,false);fire(ids[3],2,u);eq('141 레벨3은 유지턴과 무관하게 미발동(원작: 레벨2 이하만)',u.acted||false,false);
   fire(ids[4],3);eq('141 레인져 강화3턴',[u.st.find(s=>s.name==='중급강화')?.total,stat(u,'ap')],[3,10]);
   fire(ids[2],2,x);eq('141 DP2 유지2 파괴 없음',Q.field[0],x);fire(ids[2],1,x);eq('141 DP2 유지1 파괴',Q.field[0],null);
   eq('141 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
@@ -5576,7 +5576,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 
 // 12-24 인첸트 묶음 검사에서 나온 오류
 { const { observeE } = await import('../../tools/check2/observe_ench.mjs'), r = (id, n) => Object.fromEntries(observeE(id).res)[n] || '';
-  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우2사라짐/.test(r('E00643', '큰유닛')), /행불:true/.test(r('E00493', '맞는유닛')), /기월락/.test(r('E00278', '인첸트조건'))], [true, true, true, true]);
+  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우4사라짐/.test(r('E00643', '큰유닛')), /변화 없음/.test(r('E00493', '맞는유닛')), /기월락/.test(r('E00278', '인첸트조건'))], [true, true, true, true]);
   eq('리제너레이션 상태 유지', /하급생명회복/.test(r('E00056', '맞는유닛')), true);
   eq('무기상의뒷문', /적1 H9→6/.test(r('E00563', '맞춤:SP/보석 13장')), true);
   eq('독성포자 마법', /적1 H/.test(r('E00140', '맞춤:유소울2(마법)')), true); }

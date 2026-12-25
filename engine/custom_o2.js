@@ -699,4 +699,5 @@ AFTER.M03861 = (x, old) => { const u = x.A.at(-1), was = u && x.d(u).aff === '�
 
 P.M03845 = x => { const f = d => d.aff === '아르슬만', n = sum([...x.me.field.filter(Boolean)].filter(c => f(x.card(c.card))), c => c.lv || 0) + sum(x.hands(x.me).filter(h => f(cd(x, h))), h => lvH(x, h)); if (n <= 0) return; const G = x.foe.grave, L = [...G].reverse().filter(c => cd(x, c).t === 'U' && lvH(x, c) <= n), c = top(L, v => lvH(x, v)); if (!c) return; G.splice(G.indexOf(c), 1); const k = sum(Object.values((c.costOv || cd(x, c).cost || {}).a || {}), v => v); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); if (k) x.add(x.me.field.filter(u => u?.kind === 'U'), { ap: k, hp: k }); };
 
+export { sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs };
 export default P;

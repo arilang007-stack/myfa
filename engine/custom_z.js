@@ -1,3 +1,4 @@
+import { openNext } from './nextslot.js';
 // Z조: 지형·인첸트·아이템 직접 코드. import 없음 — engine/custom_z.js로 두고 custom.js 병합 목록에 넣어 사용 (engine.patch 필요)
 // 지형 { soul(x), magicLand } / 인첸트 { on(x), end(x), skills } / 아이템 { on_attack, on_kill, on_defend, on_destroy }
 const Z = {};
@@ -14,7 +15,7 @@ const skills = (x, u) => x.skill(u).split('/').map(s => s.replace(/(공격)?(기
 const cost = (x, c) => c.costOv || x.card(c).cost || { a: {}, t: x.card(c).lv || 0 };
 const copyCoin = (u, f) => { u.coin = Object.fromEntries(K3.map(k => [k, u.coin?.[k] ? f({ ...u.coin[k] }, k) : null])); };
 const resync = x => x.toBack([]);                                           // 상성·오라 다시 계산
-const nextFree = (x, F) => F.findIndex((v, i) => !v && i > x.slot);          // 인첸트 '다음 위치' = 칸 뒤 첫 빈칸
+const nextFree = (x, F) => openNext(x, F);          // 인첸트 '다음 위치' = 칸 뒤 첫 빈칸
 // 인첸트를 같은 편 다음 슬롯으로(5번 칸이면 제자리). 옮긴 페이즈에는 다시 발동하지 않음
 const slide = x => {
   const e = x.entry(), s = x.slot + 1; if (!e || e.keep <= 0 || s >= x.side.ench.length) return;

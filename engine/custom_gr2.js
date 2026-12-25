@@ -1,4 +1,5 @@
 // GR2: 등급(레어도)을 쓰는 마법·인첸트. x = effects.js customApi 도우미. custom.js가 있는 engine/ 기준 경로
+import { openNext } from './nextslot.js';
 import { legendName } from './series.js';
 import RARITY from './data/rarity.js';
 const M = {};
@@ -53,7 +54,7 @@ M.E00329 = { on: x => { const u = x.su; if (u && !G(u, 'uncommon')) x.frontMagic
 M.E00417 = { on: x => { const m = x.side.field[x.slot]; if (!m || m.kind !== 'M' || cd(x, m.card).at !== '불' || G(m, 'unique')) return;
   if ((m.card.lvOv ?? m.lv) < (x.me.soul.a.불 || 0)) x.addHand(x.me, newCard(x, m.card.id)); } };
 M.E00435 = { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲' || !G(u, 'free', 'common', 'uncommon')) return;
-  const F = x.me.field; let i = F.findIndex((v, j) => !v && j > x.slot); if (i < 0) return;
+  const F = x.me.field; let i = openNext(x, F); if (i < 0) return;
   const c = x.summonOn(x.me, u.card.id, i); if (c) nextSoul(x.me, null, -Math.floor(c.lv / 2)); } };
 M.E00510 = { on: x => { const u = x.su; if (!u || x.d(u).at !== '대지') return;
   const id = pick(x, Object.keys(x.S.cards).filter(k => { const d = x.S.cards[k]; return d.t === 'I' && d.at === '대지' && d.lv === 1 && gradeOf(k) === 'common' && equippable(x, u, k); }));

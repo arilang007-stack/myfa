@@ -383,15 +383,30 @@ function enchantStart(S) {
   ev(S, { e: 'phase', phase: 'enchant' });
   disenchant(S);
   enchantStateStart(S,hooks(S));
-  for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => {
-    const e = st.at(-1);
-    if (!e || !timingOk(Ct(S, e.card), role(S, F.i))) return;
-    if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); return; }
+  // 발동 순서(12-25 원작 확인): 인첸트 레벨 낮은 것부터, 같은 레벨이면 공격 쪽 필드 먼저, 그다음 앞 칸부터
+  const L = [];
+  for (const F of [S.players[S.attacker], S.players[other(S.attacker)]]) F.ench.forEach((st, slot) => { const e = st.at(-1); if (e) L.push({ F, e, slot, lv: e.card.lvOv ?? C(S, e.card).lv ?? 0 }); });
+  L.sort((a, b) => a.lv - b.lv);
+  S.casting = (S.casting || 0) + 1;
+  for (const { F, e, slot } of L) {
+    if (F.ench[slot].at(-1) !== e || !timingOk(Ct(S, e.card), role(S, F.i))) continue;
+    if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); continue; }
     e.open = true;
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
-    // 인첸트 효과의 아군/적군 = enchSide 기준, 슬롯 유닛 = 그 칸에 있는 유닛
-    runEffects(S, hooks(S), e.card.id, enchSide(S, F, e), ['on_enchant'], { placer: e.owner, slotUnit: F.field[slot], src: e.card.id, slot, field: F.i, sourceCard: e.card });
-  });
+    fireEnchant(S, F, e, slot);
+  }
+  enchantDone(S);
+}
+// 인첸트 한 장. 파괴된 카드는 인첸트 단계가 끝날 때까지 자기 칸을 차지하고, '다음 위치'는 인첸트가 놓인 칸의 바로 다음(12-25 원작 확인)
+// 인첸트 효과의 아군/적군 = enchSide 기준, 슬롯 유닛 = 그 칸에 있는 유닛
+function fireEnchant(S, F, e, slot) {
+  const was = S.castM, made = S.castMade; S.castM = { card: e.card, slot, owner: F.i }; S.castMade = 0;
+  runEffects(S, hooks(S), e.card.id, enchSide(S, F, e), ['on_enchant'], { placer: e.owner, slotUnit: F.field[slot]?.kind === 'X' ? null : F.field[slot], src: e.card.id, slot, mslot: slot, field: F.i, sourceCard: e.card });
+  S.castM = was; S.castMade = made;
+}
+function enchantDone(S) {
+  if (!--S.casting) for (const Q of S.players) for (let i = 0; i < Q.field.length; i++) if (Q.field[i]?.kind === 'X') Q.field[i] = null;
+  compact(S);
 }
 // 인첸트 효과문의 '아군' = 상대 필드에 까는(칸=적) 카드는 깔린 쪽(12-24 사용자 확정), 내 필드용 카드는 깐 사람
 const enchSide = (S, F, e) => C(S, e.card).side === 'foe' ? F.i : e.owner;
@@ -684,4 +699,4 @@ function soulCost(S) {
   enchantTick(S);
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
-export { hooks, fireMagic };   // 점검 도구(engine/test/noop_*.mjs)용
+export { hooks, fireMagic, fireEnchant, enchantDone };   // 점검 도구(engine/test/noop_*.mjs)용

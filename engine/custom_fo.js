@@ -1,3 +1,4 @@
+import { openNext } from './nextslot.js';
 // O 점검 수정분: custom.js에 키 단위로 덮어씀 (CUSTOM[id] = { ...CUSTOM[id], ...fix[id] })
 const K3 = ['ap', 'dp', 'hp'];
 const FIX = {};
@@ -34,7 +35,7 @@ FIX.E00269 = { on: x => {
   const u = x.su; if (!u?.item) return;
   const lv = x.ilv(u); x.breakItem(u);
   const L = LIVING[lv], id = L && L[Math.floor(x.S.rng.next() * L.length)];
-  const at = x.me.field.findIndex((v, i) => !v && i > x.slot);
+  const at = openNext(x, x.me.field);
   if (id && at >= 0) x.summonOn(x.me, id, at);
 } };
 // E00400: 코인 +로 변경은 그 턴만, -뿐 아니라 ×·=도 +로
