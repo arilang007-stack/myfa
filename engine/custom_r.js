@@ -172,7 +172,7 @@ export default {
   I01406: merge(clan('머시너리'), giantKill), I01407: merge(clan('브로커'), giantKill), I01408: merge(clan('프리스트'), giantKill),
 
   // ---------- 그 밖의 빌드업 ----------
-  I01395: buildup((d) => d.aff === '위치' && colorless(d.at), '중급생명회복', Infinity, false),
+  I01395: { ...buildup((d) => d.aff === '위치' && colorless(d.at), '중급생명회복', Infinity, false), rows: L => L.filter(r => !(r[1] || '').includes('중급생명회복 상태 보유')) },   // 상태가 이미 HP+2를 주므로 같은 내용의 행은 뺌
   I01443: buildup(d => colorless(d.at), '하급스트랭스', Infinity, false),
   I01436: champion, I01437: champion, I01438: champion, I01439: champion, I01440: champion, I01441: champion, I01442: champion,
   I01573: threeKingdoms, I01574: threeKingdoms, I01575: threeKingdoms, I01576: threeKingdoms, I01577: threeKingdoms,

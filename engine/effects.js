@@ -564,7 +564,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
 // false = 그 상태는 맡지 않음 → 원래 처리(효과 행, 공통 상태 표). 'table' = 효과 행 대신 공통 상태 표
 let ANY_ST = null;   // 상태는 누가 걸었든 똑같이 돎(12-25 원작 확인): 건 카드에 정의가 없으면 같은 이름 상태를 정의한 다른 카드 것을 씀
 function anyStatus(name) { if (!ANY_ST) { ANY_ST = new Map(); for (const c of Object.values(CUSTOM)) for (const [n, d] of Object.entries(c?.statuses || {})) if (Object.keys(d).length && !ANY_ST.has(n)) ANY_ST.set(n, d); } return ANY_ST.get(name) || null; }
-function statusHook(S, H, u, s, key) { const m = skillMark([u]), was = u.gsk, r = statusHook0(S, H, u, s, key); soloSkills(m); if (u.gsk && u.gsk !== was && u.gsk.left === 2) u.gsk.left = 1; return r; }   // 상태가 주는 기술은 그 턴만(다음 소울코스트에 다시 걸림)
+function statusHook(S, H, u, s, key) { const m = skillMark([u]), was = u.gsk, r = statusHook0(S, H, u, s, key); if (s.name !== '세력') soloSkills(m); if (u.gsk && u.gsk !== was && u.gsk.left === 2) u.gsk.left = 1; return r; }   // 상태가 주는 기술은 그 턴만(다음 소울코스트에 다시 걸림)
 function statusHook0(S, H, u, s, key) {
   const own = STATUS_ALL[s.name] || s.src && CUSTOM[s.src]?.statuses?.[s.name] || !STATUS[s.name] && !(s.src && (CUSTOM[s.src]?.states?.[s.name] || (S.effects?.[s.src] || []).some(r => r[0].startsWith('on_status') && r[6] === s.eid))) && anyStatus(s.name);          // 카드가 직접 정의한 상태 { on, end }
   if (own) {
@@ -3441,7 +3441,7 @@ function auras(S, H, all) {
     const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
     const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
     for (const raw of [...(S.effects[u.card.id] || []), ...itemRows]) {
-      if (CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;
+      if (!itemRows.includes(raw) && CUSTOM[u.card.id]?.skipSyn?.(raw)) continue;   // 아이템의 코인 변경은 유닛 쪽 설정과 상관없이 적용(12-25 밤)
       if (lost4 && !itemRows.includes(raw)) continue;
       let row=canonicalEffectRow(raw);
       if (fromItem.size && !itemRows.includes(raw) && row[0] === 'passive' && ['self', 'equipped_unit'].includes(row[2]) && /^modify_(stats|coin)$/.test(row[3]) && /장착/.test(row[1]) && row[1].includes(itemName)) {
@@ -3450,7 +3450,7 @@ function auras(S, H, all) {
         row = [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)];
       }
       if (ITEM_DESC.has(u.card.id) && /^아이템 장착=/.test(raw[1]) && row[0] === 'passive' && /^modify_(stats|coin)$/.test(row[3])) continue;   // 2차 점검: 카드 글이 아이템 자체를 설명한 행(아이템이 이미 줌)
-      if(CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
+      if(!itemRows.includes(raw)&&CUSTOM[u.card.id]?.skipRow?.(raw))continue;               // 직접 코드가 대신하는 상시 행
       if(raw[0]==='on_equip'&&row[0]==='passive'&&u.item&&(S.effects[u.item.id]||[]).map(canonicalEffectRow).some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]===row[3]&&r[4]===row[4]&&r[8]&&isPartner(S,u,r[8])&&S.cards[u.item.id].n===raw[1].slice(4)))continue;
       if (fortuneRow(row)) {
         const c = { S, H: Hs, owner: u.owner, me: S.players[u.owner], foe: S.players[1 - u.owner], self: u, step: { ok: true, n: 0, killed: 0 }, stat: Hs.stat };
