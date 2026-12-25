@@ -436,7 +436,7 @@ Object.assign(P_, {
   E00334: { on: x => { const u = x.su; if (!u || lastMove(x)) return; const d = x.st(u, 'dp'); x.add(x.A.slice(0, yc(x, u)), { ap: d, hp: d }); copySelf(x, x.me, x.slot + 1); } },
   E00335: { on: x => { const m = mg(x); if (m) x.status(x.A.slice(0, Math.ceil(m.lv / 2)), '하급빙결', keep(x) + 1); } },
   E00336: { on: x => { const m = mg(x); if (!m || freeHand(x.me) < 1) return; x.side.field[x.slot] = null; x.addHand(x.me, m.card); x.add(x.A.slice(0, 2), { ap: m.lv, hp: m.lv }); } },
-  E00337: { on: x => { if (lastMove(x)) return; if (x.su) x.status([x.su], '중급중독', keep(x) + 1); copySelf(x, x.foe, x.slot + 1); } },
+  E00337: { on: x => { if (lastMove(x)) return; if (x.su) x.status([x.su], '중급중독', keep(x)); copySelf(x, x.foe, x.slot + 1); } },
   E00338: { on: x => { const u = x.su; if (!u) return; stunU(x, [u]); const n = x.len(u), L = x.foe.back.find(l => x.nlen(x.card(l)) === n); if (L) x.dropLands(x.foe, l => l === L, 1); neutralNext(x.foe, 2); } },
   E00339: { on: x => { const u = x.su; if (!u || x.d(u).at !== '금속' || !u.item) return; const v = x.side.field.slice(x.slot + 1).find(v => v && v.kind === 'U' && x.d(v).at === '금속'); if (!v) return; setBase(v, { ap: x.raw(u, 'ap'), dp: x.raw(u, 'dp'), hp: x.st(u, 'hp') }); stunU(x, [u, v]); } },
   E00340: { on: x => { const u = x.su; if (!u || lastMove(x)) return; stunU(x, [u]); const k = x.kind(u), v = x.B.find(v => v !== u && v.lv === u.lv && x.kind(v) === k); if (v && killOne(x, v)) moveSelf(x, x.foe, 0); } },

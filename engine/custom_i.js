@@ -100,7 +100,7 @@ function poison(x, u, base, t, t2 = t, extend = false) {
 }
 // 핸드 카드 레벨 바꾸기(cardAt의 소울 계산을 그대로 씀)
 function relv(x, c, lv) { const k = x.cardAt(c.id, lv); for (const p of ['lvOv', 'lvPerm', 'costOv']) delete c[p]; setCost(c, lv, k.costOv?.a || x.card(c).cost?.a || {}, k.costOv?.t ?? x.card(c).cost?.t ?? lv); }
-const prodNu = (x, L) => { const p = x.card(L).prod; return p ? p.t - Object.values(p.a || {}).reduce((n, v) => n + v, 0) : 0; };
+const prodNu = (x, L) => { const p = x.card(L).prod; return p ? p.t : 0; };
 const equipNew = (x, u, name) => { if (u && !u.item) x.equip(u, nid(x, name, 'I')); };
 const SPGEM = new Set('오천만SP,삼천만SP,천만SP,오백만SP,삼백만SP,백만SP,오십만SP,삼십만SP,십만SP,오만SP,삼만SP,일만SP,오천SP,삼천SP,일천SP,탄자나이트,다이아몬드,루비,에메랄드,사파이어,토파즈'.split(','));
 // 필드 유닛을 상대/자기 핸드로(아이템은 원래 주인 소각장)
@@ -241,14 +241,14 @@ Object.assign(P_, {
   M02326: x => { const L = [...x.A.slice(0, HC(x.foe).length), ...x.B.slice(0, HC(x.me).length)]; x.add(L, { ap: u => -x.len(u) }); x.grant(L, '혼란공격'); },
   M02328: x => { const m = x.magics(x.foe)[0]; if (!m) return; const n = x.nlen(x.card(m.card)); x.kill([m]); if (!x.live(m)) x.add(x.B.slice(0, 1), all3(-n)); },
   M02329: x => { const a = x.A[0], e = x.B[0]; if (!a || !e || !x.eq(a, '야수') || a.lv <= e.lv) return; const n = half(x.len(e)); x.kill([e]); if (!x.live(e)) x.add([a], { ap: n, hp: n }); },
-  M02330: x => { const L = aff(x, '헬시리온'); if (L.length < 2) return; stun(x, L.slice(0, 2)); const prod = l => { const p = x.card(l).prod; return p ? p.t - Object.values(p.a || {}).reduce((n, v) => n + v, 0) : 0; };
+  M02330: x => { const L = aff(x, '헬시리온'); if (L.length < 2) return; stun(x, L.slice(0, 2)); const prod = l => { const p = x.card(l).prod; return p ? p.t : 0; };
     const t = maxBy(x.foe.back.filter(l => prod(l) > 0), prod); if (!t) return; const n = half(x.nlen(x.card(t))); x.dropLands(x.foe, l => l === t, 1); nextSoul(x.me, n); nextSoul(x.foe, n); },
   M02333: x => { const m = x.magics(x.foe)[0], a = x.A[0]; if (!m || !a) return; const n = x.len(a); if (x.nlen(x.card(m.card)) % 2 === n % 2) x.add([a], { hp: n }); else x.add([a], { ap: -n }); },
   M02337: x => { const keep = x.A.find(u => x.d(u).n === '붉은악몽'), L = x.A.filter(u => x.d(u).n !== '붉은악몽'); x.kill(L); const n = L.filter(u => !x.live(u)).length; if (!n) return;
     const T = U(x, x.foe).slice(0, n + 1); if (keep) x.add(T, { ap: -3 * n, hp: -3 * n }); else x.hp(T, 3 * n); },
   M02340: x => { const plus = hasUnit(x, '검은바다의용') ? x.handEmpty(x.foe) : 0; x.phys1(x.B.slice(0, attr(x, '물').length + 1), u => x.st(u, 'ap') + plus); },
   M02341: x => { const n = x.burn(x.me, (d, c) => d.t === 'M' && c !== x.src, 12); if (n) x.pool(x.B, n, ['dp', 'hp']); },
-  M02342: x => { const L = x.foe.back.at(-1); if (!L) return; const p = x.card(L).prod, n = p ? p.t - Object.values(p.a || {}).reduce((s, v) => s + v, 0) : 0; x.dropLands(x.foe, l => l === L, 1); x.foe.lp += n * 2; },
+  M02342: x => { const L = x.foe.back.at(-1); if (!L) return; const p = x.card(L).prod, n = p ? p.t : 0; x.dropLands(x.foe, l => l === L, 1); x.foe.lp += n * 2; },
   M02346: x => { const eq = k => { const a = Object.values(k.a || {}).reduce((n, v) => n + v, 0); return a === k.t - a; }, mr = hasUnit(x, '무뢰군사'); let n = 0;
     for (const P of mr ? [x.foe] : [x.me, x.foe]) { for (const o of FC(P)) if (o.card !== x.src && eq(costOf(x, o.card))) { if (o.kind === 'U') x.vanish([o]); else x.kill([o]); if (!x.live(o)) n++; }
       for (const c of HC(P)) if (eq(costOf(x, c))) { toss(x, P, c); n++; } }

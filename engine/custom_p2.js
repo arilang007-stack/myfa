@@ -97,7 +97,7 @@ M.E00129 = { on: x => { const u = x.su; if (!u) return; const n = x.coins(u); if
 // 독성포자: 슬롯 유닛 유소울 수만큼의 (앞쪽) 아군 백필드 지형이 만드는 무소울 합 = 적 1,2 HP 피해
 M.E00140 = { on: x => { const c = x.side?.field[x.slot]; if (!c) return;   // '슬롯 카드': 마법도 됨
   const n = c.kind === 'U' ? x.colored(c) : Object.values((c.card.costOv || x.card(c.card).cost)?.a || {}).reduce((m, v) => m + v, 0);
-  const d = x.me.back.slice(0, n).reduce((a, L) => { const p = x.prod(L); return a + Math.max(0, p.t - Object.values(p.a || {}).reduce((m, v) => m + v, 0)); }, 0);
+  const d = x.me.back.slice(0, n).reduce((a, L) => { const p = x.prod(L); return a + Math.max(0, p.t); }, 0);
   if (d) x.hp(x.B.slice(0, 2), d); } };
 // 리제너레이션: 무한턴 하급생명회복을 지닌 채 아군 덱 맨 위로(다시 소환되면 상태가 적용됨. 상태를 지니지 않으면 글의 앞부분이 뜻이 없어서 Claude 판단)
 M.E00056 = { on: x => { const u = x.su; if (!u) return; const P = x.S.players[u.owner]; if (P.field[u.slot] !== u) return;
@@ -121,11 +121,11 @@ M.E00733 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '호드' && x.
   if (k >= 3) x.add([u], { hp: 3 }); else if (k === 2) x.add([u], { ap: 2, hp: 2 });
   else if (k === 1) { const L = x.me.back.find(L => x.S.cards[L.id].n === '유칼카의숲'); if (L) { const p = x.prod(L); x.setProd(L, p.a || {}, p.t + 1); L.prodKeep = true; } } } };
 // 고대유적: 슬롯이 대지 마법이면 아군 대지 유닛 AP/HP + 마법 레벨 절반(올림). 만료 때 적 생성 무소울이 아군 이상이면 적 LP0 무소울 지형 1 파괴
-const neutralProd = (x, P) => P.back.reduce((a, L) => { const p = x.prod(L); return a + Math.max(0, p.t - Object.values(p.a || {}).reduce((m, v) => m + v, 0)); }, 0);
+const neutralProd = (x, P) => P.back.reduce((a, L) => { const p = x.prod(L); return a + Math.max(0, p.t); }, 0);
 M.E00814 = {
   on: x => { const c = slotCard(x); if (!c || c.kind !== 'M' || x.S.cards[c.card.id].at !== '대지') return; const n = Math.ceil((c.lv || 0) / 2); if (n) x.add(x.A.filter(u => x.d(u).at === '대지'), { ap: n, hp: n }); },
   end: x => { if (neutralProd(x, x.foe) < neutralProd(x, x.me)) return;
-    x.dropLands(x.foe, L => { const d = x.S.cards[L.id], p = x.prod(L); return !d.lp && p.t - Object.values(p.a || {}).reduce((m, v) => m + v, 0) >= 1; }, 1); },
+    x.dropLands(x.foe, L => { const d = x.S.cards[L.id], p = x.prod(L); return !d.lp && p.t >= 1; }, 1); },
 };
 // ---------- 아이템 ----------
 // 선셋플라워: 듀얼 오라(보유자 제외 아군 필드 듀얼 유닛 AP/DP/HP+1). 3~6차 강화·다른 오라 덮어쓰기는 미반영

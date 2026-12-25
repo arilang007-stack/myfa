@@ -114,7 +114,7 @@ Z.E00298 = { on: x => {
 Z.E00308 = { on: x => {
   const u = x.su; if (!u) return;
   x.status([u], '행동불능', 1);
-  const h = x.me.hand.find(h => { if (!h || x.card(h).t !== 'L') return false; const p = x.prod(h); return p.t - colOf(p.a) >= 1; });
+  const h = x.me.hand.find(h => { if (!h || x.card(h).t !== 'L') return false; const p = x.prod(h); return p.t >= 1; });
   if (h) { const p = x.prod(h); h.prodOv = { a: { ...p.a }, t: p.t + 1 }; h.prodKeep = true; }
 } };
 Z.E00353 = { states: { 아이언실드 }, on: x => {

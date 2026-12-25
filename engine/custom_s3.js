@@ -191,7 +191,7 @@ P.M02124 = x => { const a = x.A.at(-1), b = x.B.at(-1); if (!a) return; x.status
 // 얼루링세이렌
 P.M02136 = x => { const s = sum(x.A.filter(u => x.d(u).race === '머메이드').map(u => u.lv)), t = x.B.find(u => u.lv < s); if (!t) return; x.status([t], '속박', 1); x.toBack([t]); t.acted = true; };
 // 급속성장
-const neu = (x, L) => prodOf(x, L).t - sum(Object.values(prodOf(x, L).a));
+const neu = (x, L) => prodOf(x, L).t;
 const addNeu = (x, L, n) => { const p = prodOf(x, L); L.prodOv = { a: { ...p.a }, t: p.t + n }; };
 P.M02172 = x => { const c = ht(x, x.me, 'L').find(c => x.card(c).at === '숲'); if (c) { c.id = x.idOf('고대의정글', 'L'); c.made = true; delete c.lpOv; delete c.prodOv; }
   const L = x.me.back.find(L => neu(x, L) >= 1); if (!L) return; let n = 1;

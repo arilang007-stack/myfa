@@ -21,7 +21,7 @@ const neu = (x, u) => Math.max(0, soul(x, u).t - col(x, u));
 const setSoul = (u, a, t) => { u.soulOv = { a, t }; delete u.neutralAdd; };
 const upk = (x, u) => Math.max(0, (cd(x, u).up || 0) + (u.upd || 0) - (u.handUp || 0));
 const addUp = (x, u, n) => { if (!x.live(u)) return; const cur = upk(x, u); u.upd = (u.upd || 0) + Math.max(0, cur + n) - cur; };
-const prodNeu = d => d.prod ? d.prod.t - colOf(d.prod.a) : 0;
+const prodNeu = d => d.prod ? d.prod.t : 0;
 const isDual = d => !!d && d.t !== 'L' && Object.values(d.cost?.a || {}).filter(v => v > 0).length >= 2;
 const sync = x => x.toBack([]);                                        // 상성·오라 다시 계산
 // ---- 능력치 ----

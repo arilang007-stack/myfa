@@ -47,7 +47,7 @@ export default {
   M00827: x => { const L = x.A.filter(u => u.lv >= 3), n = L.reduce((s, u) => s + x.coins(u), 0); x.coinSet(L, 0); if (n) x.make('리빙코인', 'next', n); },
   // 킬수 → 백필드 지형1의 생성 무소울(최대 9)과 아군1의 공/체 (방향이 반대였음)
   M00838: x => { const a = x.A[0], L = x.me.back[0]; if (!a || !L || (a.kills || 0) % 2 !== x.foe.soul.t % 2) return; const k = a.kills || 0, p = L.prodOv || x.card(L).prod || { a: {}, t: 0 }, col = Object.values(p.a || {}).reduce((s, v) => s + v, 0);
-    L.prodOv = { a: { ...p.a }, t: col + Math.min(9, k) }; a.kills = 0; x.toHand([]); x.set([a], { ap: k, hp: k }); },
+    L.prodOv = { a: { ...p.a }, t: Math.min(9, k) }; a.kills = 0; x.toHand([]); x.set([a], { ap: k, hp: k }); },
   // '핸드' 아이템 미장착 유닛에게 장착(필드 유닛이 아님)
   M00876: x => { const id = x.idOf('일만sp', 'I'); for (const P of [x.me, x.foe]) for (const c of hu(x, P)) if (id && !c.gear) c.gear = id; },
   // 필드뿐 아니라 핸드 유닛에게도

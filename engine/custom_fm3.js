@@ -3,7 +3,7 @@ const P = {}, T = {};
 const hc = p => p.hand.filter(Boolean);
 const lvOf = (x, c) => c.lvOv ?? x.card(c).lv ?? 0;
 const sum = (L, f) => L.reduce((n, u) => n + f(u), 0);
-const neuProd = (x, l) => { const p = x.prod(l); return p ? p.t - Object.values(p.a || {}).reduce((n, v) => n + v, 0) : 0; };
+const neuProd = (x, l) => { const p = x.prod(l); return p ? p.t : 0; };
 const POISON = ['하급중독', '중급중독', '상급중독'];
 function newUnits(x, name, side) {   // name을 다음 위치에 만들고 새로 생긴 필드 객체를 돌려줌
   const F = x.S.players[side].field, old = new Set(F); x.make(name, 'next', 1, false, side); return F.filter(o => o && !old.has(o));
@@ -35,7 +35,7 @@ P.M02076 = x => {
 P.M02094 = x => {
   const u = x.B[0]; if (!u || x.foe.back.length >= x.S.opt.backfield) return;
   const at = x.d(u).at, up = x.up(u); x.kill([u]); if (x.live(u)) return;
-  if (x.newLand(x.foe, '꽃밭')) x.foe.back.at(-1).prodOv = { a: { [at]: 1 }, t: 1 + up };
+  if (x.newLand(x.foe, '꽃밭')) x.foe.back.at(-1).id = 'L00262', x.foe.back.at(-1).prodOv = { a: { [at]: 1 }, t: up };
 };
 P.M02120 = x => {
   for (const u of x.A.filter(u => u.item && x.d(u).at === '금속')) {

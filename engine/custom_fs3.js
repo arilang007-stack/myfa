@@ -29,7 +29,7 @@ P.M02372 = x => { const c = ht(x, x.me, 'M')[0]; if (!c || !EP4_MAGIC.has(c.id))
 // 급속성장: 소각한 숲 지형은 소각장으로
 const prodOf = (x, L) => L.prodOv || x.card(L).prod || { a: {}, t: 0 };
 P.M02172 = x => { const c = ht(x, x.me, 'L').find(c => x.card(c).at === '숲'); if (c) { c.id = x.idOf('고대의정글', 'L'); c.made = true; delete c.lpOv; delete c.prodOv; }
-  const L = x.me.back.find(L => prodOf(x, L).t - sum(Object.values(prodOf(x, L).a)) >= 1); if (!L) return; let n = 1;
+  const L = x.me.back.find(L => prodOf(x, L).t >= 1); if (!L) return; let n = 1;
   if (x.mu(x.me) >= 1) { const d = ht(x, x.me, 'L').find(d => d !== c && x.card(d).at === '숲' && (d.lpOv ?? x.card(d).lp ?? 0) < 3); if (d) { toGrave(x, x.me, d); n++; } }
   const p = prodOf(x, L); L.prodOv = { a: { ...p.a }, t: p.t + n }; };
 

@@ -7,7 +7,7 @@ const AH = v => ({ ap: v, hp: v });
 
 // ---------- 공통 ----------
 const colOf = a => Object.values(a || {}).reduce((n, v) => n + v, 0);
-const neuOf = p => Math.max(0, p.t - colOf(p.a));
+const neuOf = p => Math.max(0, p.t);
 const sc = x => x.side.field[x.slot] || null;                               // 슬롯 카드(유닛 또는 마법)
 const isAt = (x, u, at) => !!u && x.d(u).at === at;
 const hasEq = (x, u, ...e) => e.some(k => (x.d(u).eq || []).includes(k));
@@ -133,7 +133,7 @@ Z.E00166 = { on: x => {
   const at = x.card(c.card).at, k = cost(x, c.card), neutral = Math.max(0, k.t - colOf(k.a)), color = ['불', '물', '숲', '금속', '대지', '빛', '암흑'].includes(at);
   const id = x.idOf('번티드라일락', 'L'); if (!id) return;
   const L = { id, k: x.S.uid++, made: true };
-  x.foe.back.unshift(L); x.setProd(L, color ? { [at]: 1 } : {}, neutral + (color ? 1 : 0));
+  x.foe.back.unshift(L); x.setProd(L, color ? { [at]: 1 } : {}, neutral);
 } };
 Z.E00099 = { on: x => {
   const c = sc(x); if (!c) return;
@@ -159,7 +159,7 @@ Z.E00134 = { on: x => {
 Z.E00142 = { on: x => {
   const u = x.su; if (!u) return;
   const n = colOf(x.soul(u).a), L = x.me.back.find(l => { const p = x.prod(l); return colOf(p.a) === n && neuOf(p) >= 1; });
-  if (L) x.setProd(L, x.prod(L).a, n + Math.ceil(x.upkeep(u) / 2));
+  if (L) x.setProd(L, x.prod(L).a, Math.ceil(x.upkeep(u) / 2));
 } };
 Z.E00144 = { on: x => {
   const u = x.su; if (!u) return;
@@ -202,7 +202,7 @@ Z.E00305 = { on: x => {
   const lv = u.lv, at = x.d(u).at; x.kill([u]); if (x.live(u)) return;
   const L = x.me.back.find(l => neuOf(x.prod(l)) === 1); if (!L) return;
   const color = ['불', '물', '숲', '금속', '대지', '빛', '암흑'].includes(at);
-  x.setProd(L, color ? { [at]: 2 } : {}, (color ? 2 : 0) + lv);
+  x.setProd(L, color ? { [at]: 2 } : {}, lv);
 } };
 Z.E00315 = { on: x => {
   const u = x.su; if (!u) return;

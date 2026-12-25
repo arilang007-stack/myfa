@@ -10,7 +10,7 @@ const mine = (x, n) => x.hand(x.me).some(d => d.n === n) || x.A.some(u => x.d(u)
 function manaLands(x) {
   const m = x.magics(x.foe)[0];
   if (m) for (const e of x.B.slice(0, 2)) x.dmg([e], x.nlen(x.card(m.card)), ['dp', 'hp']);
-  const ok = c => { const d = x.S.cards[c.id]; return !d.lp && d.prod && d.prod.t - Object.values(d.prod.a || {}).reduce((n, v) => n + v, 0) >= 1; };
+  const ok = c => { const d = x.S.cards[c.id]; return !d.lp && d.prod && d.prod.t >= 1; };
   x.dropLands(x.foe, ok, Math.min(2, x.foe.back.filter(ok).length - x.me.back.filter(ok).length));
 }
 // M03339~M03345: 생성 유소울이 한 속성뿐이고 (남은 무소울, 적 핸드 유닛 1 레벨)의 홀짝이 다르면 LP+2, 아니면 마법 1장 맨 뒤 행동불능

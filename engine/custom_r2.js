@@ -741,7 +741,7 @@ M.E00759 = {
   } },
 };
 // 0턴 발동 공통: 적 생성 무소울이 아군 이상이면 적 백필드의 LP=0·무소울 1 이상 생성 지형 1 파괴
-const neutralProd = (x, L) => { const p = x.prod(L); return p.t - colored(p); };
+const neutralProd = (x, L) => { const p = x.prod(L); return p.t; };
 const zeroTurn = x => {
   const total = P => sum(P.back.map(L => neutralProd(x, L)));
   if (total(x.foe) >= total(x.me)) x.dropLands(x.foe, L => (x.S.cards[L.id].lp ?? 1) === 0 && neutralProd(x, L) >= 1, 1);

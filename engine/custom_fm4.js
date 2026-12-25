@@ -173,7 +173,7 @@ FIX.M03454 = x => { const n = x.me && x.foe.hand.filter(Boolean).length, no = ['
   const i = x.me.hand.indexOf(c), o = x.summonAt(c.id, 'next'); if (!o) return; x.me.hand[i] = null; o.card = c; o.sym = { ...o.sym, ap: '▲' }; const v = Math.ceil(x.st(o, 'ap') / 2); x.add(x.B.slice(0, 1), { ap: -v, hp: -v }); };
 // M03731: 소속 오타 '놈트' → 데이터의 '농트'(아무것도 안 되던 것)
 FIX.M03731 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!mostOf(P, d => d.aff === '농트')) return; const id = x.idOf('성직자암살', 'M');
-  for (const S of [x.me, x.foe]) { const c = S.hand.find(Boolean); if (c) S.hand[S.hand.indexOf(c)] = { id, k: x.S.uid++, made: true, costOv: { a: {}, t: x.S.cards[id].cost.t } }; }
+  for (const S of [x.me, x.foe]) { const c = S.hand.find(Boolean); if (c) S.grave.push(c), S.hand[S.hand.indexOf(c)] = { id, k: x.S.uid++, made: true, costOv: { a: {}, t: x.S.cards[id].cost.t } }; }
   const n = [...x.me.grave, ...x.foe.grave].filter(c => DISPEL_W.has(c.id)).length; if (n) x.add(x.A.filter(u => x.d(u).aff === '농트'), { ap: n }); };
 // M03737: 기술 2개 유닛의 치명공격 판정 / 영구 표시 없는 필드 부여는 그 턴만(핸드 카드 부여는 유지)
 FIX.M03737 = x => { const n = x.A.filter(u => hasSk(x, u, '치명공격')).length; const T = x.B.slice(0, n); x.grant(T, '치명공격');

@@ -21,7 +21,7 @@ const hmod = (c, s, d) => { c.hm = [...(c.hm || []), { s, d, perm: true }]; };
 const hstat = (x, c, k) => { const t = String(cd(x, c).st || '0/0/0').split('/')[KS.indexOf(k)] || '0'; const v = parseInt(t.trim().replace(/^[▲▼★*]/, ''), 10) || 0; return (c.hset?.[k] ?? v) + sum((c.hm || []).filter(m => m.s === k).map(m => m.d ?? 0)) + (c.hadd?.[k] || 0); };
 const toGraveHand = (P, c) => { const i = P.hand.indexOf(c); if (i < 0) return false; P.hand[i] = null; P.grave.push(c); return true; };
 const gear = (c, id) => { if (c && id && !c.gear) { c.gear = id; return true; } return false; };
-const ncost = (x, L) => { const p = x.prod(L); return p.t - sum(Object.values(p.a || {})); };
+const ncost = (x, L) => { const p = x.prod(L); return p.t; };
 const pure = (x, at) => x.me.back.length > 0 && x.pureSoul(at);   // 아군 백필드 생성 유소울이 모두 at
 const lands = (x, P, name) => P.back.filter(L => x.S.cards[L.id].n === name);
 // 그 편 백필드에서 name 지형 1장 파괴

@@ -69,7 +69,7 @@ const grantsFire = (x, id) => (x.S.effects[id] || []).some(r => r[3] === 'grant_
 
 const grantP = (x, L, name) => { for (const u of L) { x.grant([u], name); if (u.gsk?.name === name) u.gsk.left = Infinity; } };
 const rate = (x, u, n) => u.mods.push({ s: 'rate', d: n, until: 'turn', src: x.src?.id });
-const prodNeu = d => d.prod ? d.prod.t - Object.values(d.prod.a || {}).reduce((n, v) => n + v, 0) : 0;
+const prodNeu = d => d.prod ? d.prod.t : 0;
 const slot1 = x => x.me.hand[0];
 const newHandCard = (x, name, t) => ({ id: x.idOf(name, t), k: x.S.uid++, made: true });
 

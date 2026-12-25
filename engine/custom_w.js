@@ -15,8 +15,8 @@ const hadd = (c, k, d) => { c.hadd = { ...c.hadd, [k]: (c.hadd?.[k] || 0) + d };
 const castSlot = x => x.S.log.findLast(e => e.e === 'magic' && e.p === x.me.i)?.slot ?? -1;
 const toss = (P, c) => { const i = P.hand.indexOf(c); if (i < 0) return false; P.hand[i] = null; P.grave.push(c); return true; };
 const prodOf = (x, L) => L.prodOv || x.card(L).prod || { a: {}, t: 0 };
-const neu = (x, L) => prodOf(x, L).t - sum(Object.values(prodOf(x, L).a));                 // 지형의 생성 무소울
-const setNeu = (x, L, n) => { const p = prodOf(x, L); L.prodOv = { a: { ...p.a }, t: sum(Object.values(p.a)) + Math.max(0, Math.min(9, n)) }; };
+const neu = (x, L) => prodOf(x, L).t;                 // 지형의 생성 무소울
+const setNeu = (x, L, n) => { const p = prodOf(x, L); L.prodOv = { a: { ...p.a }, t: Math.max(0, Math.min(9, n)) }; };
 const equip = (x, u, name) => { const id = x.S.cards[name] ? name : x.idOf(name, 'I'); if (u && id && x.live(u) && !u.item) x.equip(u, id); };
 const selfId = x => x.src?.id;
 const nextSoul = (P, at, n) => { if (at) P.nextSoul.a[at] = (P.nextSoul.a[at] || 0) + n; P.nextSoul.t += n; };
@@ -80,7 +80,7 @@ Object.assign(M, {
   M01360: x => { for (let i = 0; i < x.me.field.length; i++) { const a = x.me.field[i], b = x.foe.field[i]; if (a && b && a.lv === b.lv) x.vanish([b]); }
     x.foe.hand.forEach((c, i) => { const a = x.me.hand[i]; if (a && c && lv(x, a) === lv(x, c)) x.foe.hand[i] = null; }); },
   M01378: x => { const n = new Set(x.A.flatMap(u => x.d(u).eq || [])).size; for (const u of x.B.slice(0, 2)) x.dmg([u], n + 1, 'DP→HP'); if (n === 3) x.make(selfId(x), 'last', 1, true); },
-  M01379: x => { const L = x.foe.back.find(l => sum(Object.values(prodOf(x, l).a)) > 0); if (!L) return; const p = prodOf(x, L), n = sum(Object.values(p.a)); L.prodOv = { a: {}, t: p.t - n }; nextSoul(x.me, null, n); },
+  M01379: x => { const L = x.foe.back.find(l => sum(Object.values(prodOf(x, l).a)) > 0); if (!L) return; const p = prodOf(x, L), n = sum(Object.values(p.a)); L.prodOv = { a: {}, t: p.t }; nextSoul(x.me, null, n); },
   M01471: x => { for (const c of ht(x, x.me, 'L')) if ((c.lpOv ?? x.card(c).lp) === 1) c.lpOv = 0; for (const c of ht(x, x.foe, 'L')) c.lpOv = 1; },
   M01472: x => { const id = x.idOf('넝쿨숲', 'L'); for (const P of [x.me, x.foe]) for (const i of [0, 1]) if (P.hand[i]) x.setHand(P, i, { id, k: x.S.uid++, made: true });
     const U = [...hu(x, x.me).map(c => x.card(c)), ...x.A.map(x.d)];
@@ -114,7 +114,7 @@ Object.assign(M, {
   M01975: x => { const u = x.idOf('용기사지망생', 'U'); for (const c of ht(x, x.me, 'I').filter(c => x.card(c).at === '금속' && lv(x, c) <= 5)) x.me.hand[x.me.hand.indexOf(c)] = { id: u, k: x.S.uid++, made: true, gear: c.id }; },
   M01977: x => { for (const c of hu(x, x.foe)) gear(x, c, '오만sp'); for (const u of x.A) equip(x, u, '십만sp'); for (const [P, L] of [[x.me, x.A], [x.foe, x.B]]) P.lp += L.filter(u => u.item).length; },
   M02007: x => { const L = x.A.filter(u => x.d(u).aff === '파이레트'); coinT(x, L, o => (o ? { ...o, op: '+', n: Math.min(5, o.n + 1) } : undefined)); for (const u of L) u.mods.push({ s: 'rate', d: -L.length * 0.05, until: 'turn' }); },
-  M02094: x => { const u = x.B[0]; if (!u) return; const at = x.d(u).at, up = x.up(u); x.kill([u]); if (x.live(u)) return; if (x.newLand(x.foe, '꽃밭')) x.foe.back.at(-1).prodOv = { a: { [at]: 1 }, t: 1 + up }; },
+  M02094: x => { const u = x.B[0]; if (!u) return; const at = x.d(u).at, up = x.up(u); x.kill([u]); if (x.live(u)) return; if (x.newLand(x.foe, '꽃밭')) x.foe.back.at(-1).prodOv = { a: { [at]: 1 }, t: up }; },
   M02120: x => { for (const u of x.A.filter(u => u.item && x.d(u).at === '금속')) { const c = u.item, d = x.card(c), a = u.lv, b = c.lvOv ?? d.lv;
     u.lv = b; u.card.lvOv = b; u.card.lvPerm = true; c.lvOv = a; c.lvPerm = true; const n = Math.abs(x.len(u) - x.nlen(d)); x.addT([u], { ap: n, hp: n }, 'permanent'); } },
   M02128: x => { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '저주과'); const n = x.grave(x.me, '던져진미끼') + 1; for (const u of x.B.filter(u => !u.item).slice(0, n)) equip(x, u, '저주과'); },

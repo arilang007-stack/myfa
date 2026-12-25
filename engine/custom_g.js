@@ -297,7 +297,7 @@ export default {
   M00685: x => { if (!x.A.length) return; const a = sum(x.A, u => u.kills || 0), b = sum(x.B, u => u.kills || 0); if (a === b) return; const e = maxBy(a > b ? x.A : x.B, u => u.lv); if (e) x.toHand([e]); },
   M00686: x => { const c = hand1(x, x.foe, d => d.t === 'I'), a = x.A[0]; if (c && a) x.equip(a, c.id); },
   M00692: x => { const n = hands(x, x.foe, d => d.t === 'M').length; for (const c of hU(x, x.foe).slice(0, n)) { hset(c, 'ap', 1); hset(c, 'hp', 1); } },
-  M00695: x => { const n = sum(x.foe.back, L => { const p = x.card(L).prod; return p ? Math.max(0, p.t - Object.values(p.a || {}).reduce((s, v) => s + v, 0)) : 0; }) - x.foe.back.length; let k = 0; for (; k < n && x.foe.back.length && x.me.back.length < x.S.opt.backfield; k++) x.me.back.push(x.foe.back.shift()); if (k) sync(x); },
+  M00695: x => { const n = sum(x.foe.back, L => { const p = x.card(L).prod; return p ? Math.max(0, p.t) : 0; }) - x.foe.back.length; let k = 0; for (; k < n && x.foe.back.length && x.me.back.length < x.S.opt.backfield; k++) x.me.back.push(x.foe.back.shift()); if (k) sync(x); },
   M00696: x => { const T = hands(x, x.me, (d, c) => d.t === 'U' && lvOf(x, c) <= 3), G = topG(x, x.me, d => d.t === 'U', T.length); G.forEach((g, i) => { const b = x.base(x.card(g)); for (const k of S3) hset(T[i], k, b[k]); }); erase(x, x.me, G); },
   M00697: x => { const n = sum(x.A, u => u.kills || 0); if (!n) return; for (const c of hU(x, x.me)) hmod(c, 'hp', n); for (const u of x.A) u.kills = 0; },
   M00701: x => { const a = x.A[0]; if (!a) return; const n = x.empty(x.foe); if (n) add(x, [a], { dp: n }); x.grant([a], '재생능력'); },
@@ -498,6 +498,6 @@ export default {
   M00768: x => { const L = x.B.filter(u => tri(x, u)); x.hp(L, L.length); },
   M00781: x => { const P = x.A.map(a => [a, x.B.find(e => e.slot === a.slot)]).filter(([a, e]) => e && x.raw(a, 'ap') !== x.raw(e, 'ap')).map(([a, e]) => { const va = x.st(a, 'ap'), ve = x.st(e, 'ap'); return va < ve ? [a, va] : [e, ve]; }); for (const [u, n] of P) x.dmg([u], n, ['dp', 'hp']); },
   M00831: x => { const n = x.handEmpty(x.foe); if (n) nx(x.me, n, '빛'); },
-  M00838: x => { const a = x.A[0], L = x.me.back[0]; if (!a || !L || (a.kills || 0) % 2 !== x.foe.soul.t % 2) return; const p = x.card(L).prod, n = Math.min(9, p ? Math.max(0, p.t - Object.values(p.a || {}).reduce((s, v) => s + v, 0)) : 0); set(x, [a], { ap: n, hp: n }); a.kills = 0; },
+  M00838: x => { const a = x.A[0], L = x.me.back[0]; if (!a || !L || (a.kills || 0) % 2 !== x.foe.soul.t % 2) return; const p = x.card(L).prod, n = Math.min(9, p ? Math.max(0, p.t) : 0); set(x, [a], { ap: n, hp: n }); a.kills = 0; },
   M00862: x => { const m = x.magics(x.foe)[0]; if (m) x.addHand(x.me, { id: m.card.id, k: x.S.uid++, made: true }); },
 };
