@@ -479,3 +479,14 @@ ATK.진로변경 = k => { if (k.ap < 1) return; const n = k.n(), B = k.x.me.back
   if (i >= 0) { k.x.me.grave.push(B[i]); B[i] = { id: k.x.idOf('바닷속풍경', 'L'), k: k.x.S.uid++, made: true }; k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } k.hit(n); };   // 바꿀 파도지대가 있을 때만
 ATK.업화의공포 = k => { k.t.dp = ['-', 1]; k.hit(k.n() + 1 + Math.abs(k.me.lv - k.foe.lv)); };
 ATK.무구소환 = k => { if (k.ap < 1) return; const n = k.n(), a = k.AP, h = k.HP; k.hit(n); if (a !== h) k.x.equip(k.me, k.x.idOf(a > h ? '여신의검' : '여신의투구', 'I')); };   // 피해는 장착 전 AP로
+// ---- 12-26 튼튼한 상대로 다시 대조해 고친 방어기술 ----
+MID.크로스카운트 = die(k => { const u = k.A.find(u => u.slot > k.me.slot), n = u ? k.AP - k.x.raw(u, 'dp') : 0; if (n > 0) k.x.add([u], { hp: -n }); });   // 공격한 유닛 바로 다음 유닛
+MID.실드오오라 = die(k => { const d = k.DP; for (const u of k.B) if (u.slot > k.foe.slot) k.x.add([u], { dp: d }); const o = k.A.find(u => u.slot > k.me.slot); if (o) k.x.add([o], { ap: -d }); });   // 뒤에 있는 아군 모두
+MID.기술흡수 = k => { if (k.dead) return; const n = k.A.filter(u => skilled(k, u)).length; k.x.add([k.foe], { ap: n, hp: n }); };   // 이 공격으로 파괴될 때는 못 막음
+MID.혼의전수 = die(k => { for (const u of k.B) if (u !== k.foe) for (const s of ['ap', 'hp']) u.mods.push({ s, d: 1, until: 'perm', force: true, src: k.foe.card.id }); });   // 기호(▼★)도 무시하고 오름
+const MCM = [301183, 200524, 300482, 300076, 301889, 301184, 200525, 300483, 300103, 301890, 301185, 200526, 300484, 300153, 301891, 301186, 200527, 300485, 300160, 301892, 301187, 200528, 300486, 300176, 301893, 301188, 200529, 300487, 300175, 301894, 301189, 200530, 300488, 301189, 301895], MCU = [102837, 102564, 102215, 101909, 101309, 100743, 100492, 100159, 102838, 102565, 102216, 101910, 101310, 100744, 100493, 100085, 102839, 102566, 102217, 101911, 101311, 100745, 100494, 100089, 102840, 102567, 102218, 101912, 101312, 100746, 100495, 100160, 102841, 102568, 102219, 101913, 101313, 100747, 100496, 100161, 102842, 102569, 102220, 101914, 101314, 100748, 100497, 100162, 102843, 102570, 102221, 101915, 101315, 100749, 100498, 100498];
+MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 공격한 유닛 번호로 정해짐
+  const a = Math.max(0, COLORS.indexOf(k.x.d(k.foe).at)), no = NO(k.me) % 100000;
+  if (!k.Q.hand[0]) { k.x.setHand(k.Q, 0, { id: ID(MCM[5 * a + no % 5]), k: k.x.S.uid++, made: true }); return; }
+  if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.foe.slot + 1, { id: ID(MCU[8 * a + (no & 7)]), k: k.x.S.uid++, made: true }); if (u) u.acted = true;
+});

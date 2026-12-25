@@ -299,7 +299,7 @@ export default {
   U06564: {
     on_attack: x => { if (att(x) && !x.me.hand[0]) x.setHand(x.me, 0, newCard(x, x.idOf('마법눈덩이', 'M'))); },
     on_destroy: x => {
-      if (!x.discard(x.me, d => d.n === '마법눈덩이')) return;
+      x.discard(x.me, d => d.n === '마법눈덩이');   // 눈덩이가 없어도 눈사람은 나옴(원작)
       const k = x.self.kills || 0;
       for (const n of k >= 3 ? ['눈사람여왕', '눈사람병사', '마법눈사람'] : k ? ['눈사람병사', '마법눈사람'] : ['마법눈사람']) x.addHand(x.me, newCard(x, x.idOf(n, 'U')));
     },

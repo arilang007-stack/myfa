@@ -99,11 +99,11 @@ export default {
   U06472: { on_attack: x => { if (x.ap < 1 || !x.other || x.other.lv < 1) return; const name = ['전설의반지', '전설의방패', '전설의갑옷', '전설의목걸이', '전설의왕관', '전설의신발', '전설의검'][Math.min(7, x.other.lv) - 1], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); } },
   U06525: { on_summon: x => x.status([x.self], '게더마인드', Infinity), on_damaged: x => { if (x.other && x.other.lv <= x.self.lv && x.fx.hpDmg > 0) x.self.dmg = Math.max(0, x.self.dmg - 1); } },
   U06487: { on_destroy: x => {   // 재생성 유닛의 공체 -2는 그 턴만이 아니라 계속(죽을 때마다 누적)
-    if (x.up(x.self) < 1) return;
+    if (x.up(x.self) < 1 || x.me.field.filter(u => u && u !== x.self).length >= 4) return;   // 자신까지 5칸이 차 있으면 못 나옴
     const old = new Set(x.me.field);
     x.make(x.card(x.self.card).n, 'last', 1, true, x.me.i, x.self.card.id);
     const u = x.me.field.find(o => o && !old.has(o)); if (!u) return;
-    u.upd = (x.self.upd || 0) - 1; u.reco = (x.self.reco || 0) + 1;
+    u.upd = (x.self.upd || 0) - 1; u.reco = (x.self.reco || 0) + 1; u.lv = Math.max(1, u.lv - u.reco);   // 유지비가 줄면 레벨도 줄어듦
     x.addT([u], { ap: -2 * u.reco, hp: -2 * u.reco }, 'permanent');
   } },
   U06175: { on_attack: unionAtk }, U06250: { on_attack: unionAtk },

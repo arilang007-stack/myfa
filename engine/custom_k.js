@@ -325,7 +325,7 @@ export default {
   U06646: { on_destroy: x => {
     const n = x.handEmpty(x.me);
     const [name, id] = n === 0 ? ['환상낚시꾼', 'U02390'] : n <= 2 ? ['미스틱세이지', 'U05579'] : n <= 4 ? ['워터비스트', 'U03946'] : ['듀드티', 'U03547'];
-    x.make(name, 'empty', 1, false, x.me.i, id);
+    x.make(name, 'last', 1, false, x.me.i, id);
   } },
   U06735: { on_attack: x => { if (x.ap >= 1 && x.other && x.self.flips?.length && !heads(x.self)) x.set([x.other], { ap: 0 }); } },
   U06764: {

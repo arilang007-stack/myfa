@@ -834,3 +834,6 @@ for (const [k, [n, w]] of Object.entries(ST_END)) { const st = CUSTOM[k].statuse
 for (const id of ONE_LAND) CUSTOM[id] = { ...CUSTOM[id], magicLand: true };
 for (const [k, w] of Object.entries(WRAP)) CUSTOM[k] = { ...CUSTOM[k], on_summon: w(CUSTOM[k].on_summon) };
 for (const [k, f] of Object.entries(SKIP)) { const old = CUSTOM[k]?.skipRow; CUSTOM[k] = { ...(CUSTOM[k] || {}), skipRow: r => f(r) || !!old?.(r) }; }
+// 자신 파괴시 효과가 두 군데(on_destroy·selfDie)에 적혀 두 번 도는 유닛: 하나만 남김(12-26 원작 대조로 on_destroy 쪽이 맞음)
+for (const id in CUSTOM) if (CUSTOM[id].on_destroy && CUSTOM[id].selfDie) { const { selfDie, ...rest } = CUSTOM[id]; CUSTOM[id] = rest; }
+CUSTOM.U07108.on_destroy = CUSTOM.U06848.on_destroy;   // 같은 기술(포어캐스팅)

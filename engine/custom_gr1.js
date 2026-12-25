@@ -162,7 +162,7 @@ const dual = d => Object.values(d.prod?.a || {}).filter(n => n > 0).length > 1;
 jewelry('06848', { on_destroy: x => {
   if (x.handEmpty(x.me) === x.handEmpty(x.foe)) return;
   const h = handList(x, x.foe, d => d.t !== 'L')[0], id = x.idOf('고양이조각상', 'I');
-  if (h) turnInto(h, id, { costOv: ncsOf(x, id) });
+  if (h) turnInto(h, id, { costOv: { a: {}, t: 1 }, lvOv: 1, lvPerm: true });   // NCS 1짜리로 바뀜
 } });
 // 어스스크림
 jewelry('06849', { on_destroy: x => {
