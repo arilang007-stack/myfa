@@ -200,15 +200,6 @@ for (const n of [650, 651, 652, 654, 655, 656]) put('U07' + n, { on_summon: x =>
 // ---------- c06 ----------
 // 그로잉: 공통 상태 표와 직접 코드가 둘 다 성장시켜 2배
 for (const id of ['U07946', 'U07950']) put(id, { on_soul_cost: () => {} });
-// 완벽한위장(종족·소속 변경)이 발동하지 않던 카드
-const disguise = x => {
-  for (const [field, key] of [['race', 'raceOv'], ['aff', 'affOv']]) {
-    const vals = x.A.map(u => u[key] || x.d(u)[field]).filter(v => v && v !== '없음'); if (!vals.length) continue;
-    const count = v => vals.filter(w => w === v).length; let best = vals[0]; for (const v of vals) if (count(v) > count(best)) best = v;
-    x.self[key] = best;
-  }
-};
-for (const id of ['U07878', 'U07880', 'U07882']) put(id, { on_summon: disguise });
 // 컨센트레이트: 백필드 유소울이 1~2색이면 데스(해제시 소멸). 직접 코드가 반대 조건 + 소멸 차단
 put('U07766', { on_summon: x => { const k = x.attrKinds(); if (k === 1 || k === 2) x.status([x.self], '데스', 1); }, on_status_end: () => false });
 // 죽음의손짓: '적 소각장 1레벨 유닛 중 맨 위'

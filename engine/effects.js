@@ -691,7 +691,7 @@ export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fx
 // 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
 // 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
 const paintOf = (S, u) => Object.values(fieldSoulBase(S, u).a).reduce((a, b) => a + b, 0);
-function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.skills = S.castM?.card.id[0] === 'M' && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
+function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.skills = /^[ME]/.test(S.castM?.card.id || '') && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
 // 교체로 밀려난 핸드·지형 카드도 소각장으로 감(12-25 원작 확인): 같은 칸의 카드가 다른 카드로 바뀌었는데 원래 카드가 아무 데도 없으면 소각장에 넣음
 // '부여'는 두 기술 칸을 다 바꿈: 새로 받은 기술에 solo 표시(반대쪽 기술은 일반이 됨)
 const skillMark = L => new Map(L.filter(u => u?.kind === 'U').map(u => [u, [u.gsk, new Set(u.xsk || [])]]));

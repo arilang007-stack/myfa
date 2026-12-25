@@ -54,14 +54,15 @@ M.E00457 = { on: x => {
 } };
 // 나무에피는꽃: 유지턴 수만큼 아군 AP+2·환상봉인, 같은 수의 AP 기호 없는 적에게 ▼·공체력화
 M.E00477 = { on: x => {
-  if (!x.su) return; const n = x.entry()?.keep || 0, mine = x.A.slice(0, n), foes = x.B.filter(v => !x.symOf(v, 'ap')).slice(0, n);
+  if (!x.su) return; const n = x.entry()?.keep || 0, mine = x.A.slice(0, n), foes = x.B.slice(0, mine.length).filter(v => !x.symOf(v, 'ap'));   // 원작: 적은 AP+2를 받은 아군 수만큼만 앞에서부터
   x.add(mine, { ap: 2 }); x.grant(mine, '환상봉인');
   x.symbol(foes, 'ap_symbol=▼'); x.grant(foes, '공체력화');
 } };
 // 그리핀조련소: 슬롯 야수에게 적 필드 유닛 1의 공격·방어기술을 영구히
-M.E00680 = { on: x => {
-  const u = x.su, t = x.B[0]; if (!u || !t || !(x.eq(u, '야수') || x.d(u).race === '야수')) return;
-  u.gsk = t.gsk ? { ...t.gsk, left: Infinity } : null; u.skillCard = t.skillCard || t.card.id; delete u.sealed;
+M.E00680 = { on: x => {   // 원작: 적 첫 유닛의 '능력 계열'에 맞는 봉쇄(공격)+압도(방어) 기술 한 쌍
+  const u = x.su, f = x.B[0]; if (!u || !f || !x.eq(u, '야수')) return;
+  const [a, d] = x.eq(f, '장비') ? ['무기봉쇄', '장비압도'] : x.eq(f, '마법') ? ['주문봉쇄', '주문압도'] : x.eq(f, '야수') ? ['야수조련', '야수압도'] : []; if (!a) return;
+  x.grant([u], a, 'permanent'); x.addOwn([u], d);
 } };
 
 // ---------- 마법 ----------
@@ -295,9 +296,9 @@ const phantom = x => {
   x.summonIn(x.me, { id: u.card.id, k: x.S.uid++, made: true, lvOv: 5, lvPerm: true, costOv: { a: {}, t: 5 }, noStSh: true }, i);
 };
 reg('08387 08388 08389 08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬프트', c: { b: 0, o: 3 }, inc: null, once: false, nr: false, rows: [] }] }, shadow: [phantom] });
-// 어스마스터·세인트마스터 힘의원천
-const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); } });
-reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));
+// 마스터 7명 힘의원천
+const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); if (x.self.gsk) x.self.gsk.fresh = x.S.fightNo ?? x.S.turn; } });
+reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));   // 나머지 다섯은 skills_o.js
 // 빛의예지의 핸드 쪽: 적 핸드에서 일반공격이 아닌 첫 유닛의 기술도 일반공격으로(필드 상대는 카드 행). 핸드에 있는 동안 유지, 필드에 올라와 한 턴 지나면 원래대로(12-24 사용자 확인)
 reg('08393', { atkSeal: x => {
   if (x.raw(x.self, 'ap') < 1) return;

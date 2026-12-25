@@ -343,8 +343,11 @@ DEF.더블디펜스 = k => { if (k.B.length < 2) return; k.o.div = 2; const u = 
 MID.저승길안내 = die(k => { const H = k.P.hand; H.forEach((h, i) => { if (!h || k.x.hd(h).t !== 'U' || !['골렘', '독', '뱀파이어'].includes(h.raceOv || k.x.hd(h).race)) return; k.P.grave.push(h); H[i] = { id: 'U01379', k: k.x.S.uid++, made: true, costOv: { a: {}, t: k.x.card({ id: 'U01379' }).lv || 1 } }; }); });
 MID.상황예측 = die(k => { for (const u of k.A) if (u !== k.me && free(u) && k.x.raw(u, 'dp') === heads(k.foe)) u.acted = true; });
 MID.비파연주 = die(k => { const u = k.A.find(u => bare(u) && free(u) && u.lv >= 5); give(k, u, 200978); });
-DEF.기선제압 = k => { if (k.LV >= k.lv) k.fx.bonus -= 1; };
+for (const n of ['장비', '마법', '야수']) DEF[(n === '마법' ? '주문' : n) + '압도'] = k => { if (k.x.eq(k.me, n)) k.fx.bonus -= 2; };
+DEF.기선제압 = k => { const g = k.foe.gsk; if (g?.fresh != null && g.fresh === (k.x.S.fightNo ?? k.x.S.turn)) return;   // 이번 방어에서 막 받은 기술은 다음 전투부터(원작)
+  if (k.LV >= k.lv) k.fx.bonus -= 1; };
 DEF.U07161 = k => { const a = k.me.affOv ?? k.x.d(k.me).aff; if (a && a !== '없음') k.fx.bonus -= a === '크룩스교국' ? 2 : 1; };   // 카드 글엔 없지만 원작엔 있는 방어기술
+for (let n = 8387; n <= 8391; n++) DEF['U0' + n] = k => { k.x.make(['순수한어둠', '원죄의화염', '대양의시초', '태초의기운', '미지원소발견'][n - 8387], 'empty', 1, true, k.x.S.players.indexOf(k.Q)); k.x.grant([k.foe], '기선제압', 'permanent'); if (k.foe.gsk) k.foe.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; };   // 힘의원천: 바뀐 기술은 다음 전투부터
 DEF.코인디펜스 = k => { k.fx.bonus -= heads(k.foe); };
 MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.lv, hp: -u.lv }); });
 MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });

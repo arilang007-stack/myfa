@@ -144,11 +144,15 @@ put('04586 04587 04588 04589 04590 04591 04592', { on_soul_cost: x => {
   else { up = -Math.min(-n, d.up || 0); n -= up; for (const a of AT) while (n < 0 && k.a[a] > 0) { k.a[a]--; n++; } }
   k.t = u.lv; u.soulOv = k; u.upd = (u.upd || 0) - (u.lvUp || 0) + up; u.lvUp = up; x.add([u], { ap, dp, hp });
 } });
-// 완벽한위장: 자신을 뺀 아군 필드에서 가장 많은 종족·소속으로(없음은 세지 않음, 같으면 무작위)
-put('06199 06200 07877 07878 07879 07880 07881 07882 07883', { on_summon: x => {
-  const top = f => { const m = new Map(); for (const u of x.A) if (u !== x.self) { const v = f(u); if (v && v !== '없음') m.set(v, (m.get(v) || 0) + 1); } const n = Math.max(0, ...m.values()), L = [...m].filter(e => e[1] === n); return L[Math.floor(x.S.rng.next() * L.length)]?.[0]; };
-  const r = top(u => u.raceOv || x.d(u).race), a = top(u => u.affOv || x.d(u).aff); if (r) x.self.raceOv = r; if (a) x.self.affOv = a;
-} });
+// 완벽한위장: 자신을 뺀 아군 필드에서 가장 많은 종족·소속으로(없음은 세지 않음, 같으면 맨 앞 유닛, 모두 없음이면 없음 — 원작)
+export const disguise = x => {
+  for (const [f, key] of [['race', 'raceOv'], ['aff', 'affOv']]) {
+    const O = x.A.filter(u => u !== x.self); if (!O.length) return;
+    const V = O.map(u => u[key] || x.d(u)[f]).filter(v => v && v !== '없음'), n = v => V.filter(w => w === v).length;
+    x.self[key] = V.length ? V.reduce((b, v) => n(v) > n(b) ? v : b, V[0]) : '없음';
+  }
+};
+put('06199 06200 07877 07878 07879 07880 07881 07882 07883', { on_summon: disguise });
 // 지배자의숲·아레아(히어로) 지형도 매직랜드와 함께 셈: 한 번의 소울코스트에 이 가운데 맨 앞 지형 하나만 발동(원작)
 export const ONE_LAND = 'L00138 L00278 L00279 L00280 L00281 L00282 L00283 L00284'.split(' ');
 // 상성을 카드 행이 다른 말로 한 번 더 적어 둔 것(보너스는 data/affinity.js가 줌)

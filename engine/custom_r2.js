@@ -690,7 +690,7 @@ M.E00472 = { on: x => {
   const u = x.su, c = x.me.hand[0];
   if (!u || !c || cd(x, c).t !== 'U' || cd(x, c).at !== '암흑' || x.d(u).at !== '암흑' || u.st?.length || c.hst?.length) return;
   const s = skillOfCard(c); x.status([u], '데스', 2);
-  if ((x.S.cards[s.sc].sk || '일반공격') !== '일반공격' || s.gsk) putSkill(u, s);
+  putSkill(u, s); u.xsk = [];   // 원작: 일반공격 유닛이면 슬롯 유닛의 기술도 일반이 됨
 } };
 M.E00542 = witch(null); delete M.E00542.activated;
 M.E00542.on = x => {

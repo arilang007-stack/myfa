@@ -143,7 +143,8 @@ const PART = {
   E00468: { on: x => { const c = sc(x), n = keep(x); if (!c || c.kind !== 'U' || n < 1) return; x.status(x.A.slice(0, 2), n >= 3 ? '하급강화' : n === 2 ? '중급강화' : '상급강화', 2); } },
   E00470: { on: x => { const u = x.su; if (!u) return; const s = x.eq(u, '마법') ? '무기봉쇄' : x.eq(u, '야수') ? '주문봉쇄' : x.eq(u, '장비') ? '야수조련' : null; if (!s) return; grant(x, u, s); x.add([u], eqv(1, AH)); } },
   E00471: { on: x => { const c = sc(x); if (!c) return; if (c.kind === 'M') { x.morph([c], '지친그림자'); return; } const t = soul(x, c).t, n = born(x, c.card.id, 'last'); if (n) { setSoul(n, {}, t); n.card.costOv = { a: {}, t }; } } },
-  E00472: { on: x => { const u = x.su, h = x.me.hand[0]; if (!u || !h) return; const d = x.card(h); if (u.st?.length || x.d(u).at !== '암흑' || d.t !== 'U' || d.at !== '암흑') return; x.status([u], '데스', 2); if (d.sk && d.sk !== '일반공격') grant(x, u, d.sk); } },
+  E00472: { on: x => { const u = x.su, h = x.me.hand[0]; if (!u || !h) return; const d = x.card(h); if (u.st?.length || x.d(u).at !== '암흑' || d.t !== 'U' || d.at !== '암흑') return; x.status([u], '데스', 2);   // 원작: 공격·방어기술을 핸드 유닛의 것으로 통째로 바꿈
+    u.gsk = h.gsk ? { ...h.gsk } : null; u.xsk = []; u.skillCard = h.skillCard || h.id; } },
   E00474: { on: x => { const u = x.su, e = ent(x); if (!e) return; const lv = lvOf(x, e.card);
     if (u && x.eq(u, '마법')) { x.add([u], eqv(1, AH)); e.card.lvOv = lv + 1; e.card.lvPerm = true; nextSlot(x); return; }
     let t;

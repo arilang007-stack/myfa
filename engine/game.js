@@ -149,7 +149,7 @@ function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 
 
 function makeUnit(S, P, card, slot) {
   const cd = C(S, card);
-  const ctx = { B: P.back.length, H: handCount(P), F: P.field.filter(Boolean).length + (P.field[slot] ? 0 : 1), T: S.turn };   // F(필드 카드 수)는 자신까지 셈(원작)
+  const ctx = { B: P.back.length % 10, H: handCount(P), F: P.field.filter(Boolean).length + (P.field[slot] ? 0 : 1), T: S.turn };   // F(필드 카드 수)는 자신까지, B(백필드 지형 수)는 일의 자리라 10장이면 0(원작·카드 도움말)
   const { base, sym, coin } = unitStats(cd, ctx);
   const u = { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
            kills: 0, summonTurn: S.turn, owner: P.i, lv: card.lvOv ?? (cd.lv || 0), seq: S.uid++ };

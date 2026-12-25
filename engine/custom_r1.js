@@ -215,7 +215,7 @@ const heroEntry = x => { if (x.fromHand) x.status([x.self], '히어로', 3); };
 for (const [id, name] of [['06635', '마력흡수'], ['06639', '지옥의불길'], ['06643', '워터스트림'], ['06647', '위압의포효'], ['06651', '라이프콜렉트'], ['06655', '강렬한집중'], ['06659', '천상의벼락']])
   full(id, { atkSeal: x => x.hero(name), on_summon: heroEntry, statuses: { 히어로: heroState } });
 hz('06660', {});
-full('06661', { atkSeal: counter, defPre: x => { if (x.self.heroDef) return; x.self.heroDef = true; x.heroAll(1); x.grant([x.self], '기선제압', 'permanent'); } });
+full('06661', { atkSeal: counter, defPre: x => { if (x.self.heroDef) return; x.self.heroDef = true; x.heroAll(1); x.grant([x.self], '기선제압', 'permanent'); if (x.self.gsk) x.self.gsk.fresh = x.S.fightNo ?? x.S.turn; } });
 full('06638', {
   atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const t = x.other || x.B[0]; if (t) x.add([t], { ap: -2, dp: -2 }); },
   selfDie: x => { const c = x.self.card, i = x.me.grave.indexOf(c); if (i < 0 || freeHand(x.me) < 0) return; x.me.grave.splice(i, 1); c.hadd = { ap: (c.hadd?.ap || 0) - 1, hp: (c.hadd?.hp || 0) - 1 }; c.raceOv = '좀비'; x.addHand(x.me, c); },
