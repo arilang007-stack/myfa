@@ -1,5 +1,6 @@
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
+import { AFF, AFF_KEEP } from './data/affinity.js';
 import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
 import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
@@ -2372,6 +2373,7 @@ export function synergy(S, H) {
     for (const row of synList) {   // 봉인으로 능력 제거된 유닛은 자기 상성 없음
       if (row[0] !== 'passive' || synSupported(row) !== true) continue;
       const plan=orPartnerPlan(row);
+      if (!plan && row[8] && /^U\d{5}$/.test(u.card.id) && /^상성 ?(카드|유닛)=/.test(row[1]) && !(row[2] === 'self' ? AFF_KEEP.has(u.card.id) : row[2] === 'all_allies' && field.some(p => AFF_KEEP.has(p.card.id) && isPartner(S, p, row[8])))) continue;   // 유닛끼리의 상성은 아래 AFF 표로
       if ((pass === 'all_allies') !== (!plan && row[2] === 'all_allies')) continue;
       if(plan){
         const item=u.item&&S.cards[u.item.id].n===plan.item,
@@ -2388,6 +2390,7 @@ export function synergy(S, H) {
         if (rest.length) { give(p, [...row.slice(0, 4), rest.map(x => x.kv).join(';'), ...row.slice(5)]); if (!got.has(p)) got.set(p, new Set()); for (const x of rest) got.get(p).add(x.key); }   // 같은 상성 카드가 2장이어도 한 번
       }
     }
+    if (pass === 'self' && !u.noAbility) { const p = field.find(p => p !== u && AFF[p.card.id]?.[0] === u.card.id && ready(u, p)); if (p) for (const row of AFF[p.card.id][1]) give(u, row); }
     if (pass === 'self' && u.item) for (const raw of (S.effects && S.effects[u.item.id]) || []) {
       const row=canonicalEffectRow(raw);
       const plan=itemPartnerPlan(row);

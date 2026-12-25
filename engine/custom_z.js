@@ -44,7 +44,7 @@ Z.L00114 = land(x => {
   if (!burn(x, '암흑')) return false;
   for (const u of ofAt(x, x.A, '암흑').slice(0, 3)) if (u.coin.hp?.op === '-') coinMod(x, u, 'hp', -1);
 });
-Z.L00138 = land(x => { x.add(ofAt(x, x.A, '숲'), AH(1)); }, false);
+Z.L00138 = land(x => { if (!burn(x, '숲')) return false; x.add(ofAt(x, x.A, '숲'), AH(1)); }, false);
 // 아군 핸드 첫 X속성 유닛과 같은 종족(소속)의 아군 필드 X속성 유닛 +1
 const kin = (at, key) => land(x => {
   const h = x.hand(x.me).find(d => d.t === 'U' && d.at === at), v = h?.[key];
@@ -84,7 +84,7 @@ Object.assign(Z, { L00195: pureLand('암흑'), L00196: pureLand('불'), L00197: 
 // 적 히어로 카운터 삭제 후 X 유소울 2 지형
 const bigLand = at => land(x => {
   for (const h of x.foe.hero || []) h.c = 0;
-  x.setProd(x.land, { [at]: 2 }, 2);
+  x.setProd(x.land, { [at]: 2 }, 0);   // 유소울 2만(무소울 없음, 원작)
 });
 Object.assign(Z, { L00248: bigLand('암흑'), L00249: bigLand('불'), L00250: bigLand('물'), L00251: bigLand('숲'), L00252: bigLand('금속'), L00253: bigLand('대지'), L00254: bigLand('빛') });
 // 아레아 지형(지형 교체는 히어로 능력 HERO_FX가 처리)

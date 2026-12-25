@@ -149,3 +149,7 @@ put('06199 06200 07877 07878 07879 07880 07881 07882 07883', { on_summon: x => {
   const top = f => { const m = new Map(); for (const u of x.A) if (u !== x.self) { const v = f(u); if (v && v !== '없음') m.set(v, (m.get(v) || 0) + 1); } const n = Math.max(0, ...m.values()), L = [...m].filter(e => e[1] === n); return L[Math.floor(x.S.rng.next() * L.length)]?.[0]; };
   const r = top(u => u.raceOv || x.d(u).race), a = top(u => u.affOv || x.d(u).aff); if (r) x.self.raceOv = r; if (a) x.self.affOv = a;
 } });
+// 지배자의숲·아레아(히어로) 지형도 매직랜드와 함께 셈: 한 번의 소울코스트에 이 가운데 맨 앞 지형 하나만 발동(원작)
+export const ONE_LAND = 'L00138 L00278 L00279 L00280 L00281 L00282 L00283 L00284'.split(' ');
+// 상성을 카드 행이 다른 말로 한 번 더 적어 둔 것(보너스는 data/affinity.js가 줌)
+put('02964 03128 03157 03474', { passive: undefined });
