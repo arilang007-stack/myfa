@@ -5108,7 +5108,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
  const make=()=>{const S=setup();S.cards={...T,V:{...T.V,lv:2},K:{...T.K,lv:3},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));return S;};
  const fire=(S,id)=>runEffects(S,{stat,ev:e=>S.log.push(e)},id,0,['activated'],{src:id});
  const S=make();act(S,{t:'ready'});put(S,1,'D2',1);put(S,1,'D2',3);const Q=S.players[1],old=Q.field[1].card,other=Q.field[3],h=card('A3');h.lvOv=4;Q.hand=[card('U'),null,h,card('D2'),null,null];const soul=Q.soul.t;fire(S,ids[0]);eq('258 첫 마법 슬롯과 레벨 교환',[Q.hand[2]===old,Q.field[1].card===h,Q.field[1].lv,Q.field[3]===other,Q.soul.t===soul],[true,true,4,true,true]);Q.hand=Array(6).fill(null);fire(S,ids[0]);eq('258 핸드 마법 없으면 유지',Q.field[1].card===h,true);
- const A=make();put(A,0,'U',0);put(A,0,'K',1);put(A,0,'V',2);act(A,{t:'ready'});put(A,1,'V',0);const [P,R]=A.players,u=P.field[0],v=P.field[2];u.item=card('I');u.card.hm=[{s:'ap',d:9}];R.hand=[card('L'),null,card('L'),card('L'),card('L'),card('L')];P.hand=Array(6).fill(null);fire(A,ids[1]);eq('258 상대 핸드 원본 이동/공간 제한',[R.hand[1].id,R.hand[1].hm??null,P.field[0],P.field[2]===v,P.field[1].card.id,P.grave.at(-1).id,P.hand[0].id,R.field[0]],[ 'U',null,null,true,'K','I','V',null]);
+ const A=make();put(A,0,'U',0);put(A,0,'K',1);put(A,0,'V',2);act(A,{t:'ready'});put(A,1,'V',0);const [P,R]=A.players,u=P.field[0],v=P.field[2];v.item=card('I');v.card.hm=[{s:'ap',d:9}];R.hand=[card('L'),null,card('L'),card('L'),card('L'),card('L')];P.hand=Array(6).fill(null);fire(A,ids[1]);eq('258 상대 핸드 원본 이동/공간 제한',[R.hand[1].id,R.hand[1].hm??null,P.field[2],P.field[0]===u,P.field[1].card.id,P.grave.at(-1).id,P.hand[0].id,R.field[0]],[ 'V',null,null,true,'K','I','V',null]);
 }
 // 3-29 Claude 5장
 {
@@ -5176,7 +5176,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     runEffects(S, { ev: () => {}, stat: (x, k) => stat(x, k) }, id, 0, [trig], { src: id, slotUnit: a });
     return { gone: P.field[0] !== a, last: P.field[1] === a, mine: handCards(P).filter(h => h.id === 'U').length, foe: handCards(S.players[1]).filter(h => h.id === 'U').length, deck: P.deck.length - n, top: P.deck[0]?.id };
   };
-  eq('히어로슬라이', [run('M00367', 'activated').mine, run('M00367', 'activated', true).gone], [1, false]);
+  eq('히어로슬라이', [run('M00367', 'activated').mine, run('M00367', 'activated', true).gone], [1, true]);
   eq('버려진아이', run('M00398', 'activated').foe, 1);
   eq('마지막이별', [run('M01899', 'activated', false, { a: { 불: 1 }, t: 2 }).deck, run('M01899', 'activated').deck], [1, 0]);
   eq('축지법', run('M00647', 'activated').last, true);
