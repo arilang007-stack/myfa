@@ -272,7 +272,7 @@ ATK.전투경험 = onWin(k => colorUp(k, k.me));
 ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; k.hit(k.n()); };
 ATK.본질의힘 = k => { k.hit(k.n()); k.fx.noCounter = true; };
 ATK.켄드드레인 = k => { if (k.ap < 1) return; const a = [...k.P.hand, ...k.Q.hand].filter(c => c && k.x.card(c).t === 'L').length; k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
-ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e) k.x.status([e], '감전', 1); } if (k.ap > 0) k.hit(k.n()); };
+ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e) k.x.bestow([e], '감전', 1, null); } if (k.ap > 0) k.hit(k.n()); };
 ATK.U08380 = k => { const a = k.A.filter(u => raceOf(k, u) !== raceOf(k, k.me)).length; k.self({ ap: ['+', a] }); k.hit(k.n(a)); };
 ATK.U08391 = k => { const n = k.n(); k.self({ ap: ['+', 1], dp: ['=', 3] }); k.hit(n); };
 ATK.U08470 = k => { if (k.ap < 1) return; const a = half(k.Q.grave.filter(c => k.x.card(c).t === 'M').length); if (a > 0) k.self({ ap: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
@@ -323,7 +323,8 @@ MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.l
 MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });
 MID.눈덩이제작 = die(k => { for (let n = Math.min(k.x.handEmpty(k.Q), room(k, k.Q)); n > 0; n--) born(k, 301005, true); });
 DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
-MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', [0, 0, 0]); });
+MID.데스메모리 = k => later(k, k.me, '데스', 1);   // 공격한 유닛 하나에게만, 1턴(원작)
+MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', String(k.x.d(u).sk).includes('소녀의장난감') ? [0, 0, 0] : [1, 0, 2]); });
 MID.학살의춤 = die(k => {
   if (k.foe.card.id !== 'U08149') return; const i = k.Q.hand.findIndex(Boolean); if (i < 0) return; k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null;
   k.x.set([k.me], { hp: 0 }); const u = mate(k); if (u) k.x.set([u], { hp: 0 });

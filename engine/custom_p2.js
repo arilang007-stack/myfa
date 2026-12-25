@@ -189,7 +189,7 @@ const trick = x => { if (!x.fromHand || x.attrKinds() > 1) return; const L = han
 const hc = (x, h) => x.handCoin(h);
 const KS3 = ['ap', 'dp', 'hp'];
 const coinToss = {
-  U08507: x => { const n = x.self.coin?.ap?.op === '-' ? x.coinN(x.self, 'ap') : 0, L = handUnits(x, x.foe); if (n && L.length) L[0][0].hup = (L[0][0].hup || 0) + n; },
+  U08507: x => { const n = x.self.coin?.ap?.op === '-' ? x.coinN(x.self, 'ap') : 0, L = handUnits(x, x.foe); if (n && L.length) { const h = L[0][0]; h.lvOv = (h.lvOv ?? x.card(h).lv) + n; h.hup = (h.hup || 0) + n; } },
   U08508: x => { const L = handUnits(x, x.foe); if (!L.length) return; const h = L[0][0], c = hc(x, h).dp; if (c) h.hcoin = { ...h.hcoin, dp: { ...c, op: '-' } }; },
   U08509: x => { const mine = KS3.filter(k => x.self.coin?.[k]).length; const t = handUnits(x, x.foe).find(([h]) => KS3.filter(k => hc(x, h)[k]).length > mine); if (!t) return;
     const c = hc(x, t[0]); t[0].hcoin = { ...t[0].hcoin, ...Object.fromEntries(KS3.filter(k => ['+', 'x', '×'].includes(c[k]?.op)).map(k => [k, null])) }; },

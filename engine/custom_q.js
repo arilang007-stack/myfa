@@ -297,7 +297,7 @@ const focus = x => { const u = x.self, n = (u.st || []).filter(s => s.name !== '
 reg('07790 07791 07792 07793 07795 07796', { shadow: [apRise, focus] });
 
 // ---------- 커즈드밀(히어로 파워) ----------
-const cursedMeal = attr => ({ on_attack: x => x.heroUp(1), on_destroy: x => { const k = x.killer; if (k) { k.neutralAdd = (k.neutralAdd || 0) + 1; k.upd = k.upd || 0; } }, hero: x => x.add(x.A.filter(u => at(x, u) === attr).slice(0, 2), { ap: 1, hp: 1 }) });
+const cursedMeal = attr => ({ on_attack: x => x.heroUp(1), on_destroy: x => { const k = x.killer; if (k) { k.upd = (k.upd || 0) + 1; } }, hero: x => x.add(x.A.filter(u => at(x, u) === attr).slice(0, 2), { ap: 1, hp: 1 }) });
 for (const [id, a] of [['07967', '암흑'], ['07968', '불'], ['07969', '물'], ['07970', '숲'], ['07971', '금속'], ['07972', '대지'], ['07973', '빛']]) reg(id, cursedMeal(a));
 
 // ---------- 아바크라자크·워렉카가르 ----------
