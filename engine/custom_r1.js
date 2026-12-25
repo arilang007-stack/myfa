@@ -198,10 +198,9 @@ hz('06081', myMagic('U06081', '낙석 공중낙석 대지폭발 샌드웜출현 
 hz('06080', { hero: x => { for (const h of handOf(x, x.me, d => d.t === 'I' && d.at === '금속')) { const c = x.cardAt(h.id, 2); Object.assign(h, { lvOv: c.lvOv, lvPerm: true, costOv: c.costOv, eqAny: true }); } } });
 // 다섯바다의꿈: 적 핸드 마법 전체 5레벨
 hz('06108', { hero: x => { for (const h of handOf(x, x.foe, d => d.t === 'M')) { const c = x.cardAt(h.id, 5); Object.assign(h, { lvOv: c.lvOv, lvPerm: true, costOv: c.costOv }); } } });
-// 미러메이즈: 적 맨 뒤 유닛에 일루젼디펜스 2턴. 자신의 기술도 일루젼디펜스(방어 시 게임에서 삭제)
+// 미러메이즈: 적 맨 뒤 유닛에 일루젼디펜스 2턴. 자신에게는 방어기술이 없음(12-26 원작 확인)
 const goneOnDefend = x => { x.vanish([x.self]); x.S.players[x.self.owner].grave = x.S.players[x.self.owner].grave.filter(c => c !== x.self.card); };
 hz('06492', {
-  defPre: goneOnDefend,
   hero: x => { const t = units(x.foe).at(-1); if (t) x.status([t], '일루젼디펜스', 2); },
   statuses: { 일루젼디펜스: { on: x => x.addOwn([x.self], '일루젼디펜스'), end: x => { if (x.self.xsk) x.self.xsk = x.self.xsk.filter(s => s.name !== '일루젼디펜스'); } } },
   skills: { 일루젼디펜스: { on_defend: goneOnDefend } },
@@ -319,7 +318,7 @@ const drain = x => {
 full('08564 08672', {
   on_summon: x => x.status([x.self], '생명흡수', 4),
   statuses: { 생명흡수: { on: x => { if (x.state.n > 1) drain(x); }, end: drain } },
-  atkSeal: x => { x.fx.noCounter = true; const o = x.other || x.B[0]; if (!o) return; const n = Math.ceil(Math.min(...units(x.foe).map(u => x.st(u, 'ap'))) / 2); x.addT([o], { ap: n - x.st(o, 'ap') }, 'permanent'); },
+  atkSeal: x => { x.fx.noCounter = true; const o = x.other || x.B[0]; if (!o) return; const n = Math.min(...units(x.foe).map(u => x.st(u, 'ap'))); x.addT([o], { ap: n - x.st(o, 'ap') }, 'permanent'); },
   selfDie: x => {
     const n = hcards(x.foe).length, L = units(x.foe); if (!L.length) return;
     const hi = L.reduce((a, b) => (b.lv > a.lv ? b : a)), lo = L.reduce((a, b) => (b.lv < a.lv ? b : a)), T = [...new Set([hi, lo])];
@@ -866,7 +865,7 @@ full('08632', { on_summon: x => {
 full('08671', { selfDie: x => { const i = firstHand(x, x.me); if (i >= 0) x.setHand(x.me, i, made(x, 'M03369', { tmOv: '공방' })); } });
 // 엔쉬너
 const control = atk1(x => {
-  const h = hcards(x.me).find(h => x.card(h).t !== 'L' && costOfC(x, h).t > 2); if (!h) return;
+  const h = hcards(x.me).find(h => x.card(h).t !== 'L'); if (!h || costOfC(x, h).t <= 2) return;   // 지형이 아닌 첫 카드만 봄
   const c = x.cardAt(h.id, Math.max(0, lvOf(x, h) - 1)); Object.assign(h, { lvOv: c.lvOv, costOv: c.costOv || h.costOv });
 });
 const sacrifice = x => { const k = x.killer || x.other; if (!k || !x.live(k) || k.lv <= x.self.lv || !x.me.back.length) return; x.land(x.me); x.kill([k]); };

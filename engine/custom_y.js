@@ -49,7 +49,7 @@ reg('06297 06299 06301 06303', { on_destroy: noop, shadow: [x => x.grantOwn([x.s
 
 // ---------- 프레시어스: 핸드 슬롯1에 전용 아이템 ----------
 for (const [id, name] of [['06708', '흑광의검'], ['06710', '얼음단검'], ['06712', '도둑의열쇠'], ['06714', '십자가목걸이']])
-  P['U' + id] = { on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { ...newCard(x, i), textOf: 'U' + id }); } };   // textOf: 유닛 카드 글의 수치
+  P['U' + id] = { on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { ...newCard(x, i), costOv: { a: { [x.card?.(x.self?.card)?.at || '암흑']: 1 }, t: 1 }, lvOv: 1, lvPerm: true, textOf: 'U' + id }); } };   // textOf: 유닛 카드 글의 수치
 
 // ---------- 네임드어택: 상대 이름 수 절반(내림) 추가데미지 ----------
 reg('07465 07467 07469 07471', { on_attack: x => { if (x.ap >= 1 && x.other) x.fx.bonus += Math.floor(x.len(x.other) / 2); } });

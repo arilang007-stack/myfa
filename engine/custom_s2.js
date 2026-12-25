@@ -37,8 +37,7 @@ reg('04118 04122 04127', { drop: ['on_destroy'], selfDie: x => { const n = x.mu(
 P.U00440 = {
   atkHit: x => {
     const o = x.other, s = x.self; if (x.ap < 1 || !o || !x.live(o) || !(x.fx.hpDmg > 0 || x.fx.dpDmg > 0) || o.lv < s.lv || !x.eq(o, '야수') || x.st(o, 'hp') <= 0) return;
-    const at = x.me.field.findIndex((v, i) => !v && i > s.slot); if (at < 0) return;
-    x.foe.field[o.slot] = null; x.me.field[at] = o; o.owner = x.me.i; o.slot = at;
+    if (x.me.field.every(Boolean)) return; x.moveTo(o, x.me, s.slot + 1);   // 바로 다음 위치에 끼워 넣음(원작)
   },
 };
 

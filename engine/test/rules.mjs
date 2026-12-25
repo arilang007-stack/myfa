@@ -5057,7 +5057,7 @@ ids=['U03545'];initCards(cards,real);eq('249 실제 카드',real[ids[0]].every(r
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
 ids=['U00561','U02560'];initCards(cards,real);eq('251 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;v.base.dp=3;x.base.dp=5;v.base.ap=x.base.ap=6;const st=()=>[u,w,v,x].map(a=>['ap','dp','hp'].map(k=>stat(a,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('251 전체 동일 DP',[fire(ids[0],1),fire(ids[0],0)],[[[0,0,0],[0,0,0],[-3,-3,0],[-3,-3,0]],Array(4).fill([0,0,0])]);eq('251 아군 HP',fire(ids[1],1),[[0,0,3],[0,0,3],[0,0,0],[0,0,0]]);
+ const fire=(id,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',1);const [u,w]=S.players[0].field,[v,x]=S.players[1].field;v.base.dp=3;x.base.dp=5;v.base.ap=x.base.ap=6;const st=()=>[u,w,v,x].map(a=>['ap','dp','hp'].map(k=>stat(a,k))),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((a,i)=>a.map((x,j)=>x-before[i][j]));};eq('251 전체 동일 DP',[fire(ids[0],1),fire(ids[0],0)],[[[0,0,0],[0,0,0],[-3,-3,0],[-3,-3,0]],Array(4).fill([0,0,0])]);eq('251 자신 HP(원작 12-26)',fire(ids[1],1),[[0,0,3],[0,0,0],[0,0,0],[0,0,0]]);
 }
 // 묶음 252
 {
@@ -5511,7 +5511,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
     act(S, { t: 'summon', h: 0, slot: 0 });
     const u = S.players[0].field[0], base = ['ap', 'dp', 'hp'].map(k => stat(u, k));
     if (made) CUSTOM.U06708.on_attack({ ap: 1, S, me: S.players[0], idOf: () => 'I00673', setHand: (P, i, c) => { P.hand[i] = c; } });
-    const h = made ? 0 : 1;
+    const h = made ? 0 : 1; S.players[0].soul = { a: { 암흑: 9 }, t: 99 };
     act(S, { t: 'item', h, slot: 0 }); synergy(S, null);
     const got = ['ap', 'dp', 'hp'].map((k, i) => stat(u, k) - base[i]);
     if (made) eq('만든 흑광의검 +2/+1/0', got, [2, 1, 0]); else eq('원래 흑광의검은 자기 수치', got[0], 3);

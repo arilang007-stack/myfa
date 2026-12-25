@@ -17,7 +17,7 @@ const barrier = {
 for (const id of ['U06266', 'U06267', 'U06270']) P[id] = barrier;
 
 // 강한증오는 섀도우로 받았을 때만. 행에 G 표시가 없어 받지 않아도 발동
-for (const id of ['U07343', 'U07344']) P[id] = { drop: ['on_destroy'], skills: { 강한증오: { on_destroy: x => x.add(x.B, { ap: -1, hp: -1 }) } }, shadow: [x => x.addOwn([x.self], '강한증오')] };
+for (const id of ['U07338', 'U07339', 'U07340', 'U07341', 'U07342', 'U07343', 'U07344']) P[id] = { drop: ['on_destroy'], skills: { 강한증오: { on_destroy: x => x.add(x.B, { ap: -1, hp: -1 }) } }, shadow: [x => x.addOwn([x.self], '강한증오')] };
 
 // 기술무력화: 먼저 일반공격으로 바꾸면 "특수능력 보유" 조건이 거짓이 되어 AP/DP=0이 빠짐 → 한 번에 처리
 P.U04890 = {

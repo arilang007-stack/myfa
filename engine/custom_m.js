@@ -159,7 +159,8 @@ export default {
   } },
   U03345: { on_attack: x => {
     if (!atk(x) || x.raw(x.other, 'ap') < x.st(x.self, 'hp')) return;
-    x.swapLand(x.me, '파도지대', '바닷속풍경');
+    const i = x.me.back.findIndex(L => x.card(L).n === '파도지대'); if (i < 0) return;   // 바꿀 파도지대가 있을 때만 상대 AP/DP=0(원작). 바꾼 지형은 소각장으로
+    x.me.grave.push(x.me.back[i]); x.me.back[i] = { id: x.idOf('바닷속풍경', 'L'), k: x.S.uid++, made: true };
     x.set([x.other], { ap: 0, dp: 0 });
   } },
   U03380: { on_attack: x => { if (x.ap >= 1 && x.other && x.kind(x.other) !== x.kind(x.self)) x.add([x.self], { ap: 1, hp: 1 }); } },

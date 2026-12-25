@@ -71,7 +71,7 @@ reg('07468', {
 
 // ---------- 프레시어스: 핸드 슬롯1에 전용 아이템 · 포비든소울(일반공격+강화능력 제거) · 쉬프트 ----------
 for (const [id, name] of [['06709', '크림슨스태프'], ['06711', '에메랄드로드'], ['06713', '대지의지팡이']]) reg(id, {
-  on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { id: i, k: x.S.uid++, made: true, textOf: 'U' + id }); },
+  on_attack: x => { const i = x.idOf(name, 'I'); if (x.ap >= 1 && i && !x.me.hand[0]) x.setHand(x.me, 0, { id: i, k: x.S.uid++, made: true, costOv: { a: { [x.card?.(x.self?.card)?.at || '암흑']: 1 }, t: 1 }, lvOv: 1, lvPerm: true, textOf: 'U' + id }); },
   on_status_start: x => { if (x.stName !== '포비든소울') return false; if (!x.pureSoul(x.self.atOv || x.d(x.self).at)) { x.grant([x.self], '일반공격'); x.self.card.noEnh = true; } },
   shadow: FU1.U06708.shadow,
 });
@@ -253,7 +253,7 @@ const FORM = { 암흑: '드래곤투스렛', 불: '이블슬라임', 물: '그�
 const forming = x => { const o = x.other; if (x.ap < 1 || !o || !x.live(o) || o.lv < x.self.lv) return; const id = x.idOf(FORM[o.atOv || x.d(o).at], 'U'); if (id) x.morphTo(o, id); };
 const itemName = x => (x.self.item ? x.S.cards[x.self.item.id].n : null);
 for (const [id, item] of [['03646', '트리플스피어'], ['03648', '플로라의반지'], ['03650', '대지의건틀렛']]) reg(id, { drop: ['on_attack'], atkSeal: x => { if (itemName(x) === item) forming(x); } });
-const HUNT = { 암흑: '속임수의반지', 불: '트리플스피어', 물: '지혜의투구', 숲: '플로라의반지', 금속: '유리가면', 대지: '대지의건틀렛', 빛: '영광의망토' };
+const HUNT = { 암흑: '속임수의반지', 불: '트리플스피어', 물: '지혜의투구', 숲: '플로라의반지', 금속: '유리가면', 대지: '대지의건틀렛', 빛: '영광의망토', 없음: '보물지도' };
 reg('03652', { drop: ['on_attack'], atkSeal: x => {
   if (Object.values(HUNT).includes(itemName(x))) return forming(x);
   const c = x.me.hand[0]; if (x.ap < 1 || !c) return; const id = x.idOf(HUNT[x.card(c).at], 'I'); if (id) x.setHand(x.me, 0, { id, k: x.S.uid++, made: true });

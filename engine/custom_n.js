@@ -88,7 +88,7 @@ const stealDefense = x => {
   const o = foeU(x); if (!o || o.sealed) return;
   const g = o.gsk, own = x.S.effects[o.card.id] || [];
   const rows = (g && (g.both || !g.atk) ? g.rows : own).filter(r => DEF.includes(r[0]) && !(r[7] || '').includes('G'));
-  const name = g && !g.atk ? g.name : (x.card(o.card).sk || '');
+  const name = g && !g.atk ? g.name : (x.card(o.card).sk || '일반공격'); if (name === '일반공격') return;   // 방어기술이 없는 유닛
   if (!rows.length || name.includes('기술방어')) return;
   o.gsk = g && (g.atk || g.both)
     ? { name: g.name, rows: g.rows.filter(r => ATK.includes(r[0])), atk: true, both: true, left: g.left, src: null }

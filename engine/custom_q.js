@@ -375,7 +375,7 @@ reg('08403 08404 08405 08406 08407 08408 08409', {
   shadow: [x => { const u = x.B[0]; if (u) setSym(x, u, 'dp', '★', 0); }],
 });
 P.U08417 = {
-  on_attack: x => { if (x.ap < 1) return; const u = x.A.find(u => u.slot > x.self.slot && !u.acted), n = x.hand(x.me).filter(d => d.t === 'M').length; if (u && n) x.add([u], { ap: n, hp: n }); },
+  on_attack: x => { if (x.ap < 1) return; const u = x.A.find(u => u.slot > x.self.slot && !u.acted), n = x.hand(x.me).filter(d => d.t === 'M').length; if (u && n) { x.add([u], { ap: n, hp: n }); if (x.other) x.add([x.other], { ap: n }); } },   // 원작은 상대 AP도 같은 수만큼 오름
   on_destroy: x => { const id = x.idOf('메테오리턴', 'M'); if (!id) return; x.burn(x.me, d => d.n === '메테오리턴', x.me.grave.length); if (x.me.hand.some(h => !h)) x.addHand(x.me, { id, k: x.S.uid++, made: true }); },
   shadow: [x => { copyKin(x); x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); }],
 };

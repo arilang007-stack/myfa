@@ -173,7 +173,8 @@ M.U07186 = { drop: ['on_kill', 'on_destroy'],
   skills: { 엑슬라: { on_destroy: x => { const i = x.me.hand.findIndex(h => h && SNOW.includes(cd(x, h).n)); if (i >= 0) x.setHand(x.me, i, nk(x, 'M01005'));
     const t = x.B.slice().sort((a, b) => b.lv - a.lv)[0]; if (t) x.morphTo(t, 'U04531'); } } },
 };
-M.U07187 = { on_defend: x => { const o = x.other; if (!o) return; o.atOv = '암흑'; const n = Math.max(1, Math.ceil(x.up(o) / 2)); x.add([o], { ap: -n, hp: -n }); } };
+M.U07187 = { on_defend: x => { const o = x.other; if (!o || x.self.item?.id !== 'I01509') return;   // 섀도우바이블을 낀 동안만
+  o.atOv = '암흑'; const n = Math.max(1, Math.ceil(x.up(o) / 2)); x.add([o], { ap: -n, hp: -n }); } };
 M.U07215 = { on_attack: x => { if (x.ap < 1 || !x.other) return; const g = gr(x.other.card);
   x.fx.bonus += ['legend', 'epic', 'secret'].includes(g) ? 1 : ['event', 'special', 'rare'].includes(g) ? 2 : ['uncommon', 'common'].includes(g) ? 3 : 0; } };
 M.U05428 = { drop: ['on_kill'], atkKill: x => { if (!x.other) return;

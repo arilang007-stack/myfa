@@ -272,7 +272,7 @@ ATK.대지의신념 = onWin(k => {
 });
 ATK.전투경험 = onWin(k => colorUp(k, k.me));
 ATK.용술사의권능 = k => { const u = nx(k, free); if (u) u.acted = true; k.hit(k.n()); };
-ATK.본질의힘 = k => { k.hit(k.n()); k.fx.noCounter = true; };
+ATK.본질의힘 = k => { const d = Math.abs(k.DP); k.x.grant([k.foe], '일반공격'); k.hit(k.n() + d); k.fx.noCounter = true; };
 ATK.켄드드레인 = k => { if (k.ap < 1) return; const a = [...k.P.hand, ...k.Q.hand].filter(c => c && k.x.card(c).t === 'L').length; k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
 ATK.U08312 = k => { if (k.ap >= 4) {   /* 감전·낙뢰는 바로 발동 */ const u = k.A.find(u => u.slot > k.me.slot && free(u)), e = k.B.at(-1); if (u) k.x.status([u], '낙뢰', 1); if (e) k.x.bestow([e], '감전', 1, null); } if (k.ap > 0) k.hit(k.n()); };
 ATK.U08380 = k => { const g = u => RAR[u.card.id] ?? '', a = k.A.filter(u => g(u) !== g(k.me)).length;   // 등급이 다른 유닛 수
@@ -313,7 +313,7 @@ ATK.U08623 = k => {
 };
 ATK.U08640 = k => {
   let a = 0; if (!k.x.attacking()) { const u = nx(k, free); if (u) k.x.set([u], { ap: half(k.x.raw(u, 'ap')) }); }
-  else { const v = k.AP - 2; k.x.add([k.foe], { ap: -2 }); k.x.symbol([k.foe], 'ap=▼'); if (v > 0) a = half(v); }
+  else { const v = k.AP - 2; k.x.symOp([k.foe], 'set_symbol', 'ap=▼2'); if (v > 0) a = half(v); }
   k.hit(k.n(a));
 };
 ATK.U08642 = k => { if (k.HP + k.DP + k.AP >= 18) k.x.set([k.foe], { ap: half(k.AP), dp: half(k.DP), hp: half(k.HP) }); k.hit(k.n()); };
@@ -473,3 +473,9 @@ MID.바다의지원 = die(k => {
 MID.숲의분노 = die(k => { if (k.P.back.length <= k.Q.back.length) return; k.P.back.pop(); if (k.Q.back.length < 10) k.Q.back.push({ id: 'L00022', k: k.x.S.uid++, made: true }); });
 // 카드 글에 적힌 기술이 상태·아이템으로 받아야 생기는 것이고, 타고난 공격기술은 없는 유닛(12-26 원작 확인)
 for (const n of ['04685', '04686', '04687', '05773', '05808']) ATK['U' + n] = k => k.hit(k.n());
+// 공격하면 히어로 카운터만 오르는 유닛: 피해는 일반공격과 같음(원작 기술 번호 282)
+for (const n of '06071 06072 06073 06074 06075 06076 06077 06078 06079 06080 06081 06082 06083 06084 06106 06107 06108 06109 06110 06111 06112 06353 06354 06355 06356 06357 06358 06359 06360 06361 06362 06363 06364 06365 06366 06417 06418 06419 06420 06421 06422 06423 06490 06491 06492 06493 06494 06495 06496 06514 06605 06606 06607 06608 06609 06610 06611 06635 06636 06637 06639 06640 06641 06643 06644 06645 06647 06648 06649 06651 06652 06653 06655 06656 06657 06659 06660 06661 06876 06877 06878 06879 06880 06881 06882 07025 07029 07203 07204 07205 07206 07207 07208 07209 07629 07630 07631 07632 07633 07634 07635 07967 07968 07969 07970 07971 07972 07973 08633 08634 08635 08636 08637 08638 08639'.split(' ')) ATK['U' + n] = k => k.hit(k.n());
+ATK.진로변경 = k => { if (k.ap < 1) return; const n = k.n(), B = k.x.me.back, i = k.foe && k.x.raw(k.foe, 'ap') >= k.x.st(k.me, 'hp') ? B.findIndex(L => k.x.card(L).n === '파도지대') : -1;
+  if (i >= 0) { k.x.me.grave.push(B[i]); B[i] = { id: k.x.idOf('바닷속풍경', 'L'), k: k.x.S.uid++, made: true }; k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } k.hit(n); };   // 바꿀 파도지대가 있을 때만
+ATK.업화의공포 = k => { k.t.dp = ['-', 1]; k.hit(k.n() + 1 + Math.abs(k.me.lv - k.foe.lv)); };
+ATK.무구소환 = k => { if (k.ap < 1) return; const n = k.n(), a = k.AP, h = k.HP; k.hit(n); if (a !== h) k.x.equip(k.me, k.x.idOf(a > h ? '여신의검' : '여신의투구', 'I')); };   // 피해는 장착 전 AP로
