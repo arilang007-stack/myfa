@@ -585,7 +585,7 @@ export const CUSTOM = {
   M03752: x => { if (mine(x, '워터마스터')) x.status(x.B.slice(0, 2), '중급불안정', 1); else x.status(x.B, '질식', 2); },
   M03753: x => { if (mine(x, '포레스마스터')) return x.status(x.B.slice(0, 3), '상급중독', 4); const high = x.B.some(u => x.has(u, '중급중독') || x.has(u, '상급중독')); x.status(x.B.filter(u => !x.has(u, '중급중독') && !x.has(u, '상급중독')), '하급중독', 4); if (high) x.add(x.B, all(-1)); },
   M03754: x => { const t = mine(x, '메탈마스터') ? [2, 1, 1] : [2, 2, 2]; x.B.slice(0, 3).forEach((u, i) => x.status([u], '고갈', t[i])); },
-  M03755: x => { x.status(x.B, '아이컨텍', 4); if (mine(x, '어스마스터')) x.status(x.B, '중급열사', 2); },
+  M03755: x => { x.status(x.B, '아이컨택', 4); if (mine(x, '어스마스터')) x.status(x.B, '중급열사', 2); },
   M03756: x => { if (!x.B.length) return; const hi = Math.max(...x.B.map(u => u.lv)), lo = Math.min(...x.B.map(u => u.lv)); x.status(x.B.filter(u => u.lv === hi || u.lv === lo), '정화', mine(x, '세인트마스터') ? 1 : 2); },
   M03757: x => { if (!x.onlyField(d => d.race === '뱀파이어') || !x.A.length) return; const a = x.A.reduce((m, u) => u.lv > m.lv ? u : m); x.status([a], '금욕', 2); const n = x.up(a); if (n) x.add(x.B.slice(0, 3), { ap: -n, hp: -n }); },
   M03761: x => { const n = x.hand(x.me).filter(d => d.t === 'M' && d.aff === '길단').length + x.magics(x.me).filter(m => x.card(m.card).aff === '길단').length; if (!n) return; x.add(x.A.filter(u => x.d(u).aff === '길단'), { ap: n, hp: n }); x.add(x.B.slice(0, 2), { ap: -n, hp: -n }); },
