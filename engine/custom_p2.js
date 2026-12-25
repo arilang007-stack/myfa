@@ -270,8 +270,10 @@ const corrosion = { drop: ['on_destroy'], selfDie: x => { const t = x.B.find(u =
     인베이더: { on: x => { if (!ekaN(x)) return; x.add([x.self], { ap: 1, hp: 1 }); const t = x.A.find(u => x.d(u).race !== '에카마엘'); if (t) { t.raceOv = '에카마엘'; x.status([t], '하급에카마엘', Infinity); } } },
   } };
 for (let n = 7132; n <= 7138; n++) M['U0' + n] = corrosion;
-const BOOK = '강한공포 광분공격 기술봉쇄 기술간파 멀티어택 방어무시 방어이용 소울트랜스 솔생성 은폐공격 연속공격 장거리공격 조롱공격 치명공격 투척공격 화염공격 하급중독공격 흡혈공격 순간의매력 천부적재능'.split(' ');
-M.U07065 = { statuses: { 어택스킬북: { on: x => { const L = BOOK.filter(n => x.skillEntry(n)); if (L.length) x.grant([x.self], L[Math.floor(x.S.rng.next() * L.length)], 'n_turns:99'); } } } };
+const BOOK = '방어무시 치명공격 흡혈공격 광분공격 조롱공격 연속공격 기술봉쇄 은폐공격 솔생성 방어이용 장거리공격 강한공포 기술간파 소울트렌스 멀티어택 화염공격 천부적재능 투척공격 하급중독공격 순간의매력'.split(' ');
+// 원작: 양쪽 필드 유닛 번호 합 + 내 백필드 지형 번호 합을 20으로 나눈 나머지 번째 기술
+const cardNo = id => ({ U: 1, I: 2, M: 3, E: 4, L: 5 }[id[0]] || 0) * 100000 + Number(id.slice(1));
+M.U07065 = { statuses: { 어택스킬북: { on: x => { const n = [...x.me.field, ...x.foe.field].filter(Boolean).reduce((v, u) => v + cardNo(u.card.id), 0) + x.me.back.reduce((v, c) => v + cardNo(c.id), 0); x.grant([x.self], BOOK[n % 20], 'n_turns:99'); } } } };
 M.U07672 = { drop: ['on_kill', 'on_destroy'],
   atkKill: x => { const t = x.A.find(u => u !== x.self && !u.item); if (t) x.equip(t, 'I00006'); },
   selfDie: x => { if (!x.burn(x.me, d => d.t === 'I', 1)) return; const L = HC(x.foe).sort((a, b) => (cd(x, b).dp || 0) - (cd(x, a).dp || 0)); if (L[0]) x.setHand(x.foe, x.foe.hand.indexOf(L[0]), x.cardAt('I00006', x.S.cards.I00006.lv || 1, true)); } };
