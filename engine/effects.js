@@ -1,6 +1,6 @@
 import { ITEM_SKILL } from './data/item-skills.js';
 import { LATE, FLASH } from './data/summon-status.js';
-import { auraTurn, auraSummon, AURA_ST } from './aura.js';
+import { auraTurn, auraSummon, selfTurn, selfSummon, AURA_ST } from './aura.js';
 import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
 import { ARTIST } from './data/artist.js';
@@ -2808,7 +2808,13 @@ const STATUS = {
   ...AURA_ST,
   변이: { fn: ({ S, H, u, s }) => mutate(S, H, u, s) },
   아이컨택: {},   // HP 데미지 두 배(game.js strike)
-  새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
+  새크리파이스: { fn: ({ S, H, u }) => {                             // 발동할 때마다 소각장 맨 위 4장을 없애고 훈련·중급강화·광폭화 중 하나를 1턴. 4장이 안 되면 상태가 모두 풀리고 파괴(원작). 파괴될 때 효과는 game.js destroy
+    const P = S.players[u.owner], Q = S.players[1 - u.owner], at = S.cards[u.card.id].at;
+    if (P.grave.length < 4) { u.st = []; u.mods.push({ s: 'hp', set: 0, until: 'turn', src: 'st' }); u.dmg = 0; if (P.field[u.slot] === u) H.destroy(P, u, 'status'); return; }
+    P.grave.splice(-4); const r = (1 + +u.card.id.slice(1) + 2 * Q.back.length + Math.max(0, P.soul.a[at] || 0)) % 3;
+    giveStatus(S, H, u, ['훈련', '중급강화', '광폭화'][r], 1, null, null);
+  } },
+  유니온: { fn: ({ S, u, add }) => { const c = { S }, L = fieldU(S.players[u.owner]).filter(v => v !== u), r = L.filter(v => cdOf(c, v).race === cdOf(c, u).race).length, a = L.filter(v => cdOf(c, v).aff === cdOf(c, u).aff).length; if (r) { add('ap', r); add('hp', r); } if (a) add('dp', a); } },
   허약: { x2: true },   // 3-48: 받는 데미지 2배(전투는 방어를 뺀 HP 데미지를 2배)
   열사: {}, 응축: {}, 아스지어: {}, // 소울코스트 때만 변환/누적
   하급연합: { dynamic:'union' },
@@ -2889,7 +2895,6 @@ const STATUS = {
     add('ap', [1, 1, 1, 2, 2, 2, 3, 3, 3, 4][n - 1]); const dp = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3][n - 1], hp = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3][n - 1]; if (dp) add('dp', dp); if (hp) add('hp', hp);
   } },
   훈련: { fn: ({ S, u, add }) => { const n = fieldU(S.players[u.owner]).filter(x => hasStatus(x, '훈련')).length; if (n) for (const k of STATS) add(k, n); } },
-  세이크리드: { fn: ({ S, u, add }) => { const c = { S }, at = cdOf(c, u).at, n = handCd(c, S.players[u.owner]).filter(d => ['U', 'I'].includes(d.t) && d.at === at).length; if (n) { add('ap', n); add('hp', n); } } },
   하급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) add('hp', 1); } },
   중급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) { add('ap', 1); add('hp', 1); } } },
   불안정: { fn: ({ S, add }) => { for (const k of ['ap', 'hp']) add(k, 1 + Math.floor(S.rng.next() * 7), true); } },
@@ -2940,7 +2945,7 @@ function giveStatus0(S, H, u, name, turns, src, eid) {
   u.st.push(s);
   H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns: turns === Infinity ? -1 : turns });
   const plain = name.replace(/^(하급|중급|상급)/, ''), own = S.summoning === u && u.card.id === src;
-  if (own && LATE[src]?.has(plain)) return;                                                  // 소환한 턴에는 발동하지 않고 다음 소울코스트부터(원작)
+  if (own && LATE[src]?.has(plain)) { s.left = LATE[src].get(plain); s.total = s.left + 1; s.late = true; return; }                                                  // 소환한 턴에는 발동하지 않고 다음 소울코스트부터(원작)
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
   if (own && FLASH[src]?.has(plain) && u.st?.includes(s)) endStatus(S, H, u, s);           // 소환 즉시 발동하고 바로 해제(원작)
 }
@@ -3021,8 +3026,6 @@ function statusTable(row){
   return {name:ST(m[1]),table,tail};
 }
 function fireStatus(S, H, u, s) {
-  // 예지는 턴이 지나도 줄지 않고 천리안이 발동할 때만 줄어듦(12-24 사용자)
-  if (s.name === '예지') { H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name }); return; }
   s.left--; s.n++;
   if(s.name==='망각'){
     // 해당 상태가 유지되는 동안만 모든 특수공격/방어 기술과 코인 1개를 억제.
@@ -3037,7 +3040,7 @@ function fireStatus(S, H, u, s) {
     }else synergy(S,null);
     H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});return;
   }
-  if(s.name==='소드마스터'&&s.n>1){
+  if(s.name==='소드마스터'){
     const row=(S.effects?.[s.src]||[]).find(r=>r[6]===s.eid&&swordStatusPlan(r)),ids=row&&swordStatusPlan(row);
     if(ids){const kills=u.kills||0;H.equip(u,ids[kills===0?0:kills%2?1:2]);}
   }
@@ -3126,15 +3129,16 @@ function endStatus(S, H, u, s) {
 }
 // 오라 유닛을 핸드에서 소환한 순간
 const levelColor = (S, u, n) => { const k = fieldSoulBase(S, u), at = S.cards[u.card.id].at; if (!at || at === '없음') return; u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.lv += n; u.soulOv = { a: { ...k.a, [at]: (k.a[at] || 0) + n }, t: k.t + n }; };   // 그 턴만 자기 속성 유소울로 레벨 증가
-export function auraNow(S, H, u) { S.rarity ??= RARITY; S.levelColor = levelColor.bind(null, S); auraSummon(S, u, (v, name, src) => giveStatus(S, H, v, name, 1, src || null, null)); }
+export function auraNow(S, H, u) { S.rarity ??= RARITY; S.levelColor = levelColor.bind(null, S); auraSummon(S, u, (v, name, src) => giveStatus(S, H, v, name, 1, src || null, null)); selfSummon(u, (v, name, t) => giveStatus(S, H, v, name, t, null, null)); }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
 export function statusTick(S, H) { S.stTick = (S.stTick || 0) + 1; try { statusTick0(S, H); } finally { S.stTick--; settleSwaps(S); } }
 function statusTick0(S, H) {
   S.rarity ??= RARITY; S.levelColor = levelColor.bind(null, S);
-  auraTurn(S, (u, name, src) => {                                  // 오라: 1턴짜리로 다시 걸어 두고 아래에서 발동
-    const p = name.replace(/^(하급|중급|상급)/, ''), old = (u.st || []).findIndex(s => s.name.replace(/^(하급|중급|상급)/, '') === p), s = { name, left: 1, src: src || null, eid: null, n: 0, total: 1, aura: true };
+  const again = (u, name, src, turns = 1) => {                     // 오라: 다시 걸어 두고 아래에서 발동
+    const bare = n => n.replace(/^(하급|중급|상급)/, ''), old = (u.st || []).findIndex(s => bare(s.name) === bare(name)), s = { name, left: turns, src: src || null, eid: null, n: 0, total: turns, aura: true };
     if (old >= 0) u.st[old] = s; else { u.st = u.st || []; if (u.st.length >= 3) u.st.shift(); u.st.push(s); }
-  });
+  };
+  auraTurn(S, again); selfTurn(S, again);
   const seen = new Set(), here = u => S.players[u.owner].field[u.slot] === u;   // 상태로 상대 필드에 옮겨 가도 한 번만, 남은 상태도 처리
   for (const P of S.players) for (const u of P.field) if (u?.xsk?.some(s => s.turn)) u.xsk = u.xsk.filter(s => !s.turn);   // 그 턴만 추가된 직접 코드 기술
   for (const i of [S.attacker, 1 - S.attacker]) {
@@ -3145,15 +3149,16 @@ function statusTick0(S, H) {
       seen.add(u);
       for (const s of [...(u.st || [])]) {
         if (!here(u)) break;
-        if(s.name==='아스지어'){
+        if(s.name==='아스지어'&&!(s.late&&s.left<=0)){
           for(const k of STATS)if(u.coin[k]){
             const m=u.mods.find(m=>m.s==='coin_'+k&&m.src==='asjier'&&m.until==='perm');
             if(m)m.d=Math.min(5,m.d+1);else u.mods.push({s:'coin_'+k,d:1,src:'asjier',until:'perm'});
           }
           synergy(S,null);H.ev({e:'statusCoinGrow',p:u.owner,slot:u.slot});
         }
-        if(s.name==='열사')convertFieldSoul(S,H,u,false);
-        if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
+        const late0=s.late&&s.left<=0;
+        if(s.name==='열사'&&!late0)convertFieldSoul(S,H,u,false);
+        if(s.name==='응축'&&!late0&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);
         if (s.left <= 0) endStatus(S, H, u, s); else fireStatus(S, H, u, s);
       }
       if (here(u)) skillTick(S, H, u);

@@ -46,10 +46,106 @@ put('06919 06920 06921 06922 06923 06924 06925', { on_status_start: x => {
 // 오라: 상태로 거는 것(aura.js)으로 바꾸면서 카드별 상시 효과는 뺌
 import { AURA } from './data/aura-units.js';
 const AURA_ROW = r => r[0] === 'passive' && !/상성/.test(r[1]) && (/^(all_allies|ally_field_unit_\d)$/.test(r[2]) || /동일종족 아군 유닛/.test(r[1]));
-for (const [id, t] of Object.entries(AURA)) if (![4, 23, 25, 30, 31, 32].includes(t)) { skip(id, AURA_ROW); UNIT[id] = { ...UNIT[id], passive: undefined }; }
+for (const [id, t] of Object.entries(AURA)) if (![23, 25].includes(t) && !(t === 32 || t === 50 || t === 4 || t === 30 || t === 31)) { skip(id, AURA_ROW); UNIT[id] = { ...UNIT[id], passive: undefined }; }
 put('07334 07394 07395 07396 07397 07398 07399 07400 03795', { on_summon: noop, turn_start: noop, on_soul_cost: noop });
 import { SG } from './custom_r1.js';
 import { setSG } from './aura.js';
 setSG(SG);
 put('05499', { turn_start: noop }); skip('05499', r => r[0] === 'passive');
 put('05499', { passive: undefined });
+// 자신에게 거는 상태(디바인오라·에카마엘·클라이맥스·세이크리드·새크리파이스+유니온)도 aura.js가 맡음
+for (const [id, t] of Object.entries(AURA)) {
+  if (t === 32 || t === 50) skip(id, r => /에카마엘 지형/.test(r[1]) || r[3] === 'apply_status' && /에카마엘/.test(r[4]) || t === 50 && AURA_ROW(r));
+  if (t === 4 || t === 31 || t === 30) skip(id, r => r[0] === 'turn_start' || r[3] === 'apply_status' && /클라이맥스/.test(r[4]) || r[0] === 'on_status_start');
+  if (t === 23) skip(id, r => r[3] === 'apply_status' && /새크리파이스|유니온/.test(r[4]));
+  if (t === 4 || t === 31) UNIT[id] = { ...UNIT[id], turn_start: noop };
+  if (t === 23) UNIT[id] = { ...UNIT[id], on_summon: noop, on_soul_cost: noop };
+}
+put('06686 06843', { turn_start: noop, on_summon: noop }); put('03661 06843', { passive: undefined });
+// 케이지: 발동할 때마다(소환 때 포함) 자신 외 훈련 상태가 2 이상이면 훈련, 아니면 중급강화 1턴
+put('06950 06951 06952 06953 06954 06955 06956', { on_soul_cost: noop, statuses: { 케이지: { on: x => { const n = x.A.filter(u => u !== x.self && x.has(u, '훈련')).length; x.bestow([x.self], n >= 2 ? '훈련' : '중급강화', 1, null); } } } });
+// 영혼각인: 풀릴 때, 건 쪽에 각인 계열 기술 유닛이 있으면 첫 유닛과의 레벨 차이만큼 AP/HP 감소
+const ENGRAVE = id => id >= 'U08299' && id <= 'U08314';   // 쏜즈소울·각인의결계·반격각인 방어기술을 가진 유닛
+const engraved = { on: noop, end: x => { const e = x.B.find(u => ENGRAVE(u.card.id)); const n = e ? Math.abs(e.lv - x.self.lv) : 0; if (n) x.add([x.self], { ap: -n, hp: -n }); } };
+for (const n of [306, 307, 308, 309, 310, 311, 312, 313, 314]) put('08' + n, { on_summon: x => { if (x.fromHand) x.bestow(x.B, '영혼각인', 1, x.src?.id || 'U08' + n); }, statuses: { 영혼각인: engraved } });
+
+// ---------- 상태로 바뀌거나 상태가 남는 유닛(12-25 원작 대조) ----------
+const quiet = f => x => { x.S.stTick = (x.S.stTick || 0) + 1; try { return f(x); } finally { x.S.stTick--; } };   // 스스로 모습이 바뀔 때 원래 카드는 소각장에 가지 않음
+export const WRAP = Object.fromEntries('U07451 U07452 U07453 U07454 U07455 U07456 U07457 U08222'.split(' ').map(id => [id, quiet]));
+WRAP.U06482 = f => x => { f(x); x.status([x.self], '체인징컬러', Infinity); };
+const landColors = x => { const a = {}; for (const L of x.me.back) { const p = x.prod(L); for (const k in p.a) a[k] = (a[k] || 0) + p.a[k]; } return Object.entries(a).filter(([, n]) => n > 0).sort((p, q) => q[1] - p[1]); };
+const topColor = x => { const L = landColors(x); return !L.length || (L[1] && L[1][1] === L[0][1]) ? null : L[0][0]; };
+const AT = ['암흑', '불', '물', '숲', '금속', '대지', '빛'];
+// 아리아·듀엣·트리오·삼고초려: 바뀐 뒤에도 상태가 남아, 매 소울코스트마다 가장 많은 유소울의 유닛으로 다시 바뀜
+for (const [id, st, to] of [
+  ['U04209', '아리아', ['은룡', '카룸무', '해룡', '크루네', '한량장군', '오델론', '엘리온']],
+  ['U04677', '듀엣', ['U04678', 'U04679', 'U04680', 'U04681', 'U04682', 'U04683', 'U04684']],
+  ['U05086', '트리오', ['U05087', 'U05088', 'U05089', 'U05090', 'U05091', 'U05092', 'U05093']],
+  ['U06127', '삼고초려', ['사마의중달', '하후돈원양', '주유공근', '관우운장', '조운자룡', '마초맹기', '손책백부']]]) {
+  const on = x => {
+    const u = x.self, k = topColor(x), t = k && to[AT.indexOf(k)], c = t && (/^U\d/.test(t) ? t : x.idOf(t, 'U')); if (!c || u.card.id === c) return;
+    const S = x.S, slot = u.slot, own = u.owner; quiet(() => x.morphTo(u, c))(x); const n = S.players[own].field[slot];
+    if (n?.kind === 'U') later(n, st, Infinity, id);
+  };
+  put(id, { on_status_start: () => false, statuses: { [st]: { on } } });
+}
+// 만부부당: 상태로 남고, 발동할 때마다 적 필드 최고 랭크 유닛에게 랭크결박 1턴
+const RK = { N: 0, C: 1, B: 2, A: 3, S: 4 }, rk = (x, u) => RK[x.d(u).rk] || 0;
+const bound = { on: x => { const n = rk(x, x.self); if (n) x.add([x.self], { ap: -n }); x.grant([x.self], '일반공격'); } };
+const MAN = '05843 05847 05851 05855 05859 05863 05867';
+for (const n of MAN.split(' ')) {
+  put(n, { turn_start: noop, on_summon: x => x.status([x.self], '만부부당', Infinity), on_status_start: () => false, statuses: { 랭크결박: bound, 만부부당: { on: x => { const u = [...x.B].sort((a, b) => rk(x, b) - rk(x, a) || a.slot - b.slot)[0]; if (u) x.bestow([u], '랭크결박', x.state.n > 1 && x.S.attacker === x.self.owner ? 2 : 1, 'U' + n); } } } });
+  skip(n, r => /랭크결박/.test(r[4]) || /랭크결박/.test(r[1]));
+}
+// 회피: 소울코스트에 발동하면 바로 덱으로
+put('06021', { on_status_start: () => false, statuses: { 회피: { on: x => x.toDeck([x.self]), end: noop } } });
+// 프리퍼레이션은 5턴(남은 턴 3 이상이면 +1, 2 이하면 +2)
+put('06905 06906 06907 06908 06909 06910 06911', { on_summon: x => x.status([x.self], '프리퍼레이션', 5) });
+for (let n = 6905; n <= 6911; n++) skip('0' + n, r => r[0] === 'on_summon' && /프리퍼레이션/.test(r[4]));
+// 중급제물: 핸드 슬롯 1을 먹고 얻는 능력치는 영구. 빈 칸이면 1턴 더 줄고, 남은 턴이 없으면 그 자리에서 소멸
+const eat = x => {
+  const s = x.state, c = x.me.hand[0], t = c && x.card(c).t;
+  if (!t) { if (s.left > 0) s.left--; else x.vanish([x.self]); return; }
+  x.me.hand[0] = null; x.me.grave.push(c); s.left += 3;
+  x.addT([x.self], t === 'L' ? { ap: 1, hp: 1 } : t === 'U' ? { ap: 3 } : t === 'I' ? { ap: 2, hp: 2 } : { hp: 3 }, 'permanent');
+};
+put('06457 06458 06459 06460 06461 06462 06463', { on_status_start: () => false, statuses: { 중급제물: { on: eat, end: x => x.vanish([x.self]) } } });
+// 볼륨셀렉트: 핸드 빈칸 절반만큼 그 턴 AP/HP. 1 이하면 유소울이 1개 이하일 때만 유소울+1, 2 이상이면 유소울 1개를 유지비로
+const volume = { on: x => {
+  const u = x.self, n = Math.floor(x.handEmpty(x.me) / 2); if (n) x.add([u], { ap: n, hp: n });
+  const d = x.card(u.card), c = u.soulOv || u.card.costOv || d.cost || { a: {}, t: 0 }, k = { a: { ...c.a }, t: c.t }, sum = Object.values(k.a).reduce((a, b) => a + b, 0), at = u.atOv || d.at;
+  if (n <= 1) { if (sum > 1 || !AT.includes(at)) return; k.a[at] = (k.a[at] || 0) + 1; k.t++; u.lv++; u.soulOv = k; return; }
+  const z = AT.find(a => k.a[a] > 0); if (!z) return; k.a[z]--; u.soulOv = k; u.upd = (u.upd || 0) + 1;
+} };
+put('08477 08478 08479 08480 08481 08482 08483', { on_soul_cost: noop, on_status_start: () => false, statuses: { 볼륨셀렉트: volume } });
+// 속박 스니악: 소환 즉시, 그리고 매 소울코스트마다 반대편 필드 맨 뒤로(자리가 없으면 그대로)
+const cross = x => { const u = x.self, S = x.S, P = S.players[1 - u.owner], i = P.field.findLastIndex(Boolean) + 1; if (i >= P.field.length) return; S.players[u.owner].field[u.slot] = null; P.field[i] = u; u.owner = P.i; u.slot = i; };
+put('04479', { on_summon: x => { const u = x.self; x.status([u], '훈련', 6); x.bestow([u], '속박', 3, 'U04479'); }, on_soul_cost: noop, statuses: { 속박: { on: cross, end: noop } } });
+// 개별
+put('06956', { on_status_start: () => false }); skip('06956', r => r[0] === 'passive');
+put('07754 08486', { statuses: { 수호방벽: { on: x => { x.add(x.A, { dp: 1 }); const h = x.me.hand.find(c => c && x.card(c).t === 'U'); if (h) h.hm = [...(h.hm || []), { s: 'dp', d: 1, perm: true }]; }, end: noop } } });
+put('05766', { on_summon: x => { x.bestow(x.A.filter(u => u !== x.self), '중급분노', 2, 'U05766'); x.bestow([x.self], '두려움', 2, 'U05766'); }, statuses: { 두려움: { on: x => { const n = x.A.filter(u => x.has(u, '중급분노')).length; if (n) x.add([x.self], { ap: -n, dp: -n }); } } } });
+put('05767', { on_summon: x => x.bestow(x.A.filter(u => u !== x.self), '레비실드', 2, 'U05767') });
+put('05868', { on_summon: x => { const t = x.A.filter(u => x.d(u).race === '오크').sort((a, b) => b.lv - a.lv)[0]; if (t) x.bestow([t], '리벤지', 3, 'U05868'); }, statuses: { 리벤지: { on: x => x.grantOwn([x.self], '리벤지', false, 1) } } });
+put('06482', { on_soul_cost: noop, statuses: { 체인징컬러: { on: x => { const k = topColor(x) || landColors(x)[0]?.[0]; if (k) x.self.atOv = k; } } } });
+put('06795 06799', { on_summon: x => x.status([x.self], '중급트랜지션', Infinity) });
+put('07938', { on_summon: x => x.status([x.self], '차원성장', 3), statuses: { 차원성장: { on: noop, end: x => x.addT([x.self], { ap: 1, hp: 1 }, 'permanent') } } });
+put('07039', { on_summon: x => x.bestow([x.self], '죄악의실험', 3, 'U07039'), statuses: { 죄악의실험: { on: noop, end: x => { x.self.split = true; x.addT([x.self], { ap: 2, hp: 2 }, 'permanent'); } } } }); skip('07039', r => r[3] === 'apply_status');
+put('08469', { on_summon: x => { if (!x.self.card.clone) later(x.self, '신모공', 3, 'U08469'); } });
+put('07020 07021 07024', { on_summon: x => { x.self.lv = 2; } }); put('07022 07023', { on_summon: x => { x.self.lv = 2; } });
+// 테자로샤: 소환 즉시 발동하고 바로 해제
+put('06988 07628', { on_summon: x => x.bestow([x.self], '중급차원봉쇄', 1, x.self.card.id) });
+// 레벨링: 다음 턴 번호의 끝자리(0은 10)가 레벨. 레벨이 오르면 유소울이 늘고, 내리면 유지비부터 줄어듦. 능력치는 그 턴만
+const LVST = [[2, 2, 2], [-1, -1, -1], [-1, 0, -1], [-1, 0, 0], [0, 0, 0], [1, 0, 0], [1, 0, 1], [1, 1, 1], [2, 1, 1], [2, 1, 2]];
+put('04586 04587 04588 04589 04590 04591 04592', { on_soul_cost: x => {
+  const u = x.self, d = x.card(u.card), t = (x.S.turn + 1) % 10, [ap, dp, hp] = LVST[t], k = { a: { ...d.cost?.a }, t: 0 };
+  u.lv = t || 10; let n = u.lv - (d.lv || 0), up = 0; const at = u.atOv || d.at;
+  if (n > 0) k.a[at] = (k.a[at] || 0) + n;
+  else { up = -Math.min(-n, d.up || 0); n -= up; for (const a of AT) while (n < 0 && k.a[a] > 0) { k.a[a]--; n++; } }
+  k.t = u.lv; u.soulOv = k; u.upd = (u.upd || 0) - (u.lvUp || 0) + up; u.lvUp = up; x.add([u], { ap, dp, hp });
+} });
+// 버튼(완벽한위장): 자신을 뺀 아군 필드에서 가장 많은 종족·소속(앞쪽 먼저)으로
+put('06200', { on_summon: x => {
+  const top = f => { const m = new Map(); for (const u of x.A) if (u !== x.self) { const v = f(u); if (v !== '없음') m.set(v, (m.get(v) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1])[0]?.[0]; };
+  const r = top(u => u.raceOv || x.d(u).race), a = top(u => u.affOv || x.d(u).aff); if (r) x.self.raceOv = r; if (a) x.self.affOv = a;
+} });

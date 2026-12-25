@@ -159,7 +159,7 @@ reg('02271', { on_destroy: x => { const i = x.foe.hand.findIndex(h => h && x.car
 
 // 죽음의기사 레벨링: 턴의 1의 자리 = 레벨, 능력치는 그 턴만
 const LV_STATS = { 1: [-1, -1, -1], 2: [-1, 0, -1], 3: [-1, 0, 0], 4: [0, 0, 0], 5: [0, 0, 1], 6: [0, 1, 1], 7: [1, 1, 1], 8: [1, 1, 2], 9: [1, 2, 2], 0: [2, 2, 2] };
-reg('04586', { on_soul_cost: x => { const d = x.S.turn % 10, [ap, dp, hp] = LV_STATS[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
+reg('04586', { on_soul_cost: x => { const d = (x.S.turn + 1) % 10, [ap, dp, hp] = LV_STATS[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
 
 // 섀도우쉬프터: 스킬(페어리콜 또는 정령의도움 중 무작위, 그 턴), 쉬프트(하급강화 또는 하급생명회복 영구)
 const SPIRITS = ['용기의정령', '지혜의정령', '사랑의정령'];

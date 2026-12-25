@@ -5607,7 +5607,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const sum = (id, back, o = {}) => { const S = C.scene({ turn: 5, back: [back, ['ZL불']], hand: [[...(o.h || []), id], []], F: [[], o.b || []] }); S.phase = 'atk'; S.players[0].soul = { a: Object.fromEntries(['불', '물', '대지', '숲', '빛', '암흑', '금속'].map(a => [a, 40])), t: 200 }; C.act(S, { t: 'summon', h: (o.h || []).length, slot: 0 }); return S; };
   const e = d({ n: '적', st: '3 / 1 / 9' }), F0 = S => S.players[0].field[0], L = (a, n) => Array(n).fill('ZL' + a);
   eq('쉐이프쉬프팅', ['U04180', 'U04184', 'U04186'].map(id => C.cards[F0(sum(id, L('불', 3), { b: [{ id: e }, { id: e }] })).card.id].n), ['라오스크', '실버드래곤', '골드드래곤']);
-  eq('레벨링 7턴', ['U04587', 'U04592'].map(id => F0(st(id, 6, L('불', 3))).lv), [6, 6]);
+  eq('레벨링 7턴', ['U04587', 'U04592'].map(id => F0(st(id, 6, L('불', 3))).lv), [7, 7]);
   eq('엔트 열매맺기(소환한 턴엔 안 함)', F0(sum('U04358', L('숲', 3))).item?.id, undefined);   // 다음 소울코스트부터(12-25 원작)
   eq('포비든파워는 걸 때 바로', ['U01531', 'U01674'].map(id => C.unit(sum(id, L(C.cards[id].at, 3)), F0(sum(id, L(C.cards[id].at, 3)))).ap - +C.cards[id].st.split(' / ')[0].replace(/\D/g, '')), [2, 2]);
   eq('3차 강화는 낮은 레벨 아이템 공짜', ['U01671', 'U01861'].map(id => { const S = C.scene({ F: [[{ id }], []], hand: [[d({ t: 'I', n: '템', lv: 1, eq: ['야수'], at: '물', cost: { a: { 물: 1 }, t: 1 } })], []] }); S.phase = 'atk'; S.players[0].soul = { a: {}, t: 0 }; return C.legalActions(S).some(a => a.t === 'item'); }), [true, true]);

@@ -52,7 +52,7 @@ reg('07336', { shadow: [
 // ===== 상태 효과가 빠져 있던 카드(같은 상태의 다른 카드는 되고 있었음) =====
 // 레벨링: 끝자리 = 레벨. 1·2·3·0은 글, 4~9는 사용자 추정(죽음의기사 04586과 같은 표)
 const LV = [[2, 2, 2], [-1, -1, -1], [-1, 0, -1], [-1, 0, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1], [1, 1, 1], [1, 1, 2], [1, 2, 2]];
-reg('04587 04588 04589 04590 04591 04592', { on_soul_cost: x => { const d = x.S.turn % 10, [ap, dp, hp] = LV[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
+reg('04587 04588 04589 04590 04591 04592', { on_soul_cost: x => { const d = (x.S.turn + 1) % 10, [ap, dp, hp] = LV[d]; x.self.lv = d || 10; x.add([x.self], { ap, dp, hp }); } });
 // 상승: 남은 턴 5 = AP ★, 4 = DP ★, 3 = HP 기호 삭제, 2 = AP ▲, 1 = DP ▲ (6 이상·0은 없음)
 const RISE = { 5: 'ap_symbol=★', 4: 'dp_symbol=★', 3: 'hp_symbol=', 2: 'ap_symbol=▲', 1: 'dp_symbol=▲' };
 reg('04470 04471 04472 04473 04474 04475 04476', { states: { 상승: { start: x => { const s = RISE[x.state.left]; if (x.state.left === 3) x.symOp([x.self], 'remove_symbol', 'symbol=▼,★,▲;filter=HP', 'n_turns:1'); else if (s) x.symbol([x.self], s); } } } });

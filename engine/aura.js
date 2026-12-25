@@ -51,8 +51,19 @@ export function auraSummon(S, u, giveStatus) {
 }
 // 소울코스트: 두 필드 모두 다시 걸어 둠(발동은 바로 뒤의 상태 처리에서 함께)
 export function auraTurn(S, later) { for (const k of ORDER) for (const P of S.players) cast(S, P, k, later); }
+// 자신에게 거는 것: [종류들, 상태 이름, 소환 때도 거는지, 턴]
+const SELF = [[[4], () => '디바인오라', false, 1], [[32, 50], u => (['U05322', 'U05563'].includes(u.card.id) ? '중급' : '하급') + '에카마엘', true, 1], [[30], () => '클라이맥스', true, 1], [[31], () => '세이크리드', false, 1], [[23], () => '새크리파이스', true, Infinity], [[23], () => '유니온', true, Infinity]];
+export function selfSummon(u, giveStatus) { const t = auraType(u); for (const [T, n, now, k] of SELF) if (now && T.includes(t)) giveStatus(u, n(u), k); }
+export function selfTurn(S, later) { for (const [T, n, , k] of SELF) for (const P of S.players) for (const u of P.field) if (T.includes(auraType(u))) later(u, n(u), null, k); }
+const handU = (S, u, ok) => S.players[u.owner].hand.filter(h => h && ok(S.cards[h.id].t) && (h.atOv || S.cards[h.id].at) === (u.atOv || S.cards[u.card.id].at)).length;
+const ecLand = (S, u) => S.players[u.owner].back.filter(L => S.cards[L.id].n.includes('에카마엘')).length;
 // 상태의 실제 효과
 export const AURA_ST = {
+  디바인오라: { fn: ({ S, u, add }) => { const n = handU(S, u, t => t === 'U'); if (n) { add('ap', n); add('hp', n); } } },
+  세이크리드: { fn: ({ S, u, add }) => { const n = handU(S, u, t => t === 'U' || t === 'I'); if (n) { add('ap', n + 1); add('hp', n + 1); } } },
+  클라이맥스: { fn: ({ S, u, add }) => { const n = Math.floor(S.players[u.owner].deck.length / 10) % 10; if (n) { add('ap', -n); add('hp', -n); } } },
+  하급에카마엘: { fn: ({ S, u, add }) => { const n = ecLand(S, u); if (n) add(n % 2 ? 'ap' : 'hp', 1); } },
+  중급에카마엘: { fn: ({ S, u, add }) => { const n = ecLand(S, u); if (n) { add('ap', n % 2 ? 3 : 1); add('hp', n % 2 ? 1 : 3); } } },
   하급오오라: { d: { hp: 2 } }, 중급오오라: { d: { ap: 2 } }, 상급오오라: { d: { ap: 1, hp: 1 } },
   하급포춘: { rate: 0.2 }, 중급포춘: { fn: ({ u, add }) => { for (const k of ['ap', 'dp', 'hp']) if (u.coin[k] && u.coin[k].op !== '-') add('coin_' + k, 1); } },
   // 훈련 상태인 유닛만: 그 턴 자기 속성 유소울이 늘어 레벨 증가(백필드 짝수 +1, 홀수 +2, 9레벨까지)
