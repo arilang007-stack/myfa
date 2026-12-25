@@ -1,3 +1,4 @@
+import { ITEM_SKILL } from './data/item-skills.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
 import { ARTIST } from './data/artist.js';
 import { CUSTOM } from './custom.js';
@@ -694,6 +695,7 @@ function settleUpkeep(S, m) {
     if (S.players[u.owner].field[u.slot] !== u) continue;
     if (S.castM && u.soulOv && u.soulOv !== ov && upkeepOf(S, u) === up && lv === c + up && !u.neutralAdd) { const b = u.upd || 0; if (fit(u, u.soulOv)) { if (u.soulBack) u.updBack ??= b; continue; } }
     const du = upkeepOf(S, u) - up, dl = u.lv - lv, dc = paintOf(S, u) - c, ncs = lv - c - up, left = u.lv - paintOf(S, u) - upkeepOf(S, u);
+    if (u.upNcs) { delete u.upNcs; continue; }                                  // 무속성: 유지비를 NCS로 바꿈(레벨 그대로)
     if (left === ncs || left >= 0 && left < ncs) continue;                      // 이미 맞음 / NCS 무소울이 유소울로 바뀐 경우
     const put = n => { u.lv = Math.max(0, u.lv + n); if (du && dl !== du) { if (u.soulOv) u.soulOv = { a: { ...u.soulOv.a }, t: u.soulOv.t + du }; else u.neutralAdd = (u.neutralAdd || 0) + du; } };
     if (!dl) put(dc + du); else if (dl === dc) put(du); else if (dl === du) put(dc);
@@ -2115,17 +2117,20 @@ export function skillRows(S, u, triggers) {
   const normalDefense=(!g||g.atk)&&it.some(r=>r[0]==='passive'&&r[2]==='equipped_unit'&&r[3]==='grant_skill'&&r[4]==='skill=해당 방어기술;effect=일반방어와 동일'&&r[5]==='while_equipped');
   if (u.item?.skillCard) { const add = (S.effects[u.item.skillCard] || []).filter(r => (A.includes(r[0]) || D.includes(r[0])) && !r[8]); it = [...it.filter(r => !add.some(a => (A.includes(a[0]) ? A : D).includes(r[0]))), ...add]; }
   if (u.item?.fire && (!g || !g.atk || g.src === u.item.id)) { const L = skillLib(S).m['화염공격']; if (L) it = [...it.filter(r => !A.includes(r[0])), ...L.rows]; }   // 마검의지배: 화염공격이 영구 부여된 브륜힐트(아이템의 원래 공격기술 대신)
-  const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]))||normalDefense;
-  return [...own.filter(r => triggers.includes(r[0]) && !(iA && A.includes(r[0])) && !(iD && D.includes(r[0]))),
+  const iA = it.some(r => A.includes(r[0])), iD = it.some(r => D.includes(r[0]))||normalDefense, both = !!itemSkill(u);
+  return [...own.filter(r => triggers.includes(r[0]) && !((iA || both) && A.includes(r[0])) && !((iD || both) && D.includes(r[0]))),
           ...it.filter(r => triggers.includes(r[0]))];
 }
 
+// 원작: 기술을 주는 아이템을 끼면 유닛의 공격·방어기술이 둘 다 아이템 것으로 바뀜(아이템에 없는 쪽은 '없음')
+export const itemSkill = u => u.item && !u.item.noSkill && !u.item.skillCard && !u.item.teach && !u.item.fire && !u.absorbed && !CUSTOM[u.item.id]?.noSkill && ITEM_SKILL[u.item.id] || null;
 // 유닛 카드 자신의 그 쪽(atk/def) 기술이 그대로인가: 봉쇄·망각·부여 기술·아이템 기술이면 false
 function ownSkill(S, u, side) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return false;
   const g = u.gsk;
   if (g && (g.both || (g.atk ? 'atk' : 'def') === side) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return false;
   if (!u.item) return true;
+  if (itemSkill(u)) return false;
   const T = side === 'atk' ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy'], code = CUSTOM[u.item.id];
   if (code && Object.keys(ITEM_KEYS).some(k => code[k] && ITEM_SIDE[side].includes(ITEM_KEYS[k][0]))) return false;
   return !!code?.noSkill || !(S.effects[u.item.id] || []).some(r => T.includes(r[0]));
@@ -2135,6 +2140,7 @@ function ownSkill(S, u, side) {
 export function skillName(S, u, atk) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return '일반공격';
   const g = u.gsk; if (g && (g.both || !!g.atk === atk) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return g.from ? null : g.name;
+  const it = itemSkill(u); if (it && !u.xsk?.length) return it[atk ? 0 : 1] || (atk ? '일반공격' : '일반방어');
   if (!ownSkill(S, u, atk ? 'atk' : 'def') || u.absorbed || u.xsk?.length) return null;
   const c = S.cards[u.skillCard || u.card.id], p = String(c.sk || '').split('/').map(s => s.trim());
   if (p.length === 2) return p[atk ? 0 : 1];
@@ -2145,7 +2151,7 @@ export function skillName(S, u, atk) {
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
 function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const name = skillName(S, u, atk), id = u.skillCard || u.card.id; if (!name) return null;
-  const g = u.gsk, granted = g && (g.both || !!g.atk === atk);
+  const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u);
   return !granted && !u.sealed && T[id] || T[name] || null;
 }
 function originalSkill(S, H, me, foe, atk, phase, fx) {
@@ -5633,10 +5639,8 @@ function magicRun(S, H, owner, row, c, ctx) {
     const u=ctx.unit,F=me.field,no={ok:true,n:0,killed:0};
     if(!u||u.owner!==owner||F[u.slot]!==u||u.lv<1)return no;
     const id=equipMagic[u.lv<=2?0:u.lv<=4?1:2];
-    let at=u.slot;
-    if(at>0&&!F[at-1])at--;
-    else {const end=F.findIndex((x,i)=>i>at&&!x);if(end<0)return no;
-      for(let i=end;i>at;i--){F[i]=F[i-1];if(F[i])F[i].slot=i;}}
+    let at=F.length;while(at>0&&!F[at-1])at--;   // 원작: 유닛 앞이 아니라 필드 맨 뒤에 놓임
+    if(at>=F.length){at=F.findIndex(x=>!x);if(at<0)return no;}
     F[at]={kind:'M',card:{id,k:S.uid++,made:true},slot:at,owner,lv:S.cards[id].lv||0,acted:false,placedTurn:S.turn};
     H.ev({e:'magicMade',p:owner,id,slot:at});return {ok:true,n:1,killed:0};
   }
@@ -6113,7 +6117,8 @@ function symDo(H, u, op, value, dur, src) {
   const base = { until: d.until, turns: d.turns, src };
   const set = (k, sym, v) => { const v0 = v != null ? v : H.stat(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); if (v != null && sym !== '★') u.mods.push({ ...base, s: k, set: v });   // ▲N·▼N: N으로 정해지면서 기호가 붙음(사용자 12-03 확정)
     u.mods.push({ ...base, s: 'sym:' + k, sym, v: v0 }); };
-  const rm = (k, syms) => { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ ...base, s: 'symrm:' + k, syms }); };
+  const rm = (k, syms) => { const v0 = H.stat(u, k); u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ ...base, s: 'symrm:' + k, syms });
+    const g = v0 - H.stat(u, k); if (g) u.mods.push({ ...base, s: k, d: g }); };   // 기호에 막혀 있던 변화는 기호를 지워도 돌아오지 않음(원작)
   if (a.set) for (const x of a.set) set(x.k, x.sym, x.v);
   if (a.rm) for (const k of a.ks) rm(k, a.rm);
   if (a.flip) for (const k of a.ks) { const cur = symOf(u, k), nw = a.flip[cur]; if (nw) { rm(k, [cur]); set(k, nw, null); } }

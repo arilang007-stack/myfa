@@ -4301,7 +4301,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const A=['on_attack','','self','modify_stats','ap=+1','this_attack','TEST149',''],D=['on_destroy','','next_ally_field_unit','modify_stats','hp=+1','n_turns:1','TEST149',''];
  const S=setup();S.cards={...T,...Object.fromEntries(ids.map(id=>[id,{...T.I,n:cards[id].n}]))};S.effects={U:[A,D],...Object.fromEntries(ids.map(id=>[id,real[id]]))};initCards(S.cards,S.effects);put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)};
  eq('149 장착 전 특수 방어',skillRows(S,u,['on_destroy']).length,1);
- for(const id of ids){u.item=card(id);u.mods=[];runEffects(S,H,id,0,['passive'],{unit:u,src:id});eq('149 장착 방어 대체 '+id,[u.gsk?.name,skillRows(S,u,['on_destroy']).length,skillRows(S,u,['on_attack']).length,stat(u,'hp')],['일반방어',0,1,10]);}
+ for(const id of ids){u.item=card(id);u.mods=[];runEffects(S,H,id,0,['passive'],{unit:u,src:id});eq('149 장착 방어 대체 '+id,[u.gsk?.name,skillRows(S,u,['on_destroy']).length,skillRows(S,u,['on_attack']).length,stat(u,'hp')],['일반방어',0,0,10]);}   // 원작: 기술 주는 아이템은 공격기술도 같이 지움
  u.item=null;eq('149 제거 후 방어 복구',skillRows(S,u,['on_destroy']).length,1);
  initCards(cards,real);eq('149 전체 12장 지원',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(12).fill(true));
 }
@@ -4421,10 +4421,11 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const ids=Array.from({length:7},(_,i)=>'I'+String(1177+i).padStart(5,'0'));initCards(cards,real);eq('159 실제 7장',ids.map(id=>real[id].every(r=>supported(r,'I')===true)),Array(7).fill(true));
  const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);put(S,0,'U',0);put(S,0,'V',1);const P=S.players[0],u=P.field[0],v=P.field[1],H={stat,ev:e=>S.log.push(e)};
  const fire=lv=>{u.lv=lv;runEffects(S,H,ids[0],0,['on_equip'],{unit:u,src:ids[0]});};
- fire(2);eq('159 레벨2 앞에 생성',[S.cards[P.field[0].card.id].n,u.slot,v.slot],['데스노트',1,2]);
- P.field[0]=null;fire(4);eq('159 레벨4 앞 빈칸',[S.cards[P.field[0].card.id].n,u.slot],['마왕강림',1]);
- P.field[0]=null;fire(5);eq('159 레벨5',S.cards[P.field[0].card.id].n,'소울드레인');
- P.field[3]={kind:'M',slot:3};P.field[4]={kind:'M',slot:4};fire(2);eq('159 빈칸 없으면 유지',S.cards[P.field[0].card.id].n,'소울드레인');
+ const nm=i=>P.field[i]&&P.field[i].card&&S.cards[P.field[i].card.id].n;   // 원작: 유닛 앞이 아니라 필드 맨 뒤
+ fire(2);eq('159 레벨2 맨 뒤에 생성',[nm(2),u.slot,v.slot],['데스노트',0,1]);
+ fire(4);eq('159 레벨4',nm(3),'마왕강림');
+ fire(5);eq('159 레벨5',nm(4),'소울드레인');
+ fire(2);eq('159 빈칸 없으면 유지',[nm(0)!=null,nm(4)],[true,'소울드레인']);
 }
 // 묶음 160: 더블체인은 첫 미장착 아군 한 명에게만 복사
 {
@@ -5565,7 +5566,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('연합공격은 자신을 세지 않음(타르칸·후우)', ['U06175', 'U07496'].map(id => hit(go(id, '5 / 0 / 9', '0 / 0 / 9'))), [5, 5]);
   eq('리에네트의 공격기술은 원작에서 방어무시(12-25)', hit(go('U07790', '5 / 0 / 9', '4 / 2 / 9')), 5);
   eq('순화능력은 데미지 뒤(은혜의신관·알프레드)', ['U08493', 'U06119'].map(id => hit(go(id, '5 / 0 / 20', '6 / 2 / 9'))), [3, 3]);
-  eq('화염공격 DP 감소는 데미지 뒤(히드라·화염의악마)', ['U04696', 'U06121'].map(id => hit(go(id, '5 / 0 / 9', '0 / 2 / 9'))), [3, 3]);
+  eq('화염공격 DP 감소는 데미지 뒤(히드라·화염의악마)', ['U04696', 'U06121'].map(id => hit(go(id, '5 / 0 / 9', '0 / 2 / 9'))), [4, 4]);   // 데미지 3 + 화염 1 (원작은 한꺼번에)
   eq('하급중독공격은 데미지 뒤(케브에피)', hit(go('U06666', '5 / 0 / 9', '0 / 2 / 9')), 3);
   eq('섀도우로 받는 기술은 쓰기 전에 없음(페리오니크·본에고소드)', [hit(go('U07732', '5 / 0 / 9', '0 / 2 / 9')), go('U08134', '5 / 0 / 9', '0 / 2 / 9').log.some(e => e.op === 'generate_soul')], [3, false]);
   eq('아로스아벨 방어무시', hit(go('U04183', '5 / 0 / 9', '0 / 4 / 9')), 5); }
@@ -5638,7 +5639,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 // 12-24 사용자 확정: 크릭 화염공격도 DP에 막히면 무효(다른 화염공격 카드와 같은 결과)
 { const C = await import('../../tools/check2/core.mjs');
   const f = (id, dp) => { const S = C.scene({ F: [[{ id }], [{ id: C.dummy({ st: `0 / ${dp} / 9` }) }]] }), u = S.players[0].field[0]; u.mods.push({ s: 'ap', d: 6 - C.stat(u, 'ap'), until: 'perm' }); S.phase = 'atk'; S.log = []; C.act(S, { t: 'ready' }); if (S.phase === 'def') C.act(S, { t: 'ready' }); return S.log.find(e => e.e === 'hit' && e.kind === 'attack').dmg; };
-  eq('크릭 화염공격', [6, 5, 4].map(d => f('U08433', d)), [0, 1, 2]); eq('다른 화염공격과 같음', [6, 5, 4].map(d => f('U08658', d)), [0, 1, 2]); }
+  eq('크릭 화염공격', [6, 5, 4].map(d => f('U08433', d)), [0, 2, 3]); eq('다른 화염공격과 같음', [6, 5, 4].map(d => f('U08658', d)), [0, 2, 3]); }
 
 // 네추럴블레스: 대상 마법의 레벨 ≤ 양쪽 유닛 수
 { const C = await import('../../tools/check2/core.mjs');

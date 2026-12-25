@@ -255,7 +255,7 @@ Z.I01156 = { states: { 속박 }, on_hit: x => {
 const support = (id, skill, turns) => ({
   on_equip: x => { const u = x.self; if (skNames(x.d(u).sk).includes(skill)) x.bestow([u], '스킬서포트', turns, id); },
   states: { 스킬서포트: { start: x => {
-    const u = x.self;
+    const u = x.self; if (!skNames(x.d(u).sk).includes(skill)) return;
     const n = Math.min(10, x.A.filter(a => a !== u && skNames(x.skill(a)).includes(skill)).length + x.hand(x.me).filter(d => d.t === 'U' && skNames(d.sk).includes(skill)).length);
     if (n) x.add([u], { ap: Math.ceil(n / 2), hp: Math.floor(n / 2) });
   } } },

@@ -6,7 +6,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed, swapGrave } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -325,7 +325,7 @@ export function act(S, a) {
       u.item = c;
       itemPlus(u);
       ev(S, { e: 'equip', p: P.i, id: c.id, slot: a.slot });
-      const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive', 'on_equip'], { unit: u, src: c.id, direct: true }); cardTextItem(S, u, rate); itemAdjust(u); synergy(S, hooks(S)); break;
+      directEquip(S, P, u, c); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -482,12 +482,22 @@ export function fxTransform(S, u, id, o = {}) {
   P.field[u.slot] = n;
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
 }
+// 핸드에서 직접 장착: 원작은 장착 효과(아이템빌드업)를 먼저, 아이템 능력치를 나중에 붙임
+// 원작: 아이템 기술이 그 전에 부여된 기술·기술봉쇄를 덮어씀
+function itemReset(u) { if (!itemSkill(u)) return; u.gsk = null; if (u.sealed && !u.st?.some(s => s.name === '망각' || s.name === '봉인')) u.sealed = false; }
+export function directEquip(S, P, u, c) {
+  const slot = u.slot, o = { src: c.id, direct: true };
+  itemReset(u);
+  runEffects(S, hooks(S), c.id, P.i, ['on_equip'], { unit: u, ...o });
+  if (P.field[slot] !== u || u.item !== c) return;   // 효과로 다른 카드가 됐거나 아이템이 바뀜
+  const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); itemAdjust(u);
+}
 // 장착: 있던 아이템은 소각장으로, 새 아이템의 장착 효과 발동
 function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
-  u.item = o.card || { id, k: S.uid++, made: true };
+  u.item = o.card || { id, k: S.uid++, made: true }; itemReset(u);
   if (o.plus) u.item.plus = { ...o.plus };
   itemPlus(u);
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });

@@ -381,3 +381,44 @@ ATK.코스튬체인지 = onWin(k => {
   const u = L.find(u => u.slot > w.slot && free(u) && bare(u)); if (u) give(k, u, k.me.costume ? 201516 : id[s % 7]); k.me.costume = !k.me.costume;
 });
 for (const n of ['U08388', 'U08389', 'U08390', 'U08391', 'U08392', 'U08393']) MID[n] = MID.U08387;
+// ---------- 아이템에만 있는 기술(이름표가 없는 것은 원작 번호 '#번호')과 아이템 대조에서 나온 것 (12-25) ----------
+const inHand = (k, h) => { const o = h.costOv || k.x.hd(h).cost || { a: {}, t: 0 }, t = o.t || 0; if (t >= 10) return; h.costOv = { a: { ...o.a }, t: t + 1 }; h.lvOv = (h.lvOv ?? k.x.hd(h).lv ?? t) + 1; };   // 핸드 카드 무소울·레벨 +1
+const quiet = (u, name, n) => { const s = u.st?.find(s => s.name === name); if (s) { s.left += n; s.total += n; } else u.st = [...(u.st || []).slice(-2), { name, left: n, total: n, src: null, eid: null, n: 0 }]; };   // 상태를 걸기만 하고 바로 발동하지 않음
+ATK['#75'] = k => { if (k.ap < 1) return; put(k, 300180); k.hit(k.n()); };
+ATK.매직인크리스 = onWin(k => { if (k.ap > k.DP) for (const h of k.Q.hand) if (h && k.x.card(h).t === 'M') inHand(k, h); });
+ATK.약탈공격 = plus1(k => Math.abs(k.x.coins(k.me) - k.x.coins(k.foe)));
+ATK.카르마어택 = onWin(k => quiet(k.me, '카르마', 1));
+ATK['#223'] = onWin(k => { const u = k.A.find(bare), i = COLORS.indexOf(attr(k, u || k.me)); if (u) give(k, u, 201097 + (i < 0 ? 7 : i)); });
+ATK['#296'] = k => {
+  if (k.ap < 1) return; const H = k.Q.hand, i = H.findIndex(Boolean); let n = 0;
+  if (i >= 0) { const [h] = H.splice(i, 1, null); k.Q.deck.unshift(h); n = H.filter(Boolean).length; k.self({ ap: ['+', n] }); }
+  k.hit(k.n(n));
+};
+ATK['#307'] = onWin(k => { const u = k.B.find(u => bare(u) && free(u)); if (u) equipAs(k, u, 'I00844', [-1, -1, -1]); });
+ATK['#393'] = k => { if (k.ap < 1) return; const v = Math.min(4, (k.me.kills || 0) + 1), n = k.n(); k.self({ ap: ['+', v], hp: ['+', v] }); k.me.kills = (k.me.kills || 0) + 1; k.hit(n); };
+ATK['#394'] = onWin(k => { if (k.ap <= k.DP) return; const u = k.B.find(u => u.slot > k.foe.slot && free(u) && Object.values(k.x.colors(u)).some(n => n > 0)); if (!u) return; k.x.toNeutral(u); k.x.grant([u], '솔생성', 'permanent'); });
+const PLAGUE = ['하급중독', '하급블라인드', '데스', '변이', '질식', '하급불안정', '고갈', '열사', '망각', '업화'];
+ATK['#414'] = k => {
+  if (k.ap < 1) return; const s = P => P.field.reduce((n, u) => n + (u ? no(u) : 0), 0), b = P => P.back.reduce((n, c) => n + no({ card: c }), 0);
+  const i = (s(k.P) + b(k.Q) + k.Q.hand.filter(Boolean).length) % 10; k.foe.st = []; quiet(k.foe, PLAGUE[i], 2); k.hit(k.n());
+};
+MID['#17'] = die(k => { const G = k.Q.grave, n = G.filter(c => k.x.card(c).t === 'U').length; if (!n) return; k.Q.grave = G.filter(c => k.x.card(c).t !== 'U'); k.Q.nextSoul.t += n; });
+MID['#18'] = die(k => born(k, 300007));
+MID['#19'] = die(k => { const u = k.A.find(u => u.slot > k.me.slot); if (u) u.acted = true; });
+MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if (u !== k.me) hurt(k, u, Math.min(n, Math.max(0, k.x.raw(u, 'hp')))); };
+MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
+MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
+MID.헌신방어 = die(k => { const u = k.B.find(u => u.slot > k.foe.slot); if (u && k.x.raw(u, 'hp') > 0) k.x.add([u], { ap: 1, dp: 1, hp: 1 }); });
+MID.글리터윈드 = die(k => { const h = k.P.hand.find(Boolean), at = h && attr(k, { card: h }); born(k, ['암흑', '불', '물', '대지'].includes(at) ? 104097 : 100887, true); });
+MID['#327'] = die(k => { if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, { ...k.foe.card, k: k.x.S.uid++, made: true }, { stun: true }); if (u) { u.acted = true; k.x.grant([u], '일반공격', 'permanent'); } });
+DEF['#258'] = k => {
+  const L = k.Q.hand.filter(h => h && k.x.hd(h).t === 'U'), has = h => { const g = h.gsk; if (g && (g.both || !g.atk)) return true; const p = String(k.x.hd(h).sk || '').split('/').map(s => s.trim()); return p.length === 2 ? !!p[1] && p[1] !== '일반방어' : p[0] in DEF || p[0] in MID; };
+  const n = L.filter(has).length, u = L.find(h => !has(h)); if (u) u.gsk = { name: '헌신방어', rows: [], atk: false, left: Infinity, src: null };
+  k.x.set([k.foe], { dp: n }); k.dp0 = k.DP = n;
+};
+ATK.화염공격 = k => { if (k.ap < 1) return; const n = k.n(); if (n > 0) { k.t.dp = ['-', 1]; k.hit(n + 1); } };
+MID.바다의지원 = die(k => {
+  const u = born(k, 100523); if (u) k.x.paint(u, u.lv, true, '물');
+  const v = put(k, 100523); if (v) { v.soulOv = { a: {}, t: v.lv }; v.upd = v.lv - (k.x.card({ id: 'U00523' }).up || 0); }
+});
+MID.숲의분노 = die(k => { if (k.P.back.length <= k.Q.back.length) return; k.P.back.pop(); if (k.Q.back.length < 10) k.Q.back.push({ id: 'L00022', k: k.x.S.uid++, made: true }); });

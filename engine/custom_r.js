@@ -58,7 +58,7 @@ const hpCoinRegen = { on_attack: x => mod(x, x.self, { hp: Math.min(3, x.coinN(x
 const noUpkeep = x => {
   const u = x.self;
   if (!colorless(x.d(u).at)) while (x.upkeep(u) > 0 && x.toColor(u));
-  const n = x.upkeep(u); if (n > 0) u.upd = (u.upd || 0) - n;
+  const n = x.upkeep(u); if (n > 0) { u.upd = (u.upd || 0) - n; u.upNcs = true; }
 };
 
 // 자이언트킬링(기술봉쇄는 엔진 행이 처리)
@@ -161,7 +161,7 @@ export default {
   I01520: clan('촉나라'), I01521: clan('촉나라'), I01522: clan('군웅'), I01523: clan('오나라'),
   I01563: clan('다크로어'), I01564: clan('연합국'), I01565: clan('크록스교국', '크룩스교국', '크롯스교국'), I01566: clan('클레제스츄악'),
   I01567: species('드래곤'), I01568: clan('샤먼'), I01569: species('머슈룸'), I01570: clan('칭고르'), I01571: clan('헬시리온'),
-  I01572: clan('가드'), I01591: clan('위치'), I01592: clan('비슬로'), I01593: species('터틀'), I01594: species('애니멀'),
+  I01572: clan('가드'), I01591: clan('위치'), I01592: clan('비슐로', '비슬로'), I01593: species('터틀'), I01594: species('애니멀'),
   I01595: clan('머시너리'), I01596: species('골렘'), I01597: clan('마법학교'), I01598: species('좀비'), I01599: species('몬스터'),
   I01600: species('일루젼'), I01601: species('호드'), I01602: species('크리처'), I01603: clan('샌드'), I01604: clan('프리스트'),
   I01747: clan('갬블러'), I01748: species('엘레멘탈'), I01749: clan('뮬도다'), I01750: species('프로그'), I01751: clan('농트'),
@@ -260,7 +260,8 @@ export default {
   I01739: { on_equip: x => {
     if (!x.direct) return;
     const k = x.soul(x.self); let n = 0, left = Object.values(k.a).reduce((a, b) => a + b, 0);
-    for (const at in k.a) while (k.a[at] > 0 && left > 1) { k.a[at]--; k.t--; left--; n++; }
+    const min = x.upkeep(x.self) > 0 ? 0 : 1;   // 유지비가 있으면 유소울을 전부, 없으면 1개만 남김(원작)
+    for (const at in k.a) while (k.a[at] > 0 && left > min) { k.a[at]--; k.t--; left--; n++; }
     if (n) x.setSoul(x.self, k);
     const count = x.d(x.self).n === '다크트루퍼' ? x.empty(x.me) : n;
     if (count) x.make('어둠기사', 'empty', count);
