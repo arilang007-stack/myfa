@@ -755,4 +755,20 @@ P.M03472 = x => { const u = x.A.at(-1); if (u && !u.item) { x.equip(u, ['I01227'
 
 P.M03272 = x => { const L = x.B, n = L.length; if (!n) return; const t = L[(fSum(x, x.me) + lSum(x, x.foe) + fSum(x, x.foe)) % n], k = Math.floor(x.nlen(x.d(t)) / 2); if (x.handEmpty(x.foe)) x.handTo(t, x.foe); const F = x.B; if (F.length > 1) x.add([F[0]], { ap: -k, hp: -k }); if (F.length) x.add([F.at(-1)], { ap: -k, hp: -k }); };
 
+
+// ---------- 12-25 마법 다시 보기 ----------
+// 원시의힘: 원작은 HP를 아군 필드 유닛 1·2에게 주는 것으로 보이나 한 경우가 설명되지 않아 카드 글대로(애니멀 1)
+{ const f = P.M03793; P.M03793 = x => { f(x); const n = Math.max(0, ...x.A.filter(u => x.d(u).race === '애니멀').map(u => x.st(u, 'hp'))), u = x.A.find(u => (u.raceOv || x.d(u).race) === '애니멀'); if (u && n) x.add([u], { hp: n }); }; }
+// 재력과시: 앞에서부터 짝지어 코인 수(가장 많은 것)를 비교. 원작은 아군이 적을 때 상대와 같은 칸 번호의 아군을 멈춤(원작 그대로)
+P.M00616 = x => { const mc = u => Math.max(0, ...['ap', 'dp', 'hp'].map(k => x.coinN(u, k))), A = [...x.A], B = [...x.B]; for (let i = 0; i < Math.min(A.length, B.length); i++) { const a = mc(A[i]), b = mc(B[i]); if (a > b) stop([B[i]]); else if (a < b) { const u = x.me.field[B[i].slot]; if (u?.kind === 'U') stop([u]); } } };
+// 봉인의결계: 양쪽을 따로 처리(백필드가 꽉 찬 쪽만 무효), 바뀐 유닛 카드는 소각장으로
+P.M01571 = x => { for (const [Q, L] of [[x.foe, x.B], [x.me, x.A]]) { const u = L[0]; if (!x.A[0] && Q === x.me) continue; if (!u || Q.back.length >= x.S.opt.backfield) continue; const nm = { 암흑: '묘지', 불: '용암폭포', 물: '폭포', 숲: '요정의숲', 금속: '요새', 대지: '모래언덕', 빛: '창공' }[u.atOv || x.d(u).at]; if (!nm) continue; const c = u.card; if (u.item) Q.grave.push(u.item); Q.field[u.slot] = null; Q.grave.push(c); x.newLand(Q, nm); } };
+AFTER.M01776 = (x, old) => { const L = x.B.map(u => [u.card, u.card.id]), n = x.foe.back.length; old(x); if (x.foe.back.length > n) for (const [c, id] of L) if (!x.B.some(u => u.card === c)) { const i = x.foe.grave.lastIndexOf(c); if (i >= 0) x.foe.grave.splice(i, 1); x.foe.grave.push(newCard(x, id)); } };
+// 장인의수리: 소각한 핸드 유닛은 소각장에도 남지 않음
+AFTER.M02689 = (x, old) => { const G = x.me.grave, H = x.hands(x.me).slice(); old(x); for (const h of H) if (!x.hands(x.me).includes(h)) { const i = G.lastIndexOf(h); if (i >= 0) G.splice(i, 1); } };
+// 촌장의주술: 암흑이 섞인 듀얼유닛 1 AP/HP 영구+1, 듀얼아이템 1을 낀 유닛의 아이템 AP/HP+1
+AFTER.M03273 = (x, old) => { const dark = c => { const a = (c.costOv || cd(x, c).cost)?.a || {}; return Object.keys(a).filter(k => a[k] > 0).length >= 2 && a.암흑 > 0; }; const u = x.A.find(v => dark(v.card)), w = x.A.find(v => v.item && dark(v.item)), n = x.A.length; old(x); if (!n || !(x.A.length > n || u || w)) return; for (const v of [u, w]) if (v) x.addT([v], { ap: 1, hp: 1 }, 'permanent'); };
+// 영혼을판아이: 필드에 자리가 없으면 적 무소울도 늘지 않음
+AFTER.M00773 = (x, old) => { const N = x.foe.nextSoul, t = N.t, n = x.A.length; old(x); if (x.A.length <= n) N.t = t; };
+
 export default P;

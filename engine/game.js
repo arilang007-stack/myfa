@@ -453,14 +453,14 @@ function fireMagic(S, P, m) {
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
   summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id, o) => fxTransform(S, u, id, o), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
-// 효과 소환: 소환시 효과는 발동, 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
+// 효과 소환: 소환시 효과 없음(12-25 원작), 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
   if (P.field[slot]) return null;
   const u = makeUnit(S, P, o.card || { id, k: S.uid++, made: true }, slot); P.field[slot] = u;
   if (o.stun) u.acted = true;
   if (o.ncs) u.ncs = true;                                          // 마스터콜링으로 생긴 유닛: 소울 구성 전부 무소울(사용자 12-19)
   ev(S, { e: 'summon', p: P.i, id, slot, base: { ...u.base }, by: 'effect' });
-  if (!u.card.blank) runEffects(S, hooks(S), id, P.i, ['on_summon'], { self: u, src: id });
+  // 소환시 상태·효과는 핸드에서 직접 소환할 때만(12-25 원작 확인). 효과로 나온 유닛은 받지 않음
   return u;
 }
 // 교체: 같은 칸에 새 유닛(능력치·상태·기술은 새 카드 기준, 행동 여부 유지). 아이템은 없어짐 → 소각장(사용자 12-18)
