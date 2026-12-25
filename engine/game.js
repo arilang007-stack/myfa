@@ -586,15 +586,16 @@ function strike(S, P, s, Q, t, kind) {
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
   if (alive(S, s)) runSkills(S, H, s, t, AT, 'pre', fx);
   if (alive(S, s) && alive(S, t)) {
-    const ap = fx.power != null ? fx.power : stat(s, 'ap');
-    const atk = (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
-    const dp = fx.ignoreDp ? 0 : stat(t, 'dp');                 // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18). 마이너스 DP는 그만큼 더 아픔(12-23)
+    const ap = fx.o ? Math.trunc(((fx.power ?? stat(s, 'ap')) * fx.o.mul + Math.trunc(fx.o.div / 2)) / fx.o.div) : fx.power != null ? fx.power : stat(s, 'ap');
+    const K = fx.res, atk = K ? K.t.hp?.[0] === '-' ? K.t.hp[1] : 0 : (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
+    const dp = K ? 0 : fx.ignoreDp ? 0 : fx.o?.DP ?? stat(t, 'dp');                 // 일반 공격에서 DP는 깎이지 않고 매번 막음(12-18). 마이너스 DP는 그만큼 더 아픔(12-23)
     let hp;
     if (fx.staged) {                                            // 방체 단계별: DP부터 깎고 남은 만큼 HP
       const toDp = Math.min(dp, atk);
       if (toDp > 0 && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') { const before=stat(t,'dp');t.dpDmg = (t.dpDmg || 0) + toDp;fx.dpDmg=Math.max(0,before-stat(t,'dp')); }
       hp = atk - toDp;
     } else hp = Math.max(0, atk - dp);
+    if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     fx.through = atk > dp;
     hp = Math.max(0, hp - fx.reduce);
     if (atk <= 0 || hpProt(t)) hp = 0;                          // ★·▲ HP는 데미지로 줄지 않음
@@ -603,6 +604,7 @@ function strike(S, P, s, Q, t, kind) {
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
     ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
+    if (K?.end) K.end();
     runSkills(S, H, s, t, AT, 'post', fx);
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
   }
@@ -699,4 +701,4 @@ function soulCost(S) {
   enchantTick(S);
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
-export { hooks, fireMagic, fireEnchant, enchantDone };   // 점검 도구(engine/test/noop_*.mjs)용
+export { hooks, fireMagic, fireEnchant, enchantDone, strike };   // 점검 도구(engine/test/noop_*.mjs)용

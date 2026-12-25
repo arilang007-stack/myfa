@@ -1575,7 +1575,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const B12 = { ...T, WS: { n: '워터스포어', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, PS: { n: '치명독분사', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
       MS: mk('내특수', '휴먼', 2, 0, 9, '시험공격'), MN: mk('내일반', '휴먼', 2, 0, 9), ES: mk('적특수', '휴먼', 5, 3, 9, '시험공격'), EN: mk('적일반', '휴먼', 5, 3, 9),
       K1: mk('치명1', '휴먼', 2, 0, 9, '치명공격'), K2: mk('치명2', '휴먼', 2, 0, 9, '치명공격'), E3: mk('적3', '휴먼', 4, 3, 9),
-      SC: mk('사케크리에', '자이언트', 3, 0, 9, '자연의경고'), GG: mk('정원관리사', '페어리', 3, 0, 9, '클리브'), WK: mk('약한적', '휴먼', 1, 0, 1), NX: mk('다음적', '휴먼', 3, 3, 9), BX: mk('야수적', '야수', 3, 3, 9), FR: mk('마법개구리', '휴먼', 1, 0, 3),
+      SC: mk('사케크리에', '자이언트', 3, 0, 9, '자연의경고'), GG: mk('정원관리사', '페어리', 3, 0, 9, '클리브'), WK: mk('약한적', '휴먼', 1, 0, 1), NX: mk('다음적', '휴먼', 3, 3, 9), BX: { ...mk('야수적', '야수', 3, 3, 9), eq: ['야수'] }, FR: mk('마법개구리', '휴먼', 1, 0, 3),
       GH: mk('귀혼유닛', '휴먼', 1, 0, 5, null, '0 / 0 / +C3'), IT: { n: '귀혼부', t: 'I', lv: 1, cost: { a: {}, t: 1 } } };
     const FX = {
       WS: [['activated', '특수기술 보유 유닛 전체의 수만큼; AP는 0 미만으로 내려가지 않음', 'all_enemies', 'modify_stats', 'ap=-(아군+적군 필드 특수기술 보유 유닛 수);min_ap=0', 'n_turns:1', 'W1', '']],
@@ -3428,8 +3428,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   runSkills(S,H,u,x,['on_destroy'],null,{ap0:new Map(),lost:new Map()});
   eq('96 양측 낮은 레벨 유닛에 기술',[supported(r,'U'),z.gsk?.name,x.gsk?.name,y.gsk?.name],[true,'자폭공격','자폭공격',undefined]);
   const fx={ap0:new Map([[z,1]]),lost:new Map(),power:null,ignoreDp:false};
-  runSkills(S,H,z,x,['on_attack'],'pre',fx);eq('96 공격 전 합산, 아직 살아 있음',[supported(a,'U'),supported(b,'U'),fx.power,fx.ignoreDp,P.field[1]===z],[true,true,12,false,true]);
-  runSkills(S,H,z,x,['on_attack'],'post',fx);eq('96 고정 HP도 공격 후 소각장 이동',[P.field[1],P.grave.at(-1)===z.card,S.log.at(-2)?.why],[null,true,'effect']);
+  runSkills(S,H,z,x,['on_attack'],'pre',fx);eq('96 공격 전 합산, 아직 살아 있음(12-25 원작: AP에 DP+HP를 더하고 상대 DP를 뺌)',[supported(a,'U'),supported(b,'U'),fx.res.t.hp,P.field[1]===z],[true,true,['-',12-stat(x,'dp')],true]);
+  fx.res.end();eq('96 공격 후 자신 파괴',P.field[1]===z,false);
 }
 // 묶음 97: 그룹별 이름 수, 핸드 장착계열 수, 상태 중복 및 소속 방어.
 {
@@ -5404,8 +5404,9 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const unit = (id, owner, dp) => ({ kind: 'U', card: { id, k: owner + 1 }, slot: 0, owner, base: { ap: 4, dp, hp: 20 }, sym: { ap: '', dp: '', hp: '' }, coin: {}, mods: [], dmg: 0, acted: false, lv: 1, kills: 0 });
   const hit = dp => { const S = newGame({ cards: C, effects: FX, decks: [Array(40).fill('L00071'), Array(40).fill('L00071')], seed: 3 }); S.effects = FX;
     const a = unit(sb, 0, 0), t = unit('U00329', 1, dp); S.players[0].field[0] = a; S.players[1].field[0] = t;
-    runSkills(S, { ev: () => {}, stat, destroy: () => {} }, a, t, ['on_attack'], 'pre', { bonus: 0, reduce: 0, lost: new Map(), ap0: new Map([[a, 4]]), dp0: new Map([[t, dp]]) });
-    return stat(t, 'dp'); };
+    const fx = { bonus: 0, reduce: 0, lost: new Map(), ap0: new Map([[a, 4]]), dp0: new Map([[t, dp]]) };
+    runSkills(S, { ev: () => {}, stat, destroy: () => {} }, a, t, ['on_attack'], 'pre', fx);
+    return fx.res.t.dp ? fx.res.t.dp[1] : stat(t, 'dp'); };
   eq('방패파괴: 양수 DP는 0, 음수 DP는 그대로', [hit(3), hit(-2)], [0, -2]);
   const U = (lv, ap) => ({ lv, v: { ap, dp: 0, hp: 1 }, mods: [] });
   const A = [U(1, 1), U(1, 2)], B = [U(1, 2), U(1, 2)]; let dead = [];
@@ -5562,7 +5563,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   eq('솔생성은 AP 1 이상만, 속성+총 1', ['0 / 0 / 9', '2 / 0 / 9'].map(st => { const S = go('U00329', st, '0 / 0 / 9'); return S.log.filter(e => e.e === 'skill' && e.op === 'generate_soul').length; }), [0, 1]);
   eq('물구나무는 AP 1 이상만', hit(go('U01390', '0 / 0 / 9', '0 / 0 / 9')), 0);
   eq('연합공격은 자신을 세지 않음(타르칸·후우)', ['U06175', 'U07496'].map(id => hit(go(id, '5 / 0 / 9', '0 / 0 / 9'))), [5, 5]);
-  eq('리에네트 저주공격은 섀도우를 안 써도 발동', hit(go('U07790', '5 / 0 / 9', '4 / 2 / 9')), 5);
+  eq('리에네트 저주공격은 섀도우를 안 써도 발동(데미지는 저주 전 DP로, 12-25 원작)', hit(go('U07790', '5 / 0 / 9', '4 / 2 / 9')), 3);
   eq('순화능력은 데미지 뒤(은혜의신관·알프레드)', ['U08493', 'U06119'].map(id => hit(go(id, '5 / 0 / 20', '6 / 2 / 9'))), [3, 3]);
   eq('화염공격 DP 감소는 데미지 뒤(히드라·화염의악마)', ['U04696', 'U06121'].map(id => hit(go(id, '5 / 0 / 9', '0 / 2 / 9'))), [3, 3]);
   eq('하급중독공격은 데미지 뒤(케브에피)', hit(go('U06666', '5 / 0 / 9', '0 / 2 / 9')), 3);

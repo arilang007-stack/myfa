@@ -1,3 +1,4 @@
+import { ATK, DEF, KILL, mkK } from './skills_o.js';
 import { ARTIST } from './data/artist.js';
 import { CUSTOM } from './custom.js';
 import { affinityPartners } from './data/affinity-partners.js';
@@ -2130,10 +2131,38 @@ function ownSkill(S, u, side) {
   return !!code?.noSkill || !(S.effects[u.item.id] || []).some(r => T.includes(r[0]));
 }
 
+// 원작식 기술(skills_o.js): 지금 가진 공격(방어)기술 이름이 표에 있으면 카드 행 대신 원작 계산식으로. 데미지 앞 단계에서 한 번만 실행
+export function skillName(S, u, atk) {
+  if (u.sealed || u.st?.some(s => s.name === '망각')) return '일반공격';
+  const g = u.gsk; if (g && (g.both || !!g.atk === atk) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return g.from ? null : g.name;
+  if (!ownSkill(S, u, atk ? 'atk' : 'def') || u.absorbed || u.xsk?.length) return null;
+  const c = S.cards[u.skillCard || u.card.id], p = String(c.sk || '').split('/').map(s => s.trim());
+  if (p.length === 2) return p[atk ? 0 : 1];
+  if (p.length !== 1) return null;
+  if (!(p[0] in ATK && p[0] in DEF)) return p[0];
+  return (S.effects[c.id || u.skillCard || u.card.id] || []).some(r => (atk ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy']).includes(r[0])) ? p[0] : null;
+}
+// 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
+function skillFn(S, u, atk) {
+  const name = skillName(S, u, atk), T = atk ? ATK : DEF, id = u.skillCard || u.card.id; if (!name) return null;
+  const g = u.gsk, granted = g && (g.both || !!g.atk === atk);
+  return !granted && !u.sealed && T[id] || T[name] || null;
+}
+function originalSkill(S, H, me, foe, atk, phase, fx) {
+  if (!foe || !S.effects) return false;
+  const f = skillFn(S, me, atk); if (!f) return false;
+  if (!atk && (me.noDef || me.noAbility)) return false;
+  if (phase !== 'pre') return true;
+  const id = me.skillCard || me.card.id;
+  unitCustom(S, H, id, me.owner, x => { const k = mkK(x, fx, atk); f(k); if (atk) fx.res = k; else if (k.dp0 != null) fx.o.DP = k.dp0; }, { self: me, other: foe, fx, ap: H.stat(me, 'ap'), src: id, sourceCard: me.card });
+  return true;
+}
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
 export function runSkills(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
+  if (triggers.includes('on_attack') || triggers.includes('on_defend')) { const r = originalSkill(S, H, me, foe, triggers.includes('on_attack'), phase, fx); if (r) return; }
+  if (triggers.includes('on_kill') && S.effects) { const f = skillFn(S, me, true); if (f && !KILL.has(f)) return; }
   if (me.noDef && triggers.some(t => t === 'on_defend' || t === 'on_damaged' || t === 'on_destroy')) return;          // R1: 방어기술만 제거된 유닛
   const pre = phase === 'seal' && triggers.includes('on_attack') && !me.sealed && !me.noAbility && CUSTOM[me.card.id]?.preAttack;   // R1: 공격 직전에 기술을 바꾸는 카드
   if (pre) unitCustom(S, H, me.card.id, me.owner, pre, { self: me, other: foe, fx, src: me.card.id });
