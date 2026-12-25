@@ -532,7 +532,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       act(S, { t: 'ready' }); put(S, 1, 'BS', 0);
       eq('상대 준비 차례에는 내 섀도우 없음', legalActions(S).some(a => a.t === 'shadow' && S.players[1].field[a.slot] !== S.players[1].field[0]), false);
       act(S, { t: 'ready' });
-      eq('줄어든 유지비로 소울코스트', S.log.filter(e => e.e === 'upkeep' && e.p === 0).at(-1).up, 0);   // 소환한 턴이라 0
+      eq('줄어든 유지비로 소울코스트', S.log.filter(e => e.e === 'upkeep' && e.p === 0).at(-1).up, 1);   // 소환한 턴 끝에도 냄(12-25 사용자)
       // 다음 턴: 연속 사용 수 초기화(● 하나로 다시)
       eq('다음 턴 연속 사용 초기화', P.field[0] ? P.field[0].shUse : null, {}); }
     { const S = mk(); put(S, 0, 'SH', 0); act(S, { t: 'ready' }); put(S, 1, 'SH', 0); S.players[1].soul = { a: { 암흑: 3 }, t: 9 };

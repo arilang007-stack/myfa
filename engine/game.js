@@ -673,7 +673,7 @@ function soulCost(S) {
   for (const i of [S.attacker, other(S.attacker)]) {
     const P = S.players[i];
     let up = 0;
-    for (const u of P.field) if (u && u.kind === 'U' && u.summonTurn < S.turn /* 소환한 턴엔 유지비 없음(12-18) */) up += u.upFree ? 0 : upkeepOf(S, u) * (S.upDouble === S.turn ? 2 : 1);   // 3-90: 그 턴의 유지비 면제·2배
+    for (const u of P.field) if (u && u.kind === 'U') /* 소환한 턴 끝에도 냄(12-25 사용자, 원작) */ up += u.upFree ? 0 : upkeepOf(S, u) * (S.upDouble === S.turn ? 2 : 1);   // 3-90: 그 턴의 유지비 면제·2배
     for (const u of P.field) if (u) delete u.upFree;
     if (!P.nextAll) secondBoost(S, P, hooks(S));                                   // 2차 강화능력: 들어오는 소울에 더함
     const before = new Set(S.players.flatMap(q => q.field.flatMap(u => u?.mods || [])));
