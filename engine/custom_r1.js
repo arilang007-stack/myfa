@@ -176,7 +176,7 @@ hz('06071', { hero: x => watchTurn(x, 'U06071'), watch: (x, card, caster) => { c
 hz('06072', { hero: x => watchTurn(x, 'U06072'), watch: (x, card, caster) => { x.S.players[caster].grave.push(made(x, card.id)); return false; } });
 // 혼돈의악마: 핸드 불속성 공격턴 마법 1 → 방어턴, 레벨 -1
 hz('06073', { hero: x => {
-  const h = hcards(x.me).find(h => { const d = x.card(h); return d.t === 'M' && d.at === '불' && (h.tmOv || d.tm) === '공격'; });
+  const h = hcards(x.me).find(h => { const d = x.card(h); return d.t === 'M' && (h.tmOv || d.tm) === '공격'; });   // 원작은 속성을 보지 않음
   if (!h) return;
   const c = x.cardAt(h.id, Math.max(0, lvOf(x, h) - 1)); Object.assign(h, { tmOv: '방어', lvOv: c.lvOv, costOv: c.costOv });
 } });
@@ -322,7 +322,7 @@ full('08564 08672', {
     if (n) { x.add(T, all(-n)); x.slay(T); }
     if (T.every(u => x.live(u))) { const i = x.foe.hand.findIndex(Boolean); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }
   },
-  shadow: [x => { const t = x.A[0]; if (!t) return false; for (const k of ['raceOv', 'affOv']) t.card[k] = t[k] = '없음'; x.grant([t], '기술봉쇄'); x.set([t], { ap: 7, dp: 1, hp: 1 }); x.symbol([t], '★'); dropShadows(x, x.self); }],
+  shadow: [x => { const t = x.A[0]; if (!t) return false; for (const k of ['raceOv', 'affOv']) t.card[k] = t[k] = '없음'; x.grant([t], '기술봉쇄'); x.symOp([t], 'remove_symbol', 'symbol=▼,★,▲'); x.set([t], { ap: 7, dp: 1, hp: 1 }); x.symbol([t], '★'); dropShadows(x, x.self); }],
 });
 
 // ======================= 소울테이밍 =======================
@@ -716,7 +716,7 @@ full('08149', {
   on_summon: x => { const k = maxProd(x); if (!k) return; colorSelf(x); const c = x.self.card; c.costOv = { a: { [k]: 1 }, t: costOfC(x, c).t }; },   // NCS1 → 그 속성 유소울 1
   shadow: [
     x => { const t = units(x.foe).find(u => (x.d(u).dp || 0) >= 100 && !x.has(u, '중급망각')); if (!t) return false; x.status([t], '중급망각', 2); },
-    x => { x.addOwn([x.self], '사일런트'); x.self.lv += 4; x.addT([x.self], AH(4), 'permanent'); dropShadows(x, x.self); },
+    x => { x.addOwn([x.self], '사일런트'); x.self.lv += 4; x.self.upNcs = true; x.addT([x.self], AH(4), 'permanent'); dropShadows(x, x.self); },
   ],
   skills: { 사일런트: silent },
 });

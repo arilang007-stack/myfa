@@ -70,7 +70,7 @@ P.U05290 = { shadow: [shiftUpkeep, discardByLevel('글래스소드', '트윙클�
 
 // ---------- 할로윈 ----------
 // 매혹능력(방어기술): 자신 파괴시 파괴시킨 유닛으로 자신 핸드 유닛1 교체(소울은 원래 핸드 카드 것)
-const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true; };
+const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); if (h.id === id) x.me.grave.push({ id, k: x.S.uid++, made: true }); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true; };
 P.U05321 = { shadow: [x => x.grantOwn([x.self], '매혹능력', false)], skills: { 매혹능력: { on_destroy: charm } } };
 // 밴딩어택: AP1 이상 공격시 자신과 종족이 같은 아군 핸드·필드 유닛(자신 제외) AP/HP+1
 const banding = x => { if (x.ap < 1) return; const r = x.d(x.self).race; if (!r || r === '없음') return; x.add(others(x).filter(u => x.d(u).race === r), { ap: 1, hp: 1 }); x.handMod(x.me, d => d.t === 'U' && d.race === r, { ap: 1, hp: 1 }); };
@@ -102,12 +102,13 @@ const frontSummon = (x, id) => { const u = x.summonAt(id, 'last'); if (u) x.toFr
 P.U06077 = { hero: x => { const L = x.me.back[0]; if (!L) return; L.id = x.idOf('지배자의숲', 'L'); x.dropLands(x.me, () => false, 0); } };
 P.U06078 = { hero: x => x.grantOwn(x.A.filter(u => at(x, u) === '숲'), '전략적은폐', false), skills: { 전략적은폐: { on_destroy: x => { x.me.deck.unshift({ id: x.self.card.id, k: x.S.uid++, made: true }); } } } };
 P.U06079 = { hero: x => { const u = x.A[0], h = x.me.hand.find(h => h && x.card(h).t === 'I' && x.card(h).at === '금속'); if (u && h) x.equip(u, h.id); } };
-P.U06084 = { hero: x => { const G = x.me.grave; let i = -1; for (let j = G.length - 1; j >= 0; j--) { const c = G[j]; if (x.card(c).t === 'U' && !(c.costOv && !Object.values(c.costOv.a || {}).some(n => n > 0))) { i = j; break; } } if (i < 0 || x.me.field.every(Boolean)) return; const card = G[i], n = Object.values((card.costOv || x.card(card).cost)?.a || {}).reduce((a, v) => a + v, 0); if ((x.me.soul.a.빛 || 0) < n) return; x.me.soul.a.빛 = (x.me.soul.a.빛 || 0) - n; x.me.soul.t -= n; G.splice(i, 1); frontSummon(x, card.id); x.me.nextSoul.t -= 1; } };
+// 빛 소울로 낼 수 있는(유소울 수만큼) 소각장 맨 위 유닛. 필드가 꽉 차도 소울은 내고 카드는 사라짐(원작)
+P.U06084 = { hero: x => { const G = x.me.grave, need = c => Object.values((c.costOv || x.card(c).cost)?.a || {}).reduce((a, v) => a + v, 0), have = x.me.soul.a.빛 || 0; const i = G.findLastIndex(c => x.card(c).t === 'U' && need(c) > 0 && need(c) <= have && need(c) <= x.me.soul.t); if (i < 0) return; const card = G[i], n = need(card); x.me.soul.a.빛 = have - n; x.me.soul.t -= n; G.splice(i, 1); if (!x.me.field.every(Boolean)) frontSummon(x, card.id); x.me.nextSoul.t -= 1; } };
 P.U06107 = { hero: x => { const L = x.me.back.find(c => ['불지옥의계곡', '불지옥'].includes(x.card(c).n)); if (L) x.swapLand(x.me, x.card(L).n, '유라카의불산'); } };
 // 핸드 유닛을 소환 소울·레벨은 그대로 두고 다른 카드로
-const keepSoul = (x, h, id) => { const d = x.card(h); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = id; h.made = true; delete h.hm; };
+const keepSoul = (x, h, id) => { const d = x.card(h); if (h.id === id) x.me.grave.push({ id, k: x.S.uid++, made: true }); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = id; h.made = true; delete h.hm; };
 P.U06111 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (h) keepSoul(x, h, 'U00162'); } };
-P.U06112 = { hero: x => { const L = x.me.hand.filter(h => h && x.card(h).t === 'U'); for (const h of L) h.affOv = '트윙클'; ['프링콘', '게르던'].forEach((name, i) => { const h = L[i], id = x.idOf(name, 'U'); if (h && id) { for (const k of ['hm', 'affOv', 'costOv', 'lvOv', 'lvPerm', 'gsk']) delete h[k]; h.id = id; h.made = true; } }); } };
+P.U06112 = { hero: x => { const L = x.me.hand.filter(h => h && x.card(h).t === 'U'); for (const h of L) h.affOv = '트윙클'; ['프링콘', '게르던'].forEach((name, i) => { const h = L[i], id = x.idOf(name, 'U'); if (h && id) { if (h.id === id) x.me.grave.push({ id, k: x.S.uid++, made: true }); for (const k of ['hm', 'affOv', 'costOv', 'lvOv', 'lvPerm', 'gsk']) delete h[k]; h.id = id; h.made = true; } }); } };
 
 // ---------- 전체 -1 섀도우오라 계열 ----------
 const allMinus = x => x.add(x.B, { ap: -1, dp: -1 });
@@ -146,12 +147,13 @@ P.U06353 = { hero: x => put(x, landCount(x, d => d.at === '암흑') % 2 ? '사�
 P.U06354 = { hero: x => { const k = x.attrKinds(); if (x.pureSoul('불')) put(x, '파이어볼'); else if (k === 0 || k >= 2) put(x, '더블파이어'); } };
 P.U06355 = { hero: x => { const n = Math.ceil(x.back(x.me, '물의근원지') / 2); if (n) x.add(x.A.slice(0, 1), { dp: n }); put(x, '프로즌커터'); } };
 P.U06356 = { hero: x => { const c = burnHand(x); if (c) put(x, '비스트그루핑', c.lv <= 4 ? 1 : c.lv <= 7 ? 2 : 3); } };
-P.U06357 = { hero: x => { const c = burnHand(x); if (!c) return; const t = c.d.t; put(x, '소드맨', t === 'U' || t === 'M' ? 2 : 1); if (t === 'I' || t === 'E') put(x, '포위공격'); } };
-P.U06358 = { hero: x => { const L = x.B; if (L.length === 1) L[0].upd = (L[0].upd || 0) + 2; else if (L.length) for (const u of [L[0], L.at(-1)]) u.upd = (u.upd || 0) + 1; put(x, '사막의갈증'); } };
+P.U06357 = { hero: x => { const c = burnHand(x); if (!c) return; const t = c.d.t; if (t === 'I' || t === 'E') put(x, '포위공격'); put(x, '소드맨', t === 'U' || t === 'M' ? 2 : 1); } };
+const heavier = (u, n) => { u.upd = (u.upd || 0) + n; u.lv += n; if (u.soulOv) u.soulOv = { a: { ...u.soulOv.a }, t: u.soulOv.t + n }; else u.neutralAdd = (u.neutralAdd || 0) + n; };   // 무소울 +n(유지비·레벨 함께)
+P.U06358 = { hero: x => { const L = x.B; if (L.length === 1) heavier(L[0], 2); else if (L.length) for (const u of [L[0], L.at(-1)]) heavier(u, 1); put(x, '사막의갈증'); } };
 P.U06359 = { hero: x => { const n = x.hand(x.me).length, e = x.handEmpty(x.me); if (n >= e) put(x, '천상의힘부여'); if (e >= n) put(x, '홀리힐'); } };
 
 // ---------- 히어로: 소각장 1 소각 → 핸드에 마법 생성 ----------
-const graveHero = (f, name) => x => { if (x.handEmpty(x.me) < 1 || !x.burn(x.me, d => d.t === 'U' && f(d), 1)) return; x.give(x.me, name); };
+const graveHero = (f, name) => x => { if (!x.burn(x.me, d => d.t === 'U' && f(d), 1) || x.handEmpty(x.me) < 1) return; x.give(x.me, name); };
 P.U06417 = { hero: graveHero(d => d.race === '스켈톤', '스켈톤그로잉') };
 P.U06418 = { hero: graveHero(d => d.aff === '로그', '암살독구매') };
 P.U06419 = { hero: graveHero(d => d.race === '터틀', '범핑터틀') };
@@ -184,10 +186,10 @@ P.U06472 = {
 };
 
 // ---------- 히어로(루나틱 카드 글) ----------
-P.U06495 = { hero: x => { if (!x.B.length) return; const top = x.B.reduce((m, u) => x.raw(u, 'ap') > x.raw(m, 'ap') ? u : m); x.status([top], '열사', 3); x.grantOwn(x.A.slice(0, 1), '환상폭발', false); }, skills: { 환상폭발: { on_destroy: x => { if (x.killer?.st?.length) x.kill([x.killer]); } } } };
+P.U06495 = { hero: x => { if (!x.B.length) return; const top = x.B.reduce((m, u) => x.raw(u, 'ap') > x.raw(m, 'ap') ? u : m); x.status([top], '열사', 3); x.toNeutral(top); x.grantOwn(x.A.slice(0, 1), '환상폭발', false); }, skills: { 환상폭발: { on_destroy: x => { if (x.killer?.st?.length) x.kill([x.killer]); } } } };
 P.U06514 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'), C = x.S.cards, id = Object.keys(C).find(k => C[k].n === '티니아' && C[k].rk === 'N'); if (h && id) keepSoul(x, h, id); } };
 P.U06606 = { hero: x => { const id = x.idOf('파이어링', 'M'); const a = x.me.hand.findIndex(Boolean); if (a >= 0) x.setHand(x.me, a, x.cardAt(id, 2, true)); const b = x.foe.hand.findIndex(h => h && x.card(h).t !== 'L'); if (b >= 0) x.setHand(x.foe, b, x.cardAt(id, 5, true)); } };
-P.U06608 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const sk = x.card(h).sk || '일반공격'; x.status(x.B.filter(u => x.skill(u) === sk).slice(0, 1), '폴리모프', 2); } };
+P.U06608 = { hero: x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const k = e => [...(e || [])].sort().join(), q = k(x.hd(h).eq); x.status(x.B.filter(u => k(u.eqOv || x.d(u).eq) === q).slice(0, 1), '폴리모프', 2); } };
 const ncsSwap = (x, f, name, t) => { const i = x.foe.hand.findIndex(h => h && f(x.card(h))), id = x.idOf(name, t); if (i >= 0 && id) x.setHand(x.foe, i, x.cardAt(id, x.S.cards[id].lv || 0, true)); };
 P.U06610 = { hero: x => { const zero = x.me.lp <= 0; ncsSwap(x, d => d.t === 'M' && d.n !== '모래지옥', '모래지옥', 'M'); if (zero) ncsSwap(x, d => d.t === 'U' && d.n !== '샌드스토커', '샌드스토커', 'U'); } };
 P.U06611 = { hero: x => { const before = new Set(x.me.field); x.make('위스프', 'empty', 2); x.status(x.me.field.filter(u => u && !before.has(u)), '중급강화', 1); } };
@@ -402,7 +404,6 @@ P.U07202 = {
   shadow: [copyKin],
 };
 P.U07029 = { hero: P.U06111.hero };
-for (const [id, name, a] of [['07203', '바아에크', '암흑'], ['07204', '라테스루프', '불'], ['07205', '오네스텔레', '물'], ['07206', '란', '숲'], ['07207', '휘스비', '금속'], ['07208', '쿠바르', '대지'], ['07209', '데레핀', '빛']]) reg(id, { hero: x => { x.summonAt('U' + id, 'empty'); const h = x.me.hand.find(h => h && x.card(h).at === a && (h.lvOv ?? x.card(h).lv) >= 4); if (h) { h.lvOv = (h.lvOv ?? x.card(h).lv) - 1; h.lvPerm = true; } } });
 
 P.U07794 = { on_attack: x => { if (x.other && x.other.lv >= x.self.lv) x.add([x.self], { ap: 1 }); }, shadow: [apRise, focus] };
 

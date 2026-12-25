@@ -119,6 +119,7 @@ const LAND_AT = { U07203: '암흑', U07204: '불', U07205: '물', U07206: '숲',
 for (const id of Object.keys(LANDS)) put(id, {
   on_defend: x => { const h = x.me.hero?.find(h => h.n === LANDS[id] + '랜드'); if (!h || h.c < 2) return; h.c -= 2; x.S.log.push({ e: 'heroPoint', p: x.me.i, name: h.n, c: h.c }); x.self.upd = (x.self.upd || 0) + 1; x.addT([x.self], { ap: 3, hp: 3 }, 'permanent'); },
   hero: x => {
+    if (x.me.field.every(Boolean)) return;   // 자리가 없으면 레벨도 줄지 않음(원작)
     x.summonAt(id, 'empty');
     const c = x.me.hand.find(c => c && x.card(c).at === LAND_AT[id] && (c.lvOv ?? x.card(c).lv) >= 4); if (!c) return;
     const k = c.costOv || x.card(c).cost || { a: {}, t: 0 }, cost = { a: { ...k.a }, t: k.t };   // 비용이 없는 카드도 있음

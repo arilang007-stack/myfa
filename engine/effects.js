@@ -402,6 +402,13 @@ const AP1_ROWS = new Set(['X00076', 'X00036', 'X00077', 'X00086', 'X00080', 'X09
 // 마법이 '다음 위치'에 만드는 카드의 칸: 마법 바로 다음(여러 장이면 만든 순서대로), 뒤 카드는 한 칸씩 밀림. 자리가 없으면 -1 (12-25 원작 확인)
 function compactSide(F) { let k = 0; for (let i = 0; i < F.length; i++) if (F[i]) { const u = F[i]; F[i] = null; F[k] = u; u.slot = k++; } }
 function nextSlot(S, ctx, side, F) {
+  const sr = S.shadowRun;   // 섀도우의 '다음 위치'도 자신 바로 뒤에 끼워 넣음(원작)
+  if (sr && !S.castM) {
+    if (side !== sr.u.owner) return F.findIndex((x, j) => !x && j > (ctx.mslot ?? -1));
+    if (F.every(Boolean)) return -1;
+    compactSide(F); const m = F.filter(Boolean).length, to = Math.min((F.indexOf(sr.u) < 0 ? sr.slot : sr.u.slot) + 1 + sr.made, m);
+    for (let i = m; i > to; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[to] = null; sr.made++; return to;
+  }
   const b = castSlot(S, ctx); if (!S.castM || b == null || side !== S.castM.owner) return F.findIndex((x, j) => !x && j > (b ?? -1));
   const at = b + 1 + (S.castMade || 0), end = F.findIndex((x, i) => !x && i >= Math.min(at, F.filter(Boolean).length)); if (end < 0) return -1;
   const to = Math.min(at, end); for (let i = end; i > to; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }
@@ -3315,6 +3322,10 @@ function createCard(S, H, owner, target, value, ctx) {
     H.summon(P, id, at, { stun: /행동불능/.test(value) || inherit, ncs: !!pool });
     return 1;
   }
+  else if (S.shadowRun && !S.castM && S.shadowRun.u.owner === owner) slot = nextSlot(S, ctx, owner, F);
+  else if (ctx.self && ctx.self.owner === owner && F[ctx.self.slot] === ctx.self) {   // 유닛 효과의 '다음 위치'도 자신 바로 뒤에 끼워 넣음(원작)
+    if (F.every(Boolean)) slot = -1; else { compactSide(F); const m = F.filter(Boolean).length; slot = Math.min(ctx.self.slot + 1 + (ctx.nextMade || 0), m); for (let i = m; i > slot; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[slot] = null; ctx.nextMade = (ctx.nextMade || 0) + 1; }
+  }
   else { const me = ctx.self && ctx.self.owner === owner ? ctx.self.slot : -1; slot = F.findIndex((x, i) => !x && i > me); }
   if (slot < 0 || !id) return 0;
   H.summon(P, id, slot, { stun: /행동불능/.test(value), ncs: !!pool });
@@ -3471,7 +3482,8 @@ export function shadowOpen(S, u, k) {
   return true;
 }
 // 섀도우 실행: 그 섀도우의 행만, 자신 = 섀도우를 가진 유닛
-export function useShadow(S, H, u, k) {
+export function useShadow(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; const sr = S.shadowRun; S.shadowRun = { u: a[1], slot: a[1].slot, made: 0 }; try { return useShadow0(S, ...a); } finally { S.shadowRun = sr; if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
+function useShadow0(S, H, u, k) {
   const sh = shadowsOf(S, u)[k];
   u.shUse = u.shUse || {}; u.shUse[k] = (u.shUse[k] || 0) + 1;
   if (sh.once) (u.shGone = u.shGone || []).push(k);
@@ -3518,7 +3530,8 @@ export function heroPoint(S, H, owner, value, cardId, cond) {
   h.c = Math.max(0, h.c + a.n);
   H.ev({ e: 'heroPoint', p: owner, name, c: h.c });
 }
-export function useHero(S, H, owner, k) {
+export function useHero(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return useHero0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }   // 유지비·레벨, 교체된 카드 뒷정리(마법과 같음)
+function useHero0(S, H, owner, k) {
   const h = S.players[owner].hero[k];
   h.c = 0;                                                         // 쓰면 카운터 0(12-18 확정)
   H.ev({ e: 'hero', p: owner, name: h.n, id: h.card });
@@ -3568,8 +3581,16 @@ for (const [n, a, b] of [['다크아레아', '스컬시티', '해골도시'], ['
   ['포레스아레아', '숲의안식처', '세계수의그늘'], ['메탈아레아', '초복합연구실', '이동식연구소'], ['어스아레아', '지나간자리', '솟아난호수'], ['홀리아레아', '클라우드시티', '구름도시']])
   HERO_FX[n] = { need: 3, run: (S, H, o) => {
     const P = S.players[o], i = P.back.findIndex(L => S.cards[L.id].n === a), to = byName(S, b, 'L');
-    if (P.lp < 1 || i < 0 || !to) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
-    P.lp -= 1; P.back[i] = { id: to, k: S.uid++, made: true }; H.ev({ e: 'terrainChange', p: o, from: a, to: b });
+    if (P.lp < 1 || !to) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
+    P.lp -= 1; if (i < 0) { H.ev({ e: 'heroFail', p: o, name: n }); return; }   // LP는 바꿀 지형이 없어도 줄어듦(원작)
+    P.back[i] = { id: to, k: S.uid++, made: true }; H.ev({ e: 'terrainChange', p: o, from: a, to: b });
+  } };
+// 서머닝 계열(2카운터): 정해진 N랭크 유닛을 AP/HP 영구 +1로 필드 맨 뒤에
+for (const [n, id] of [['다크서머닝', 'U05324'], ['파이어서머닝', 'U05325'], ['워터서머닝', 'U05326'], ['포레스서머닝', 'U05327'], ['포레스트서머닝', 'U05327'], ['메탈서머닝', 'U05328'], ['어스서머닝', 'U05329'], ['세인트서머닝', 'U05330']])
+  HERO_FX[n] = { need: 2, run: (S, H, o) => {
+    const F = S.players[o].field, i = F.findLastIndex(Boolean) + 1; if (F.every(Boolean)) { H.ev({ e: 'heroFail', p: o, name: n }); return; }
+    compactSide(F); const at = Math.min(i, F.filter(Boolean).length); H.summon(S.players[o], id, at, {}); const u = F[at];
+    if (u) for (const s of ['ap', 'hp']) u.mods.push({ s, d: 1, until: 'perm', src: 'hero' });
   } };
 // 포레스켄드풀(1카운터, 12-18 사용자): 적 핸드 마법 카드 전체 무소울 1 증가(그 카드가 핸드에 있는 동안 계속)
 HERO_FX.포레스켄드풀 = { need: 1, run: (S, H, o) => {

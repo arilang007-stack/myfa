@@ -58,6 +58,7 @@ import CUSTOM_S2 from './custom_s2.js';
 import CUSTOM_FU2 from './custom_fu2.js';
 import CUSTOM_FO from './custom_fo.js';
 import CUSTOM_IO from './custom_io.js';
+import { SHADOW, STATES } from './custom_sh.js';
 import CUSTOM_FU1 from './custom_fu1.js';
 import CUSTOM_FM1 from './custom_fm1.js';
 import CUSTOM_FM2 from './custom_fm2.js';
@@ -819,6 +820,8 @@ for (const [k, v] of Object.entries(CUSTOM_IO)) CUSTOM[k] = { ...(typeof CUSTOM[
 delete CUSTOM.E00511.states;
 for (const [k, f] of Object.entries(AFTER_E)) { const old = CUSTOM[k]?.on; if (!old) throw new Error('AFTER ' + k); CUSTOM[k] = { ...CUSTOM[k], on: x => f(x, old) }; }
 for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
+for (const [id, o] of Object.entries(SHADOW)) { const L = [...(CUSTOM[id]?.shadow || [])]; for (const [k, f] of Object.entries(o)) L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
+for (const [id, o] of Object.entries(STATES)) CUSTOM[id] = { ...CUSTOM[id], states: { ...CUSTOM[id]?.states, ...o } };
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };
 { const f = CUSTOM.U08206.on_soul_cost; CUSTOM.U08206 = { ...CUSTOM.U08206, on_soul_cost: undefined, on_status_start: x => (x.stName === '켄드제압' ? void f(x) : false) }; }   // 켄드제압: 걸 때 바로 한 번 포함 3번
 for (const [ids, f] of [[FORBID_ALL, forbidAll], [FORBID_ENH, forbidEnh]]) for (const id of ids.split(' ')) { const old = CUSTOM[id]?.on_status_start; CUSTOM[id] = { ...(CUSTOM[id] || {}), on_status_start: x => (x.stName === '포비든소울' ? f(x) : old ? old(x) : false) }; }
