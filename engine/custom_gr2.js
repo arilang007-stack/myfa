@@ -230,9 +230,10 @@ const GEMS = { 토파즈: ['free', 'common'], 사파이어: ['uncommon'], 에메
 M.M03254 = act(x => { const ok = d => d.aff === '브로커' || d.aff === '콜렉터'; if (!x.A.length || !x.A.every(u => ok(x.d(u)))) return;
   const sp = u => { const n = u.item && cd(x, u.item).n; return !!n && (/SP$/i.test(n) || n in GEMS); };
   x.add(x.B.filter(u => u.item), { ap: -5, hp: -5 }); x.add(x.A.filter(sp), { ap: 5, hp: 5 });
+  const num = c => (/^[LUIME]\d{5}$/.test(c?.id) ? 'LUIME'.indexOf(c.id[0]) * 100000 + +c.id.slice(1) : 0); let took = false;
   for (const u of x.B.filter(v => !v.item)) { if (!x.live(u)) continue;
-    const name = pick(x, Object.keys(GEMS)), id = x.idOf(name, 'I'); x.equip(u, id); const it = u.item;
-    if (!it || !G(u, ...GEMS[name]) || !x.handEmpty(x.me)) continue;
+    const n = x.hands(x.me).length + num(u.card) + x.foe.field.reduce((t, v) => t + (v && v.kind !== 'X' ? num(v.card) : 0), 0), name = Object.keys(GEMS)[n % 6], id = x.idOf(name, 'I'); x.equip(u, id); const it = u.item;
+    if (!it || took || !G(u, ...GEMS[name]) || !x.handEmpty(x.me)) continue; took = true;   // 보석은 정해진 식, 데려오는 것은 한 장만(원작)
     const c = u.card, cost = c.costOv || cd(x, c).cost || { t: u.lv };
     x.foe.field[u.slot] = null; c.gear = id; c.affOv = '브로커'; c.costOv = { a: {}, t: cost.t }; x.addHand(x.me, c); x.toBack([]); } });
 

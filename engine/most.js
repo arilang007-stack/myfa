@@ -3,7 +3,7 @@ const RACE = '골렘 독 뱀파이어 일루젼 휴먼 엔젤 크리처 놀 버�
 const AFF = '조커 루나틱 노블 나이트 네크로멘서 비슐로 농트 드루이드 레인져 로드 리더 리빙 리퍼 마법학교 그레미어 머시너리 다크로어 모르토카 연합국 샌디언 뮬도다 미스트캐슬 크룩스교국 버서커 브로커 블라토브 빛바람용병단 사막왕국 산타클로스 샌드 샤른토 샤먼 서번트 세알요새 세일러 소드맨 솔져 스컬윙 스콜라 아스크긴 스토커 스튜던트 로그 아르슬만 아베마할즈 아처 어드바이저 북쪽바다 에카마엘 엔지니어 워리어 위자드 위치 이레제 칭고르 콜렉터 남쪽바다 클레릭 클레제스츄악 테이머 트레져헌터 트윙클 파소에 프리스트 마르힐라 에쿠보브 플레어 플로에모크 파이레트 카핀 헌터 헬시리온 가드 갬블러 길단 혼고에 라티노반 위나라 촉나라 오나라 군웅 폴라베어스 캐논슈터즈'.split(' ');
 export function mostOf(defs, f, strict) {   // strict: 같은 수가 있으면 안 됨
   const hit = defs.find(f); if (!hit) return false;
-  const all = v => k => defs.every(d => (d[k] === v(k)) === !!f(d)), k = all(q => hit[q])('aff') && AFF.includes(hit.aff) ? 'aff' : 'race', O = k === 'aff' ? AFF : RACE;
+  const all = v => k => defs.every(d => (d[k] === v(k)) === !!f(d)), src = String(f), k = /\.aff\b/.test(src) && !/\.race\b/.test(src) ? 'aff' : /\.race\b/.test(src) && !/\.aff\b/.test(src) ? 'race' : all(q => hit[q])('aff') && AFF.includes(hit.aff) ? 'aff' : 'race', O = k === 'aff' ? AFF : RACE;
   const C = {}; for (const d of defs) if (d[k] && d[k] !== '없음') C[d[k]] = (C[d[k]] || 0) + 1;
   const no = v => (O.indexOf(v) < 0 ? 999 : O.indexOf(v));
   if (strict && Object.values(C).filter(n => n === C[hit[k]]).length > 1) return false;

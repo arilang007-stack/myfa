@@ -23,7 +23,7 @@ P.M03057 = x => {
   const s = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(x.prod(L).a || {})) if (v > 0) s[k] = (s[k] || 0) + v;
   const top = Math.max(0, ...Object.values(s)), k = Object.keys(s).filter(a => s[a] === top);
   const u = x.summonAt(!k.length ? 'U06507' : k.length >= 3 ? 'U06506' : k.length === 2 ? 'U06505' : BANG[k[0]], 'next');
-  if (u && x.B.length >= 2 && (x.card(u.card).up || 0) + (u.upd || 0) > 0) u.upd = (u.upd || 0) - 1;
+  if (u && x.B.length >= 2 && (x.card(u.card).up || 0) + (u.upd || 0) > 0) { u.upd = (u.upd || 0) - 1; u.lv -= 1; }
 };
 
 // 일곱검의주인: 25종 중 하나 장착(있던 아이템은 소각장). 이번 공격 데미지에는 새 아이템 수치가 들어가지 않음

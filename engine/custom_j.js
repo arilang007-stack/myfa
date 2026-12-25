@@ -413,7 +413,7 @@ Object.assign(P_, {
   M03502: x => { const g = u => x.d(u).aff === '길단'; if (x.A.length < 2 || !g(x.A[0]) || !g(x.A.at(-1))) return; const L = x.B.slice(0, ceil2(x.A.filter(g).length)); set(x, L, AH(1)); x.grant(L.filter(x.live), '일반공격');
     for (const u of [x.A[0], x.A.at(-1)]) if (u.coin.ap?.op === '+') u.coin = { ...u.coin, ap: { ...u.coin.ap, per: 1, n: 5 } }; },
   M03503: x => { const a = x.A.find(u => x.d(u).aff === '머시너리'); if (a && x.B[0]) { const v = x.st(a, 'ap'); if (v) x.hp([x.B[0]], v); }
-    const f = d => d.t === 'U' && ['레아이이르', '레아이이르N', '상냥한천사'].includes(d.n); const [g] = take(x, x.me, f); if (g) { if (!put(x, g, 'last', true)) x.me.grave.push(g); return; }
+    const f = d => d.t === 'U' && ['U03549', 'U06683', 'U07103'].some(k => x.S.cards[k] === d); const [g] = take(x, x.me, f); if (g) { if (!put(x, g, 'last', true)) x.me.grave.push(g); return; }
     const c = hc(x.me).find(c => f(x.card(c))); if (c && put(x, c, 'last', true)) x.me.hand[x.me.hand.indexOf(c)] = null; },
   M03504: x => { const n = x.A.filter(u => x.d(u).aff === '사막왕국').length, t = n && x.foe.field[n - 1]; if (t) { if (t.kind === 'U') x.vanish([t]); else x.kill([t]); }
     const H = hc(x.me).filter(c => x.card(c).n === '신기루암살단'); for (const c of H) { lower(x, c, 2, 1); c.tmOv = '공방'; } if (!H.length && x.handEmpty(x.me)) { const [c] = take(x, x.me, named('신기루암살단')); if (c) x.addHand(x.me, c); } },
