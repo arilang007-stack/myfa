@@ -5,7 +5,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { runEffects, runSkills, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+import { runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -595,12 +595,15 @@ function strike(S, P, s, Q, t, kind) {
       if (toDp > 0 && symOf(t, 'dp') !== '★' && symOf(t, 'dp') !== '▲') { const before=stat(t,'dp');t.dpDmg = (t.dpDmg || 0) + toDp;fx.dpDmg=Math.max(0,before-stat(t,'dp')); }
       hp = atk - toDp;
     } else hp = Math.max(0, atk - dp);
-    if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     fx.through = atk > dp;
     hp = Math.max(0, hp - fx.reduce);
     if (atk <= 0 || hpProt(t)) hp = 0;                          // ★·▲ HP는 데미지로 줄지 않음
     if (frail(t)) hp *= 2;                                       // 3-48: 허약
     if (t.st?.some(x => x.name === '아이컨택')) hp *= 2;         // 아이컨택: 받는 HP 데미지 두 배
+    const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
+    const M = midSkill(S, H, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
+    if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
+    if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
     ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
@@ -610,6 +613,7 @@ function strike(S, P, s, Q, t, kind) {
   }
   let gone = !alive(S, t);
   if (!gone && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, kind === 'attack' ? 'battle' : 'counter', s); gone = true; }
+  delete t.midDone;
   if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
   return { gone, noCounter: fx.noCounter };

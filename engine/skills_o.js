@@ -274,3 +274,58 @@ ATK.방어강탈 = k => {
   k.hit(k.n(a));
 };
 ATK.U08642 = k => { if (k.HP + k.DP + k.AP >= 18) k.x.set([k.foe], { ap: half(k.AP), dp: half(k.DP), hp: half(k.HP) }); k.hit(k.n()); };
+
+// ---------- 앞쪽 번호 중 남은 것 ----------
+ATK.스컬라이징 = onWin(k => put(k, 100005));
+ATK.스톤드로잉 = onWin(k => put(k, 300032));
+ATK.네추럴힐링 = k => { if (k.ap < 1) return; k.x.add(k.A.filter(u => u !== k.me), { hp: 1 }); for (const h of k.P.hand) if (h && k.x.hd(h).t === 'U') gainHand(h, { hp: 1 }); if (k.DP < k.ap) k.hit(k.n()); };
+ATK.모랄라이징 = k => { if (k.ap > 1) { k.self({ ap: ['-', 2] }); k.x.addT(k.A.filter(u => u !== k.me), { ap: 1 }, 'permanent'); } if (k.ap > 0 && k.DP < k.ap) k.hit(k.n()); };
+ATK.희생공격 = k => { if (k.ap < 1) return; const u = mate(k), v = k.hp - 1; if (u) { k.x.add([u], { ap: v, hp: v }); k.self({ hp: ['=', 1] }); } if (k.DP < k.ap) k.hit(k.n()); };
+
+// ---------- 방어기술: 데미지 셈 앞(DEF) · 데미지가 정해진 뒤 들어가기 직전(MID) ----------
+// 여기서 k.me = 공격 유닛, k.foe = 방어(이 기술의 주인), k.P/k.A = 공격 쪽, k.Q/k.B = 방어 쪽. k.dead = 이번 데미지로 파괴됨, k.lost = 잃을 HP
+export const MID = {};
+const own = k => k.B.filter(u => u !== k.foe), die = f => k => { if (k.dead) f(k); };
+const equipAs = (k, u, id, d) => { const S = ['ap', 'dp', 'hp'], a = S.map(s => k.x.raw(u, s)); k.x.equip(u, id); const m = {}; S.forEach((s, i) => { const v = a[i] + d[i] - k.x.raw(u, s); if (v) m[s] = v; }); if (Object.keys(m).length) k.x.add([u], m); };
+const born = (k, n, end) => put(k, n, end ? k.Q.field.filter(Boolean).length : k.foe.slot + 1, k.Q);
+const COLORS = ['암흑', '불', '물', '숲', '금속', '대지', '빛'];
+MID.솔리스톨 = die(k => { k.Q.nextSoul.t += k.LV; for (const [a, n] of Object.entries(k.x.colors(k.foe))) k.Q.nextSoul.a[a] = (k.Q.nextSoul.a[a] || 0) + n; });
+MID.서먼데스애쉬 = die(k => born(k, 100218)); MID.서먼빅버드 = die(k => born(k, 100077));
+MID.블러드퓨리 = k => { if (k.safe) return; const u = k.B.find(u => u.slot > k.foe.slot && k.x.raw(u, 'hp') > 0); if (u && k.lost > 0) k.x.add([u], { ap: k.lost }); };
+MID.무지개솔변환 = k => { for (const a of COLORS) k.Q.nextSoul.a[a] = (k.Q.nextSoul.a[a] || 0) + 1; };
+MID.에코카피 = die(k => { if (room(k, k.Q) < 1) return; const h = handU(k, k.P, h => (h.lvOv ?? k.x.hd(h).lv) <= k.LV && h.id !== 'U00944'); if (h) k.x.putAt(k.Q, k.foe.slot + 1, { ...h, k: k.x.S.uid++, made: true }); });
+MID.네이밍디펜스 = k => { k.after = { dp: k.x.len(k.me) }; };
+MID.체인징밸류 = die(k => { const H = k.P.hand, i = H.findIndex(h => h && k.x.card(h).t === 'M'); if (i < 0) return; const lv = H[i].lvOv ?? k.x.hd(H[i]).lv; k.P.grave.push(H[i]); H[i] = { id: ID([200454, 200399, 200400, 200401, 200416][lv] || 200564), k: k.x.S.uid++, made: true }; });
+DEF.더블디펜스 = k => { if (k.B.length < 2) return; k.o.div = 2; const u = own(k)[0]; if (u) wound(k, u, T(k.ap / 2)); };
+MID.저승길안내 = die(k => { const H = k.P.hand; H.forEach((h, i) => { if (!h || k.x.hd(h).t !== 'U' || !['골렘', '독', '뱀파이어'].includes(h.raceOv || k.x.hd(h).race)) return; k.P.grave.push(h); H[i] = { id: 'U01379', k: k.x.S.uid++, made: true, costOv: { a: {}, t: k.x.card({ id: 'U01379' }).lv || 1 } }; }); });
+MID.상황예측 = die(k => { for (const u of k.A) if (u !== k.me && free(u) && k.x.raw(u, 'dp') === heads(k.foe)) u.acted = true; });
+MID.비파연주 = die(k => { const u = k.A.find(u => bare(u) && free(u) && u.lv >= 5); give(k, u, 200978); });
+DEF.코인디펜스 = k => { k.fx.bonus -= heads(k.foe); };
+MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.lv, hp: -u.lv }); });
+MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });
+MID.눈덩이제작 = die(k => { for (let n = Math.min(k.x.handEmpty(k.Q), room(k, k.Q)); n > 0; n--) born(k, 301005, true); });
+DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
+MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', [0, 0, 0]); });
+MID.학살의춤 = die(k => {
+  if (k.foe.card.id !== 'U08149') return; const i = k.Q.hand.findIndex(Boolean); if (i < 0) return; k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null;
+  k.x.set([k.me], { hp: 0 }); const u = mate(k); if (u) k.x.set([u], { hp: 0 });
+  for (let n = 0; n < 2; n++) { const j = k.P.hand.findIndex(h => h && k.x.hd(h).t === 'U'); if (j < 0) break; k.P.grave.push(k.P.hand[j]); k.P.hand[j] = null; }
+});
+DEF.영혼탐식 = k => {
+  const i = k.P.hand.findIndex(Boolean); if (i >= 0) { k.P.grave.push(k.P.hand[i]); k.P.hand[i] = null; }
+  const j = k.P.grave.findLastIndex(c => k.x.card(c).t === 'U'); if (j >= 0 && room(k, k.Q)) { const [c] = k.P.grave.splice(j, 1); k.x.putAt(k.Q, k.foe.slot + 1, c); }
+  k.foe.noDef = true;
+};
+DEF.집행 = k => {
+  if (!k.x.has(k.me, '영혼각인')) return; const u = k.me;
+  if (k.ap >= k.dp && k.ap >= k.hp) k.x.addT([u], { ap: -3 }, 'permanent'); else if (k.dp > k.ap && k.dp >= k.hp) k.x.addT([u], { dp: -3 }, 'permanent');
+  const v = Math.min(3, k.hp - 1); if (v > 0) k.x.addT([u], { hp: -v }, 'permanent');
+};
+MID.U08314 = k => { if (k.me.st?.[0]?.name === '영혼각인') k.x.set([k.me], { hp: 0 }); };
+MID.U08387 = k => { const i = COLORS.indexOf(attr(k, k.foe)); if (i >= 0) born(k, 303750 + i, true); };
+MID.수호희생 = die(k => {
+  const v = k.B.reduce((n, u) => n + k.x.raw(u, 'dp'), 0); k.x.add(own(k), { ap: v, hp: v });
+  if (k.B.length < k.A.length) { const i = k.P.hand.findIndex(Boolean); if (i >= 0) { k.P.grave.push(k.P.hand[i]); k.P.hand[i] = null; } }
+});
+MID.풍요로운대지 = die(k => { if (room(k, k.Q)) k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, 'M00055'); });
+DEF.절대의지배자 = k => { if (k.lv >= k.LV) return; k.x.set([k.me], { ap: half(k.ap), dp: half(k.dp) }); };
