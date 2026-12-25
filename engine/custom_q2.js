@@ -195,7 +195,6 @@ reg('05237', {
 const golem = x => x.A.find(u => u !== x.self && x.d(u).race === '골렘');
 reg('06720', {
   on_kill: x => { const lv = x.other?.lv || 0; x.make(lv <= 3 ? '샌드가고일' : lv <= 6 ? '사이클롭골렘' : '에메스', 'next', 1); },
-  defHit: x => { const d = x.fx.hpDmg, g = golem(x); if (!g || !(d > 0)) return; x.self.dmg -= d; x.fx.hpDmg = 0; x.hp([g], d); },
   drop: ['on_defend'],
   shadow: [x => {
     const u = x.A[0]; if (!u) return false;

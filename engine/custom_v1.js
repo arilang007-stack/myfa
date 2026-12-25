@@ -278,7 +278,7 @@ reg('08344', { drop: ['on_kill', 'on_destroy'],
   atkKill: x => { const t = x.A.find(u => u !== x.self && u.lv < x.self.lv && (u.acted || x.stun(u))); if (t) { x.set([t], { hp: 1 }); t.acted = false; if (t.st) t.st = t.st.filter(s => s.name !== '행동불능'); } },
   selfDie: x => {
     const lv = c => c.lvOv ?? x.card(c).lv ?? 0; let best = -1;
-    x.foe.hand.forEach((c, i) => { if (c && (best < 0 || lv(c) > lv(x.foe.hand[best]))) best = i; });
+    x.foe.hand.forEach((c, i) => { if (c && x.card(c).t === 'U' && (best < 0 || lv(c) > lv(x.foe.hand[best]))) best = i; });
     const id = x.idOf('전투식량', 'I'); if (best >= 0 && id) x.setHand(x.foe, best, { id, k: x.S.uid++, made: true, costOv: { a: {}, t: 2 }, eqAny: true });
   },
 });

@@ -414,6 +414,10 @@ function nextSlot(S, ctx, side, F) {
     compactSide(F); const m = F.filter(Boolean).length, to = Math.min((F.indexOf(sr.u) < 0 ? sr.slot : sr.u.slot) + 1 + sr.made, m);
     for (let i = m; i > to; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[to] = null; sr.made++; return to;
   }
+  if (S.dying && !S.castM && side === S.dying.owner) {   // 파괴될 때의 '다음 위치' = 자신이 있던 자리 바로 뒤
+    if (F.every(Boolean)) return -1; const d = S.dying, here = F.indexOf(d), at0 = here >= 0 ? here + 1 : F.slice(0, d.slot).filter(Boolean).length;
+    compactSide(F); const m = F.filter(Boolean).length, to = Math.min(at0, m); for (let i = m; i > to; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[to] = null; return to;
+  }
   const b = castSlot(S, ctx); if (!S.castM || b == null || side !== S.castM.owner) return F.findIndex((x, j) => !x && j > (b ?? -1));
   const at = b + 1 + (S.castMade || 0), end = F.findIndex((x, i) => !x && i >= Math.min(at, F.filter(Boolean).length)); if (end < 0) return -1;
   const to = Math.min(at, end); for (let i = end; i > to; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; }

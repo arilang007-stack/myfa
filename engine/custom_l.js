@@ -510,6 +510,7 @@ export default {
     on_destroy: x => {
       const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return;
       if ((h.affOv ?? x.card(h).aff) !== x.d(x.self).aff || hlv(x, h) > x.self.lv) return;
+      x.me.hand[0] = null;   // 자리가 없어도 핸드 카드는 사라짐(원작)
       for (const u of born(x, x.card(h).n, 'next', 1, h.id)) {
         x.me.hand[0] = null; u.card = h; u.lv = hlv(x, h);
         if (h.lvOv != null && !h.lvPerm) u.lvBack = x.card(h).lv || 0;

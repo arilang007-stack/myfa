@@ -409,9 +409,9 @@ const P = {
   }),
   U08200: defender(x => { burn1(x); const h = handUnit(x), id = x.idOf('메테오', 'M'); if (h && id) x.setHand(x.me, x.me.hand.indexOf(h), x.cardAt(id, 2)); }),
   U08201: defender(x => {
-    const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'); if (i < 0 || unitSlot(x.me) < 0) return;
-    const F = x.me.field, at = F.findLastIndex(Boolean) + 1; if (at >= F.length) return;
-    const c = x.foe.hand[i]; x.foe.hand[i] = null;
+    const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'); if (i < 0) return;
+    const F = x.me.field, at = F.findLastIndex(Boolean) + 1;
+    const c = x.foe.hand[i]; x.foe.hand[i] = null; if (at >= F.length) return;   // 자리가 없으면 카드만 사라짐(원작)
     F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: true, placedTurn: x.turn };
   }),
   U08202: defender(x => takeFoe(x, L => L.filter(c => x.card(c).t === 'U').sort((a, b) => x.card(b).lv - x.card(a).lv)[0])),

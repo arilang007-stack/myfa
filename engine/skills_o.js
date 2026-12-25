@@ -340,7 +340,7 @@ MID.에코카피 = die(k => { if (room(k, k.Q) < 1) return; const h = handU(k, k
 MID.네이밍디펜스 = k => { k.after = { dp: k.x.len(k.me) }; };
 MID.체인징밸류 = die(k => { const H = k.P.hand, i = H.findIndex(h => h && k.x.card(h).t === 'M'); if (i < 0) return; const lv = H[i].lvOv ?? k.x.hd(H[i]).lv; k.P.grave.push(H[i]); H[i] = { id: ID([200454, 200399, 200400, 200401, 200416][lv] || 200564), k: k.x.S.uid++, made: true }; });
 DEF.더블디펜스 = k => { if (k.B.length < 2) return; k.o.div = 2; const u = own(k)[0]; if (u) wound(k, u, T(k.ap / 2)); };
-MID.저승길안내 = die(k => { const H = k.P.hand; H.forEach((h, i) => { if (!h || k.x.hd(h).t !== 'U' || !['골렘', '독', '뱀파이어'].includes(h.raceOv || k.x.hd(h).race)) return; k.P.grave.push(h); H[i] = { id: 'U01379', k: k.x.S.uid++, made: true, costOv: { a: {}, t: k.x.card({ id: 'U01379' }).lv || 1 } }; }); });
+MID.저승길안내 = die(k => { const H = k.P.hand; H.forEach((h, i) => { if (!h || k.x.hd(h).t !== 'U' || (h.lvOv ?? k.x.hd(h).lv) > 3 || (h.lvOv ?? k.x.hd(h).lv) < 1) return; k.P.grave.push(h); H[i] = { id: 'U01379', k: k.x.S.uid++, made: true, costOv: { a: {}, t: k.x.card({ id: 'U01379' }).lv || 1 } }; }); });
 MID.상황예측 = die(k => { for (const u of k.A) if (u !== k.me && free(u) && k.x.raw(u, 'dp') === heads(k.foe)) u.acted = true; });
 MID.비파연주 = die(k => { const u = k.A.find(u => bare(u) && free(u) && u.lv >= 5); give(k, u, 200978); });
 for (const n of ['장비', '마법', '야수']) DEF[(n === '마법' ? '주문' : n) + '압도'] = k => { if (k.x.eq(k.me, n)) k.fx.bonus -= 2; };
@@ -458,7 +458,8 @@ MID.코인플레어 = k => { const n = k.x.coins(k.me); for (const u of k.A) if 
 MID.파워트렌스 = die(k => { const u = k.B.find(u => u !== k.foe && attr(k, u) === '금속' && bare(u) && free(u)); if (u) give(k, u, 200924); });
 MID['#371'] = die(k => { const u = k.B.find(u => u !== k.foe && bare(u) && free(u)); if (u) give(k, u, 201712); });
 MID.헌신방어 = die(k => { const u = k.B.find(u => u.slot > k.foe.slot); if (u && k.x.raw(u, 'hp') > 0) k.x.add([u], { ap: 1, dp: 1, hp: 1 }); });
-MID.글리터윈드 = die(k => { const h = k.P.hand.find(Boolean), at = h && attr(k, { card: h }); born(k, ['암흑', '불', '물', '대지'].includes(at) ? 104097 : 100887, true); });
+MID.글리터윈드 = die(k => { const h = k.P.hand.find(Boolean), at = h && attr(k, { card: h }); if (!COLORS.includes(at)) return;   // 핸드 첫 카드가 없거나 무속성이면 아무 일도 없음
+  born(k, ['암흑', '불', '물', '대지'].includes(at) ? 104097 : 100887, true); });
 MID['#327'] = die(k => { if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.Q.field.filter(Boolean).length, { ...k.foe.card, k: k.x.S.uid++, made: true }, { stun: true }); if (u) { u.acted = true; k.x.grant([u], '일반공격', 'permanent'); } });
 DEF['#258'] = k => {
   const L = k.Q.hand.filter(h => h && k.x.hd(h).t === 'U'), has = h => { const g = h.gsk; if (g && (g.both || !g.atk)) return true; const p = String(k.x.hd(h).sk || '').split('/').map(s => s.trim()); return p.length === 2 ? !!p[1] && p[1] !== '일반방어' : p[0] in DEF || p[0] in MID; };
@@ -493,3 +494,10 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
 MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); });
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
+MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
+DEF.U06720 = k => { const g = k.B.find(u => u !== k.foe && k.x.d(u).race === '골렘'); if (!g || !(k.ap > 0)) return; k.fx.bonus -= 999; wound(k, g, k.ap); };   // 창조물의복종: 자신의 방어와 상관없이 공격력 전부를 골렘이 받음
+MID.강한격노 = k => { if (k.dead) return; k.x.add([k.foe], { ap: k.lost, hp: T(Object.values(k.x.colors(k.me)).reduce((a, b) => a + b, 0) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
+MID.크루콜링 = die(k => {   // 핸드 첫 칸 유닛(같은 소속, 자신 레벨 이하)이 자신 바로 뒤로. 자리가 없으면 그 카드는 사라짐
+  const h = k.Q.hand[0]; if (!h || k.x.hd(h).t !== 'U' || (h.affOv ?? k.x.hd(h).aff) !== k.x.d(k.foe).aff || (h.lvOv ?? k.x.hd(h).lv) > k.foe.lv) return;
+  k.Q.hand[0] = null; if (room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, h);
+});
