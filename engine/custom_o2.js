@@ -938,7 +938,7 @@ P.M03336 = x => {
   if (same) x.me.deck.unshift({ id: 'M03336', k: x.S.uid++, made: true, tmOv: '공격' });
 };
 AFTER.M03612 = (x, old) => { const n = x.me.grave.length, h = x.me.hand[0]; swapFirst(x, old, h && cd(x, h).t === 'M' && cd(x, h).race === '엘프' ? h : null); const G = x.me.grave, i = G.findLastIndex(c => c.id === 'M02053'), j = G.findLastIndex(c => c.id === 'M02286'); if (i >= n && j > i) [G[i], G[j]] = [G[j], G[i]]; };
-P.M03119 = x => { x.B.forEach((u, i) => x.add([u], { hp: -(u.slot + 1) })); const f = d => d.n === '레아'; if (x.hands(x.me).some(h => f(cd(x, h))) || x.me.field.some(u => u?.kind === 'U' && f(x.d(u)))) { x.make('하이퍼버스터', 'last', 1); return; } const i = x.me.grave.findLastIndex(c => f(cd(x, c))); if (i >= 0) { const [c] = x.me.grave.splice(i, 1); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); } };
+P.M03119 = x => { x.B.forEach((u, i) => x.add([u], { hp: -(u.slot + 1) })); const f = d => d.n === '레아'; if (x.hands(x.me).some(h => f(cd(x, h))) || x.me.field.some(u => u?.kind === 'U' && f(x.d(u)))) { x.make('하이퍼캐논', 'last', 1); return; } const i = x.me.grave.findLastIndex(c => f(cd(x, c))); if (i >= 0) { const [c] = x.me.grave.splice(i, 1); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); } };
 P.M02851 = x => {
   const f = c => cd(x, c).n === '드래곤브레스', n = Math.min(6, x.magics(x.me).filter(m => f(m.card)).length + x.hands(x.me).filter(f).length + x.me.grave.filter(c => c !== x.src && f(c)).length); if (n <= 0) return;
   x.add(x.B.slice(0, 3), { hp: -n }); const dr = d => d.race === '드래곤'; if (handU(x, x.me).filter(h => dr(cd(x, h))).length + x.A.filter(u => dr(x.d(u))).length >= 2) return;

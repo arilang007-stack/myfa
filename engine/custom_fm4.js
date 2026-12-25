@@ -68,7 +68,7 @@ FIX.M03100 = x => { const a = x.A[0]; if (!a) return; x.grant([a], '치명공격
   const I = idx(); if (I.length >= 2) { for (const i of I.slice(-2).reverse()) x.me.grave.splice(i, 1); x.addT(L, { hp: 3 }, 'permanent'); } };
 // M03119: 레아가 있으면 하이퍼버스터(하이퍼캐논이 만드는 전용 유닛) 소환 — 미구현이었음
 FIX.M03119 = x => { for (const u of [...x.B]) x.hp([u], u.slot + 1);
-  if (x.hand(x.me).some(d => d.n === '레아') || x.me.field.some(u => u?.kind === 'U' && x.d(u).n === '레아')) { x.make('하이퍼버스터', 'last', 1); return; }
+  if (x.hand(x.me).some(d => d.n === '레아') || x.me.field.some(u => u?.kind === 'U' && x.d(u).n === '레아')) { x.make('하이퍼캐논', 'last', 1); return; }
   const c = x.me.grave.find(c => x.card(c).n === '레아'); if (c && x.summonAt(c.id, 'last')) x.me.grave.splice(x.me.grave.indexOf(c), 1); };
 // M03162: '발동후' 비상 생성은 나이트 유닛이 없어도 실행
 FIX.M03162 = x => { const L = x.A.filter(u => x.d(u).aff === '나이트'); if (L.length) { for (const u of L.slice(0, 2)) if (u.coin.ap && u.coin.ap.op !== '-') u.coin = { ...u.coin, ap: { ...u.coin.ap, per: u.coin.ap.per + 1 } }; x.toBack([]); }
