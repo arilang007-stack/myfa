@@ -1,4 +1,7 @@
 import { ITEM_SKILL } from './data/item-skills.js';
+import { LATE, FLASH } from './data/summon-status.js';
+import { auraTurn, auraSummon, AURA_ST } from './aura.js';
+import RARITY from './data/rarity.js';
 import { ATK, DEF, MID, KILL, mkK } from './skills_o.js';
 import { ARTIST } from './data/artist.js';
 import { CUSTOM } from './custom.js';
@@ -448,6 +451,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
       if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, side, F); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
       const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, { ...(side === owner ? ctx : {}), ...(cid && { copyId: cid }) }) || 0; return made; },
+    become: (u, id) => { if (live(u)) H.transform(u, id, { since: born0 }); },
     morph: (L, name) => { const id = cardArg(name, 'U') || cardArg(name, 'M'); if (id) for (const u of L) if (live(u)) H.transform(u, id, { since: born0 }); },
     morphTo: (u, id) => { if (live(u)) H.transform(u, id, { since: born0 }); },
     give: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name); if (id && !handFull(P)) { handAdd(P, { id, k: S.uid++, made: true }); H.ev({ e: 'toHand', p: P.i, id }); } },
@@ -2334,15 +2338,6 @@ export function synergy(S, H) {
     u.coinAdd[m.s.slice(5)]+=m.d;
   }
   auras(S, H, all);
-  // 카드에 붙은 오라: aura4 = 4차 강화(자신 외 아군: 백필드 꽉 참 AP/HP+1, 짝수 HP+2, 홀수 AP+2), lead = 리더쉽오오라(자신 제외 같은 소속 AP/HP+1)
-  for (const v of all) {
-    const P = S.players[v.owner], add = (k, d) => v.mods.push({ s: k, d, until: 'syn', src: 'syn' });
-    if (!v.card.aura4 && all.some(u => u !== v && u.owner === v.owner && u.card.aura4)) { const n = P.back.length; if (n >= S.opt.backfield) { add('ap', 1); add('hp', 1); } else add(n % 2 ? 'ap' : 'hp', 2); }
-    for (const u of all) if (u !== v && u.owner === v.owner && u.card.lead) { const a = S.cards[u.card.id].aff; if (a && a !== '없음' && (v.affOv ?? S.cards[v.card.id].aff) === a) { add('ap', 1); add('hp', 1); } }
-  }
-  // 아티스트 오라(녹스·데스레이피어): 자신을 제외한 같은 작가의 아군 필드 유닛 AP/HP+1
-  for (const u of all) { const L = u.card.id === 'U06627' ? ARTIST.NOX : u.card.id === 'U06897' ? ARTIST.SD : null; if (!L || u.noAbility) continue;
-    for (const v of all) if (v !== u && v.owner === u.owner && L.includes(v.card.id)) v.mods.push({ s: 'ap', d: 1, until: 'syn', src: 'syn' }, { s: 'hp', d: 1, until: 'syn', src: 'syn' }); }
   // R1: 효과로 얻은 5차 강화(소울테이밍) — 상대 핸드·필드 유닛의 강화 능력 영구 제거
   for (const u of all) if (u.card.enh5 && (!u.noAbility || u.card.blank)) { const o = S.players[1 - u.owner]; for (const v of all) if (v.owner !== u.owner) v.card.noEnh = true; for (const h of o.hand) if (h && S.cards[h.id].t === 'U') h.noEnh = true; }
   // 카드에 저장한 유닛 상성(물방울속진실 등): 상대 카드가 아군 필드에 있으면 공방체+n
@@ -2810,6 +2805,7 @@ function swordStatusPlan(row){
 }
 const SWORD_CALL = { 암흑: '데모닉나이트', 불: '자일', 물: '블루맨', 숲: '킬러픽시', 금속: '전장의광전사', 대지: '오크', 빛: '선더스피어맨' };
 const STATUS = {
+  ...AURA_ST,
   변이: { fn: ({ S, H, u, s }) => mutate(S, H, u, s) },
   아이컨택: {},   // HP 데미지 두 배(game.js strike)
   새크리파이스: {},   // 3-50: 자신 파괴시 상대 레벨이 더 높으면 아군 지형 1 파괴 후 상대도 파괴(game.js destroy)
@@ -2898,6 +2894,8 @@ const STATUS = {
   중급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) { add('ap', 1); add('hp', 1); } } },
   불안정: { fn: ({ S, add }) => { for (const k of ['ap', 'hp']) add(k, 1 + Math.floor(S.rng.next() * 7), true); } },
   중급불안정: { fn: ({ S, add }) => { for (const k of STATS) add(k, Math.floor(S.rng.next() * 5), true); } },
+  // 게더마인드: 그 턴만 턴 십의 자리만큼 유지비(레벨 10까지)가 늘고, 늘어난 유지비만큼 그 턴 공체 증가(원작)
+  게더마인드: { fn: ({ S, u }) => { const n = Math.max(0, Math.min(Math.floor(S.turn / 10) % 10, 10 - u.lv)); if (n) { const k = fieldSoulBase(S, u); u.updBack ??= u.upd || 0; u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.upd = (u.upd || 0) + n; u.lv += n; u.soulOv = { a: { ...k.a }, t: k.t + n }; } const up = upkeepOf(S, u); if (up) u.mods.push({ s: 'ap', d: up, until: 'turn', src: 'st' }, { s: 'hp', d: up, until: 'turn', src: 'st' }); } },
   그로잉: { fn: ({ S, u, s }) => { if (u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
 };
 // 변이 대상 후보: 덱에 넣을 수 있는(덱포인트가 있는) 다른 유닛 카드 전체에서 무작위
@@ -2941,7 +2939,10 @@ function giveStatus0(S, H, u, name, turns, src, eid) {
   const s = { name, left: turns, src, eid, n: 0, total: turns };
   u.st.push(s);
   H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns: turns === Infinity ? -1 : turns });
+  const plain = name.replace(/^(하급|중급|상급)/, ''), own = S.summoning === u && u.card.id === src;
+  if (own && LATE[src]?.has(plain)) return;                                                  // 소환한 턴에는 발동하지 않고 다음 소울코스트부터(원작)
   S.stDepth = (S.stDepth || 0) + 1; try { fireStatus(S, H, u, s); } finally { S.stDepth--; }                                         // 1번째 발동: 즉시
+  if (own && FLASH[src]?.has(plain) && u.st?.includes(s)) endStatus(S, H, u, s);           // 소환 즉시 발동하고 바로 해제(원작)
 }
 // Remaining-duration tables are defined by the effect data, never by card identity.
 // 상태의 수치 설명행(실제 적용은 상태 틱에서 한 번).
@@ -3023,7 +3024,6 @@ function fireStatus(S, H, u, s) {
   // 예지는 턴이 지나도 줄지 않고 천리안이 발동할 때만 줄어듦(12-24 사용자)
   if (s.name === '예지') { H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name }); return; }
   s.left--; s.n++;
-  if(s.name==='게더마인드'){H.ev({e:'statusFire',p:u.owner,slot:u.slot,name:s.name});return;}
   if(s.name==='망각'){
     // 해당 상태가 유지되는 동안만 모든 특수공격/방어 기술과 코인 1개를 억제.
     const previous=u.mods.filter(m=>m.forget);
@@ -3124,9 +3124,17 @@ function endStatus(S, H, u, s) {
   if (D && D.end === 'mutant' && P.field[u.slot] === u) u.mods.push({ s: 'ap', d: -2, until: 'turn', src: 'st' }, { s: 'dp', d: -2, until: 'turn', src: 'st' });
   if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈
 }
+// 오라 유닛을 핸드에서 소환한 순간
+const levelColor = (S, u, n) => { const k = fieldSoulBase(S, u), at = S.cards[u.card.id].at; if (!at || at === '없음') return; u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.lv += n; u.soulOv = { a: { ...k.a, [at]: (k.a[at] || 0) + n }, t: k.t + n }; };   // 그 턴만 자기 속성 유소울로 레벨 증가
+export function auraNow(S, H, u) { S.rarity ??= RARITY; S.levelColor = levelColor.bind(null, S); auraSummon(S, u, (v, name, src) => giveStatus(S, H, v, name, 1, src || null, null)); }
 // 소울코스트(유지비·원상복구 뒤 = 다음 턴 맨 처음): 공격자 필드 → 방어자 필드, 맨 뒤 칸부터
 export function statusTick(S, H) { S.stTick = (S.stTick || 0) + 1; try { statusTick0(S, H); } finally { S.stTick--; settleSwaps(S); } }
 function statusTick0(S, H) {
+  S.rarity ??= RARITY; S.levelColor = levelColor.bind(null, S);
+  auraTurn(S, (u, name, src) => {                                  // 오라: 1턴짜리로 다시 걸어 두고 아래에서 발동
+    const p = name.replace(/^(하급|중급|상급)/, ''), old = (u.st || []).findIndex(s => s.name.replace(/^(하급|중급|상급)/, '') === p), s = { name, left: 1, src: src || null, eid: null, n: 0, total: 1, aura: true };
+    if (old >= 0) u.st[old] = s; else { u.st = u.st || []; if (u.st.length >= 3) u.st.shift(); u.st.push(s); }
+  });
   const seen = new Set(), here = u => S.players[u.owner].field[u.slot] === u;   // 상태로 상대 필드에 옮겨 가도 한 번만, 남은 상태도 처리
   for (const P of S.players) for (const u of P.field) if (u?.xsk?.some(s => s.turn)) u.xsk = u.xsk.filter(s => !s.turn);   // 그 턴만 추가된 직접 코드 기술
   for (const i of [S.attacker, 1 - S.attacker]) {
@@ -3143,13 +3151,6 @@ function statusTick0(S, H) {
             if(m)m.d=Math.min(5,m.d+1);else u.mods.push({s:'coin_'+k,d:1,src:'asjier',until:'perm'});
           }
           synergy(S,null);H.ev({e:'statusCoinGrow',p:u.owner,slot:u.slot});
-        }
-        if(s.name==='게더마인드'&&s.left>0){
-          const n=Math.floor(S.turn/10)%10;
-          u.upd=(u.upd||0)+n;const up=upkeepOf(S,u);
-          u.mods=u.mods.filter(m=>!m.gatherMind);
-          for(const k of ['ap','hp'])u.mods.push({s:k,d:up,until:'turn',src:'st',gatherMind:true});
-          H.ev({e:'upkeepChange',p:u.owner,slot:u.slot,up});
         }
         if(s.name==='열사')convertFieldSoul(S,H,u,false);
         if(s.name==='응축'&&upkeepOf(S,u)>0)convertFieldSoul(S,H,u,true);

@@ -4657,7 +4657,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
  const {giveStatus,statusTick,upkeepOf,runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
  const ids=['U06526','U06527','U06528','U06530'];initCards(cards,real);eq('187 실제 4장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),Array(4).fill(true));
- const S=setup();S.cards={...T,U:{...T.U,up:1}};S.effects={U:real[ids[0]]};put(S,0,'U',0);const u=S.players[0].field[0],H={stat,ev:e=>S.log.push(e)},a=stat(u,'ap'),h=stat(u,'hp');S.turn=12;giveStatus(S,H,u,'게더마인드',Infinity,'U','X08316');eq('187 소환 직후 비용 유지',upkeepOf(S,u),1);runEffects(S,H,'U',0,['on_soul_cost'],{self:u,unit:u,tick:true});statusTick(S,H);eq('187 비용부터 증가 후 공체',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[2,a+2,h+2]);S.turn=23;u.mods=u.mods.filter(m=>m.until!=='turn');statusTick(S,H);eq('187 다음 턴 비용4 공체4',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[4,a+4,h+4]);
+ const S=setup();S.cards={...T,U:{...T.U,up:1}};S.effects={U:real[ids[0]]};put(S,0,'U',0);const u=S.players[0].field[0];u.mods=[];const H={stat,ev:e=>S.log.push(e)},a=stat(u,'ap'),h=stat(u,'hp'),back=()=>{u.upd=u.updBack||0;u.lv=u.lvBack??u.lv;u.soulOv=u.soulBack?.v;delete u.updBack;delete u.lvBack;delete u.soulBack;u.mods=u.mods.filter(m=>m.until!=='turn')};S.turn=12;giveStatus(S,H,u,'게더마인드',Infinity,'U','X08316');eq('187 소환 직후 비용 2 공체 2(12-25 원작)',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[2,a+2,h+2]);back();statusTick(S,H);eq('187 다음 소울코스트도 그 턴만',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[2,a+2,h+2]);S.turn=23;back();statusTick(S,H);eq('187 23턴 비용3 공체3',[upkeepOf(S,u),stat(u,'ap'),stat(u,'hp')],[3,a+3,h+3]);
 }
 // 묶음 188: 인첸트 유지턴 만료 파괴
 {
@@ -5608,7 +5608,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
   const e = d({ n: '적', st: '3 / 1 / 9' }), F0 = S => S.players[0].field[0], L = (a, n) => Array(n).fill('ZL' + a);
   eq('쉐이프쉬프팅', ['U04180', 'U04184', 'U04186'].map(id => C.cards[F0(sum(id, L('불', 3), { b: [{ id: e }, { id: e }] })).card.id].n), ['라오스크', '실버드래곤', '골드드래곤']);
   eq('레벨링 7턴', ['U04587', 'U04592'].map(id => F0(st(id, 6, L('불', 3))).lv), [6, 6]);
-  eq('엔트 열매맺기', F0(sum('U04358', L('숲', 3))).item?.id, 'I00052');
+  eq('엔트 열매맺기(소환한 턴엔 안 함)', F0(sum('U04358', L('숲', 3))).item?.id, undefined);   // 다음 소울코스트부터(12-25 원작)
   eq('포비든파워는 걸 때 바로', ['U01531', 'U01674'].map(id => C.unit(sum(id, L(C.cards[id].at, 3)), F0(sum(id, L(C.cards[id].at, 3)))).ap - +C.cards[id].st.split(' / ')[0].replace(/\D/g, '')), [2, 2]);
   eq('3차 강화는 낮은 레벨 아이템 공짜', ['U01671', 'U01861'].map(id => { const S = C.scene({ F: [[{ id }], []], hand: [[d({ t: 'I', n: '템', lv: 1, eq: ['야수'], at: '물', cost: { a: { 물: 1 }, t: 1 } })], []] }); S.phase = 'atk'; S.players[0].soul = { a: {}, t: 0 }; return C.legalActions(S).some(a => a.t === 'item'); }), [true, true]);
   eq('5차 강화가 적 강화 제거(불그림자)', st('U07012', 5, L('불', 9), { b: [{ id: 'U01318' }] }).players[1].field[0].card.noEnh, true); }

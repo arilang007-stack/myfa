@@ -2,7 +2,7 @@
 export const SHADOW = {}, STATES = {};
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => 'U' + String(a + i).padStart(5, '0'));
 const put = (ids, k, f) => { for (const id of ids) (SHADOW[id] ||= {})[k] = f; };
-const later = (u, name, t) => { const had = u.st?.find(s => s.name === name); u.st = (u.st || []).filter(s => s !== had); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t + 1, src: u.card.id, eid: null, n: 0, total: t }); };   // 거는 턴에는 발동하지 않고 다음 턴부터
+const later = (u, name, t) => { const had = u.st?.find(s => s.name === name); u.st = (u.st || []).filter(s => s !== had); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src: u.card.id, eid: null, n: 0, total: t }); };   // 거는 턴에는 발동하지 않고 다음 턴부터
 const plain = (x, u) => x.skill(u).split('/').every(s => ['일반공격', '일반방어', '', '없음'].includes(s.trim()));
 
 // 특수기술(공격·방어)을 가진 첫 적에게 망각·하급행운

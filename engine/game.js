@@ -5,7 +5,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -149,7 +149,7 @@ function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 
 
 function makeUnit(S, P, card, slot) {
   const cd = C(S, card);
-  const ctx = { B: P.back.length, H: handCount(P), F: P.field.filter(Boolean).length, T: S.turn };
+  const ctx = { B: P.back.length, H: handCount(P), F: P.field.filter(Boolean).length + (P.field[slot] ? 0 : 1), T: S.turn };   // F(필드 카드 수)는 자신까지 셈(원작)
   const { base, sym, coin } = unitStats(cd, ctx);
   const u = { kind: 'U', card, slot, base, sym, coin, mods: [], dmg: 0, acted: false,
            kills: 0, summonTurn: S.turn, owner: P.i, lv: card.lvOv ?? (cd.lv || 0), seq: S.uid++ };
@@ -313,7 +313,8 @@ export function act(S, a) {
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
       handExtras(S, u, c);                                          // 3-36·3-90: 핸드에서 받은 아이템·상태
-      if (!c.blank) runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); break;   // 소환시 효과(3-3 2차)
+      auraNow(S, hooks(S), u);                                      // 오라를 가진 유닛이면 아군에게 오라 상태
+      if (!c.blank) { S.summoning = u; try { runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); } finally { S.summoning = null; } } break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -715,4 +716,4 @@ function soulCost(S) {
   enchantTick(S);
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
-export { hooks, fireMagic, fireEnchant, enchantDone, strike };   // 점검 도구(engine/test/noop_*.mjs)용
+export { hooks, fireMagic, fireEnchant, enchantDone, strike, soulCost };   // 점검 도구(engine/test/noop_*.mjs)용

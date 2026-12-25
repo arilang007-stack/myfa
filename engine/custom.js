@@ -59,6 +59,7 @@ import CUSTOM_FU2 from './custom_fu2.js';
 import CUSTOM_FO from './custom_fo.js';
 import CUSTOM_IO from './custom_io.js';
 import { SHADOW, STATES } from './custom_sh.js';
+import { UNIT, SKIP } from './custom_us.js';
 import CUSTOM_FU1 from './custom_fu1.js';
 import CUSTOM_FM1 from './custom_fm1.js';
 import CUSTOM_FM2 from './custom_fm2.js';
@@ -99,7 +100,7 @@ export const CUSTOM = {
   M00208: x => x.set(x.B.slice(0, x.handEmpty(x.me)), Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, u => x.part(u, k, 2, Math.ceil)]))),
   M00246: x => { const a = x.A.find(u => x.eq(u, '야수')), b = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (a && b) x.add([a], { ap: x.st(b, 'ap') }); },
   M00261: x => x.kill(x.B.filter(u => u.lv <= 2 && (x.eq(u, '마법') || x.eq(u, '장비'))).slice(0, 1)),
-  M00296: x => x.add(x.B.slice(0, 1), all(-(x.me.soul.a.빛 || 0))),
+  M00296: x => { const n = x.me.soul.a.빛 || 0; if (!n || !x.B[0]) return; x.me.soul.a.빛 = 0; x.me.soul.t -= n; x.add(x.B.slice(0, 1), all(-n)); },   // 남은 빛소울을 모두 씀(원작)
   M00302: x => { const a = x.A[0], e = x.B[0]; if (a?.item && e && e.lv <= x.ilv(a)) x.add([e], { hp: -x.st(a, 'ap') }); },
   M00332: x => { if (x.hand(x.me).some(d => d.n === '거미줄함정')) x.add(x.B, { ap: -3, dp: -3 }); },
   M00333: x => x.vanish(x.B.filter(u => (u.kills || 0) >= u.lv)),
@@ -828,3 +829,5 @@ for (const [ids, f] of [[FORBID_ALL, forbidAll], [FORBID_ENH, forbidEnh]]) for (
 // 네추럴블레스: 양쪽 필드 유닛 수 이하 레벨의 적 핸드 마법을 아군 필드 빈칸 수만큼 소각장으로(전에는 이 마법의 레벨로 조건을 봐서 거의 발동 안 함)
 CUSTOM.M00409 = x => { const lim = x.A.length + x.B.length, n = x.me.field.filter(s => !s).length;
   for (const h of x.foe.hand.filter(h => h && x.card(h).t === 'M' && (h.lvOv ?? x.card(h).lv) <= lim).slice(0, n)) { x.foe.hand[x.foe.hand.indexOf(h)] = null; x.foe.grave.push(h); } };
+for (const [k, v] of Object.entries(UNIT)) CUSTOM[k] = { ...(CUSTOM[k] || {}), ...v, ...(v.statuses ? { statuses: { ...CUSTOM[k]?.statuses, ...v.statuses } } : {}) };
+for (const [k, f] of Object.entries(SKIP)) { const old = CUSTOM[k]?.skipRow; CUSTOM[k] = { ...(CUSTOM[k] || {}), skipRow: r => f(r) || !!old?.(r) }; }
