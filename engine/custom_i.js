@@ -347,8 +347,12 @@ Object.assign(P_, {
   M02546: x => { if (!x.A.length || x.B.length < 2 || !unitDefs(x).every(d => d.race === '놀')) return; const e = x.B[0]; x.equip(e, nid(x, '모래단검', 'I')); x.phys(x.B.slice(-1), x.st(e, 'ap')); },
   M02547: x => { const e = x.B.find(u => symNow(u, 'hp')); if (e) moveNext(x, e); },
   M02548: x => { if (!x.A.length || !x.A.every(u => x.d(u).at === '대지' && x.eq(u, '장비'))) return; const n = FC(x.me).length + x.selfOut(); x.add(x.A, { ap: n }); for (const u of x.A) u.mods.push({ s: 'rate', d: n * 0.05, until: 'turn' }); },
-  M02549: x => { if (x.magics(x.me).some(m => m.card !== x.src && m.card.id !== x.src?.id)) return; const n = [...HC(x.me), ...x.me.field.filter(Boolean).map(o => o.card)].filter(c => x.card(c).n === '이서리얼샷').length;
-    if (n) x.dmg(x.B, n, ['dp', 'hp']);   /* 원작은 적 유닛 전체 */ const k = FC(x.foe).length; if (k) x.swapHand(x.me, () => true, '이서리얼샷', k); },
+  M02549: x => {
+    if (x.magics(x.me).some(m => m.card !== x.src && m.card.id !== x.src?.id)) return;
+    const nm = c => c.nameOv || x.card(c).n, n = [...HC(x.me), ...x.me.field.filter(Boolean).map(o => o.card)].filter(c => nm(c) === '이서리얼샷').length;
+    if (n) x.dmg(x.B, n, ['dp', 'hp']);   /* 원작은 적 유닛 전체 */
+    let k = x.foe.field.filter(u => u?.kind === 'U' && x.live(u)).length;   // 살아남은 적 유닛 수만큼 핸드 카드의 이름만 바꿈(카드는 그대로)
+    for (const h of x.me.hand) if (h && k > 0) { h.nameOv = '이서리얼샷'; k--; } },
   M02555: x => { if (!x.pureSoul('불') || !x.B.length) return; const e = x.B.at(-1), v = x.st(e, 'hp') - 1; x.set([e], { hp: 1 }); if (v > 0) x.pool(U(x, x.foe).filter(u => u !== e), v, ['hp']); },
   M02556: x => { if (!x.A.length || !unitDefs(x).every(d => d.race === '뮤턴트')) return; x.pool(x.B, HC(x.me).length % 2 === HC(x.foe).length % 2 ? 6 : 8, ['hp']); },
   M02562: x => { if (!x.A.length || !x.A.every(u => x.d(u).race === '엘프')) return; x.status([...x.A, ...x.B.slice(0, 1)], '엘븐송', 2); },
@@ -381,7 +385,7 @@ Object.assign(P_, {
     const t = n('트리플볼케노'), a = n('청홍의불꽃') + t + 1, h = n('괴력발산') + t + 1; x.add(race(x, '뮤턴트'), { ap: a, hp: h });
     for (const k of ['청홍의불꽃', '괴력발산']) { const c = HC(x.me).find(c => x.card(c).n === k); if (c) c.tmOv = '공방'; } },
   M02648: x => { const n = race(x, '리자드').length; if (n) x.add(x.B.slice(0, n + 1), { ap: -n, hp: -n }); const C = {}; for (const d of unitDefs(x)) C[d.aff] = (C[d.aff] || 0) + 1;
-    if (C.아스크긴 && C.아스크긴 === Math.max(...Object.values(C))) equipNew(x, x.A[0], '고래뼈'); },
+    delete C.없음; const top = Math.max(0, ...Object.values(C)); if (C.아스크긴 === top && top && Object.values(C).filter(v => v === top).length === 1)   /* 동수면 안 됨(원작) */ equipNew(x, x.A[0], '고래뼈'); },
   M02651: x => { for (const u of x.B.slice(0, attr(x, '숲').length + 1)) poison(x, u, 0, 3, 2, true); },
   M02652: x => { const k = kinds(x, aff(x, '칭고르')); if (k) x.set(x.B, { ap: u => x.part(u, 'ap', k, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / k) }); const c = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).aff === '칭고르'); if (c) c.tmOv = '공방'; },
   M02654: x => { if (!x.A.length || !x.A.every(u => x.d(u).race === '놀')) return; const L = x.B.filter(u => u.st?.length); for (const u of L) stripSt(u); x.status(x.A, L.length === 0 ? '하급강화' : L.length <= 2 ? '중급강화' : '상급강화', 2); },

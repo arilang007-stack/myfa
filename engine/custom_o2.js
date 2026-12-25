@@ -1262,7 +1262,7 @@ P.M01927 = x => {
   let q = k; for (let i = 0; i < G.length - 1 && q > 0;) { if (cd(x, G[i]).t === 'U' && cd(x, G[i]).at === '물') { G.splice(i, 1); q--; } else i++; }   // 맨 아래부터, 맨 위 카드는 남음
   const c = newCard(x, 'M01927'), b = cd(x, c).cost?.a || {}; setH(c, { a: Object.keys(b).length ? { 물: lv } : {}, t: lv }, lv); x.addHand(x.me, c);
 };
-P.M01999 = x => { const F = x.me.field.filter(Boolean); let i = F.length - 1; while (i > 0 && !(F[i].kind === 'U' && x.eq(F[i], '마법'))) i--; const u = F[Math.max(0, i)], lv = u.kind === 'U' ? u.lv : u.card === x.src || u.kind === 'X' ? x.srcLv() : u.lv; x.status(x.B.filter(v => v.lv < lv).slice(0, 2), '중급불안정', 3); };
+P.M01999 = x => { const F = x.me.field.filter(Boolean); let i = F.length - 1; while (i > 0 && !(F[i].kind === 'U' && x.eq(F[i], '마법'))) i--; if (i <= 0) return; const lv = F[i].lv; x.status(x.B.filter(v => v.lv < lv).slice(0, 2), '중급불안정', 3); };   // 원작: 맨 앞 칸(1번)은 보지 않음
 AFTER.M02172 = (old => (x, o) => { if (x.hands(x.me).some(h => cd(x, h).t === 'L' && cd(x, h).at === '숲')) old(x, o); })(AFTER.M02172);
 P.M02320 = x => { const lv = x.srcLv(); x.add(x.B.slice(0, lv), { ap: -lv, dp: -lv, hp: -lv }); let n = x.me.soul.a.물 || 0; if (n <= 0) return; x.me.soul.a.물 = 0; n = Math.min(10, n); if (!x.handEmpty(x.me) || lv >= 2) return; const c = newCard(x, 'M02320'); setH(c, { a: { 물: n }, t: n }, n); x.addHand(x.me, c); };
 AFTER.M02354 = (x, old) => { const had = new Set(x.A); old(x); for (const u of nowA(x).filter(v => !had.has(v)).sort((p, q) => x.B.indexOf(p) - x.B.indexOf(q))) toSlot(x.me, u, 9); };
@@ -1298,3 +1298,14 @@ P.M02061 = x => {
 };
 
 export default P;
+
+// ── 12-25 밤 11시: 한두 판씩 다르던 마법 ──
+P.M00163 = x => {   // 빈칸마다 소각장 3장(맨 위부터)을 삭제하고 하나씩. 유지비 = 처음 빈칸 수
+  const e = room(x, x.me); for (let i = 0; i < e && x.me.grave.length >= 3; i++) {
+    const c = newCard(x, 'U00114'); setH(c, { a: { 암흑: Math.max(0, 4 - e) }, t: 4 }, 4); if (!x.putAt(x.me, next(x), c)) break;
+    x.me.grave.splice(-3, 3); } };
+P.M01997 = x => {   // 소환 수는 빈칸·지형 수·2 가운데 작은 것
+  const golem = x.A.length > 0 && x.A.every(u => x.d(u).race === '골렘'), n = Math.min(2, room(x, x.me), x.me.back.length), at = next(x);
+  for (let i = 0; i < n; i++) { const u = x.putAt(x.me, at, 'U00040'); if (u) x.equip(u, 'I00027'); }
+  const k = n - (golem ? 1 : 0); if (k > 0) x.dropLands(x.me, () => true, k); };
+// 화염의수호술 M02535: 원작 코드는 적이 아니라 아군 같은 번호 칸의 HP로 계산하는 오류가 있어 카드 글대로 둠

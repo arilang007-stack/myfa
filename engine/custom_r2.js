@@ -81,11 +81,11 @@ const putCardBody = (c, b) => { c.hset = { ...b.base }; c.hsym = { ap: '', dp: '
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
 // 핸드 카드 능력치(수치)
 const hstat = (x, c, k) => (bodyOfCard(x, c).base[k] || 0) + sum((c.hm || []).filter(m => m.s === k).map(m => m.d ?? 0));
-// 카드 타입(fmlunatic.com 상세검색 '기타타입' 12-23 확인)
+// 카드 타입(12-25 원작 자료의 타입 칸 값 그대로: 11 빙결, 14 저주과, 22 화염광분)
 const TYPE = {
-  빙결: new Set('E00335 E00363 E00476 E00489 E00504 E00545 E00615 E00732 E00766 I00137 I01158 L00201 M02006 M02071 M02624 M02669 M03129 M03296 M03390 M03495 M03523 M03630 U04498 U05016 U05155 U06063 U06064 U06665 U06704 U06816 U07212'.split(' ')),
-  저주과: new Set('E00485 I00211 M00786 M01163 M01522 M01898 M02128 M02315 M02665 M03116 M03605 M03700 M03792'.split(' ')),
-  화염광분: new Set('E00810 M02631 M02795 M03016 M03259 M03496 M03537 M03608 M03721'.split(' ')),
+  빙결: new Set('E00335 E00363 E00476 E00489 E00504 E00545 E00615 E00732 E00766 M02006 M02071 M02135 M02170 M02221 M02363 M02382 M02384 M02453 M02470 M02537 M03260 M03523 M03538 M03837 U04498 U06717 U07212'.split(' ')),
+  저주과: new Set('E00485 I00211 M00786 M01163 M01522 M01898 M02128 M02315 M02581 M02849 M03210 M03430 M03605'.split(' ')),
+  화염광분: new Set('E00810 M02631 M02795 M03016 M03259 M03496 M03537 M03608 M03677'.split(' ')),
 };
 
 // ---------- 공통 상태 ----------
@@ -561,8 +561,8 @@ M.M03512 = x => {
 // 빙요의노래
 const FROST = ['하급빙결', '중급빙결', '상급빙결'];
 M.M03523 = x => {
-  const others = [...x.A.map(u => u.card), ...x.me.field.filter(v => v?.kind === 'M').map(v => v.card)];
-  if (!x.A.length || !others.some(c => TYPE.빙결.has(c.id) && c !== x.src)) return;
+  const others = [...x.A.flatMap(u => [u.card, u.item]), ...x.me.field.filter((v, i) => v?.kind === 'M' && i !== x.mslot).map(v => v.card), ...x.me.ench.flat().map(e => e.card)].filter(Boolean);
+  if (!others.some(c => TYPE.빙결.has(c.id) && c !== x.src)) return;
   for (const u of x.B.slice(0, x.A.length + hu(x, x.me).length + 1)) {
     const cur = FROST.findLastIndex(s => has(u, s));          // 가장 높은 빙결에서 한 단계 위
     if (cur < 0) x.status([u], '하급빙결', 2); else x.status([u], FROST[Math.min(2, cur + 1)], 2);
