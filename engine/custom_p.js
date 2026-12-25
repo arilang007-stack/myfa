@@ -445,7 +445,7 @@ const P = {
     for (const u of x.B) {
       let down = false;
       for (const k of STATS) {
-        if (!(u.sym?.[k] || u.synSym?.[k] || u.mods.some(m => m.s === 'sym:' + k))) continue;
+        if (!['▲', '▼', '★'].includes(x.symOf(u, k))) continue;
         const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); down = true;
       }
       if (down) x.add([u], { ap: -2 });
@@ -611,13 +611,17 @@ Object.assign(P, {
   },
   U08485: {
     on_summon: x => { const h = x.foe.hand.find(c => c && x.card(c).t === 'U'); if (h) { h.raceOv = '에카마엘'; h.affOv = '에카마엘'; } },
-    on_destroy: x => { for (const u of x.B) ekam(u); for (const u of x.B) giveOwn(x, [u], '영력침투', 2); },
+    on_destroy: x => {   // 원작: 모두 종족·소속을 바꾼 뒤의 수로 한꺼번에 계산(도중에 죽는 유닛도 셈)
+      for (const u of x.B) ekam(u);
+      x.S.ekN = [...cardsOf(x.foe).map(c => [x.card(c), c.affOv]), ...x.B.map(u => [x.d(u), u.affOv])].filter(([d, aff]) => d.t === 'U' && (d.race === '에카마엘' || (aff ?? d.aff) === '에카마엘')).length;
+      for (const u of x.B) giveOwn(x, [u], '영력침투', 2); delete x.S.ekN;
+    },
     on_status_start: x => {
       if (x.stName !== '영력침투') return false;
       ekam(x.self);
       const L = [...cardsOf(x.me).map(c => [x.card(c), c.affOv]), ...x.A.map(u => [x.d(u), u.affOv])];
-      const n = L.filter(([d, aff]) => d.t === 'U' && (d.race === '에카마엘' || (aff ?? d.aff) === '에카마엘')).length;
-      if (n) x.add([x.self], { ap: -n, hp: -n });
+      const n = L.filter(([d, aff]) => d.t === 'U' && (d.race === '에카마엘' || (aff ?? d.aff) === '에카마엘')).length, m = x.S.ekN ?? n;
+      if (m) x.add([x.self], { ap: -m, hp: -m });
     },
   },
   U08504: {

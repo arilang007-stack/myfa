@@ -85,8 +85,8 @@ put('U07041', { on_kill: x => {
   const d = x.card(h), lv = h.lvOv ?? d.lv ?? 0; if (lv < 1) return;
   const T = lv <= 2 ? { 암흑: '스컬다이노', 불: '마그마드래곤', 물: '판타즈믹켈피', 숲: '레전드비스트', 금속: '메탈브레이커', 대지: '가루다', 빛: '선더유니콘', 무: '소울비스트' }
     : { 암흑: '타무흐라트', 불: '크롬크루아흐', 물: '흐레스벨그', 숲: '아르케이어스', 금속: '다이에나', 대지: '도스마누스', 빛: '엘리자벳골드', 무: '황혼의관찰자' };
-  const id = x.idOf(T[d.at], 'U'); if (!id) return;
-  const c = x.cardAt(id, lv); delete c.lvPerm; x.setHand(x.me, 0, c);
+  const id = x.idOf(T[d.at] || T.무, 'U'); if (!id) return;
+  const c = x.cardAt(id, lv); delete c.lvPerm; x.me.grave.push(h); x.setHand(x.me, 0, c);
 } });
 put('U07048', { on_attack: x => { if (x.ap < 1) return; const n = x.A.filter(u => u !== x.self && !u.noAbility && !u.sealed && x.skill(u).split('/').includes('연합방어')).length; if (n) x.add([x.self], { hp: n }); } });
 // 공격흡수: 상대 AP 감소는 AP 1 이상 공격일 때만(기본룰 ③)
@@ -213,6 +213,7 @@ for (const id of ['U07878', 'U07880', 'U07882']) put(id, { on_summon: disguise }
 put('U07766', { on_summon: x => { const k = x.attrKinds(); if (k === 1 || k === 2) x.status([x.self], '데스', 1); }, on_status_end: () => false });
 // 죽음의손짓: '적 소각장 1레벨 유닛 중 맨 위'
 put('U07907', { on_kill: x => {
+  if (!x.foe.hand.some(h => h && ['L', 'U'].includes(x.card(h).t) && (x.card(h).t === 'L' || (h.lvOv ?? x.card(h).lv) === 1))) return;   // 버릴 카드가 없으면 소환도 안 함(원작)
   x.discard(x.foe, d => d.t === 'L' || (d.t === 'U' && d.lv === 1));
   const i = x.foe.grave.findLastIndex(c => x.card(c).t === 'U' && x.card(c).lv === 1); if (i < 0) return;
   const before = new Set(x.me.field); x.make(x.card(x.foe.grave[i]).n, 'next', 1, false, x.me.i, x.foe.grave[i].id);
@@ -379,4 +380,24 @@ put('U08206', { on_summon: x => { if (x.fromHand) x.status([x.self], '켄드제�
 put('U08524', { on_summon: x => { if (x.fromHand) x.status([x.self], '끔찍한포식', 1); } });
 for (let i = 664; i <= 670; i++) put('U08' + i, { on_summon: x => { if (x.fromHand) x.status([x.self], '계승준비', 5); } });
 put('U07285', { on_summon: x => { if (x.fromHand) x.status(x.B, '태양광휘', 3); } });
+// ---------- 12-25 밤: 원작 방어기술 코드와 맞춤 ----------
+// 핫윈드: 적 핸드의 첫 마법·인첸트 카드 레벨과 그 카드 속성 소울 +2(영구)
+for (const n of ['U04259', 'U04260', 'U04261', 'U04262', 'U04263', 'U04264', 'U04265']) put(n, { on_destroy: x => {
+  const h = x.foe.hand.find(c => c && ['M', 'E'].includes(x.card(c).t)); if (!h) return;
+  const d = x.card(h), q = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, at = d.at; h.costOv = { a: at === '없음' ? { ...q.a } : { ...q.a, [at]: (q.a[at] || 0) + 2 }, t: q.t + 2 };
+  h.lvOv = Math.min(10, (h.lvOv ?? d.lv) + 2); h.lvPerm = true;
+} });
+// 기술차단: 파괴한 유닛이 먼저, 그다음 앞에서부터(원작의 '유닛 1, 2' 차례)
+for (const n of [...Array.from({ length: 7 }, (_, i) => 'U0' + (6532 + i)), ...Array.from({ length: 7 }, (_, i) => 'U0' + (6572 + i)), 'U06795', 'U07049', 'U08576']) put(n, { on_destroy: x => {
+  const k = x.killer; x.status([...(k && x.B.includes(k) ? [k] : []), ...x.B.filter(u => u !== k)].slice(0, 2), '중급망각', 2);
+} });
+// 힘의계승: 자신보다 레벨이 낮은 아군을 앞에서부터 2명
+for (let n = 8470; n <= 8476; n++) put('U0' + n, { on_destroy: x => x.addT(x.A.filter(u => u !== x.self && u.lv < x.self.lv).slice(0, 2), { ap: 2, hp: 2 }, 'permanent') });
+// 악마의할로윈: 소각장 맨 위 아이템을 소각하고, 덱포인트가 가장 높은 적(파괴한 유닛도 포함)
+put('U07671', { on_destroy: x => {
+  const i = x.me.grave.findLastIndex(c => x.card(c).t === 'I'); if (i < 0) return; x.me.grave.splice(i, 1);
+  const t = x.B.reduce((m, u) => !m || (x.d(u).dp || 0) > (x.d(m).dp || 0) ? u : m, null); if (!t) return;
+  t.st = []; x.status([t], '상급중독', 1); x.bestow([t], '변이', 3, null);
+} });
+
 export default P;

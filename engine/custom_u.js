@@ -7,9 +7,10 @@ const toHandCard = (x, P, i, name, t, ncs = false) => {
 const nextAlly = x => x.A.find(u => u.slot > x.self.slot);
 const equipFirst = (x, L, f, name) => { const u = L.find(u => !u.item && f(u.lv)); if (u) x.equip(u, x.idOf(name, 'I')); };
 const LEGACY = { 암흑: '속임수의반지', 불: '트리플스피어', 물: '지혜의투구', 숲: '플로라의반지', 금속: '유리가면', 대지: '대지의건틀렛', 빛: '영광의망토' };
-const legacyNone = { U04111: '마안석' };   // 무속성은 차원의관찰자만
 const legacy = x => {
-  const at = x.card(x.self.card).at, name = LEGACY[at] || (at === '없음' && legacyNone[x.self.card.id]);
+  const at = x.card(x.self.card).at, name = LEGACY[at];
+  // 무속성(차원의관찰자): 카드 글은 '마안석'이지만 원작은 적 핸드만 보물지도로 바꿈
+  if (at === '없음' && x.self.card.id === 'U04111') return void toHandCard(x, x.foe, hc(x, x.foe, d => d.t !== 'I'), '보물지도', 'I');
   if (!name) return;
   for (const P of [x.me, x.foe]) toHandCard(x, P, hc(x, P, d => d.t !== 'I'), name, 'I');
 };

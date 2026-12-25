@@ -315,7 +315,7 @@ P.U07975 = { on_kill: x => x.make('헬파이어', 'last', 1), shadow: [unUp, giv
 const stillOn = x => x.me.field[x.self.slot] === x.self;
 const perm = (u, spec) => { for (const [s, v] of Object.entries(spec)) u.mods.push({ s, set: v, until: 'perm' }); };
 P.U07977 = {
-  on_attack: x => { if (x.ap < 1) return; if (x.A.some(u => x.d(u).n === '아츠카에삭')) { x.add([x.self], { ap: 2, hp: 2 }); return; } const u = x.summonAt(x.idOf('아츠카에삭', 'U'), 'next'); if (u) perm(u, { ap: 3, dp: 1, hp: 3 }); },
+  on_attack: x => { if (x.ap < 1) return; if (x.A.some(u => x.d(u).n === '아츠카에삭')) { x.add([x.self], { ap: 2, hp: 2 }); return; } const u = x.putAt(x.me, x.self.slot + 1, x.cardAt(x.idOf('아츠카에삭', 'U'), 2)); if (u) perm(u, { ap: 3, dp: 1, hp: 3 }); },
   shadow: [unUp, giveDoubt], skills: doubtSkills,
 };
 P.U07978 = { on_attack: x => { if (x.other) x.status([x.other], '고갈', 1); }, shadow: [unUp, giveDoubt], skills: doubtSkills };

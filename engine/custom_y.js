@@ -192,7 +192,7 @@ const bond = x => {
 P.U08339 = { on_destroy: bond };
 P.U08337 = {
   on_destroy: bond,
-  on_attack: x => { if (x.ap < 1 || x.A.some(u => x.d(u).n === '아기해골전사')) return; const u = born(x, '아기해골전사', 'empty'); if (u) x.status([u], '하급강화', 1); },
+  on_attack: x => { if (x.ap < 1 || x.A.some(u => x.d(u).n === '아기해골전사')) return; const u = born(x, '아기해골전사', 'next'); if (u) x.status([u], '하급강화', 1); },
 };
 
 // ---------- 운명의퍼즐 유닛: 동전 · 후폭풍 ----------
@@ -201,7 +201,7 @@ const coinPerm = (u, k, d) => { if (u.coin?.[k]) u.mods.push({ s: 'coin_' + k, d
 P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) u.coin = { ...u.coin, dp: { n: 2, op: '-' } }; }, on_destroy: after };
 P.U08399 = {
   on_attack: x => {
-    const L = x.A.map(u => sum(Object.values(u.coin || {}).map(c => c?.n || 0))); if (!L.length) return;
+    const L = x.A.map(u => Math.max(0, ...Object.values(u.coin || {}).map(c => c?.n || 0).filter(n => n <= 5))); if (!L.length) return;   // 유닛마다 가장 많은 코인 수
     x.add(x.A.filter(u => u !== x.self), { ap: Math.min(...L), hp: Math.max(...L) });
   }, on_destroy: after,
 };
@@ -214,7 +214,7 @@ P.U07041 = {
     const d = x.card(h), lv = h.lvOv ?? d.lv ?? 0; if (lv < 1) return;
     const T = lv <= 2 ? { 암흑: '스컬다이노', 불: '마그마드래곤', 물: '판타즈믹켈피', 숲: '레전드비스트', 금속: '메탈브레이커', 대지: '가루다', 빛: '선더유니콘', 무: '소울비스트' }
       : { 암흑: '타무흐라트', 불: '크롬크루아흐', 물: '흐레스벨그', 숲: '아르케이어스', 금속: '다이에나', 대지: '도스마누스', 빛: '엘리자벳골드', 무: '황혼의관찰자' };
-    const id = x.idOf(T[d.at], 'U'); if (id) x.setHand(x.me, 0, x.cardAt(id, lv));
+    const id = x.idOf(T[d.at] || T.무, 'U'); if (id) { x.me.grave.push(h); x.setHand(x.me, 0, x.cardAt(id, lv)); }
   },
 };
 P.U07345 = { on_kill: x => { const id = x.idOf('펌프킹', 'U'); if (id && x.me.hand[0] && x.other && x.other.lv <= x.self.lv) x.setHand(x.me, 0, x.cardAt(id, 1)); } };

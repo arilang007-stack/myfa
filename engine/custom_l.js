@@ -328,9 +328,9 @@ export default {
   U06168: ancient,
   U06369: {
     on_kill: x => {
-      const src = x.foe.hand.find(h => h && ['M', 'E'].includes(x.card(h).t) && !sum(hcost(x, h).a));
+      const src = x.foe.hand.find(h => h && ['M', 'E'].includes(x.card(h).t));   // 원작은 NCS인지 보지 않음
       const i = x.me.hand.findIndex(Boolean);
-      if (src && i >= 0) x.setHand(x.me, i, { ...src, k: x.S.uid++, made: true });
+      if (src && i >= 0) { x.me.grave.push(x.me.hand[i]); x.setHand(x.me, i, { ...src, k: x.S.uid++, made: true }); }
     },
   },
   U06442: {
