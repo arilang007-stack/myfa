@@ -872,7 +872,7 @@ P.M03706 = {
   activated: x => { const a = x.A.find(u => shadow(x.d(u))); if (!a) return; const n = x.len(a); for (const c of hu(x, x.foe).filter(c => x.nlen(x.card(c)) === n)) hst(c, 'M03706', '마음의그림자', 3); x.status(x.B.filter(u => x.len(u) === n), '마음의그림자', 3); },
   statuses: { 마음의그림자: gloom },
 };
-P.M03713 = x => { if (!x.A.length || !x.A.every(u => shadow(x.d(u)))) return; const T = x.B.slice(0, units(x).filter(shadow).length), marked = T.filter(u => x.has(u, '마음의그림자')).map(u => u.card.id);
+P.M03713 = x => { if (!x.A.length || !x.A.every(u => shadow(x.d(u)))) return; const T = x.B, marked = T.filter(u => x.has(u, '마음의그림자')).map(u => u.card.id);
   x.add(T, { ap: -3, hp: -3 }); for (const id of marked) for (const u of spawned(x.me, () => x.summonAt(id, 'last'))) { u.atOv = '암흑'; u.raceOv = '섀도우'; } };
 // 인공여신제작
 P.M03717 = {

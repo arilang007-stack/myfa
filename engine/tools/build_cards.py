@@ -58,5 +58,7 @@ innate = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../data/ca
 for r in csv.DictReader(open(innate, encoding='utf-8')):
     c = out.get(r['카드ID'])
     if c: c['skx'] = c['sk']; c['sk'] = r['카드그림기술']
+# 원작 이름과 글자 수가 다른 카드(원작 이름: 하이퍼캐논·만월당주·추적루시·트리아이나·제압자놀드르·암시리타)
+for k, n in {'U06690': 5, 'U08352': 4, 'U08353': 4, 'U08355': 5, 'U08357': 6, 'U08358': 4}.items(): out[k]['nl'] = n
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'cards ->', dst)

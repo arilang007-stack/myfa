@@ -145,7 +145,10 @@ M.M01126 = x => {
 // 지속 표기 없는 교환·복사는 그 턴만(12-23 사용자): 바꾸기 전 값을 저장
 const turnOnly = u => { u.baseBack ||= { ...u.base }; u.symBack ||= { ...u.sym }; u.coinBack ||= structuredClone(u.coin); u.skillBack ||= { gsk: u.gsk ? { ...u.gsk } : null, skillCard: u.skillCard }; };
 const turnOnlyCard = (x, c) => { c.swapBack ||= { gsk: c.gsk ? { ...c.gsk } : null, skillCard: c.skillCard, hset: c.hset && { ...c.hset }, hsym: c.hsym && { ...c.hsym }, body: bodyOfCard(x, c) }; };
-const swapUnits = (x, a, b) => { turnOnly(a); turnOnly(b); const A = bodyOfUnit(a), B = bodyOfUnit(b), sa = skillOfUnit(a), sb = skillOfUnit(b); putBody(a, B); putBody(b, A); putSkill(a, sb); putSkill(b, sa); };
+// 원작: 기호는 각자 그대로 두고, 지금 수치만 맞바꿈(★·▲·▼는 자기 기호가 허락할 때만 바뀜)
+const symGo = (sym, o, n) => (sym === '★' || (sym === '▲' && n < o) || (sym === '▼' && n > o) ? o : n);
+const nowOf = (x, u) => Object.fromEntries(KS.map(k => [k, x.raw(u, k)]));
+const swapUnits = (x, a, b) => { const A = nowOf(x, a), B = nowOf(x, b); turnOnly(a); turnOnly(b); const sa = skillOfUnit(a), sb = skillOfUnit(b); x.set([a], B); x.set([b], A); putSkill(a, sb); putSkill(b, sa); };
 M.M01262 = x => { const a = x.A.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (!a) return; const b = x.B.find(v => v.lv >= a.lv); if (b) swapUnits(x, a, b); };
 // 무기의영혼화: 아이템의 공방체·코인·특수능력을 흡수하고 다시 장착 가능
 M.M01281 = x => { for (const u of x.A.filter(v => v.item)) {
@@ -163,7 +166,10 @@ M.M01291 = x => {
   if (!a || !b) return; const slot = a.slot; x.morphTo(a, b.card.id); const n = x.me.field[slot]; if (n && n !== a) mutate(x, n, 2);
 };
 // 핸드 유닛과 필드 유닛의 공방체·특수능력 교환
-const swapHandField = (x, c, u) => { turnOnlyCard(x, c); turnOnly(u); const a = bodyOfCard(x, c), b = bodyOfUnit(u), sa = skillOfCard(c), sb = skillOfUnit(u); putCardBody(c, b); putBody(u, a); putCardSkill(c, sb); putSkill(u, sa); };
+const swapHandField = (x, c, u) => {
+  const a = Object.fromEntries(KS.map(k => [k, hstat(x, c, k)])), b = nowOf(x, u), g = bodyOfCard(x, c).sym; turnOnlyCard(x, c); turnOnly(u); const sa = skillOfCard(c), sb = skillOfUnit(u);
+  x.set([u], a); c.hset = Object.fromEntries(KS.map(k => [k, symGo(g[k], a[k], b[k])])); if (c.hm) c.hm = c.hm.filter(m => !KS.includes(m.s)); putCardSkill(c, sb); putSkill(u, sa);
+};
 M.M01328 = x => { const c = hu(x, x.me).find(c => cd(x, c).at === '암흑'); if (!c) return; const u = x.B.find(v => x.len(v) === nlen(x, c)); if (u) swapHandField(x, c, u); };
 M.M01473 = x => { const c = hu(x, x.me)[0], u = x.B.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (c && u) swapHandField(x, c, u); };
 M.M01377 = x => {
@@ -268,7 +274,7 @@ M.M01995 = x => {
   const s = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (!s) return;
   const sk = skillOfUnit(s), ap = x.st(s, 'ap'), coin = structuredClone(s.coin);
   for (const u of x.A.filter(u => u !== s && x.eq(u, '야수'))) {
-    turnOnly(u); putSkill(u, sk); u.base.ap = ap;
+    turnOnly(u); putSkill(u, sk); x.set([u], { ap });
     u.coin = Object.fromEntries(KS.map(k => [k, coin[k] ? { ...(u.coin[k] || coin[k]), n: coin[k].n } : null]));
   }
 };
@@ -338,7 +344,7 @@ M.M02438 = x => { if (!metalOnly(x)) return; const a = x.A[0], b = x.B.at(-1); i
 M.M02449 = x => {
   const L = [...x.A.map(x.d), ...hu(x, x.me).map(c => cd(x, c))];
   if (!L.length || !L.every(d => d.aff === '위치') || x.B.length < 2) return;
-  const hi = x.B.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0], lo = x.B.filter(u => u !== hi).sort((p, q) => p.lv - q.lv || p.slot - q.slot)[0];
+  const hi = x.B.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0], lo = x.B.slice().sort((p, q) => p.lv - q.lv || p.slot - q.slot)[0];
   x.status([lo], '중급블라인드', L.length + 1); mutate(x, hi, L.length + 1);
 };
 // 지배자의텃세

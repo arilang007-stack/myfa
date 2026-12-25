@@ -245,8 +245,8 @@ Object.assign(M, {
   M03313: x => { for (const c of hu(x, x.me).filter(c => x.card(c).race === '독').slice(0, 2)) c.hsym = { ...c.hsym, ap: '▲' };
     if (!x.burn(x.me, d => d.n === '울프트래핑', 99)) return; const c = ht(x, x.foe, 'M')[0]; if (c && x.make(x.card(c).n, 'next', 1)) x.foe.hand[x.foe.hand.indexOf(c)] = null; },
   M03316: x => { if (!x.A.some(u => x.d(u).race === '유니콘')) return; const H = hu(x, x.me), all = H.every(c => x.card(c).race === '유니콘') && x.A.every(u => x.d(u).race === '유니콘');
-    for (const u of x.A) noSym(u, ['▼', '★']); for (const c of H) noSymHand(x, c, ['▼', '★']);
-    x.add(x.A, { ap: all ? 4 : 3, hp: all ? 4 : 3 }); for (const u of x.A) u.mods.push({ s: 'rate', d: 0.2, until: 'turn' }); if (all) for (const c of H) { hmod(c, 'ap', 1); hmod(c, 'hp', 1); } },
+    for (const u of x.A.slice(0, 1)) noSym(u, ['▼', '★']);
+    x.addT(x.A, { ap: all ? 4 : 3, hp: all ? 4 : 3 }, 'n_turns:1'); for (const u of x.A) u.mods.push({ s: 'rate', d: 0.2, until: 'turn' }); if (all) for (const c of H) { hmod(c, 'ap', 1); hmod(c, 'hp', 1); } },
   M03322: x => { const L = x.foe.back[0]; if (!L || !x.handEmpty(x.foe)) return; x.foe.back.shift(); x.addHand(x.foe, L); const n = x.nlen(x.card(L));
     x.hp(x.B.slice(0, 1), Math.max(0, 6 - n)); x.pool(x.B.slice(1, 2), n, 'DP→HP'); },
   M03335: x => { if (!x.A.some(u => x.d(u).race === '플랜트')) return; const L = x.me.back.find(l => x.card(l).at === '숲' && neu(x, l) > 0); if (L) { const n = neu(x, L); setNeu(x, L, 0); x.addT(x.A, { ap: n, hp: n }, 'permanent'); }

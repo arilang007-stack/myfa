@@ -2642,7 +2642,7 @@ const COND_RULES = [
   [/^(아이템장착=)?(.+?)(장착)?$/, m => (m[1] || m[3]) && known(m[2], '이름') && Ck(c => !!(c.self && c.self.item && cdOf(c, c.self.item).n === m[2]))],
   [/^자신제외한아군필드첫유닛$/, () => F((c, u) => fieldU(c.me).filter(x => x !== c.self)[0] === u)],
   // ---- 턴 ----
-  [/^카드이름글자수=(\d+)$/, m => ({ filter: (c, u) => cdOf(c, u).n.length === +m[1], pos: true, posAll: true })],   // 3-19
+  [/^카드이름글자수=(\d+)$/, m => ({ filter: (c, u) => nameLen(cdOf(c, u)) === +m[1], pos: true, posAll: true })],   // 3-19
   [/^아군필드(.+?)(종족|소속)유닛$/, m => known(m[1], m[2]) && F((c, u) => inGroup(cdOf(c, u), m[1], m[2]))],
   [/^아군핸드(.+?)(종족|소속)(마법|유닛|아이템)1?$/, m => known(m[1], m[2]) && F((c, h) => { const d = cdOf(c, h); return d.t === { 마법: 'M', 유닛: 'U', 아이템: 'I' }[m[3]] && inGroup(d, m[1], m[2]); })],   // 핸드 카드 고르기
   [/^앞단계에서파괴한아군핸드아이템카드1?$/, () => ({ step: true, check: c => !!c.step.hid })],   // 3-18
@@ -4118,7 +4118,7 @@ function coinCountParts(value,expression=false){
   }
   return result.length?result:null;
 }
-const nameLen = d => d?.nl ?? Array.from((d?.n||'').replace(/\s+/g,'')).length;
+const nameLen = d => d?.nl ?? Math.floor([...(d?.n || '').replace(/\s+/g, '')].reduce((n, c) => n + (c.charCodeAt(0) > 127 ? 2 : 1), 0) / 2);   // 원작: 숫자·영문은 반 글자(13시의저주 = 5)
 function unitQty(c,x,k){
   if(!x)return 0;
   if(k==='유지비')return upOf(c,x);
@@ -6096,7 +6096,7 @@ COND_RULES.unshift(
   [/^아군백필드생성유소울이모두금속소울이면적필드레벨≤6특수기술보유유닛$/, () => F((c, u) => { const k = Object.keys(prodOf(c, c.me)), pure = k.length > 0 && k.every(x => x === '금속'); return u.lv <= (pure ? 6 : 4) && hasSkill(c, u); })],
   [/^아니면레벨≤4특수기술보유유닛$/, () => N],
   [/^S랭크카드$/, () => Ck(c => !!c.self && cdOf(c, c.self).rk === 'S')],
-  [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => cdOf(c, u).n.length !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
+  [/^적군핸드카드수와적군필드카드이름수가일치하는유닛제외$/, () => F((c, u) => nameLen(cdOf(c, u)) !== handCount(c.foe))],   // 3-21 홀오브어비스: 이름 글자 수 = 적 핸드 카드 수인 유닛은 제외
   [/^아군필드에서아이템을장착한유닛$/, () => N],
   [/^인접한아군유닛2장이동일유닛$/, () => Ck(c => !!adjSame(c))],
   // 3-20 마법복제: 바로 뒤 칸(마법을 쓴 칸 +1)의 카드가 마법이고 마법복제가 아니며 덱포인트가 N 미만(사용자 확정 12-19: 바로 뒤 칸만 봄)
