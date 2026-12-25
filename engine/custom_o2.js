@@ -1297,6 +1297,11 @@ P.M02061 = x => {
   for (const [n, id] of [[up, 'M00177'], [y, 'M00340']]) for (let i = 0; i < n && room(x, x.me); i++) x.putAt(x.me, next(x), newCard(x, id));   // 무소울 쪽(라이트닝볼트)이 먼저
 };
 
+// 디스히어로: 마법 발동 뒤 적의 첫 히어로 능력 제거(카드 설명. 같은 묶음 중 이 5장만 빠져 있었음)
+for (const id of ['M03458', 'M03459', 'M03461', 'M03462', 'M03464']) {
+  const off = x => { x.foe.hero?.shift(); };
+  if (P[id]) { const f = P[id]; P[id] = x => { f(x); off(x); }; } else { const a = AFTER[id]; AFTER[id] = (x, old) => { if (a) a(x, old); else old(x); off(x); }; }
+}
 export default P;
 
 // ── 12-25 밤 11시: 한두 판씩 다르던 마법 ──
