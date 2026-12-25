@@ -490,3 +490,6 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
   if (!k.Q.hand[0]) { k.x.setHand(k.Q, 0, { id: ID(MCM[5 * a + no % 5]), k: k.x.S.uid++, made: true }); return; }
   if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.foe.slot + 1, { id: ID(MCU[8 * a + (no & 7)]), k: k.x.S.uid++, made: true }); if (u) u.acted = true;
 });
+MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); });
+MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
+MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음

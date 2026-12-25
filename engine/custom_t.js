@@ -152,7 +152,8 @@ const childOfFate = x => {
   if (best < 0) return; const name = CHILD[x.card(H[best]).at], id = name && x.idOf(name, 'U'); if (id) x.setHand(x.foe, best, { id, k: x.S.uid++, made: true });
 };
 const youth = { on_summon: FU2.U08337.on_summon, on_destroy: childOfFate, shadow: [FU2.U08337.shadow[0]] };
-reg('08338 08340 08341 08343', youth);
+reg('08338', youth);
+reg('08340 08341 08343', { on_summon: FU2.U08337.on_summon, selfDie: childOfFate, shadow: [FU2.U08337.shadow[0]] });   // 데이터 행이 없는 유닛은 selfDie라야 실행됨
 const nextAlly = x => x.A.find(u => u !== x.self && !u.acted && u.slot > x.self.slot);
 reg('08338', { statuses: S3.M02928.statuses, skills: S3.M02928.skills,
   on_attack: x => { if (x.ap < 1 || !x.other) return; const n = x.B.find(u => u !== x.other && !u.acted && u.slot > x.other.slot); x.status([x.other, ...(n ? [n] : [])], '약점부여', 2); } });

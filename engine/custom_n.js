@@ -237,7 +237,7 @@ export default {
   U05028: {
     on_summon: venomStates,
     on_soul_cost: venomStates,
-    on_destroy: x => { const n = x.foe.field.reduce((a, c) => a + (c ? x.nlen(x.card(c.card)) : 0), 0); x.pool(x.B, n, 'AP→DP→HP'); },
+    on_destroy: x => { const n = x.foe.field.reduce((a, c) => a + (c ? x.nlen(x.card(c.card)) : 0), 0); const k = x.killer; x.pool(k && x.B.includes(k) ? [k, ...x.B.filter(u => u !== k)] : x.B, n, 'AP→DP→HP'); },   // 공격한 유닛부터, 남으면 앞에서부터
   },
   U05123: { on_attack: mobius, on_destroy: soulExplo },
   U05127: { on_attack: mobius, on_destroy: soulExplo },
@@ -389,7 +389,8 @@ export default {
   U07950: { on_soul_cost: growing },
   U08054: { on_destroy: x => {
     const u = x.A.find(u => u !== x.self && u.slot > x.self.slot && x.d(u).race === '고블린');
-    if (u) { lvUp(x, u, 1); mod(x, u, { ap: 1, hp: 1 }, true); }
+    if (!u) return; const k = u.soulOv || x.card(u.card).cost, at = x.card(u.card).at;   // 레벨은 자기 속성 유소울 1로 오름(무소울 유지비 그대로)
+    u.soulOv = { a: { ...k.a, [at]: (k.a[at] || 0) + 1 }, t: k.t + 1 }; lvUp(x, u, 1); mod(x, u, { ap: 1, hp: 1 }, true);
   } },
   U08225: { on_attack: stealDefense },
   U08439: { on_attack: kendScale, on_destroy: drill },

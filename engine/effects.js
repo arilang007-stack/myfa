@@ -450,7 +450,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     nlen: data => nameLen(data),
     dropLands: (P, f, n) => { for (let k = 0; k < n; k++) { const i = P.back.findIndex(f); if (i < 0) break; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); } },
     // 3-73: 새로 만들기·바꾸기·핸드에서 버리기
-    make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
+    make: (name, where = 'next', n = 1, stun = false, side = owner, cid) => { if (dyingFull(S, S.players[side])) return; const has = t => Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === t), mg = !has('U') && has('M');
       if (mg) { const F = S.players[side].field; let k = 0; for (; k < n; k++) { const i = where === 'empty' ? F.findIndex(x => !x) : where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, side, F); if (i < 0 || i >= F.length || F[i]) break; F[i] = { kind: 'M', card: { id: mg, k: S.uid++, made: true }, owner: side, slot: i, lv: S.cards[mg].lv || 0, acted: stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: side, id: mg, slot: i }); } return k; }
       const t = { next: 'next_ally_field_unit', last: 'last_ally_field_unit', empty: 'ally_empty_slot' }[where]; let made = 0; for (let i = 0; i < n; i++) made += createCard(S, H, side, t, `card=${name}${stun ? ';행동불능' : ''}`, { ...(side === owner ? ctx : {}), ...(cid && { copyId: cid }) }) || 0; return made; },
     become: (u, id) => { if (live(u)) H.transform(u, id, { since: born0 }); },
@@ -465,9 +465,9 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 3-81: 히어로 포인트·NCS 교체·재생성·지형 생성
     src: ctx.sourceCard, attacking: () => S.attacker === owner,
     // R1: 지정 칸에 소환(어느 편이든), 모든 히어로 카운터 증감
-    summonIn: (P, card, i, o = {}) => (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
+    summonIn: (P, card, i, o = {}) => dyingFull(S, P) ? null : (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
     // 필드 at칸에 끼워 넣기(뒤 카드는 한 칸씩 밀림, 자리가 없으면 실패). 원작의 '필드 삽입'과 같음
-    putAt: (P, at, card, o = {}) => { const F = P.field, n = F.findLastIndex(Boolean) + 1; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length || n < 0) return null; const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null;
+    putAt: (P, at, card, o = {}) => { if (dyingFull(S, P)) return null; const F = P.field, n = F.findLastIndex(Boolean) + 1; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length || n < 0) return null; const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null;
       const c0 = typeof card === 'string' ? { id: card, k: S.uid++, made: true } : card; if (S.cards[c0.id].t === 'M') { F[i] = { kind: 'M', card: c0, owner: P.i, slot: i, lv: c0.lvOv ?? S.cards[c0.id].lv ?? 0, acted: !!o.stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: P.i, id: c0.id, slot: i }); return F[i]; }
       H.summon(P, c0.id, i, { ...o, card: c0 }); return F[i]; },
     // 레벨을 n으로 하고 전부 자기 속성 유소울로(유지비 0). perm이 아니면 그 턴만
@@ -502,7 +502,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
     burn: (P, f, n) => { let k = 0; for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
     summonSlot: (card, i) => H.summon(me, card, i, {}),
-    summonAt: (card, where, o = {}) => { const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, me.i, F); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
+    summonAt: (card, where, o = {}) => { if (dyingFull(S, me)) return null; const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, me.i, F); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
     newLand: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === 'L'); if (!id || P.back.length >= S.opt.backfield) return false; P.back.push({ id, k: S.uid++, made: true }); H.ev({ e: 'terrain', p: P.i, id }); synergy(S, null); return true; },
     // 3-90: 필드 코인을 그 턴만 바꿈(f(칸, 능력치) → 새 칸|null|undefined=그대로), 핸드에서 나온 유닛의 저장값 적용
@@ -2208,7 +2208,8 @@ export function midSkill(S, H, me, foe, fx, hit) {
   me.midDone = true; return k;
 }
 // me의 기술 중 phase에 해당하는 행 실행 (phase null = 전부, on_kill용). fx = 이번 한 번의 공격 정보
-export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; try { return runSkills0(S, ...a); } finally { soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
+const dyingFull = (S, P) => S.dying && S.players[S.dying.owner] === P && P.field.filter(u => u && u !== S.dying).length >= S.opt.slots - 1;
+export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; const dy = S.dying; try { return runSkills0(S, ...a); } finally { S.dying = dy; if (!dy) delete S.dying; soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
   initCards(S.cards,S.effects);
   if (triggers.includes('on_attack') || triggers.includes('on_defend')) { const r = originalSkill(S, H, me, foe, triggers.includes('on_attack'), phase, fx); if (r) return; }
@@ -2225,6 +2226,7 @@ function runSkills0(S, H, me, foe, triggers, phase, fx) {
     if (me.sealed) break;
     itemCustom(S, H, it.id, me, it.f, { self: me, killer: it.trigger === 'on_destroy' ? foe : null, other: foe, fx, ap: c.ap0(me), why: fx.why });
   }
+  if (triggers.includes('on_destroy') && foe) S.dying = me;   // 전투로 파괴될 때의 효과는 자신이 아직 자리를 차지한 채로 셈(원작): 5칸이 차 있으면 소환 안 됨
   // 유닛 직접 코드(전투 시점). 카드 자신의 기술이 아이템·부여 기술로 바뀌지 않았을 때만, 정해진 단계에서 한 번
   for (const t of ['on_attack', 'on_defend', 'on_damaged', 'on_kill', 'on_destroy']) {
     const cu = triggers.includes(t) && CUSTOM[sid]?.[t];

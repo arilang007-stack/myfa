@@ -690,7 +690,7 @@ const doubtSk = { 의문공격: { on_attack_seal: x => { if (freeHand(x.me) >= 0
 full('07976', {
   shadow: [despair, doubt], skills: doubtSk,
   defPre: x => {
-    const t = x.A.find(u => u !== x.self && u.slot > x.self.slot && !u.acted); if (!t) return;
+    const t = x.A.find(u => u !== x.self && !u.acted); if (!t) return;   // 자신 뒤가 아니라 맨 앞에서부터 행동가능한 첫 유닛
     const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
     x.morphTo(t, 'U07976'); const n = x.me.field[slot]; if (!n || n === t) return;
     x.set([n], stats); plainPerm(x, x.self); plainPerm(x, n);

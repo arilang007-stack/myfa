@@ -266,7 +266,7 @@ put('U08176', { on_destroy: x => {
   const h = x.me.hand[0]; if (!h) return; const d = x.card(h), lv = h.lvOv ?? d.lv;
   if (d.t !== 'U' || (h.affOv ?? d.aff) !== x.d(x.self).aff || lv > x.self.lv) return;
   const before = new Set(x.me.field); x.make(d.n, 'next', 1, false, x.me.i, h.id);
-  const u = x.me.field.find(v => v && !before.has(v)); if (!u) return;
+  const u = x.me.field.find(v => v && !before.has(v)); if (!u) { x.me.hand[0] = null; return; }   // 자리가 없으면 핸드 카드만 사라짐(원작)
   x.me.hand[0] = null; u.card = h; u.lv = lv; if (h.lvOv != null && !h.lvPerm) u.lvBack = d.lv || 0;
   for (const m of h.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
   if (h.gsk) u.gsk = { ...h.gsk };

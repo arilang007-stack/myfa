@@ -288,8 +288,6 @@ export default {
     on_destroy: x => {
       const u = x.self, k = soulOf(x, u);
       if (x.why === 'status' || k.t - colored(k) < 1 || x.handEmpty(x.me) < 1) return;
-      k.t -= 1;
-      Object.assign(u.card, { lvOv: hLv(x, u.card) - 1, lvPerm: true });
       reborn(x, k, (u.upd || 0) + 1);
     },
     on_summon: revived,
