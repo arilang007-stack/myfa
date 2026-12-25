@@ -48,7 +48,10 @@ export { SG };
 
 // ======================= 영역확장 =======================
 const landN = (x, names) => x.me.back.filter(L => names.includes(x.card(L).n)).length;
+// 만드는 지형은 상태가 걸린 유닛의 속성으로 정해짐(원작). 스컬맘모스 글의 강자의왕국/고블린왕국은 오타이고 원작은 스컬시티/해골도시
+const ZONE = { 암흑: ['스컬시티', '해골도시'], 불: ['강자의왕국', '고블린왕국'], 물: ['생환의도시', '갑골위문명'], 숲: ['숲의안식처', '세계수의그늘'], 금속: ['초복합연구실', '이동식연구소'], 대지: ['지나간자리', '솟아난호수'], 빛: ['클라우드시티', '구름도시'] };
 const expand = (secret, event) => ({ end: x => {
+  [secret, event] = ZONE[x.self.atOv || x.d(x.self).at] || [secret, event];
   if (x.me.back.length < x.S.opt.backfield) return void x.newLand(x.me, secret);
   const L = x.me.back.find(L => x.card(L).lp === 1), id = idOf(x, event, 'L');
   if (L && id) x.setLand(L, id);
@@ -65,7 +68,7 @@ const declare = names => x => { const n = landN(x, names); if (!n) return; x.fx.
 const zone = (id, land, count, def) => full(id, { on_summon: x => x.status([x.self], '영역확장', 1), statuses: { 영역확장: expand(...land) }, shadow: [regress(count)], ...def });
 
 const SKULL = ['스컬시티', '해골도시'], KING = ['강자의왕국', '고블린왕국'], LIFE = ['생환의도시', '갑골위문명'], FOREST = ['숲의안식처', '세계수의그늘'], LAB = ['초복합연구실', '이동식연구소'], CLOUD = ['클라우드시티', '구름도시'], SAND = ['지나간자리', '솟아난호수'];
-// 스컬맘모스: 본그로잉 / 영역선포(스컬시티). 영역확장·회귀의 지형은 카드 글대로 강자의왕국/고블린왕국
+// 스컬맘모스: 본그로잉 / 영역선포. 영역확장·회귀의 지형도 스컬시티/해골도시(카드 글의 강자의왕국/고블린왕국은 오타, 원작 확인)
 zone('08625', KING, KING, {
   atkSeal: x => {
     x.me.grave.push(made(x, idOf(x, '본타워', 'I')));
