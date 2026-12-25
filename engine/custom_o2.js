@@ -949,10 +949,15 @@ AFTER.M01513 = (x, old) => { const S = [x.me, x.foe].map(Q => [Q, Q.grave.length
 P.M03787 = null; delete P.M03787;
 P.M03845 = x => {
   const f = d => d.aff === '아르슬만', m = x.hands(x.me).length, n = x.srcLv() + sum(x.me.field.filter(c => c && f(cd(x, c.card))), c => c.lv || cd(x, c.card).lv || 0) + sum(x.me.hand.slice(0, m).filter(h => h && f(cd(x, h))), h => lvH(x, h)); if (n <= 0) return;
-  const G = x.foe.grave, U = G.filter(c => cd(x, c).t === 'U').reverse(), c = top(U.filter(c => lvH(x, c) <= n), v => lvH(x, v)); if (!c) return; G.splice(G.indexOf(c), 1);
+  const G = x.foe.grave, T = [...G].reverse(), isU0 = c => c && cd(x, c).t === 'U', U = Array.from({ length: T.filter(isU0).length }, (_, i) => T.slice(i).find(isU0)).filter(Boolean), c = top(U.filter(c => lvH(x, c) <= n), v => lvH(x, v)); if (!c) return; G.splice(G.indexOf(c), 1);
   const k = sum(Object.values((c.costOv || cd(x, c).cost || {}).a || {}), v => v); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); if (k) x.add(x.me.field.filter(u => u?.kind === 'U'), { ap: k, hp: k });
 };
-AFTER.M03811 = (x, old) => { const E = x.A.filter(u => x.d(u).race === '엘프'), n = x.foe.field.filter(Boolean).length, L = E.slice(n).filter(u => u.lv % 2); old(x); if (L.length) x.status(L, '엘븐송', 3); };
+AFTER.M03811 = x => {   // 뒤로 간 카드도 차례가 돌아오면 다시 비교(원작). 비교할 적이 없으면 0레벨로 봄
+  const E = x.A.filter(u => x.d(u).race === '엘프'), F = () => x.foe.field.filter(Boolean); let gone = 0;
+  for (let i = 0, n = Math.max(E.length, F().length); i < n; i++) { const a = E[i], L = F(), t = L[i - gone]; if (!a) continue;
+    if (a.lv % 2 === (t ? t.lv % 2 : 0)) { if (t) { if (t.kind === 'U') x.status([t], '행동불능', 1); else t.acted = true; const O = [...L.filter(v => v !== t), t]; x.foe.field.fill(null); O.forEach((v, j) => { x.foe.field[j] = v; v.slot = j; }); } gone++; }
+    else x.status(t?.kind === 'U' ? [a, t] : [a], '엘븐송', 3); }
+};
 P.M02185 = x => {
   const [a, b] = x.A, fire = u => u && x.d(u).at === '불', T = x.B.slice(0, 2), go = (u, e) => { const n = Math.abs(x.st(u, 'ap') - x.st(u, 'hp')), minus = Object.values(u.coin).some(o => o?.op === '-'); if (e) x.add([e], { hp: -n }); x.coinTurn([u], o => (o ? { ...o, op: '+' } : undefined)); if (!minus) { const v = Math.ceil(n / 2); if (v) x.add([u], { ap: v, hp: v }); } };
   if (b && !(fire(a) && fire(b))) return; if (b) go(b, T[1]); if (fire(a)) go(a, T[0]);
