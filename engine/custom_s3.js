@@ -206,7 +206,7 @@ const EP4_METAL = new Set(["U00059","U00060","U00061","U00062","U00067","U00068"
 P.M02179 = x => { const n = x.hand(x.me).filter(d => d.n === '미궁배회').length + x.grave(x.me, '미궁배회') + 1, H = x.A.filter(u => x.d(u).aff === '헬시리온'), src = H[0]?.coin.ap; if (!H.length) return;
   const T = x.B.slice(0, n); x.coinTurn(T, () => (src ? { ...src } : null)); const L = H.slice(0, T.length); x.grant(L, '일격필살'); x.status(L, '중급생명회복', 2); };
 // 블러디레이지
-const framed = { on: x => { if (x.state.n > 1) x.self.kills = (x.self.kills || 0) + 1; }, end: x => { x.self.kills = (x.self.kills || 0) + 1; } };
+const framed = { on: x => { x.self.kills = (x.self.kills || 0) + 1; } };   // 원작: 거는 즉시 1킬, 매턴 1킬
 P.M02194 = { activated: x => { const u = x.A.find(u => x.d(u).at === '불'); if (!u) return; for (const n of ['광폭화', '누명', '데스']) if (x.live(u)) x.status([u], n, 3); }, statuses: { 누명: framed } };
 // 자연의주술
 P.M02223 = {
@@ -355,7 +355,7 @@ P.M02557 = x => { const U = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.ma
 // 여왕의명령
 const POISON = { 하급중독: '중급중독', 중급중독: '상급중독', 상급중독: '상급중독' };
 P.M02576 = {
-  activated: x => { const G = x.A.filter(u => x.d(u).race === '버그'); x.addOwn(G, '동귀어진'); for (const u of G) for (const s of u.xsk || []) if (s.name === '동귀어진') s.turn = true; if (!x.A.some(u => x.d(u).race === '버그' && x.d(u).aff === '로드')) return;
+  activated: x => { const G = x.A.filter(u => x.d(u).race === '버그'); x.addOwn(G, '동귀어진'); for (const u of G) for (const s of u.xsk || []) if (s.name === '동귀어진') s.turn = true; if (!x.A.some(u => x.d(u).aff === '로드')) return;
     for (const u of x.B.slice(0, 2)) { const old = u.st?.find(s => POISON[s.name]); if (old) u.st = u.st.filter(s => s !== old); x.status([u], old ? POISON[old.name] : '하급중독', 3); } },
   skills: { 동귀어진: { on_defend: x => { const u = x.self; if (!x.other || !x.live(u)) return; const n = sum(KS.map(k => x.raw(u, k))); x.fx.noAp = true; x.fx.bonus = 0; x.dmg([x.other], n, 'DP→HP'); x.vanish([u]); } } },
 };

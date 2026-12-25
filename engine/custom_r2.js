@@ -300,7 +300,7 @@ M.M02205 = x => {
 M.M02210 = {
   activated: x => { const u = x.A[0]; if (!u || !moveSide(x, u, x.foe.i, 'last', true)) return; x.bestow([u], '누명', 3, 'M02210'); x.bestow([u], '잠입', 3, 'M02210'); },
   statuses: {
-    누명: { on: x => { if (x.state.n > 1) x.self.kills = (x.self.kills || 0) + 1; } },
+    누명: { on: x => { x.self.kills = (x.self.kills || 0) + 1; } },
     잠입: { on: x => { const n = x.self.kills || 0; if (n) x.add(x.A.filter(v => v !== x.self), { ap: -n, hp: -n }); } },
   },
 };

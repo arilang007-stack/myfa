@@ -811,7 +811,7 @@ CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack }
 for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, f] of Object.entries(AFTER)) { const old = CUSTOM[k]; const key = typeof old === 'function' ? null : ['activated', 'magic', 'cast'].find(q => typeof old?.[q] === 'function'); if (typeof old !== 'function' && !key) throw new Error('AFTER ' + k); CUSTOM[k] = key ? { ...old, [key]: x => f(x, old[key]) } : x => f(x, old); }   // 먼저 있던 코드를 돌리고 덧붙임
-for (const L of [CUSTOM_O1, CUSTOM_O2]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
+for (const L of [CUSTOM_O1, CUSTOM_O2]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v !== 'function' ? { ...(CUSTOM[k] || {}), ...v } : CUSTOM[k] && typeof CUSTOM[k] === 'object' ? { ...CUSTOM[k], activated: v, magic: undefined, cast: undefined } : v;   // 상태·기술 정의는 그대로 두고 발동 효과만 바꿈
 for (const [id, [k, f]] of Object.entries(SHADOW_ADD)) { const L = [...(CUSTOM[id]?.shadow || [])]; L[k] = f; CUSTOM[id] = { ...CUSTOM[id], shadow: L }; }
 for (const [ids, from, keys] of SAME) for (const id of ids.split(' ')) CUSTOM[id] = { ...(CUSTOM[id] || {}), ...Object.fromEntries(keys.map(k => [k, CUSTOM[from][k]])) };
 { const f = CUSTOM.U08206.on_soul_cost; CUSTOM.U08206 = { ...CUSTOM.U08206, on_soul_cost: undefined, on_status_start: x => (x.stName === '켄드제압' ? void f(x) : false) }; }   // 켄드제압: 걸 때 바로 한 번 포함 3번

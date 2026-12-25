@@ -3826,7 +3826,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],k=P.field[2],x=Q.field[0],y=Q.field[1],z=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
   P.back=[card('W'),card('W'),card('W')];fire(ids[0]);eq('120 빛 장비 AP절반 대상2 지형 절반2',[stat(x,'ap'),stat(y,'dp'),stat(z,'ap')],[2,1,2]);
-  fire(ids[3]);eq('120 실제 특수기술 적 AP 감소와 대지 강화',[stat(x,'ap'),stat(y,'ap'),stat(z,'ap'),stat(v,'ap'),stat(v,'hp')],[0,-1,2,7,13]);
+  fire(ids[3]);eq('120 실제 특수기술 적 AP 감소와 대지 강화',[stat(x,'ap'),stat(y,'ap'),stat(z,'ap'),stat(v,'ap'),stat(v,'hp')],[0,-1,2,5,11]);
   fire(ids[2]);eq('120 가드만 중급강화',[stat(k,'ap'),stat(k,'hp'),stat(u,'hp')],[4,11,9]);
   fire(ids[4]);eq('120 마법 레벨2 파괴 뒤 코인확률 +10%',[Q.field[3],u.mods.some(m=>m.s==='rate'&&m.d===0.1)],[null,true]);
   fire(ids[1]);eq('120 조롱공격 첫 적 변경 후 비조롱 한 장 피해',[Q.field[0],stat(y,'hp'),stat(z,'hp')],[null,9,9]);
@@ -5345,7 +5345,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 // 3-106: 카드 글에 뜻이 적힌 상태
 { const {giveStatus,statusTick}=await import('../effects.js'); const H={ev(){},stat,destroy:(P,u)=>{P.field[u.slot]=null;P.grave.push(u.card);},summon:(P,id,slot)=>{const v={kind:'U',card:{id,k:k++},slot,owner:P.i,base:{ap:1,dp:0,hp:3},sym:{ap:'',dp:'',hp:''},coin:{},mods:[],dmg:0,lv:2,kills:0};P.field[slot]=v;return v;}};
   const S=setup(); initCards(S.cards,{}); S.effects={}; put(S,0,'U',0); put(S,0,'U',1); const [a,b]=S.players[0].field;
-  giveStatus(S,H,a,'속박',1,null,null); eq('속박: 맨 뒤로 이동',[S.players[0].field.indexOf(a)>S.players[0].field.indexOf(b),a.slot===S.players[0].field.indexOf(a)],[true,true]);
+  giveStatus(S,H,a,'속박',1,null,null); eq('속박: 거는 턴에는 제자리',a.slot,0); statusTick(S,H); eq('속박: 다음 소울코스트에 상대편 필드로',[a.owner,S.players[1].field[a.slot]===a],[1,true]); { S.players[1].field[a.slot]=null; }
   const ap=stat(b,'ap'),hp=stat(b,'hp'); giveStatus(S,H,b,'환청',1,null,null); eq('환청: 공체 교환',[stat(b,'ap'),stat(b,'hp')],[hp,ap]);
   b.mods=[]; b.st=[]; giveStatus(S,H,b,'돌연변이',2,null,null); eq('돌연변이: 유지턴×2 증가',[stat(b,'ap')-ap,stat(b,'hp')-hp],[4,4]);
   b.mods=[]; b.st=[]; giveStatus(S,H,b,'고독',1,null,null); S.attacker=0; statusTick(S,H); eq('고독: 해제시 다른 아군 파괴',[S.players[0].field.includes(a),S.players[0].field.includes(b)],[false,true]); }

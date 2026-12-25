@@ -507,7 +507,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
       if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return;
-      const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
+      const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] || CUSTOM[ctx.src]?.states?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
       for (const u of L) if (live(u)) giveStatus(S, H, u, name, turns, src, row ? row[6] : null); },
     grant: (L, name, dur = 'n_turns:1') => { for (const u of L) if (live(u)) grantSkill(S, H, u, name, dur, null); },
     grantOwn: (L, name, atk = true, left = 1) => { for (const u of L) if (live(u) && u.kind === 'U') { u.gsk = { name, rows: [], atk, left, src: null, from: ctx.src }; if (atk) u.sealed = false; H.ev({ e: 'grantSkill', p: u.owner, slot: u.slot, name, turns: left === Infinity ? -1 : left }); } },
@@ -678,7 +678,7 @@ function settleZones(S, m) {
   if (!m || S.stTick) return; const all = new Set();
   for (const P of S.players) { for (const Z of [P.hand, P.back, P.grave, P.deck]) for (const c of Z) if (c) all.add(c); for (const u of P.field) if (u) { all.add(u.card); if (u.item) all.add(u.item); } for (const st of P.ench) for (const e of st) all.add(e.card); }
   S.players.forEach((P, p) => m.zones[p].forEach((old, z) => { const Z = z ? P.back : P.hand;
-    old.forEach((o, i) => { if (!o) return; const [c, id] = o, now = Z[i];
+    old.forEach((o, i) => { if (!o || o[0].gone) return; const [c, id] = o, now = Z[i];   // gone: 원작에서 삭제하는 카드
       if (all.has(c) ? !(c.id !== id && Z.includes(c)) : !(now && now !== c && !old.some(v => v && v[0] === now) && (!z || Z.length === old.length))) return;
       swapGrave(S, P).push(c.id === id && !all.has(c) ? c : { id, k: S.uid++, made: c.made }); }); }));
 }
@@ -1017,6 +1017,7 @@ function apply(S, H, u, op, value, dur, ctx) {
       const m = { s: k, until: d.until, turns: d.turns, src: ctx.src, post: !!u.flips };
       if (op === 'modify_stats' && v[k].op === '=' && v[k].v === 0) continue;   // 3-23(버그 수정): "+3 / 0 / +1"의 0은 그 능력치 변화 없음(set_stats "ap=0"만 0으로 바꿈)
       if (v[k].op === '=') { m.set = v[k].v; if (k === 'hp') u.dmg = 0; } else m.d = v[k].v;
+      if (m.d != null && dur === 'permanent') m.force = true;   // 원작의 영구 증감은 원본 수치를 바꾸므로 기호에 안 막힘(12-25)
       if (m.d != null && /ignore_symbols=/.test(value)) m.force = true;   // 공격흡수·생명흡수: 상대의 ▲▼★ 무시(12-10 확정)
       u.mods.push(m);
     }
@@ -2778,10 +2779,26 @@ const STATUS = {
   숲잠입: { forest: true },   // 3-22: 아군 백필드 가을의물든숲 수만큼 AP/HP 증가 + 장거리공격 부여(매 소울코스트 다시, 그 턴만)
   휴식: { d: { hp: 2 } }, 하급생명회복: { d: { hp: 1 } }, 중급생명회복: { d: { hp: 2 } }, 상급생명회복: { d: { hp: 4 } },
   하급스트랭스: { d: { ap: 1, hp: 1 } },
-  질식: { grow: { ap: 2, dp: 2 } }, 한파: { grow: { dp: 1, hp: 1 } }, 지옥의불꽃: { fire: true },
+  질식: { left4: ['ap', 'dp'] }, 한파: { left4: ['dp', 'hp'] }, 지옥의불꽃: { fire: true },
   코인증여: { coinN: 2 },   // 3-24: 농민(핸드에서 소환 2턴간 "coin=+2" = 코인 개수 +2, 그 턴만)
   행동불능: { stun: true },
   스턴: { d: { ap: -2, dp: -1, hp: -2 }, skill: '혼란공격' },   // 3-39(사용자 확정 12-22): 행동불능이 아니라 AP-2·DP-1·HP-2 + 혼란공격 부여(상태 지속 동안)
+  // 원작 상태 함수: 건 카드에 따로 정의가 없을 때
+  누명: { fn: ({ u }) => { u.kills = (u.kills || 0) + 1; } },
+  잠입: { fn: ({ S, u }) => { const n = u.kills || 0; if (n) for (const v of fieldU(S.players[u.owner])) if (v !== u) v.mods.push({ s: 'ap', d: -n, until: 'turn', src: 'st' }, { s: 'hp', d: -n, until: 'turn', src: 'st' }); } },
+  피어: { fn: ({ H, u, add }) => { const a = H.stat(u, 'ap'), d = H.stat(u, 'dp'), h = H.stat(u, 'hp'); add('ap', d, true); add('dp', h, true); add('hp', a, true); } },
+  아이언실드: { fn: ({ S, u, add }) => { const c = { S }, k = v => [...(cdOf(c, v).eq || [])].sort().join(), n = fieldU(S.players[u.owner]).filter(v => k(v) === k(u)).length; add('ap', n); add('dp', n); add('hp', n); }, skill: '강철화' },
+  회피: { end: 'toDeck' },
+  데모닉: { race: '데몬', fn: ({ S, u, add }) => { const c = { S }, n = fieldU(S.players[1 - u.owner]).filter(v => cdOf(c, v).race === '데몬').length; if (n) add('dp', -n); } },
+  // 원작 상태 함수를 1~6턴으로 걸어 본 값(12-25)
+  드림워터: { d: { hp: 3 } }, 램프: { d: { ap: -2, dp: 2 } }, 공격증폭: { d: { ap: 4 } }, 체력증폭: { d: { hp: 3 } },
+  카르마: { fn: ({ s, add }) => { const t = Math.min(9, s.left + 1); add('ap', -Math.floor((t + 2) / 3)); add('dp', -Math.floor((t + 1) / 3)); add('hp', -Math.floor(t / 3)); } },
+  암흑성장: { fn: ({ s, add }) => { const t = s.left + 1; if (t < 20) { add('ap', t); add('hp', t); } } },
+  위축: { fn: ({ s, add }) => add('ap', -Math.min(9, s.left + 1)) },
+  킨들링: { fn: ({ s, add }) => { const n = 4 - s.left; if (n > 0) { add('dp', -n); add('hp', -n); } } },
+  업보: { fn: ({ H, u, s, add }) => { const n = Math.abs(s.left + 1 - H.stat(u, 'ap')); if (n) add('hp', -n); } },
+  어딕션: { fn: ({ S, u, add }) => { const n = [...cdOf({ S }, u).n.replace(/[^가-힣A-Za-z0-9]/g, '')].length; add('ap', n); add('hp', n); }, end: 'die' },
+  뱀피릭: { race: '뱀파이어', skill: '흡혈확산' }, 테디어스: { rate: 0.2, skill: '솔감소' },
   추락: { half: true }, 마력약화: { handMagic: -1 }, 소울링크: {},
   // 3-72: 규칙_상태.csv에 적힌 상태 추가(직접 짠 마법이 거는데 효과가 없던 것)
   마력강화: { handMagic: 1 },
@@ -2794,29 +2811,29 @@ const STATUS = {
   표적: { front: true }, 카운팅이큅: {},
   데스: { end: 'vanish' }, 고갈: { end: 'noItem' },
   // 3-106: 카드 글(★)에 뜻이 적힌 상태
-  속박: { back: true },   // 매턴 소울코스트시에 필드 맨 뒤로 이동
+  속박: { fn: ({ S, H, u, s }) => { if (s.n > 1) sideMove(S, H, u); }, end: 'side' },   // 원작: 매턴 소울코스트에 상대편 필드 맨 뒤로 넘어감(거는 턴에는 안 움직임)
   검의부름: { end: 'swordCall' },   // 해제시 유닛 속성에 따른 2레벨 유닛을 아군 필드 빈공간에 소환
   환청: { fn: ({ H, u, add }) => { const a = Math.max(0, H.stat(u, 'ap')), h = Math.max(0, H.stat(u, 'hp')); add('ap', h, true); add('hp', a, true); } },   // 공체를 서로 바꾼다
   고독: { end: 'lonely' },   // 해제시 자신을 제외한 아군 필드 유닛 전부 파괴
-  돌연변이: { fn: ({ s, add }) => { const n = (s.total === Infinity ? 1 : s.total) * 2; add('ap', n); add('hp', n); }, end: 'mutant' },   // 유지턴×2만큼 공체 증가, 해제시 1턴간 AP-2/DP-2
+  돌연변이: { fn: ({ s, add }) => { const n = Math.min(3, s.left + 1) * 2; add('ap', n); add('hp', n); }, end: 'mutant' },   // 유지턴×2만큼 공체 증가, 해제시 1턴간 AP-2/DP-2
   // 3-41: 카드 규칙설명·규칙_상태.csv에 적힌 상태 (지금까지 걸기만 하고 효과가 없었음)
   하급빙결: { d: { ap: -2, dp: 2, hp: -2 } }, 중급빙결: { d: { ap: -3, dp: 3, hp: -3 } }, 상급빙결: { d: { ap: -4, dp: 4, hp: -4 } },
   하급석화: { set: { ap: 0 }, d: { dp: 1 } }, 프리즈: { set: { ap: 0, dp: 0 } },
   만취: { d: { ap: -3, dp: -2, hp: 1 }, rate: 0.2 },
   중급스트랭스: { d: { ap: 2, hp: 2 } }, 상급스트랭스: { d: { ap: 3, hp: 3 } }, 중급스트렝스: { d: { ap: 2, hp: 2 } }, 상급스트렝스: { d: { ap: 3, hp: 3 } }, 하급스트렝스: { d: { ap: 1, hp: 1 } },
-  감전: { skill: '일반공격', fn: ({ s, add }) => { const n = s.left === Infinity ? 4 : s.left; add('dp', -n); add('hp', -n); } },
+  감전: { skill: '일반공격', fn: ({ s, add }) => { const n = s.left === Infinity ? 4 : s.left + 1; add('dp', -n); add('hp', -n); } },
   참: { fn: ({ S, add }) => add('ap', -(S.turn % 10)) },
   업화: { fn: ({ u, add }) => { if (u.kills) add('hp', -2 * u.kills); } },
   폭주: { fn: ({ u, add }) => { const n = Math.abs(4 - (u.kills || 0)); add('ap', n); add('hp', n); } },
   천벌: { fn: ({ H, u, add }) => { const k = u.kills || 0; if (k > 1) for (const st of STATS) { const v = H.stat(u, st); if (v > 0) add(st, Math.ceil(v / k) - v); } } },
-  키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]][Math.min(9, Math.max(1, s.left)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
+  키스멧: { fn: ({ s, add }) => { const [a, d, h] = [[1, 0, 0], [1, 1, 0], [1, 1, 1], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 2, 2], [3, 3, 2], [3, 3, 3]][Math.min(9, Math.max(1, s.left + 1)) - 1]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
   중급광폭화: { dynamic: 'kills', skill: '광분공격' },
   라이즈업: { skill: '라이즈업' },
   야수화: { ability: '야수' }, 마법화: { ability: '마법' },
   금욕: { fn: ({ S, u }) => { const n = upkeepOf(S, u); if (n > 0) gainSoul(S, u.owner, 'type=무소울;count=+' + n, u); } },
   망각: { skill: '일반공격' },
   중급망각: { skill: '일반공격', fn: ({ u, add }) => { for (const k of STATS) if (u.coin[k]) add('coin_' + k, u.coin[k].op === '-' ? 1 : -1); } },   // 3-49
-  엘븐송: { fn: ({ S, u, s, add }) => { const n = s.left === Infinity ? 3 : s.left, v = cdOf({ S }, u).race === '엘프' ? n : -n; add('ap', v); add('hp', v); } },
+  엘븐송: { fn: ({ S, u, s, add }) => { const n = Math.min(3, s.left + 1), v = cdOf({ S }, u).race === '엘프' ? n : -n; add('ap', v); add('hp', v); } },
   정화: { endInto: '순수한영혼' }, 화염영혼: { endInto: '지옥행인' },
   스피시즈: { fn: ({ S, u, add }) => {
     const P = S.players[u.owner], c = { S }, race = cdOf(c, u).race; if (!race || race === '없음') return;
@@ -2824,12 +2841,12 @@ const STATUS = {
     add('ap', [1, 1, 1, 2, 2, 2, 3, 3, 3, 4][n - 1]); const dp = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3][n - 1], hp = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3][n - 1]; if (dp) add('dp', dp); if (hp) add('hp', hp);
   } },
   훈련: { fn: ({ S, u, add }) => { const n = fieldU(S.players[u.owner]).filter(x => hasStatus(x, '훈련')).length; if (n) for (const k of STATS) add(k, n); } },
-  세이크리드: { fn: ({ S, u, add }) => { const c = { S }, at = cdOf(c, u).at, n = handCd(c, S.players[u.owner]).filter(d => ['U', 'I'].includes(d.t) && d.at === at).length + 1; add('ap', n); add('hp', n); } },
+  세이크리드: { fn: ({ S, u, add }) => { const c = { S }, at = cdOf(c, u).at, n = handCd(c, S.players[u.owner]).filter(d => ['U', 'I'].includes(d.t) && d.at === at).length; if (n) { add('ap', n); add('hp', n); } } },
   하급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) add('hp', 1); } },
   중급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) { add('ap', 1); add('hp', 1); } } },
   불안정: { fn: ({ S, add }) => { for (const k of ['ap', 'hp']) add(k, 1 + Math.floor(S.rng.next() * 7), true); } },
   중급불안정: { fn: ({ S, add }) => { for (const k of STATS) add(k, Math.floor(S.rng.next() * 5), true); } },
-  그로잉: { fn: ({ S, u, s }) => { if (s.n > 1 && u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
+  그로잉: { fn: ({ S, u, s }) => { if (u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
 };
 // 변이 대상 후보: 덱에 넣을 수 있는(덱포인트가 있는) 다른 유닛 카드 전체에서 무작위
 export const mutantPool = (S, id) => Object.keys(S.cards).filter(k => k !== id && S.cards[k].t === 'U' && S.cards[k].dp != null);
@@ -2995,13 +3012,16 @@ function fireStatus(S, H, u, s) {
       }
     }
 
+    const cur = s.left === Infinity ? 1 : s.left + 1;   // 원작은 지금 남은 턴으로 셈
+    for (const k of D.left4 || []) if (cur < 4) add(k, -(4 - cur));
     for (const k in D.grow || {}) add(k, -(D.grow[k] + s.n - 1));
-    if (D.fire) add('hp', -((s.total === Infinity ? 1 : s.total) + s.n - 1));
+    if (D.fire && cur < 6) add('hp', -(6 - cur));
     if (D.rate) add('rate', D.rate);
     if (D.forest) { const n = S.players[u.owner].back.filter(x => S.cards[x.id] && S.cards[x.id].n === '가을의물든숲').length; if (n) { add('ap', n); add('hp', n); } grantSkill(S, H, u, '장거리공격', 'n_turns:1', null); }
     if (D.coinN) { u.stCoin = { ap: (u.stCoin ? u.stCoin.ap : 0) + D.coinN, dp: (u.stCoin ? u.stCoin.dp : 0) + D.coinN, hp: (u.stCoin ? u.stCoin.hp : 0) + D.coinN }; battleCoin(S, u, D.coinN); synergy(S, null); }
     if (D.skill) grantSkill(S, H, u, D.skill, 'n_turns:1', null);
     if (D.fn) D.fn({ S, H, u, s, add });
+    if (D.race) { if (!('raceBack' in u)) u.raceBack = u.raceOv; u.raceOv = D.race; }
     if (D.ability) u.eqOv = [D.ability];
     if (D.stun) u.acted = true;
     if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; F[u.slot] = null; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
@@ -3021,6 +3041,14 @@ function otherStatusRow(rows, row, name) {
   if (c.includes(n)) return false;
   return rows.some(r => { if (r[3] !== 'apply_status' || r[6] !== row[6]) return false; const o = /status=([^;]+)/.exec(r[4])?.[1].replace(/\s/g, ''); return !!o && o !== n && c.includes(o); });
 }
+// 속박: 두 편의 상태를 다 처리한 뒤 상대편 필드 맨 뒤로(빈칸이 없으면 그대로)
+function sideMove(S, H, u) {
+  (S.after = S.after || []).push(() => {
+    const P = S.players[u.owner], Q = S.players[1 - u.owner]; if (P.field[u.slot] !== u) return;
+    const at = Q.field.findLastIndex(Boolean) + 1; let to = at < Q.field.length ? at : Q.field.findIndex(v => !v); if (to < 0) return;
+    P.field[u.slot] = null; H.ev({ e: 'fieldMove', p: P.i, from: u.slot, to }); u.owner = Q.i; u.slot = to; Q.field[to] = u;
+  });
+}
 function endStatus(S, H, u, s) {
   u.st = u.st.filter(x => x !== s);
   H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: s.name, why: 'end' });
@@ -3036,6 +3064,10 @@ function endStatus(S, H, u, s) {
     if (id) { H.transform(u, id); const nu = P.field[u.slot]; if (nu && nu !== u && lo !== 'C') giveStatus(S, H, nu, '트랜스랭크', 5, null, null); }
   }
   if (D && D.end === 'swordCall' && P.field[u.slot] === u) { const n = SWORD_CALL[cdOf({ S }, u).at], slot = P.field.findIndex(x => !x), id = n && cardArg(n, 'U'); if (id && slot >= 0) H.summon(P, id, slot, {}); }
+  if (D && D.race && 'raceBack' in u) { u.raceOv = u.raceBack; delete u.raceBack; }
+  if (D && D.end === 'side') sideMove(S, H, u);
+  if (D && D.end === 'die' && P.field[u.slot] === u && !hpProtected(u)) H.destroy(P, u, 'status');
+  if (D && D.end === 'toDeck' && P.field[u.slot] === u) { P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); }
   if (D && D.end === 'lonely' && P.field[u.slot] === u) for (const v of fieldU(P)) if (v !== u && P.field[v.slot] === v && !hpProtected(v)) H.destroy(P, v, 'status');
   if (D && D.end === 'mutant' && P.field[u.slot] === u) u.mods.push({ s: 'ap', d: -2, until: 'turn', src: 'st' }, { s: 'dp', d: -2, until: 'turn', src: 'st' });
   if (D && D.end === 'noItem' && P.field[u.slot] === u && !u.item && !hpProtected(u)) H.destroy(P, u, 'status');  // 고갈

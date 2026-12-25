@@ -115,7 +115,7 @@ function lvDown(x, name, n = 1, P = x.me) { const c = HC(P).find(c => x.card(c).
 const setTiming = (x, f, n = 99) => { for (const c of HC(x.me).filter(c => f(x.card(c))).slice(0, n)) c.tmOv = '공방'; };
 // 에피소드 소속 유닛(data/cards_full.csv 에피소드 칸에서 뽑은 번호 구간). 엔진 카드 데이터에 에피소드가 없어 둠
 const epSet = R => { const S = new Set(); for (const [a, b] of R) for (let i = a; i <= b; i++) S.add('U' + String(i).padStart(5, '0')); return S; };
-const EP12 = epSet([[1,261],[268,270],[272,275],[277,313],[315,322],[324,347],[3920,3925]]), EP2 = epSet([[138,138],[163,261],[268,270],[272,275],[277,313],[315,322],[324,347]]), EP34 = epSet([[262,267],[271,271],[276,276],[314,314],[323,323],[348,498],[548,749],[4351,4357],[5564,5570]]);
+export const EP12 = epSet([[1,261],[268,270],[272,275],[277,313],[315,322],[324,347],[3920,3925]]), EP2 = epSet([[138,138],[163,261],[268,270],[272,275],[277,313],[315,322],[324,347]]), EP34 = epSet([[262,267],[271,271],[276,276],[314,314],[323,323],[348,498],[548,749],[4351,4357],[5564,5570]]);
 Object.assign(P_, {
   M02143: x => { const it = nid(x, '신전기둥', 'I'), n = x.me.grave.filter(c => c !== x.src && x.card(c).n === '재빠른보수').length + 1; for (const u of x.A.filter(u => x.eq(u, '장비')).slice(0, n)) x.equip(u, it); },
   M02144: x => { const h = cnt(x, '유물발견') + 1, g = x.me.grave.filter(c => c !== x.src && x.card(c).n === '유물발견').length, L = x.A.slice(0, 2);
