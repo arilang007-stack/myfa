@@ -149,7 +149,9 @@ M.M03413 = x => { const c = HC(x.foe)[0]; if (!c) return; const n = Math.ceil(nl
   const u = nextUnit(x, 'U03130'); if (!u) return; u.card.aura4 = true; u.base.ap += n; u.base.hp += n; };
 M.M03536 = x => { const L = x.A.filter(u => x.d(u).race === '섀도우' || x.d(u).aff === '그레미어'); // '가장 많으면' = 다른 어떤 종족·소속보다 적지 않으면(동률 포함, custom_i mostRace와 같음)
   const C = {}; for (const u of x.A) if (!L.includes(u)) for (const k of [x.d(u).race, x.d(u).aff]) if (k && k !== '없음') C[k] = (C[k] || 0) + 1;
-  if (!L.length || L.length < Math.max(0, ...Object.values(C))) return;
+  const g = x.A.filter(u => x.d(u).aff === '그레미어').length, s = x.A.filter(u => x.d(u).race === '섀도우').length, T = {}; for (const u of x.A) for (const [k, v] of [['a', x.d(u).aff], ['r', x.d(u).race]]) if (v && v !== '없음') T[k + v] = (T[k + v] || 0) + 1;
+  const best = (n, p, me) => n > 0 && Object.entries(T).every(([k, v]) => k[0] !== p || k === p + me || v < n);   // 원작: 소속끼리·종족끼리 견줘 혼자 가장 많을 때
+  if (!best(g, 'a', '그레미어') && !best(s, 'r', '섀도우')) return;
   const B = x.B; x.add(B, { ap: -2, hp: -2 }); if (L.filter(x.live).length >= 2 && B.filter(u => !x.live(u)).length <= 1 && x.A[0]) x.addOwn([x.A[0]], '증오확산'); };
 M.M03536 = { activated: M.M03536, skills: { 증오확산: { on_defend: x => { const t = x.other; if (!t) return; const nx = x.S.players[t.owner].field.find((v, i) => i > t.slot && v?.kind === 'U' && !v.acted); x.add([t, nx].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); } } } };
 M.M03642 = {

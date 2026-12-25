@@ -678,7 +678,7 @@ function settleZones(S, m) {
   if (!m || S.stTick) return; const all = new Set();
   for (const P of S.players) { for (const Z of [P.hand, P.back, P.grave, P.deck]) for (const c of Z) if (c) all.add(c); for (const u of P.field) if (u) { all.add(u.card); if (u.item) all.add(u.item); } for (const st of P.ench) for (const e of st) all.add(e.card); }
   S.players.forEach((P, p) => m.zones[p].forEach((old, z) => { const Z = z ? P.back : P.hand;
-    old.forEach((o, i) => { if (!o || o[0].gone) return; const [c, id] = o, now = Z[i];   // gone: 원작에서 삭제하는 카드
+    old.forEach((o, i) => { if (!o) return; if (o[0].gone) { delete o[0].gone; return; } const [c, id] = o, now = Z[i];   // gone: 원작에서 삭제하는 카드
       if (all.has(c) ? !(c.id !== id && Z.includes(c)) : !(now && now !== c && !old.some(v => v && v[0] === now) && (!z || Z.length === old.length))) return;
       swapGrave(S, P).push(c.id === id && !all.has(c) ? c : { id, k: S.uid++, made: c.made }); }); }));
 }
@@ -2786,6 +2786,7 @@ const STATUS = {
   // 원작 상태 함수: 건 카드에 따로 정의가 없을 때
   누명: { fn: ({ u }) => { u.kills = (u.kills || 0) + 1; } },
   잠입: { fn: ({ S, u }) => { const n = u.kills || 0; if (n) for (const v of fieldU(S.players[u.owner])) if (v !== u) v.mods.push({ s: 'ap', d: -n, until: 'turn', src: 'st' }, { s: 'hp', d: -n, until: 'turn', src: 'st' }); } },
+  용맹: { fn: ({ S, u, add }) => { const n = Math.max(0, u.lv - upkeepOf(S, u)); if (n) { add('ap', n); add('hp', n); } } },
   피어: { fn: ({ H, u, add }) => { const a = H.stat(u, 'ap'), d = H.stat(u, 'dp'), h = H.stat(u, 'hp'); add('ap', d, true); add('dp', h, true); add('hp', a, true); } },
   아이언실드: { fn: ({ S, u, add }) => { const c = { S }, k = v => [...(cdOf(c, v).eq || [])].sort().join(), n = fieldU(S.players[u.owner]).filter(v => k(v) === k(u)).length; add('ap', n); add('dp', n); add('hp', n); }, skill: '강철화' },
   회피: { end: 'toDeck' },
@@ -3026,7 +3027,7 @@ function fireStatus(S, H, u, s) {
     if (D.stun) u.acted = true;
     if (D.front) { const F = S.players[u.owner].field; if (F[u.slot] === u && u.slot > 0) { let hole = F.slice(0, u.slot).findLastIndex(x => !x); if (hole < 0) hole = u.slot; F[u.slot] = null; for (let i = hole; i > 0; i--) { F[i] = F[i - 1]; if (F[i]) F[i].slot = i; } F[0] = u; H.ev({ e: 'fieldMove', p: u.owner, from: u.slot, to: 0 }); u.slot = 0; } }
     if (D.back) { const F = S.players[u.owner].field, last = F.findLastIndex(Boolean); if (F[u.slot] === u && u.slot !== last) { const from = u.slot; F[from] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = from; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } H.ev({ e: 'fieldMove', p: u.owner, from, to: u.slot }); synergy(S, null); } }
-    if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v > 0) add(k, Math.floor(v / 2) - v); }
+    if (D.half) for (const k of STATS) { const v = H.stat(u, k); if (v) add(k, Math.trunc(v / 2) - v); }
     if (D.handMagic) { const n = handCards(S.players[u.owner]).filter(h => ['M', 'E'].includes(S.cards[h.id].t)).length; if (n) { add('ap', D.handMagic * n); add('hp', D.handMagic * n); } }
     H.ev({ e: 'statusFire', p: u.owner, slot: u.slot, name: s.name });
   } else if(CUSTOM[s.src]?.on_status_end||(S.effects?.[s.src]||[]).some(r=>r[6]===s.eid&&statusEndEquip(r)?.name===s.name)){

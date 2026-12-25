@@ -192,7 +192,7 @@ M.M03157 = act(x => { const hum = d => d.race === '휴먼'; const n = hu(x, x.me
 M.M03198 = act(x => { const g = x.me.grave;
   let best = null; for (let i = g.length - 1; i >= 0; i--) { const c = g[i]; if (cd(x, c).t === 'U' && !G(c, 'unique') && (!best || lv(x, c) > lv(x, best))) best = c; }
   if (!best) return; const need = Math.ceil(lv(x, best) / 2), light = c => c !== best && cd(x, c).t === 'U' && cd(x, c).at === '빛';
-  if (g.filter(light).length < need || x.me.field.findLastIndex(Boolean) + 1 >= x.me.field.length) return;
+  if (g.filter(c => cd(x, c).t === 'U' && cd(x, c).at === '빛').length <= need || x.me.field.findLastIndex(Boolean) + 1 >= x.me.field.length) return;
   g.splice(g.indexOf(best), 1); const u = x.summonAt(best.id, 'last', { card: best }); if (!u) { g.push(best); return; }
   x.burn(x.me, (d, c) => light(c), need); });
 
@@ -200,7 +200,7 @@ M.M03221 = act(x => { const m = x.magics(x.foe).find(v => v.lv <= 3);
   if (m) { const l = m.lv; x.kill([m]); if (!x.live(m)) { const h = HC(x.foe).find(c => (cd(x, c).t === 'L' ? 0 : lv(x, c)) === l); if (h) toGraveHand(x.foe, h); } return; }
   const metal = c => cd(x, c).t === 'I' && cd(x, c).at === '금속';
   if (HC(x.me).some(c => cd(x, c).t === 'I')) {                  // 핸드에 아이템이 있으면 복사(시크릿 아닌 금속), 없을 때만 소각장에서
-    const h = HC(x.me).find(c => metal(c) && !G(c, 'secret'));
+    const h = HC(x.me).find(c => cd(x, c).t === 'I' && !G(c, 'secret'));   // 원작은 핸드에서는 속성을 안 봄
     if (h) x.addHand(x.me, { ...structuredClone(h), k: x.S.uid++, made: true });
     return; }
   const i = x.me.grave.findLastIndex(metal); if (i >= 0 && x.handEmpty(x.me)) x.addHand(x.me, x.me.grave.splice(i, 1)[0]); });

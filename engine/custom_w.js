@@ -1,3 +1,4 @@
+import { mostOf } from './most.js';
 // W조: 남은 마법 + 핸드 카드·지형·그 턴 코인 저장 기능. customApi(x) 사용
 const M = {};
 const KS = ['ap', 'dp', 'hp'];
@@ -229,10 +230,10 @@ Object.assign(M, {
     for (const u of x.B.slice(-2)) x.pool([u], n, 'AP→DP→HP'); for (const c of H) if (upH(c) >= 3) c.hup = (c.hup || 0) - 1; },
 });
 // ※ 서머닝: 남은 무소울 1 이상 + 소환 소울이 모두 유소울이면 덱 맨 위에 NCS 재생성, 히어로 카운터 +1, 남은 무소울 0
-function summoning(x, hero) {
+export function summoning(x, hero) {
   const c = x.src?.costOv || x.S.cards[selfId(x)].cost;
   if (x.me.soul.t < 1 || x.ncsCast() || c.t !== sum(Object.values(c.a || {}))) return;
-  x.me.deck.unshift({ id: selfId(x), k: x.S.uid++, made: true, costOv: { a: {}, t: c.t } }); x.hero(hero); x.me.soul.t = 0; x.me.soul.a = {};
+  x.me.deck.unshift({ id: selfId(x), k: x.S.uid++, made: true, costOv: { a: {}, t: c.t } }); x.hero(hero); x.me.soul.t = 0;   // 원작은 무소울만 0
 }
 const attrMade = x => { const m = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(prodOf(x, L).a)) if (v > 0) m[k] = (m[k] || 0) + v; return m; };
 const noSym = (u, syms) => { u.sym = Object.fromEntries(Object.entries(u.sym || {}).map(([k, v]) => [k, syms.includes(v) ? '' : v])); };
@@ -288,7 +289,7 @@ const has = (x, P, n) => x.grave(P, n) + x.hand(P).filter(d => d.n === n).length
 const items = (x, P, n) => has(x, P, n) + hc(P).filter(c => c.gear && x.S.cards[c.gear].n === n).length + P.field.filter(u => u?.item && x.card(u.item).n === n).length + P.field.filter(u => u?.kind === 'U' && x.d(u).n === n).length;
 const born = (x, name, where = 'next', stun = false) => { const old = new Set(x.me.field); x.make(name, where, 1, stun); return x.me.field.find(o => o && !old.has(o)); };
 const allHF = (x, P) => [...hu(x, P).map(c => x.card(c)), ...P.field.filter(u => u?.kind === 'U').map(x.d)];
-const most = (x, f) => { const L = allHF(x, x.me); return L.filter(f).length * 2 > L.length; };
+const most = (x, f) => { const L = allHF(x, x.me); return mostOf(L, f); };
 const toHandNcs = (x, c) => { c.costOv = { a: {}, t: (c.costOv || x.card(c).cost || { t: lv(x, c) }).t }; return c; };
 const magicsHF = (x, P) => [...ht(x, P, 'M').map(c => lv(x, c)), ...x.magics(P).map(m => m.lv)];
 const tracker = x => { const o = born(x, '매직트랙커', 'last', true); if (o) { const n = magicsHF(x, x.foe).length; o.lv = n; o.card = x.cardAt(o.card.id, n); } };
@@ -302,7 +303,7 @@ Object.assign(M, {
   M03595: x => { const n = Math.ceil(items(x, x.me, '심마의관') * 1.5); for (const u of x.B.filter(u => u.lv <= n)) if (x.handEmpty(x.foe)) { const c = u.card; x.toHand([u]); hst(c, '데스', 1); } },
   M03596: x => { const m = x.me.field.find((o, i) => o?.kind === 'M' && i > castSlot(x)); if (m) equip(x, x.A.find(u => u.lv === m.lv && !u.item), '볼케닉코어');
     const h = x.hand(x.me).filter(d => d.n === '볼케닉코어').length, n = items(x, x.me, '볼케닉코어') - x.grave(x.me, '볼케닉코어'), T = x.B.slice(0, h >= 1 || x.grave(x.me, '볼케닉코어') >= 2 ? 3 : 2); if (n > 0) x.dmg(T, n, 'DP→HP'); },
-  M03598: x => { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '신록의악기'); const n = items(x, x.me, '신록의악기') * 2, f = x.foe.field.find(Boolean); if (f && f.lv <= n) x.vanish([f]); },
+  M03598: x => { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '신록의악기'); const n = items(x, x.me, '신록의악기') * 2, f = x.foe.field.find(c => c && c.lv <= n); if (f) x.vanish([f]); },   // 원작: 조건에 맞는 첫 카드
   M03599: x => { const n = items(x, x.me, '플레이트아머') + 1; let k = 0; for (let i = 0; i < n; i++) if (born(x, '퀵실버')) k++; if (k <= 2) { const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '플레이트아머'); } },
   M03609: x => { const F = x.A.filter(u => x.d(u).race === '머메이드'); if (!F.length) return; const b = x.B[0]; if (b) { const n = Math.min(6, Math.abs(sum(F.map(u => u.lv)) - b.lv)); if (n) x.dmg(x.B.slice(0, 2), n, 'DP→HP'); } for (const c of hu(x, x.foe).slice(0, 2)) hst(c, '참', 2); },
   M03610: x => { const u = x.A.find(u => x.d(u).race === '마린'); if (!u) return; if (x.handEmpty(x.me)) { equip(x, u, '거대문어발'); const c = u.card, it = u.item; if (it) { c.gear = it.id; u.item = null; } x.toHand([u]); }

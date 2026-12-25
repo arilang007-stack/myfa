@@ -1,3 +1,4 @@
+import { mostOf } from './most.js';
 // J조: 마법(피해·능력치·상태·이동). import 없음 — custom.js에 그대로 병합 가능
 const P_ = {};
 const K3 = ['ap', 'dp', 'hp'], PHYS = ['dp', 'hp'];
@@ -448,7 +449,7 @@ const pure1 = x => x.attrKinds() === 1;
 const heroClear = P => { for (const h of P.hero || []) h.c = 0; };
 // 아군 핸드 + 필드 장착 + 소각장의 아이템 수
 const items = (x, f) => hc(x.me).filter(c => f(x.card(c))).length + x.me.field.filter(u => u?.item && f(x.card(u.item))).length + gc(x, x.me, f).length;
-const majority = (x, f) => { const L = [...hc(x.me).filter(c => is(x, c, 'U')).map(c => x.card(c)), ...x.A.map(u => x.d(u))]; const k = L.filter(f).length; return k > 0 && k * 2 > L.length; };
+const majority = (x, f) => { const L = [...hc(x.me).filter(c => is(x, c, 'U')).map(c => x.card(c)), ...x.A.map(u => x.d(u))]; return mostOf(L, f); };
 // 소각장에서 조건에 맞는 카드를 n장까지 게임에서 삭제
 const wipe = (x, P, f, n = 99) => take(x, P, f, n).length;
 Object.assign(P_, {
@@ -488,7 +489,7 @@ Object.assign(P_, {
   M03625: x => { if (!pure1(x)) return; const t = cards(x.foe)[0]; if (!t) return; const lv = t.lv; x.foe.field[t.slot] = null; if (t.item) x.foe.grave.push(t.item); x.foe.deck.unshift(t.card); const L = F(x.foe).slice(0, lv); unsym(x, L, ['ap'], ['▲', '★'], true); add(x, L, { ap: -3 }); },
   M03627: x => { if (!pure1(x) || !x.A.length) return; const A = x.A.slice(0, 3), d = Math.min(6, ceil2(sum(A, u => x.st(u, 'ap')))), E = x.B; if (d && E.length) x.hp([...new Set([E[0], E.at(-1)])], d); add(x, A, { ap: 1 }); },
   M03631: x => { if (x.B.length) { const t = maxBy(x.B, u => x.d(u).dp || 0), c = t.card; x.foe.field[t.slot] = null; if (t.item) x.foe.grave.push(t.item); c.hm = [{ s: 'ap', set: 0, perm: true }, { s: 'dp', set: 0, perm: true }, { s: 'hp', set: 1, perm: true }]; c.costOv = { a: {}, t: cost(x, c).t }; x.me.deck.unshift(c); } x.hero('파이어파워'); },
-  M03632: x => { const t = cards(x.foe)[0]; if (t) { toEnemyBack(x, t); const d = Math.min(4, t.slot + 1); x.dmg(F(x.foe).filter(u => u !== t), d, PHYS); } x.hero('워터파워'); },
+  M03632: x => { const t = cards(x.foe)[0]; if (t) { toEnemyBack(x, t); const d = Math.min(4, cards(x.foe).length); x.dmg(F(x.foe).filter(u => u !== t), d, PHYS); } x.hero('워터파워'); },
   M03634: x => { const H = hc(x.foe).slice(0, 4); x.B.slice(0, x.A.length).slice(0, 4).forEach((u, i) => { if (H[i]) x.dmg([u], x.nlen(x.card(H[i])), PHYS); }); x.hero('메탈파워'); },
   M03636: x => { const t = x.B[0]; if (t) { x.hp([t], 5); if (!dead(x, t)) x.pool(F(x.foe).filter(u => u !== t).reverse(), 9, ['hp']); } x.hero('세인트파워'); },
   M03638: x => { if (!hf(x, x.me, named('임페릴나이트'))) return; x.grant(x.B, '일반공격'); for (const n of ['희생자', '제물탐색자']) if (x.handEmpty(x.me)) { const [c] = take(x, x.me, d => d.t === 'U' && d.n === n); if (c) x.addHand(x.me, c); } nextSoul(x.me, '암흑', 3); },

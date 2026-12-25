@@ -26,7 +26,7 @@ function burnMagic(x, name) {
 // ※ 발동후 속성 조건(아군 백필드 생성 유소울 1~2종) → 핸드 1번 카드를 1레벨 올린 NCS 자신으로. NCS로 쓴 것은 다시 안 생김
 function ncsAgain(x, name) {
   const k = x.attrKinds(), id = x.idOf(name, 'M');
-  if (id && !x.ncsCast() && k >= 1 && k <= 2 && x.me.hand[0]) x.setHand(x.me, 0, x.cardAt(id, x.S.cards[id].lv + 1, true));
+  if (id && !x.ncsCast() && k >= 1 && k <= 2 && x.me.hand[0] && x.hd(x.me.hand[0]).at === x.S.cards[id].at) x.setHand(x.me, 0, x.cardAt(id, x.S.cards[id].lv + 1, true));
 }
 // 앞 유닛부터 HP만큼씩 나눠 주는 단계별 HP 피해
 function stepHp(x, n) { for (const u of x.B) { if (n <= 0) break; const k = Math.min(n, x.st(u, 'hp')); x.hp([u], k); n -= k; } }

@@ -1,3 +1,4 @@
+import { mostOf } from './most.js';
 // M4 점검 수정분: custom.js에 덮어씀
 const K3 = ['ap', 'dp', 'hp'];
 const skills = (x, u) => String(x.skill(u)).split(/[\/,·]/).map(s => s.trim());
@@ -171,7 +172,7 @@ FIX.M03454 = x => { const n = x.me && x.foe.hand.filter(Boolean).length, no = ['
   const c = x.me.hand.find(c => c && x.card(c).t === 'U' && (x.card(c).eq || []).includes('야수') && lv(c) <= n && x.card(c).dp < 50 && !no.some(s => (x.card(c).sk || '').includes(s))); if (!c) return; c.hsym = { ...c.hsym, ap: '▲' };
   const i = x.me.hand.indexOf(c), o = x.summonAt(c.id, 'next'); if (!o) return; x.me.hand[i] = null; o.card = c; o.sym = { ...o.sym, ap: '▲' }; const v = Math.ceil(x.st(o, 'ap') / 2); x.add(x.B.slice(0, 1), { ap: -v, hp: -v }); };
 // M03731: 소속 오타 '놈트' → 데이터의 '농트'(아무것도 안 되던 것)
-FIX.M03731 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!(P.filter(d => d.aff === '농트').length * 2 > P.length)) return; const id = x.idOf('성직자암살', 'M');
+FIX.M03731 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!mostOf(P, d => d.aff === '농트')) return; const id = x.idOf('성직자암살', 'M');
   for (const S of [x.me, x.foe]) { const c = S.hand.find(Boolean); if (c) S.hand[S.hand.indexOf(c)] = { id, k: x.S.uid++, made: true, costOv: { a: {}, t: x.S.cards[id].cost.t } }; }
   const n = [...x.me.grave, ...x.foe.grave].filter(c => DISPEL_W.has(c.id)).length; if (n) x.add(x.A.filter(u => x.d(u).aff === '농트'), { ap: n }); };
 // M03737: 기술 2개 유닛의 치명공격 판정 / 영구 표시 없는 필드 부여는 그 턴만(핸드 카드 부여는 유지)
@@ -187,7 +188,7 @@ FIX.M03747 = x => { const has = s => String(s || '').split(/[\/,·]/).includes('
   const n = f() + x.me.hand.filter(c => c && x.card(c).t === 'U' && has(c.gsk?.name || x.card(c).sk)).length + x.me.grave.filter(c => c !== x.src && x.card(c).t === 'U' && has(x.card(c).sk)).length;
   if (x.A[0] && n) x.add([x.A[0]], { ap: n, hp: n }); x.set(x.B.slice(0, f()), { ap: u => x.part(u, 'ap', 2, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / 2) }); };
 // M03758: 소속 오타 '비술로' → 데이터의 '비슐로'(아무것도 안 되던 것)
-FIX.M03758 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!(P.filter(d => d.aff === '비슐로').length * 2 > P.length)) return; let k = 0;
+FIX.M03758 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!mostOf(P, d => d.aff === '비슐로')) return; let k = 0;
   if (x.foe.back.some(l => x.card(l).n === '용암폭포')) { x.dropLands(x.foe, l => x.card(l).n === '용암폭포', 1); k++; }
   for (let i = x.me.grave.length - 1; i >= 0; i--) if (x.me.grave[i] !== x.src && x.card(x.me.grave[i]).n === '미노망치병') { x.me.grave.splice(i, 1); k++; break; }
   for (const t of x.foe.field.filter(Boolean).slice(0, k)) if (t.kind === 'U') x.vanish([t]); else x.kill([t]); };

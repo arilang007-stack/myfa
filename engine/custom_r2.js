@@ -567,7 +567,7 @@ M.M03525 = x => {
   const n = ht(x, x.me, 'I').length;
   const t = x.foe.field.filter(v => v && v.lv <= n).sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (!t) return;
   x.vanish([t]); if (t.kind === 'M') x.kill([t]); if (x.live(t)) return;
-  x.me.grave.push(newCard(x, find(x, '소울플레이팅', 'M')));
+  x.me.grave.push(newCard(x, 'M03438'));
   for (const c of ht(x, x.me, 'I')) {
     const v = nlen(x, c) + 1, level = lv(x, c), cost = costOf(x, c);
     x.me.hand[x.me.hand.indexOf(c)] = newCard(x, find(x, '리빙캐논'), { lvOv: level, lvPerm: true, costOv: cost, hset: { ap: v, dp: 0, hp: v }, hsym: { ap: '★', dp: '★', hp: '' } });
