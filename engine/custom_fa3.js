@@ -46,7 +46,7 @@ P.U04126 = { on_summon: x => x.status([x.self], '훈련', Infinity) };
 
 // 쉐이프쉬프팅: 적 필드 유닛이 더 많으면 변경 유닛, 아니면 기본 유닛(U04183과 같은 방식)
 const shift = (base, alt) => x => {
-  if (x.stName !== '쉐이프쉬프팅') return false;
+  if (x.stName !== '쉐이프쉬프팅') return false; if (x.S.summoning === x.self) return;   // 소환한 순간에는 바뀌지 않음(원작)
   const u = x.self, want = x.B.length > x.A.length ? alt : base;
   if (u.card.id === want) return;
   x.morphTo(u, want);

@@ -58,7 +58,7 @@ const RISE = { 5: 'ap_symbol=★', 4: 'dp_symbol=★', 3: 'hp_symbol=', 2: 'ap_s
 reg('04470 04471 04472 04473 04474 04475 04476', { states: { 상승: { start: x => { const s = RISE[x.state.left]; if (x.state.left === 3) x.symOp([x.self], 'remove_symbol', 'symbol=▼,★,▲;filter=HP', 'n_turns:1'); else if (s) x.symbol([x.self], s); } } } });
 // 쉐이프쉬프팅: 적 필드 유닛이 더 많으면 변경 유닛, 아니면 기본 유닛
 const shift = (base, name) => x => {
-  if (x.stName !== '쉐이프쉬프팅') return false;
+  if (x.stName !== '쉐이프쉬프팅') return false; if (x.S.summoning === x.self) return;   // 소환한 순간에는 바뀌지 않음(원작)
   const u = x.self, want = x.B.length > x.A.length ? x.idOf(name, 'U') : base;
   if (!want || u.card.id === want) return;
   x.morphTo(u, want);

@@ -132,7 +132,7 @@ put('06795 06799', { on_summon: x => x.status([x.self], '중급트랜지션', In
 put('07938', { on_summon: x => x.status([x.self], '차원성장', 3), statuses: { 차원성장: { on: noop, end: x => x.addT([x.self], { ap: 1, hp: 1 }, 'permanent') } } });
 put('07039', { on_summon: x => x.bestow([x.self], '죄악의실험', 3, 'U07039'), statuses: { 죄악의실험: { on: noop, end: x => { x.self.split = true; x.addT([x.self], { ap: 2, hp: 2 }, 'permanent'); } } } }); skip('07039', r => r[3] === 'apply_status');
 put('08469', { on_summon: x => { if (!x.self.card.clone) later(x.self, '신모공', 3, 'U08469'); } });
-put('07020 07021 07024', { on_summon: x => { x.self.lv = 2; } }); put('07022 07023', { on_summon: x => { x.self.lv = 2; } });
+// 듀얼 1레벨 유닛은 필드에서도 1레벨, 유지비 0(원작 실행으로 다시 확인 12-25)
 // 테자로샤: 소환 즉시 발동하고 바로 해제
 put('06988 07628', { on_summon: x => x.bestow([x.self], '중급차원봉쇄', 1, x.self.card.id) });
 // 레벨링: 다음 턴 번호의 끝자리(0은 10)가 레벨. 레벨이 오르면 유소울이 늘고, 내리면 유지비부터 줄어듦. 능력치는 그 턴만

@@ -151,7 +151,7 @@ P.U04050 = {
 // ---------- 쉐이프쉬프팅: 아로스아벨 ↔ 엘더엘프 ----------
 P.U04183 = {
   on_status_start: x => {
-    if (x.stName !== '쉐이프쉬프팅') return false;
+    if (x.stName !== '쉐이프쉬프팅') return false; if (x.S.summoning === x.self) return;   // 소환한 순간에는 바뀌지 않음(원작)
     const u = x.self, big = x.B.length > x.A.length, want = big ? 'U04354' : 'U04183';
     if (u.card.id === want) return;
     x.morphTo(u, want);
