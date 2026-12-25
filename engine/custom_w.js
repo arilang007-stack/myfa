@@ -272,7 +272,7 @@ Object.assign(M, {
   M03470: x => { const A = attrMade(x); if (!x.A.length || Object.keys(A).join() !== '금속') return; const u = x.A.at(-1); if (u.item) x.addT([u], { ap: 2, hp: 2 }, 'permanent'); else equip(x, u, '용병의망토');
     const n = Math.min(3, x.up(u) + 1); x.add(x.B, { ap: -n, hp: -n }); },
   M03539: x => { if (!x.A.some(u => x.d(u).race === '호드' || x.d(u).aff === '드루이드')) return; const n = x.B.length, f = hc(x.foe).find(c => x.card(c).t !== 'L' && lv(x, c) === n); if (f) toss(x.foe, f);
-    const lim = hu(x, x.me).length + 1, c = hc(x.me).find(c => ['U', 'M'].includes(x.card(c).t) && x.card(c).n !== '보호의숲' && x.card(c).dp <= 50 && lv(x, c) <= lim); if (c) x.make(x.card(c).t === 'U' ? c.id : x.card(c).n, 'next', 1); },
+    const lim = x.A.length + 1, c = hc(x.me).find(c => ['U', 'M'].includes(x.card(c).t) && x.card(c).n !== '보호의숲' && x.card(c).dp <= 50 && lv(x, c) <= lim); if (c) x.putAt(x.me, (x.mslot ?? -1) + 1, c.id); },
   M03543: x => { const up = (P, c) => { if (c && x.card(c).t !== 'L') P.hand[P.hand.indexOf(c)] = x.cardAt(c.id, lv(x, c) + 1); };
     up(x.me, hc(x.me).find(c => x.card(c).at === '암흑')); for (const c of hc(x.foe).slice(0, 3)) up(x.foe, c); nextSoul(x.me, null, x.handEmpty(x.foe)); summoning(x, '다크서머닝'); },
   M03544: x => { const F = x.A.filter(u => x.d(u).at === '불'); if (!F.length) return; x.add(F.slice(0, 2), { ap: 1 }); x.pool(x.B.slice(0, 2), 6, 'DP→HP'); summoning(x, '파이어서머닝'); },

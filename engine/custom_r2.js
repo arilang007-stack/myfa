@@ -933,7 +933,7 @@ M.M03158 = { skills: { 패황의발호: { on_attack: x => {
   if (!units(x.me).some(u => uname(x, u).includes('스퀘어')) && !hu(x, x.me).some(sq)) return;
   const id = find(x, '스퀘어맨');
   for (const u of [x.B.find(u => !u.item), x.B.find(u => u.item)]) {
-    if (!u || !id) continue;
+    if (!u || !id || !x.handEmpty(x.me)) continue;
     const old = u.card;
     x.morphTo(u, id);
     const k = old.costOv || cd(x, old).cost || { a: {}, t: cd(x, old).lv || 0 };

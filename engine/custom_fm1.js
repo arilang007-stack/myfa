@@ -10,7 +10,7 @@ const handStatus = (x, name) => { x.status(x.B, name, 3); for (const c of hu(x, 
 export default {
   // 핸드 1,2레벨 = 지금 레벨, 핸드에서 바뀐 값·아이템·상태를 가진 그 카드 그대로 소환
   M00164: x => { let e = x.empty(x.me); for (const h of hc(x.me)) { const d = x.card(h), lv = h.lvOv ?? d.lv; if (e <= 0 || d.t !== 'U' || lv > 2) continue;
-      const u = x.summonAt(h.id, 'next'); if (!u) continue; x.me.hand[x.me.hand.indexOf(h)] = null; e--;
+      const u = x.putAt(x.me, (x.mslot ?? -1) + 1, h.id); if (!u) continue; x.me.hand[x.me.hand.indexOf(h)] = null; e--;
       u.card = h; u.lv = lv; if (h.lvOv != null && !h.lvPerm) u.lvBack = d.lv || 0;
       for (const m of h.hm || []) u.mods.push({ s: m.s, ...(m.set != null ? { set: m.set } : { d: m.d }), until: m.perm ? 'perm' : 'turn', src: 'hand' });
       if (h.gsk) u.gsk = { ...h.gsk }; x.handExtras(u, h); } },
