@@ -486,7 +486,7 @@ full('06707', {
 full('06719', {
   atkSeal: atk1((x, o) => {
     if (!o) return;
-    if (o.item) x.breakItem(o); else { x.equip(o, 'I00740'); const h = handOf(x, x.foe, (d, h) => d.t === 'U' && !h.gear)[0]; x.self.spare = h ? h.k : null; }
+    if (o.item) x.breakItem(o); else if (x.fx.kill !== true) { x.equip(o, 'I00740'); const h = handOf(x, x.foe, (d, h) => d.t === 'U' && !h.gear)[0]; x.self.spare = h ? h.k : null; }
   }),
   atkHit: x => { const k = x.self.spare; delete x.self.spare; if (k == null || !x.other || !x.live(x.other)) return; const h = hcards(x.foe).find(h => h.k === k); if (h) h.gear = 'I00740'; },
   shadow: [x => { const t = x.B.find(u => !u.item); if (!t) return false; x.status([t], '고갈', 2); }],
@@ -790,7 +790,7 @@ full('08506', {
 });
 full('08525', {
   atkSeal: atk1(x => { const n = x.neutral(x.self) - (x.self.card.ncsUp || 0); if (n > 0) x.add([x.self], { ap: n }); }),
-  atkKill: x => { if (x.neutral(x.self) > (x.self.card.ncsUp || 0)) x.self.card.ncsUp = (x.self.card.ncsUp || 0) + 1; },   // 무속성이라 유소울 = NCS(엔진은 NCS를 따로 안 셈)
+  atkKill: x => { const c = x.self.card; if (x.neutral(x.self) > (c.ncsUp || 0)) { c.ncsUp = (c.ncsUp || 0) + 1; if (x.up(x.self) > 0) { x.self.upd = (x.self.upd || 0) - 1; x.self.upNcs = true; } } },   // 무속성: 유지비 1 → NCS(레벨 그대로, 원작)
   on_summon: x => { if (x.fromHand) x.status([x.self], '대력왕', 3); },
   statuses: { 대력왕: { on: x => {
     const t = x.A.filter(u => u !== x.self && upkeepNow(x, u) > 0).sort((p, q) => upkeepNow(x, p) - upkeepNow(x, q))[0]; if (!t) return;

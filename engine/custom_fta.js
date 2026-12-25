@@ -53,7 +53,8 @@ put(range('U', 6958, 6964), { skills: { 이모탈리티: { on_destroy: immortal 
 
 // 카르마 아이템 + 상성 유닛: 아이템 기술이 유닛의 처치 기술을 대신해 '강한키스멧(3턴)'이 전혀 안 나왔음
 const PARTNER = { I01465: 'U06958', I01466: 'U06959', I01467: 'U06960', I01468: 'U06961', I01469: 'U06962', I01470: 'U06963', I01471: 'U06964' };
-const bump = (x, name, n) => { const u = x.self, s = u.st?.find(v => v.name === name); if (s) { s.left += n; s.total += n; } else x.status([u], name, n); };
+const bump = (x, name, n) => { const u = x.self, s = u.st?.find(v => v.name === name); if (s) { s.left += n; s.total += n; } else silent(x, u, name, n, u.card.id); };
+const silent = (x, u, name, turns, src) => { if (!x.live(u)) return; u.st = u.st || []; if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };   // 전투 중에 걸리면 다음 소울코스트부터 발동(원작)
 for (const [item, unit] of Object.entries(PARTNER)) put([item], { on_kill: x => {
   bump(x, '카르마', 1);
   if (x.self.card.id === unit) bump(x, '키스멧', 3);
@@ -93,6 +94,6 @@ put(['U07081', 'U07083', 'U07085', 'U07087'], { on_soul_cost: x => {
 const extra = (ids, name, n) => put(ids, { skipRow: r => r[0] === 'on_kill' && r[4].startsWith(`status=${name};turns=+`), on_kill: x => bump(x, name, n) });
 extra(['U03590', 'U03591', 'U03593', 'U03595'], '키스멧', 2);
 extra(['U03589', 'U03592', 'U03594'], '카르마', 1);
-put(['U06715'], { shadow: [x => bump(x, '예지', 1)] });
+put(['U06715'], { shadow: [x => { if (x.self.st?.some(v => v.name === '예지')) bump(x, '예지', 1); else x.status([x.self], '예지', 1); }] });
 
 export default F;

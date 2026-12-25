@@ -503,7 +503,8 @@ function fxEquip(S, u, id, o = {}) {
   itemPlus(u);
   ev(S, { e: 'equip', p: P.i, id, slot: u.slot, by: 'effect' });
   const rate = u.rate;
-  runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain });
+  // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
+  const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
   cardTextItem(S, u, rate);
   itemAdjust(u);
 }

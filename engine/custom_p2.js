@@ -149,9 +149,9 @@ M.U03779 = { drop: ['on_kill', 'on_attack'], atkKill: x => x.equip(x.self, 'I009
 M.U03661 = { passive: a => { const v = a.self.raceOv || a.d.race; for (const t of a.field()) if (t !== a.self && (t.raceOv || a.card(t.card).race) === v) a.add({ ap: 1, hp: 1 }, t); } };
 M.U03328 = { drop: ['on_kill'], atkKill: x => {
   const id = 'U02336'; if (x.me.hand[0]) x.setHand(x.me, 0, x.cardAt(id, 1));
-  const named = n => /메이|메사/.test(n);
+  const named = n => /^(메[이사](의수호병)?|(해변|여름)의메[이사]|불량학생메사|(전야|파티|불꽃)의자매)$/.test(n);   // 원작의 이름 목록
   for (const h of HC(x.me)) if (cd(x, h).t === 'U' && named(cd(x, h).n)) push(h, { ap: 1, hp: 1 });
-  perm(x, x.A.filter(u => named(x.d(u).n)), { ap: 1, hp: 1 });
+  perm(x, x.A.filter(u => u !== x.self && named(x.d(u).n)), { ap: 1, hp: 1 });
 } };
 // 공격특수능력 빌려 쓰기
 const borrow = (x, name) => { if (name && name !== '일반공격' && x.skillEntry(name)?.atk) { x.grant([x.self], name); return true; } return false; };

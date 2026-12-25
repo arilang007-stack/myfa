@@ -56,7 +56,7 @@ reg('05337 05344 05351 05358 05365 05372 05379', {
 });
 
 // ---------- 키스멧어택 / 이모탈리티 ----------
-const addKismet = (x, n) => { const u = x.self, s = u.st?.find(v => v.name === '키스멧'); if (s) { s.left += n; s.total += n; } else x.status([u], '키스멧', n); };
+const addKismet = (x, n) => { const u = x.self, s = u.st?.find(v => v.name === '키스멧'); if (s) { s.left += n; s.total += n; } else { u.st = u.st || []; if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '키스멧', left: n, src: u.card.id, eid: null, n: 0, total: n }); } };   // 전투 중에 걸리면 다음 소울코스트부터 발동(원작)
 const partnerItem = x => (x.S.effects[x.self.card.id] || []).find(r => r[0] === 'passive' && r[3] === 'grant_skill' && /강한키스멧/.test(r[4]))?.[1].split('=')[1];
 const immortal = x => {
   const u = x.self, at = x.d(u).at, ap = x.st(u, 'ap'), dp = x.st(u, 'dp'), hp = x.st(u, 'hp') + (u.dmg || 0);

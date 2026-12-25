@@ -2937,6 +2937,7 @@ export function statusArg(value, dur) {
 export function giveStatus(...a) { const S = a[0]; S.stTick = (S.stTick || 0) + 1; try { return giveStatus0(...a); } finally { S.stTick--; } }
 function giveStatus0(S, H, u, name, turns, src, eid) {
   if (!u || u.kind !== 'U' || S.players[u.owner].field[u.slot] !== u || (S.stDepth || 0) > 4) return;
+  if (S.fxEq && src === S.fxEq) return;                         // 효과로 장착된 아이템의 상태 부여
   { const parts = name.split(/[+,]/).map(ST); if (parts.length > 1 && parts.every(p => STATUS[p])) { for (const p of parts) giveStatus(S, H, u, p, turns, src, eid); return; } }   // 3-44: '망각+하급행운'처럼 묶인 상태
   if (name === '빙결' || name === '상위빙결') {                  // 빙결: 없으면 하급, 이미 있으면 한 단계 위(상급은 상급 유지) — 빙결공격 카드 글
     const has = n => u.st?.some(x => x.name === n);

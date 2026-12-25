@@ -79,7 +79,7 @@ const trick = (id, toss) => reg(id, { on_summon: trickCard, on_attack: toss, on_
 const handCoins = (x, h) => x.handCoin(h);
 const coinTotal = c => STATS.reduce((n, k) => n + (c[k]?.n || 0), 0);
 // 블랙코인토스
-trick('08507', x => { const n = coinsOf(x.self).ap?.op === '-' ? coinsOf(x.self).ap.n : 0, h = handUnit(x, x.foe); if (n && h) h.hup = (h.hup || 0) + n; });
+trick('08507', x => { const n = coinsOf(x.self).ap?.op === '-' ? coinsOf(x.self).ap.n : 0, h = handUnit(x, x.foe); if (n && h) { h.lvOv = (h.lvOv ?? x.card(h).lv) + n; h.hup = (h.hup || 0) + n; } });
 // 버닝코인토스
 trick('08508', x => {
   const h = handUnit(x, x.foe); if (!h) return;
