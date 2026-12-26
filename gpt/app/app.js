@@ -89,6 +89,7 @@ async function runAI(id) {
       const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
       act(S,a);
+      if(a.t==='terrain'||a.t==='enchant')render();
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
       if (a.t==='ready') i=-1;
     }
@@ -127,10 +128,13 @@ function actionsFor(ref) {
   if(ref.zone==='field')return available.filter(a => (a.t==='shadow'&&a.slot===ref.i)||(a.t==='swap'&&a.slot!=null&&(a.slot===ref.i||a.to===ref.i)));
   return [];
 }
+function visibleEnchant(e) { return !!e && (e.owner === 0 || e.open === true); }
+function enchantAt(ref) { return S.players[ref.p].ench[ref.i]?.[ref.j]; }
 function cardAt(ref) {
   const P=S.players[ref.p];
   if(ref.zone==='hand')return ref.p===0?P.hand[ref.i]:null;
   if(ref.zone==='back')return P.back[ref.i];
+  if(ref.zone==='enchant'){const e=enchantAt(ref);return visibleEnchant(e)?e.card:null;}
   if(ref.zone==='field') {
     const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U')?u.card:null;
   }
@@ -151,15 +155,31 @@ function selectSwap(ref) {
   $('detail').close();
   render();
 }
+// Display the existing engine effect data without deriving new rules.
+const effectWords={activated:'발동',passive:'지속',turn_start:'턴 시작',on_enchant:'인챈트 발동',on_enchant_expire:'인챈트 만료',on_soul_cost:'소울코스트',own_player:'자신',ally_backfield_terrain:'아군 지형',slot_unit:'해당 칸 유닛',slot_enchant:'해당 칸 인챈트',generate_soul:'소울 생성',modify_stats:'능력치 변경',destroy:'파괴',card_rule:'카드 규칙',set_symbol:'기호 변경',instant:'즉시',permanent:'영구'};
+function effectWord(v){return effectWords[v]||v;}
+function effectDetails(box,c,d){
+  const rows=S.effects?.[c.id]||[];
+  const list=mk('ul','effect-list');
+  for(const [trigger,condition,target,operation,value,duration] of rows){
+    const time=String(duration||'').match(/^n_turns:(\d+)$/);
+    put(list,mk('li','',[effectWord(trigger),condition,effectWord(target),effectWord(operation),value,time?time[1]+'턴':effectWord(duration)].filter(Boolean).join(' · ')));
+  }
+  put(box,mk('h3','','효과 정보 · 엔진 데이터'));
+  if(rows.length)put(box,list);
+  else put(box,mk('p','muted',d.t==='L'?'별도 효과 정보 없음 · 위 소울 생산량 참조':'등록된 효과 정보 없음'));
+}
 function openDetail(ref) {
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
-  $('detail-title').textContent=d?.n||'빈 카드 칸';
+  const ench=ref.zone==='enchant'?enchantAt(ref):null;
+  $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
     put(body,img(c.id,'detail-image'));
     const box=mk('div','detail-text');
     put(box,mk('p','', [types[d.t]||d.t,d.at,(c.lvOv??d.lv)!=null?'Lv '+(c.lvOv??d.lv):''].filter(Boolean).join(' · ')));
     if(d.t==='L')put(box,mk('p','','LP '+(c.lpOv??d.lp??0)+' · 생산 '+costText(c.prodOv||d.prod)));
+    if(ench)put(box,mk('p','','배치: '+who(ref.p)+' '+(ref.i+1)+'번 칸 · 남은 유지 '+ench.keep+'턴'));
     else put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
     if(u?.kind==='U')put(box,mk('p','','AP '+stat(u,'ap')+' / DP '+stat(u,'dp')+' / HP '+stat(u,'hp')));
     else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
@@ -168,8 +188,9 @@ function openDetail(ref) {
     if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));
     if(u?.item)put(box,btn('장착: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     if(u?.st?.length)put(box,mk('p','','상태: '+u.st.map(s=>s.name).join(', ')));
+    effectDetails(box,c,d);
     put(body,box);
-  }
+  } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
   const list=actionsFor(ref);
   if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
@@ -211,6 +232,30 @@ function cardTile(ref,c,u=null) {
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
+function terrainTile(p,i,c){
+  const ref={p,zone:'back',i}, d=S.cards[c.id]||{}, pr=c.prodOv||d.prod;
+  const b=btn('',()=>openDetail(ref),'terrain-card');
+  b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
+  b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
+  const art=img(c.id,'terrain-art');art.loading='eager';
+  put(b,art,mk('span','terrain-name',name(c.id)));
+  const badges=mk('span','terrain-souls');
+  for(const [key,n] of Object.entries(pr?.a||{}))if(n){
+    const badge=mk('span','terrain-soul',key+' '+n);badge.dataset.soul=key;put(badges,badge);
+  }
+  if(!badges.childElementCount)put(badges,mk('span','terrain-soul',pr?'무 '+pr.t:'생산 없음'));
+  else put(badges,mk('span','terrain-total','총 '+pr.t));
+  put(b,badges);return b;
+}
+function enchantTile(p,i,j,e){
+  const ref={p,zone:'enchant',i,j}, visible=visibleEnchant(e);
+  const b=btn('',()=>openDetail(ref),'enchant-card'+(visible?'':' enchant-hidden'));
+  b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
+  b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(e.card.id):'비공개 인챈트')+' 카드 정보');
+  if(visible){const art=img(e.card.id,'enchant-art');art.loading='eager';put(b,art,mk('span','enchant-name',name(e.card.id)));}
+  else put(b,mk('span','back enchant-back','◆'));
+  return b;
+}
 function side(i) {
   const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
   const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(root,head);
@@ -225,8 +270,9 @@ function side(i) {
   put(root,rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield));
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
-  P.back.forEach((c,j)=>put(lands,btn(name(c.id),()=>openDetail({p:i,zone:'back',i:j}),'terrain')));
-  if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));put(root,lands);
+  P.back.forEach((c,j)=>put(lands,terrainTile(i,j,c)));
+  if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));
+  lands.setAttribute('aria-label',(i?'상대':'내')+' 지형 카드 목록');put(root,lands);
   put(root,rowTitle('전투 필드','AP / DP / HP'));
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
@@ -234,7 +280,13 @@ function side(i) {
     if(i===1&&u&&u.kind!=='U')put(cell,mk('div','back','?'));
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
     const ench=P.ench[j]||[];
-    if(ench.length)put(cell,mk('div','enchant','인챈트 '+ench.length));
+    if(ench.length){
+      const stack=mk('div','enchant-stack');
+      put(stack,mk('span','enchant',(j+1)+'번 · 인챈트 '+ench.length));
+      const cards=mk('div','enchant-cards');
+      ench.forEach((e,k)=>put(cards,enchantTile(i,j,k,e)));
+      put(stack,cards);put(cell,stack);
+    }
     put(f,cell);
   });put(root,f);
   const count=P.hand.filter(Boolean).length;put(root,rowTitle('핸드',count+' / '+P.hand.length+' · 소각장 '+P.grave.length));

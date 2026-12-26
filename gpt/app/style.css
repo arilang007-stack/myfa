@@ -12,8 +12,6 @@
 .drop-valid{outline:2px solid #85e0d0;outline-offset:-2px;background-color:#25483f!important}
 .drop-hover,.swap-selected{outline:3px solid #ffdc88!important;background-color:#4a5c36!important}
 .enchant-drop{border:1px dashed #8f80b0;border-radius:7px;background:#251f3a;padding:8px;text-align:center;font-size:12px;color:#d8c5ff}
-#mine .land-list{min-height:34px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px;white-space:nowrap;scrollbar-width:thin}
-#mine .land-list .terrain{flex-shrink:0}
 #mine .card .art{max-height:84px}
 #mine .field .card{min-height:88px}
 @media(max-width:420px){
@@ -25,3 +23,20 @@
  #mine .souls{gap:3px}
  #mine .soul{padding:2px 5px}
 }
+
+/* Both terrain rows scroll horizontally, including all ten slots. */
+.side .land-list{display:flex;flex-wrap:nowrap;align-items:stretch;gap:5px;min-height:36px;overflow-x:auto;overflow-y:hidden;padding:3px 2px;scrollbar-width:thin;white-space:normal;min-width:0;touch-action:pan-x}
+.terrain-card{display:flex;flex:0 0 66px;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:3px;border-radius:7px;background:#10202d;touch-action:pan-x}
+.terrain-art,.enchant-art{display:block;width:100%;aspect-ratio:100/142;object-fit:contain;background:#192b3b;border-radius:4px}
+.terrain-name,.enchant-name{font-size:10px;line-height:1.2;overflow-wrap:anywhere;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.terrain-souls{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto}
+.terrain-soul,.terrain-total{font-size:10px;line-height:1.25;padding:1px 3px;border-radius:4px;background:#2b4051;color:#eaf0f7}
+.terrain-soul[data-soul="불"]{background:#73302c}.terrain-soul[data-soul="물"]{background:#24517e}.terrain-soul[data-soul="숲"]{background:#286045}.terrain-soul[data-soul="대지"]{background:#70542c}.terrain-soul[data-soul="암흑"]{background:#4d386d}.terrain-soul[data-soul="빛"]{background:#78612f}.terrain-soul[data-soul="금속"]{background:#4e6273}
+.enchant-stack{display:grid;gap:3px;margin-top:3px;min-width:0}
+.enchant-stack .enchant{line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.enchant-cards{display:flex;gap:3px;overflow-x:auto;min-width:0;scrollbar-width:thin}
+.enchant-card{display:flex;flex:0 0 min(100%,56px);flex-direction:column;min-width:0;gap:2px;padding:2px;border:1px solid #8f80b0;border-radius:6px;background:#251f3a;touch-action:pan-x}
+.enchant-back{width:100%;aspect-ratio:100/142;min-height:0;color:#d8c5ff}
+.detail-back{width:120px;aspect-ratio:100/142;margin:0 auto 10px}
+.effect-list{margin:5px 0;padding-left:18px}
+@media(max-width:420px){.terrain-card{flex-basis:57px}.terrain-soul,.terrain-total{font-size:10px}.enchant-card{flex-basis:min(100%,48px)}}
