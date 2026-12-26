@@ -21,10 +21,10 @@ STATES.U05231 = { 미스틱: { start: x => { const n = Math.floor(x.turn / 10) %
 export const abstain = x => later(x.self, '금욕', 1);
 // 아우에디케: 남은 무소울 0·1이면 자신 AP/HP+1(1이면 다른 아군 1도), 2 이상이면 +2씩
 put(['U06670'], 0, x => { const n = x.me.soul.t, v = n >= 2 ? 2 : 1, o = x.A.find(u => u !== x.self); x.me.soul.t = 0; x.add([x.self], { ap: v, hp: v }); if (n && o) x.add([o], { ap: v, hp: v }); });
-// 벨로로폰 계열: AP = (양쪽 필드 카드 번호 합 % 5) + 3 으로 영구
+// 재현 가능한 난수로 AP를 3~7 중 하나로 정한다.
 export const luckyAp = x => {
-  const no = P => P.field.reduce((n, u) => n + (u ? 'LUIME'.indexOf(u.card.id[0]) * 100000 + (+String(u.card.id).slice(1) || 0) : 0), 0);
-  const v = (no(x.me) + no(x.foe)) % 5 + 3, u = x.self; x.addT([u], { ap: v - x.raw(u, 'ap') }, 'permanent');
+  const u = x.self, v = 3 + x.S.rng.int(5);
+  x.addT([u], { ap: v - x.raw(u, 'ap') }, 'permanent');
 };
 // 깨어난중재자: LP 2 이상이면 LP를 먼저 내고, 핸드 1번 칸이 비었을 때만 생성
 put(['U06903'], 0, x => { if ((x.me.lp || 0) < 2) return; x.me.lp -= 2; if (!x.me.hand[0]) x.setHand(x.me, 0, { id: 'M02351', k: x.S.uid++, made: true }); });
