@@ -1,3 +1,4 @@
+import { pumpCost } from './pump_cost.js';
 import { equipForTurn } from './shadow_helpers.js';
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
 import { pawangName } from './series.js';
@@ -433,7 +434,7 @@ full('05432', { atkKill: x => {
 full('06424', {
   atkKill: x => { const t = units(x.foe).filter(u => u !== x.other).at(-1); if (t) x.status([t], '카오스', 1); },
   statuses: chaosSt,
-  shadowCost: (S, u) => { const n = Math.max(0, unitStat(u, 'ap')) + Math.max(0, unitStat(u, 'hp')); return { a: {}, t: n <= 10 ? 1 : n <= 19 ? 2 : 3 }; },
+  shadowCost: pumpCost,
   shadow: [x => x.add([x.self], AH(1))],
 });
 full('05035', {
@@ -464,7 +465,7 @@ full('06484', {
   atkHit: atk1(x => { const n = Math.ceil((x.fx.hpDmg || 0) / 2); if (n) x.add([x.self], AH(n)); }),
   atkKill: x => { const o = x.other; if (!o) return; const n = Math.floor(x.colored(o) / 2); if (n) x.addT([x.self], AH(n), 'permanent'); },
   ab: { sh: [{ n: '', kind: '펌핑', c: { b: 0, o: 1 }, inc: null, once: false, nr: false, rows: [] }] },
-  shadowCost: (S, u) => { const n = Math.max(0, unitStat(u, 'ap')); return { a: {}, t: n <= 5 ? 1 : n <= 9 ? 2 : 3 }; },
+  shadowCost: (S, u, k) => { if (!u.shUse?.[k]) return { a: {}, t: 1 }; const n = Math.max(0, unitStat(u, 'ap')); return { a: {}, t: n <= 5 ? 1 : n <= 9 ? 2 : 3 }; },
   shadow: [x => x.add([x.self], { ap: 1 })],
 });
 const 귀환 = '첩보원의귀환';

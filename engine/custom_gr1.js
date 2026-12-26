@@ -1,3 +1,4 @@
+import { pumpCost } from './pump_cost.js';
 // GR1: 등급 판정이 필요한 유닛. 형식은 engine/custom_v1.js 와 같음(x = effects.js 직접 코드 도우미). 해석은 assumptions.md
 import RAR from './data/rarity.js';
 import Y from './custom_y.js';
@@ -335,7 +336,7 @@ reg('06510', {
     const G = x.me.grave, i = G.findLastIndex(c => x.card(c).t === 'M' && !isUniq(c.id) && rar(c.id) !== '9');
     if (i >= 0 && !x.me.hand[0]) x.setHand(x.me, 0, G.splice(i, 1)[0]);
   },
-  shadowCost: (S, u) => { const n = Math.max(0, stat(u, 'ap')) + Math.max(0, stat(u, 'hp')); return { a: {}, t: n <= 10 ? 1 : n <= 19 ? 2 : 3 }; },
+  shadowCost: pumpCost,
   shadow: [x => x.add([x.self], { ap: 1, hp: 1 })],
 });
 // 이미테이트
