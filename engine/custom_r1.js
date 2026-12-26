@@ -1,3 +1,4 @@
+import { equipForTurn } from './shadow_helpers.js';
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
 import { pawangName } from './series.js';
 import { dispelMagic } from './data/card-types.js';
@@ -457,7 +458,7 @@ const absorb = x => {
   x.self.gsk = { name, rows: [...rows], atk, both: atk, left: Infinity, src: null };
 };
 full('04776', { atkHit: absorb });
-full('07352', { atkHit: absorb, shadow: [x => { const u = x.self; if (u.item) return false; x.equip(u, 'I00390'); u.upd = (u.upd || 0) + 1; }] });
+full('07352', { atkHit: absorb, shadow: [x => equipForTurn(x, 'I00390')] });
 
 full('06484', {
   atkHit: atk1(x => { const n = Math.ceil((x.fx.hpDmg || 0) / 2); if (n) x.add([x.self], AH(n)); }),

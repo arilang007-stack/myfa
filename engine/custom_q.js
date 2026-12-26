@@ -1,4 +1,4 @@
-import { addTurnSkill } from './shadow_helpers.js';
+import { addTurnSkill, equipForTurn } from './shadow_helpers.js';
 // Q조: 섀도우·히어로 능력 유닛 직접 코드. shadow[k] = abilities.json의 sh[k], hero = 히어로 능력, skills = x.grantOwn으로 준 기술
 import { legendName } from './series.js';
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
@@ -248,7 +248,7 @@ reg('07306 07307 07308 07309 07310 07311 07312 07507 07508 07509 07510 07511 075
 reg('07338 07340 07342', { shadow: [x => x.addOwn([x.self], '강한증오')], skills: { 강한증오: { on_destroy: x => x.add(x.B, { ap: -1, hp: -1 }) } } });
 
 // ---------- 아이템 장착 + 유지비1 ----------
-const equipUp = name => x => { const u = x.self; if (u.item) return; x.equip(u, x.idOf(name, 'I')); if (u.item) u.upd = (u.upd || 0) + 1; };
+const equipUp = name => x => equipForTurn(x, x.idOf(name, 'I'));
 for (const [id, name] of [['07347', '눈물꽃'], ['07349', '무도회가면'], ['07350', '미라쥐젬'], ['07351', '미라쥐젬']]) reg(id, { shadow: [equipUp(name)] });
 
 // ---------- 디아이비 ----------

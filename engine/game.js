@@ -1,3 +1,4 @@
+import { clearEquipCost } from './shadow_helpers.js';
 // 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
@@ -694,6 +695,7 @@ function soulCost(S) {
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
       if(restoreEpisodeCard(u.card))delete u.handUp;
+      clearEquipCost(u);
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.updBack != null) { u.upd = u.updBack; delete u.updBack; }   // 그 턴만 바뀐 유지비
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
