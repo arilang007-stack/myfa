@@ -3,15 +3,16 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { newGame, act, actor, legalActions, hooks } from '../../engine/game.js';
 import { appActions, appAIAction, isPlacement } from './placement.js';
-import { dropAction } from './drag.js';
+import { dropAction, quickPlacementAction } from './drag.js';
 import { playTurn } from '../../engine/ai.js';
+import { assertState } from '../../engine/test/state_audit.mjs';
 
 const get = n => readFile(new URL('../../engine/data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [base,fx,ab,decks]=await Promise.all(['cards','effects','abilities','decks'].map(get));
 const deck=decks.find(d=>String(d.no)==='2').cards.flatMap(([id,n])=>Array(n).fill(id));
 const ids=['U02910','M00012','U02910','M00010','U02910','U02910'];
 for(const side of [0,1]){
-  const S=newGame({cards:structuredClone(base),effects:structuredClone(fx),abilities:structuredClone(ab),decks:[deck,deck],seed:31+side});
+  const S=newGame({cards:structuredClone(base),effects:structuredClone(fx),abilities:structuredClone(ab),decks:[deck,deck],options:{frontInsert:true},seed:31+side});
   S.attacker=side; // 시험에서 두 좌석 모두 동일한 준비 단계로 시작.
   assert.equal(actor(S),side);
   const P=S.players[side];
@@ -30,21 +31,33 @@ for(const side of [0,1]){
   assert.deepEqual(P.hand,cards);
   assert.equal(P.placed,originalPlaced);assert.equal(P.lp,originalLP);assert.deepEqual(P.soul,originalSoul);assert.equal(P.grave.length,originalGrave);
   console.log('핸드 1↔6번 드래그 교환: 사이 4장, 소울, LP, 셔플/배치 상태 유지');
+  const enchantId=Object.keys(base).find(id=>base[id].t==='E');
+  const marker={card:{id:enchantId,k:S.uid++},owner:side,keep:2,up:0,open:false,ok:false,placedTurn:S.turn};
+  P.ench[0].push(marker);
+  const enchSlot=P.ench[0], fixedEnch=P.ench.slice();
   for(let h=0;h<5;h++){
     const engine=legalActions(S).filter(a=>isPlacement(a)&&a.h===h);
     const offered=appActions(S).filter(a=>isPlacement(a)&&a.h===h);
-    assert.equal(engine.length,1,'engine must offer only first empty slot');
+    assert.equal(engine.length,1,'engine must offer only slot one');
     assert.equal(offered.length,1,'only one placement action');
-    assert.equal(offered[0].slot,h,'first empty slot');
+    assert.equal(offered[0].slot,0,'first slot');
     // 컴퓨터가 엔진의 가장 뒤쪽 칸을 택했다고 가정해 동일한 앱 경로로 보정.
-    const a=side===1?appAIAction(S,{...engine[0],slot:4}):offered[0];
+    const ref=handRef(h);
+    const a=side===1?appAIAction(S,{...engine[0],slot:4}):quickPlacementAction(appActions(S),ref);
+    assert.deepEqual(dropAction(appActions(S),ref,{p:0,zone:'field',i:4}),offered[0]);
     assert.deepEqual(a,offered[0]);
+    const existing=P.field.filter(Boolean);
+    assert.throws(()=>act(S,{...a,slot:4}),/할 수 없는 행동/);
     act(S,a);
-    assert.deepEqual(P.field.slice(0,h+1).map(u=>u.card.k),cards.slice(0,h+1).map(c=>c.k));
+    assert.deepEqual(P.field.slice(0,h+1).map(u=>u.card.k),cards.slice(0,h+1).reverse().map(c=>c.k));
+    assert.deepEqual(P.field.slice(1,h+1),existing);
+    existing.forEach((u,i)=>assert.equal(P.field[i+1],u));
+    assert.deepEqual(P.field.slice(0,h+1).map(u=>u.slot),Array.from({length:h+1},(_,i)=>i));
+    assert.equal(P.ench[0],enchSlot);assert.equal(P.ench[0][0],marker);assert.deepEqual(P.ench,fixedEnch);
     assert.ok(P.field.slice(h+1).every(u=>!u));
   }
   assert.equal(appActions(S).filter(isPlacement).length,0);
-  console.log(side===0?'사람: 1→2→3→4→5 성공 (유닛 3, 마법 2)':'컴퓨터: 뒤 칸 선택 보정, 1→2→3→4→5 성공 (유닛 3, 마법 2)');
+  console.log(side===0?'사람: 더블클릭 경로 5장 모두 1번 삽입, 기존 카드 순서 유지':'컴퓨터: 5장 모두 1번 삽입, 기존 카드 순서 유지');
 
   const original=P.field.map(u=>u.card.k);
   const ench=P.ench.slice();
@@ -107,8 +120,9 @@ for(const side of [0,1]){
 let boundaries=0;
 for(let i=0;i<100;i++){
   const expand=d=>d.cards.flatMap(([id,n])=>Array(n).fill(id));
-  const S=newGame({cards:base,effects:fx,abilities:ab,decks:[expand(decks[i%decks.length]),expand(decks[(i*7+3)%decks.length])],seed:i+1});
+  const S=newGame({cards:base,effects:fx,abilities:ab,decks:[expand(decks[i%decks.length]),expand(decks[(i*7+3)%decks.length])],seed:i+1,options:{frontInsert:true}});
   const check=state=>{
+    assertState(state);
     for(const P of state.players){
       const n=P.field.filter(Boolean).length;
       assert.ok(P.field.slice(0,n).every(Boolean)&&P.field.slice(n).every(u=>!u),'중간 빈칸: '+i+'/'+state.turn+'/'+P.i);

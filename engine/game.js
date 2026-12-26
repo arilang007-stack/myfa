@@ -13,6 +13,7 @@ export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
   shuffleTurns: Infinity,     // 셔플 가능 턴(옵션 없음/2/4/6/무제한, 기본 무제한 — 12-18 사용자)
   coinRate: 0.5,
+  frontInsert: false, // 앱에서 활성화: 새 유닛·마법을 1번 칸에 삽입
 };
 
 const other = p => 1 - p;
@@ -255,8 +256,9 @@ export function legalActions(S) {
   const P = S.players[actor(S)], out = [{ t: 'ready' }];
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
-  // 일반 대전의 핸드 배치는 양쪽 모두 맨 앞 빈칸만 허용. fixed는 고정 슬롯 검사 전용.
-  if (!S.opt.fixed) empty.splice(1);
+  // fixed는 지정된 빈칸에 배치하는 기존 고정 슬롯 검사 전용.
+  // 일반 엔진 호출은 기존 첫 빈칸, 시험판 옵션은 1번 삽입. 빈칸이 있을 때만 가능.
+  const placement = S.opt.fixed ? empty : S.opt.frontInsert && empty.length ? [0] : empty.slice(0,1);
   // 핸드 순서 바꾸기(12-19 사용자): 레디 전이면 언제든, 두 칸 맞바꿈(빈칸으로 옮기기 포함). 셔플을 막지 않음
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
   // 준비 단계에 점유된 두 필드 칸의 카드만 맞바꿈. 인챈트는 칸에 남는다.
@@ -267,9 +269,9 @@ export function legalActions(S) {
     const cd = { ...Ct(S, c), cost: costOf(S, c), ...(c.lpOv != null && { lp: c.lpOv }) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
-    if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
+    if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of placement) out.push({ t: 'summon', h, slot });
     // 마법: 지금 턴(공격/방어)과 맞는 것만 놓을 수 있음(12-18 사용자)
-    if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
+    if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of placement) out.push({ t: 'magic', h, slot });
     // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
     if (cd.t === 'I') P.field.forEach((u, slot) => {
       if (u && u.kind === 'U' && !u.item && canPay(P, itemCost(S, u, cd)) && (P.hand[h]?.eqAny || equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
@@ -287,6 +289,15 @@ export function legalActions(S) {
   return out;
 }
 
+// Hand placements only. Preserve each existing unit/item and the slot-bound enchants.
+function openPlacementSlot(S, P) {
+  if (S.opt.fixed || !S.opt.frontInsert) return;
+  const occupied = P.field.filter(Boolean);
+  for (let i=0;i<P.field.length;i++) {
+    P.field[i] = i === 0 ? null : occupied[i-1] || null;
+    if (P.field[i]) P.field[i].slot = i;
+  }
+}
 export function act(S, a) {
   const from = S.log.length;
   const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]), ...(P.hand[a.h].lpOv != null && { lp: P.hand[a.h].lpOv }) } : null;
@@ -325,6 +336,7 @@ export function act(S, a) {
     }
     case 'summon': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
+      openPlacementSlot(S, P);
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
       handExtras(S, u, c);                                          // 3-36·3-90: 핸드에서 받은 아이템·상태
@@ -333,8 +345,9 @@ export function act(S, a) {
     }
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
+      openPlacementSlot(S, P);
       P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn };
-      ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
+      ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); if (S.opt.frontInsert && !S.opt.fixed) synergy(S, hooks(S)); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
       const c = handTake(P, a.h); const u = P.field[a.slot]; pay(P, itemCost(S, u, cd)); P.placed = true;

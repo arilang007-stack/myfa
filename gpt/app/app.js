@@ -67,7 +67,7 @@ function start() {
     level = $('difficulty').value;
     const expand = d => d.cards.flatMap(([id,n]) => Array(n).fill(id));
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
-      decks:[expand(myDeck),expand(enemyDeck)],seed:crypto.getRandomValues(new Uint32Array(1))[0] || 1});
+      decks:[expand(myDeck),expand(enemyDeck)],options:{frontInsert:true},seed:crypto.getRandomValues(new Uint32Array(1))[0] || 1});
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -460,7 +460,7 @@ function render() {
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
-  if(!available.length)put($('turn-actions'),mk('p','muted',busy?'컴퓨터 행동을 기다려 주세요.':S.phase==='over'?'대전이 종료되었습니다.':'현재 행동할 수 없습니다.'));
+  if(!available.length){const wait=btn(busy?'컴퓨터 행동 중…':S.phase==='over'?'대전 종료':'준비 불가',()=>{},'primary waiting');wait.disabled=true;put($('turn-actions'),wait);}
   if(swapSource!=null)put($('turn-actions'),btn('교환 선택 취소',()=>{swapSource=null;render();}));
   abilityList();
   const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();

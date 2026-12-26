@@ -102,8 +102,7 @@ try {
         assert.ok(placements.length<=1,'multiple placement buttons for one card');
         if(placements.length){
           assert.equal(placements[0].textContent,'올리기');
-          const first=walk(nodes.mine,e=>e.className==='field')[0].children.findIndex(cell=>walk(cell,e=>e.className.includes('empty')).length>0);
-          assert.equal(placements[0].dataset.slot,first,'placement not at first empty field slot');
+          assert.equal(placements[0].dataset.slot,0,'placement not at first slot');
         }
         for(const t of ['terrain','summon','magic','item','enchant'])if(action(nodes['detail-actions'],t)){found=action(nodes['detail-actions'],t);break;}
         if(found){foundCard=c;break;}

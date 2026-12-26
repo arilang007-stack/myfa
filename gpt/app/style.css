@@ -219,3 +219,36 @@
  #battle .operations h3{margin:5px 0}
  #battle .ability{padding:4px}
 }
+
+/* Give cards the full board width. Turn controls stay in the bottom right. */
+.shell:has(#battle:not([hidden])){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:1120px;width:100%}
+#battle{grid-template-columns:minmax(0,1fr);align-items:start}
+#battle #status,#battle #result,#battle #enemy,#battle #mine,#battle .battle-tools{grid-column:1;grid-row:auto}
+#battle .battle-tools{position:static;display:grid;gap:5px}
+#battle #result:not([hidden])~.battle-tools{grid-row:auto}
+#battle .turn-dock{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100vw - 16px - env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:6px;background:#142532f2;border:1px solid #526a82;border-radius:12px;box-shadow:0 4px 20px #0008}
+#battle .turn-dock button{flex:0 0 auto;min-height:44px;padding:8px 12px;max-width:100%;font-size:13px}
+#battle .turn-dock [data-action="ready"]{order:5;min-width:110px;font-size:16px;font-weight:800}
+#battle .turn-dock .waiting{opacity:.8;cursor:default}
+html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+#battle[data-card-size="large"]{--large-art:clamp(96px,22vw,190px)}
+#battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{min-height:calc(var(--large-art) + 44px);padding:3px;gap:2px}
+#battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{width:100%;height:var(--large-art);max-height:none;object-fit:contain}
+#battle[data-card-size="large"] .field .field-hidden{min-height:calc(var(--large-art) + 44px)}
+#battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:clamp(12px,1.85vw,16px);line-height:1.15;min-height:2.3em}
+#battle[data-card-size="large"] .field .card small,#battle[data-card-size="large"] #mine .hand .card small,#battle[data-card-size="large"] .field .card .stats{font-size:clamp(12px,1.65vw,15px);line-height:1.2}
+#battle .terrain-card{flex-basis:49px;padding:2px}
+#battle[data-card-size="large"] .terrain-card{flex-basis:49px}
+#battle .terrain-art,#battle[data-card-size="large"] .terrain-art{height:30px}
+#battle .terrain-name,#battle[data-card-size="large"] .terrain-name{font-size:9px}
+#battle .terrain-soul,#battle .terrain-total,#battle[data-card-size="large"] .terrain-soul,#battle[data-card-size="large"] .terrain-total{font-size:9px}
+@media(min-width:600px){
+ #battle .battle-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #battle .battle-tools #restart{grid-column:1/-1}
+ #battle .side-meta{grid-template-columns:minmax(90px,.6fr) minmax(0,1.5fr) minmax(74px,.7fr);gap:5px}
+}
+@media(max-width:420px){
+ #battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{padding:2px}
+ #battle .turn-dock{gap:4px;padding:5px}
+}
+/* A selected card may still be read in full through its existing detail dialog. */
