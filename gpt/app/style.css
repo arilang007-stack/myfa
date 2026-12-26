@@ -252,3 +252,44 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
  #battle .turn-dock{gap:4px;padding:5px}
 }
 /* A selected card may still be read in full through its existing detail dialog. */
+
+/* Persistent role/phase: keep the player's role visible independently of who is preparing. */
+#battle #status{position:sticky;top:0;z-index:21;background:#172633fa;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.turn-banner,.status-controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.turn-number{font-size:15px;font-weight:800;white-space:nowrap}
+.turn-role,.side-role{font-weight:800;border:1px solid;border-radius:6px;white-space:nowrap}
+.turn-role{font-size:18px;padding:4px 9px}
+.turn-role.atk,.side-role.atk{background:#692e2a;color:#fff1e3;border-color:#e6a17d}
+.turn-role.def,.side-role.def{background:#214c77;color:#e7f5ff;border-color:#80c2f5}
+.turn-role.over{background:#293746;color:#eaf0f7;border-color:#7891a4}
+#battle .status .phase{font-size:13px;color:#fff;white-space:normal;overflow-wrap:anywhere}
+#battle .status-controls button{min-height:32px;padding:4px 7px}
+#battle .side-head{flex-wrap:wrap}
+.side-role{font-size:12px;padding:2px 5px}
+.card-inspector{display:contents}
+.inspector-empty{display:none}
+@media(max-width:420px){
+ #battle .turn-banner{width:100%}
+ #battle .turn-role{font-size:17px}
+ #battle .status .phase{flex:1;min-width:100px}
+}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+ .shell:has(#battle:not([hidden])){max-width:1350px}
+ #battle{grid-template-columns:minmax(0,1fr) minmax(185px,29%);grid-template-rows:auto auto auto;gap:6px;align-items:start}
+ #battle #status,#battle #result{grid-column:1/-1}
+ #battle #enemy,#battle #mine{grid-column:1}
+ #battle .battle-tools{grid-column:2;grid-row:2/span 2;position:sticky;top:84px;max-height:calc(100dvh - 160px);overflow-y:auto;grid-template-columns:minmax(0,1fr);align-content:start;scrollbar-width:thin}
+ #battle #result:not([hidden])~.battle-tools{grid-row:3/span 2}
+ #battle .card-inspector{display:block;min-width:0}
+ #battle .card-inspector:not(:has(#detail[open])) .inspector-empty{display:block;font-size:13px;color:var(--muted)}
+ #detail[open]{position:static;inset:auto;margin:0;width:100%;max-width:none;max-height:none;overflow:visible;border:0;padding:0;background:transparent}
+ #detail-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+ #detail .detail-image{width:100%;max-width:200px;height:auto;max-height:32dvh;object-fit:contain;align-self:center}
+ #detail .detail-text{min-width:0;overflow-wrap:anywhere}
+ #detail .dialog-head h2{font-size:15px}
+ #detail .dialog-head button{min-height:32px;padding:3px 6px;flex-shrink:0}
+ #detail-actions{display:flex;flex-wrap:wrap;gap:4px}
+ #detail-actions button{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;white-space:normal}
+ #battle[data-card-size="large"]{--large-art:clamp(96px,17vw,180px)}
+ #battle .side-meta{grid-template-columns:minmax(0,1fr);gap:3px}
+}

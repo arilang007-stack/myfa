@@ -23,7 +23,8 @@ const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
-let available = [], swapSource = null, cardSize = 'large';
+let available = [], swapSource = null, cardSize = 'large', detailRef = null, detailKey = null;
+const wideDetail = globalThis.matchMedia?.('(min-width: 640px) and (min-aspect-ratio: 4/5)');
 let replayEnabled = true, replaying = false, skipReplay = false, releaseReplay = null;
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 function name(id) { return S.cards[id]?.n || '카드'; }
@@ -176,6 +177,7 @@ function effectDetails(box,c,d){
   else put(box,mk('p','muted',d.t==='L'?'별도 효과 정보 없음 · 위 소울 생산량 참조':'등록된 효과 정보 없음'));
 }
 function openDetail(ref) {
+  detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
   const ench=ref.zone==='enchant'?enchantAt(ref):null;
   $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
@@ -202,7 +204,7 @@ function openDetail(ref) {
   if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
   if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
   else put(a,mk('p','muted','지금 사용할 수 있는 행동이 없습니다.'));
-  if(!$('detail').open)$('detail').showModal();
+  if(!$('detail').open){if(wideDetail?.matches)$('detail').show();else $('detail').showModal();}
 }
 function dropTarget(el,ref) {
   el.dataset.dropZone=ref.zone;el.dataset.dropPlayer=ref.p;
@@ -274,6 +276,7 @@ function side(i) {
   const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
   const meta=mk('div','side-meta');
   const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(meta,head);
+  if(S.phase!=='over'){const tag=mk('span','side-role '+role(S,i),role(S,i)==='atk'?'공격턴':'방어턴');put(head,tag);}
   const metrics=mk('div','metrics');
   for(const [k,v] of [['LIFE',P.life],['LP',P.lp],['총 소울',P.soul.t],['덱',P.deck.length]]) {
     const m=mk('div','metric');put(m,mk('span','',k),mk('strong','',v));put(metrics,m);
@@ -456,7 +459,12 @@ function sizeToggle(){
 function render() {
   if(!S)return;
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
-  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  const over=S.phase==='over', mineRole=over?'over':role(S,0);
+  const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');
+  const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
+  const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
+  const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  $('status').replaceChildren(primary,controls);
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
@@ -465,6 +473,10 @@ function render() {
   abilityList();
   const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
   $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
+  if(wideDetail?.matches && $('detail').open && detailRef){
+    if((cardAt(detailRef)?.k??null)!==detailKey || S.phase==='over')$('detail').close();
+    else openDetail(detailRef);
+  }
   const result=$('result');result.hidden=S.phase!=='over';
   if(!result.hidden){
     const title=S.winner===0?'승리':S.winner===1?'패배':'무승부';
@@ -473,13 +485,17 @@ function render() {
   }
 }
 function restart() {
-  gameId++; stopReplay();S=null; busy=failed=false; available=[]; swapSource=null;
+  gameId++; stopReplay();S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
 }
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>$('detail').close());
+wideDetail?.addEventListener('change',()=>{
+  const d=$('detail');if(!d.open||!S||!detailRef)return;
+  d.close();openDetail(detailRef);
+});
 $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
 $('skip-replay')?.addEventListener('click',stopReplay);
 $('combat-replay')?.addEventListener('cancel',e=>{e.preventDefault();stopReplay();});
