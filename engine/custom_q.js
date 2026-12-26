@@ -30,7 +30,7 @@ const discardByLevel = (item, unit, magic) => x => { const c = burnHand(x); if (
 // 장착 아이템 삭제(소각장) 후 아이템 레벨 절반(올림)만큼 영구 공체 증가
 const eatItem = x => { const u = x.self; if (!u.item) return; const id = u.item.id, n = Math.ceil(x.ilv(u) / 2); u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null; x.breakItem(u); up(x, [u], { ap: n, hp: n }, true); };
 // 종족·소속·속성·직업이 아닌, 다른 아군 유닛의 종족/소속을 핸드 유닛1과 같게
-const copyKin = x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = d.race; x.self.affOv = h.affOv ?? d.aff; };
+const copyKin = x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = d.race; x.self.affOv = h.affOv ?? d.aff; return true; };
 // 아군 필드 빈공간 2 이상이면 자신 제외 아군 전체: 홀수 레벨 하급강화, 짝수 레벨 하급생명회복 1턴
 const levelStatus = x => { if (x.empty(x.me) < 2) return; for (const u of others(x)) x.status([u], u.lv % 2 ? '하급강화' : '하급생명회복', 1); };
 
@@ -379,7 +379,7 @@ reg('08403 08404 08405 08406 08407 08408 08409', {
 P.U08417 = {
   on_attack: x => { if (x.ap < 1) return; const u = x.A.find(u => u.slot > x.self.slot && !u.acted), n = x.hand(x.me).filter(d => d.t === 'M').length; if (u && n) { x.add([u], { ap: n, hp: n }); if (x.other) x.add([x.other], { ap: n }); } },   // 원작은 상대 AP도 같은 수만큼 오름
   on_destroy: x => { const id = x.idOf('메테오리턴', 'M'); if (!id) return; x.burn(x.me, d => d.n === '메테오리턴', x.me.grave.length); if (x.me.hand.some(h => !h)) x.addHand(x.me, { id, k: x.S.uid++, made: true }); },
-  shadow: [x => { copyKin(x); x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); }],
+  shadow: [x => { if (copyKin(x)) x.add([x.self], { ap: 1, hp: 1 }); }],
 };
 const VICE = ['바이스캐논', '바이스스피어', '바이스플뤼겔', '바이스베리어'];
 const isVice = (x, u) => u.item && VICE.includes(x.S.cards[u.item.id].n);
