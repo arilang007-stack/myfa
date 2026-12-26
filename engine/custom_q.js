@@ -231,7 +231,7 @@ P.U06834 = { on_destroy: x => { const k = x.killer; if (!k) return; const sh = x
 const upkeepOfU = (x, u) => (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0);
 P.U07280 = {
   on_kill: x => { const u = x.self; if (upkeepOfU(x, u) <= 0) return; const k = soulOf(x, u), a = at(x, u); k.a[a] = (k.a[a] || 0) + 1; k.t = Math.max(k.t, Object.values(k.a).reduce((n, v) => n + v, 0)); u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) - 1; x.make('악마의분노', 'last', 1); },
-  shadow: [x => { const u = x.self, a = at(x, u), k = soulOf(x, u), c = k.a[a] > 0 ? a : Object.keys(k.a).find(c => k.a[c] > 0); const m = x.me.field.find(m => m && m.kind === 'M' && x.card(m.card).at === '불'); if (!c || !m) return; const n = Math.floor((x.card(m.card).lv || 0) / 2); x.kill([m]); k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; if (n) up(x, [u], all3(n), true); }],
+  shadow: [x => { const u = x.self, a = at(x, u), k = soulOf(x, u), c = k.a[a] > 0 ? a : Object.keys(k.a).find(c => k.a[c] > 0); const m = x.me.field.find(m => m && m.kind === 'M' && x.card(m.card).at === '불'); if (!c || !m) return; const n = Math.floor((m.lv ?? x.card(m.card).lv ?? 0) / 2); x.kill([m]); k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; if (n) up(x, [u], { ap: n, hp: n }, true); }],
 };
 P.U07283 = {
   on_kill: x => { const d = Math.min(3, Math.floor(x.st(x.self, 'ap') / 3)); if (d <= 0) return; x.add([x.self], { ap: -d }); if (!x.fx) return; let n = d; for (const u of x.B.filter(u => u.slot > x.fx.foeSlot)) { if (n <= 0) break; x.add([u], { ap: -n, hp: -n }); n--; } },
