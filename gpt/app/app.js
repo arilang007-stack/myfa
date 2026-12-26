@@ -162,20 +162,6 @@ function selectSwap(ref) {
   $('detail').close();
   render();
 }
-// Display the existing engine effect data without deriving new rules.
-const effectWords={activated:'발동',passive:'지속',turn_start:'턴 시작',on_enchant:'인챈트 발동',on_enchant_expire:'인챈트 만료',on_soul_cost:'소울코스트',own_player:'자신',ally_backfield_terrain:'아군 지형',slot_unit:'해당 칸 유닛',slot_enchant:'해당 칸 인챈트',generate_soul:'소울 생성',modify_stats:'능력치 변경',destroy:'파괴',card_rule:'카드 규칙',set_symbol:'기호 변경',instant:'즉시',permanent:'영구'};
-function effectWord(v){return effectWords[v]||v;}
-function effectDetails(box,c,d){
-  const rows=S.effects?.[c.id]||[];
-  const list=mk('ul','effect-list');
-  for(const [trigger,condition,target,operation,value,duration] of rows){
-    const time=String(duration||'').match(/^n_turns:(\d+)$/);
-    put(list,mk('li','',[effectWord(trigger),condition,effectWord(target),effectWord(operation),value,time?time[1]+'턴':effectWord(duration)].filter(Boolean).join(' · ')));
-  }
-  put(box,mk('h3','','효과 정보 · 엔진 데이터'));
-  if(rows.length)put(box,list);
-  else put(box,mk('p','muted',d.t==='L'?'별도 효과 정보 없음 · 위 소울 생산량 참조':'등록된 효과 정보 없음'));
-}
 function openDetail(ref) {
   detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
@@ -196,7 +182,6 @@ function openDetail(ref) {
     if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));
     if(u?.item)put(box,btn('장착: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     if(u?.st?.length)put(box,mk('p','','상태: '+u.st.map(s=>s.name).join(', ')));
-    effectDetails(box,c,d);
     put(body,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();

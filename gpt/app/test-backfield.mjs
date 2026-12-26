@@ -52,7 +52,8 @@ try{
       assert.match(tile.textContent,/총 1/);
       tile.click();assert.equal(nodes.detail.open,true);
       assert.match(nodes['detail-body'].textContent,/생산 총 1 · 불 1/);
-      assert.match(nodes['detail-body'].textContent,/효과 정보/);
+      assert.doesNotMatch(nodes['detail-body'].textContent,/엔진 데이터|효과 정보|등록된 효과 정보 없음/);
+      assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
       assert.ok(walk(nodes['detail-body'],e=>e.tagName==='IMG').length);
       nodes['close-detail'].click();
     }
@@ -108,5 +109,5 @@ try{
   }
   assert.equal(placed,3);assert.equal(tiles('mine').length,3);assert.ok(tiles('enemy').length>=3);
   assert.ok(seenOwn,'own enchant never seen');assert.ok(seenHidden,'hidden enemy enchant never seen');assert.ok(seenOpen,'opened enemy enchant never seen');
-  console.log('지형 3장 즉시 갱신, 상대 지형 '+tiles('enemy').length+'장, 소울 표시·확대 효과 정보·인챈트 앞뒷면 통과');
+  console.log('지형 3장 즉시 갱신, 상대 지형 '+tiles('enemy').length+'장, 소울 표시·확대 카드 정보·인챈트 앞뒷면 통과');
 }finally{Math.random=originalRandom;}

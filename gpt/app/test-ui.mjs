@@ -118,6 +118,8 @@ try {
       const candidates=hand.children.filter(e=>e.className.includes('can-act')).sort((a,b)=>Number(a.dataset.cardType!=='L')-Number(b.dataset.cardType!=='L'));
       for(const c of candidates){
         c.click();assert.equal(nodes.detail.open,true);details++;
+        assert.doesNotMatch(nodes['detail-body'].textContent,/엔진 데이터|효과 정보 · 엔진|등록된 효과 정보 없음/);
+        assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
         assert.equal(nodes.detail.mode,wide.matches?'inline':'modal');modeSeen.add(nodes.detail.mode);
         if(wide.matches&&!resizeChecked){wide.matches=false;wide.change();assert.equal(nodes.detail.mode,'modal');wide.matches=true;wide.change();assert.equal(nodes.detail.mode,'inline');resizeChecked=true;}
         const placements=walk(nodes['detail-actions'],e=>['summon','magic'].includes(e.dataset.action));
