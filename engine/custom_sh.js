@@ -30,9 +30,9 @@ export const luckyAp = x => {
 put(['U06903'], 0, x => { if ((x.me.lp || 0) < 2) return; x.me.lp -= 2; if (!x.me.hand[0]) x.setHand(x.me, 0, { id: 'M02351', k: x.S.uid++, made: true }); });
 // 샤일루어비스: 자신을 포함해 앞에서부터, 다음 턴부터 발동
 put(['U07279'], 0, x => { const u = x.A.find(u => !x.has(u, '부활의그림자')); if (u) later(u, '부활의그림자', 4); });
-// 여왕엘류이드 환상: 바꿀 핸드 카드가 없어도 망각은 건다
+// 여왕엘류이드 환상: 핸드 교체에 성공한 경우에만 망각을 건다
 const mirage = x => {
-  const id = 'U05934', i = x.me.hand.findIndex(h => h && h.id !== id); if (i >= 0) x.setHand(x.me, i, { id, k: x.S.uid++, made: true });
+  const id = 'U05934', i = x.me.hand.findIndex(h => h && h.id !== id); if (i < 0) return; x.setHand(x.me, i, { id, k: x.S.uid++, made: true });
   const t = x.B.find(u => !(u.st || []).some(s => s.name === '중급망각')); if (t) x.status([t], '중급망각', 3);
 };
 put(['U07281', 'U08174'], 1, mirage);
