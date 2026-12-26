@@ -32,21 +32,31 @@ for(const side of [0,1]){
   console.log(side===0?'사람: 1→2→3→4→5 성공 (유닛 3, 마법 2)':'컴퓨터: 뒤 칸 선택 보정, 1→2→3→4→5 성공 (유닛 3, 마법 2)');
 
   const original=P.field.map(u=>u.card.k);
-  // 현재 엔진의 swap은 hand 전용. 필드 슬롯 교환을 엔진이 거절함을 확인.
-  assert.ok(legalActions(S).filter(a=>a.t==='swap').every(a=>a.h!=null&&a.slot==null));
-  assert.throws(()=>act(S,{t:'swap',slot:0,to:4}),/할 수 없는 행동/);
+  const ench=P.ench.slice();
+  const souls=structuredClone(P.soul);
+  const fieldSwap=legalActions(S).find(a=>a.t==='swap'&&a.slot===0&&a.to===4);
+  assert.ok(fieldSwap);
+  act(S,fieldSwap);
+  assert.deepEqual(P.field.map(u=>u.card.k),[original[4],...original.slice(1,4),original[0]]);
+  assert.deepEqual(P.field.map(u=>u.slot),[0,1,2,3,4]);
+  assert.deepEqual(P.ench,ench);
+  assert.deepEqual(P.soul,souls);
+  assert.equal(S.log.at(-1).e,'fieldSwap');
+  act(S,fieldSwap);
   assert.deepEqual(P.field.map(u=>u.card.k),original);
-  const handSwap=legalActions(S).find(a=>a.t==='swap');
+  assert.throws(()=>act(S,{t:'swap',slot:0,to:0}),/할 수 없는 행동/);
+  const handSwap=legalActions(S).find(a=>a.t==='swap'&&a.h!=null);
   assert.ok(handSwap);
   const before=P.hand.slice();
   act(S,handSwap);
   assert.equal(P.hand[handSwap.h],before[handSwap.to]);
   assert.equal(P.hand[handSwap.to],before[handSwap.h]);
   assert.deepEqual(P.field.map(u=>u.card.k),original);
-  console.log('필드 1↔5 swap: 엔진 미지원(거절 확인), 핸드 swap만 허용');
+  console.log('필드 1↔5 교환 성공: 가운데 3장·인챈트·소울 유지, 핸드 교환도 정상');
 
   // 빈칸이 중간에 생긴 상황도 픽스처로 재현: 가장 앞 빈칸이 2번.
   P.field[1]=null;P.field[3]=null;
+  assert.throws(()=>act(S,{t:'swap',slot:0,to:1}),/할 수 없는 행동/);
   const idx=P.hand.findIndex(Boolean);
   assert.ok(idx>=0);
   const gap=appActions(S).find(a=>isPlacement(a)&&a.h===idx);

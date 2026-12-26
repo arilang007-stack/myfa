@@ -255,6 +255,9 @@ export function legalActions(S) {
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
   // 핸드 순서 바꾸기(12-19 사용자): 레디 전이면 언제든, 두 칸 맞바꿈(빈칸으로 옮기기 포함). 셔플을 막지 않음
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
+  // 준비 단계에 점유된 두 필드 칸의 카드만 맞바꿈. 인챈트는 칸에 남는다.
+  for (let slot = 0; slot < P.field.length; slot++) for (let to = slot + 1; to < P.field.length; to++)
+    if (P.field[slot] && P.field[to]) out.push({ t: 'swap', slot, to });
   P.hand.forEach((c, h) => {
     if (!c) return;
     const cd = { ...Ct(S, c), cost: costOf(S, c), ...(c.lpOv != null && { lp: c.lpOv }) };
@@ -291,7 +294,14 @@ export function act(S, a) {
       deal(P); P.life -= 1; P.shuffled = true;
       ev(S, { e: 'shuffle', p: P.i, life: -1 }); checkLife(S); break;
     }
-    case 'swap': {                                              // 핸드 두 칸 맞바꿈(카드를 쓴 것이 아님 → placed 그대로)
+    case 'swap': {
+      if (a.slot != null) {
+        [P.field[a.slot], P.field[a.to]] = [P.field[a.to], P.field[a.slot]];
+        P.field[a.slot].slot = a.slot; P.field[a.to].slot = a.to;
+        ev(S, { e: 'fieldSwap', p: P.i, slot: a.slot, to: a.to });
+        synergy(S, hooks(S)); break;
+      }
+      // 핸드 두 칸 맞바꿈(카드를 쓴 것이 아님 → placed 그대로)
       handNorm(P); [P.hand[a.h], P.hand[a.to]] = [P.hand[a.to], P.hand[a.h]];
       ev(S, { e: 'handSwap', p: P.i, h: a.h, to: a.to }); break;
     }

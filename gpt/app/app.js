@@ -2,6 +2,7 @@ import { newGame, actor, act, stat, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { appActions, appAIAction } from './placement.js';
+import { bindCardDrag, dropAction } from './drag.js';
 
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
@@ -22,7 +23,7 @@ const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
-let available = [];
+let available = [], swapSource = null;
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 function name(id) { return S.cards[id]?.n || '카드'; }
 function img(id, cls) {
@@ -75,7 +76,7 @@ function humanAction(a) {
   try {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
-    act(S,a); render(); runAI(gameId);
+    swapSource=null; act(S,a); render(); runAI(gameId);
   } catch(e) { error(e); }
 }
 async function runAI(id) {
@@ -106,7 +107,7 @@ function label(a, selected) {
     case 'item': return (a.slot+1) + '번 ' + name(P.field[a.slot].card.id) + ' 장착';
     case 'enchant': return '인챈트 배치';
     case 'burn': return '소각';
-    case 'swap': return ((selected===a.h?a.to:a.h)+1) + '번 핸드와 교환';
+    case 'swap': { const from=a.slot??a.h; return ((selected===from?a.to:from)+1)+(a.slot!=null?'번 필드와 교환':'번 핸드와 교환'); }
     case 'shadow': return shadowsOf(S,P.field[a.slot])[a.k]?.n || '섀도우 사용';
     case 'hero': return P.hero[a.k]?.n || '히어로 사용';
     default: return a.t;
@@ -122,8 +123,8 @@ function actionButton(a, selected) {
 }
 function actionsFor(ref) {
   if (ref.p !== 0) return [];
-  if(ref.zone==='hand')return available.filter(a => a.h===ref.i || a.t==='swap'&&a.to===ref.i);
-  if(ref.zone==='field')return available.filter(a => a.t==='shadow'&&a.slot===ref.i);
+  if(ref.zone==='hand')return available.filter(a => a.h===ref.i || a.t==='swap'&&a.h!=null&&a.to===ref.i);
+  if(ref.zone==='field')return available.filter(a => (a.t==='shadow'&&a.slot===ref.i)||(a.t==='swap'&&a.slot!=null&&(a.slot===ref.i||a.to===ref.i)));
   return [];
 }
 function cardAt(ref) {
@@ -135,6 +136,20 @@ function cardAt(ref) {
   }
   if(ref.zone==='item')return P.field[ref.i]?.item;
   return null;
+}
+function tapCard(ref) {
+  if(swapSource!=null){
+    const a=dropAction(available,{p:0,zone:'field',i:swapSource},ref);
+    swapSource=null;
+    if(a){humanAction(a);return;}
+    render();
+  }
+  openDetail(ref);
+}
+function selectSwap(ref) {
+  swapSource=ref.i;
+  $('detail').close();
+  render();
 }
 function openDetail(ref) {
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
@@ -157,12 +172,34 @@ function openDetail(ref) {
   }
   const a=$('detail-actions');a.replaceChildren();
   const list=actionsFor(ref);
+  if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
   if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
   else put(a,mk('p','muted','지금 사용할 수 있는 행동이 없습니다.'));
   if(!$('detail').open)$('detail').showModal();
 }
+function dropTarget(el,ref) {
+  el.dataset.dropZone=ref.zone;el.dataset.dropPlayer=ref.p;
+  if(ref.i!=null)el.dataset.dropIndex=ref.i;
+  return el;
+}
+function dragTargets() {
+  return [...document.querySelectorAll('[data-drop-zone]')].map(element=>({element,ref:{
+    zone:element.dataset.dropZone,p:Number(element.dataset.dropPlayer),i:Number(element.dataset.dropIndex)
+  }}));
+}
 function cardTile(ref,c,u=null) {
-  const acts=actionsFor(ref), p=btn('',()=>openDetail(ref),'card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':''));
+  const acts=actionsFor(ref), p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':''));
+  p.type='button';
+  if(ref.p===0&&c&&(ref.zone==='hand'||ref.zone==='field')){
+    bindCardDrag({element:p,source:ref,targets:dragTargets,actions:()=>available,execute:humanAction,onTap:()=>tapCard(ref)});
+  } else p.addEventListener('click',()=>tapCard(ref));
+  if(ref.p===0&&ref.zone==='field'){
+    dropTarget(p,ref);
+    if(swapSource!=null){
+      if(ref.i===swapSource)p.className+=' swap-selected';
+      else if(dropAction(available,{p:0,zone:'field',i:swapSource},ref))p.className+=' drop-valid';
+    }
+  }
   p.dataset.zone=ref.zone;p.dataset.index=ref.i;p.dataset.player=ref.p;
   if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
   const d=S.cards[c.id]||{};
@@ -187,6 +224,7 @@ function side(i) {
   if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(root,souls);
   put(root,rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield));
   const lands=mk('div','land-list');
+  if(i===0)dropTarget(lands,{p:0,zone:'back'});
   P.back.forEach((c,j)=>put(lands,btn(name(c.id),()=>openDetail({p:i,zone:'back',i:j}),'terrain')));
   if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));put(root,lands);
   put(root,rowTitle('전투 필드','AP / DP / HP'));
@@ -206,6 +244,10 @@ function side(i) {
     for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
   put(root,h);
+  if(i===0){
+    const drop=dropTarget(mk('div','enchant-drop','인챈트 배치 · 카드 지정 칸'),{p:0,zone:'enchant'});
+    put(root,drop);
+  }
 }
 function abilityList() {
   const P=S.players[0], heroes=$('heroes'), shadows=$('shadows');
@@ -247,6 +289,7 @@ function eventText(e) {
     case 'burn':return p+' 카드 소각'+(e.p===0?' · '+card():'');
     case 'shuffle':return p+' 셔플';
     case 'handSwap':return p+' 핸드 순서 변경';
+    case 'fieldSwap':return p+' 필드 '+(e.slot+1)+' ↔ '+(e.to+1)+' 교환';
     case 'draw':return p+' '+e.n+'장 보충 · LIFE '+e.life;
     case 'upkeep':return p+' 유지비 '+e.up+' · LIFE '+e.life;
     case 'end':return (e.winner===0?'나 승리':e.winner===1?'상대 승리':'무승부');
@@ -261,6 +304,7 @@ function render() {
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
   if(!available.length)put($('turn-actions'),mk('p','muted',busy?'컴퓨터 행동을 기다려 주세요.':S.phase==='over'?'대전이 종료되었습니다.':'현재 행동할 수 없습니다.'));
+  if(swapSource!=null)put($('turn-actions'),btn('교환 선택 취소',()=>{swapSource=null;render();}));
   abilityList();
   const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
   $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
@@ -272,7 +316,7 @@ function render() {
   }
 }
 function restart() {
-  gameId++; S=null; busy=failed=false; available=[];
+  gameId++; S=null; busy=failed=false; available=[]; swapSource=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
