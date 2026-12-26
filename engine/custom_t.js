@@ -167,7 +167,7 @@ const coinTo = (x, u, k, v) => { u.coin = { ...u.coin, [k]: v }; if (u.coinBack)
 const nextFoe = x => x.B.find(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1));
 const fate = {
   on_summon: x => x.status([x.self], '운명의퍼즐', 3),
-  on_destroy: x => { const n = x.up(x.self); if (n) x.hp(x.B.slice(0, 2), n); x.slay(x.B); },
+  on_destroy: x => { const n = x.up(x.self); const kl = x.killer; if (n) x.hp([...(kl && x.B.includes(kl) ? [kl] : []), ...x.B.filter(u => u !== kl)].slice(0, 2), n); x.slay(x.B); },   // 공격한 유닛 + 맨 앞 유닛
   statuses: { 운명의퍼즐: {
     on: x => {
       const u = x.self; let n = 0;

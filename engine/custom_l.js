@@ -47,6 +47,7 @@ const soulUp = (x, u) => { const k = soulOf(x, u), at = x.card(u.card).at; if (A
 // 무소울 1 → 자속성 유소울(유지비 -1)
 const toColor = (x, u) => {
   const k = soulOf(x, u), at = x.card(u.card).at;
+  if (!ATTRS.includes(at) && x.up(u) > 0) { u.upd = (u.upd || 0) - 1; u.upNcs = true; return; }   // 무속성은 무소울이 NCS로
   if (!ATTRS.includes(at) || k.t <= sum(k.a)) return;
   k.a[at] = (k.a[at] || 0) + 1; if (x.up(u) > 0) u.upd = (u.upd || 0) - 1; setSoul(u, k);
   log(x, { e: 'soulConvert', p: u.owner, slot: u.slot, toColor: true });
@@ -78,7 +79,7 @@ const vision = x => {
   else if (n >= 3) x.kill([o]);
 };
 // 윈터파티
-const winterParty = x => { for (const u of x.A) if (x.live(u)) soulUp(x, u); };
+const winterParty = x => { for (const u of x.A) if (x.live(u)) { soulUp(x, u); if (!x.d(u).at || x.d(u).at === '없음') u.upNcs = true; } };   // 무속성은 NCS로 레벨만 오름
 const growNothing = { on_soul_cost: noop };                  // 그로잉 상태가 처리
 // 탈피공격
 const molt = x => {

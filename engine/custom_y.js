@@ -196,7 +196,7 @@ P.U08337 = {
 };
 
 // ---------- 운명의퍼즐 유닛: 동전 · 후폭풍 ----------
-const after = x => { const n = upkeep(x, x.self); if (n) x.hp(x.B.slice(0, 2), n); };
+const after = x => { const n = upkeep(x, x.self); const kl = x.killer; if (n) x.hp([...(kl && x.B.includes(kl) ? [kl] : []), ...x.B.filter(u => u !== kl)].slice(0, 2), n); };   // 공격한 유닛 + 맨 앞 유닛
 const coinPerm = (u, k, d) => { if (u.coin?.[k]) u.mods.push({ s: 'coin_' + k, d, until: 'perm' }); };
 P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) u.coin = { ...u.coin, dp: { n: 2, op: '-', per: 2 } }; }, on_destroy: after };
 P.U08399 = {
@@ -259,7 +259,7 @@ P.U07427 = {
   on_kill: x => {
     const o = x.other; if (!o) return;
     const n = (x.d(o).sk || '일반공격').split('/').filter(s => s !== '일반공격').length;
-    for (let i = 0; i < n; i++) x.make(i % 2 ? '샌드페어리' : '지령', 'last', 1, false);
+    for (const id of n > 1 ? ['U05796', 'U02553'] : n ? ['U02553'] : []) x.putAt(x.me, x.self.slot + 1, id);   // 자신 바로 뒤: 지령, 샌드페어리 차례
     coinPerm(x.self, 'ap', 1);
   },
   on_defend: x => { if (x.other && x.self.lv > x.other.lv) x.fx.reduce += x.self.lv - x.other.lv; },

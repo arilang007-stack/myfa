@@ -205,8 +205,8 @@ put('U07766', { on_summon: x => { const k = x.attrKinds(); if (k === 1 || k === 
 // 죽음의손짓: '적 소각장 1레벨 유닛 중 맨 위'
 put('U07907', { on_kill: x => {
   if (!x.foe.hand.some(h => h && ['L', 'U'].includes(x.card(h).t) && (x.card(h).t === 'L' || (h.lvOv ?? x.card(h).lv) === 1))) return;   // 버릴 카드가 없으면 소환도 안 함(원작)
-  x.discard(x.foe, d => d.t === 'L' || (d.t === 'U' && d.lv === 1));
-  const i = x.foe.grave.findLastIndex(c => x.card(c).t === 'U' && x.card(c).lv === 1); if (i < 0) return;
+  const i = x.foe.grave.findLastIndex(c => x.card(c).t === 'U' && x.card(c).lv === 1);   // 방금 버린 카드는 대상이 아님
+  x.discard(x.foe, d => d.t === 'L' || (d.t === 'U' && d.lv === 1)); if (i < 0) return;
   const before = new Set(x.me.field); x.make(x.card(x.foe.grave[i]).n, 'next', 1, false, x.me.i, x.foe.grave[i].id);
   if (x.me.field.some(u => u && !before.has(u))) x.foe.grave.splice(i, 1);
 } });
@@ -218,7 +218,6 @@ for (const n of [790, 791, 792, 793, 794, 795, 796]) put('U07' + n, { shadow: [a
 
 // ---------- c07 ----------
 // 소환되는 아츠카에삭은 ●○(2레벨)
-put('U07977', { atkHit: x => { for (const u of x.A) if (u.placedTurn === x.turn && !u.soulOv && x.d(u).n === '아츠카에삭') { u.lv = 2; u.soulOv = { a: { 숲: 1 }, t: 2 }; } } });
 // 헬파이어·적장목베기는 행동불능으로 소환
 put('U07975', { on_kill: x => x.make('헬파이어', 'last', 1, true) });
 for (const n of [39, 40, 41, 42, 43, 44, 45]) put('U080' + n, { on_destroy: x => x.make('적장목베기', 'last', 1, true) });

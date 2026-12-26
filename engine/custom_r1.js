@@ -785,7 +785,7 @@ full('08506', {
   atkSeal: x => {
     const k = x.me.grave.filter(c => x.card(c).t === 'I').length; x.me.grave = x.me.grave.filter(c => x.card(c).t !== 'I');
     if (x.self.item) x.breakItem(x.self);
-    x.equip(x.self, 'I01727', { plus: k ? all(k) : undefined });
+    x.equip(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined });   // 방어력은 안 오름(원작)
   },
   defPre: x => { if (x.self.item) x.fx.reduce += 1; },
   shadow: [x => { x.addHand(x.me, made(x, 'I01727')); x.me.grave.push(made(x, 'I01727')); }],

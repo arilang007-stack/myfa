@@ -3687,6 +3687,7 @@ function fieldSoulBase(S,u){
 function convertFieldSoul(S,H,u,toColor){
   const k=fieldSoulBase(S,u),at=S.cards[u.card.id].at,colored=Object.values(k.a).reduce((a,b)=>a+b,0),up=upkeepOf(S,u);
   if(toColor){
+    if((!at||at==='없음')&&up>0){u.upd=(u.upd||0)-1;u.upNcs=true;return 1;}   // 무속성: 무소울이 NCS로(레벨 그대로)
     if(k.t<=colored||!['불','물','숲','금속','대지','빛','암흑'].includes(at))return 0;
     k.a[at]=(k.a[at]||0)+1;if(up>0)u.upd=(u.upd||0)-1;
   }else{

@@ -443,12 +443,10 @@ const P = {
   U08307: engraver(x => { const u = x.B.find(u => u !== x.other && u.slot > (x.other ? x.other.slot : -1) && !u.acted); if (u) x.hp([u], 4); }),
   U08308: engraver(x => {
     for (const u of x.B) {
-      let down = false;
       for (const k of STATS) {
         if (!['▲', '▼', '★'].includes(x.symOf(u, k))) continue;
-        const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym: '▼', v, until: 'turn' }); down = true;
+        const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.sym = { ...u.sym, [k]: '▼' }; const d = v - (k === 'ap' ? 2 : 0) - x.raw(u, k); if (d) u.mods.push({ s: k, d, force: true, until: 'perm', src: 'U08308' });   // AP에 기호가 있던 유닛만 AP-2
       }
-      if (down) x.add([u], { ap: -2 });
     }
   }),
   U08309: engraver(x => {
