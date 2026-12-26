@@ -210,7 +210,7 @@ function dragTargets() {
 }
 function cardTile(ref,c,u=null) {
   const acts=actionsFor(ref);
-  const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>a.t==='swap'&&a.slot!=null));
+  const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.t==='swap'&&a.h!=null||a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>a.t==='swap'&&a.slot!=null));
   const p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':'')+(canDrag?' drag-source':''));
   p.type='button';
   if(c){
@@ -220,8 +220,8 @@ function cardTile(ref,c,u=null) {
       execute:humanAction,onTap:()=>tapCard(ref),onLongPress:()=>openDetail(ref),
       onDoubleTap:quick?()=>{const a=quickPlacementAction(available,ref);if(a)humanAction(a);else openDetail(ref);}:undefined});
   } else p.addEventListener('click',()=>tapCard(ref));
+  if(ref.p===0&&(ref.zone==='hand'||ref.zone==='field'))dropTarget(p,ref);
   if(ref.p===0&&ref.zone==='field'){
-    dropTarget(p,ref);
     if(swapSource!=null){
       if(ref.i===swapSource)p.className+=' swap-selected';
       else if(dropAction(available,{p:0,zone:'field',i:swapSource},ref))p.className+=' drop-valid';

@@ -7,6 +7,12 @@ export function dropAction(actions, source, target) {
     return actions.find(a=>a.t==='swap'&&a.h==null&&a.slot===lo&&a.to===hi) || null;
   }
   if (source.zone !== 'hand') return null;
+  // The engine stores a hand swap in ascending order regardless of the drag direction.
+  if(target.zone==='hand'){
+    if(target.p!==0||target.i===source.i)return null;
+    const lo=Math.min(source.i,target.i),hi=Math.max(source.i,target.i);
+    return actions.find(a=>a.t==='swap'&&a.slot==null&&a.h===lo&&a.to===hi)||null;
+  }
   return actions.find(a=>{
     if(a.h!==source.i) return false;
     if(a.t==='summon'||a.t==='magic')return target.zone==='field'&&target.p===0;

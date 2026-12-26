@@ -20,7 +20,9 @@ const enchant={element:fake(10,455,370,32),ref:{zone:'enchant',p:0}};
 const enemy={element:fake(10,540,67,100),ref:{zone:'field',p:1,i:0}};
 const grave={element:fake(10,170,58,60),ref:{zone:'grave',p:0}};
 const enemyGrave={element:fake(10,120,58,60),ref:{zone:'grave',p:1}};
-const targets=[...field,land,enchant,enemy,grave,enemyGrave];
+const hand=Array.from({length:6},(_,i)=>({element:fake(10+i*60,340,55,90),ref:{zone:'hand',p:0,i}}));
+const enemyHand={element:fake(10,10,55,90),ref:{zone:'hand',p:1,i:5}};
+const targets=[...field,land,enchant,enemy,grave,enemyGrave,...hand,enemyHand];
 const node=fake(10,340,55,90),body=fake();
 let hit=null,actions=[],executed=[],taps=0;
 globalThis.document={body,elementFromPoint:()=>hit};
@@ -53,6 +55,14 @@ for(const type of ['touch','mouse']){
   const enc={t:'enchant',h:0};run(type,h,[enc],enchant,enc);
   const burn={t:'burn',h:0};run(type,h,[burn],grave,burn);run(type,h,[burn],enemyGrave,null);run(type,h,[burn],land,null);
   const swap={t:'swap',slot:0,to:4};run(type,{zone:'field',p:0,i:4},[swap],field[0],swap);
+  const handSwap={t:'swap',h:0,to:5};
+  run(type,h,[handSwap],hand[5],handSwap);
+  run(type,{zone:'hand',p:0,i:5},[handSwap],hand[0],handSwap);
+  run(type,h,[handSwap],hand[0],null);
+  run(type,h,[handSwap],enemyHand,null);
+  run(type,h,[handSwap],field[4],null);
+  assert.equal(dropAction([swap],h,hand[5].ref),null);
+  assert.equal(dropAction([handSwap],h,{zone:'hand',p:0,i:2}),null);
   // Legal actions can change before release. Recheck rather than execute stale action.
   const card=fake();executed=[];actions=[terrain];hit=land.element;
   bindCardDrag({element:card,source:h,targets:()=>targets,actions:()=>actions,execute:a=>executed.push(a),onTap:()=>taps++});
@@ -64,7 +74,7 @@ for(const type of ['touch','mouse']){
   // Cancellation clears ghost/highlight and never submits.
   card.events.pointerdown(event(type,20,360));card.events.pointermove(event(type,20,200,200));card.events.pointercancel();
   assert.equal(body.children.length,0);assert.deepEqual(executed,[]);
-  console.log(type+': 유닛·마법·아이템·지형·인챈트·필드 교환, 잘못된 위치·취소·짧은 탭 통과');
+  console.log(type+': 유닛·마법·아이템·지형·인챈트·필드/핸드 교환, 잘못된 위치·취소·짧은 탭 통과');
 }
 
 

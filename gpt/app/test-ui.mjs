@@ -55,7 +55,13 @@ try {
         assert.ok(!back.className.includes('empty'));
       }
       assert.equal(walk(nodes.enemy,e=>e.className==='hand').length,1);
+      const ownHand=walk(nodes.mine,e=>e.className==='hand')[0];
+      assert.equal(ownHand.children.length,6);
+      for(const [j,card] of ownHand.children.entries()){
+        assert.equal(card.dataset.dropZone,'hand');assert.equal(card.dataset.dropIndex,j);assert.equal(card.dataset.dropPlayer,0);
+      }
       const hiddenHand=walk(nodes.enemy,e=>e.className==='hand')[0];
+      assert.ok(hiddenHand.children.every(e=>e.dataset.dropZone===undefined));
       assert.equal(walk(hiddenHand,e=>e.tagName==='IMG'||e.tagName==='BUTTON').length,0,'opponent hand leaked');
       let found,foundCard;
       const hand=walk(nodes.mine,e=>e.className==='hand')[0];

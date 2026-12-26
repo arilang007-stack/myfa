@@ -18,6 +18,18 @@ for(const side of [0,1]){
   P.hand=ids.map(id=>({id,k:S.uid++}));
   P.soul={t:100,a:Object.fromEntries(Object.keys(base).flatMap(id=>Object.keys(base[id].cost?.a||{})).map(k=>[k,100]))};
   const cards=P.hand.slice();
+  const handRef=i=>({zone:'hand',p:0,i});
+  const swapFromDrag=(a,b)=>dropAction(appActions(S),handRef(a),handRef(b));
+  const originalSoul=structuredClone(P.soul), originalLP=P.lp,originalPlaced=P.placed;
+  const originalGrave=P.grave.length;
+  assert.deepEqual(swapFromDrag(0,5),{t:'swap',h:0,to:5});
+  act(S,swapFromDrag(0,5));
+  assert.deepEqual(P.hand,[cards[5],...cards.slice(1,5),cards[0]]);
+  assert.deepEqual(swapFromDrag(5,0),{t:'swap',h:0,to:5});
+  act(S,swapFromDrag(5,0));
+  assert.deepEqual(P.hand,cards);
+  assert.equal(P.placed,originalPlaced);assert.equal(P.lp,originalLP);assert.deepEqual(P.soul,originalSoul);assert.equal(P.grave.length,originalGrave);
+  console.log('핸드 1↔6번 드래그 교환: 사이 4장, 소울, LP, 셔플/배치 상태 유지');
   for(let h=0;h<5;h++){
     const engine=legalActions(S).filter(a=>isPlacement(a)&&a.h===h);
     const offered=appActions(S).filter(a=>isPlacement(a)&&a.h===h);
@@ -48,14 +60,16 @@ for(const side of [0,1]){
   act(S,fieldSwap);
   assert.deepEqual(P.field.map(u=>u.card.k),original);
   assert.throws(()=>act(S,{t:'swap',slot:0,to:0}),/할 수 없는 행동/);
-  const handSwap=legalActions(S).find(a=>a.t==='swap'&&a.h!=null);
+  const handSwap=swapFromDrag(5,0);
   assert.ok(handSwap);
   const before=P.hand.slice();
   act(S,handSwap);
   assert.equal(P.hand[handSwap.h],before[handSwap.to]);
   assert.equal(P.hand[handSwap.to],before[handSwap.h]);
   assert.deepEqual(P.field.map(u=>u.card.k),original);
-  console.log('필드 1↔5 교환 성공: 가운데 3장·인챈트·소울 유지, 핸드 교환도 정상');
+  assert.equal(P.hand[5],null);assert.equal(P.hand[0],cards[5]);
+  assert.equal(swapFromDrag(1,2),null);
+  console.log('필드 1↔5 교환 성공: 가운데 3장·인챈트·소울 유지, 핸드 빈칸 드래그 이동 정상');
 
   // 실제 엔진 제거 도구로 2·3번을 소각장에 보내 1·4·5번만 남은 상황을 만든다.
   const remaining=[P.field[0],P.field[3],P.field[4]];
