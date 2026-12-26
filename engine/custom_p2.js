@@ -1,3 +1,4 @@
+import { addTurnSkill } from './shadow_helpers.js';
 // P2 점검(12-23): 점검 목록에 없던 카드 중 빠져 있던 효과. custom_v2.js 형식. x = effects.js customApi 도우미
 import { gradeOf } from './custom_gr2.js';
 const M = {};
@@ -169,7 +170,7 @@ for (const id of ['U07176']) M[id] = { atkSeal: x => { if (x.ap < 1 || !x.has(x.
 const SNOW = ['마법눈사람', '눈사람여왕', '눈꽃소녀', '눈사람병사'];
 M.U07186 = { drop: ['on_kill', 'on_destroy'],
   atkKill: x => { for (const P of [x.me, x.foe]) { const i = P.hand.findIndex(Boolean); if (i >= 0) x.setHand(P, i, nk(x, 'U04531')); } },
-  shadow: [x => x.addOwn([x.self], '엑슬라')],
+  shadow: [x => addTurnSkill(x, '엑슬라')],
   skills: { 엑슬라: { on_destroy: x => { const i = x.me.hand.findIndex(h => h && SNOW.includes(cd(x, h).n)); if (i >= 0) x.setHand(x.me, i, nk(x, 'M01005'));
     const t = x.B.slice().sort((a, b) => b.lv - a.lv)[0]; if (t) x.morphTo(t, 'U04531'); } } },
 };
@@ -223,7 +224,7 @@ M.U06870 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1 && x.other) x.gr
 M.U05233 = { shadow: [x => { const u = x.self; if (!u.item) return; const n = Math.ceil((x.card(u.item).lv || 0) / 2); x.breakItem(u); perm(x, [u], { ap: n, hp: n }); }] };
 // 주엘박스: 파괴한 상대 등급에 따라 적 핸드 유닛 1장을 보석으로
 const GEM = { free: 'I00473', common: 'I00472', uncommon: 'I00471', rare: 'I00470', special: 'I00469', event: 'I00469', ikazen: 'I00469', unique: 'I00469', secret: 'I00866', epic: 'I00866', legend: 'I00866' };
-const jewel = { shadow: [x => x.addOwn([x.self], '주엘박스')], skills: { 주엘박스: { on_kill: x => { if (!x.other) return; const id = GEM[gr(x.other.card)], t = handUnits(x, x.foe)[0]; if (id && t) x.setHand(x.foe, t[1], nk(x, id)); } } } };
+const jewel = { shadow: [x => addTurnSkill(x, '주엘박스')], skills: { 주엘박스: { on_kill: x => { if (!x.other) return; const id = GEM[gr(x.other.card)], t = handUnits(x, x.foe)[0]; if (id && t) x.setHand(x.foe, t[1], nk(x, id)); } } } };
 for (let n = 6844; n <= 6850; n++) M['U0' + n] = { ...jewel };
 Object.assign(M.U06844, { drop: ['on_destroy', 'on_kill'], selfDie: x => {
   x.coinTurn(x.B.filter(u => !u.acted), c => c && { ...c, rate: Math.floor((c.rate ?? 50) / 2) });

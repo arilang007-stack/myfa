@@ -1,3 +1,4 @@
+import { addTurnSkill } from './shadow_helpers.js';
 // Q조: 섀도우·히어로 능력 유닛 직접 코드. shadow[k] = abilities.json의 sh[k], hero = 히어로 능력, skills = x.grantOwn으로 준 기술
 import { legendName } from './series.js';
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
@@ -243,7 +244,7 @@ P.U07301 = {
 };
 
 // ---------- 운명의끈·강한증오(방어기술 추가 부여) ----------
-reg('07306 07307 07308 07309 07310 07311 07312 07507 07508 07509 07510 07511 07512 07513', { shadow: [x => x.addOwn([x.self], '운명의끈')], skills: { 운명의끈: { on_destroy: x => { const k = x.killer; if (k && (x.d(k).dp || 0) >= 60) x.kill([k]); } } } });
+reg('07306 07307 07308 07309 07310 07311 07312 07507 07508 07509 07510 07511 07512 07513', { shadow: [x => addTurnSkill(x, '운명의끈')], skills: { 운명의끈: { on_destroy: x => { const k = x.killer; if (k && (x.d(k).dp || 0) >= 60) x.kill([k]); } } } });
 reg('07338 07340 07342', { shadow: [x => x.addOwn([x.self], '강한증오')], skills: { 강한증오: { on_destroy: x => x.add(x.B, { ap: -1, hp: -1 }) } } });
 
 // ---------- 아이템 장착 + 유지비1 ----------
