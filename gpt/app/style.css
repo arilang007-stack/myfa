@@ -5,7 +5,8 @@
 .card .stats{white-space:normal;overflow-wrap:anywhere}.ability>span{min-width:0;overflow-wrap:anywhere}.side-head small{min-width:0;overflow-wrap:anywhere}.back{min-width:0}
 
 /* Touch and mouse share pointer events. The real card stays in place until the engine accepts a drop. */
-#mine .card{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#mine .card{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#mine .card.drag-source{touch-action:none;cursor:grab}
 #mine .card img{pointer-events:none;-webkit-user-drag:none}
 .card-dragging{overscroll-behavior:none;overflow:hidden;user-select:none}
 .drag-ghost{position:fixed!important;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);opacity:.93;box-shadow:0 8px 22px #0009;border-color:#85e0d0}
@@ -25,8 +26,8 @@
 }
 
 /* Both terrain rows scroll horizontally, including all ten slots. */
-.side .land-list{display:flex;flex-wrap:nowrap;align-items:stretch;gap:5px;min-height:36px;overflow-x:auto;overflow-y:hidden;padding:3px 2px;scrollbar-width:thin;white-space:normal;min-width:0;touch-action:pan-x}
-.terrain-card{display:flex;flex:0 0 66px;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:3px;border-radius:7px;background:#10202d;touch-action:pan-x}
+.side .land-list{display:flex;flex-wrap:nowrap;align-items:stretch;gap:5px;min-height:36px;overflow-x:auto;overflow-y:hidden;padding:3px 2px;scrollbar-width:thin;white-space:normal;min-width:0;touch-action:pan-x pan-y}
+.terrain-card{display:flex;flex:0 0 66px;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:3px;border-radius:7px;background:#10202d;touch-action:pan-x pan-y}
 .terrain-art,.enchant-art{display:block;width:100%;aspect-ratio:100/142;object-fit:contain;background:#192b3b;border-radius:4px}
 .terrain-name,.enchant-name{font-size:10px;line-height:1.2;overflow-wrap:anywhere;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .terrain-souls{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto}
@@ -35,7 +36,7 @@
 .enchant-stack{display:grid;gap:3px;margin-top:3px;min-width:0}
 .enchant-stack .enchant{line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .enchant-cards{display:flex;gap:3px;overflow-x:auto;min-width:0;scrollbar-width:thin}
-.enchant-card{display:flex;flex:0 0 min(100%,56px);flex-direction:column;min-width:0;gap:2px;padding:2px;border:1px solid #8f80b0;border-radius:6px;background:#251f3a;touch-action:pan-x}
+.enchant-card{display:flex;flex:0 0 min(100%,56px);flex-direction:column;min-width:0;gap:2px;padding:2px;border:1px solid #8f80b0;border-radius:6px;background:#251f3a;touch-action:pan-x pan-y}
 .enchant-back{width:100%;aspect-ratio:100/142;min-height:0;color:#d8c5ff}
 .detail-back{width:120px;aspect-ratio:100/142;margin:0 auto 10px}
 .effect-list{margin:5px 0;padding-left:18px}
@@ -62,3 +63,60 @@
 .field-hidden .hidden-symbol{font-size:24px;color:#d7c2a1}
 .field-hidden .hidden-label{font-size:11px;color:#e5eaf3;text-align:center}
 @media(max-width:420px){.field-hidden{min-height:72px}.field-hidden .hidden-symbol{font-size:19px}.field-hidden .hidden-label{font-size:10px}}
+
+/* A compact battle view: both sides, their terrain and the hand stay as close as possible. */
+.shell:has(#battle:not([hidden])){padding:5px;gap:4px}
+.shell:has(#battle:not([hidden])) .mast{padding:0 3px;gap:6px}
+.shell:has(#battle:not([hidden])) .mast h1,.shell:has(#battle:not([hidden])) .mark{font-size:16px}
+#battle{gap:5px}
+#battle .panel{padding:6px;border-radius:9px}
+#battle .status{font-size:12px;gap:4px}
+#battle .side{gap:3px}
+#battle .side-head{gap:4px;flex-wrap:nowrap}
+#battle .side-head h2{font-size:14px;flex-shrink:0}
+#battle .side-head small{font-size:10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#battle .metrics{gap:3px}
+#battle .metric{padding:3px 2px;display:flex;align-items:center;justify-content:center;gap:3px}
+#battle .metric span{font-size:10px;white-space:nowrap}
+#battle .metric strong{font-size:14px}
+#battle .souls{gap:3px;line-height:1.1;font-size:10px}
+#battle .souls .muted,#battle .row-heading,#battle .souls .soul{font-size:10px}
+#battle .soul{padding:2px 4px}
+#battle .soul:before{width:9px;height:9px;background-size:auto 9px;margin-right:2px;vertical-align:0}
+#battle .field,#battle .hand{gap:3px}
+#battle .field .card,#battle .hand .card{padding:2px;gap:1px;min-height:70px}
+#battle .field .card .art,#battle .hand .card .art{height:clamp(42px,12vw,58px);max-height:none;aspect-ratio:auto}
+#battle .card .name{line-height:1.1;min-height:0;font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#battle .card small,#battle .card .stats{line-height:1.1;font-size:10px}
+#battle .field .field-hidden{min-height:70px;aspect-ratio:auto}
+#battle .field-hidden .hidden-symbol{font-size:18px}
+#battle .field-hidden .hidden-label{font-size:10px}
+#battle #enemy .hand .back,#battle #enemy .hand .empty{min-height:19px;height:19px;font-size:10px}
+#battle .back-row{grid-template-columns:55px minmax(0,1fr);gap:3px}
+#battle .grave-zone{min-height:46px;padding:2px;gap:2px}
+#battle .grave-label,#battle .grave-hint{font-size:10px}
+#battle .grave-count{font-size:12px}
+#battle .land-list{gap:3px;min-height:46px;padding:1px}
+#battle .terrain-card{flex-basis:60px;padding:2px;gap:1px}
+#battle .terrain-art{height:34px;aspect-ratio:auto}
+#battle .terrain-name,#battle .enchant-name{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#battle .terrain-souls{gap:1px}
+#battle .terrain-soul,#battle .terrain-total{padding:1px 2px;font-size:9px}
+#battle .enchant-stack{gap:2px;margin-top:2px}
+#battle .enchant-stack .enchant{font-size:9px}
+#battle .enchant-card{min-height:30px;flex-basis:40px;padding:1px}
+#battle .enchant-art,#battle .enchant-back{height:28px;aspect-ratio:auto}
+#battle .hand-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#battle .enchant-drop{padding:4px 7px;font-size:10px;min-height:24px;min-width:92px;flex-shrink:0}
+.gesture-hint{display:none;font-size:10px;color:var(--muted);line-height:1.3;flex:1;min-width:0}
+@media(pointer:coarse){.gesture-hint{display:block}}
+#battle .operations h2{font-size:14px}
+#battle .operations h3{margin-top:6px;font-size:11px}
+#battle .actions button{min-height:38px;padding:5px 8px}
+@media(max-width:420px){
+ #battle .metric{gap:2px}
+ #battle .metric span{font-size:9px}
+ #battle .metric strong{font-size:13px}
+ #battle .side-head h2{font-size:13px}
+ #battle .field .card .art,#battle .hand .card .art{height:42px}
+}

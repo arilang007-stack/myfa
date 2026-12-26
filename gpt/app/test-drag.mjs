@@ -24,13 +24,13 @@ const targets=[...field,land,enchant,enemy,grave,enemyGrave];
 const node=fake(10,340,55,90),body=fake();
 let hit=null,actions=[],executed=[],taps=0;
 globalThis.document={body,elementFromPoint:()=>hit};
-const event=(type,x,y)=>({pointerId:1,pointerType:type,isPrimary:true,button:0,clientX:x,clientY:y,preventDefault(){this.prevented=true;}});
+const event=(type,x,y,timeStamp=0)=>({timeStamp,pointerId:1,pointerType:type,isPrimary:true,button:0,clientX:x,clientY:y,preventDefault(){this.prevented=true;}});
 const h={zone:'hand',p:0,i:0};
 function run(type,source,legal,target,want){
   const card=fake(10,340,55,90);actions=legal;executed=[];hit=target?.element??null;
   bindCardDrag({element:card,source,targets:()=>targets,actions:()=>actions,execute:a=>executed.push(a),onTap:()=>taps++});
   card.events.pointerdown(event(type,30,365));
-  const move=event(type,210,260);card.events.pointermove(move);
+  const move=event(type,210,260,200);card.events.pointermove(move);
   assert.equal(move.prevented,true);assert.equal(body.classList.contains('card-dragging'),true);
   assert.equal(body.children.length,1);assert.equal(body.children[0].style.left,'210px');
   assert.equal(body.children[0].style.top,'260px');
@@ -56,13 +56,13 @@ for(const type of ['touch','mouse']){
   // Legal actions can change before release. Recheck rather than execute stale action.
   const card=fake();executed=[];actions=[terrain];hit=land.element;
   bindCardDrag({element:card,source:h,targets:()=>targets,actions:()=>actions,execute:a=>executed.push(a),onTap:()=>taps++});
-  card.events.pointerdown(event(type,20,360));card.events.pointermove(event(type,20,200));actions=[];
+  card.events.pointerdown(event(type,20,360));card.events.pointermove(event(type,20,200,200));actions=[];
   card.events.pointerup(event(type,20,200));assert.deepEqual(executed,[]);
   // A short tap remains a tap.
   actions=[terrain];const before=taps;card.events.pointerdown(event(type,20,360));
   card.events.pointerup(event(type,21,361));card.events.click(event(type,21,361));assert.equal(taps,before+1);
   // Cancellation clears ghost/highlight and never submits.
-  card.events.pointerdown(event(type,20,360));card.events.pointermove(event(type,20,200));card.events.pointercancel();
+  card.events.pointerdown(event(type,20,360));card.events.pointermove(event(type,20,200,200));card.events.pointercancel();
   assert.equal(body.children.length,0);assert.deepEqual(executed,[]);
   console.log(type+': 유닛·마법·아이템·지형·인챈트·필드 교환, 잘못된 위치·취소·짧은 탭 통과');
 }
@@ -93,7 +93,7 @@ for(const type of ['touch','mouse']){
   assert.equal(quick,2);assert.equal(executed.length,1);
   // Drag, even after a short tap, must not queue a tap or hold.
   actions=[{t:'terrain',h:0}];press();release();press();
-  card.events.pointermove(event(type,55,220));release(55,220);
+  card.events.pointermove(event(type,55,220,200));release(55,220);
   await delay(LONG_PRESS_MS+20);assert.equal(short,1);assert.equal(long,2);
   assert.deepEqual(executed,[{t:'terrain',h:0},{t:'terrain',h:0}]);
   // Fast keyboard activation does not wait for an additional click.
@@ -116,3 +116,34 @@ await delay(LONG_PRESS_MS+20);assert.equal(passiveHolds,0);assert.equal(passiveT
 passive.events.pointerdown(event('touch',10,10));await delay(LONG_PRESS_MS+20);
 assert.equal(passiveHolds,1);passive.events.pointerup(event('touch',10,10));passive.events.click(event('touch',10,10));assert.equal(passiveTaps,0);
 console.log('더블 탭 허용 행동 및 스크롤 가능한 카드 길게 누르기 통과');
+
+// Touch on own draggable cards: quick vertical swipes pan the page, without a drop or detail.
+{
+  const card=fake();let scroll=0,short=0,long=0,quick=0;executed=[];actions=[{t:'burn',h:0}];hit=grave.element;
+  bindCardDrag({element:card,source:h,targets:()=>targets,actions:()=>actions,execute:a=>executed.push(a),
+    onTap:()=>short++,onLongPress:()=>long++,onDoubleTap:()=>quick++,scrollPage:dy=>{scroll+=dy;}});
+  card.events.pointerdown(event('touch',30,365,0));
+  card.events.pointermove(event('touch',31,345,35));
+  card.events.pointermove(event('touch',31,305,60));
+  card.events.pointerup(event('touch',31,305,90));card.events.click(event('touch',31,305,90));
+  assert.equal(scroll,60);assert.equal(body.children.length,0);assert.deepEqual(executed,[]);
+  assert.equal(body.classList.contains('card-dragging'),false);
+  card.events.pointerdown(event('touch',30,365,100));
+  card.events.pointermove(event('touch',30,405,130));
+  card.events.pointerup(event('touch',30,405,180));card.events.click(event('touch',30,405,180));
+  assert.equal(scroll,20);assert.deepEqual(executed,[]);
+  await delay(LONG_PRESS_MS+20);assert.deepEqual([short,long,quick],[0,0,0]);
+  // Pause then move: the same vertical path is a card drag, not a scroll.
+  card.events.pointerdown(event('touch',30,365,1000));
+  card.events.pointermove(event('touch',30,305,1200));
+  assert.equal(body.children.length,1);
+  card.events.pointerup(event('touch',30,305,1250));card.events.click(event('touch',30,305,1250));
+  assert.deepEqual(executed,[{t:'burn',h:0}]);assert.equal(scroll,20);
+  assert.equal(body.children.length,0);assert.deepEqual([short,long,quick],[0,0,0]);
+  // A quick diagonal drag is still possible without waiting.
+  card.events.pointerdown(event('touch',30,365,1300));
+  card.events.pointermove(event('touch',130,320,1330));
+  card.events.pointerup(event('touch',130,320,1350));card.events.click(event('touch',130,320,1350));
+  assert.equal(executed.length,2);assert.equal(scroll,20);
+  console.log('손가락 빠른 위·아래 스크롤, 잠깐 누른 뒤 수직 드래그, 바로 대각선 드래그 통과');
+}

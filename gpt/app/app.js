@@ -209,7 +209,9 @@ function dragTargets() {
   }}));
 }
 function cardTile(ref,c,u=null) {
-  const acts=actionsFor(ref), p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':''));
+  const acts=actionsFor(ref);
+  const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>a.t==='swap'&&a.slot!=null));
+  const p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':'')+(canDrag?' drag-source':''));
   p.type='button';
   if(c){
     const own=ref.p===0&&(ref.zone==='hand'||ref.zone==='field');
@@ -313,8 +315,10 @@ function side(i) {
   if(i===1)put(root,handTitle,h,fieldTitle,f,landTitle,backRow);
   else put(root,fieldTitle,f,landTitle,backRow,handTitle,h);
   if(i===0){
-    const drop=dropTarget(mk('div','enchant-drop','인챈트 배치 · 카드 지정 칸'),{p:0,zone:'enchant'});
-    put(root,drop);
+    const footer=mk('div','hand-tools');
+    const drop=dropTarget(mk('div','enchant-drop','인챈트 배치'),{p:0,zone:'enchant'});
+    put(footer,drop,mk('span','gesture-hint','위아래로 밀면 스크롤 · 카드를 잠깐 누른 뒤 끌기'));
+    put(root,footer);
   }
 }
 function abilityList() {

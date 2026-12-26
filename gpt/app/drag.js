@@ -24,10 +24,11 @@ export function quickPlacementAction(actions,source) {
   return actions.find(a=>a.h===source.i&&['terrain','summon','magic'].includes(a.t))||null;
 }
 
-export const DOUBLE_TAP_MS=300, LONG_PRESS_MS=500;
+export const DOUBLE_TAP_MS=300, LONG_PRESS_MS=500, TOUCH_DRAG_PAUSE_MS=130;
+const eventTime=e=>Number.isFinite(e.timeStamp)?e.timeStamp:performance.now();
 // Pointer Events: a drag cancels tap/hold; a hold only opens information.
 // Keyboard/programmatic clicks remain immediate. Double-tap candidates defer the first physical click.
-export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execute=()=>{},onTap,onLongPress=onTap,onDoubleTap}) {
+export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execute=()=>{},onTap,onLongPress=onTap,onDoubleTap,scrollPage=dy=>window.scrollBy(0,dy)}) {
   let gesture=null,pendingTap=null,secondClick=false,pointerClick=false,suppressClick=false;
   const current=()=>element.isConnected!==false;
   const clearTap=()=>{if(pendingTap!==null)clearTimeout(pendingTap);pendingTap=null;};
@@ -46,10 +47,10 @@ export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execu
     suppressClick=false;pointerClick=false;secondClick=false;
     const second=pendingTap!==null;clearTap();
     const valid=targets().filter(t=>dropAction(actions(),source,t.ref));
-    const g={id:e.pointerId,x:e.clientX,y:e.clientY,valid,drag:false,moved:false,second};
+    const g={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,started:eventTime(e),touch:e.pointerType==='touch',valid,drag:false,scroll:false,moved:false,second};
     gesture=g;
     // Capture own hand/field gestures, but let scrollable terrain/enchant rows pan normally.
-    if(source?.p===0&&['hand','field'].includes(source.zone))element.setPointerCapture?.(e.pointerId);
+    if(valid.length)element.setPointerCapture?.(e.pointerId);
     g.hold=setTimeout(()=>{
       if(gesture!==g||g.moved)return;
       cleanup();suppress();if(current())onLongPress?.();
@@ -57,10 +58,19 @@ export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execu
   });
   element.addEventListener('pointermove',e=>{
     const g=gesture;if(!g||e.pointerId!==g.id)return;
-    if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;
-    g.moved=true;clearTimeout(g.hold);clearTap();
-    if(!g.valid.length)return; // let a non-draggable scrollable card pan without opening its information
+    const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.moved&&Math.hypot(dx,dy)<8)return;
+    if(!g.moved){
+      // A quick vertical touch swipe scrolls even when started on a draggable card.
+      // Pause briefly before lifting a card vertically; diagonal/horizontal drags and mouse stay immediate.
+      g.scroll=g.touch&&g.valid.length>0&&eventTime(e)-g.started<TOUCH_DRAG_PAUSE_MS&&Math.abs(dy)>Math.abs(dx)*1.3;
+      g.moved=true;clearTimeout(g.hold);clearTap();
+    }
+    if(!g.valid.length)return; // native pan on read-only/empty/scrollable cards
     e.preventDefault();
+    if(g.scroll){
+      scrollPage(g.lastY-e.clientY);g.lastY=e.clientY;return;
+    }
     if(!g.drag){
       g.drag=true;
       g.ghost=element.cloneNode(true);
