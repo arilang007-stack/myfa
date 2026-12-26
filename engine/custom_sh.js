@@ -62,9 +62,9 @@ put(['U08486', 'U07754'], 0, x => {
   const lv = Math.min(9, n), c = x.summonAt(x.self.card.id, 'last'), u = c && c.kind === 'U' ? c : x.A.at(-1); if (!u || u === x.self) return;
   x.addT([u], { ap: n - x.raw(u, 'ap'), hp: n - x.raw(u, 'hp') }, 'permanent'); u.lv = lv; u.soulOv = { a: {}, t: lv }; u.upd = lv - (x.d(u).up || 0); u.upNcs = true;
 });
-// 핸드 첫 유닛의 장착계열별 오오라(만능이면 중급강화) 4턴. 이미 오오라나 중급강화가 있으면 안 됨
+// 핸드 첫 유닛의 장착계열별 오오라(만능이면 중급강화) 4턴. 상태 중첩과 갱신은 공통 처리
 const aura4 = x => {
-  const u = x.self; if (['장비오오라', '마법오오라', '야수오오라', '중급강화'].some(n => x.has(u, n))) return;
+  const u = x.self;
   const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const e = x.hd(h).eq || [];
   if (e.includes('만능') || e.length >= 3) x.status([u], '중급강화', 4); else if (e[0]) x.status([u], e[0] + '오오라', 4);
 };
