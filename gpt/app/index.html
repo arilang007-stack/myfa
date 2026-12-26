@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101923">
 <title>카드 대전 시험판</title>
-<link rel="stylesheet" href="./style.css?v=20261226-fold1">
+<link rel="stylesheet" href="./style.css?v=20261226-replay1">
 <script type="importmap">
-{"imports":{"../../engine/game.js":"../../engine/game.js?v=20261226-field1","./placement.js":"./placement.js?v=20261226-drag1","./drag.js":"./drag.js?v=20261226-hand1"}}
+{"imports":{"../../engine/game.js":"../../engine/game.js?v=20261226-event1","./placement.js":"./placement.js?v=20261226-drag1","./drag.js":"./drag.js?v=20261226-hand1"}}
 </script>
-<script type="module" src="./app.js?v=20261226-fold1"></script>
+<script type="module" src="./app.js?v=20261226-replay1"></script>
 </head>
 <body>
 <main class="shell">
@@ -29,17 +29,22 @@
   <section id="result" class="panel result" hidden aria-live="polite"></section>
   <section id="enemy" class="panel side enemy" aria-label="상대 진영"></section>
   <section id="mine" class="panel side mine" aria-label="내 진영"></section>
-  <section class="panel operations"><h2>턴 조작</h2><div id="turn-actions" class="actions"></div>
+  <aside class="battle-tools"><section class="panel operations"><h2>턴 조작</h2><div id="turn-actions" class="actions"></div>
   <h3>히어로 능력</h3><div id="heroes"></div><h3>섀도우 능력</h3><div id="shadows"></div></section>
   <section class="panel history"><h2>최근 전투 기록</h2><ol id="events"></ol></section>
   
-  <button id="restart" class="secondary">새 대전으로</button>
+  <button id="restart" class="secondary">새 대전으로</button></aside>
 </section>
 <p id="error" class="error" role="alert" hidden></p>
 </main>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="dialog-head"><h2 id="detail-title">카드 정보</h2><button id="close-detail" aria-label="닫기">닫기</button></div>
   <div id="detail-body"></div><div id="detail-actions" class="actions"></div>
+</dialog>
+<dialog id="combat-replay" aria-labelledby="replay-title">
+  <div class="dialog-head"><h2 id="replay-title" aria-live="polite">전투</h2><button id="skip-replay">건너뛰기</button></div>
+  <p id="replay-info" aria-live="polite"></p>
+  <div id="replay-cards"></div>
 </dialog>
 </body>
 </html>

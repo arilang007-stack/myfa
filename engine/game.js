@@ -585,7 +585,7 @@ function battle(S) {
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
       D.life -= u.lv; u.acted = true;
-      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
+      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) });
       if (checkLife(S)) return; continue;
     }
     fight(S, A, u, D, d, rate);
@@ -598,9 +598,11 @@ function battle(S) {
 // 유닛 한 쌍의 전투: 코인 → 공격 → (못 죽이고 반격 막기가 없으면) 반격. 반격도 공격(12-18 사용자)
 const alive = (S, u) => S.players[u.owner].field[u.slot] === u;
 const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
+// Snapshot of public combatants at the event instant; never used to resolve combat.
+const combatView = u => ({ p: u.owner, slot: u.slot, id: u.card.id, stats: ['ap','dp','hp'].map(k => stat(u,k)) });
 function fight(S, A, u, D, d, rate) {
   u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
-  ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
+  ev(S, { e: 'coin', a: { ...combatView(u), f: [...u.flips] }, d: { ...combatView(d), f: [...d.flips] } });
   for (const x of [u, d]) x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
@@ -639,7 +641,7 @@ function strike(S, P, s, Q, t, kind) {
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
-    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
+    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) });
     if (K?.end) K.end();
     runSkills(S, H, s, t, AT, 'post', fx);
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);

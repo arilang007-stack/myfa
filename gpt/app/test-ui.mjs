@@ -15,7 +15,7 @@ class El {
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -33,12 +33,32 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};let hiddenSeen=0;
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
     let clicks=0,ready=0,details=0,ability=0,waits=0,sizeChecked=false;
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
+      if(nodes['combat-replay'].open){
+        assert.ok(nodes['replay-title'].textContent);
+        // Observe the real ordered engine event presentation until the first coin frame.
+        if(nodes['replay-title'].textContent==='코인 판정'){
+          assert.equal(nodes['replay-cards'].children.length,2);
+          for(const card of nodes['replay-cards'].children){
+            assert.equal(walk(card,e=>e.className==='replay-art').length,1);
+            assert.match(card.textContent,/AP .*DP .*HP /);
+          }
+          coinSeen++;
+        }
+        if(coinSeen||['전투 종료','소울코스트'].includes(nodes['replay-title'].textContent)){
+          nodes['skip-replay'].click();await delay(10);
+          if(coinSeen&&!nodes['combat-replay'].open){
+            const toggle=walk(nodes.status,e=>e.dataset.control==='replay')[0];
+            if(toggle?.textContent==='전투 연출 켜짐')toggle.click();
+          }
+        }
+        replayChecks++;await delay(10);continue;
+      }
       if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
       assert.equal(nodes.battle.dataset.cardSize,'large');
       if(!sizeChecked){
@@ -104,5 +124,5 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks);
 }finally{Math.random=originalRandom;}

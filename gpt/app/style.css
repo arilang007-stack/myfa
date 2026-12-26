@@ -181,3 +181,41 @@
  #battle[data-card-size="large"] .metric strong{font-size:14px}
  #battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:12px}
 }
+
+/* Landscape foldable: board on the left, controls and history always within reach. */
+.battle-tools{display:grid;gap:5px;align-content:start;min-width:0}
+#battle .field-slot{position:relative;min-width:0}
+#battle .field-slot::before{content:attr(data-slot-number);position:absolute;inset:3px auto auto 3px;z-index:1;background:#101923e8;color:#f2c37f;border-radius:4px;padding:1px 5px;font-size:10px;pointer-events:none}
+#battle .enemy .field{direction:rtl}
+#battle .enemy .field-slot{direction:ltr}
+#battle .attached-item{display:flex;align-items:center;gap:3px;min-height:26px;width:100%;padding:2px;overflow:hidden;font-size:10px;text-align:left}
+#battle .item-art{width:22px;height:28px;object-fit:contain;flex-shrink:0}
+#battle .attached-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#battle .replay-toggle{font-size:11px;min-height:34px;padding:5px 7px}
+#combat-replay{width:min(94vw,580px);text-align:center;border-color:var(--teal);padding:12px}
+#combat-replay .dialog-head{margin:0 0 8px}
+#replay-info{font-weight:700;color:var(--gold);min-height:1.5em}
+#replay-cards{display:flex;justify-content:center;align-items:stretch;gap:10px;margin-top:8px}
+.replay-card{flex:0 1 46%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #526a82;background:#10202d;border-radius:9px;padding:7px;animation:replay-reveal .2s ease-out}
+.replay-art{width:100%;height:min(28dvh,235px);object-fit:contain}
+.replay-seat,.replay-stats{font-size:12px;color:var(--teal)}
+.replay-coins{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.coin{width:25px;height:25px;border:1px solid #e6bb71;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.coin.heads{background:#e6bb71;color:#332515}.coin.tails{background:#415567;color:#fff}
+@keyframes replay-reveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.replay-card{animation:none}}
+@media(min-width:720px) and (min-aspect-ratio:1/1){
+ .shell:has(#battle:not([hidden])){width:100%;max-width:1350px;padding:5px}
+ #battle{grid-template-columns:minmax(0,1fr) minmax(154px,22%);align-items:start}
+ #status,#result{grid-column:1/-1}
+ #enemy,#mine{grid-column:1}
+ .battle-tools{grid-column:2;grid-row:2/span 3;position:sticky;top:5px}
+ #result:not([hidden])~.battle-tools{grid-row:3/span 2}
+ #battle .history ol{max-height:clamp(108px,26vh,220px)}
+ #battle .side-meta{grid-template-columns:minmax(70px,.6fr) minmax(0,1.5fr) minmax(65px,.7fr);gap:4px}
+ #battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{height:clamp(58px,11vh,95px)}
+ #battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card,#battle[data-card-size="large"] .field .field-hidden{min-height:90px}
+ #battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:12px;min-height:2em}
+ #battle .operations h3{margin:5px 0}
+ #battle .ability{padding:4px}
+}

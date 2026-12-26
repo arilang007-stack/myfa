@@ -24,6 +24,7 @@ const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
 let available = [], swapSource = null, cardSize = 'large';
+let replayEnabled = true, replaying = false, skipReplay = false, releaseReplay = null;
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 function name(id) { return S.cards[id]?.n || '카드'; }
 function img(id, cls) {
@@ -37,6 +38,7 @@ function img(id, cls) {
 }
 function error(err) {
   failed = true; busy = false; available = [];
+  stopReplay(); if ($('combat-replay')?.open) $('combat-replay').close(); replaying=false;
   console.error('대전 처리 오류', err);
   $('error').textContent = '대전을 계속할 수 없습니다. 새 대전을 시작해 주세요.';
   $('error').hidden = false;
@@ -71,12 +73,15 @@ function start() {
   } catch (e) { error(e); }
 }
 const same = (a,b) => ['t','h','slot','k','to'].every(k => a[k] === b[k]);
-function humanAction(a) {
+async function humanAction(a) {
   if (!S || failed || busy || S.phase === 'over' || actor(S) !== 0) return;
   try {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
-    swapSource=null; act(S,a); render(); runAI(gameId);
+    swapSource=null;
+    const id=gameId, events=act(S,a);
+    if (hasReplay(events)) { busy=true; await playReplay(events,id); }
+    if(id!==gameId)return; busy=false; render(); runAI(id);
   } catch(e) { error(e); }
 }
 async function runAI(id) {
@@ -88,8 +93,9 @@ async function runAI(id) {
       if (id !== gameId) return;
       const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
-      act(S,a);
-      if(a.t==='terrain'||a.t==='enchant')render();
+      const events=act(S,a);
+      if(hasReplay(events)) await playReplay(events,id);
+      if(id!==gameId)return; render();
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
       if (a.t==='ready') i=-1;
     }
@@ -291,12 +297,16 @@ function side(i) {
   const fieldTitle=rowTitle('전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
-    const cell=mk('div');
+    const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;
     if(i===1&&u&&u.kind!=='U'){
       const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
       put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
     }
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
+    if(u?.kind==='U'&&u.item){
+      const item=mk('button','attached-item');item.type='button';item.setAttribute('aria-label',name(u.item.id)+' 장착 카드 정보');
+      put(item,img(u.item.id,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
+    }
     const ench=P.ench[j]||[];
     if(ench.length){
       const stack=mk('div','enchant-stack');
@@ -369,6 +379,71 @@ function eventText(e) {
     default:return null;
   }
 }
+// Replay only public, ordered engine events; no new random rolls or damage calculations.
+const replayPhase = new Set(['enchant','battle','battleEnd','soulCost']);
+function hasReplay(events){
+  return replayEnabled && !!$('combat-replay') && events.some(e=>e.e==='phase'&&replayPhase.has(e.phase));
+}
+function stopReplay(){skipReplay=true;releaseReplay?.();}
+function pauseReplay(ms){
+  return new Promise(resolve=>{
+    const timer=setTimeout(done,ms);
+    function done(){clearTimeout(timer);releaseReplay=null;resolve();}
+    releaseReplay=done;
+  });
+}
+function replayCard(v){
+  const card=mk('div','replay-card');
+  put(card,mk('p','replay-seat',who(v.p)+(v.slot!=null?' · '+(v.slot+1)+'번':'') ));
+  if(v.id){const art=img(v.id,'replay-art');art.loading='eager';put(card,art,mk('strong','',name(v.id)));}
+  if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
+  if(v.f){
+    const coins=mk('div','replay-coins');
+    if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
+    v.f.forEach((n,i)=>{const c=mk('span','coin '+(n?'heads':'tails'),n?'앞':'뒤');c.setAttribute('aria-label',(i+1)+'번 코인 '+(n?'앞면':'뒷면'));put(coins,c);});
+    put(card,coins);
+  }
+  return card;
+}
+function replayFrame(e){
+  let title, info='', cards=[], ms=420;
+  switch(e.e){
+    case 'phase':if(!replayPhase.has(e.phase))return null;title=phaseNames[e.phase];break;
+    case 'coin':title='코인 판정';cards=[e.a,e.d];ms=780;break;
+    case 'hit':title=e.kind==='counter'?'반격':'공격';info=who(e.p)+' HP 피해 '+e.dmg;cards=[e.source,e.target].filter(Boolean);ms=570;break;
+    case 'direct':title='직접 공격';info=who(e.p)+' LIFE '+e.life;cards=[e.source].filter(Boolean);ms=480;break;
+    case 'magic':title='마법 발동';cards=[{p:e.p,slot:e.slot,id:e.id}];ms=700;break;
+    case 'enchant':title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';cards=[{p:e.owner,id:e.id}];ms=700;break;
+    case 'destroy':title='카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';break;
+    case 'upkeep':title='소울 비용';info=who(e.p)+' 유지비 '+e.up+' · 지불 '+e.paid+' · LIFE '+e.life;break;
+    case 'draw':title='핸드 보충';info=who(e.p)+' '+e.n+'장 · LIFE '+e.life;break;
+    case 'end':title=eventText(e);break;
+    default:return null;
+  }
+  return {title,info,cards,ms};
+}
+async function playReplay(events,id){
+  const dialog=$('combat-replay');skipReplay=false;replaying=true;
+  // Filter by event type; hand ids and face-down placement events never enter the presentation.
+  const frames=events.map(replayFrame).filter(Boolean);
+  if(!frames.length){replaying=false;return;}
+  try{
+    for(const f of frames){
+      if(id!==gameId||skipReplay)break;
+      $('replay-title').textContent=f.title;$('replay-info').textContent=f.info;
+      const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
+      $('replay-cards').replaceChildren(...cards.map(replayCard));
+      if(!dialog.open)dialog.showModal();
+      await pauseReplay(f.ms);
+    }
+  }finally{if(dialog.open)dialog.close();replaying=false;}
+}
+function replayToggle(){
+  const b=btn(replayEnabled?'전투 연출 켜짐':'전투 연출 꺼짐',()=>{
+    replayEnabled=!replayEnabled;b.textContent=replayEnabled?'전투 연출 켜짐':'전투 연출 꺼짐';
+    b.setAttribute('aria-pressed',String(replayEnabled));
+  },'replay-toggle');b.dataset.control='replay';b.setAttribute('aria-pressed',String(replayEnabled));return b;
+}
 function sizeToggle(){
   const b=btn('',()=>{cardSize=cardSize==='large'?'compact':'large';sync();},'size-toggle');
   const sync=()=>{
@@ -381,7 +456,7 @@ function sizeToggle(){
 function render() {
   if(!S)return;
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
-  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]),sizeToggle());
+  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
@@ -398,7 +473,7 @@ function render() {
   }
 }
 function restart() {
-  gameId++; S=null; busy=failed=false; available=[]; swapSource=null;
+  gameId++; stopReplay();S=null; busy=failed=false; available=[]; swapSource=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
@@ -406,4 +481,6 @@ function restart() {
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>$('detail').close());
 $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
+$('skip-replay')?.addEventListener('click',stopReplay);
+$('combat-replay')?.addEventListener('cancel',e=>{e.preventDefault();stopReplay();});
 load();
