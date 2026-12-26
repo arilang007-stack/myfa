@@ -357,7 +357,7 @@ const CARDS = {
   M03384: x => { const L = x.foe.back.at(-1); if (!L) return; const len = x.nlen(x.card(L)); for (const s of [len, 6 - len]) { const c = s > 0 && x.foe.hand[s - 1]; if (c) { x.foe.hand[s - 1] = null; x.foe.grave.push(c); } }
     L.id = x.idOf('균열의경계', 'L'); resync(x); },
   M03392: x => { const h = x.me.hand.find(Boolean); if (h) { unhand(x.me, h); x.me.grave.push(h); } const a = x.A[0]; if (!a) return;
-    const c = gv(x, x.me, d => d.t === 'U' && d.aff === '촉나라').reverse().reduce((m, v) => !m || x.card(v).lv >= x.card(m).lv ? v : m, null); if (!c) return; const at = a.slot; x.morphTo(a, c.id); takeGrave(x.me, c);
+    const c = gv(x, x.me, d => d.t === 'U' && d.aff === '촉나라').reverse().reduce((m, v) => !m || x.card(v).lv > x.card(m).lv ? v : m, null); if (!c) return; const at = a.slot; x.morphTo(a, c.id); takeGrave(x.me, c);
     const n = x.up(x.me.field[at]); if (n) mod(x, fieldOf(x.me).filter(u => x.d(u).aff === '촉나라'), { ap: n, hp: n }); },
   M03394: x => { const n = x.A.filter(u => x.d(u).aff === '촉나라').length, f = u => x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp'), e = hi(x.B.filter(u => u.item), f);
     if (e && x.ilv(e) <= n) { const item = e.item.id, u = born(x, e.card.id, 'last'); if (u) { x.equip(u, item); return; } }
