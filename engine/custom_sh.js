@@ -89,3 +89,12 @@ put('07422 07423 07424 07425 07426 07427 07428'.split(' ').map(n => 'U' + n), 0,
 
 // 두 번째 섀도우만 장착자에게 적용한다.
 put(['U05206'], 1, x => x.add(x.A.filter(u => u.item), { ap: 1, hp: 1 }));
+
+put(['U05207'], 1, x => {
+  const u = x.A.find(v => v !== x.self);
+  if (u) x.coin([u], 1);
+});
+put(['U05214'], 1, x => {
+  const u = x.A.find(v => v !== x.self);
+  if (u) u.mods.push({ s: 'rate', d: 0.1, until: 'turn', src: x.self.card.id });
+});
