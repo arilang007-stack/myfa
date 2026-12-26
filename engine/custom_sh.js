@@ -73,10 +73,10 @@ put(['U08395'], 0, x => {
   const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
   for (const c of L) if (x.summonAt(c.id, 'next', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1);
 });
-// 포비든 계열: 핸드 맨 앞 카드의 속성에 따라 정해진 카드로(무속성이면 그대로), 자신의 섀도우는 모두 사라짐
+// 포비든 계열: 속성이 대응하는 첫 핸드 카드를 교체, 자신의 섀도우는 모두 사라짐
 const BYAT = { 암흑: ['M00325', 2], 불: ['M00678', 2], 물: ['M02512', 3], 숲: ['사령관의부재', 2], 금속: ['M00221', 2], 대지: ['리절렉션', 3], 빛: ['M01369', 1] };
 const byAttr = x => {
-  const j = x.me.hand.findIndex(Boolean); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;
+  const j = x.me.hand.findIndex(h => h && BYAT[h.atOv || x.card(h).at]); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;
   const id = /^M\d/.test(r[0]) ? r[0] : x.idOf(r[0], 'M'), c = x.cardAt(id, r[1], true); Object.assign(c, { lvPerm: true, atOv: at, costOv: { a: {}, t: r[1] } }); x.setHand(x.me, j, c);
   x.self.shGone = [0, 1, 2];
 };
