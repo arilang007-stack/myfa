@@ -1,6 +1,6 @@
 # 섀도우 수정 기록
 
-최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 23개를 저장했다. 번호는 계획서를 따른다.
+최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 27개를 저장했다. 번호는 계획서를 따른다.
 
 각 행은 해당 커밋까지 누적한 코드에서 Node v24.24.0으로 원본 시험 세 가지를 통과했다. 기본 힙으로는 메모리가 부족해 NODE_OPTIONS로 힙 한도를 늘렸다. 시험 파일은 변경하지 않았다.
 
@@ -33,6 +33,10 @@
 |22|[ed2e19a8](https://github.com/arilang007-stack/myfa/commit/ed2e19a8539db3435918088601570924738ca0fe)|U08395|동레벨에서 오래된 카드 우선|소각장 맨 위 우선|
 |23|[71d3ad7d](https://github.com/arilang007-stack/myfa/commit/71d3ad7d7eb92129acfee5ce488bf484a8daaad7)|U08417|복사 실패에도 영구 공체 강화|복사 성공 시 공체는 한 턴만 강화|
 |24|[003286ef](https://github.com/arilang007-stack/myfa/commit/003286efedf51d2fd2bf8a1eb271d2e25c10678e)|U08603|레벨이 맞는 뒤 카드 탐색|첫 카드의 현재 레벨만 판정|
+|26|[08e929df](https://github.com/arilang007-stack/myfa/commit/08e929df5a4af4c75af195ae581ca837a94048bc)|U05130, U05132, U05134|뒤 빈칸에 마법 배치|시전자 바로 뒤에 삽입하고 성공 후 핸드 비용 처리|
+|31|[c7ca18fb](https://github.com/arilang007-stack/myfa/commit/c7ca18fb42fd2da944af3d94df2cf92792eeca67)|U06670|기본 비용까지 효과에 포함|소각량 0·1·2·3 이상을 구분|
+|34|[e9695640](https://github.com/arilang007-stack/myfa/commit/e9695640699572e6d8c37097cd937e6ff0df43e1)|U07703|NCS 전환 시 레벨 하락|양수 유지비만 1 전환하고 레벨 유지|
+|35|[07195e26](https://github.com/arilang007-stack/myfa/commit/07195e263ab0d1c24a9fc10a84db6890a7926027)|U08028|보호된 제물로도 카드 생성|실제 파괴 성공 시만 생성|
 
 8번 U05186의 정확한 FAQ 경계와 선택 확률은 모르겠음. 같은 공체 펌핑의 첫 1, 이후 11·20 기준을 적용하고 코드 주석의 무작위 선택은 균등으로 구현했다.
 
