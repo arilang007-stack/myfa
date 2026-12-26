@@ -513,7 +513,7 @@ full('06795', {
 // 에카마엘
 const isEc = d => d.race === '에카마엘';
 const ecTick = x => { const n = x.me.back.filter(L => x.card(L).n.includes('에카마엘')).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
-full('06686', { noMorph: true, atkSeal: atk1(x => { const h = handUnit(x); if (h) colorUp(x, h); }), turn_start: ecTick, on_summon: ecTick });
+full('06686', { atkSeal: atk1(x => { const h = handUnit(x); if (h) colorUp(x, h); }), turn_start: ecTick, on_summon: ecTick });
 full('06843', {
   atkKill: x => {
     const h = handOf(x, x.me, d => d.t === 'U' && !isEc(d))[0]; if (h) h.raceOv = '에카마엘';

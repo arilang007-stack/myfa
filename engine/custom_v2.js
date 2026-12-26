@@ -69,7 +69,7 @@ M.M00625 = x => {
   if (x.attacking()) { const u = x.B.at(-1); if (!u) return; const c = u.card; c.hset = { ap: 0, dp: 0, hp: 1 }; c.hsym = { ap: '★', dp: '★', hp: '▼' }; c.plain = true; x.toDeck([u]); return; }
   const f = x.B[0]; if (!f || !pure(x, '물')) return; const ap = x.st(f, 'ap'), hp = x.st(f, 'hp'); x.set(x.B, { ap, hp }); x.symbol(x.B, 'ap=★');
 };
-M.M00645 = x => { const e = ht(x, x.foe, 'M')[0], a = ht(x, x.me, 'M')[0]; if (!e || !a) return; const c = a.costOv || cd(x, a).cost; a.lvOv = lv(x, a); a.lvPerm = true; a.costOv = c; a.id = e.id; };
+M.M00645 = x => { const e = ht(x, x.foe, 'M')[0], a = ht(x, x.me, 'M')[0]; if (!e || !a) return; const c = a.costOv || cd(x, a).cost; a.lvOv = lv(x, a); a.lvPerm = true; a.costOv = c; a.id = e.id; a.gone = true; };   // 바뀌기 전 카드는 소각장에 안 감
 M.M00648 = x => { const n = Math.min(x.A.length, x.B.length); if (!n) return; const L = [...x.A.slice(-n), ...x.B.slice(0, n)], id = x.idOf('신선', 'U'), s = x.base(x.S.cards[id]), coin = x.handCoin({ id });
   x.set(L, s); x.coinTurn(L, (o, k) => coin[k]); x.S.turnAdd = (x.S.turnAdd || 0) + n; };
 M.M00662 = x => { const m = x.magics(x.foe)[0]; if (!m || !m.lv) return; const f = k => u => Math.ceil(x.st(u, k) / m.lv); x.set(x.B, { ap: f('ap'), dp: f('dp'), hp: f('hp') }); };
