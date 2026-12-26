@@ -261,7 +261,7 @@ const soulingCost = x => { const u = x.self, odd = (x.me.deck.length % 10) % 2 =
 reg('07361 07362 07363 07364 07365 07366 07367', { on_soul_cost: soulingCost, shadow: [x => { if (upkeepOfU(x, x.self) > 1) x.self.upd = (x.self.upd || 0) - 1; }, x => { const u = x.B.find(u => u.st?.length); if (u) clearStatus(u); }] });
 
 // ---------- 섀도우오라(투지) ----------
-const fight = x => { const u = others(x).find(u => !u.acted && (x.d(u).dp || 0) < 60); if (u) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
+const fight = x => { const u = others(x).find(u => !u.acted && !x.stun(u)); if (u && (x.d(u).dp || 0) < 60) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
 reg('07368 07370 07371 07372 07374', { shadow: [fight] });
 P.U07373 = { on_damaged: x => { const n = x.fx?.hpDmg || 0; if (n) x.add([x.self], { ap: n }); }, shadow: [fight] };
 
