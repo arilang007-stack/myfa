@@ -237,12 +237,12 @@ function cardTile(ref,c,u=null) {
   }
   p.dataset.zone=ref.zone;p.dataset.index=ref.i;p.dataset.player=ref.p;
   if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
-  const d=S.cards[c.id]||{};
   p.setAttribute('aria-label',name(c.id)+' 카드 정보');
-  put(p,img(c.id,'art'),mk('span','name',name(c.id)));
+  p.dataset.cardType=S.cards[c.id]?.t||'';
+  // The source card already includes its printed name and cost. A fallback is
+  // visible only when art is absent; full information remains in the inspector.
+  put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
   if(u?.kind==='U')put(p,mk('small','stats',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')].join('/')));
-  else put(p,mk('small','',d.t==='L'?'LP '+(c.lpOv??d.lp??0):'소울 '+((c.costOv||d.cost)?.t??0)));
-  if(u?.item)put(p,mk('small','','장착'));
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}

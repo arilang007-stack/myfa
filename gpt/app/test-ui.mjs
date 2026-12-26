@@ -105,7 +105,17 @@ try {
       assert.equal(walk(hiddenHand,e=>e.tagName==='IMG'||e.tagName==='BUTTON').length,0,'opponent hand leaked');
       let found,foundCard;
       const hand=walk(nodes.mine,e=>e.className==='hand')[0];
-      const candidates=hand.children.filter(e=>e.className.includes('can-act')).sort((a,b)=>Number(!a.textContent.includes('LP'))-Number(!b.textContent.includes('LP')));
+      for(const card of hand.children.filter(e=>!e.className.includes('empty'))){
+        assert.equal(walk(card,e=>e.className==='name'||e.tagName==='SMALL').length,0,'hand printed name or cost duplicated');
+        assert.equal(walk(card,e=>e.className==='art').length,1);
+        assert.match(card['aria-label'],/카드 정보/);
+      }
+      for(const side of [nodes.mine,nodes.enemy]){
+        for(const card of walk(side,e=>e.dataset.zone==='field'&&!e.className.includes('empty'))){
+          assert.equal(walk(card,e=>e.className==='name'||e.tagName==='SMALL'&&e.className!=='stats').length,0,'field printed name or cost duplicated');
+        }
+      }
+      const candidates=hand.children.filter(e=>e.className.includes('can-act')).sort((a,b)=>Number(a.dataset.cardType!=='L')-Number(b.dataset.cardType!=='L'));
       for(const c of candidates){
         c.click();assert.equal(nodes.detail.open,true);details++;
         assert.equal(nodes.detail.mode,wide.matches?'inline':'modal');modeSeen.add(nodes.detail.mode);

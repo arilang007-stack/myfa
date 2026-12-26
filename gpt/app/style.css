@@ -328,3 +328,19 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
  #battle[data-card-size="large"] .field .card,
  #battle[data-card-size="large"] #mine .hand .card{border-radius:5px}
 }
+
+/* Image-only hand / field cards. Live unit AP/DP/HP stays below as a short strip. */
+#battle .field .card .art-fallback,#battle #mine .hand .card .art-fallback{display:none}
+#battle .field .card .art[hidden]+.art-fallback,#battle #mine .hand .card .art[hidden]+.art-fallback{display:grid;place-items:center;aspect-ratio:100/142;font-size:11px;padding:3px;overflow-wrap:anywhere}
+#battle[data-card-size="large"] .field,#battle[data-card-size="large"] #mine .hand{gap:2px}
+#battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{padding:0;gap:0;min-height:0;overflow:hidden}
+#battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{width:100%;height:auto;aspect-ratio:100/142;max-height:none;object-fit:contain;flex:none}
+#battle[data-card-size="large"] .field .card.empty,#battle[data-card-size="large"] #mine .hand .card.empty,#battle[data-card-size="large"] .field .field-hidden{aspect-ratio:100/142;min-height:0}
+#battle[data-card-size="large"] .field .card .stats{font-size:11px;line-height:1.15;padding:1px 0}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+ .shell:has(#battle:not([hidden])){max-width:1600px;padding-left:3px;padding-right:3px}
+ #battle{grid-template-columns:minmax(0,1fr) minmax(128px,17%);gap:3px}
+ #battle #enemy,#battle #mine{padding:3px}
+ #battle .battle-tools{min-width:0}
+ #detail .detail-text,#battle .ability{overflow-wrap:anywhere}
+}
