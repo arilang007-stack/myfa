@@ -1,6 +1,6 @@
 # 섀도우 수정 기록
 
-최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 10개를 저장했다. 번호는 계획서를 따른다.
+최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 15개를 저장했다. 번호는 계획서를 따른다.
 
 각 행은 해당 커밋까지 누적한 코드에서 Node v24.24.0으로 원본 시험 세 가지를 통과했다. 기본 힙으로는 메모리가 부족해 NODE_OPTIONS로 힙 한도를 늘렸다. 시험 파일은 변경하지 않았다.
 
@@ -20,6 +20,11 @@
 |8|[71f5ad24](https://github.com/arilang007-stack/myfa/commit/71f5ad2476d30afcfd47dd222cb3f0d7bd8f44d6)|U05186, U06513|펌핑 1 고정과 단일 기술|공체 합 기준 1~3, U05186 두 기술 시드 선택|
 |9|[353f002e](https://github.com/arilang007-stack/myfa/commit/353f002e1acc77d40d26100d5909815231204b42)|U08564, U08672|생명주입 1|무소울 2|
 |10|[9bd5c64e](https://github.com/arilang007-stack/myfa/commit/9bd5c64eefa00d7b12d129ea85d8ba4c9002e984)|U06716, U06717, U06719, U06720|추가 비용 없음|같은 턴 두 번째부터 +1 또는 +3 고정|
+|11|[e8337edd](https://github.com/arilang007-stack/myfa/commit/e8337edd65673df1b478a163a00c05ee6a6ce694)|U06382, U06383, U06384, U06385, U06386, U06387, U06388|HP 보호를 무시한 변환|파괴에 성공해야 동명 아이템 생성|
+|12|[2e08a4b9](https://github.com/arilang007-stack/myfa/commit/2e08a4b95fd9038f12175752145a8c41f7b86b10)|U07675, U07676, U07677, U07678, U07679, U07680, U07681|기존 상태가 있으면 동종화 무시|공통 갱신·공존 규칙 적용|
+|13|[5df562df](https://github.com/arilang007-stack/myfa/commit/5df562df3a5e019964b55494661922622b21120d)|U05206|아군 전원 강화|아이템 장착 유닛만 강화|
+|14|[67144edb](https://github.com/arilang007-stack/myfa/commit/67144edbc377acc1efdbb0ec78d401987a63c5ff)|U05207, U05214|첫 아군에 자신 포함|자신을 제외한 첫 유닛에만 코인 수 또는 확률 적용|
+|15|[a436e950](https://github.com/arilang007-stack/myfa/commit/a436e9503ae0068814a9e4d92c93b5181c0d332a)|U07368, U07370, U07371, U07372, U07373, U07374|60점 이상을 건너뛰어 뒤 유닛 강화|첫 행동 가능 대상의 점수만 판정|
 
 8번 U05186의 정확한 FAQ 경계와 선택 확률은 모르겠음. 같은 공체 펌핑의 첫 1, 이후 11·20 기준을 적용하고 코드 주석의 무작위 선택은 균등으로 구현했다.
 
