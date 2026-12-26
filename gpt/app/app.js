@@ -1,0 +1,282 @@
+import { newGame, legalActions, actor, act, stat, role } from '../../engine/game.js';
+import { shadowsOf, shadowCost } from '../../engine/effects.js';
+import { chooseAction } from '../ai_levels.js';
+
+const $ = id => document.getElementById(id);
+const mk = (tag, cls, content) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (content != null) e.textContent = String(content);
+  return e;
+};
+const put = (parent, ...nodes) => parent.append(...nodes);
+const btn = (label, fn, cls = '') => {
+  const b = mk('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b;
+};
+const dataUrl = name => new URL('../../engine/data/' + name + '.json', import.meta.url);
+const asset = path => new URL('../../assets/' + path, import.meta.url).href;
+const deckNos = ['2','4','5','8','20','38','92','96','98','106','108','116','118','119','120','122','123','124','126','128','129','135','137','143','148','150','153','157','159','178'];
+const types = {L:'지형',U:'유닛',M:'마법',I:'아이템',E:'인챈트'};
+const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
+const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
+const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
+let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
+let available = [];
+const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
+function name(id) { return S.cards[id]?.n || '카드'; }
+function img(id, cls) {
+  const i = mk('img', cls);
+  i.alt = name(id); i.loading = 'lazy';
+  if (/^[LUMIE]\d{5}$/.test(id)) {
+    i.src = asset('cards/' + id + '.webp');
+    i.addEventListener('error', () => { i.removeAttribute('src'); i.hidden = true; }, {once:true});
+  } else i.hidden = true;
+  return i;
+}
+function error(err) {
+  failed = true; busy = false; available = [];
+  console.error('대전 처리 오류', err);
+  $('error').textContent = '대전을 계속할 수 없습니다. 새 대전을 시작해 주세요.';
+  $('error').hidden = false;
+  if (S) render();
+}
+async function load() {
+  try {
+    const [cards, effects, ab, ds] = await Promise.all(['cards','effects','abilities','decks'].map(async n => {
+      const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
+    }));
+    baseCards = cards; baseEffects = effects; abilities = ab;
+    decks = deckNos.map(no => ds.find(d => String(d.no) === no)).filter(d => d && d.cards.every(([id]) => cards[id]));
+    if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
+    for (const id of ['deck','opponent']) {
+      for (const d of decks) { const o = mk('option', '', d.no + ' · ' + d.name); o.value = d.no; $(id).append(o); }
+      $(id).disabled = false;
+    }
+    $('opponent').selectedIndex = Math.min(3, decks.length-1);
+    $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱을 준비했습니다.';
+  } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
+}
+function start() {
+  try {
+    gameId++; failed = busy = false; $('error').hidden = true;
+    myDeck = decks.find(d => String(d.no) === $('deck').value); enemyDeck = decks.find(d => String(d.no) === $('opponent').value);
+    level = $('difficulty').value;
+    const expand = d => d.cards.flatMap(([id,n]) => Array(n).fill(id));
+    S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
+      decks:[expand(myDeck),expand(enemyDeck)],seed:crypto.getRandomValues(new Uint32Array(1))[0] || 1});
+    $('setup').hidden = true; $('battle').hidden = false;
+    render(); runAI(gameId);
+  } catch (e) { error(e); }
+}
+const same = (a,b) => ['t','h','slot','k','to'].every(k => a[k] === b[k]);
+function humanAction(a) {
+  if (!S || failed || busy || S.phase === 'over' || actor(S) !== 0) return;
+  try {
+    if (!legalActions(S).some(b => same(a,b))) return;
+    if ($('detail').open) $('detail').close();
+    act(S,a); render(); runAI(gameId);
+  } catch(e) { error(e); }
+}
+async function runAI(id) {
+  if (!S || S.phase === 'over' || actor(S) !== 1 || failed || busy) return;
+  busy = true; render();
+  try {
+    for (let i=0; id===gameId && S.phase!=='over' && actor(S)===1; i++) {
+      await new Promise(resolve => setTimeout(resolve, 20));
+      if (id !== gameId) return;
+      const a = i>=40 ? {t:'ready'} : chooseAction(S,{level});
+      if (!a) throw Error('AI 행동 없음');
+      act(S,a);
+      // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
+      if (a.t==='ready') i=-1;
+    }
+    if (id!==gameId) return;
+    busy=false; render();
+  } catch(e) { if (id===gameId) error(e); }
+}
+function label(a, selected) {
+  const P=S.players[0];
+  switch(a.t) {
+    case 'ready': return '준비 완료';
+    case 'shuffle': return '셔플';
+    case 'terrain': return '지형 배치';
+    case 'summon': return (a.slot+1) + '번 칸 소환';
+    case 'magic': return (a.slot+1) + '번 칸 마법 배치';
+    case 'item': return (a.slot+1) + '번 ' + name(P.field[a.slot].card.id) + ' 장착';
+    case 'enchant': return '인챈트 배치';
+    case 'burn': return '소각';
+    case 'swap': return ((selected===a.h?a.to:a.h)+1) + '번 핸드와 교환';
+    case 'shadow': return shadowsOf(S,P.field[a.slot])[a.k]?.n || '섀도우 사용';
+    case 'hero': return P.hero[a.k]?.n || '히어로 사용';
+    default: return a.t;
+  }
+}
+function actionButton(a, selected) {
+  const b=btn(label(a,selected),()=>humanAction(a),a.t==='ready'?'primary':'');
+  b.dataset.action=a.t;
+  if(a.h!=null)b.dataset.hand=a.h;
+  if(a.slot!=null)b.dataset.slot=a.slot;
+  if(a.k!=null)b.dataset.ability=a.k;
+  return b;
+}
+function actionsFor(ref) {
+  if (ref.p !== 0) return [];
+  if(ref.zone==='hand')return available.filter(a => a.h===ref.i || a.t==='swap'&&a.to===ref.i);
+  if(ref.zone==='field')return available.filter(a => a.t==='shadow'&&a.slot===ref.i);
+  return [];
+}
+function cardAt(ref) {
+  const P=S.players[ref.p];
+  if(ref.zone==='hand')return ref.p===0?P.hand[ref.i]:null;
+  if(ref.zone==='back')return P.back[ref.i];
+  if(ref.zone==='field') {
+    const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U')?u.card:null;
+  }
+  if(ref.zone==='item')return P.field[ref.i]?.item;
+  return null;
+}
+function openDetail(ref) {
+  const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
+  $('detail-title').textContent=d?.n||'빈 카드 칸';
+  const body=$('detail-body');body.replaceChildren();
+  if(c&&d){
+    put(body,img(c.id,'detail-image'));
+    const box=mk('div','detail-text');
+    put(box,mk('p','', [types[d.t]||d.t,d.at,(c.lvOv??d.lv)!=null?'Lv '+(c.lvOv??d.lv):''].filter(Boolean).join(' · ')));
+    if(d.t==='L')put(box,mk('p','','LP '+(c.lpOv??d.lp??0)+' · 생산 '+costText(c.prodOv||d.prod)));
+    else put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
+    if(u?.kind==='U')put(box,mk('p','','AP '+stat(u,'ap')+' / DP '+stat(u,'dp')+' / HP '+stat(u,'hp')));
+    else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
+    if(d.coin)put(box,mk('p','','코인: '+d.coin));
+    if(d.sk)put(box,mk('p','','기술: '+d.sk));
+    if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));
+    if(u?.item)put(box,btn('장착: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
+    if(u?.st?.length)put(box,mk('p','','상태: '+u.st.map(s=>s.name).join(', ')));
+    put(body,box);
+  }
+  const a=$('detail-actions');a.replaceChildren();
+  const list=actionsFor(ref);
+  if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
+  else put(a,mk('p','muted','지금 사용할 수 있는 행동이 없습니다.'));
+  if(!$('detail').open)$('detail').showModal();
+}
+function cardTile(ref,c,u=null) {
+  const acts=actionsFor(ref), p=btn('',()=>openDetail(ref),'card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':''));
+  p.dataset.zone=ref.zone;p.dataset.index=ref.i;p.dataset.player=ref.p;
+  if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
+  const d=S.cards[c.id]||{};
+  p.setAttribute('aria-label',name(c.id)+' 카드 정보');
+  put(p,img(c.id,'art'),mk('span','name',name(c.id)));
+  if(u?.kind==='U')put(p,mk('small','stats',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')].join('/')));
+  else put(p,mk('small','',d.t==='L'?'LP '+(c.lpOv??d.lp??0):'소울 '+((c.costOv||d.cost)?.t??0)));
+  if(u?.item)put(p,mk('small','','장착'));
+  return p;
+}
+function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
+function side(i) {
+  const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
+  const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(root,head);
+  const metrics=mk('div','metrics');
+  for(const [k,v] of [['LIFE',P.life],['LP',P.lp],['총 소울',P.soul.t],['덱',P.deck.length]]) {
+    const m=mk('div','metric');put(m,mk('span','',k),mk('strong','',v));put(metrics,m);
+  }
+  put(root,metrics);
+  const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
+  for(const [key,v] of Object.entries(P.soul.a))put(souls,mk('span','soul',key+' '+v));
+  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(root,souls);
+  put(root,rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield));
+  const lands=mk('div','land-list');
+  P.back.forEach((c,j)=>put(lands,btn(name(c.id),()=>openDetail({p:i,zone:'back',i:j}),'terrain')));
+  if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));put(root,lands);
+  put(root,rowTitle('전투 필드','AP / DP / HP'));
+  const f=mk('div','field');
+  P.field.forEach((u,j)=>{
+    const cell=mk('div');
+    if(i===1&&u&&u.kind!=='U')put(cell,mk('div','back','?'));
+    else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
+    const ench=P.ench[j]||[];
+    if(ench.length)put(cell,mk('div','enchant','인챈트 '+ench.length));
+    put(f,cell);
+  });put(root,f);
+  const count=P.hand.filter(Boolean).length;put(root,rowTitle('핸드',count+' / '+P.hand.length+' · 소각장 '+P.grave.length));
+  const h=mk('div','hand');
+  if(i===1) {
+    // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
+    for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
+  } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
+  put(root,h);
+}
+function abilityList() {
+  const P=S.players[0], heroes=$('heroes'), shadows=$('shadows');
+  heroes.replaceChildren();shadows.replaceChildren();
+  for(const [i,h] of P.hero.entries()) {
+    const row=mk('div','ability');put(row,mk('span','',h.n+' · '+h.c+'/'+h.need));
+    const a=available.find(a=>a.t==='hero'&&a.k===i);
+    if(a)put(row,actionButton(a));else put(row,mk('span','muted','사용 불가'));put(heroes,row);
+  }
+  if(!P.hero.length)put(heroes,mk('p','muted','획득한 능력 없음'));
+  for(const [slot,u] of P.field.entries())for(const [k,sh] of shadowsOf(S,u).entries()){
+    const row=mk('div','ability');
+    const a=available.find(a=>a.t==='shadow'&&a.slot===slot&&a.k===k);
+    const info=a?' · '+costText(shadowCost(S,u,k)):'';
+    put(row,mk('span','',(slot+1)+'번 '+name(u.card.id)+' · '+(sh.n||sh.kind)+info));
+    if(a)put(row,actionButton(a));else put(row,mk('span','muted','사용 불가'));put(shadows,row);
+  }
+  if(!shadows.childElementCount)put(shadows,mk('p','muted','필드에 섀도우 능력 없음'));
+}
+function eventText(e) {
+  // 허용 목록만 표시: 비공개 효과의 id, 원시 로그, 핸드/덱 이동 카드명은 노출하지 않는다.
+  const p=who(e.p), card=()=>e.id?name(e.id):'카드';
+  switch(e.e){
+    case 'opening':return p+' 시작 핸드 '+e.n+'장';
+    case 'turn':return e.turn+'턴 시작 · '+who(e.attacker)+' 공격';
+    case 'phase':return phaseNames[e.phase]||null;
+    case 'terrain':return p+' 지형 배치 · '+card();
+    case 'summon':return p+' 소환 · '+card();
+    case 'equip':return p+' 아이템 장착 · '+card();
+    case 'magicSet':return p+' 마법 배치'+(e.p===0?' · '+card():'');
+    case 'enchantSet':return p+' 인챈트 배치'+(e.p===0?' · '+card():'');
+    case 'magic':return p+' 마법 발동 · '+card();
+    case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
+    case 'shadow':return p+' 섀도우 발동';
+    case 'hero':return p+' 히어로 발동';
+    case 'destroy':return p+' 필드 카드 파괴'+(e.p===0?' · '+card():'');
+    case 'direct':return p+' 직접 피해 '+Math.abs(e.life);
+    case 'hit':return p+' '+(e.slot+1)+'번 피해 '+e.dmg;
+    case 'burn':return p+' 카드 소각'+(e.p===0?' · '+card():'');
+    case 'shuffle':return p+' 셔플';
+    case 'handSwap':return p+' 핸드 순서 변경';
+    case 'draw':return p+' '+e.n+'장 보충 · LIFE '+e.life;
+    case 'upkeep':return p+' 유지비 '+e.up+' · LIFE '+e.life;
+    case 'end':return (e.winner===0?'나 승리':e.winner===1?'상대 승리':'무승부');
+    default:return null;
+  }
+}
+function render() {
+  if(!S)return;
+  available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?legalActions(S):[];
+  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]));
+  side(1);side(0);
+  $('turn-actions').replaceChildren();
+  for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
+  if(!available.length)put($('turn-actions'),mk('p','muted',busy?'컴퓨터 행동을 기다려 주세요.':S.phase==='over'?'대전이 종료되었습니다.':'현재 행동할 수 없습니다.'));
+  abilityList();
+  const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
+  $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
+  const result=$('result');result.hidden=S.phase!=='over';
+  if(!result.hidden){
+    const title=S.winner===0?'승리':S.winner===1?'패배':'무승부';
+    const reason={life:'라이프 판정',nodraw:'덱 보충 판정'}[[...S.log].reverse().find(e=>e.e==='end')?.why]||'엔진 종료 판정';
+    result.replaceChildren(mk('h2','',title),mk('p','',S.turn+'턴 · '+reason),mk('p','','나 '+S.players[0].life+' : '+S.players[1].life+' 상대'),btn('다시 시작',restart,'primary'));
+  }
+}
+function restart() {
+  gameId++; S=null; busy=failed=false; available=[];
+  if($('detail').open)$('detail').close();
+  $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
+  window.scrollTo(0,0);
+}
+$('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
+$('close-detail').addEventListener('click',()=>$('detail').close());
+$('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
+load();

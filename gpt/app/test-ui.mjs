@@ -1,0 +1,64 @@
+// Dependency-free UI wiring test. Uses a minimal DOM double, NOT a browser or a layout test.
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+class El {
+  constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.listeners={};this.className='';this.hidden=false;this._text='';}
+  append(...items){this.children.push(...items);}
+  replaceChildren(...items){this._text='';this.children=[...items];}
+  set textContent(v){this._text=String(v);this.children=[];}
+  get textContent(){return this._text+this.children.map(e=>e.textContent).join('');}
+  get childElementCount(){return this.children.length;}
+  addEventListener(k,f){this.listeners[k]=f;}
+  setAttribute(k,v){this[k]=v;}
+  removeAttribute(k){delete this[k];}
+  click(){this.listeners.click?.({preventDefault(){}});}
+  showModal(){this.open=true;}
+  close(){this.open=false;}
+}
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail'];
+const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
+nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
+globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
+globalThis.window={scrollTo(){}};
+globalThis.confirm=()=>true;
+let seed=20261226;
+Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(a){a[0]=++seed;return a;}}});
+globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const originalRandom=Math.random;Math.random=()=>.7;
+await import('./app.js');
+try {
+  for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
+  assert.equal(nodes.start.disabled,false);
+  assert.equal(nodes.deck.children.length,30);
+  const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
+  const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
+  const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
+  for(const [idx,[d,o,level]] of matches.entries()){
+    nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
+    let clicks=0,ready=0,details=0,ability=0,waits=0;
+    while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
+      if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
+      assert.equal(walk(nodes.enemy,e=>e.className==='hand').length,1);
+      const hiddenHand=walk(nodes.enemy,e=>e.className==='hand')[0];
+      assert.equal(walk(hiddenHand,e=>e.tagName==='IMG'||e.tagName==='BUTTON').length,0,'opponent hand leaked');
+      let found;
+      const hand=walk(nodes.mine,e=>e.className==='hand')[0];
+      const candidates=hand.children.filter(e=>e.className.includes('can-act')).sort((a,b)=>Number(!a.textContent.includes('LP'))-Number(!b.textContent.includes('LP')));
+      for(const c of candidates){
+        c.click();assert.equal(nodes.detail.open,true);details++;
+        for(const t of ['terrain','summon','magic','item','enchant'])if(action(nodes['detail-actions'],t)){found=action(nodes['detail-actions'],t);break;}
+        if(found)break;
+        nodes['close-detail'].click();
+      }
+      if(found)found.click();
+      else if(ability<3&&(action(nodes.heroes,'hero')||action(nodes.shadows,'shadow'))){(action(nodes.heroes,'hero')||action(nodes.shadows,'shadow')).click();ability++;}
+      else {action(nodes['turn-actions'],'ready').click();ready++;ability=0;}
+      clicks++;
+    }
+    assert.equal(nodes.error.hidden,true,'UI error');assert.equal(nodes.result.hidden,false,'match did not end');assert.ok(details>0);
+    assert.equal(nodes.detail.open,false);
+    console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
+    nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
+  }
+}finally{Math.random=originalRandom;}
