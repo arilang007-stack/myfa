@@ -1,6 +1,7 @@
-import { newGame, actor, act, stat, role } from '../../engine/game.js';
+import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
+import { unitDisplay } from './card_display.js?v=20261227-overlay6';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -162,6 +163,31 @@ function selectSwap(ref) {
   $('detail').close();
   render();
 }
+// Cover the printed unit stat column, preserving the source image and its ratio.
+function valueOverlay(view) {
+  const values=mk('span','unit-values');
+  for(const v of view.stats){
+    const display=(v.symbol||'')+v.value;
+    const cell=mk('span','unit-value '+v.tone,display);
+    cell.dataset.stat=v.key;cell.dataset.digits=display.length;
+    cell.setAttribute('aria-label',v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':''));
+    put(values,cell);
+  }
+  return values;
+}
+function overlayFace(c,view,cls='art') {
+  const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
+  put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  const badges=mk('span','unit-badges');
+  if(view.hasUp)put(badges,mk('span','unit-badge gain','▲'));
+  if(view.hasDown)put(badges,mk('span','unit-badge loss','▼'));
+  for(const state of view.statuses||[]){
+    const b=mk('span','unit-badge state',state.name+(state.left?' '+state.left:''));
+    b.setAttribute('title',state.name+(state.left?' · 남은 '+state.left+'턴':''));put(badges,b);
+  }
+  if(badges.childElementCount)put(frame,badges);
+  return frame;
+}
 function openDetail(ref) {
   detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
@@ -169,19 +195,20 @@ function openDetail(ref) {
   $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
-    put(body,img(c.id,'detail-image'));
+    const view=unitDisplay(u);
+    put(body,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
     const box=mk('div','detail-text');
     put(box,mk('p','', [types[d.t]||d.t,d.at,(c.lvOv??d.lv)!=null?'Lv '+(c.lvOv??d.lv):''].filter(Boolean).join(' · ')));
     if(d.t==='L')put(box,mk('p','','LP '+(c.lpOv??d.lp??0)+' · 생산 '+costText(c.prodOv||d.prod)));
     if(d.t!=='L'||d.cost||c.costOv)put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
     if(ench)put(box,mk('p','','배치: '+who(ref.p)+' '+(ref.i+1)+'번 칸 · 남은 유지 '+ench.keep+'턴'));
-    if(u?.kind==='U')put(box,mk('p','','AP '+stat(u,'ap')+' / DP '+stat(u,'dp')+' / HP '+stat(u,'hp')));
+    if(view)put(box,mk('p','',view.stats.map(v=>v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':'')).join(' / ')));
     else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
     if(d.coin)put(box,mk('p','','코인: '+d.coin));
     if(d.sk)put(box,mk('p','','기술: '+d.sk));
     if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));
     if(u?.item)put(box,btn('장착: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
-    if(u?.st?.length)put(box,mk('p','','상태: '+u.st.map(s=>s.name).join(', ')));
+    if(view?.statuses.length)put(box,mk('p','','상태: '+view.statuses.map(s=>s.name+(s.left?'('+s.left+'턴)':'')).join(', ')));
     put(body,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
@@ -226,8 +253,9 @@ function cardTile(ref,c,u=null) {
   p.dataset.cardType=S.cards[c.id]?.t||'';
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
-  put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
-  if(u?.kind==='U')put(p,mk('small','stats',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')].join('/')));
+  const view=unitDisplay(u);
+  if(view)put(p,overlayFace(c,view));
+  else put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
@@ -392,7 +420,7 @@ function pauseReplay(ms){
 function replayCard(v){
   const card=mk('div','replay-card');
   put(card,mk('p','replay-seat',who(v.p)+(v.slot!=null?' · '+(v.slot+1)+'번':'') ));
-  if(v.id){const art=img(v.id,'replay-art');art.loading='eager';put(card,art,mk('strong','',name(v.id)));}
+  if(v.id){const view=v.stats?{stats:['ap','dp','hp'].map((key,i)=>({key,value:v.stats[i],tone:'same',delta:0})),statuses:[]}:null;const art=view?overlayFace({id:v.id},view,'replay-art'):img(v.id,'replay-art');put(card,art,mk('strong','',name(v.id)));}
   if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
   if(v.f){
     const coins=mk('div','replay-coins');

@@ -122,6 +122,13 @@ try {
         assert.match(card['aria-label'],/카드 정보/);
       }
       for(const side of [nodes.mine,nodes.enemy]){
+        for(const card of walk(side,e=>e.dataset.zone==='field'&&e.dataset.cardType==='U')){
+          const numbers=walk(card,e=>e.className.startsWith('unit-value '));
+          assert.deepEqual(numbers.map(e=>e.dataset.stat),['ap','dp','hp']);
+          assert.equal(walk(card,e=>e.className==='unit-values').length,1);
+          assert.equal(walk(card,e=>e.className==='stats').length,0);
+          for(const e of numbers)assert.match(e.textContent,/^[▲▼★]?-?\d+$/);
+        }
         for(const card of walk(side,e=>e.dataset.zone==='field'&&!e.className.includes('empty'))){
           assert.equal(walk(card,e=>e.className==='name'||e.tagName==='SMALL'&&e.className!=='stats').length,0,'field printed name or cost duplicated');
         }
