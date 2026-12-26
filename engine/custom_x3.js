@@ -43,8 +43,8 @@ reg('07336', { shadow: [
   x => {
     const u = x.self; if (!u.item) return false; x.breakItem(u);
     u.mods = u.mods.filter(m => ['aura', 'syn', 'st'].includes(m.src) || !['ap', 'hp'].includes(m.s)); u.dmg = 0; u.apDmg = 0;
-    if (x.up(u) > 0) u.upd = (u.upd || 0) - 1;
-    x.addT([u], { ap: 2, hp: 2 }, 'permanent');
+    if (x.up(u) > 0) { u.upd = (u.upd || 0) - 1; u.upNcs = true; }
+    x.add([u], { ap: 2, hp: 2 });
   },
   x => { for (const h of x.me.hand) if (h && 'UI'.includes(x.card(h).t)) { const c = h.costOv || x.card(h).cost || { a: {}, t: 0 }; if (c.t <= 1) continue; const a = { ...c.a }, col = Object.values(a).reduce((n, v) => n + v, 0); if (c.t <= col) { const k = Object.keys(a).find(k => a[k] > 0); if (k) a[k]--; } h.costOv = { a, t: c.t - 1 }; } },
 ] });

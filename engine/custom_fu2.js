@@ -300,7 +300,7 @@ const childhood = x => {
   }
 };
 for (const id of ['U08337', 'U08339']) put(id, { on_summon: childhood });
-put('U08337', { shadow: [x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = h.raceOv || d.race; x.self.affOv = h.affOv || d.aff; x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); }] });
+put('U08337', { shadow: [x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = h.raceOv || d.race; x.self.affOv = h.affOv || d.aff; x.add([x.self], { ap: 1, hp: 1 }); }] });
 
 // ---------- c10 ----------
 // 전략파악: 핸드 소환 때만
