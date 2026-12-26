@@ -293,3 +293,38 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
  #battle[data-card-size="large"]{--large-art:clamp(96px,17vw,180px)}
  #battle .side-meta{grid-template-columns:minmax(0,1fr);gap:3px}
 }
+
+/* 2026-12-27: prioritise card art; keep the complete name and effects in the inspector. */
+#battle[data-card-size="large"] .field,
+#battle[data-card-size="large"] #mine .hand{gap:3px;align-items:stretch}
+#battle[data-card-size="large"] .field .card,
+#battle[data-card-size="large"] #mine .hand .card{min-height:0;padding:1px;gap:1px;justify-content:flex-start}
+#battle[data-card-size="large"] .field .card .art,
+#battle[data-card-size="large"] #mine .hand .card .art{width:100%;height:auto;max-height:none;aspect-ratio:100/142;object-fit:contain;flex:none}
+#battle[data-card-size="large"] .field .card .name,
+#battle[data-card-size="large"] #mine .hand .card .name{display:block;min-height:0;max-height:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.35vw,12px);line-height:1.12}
+#battle[data-card-size="large"] .field .card small,
+#battle[data-card-size="large"] #mine .hand .card small,
+#battle[data-card-size="large"] .field .card .stats{font-size:clamp(10px,1.25vw,12px);line-height:1.1}
+#battle[data-card-size="large"] .field .card.empty,
+#battle[data-card-size="large"] #mine .hand .card.empty{aspect-ratio:100/164;justify-content:center}
+#battle[data-card-size="large"] .field .field-hidden{min-height:0;aspect-ratio:100/164}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+ #battle{grid-template-columns:minmax(0,1fr) minmax(135px,20%);gap:4px}
+ #battle .battle-tools{gap:4px}
+ #battle .battle-tools .panel{padding:4px}
+ #battle .battle-tools h2{font-size:14px}
+ #battle .battle-tools h3{font-size:11px;margin:4px 0 2px}
+ #battle .battle-tools .muted,#battle .inspector-empty{font-size:11px;line-height:1.3}
+ #battle .history ol{max-height:105px;margin-top:4px;font-size:11px;line-height:1.35;padding-left:17px}
+ #battle .battle-tools #restart{font-size:12px;min-height:40px;padding:6px}
+ #detail .detail-text{font-size:12px;line-height:1.4;margin-bottom:3px}
+ #detail .detail-image{max-height:29dvh;margin-bottom:3px}
+ #detail .dialog-head{gap:3px;margin-bottom:4px}
+ #detail .dialog-head h2{min-width:0;font-size:13px;overflow-wrap:anywhere}
+ #detail .dialog-head button{font-size:11px;padding:3px 5px}
+ #detail-actions{margin-top:4px}
+ #detail-actions button{font-size:12px;padding:5px}
+ #battle[data-card-size="large"] .field .card,
+ #battle[data-card-size="large"] #mine .hand .card{border-radius:5px}
+}
