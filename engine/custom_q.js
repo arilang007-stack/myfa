@@ -330,14 +330,14 @@ P.U07979 = {
 const consume = x => { const o = x.other; if (o && o.lv <= 2) { const n = o.base?.hp || 0; if (n) x.add([x.self], { hp: n }); } };
 const named = (x, name) => others(x).find(u => x.d(u).n === name);
 const consumeWith = f => ({ on_kill: consume, shadow: [f] });
-const sacrifice = (names, f) => x => { for (let i = 0; i < names.length; i++) { const u = named(x, names[i]); if (u) { x.kill([u]); f(x, i); return; } } };
+const sacrifice = (names, f) => x => { for (let i = 0; i < names.length; i++) { const u = named(x, names[i]); if (u) { x.kill([u]); f(x, i, u); return; } } };
 const sacrificeAll = (names, f) => x => { const L = names.map(n => n === x.d(x.self).n ? x.self : named(x, n)); if (L.every(Boolean)) { x.kill(L); f(x); } };
 P.U08022 = consumeWith(sacrifice(['희생자', '제물탐색자'], (x, i) => up(x, [x.self], { ap: i + 1, hp: i + 1 }, true)));
 P.U08023 = consumeWith(sacrifice(['퍼밀리어버드', '아너위치'], (x, i) => x.make('블루플레임', 'last', i + 1)));
 P.U08024 = consumeWith(sacrifice(['호수의주인', '루레이웨'], (x, i) => { if (i) x.status(x.B, '질식', 2); else { const L = x.B.filter(u => x.skill(u) !== '일반공격').slice(0, 2); x.add(L, { ap: -2 }); x.grant(L, '일반공격'); } }));
 P.U08025 = consumeWith(sacrificeAll(['도토리투척병', '레이지휩'], x => x.make('로케카에삭', 'last')));
 P.U08026 = consumeWith(sacrificeAll(['파소에아처', '파소에가디언', '철갑룡'], x => x.summonAt('U08029', 'last')));
-P.U08028 = consumeWith(x => { if (!x.me.hand.some(h => !h)) return; sacrifice(['매지컬아처', '피어스발탄'], (x, i) => x.addHand(x.me, i ? x.cardAt('U08028', 3, false) : { id: 'U08028', k: x.S.uid++, made: true }))(x); });
+P.U08028 = consumeWith(x => { if (!x.me.hand.some(h => !h)) return; sacrifice(['매지컬아처', '피어스발탄'], (x, i, victim) => victim.dead && x.addHand(x.me, i ? x.cardAt('U08028', 3, false) : { id: 'U08028', k: x.S.uid++, made: true }))(x); });
 
 // ---------- 속성 유소울 → 유지비 쉬프트 ----------
 reg('08081 08082 08083 08084 08085 08086 08087', { shadow: [shiftUpkeep] });
