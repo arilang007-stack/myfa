@@ -120,3 +120,64 @@
  #battle .side-head h2{font-size:13px}
  #battle .field .card .art,#battle .hand .card .art{height:42px}
 }
+
+/* Large cards by default; the compact view remains available from the status strip. */
+#battle .side-meta{display:grid;gap:3px;min-width:0}
+#battle .opponent-hand-row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+#battle .opponent-hand-row .row-heading{gap:3px}
+#battle .size-toggle{font-size:12px;line-height:1.2;min-height:34px;padding:5px 8px;white-space:nowrap;margin-left:auto}
+#battle[data-card-size="large"] .field,#battle[data-card-size="large"] .hand{gap:4px}
+#battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{min-height:100px;padding:3px;gap:2px}
+#battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{height:clamp(60px,19vw,98px);max-height:none;aspect-ratio:auto}
+#battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:12px;line-height:1.16;min-height:2.32em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;overflow:hidden}
+#battle[data-card-size="large"] .field .card small,#battle[data-card-size="large"] #mine .hand .card small,#battle[data-card-size="large"] .field .card .stats{font-size:12px;line-height:1.2}
+#battle[data-card-size="large"] .field .field-hidden{min-height:100px}
+#battle[data-card-size="large"] .field-hidden .hidden-label{font-size:12px}
+#battle[data-card-size="large"] .field-hidden .hidden-symbol{font-size:24px}
+#battle[data-card-size="large"] .side-head h2{font-size:15px}
+#battle[data-card-size="large"] .side-head small,#battle[data-card-size="large"] .row-heading{font-size:11px}
+#battle[data-card-size="large"] .metric span{font-size:11px}
+#battle[data-card-size="large"] .metric strong{font-size:15px}
+#battle[data-card-size="large"] .grave-label,#battle[data-card-size="large"] .terrain-name{font-size:11px}
+#battle[data-card-size="large"] .terrain-soul,#battle[data-card-size="large"] .terrain-total{font-size:10px}
+
+/* Unfolded foldable: the 4:3-ish inner display, in either orientation.
+   Use actual CSS width, not hard-coded physical pixels, and keep normal page scroll. */
+@media(min-width:600px) and (max-aspect-ratio:8/5){
+ .shell:has(#battle:not([hidden])){max-width:1120px;width:100%;padding:6px 8px}
+ #battle .side-meta{grid-template-columns:minmax(90px,.58fr) minmax(0,1.5fr) minmax(74px,.7fr);align-items:center;gap:6px}
+ #battle .side-head{flex-direction:column;align-items:flex-start;gap:2px}
+ #battle .side-head small{max-width:100%;text-align:left}
+ #battle .metrics{gap:4px}
+ #battle .metric{min-width:0;gap:3px}
+ #battle .souls{align-content:center;min-width:0}
+ #battle .opponent-hand-row{grid-template-columns:88px minmax(0,1fr);max-width:100%;gap:6px}
+ #battle .opponent-hand-row .hand{max-width:365px;width:100%}
+ #battle[data-card-size="large"] .field,#battle[data-card-size="large"] .hand{gap:5px}
+ #battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{min-height:118px;padding:4px;gap:2px}
+ #battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{height:clamp(78px,12vw,116px)}
+ #battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:14px;line-height:1.15;min-height:2.3em}
+ #battle[data-card-size="large"] .field .card small,#battle[data-card-size="large"] #mine .hand .card small,#battle[data-card-size="large"] .field .card .stats{font-size:13px}
+ #battle[data-card-size="large"] .field .field-hidden{min-height:118px}
+ #battle[data-card-size="large"] .field-hidden .hidden-label{font-size:13px}
+ #battle[data-card-size="large"] .side-head h2{font-size:16px}
+ #battle[data-card-size="large"] .metric strong{font-size:16px}
+ #battle[data-card-size="large"] .terrain-card{flex-basis:66px}
+ #battle[data-card-size="large"] .terrain-art{height:40px}
+ #battle[data-card-size="large"] .enchant-card{flex-basis:48px;min-height:35px}
+ #battle[data-card-size="large"] .enchant-art,#battle[data-card-size="large"] .enchant-back{height:34px}
+}
+/* Short unfolded landscape view: preserve readable labels while keeping art proportionate. */
+@media(min-width:600px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5) and (max-height:620px){
+ #battle[data-card-size="large"] .field .card .art,#battle[data-card-size="large"] #mine .hand .card .art{height:clamp(65px,13vh,82px)}
+ #battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{min-height:102px}
+ #battle[data-card-size="large"] .field .field-hidden{min-height:102px}
+ #battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:13px}
+}
+@media(max-width:420px){
+ #battle[data-card-size="large"] .field,#battle[data-card-size="large"] .hand{gap:3px}
+ #battle[data-card-size="large"] .field .card,#battle[data-card-size="large"] #mine .hand .card{padding:2px}
+ #battle[data-card-size="large"] .metric span{font-size:10px}
+ #battle[data-card-size="large"] .metric strong{font-size:14px}
+ #battle[data-card-size="large"] .field .card .name,#battle[data-card-size="large"] #mine .hand .card .name{font-size:12px}
+}

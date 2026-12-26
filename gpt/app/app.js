@@ -23,7 +23,7 @@ const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
-let available = [], swapSource = null;
+let available = [], swapSource = null, cardSize = 'large';
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 function name(id) { return S.cards[id]?.n || '카드'; }
 function img(id, cls) {
@@ -266,15 +266,16 @@ function enchantTile(p,i,j,e){
 }
 function side(i) {
   const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
-  const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(root,head);
+  const meta=mk('div','side-meta');
+  const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(meta,head);
   const metrics=mk('div','metrics');
   for(const [k,v] of [['LIFE',P.life],['LP',P.lp],['총 소울',P.soul.t],['덱',P.deck.length]]) {
     const m=mk('div','metric');put(m,mk('span','',k),mk('strong','',v));put(metrics,m);
   }
-  put(root,metrics);
+  put(meta,metrics);
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
   for(const [key,v] of Object.entries(P.soul.a))put(souls,mk('span','soul',key+' '+v));
-  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(root,souls);
+  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(meta,souls);put(root,meta);
   const landTitle=rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
@@ -312,7 +313,7 @@ function side(i) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
     for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
-  if(i===1)put(root,handTitle,h,fieldTitle,f,landTitle,backRow);
+  if(i===1){const handRow=mk('div','opponent-hand-row');put(handRow,handTitle,h);put(root,handRow,fieldTitle,f,landTitle,backRow);}
   else put(root,fieldTitle,f,landTitle,backRow,handTitle,h);
   if(i===0){
     const footer=mk('div','hand-tools');
@@ -368,10 +369,19 @@ function eventText(e) {
     default:return null;
   }
 }
+function sizeToggle(){
+  const b=btn('',()=>{cardSize=cardSize==='large'?'compact':'large';sync();},'size-toggle');
+  const sync=()=>{
+    $('battle').dataset.cardSize=cardSize;
+    b.textContent=cardSize==='large'?'카드 작게':'카드 크게';
+    b.setAttribute('aria-label',cardSize==='large'?'한 화면에 더 많이 보기':'카드 크게 보기');
+  };
+  b.dataset.control='card-size';sync();return b;
+}
 function render() {
   if(!S)return;
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
-  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]));
+  $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]),sizeToggle());
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));

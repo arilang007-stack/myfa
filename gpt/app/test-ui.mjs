@@ -37,9 +37,19 @@ try {
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
-    let clicks=0,ready=0,details=0,ability=0,waits=0;
+    let clicks=0,ready=0,details=0,ability=0,waits=0,sizeChecked=false;
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
       if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
+      assert.equal(nodes.battle.dataset.cardSize,'large');
+      if(!sizeChecked){
+        const toggle=walk(nodes.status,e=>e.dataset.control==='card-size')[0];
+        assert.ok(toggle);assert.equal(toggle.textContent,'카드 작게');
+        const before=nodes.mine.children.slice();
+        toggle.click();assert.equal(nodes.battle.dataset.cardSize,'compact');assert.equal(toggle.textContent,'카드 크게');
+        toggle.click();assert.equal(nodes.battle.dataset.cardSize,'large');assert.equal(toggle.textContent,'카드 작게');
+        assert.deepEqual(nodes.mine.children,before,'size toggle must not change game state or cards');
+        sizeChecked=true;
+      }
       for(const panel of [nodes.mine,nodes.enemy]){
         const field=walk(panel,e=>e.className==='field')[0],back=walk(panel,e=>e.className==='back-row')[0];
         assert.ok(panel.children.indexOf(field)<panel.children.indexOf(back),'field must be above backfield');
@@ -94,5 +104,5 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);
 }finally{Math.random=originalRandom;}
