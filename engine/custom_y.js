@@ -40,7 +40,7 @@ const reverse = x => {
   const spec = {}; for (const k of STATS) if (o.sym[k] === '▼') spec[k] = -2;
   if (Object.keys(spec).length) x.add([o], spec);
 };
-const toItem = x => { const n = x.d(x.self).n, id = x.idOf(n, 'I'); if (!id) return; x.vanish([x.self]); x.addHand(x.me, newCard(x, id)); };
+const toItem = x => { const n = x.d(x.self).n, id = x.idOf(n, 'I'); if (!id) return; x.kill([x.self]); if (x.self.dead) x.addHand(x.me, newCard(x, id)); };
 reg('06382 06384 06386 06388', { on_attack: reverse, shadow: [toItem] });
 
 // ---------- 매혹능력(방어기술, 섀도우 스킬로 받음) ----------
