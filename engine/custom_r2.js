@@ -544,6 +544,7 @@ M.M03495 = witch(x => {
 // 멱살잡이
 M.M03506 = x => {
   const u = x.B.find(v => x.len(v) === 4); if (u) x.summonAt(u.card.id, 'last');
+  if (!x.empty(x.me)) return;   // 복사로 자리가 차면 뒤 효과도 없음(원작)
   const n = [...units(x.me).map(x.d), ...HC(x.me).map(c => cd(x, c)).filter(d => d.t !== 'M')].filter(d => x.nlen(d) === 4).length;
   if (n < 4) return;
   const pick = rnd(x, 3), id = pick === 1 ? token(x, 'T_DARNAX', { n: '다르낙스', at: '빛', lv: 3, st: '7 / 0 / 2', coin: '-C1 / 0 / +3C1', sym: 1, cost: { a: { 빛: 2 }, t: 3 } })

@@ -1347,3 +1347,9 @@ AFTER.M03732 = ((f) => (x, old) => { if (topAff(x) === '라티노반') f(x, old)
 AFTER.M01460 = (x, old) => { const G = x.me.grave, had = new Set(G); old(x); const i = G.findLastIndex(c => !had.has(c) && x.card(c).t === 'I'); if (i >= 0) G.splice(i, 1); };   // 쓴 아이템은 소각장에 안 남음
 AFTER.M02521 = (x, old) => { const c = [...x.foe.grave].reverse().find(c => x.card(c).t === 'M'), n = cnt(x.me); old(x); if (c && cnt(x.me) > n) { const i = x.foe.grave.indexOf(c); if (i >= 0) x.foe.grave.splice(i, 1); } };   // 적 소각장에서 꺼내 옴
 AFTER.M00849 = (x, old) => { old(x); const L = x.B.filter(u => x.st(u, 'hp') <= 0); if (L.length) x.kill(L); };
+// 12-26 챗GPT 검토로 찾아 원작 코드로 확인
+P.M01655 = x => {   // 야수 유닛을 지금 능력치 그대로 복사
+  const only = (u, e) => { const q = x.d(u).eq || []; return q.length === 1 && q[0] === e; }, a = x.A.find(u => only(u, '야수')); if (!a) return;
+  const v = { ap: x.raw(a, 'ap'), dp: x.raw(a, 'dp'), hp: x.raw(a, 'hp') }, T = x.B.filter(u => only(u, '장비')).map(u => u.slot);
+  for (const s of T) { const u = x.foe.field[s]; if (!u) continue; x.morphTo(u, a.card.id); const n = x.foe.field[s]; if (n && n !== u) for (const k of ['ap', 'dp', 'hp']) if (x.raw(n, k) !== v[k]) x.set([n], { [k]: v[k] }); } };
+P.M02817 = x => { const n = room(x, x.me), s = x.B.slice(0, n).reduce((a, u) => a + x.len(u), 0); if (s > 0) x.pool(x.B, s, DH); };   // 데미지는 맨 앞부터 남는 만큼 뒤로 넘어감
