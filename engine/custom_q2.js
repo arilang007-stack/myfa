@@ -276,7 +276,8 @@ M.U07703.shadow[1] = x => {
   if (x.self.item?.id !== SWORD) return false;
   const m = x.magics(x.foe)[0];
   if (m) x.setHand(x.me, 0, x.cardAt(m.card.id, x.card(m.card).lv || 0, true));
-  x.breakItem(x.self); cutUp(x);
+  x.breakItem(x.self);
+  if (x.up(x.self) > 0) { cutUp(x); x.self.upNcs = true; }
 };
 
 // 판타지마스터: 기술파괴 추가 피해, 한계구현
