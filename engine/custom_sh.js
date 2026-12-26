@@ -19,8 +19,14 @@ put(['U05231'], 1, x => { const u = x.A.find(u => u !== x.self && !u.st?.length)
 STATES.U05231 = { 미스틱: { start: x => { const n = Math.floor(x.turn / 10) % 10; if (n) x.add([x.self], { ap: n, dp: n, hp: n }); if (x.turn % 10) x.rate?.((x.turn % 10) * 0.05); } } };
 // 금욕: 다음 턴부터 발동
 export const abstain = x => later(x.self, '금욕', 1);
-// 아우에디케: 남은 무소울 0·1이면 자신 AP/HP+1(1이면 다른 아군 1도), 2 이상이면 +2씩
-put(['U06670'], 0, x => { const n = x.me.soul.t, v = n >= 2 ? 2 : 1, o = x.A.find(u => u !== x.self); x.me.soul.t = 0; x.add([x.self], { ap: v, hp: v }); if (n && o) x.add([o], { ap: v, hp: v }); });
+// 아우에디케: 기본 비용을 제외한 소각량으로 강화 범위를 정한다
+put(['U06670'], 0, x => {
+  const n = x.me.soul.t;
+  if (n < 1) return;
+  x.me.soul.t = 0;
+  const v = n >= 3 ? 2 : 1, other = x.A.find(u => u !== x.self);
+  x.add(n >= 2 && other ? [x.self, other] : [x.self], { ap: v, hp: v });
+});
 // 재현 가능한 난수로 AP를 3~7 중 하나로 정한다.
 export const luckyAp = x => {
   const u = x.self, v = 3 + x.S.rng.int(5);
