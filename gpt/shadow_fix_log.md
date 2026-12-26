@@ -1,6 +1,6 @@
 # 섀도우 수정 기록
 
-최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 5개를 저장했다. 번호는 계획서를 따른다.
+최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 10개를 저장했다. 번호는 계획서를 따른다.
 
 각 행은 해당 커밋까지 누적한 코드에서 Node v24.24.0으로 원본 시험 세 가지를 통과했다. 기본 힙으로는 메모리가 부족해 NODE_OPTIONS로 힙 한도를 늘렸다. 시험 파일은 변경하지 않았다.
 
@@ -15,3 +15,12 @@
 |3|[a64b6ce1](https://github.com/arilang007-stack/myfa/commit/a64b6ce171ddc0b2dfac837b9981792d52c29854)|U06870|기술 99턴과 영구 공방 감소|섀도우로 건 효과만 한 턴|
 |4|[84564251](https://github.com/arilang007-stack/myfa/commit/845642518d0d3ae05bbf2a9302dbe9a1905676dc)|U07336, U08337, U08338, U08340, U08341, U08343|공체 영구 강화와 U07336 레벨 하락|공체만 한 턴, 전환·레벨 유지|
 |5|[0293f6d4](https://github.com/arilang007-stack/myfa/commit/0293f6d43b894dbd1d5e96d0a636fd4b59f25795)|U07347, U07349, U07350, U07352, U07351|장착 비용과 레벨이 다음 턴까지 누적|장비는 남기고 결제 뒤 증가분만 제거|
+|6|[ac615f32](https://github.com/arilang007-stack/myfa/commit/ac615f325fe43473f801e4dec348b12ec6937e1e)|U06428, U06429, U06425, U06426, U06427, U06430|기본 결제 뒤 추가 차감|첫 1, 이후 공체 합 11·20 기준으로 2·3을 사전에 일괄 계산|
+|7|[55be6b9d](https://github.com/arilang007-stack/myfa/commit/55be6b9de446810b4e1726f57b2aea7511a5caee)|U06424, U06484, U06510|최초부터 단계 비용 부과|첫 1, 이후 공체 합 또는 AP 단계 적용|
+|8|[71f5ad24](https://github.com/arilang007-stack/myfa/commit/71f5ad2476d30afcfd47dd222cb3f0d7bd8f44d6)|U05186, U06513|펌핑 1 고정과 단일 기술|공체 합 기준 1~3, U05186 두 기술 시드 선택|
+|9|[353f002e](https://github.com/arilang007-stack/myfa/commit/353f002e1acc77d40d26100d5909815231204b42)|U08564, U08672|생명주입 1|무소울 2|
+|10|[9bd5c64e](https://github.com/arilang007-stack/myfa/commit/9bd5c64eefa00d7b12d129ea85d8ba4c9002e984)|U06716, U06717, U06719, U06720|추가 비용 없음|같은 턴 두 번째부터 +1 또는 +3 고정|
+
+8번 U05186의 정확한 FAQ 경계와 선택 확률은 모르겠음. 같은 공체 펌핑의 첫 1, 이후 11·20 기준을 적용하고 코드 주석의 무작위 선택은 균등으로 구현했다.
+
+10번의 추가 비용에 별도 속성 제한이 있는지는 모르겠음. 기본 속성 요구량은 유지하고 표기된 증가량을 총소울에 더했다.
