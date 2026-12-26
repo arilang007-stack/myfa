@@ -1,6 +1,6 @@
 # 섀도우 수정 기록
 
-최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 15개를 저장했다. 번호는 계획서를 따른다.
+최신 main 6d103546을 21ec6a8b에서 통합했다. 계획서의 진짜 오류 27개 중 20개를 저장했다. 번호는 계획서를 따른다.
 
 각 행은 해당 커밋까지 누적한 코드에서 Node v24.24.0으로 원본 시험 세 가지를 통과했다. 기본 힙으로는 메모리가 부족해 NODE_OPTIONS로 힙 한도를 늘렸다. 시험 파일은 변경하지 않았다.
 
@@ -25,6 +25,11 @@
 |13|[5df562df](https://github.com/arilang007-stack/myfa/commit/5df562df3a5e019964b55494661922622b21120d)|U05206|아군 전원 강화|아이템 장착 유닛만 강화|
 |14|[67144edb](https://github.com/arilang007-stack/myfa/commit/67144edbc377acc1efdbb0ec78d401987a63c5ff)|U05207, U05214|첫 아군에 자신 포함|자신을 제외한 첫 유닛에만 코인 수 또는 확률 적용|
 |15|[a436e950](https://github.com/arilang007-stack/myfa/commit/a436e9503ae0068814a9e4d92c93b5181c0d332a)|U07368, U07370, U07371, U07372, U07373, U07374|60점 이상을 건너뛰어 뒤 유닛 강화|첫 행동 가능 대상의 점수만 판정|
+|16|[8d8487d3](https://github.com/arilang007-stack/myfa/commit/8d8487d391e1b58d1760459870044632d69b80c2)|U06828, U06829, U06830, U06831, U06832, U06833, U06834|필드 번호 합으로 AP 결정|시드 난수로 3~7 결정|
+|17|[464ede1b](https://github.com/arilang007-stack/myfa/commit/464ede1b91d23830889d9a7ddd527db0bb933aaa)|U07280|기본 레벨 기준 공방체 강화|파괴 직전 마법 레벨로 공체만 강화|
+|18|[63bad2a0](https://github.com/arilang007-stack/myfa/commit/63bad2a0322cde6d7ed7ee651fc21cf430546478)|U07281, U08174|교체 실패에도 망각|교체 후에만 망각|
+|19|[36d84b63](https://github.com/arilang007-stack/myfa/commit/36d84b631b07dc5c08e6560aedc08e987684d5e4)|U07422, U07423, U07424, U07425, U07426, U07427, U07428|첫 무속성에서 중단|대응 속성이 있는 첫 카드로 교체|
+|20|[52d4b667](https://github.com/arilang007-stack/myfa/commit/52d4b66746e232f849b326455be85b4392101277)|U07704|마법도 대상 수에 포함|유닛만 앞에서부터 계산|
 
 8번 U05186의 정확한 FAQ 경계와 선택 확률은 모르겠음. 같은 공체 펌핑의 첫 1, 이후 11·20 기준을 적용하고 코드 주석의 무작위 선택은 균등으로 구현했다.
 
