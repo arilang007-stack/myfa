@@ -1,6 +1,6 @@
 // Pointer-event 대역 시험: 390px 좌표를 사용하지만 실제 브라우저/터치 장치 시험은 아님.
 import assert from 'node:assert/strict';
-import { bindCardDrag, dropAction } from './drag.js';
+import { bindCardDrag, dropAction, quickPlacementAction, DOUBLE_TAP_MS, LONG_PRESS_MS } from './drag.js';
 
 function fake(x=0,y=0,w=55,h=85){
   const classes=new Set();
@@ -63,3 +63,53 @@ for(const type of ['touch','mouse']){
   assert.equal(body.children.length,0);assert.deepEqual(executed,[]);
   console.log(type+': 유닛·마법·아이템·지형·인챈트·필드 교환, 잘못된 위치·취소·짧은 탭 통과');
 }
+
+
+// Gesture discrimination, including unplayable cards and scroll cancellation.
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+for(const type of ['touch','mouse']){
+  const card=fake();let short=0,long=0,quick=0;
+  actions=[{t:'terrain',h:0}];executed=[];hit=land.element;
+  bindCardDrag({element:card,source:h,targets:()=>targets,actions:()=>actions,
+    execute:a=>executed.push(a),onTap:()=>short++,onLongPress:()=>long++,
+    onDoubleTap:()=>{quick++;const a=quickPlacementAction(actions,h);if(a)executed.push(a);}});
+  const press=(x=20,y=360)=>card.events.pointerdown(event(type,x,y));
+  const release=(x=20,y=360)=>{card.events.pointerup(event(type,x,y));card.events.click(event(type,x,y));};
+  press();release();assert.equal(short,0);press();release();
+  assert.equal(quick,1);assert.deepEqual(executed,[{t:'terrain',h:0}]);assert.equal(short,0);
+  await delay(DOUBLE_TAP_MS+20);assert.equal(short,0);
+  press();release();await delay(DOUBLE_TAP_MS+20);assert.equal(short,1);
+  // Long press works even when the engine permits no action.
+  actions=[];press();await delay(LONG_PRESS_MS+700);assert.equal(long,1);release();
+  assert.equal(short,1);assert.equal(quick,1);
+  // Long press on the second contact cancels the pending first tap.
+  press();release();press();await delay(LONG_PRESS_MS+20);release();
+  assert.equal(long,2);assert.equal(short,1);assert.equal(quick,1);
+  // Start with a legal action, then remove it before the second tap.
+  actions=[{t:'summon',h:0,slot:0}];press();release();actions=[];press();release();
+  assert.equal(quick,2);assert.equal(executed.length,1);
+  // Drag, even after a short tap, must not queue a tap or hold.
+  actions=[{t:'terrain',h:0}];press();release();press();
+  card.events.pointermove(event(type,55,220));release(55,220);
+  await delay(LONG_PRESS_MS+20);assert.equal(short,1);assert.equal(long,2);
+  assert.deepEqual(executed,[{t:'terrain',h:0},{t:'terrain',h:0}]);
+  // Fast keyboard activation does not wait for an additional click.
+  press();card.events.pointercancel();press();card.events.pointerup(event(type,20,360));
+  card.events.click({detail:0,preventDefault(){}}); // physical pointer already pending, so defer
+  await delay(DOUBLE_TAP_MS+20);assert.equal(short,2);
+  card.events.click({detail:0,preventDefault(){}});assert.equal(short,3);
+  console.log(type+': 더블 탭·단일 탭·길게 누르기·드래그 구분 통과');
+}
+const base=[{t:'terrain',h:0},{t:'summon',h:1,slot:0},{t:'magic',h:2,slot:0},{t:'item',h:3,slot:4},{t:'enchant',h:4},{t:'burn',h:5}];
+for(let i=0;i<6;i++)assert.equal(quickPlacementAction(base,{...h,i}),i<3?base[i]:null);
+assert.equal(quickPlacementAction(base,{...h,p:1}),null);
+assert.equal(quickPlacementAction(base,{...h,zone:'field'}),null);
+// Unplayable/scrollable card can be held without any legal drop targets.
+const passive=fake();let passiveHolds=0,passiveTaps=0;
+bindCardDrag({element:passive,onTap:()=>passiveTaps++,onLongPress:()=>passiveHolds++});
+passive.events.pointerdown(event('touch',10,10));passive.events.pointermove(event('touch',80,10));
+passive.events.pointerup(event('touch',80,10));passive.events.click(event('touch',80,10));
+await delay(LONG_PRESS_MS+20);assert.equal(passiveHolds,0);assert.equal(passiveTaps,0);
+passive.events.pointerdown(event('touch',10,10));await delay(LONG_PRESS_MS+20);
+assert.equal(passiveHolds,1);passive.events.pointerup(event('touch',10,10));passive.events.click(event('touch',10,10));assert.equal(passiveTaps,0);
+console.log('더블 탭 허용 행동 및 스크롤 가능한 카드 길게 누르기 통과');

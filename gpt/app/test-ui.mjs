@@ -11,7 +11,7 @@ class El {
   addEventListener(k,f){this.listeners[k]=f;}
   setAttribute(k,v){this[k]=v;}
   removeAttribute(k){delete this[k];}
-  click(){this.listeners.click?.({preventDefault(){}});}
+  click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
@@ -33,6 +33,7 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
+  const quickCounts={summon:0,magic:0};
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
@@ -42,7 +43,7 @@ try {
       assert.equal(walk(nodes.enemy,e=>e.className==='hand').length,1);
       const hiddenHand=walk(nodes.enemy,e=>e.className==='hand')[0];
       assert.equal(walk(hiddenHand,e=>e.tagName==='IMG'||e.tagName==='BUTTON').length,0,'opponent hand leaked');
-      let found;
+      let found,foundCard;
       const hand=walk(nodes.mine,e=>e.className==='hand')[0];
       const candidates=hand.children.filter(e=>e.className.includes('can-act')).sort((a,b)=>Number(!a.textContent.includes('LP'))-Number(!b.textContent.includes('LP')));
       for(const c of candidates){
@@ -55,10 +56,15 @@ try {
           assert.equal(placements[0].dataset.slot,first,'placement not at first empty field slot');
         }
         for(const t of ['terrain','summon','magic','item','enchant'])if(action(nodes['detail-actions'],t)){found=action(nodes['detail-actions'],t);break;}
-        if(found)break;
+        if(found){foundCard=c;break;}
         nodes['close-detail'].click();
       }
-      if(found)found.click();
+      if(found){
+        const t=found.dataset.action;
+        if(t==='summon'||t==='magic'){
+          nodes['close-detail'].click();foundCard.click(1);assert.equal(nodes.detail.open,false);foundCard.click(2);quickCounts[t]++;
+        }else found.click();
+      }
       else if(ability<3&&(action(nodes.heroes,'hero')||action(nodes.shadows,'shadow'))){(action(nodes.heroes,'hero')||action(nodes.shadows,'shadow')).click();ability++;}
       else {action(nodes['turn-actions'],'ready').click();ready++;ability=0;}
       clicks++;
@@ -68,4 +74,5 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("더블 클릭 배치 통과:",quickCounts);
 }finally{Math.random=originalRandom;}

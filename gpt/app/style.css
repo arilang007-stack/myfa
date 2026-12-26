@@ -40,3 +40,12 @@
 .detail-back{width:120px;aspect-ratio:100/142;margin:0 auto 10px}
 .effect-list{margin:5px 0;padding-left:18px}
 @media(max-width:420px){.terrain-card{flex-basis:57px}.terrain-soul,.terrain-total{font-size:10px}.enchant-card{flex-basis:min(100%,48px)}}
+
+/* Card hold opens details without selecting text or showing the native image menu. */
+.card,.terrain-card,.enchant-card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card img,.terrain-card img,.enchant-card img{pointer-events:none;-webkit-user-drag:none}
+@media(max-width:420px){
+ #enemy{gap:5px}
+ #enemy .field .card .art{max-height:76px}
+ #enemy .hand .back,#enemy .hand .empty{min-height:31px}
+}

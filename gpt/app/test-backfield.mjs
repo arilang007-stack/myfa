@@ -11,7 +11,7 @@ class El {
   addEventListener(k,f){this.listeners[k]=f;}
   setAttribute(k,v){this[k]=v;}
   removeAttribute(k){delete this[k];}
-  click(){this.listeners.click?.({preventDefault(){}});}
+  click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
@@ -87,11 +87,12 @@ try{
       const terrain=action(nodes['detail-actions'],'terrain');
       if(terrain&&placed<3){
         const before=tiles('mine').length;
-        terrain.click();
+        nodes['close-detail'].click();
+        card.click(1);assert.equal(nodes.detail.open,false);card.click(2);
         // No delay/await before verifying the new DOM: action must redraw immediately.
         assert.equal(tiles('mine').length,before+1);
         assert.equal(tiles('mine').length,++placed);
-        console.log('내 지형 배치 직후 이미지 카드 '+placed+'장');
+        console.log('내 지형 더블 클릭 직후 이미지 카드 '+placed+'장');
         await checkLands('mine');
         break;
       }

@@ -2,7 +2,7 @@ import { newGame, actor, act, stat, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { appActions, appAIAction } from './placement.js';
-import { bindCardDrag, dropAction } from './drag.js';
+import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
@@ -211,8 +211,12 @@ function dragTargets() {
 function cardTile(ref,c,u=null) {
   const acts=actionsFor(ref), p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':''));
   p.type='button';
-  if(ref.p===0&&c&&(ref.zone==='hand'||ref.zone==='field')){
-    bindCardDrag({element:p,source:ref,targets:dragTargets,actions:()=>available,execute:humanAction,onTap:()=>tapCard(ref)});
+  if(c){
+    const own=ref.p===0&&(ref.zone==='hand'||ref.zone==='field');
+    const quick=own&&ref.zone==='hand'&&['L','U','M'].includes(S.cards[c.id]?.t);
+    bindCardDrag({element:p,source:ref,targets:own?dragTargets:()=>[],actions:()=>available,
+      execute:humanAction,onTap:()=>tapCard(ref),onLongPress:()=>openDetail(ref),
+      onDoubleTap:quick?()=>{const a=quickPlacementAction(available,ref);if(a)humanAction(a);else openDetail(ref);}:undefined});
   } else p.addEventListener('click',()=>tapCard(ref));
   if(ref.p===0&&ref.zone==='field'){
     dropTarget(p,ref);
@@ -234,7 +238,8 @@ function cardTile(ref,c,u=null) {
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
 function terrainTile(p,i,c){
   const ref={p,zone:'back',i}, d=S.cards[c.id]||{}, pr=c.prodOv||d.prod;
-  const b=btn('',()=>openDetail(ref),'terrain-card');
+  const b=mk('button','terrain-card');b.type='button';
+  bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
   b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
   const art=img(c.id,'terrain-art');art.loading='eager';
@@ -249,7 +254,8 @@ function terrainTile(p,i,c){
 }
 function enchantTile(p,i,j,e){
   const ref={p,zone:'enchant',i,j}, visible=visibleEnchant(e);
-  const b=btn('',()=>openDetail(ref),'enchant-card'+(visible?'':' enchant-hidden'));
+  const b=mk('button','enchant-card'+(visible?'':' enchant-hidden'));b.type='button';
+  bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
   b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
   b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(e.card.id):'비공개 인챈트')+' 카드 정보');
   if(visible){const art=img(e.card.id,'enchant-art');art.loading='eager';put(b,art,mk('span','enchant-name',name(e.card.id)));}
@@ -267,13 +273,13 @@ function side(i) {
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
   for(const [key,v] of Object.entries(P.soul.a))put(souls,mk('span','soul',key+' '+v));
   if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(root,souls);
-  put(root,rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield));
+  const landTitle=rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
   P.back.forEach((c,j)=>put(lands,terrainTile(i,j,c)));
   if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));
-  lands.setAttribute('aria-label',(i?'상대':'내')+' 지형 카드 목록');put(root,lands);
-  put(root,rowTitle('전투 필드','AP / DP / HP'));
+  lands.setAttribute('aria-label',(i?'상대':'내')+' 지형 카드 목록');
+  const fieldTitle=rowTitle('전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div');
@@ -288,14 +294,15 @@ function side(i) {
       put(stack,cards);put(cell,stack);
     }
     put(f,cell);
-  });put(root,f);
-  const count=P.hand.filter(Boolean).length;put(root,rowTitle('핸드',count+' / '+P.hand.length+' · 소각장 '+P.grave.length));
+  });
+  const count=P.hand.filter(Boolean).length;const handTitle=rowTitle('핸드',count+' / '+P.hand.length+' · 소각장 '+P.grave.length);
   const h=mk('div','hand');
   if(i===1) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
     for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
-  put(root,h);
+  if(i===1)put(root,handTitle,h,landTitle,lands,fieldTitle,f);
+  else put(root,landTitle,lands,fieldTitle,f,handTitle,h);
   if(i===0){
     const drop=dropTarget(mk('div','enchant-drop','인챈트 배치 · 카드 지정 칸'),{p:0,zone:'enchant'});
     put(root,drop);

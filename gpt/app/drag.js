@@ -17,28 +17,48 @@ export function dropAction(actions, source, target) {
   })||null;
 }
 
-// Pointer Events: 터치/마우스 공통, 임계 거리를 넘으면 클릭 대신 드래그.
-export function bindCardDrag({element,source,targets,actions,execute,onTap}) {
-  let gesture=null, suppressClick=false;
+// Only the engine-approved, app-filtered placement action can be used by a double tap.
+export function quickPlacementAction(actions,source) {
+  if(source?.p!==0||source.zone!=='hand')return null;
+  return actions.find(a=>a.h===source.i&&['terrain','summon','magic'].includes(a.t))||null;
+}
+
+export const DOUBLE_TAP_MS=300, LONG_PRESS_MS=500;
+// Pointer Events: a drag cancels tap/hold; a hold only opens information.
+// Keyboard/programmatic clicks remain immediate. Double-tap candidates defer the first physical click.
+export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execute=()=>{},onTap,onLongPress=onTap,onDoubleTap}) {
+  let gesture=null,pendingTap=null,secondClick=false,pointerClick=false,suppressClick=false;
+  const current=()=>element.isConnected!==false;
+  const clearTap=()=>{if(pendingTap!==null)clearTimeout(pendingTap);pendingTap=null;};
+  const suppress=()=>{suppressClick=true;};
   const cleanup=()=>{
     const g=gesture;if(!g)return;
-    gesture=null;
+    gesture=null;clearTimeout(g.hold);
     for(const t of g.valid)t.element.classList.remove('drop-valid','drop-hover');
     g.ghost?.remove();
-    document.body.classList.remove('card-dragging');
+    if(g.drag)document.body.classList.remove('card-dragging');
     if(element.hasPointerCapture?.(g.id))element.releasePointerCapture(g.id);
   };
+  const cancel=()=>{if(gesture){clearTap();cleanup();suppress();}};
   element.addEventListener('pointerdown',e=>{
     if(gesture||!e.isPrimary||e.button!==0)return;
-    suppressClick=false;
+    suppressClick=false;pointerClick=false;secondClick=false;
+    const second=pendingTap!==null;clearTap();
     const valid=targets().filter(t=>dropAction(actions(),source,t.ref));
-    if(!valid.length)return;
-    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,valid,drag:false};
-    element.setPointerCapture?.(e.pointerId);
+    const g={id:e.pointerId,x:e.clientX,y:e.clientY,valid,drag:false,moved:false,second};
+    gesture=g;
+    // Capture own hand/field gestures, but let scrollable terrain/enchant rows pan normally.
+    if(source?.p===0&&['hand','field'].includes(source.zone))element.setPointerCapture?.(e.pointerId);
+    g.hold=setTimeout(()=>{
+      if(gesture!==g||g.moved)return;
+      cleanup();suppress();if(current())onLongPress?.();
+    },LONG_PRESS_MS);
   });
   element.addEventListener('pointermove',e=>{
     const g=gesture;if(!g||e.pointerId!==g.id)return;
-    if(!g.drag&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;
+    if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<8)return;
+    g.moved=true;clearTimeout(g.hold);clearTap();
+    if(!g.valid.length)return; // let a non-draggable scrollable card pan without opening its information
     e.preventDefault();
     if(!g.drag){
       g.drag=true;
@@ -54,19 +74,30 @@ export function bindCardDrag({element,source,targets,actions,execute,onTap}) {
   });
   element.addEventListener('pointerup',e=>{
     const g=gesture;if(!g||e.pointerId!==g.id)return;
-    if(!g.drag){cleanup();return;}
+    if(!g.drag){
+      cleanup();
+      if(g.moved){suppress();return;}
+      pointerClick=true;secondClick=g.second;return;
+    }
     e.preventDefault();
-    // 캡처된 pointerup의 target 대신 실제 손가락 아래 요소를 판정한다.
     const hit=document.elementFromPoint(e.clientX,e.clientY);
     const target=g.valid.find(t=>hit&&t.element.contains(hit));
     const a=target&&dropAction(actions(),source,target.ref);
-    cleanup();
-    // 브라우저의 후속 click으로 확대 창이 열리는 것을 차단한다.
-    suppressClick=true; setTimeout(()=>{suppressClick=false;},400);
-    if(a)execute(a);
+    cleanup();suppress();
+    if(a&&current())execute(a);
   });
-  element.addEventListener('pointercancel',cleanup);
-  element.addEventListener('lostpointercapture',cleanup);
+  element.addEventListener('pointercancel',cancel);
+  element.addEventListener('lostpointercapture',cancel);
+  element.addEventListener('pointerleave',()=>{if(gesture&&!element.hasPointerCapture?.(gesture.id))cancel();});
   element.addEventListener('dragstart',e=>e.preventDefault());
-  element.addEventListener('click',ev=>{if(suppressClick){ev.preventDefault();return;}onTap();});
+  element.addEventListener('contextmenu',e=>e.preventDefault());
+  element.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){clearTap();suppressClick=false;secondClick=false;pointerClick=false;}});
+  element.addEventListener('click',ev=>{
+    if(suppressClick){suppressClick=false;ev.preventDefault();return;}
+    if(!current())return;
+    const physical=pointerClick||ev.detail>0;pointerClick=false;
+    if(!onDoubleTap||!physical){clearTap();secondClick=false;onTap?.();return;}
+    if(secondClick||pendingTap!==null){clearTap();secondClick=false;onDoubleTap();return;}
+    pendingTap=setTimeout(()=>{pendingTap=null;if(current())onTap?.();},DOUBLE_TAP_MS);
+  });
 }
