@@ -16,7 +16,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -45,7 +45,7 @@ try {
     let clicks=0,ready=0,details=0,ability=0,waits=0,sizeChecked=false;
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
       if(nodes['combat-replay'].open){
-        assert.ok(nodes['replay-title'].textContent);
+        assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
         // Observe the real ordered engine event presentation until the first coin frame.
         if(nodes['replay-title'].textContent==='코인 판정'){
           assert.equal(nodes['replay-cards'].children.length,2);
@@ -53,6 +53,8 @@ try {
             assert.equal(walk(card,e=>e.className==='replay-art').length,1);
             assert.match(card.textContent,/AP .*DP .*HP /);
           }
+          for(const coin of walk(nodes['replay-cards'],e=>e.className.startsWith('coin ')&&e.dataset.result)){assert.equal(walk(coin,e=>e.className.includes('coin-result')).length,1);}
+          if(!coinSeen){nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 2×');nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 1×');}
           coinSeen++;
         }
         if(coinSeen||['전투 종료','소울코스트'].includes(nodes['replay-title'].textContent)){

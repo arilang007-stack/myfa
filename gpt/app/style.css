@@ -389,3 +389,52 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(min-width:640px) and (min-aspect-ratio:4/5){
  #detail .detail-face{width:min(100%,20.4dvh,200px)}
 }
+
+/* Original animated combat stage, driven by the ordered engine events. */
+#combat-replay{--anim-fast:1;width:min(96vw,740px);max-height:94dvh;border-radius:14px;border-color:#82c3d1;padding:12px;background:radial-gradient(ellipse at 50% 43%,#294357,#142633 56%,#0b1721);overflow:auto}
+#combat-replay[data-speed="2"]{--anim-fast:.5}
+#combat-replay .dialog-head{align-items:center;flex-wrap:wrap}
+#combat-replay .dialog-head h2{font-size:clamp(18px,3.2vw,25px);color:#edf9ff}
+.replay-controls{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.replay-controls button{min-height:38px;padding:5px 9px;font-size:12px}
+#replay-progress{color:var(--muted);font-size:11px;white-space:nowrap}
+#replay-info{font-size:clamp(14px,2.3vw,20px);min-height:1.5em;color:#f5d49f;overflow-wrap:anywhere}
+#replay-cards{position:relative;isolation:isolate;gap:clamp(8px,4vw,30px);align-items:stretch;min-height:0;margin-top:10px}
+#replay-cards:has(.replay-card){padding:8px 4px 12px;background:radial-gradient(ellipse,#66879d22,transparent 70%);border-top:1px solid #5d7c8e4d;border-bottom:1px solid #5d7c8e4d}
+#replay-cards:has(.replay-card:nth-child(2))::before{content:"";position:absolute;inset:5% 49.8%;border-left:1px solid #a8d4e650;pointer-events:none;z-index:-1}
+.replay-card{flex:0 1 43%;max-width:300px;padding:6px;background:#0c1c2a99;border:1px solid #557282;border-radius:9px;position:relative;animation:arena-enter calc(.24s * var(--anim-fast)) ease-out both;overflow:visible}
+.replay-card[data-player="0"]{border-color:#77cfbd}
+.replay-card[data-player="1"]{border-color:#e2a4a0}
+.replay-card strong{line-height:1.15;font-size:13px;overflow-wrap:anywhere}
+.replay-card .replay-face{width:min(100%,29dvh,240px)}
+.replay-card>.replay-art{width:min(100%,29dvh,240px);height:auto;max-height:none;aspect-ratio:100/142}
+.replay-hidden{width:min(100%,29dvh,240px);aspect-ratio:100/142;display:grid;place-items:center;font-size:32px}
+.replay-card[data-action="strike"]{z-index:2;animation:arena-strike-right calc(.7s * var(--anim-fast)) ease-in-out both}
+.replay-card[data-action="strike"][data-player="1"]{animation-name:arena-strike-left}
+.replay-card[data-action="impact"]{animation:arena-impact calc(.7s * var(--anim-fast)) ease-in-out both}
+.replay-card[data-action="cast"]{animation:arena-cast calc(.95s * var(--anim-fast)) ease-out both}
+#combat-replay[data-kind="enchant"] .replay-card[data-action="cast"]{animation-name:arena-enchant}
+.replay-card[data-action="destroy"]{animation:arena-destroy calc(.75s * var(--anim-fast)) ease-in both}
+#combat-replay[data-kind="magic"] #replay-info,#combat-replay[data-kind="enchant"] #replay-info{color:#aee6ff}
+#combat-replay[data-kind="hit"] #replay-info,#combat-replay[data-kind="direct"] #replay-info{color:#ffb6a3;animation:arena-damage calc(.55s * var(--anim-fast)) ease-out both}
+/* The opposite face is decorative; the engine-supplied result is always the final front face. */
+.replay-coins{gap:5px;min-height:26px;perspective:500px}
+.replay-coins .coin{width:clamp(21px,4.3vw,34px);height:clamp(21px,4.3vw,34px);border:0;background:none;display:block;perspective:300px;color:inherit}
+.coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:arena-coin calc(.98s * var(--anim-fast)) cubic-bezier(.18,.66,.35,1) both}
+.coin-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:1px solid #e9c572;font-weight:800;font-size:11px;backface-visibility:hidden;box-shadow:0 0 8px #cda75b66,inset 0 0 0 2px #ffffff22}
+.coin-face.heads{background:radial-gradient(circle at 35% 25%,#fff0b0,#c28a30);color:#2f2515}
+.coin-face.tails{background:radial-gradient(circle at 35% 25%,#a0b5c5,#415568);color:#fff}
+.coin-reverse{transform:rotateY(180deg)}
+.replay-coins .coin:nth-child(2n) .coin-disc{animation-delay:calc(.055s * var(--anim-fast))}
+.replay-coins .coin:nth-child(3n) .coin-disc{animation-delay:calc(.11s * var(--anim-fast))}
+@keyframes arena-coin{0%{transform:translateY(5px) rotateY(0deg)}36%{transform:translateY(-12px) rotateY(900deg)}80%{transform:translateY(0) rotateY(1440deg)}90%{transform:translateY(-3px) rotateY(1440deg)}100%{transform:translateY(0) rotateY(1440deg)}}
+@keyframes arena-enter{from{opacity:.45;transform:translateY(7px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes arena-strike-right{0%,100%{transform:none}35%{transform:translateX(18%) scale(1.05);filter:brightness(1.35)}60%{transform:translateX(5%)}}
+@keyframes arena-strike-left{0%,100%{transform:none}35%{transform:translateX(-18%) scale(1.05);filter:brightness(1.35)}60%{transform:translateX(-5%)}}
+@keyframes arena-impact{0%,100%{transform:none;filter:none}35%{transform:translateX(-3%);filter:brightness(1.8) saturate(.55)}48%{transform:translateX(3%);filter:brightness(.72)}60%{transform:translateX(-2%)}}
+@keyframes arena-cast{0%{opacity:.4;transform:scale(.9)}40%{opacity:1;filter:brightness(1.65);box-shadow:0 0 35px #72ddff99}100%{transform:none;filter:none}}
+@keyframes arena-enchant{0%{opacity:.45;transform:scale(.9)}45%{opacity:1;filter:brightness(1.5);box-shadow:0 0 35px #b591ffbb}100%{transform:none;filter:none}}
+@keyframes arena-destroy{0%{opacity:1;transform:none}40%{filter:brightness(1.6) saturate(.1)}100%{opacity:.05;transform:translateY(15px) scale(.72);filter:grayscale(1)}}
+@keyframes arena-damage{0%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@media(max-width:420px){#combat-replay{padding:7px}.replay-controls{gap:3px}.replay-controls button{padding:4px 6px;font-size:11px}.replay-card{flex-basis:47%;padding:3px}.replay-card strong{font-size:11px}.replay-stats{font-size:10px}#replay-cards{gap:7px}}
+@media(prefers-reduced-motion:reduce){#combat-replay *,#combat-replay *::before,#combat-replay *::after{animation:none!important;transition:none!important}}
