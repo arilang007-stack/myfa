@@ -1,3 +1,4 @@
+import { pumpCost } from './pump_cost.js';
 import { addTurnSkill, equipForTurn } from './shadow_helpers.js';
 // Q조: 섀도우·히어로 능력 유닛 직접 코드. shadow[k] = abilities.json의 sh[k], hero = 히어로 능력, skills = x.grantOwn으로 준 기술
 import { legendName } from './series.js';
@@ -169,12 +170,12 @@ const soulCross = x => { if (x.ap < 1 || !x.other) return; const c = x.d(x.other
 reg('06396 06398 06400 06402 06404 06406 06408', { on_attack: noop, shadow: [x => x.grantOwn([x.self], '소울크로스')], skills: { 소울크로스: { on_attack: soulCross } } });
 
 // ---------- 공체합에 따라 비용이 늘어나는 섀도우펌핑(1 → 11 이상 2 → 20 이상 3) ----------
-const tierPump = x => { const u = x.self, sum = x.raw(u, 'ap') + x.st(u, 'hp'), more = sum >= 20 ? 2 : sum >= 11 ? 1 : 0; if (x.me.soul.t < more) { x.me.soul.t += 1; return; } x.me.soul.t -= more; x.add([u], { ap: 1, hp: 1 }); };
+const tierPump = x => x.add([x.self], { ap: 1, hp: 1 });
 const firstUnit = (x, f) => x.me.hand.find(h => h && x.card(h).t === 'U' && f(x.card(h), h));
-P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadow: [tierPump] };
+P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadowCost: pumpCost, shadow: [tierPump] };
 const magicLast = (x, name) => { const F = x.me.field, i = F.findLastIndex(Boolean) + 1, id = x.idOf(name, 'M'); if (id && i < F.length) F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: true, placedTurn: x.turn }; };
-reg('06426 06428 06429 06430', { shadow: [tierPump] });
-P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= x.self.lv); if (h) x.summonAt(h.id, 'last'); }, shadow: [tierPump] };
+reg('06426 06428 06429 06430', { shadowCost: pumpCost, shadow: [tierPump] });
+P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= x.self.lv); if (h) x.summonAt(h.id, 'last'); }, shadowCost: pumpCost, shadow: [tierPump] };
 P.U06439 = { on_kill: x => { const i = x.foe.hand.findIndex(h => h && x.card(h).t === 'U'); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }, shadow: [x => x.add([x.self], { ap: 2, hp: 2 })] };
 P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 
