@@ -1,6 +1,7 @@
-import { newGame, legalActions, actor, act, stat, role } from '../../engine/game.js';
+import { newGame, actor, act, stat, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
+import { appActions, appAIAction } from './placement.js';
 
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
@@ -72,7 +73,7 @@ const same = (a,b) => ['t','h','slot','k','to'].every(k => a[k] === b[k]);
 function humanAction(a) {
   if (!S || failed || busy || S.phase === 'over' || actor(S) !== 0) return;
   try {
-    if (!legalActions(S).some(b => same(a,b))) return;
+    if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
     act(S,a); render(); runAI(gameId);
   } catch(e) { error(e); }
@@ -84,7 +85,7 @@ async function runAI(id) {
     for (let i=0; id===gameId && S.phase!=='over' && actor(S)===1; i++) {
       await new Promise(resolve => setTimeout(resolve, 20));
       if (id !== gameId) return;
-      const a = i>=40 ? {t:'ready'} : chooseAction(S,{level});
+      const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
       act(S,a);
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
@@ -100,8 +101,8 @@ function label(a, selected) {
     case 'ready': return '준비 완료';
     case 'shuffle': return '셔플';
     case 'terrain': return '지형 배치';
-    case 'summon': return (a.slot+1) + '번 칸 소환';
-    case 'magic': return (a.slot+1) + '번 칸 마법 배치';
+    case 'summon':
+    case 'magic': return '올리기';
     case 'item': return (a.slot+1) + '번 ' + name(P.field[a.slot].card.id) + ' 장착';
     case 'enchant': return '인챈트 배치';
     case 'burn': return '소각';
@@ -254,7 +255,7 @@ function eventText(e) {
 }
 function render() {
   if(!S)return;
-  available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?legalActions(S):[];
+  available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
   $('status').replaceChildren(mk('strong','','턴 '+S.turn),mk('span','phase',S.phase==='over'?'대전 종료':busy?'컴퓨터 판단 중…':failed?'오류로 중단':phaseNames[S.phase]+' · '+who(actor(S))),mk('span','muted','난이도 '+levels[level]));
   side(1);side(0);
   $('turn-actions').replaceChildren();
