@@ -220,7 +220,7 @@ M.U06716 = { on_attack: x => { if (x.ap >= 1 && x.other && x.raw(x.other, 'ap') 
 M.U06842 = { drop: ['on_destroy'], selfDie: x => { const t = x.B.find(u => ['epic', 'secret'].includes(gr(u.card))); if (t) x.kill([t]); },
   shadow: [x => x.add(x.A, { ap: 2, hp: 2 })] };
 M.U06870 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1 && x.other) x.grant([x.other], '일반공격', 'n_turns:99'); },
-  shadow: [x => { const t = x.B.find(u => ['epic', 'secret'].includes(gr(u.card))); if (!t) return; x.grant([t], '일반공격', 'n_turns:99'); perm(x, [t], { ap: -1, dp: -1 }); }] };
+  shadow: [x => { const t = x.B.find(u => ['epic', 'secret'].includes(gr(u.card))); if (!t) return; x.grant([t], '일반공격', 'n_turns:1'); x.add([t], { ap: -1, dp: -1 }); }] };
 M.U05233 = { shadow: [x => { const u = x.self; if (!u.item) return; const n = Math.ceil((x.card(u.item).lv || 0) / 2); x.breakItem(u); perm(x, [u], { ap: n, hp: n }); }] };
 // 주엘박스: 파괴한 상대 등급에 따라 적 핸드 유닛 1장을 보석으로
 const GEM = { free: 'I00473', common: 'I00472', uncommon: 'I00471', rare: 'I00470', special: 'I00469', event: 'I00469', ikazen: 'I00469', unique: 'I00469', secret: 'I00866', epic: 'I00866', legend: 'I00866' };
