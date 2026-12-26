@@ -138,7 +138,7 @@ reg('08260 08261 08262 08263 08264 08265 08266', {
   on_destroy: x => x.add(x.A, all(1)),
   on_summon: x => x.status([x.self], '더블드로우', 1),
   statuses: { 더블드로우: { end: x => { for (let i = 0; i < 2 && x.me.deck.length && x.handEmpty(x.me); i++) x.addHand(x.me, x.me.deck.shift()); } } },
-  shadow: [x => x.grantOwn([x.self], '매혹능력', false, Infinity)],
+  shadow: [x => x.grantOwn([x.self], '매혹능력', false, 1)],
   skills: { 매혹능력: { on_destroy: enchant } },
 });
 

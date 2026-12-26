@@ -75,7 +75,7 @@ const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.fin
 P.U05321 = { shadow: [x => x.grantOwn([x.self], '매혹능력', false)], skills: { 매혹능력: { on_destroy: charm } } };
 // 밴딩어택: AP1 이상 공격시 자신과 종족이 같은 아군 핸드·필드 유닛(자신 제외) AP/HP+1
 const banding = x => { if (x.ap < 1) return; const r = x.d(x.self).race; if (!r || r === '없음') return; x.add(others(x).filter(u => x.d(u).race === r), { ap: 1, hp: 1 }); x.handMod(x.me, d => d.t === 'U' && d.race === r, { ap: 1, hp: 1 }); };
-P.U05322 = { shadow: [x => x.grantOwn([x.self], '밴딩어택', true, Infinity), levelStatus], skills: { 밴딩어택: { on_attack: banding } } };
+P.U05322 = { shadow: [x => x.grantOwn([x.self], '밴딩어택', true, 1), levelStatus], skills: { 밴딩어택: { on_attack: banding } } };
 P.U05323 = { shadow: [copyKin, levelStatus] };
 
 // ---------- 핸드 1 파괴 후 같은 속성의 특정 유닛 소환 ----------

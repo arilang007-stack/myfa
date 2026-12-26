@@ -45,7 +45,7 @@ reg('06382 06384 06386 06388', { on_attack: reverse, shadow: [toItem] });
 
 // ---------- 매혹능력(방어기술, 섀도우 스킬로 받음) ----------
 const charm = x => { const k = x.killer; if (!k) return; const h = handUnit(x); if (!h) return; const d = x.card(h); h.costOv = h.costOv || d.cost; h.lvOv = h.lvOv ?? d.lv; h.lvPerm = true; h.id = k.card.id; h.made = true; delete h.hm; };
-reg('06297 06299 06301 06303', { on_destroy: noop, shadow: [x => x.grantOwn([x.self], '매혹능력', false, Infinity)], skills: { 매혹능력: { on_destroy: charm } } });
+reg('06297 06299 06301 06303', { on_destroy: noop, shadow: [x => x.grantOwn([x.self], '매혹능력', false, 1)], skills: { 매혹능력: { on_destroy: charm } } });
 
 // ---------- 프레시어스: 핸드 슬롯1에 전용 아이템 ----------
 for (const [id, name] of [['06708', '흑광의검'], ['06710', '얼음단검'], ['06712', '도둑의열쇠'], ['06714', '십자가목걸이']])
