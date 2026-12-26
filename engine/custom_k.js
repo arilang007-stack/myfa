@@ -1,3 +1,4 @@
+import { pumpCost } from './pump_cost.js';
 // K조 유닛 직접 코드. 형식은 engine/custom_u.js 와 같음(x = effects.js unitCustom 도우미).
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
 const sum = a => a.reduce((n, v) => n + v, 0);
@@ -309,6 +310,7 @@ export default {
   U06488: { on_kill: x => { x.self.upd = (x.self.upd || 0) + 1; x.me.life += 1; } },
   U06505: { on_defend: x => { x.fx.reduce += Math.floor(new Set(x.me.back.map(c => x.card(c).at).filter(a => COLORS.includes(a))).size / 2); } },
   U06513: {
+    shadowCost: pumpCost,
     on_defend: x => { if (x.other) x.other.sealed = x.other.sealed === 'perm' ? 'perm' : 'turn'; },
     on_summon: x => {
       const at = attr(x, x.self), h = hand(x.me).find(h => x.card(h).t === 'U' && x.card(h).at === at && hLv(x, h) <= x.self.lv);

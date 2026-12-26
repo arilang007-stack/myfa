@@ -1,3 +1,5 @@
+import { fairyCall } from './custom_r1.js';
+import { pumpCost } from './pump_cost.js';
 import { ARTIST } from './data/artist.js';
 import RELEASE from './data/release.js';
 import { gradeOf } from './custom_gr2.js';
@@ -166,10 +168,11 @@ reg('04586', { on_soul_cost: x => { const d = (x.S.turn + 1) % 10, [ap, dp, hp] 
 const SPIRITS = ['용기의정령', '지혜의정령', '사랑의정령'];
 const pick = (x, L) => L[Math.floor(x.S.rng.next() * L.length)];
 reg('05186', {
+  shadowCost: pumpCost,
   shadow: [undefined,
-    x => { x.grantOwn([x.self], '정령의도움'); },
+    x => { x.grantOwn([x.self], pick(x, ['페어리콜', '정령의도움'])); },
     x => { x.bestow([x.self], pick(x, ['하급강화', '하급생명회복']), Infinity, 'U05186'); }],
-  skills: { 정령의도움: { on_attack: x => { if (x.ap >= 1) x.equip(x.self, x.idOf(pick(x, SPIRITS), 'I')); } } },
+  skills: { 페어리콜: { on_attack: x => fairyCall(x) }, 정령의도움: { on_attack: x => { if (x.ap >= 1) x.equip(x.self, x.idOf(pick(x, SPIRITS), 'I')); } } },
 });
 
 // 소울테이머: 처치시 핸드 유닛 1의 무소울 수만큼 n차 강화(기존 능력 제거)

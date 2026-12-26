@@ -422,11 +422,12 @@ full('05034', {
   defHit: x => { if (x.fx.hpDmg > 0) x.add([x.self], { ap: x.fx.hpDmg }); },
   ab: { sh: [{ n: '페어리콜', kind: '스킬', c: { b: 0, o: 2 }, inc: null, once: false, nr: false, rows: [] }] },
   shadow: [x => { x.addOwn([x.self], '페어리콜'); const s = x.self.xsk?.find(s => s.name === '페어리콜'); if (s) s.turn = true; }],
-  skills: { 페어리콜: { on_attack: x => {
+  skills: { 페어리콜: { on_attack: fairyCall } },
+});
+export function fairyCall(x) {
     if (x.raw(x.self, 'ap') < 1 || x.me.grave.length < 3) return;
     const u = born(x, randOf(x, ['사랑의정령', '용기의정령', '지혜의정령']), 'next'); if (u) x.me.grave.splice(-3, 3);
-  } } },
-});
+}
 full('05432', { atkKill: x => {
   const k = Math.min(3, x.self.kills || 0); if (!k) return;
   x.addHand(x.me, made(x, 'L00025', { lpOv: k, prodOv: { a: {}, t: k } }));
