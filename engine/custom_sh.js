@@ -70,7 +70,7 @@ const aura4 = x => {
 };
 // 데우스마키나: 자신이 사라지기 전에 빈칸을 셈. 빈칸 수만큼만 적 소각장 최고 레벨 유닛을 데려옴
 put(['U08395'], 0, x => {
-  const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
+  const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').reverse().sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
   for (const c of L) if (x.summonAt(c.id, 'next', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1);
 });
 // 포비든 계열: 속성이 대응하는 첫 핸드 카드를 교체, 자신의 섀도우는 모두 사라짐
