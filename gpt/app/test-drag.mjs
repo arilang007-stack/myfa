@@ -18,7 +18,9 @@ const field=Array.from({length:5},(_,i)=>({element:fake(10+i*74,220,67,100),ref:
 const land={element:fake(10,170,370,30),ref:{zone:'back',p:0}};
 const enchant={element:fake(10,455,370,32),ref:{zone:'enchant',p:0}};
 const enemy={element:fake(10,540,67,100),ref:{zone:'field',p:1,i:0}};
-const targets=[...field,land,enchant,enemy];
+const grave={element:fake(10,170,58,60),ref:{zone:'grave',p:0}};
+const enemyGrave={element:fake(10,120,58,60),ref:{zone:'grave',p:1}};
+const targets=[...field,land,enchant,enemy,grave,enemyGrave];
 const node=fake(10,340,55,90),body=fake();
 let hit=null,actions=[],executed=[],taps=0;
 globalThis.document={body,elementFromPoint:()=>hit};
@@ -49,6 +51,7 @@ for(const type of ['touch','mouse']){
   run(type,h,[item],field[2],item);run(type,h,[item],field[0],null);
   const terrain={t:'terrain',h:0};run(type,h,[terrain],land,terrain);
   const enc={t:'enchant',h:0};run(type,h,[enc],enchant,enc);
+  const burn={t:'burn',h:0};run(type,h,[burn],grave,burn);run(type,h,[burn],enemyGrave,null);run(type,h,[burn],land,null);
   const swap={t:'swap',slot:0,to:4};run(type,{zone:'field',p:0,i:4},[swap],field[0],swap);
   // Legal actions can change before release. Recheck rather than execute stale action.
   const card=fake();executed=[];actions=[terrain];hit=land.element;

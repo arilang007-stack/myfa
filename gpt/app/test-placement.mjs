@@ -1,8 +1,10 @@
 // 실제 엔진 + 앱 배치 제한 시험. 데이터/소울/핸드 세팅은 이 시험의 픽스처에서만 한다.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { newGame, act, actor, legalActions } from '../../engine/game.js';
+import { newGame, act, actor, legalActions, hooks } from '../../engine/game.js';
 import { appActions, appAIAction, isPlacement } from './placement.js';
+import { dropAction } from './drag.js';
+import { playTurn } from '../../engine/ai.js';
 
 const get = n => readFile(new URL('../../engine/data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [base,fx,ab,decks]=await Promise.all(['cards','effects','abilities','decks'].map(get));
@@ -19,10 +21,11 @@ for(const side of [0,1]){
   for(let h=0;h<5;h++){
     const engine=legalActions(S).filter(a=>isPlacement(a)&&a.h===h);
     const offered=appActions(S).filter(a=>isPlacement(a)&&a.h===h);
+    assert.equal(engine.length,1,'engine must offer only first empty slot');
     assert.equal(offered.length,1,'only one placement action');
     assert.equal(offered[0].slot,h,'first empty slot');
     // 컴퓨터가 엔진의 가장 뒤쪽 칸을 택했다고 가정해 동일한 앱 경로로 보정.
-    const a=side===1?appAIAction(S,engine.at(-1)):offered[0];
+    const a=side===1?appAIAction(S,{...engine[0],slot:4}):offered[0];
     assert.deepEqual(a,offered[0]);
     act(S,a);
     assert.deepEqual(P.field.slice(0,h+1).map(u=>u.card.k),cards.slice(0,h+1).map(c=>c.k));
@@ -54,14 +57,53 @@ for(const side of [0,1]){
   assert.deepEqual(P.field.map(u=>u.card.k),original);
   console.log('필드 1↔5 교환 성공: 가운데 3장·인챈트·소울 유지, 핸드 교환도 정상');
 
-  // 빈칸이 중간에 생긴 상황도 픽스처로 재현: 가장 앞 빈칸이 2번.
-  P.field[1]=null;P.field[3]=null;
+  // 실제 엔진 제거 도구로 2·3번을 소각장에 보내 1·4·5번만 남은 상황을 만든다.
+  const remaining=[P.field[0],P.field[3],P.field[4]];
+  for(const j of [1,2])hooks(S).destroy(P,P.field[j],'effect');
+  assert.deepEqual(P.field.map(u=>!!u),[true,false,false,true,true]);
   assert.throws(()=>act(S,{t:'swap',slot:0,to:1}),/할 수 없는 행동/);
   const idx=P.hand.findIndex(Boolean);
   assert.ok(idx>=0);
-  const gap=appActions(S).find(a=>isPlacement(a)&&a.h===idx);
-  assert.equal(gap.slot,1);
-  act(S,side===1?appAIAction(S,legalActions(S).filter(a=>isPlacement(a)&&a.h===idx).at(-1)):gap);
-  assert.ok(P.field[1]&&!P.field[3]);
-  console.log('중간 빈칸: 2번 우선 배치 성공');
+  const burned=P.hand[idx], beforeGrave=P.grave.length;
+  const source={zone:'hand',p:0,i:idx};
+  assert.equal(dropAction(legalActions(S),source,{zone:'grave',p:1}),null);
+  assert.equal(dropAction(legalActions(S),{zone:'field',p:0,i:0},{zone:'grave',p:0}),null);
+  const burn=dropAction(legalActions(S),source,{zone:'grave',p:0});
+  assert.deepEqual(burn,{t:'burn',h:idx});
+  act(S,burn);
+  assert.equal(P.hand[idx],null);
+  assert.equal(P.grave.length,beforeGrave+1);
+  assert.equal(P.grave.at(-1),burned);
+  assert.deepEqual(P.field,[...remaining,null,null]);
+  assert.deepEqual(remaining.map(u=>u.slot),[0,1,2]);
+  assert.deepEqual(P.ench,ench);
+  console.log('1·4·5번 → 1·2·3번 자동 당김, 순서·고정 인챈트 유지, 소각장 드롭 정상');
+  // 상대 필드에 효과로 구멍이 있는 경우에도 준비 단계 변경 전에 정리한다.
+  const Q=S.players[1-side];
+  const q1=hooks(S).summon(Q,'U02910',0,{}),q2=hooks(S).summon(Q,'U02910',3,{}),q3=hooks(S).summon(Q,'U02910',4,{});
+  S.phase='atk';S.attacker=side;act(S,{t:'ready'});
+  assert.deepEqual(Q.field,[q1,q2,q3,null,null]);
+  assert.deepEqual(Q.field.slice(0,3).map(u=>u.slot),[0,1,2]);
+  assert.equal(S.phase,'def');
+  console.log('상대 필드도 준비 단계 변경 시 자동 당김');
 }
+
+
+// Every externally visible action boundary must be packed, including both AI players and effect-triggered moves.
+let boundaries=0;
+for(let i=0;i<100;i++){
+  const expand=d=>d.cards.flatMap(([id,n])=>Array(n).fill(id));
+  const S=newGame({cards:base,effects:fx,abilities:ab,decks:[expand(decks[i%decks.length]),expand(decks[(i*7+3)%decks.length])],seed:i+1});
+  const check=state=>{
+    for(const P of state.players){
+      const n=P.field.filter(Boolean).length;
+      assert.ok(P.field.slice(0,n).every(Boolean)&&P.field.slice(n).every(u=>!u),'중간 빈칸: '+i+'/'+state.turn+'/'+P.i);
+      assert.ok(P.field.every((u,j)=>!u||u.slot===j),'슬롯 불일치');
+    }
+    boundaries++;
+  };
+  check(S);
+  while(S.phase!=='over'&&S.turn<200)playTurn(S,{burnUnsupported:true,afterAction:check});
+  assert.equal(S.phase,'over');
+}
+console.log('엔진 자동 대전 100판, '+boundaries+'회 행동 경계 빈칸/순번 검사 통과');

@@ -279,6 +279,12 @@ function side(i) {
   P.back.forEach((c,j)=>put(lands,terrainTile(i,j,c)));
   if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));
   lands.setAttribute('aria-label',(i?'상대':'내')+' 지형 카드 목록');
+  const grave=mk('div','grave-zone');
+  grave.setAttribute('aria-label',(i?'상대':'내')+' 소각장 '+P.grave.length+'장');
+  grave.dataset.gravePlayer=i;
+  put(grave,mk('span','grave-label','소각장'),mk('strong','grave-count',P.grave.length+'장'));
+  if(i===0){dropTarget(grave,{p:0,zone:'grave'});put(grave,mk('small','grave-hint','여기에 놓기'));}
+  const backRow=mk('div','back-row');put(backRow,grave,lands);
   const fieldTitle=rowTitle('전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
@@ -295,14 +301,14 @@ function side(i) {
     }
     put(f,cell);
   });
-  const count=P.hand.filter(Boolean).length;const handTitle=rowTitle('핸드',count+' / '+P.hand.length+' · 소각장 '+P.grave.length);
+  const count=P.hand.filter(Boolean).length;const handTitle=rowTitle('핸드',count+' / '+P.hand.length);
   const h=mk('div','hand');
   if(i===1) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
     for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
-  if(i===1)put(root,handTitle,h,landTitle,lands,fieldTitle,f);
-  else put(root,landTitle,lands,fieldTitle,f,handTitle,h);
+  if(i===1)put(root,handTitle,h,fieldTitle,f,landTitle,backRow);
+  else put(root,fieldTitle,f,landTitle,backRow,handTitle,h);
   if(i===0){
     const drop=dropTarget(mk('div','enchant-drop','인챈트 배치 · 카드 지정 칸'),{p:0,zone:'enchant'});
     put(root,drop);

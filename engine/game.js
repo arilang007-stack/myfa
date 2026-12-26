@@ -116,6 +116,8 @@ function startTurn(S) {
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   for (const P of S.players) delete P.left;
+  // 턴 종료/소울코스트 효과에서 생긴 빈칸도 준비 단계 진입 전에 정리한다.
+  compact(S);
   enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
@@ -253,6 +255,8 @@ export function legalActions(S) {
   const P = S.players[actor(S)], out = [{ t: 'ready' }];
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
+  // 일반 대전의 핸드 배치는 양쪽 모두 맨 앞 빈칸만 허용. fixed는 고정 슬롯 검사 전용.
+  if (!S.opt.fixed) empty.splice(1);
   // 핸드 순서 바꾸기(12-19 사용자): 레디 전이면 언제든, 두 칸 맞바꿈(빈칸으로 옮기기 포함). 셔플을 막지 않음
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
   // 준비 단계에 점유된 두 필드 칸의 카드만 맞바꿈. 인챈트는 칸에 남는다.
@@ -353,10 +357,13 @@ export function act(S, a) {
     case 'hero': { useHero(S, hooks(S), P.i, a.k); synergy(S, hooks(S)); checkLife(S); break; }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
-      else { S.inBattle = true; battle(S); S.inBattle = false; for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
+      else { S.inBattle = true; battle(S); S.inBattle = false; compact(S); for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
       break;
     }
   }
+  // 준비 단계 효과로 생긴 빈칸도 행동이 끝나면 양쪽 모두 당긴다.
+  // 효과 처리 도중의 임시 슬롯(X)과 스택 규칙은 기존 로직에 맡긴다.
+  if (compact(S)) synergy(S, hooks(S));
   return S.log.slice(from);
 }
 
@@ -542,12 +549,15 @@ function fireBoth(S, A, x, D, y) {
 }
 // 필드에 빈자리가 생기면 뒤 카드가 앞으로 당겨짐(매뉴얼, 12-25 원작 확인). 인첸트는 칸에 붙어 있어 움직이지 않음
 function compact(S) {
-  if (S.opt.fixed) return;                          // fixed: 빈칸을 둔 채 확인하는 시험용
+  if (S.opt.fixed) return false;                    // fixed: 빈칸을 둔 채 확인하는 시험용
+  let changed = false;
   for (const P of S.players) {
     const F = P.field, L = F.filter(Boolean); if (F.slice(0, L.length).every(Boolean)) continue;
+    changed = true;
     for (let i = 0; i < F.length; i++) { F[i] = L[i] || null; if (F[i]) F[i].slot = i; }
   }
   if (S.window) S.windowSlot = S.window.slot;
+  return changed;
 }
 function battle(S) {
   compact(S);
@@ -729,6 +739,7 @@ function soulCost(S) {
   tick(S, 'on_soul_cost');                                        // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
+  if (compact(S)) synergy(S, hooks(S));
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
 export { hooks, fireMagic, fireEnchant, enchantDone, strike, soulCost };   // 시험·비교 도구용

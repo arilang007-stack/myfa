@@ -40,6 +40,15 @@ try {
     let clicks=0,ready=0,details=0,ability=0,waits=0;
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
       if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
+      for(const panel of [nodes.mine,nodes.enemy]){
+        const field=walk(panel,e=>e.className==='field')[0],back=walk(panel,e=>e.className==='back-row')[0];
+        assert.ok(panel.children.indexOf(field)<panel.children.indexOf(back),'field must be above backfield');
+        assert.equal(back.children[0].className,'grave-zone');
+        assert.equal(back.children[1].className,'land-list');
+        assert.equal(back.children[0].dataset.dropZone,panel===nodes.mine?'grave':undefined);
+        const occupancy=field.children.map(c=>!c.children[0].className.includes('empty'));
+        assert.ok(!occupancy.slice(occupancy.filter(Boolean).length).some(Boolean),'gap in rendered field');
+      }
       assert.equal(walk(nodes.enemy,e=>e.className==='hand').length,1);
       const hiddenHand=walk(nodes.enemy,e=>e.className==='hand')[0];
       assert.equal(walk(hiddenHand,e=>e.tagName==='IMG'||e.tagName==='BUTTON').length,0,'opponent hand leaked');

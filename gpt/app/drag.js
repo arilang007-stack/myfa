@@ -13,6 +13,7 @@ export function dropAction(actions, source, target) {
     if(a.t==='item')return target.zone==='field'&&target.p===0&&target.i===a.slot;
     if(a.t==='terrain')return target.zone==='back'&&target.p===0;
     if(a.t==='enchant')return target.zone==='enchant'&&target.p===0;
+    if(a.t==='burn')return target.zone==='grave'&&target.p===0;
     return false;
   })||null;
 }
