@@ -179,8 +179,8 @@ function openDetail(ref) {
     const box=mk('div','detail-text');
     put(box,mk('p','', [types[d.t]||d.t,d.at,(c.lvOv??d.lv)!=null?'Lv '+(c.lvOv??d.lv):''].filter(Boolean).join(' · ')));
     if(d.t==='L')put(box,mk('p','','LP '+(c.lpOv??d.lp??0)+' · 생산 '+costText(c.prodOv||d.prod)));
+    if(d.t!=='L'||d.cost||c.costOv)put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
     if(ench)put(box,mk('p','','배치: '+who(ref.p)+' '+(ref.i+1)+'번 칸 · 남은 유지 '+ench.keep+'턴'));
-    else put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
     if(u?.kind==='U')put(box,mk('p','','AP '+stat(u,'ap')+' / DP '+stat(u,'dp')+' / HP '+stat(u,'hp')));
     else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
     if(d.coin)put(box,mk('p','','코인: '+d.coin));
