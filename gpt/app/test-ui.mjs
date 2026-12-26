@@ -33,7 +33,7 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
@@ -48,6 +48,11 @@ try {
         assert.equal(back.children[0].dataset.dropZone,panel===nodes.mine?'grave':undefined);
         const occupancy=field.children.map(c=>!c.children[0].className.includes('empty'));
         assert.ok(!occupancy.slice(occupancy.filter(Boolean).length).some(Boolean),'gap in rendered field');
+      }
+      for(const back of walk(nodes.enemy,e=>e.className.includes('field-hidden'))){
+        hiddenSeen++;assert.match(back.textContent,/뒷면/);assert.match(back['aria-label'],/비공개 카드/);
+        assert.equal(walk(back,e=>e.tagName==='IMG').length,0);
+        assert.ok(!back.className.includes('empty'));
       }
       assert.equal(walk(nodes.enemy,e=>e.className==='hand').length,1);
       const hiddenHand=walk(nodes.enemy,e=>e.className==='hand')[0];
@@ -83,5 +88,5 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("더블 클릭 배치 통과:",quickCounts);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);
 }finally{Math.random=originalRandom;}

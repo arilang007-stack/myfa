@@ -289,7 +289,10 @@ function side(i) {
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div');
-    if(i===1&&u&&u.kind!=='U')put(cell,mk('div','back','?'));
+    if(i===1&&u&&u.kind!=='U'){
+      const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
+      put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
+    }
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
     const ench=P.ench[j]||[];
     if(ench.length){

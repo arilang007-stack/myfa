@@ -56,3 +56,9 @@
 #mine .grave-zone{border-style:dashed;border-color:#bc827e}
 .grave-label{font-size:12px;font-weight:700}.grave-count{font-size:15px;font-variant-numeric:tabular-nums}.grave-hint{font-size:10px;line-height:1.2;color:var(--muted)}
 @media(max-width:420px){.back-row{grid-template-columns:58px minmax(0,1fr);gap:4px}.grave-label{font-size:11px}}
+
+/* Occupied face-down field slots must not look like an empty numbered slot. */
+.field-hidden{min-height:88px;aspect-ratio:100/142;align-content:center;gap:4px;border:2px solid #8d9db0;background:repeating-linear-gradient(135deg,#354b68 0 6px,#20354b 6px 12px)}
+.field-hidden .hidden-symbol{font-size:24px;color:#d7c2a1}
+.field-hidden .hidden-label{font-size:11px;color:#e5eaf3;text-align:center}
+@media(max-width:420px){.field-hidden{min-height:72px}.field-hidden .hidden-symbol{font-size:19px}.field-hidden .hidden-label{font-size:10px}}
