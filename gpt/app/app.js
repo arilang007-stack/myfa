@@ -257,19 +257,28 @@ function enchantTile(p,i,j,e){
   else put(b,mk('span','back enchant-back','◆'));
   return b;
 }
-function side(i) {
-  const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
-  const meta=mk('div','side-meta');
-  const head=mk('div','side-head');put(head,mk('h2','',i?'상대 · 컴퓨터':'나'),mk('small','',(i?enemyDeck:myDeck).name));put(meta,head);
-  if(S.phase!=='over'){const tag=mk('span','side-role '+role(S,i),role(S,i)==='atk'?'공격턴':'방어턴');put(head,tag);}
+// Use the same engine-backed player information in either layout, never a duplicate.
+function playerInfo(i,inRail) {
+  const P=S.players[i],meta=mk('div','side-meta'+(inRail?' player-summary':''));meta.dataset.summaryPlayer=i;
+  const head=mk('div','side-head');put(head,mk('h2','',i?(inRail?'상대':'상대 · 컴퓨터'):'나'));
+  if(!inRail)put(head,mk('small','',(i?enemyDeck:myDeck).name));
+  if(S.phase!=='over')put(head,mk('span','side-role '+role(S,i),role(S,i)==='atk'?'공격턴':'방어턴'));
+  put(meta,head);
   const metrics=mk('div','metrics');
-  for(const [k,v] of [['LIFE',P.life],['LP',P.lp],['총 소울',P.soul.t],['덱',P.deck.length]]) {
-    const m=mk('div','metric');put(m,mk('span','',k),mk('strong','',v));put(metrics,m);
+  for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',P.soul.t],['deck','덱',P.deck.length]]) {
+    const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
-  for(const [key,v] of Object.entries(P.soul.a))put(souls,mk('span','soul',key+' '+v));
-  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));put(meta,souls);put(root,meta);
+  for(const [key,v] of Object.entries(P.soul.a)) {const chip=mk('span','soul',key+' '+v);chip.dataset.soul=key;put(souls,chip);}
+  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));
+  put(meta,souls);return meta;
+}
+function side(i) {
+  const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
+  const inRail=!!wideDetail?.matches;
+  if(inRail)put($('players-info'),playerInfo(i,true));
+  else put(root,playerInfo(i,false));
   const landTitle=rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
@@ -282,7 +291,7 @@ function side(i) {
   put(grave,mk('span','grave-label','소각장'),mk('strong','grave-count',P.grave.length+'장'));
   if(i===0){dropTarget(grave,{p:0,zone:'grave'});put(grave,mk('small','grave-hint','여기에 놓기'));}
   const backRow=mk('div','back-row');put(backRow,grave,lands);
-  const fieldTitle=rowTitle('전투 필드','AP / DP / HP');
+  const fieldTitle=rowTitle(inRail?(i?'상대 전투 필드':'내 전투 필드'):'전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;
@@ -450,6 +459,7 @@ function render() {
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
   $('status').replaceChildren(primary,controls);
+  $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
@@ -478,8 +488,9 @@ function restart() {
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>$('detail').close());
 wideDetail?.addEventListener('change',()=>{
-  const d=$('detail');if(!d.open||!S||!detailRef)return;
-  d.close();openDetail(detailRef);
+  if(!S)return;
+  const d=$('detail');if(d.open&&detailRef){d.close();openDetail(detailRef);}
+  render();
 });
 $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
 $('skip-replay')?.addEventListener('click',stopReplay);

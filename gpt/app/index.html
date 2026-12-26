@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101923">
 <title>카드 대전 시험판</title>
-<link rel="stylesheet" href="./style.css?v=20261227-art3">
+<link rel="stylesheet" href="./style.css?v=20261227-status5">
 <script type="importmap">
 {"imports":{"../../engine/game.js":"../../engine/game.js?v=20261226-front2","./placement.js":"./placement.js?v=20261226-front2","./drag.js":"./drag.js?v=20261226-hand1"}}
 </script>
-<script type="module" src="./app.js?v=20261227-detail4"></script>
+<script type="module" src="./app.js?v=20261227-status5"></script>
 </head>
 <body>
 <main class="shell">
@@ -29,7 +29,7 @@
   <section id="result" class="panel result" hidden aria-live="polite"></section>
   <section id="enemy" class="panel side enemy" aria-label="상대 진영"></section>
   <section id="mine" class="panel side mine" aria-label="내 진영"></section>
-  <aside class="battle-tools"><section class="panel card-inspector" aria-label="카드 정보"><p class="inspector-empty">카드를 선택하면 정보가 표시됩니다.</p>
+  <aside class="battle-tools"><section id="players-info" class="players-info panel" aria-label="상대와 내 상태" hidden></section><section class="panel card-inspector" aria-label="카드 정보"><p class="inspector-empty">카드를 선택하면 정보가 표시됩니다.</p>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="dialog-head"><h2 id="detail-title">카드 정보</h2><button id="close-detail" aria-label="닫기">닫기</button></div>
   <div id="detail-body"></div><div id="detail-actions" class="actions"></div>

@@ -16,7 +16,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -67,8 +67,19 @@ try {
       if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
       const role=walk(nodes.status,e=>e.className.startsWith('turn-role '))[0];
       assert.ok(['내 공격턴','내 방어턴'].includes(role.textContent));roleSeen.add(role.textContent);
-      const mr=walk(nodes.mine,e=>e.className.startsWith('side-role '))[0];
-      const er=walk(nodes.enemy,e=>e.className.startsWith('side-role '))[0];
+      const rail=nodes['players-info'];
+      assert.equal(rail.hidden,!wide.matches);
+      const scopes=wide.matches?rail.children:[nodes.enemy,nodes.mine];
+      assert.equal(scopes.length,2);
+      const [enemySummary,mineSummary]=scopes;
+      assert.equal(walk(enemySummary,e=>e.dataset.summaryPlayer===1).length,1);
+      assert.equal(walk(mineSummary,e=>e.dataset.summaryPlayer===0).length,1);
+      for(const scope of scopes)for(const key of ['life','lp','soul','deck']){
+        const metric=walk(scope,e=>e.dataset.stat===key)[0];assert.ok(metric);assert.ok(Number.isFinite(Number(metric.children[1].textContent)));
+      }
+      if(wide.matches)assert.equal(walk(nodes.mine,e=>e.dataset.stat==='life').length+walk(nodes.enemy,e=>e.dataset.stat==='life').length,0);
+      const mr=walk(mineSummary,e=>e.className.startsWith('side-role '))[0];
+      const er=walk(enemySummary,e=>e.className.startsWith('side-role '))[0];
       assert.equal('내 '+mr.textContent,role.textContent);assert.notEqual(mr.textContent,er.textContent);
       assert.equal(nodes.battle.dataset.cardSize,'large');
       if(!sizeChecked){
