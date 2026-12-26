@@ -284,7 +284,7 @@ const purge = u => { if (!u?.st?.some(s => s.name !== '데스')) return; u.st = 
 P.U07704 = {
   on_attack: x => { const o = x.other; if (!o) return; x.fx.bonus += 2 * (o.st?.length || 0); purge(o); if (!o.st?.length) { x.status([o], '데스', 3); x.status([o], '중급블라인드', 3); } },
   on_destroy: x => { const k = x.killer; if (!k) return; purge(k); x.status([k], '고갈', 2); },
-  shadow: [x => { if (x.attacking()) return; const n = x.mu(x.foe), L = x.me.field; const at3 = (c, v) => x.add(L.slice(0, c).filter(u => u && u.kind === 'U'), { hp: v }); if (n <= 0) at3(3, 2); else if (n === 1) at3(2, 1); else at3(1, 1); }],
+  shadow: [x => { if (x.attacking()) return; const n = x.mu(x.foe); const at3 = (c, v) => x.add(x.A.slice(0, c), { hp: v }); if (n <= 0) at3(3, 2); else if (n === 1) at3(2, 1); else at3(1, 1); }],
 };
 
 
