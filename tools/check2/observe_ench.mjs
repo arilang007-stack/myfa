@@ -163,7 +163,7 @@ export function flags(R0) { const { id, m, res } = R0;
 if (process.argv[1]?.endsWith('observe_ench.mjs')) {
   const a = process.argv[2], ids = fs.existsSync(a) ? JSON.parse(fs.readFileSync(a)) : a.split(',');
   console.log(`판: '우'=인첸트 필드 주인. 맞는유닛 3/2/7 L3 무소울2 유소울2 킬=칸번호 · 딴유닛 4/1/8 L4 · 우리 나머지: 딴 L5 4/1/8, 맞 L1 2/1/5, 마법물2 · 적: 딴 L2 3/2/9(템), 맞 L5 4/1/8, 마법불3, 딴 L6 2/3/10 · 턴5 · 같은 결과는 묶음`);
-  const UC = ['USER_CONFIRMED_RULES.md', '추정_통합.md'].flatMap(f => fs.readFileSync(new URL('../../data/effects/' + f, import.meta.url), 'utf8').split('\n'));
+  const UC = ['USER_CONFIRMED_RULES.md'].flatMap(f => fs.readFileSync(new URL('../../data/effects/' + f, import.meta.url), 'utf8').split('\n'));
   for (const id of ids) { if (id[0] !== 'E') continue; const r = observeE(id), { m, n, res } = r, x = cards[id], fl = flags(r); if (process.env.BAD && !fl.length) continue; if (process.env.LIST) { console.log(id, n, fl.join(', ')); continue; } console.log(`# ${n} ${id} ${DB[id].편}${x.slot + 1} ${x.tm} [${[...m.race, ...m.aff, ...m.at, ...m.eq, ...m.sk].join(',') || '-'}]`); console.log(' 글| ' + (DB[id].효과문.replace(/\s*\/?\s*\n\s*\/?\s*/g, '') + ' ‖ ' + DB[id].능력_규칙설명).replace(/\s+/g, ' ').replace(/ ?‖ $/, ''));
     for (const l of UC.filter(l => l.includes(id) && !/완전 지원/.test(l)).slice(0, 2)) console.log(' 확정| ' + l.slice(0, 200));
     if (fl.length) console.log(' 의심| ' + fl.join(', '));

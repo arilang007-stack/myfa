@@ -60,6 +60,6 @@ const full = () => fullS(S);
 if (process.argv[1]?.endsWith('observe.mjs')) {
   const a = process.argv[2], ids = fs.existsSync(a) ? JSON.parse(fs.readFileSync(a)) : a.split(',');
   console.log('판: 우리 유닛 순서대로 3/1/6 L2, 4/2/7 L4, 5/0/8 L6 · 적 3/2/9 L1, 4/1/8 L3, 2/3/10 L5 · 내 남은 소울 5(자기속성 3), LP 3, 턴 5(전부안맞음 8, 맞1 2) · 마법은 1번 칸(마법3번칸 판은 3번)');
-  const U = ['USER_CONFIRMED_RULES.md', '추정_통합.md'].flatMap(f => fs.readFileSync(new URL('../../data/effects/' + f, import.meta.url), 'utf8').split('\n'));
+  const U = ['USER_CONFIRMED_RULES.md'].flatMap(f => fs.readFileSync(new URL('../../data/effects/' + f, import.meta.url), 'utf8').split('\n'));
   for (const id of ids) { if (id[0] !== 'M') continue; const r = observe(id), m = r.m; console.log(`# ${r.n} ${id} [맞=${[...m.race, ...m.aff, ...m.at, ...m.eq, ...m.sk].join(',') || '-'}${m.names.length ? ' 이름=' + m.names.join(',') : ''}]`); if (!process.env.NOTXT) console.log(' 글| ' + (DB[id].효과문 + ' ‖ ' + DB[id].능력_규칙설명).replace(/\s+/g, ' ')); for (const l of U.filter(l => l.includes(id) && !/완전 지원/.test(l)).slice(0, 3)) console.log(' 확정| ' + l.slice(0, 260)); for (const [n, s] of r.res) console.log(` ${n}| ${s.slice(0, 420)}`); }
 }
