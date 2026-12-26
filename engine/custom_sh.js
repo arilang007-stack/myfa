@@ -36,8 +36,8 @@ const mirage = x => {
   const t = x.B.find(u => !(u.st || []).some(s => s.name === '중급망각')); if (t) x.status([t], '중급망각', 3);
 };
 put(['U07281', 'U08174'], 1, mirage);
-// 바이스콜: 레벨 1~4인 첫 핸드 카드를 레벨별 바이스 유닛으로
-put(['U08603'], 0, x => { const i = x.me.hand.findIndex(h => h && [1, 2, 3, 4].includes(h.lvOv ?? x.hd(h).lv)); if (i < 0) return; const h = x.me.hand[i]; x.setHand(x.me, i, { id: 'U0' + (8603 + (h.lvOv ?? x.hd(h).lv)), k: x.S.uid++, made: true }); });
+// 바이스콜: 첫 핸드 카드가 레벨 1~4일 때만 교체
+put(['U08603'], 0, x => { const i = x.me.hand.findIndex(Boolean); if (i < 0) return; const h = x.me.hand[i]; if (![1, 2, 3, 4].includes(h.lvOv ?? x.hd(h).lv)) return; x.setHand(x.me, i, { id: 'U0' + (8603 + (h.lvOv ?? x.hd(h).lv)), k: x.S.uid++, made: true }); });
 // 아제르사크스: AP/HP만 영구 -1(DP는 그대로), 필드 빈칸이 있고 HP 2 이상일 때. 복사본은 바로 뒤, 연합공격, 섀도우 없음
 put(['U06716'], 0, x => {
   const u = x.self; if (x.raw(u, 'hp') <= 1 || x.empty(x.me) < 1) return; x.addT([u], { ap: -1, hp: -1 }, 'permanent');
