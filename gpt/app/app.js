@@ -3,7 +3,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-death19';
-import { replayFrames } from './replay_frames.js?v=20261227-death19';
+import { replayFrames } from './replay_frames.js?v=20261227-live21';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -411,7 +411,10 @@ function eventText(e) {
     case 'opening':return p+' 시작 핸드 '+e.n+'장';
     case 'turn':return e.turn+'턴 시작 · '+who(e.attacker)+' 공격';
     case 'phase':return phaseNames[e.phase]||null;
-    case 'terrain':return p+' 지형 배치 · '+card();
+    case 'terrain': {
+      const label=p+' 지형 배치 · '+card(), s=e.soul;
+      return s?label+' · 소비('+costText(s.paid)+') · 생산('+costText(s.produced)+') · 총 소울 '+s.before+' → '+s.after:label;
+    }
     case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();
     case 'magicSet':return p+' 마법 배치'+(e.p===0?' · '+card():'');
@@ -525,14 +528,14 @@ function hideReplay(){
   if(stage){stage.hidden=true;$('replay-cards')?.replaceChildren();}
   delete $('battle').dataset.replaying;
 }
-function replayCard(v){
+function replayCard(v,snapshot){
   const card=mk('div','replay-card');card.dataset.player=v.p;card.dataset.action=v.action||'';
   put(card,mk('p','replay-seat',who(v.p)+(v.slot!=null?' · '+(v.slot+1)+'번':'')));
   if(v.id){
-    const view=v.stats?{stats:['ap','dp','hp'].map((key,i)=>{
+    const view=snapshot||(v.stats?{stats:['ap','dp','hp'].map((key,i)=>{
       const delta=v.previous?.[i]!=null?v.stats[i]-v.previous[i]:0;
       return {key,value:v.stats[i],tone:delta>0?'up':delta<0?'down':'same',delta};
-    }),statuses:[]}:null;
+    }),statuses:[]}:null);
     const art=view?overlayFace({id:v.id},view,'replay-art'):img(v.id,'replay-art');
     put(card,art,mk('strong','',name(v.id)));
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
@@ -578,10 +581,13 @@ async function playReplay(events,id){
       showReplayBoard(f.board);
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
-        const key=[v.p,v.slot,v.id].join(':');
-        const {origin,dim}=removed?{}:replaySource(v);
+        const key=[v.p,v.key??v.slot,v.id].join(':');
+        const snapshot=v.key!=null&&f.board?.[v.p]?.field.find(u=>u?.key===v.key&&u.id===v.id)?.view;
+        const {origin,dim}=v.action==='destroy'?{}:replaySource(v);
         const el=mk('div','replay-actor');el.dataset.player=v.p;
-        put(el,replayCard(v));if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+        const face=replayCard(v,snapshot);
+        if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
+        put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
         return {el,key,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));

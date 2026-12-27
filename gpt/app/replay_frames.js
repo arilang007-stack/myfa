@@ -2,7 +2,14 @@
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
 const cardPair=e=>[e.source,e.target].filter(Boolean);
-const same=(a,b)=>a&&b&&a.p===b.p&&a.slot===b.slot&&a.id===b.id;
+const same=(a,b)=>a&&b&&a.p===b.p&&a.id===b.id&&(a.key!=null&&b.key!=null?a.key===b.key:a.slot===b.slot);
+function livePair(pair,board){
+  if(!board)return [];
+  return pair.flatMap(v=>{
+    const u=board[v.p]?.field.find(x=>x?.view&&x.key===v.key&&x.id===v.id);
+    return u?[{p:v.p,id:u.id,key:u.key,slot:u.engineSlot,stats:u.view.stats.map(s=>s.value)}]:[];
+  });
+}
 export function replayFrames(events,definitions) {
   const output=[];let previousPair=[];
   for(const e of events){
@@ -36,17 +43,22 @@ export function replayFrames(events,definitions) {
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
         cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
-      case 'destroy':
+      case 'destroy': {
         title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
         // A face-down enemy card can be destroyed without ever being revealed.
-        cards=[{p:e.p,slot:e.slot,id:e.p===0||definitions[e.id]?.t==='U'?e.id:null,hidden:true,action:'destroy'}];
-        ms=780;previousPair=[];break;
+        const id=e.p===0||definitions[e.id]?.t==='U'?e.id:null;
+        const dead=id&&previousPair.find(v=>same(v,e));
+        previousPair=livePair(previousPair,e.board).filter(v=>v.p!==e.p);
+        cards=[{p:e.p,slot:e.slot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats})},...previousPair];
+        ms=780;break;
+      }
       case 'status':
         title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;break;
       case 'statusGone':
         title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;break;
       default:continue;
     }
+    if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
     output.push({title,info,cards,ms,kind,board:e.board});
   }
   return output;

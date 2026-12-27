@@ -369,10 +369,12 @@ function act0(S, a) {
       runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
     }
     case 'terrain': {
+      const before = P.soul.t;
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = c.prodOv || cd.prod;                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
-      ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
+      const soul = cd.cost && { before, paid: cd.cost, produced: pr, after: P.soul.t };
+      ev(S, { e: 'terrain', p: P.i, id: c.id, ...(soul && { soul }) }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -652,7 +654,7 @@ function battle(S) {
 const alive = (S, u) => S.players[u.owner].field[u.slot] === u;
 const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 // Snapshot of public combatants at the event instant; never used to resolve combat.
-const combatView = u => ({ p: u.owner, slot: u.slot, id: u.card.id, stats: ['ap','dp','hp'].map(k => stat(u,k)) });
+const combatView = u => ({ p: u.owner, key: u.card.k, slot: u.slot, id: u.card.id, stats: ['ap','dp','hp'].map(k => stat(u,k)) });
 function fight(S, A, u, D, d, rate) {
   // 2026-12-27 사용자: 유닛마다 첫 대치에서만 코인 판정, 다음 턴까지 결과 유지.
   // 코인이 없는 유닛도 빈 배열로 판정 완료를 기억한다.
