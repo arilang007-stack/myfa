@@ -13,7 +13,7 @@ const levels = new Map([['쉬움','easy'],['보통','normal'],['어려움','hard
   ['easy','easy'],['normal','normal'],['hard','hard']]);
 
 // 게임 난수열을 소비하지 않는다. 난이도와 무관하게 공개 정보와 내 핸드만 본다.
-export function chooseAction(S, options = {}) {
+export function chooseLegacyAction(S, options = {}) {
   const level = levels.get(options.level ?? '보통');
   if (!level) throw new RangeError('지원하지 않는 난이도');
   if (S.phase === 'over') return null;
@@ -132,6 +132,114 @@ export function chooseAction(S, options = {}) {
   if (easy && ranked.length>1 && ranked[1].score>=ranked[0].score*.7 &&
       (options.random ?? Math.random)()<.25) return ranked[1].a;
   return ranked[0].a;
+}
+
+// 보통·어려움의 전략을 분리 시험할 수 있도록 이전 정책도 유지한다.
+const formations = new WeakMap();
+export function chooseAction(S, options = {}) {
+  const level = levels.get(options.level ?? '보통');
+  if (level === 'easy' || S.phase === 'over' || typeof structuredClone !== 'function' || !S.cards.U02910)
+    return chooseLegacyAction(S,options);
+  if (!level) throw new RangeError('지원하지 않는 난이도');
+  const P=S.players[actor(S)], actions=legalActions(S);
+  const key=formationKey(S,P), cached=formations.get(S);
+  if(cached?.key===key)return nextSwap(P,cached.order,actions)||ready;
+  const greedy=chooseLegacyAction(S,options);
+  if (greedy.t==='terrain'||greedy.t==='shuffle')return greedy;
+  try {
+    return safeSimulation(S,()=>{
+      const a=level==='normal' ? tacticalChoice(S,P,greedy) : greedy;
+      if(a.t!=='ready')return a;
+      const order=formationOrder(S,P,actions);
+      formations.set(S,{key,order});
+      return nextSwap(P,order,actions)||ready;
+    });
+  } catch(e) {
+    options.onPredictionError?.(e);
+    return greedy;
+  }
+}
+function safeSimulation(S,fn) {
+  const saved=[S.cards,S.effects].filter(Boolean).map(db=>[
+    db,new Map(Object.keys(db).filter(k=>k.startsWith('T_')).map(k=>[k,db[k]]))
+  ]);
+  try{return fn();}
+  finally {
+    for(const [db,old] of saved){
+      for(const k in db)if(k.startsWith('T_')&&!old.has(k))delete db[k];
+      for(const [k,v] of old)db[k]=v;
+    }
+  }
+}
+// 같은 공개 정보, 같은 가상 난수에서 실제 준비 행동의 결과를 비교한다.
+function tacticalChoice(S,P,greedy) {
+  const me=P.i, start=copyBoard(S,publicBoard(S,me),97+S.turn);
+  const candidates=orders(start,me);
+  if(!candidates.length)return greedy;
+  const selected=[], add=a=>{
+    if(a&&a.t!=='ready'&&!selected.some(b=>JSON.stringify(b)===JSON.stringify(a)))selected.push(a);
+  };
+  add(greedy);
+  for(const kind of ['summon','magic','item','hero','shadow','enchant'])add(candidates.find(a=>a.t===kind));
+  for(const a of candidates)if(selected.length<8)add(a);
+  const value=b=>(rollout(S,b,me,0)+rollout(S,b,me,1))/2;
+  let best=value(start), choice=ready;
+  const beam=[];
+  for(const a of selected){
+    const child=copyBoard(S,start,97+S.turn);
+    act(child,a);
+    const score=value(child)+(a.t==='summon'?1:0);
+    if(score>best+.05){best=score;choice=a;}
+    beam.push({b:child,a,score});
+  }
+  // 두 행동을 묶으면 이득인 조합도 평가한다 (소환 후 마법·아이템 등).
+  for(const {b,a} of beam.sort((x,y)=>y.score-x.score).slice(0,2)){
+    const next=orders(b,me);
+    const follow=[...new Set([next.find(x=>x.t==='summon'),next.find(x=>x.t==='magic'),next.find(x=>x.t==='item'),next[0]].filter(Boolean))];
+    for(const f of follow){
+      const child=copyBoard(S,b,97+S.turn);act(child,f);
+      const score=value(child)+(f.t==='summon'?1:0);
+      if(score>best+.1){best=score;choice=a;}
+    }
+  }
+  return choice;
+}
+const formationKey=(S,P)=>[S.turn,S.phase,P.i,...P.field.filter(Boolean).map(u=>u.card.k).sort((a,b)=>a-b)].join(':');
+const fieldOrder=P=>P.field.filter(Boolean).map(u=>u.card.k);
+function nextSwap(P,order,actions) {
+  const slots=P.field.flatMap((u,i)=>u?[i]:[]);
+  const i=slots.findIndex((slot,j)=>P.field[slot].card.k!==order[j]);
+  if(i<0)return null;
+  const j=slots.findIndex(slot=>P.field[slot].card.k===order[i]);
+  return actions.find(a=>a.t==='swap'&&a.slot===Math.min(slots[i],slots[j])&&a.to===Math.max(slots[i],slots[j]));
+}
+function formationOrder(S,P,actions){
+  const current=fieldOrder(P), occupied=P.field.filter(Boolean);
+  if(!actions.some(a=>a.t==='swap'&&a.slot!=null))return current;
+  const me=P.i, start=copyBoard(S,publicBoard(S,me),97+S.turn);
+  const strength=u=>u.lv*1.5+stat(u,'ap')+stat(u,'hp')*.7+stat(u,'dp')*.6;
+  const sorted=sign=>occupied.slice().sort((a,b)=>unit(a)!==unit(b)?(unit(a)?1:-1):unit(a)?sign*(strength(a)-strength(b)):0).map(u=>u.card.k);
+  const orders=[current,sorted(1),sorted(-1)];
+  for(let i=0;i<current.length;i++)for(let j=i+1;j<current.length;j++){
+    const order=current.slice();[order[i],order[j]]=[order[j],order[i]];orders.push(order);
+  }
+  const seen=new Set(), units=new Map(occupied.map(u=>[u.card.k,u]));
+  const preference=order=>{
+    let n=0, score=0;
+    for(const id of order){if(unit(units.get(id)))n++;else score-=n*.18;}
+    if(S.phase==='def'){const first=order.find(id=>unit(units.get(id)));if(first!=null)score-=strength(units.get(first))*.025;}
+    return score;
+  };
+  let best=-Infinity, result=current;
+  for(const order of orders){
+    if(seen.has(order.join(',')))continue;seen.add(order.join(','));
+    const b=copyBoard(S,start,97+S.turn), p=b.players[me];
+    let a;
+    for(let i=0;i<current.length&&(a=nextSwap(p,order,legalActions(b)));i++)act(b,a);
+    const score=(rollout(S,b,me,0)+rollout(S,b,me,1))/2+preference(order);
+    if(score>best+.05){best=score;result=order;}
+  }
+  return result;
 }
 
 export function playTurn(S, opts = {}) {
