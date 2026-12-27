@@ -412,7 +412,8 @@ const P = {
     const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'); if (i < 0) return;
     const F = x.me.field, at = F.findLastIndex(Boolean) + 1;
     const c = x.foe.hand[i]; x.foe.hand[i] = null; if (at >= F.length) return;   // 자리가 없으면 카드만 사라짐(원작)
-    F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: true, placedTurn: x.turn };
+    F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: true, placedTurn: x.turn, publicResult: true };
+    x.S.log.push({ e: 'magicMoved', p: x.me.i, fromPlayer: x.foe.i, slot: at, id: c.id, publicResult: true, source: 'U08201' });
   }),
   U08202: defender(x => takeFoe(x, L => L.filter(c => x.card(c).t === 'U').sort((a, b) => x.card(b).lv - x.card(a).lv)[0])),
   U08203: defender(x => { burn1(x); const h = handUnit(x), id = x.idOf('투석기', 'I'); if (h && id) h.gear = id; }),

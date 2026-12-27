@@ -229,7 +229,7 @@ function publicReplayBoard(S){
   return S.players.map(P=>{
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
-      if(P.i===1&&u.kind!=='U'&&!(u.publicResult===true&&u.card.id==='M00015'))return {kind:'hidden',engineSlot};
+      if(P.i===1&&u.kind!=='U'&&u.publicResult!==true)return {kind:'hidden',engineSlot};
       return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u),item:u.item?.id||null};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
