@@ -27,6 +27,14 @@ for(let seed=1;seed<=12;seed++){
   assert.equal(S.phase,'over');games++;
 }
 assert.ok(Object.values(counts).every(n=>n>0),JSON.stringify(counts));
+// Retained rolls stay static; a new opponent can still roll.
+const first={p:0,id:'U1',slot:0,f:[1],rolled:true,stats:[3,0,9]};
+const retained={p:1,id:'U2',slot:0,f:[0,1],rolled:false,stats:[1,2,4]};
+const repeat=replayFrames([{e:'coin',a:first,d:retained},{e:'coin',a:{...first,rolled:false},d:retained}],{});
+assert.deepEqual(repeat.map(v=>v.title),['코인 판정','전투 대치']);
+assert.equal(repeat[0].cards[1].rolled,false);
+assert.equal(repeat[1].ms,650);
+assert.match(repeat[0].info,/유지/);
 // Only activated magic is revealed, not hidden set/destroy or opponent draw/hand.
 const hidden=[{e:'magicSet',p:1,id:'M00001'},{e:'enchantSet',p:1,id:'E00001'},{e:'draw',p:1,n:2,life:-2,ids:['U00581']},{e:'destroy',p:1,id:'M00001',slot:0},{e:'magic',p:1,id:'M00002',slot:0}];
 const f=replayFrames(hidden,cards);assert.deepEqual(f.map(x=>x.kind),['draw','destroy','magic']);

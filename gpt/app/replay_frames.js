@@ -12,7 +12,10 @@ export function replayFrames(events,definitions) {
         if(!phaseLabels[e.phase])continue;
         title=phaseLabels[e.phase];kind='phase-'+e.phase;previousPair=[];break;
       case 'coin':
-        title='코인 판정';cards=[e.a,e.d].filter(Boolean);ms=1300;
+        cards=[e.a,e.d].filter(Boolean);
+        title=cards.some(v=>v.rolled!==false)?'코인 판정':'전투 대치';
+        info=cards.some(v=>v.rolled===false)?'이미 판정한 코인은 이번 턴 유지':'';
+        ms=cards.some(v=>v.rolled!==false&&v.f?.length)?1300:650;
         previousPair=cards;break;
       case 'hit':
         title=e.kind==='counter'?'반격':'공격';

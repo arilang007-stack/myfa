@@ -2,7 +2,7 @@ import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { unitDisplay } from './card_display.js?v=20261227-overlay6';
-import { replayFrames } from './replay_frames.js?v=20261227-combat7';
+import { replayFrames } from './replay_frames.js?v=20261227-coin8';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -431,7 +431,7 @@ function replayCard(v){
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
   if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
   if(v.f){
-    const coins=mk('div','replay-coins');
+    const coins=mk('div','replay-coins'+(v.rolled===false?' retained':' rolling'));
     if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
     v.f.forEach((n,i)=>{
       const c=mk('span','coin '+(n?'heads':'tails'));c.dataset.result=n?'heads':'tails';
@@ -442,6 +442,7 @@ function replayCard(v){
       put(c,disc);put(coins,c);
     });
     put(card,coins);
+    if(v.rolled===false&&v.f.length)put(card,mk('span','muted','이번 턴 판정 유지'));
   }
   return card;
 }

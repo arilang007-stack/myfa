@@ -113,7 +113,7 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
+    for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; delete u.coinUp; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   for (const P of S.players) delete P.left;
@@ -195,7 +195,7 @@ function handExtras(S, u, card) {
   if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }
 
-// 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
+// 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(턴당 한 번 판정한 u.flips) → 전투 중 기술로 생긴 변화(post)
 // (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
 export function stat(u, k, flips = u.flips) {
   let v = u.base[k]; const bs = baseSym(u, k);
@@ -614,13 +614,21 @@ const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
 // Snapshot of public combatants at the event instant; never used to resolve combat.
 const combatView = u => ({ p: u.owner, slot: u.slot, id: u.card.id, stats: ['ap','dp','hp'].map(k => stat(u,k)) });
 function fight(S, A, u, D, d, rate) {
-  u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
-  ev(S, { e: 'coin', a: { ...combatView(u), f: [...u.flips] }, d: { ...combatView(d), f: [...d.flips] } });
-  for (const x of [u, d]) x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
+  // 2026-12-27 사용자: 유닛마다 첫 대치에서만 코인 판정, 다음 턴까지 결과 유지.
+  // 코인이 없는 유닛도 빈 배열로 판정 완료를 기억한다.
+  const verdict = x => {
+    const rolled = !Array.isArray(x.flips);
+    if (rolled) {
+      x.flips = flip(S, x, rate);
+      x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
+    }
+    return { ...combatView(x), f: [...x.flips], rolled };
+  };
+  const a = verdict(u), b = verdict(d);
+  ev(S, { e: 'coin', a, d: b });
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
-  for (const x of [u, d]) delete x.flips;                      // 코인 결과만 지움. 기술 변화는 다음 턴에 원상복구(12-18 사용자)
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
 function strike(S, P, s, Q, t, kind) {
@@ -728,6 +736,7 @@ function soulCost(S) {
     for (const c of P.hand) if (c?.swapBack) restoreSwapCard(c);     // 핸드 유닛과의 교환도 그 턴만(12-23 사용자)
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
+      delete u.flips; // 코인 판정과 전투 피해는 턴 종료 시에만 초기화
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
       if(restoreEpisodeCard(u.card))delete u.handUp;
       clearEquipCost(u);

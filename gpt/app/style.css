@@ -420,7 +420,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* The opposite face is decorative; the engine-supplied result is always the final front face. */
 .replay-coins{gap:5px;min-height:26px;perspective:500px}
 .replay-coins .coin{width:clamp(21px,4.3vw,34px);height:clamp(21px,4.3vw,34px);border:0;background:none;display:block;perspective:300px;color:inherit}
-.coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:arena-coin calc(.98s * var(--anim-fast)) cubic-bezier(.18,.66,.35,1) both}
+.coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.replay-coins.rolling .coin-disc{animation:arena-coin calc(.98s * var(--anim-fast)) cubic-bezier(.18,.66,.35,1) both}
 .coin-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:1px solid #e9c572;font-weight:800;font-size:11px;backface-visibility:hidden;box-shadow:0 0 8px #cda75b66,inset 0 0 0 2px #ffffff22}
 .coin-face.heads{background:radial-gradient(circle at 35% 25%,#fff0b0,#c28a30);color:#2f2515}
 .coin-face.tails{background:radial-gradient(circle at 35% 25%,#a0b5c5,#415568);color:#fff}
