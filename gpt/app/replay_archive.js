@@ -1,4 +1,4 @@
-// Diagnostic archive. Authentication stays in the current page's memory.
+// Diagnostic archive. The optional credential store is separate from replay records.
 const ROOT='https://api.github.com/repos/arilang007-stack/myfa/contents/gpt/replays/';
 export const replayDirectory='https://github.com/arilang007-stack/myfa/tree/chatgpt-engine/gpt/replays';
 const BRANCH='chatgpt-engine', PREFIX='myfa.replay.v1.', LAST=PREFIX+'last';
@@ -14,8 +14,9 @@ const stamp=(S)=>({turn:S.turn,phase:S.phase,winner:S.winner,players:S.players.m
   field:p.field.map(u=>u?{id:u.card?.id,kind:u.kind,lv:u.lv,acted:u.acted}:null),
   grave:p.grave.length
 }))});
-export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>new Date(),makeId=()=>globalThis.crypto.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('-'),onChange=()=>{},revision='20261227-archive28'}={}){
+export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>new Date(),makeId=()=>globalThis.crypto.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('-'),onChange=()=>{},credentialStore=null,revision='20261227-archive29'}={}){
   let token='',current=null,sending=false,last='',message='',storageError=false;
+  let credentialStatus=credentialStore?'loading':'session',generation=0,credentialQueue=Promise.resolve();
   const records=new Map();
   function safe(op){try{return op();}catch{storageError=true;return undefined;}}
   safe(()=>{
@@ -30,7 +31,7 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
       records.set(r.id,r);
     }
   });
-  const state=()=>({connected:!!token,sending,pending:[...records.values()].filter(r=>r.status!=='playing').length,last,message,storageError});
+  const state=()=>({connected:!!token,sending,pending:[...records.values()].filter(r=>r.status!=='playing').length,last,message,storageError,credentialStatus});
   function notify(){onChange(state());}
   const write=r=>{records.set(r.id,r);safe(()=>storage.setItem(PREFIX+r.id,JSON.stringify(r)));notify();};
   const remove=r=>{records.delete(r.id);safe(()=>storage.removeItem(PREFIX+r.id));last=r.id;safe(()=>storage.setItem(LAST,last));notify();};
@@ -81,18 +82,55 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
             if(data.encoding==='base64'&&data.content?.replace(/\s/g,'')===content){remove(r);continue;}
           }
         }
-        if(res.status===401||res.status===403){if(token===auth)token='';failed=true;message='GitHub 인증 또는 Contents 쓰기 권한 확인 필요';break;}
+        if(res.status===401){if(token===auth){token='';forgetCredential();}failed=true;message='GitHub 토큰이 만료되었거나 인증에 실패했습니다. 다시 연결해 주세요.';break;}
+        if(res.status===403){failed=true;message='GitHub 권한 또는 요청 제한 오류 (HTTP 403). 권한 확인 후 다시 보내세요.';break;}
         failed=true;message='GitHub 저장 실패 (HTTP '+res.status+'). 재연결 후 다시 시도하세요.';break;
       }
       if(![...records.values()].some(r=>r.status!=='playing'))message=last?'최근 대전 GitHub 저장 완료':'연결 준비 완료';
     }catch{failed=true;message=storageError?'네트워크 오류. 기기 저장도 실패해 이 탭에만 기록이 남아 있습니다.':'네트워크 오류. 대전 기록은 기기에 보관됩니다.';}
     finally{sending=false;notify();if(!failed&&token&&[...records.values()].some(r=>r.status!=='playing'))void flush();}
   }
+  // Serialize changes so a disconnect cannot leave an earlier save behind.
+  function changeCredential(status,op,success){
+    const g=++generation;
+    credentialStatus=status;notify();
+    credentialQueue=credentialQueue.catch(()=>{}).then(op).then(()=>{
+      if(g!==generation)return;
+      credentialStatus=success;notify();
+    },()=>{
+      if(g!==generation)return;
+      credentialStatus='error';notify();
+    });
+    return credentialQueue;
+  }
+  function forgetCredential(){
+    if(credentialStore)return changeCredential('clearing',()=>credentialStore.clear(),'none');
+    generation++;credentialStatus='none';notify();return Promise.resolve();
+  }
   function connect(value){
     const key=String(value||'').trim();
     if(!key.startsWith('github_pat_')){message='Fine-grained 토큰을 입력해 주세요.';notify();return;}
-    token=key;message='자동 저장 연결 준비 완료';notify();void flush();
+    token=key;message='자동 저장 연결 준비 완료';
+    if(credentialStore)void changeCredential('saving',()=>credentialStore.save(key),'saved');
+    else {generation++;credentialStatus='session';notify();}
+    void flush();
   }
-  function disconnect(){token='';message='GitHub 연결 해제. 대전은 기기에 계속 기록됩니다.';notify();}
-  return {begin,record,finish,connect,disconnect,flush,state};
+  function disconnect(){
+    token='';message='GitHub 연결 해제. 대전은 기기에 계속 기록됩니다.';
+    void forgetCredential();
+  }
+  const ready=(async()=>{
+    if(!credentialStore)return;
+    const g=generation;
+    try{
+      const saved=await credentialStore.load();
+      if(g!==generation)return;
+      if(saved&&typeof saved==='string'&&saved.startsWith('github_pat_')){
+        token=saved;credentialStatus='saved';message='저장된 인증으로 자동 연결';notify();void flush();
+      }else{credentialStatus='none';notify();}
+    }catch{
+      if(g===generation){credentialStatus='error';notify();}
+    }
+  })();
+  return {begin,record,finish,connect,disconnect,flush,state,ready};
 }
