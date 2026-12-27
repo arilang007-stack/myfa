@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards','archive-status','battle-archive-status','archive-token','archive-connect','archive-disconnect','archive-retry','archive-link'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -29,7 +29,20 @@ globalThis.matchMedia=q=>q.includes('prefers-reduced-motion')?{matches:false}:wi
 globalThis.confirm=()=>true;
 let seed=20261226;
 Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(a){a[0]=++seed;return a;}}});
-globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))});
+const replayStorage=new Map(),uploaded=[];
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+  get length(){return replayStorage.size;},key(i){return [...replayStorage.keys()][i];},
+  getItem(k){return replayStorage.get(k)??null;},setItem(k,v){replayStorage.set(k,String(v));},removeItem(k){replayStorage.delete(k);}
+}});
+globalThis.fetch=async(url,options)=>{
+  if(String(url).startsWith('https://api.github.com/repos/arilang007-stack/myfa/contents/gpt/replays/')){
+    assert.equal(options.headers.Authorization,'Bearer github_pat_UI_TEST_ONLY');
+    const data=JSON.parse(options.body);assert.equal(data.branch,'chatgpt-engine');
+    uploaded.push(JSON.parse(Buffer.from(data.content,'base64').toString('utf8')));
+    return {ok:true,status:201};
+  }
+  return {ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))};
+};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
 const {valueOverlay}=await import('./app.js');
@@ -42,6 +55,9 @@ try {
   for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
   assert.equal(nodes.start.disabled,false);
   assert.equal(nodes.deck.children.length,30);
+  nodes['archive-token'].value='github_pat_UI_TEST_ONLY';nodes['archive-connect'].click();
+  assert.equal(nodes['archive-token'].value,'');
+
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
   const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
@@ -227,6 +243,13 @@ try {
     }
     assert.equal(nodes.error.hidden,true,'UI error');assert.equal(nodes.result.hidden,false,'match did not end');assert.ok(details>0);
     assert.equal(nodes.detail.open,false);assert.equal(nodes['combat-replay'].hidden,true);assert.equal(nodes.mine.inert,undefined);
+    for(let i=0;uploaded.length<=idx&&i<100;i++)await delay(5);
+    assert.equal(uploaded.length,idx+1,'completed match uploaded automatically');
+    const saved=uploaded[idx];assert.equal(saved.status,'complete');assert.equal(saved.final.phase,'over');
+    assert.deepEqual(saved.deckNumbers.map(String),[d,o]);assert.ok(saved.actions.length>0);
+    assert.ok(!JSON.stringify([...replayStorage]).includes('github_pat_UI_TEST_ONLY'));
+    assert.ok(!JSON.stringify(saved).includes('github_pat_UI_TEST_ONLY'));
+
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
@@ -234,3 +257,4 @@ try {
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}
+
