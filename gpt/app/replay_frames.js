@@ -40,6 +40,10 @@ export function replayFrames(events,definitions) {
       case 'magic':
         title='마법 발동';info=who(e.p)+' · '+(definitions[e.id]?.n||'마법');
         cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
+      case 'transform':
+        if(!e.publicResult)continue;
+        title='필드 카드 교체';info=who(e.p)+' '+(e.slot+1)+'번 → '+(definitions[e.id]?.n||'카드');
+        cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=850;previousPair=[];break;
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
         cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
