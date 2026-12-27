@@ -46,6 +46,7 @@ try {
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
       if(nodes['combat-replay'].open){
         assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
+        assert.ok(!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(nodes['combat-replay'].dataset.kind),'post-combat popup');
         // Observe the real ordered engine event presentation until the first coin frame.
         if(nodes['replay-title'].textContent==='코인 판정'){
           assert.equal(nodes['replay-cards'].children.length,2);
@@ -57,7 +58,7 @@ try {
           if(!coinSeen){nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 2×');nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 1×');}
           coinSeen++;
         }
-        if(coinSeen||['전투 종료','소울코스트'].includes(nodes['replay-title'].textContent)){
+        if(coinSeen){
           nodes['skip-replay'].click();await delay(10);
           if(coinSeen&&!nodes['combat-replay'].open){
             const toggle=walk(nodes.status,e=>e.dataset.control==='replay')[0];

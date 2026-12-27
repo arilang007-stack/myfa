@@ -3,7 +3,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-stat9';
-import { replayFrames } from './replay_frames.js?v=20261227-coin8';
+import { replayFrames } from './replay_frames.js?v=20261227-replay16';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -418,7 +418,7 @@ function eventText(e) {
   }
 }
 // Replay only public, ordered engine events; no new random rolls or damage calculations.
-const replayPhase = new Set(['enchant','battle','battleEnd','soulCost']);
+const replayPhase = new Set(['enchant','battle']);
 function hasReplay(events){
   return replayEnabled && !!$('combat-replay') && events.some(e=>e.e==='phase'&&replayPhase.has(e.phase));
 }

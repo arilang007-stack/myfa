@@ -1,11 +1,13 @@
 // Public event presentation only. No use of hidden hands/decks, RNG or rule calculations.
-const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작',battleEnd:'전투 종료',soulCost:'소울코스트'};
+const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
 const cardPair=e=>[e.source,e.target].filter(Boolean);
 const same=(a,b)=>a&&b&&a.p===b.p&&a.slot===b.slot&&a.id===b.id;
 export function replayFrames(events,definitions) {
   const output=[];let previousPair=[];
   for(const e of events){
+    // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
+    if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
     let title,info='',cards=[],ms=420,kind=e.e;
     switch(e.e){
       case 'phase':
@@ -43,12 +45,6 @@ export function replayFrames(events,definitions) {
         title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;break;
       case 'statusGone':
         title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;break;
-      case 'upkeep':
-        title='소울 비용';info=who(e.p)+' 유지비 '+e.up+' · 지불 '+e.paid+' · LIFE '+e.life;break;
-      case 'draw':
-        title='핸드 보충';info=who(e.p)+' '+e.n+'장 · LIFE '+e.life;break;
-      case 'end':
-        title=e.winner===0?'승리':e.winner===1?'패배':'무승부';kind='end';ms=650;break;
       default:continue;
     }
     output.push({title,info,cards,ms,kind});

@@ -13,7 +13,10 @@ for(let seed=1;seed<=12;seed++){
   while(S.phase!=='over'&&S.turn<200){
     const before=S.log.length;playTurn(S,{level:'normal'});
     const events=S.log.slice(before),frames=replayFrames(events,S.cards);
-    const selected=events.filter(e=>Object.hasOwn(counts,e.e)),shown=frames.filter(f=>Object.hasOwn(counts,f.kind));
+    const boundary=events.findIndex(e=>e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end');
+    const combat=boundary<0?events:events.slice(0,boundary);
+    const selected=combat.filter(e=>Object.hasOwn(counts,e.e)),shown=frames.filter(f=>Object.hasOwn(counts,f.kind));
+    assert.ok(frames.every(f=>!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(f.kind)));
     assert.deepEqual(shown.map(f=>f.kind),selected.map(e=>e.e),'engine event order');
     for(let i=0;i<selected.length;i++){
       const e=selected[i],f=shown[i];counts[e.e]++;
@@ -37,7 +40,12 @@ assert.equal(repeat[1].ms,650);
 assert.match(repeat[0].info,/유지/);
 // Only activated magic is revealed, not hidden set/destroy or opponent draw/hand.
 const hidden=[{e:'magicSet',p:1,id:'M00001'},{e:'enchantSet',p:1,id:'E00001'},{e:'draw',p:1,n:2,life:-2,ids:['U00581']},{e:'destroy',p:1,id:'M00001',slot:0},{e:'magic',p:1,id:'M00002',slot:0}];
-const f=replayFrames(hidden,cards);assert.deepEqual(f.map(x=>x.kind),['draw','destroy','magic']);
-assert.equal(f[1].cards[0].id,null);assert.equal(f[2].cards[0].id,'M00002');
+const f=replayFrames(hidden,cards);assert.deepEqual(f.map(x=>x.kind),['destroy','magic']);
+assert.equal(f[0].cards[0].id,null);assert.equal(f[1].cards[0].id,'M00002');
 assert.ok(!JSON.stringify(f).includes('M00001')&&!JSON.stringify(f).includes('U00581')&&!JSON.stringify(f).includes('E00001'));
+// Even if upkeep triggers status changes or destroys units, do not reopen the combat dialog.
+const routine=[{e:'phase',phase:'battleEnd'},{e:'statusGone',p:0,slot:0,name:'중독'},{e:'phase',phase:'soulCost'},{e:'upkeep',p:0,up:1,paid:1,life:0},{e:'draw',p:0,n:2,life:-2},{e:'destroy',p:0,slot:0,id:'U00581'},{e:'end',winner:1}];
+assert.deepEqual(replayFrames(routine,cards),[]);
+assert.deepEqual(replayFrames([{e:'phase',phase:'battle'},{e:'direct',p:1,life:-2,source:first},...routine],cards).map(f=>f.kind),['phase-battle','direct']);
+assert.deepEqual(replayFrames([{e:'phase',phase:'battle'},{e:'direct',p:1,life:-2,source:first},{e:'end',winner:0}],cards).map(f=>f.kind),['phase-battle','direct']);
 console.log('PASS',games,'actual-engine matches, ordered events',counts,'hidden information protected');
