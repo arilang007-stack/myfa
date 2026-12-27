@@ -4,7 +4,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-death19';
-import { replayFrames } from './replay_frames.js?v=20261227-wind26';
+import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261227-field27';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -149,7 +149,7 @@ function cardAt(ref) {
   if(ref.zone==='back')return P.back[ref.i];
   if(ref.zone==='enchant'){const e=enchantAt(ref);return visibleEnchant(e)?e.card:null;}
   if(ref.zone==='field') {
-    const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U')?u.card:null;
+    const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U'||(u.publicResult===true&&u.card.id==='M00015'))?u.card:null;
   }
   if(ref.zone==='item')return P.field[ref.i]?.item;
   return null;
@@ -357,7 +357,7 @@ function side(i) {
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;cell.dataset.engineSlot=j;
-    if(i===1&&u&&u.kind!=='U'){
+    if(i===1&&u&&u.kind!=='U'&&!(u.publicResult===true&&u.card.id==='M00015')){
       const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
       put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
     }
@@ -425,7 +425,8 @@ function eventText(e) {
     case 'magicSet':return p+' 마법 배치'+(e.p===0?' · '+card():'');
     case 'enchantSet':return p+' 인챈트 배치'+(e.p===0?' · '+card():'');
     case 'magic':return p+' 마법 발동 · '+card();
-    case 'transform':return e.publicResult?p+' 필드 '+(e.slot+1)+'번 카드 교체 · '+card():null;
+    case 'transform':
+    case 'magicMade':return publicFieldChange(e,S.cards)?.info||null;
     case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
     case 'shadow':return p+' 섀도우 발동';
     case 'hero':return p+' 히어로 발동';
