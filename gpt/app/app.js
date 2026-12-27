@@ -1,3 +1,4 @@
+import { deckNos } from './deck_pool.js';
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
@@ -20,7 +21,7 @@ const btn = (label, fn, cls = '') => {
 };
 const dataUrl = name => new URL('../../engine/data/' + name + '.json', import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
-const deckNos = ['2','4','5','8','20','38','92','96','98','106','108','116','118','119','120','122','123','124','126','128','129','135','137','143','148','150','153','157','159','178'];
+
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};

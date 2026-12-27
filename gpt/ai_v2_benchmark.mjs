@@ -4,14 +4,17 @@ import { fileURLToPath } from 'node:url';
 import { newGame, actor, act, legalActions } from '../engine/game.js';
 import { chooseAction } from './ai_levels.js';
 import { chooseAction as chooseLegacyAction } from './ai_v1.js';
+import { deckNos } from './app/deck_pool.js';
 import { assertState } from '../engine/test/state_audit.mjs';
 const N=+(process.argv[2]||40), level=process.argv[3]||'normal', workers=+(process.argv[4]||4);
 const read=n=>JSON.parse(fs.readFileSync(new URL('../engine/data/'+n+'.json',import.meta.url)));
 const expand=d=>d.cards.flatMap(([id,n])=>Array(n).fill(id));
 function worker(offset){
- const cards=read('cards'),effects=read('effects'),abilities=read('abilities'),decks=read('decks').filter(d=>d.cards.every(([id])=>cards[id]));
+ const cards=read('cards'),effects=read('effects'),abilities=read('abilities'),decks=read('decks').filter(d=>d.cards.every(([id])=>cards[id])&&(!process.env.AI_APP_DECKS||deckNos.includes(String(d.no))));
+ const only=process.env.AI_GAME_IDS?new Set(process.env.AI_GAME_IDS.split(",").map(Number)):null;
  for(let g=offset;g<N;g+=workers){
-  const pair=Math.floor(g/2), a=decks[(pair*37+17)%decks.length], b=pair%2?a:decks[(pair*71+53)%decks.length], improved=g%2, seed=1379000+pair;
+  if(only&&!only.has(g))continue;
+  const pair=Math.floor(g/2), a=process.env.AI_APP_DECKS?decks[pair%decks.length]:decks[(pair*37+17)%decks.length], b=process.env.AI_APP_DECKS?decks[(pair+1+Math.floor(pair/decks.length))%decks.length]:pair%2?a:decks[(pair*71+53)%decks.length], improved=g%2, seed=1379000+pair;
   const r={g,seed,decks:[a.no,b.no],improved,winner:null,turn:0,error:null,predictionErrors:0,stats:[0,1].map(()=>({n:0,ms:0,max:0,swap:0,burn:0,shuffle:0,forced:0})),first:null};
   let S;
   try{

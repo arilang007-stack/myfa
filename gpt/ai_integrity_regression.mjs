@@ -44,3 +44,20 @@ for(const id of ['M00834','M03332']){
   assertState(S);
   console.log('PASS',id,'one replaced terrain');
 }
+// Hand replacement retains the live slot's identity and retires the previous card once.
+{
+  const S=newGame({cards,effects,abilities,decks:[Array(40).fill('I00077'),Array(40).fill('I00077')],seed:2,options:{fixed:true}});
+  for(const P of S.players){P.hand.fill(null);P.grave=[];P.field.fill(null);P.soul={t:99,a:{물:99}};}
+  S.phase='atk';S.attacker=0;
+  S.players[0].hand[0]={id:'U04103',k:S.uid++};act(S,{t:'summon',h:0,slot:0});
+  const old=S.players.map(P=>P.hand[2]={id:'M01441',k:S.uid++});
+  hooks(S).destroy(S.players[0],S.players[0].field[0],'battle');
+  for(const [p,P] of S.players.entries()){
+    assert.equal(P.hand[2].id,'I00828');
+    assert.equal(P.hand[2].k,old[p].k);
+    const retired=P.grave.filter(c=>c.id==='M01441');
+    assert.equal(retired.length,1);
+    assert.notEqual(retired[0].k,old[p].k);
+  }
+  assertState(S);console.log('PASS U04103 hand key and one retired card');
+}
