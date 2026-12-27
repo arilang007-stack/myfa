@@ -708,10 +708,13 @@ function settleZones(S, m) {
   if (m) { soloSkills(m.skills); if (S.castM?.card.id[0] === 'M') for (const P of S.players) for (const u of P.field) if (u?.gsk?.name === '일반공격' && u.gsk.atk && !u.gsk.both && !u.gsk.src && !u.gsk.syn) u.gsk.solo ||= true; }
   if (!m || S.stTick) return; const all = new Set();
   for (const P of S.players) { for (const Z of [P.hand, P.back, P.grave, P.deck]) for (const c of Z) if (c) all.add(c); for (const u of P.field) if (u) { all.add(u.card); if (u.item) all.add(u.item); } for (const st of P.ench) for (const e of st) all.add(e.card); }
+  const keys = new Set([...all].filter(Boolean).map(c => c.k));
   S.players.forEach((P, p) => m.zones[p].forEach((old, z) => { const Z = z ? P.back : P.hand;
     old.forEach((o, i) => { if (!o) return; if (o[0].gone) { delete o[0].gone; return; } const [c, id] = o, now = Z[i];   // gone: 원작에서 삭제하는 카드
       if (all.has(c) ? !(c.id !== id && Z.includes(c)) : !(now && now !== c && !old.some(v => v && v[0] === now) && (!z || Z.length === old.length))) return;
-      swapGrave(S, P).push(c.id === id && !all.has(c) ? c : { id, k: S.uid++, made: c.made }); }); }));
+      // Replacement may retain the live card's key. Retire the old card with a fresh identity.
+      const retired = c.id === id && !all.has(c) ? (keys.has(c.k) ? { ...c, k: S.uid++ } : c) : { id, k: S.uid++, made: c.made };
+      keys.add(retired.k); all.add(retired); swapGrave(S, P).push(retired); }); }));
 }
 // 원작에서 교체된 적 카드가 쓴 사람(아군) 소각장으로 가는 마법
 const SWAP_MINE = new Set('M02722 M02785 M02020 M02408 M02417 M00774 M03336 M03338 M02846 M02900 M02983 M01823 M03801 M03804 M03805 M03806 M03807 M02319 M02323 M01452 M01463 M03712 M03771 M03021 M03105 M03106 M03108 M03110 M03127 M03197 M01152 M03418 M03420 M03438 M03458 M03459 M03461 M03464 M03475 M03478 M00418 M02614 M01924 M02534 M02586 M01006 M01094 M01666 M01689 M03503 M03518 M03535 M03597 M02104 M02172 M00869 M03206 M03274 M03279 M03290'.split(' '));

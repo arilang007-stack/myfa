@@ -799,7 +799,7 @@ P.M02471 = x => {
 P.M00834 = x => {
   const e = x.B.at(-1); if (!e) return; const k = e.kills || 0, fallen = x.A.some(u => x.d(u).n === '타락천사'); x.kill([e]);
   if (fallen) { if (x.me.back[0]) moreSoul(x, x.me.back[0], 1); return; }
-  let n = k; for (const l of [...x.me.back]) if (n > 0 && cd(x, l).lp === 1) { x.me.grave.push({ ...l }); delete l.prodOv; l.id = 'L00069'; n--; }
+  let n = k; for (const l of [...x.me.back]) if (n > 0 && cd(x, l).lp === 1) { delete l.prodOv; l.id = 'L00069'; n--; }
 };
 // 이름이 '아스크긴'인 유닛만
 AFTER.M03312 = (x, old) => { const G = x.me.grave, hide = G.filter(c => cd(x, c).t === 'U' && cd(x, c).n !== '아스크긴'); if (!G.some(c => cd(x, c).t === 'U' && cd(x, c).n === '아스크긴')) { x.me.grave = hide.length ? G.filter(c => !hide.includes(c)) : G; old(x); x.me.grave = G; return; } old(x); };
@@ -815,7 +815,7 @@ P.M03332 = x => {
   const u = x.A[0]; if (!u) return; const land = x.me.back.find(l => l.id === 'L00093'), i = x.me.grave.findLastIndex(c => cd(x, c).t === 'U');
   if (x.d(u).n === '도플갱어' && land && room(x, x.me) > 0) {
     if (i >= 0) { const [c] = x.me.grave.splice(i, 1); x.summonAt(c.id, 'last', { card: c, stun: true }); }
-    x.me.grave.push({ ...land }); delete land.prodOv; land.id = 'L00174'; return;
+    delete land.prodOv; land.id = 'L00174'; return;
   }
   const n = x.up(u) + 1, F = x.me.field.filter(Boolean), k = (sum(x.foe.field.filter(Boolean), v => numOf(v.card)) + sum(F, v => v.lv || 0)) % 6, c = u.card, at = u.slot;
   x.morphTo(u, ['U00164', 'U04211', 'U04212', 'U04213', 'U04214', 'U04215'][k]); if (x.me.field[at] === u) return;
