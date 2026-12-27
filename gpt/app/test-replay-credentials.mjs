@@ -49,3 +49,20 @@ const b=archive();await b.ready;assert.equal(b.state().connected,false);
 // A disconnect racing a save is still final.
 b.connect(sample);b.disconnect();await until(()=>b.state().credentialStatus==='none');assert.equal(encrypted,undefined);
 console.log('PASS: AES-GCM encrypted credential, restore on reload, automatic queued replay upload, expiry, disconnect, and save/disconnect race');
+
+// A browser that acknowledges a write but cannot read the record back must not
+// report that persistent login is successful.
+const lostStore=createReplayCredentials({crypto:webcrypto,records:{get:async()=>undefined,set:async()=>{},clear:async()=>{}}});
+await assert.rejects(lostStore.save(sample),/read-back/);
+const lost=createReplayArchive({storage,credentialStore:lostStore,fetchImpl});
+await lost.ready;await lost.connect(sample);
+assert.equal(lost.state().connected,true);
+assert.equal(lost.state().credentialStatus,'save-error');
+const reopened=createReplayArchive({storage,credentialStore:lostStore,fetchImpl});
+await reopened.ready;assert.equal(reopened.state().connected,false);assert.equal(reopened.state().credentialStatus,'none');
+const blocked=createReplayArchive({storage,credentialStore:{load:async()=>{throw Error('blocked')},save:async()=>{throw Error('blocked')},clear:async()=>{}},fetchImpl});
+await blocked.ready;assert.equal(blocked.state().credentialStatus,'restore-error');await blocked.connect(sample);assert.equal(blocked.state().credentialStatus,'save-error');
+const unsupported=createReplayArchive({storage,credentialStore:null,fetchImpl});
+await unsupported.ready;assert.equal(unsupported.state().credentialStatus,'unsupported');unsupported.connect(sample);assert.equal(unsupported.state().connected,true);
+assert.ok(!JSON.stringify([...local]).includes(sample));
+console.log('PASS: write read-back failure, blocked storage, unsupported storage and no plaintext credential');

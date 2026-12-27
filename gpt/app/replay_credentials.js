@@ -3,11 +3,11 @@
 const DB='myfa-replay-credentials-v1',STORE='credentials',ID='github';
 function indexedRecords(indexedDB){
   const open=()=>new Promise((resolve,reject)=>{
-    const req=indexedDB.open(DB,1);
+    const req=indexedDB.open(DB,1);let blocked=false;
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};
-    req.onsuccess=()=>resolve(req.result);
+    req.onsuccess=()=>{if(blocked)req.result.close();else resolve(req.result);};
     req.onerror=()=>reject(Error('credential database unavailable'));
-    req.onblocked=()=>reject(Error('credential database blocked'));
+    req.onblocked=()=>{blocked=true;reject(Error('credential database blocked'));};
   });
   async function use(mode,op){
     const db=await open();
@@ -24,18 +24,21 @@ export function createReplayCredentials({crypto=globalThis.crypto,indexedDB=glob
   if(!crypto?.subtle||!crypto?.getRandomValues||(!indexedDB&&!records))return null;
   const db=records||indexedRecords(indexedDB),subtle=crypto.subtle;
   const aad=new TextEncoder().encode('myfa-replay:github:v1');
+  async function load(){
+    const r=await db.get();if(!r)return '';
+    if(r.v!==1||!r.key||!r.iv||!r.ciphertext)throw Error('credential data invalid');
+    const bytes=await subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:aad},r.key,r.ciphertext);
+    return new TextDecoder().decode(bytes);
+  }
   return {
-    async load(){
-      const r=await db.get();if(!r)return '';
-      if(r.v!==1||!r.key||!r.iv||!r.ciphertext)throw Error('credential data invalid');
-      const bytes=await subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:aad},r.key,r.ciphertext);
-      return new TextDecoder().decode(bytes);
-    },
+    load,
     async save(token){
       const key=await subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
       const iv=crypto.getRandomValues(new Uint8Array(12));
       const ciphertext=await subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,new TextEncoder().encode(token));
       await db.set({v:1,key,iv,ciphertext});
+      // Verify the committed record can actually be read and decrypted from storage.
+      if(await load()!==token)throw Error('credential read-back failed');
     },
     async clear(){await db.clear();}
   };

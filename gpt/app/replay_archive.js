@@ -16,7 +16,7 @@ const stamp=(S)=>({turn:S.turn,phase:S.phase,winner:S.winner,players:S.players.m
 }))});
 export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>new Date(),makeId=()=>globalThis.crypto.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('-'),onChange=()=>{},credentialStore=null,revision='20261227-archive29'}={}){
   let token='',current=null,sending=false,last='',message='',storageError=false;
-  let credentialStatus=credentialStore?'loading':'session',generation=0,credentialQueue=Promise.resolve();
+  let credentialStatus=credentialStore?'loading':'unsupported',generation=0,credentialQueue=Promise.resolve();
   const records=new Map();
   function safe(op){try{return op();}catch{storageError=true;return undefined;}}
   safe(()=>{
@@ -99,7 +99,7 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
       credentialStatus=success;notify();
     },()=>{
       if(g!==generation)return;
-      credentialStatus='error';notify();
+      credentialStatus=status==='saving'?'save-error':'clear-error';notify();
     });
     return credentialQueue;
   }
@@ -111,9 +111,11 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
     const key=String(value||'').trim();
     if(!key.startsWith('github_pat_')){message='Fine-grained 토큰을 입력해 주세요.';notify();return;}
     token=key;message='자동 저장 연결 준비 완료';
-    if(credentialStore)void changeCredential('saving',()=>credentialStore.save(key),'saved');
-    else {generation++;credentialStatus='session';notify();}
+    let persisted;
+    if(credentialStore)persisted=changeCredential('saving',()=>credentialStore.save(key),'saved');
+    else {generation++;credentialStatus='unsupported';notify();}
     void flush();
+    return persisted;
   }
   function disconnect(){
     token='';message='GitHub 연결 해제. 대전은 기기에 계속 기록됩니다.';
@@ -129,7 +131,7 @@ export function createReplayArchive({storage,fetchImpl=globalThis.fetch,now=()=>
         token=saved;credentialStatus='saved';message='저장된 인증으로 자동 연결';notify();void flush();
       }else{credentialStatus='none';notify();}
     }catch{
-      if(g===generation){credentialStatus='error';notify();}
+      if(g===generation){credentialStatus='restore-error';notify();}
     }
   })();
   return {begin,record,finish,connect,disconnect,flush,state,ready};

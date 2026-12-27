@@ -1,5 +1,5 @@
-import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-archive29';
-import { createReplayCredentials } from './replay_credentials.js?v=20261227-archive29';
+import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
+import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { deckNos } from './deck_pool.js';
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
@@ -43,13 +43,17 @@ function img(id, cls) {
   return i;
 }
 function archiveStatus(v) {
-  const parts=[v.connected?'GitHub 토큰 입력됨':'GitHub 미연결',v.sending?'전송 중':v.pending?'대기 '+v.pending+'판':'대기 없음'];
-  if(v.credentialStatus==='loading')parts.push('자동 연결 확인 중');
-  if(v.credentialStatus==='saving')parts.push('인증 정보 보관 중');
-  if(v.credentialStatus==='saved')parts.push('다음 실행 시 자동 연결');
-  if(v.credentialStatus==='session'&&v.connected)parts.push('이 탭에서만 연결');
+  const label=v.credentialStatus==='loading'?'GitHub 자동 연결 확인 중':v.connected?'GitHub 토큰 입력됨':'GitHub 미연결';
+  const parts=[label,v.sending?'전송 중':v.pending?'대기 '+v.pending+'판':'대기 없음'];
+  if(v.credentialStatus==='saving')parts.push('인증 정보 저장 확인 중 (완료 후 새로고침)');
+  if(v.credentialStatus==='saved')parts.push('토큰 저장 확인 완료 · 다음 실행 시 자동 연결');
+  if(v.credentialStatus==='none'&&!v.connected)parts.push('이 브라우저에 저장된 토큰 없음');
+  if(v.credentialStatus==='unsupported')parts.push(v.connected?'이 탭에서만 연결 · 브라우저 보안 저장 미지원':'브라우저 보안 저장 미지원');
   if(v.credentialStatus==='clearing')parts.push('인증 정보 삭제 중');
-  if(v.credentialStatus==='error')parts.push('인증 정보 보관/삭제 실패. 브라우저 저장 권한을 확인하세요.');
+  if(v.credentialStatus==='save-error')parts.push('토큰 저장 확인 실패 · 이 탭에서만 연결 · 브라우저 저장 권한 확인 필요');
+  if(v.credentialStatus==='restore-error')parts.push('저장된 인증 읽기 실패 · 브라우저 저장 권한 확인 필요');
+  if(v.credentialStatus==='clear-error')parts.push('인증 삭제 실패 · 다시 연결 해제를 눌러 주세요.');
+  const connectButton=$('archive-connect');if(connectButton)connectButton.disabled=['loading','saving','clearing'].includes(v.credentialStatus);
   if(v.last)parts.push('최근 저장 완료');
   if(v.message)parts.push(v.message);
   if(v.storageError)parts.push('기기 저장 공간 또는 권한 확인 필요');
@@ -59,7 +63,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-steal31'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-credentials32'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
