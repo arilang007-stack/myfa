@@ -130,7 +130,14 @@ try {
           const panel=walk(card,e=>e.className==='unit-values');
           assert.equal(panel.length,1);
           assert.equal(Number(panel[0].dataset.digits),Math.max(...numbers.map(e=>e.textContent.length)));
-          assert.match(walk(card,e=>e.className==='unit-badge kills')[0].textContent,/^킬 \d+$/);
+          const kill=walk(card,e=>e.className==='unit-kill-marker');
+          assert.equal(kill.length,1);assert.match(kill[0].textContent,/^킬 \d+$/);
+          assert.equal(walk(card,e=>e.className==='unit-badges').flatMap(e=>walk(e,v=>v.className==='unit-kill-marker')).length,0);
+          for(const cell of numbers){
+            assert.deepEqual(cell.children.map(e=>e.className),['unit-symbol','unit-number']);
+            assert.match(cell.children[0].textContent,/^[▲▼★]?$/);
+            assert.match(cell.children[1].textContent,/^-?\d+$/);
+          }
           assert.equal(walk(card,e=>e.className==='stats').length,0);
           for(const e of numbers)assert.match(e.textContent,/^[▲▼★]?-?\d+$/);
         }

@@ -30,6 +30,14 @@ const phoenix=H.summon(P,'U06613',1,{});
 assert.equal(unitDisplay(phoenix).stats[0].symbol,'▼');
 assert.equal(unitDisplay(phoenix).stats[0].value,4);
 phoenix.flips=[1];assert.equal(unitDisplay(phoenix).stats[0].value,3);
+// Screenshot card (A rank) has the DP symbol ▲ with zero, not a separate stat.
+const split=H.summon(P,'U05062',2,{});
+assert.deepEqual(unitDisplay(split).stats.map(x=>[x.symbol||'',x.value]),[['',2],['▲',0],['',5]]);
+// The column geometry must not depend on the character count.
+const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
+assert.match(css,/\.unit-values\{[^}]*width:13\.5%/);
+assert.doesNotMatch(css,/\.unit-values(?:\[data-digits|:not\(\[data-digits)/);
+assert.match(css,/\.unit-kill-marker\{[^}]*left:60%;top:58%/);
 // One actual engine kill, not a UI-maintained counter.
 const target=H.summon(S.players[1],'U00581',0,{});
 u.mods.push({s:'ap',d:100,until:'turn'});

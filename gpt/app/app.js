@@ -173,8 +173,14 @@ function valueOverlay(view) {
   values.dataset.digits=String(Math.max(...view.stats.map(v=>((v.symbol||'')+v.value).length)));
   for(const v of view.stats){
     const display=(v.symbol||'')+v.value;
-    const cell=mk('span','unit-value '+v.tone,display);
+    const cell=mk('span','unit-value '+v.tone);
     cell.dataset.stat=v.key;cell.dataset.digits=String(display.length);
+    // Reserve the same symbol column for every row, even when there is no symbol.
+    const symbol=mk('span','unit-symbol',v.symbol||'');
+    const number=mk('span','unit-number',v.value);
+    number.dataset.digits=String(String(v.value).length);
+    symbol.setAttribute('aria-hidden','true');number.setAttribute('aria-hidden','true');
+    put(cell,symbol,number);
     cell.setAttribute('aria-label',v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':''));
     put(values,cell);
   }
@@ -185,9 +191,9 @@ function overlayFace(c,view,cls='art') {
   put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
   const badges=mk('span','unit-badges');
   if(view.kills!=null){
-    const kill=mk('span','unit-badge kills','킬 '+view.kills);
+    const kill=mk('span','unit-kill-marker','킬 '+view.kills);
     kill.setAttribute('aria-label','킬 수 '+view.kills);
-    kill.setAttribute('title','이 유닛의 킬 수 '+view.kills);put(badges,kill);
+    kill.setAttribute('title','이 유닛의 킬 수 '+view.kills);put(frame,kill);
   }
   if(view.hasUp)put(badges,mk('span','unit-badge gain','▲'));
   if(view.hasDown)put(badges,mk('span','unit-badge loss','▼'));
