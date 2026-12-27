@@ -2,8 +2,8 @@ import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay } from './card_display.js?v=20261227-stat9';
-import { replayFrames } from './replay_frames.js?v=20261227-inline18';
+import { unitDisplay } from './card_display.js?v=20261227-death19';
+import { replayFrames } from './replay_frames.js?v=20261227-death19';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -85,7 +85,7 @@ async function humanAction(a) {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
     swapSource=null;
-    const id=gameId, events=act(S,a);
+    const id=gameId, events=act(S,a,{captureReplay:replayEnabled&&a.t==='ready'&&S.phase==='def'});
     if (hasReplay(events)) { busy=true; await playReplay(events,id); }
     if(id!==gameId)return; busy=false; render(); runAI(id);
   } catch(e) { error(e); }
@@ -99,7 +99,7 @@ async function runAI(id) {
       if (id !== gameId) return;
       const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
-      const events=act(S,a);
+      const events=act(S,a,{captureReplay:replayEnabled&&a.t==='ready'&&S.phase==='def'});
       if(hasReplay(events)) await playReplay(events,id);
       if(id!==gameId)return; render();
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
@@ -279,7 +279,7 @@ function cardTile(ref,c,u=null) {
   if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
   p.setAttribute('aria-label',name(c.id)+' 카드 정보');
   p.dataset.cardType=S.cards[c.id]?.t||'';
-  if(ref.zone==='field')p.dataset.publicCard=c.id;
+  if(ref.zone==='field'){p.dataset.publicCard=c.id;p.dataset.publicKey=String(c.k);}
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
   const view=unitDisplay(u);
@@ -351,7 +351,7 @@ function side(i) {
   const fieldTitle=rowTitle(inRail?(i?'상대 전투 필드':'내 전투 필드'):'전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
-    const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;
+    const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;cell.dataset.engineSlot=j;
     if(i===1&&u&&u.kind!=='U'){
       const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
       put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
@@ -451,12 +451,63 @@ function replaySource(v){
   const panel=$((v.field??v.p)===1?'enemy':'mine');
   const field=Array.from(panel.children).find(el=>el.className==='field');
   if(!field||v.slot==null)return {};
-  const at=field.children[v.slot];
-  if(v.field!=null)return {origin:at};
+  if(v.field!=null)return {origin:field.children[v.slot]}; // Enchants stay attached to their physical slot.
+  const at=Array.from(field.children).find(el=>Number(el.dataset.engineSlot)===v.slot)||field.children[v.slot];
   const tile=at?.children[0];
   if(tile&&(v.id&&tile.dataset.publicCard===v.id||!v.id&&tile.className.includes('field-hidden')||v.action==='cast'&&tile.className.includes('field-hidden')))return {origin:tile,dim:tile};
   const visible=v.id&&Array.from(field.children).map(el=>el.children[0]).find(el=>el?.dataset.publicCard===v.id);
   return visible?{origin:visible,dim:visible}:{origin:at};
+}
+// Redraw only the public field and grave counter from the engine's event-time snapshot.
+// Actions remain blocked until the actual act() result is rendered.
+function showReplayBoard(board){
+  if(!board)return;
+  for(const P of board){
+    const panel=$(P.p?'enemy':'mine');
+    const row=Array.from(panel.children).find(el=>el.className==='field');
+    const back=Array.from(panel.children).find(el=>el.className==='back-row');
+    if(back?.children[0]){
+      const grave=back.children[0];grave.children[1].textContent=P.grave+'장';
+      grave.setAttribute('aria-label',(P.p?'상대':'내')+' 소각장 '+P.grave+'장');
+    }
+    if(!row)continue;
+    const old=new Map(Array.from(row.children).map(c=>c.children[0]).filter(t=>t?.dataset.publicKey!=null).map(t=>[t.dataset.publicKey,t.getBoundingClientRect?.()]));
+    const cells=P.field.map((u,j)=>{
+      const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;cell.dataset.engineSlot=u?.engineSlot??-1;
+      if(u?.kind==='hidden'){
+        const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
+        put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
+      }else{
+        const tile=mk('button','card'+(u?'':' empty'));tile.type='button';
+        tile.dataset.zone='field';tile.dataset.index=j;tile.dataset.player=P.p;
+        if(u){
+          tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';
+          put(tile,u.view?overlayFace({id:u.id},u.view):img(u.id,'art'));
+        }else put(tile,mk('span','',j+1));
+        put(cell,tile);
+        if(u?.item){const item=mk('div','attached-item');put(item,img(u.item,'item-art'),mk('span','',name(u.item)));put(cell,item);}
+      }
+      const ench=P.ench[j]||[];
+      if(ench.length){
+        const stack=mk('div','enchant-stack'),cards=mk('div','enchant-cards');
+        put(stack,mk('span','enchant',(j+1)+'번 · 인챈트 '+ench.length));
+        for(const e of ench){
+          const tile=mk('div','enchant-card'+(e.id?'':' enchant-hidden'));
+          if(e.id)put(tile,img(e.id,'enchant-art'),mk('span','enchant-name',name(e.id)));
+          else put(tile,mk('span','back enchant-back','◆'));
+          put(cards,tile);
+        }
+        put(stack,cards);put(cell,stack);
+      }
+      return cell;
+    });
+    row.replaceChildren(...cells);
+    if(!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)for(const cell of cells){
+      const tile=cell.children[0],before=old.get(tile.dataset.publicKey),after=tile.getBoundingClientRect?.();
+      if(!before||!after||!tile.animate||Math.abs(before.left-after.left)<1)continue;
+      tile.animate([{transform:'translateX('+(before.left-after.left)+'px)'},{transform:'none'}],{duration:180/replaySpeed,easing:'ease-out'});
+    }
+  }
 }
 let replaySources=[];
 function clearReplaySources(){
@@ -520,21 +571,26 @@ async function playReplay(events,id){
       stage.dataset.kind=f.kind;stage.dataset.speed=replaySpeed;
       $('replay-title').textContent=f.title;$('replay-info').textContent=f.info;
       $('replay-progress').textContent=(index+1)+' / '+frames.length;
+      // For a destroyed unit, capture its old position before replacing the field.
+      // The grave/compacted field is rendered immediately, even while its death animation plays.
+      const removed=f.kind==='destroy';
+      const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
+      showReplayBoard(f.board);
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
         const key=[v.p,v.slot,v.id].join(':');
-        const {origin,dim}=replaySource(v);
+        const {origin,dim}=removed?{}:replaySource(v);
         const el=mk('div','replay-actor');el.dataset.player=v.p;
         put(el,replayCard(v));if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
-        return {el,key,origin};
+        return {el,key,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       if(actors.length&&!focused){stage.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});focused=true;}
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
-      for(const {el,key,origin} of actors){
-        if(previous.has(key)||!origin?.getBoundingClientRect||!el.animate||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)continue;
-        const a=origin.getBoundingClientRect(),b=el.getBoundingClientRect();
+      for(const {el,key,origin,oldRect} of actors){
+        if(previous.has(key)||(!oldRect&&!origin?.getBoundingClientRect)||!el.animate||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)continue;
+        const a=oldRect||origin.getBoundingClientRect(),b=el.getBoundingClientRect();
         if(!a.width||!b.width||!b.height)continue;
         const x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2;
         const scale=Math.max(.35,Math.min(1.4,a.width/b.width));

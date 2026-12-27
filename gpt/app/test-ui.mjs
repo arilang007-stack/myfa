@@ -14,7 +14,7 @@ class El {
   removeAttribute(k){delete this[k];}
   click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
   getBoundingClientRect(){return {left:this.dataset.player==='1'?180:20,top:this.className==='replay-actor'?220:100,width:80,height:115};}
-  animate(frames,options){assert.match(frames[0].transform,/^translate\(/);assert.ok(options.duration>0);flightCount++;}
+  animate(frames,options){assert.match(frames[0].transform,/^translate(?:X)?\(/);assert.ok(options.duration>0);flightCount++;}
   showModal(){this.open=true;this.mode="modal";}
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
@@ -39,7 +39,7 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;const zoomModes=new Set();let fieldZoomChecked=false;
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
@@ -51,6 +51,22 @@ try {
         assert.equal(nodes['combat-replay'].open,undefined,'no modal replay');assert.equal(nodes.battle.dataset.replaying,'1');assert.equal(nodes.mine.inert,'');
         assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
         assert.ok(!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(nodes['combat-replay'].dataset.kind),'post-combat popup');
+        const frame=nodes['replay-progress'].textContent;
+        const board=[nodes.mine,nodes.enemy].map(panel=>{
+          const row=panel.children.find(e=>e.className==='field');
+          const field=row.children.map(c=>c.children[0]);
+          const occupied=field.filter(c=>!c.className.includes('empty'));
+          assert.ok(!field.slice(occupied.length).some(c=>!c.className.includes('empty')),'replay field must stay compact');
+          const grave=panel.children.find(e=>e.className==='back-row').children[0].children[1].textContent;
+          return {keys:occupied.map(c=>c.dataset.publicKey).filter(k=>k!=null),grave:parseInt(grave,10)};
+        });
+        if(frame!==lastReplayFrame){
+          if(nodes['combat-replay'].dataset.kind==='destroy'&&lastReplayBoard&&!deathChecked){
+            const p=Number(nodes['replay-cards'].children[0].dataset.player);
+            if(board[p].grave>lastReplayBoard[p].grave&&lastReplayBoard[p].keys.some(k=>!board[p].keys.includes(k)))deathChecked=true;
+          }
+          lastReplayFrame=frame;lastReplayBoard=board;
+        }
         // Observe the real ordered engine event presentation until the first coin frame.
         if(nodes['replay-title'].textContent==='코인 판정'){
           assert.equal(nodes['replay-cards'].children.length,2);
@@ -63,7 +79,7 @@ try {
           if(!coinSeen){nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 2×');nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 1×');}
           coinSeen++;
         }
-        if(coinSeen){
+        if(coinSeen&&deathChecked){
           nodes['skip-replay'].click();await delay(10);
           if(coinSeen&&nodes['combat-replay'].hidden){
             const toggle=walk(nodes.status,e=>e.dataset.control==='replay')[0];
@@ -72,6 +88,7 @@ try {
         }
         replayChecks++;await delay(10);continue;
       }
+      lastReplayFrame=null;lastReplayBoard=null;
       if(!action(nodes['turn-actions'],'ready')){await delay(10);assert.ok(++waits<20000,'AI did not return');continue;}
       const role=walk(nodes.status,e=>e.className.startsWith('turn-role '))[0];
       assert.ok(['내 공격턴','내 방어턴'].includes(role.textContent));roleSeen.add(role.textContent);
@@ -208,7 +225,7 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.ok(flightCount>0,'no field-to-clash animation');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.ok(flightCount>0,'no field-to-clash animation');assert.ok(deathChecked,'no immediate death/grave update observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}

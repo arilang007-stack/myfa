@@ -47,7 +47,7 @@ export function replayFrames(events,definitions) {
         title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;break;
       default:continue;
     }
-    output.push({title,info,cards,ms,kind});
+    output.push({title,info,cards,ms,kind,board:e.board});
   }
   return output;
 }

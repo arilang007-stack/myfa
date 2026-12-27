@@ -211,6 +211,33 @@ export function stat(u, k, flips = u.flips) {
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
+export function publicUnitDisplay(u) {
+  if(u?.kind!=='U')return null;
+  const stats=['ap','dp','hp'].map(key=>{
+    const value=stat(u,key), base=u.base[key], delta=value-base;
+    return {key,value,base,delta,symbol:symOf(u,key),tone:delta>0?'up':delta<0?'down':'same'};
+  });
+  const statuses=(u.st||[]).filter(s=>s.name).map(s=>({name:s.name,left:Number.isFinite(s.left)&&s.left>0?s.left:null}));
+  if(u.noAbility&&!statuses.some(s=>s.name==='능력 제거'))statuses.push({name:'능력 제거',left:null});
+  if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
+  return {stats,statuses,kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+}
+
+// Presentation-only compact order. X is a destroyed card's temporary resolution
+// placeholder, not a living field card. Never move engine slots or slot-bound enchants here.
+function publicReplayBoard(S){
+  return S.players.map(P=>{
+    let field=P.field.map((u,engineSlot)=>{
+      if(!u||u.kind==='X'||u.dead)return null;
+      if(P.i===1&&u.kind!=='U')return {kind:'hidden',engineSlot};
+      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u),item:u.item?.id||null};
+    });
+    if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
+    return {p:P.i,field,grave:P.grave.length,ench:P.ench.map(stack=>stack.map(e=>({
+      owner:e.owner,id:e.owner===0||e.open===true?e.card.id:null
+    })))};
+  });
+}
 function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라가지 않음, ★ 안 변함
   if (sym === '★') return oldV;
   if (sym === '▲' && newV < oldV) return oldV;
@@ -298,7 +325,20 @@ function openPlacementSlot(S, P) {
     if (P.field[i]) P.field[i].slot = i;
   }
 }
-export function act(S, a) {
+// Optional, ephemeral public replay snapshots. The engine still executes each action once.
+// Capture direct log pushes from custom effects too, and restore the log method afterwards.
+export function act(S, a, {captureReplay=false}={}) {
+  if(!captureReplay)return act0(S,a);
+  const log=S.log, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map();
+  Object.defineProperty(log,'push',{configurable:true,writable:true,value:function(...events){
+    const n=push.apply(this,events), board=publicReplayBoard(S);
+    for(const e of events)captured.set(e,board);
+    return n;
+  }});
+  try{return act0(S,a).map(e=>captured.has(e)?{...e,board:captured.get(e)}:e);}
+  finally{if(previous)Object.defineProperty(log,'push',previous);else delete log.push;}
+}
+function act0(S, a) {
   const from = S.log.length;
   const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]), ...(P.hand[a.h].lpOv != null && { lp: P.hand[a.h].lpOv }) } : null;
   const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k && x.to === a.to);
