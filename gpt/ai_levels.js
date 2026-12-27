@@ -144,12 +144,19 @@ export function chooseAction(S, options = {}) {
   const P=S.players[actor(S)], actions=legalActions(S);
   const key=formationKey(S,P), cached=formations.get(S);
   if(cached?.key===key)return nextSwap(P,cached.order,actions)||ready;
+  const early=resourceChoice(S,P,actions);
+  if(early)return early;
   const greedy=chooseLegacyAction(S,options);
-  if (greedy.t==='terrain'||greedy.t==='shuffle')return greedy;
+  if (greedy.t==='shuffle' && P.life>5 && P.deck.length>2)return greedy;
+  if (greedy.t==='shuffle')return ready;
+  if (!actions.some(a=>a.t==='swap'?a.slot!=null:!['ready','shuffle','burn'].includes(a.t))
+      && (P.life<=5 || P.hand.filter(Boolean).length<6 || P.back.length<5))return ready;
   try {
     return safeSimulation(S,()=>{
       const a=level==='normal' ? tacticalChoice(S,P,greedy) : greedy;
       if(a.t!=='ready')return a;
+      const burn=discardChoice(S,P,actions);
+      if(burn)return burn;
       const order=formationOrder(S,P,actions);
       formations.set(S,{key,order});
       return nextSwap(P,order,actions)||ready;
@@ -159,6 +166,47 @@ export function chooseAction(S, options = {}) {
     return greedy;
   }
 }
+// 자원 정책에는 내 핸드와 공개된 필드·지형·장수만 쓴다.
+function resourceChoice(S,P,actions){
+  const terrain=actions.filter(a=>a.t==='terrain');
+  const hand=P.hand.filter(Boolean), income=prod(S,P);
+  if(terrain.length){
+    const demand={};
+    for(const c of hand){
+      const d=S.cards[c.id];
+      if(d.t==='L')continue;
+      for(const [k,n] of Object.entries((c.costOv||d.cost)?.a||{}))
+        demand[k]=Math.max(demand[k]||0,n-(P.soul.a[k]||0));
+    }
+    const rating=a=>{
+      const c=P.hand[a.h],d=S.cards[c.id],pr=c.prodOv||d.prod;
+      let value=pr?.t||0;
+      for(const [k,n] of Object.entries(pr?.a||{}))value+=.8*Math.min(n,demand[k]||0);
+      return value-.06*(c.lpOv??d.lp??0)-.15*((c.costOv||d.cost)?.t||0);
+    };
+    return terrain.sort((a,b)=>rating(b)-rating(a))[0];
+  }
+  const shuffle=actions.find(a=>a.t==='shuffle');
+  if(shuffle && P.life>9 && hand.length===6 && P.deck.length>=8 && income<5 &&
+     !hand.some(c=>S.cards[c.id].t==='L') && !actions.some(a=>a.t==='summon'&&income>=3))
+    return shuffle;
+}
+
+// 핸드가 이미 비었으면 추가 보충 비용을 감수하지 않는다.
+// 초과 지형이나 당장 쓸 곳 없는 중복 장비 한 장만 교체한다.
+function discardChoice(S,P,actions){
+  if(P.life<=5||P.deck.length<5||P.hand.filter(Boolean).length!==6||P.back.length<5)return null;
+  const burns=actions.filter(a=>a.t==='burn');
+  const surplus=burns.filter(a=>S.cards[P.hand[a.h].id].t==='L');
+  if(P.back.length>=S.opt.backfield || (prod(S,P)>=8&&surplus.length>=3))
+    return surplus.find(a=>!S.effects?.[P.hand[a.h].id]?.length);
+  if(!P.field.some(unit)&&!P.hand.some(c=>S.cards[c.id].t==='U')){
+    const items=burns.filter(a=>S.cards[P.hand[a.h].id].t==='I');
+    if(items.length>=2)return items.find(a=>!S.effects?.[P.hand[a.h].id]?.some(r=>r[0]==='on_discard'));
+  }
+  return null;
+}
+
 function safeSimulation(S,fn) {
   const saved=[S.cards,S.effects].filter(Boolean).map(db=>[
     db,new Map(Object.keys(db).filter(k=>k.startsWith('T_')).map(k=>[k,db[k]]))
@@ -263,10 +311,10 @@ function publicBoard(S, me) {
     const mine=p.i===me;
     return {i:p.i,life:p.life,lp:p.lp,back:p.back,grave:mine?p.grave:[],
       field:p.field.map(u=>mine||unit(u)?u:null),
-      hand:mine?p.hand:Array.from({length:6},dummy),
-      deck:Array.from({length:10},dummy),deck0:50,
-      ench:p.field.map(()=>[]),soul:mine?p.soul:{a:{},t:0},
-      nextSoul:{a:{},t:0},shuffled:true,placed:true,hero:mine?p.hero:[]};
+      hand:mine?p.hand:Array.from({length:p.hand.length},(_,i)=>i<p.hand.filter(Boolean).length?dummy():null),
+      deck:Array.from({length:p.deck.length},dummy),deck0:p.deck0,
+      ench:p.ench.map(stack=>stack.filter(e=>e.owner===me)),soul:mine?p.soul:{a:{},t:0},
+      nextSoul:mine?p.nextSoul:{a:{},t:0},shuffled:true,placed:true,hero:mine?p.hero:[]};
   });
   return {players,uid,turn:S.turn,phase:S.phase,attacker:S.attacker,winner:null};
 }
@@ -278,6 +326,9 @@ function copyBoard(S,b,seed) {
 const prod=(S,p)=>p.back.reduce((n,c)=>n+((c.prodOv||S.cards[c.id].prod)?.t||0),0);
 function scoreSide(S,p) {
   let score=p.life, income=prod(S,p);
+  const upkeep=p.field.filter(unit).reduce((n,u)=>n+upkeepOf(S,u),0);
+  score-=Math.max(0,upkeep-income)*1.8;
+  if(p.life<=5)score-=(6-p.life)*1.5;
   for (const u of p.field) if(unit(u)) {
     const read=k=>(stat(u,k,[])+stat(u,k,[1,1,1,1,1]))/2;
     score+=1.5+u.lv*.88+.62*Math.min(13,read('ap'))+.22*Math.min(16,read('hp')+read('dp'))-.42*upkeepOf(S,u);
