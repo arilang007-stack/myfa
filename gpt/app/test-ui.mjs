@@ -54,7 +54,10 @@ assert.match(sample.children[1]['aria-label'],/^DP -1/);
 try {
   for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
   assert.equal(nodes.start.disabled,false);
-  assert.equal(nodes.deck.children.length,30);
+  assert.equal(nodes.deck.children.length,52);
+  assert.equal(nodes.opponent.children.length,52);
+  assert.equal(nodes.deck.children.filter(e=>e.textContent.includes('[노말]')).length,22);
+  assert.equal(nodes.deck.children.filter(e=>e.textContent.includes('[천포]')).length,30);
   nodes['archive-token'].value='github_pat_UI_TEST_ONLY';nodes['archive-connect'].click();
   assert.equal(nodes['archive-token'].value,'');
 
@@ -62,7 +65,7 @@ try {
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
   const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
-  const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
+  const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard'],['11','16','normal']];
   for(const [idx,[d,o,level]] of matches.entries()){
     wide.matches=idx===1;
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
@@ -247,7 +250,7 @@ try {
     assert.ok(exit,'completed match must show an active exit button');
     assert.equal(exit.textContent,'대전 종료');assert.ok(!exit.disabled);
     assert.equal(nodes.result.children.at(-1).textContent,'대기 화면으로');
-    const exitButton=[exit,nodes.result.children.at(-1),nodes.restart][idx];
+    const exitButton=[exit,nodes.result.children.at(-1),nodes.restart][idx%3];
     exitButton.click();assert.equal(nodes.setup.hidden,false);assert.equal(nodes.battle.hidden,true);
     for(let i=0;uploaded.length<=idx&&i<100;i++)await delay(5);
     assert.equal(uploaded.length,idx+1,'completed match uploaded automatically');

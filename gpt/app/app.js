@@ -1,6 +1,6 @@
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
-import { deckNos } from './deck_pool.js';
+import { selectTestDecks } from './deck_pool.js?v=20261227-normal34';
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
@@ -63,7 +63,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-fieldburn33'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-normal34'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -94,14 +94,14 @@ async function load() {
       fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();})
     ]);
     baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes;
-    decks = deckNos.map(no => ds.find(d => String(d.no) === no)).filter(d => d && d.cards.every(([id]) => cards[id]));
+    decks = selectTestDecks(ds,cards);
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
     for (const id of ['deck','opponent']) {
-      for (const d of decks) { const o = mk('option', '', d.no + ' · ' + d.name); o.value = d.no; $(id).append(o); }
+      for (const d of decks) { const o = mk('option', '', d.no + ' · [' + d.rule + '] ' + d.name); o.value = d.no; $(id).append(o); }
       $(id).disabled = false;
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
-    $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱을 준비했습니다.';
+    $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
 }
 function start() {
