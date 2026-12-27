@@ -291,6 +291,11 @@ export function legalActions(S) {
   // 준비 단계에 점유된 두 필드 칸의 카드만 맞바꿈. 인챈트는 칸에 남는다.
   for (let slot = 0; slot < P.field.length; slot++) for (let to = slot + 1; to < P.field.length; to++)
     if (P.field[slot] && P.field[to]) out.push({ t: 'swap', slot, to });
+  // 사용자 확인: 자기 준비 단계에서 전투 필드와 백필드의 카드도 임의 소각 가능.
+  if(['atk','def'].includes(S.phase)){
+    P.field.forEach((u,slot)=>{if(u&&['U','M'].includes(u.kind)&&!u.dead)out.push({t:'burnField',slot});});
+    P.back.forEach((c,slot)=>{if(c)out.push({t:'burnTerrain',slot});});
+  }
   P.hand.forEach((c, h) => {
     if (!c) return;
     const cd = { ...Ct(S, c), cost: costOf(S, c), ...(c.lpOv != null && { lp: c.lpOv }) };
@@ -367,6 +372,21 @@ function act0(S, a) {
         for (const k of Object.keys(cd.cost.a)) { P.soul.a[k] = (P.soul.a[k] || 0) + 1; P.soul.t += 1; }
       ev(S, { e: 'burn', p: P.i, id: c.id });
       runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
+    }
+    case 'burnField': {
+      // 임의 소각은 전투 파괴나 핸드 소각 효과가 아니다.
+      const u=P.field[a.slot];P.field[a.slot]=null;P.placed=true;u.dead=true;
+      if(u.kind==='U'){u.card.gk=u.kills||0;u.card.gst=!!u.st?.length;}
+      P.grave.push(u.card);
+      if(u.item){P.grave.push(u.item);ev(S,{e:'itemGone',p:P.i,id:u.item.id});}
+      ev(S,{e:'burnField',p:P.i,id:u.card.id,slot:a.slot});
+      compact(S);synergy(S,hooks(S));break;
+    }
+    case 'burnTerrain': {
+      // 기존 지형 제거와 같이 이미 생성한 소울/지불한 비용은 환불·회수하지 않는다.
+      const [c]=P.back.splice(a.slot,1);P.grave.push(c);P.placed=true;
+      ev(S,{e:'burnTerrain',p:P.i,id:c.id,slot:a.slot});
+      synergy(S,hooks(S));break;
     }
     case 'terrain': {
       const before = P.soul.t;
