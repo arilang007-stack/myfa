@@ -37,7 +37,8 @@ assert.deepEqual(unitDisplay(split).stats.map(x=>[x.symbol||'',x.value]),[['',2]
 const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
 assert.match(css,/\.unit-values\{[^}]*width:13\.5%/);
 assert.doesNotMatch(css,/\.unit-values(?:\[data-digits|:not\(\[data-digits)/);
-assert.match(css,/\.unit-kill-marker\{[^}]*left:60%;bottom:2%/);
+assert.match(css,/\.unit-kill-marker\{[^}]*left:66%;bottom:2%/);
+assert.match(css,/\.unit-kill-marker\{[^}]*font-size:clamp\(4px,5cqw,10px\)/);
 assert.match(css,/\.unit-badge\{[^}]*font-size:clamp\(6px,8cqw,13px\)/);
 // One actual engine kill, not a UI-maintained counter.
 const target=H.summon(S.players[1],'U00581',0,{});
