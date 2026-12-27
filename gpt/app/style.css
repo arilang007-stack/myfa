@@ -496,3 +496,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(min-width:640px) and (min-aspect-ratio:4/5){
   #battle[data-replaying="1"] .battle-tools{grid-row:2/span 3}
 }
+
+/* Archive settings use the setup screen, keeping the playing field unchanged. */
+.archive-settings {margin-top:1rem;padding:.7rem;border:1px solid #61758b;border-radius:.5rem;}
+.archive-settings summary {cursor:pointer;font-weight:600;}
+.archive-settings input {box-sizing:border-box;display:block;width:100%;margin:.35rem 0 .55rem;}
+.archive-buttons {display:flex;flex-wrap:wrap;gap:.4rem;}
+.archive-note,#archive-status {font-size:.82rem;line-height:1.45;overflow-wrap:anywhere;}
