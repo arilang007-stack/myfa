@@ -61,8 +61,8 @@ assert.equal(interrupted.status,'interrupted');assert.equal(interrupted.actions.
 // Server saved the file, but the response disappeared: retry recognizes the same file.
 S=fresh();a.begin(meta,S);mode='lost';ready(a,S);ready(a,S);await idle(a);pending(a,1);
 await a.flush();pending(a,0);assert.equal(files.size,3);
-// Unauthorized upload keeps the record and clears the credential.
-S=fresh();a.begin(meta,S);mode='denied';ready(a,S);ready(a,S);await idle(a);pending(a,1);assert.equal(a.state().connected,false);
+// A forbidden request keeps the record and credential for retry.
+S=fresh();a.begin(meta,S);mode='denied';ready(a,S);ready(a,S);await idle(a);pending(a,1);assert.equal(a.state().connected,true);
 mode='ok';a.connect(mockToken);await idle(a);pending(a,0);assert.equal(files.size,4);
 assert.ok([...files.values()].every(s=>!Buffer.from(s,'base64').toString().includes(mockToken)));
 console.log('PASS: completed, interrupted, offline retry, duplicate response loss, authorization retry, exact engine replay; token not persisted');
