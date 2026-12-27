@@ -503,3 +503,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .archive-settings input {box-sizing:border-box;display:block;width:100%;margin:.35rem 0 .55rem;}
 .archive-buttons {display:flex;flex-wrap:wrap;gap:.4rem;}
 .archive-note,#archive-status {font-size:.82rem;line-height:1.45;overflow-wrap:anywhere;}
+
+/* Allow intentional own terrain dragging; quick swipes retain scroll behavior in drag.js. */
+#mine .terrain-card.drag-source{touch-action:none;cursor:grab}

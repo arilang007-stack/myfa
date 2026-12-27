@@ -54,6 +54,12 @@ for(const type of ['touch','mouse']){
   const terrain={t:'terrain',h:0};run(type,h,[terrain],land,terrain);
   const enc={t:'enchant',h:0};run(type,h,[enc],enchant,enc);
   const burn={t:'burn',h:0};run(type,h,[burn],grave,burn);run(type,h,[burn],enemyGrave,null);run(type,h,[burn],land,null);
+  for(const [zone,t] of [['field','burnField'],['back','burnTerrain']]){
+    const spec={t,slot:2},src={zone,p:0,i:2};
+    run(type,src,[spec],grave,spec);run(type,src,[spec],enemyGrave,null);
+    assert.equal(dropAction([spec],{...src,p:1},grave.ref),null);
+    assert.equal(dropAction([spec],{...src,i:1},grave.ref),null);
+  }
   const swap={t:'swap',slot:0,to:4};run(type,{zone:'field',p:0,i:4},[swap],field[0],swap);
   const handSwap={t:'swap',h:0,to:5};
   run(type,h,[handSwap],hand[5],handSwap);
@@ -156,4 +162,15 @@ console.log('더블 탭 허용 행동 및 스크롤 가능한 카드 길게 누�
   card.events.pointerup(event('touch',130,320,1350));card.events.click(event('touch',130,320,1350));
   assert.equal(executed.length,2);assert.equal(scroll,20);
   console.log('손가락 빠른 위·아래 스크롤, 잠깐 누른 뒤 수직 드래그, 바로 대각선 드래그 통과');
+}
+
+// Quick horizontal swipe of overflowing terrain list scrolls; pause then drag burns.
+{
+  const card=fake(),lands={scrollWidth:600,clientWidth:300,scrollLeft:0};
+  card.closest=()=>lands;actions=[{t:'burnTerrain',slot:1}];executed=[];hit=grave.element;
+  bindCardDrag({element:card,source:{zone:'back',p:0,i:1},targets:()=>targets,actions:()=>actions,execute:a=>executed.push(a)});
+  card.events.pointerdown(event('touch',130,170,0));card.events.pointermove(event('touch',35,170,40));card.events.pointerup(event('touch',35,170,90));
+  assert.equal(lands.scrollLeft,95);assert.deepEqual(executed,[]);
+  card.events.pointerdown(event('touch',130,170,1000));card.events.pointermove(event('touch',35,170,1200));card.events.pointerup(event('touch',35,170,1250));
+  assert.deepEqual(executed,actions);
 }

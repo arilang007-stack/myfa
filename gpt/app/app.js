@@ -63,7 +63,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-credentials32'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-fieldburn33'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -114,7 +114,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261227-steal31',engineSourceCommit:'1fd9a607e3b07faa26f4b0822e8733fe9a174089'},S));
+      level,options:{frontInsert:true},engineRevision:'20261227-fieldburn33',engineSourceCommit:'89615d213ff849854593921098cb4e7f37fdea03'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -160,7 +160,9 @@ function label(a, selected) {
     case 'magic': return '올리기';
     case 'item': return (a.slot+1) + '번 ' + name(P.field[a.slot].card.id) + ' 장착';
     case 'enchant': return '인챈트 배치';
-    case 'burn': return '소각';
+    case 'burn':
+    case 'burnField':
+    case 'burnTerrain': return '소각';
     case 'swap': { const from=a.slot??a.h; return ((selected===from?a.to:from)+1)+(a.slot!=null?'번 필드와 교환':'번 핸드와 교환'); }
     case 'shadow': return shadowsOf(S,P.field[a.slot])[a.k]?.n || '섀도우 사용';
     case 'hero': return P.hero[a.k]?.n || '히어로 사용';
@@ -178,7 +180,8 @@ function actionButton(a, selected) {
 function actionsFor(ref) {
   if (ref.p !== 0) return [];
   if(ref.zone==='hand')return available.filter(a => a.h===ref.i || a.t==='swap'&&a.h!=null&&a.to===ref.i);
-  if(ref.zone==='field')return available.filter(a => (a.t==='shadow'&&a.slot===ref.i)||(a.t==='swap'&&a.slot!=null&&(a.slot===ref.i||a.to===ref.i)));
+  if(ref.zone==='back')return available.filter(a=>a.t==='burnTerrain'&&a.slot===ref.i);
+  if(ref.zone==='field')return available.filter(a => ((a.t==='shadow'||a.t==='burnField')&&a.slot===ref.i)||(a.t==='swap'&&a.slot!=null&&(a.slot===ref.i||a.to===ref.i)));
   return [];
 }
 function visibleEnchant(e) { return !!e && (e.owner === 0 || e.open === true); }
@@ -303,8 +306,8 @@ function dragTargets() {
 }
 function cardTile(ref,c,u=null) {
   const acts=actionsFor(ref);
-  const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.t==='swap'&&a.h!=null||a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>a.t==='swap'&&a.slot!=null));
-  const p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>a.t!=='swap'&&a.t!=='burn')?' can-act':'')+(canDrag?' drag-source':''));
+  const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.t==='swap'&&a.h!=null||a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>['swap','burnField'].includes(a.t)&&a.slot!=null));
+  const p=mk('button','card'+(!c?' empty':'')+(acts.some(a=>!['swap','burn','burnField','burnTerrain'].includes(a.t))?' can-act':'')+(canDrag?' drag-source':''));
   p.type='button';
   if(c){
     const own=ref.p===0&&(ref.zone==='hand'||ref.zone==='field');
@@ -335,8 +338,9 @@ function cardTile(ref,c,u=null) {
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
 function terrainTile(p,i,c){
   const ref={p,zone:'back',i}, d=S.cards[c.id]||{}, pr=c.prodOv||d.prod;
-  const b=mk('button','terrain-card');b.type='button';
-  bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
+  const canDrag=p===0&&actionsFor(ref).some(a=>a.t==='burnTerrain');
+  const b=mk('button','terrain-card'+(canDrag?' drag-source':''));b.type='button';
+  bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>openDetail(ref)});
   b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
   const art=img(c.id,'terrain-art');art.loading='eager';
@@ -475,6 +479,8 @@ function eventText(e) {
     case 'direct':return p+' 직접 피해 '+Math.abs(e.life);
     case 'hit':return p+' '+(e.slot+1)+'번 피해 '+e.dmg;
     case 'burn':return p+' 카드 소각'+(e.p===0?' · '+card():'');
+    case 'burnField':return p+' 필드 카드 소각'+(e.p===0?' · '+card():'');
+    case 'burnTerrain':return p+' 지형 카드 소각 · '+card();
     case 'shuffle':return p+' 셔플';
     case 'handSwap':return p+' 핸드 순서 변경';
     case 'fieldSwap':return p+' 필드 '+(e.slot+1)+' ↔ '+(e.to+1)+' 교환';

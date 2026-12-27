@@ -1,6 +1,10 @@
 // 드래그 대상과 엔진이 제공한 행동을 연결한다. 게임 상태는 직접 수정하지 않는다.
 export function dropAction(actions, source, target) {
   if (!source || !target || source.p !== 0) return null;
+  if(target.zone==='grave'&&target.p===0){
+    const type=source.zone==='field'?'burnField':source.zone==='back'?'burnTerrain':null;
+    if(type)return actions.find(a=>a.t===type&&a.slot===source.i)||null;
+  }
   if (source.zone === 'field') {
     if (target.zone !== 'field' || target.p !== 0 || target.i === source.i) return null;
     const lo = Math.min(source.i,target.i), hi = Math.max(source.i,target.i);
@@ -53,7 +57,7 @@ export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execu
     suppressClick=false;pointerClick=false;secondClick=false;
     const second=pendingTap!==null;clearTap();
     const valid=targets().filter(t=>dropAction(actions(),source,t.ref));
-    const g={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,started:eventTime(e),touch:e.pointerType==='touch',valid,drag:false,scroll:false,moved:false,second};
+    const g={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,lastX:e.clientX,started:eventTime(e),touch:e.pointerType==='touch',valid,drag:false,scroll:false,moved:false,second};
     gesture=g;
     // Capture own hand/field gestures, but let scrollable terrain/enchant rows pan normally.
     if(valid.length)element.setPointerCapture?.(e.pointerId);
@@ -69,11 +73,15 @@ export function bindCardDrag({element,source,targets=()=>[],actions=()=>[],execu
     if(!g.moved){
       // A quick vertical touch swipe scrolls even when started on a draggable card.
       // Pause briefly before lifting a card vertically; diagonal/horizontal drags and mouse stay immediate.
-      g.scroll=g.touch&&g.valid.length>0&&eventTime(e)-g.started<TOUCH_DRAG_PAUSE_MS&&Math.abs(dy)>Math.abs(dx)*1.3;
+      const quick=g.touch&&g.valid.length>0&&eventTime(e)-g.started<TOUCH_DRAG_PAUSE_MS;
+      g.scroll=quick&&Math.abs(dy)>Math.abs(dx)*1.3;
+      const lands=source?.zone==='back'?element.closest?.('.land-list'):null;
+      g.scrollX=quick&&lands&&lands.scrollWidth>lands.clientWidth&&Math.abs(dx)>Math.abs(dy)*1.3?lands:null;
       g.moved=true;clearTimeout(g.hold);clearTap();
     }
     if(!g.valid.length)return; // native pan on read-only/empty/scrollable cards
     e.preventDefault();
+    if(g.scrollX){g.scrollX.scrollLeft+=g.lastX-e.clientX;g.lastX=e.clientX;return;}
     if(g.scroll){
       scrollPage(g.lastY-e.clientY);g.lastY=e.clientY;return;
     }

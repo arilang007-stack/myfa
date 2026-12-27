@@ -149,7 +149,7 @@ export function chooseAction(S, options = {}) {
   const greedy=chooseLegacyAction(S,options);
   if (greedy.t==='shuffle' && P.life>5 && P.deck.length>2)return greedy;
   if (greedy.t==='shuffle')return ready;
-  if (!actions.some(a=>a.t==='swap'?a.slot!=null:!['ready','shuffle','burn'].includes(a.t))
+  if (!actions.some(a=>a.t==='swap'?a.slot!=null:!['ready','shuffle','burn','burnField','burnTerrain'].includes(a.t))
       && (P.life<=5 || P.hand.filter(Boolean).length<6 || P.back.length<5))return ready;
   try {
     return safeSimulation(S,()=>{
