@@ -453,3 +453,9 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @keyframes arena-damage{0%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
 @media(max-width:420px){#combat-replay{padding:7px}.replay-controls{gap:3px}.replay-controls button{padding:4px 6px;font-size:11px}.replay-card{flex-basis:47%;padding:3px}.replay-card strong{font-size:11px}.replay-stats{font-size:10px}#replay-cards{gap:7px}}
 @media(prefers-reduced-motion:reduce){#combat-replay *,#combat-replay *::before,#combat-replay *::after{animation:none!important;transition:none!important}}
+
+/* Supplementary card notes: no repeated printed level, cost or timing rows. */
+.detail-note-heading{font-size:14px;margin:8px 0 6px;color:#f3e2b8;font-weight:800;padding-top:7px;border-top:1px solid var(--line)}
+.detail-text .detail-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;margin:5px 0}
+.detail-text .affinity-heading{margin-top:10px;color:#d7e8f0;font-weight:700}
+#detail-actions:empty{display:none}

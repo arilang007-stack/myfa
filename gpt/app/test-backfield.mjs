@@ -51,7 +51,7 @@ try{
       assert.ok(walk(tile,e=>e.dataset.soul==='불').length);
       assert.match(tile.textContent,/총 1/);
       tile.click();assert.equal(nodes.detail.open,true);
-      assert.match(nodes['detail-body'].textContent,/생산 총 1 · 불 1/);
+      assert.doesNotMatch(nodes['detail-body'].textContent,/생산 총 1 · 불 1/); // soul badges remain on tile, not repeated in inspector
       assert.doesNotMatch(nodes['detail-body'].textContent,/엔진 데이터|효과 정보|등록된 효과 정보 없음/);
       assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
       assert.ok(walk(nodes['detail-body'],e=>e.tagName==='IMG').length);
@@ -74,7 +74,7 @@ try{
       }else{
         if(side==='mine')seenOwn=true;else seenOpen=true;
         assert.equal(pics.length,1);assert.match(pics[0].src,/E00788\.webp$/);
-        tile.click();assert.equal(nodes['detail-title'].textContent,'지옥의풍경');assert.match(nodes['detail-body'].textContent,/1번 칸/);
+        tile.click();assert.equal(nodes['detail-title'].textContent,'지옥의풍경');assert.equal(walk(nodes['detail-body'],e=>e.tagName==='IMG').length,1); // slot is already shown in field
       }
       nodes['close-detail'].click();
     }

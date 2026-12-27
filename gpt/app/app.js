@@ -1,6 +1,7 @@
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
+import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-stat9';
 import { replayFrames } from './replay_frames.js?v=20261227-coin8';
 import { appActions, appAIAction } from './placement.js';
@@ -20,11 +21,10 @@ const btn = (label, fn, cls = '') => {
 const dataUrl = name => new URL('../../engine/data/' + name + '.json', import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
 const deckNos = ['2','4','5','8','20','38','92','96','98','106','108','116','118','119','120','122','123','124','126','128','129','135','137','143','148','150','153','157','159','178'];
-const types = {L:'지형',U:'유닛',M:'마법',I:'아이템',E:'인챈트'};
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
-let baseCards, baseEffects, abilities, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
+let baseCards, baseEffects, abilities, cardNotes, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
 let available = [], swapSource = null, cardSize = 'large', detailRef = null, detailKey = null;
 const wideDetail = globalThis.matchMedia?.('(min-width: 640px) and (min-aspect-ratio: 4/5)');
 let replayEnabled = true, replaySpeed = 1, replaying = false, skipReplay = false, releaseReplay = null;
@@ -49,10 +49,13 @@ function error(err) {
 }
 async function load() {
   try {
-    const [cards, effects, ab, ds] = await Promise.all(['cards','effects','abilities','decks'].map(async n => {
-      const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
-    }));
-    baseCards = cards; baseEffects = effects; abilities = ab;
+    const [cards, effects, ab, ds, notes] = await Promise.all([
+      ...['cards','effects','abilities','decks'].map(async n => {
+        const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
+      }),
+      fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();})
+    ]);
+    baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes;
     decks = deckNos.map(no => ds.find(d => String(d.no) === no)).filter(d => d && d.cards.every(([id]) => cards[id]));
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
     for (const id of ['deck','opponent']) {
@@ -205,25 +208,21 @@ function openDetail(ref) {
     const view=unitDisplay(u);
     put(body,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
     const box=mk('div','detail-text');
-    put(box,mk('p','', [types[d.t]||d.t,d.at,(c.lvOv??d.lv)!=null?'Lv '+(c.lvOv??d.lv):''].filter(Boolean).join(' · ')));
-    if(d.t==='L')put(box,mk('p','','LP '+(c.lpOv??d.lp??0)+' · 생산 '+costText(c.prodOv||d.prod)));
-    if(d.t!=='L'||d.cost||c.costOv)put(box,mk('p','','소울 비용: '+costText(c.costOv||d.cost)+(c.costAdd?' + '+c.costAdd:'')));
-    if(ench)put(box,mk('p','','배치: '+who(ref.p)+' '+(ref.i+1)+'번 칸 · 남은 유지 '+ench.keep+'턴'));
-    if(view)put(box,mk('p','',view.stats.map(v=>v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':'')).join(' / ')));
-    else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
-    if(view)put(box,mk('p','unit-kill-detail','킬 수: '+view.kills));
-    if(d.coin)put(box,mk('p','','코인: '+d.coin));
-    if(d.sk)put(box,mk('p','','기술: '+d.sk));
-    if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));
-    if(u?.item)put(box,btn('장착: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
-    if(view?.statuses.length)put(box,mk('p','','상태: '+view.statuses.map(s=>s.name+(s.left?'('+s.left+'턴)':'')).join(', ')));
-    put(body,box);
+    const lines=cardNoteLines(d,cardNotes[c.id]);
+    if(lines.length){
+      put(box,mk('h3','detail-note-heading','부가설명'));
+      for(const line of lines)put(box,mk('p',line.startsWith('▶ 상성효과')?'detail-note affinity-heading':'detail-note',line));
+    }
+    if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
+    // The image already contains printed costs, level and timing, and the
+    // unit overlay contains current stats, statuses and kill count.
+    if(box.childElementCount)put(body,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
-  const list=actionsFor(ref);
+  // Hand ordering is still available via drag. It does not belong in the inspector.
+  const list=actionsFor(ref).filter(v=>!(v.t==='swap'&&v.h!=null));
   if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
   if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
-  else put(a,mk('p','muted','지금 사용할 수 있는 행동이 없습니다.'));
   if(!$('detail').open){if(wideDetail?.matches)$('detail').show();else $('detail').showModal();}
 }
 function dropTarget(el,ref) {

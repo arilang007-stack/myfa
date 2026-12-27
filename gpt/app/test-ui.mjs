@@ -36,7 +36,7 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
@@ -143,6 +143,11 @@ try {
         c.click();assert.equal(nodes.detail.open,true);details++;
         assert.doesNotMatch(nodes['detail-body'].textContent,/엔진 데이터|효과 정보 · 엔진|등록된 효과 정보 없음/);
         assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
+        assert.equal(walk(nodes['detail-actions'],e=>e.dataset.action==='swap'&&e.dataset.hand!=null).length,0,'hand swap button in inspector');
+        for(const box of walk(nodes['detail-body'],e=>e.className==='detail-text')) {
+          assert.ok(box.children.every(e=>e.className.startsWith('detail-note')||e.tagName==='BUTTON'),'duplicate detail metadata');
+          if(box.children.some(e=>e.className==='detail-note-heading'))notesSeen++;
+        }
         assert.equal(nodes.detail.mode,wide.matches?'inline':'modal');modeSeen.add(nodes.detail.mode);
         if(wide.matches&&!resizeChecked){wide.matches=false;wide.change();assert.equal(nodes.detail.mode,'modal');wide.matches=true;wide.change();assert.equal(nodes.detail.mode,'inline');resizeChecked=true;}
         const placements=walk(nodes['detail-actions'],e=>['summon','magic'].includes(e.dataset.action));
@@ -171,5 +176,6 @@ try {
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
   assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks);
+  assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}
