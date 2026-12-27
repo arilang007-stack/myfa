@@ -548,7 +548,9 @@ export function fxTransform(S, u, id, o = {}) {
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
     P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn };
-    ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id }); synergy(S, hooks(S)); return;
+    // 풍랑으로 교체된 폭풍우는 효과가 지정한 공개 결과다. 이전 비공개 카드 ID는 UI에 표시하지 않는다.
+    const publicResult = S.castM?.card.id === 'M02412' && id === 'M00015';
+    ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id, ...(publicResult && { publicResult: true }) }); synergy(S, hooks(S)); return;
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
   if (u.item) P.grave.push(u.item);
