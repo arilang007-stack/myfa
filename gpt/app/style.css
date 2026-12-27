@@ -388,8 +388,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-number[data-digits="6"]{font-size:min(24px,30cqh,16cqw)}
 .unit-number:not([data-digits="1"]):not([data-digits="2"]):not([data-digits="3"]):not([data-digits="4"]):not([data-digits="5"]):not([data-digits="6"]){font-size:min(24px,30cqh,9cqw)}
 .unit-badges{position:absolute;top:8%;left:9%;right:4%;display:flex;flex-wrap:wrap;align-content:start;gap:1px;max-height:35%;overflow:hidden;pointer-events:none}
-.unit-badge{font-size:clamp(6px,9cqw,15px);font-weight:800;line-height:1.1;max-width:100%;border:1px solid #d0d8e2;border-radius:3px;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#343a56;color:#fff}
-.unit-kill-marker{position:absolute;left:60%;top:58%;transform:translate(-50%,-50%);z-index:1;color:#ffe6a6;background:#17202bdc;border:1px solid #c5ab6a99;border-radius:3px;padding:1px 2px;font-size:clamp(4px,5.5cqw,11px);font-weight:650;line-height:1.05;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.unit-badge{font-size:clamp(6px,8cqw,13px);font-weight:800;line-height:1.1;max-width:100%;border:1px solid #d0d8e2;border-radius:3px;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#343a56;color:#fff}
+.unit-kill-marker{position:absolute;left:60%;bottom:2%;transform:translateX(-50%);z-index:1;color:#ffe6a6;background:#17202bdc;border:1px solid #c5ab6a99;border-radius:3px;padding:1px 2px;font-size:clamp(4px,5.5cqw,11px);font-weight:650;line-height:1.05;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 .unit-badge.gain{color:#b6ffb5;background:#1c5436;border-color:#7ce68a}
 .unit-badge.loss{color:#ffc3b5;background:#713232;border-color:#ff977e}
 .detail-face{width:min(100%,30dvh,240px);margin:0 auto 4px}
