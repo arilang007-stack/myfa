@@ -1,6 +1,7 @@
 // Dependency-free UI wiring test. Uses a minimal DOM double, NOT a browser or a layout test.
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+let flightCount=0;
 class El {
   constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.listeners={};this.className='';this.hidden=false;this._text='';}
   append(...items){this.children.push(...items);}
@@ -12,17 +13,19 @@ class El {
   setAttribute(k,v){this[k]=v;}
   removeAttribute(k){delete this[k];}
   click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
+  getBoundingClientRect(){return {left:this.dataset.player==='1'?180:20,top:this.className==='replay-actor'?220:100,width:80,height:115};}
+  animate(frames,options){assert.match(frames[0].transform,/^translate\(/);assert.ok(options.duration>0);flightCount++;}
   showModal(){this.open=true;this.mode="modal";}
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
 const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
-nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
+nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
 globalThis.window={scrollTo(){}};
 const wide={matches:false,addEventListener(k,f){this.change=f;}};
-globalThis.matchMedia=()=>wide;
+globalThis.matchMedia=q=>q.includes('prefers-reduced-motion')?{matches:false}:wide;
 globalThis.confirm=()=>true;
 let seed=20261226;
 Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(a){a[0]=++seed;return a;}}});
@@ -44,13 +47,15 @@ try {
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
     let clicks=0,ready=0,details=0,ability=0,waits=0,sizeChecked=false;
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
-      if(nodes['combat-replay'].open){
+      if(!nodes['combat-replay'].hidden){
+        assert.equal(nodes['combat-replay'].open,undefined,'no modal replay');assert.equal(nodes.battle.dataset.replaying,'1');assert.equal(nodes.mine.inert,'');
         assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
         assert.ok(!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(nodes['combat-replay'].dataset.kind),'post-combat popup');
         // Observe the real ordered engine event presentation until the first coin frame.
         if(nodes['replay-title'].textContent==='코인 판정'){
           assert.equal(nodes['replay-cards'].children.length,2);
-          for(const card of nodes['replay-cards'].children){
+          for(const actor of nodes['replay-cards'].children){
+            assert.equal(actor.className,'replay-actor');const card=actor.children[0];
             assert.equal(walk(card,e=>e.className==='replay-art').length,1);
             assert.match(card.textContent,/AP .*DP .*HP /);
           }
@@ -60,7 +65,7 @@ try {
         }
         if(coinSeen){
           nodes['skip-replay'].click();await delay(10);
-          if(coinSeen&&!nodes['combat-replay'].open){
+          if(coinSeen&&nodes['combat-replay'].hidden){
             const toggle=walk(nodes.status,e=>e.dataset.control==='replay')[0];
             if(toggle?.textContent==='전투 연출 켜짐')toggle.click();
           }
@@ -199,11 +204,11 @@ try {
       clicks++;
     }
     assert.equal(nodes.error.hidden,true,'UI error');assert.equal(nodes.result.hidden,false,'match did not end');assert.ok(details>0);
-    assert.equal(nodes.detail.open,false);
+    assert.equal(nodes.detail.open,false);assert.equal(nodes['combat-replay'].hidden,true);assert.equal(nodes.mine.inert,undefined);
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.ok(flightCount>0,'no field-to-clash animation');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}

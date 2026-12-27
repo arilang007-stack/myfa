@@ -472,3 +472,26 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #card-zoom-body .zoom-image{height:auto;aspect-ratio:100/142;object-fit:contain}
 #card-zoom-body .card-face .zoom-image{display:block;width:100%;height:auto}
 #card-zoom-body .zoom-image[hidden]{display:none}
+
+/* Inline clash between the two battlefields, no modal, backdrop or page lock. */
+#battle #combat-replay{grid-column:1;grid-row:auto;--anim-fast:1;width:100%;max-height:none;min-width:0;overflow:visible;padding:5px 4px;background:transparent;border:0;border-radius:0;position:relative;z-index:4;scroll-margin-block:95px 70px;text-align:center}
+#battle #combat-replay[data-speed="2"]{--anim-fast:.5}
+#battle[data-replaying="1"] [data-replay-source]{opacity:.22}
+#battle[data-replaying="1"] .turn-dock{visibility:hidden}
+#combat-replay .replay-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:4px 6px;border-block:1px solid #557282;background:#172633}
+#combat-replay .replay-message{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#combat-replay #replay-title{font-size:14px;color:var(--teal)}
+#combat-replay #replay-info{font-size:12px;min-height:0;text-align:left}
+#combat-replay #replay-info:empty{display:none}
+#combat-replay .replay-controls button{min-height:32px;padding:3px 6px;font-size:11px}
+#combat-replay #replay-cards{margin:3px 0 0;display:flex;justify-content:center;gap:clamp(7px,4vw,28px);background:transparent;border:0;padding:0;isolation:auto}
+#combat-replay #replay-cards:empty{display:none}
+#combat-replay #replay-cards::before{display:none}
+#combat-replay .replay-actor{flex:0 1 min(45%,22dvh,180px);min-width:0;position:relative;z-index:5}
+#combat-replay .replay-card{width:100%;height:100%;max-width:none;padding:3px;background:#162632;gap:3px}
+#combat-replay .replay-card .replay-face,#combat-replay .replay-card>.replay-art,#combat-replay .replay-hidden{width:100%;max-width:none;max-height:none;height:auto}
+#combat-replay .replay-card strong,#combat-replay .replay-seat,#combat-replay .replay-stats{font-size:10px}
+#combat-replay .replay-coins .coin{width:clamp(17px,3vw,26px);height:clamp(17px,3vw,26px)}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+  #battle[data-replaying="1"] .battle-tools{grid-row:2/span 3}
+}

@@ -35,7 +35,7 @@ export function replayFrames(events,definitions) {
         cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
-        cards=[{p:e.owner,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
+        cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
       case 'destroy':
         title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
         // A face-down enemy card can be destroyed without ever being revealed.
