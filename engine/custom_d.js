@@ -48,7 +48,8 @@ function born(x, what, where = 'next', o = {}) {
   const free = F.findIndex(v => !v); if (free < 0) return null;
   if (where === 'front' ? false : !room(F, target(x, F, where))) return null;
   let u;
-  if (unit && side === x.me.i) u = x.summonAt(id, 'next');
+  // Last-position creation must not insert next to the active enchant first.
+  if (unit && side === x.me.i) u = x.summonAt(id, where === 'last' ? 'last' : 'next');
   else { x.make(name, 'empty', 1, false, side, unit ? id : undefined); u = F[free]; if (u && u.card.id !== id) { x.morphTo(u, id); u = F[free]; } }
   if (!u || !x.live(u)) return null;
   if (where !== 'empty') { F[u.slot] = null; insert(F, u, target(x, F, where)); }
