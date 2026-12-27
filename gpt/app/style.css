@@ -455,3 +455,20 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .detail-text .detail-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;margin:5px 0}
 .detail-text .affinity-heading{margin-top:10px;color:#d7e8f0;font-weight:700}
 #detail-actions:empty{display:none}
+
+/* Tap the inspector artwork to open a separate, viewport-bounded card preview. */
+#detail .detail-zoom-trigger{display:block;align-self:center;width:min(100%,30dvh,240px);max-width:100%;min-height:0;padding:0;margin:0 auto 4px;background:transparent;border:0;border-radius:4px;line-height:0;cursor:zoom-in}
+#detail .detail-zoom-trigger .detail-face,#detail .detail-zoom-trigger .detail-image{display:block;width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:100/142;object-fit:contain;margin:0}
+#detail .detail-zoom-trigger img[hidden]{display:none}
+@media (min-width:640px) and (min-aspect-ratio:4/5){
+  #detail .detail-zoom-trigger{width:min(100%,20.4dvh,200px)}
+}
+#card-zoom{width:min(92vw,460px);max-height:94dvh;box-sizing:border-box;padding:10px;overflow:auto}
+#card-zoom .dialog-head{margin-bottom:6px}
+#card-zoom .dialog-head h2{font-size:16px;min-width:0}
+#card-zoom .dialog-head button{flex-shrink:0;min-height:36px;padding:4px 10px}
+#card-zoom-body{display:grid;justify-items:center}
+#card-zoom-body>:is(.zoom-image,.card-face){display:block;width:min(100%,52dvh,420px);margin:0}
+#card-zoom-body .zoom-image{height:auto;aspect-ratio:100/142;object-fit:contain}
+#card-zoom-body .card-face .zoom-image{display:block;width:100%;height:auto}
+#card-zoom-body .zoom-image[hidden]{display:none}

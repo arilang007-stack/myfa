@@ -16,7 +16,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -36,7 +36,7 @@ try {
   assert.equal(nodes.deck.children.length,30);
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;const zoomModes=new Set();let fieldZoomChecked=false;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard']];
   for(const [idx,[d,o,level]] of matches.entries()){
@@ -140,6 +140,15 @@ try {
             assert.match(cell.children[0].textContent,/^[▲▼★]?$/);
             assert.match(cell.children[1].textContent,/^-?\d+$/);
           }
+          if(!fieldZoomChecked){
+            card.click();assert.equal(nodes.detail.open,true);
+            const trigger=walk(nodes['detail-body'],e=>e.className==='detail-zoom-trigger')[0];assert.ok(trigger);
+            trigger.click();assert.equal(nodes['card-zoom'].open,true);
+            assert.deepEqual(walk(nodes['card-zoom-body'],e=>e.className.startsWith('unit-value ')).map(e=>e.textContent),numbers.map(e=>e.textContent));
+            assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='unit-kill-marker')[0].textContent,kill[0].textContent);
+            nodes['card-zoom'].listeners.cancel({preventDefault(){}});assert.equal(nodes['card-zoom'].open,false);
+            nodes['close-detail'].click();fieldZoomChecked=true;
+          }
           assert.equal(walk(card,e=>e.className==='stats').length,0);
           for(const e of numbers)assert.match(e.textContent,/^[▲▼★]?-?\d+$/);
         }
@@ -158,6 +167,16 @@ try {
           if(box.children.some(e=>e.className==='detail-note-heading'))notesSeen++;
         }
         assert.equal(nodes.detail.mode,wide.matches?'inline':'modal');modeSeen.add(nodes.detail.mode);
+        if(!zoomModes.has(nodes.detail.mode)){
+          const trigger=walk(nodes['detail-body'],e=>e.className==='detail-zoom-trigger')[0];assert.ok(trigger);
+          const image=walk(trigger,e=>e.className==='detail-image')[0];trigger.click();
+          assert.equal(nodes['card-zoom'].open,true);assert.equal(nodes['card-zoom'].mode,'modal');
+          assert.equal(nodes['card-zoom-title'].textContent,nodes['detail-title'].textContent);
+          assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image')[0].src,image.src);
+          assert.equal(nodes.detail.open,true);
+          nodes['close-card-zoom'].click();assert.equal(nodes['card-zoom'].open,false);assert.equal(nodes.detail.open,true);
+          zoomModes.add(nodes.detail.mode);
+        }
         if(wide.matches&&!resizeChecked){wide.matches=false;wide.change();assert.equal(nodes.detail.mode,'modal');wide.matches=true;wide.change();assert.equal(nodes.detail.mode,'inline');resizeChecked=true;}
         const placements=walk(nodes['detail-actions'],e=>['summon','magic'].includes(e.dataset.action));
         assert.ok(placements.length<=1,'multiple placement buttons for one card');
@@ -186,5 +205,5 @@ try {
   }
   assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks);
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
-  assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
+  assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}

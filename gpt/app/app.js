@@ -41,7 +41,7 @@ function img(id, cls) {
 }
 function error(err) {
   failed = true; busy = false; available = [];
-  stopReplay(); if ($('combat-replay')?.open) $('combat-replay').close(); replaying=false;
+  closeCardZoom(); stopReplay(); if ($('combat-replay')?.open) $('combat-replay').close(); replaying=false;
   console.error('대전 처리 오류', err);
   $('error').textContent = '대전을 계속할 수 없습니다. 새 대전을 시작해 주세요.';
   $('error').hidden = false;
@@ -204,6 +204,18 @@ function overlayFace(c,view,cls='art') {
   if(badges.childElementCount)put(frame,badges);
   return frame;
 }
+function closeCardZoom() {
+  const dialog=$('card-zoom');
+  if(dialog?.open)dialog.close();
+  $('card-zoom-body')?.replaceChildren();
+}
+function openCardZoom(c,view) {
+  const dialog=$('card-zoom');
+  if(!dialog||dialog.open)return;
+  $('card-zoom-title').textContent=name(c.id);
+  $('card-zoom-body').replaceChildren(view?overlayFace(c,view,'zoom-image'):img(c.id,'zoom-image'));
+  dialog.showModal();
+}
 function openDetail(ref) {
   detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
@@ -212,7 +224,10 @@ function openDetail(ref) {
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
     const view=unitDisplay(u);
-    put(body,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
+    const zoom=btn('',()=>openCardZoom(c,view),'detail-zoom-trigger');
+    zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
+    put(zoom,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
+    put(body,zoom);
     const box=mk('div','detail-text');
     const lines=cardNoteLines(d,cardNotes[c.id]);
     if(lines.length){
@@ -396,7 +411,7 @@ function eventText(e) {
     case 'turn':return e.turn+'턴 시작 · '+who(e.attacker)+' 공격';
     case 'phase':return phaseNames[e.phase]||null;
     case 'terrain':return p+' 지형 배치 · '+card();
-    case 'summon':return p+' 소환 · '+card();
+    case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();
     case 'magicSet':return p+' 마법 배치'+(e.p===0?' · '+card():'');
     case 'enchantSet':return p+' 인챈트 배치'+(e.p===0?' · '+card():'');
@@ -463,6 +478,7 @@ function syncReplaySpeed(){
   $('replay-speed').setAttribute('aria-label',replaySpeed===1?'빠르게 재생':'일반 속도로 재생');
 }
 async function playReplay(events,id){
+  closeCardZoom();
   const dialog=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards);
   if(!frames.length){replaying=false;return;}
@@ -514,7 +530,7 @@ function render() {
   const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
   $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
   if(wideDetail?.matches && $('detail').open && detailRef){
-    if((cardAt(detailRef)?.k??null)!==detailKey || S.phase==='over')$('detail').close();
+    if((cardAt(detailRef)?.k??null)!==detailKey || S.phase==='over'){closeCardZoom();$('detail').close();}
     else openDetail(detailRef);
   }
   const result=$('result');result.hidden=S.phase!=='over';
@@ -525,15 +541,19 @@ function render() {
   }
 }
 function restart() {
-  gameId++; stopReplay();S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
+  gameId++; closeCardZoom();stopReplay();S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
 }
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
-$('close-detail').addEventListener('click',()=>$('detail').close());
+$('close-detail').addEventListener('click',()=>{closeCardZoom();$('detail').close();});
+$('close-card-zoom')?.addEventListener('click',closeCardZoom);
+$('card-zoom')?.addEventListener('click',e=>{if(e.target===$('card-zoom'))closeCardZoom();});
+$('card-zoom')?.addEventListener('cancel',e=>{e.preventDefault();closeCardZoom();});
 wideDetail?.addEventListener('change',()=>{
   if(!S)return;
+  closeCardZoom();
   const d=$('detail');if(d.open&&detailRef){d.close();openDetail(detailRef);}
   render();
 });
