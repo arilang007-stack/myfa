@@ -27,7 +27,12 @@ export function validateDeck(d,cards,p){
  if(points(ids,cards)>limit)throw Error('points over limit');
  const unit=ids.filter(id=>cards[id].t==='U');
  if(!unit.every(id=>unitOK(cards[id],p)))throw Error('unit outside profile');
- if(ids.filter(id=>cards[id].t==='L').length<14||unit.length<20||unit.filter(id=>cards[id].lv<=2).length<7)throw Error('curve');
+ if(ids.filter(id=>cards[id].t==='L').length<(p.curve?.land??14)||unit.length<20||unit.filter(id=>cards[id].lv<=2).length<7)throw Error('curve');
+ if(p.curve){
+  const {land,low,spell}=p.curve;
+  if(ids.filter(id=>cards[id].t==='L').length!==land||unit.filter(id=>[1,2].includes(cards[id].lv)).length!==low)throw Error('target curve');
+  if(spell&&(!ids.includes(spell)||cards[spell].t!=='M'))throw Error('missing spell');
+ }
  if(p.attrs.length===2&&p.attrs.some(a=>unit.filter(id=>cards[id].at===a).length<6))throw Error('dual ratio');
  if(p.kind==='mixed'&&new Set(unit.map(id=>cards[id].race)).size<4)throw Error('mixed diversity');
  if(ids.some(id=>!owns(cards[id],p)))throw Error('unsupported color');
@@ -93,15 +98,22 @@ export function createBuilder(cards,effects,decks,{poolMode='registered',context
    const ranked=list.map(id=>({id,s:score(id,p,ids)+rng.next()*1.6})).sort((a,b)=>b.s-a.s);
    ids.push(ranked[rng.int(Math.min(4,ranked.length))].id);
   };
-  const landCount=p.attrs.length===2?16:15,unitCount=22;
+  const landCount=p.curve?.land??(p.attrs.length===2?16:15),unitCount=22;
+  const lowCount=p.curve?.low??10;
+  if(p.curve?.spell){
+   const id=p.curve.spell;
+   if(!pool.includes(id)||cards[id].t!=='M'||!owns(cards[id],p))throw Error('invalid spell');
+   ids.push(id);
+  }
   for(let i=0;i<landCount;i++){
    const at=p.attrs[i%p.attrs.length];
    choose(c=>c.t==='L'&&c.at===at&&c.lp===1&&!c.cost&&c.prod?.a?.[at]>0,size-ids.length-1);
   }
   for(let i=0;i<unitCount;i++){
-   const at=p.attrs[i%p.attrs.length], lo=i<10,mid=i>=10&&i<18,high=i>=18;
-   const match=c=>unitOK(c,p)&&c.at===at&&(!lo||c.lv<=2)&&(!mid||c.lv>=2&&c.lv<=4)&&(!high||c.lv>=4);
-   try{choose(match,size-ids.length-1);}catch(e){choose(c=>unitOK(c,p)&&c.at===at&&(!lo||c.lv<=2),size-ids.length-1);}
+   const at=p.attrs[i%p.attrs.length], lo=i<lowCount,mid=i>=lowCount&&i<18,high=i>=18;
+   const fits=c=>unitOK(c,p)&&c.at===at&&(p.curve?(lo?[1,2].includes(c.lv):c.lv>=3):(!lo||c.lv<=2));
+   const match=c=>fits(c)&&(!mid||c.lv>=2&&c.lv<=4)&&(!high||c.lv>=4);
+   try{choose(match,size-ids.length-1);}catch(e){choose(fits,size-ids.length-1);}
   }
   for(let i=ids.length;i<size;i++){
    const at=p.attrs[i%p.attrs.length];
