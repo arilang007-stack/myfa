@@ -229,7 +229,7 @@ function publicReplayBoard(S){
   return S.players.map(P=>{
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
-      if(P.i===1&&u.kind!=='U')return {kind:'hidden',engineSlot};
+      if(P.i===1&&u.kind!=='U'&&!(u.publicResult===true&&u.card.id==='M00015'))return {kind:'hidden',engineSlot};
       return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u),item:u.item?.id||null};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
@@ -547,9 +547,9 @@ export function fxTransform(S, u, id, o = {}) {
   }
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
-    P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn };
-    // 풍랑으로 교체된 폭풍우는 효과가 지정한 공개 결과다. 이전 비공개 카드 ID는 UI에 표시하지 않는다.
+    // 풍랑이 지정한 폭풍우는 새로 생성된 공개 결과다. 소유자·행동 가능 여부와 일반 비공개 카드는 그대로 유지한다.
     const publicResult = S.castM?.card.id === 'M02412' && id === 'M00015';
+    P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn, ...(publicResult && { publicResult: true }) };
     ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id, ...(publicResult && { publicResult: true }) }); synergy(S, hooks(S)); return;
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
