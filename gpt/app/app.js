@@ -361,7 +361,7 @@ function side(i) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
     for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
-  if(i===1){const handRow=mk('div','opponent-hand-row');put(handRow,handTitle,h);put(root,handRow,fieldTitle,f,landTitle,backRow);}
+  if(i===1){const handRow=mk('div','opponent-hand-row');put(handRow,handTitle,h);put(root,handRow,landTitle,backRow,fieldTitle,f);}
   else put(root,fieldTitle,f,landTitle,backRow,handTitle,h);
   if(i===0){
     const footer=mk('div','hand-tools');

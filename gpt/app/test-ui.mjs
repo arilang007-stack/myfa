@@ -95,7 +95,8 @@ try {
       }
       for(const panel of [nodes.mine,nodes.enemy]){
         const field=walk(panel,e=>e.className==='field')[0],back=walk(panel,e=>e.className==='back-row')[0];
-        assert.ok(panel.children.indexOf(field)<panel.children.indexOf(back),'field must be above backfield');
+        const order=panel.children.map(e=>e.className).filter(c=>['field','back-row','hand','opponent-hand-row'].includes(c));
+        assert.deepEqual(order,panel===nodes.mine?['field','back-row','hand']:['opponent-hand-row','back-row','field'],'mirrored battle layout');
         assert.equal(back.children[0].className,'grave-zone');
         assert.equal(back.children[1].className,'land-list');
         assert.equal(back.children[0].dataset.dropZone,panel===nodes.mine?'grave':undefined);
