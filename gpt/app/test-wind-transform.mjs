@@ -25,11 +25,14 @@ for(const attacker of [0,1])for(const target of ['U02910','M00987'])for(const va
  if(variant==='paired'){
   assert.deepEqual(changes.map(e=>[e.p,e.slot,e.id]),[[d.i,1,'M00015'],[a.i,0,'M00015']]);
   assert.equal(a.field[0]?.card.id,'M00015');
+  assert.equal(a.field[0].publicResult,true);
+  assert.equal(changes[1].board[a.i].field[0].id,'M00015');
   assert.deepEqual(frames.map(f=>[f.cards[0].p,f.cards[0].id]),[[d.i,'M00015'],[a.i,'M00015']]);
   assert.ok(frames.every(f=>f.info.includes('폭풍우')));
   if(attacker===1&&cards[target].t==='M')assert.ok(frames.every(f=>!JSON.stringify(f).includes(target)));
  }else{assert.equal(changes.length,0);assert.equal(frames.length,0);}
  completed++;
 }
-assert.equal(replayFrames([{e:'transform',p:1,slot:0,id:'M00015'}],cards).length,0);
+const hidden=replayFrames([{e:'transform',p:1,slot:0,id:'M00015'}],cards);
+assert.equal(hidden.length,1);assert.equal(hidden[0].cards[0].id,null);
 console.log('풍랑 교체 및 공개 연출',completed,'건 통과');
