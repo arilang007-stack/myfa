@@ -6,7 +6,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-death19';
-import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261227-field27';
+import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261227-steal31';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -59,7 +59,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-exit30'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-steal31'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -110,7 +110,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261227-field27',engineSourceCommit:'946754e3870935345ee25ea30b9cdc1d57f07978'},S));
+      level,options:{frontInsert:true},engineRevision:'20261227-steal31',engineSourceCommit:'1fd9a607e3b07faa26f4b0822e8733fe9a174089'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -185,7 +185,7 @@ function cardAt(ref) {
   if(ref.zone==='back')return P.back[ref.i];
   if(ref.zone==='enchant'){const e=enchantAt(ref);return visibleEnchant(e)?e.card:null;}
   if(ref.zone==='field') {
-    const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U'||(u.publicResult===true&&u.card.id==='M00015'))?u.card:null;
+    const u=P.field[ref.i]; return u && (ref.p===0||u.kind==='U'||u.publicResult===true)?u.card:null;
   }
   if(ref.zone==='item')return P.field[ref.i]?.item;
   return null;
@@ -393,7 +393,7 @@ function side(i) {
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;cell.dataset.engineSlot=j;
-    if(i===1&&u&&u.kind!=='U'&&!(u.publicResult===true&&u.card.id==='M00015')){
+    if(i===1&&u&&u.kind!=='U'&&u.publicResult!==true){
       const hidden=mk('div','back field-hidden');hidden.setAttribute('aria-label',(j+1)+'번 칸 비공개 카드');
       put(hidden,mk('span','hidden-symbol','◆'),mk('span','hidden-label',(j+1)+'번 뒷면'));put(cell,hidden);
     }
@@ -462,6 +462,7 @@ function eventText(e) {
     case 'enchantSet':return p+' 인챈트 배치'+(e.p===0?' · '+card():'');
     case 'magic':return p+' 마법 발동 · '+card();
     case 'transform':
+    case 'magicMoved':
     case 'magicMade':return publicFieldChange(e,S.cards)?.info||null;
     case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
     case 'shadow':return p+' 섀도우 발동';

@@ -15,7 +15,10 @@ for(let i=0;i<r.actions.length;i++){
  let fault=null;
  try{act(S,a.action);}catch(e){fault=e.message;}
  assert.equal(fault,a.error||null,'error at action '+(i+1));
- assert.deepEqual(canonical(S.log.slice(before)),a.events,'events at action '+(i+1));
+ const actual=S.log.slice(before);
+ // field27 predates the presentation-only stolen-magic log event.
+ const compatible=r.engineRevision==='20261227-field27'?actual.filter(e=>e.e!=='magicMoved'):actual;
+ assert.deepEqual(canonical(compatible),a.events,'events at action '+(i+1));
  assert.deepEqual([S.turn,S.phase,S.winner],[a.after.turn,a.after.phase,a.after.winner],'phase at action '+(i+1));
  for(let p=0;p<2;p++){
   const got=S.players[p],expected=a.after.players[p];

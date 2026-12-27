@@ -13,12 +13,12 @@ function livePair(pair,board){
 // Show field changes without exposing the old card or unknown enemy magic.
 export function publicFieldChange(e,definitions){
   if(![0,1].includes(e.p)||!Number.isInteger(e.slot)||e.slot<0||e.slot>=5)return null;
-  const title=({transform:'필드 카드 교체',summon:'효과 소환',magicMade:'마법 생성',equip:'아이템 장착'})[e.e];
+  const title=({transform:'필드 카드 교체',summon:'효과 소환',magicMade:'마법 생성',magicMoved:'마법 이동',equip:'아이템 장착'})[e.e];
   if(!title||(['summon','equip'].includes(e.e)&&e.by!=='effect'))return null;
   const d=definitions[e.id];
   const visible=!!d&&(e.p===0||d.t==='U'||(e.e==='equip'&&d.t==='I')||e.publicResult===true);
   const id=visible?e.id:null;
-  const info=who(e.p)+' '+(e.slot+1)+'번 · '+(id?d.n:'비공개 카드')+' '+title;
+  const info=(e.e==='magicMoved'?who(e.fromPlayer)+' 핸드 → ':'')+who(e.p)+' '+(e.slot+1)+'번 · '+(id?d.n:'비공개 카드')+' '+title;
   return {title,info,cards:[{p:e.p,slot:e.slot,id,hidden:!id,action:'cast'}]};
 }
 export function replayFrames(events,definitions) {
@@ -54,6 +54,7 @@ export function replayFrames(events,definitions) {
       case 'transform':
       case 'summon':
       case 'magicMade':
+      case 'magicMoved':
       case 'equip': {
         const change=publicFieldChange(e,definitions);
         if(!change)continue;
