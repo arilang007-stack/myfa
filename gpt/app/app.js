@@ -1,7 +1,7 @@
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
-import { unitDisplay } from './card_display.js?v=20261227-overlay6';
+import { unitDisplay } from './card_display.js?v=20261227-stat9';
 import { replayFrames } from './replay_frames.js?v=20261227-coin8';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -167,10 +167,11 @@ function selectSwap(ref) {
 // Cover the printed unit stat column, preserving the source image and its ratio.
 function valueOverlay(view) {
   const values=mk('span','unit-values');
+  values.dataset.digits=String(Math.max(...view.stats.map(v=>((v.symbol||'')+v.value).length)));
   for(const v of view.stats){
     const display=(v.symbol||'')+v.value;
     const cell=mk('span','unit-value '+v.tone,display);
-    cell.dataset.stat=v.key;cell.dataset.digits=display.length;
+    cell.dataset.stat=v.key;cell.dataset.digits=String(display.length);
     cell.setAttribute('aria-label',v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':''));
     put(values,cell);
   }
@@ -180,6 +181,11 @@ function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
   const badges=mk('span','unit-badges');
+  if(view.kills!=null){
+    const kill=mk('span','unit-badge kills','킬 '+view.kills);
+    kill.setAttribute('aria-label','킬 수 '+view.kills);
+    kill.setAttribute('title','이 유닛의 킬 수 '+view.kills);put(badges,kill);
+  }
   if(view.hasUp)put(badges,mk('span','unit-badge gain','▲'));
   if(view.hasDown)put(badges,mk('span','unit-badge loss','▼'));
   for(const state of view.statuses||[]){
@@ -205,6 +211,7 @@ function openDetail(ref) {
     if(ench)put(box,mk('p','','배치: '+who(ref.p)+' '+(ref.i+1)+'번 칸 · 남은 유지 '+ench.keep+'턴'));
     if(view)put(box,mk('p','',view.stats.map(v=>v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':'')).join(' / ')));
     else if(d.st)put(box,mk('p','','AP / DP / HP: '+d.st));
+    if(view)put(box,mk('p','unit-kill-detail','킬 수: '+view.kills));
     if(d.coin)put(box,mk('p','','코인: '+d.coin));
     if(d.sk)put(box,mk('p','','기술: '+d.sk));
     if(d.tm)put(box,mk('p','','발동: '+(c.tmOv||d.tm)));

@@ -127,7 +127,10 @@ try {
         for(const card of walk(side,e=>e.dataset.zone==='field'&&e.dataset.cardType==='U')){
           const numbers=walk(card,e=>e.className.startsWith('unit-value '));
           assert.deepEqual(numbers.map(e=>e.dataset.stat),['ap','dp','hp']);
-          assert.equal(walk(card,e=>e.className==='unit-values').length,1);
+          const panel=walk(card,e=>e.className==='unit-values');
+          assert.equal(panel.length,1);
+          assert.equal(Number(panel[0].dataset.digits),Math.max(...numbers.map(e=>e.textContent.length)));
+          assert.match(walk(card,e=>e.className==='unit-badge kills')[0].textContent,/^킬 \d+$/);
           assert.equal(walk(card,e=>e.className==='stats').length,0);
           for(const e of numbers)assert.match(e.textContent,/^[▲▼★]?-?\d+$/);
         }

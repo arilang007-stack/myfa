@@ -372,14 +372,28 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle[data-card-size="compact"] .field .card .card-face{width:min(100%,40px)}
 .card-face .art-fallback{display:none}
 .card-face img[hidden]+.art-fallback{display:grid;place-items:center;aspect-ratio:100/142;line-height:1.2;font-size:11px;overflow-wrap:anywhere}
-.unit-values{position:absolute;top:76.5%;right:1.5%;width:13.5%;height:19.7%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));background:#12202df5;border:1px solid #556475;border-radius:2px;pointer-events:none;overflow:hidden}
-.unit-value{display:grid;place-items:center;line-height:1;font-size:clamp(6px,9.5cqw,24px);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px #000}
+/* Size against the actual stat panel, not the whole card, and keep symbols/signs
+   on the same line as their digits. Widen only when a value actually needs it. */
+.unit-values{position:absolute;top:76.5%;right:1.5%;width:13.5%;height:19.7%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));background:#12202df5;border:1px solid #556475;border-radius:2px;pointer-events:none;container-type:size;overflow:hidden}
+.unit-values[data-digits="2"]{width:21%}
+.unit-values[data-digits="3"]{width:27%}
+.unit-values[data-digits="4"]{width:33%}
+.unit-values[data-digits="5"]{width:39%}
+.unit-values[data-digits="6"]{width:45%}
+.unit-values:not([data-digits="1"]):not([data-digits="2"]):not([data-digits="3"]):not([data-digits="4"]):not([data-digits="5"]):not([data-digits="6"]){width:56%}
+.unit-value{display:flex;justify-content:center;align-items:center;min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1;font-size:min(24px,30cqh,75cqw);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px #000}
 .unit-value+.unit-value{border-top:1px solid #556475}
 .unit-value.up{color:#9dff9e;background:#1c4f35}
 .unit-value.down{color:#ffc1af;background:#602d32}
-.unit-value[data-digits="3"],.unit-value[data-digits="4"]{font-size:clamp(5px,6.8cqw,18px)}
+.unit-value[data-digits="2"]{font-size:min(24px,30cqh,51cqw)}
+.unit-value[data-digits="3"]{font-size:min(24px,30cqh,36cqw)}
+.unit-value[data-digits="4"]{font-size:min(24px,30cqh,28cqw)}
+.unit-value[data-digits="5"]{font-size:min(24px,30cqh,22cqw)}
+.unit-value[data-digits="6"]{font-size:min(24px,30cqh,18cqw)}
+.unit-value:not([data-digits="1"]):not([data-digits="2"]):not([data-digits="3"]):not([data-digits="4"]):not([data-digits="5"]):not([data-digits="6"]){font-size:min(24px,30cqh,10cqw)}
 .unit-badges{position:absolute;top:8%;left:9%;right:4%;display:flex;flex-wrap:wrap;align-content:start;gap:1px;max-height:35%;overflow:hidden;pointer-events:none}
 .unit-badge{font-size:clamp(6px,9cqw,15px);font-weight:800;line-height:1.1;max-width:100%;border:1px solid #d0d8e2;border-radius:3px;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#343a56;color:#fff}
+.unit-badge.kills{color:#ffe6a6;background:#302819;border-color:#d5b86c;flex:none;font-variant-numeric:tabular-nums}
 .unit-badge.gain{color:#b6ffb5;background:#1c5436;border-color:#7ce68a}
 .unit-badge.loss{color:#ffc3b5;background:#713232;border-color:#ff977e}
 .detail-face{width:min(100%,30dvh,240px);margin:0 auto 4px}
