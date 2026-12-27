@@ -185,3 +185,25 @@ node gpt/ai_v4_test.mjs
 AI_APP_DECKS=1 AI_SEED_BASE=1920000 node gpt/ai_v4_benchmark.mjs 60 normal 6 /tmp/v4-a.jsonl
 AI_APP_DECKS=1 AI_SEED_BASE=1920000 AI_RECOVERY=1 node gpt/ai_v4_benchmark.mjs 60 normal 6 /tmp/v4-b.jsonl
 ```
+
+## 2026-12-27 — 5차 기존 덱 조합 탐색 및 공개 위협 예측
+
+- 기준: 실제 배포 중인 3차 보통 AI. 이전에 기각한 셔플·자원 가치 변경을 사용하지 않았다.
+- 조합 후보: 독립 점수가 높은 두 행동이 같은 종류라면 다른 행동 계열을 추가로 탐색한다. 소환 뒤 마법·장착, 마법 뒤 소환 등을 같은 시뮬레이션으로 비교하며 2단계 후보 예산은 12개로 제한한다. 소환 가산점은 순서와 무관하게 적용한다. `ai_v5_candidate.js`.
+- 위협 후보: 상대방의 화면에 이미 공개된 현재 소울만 예측에 이용하며 상대 핸드·덱은 가상 카드로 유지한다. 추가 유닛 모델의 위치도 앱의 앞칸 삽입을 반영한다. 가상 전투만 수정하며 실제 엔진 행동 규칙은 변경하지 않았다. `ai_v5_threat_candidate.js`.
+
+| 후보 | 정상 종료 | 승 | 패 | 승률 |
+|---|---:|---:|---:|---:|
+| 조합 탐색 | 60 | 28 | 32 | 46.7% |
+| 공개 위협 예측 | 60 | 27 | 33 | 45.0% |
+
+- 시험판 30개 덱, 시드 1930000부터, 동일 매치업 양쪽 AI 자리 교체. 두 시험은 동일한 60경기 조건을 공유하므로 독립 120판 표본으로 해석하지 않는다. 상태 검사·예측 오류·강제 준비 0건. 각각 공개 정보/상태 보존 148수 통과. 조합 후보 분산과 공개 소울·가상 앞칸 배치의 직접 시험 통과.
+- 두 후보 모두 승률이 기준 미만이라 실제 게임에는 적용하지 않았다. 엔진과 배포 AI, UI는 기존 그대로 유지하며 실제 브라우저 검증은 하지 않았다.
+- `ai_v5_matches.csv`에 각 경기의 덱, 시드, 승패, 턴, 행동 집계 저장. 다음 시험은 전체 점수식을 계속 바꾸기보다 펭귄·뱀파이어·엘프의 구체적인 마법/유닛 연계 상황을 고정하고, 카드 효과가 실제로 작동하는 행동 순서를 비교한 다음 통과한 전략만 적용한다.
+
+```sh
+node gpt/ai_v5_test.mjs
+node gpt/ai_v5_threat_test.mjs
+AI_APP_DECKS=1 AI_SEED_BASE=1930000 node gpt/ai_v5_benchmark.mjs 60 normal 6 /tmp/v5-combo.jsonl
+AI_APP_DECKS=1 AI_SEED_BASE=1930000 AI_THREAT=1 node gpt/ai_v5_benchmark.mjs 60 normal 6 /tmp/v5-threat.jsonl
+```
