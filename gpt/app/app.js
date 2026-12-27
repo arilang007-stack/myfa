@@ -4,7 +4,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay } from './card_display.js?v=20261227-death19';
-import { replayFrames } from './replay_frames.js?v=20261227-live21';
+import { replayFrames } from './replay_frames.js?v=20261227-wind26';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -425,6 +425,7 @@ function eventText(e) {
     case 'magicSet':return p+' 마법 배치'+(e.p===0?' · '+card():'');
     case 'enchantSet':return p+' 인챈트 배치'+(e.p===0?' · '+card():'');
     case 'magic':return p+' 마법 발동 · '+card();
+    case 'transform':return e.publicResult?p+' 필드 '+(e.slot+1)+'번 카드 교체 · '+card():null;
     case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
     case 'shadow':return p+' 섀도우 발동';
     case 'hero':return p+' 히어로 발동';
