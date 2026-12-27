@@ -1,3 +1,4 @@
+import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-archive28';
 import { deckNos } from './deck_pool.js';
 import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
@@ -40,7 +41,31 @@ function img(id, cls) {
   } else i.hidden = true;
   return i;
 }
+function archiveStatus(v) {
+  const parts=[v.connected?'GitHub 토큰 입력됨':'GitHub 미연결',v.sending?'전송 중':v.pending?'대기 '+v.pending+'판':'대기 없음'];
+  if(v.last)parts.push('최근 저장 완료');
+  if(v.message)parts.push(v.message);
+  if(v.storageError)parts.push('기기 저장 공간 또는 권한 확인 필요');
+  for(const key of ['archive-status','battle-archive-status']){
+    const el=$(key);if(el)el.textContent=parts.join(' · ');
+  }
+}
+let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
+const archive=createReplayArchive({storage:replayStorage,onChange:archiveStatus});
+archiveStatus(archive.state());
+function archiveCall(fn){
+  try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
+}
+function recordedAct(a,replay){
+  const before=S.log.length,side=actor(S);
+  try{
+    const events=act(S,a,{captureReplay:replay});
+    archiveCall(()=>archive.record(S,side,a,before));
+    return events;
+  }catch(e){archiveCall(()=>archive.record(S,side,a,before,e?.message||'action error'));throw e;}
+}
 function error(err) {
+  archiveCall(()=>archive.finish('error',S));
   failed = true; busy = false; available = [];
   closeCardZoom(); stopReplay(); hideReplay(); replaying=false;
   console.error('대전 처리 오류', err);
@@ -73,8 +98,11 @@ function start() {
     myDeck = decks.find(d => String(d.no) === $('deck').value); enemyDeck = decks.find(d => String(d.no) === $('opponent').value);
     level = $('difficulty').value;
     const expand = d => d.cards.flatMap(([id,n]) => Array(n).fill(id));
+    const deckIds=[expand(myDeck),expand(enemyDeck)],seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
-      decks:[expand(myDeck),expand(enemyDeck)],options:{frontInsert:true},seed:crypto.getRandomValues(new Uint32Array(1))[0] || 1});
+      decks:deckIds,options:{frontInsert:true},seed});
+    archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
+      level,options:{frontInsert:true},engineRevision:'20261227-field27',engineSourceCommit:'946754e3870935345ee25ea30b9cdc1d57f07978'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -86,7 +114,7 @@ async function humanAction(a) {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
     swapSource=null;
-    const id=gameId, events=act(S,a,{captureReplay:replayEnabled&&a.t==='ready'&&S.phase==='def'});
+    const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
     if (hasReplay(events)) { busy=true; await playReplay(events,id); }
     if(id!==gameId)return; busy=false; render(); runAI(id);
   } catch(e) { error(e); }
@@ -100,7 +128,7 @@ async function runAI(id) {
       if (id !== gameId) return;
       const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
-      const events=act(S,a,{captureReplay:replayEnabled&&a.t==='ready'&&S.phase==='def'});
+      const events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
       if(hasReplay(events)) await playReplay(events,id);
       if(id!==gameId)return; render();
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
@@ -660,6 +688,7 @@ function render() {
   }
 }
 function restart() {
+  archiveCall(()=>archive.finish('abandoned',S));
   gameId++; closeCardZoom();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
@@ -680,4 +709,12 @@ $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm
 $('skip-replay')?.addEventListener('click',stopReplay);
 $('replay-speed')?.addEventListener('click',()=>{replaySpeed=replaySpeed===1?2:1;syncReplaySpeed();});
 $('combat-replay')?.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();stopReplay();}});
+$('archive-connect')?.addEventListener('click',()=>{
+  const input=$('archive-token');const value=input?.value||'';if(input)input.value='';
+  archive.connect(value);
+});
+$('archive-disconnect')?.addEventListener('click',()=>archive.disconnect());
+$('archive-retry')?.addEventListener('click',()=>archive.flush());
+$('archive-link')?.setAttribute('href',replayDirectory);
+globalThis.addEventListener?.('online',()=>archive.flush());
 load();
