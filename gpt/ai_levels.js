@@ -222,15 +222,15 @@ function safeSimulation(S,fn) {
 // 같은 공개 정보, 같은 가상 난수에서 실제 준비 행동의 결과를 비교한다.
 function tacticalChoice(S,P,greedy) {
   const me=P.i, start=copyBoard(S,publicBoard(S,me),97+S.turn);
-  const candidates=orders(start,me);
+  const candidates=comboOrders(start,me);
   if(!candidates.length)return greedy;
   const selected=[], add=a=>{
     if(a&&a.t!=='ready'&&!selected.some(b=>JSON.stringify(b)===JSON.stringify(a)))selected.push(a);
   };
   add(greedy);
   for(const kind of ['summon','magic','item','hero','shadow','enchant'])add(candidates.find(a=>a.t===kind));
-  for(const a of candidates)if(selected.length<8)add(a);
-  const value=b=>(rollout(S,b,me,0)+rollout(S,b,me,1))/2;
+  for(const a of candidates)if(selected.length<10)add(a);
+  const value=b=>(rollout(S,b,me,0,true)+rollout(S,b,me,1,true))/2;
   let best=value(start), choice=ready;
   const beam=[];
   for(const a of selected){
@@ -242,8 +242,8 @@ function tacticalChoice(S,P,greedy) {
   }
   // 두 행동을 묶으면 이득인 조합도 평가한다 (소환 후 마법·아이템 등).
   for(const {b,a} of beam.sort((x,y)=>y.score-x.score).slice(0,2)){
-    const next=orders(b,me);
-    const follow=[...new Set([next.find(x=>x.t==='summon'),next.find(x=>x.t==='magic'),next.find(x=>x.t==='item'),next[0]].filter(Boolean))];
+    const next=comboOrders(b,me);
+    const follow=[...new Set([next.find(x=>x.t==='summon'),next.find(x=>x.t==='magic'),next.find(x=>x.t==='item'),next.find(x=>x.t==='enchant'||x.t==='shadow'||x.t==='hero'),...next.slice(0,2)].filter(Boolean))];
     for(const f of follow){
       const child=copyBoard(S,b,97+S.turn);act(child,f);
       const score=value(child)+(f.t==='summon'?1:0);
@@ -350,10 +350,11 @@ function addGuard(S,p,amount) {
   }
 }
 // 이번 전투 후 공수가 바뀐 다음 전투까지 진행한다. 가상 난수는 후보끼리 공유한다.
-function rollout(S,b,me,scenario) {
+function rollout(S,b,me,scenario,prepare=false) {
   const s=copyBoard(S,b,12347*S.turn+scenario*71839);
   if(s.phase==='over')return evaluate(s,me);
   const p=s.players[me],q=s.players[1-me];
+  if(prepare)prepareMagic(s,p,scenario);
   if(s.phase==='atk'){
     act(s,ready);
     const mana=prod(s,q)+1-q.field.filter(unit).reduce((sum,u)=>sum+upkeepOf(s,u),0);
@@ -366,6 +367,46 @@ function rollout(S,b,me,scenario) {
   if(!(scenario%2)) addGuard(s,p,p.soul.t+1);
   act(s,ready);act(s,ready);
   return now*.78+evaluate(s,me)*.22;
+}
+// Forecast a formation the AI can legally reach before ready. Magic first;
+// in one defensive scenario try weaker blockers ahead of valuable units.
+function prepareMagic(S,P,scenario){
+  const occupied=P.field.filter(Boolean);
+  if(occupied.length<2)return;
+  const strength=u=>u.lv*1.5+stat(u,'ap')+stat(u,'hp')*.7+stat(u,'dp')*.6;
+  const order=occupied.slice().sort((a,b)=>{
+    if(unit(a)!==unit(b))return unit(a)?1:-1;
+    return scenario&&S.phase==='def'&&unit(a)?strength(a)-strength(b):0;
+  }).map(u=>u.card.k);
+  for(let i=0;i<occupied.length;i++){
+    const a=nextSwap(P,order,legalActions(S));if(!a)break;act(S,a);
+  }
+}
+// Score only which legal candidates to examine earlier. The engine rollout
+// still decides their actual value. No deck order or opposing hand identities.
+function comboOrders(S,me){
+  const P=S.players[me], team=P.field.filter(unit).map(u=>S.cards[u.card.id]);
+  const ownHand=P.hand.filter(c=>c&&S.cards[c.id]?.t==='U').map(c=>S.cards[c.id]);
+  const ownMagic=[...P.hand.filter(Boolean),...P.field.filter(u=>u?.kind==='M').map(u=>u.card)]
+    .filter(c=>S.cards[c.id]?.t==='M');
+  const matches=(rows,defs)=>rows.some(r=>{
+    const txt=String(r[1]||'')+' '+String(r[4]||'');
+    return defs.some(d=>[d.race,d.aff,d.n].some(x=>x&&x!=='없음'&&x.length>=2&&txt.includes(x)));
+  });
+  const score=a=>{
+    const c=P.hand[a.h], d=c&&S.cards[c.id],rows=d?(S.effects?.[c.id]||[]):[];
+    if(a.t==='summon'){
+      // Give a candidate that enables known spell conditions a chance in the search.
+      const links=ownMagic.filter(m=>matches(S.effects?.[m.id]||[],[d])).length;
+      return 2+Math.min(3,links)*.7+(team.some(t=>t.race===d.race&&d.race!=='없음')?.35:0);
+    }
+    if(a.t==='magic'||a.t==='enchant'){
+      return 2+(matches(rows,team)?1.6:0)+(matches(rows,ownHand)?.7:0);
+    }
+    if(a.t==='item')return 2+(matches(rows,[S.cards[P.field[a.slot].card.id]])?1.6:0);
+    return 2;
+  };
+  return orders(S,me).sort((a,b)=>score(b)-score(a));
 }
 function orders(b,me) {
   const seen=new Set(), out=[];

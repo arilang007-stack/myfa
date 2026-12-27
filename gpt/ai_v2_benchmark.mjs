@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { newGame, actor, act, legalActions } from '../engine/game.js';
-import { chooseAction } from './ai_levels.js';
+import { chooseAction } from './ai_v2.js';
 import { chooseAction as chooseLegacyAction } from './ai_v1.js';
 import { deckNos } from './app/deck_pool.js';
 import { assertState } from '../engine/test/state_audit.mjs';

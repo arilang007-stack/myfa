@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {newGame,actor,act,legalActions,hooks} from '../engine/game.js';
 import {runEffects} from '../engine/effects.js';
-import {chooseAction} from './ai_levels.js';
+import {chooseAction} from './ai_v2.js';
 import {chooseAction as legacy} from './ai_v1.js';
 import {assertState} from '../engine/test/state_audit.mjs';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../engine/data/'+n+'.json',import.meta.url)));
