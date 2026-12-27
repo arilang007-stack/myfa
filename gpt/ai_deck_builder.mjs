@@ -33,7 +33,7 @@ export function validateDeck(d,cards,p){
  if(ids.some(id=>!owns(cards[id],p)))throw Error('unsupported color');
  return {points:points(ids,cards),size:ids.length,types:Object.fromEntries(['L','U','M','I','E'].map(t=>[t,ids.filter(id=>cards[id].t===t).length])),low:unit.filter(id=>cards[id].lv<=2).length};
 }
-export function createBuilder(cards,effects,decks,{poolMode='registered',contextWeight=0}={}){
+export function createBuilder(cards,effects,decks,{poolMode='registered',contextWeight=0,rankBonus=null}={}){
  if(!['registered','all'].includes(poolMode))throw Error('invalid pool mode');
  const frequency=new Map();
  for(const d of decks)for(const [id,n] of d.cards)frequency.set(id,(frequency.get(id)||0)+n);
@@ -74,7 +74,7 @@ export function createBuilder(cards,effects,decks,{poolMode='registered',context
  function score(id,p,ids){
   const c=cards[id], units=ids.filter(i=>cards[i].t==='U');
   const duplicate=ids.filter(i=>i===id).length;
-  const known=familiarity(id)+(contextWeight?association(id,p):0);
+  const known=(rankBonus?rankBonus(id,p,ids):0)+familiarity(id)+(contextWeight?association(id,p):0);
   if(c.t==='L')return 2*(c.prod?.t||0)+.25*(c.prod?.a?.[c.at]||0)+known-.06*c.dp-.35*duplicate;
   if(c.t==='U')return (power.get(id)||0)+known+Math.min(1,rows(id).length*.12)+(links(id,p,units)?.8:0)+Math.min(1.5,c.dp*.035)-duplicate*.45
     -(p.kind==='mixed'?.28*units.filter(i=>cards[i].race===c.race).length:0);
