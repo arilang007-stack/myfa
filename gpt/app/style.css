@@ -380,6 +380,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-value.up{color:#9dff9e;background:#1c4f35}
 .unit-value.down{color:#ffc1af;background:#602d32}
 .unit-symbol{display:block;min-width:0;line-height:1;font-size:min(11px,22cqh,27cqw);text-align:center}
+.unit-symbol[data-sign="minus"]{font-size:min(24px,30cqh,60cqw);font-weight:800}
 .unit-number{display:block;min-width:0;line-height:1;text-align:center;font-size:min(24px,30cqh,72cqw)}
 .unit-number[data-digits="2"]{font-size:min(24px,30cqh,46cqw)}
 .unit-number[data-digits="3"]{font-size:min(24px,30cqh,32cqw)}

@@ -32,7 +32,12 @@ Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomVal
 globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
-await import('./app.js');
+const {valueOverlay}=await import('./app.js');
+const sample=valueOverlay({stats:[{key:'ap',value:0,tone:'down'},{key:'dp',value:-1,tone:'down'},{key:'hp',value:2,tone:'down'}]});
+assert.deepEqual(sample.children.map(e=>e.textContent),['0','-1','2']);
+assert.deepEqual(sample.children.map(e=>e.children[1].dataset.digits),['1','1','1']);
+assert.equal(sample.children[1].children[0].dataset.sign,'minus');
+assert.match(sample.children[1]['aria-label'],/^DP -1/);
 try {
   for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
   assert.equal(nodes.start.disabled,false);
@@ -159,7 +164,7 @@ try {
           assert.equal(walk(card,e=>e.className==='unit-badges').flatMap(e=>walk(e,v=>v.className==='unit-kill-marker')).length,0);
           for(const cell of numbers){
             assert.deepEqual(cell.children.map(e=>e.className),['unit-symbol','unit-number']);
-            assert.match(cell.children[0].textContent,/^[▲▼★]?$/);
+            assert.match(cell.children[0].textContent,/^[▲▼★-]?$/);
             assert.match(cell.children[1].textContent,/^-?\d+$/);
           }
           if(!fieldZoomChecked){

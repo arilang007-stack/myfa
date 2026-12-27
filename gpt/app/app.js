@@ -169,7 +169,7 @@ function selectSwap(ref) {
   render();
 }
 // Cover the printed unit stat column, preserving the source image and its ratio.
-function valueOverlay(view) {
+export function valueOverlay(view) {
   const values=mk('span','unit-values');
   values.dataset.digits=String(Math.max(...view.stats.map(v=>((v.symbol||'')+v.value).length)));
   for(const v of view.stats){
@@ -177,9 +177,13 @@ function valueOverlay(view) {
     const cell=mk('span','unit-value '+v.tone);
     cell.dataset.stat=v.key;cell.dataset.digits=String(display.length);
     // Reserve the same symbol column for every row, even when there is no symbol.
-    const symbol=mk('span','unit-symbol',v.symbol||'');
-    const number=mk('span','unit-number',v.value);
-    number.dataset.digits=String(String(v.value).length);
+    // An ordinary negative value uses the otherwise empty symbol column for its sign.
+    // Its magnitude then has the same type size and alignment as a positive value.
+    const separateMinus=!v.symbol&&v.value<0;
+    const symbol=mk('span','unit-symbol',separateMinus?'-':v.symbol||'');
+    if(separateMinus)symbol.dataset.sign='minus';
+    const number=mk('span','unit-number',separateMinus?Math.abs(v.value):v.value);
+    number.dataset.digits=String(String(separateMinus?Math.abs(v.value):v.value).length);
     symbol.setAttribute('aria-hidden','true');number.setAttribute('aria-hidden','true');
     put(cell,symbol,number);
     cell.setAttribute('aria-label',v.key.toUpperCase()+' '+(v.symbol||'')+v.value+(v.delta?' ('+(v.delta>0?'+':'')+v.delta+')':''));
