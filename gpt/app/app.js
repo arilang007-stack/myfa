@@ -59,7 +59,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261227-exit30'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -679,7 +679,8 @@ function render() {
   side(1);side(0);
   $('turn-actions').replaceChildren();
   for(const a of available.filter(a=>a.t==='ready'||a.t==='shuffle'))put($('turn-actions'),actionButton(a));
-  if(!available.length){const wait=btn(busy?'컴퓨터 행동 중…':S.phase==='over'?'대전 종료':'준비 불가',()=>{},'primary waiting');wait.disabled=true;put($('turn-actions'),wait);}
+  if(over){const leave=btn('대전 종료',restart,'primary');leave.dataset.action='exit';put($('turn-actions'),leave);}
+  else if(!available.length){const wait=btn(busy?'컴퓨터 행동 중…':'준비 불가',()=>{},'primary waiting');wait.disabled=true;put($('turn-actions'),wait);}
   if(swapSource!=null)put($('turn-actions'),btn('교환 선택 취소',()=>{swapSource=null;render();}));
   abilityList();
   const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
@@ -692,11 +693,11 @@ function render() {
   if(!result.hidden){
     const title=S.winner===0?'승리':S.winner===1?'패배':'무승부';
     const reason={life:'라이프 판정',nodraw:'덱 보충 판정'}[[...S.log].reverse().find(e=>e.e==='end')?.why]||'엔진 종료 판정';
-    result.replaceChildren(mk('h2','',title),mk('p','',S.turn+'턴 · '+reason),mk('p','','나 '+S.players[0].life+' : '+S.players[1].life+' 상대'),btn('다시 시작',restart,'primary'));
+    result.replaceChildren(mk('h2','',title),mk('p','',S.turn+'턴 · '+reason),mk('p','','나 '+S.players[0].life+' : '+S.players[1].life+' 상대'),btn('대기 화면으로',restart,'primary'));
   }
 }
 function restart() {
-  archiveCall(()=>archive.finish('abandoned',S));
+  archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;

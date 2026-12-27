@@ -12,7 +12,7 @@ class El {
   addEventListener(k,f){this.listeners[k]=f;}
   setAttribute(k,v){this[k]=v;}
   removeAttribute(k){delete this[k];}
-  click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
+  click(detail=0){if(this.disabled)return;this.listeners.click?.({detail,preventDefault(){}});}
   getBoundingClientRect(){return {left:this.dataset.player==='1'?180:20,top:this.className==='replay-actor'?220:100,width:80,height:115};}
   animate(frames,options){assert.match(frames[0].transform,/^translate(?:X)?\(/);assert.ok(options.duration>0);flightCount++;}
   showModal(){this.open=true;this.mode="modal";}
@@ -243,6 +243,12 @@ try {
     }
     assert.equal(nodes.error.hidden,true,'UI error');assert.equal(nodes.result.hidden,false,'match did not end');assert.ok(details>0);
     assert.equal(nodes.detail.open,false);assert.equal(nodes['combat-replay'].hidden,true);assert.equal(nodes.mine.inert,undefined);
+    const exit=action(nodes['turn-actions'],'exit');
+    assert.ok(exit,'completed match must show an active exit button');
+    assert.equal(exit.textContent,'대전 종료');assert.ok(!exit.disabled);
+    assert.equal(nodes.result.children.at(-1).textContent,'대기 화면으로');
+    const exitButton=[exit,nodes.result.children.at(-1),nodes.restart][idx];
+    exitButton.click();assert.equal(nodes.setup.hidden,false);assert.equal(nodes.battle.hidden,true);
     for(let i=0;uploaded.length<=idx&&i<100;i++)await delay(5);
     assert.equal(uploaded.length,idx+1,'completed match uploaded automatically');
     const saved=uploaded[idx];assert.equal(saved.status,'complete');assert.equal(saved.final.phase,'over');
@@ -251,7 +257,7 @@ try {
     assert.ok(!JSON.stringify(saved).includes('github_pat_UI_TEST_ONLY'));
 
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
-    nodes.result.children.at(-1).click();assert.equal(nodes.setup.hidden,false);
+    assert.equal(nodes['archive-token'].value,'');
   }
   assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.ok(flightCount>0,'no field-to-clash animation');assert.ok(deathChecked,'no immediate death/grave update observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
