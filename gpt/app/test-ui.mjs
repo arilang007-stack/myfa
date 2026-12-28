@@ -54,9 +54,9 @@ assert.match(sample.children[1]['aria-label'],/^DP -1/);
 try {
   for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
   assert.equal(nodes.start.disabled,false);
-  assert.equal(nodes.deck.children.length,52);
-  assert.equal(nodes.opponent.children.length,52);
-  assert.equal(nodes.deck.children.filter(e=>e.textContent.includes('[노말]')).length,22);
+  assert.equal(nodes.deck.children.length,53);
+  assert.equal(nodes.opponent.children.length,53);
+  assert.equal(nodes.deck.children.filter(e=>e.textContent.includes('[노말]')).length,23);
   assert.equal(nodes.deck.children.filter(e=>e.textContent.includes('[천포]')).length,30);
   nodes['archive-token'].value='github_pat_UI_TEST_ONLY';nodes['archive-connect'].click();
   assert.equal(nodes['archive-token'].value,'');
@@ -65,7 +65,7 @@ try {
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
   const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
-  const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard'],['11','16','normal']];
+  const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard'],['11','16','normal'],['1001','16','normal']];
   for(const [idx,[d,o,level]] of matches.entries()){
     wide.matches=idx===1;
     nodes.deck.value=d;nodes.opponent.value=o;nodes.difficulty.value=level;nodes['start-form'].listeners.submit({preventDefault(){}});
