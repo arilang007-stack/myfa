@@ -25,15 +25,27 @@ for(const id of pool){
   assert.ok(a);act(S,a);assertState(S);
   assert.ok(!P.hand.includes(card));
   const u=P.field[0];
-  if(['U05031','U05032'].includes(id)){
-    assert.ok(!u&&P.grave.includes(card));
+  if(['I00741','I01241','I01516'].includes(id)){
+    assert.ok(!u && P.grave.includes(card) && S.log.some(e=>e.e==='itemGone'&&e.id===id));
+    assert.ok(S.log.some(e=>e.e==='destroy'&&e.why==='effect'));
+    totals.I++;continue;
+  }
+  if(id==='U04479'){
+    assert.ok(S.players[1].field.some(v=>v?.card===card));
+    totals.U++;continue;
+  }
+  if(/^U050(2[789]|3[0-3])$/.test(id)){
+    assert.ok(!u && (id==='U05027' ? !P.grave.includes(card) : P.grave.includes(card)));
     assert.ok(S.log.some(e=>e.e==='statusFire'&&e.name==='새크리파이스'));
     assert.ok(S.log.some(e=>e.e==='destroy'&&e.id===id&&e.why==='status'));
     totals.U++;continue;
   }
   if(d.t==='L')assert.ok(P.back.includes(card));
   else{
-    assert.equal(d.t==='I'?u.item:u.card,card);
+    if(/^U0745[1-7]$/.test(id)){
+      assert.equal(u.card.id,'U0'+(Number(id.slice(1))-7));
+      assert.ok(S.log.some(e=>e.e==='transform'&&e.id===u.card.id));
+    }else assert.equal(d.t==='I'?u.item:u.card,card);
     const view=publicUnitDisplay(u,S);
     assert.ok(view.stats.every(s=>Number.isFinite(s.value)));
     if(d.t==='I')assert.ok(view.skills.attack&&view.skills.defense);

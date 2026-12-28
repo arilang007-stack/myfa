@@ -29,6 +29,12 @@ for(const id of pool){
   const frames=replayFrames(events,cards);
   const kind=d.t==='M'?'magic':'enchant';
   const casts=events.filter(e=>e.e===kind&&e.id===id);
+  if(!casts.length && d.t==='E' && S.phase==='atk'){
+    act(S,{t:'ready'});
+    const next=act(S,{t:'ready'},{captureReplay:true});assertState(S);
+    casts.push(...next.filter(e=>e.e===kind&&e.id===id));
+    frames.push(...replayFrames(next,cards));
+  }
   if(!casts.length){pending.push(id);continue;}
   assert.equal(frames.filter(f=>f.kind===kind&&f.cards[0].id===id).length,casts.length);
   totals[d.t]++;

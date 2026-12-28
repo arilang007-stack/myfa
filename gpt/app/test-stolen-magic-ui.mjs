@@ -55,9 +55,17 @@ try{
     break;
    }
    const old=events.filter(e=>e.e!=='magicMoved').map(({board,...e})=>e);
-   if(JSON.stringify(old)!==JSON.stringify(r.actions[i].events))throw Error('events '+i);
+   // The archived game paid the tenth terrain bonus only on the next income.
+   const expected=structuredClone(r.actions[i]);
+   if(i===69||i===83){
+    const event=expected.events[0], before=i===69?4:9;
+    event.soul={before,produced:S.cards[event.id].prod,bonus:1,after:before+2};
+   }
+   if(i>=69&&i<=80)expected.after.players[0].soul.t++;
+   if(i>=83)expected.after.players[1].soul.t++;
+   if(JSON.stringify(old)!==JSON.stringify(expected.events))throw Error('events '+i);
    const stamp={turn:S.turn,phase:S.phase,winner:S.winner,players:S.players.map(p=>({life:p.life,lp:p.lp,soul:p.soul,deck:p.deck.length,hand:p.hand.map(c=>c?.id||null),field:p.field.map(u=>u?{id:u.card?.id,kind:u.kind,lv:u.lv,acted:u.acted}:null),grave:p.grave.length}))};
-   if(JSON.stringify(stamp)!==JSON.stringify(r.actions[i].after))throw Error('state '+i);
+   if(JSON.stringify(stamp)!==JSON.stringify(expected.after))throw Error('state '+i);
    if(i===81){moveFrames=replayFrames(events,S.cards).filter(f=>f.kind==='magicMoved');}
    if([17,81,85].includes(i)){
     render();const cell=$('enemy').children.find(x=>x.className==='field').children[0].children[0];
@@ -78,5 +86,5 @@ try{
  assert.equal(results.length,3);
  assert.equal(moveFrames.length,1);const f=moveFrames[0];assert.equal(f.cards[0].id,'M01895');
  assert.ok(f.board[1].field.some(u=>u?.id==='M01895'));
- console.log('91 matching actions and updated forced cast on action 92; stolen magic revealed, details, log, replay & hidden ordinary magic passed');
+ console.log('91 actions with terrain bonuses and updated forced cast on action 92; stolen magic revealed, details, log, replay & hidden ordinary magic passed');
 }finally{await unlink(fixture);}

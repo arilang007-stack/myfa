@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {newGame,hooks,act,legalActions} from '../../engine/game.js';
+import {runEffects} from '../../engine/effects.js';
+import {chooseAction} from '../ai_levels.js';
+const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
+const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
+function fresh(){
+ const S=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:23,options:{frontInsert:true}});
+ S.attacker=0;S.phase='atk';
+ const [p,q]=S.players, c=id=>({id,k:S.uid++});
+ p.lp=10;p.soul={a:{},t:20};
+ return {S,p,q,c,H:hooks(S)};
+}
+function end(S){act(S,{t:'ready'});act(S,{t:'ready'});}
+for(const [ids,n] of [[['U07703'],4],[['U07703','U06295'],5],[['U07564','U07703'],10],[['U00089'],4]]){
+ const {S,H,p,q}=fresh();
+ ids.forEach((id,i)=>H.summon(p,id,i,{}));
+ for(let i=0;i<2;i++)H.summon(q,'U07564',i,{});
+ runEffects(S,H,'M02955',0,['activated'],{src:'M02955'});
+ assert.equal(q.field[0]?H.stat(q.field[0],'hp'):0,10-n);
+ assert.equal(H.stat(q.field[1],'hp'),10);
+}
+for(const [id,last,bonus] of [['L00217','L00217',1],['L00007','L00007',1],['L00007',Object.keys(cards).find(k=>cards[k].t==='L'&&cards[k].prod?.a?.물===1&&cards[k].prod.t===1&&!cards[k].cost&&!effects[k]),0]]){
+ const {S,p,c}=fresh();p.back=Array.from({length:9},()=>c(id));p.hand[0]=c(last);
+ act(S,{t:'terrain',h:0});assert.equal(p.soul.t,21+bonus);
+ act(S,{t:'burnTerrain',slot:9});p.hand[0]=c(last);act(S,{t:'terrain',h:0});
+ assert.equal(p.soul.t,22+bonus);end(S);assert.equal(p.soul.t,10+bonus);
+}
+{
+ const {S,p,c}=fresh();p.hand=[c('U08206'),c('U07564'),c('M02955'),c('U06295'),null,null];
+ act(S,legalActions(S).find(a=>a.t==='summon'&&a.h===0));
+ for(let i=0;i<4;i++)end(S);
+ const changes=S.log.filter(e=>e.e==='handFx'&&e.id==='U07564').map(e=>e.toLv);
+ assert.deepEqual(changes,[7,6,5]);assert.equal(p.hand[1].costOv.t,5);
+ assert.ok(!p.hand[2].lvOv&&!p.hand[3].lvOv);
+}
+for(const level of ['보통','어려움']){
+ const {S,p,c}=fresh();p.soul.t=0;p.hand=Array.from({length:6},()=>c('U07564'));
+ assert.equal(chooseAction(S,{level}).t,'shuffle');
+ p.life=1;assert.notEqual(chooseAction(S,{level}).t,'shuffle');
+}
+console.log('soul, status, shuffle OK');

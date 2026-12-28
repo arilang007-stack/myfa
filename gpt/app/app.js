@@ -64,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-integration41'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-soul42'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-integration41',engineSourceCommit:'bf7834f68009764111efd17a1168a63a0e0ef634'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-soul42',engineSourceCommit:'19f0ca535be7a8a6661da4a1ca0881417b8b15f7'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -505,12 +505,14 @@ function eventText(e) {
   // 허용 목록만 표시: 비공개 효과의 id, 원시 로그, 핸드/덱 이동 카드명은 노출하지 않는다.
   const p=who(e.p), card=()=>e.id?name(e.id):'카드';
   switch(e.e){
+    case 'statusFire':return e.name==='켄드제압'?p+' 켄드제압 발동':null;
+    case 'handFx':return e.p===0&&e.fromLv!=null&&e.toLv!=null?'내 핸드 '+card()+' 레벨 '+e.fromLv+' → '+e.toLv:null;
     case 'opening':return p+' 시작 핸드 '+e.n+'장';
     case 'turn':return e.turn+'턴 시작 · '+who(e.attacker)+' 공격';
     case 'phase':return phaseNames[e.phase]||null;
     case 'terrain': {
       const label=p+' 지형 배치 · '+card(), s=e.soul;
-      return s?label+' · 소비('+costText(s.paid)+') · 생산('+costText(s.produced)+') · 총 소울 '+s.before+' → '+s.after:label;
+      return s?label+' · 소비('+costText(s.paid)+') · 생산('+costText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+' · 총 소울 '+s.before+' → '+s.after:label;
     }
     case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();
