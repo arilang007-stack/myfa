@@ -26,11 +26,11 @@ export function replayFrames(events,definitions) {
   for(const e of events){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
     if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
-    let title,info='',cards=[],ms=420,kind=e.e;
+    let title,info='',cards=[],ms=420,kind=e.e,fx=null;
     switch(e.e){
       case 'phase':
         if(!phaseLabels[e.phase])continue;
-        title=phaseLabels[e.phase];kind='phase-'+e.phase;previousPair=[];break;
+        title=phaseLabels[e.phase];kind='phase-'+e.phase;previousPair=[];if(e.phase==='battle'){fx={type:'start'};ms=650;}break;
       case 'coin':
         cards=[e.a,e.d].filter(Boolean);
         title=cards.some(v=>v.rolled!==false)?'코인 판정':'전투 대치';
@@ -40,17 +40,20 @@ export function replayFrames(events,definitions) {
       case 'hit':
         title=e.kind==='counter'?'반격':'공격';
         info=who(e.p)+' HP 피해 '+e.dmg;ms=850;
+        fx={type:'hit',source:e.source?.p??1-e.p,target:e.p,damage:e.dmg,stat:'HP',counter:e.kind==='counter'};
         cards=cardPair(e).map((v,i)=>{
           const before=previousPair.find(x=>same(x,v));
           return {...v,action:i===0?'strike':'impact',previous:before?.stats};
         });
         previousPair=cards;break;
       case 'direct':
-        title='직접 공격';info=who(e.p)+' LIFE '+e.life;ms=730;
+        title='직접 공격';info=who(e.p)+' LIFE '+e.life;ms=850;
+        fx={type:'direct',source:e.source?.p??1-e.p,target:e.p,damage:-e.life,stat:'LIFE'};
         cards=e.source?[{...e.source,action:'strike'}]:[];previousPair=[];break;
       case 'magic':
         title='마법 발동';info=who(e.p)+' · '+(definitions[e.id]?.n||'마법');
-        cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
+        cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
+        fx={type:'cast',attribute:definitions[e.id]?.at||'없음'};break;
       case 'transform':
       case 'summon':
       case 'magicMade':
@@ -62,7 +65,8 @@ export function replayFrames(events,definitions) {
       }
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
-        cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];break;
+        cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
+        fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
       case 'destroy': {
         title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
         // A face-down enemy card can be destroyed without ever being revealed.
@@ -70,7 +74,7 @@ export function replayFrames(events,definitions) {
         const dead=id&&previousPair.find(v=>same(v,e));
         previousPair=livePair(previousPair,e.board).filter(v=>v.p!==e.p);
         cards=[{p:e.p,slot:e.slot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats})},...previousPair];
-        ms=780;break;
+        ms=780;fx={type:'destroy',target:e.p};break;
       }
       case 'status':
         title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;break;
@@ -79,7 +83,7 @@ export function replayFrames(events,definitions) {
       default:continue;
     }
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
-    output.push({title,info,cards,ms,kind,board:e.board});
+    output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
   }
   return output;
 }

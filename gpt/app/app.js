@@ -6,7 +6,7 @@ import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId } from './card_display.js?v=20261228-forced36';
-import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261227-steal31';
+import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261228-battlefx39';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -64,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-skills38'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-battlefx39'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -597,7 +597,7 @@ function replayInert(on){
 function hideReplay(){
   clearReplaySources();replayInert(false);
   const stage=$('combat-replay');
-  if(stage){stage.hidden=true;$('replay-cards')?.replaceChildren();}
+  if(stage){stage.hidden=true;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
   delete $('battle').dataset.replaying;
 }
 function replayCard(v,snapshot){
@@ -627,6 +627,30 @@ function replayCard(v,snapshot){
     if(v.rolled===false&&v.f.length)put(card,mk('span','muted','이번 턴 판정 유지'));
   }
   return card;
+}
+// Decorative, event-driven effects: never change battle state or infer hidden card details.
+export function battleEffect(frame){
+  const f=frame.fx;if(!f)return null;
+  const layer=mk('div','battle-fx');layer.dataset.type=f.type;
+  if(f.attribute)layer.dataset.attribute=f.attribute;
+  if(f.source!=null)layer.dataset.source=f.source;
+  if(f.target!=null)layer.dataset.target=f.target;
+  layer.dataset.paired=String(frame.cards.length>1);
+  if(f.counter)layer.dataset.counter='1';
+  if(f.type==='start'){
+    put(layer,mk('span','fx-start-line'),mk('strong','fx-start-title','전투 시작'));
+  }else if(f.type==='cast'||f.type==='enchant'){
+    put(layer,mk('span','fx-halo'),mk('span','fx-ring'),mk('span','fx-ring second'),mk('span','fx-core'));
+  }else if(f.type==='hit'||f.type==='direct'){
+    put(layer,mk('span','fx-trail'),mk('span','fx-burst'));
+    if(Number.isFinite(f.damage))put(layer,mk('strong','fx-damage',f.stat+' '+(f.damage>0?'−'+f.damage:f.damage===0?'0':'+'+(-f.damage))));
+  }else if(f.type==='destroy')put(layer,mk('span','fx-burst'));
+  if(f.type!=='start'){
+    const sparks=mk('div','fx-sparks');
+    for(let i=0;i<8;i++)put(sparks,mk('span','fx-spark'));
+    put(layer,sparks);
+  }
+  return layer;
 }
 function syncReplaySpeed(){
   $('replay-speed').textContent='속도 '+replaySpeed+'×';
@@ -663,6 +687,7 @@ async function playReplay(events,id){
         return {el,key,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
+      const effect=battleEffect(f);$('replay-effects')?.replaceChildren(...(effect?[effect]:[]));
       if(actors.length&&!focused){stage.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});focused=true;}
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.

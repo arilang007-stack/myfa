@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards','archive-status','battle-archive-status','archive-token','archive-connect','archive-disconnect','archive-retry','archive-link'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards','replay-effects','archive-status','battle-archive-status','archive-token','archive-connect','archive-disconnect','archive-retry','archive-link'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -45,10 +45,14 @@ globalThis.fetch=async(url,options)=>{
 };
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
-const {valueOverlay,skillOverlay}=await import('./app.js');
+const {valueOverlay,skillOverlay,battleEffect}=await import('./app.js');
 const skills=skillOverlay({skills:{attack:'디바이드어택',defense:'기선제압'}});
 assert.deepEqual(skills.children.map(e=>[e.dataset.skill,e.textContent,e['aria-label']]),[['attack','공디바이드어택','공격 기술: 디바이드어택'],['defense','방기선제압','방어 기술: 기선제압']]);
 assert.equal(skillOverlay({skills:null}),null);
+const hitFx=battleEffect({cards:[{},{}],fx:{type:'hit',source:1,target:0,damage:3,stat:'HP',counter:true}});
+assert.equal(hitFx.dataset.source,1);assert.equal(hitFx.dataset.target,0);
+assert.equal(hitFx.children[2].textContent,'HP −3');
+assert.equal(battleEffect({cards:[]}),null);
 const sample=valueOverlay({stats:[{key:'ap',value:0,tone:'down'},{key:'dp',value:-1,tone:'down'},{key:'hp',value:2,tone:'down'}]});
 assert.deepEqual(sample.children.map(e=>e.textContent),['0','-1','2']);
 assert.deepEqual(sample.children.map(e=>e.children[1].dataset.digits),['1','1','1']);
@@ -79,6 +83,12 @@ try {
         assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
         assert.ok(!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(nodes['combat-replay'].dataset.kind),'post-combat popup');
         const frame=nodes['replay-progress'].textContent;
+        const kind=nodes['combat-replay'].dataset.kind;
+        const fx=nodes['replay-effects'].children[0];
+        if(['phase-battle','hit','direct','magic','enchant','destroy'].includes(kind)){
+          assert.ok(fx,'missing visual effect for '+kind);
+          assert.equal(fx.dataset.type,({'phase-battle':'start',magic:'cast'})[kind]||kind);
+        }else assert.equal(fx,undefined,'stale effect');
         const board=[nodes.mine,nodes.enemy].map(panel=>{
           const row=panel.children.find(e=>e.className==='field');
           const field=row.children.map(c=>c.children[0]);
@@ -248,7 +258,7 @@ try {
       clicks++;
     }
     assert.equal(nodes.error.hidden,true,'UI error');assert.equal(nodes.result.hidden,false,'match did not end');assert.ok(details>0);
-    assert.equal(nodes.detail.open,false);assert.equal(nodes['combat-replay'].hidden,true);assert.equal(nodes.mine.inert,undefined);
+    assert.equal(nodes.detail.open,false);assert.equal(nodes['combat-replay'].hidden,true);assert.equal(nodes.mine.inert,undefined);assert.equal(nodes['replay-effects'].children.length,0);
     const exit=action(nodes['turn-actions'],'exit');
     assert.ok(exit,'completed match must show an active exit button');
     assert.equal(exit.textContent,'대전 종료');assert.ok(!exit.disabled);

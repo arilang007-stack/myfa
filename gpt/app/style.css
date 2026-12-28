@@ -514,3 +514,48 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-skill-role{font-size:.86em;opacity:.9}
 .unit-skill-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .detail-skill-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
+
+/* Original procedural battle effects. Confined to the clash, never blocking controls. */
+#combat-replay .replay-visual{position:relative;isolation:isolate}
+#combat-replay[data-kind="phase-battle"] .replay-visual{min-height:clamp(66px,9dvh,108px)}
+#combat-replay #replay-effects{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.battle-fx{position:absolute;inset:0;--fx:#8eece3;--focus:50%;--reach:clamp(28px,calc(11dvh + 14px),104px);isolation:isolate}
+.battle-fx[data-attribute="불"]{--fx:#ff8b42}
+.battle-fx[data-attribute="물"]{--fx:#5acbff}
+.battle-fx[data-attribute="숲"]{--fx:#8be897}
+.battle-fx[data-attribute="대지"]{--fx:#e2bd69}
+.battle-fx[data-attribute="빛"]{--fx:#ffe89b}
+.battle-fx[data-attribute="암흑"]{--fx:#c19aff}
+.battle-fx[data-attribute="금속"]{--fx:#d2e4ec}
+.battle-fx:is([data-type="hit"],[data-type="direct"]){--fx:#ffce88}
+.battle-fx[data-counter="1"]{--fx:#8ddfff}
+.battle-fx[data-type="destroy"]{--fx:#e5b0a2}
+.battle-fx[data-target="0"][data-paired="true"],.battle-fx[data-type="direct"][data-target="0"]{--focus:calc(50% - var(--reach))}
+.battle-fx[data-target="1"][data-paired="true"],.battle-fx[data-type="direct"][data-target="1"]{--focus:calc(50% + var(--reach))}
+.fx-start-line{position:absolute;inset:12% 0;background:linear-gradient(100deg,transparent,#85b8c92e 30%,#b9f4ff55 50%,#85b8c92e 70%,transparent);border-block:1px solid #a3d6e088;animation:fx-start calc(.65s * var(--anim-fast)) both}
+.fx-start-title{position:absolute;inset:0;display:grid;place-items:center;color:#fff4d4;font-size:clamp(20px,5vw,36px);letter-spacing:.12em;text-shadow:0 2px 3px #11222c,0 0 18px #d8e8bd;animation:fx-title calc(.65s * var(--anim-fast)) both}
+.fx-halo,.fx-ring,.fx-core,.fx-burst{position:absolute;left:var(--focus);top:47%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);width:min(64%,23dvh,190px)}
+.fx-halo{background:radial-gradient(circle,transparent 28%,color-mix(in srgb,var(--fx) 48%,transparent) 55%,transparent 72%);animation:fx-halo calc(1s * var(--anim-fast)) both}
+.fx-ring{border:2px solid var(--fx);box-shadow:0 0 15px var(--fx),inset 0 0 10px var(--fx);animation:fx-ring calc(.86s * var(--anim-fast)) both}
+.fx-ring.second{border-style:dashed;width:min(52%,19dvh,160px);animation-delay:calc(.12s * var(--anim-fast))}
+[data-type="enchant"] .fx-ring{border-radius:24%;border-style:double}
+[data-type="enchant"] .fx-ring.second{border-style:dashed}
+.fx-core{width:min(18%,7dvh,52px);background:radial-gradient(circle,#fff9,var(--fx) 25%,transparent 70%);animation:fx-core calc(.8s * var(--anim-fast)) both}
+.fx-trail{position:absolute;top:44%;left:calc(50% - var(--reach));width:calc(2 * var(--reach));height:clamp(5px,1.4dvh,13px);border-radius:95% 12%;background:linear-gradient(90deg,transparent,var(--fx) 55%,#fff9);box-shadow:0 0 12px var(--fx);transform-origin:left center;animation:fx-trail calc(.72s * var(--anim-fast)) both}
+[data-source="1"] .fx-trail{transform-origin:right center;background:linear-gradient(270deg,transparent,var(--fx) 55%,#fff9);animation-name:fx-trail-back}
+.fx-burst{width:min(40%,15dvh,105px);background:repeating-conic-gradient(from 17deg,transparent 0deg 29deg,var(--fx) 30deg 34deg,transparent 35deg 45deg);mask-image:radial-gradient(circle,transparent 8%,#000 25%,#000 45%,transparent 72%);animation:fx-burst calc(.75s * var(--anim-fast)) both}
+.fx-damage{position:absolute;left:var(--focus);top:30%;white-space:nowrap;color:#fff1d4;background:#191c26dc;border:1px solid var(--fx);padding:3px 8px;border-radius:6px;font-size:clamp(14px,3.7vw,25px);font-weight:900;text-shadow:0 0 8px #a84220;animation:fx-damage calc(.85s * var(--anim-fast)) both}
+.fx-sparks{position:absolute;left:var(--focus);top:47%}
+.fx-spark{position:absolute;width:4px;height:12px;border-radius:2px;background:var(--fx);box-shadow:0 0 8px var(--fx);transform:rotate(var(--r)) translateY(-8px);animation:fx-spark calc(.87s * var(--anim-fast)) both}
+.fx-spark:nth-child(1){--r:0deg}.fx-spark:nth-child(2){--r:45deg}.fx-spark:nth-child(3){--r:90deg}.fx-spark:nth-child(4){--r:135deg}.fx-spark:nth-child(5){--r:180deg}.fx-spark:nth-child(6){--r:225deg}.fx-spark:nth-child(7){--r:270deg}.fx-spark:nth-child(8){--r:315deg}
+@keyframes fx-start{0%{opacity:0;transform:scaleX(.18)}40%,80%{opacity:1;transform:scaleX(1)}100%{opacity:0}}
+@keyframes fx-title{0%{opacity:0;transform:scale(.88)}25%,82%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fx-halo{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.65)}40%{opacity:.8;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes fx-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-35deg)}20%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35) rotate(35deg)}}
+@keyframes fx-core{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.4)}48%{opacity:.75;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes fx-trail{0%,13%{opacity:0;transform:rotate(-13deg) scaleX(.05)}40%{opacity:.9;transform:rotate(-5deg) scaleX(1)}75%,100%{opacity:0;transform:rotate(2deg) scaleX(1)}}
+@keyframes fx-trail-back{0%,13%{opacity:0;transform:rotate(13deg) scaleX(.05)}40%{opacity:.9;transform:rotate(5deg) scaleX(1)}75%,100%{opacity:0;transform:rotate(-2deg) scaleX(1)}}
+@keyframes fx-burst{0%,22%{opacity:0;transform:translate(-50%,-50%) scale(.2)}43%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+@keyframes fx-damage{0%,18%{opacity:0;transform:translate(-50%,8px) scale(.85)}37%,85%{opacity:1;transform:translate(-50%,-8px)}100%{opacity:0;transform:translate(-50%,-20px)}}
+@keyframes fx-spark{0%,25%{opacity:0;transform:rotate(var(--r)) translateY(-8px)}45%{opacity:.85}100%{opacity:0;transform:rotate(var(--r)) translateY(clamp(-92px,-10dvh,-40px)) scale(.4)}}
+@media(prefers-reduced-motion:reduce){#replay-effects .fx-start-title,#replay-effects .fx-damage{transform:translateX(-50%);left:var(--focus);inset-inline-end:auto}#replay-effects .fx-start-title{white-space:nowrap}#replay-effects :is(.fx-start-line,.fx-halo,.fx-ring,.fx-core,.fx-trail,.fx-burst,.fx-sparks){display:none}}
