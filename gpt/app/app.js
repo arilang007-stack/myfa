@@ -627,7 +627,7 @@ function showReplayBoard(board){
 }
 let replaySources=[];
 function clearReplaySources(){
-  for(const el of replaySources)delete el.dataset.replaySource;
+  for(const el of replaySources){delete el.dataset.replaySource;delete el.dataset.casting;}
   replaySources=[];
 }
 function replayInert(on){
@@ -679,7 +679,7 @@ export function battleEffect(frame){
   layer.dataset.paired=String(frame.cards.length>1);
   if(f.counter)layer.dataset.counter='1';
   if(f.type==='start'){
-    put(layer,mk('span','fx-start-line'),mk('strong','fx-start-title','전투 시작'));
+    put(layer,mk('span','fx-start-line'),mk('strong','fx-start-title','Battle Start'));
   }else if(f.type==='cast'||f.type==='enchant'){
     put(layer,mk('span','fx-halo'),mk('span','fx-ring'),mk('span','fx-ring second'),mk('span','fx-core'));
   }else if(f.type==='hit'||f.type==='direct'){
@@ -697,13 +697,56 @@ function syncReplaySpeed(){
   $('replay-speed').textContent='속도 '+replaySpeed+'×';
   $('replay-speed').setAttribute('aria-label',replaySpeed===1?'빠르게 재생':'일반 속도로 재생');
 }
+// Only compare public snapshots. A moving card keeps its key even if its slot changes.
+function markReplayChanges(before,after){
+  if(!before||!after)return;
+  for(const side of after){
+    const prev=before[side.p];
+    const field=Array.from($(side.p?'enemy':'mine').children).find(el=>el.className==='field');
+    if(!field||!prev)continue;
+    side.field.forEach((u,i)=>{
+      if(!u?.view||u.key==null)return;
+      const old=prev.field.find(x=>x?.key===u.key&&x.id===u.id)?.view;
+      if(!old)return;
+      const changes=u.view.stats.flatMap((s,j)=>{
+        const delta=s.value-old.stats[j]?.value;
+        return delta?[s.key.toUpperCase()+' '+(delta>0?'+':'')+delta]:[];
+      });
+      if(changes.length)put(field.children[i],mk('span','spell-change',changes.join(' · ')));
+    });
+  }
+}
+function markCastSlot(v){
+  const origin=replaySource(v).origin;
+  if(!origin)return;
+  origin.dataset.casting='1';replaySources.push(origin);
+}
+// Return surviving combatants before the next pair arrives. No guessed destination for a removed card.
+async function returnPair(actors,next){
+  if(!next?.board||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
+  let moving=false;
+  for(const {el,v} of actors){
+    if(!el.animate||v.key==null||v.action==='destroy'||v.action==='cast')continue;
+    if(next.cards.some(c=>c.p===v.p&&c.key===v.key))continue;
+    const i=next.board[v.p]?.field.findIndex(u=>u?.key===v.key&&u.id===v.id);
+    if(!(i>=0))continue;
+    const row=Array.from($(v.p?'enemy':'mine').children).find(e=>e.className==='field');
+    const a=el.getBoundingClientRect(),b=row?.children[i]?.getBoundingClientRect?.();
+    if(!a.width||!b?.width)continue;
+    const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+    el.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+b.width/a.width+')'}],
+      {duration:220/replaySpeed,easing:'ease-in-out',fill:'forwards'});
+    moving=true;
+  }
+  if(moving)await pauseReplay(220/replaySpeed);
+}
 async function playReplay(events,id){
   closeCardZoom();if($('detail').open)$('detail').close();
   const stage=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards);
   if(!frames.length){replaying=false;return;}
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
-  let previous=new Set(),focused=false;
+  let previous=new Set(),focused=false,spellBoard=null;
   try{
     for(const [index,f] of frames.entries()){
       if(id!==gameId||skipReplay)break;
@@ -716,6 +759,10 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(f.board);
+      if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
+      spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
+      if(spellBoard)markCastSlot(f.cards[0]);
+
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
         const key=[v.p,v.key??v.slot,v.id].join(':');
@@ -725,7 +772,7 @@ async function playReplay(events,id){
         const face=replayCard(v,snapshot);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
-        return {el,key,origin,oldRect:oldOrigins.get(v)};
+        return {el,key,v,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);$('replay-effects')?.replaceChildren(...(effect?[effect]:[]));
@@ -742,7 +789,9 @@ async function playReplay(events,id){
           {duration:Math.min(360,f.ms*.48)/replaySpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
       }
       previous=new Set(actors.map(a=>a.key));
-      await pauseReplay(f.ms/replaySpeed);
+      const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
+      await pauseReplay(duration/replaySpeed);
+      if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
   }finally{if(id===gameId){hideReplay();replaying=false;}}
 }
@@ -769,6 +818,19 @@ function render() {
   const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  if(!over){
+    const board=$('battle');
+    const toggle=btn('',()=>{
+      if(board.dataset.both)delete board.dataset.both;else board.dataset.both='1';
+      update();
+    },'board-toggle');
+    function update(){
+      toggle.textContent=board.dataset.both?'내 진영만':'상대 진영 보기';
+      toggle.setAttribute('aria-expanded',String(!!board.dataset.both));
+      toggle.setAttribute('aria-controls','enemy');
+    }
+    update();put(controls,toggle);
+  }
   $('status').replaceChildren(primary,controls);
   $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
   side(1);side(0);
@@ -792,6 +854,7 @@ function render() {
   }
 }
 function restart() {
+  delete $('battle').dataset.both;
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();

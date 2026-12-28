@@ -570,3 +570,117 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-changes{position:absolute;left:3%;top:60%;max-width:94%;background:#102535f5;color:#ffedba;border:1px solid #a48e65;border-radius:3px;font-weight:700;padding:1px 2px;font-size:clamp(5px,6cqw,16px);line-height:1.08;pointer-events:none}
 .enchant-live{font-size:13px;text-align:center;color:var(--teal);margin:4px 0}
 #heroes [data-action="hero"]{background:var(--gold);color:#142132;font-weight:700}
+
+/* Battle camera. The two public rows and the duel share one coordinate space. */
+#battle{
+  --night:radial-gradient(ellipse at 106% 65%,#287cff99,transparent 34%),
+    radial-gradient(ellipse at 82% 34%,#06286d,transparent 48%),
+    radial-gradient(ellipse at 0 92%,#123151,transparent 38%),#020610;
+}
+#battle:not([hidden]) .side{background:var(--night);border-radius:3px;border-color:#465577}
+#battle .field .card.empty{background:#010415aa;color:#708dc9;border:1px solid #254477;border-radius:1px}
+#battle .field-slot:has(.empty)::before{display:none}
+#battle .field{counter-reset:position}
+#battle .field-slot{counter-increment:position}
+#battle .field-slot .card.empty>span:first-child{font:0/1 serif}
+#battle .field-slot .card.empty>span:first-child:before{content:counter(position,upper-roman);font:700 clamp(15px,2vw,32px)/1 serif}
+#combat-replay[data-kind="phase-enchant"] .replay-visual{min-height:76px}
+#combat-replay[data-kind="phase-enchant"] .replay-visual:after{
+  content:'Enchant Start';position:absolute;inset:0;display:grid;place-items:center
+}
+#combat-replay .fx-start-title,#combat-replay[data-kind="phase-enchant"] .replay-visual:after{
+  font:900 clamp(21px,5.6dvh,58px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.045em;
+  color:white;text-shadow:0 3px 2px #000,0 0 9px #000;animation:stage-title calc(.85s * var(--anim-fast)) both
+}
+@keyframes stage-title{from{opacity:0;scale:1.22}24%,100%{opacity:1;scale:1}}
+#battle [data-casting]{position:relative;isolation:isolate;opacity:1}
+#battle [data-casting]::after,.fx-ring.second:after{
+  content:'';position:absolute;inset:0;margin:auto;width:96%;aspect-ratio:1;pointer-events:none;z-index:6;
+  background:var(--fx,#74eaff);clip-path:polygon(50% 0,94% 75%,6% 75%,50% 0,50% 6%,12% 72%,88% 72%,50% 6%,50% 0,50% 100%,6% 25%,94% 25%,50% 100%,50% 94%,88% 28%,12% 28%,50% 94%,50% 100%);
+}
+#battle [data-casting]::before{content:'';position:absolute;inset:0;margin:auto;width:94%;height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #8deeff;background:#0395ff55;box-shadow:0 0 14px #0af,inset 0 0 18px #0af;z-index:5}
+.spell-change{position:absolute;z-index:8;inset:35% 0 auto;text-align:center;font-weight:bold;color:#a7fbff;background:#001020de;font-size:clamp(11px,1.8dvh,20px);pointer-events:none}
+#combat-replay .fx-damage{background:none;border:0;color:#ff744e;text-shadow:1px 2px 1px #000,0 0 5px #280600;-webkit-text-stroke:.4px #481607}
+#combat-replay [data-counter] .fx-damage{color:#8ce9ff}
+#combat-replay .replay-actor:has([data-action="strike"]){z-index:6}
+#combat-replay .replay-card[data-action="strike"]{--dir:1;animation:duel-lunge calc(.85s * var(--anim-fast)) both}
+#combat-replay .replay-card[data-action="strike"][data-player="1"]{--dir:-1}
+@keyframes duel-lunge{
+  0%,85%,100%{transform:none}
+  18%{transform:translateX(calc(-10% * var(--dir))) rotate(calc(-4deg * var(--dir)))}
+  34%,39%{transform:translateX(calc(58% * var(--dir))) scale(1.06);filter:brightness(1.45)}
+  60%{transform:translateX(calc(6% * var(--dir)))}
+}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+  body:has(#battle[data-replaying]){overflow:hidden}
+  #battle[data-replaying="1"]{
+    --unit:min(16dvh,13vw);--gap:calc(.63 * var(--unit));
+    position:fixed;inset:0;margin:auto;width:min(100vw,148dvh);height:100dvh;z-index:80;
+    grid-template-columns:80% 20%;grid-template-rows:7% 26% 34% 26% 7%;gap:0;
+    align-items:center;background:var(--night);box-shadow:0 0 0 100vmax #02040a;isolation:isolate
+  }
+  #battle[data-replaying] #status,#battle[data-replaying] #turn-actions,
+  #battle[data-replaying] .side>:not(.field),#battle[data-replaying] .battle-tools>:not(#players-info){display:none}
+  #battle[data-replaying="1"] #battle-tools{grid-area:1/2/6/3;align-self:stretch;position:static;max-height:none;
+    background:linear-gradient(110deg,#201e19,#050607 32%,#141415);border:3px ridge #967450;padding:4px;align-content:center}
+  #battle[data-replaying] #players-info{position:static;background:none;border:0;padding:0;gap:2dvh}
+  #battle[data-replaying] .player-summary{background:#06090c;border-radius:0;border-color:#977957;padding:5px}
+  #battle[data-replaying] .metric{background:#161613;border-color:#403c33;border-radius:0}
+  #battle[data-replaying] .player-summary .metric strong{font-size:clamp(12px,2dvh,22px)}
+  #battle[data-replaying] #enemy,#battle[data-replaying] #mine{display:grid;grid-area:2/1/3/2;grid-template-columns:100%;padding:0;border:0;background:none;place-items:center}
+  #battle[data-replaying] #mine{grid-row:4/5}
+  #battle[data-replaying] .side .field{width:calc(5.25 * var(--unit));grid-template-columns:repeat(5,var(--unit));justify-content:space-between;gap:0}
+  #battle[data-replaying] .field-slot>:is(.card,.field-hidden){width:100%;height:auto;min-height:0;aspect-ratio:100/142;border:0;border-radius:0;padding:0;margin:0;justify-content:center}
+  #battle[data-replaying] .field-slot .card:is(.empty){border:1px solid #233884;justify-content:end;padding-bottom:4px}
+  #battle[data-replaying] .field-slot .card :is(.card-face,.art){width:100%;height:auto;max-height:none;max-width:none}
+  #battle[data-replaying] .field-slot>:is(.attached-item,.enchant-stack){position:absolute;bottom:0;left:0;max-width:100%;max-height:25%;overflow:hidden}
+  #battle[data-replaying] .field-slot:has([data-replay-source])::before{display:none}
+  #battle[data-replaying] [data-replay-source]:not([data-casting]){opacity:0}
+  #battle[data-replaying] #combat-replay{grid-area:1/1/6/2;height:100%;padding:0;display:grid;place-items:center;pointer-events:none}
+  #battle[data-replaying] #combat-replay .replay-header{position:absolute;inset:auto 0 0;height:7%;background:#090d15;border-color:#876d49;pointer-events:auto;flex-wrap:nowrap;z-index:10}
+  #battle[data-replaying] .replay-controls{flex:none;flex-wrap:nowrap}
+  #battle[data-replaying] .replay-message{overflow:hidden;max-height:100%}
+  #battle[data-replaying] #combat-replay .replay-visual{width:100%;height:34dvh;min-height:0;display:grid;align-items:center}
+  #battle[data-replaying] #combat-replay #replay-cards{gap:var(--gap);margin:0;align-items:center}
+  #battle[data-replaying] #combat-replay .replay-actor{flex:0 0 var(--unit);aspect-ratio:100/142}
+  #battle[data-replaying] #combat-replay .replay-card{display:block;padding:0;background:transparent;border:0;border-radius:0;box-shadow:0 3px 10px #000}
+  #battle[data-replaying] #combat-replay .replay-card :is(.replay-art,.replay-face){display:block;width:100%;height:auto;aspect-ratio:100/142}
+  #battle[data-replaying] .replay-card>.replay-seat,#battle[data-replaying] .replay-card>strong{display:none}
+  #battle[data-replaying] #combat-replay .replay-stats{position:absolute;top:102%;left:-15%;width:130%;font-size:clamp(10px,1.65dvh,18px);white-space:nowrap;text-shadow:1px 1px black}
+  #battle[data-replaying] .replay-coins{position:absolute;top:124%;right:-38%;width:330%;height:17dvh;align-items:center;justify-content:flex-start;gap:4%;padding:4%;border:2px ridge #967f64;background:#030406df}
+  #battle[data-replaying] [data-player="1"]>.replay-coins{top:auto;bottom:124%;right:auto;left:-38%}
+  #battle[data-replaying] .replay-coins:empty,#battle[data-replaying] .replay-coins:has(.muted:only-child){display:none}
+  #battle[data-replaying] .battle-fx{--reach:calc((var(--unit) + var(--gap)) / 2)}
+  #battle[data-replaying] .fx-start-line{display:none}
+  #battle[data-replaying] #combat-replay[data-kind="direct"] .replay-actor[data-player="0"]{left:calc(-.815 * var(--unit))}
+  #battle[data-replaying] #combat-replay[data-kind="direct"] .replay-actor[data-player="1"]{left:calc(.815 * var(--unit))}
+}
+@media(prefers-reduced-motion:reduce){
+  #battle #combat-replay .fx-start-title{transform:none;left:0}
+}
+
+/* Planning view. The opponent can be inspected without leaving the turn. */
+.board-toggle{display:none}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+  .shell:has(#battle:not([hidden])) .mast{display:none}
+  #battle .board-toggle{display:inline-block}
+  #battle:not([data-replaying]):not([data-both]):has(#result[hidden]) #enemy{display:none}
+  #battle:not([data-replaying]):not([data-both]):has(#result[hidden]) #mine{
+    grid-row:2/4;min-height:calc(100dvh - 126px);align-content:space-evenly;padding:1% 2%
+  }
+  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .field{
+    width:min(84%,85dvh);justify-self:center
+  }
+  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .hand{
+    width:min(100%,102dvh);justify-self:center
+  }
+  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .terrain-card{
+    flex-basis:9%;min-width:45px;background:#040911;border-radius:1px
+  }
+  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .terrain-art{
+    height:auto;width:100%;aspect-ratio:100/142;object-fit:contain
+  }
+  #battle:not([data-replaying]) #mine .row-heading{color:#a3c1e9}
+  #battle:not([data-replaying]) #mine .card:not(.can-act):not(.drop-valid){border-radius:1px}
+  #battle[data-replaying] #combat-replay .replay-coins .coin{height:min(6.7dvh,5.5vw);width:min(6.7dvh,5.5vw)}
+}
