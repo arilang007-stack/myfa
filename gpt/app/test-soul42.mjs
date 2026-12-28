@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {newGame,hooks,act,legalActions} from '../../engine/game.js';
+import {newGame,hooks,act,legalActions,costOf} from '../../engine/game.js';
 import {runEffects,customApi} from '../../engine/effects.js';
 import {chooseAction} from '../ai_levels.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
@@ -71,3 +71,26 @@ for (const [id,attributes,override,total] of [
   assert.deepEqual(p.soul,{a:attributes,t:total},id+' next turn');
 }
 console.log('꽃밭 배치·다음 턴·효과 생산량 우선 적용 통과');
+
+// 엔쉬너: use real on_attack rows, fixing only the coin outcome and opposing stats.
+import {changedHandCost} from './card_display.js';
+for(const id of ['U08673','U07377'])for(const [ap,mod,total] of [
+  [1,{},2],[0,{},3],[1,{costAdd:2},4],[1,{lvOv:4,costOv:{a:{},t:4}},3],
+  [1,{lvOv:2,costOv:{a:{},t:2}},2],[1,{costOv:{a:{물:2},t:4}},3]
+]){
+  const {S,p,q,c}=fresh();
+  S.cards={...cards,[id]:{...cards[id],st:ap+' / 1 / 5',coin:'0 / 0 / 0'},
+    guard:{t:'U',n:'방어',lv:1,st:'0 / 5 / 9',coin:'0 / 0 / 0',cost:{a:{},t:0},up:0}};
+  p.hand[0]=c(id);act(S,{t:'summon',h:0,slot:0});
+  const land=c('L00262'),first=Object.assign(c('M03603'),mod),second=c('U08007');
+  p.hand=[land,null,first,second,null,null];
+  act(S,{t:'ready'});q.hand[0]=c('guard');act(S,{t:'summon',h:0,slot:0});
+  const events=act(S,{t:'ready'});
+  assert.ok(events.some(e=>e.e==='hit'&&e.source?.id===id));
+  assert.equal(costOf(S,first).t,total);
+  assert.equal(changedHandCost(S,first)?.total??3,total,id+' '+JSON.stringify(mod));
+  if(mod.costOv?.a.물)assert.equal(first.costOv.a.물,2);
+  assert.ok(events.some(e=>e.skill==='컨트롤카드'&&e.toCost===total));
+  assert.equal(second.costOv,undefined);assert.equal(land.costOv,undefined);
+}
+console.log('엔쉬너 두 버전 AP 1·0, 지형 제외, 핸드 비용 표시 통과');

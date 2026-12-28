@@ -866,10 +866,27 @@ full('08632', { on_summon: x => {
 } });
 full('08671', { selfDie: x => { const i = firstHand(x, x.me); if (i >= 0) x.setHand(x.me, i, made(x, 'M03369', { tmOv: '공방' })); } });
 // 엔쉬너
-const control = atk1(x => {
-  const h = hcards(x.me).find(h => x.card(h).t !== 'L'); if (!h || costOfC(x, h).t <= 2) return;   // 지형이 아닌 첫 카드만 봄
-  const c = x.cardAt(h.id, Math.max(0, lvOf(x, h) - 1)); Object.assign(h, { lvOv: c.lvOv, costOv: c.costOv || h.costOv });
-});
+const control = x => {
+  const h = hcards(x.me).find(h => x.card(h).t !== 'L');
+  const p = x.me.i, skill = '컨트롤카드';
+  if (!h) { x.S.log.push({ e:'controlSkip', p, skill, reason:'empty' }); return; }
+  const base = costOfC(x, h), fromCost = base.t + (h.costAdd || 0);
+  const reason = x.raw(x.self, 'ap') < 1 ? 'ap' : fromCost <= 2 ? 'floor' : null;
+  if (reason) {
+    x.S.log.push({ e:'controlSkip', p, skill, id:h.id, reason, toCost:fromCost });
+    return;
+  }
+  // 인쇄 비용으로 재생성하면 원래 레벨로 돌아올 때 기존 비용이 그대로 남는다.
+  const fromLv = lvOf(x, h), a = { ...base.a };
+  if (fromCost <= colored(base)) {
+    const k = Object.keys(a).find(k => a[k] > 0);
+    if (k) a[k]--;
+  }
+  h.lvOv = Math.max(0, fromLv - 1);
+  h.costOv = { a, t:fromCost - 1 };
+  delete h.costAdd;
+  x.S.log.push({ e:'handFx', p, skill, id:h.id, op:'modify_level', fromLv, toLv:h.lvOv, fromCost, toCost:h.costOv.t });
+};
 const sacrifice = x => { const k = x.killer || x.other; if (!k || !x.live(k) || k.lv <= x.self.lv || !x.me.back.length) return; x.land(x.me); x.kill([k]); };
 const evolve = x => x.status([x.self], '차원의진화', 3);
 const evolveSt = { end: x => { x.self.upd = (x.self.upd || 0) + 1; x.addT([x.self], AH(2), 'permanent'); x.addOwn([x.self], '새크리파이스'); } };
