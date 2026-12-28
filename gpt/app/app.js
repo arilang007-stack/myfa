@@ -5,8 +5,8 @@ import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId, changedHandCost } from './card_display.js?v=20261228-ncs40';
-import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261228-battlefx39';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-hand55';
+import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261229-hand55';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -69,10 +69,11 @@ archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
+const localHands=new WeakMap();
 function recordedAct(a,replay){
   const before=S.log.length,side=actor(S);
   try{
-    const events=act(S,a,{captureReplay:replay});
+    const events=act(S,a,{captureReplay:replay,onLocalHand:(board,hand)=>localHands.set(board,hand)});
     archiveCall(()=>archive.record(S,side,a,before));
     return events;
   }catch(e){archiveCall(()=>archive.record(S,side,a,before,e?.message||'action error'));throw e;}
@@ -284,6 +285,8 @@ function closeCardZoom() {
 }
 function handChanges(c){
   const d=S.cards[c.id],labels=[];
+  const upkeep=handUpkeepLabel(S,c);
+  if(upkeep)labels.push(upkeep);
   if(c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
   if(c.tmOv&&c.tmOv!==d.tm)labels.push('발동 '+c.tmOv);
   if(c.lpOv!=null&&c.lpOv!==d.lp)labels.push('LP '+c.lpOv);
@@ -570,10 +573,19 @@ function replaySource(v){
   const visible=v.id&&Array.from(field.children).map(el=>el.children[0]).find(el=>el?.dataset.publicCard===v.id);
   return visible?{origin:visible,dim:visible}:{origin:at};
 }
-// Redraw only the public field and grave counter from the engine's event-time snapshot.
+// Replay the local hand at the same instant as the public board.
+function showLocalHand(board){
+  const hand=localHands.get(board);
+  const row=Array.from($('mine').children).find(el=>el.className==='hand');
+  if(!row||!hand)return;
+  const title=Array.from($('mine').children).find(el=>el.className==='row-heading'&&el.children[0]?.textContent==='핸드');
+  if(title)title.children[1].textContent=hand.filter(Boolean).length+' / '+hand.length;
+  row.replaceChildren(...hand.map((c,i)=>cardTile({p:0,zone:'hand',i},c)));
+}
 // Actions remain blocked until the actual act() result is rendered.
 function showReplayBoard(board){
   if(!board)return;
+  showLocalHand(board);
   for(const P of board){
     const panel=$(P.p?'enemy':'mine');
     if(P.metrics){
@@ -751,7 +763,8 @@ async function playReplay(events,id){
   const frames=replayFrames(events,S.cards);
   if(!frames.length){replaying=false;return;}
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
-  let previous=new Set(),focused=false,spellBoard=null;
+  let previous=new Set(),spellBoard=null;
+  available=[];
   try{
     for(const [index,f] of frames.entries()){
       if(id!==gameId||skipReplay)break;
@@ -781,7 +794,6 @@ async function playReplay(events,id){
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);$('replay-effects')?.replaceChildren(...(effect?[effect]:[]));
-      if(actors.length&&!focused){stage.scrollIntoView?.({block:'center',inline:'nearest',behavior:'instant'});focused=true;}
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
       for(const {el,key,origin,oldRect} of actors){

@@ -76,6 +76,13 @@ export function replayFrames(events,definitions) {
         cards=[{p:e.p,slot:e.slot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats})},...previousPair];
         ms=780;fx={type:'destroy',target:e.p};break;
       }
+      case 'handFx':
+      case 'controlSkip':
+        if(e.p!==0||e.skill!=='컨트롤카드')continue;
+        title=e.skill;
+        info=e.e==='handFx'?(definitions[e.id]?.n||'핸드 카드')+' · 소울 '+e.fromCost+' → '+e.toCost:
+          e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':'최소 2소울 제한';
+        cards=livePair(previousPair,e.board);ms=650;break;
       case 'status':
         title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;break;
       case 'statusGone':

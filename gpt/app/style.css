@@ -611,54 +611,44 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   34%,39%{transform:translateX(calc(58% * var(--dir))) scale(1.06);filter:brightness(1.45)}
   60%{transform:translateX(calc(6% * var(--dir)))}
 }
+/* Combat stays in the existing grid, between the two public fields. */
+#battle[data-replaying] #combat-replay{padding:0;align-self:center}
+#battle[data-replaying] .replay-header{padding:2px 4px}
+#battle[data-replaying] #combat-replay .replay-visual{min-height:calc(14.2dvh + 16px);display:grid;align-items:center}
+#battle[data-replaying] #combat-replay #replay-cards{gap:min(5vw,6dvh)}
+#battle[data-replaying] #combat-replay .replay-stats{position:relative;align-self:center}
+#battle[data-replaying] #combat-replay .replay-coins{width:min(18vw,16dvh)}
+#battle[data-replaying] #combat-replay .replay-card{overflow:visible}
+@media(max-width:639px),(max-aspect-ratio:4/5){
+  .shell:has(#battle[data-replaying]) .mast,
+  #battle[data-replaying] .opponent-hand-row,
+  #battle[data-replaying] .hand-tools,
+  #battle[data-replaying] .status-controls{display:none}
+  #battle[data-replaying] .side{gap:1px;padding:2px}
+  #battle[data-replaying] .side .field{width:min(100%,54dvh);justify-self:center}
+  #battle[data-replaying] #mine .hand{width:min(100%,66dvh);justify-self:center}
+  #battle[data-replaying] .side .row-heading{line-height:1.1}
+  #battle[data-replaying] .side .terrain-art{height:22px}
+  #battle[data-replaying] .side .side-head small{display:none}
+}
+#battle[data-replaying] .replay-actor{flex:0 1 min(25%,10dvh,100px)}
+#battle[data-replaying] .replay-card{padding:0;border:0;background:transparent}
+#battle[data-replaying] .replay-card>.replay-seat,
+#battle[data-replaying] .replay-card>strong{display:none}
+#battle[data-replaying] .replay-coins{position:absolute;top:0;left:102%;width:95%;gap:2px;justify-content:start}
+#battle[data-replaying] .replay-card[data-player="0"] .replay-coins{left:auto;right:102%;justify-content:end}
+#battle[data-replaying] .replay-stats{white-space:nowrap;line-height:1.1}
+#battle[data-replaying] .battle-fx{--reach:min(7dvh,15vw)}
+#battle[data-replaying] #mine .hand .hand-cost-badge{color:#fff0a6;border-color:#edbf62}
 @media(min-width:640px) and (min-aspect-ratio:4/5){
-  body:has(#battle[data-replaying]){overflow:hidden}
-  #battle[data-replaying="1"]{
-    --unit:min(16dvh,13vw);--gap:calc(.63 * var(--unit));
-    position:fixed;inset:0;margin:auto;width:min(100vw,148dvh);height:100dvh;z-index:80;
-    grid-template-columns:80% 20%;grid-template-rows:7% 26% 34% 26% 7%;gap:0;
-    align-items:center;background:var(--night);box-shadow:0 0 0 100vmax #02040a;isolation:isolate
-  }
-  #battle[data-replaying] #status,#battle[data-replaying] #turn-actions,
-  #battle[data-replaying] .side>:not(.field),#battle[data-replaying] .battle-tools>:not(#players-info){display:none}
-  #battle[data-replaying="1"] #battle-tools{grid-area:1/2/6/3;align-self:stretch;position:static;max-height:none;
-    background:linear-gradient(110deg,#201e19,#050607 32%,#141415);border:3px ridge #967450;padding:4px;align-content:center}
-  #battle[data-replaying] #players-info{position:static;background:none;border:0;padding:0;gap:2dvh}
-  #battle[data-replaying] .player-summary{background:#06090c;border-radius:0;border-color:#977957;padding:5px}
-  #battle[data-replaying] .metric{background:#161613;border-color:#403c33;border-radius:0}
-  #battle[data-replaying] .player-summary .metric strong{font-size:clamp(12px,2dvh,22px)}
-  #battle[data-replaying] #enemy,#battle[data-replaying] #mine{display:grid;grid-area:2/1/3/2;grid-template-columns:100%;padding:0;border:0;background:none;place-items:center}
-  #battle[data-replaying] #mine{grid-row:4/5}
-  #battle[data-replaying] .side .field{width:calc(5.25 * var(--unit));grid-template-columns:repeat(5,var(--unit));justify-content:space-between;gap:0}
-  #battle[data-replaying] .field-slot>:is(.card,.field-hidden){width:100%;height:auto;min-height:0;aspect-ratio:100/142;border:0;border-radius:0;padding:0;margin:0;justify-content:center}
-  #battle[data-replaying] .field-slot .card:is(.empty){border:1px solid #233884;justify-content:end;padding-bottom:4px}
-  #battle[data-replaying] .field-slot .card :is(.card-face,.art){width:100%;height:auto;max-height:none;max-width:none}
-  #battle[data-replaying] .field-slot>:is(.attached-item,.enchant-stack){position:absolute;bottom:0;left:0;max-width:100%;max-height:25%;overflow:hidden}
-  #battle[data-replaying] .field-slot:has([data-replay-source])::before{display:none}
-  #battle[data-replaying] [data-replay-source]:not([data-casting]){opacity:0}
-  #battle[data-replaying] #combat-replay{grid-area:1/1/6/2;height:100%;padding:0;display:grid;place-items:center;pointer-events:none}
-  #battle[data-replaying] #combat-replay .replay-header{position:absolute;inset:auto 0 0;height:7%;background:#090d15;border-color:#876d49;pointer-events:auto;flex-wrap:nowrap;z-index:10}
-  #battle[data-replaying] .replay-controls{flex:none;flex-wrap:nowrap}
-  #battle[data-replaying] .replay-message{overflow:hidden;max-height:100%}
-  #battle[data-replaying] #combat-replay .replay-visual{width:100%;height:34dvh;min-height:0;display:grid;align-items:center}
-  #battle[data-replaying] #combat-replay #replay-cards{gap:var(--gap);margin:0;align-items:center}
-  #battle[data-replaying] #combat-replay .replay-actor{flex:0 0 var(--unit);aspect-ratio:100/142}
-  #battle[data-replaying] #combat-replay .replay-card{display:block;padding:0;background:transparent;border:0;border-radius:0;box-shadow:0 3px 10px #000}
-  #battle[data-replaying] #combat-replay .replay-card :is(.replay-art,.replay-face){display:block;width:100%;height:auto;aspect-ratio:100/142}
-  #battle[data-replaying] .replay-card>.replay-seat,#battle[data-replaying] .replay-card>strong{display:none}
-  #battle[data-replaying] #combat-replay .replay-stats{position:absolute;top:102%;left:-15%;width:130%;font-size:clamp(10px,1.65dvh,18px);white-space:nowrap;text-shadow:1px 1px black}
-  #battle[data-replaying] .replay-coins{position:absolute;top:124%;right:-38%;width:330%;height:17dvh;align-items:center;justify-content:flex-start;gap:4%;padding:4%;border:2px ridge #967f64;background:#030406df}
-  #battle[data-replaying] [data-player="1"]>.replay-coins{top:auto;bottom:124%;right:auto;left:-38%}
-  #battle[data-replaying] .replay-coins:empty,#battle[data-replaying] .replay-coins:has(.muted:only-child){display:none}
-  #battle[data-replaying] .battle-fx{--reach:calc((var(--unit) + var(--gap)) / 2)}
-  #battle[data-replaying] .fx-start-line{display:none}
-  #battle[data-replaying] #combat-replay[data-kind="direct"] .replay-actor[data-player="0"]{left:calc(-.815 * var(--unit))}
-  #battle[data-replaying] #combat-replay[data-kind="direct"] .replay-actor[data-player="1"]{left:calc(.815 * var(--unit))}
+  #battle[data-replaying] .side .field{width:min(100%,54dvh);justify-self:center}
+  #battle[data-replaying] #mine .hand{width:min(100%,68dvh);justify-self:center}
+  #battle[data-replaying] .side{gap:1px}
+  #battle[data-replaying] .opponent-hand-row{display:none}
+  #battle[data-replaying] .side .row-heading{line-height:1.1}
+  #battle[data-replaying] .terrain-art{height:22px}
+  #battle[data-replaying] .hand-tools{display:none}
 }
-@media(prefers-reduced-motion:reduce){
-  #battle #combat-replay .fx-start-title{transform:none;left:0}
-}
-
 /* Keep both battlefields and both terrain rows visible during planning.
    On a short, unfolded display cap card-row width to leave room for both sides. */
 @media(min-width:640px) and (min-aspect-ratio:4/5){

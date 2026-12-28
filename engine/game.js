@@ -354,11 +354,13 @@ function openPlacementSlot(S, P) {
 }
 // Optional, ephemeral public replay snapshots. The engine still executes each action once.
 // Capture direct log pushes from custom effects too, and restore the log method afterwards.
-export function act(S, a, {captureReplay=false}={}) {
+export function act(S, a, {captureReplay=false,onLocalHand}={}) {
   if(!captureReplay)return act0(S,a);
   const log=S.log, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map();
   Object.defineProperty(log,'push',{configurable:true,writable:true,value:function(...events){
     const n=push.apply(this,events), board=publicReplayBoard(S);
+    // Local presentation only. Never attach private cards to public boards or logs.
+    if(onLocalHand)onLocalHand(board,structuredClone(S.players[0].hand));
     for(const e of events)captured.set(e,board);
     return n;
   }});

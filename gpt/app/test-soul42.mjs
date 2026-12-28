@@ -94,3 +94,45 @@ for(const id of ['U08673','U07377'])for(const [ap,mod,total] of [
   assert.equal(second.costOv,undefined);assert.equal(land.costOv,undefined);
 }
 console.log('엔쉬너 두 버전 AP 1·0, 지형 제외, 핸드 비용 표시 통과');
+
+// Event-time local hand must survive until presentation without entering public boards.
+import {handUpkeepLabel} from './card_display.js';
+import {replayFrames} from './replay_frames.js';
+for(const [attacker,target,ap,expected] of [
+ ['U06686','U07703',1,'유지비 4→3 · NCS 1'],
+ ['U06686','U08206',3,'유지비 4→3 · NCS 3'],
+ ['U06686','tint',1,'유지비 2→1'],
+ ['U06686','U07703',0,''],
+ ['U07377','M03603',1,''],['U08673','M03603',1,''],
+ ['U07377','M03603',0,''],['U08673','M03603',0,'']
+]){
+ const {S,p,q,c}=fresh();
+ S.cards={...cards,[attacker]:{...cards[attacker],st:ap+' / 1 / 5',coin:'0 / 0 / 0'},
+  tint:{...cards.U07703,at:'물',up:2,cost:{a:{물:2},t:4}},
+  guard:{t:'U',n:'방어',lv:1,st:'0 / 5 / 9',coin:'0 / 0 / 0',cost:{a:{},t:0},up:0}};
+ p.hand[0]=c(attacker);act(S,{t:'summon',h:0,slot:0});
+ const hope=attacker==='U06686',first=c(target),other=c('U08007');
+ p.hand=[c(hope?'M03603':'L00262'),null,first,other,null,null];
+ act(S,{t:'ready'});q.hand[0]=c('guard');act(S,{t:'summon',h:0,slot:0});
+ const snapshots=new WeakMap();
+ const events=act(S,{t:'ready'},{captureReplay:true,onLocalHand:(board,hand)=>snapshots.set(board,hand)});
+ const frames=replayFrames(events,S.cards),hit=frames.find(f=>f.kind==='hit'&&f.cards[0].id===attacker);
+ assert.ok(hit);
+ const hand=snapshots.get(hit.board),seen=hand[2];
+ assert.equal(seen.k,first.k);assert.equal(handUpkeepLabel(S,seen),expected);
+ assert.equal(hand[3].hup,undefined);assert.equal(hand[3].costOv,undefined);
+ assert.ok(hit.board.every(side=>!('hand' in side)));
+ assert.ok(S.log.every(e=>!('board' in e)));
+ assert.equal(snapshots.get(frames.find(f=>f.kind==='phase-battle').board)[2].costOv,undefined);
+ if(hope){
+   assert.equal(costOf(S,seen).t,cards[target]?.cost.t??4);
+   if(target==='tint')assert.deepEqual(costOf(S,seen).a,{물:3});
+   assert.equal(first.hup,ap?-1:undefined);
+ }else{
+   const control=frames.find(f=>f.kind===(ap?'handFx':'controlSkip'));
+   assert.ok(control);assert.equal(costOf(S,snapshots.get(control.board)[2]).t,ap?2:3);
+   assert.equal(costOf(S,seen).t,ap?2:3);
+ }
+ first.hup=100;assert.equal(handUpkeepLabel(S,seen),expected);
+}
+console.log('신천지발견과 컨트롤카드 공격 시점 핸드·비공개 분리 통과');

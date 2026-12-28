@@ -84,6 +84,8 @@ try {
     while(nodes.result.hidden&&nodes.error.hidden&&clicks<800){
       if(!nodes['combat-replay'].hidden){
         assert.equal(nodes['combat-replay'].open,undefined,'no modal replay');assert.equal(nodes.battle.dataset.replaying,'1');assert.equal(nodes.mine.inert,'');
+        assert.equal(walk(nodes.mine,e=>e.dataset.zone==='hand').length,6);
+        assert.equal(walk(nodes.enemy,e=>e.dataset.zone==='hand').length,0);
         assert.ok(nodes['replay-title'].textContent);assert.match(nodes['replay-progress'].textContent,/\d+ \/ \d+/);
         assert.ok(!['phase-battleEnd','phase-soulCost','draw','upkeep','end'].includes(nodes['combat-replay'].dataset.kind),'post-combat popup');
         const frame=nodes['replay-progress'].textContent;
