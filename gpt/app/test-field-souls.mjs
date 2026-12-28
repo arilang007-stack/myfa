@@ -54,3 +54,31 @@ for(const left of [0,5]){
  assert.deepEqual(before.map((v,i)=>v-hp()[i]),[left,left,0,0]);
 }
 console.log('거인의허기 유소울 0·5·6 및 아군 제외 통과');
+
+// 설명과 다른 기존 엔진 판정 유지. 양쪽 플레이어가 시전하는 경우를 확인한다.
+for(const side of [0,1]){
+ function setup(allies,enemies){
+  const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:45});
+  const h=hooks(game);
+  const place=(ids,i)=>ids.map((id,j)=>h.summon(game.players[i],id,j,{ncs:id==='U00089'}));
+  const a=place(allies,side),b=place(enemies,1-side);
+  return {a,b,h,fire:id=>runEffects(game,h,id,side,['activated'],{src:id})};
+ }
+ // 신병교육은 아군별 유소울(0,5)과 관계없이 적 첫 유닛의 레벨과 유소울을 쓴다.
+ for(const enemies of [[],['U00089','U00786']]){
+  const {a,h,fire}=setup(['U06440','U00162'],enemies);
+  const stats=()=>a.map(u=>[h.stat(u,'ap'),h.stat(u,'hp')]);
+  const before=stats();
+  fire('M01477');
+  assert.deepEqual(stats(),before.map(([ap,hp])=>enemies.length?[ap+8,hp+4]:[ap,hp]));
+ }
+ // 소울페이징은 아군 첫 유닛과 유소울 수가 같은 첫 적만 선택한다.
+ for(const [ids,match] of [[['U00162','U00089','U00089'],1],[['U00089','U00089'],0],[['U00162'],-1]]){
+  const {a,b,fire}=setup(['U00089','U00162'],ids);
+  const units=[...a,...b];
+  for(const u of units)u.acted=false;
+  fire('M01419');
+  assert.deepEqual(units.map(u=>u.acted),[match>=0,false,...b.map((_,i)=>i===match)]);
+ }
+}
+console.log('신병교육·소울페이징 양측 시전 10건 통과');
