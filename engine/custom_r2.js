@@ -488,12 +488,12 @@ M.M03190 = x => {
   const u = x.A.find(v => v.lv >= 2); if (!u) return;
   const kinds = new Set(x.me.back.flatMap(L => Object.entries(x.prod(L).a || {}).filter(([, v]) => v > 0).map(([k]) => k)));
   if (kinds.size <= 1) {
-    const at = x.d(u).at, id = token(x, 'T_SERPENTN_' + at, { n: '시서펜트N', at, lv: 8, st: '8 / 0 / 9', coin: '+C3 / +C2 / 0', eq: ['야수'], cost: { a: colorAt(at) ? { [at]: 4 } : {}, t: 8 }, img: 'M03190' });
+    const at = x.d(u).at, id = token(x, 'T_SERPENTN_' + at, { n: '시서펜트N', at, lv: 8, st: '8 / 0 / 9', coin: '+C3 / +C2 / 0', eq: ['야수'], cost: { a: colorAt(at) ? { [at]: 4 } : {}, t: 8 }, img: 'U00089' });
     x.morphTo(u, id);
     for (const e of x.B.slice(0, 2)) {
       const big = e.lv >= 3 && e.lv <= 5; if (!(e.lv <= 2 || big)) continue;
-      const s = big ? token(x, 'T_SKEL', { n: '스켈톤', at: '암흑', race: '스켈톤', lv: 3, st: '3 / 1 / 3', coin: '+C4 / 0 / 0', cost: { a: { 암흑: 2 }, t: 3 } })
-        : token(x, 'T_SKELN', { n: '스켈톤N', at: '암흑', race: '스켈톤', lv: 2, st: '0 / 1 / 5', coin: '+2C3 / 0 / -C3', cost: { a: { 암흑: 2 }, t: 2 } });
+      const s = big ? token(x, 'T_SKEL', { n: '스켈톤', at: '암흑', race: '스켈톤', lv: 3, st: '3 / 1 / 3', coin: '+C4 / 0 / 0', cost: { a: { 암흑: 2 }, t: 3 }, img: 'U00005' })
+        : token(x, 'T_SKELN', { n: '스켈톤N', at: '암흑', race: '스켈톤', lv: 2, st: '0 / 1 / 5', coin: '+2C3 / 0 / -C3', cost: { a: { 암흑: 2 }, t: 2 }, img: 'U04359' });
       x.morphTo(e, s);
     }
   }

@@ -54,6 +54,12 @@ export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
 // 핸드·필드 카드의 발동시점은 효과로 바뀔 수 있음(tmOv, 3-19)
 const Ct = (S, card) => (card.tmOv ? { ...C(S, card), tm: card.tmOv } : C(S, card));
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
+// Forced field magic ignores printed attack/defense timing. Its existing
+// acted flag (including effect-specific action-disabled entry) still governs
+// whether it can fire now or must wait for the next turn.
+const forcedFieldMagic = m => !(m.handSetOwner === m.owner && m.handSetId === m.card.id)
+  && !(m.transformOwner === m.owner && m.transformId === m.card.id);
+const fieldTimingOk = (S, m, r) => forcedFieldMagic(m) || timingOk(Ct(S, m.card), r);
 // 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
 // 값이 없는 카드는 제한하지 않음
 export function canEquip(ucd, icd) {
@@ -62,7 +68,15 @@ export function canEquip(ucd, icd) {
   return ucd.eq.some(k => icd.eq.includes(k));
 }
 const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 'summon', 'magicMade']);
-function ev(S, e) { S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e; }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
+function ev(S, e) {
+  // In-place replacement is distinct from effect-created/relocated magic.
+  // Preserve printed timing for replacement effects pending a separate rule.
+  if (e.e === 'transform') {
+    const m = S.players[e.p]?.field[e.slot];
+    if (m?.kind === 'M' && m.card.id === e.id) { m.transformOwner = m.owner; m.transformId = m.card.id; }
+  }
+  S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e;
+}   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
 function openingHand(S, P) {
   // 처음 6장에 LP 1 기본 지형이 없으면 나올 때까지 자동으로 다시 섞어 받음(라이프 감소 없음, 12-18 사용자).
@@ -113,7 +127,9 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; delete u.coinUp; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
+    for (const u of P.field) if (u) {
+      u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; delete u.coinUp;
+    }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   for (const P of S.players) delete P.left;
@@ -408,7 +424,7 @@ function act0(S, a) {
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
       openPlacementSlot(S, P);
-      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn };
+      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn, handSetOwner: P.i, handSetId: c.id };
       ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); if (S.opt.frontInsert && !S.opt.fixed) synergy(S, hooks(S)); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
@@ -528,7 +544,7 @@ function held(S, D) {
 }
 // 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
 function defFront(S, D) {
-  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(Ct(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
+  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && fieldTimingOk(S, x, 'def'))));  // 행동불능 유닛은 막지 못함
 }
 function fireMagic(S, P, m) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
@@ -651,7 +667,7 @@ function battle(S) {
     if (!u) { if (S.opt.fixed) continue; break; }
     if (u.acted) continue;
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
-      if (!timingOk(Ct(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
+      if (!fieldTimingOk(S, u, 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
       const y = held(S, D) || defFront(S, D);
       if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
       continue;
@@ -667,6 +683,15 @@ function battle(S) {
     }
     fight(S, A, u, D, d, rate);
     if (alive(S, u)) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
+  }
+  // Forced, action-ready magic must still resolve if no combatant met it.
+  // Resolve remaining cards in field order, including effects that create
+  // further ready magic. Explicitly action-disabled entries wait as usual.
+  const waiting = () => [A,D].flatMap(P=>P.field).find(m=>m?.kind==='M'&&forcedFieldMagic(m)&&!m.acted);
+  for (let n=0, m; (m=waiting()); n++) {
+    if (n>=100) throw Error('forced field magic resolution loop');
+    fireMagic(S,S.players[m.owner],m);
+    if (checkLife(S)) return;
   }
   S.window = null;
   ev(S, { e: 'phase', phase: 'battleEnd' });
