@@ -64,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-transform37'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-skills38'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-transform37',engineSourceCommit:'463a00e2ecf5f0746a295bcf4baf20e1515de372'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-skills38',engineSourceCommit:'c51fc465639caf67721ff77d428dccde6daa1451'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -235,9 +235,22 @@ export function valueOverlay(view) {
   }
   return values;
 }
+export function skillOverlay(view){
+  if(!view.skills)return null;
+  const panel=mk('span','unit-skills');
+  for(const [side,label,skill] of [['attack','공',view.skills.attack],['defense','방',view.skills.defense]]){
+    const row=mk('span','unit-skill '+side);
+    row.dataset.skill=side;
+    row.setAttribute('title',(side==='attack'?'공격':'방어')+' 기술: '+skill);
+    row.setAttribute('aria-label',(side==='attack'?'공격':'방어')+' 기술: '+skill);
+    put(row,mk('span','unit-skill-role',label),mk('span','unit-skill-name',skill));put(panel,row);
+  }
+  return panel;
+}
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  const skills=skillOverlay(view);if(skills)put(frame,skills);
   const badges=mk('span','unit-badges');
   if(view.kills!=null){
     const kill=mk('span','unit-kill-marker','킬 '+view.kills);
@@ -272,7 +285,7 @@ function openDetail(ref) {
   $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
-    const view=unitDisplay(u);
+    const view=unitDisplay(u,S);
     const zoom=btn('',()=>openCardZoom(c,view),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
     put(zoom,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
@@ -282,6 +295,10 @@ function openDetail(ref) {
     if(lines.length){
       put(box,mk('h3','detail-note-heading','부가설명'));
       for(const line of lines)put(box,mk('p',line.startsWith('▶ 상성효과')?'detail-note affinity-heading':'detail-note',line));
+    }
+    if(view?.skills){
+      const skillInfo=mk('div','detail-skill-info');
+      put(skillInfo,mk('p','detail-note','공격 기술: '+view.skills.attack),mk('p','detail-note','방어 기술: '+view.skills.defense));put(box,skillInfo);
     }
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
@@ -331,7 +348,7 @@ function cardTile(ref,c,u=null) {
   if(ref.zone==='field'){p.dataset.publicCard=c.id;p.dataset.publicKey=String(c.k);}
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
-  const view=unitDisplay(u);
+  const view=unitDisplay(u,S);
   if(view)put(p,overlayFace(c,view));
   else put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
   return p;

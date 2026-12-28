@@ -506,3 +506,11 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 
 /* Allow intentional own terrain dragging; quick swipes retain scroll behavior in drag.js. */
 #mine .terrain-card.drag-source{touch-action:none;cursor:grab}
+
+/* Live attack/defense skill labels. Two independent rows, clear of AP/DP/HP. */
+.unit-skills{position:absolute;top:72%;left:3%;right:17%;display:grid;gap:1px;pointer-events:none;line-height:1.13;z-index:1}
+.unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px;padding:1px 2px;border:1px solid #c5ad7d;border-radius:2px;background:#28201cec;color:#ffe6b0;font-size:clamp(5px,5.3cqw,14px);font-weight:750;white-space:nowrap;min-width:0}
+.unit-skill.defense{background:#142e43ed;border-color:#8eb4dc;color:#d5edff}
+.unit-skill-role{font-size:.86em;opacity:.9}
+.unit-skill-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.detail-skill-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
