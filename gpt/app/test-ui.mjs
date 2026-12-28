@@ -45,7 +45,8 @@ globalThis.fetch=async(url,options)=>{
 };
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
-const {valueOverlay,skillOverlay,battleEffect,handCostBadge}=await import('./app.js');
+const {valueOverlay,skillOverlay,battleEffect,handCostBadge,soulColumn}=await import('./app.js');
+assert.deepEqual(soulColumn({ncs:1,up:3}).children.map(e=>e.textContent),['N','','','']);
 const skills=skillOverlay({skills:{attack:'디바이드어택',defense:'기선제압'}});
 assert.deepEqual(skills.children.map(e=>[e.dataset.skill,e.textContent,e['aria-label']]),[['attack','공디바이드어택','공격 기술: 디바이드어택'],['defense','방기선제압','방어 기술: 기선제압']]);
 assert.equal(skillOverlay({skills:null}),null);

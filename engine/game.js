@@ -226,6 +226,13 @@ export function stat(u, k, flips = u.flips) {
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
+// Only replace printed circles when a neutral unit's upkeep actually changed.
+export function neutralMarks(S,c,up,lv){
+  const d=S?.cards[c?.id];
+  if(d?.t!=='U'||!['없음','무'].includes(d.at)||up===d.up||lv!==d.lv||
+     !Number.isInteger(lv)||lv<1||lv>10||up<0||up>lv)return null;
+  return {ncs:lv-up,up};
+}
 export function publicUnitDisplay(u,S) {
   if(u?.kind!=='U')return null;
   const stats=['ap','dp','hp'].map(key=>{
@@ -242,7 +249,7 @@ export function publicUnitDisplay(u,S) {
     const up=upkeepOf(S,u);
     if(up!==(printed.up||0))changes.push('유지비 '+up);
   }
-  return {stats,statuses,skills,...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  return {stats,statuses,skills,...(printed&&{neutral:neutralMarks(S,u.card,upkeepOf(S,u),u.lv)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution

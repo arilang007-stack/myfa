@@ -1,12 +1,12 @@
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role } from '../../engine/game.js';
+import { newGame, actor, act, role, neutralMarks } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-hand55';
-import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261229-hand55';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-live56';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-live56';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -116,7 +116,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-audit53',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-live56',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -248,9 +248,25 @@ export function skillOverlay(view){
   }
   return panel;
 }
+export function soulColumn(marks){
+  if(!marks)return null;
+  const col=mk('span','live-souls');
+  col.setAttribute('aria-label','NCS '+marks.ncs+' · 유지비 '+marks.up);
+  for(let i=0;i<marks.ncs+marks.up;i++)put(col,mk('span',i<marks.ncs?'ncs-orb':'up-orb',i<marks.ncs?'N':''));
+  return col;
+}
+function handFace(c,cls){
+  const d=S.cards[c.id],cost=d?.cost&&changedHandCost(S,c);
+  const marks=c.hup&&!cost?neutralMarks(S,c,Math.max(0,(d.up||0)+c.hup),c.lvOv??d.lv):null;
+  if(!marks)return img(c.id,cls);
+  const frame=mk('span','card-face hand-face');
+  put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),soulColumn(marks));
+  return frame;
+}
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   put(frame,img(view.artId||c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  if(view.neutral)put(frame,soulColumn(view.neutral));
   const skills=skillOverlay(view);if(skills)put(frame,skills);
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
@@ -296,7 +312,7 @@ function openCardZoom(c,view,cost,change) {
   const dialog=$('card-zoom');
   if(!dialog||dialog.open)return;
   $('card-zoom-title').textContent=name(c.id);
-  const image=view?overlayFace(c,view,'zoom-image'):img(c.id,'zoom-image');
+  const image=view?overlayFace(c,view,'zoom-image'):handFace(c,'zoom-image');
   if(cost||change){const wrapper=mk('div','zoom-cost-view');put(wrapper,image);if(cost)put(wrapper,handCostBadge(cost,true));if(change)put(wrapper,mk("span","hand-cost-badge expanded",change));$('card-zoom-body').replaceChildren(wrapper);}
   else $('card-zoom-body').replaceChildren(image);
   dialog.showModal();
@@ -312,7 +328,7 @@ function openDetail(ref) {
     const change=ref.zone==='hand'?handChanges(c):'';
     const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
-    put(zoom,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
+    put(zoom,view?overlayFace(c,view,'detail-image'):handFace(c,'detail-image'));
     put(body,zoom);
     if(cost)put(body,handCostBadge(cost,true));
     if(change)put(body,mk('span','hand-cost-badge expanded',change));
@@ -377,7 +393,7 @@ function cardTile(ref,c,u=null) {
   // visible only when art is absent; full information remains in the inspector.
   const view=unitDisplay(u,S);
   if(view)put(p,overlayFace(c,view));
-  else put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
+  else put(p,ref.zone==='hand'?handFace(c,'art'):img(c.id,'art'),mk('span','art-fallback',name(c.id)));
   if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);const change=handChanges(c);if(change)put(p,mk('span','hand-cost-badge',change));}
   return p;
 }
@@ -513,6 +529,7 @@ function eventText(e) {
       if(e.p!==0)return null;
       return '컨트롤카드 · '+(e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':card()+' 비용 '+e.toCost+' · 최소 2소울 제한');
     case 'handFx':
+      if(e.p===0&&e.skill==='신천지발견')return discoveryText(e,S.cards);
       if(e.p===0&&e.skill==='컨트롤카드')return '컨트롤카드 · '+card()+' 소울 '+e.fromCost+' → '+e.toCost;
       return e.p===0&&e.fromLv!=null&&e.toLv!=null?'내 핸드 '+card()+' 레벨 '+e.fromLv+' → '+e.toLv:null;
     case 'opening':return p+' 시작 핸드 '+e.n+'장';

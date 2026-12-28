@@ -515,7 +515,13 @@ full('06795', {
 // 에카마엘
 const isEc = d => d.race === '에카마엘';
 const ecTick = x => { const n = x.me.back.filter(L => x.card(L).n.includes('에카마엘')).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
-full('06686', { atkSeal: atk1(x => { const h = handUnit(x); if (h) colorUp(x, h); }), turn_start: ecTick, on_summon: ecTick });
+full('06686', { atkSeal: x => {
+  const h=handUnit(x), d=h&&x.card(h), fromUp=(d?.up||0)+(h?.hup||0);
+  const reason=x.raw(x.self,'ap')<1?'ap':!h?'empty':fromUp<1?'upkeep':null;
+  if(!reason)colorUp(x,h);
+  if(x.me.i===0)x.S.log.push({e:'handFx',p:0,skill:'신천지발견',id:h?.id,reason,
+    fromUp,toUp:reason?fromUp:fromUp-1,color:!d?.at||['무','없음'].includes(d.at)?'NCS':d.at});
+}, turn_start: ecTick, on_summon: ecTick });
 full('06843', {
   atkKill: x => {
     const h = handOf(x, x.me, d => d.t === 'U' && !isEc(d))[0]; if (h) h.raceOv = '에카마엘';

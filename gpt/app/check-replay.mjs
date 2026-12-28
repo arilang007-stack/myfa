@@ -15,7 +15,7 @@ for(let i=0;i<r.actions.length;i++){
  let fault=null;
  try{act(S,a.action);}catch(e){fault=e.message;}
  assert.equal(fault,a.error||null,'error at action '+(i+1));
- const actual=S.log.slice(before);
+ const actual=S.log.slice(before).filter(e=>!(e.skill==='신천지발견'&&e.e==='handFx'&&!a.events.some(v=>v.e==='handFx'&&v.skill===e.skill)));
  // field27 predates the presentation-only stolen-magic log event.
  const compatible=r.engineRevision==='20261227-field27'?actual.filter(e=>e.e!=='magicMoved'):actual;
  assert.deepEqual(canonical(compatible),a.events,'events at action '+(i+1));

@@ -21,6 +21,12 @@ export function publicFieldChange(e,definitions){
   const info=(e.e==='magicMoved'?who(e.fromPlayer)+' 핸드 → ':'')+who(e.p)+' '+(e.slot+1)+'번 · '+(id?d.n:'비공개 카드')+' '+title;
   return {title,info,cards:[{p:e.p,slot:e.slot,id,hidden:!id,action:'cast'}]};
 }
+export function discoveryText(e,definitions){
+  const target=definitions[e.id]?.n||'';
+  const result=e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'핸드에 유닛 없음':e.reason==='upkeep'?'유지비 없음':
+    '유지비 '+e.fromUp+'→'+e.toUp+' · '+e.color+' +1';
+  return ['신천지발견',target,result].filter(Boolean).join(' · ');
+}
 export function replayFrames(events,definitions) {
   const output=[];let previousPair=[];
   for(const e of events){
@@ -78,6 +84,9 @@ export function replayFrames(events,definitions) {
       }
       case 'handFx':
       case 'controlSkip':
+        if(e.p===0&&e.skill==='신천지발견'){
+          title='핸드 변화';info=discoveryText(e,definitions);cards=livePair(previousPair,e.board);ms=850;break;
+        }
         if(e.p!==0||e.skill!=='컨트롤카드')continue;
         title=e.skill;
         info=e.e==='handFx'?(definitions[e.id]?.n||'핸드 카드')+' · 소울 '+e.fromCost+' → '+e.toCost:

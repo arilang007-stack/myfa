@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {newGame,hooks,act,legalActions,costOf} from '../../engine/game.js';
+import {newGame,hooks,act,legalActions,costOf,neutralMarks} from '../../engine/game.js';
 import {runEffects,customApi} from '../../engine/effects.js';
 import {chooseAction} from '../ai_levels.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
@@ -128,6 +128,10 @@ for(const [attacker,target,ap,expected] of [
    assert.equal(costOf(S,seen).t,cards[target]?.cost.t??4);
    if(target==='tint')assert.deepEqual(costOf(S,seen).a,{물:3});
    assert.equal(first.hup,ap?-1:undefined);
+   const notice=frames.find(f=>f.kind==='handFx');
+   assert.ok(notice.info.includes(ap?(target==='tint'?'물 +1':'NCS +1'):'AP 1 미만'));
+   assert.equal(snapshots.get(notice.board)[2].hup,first.hup);
+   if(target==='U07703'&&ap)assert.deepEqual(neutralMarks(S,seen,3,4),{ncs:1,up:3});
  }else{
    const control=frames.find(f=>f.kind===(ap?'handFx':'controlSkip'));
    assert.ok(control);assert.equal(costOf(S,snapshots.get(control.board)[2]).t,ap?2:3);

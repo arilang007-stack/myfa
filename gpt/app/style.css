@@ -664,3 +664,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   #battle:not([data-replaying]) #mine .card:not(.can-act):not(.drop-valid){border-radius:1px}
   #battle[data-replaying] #combat-replay .replay-coins .coin{height:min(6.7dvh,5.5vw);width:min(6.7dvh,5.5vw)}
 }
+
+/* Printed neutral soul column, aligned to the 284 x 404 card image. */
+.live-souls{position:absolute;left:.65%;top:22.3%;width:6.3%;display:grid;grid-auto-rows:9.25cqw;background:#100e12;pointer-events:none;place-items:center;z-index:2}
+.live-souls>span{box-sizing:border-box;width:4.9cqw;aspect-ratio:1;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:white;font:700 3.6cqw/1 sans-serif}
+.live-souls .ncs-orb{background:#176176;color:#fff;border-color:#9cf9ff}
+#battle #mine .hand .hand-face .art{display:block;width:100%;height:auto;aspect-ratio:100/142}
+#battle[data-card-size="compact"] #mine .hand .hand-face{width:min(100%,40px)}

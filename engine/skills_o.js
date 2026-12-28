@@ -143,7 +143,7 @@ ATK.솔카운터 = k => { const a = k.P.soul.t + k.Q.soul.t; k.self({ ap: ['+', 
 ATK.정령의도움 = always(k => { if (!k.me.item) give(k, k.me, (no(k.me) + no(k.foe) + k.P.field.filter(Boolean).length) % 3 + 200943); });
 ATK.파이어송 = onWin(k => { const u = k.A.find(free); if (u) k.x.status([u], '하급분노', 3); });
 ATK.숲의연합 = k => { if (k.ap < 1) return; const a = k.A.filter(u => attr(k, u) === '숲').length - (attr(k, k.me) === '숲' ? 1 : 0); k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(a)); };
-ATK.소울증오 = k => { if (k.ap < 1) return; if (!k.x.colored(k.foe) || !k.x.blank(k.foe)) k.t.hp = ['=', 0]; if (k.DP < k.ap) k.hit(k.n()); };
+ATK.소울증오 = k => { if (k.ap < 1) return; if (!k.x.colored(k.foe) || !k.x.blank(k.foe)) k.t.hp = ['=', 0]; else if (k.DP < k.ap) k.hit(k.n()); };
 ATK.소울이용 = k => {
   const a = k.x.blank(k.me); if (k.ap < 1) return; k.self({ ap: ['+', a] }); const n = k.n(a); k.hit(n);
   if (n > 0 && win(k, n) && a > 0) k.x.toColor(k.me);
