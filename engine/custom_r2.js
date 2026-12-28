@@ -180,18 +180,25 @@ M.M01377 = x => {
 M.M01475 = x => { const c = hu(x, x.me)[0]; if (!c) return; const s = skillOfCard(c); for (const u of x.A.filter(u => x.skill(u) === '일반공격')) putSkill(u, s); };
 // 소울리버스: 유소울/NCS소울 ↔ 유지비
 M.M01434 = x => {
-  const skip = (d, level) => d.t === 'U' && !colorAt(d.at) && level <= 2;
-  for (const u of [...x.A, ...x.B]) {
-    if (skip(x.d(u), u.lv)) continue;
-    const k = soulOf(x, u), c = colored(k), up = x.up(u), at = x.d(u).at;
-    u.soulOv = { a: up && colorAt(at) ? { [at]: up } : {}, t: Math.max(0, k.t - c) + up };
-    u.upd = (u.upd || 0) + c - up; delete u.soulBack;
+  const skip=(d,lv)=>d.t==='U'&&!colorAt(d.at)&&lv<=2;
+  // Swap the two portions, keeping the total and the level unchanged.
+  const cost=(d,t,up)=>({a:up&&colorAt(d.at)?{[d.at]:up}:{},t});
+  for(const u of [...x.A,...x.B]){
+    const d=x.d(u);
+    if(skip(d,u.lv))continue;
+    const up=x.up(u);
+    u.soulOv=cost(d,u.lv,up);
+    u.upd=(u.upd||0)+x.colored(u)-up;
+    delete u.soulBack;delete u.neutralAdd;
+    u.upNcs=true;
   }
-  for (const P of [x.me, x.foe]) for (const h of HC(P)) {
-    const d = cd(x, h); if (d.t === 'L' || skip(d, lv(x, h))) continue;
-    const k = costOf(x, h), c = colored(k), up = Math.max(0, (d.up || 0) + (h.hup || 0));
-    h.costOv = { a: up && colorAt(d.at) ? { [d.at]: up } : {}, t: Math.max(0, k.t - c) + up };
-    h.hup = (h.hup || 0) + c - up;
+  for(const P of [x.me,x.foe])for(const h of HC(P)){
+    const d=cd(x,h);
+    if(d.t==='L'||skip(d,lv(x,h)))continue;
+    const k=costOf(x,h),t=k.t+(h.costAdd||0);
+    const up=d.t==='U'?x.handUp(h):Math.max(0,t-colored(k));
+    if(d.t==='U')h.hup=(h.hup||0)+x.handColored(h)-up;
+    h.costOv=cost(d,t,up);delete h.costAdd;
   }
 };
 // 마법물약제작

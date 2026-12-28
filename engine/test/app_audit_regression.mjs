@@ -32,7 +32,8 @@ for(const ap of [3,-1]){
   hooks(S).destroy(p,u,'battle',q.field[0]);
   for(const [i,v] of q.field.filter(Boolean).entries()){
     const {artId,...view}=publicUnitDisplay(v,S);
-    assert.equal(artId,'I00516');assert.deepEqual(view,before[i]);assert.equal(v.card.id,'probe');
+    assert.equal(artId,'I00516');assert.equal(view.souls.cover,cards[artId].cost.t);
+    assert.deepEqual(view,{...before[i],souls:{...before[i].souls,cover:cards[artId].cost.t}});assert.equal(v.card.id,'probe');
   }
 }
 for(const [id,hp] of [['I00566',1],['I00299',1],['I01198',-2]]){

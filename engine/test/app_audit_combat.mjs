@@ -193,6 +193,94 @@ for(const id of ['U02166','U02171'])for(const n of [0,1]){
  act(S,{t:'ready'});assert.ok(S.players[0].field.some(u=>cards[u?.card.id]?.n==='미러크리스탈'));
  results.U07281=['처치 후 미러크리스탈 생성 / 코인 교체 미확인'];
 }
+// Boundaries missed by a generic full turn: inspect before turn cleanup.
+import {hooks,strike,liveSoulMarks} from '../game.js';
+import {giveStatus,runEffects,upkeepOf} from '../effects.js';
+import {ATK} from '../skills_o.js';
+const heroes=Object.keys(ATK).filter(id=>effects[id]?.some(r=>r[0]==='on_attack'&&r[3]==='modify_hero_point'));
+assert.equal(heroes.length,99);
+for(const id of heroes){
+ const {S}=setup(0,0),[p,q]=S.players,h=hooks(S);
+ const u=h.summon(p,id,0,{}),v=h.summon(q,'ally',0,{});
+ strike(S,p,u,q,v,'attack');
+ assert.deepEqual(p.hero.map(o=>[o.n,o.c]),[[abilities[id].hn,1]],id);
+}
+results.U06490=['공격 시 임뷰카오스 카운터 1'];
+for(const n of [0,1,2]){
+ const {S,c,place}=setup(0,0),p=S.players[0];p.back=[];
+ if(n)place('L00225','terrain');
+ if(n===2)p.back.push(c('L00121'));
+ place('U06686');const u=p.field[0];
+ assert.deepEqual(['ap','hp'].map(k=>stat(u,k)-u.base[k]),[+(n===1),+(n===2)]);
+}
+results.L00225=['에카마엘 지형 0·1·2장 희망의기사 AP·HP 대조'];
+for(const id of ['U04201','U05760','U06988','U07628','U07755','U08642','U08339','U06509']){
+ const {S,place,c}=setup(0,0),[p,q]=S.players,h=hooks(S);
+ place('ally');place(id);
+ const [u,a]=p.field;
+ u.base.ap=4;u.base.hp=25;u.coin={};u.sym={};
+ const v=h.summon(q,'foe',0,{});v.base.ap=6;
+ if(id==='U04201')giveStatus(S,h,a,'용맹',3,'M02402');
+ if(id==='U06988'||id==='U07628'){u.base.ap=40;q.hand[1]=c('U06686');}
+ if(id==='U06509'){
+  h.destroy(p,u,'battle',v);assert.ok(p.field.some(o=>o?.card.id==='M00055'));results[id]=['파괴 후 떠오르는섬 생성'];continue;
+ }
+ const ap=stat(u,'ap'),hp=stat(u,'hp');
+ strike(S,p,u,q,v,'attack');
+ const hit=S.log.find(e=>e.e==='hit');
+ if(id==='U04201'){assert.deepEqual([stat(u,'ap')-ap,stat(u,'hp')-hp],[1,1]);results[id]=['상태 보유 아군 1명 AP·HP +1'];}
+ if(id==='U05760'){assert.deepEqual(p.nextSoul,{a:{물:1},t:1});results[id]=['공격 시 다음 턴 물 소울 +1'];}
+ if(id==='U06988'||id==='U07628'){assert.ok(p.field.some(o=>o?.card.id==='U06686'));assert.equal(q.hand[1].id,'U06686');results[id]=['처치 후 상대 핸드 유닛 복사 소환'];}
+ if(id==='U07755'){assert.equal(hit.dmg,ap-2+1);results[id]=['상대 공격기술 1개 추가 피해 +1'];}
+ if(id==='U08642'){assert.deepEqual(hit.target.stats.slice(0,2),[3,1]);assert.equal(hit.target.stats[2]+hit.dmg,9);results[id]=['능력치 합 18 이상인 상대 공방체 절반'];}
+ if(id==='U08339'){assert.ok([a,u].every(o=>o.st?.some(s=>s.name==='코인지원')));results[id]=['소환 시 적 최고레벨 능력 제거 및 공격 시 아군 2명 코인지원'];}
+}
+{
+ const {S,place}=setup(0,0);place('U04051');const u=S.players[0].field[0];
+ act(S,{t:'ready'});act(S,{t:'ready'});
+ assert.ok(u.st.some(s=>s.name==='랜덤코인'));assert.ok(u.stCoinSet>=1&&u.stCoinSet<=5);
+ results.U04051=['소울코스트 시 랜덤코인 상태와 코인 수 1~5'];
+}
+{
+ const {S}=setup(0,0),h=hooks(S),[p,q]=S.players;
+ const a=h.summon(p,'ally',0,{}),targets=[0,1].map(i=>h.summon(q,'U00089',i,{}));
+ runEffects(S,h,'M01948',0,['activated'],{src:'M01948'});
+ assert.equal(a.gsk.name,'혼란공격');
+ for(const u of targets)assert.deepEqual(u.coin.ap,{op:'x',per:1,n:1});
+ results.U07281=['처치 후 미러크리스탈 생성 및 별도 발동 시 혼란공격·적 2명 ×C1'];
+}
+cards.metal={...plain,at:'금속'};
+for(const id of ['I00818','I00924','I01731'])for(const off of [true,false]){
+ const {S,place}=setup(0,0),h=hooks(S),[p,q]=S.players;
+ place('metal');place('ally');place(id,'item');
+ const [u,a]=p.field,v=h.summon(q,'foe',0,{}),w=h.summon(q,'foe',1,{});
+ u.item.noSkill=off;
+ if(id==='I00818'){
+  u.base.ap=40;strike(S,p,u,q,v,'attack');assert.equal(!!w.acted,!off);
+ }else{
+  v.base.ap=40;strike(S,q,v,p,u,'attack');
+  if(id==='I00924')assert.equal(a.item?.id==='I00924',!off);
+  else assert.equal(p.hand.some(c=>c?.id==='ally'),!off);
+ }
+}
+results.I00818[0][1]=true;
+results.I00924[1][1]=true;
+console.log('히어로 카운터',heroes.length,'종, 조건별 전투 및 사자부활 대조 통과');
+
+for(const id of units.filter(id=>cards[id].sk==='리제너레이션'||id==='U08416')){
+ const diffs=[];
+ for(const ap of [0,cards[id].lv-1,cards[id].lv]){
+ const {S,place}=setup(0,0),[p,q]=S.players,h=hooks(S);
+ place(id);const u=p.field[0],v=h.summon(q,'ally',0,{});
+ u.base.ap=ap;u.base.hp=34;u.coin={};u.sym={};v.base.dp=0;v.base.hp=75;
+ strike(S,p,u,q,v,'attack');
+ const hit=S.log.find(e=>e.e==='hit');diffs.push([hit?.source.stats[0]-ap,hit?.source.stats[2]-34,hit?.dmg-ap]);
+ }
+ const gain=[cards[id].lv,cards[id].up,cards[id].lv];
+ assert.deepEqual(diffs,[gain,gain,[0,0,0]],id);
+ results[id]=['AP 0·레벨 직전·동일 대조, 증가 AP로 피해 / 별도 추가 피해 미관측'];
+}
+
 assert.equal(Object.keys(results).length,155);
 const table=['카드ID,카드명,검사 범위,결과'];
 const counts={};

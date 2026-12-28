@@ -280,7 +280,16 @@ const PART = {
   E00634: { on: x => { const u = x.su; if (u && skillHas(x, u, '돌진공격')) x.add(x.B.slice(0, 1), { hp: -x.st(u, 'dp') }); } },
   E00635: { on: x => { const u = x.su; if (u) x.status([u], '천벌', u.st?.length ? 3 : 1); } },
   E00637: { on: x => { const m = mg(x); if (m) cut(x, x.me, (d, c) => lvOf(x, c) === m.lv); } },
-  E00640: { on: x => { const u = x.su; if (u && col(x, u) > upk(x, u)) addUp(x, u, col(x, u)); } },
+  E00640: { on: x => {
+    const u=x.su;
+    if(!u||u.kind!=='U')return;
+    const n=x.colored(u);
+    if(n<=x.up(u))return;
+    const gain=Math.min(n,Math.max(0,10-u.lv));
+    addUp(x,u,gain);
+    u.lv+=gain;
+    u.neutralAdd=(u.neutralAdd||0)+gain;
+  } },
   E00642: { on: x => { const u = x.su; if (!u) return; stunU(x, u); giveMany(x, '시리얼킬러', (u.kills || 0) + 1); } },
   E00645: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲') return; stunU(x, u); soulNext(x.me, u.lv, '숲'); } },
   E00646: { on: x => { const u = x.su; if (!u) return; const n = x.coinN(u, 'hp'), L = x.B.filter(e => e.lv <= n); if (!L.length) return; const top = L.reduce((m, e) => e.lv > m.lv ? e : m); x.dmg([top], x.st(u, 'ap'), 'DP→HP'); } },

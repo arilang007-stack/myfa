@@ -487,7 +487,18 @@ Object.assign(P_, {
   E00393: { on: x => { const u = x.su; if (!u || lastMove(x) || x.d(u).at !== '숲' || !x.eq(u, '장비')) return; x.equip(u, nid(x, '플라워소드', 'I')); moveSelf(x, x.me, x.slot + 1); } },
   E00394: { on: x => { const u = x.su; if (u && slotHas(x, 0) && x.d(u).n !== '버터플라이맨') become(x, u, '버터플라이맨'); } },
   E00395: { on: x => { const u = x.su; if (!u || lastMove(x)) return; x.status([u], '만취', keep(x)); moveSelf(x, x.foe, x.slot + 1); } },
-  E00397: { on: x => { const u = x.su; if (!u || x.d(u).at !== '대지') return; const k = uSoul(x, u), y = Object.values(k.a || {}).reduce((a, b) => a + b, 0), m = Math.max(0, k.t - y); x.add([u], { dp: -y }); const nm = Object.values(k.a || {}).filter(v => v > 0).length > 1 ? 1 : y; u.soulOv = { a: m ? { 대지: m } : {}, t: m + nm }; delete u.neutralAdd; upAdd(x, u, Math.max(-x.up(u), nm - m)); } },
+  E00397: { on: x => {
+    const u=x.su;
+    if (!u || x.d(u).at!=='대지') return;
+    const colored=x.colored(u), up=x.up(u);
+    const next=Object.values(x.colors(u)).filter(n=>n>0).length>1?1:colored;
+    x.add([u],{dp:-colored});
+    u.lv=up+next;
+    u.soulOv={a:up?{대지:up}:{},t:u.lv};
+    delete u.neutralAdd;
+    upAdd(x,u,next-up);
+    u.upNcs=true;
+  } },
   E00398: { on: x => { const u = x.su; if (u && x.d(u).at === '대지' && x.eq(u, '장비')) become(x, u, '케이브콩'); } },
   E00399: { on: x => { const o = sc(x); if (!o) return; const P = (o.lv + keep(x)) % 2 ? x.me : x.foe, v = P.field.find(Boolean); if (v) x.kill([v]); } },
   E00401: { on: x => { const n = keep(x); if (x.su) x.add([x.su], { hp: -(n + 2) }); else if (mg(x)) x.add(x.B.slice(0, 1), { ap: -n }); } },

@@ -514,7 +514,7 @@ full('06795', {
 });
 // 에카마엘
 const isEc = d => d.race === '에카마엘';
-const ecTick = x => { const n = x.me.back.filter(L => x.card(L).n.includes('에카마엘')).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
+const ecTick = x => { const n = x.me.back.filter(L => isEc(x.card(L))).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
 full('06686', { atkSeal: x => {
   const h=handUnit(x), d=h&&x.card(h), fromUp=(d?.up||0)+(h?.hup||0);
   const reason=x.raw(x.self,'ap')<1?'ap':!h?'empty':fromUp<1?'upkeep':null;
