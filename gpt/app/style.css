@@ -559,3 +559,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @keyframes fx-damage{0%,18%{opacity:0;transform:translate(-50%,8px) scale(.85)}37%,85%{opacity:1;transform:translate(-50%,-8px)}100%{opacity:0;transform:translate(-50%,-20px)}}
 @keyframes fx-spark{0%,25%{opacity:0;transform:rotate(var(--r)) translateY(-8px)}45%{opacity:.85}100%{opacity:0;transform:rotate(var(--r)) translateY(clamp(-92px,-10dvh,-40px)) scale(.4)}}
 @media(prefers-reduced-motion:reduce){#replay-effects .fx-start-title,#replay-effects .fx-damage{transform:translateX(-50%);left:var(--focus);inset-inline-end:auto}#replay-effects .fx-start-title{white-space:nowrap}#replay-effects :is(.fx-start-line,.fx-halo,.fx-ring,.fx-core,.fx-trail,.fx-burst,.fx-sparks){display:none}}
+
+/* The source illustration retains its printed cost; this label is the current, payable cost. */
+.hand-cost-badge{display:block;width:100%;padding:2px 3px;border:1px solid #7599ad;border-radius:4px;background:#152f40;color:#e2f4ff;font-size:clamp(8px,1.9vw,12px);font-weight:750;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.hand-cost-badge.ncs{background:#dce8e7;color:#173538;border-color:#e6fff9}
+.hand-cost-badge.expanded{font-size:13px;padding:6px 8px;margin:4px auto;max-width:360px}
+#card-zoom-body .zoom-cost-view{width:min(100%,52dvh,420px);display:grid;justify-items:center;gap:4px}
+#card-zoom-body .zoom-cost-view .zoom-image{width:100%;height:auto}

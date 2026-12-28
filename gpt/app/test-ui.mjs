@@ -45,7 +45,7 @@ globalThis.fetch=async(url,options)=>{
 };
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
-const {valueOverlay,skillOverlay,battleEffect}=await import('./app.js');
+const {valueOverlay,skillOverlay,battleEffect,handCostBadge}=await import('./app.js');
 const skills=skillOverlay({skills:{attack:'디바이드어택',defense:'기선제압'}});
 assert.deepEqual(skills.children.map(e=>[e.dataset.skill,e.textContent,e['aria-label']]),[['attack','공디바이드어택','공격 기술: 디바이드어택'],['defense','방기선제압','방어 기술: 기선제압']]);
 assert.equal(skillOverlay({skills:null}),null);
@@ -53,6 +53,10 @@ const hitFx=battleEffect({cards:[{},{}],fx:{type:'hit',source:1,target:0,damage:
 assert.equal(hitFx.dataset.source,1);assert.equal(hitFx.dataset.target,0);
 assert.equal(hitFx.children[2].textContent,'HP −3');
 assert.equal(battleEffect({cards:[]}),null);
+const ncsBadge=handCostBadge({total:3,colors:[],ncs:true});
+assert.equal(ncsBadge.textContent,'NCS · 총 3');
+assert.match(ncsBadge['aria-label'],/속성 요구 없음/);
+assert.equal(handCostBadge(null),null);
 const sample=valueOverlay({stats:[{key:'ap',value:0,tone:'down'},{key:'dp',value:-1,tone:'down'},{key:'hp',value:2,tone:'down'}]});
 assert.deepEqual(sample.children.map(e=>e.textContent),['0','-1','2']);
 assert.deepEqual(sample.children.map(e=>e.children[1].dataset.digits),['1','1','1']);

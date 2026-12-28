@@ -45,7 +45,7 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
 const C = (S, card) => S.cards[card.id];
 // 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
 // costOv = 핸드에서 레벨이 바뀐 비용(3-12)
-const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
+export const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
 // 아이템 장착 비용: 자신 레벨보다 낮은 아이템이 공짜인 유닛(소울 비용 면제, 3-17)이면 0
 const itemCost = (S, u, cd) => (freeEquip(S, u, cd) ? { a: {}, t: 0 } : cd.cost);
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방

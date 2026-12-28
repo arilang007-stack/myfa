@@ -5,7 +5,7 @@ import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId } from './card_display.js?v=20261228-forced36';
+import { unitDisplay, cardArtId, changedHandCost } from './card_display.js?v=20261228-ncs40';
 import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261228-battlefx39';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -64,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-battlefx39'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-ncs40'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -266,16 +266,28 @@ function overlayFace(c,view,cls='art') {
   if(badges.childElementCount)put(frame,badges);
   return frame;
 }
+// Only show an extra cost label when the actual hand-instance cost differs from its printed image.
+export function handCostBadge(cost,expanded=false){
+  if(!cost)return null;
+  const label=cost.ncs?'NCS · 총 '+cost.total:'변경 비용 · 총 '+cost.total;
+  const details=cost.colors.map(([k,n])=>k+' '+n).join(' · ');
+  const full='현재 소환 비용: 총 '+cost.total+(details?' · '+details:' · 속성 요구 없음')+(cost.ncs?' (NCS)':'');
+  const badge=mk('span','hand-cost-badge'+(cost.ncs?' ncs':'')+(expanded?' expanded':''),expanded?full:label+(details?' · '+details:''));
+  badge.setAttribute('aria-label',full);badge.setAttribute('title',full);
+  return badge;
+}
 function closeCardZoom() {
   const dialog=$('card-zoom');
   if(dialog?.open)dialog.close();
   $('card-zoom-body')?.replaceChildren();
 }
-function openCardZoom(c,view) {
+function openCardZoom(c,view,cost) {
   const dialog=$('card-zoom');
   if(!dialog||dialog.open)return;
   $('card-zoom-title').textContent=name(c.id);
-  $('card-zoom-body').replaceChildren(view?overlayFace(c,view,'zoom-image'):img(c.id,'zoom-image'));
+  const image=view?overlayFace(c,view,'zoom-image'):img(c.id,'zoom-image');
+  if(cost){const wrapper=mk('div','zoom-cost-view');put(wrapper,image,handCostBadge(cost,true));$('card-zoom-body').replaceChildren(wrapper);}
+  else $('card-zoom-body').replaceChildren(image);
   dialog.showModal();
 }
 function openDetail(ref) {
@@ -285,11 +297,12 @@ function openDetail(ref) {
   $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
-    const view=unitDisplay(u,S);
-    const zoom=btn('',()=>openCardZoom(c,view),'detail-zoom-trigger');
+    const view=unitDisplay(u,S),cost=ref.zone==='hand'?changedHandCost(S,c):null;
+    const zoom=btn('',()=>openCardZoom(c,view,cost),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
     put(zoom,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
     put(body,zoom);
+    if(cost)put(body,handCostBadge(cost,true));
     const box=mk('div','detail-text');
     const lines=cardNoteLines(d,cardNotes[c.id]);
     if(lines.length){
@@ -351,6 +364,7 @@ function cardTile(ref,c,u=null) {
   const view=unitDisplay(u,S);
   if(view)put(p,overlayFace(c,view));
   else put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
+  if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);}
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
