@@ -56,3 +56,18 @@ for(const level of ['보통','어려움']){
  p.life=1;assert.notEqual(chooseAction(S,{level}).t,'shuffle');
 }
 console.log('soul, status, shuffle OK');
+
+// The neutral flower field in deck 1001 has a different ID from the forest land.
+for (const [id,attributes,override,total] of [
+  ['L00262',{},null,1], ['L00019',{숲:1},null,1],
+  ['L00262',{물:1},{a:{물:1},t:3},3]
+]){
+  const {S,p,c}=fresh();
+  p.soul={a:{},t:0};p.hand[0]=c(id);
+  if(override)p.hand[0].prodOv=override;
+  act(S,{t:'terrain',h:0});
+  assert.deepEqual(p.soul,{a:attributes,t:total},id+' placement');
+  end(S);
+  assert.deepEqual(p.soul,{a:attributes,t:total},id+' next turn');
+}
+console.log('꽃밭 배치·다음 턴·효과 생산량 우선 적용 통과');
