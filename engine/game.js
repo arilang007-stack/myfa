@@ -230,7 +230,13 @@ export function publicUnitDisplay(u,S) {
   if(u.noAbility&&!statuses.some(s=>s.name==='능력 제거'))statuses.push({name:'능력 제거',left:null});
   if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
   const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?publicSkillNames(S,u):null;
-  return {stats,statuses,skills,kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  const printed=S?.cards[u.card.id],changes=[];
+  if(printed){
+    if(u.lv!==printed.lv)changes.push('Lv '+u.lv);
+    const up=upkeepOf(S,u);
+    if(up!==(printed.up||0))changes.push('유지비 '+up);
+  }
+  return {stats,statuses,skills,...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
@@ -243,7 +249,7 @@ function publicReplayBoard(S){
       return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),item:u.item?.id||null};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
-    return {p:P.i,field,grave:P.grave.length,ench:P.ench.map(stack=>stack.map(e=>({
+    return {p:P.i,field,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
       owner:e.owner,id:e.owner===0||e.open===true?e.card.id:null
     })))};
   });
