@@ -399,7 +399,7 @@ export default {
   M00983: x => { if (!x.foe.field.some(Boolean)) return; let k = 0; for (const u of x.A.filter(u => x.d(u).at === '빛').reverse()) if (move2hand(x, u, x.me)) k++; const L = x.foe.field.filter(Boolean).slice(0, k); for (const t of L) if (t.kind === 'U') x.toDeck([t]); else { x.foe.field[t.slot] = null; x.foe.deck.unshift(t.card); } sync(x); },
   M00987: x => { const L = x.me.back.slice(0, 2); if (!L.length) return; const n = sum(L, l => x.len(l)) + 2; for (const l of L) rmLand(x, x.me, x.me.back.indexOf(l)); x.pool(x.B, n, ['dp', 'hp']); },
   M00992: x => { const n = x.A.length + x.B.length; if (!n) return; for (const P of [x.me, x.foe]) for (const c of hU(x, P)) { hmod(c, 'hp', -n); if (hbase(x, c).hp <= 0) toss(x, P, c); } },
-  M01001: x => { const c = maxBy(hU(x, x.foe), c => ys(x, c)); if (!c) return; const d = 10 - lvOf(x, c); if (d <= 0) return; relv(x, c, d); hmod(c, 'ap', -d); },
+  M01001: x => { const c = maxBy(hU(x, x.foe), x.handColored); if (!c) return; const d = 10 - lvOf(x, c); if (d <= 0) return; relv(x, c, d); hmod(c, 'ap', -d); },
   M01002: x => { const e = x.B.at(-1); if (e) { const n = x.st(e, 'hp'); add(x, x.B.slice(0, 2), { ap: -n }); } const L = x.A.filter(u => x.d(u).aff === '프리스트'); if (L.length) x.status(L, L.length === 1 ? '상급생명회복' : '중급생명회복', 3); },
   M01010: x => { const col = u => (u.soulOv || u.card.costOv || x.d(u).cost)?.a || {}, T = x.B.slice(0, 2), n = sum(x.A, u => col(u).불 || 0) + sum(T, u => x.colored(u)); x.hp(T, n); },
   M01012: x => x.status(x.B.slice(0, 3), '질식', 1),

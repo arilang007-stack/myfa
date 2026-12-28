@@ -178,7 +178,7 @@ reg('05186', {
 // 소울테이머: 처치시 핸드 유닛 1의 무소울 수만큼 n차 강화(기존 능력 제거)
 const tame = x => {
   const h = handUnit(x); if (!h) return;
-  const c = h.costOv || x.card(h).cost, n = c ? c.t - colored(c) : 0; if (n < 1) return;
+  const n = x.handUp(h); if (n < 1) return;
   for (const k of ['gsk', 'xsk', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4']) delete h[k];
   Object.assign(h, { plain: true, noStSh: true, noShadow: true, blank: true, [['enh1', 'enh2', 'enh3', 'aura4', 'enh5'][Math.min(5, n) - 1]]: true });
 };

@@ -584,7 +584,7 @@ const CARDS = {
     const u = born(x, idU(x, '혼자남은친구'), 'last', { stun: true }); if (!u) return; setBase(u, { ap: n, hp: n }); grantP(x, [u], '트라이브어택'); const k = u.slot + 1; mod(x, x.B.slice(0, 2), { ap: -k, hp: -k }); },
   M03575: x => { const P = HF(x); if (!mostOf(P, d => d.race === '데몬')) return; x.newLand(x.me, '불지옥'); x.newLand(x.foe, '불지옥');
     const a = Math.ceil(x.me.back.length / 2), b = x.mu(x.me), t = x.B.find(e => e.lv === a), s = x.B.find(e => e.lv === b && e !== t); x.kill([t, s].filter(Boolean)); },
-  M03576: x => { if (!x.A.length || !x.only(d => d.aff === '위자드')) return; const L = x.me.hand.filter(c => c && x.card(c).t === 'U' && x.card(c).aff === '위자드'); const h = lo(L, c => x.card(c).up || 0); if (!h) return;
+  M03576: x => { if (!x.A.length || !x.only(d => d.aff === '위자드')) return; const L = x.me.hand.filter(c => c && x.card(c).t === 'U' && x.card(c).aff === '위자드'); const h = lo(L, x.handUp); if (!h) return;
     const u = born(x, h.id, 'next'); if (!u) return; unhand(x.me, h); x.hp(x.B.slice(0, 2), x.up(u) + 1); },
   M03581: x => { const h = slot1(x), fm = x.magics(x.foe)[0];
     if (!h) { const u = x.foe.field.find(Boolean); if (!u || !x.handEmpty(x.foe)) return; if (u.kind === 'U') return x.toHand([u]); x.foe.field[u.slot] = null; x.addHand(x.foe, u.card); return resync(x); }

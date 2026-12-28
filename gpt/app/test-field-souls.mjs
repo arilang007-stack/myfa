@@ -209,3 +209,122 @@ for(const side of [0,1])for(let mask=0;mask<8;mask++){
  assert.ok(foe.hand.some(c=>c?.k===best.card.k));
 }
 console.log('약탈과습격 독립 변환 16건 통과');
+
+import {act,legalActions} from '../../engine/game.js';
+const handFixtures={
+ M01285:'U00012',M01333:'U00029',M01409:'U00029',M01424:'U00029',M01534:'U00251',M01909:'U00029',M01936:'U00029',
+ M02056:'U00227',M02090:'U00012',M02256:'U00029',M02732:'U00029',M02968:'U00089',
+ M03249:'U00067',M03348:'U00023',M03411:'U00029'
+};
+handFixtures.U04280='U00029';
+for(let i=5237;i<=5241;i++)handFixtures['U0'+i]='U00029';
+function handCase(id,side,ncs,hid=handFixtures[id],extra={}){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:48});
+ game.attacker=side;game.phase='atk';
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ me.hand.fill(null);foe.hand.fill(null);
+ const owner=id==='M03411'?foe:me;
+ const card=owner.hand[0]={id:hid,k:game.uid++,...(ncs?{costOv:{a:{},t:cards[hid].lv}}:{}),...extra};
+ if(id==='M01285')me.hand[1]={...card,k:game.uid++};
+ const aid=id[0]==='U'?id:({M01424:'U00005',M02732:'U00029',M03249:'U00067',M03348:'U00023',M01936:'U00005'})[id]||'U00089';
+ const a=h.summon(me,aid,0,{}),b=h.summon(foe,'U07564',0,{});
+ if(id==='M01936')h.summon(me,aid,1,{});
+ const stats=()=>[h.stat(a,'ap'),h.stat(a,'dp'),h.stat(b,'ap'),h.stat(b,'hp')],before=stats();
+ if(id[0]==='U'){
+  runSkills(game,h,a,b,['on_kill'],null,{ap0:new Map(),lost:new Map(),foeSlot:0});
+  return ['enh1','enh2','enh3','aura4','enh5'].findIndex(k=>card[k])+1;
+ }
+ runEffects(game,h,id,side,['activated'],{src:id});
+ const [ap,dp,enemyAp,hp]=stats().map((n,i)=>n-before[i]);
+ switch(id){
+  case 'M01333':return enemyAp;
+  case 'M01424':return [ap,dp];
+  case 'M01534':return card.hm?.map(m=>[m.s,m.d]);
+  case 'M01285':case 'M01909':return hp;
+  case 'M01936':return me.field.filter(u=>u?.item).length;
+  case 'M02056':return me.field.filter(Boolean).length-1;
+  case 'M02090':return a.kills;
+  case 'M02256':return me.field[0]?.card.id;
+  case 'M02732':return ap;
+ }
+ game.attacker=owner.i;
+ owner.soul={a:{물:30,불:30,금속:30,숲:30,암흑:30,빛:30,대지:30},t:99};
+ const action=legalActions(game).find(v=>v.t==='summon'&&owner.hand[v.h]===card);
+ assert.ok(action,id);
+ act(game,action);
+ const u=owner.field.find(v=>v?.card===card);
+ return [u.lv,upkeepOf(game,u),sum(card.costOv?.a||cards[hid].cost.a),ap,hp];
+}
+for(const side of [0,1])for(const ncs of [false,true]){
+ const results={
+  M01285:-2,M01333:-2,M01409:[3,0,ncs?1:3,0,0],M01424:[1,1],M01534:[['ap',2],['hp',1]],
+  M01909:-5,M01936:1,M02056:2,M02090:2,M02256:'U00029',M02732:2,
+  M02968:[4,0,ncs?0:4,2,0],M03249:[3,1,ncs?0:2,0,0],M03348:[3,1,ncs?0:2,0,0],M03411:[2,0,ncs?0:2,0,0]
+ };
+ for(const id of Object.keys(handFixtures)){
+  assert.deepEqual(handCase(id,side,ncs),id[0]==='U'?1:results[id],JSON.stringify({id,side,ncs}));
+ }
+ assert.deepEqual(handCase('M03249',side,ncs,'U00520'),[5,2,ncs?0:3,0,0]);
+ assert.deepEqual(handCase('M02968',side,ncs,'U07703'),[1,1,0,2,0]);
+ assert.deepEqual(handCase('M01424',side,ncs,'U00029',{hup:1}),[2,2]);
+ assert.equal(handCase('U05241',side,ncs,'U00089',{episodeBack:{},episodeUp:2}),2);
+}
+console.log('핸드 소울과 소환 후 유지비 21종 100건 통과');
+
+// 변경된 유지비가 있는 카드로 최대·최소 선택과 효과 수치를 대조한다.
+function handSelection(id,side,ncs){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:49});
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ me.hand.fill(null);foe.hand.fill(null);
+ function add(p,k,delta=0){
+  const c={id:k,k:game.uid++,hup:delta};
+  if(ncs)c.costOv={a:{},t:cards[k].lv};
+  p.hand[p.hand.indexOf(null)]=c;return c;
+ }
+ const a=h.summon(me,({M03263:'U00041',M03576:'U00067',M03828:'U00271'})[id]||'U00089',0,{ncs});
+ const b=h.summon(foe,'U07564',0,{}),s=foe.nextSoul.t;
+ let c,d;
+ switch(id){
+  case 'M00798':add(foe,'U00089',-3);add(foe,'U00023');break;
+  case 'M01001':c=add(foe,'U00079');d=add(foe,'U00089');break;
+  case 'M01837':c=add(me,'U00089',-2);d=add(foe,'U00023',-1);break;
+  case 'M02709':c=add(me,'U00040');c.episodeBack={};c.episodeUp=1;c.lvOv=3;break;
+  case 'M03263':add(me,'U00041',-1);break;
+  case 'M03576':add(me,'U00067');add(me,'U00520',-3);break;
+  case 'M03828':a.upd=-1;a.lv=2;c=add(me,'U00271');break;
+ }
+ const ap=h.stat(a,'ap'),hp=h.stat(b,'hp'),dp=h.stat(b,'dp');
+ runEffects(game,h,id,side,['activated'],{src:id,sourceCard:{id,k:game.uid++}});
+ switch(id){
+  case 'M00798':return s-foe.nextSoul.t;
+  case 'M01001':return [c.lvOv??2,d.lvOv??8];
+  case 'M01837':return [c.hm?.[0].d,d.hm?.[0].d];
+  case 'M02709':return hp-h.stat(b,'hp');
+  case 'M03263':return hp+dp-h.stat(b,'hp')-h.stat(b,'dp');
+  case 'M03576':return me.field.filter(Boolean).map(u=>u.card.id);
+  case 'M03828':return [h.stat(a,'ap')-ap,c.lvOv,customApi(game,h,side,'instant').handUp(c)];
+ }
+}
+const selectIds='M00798 M01001 M01837 M02709 M03263 M03576 M03828'.split(' ');
+const selectionResults={M00798:2,M01001:[2,10],M01837:[-1,-2],M02709:0,M03263:3,M03576:['U00067','U00520'],M03828:[2,2,0]};
+for(const side of [0,1])for(const ncs of [false,true])for(const id of selectIds){
+ assert.deepEqual(handSelection(id,side,ncs),selectionResults[id],JSON.stringify({id,side,ncs}));
+}
+console.log('핸드 대상 선택·유지비 7종 28건 통과');
+
+// 모든 핸드 유닛의 현재 유지비와 일반 유소울을 네 조건에서 확인한다.
+for(const [id,d] of units){
+ const converted={costOv:{a:{},t:d.lv}};
+ const reduction=Math.min(d.up,1);
+ for(const [changes,level,up] of [
+  [{},d.lv,d.up],
+  [converted,d.lv,d.up],
+  [{...converted,hup:-reduction,lvOv:d.lv-reduction},d.lv-reduction,d.up-reduction],
+  [{episodeBack:{},episodeUp:reduction,lvOv:d.lv-reduction},d.lv-reduction,d.up-reduction]
+ ]){
+  const h={id,...changes};
+  assert.equal(x.handUp(h),up,id);
+  assert.equal(x.handColored(h),Math.max(0,level-up),id);
+ }
+}
+console.log('핸드 유닛 계산',units.length*4,'건 통과');

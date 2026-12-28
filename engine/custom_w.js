@@ -172,7 +172,7 @@ Object.assign(M, {
   M02635: { activated: x => { const L = x.B.filter(u => !['일반공격', '일반방어'].includes(x.skill(u))); x.grant(L, '일반공격'); x.set(L, { ap: 2 }); },
     on_discard: x => x.add(x.B, { ap: -1, dp: -1 }) },
   M02670: x => { x.status(x.A.slice(0, 1), '만취', 1); x.status(x.B.slice(0, 2), '만취', 2); if (x.me.soul.t >= 1 && x.newLand(x.me, '푸른초원')) { x.me.soul.t = 0; x.me.soul.a = {}; } },
-  M02709: x => { const c = hu(x, x.me).find(c => x.card(c).at === '대지'); if (!c) return; const up = Math.max(0, (x.card(c).up || 0) + (c.hup || 0)); if (!up) return; x.hp(x.B.slice(0, 1), up);
+  M02709: x => { const c = hu(x, x.me).find(c => x.card(c).at === '대지'); if (!c) return; const up = x.handUp(c); if (!up) return; x.hp(x.B.slice(0, 1), up);
     const h = Math.floor(up / 2); if (!h) return; ep(c, h); const k = c.costOv || x.card(c).cost; c.costOv = { a: { ...k.a, 대지: (k.a?.대지 || 0) + h }, t: k.t + h }; },
   M02773: x => { for (const P of [x.me, x.foe]) for (const c of hu(x, P)) if (x.nlen(x.card(c)) === 6) gear(x, c, '악마의아뮬렛'); x.addT(x.A.filter(u => u.item && x.card(u.item).n === '악마의아뮬렛'), { ap: 1, hp: 1 }, 'permanent'); },
   M02774: x => { const has = s => (s || '').split('/').includes('스피릿링크'); let n = x.A.filter(u => has(x.skill(u))).length;

@@ -29,7 +29,6 @@ const born = (x, name, where = 'next', stun = false, side = x.me.i, cid) => newe
 const place = (x, card, where = 'empty', P = x.me, o = {}) => { const i = where === 'last' ? P.field.findLastIndex(Boolean) + 1 : firstFree(P); return x.summonIn(P, card, i, o); };
 const colored = k => Object.values(k?.a || {}).reduce((a, b) => a + b, 0);
 const costOfC = (x, h) => h.costOv || x.card(h).cost || { a: {}, t: 0 };
-const neutralOf = (x, h) => { const c = costOfC(x, h); return c.t - colored(c) + (h.costAdd || 0); };
 const skillName = (x, u) => x.skill(u);
 const MODS = ['lvOv', 'lvPerm', 'costOv', 'costAdd', 'hm', 'gsk', 'xsk', 'tmOv', 'gear', 'hst', 'hsym', 'hcoin', 'hset', 'hadd', 'hup', 'handTurn', 'hkills', 'hpT', 'noShadow', 'plain', 'raceOv', 'affOv', 'atOv', 'eqAny', 'noEnh', 'noStSh', 'blank', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4', 'teach', 'plus'];
 const turnInto = (card, id, extra = {}) => { for (const k of MODS) delete card[k]; Object.assign(card, { id, made: true }, extra); return card; };
@@ -333,7 +332,7 @@ full('08564 08672', {
 // ======================= 소울테이밍 =======================
 const tame = x => {
   const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return;
-  const n = neutralOf(x, h); if (n < 1) return;
+  const n = x.handUp(h); if (n < 1) return;
   for (const k of ['gsk', 'xsk', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4']) delete h[k];
   Object.assign(h, { plain: true, noStSh: true, noShadow: true, blank: true, [['enh1', 'enh2', 'enh3', 'aura4', 'enh5'][Math.min(5, n) - 1]]: true });
 };

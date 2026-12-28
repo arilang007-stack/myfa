@@ -48,7 +48,7 @@ export default {
   M01111: x => x.pool(x.B, Math.floor(x.turn / 10) % 10 + x.turn % 10, 'DP→HP'),
   M01231: x => x.pool(x.B, Math.abs(nameSum(x, x.A) - nameSum(x, x.B)), 'AP→DP→HP'),
   M01273: x => x.pool(x.B, Math.max(0, ...x.B.map(u => x.st(u, 'hp'))), 'DP→HP'),
-  M01333: x => x.pool(x.B, sum(x.hand(x.me).filter(d => d.t === 'U' && (d.eq || []).includes('야수')), d => sum(Object.values(d.cost?.a || {}), v => v)), 'AP→DP→HP'),
+  M01333: x => x.pool(x.B, sum(x.hands(x.me).filter(h => x.hd(h).t === 'U' && (x.hd(h).eq || []).includes('야수')), x.handColored), 'AP→DP→HP'),
   M01382: x => x.pool(x.B, ((x.A[0] ? x.st(x.A[0], 'ap') : 0) + (x.B[0] ? x.st(x.B[0], 'ap') : 0)) % 10, 'DP→HP'),
   M01445: x => x.pool(x.B, sum(x.A, u => soulN(x, u)) - sum(x.B, u => soulN(x, u)), 'DP→HP'),
   M01507: x => { const a = x.A.at(-1), e = x.B[0]; if (a && e) x.pool(x.B, x.st(a, 'ap') - x.st(e, 'ap'), 'DP→HP'); },

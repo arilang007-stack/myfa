@@ -306,7 +306,7 @@ Object.assign(P_, {
     const L = x.B.filter(u => u.lv < n); if (!L.length) return; const t = maxBy(L, u => sum(K3, k => x.raw(u, k)));
     if (equip(x, t, '가시풀') && x.live(t)) { if (n >= 5 && t.gsk?.src === t.item.id) t.gsk = null; if (n >= 6) for (const s of ['ap', 'hp']) t.mods.push({ s, d: 1, until: 'equip', src: t.item.id }); }
     if (x.live(t)) { t.raceOv = '플랜트'; moveTo(x, t, x.me.i); } },
-  M03263: x => { if (!x.B.length || !allU(x, d => d.race === '자이언트')) return; const n = sum(x.A, u => x.up(u)) + sum(hc(x.me).filter(c => is(x, c, 'U')), c => x.card(c).up || 0);
+  M03263: x => { if (!x.B.length || !allU(x, d => d.race === '자이언트')) return; const n = sum(x.A, u => x.up(u)) + sum(hc(x.me).filter(c => is(x, c, 'U')), x.handUp);
     if (n) x.pool([maxBy(x.B, u => u.lv)], n, PHYS); const free = F(x.me).filter(u => !u.item); equip(x, free.find(u => u.lv <= 3), '거인의곤봉'); equip(x, free.find(u => u.lv >= 4), '거인의팔찌'); },
   M03264: x => { if (!allU(x, d => d.aff === '트윙클')) return; const [c] = take(x, x.foe, d => d.t === 'M'); if (!c) return; const n = x.nlen(x.card(c)); c.costOv = { a: {}, t: cost(x, c).t }; x.me.deck.unshift(c); add(x, x.B.slice(0, 2), AH(-n)); },
   M03272: x => { const L = x.B; if (!L.length || !x.handEmpty(x.foe)) return; const t = L[Math.floor(x.S.rng.next() * L.length)], n = half(x.len(t)); if (!toHandOf(x, t, x.foe)) return; const E = F(x.foe); if (n && E.length) add(x, [...new Set([E[0], E.at(-1)])], AH(-n)); },

@@ -437,8 +437,13 @@ export function productionKinds(S, P) {
   return colors.size || Number(neutral);
 }
 
+const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
+
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
+  // 핸드 유닛은 소환 시 적용될 유지비로 NCS를 구분한다. 지불 비용은 바꾸지 않는다.
+  const handUp = h => handUnitUpkeep(S,h);
+  const handColored = h => Math.max(0, (h.lvOv ?? S.cards[h.id].lv) - handUp(h));
   // 필드 유닛의 비용은 현재 소울 구성. 인쇄 정보는 S.cards에 유지한다.
   const d = u => {
     const base = cdOf(c, u);
@@ -458,6 +463,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
     up: u => upOf(c, u), colored: u => soulsOf(c, u).a,
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
+    handUp, handColored,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
     mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
@@ -4974,7 +4980,7 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   let n = 0;
   if(action.startsWith('enemyNextNeutral')){
     if(action==='enemyNextNeutralFixed')n=Number(row[4].match(/count=-(\d+)/)[1]);
-    else if(action==='enemyNextNeutralUpkeep')n=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id]?.t==='U').map(h=>Math.max(0,(S.cards[h.id].up||0)-(h.episodeUp||0))));
+    else if(action==='enemyNextNeutralUpkeep')n=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id]?.t==='U').map(h=>handUnitUpkeep(S,h)));
     else if(action==='enemyNextNeutralLandName'){
       const len=h=>Array.from((S.cards[h.id]?.n||'').replace(/\s+/g,'')).length;
       if(foe.back.length)n=foe.back.filter(h=>len(h)===len(foe.back[0])).length;
