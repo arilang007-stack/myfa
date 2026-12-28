@@ -7,7 +7,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, magicUsed, swapGrave } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -220,7 +220,7 @@ export function stat(u, k, flips = u.flips) {
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
-export function publicUnitDisplay(u) {
+export function publicUnitDisplay(u,S) {
   if(u?.kind!=='U')return null;
   const stats=['ap','dp','hp'].map(key=>{
     const value=stat(u,key), base=u.base[key], delta=value-base;
@@ -229,7 +229,8 @@ export function publicUnitDisplay(u) {
   const statuses=(u.st||[]).filter(s=>s.name).map(s=>({name:s.name,left:Number.isFinite(s.left)&&s.left>0?s.left:null}));
   if(u.noAbility&&!statuses.some(s=>s.name==='능력 제거'))statuses.push({name:'능력 제거',left:null});
   if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
-  return {stats,statuses,kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?publicSkillNames(S,u):null;
+  return {stats,statuses,skills,kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
@@ -239,7 +240,7 @@ function publicReplayBoard(S){
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
       if(P.i===1&&u.kind!=='U'&&u.publicResult!==true)return {kind:'hidden',engineSlot};
-      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u),item:u.item?.id||null};
+      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),item:u.item?.id||null};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
     return {p:P.i,field,grave:P.grave.length,ench:P.ench.map(stack=>stack.map(e=>({

@@ -2191,6 +2191,68 @@ export function skillName(S, u, atk) {
   if (!(p[0] in ATK && (p[0] in DEF || p[0] in MID))) return p[0];
   return (S.effects[c.id || u.skillCard || u.card.id] || []).some(r => (atk ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy']).includes(r[0])) ? p[0] : null;
 }
+// Display aliases for internal numeric item-skill keys, verified against the
+// corresponding DB grant_skill rows or user-supplied gpt/app/card_notes.json.
+// The 308–319 entries only specify the same effect as ordinary defense.
+const ITEM_SKILL_LABELS = {
+  '#48':'집단공격','#17':'혼령부활','#18':'서먼파이어볼','#19':'워터프리즈',
+  '#20':'랜드그로잉','#21':'랜드브레이크','#22':'사자부활','#23':'행운의증표',
+  '#39':'황금화','#41':'무빙디펜스','#74':'지니스화','#75':'무지개발산',
+  '#82':'체력복제','#55':'용의서약','#141':'선물배달','#145':'숲의수호',
+  '#223':'코스튬','#165':'궁극의방어구','#296':'궁극의무기','#307':'워터스플래쉬',
+  '#203':'서먼헌터','#393':'킬링어택','#240':'정령부활','#241':'화분',
+  '#394':'재회의약속','#255':'깊은그림자','#256':'정령의가호','#413':'인어의수호',
+  '#257':'생명의꽃','#414':'연구의기록','#415':'제물의식','#258':'성배의축복',
+  '#320':'베개의화신','#327':'신검의보호','#371':'성화전달'
+};
+// Read-only names for the public card display; do not change skill execution.
+// skillName() returns null for some custom implementations and returns a
+// single printed unit name for both calls; use direction metadata for display.
+export function publicSkillNames(S,u) {
+  if(!u||u.kind!=='U'||!S.effects)return null;
+  const clean=n=>ITEM_SKILL_LABELS[n]||(/^#(?:30[89]|31[0-9])$/.test(n||'')?'일반방어 효과':n&&!/^#\d+$/.test(n)?n:'이름 미등록');
+  const get=atk=>{
+    const side=atk?'atk':'def', plain=atk?'일반공격':'일반방어', T=ITEM_SIDE[side];
+    if(u.sealed||u.st?.some(s=>s.name==='망각'))return '봉쇄';
+    if(!atk&&u.noDef)return '없음';
+    const part=n=>{const a=String(n||'').split('/').map(x=>x.trim());return a.length===2?a[atk?0:1]:a[0];};
+    const g=u.gsk;
+    if(g&&(g.both||!!g.atk===atk)&&!(g.name==='일반방어'&&g.src&&g.src!==u.item?.id))return clean(part(g.name)||plain);
+    if(g?.solo&&!xSide(u,atk))return plain;
+    const xs=xSide(u,atk);if(xs)return clean(xs.name);
+    const named=(id)=>{
+      const n=part(S.cards[id]?.sk);if(!n||n==='일반공격'||n==='일반방어')return plain;
+      if(String(S.cards[id]?.sk).includes('/'))return clean(n);
+      const rows=S.effects?.[id]||[],code=CUSTOM[id];
+      const a=n in ATK||ITEM_SIDE.atk.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
+      const d=n in DEF||n in MID||ITEM_SIDE.def.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
+      return (atk?a:d)?clean(n):(a||d?plain:(atk?clean(n):plain));
+    };
+    const item=itemSkill(u);
+    if(item){
+      const n=skillName(S,u,atk)||plain;
+      // A blank entry normally means a plain skill. Some items (e.g.
+      // Dimension Hunter) still execute named effect rows on that side.
+      if(n===plain&&(S.effects[u.item.id]||[]).some(r=>T.includes(r[0]))){
+        const match=itemSkNames(S,u).find(k=>(skillLib(S).m[k]?.atk??(k in ATK))===atk);
+        if(match)return clean(match);
+      }
+      return clean(n);
+    }
+    if(atk&&u.item?.fire)return '화염공격';
+    if(u.item?.skillCard&&(S.effects?.[u.item.skillCard]||[]).some(r=>T.includes(r[0])))return named(u.item.skillCard);
+    if((!u.item?.noSkill&&!ownSkill(S,u,side))||u.absorbed){
+      const id=u.item?.id||u.absorbed, n=ITEM_SKILL[id]?.[atk?0:1];
+      if(n&&!u.item?.noSkill&&!CUSTOM[id]?.noSkill)return clean(n);
+      const labels=itemSkNames(S,u),match=labels.find(k=>(skillLib(S).m[k]?.atk??(k in ATK))===atk);
+      if(match)return clean(match);
+      if(u.absorbed&&ITEM_SKILL[u.absorbed]?.[atk?0:1])return clean(ITEM_SKILL[u.absorbed][atk?0:1]);
+      if((S.effects?.[id]||[]).some(r=>T.includes(r[0]))||Object.keys(ITEM_KEYS).some(k=>CUSTOM[id]?.[k]&&T.includes(ITEM_KEYS[k][0])))return '이름 미등록';
+    }
+    return named(u.skillCard||u.card.id);
+  };
+  return {attack:get(true),defense:get(false)};
+}
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
 function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const name = skillName(S, u, atk), id = u.skillCard || u.card.id; if (!name) return null;
