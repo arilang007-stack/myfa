@@ -5,7 +5,7 @@ import { newGame, actor, act, role } from '../../engine/game.js';
 import { shadowsOf, shadowCost } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay } from './card_display.js?v=20261227-death19';
+import { unitDisplay, cardArtId } from './card_display.js?v=20261228-forced36';
 import { replayFrames, publicFieldChange } from './replay_frames.js?v=20261227-steal31';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -36,8 +36,9 @@ function name(id) { return S.cards[id]?.n || '카드'; }
 function img(id, cls) {
   const i = mk('img', cls);
   i.alt = name(id); i.loading = 'lazy';
-  if (/^[LUMIE]\d{5}$/.test(id)) {
-    i.src = asset('cards/' + id + '.webp');
+  const artId = cardArtId(S.cards,id);
+  if (artId) {
+    i.src = asset('cards/' + artId + '.webp');
     i.addEventListener('error', () => { i.removeAttribute('src'); i.hidden = true; }, {once:true});
   } else i.hidden = true;
   return i;
@@ -63,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-userdeck35'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-forced36'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -114,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261227-fieldburn33',engineSourceCommit:'89615d213ff849854593921098cb4e7f37fdea03'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-forced36',engineSourceCommit:'52f5a702cb6643718ec588e4f6a2faba951209cd'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
