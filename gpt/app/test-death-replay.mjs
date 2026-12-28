@@ -13,7 +13,7 @@ function setup(){
   const put=(p,id,slot)=>{S.players[p].hand[0]={id,k:S.uid++};act(S,{t:'summon',h:0,slot});};
   put(0,'A',0);put(0,'A',1);act(S,{t:'ready'});
   put(1,'D',0);put(1,'E',1);put(1,'F',2);
-  S.players[1].field[3]={kind:'M',card:{id:'M',k:S.uid++},owner:1,slot:3,lv:1,acted:false};
+  S.players[1].field[3]={kind:'M',card:{id:'M',k:S.uid++},handSetOwner:1,handSetId:'M',owner:1,slot:3,lv:1,acted:false};
   return S;
 }
 const S=setup();

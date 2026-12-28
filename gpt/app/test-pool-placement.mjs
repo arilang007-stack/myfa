@@ -1,0 +1,43 @@
+// Exercise the remaining card types against the actual placement and display paths.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {newGame,act,hooks,legalActions,canEquip,publicUnitDisplay} from '../../engine/game.js';
+import {assertState} from '../../engine/test/state_audit.mjs';
+import {selectTestDecks} from './deck_pool.js';
+import {dropAction} from './drag.js';
+const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
+const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
+const pool=new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
+const totals={L:0,U:0,I:0},errors=[];
+for(const id of pool){
+ const d=cards[id];if(!Object.hasOwn(totals,d.t))continue;
+ try{
+  const S=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),options:{frontInsert:true},seed:34});
+  S.attacker=0;S.phase='atk';const P=S.players[0];
+  P.soul={a:Object.fromEntries(['물','불','숲','대지','금속','빛','암흑'].map(at=>[at,50])),t:50};P.lp=50;
+  const card={id,k:S.uid++};P.hand[0]=card;
+  if(d.t==='I'){
+   const target=[...pool].find(k=>cards[k].t==='U'&&canEquip(cards[k],d));
+   hooks(S).summon(P,target,0,{});
+  }
+  const a=dropAction(legalActions(S),{zone:'hand',p:0,i:0},{zone:d.t==='L'?'back':'field',p:0,i:0});
+  assert.ok(a);act(S,a);assertState(S);
+  assert.ok(!P.hand.includes(card));
+  const u=P.field[0];
+  if(['U05031','U05032'].includes(id)){
+    assert.ok(!u&&P.grave.includes(card));
+    assert.ok(S.log.some(e=>e.e==='statusFire'&&e.name==='새크리파이스'));
+    assert.ok(S.log.some(e=>e.e==='destroy'&&e.id===id&&e.why==='status'));
+    totals.U++;continue;
+  }
+  if(d.t==='L')assert.ok(P.back.includes(card));
+  else{
+    assert.equal(d.t==='I'?u.item:u.card,card);
+    const view=publicUnitDisplay(u,S);
+    assert.ok(view.stats.every(s=>Number.isFinite(s.value)));
+    if(d.t==='I')assert.ok(view.skills.attack&&view.skills.defense);
+  }
+  totals[d.t]++;
+ }catch(e){errors.push([id,e.message.slice(0,120)]);}
+}
+console.log({totals,errors});assert.deepEqual(errors,[]);

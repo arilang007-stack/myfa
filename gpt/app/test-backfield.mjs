@@ -58,7 +58,7 @@ try{
       nodes['close-detail'].click();
     }
   };
-  nodes.deck.value='2';nodes.opponent.value='8';nodes.difficulty.value='normal';
+  nodes.deck.value='2';nodes.opponent.value='8';nodes.difficulty.value='easy';
   nodes['start-form'].listeners.submit({preventDefault(){}});
   let placed=0,seenOwn=false,seenHidden=false,seenOpen=false;
   const checkEnchants=()=>{
@@ -80,7 +80,7 @@ try{
     }
   };
   for(let n=0;n<18;n++){
-    for(let i=0;!action(nodes['turn-actions'],'ready')&&i<500;i++){await delay(10);assert.equal(nodes.error.hidden,true);}
+    for(let i=0;!action(nodes['turn-actions'],'ready')&&i<500;i++){await delay(5);assert.equal(nodes.error.hidden,true);if(!seenHidden)checkEnchants();}
     const ready=action(nodes['turn-actions'],'ready');assert.ok(ready,'no ready');
     checkEnchants();
     for(const card of query(nodes.mine,'hand').filter(e=>e.className.includes('can-act'))){

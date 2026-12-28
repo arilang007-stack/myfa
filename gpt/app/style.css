@@ -566,3 +566,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .hand-cost-badge.expanded{font-size:13px;padding:6px 8px;margin:4px auto;max-width:360px}
 #card-zoom-body .zoom-cost-view{width:min(100%,52dvh,420px);display:grid;justify-items:center;gap:4px}
 #card-zoom-body .zoom-cost-view .zoom-image{width:100%;height:auto}
+
+.unit-changes{position:absolute;left:3%;top:60%;max-width:94%;background:#102535f5;color:#ffedba;border:1px solid #a48e65;border-radius:3px;font-weight:700;padding:1px 2px;font-size:clamp(5px,6cqw,16px);line-height:1.08;pointer-events:none}
+.enchant-live{font-size:13px;text-align:center;color:var(--teal);margin:4px 0}
+#heroes [data-action="hero"]{background:var(--gold);color:#142132;font-weight:700}

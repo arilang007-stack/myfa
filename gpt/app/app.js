@@ -2,7 +2,7 @@ import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role } from '../../engine/game.js';
-import { shadowsOf, shadowCost } from '../../engine/effects.js';
+import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost } from './card_display.js?v=20261228-ncs40';
@@ -64,7 +64,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-ncs40'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-integration41'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-skills38',engineSourceCommit:'c51fc465639caf67721ff77d428dccde6daa1451'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-integration41',engineSourceCommit:'bf7834f68009764111efd17a1168a63a0e0ef634'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -166,7 +166,7 @@ function label(a, selected) {
     case 'burnTerrain': return '소각';
     case 'swap': { const from=a.slot??a.h; return ((selected===from?a.to:from)+1)+(a.slot!=null?'번 필드와 교환':'번 핸드와 교환'); }
     case 'shadow': return shadowsOf(S,P.field[a.slot])[a.k]?.n || '섀도우 사용';
-    case 'hero': return P.hero[a.k]?.n || '히어로 사용';
+    case 'hero': return '히어로 발동';
     default: return a.t;
   }
 }
@@ -251,6 +251,7 @@ function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
   const skills=skillOverlay(view);if(skills)put(frame,skills);
+  if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
   if(view.kills!=null){
     const kill=mk('span','unit-kill-marker','킬 '+view.kills);
@@ -271,7 +272,7 @@ export function handCostBadge(cost,expanded=false){
   if(!cost)return null;
   const label=cost.ncs?'NCS · 총 '+cost.total:'변경 비용 · 총 '+cost.total;
   const details=cost.colors.map(([k,n])=>k+' '+n).join(' · ');
-  const full='현재 소환 비용: 총 '+cost.total+(details?' · '+details:' · 속성 요구 없음')+(cost.ncs?' (NCS)':'');
+  const full='현재 사용 비용: 총 '+cost.total+(details?' · '+details:' · 속성 요구 없음')+(cost.ncs?' (NCS)':'');
   const badge=mk('span','hand-cost-badge'+(cost.ncs?' ncs':'')+(expanded?' expanded':''),expanded?full:label+(details?' · '+details:''));
   badge.setAttribute('aria-label',full);badge.setAttribute('title',full);
   return badge;
@@ -281,12 +282,19 @@ function closeCardZoom() {
   if(dialog?.open)dialog.close();
   $('card-zoom-body')?.replaceChildren();
 }
-function openCardZoom(c,view,cost) {
+function handChanges(c){
+  const d=S.cards[c.id],labels=[];
+  if(c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
+  if(c.tmOv&&c.tmOv!==d.tm)labels.push('발동 '+c.tmOv);
+  if(c.lpOv!=null&&c.lpOv!==d.lp)labels.push('LP '+c.lpOv);
+  return labels.join(' · ');
+}
+function openCardZoom(c,view,cost,change) {
   const dialog=$('card-zoom');
   if(!dialog||dialog.open)return;
   $('card-zoom-title').textContent=name(c.id);
   const image=view?overlayFace(c,view,'zoom-image'):img(c.id,'zoom-image');
-  if(cost){const wrapper=mk('div','zoom-cost-view');put(wrapper,image,handCostBadge(cost,true));$('card-zoom-body').replaceChildren(wrapper);}
+  if(cost||change){const wrapper=mk('div','zoom-cost-view');put(wrapper,image);if(cost)put(wrapper,handCostBadge(cost,true));if(change)put(wrapper,mk("span","hand-cost-badge expanded",change));$('card-zoom-body').replaceChildren(wrapper);}
   else $('card-zoom-body').replaceChildren(image);
   dialog.showModal();
 }
@@ -298,11 +306,14 @@ function openDetail(ref) {
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
     const view=unitDisplay(u,S),cost=ref.zone==='hand'?changedHandCost(S,c):null;
-    const zoom=btn('',()=>openCardZoom(c,view,cost),'detail-zoom-trigger');
+    const change=ref.zone==='hand'?handChanges(c):'';
+    const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
     put(zoom,view?overlayFace(c,view,'detail-image'):img(c.id,'detail-image'));
     put(body,zoom);
     if(cost)put(body,handCostBadge(cost,true));
+    if(change)put(body,mk('span','hand-cost-badge expanded',change));
+    if(ench)put(body,mk('p','enchant-live','남은 '+ench.keep+'턴 · 유지비 '+ench.up+(ench.ok===false?' · 유지비 미납':'')));
     const box=mk('div','detail-text');
     const lines=cardNoteLines(d,cardNotes[c.id]);
     if(lines.length){
@@ -364,7 +375,7 @@ function cardTile(ref,c,u=null) {
   const view=unitDisplay(u,S);
   if(view)put(p,overlayFace(c,view));
   else put(p,img(c.id,'art'),mk('span','art-fallback',name(c.id)));
-  if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);}
+  if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);const change=handChanges(c);if(change)put(p,mk('span','hand-cost-badge',change));}
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
@@ -407,10 +418,13 @@ function playerInfo(i,inRail) {
     const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
+  put(meta,soulChips(P.soul.a));return meta;
+}
+function soulChips(attributes){
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
-  for(const [key,v] of Object.entries(P.soul.a)) {const chip=mk('span','soul',key+' '+v);chip.dataset.soul=key;put(souls,chip);}
-  if(!Object.keys(P.soul.a).length)put(souls,mk('span','muted','없음'));
-  put(meta,souls);return meta;
+  for(const [key,v] of Object.entries(attributes)) {const chip=mk('span','soul',key+' '+v);chip.dataset.soul=key;put(souls,chip);}
+  if(!Object.keys(attributes).length)put(souls,mk('span','muted','없음'));
+  return souls;
 }
 function side(i) {
   const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
@@ -471,17 +485,19 @@ function abilityList() {
   const P=S.players[0], heroes=$('heroes'), shadows=$('shadows');
   heroes.replaceChildren();shadows.replaceChildren();
   for(const [i,h] of P.hero.entries()) {
-    const row=mk('div','ability');put(row,mk('span','',h.n+' · '+h.c+'/'+h.need));
+    const row=mk('div','ability');put(row,mk('span','',h.n+' · '+h.c+'/'+(h.need??'미정')));
     const a=available.find(a=>a.t==='hero'&&a.k===i);
-    if(a)put(row,actionButton(a));else put(row,mk('span','muted','사용 불가'));put(heroes,row);
+    if(a){const b=actionButton(a);b.setAttribute('aria-label',h.n+' 히어로 발동');put(row,b);}
+    else put(row,mk('span','muted',h.need&&h.c<h.need?'충전 중':'사용 불가'));put(heroes,row);
   }
   if(!P.hero.length)put(heroes,mk('p','muted','획득한 능력 없음'));
   for(const [slot,u] of P.field.entries())for(const [k,sh] of shadowsOf(S,u).entries()){
     const row=mk('div','ability');
     const a=available.find(a=>a.t==='shadow'&&a.slot===slot&&a.k===k);
-    const info=a?' · '+costText(shadowCost(S,u,k)):'';
+    if(u.shGone?.includes(k))continue;
+    const open=shadowOpen(S,u,k),info=open?' · '+costText(shadowCost(S,u,k)):'';
     put(row,mk('span','',(slot+1)+'번 '+name(u.card.id)+' · '+(sh.n||sh.kind)+info));
-    if(a)put(row,actionButton(a));else put(row,mk('span','muted','사용 불가'));put(shadows,row);
+    if(a)put(row,actionButton(a));else put(row,mk('span','muted',open&&available.length?'소울 부족':sh.nr&&u.shUse?.[k]?'이번 턴 사용함':'사용 불가'));put(shadows,row);
   }
   if(!shadows.childElementCount)put(shadows,mk('p','muted','필드에 섀도우 능력 없음'));
 }
@@ -505,8 +521,8 @@ function eventText(e) {
     case 'magicMoved':
     case 'magicMade':return publicFieldChange(e,S.cards)?.info||null;
     case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
-    case 'shadow':return p+' 섀도우 발동';
-    case 'hero':return p+' 히어로 발동';
+    case 'shadow':return p+' 섀도우 발동'+(e.name?' · '+e.name:'');
+    case 'hero':return p+' 히어로 발동'+(e.name?' · '+e.name:'');
     case 'destroy':return p+' 필드 카드 파괴'+(e.p===0?' · '+card():'');
     case 'direct':return p+' 직접 피해 '+Math.abs(e.life);
     case 'hit':return p+' '+(e.slot+1)+'번 피해 '+e.dmg;
@@ -553,6 +569,15 @@ function showReplayBoard(board){
   if(!board)return;
   for(const P of board){
     const panel=$(P.p?'enemy':'mine');
+    if(P.metrics){
+      const summary=[...panel.children,...($('players-info')?.children||[])].find(el=>Number(el.dataset.summaryPlayer)===P.p);
+      if(summary){
+        const metrics=Array.from(summary.children).find(el=>el.className==='metrics');
+        for(const cell of metrics.children)cell.children[1].textContent=P.metrics[cell.dataset.stat];
+        const chips=Array.from(summary.children).find(el=>el.className==='souls');
+        chips.replaceChildren(...Array.from(soulChips(P.attributes).children));
+      }
+    }
     const row=Array.from(panel.children).find(el=>el.className==='field');
     const back=Array.from(panel.children).find(el=>el.className==='back-row');
     if(back?.children[0]){

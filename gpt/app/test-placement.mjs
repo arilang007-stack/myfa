@@ -94,7 +94,7 @@ for(const side of [0,1]){
   const burned=P.hand[idx], beforeGrave=P.grave.length;
   const source={zone:'hand',p:0,i:idx};
   assert.equal(dropAction(legalActions(S),source,{zone:'grave',p:1}),null);
-  assert.equal(dropAction(legalActions(S),{zone:'field',p:0,i:0},{zone:'grave',p:0}),null);
+  assert.deepEqual(dropAction(legalActions(S),{zone:'field',p:0,i:0},{zone:'grave',p:0}),{t:'burnField',slot:0});
   const burn=dropAction(legalActions(S),source,{zone:'grave',p:0});
   assert.deepEqual(burn,{t:'burn',h:idx});
   act(S,burn);

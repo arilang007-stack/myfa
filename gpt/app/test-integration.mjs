@@ -1,0 +1,117 @@
+// Dependency-free UI wiring test. Uses a minimal DOM double, NOT a browser or a layout test.
+import { readFile,writeFile,unlink } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+let flightCount=0;
+class El {
+  constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.listeners={};this.className='';this.hidden=false;this._text='';}
+  append(...items){this.children.push(...items);}
+  replaceChildren(...items){this._text='';this.children=[...items];}
+  set textContent(v){this._text=String(v);this.children=[];}
+  get textContent(){return this._text+this.children.map(e=>e.textContent).join('');}
+  get childElementCount(){return this.children.length;}
+  addEventListener(k,f){this.listeners[k]=f;}
+  setAttribute(k,v){this[k]=v;}
+  removeAttribute(k){delete this[k];}
+  click(detail=0){this.listeners.click?.({detail,preventDefault(){}});}
+  getBoundingClientRect(){return {left:this.dataset.player==='1'?180:20,top:this.className==='replay-actor'?220:100,width:80,height:115};}
+  animate(frames,options){assert.match(frames[0].transform,/^translate(?:X)?\(/);assert.ok(options.duration>0);flightCount++;}
+  showModal(){this.open=true;this.mode="modal";}
+  show(){this.open=true;this.mode="inline";}
+  close(){this.open=false;}
+}
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
+nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
+globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
+globalThis.window={scrollTo(){}};
+const wide={matches:false,addEventListener(k,f){this.change=f;}};
+globalThis.matchMedia=q=>q.includes('prefers-reduced-motion')?{matches:false}:wide;
+globalThis.confirm=()=>true;
+let seed=20261226;
+Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(a){a[0]=++seed;return a;}}});
+globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(url,'utf8'))});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+
+
+const fixture=new URL('./.audit-'+process.pid+'.mjs',import.meta.url);
+const source=await readFile(new URL('./app.js',import.meta.url),'utf8');
+try{
+ await writeFile(fixture,source+'\n'+`
+import {hooks as testHooks} from '../../engine/game.js';
+window.auditInit=()=>{
+  level='normal';myDeck=decks[0];enemyDeck=decks[1];
+  S=newGame({cards:baseCards,effects:baseEffects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:4,options:{frontInsert:true}});
+  S.attacker=0;S.phase='atk';
+  const [P,Q]=S.players;
+  const c=id=>({id,k:S.uid++});
+  P.hand.fill(null);Q.hand.fill(null);
+  P.hand[0]={...c('U00019'),costOv:{a:{},t:2},lvOv:2};
+  P.hand[1]={...c('M03705'),tmOv:'공격'};
+  P.hero=[{n:'워터소울',need:1,c:1,card:null}];
+  const u=testHooks(S).summon(P,'U07287',0,{});
+  u.lv=3;u.upd=2;P.soul={a:{},t:0};
+  Q.hand[0]=c('M03705');Q.field[0]={kind:'M',owner:1,slot:0,card:c('M03705'),lv:3,acted:true};
+  Q.ench[0].push({owner:1,card:c('E00788'),open:false,keep:2,up:0,ok:true});
+  $('setup').hidden=true;$('battle').hidden=false;render();
+  window.auditState=()=>[P.hero[0].c,P.soul.t,P.soul.a.물,u.shUse?.[0]];
+  window.auditReveal=()=>{Q.ench[0][0].open=true;render()};
+  window.auditDirect=()=>{
+    Q.field.fill(null);Q.ench[0]=[];S.phase='def';S.attacker=0;
+    const old=Q.life;
+    const events=act(S,{t:'ready'},{captureReplay:true});
+    const e=events.find(v=>v.e==='direct');
+    showReplayBoard(e.board);
+    return [old+e.life,Number([...$('enemy').children,...$('players-info').children].find(el=>el.dataset.summaryPlayer===1).children[1].children[0].children[1].textContent)];
+  };
+};
+
+window.auditDecks=()=>{
+ const [P,Q]=S.players;
+ const pool=new Set(decks.flatMap(d=>d.cards.map(([id])=>id)));
+ P.soul={a:Object.fromEntries(['물','불','숲','대지','금속','빛','암흑'].map(at=>[at,99])),t:99};P.lp=99;
+ P.hand.fill(null);P.field.fill(null);Q.field.fill(null);
+ testHooks(S).summon(P,'U00089',0,{});
+ let checks=0;
+ for(const phase of ['atk','def']){
+  S.phase=phase;S.attacker=phase==='atk'?0:1;
+  for(const id of pool){
+   P.hand[0]={id,k:S.uid++};
+   const expected=appActions(S).filter(a=>a.h===0&&a.t!=='swap').map(a=>[a.t,a.slot]).sort();
+   available=appActions(S);
+   openDetail({p:0,zone:'hand',i:0});
+   const buttons=Array.from($('detail-actions').children).map(b=>[b.dataset.action,b.dataset.slot]).sort();
+   if(JSON.stringify(expected)!==JSON.stringify(buttons)||$('detail-title').textContent!==S.cards[id].n)throw Error(id+' '+phase);
+   $('detail').close();checks++;
+  }
+ }
+ return {decks:decks.length,unique:pool.size,checks};
+};
+`);
+ await import(fixture.href);
+ for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
+ assert.equal(nodes.start.disabled,false);
+ const walk=(e,p)=>[...(p(e)?[e]:[]),...e.children.flatMap(c=>walk(c,p))];
+ const first=(root,cls)=>walk(nodes[root],e=>e.className.split(' ').includes(cls))[0];
+ const action=(root,t)=>walk(nodes[root],e=>e.dataset.action===t)[0];
+ for(const mode of [false,true]){
+  wide.matches=mode;window.auditInit();
+  assert.equal(walk(nodes.enemy,e=>e.tagName==='IMG').length,0);
+  assert.match(nodes.shadows.textContent,/소울 부족/);
+  assert.match(nodes.mine.textContent,/Lv 3 · 유지비 2/);
+  assert.match(nodes.mine.textContent,/발동 공격/);
+  assert.match(nodes.mine.textContent,/NCS/);
+  action('heroes','hero').click();
+  assert.deepEqual(window.auditState().slice(0,3),[0,1,1]);
+  assert.equal(action('heroes','hero'),undefined);
+  action('shadows','shadow').click();
+  assert.deepEqual(window.auditState(),[0,0,1,1]);
+  assert.match(nodes.events.textContent,/워터소울/);assert.match(nodes.events.textContent,/봉인부여/);
+  first('enemy','enchant-hidden').click();assert.equal(nodes['detail-title'].textContent,'비공개 인챈트');
+  assert.doesNotMatch(nodes['detail-body'].textContent,/유지비/);nodes.detail.close();
+  window.auditReveal();first('enemy','enchant-card').click();assert.match(nodes['detail-body'].textContent,/유지비 0/);nodes.detail.close();
+  first('mine','hand').children[0].click();first('detail-body','detail-zoom-trigger').click();
+  assert.match(nodes['card-zoom-body'].textContent,/NCS/);nodes['close-card-zoom'].click();nodes.detail.close();
+  const [expected,actual]=window.auditDirect();assert.equal(actual,expected);
+ }
+ window.auditInit();console.log(window.auditDecks());
+}finally{await unlink(fixture);}

@@ -46,13 +46,20 @@ try{
    const before=S.log.length;
    if(actor(S)!==r.actions[i].side)throw Error('actor '+i);
    const events=act(S,r.actions[i].action,{captureReplay:true});
-   // The new presentation event is the only raw-log difference to the recorded match.
+   // This archived game predates forced spells ignoring their printed role.
+   if(i===91){
+    const cast=events.filter(e=>e.e==='magic'&&e.id==='M01895'&&e.p===1);
+    if(cast.length!==1||S.players[1].field.some(u=>u?.card.id==='M01895'))throw Error('forced cast missing');
+    render();
+    if(!$('events').textContent.includes('카르티나의창'))throw Error('cast missing from history');
+    break;
+   }
    const old=events.filter(e=>e.e!=='magicMoved').map(({board,...e})=>e);
    if(JSON.stringify(old)!==JSON.stringify(r.actions[i].events))throw Error('events '+i);
    const stamp={turn:S.turn,phase:S.phase,winner:S.winner,players:S.players.map(p=>({life:p.life,lp:p.lp,soul:p.soul,deck:p.deck.length,hand:p.hand.map(c=>c?.id||null),field:p.field.map(u=>u?{id:u.card?.id,kind:u.kind,lv:u.lv,acted:u.acted}:null),grave:p.grave.length}))};
    if(JSON.stringify(stamp)!==JSON.stringify(r.actions[i].after))throw Error('state '+i);
    if(i===81){moveFrames=replayFrames(events,S.cards).filter(f=>f.kind==='magicMoved');}
-   if([17,81,85,91,95,97].includes(i)){
+   if([17,81,85].includes(i)){
     render();const cell=$('enemy').children.find(x=>x.className==='field').children[0].children[0];
     let detail=null;if(i===81){cell.click();detail=$('detail-title').textContent;$('close-detail').click();}
     results.push({i,id:cell.dataset.publicCard||null,label:cell['aria-label'],detail,log:$('events').textContent});
@@ -65,11 +72,11 @@ try{
  assert.equal(nodes.start.disabled,false);
  const {results,moveFrames}=window.runStealFixture(record);
  assert.equal(results[0].id,null);assert.match(results[0].label,/비공개 카드/);
- for(const r of results.slice(1,-1))assert.equal(r.id,'M01895');
+ for(const r of results.slice(1))assert.equal(r.id,'M01895');
  assert.equal(results[1].detail,'카르티나의창');
  assert.match(results[1].log,/나 핸드 → 상대 .*카르티나의창 마법 이동/);
- assert.equal(results.at(-1).id,'U07403');
+ assert.equal(results.length,3);
  assert.equal(moveFrames.length,1);const f=moveFrames[0];assert.equal(f.cards[0].id,'M01895');
  assert.ok(f.board[1].field.some(u=>u?.id==='M01895'));
- console.log('109-action replay: identical game states; stolen magic revealed, details, log, replay & hidden ordinary magic passed');
+ console.log('91 matching actions and updated forced cast on action 92; stolen magic revealed, details, log, replay & hidden ordinary magic passed');
 }finally{await unlink(fixture);}
