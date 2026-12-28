@@ -385,9 +385,19 @@ const upkeepNow = (x, u) => Math.max(0, (x.S.cards[u.card.id].up || 0) + (u.upd 
 const plainPerm = (x, u) => { x.grant([u], PLAIN, 'permanent'); };
 const ench = (x, fieldSide, slot, id, owner) => { const cd = x.S.cards[id]; x.S.players[fieldSide].ench[slot].push({ card: made(x, id), owner, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: x.turn, ok: true, open: false }); };
 const colorUp = (x, h) => {   // 유지비 1 → 자기 속성 유소울(무속성이면 NCS)
-  const d = x.card(h); if ((d.up || 0) + (h.hup || 0) < 1) return false;
-  const c = costOfC(x, h), a = { ...c.a }; if (d.at && d.at !== '무' && d.at !== '없음') a[d.at] = (a[d.at] || 0) + 1;
-  h.hup = (h.hup || 0) - 1; h.costOv = { a, t: c.t };   // 총 소울(레벨)은 그대로(유지비 무소울 1이 유소울로 바뀜)
+  if(x.handUp(h)<1)return false;
+  const d=x.card(h), at=d.at;
+  const convert=base=>{
+    const a={...base.a};
+    if(at&&at!=='무'&&at!=='없음')a[at]=(a[at]||0)+1;
+    return {...base,a};
+  };
+  h.hup=(h.hup||0)-1;
+  h.costOv=convert(costOfC(x,h));
+  // A temporary level discount can expire while the card is in the deck.
+  // Its saved cost must retain the permanent conversion too.
+  if(h.episodeBack)h.episodeBack.cost=convert(h.episodeBack.cost||d.cost||{a:{},t:d.lv});
+  return true;
 };
 const maxProd = x => { const a = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(x.prod(L).a || {})) a[k] = (a[k] || 0) + v; return Object.entries(a).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])[0]?.[0]; };
 const colorSelf = x => { const k = maxProd(x); if (!k) return; x.self.atOv = k; x.self.card.atOv = k; };
@@ -515,13 +525,15 @@ full('06795', {
 // 에카마엘
 const isEc = d => d.race === '에카마엘';
 const ecTick = x => { const n = x.me.back.filter(L => isEc(x.card(L))).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
-full('06686', { atkSeal: x => {
-  const h=handUnit(x), d=h&&x.card(h), fromUp=(d?.up||0)+(h?.hup||0);
+const discoverLand=x=>{
+  const h=handUnit(x), d=h&&x.card(h), fromUp=h?x.handUp(h):0;
+  if(x.self.noAbility)return;
   const reason=x.raw(x.self,'ap')<1?'ap':!h?'empty':fromUp<1?'upkeep':null;
   if(!reason)colorUp(x,h);
   if(x.me.i===0)x.S.log.push({e:'handFx',p:0,skill:'신천지발견',id:h?.id,reason,
     fromUp,toUp:reason?fromUp:fromUp-1,color:!d?.at||['무','없음'].includes(d.at)?'NCS':d.at});
-}, turn_start: ecTick, on_summon: ecTick });
+};
+full('06686', { atkSeal:discoverLand, directAttack:discoverLand, turn_start:ecTick, on_summon:ecTick });
 full('06843', {
   atkKill: x => {
     const h = handOf(x, x.me, d => d.t === 'U' && !isEc(d))[0]; if (h) h.raceOv = '에카마엘';

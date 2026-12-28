@@ -2294,6 +2294,14 @@ function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u) || xSide(u, atk);
   return !granted && !u.sealed && T[id] || T[name] || null;
 }
+// No defender or coin roll on a life hit. Only run explicitly opted-in
+// attack skills, using the same ability gates as the unit combat path.
+export function directAttackSkill(S,H,me){
+  const id=me.item?.skillCard||me.skillCard||me.card.id;
+  const f=CUSTOM[id]?.directAttack;
+  if(!f||!S.effects||me.noAbility||!ownSkill(S,me,'atk'))return;
+  unitCustom(S,H,id,me.owner,f,{self:me,ap:H.stat(me,'ap'),src:id,sourceCard:me.card});
+}
 function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;
   const f = skillFn(S, me, atk); if (!f && (atk || !skillFn(S, me, atk, MID))) return false;
