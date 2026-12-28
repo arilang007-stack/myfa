@@ -451,7 +451,6 @@ P.M02465 = x => { const t = x.B.find(u => u.item && cd(x, u.item).n === '연체�
 P.M02475 = x => { const a = x.A.find(u => !u.acted && !x.stun(u)), t = lowU(x.B); if (!a || !t) return; const n = Math.ceil(t.lv / 2); if (x.me.grave.length < n) return; drop(x.me, n); die(x, a); const v = lowU(x.B); if (v && room(x, x.me)) x.moveTo(v, x.me, next(x)); };
 P.M02480 = x => { const A = x.A, n = A.length; if (!n) return; const s = k => Math.trunc((sum(A, u => x.raw(u, k)) + n - 1) / n); x.set(A, { ap: s('ap'), dp: s('dp'), hp: s('hp') }); };
 P.M02496 = x => { const u = x.B.find(v => v.acted || x.stun(v)); if (u && room(x, x.me)) { x.moveTo(u, x.me, end(x.me)); u.acted = false; return; } if (x.handEmpty(x.me)) x.addHand(x.me, newCard(x, 'U03899')); };
-AFTER.M02498 = (x, old) => { const a = x.hands(x.me)[0], b = x.hands(x.foe)[0]; old(x); if (a && b) { x.me.grave.push(a); x.foe.grave.push(b); } };
 P.M02501 = x => { const G = ['I00469', 'I00470', 'I00471', 'I00472', 'I00473', 'I00866'], e = x.A.length && x.A.every(u => x.d(u).race === '드워프') ? 2 : 0; for (const u of x.B.filter(v => !v.item)) { const it = G[(100000 + +u.card.id.slice(1) + u.slot * 4) % 6]; x.equip(u, it); x.dmg([u], x.nlen(cd(x, { id: it })) - 1 + e, DH); } };
 AFTER.M02524 = (x, old) => { const e = x.B[0]; if (e && e.lv <= x.me.grave.length) old(x); };
 

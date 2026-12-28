@@ -24,7 +24,7 @@ const lowerHand = (x, h, min) => {
   cost.t--;
   if (!h.episodeBack) h.episodeBack = { lv: h.lvOv, perm: h.lvPerm, cost: h.costOv, add: h.costAdd };
   h.lvOv = lv - 1; h.costOv = cost; delete h.costAdd; delete h.lvPerm;
-  x.S.log.push({ e: 'handFx', p: x.me.i, id: h.id, op: 'modify_level' });
+  x.S.log.push({ e: 'handFx', p: x.me.i, id: h.id, op: 'modify_level', fromLv: lv, toLv: h.lvOv });
 };
 // 필드 유닛의 소울 구성(유소울 a, 총량 t)
 const soulOf = (x, u) => {

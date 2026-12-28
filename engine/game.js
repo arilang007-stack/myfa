@@ -98,6 +98,13 @@ function refill(S, P) {
   return true;
 }
 
+function fullBonus(S, P) {
+  if (P.back.length < S.opt.backfield) return 0;
+  const kinds = new Set();
+  for (const c of P.back) for (const [k,v] of Object.entries((c.prodOv || C(S,c).prod)?.a || {})) if (v > 0) kinds.add(k);
+  return kinds.size <= 1 ? 1 : 0;
+}
+
 function fillSoul(S, P) {
   // 매 턴 지형 생성량으로 새로 채움 + 이전 턴 효과로 예약된 증감 (12-18 확정)
   const a = {}; let t = 0;
@@ -106,8 +113,9 @@ function fillSoul(S, P) {
     for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k];
     t += pr.t;
   }
-  // 순속성 보너스: 백필드 10장이고 유소울 종류가 1이면 무소울 +1
-  if (P.back.length >= S.opt.backfield && Object.keys(a).length === 1) t += 1;
+  // 새 수입마다 한 번. 도중에 마지막 지형을 교체해도 재지급하지 않는다.
+  P.fullBonus = fullBonus(S, P);
+  t += P.fullBonus;
   for (const k in P.nextSoul.a) a[k] = Math.max(0, (a[k] || 0) + P.nextSoul.a[k]);
   t = Math.max(0, t + P.nextSoul.t);
   P.soul = { a, t }; P.nextSoul = { a: {}, t: 0 };
@@ -409,7 +417,9 @@ function act0(S, a) {
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = c.prodOv || cd.prod;                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
-      const soul = cd.cost && { before, paid: cd.cost, produced: pr, after: P.soul.t };
+      const bonus = P.fullBonus ? 0 : fullBonus(S, P);
+      if (bonus) { P.fullBonus = bonus; P.soul.t += bonus; }
+      const soul = (cd.cost || bonus) && { before, paid: cd.cost, produced: pr, ...(bonus && {bonus}), after: P.soul.t };
       ev(S, { e: 'terrain', p: P.i, id: c.id, ...(soul && { soul }) }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {

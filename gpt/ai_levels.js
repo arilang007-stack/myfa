@@ -142,6 +142,9 @@ export function chooseAction(S, options = {}) {
     return chooseLegacyAction(S,options);
   if (!level) throw new RangeError('지원하지 않는 난이도');
   const P=S.players[actor(S)], actions=legalActions(S);
+  const redraw=P.life>5 && P.deck.length>2 && P.hand.some(Boolean) && actions.find(a=>a.t==='shuffle');
+  const plays=actions.filter(a=>['terrain','summon','item','magic','enchant','hero','shadow'].includes(a.t));
+  if(redraw && !plays.length)return redraw;
   const key=formationKey(S,P), cached=formations.get(S);
   if(cached?.key===key)return nextSwap(P,cached.order,actions)||ready;
   const early=resourceChoice(S,P,actions);
@@ -155,6 +158,7 @@ export function chooseAction(S, options = {}) {
     return safeSimulation(S,()=>{
       const a=level==='normal' ? tacticalChoice(S,P,greedy) : greedy;
       if(a.t!=='ready')return a;
+      if(redraw && plays.every(b=>['magic','enchant'].includes(b.t)) && !P.field.some(unit))return redraw;
       const burn=discardChoice(S,P,actions);
       if(burn)return burn;
       const order=formationOrder(S,P,actions);
