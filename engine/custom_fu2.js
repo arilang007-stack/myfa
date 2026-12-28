@@ -10,8 +10,6 @@ const put = (id, o) => { P[id] = { ...(P[id] || {}), ...o }; };
 // ---------- c00 ----------
 // 어드바이즈: 속성과 소속이 모두 맞아야 함(대지/헬시리온)
 put('U06791', { on_destroy: x => { const d = x.d(x.self), id = x.idOf('아마포붕대', 'I'); if (id && d.at === '대지' && d.aff === '헬시리온') x.addHand(x.me, { id, k: x.S.uid++, made: true }); } });
-// 솔블러싱: '유소울'은 필드에서의 지금 값(NCS는 0)
-put('U06773', { on_destroy: x => { const k = x.killer; if (!k) return; for (const [at, n] of Object.entries(soulOf(x, k).a)) if (n > 0) { x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + n; x.me.nextSoul.t += n; } } });
 // 소울이용: 무소울 수도 지금 값(유소울로 바꾼 만큼 줄어듦)
 put('U06827', { on_attack: x => { if (x.ap < 1) return; const k = soulOf(x, x.self), n = Math.max(0, k.t - colored(k)); if (n) x.add([x.self], { ap: n }); } });
 put('U06829', { on_attack: x => { if (x.ap < 1 || !x.other) return; const k = soulOf(x, x.other), c = colored(k); if (!c || k.t - c <= 0) x.kill([x.other]); } });
@@ -28,7 +26,7 @@ put('U06872', { on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.st?.len
 put('U06833', { on_attack: x => { if (x.ap < 1) return; x.fx.bonus += x.A.filter(u => u !== x.self && !u.sealed && !u.noAbility && x.skill(u).split('/').includes('연합공격')).length; } });
 // 소울링디펜스: 상대 유닛 + 그 뒤 행동가능 유닛 1,2 (카드 행은 적 1번과 같은 유닛 두 번을 고름)
 const soulingDef = x => {
-  const c = colored(soulOf(x, x.self)), n = x.up(x.self), s = x.other ? x.other.slot : x.fx.foeSlot;
+  const c = x.colored(x.self), n = x.up(x.self), s = x.other ? x.other.slot : x.fx.foeSlot;
   if (x.other && c) x.add([x.other], { ap: -c, hp: -c });
   const L = x.B.filter(u => u.slot > s && !u.acted).slice(0, 2);
   if (n) { x.add(L, { ap: -n, hp: -n }); x.slay(L); }

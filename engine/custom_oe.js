@@ -91,7 +91,7 @@ E.E00608 = x => { const u = x.su; if (u) { if (atkSk(x, u)) x.add([u], { ap: -3 
 E.E00662 = x => { const u = x.su; if (u && (x.d(u).eq || [])[0] === '마법') stLater(x, u, '속박', 3); };
 E.E00670 = x => { const u = x.su; if (u && x.raw(u, 'hp') >= 5) x.set([u], { hp: 1 }); };
 E.E00672 = x => { const u = x.su; if (!u) return; const k = eq0(x.d(u)); for (const h of HU(x, x.me)) if (eq0(cd(x, h)) === k) gainH(x, h, 2); };
-E.E00676 = x => { const u = x.su; if (!u) return; const n = Math.abs(x.up(u) - sum(Object.values(x.colors(u)), v => v)); if (n) x.add([u], { hp: -n }); };
+E.E00676 = x => { const u = x.su; if (!u) return; const n = Math.abs(x.up(u) - x.colored(u)); if (n) x.add([u], { hp: -n }); };
 E.E00697 = x => { const u = x.su; if (!u) return; if ((x.d(u).eq || [])[0] === '장비') { u.affOv = '솔져'; stLater(x, u, '속박', 1); } else x.status([u], '중급생명회복', 1); };
 E.E00714 = x => { const u = x.su; if (!u) return; if (u.card.id === 'U00142') { const n = Math.min(3, 10 - u.lv); if (n > 0) cost(x, u, x.colors(u), x.up(u) + n); } else if (!x.up(u) || !x.own(u)) x.morphTo(u, 'U00142'); };
 E.E00726 = x => { const u = x.su; if (!u) return; const i = x.me.back.findIndex(L => (x.card(L).prod?.t || 0) > 0); if (i >= 0) landTo(x, x.me, i, 'L00072'); const f = x.d(u).race === '프로그', s = u.slot, P = x.me; x.morphTo(u, 'U00411'); const v = P.field[s]; if (f && v?.kind === 'U') { if (v.item) x.breakItem(v); x.equip(v, 'I00183'); } };

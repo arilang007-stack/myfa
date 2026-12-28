@@ -132,7 +132,6 @@ const attr = (k, u) => k.x.d(u).at, landsOf = (k, P, at) => P.back.filter(c => k
 const hc = P => P.hand.filter(Boolean).length;
 const handU = (k, P, f = () => true) => P.hand.find(h => h && k.x.hd(h).t === 'U' && f(h));
 const gainHand = (h, spec) => { h.hm = h.hm || []; for (const [s, d] of Object.entries(spec)) if (d) h.hm.push({ s, d, perm: true }); };
-const spendColor = u => Object.values(u || {}).reduce((n, v) => n + v, 0);
 
 
 ATK.강한흡혈 = k => { if (k.ap < 1) return; const d = k.DP > 0 ? Math.min(k.DP, k.ap) : 0, n = k.n(); k.self({ hp: ['+', T((d + Math.min(n, k.HP) + 1) / 2)] }); if (d) k.t.dp = ['-', d]; k.hit(n); };
@@ -144,7 +143,7 @@ ATK.솔카운터 = k => { const a = k.P.soul.t + k.Q.soul.t; k.self({ ap: ['+', 
 ATK.정령의도움 = always(k => { if (!k.me.item) give(k, k.me, (no(k.me) + no(k.foe) + k.P.field.filter(Boolean).length) % 3 + 200943); });
 ATK.파이어송 = onWin(k => { const u = k.A.find(free); if (u) k.x.status([u], '하급분노', 3); });
 ATK.숲의연합 = k => { if (k.ap < 1) return; const a = k.A.filter(u => attr(k, u) === '숲').length - (attr(k, k.me) === '숲' ? 1 : 0); k.self({ ap: ['+', a], hp: ['+', a] }); k.hit(k.n(a)); };
-ATK.소울증오 = k => { if (k.ap < 1) return; if (!spendColor(k.x.colors(k.foe)) || !k.x.blank(k.foe)) k.t.hp = ['=', 0]; if (k.DP < k.ap) k.hit(k.n()); };
+ATK.소울증오 = k => { if (k.ap < 1) return; if (!k.x.colored(k.foe) || !k.x.blank(k.foe)) k.t.hp = ['=', 0]; if (k.DP < k.ap) k.hit(k.n()); };
 ATK.소울이용 = k => {
   const a = k.x.blank(k.me); if (k.ap < 1) return; k.self({ ap: ['+', a] }); const n = k.n(a); k.hit(n);
   if (n > 0 && win(k, n) && a > 0) k.x.toColor(k.me);
@@ -171,7 +170,7 @@ ATK.미지의검술 = k => { if (k.ap < 1) return; const n = k.n(); k.hit(n); if
 // 선물: 무작위가 아니라 (내 필드×3 + 적 필드 빈칸×2 + 2 + 내 지형 + 내 소각장×3 + 턴×2)를 5로 나눈 나머지로 정해짐(원작)
 ATK.선물전달 = surv(k => { if (k.safe || k.foe.item) return; const c = P => P.field.filter(Boolean).length; give(k, k.foe, [200133, 200024, 200165, 200022, 200740][(c(k.P) * 3 + (5 - c(k.Q)) * 2 + 2 + k.P.back.length + k.P.grave.length * 3 + k.x.S.turn * 2) % 5]); });
 ATK.대지의왕 = plus1(k => { if (k.me.card.id !== 'U03220') return 0; let a = T(landsOf(k, k.P, '대지') / 3); if (a > 0 && !(k.P.back.length && k.P.back.every(c => k.x.card(c).at === '대지'))) a--; if (a > 0) k.self({ ap: ['+', a], hp: ['+', a] }); return Math.max(0, a); });
-ATK.진실규명 = always(k => { if (k.x.blank(k.foe) > spendColor(k.x.colors(k.foe))) { k.foe.nameOv = '유력용의자'; k.x.status([k.foe], '고독', 3); } });
+ATK.진실규명 = always(k => { if (k.x.blank(k.foe) > k.x.colored(k.foe)) { k.foe.nameOv = '유력용의자'; k.x.status([k.foe], '고독', 3); } });
 
 // ---------- 297~398번 ----------
 const fieldNo = (k, P) => P.field.filter(u => u && u !== k.me && u !== k.foe).reduce((n, u) => n + no(u), 0)   /* 싸우는 두 유닛은 필드에서 빠져 있음(원작) */, backNo = (k, P) => P.back.reduce((n, c) => n + (+String(c.id).slice(1)), 0);
@@ -496,7 +495,7 @@ MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.gra
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
 MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
 DEF.U06720 = k => { const g = k.B.find(u => u !== k.foe && k.x.d(u).race === '골렘'); if (!g || !(k.ap > 0)) return; k.fx.bonus -= 999; wound(k, g, k.ap); };   // 창조물의복종: 자신의 방어와 상관없이 공격력 전부를 골렘이 받음
-MID.강한격노 = k => { if (k.dead) return; k.x.add([k.foe], { ap: k.lost, hp: T(Object.values(k.x.colors(k.me)).reduce((a, b) => a + b, 0) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
+MID.강한격노 = k => { if (k.dead) return; k.x.add([k.foe], { ap: k.lost, hp: T(k.x.colored(k.me) / 2) }); };   // 이 공격으로 파괴될 때는 못 막음
 MID.크루콜링 = die(k => {   // 핸드 첫 칸 유닛(같은 소속, 자신 레벨 이하)이 자신 바로 뒤로. 자리가 없으면 그 카드는 사라짐
   const h = k.Q.hand[0]; if (!h || k.x.hd(h).t !== 'U' || (h.affOv ?? k.x.hd(h).aff) !== k.x.d(k.foe).aff || (h.lvOv ?? k.x.hd(h).lv) > k.foe.lv) return;
   k.Q.hand[0] = null; if (room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, h);

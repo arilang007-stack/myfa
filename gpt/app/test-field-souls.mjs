@@ -114,3 +114,98 @@ for(const [id,want] of Object.entries(expected)){
  }
 }
 console.log('일반·NCS 양측 시전',Object.keys(expected).length*4,'건 통과');
+
+import {giveStatus,runSkills,midSkill} from '../../engine/effects.js';
+function soulBattle(id,side,ncs,target='U00089'){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:47});
+ game.attacker=side;
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ const summon=(p,k,i=0,convert=ncs)=>h.summon(p,k,i,{ncs:convert});
+ const cast=()=>runEffects(game,h,id,side,['activated'],{src:id});
+ if(id==='M03795'){
+  summon(me,'U00040');summon(foe,'U07564');
+  const last=summon(foe,'U07564',1);cast();return h.stat(last,'hp');
+ }
+ if(id==='M03769'){
+  summon(me,'U00040');
+  summon(foe,'U00079',0,false);summon(foe,'U00089',1);
+  foe.hand.fill(null);
+  foe.hand[0]={id:'U00079',k:game.uid++,...(ncs?{costOv:{a:{},t:2}}:{})};
+  cast();return [foe.grave.map(c=>c.id),foe.hand.filter(Boolean).map(c=>c.id)];
+ }
+ if(id.startsWith('M')){
+  const a=summon(me,target);
+  const stats=()=>['ap','hp'].map(k=>h.stat(a,k)),orig=stats();
+  giveStatus(game,h,a,id==='M02984'?'트랜스폼':'용맹',3,id);
+  return stats().map((v,i)=>v-orig[i]);
+ }
+ if(ringIds.includes(id)){
+  const a=summon(me,id),b=summon(foe,'U07564'),hp=h.stat(b,'hp');
+  runSkills(game,h,a,b,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0,why:'combat'});
+  return hp-h.stat(b,'hp');
+ }
+ const def=+id.slice(1)>=7139 && +id.slice(1)<=7145;
+ const a=summon(me,def?target:id),b=summon(foe,def?id:target);
+ const fx={o:{mul:1,div:1,DP:10},bonus:0,reduce:0,power:null,ap0:new Map(),dp0:new Map(),lost:new Map(),foeSlot:0};
+ if(def){
+  const hp=h.stat(b,'hp');midSkill(game,h,b,a,fx,{lost:1,dead:false});return h.stat(b,'hp')-hp;
+ }
+ runSkills(game,h,a,b,['on_attack'],'pre',fx);
+ return [fx.res?.t.hp?.[0]==='=',b.nameOv==='유력용의자'];
+}
+const soulIds='M03795 M03769 M02402 M03136 M02984 U04519 U06829 U07202 U06199 U06200 U07139 U07140 U07141 U07142 U07143 U07144 U07145'.split(' ');
+const ringIds='U06851 U06853 U06854 U06855 U06857 U07361 U07362 U07363 U07364 U07365 U07366 U07367'.split(' ');
+const expectedSoul={M03795:7,M03769:[['U00079'],['U00089']],M02402:[4,4],M03136:[4,4],M02984:[5,4]};
+for(const side of [0,1])for(const ncs of [false,true]){
+ for(const id of ringIds)assert.equal(soulBattle(id,side,ncs),cards[id].lv-cards[id].up,id);
+ for(const id of soulIds){
+  const want=expectedSoul[id]??(cards[id].sk==='강한격노'?2:[false,false]);
+  assert.deepEqual(soulBattle(id,side,ncs),want,JSON.stringify({id,side,ncs}));
+  // 무소울만 남은 상대에게는 소울증오와 진실규명이 각각 발동해야 한다.
+  if(cards[id].sk?.startsWith('소울증오'))assert.deepEqual(soulBattle(id,side,ncs,'U07703'),[true,false],id);
+  if(cards[id].sk==='진실규명')assert.deepEqual(soulBattle(id,side,ncs,'U07703'),[false,true],id);
+ }
+}
+console.log('소울 관련 마법·상태·전투 29종 116건, 조건 발동 대조 20건 통과');
+
+function soulExtra(id,side,ncs,target){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:47});
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ const b=h.summon(foe,target,0,{ncs});
+ if(id==='M02671'){
+  runEffects(game,h,id,side,['activated'],{src:id});
+  return b.st.find(s=>s.name==='등용')?.left;
+ }
+ if(id==='E00676'){
+  const hp=h.stat(b,'hp');
+  runEffects(game,h,id,side,['on_enchant'],{src:id,slot:0,field:1-side,slotUnit:b});
+  return hp-h.stat(b,'hp');
+ }
+ const a=h.summon(me,id,0,{}),start=me.nextSoul.t;
+ runSkills(game,h,a,b,['on_destroy'],null,{ap0:new Map(),lost:new Map(),foeSlot:0,why:'combat'});
+ return [me.nextSoul.t-start,me.nextSoul.a.물||0];
+}
+const more=['M02671','E00676','U02014','U06773'];
+for(const id of more)for(const side of [0,1])for(const ncs of [false,true])for(const target of ['U00089','U07564']){
+ const water=target==='U00089';
+ // 등용은 부여 직후 1턴이 차감된 잔여 턴을 비교한다.
+ const want=id==='M02671'?(water?4:5):id==='E00676'?(water?0:2):[water?4:3,water&&!ncs?4:0];
+ assert.deepEqual(soulExtra(id,side,ncs,target),want,JSON.stringify({id,side,ncs,target}));
+}
+console.log('등용·근교의저택·솔블러싱 32건 통과');
+
+// 약탈과습격의 아군 필드, 적 핸드, 적 필드 NCS 변환을 독립적으로 조합한다.
+for(const side of [0,1])for(let mask=0;mask<8;mask++){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:47});
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ h.summon(me,'U00040',0,{ncs:!!(mask&1)});
+ h.summon(foe,'U00079',0,{});
+ const best=h.summon(foe,'U00089',1,{ncs:!!(mask&4)});
+ const eligible={id:'U00079',k:game.uid++,...(mask&2?{costOv:{a:{},t:2}}:{})};
+ const above={id:'U00089',k:game.uid++,costOv:{a:{},t:8}};
+ foe.hand=[above,eligible,null,null,null,null];
+ runEffects(game,h,'M03769',side,['activated'],{src:'M03769'});
+ assert.ok(foe.grave.includes(eligible)&&foe.hand.includes(above));
+ assert.ok(foe.hand.some(c=>c?.k===best.card.k));
+}
+console.log('약탈과습격 독립 변환 16건 통과');

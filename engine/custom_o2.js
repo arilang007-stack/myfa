@@ -1131,7 +1131,7 @@ AFTER.M03719 = (x, old) => { const n0 = x.A.length, f = d => d.race === '버드'
 { const old = P.M03771; P.M03771 = x => { const on = x.A.some(u => x.d(u).n === '이계의복수자'); old(x); if (on) return; const i = x.me.grave.findLastIndex(c => c !== x.src && cd(x, c).n === '이계의복수자'); if (i >= 0) { x.me.grave.splice(i, 1); if (x.handEmpty(x.me)) x.addHand(x.me, self(x)); } }; }
 P.M03795 = x => {
   const G = x.A.filter(u => x.d(u).race === '골렘'), t = x.B[0]; const n = sum(G, u => x.raw(u, 'dp')); if (n > 0 && t) x.add([t], { ap: -n, dp: -n, hp: -n });
-  if (x.magics(x.me).some(m => m.card !== x.src) || !G.length) return; const g = G[0], c = sum(Object.values(x.colors(g)), v => v), v = c * (g.lv - c), l = x.B.filter(u => x.live(u)).at(-1); if (v > 0 && l) x.add([l], { hp: -v });
+  if (x.magics(x.me).some(m => m.card !== x.src) || !G.length) return; const g = G[0], c = x.colored(g), v = c * x.neutral(g), l = x.B.filter(u => x.live(u)).at(-1); if (v > 0 && l) x.add([l], { hp: -v });
 };
 
 const toSlot = (Q, u, i) => { const L = Q.field.filter(c => c && c !== u); L.splice(Math.min(i, L.length), 0, u); for (let j = 0; j < Q.field.length; j++) { Q.field[j] = L[j] || null; if (L[j]) L[j].slot = j; } };
@@ -1205,9 +1205,13 @@ P.M03738 = x => {
 };
 AFTER.M03764 = (x, old) => { const D = x.A.map(u => x.colors(u).암흑 || 0), a = sum(x.A.filter(u => x.d(u).at === '암흑'), u => Math.floor(x.colored(u) / 2)), n = Math.floor(sum(D, v => v) / 2); if (n > 0 || a === n) old(x); };
 P.M03769 = x => {
-  const col = (k, d) => (d.at === '없음' ? 0 : sum(Object.values(k.a || {}), v => v)); const n = Math.floor(sum(x.A.filter(u => x.d(u).at === '대지'), u => sum(Object.values(x.colors(u)), v => v)) / 2);
-  const hv = h => col(h.costOv || cd(x, h).cost || {}, cd(x, h)), c = top(handU(x, x.foe).filter(h => hv(h) > 0 && hv(h) <= n), hv); if (c) toss(x, x.foe, c);
-  const uv = u => sum(Object.values(x.colors(u)), v => v), u = top(x.B.filter(v => uv(v) > 0), uv); if (u && x.handEmpty(x.foe)) x.toHand([u]); x.hero('어스소울');
+  const n = Math.floor(sum(x.A.filter(u => x.d(u).at === '대지'), u => x.colored(u)) / 2);
+  // 핸드 유닛도 소환 시 적용될 레벨과 유지비로 NCS를 포함해 센다.
+  const hv = h => Math.max(0, lvH(x,h) - Math.max(0,(cd(x,h).up || 0) + (h.hup || 0) - (h.episodeUp || 0)));
+  const c = top(handU(x, x.foe).filter(h => hv(h) > 0 && hv(h) <= n), hv);
+  if (c) toss(x, x.foe, c);
+  const u = top(x.B.filter(v => x.colored(v) > 0), v => x.colored(v));
+  if (u && x.handEmpty(x.foe)) x.toHand([u]); x.hero('어스소울');
 };
 AFTER.M03782 = (x, old) => { const had = new Set(x.A); old(x); const u = nowA(x).find(v => !had.has(v)); if (u) toSlot(x.me, u, 9); };
 AFTER.M03785 = (x, old) => {
