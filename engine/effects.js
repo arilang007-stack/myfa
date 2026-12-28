@@ -439,7 +439,13 @@ export function productionKinds(S, P) {
 
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
-  const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
+  // 필드 유닛의 비용은 현재 소울 구성. 인쇄 정보는 S.cards에 유지한다.
+  const d = u => {
+    const base = cdOf(c, u);
+    if (u.kind !== 'U' || !(u.soulOv || u.ncs || u.card.costOv || u.neutralAdd || u.lv !== base.lv)) return base;
+    return { ...base, cost: { a: fieldSoulBase(S, u).a, t: u.lv ?? base.lv } };
+  };
+  const live = u => S.players[u.owner].field[u.slot] === u;
   const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
     const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, typeof v === 'function' ? v(u) : v])]);
     for (const [u, kv] of plan) { const val = fmt(kv); if (val && live(u)) apply(S, H, u, op, val, dur, {}); }
@@ -450,7 +456,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 능력치를 n으로 나눈 값: 마이너스는 크기를 나누고 부호 유지(-3의 절반: 내림 -1, 올림 -2)
     part: (u, k, n, round) => { const v = H.stat(u, k); return Math.sign(v) * round(Math.abs(v) / n) || 0; },   // 지금 값 그대로(AP·DP 마이너스 가능): 비교·합계·값 옮기기
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
-    up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
+    up: u => upOf(c, u), colored: u => soulsOf(c, u).a,
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
     mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
@@ -496,7 +502,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
-    blank: u => Math.max(0, u.lv - paintOf(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }),
+    blank: u => soulsOf(c, u).w, colors: u => ({ ...fieldSoulBase(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
@@ -568,7 +574,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
     own: u => Math.max(0, u.lv - upkeepOf(S, u)),
-    neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
+    neutral: u => soulsOf(c, u).w,
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
@@ -2539,7 +2545,12 @@ const cdOf = (c, x) => {
   return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
-const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
+const handCd = (c, P) => handCards(P).map(h => {
+  const d = cdOf(c,h);
+  if (!h.costOv && !h.costAdd) return d;
+  const base = h.costOv || d.cost || { a: {}, t: 0 };
+  return { ...d, cost: { a: { ...base.a }, t: base.t + (h.costAdd || 0) } };
+});
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
@@ -3756,7 +3767,7 @@ function selfGrant(fx, eid) {
 
 // ======================= 3-9: 전투 조건·값 긴 꼬리 (12-18 밤 9) =======================
 // 짧은 수식(값 칸) → (c, H) => 수. 모르는 낱말이 하나라도 있으면 null(그 행은 안 함).
-// 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
+// 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 필드 유닛의 일반 유소울은 NCS 포함, 무소울은 현재 유지비,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => upkeepOf(c.S,u);
 function fieldSoulBase(S,u){
@@ -3789,7 +3800,15 @@ function soulStatusDescription(row){
 
   return null;
 }
-const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
+// 속성을 지정한 효과는 fieldSoulBase의 해당 속성만 읽는다.
+const soulsOf = (c,u) => {
+  if (u.kind === 'U') {
+    const w = upkeepOf(c.S,u);
+    return {a:Math.max(0,(u.lv ?? c.S.cards[u.card.id].lv)-w),w};
+  }
+  const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);
+  return {a,w:Math.max(0,(u.lv ?? k.t)-a)};
+};
 const handN = (c, P) => handCount(P);
 const QTY = [
   [/^아군핸드카드수절반\(내림\)$/,c=>Math.floor(handCount(c.S.players[c.me.owner])/2)],
@@ -4067,7 +4086,7 @@ const MQ = [
   [/^아군핸드유닛레벨합$/, c => handCd(c, c.me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0)],   // 3-23: 하이딩어택
   [/^아군장비유닛1의AP$/, (c, u) => { const a = fieldU(c.me).find(x => (cdOf(c, x).eq || []).includes('장비')); return a ? Math.max(0, c.H.stat(a, 'ap')) : 0; }],   // 3-23: 무기투척(양손무기투척과 같은 "첫 장비능력 유닛")
   [/^적(군)?필드유닛1(의)?(Lv|레벨)$/, c => (fieldU(c.foe)[0] || {}).lv || 0],   // 3-23: 신병교육
-  [/^각아군유닛의유소울수$/, (c, u) => (u ? Object.values((cdOf(c, u).cost || {}).a || {}).reduce((t, n) => t + n, 0) : 0)],   // 3-23: 신병교육(소환 소울 구성의 속성 소울 수)
+  [/^각아군유닛의유소울수$/, (c, u) => (u ? soulsOf(c,u).a : 0)],   // 3-23: 신병교육(일반 유소울 수)
   [/^턴십의자리수$/, c => Math.floor((c.S.turn % 100) / 10)], [/^일의자리수$/, c => c.S.turn % 10],   // 3-23: 시간의칼날
   [/^아군유닛1(의)?(AP|DP|HP)$/, (c,u,m) => { const a = fieldU(c.me)[0]; return a ? Math.max(0,c.H.stat(a,m[2].toLowerCase())) : 0; }],   // 3-23: 좀비의습격
   [/^각대상(유닛)?(자신)?의?(AP|DP|HP)$/, (c, u, m) => (u ? c.H.stat(u, m[3].toLowerCase()) : 0)],   // 3-23: 어검술
@@ -4282,7 +4301,7 @@ function specialMod(value) {
     case 'ap=-(아군 필드 아이템 착용 유닛 수×2);dp=-(아군 필드 아이템 착용 유닛 수×2);filter=적군 아이템 미착용 유닛': return (c, u) => u.item ? no : dn(['ap', 'dp'], 2 * coins(c, c.me));
     case 'ap=+아군 백필드 요정의도시 지형 수;hp=+아군 백필드 요정의도시 지형 수;filter=숲 속성 마법 능력 유닛':
       return (c, u) => { const d = cdOf(c, u); return d.at === '숲' && (d.eq || []).includes('마법') ? up(['ap', 'hp'], c.me.back.filter(x => cdOf(c, x).n === '요정의도시').length) : no; };
-    case 'hp=+각 대상 유닛 자신의 숲 유소울 수': return (c, u) => up(['hp'], cdOf(c, u).cost?.a?.숲 || 0);
+    case 'hp=+각 대상 유닛 자신의 숲 유소울 수': return (c, u) => up(['hp'], fieldSoulBase(c.S,u).a.숲 || 0);
     case 'ap=+아군 소각장 지형 수;hp=+아군 소각장 지형 수': return c => up(['ap', 'hp'], c.me.grave.filter(x => c.S.cards[x.id].t === 'L').length);
     case 'ap=-적군 필드 유닛 종족 수;hp=-적군 필드 유닛 소속 수': return c => { const n = k => new Set(fieldU(c.foe).map(x => cdOf(c, x)[k]).filter(v => v && v !== '없음')).size; return dn(['ap'], n('race')) + ';' + dn(['hp'], n('aff')); };
     case 'dp=+ceil(각 유닛 AP/2);filter=아군 필드 루나틱 소속 유닛': return (c, u) => cdOf(c, u).aff === '루나틱' ? up(['dp'], Math.ceil(c.H.stat(u, 'ap') / 2)) : no;
@@ -4308,7 +4327,7 @@ function specialDamage(value) {
     case 'damage=(아군 필드 유닛1 AP+적군 필드 유닛1 AP)의 일의 자리': return st2(c => ((mine(c)[0] ? st(c, mine(c)[0], 'ap') : 0) + (foe(c)[0] ? st(c, foe(c)[0], 'ap') : 0)) % 10);
     case 'damage=min(아군 백필드 에카마엘 지형 수,5)': return st2(c => Math.min(5, c.me.back.filter(x => cdOf(c, x).n.includes('에카마엘')).length));
     case 'damage=아군 필드 최고 DP 절댓값-적군 필드 최고 DP 절댓값': { const top = (c, a) => Math.max(0, ...a.map(x => Math.abs(c.H.stat(x, 'dp')))); return hp(c => top(c, mine(c)) - top(c, foe(c))); }
-    case 'damage=아군 필드 비스트 종족 유닛들의 유소울 합': return hp(c => sum(mine(c).filter(x => cdOf(c, x).race === '비스트'), x => Object.values(cdOf(c, x).cost?.a || {}).reduce((n, v) => n + v, 0)));
+    case 'damage=아군 필드 비스트 종족 유닛들의 유소울 합': return hp(c => sum(mine(c).filter(x => cdOf(c, x).race === '비스트'), x => soulsOf(c,x).a));
     case 'damage=아군 전체 AP+DP 합-적 전체 AP 합': return st3(c => sum(mine(c), x => st(c, x, 'ap') + st(c, x, 'dp')) - sum(foe(c), x => st(c, x, 'ap')));
     case 'damage=아군 남은 대지소울-헬시리온 유닛1 레벨': return st2(c => (c.me.soul.a.대지 || 0) - (mine(c).find(x => cdOf(c, x).n.includes('헬시리온'))?.lv || 0));
     case 'damage=아군 필드 유닛1 이름 글자 수+아군 백필드 창공 수': return st3(c => len(c, mine(c)[0]) + c.me.back.filter(x => cdOf(c, x).n === '창공').length);
