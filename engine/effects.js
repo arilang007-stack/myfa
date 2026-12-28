@@ -855,6 +855,8 @@ function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (ctx.stName && otherStatusRow(rows, row, ctx.stName)) continue;   // 같은 효과의 다른 상태용 행
     if (ctx.stName && ctx.stName !== '각성' && row[1].startsWith('각성 상태')) continue;   // 같은 효과 ID의 각성 행이 '고갈' 대상에게도 실행되던 것 (A2 점검)
+    // The field aura pass computes these from scratch on every equipment change.
+    if (S.cards[cardId].t==='I' && itemCoinRow(row) && auraSupported(row)===true) continue;
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
@@ -1570,6 +1572,13 @@ function rule335(row) {
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   CUR_EFF = row[6];
+  // Change only the art of the live unit. Its card, stats and skills keep their identity.
+  if (op === 'transform_card' && d === 'instant') {
+    const genie = trigger === 'on_attack' && cond === 'AP ≥ 1' && target === 'self' && value === 'image=지니스';
+    const gold = trigger === 'on_destroy' && cond === '자신 파괴' && target === 'all_enemies' && value === 'image=황금알';
+    if (genie || gold) return {phase:'pre',atoms:[],tfs:[],gate:genie,needFoe:false,target,
+      run:(c,u)=>{u.artId=genie?'U01031':'I00516';}};
+  }
   { const r = rule335(row); if (r) return r; }
   if(trigger==='on_kill'&&target==='all_enemies'&&op==='modify_stats'&&cond==='대상은 적 필드 야수 유닛'&&value==='ap=×0;dp=×0'&&d==='n_turns:1'){
     const make=(c,me,H)=>{const T=fieldU(c.S.players[1-me.owner]).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));for(const u of T)symDo(H,u,'set_symbol','ap=★0;dp=★0',d,c.src);return T.length;};
@@ -3480,6 +3489,7 @@ const ITEM_COIN = /^((ap|dp|hp)_coin|coin)=[+\-]\d+(;((ap|dp|hp)_coin|coin)=[+\-
 // 유닛 글의 '○○ 아이템' 설명이 '아이템 장착=' 행으로도 적혀 수치가 두 번 붙던 유닛(2차 점검). '장착 시/상성' 보너스가 있는 유닛은 넣지 않는다
 const ITEM_DESC = new Set(('U05773 U05774 U05775 U05776 U05777 U05778 U05779 U05813 U05814 U06285 U06367 U06441 U06442 U06594 U06612 U06613 U06614 U06616 U06617 U07347 U07545 U07671 U07672 U07708 U07756 U07757 U07775 U07981 U08152 U08155 U08156 U08157 U08158 U08177 U08203 U06708 U06709 U06710 U06711 U06712 U06713 U06714 U08058').split(' '));
 const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
+const itemCoinRow = r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4]);
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
 function equipGrantPlan(row){
   const [tr,cond,target,op,value,dur]=row;
@@ -3539,7 +3549,7 @@ function auras(S, H, all) {
     if (ip) ip(itemAura(S, u));
     const lost4 = !!u.card.noEnh && ENH4.test(u.card.id);             // 5차 강화에 4차 오라를 잃은 유닛
     if (!lost4) CUSTOM[u.card.id]?.passive?.(itemAura(S, u));         // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
-    const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
+    const itemRows = u.item ? (S.effects[u.item.id] || []).filter(itemCoinRow) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     // 점검(A1): 같은 상성이 아이템 행(synergy가 줌)과 유닛 카드의 '○○ 장착' 행에 둘 다 적혀 있으면 한 번만
     const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
     const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
@@ -3799,6 +3809,8 @@ function soulStatusDescription(row){
   if(tr==='on_soul_cost'&&['응축상태 보유','응축상태 유지 중'].includes(cond)&&['self','equipped_unit'].includes(target)&&op==='convert_soul'&&value==='from=유지비;to=유소울;count=1'&&dur==='instant')return '응축';
   // 상태 자체를 설명하는 DB 표기 변형: 실제 상태의 틱만 실행하여 중복 전환을 방지한다.
   if(tr==='on_soul_cost'&&target==='self'&&op==='convert_soul'){
+    if(dur==='instant'&&((cond==='소환 다음 턴부터'&&value==='유지비 1을 자신의 속성 유소울로 변경')||
+      (!cond&&value==='from=무소울(유지비) 1;to=자신 속성 유소울')))return '응축';
     if(cond==='응축상태 보유'&&value==='from=유지비 1;to=유소울 1'&&dur==='instant')return '응축';
     if(cond==='응축상태'&&value==='from=유지비;to=유소울;count=1'&&/^n_turns:[1-9]\d*$/.test(dur))return '응축';
     if(['','열사상태 보유'].includes(cond)&&value==='from=자신 유소울 1;to=유지비(무소울)'&&dur==='instant')return '열사';

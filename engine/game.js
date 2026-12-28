@@ -242,7 +242,7 @@ export function publicUnitDisplay(u,S) {
     const up=upkeepOf(S,u);
     if(up!==(printed.up||0))changes.push('유지비 '+up);
   }
-  return {stats,statuses,skills,...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  return {stats,statuses,skills,...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
