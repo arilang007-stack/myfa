@@ -39,3 +39,18 @@ assert.equal(sum(mismatches),0);
 p.hand=[{id:'U00089',k:S.uid++,costOv:{a:{},t:8}},{id:'U00089',k:S.uid++,costAdd:1},null,null,null,null];
 assert.deepEqual(x.hand(p).map(d=>d.cost),[{a:{},t:8},{a:{물:4},t:9}]);
 assert.deepEqual(cards.U00089.cost,{a:{물:4},t:8});
+
+// 거인의허기(M00802)는 사용자 확정에 따라 유소울 0도 포함한다.
+for(const left of [0,5]){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:42});
+ const h=hooks(game),[ally,enemy]=game.players,api=customApi(game,h,0,'instant');
+ const targets=['U06440','U00162','U00786'].map((id,i)=>h.summon(enemy,id,i,{}));
+ const friend=h.summon(ally,'U06440',0,{});
+ assert.deepEqual(targets.map(u=>api.own(u)),[0,5,6]);
+ const hp=()=>[...targets,friend].map(u=>h.stat(u,'hp'));
+ const before=hp();
+ enemy.soul={a:{},t:left};
+ runEffects(game,h,'M00802',0,['activated'],{src:'M00802'});
+ assert.deepEqual(before.map((v,i)=>v-hp()[i]),[left,left,0,0]);
+}
+console.log('거인의허기 유소울 0·5·6 및 아군 제외 통과');
