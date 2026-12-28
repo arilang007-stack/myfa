@@ -24,8 +24,11 @@ for(const attacker of [0,1])for(const target of ['U02910','M00987'])for(const va
  const frames=replayFrames(events,cards).filter(f=>f.kind==='transform');
  if(variant==='paired'){
   assert.deepEqual(changes.map(e=>[e.p,e.slot,e.id]),[[d.i,1,'M00015'],[a.i,0,'M00015']]);
-  assert.equal(a.field[0]?.card.id,'M00015');
-  assert.equal(a.field[0].publicResult,true);
+  // Both transformed cards are action-ready and now ignore printed timing.
+  const cast=events.filter(e=>e.e==='magic'&&e.id==='M00015');
+  assert.deepEqual(cast.map(e=>e.p).sort(),[0,1]);
+  assert.ok(cast.every(e=>events.indexOf(e)>events.indexOf(changes[1])));
+  assert.ok(!a.field.some(m=>m?.card.id==='M00015')&&!d.field.some(m=>m?.card.id==='M00015'));
   assert.equal(changes[1].board[a.i].field[0].id,'M00015');
   assert.deepEqual(frames.map(f=>[f.cards[0].p,f.cards[0].id]),[[d.i,'M00015'],[a.i,'M00015']]);
   assert.ok(frames.every(f=>f.info.includes('폭풍우')));

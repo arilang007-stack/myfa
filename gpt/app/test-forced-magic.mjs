@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newGame,act,legalActions,hooks,fireMagic} from '../../engine/game.js';
+import {newGame,act,legalActions,hooks,fireMagic,fxTransform} from '../../engine/game.js';
 import {cardArtId} from './card_display.js';
 import {assertState} from '../../engine/test/state_audit.mjs';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
@@ -50,6 +50,17 @@ for(const opponentAttacks of [true,false]){
  const before=S.turn, log=next(S);
  assert.equal(log.filter(e=>e.e==='magic'&&e.p===0&&e.id==='M00087').length,2);
  assert.equal(S.turn,before+1);assertState(S);
+}
+{
+ // A replacement preserves the old card's acted flag, then ignores printed
+ // timing on the following attack turn despite Storm being defense-only.
+ const S=fresh(),Q=S.players[1],u=summon(S,1,fighter);
+ u.acted=true;fxTransform(S,u,'M00015');
+ const m=Q.field[0];assert.ok(m.acted);assert.equal(cards.M00015.tm,'방어');
+ const first=next(S);assert.ok(!first.some(e=>e.e==='magic'&&e.id==='M00015'));
+ assert.equal(m.acted,false);assert.equal(S.attacker,1);
+ const second=next(S);assert.equal(second.filter(e=>e.e==='magic'&&e.id==='M00015'&&e.p===1).length,1);
+ assertState(S);
 }
 {
  // General Master explicitly requires a matching printed combat role

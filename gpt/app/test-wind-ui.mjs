@@ -35,14 +35,14 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const fixture=new URL('./.wind-ui-'+process.pid+'.mjs',import.meta.url);
 const source=await readFile(new URL('./app.js',import.meta.url),'utf8');
 try {
-  await writeFile(fixture,source+'\n'+"window.runWindFixture=async()=>{\n  myDeck=decks[0];enemyDeck=decks[1];level='normal';\n  S=newGame({cards:structuredClone(baseCards),effects:structuredClone(baseEffects),abilities:structuredClone(abilities),decks:[0,1].map(()=>Array(50).fill('L00001')),options:{frontInsert:true}});S.attacker=1;\n  const a=S.players[1],d=S.players[0];for(const p of [a,d])p.soul={a:{불:99,물:99},t:198};\n  function place(p,id){p.hand[0]={id,k:S.uid++};const action=appActions(S).find(x=>x.t===(S.cards[id].t==='M'?'magic':'summon')&&x.h===0);if(!action)throw Error('place '+id);act(S,action);}\n  place(a,'U02910');act(S,{t:'ready'});place(d,'M01680');place(d,'M02412');\n  $('setup').hidden=true;$('battle').hidden=false;render();\n  const events=act(S,{t:'ready'},{captureReplay:true});\n  render();\n  const first=$('enemy').children.find(x=>x.className==='field').children[0].children[0];\n  return {enemyId:S.players[1].field[0]?.card.id,uiId:first.dataset.publicCard||null,uiLabel:first['aria-label'],log:$('events').textContent,frames:replayFrames(events,S.cards).filter(f=>f.kind==='transform').map(f=>f.info)};\n}\n");
+  await writeFile(fixture,source+'\n'+"window.runWindFixture=async()=>{\n  myDeck=decks[0];enemyDeck=decks[1];level='normal';\n  S=newGame({cards:structuredClone(baseCards),effects:structuredClone(baseEffects),abilities:structuredClone(abilities),decks:[0,1].map(()=>Array(50).fill('L00001')),options:{frontInsert:true}});S.attacker=1;\n  const a=S.players[1],d=S.players[0];for(const p of [a,d])p.soul={a:{불:99,물:99},t:198};\n  function place(p,id){p.hand[0]={id,k:S.uid++};const action=appActions(S).find(x=>x.t===(S.cards[id].t==='M'?'magic':'summon')&&x.h===0);if(!action)throw Error('place '+id);act(S,action);}\n  place(a,'U02910');act(S,{t:'ready'});place(d,'M01680');place(d,'M02412');\n  $('setup').hidden=true;$('battle').hidden=false;render();\n  const events=act(S,{t:'ready'},{captureReplay:true});\n  render();\n  const finalId=S.players[1].field[0]?.card.id||null;\n  const change=events.find(e=>e.e==='transform'&&e.p===1&&e.id==='M00015');\n  showReplayBoard(change.board);\n  const first=$('enemy').children.find(x=>x.className==='field').children[0].children[0];\n  return {enemyId:finalId,uiId:first.dataset.publicCard||null,uiArt:first.children[0]?.src||null,casts:events.filter(e=>e.e==='magic'&&e.id==='M00015').length,log:$('events').textContent,frames:replayFrames(events,S.cards).filter(f=>f.kind==='transform').map(f=>f.info)};\n}\n");
   await import(fixture.href);
   for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);
   assert.equal(nodes.start.disabled,false);
   const r=await window.runWindFixture();
-  assert.equal(r.enemyId,'M00015');
+  assert.equal(r.enemyId,null);assert.equal(r.casts,2);
   assert.equal(r.uiId,'M00015');
-  assert.equal(r.uiLabel,'폭풍우 카드 정보');
+  assert.ok(r.uiArt?.endsWith('/M00015.webp'));
   assert.equal(r.frames.length,2);
   assert.match(r.log,/상대 1번 · 폭풍우/);
   console.log('풍랑 엔진 결과·상대 필드 표시·전투 기록·연출 연결 통과');
