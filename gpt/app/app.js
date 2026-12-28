@@ -21,7 +21,7 @@ const put = (parent, ...nodes) => parent.append(...nodes);
 const btn = (label, fn, cls = '') => {
   const b = mk('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b;
 };
-const dataUrl = name => new URL('../../engine/data/' + name + '.json', import.meta.url);
+const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20261228-flower51':''), import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
 
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-souls49',engineSourceCommit:'ed8ddb17f18f291ce69a162d4f743803d104f23c'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-flower51',engineSourceCommit:'c6ccecbe9ac860a9508bfd018216b9735cbd97ea'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
