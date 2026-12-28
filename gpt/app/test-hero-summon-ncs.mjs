@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newGame,fireMagic,legalActions,act,costOf} from '../../engine/game.js';
+import {newGame,fireMagic,legalActions,act,costOf,hooks} from '../../engine/game.js';
+import {customApi} from '../../engine/effects.js';
 import {changedHandCost} from './card_display.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
@@ -26,6 +27,12 @@ for(const p of [0,1]){
  assert.equal(actions.length,2);
  const chosen=P.hand[actions[0].h],total=costOf(S,chosen).t;
  act(S,actions[0]);assert.equal(P.soul.t,99-total);assert.equal(P.soul.a.빛,99);
- assert.ok(P.field.some(u=>u?.card===chosen));
+ const unit=P.field.find(u=>u?.card===chosen);assert.ok(unit);
+ const x=customApi(S,hooks(S),p,'instant');
+ assert.deepEqual(x.colors(unit),{});
+ assert.equal(x.d(unit).cost.a.물??0,0);
+ assert.equal(x.up(unit),cards[chosen.id].up);
+ assert.equal(x.colored(unit),unit.lv-cards[chosen.id].up);
+ assert.equal(x.blank(unit),cards[chosen.id].up);
 }
 console.log('영웅소환진: 양쪽 플레이어 NCS 변환·타속성 소울 소환·핸드 비용 표시 통과');

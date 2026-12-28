@@ -27,7 +27,8 @@ for(const [water,fire,kinds] of [[0,0,1],[9,0,1],[4,5,2]]){
  runEffects(S,H,'M02955',0,['activated'],{src:'M02955'});
  assert.equal(H.stat(q.field[0],'hp'),water+fire?10:6);
 }
-for(const [ids,n] of [[['U07703'],4],[['U07703','U06295'],5],[['U07564','U07703'],10],[['U00089'],4]]){
+// 무소울은 유지비 합. 기원의여인 0, 이웨브 5, 천상의군주 4.
+for(const [ids,n] of [[['U07703'],4],[['U07703','U06295'],4],[['U07564','U07703'],9],[['U00089'],4]]){
  const {S,H,p,q}=fresh();
  ids.forEach((id,i)=>H.summon(p,id,i,{}));
  for(let i=0;i<2;i++)H.summon(q,'U07564',i,{});
