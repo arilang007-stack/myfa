@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-control52',engineSourceCommit:'769fbb66be3a42f0b21023b79332af1a5e916a01'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-audit53',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -249,7 +249,7 @@ export function skillOverlay(view){
 }
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
-  put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  put(frame,img(view.artId||c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
   const skills=skillOverlay(view);if(skills)put(frame,skills);
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
