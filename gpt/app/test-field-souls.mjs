@@ -82,3 +82,35 @@ for(const side of [0,1]){
  }
 }
 console.log('신병교육·소울페이징 양측 시전 10건 통과');
+
+// 속성 지정이 없는 필드 유닛 수량. NCS 시서펜트(4/4), 이웨브(3/5).
+function soulCase(id,side,ncs){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:46});
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side];
+ const a=h.summon(me,id==='M02788'?'U00556':'U00089',0,{ncs}),b=h.summon(foe,'U07564',0,{});
+ const card=()=>({id:'U00089',k:game.uid++});
+ me.hand=[card(),card(),card(),null,null,null];
+ me.soul={a:{금속:3},t:5};
+ const stat=(u,k)=>h.stat(u,k);
+ const before=[stat(a,'ap'),stat(b,'ap'),stat(b,'hp'),me.nextSoul.t,foe.nextSoul.t];
+ runEffects(game,h,id,side,id[0]==='E'?['on_enchant']:['activated'],{src:id,slot:0,field:side,slotUnit:a});
+ const delta=[stat(a,'ap')-before[0],stat(b,'ap')-before[1],stat(b,'hp')-before[2]];
+ switch(id){
+  case 'E00008':return [delta[2]];
+  case 'E00100':return delta.slice(1);
+  case 'E00431':case 'M01613':return delta;
+  case 'M01486':case 'M00682':return [me.nextSoul.t-before[3],foe.nextSoul.t-before[4]];
+  case 'M01829':return [foe.field[0]===null];
+  case 'M02788':return [upkeepOf(game,a),delta[2]];
+  case 'M01924':return [me.hand.filter(c=>c?.id==='L00086').length];
+  case 'M01629':return [me.hand[0]?.id];
+  case 'M01919':return [me.hand[0].lvOv??me.hand[0].costOv?.t??8];
+ }
+}
+const expected={M01829:[true],M02788:[3,-1],E00008:[-4],E00100:[-4,-4],E00431:[-4,-4,-4],M01613:[4,-5,0],M01486:[4,-4],M00682:[-2,-2],M01924:[2],M01629:['U07564'],M01919:[4]};
+for(const [id,want] of Object.entries(expected)){
+ for(const side of [0,1])for(const ncs of [false,true]){
+  assert.deepEqual(soulCase(id,side,ncs),want,JSON.stringify({id,side,ncs}));
+ }
+}
+console.log('일반·NCS 양측 시전',Object.keys(expected).length*4,'건 통과');

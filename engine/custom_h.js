@@ -15,7 +15,7 @@ const unitC = d => d.t === 'U', magicC = d => d.t === 'M', itemC = d => d.t === 
 const costOf = (x, c) => c.costOv || x.card(c).cost || { a: {}, t: x.card(c).lv || 0 };
 const ys = (x, c) => Object.values(costOf(x, c).a || {}).reduce((n, v) => n + v, 0);   // 유소울
 const ms = (x, c) => Math.max(0, costOf(x, c).t - ys(x, c));                           // 무소울
-const uys = (x, u) => ys(x, u.card), ums = (x, u) => ms(x, u.card);
+const uys = (x, u) => x.colored(u), ums = (x, u) => x.neutral(u);
 const lvOf = (x, c) => c.lvOv ?? x.card(c).lv ?? 0;
 // 핸드 카드의 소환 소울·레벨 지정(영구)
 const setCost = (c, a, t) => { c.costOv = { a: { ...a }, t }; c.lvOv = t; c.lvPerm = true; };

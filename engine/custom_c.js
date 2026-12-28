@@ -228,8 +228,9 @@ const noSym = (u, k) => !u.sym[k] && !u.mods.some(m => m.s === 'sym:' + k);
 const slotHas = (x, i, f) => { const e = top(x.me, i); return !!e && (!f || f(x.card(e.card))); };
 const slotName = (x, i, name) => slotHas(x, i, d => d.n === name);
 const flags = x => ({ lm: lastMove(x) });
-const yc = (x, u) => Object.values(uSoul(x, u).a || {}).reduce((a, b) => a + b, 0);   // 유닛 유소울 수(영구 변환 반영)
-const nc = (x, u) => Math.max(0, (uSoul(x, u).t || 0) - yc(x, u));                  // 무소울 수
+// 슬롯 유닛의 일반 유소울은 NCS 포함. 속성 지정 시에는 uSoul을 사용한다.
+const yc = (x, u) => x.colored(u);
+const nc = (x, u) => x.neutral(u);
 Object.assign(P_, {
   E00008: { on: x => { const u = x.su; if (!u) return; const n = yc(x, u) ; stunU(x, [u]); x.hp(x.B.slice(0, 2), n); } },
   E00023: { on: x => { const m = mg(x); if (!m) return; let n = m.lv; const id = nid(x, '지옥행인', 'U'); for (const c of hcards(x.me)) { if (n <= 0) break; if (!isT(x, c, 'U')) continue; turn(x, c, id); c.costOv = { a: {}, t: x.card(c).lv || 1 }; n--; } } },
