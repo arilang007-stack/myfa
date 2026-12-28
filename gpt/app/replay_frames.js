@@ -1,4 +1,27 @@
-// Public event presentation only. No use of hidden hands/decks, RNG or rule calculations.
+// Private hand snapshots are supplied only for this device. They are never
+// attached to public boards, event logs or archived replays.
+import {costOf} from '../../engine/game.js';
+function handIncreases(events,definitions,localHands){
+  const result=new Map(),S={cards:definitions};
+  let previous=localHands?.get(events);
+  if(!previous)return result;
+  for(const e of events){
+    const current=localHands.get(e.board);
+    if(!current||current===previous)continue;
+    const gains=[];
+    for(const card of current){
+      if(card?.k==null||!definitions[card.id])continue;
+      const old=previous.find(c=>c?.k===card.k&&c.id===card.id);
+      if(!old)continue;
+      const from=costOf(S,old)?.t??0,to=costOf(S,card)?.t??0;
+      if(to>from)gains.push(definitions[card.id].n+' '+from+' → '+to);
+    }
+    previous=current;
+    if(gains.length)result.set(e,{title:'핸드 소울 증가',kind:'handFx',cards:[],board:e.board,ms:700,
+      info:gains[0]+(gains.length>1?' 외 '+(gains.length-1)+'장':'')});
+  }
+  return result;
+}
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
 const cardPair=e=>[e.source,e.target].filter(Boolean);
@@ -28,10 +51,15 @@ export function discoveryText(e,definitions){
   return ['신천지발견',target,result].filter(Boolean).join(' · ');
 }
 export function replayFrames(events,definitions,localHands) {
-  const output=[];let previousPair=[];
+  const output=[],gains=handIncreases(events,definitions,localHands);let previousPair=[];
   for(const e of events){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
     if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
+    // Cost-only effects often have no named handFx event.
+    if(gains.has(e)){
+      output.push({...gains.get(e),cards:livePair(previousPair,e.board)});
+      gains.delete(e);
+    }
     let title,info='',cards=[],ms=420,kind=e.e,fx=null;
     switch(e.e){
       case 'phase':
@@ -112,5 +140,6 @@ export function replayFrames(events,definitions,localHands) {
       output.push({title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700});
     }
   }
+  output.push(...gains.values());
   return output;
 }

@@ -1,3 +1,4 @@
+import { blendSouls } from './soul_art.js?v=20261229-art58';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
@@ -5,8 +6,8 @@ import { newGame, actor, act, role, liveSoulMarks } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-souls57';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-souls57';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-art58';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-art58';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -73,7 +74,9 @@ const localHands=new WeakMap();
 function recordedAct(a,replay){
   const before=S.log.length,side=actor(S);
   try{
+    const initial=replay&&structuredClone(S.players[0].hand);
     const events=act(S,a,{captureReplay:replay,onLocalHand:(board,hand)=>localHands.set(board,hand)});
+    if(replay)localHands.set(events,initial);
     archiveCall(()=>archive.record(S,side,a,before));
     return events;
   }catch(e){archiveCall(()=>archive.record(S,side,a,before,e?.message||'action error'));throw e;}
@@ -116,7 +119,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-souls57',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-art58',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -255,7 +258,7 @@ export function soulColumn({colors=[],ncs=0,up=0,total=ncs+up,cover=0}){
   if(up)labels.push('무소울 '+up);
   col.setAttribute('aria-label',['총 '+total,...labels].join(' · '));
   const count=colors.reduce((s,[,n])=>s+n,ncs+up);
-  const compressed=count>9;
+  const compressed=count>10;
   const add=(key,n,cls,text)=>{
     for(let i=0;i<(compressed?Math.min(n,1):n);i++){
       const orb=mk('span',cls,text);orb.dataset.soul=key;put(col,orb);
@@ -269,17 +272,24 @@ export function soulColumn({colors=[],ncs=0,up=0,total=ncs+up,cover=0}){
   col.setAttribute('style','--cover:'+Math.min(10,Math.max(1,cover,count))+';--rows:'+Math.max(9,col.childElementCount));
   return col;
 }
+function attachSouls(frame,art,id,marks){
+  const column=soulColumn(marks);
+  put(frame,column);
+  blendSouls(art,column,S.cards[cardArtId(S.cards,id)]||S.cards[id]);
+}
 function costFace(c,cls,marks=liveSoulMarks(S,c)){
   if(!marks)return img(c.id,cls);
   const frame=mk('span','card-face hand-face '+cls+'-frame');
   const art=img(c.id,cls);art.loading='eager';
-  put(frame,art,mk('span','art-fallback',name(c.id)),soulColumn(marks));
+  put(frame,art,mk('span','art-fallback',name(c.id)));
+  attachSouls(frame,art,c.id,marks);
   return frame;
 }
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
-  put(frame,img(view.artId||c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
-  if(view.souls)put(frame,soulColumn(view.souls));
+  const art=img(view.artId||c.id,cls);
+  put(frame,art,mk('span','art-fallback',name(c.id)),valueOverlay(view));
+  if(view.souls)attachSouls(frame,art,view.artId||c.id,view.souls);
   const skills=skillOverlay(view);if(skills)put(frame,skills);
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');

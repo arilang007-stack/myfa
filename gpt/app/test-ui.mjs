@@ -65,7 +65,7 @@ assert.deepEqual(soulColumn({ncs:1,up:3}).children.map(e=>e.textContent),['N',''
       const col=soulColumn(m);
       assert.equal(col.dataset.total,String(total),id);
       const keys=col.children.filter(e=>e.dataset.soul).map(e=>e.dataset.soul);
-      const compact=Math.max(total,colored)>9;
+      const compact=Math.max(total,colored)>10;
       assert.deepEqual(keys,[...colors,['NCS',m.ncs],['무',m.up]].flatMap(([k,n])=>Array(compact&&n?1:n).fill(k)),id);
     }
     check(liveSoulMarks(S,{id,costAdd:1}),t+1,a);

@@ -686,3 +686,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle .side .hand-face :is(.terrain-art,.item-art,.enchant-art),#combat-replay .replay-art-frame .replay-art{width:100%;height:auto;display:block;aspect-ratio:100/142}
 .hand-face .art-fallback{display:none}
 .card-face:has(>img[hidden])>.live-souls{display:none}
+.card-face .live-souls.blended{display:block;inset:0 auto 0 0;width:9.473684%;height:100%;padding:0;background:none;border:0;border-radius:0}
+.live-souls.blended>canvas{display:block;width:100%;height:100%;pointer-events:none}
+.live-souls.blended>.orb-total{top:22%;left:16%;background:#151211e6}
+.live-souls.blending{visibility:hidden}

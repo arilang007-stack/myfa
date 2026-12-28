@@ -153,3 +153,38 @@ for(const [attacker,target,ap,expected] of [
  first.hup=100;assert.equal(handUpkeepLabel(S,seen),expected);
 }
 console.log('신천지발견과 컨트롤카드 공격 시점 핸드·비공개 분리 통과');
+
+// Direct engine effects, including changes which don't emit handFx.
+import {useHero} from '../../engine/effects.js';
+{
+ const {S,p,q,c,H}=fresh();
+ p.hand=[c('M00190'),c('M03603'),c('U07703'),null,null,null];q.hand.fill(null);
+ const expect=(i,t,up)=>{
+   assert.equal(costOf(S,p.hand[i]).t,t);
+   const marks=liveSoulMarks(S,p.hand[i]);
+   assert.equal(marks.total,t);assert.equal(marks.up,up);
+ };
+ const hands=new WeakMap(),events=[];
+ hands.set(events,structuredClone(p.hand));
+ runEffects(S,H,'M00679',1,['activated'],{src:'M00679'});
+ expect(0,2,1);assert.equal(liveSoulMarks(S,p.hand[1]),null);
+ const board=[{field:[]},{field:[]}];
+ hands.set(board,structuredClone(p.hand));events.push({e:'effect',board});
+ const frames=replayFrames(events,S.cards,hands);
+ assert.equal(frames.length,1);assert.match(frames[0].info,/1 → 2/);
+ assert.deepEqual(replayFrames(events,S.cards),[]);
+ q.hero=[{n:'포레스켄드풀',c:1}];
+ useHero(S,H,1,0);expect(0,3,2);expect(1,4,4);
+ assert.equal(liveSoulMarks(S,p.hand[2]),null);
+ S.phase='def';q.lp=10;q.soul={a:{},t:30};q.hand[0]=c('U08632');
+ act(S,{t:'summon',h:0,slot:0});expect(0,6,5);
+ assert.deepEqual(liveSoulMarks(S,p.hand[0]).colors,[['물',1]]);
+}
+{
+ const {S,H,p,q}=fresh();
+ const killer=H.summon(p,'U00089',0,{}),target=H.summon(q,'U04593',0,{});
+ H.destroy(q,target,'battle',killer);
+ const m=liveSoulMarks(S,killer.card,killer);
+ assert.deepEqual([m.total,m.up,m.colors],[9,5,[['물',4]]]);
+}
+console.log('매직펄스·포레스켄드풀·호라이즌 중첩 및 처치 후 필드 소울 증가 통과');
