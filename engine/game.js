@@ -4,7 +4,7 @@ import { clearEquipCost } from './shadow_helpers.js';
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { frail, symOf, baseSym } from './effects.js';
+import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave } from './effects.js';
@@ -100,9 +100,7 @@ function refill(S, P) {
 
 function fullBonus(S, P) {
   if (P.back.length < S.opt.backfield) return 0;
-  const kinds = new Set();
-  for (const c of P.back) for (const [k,v] of Object.entries((c.prodOv || C(S,c).prod)?.a || {})) if (v > 0) kinds.add(k);
-  return kinds.size <= 1 ? 1 : 0;
+  return productionKinds(S, P) === 1 ? 1 : 0;
 }
 
 function fillSoul(S, P) {

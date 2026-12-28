@@ -567,7 +567,7 @@ Object.assign(P_, {
     const second = x.B[1]; if (e) { x.set([e], { hp: cut }); if (x.live(e) && x.st(e, 'hp') <= 0) x.kill([e]); }
     if (x.A.every(u => x.d(u).aff === '칭고르') && second) x.grant([second], '자폭공격'); },
   M02950: x => { const D = unitDefs(x), big = D.length && D.every(d => d.race === '자이언트'), n = x.A.filter(u => x.up(u) >= 3).length + 1 + (big ? 1 : 0), v = big ? 5 : 4; x.add(x.B.slice(0, n), { ap: -v, hp: -v }); },
-  M02955: x => { if (x.attrKinds()) return; const n = Math.min(10, sum(x.A, u => x.blank(u))); if (n) x.pool(x.B.slice(0, 1), n, ['hp']); },
+  M02955: x => { if (x.hasColoredProduction()) return; const n = Math.min(10, sum(x.A, u => x.blank(u))); if (n) x.pool(x.B.slice(0, 1), n, ['hp']); },
   M02957: x => { const m = x.magics(x.foe)[1]; if (!m) return; const v = m.lv; x.kill([m]); if (!x.live(m) && v) x.pool(x.B, v, ['dp', 'hp']); },
   M02959: x => { const m = x.magics(x.foe)[0]; if (!m) return; m.acted = true; const F = x.foe.field, last = F.findLastIndex(Boolean);
     if (m.slot !== last) { if (last + 1 < F.length) { F[m.slot] = null; F[last + 1] = m; m.slot = last + 1; } else { for (let i = m.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = m; m.slot = F.length - 1; } }

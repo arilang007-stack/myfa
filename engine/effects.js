@@ -424,6 +424,19 @@ function nextSlot(S, ctx, side, F) {
   F[to] = null; S.castMade = (S.castMade || 0) + 1; return to;
 }
 const castSlot = (S, ctx) => (S.castM && ctx.sourceCard === S.castM.card ? S.castM.slot : ctx.mslot);
+// 무속성만 생산하면 1종, 다른 속성과 섞이면 그 속성들만 센다. 비용과 생산량은 바꾸지 않는다.
+export function productionKinds(S, P) {
+  const colors = new Set();
+  let neutral = false;
+  for (const land of P.back) {
+    const pr = land.prodOv || S.cards[land.id].prod;
+    if (!pr) continue;
+    for (const [at,n] of Object.entries(pr.a || {})) if (n > 0) colors.add(at);
+    if (pr.t > 0) neutral = true;
+  }
+  return colors.size || Number(neutral);
+}
+
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
   const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
@@ -498,7 +511,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     ncsCast: () => !!ctx.sourceCard?.costOv && !Object.values(ctx.sourceCard.costOv.a || {}).some(n => n > 0),
     idOf: (name, t) => Object.keys(S.cards).find(k => S.cards[k].n === name && (!t || S.cards[k].t === t)),
     hero: name => heroPoint(S, H, owner, `hero=${name};count=+1`, ctx.src, ''),
-    attrKinds: () => { const A = new Set(); for (const L of me.back) for (const [k, v] of Object.entries((L.prodOv || S.cards[L.id].prod)?.a || {})) if (v > 0) A.add(k); return A.size; },
+    attrKinds: () => productionKinds(S, me),
+    hasColoredProduction: () => Object.values(prodOf(c, me)).some(n => n > 0),
     // 레벨을 바꾼 카드(오르면 무소울 비용 증가, 내리면 무소울부터 감소). ncs = 속성 요구 없음
     cardAt: (id, lv, ncs) => { const cd = S.cards[id], c0 = cd.cost || { a: {}, t: cd.lv || 0 }, cost = ncs ? { a: {}, t: c0.t } : { a: { ...c0.a }, t: c0.t }; let d = lv - (cd.lv || 0); cost.t += Math.max(0, d); for (; d < 0; d++) { const n = Object.values(cost.a).reduce((x, y) => x + y, 0); if (cost.t > n) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; } } const h = { id, k: S.uid++, made: true }; if (ncs || lv !== cd.lv) Object.assign(h, { lvOv: lv, lvPerm: true, costOv: cost }); return h; },
     setHand: (P, i, card) => { handNorm(P); P.hand[i] = card; H.ev({ e: 'toHand', p: P.i, id: card.id }); },
@@ -2779,8 +2793,8 @@ const COND_RULES = [
   [new RegExp('^아군(백필드)?생성유소울(이|전체가)?모두' + AT + '(속성|소울)?(이아님)?$'), m => Ck(c => {
     const k = Object.keys(prodOf(c, c.me)); const all = k.length > 0 && k.every(x => x === m[3]); return m[5] ? !all : all;
   })],
-  [/^아군생성유소울이동일속성유소울만생성하지않음$/, () => Ck(c => Object.values(prodOf(c,c.me)).filter(n=>n>0).length!==1)],
-  [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(Object.keys(prodOf(c, c.me)).length, m[2], +m[3]))],
+  [/^아군생성유소울이동일속성유소울만생성하지않음$/, () => Ck(c => productionKinds(c.S,c.me)!==1)],
+  [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(productionKinds(c.S, c.me), m[2], +m[3]))],
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
   [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
