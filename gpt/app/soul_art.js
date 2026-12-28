@@ -80,12 +80,34 @@ function reference(id){
   }));
   return refs.get(id);
 }
+// Composite at the native resolution before the browser scales the image.
+// A single raster keeps the orbs aligned on small hand cards and on zoom.
+const faces=new Map();
+export function compositeFace(art,patch,make){
+  const face=make();face.width=285;face.height=405;
+  const ctx=face.getContext('2d');
+  ctx.drawImage(art,0,0,285,405);
+  ctx.drawImage(patch,0,0);
+  return face;
+}
 export function blendSouls(art,column,d){
   if(!d||typeof Image==='undefined'||art.hidden)return;
   const before=printedOrbs(d);
   const after=Array.from(column.children,e=>e.dataset.soul).filter(Boolean);
   const counts=Array.from(column.querySelectorAll('.orb-count'),e=>e.textContent);
   if(before.length>10)return;
+  const key=JSON.stringify([art.src,before,after,counts]);
+  const install=src=>{
+    art.src=src;
+    art.dataset.liveSouls=after.join(' ');
+    column.replaceChildren();
+    if(counts.length||after.length!==Number(column.dataset.total)||!after.length){
+      const label=document.createElement('b');label.className='orb-total';
+      label.textContent=column.dataset.total;column.append(label);
+    }
+    column.classList.add('blended');
+  };
+  if(faces.has(key)){install(faces.get(key));return;}
   column.classList.add('blending');
   const draw=async()=>{
     if(!art.naturalWidth)return;
@@ -102,15 +124,12 @@ export function blendSouls(art,column,d){
           ctx.strokeText(n,x,row);ctx.fillText(n,x,row);
         });
       }
-      canvas.setAttribute('aria-hidden','true');
-      column.replaceChildren(canvas);
-      if(counts.length||after.length!==Number(column.dataset.total)||!after.length){
-        const label=document.createElement('b');label.className='orb-total';
-        label.textContent=column.dataset.total;column.append(label);
-      }
-      column.classList.add('blended');
+      const src=compositeFace(art,canvas,make).toDataURL('image/png');
+      if(faces.size>=12)faces.delete(faces.keys().next().value);
+      faces.set(key,src);
+      install(src);
     }catch{ /* Keep the accessible live column if the browser blocks canvas. */ }
     finally{column.classList.remove('blending');}
   };
-  if(art.complete)draw();else art.addEventListener('load',draw,{once:true});
+  if(art.complete&&art.naturalWidth)draw();else art.addEventListener('load',draw,{once:true});
 }

@@ -30,5 +30,16 @@ export function handUpkeepLabel(S,c){
   const up=handUnitUpkeep(S,c);
   const cost=costOf(S,c),colored=Object.values(cost?.a||{}).reduce((sum,n)=>sum+n,0);
   const ncs=d.t==='U'?Math.max(0,(cost?.t||0)-colored-up):0;
-  return '유지비 '+(d.up||0)+'→'+up+(ncs?' · NCS '+ncs:'');
+  const baseColors=Object.values(d.cost?.a||{}).reduce((s,n)=>s+n,0);
+  const old=d.t==='U'?Math.max(0,(d.cost?.t||0)-baseColors-(d.up||0)):0;
+  const delta=old!==ncs?old+'→'+ncs:String(ncs);
+  return '유지비 '+(d.up||0)+'→'+up+(ncs||old?' · NCS '+delta:'');
+}
+
+// Show the change even at the smallest hand size, independently of image loading.
+export function handSoulSummary(S,hand){
+  return hand.flatMap((c,i)=>{
+    const label=handUpkeepLabel(S,c);
+    return label?[(i+1)+'번 '+S.cards[c.id].n+' · '+label]:[];
+  }).join('  /  ');
 }

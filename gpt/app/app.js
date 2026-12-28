@@ -1,4 +1,4 @@
-import { blendSouls } from './soul_art.js?v=20261229-art58';
+import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
@@ -6,8 +6,8 @@ import { newGame, actor, act, role, liveSoulMarks } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-art58';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-art58';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-hand60';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -65,7 +65,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261228-souls49'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-hand60'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -119,7 +119,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-art58',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-hand60',engineSourceCommit:'55d4962059a11e9e1a8a3684d249c51a06228965'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -509,6 +509,7 @@ function side(i) {
     put(f,cell);
   });
   const count=P.hand.filter(Boolean).length;const handTitle=rowTitle('핸드',count+' / '+P.hand.length);
+  if(i===0)updateHandTitle(handTitle,P.hand);
   const h=mk('div','hand');
   if(i===1) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
@@ -614,12 +615,19 @@ function replaySource(v){
   return visible?{origin:visible,dim:visible}:{origin:at};
 }
 // Replay the local hand at the same instant as the public board.
+function updateHandTitle(title,hand){
+  const count=title.children[1];
+  count.replaceChildren();
+  const changes=handSoulSummary(S,hand);
+  if(changes)put(count,mk('span','hand-soul-summary',changes));
+  put(count,mk('span','',hand.filter(Boolean).length+' / '+hand.length));
+}
 function showLocalHand(board){
   const hand=localHands.get(board);
   const row=Array.from($('mine').children).find(el=>el.className==='hand');
   if(!row||!hand)return;
   const title=Array.from($('mine').children).find(el=>el.className==='row-heading'&&el.children[0]?.textContent==='핸드');
-  if(title)title.children[1].textContent=hand.filter(Boolean).length+' / '+hand.length;
+  if(title)updateHandTitle(title,hand);
   row.replaceChildren(...hand.map((c,i)=>cardTile({p:0,zone:'hand',i},c)));
 }
 // Actions remain blocked until the actual act() result is rendered.

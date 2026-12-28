@@ -108,11 +108,13 @@ for(const id of ['U08673','U07377'])for(const [ap,mod,total] of [
 console.log('엔쉬너 두 버전 AP 1·0, 지형 제외, 핸드 비용 표시 통과');
 
 // Event-time local hand must survive until presentation without entering public boards.
-import {handUpkeepLabel} from './card_display.js';
+import {handUpkeepLabel,handSoulSummary} from './card_display.js';
 import {replayFrames} from './replay_frames.js';
 for(const [attacker,target,ap,expected] of [
- ['U06686','U07703',1,'유지비 4→3 · NCS 1'],
- ['U06686','U08206',3,'유지비 4→3 · NCS 3'],
+ ['U06686','U07335',5,'유지비 4→3 · NCS 1→2'],
+ ['U06686','U04195',5,'유지비 4→3 · NCS 1→2'],
+ ['U06686','U07703',1,'유지비 4→3 · NCS 0→1'],
+ ['U06686','U08206',3,'유지비 4→3 · NCS 2→3'],
  ['U06686','tint',1,'유지비 2→1'],
  ['U06686','U07703',0,''],
  ['U07377','M03603',1,''],['U08673','M03603',1,''],
@@ -136,6 +138,10 @@ for(const [attacker,target,ap,expected] of [
  assert.ok(hit.board.every(side=>!('hand' in side)));
  assert.ok(S.log.every(e=>!('board' in e)));
  assert.equal(snapshots.get(frames.find(f=>f.kind==='phase-battle').board)[2].costOv,undefined);
+ if(['U07335','U04195'].includes(target)){
+   assert.equal(handSoulSummary(S,[seen,null]),'1번 고대의기사 · 유지비 4→3 · NCS 1→2');
+   assert.deepEqual(liveSoulMarks(S,seen),{total:5,colors:[],ncs:2,up:3,upkeep:3,cover:5});
+ }
  if(hope){
    assert.equal(costOf(S,seen).t,cards[target]?.cost.t??4);
    if(target==='tint')assert.deepEqual(costOf(S,seen).a,{물:3});
