@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {newGame,hooks,act,legalActions} from '../../engine/game.js';
-import {runEffects} from '../../engine/effects.js';
+import {runEffects,customApi} from '../../engine/effects.js';
 import {chooseAction} from '../ai_levels.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
@@ -13,6 +13,20 @@ function fresh(){
  return {S,p,q,c,H:hooks(S)};
 }
 function end(S){act(S,{t:'ready'});act(S,{t:'ready'});}
+for(const [water,fire,kinds] of [[0,0,1],[9,0,1],[4,5,2]]){
+ const {S,H,p,q,c}=fresh();
+ const api=customApi(S,H,0,'instant');
+ assert.equal(api.attrKinds(),0);
+ p.back=Array.from({length:9},(_,i)=>c(i<water?'L00012':i<water+fire?'L00007':'L00217'));
+ p.hand[0]=c('L00084'); // 독도
+ act(S,{t:'terrain',h:0});
+ assert.equal(api.attrKinds(),kinds);
+ assert.equal(p.soul.t,20-3+1+Number(kinds===1));
+ end(S);assert.equal(p.soul.t,10+Number(kinds===1));
+ H.summon(p,'U07703',0,{});H.summon(q,'U07564',0,{});
+ runEffects(S,H,'M02955',0,['activated'],{src:'M02955'});
+ assert.equal(H.stat(q.field[0],'hp'),water+fire?10:6);
+}
 for(const [ids,n] of [[['U07703'],4],[['U07703','U06295'],5],[['U07564','U07703'],10],[['U00089'],4]]){
  const {S,H,p,q}=fresh();
  ids.forEach((id,i)=>H.summon(p,id,i,{}));
