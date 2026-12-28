@@ -7,7 +7,8 @@ import {selectTestDecks} from './deck_pool.js';
 import {replayFrames} from './replay_frames.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
-const pool=new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
+const all=process.argv.includes('--all');
+const pool=all?new Set(Object.keys(cards)):new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
 const totals={M:0,E:0},errors=[],pending=[];
 for(const id of pool){
  const d=cards[id];if(!['M','E'].includes(d.t))continue;
@@ -33,4 +34,5 @@ for(const id of pool){
   totals[d.t]++;
  }catch(e){errors.push([id,e.message.slice(0,130)]);}
 }
+if(all)fs.writeFileSync(new URL("./audit-casts.json",import.meta.url),JSON.stringify({totals,errors,pending},null,2)+"\n");
 console.log({totals,pending,errors});assert.deepEqual(errors,[]);assert.deepEqual(pending,[]);

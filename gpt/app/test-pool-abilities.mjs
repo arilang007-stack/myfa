@@ -6,7 +6,8 @@ import {assertState} from '../../engine/test/state_audit.mjs';
 import {selectTestDecks} from './deck_pool.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
-const pool=new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
+const all=process.argv.includes('--all');
+const pool=all?new Set(Object.keys(cards)):new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
 const errors=[],heroes=new Set(['워터소울']);let shadows=0,used=0;
 function fresh(){
  const S=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),options:{frontInsert:true},seed:38});
@@ -36,4 +37,5 @@ for(const n of heroes){
   assertState(S);used++;
  }catch(e){errors.push([n,e.message.slice(0,100)]);}
 }
+if(all)fs.writeFileSync(new URL("./audit-abilities.json",import.meta.url),JSON.stringify({shadows,heroes:used,errors},null,2)+"\n");
 console.log({shadows,heroes:used,errors});assert.deepEqual(errors,[]);

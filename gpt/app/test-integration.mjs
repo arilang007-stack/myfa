@@ -67,7 +67,7 @@ window.auditInit=()=>{
 
 window.auditDecks=()=>{
  const [P,Q]=S.players;
- const pool=new Set(decks.flatMap(d=>d.cards.map(([id])=>id)));
+ const pool=process.argv.includes('--all')?new Set(Object.keys(baseCards)):new Set(decks.flatMap(d=>d.cards.map(([id])=>id)));
  P.soul={a:Object.fromEntries(['물','불','숲','대지','금속','빛','암흑'].map(at=>[at,99])),t:99};P.lp=99;
  P.hand.fill(null);P.field.fill(null);Q.field.fill(null);
  testHooks(S).summon(P,'U00089',0,{});

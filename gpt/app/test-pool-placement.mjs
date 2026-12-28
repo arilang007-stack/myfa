@@ -7,7 +7,8 @@ import {selectTestDecks} from './deck_pool.js';
 import {dropAction} from './drag.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities');
-const pool=new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
+const all=process.argv.includes('--all');
+const pool=all?new Set(Object.keys(cards)):new Set(selectTestDecks(read('decks'),cards).flatMap(d=>d.cards.map(([id])=>id)));
 const totals={L:0,U:0,I:0},errors=[];
 for(const id of pool){
  const d=cards[id];if(!Object.hasOwn(totals,d.t))continue;
@@ -40,4 +41,5 @@ for(const id of pool){
   totals[d.t]++;
  }catch(e){errors.push([id,e.message.slice(0,120)]);}
 }
+if(all)fs.writeFileSync(new URL("./audit-placement.json",import.meta.url),JSON.stringify({totals,errors},null,2)+"\n");
 console.log({totals,errors});assert.deepEqual(errors,[]);
