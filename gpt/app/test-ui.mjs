@@ -157,7 +157,12 @@ try {
         assert.deepEqual(nodes.mine.children,before,'size toggle must not change game state or cards');
         sizeChecked=true;
       }
+      assert.equal(walk(nodes.status,e=>e.className==='board-toggle').length,0);
+      assert.equal(nodes.battle.dataset.both,undefined);
       for(const panel of [nodes.mine,nodes.enemy]){
+        const sideName=panel===nodes.mine?'내':'상대';
+        assert.ok(walk(panel,e=>e.className==='row-heading'&&e.textContent.includes(sideName+' 전투 필드')).length);
+        assert.ok(walk(panel,e=>e.className==='row-heading'&&e.textContent.includes(sideName+' 지형 · 백필드')).length);
         const field=walk(panel,e=>e.className==='field')[0],back=walk(panel,e=>e.className==='back-row')[0];
         const order=panel.children.map(e=>e.className).filter(c=>['field','back-row','hand','opponent-hand-row'].includes(c));
         assert.deepEqual(order,panel===nodes.mine?['field','back-row','hand']:['opponent-hand-row','back-row','field'],'mirrored battle layout');

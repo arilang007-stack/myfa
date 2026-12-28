@@ -431,7 +431,7 @@ function side(i) {
   const inRail=!!wideDetail?.matches;
   if(inRail)put($('players-info'),playerInfo(i,true));
   else put(root,playerInfo(i,false));
-  const landTitle=rowTitle('지형 · 백필드',P.back.length+' / '+S.opt.backfield);
+  const landTitle=rowTitle((i?'상대':'내')+' 지형 · 백필드',P.back.length+' / '+S.opt.backfield);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
   P.back.forEach((c,j)=>put(lands,terrainTile(i,j,c)));
@@ -443,7 +443,7 @@ function side(i) {
   put(grave,mk('span','grave-label','소각장'),mk('strong','grave-count',P.grave.length+'장'));
   if(i===0){dropTarget(grave,{p:0,zone:'grave'});put(grave,mk('small','grave-hint','여기에 놓기'));}
   const backRow=mk('div','back-row');put(backRow,grave,lands);
-  const fieldTitle=rowTitle(inRail?(i?'상대 전투 필드':'내 전투 필드'):'전투 필드','AP / DP / HP');
+  const fieldTitle=rowTitle((i?'상대':'내')+' 전투 필드','AP / DP / HP');
   const f=mk('div','field');
   P.field.forEach((u,j)=>{
     const cell=mk('div','field-slot');cell.dataset.slotNumber=j+1;cell.dataset.engineSlot=j;
@@ -823,19 +823,6 @@ function render() {
   const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
-  if(!over){
-    const board=$('battle');
-    const toggle=btn('',()=>{
-      if(board.dataset.both)delete board.dataset.both;else board.dataset.both='1';
-      update();
-    },'board-toggle');
-    function update(){
-      toggle.textContent=board.dataset.both?'내 진영만':'상대 진영 보기';
-      toggle.setAttribute('aria-expanded',String(!!board.dataset.both));
-      toggle.setAttribute('aria-controls','enemy');
-    }
-    update();put(controls,toggle);
-  }
   $('status').replaceChildren(primary,controls);
   $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
   side(1);side(0);
@@ -859,7 +846,6 @@ function render() {
   }
 }
 function restart() {
-  delete $('battle').dataset.both;
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();

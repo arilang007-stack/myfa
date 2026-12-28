@@ -659,27 +659,17 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   #battle #combat-replay .fx-start-title{transform:none;left:0}
 }
 
-/* Planning view. The opponent can be inspected without leaving the turn. */
-.board-toggle{display:none}
+/* Keep both battlefields and both terrain rows visible during planning.
+   On a short, unfolded display cap card-row width to leave room for both sides. */
 @media(min-width:640px) and (min-aspect-ratio:4/5){
   .shell:has(#battle:not([hidden])) .mast{display:none}
-  #battle .board-toggle{display:inline-block}
-  #battle:not([data-replaying]):not([data-both]):has(#result[hidden]) #enemy{display:none}
-  #battle:not([data-replaying]):not([data-both]):has(#result[hidden]) #mine{
-    grid-row:2/4;min-height:calc(100dvh - 126px);align-content:space-evenly;padding:1% 2%
+  #battle:not([data-replaying])[data-card-size="large"] .side .field{
+    width:min(100%,72dvh);justify-self:center
   }
-  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .field{
-    width:min(84%,85dvh);justify-self:center
+  #battle:not([data-replaying])[data-card-size="large"] #mine .hand{
+    width:min(100%,82dvh);justify-self:center
   }
-  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .hand{
-    width:min(100%,102dvh);justify-self:center
-  }
-  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .terrain-card{
-    flex-basis:9%;min-width:45px;background:#040911;border-radius:1px
-  }
-  #battle:not([data-replaying]):not([data-both])[data-card-size="large"] #mine .terrain-art{
-    height:auto;width:100%;aspect-ratio:100/142;object-fit:contain
-  }
+  #battle:not([data-replaying]) #enemy .row-heading{color:#f0b0aa}
   #battle:not([data-replaying]) #mine .row-heading{color:#a3c1e9}
   #battle:not([data-replaying]) #mine .card:not(.can-act):not(.drop-valid){border-radius:1px}
   #battle[data-replaying] #combat-replay .replay-coins .coin{height:min(6.7dvh,5.5vw);width:min(6.7dvh,5.5vw)}
