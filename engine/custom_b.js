@@ -268,7 +268,7 @@ const CARDS = {
   M03023: x => { const t = hi(x.B); if (!t) return; if (t.item && x.card(t.item).n === '모조단검') {
       for (const c of x.foe.hand.filter(h => h && x.card(h).t === 'U').slice(0, 2)) { const id = x.idOf('모조단검', 'I'); x.setHand(x.foe, x.foe.hand.indexOf(c), x.cardAt(id, x.S.cards[id].lv, true)); } }
     else if (!x.B.some(u => u.item)) x.equip(t, x.idOf('모조단검', 'I')); },
-  M03024: x => { const h = x.me.hand.find(Boolean), e = x.B[0]; if (!h || !e) return; const c = x.card(h); x.hp([e], low({ cost: h.costOv || c.cost }) + 1);
+  M03024: x => { const h = x.me.hand.find(Boolean), e = x.B[0]; if (!h || !e) return; const c = x.card(h); x.hp([e], (c.t === 'U' ? x.handColored(h) : low({ cost: h.costOv || c.cost })) + 1);
     if (x.live(e)) magicAt(x, '파괴되는다리', 'last', { lv: x.srcLv() + 1, stun: true }); },
   M03053: x => { const h = x.foe.hand.filter(c => c && x.card(c).t === 'U').at(-1); if (!h) return; const eq = x.card(h).eq || [], id = idU(x, '마법개구리');
     x.setHand(x.foe, x.foe.hand.indexOf(h), x.cardAt(id, x.S.cards[id].lv, true));

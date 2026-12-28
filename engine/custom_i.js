@@ -153,7 +153,7 @@ Object.assign(P_, {
   M02187: x => { const m = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).at === '숲'), u = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '숲');
     if (!m || !u || lvOf(x, m) + lvOf(x, u) !== 10) return; for (const c of HC(x.me).filter(c => c === m || c === u)) putHand(x, c); },
   M02188: x => { const th = x.handEmpty(x.me) + x.handEmpty(x.foe); for (const u of x.B.filter(u => u.lv < th)) { const L = S3.filter(k => x.raw(u, k) > u.lv && !['▲', '★'].includes(symNow(u, k))); if (L.length) x.symbol([u], L.map(k => k + '=▼1').join(';')); } },
-  M02189: x => { const c = HC(x.me).find(c => x.card(c).at === '대지'); if (!c) return; const y = half(ys(x, c)), m = half(ms(x, c)); x.add(x.B.slice(0, y), { dp: -y }); if (m) born(x, '낙석', 'next', m); },
+  M02189: x => { const c = HC(x.me).find(c => x.card(c).at === '대지'); if (!c) return; const y = half(x.card(c).t==='U'?x.handColored(c):ys(x,c)), m = half(x.card(c).t==='U'?x.handUp(c):ms(x,c)); x.add(x.B.slice(0, y), { dp: -y }); if (m) born(x, '낙석', 'next', m); },
   M02190: x => { const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '빛'); if (c) { const n = x.base(x.card(c)).dp + 1; toss(x, x.me, c); x.dmg(x.B, n, ['dp', 'hp']); }
     const e = HC(x.foe).find(c => x.card(c).t === 'U'); if (e) { const n = x.base(x.card(e)).dp; toss(x, x.foe, e); x.add(U(x), { ap: -n }); } },
   M02191: x => { const v = HC(x.me).length - 1, L = [...HC(x.me).map(c => x.card(c)).filter(d => d.t === 'U'), ...x.A.map(u => x.d(u))];

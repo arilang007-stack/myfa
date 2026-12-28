@@ -1,7 +1,7 @@
 // A2 점검 수정분: custom.js 맨 뒤에서 덮어씀 (Object.assign(CUSTOM, FIX))
 const sum = (L, f) => L.reduce((n, v) => n + f(v), 0);
 const fsoul = (x, u) => (u.soulOv || (u.ncs ? { a: {} } : u.card.costOv || x.d(u).cost) || { a: {} }).a || {};   // 필드 유소울
-const soulN = (x, u) => sum(Object.values(fsoul(x, u)), v => v);
+const soulN = (x, u) => x.colored(u);
 const nameSum = (x, L) => sum(L, u => x.len(u));
 const act = x => x.A.filter(u => u.acted || x.stun(u));
 const first = (L, f) => L.find(f);

@@ -328,3 +328,51 @@ for(const [id,d] of units){
  }
 }
 console.log('핸드 유닛 계산',units.length*4,'건 통과');
+
+// 일반 유소울 수가 같으면 속성 요구량만 NCS로 바뀌어도 결과가 같아야 한다.
+const pairedTargets={
+ E00483:'U00089',E00491:'U00029',E00540:'U00271',E00628:'U00089',
+ E00695:'U00089',E00728:'U00089',
+ M01187:'U00029',M01445:'U00089',M01725:'U00029',
+ M01823:'U00079',M01840:'U00089',M02026:'U00029',M02189:'U00040',
+ M03024:'U00089',M03478:'U00089',M03825:'U00029'
+};
+function pairedCast(id,side,fieldNcs,handNcs){
+ const game=newGame({cards,effects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:49});
+ game.attacker=side;
+ const h=hooks(game),me=game.players[side],foe=game.players[1-side],t=pairedTargets[id];
+ const card=()=>({id:t,k:game.uid++,...(handNcs?{costOv:{a:{},t:cards[t].lv}}:{})});
+ for(const p of [me,foe])p.hand=[card(),card(),card(),null,null,null];
+ me.soul={a:{물:4},t:8};
+ const a=h.summon(me,t,0,{ncs:fieldNcs});
+ if(id==='M01445'){h.summon(me,t,1,{ncs:fieldNcs});h.summon(me,t,2,{ncs:fieldNcs});}
+ if(id==='M01725')h.summon(me,t,1,{ncs:fieldNcs});
+ const b=h.summon(foe,'U07564',0,{ncs:fieldNcs});
+ const c=h.summon(foe,'U07564',1,{});
+ if(id==='E00628')giveStatus(game,h,a,'용맹',3,'M02402');
+ const api=customApi(game,h,side,'instant'),stat=(u,k)=>h.stat(u,k);
+ const ctx={src:id,sourceCard:{id,k:game.uid++},slot:0,field:side,slotUnit:a};
+ runEffects(game,h,id,side,[id[0]==='E'?'on_enchant':'activated'],ctx);
+ const hand=me.hand.find(Boolean),count=p=>p.field.filter(Boolean).length;
+ switch(id){
+  case 'E00483':return [me.grave.length,me.nextSoul.t];
+  case 'E00491':return [a.lv,api.up(a)];
+  case 'E00540':case 'M03024':return stat(b,'hp');
+  case 'E00628':return [a.st.length,stat(a,'hp')];
+  case 'E00695':return [count(me),foe.nextSoul.t];
+  case 'E00728':return [stat(a,'ap'),stat(a,'dp')];
+  case 'M01187':return [stat(b,'hp'),stat(c,'hp')];
+  case 'M01445':case 'M01823':return [stat(b,'dp'),stat(b,'hp')];
+  case 'M01725':return stat(b,'ap');
+  case 'M01840':case 'M03478':return count(me);
+  case 'M02026':return [me.grave.length,foe.grave.length];
+  case 'M02189':return [stat(b,'dp'),count(me)];
+  case 'M03825':return [hand.lvOv,api.handUp(hand)];
+ }
+}
+const pairedResults={E00483:[0,0],E00491:[2,0],E00540:8,E00628:[0,5],E00695:[1,4],E00728:[4,4],
+ M01187:[8,6],M01445:[0,6],M01725:6,M01823:[0,4],M01840:2,M02026:[0,0],M02189:[0,2],M03024:5,M03478:3,M03825:[2,0]};
+for(const id in pairedTargets)for(const side of [0,1])for(const field of [false,true])for(const hand of [false,true]){
+ assert.deepEqual(pairedCast(id,side,field,hand),pairedResults[id],id);
+}
+console.log('필드·핸드 독립 NCS 대조',Object.keys(pairedTargets).length*8,'건 통과');
