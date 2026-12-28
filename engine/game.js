@@ -54,11 +54,10 @@ export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
 // 핸드·필드 카드의 발동시점은 효과로 바뀔 수 있음(tmOv, 3-19)
 const Ct = (S, card) => (card.tmOv ? { ...C(S, card), tm: card.tmOv } : C(S, card));
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
-// Forced field magic ignores printed attack/defense timing. Its existing
+// Forced field magic (including in-place replacement) ignores printed attack/defense timing. Its existing
 // acted flag (including effect-specific action-disabled entry) still governs
 // whether it can fire now or must wait for the next turn.
-const forcedFieldMagic = m => !(m.handSetOwner === m.owner && m.handSetId === m.card.id)
-  && !(m.transformOwner === m.owner && m.transformId === m.card.id);
+const forcedFieldMagic = m => !(m.handSetOwner === m.owner && m.handSetId === m.card.id);
 const fieldTimingOk = (S, m, r) => forcedFieldMagic(m) || timingOk(Ct(S, m.card), r);
 // 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
 // 값이 없는 카드는 제한하지 않음
@@ -69,12 +68,6 @@ export function canEquip(ucd, icd) {
 }
 const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 'summon', 'magicMade']);
 function ev(S, e) {
-  // In-place replacement is distinct from effect-created/relocated magic.
-  // Preserve printed timing for replacement effects pending a separate rule.
-  if (e.e === 'transform') {
-    const m = S.players[e.p]?.field[e.slot];
-    if (m?.kind === 'M' && m.card.id === e.id) { m.transformOwner = m.owner; m.transformId = m.card.id; }
-  }
   S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e;
 }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
