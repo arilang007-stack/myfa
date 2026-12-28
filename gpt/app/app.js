@@ -115,7 +115,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261228-flower51',engineSourceCommit:'c6ccecbe9ac860a9508bfd018216b9735cbd97ea'},S));
+      level,options:{frontInsert:true},engineRevision:'20261228-control52',engineSourceCommit:'769fbb66be3a42f0b21023b79332af1a5e916a01'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -506,7 +506,12 @@ function eventText(e) {
   const p=who(e.p), card=()=>e.id?name(e.id):'카드';
   switch(e.e){
     case 'statusFire':return e.name==='켄드제압'?p+' 켄드제압 발동':null;
-    case 'handFx':return e.p===0&&e.fromLv!=null&&e.toLv!=null?'내 핸드 '+card()+' 레벨 '+e.fromLv+' → '+e.toLv:null;
+    case 'controlSkip':
+      if(e.p!==0)return null;
+      return '컨트롤카드 · '+(e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':card()+' 비용 '+e.toCost+' · 최소 2소울 제한');
+    case 'handFx':
+      if(e.p===0&&e.skill==='컨트롤카드')return '컨트롤카드 · '+card()+' 소울 '+e.fromCost+' → '+e.toCost;
+      return e.p===0&&e.fromLv!=null&&e.toLv!=null?'내 핸드 '+card()+' 레벨 '+e.fromLv+' → '+e.toLv:null;
     case 'opening':return p+' 시작 핸드 '+e.n+'장';
     case 'turn':return e.turn+'턴 시작 · '+who(e.attacker)+' 공격';
     case 'phase':return phaseNames[e.phase]||null;
