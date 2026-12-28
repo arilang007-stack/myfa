@@ -437,7 +437,7 @@ export function productionKinds(S, P) {
   return colors.size || Number(neutral);
 }
 
-const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
+export const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
 
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
@@ -3786,7 +3786,7 @@ function selfGrant(fx, eid) {
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 필드 유닛의 일반 유소울은 NCS 포함, 무소울은 현재 유지비,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => upkeepOf(c.S,u);
-function fieldSoulBase(S,u){
+export function fieldSoulBase(S,u){
   const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
   return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
 }

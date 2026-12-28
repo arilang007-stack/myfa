@@ -47,6 +47,43 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
 const {valueOverlay,skillOverlay,battleEffect,handCostBadge,soulColumn}=await import('./app.js');
 assert.deepEqual(soulColumn({ncs:1,up:3}).children.map(e=>e.textContent),['N','','','']);
+{
+  const {liveSoulMarks}=await import('../../engine/game.js');
+  const cards=JSON.parse(await readFile(new URL('../../engine/data/cards.json',import.meta.url),'utf8'));
+  const S={cards};
+  let reduced=0,fields=0;
+  for(const [id,d] of Object.entries(cards)){
+    const {t=0,a={}}=d.cost||{};
+    assert.equal(liveSoulMarks(S,{id}),null,id);
+    function check(m,total,attrs){
+      assert.equal(m.total,total,id);
+      const colors=Object.entries(attrs).filter(([,n])=>n>0);
+      assert.deepEqual(m.colors,colors,id);
+      const colored=colors.reduce((sum,[,n])=>sum+n,0);
+      assert.equal(m.ncs+m.up,Math.max(0,total-colored),id);
+      assert.ok(m.cover>=t,id);
+      const col=soulColumn(m);
+      assert.equal(col.dataset.total,String(total),id);
+      const keys=col.children.filter(e=>e.dataset.soul).map(e=>e.dataset.soul);
+      const compact=Math.max(total,colored)>9;
+      assert.deepEqual(keys,[...colors,['NCS',m.ncs],['무',m.up]].flatMap(([k,n])=>Array(compact&&n?1:n).fill(k)),id);
+    }
+    check(liveSoulMarks(S,{id,costAdd:1}),t+1,a);
+    if(t>0){
+      const next={...a};
+      if(Object.values(a).reduce((s,n)=>s+n,0)>=t)next[Object.keys(a).find(k=>a[k]>0)]--;
+      check(liveSoulMarks(S,{id,costOv:{t:t-1,a:next}}),t-1,next);
+      reduced++;
+    }
+    if(d.t==='U'){
+      const u={kind:'U',card:{id},lv:t+1,soulOv:{a:{물:1},t:t+1}};
+      check(liveSoulMarks(S,u.card,u),t+1,{물:1});
+      fields++;
+    }
+  }
+  console.log('Soul overlay cards',Object.keys(cards).length,'reductions',reduced,'field units',fields);
+}
+
 const skills=skillOverlay({skills:{attack:'디바이드어택',defense:'기선제압'}});
 assert.deepEqual(skills.children.map(e=>[e.dataset.skill,e.textContent,e['aria-label']]),[['attack','공디바이드어택','공격 기술: 디바이드어택'],['defense','방기선제압','방어 기술: 기선제압']]);
 assert.equal(skillOverlay({skills:null}),null);

@@ -9,10 +9,12 @@ export function cardArtId(cards,id){
 }
 
 // Cost is read from the same engine function used by legalActions and pay.
+import { handUnitUpkeep } from '../../engine/effects.js';
 import { costOf } from '../../engine/game.js';
 export function changedHandCost(S,c){
-  if(!c||!S.cards[c.id]?.cost)return null;
-  const printed=S.cards[c.id].cost,actual=costOf(S,c);
+  if(!c||!S.cards[c.id])return null;
+  const printed=S.cards[c.id].cost||{t:0,a:{}},actual=costOf(S,c);
+  if(!actual)return null;
   const colors=Object.entries(actual.a||{}).filter(([,n])=>n>0);
   const original=Object.entries(printed.a||{}).filter(([,n])=>n>0);
   if(actual.t===printed.t&&colors.length===original.length&&colors.every(([k,n])=>printed.a[k]===n))return null;
@@ -22,10 +24,10 @@ export function changedHandCost(S,c){
 // NCS is the neutral part left after upkeep and required colors, including
 // conversions that leave both total cost and required colors unchanged.
 export function handUpkeepLabel(S,c){
-  if(!c?.hup)return '';
+  if(!c?.hup&&!c?.episodeUp)return '';
   const d=S.cards[c.id];
   if(d?.t!=='U'&&d?.t!=='E')return '';
-  const up=Math.max(0,(d.up||0)+c.hup);
+  const up=handUnitUpkeep(S,c);
   const cost=costOf(S,c),colored=Object.values(cost?.a||{}).reduce((sum,n)=>sum+n,0);
   const ncs=d.t==='U'?Math.max(0,(cost?.t||0)-colored-up):0;
   return '유지비 '+(d.up||0)+'→'+up+(ncs?' · NCS '+ncs:'');

@@ -7,7 +7,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -226,12 +226,25 @@ export function stat(u, k, flips = u.flips) {
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
-// Only replace printed circles when a neutral unit's upkeep actually changed.
-export function neutralMarks(S,c,up,lv){
+// Snapshot only the public cost, never the underlying card instance. Color
+// requirements and total payment are independent constraints in canPay().
+export function liveSoulMarks(S,c,u=null){
   const d=S?.cards[c?.id];
-  if(d?.t!=='U'||!['없음','무'].includes(d.at)||up===d.up||lv!==d.lv||
-     !Number.isInteger(lv)||lv<1||lv>10||up<0||up>lv)return null;
-  return {ncs:lv-up,up};
+  if(!d)return null;
+  const field=u?.kind==='U', printed=S.cards[u?.artId||d.img]||d;
+  const cost=field?fieldSoulBase(S,u):costOf(S,c);
+  if(!cost)return null;
+  const total=Math.max(0,field?u.lv:cost.t);
+  const upkeep=field?upkeepOf(S,u):handUnitUpkeep(S,c);
+  const colors=Object.entries(cost.a||{}).filter(([,n])=>n>0);
+  const base=printed.cost||{a:{},t:0};
+  if(total===base.t&&upkeep===(printed.up||0)&&colors.every(([k,n])=>base.a[k]===n)
+    &&Object.entries(base.a).every(([k,n])=>!n||cost.a?.[k]===n))return null;
+  const colored=colors.reduce((s,[,n])=>s+n,0);
+  const blank=Math.max(0,total-colored);
+  const ncs=d.t==='U'?Math.max(0,blank-upkeep):
+    (colored===0&&Object.values(base.a).some(n=>n>0)?blank:0);
+  return {total,colors,ncs,up:blank-ncs,upkeep,cover:Math.max(base.t,Object.values(base.a).reduce((s,n)=>s+n,0))};
 }
 export function publicUnitDisplay(u,S) {
   if(u?.kind!=='U')return null;
@@ -249,7 +262,7 @@ export function publicUnitDisplay(u,S) {
     const up=upkeepOf(S,u);
     if(up!==(printed.up||0))changes.push('유지비 '+up);
   }
-  return {stats,statuses,skills,...(printed&&{neutral:neutralMarks(S,u.card,upkeepOf(S,u),u.lv)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  return {stats,statuses,skills,...(printed&&{souls:liveSoulMarks(S,u.card,u)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
@@ -259,11 +272,11 @@ function publicReplayBoard(S){
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
       if(P.i===1&&u.kind!=='U'&&u.publicResult!==true)return {kind:'hidden',engineSlot};
-      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),item:u.item?.id||null};
+      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)})};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
     return {p:P.i,field,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
-      owner:e.owner,id:e.owner===0||e.open===true?e.card.id:null
+      owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card)}:{id:null})
     })))};
   });
 }

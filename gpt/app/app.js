@@ -1,12 +1,12 @@
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, neutralMarks } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-live56';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-live56';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel } from './card_display.js?v=20261229-souls57';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-souls57';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -116,7 +116,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-live56',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-souls57',engineSourceCommit:'044cbbe495313802189586942429aac9ab51467a'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -248,25 +248,38 @@ export function skillOverlay(view){
   }
   return panel;
 }
-export function soulColumn(marks){
-  if(!marks)return null;
+export function soulColumn({colors=[],ncs=0,up=0,total=ncs+up,cover=0}){
   const col=mk('span','live-souls');
-  col.setAttribute('aria-label','NCS '+marks.ncs+' · 유지비 '+marks.up);
-  for(let i=0;i<marks.ncs+marks.up;i++)put(col,mk('span',i<marks.ncs?'ncs-orb':'up-orb',i<marks.ncs?'N':''));
+  const labels=colors.map(([k,n])=>k+' '+n);
+  if(ncs)labels.push('NCS '+ncs);
+  if(up)labels.push('무소울 '+up);
+  col.setAttribute('aria-label',['총 '+total,...labels].join(' · '));
+  const count=colors.reduce((s,[,n])=>s+n,ncs+up);
+  const compressed=count>9;
+  const add=(key,n,cls,text)=>{
+    for(let i=0;i<(compressed?Math.min(n,1):n);i++){
+      const orb=mk('span',cls,text);orb.dataset.soul=key;put(col,orb);
+      if(compressed)put(col,mk('b','orb-count',n));
+    }
+  };
+  for(const [k,n] of colors)add(k,n,'color-orb','');
+  add('NCS',ncs,'ncs-orb','N');add('무',up,'up-orb','');
+  if(!count||count!==total||compressed)put(col,mk('b','orb-total',total));
+  col.dataset.total=String(total);
+  col.setAttribute('style','--cover:'+Math.min(10,Math.max(1,cover,count))+';--rows:'+Math.max(9,col.childElementCount));
   return col;
 }
-function handFace(c,cls){
-  const d=S.cards[c.id],cost=d?.cost&&changedHandCost(S,c);
-  const marks=c.hup&&!cost?neutralMarks(S,c,Math.max(0,(d.up||0)+c.hup),c.lvOv??d.lv):null;
+function costFace(c,cls,marks=liveSoulMarks(S,c)){
   if(!marks)return img(c.id,cls);
-  const frame=mk('span','card-face hand-face');
-  put(frame,img(c.id,cls),mk('span','art-fallback',name(c.id)),soulColumn(marks));
+  const frame=mk('span','card-face hand-face '+cls+'-frame');
+  const art=img(c.id,cls);art.loading='eager';
+  put(frame,art,mk('span','art-fallback',name(c.id)),soulColumn(marks));
   return frame;
 }
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   put(frame,img(view.artId||c.id,cls),mk('span','art-fallback',name(c.id)),valueOverlay(view));
-  if(view.neutral)put(frame,soulColumn(view.neutral));
+  if(view.souls)put(frame,soulColumn(view.souls));
   const skills=skillOverlay(view);if(skills)put(frame,skills);
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
@@ -312,7 +325,7 @@ function openCardZoom(c,view,cost,change) {
   const dialog=$('card-zoom');
   if(!dialog||dialog.open)return;
   $('card-zoom-title').textContent=name(c.id);
-  const image=view?overlayFace(c,view,'zoom-image'):handFace(c,'zoom-image');
+  const image=view?overlayFace(c,view,'zoom-image'):costFace(c,'zoom-image');
   if(cost||change){const wrapper=mk('div','zoom-cost-view');put(wrapper,image);if(cost)put(wrapper,handCostBadge(cost,true));if(change)put(wrapper,mk("span","hand-cost-badge expanded",change));$('card-zoom-body').replaceChildren(wrapper);}
   else $('card-zoom-body').replaceChildren(image);
   dialog.showModal();
@@ -328,7 +341,7 @@ function openDetail(ref) {
     const change=ref.zone==='hand'?handChanges(c):'';
     const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
-    put(zoom,view?overlayFace(c,view,'detail-image'):handFace(c,'detail-image'));
+    put(zoom,view?overlayFace(c,view,'detail-image'):costFace(c,'detail-image'));
     put(body,zoom);
     if(cost)put(body,handCostBadge(cost,true));
     if(change)put(body,mk('span','hand-cost-badge expanded',change));
@@ -393,7 +406,7 @@ function cardTile(ref,c,u=null) {
   // visible only when art is absent; full information remains in the inspector.
   const view=unitDisplay(u,S);
   if(view)put(p,overlayFace(c,view));
-  else put(p,ref.zone==='hand'?handFace(c,'art'):img(c.id,'art'),mk('span','art-fallback',name(c.id)));
+  else put(p,costFace(c,'art'),mk('span','art-fallback',name(c.id)));
   if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);const change=handChanges(c);if(change)put(p,mk('span','hand-cost-badge',change));}
   return p;
 }
@@ -405,7 +418,7 @@ function terrainTile(p,i,c){
   bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>openDetail(ref)});
   b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
-  const art=img(c.id,'terrain-art');art.loading='eager';
+  const art=costFace(c,'terrain-art');art.loading='eager';
   put(b,art,mk('span','terrain-name',name(c.id)));
   const badges=mk('span','terrain-souls');
   for(const [key,n] of Object.entries(pr?.a||{}))if(n){
@@ -421,7 +434,7 @@ function enchantTile(p,i,j,e){
   bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
   b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
   b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(e.card.id):'비공개 인챈트')+' 카드 정보');
-  if(visible){const art=img(e.card.id,'enchant-art');art.loading='eager';put(b,art,mk('span','enchant-name',name(e.card.id)));}
+  if(visible){const art=costFace(e.card,'enchant-art');art.loading='eager';put(b,art,mk('span','enchant-name',name(e.card.id)));}
   else put(b,mk('span','back enchant-back','◆'));
   return b;
 }
@@ -473,7 +486,7 @@ function side(i) {
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
     if(u?.kind==='U'&&u.item){
       const item=mk('button','attached-item');item.type='button';item.setAttribute('aria-label',name(u.item.id)+' 장착 카드 정보');
-      put(item,img(u.item.id,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
+      put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
     }
     const ench=P.ench[j]||[];
     if(ench.length){
@@ -632,10 +645,10 @@ function showReplayBoard(board){
         tile.dataset.zone='field';tile.dataset.index=j;tile.dataset.player=P.p;
         if(u){
           tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';
-          put(tile,u.view?overlayFace({id:u.id},u.view):img(u.id,'art'));
+          put(tile,u.view?overlayFace({id:u.id},u.view):costFace({id:u.id},'art',u.souls));
         }else put(tile,mk('span','',j+1));
         put(cell,tile);
-        if(u?.item){const item=mk('div','attached-item');put(item,img(u.item,'item-art'),mk('span','',name(u.item)));put(cell,item);}
+        if(u?.item){const item=mk('div','attached-item');put(item,costFace({id:u.item},'item-art',u.itemSouls),mk('span','',name(u.item)));put(cell,item);}
       }
       const ench=P.ench[j]||[];
       if(ench.length){
@@ -643,7 +656,7 @@ function showReplayBoard(board){
         put(stack,mk('span','enchant',(j+1)+'번 · 인챈트 '+ench.length));
         for(const e of ench){
           const tile=mk('div','enchant-card'+(e.id?'':' enchant-hidden'));
-          if(e.id)put(tile,img(e.id,'enchant-art'),mk('span','enchant-name',name(e.id)));
+          if(e.id)put(tile,costFace({id:e.id},'enchant-art',e.souls),mk('span','enchant-name',name(e.id)));
           else put(tile,mk('span','back enchant-back','◆'));
           put(cards,tile);
         }
@@ -675,7 +688,7 @@ function hideReplay(){
   if(stage){stage.hidden=true;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
   delete $('battle').dataset.replaying;
 }
-function replayCard(v,snapshot){
+function replayCard(v,snapshot,marks){
   const card=mk('div','replay-card');card.dataset.player=v.p;card.dataset.action=v.action||'';
   put(card,mk('p','replay-seat',who(v.p)+(v.slot!=null?' · '+(v.slot+1)+'번':'')));
   if(v.id){
@@ -683,7 +696,7 @@ function replayCard(v,snapshot){
       const delta=v.previous?.[i]!=null?v.stats[i]-v.previous[i]:0;
       return {key,value:v.stats[i],tone:delta>0?'up':delta<0?'down':'same',delta};
     }),statuses:[]}:null);
-    const art=view?overlayFace({id:v.id},view,'replay-art'):img(v.id,'replay-art');
+    const art=view?overlayFace({id:v.id},view,'replay-art'):costFace({id:v.id},'replay-art',marks);
     put(card,art,mk('strong','',name(v.id)));
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
   if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
@@ -777,10 +790,10 @@ async function returnPair(actors,next){
 async function playReplay(events,id){
   closeCardZoom();if($('detail').open)$('detail').close();
   const stage=$('combat-replay');skipReplay=false;replaying=true;
-  const frames=replayFrames(events,S.cards);
+  const frames=replayFrames(events,S.cards,localHands);
   if(!frames.length){replaying=false;return;}
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
-  let previous=new Set(),spellBoard=null;
+  let previous=new Set(),spellBoard=null,previousBoard=null;
   available=[];
   try{
     for(const [index,f] of frames.entries()){
@@ -801,10 +814,16 @@ async function playReplay(events,id){
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
         const key=[v.p,v.key??v.slot,v.id].join(':');
-        const snapshot=v.key!=null&&f.board?.[v.p]?.field.find(u=>u?.key===v.key&&u.id===v.id)?.view;
+        // A destroyed card has already left the current public board.
+        const board=v.action==='destroy'?previousBoard:f.board;
+        const slot=board?.[v.p]?.field.find(u=>u&&u.engineSlot===v.slot);
+        const shown=v.key!=null?board?.[v.p]?.field.find(u=>u?.key===v.key&&u.id===v.id):
+          slot?.id===v.id?slot:null;
+        const enchant=v.field!=null?board?.[v.field]?.ench?.[v.slot]?.find(e=>e.id===v.id&&e.owner===v.p):null;
+        const marks=shown?.souls??enchant?.souls??(slot?.item===v.id?slot?.itemSouls:null);
         const {origin,dim}=v.action==='destroy'?{}:replaySource(v);
         const el=mk('div','replay-actor');el.dataset.player=v.p;
-        const face=replayCard(v,snapshot);
+        const face=replayCard(v,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
         return {el,key,v,origin,oldRect:oldOrigins.get(v)};
@@ -822,6 +841,7 @@ async function playReplay(events,id){
         el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.65},{transform:'none',opacity:1}],
           {duration:Math.min(360,f.ms*.48)/replaySpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
       }
+      previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
       await pauseReplay(duration/replaySpeed);

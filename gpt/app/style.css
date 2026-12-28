@@ -665,9 +665,24 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   #battle[data-replaying] #combat-replay .replay-coins .coin{height:min(6.7dvh,5.5vw);width:min(6.7dvh,5.5vw)}
 }
 
-/* Printed neutral soul column, aligned to the 284 x 404 card image. */
-.live-souls{position:absolute;left:.65%;top:22.3%;width:6.3%;display:grid;grid-auto-rows:9.25cqw;background:#100e12;pointer-events:none;place-items:center;z-index:2}
-.live-souls>span{box-sizing:border-box;width:4.9cqw;aspect-ratio:1;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:white;font:700 3.6cqw/1 sans-serif}
-.live-souls .ncs-orb{background:#176176;color:#fff;border-color:#9cf9ff}
-#battle #mine .hand .hand-face .art{display:block;width:100%;height:auto;aspect-ratio:100/142}
-#battle[data-card-size="compact"] #mine .hand .hand-face{width:min(100%,40px)}
+/* Cover the old and current print positions, even when the last orb disappears. */
+.live-souls{position:absolute;inset:19.6% auto auto 0;width:8.4%;height:min(78%,calc(5.4% + var(--cover)*6.62%));box-sizing:border-box;padding-top:2.7%;background:linear-gradient(90deg,#100d13,#090910 76%,#24202a);display:grid;grid-auto-rows:calc(83cqw / var(--rows));justify-items:center;align-items:center;align-content:start;pointer-events:none;z-index:3;line-height:1;border-radius:0 1cqw 1cqw 0}
+.live-souls>span{box-sizing:border-box;width:min(6cqw,calc(76cqw / var(--rows)));aspect-ratio:1;border:max(.3px,.42cqw) solid #fff;border-radius:50%;display:grid;place-items:center;color:white;font:800 4cqw/1 system-ui}
+.live-souls .up-orb{background:radial-gradient(circle at 33% 26%,#f6f6f6,#888 45%,#282828 90%)}
+.live-souls .ncs-orb{background:#176176;border-color:#acffff}
+.live-souls .color-orb{background:radial-gradient(circle at 33% 26%,white 1%,var(--orb) 43%,#09070b 95%);border-color:var(--orb)}
+.live-souls [data-soul="불"]{--orb:#f33d26}
+.live-souls [data-soul="물"]{--orb:#349fff}
+.live-souls [data-soul="숲"]{--orb:#3bbe52}
+.live-souls [data-soul="금속"]{--orb:#b1c3ce}
+.live-souls [data-soul="대지"]{--orb:#bb792f}
+.live-souls [data-soul="암흑"]{--orb:#aa4def}
+.live-souls [data-soul="빛"]{--orb:#ffe046}
+.live-souls b{font:800 4.5cqw/1 system-ui;color:#fff}
+.live-souls .orb-total{position:absolute;top:0;left:100%;padding:1cqw;background:#111a;border-radius:1cqw}
+#battle #mine .hand .hand-face .art,#battle .field .hand-face .art{display:block;width:100%;height:auto;aspect-ratio:100/142;max-height:none}
+#battle[data-card-size="compact"] .side .art-frame{width:min(100%,40px)}
+#battle .attached-item .item-art-frame,#battle .terrain-art-frame,#battle .enchant-art-frame{display:block;width:20px;aspect-ratio:100/142;flex:none;margin:auto;overflow:visible}
+#battle .side .hand-face :is(.terrain-art,.item-art,.enchant-art),#combat-replay .replay-art-frame .replay-art{width:100%;height:auto;display:block;aspect-ratio:100/142}
+.hand-face .art-fallback{display:none}
+.card-face:has(>img[hidden])>.live-souls{display:none}

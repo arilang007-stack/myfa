@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {newGame,hooks,act,legalActions,costOf,neutralMarks} from '../../engine/game.js';
+import {newGame,hooks,act,legalActions,costOf,liveSoulMarks} from '../../engine/game.js';
 import {runEffects,customApi} from '../../engine/effects.js';
 import {chooseAction} from '../ai_levels.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
@@ -45,7 +45,19 @@ for(const [id,last,bonus] of [['L00217','L00217',1],['L00007','L00007',1],['L000
 {
  const {S,p,c}=fresh();p.hand=[c('U08206'),c('U07564'),c('M02955'),c('U06295'),null,null];
  act(S,legalActions(S).find(a=>a.t==='summon'&&a.h===0));
- for(let i=0;i<4;i++)end(S);
+ const totals=[];
+ for(let i=0;i<4;i++){
+   act(S,{t:'ready'});
+   const hands=new WeakMap();
+   const events=act(S,{t:'ready'},{captureReplay:true,onLocalHand:(b,h)=>hands.set(b,h)});
+   for(const frame of replayFrames(events,S.cards,hands).filter(f=>f.kind==='handFx')){
+     const card=hands.get(frame.board)[1];
+     if(card?.id==='U07564')totals.push(liveSoulMarks(S,card).total);
+   }
+ }
+ assert.deepEqual(totals,[7,6,5]);
+ assert.equal(liveSoulMarks(S,p.hand[1]).ncs,0);
+ assert.equal(handUpkeepLabel(S,{id:"U07564",episodeBack:{},episodeUp:2,costOv:{a:{},t:6}}),"유지비 5→3 · NCS 3");
  const changes=S.log.filter(e=>e.e==='handFx'&&e.id==='U07564').map(e=>e.toLv);
  assert.deepEqual(changes,[7,6,5]);assert.equal(p.hand[1].costOv.t,5);
  assert.ok(!p.hand[2].lvOv&&!p.hand[3].lvOv);
@@ -131,11 +143,12 @@ for(const [attacker,target,ap,expected] of [
    const notice=frames.find(f=>f.kind==='handFx');
    assert.ok(notice.info.includes(ap?(target==='tint'?'물 +1':'NCS +1'):'AP 1 미만'));
    assert.equal(snapshots.get(notice.board)[2].hup,first.hup);
-   if(target==='U07703'&&ap)assert.deepEqual(neutralMarks(S,seen,3,4),{ncs:1,up:3});
+   if(target==='U07703'&&ap)assert.deepEqual(liveSoulMarks(S,seen),{total:4,colors:[],ncs:1,up:3,upkeep:3,cover:4});
  }else{
    const control=frames.find(f=>f.kind===(ap?'handFx':'controlSkip'));
    assert.ok(control);assert.equal(costOf(S,snapshots.get(control.board)[2]).t,ap?2:3);
    assert.equal(costOf(S,seen).t,ap?2:3);
+   assert.equal(liveSoulMarks(S,seen)?.total??3,ap?2:3);
  }
  first.hup=100;assert.equal(handUpkeepLabel(S,seen),expected);
 }

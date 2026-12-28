@@ -27,7 +27,7 @@ export function discoveryText(e,definitions){
     '유지비 '+e.fromUp+'→'+e.toUp+' · '+e.color+' +1';
   return ['신천지발견',target,result].filter(Boolean).join(' · ');
 }
-export function replayFrames(events,definitions) {
+export function replayFrames(events,definitions,localHands) {
   const output=[];let previousPair=[];
   for(const e of events){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
@@ -100,6 +100,17 @@ export function replayFrames(events,definitions) {
     }
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
     output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
+  }
+  // Local hand changes after combat belong to the same board. Group one
+  // soul-cost step into one update even if it modifies all six cards.
+  if(localHands){
+    const boundary=events.findIndex(e=>e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase));
+    const changes=boundary<0?[]:events.slice(boundary).filter(e=>e.e==='handFx'&&e.p===0&&e.fromLv!==e.toLv&&localHands.has(e.board));
+    if(changes.length){
+      const last=changes.at(-1),first=changes[0];
+      const info=(definitions[first.id]?.n||'핸드 카드')+' · Lv '+first.fromLv+' → '+first.toLv+(changes.length>1?' 외 '+(changes.length-1)+'장':'');
+      output.push({title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700});
+    }
   }
   return output;
 }
