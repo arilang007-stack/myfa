@@ -3,7 +3,7 @@ import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction } from '../../engine/game.js';
-import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
+import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
@@ -65,7 +65,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-cast63'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-visual64'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -247,17 +247,20 @@ export function valueOverlay(view) {
   }
   return values;
 }
-export function skillOverlay(view){
+export function skillOverlay(view,printed=null){
   if(!view.skills)return null;
   const panel=mk('span','unit-skills');
   for(const [side,label,skill] of [['attack','공',view.skills.attack],['defense','방',view.skills.defense]]){
+    if(!skill||skill===printed?.[side])continue;
+    // The status strip already explains a sealed skill.
+    if(skill==='봉쇄'&&view.statuses?.some(s=>['망각','봉인','기술 봉쇄'].includes(s.name)))continue;
     const row=mk('span','unit-skill '+side);
     row.dataset.skill=side;
     row.setAttribute('title',(side==='attack'?'공격':'방어')+' 기술: '+skill);
     row.setAttribute('aria-label',(side==='attack'?'공격':'방어')+' 기술: '+skill);
     put(row,mk('span','unit-skill-role',label),mk('span','unit-skill-name',skill));put(panel,row);
   }
-  return panel;
+  return panel.childElementCount?panel:null;
 }
 export function soulColumn({colors=[],ncs=0,up=0,total=ncs+up,cover=0}){
   const col=mk('span','live-souls');
@@ -285,12 +288,13 @@ function attachSouls(frame,art,id,marks){
   put(frame,column);
   blendSouls(art,column,S.cards[cardArtId(S.cards,id)]||S.cards[id]);
 }
-function costFace(c,cls,marks=liveSoulMarks(S,c)){
-  if(!marks)return img(c.id,cls);
+function costFace(c,cls,marks=liveSoulMarks(S,c),note=''){
+  if(!marks&&!note)return img(c.id,cls);
   const frame=mk('span','card-face hand-face '+cls+'-frame');
   const art=img(c.id,cls);art.loading='eager';
   put(frame,art,mk('span','art-fallback',name(c.id)));
-  attachSouls(frame,art,c.id,marks);
+  if(marks)attachSouls(frame,art,c.id,marks);
+  if(note)put(frame,mk('span','unit-changes',note));
   return frame;
 }
 function overlayFace(c,view,cls='art') {
@@ -298,7 +302,10 @@ function overlayFace(c,view,cls='art') {
   const art=img(view.artId||c.id,cls);
   put(frame,art,mk('span','art-fallback',name(c.id)),valueOverlay(view));
   if(view.souls)attachSouls(frame,art,view.artId||c.id,view.souls);
-  const skills=skillOverlay(view);if(skills)put(frame,skills);
+  const printedId=view.artId||cardArtId(S.cards,c.id)||c.id;
+  const printedSkills=view.skills&&S.cards[printedId]?.t==='U'
+    ?publicSkillNames(S,{kind:'U',card:{id:printedId}}):null;
+  const skills=skillOverlay(view,printedSkills);if(skills)put(frame,skills);
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
   if(view.kills!=null){
@@ -306,13 +313,22 @@ function overlayFace(c,view,cls='art') {
     kill.setAttribute('aria-label','킬 수 '+view.kills);
     kill.setAttribute('title','이 유닛의 킬 수 '+view.kills);put(frame,kill);
   }
-  if(view.hasUp)put(badges,mk('span','unit-badge gain','▲'));
-  if(view.hasDown)put(badges,mk('span','unit-badge loss','▼'));
   for(const state of view.statuses||[]){
-    const b=mk('span','unit-badge state',state.name+(state.left?' '+state.left:''));
-    b.setAttribute('title',state.name+(state.left?' · 남은 '+state.left+'턴':''));put(badges,b);
+    const b=mk('span','unit-badge state');
+    const label=state.name+(state.left?' · 남은 '+state.left+'턴':'');
+    b.setAttribute('title',label);b.setAttribute('aria-label',label);
+    put(b,mk('span','state-name',state.name));
+    if(state.left)put(b,mk('span','state-turns',state.left+'턴'));
+    put(badges,b);
   }
-  if(badges.childElementCount)put(frame,badges);
+  if(badges.childElementCount){
+    const all=view.statuses||[];
+    if(all.length>2&&(cls==='art'||cls==='replay-art')){
+      // Keep the miniature card legible; the inspector lists every state.
+      badges.replaceChildren(...Array.from(badges.children).slice(0,1),mk('span','unit-badge state-more','외 '+(all.length-1)+'개'));
+    }
+    put(frame,badges);
+  }
   return frame;
 }
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.
@@ -330,11 +346,11 @@ function closeCardZoom() {
   if(dialog?.open)dialog.close();
   $('card-zoom-body')?.replaceChildren();
 }
-function handChanges(c){
+function handChanges(c,compact=false){
   const d=S.cards[c.id],labels=[];
   const upkeep=handUpkeepLabel(S,c);
-  if(upkeep)labels.push(upkeep);
-  if(c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
+  if(!compact&&upkeep)labels.push(upkeep);
+  if(!compact&&c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
   if(c.tmOv&&c.tmOv!==d.tm)labels.push('발동 '+c.tmOv);
   if(c.prodOv&&d.t==='L')labels.push('생산 '+costText(terrainProduction(S,c)));
   if(c.keepOv!=null&&c.keepOv!==Number(d.keep))labels.push('지속 '+c.keepOv+'턴');
@@ -379,6 +395,12 @@ function openDetail(ref) {
       const skillInfo=mk('div','detail-skill-info');
       put(skillInfo,mk('p','detail-note','공격 기술: '+view.skills.attack),mk('p','detail-note','방어 기술: '+view.skills.defense));put(box,skillInfo);
     }
+    if(view?.statuses?.length){
+      const states=mk('div','detail-state-info');
+      put(states,mk('h3','detail-note-heading','현재 상태'));
+      for(const st of view.statuses)put(states,mk('p','detail-note',st.name+(st.left?' · 남은 '+st.left+'턴':'')));
+      put(box,states);
+    }
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
     // unit overlay contains current stats, statuses and kill count.
@@ -422,15 +444,15 @@ function cardTile(ref,c,u=null) {
   }
   p.dataset.zone=ref.zone;p.dataset.index=ref.i;p.dataset.player=ref.p;
   if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
-  p.setAttribute('aria-label',name(c.id)+' 카드 정보');
+  p.setAttribute('aria-label',name(c.id)+' 카드 정보'+(p.className.includes('can-act')?' · 사용 가능':''));
   p.dataset.cardType=S.cards[c.id]?.t||'';
   if(ref.zone==='field'){p.dataset.publicCard=c.id;p.dataset.publicKey=String(c.k);}
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
   const view=cardView(ref,c,u);
-  if(view)put(p,overlayFace(c,view));
-  else put(p,costFace(c,'art'),mk('span','art-fallback',name(c.id)));
-  if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);const change=handChanges(c);if(change)put(p,mk('span','hand-cost-badge',change));}
+  const note=ref.zone==='hand'&&ref.p===0?handChanges(c,true):'';
+  if(view)put(p,overlayFace(c,note?{...view,changes:[...(view.changes||[]),note]}:view));
+  else put(p,costFace(c,'art',undefined,note),mk('span','art-fallback',name(c.id)));
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}

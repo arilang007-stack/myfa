@@ -49,7 +49,22 @@ window.runSkillFixture=()=>{
  openDetail({p:0,zone:'field',i:0});const detail=$('detail-body').textContent;$('detail').close();
  showReplayBoard(es.find(e=>e.board?.[0].field[0]?.view?.skills).board);const replay=pair('mine');
  P.grave.push(u.item);delete u.item;delete u.gsk;u.mods=u.mods.filter(m=>m.until!=='equip');render();
- return {mine,enemy,detail,replay,removed:pair('mine')};
+ const removed=pair('mine');
+ P.field.fill(null);
+ const ancient=hooks(S).summon(P,'U07335',0,{});
+ hooks(S).equip(ancient,'I01047');
+ ancient.st=[{name:'켄드제압',left:2},{name:'수면',left:1}];
+ render();
+ const ancientPair=pair('mine');
+ const tile=$('mine').children.find(x=>x.className==='field').children[0].children[0];
+ const face=tile.children.find(x=>x.className.startsWith('card-face'));
+ const state=face.children.find(x=>x.className==='unit-badges').children.map(x=>x['aria-label']);
+ openDetail({p:0,zone:'field',i:0});
+ const ancientDetail=$('detail-body').textContent;
+ $('detail').close();
+ delete ancient.item;delete ancient.gsk;ancient.st=[];render();
+ const restored=pair('mine');
+ return {mine,enemy,detail,replay,removed,ancientPair,state,ancientDetail,restored};
 }
 `);
  await import(fixture.href);for(let i=0;nodes.start.disabled&&i<500;i++)await delay(10);assert.equal(nodes.start.disabled,false);
@@ -58,5 +73,10 @@ window.runSkillFixture=()=>{
  assert.deepEqual(r.enemy,['공격 기술: 기술봉쇄','방어 기술: 자이언트킬링']);
  assert.match(r.detail,/공격 기술: 디바이드어택/);assert.match(r.detail,/방어 기술: 기선제압/);
  assert.deepEqual(r.replay,r.mine);assert.deepEqual(r.removed,[]);
+ assert.deepEqual(r.ancientPair,['공격 기술: 환상제어']);
+ assert.deepEqual(r.state,['켄드제압 · 남은 2턴','수면 · 남은 1턴']);
+ assert.match(r.ancientDetail,/방어 기술: 일반방어/);
+ assert.match(r.ancientDetail,/켄드제압 · 남은 2턴/);
+ assert.deepEqual(r.restored,[]);
  console.log('both sides, field, details, replay and item removal UI: passed');
 }finally{await unlink(fixture);}

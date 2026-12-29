@@ -39,7 +39,7 @@ assert.match(css,/\.unit-values\{[^}]*width:13\.5%/);
 assert.doesNotMatch(css,/\.unit-values(?:\[data-digits|:not\(\[data-digits)/);
 assert.match(css,/\.unit-kill-marker\{[^}]*left:70%;bottom:2%/);
 assert.match(css,/\.unit-kill-marker\{[^}]*font-size:clamp\(4px,5cqw,10px\)/);
-assert.match(css,/\.unit-badge\{[^}]*font-size:clamp\(5px,6cqw,10px\)/);
+assert.match(css,/\.unit-badge\{[^}]*font-size:clamp\(5px,6\.8cqw,14px\)/);
 // One actual engine kill, not a UI-maintained counter.
 const target=H.summon(S.players[1],'U00581',0,{});
 u.mods.push({s:'ap',d:100,until:'turn'});

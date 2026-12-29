@@ -185,7 +185,7 @@
 /* Landscape foldable: board on the left, controls and history always within reach. */
 .battle-tools{display:grid;gap:5px;align-content:start;min-width:0}
 #battle .field-slot{position:relative;min-width:0}
-#battle .field-slot::before{content:attr(data-slot-number);position:absolute;inset:3px auto auto 3px;z-index:1;background:#101923e8;color:#f2c37f;border-radius:4px;padding:1px 5px;font-size:10px;pointer-events:none}
+#battle .field-slot::before{content:attr(data-slot-number);position:absolute;inset:3px auto auto 3px;z-index:2;background:#101923e8;color:#f2c37f;border-radius:4px;padding:1px 5px;font-size:10px;pointer-events:none}
 #battle .enemy .field{direction:rtl}
 #battle .enemy .field-slot{direction:ltr}
 #battle .attached-item{display:flex;align-items:center;gap:3px;min-height:26px;width:100%;padding:2px;overflow:hidden;font-size:10px;text-align:left}
@@ -388,11 +388,14 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-number[data-digits="5"]{font-size:min(24px,30cqh,19cqw)}
 .unit-number[data-digits="6"]{font-size:min(24px,30cqh,16cqw)}
 .unit-number:not([data-digits="1"]):not([data-digits="2"]):not([data-digits="3"]):not([data-digits="4"]):not([data-digits="5"]):not([data-digits="6"]){font-size:min(24px,30cqh,9cqw)}
-.unit-badges{position:absolute;top:8%;left:9%;right:4%;display:flex;flex-wrap:wrap;align-content:start;gap:1px;max-height:35%;overflow:hidden;pointer-events:none}
-.unit-badge{font-size:clamp(5px,6cqw,10px);font-weight:650;line-height:1.05;max-width:100%;border:1px solid #d0d8e2;border-radius:2px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#343a56;color:#fff}
+/* Status text sits on the lower edge of the illustration, away from the title and stats. */
+.unit-badges{position:absolute;left:11%;right:7%;bottom:36.6%;display:grid;align-content:end;gap:1px;padding:5cqw 2cqw 1.6cqw;background:linear-gradient(0deg,#110d17e8 0%,#110d17b8 45%,transparent 100%);pointer-events:none;z-index:2;line-height:1.15;text-align:left}
+.unit-badge{display:flex;align-items:baseline;gap:1.6cqw;min-width:0;color:#ffedc6;font-size:clamp(5px,6.8cqw,14px);font-weight:700;line-height:1.15;text-shadow:0 1px 2px #000,0 0 2px #000}
+.unit-badge.state::before{content:"";width:1.5cqw;height:1.5cqw;align-self:center;flex:none;background:#f0c474;border-radius:50%;box-shadow:0 0 2px #ffcf78}
+.state-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.state-turns{margin-left:auto;flex:none;color:#ffda94;font-size:.88em;font-variant-numeric:tabular-nums}
+.unit-badge.state-more{font-size:clamp(5px,5.4cqw,11px);color:#e3d7c8;padding-left:3.1cqw}
 .unit-kill-marker{position:absolute;left:70%;bottom:2%;transform:translateX(-50%);z-index:1;color:#ffe6a6;background:#17202bdc;border:1px solid #c5ab6a99;border-radius:3px;padding:1px 2px;font-size:clamp(4px,5cqw,10px);font-weight:650;line-height:1.05;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
-.unit-badge.gain{color:#b6ffb5;background:#1c5436;border-color:#7ce68a}
-.unit-badge.loss{color:#ffc3b5;background:#713232;border-color:#ff977e}
 .detail-face{width:min(100%,30dvh,240px);margin:0 auto 4px}
 #detail .detail-face .detail-image{width:100%;height:auto;aspect-ratio:100/142;max-width:none;max-height:none;margin:0}
 .replay-face{width:min(100%,19.7dvh,180px)}
@@ -507,13 +510,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Allow intentional own terrain dragging; quick swipes retain scroll behavior in drag.js. */
 #mine .terrain-card.drag-source{touch-action:none;cursor:grab}
 
-/* Live attack/defense skill labels. Two independent rows, clear of AP/DP/HP. */
-.unit-skills{position:absolute;top:72%;left:3%;right:17%;display:grid;gap:1px;pointer-events:none;line-height:1.13;z-index:1}
-.unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px;padding:1px 2px;border:1px solid #c5ad7d;border-radius:2px;background:#28201cec;color:#ffe6b0;font-size:clamp(5px,5.3cqw,14px);font-weight:750;white-space:nowrap;min-width:0}
-.unit-skill.defense{background:#142e43ed;border-color:#8eb4dc;color:#d5edff}
-.unit-skill-role{font-size:.86em;opacity:.9}
+/* Only changed skills are printed in the text area, using one neutral ink treatment. */
+.unit-skills{position:absolute;top:72.1%;left:3%;right:17%;display:grid;gap:0;pointer-events:none;line-height:1.16;z-index:1;text-align:left}
+.unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2cqw;padding:.7cqw 1.5cqw;border:0;background:linear-gradient(90deg,#19151af8 0%,#19151af8 88%,#19151ac9);color:#f6e6ca;font-family:inherit;font-size:clamp(5px,7cqw,15px);font-weight:700;white-space:nowrap;min-width:0;text-shadow:0 1px 1px #000}
+.unit-skill-role{color:#d0b795;font-size:.78em;font-weight:600}
 .unit-skill-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.detail-skill-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
+.detail-skill-info,.detail-state-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
 
 /* Original procedural battle effects. Confined to the clash, never blocking controls. */
 #combat-replay .replay-visual{position:relative;isolation:isolate}
@@ -567,7 +569,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #card-zoom-body .zoom-cost-view{width:min(100%,52dvh,420px);display:grid;justify-items:center;gap:4px}
 #card-zoom-body .zoom-cost-view .zoom-image{width:100%;height:auto}
 
-.unit-changes{position:absolute;left:3%;top:60%;max-width:94%;background:#102535f5;color:#ffedba;border:1px solid #a48e65;border-radius:3px;font-weight:700;padding:1px 2px;font-size:clamp(5px,6cqw,16px);line-height:1.08;pointer-events:none}
+.unit-changes{position:absolute;left:11%;right:7%;top:14%;max-width:82%;color:#ffedba;background:linear-gradient(90deg,#17141cc9,transparent);text-shadow:0 1px 2px #000;padding:1cqw 1.5cqw;font-weight:700;font-size:clamp(5px,6cqw,14px);line-height:1.15;pointer-events:none;text-align:left}
 .enchant-live{font-size:13px;text-align:center;color:var(--teal);margin:4px 0}
 #heroes [data-action="hero"]{background:var(--gold);color:#142132;font-weight:700}
 
@@ -639,7 +641,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle[data-replaying] .replay-card[data-player="0"] .replay-coins{left:auto;right:102%;justify-content:end}
 #battle[data-replaying] .replay-stats{white-space:nowrap;line-height:1.1}
 #battle[data-replaying] .battle-fx{--reach:min(7dvh,15vw)}
-#battle[data-replaying] #mine .hand .hand-cost-badge{color:#fff0a6;border-color:#edbf62}
 @media(min-width:640px) and (min-aspect-ratio:4/5){
   #battle[data-replaying] .side .field{width:min(100%,54dvh);justify-self:center}
   #battle[data-replaying] #mine .hand{width:min(100%,68dvh);justify-self:center}
@@ -691,3 +692,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #mine .hand-soul-summary{flex:1;color:#ffe8a8;font-size:clamp(11px,1.55vw,14px);font-weight:700;text-align:center;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
 .live-souls.blended>.orb-total{top:22%;left:16%;background:#151211e6}
 .live-souls.blending{visibility:hidden}
+
+/* Action readiness is an outer rim so it cannot cover the printed image or soul margin. */
+#battle:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected){
+  border-color:#e0fff4;box-shadow:0 0 0 1px #43d8b8,0 0 7px 1px #38cda58c;z-index:1;
+}
+#battle:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected)::after{
+  content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px #a1ffe5;pointer-events:none;border-radius:inherit;z-index:4;
+}
+#battle:not([data-replaying]) #mine .card.can-act:focus-visible{outline:2px solid #fff6c9;outline-offset:2px}

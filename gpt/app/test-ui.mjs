@@ -87,6 +87,10 @@ assert.deepEqual(soulColumn({ncs:1,up:3}).children.map(e=>e.textContent),['N',''
 const skills=skillOverlay({skills:{attack:'디바이드어택',defense:'기선제압'}});
 assert.deepEqual(skills.children.map(e=>[e.dataset.skill,e.textContent,e['aria-label']]),[['attack','공디바이드어택','공격 기술: 디바이드어택'],['defense','방기선제압','방어 기술: 기선제압']]);
 assert.equal(skillOverlay({skills:null}),null);
+const changed=skillOverlay({skills:{attack:'환상제어',defense:'일반방어'}},{attack:'고대의힘',defense:'일반방어'});
+assert.deepEqual(changed.children.map(e=>e['aria-label']),['공격 기술: 환상제어']);
+assert.equal(skillOverlay({skills:{attack:'일반공격',defense:'일반방어'}},{attack:'일반공격',defense:'일반방어'}),null);
+assert.equal(skillOverlay({skills:{attack:'봉쇄',defense:'봉쇄'},statuses:[{name:'망각'}]}),null);
 const hitFx=battleEffect({cards:[{},{}],fx:{type:'hit',source:1,target:0,damage:3,stat:'HP',counter:true}});
 assert.equal(hitFx.dataset.source,1);assert.equal(hitFx.dataset.target,0);
 assert.equal(hitFx.children[2].textContent,'HP −3');
@@ -231,6 +235,8 @@ try {
       for(const card of hand.children.filter(e=>!e.className.includes('empty'))){
         assert.equal(walk(card,e=>e.className==='name'||e.tagName==='SMALL').length,0,'hand printed name or cost duplicated');
         assert.equal(walk(card,e=>e.className==='art').length,1);
+        assert.equal(walk(card,e=>e.className.includes('hand-cost-badge')).length,0);
+        if(card.className.includes('can-act'))assert.match(card['aria-label'],/사용 가능/);
         assert.match(card['aria-label'],/카드 정보/);
       }
       for(const side of [nodes.mine,nodes.enemy]){

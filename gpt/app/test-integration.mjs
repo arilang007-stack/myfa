@@ -104,8 +104,11 @@ window.auditDecks=()=>{
   assert.equal(walk(nodes.enemy,e=>e.tagName==='IMG').length,0);
   assert.match(nodes.shadows.textContent,/소울 부족/);
   assert.match(nodes.mine.textContent,/Lv 3 · 유지비 2/);
-  assert.match(nodes.mine.textContent,/발동 공격/);
-  assert.match(nodes.mine.textContent,/NCS/);
+  assert.equal(walk(first('mine','hand'),e=>e.className.includes('hand-cost-badge')).length,0);
+  assert.ok(walk(first('mine','hand').children[0],e=>e.className==='live-souls').length);
+  assert.match(first('mine','hand').children[1].textContent,/발동 공격/);
+  first('mine','hand').children[1].click();
+  assert.match(nodes['detail-body'].textContent,/발동 공격/);nodes.detail.close();
   action('heroes','hero').click();
   assert.deepEqual(window.auditState().slice(0,3),[0,1,1]);
   assert.equal(action('heroes','hero'),undefined);
