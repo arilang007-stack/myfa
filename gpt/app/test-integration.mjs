@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelectorAll:()=>[]};
@@ -75,22 +75,21 @@ window.auditEnchantRack=()=>{
  const [P,Q]=S.players,c=id=>({id,k:S.uid++});
  P.ench[2]=[{owner:1,card:c('E00788'),open:false,keep:9,up:7,ok:false},{owner:0,card:c('E00788'),open:false,keep:3,up:0,ok:true}];
  render();
- const rack=()=>Array.from($('mine').children).find(el=>el.className==='field').children[2].children.find(el=>el.className==='enchant-stack');
- const live=rack().children[0].children;
+ const rack=()=>Array.from($('mine').children).find(el=>el.className==='field').children[2];
+ const trigger=()=>rack().children.find(el=>el.className==='enchant-trigger');
  const cell=Array.from($('mine').children).find(el=>el.className==='field').children[2];
- const emptyLayout=[cell.dataset.enchantLayout,cell.children[0]['aria-hidden']];
+ const emptyLayout=[cell.dataset.enchantCount,cell.children[0]['aria-hidden'],trigger().textContent];
  testHooks(S).summon(P,'U00089',2,{});
  render();
  const occupied=Array.from($('mine').children).find(el=>el.className==='field').children[2];
- const occupiedLayout=[occupied.dataset.enchantLayout,occupied.children[0].dataset.publicCard];
+ const occupiedLayout=[occupied.dataset.enchantCount,occupied.children[0].dataset.publicCard,trigger().textContent];
  testHooks(S).destroy(P,P.field[2],'effect');
  P.field[2]=null;render();
  window.auditEnchantReplay=()=>{
    S.phase='atk';S.attacker=0;
    const board=recordedAct({t:'ready'},true)[0].board;
    showReplayBoard(board);
-   const top=rack().children[0].children[0];
-   return [rack(),replaySource({field:0,slot:2,id:'E00788'}).origin===top,board[0].ench[2][0]];
+   return [rack(),replaySource({field:0,slot:2,id:'E00788'}).origin===rack(),board[0].ench[2][0]];
  };
  const targets=[];
  for(const side of ['own','foe']){
@@ -101,7 +100,8 @@ window.auditEnchantRack=()=>{
    const cell=Array.from($(dest.field?'enemy':'mine').children).find(el=>el.className==='field').children[dest.slot];
    targets.push(t?.element===cell&&t.ref.zone==='enchant');
  }
- return [live,targets,emptyLayout,occupiedLayout];
+ trigger().click();
+ return [$('enchant-picker-body').children.slice(),targets,emptyLayout,occupiedLayout];
 };
 window.auditProduction=()=>{
  const [P]=S.players,c=id=>({id,k:S.uid++});
@@ -181,9 +181,9 @@ window.auditDecks=()=>{
   assert.equal(nodes['shadow-picker'].open,false);
   assert.deepEqual(window.auditState(),[0,0,1,1]);
   assert.match(nodes.events.textContent,/워터소울/);assert.match(nodes.events.textContent,/봉인부여/);
-  first('enemy','enchant-hidden').click();assert.equal(nodes['detail-title'].textContent,'비공개 인챈트');
+  first('enemy','enchant-trigger').click();assert.equal(nodes['enchant-picker'].open,true);first('enchant-picker-body','enchant-hidden').click();assert.equal(nodes['detail-title'].textContent,'비공개 인챈트');
   assert.doesNotMatch(nodes['detail-body'].textContent,/유지비/);nodes.detail.close();
-  window.auditReveal();first('enemy','enchant-card').click();assert.match(nodes['detail-body'].textContent,/유지비 0/);nodes.detail.close();
+  window.auditReveal();first('enemy','enchant-trigger').click();first('enchant-picker-body','enchant-card').click();assert.match(nodes['detail-body'].textContent,/유지비 0/);nodes.detail.close();
   const hand=first('mine','hand').children[0];
   assert.match(hand.textContent,/킬 3/);assert.match(hand.textContent,/기술 봉쇄/);
   hand.click();assert.match(nodes['detail-body'].textContent,/킬 3/);
@@ -197,7 +197,8 @@ window.auditDecks=()=>{
   const [expected,actual]=window.auditDirect();assert.equal(actual,expected);
  }
  window.auditInit();const [stack,targets,emptyLayout,occupiedLayout]=window.auditEnchantRack();
- assert.deepEqual(emptyLayout,['empty','true']);assert.deepEqual(occupiedLayout,['occupied','U00089']);
+ assert.deepEqual(emptyLayout,['2',undefined,'2']);assert.deepEqual(occupiedLayout,['2','U00089','2']);
+ assert.equal(walk(nodes.mine,e=>e.className.includes('enchant-card')).length,0);
  assert.deepEqual(targets,[true,true]);
  assert.equal(stack.length,2);assert.equal(stack[0].dataset.stack,1);assert.equal(stack[0].dataset.enchantTop,'1');assert.equal(stack[1].dataset.stack,0);
  assert.equal(stack[0].dataset.publicEnchant,'E00788');assert.match(stack[0].textContent,/3/);
@@ -205,8 +206,9 @@ window.auditDecks=()=>{
  stack[0].click();assert.equal(nodes['detail-title'].textContent,'지옥의풍경');nodes.detail.close();
  const [rack,sourceMatched,hidden]=window.auditEnchantReplay();
  assert.equal(sourceMatched,true);assert.deepEqual(hidden,{owner:1,id:null});
- assert.equal(rack.children[0].children[0].dataset.publicEnchant,'E00788');
- assert.equal(rack.children[0].children[1].dataset.publicEnchant,undefined);
+ assert.equal(rack.dataset.enchantCount,'2');
+ assert.equal(rack.children.find(e=>e.className==='enchant-trigger').textContent,'2');
+ assert.equal(walk(rack,e=>e.dataset.publicEnchant!=null).length,0);
  console.log('인챈트 고정 슬롯·겹침 순서·양측 드래그 대상·공개 스냅샷 및 발동 위치 통과');
  window.auditInit();const [landCount,liveLands,replayLands]=window.auditProduction();
  for(const list of [liveLands,replayLands]){

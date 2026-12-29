@@ -15,7 +15,7 @@ class El {
   showModal(){this.open=true;}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -62,7 +62,15 @@ try{
   nodes['start-form'].listeners.submit({preventDefault(){}});
   let placed=0,seenOwn=false,seenHidden=false,seenOpen=false;
   const checkEnchants=()=>{
-    for(const side of ['mine','enemy'])for(const tile of query(nodes[side],'enchant')){
+    for(const side of ['mine','enemy'])for(const trigger of walk(nodes[side],e=>e.className==='enchant-trigger')){
+      assert.equal(walk(trigger,e=>e.tagName==='IMG').length,0);
+      // Only the public counter lives in the field; inspect every card through the picker.
+      trigger.click();assert.equal(nodes['enchant-picker'].open,true);
+      const cards=query(nodes['enchant-picker-body'],'enchant');
+      assert.equal(cards.length,Number(trigger.dataset.enchantCount));
+      for(let j=0;j<cards.length;j++){
+      if(!nodes['enchant-picker'].open)trigger.click();
+      const tile=query(nodes['enchant-picker-body'],'enchant')[j];
       assert.equal(Number(tile.dataset.index),0); // fixture enchant is designated slot 1
       const hidden=tile.className.includes('enchant-hidden');
       const pics=walk(tile,e=>e.tagName==='IMG');
@@ -77,6 +85,8 @@ try{
         tile.click();assert.equal(nodes['detail-title'].textContent,'지옥의풍경');assert.equal(walk(nodes['detail-body'],e=>e.tagName==='IMG').length,1); // slot is already shown in field
       }
       nodes['close-detail'].click();
+      }
+      nodes['close-enchant-picker'].click();
     }
   };
   for(let n=0;n<18;n++){
@@ -102,10 +112,11 @@ try{
     for(const card of query(nodes.mine,'hand').filter(e=>e.className.includes('can-act'))){
       card.click();const a=action(nodes['detail-actions'],'enchant');
       if(a){
-        const before=query(nodes.mine,'enchant').length;
+        const count=()=>walk(nodes.mine,e=>e.className==='enchant-trigger').reduce((n,e)=>n+Number(e.dataset.enchantCount),0);
+        const before=count();
         nodes['close-detail'].click();card.click(1);assert.equal(nodes.detail.open,false);card.click(2);
-        assert.equal(query(nodes.mine,'enchant').length,before+1);
-        console.log('인챈트 더블 클릭 직후 지정 필드 이미지 배치');
+        assert.equal(count(),before+1);
+        console.log('인챈트 더블 클릭 직후 지정 필드 숫자 표시');
         break;
       }nodes['close-detail'].click();
     }

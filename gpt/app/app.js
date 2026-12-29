@@ -112,7 +112,7 @@ function recordedAct(a,replay){
 function error(err) {
   archiveCall(()=>archive.finish('error',S));
   failed = true; busy = false; available = [];
-  closeCardZoom(); closeShadowPicker(); stopReplay(); hideReplay(); replaying=false;
+  closeCardZoom(); closeShadowPicker(); closeEnchantPicker(); stopReplay(); hideReplay(); replaying=false;
   console.error('대전 처리 오류', err);
   $('error').textContent = '대전을 계속할 수 없습니다. 새 대전을 시작해 주세요.';
   $('error').hidden = false;
@@ -160,7 +160,7 @@ async function humanAction(a) {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
     const shadowKey=a.t==='shadow'?S.players[0].field[a.slot]?.card.k:null;
-    closeShadowPicker();
+    closeShadowPicker();closeEnchantPicker();
     swapSource=null;
     const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
     if (hasReplay(events)) { busy=true; await playReplay(events,id); }
@@ -514,43 +514,49 @@ function terrainTile(p,i,c,snapshot=false){
   put(b,badges);return b;
 }
 // Both live and replay views share the physical-slot rack. Hidden cards never expose metadata.
-function enchantTile(p,i,j,e,snapshot=false,top=false){
-  const ref={p,zone:'enchant',i,j}, visible=snapshot?!!e.id:visibleEnchant(e);
-  const id=visible?(snapshot?e.id:e.card.id):null;
-  const b=mk(snapshot?'div':'button','enchant-card'+(visible?'':' enchant-hidden')+(top?' enchant-top':''));
-  if(!snapshot){
-    b.type='button';bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
-    b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
-  }
+// Details exist only inside the opened picker, never on top of field artwork.
+function enchantTile(p,i,j,e,top=false){
+  const ref={p,zone:'enchant',i,j},visible=visibleEnchant(e);
+  const id=visible?e.card.id:null;
+  const b=btn('',()=>{closeEnchantPicker();openDetail(ref);},'enchant-card'+(visible?'':' enchant-hidden')+(top?' enchant-top':''));
+  b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
   b.dataset.enchantOwner=String(e.owner);
   if(top)b.dataset.enchantTop='1';
-  b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(id):'비공개 인챈트')+(top?' · 최상단':'')+(visible&&e.keep!=null?' · 남은 턴 '+e.keep:'')+' 카드 정보');
+  const label=(visible?name(id):'비공개 인챈트');
+  b.setAttribute('aria-label',(i+1)+'번 칸 '+label+(top?' · 최상단':'')+(visible&&e.keep!=null?' · 남은 턴 '+e.keep:'')+' 카드 정보');
+  const info=mk('span','enchant-picker-info');
   if(visible){
     b.dataset.publicEnchant=id;
-    const art=costFace(snapshot?{id}:e.card,'enchant-art',snapshot?e.souls:undefined);
-    art.loading='eager';put(b,art,mk('span','enchant-name',name(id)));
-    if(e.keep!=null)put(b,mk('span','enchant-turn',String(e.keep)));
+    const art=costFace(e.card,'enchant-art');art.loading='eager';put(b,art);
+    put(info,mk('strong','enchant-name',label),mk('span','enchant-meta','남은 '+e.keep+'턴 · 유지비 '+e.up+(e.ok===false?' · 유지비 미납':'')));
     if(e.ok===false)b.dataset.enchantInactive='1';
-  }else put(b,mk('span','back enchant-back','◆'));
-  return b;
+  }else{put(b,mk('span','back enchant-back','◆'));put(info,mk('strong','enchant-name',label));}
+  if(top)put(info,mk('span','enchant-meta','최상단'));
+  put(b,info);return b;
 }
-function enchantRack(p,i,ench,snapshot=false){
-  const rack=mk('div','enchant-stack'),cards=mk('div','enchant-cards');
-  rack.setAttribute('aria-label',(i+1)+'번 칸 인챈트 '+ench.length+'장');
-  for(let j=ench.length-1;j>=0;j--)put(cards,enchantTile(p,i,j,ench[j],snapshot,j===ench.length-1));
-  put(rack,cards);
-  if(ench.length>1)put(rack,mk('span','enchant-count',String(ench.length)));
-  return rack;
+function closeEnchantPicker(){
+  const dialog=$('enchant-picker');if(dialog?.open)dialog.close();
+  $('enchant-picker-body')?.replaceChildren();
 }
-// The enchant shares the actual field slot. The empty placeholder retains its
-// dimensions but is not a second visible or focusable card.
+function openEnchantPicker(p,i){
+  const dialog=$('enchant-picker'), ench=S?.players[p]?.ench[i];
+  if(!dialog||replaying||!ench?.length)return;
+  $('enchant-picker-title').textContent=(p?'상대':'내')+' '+(i+1)+'번 칸 인챈트 ('+ench.length+')';
+  const body=$('enchant-picker-body');body.replaceChildren();
+  for(let j=ench.length-1;j>=0;j--)put(body,enchantTile(p,i,j,ench[j],j===ench.length-1));
+  if(!dialog.open)dialog.showModal();
+}
+// Show just a public count in the actual slot. Keep the original unit, magic,
+// or empty placeholder fully visible, including its independent click/drag target.
 function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
-  cell.dataset.enchantLayout=occupied?'occupied':'empty';
-  if(!occupied){
-    const placeholder=cell.children[0];
-    placeholder.setAttribute('aria-hidden','true');placeholder.tabIndex=-1;
-  }
-  put(cell,enchantRack(p,i,ench,snapshot));
+  cell.dataset.enchantCount=String(ench.length);
+  const trigger=snapshot?mk('span','enchant-trigger'):btn('',()=>openEnchantPicker(p,i),'enchant-trigger');
+  trigger.dataset.enchantCount=String(ench.length);
+  trigger.dataset.index=String(i);trigger.dataset.player=String(p);
+  trigger.setAttribute('aria-label',(p?'상대':'내')+' '+(i+1)+'번 칸 인챈트 '+ench.length+'장'+(snapshot?'':' · 목록 열기'));
+  if(!snapshot)trigger.setAttribute('aria-haspopup','dialog');
+  put(trigger,mk('span','enchant-emblem',String(ench.length)));
+  put(cell,trigger);
 }
 // Use the same engine-backed player information in either layout, never a duplicate.
 function playerInfo(i,inRail) {
@@ -768,12 +774,8 @@ function replaySource(v){
   const panel=$((v.field??v.p)===1?'enemy':'mine');
   const field=Array.from(panel.children).find(el=>el.className==='field');
   if(!field||v.slot==null)return {};
-  if(v.field!=null){
-    const cell=field.children[v.slot],rack=Array.from(cell?.children||[]).find(el=>el.className==='enchant-stack');
-    const top=rack?.children[0]?.children[0];
-    // The engine activates the top enchant only; otherwise highlight the physical slot.
-    return {origin:top&&(!v.id||top.dataset.publicEnchant===v.id)?top:cell};
-  }
+  // Spell animation comes from the actual enchanted slot, not the popup card.
+  if(v.field!=null)return {origin:field.children[v.slot]};
   const at=Array.from(field.children).find(el=>Number(el.dataset.engineSlot)===v.slot)||field.children[v.slot];
   const tile=at?.children[0];
   if(tile&&(v.id&&tile.dataset.publicCard===v.id||!v.id&&tile.className.includes('field-hidden')||v.action==='cast'&&tile.className.includes('field-hidden')))return {origin:tile,dim:tile};
@@ -969,7 +971,7 @@ async function returnPair(actors,next){
   if(moving)await pauseReplay(220/replaySpeed);
 }
 async function playReplay(events,id){
-  closeCardZoom();closeShadowPicker();if($('detail').open)$('detail').close();
+  closeCardZoom();closeShadowPicker();closeEnchantPicker();if($('detail').open)$('detail').close();
   const stage=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards,localHands);
   if(!frames.length){replaying=false;return;}
@@ -1067,6 +1069,7 @@ function sizeToggle(){
 function render() {
   if(!S)return;
   if($('shadow-picker')?.open)closeShadowPicker();
+  if($('enchant-picker')?.open)closeEnchantPicker();
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
   const over=S.phase==='over', mineRole=over?'over':role(S,0);
   const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');
@@ -1097,7 +1100,7 @@ function render() {
 }
 function restart() {
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
-  gameId++; closeCardZoom();closeShadowPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
+  gameId++; closeCardZoom();closeShadowPicker();closeEnchantPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
@@ -1106,6 +1109,8 @@ $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>{closeCardZoom();$('detail').close();});
 $('close-card-zoom')?.addEventListener('click',closeCardZoom);
 $('close-shadow-picker')?.addEventListener('click',closeShadowPicker);
+$('close-enchant-picker')?.addEventListener('click',closeEnchantPicker);
+$('enchant-picker')?.addEventListener('cancel',e=>{e.preventDefault();closeEnchantPicker();});
 $('shadow-picker')?.addEventListener('cancel',e=>{e.preventDefault();closeShadowPicker();});
 $('card-zoom')?.addEventListener('click',e=>{if(e.target===$('card-zoom'))closeCardZoom();});
 $('card-zoom')?.addEventListener('cancel',e=>{e.preventDefault();closeCardZoom();});

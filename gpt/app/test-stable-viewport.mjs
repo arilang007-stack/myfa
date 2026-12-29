@@ -29,8 +29,9 @@ assert.match(css,/#battle\[data-replaying\] \.side \.field\{width:min\(100%,54sv
 assert.match(css,/#detail \.detail-zoom-trigger\{width:min\(100%,20\.4svh,200px\)/);
 assert.match(css,/#card-zoom\{[^}]*max-height:94svh/);
 assert.match(html,/style\.css\?v=\d{8}-[a-z0-9]+/);
-assert.match(css,/#battle \.field-slot>\.enchant-stack\{position:absolute/);
-assert.match(css,/#battle \.field-slot\[data-enchant-layout="empty"\]>\.enchant-stack\{inset:0\}/);
+assert.match(css,/#battle \.field-slot>\.enchant-trigger\{position:absolute/);
+assert.match(css,/@keyframes enchant-slot-glow/);
+assert.doesNotMatch(css,/data-enchant-layout/);
 assert.doesNotMatch(css,/#battle\[data-card-size="large"\] \.enchant-(?:card|art|back)/);
 assert.match(css,/#battle \.terrain-souls\{[^}]*max-height:calc\(2/);
 console.log('Stable viewport CSS: planning, replay, inspector, zoom, responsive width and height caps checked (numeric/static, not a browser test).');
