@@ -1071,9 +1071,7 @@ function occupancy(P,p,localHand=P.hand){
   const field=P.field.map((u,i)=>[!!u,!!P.ench?.[i]?.length]);
   const hand=localHand?.map(c=>[!!c,false])||[];
   if(p){const count=hand.filter(([on])=>on).length;hand.forEach((v,i)=>v[0]=i<count);field.reverse()}
-  const back=Array.from({length:S.opt.backfield},(_,i)=>[i<(P.back?.length||0),false]);
-  if(p)back.reverse();
-  return p?[['핸드',hand],['지형',back],['필드',field]]:[['필드',field],['지형',back],['핸드',hand]];
+  return p?[['핸드',hand],['필드',field]]:[['필드',field],['핸드',hand]];
 }
 function drawMap(root,board){
   if(!root)return;

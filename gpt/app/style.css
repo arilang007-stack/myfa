@@ -848,12 +848,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(max-width:620px){.media-grid{grid-template-columns:1fr;gap:0}.media-head,.media-foot{padding:7px 12px}.media-grid select{font-size:16px}}
 
 /* Public placement, aligned with the mirrored enemy field. */
-#battle .status-controls .mini-map{width:76px;min-height:44px;display:grid;gap:4px;padding:4px 6px;background:#071322;border:1px solid #476077;border-radius:7px}
+#battle .status-controls .mini-map{width:66px;min-height:44px;display:grid;gap:4px;padding:4px 6px;background:#071322;border:1px solid #476077;border-radius:7px}
 .map-side{--map-color:#7ee6d3;display:grid;gap:2px}
 .map-side[data-side="1"]{--map-color:#ffb09e}
 .map-dots{display:flex;gap:2px;justify-content:flex-start}
 .map-side[data-side="1"] .map-dots{justify-content:flex-end}
-.map-dot{width:4px;height:4px;display:block;background:#2c4154;border-radius:1px}
+.map-dot{width:7px;height:6px;display:block;background:#2c4154;border-radius:1px}
 .map-dot.filled{background:var(--map-color)}
 .map-dot.enchanted{outline:1px solid #cf98ff;box-shadow:0 0 4px #bc85ff}
 #map-large{background:#081627;padding:10px 14px;margin:8px 0;border-radius:10px}
@@ -863,7 +863,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #map-large .map-line{display:grid;grid-template-columns:36px minmax(0,1fr) 51px;align-items:center;gap:6px;font-size:13px}
 #map-large .map-line span:last-child{text-align:right;white-space:nowrap}
 #map-large .map-dots{gap:4px}
-#map-large .map-dot{width:min(18px,calc((100% - 36px)/10));height:19px;border-radius:3px}
+#map-large .map-dot{width:min(24px,calc((100% - 20px)/6));height:19px;border-radius:3px}
 #map-large .map-dot.enchanted{outline-width:2px}
 #spell-log-open{width:100%;font-size:12px;margin:6px 0;padding:4px;color:#c6f5eb}
 #overview .dialog-head{position:sticky;top:-14px;background:#172633;padding:6px 0;z-index:1}
