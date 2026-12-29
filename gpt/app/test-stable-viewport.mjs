@@ -29,7 +29,10 @@ assert.match(css,/#battle\[data-replaying\] \.side \.field\{width:min\(100%,54sv
 assert.match(css,/#detail \.detail-zoom-trigger\{width:min\(100%,20\.4svh,200px\)/);
 assert.match(css,/#card-zoom\{[^}]*max-height:94svh/);
 assert.match(html,/style\.css\?v=\d{8}-[a-z0-9]+/);
-assert.match(css,/#battle \.field-slot>\.enchant-trigger\{position:absolute/);
+assert.match(css,/#battle \.field-slot>\.enchant-trigger\{position:absolute;top:-8px;left:2px;[^}]*width:44px;height:44px/);
+assert.match(css,/#battle \.enchant-emblem\{[^}]*min-width:16px;height:16px/);
+assert.doesNotMatch(css,/content:attr\(data-slot-number\)/);
+assert.match(css,/content:counter\(position,upper-roman\)/);
 assert.match(css,/@keyframes enchant-slot-glow/);
 assert.doesNotMatch(css,/data-enchant-layout/);
 assert.doesNotMatch(css,/#battle\[data-card-size="large"\] \.enchant-(?:card|art|back)/);

@@ -179,7 +179,6 @@
 /* Landscape foldable: board on the left, controls and history always within reach. */
 .battle-tools{display:grid;gap:5px;align-content:start;min-width:0}
 #battle .field-slot{position:relative;min-width:0}
-#battle .field-slot::before{content:attr(data-slot-number);position:absolute;inset:3px auto auto 3px;z-index:2;background:#101923e8;color:#f2c37f;border-radius:4px;padding:1px 5px;font-size:10px;pointer-events:none}
 #battle .enemy .field{direction:rtl}
 #battle .enemy .field-slot{direction:ltr}
 #battle .attached-item{display:flex;align-items:center;gap:3px;min-height:26px;width:100%;padding:2px;overflow:hidden;font-size:10px;text-align:left}
@@ -577,7 +576,6 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 }
 #battle:not([hidden]) .side{background:var(--night);border-radius:3px;border-color:#465577}
 #battle .field .card.empty{background:#010415aa;color:#708dc9;border:1px solid #254477;border-radius:1px}
-#battle .field-slot:has(.empty)::before{display:none}
 #battle .field{counter-reset:position}
 #battle .field-slot{counter-increment:position}
 #battle .field-slot .card.empty>span:first-child{font:0/1 serif}
@@ -743,9 +741,9 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
    No enchant artwork obscures the card or replaces the empty slot. */
 #battle .field-slot[data-enchant-count]>.card,#battle .field-slot[data-enchant-count]>.field-hidden{outline:2px solid #ceabf1;outline-offset:-2px;animation:enchant-slot-glow 2.6s ease-in-out infinite}
 @keyframes enchant-slot-glow{0%,100%{outline-color:#9877c4}50%{outline-color:#f4d4ff}}
-#battle .field-slot>.enchant-trigger{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:7;display:grid;place-items:start center;width:44px;height:44px;max-width:100%;min-height:44px;padding:2px;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:manipulation}
-#battle .enchant-emblem{display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border:1px solid #eed3ff;border-radius:6px;background:linear-gradient(150deg,#694c83,#231e37);color:#fff;font:800 13px/1 system-ui;box-shadow:0 0 7px #d0a4f7ab,inset 0 0 0 2px #49375c;text-shadow:0 1px 2px #000}
-#battle .field-slot[data-enchant-count]:has(>.shadow-trigger)>.enchant-trigger{left:0;transform:none;max-width:50%}
+#battle .field-slot>.enchant-trigger{position:absolute;top:-8px;left:2px;z-index:7;display:grid;place-items:start start;width:44px;height:44px;max-width:calc(100% - 2px);min-height:44px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:manipulation}
+#battle .enchant-emblem{display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border:1px solid #eed3ff;border-radius:4px;background:linear-gradient(150deg,#694c83,#231e37);color:#fff;font:800 10px/1 system-ui;box-shadow:0 0 4px #d0a4f7ab,inset 0 0 0 1px #49375c;text-shadow:0 1px 2px #000}
+#battle .field-slot[data-enchant-count]:has(>.shadow-trigger)>.enchant-trigger{max-width:calc(50% - 2px)}
 #battle .field-slot[data-enchant-count]>.shadow-trigger{max-width:50%}
 #battle[data-replaying] .enchant-trigger{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#battle .field-slot[data-enchant-count]>.card,#battle .field-slot[data-enchant-count]>.field-hidden{animation:none}}
