@@ -10,10 +10,10 @@ const repaired=new Map();
 for(const start of [114,152,166,188,195,278]){
  range(start,start+6).forEach((id,i)=>repaired.set(id,{a:{[colors[i]]:1},t:i===4&&[188,195,278].includes(start)?2:1}));
 }
-for(const id of ['L00209','L00252'])repaired.set(id,{a:{},t:1});
-assert.equal(repaired.size,44);
+repaired.set('L00209',{a:{},t:1});
+assert.equal(repaired.size,43);
 for(const [id,cost] of repaired)assert.deepEqual(cards[id].cost,cost,id);
-for(const id of ['L00069','L00222',...range(248,251),...range(253,254)])assert.equal(cards[id].cost,undefined,id);
+for(const id of ['L00069','L00222',...range(248,254)])assert.equal(cards[id].cost,undefined,id);
 // The previous free terrain and the explicit LP/neutral-cost combinations keep their data.
 assert.deepEqual(cards.L00084.cost,{a:{},t:3});
 assert.deepEqual(cards.L00225.cost,{a:{},t:2});
