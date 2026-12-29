@@ -101,7 +101,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-equip68'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-control86'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -165,7 +165,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-equip68',engineSourceCommit:'fd217019c1b9c30cb3dbca21dc6e29c6319fc0c4'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-control86',engineSourceCommit:'c7d97342bffe5d17d2b6425090057a7361fad3dc'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); window.battleMedia?.start(); runAI(gameId);
   } catch (e) { error(e); }
@@ -904,14 +904,19 @@ function replayCard(v,snapshot,marks){
   if(v.f){
     const coins=mk('div','replay-coins'+(v.rolled===false?' retained':' rolling'));
     if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
-    v.f.forEach((n,i)=>{
+    v.f.slice(0,5).forEach((n,i)=>{
       const c=mk('span','coin '+(n?'heads':'tails'));c.dataset.result=n?'heads':'tails';
       c.setAttribute('aria-label',(i+1)+'번 코인 '+(n?'앞면':'뒷면'));
+      c.title=n?'앞면':'뒷면';
       const disc=mk('span','coin-disc');
       put(disc,mk('span','coin-face coin-result '+(n?'heads':'tails'),n?'앞':'뒤'),
         mk('span','coin-face coin-reverse '+(n?'tails':'heads'),n?'뒤':'앞'));
       put(c,disc);put(coins,c);
     });
+    if(v.f.length>5){
+      const rest=v.f.slice(5), heads=rest.filter(Boolean).length;
+      put(coins,mk('span','coin-extra','추가 '+rest.length+'개 (앞 '+heads+' · 뒤 '+(rest.length-heads)+')'));
+    }
     put(card,coins);
     if(v.rolled===false&&v.f.length)put(card,mk('span','muted','이번 턴 판정 유지'));
   }

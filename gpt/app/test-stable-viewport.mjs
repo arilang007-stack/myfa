@@ -55,3 +55,11 @@ assert.match(css,/\.card-dialog-footer button\{width:100%;min-height:44px/);
 assert.match(css,/#battle\[data-layout=b\] \[data-summary-player="1"\]\{padding-top:clamp\(12px,3\.5svh,32px\)/);
 assert.match(css,/#battle\[data-layout=b\] \[data-summary-player="1"\] \.metric\[data-stat=life\]\{order:-3\}/);
 console.log('Card detail/zoom footer and B opponent LIFE safe-position rules checked (static, not a physical cutout test).');
+
+assert.match(css,/#battle\[data-replaying\] #combat-replay \.replay-coins\{\s*width:min\(25vw,34svh\);display:flex;flex-wrap:nowrap/);
+assert.match(css,/\.replay-coins \.coin-face\{[^}]*CoinS\/001_86x43\.webp/);
+assert.match(css,/\.replay-coins \.coin-face\.heads\{background-position:right center/);
+assert.match(css,/\.replay-coins \.coin-face\.tails\{background-position:left center/);
+const app=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
+assert.match(app,/v\.f\.slice\(0,5\)\.forEach/);
+console.log('Coin row: max five faces, existing coin asset and orientation checked (static).');
