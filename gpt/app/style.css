@@ -1009,3 +1009,29 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle[data-layout=b][data-replaying] .replay-controls{flex-wrap:nowrap;flex-shrink:0}
 #battle[data-layout=b] #mine .hand-soul-summary{font-size:clamp(10px,1.7svh,16px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shell:has(#battle[data-layout=b]:not([hidden])) .mast{display:none}
+
+/* Comfortable card dialogs: action area is separate from the always-visible close control. */
+#detail[open],#card-zoom[open],#battle[data-layout=b] #detail[open]{
+  display:flex;flex-direction:column;overflow:hidden;max-height:90svh
+}
+#detail[open] .dialog-head,#card-zoom[open] .dialog-head{flex:none}
+#detail[open] #detail-body,#card-zoom[open] #card-zoom-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#detail #detail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:0 0 auto;max-height:min(29svh,220px);min-height:0;overflow-y:auto}
+#detail #detail-actions:empty{display:none}
+#detail-actions button:only-child{grid-column:1/-1}
+#detail-actions button[data-action^="burn"]{
+  grid-column:1/-1;justify-self:end;width:min(100%,108px);min-height:44px;
+  background:#34242b;border-color:#8c4d57;color:#ffc3c5
+}
+#detail-actions button[data-action^="burn"]:hover{background:#53323b}
+.card-dialog-footer{flex:none;display:flex;padding-top:8px;margin-top:8px;border-top:1px solid #40586b}
+.card-dialog-footer button{width:100%;min-height:44px;background:#a9e7d9;border-color:#a9e7d9;color:#112c29;font-weight:800}
+.card-dialog-footer button:hover{background:#cdf6e9}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+ #battle:not([data-layout=b]) #detail[open]:not(:modal){display:block;max-height:none;overflow:visible}
+ #battle:not([data-layout=b]) #detail[open]:not(:modal) #detail-body{overflow:visible}
+}
+ /* Fold inner-display camera: keep the opponent's LIFE near the center, away from
+    the former upper-right LIFE position, with a conservative upper inset. */
+#battle[data-layout=b] [data-summary-player="1"]{padding-top:clamp(12px,3.5svh,32px)}
+#battle[data-layout=b] [data-summary-player="1"] .metric[data-stat=life]{order:-3}

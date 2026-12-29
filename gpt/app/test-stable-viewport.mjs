@@ -43,3 +43,15 @@ assert.doesNotMatch(css,/data-enchant-layout/);
 assert.doesNotMatch(css,/#battle\[data-card-size="large"\] \.enchant-(?:card|art|back)/);
 assert.match(css,/#battle \.terrain-souls\{display:none\}/);
 console.log('Stable viewport CSS: planning, replay, inspector, zoom, responsive width and height caps checked (numeric/static, not a browser test).');
+
+for(const [dialog,body,close] of [['detail','detail-body','close-detail'],['card-zoom','card-zoom-body','close-card-zoom']]){
+ const markup=html.match(new RegExp('<dialog id="'+dialog+'"[^>]*>([\\s\\S]*?)</dialog>'))?.[1];
+ assert.ok(markup);
+ assert.ok(markup.indexOf('id="'+body+'"')<markup.indexOf('id="'+close+'"'));
+ assert.match(markup,new RegExp('class="card-dialog-footer"><button id="'+close+'" type="button" autofocus>닫기'));
+}
+assert.match(css,/#detail-actions button\[data-action\^="burn"\]\s*\{[^}]*grid-column:1\/-1;justify-self:end;[^}]*min-height:44px/);
+assert.match(css,/\.card-dialog-footer button\{width:100%;min-height:44px/);
+assert.match(css,/#battle\[data-layout=b\] \[data-summary-player="1"\]\{padding-top:clamp\(12px,3\.5svh,32px\)/);
+assert.match(css,/#battle\[data-layout=b\] \[data-summary-player="1"\] \.metric\[data-stat=life\]\{order:-3\}/);
+console.log('Card detail/zoom footer and B opponent LIFE safe-position rules checked (static, not a physical cutout test).');

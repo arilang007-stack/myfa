@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101923">
 <title>카드 대전 시험판</title>
-<link rel="stylesheet" href="./style.css?v=20261229-fold84">
+<link rel="stylesheet" href="./style.css?v=20261229-fold85">
 <script type="importmap">
 {"imports":{"../../engine/game.js":"../../engine/game.js?v=20261229-enchant73","../../engine/effects.js":"../../engine/effects.js?v=20261229-recover70","../../engine/custom_r2.js":"../../engine/custom_r2.js?v=20261229-check59","../../engine/custom_o2.js":"../../engine/custom_o2.js?v=20261229-check59","../../engine/custom_p.js":"../../engine/custom_p.js?v=20261227-steal31","../../engine/custom_d.js":"../../engine/custom_d.js?v=20261229-check59","./placement.js":"./placement.js?v=20261226-front2","./drag.js":"./drag.js?v=20261229-enchant76","../ai_levels.js":"../ai_levels.js?v=20261228-soul42","../../engine/custom.js":"../../engine/custom.js?v=20261228-soul42","../../engine/custom_m.js":"../../engine/custom_m.js?v=20261228-soul42","../../engine/custom_i.js":"../../engine/custom_i.js?v=20261229-check59","../../engine/custom_c.js":"../../engine/custom_c.js?v=20261229-check59","../../engine/custom_h.js":"../../engine/custom_h.js?v=20261228-souls48","../../engine/skills_o.js":"../../engine/skills_o.js?v=20261229-recover70","../../engine/custom_fs3.js":"../../engine/custom_fs3.js?v=20261228-souls47","../../engine/custom_fu2.js":"../../engine/custom_fu2.js?v=20261228-souls47","../../engine/custom_oe.js":"../../engine/custom_oe.js?v=20261228-souls47","../../engine/custom_u.js":"../../engine/custom_u.js?v=20261228-souls47","../../engine/custom_q2.js":"../../engine/custom_q2.js?v=20261228-souls48","../../engine/custom_fa2.js":"../../engine/custom_fa2.js?v=20261228-souls49","../../engine/custom_r1.js":"../../engine/custom_r1.js?v=20261229-recover70","../../engine/custom_g.js":"../../engine/custom_g.js?v=20261228-souls49","../../engine/custom_j.js":"../../engine/custom_j.js?v=20261228-souls48","../../engine/custom_b.js":"../../engine/custom_b.js?v=20261228-souls49","../../engine/custom_w.js":"../../engine/custom_w.js?v=20261228-souls48","../../engine/custom_a.js":"../../engine/custom_a.js?v=20261228-souls49","../../engine/custom_s3.js":"../../engine/custom_s3.js?v=20261228-souls49","../../engine/aura.js":"../../engine/aura.js?v=20261229-check59","../../engine/custom_fu1.js":"../../engine/custom_fu1.js?v=20261229-recover70","../../engine/custom_q.js":"../../engine/custom_q.js?v=20261229-recover70"}}
 </script>
@@ -45,8 +45,9 @@
   <section id="mine" class="panel side mine" aria-label="내 진영"></section>
   <aside id="battle-tools" class="battle-tools"><section id="players-info" class="players-info panel" aria-label="상대와 내 상태" hidden></section><section class="panel card-inspector" aria-label="카드 정보"><p class="inspector-empty">카드를 선택하면 정보가 표시됩니다.</p>
 <dialog id="detail" aria-labelledby="detail-title">
-  <div class="dialog-head"><h2 id="detail-title">카드 정보</h2><button id="close-detail" aria-label="닫기">닫기</button></div>
+  <div class="dialog-head"><h2 id="detail-title">카드 정보</h2></div>
   <div id="detail-body"></div><div id="detail-actions" class="actions"></div>
+  <div class="card-dialog-footer"><button id="close-detail" type="button" autofocus>닫기</button></div>
 </dialog>
 </section><section id="hero-panel" class="panel operations"><h2>히어로 능력</h2><div id="heroes"></div></section>
   <section id="log-panel" class="panel history"><h2>최근 전투 기록</h2><button id="spell-log-open" type="button">상대 마법 기록</button><p id="battle-archive-status" class="archive-note" role="status"></p><ol id="events"></ol></section>
@@ -58,8 +59,9 @@
 </main>
 
 <dialog id="card-zoom" aria-labelledby="card-zoom-title">
-  <div class="dialog-head"><h2 id="card-zoom-title">카드 확대</h2><button id="close-card-zoom" type="button" autofocus>닫기</button></div>
+  <div class="dialog-head"><h2 id="card-zoom-title">카드 확대</h2></div>
   <div id="card-zoom-body"></div>
+  <div class="card-dialog-footer"><button id="close-card-zoom" type="button" autofocus>닫기</button></div>
 </dialog>
 
 <dialog id="shadow-picker" aria-labelledby="shadow-picker-title">
