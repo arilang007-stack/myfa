@@ -150,7 +150,7 @@ function start() {
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
       level,options:{frontInsert:true},engineRevision:'20261229-equip68',engineSourceCommit:'fd217019c1b9c30cb3dbca21dc6e29c6319fc0c4'},S));
     $('setup').hidden = true; $('battle').hidden = false;
-    render(); runAI(gameId);
+    render(); window.battleMedia?.start(); runAI(gameId);
   } catch (e) { error(e); }
 }
 const same = (a,b) => ['t','h','slot','k','to'].every(k => a[k] === b[k]);
@@ -993,6 +993,7 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(f.board);
+      if(!toss)window.battleMedia?.effect(f.kind);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       if(spellBoard)markCastSlot(f.cards[0]);
@@ -1042,6 +1043,7 @@ async function playReplay(events,id){
         if(arrivalMs)await pauseReplay((arrivalMs+COIN_TIMING.settle)/frameSpeed);
         if(id!==gameId||skipReplay)break;
         stage.dataset.coinPhase='toss';
+        window.battleMedia?.effect('coin');
         await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
         if(id!==gameId||skipReplay)break;
         stage.dataset.coinPhase='result';
@@ -1076,6 +1078,7 @@ function render() {
   const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  if(window.battleMedia)put(controls,btn('설정',()=>window.battleMedia.open(),'media-settings'));
   $('status').replaceChildren(primary,controls);
   $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
   side(1);side(0);
@@ -1099,6 +1102,7 @@ function render() {
   }
 }
 function restart() {
+  window.battleMedia?.stop();
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();closeShadowPicker();closeEnchantPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();

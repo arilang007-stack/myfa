@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101923">
 <title>카드 대전 시험판</title>
-<link rel="stylesheet" href="./style.css?v=20261229-glow80">
+<link rel="stylesheet" href="./style.css?v=20261229-media81">
 <script type="importmap">
 {"imports":{"../../engine/game.js":"../../engine/game.js?v=20261229-enchant73","../../engine/effects.js":"../../engine/effects.js?v=20261229-recover70","../../engine/custom_r2.js":"../../engine/custom_r2.js?v=20261229-check59","../../engine/custom_o2.js":"../../engine/custom_o2.js?v=20261229-check59","../../engine/custom_p.js":"../../engine/custom_p.js?v=20261227-steal31","../../engine/custom_d.js":"../../engine/custom_d.js?v=20261229-check59","./placement.js":"./placement.js?v=20261226-front2","./drag.js":"./drag.js?v=20261229-enchant76","../ai_levels.js":"../ai_levels.js?v=20261228-soul42","../../engine/custom.js":"../../engine/custom.js?v=20261228-soul42","../../engine/custom_m.js":"../../engine/custom_m.js?v=20261228-soul42","../../engine/custom_i.js":"../../engine/custom_i.js?v=20261229-check59","../../engine/custom_c.js":"../../engine/custom_c.js?v=20261229-check59","../../engine/custom_h.js":"../../engine/custom_h.js?v=20261228-souls48","../../engine/skills_o.js":"../../engine/skills_o.js?v=20261229-recover70","../../engine/custom_fs3.js":"../../engine/custom_fs3.js?v=20261228-souls47","../../engine/custom_fu2.js":"../../engine/custom_fu2.js?v=20261228-souls47","../../engine/custom_oe.js":"../../engine/custom_oe.js?v=20261228-souls47","../../engine/custom_u.js":"../../engine/custom_u.js?v=20261228-souls47","../../engine/custom_q2.js":"../../engine/custom_q2.js?v=20261228-souls48","../../engine/custom_fa2.js":"../../engine/custom_fa2.js?v=20261228-souls49","../../engine/custom_r1.js":"../../engine/custom_r1.js?v=20261229-recover70","../../engine/custom_g.js":"../../engine/custom_g.js?v=20261228-souls49","../../engine/custom_j.js":"../../engine/custom_j.js?v=20261228-souls48","../../engine/custom_b.js":"../../engine/custom_b.js?v=20261228-souls49","../../engine/custom_w.js":"../../engine/custom_w.js?v=20261228-souls48","../../engine/custom_a.js":"../../engine/custom_a.js?v=20261228-souls49","../../engine/custom_s3.js":"../../engine/custom_s3.js?v=20261228-souls49","../../engine/aura.js":"../../engine/aura.js?v=20261229-check59","../../engine/custom_fu1.js":"../../engine/custom_fu1.js?v=20261229-recover70","../../engine/custom_q.js":"../../engine/custom_q.js?v=20261229-recover70"}}
 </script>
-<script type="module" src="./app.js?v=20261229-enchant77" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
+<script type="module" src="./preferences.js?v=20261229-media81"></script>
+<script type="module" src="./app.js?v=20261229-media81" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
 </head>
 <body>
 <main class="shell">
 <header class="mast"><span class="mark" aria-hidden="true">◆</span><h1>카드 대전</h1><span class="edition">시험판</span></header>
 <section id="setup" class="panel setup">
-  <h2>새 대전</h2><p>덱과 상대를 선택하세요.</p>
+  <div class="setup-head"><h2>새 대전</h2><button id="media-open" type="button" hidden>배경 · 사운드 설정</button></div><p>덱과 상대를 선택하세요.</p>
   <form id="start-form">
     <label>내 덱<select id="deck" required disabled></select></label>
     <label>상대 덱<select id="opponent" required disabled></select></label>
@@ -69,6 +70,26 @@
 <dialog id="enchant-picker" aria-labelledby="enchant-picker-title">
   <div class="dialog-head"><h2 id="enchant-picker-title">인챈트</h2><button id="close-enchant-picker" type="button" autofocus>닫기</button></div>
   <div id="enchant-picker-body"></div>
+</dialog>
+<dialog id="media-dialog" aria-labelledby="media-title">
+  <div class="media-head"><h2 id="media-title">배경 · 사운드 설정</h2><button id="media-close" type="button">닫기</button></div>
+  <div class="media-grid">
+    <section><h3>대전 배경</h3>
+      <div id="media-preview"><span>내 전투 필드</span><strong>소울 4　 LP 2</strong></div>
+      <label>배경 밝기 <output id="light-val"></output><input id="media-light" type="range" min="0" max="100"></label>
+      <div id="media-choices" role="group" aria-label="배경 선택"></div>
+    </section>
+    <section><h3>배경음악</h3>
+      <select id="media-track" aria-label="대전 배경음악"></select>
+      <div class="media-row"><button id="media-listen" type="button">미리 듣기</button><span id="media-now"></span></div>
+      <label>음악 음량 <output id="music-val"></output><input id="media-music" type="range" min="0" max="100"></label>
+      <h3>전투 효과음</h3>
+      <div class="media-row"><label><input type="checkbox" id="media-enable"> 효과음 켜기</label><button id="media-test" type="button">코인 소리 듣기</button></div>
+      <label>효과음 음량 <output id="fx-val"></output><input id="media-fx" type="range" min="0" max="100"></label>
+      <p id="media-feedback" role="status"></p><p id="media-saving" role="status"></p>
+    </section>
+  </div>
+  <div class="media-foot"><button id="media-reset" type="button">기본값</button><button class="primary" id="media-apply" type="button">저장하고 적용</button></div>
 </dialog>
 </body>
 </html>
