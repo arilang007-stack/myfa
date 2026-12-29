@@ -10,7 +10,7 @@ function handChanges(events,definitions,localHands){
   for(const e of events){
     const current=localHands.get(e.board);
     if(!current||current===previous)continue;
-    const changes=[];
+    const changes=[],directions=new Set();
     for(const card of current){
       const d=definitions[card?.id];
       if(card?.k==null||!d)continue;
@@ -18,6 +18,9 @@ function handChanges(events,definitions,localHands){
       if(!old)continue;
       const before=costOf(S,old),after=costOf(S,card);
       const parts=[];
+      const delta=(after?.t??0)-(before?.t??0);
+      if(delta)directions.add(Math.sign(delta));
+      else if(colors(before)!==colors(after)||handUnitUpkeep(S,old)!==handUnitUpkeep(S,card)||(old.lvOv??d.lv)!==(card.lvOv??d.lv))directions.add(0);
       const diff=(label,a,b)=>{if(a!==b)parts.push(label+' '+a+' → '+b);};
       diff('총',before?.t??0,after?.t??0);
       diff('속성',colors(before),colors(after));
@@ -26,7 +29,7 @@ function handChanges(events,definitions,localHands){
       if(parts.length)changes.push(d.n+' · '+parts.join(' · '));
     }
     previous=current;
-    if(changes.length)result.set(e,{title:'핸드 소울 변화',kind:'handFx',cards:[],board:e.board,ms:700,
+    if(changes.length)result.set(e,{title:'핸드 소울 변화',kind:'handFx',cards:[],board:e.board,ms:700,fx:{type:directions.size===1&&directions.has(1)?'soulUp':directions.size===1&&directions.has(-1)?'soulDown':'soulChange'},
       info:changes[0]+(changes.length>1?' 외 '+(changes.length-1)+'장':'')});
   }
   return result;
@@ -104,7 +107,8 @@ export function replayFrames(events,definitions,localHands) {
       case 'equip': {
         const change=publicFieldChange(e,definitions);
         if(!change)continue;
-        ({title,info,cards}=change);ms=650;previousPair=[];break;
+        ({title,info,cards}=change);ms=650;previousPair=[];
+        if(e.e==='equip')fx={type:'equip'};else if(cards[0].id)fx={type:'change'};break;
       }
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
@@ -133,12 +137,12 @@ export function replayFrames(events,definitions,localHands) {
           e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':'최소 2소울 제한';
         cards=livePair(previousPair,e.board);ms=650;break;
       case 'status':
-        title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;break;
+        title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;fx={type:'status',target:e.p};break;
       case 'statusGone':
-        title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;break;
+        title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;fx={type:'status',target:e.p};break;
       default:continue;
     }
-    if(notice&&detailed)info+=' · '+notice.info;
+    if(notice&&detailed){info+=' · '+notice.info;fx=notice.fx;}
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
     output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
   }
@@ -151,7 +155,7 @@ export function replayFrames(events,definitions,localHands) {
       const last=changes.at(-1),first=changes[0];
       const info=(definitions[first.id]?.n||'핸드 카드')+' · Lv '+first.fromLv+' → '+first.toLv+(changes.length>1?' 외 '+(changes.length-1)+'장':'');
       for(const e of changes)notices.delete(e);
-      notices.set(last,{title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700});
+      notices.set(last,{title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700,fx:{type:'soulChange'}});
     }
   }
   for(const e of events)if(notices.has(e))output.push(notices.get(e));

@@ -703,3 +703,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px #a1ffe5;pointer-events:none;border-radius:inherit;z-index:4;
 }
 #battle:not([data-replaying]) #mine .card.can-act:focus-visible{outline:2px solid #fff6c9;outline-offset:2px}
+
+/* Asset sprite overlays use the existing clash bounds and never affect layout. */
+#replay-effects .fx-sprite{position:absolute;left:var(--focus);top:47%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:min(82%,32svh,240px);max-height:90%;object-fit:contain;pointer-events:none;z-index:1}
+#replay-effects .fx-sprite[hidden]{display:none}
+#replay-effects .battle-fx[data-sprite-active] :is(.fx-halo,.fx-ring,.fx-core,.fx-trail,.fx-burst,.fx-sparks,.fx-start-line,.fx-start-title){visibility:hidden}
+#replay-effects .fx-damage,#replay-effects .fx-start-title{z-index:2}
+@media(prefers-reduced-motion:reduce){#replay-effects .fx-sprite{display:none}}

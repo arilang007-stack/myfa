@@ -7,7 +7,8 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-sync62';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-fx69';
+import { warmSprites, playSprite } from './battle_sprites.js?v=20261229-fx69';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -106,6 +107,7 @@ async function load() {
       }),
       fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();})
     ]);
+    warmSprites();
     baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes;
     decks = selectTestDecks(ds,cards);
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
@@ -905,6 +907,7 @@ async function playReplay(events,id){
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
+      if(effect)void playSprite(effect,f,duration/replaySpeed).catch(()=>{});
       await pauseReplay(duration/replaySpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
