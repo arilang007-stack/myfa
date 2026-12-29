@@ -102,10 +102,6 @@
 #battle .terrain-name,#battle .enchant-name{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #battle .terrain-souls{gap:1px}
 #battle .terrain-soul,#battle .terrain-total{padding:1px 2px;font-size:9px}
-#battle .enchant-stack{gap:2px;margin-top:2px}
-#battle .enchant-stack .enchant{font-size:9px}
-#battle .enchant-card{min-height:30px;flex-basis:40px;padding:1px}
-#battle .enchant-art,#battle .enchant-back{height:28px;aspect-ratio:auto}
 #battle .hand-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 #battle .enchant-drop{padding:4px 7px;font-size:10px;min-height:24px;min-width:92px;flex-shrink:0}
 .gesture-hint{display:none;font-size:10px;color:var(--muted);line-height:1.3;flex:1;min-width:0}
@@ -164,8 +160,6 @@
  #battle[data-card-size="large"] .metric strong{font-size:16px}
  #battle[data-card-size="large"] .terrain-card{flex-basis:66px}
  #battle[data-card-size="large"] .terrain-art{height:40px}
- #battle[data-card-size="large"] .enchant-card{flex-basis:48px;min-height:35px}
- #battle[data-card-size="large"] .enchant-art,#battle[data-card-size="large"] .enchant-back{height:34px}
 }
 /* Short unfolded landscape view: preserve readable labels while keeping art proportionate. */
 @media(min-width:600px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:8/5) and (max-height:620px){
