@@ -103,11 +103,12 @@ function fullBonus(S, P) {
   return productionKinds(S, P) === 1 ? 1 : 0;
 }
 
+export const terrainProduction = (S,c) => c.prodOv || C(S,c).prod;
 function fillSoul(S, P) {
   // 매 턴 지형 생성량으로 새로 채움 + 이전 턴 효과로 예약된 증감 (12-18 확정)
   const a = {}; let t = 0;
   for (const L of P.back) {
-    const pr = L.prodOv || C(S, L).prod; if (!pr) continue;   // prodOv = 효과로 바뀐 지형 생성량
+    const pr = terrainProduction(S,L); if (!pr) continue;   // prodOv = 효과로 바뀐 지형 생성량
     for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k];
     t += pr.t;
   }
@@ -201,11 +202,14 @@ function makeUnit(S, P, card, slot) {
   return u;
 }
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
-function handExtras(S, u, card) {
+function applyTurnGift(S, u, card) {
   if (card.turnGift) {                                             // 핸드 카드에 그 턴만 준 AP·기술(저격표식)
     const g = card.turnGift; delete card.turnGift;
     if (g.turn === S.turn) { u.mods.push({ s: 'ap', d: g.ap, until: 'turn' }); u.xsk = [...(u.xsk || []), g.skill]; }
   }
+}
+function handExtras(S, u, card) {
+  applyTurnGift(S,u,card);
   if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
   if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }
@@ -246,7 +250,8 @@ export function liveSoulMarks(S,c,u=null){
     (colored===0&&Object.values(base.a).some(n=>n>0)?blank:0);
   return {total,colors,ncs,up:blank-ncs,upkeep,cover:Math.max(base.t,Object.values(base.a).reduce((s,n)=>s+n,0))};
 }
-export function publicUnitDisplay(u,S) {
+export function publicUnitDisplay(u,S) { return unitView(u,S,false); }
+function unitView(u,S,inHand) {
   if(u?.kind!=='U')return null;
   const stats=['ap','dp','hp'].map(key=>{
     const value=stat(u,key), base=u.base[key], delta=value-base;
@@ -257,12 +262,36 @@ export function publicUnitDisplay(u,S) {
   if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
   const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?publicSkillNames(S,u):null;
   const printed=S?.cards[u.card.id],changes=[];
-  if(printed){
+  if(printed&&!inHand){
     if(u.lv!==printed.lv)changes.push('Lv '+u.lv);
     const up=upkeepOf(S,u);
     if(up!==(printed.up||0))changes.push('유지비 '+up);
   }
-  return {stats,statuses,skills,...(printed&&{souls:liveSoulMarks(S,u.card,u)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),kills:u.kills??0,hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+  const coins=u.coinEff||u.coin;
+  if(coins&&(u.card?.hcoin||u.coinEff)){
+    const labels=['ap','dp','hp'].flatMap(k=>{
+      const c=coins[k],original=u.coin?.[k];
+      if(!Object.hasOwn(u.card?.hcoin||{},k)&&c?.n===original?.n&&c?.op===original?.op&&c?.per===original?.per)return [];
+      return [k.toUpperCase()+' '+(c?c.op+c.per+'C'+c.n:'코인 없음')];
+    });
+    if(labels.length)changes.push(labels.join(' · '));
+  }
+  return {stats,statuses,skills,...(printed&&{souls:liveSoulMarks(S,u.card,inHand?null:u)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),...(!inHand||u.kills?{kills:u.kills??0}:{}),hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+}
+
+// Preview only stored hand modifiers, before entry triggers, equipment or auras.
+// makeUnit consumes one-shot fields and allocates a sequence, so use copies.
+export function localHandUnitDisplay(S,c){
+  if(!c||S.cards[c.id]?.t!=='U')return null;
+  if(!(c.hm?.length||c.hcoin||c.hsym||c.hset||c.hadd||c.hpT||c.hkills||c.blank||
+       c.plain||c.gsk||c.skillCard||c.sealHand||c.xsk?.length||(c.turnGift&&c.turnGift.turn===S.turn)))return null;
+  const P=S.players[0], index=P.hand.findIndex(h=>h===c||(c.k!=null&&h?.k===c.k));
+  if(index<0)return null;
+  const player={...P,hand:P.hand.slice()};
+  handTake(player,index);
+  const copy={...c},u=makeUnit({...S},player,copy,player.field.findIndex(u=>!u));
+  applyTurnGift(S,u,copy);
+  return unitView(u,S,true);
 }
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
@@ -275,7 +304,11 @@ function publicReplayBoard(S){
       return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)})};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
-    return {p:P.i,field,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
+    const back=P.back.map(c=>{
+      const prod=terrainProduction(S,c);
+      return {id:c.id,production:prod?{t:prod.t,a:{...prod.a}}:null,souls:liveSoulMarks(S,c)};
+    });
+    return {p:P.i,field,back,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
       owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card)}:{id:null})
     })))};
   });
@@ -435,7 +468,7 @@ function act0(S, a) {
     case 'terrain': {
       const before = P.soul.t;
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
-      const pr = c.prodOv || cd.prod;                           // 내려놓은 그 턴부터 소울 생성
+      const pr = terrainProduction(S,c);                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       const bonus = P.fullBonus ? 0 : fullBonus(S, P);
       if (bonus) { P.fullBonus = bonus; P.soul.t += bonus; }
