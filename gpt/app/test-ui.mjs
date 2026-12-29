@@ -116,7 +116,7 @@ try {
 
   const walk=(node,p)=>[...(p(node)?[node]:[]),...node.children.flatMap(c=>walk(c,p))];
   const action=(el,t)=>walk(el,e=>e.dataset.action===t)[0];
-  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
+  const quickCounts={summon:0,magic:0};let hiddenSeen=0;let replayChecks=0,coinSeen=0;const coinPhases=new Set();let notesSeen=0;let deathChecked=false,lastReplayFrame=null,lastReplayBoard=null;const zoomModes=new Set();let fieldZoomChecked=false;
   const roleSeen=new Set(),modeSeen=new Set();let resizeChecked=false;
   const matches=[['2','8','easy'],['8','38','normal'],['38','2','hard'],['11','16','normal'],['1001','16','normal']];
   for(const [idx,[d,o,level]] of matches.entries()){
@@ -154,6 +154,10 @@ try {
         }
         // Observe the real ordered engine event presentation until the first coin frame.
         if(nodes['replay-title'].textContent==='코인 판정'){
+          const coinPhase=nodes['combat-replay'].dataset.coinPhase;
+          if(coinPhase)coinPhases.add(coinPhase);
+          if(coinPhase==='result')assert.ok(coinPhases.has('toss'),'coin result must follow toss');
+          if(coinPhase==='toss')assert.ok(coinPhases.has('arrival'),'new coins must wait for arrival');
           assert.equal(nodes['replay-cards'].children.length,2);
           for(const actor of nodes['replay-cards'].children){
             assert.equal(actor.className,'replay-actor');const card=actor.children[0];
@@ -164,7 +168,7 @@ try {
           if(!coinSeen){nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 2×');nodes['replay-speed'].click();assert.equal(nodes['replay-speed'].textContent,'속도 1×');}
           coinSeen++;
         }
-        if(coinSeen&&deathChecked){
+        if(coinSeen&&deathChecked&&coinPhases.has('result')){
           nodes['skip-replay'].click();await delay(10);
           if(coinSeen&&nodes['combat-replay'].hidden){
             const toggle=walk(nodes.status,e=>e.dataset.control==='replay')[0];
@@ -330,7 +334,7 @@ try {
     console.log(JSON.stringify({match:idx+1,deck:d,opponent:o,level,clicks,ready,details,result:nodes.result.children.map(x=>x.textContent).join(' | ')}));
     assert.equal(nodes['archive-token'].value,'');
   }
-  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.ok(flightCount>0,'no field-to-clash animation');assert.ok(deathChecked,'no immediate death/grave update observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
+  assert.ok(quickCounts.summon>0&&quickCounts.magic>0);console.log("카드 크기 전환·더블 클릭 배치 통과:",quickCounts,"상대 뒷면 표시 확인",hiddenSeen);assert.ok(hiddenSeen>0);assert.ok(coinSeen>0,'no coin replay observed');assert.deepEqual([...coinPhases],['arrival','toss','result'],'coin presentation sequence');assert.ok(flightCount>0,'no field-to-clash animation');assert.ok(deathChecked,'no immediate death/grave update observed');console.log('전투 연출 코인 카드·수치 및 건너뛰기 통과',coinSeen,replayChecks,'카드 이동',flightCount);
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}

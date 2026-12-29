@@ -7,7 +7,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-fx69';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, freshCoinRoll } from './replay_frames.js?v=20261229-coin71';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -750,7 +750,7 @@ function replayInert(on){
 function hideReplay(){
   clearReplaySources();replayInert(false);
   const stage=$('combat-replay');
-  if(stage){stage.hidden=true;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
+  if(stage){stage.hidden=true;delete stage.dataset.coinPhase;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
   delete $('battle').dataset.replaying;
 }
 function replayCard(v,snapshot,marks){
@@ -864,7 +864,10 @@ async function playReplay(events,id){
     for(const [index,f] of frames.entries()){
       if(id!==gameId||skipReplay)break;
       clearReplaySources();
-      stage.dataset.kind=f.kind;stage.dataset.speed=replaySpeed;
+      const frameSpeed=replaySpeed,reducedMotion=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      const toss=freshCoinRoll(f)&&!reducedMotion;
+      stage.dataset.kind=f.kind;stage.dataset.speed=frameSpeed;
+      if(toss)stage.dataset.coinPhase='arrival';else delete stage.dataset.coinPhase;
       $('replay-title').textContent=f.title;$('replay-info').textContent=f.info;
       $('replay-progress').textContent=(index+1)+' / '+frames.length;
       // For a destroyed unit, capture its old position before replacing the field.
@@ -897,20 +900,35 @@ async function playReplay(events,id){
       const effect=battleEffect(f);$('replay-effects')?.replaceChildren(...(effect?[effect]:[]));
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
+      let arrivalMs=0;
       for(const {el,key,origin,oldRect} of actors){
-        if(previous.has(key)||(!oldRect&&!origin?.getBoundingClientRect)||!el.animate||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)continue;
+        if(previous.has(key)||reducedMotion)continue;
+        if(toss)arrivalMs=Math.max(arrivalMs,240);
+        if((!oldRect&&!origin?.getBoundingClientRect)||!el.animate)continue;
         const a=oldRect||origin.getBoundingClientRect(),b=el.getBoundingClientRect();
         if(!a.width||!b.width||!b.height)continue;
         const x=a.left+a.width/2-b.left-b.width/2,y=a.top+a.height/2-b.top-b.height/2;
         const scale=Math.max(.35,Math.min(1.4,a.width/b.width));
+        const flightMs=Math.min(COIN_TIMING.arrival,f.ms*.48);
         el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.65},{transform:'none',opacity:1}],
-          {duration:Math.min(360,f.ms*.48)/replaySpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
+          {duration:flightMs/frameSpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
+        if(toss)arrivalMs=Math.max(arrivalMs,flightMs);
       }
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
-      if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/replaySpeed)).catch(()=>{});
-      await pauseReplay(duration/replaySpeed);
+      if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});
+      if(toss){
+        // Newly arriving cards land first. Then every freshly rolled coin starts;
+        // the actual result stays visible briefly before the next engine event.
+        if(arrivalMs)await pauseReplay((arrivalMs+COIN_TIMING.settle)/frameSpeed);
+        if(id!==gameId||skipReplay)break;
+        stage.dataset.coinPhase='toss';
+        await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
+        if(id!==gameId||skipReplay)break;
+        stage.dataset.coinPhase='result';
+        await pauseReplay(COIN_TIMING.hold/frameSpeed);
+      }else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
   }finally{if(id===gameId){hideReplay();replaying=false;}}

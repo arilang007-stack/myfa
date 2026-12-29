@@ -34,6 +34,9 @@ function handChanges(events,definitions,localHands){
   }
   return result;
 }
+// Replay timings only; coin outcomes and combat order are engine events.
+export const COIN_TIMING=Object.freeze({spin:1200,stagger:110,hold:240,arrival:360,settle:30,static:650});
+export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
 const cardPair=e=>[e.source,e.target].filter(Boolean);
@@ -81,7 +84,7 @@ export function replayFrames(events,definitions,localHands) {
         cards=[e.a,e.d].filter(Boolean);
         title=cards.some(v=>v.rolled!==false)?'코인 판정':'전투 대치';
         info=cards.some(v=>v.rolled===false)?'이미 판정한 코인은 이번 턴 유지':'';
-        ms=cards.some(v=>v.rolled!==false&&v.f?.length)?1300:650;
+        ms=freshCoinRoll({kind,cards})?COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold:COIN_TIMING.static;
         previousPair=cards;break;
       case 'hit':
         title=e.kind==='counter'?'반격':'공격';

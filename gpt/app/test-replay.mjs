@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {newGame,actor} from '../../engine/game.js';
 import {playTurn} from '../ai_levels.js';
-import {replayFrames} from './replay_frames.js';
+import {replayFrames,COIN_TIMING,freshCoinRoll} from './replay_frames.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
 const cards=read('cards'),effects=read('effects'),abilities=read('abilities'),decks=read('decks');
 const expand=no=>decks.find(d=>d.no===no).cards.flatMap(([id,n])=>Array(n).fill(id));
@@ -37,6 +37,10 @@ const repeat=replayFrames([{e:'coin',a:first,d:retained},{e:'coin',a:{...first,r
 assert.deepEqual(repeat.map(v=>v.title),['코인 판정','전투 대치']);
 assert.equal(repeat[0].cards[1].rolled,false);
 assert.equal(repeat[1].ms,650);
+assert.equal(repeat[0].ms,1550);assert.equal(freshCoinRoll(repeat[0]),true);assert.equal(freshCoinRoll(repeat[1]),false);
+assert.equal(COIN_TIMING.spin,1200);assert.equal(COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold,repeat[0].ms);
+const noCoins=replayFrames([{e:'coin',a:{...first,f:[]},d:{...retained,f:[]}}],{})[0];
+assert.equal(freshCoinRoll(noCoins),false);assert.equal(noCoins.ms,650);
 assert.match(repeat[0].info,/유지/);
 // Only activated magic is revealed, not hidden set/destroy or opponent draw/hand.
 const hidden=[{e:'magicSet',p:1,id:'M00001'},{e:'enchantSet',p:1,id:'E00001'},{e:'draw',p:1,n:2,life:-2,ids:['U00581']},{e:'destroy',p:1,id:'M00001',slot:0},{e:'magic',p:1,id:'M00002',slot:0}];
