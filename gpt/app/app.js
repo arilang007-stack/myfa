@@ -5,7 +5,7 @@ import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
-import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
+import { cardNoteLines } from './card_notes.js?v=20261229-field74';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, freshCoinRoll } from './replay_frames.js?v=20261229-coin71';
 import { appActions, appAIAction } from './placement.js';
@@ -36,6 +36,23 @@ let available = [], swapSource = null, cardSize = 'large', detailRef = null, det
 const wideDetail = globalThis.matchMedia?.('(min-width: 640px) and (min-aspect-ratio: 4/5)');
 let replayEnabled = true, replaySpeed = 1, replaying = false, skipReplay = false, releaseReplay = null;
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
+// The engine stores rainbow production as seven attribute counters. Compress equal
+// contributions for display only; remaining attribute differences stay visible.
+const terrainColors=['암흑','불','물','숲','금속','대지','빛'];
+function productionParts(pr){
+  if(!pr)return [];
+  const a=pr.a||{}, rainbow=Math.min(...terrainColors.map(k=>Math.max(0,a[k]||0)));
+  const out=[];
+  if(rainbow>0)out.push(['무지개',rainbow]);
+  for(const [k,n] of Object.entries(a)){
+    const rest=n-(terrainColors.includes(k)?rainbow:0);
+    if(rest>0)out.push([k,rest]);
+  }
+  if(pr.t||!out.length)out.push(['무',pr.t||0]);
+  return out;
+}
+const productionText=pr=>pr?productionParts(pr).map(([k,n])=>k+' '+n).join(' · '):'없음';
+
 function name(id) { return S.cards[id]?.n || '카드'; }
 function img(id, cls) {
   const i = mk('img', cls);
@@ -360,7 +377,7 @@ function handChanges(c,compact=false){
   if(!compact&&upkeep)labels.push(upkeep);
   if(!compact&&c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
   if(c.tmOv&&c.tmOv!==d.tm)labels.push('발동 '+c.tmOv);
-  if(c.prodOv&&d.t==='L')labels.push('생산 '+costText(terrainProduction(S,c)));
+  if(c.prodOv&&d.t==='L')labels.push('생산 '+productionText(terrainProduction(S,c)));
   if(c.keepOv!=null&&c.keepOv!==Number(d.keep))labels.push('지속 '+c.keepOv+'턴');
   if(c.gear)labels.push('장착 예정 '+name(c.gear));
   for(const st of c.hst||[])if(st.name)labels.push(st.name+' 예정');
@@ -384,7 +401,7 @@ function openDetail(ref) {
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
     const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
-    const change=ref.zone==='back'&&c.prodOv?'생산 '+costText(terrainProduction(S,c)):
+    const change=ref.zone==='back'?'생산 '+productionText(terrainProduction(S,c)):
       ref.zone==='hand'?handChanges(c):'';
     const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
@@ -485,11 +502,15 @@ function terrainTile(p,i,c,snapshot=false){
   const art=costFace(c,'terrain-art',snapshot?c.souls:undefined);art.loading='eager';
   put(b,art,mk('span','terrain-name',name(c.id)));
   const badges=mk('span','terrain-souls');
-  for(const [key,n] of Object.entries(pr?.a||{}))if(n){
+  const parts=productionParts(pr);
+  for(const [key,n] of parts){
     const badge=mk('span','terrain-soul',key+' '+n);badge.dataset.soul=key;put(badges,badge);
   }
-  if(!badges.childElementCount)put(badges,mk('span','terrain-soul',pr?'무 '+pr.t:'생산 없음'));
-  else put(badges,mk('span','terrain-total','총 '+pr.t));
+  if(!parts.length)put(badges,mk('span','terrain-soul','생산 없음'));
+  b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보 · 생산 '+productionText(pr));
+  b.setAttribute('title',productionText(pr));
+  // Rare multi-attribute overrides remain inspectable without growing the whole row.
+  if(parts.length>3)badges.dataset.overflow='1';
   put(b,badges);return b;
 }
 // Both live and replay views share the physical-slot rack. Hidden cards never expose metadata.
@@ -520,6 +541,16 @@ function enchantRack(p,i,ench,snapshot=false){
   put(rack,cards);
   if(ench.length>1)put(rack,mk('span','enchant-count',String(ench.length)));
   return rack;
+}
+// The enchant shares the actual field slot. The empty placeholder retains its
+// dimensions but is not a second visible or focusable card.
+function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
+  cell.dataset.enchantLayout=occupied?'occupied':'empty';
+  if(!occupied){
+    const placeholder=cell.children[0];
+    placeholder.setAttribute('aria-hidden','true');placeholder.tabIndex=-1;
+  }
+  put(cell,enchantRack(p,i,ench,snapshot));
 }
 // Use the same engine-backed player information in either layout, never a duplicate.
 function playerInfo(i,inRail) {
@@ -573,7 +604,7 @@ function side(i) {
       put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
     }
     const ench=P.ench[j]||[];
-    if(ench.length)put(cell,enchantRack(i,j,ench));
+    if(ench.length)attachEnchant(cell,i,j,ench,!!u);
     // Sibling control leaves the card's click/drag and attachment ordering intact.
     if(i===0&&u?.kind==='U'){const trigger=shadowTrigger(u,j);if(trigger)put(cell,trigger);}
     put(f,cell);
@@ -691,7 +722,7 @@ function eventText(e) {
     case 'phase':return phaseNames[e.phase]||null;
     case 'terrain': {
       const label=p+' 지형 배치 · '+card(), s=e.soul;
-      return s?label+' · 소비('+costText(s.paid)+') · 생산('+costText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+' · 총 소울 '+s.before+' → '+s.after:label;
+      return s?label+' · 소비('+costText(s.paid)+') · 생산('+productionText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+' · 총 소울 '+s.before+' → '+s.after:label;
     }
     case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();
@@ -811,7 +842,7 @@ function showReplayBoard(board){
         if(u?.item){const item=mk('div','attached-item');put(item,costFace({id:u.item},'item-art',u.itemSouls),mk('span','',name(u.item)));put(cell,item);}
       }
       const ench=P.ench[j]||[];
-      if(ench.length)put(cell,enchantRack(P.p,j,ench,true));
+      if(ench.length)attachEnchant(cell,P.p,j,ench,!!u,true);
       return cell;
     });
     row.replaceChildren(...cells);

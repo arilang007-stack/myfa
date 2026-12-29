@@ -24,4 +24,9 @@ assert.deepEqual(cardNoteLines(cards.U02876,notes.U02876),trainee.slice(4));
 assert.ok(cardNoteLines(cards.U06613,notes.U06613).includes('▶ 성장 유닛 : 4턴째 정해진 아이템 장착.'));
 assert.deepEqual(cardNoteLines(cards.U00581,notes.U00581),[]);
 assert.deepEqual(cardNoteLines({sk:'일반공격'},['정확한 값 1.5. 아군 → 적군 : AP/DP/HP+3','','']),['정확한 값 1.5. 아군 → 적군 : AP+3, DP+3, HP+3']);
+for(const id of ['L00092','L00121']){
+ const text=cardNoteLines(cards[id],notes[id]).join(' ');
+ assert.match(text,/무지개1\(7속성 각각 1\)/);
+ assert.doesNotMatch(text,/금속\+/);
+}
 console.log('PASS 10,780 card-note records, growth/item/affinity formatting and no invented empty notes');

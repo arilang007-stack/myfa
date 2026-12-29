@@ -49,9 +49,9 @@ try{
       const bytes=await readFile(new URL(pic[0].src));
       assert.ok(bytes.length>12&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP');
       assert.ok(walk(tile,e=>e.dataset.soul==='불').length);
-      assert.match(tile.textContent,/총 1/);
+      assert.match(tile.textContent,/무 1/);
       tile.click();assert.equal(nodes.detail.open,true);
-      assert.doesNotMatch(nodes['detail-body'].textContent,/생산 총 1 · 불 1/); // soul badges remain on tile, not repeated in inspector
+      assert.match(nodes['detail-body'].textContent,/생산 불 1 · 무 1/); // current production is also accessible in the inspector
       assert.doesNotMatch(nodes['detail-body'].textContent,/엔진 데이터|효과 정보|등록된 효과 정보 없음/);
       assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
       assert.ok(walk(nodes['detail-body'],e=>e.tagName==='IMG').length);

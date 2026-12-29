@@ -77,6 +77,14 @@ window.auditEnchantRack=()=>{
  render();
  const rack=()=>Array.from($('mine').children).find(el=>el.className==='field').children[2].children.find(el=>el.className==='enchant-stack');
  const live=rack().children[0].children;
+ const cell=Array.from($('mine').children).find(el=>el.className==='field').children[2];
+ const emptyLayout=[cell.dataset.enchantLayout,cell.children[0]['aria-hidden']];
+ testHooks(S).summon(P,'U00089',2,{});
+ render();
+ const occupied=Array.from($('mine').children).find(el=>el.className==='field').children[2];
+ const occupiedLayout=[occupied.dataset.enchantLayout,occupied.children[0].dataset.publicCard];
+ testHooks(S).destroy(P,P.field[2],'effect');
+ P.field[2]=null;render();
  window.auditEnchantReplay=()=>{
    S.phase='atk';S.attacker=0;
    const board=recordedAct({t:'ready'},true)[0].board;
@@ -93,7 +101,30 @@ window.auditEnchantRack=()=>{
    const cell=Array.from($(dest.field?'enemy':'mine').children).find(el=>el.className==='field').children[dest.slot];
    targets.push(t?.element===cell&&t.ref.zone==='enchant');
  }
- return [live,targets];
+ return [live,targets,emptyLayout,occupiedLayout];
+};
+window.auditProduction=()=>{
+ const [P]=S.players,c=id=>({id,k:S.uid++});
+ const lands=Object.entries(S.cards).filter(([id,d])=>d.t==='L');
+ // Re-expand every rendered token and compare the actual production map.
+ for(const [id,d] of lands){
+   const pr=terrainProduction(S,c(id)),parts=productionParts(pr);
+   if(!pr)continue;
+   const a={};let t=0;
+   for(const [key,n] of parts){
+     if(key==='무')t=n;
+     else if(key==='무지개')for(const k of terrainColors)a[k]=(a[k]||0)+n;
+     else a[key]=(a[key]||0)+n;
+   }
+   if(t!==pr.t||Object.entries(pr.a||{}).some(([k,n])=>(a[k]||0)!==n)||Object.entries(a).some(([k,n])=>n!==(pr.a||{})[k]))throw Error('production '+id);
+ }
+ P.back=[c('L00092'),c('L00121'),c('L00129'),{...c('L00092'),prodOv:{a:{암흑:1,불:1,물:3,숲:1,금속:1,대지:1,빛:1},t:4}}];
+ render();
+ const row=()=>Array.from($('mine').children).find(x=>x.className==='back-row').children[1];
+ const tiles=row().children.slice();
+ const board=recordedAct({t:'ready'},true)[0].board;
+ showReplayBoard(board);
+ return [lands.length,tiles,row().children.slice()];
 };
 window.auditThreeShadows=()=>{
  const [P]=S.players;P.field.fill(null);const u=testHooks(S).summon(P,'U05296',0,{});
@@ -161,11 +192,12 @@ window.auditDecks=()=>{
   assert.match(nodes['card-zoom-body'].textContent,/NCS/);nodes['close-card-zoom'].click();nodes.detail.close();
   window.auditReplay();
   assert.match(first('mine','hand').children[0].textContent,/킬 3/);
-  assert.match(first('mine','land-list').textContent,/물 3.*총 4/);
+  assert.match(first('mine','land-list').textContent,/물 3.*무 4/);
   window.auditInit();
   const [expected,actual]=window.auditDirect();assert.equal(actual,expected);
  }
- window.auditInit();const [stack,targets]=window.auditEnchantRack();
+ window.auditInit();const [stack,targets,emptyLayout,occupiedLayout]=window.auditEnchantRack();
+ assert.deepEqual(emptyLayout,['empty','true']);assert.deepEqual(occupiedLayout,['occupied','U00089']);
  assert.deepEqual(targets,[true,true]);
  assert.equal(stack.length,2);assert.equal(stack[0].dataset.stack,1);assert.equal(stack[0].dataset.enchantTop,'1');assert.equal(stack[1].dataset.stack,0);
  assert.equal(stack[0].dataset.publicEnchant,'E00788');assert.match(stack[0].textContent,/3/);
@@ -176,6 +208,14 @@ window.auditDecks=()=>{
  assert.equal(rack.children[0].children[0].dataset.publicEnchant,'E00788');
  assert.equal(rack.children[0].children[1].dataset.publicEnchant,undefined);
  console.log('인챈트 고정 슬롯·겹침 순서·양측 드래그 대상·공개 스냅샷 및 발동 위치 통과');
+ window.auditInit();const [landCount,liveLands,replayLands]=window.auditProduction();
+ for(const list of [liveLands,replayLands]){
+  assert.equal(list[0].children[2].textContent,'무지개 1무 2');
+  assert.equal(list[1].children[2].textContent,'무지개 1무 1');
+  assert.equal(list[2].children[2].textContent,'무지개 1');
+  assert.equal(list[3].children[2].textContent,'무지개 1물 2무 4');
+ }
+ console.log('지형 '+landCount+'종 생산 표시 및 무지개 변경/리플레이 통과');
  window.auditInit();const expected=window.auditThreeShadows();
  const trigger=first('mine','shadow-trigger');assert.equal(trigger.dataset.shadowCount,'3');
  trigger.click();const options=nodes['shadow-picker-body'].children;

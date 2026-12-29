@@ -745,16 +745,31 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .shadow-choice-desc{grid-column:1/-1;font-size:12px;line-height:1.45;color:#e1d8e7;white-space:normal;overflow-wrap:anywhere}
 
 
-/* Slot-bound enchant pocket: full field artwork stays untouched, newest card first. */
-#battle .enchant-stack{position:relative;min-width:0;margin-top:3px;padding:3px;border:1px solid #665b80;border-top:2px solid #a998cb;border-radius:3px 3px 7px 7px;background:linear-gradient(180deg,#29243b,#141926);box-shadow:inset 0 1px 6px #080b16}
-#battle .enchant-cards{display:flex;gap:4px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 1px;scrollbar-width:thin;touch-action:pan-x pan-y}
-#battle .enchant-card{position:relative;display:flex;flex:0 0 min(100%,44px);align-items:center;justify-content:flex-start;min-width:0;min-height:52px;gap:1px;padding:2px;border:1px solid #786797;border-radius:4px;background:#25233a;box-sizing:border-box}
-#battle .enchant-card.enchant-top{border-color:#dfc6ff;box-shadow:0 0 4px #a690dc80}
+/* Enchant overlays sit INSIDE the physical slot. They never increase row height.
+   An empty slot shows the full card; a unit keeps its artwork/stats with a tappable
+   miniature on the left side of the illustration. More cards swipe horizontally. */
+#battle .field-slot[data-enchant-layout="empty"]{align-self:start}
+#battle .field-slot[data-enchant-layout="empty"]>.card.empty{visibility:hidden;pointer-events:none}
+#battle .field-slot>.enchant-stack{position:absolute;z-index:4;margin:0;padding:0;border:0;background:none;box-shadow:none;min-width:0}
+#battle .field-slot[data-enchant-layout="empty"]>.enchant-stack{inset:0}
+#battle .field-slot[data-enchant-layout="occupied"]>.enchant-stack{top:0;margin-top:35%;left:2px;width:min(calc(100% - 4px),max(44px,36%));aspect-ratio:100/142}
+#battle .enchant-cards{display:flex;width:100%;height:100%;gap:0;overflow-x:auto;overflow-y:hidden;padding:0;scrollbar-width:none;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
+#battle .enchant-cards::-webkit-scrollbar{display:none}
+#battle .enchant-card{position:relative;display:flex;flex:0 0 100%;width:100%;height:100%;min-height:0;min-width:0;align-items:stretch;justify-content:center;gap:0;padding:0;border:1px solid #bca6df;border-radius:3px;background:#211d32;box-sizing:border-box;overflow:hidden;scroll-snap-align:start}
+#battle .enchant-card.enchant-top{border-color:#d8c0ff;box-shadow:inset 0 0 3px #a690dc}
 #battle .enchant-card[data-enchant-inactive]{filter:saturate(.45);opacity:.8}
-#battle .enchant-art-frame{width:min(100%,33px);height:auto;aspect-ratio:100/142;margin:0 auto}
-#battle .enchant-art,#battle .enchant-back{width:100%;height:auto;aspect-ratio:100/142;object-fit:contain}
-#battle .enchant-name{width:100%;font-size:9px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-#battle .enchant-turn,#battle .enchant-count{position:absolute;top:2px;right:2px;min-width:13px;padding:1px 3px;text-align:center;font-size:10px;line-height:1.15;color:#fff;background:#21172ee8;border:1px solid #b6a0d0;border-radius:4px;pointer-events:none}
-#battle .enchant-count{top:-7px;right:1px;background:#4c3a69}
+#battle .enchant-art-frame{width:100%;height:auto;aspect-ratio:100/142;margin:0;flex:none}
+#battle .enchant-art,#battle .enchant-back{width:100%;height:100%;aspect-ratio:100/142;object-fit:contain}
+#battle .enchant-name{display:none}
+#battle .enchant-turn,#battle .enchant-count{position:absolute;min-width:14px;padding:1px 3px;text-align:center;font-size:10px;line-height:1.15;color:#fff;background:#21172ee8;border:1px solid #b6a0d0;border-radius:4px;pointer-events:none}
+#battle .enchant-turn{right:2px;top:2px}
+#battle .enchant-count{bottom:2px;right:2px;z-index:2;background:#4c3a69}
 #battle .field-slot.drop-valid{outline:2px solid #c5a4ff;outline-offset:2px;border-radius:5px}
 #battle .field-slot.drop-hover{outline-color:#f4d7ff;box-shadow:0 0 14px #c5a4ff}
+/* Fixed production area. All live data remains available in the card inspector. */
+#battle .terrain-card{align-self:stretch;justify-content:flex-start}
+#battle .terrain-souls{height:calc(2 * 1.35em + 4px);min-height:calc(2 * 1.35em + 4px);max-height:calc(2 * 1.35em + 4px);margin-top:auto;align-content:center;gap:1px;overflow:hidden}
+#battle .terrain-souls[data-overflow]{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}
+#battle .terrain-soul{white-space:nowrap;flex-shrink:0}
+#battle .terrain-soul[data-soul="무지개"]{background:linear-gradient(110deg,#943744,#84602a,#296d58,#315da0,#644281);color:#fff}
+#battle .terrain-soul[data-soul="무"]{background:#2b4051}

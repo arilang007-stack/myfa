@@ -6,6 +6,12 @@ const verifiedSkill = {
 export function cardNoteLines(card, entry) {
   const [ability='', partner='', affinity='']=entry||[];
   let note=ability.trim();
+  // The supplied terrain notes spell out a rainbow and omit the metal numeral.
+  // Only normalize the known seven-colour expression when the printed DB agrees.
+  const colors=['암흑','불','물','숲','금속','대지','빛'];
+  if(card?.t==='L'&&card.ps?.includes('무지개1')&&colors.every(k=>card.prod?.a?.[k]===1)){
+    note=note.replace(/7유소울\(암흑1\+불1\+물1\+숲1\+금속1?\+대지1\+빛1\)/g,'무지개1(7속성 각각 1)');
+  }
   const skill=card?.sk;
   if(skill&&verifiedSkill[skill]&&!note.includes(skill))note=skill+' : '+verifiedSkill[skill]+(note?'\n'+note:'');
   if(skill&&note.startsWith(skill+'\n'))note=skill+' : '+note.slice(skill.length+1);
