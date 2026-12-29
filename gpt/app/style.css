@@ -646,17 +646,17 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   #battle[data-replaying] .terrain-art{height:22px}
   #battle[data-replaying] .hand-tools{display:none}
 }
-/* Keep both battlefields and both terrain rows visible during planning.
+/* Prioritize full-size card art during planning on wide displays.
    Base every height-dependent art size on the small viewport (svh): mobile
    browser chrome can hide/show on scroll without resizing the card rows.
    A real orientation/window-size change still updates the layout. */
 @media(min-width:640px) and (min-aspect-ratio:4/5){
   .shell:has(#battle:not([hidden])) .mast{display:none}
   #battle:not([data-replaying])[data-card-size="large"] .side .field{
-    width:min(100%,72svh);justify-self:center
+    width:min(100%,90svh);justify-self:center
   }
   #battle:not([data-replaying])[data-card-size="large"] #mine .hand{
-    width:min(100%,82svh);justify-self:center
+    width:min(100%,108svh);justify-self:center
   }
   #battle:not([data-replaying]) #enemy .row-heading{color:#f0b0aa}
   #battle:not([data-replaying]) #mine .row-heading{color:#a3c1e9}
@@ -769,3 +769,22 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle .terrain-soul{white-space:nowrap;flex-shrink:0}
 #battle .terrain-soul[data-soul="무지개"]{background:linear-gradient(110deg,#943744,#84602a,#296d58,#315da0,#644281);color:#fff}
 #battle .terrain-soul[data-soul="무"]{background:#2b4051}
+
+/* Image-first terrain: production remains in the accessible label and live
+   inspector. Fixed artwork dimensions prevent a many-color land from
+   making either battlefield or the hand jump when a new card is placed. */
+#battle .terrain-souls{display:none}
+#battle .terrain-card,#battle[data-card-size="large"] .terrain-card{flex-basis:49px;align-items:center;gap:2px;padding:2px;min-height:0;justify-content:center}
+#battle .terrain-art-frame{width:34px;margin:0 auto}
+#battle .terrain-card>.terrain-art{width:34px;height:auto;aspect-ratio:100/142}
+#battle .terrain-name,#battle[data-card-size="large"] .terrain-name{width:100%;font-size:9px;line-height:1.2}
+#battle .land-list{align-items:stretch;min-height:64px}
+#battle .land-list>.muted{align-self:center}
+#battle .grave-zone{min-height:64px}
+#battle[data-replaying] .terrain-art-frame,#battle[data-replaying] .terrain-card>.terrain-art{width:22px;height:auto}
+#battle[data-replaying] .land-list,#battle[data-replaying] .grave-zone{min-height:46px}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+  #battle .terrain-card,#battle[data-card-size="large"] .terrain-card{flex-basis:49px}
+  #battle .battle-tools{top:56px;max-height:calc(100svh - 112px)}
+  #battle #battle-archive-status{font-size:10px;line-height:1.3;color:var(--muted)}
+}

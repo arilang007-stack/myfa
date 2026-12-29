@@ -15,7 +15,7 @@ const rowCap=(selector)=>{
 };
 const field=rowCap('#battle:not([data-replaying])[data-card-size="large"] .side .field{');
 const hand=rowCap('#battle:not([data-replaying])[data-card-size="large"] #mine .hand{');
-assert.deepEqual(field,{ratio:.72,unit:'svh'});assert.deepEqual(hand,{ratio:.82,unit:'svh'});
+assert.deepEqual(field,{ratio:.90,unit:'svh'});assert.deepEqual(hand,{ratio:1.08,unit:'svh'});
 const measure=(width,smallHeight,dynamicHeight,largeHeight)=>[field,hand].map(({ratio,unit})=>Math.min(width,ratio*({svh:smallHeight,dvh:dynamicHeight,vh:largeHeight}[unit])));
 for(const [width,smallHeight,largeHeight] of [[920,600,666],[1024,720,800],[680,520,600]]){
  const stable=measure(width,smallHeight,smallHeight,largeHeight);
@@ -23,7 +23,7 @@ for(const [width,smallHeight,largeHeight] of [[920,600,666],[1024,720,800],[680,
  for(let dynamic=smallHeight;dynamic<=largeHeight;dynamic+=5){
    assert.deepEqual(measure(width,smallHeight,dynamic,largeHeight),stable);
  }
- assert.notDeepEqual(measure(width,largeHeight,largeHeight,largeHeight),stable,'real viewport resize changes size');
+ assert.ok(measure(width,largeHeight,largeHeight,largeHeight).every((v,i)=>v>=stable[i]),'real viewport resize can grow cards up to board width');
 }
 assert.match(css,/#battle\[data-replaying\] \.side \.field\{width:min\(100%,54svh\)/);
 assert.match(css,/#detail \.detail-zoom-trigger\{width:min\(100%,20\.4svh,200px\)/);
@@ -33,5 +33,5 @@ assert.match(css,/#battle \.field-slot>\.enchant-trigger\{position:absolute/);
 assert.match(css,/@keyframes enchant-slot-glow/);
 assert.doesNotMatch(css,/data-enchant-layout/);
 assert.doesNotMatch(css,/#battle\[data-card-size="large"\] \.enchant-(?:card|art|back)/);
-assert.match(css,/#battle \.terrain-souls\{[^}]*max-height:calc\(2/);
+assert.match(css,/#battle \.terrain-souls\{display:none\}/);
 console.log('Stable viewport CSS: planning, replay, inspector, zoom, responsive width and height caps checked (numeric/static, not a browser test).');
