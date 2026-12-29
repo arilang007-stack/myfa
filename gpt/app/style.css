@@ -389,13 +389,13 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-number[data-digits="6"]{font-size:min(24px,30cqh,16cqw)}
 .unit-number:not([data-digits="1"]):not([data-digits="2"]):not([data-digits="3"]):not([data-digits="4"]):not([data-digits="5"]):not([data-digits="6"]){font-size:min(24px,30cqh,9cqw)}
 /* Status text sits on the lower edge of the illustration, away from the title and stats. */
-.unit-badges{position:absolute;left:11%;right:7%;bottom:36.6%;display:grid;align-content:end;gap:1px;padding:5cqw 2cqw 1.6cqw;background:linear-gradient(0deg,#110d17e8 0%,#110d17b8 45%,transparent 100%);pointer-events:none;z-index:2;line-height:1.15;text-align:left}
-.unit-badge{display:flex;align-items:baseline;gap:1.6cqw;min-width:0;color:#ffedc6;font-size:clamp(5px,6.8cqw,14px);font-weight:700;line-height:1.15;text-shadow:0 1px 2px #000,0 0 2px #000}
-.unit-badge.state::before{content:"";width:1.5cqw;height:1.5cqw;align-self:center;flex:none;background:#f0c474;border-radius:50%;box-shadow:0 0 2px #ffcf78}
+.unit-badges{position:absolute;left:11%;right:6%;bottom:36.6%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:1cqw;padding:0;pointer-events:none;z-index:2;line-height:1.1;text-align:center}
+.unit-badge{display:inline-flex;align-items:center;gap:.9cqw;max-width:100%;min-width:0;padding:.7cqw 1.2cqw;color:#f4e6c2;background:linear-gradient(155deg,#322c2ded,#171a20ed 65%);border-block:1px solid #9c805d9c;border-radius:1cqw;font-size:clamp(5px,5.8cqw,13px);font-weight:650;line-height:1.15;text-shadow:0 1px 2px #000}
+.unit-badge.state::before{content:"";width:2.6cqw;height:2.6cqw;flex:none;transform:rotate(45deg);background:linear-gradient(135deg,#ffedae,#957448);box-shadow:0 0 1px #000}
 .state-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.state-turns{margin-left:auto;flex:none;color:#ffda94;font-size:.88em;font-variant-numeric:tabular-nums}
-.unit-badge.state-more{font-size:clamp(5px,5.4cqw,11px);color:#e3d7c8;padding-left:3.1cqw}
-.unit-kill-marker{position:absolute;left:70%;bottom:2%;transform:translateX(-50%);z-index:1;color:#ffe6a6;background:#17202bdc;border:1px solid #c5ab6a99;border-radius:3px;padding:1px 2px;font-size:clamp(4px,5cqw,10px);font-weight:650;line-height:1.05;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.state-turns{flex:none;color:#ffdb96;font-size:.9em;font-variant-numeric:tabular-nums;border-left:1px solid #9d815c88;padding-left:1cqw}
+.unit-badge.state-more{font-size:clamp(5px,5cqw,11px);color:#e3d7c8}
+.unit-kill-marker{position:absolute;left:70%;bottom:2%;transform:translateX(-50%);z-index:1;color:#e9ce8c;background:linear-gradient(155deg,#51442b,#1c2024 50%,#322c21);border-block:1px solid #b0996199;border-radius:1cqw;padding:.6cqw 1.2cqw;font-size:clamp(4px,5cqw,10px);font-weight:750;line-height:1.05;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px #000}
 .detail-face{width:min(100%,30svh,240px);margin:0 auto 4px}
 #detail .detail-face .detail-image{width:100%;height:auto;aspect-ratio:100/142;max-width:none;max-height:none;margin:0}
 .replay-face{width:min(100%,19.7svh,180px)}
@@ -514,7 +514,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 
 /* Only changed skills are printed in the text area, using one neutral ink treatment. */
 .unit-skills{position:absolute;top:72.1%;left:3%;right:17%;display:grid;gap:0;pointer-events:none;line-height:1.16;z-index:1;text-align:left}
-.unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2cqw;padding:.7cqw 1.5cqw;border:0;background:linear-gradient(90deg,#19151af8 0%,#19151af8 88%,#19151ac9);color:#f6e6ca;font-family:inherit;font-size:clamp(5px,7cqw,15px);font-weight:700;white-space:nowrap;min-width:0;text-shadow:0 1px 1px #000}
+.unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.5cqw;padding:.55cqw 1.5cqw;border:0;border-bottom:1px solid #b49e7855;background:linear-gradient(90deg,#302521f5,#1b1a1ef0 75%,#1b1a1ed9);color:#f0e4cd;font-family:inherit;font-size:clamp(5px,6.6cqw,14px);font-weight:650;white-space:nowrap;min-width:0;text-shadow:0 1px 2px #000}
 .unit-skill-role{color:#d0b795;font-size:.78em;font-weight:600}
 .unit-skill-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .detail-skill-info,.detail-state-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
@@ -712,3 +712,34 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #replay-effects .battle-fx[data-sprite-active] :is(.fx-halo,.fx-ring,.fx-core,.fx-trail,.fx-burst,.fx-sparks,.fx-start-line,.fx-start-title){visibility:hidden}
 #replay-effects .fx-damage,#replay-effects .fx-start-title{z-index:2}
 @media(prefers-reduced-motion:reduce){#replay-effects .fx-sprite{display:none}}
+
+/* Card ornaments share the printed frame's warm metal and dark ink. Zero kills are not decorative noise. */
+.unit-kill-marker[data-zero="true"]{visibility:hidden}
+.unit-kill-marker .kill-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.unit-kill-marker::before{content:"✦";font-size:.85em;margin-right:.7cqw;color:#e0bd72}
+.card-face[data-state-count]>.art,.card-face[data-state-count]>.replay-art,.card-face[data-state-count]>.detail-image,.card-face[data-state-count]>.zoom-image{filter:drop-shadow(0 0 1px #b49a66)}
+#battle:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected){border-color:#baffea;box-shadow:0 0 0 1.5px #70e8c9,0 0 9px 1px #39dbb4aa}
+#battle:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected)::after{box-shadow:inset 0 0 0 2px #baffea}
+/* One independent touch target per field unit, even with multiple skills. */
+#battle .field-slot>.shadow-trigger{position:absolute;top:12px;right:0;z-index:7;display:grid;place-items:start end;width:44px;height:44px;max-width:100%;min-height:44px;padding:2px;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:manipulation}
+#battle .shadow-emblem{position:relative;display:grid;place-items:center;width:23px;height:23px;border:1px solid #ad94c3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#59456d,#201b2e 75%);color:#e6d4ff;font-size:13px;line-height:1;text-shadow:0 0 4px #9472d0;box-shadow:inset 0 0 0 2px #261e33,0 1px 3px #000}
+#battle .shadow-trigger[data-shadow-ready="0"] .shadow-emblem{opacity:.55;filter:saturate(.4)}
+#battle .shadow-trigger:not([data-shadow-ready="0"]) .shadow-emblem{border-color:#efe0ff;box-shadow:inset 0 0 0 2px #503069,0 0 6px #d19bff}
+.shadow-count{position:absolute;bottom:-3px;right:-2px;min-width:12px;height:12px;display:grid;place-items:center;border-radius:50%;font:700 9px/1 system-ui;background:#21152d;border:1px solid #c8adea;color:#fff}
+#battle[data-replaying] .shadow-trigger{display:none}
+#shadow-picker{width:min(92vw,420px);max-height:85svh;padding:12px;border:1px solid #ab91c4;border-radius:12px;background:linear-gradient(145deg,#2b2536,#131c28);color:#f1e7f9}
+#shadow-picker .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#shadow-picker .dialog-head h2{font-size:17px;line-height:1.3;margin:0}
+#close-shadow-picker{min-height:44px}
+#shadow-picker-body{display:grid;gap:7px}
+#shadow-picker .shadow-choice{min-height:64px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid #a492b6;border-radius:8px;background:#372b49;color:#f3ebff}
+#shadow-picker .shadow-choice:disabled{opacity:.58;cursor:default;background:#28313a}
+.shadow-choice-name{font-weight:700;line-height:1.3}
+.shadow-choice-cost{grid-row:2;font-size:12px;color:#e5cfa7}
+.shadow-choice-state{grid-column:2;grid-row:1/span 2;font-size:12px;color:#d9b6ff}
+.field-shadow-fx{position:absolute;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse,#ce9fff3b,transparent 70%);animation:field-shadow-fade .78s ease-out both}
+.field-shadow-fx .fx-sprite{position:absolute;top:0;left:50%;transform:translateX(-50%);width:auto;height:auto;max-width:125%;max-height:100%;pointer-events:none}
+@keyframes field-shadow-fade{0%,100%{opacity:0}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.field-shadow-fx{display:none}}
+
+.shadow-choice-desc{grid-column:1/-1;font-size:12px;line-height:1.45;color:#e1d8e7;white-space:normal;overflow-wrap:anywhere}

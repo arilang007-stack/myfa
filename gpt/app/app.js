@@ -95,7 +95,7 @@ function recordedAct(a,replay){
 function error(err) {
   archiveCall(()=>archive.finish('error',S));
   failed = true; busy = false; available = [];
-  closeCardZoom(); stopReplay(); hideReplay(); replaying=false;
+  closeCardZoom(); closeShadowPicker(); stopReplay(); hideReplay(); replaying=false;
   console.error('대전 처리 오류', err);
   $('error').textContent = '대전을 계속할 수 없습니다. 새 대전을 시작해 주세요.';
   $('error').hidden = false;
@@ -142,10 +142,12 @@ async function humanAction(a) {
   try {
     if (!appActions(S).some(b => same(a,b))) return;
     if ($('detail').open) $('detail').close();
+    const shadowKey=a.t==='shadow'?S.players[0].field[a.slot]?.card.k:null;
+    closeShadowPicker();
     swapSource=null;
     const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
     if (hasReplay(events)) { busy=true; await playReplay(events,id); }
-    if(id!==gameId)return; busy=false; render(); runAI(id);
+    if(id!==gameId)return; busy=false; render(); if(shadowKey!=null)animateShadowActivation(events,shadowKey);runAI(id);
   } catch(e) { error(e); }
 }
 async function runAI(id) {
@@ -313,7 +315,9 @@ function overlayFace(c,view,cls='art') {
   if(view.changes?.length)put(frame,mk('span','unit-changes',view.changes.join(' · ')));
   const badges=mk('span','unit-badges');
   if(view.kills!=null){
-    const kill=mk('span','unit-kill-marker','킬 '+view.kills);
+    const kill=mk('span','unit-kill-marker');
+    kill.dataset.zero=String(view.kills===0);
+    put(kill,mk('span','kill-word','킬 '),mk('span','kill-count',view.kills));
     kill.setAttribute('aria-label','킬 수 '+view.kills);
     kill.setAttribute('title','이 유닛의 킬 수 '+view.kills);put(frame,kill);
   }
@@ -322,7 +326,7 @@ function overlayFace(c,view,cls='art') {
     const label=state.name+(state.left?' · 남은 '+state.left+'턴':'');
     b.setAttribute('title',label);b.setAttribute('aria-label',label);
     put(b,mk('span','state-name',state.name));
-    if(state.left)put(b,mk('span','state-turns',state.left+'턴'));
+    if(state.left)put(b,mk('span','state-turns',state.left));
     put(badges,b);
   }
   if(badges.childElementCount){
@@ -331,7 +335,7 @@ function overlayFace(c,view,cls='art') {
       // Keep the miniature card legible; the inspector lists every state.
       badges.replaceChildren(...Array.from(badges.children).slice(0,1),mk('span','unit-badge state-more','외 '+(all.length-1)+'개'));
     }
-    put(frame,badges);
+    frame.dataset.stateCount=String(all.length);put(frame,badges);
   }
   return frame;
 }
@@ -399,6 +403,7 @@ function openDetail(ref) {
       const skillInfo=mk('div','detail-skill-info');
       put(skillInfo,mk('p','detail-note','공격 기술: '+view.skills.attack),mk('p','detail-note','방어 기술: '+view.skills.defense));put(box,skillInfo);
     }
+    if(view?.kills!=null)put(box,mk('p','detail-note detail-kill','킬 수 '+view.kills));
     if(view?.statuses?.length){
       const states=mk('div','detail-state-info');
       put(states,mk('h3','detail-note-heading','현재 상태'));
@@ -546,6 +551,8 @@ function side(i) {
       ench.forEach((e,k)=>put(cards,enchantTile(i,j,k,e)));
       put(stack,cards);put(cell,stack);
     }
+    // Sibling control leaves the card's click/drag and attachment ordering intact.
+    if(i===0&&u?.kind==='U'){const trigger=shadowTrigger(u,j);if(trigger)put(cell,trigger);}
     put(f,cell);
   });
   const count=P.hand.filter(Boolean).length;const handTitle=rowTitle('핸드',count+' / '+P.hand.length);
@@ -574,15 +581,75 @@ function abilityList() {
     else put(row,mk('span','muted',h.need&&h.c<h.need?'충전 중':'사용 불가'));put(heroes,row);
   }
   if(!P.hero.length)put(heroes,mk('p','muted','획득한 능력 없음'));
-  for(const [slot,u] of P.field.entries())for(const [k,sh] of shadowsOf(S,u).entries()){
+  for(const [slot,u] of P.field.entries())for(const {sh,a,cost,reason} of shadowEntries(u,slot)){
     const row=mk('div','ability');
-    const a=available.find(a=>a.t==='shadow'&&a.slot===slot&&a.k===k);
-    if(u.shGone?.includes(k))continue;
-    const open=shadowOpen(S,u,k),info=open?' · '+costText(shadowCost(S,u,k)):'';
-    put(row,mk('span','',(slot+1)+'번 '+name(u.card.id)+' · '+(sh.n||sh.kind)+info));
-    if(a)put(row,actionButton(a));else put(row,mk('span','muted',open&&available.length?'소울 부족':sh.nr&&u.shUse?.[k]?'이번 턴 사용함':'사용 불가'));put(shadows,row);
+    put(row,mk('span','',(slot+1)+'번 '+name(u.card.id)+' · '+(sh.n||sh.kind)+(cost?' · '+costText(cost):'')));
+    if(a)put(row,actionButton(a));else put(row,mk('span','muted',reason));put(shadows,row);
   }
   if(!shadows.childElementCount)put(shadows,mk('p','muted','필드에 섀도우 능력 없음'));
+}
+function shadowEntries(u,slot){
+  return shadowsOf(S,u).flatMap((sh,k)=>{
+    if(u.shGone?.includes(k))return [];
+    const a=available.find(a=>a.t==='shadow'&&a.slot===slot&&a.k===k);
+    const open=shadowOpen(S,u,k);
+    const cost=shadowCost(S,u,k);
+    const reason=a?'사용 가능':sh.nr&&u.shUse?.[k]?'이번 턴 사용함':open&&available.length?'소울 부족':'사용 불가';
+    return [{k,sh,a,cost,reason}];
+  });
+}
+function closeShadowPicker(){
+  const d=$('shadow-picker');if(d?.open)d.close();
+  $('shadow-picker-body')?.replaceChildren();
+}
+function openShadowPicker(slot,key){
+  const u=S?.players[0].field[slot],d=$('shadow-picker');
+  if(!d||!u||u.card.k!==key||replaying)return;
+  const rows=shadowEntries(u,slot);if(!rows.length)return;
+  $('shadow-picker-title').textContent=name(u.card.id)+' · 섀도우';
+  const body=$('shadow-picker-body');body.replaceChildren();
+  // Use the existing DB's original ability notes only when alignment is unambiguous.
+  const notes=cardNoteLines(S.cards[u.card.id],cardNotes[u.card.id]).filter(line=>/^[▶☆].*섀도우/.test(line));
+  const all=shadowsOf(S,u);
+  for(const entry of rows){
+    const {sh,a,cost,reason}=entry;
+    const row=btn('',()=>{
+      // Revalidate against the current card instance and the engine's legal action set.
+      if(S?.players[0].field[slot]?.card.k!==key)return closeShadowPicker();
+      if(a)humanAction(a);
+    },'shadow-choice');
+    row.disabled=!a;row.dataset.ability=entry.k;row.dataset.action='shadow';
+    put(row,mk('span','shadow-choice-name',sh.n||sh.kind+' '+(entry.k+1)),
+      mk('span','shadow-choice-cost',cost?costText(cost):'비용 미확정'),
+      mk('span','shadow-choice-state',reason));
+    const explanation=sh.n?notes.find(line=>line.includes(sh.n)):(notes.length===all.length?notes[entry.k]:null);
+    if(explanation)put(row,mk('span','shadow-choice-desc',explanation.split(/[①②③④⑤]/)[0]));
+    put(body,row);
+  }
+  if(!d.open)d.showModal();
+}
+function shadowTrigger(u,slot){
+  const rows=shadowEntries(u,slot);
+  if(!rows.length)return null;
+  const count=rows.filter(r=>r.a).length;
+  const b=btn('',()=>openShadowPicker(slot,u.card.k),'shadow-trigger');
+  b.dataset.shadowReady=String(count);b.dataset.shadowCount=String(rows.length);
+  b.setAttribute('aria-label',name(u.card.id)+' 섀도우 스킬 '+rows.length+'개 · 사용 가능 '+count+'개');
+  b.setAttribute('title','섀도우 능력');
+  const mark=mk('span','shadow-emblem','◆');
+  if(rows.length>1)put(mark,mk('small','shadow-count',rows.length));
+  put(b,mark);return b;
+}
+// Only decorate a unit that still has the same public instance after its ability resolves.
+function animateShadowActivation(events,key){
+  if(!events.some(e=>e.e==='shadow'&&e.p===0)||key==null||!replayEnabled)return;
+  const field=Array.from($('mine').children).find(e=>e.className==='field');
+  const cell=Array.from(field?.children||[]).find(c=>c.children[0]?.dataset.publicKey===String(key));
+  if(!cell)return;
+  const layer=mk('div','field-shadow-fx battle-fx');layer.dataset.type='shadow';
+  layer.setAttribute('aria-hidden','true');put(cell,layer);
+  void optionalSprites().then(m=>m?.playSprite(layer,{fx:{type:'shadow'},cards:[]},750)).catch(()=>{});
+  setTimeout(()=>layer.remove?.(),800);
 }
 function eventText(e) {
   // 허용 목록만 표시: 비공개 효과의 id, 원시 로그, 핸드/덱 이동 카드명은 노출하지 않는다.
@@ -853,7 +920,7 @@ async function returnPair(actors,next){
   if(moving)await pauseReplay(220/replaySpeed);
 }
 async function playReplay(events,id){
-  closeCardZoom();if($('detail').open)$('detail').close();
+  closeCardZoom();closeShadowPicker();if($('detail').open)$('detail').close();
   const stage=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards,localHands);
   if(!frames.length){replaying=false;return;}
@@ -950,6 +1017,7 @@ function sizeToggle(){
 }
 function render() {
   if(!S)return;
+  if($('shadow-picker')?.open)closeShadowPicker();
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
   const over=S.phase==='over', mineRole=over?'over':role(S,0);
   const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');
@@ -980,7 +1048,7 @@ function render() {
 }
 function restart() {
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
-  gameId++; closeCardZoom();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
+  gameId++; closeCardZoom();closeShadowPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
@@ -988,6 +1056,8 @@ function restart() {
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>{closeCardZoom();$('detail').close();});
 $('close-card-zoom')?.addEventListener('click',closeCardZoom);
+$('close-shadow-picker')?.addEventListener('click',closeShadowPicker);
+$('shadow-picker')?.addEventListener('cancel',e=>{e.preventDefault();closeShadowPicker();});
 $('card-zoom')?.addEventListener('click',e=>{if(e.target===$('card-zoom'))closeCardZoom();});
 $('card-zoom')?.addEventListener('cancel',e=>{e.preventDefault();closeCardZoom();});
 wideDetail?.addEventListener('change',()=>{

@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
@@ -71,6 +71,11 @@ window.auditInit=()=>{
   };
 };
 
+window.auditThreeShadows=()=>{
+ const [P]=S.players;P.field.fill(null);const u=testHooks(S).summon(P,'U05296',0,{});
+ P.soul={a:{암흑:1},t:1};S.phase='atk';S.attacker=0;render();
+ return appActions(S).filter(a=>a.t==='shadow').map(a=>a.k);
+};
 window.auditDecks=()=>{
  const [P,Q]=S.players;
  const pool=process.argv.includes('--all')?new Set(Object.keys(baseCards)):new Set(decks.flatMap(d=>d.cards.map(([id])=>id)));
@@ -112,7 +117,13 @@ window.auditDecks=()=>{
   action('heroes','hero').click();
   assert.deepEqual(window.auditState().slice(0,3),[0,1,1]);
   assert.equal(action('heroes','hero'),undefined);
-  action('shadows','shadow').click();
+  const shadow=first('mine','shadow-trigger');assert.ok(shadow);
+  assert.equal(shadow.dataset.shadowReady,'1');shadow.click();
+  assert.equal(nodes['shadow-picker'].open,true);
+  const choices=nodes['shadow-picker-body'].children;
+  assert.equal(choices.length,1);assert.equal(choices[0].disabled,false);
+  assert.match(choices[0].textContent,/봉인부여/);choices[0].click();
+  assert.equal(nodes['shadow-picker'].open,false);
   assert.deepEqual(window.auditState(),[0,0,1,1]);
   assert.match(nodes.events.textContent,/워터소울/);assert.match(nodes.events.textContent,/봉인부여/);
   first('enemy','enchant-hidden').click();assert.equal(nodes['detail-title'].textContent,'비공개 인챈트');
@@ -130,5 +141,11 @@ window.auditDecks=()=>{
   window.auditInit();
   const [expected,actual]=window.auditDirect();assert.equal(actual,expected);
  }
+ window.auditInit();const expected=window.auditThreeShadows();
+ const trigger=first('mine','shadow-trigger');assert.equal(trigger.dataset.shadowCount,'3');
+ trigger.click();const options=nodes['shadow-picker-body'].children;
+ assert.equal(options.length,3);assert.deepEqual(options.filter(x=>!x.disabled).map(x=>Number(x.dataset.ability)),expected);
+ assert.match(options[0].textContent,/능력분쇄/);
+ assert.equal(options[2].disabled,true);nodes['close-shadow-picker'].click();
  window.auditInit();console.log(window.auditDecks());
 }finally{await unlink(fixture);}
