@@ -748,12 +748,13 @@ function battle(S) {
     fight(S, A, u, D, d, rate);
     if (alive(S, u)) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
   }
-  // Forced, action-ready magic must still resolve if no combatant met it.
-  // Resolve remaining cards in field order, including effects that create
-  // further ready magic. Explicitly action-disabled entries wait as usual.
-  const waiting = () => [A,D].flatMap(P=>P.field).find(m=>m?.kind==='M'&&forcedFieldMagic(m)&&!m.acted);
+  // Ready magic resolves even if no combatant met it. Ordinary spells
+  // still obey their current role; forced spells use fieldTimingOk's
+  // existing exception. Preserve all card-specific effect conditions.
+  const waiting = () => [A,D].flatMap(P=>P.field)
+    .find(m=>m?.kind==='M'&&!m.acted&&fieldTimingOk(S,m,role(S,m.owner)));
   for (let n=0, m; (m=waiting()); n++) {
-    if (n>=100) throw Error('forced field magic resolution loop');
+    if (n>=100) throw Error('remaining field magic resolution loop');
     fireMagic(S,S.players[m.owner],m);
     if (checkLife(S)) return;
   }
