@@ -101,7 +101,13 @@ try{
     }
     for(const card of query(nodes.mine,'hand').filter(e=>e.className.includes('can-act'))){
       card.click();const a=action(nodes['detail-actions'],'enchant');
-      if(a){a.click();break;}nodes['close-detail'].click();
+      if(a){
+        const before=query(nodes.mine,'enchant').length;
+        nodes['close-detail'].click();card.click(1);assert.equal(nodes.detail.open,false);card.click(2);
+        assert.equal(query(nodes.mine,'enchant').length,before+1);
+        console.log('인챈트 더블 클릭 직후 지정 필드 이미지 배치');
+        break;
+      }nodes['close-detail'].click();
     }
     checkEnchants();await checkLands('enemy');
     if(placed===3&&tiles('enemy').length>=3&&seenOwn&&seenHidden&&seenOpen)break;

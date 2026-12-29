@@ -31,7 +31,7 @@ export function dropAction(actions, source, target) {
 // Only the engine-approved, app-filtered placement action can be used by a double tap.
 export function quickPlacementAction(actions,source) {
   if(source?.p!==0||source.zone!=='hand')return null;
-  return actions.find(a=>a.h===source.i&&['terrain','summon','magic'].includes(a.t))||null;
+  return actions.find(a=>a.h===source.i&&['terrain','summon','magic','enchant'].includes(a.t))||null;
 }
 
 export const DOUBLE_TAP_MS=300, LONG_PRESS_MS=500, TOUCH_DRAG_PAUSE_MS=130;

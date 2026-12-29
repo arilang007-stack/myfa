@@ -466,7 +466,7 @@ function cardTile(ref,c,u=null) {
   p.type='button';
   if(c){
     const own=ref.p===0&&(ref.zone==='hand'||ref.zone==='field');
-    const quick=own&&ref.zone==='hand'&&['L','U','M'].includes(S.cards[c.id]?.t);
+    const quick=own&&ref.zone==='hand'&&['L','U','M','E'].includes(S.cards[c.id]?.t);
     bindCardDrag({element:p,source:ref,targets:own?()=>dragTargets(ref):()=>[],actions:()=>available,
       execute:humanAction,onTap:()=>tapCard(ref),onLongPress:()=>openDetail(ref),
       onDoubleTap:quick?()=>{const a=quickPlacementAction(available,ref);if(a)humanAction(a);else openDetail(ref);}:undefined});

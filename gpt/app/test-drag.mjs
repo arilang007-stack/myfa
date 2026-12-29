@@ -98,6 +98,11 @@ for(const type of ['touch','mouse']){
   assert.equal(quick,1);assert.deepEqual(executed,[{t:'terrain',h:0}]);assert.equal(short,0);
   await delay(DOUBLE_TAP_MS+20);assert.equal(short,0);
   press();release();await delay(DOUBLE_TAP_MS+20);assert.equal(short,1);
+  // Mouse and touch enchant double tap execute the engine's exact action once.
+  actions=[{t:'enchant',h:0}];press();release();press();release();
+  assert.equal(quick,2);assert.deepEqual(executed,[{t:'terrain',h:0},{t:'enchant',h:0}]);
+  // Reset local gesture counters so the general regression cases remain unchanged.
+  quick=1;executed=[{t:'terrain',h:0}];
   // Long press works even when the engine permits no action.
   actions=[];press();await delay(LONG_PRESS_MS+700);assert.equal(long,1);release();
   assert.equal(short,1);assert.equal(quick,1);
@@ -120,7 +125,7 @@ for(const type of ['touch','mouse']){
   console.log(type+': 더블 탭·단일 탭·길게 누르기·드래그 구분 통과');
 }
 const base=[{t:'terrain',h:0},{t:'summon',h:1,slot:0},{t:'magic',h:2,slot:0},{t:'item',h:3,slot:4},{t:'enchant',h:4},{t:'burn',h:5}];
-for(let i=0;i<6;i++)assert.equal(quickPlacementAction(base,{...h,i}),i<3?base[i]:null);
+for(let i=0;i<6;i++)assert.equal(quickPlacementAction(base,{...h,i}),(i<3||i===4)?base[i]:null);
 assert.equal(quickPlacementAction(base,{...h,p:1}),null);
 assert.equal(quickPlacementAction(base,{...h,zone:'field'}),null);
 // Unplayable/scrollable card can be held without any legal drop targets.
