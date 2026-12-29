@@ -8,10 +8,12 @@ import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
 import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-fx69';
-import { warmSprites, playSprite } from './battle_sprites.js?v=20261229-fx69';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
+// Optional decoration must never be required to load the battle engine.
+let spriteModule;
+const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20261229-fx69').catch(()=>null);
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
   const e = document.createElement(tag);
@@ -107,7 +109,6 @@ async function load() {
       }),
       fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();})
     ]);
-    warmSprites();
     baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes;
     decks = selectTestDecks(ds,cards);
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
@@ -116,6 +117,7 @@ async function load() {
       $(id).disabled = false;
     }
     $('opponent').selectedIndex = Math.min(3, decks.length-1);
+    void optionalSprites().then(m=>m?.warmSprites()).catch(()=>{});
     $('start').disabled = false; $('load-status').textContent = decks.length + '종의 시험 덱 · 천포 ' + decks.filter(d=>d.rule==='천포').length + ' · 노말 ' + decks.filter(d=>d.rule==='노말').length;
   } catch (e) { $('load-status').textContent = '불러오기 실패. 새로고침 후 다시 시도하세요.'; error(e); }
 }
@@ -907,7 +909,7 @@ async function playReplay(events,id){
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
-      if(effect)void playSprite(effect,f,duration/replaySpeed).catch(()=>{});
+      if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/replaySpeed)).catch(()=>{});
       await pauseReplay(duration/replaySpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
