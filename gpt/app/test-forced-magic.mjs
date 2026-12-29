@@ -36,10 +36,14 @@ for(const opponentAttacks of [true,false]){
 }
 {
  const S=fresh(),P=S.players[0],Q=S.players[1];const id='M03190';
- // Hand placement during its printed defense phase, left waiting because no attacker.
+ // A hand-placed defense spell resolves without an attacker, while wrong-role magic waits.
  act(S,{t:'ready'});Q.hand[0]=card(S,id);const a=legalActions(S).find(a=>a.t==='magic'&&a.h===0);
- assert.ok(a);act(S,a);const m=Q.field[a.slot];act(S,{t:'ready'});assert.equal(Q.field[a.slot],m);assert.equal(m.handSetOwner,1);
- const log=next(S);assert.ok(!log.some(e=>e.e==='magic'&&e.id===id));assert.equal(Q.field[a.slot],m);
+ assert.ok(a);act(S,a);const m=Q.field[a.slot];const events=act(S,{t:'ready'});
+ assert.equal(events.filter(e=>e.e==='magic'&&e.id===id&&e.p===1).length,1);
+ assert.ok(Q.grave.includes(m.card));assert.equal(m.handSetOwner,1);
+ // Put an otherwise ordinary defense-only spell on the attacking side.
+ const other={...m,card:card(S,id),slot:0,acted:false};Q.field[0]=other;
+ const log=next(S);assert.ok(!log.some(e=>e.e==='magic'&&e.id===id));assert.equal(Q.field[0],other);
  assertState(S);
 }
 {
