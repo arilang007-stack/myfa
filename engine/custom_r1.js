@@ -894,14 +894,20 @@ const control = x => {
     x.S.log.push({ e:'controlSkip', p, skill, id:h.id, reason, toCost:fromCost });
     return;
   }
-  // 인쇄 비용으로 재생성하면 원래 레벨로 돌아올 때 기존 비용이 그대로 남는다.
+  // 컨트롤카드의 소환 소울 감소는 해당 카드 인스턴스에 계속 남는다.
   const fromLv = lvOf(x, h), a = { ...base.a };
   if (fromCost <= colored(base)) {
     const k = Object.keys(a).find(k => a[k] > 0);
     if (k) a[k]--;
   }
   h.lvOv = Math.max(0, fromLv - 1);
+  h.lvPerm = true;
   h.costOv = { a, t:fromCost - 1 };
+  // NCS가 먼저 사라지고, 남은 무소울이 유지비보다 적으면 실제 유지비도 줄인다.
+  if (x.card(h).t === 'U') {
+    const neutral = h.costOv.t - colored(h.costOv), up = x.handUp(h);
+    if (up > neutral) h.hup = (h.hup || 0) - (up - Math.max(0, neutral));
+  }
   delete h.costAdd;
   x.S.log.push({ e:'handFx', p, skill, id:h.id, op:'modify_level', fromLv, toLv:h.lvOv, fromCost, toCost:h.costOv.t });
 };
