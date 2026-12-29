@@ -2,7 +2,7 @@ import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
@@ -427,10 +427,20 @@ function dropTarget(el,ref) {
   if(ref.i!=null)el.dataset.dropIndex=ref.i;
   return el;
 }
-function dragTargets() {
-  return [...document.querySelectorAll('[data-drop-zone]')].map(element=>({element,ref:{
+function dragTargets(source) {
+  const targets=[...document.querySelectorAll('[data-drop-zone]')].map(element=>({element,ref:{
     zone:element.dataset.dropZone,p:Number(element.dataset.dropPlayer),i:Number(element.dataset.dropIndex)
   }}));
+  if(source?.zone==='hand'&&source.p===0&&available.some(a=>a.t==='enchant'&&a.h===source.i)){
+    const c=cardAt(source);
+    if(c){
+      const dest=enchantDestination(S,source.p,c);
+      const field=Array.from($(dest.field?'enemy':'mine').children).find(el=>el.className==='field');
+      const element=field?.children[dest.slot];
+      if(element)targets.push({element,ref:{zone:'enchant',p:0,i:dest.slot}});
+    }
+  }
+  return targets;
 }
 function cardTile(ref,c,u=null) {
   const acts=actionsFor(ref);
@@ -440,7 +450,7 @@ function cardTile(ref,c,u=null) {
   if(c){
     const own=ref.p===0&&(ref.zone==='hand'||ref.zone==='field');
     const quick=own&&ref.zone==='hand'&&['L','U','M'].includes(S.cards[c.id]?.t);
-    bindCardDrag({element:p,source:ref,targets:own?dragTargets:()=>[],actions:()=>available,
+    bindCardDrag({element:p,source:ref,targets:own?()=>dragTargets(ref):()=>[],actions:()=>available,
       execute:humanAction,onTap:()=>tapCard(ref),onLongPress:()=>openDetail(ref),
       onDoubleTap:quick?()=>{const a=quickPlacementAction(available,ref);if(a)humanAction(a);else openDetail(ref);}:undefined});
   } else p.addEventListener('click',()=>tapCard(ref));
@@ -482,15 +492,34 @@ function terrainTile(p,i,c,snapshot=false){
   else put(badges,mk('span','terrain-total','총 '+pr.t));
   put(b,badges);return b;
 }
-function enchantTile(p,i,j,e){
-  const ref={p,zone:'enchant',i,j}, visible=visibleEnchant(e);
-  const b=mk('button','enchant-card'+(visible?'':' enchant-hidden'));b.type='button';
-  bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
-  b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
-  b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(e.card.id):'비공개 인챈트')+' 카드 정보');
-  if(visible){const art=costFace(e.card,'enchant-art');art.loading='eager';put(b,art,mk('span','enchant-name',name(e.card.id)));}
-  else put(b,mk('span','back enchant-back','◆'));
+// Both live and replay views share the physical-slot rack. Hidden cards never expose metadata.
+function enchantTile(p,i,j,e,snapshot=false,top=false){
+  const ref={p,zone:'enchant',i,j}, visible=snapshot?!!e.id:visibleEnchant(e);
+  const id=visible?(snapshot?e.id:e.card.id):null;
+  const b=mk(snapshot?'div':'button','enchant-card'+(visible?'':' enchant-hidden')+(top?' enchant-top':''));
+  if(!snapshot){
+    b.type='button';bindCardDrag({element:b,source:ref,onTap:()=>openDetail(ref)});
+    b.dataset.zone='enchant';b.dataset.index=i;b.dataset.stack=j;b.dataset.player=p;
+  }
+  b.dataset.enchantOwner=String(e.owner);
+  if(top)b.dataset.enchantTop='1';
+  b.setAttribute('aria-label',(i+1)+'번 칸 '+(visible?name(id):'비공개 인챈트')+(top?' · 최상단':'')+(visible&&e.keep!=null?' · 남은 턴 '+e.keep:'')+' 카드 정보');
+  if(visible){
+    b.dataset.publicEnchant=id;
+    const art=costFace(snapshot?{id}:e.card,'enchant-art',snapshot?e.souls:undefined);
+    art.loading='eager';put(b,art,mk('span','enchant-name',name(id)));
+    if(e.keep!=null)put(b,mk('span','enchant-turn',String(e.keep)));
+    if(e.ok===false)b.dataset.enchantInactive='1';
+  }else put(b,mk('span','back enchant-back','◆'));
   return b;
+}
+function enchantRack(p,i,ench,snapshot=false){
+  const rack=mk('div','enchant-stack'),cards=mk('div','enchant-cards');
+  rack.setAttribute('aria-label',(i+1)+'번 칸 인챈트 '+ench.length+'장');
+  for(let j=ench.length-1;j>=0;j--)put(cards,enchantTile(p,i,j,ench[j],snapshot,j===ench.length-1));
+  put(rack,cards);
+  if(ench.length>1)put(rack,mk('span','enchant-count',String(ench.length)));
+  return rack;
 }
 // Use the same engine-backed player information in either layout, never a duplicate.
 function playerInfo(i,inRail) {
@@ -544,13 +573,7 @@ function side(i) {
       put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
     }
     const ench=P.ench[j]||[];
-    if(ench.length){
-      const stack=mk('div','enchant-stack');
-      put(stack,mk('span','enchant',(j+1)+'번 · 인챈트 '+ench.length));
-      const cards=mk('div','enchant-cards');
-      ench.forEach((e,k)=>put(cards,enchantTile(i,j,k,e)));
-      put(stack,cards);put(cell,stack);
-    }
+    if(ench.length)put(cell,enchantRack(i,j,ench));
     // Sibling control leaves the card's click/drag and attachment ordering intact.
     if(i===0&&u?.kind==='U'){const trigger=shadowTrigger(u,j);if(trigger)put(cell,trigger);}
     put(f,cell);
@@ -714,7 +737,12 @@ function replaySource(v){
   const panel=$((v.field??v.p)===1?'enemy':'mine');
   const field=Array.from(panel.children).find(el=>el.className==='field');
   if(!field||v.slot==null)return {};
-  if(v.field!=null)return {origin:field.children[v.slot]}; // Enchants stay attached to their physical slot.
+  if(v.field!=null){
+    const cell=field.children[v.slot],rack=Array.from(cell?.children||[]).find(el=>el.className==='enchant-stack');
+    const top=rack?.children[0]?.children[0];
+    // The engine activates the top enchant only; otherwise highlight the physical slot.
+    return {origin:top&&(!v.id||top.dataset.publicEnchant===v.id)?top:cell};
+  }
   const at=Array.from(field.children).find(el=>Number(el.dataset.engineSlot)===v.slot)||field.children[v.slot];
   const tile=at?.children[0];
   if(tile&&(v.id&&tile.dataset.publicCard===v.id||!v.id&&tile.className.includes('field-hidden')||v.action==='cast'&&tile.className.includes('field-hidden')))return {origin:tile,dim:tile};
@@ -783,17 +811,7 @@ function showReplayBoard(board){
         if(u?.item){const item=mk('div','attached-item');put(item,costFace({id:u.item},'item-art',u.itemSouls),mk('span','',name(u.item)));put(cell,item);}
       }
       const ench=P.ench[j]||[];
-      if(ench.length){
-        const stack=mk('div','enchant-stack'),cards=mk('div','enchant-cards');
-        put(stack,mk('span','enchant',(j+1)+'번 · 인챈트 '+ench.length));
-        for(const e of ench){
-          const tile=mk('div','enchant-card'+(e.id?'':' enchant-hidden'));
-          if(e.id)put(tile,costFace({id:e.id},'enchant-art',e.souls),mk('span','enchant-name',name(e.id)));
-          else put(tile,mk('span','back enchant-back','◆'));
-          put(cards,tile);
-        }
-        put(stack,cards);put(cell,stack);
-      }
+      if(ench.length)put(cell,enchantRack(P.p,j,ench,true));
       return cell;
     });
     row.replaceChildren(...cells);

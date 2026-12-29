@@ -743,3 +743,18 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(prefers-reduced-motion:reduce){.field-shadow-fx{display:none}}
 
 .shadow-choice-desc{grid-column:1/-1;font-size:12px;line-height:1.45;color:#e1d8e7;white-space:normal;overflow-wrap:anywhere}
+
+
+/* Slot-bound enchant pocket: full field artwork stays untouched, newest card first. */
+#battle .enchant-stack{position:relative;min-width:0;margin-top:3px;padding:3px;border:1px solid #665b80;border-top:2px solid #a998cb;border-radius:3px 3px 7px 7px;background:linear-gradient(180deg,#29243b,#141926);box-shadow:inset 0 1px 6px #080b16}
+#battle .enchant-cards{display:flex;gap:4px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 1px;scrollbar-width:thin;touch-action:pan-x pan-y}
+#battle .enchant-card{position:relative;display:flex;flex:0 0 min(100%,44px);align-items:center;justify-content:flex-start;min-width:0;min-height:52px;gap:1px;padding:2px;border:1px solid #786797;border-radius:4px;background:#25233a;box-sizing:border-box}
+#battle .enchant-card.enchant-top{border-color:#dfc6ff;box-shadow:0 0 4px #a690dc80}
+#battle .enchant-card[data-enchant-inactive]{filter:saturate(.45);opacity:.8}
+#battle .enchant-art-frame{width:min(100%,33px);height:auto;aspect-ratio:100/142;margin:0 auto}
+#battle .enchant-art,#battle .enchant-back{width:100%;height:auto;aspect-ratio:100/142;object-fit:contain}
+#battle .enchant-name{width:100%;font-size:9px;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#battle .enchant-turn,#battle .enchant-count{position:absolute;top:2px;right:2px;min-width:13px;padding:1px 3px;text-align:center;font-size:10px;line-height:1.15;color:#fff;background:#21172ee8;border:1px solid #b6a0d0;border-radius:4px;pointer-events:none}
+#battle .enchant-count{top:-7px;right:1px;background:#4c3a69}
+#battle .field-slot.drop-valid{outline:2px solid #c5a4ff;outline-offset:2px;border-radius:5px}
+#battle .field-slot.drop-hover{outline-color:#f4d7ff;box-shadow:0 0 14px #c5a4ff}

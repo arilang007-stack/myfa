@@ -43,6 +43,11 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
 
 // ---------- 내부 도우미 ----------
 const C = (S, card) => S.cards[card.id];
+// Shared placement destination: the enchant is attached to a physical slot, not a unit.
+export function enchantDestination(S, owner, card) {
+  const cd=C(S,card);
+  return {field:cd.side==='foe'?other(owner):owner,slot:cd.slot};
+}
 // 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
 // costOv = 핸드에서 레벨이 바뀐 비용(3-12)
 export const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
@@ -309,7 +314,7 @@ function publicReplayBoard(S){
       return {id:c.id,production:prod?{t:prod.t,a:{...prod.a}}:null,souls:liveSoulMarks(S,c)};
     });
     return {p:P.i,field,back,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
-      owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card)}:{id:null})
+      owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card),keep:e.keep,up:e.up,ok:e.ok,open:e.open}:{id:null})
     })))};
   });
 }
@@ -499,10 +504,10 @@ function act0(S, a) {
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
-      const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
-      F.ench[cd.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
+      const destination = enchantDestination(S,P.i,c), F = S.players[destination.field];
+      F.ench[destination.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
       delete c.keepOv;                                          // 옮겨진 인첸트의 남은 유지턴은 한 번만
-      ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
+      ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: destination.slot, id: c.id, hidden: true }); break;
     }
     case 'shadow': {                                            // 섀도우 사용: 소울 내고 그 섀도우의 효과 실행
       const u = P.field[a.slot]; pay(P, shadowCost(S, u, a.k));
