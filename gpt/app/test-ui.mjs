@@ -45,7 +45,19 @@ globalThis.fetch=async(url,options)=>{
 };
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const originalRandom=Math.random;Math.random=()=>.7;
-const {valueOverlay,skillOverlay,battleEffect,handCostBadge,soulColumn}=await import('./app.js');
+const {valueOverlay,skillOverlay,battleEffect,handCostBadge,soulColumn,syncOpponentHand}=await import('./app.js');
+// A replay may advance the hand count after the opponent has drawn. Both the
+// heading and anonymous card backs must be updated, without exposing IDs.
+{
+  const title=new El(),row=new El();title.append(new El(),new El());
+  syncOpponentHand(title,row,3,6);
+  assert.equal(title.children[1].textContent,'3 / 6');
+  assert.equal(row.children.filter(c=>c.className==='back').length,3);
+  syncOpponentHand(title,row,6,6);
+  assert.equal(title.children[1].textContent,'6 / 6');
+  assert.equal(row.children.filter(c=>c.className==='back').length,6);
+  assert.ok(row.children.every(c=>c.tagName==='DIV'&&!Object.keys(c.dataset).length));
+}
 assert.deepEqual(soulColumn({ncs:1,up:3}).children.map(e=>e.textContent),['N','','','']);
 {
   const {liveSoulMarks}=await import('../../engine/game.js');

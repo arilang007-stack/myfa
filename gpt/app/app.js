@@ -101,7 +101,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-control86'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261230-hands87'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -597,6 +597,11 @@ function soulChips(attributes){
   if(!Object.keys(attributes).length)put(souls,mk('span','muted','없음'));
   return souls;
 }
+// The opposing hand is visible as a count only, during both live rendering and replay.
+export function syncOpponentHand(title,row,count,slots){
+  if(title)title.children[1].textContent=count+' / '+slots;
+  row.replaceChildren(...Array.from({length:slots},(_,j)=>mk('div',j<count?'back':'card empty',j<count?'◆':'–')));
+}
 function side(i) {
   const P=S.players[i], root=$(i?'enemy':'mine');root.replaceChildren();
   const inRail=!!wideDetail?.matches;
@@ -639,7 +644,7 @@ function side(i) {
   const h=mk('div','hand');
   if(i===1) {
     // 상대 카드의 ID, 이름, 위치는 DOM/이미지 URL에 기록하지 않는다.
-    for(let j=0;j<P.hand.length;j++)put(h,mk('div',j<count?'back':'card empty',j<count?'◆':'–'));
+    syncOpponentHand(handTitle,h,count,P.hand.length);
   } else P.hand.forEach((c,j)=>put(h,cardTile({p:i,zone:'hand',i:j},c)));
   if(i===1){const handRow=mk('div','opponent-hand-row');put(handRow,handTitle,h);put(root,handRow,landTitle,backRow,fieldTitle,f);}
   else put(root,fieldTitle,f,landTitle,backRow,handTitle,h);
@@ -816,6 +821,9 @@ function showLocalHand(board){
 function showReplayBoard(board){
   if(!board)return;
   showLocalHand(board);
+  const enemyCount=publicHandCounts.get(board);
+  const enemyRow=Array.from($('enemy').children).find(el=>el.className==='opponent-hand-row');
+  if(enemyRow&&enemyCount!=null)syncOpponentHand(enemyRow.children[0],enemyRow.children[1],enemyCount,S.opt.hand);
   drawMap($('mini-map'),board);
   for(const P of board){
     const panel=$(P.p?'enemy':'mine');

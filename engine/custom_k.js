@@ -1,3 +1,4 @@
+import { temporaryHandDiscount } from './hand.js';
 import { pumpCost } from './pump_cost.js';
 // K조 유닛 직접 코드. 형식은 engine/custom_u.js 와 같음(x = effects.js unitCustom 도우미).
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
@@ -18,7 +19,7 @@ const upkeepToColor = (x, u) => { if (upkeep(x, u) > 0 && neutralToColor(x, u)) 
 const colorToUpkeep = (x, u) => { const k = soulOf(x, u), at = attr(x, u), c = k.a[at] > 0 ? at : Object.keys(k.a).find(c => k.a[c] > 0); if (!c) return; k.a[c]--; setSoul(u, k); u.upd = (u.upd || 0) + 1; };
 
 // 핸드 카드 소환 소울 1 감소(무소울부터, 최소 1). 올린 뒤 1턴 지나면 원래대로(12-10 확정)
-const cheaper = (x, h) => { const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t }, lv = h.lvOv ?? (d.lv || 0); if (lv <= 1) return; if (cost.t > colored(cost)) cost.t--; else { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); if (!k) return; cost.a[k]--; cost.t--; } h.costOv = cost; h.lvOv = lv - 1; };
+const cheaper = (x,h) => temporaryHandDiscount(h,x.card(h));
 const dearer = (x, h, perm) => { const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }; h.costOv = { a: { ...(c0.a || {}) }, t: c0.t + 1 }; h.lvOv = (h.lvOv ?? (d.lv || 0)) + 1; if (perm) h.lvPerm = true; };
 const hLv = (x, h) => h.lvOv ?? (x.card(h).lv || 0);
 const hand = P => P.hand.filter(Boolean);

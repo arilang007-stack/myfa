@@ -1,3 +1,4 @@
+import { temporaryHandDiscount } from './hand.js';
 const AURA4 = new Set('02166 02167 02168 02169 02170 02171 02172 03703 03704 03705 03706 03707 03708 03709 05702 06628 06629 06630 06631 06632 06633 06634'.split(' ').map(v => 'U' + v));
 const aura4 = a => {
   const n = a.me.back.length;
@@ -51,11 +52,7 @@ const civ = {
     if (x.ap < 1) return;
     for (const h of x.me.hand) {
       if (!h || !ep46(h.id) || x.card(h).t === 'L') continue;
-      const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t }, lv = h.lvOv ?? (d.lv || 0);
-      if (lv <= 1) continue;
-      if (cost.t > Object.values(cost.a).reduce((s, v) => s + v, 0)) cost.t--;
-      else { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); if (!k) continue; cost.a[k]--; cost.t--; }
-      h.costOv = cost; h.lvOv = lv - 1;
+      temporaryHandDiscount(h,x.card(h));
     }
   },
   passive: a => {

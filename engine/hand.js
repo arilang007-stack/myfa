@@ -13,3 +13,24 @@ export function handAdd(P, card) { const i = handFree(P); if (i < 0) return -1; 
 export function handTake(P, i) { handNorm(P); const c = P.hand[i]; P.hand[i] = null; return c; }
 // 이 카드가 있던 칸을 비움
 export function handRemove(P, card) { const i = P.hand.indexOf(card); return i >= 0 ? handTake(P, i) : null; }
+
+// One temporary hand-level discount, retained until the existing episode restore
+// path expires it. Snapshot both level and payment so restoring a level cannot
+// leave a cheaper card in later zones; preserve any prior permanent changes.
+export function temporaryHandDiscount(card, def, min=1) {
+  const lv=card.lvOv??def.lv,base=card.costOv||def.cost||{a:{},t:lv};
+  if(!Number.isInteger(lv)||lv<=min)return false;
+  const cost={a:{...(base.a||{})},t:base.t+(card.costAdd||0)};
+  if(cost.t<=0)return false;
+  const colored=()=>Object.values(cost.a).reduce((n,v)=>n+v,0);
+  if(cost.t<=colored()){
+    const k=Object.keys(cost.a).find(k=>cost.a[k]>0);if(!k)return false;cost.a[k]--;
+  }
+  cost.t--;
+  if(!card.episodeBack)card.episodeBack={lv:card.lvOv,perm:card.lvPerm,cost:card.costOv,add:card.costAdd};
+  const upkeep=Math.max(0,(def.up||0)+(card.hup||0)-(card.episodeUp||0));
+  const cut=Math.max(0,upkeep-Math.max(0,cost.t-colored()));
+  if(cut)card.episodeUp=(card.episodeUp||0)+cut;
+  card.lvOv=lv-1;card.costOv=cost;delete card.costAdd;delete card.lvPerm;
+  return true;
+}
