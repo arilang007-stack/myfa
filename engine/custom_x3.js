@@ -1,3 +1,4 @@
+import { permanentHandSoulChange } from './hand.js';
 // 12-24 유닛 글 대조에서 찾은 섀도우 수정(버튼이 없거나, 비용·내용이 빠진 것). 다른 파일을 import하지 않음(도우미 x만 사용)
 const P = {};
 const reg = (ids, o) => { for (const n of ids.split(' ')) P['U' + n] = { ...(P['U' + n] || {}), ...o }; };
@@ -46,7 +47,7 @@ reg('07336', { shadow: [
     if (x.up(u) > 0) { u.upd = (u.upd || 0) - 1; u.upNcs = true; }
     x.add([u], { ap: 2, hp: 2 });
   },
-  x => { for (const h of x.me.hand) if (h && 'UI'.includes(x.card(h).t)) { const c = h.costOv || x.card(h).cost || { a: {}, t: 0 }; if (c.t <= 1) continue; const a = { ...c.a }, col = Object.values(a).reduce((n, v) => n + v, 0); if (c.t <= col) { const k = Object.keys(a).find(k => a[k] > 0); if (k) a[k]--; } h.costOv = { a, t: c.t - 1 }; } },
+  x => { for (const h of x.me.hand) if (h && 'UI'.includes(x.card(h).t)) permanentHandSoulChange(h,x.card(h)); },
 ] });
 
 // ===== 상태 효과가 빠져 있던 카드(같은 상태의 다른 카드는 되고 있었음) =====

@@ -1,3 +1,4 @@
+import { permanentHandSoulChange } from './hand.js';
 import { pumpCost } from './pump_cost.js';
 import { equipForTurn } from './shadow_helpers.js';
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
@@ -895,20 +896,8 @@ const control = x => {
     return;
   }
   // 컨트롤카드의 소환 소울 감소는 해당 카드 인스턴스에 계속 남는다.
-  const fromLv = lvOf(x, h), a = { ...base.a };
-  if (fromCost <= colored(base)) {
-    const k = Object.keys(a).find(k => a[k] > 0);
-    if (k) a[k]--;
-  }
-  h.lvOv = Math.max(0, fromLv - 1);
-  h.lvPerm = true;
-  h.costOv = { a, t:fromCost - 1 };
-  // NCS가 먼저 사라지고, 남은 무소울이 유지비보다 적으면 실제 유지비도 줄인다.
-  if (x.card(h).t === 'U') {
-    const neutral = h.costOv.t - colored(h.costOv), up = x.handUp(h);
-    if (up > neutral) h.hup = (h.hup || 0) - (up - Math.max(0, neutral));
-  }
-  delete h.costAdd;
+  const fromLv = lvOf(x,h);
+  if (!permanentHandSoulChange(h,x.card(h),{min:2})) return;
   x.S.log.push({ e:'handFx', p, skill, id:h.id, op:'modify_level', fromLv, toLv:h.lvOv, fromCost, toCost:h.costOv.t });
 };
 const sacrifice = x => { const k = x.killer || x.other; if (!k || !x.live(k) || k.lv <= x.self.lv || !x.me.back.length) return; x.land(x.me); x.kill([k]); };

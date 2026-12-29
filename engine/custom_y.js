@@ -1,3 +1,4 @@
+import { temporaryHandDiscount } from './hand.js';
 // Y조: 남은 유닛. 형식은 engine/custom_u.js 와 같음(x = effects.js unitCustom 도우미). import 없음.
 const P = {};
 const reg = (list, def) => { for (const v of list.split(/\s+/).filter(Boolean)) P['U' + v] = { ...def }; };
@@ -65,7 +66,7 @@ for (const [id, name] of [['06202', '블러드아이'], ['06204', '포레스키�
   P['U' + id] = { on_kill: x => { const u = born(x, name, 'last'); if (u) x.status([u], '드래곤컨슘', Infinity); }, on_soul_cost: noop, on_status_start: consume };
 
 // ---------- 문명의발전: 핸드 카드(지형 제외) 레벨 1 감소(1턴) ----------
-const cheaper = (x, h) => { const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t }, lv = h.lvOv ?? (d.lv || 0); if (lv <= 1) return; if (cost.t > sum(Object.values(cost.a))) cost.t--; else { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); if (!k) return; cost.a[k]--; cost.t--; } h.costOv = cost; h.lvOv = lv - 1; };
+const cheaper = (x,h) => temporaryHandDiscount(h,x.card(h));
 reg('06238 06240 06242 06244', { on_attack: x => { if (x.ap >= 1) for (const h of x.me.hand) if (h && x.card(h).t !== 'L') cheaper(x, h); } });
 
 // ---------- 공포 · 음파 · 예측공격(선택지원 유닛 등) ----------

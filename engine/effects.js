@@ -13,7 +13,7 @@ import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
 import { coinCount, unitStats } from './parse.js';
-import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove, handNorm } from './hand.js';
+import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove, handNorm, permanentHandSoulChange, temporaryHandLevelChange } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
 
@@ -6353,15 +6353,17 @@ function handApply(S, H, owner, target, h, op, value, dur) {
   if (a.tm) h.tmOv = a.tm;
   else if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) if (!(op === 'modify_stats' && a[k].op === '=' && a[k].v === 0)) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
   else if (op === 'modify_level' || op==='modify_unit_soul') {
-    const cd = S.cards[h.id], c0 = h.costOv || cd.cost || { a: {}, t: cd.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t };
-    let lv = h.lvOv ?? (cd.lv || 0);
-    if (a.d < 0) for (let i = 0; i < -a.d && lv > a.min; i++) {      // 무소울부터 깎고, 없으면 속성 소울
-      const attr = Object.values(cost.a).reduce((x, y) => x + y, 0);
-      if (cost.t > attr) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; }
-      lv--;
+    // Explicit permanent level changes and instant summoning-soul reductions
+    // share the persistent instance path. Ordinary temporary level changes retain their original rule.
+    const cd=S.cards[h.id],persistent=perm||op==='modify_unit_soul';
+    const changed=(persistent?permanentHandSoulChange:temporaryHandLevelChange)(h,cd,{delta:a.d,min:a.min,attr:a.attr});
+    // Preserve the established explicit minimum-level marker and event.
+    if(!changed&&(h.lvOv??cd.lv)<=a.min){
+      h.lvOv??=cd.lv;
+      if(persistent&&!h.episodeBack)h.lvPerm=true;
     }
-    else { if (a.attr && cd.at && cd.at !== '무' && cd.at !== '없음') cost.a[cd.at] = (cost.a[cd.at] || 0) + a.d; cost.t += a.d; lv += a.d; }
-    h.costOv = cost; h.lvOv = lv; if (perm) h.lvPerm = true;
+    H.ev({e:'handFx',p:P.i,id:h.id,op});
+    return;
   } else if (a.kill) { if (handRemove(P, h)) P.grave.push(h); }   // 그 칸만 빔
   else if (a.to) { h.id = a.to; delete h.hm; delete h.lvOv; delete h.costOv; }
   H.ev({ e: 'handFx', p: P.i, id: h.id, op });
