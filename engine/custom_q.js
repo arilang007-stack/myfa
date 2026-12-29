@@ -183,7 +183,7 @@ P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 const AFF = { 전설의반지: 'hp', 전설의검: 'hp', 전설의방패: 'ap', 전설의갑옷: 'hp', 전설의왕관: 'ap', 전설의신발: 'dp', 전설의목걸이: 'ap' };
 P.U01718 = { on_attack: x => { const n = legendName(x); if (x.ap < 1 || !n) return; const id = x.idOf(n, 'I'); if (id) x.equip(x.self, id); } };
 P.U06472 = {
-  on_attack: x => { const name = legendName(x); if (x.ap < 1 || !name) return; const s = AFF[name], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); },
+  on_attack: x => { const name = legendName(x); if (x.ap < 1 || !name) return; const s = AFF[name], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; x.afterAttack(() => { if (!x.live(u)) return; x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); }); },
   shadow: [x => { const n = x.B.every(u => u.lv <= x.self.lv) ? 2 : 1; x.add([x.self], { ap: n, hp: n }); }],
 };
 

@@ -637,7 +637,7 @@ full('07331', {
 // 패황
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
-  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); },
+  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; x.afterAttack(() => { if (!x.live(x.self)) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); }); },
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });
@@ -804,8 +804,8 @@ full('08506', {
   statuses: { 탐식의시간: { on: x => { const it = x.self.item; if (!it) return; const n = Math.floor(x.len({ card: it }) / 2); x.breakItem(x.self); x.ungrave(it); if (n) x.add([x.self], AH(n)); } } },
   atkSeal: x => {
     const k = x.me.grave.filter(c => x.card(c).t === 'I').length; x.me.grave = x.me.grave.filter(c => x.card(c).t !== 'I');
-    if (x.self.item) x.breakItem(x.self);
-    x.equip(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined });   // 방어력은 안 오름(원작)
+    x.afterAttack(() => { if (!x.live(x.self)) return; if (x.self.item) x.breakItem(x.self);
+      x.equip(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined }); });   // 방어력은 안 오름(원작)
   },
   defPre: x => { if (x.self.item) x.fx.reduce += 1; },
   shadow: [x => { x.addHand(x.me, made(x, 'I01727')); x.me.grave.push(made(x, 'I01727')); }],
@@ -953,8 +953,8 @@ full('07707', {
   atkSeal: atk1(x => {
     const i = x.me.grave.findLastIndex(c => x.card(c).t === 'I' && x.card(c).at === '숲');
     if (i >= 0 && !x.self.item) {
-      const c = x.me.grave[i]; x.equip(x.self, c.id);
-      if (x.self.item) { x.self.item.noSkill = true; x.ungrave(c); return; }
+      const c = x.me.grave[i]; x.afterAttack(() => { if (!x.live(x.self)) return; x.equip(x.self, c.id);
+        if (x.self.item) { x.self.item.noSkill = true; x.ungrave(c); } }); return;
     }
     x.add([x.self], AH(1)); const t = actAllies(x).find(u => u.slot > x.self.slot); if (t) x.add([t], AH(2));
   }),

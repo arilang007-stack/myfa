@@ -624,6 +624,18 @@ function fireMagic(S, P, m) {
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
   summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id, o) => fxTransform(S, u, id, o), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
+// Attack-triggered equipment is selected at the original skill timing but
+// installed only after the hit and destruction checks. The old equipment stays
+// active for this attack; new equipment is visible for a subsequent counter.
+function attackEquipment(H) {
+  const pending = [];
+  let collecting = true;
+  const afterAttack = fn => collecting ? pending.push(fn) : fn();
+  return {
+    H: { ...H, afterAttack, equip: (...args) => afterAttack(() => H.equip(...args)) },
+    finish() { collecting = false; const changed = pending.length > 0; for (const fn of pending) fn(); pending.length = 0; return changed; }
+  };
+}
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과 없음(12-25 원작), 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
@@ -740,9 +752,11 @@ function battle(S) {
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
-      directAttackSkill(S,hooks(S),u);
+      const equipment = attackEquipment(hooks(S));
+      directAttackSkill(S,equipment.H,u);
       D.life -= u.lv; u.acted = true; u.kills++; // 2026-12-27 사용자: 라이프 직접 공격도 유닛 킬 수 +1
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) });
+      equipment.finish();
       if (checkLife(S)) return; continue;
     }
     fight(S, A, u, D, d, rate);
@@ -790,11 +804,12 @@ function strike(S, P, s, Q, t, kind) {
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
+  const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
-  runSkills(S, H, s, t, AT, 'seal', fx);
+  runSkills(S, attackH, s, t, AT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
-  if (alive(S, s)) runSkills(S, H, s, t, AT, 'pre', fx);
+  if (alive(S, s)) runSkills(S, attackH, s, t, AT, 'pre', fx);
   if (alive(S, s) && alive(S, t)) {
     const ap = fx.o ? Math.trunc(((fx.power ?? stat(s, 'ap')) * fx.o.mul + Math.trunc(fx.o.div / 2)) / fx.o.div) : fx.power != null ? fx.power : stat(s, 'ap');
     const K = fx.res, atk = K ? K.t.hp?.[0] === '-' ? K.t.hp[1] : 0 : (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
@@ -811,14 +826,14 @@ function strike(S, P, s, Q, t, kind) {
     if (frail(t)) hp *= 2;                                       // 3-48: 허약
     if (t.st?.some(x => x.name === '아이컨택')) hp *= 2;         // 아이컨택: 받는 HP 데미지 두 배
     const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
-    const M = midSkill(S, H, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
+    const M = midSkill(S, attackH, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
     ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) });
     if (K?.end) K.end();
-    runSkills(S, H, s, t, AT, 'post', fx);
+    runSkills(S, attackH, s, t, AT, 'post', fx);
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
   }
   let gone = !alive(S, t);
@@ -826,7 +841,10 @@ function strike(S, P, s, Q, t, kind) {
   delete t.midDone;
   if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
-  return { gone, noCounter: fx.noCounter };
+  const equipped = equipment.finish();
+  if (equipped && alive(S, t) && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, 'skill'); gone = true; }
+  if (equipped && alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
+  return { gone: gone || !alive(S, t), noCounter: fx.noCounter };
 }
 
 // ---------- 턴 시작·소울코스트 카드 효과(3-8) ----------
