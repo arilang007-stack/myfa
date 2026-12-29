@@ -27,7 +27,7 @@ const big = () => ({ a: Object.fromEntries(AT.map(a => [a, 90])), t: 900 });
 let k = 5000; export const mk = id => ({ id, k: k++ });
 /* 판 차리기. o: turn, atk(공격자), back:[[..],[..]] 지형 id, hand:[[..],[..]], deck, grave, coin, F:[[칸별],[칸별]] 칸={id, st, acted, item} */
 export function scene(o = {}) {
-  const S = newGame({ cards, decks: [0, 1].map(() => Array(40).fill('ZL불')), effects, abilities: abil, seed: o.seed || 5 });
+  const S = newGame({ options: {fixed: o.fixed ?? !!o.F?.some(row => row?.some((v,i) => !v && row.slice(i+1).some(Boolean)))}, cards, decks: [0, 1].map(() => Array(40).fill('ZL불')), effects, abilities: abil, seed: o.seed || 5 });
   S.attacker = o.atk ?? 0; S.phase = 'atk'; S.turn = o.turn ?? 5; S.opt.coinRate = o.coin ?? 0; S.winner = null;
   S.players.forEach((P, i) => {
     P.field = Array(5).fill(null); P.ench = Array.from({ length: 5 }, () => []); P.hero = []; P.life = 50; P.lp = 0; P.grave = (o.grave?.[i] || []).map(mk);

@@ -992,9 +992,10 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       put(S, 0, 'CJ', 4); act(S, { t: 'ready' });
       foe.forEach((id, i) => { if (id) put(S, 1, id, i); }); S.players.forEach(P => { P.back = []; });
       act(S, { t: 'ready' });
+      eq('저스티스 생성 위치 및 같은 전투 발동', S.log.filter(e=>e.id==='JU'&&['magicMade','magic'].includes(e.e)).map(e=>[e.e,e.slot]),foe[0]?[['magicMade',2],['magic',2]]:[]);
       return S.players[1].field.map(x => x ? (x.kind === 'M' ? 'M:' + CJ[x.card.id].n : 'U') : '-');
     };
-    eq('천계의심판: [유닛,마법,-,유닛] → 다음 칸(3번)에 저스티스, 유닛은 4번으로 밀림', run(['V', 'D2', null, 'V']).slice(0, 5), ['U', '-', 'M:저스티스', 'U', '-']);
+    eq('천계의심판: [유닛,마법,-,유닛] → 저스티스 발동 후 칸 비움', run(['V', 'D2', null, 'V']).slice(0, 5), ['U', '-', '-', 'U', '-']);
     eq('천계의심판: [-,마법,유닛×3] → 밀 빈칸 없음, 생성 안 됨', run([null, 'D2', 'V', 'V', 'V']), ['-', '-', 'U', 'U', 'U']);
   }
 
@@ -1312,7 +1313,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     eq('묶음 2 지원', [['SB', 0], ['SB', 1], ['HA', 0], ['AB', 0]].map(([k, i]) => supported(FX[k][i], 'M')).concat(supported(FX.OG[0], 'I')), [true, true, true, true, true]); }
 
   { // 3-23: 묶음 3 = 무기투척·신병교육·시간의칼날·트리언트변신·거스트윈드 (+ 공방체 단계별 AP→DP→HP)
-    const mk = (n, lv, ap, dp, hp, extra) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: { 불: 2 }, t: 3 }, ...(extra || {}) });
+    const mk = (n, lv, ap, dp, hp, extra) => ({ n, t: 'U', lv, at: '물', race: '휴먼', aff: '없음', sk: '일반공격', st: ap + ' / ' + dp + ' / ' + hp, coin: '0 / 0 / 0', up: 0, cost: { a: { 불: lv }, t: lv }, ...(extra || {}) });
     const B3 = { ...T, WT: { n: '무기투척', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, NB: { n: '신병교육', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, TB: { n: '시간의칼날', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, TR: { n: '트리언트변신', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } }, GW: { n: '거스트윈드', t: 'M', lv: 2, tm: '공격', cost: { a: {}, t: 1 } },
       TT: mk('트리언트', 3, 2, 2, 7), W1: mk('무기꾼', 1, 4, 0, 9, { eq: ['장비'] }), M1: mk('마법꾼', 1, 1, 0, 9, { eq: ['마법'] }), P1: mk('평범', 1, 2, 0, 9), E1: mk('적1', 3, 2, 3, 9), E2: mk('적2', 2, 1, 0, 9), E3: mk('적3', 2, 1, 0, 9) };
     const FX = {
@@ -1328,7 +1329,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
       act(S, { t: 'ready' }); return r; };
     eq('무기투척: 아군 장비능력 유닛 AP 4 → 적 첫 유닛 HP 9→5', run('WT', ['P1', 'W1'], ['E1'])?.foe[0], ['E1', 2, 3, 5]);
     eq('무기투척: 장비능력 유닛이 없으면 0', run('WT', ['P1'], ['E1'])?.foe[0], ['E1', 2, 3, 9]);
-    eq('신병교육: 적 첫 유닛 레벨 3만큼 AP, 각자 유소울 2만큼 HP', run('NB', ['P1', 'W1'], ['E1'])?.my.slice(0, 2), [['P1', 5, 0, 11], ['W1', 7, 0, 11]]);
+    eq('일반 효과 행 (실제 신병교육의 개별 처리와 구분): 적 첫 유닛 레벨 3만큼 AP, 각자 유소울 1만큼 HP', run('NB', ['P1', 'W1'], ['E1'])?.my.slice(0, 2), [['P1', 5, 0, 10], ['W1', 7, 0, 10]]);
     eq('시간의칼날: 턴 12 → 1+2=3 피해(DP 3 먼저 → HP 그대로)', (r => r?.foe[0])(run('TB', ['P1'], ['E1'], 12)), ['E1', 2, 0, 9]);
     eq('시간의칼날: 턴 9 → 0+9=9 피해(DP 3, HP 6)', (r => r?.foe[0])(run('TB', ['P1'], ['E1'], 9)), ['E1', 2, 0, 3]);
     eq('트리언트변신: 조건에 맞는 첫 유닛(마법꾼)만 변신', (r => r?.my.map(u => u && u[0]))(run('TR', ['P1', 'M1'], ['E1'])), ['P1', 'TT', null]);
@@ -2706,7 +2707,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runSkills}=await import('../effects.js');
   const r=['on_defend','','self','modify_stats','ap=+(방어 시 감소한 HP);hp=+(상대 유소울÷2 내림)','this_attack','TEST47',''];
-  const S=setup();S.cards={...T,V:{...T.V,cost:{a:{불:3},t:4},lv:4}};S.effects={U:[r]};initCards(S.cards,S.effects);
+  const S=setup();S.cards={...T,V:{...T.V,cost:{a:{불:3},t:4},lv:4,up:1}};S.effects={U:[r]};initCards(S.cards,S.effects);
   put(S,0,'U',0);act(S,{t:'ready'});S.players[1].soul.a.불=3;put(S,1,'V',0);
   const u=S.players[0].field[0],v=S.players[1].field[0],H={stat,ev:e=>S.log.push(e)},fx={ap0:new Map(),lost:new Map(),hpDmg:3};
   runSkills(S,H,u,v,['on_defend'],'pre',fx);eq('47 피해 적용 전에는 미발동',stat(u,'ap'),1);
@@ -3269,7 +3270,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     return [supported(r,'M'),[a,x,y,z].map(u=>stat(u,'hp'))];
   };
   const r4=['activated','','all_enemies','modify_stats','hp=-(자신의 유소울 수)','n_turns:1','TEST87D',''];
-  eq('87 각 대상의 속성 소환비와 총량 구분',spell(r4,(S,a,x,y,z)=>{S.cards.U.cost={a:{불:1},t:3};S.cards.V.cost={a:{물:2,빛:1},t:4};S.cards.K.cost={a:{불:1},t:1};z.ncs=true;}),[true,[12,11,9,12]]);
+  eq('87 각 대상의 레벨-유지비로 판정, NCS 포함',spell(r4,(S,a,x,y,z)=>{S.cards.U.cost={a:{불:1},t:3};S.cards.V.cost={a:{물:2,빛:1},t:4};S.cards.K.cost={a:{불:1},t:1};x.lv=3;x.upd=2;y.lv=4;y.upd=1;z.ncs=true;z.lv=1;z.upd=0;}),[true,[12,11,9,11]]);
   const r5=['activated','적 필드 홀수번째 유닛(1,3,5)','all_enemies','deal_damage','damage=현재 턴 수의 일의 자리 숫자;filter=적군 홀수번째 필드 유닛;order=HP','instant','TEST87E',''];
   eq('87 빈 슬롯 제외 홀수번째 유닛과 턴 끝자리',spell(r5,S=>S.turn=13),[true,[12,9,12,9]]);
   eq('87 턴 일의 자리 0',spell(r5,S=>S.turn=20),[true,[12,12,12,12]]);
@@ -3805,7 +3806,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['M00305','M01413','M01562','M03603','M00050'],names=['라이프드레인','파이어월','눈보라','함정','백일몽','모래지옥','홀리힐','마법눈덩이'];
-  const S=setup();S.cards={...T,U:{...T.U,lv:2,eq:['야수']},V:{...T.V,lv:3,cost:{a:{},t:4}},APO:{...T.K,n:'아포칼리움'},A2:{...T.A2,at:'불'},...Object.fromEntries(names.map((n,i)=>['M'+i,{...T.A2,n}])),...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  const S=setup();S.cards={...T,U:{...T.U,lv:2,eq:['야수']},V:{...T.V,lv:4,up:4,cost:{a:{},t:4}},APO:{...T.K,n:'아포칼리움'},A2:{...T.A2,at:'불'},...Object.fromEntries(names.map((n,i)=>['M'+i,{...T.A2,n}])),...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);
   const P=S.players[0],Q=S.players[1],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),transform:(u,id)=>Q.field[u.slot]={...u,card:card(id)}};
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
@@ -3884,7 +3885,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['E00007','E00009','E00015','E00043','E00045','E00396'];
-  const S=setup();S.cards={...T,U:{...T.U,n:'두글',cost:{a:{불:2},t:3},st:'5 / 4 / 12'},V:{...T.V,n:'두자',st:'5 / 2 / 12'},W:{...T.L,n:'파도지대'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  const S=setup();S.cards={...T,U:{...T.U,n:'두글',lv:3,up:1,cost:{a:{불:2},t:3},st:'5 / 4 / 12'},V:{...T.V,n:'두자',st:'5 / 2 / 12'},W:{...T.L,n:'파도지대'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',2);
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
@@ -3916,7 +3917,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['E00052','E00027','E00058','E00025','E00037'];
-  const S=setup();S.cards={...T,U:{...T.U,lv:4,at:'불',cost:{a:{불:1},t:4}},V:{...T.V,lv:3,at:'금속',cost:{a:{금속:1},t:3},st:'5 / 2 / 12'},A3:{...T.A3,at:'금속',cost:{a:{금속:1},t:3}},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
+  const S=setup();S.cards={...T,U:{...T.U,lv:4,at:'불',cost:{a:{불:1},t:4}},V:{...T.V,lv:3,up:2,at:'금속',cost:{a:{금속:1},t:3},st:'5 / 2 / 12'},K:{...T.K,up:1},A3:{...T.A3,at:'금속',cost:{a:{금속:1},t:3}},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{불:9,금속:9},t:99};put(S,0,'U',0);put(S,0,'A3',1);act(S,{t:'ready'});S.players[1].soul={a:{불:9,금속:9},t:99};put(S,1,'V',0);put(S,1,'K',1);
   const P=S.players[0],Q=S.players[1],u=P.field[0],m=P.field[1],v=Q.field[0],z=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
@@ -4032,7 +4033,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['E00198','E00206','E00197','E00254','E00301'];const S=setup();
-  S.cards={...T,U:{...T.U,lv:5,cost:{a:{숲:2,빛:1},t:5},st:'6 / 3 / 12'},V:{...T.V,st:'5 / 2 / 10'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.cards={...T,U:{...T.U,lv:5,up:2,cost:{a:{숲:2,빛:1},t:5},st:'6 / 3 / 12'},V:{...T.V,st:'5 / 2 / 10'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
   S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{숲:9,빛:9},t:99};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'V',2);put(S,1,'V',4);
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],x=Q.field[0],y=Q.field[2],z=Q.field[4],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
@@ -4129,13 +4130,13 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['E00438','E00676','E00709','E00724','E00722'];const S=setup();
-  S.cards={...T,U:{...T.U,aff:'길단',lv:4,up:1,st:'6 / 2 / 15'},V:{...T.V,aff:'노블',lv:1,st:'3 / 2 / 10'},K:{...T.K,lv:5,st:'5 / 2 / 10'},I:{...T.I,lv:2},AUT:{...T.L,n:'가을의물든숲'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.cards={...T,U:{...T.U,aff:'길단',lv:3,up:1,cost:{a:{불:2},t:3},st:'6 / 2 / 15'},V:{...T.V,aff:'노블',lv:1,st:'3 / 2 / 10'},K:{...T.K,lv:5,st:'5 / 2 / 10'},I:{...T.I,lv:2},AUT:{...T.L,n:'가을의물든숲'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
   S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
-  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);
+  S.players[0].soul.a.불=3;put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],x=Q.field[0],y=Q.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=(id,slotUnit=u)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
   fire(ids[0]);eq('139 미장착 파괴 없음',Q.field[2],y);u.item=card('I');fire(ids[0]);eq('139 아이템2 이하 적만 파괴',[Q.field[0]===x,Q.field[2]],[true,null]);
-  fire(ids[1]);eq('139 유소울0 유지비1 차1 피해(원작)',stat(u,'hp'),14);
+  fire(ids[1]);eq('139 유소울2 유지비1 차1 피해(원작)',stat(u,'hp'),14);
   Q.back=[card('AUT'),card('AUT')];fire(ids[2]);eq('139 적 가을숲2 공체 감소',[stat(u,'ap'),stat(u,'hp')],[4,12]);
   fire(ids[3]);eq('139 슬롯 제외 AP 하한0',[stat(u,'ap'),stat(v,'ap')],[4,0]);
   fire(ids[4]);fire(ids[4],v);eq('139 노블 5 기타3 HP 증가',[stat(u,'hp'),stat(v,'hp')],[15,15]);
@@ -4177,7 +4178,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
   const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url)));
   const ids=['E00263','E00654','E00278','E00075','E00473'];const S=setup();
-  S.cards={...T,U:{...T.U,at:'불',lv:5,cost:{a:{불:3},t:5},coin:'+C3 / 0 / 0',st:'5 / 2 / 12'},V:{...T.V,n:'두글',lv:2,st:'4 / 2 / 10'},A3:{...T.A3,at:'불',cost:{a:{불:1},t:3}},DEMON:{...T.U,n:'기월락'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
+  S.cards={...T,U:{...T.U,at:'불',lv:5,up:2,cost:{a:{불:3},t:5},coin:'+C3 / 0 / 0',st:'5 / 2 / 12'},V:{...T.V,n:'두글',lv:2,st:'4 / 2 / 10'},A3:{...T.A3,at:'불',cost:{a:{불:1},t:3}},DEMON:{...T.U,n:'기월락'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};
   S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'A3',1);act(S,{t:'ready'});put(S,1,'V',0);put(S,1,'D2',1);put(S,1,'V',3);
   const P=S.players[0],Q=S.players[1],u=P.field[0],m=P.field[1],x=Q.field[0],y=Q.field[1],z=Q.field[3],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;},transform:(u,id)=>{S.players[u.owner].field[u.slot]={...u,card:card(id)};}};
@@ -4711,8 +4712,8 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 {
  const {runEffects}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url)));
  const ids=['M00020','M00798','M01207'];initCards(cards,real);eq('195 실제 3장',ids.map(id=>real[id].every(r=>supported(r,'M')===true)),Array(3).fill(true));
- const S=setup();S.cards={...cards,...T,U:{...T.U,up:4},V:{...T.V,up:2},L:{...T.L,n:'나무'},L2:{...T.L,n:'돌산'},L3:{...T.L,n:'바다밑'}};S.effects=real;const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e)};
- Q.hand=[{...card('U'),episodeUp:1},card('V'),card('A2'),null,null,null];Q.back=[card('L'),card('L2'),card('L3')];P.nextSoul={a:{},t:0};Q.nextSoul={a:{불:1},t:0};const now=JSON.stringify(Q.soul);
+ const S=setup();S.cards={...cards,...T,U:{...T.U,lv:4,cost:{a:{},t:4},up:4},V:{...T.V,up:2},L:{...T.L,n:'나무'},L2:{...T.L,n:'돌산'},L3:{...T.L,n:'바다밑'}};S.effects=real;const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e)};
+ Q.hand=[{...card('U'),lvOv:3,costOv:{a:{},t:3},episodeBack:{},episodeUp:1},card('V'),card('A2'),null,null,null];Q.back=[card('L'),card('L2'),card('L3')];P.nextSoul={a:{},t:0};Q.nextSoul={a:{불:1},t:0};const now=JSON.stringify(Q.soul);
  const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
  fire(ids[0]);eq('195 고정 감소',Q.nextSoul.t,-2);fire(ids[1]);eq('195 최고 유지비 감소',Q.nextSoul.t,-5);fire(ids[2]);eq('195 같은 이름 길이 지형 두 장',Q.nextSoul.t,-7);
  Q.hand.fill(null);Q.back=[];fire(ids[1]);fire(ids[2]);eq('195 대상 없음 및 현재 소울 불변',[Q.nextSoul,P.nextSoul,JSON.stringify(Q.soul)],[{a:{불:1},t:-7},{a:{},t:0},now]);
@@ -4896,7 +4897,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
 // 묶음 224: 상대 유닛 무소울 수만큼 공격 가산
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),ids=['U06767','U07414'];initCards(cards,real);eq('224 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,a,t,n,foe=true)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.soulOv={a:{불:a},t};S.players[1].soul.t=99;const fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe?v:null,['on_attack'],'pre',fx);return fx.bonus;};for(const id of ids)eq('224 상대 유닛 무소울 '+id,[fire(id,2,5,1),fire(id,5,5,1),fire(id,0,4,0),fire(id,0,4,1,false)],[3,0,0,0]);
+ const fire=(id,a,t,n,foe=true)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.soulOv={a:{불:a},t};v.lv=t;v.upd=t-a;S.players[1].soul.t=99;const fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};runSkills(S,{stat,ev:e=>S.log.push(e)},u,foe?v:null,['on_attack'],'pre',fx);return fx.bonus;};for(const id of ids)eq('224 상대 유닛 무소울 '+id,[fire(id,2,5,1),fire(id,5,5,1),fire(id,0,4,0),fire(id,0,4,1,false)],[3,0,0,0]);
 }
 // 묶음 225: 쿨윈드 핸드 마법·인첸트 소환소울 감소
 {
@@ -4954,7 +4955,7 @@ ids=['U08292','U07780','U07806'];initCards(cards,real);eq('233 실제 3장',ids.
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
 ids=['U07068','U08595'];initCards(cards,real);eq('234 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,turn,a,t,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};S.turn=turn;v.soulOv={a:{불:a},t};S.players[1].soul.t=99;const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.bonus,stat(u,'ap')-before];};eq('234 턴 일의자리',[fire(ids[0],17,1,5,1),fire(ids[0],20,1,5,1),fire(ids[0],17,1,5,0)],[[7,0],[0,0],[0,0]]);eq('234 상대 무소울 AP',[fire(ids[1],17,1,5,1),fire(ids[1],20,5,5,1),fire(ids[1],17,1,5,0)],[[0,4],[0,0],[0,0]]);
+ const fire=(id,turn,a,t,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0],fx={ap0:new Map([[u,n]]),lost:new Map(),bonus:0};S.turn=turn;v.soulOv={a:{불:a},t};v.lv=t;v.upd=t-a;S.players[1].soul.t=99;const before=stat(u,'ap');runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',fx);return [fx.bonus,stat(u,'ap')-before];};eq('234 턴 일의자리',[fire(ids[0],17,1,5,1),fire(ids[0],20,1,5,1),fire(ids[0],17,1,5,0)],[[7,0],[0,0],[0,0]]);eq('234 상대 무소울 AP',[fire(ids[1],17,1,5,1),fire(ids[1],20,5,5,1),fire(ids[1],17,1,5,0)],[[0,4],[0,0],[0,0]]);
 }
 // 묶음 235: 컨슘
 {
@@ -4982,7 +4983,7 @@ ids=['I00768','I00818'];initCards(cards,real);eq('237 완전 지원 I00768',real
 {
  const {runSkills}=await import('../effects.js'),real=JSON.parse(fs.readFileSync(new URL('../data/effects.json',import.meta.url))),cards=JSON.parse(fs.readFileSync(new URL('../data/cards.json',import.meta.url))),
 ids=['U04918','U05417'];initCards(cards,real);eq('238 실제 2장',ids.map(id=>real[id].every(r=>supported(r,'U')===true)),[true,true]);
- const fire=(id,a,t,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.soulOv={a:{불:a},t};S.players[1].soul.a={불:99};const st=()=>['ap','hp'].map(k=>stat(u,k)),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((x,i)=>x-before[i]);};for(const id of ids)eq('238 유소울 절반 '+id,[fire(id,3,5,1),fire(id,4,5,1),fire(id,0,5,1),fire(id,3,5,0)],[[2,2],[2,2],[0,0],[0,0]]);
+ const fire=(id,a,t,n)=>{const S=setup();S.effects={U:real[id]};put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'V',0);const u=S.players[0].field[0],v=S.players[1].field[0];v.soulOv={a:{불:a},t};v.lv=t;v.upd=t-a;S.players[1].soul.a={불:99};const st=()=>['ap','hp'].map(k=>stat(u,k)),before=st();runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});return st().map((x,i)=>x-before[i]);};for(const id of ids)eq('238 유소울 절반 '+id,[fire(id,3,5,1),fire(id,4,5,1),fire(id,0,5,1),fire(id,3,5,0)],[[2,2],[2,2],[0,0],[0,0]]);
 }
 // 묶음 239
 {
@@ -5578,7 +5579,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 
 // 12-24 인첸트 묶음 검사에서 나온 오류
 { const { observeE } = await import('../../tools/check2/observe_ench.mjs'), r = (id, n) => Object.fromEntries(observeE(id).res)[n] || '';
-  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우4사라짐/.test(r('E00643', '큰유닛')), /변화 없음/.test(r('E00493', '맞는유닛')), /기월락/.test(r('E00278', '인첸트조건'))], [true, true, true, true]);
+  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우4사라짐/.test(r('E00643', '큰유닛')), /변화 없음/.test(r('E00493', '맞는유닛')), /변화 없음/.test(r('E00278', '인첸트조건')) && /기월락/.test(r('E00278', '인첸트조건·딴'))], [true, true, true, true]);
   eq('리제너레이션 상태 유지', /하급생명회복/.test(r('E00056', '맞는유닛')), true);
   eq('무기상의뒷문', /적1 H9→6/.test(r('E00563', '맞춤:SP/보석 13장')), true);
   eq('독성포자 마법', /적1 H/.test(r('E00140', '맞춤:유소울2(마법)')), true); }
