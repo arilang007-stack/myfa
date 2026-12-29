@@ -22,7 +22,7 @@ const put = (parent, ...nodes) => parent.append(...nodes);
 const btn = (label, fn, cls = '') => {
   const b = mk('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b;
 };
-const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20261228-flower51':''), import.meta.url);
+const dataUrl = name => new URL('../../engine/data/' + name + '.json' + (name==='cards'?'?v=20261229-landcost66':''), import.meta.url);
 const asset = path => new URL('../../assets/' + path, import.meta.url).href;
 
 const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
@@ -65,7 +65,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-visual64'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-landcost66'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -127,7 +127,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-cast63',engineSourceCommit:'e550520a94bf7673214ecde7947ff1ab4d10473f'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-landcost66',engineSourceCommit:'e550520a94bf7673214ecde7947ff1ab4d10473f'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
