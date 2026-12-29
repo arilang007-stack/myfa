@@ -24,3 +24,29 @@ for(const id of ['U03056','U06686','U00089']){
  const old=[stats(a),stats(b)];runEffects(S,H,'M01477',0,['activated'],{src:'M01477'});
  assert.deepEqual([stats(a),stats(b)],old.map(([ap,hp])=>[ap+2,hp+1]));
 }
+// Compare named handlers with differing upkeep, including NCS and a changed field value.
+// Keep the individually verified formulas even where a generic DB row differs.
+for(const [target,upDelta,level,up] of [
+ ['U00089',0,8,4],['U06794',0,8,4],['U00089',-1,7,3],['U00089',1,9,5],['U00001',0,1,0]
+]){
+ for(const id of ['M01477','M00891','M01584','E00676']){
+  const {S,p,q,H}=fresh();
+  const a=H.summon(p,'U00566',0,{}),b=H.summon(p,'U00001',1,{});
+  const u=H.summon(q,target,0,{}),other=H.summon(q,'U00566',1,{});
+  u.lv+=upDelta;u.upd=upDelta;u.base={ap:12,dp:12,hp:12};
+  assert.equal(u.lv,level);
+  const old=[stats(a),stats(b)],color=level-up,diff=Math.abs(color-up);
+  const ench=id==='E00676';
+  runEffects(S,H,id,0,[ench?'on_enchant':'activated'],{src:id,slotUnit:ench?u:undefined});
+  const msg=id+' '+target+' '+upDelta;
+  if(id==='M01477')assert.deepEqual([stats(a),stats(b)],old.map(([ap,hp])=>[ap+level,hp+color]),msg);
+  if(id==='E00676')assert.deepEqual([stat(u,'hp'),stat(other,'hp')],[12-diff,6],msg);
+  if(id==='M01584')assert.deepEqual(['ap','dp','hp'].map(k=>stat(u,k)),Array(3).fill(12-diff),msg);
+  if(id==='M00891')assert.deepEqual(stats(u),Array(2).fill(color>up?color-up:12),msg);
+ }
+}
+{
+ const {S,p,H}=fresh(),a=H.summon(p,'U00566',0,{}),old=stats(a);
+ runEffects(S,H,'M01477',0,['activated'],{src:'M01477'});
+ assert.deepEqual(stats(a),old,'no enemy');
+}

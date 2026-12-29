@@ -2290,9 +2290,15 @@ export function publicSkillNames(S,u) {
   return {attack:get(true),defense:get(false)};
 }
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
+// 장착 카르마어택은 실제 처치가 확정된 뒤 아이템 on_kill에서 카르마와 상성 키스멧을 함께 적용한다.
+// 유닛 자체 기술과 복사된 기술에는 기존 이름별 계산을 유지한다.
+const karmaItemAttack = k => { if (k.ap >= 1) k.hit(k.n()); };
+KILL.add(karmaItemAttack);
 function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const name = skillName(S, u, atk), id = u.skillCard || u.card.id; if (!name) return null;
   const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u) || xSide(u, atk);
+  if (atk && T === ATK && name === '카르마어택' && itemSkill(u)?.[0] === name &&
+      !(g && (g.both || g.atk)) && !xSide(u, true) && CUSTOM[u.item.id]?.on_kill) return karmaItemAttack;
   return !granted && !u.sealed && T[id] || T[name] || null;
 }
 // No defender or coin roll on a life hit. Only run explicitly opted-in
