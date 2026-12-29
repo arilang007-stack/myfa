@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['overview','overview-close','spell-list','spell-log-open','map-large','setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['board-panel','board-title','board-options','board-content','board-close','battle-tools','hero-panel','log-panel','media-dialog','overview','overview-close','spell-list','spell-log-open','map-large','setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelectorAll:()=>[]};
@@ -168,6 +168,17 @@ window.auditDecks=()=>{
  const action=(root,t)=>walk(nodes[root],e=>e.dataset.action===t)[0];
  for(const mode of [false,true]){
   wide.matches=mode;window.auditInit();
+  assert.equal(nodes.battle.dataset.layout,mode?'b':undefined);
+  if(mode){
+    assert.ok(nodes['board-options'].children.includes(nodes.restart));
+    for(const key of ['log','hero','log']){
+      first('status','open-'+key).click();
+      assert.ok(nodes['board-panel'].open);
+      assert.equal(nodes['board-content'].children.at(-1),nodes[key+'-panel']);
+      nodes['board-close'].click();
+      assert.ok(!nodes['board-panel'].open);
+    }
+  }
   const [history,mask]=window.auditOverview();
   assert.deepEqual(history,[{turn:7,id:'M03705'},{turn:3,id:'M03705'}]);
   assert.deepEqual(mask[0][1].map(x=>x[0]),[true,false,false]);

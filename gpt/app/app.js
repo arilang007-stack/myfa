@@ -34,6 +34,22 @@ const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',
 let baseCards, baseEffects, abilities, cardNotes, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
 let available = [], swapSource = null, cardSize = 'large', detailRef = null, detailKey = null;
 const wideDetail = globalThis.matchMedia?.('(min-width: 640px) and (min-aspect-ratio: 4/5)');
+const boardQuery=globalThis.matchMedia?.('(min-width: 640px) and (min-height: 480px) and (min-aspect-ratio: 1/1)');
+const boardMode=()=>!!($('board-panel')&&boardQuery?.matches&&wideDetail?.matches);
+function closeBoardPanel(){
+  const d=$('board-panel');
+  if(d?.open)d.close();
+  if(d)for(const panel of Array.from($('board-content').children))$('battle-tools').append(panel);
+}
+function showBoardPanel(id,title){
+  if(!boardMode()||replaying)return;
+  closeBoardPanel();
+  $('board-title').textContent=title;
+  $('board-content').append($(id));
+  $('board-panel').showModal();
+}
+$('board-close')?.addEventListener('click',closeBoardPanel);
+$('board-panel')?.addEventListener('cancel',e=>{e.preventDefault();closeBoardPanel()});
 let replayEnabled = true, replaySpeed = 1, replaying = false, skipReplay = false, releaseReplay = null;
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 // The engine stores rainbow production as seven attribute counters. Compress equal
@@ -162,7 +178,7 @@ async function humanAction(a) {
     if ($('detail').open) $('detail').close();
     const shadowKey=a.t==='shadow'?S.players[0].field[a.slot]?.card.k:null;
     closeShadowPicker();closeEnchantPicker();
-    swapSource=null;
+    closeBoardPanel();swapSource=null;
     const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
     if (hasReplay(events)) { busy=true; await playReplay(events,id); }
     if(id!==gameId)return; busy=false; render(); if(shadowKey!=null)animateShadowActivation(events,shadowKey);runAI(id);
@@ -438,7 +454,7 @@ function openDetail(ref) {
   const list=actionsFor(ref).filter(v=>!(v.t==='swap'&&v.h!=null));
   if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
   if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
-  if(!$('detail').open){if(wideDetail?.matches)$('detail').show();else $('detail').showModal();}
+  if(!$('detail').open){if(wideDetail?.matches&&!boardMode())$('detail').show();else $('detail').showModal();}
 }
 function dropTarget(el,ref) {
   el.dataset.dropZone=ref.zone;el.dataset.dropPlayer=ref.p;
@@ -571,7 +587,9 @@ function playerInfo(i,inRail) {
     const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
-  put(meta,soulChips(P.soul.a));return meta;
+  put(meta,soulChips(P.soul.a));
+  if(boardMode())put(meta,mk('span','hand-total','핸드 '+P.hand.filter(Boolean).length+'/'+P.hand.length));
+  return meta;
 }
 function soulChips(attributes){
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
@@ -584,7 +602,7 @@ function side(i) {
   const inRail=!!wideDetail?.matches;
   if(inRail)put($('players-info'),playerInfo(i,true));
   else put(root,playerInfo(i,false));
-  const landTitle=rowTitle((i?'상대':'내')+' 지형 · 백필드',P.back.length+' / '+S.opt.backfield);
+  const landTitle=rowTitle((i?'상대':'내')+(boardMode()?' 지형':' 지형 · 백필드'),P.back.length+' / '+S.opt.backfield);
   landTitle.dataset.landPlayer=String(i);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
@@ -804,6 +822,9 @@ function showReplayBoard(board){
     if(P.metrics){
       const summary=[...panel.children,...($('players-info')?.children||[])].find(el=>Number(el.dataset.summaryPlayer)===P.p);
       if(summary){
+        const total=Array.from(summary.children).find(el=>el.className==='hand-total');
+        const cards=P.p?publicHandCounts.get(board):localHands.get(board)?.filter(Boolean).length;
+        if(total&&cards!=null)total.textContent='핸드 '+cards+'/'+S.opt.hand;
         const metrics=Array.from(summary.children).find(el=>el.className==='metrics');
         for(const cell of metrics.children)cell.children[1].textContent=P.metrics[cell.dataset.stat];
         const chips=Array.from(summary.children).find(el=>el.className==='souls');
@@ -972,6 +993,7 @@ async function playReplay(events,id){
   const stage=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards,localHands);
   if(!frames.length){replaying=false;return;}
+  closeBoardPanel();
   if($('overview')?.open)$('overview').close();
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
   let previous=new Set(),spellBoard=null,previousBoard=null;
@@ -1127,15 +1149,33 @@ function render() {
   if($('shadow-picker')?.open)closeShadowPicker();
   if($('enchant-picker')?.open)closeEnchantPicker();
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
+  if(S.phase==='over')closeBoardPanel();
   const over=S.phase==='over', mineRole=over?'over':role(S,0);
   const turnRole=mk('strong','turn-role '+mineRole,over?'대전 종료':mineRole==='atk'?'내 공격턴':'내 방어턴');
   const phase=mk('span','phase',over?'대전 종료':phaseNames[S.phase]+' · '+who(actor(S))+(busy?' · 컴퓨터 행동 중':failed?' · 오류로 중단':''));
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
-  const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
-  if(window.battleMedia)put(controls,btn('설정',()=>window.battleMedia.open(),'media-settings'));
+  const controls=mk('div','status-controls'),options=$('board-options'),restartButton=$('restart');
+  const board=boardMode();
+  if(board)$('battle').dataset.layout='b';else delete $('battle').dataset.layout;
+  if(options){
+    options.hidden=!board;
+    if(!board&&$('restart').parentElement===options)$('battle-tools').append($('restart'));
+    options.replaceChildren();
+  }
+  const settings=board?options:controls;
+  put(settings,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  if(board)put(settings,restartButton);
   const mini=btn('',openOverview,'mini-map');mini.id='mini-map';
   mini.setAttribute('aria-label','카드 배치와 상대 마법 기록 보기');mini.setAttribute('aria-haspopup','dialog');
-  drawMap(mini);put(controls,mini);
+  drawMap(mini);
+  if(board)put(controls,mini,btn('전투 기록',()=>showBoardPanel('log-panel','전투 기록'),'open-log'));
+  if(window.battleMedia)put(controls,btn('설정',()=>window.battleMedia.open(),'media-settings'));
+  if(!board)put(controls,mini);
+  if(board){
+    const hero=btn('히어로 능력',()=>showBoardPanel('hero-panel','히어로 능력'),'open-hero');
+    hero.dataset.ready=available.some(a=>a.t==='hero')?'1':'0';
+    put(controls,hero,$('turn-actions'));
+  }else if($('turn-actions').parentElement&&$('turn-actions').parentElement!==$('battle'))$('battle').append($('turn-actions'));
   $('status').replaceChildren(primary,controls);
   refreshOverview();
   $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
@@ -1160,8 +1200,10 @@ function render() {
   }
 }
 function restart() {
+  closeBoardPanel();
   if($('overview')?.open)$('overview').close();
   window.battleMedia?.stop();
+  if($('board-options'))$('board-options').hidden=true;
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();closeShadowPicker();closeEnchantPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
   if($('detail').open)$('detail').close();
@@ -1177,12 +1219,14 @@ $('enchant-picker')?.addEventListener('cancel',e=>{e.preventDefault();closeEncha
 $('shadow-picker')?.addEventListener('cancel',e=>{e.preventDefault();closeShadowPicker();});
 $('card-zoom')?.addEventListener('click',e=>{if(e.target===$('card-zoom'))closeCardZoom();});
 $('card-zoom')?.addEventListener('cancel',e=>{e.preventDefault();closeCardZoom();});
-wideDetail?.addEventListener('change',()=>{
+function updateBoardLayout(){
   if(!S)return;
-  closeCardZoom();if(replaying)return;
+  closeBoardPanel();closeCardZoom();if(replaying)return;
   const d=$('detail');if(d.open&&detailRef){d.close();openDetail(detailRef);}
   render();
-});
+}
+wideDetail?.addEventListener('change',updateBoardLayout);
+if(boardQuery!==wideDetail)boardQuery?.addEventListener('change',updateBoardLayout);
 $('restart').addEventListener('click',()=>{if(S?.phase==='over'||failed||confirm('진행 중인 대전을 끝내고 새로 시작할까요?'))restart();});
 $('skip-replay')?.addEventListener('click',stopReplay);
 $('replay-speed')?.addEventListener('click',()=>{replaySpeed=replaySpeed===1?2:1;syncReplaySpeed();});
