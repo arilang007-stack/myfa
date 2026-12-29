@@ -2,12 +2,12 @@ import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, liveSoulMarks } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261227-notes10';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
-import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-hand60';
+import { replayFrames, publicFieldChange, discoveryText } from './replay_frames.js?v=20261229-sync62';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -65,17 +65,25 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-hand61'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261229-sync62'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
-const localHands=new WeakMap();
+const localHands=new WeakMap(), replayViews=new WeakMap();
+function rememberHand(board,hand){
+  localHands.set(board,hand);
+  for(const c of hand)if(c)replayViews.set(c,localHandUnitDisplay(S,c));
+}
+function cardView(ref,c,u){
+  if(ref.zone!=='hand'||ref.p!==0)return unitDisplay(u,S);
+  return replayViews.has(c)?replayViews.get(c):localHandUnitDisplay(S,c);
+}
 function recordedAct(a,replay){
   const before=S.log.length,side=actor(S);
   try{
     const initial=replay&&structuredClone(S.players[0].hand);
-    const events=act(S,a,{captureReplay:replay,onLocalHand:(board,hand)=>localHands.set(board,hand)});
+    const events=act(S,a,{captureReplay:replay,onLocalHand:rememberHand});
     if(replay)localHands.set(events,initial);
     archiveCall(()=>archive.record(S,side,a,before));
     return events;
@@ -119,7 +127,7 @@ function start() {
     S = newGame({cards:structuredClone(baseCards), effects:structuredClone(baseEffects), abilities:structuredClone(abilities),
       decks:deckIds,options:{frontInsert:true},seed});
     archiveCall(()=>archive.begin({seed,decks:deckIds,deckNumbers:[myDeck.no,enemyDeck.no],
-      level,options:{frontInsert:true},engineRevision:'20261229-hand61',engineSourceCommit:'55d4962059a11e9e1a8a3684d249c51a06228965'},S));
+      level,options:{frontInsert:true},engineRevision:'20261229-sync62',engineSourceCommit:'5829d9a91a0a0c314c2b10812a247d317bbc83c5'},S));
     $('setup').hidden = true; $('battle').hidden = false;
     render(); runAI(gameId);
   } catch (e) { error(e); }
@@ -328,6 +336,10 @@ function handChanges(c){
   if(upkeep)labels.push(upkeep);
   if(c.lvOv!=null&&c.lvOv!==d.lv)labels.push('Lv '+c.lvOv);
   if(c.tmOv&&c.tmOv!==d.tm)labels.push('발동 '+c.tmOv);
+  if(c.prodOv&&d.t==='L')labels.push('생산 '+costText(terrainProduction(S,c)));
+  if(c.keepOv!=null&&c.keepOv!==Number(d.keep))labels.push('지속 '+c.keepOv+'턴');
+  if(c.gear)labels.push('장착 예정 '+name(c.gear));
+  for(const st of c.hst||[])if(st.name)labels.push(st.name+' 예정');
   if(c.lpOv!=null&&c.lpOv!==d.lp)labels.push('LP '+c.lpOv);
   return labels.join(' · ');
 }
@@ -347,8 +359,9 @@ function openDetail(ref) {
   $('detail-title').textContent=d?.n||(ench?'비공개 인챈트':'빈 카드 칸');
   const body=$('detail-body');body.replaceChildren();
   if(c&&d){
-    const view=unitDisplay(u,S),cost=ref.zone==='hand'?changedHandCost(S,c):null;
-    const change=ref.zone==='hand'?handChanges(c):'';
+    const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
+    const change=ref.zone==='back'&&c.prodOv?'생산 '+costText(terrainProduction(S,c)):
+      ref.zone==='hand'?handChanges(c):'';
     const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
     put(zoom,view?overlayFace(c,view,'detail-image'):costFace(c,'detail-image'));
@@ -414,21 +427,21 @@ function cardTile(ref,c,u=null) {
   if(ref.zone==='field'){p.dataset.publicCard=c.id;p.dataset.publicKey=String(c.k);}
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
-  const view=unitDisplay(u,S);
+  const view=cardView(ref,c,u);
   if(view)put(p,overlayFace(c,view));
   else put(p,costFace(c,'art'),mk('span','art-fallback',name(c.id)));
   if(ref.zone==='hand'&&ref.p===0){const badge=handCostBadge(changedHandCost(S,c));if(badge)put(p,badge);const change=handChanges(c);if(change)put(p,mk('span','hand-cost-badge',change));}
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
-function terrainTile(p,i,c){
-  const ref={p,zone:'back',i}, d=S.cards[c.id]||{}, pr=c.prodOv||d.prod;
+function terrainTile(p,i,c,snapshot=false){
+  const ref={p,zone:'back',i}, pr=snapshot?c.production:terrainProduction(S,c);
   const canDrag=p===0&&actionsFor(ref).some(a=>a.t==='burnTerrain');
   const b=mk('button','terrain-card'+(canDrag?' drag-source':''));b.type='button';
   bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>openDetail(ref)});
   b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
-  const art=costFace(c,'terrain-art');art.loading='eager';
+  const art=costFace(c,'terrain-art',snapshot?c.souls:undefined);art.loading='eager';
   put(b,art,mk('span','terrain-name',name(c.id)));
   const badges=mk('span','terrain-souls');
   for(const [key,n] of Object.entries(pr?.a||{}))if(n){
@@ -474,6 +487,7 @@ function side(i) {
   if(inRail)put($('players-info'),playerInfo(i,true));
   else put(root,playerInfo(i,false));
   const landTitle=rowTitle((i?'상대':'내')+' 지형 · 백필드',P.back.length+' / '+S.opt.backfield);
+  landTitle.dataset.landPlayer=String(i);
   const lands=mk('div','land-list');
   if(i===0)dropTarget(lands,{p:0,zone:'back'});
   P.back.forEach((c,j)=>put(lands,terrainTile(i,j,c)));
@@ -650,6 +664,13 @@ function showReplayBoard(board){
     if(back?.children[0]){
       const grave=back.children[0];grave.children[1].textContent=P.grave+'장';
       grave.setAttribute('aria-label',(P.p?'상대':'내')+' 소각장 '+P.grave+'장');
+    }
+    if(P.back&&back?.children[1]){
+      const lands=back.children[1];
+      lands.replaceChildren(...P.back.map((c,i)=>terrainTile(P.p,i,c,true)));
+      if(!P.back.length)put(lands,mk('span','muted','배치된 지형 없음'));
+      const heading=Array.from(panel.children).find(el=>el.dataset.landPlayer===String(P.p));
+      if(heading)heading.children[1].textContent=P.back.length+' / '+S.opt.backfield;
     }
     if(!row)continue;
     const old=new Map(Array.from(row.children).map(c=>c.children[0]).filter(t=>t?.dataset.publicKey!=null).map(t=>[t.dataset.publicKey,t.getBoundingClientRect?.()]));

@@ -1,24 +1,33 @@
 // Private hand snapshots are supplied only for this device. They are never
 // attached to public boards, event logs or archived replays.
 import {costOf} from '../../engine/game.js';
-function handIncreases(events,definitions,localHands){
+import {handUnitUpkeep} from '../../engine/effects.js';
+function handChanges(events,definitions,localHands){
   const result=new Map(),S={cards:definitions};
   let previous=localHands?.get(events);
   if(!previous)return result;
+  const colors=cost=>Object.entries(cost?.a||{}).filter(([,n])=>n>0).sort(([a],[b])=>a.localeCompare(b)).map(([a,n])=>a+' '+n).join(', ')||'없음';
   for(const e of events){
     const current=localHands.get(e.board);
     if(!current||current===previous)continue;
-    const gains=[];
+    const changes=[];
     for(const card of current){
-      if(card?.k==null||!definitions[card.id])continue;
+      const d=definitions[card?.id];
+      if(card?.k==null||!d)continue;
       const old=previous.find(c=>c?.k===card.k&&c.id===card.id);
       if(!old)continue;
-      const from=costOf(S,old)?.t??0,to=costOf(S,card)?.t??0;
-      if(to>from)gains.push(definitions[card.id].n+' '+from+' → '+to);
+      const before=costOf(S,old),after=costOf(S,card);
+      const parts=[];
+      const diff=(label,a,b)=>{if(a!==b)parts.push(label+' '+a+' → '+b);};
+      diff('총',before?.t??0,after?.t??0);
+      diff('속성',colors(before),colors(after));
+      diff('유지비',handUnitUpkeep(S,old),handUnitUpkeep(S,card));
+      diff('Lv',old.lvOv??d.lv,card.lvOv??d.lv);
+      if(parts.length)changes.push(d.n+' · '+parts.join(' · '));
     }
     previous=current;
-    if(gains.length)result.set(e,{title:'핸드 소울 증가',kind:'handFx',cards:[],board:e.board,ms:700,
-      info:gains[0]+(gains.length>1?' 외 '+(gains.length-1)+'장':'')});
+    if(changes.length)result.set(e,{title:'핸드 소울 변화',kind:'handFx',cards:[],board:e.board,ms:700,
+      info:changes[0]+(changes.length>1?' 외 '+(changes.length-1)+'장':'')});
   }
   return result;
 }
@@ -51,15 +60,15 @@ export function discoveryText(e,definitions){
   return ['신천지발견',target,result].filter(Boolean).join(' · ');
 }
 export function replayFrames(events,definitions,localHands) {
-  const output=[],gains=handIncreases(events,definitions,localHands);let previousPair=[];
+  const output=[],notices=handChanges(events,definitions,localHands);let previousPair=[];
   for(const e of events){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
     if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
     // Cost-only effects often have no named handFx event.
-    if(gains.has(e)){
-      output.push({...gains.get(e),cards:livePair(previousPair,e.board)});
-      gains.delete(e);
-    }
+    const notice=notices.get(e);
+    notices.delete(e);
+    const detailed=e.e==='handFx'&&e.p===0;
+    if(notice&&!detailed)output.push({...notice,cards:livePair(previousPair,e.board)});
     let title,info='',cards=[],ms=420,kind=e.e,fx=null;
     switch(e.e){
       case 'phase':
@@ -115,7 +124,10 @@ export function replayFrames(events,definitions,localHands) {
         if(e.p===0&&e.skill==='신천지발견'){
           title='핸드 변화';info=discoveryText(e,definitions);cards=livePair(previousPair,e.board);ms=850;break;
         }
-        if(e.p!==0||e.skill!=='컨트롤카드')continue;
+        if(e.p!==0||e.skill!=='컨트롤카드'){
+          if(notice&&detailed)output.push({...notice,cards:livePair(previousPair,e.board)});
+          continue;
+        }
         title=e.skill;
         info=e.e==='handFx'?(definitions[e.id]?.n||'핸드 카드')+' · 소울 '+e.fromCost+' → '+e.toCost:
           e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':'최소 2소울 제한';
@@ -126,6 +138,7 @@ export function replayFrames(events,definitions,localHands) {
         title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;break;
       default:continue;
     }
+    if(notice&&detailed)info+=' · '+notice.info;
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
     output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
   }
@@ -137,9 +150,10 @@ export function replayFrames(events,definitions,localHands) {
     if(changes.length){
       const last=changes.at(-1),first=changes[0];
       const info=(definitions[first.id]?.n||'핸드 카드')+' · Lv '+first.fromLv+' → '+first.toLv+(changes.length>1?' 외 '+(changes.length-1)+'장':'');
-      output.push({title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700});
+      for(const e of changes)notices.delete(e);
+      notices.set(last,{title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700});
     }
   }
-  output.push(...gains.values());
+  for(const e of events)if(notices.has(e))output.push(notices.get(e));
   return output;
 }

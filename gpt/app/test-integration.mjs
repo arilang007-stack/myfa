@@ -45,7 +45,7 @@ window.auditInit=()=>{
   const [P,Q]=S.players;
   const c=id=>({id,k:S.uid++});
   P.hand.fill(null);Q.hand.fill(null);
-  P.hand[0]={...c('U00019'),costOv:{a:{},t:2},lvOv:2};
+  P.hand[0]={...c('U00019'),hset:{ap:12},hkills:3,sealHand:true,costOv:{a:{},t:2},lvOv:2};
   P.hand[1]={...c('M03705'),tmOv:'공격'};
   P.hero=[{n:'워터소울',need:1,c:1,card:null}];
   const u=testHooks(S).summon(P,'U07287',0,{});
@@ -55,6 +55,12 @@ window.auditInit=()=>{
   $('setup').hidden=true;$('battle').hidden=false;render();
   window.auditState=()=>[P.hero[0].c,P.soul.t,P.soul.a.물,u.shUse?.[0]];
   window.auditReveal=()=>{Q.ench[0][0].open=true;render()};
+  window.auditReplay=()=>{
+    P.back=[{...c('L00007'),prodOv:{a:{물:3},t:4}}];
+    const board=recordedAct({t:'ready'},true)[0].board;
+    P.back.length=0;P.hand[0].hkills=99;
+    showReplayBoard(board);
+  };
   window.auditDirect=()=>{
     Q.field.fill(null);Q.ench[0]=[];S.phase='def';S.attacker=0;
     const old=Q.life;
@@ -109,8 +115,16 @@ window.auditDecks=()=>{
   first('enemy','enchant-hidden').click();assert.equal(nodes['detail-title'].textContent,'비공개 인챈트');
   assert.doesNotMatch(nodes['detail-body'].textContent,/유지비/);nodes.detail.close();
   window.auditReveal();first('enemy','enchant-card').click();assert.match(nodes['detail-body'].textContent,/유지비 0/);nodes.detail.close();
-  first('mine','hand').children[0].click();first('detail-body','detail-zoom-trigger').click();
+  const hand=first('mine','hand').children[0];
+  assert.match(hand.textContent,/킬 3/);assert.match(hand.textContent,/기술 봉쇄/);
+  hand.click();assert.match(nodes['detail-body'].textContent,/킬 3/);
+  first('detail-body','detail-zoom-trigger').click();
+  assert.match(nodes['card-zoom-body'].textContent,/킬 3/);
   assert.match(nodes['card-zoom-body'].textContent,/NCS/);nodes['close-card-zoom'].click();nodes.detail.close();
+  window.auditReplay();
+  assert.match(first('mine','hand').children[0].textContent,/킬 3/);
+  assert.match(first('mine','land-list').textContent,/물 3.*총 4/);
+  window.auditInit();
   const [expected,actual]=window.auditDirect();assert.equal(actual,expected);
  }
  window.auditInit();console.log(window.auditDecks());
