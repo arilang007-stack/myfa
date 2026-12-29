@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
+const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+// Scrolling only changes the dynamic viewport. No layout or artwork
+// dimension should depend on it, including the replay and inspectors.
+assert.doesNotMatch(css,/\b\d+(?:\.\d+)?(?:dvh|vh)\b/);
+assert.match(css,/text-size-adjust:100%/);
+assert.match(css,/scrollbar-gutter:stable/);
+const rowCap=(selector)=>{
+ const i=css.indexOf(selector);assert.ok(i>=0,selector);
+ const definition=css.slice(i,css.indexOf('}',i)+1);
+ const match=definition.match(/width:min\(100%,(\d+(?:\.\d+)?)(svh|dvh|vh)\)/);
+ assert.ok(match,definition);return {ratio:Number(match[1])/100,unit:match[2]};
+};
+const field=rowCap('#battle:not([data-replaying])[data-card-size="large"] .side .field{');
+const hand=rowCap('#battle:not([data-replaying])[data-card-size="large"] #mine .hand{');
+assert.deepEqual(field,{ratio:.72,unit:'svh'});assert.deepEqual(hand,{ratio:.82,unit:'svh'});
+const measure=(width,smallHeight,dynamicHeight,largeHeight)=>[field,hand].map(({ratio,unit})=>Math.min(width,ratio*({svh:smallHeight,dvh:dynamicHeight,vh:largeHeight}[unit])));
+for(const [width,smallHeight,largeHeight] of [[920,600,666],[1024,720,800],[680,520,600]]){
+ const stable=measure(width,smallHeight,smallHeight,largeHeight);
+ // Numeric regression for a chrome-size change; small viewport stays constant.
+ for(let dynamic=smallHeight;dynamic<=largeHeight;dynamic+=5){
+   assert.deepEqual(measure(width,smallHeight,dynamic,largeHeight),stable);
+ }
+ assert.notDeepEqual(measure(width,largeHeight,largeHeight,largeHeight),stable,'real viewport resize changes size');
+}
+assert.match(css,/#battle\[data-replaying\] \.side \.field\{width:min\(100%,54svh\)/);
+assert.match(css,/#detail \.detail-zoom-trigger\{width:min\(100%,20\.4svh,200px\)/);
+assert.match(css,/#card-zoom\{[^}]*max-height:94svh/);
+assert.match(html,/style\.css\?v=20261229-stable65/);
+console.log('Stable viewport CSS: planning, replay, inspector, zoom, responsive width and height caps checked (numeric/static, not a browser test).');
