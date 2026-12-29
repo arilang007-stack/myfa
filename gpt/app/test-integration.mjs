@@ -19,7 +19,7 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['overview','overview-close','spell-list','spell-log-open','map-large','setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','enchant-picker','enchant-picker-title','enchant-picker-body','close-enchant-picker','shadow-picker','shadow-picker-title','shadow-picker-body','close-shadow-picker','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelectorAll:()=>[]};
@@ -38,6 +38,13 @@ const source=await readFile(new URL('./app.js',import.meta.url),'utf8');
 try{
  await writeFile(fixture,source+'\n'+`
 import {hooks as testHooks} from '../../engine/game.js';
+window.auditOverview=()=>{
+ const start=S.log.length;
+ S.log.push({e:'turn',turn:3},{e:'magicSet',p:1,id:'M00008'},{e:'magic',p:0,id:'M00008'},{e:'magic',p:1,id:'M03705'},...Array(200).fill({e:'phase'}),{e:'turn',turn:7},{e:'magic',p:1,id:'M03705'});
+ const history=enemySpells();S.log.length=start;
+ const mask=occupancy({hand:[null,{id:'secret'},null],back:[],field:[null,{}],ench:[[{id:'secret'}],[]]},1);
+ return [history,mask];
+};
 window.auditInit=()=>{
   level='normal';myDeck=decks[0];enemyDeck=decks[1];
   S=newGame({cards:baseCards,effects:baseEffects,abilities,decks:[0,1].map(()=>Array(50).fill('L00007')),seed:4,options:{frontInsert:true}});
@@ -161,8 +168,18 @@ window.auditDecks=()=>{
  const action=(root,t)=>walk(nodes[root],e=>e.dataset.action===t)[0];
  for(const mode of [false,true]){
   wide.matches=mode;window.auditInit();
+  const [history,mask]=window.auditOverview();
+  assert.deepEqual(history,[{turn:7,id:'M03705'},{turn:3,id:'M03705'}]);
+  assert.deepEqual(mask[0][1].map(x=>x[0]),[true,false,false]);
+  assert.deepEqual(mask[2][1],[[true,false],[false,true]]);
+  assert.ok(!JSON.stringify(mask).includes('secret'));
   assert.equal(walk(nodes.enemy,e=>e.tagName==='IMG').length,0);
-  assert.match(nodes.shadows.textContent,/소울 부족/);
+  first('mine','shadow-trigger').click();
+  assert.match(nodes['shadow-picker-body'].textContent,/소울 부족/);
+  nodes['shadow-picker'].close();
+  assert.equal(first('status','mini-map').children.length,2);
+  first('status','mini-map').click();assert.equal(nodes.overview.open,true);
+  assert.match(nodes['spell-list'].textContent,/없습니다/);nodes.overview.close();
   assert.match(nodes.mine.textContent,/Lv 3 · 유지비 2/);
   assert.equal(walk(first('mine','hand'),e=>e.className.includes('hand-cost-badge')).length,0);
   assert.ok(walk(first('mine','hand').children[0],e=>e.className==='live-souls').length);

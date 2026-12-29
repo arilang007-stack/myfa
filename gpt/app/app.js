@@ -90,9 +90,10 @@ archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
 }
-const localHands=new WeakMap(), replayViews=new WeakMap();
+const localHands=new WeakMap(), replayViews=new WeakMap(), publicHandCounts=new WeakMap();
 function rememberHand(board,hand){
   localHands.set(board,hand);
+  publicHandCounts.set(board,S.players[1].hand.filter(Boolean).length);
   for(const c of hand)if(c)replayViews.set(c,localHandUnitDisplay(S,c));
 }
 function cardView(ref,c,u){
@@ -632,8 +633,8 @@ function side(i) {
   }
 }
 function abilityList() {
-  const P=S.players[0], heroes=$('heroes'), shadows=$('shadows');
-  heroes.replaceChildren();shadows.replaceChildren();
+  const P=S.players[0], heroes=$('heroes');
+  heroes.replaceChildren();
   for(const [i,h] of P.hero.entries()) {
     const row=mk('div','ability');put(row,mk('span','',h.n+' · '+h.c+'/'+(h.need??'미정')));
     const a=available.find(a=>a.t==='hero'&&a.k===i);
@@ -641,12 +642,7 @@ function abilityList() {
     else put(row,mk('span','muted',h.need&&h.c<h.need?'충전 중':'사용 불가'));put(heroes,row);
   }
   if(!P.hero.length)put(heroes,mk('p','muted','획득한 능력 없음'));
-  for(const [slot,u] of P.field.entries())for(const {sh,a,cost,reason} of shadowEntries(u,slot)){
-    const row=mk('div','ability');
-    put(row,mk('span','',(slot+1)+'번 '+name(u.card.id)+' · '+(sh.n||sh.kind)+(cost?' · '+costText(cost):'')));
-    if(a)put(row,actionButton(a));else put(row,mk('span','muted',reason));put(shadows,row);
-  }
-  if(!shadows.childElementCount)put(shadows,mk('p','muted','필드에 섀도우 능력 없음'));
+
 }
 function shadowEntries(u,slot){
   return shadowsOf(S,u).flatMap((sh,k)=>{
@@ -802,6 +798,7 @@ function showLocalHand(board){
 function showReplayBoard(board){
   if(!board)return;
   showLocalHand(board);
+  drawMap($('mini-map'),board);
   for(const P of board){
     const panel=$(P.p?'enemy':'mine');
     if(P.metrics){
@@ -975,6 +972,7 @@ async function playReplay(events,id){
   const stage=$('combat-replay');skipReplay=false;replaying=true;
   const frames=replayFrames(events,S.cards,localHands);
   if(!frames.length){replaying=false;return;}
+  if($('overview')?.open)$('overview').close();
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
   let previous=new Set(),spellBoard=null,previousBoard=null;
   available=[];
@@ -1068,6 +1066,64 @@ function sizeToggle(){
   };
   b.dataset.control='card-size';sync();return b;
 }
+// Public occupancy only. The opposing hand is a count, never actual positions.
+function occupancy(P,p,localHand=P.hand){
+  const field=P.field.map((u,i)=>[!!u,!!P.ench?.[i]?.length]);
+  const hand=localHand?.map(c=>[!!c,false])||[];
+  if(p){const count=hand.filter(([on])=>on).length;hand.forEach((v,i)=>v[0]=i<count);field.reverse()}
+  const back=Array.from({length:S.opt.backfield},(_,i)=>[i<(P.back?.length||0),false]);
+  if(p)back.reverse();
+  return p?[['핸드',hand],['지형',back],['필드',field]]:[['필드',field],['지형',back],['핸드',hand]];
+}
+function drawMap(root,board){
+  if(!root)return;
+  root.replaceChildren();
+  for(const p of [1,0]){
+    const P=board?board.find(q=>q.p===p):S.players[p];
+    if(!P)continue;
+    const group=mk('div','map-side');group.dataset.side=p;
+    if(root.id==='map-large')put(group,mk('h3','',who(p)));
+    const hand=board?(p?Array.from({length:S.opt.hand},(_,i)=>i<publicHandCounts.get(board)):localHands.get(board)):P.hand;
+    for(const [title,bits] of occupancy(P,p,hand)){
+      if(!bits.length)continue;
+      const row=mk('div','map-line'),dots=mk('div','map-dots');
+      for(const [on,ench] of bits)put(dots,mk('i','map-dot'+(on?' filled':'')+(ench?' enchanted':'')));
+      if(root.id==='map-large')put(row,mk('span','',title));
+      put(row,dots);
+      if(root.id==='map-large')put(row,mk('span','',bits.filter(x=>x[0]).length+' / '+bits.length));
+      put(group,row);
+    }
+    put(root,group);
+  }
+}
+function enemySpells(){
+  let turn=1;const out=[];
+  for(const e of S.log){
+    if(e.e==='turn')turn=e.turn;
+    if(e.e==='magic'&&e.p===1)out.push({turn,id:e.id});
+  }
+  return out.reverse();
+}
+function refreshOverview(){
+  const list=$('spell-list');if(!list)return;
+  const spells=enemySpells();
+  $('spell-log-open').textContent='상대 마법 기록 · '+spells.length;
+  if(!$('overview').open)return;
+  drawMap($('map-large'));
+  list.replaceChildren();
+  if(!spells.length)put(list,mk('li','muted','상대가 발동한 마법이 없습니다.'));
+  for(const {turn,id} of spells){
+    const row=mk('li','spell-event');
+    put(row,mk('span','',turn+'턴'),img(id,'spell-thumb'),mk('strong','',name(id)));put(list,row);
+  }
+}
+function openOverview(){
+  const d=$('overview');if(!d||!S||replaying)return;
+  if(!d.open)d.showModal();
+  refreshOverview();d.scrollTop=0;
+}
+$('spell-log-open')?.addEventListener('click',openOverview);
+$('overview-close')?.addEventListener('click',()=>$('overview').close());
 function render() {
   if(!S)return;
   if($('shadow-picker')?.open)closeShadowPicker();
@@ -1079,7 +1135,11 @@ function render() {
   const primary=mk('div','turn-banner');put(primary,mk('span','turn-number',S.turn+'턴'),turnRole,phase);
   const controls=mk('div','status-controls');put(controls,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
   if(window.battleMedia)put(controls,btn('설정',()=>window.battleMedia.open(),'media-settings'));
+  const mini=btn('',openOverview,'mini-map');mini.id='mini-map';
+  mini.setAttribute('aria-label','카드 배치와 상대 마법 기록 보기');mini.setAttribute('aria-haspopup','dialog');
+  drawMap(mini);put(controls,mini);
   $('status').replaceChildren(primary,controls);
+  refreshOverview();
   $('players-info').replaceChildren();$('players-info').hidden=!wideDetail?.matches;
   side(1);side(0);
   $('turn-actions').replaceChildren();
@@ -1102,6 +1162,7 @@ function render() {
   }
 }
 function restart() {
+  if($('overview')?.open)$('overview').close();
   window.battleMedia?.stop();
   archiveCall(()=>archive.finish(S?.phase==='over'?'complete':'abandoned',S));
   gameId++; closeCardZoom();closeShadowPicker();closeEnchantPicker();stopReplay();hideReplay();replaying=false;S=null; busy=failed=false; available=[]; swapSource=null; detailRef=null; detailKey=null;
