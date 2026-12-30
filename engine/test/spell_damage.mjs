@@ -364,6 +364,53 @@ combined(628,[[],[0,0,10]]);
 combined(1914,[[0,0,9],[0,0,10],[0,0,11]]);
 combined(2083,[[-1,0,-3],[],[],[0,2]]);
 combined(2745,[[0,0,2],[0,0,2],[0,0,2],[0,0,-1]]);
+const landAt=(at,n)=>({p,card})=>{const k=Object.keys(cards).find(i=>cards[i].t==='L'&&cards[i].at===at&&cards[i].lp===1);assert.ok(k);p.back=Array.from({length:n},()=>card(k))};
+compare(924,all(2),'hp',traits({n:'네글자임'}));
+compare(1073,[0,0,0,5],'hp',landAt('대지',5));
+compare(1299,all(15),'hp',landAt('대지',5));
+compare(1395,[3,2],'hp',o=>{traits({sk:'흡혈공격'})(o);o.a.forEach(u=>u.lv=4)});
+compare(1425,[2],'hp',({q,card})=>q.hand[0]=card('U99001'));
+compare(1457,[5,5],'hp',race('에카마엘'));
+compare(1643,[2,3],'hp',({a})=>{a[0].base.dp=4;a[1].base.dp=5});
+compare(1938,[2,3],'hp',o=>{race('자이언트')(o);o.a[1].upd=1});
+compare(2074,[4],'adh',landAt('숲',5));
+compare(2228,[6,3],'physical',landAt('대지',10));
+compare(2673,[4,5],'hp',({b})=>{b[0].sym.ap='★';b[1].sym.ap='▲'});
+compare(2696,[3,6],'hp',({b})=>{b[0].sym.ap='★';b[1].sym.ap='▲';b[1].sym.dp='▼'});
+compare(2736,[2,2],'hp',o=>{race('자이언트')(o);o.a[0].lv=4});
+compare(2769,[5],'hp',traits({at:'빛'}));
+compare(2793,[1],'hp',({b})=>b[0].st=[{name:'허약',left:2}]);
+compare(3326,[6,6,6],'dh',({a})=>a[0].lv=4);
+compare(3405,[5,0,0,5],'dh',traits({at:'금속'}));
+compare(3449,all(5),'hp',o=>{extra(false)(o);o.p.field[4].card.id=Object.keys(cards).find(k=>cards[k].t==='M'&&cards[k].at==='빛'&&cards[k].lv===5)});
+compare(3490,[0,0,0,4],'adh',({p})=>p.soul={a:{숲:4},t:4});
+
+compare(2099,[2,2],'dh',o=>{traits({n:'네글자임',at:'물'})(o);o.a[1].card.id='U99002'});
+compare(2430,[4,0,4],'hp',({b})=>b[0].st=b[2].st=[{name:'킨들링'}]);
+compare(2664,[4,4],'physical',({p,card})=>p.grave.push(card(Object.keys(cards).find(k=>cards[k].t==='I'&&cards[k].at==='불'))));
+const terrains=(count,f)=>({p,card})=>{
+ const k=Object.keys(cards).find(k=>cards[k].t==='L'&&f(cards[k]));
+ assert.ok(k);p.back=Array.from({length:count},()=>card(k))
+};
+compare(2726,[3],'adh',terrains(3,d=>d.at==='불'&&d.n.includes('지옥')));
+compare(3202,[5],'adh',terrains(2,d=>d.n.includes('죽음')));
+for(const n of [1412,3416])compare(n,all(5),'dh',terrains(6,d=>d.race==='에카마엘'));
+for(const [n,loss] of [[203,[3,3]],[1245,[0,3]],[1919,[2,0]],[2493,[2,2]]]){
+ const id='M'+String(n).padStart(5,'0');
+ for(const side of [0,1]){
+  const {before,after}=cast(id,side,0);
+  assert.deepEqual(after[0].map((v,i)=>before[0][i][2]-v[2]),loss,id);
+  verified.add(id);checks++;
+ }
+}
+
+
+const eka=Object.keys(cards).filter(k=>cards[k].t==='L'&&cards[k].race==='에카마엘');
+assert.ok(eka.length>0);
+for(const k of eka)compare(1412,all(1),'dh',({p,card})=>p.back=[card(k)]);
+compare(1412,[],'dh',({p})=>p.back=[]);
+compare(1412,all(2),'dh',({p,card})=>p.back=[card(eka[0]),card('L00007'),card(eka[1])]);
+console.log('Terrain definitions:',eka.length);
 // Keep the following snapshots separate from independent damage expectations.
 // Current behavior can differ from literal descriptions.
 const exact=verified.size, exactChecks=checks;
@@ -377,20 +424,17 @@ compare(3861,[2,2,2]);
 // Includes conditional effects, self damage, status effects and indirect spells.
 // A passing baseline is not a successful trigger or proof of correct damage.
 const baseline=[
-  74,203,303,338,348,546,767,775,777,897,924,962,984,992,1017,1073,
-  1092,1097,1108,1151,1217,1234,1245,1299,1309,1383,1395,1412,1425,1457,1510,1512,
-  1524,1543,1596,1599,1643,1659,1663,1720,1728,1731,1774,1807,1814,1828,1858,1869,
-  1889,1891,1905,1919,1938,1962,2017,2031,2045,2055,2074,2097,2099,2111,2122,2167,
-  2178,2190,2220,2228,2237,2240,2255,2268,2288,2300,2307,2335,2359,2400,2418,2430,
-  2459,2469,2477,2493,2498,2503,2506,2531,2540,2546,2553,2569,2581,2595,2598,2601,
-  2603,2607,2625,2629,2653,2664,2673,2685,2686,2690,2696,2698,2709,2711,2726,2735,
-  2736,2753,2756,2764,2769,2788,2793,2794,2795,2810,2819,2821,2824,2846,2847,2863,
-  2866,2886,2887,2900,2926,2933,3026,3042,3069,3091,3094,3113,3117,3128,3133,3134,
-  3145,3161,3167,3171,3172,3175,3179,3181,3194,3202,3206,3218,3224,3249,3257,3262,
-  3263,3278,3300,3326,3327,3328,3372,3374,3399,3401,3405,3416,3445,3447,3449,3473,
-  3485,3490,3506,3507,3516,3534,3549,3596,3608,3614,3639,3640,3645,3668,3671,3724,
-  3740,3827,3836,3839,
-
+  74,303,338,348,546,767,775,777,897,962,984,992,1017,1092,1097,1108,
+  1151,1217,1234,1309,1383,1510,1512,1524,1543,1596,1599,1659,1663,1720,1728,1731,
+  1774,1807,1814,1828,1858,1869,1889,1891,1905,1962,2017,2031,2045,2055,2097,2111,
+  2122,2167,2178,2190,2220,2237,2240,2255,2268,2288,2300,2307,2335,2359,2400,2418,
+  2459,2469,2477,2498,2503,2506,2531,2540,2546,2553,2569,2581,2595,2598,2601,2603,
+  2607,2625,2629,2653,2685,2686,2690,2698,2709,2711,2735,2753,2756,2764,2788,2794,
+  2795,2810,2819,2821,2824,2846,2847,2863,2866,2886,2887,2900,2926,2933,3026,3042,
+  3069,3091,3094,3113,3117,3128,3133,3134,3145,3161,3167,3171,3172,3175,3179,3181,
+  3194,3206,3218,3224,3249,3257,3262,3263,3278,3300,3327,3328,3372,3374,3399,3401,
+  3445,3447,3473,3485,3506,3507,3516,3534,3549,3596,3608,3614,3639,3640,3645,3668,
+  3671,3724,3740,3827,3836,3839,
 ];
 for(const n of baseline)compare(n,[]);
 console.log('Additional snapshots:',verified.size-exact,'spells,',checks-exactChecks,'cases');
