@@ -19,11 +19,12 @@ class El {
   show(){this.open=true;this.mode="inline";}
   close(){this.open=false;}
 }
-const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards'];
+const ids=['setup','deck','opponent','difficulty','start','load-status','start-form','battle','status','players-info','enemy','mine','turn-actions','heroes','shadows','events','result','restart','error','detail','detail-title','detail-body','detail-actions','close-detail','card-zoom','card-zoom-title','card-zoom-body','close-card-zoom','combat-replay','skip-replay','replay-speed','replay-progress','replay-title','replay-info','replay-cards','state-info','state-info-title','state-info-list'];
 const nodes=Object.fromEntries(ids.map(id=>[id,new El()]));
 nodes['combat-replay'].hidden=true;nodes.start.disabled=true;nodes.battle.hidden=true;nodes.error.hidden=true;nodes.result.hidden=true;
 globalThis.document={getElementById:id=>nodes[id],createElement:tag=>new El(tag)};
 globalThis.window={scrollTo(){}};
+globalThis.localStorage={getItem:k=>k==='myfa.cardPresentation'?'original':null};
 const wide={matches:false,addEventListener(k,f){this.change=f;}};
 globalThis.matchMedia=q=>q.includes('prefers-reduced-motion')?{matches:false}:wide;
 globalThis.confirm=()=>true;
@@ -36,7 +37,8 @@ const fixture=new URL('./.skills-ui-'+process.pid+'.mjs',import.meta.url);
 const source=await readFile(new URL('./app.js',import.meta.url),'utf8');
 try{
  await writeFile(fixture,source+'\n'+`import {hooks} from '../../engine/game.js';
-window.runSkillFixture=()=>{
+window.runSkillFixture=(framed=false)=>{
+ cardPresentation=framed?'simple':'original';
  myDeck=decks[0];enemyDeck=decks[1];level='normal';
  S=newGame({cards:structuredClone(baseCards),effects:structuredClone(baseEffects),abilities:structuredClone(abilities),decks:[0,1].map(()=>Array(50).fill('L00001')),options:{frontInsert:true}});
  S.attacker=0;const P=S.players[0],Q=S.players[1];P.soul={a:{암흑:99},t:99};
@@ -44,7 +46,7 @@ window.runSkillFixture=()=>{
  P.hand[0]={id:'I01358',k:S.uid++};const a=appActions(S).find(a=>a.t==='item'&&a.h===0);if(!a)throw Error('equip');
  const es=act(S,a,{captureReplay:true});hooks(S).equip(v,'I01402');
  $('setup').hidden=true;$('battle').hidden=false;render();
- const pair=(p)=>{const tile=$(p).children.find(x=>x.className==='field').children[0].children[0];const face=tile.children.find(x=>x.className.startsWith('card-face'));const panel=face.children.find(x=>x.className==='unit-skills');return panel?.children.map(x=>x['aria-label'])||[];};
+ const pair=(p)=>{const tile=$(p).children.find(x=>x.className==='field').children[0].children[0];const face=tile.children.find(x=>x.className.startsWith('card-face')||x.className.includes('framed-face'));if(framed)return face.children.find(x=>x.className==='frame-skill').textContent;const panel=face.children.find(x=>x.className==='unit-skills');return panel?.children.map(x=>x['aria-label'])||[];};
  const mine=pair('mine'),enemy=pair('enemy');
  openDetail({p:0,zone:'field',i:0});const detail=$('detail-body').textContent;$('detail').close();
  showReplayBoard(es.find(e=>e.board?.[0].field[0]?.view?.skills).board);const replay=pair('mine');
@@ -57,10 +59,11 @@ window.runSkillFixture=()=>{
  render();
  const ancientPair=pair('mine');
  const tile=$('mine').children.find(x=>x.className==='field').children[0].children[0];
- const face=tile.children.find(x=>x.className.startsWith('card-face'));
- const state=face.children.find(x=>x.className==='unit-badges').children.map(x=>x['aria-label']);
+ const face=tile.children.find(x=>x.className.startsWith('card-face')||x.className.includes('framed-face'));
+ const state=face.children.find(x=>x.className===(framed?'frame-states':'unit-badges')).children.map(x=>x['aria-label']);
  openDetail({p:0,zone:'field',i:0});
  const ancientDetail=$('detail-body').textContent;
+ if(framed){openStateInfo({p:0,zone:'field',i:0},1);if(!$('state-info').open||!$('state-info-list').textContent.includes('수면 · 남은 1턴'))throw Error('state info');$('state-info').close();}
  $('detail').close();
  delete ancient.item;delete ancient.gsk;ancient.st=[];render();
  const restored=pair('mine');
@@ -78,5 +81,12 @@ window.runSkillFixture=()=>{
  assert.match(r.ancientDetail,/방어 기술: 일반방어/);
  assert.match(r.ancientDetail,/켄드제압 · 남은 2턴/);
  assert.deepEqual(r.restored,[]);
- console.log('both sides, field, details, replay and item removal UI: passed');
+ const framed=window.runSkillFixture(true);
+ assert.equal(framed.mine,'디바이드어택 / 기선제압');
+ assert.equal(framed.enemy,'기술봉쇄 / 자이언트킬링');
+ assert.equal(framed.replay,framed.mine);assert.equal(framed.ancientPair,'환상제어 / 일반방어');
+ assert.deepEqual(framed.state,['켄드제압 · 남은 2턴','수면 · 남은 1턴']);
+ assert.notEqual(framed.removed,framed.mine);assert.notEqual(framed.restored,framed.ancientPair);
+ console.log('both sides, field, details, replay and item removal UI: original and framed passed');
 }finally{await unlink(fixture);}
+

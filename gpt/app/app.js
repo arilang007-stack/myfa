@@ -104,7 +104,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261230-cardview93'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261231-framed94'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -379,48 +379,130 @@ function overlayFace(c,view,cls='art') {
 }
 // Presentation only: use the existing public snapshot/live display and DB text.
 const cardTypes={U:'유닛',M:'마법',L:'지형',I:'아이템',E:'인챈트'};
+const frameIndex={불:1,물:2,숲:3,금속:4,대지:5,빛:6,암흑:0};
+const frameToneCache=new Map();
+// Neutral cards may use gold, magenta, or teal frames independent of gameplay
+// rarity/attribute. Match their own printed title/divider hue, not their card ID.
+function sourceFrameTone(face,picture,id,fallback,old){
+  const apply=idx=>face.style?.setProperty('--frame-position',(idx/9*100)+'%');
+  if(frameToneCache.has(id)){apply(frameToneCache.get(id));return;}
+  const sample=()=>{
+    if(!picture.naturalWidth)return;
+    try{
+      const canvas=document.createElement('canvas');canvas.width=285;canvas.height=405;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+      ctx.drawImage(picture,0,0,285,405);
+      const hist=Array(16).fill(0);
+      for(const [x,y,w,h] of [[56,8,189,25],[35,263,205,21]]){
+        const data=ctx.getImageData(x,y,w,h).data;
+        for(let i=0;i<data.length;i+=16){
+          const r=data[i],g=data[i+1],b=data[i+2],max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
+          if(max<45||delta/max<.24)continue;
+          let hue=max===r?(g-b)/delta:max===g?2+(b-r)/delta:4+(r-g)/delta;
+          hue=(hue+6)%6;
+          hist[Math.min(15,Math.floor(hue/6*16))]+=(delta/max)**2*(max/255)**.6;
+        }
+      }
+      const total=hist.reduce((a,b)=>a+b,0),peak=hist.indexOf(Math.max(...hist));
+      let idx=fallback;
+      if(total>5){
+        if(peak===13||peak===14)idx=8;
+        else if(peak>=5&&peak<=8)idx=9;
+        else if(peak===2||peak===1&&old)idx=7;
+        else if(peak===2||peak===3)idx=6;
+        else if(peak===9||peak===10)idx=2;
+      }
+      if(frameToneCache.size>=512)frameToneCache.delete(frameToneCache.keys().next().value);
+      frameToneCache.set(id,idx);apply(idx);
+    }catch{/* Fall back to the frame palette, never prevent the card from rendering. */}
+  };
+  if(picture.complete)sample();else picture.addEventListener?.('load',sample,{once:true});
+}
+function fitText(node,min,max,content,width=65){
+  const length=Array.from(content).reduce((n,c)=>n+(/[\x00-\x7f]/.test(c)?.56:1),0);
+  node.style?.setProperty('--fit',Math.max(min,Math.min(max,width/Math.max(1,length)))+'cqw');
+}
+function coinRows(d,view){
+  const printed=String(d.coin||'').split('/').map(v=>v.trim());
+  const rows=mk('span','frame-coins');
+  for(const [i,[label,key]] of [['공','AP'],['방','DP'],['체','HP']].entries()){
+    const changed=(view?.changes||[]).find(line=>line.startsWith(key+' '));
+    const raw=(changed?changed.slice(3):printed[i]||'').trim();
+    const blank=!raw||raw==='0'||raw==='없음'||raw==='코인 없음';
+    const row=mk('span','frame-coin-row');
+    const sign=!blank&&/^[+−x=*-]/.test(raw)?raw[0].replace('-','−').replace('x','×').replace('*','×'):'';
+    const value=blank?'':raw.slice(sign?1:0).replace(/^1C/,'C');
+    put(row,mk('b','frame-coin-label',label),mk('b','frame-coin-sign',sign),mk('b','frame-coin-value',value));
+    put(rows,row);
+  }
+  return rows;
+}
 function simpleFace(c,view,marks,note='',replay=false){
   const d=S.cards[c.id];if(!d)return mk('span','simple-face',name(c.id));
-  const face=mk('span','simple-face');face.dataset.type=d.t;face.dataset.attr=d.at||'';
-  const header=mk('span','simple-header');
-  const total=marks?.total??d.cost?.t??d.lv;
-  put(header,mk('span','simple-name',c.nameOv||d.n),mk('b','simple-level',total??''));
-  const art=mk('span','simple-art');
-  const picture=img(view?.artId||c.id,'simple-picture');picture.loading='eager';
-  put(art,picture,mk('span','simple-art-fallback',cardTypes[d.t]||'카드'));
-  const body=mk('span','simple-body');
-  const colors=marks?.colors??Object.entries(d.cost?.a||{}).filter(([,n])=>n>0);
-  const cost=colors.map(([k,n])=>k+n).join(' ')||'무속성';
-  const costLine=mk('span','simple-cost',cardTypes[d.t]+' · '+cost+(marks?.ncs?' NCS'+marks.ncs:''));
-  put(body,costLine);
+  const face=mk('span','simple-face framed-face card-face');face.dataset.type=d.t;face.dataset.attr=d.at||'';
+  const old=d.t==='U'&&!d.rk;
+  if(old)face.dataset.frame='old';
+  const idx=frameIndex[d.at]??(d.t==='L'?9:d.rk?8:7);
+  face.style?.setProperty('--frame-position',(idx/9*100)+'%');
+  const picture=img(view?.artId||c.id,'frame-picture');picture.loading='eager';
+  put(face,picture,mk('span','frame-fallback',cardTypes[d.t]||'카드'));
+  if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
+  const title=c.nameOv||d.n;
+  const heading=mk('span','frame-name',title);fitText(heading,5.8,10.7,title);
+  heading.title=title;put(face,heading);
+  if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
+    const panel=mk('span','frame-lower');put(face,panel);
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
-    if(skills)put(body,mk('span','simple-skill','공 '+skills.attack),mk('span','simple-skill','방 '+skills.defense));
-    const coinChange=(view?.changes||[]).find(line=>/^(AP|DP|HP) /.test(line));
-    put(body,mk('span','simple-coins',coinChange||d.coin||'코인 없음'));
-    const stats=mk('span','simple-stats');
+    const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
+    const skill=mk('span','frame-skill',skillText);
+    fitText(skill,4.4,8.4,skillText,72);skill.title=skillText;put(face,skill,coinRows(d,view));
+    const stats=mk('span','frame-stats');
     const printed=String(d.st||'').split('/').map(v=>v.trim());
     for(const [i,k] of ['ap','dp','hp'].entries()){
       const v=view?.stats?.find(x=>x.key===k);
-      const cell=mk('span','simple-stat');cell.dataset.tone=v?.tone||'same';
-      put(cell,mk('span','simple-stat-label',k.toUpperCase()),mk('b','',v?String(v.symbol||'')+v.value:printed[i]||'—'));
-      put(stats,cell);
+      const cell=mk('b','frame-stat',v?String(v.symbol||'')+v.value:printed[i]||'—');
+      cell.dataset.tone=v?.tone||'same';cell.setAttribute('aria-label',k.toUpperCase()+' '+cell.textContent);put(stats,cell);
     }
-    put(body,stats);
-    if(view?.statuses?.length||view?.kills){
-      const status=mk('span','simple-status',[...(view.statuses||[]).map(v=>v.name+(v.left?' '+v.left:'')),...(view.kills?['킬 '+view.kills]:[])].join(' · '));put(art,status);
+    put(face,stats);
+    if(view?.kills){const kill=mk('b','frame-kill','K'+view.kills);kill.title='킬 수 '+view.kills;put(face,kill);}
+    if(view?.statuses?.length){
+      const all=view.statuses, rack=mk('span','frame-states');
+      rack.dataset.count=String(Math.min(5,all.length));
+      for(const [i,st] of all.slice(0,5).entries()){
+        const label=st.name+(st.left!=null?' · 남은 '+st.left+'턴':'');
+        const mark=mk('span','frame-state',all.length>5&&i===4?'+'+(all.length-4):Array.from(st.name).slice(0,2).join(''));
+        mark.dataset.stateIndex=String(i);mark.dataset.last=String(st.left===1);mark.title=label;
+        mark.setAttribute('aria-label',label);
+        if(st.left!=null&&!(all.length>5&&i===4))put(mark,mk('small','frame-state-turn',st.left));
+        put(rack,mark);
+      }
+      put(face,rack);
     }
   }else if(d.t==='L'){
     const production=!replay?terrainProduction(S,c):null;
-    put(body,mk('span','simple-effect',production?'생산 '+productionText(production):'지형'));
+    const label=production?'생산 '+productionText(production):'';
+    if(label)put(face,mk('span','frame-terrain',label));
   }else{
-    put(body,mk('span','simple-effect',cardEffectText[c.id]||'효과는 상세 보기'));
+    put(face,mk('span','frame-effect',cardEffectText[c.id]||'효과는 상세 보기'));
   }
-  const changes=[...(view?.changes||[]),note].filter(Boolean);
-  if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(art,badge);}
-  put(face,header,art,body);return face;
+  const changes=[...(view?.changes||[]).filter(line=>!/^(AP|DP|HP) /.test(line)),note].filter(Boolean);
+  if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(face,badge);}
+  return face;
 }
-
+// Individual state badges are a presentation-only shortcut to the public state list.
+function openStateInfo(ref,index){
+  const c=cardAt(ref),u=S.players[ref.p]?.field[ref.i],states=c?cardView(ref,c,u)?.statuses||[]:[];
+  if(!states.length)return;
+  const dialog=$('state-info'),list=$('state-info-list');list.replaceChildren();
+  for(const [i,st] of states.entries()){
+    const row=mk('p','state-info-row',st.name+(st.left!=null?' · 남은 '+st.left+'턴':''));
+    if(i===index)row.className+=' selected';
+    put(list,row);
+  }
+  $('state-info-title').textContent=name(c.id)+' · 현재 상태';
+  if(!dialog.open)dialog.showModal();
+}
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.
 export function handCostBadge(cost,expanded=false){
   if(!cost)return null;
@@ -557,6 +639,19 @@ function cardTile(ref,c,u=null) {
   if(cardPresentation==='simple')put(p,simpleFace(c,view,view?.souls??liveSoulMarks(S,c,u),note));
   else if(view)put(p,overlayFace(c,note?{...view,changes:[...(view.changes||[]),note]}:view));
   else put(p,costFace(c,'art',undefined,note),mk('span','art-fallback',name(c.id)));
+  if(ref.zone==='field'&&cardPresentation==='simple'){
+    const rack=p.querySelector?.('.frame-states');
+    if(rack){
+      rack.addEventListener('pointerdown',e=>e.stopPropagation());
+      rack.addEventListener('pointerup',e=>e.stopPropagation());
+      rack.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,-1);});
+    }
+    for(const mark of p.querySelectorAll?.('.frame-state')||[]){
+      mark.addEventListener('pointerdown',e=>e.stopPropagation());
+      mark.addEventListener('pointerup',e=>e.stopPropagation());
+      mark.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,Number(mark.dataset.stateIndex));});
+    }
+  }
   return p;
 }
 function rowTitle(label,n) {const r=mk('div','row-heading');put(r,mk('span','',label),mk('span','',n));return r;}
@@ -915,7 +1010,7 @@ function showReplayBoard(board){
         tile.dataset.zone='field';tile.dataset.index=j;tile.dataset.player=P.p;
         if(u){
           tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';
-          put(tile,u.view?overlayFace({id:u.id},u.view):costFace({id:u.id},'art',u.souls));
+          put(tile,cardPresentation==='simple'?simpleFace({id:u.id},u.view,u.view?.souls??u.souls,'',true):u.view?overlayFace({id:u.id},u.view):costFace({id:u.id},'art',u.souls));
         }else put(tile,mk('span','',j+1));
         put(cell,tile);
         if(u?.item){const item=mk('div','attached-item');put(item,costFace({id:u.item},'item-art',u.itemSouls),mk('span','',name(u.item)));put(cell,item);}
@@ -1153,7 +1248,7 @@ function sizeToggle(){
   b.dataset.control='card-size';sync();return b;
 }
 function presentationToggle(){
-  const b=btn(cardPresentation==='simple'?'카드 표시: 간략형':'카드 표시: 원본형',()=>{
+  const b=btn(cardPresentation==='simple'?'카드 표시: 개선형':'카드 표시: 원본형',()=>{
     if(replaying)return;
     cardPresentation=cardPresentation==='simple'?'original':'simple';
     try{localStorage.setItem('myfa.cardPresentation',cardPresentation);}catch{}

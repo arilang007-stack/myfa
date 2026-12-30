@@ -29,7 +29,7 @@ globalThis.matchMedia=q=>q.includes('prefers-reduced-motion')?{matches:false}:wi
 globalThis.confirm=()=>true;
 let seed=20261226;
 Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(a){a[0]=++seed;return a;}}});
-const replayStorage=new Map(),uploaded=[];
+const replayStorage=new Map([['myfa.cardPresentation','original']]),uploaded=[];
 Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
   get length(){return replayStorage.size;},key(i){return [...replayStorage.keys()][i];},
   getItem(k){return replayStorage.get(k)??null;},setItem(k,v){replayStorage.set(k,String(v));},removeItem(k){replayStorage.delete(k);}
@@ -293,7 +293,7 @@ try {
         assert.equal(walk(nodes['detail-body'],e=>e.className==='detail-image').length,1);
         assert.equal(walk(nodes['detail-actions'],e=>e.dataset.action==='swap'&&e.dataset.hand!=null).length,0,'hand swap button in inspector');
         for(const box of walk(nodes['detail-body'],e=>e.className==='detail-text')) {
-          assert.ok(box.children.every(e=>e.className.startsWith('detail-note')||e.tagName==='BUTTON'),'duplicate detail metadata');
+          assert.ok(box.children.every(e=>e.className.startsWith('detail-note')||['detail-effect','detail-skill-info','detail-state-info'].includes(e.className)||e.tagName==='BUTTON'),'duplicate detail metadata');
           if(box.children.some(e=>e.className==='detail-note-heading'))notesSeen++;
         }
         assert.equal(nodes.detail.mode,wide.matches?'inline':'modal');modeSeen.add(nodes.detail.mode);
@@ -350,4 +350,5 @@ try {
   assert.ok(notesSeen>0,'no supplementary notes inspected');console.log('부가설명 확인',notesSeen,'핸드 교환 버튼 숨김');
   assert.equal(zoomModes.size,2);assert.ok(fieldZoomChecked);assert.equal(roleSeen.size,2);assert.equal(modeSeen.size,2);assert.ok(resizeChecked);console.log('공격·방어 표시와 넓은/좁은 카드 정보 전환 통과');
 }finally{Math.random=originalRandom;}
+
 

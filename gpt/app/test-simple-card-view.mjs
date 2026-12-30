@@ -7,33 +7,38 @@ const app=read('./app.js'),css=read('./style.css'),effects=JSON.parse(read('./ca
 class El{
  constructor(tag,cls,text){this.tag=tag;this.cls=cls;this.textContent=text==null?'':String(text);this.children=[];this.dataset={}}
  append(...nodes){this.children.push(...nodes)}
+ setAttribute(k,v){this[k]=v}
 }
 const cards={U00001:{n:'시험 유닛',t:'U',at:'불',lv:4,cost:{t:4,a:{불:2}},st:'2 / 1 / 5',coin:'+C1 / 0 / 0',sk:'일반공격'},M00001:{n:'시험 마법',t:'M',at:'물',lv:2,cost:{t:2,a:{물:2}}},L00001:{n:'시험 지형',t:'L',at:'무',lv:0,cost:{t:0,a:{}}}};
-const ctx={S:{cards},mk:(...a)=>new El(...a),put:(p,...n)=>p.append(...n),name:id=>cards[id]?.n,img:(id,cls)=>{const e=new El('img',cls);e.id=id;return e;},publicSkillNames:()=>({attack:'일반공격',defense:'일반방어'}),terrainProduction:()=>({t:1}),productionText:()=> '무 1',cardEffectText:{M00001:'대상 효과 문구'}};
+const ctx={S:{cards},mk:(...a)=>new El(...a),put:(p,...n)=>p.append(...n),name:id=>cards[id]?.n,img:(id,cls)=>{const e=new El('img',cls);e.id=id;return e;},publicSkillNames:()=>({attack:'일반공격',defense:'일반방어'}),terrainProduction:()=>({t:1}),productionText:()=> '무 1',attachSouls:(face,art,id,marks)=>{face.marks=marks},cardEffectText:{M00001:'대상 효과 문구'}};
 vm.createContext(ctx);
 vm.runInContext(app.slice(app.indexOf('const cardTypes='),app.indexOf('// Only show an extra cost label')),ctx);
 const find=(el,cls)=>el.cls===cls?el:el.children.map(c=>find(c,cls)).find(Boolean);
 const plain=ctx.simpleFace({id:'U00001'},null,null);
-assert.equal(find(plain,'simple-level').textContent,'4');
-assert.equal(find(plain,'simple-coins').textContent,'+C1 / 0 / 0');
-const live=ctx.simpleFace({id:'U00001'},{stats:[{key:'ap',value:7,tone:'up'},{key:'dp',value:0,tone:'down'},{key:'hp',value:3,tone:'down'}],skills:{attack:'변경 공격',defense:'변경 방어'},statuses:[{name:'상태',left:2}],kills:1,changes:['AP +C2']},{total:3,colors:[['물',1]],ncs:2});
-assert.equal(find(live,'simple-level').textContent,'3');
-assert.match(find(live,'simple-cost').textContent,/물1.*NCS2/);
-assert.equal(find(live,'simple-skill').textContent,'공 변경 공격');
-assert.equal(find(live,'simple-stats').children[0].children[1].textContent,'7');
-assert.equal(find(live,'simple-stats').children[0].dataset.tone,'up');
-assert.match(find(live,'simple-status').textContent,/상태 2.*킬 1/);
-assert.match(find(live,'simple-coins').textContent,/AP \+C2/);
+assert.equal(find(plain,'frame-name').textContent,'시험 유닛');
+assert.deepEqual(find(plain,'frame-coins').children.map(r=>r.children.map(c=>c.textContent)),[['공','+','C1'],['방','',''],['체','','']]);
+const live=ctx.simpleFace({id:'U00001'},{stats:[{key:'ap',value:7,tone:'up'},{key:'dp',value:0,tone:'down'},{key:'hp',value:3,tone:'down'}],skills:{attack:'변경 공격',defense:'변경 방어'},statuses:[{name:'상태',left:1}],kills:1,changes:['AP -C2','HP +2C2']},{total:3,colors:[['물',1]],ncs:2});
+assert.equal(live.marks.total,3);
+assert.equal(find(live,'frame-skill').textContent,'변경 공격 / 변경 방어');
+assert.equal(find(live,'frame-stats').children[0].textContent,'7');
+assert.equal(find(live,'frame-stats').children[0].dataset.tone,'up');
+assert.equal(find(live,'frame-state').dataset.last,'true');
+assert.equal(find(live,'frame-kill').textContent,'K1');
+assert.deepEqual(find(live,'frame-coins').children.map(r=>r.children.map(c=>c.textContent)),[['공','−','C2'],['방','',''],['체','+','2C2']]);
+for(let n=1;n<=6;n++){
+ const face=ctx.simpleFace({id:'U00001'},{statuses:Array.from({length:n},(_,i)=>({name:'상태'+i,left:i+1}))},null);
+ const rack=find(face,'frame-states');assert.equal(rack.dataset.count,String(Math.min(5,n)));assert.equal(rack.children.length,Math.min(5,n));
+}
 const spell=ctx.simpleFace({id:'M00001'},null,{total:1,colors:[]});
-assert.equal(find(spell,'simple-effect').textContent,'대상 효과 문구');
-assert.equal(find(spell,'simple-level').textContent,'1');
-assert.equal(find(spell,'simple-stats'),undefined);
-assert.match(find(ctx.simpleFace({id:'L00001'},null,null),'simple-effect').textContent,/생산 무 1/);
+assert.equal(find(spell,'frame-effect').textContent,'대상 효과 문구');
+assert.equal(spell.marks.total,1);
+assert.equal(find(spell,'frame-stats'),undefined);
+assert.match(find(ctx.simpleFace({id:'L00001'},null,null),'frame-terrain').textContent,/생산 무 1/);
 assert.ok(Object.keys(effects).length>5000);
 assert.ok(Object.keys(effects).every(k=>/^[MIE]\d+$/.test(k)));
 assert.match(app,/cardEffectText\[c\.id\].*detail-effect/);
 assert.match(app,/if\(ref\.zone==='hand'\)return ref\.p===0\?/);
 assert.match(css,/detail-card-layout\{display:grid/);
 assert.match(css,/detail-card-layout \.detail-zoom-trigger[^{}]+\{[^}]*overflow:hidden;flex:none/);
-assert.match(css,/simple-face\{display:grid;[^}]*aspect-ratio:100\/142/);
+assert.match(css,/framed-face\.simple-face\{display:block;[^}]*aspect-ratio:100\/142/);
 console.log('Simple face: printed/live stats, cost, skills, coin change, statuses, spell text, terrain, privacy and detail layout assertions passed (DOM fixture/static).');
