@@ -469,7 +469,23 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
     vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
     // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
-    pool: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP', keys = order.toLowerCase().split('→'); for (const u of L) { if (n <= 0) break; if (!live(u)) continue; const k = Math.min(n, keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0) + (keys.includes('dp') && keys.includes('hp') ? Math.min(0, H.stat(u, 'dp')) : 0)); if (k <= 0) continue; apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', {}); n -= k; } },
+    pool: (L, n, o) => {
+      const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP';
+      const keys = order.toLowerCase().split('→');
+      // 머메이드송은 각 대상에게 나눠 주기 전에 총량에 한 번만 더한다.
+      if (n > 0 && order === 'AP→DP→HP') n += S.stageBoost || 0;
+      for (const u of L) {
+        if (n <= 0) break;
+        if (!live(u)) continue;
+        const cap = keys.includes('hp') && hpProtected(u) ? Infinity :
+          keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0) +
+          (keys.includes('dp') && keys.includes('hp') ? Math.min(0, H.stat(u, 'dp')) : 0);
+        const k = Math.min(n, cap);
+        if (k <= 0) continue;
+        apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', { pooled: true });
+        n -= k;
+      }
+    },
     symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
     onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
@@ -1010,7 +1026,7 @@ function validEvaluated(op,value){
 function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'deal_damage' && typeof value === 'string') {
     if (S.physToHp && value.startsWith('physical_damage=')) value = value.replace('physical_damage=', 'hp=');
-    if (S.stageBoost && /^damage=\d+;order=/.test(value)) value = value.replace(/\d+/, n => +n + S.stageBoost);
+    if (!ctx.pooled && S.stageBoost && /^damage=\d+;order=/.test(value)) value = value.replace(/\d+/, n => +n + S.stageBoost);
   }
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;                       // 앞 효과로 이미 사라짐

@@ -196,7 +196,7 @@ export default {
   M00366: x => { const c = hU(x, x.me)[0]; if (!c) return; const b = hbase(x, c), sk = x.card(c).sk || '일반공격'; toss(x, x.me, c); add(x, x.A, { ap: b.ap, hp: b.hp }); if (sk !== '일반공격') x.grant(x.A, sk); },
   M00371: x => nx(x.me, erase(x, x.foe, topG(x, x.foe, d => d.t === 'U', 5)), '금속'),
   M00372: x => { const a = x.A.find(u => x.eq(u, '야수')); if (!a) return; const n = x.coins(a); if (n) { x.dmg(x.B.slice(0, 2), n, ['dp', 'hp']); x.coinSet([a], 0); } },
-  M00379: x => x.pool(x.B.filter(u => !x.eq(u, '야수')), x.me.soul.a.불 || 0, ['dp', 'hp']),
+  M00379: x => x.dmg(x.B.filter(u => !x.eq(u, '야수')), x.me.soul.a.불 || 0, ['dp', 'hp']),
   M00382: x => { const n = sum(x.A, u => u.kills || 0); nx(x.me, n, '빛'); for (const u of x.A) u.kills = 0; },
   M00384: x => { const n = x.me.soul.t + x.foe.soul.t; now(x.me, n, '빛'); now(x.foe, n, '빛'); },
   M00388: x => { const mine = hand1(x, x.me, d => d.t === 'I'), foes = hand1(x, x.foe, d => d.t === 'I'); if (mine) toss(x, x.me, mine); if (!foes) return; toss(x, x.foe, foes); const a = x.A[0]; if (a) x.equip(a, foes.id); },

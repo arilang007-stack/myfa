@@ -954,9 +954,10 @@ P.M03336 = x => {
 AFTER.M03612 = (x, old) => { const n = x.me.grave.length, h = x.me.hand[0]; swapFirst(x, old, h && cd(x, h).t === 'M' && cd(x, h).race === '엘프' ? h : null); const G = x.me.grave, i = G.findLastIndex(c => c.id === 'M02053'), j = G.findLastIndex(c => c.id === 'M02286'); if (i >= n && j > i) [G[i], G[j]] = [G[j], G[i]]; };
 P.M03119 = x => { x.B.forEach((u, i) => x.add([u], { hp: -(u.slot + 1) })); const f = d => d.n === '레아'; if (x.hands(x.me).some(h => f(cd(x, h))) || x.me.field.some(u => u?.kind === 'U' && f(x.d(u)))) { x.make('하이퍼캐논', 'last', 1); return; } const i = x.me.grave.findLastIndex(c => f(cd(x, c))); if (i >= 0) { const [c] = x.me.grave.splice(i, 1); if (room(x, x.me)) x.putAt(x.me, end(x.me), c); } };
 P.M02851 = x => {
+  if (x.magics(x.me).some(m => m.card !== x.src && cd(x, m.card).n === '성벽붕괴')) return;
   const f = c => cd(x, c).n === '드래곤브레스', n = Math.min(6, x.magics(x.me).filter(m => f(m.card)).length + x.hands(x.me).filter(f).length + x.me.grave.filter(c => c !== x.src && f(c)).length); if (n <= 0) return;
   x.add(x.B.slice(0, 3), { hp: -n }); const dr = d => d.race === '드래곤'; if (handU(x, x.me).filter(h => dr(cd(x, h))).length + x.A.filter(u => dr(x.d(u))).length >= 2) return;
-  const i = x.me.grave.findIndex(c => c !== x.src && f(c)); x.me.grave.splice(i >= 0 ? i : -1, 1);   // 맨 아래 것(원작)
+  const i = x.me.grave.findIndex(c => c !== x.src && f(c)); if (i >= 0) x.me.grave.splice(i, 1);
 };
 AFTER.M01518 = (x, old) => { const n = x.me.grave.length, ord = x.A.map(u => u.card); old(x); const G = x.me.grave, T = G.splice(n); G.push(...ord.filter(c => T.includes(c)), ...T.filter(c => !ord.includes(c))); };
 AFTER.M01513 = (x, old) => { const S = [x.me, x.foe].map(Q => [Q, Q.grave.length, x.hands(Q)]); old(x); if (S.some(s => s[1] > s[0].grave.length)) return; for (const [Q, n, H] of S) { const T = Q.grave.splice(n), h = T.filter(c => H.includes(c)); Q.grave.push(...h.sort((a, b) => H.indexOf(b) - H.indexOf(a)), ...T.filter(c => !H.includes(c))); } };
