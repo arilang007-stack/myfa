@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {newGame,hooks,act,legalActions,costOf,liveSoulMarks} from '../../engine/game.js';
+import {newGame,hooks,act,fireMagic,legalActions,costOf,liveSoulMarks} from '../../engine/game.js';
 import {runEffects,customApi} from '../../engine/effects.js';
 import {chooseAction} from '../ai_levels.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../../engine/data/'+n+'.json',import.meta.url)));
@@ -35,6 +35,26 @@ for(const [ids,n] of [[['U07703'],4],[['U07703','U06295'],4],[['U07564','U07703'
  runEffects(S,H,'M02955',0,['activated'],{src:'M02955'});
  assert.equal(q.field[0]?H.stat(q.field[0],'hp'):0,10-n);
  assert.equal(H.stat(q.field[1],'hp'),10);
+}
+// 소울봉인: 앞 유닛의 남은 HP만큼만 쓰고 나머지를 다음 유닛에 전달한다.
+for(const side of [0,1])for(const phase of ['atk','def'])for(const [budget,hps,expected] of [
+ [9,[2,3,8],[0,0,4]], [4,[4,7],[0,7]], [4,[6,7],[2,7]],
+ [12,[2,3,9],[0,0,4]], [0,[2,3],[2,3]], [9,[],[]], [9,[1,1],[0,0]]
+]){
+ const {S,H,c}=fresh(),p=S.players[side],q=S.players[1-side];
+ S.phase=phase;S.attacker=phase==='atk'?side:1-side;p.soul={a:{},t:20};p.lp=10;
+ const sources={0:['U06295'],4:['U07703'],9:['U07564','U07703'],12:Array(3).fill('U07703')};
+ sources[budget].forEach((id,i)=>H.summon(p,id,i,{}));
+ const targets=hps.map((hp,i)=>{
+  const u=H.summon(q,'U07564',2*i,{});u.base.dp=8;u.dmg=10-hp;return u;
+ });
+ const life=q.life;
+ p.hand[0]=c('M02955');act(S,{t:'magic',h:0,slot:0});
+ const spell=p.field.find(u=>u?.card.id==='M02955');
+ fireMagic(S,p,spell);
+ assert.deepEqual(targets.map(u=>q.field.includes(u)?H.stat(u,'hp'):0),expected,JSON.stringify({side,budget,hps}));
+ assert.equal(q.life,life);assert.ok(p.grave.includes(spell.card));
+ assert.equal(q.grave.filter(h=>h.id==='U07564').length,expected.filter(v=>!v).length);
 }
 for(const [id,last,bonus] of [['L00217','L00217',1],['L00007','L00007',1],['L00007',Object.keys(cards).find(k=>cards[k].t==='L'&&cards[k].prod?.a?.물===1&&cards[k].prod.t===1&&!cards[k].cost&&!effects[k]),0]]){
  const {S,p,c}=fresh();p.back=Array.from({length:9},()=>c(id));p.hand[0]=c(last);
@@ -194,3 +214,22 @@ import {useHero} from '../../engine/effects.js';
  assert.deepEqual([m.total,m.up,m.colors],[9,5,[['물',4]]]);
 }
 console.log('매직펄스·포레스켄드풀·호라이즌 중첩 및 처치 후 필드 소울 증가 통과');
+
+// 실제 준비 완료 → 마법 → 파괴 → 다음 전투 화면의 동일 카드와 HP 확인.
+for(const side of [0,1]){
+ const {S,H,c}=fresh(),p=S.players[side],q=S.players[1-side];
+ S.attacker=side;p.soul={a:{},t:20};p.lp=10;
+ H.summon(p,'U07564',0,{});H.summon(p,'U07703',1,{});
+ const targets=[2,3,8].map((hp,i)=>{const u=H.summon(q,'U07564',i,{});u.dmg=10-hp;return u;});
+ p.hand[0]=c('M02955');act(S,{t:'magic',h:0,slot:0});act(S,{t:'ready'});
+ const events=act(S,{t:'ready'},{captureReplay:true});
+ const hp=frame=>frame.board[q.i].field.filter(Boolean).map(u=>u.view.stats.find(s=>s.key==='hp').value);
+ const frames=replayFrames(events,cards);
+ const start=frames.findIndex(f=>f.kind==='magic'&&f.cards[0]?.id==='M02955');
+ assert.ok(start>=0);
+ const seq=frames.slice(start,start+4);
+ assert.deepEqual(seq.map(f=>f.kind),['magic','destroy','destroy','coin']);
+ assert.deepEqual(seq.map(hp),[[2,3,8],[3,8],[8],[4]]);
+ assert.equal(seq[3].board[q.i].field[0].key,targets[2].card.k);
+}
+console.log('소울봉인 양 진영 공격·방어 및 전투 연출 통과');
