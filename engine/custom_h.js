@@ -427,7 +427,7 @@ Object.assign(P, {
   M02106: x => { const a = x.A.find(u => x.d(u).at === '암흑'); if (!a) return; const n = costOf(x, a.card).a?.암흑 || 0, m = ums(x, a); if (m) x.add(x.B.filter(u => u.lv < a.lv).slice(0, n), { ap: -m, hp: -m }); },
   M02108: x => { const a = x.A.find(u => x.d(u).at === '암흑'); if (!a) return; const lv = a.lv; x.kill([a]); if (x.live(a)) return; const t = Math.floor(x.turn / 10) % 10; if (t) x.status(x.B.filter(u => u.lv === lv), '데스', t); },
   M02110: x => { const a = hc(x.me).length, b = hc(x.foe).length; if (a !== b || !(a + b)) return; x.dmg(x.B.slice(0, x.handEmpty(x.foe)), a + b); },
-  M02111: x => { const e = hf(x, x.foe, magicC)[0], c = hf(x, x.me, d => d.t === 'M' && d.at === '물')[0]; if (!e || !c) return; const lv = lvOf(x, e); if (lv >= lvOf(x, c)) return; toss(x, x.foe, e); if (lv) x.phys([...x.A, ...x.B], lv); },
+  M02111: x => { const e = hf(x, x.foe, magicC)[0], c = hf(x, x.me, d => d.t === 'M' && d.at === '불')[0]; if (!e || !c) return; const lv = lvOf(x, e); if (lv >= lvOf(x, c)) return; toss(x, x.foe, e); if (lv) x.phys([...x.A, ...x.B], lv); },
   M02112: x => { const w = x.me.soul.a.물 || 0; if (x.B.length) { const v = Math.ceil(Math.abs(w - x.mu(x.foe)) / x.B.length); if (v) x.dmg(x.B.slice(0, 2), v, DH); } x.me.soul.a.물 = 0; x.me.soul.t -= w; },
   M02113: x => { if (!x.B.length) return; const k = born(x, '수정구의힘', 'next', x.B.length).length; if (k) nextNeutral(x.foe, k); },
   M02114: x => { const L = x.A.filter(u => x.d(u).race === '리자드'); if (!L.length) return; const n = total(L, u => u.lv), e = x.B.find(u => u.lv === n); if (e) swapPos(x, e, L[0]); },
