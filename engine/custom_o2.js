@@ -1,5 +1,5 @@
 // 12-25 원작 클라이언트와 자동 대조해서 다르게 나온 카드를 원작대로 고친 것(마법). 도우미 x만 사용
-import { EP12 } from './custom_i.js';
+import { EP12, hasRevenge } from './custom_i.js';
 import { mostOf } from './most.js';
 import { summoning } from './custom_w.js';
 const P = {};
@@ -498,7 +498,7 @@ P.M02726 = x => { const n = x.me.back.filter(L => cd(x, L).at === '불' && cd(x,
 P.M02730 = x => { const a = x.A.find(u => x.d(u).race === '페어리'); if (!a) return; const t = x.B.find(u => u.lv === a.lv); if (!t) return; x.status([t], '속박', 1); if (room(x, x.me)) x.moveTo(t, x.me, next(x)); };
 P.M02732 = x => { const h = handU(x, x.me)[0]; if (!h || !(cd(x, h).eq || []).includes('야수')) return; const n = x.handUp(h) + 1, f = u => x.eq(u, '야수'), m = x.A.filter(u => f(u) && x.d(u).at === '숲').length; x.add(x.A.filter(f).slice(0, m), { ap: n }); };
 P.M02734 = x => { if (!x.A.length || !x.A.every(u => ['브로커', '콜렉터'].includes(x.d(u).aff))) return; const h = handU(x, x.me)[0]; if (!h) return; const n = lvH(x, h), sp = () => newCard(x, 'I00401'); x.me.hand[x.me.hand.indexOf(gone(h))] = sp(); let k = 0; x.foe.hand.forEach((c, i) => { if (c && lvH(x, c) === n) { gone(c); x.foe.hand[i] = sp(); k++; } }); while (k-- > 0) x.me.grave.push(sp()); };
-P.M02759 = x => { const u = x.A.find(v => hasK(x, v, '리벤지') && v.card.id !== 'U08311');   /* 에크로바의 리벤지는 다른 기술(원작) */ if (!u) return; const n = u.lv; die(x, u); for (const v of x.B) if (v.lv <= n) die(x, v); };
+P.M02759 = x => { const u = x.A.find(v => hasRevenge(x, v));   /* 에크로바의 리벤지는 다른 기술(원작) */ if (!u) return; const n = u.lv; die(x, u); for (const v of x.B) if (v.lv <= n) die(x, v); };
 P.M02768 = x => { const f = u => atkSk(x, u) || defSk(x, u), L = x.B.filter(f), n = L.length; if (!n) return; x.add(L, { ap: -n }); const a = x.A.find(u => x.d(u).at === '대지'); if (a) x.add([a], { ap: n, hp: n }); };
 P.M02780 = x => { const n = x.A.filter(u => x.d(u).race === '엘프').length; if (n) x.status(x.B.slice(0, n + 1), '엘븐송', 2); };
 P.M02785 = x => { const c = n => x.me.back.filter(L => cd(x, L).n === n).length, n = c('모래언덕') + c('깊은동굴'); let k = 0; while (room(x, x.me)) { const u = x.putAt(x.me, end(x.me), 'U03040'); if (!u) break; u.base = { ...u.base, ap: n }; k++; } k = Math.ceil(k / 2); x.me.back.forEach((L, i) => { if (k > 0 && ((L.prodOv || cd(x, L).prod || {}).t || 0) === 1) { x.me.back[i] = newCard(x, 'L00074'); x.me.grave.push(L); k--; } }); };

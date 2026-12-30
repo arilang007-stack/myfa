@@ -13,6 +13,12 @@ const HC = P => P.hand.filter(Boolean);
 const race = (x, r, L = x.A) => L.filter(u => x.d(u).race === r);
 const aff = (x, r, L = x.A) => L.filter(u => x.d(u).aff === r);
 const attr = (x, r, L = x.A) => L.filter(u => x.d(u).at === r);
+// 오크의용맹은 기존 기술을 교체하지 않고 리벤지를 추가한다.
+// 에크로바의 동명 기술 및 이미 해제된 장비의 기술은 제외한다.
+export const hasRevenge = (x, u) => u.card.id !== 'U08311' && (
+  hasSk(x, u, '리벤지') ||
+  u.xsk?.some(g => g.name === '리벤지' && (!g.ik || g.ik === u.item?.k))
+);
 const hasUnit = (x, n, P = x.me) => U(x, P).some(u => x.d(u).n === n);
 const skills = (x, u) => String(x.skill(u)).split(/[\/,·]/).map(s => s.trim());
 const hasSk = (x, u, ...names) => skills(x, u).some(s => names.includes(s));
@@ -448,7 +454,7 @@ Object.assign(P_, {
   M02753: x => { const n = race(x, '엘프').length; if (!n) return; x.phys1([...new Set([x.B[0], x.B.at(-1)].filter(Boolean))], u => x.has(u, '엘븐송') ? 2 * n : n); },
   M02756: x => { const n = [...HC(x.me), ...HC(x.foe), ...[...U(x), ...U(x, x.foe)].map(u => u.item).filter(Boolean)].filter(c => SPGEM.has(x.card(c).n)).length; if (n) x.phys(x.B, n); },
   M02758: x => { const p = cnt(x, '헬시리온시험') + cnt(x, '수련의폭포') + 1, q = cnt(x, '호쾌한일격') + cnt(x, '수련의폭포') + 1, [a, b] = x.B; if (a) x.add([a], { ap: -p, hp: -p }); if (b) x.add([b], { ap: -q, hp: -q }); },
-  M02759: x => { const a = x.A.find(u => hasSk(x, u, '리벤지')); if (!a) return; const lv = a.lv; x.kill([a]); if (!x.live(a)) x.kill(x.B.filter(u => u.lv <= lv)); },
+  M02759: x => { const a = x.A.find(u => hasRevenge(x, u)); if (!a) return; const lv = a.lv; x.kill([a]); if (!x.live(a)) x.kill(x.B.filter(u => u.lv <= lv)); },
   M02762: x => { const a = x.A.find(u => x.d(u).aff !== '트윙클'); if (!a) return; a.card.affOv = '트윙클'; a.affOv = '트윙클'; const v = x.st(a, 'ap'); if (v) x.add(x.B.slice(-1), { ap: -v }); },
   M02763: x => { const v = x.me.soul.a.암흑 || 0, more = x.pureSoul('암흑'); x.vanish([...x.B].filter(u => u.lv === v || (more && u.lv === Math.abs(v - 1)))); },
   M02771: x => { const L = aff(x, '조커'), n = coinSum(L, 'ap'); for (const u of L) dropCoin(u, 'ap'); if (n) x.pool(x.B, n); },
@@ -526,7 +532,7 @@ Object.assign(P_, {
   M02883: x => { const k = x.burn(x.me, (d, c) => d.at === '암흑' && c !== x.src, 6); if (k) x.pool([...x.B].reverse(), 2 * k); },
   M02887: x => { const a = aff(x, '로그')[0], t = maxBy(x.B, u => u.lv); if (!a || !t) return; const v = x.st(a, 'ap'); if (v) x.add([t], { ap: -v, hp: -v }); const r = x.live(t) ? x.st(t, 'hp') : 0; if (r) x.dmg(U(x, x.foe).filter(u => u !== t), r, ['dp', 'hp']); },
   M02896: x => { if (!hasUnit(x, '린') && !hasUnit(x, '자크더애로우')) return; const n = x.handEmpty(x.me); if (n) grantPerm(x, born(x, '리빙애로우', 'empty', n), '자폭공격'); },
-  M02899: x => { const v = sum(x.A.filter(u => hasSk(x, u, '리벤지') && u.card.id !== 'U08311'), u => x.st(u, 'ap')); if (!v) return; x.pool(x.B, v); lvDown(x, '결사의전투'); },
+  M02899: x => { const v = sum(x.A.filter(u => hasRevenge(x, u)), u => x.st(u, 'ap')); if (!v) return; x.pool(x.B, v); lvDown(x, '결사의전투'); },
   M02903: x => { if (!hasUnit(x, '마리안')) return; const n = HC(x.me).filter(c => x.card(c).t === 'U').length, e = x.B.find(u => x.eq(u, '야수') && u.lv <= n), i = x.me.field.findIndex(o => !o); if (e && i >= 0) { relocate(x, e, x.me.i, i); wake(e); } },
   M02904: x => { const F = x.foe.field; if (FC(x.foe).length >= 2) { F.reverse(); F.forEach((o, i) => { if (o) o.slot = i; }); }
     if (!x.A.length || !x.A.every(u => x.d(u).race === '고스트')) return; const L = FC(x.foe); if (L.length < 2) return; const a = L[0], b = L.at(-1), ty = o => x.card(o.card).t;
