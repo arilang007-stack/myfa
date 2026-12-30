@@ -1052,3 +1052,42 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .replay-coins .coin-face.heads{background-position:right center}
 .replay-coins .coin-face.tails{background-position:left center}
 .replay-coins .coin-extra{position:absolute;top:100%;font-size:10px;white-space:nowrap;color:#d2e0e9}
+
+/* Compact readable faces keep precisely the existing card footprint. */
+.simple-face{display:grid;grid-template-rows:auto minmax(0,1fr) auto;aspect-ratio:100/142;width:100%;min-width:0;min-height:0;flex:none;container-type:inline-size;overflow:hidden;border:1px solid var(--card-accent,#54738c);border-radius:4px;background:#152331;color:#eaf3fb;text-align:left;line-height:1.18}
+.simple-face[data-attr="불"]{--card-accent:#c87656}.simple-face[data-attr="물"]{--card-accent:#64a7da}.simple-face[data-attr="숲"]{--card-accent:#76b38b}.simple-face[data-attr="금속"]{--card-accent:#b9c3cf}.simple-face[data-attr="대지"]{--card-accent:#b39b72}.simple-face[data-attr="빛"]{--card-accent:#d9c57c}.simple-face[data-attr="암흑"]{--card-accent:#b58ac8}
+.simple-header{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:2px 3px;background:color-mix(in srgb,var(--card-accent,#54738c) 28%,#14232f);font-size:clamp(6px,10cqw,16px);font-weight:700;min-width:0}
+.simple-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simple-level{flex:none;min-width:1.2em;text-align:center;color:#f8e1ad;background:#0b1723;border-radius:3px;padding:1px}
+.simple-art{position:relative;display:block;min-height:0;overflow:hidden;background:#0d1c2a}
+.simple-art .simple-picture{position:absolute;display:block;max-width:none;width:108%;height:auto;left:-4%;top:-16%;margin:0;object-fit:initial}
+.simple-art-fallback{display:none;position:absolute;inset:0;place-items:center;color:#9bb5c6;font-size:clamp(8px,13cqw,18px)}
+.simple-picture[hidden]+.simple-art-fallback{display:grid}
+.simple-body{display:grid;gap:1px;padding:2px 3px;min-width:0;overflow:hidden;font-size:clamp(6px,8cqw,13px)}
+.simple-cost,.simple-skill,.simple-coins{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.simple-cost{color:#b6c9d8;font-size:.9em}
+.simple-coins{color:#dfc48d;font-size:.86em}
+.simple-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;text-align:center}
+.simple-stat{display:flex;flex-direction:column;align-items:center;overflow:hidden;border-radius:2px;background:#0b1723;line-height:1.05;padding:1px 0}
+.simple-stat-label{font-size:.73em;color:#a6bccd}.simple-stat b{font-size:1.25em;white-space:nowrap}
+.simple-stat[data-tone="up"] b{color:#a4edaf}.simple-stat[data-tone="down"] b{color:#ff9f9f}
+.simple-effect{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere;min-height:2.3em;line-height:1.18;color:#edf3f7}
+.simple-status,.simple-change{position:absolute;left:0;right:0;max-height:2.5em;overflow:hidden;background:#07111de8;color:#f8e2a9;font-size:clamp(6px,8cqw,12px);padding:1px 2px;line-height:1.15}
+.simple-status{top:0}.simple-change{bottom:0}
+#battle .card:has(>.simple-face){padding:0;gap:0;overflow:hidden}
+#battle .card>.simple-face{align-self:center}
+#combat-replay .simple-face{width:min(100%,29svh,240px)}
+/* All image/overlay frames are bounded by a non-shrinking grid cell;
+   the description scrolls together with the image, never underneath it. */
+#detail[open] .detail-card-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-items:start;flex:none}
+#detail[open] .detail-card-layout .detail-zoom-trigger,#battle[data-layout=b] #detail[open] .detail-card-layout .detail-zoom-trigger{display:block;width:min(100%,25svh,200px);aspect-ratio:100/142;overflow:hidden;flex:none;min-width:0;min-height:0;margin:0 auto;align-self:start}
+#detail .detail-card-layout .detail-zoom-trigger>:is(.card-face,.detail-image){display:block;width:100%;height:auto;aspect-ratio:100/142;min-width:0;max-width:none;max-height:none;margin:0;overflow:hidden}
+#detail .detail-card-layout .detail-zoom-trigger .card-face>.detail-image{width:100%;height:auto;aspect-ratio:100/142;margin:0}
+#detail .detail-info{min-width:0;display:flex;flex-direction:column;gap:6px}
+#detail .detail-info .detail-text{margin:0;min-width:0}
+#detail .detail-effect{white-space:pre-line;line-height:1.5}
+@media(min-width:640px) and (min-aspect-ratio:4/5){
+ #detail[open]:modal,#battle[data-layout=b] #detail[open]{width:min(92vw,720px)}
+ #detail[open] .detail-card-layout{grid-template-columns:minmax(100px,35%) minmax(0,1fr);gap:16px}
+ #detail[open] .detail-card-layout .detail-zoom-trigger,#battle[data-layout=b] #detail[open] .detail-card-layout .detail-zoom-trigger{width:100%;max-width:240px}
+}

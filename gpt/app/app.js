@@ -32,6 +32,9 @@ const levels = {easy:'쉬움',normal:'보통',hard:'어려움'};
 const who = p => p === 0 ? '나' : p === 1 ? '상대' : '';
 const phaseNames = {atk:'공격 준비',def:'방어 준비',enchant:'인챈트',battle:'전투',battleEnd:'전투 종료',soulCost:'소울코스트',over:'대전 종료'};
 let baseCards, baseEffects, abilities, cardNotes, decks, S, level, gameId = 0, busy = false, failed = false, myDeck, enemyDeck;
+let cardEffectText={};
+let cardPresentation='simple';
+try{if(localStorage.getItem('myfa.cardPresentation')==='original')cardPresentation='original';}catch{}
 let available = [], swapSource = null, cardSize = 'large', detailRef = null, detailKey = null;
 const wideDetail = globalThis.matchMedia?.('(min-width: 640px) and (min-aspect-ratio: 4/5)');
 const boardQuery=globalThis.matchMedia?.('(min-width: 640px) and (min-height: 480px) and (min-aspect-ratio: 1/1)');
@@ -101,7 +104,7 @@ function archiveStatus(v) {
 }
 let replayStorage;try{replayStorage=globalThis.localStorage;}catch{}
 let credentialStore;try{credentialStore=createReplayCredentials();}catch{}
-const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261230-hands87'});
+const archive=createReplayArchive({storage:replayStorage,credentialStore,onChange:archiveStatus,revision:'20261230-cardview93'});
 archiveStatus(archive.state());
 function archiveCall(fn){
   try{return fn();}catch{const el=$('archive-status');if(el)el.textContent='기록 저장 오류. 대전은 계속됩니다.';}
@@ -137,13 +140,14 @@ function error(err) {
 }
 async function load() {
   try {
-    const [cards, effects, ab, ds, notes] = await Promise.all([
+    const [cards, effects, ab, ds, notes, textMap] = await Promise.all([
       ...['cards','effects','abilities','decks'].map(async n => {
         const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
       }),
-      fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();})
+      fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();}),
+      fetch(new URL('./card_effect_text.json?v=20261230-cardview93',import.meta.url)).then(r=>{if(!r.ok)throw Error('효과 설명: HTTP '+r.status);return r.json();}).catch(()=>({}))
     ]);
-    baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes;
+    baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes; cardEffectText=textMap;
     decks = selectTestDecks(ds,cards);
     if (!decks.length) throw Error('사용 가능한 시험 덱이 없습니다.');
     for (const id of ['deck','opponent']) {
@@ -373,6 +377,50 @@ function overlayFace(c,view,cls='art') {
   }
   return frame;
 }
+// Presentation only: use the existing public snapshot/live display and DB text.
+const cardTypes={U:'유닛',M:'마법',L:'지형',I:'아이템',E:'인챈트'};
+function simpleFace(c,view,marks,note='',replay=false){
+  const d=S.cards[c.id];if(!d)return mk('span','simple-face',name(c.id));
+  const face=mk('span','simple-face');face.dataset.type=d.t;face.dataset.attr=d.at||'';
+  const header=mk('span','simple-header');
+  const total=marks?.total??d.cost?.t??d.lv;
+  put(header,mk('span','simple-name',c.nameOv||d.n),mk('b','simple-level',total??''));
+  const art=mk('span','simple-art');
+  const picture=img(view?.artId||c.id,'simple-picture');picture.loading='eager';
+  put(art,picture,mk('span','simple-art-fallback',cardTypes[d.t]||'카드'));
+  const body=mk('span','simple-body');
+  const colors=marks?.colors??Object.entries(d.cost?.a||{}).filter(([,n])=>n>0);
+  const cost=colors.map(([k,n])=>k+n).join(' ')||'무속성';
+  const costLine=mk('span','simple-cost',cardTypes[d.t]+' · '+cost+(marks?.ncs?' NCS'+marks.ncs:''));
+  put(body,costLine);
+  if(d.t==='U'){
+    const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
+    if(skills)put(body,mk('span','simple-skill','공 '+skills.attack),mk('span','simple-skill','방 '+skills.defense));
+    const coinChange=(view?.changes||[]).find(line=>/^(AP|DP|HP) /.test(line));
+    put(body,mk('span','simple-coins',coinChange||d.coin||'코인 없음'));
+    const stats=mk('span','simple-stats');
+    const printed=String(d.st||'').split('/').map(v=>v.trim());
+    for(const [i,k] of ['ap','dp','hp'].entries()){
+      const v=view?.stats?.find(x=>x.key===k);
+      const cell=mk('span','simple-stat');cell.dataset.tone=v?.tone||'same';
+      put(cell,mk('span','simple-stat-label',k.toUpperCase()),mk('b','',v?String(v.symbol||'')+v.value:printed[i]||'—'));
+      put(stats,cell);
+    }
+    put(body,stats);
+    if(view?.statuses?.length||view?.kills){
+      const status=mk('span','simple-status',[...(view.statuses||[]).map(v=>v.name+(v.left?' '+v.left:'')),...(view.kills?['킬 '+view.kills]:[])].join(' · '));put(art,status);
+    }
+  }else if(d.t==='L'){
+    const production=!replay?terrainProduction(S,c):null;
+    put(body,mk('span','simple-effect',production?'생산 '+productionText(production):'지형'));
+  }else{
+    put(body,mk('span','simple-effect',cardEffectText[c.id]||'효과는 상세 보기'));
+  }
+  const changes=[...(view?.changes||[]),note].filter(Boolean);
+  if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(art,badge);}
+  put(face,header,art,body);return face;
+}
+
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.
 export function handCostBadge(cost,expanded=false){
   if(!cost)return null;
@@ -423,11 +471,13 @@ function openDetail(ref) {
     const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
     zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
     put(zoom,view?overlayFace(c,view,'detail-image'):costFace(c,'detail-image'));
-    put(body,zoom);
-    if(cost)put(body,handCostBadge(cost,true));
-    if(change)put(body,mk('span','hand-cost-badge expanded',change));
-    if(ench)put(body,mk('p','enchant-live','남은 '+ench.keep+'턴 · 유지비 '+ench.up+(ench.ok===false?' · 유지비 미납':'')));
+    const layout=mk('div','detail-card-layout'),info=mk('div','detail-info');
+    put(layout,zoom,info);put(body,layout);
+    if(cost)put(info,handCostBadge(cost,true));
+    if(change)put(info,mk('span','hand-cost-badge expanded',change));
+    if(ench)put(info,mk('p','enchant-live','남은 '+ench.keep+'턴 · 유지비 '+ench.up+(ench.ok===false?' · 유지비 미납':'')));
     const box=mk('div','detail-text');
+    if(cardEffectText[c.id]){put(box,mk('h3','detail-note-heading','효과'),mk('p','detail-effect',cardEffectText[c.id]));}
     const lines=cardNoteLines(d,cardNotes[c.id]);
     if(lines.length){
       put(box,mk('h3','detail-note-heading','부가설명'));
@@ -447,7 +497,7 @@ function openDetail(ref) {
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
     // The image already contains printed costs, level and timing, and the
     // unit overlay contains current stats, statuses and kill count.
-    if(box.childElementCount)put(body,box);
+    if(box.childElementCount)put(info,box);
   } else if(ench){put(body,mk('div','back detail-back','◆'),mk('p','muted','비공개 인챈트 · '+(ref.i+1)+'번 칸'));}
   const a=$('detail-actions');a.replaceChildren();
   // Hand ordering is still available via drag. It does not belong in the inspector.
@@ -504,7 +554,8 @@ function cardTile(ref,c,u=null) {
   // visible only when art is absent; full information remains in the inspector.
   const view=cardView(ref,c,u);
   const note=ref.zone==='hand'&&ref.p===0?handChanges(c,true):'';
-  if(view)put(p,overlayFace(c,note?{...view,changes:[...(view.changes||[]),note]}:view));
+  if(cardPresentation==='simple')put(p,simpleFace(c,view,view?.souls??liveSoulMarks(S,c,u),note));
+  else if(view)put(p,overlayFace(c,note?{...view,changes:[...(view.changes||[]),note]}:view));
   else put(p,costFace(c,'art',undefined,note),mk('span','art-fallback',name(c.id)));
   return p;
 }
@@ -905,7 +956,7 @@ function replayCard(v,snapshot,marks){
       const delta=v.previous?.[i]!=null?v.stats[i]-v.previous[i]:0;
       return {key,value:v.stats[i],tone:delta>0?'up':delta<0?'down':'same',delta};
     }),statuses:[]}:null);
-    const art=view?overlayFace({id:v.id},view,'replay-art'):costFace({id:v.id},'replay-art',marks);
+    const art=cardPresentation==='simple'?simpleFace({id:v.id},view,view?.souls??marks,'',true):view?overlayFace({id:v.id},view,'replay-art'):costFace({id:v.id},'replay-art',marks);
     put(card,art,mk('strong','',name(v.id)));
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
   if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
@@ -1101,6 +1152,15 @@ function sizeToggle(){
   };
   b.dataset.control='card-size';sync();return b;
 }
+function presentationToggle(){
+  const b=btn(cardPresentation==='simple'?'카드 표시: 간략형':'카드 표시: 원본형',()=>{
+    if(replaying)return;
+    cardPresentation=cardPresentation==='simple'?'original':'simple';
+    try{localStorage.setItem('myfa.cardPresentation',cardPresentation);}catch{}
+    render();
+  },'presentation-toggle');
+  b.dataset.control='card-presentation';b.disabled=replaying;return b;
+}
 // Public occupancy only. The opposing hand is a count, never actual positions.
 function occupancy(P,p,localHand=P.hand){
   const field=P.field.map((u,i)=>[!!u,!!P.ench?.[i]?.length]);
@@ -1176,7 +1236,7 @@ function render() {
     options.replaceChildren();
   }
   const settings=board?options:controls;
-  put(settings,mk('span','muted','난이도 '+levels[level]),sizeToggle(),replayToggle());
+  put(settings,mk('span','muted','난이도 '+levels[level]),sizeToggle(),presentationToggle(),replayToggle());
   if(board)put(settings,restartButton);
   const mini=btn('',openOverview,'mini-map');mini.id='mini-map';
   mini.setAttribute('aria-label','카드 배치와 상대 마법 기록 보기');mini.setAttribute('aria-haspopup','dialog');
