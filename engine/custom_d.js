@@ -28,7 +28,7 @@ const sync = x => x.toBack([]);                                        // 상성
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
 const setBase = (u, o) => { Object.assign(u.base, o); };
 const reap = (x, u) => { if (x.live(u) && x.S && x.st(u, 'hp') <= 0) x.vanish([u]); };
-const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
+export const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mods[i].s === 'sym:' + k) return u.mods[i].sym; const s = u.sym?.[k] || u.synSym?.[k] || ''; return s && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s)) ? '' : s; };
 const addSym = (x, u, k, sym, until = 'turn') => { const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v, until, src: x.src?.id }); };
 const rmSym = (x, u, syms, effects = false) => { for (const k of K3) { if (effects) u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ s: 'symrm:' + k, syms, until: 'perm', src: x.src?.id }); } };
 const coinAll = (u, f) => { u.coin = Object.fromEntries(K3.map(k => [k, u.coin?.[k] ? f(u.coin[k], k) : null])); };
@@ -137,7 +137,7 @@ const PART = {
     for (let i = 0; i < k; i++) if (!swapOne(x, x.me, d => d.lp >= 1 && d.n !== '심해', '심해')) break; if (k) selfDestroy(x); } },
   E00462: { on: x => { const c = sc(x); if (!c) return; const n = c.kind === 'U' ? x.B.filter(e => x.d(e).race === '펭귄').length : x.hand(x.foe).filter(d => d.t === 'U' && d.race === '펭귄').length; if (!n) return; const t = born(x, '펭귄솔져', 'last', { side: x.foe.i }); if (t) setBase(t, { ap: n, hp: n }); } },
   E00463: { on: x => { const u = x.su; if (!u || !u.item) return; wear(x, u, '마지막잎새'); x.newLand(x.me, '꽃밭'); } },
-  E00464: { on: x => { const u = x.su; if (!u || !skillHas(x, u, '은폐공격', '강한은폐공격')) return; x.add([u], eqv(keep(x) + 1, ['ap', 'dp'])); const e = x.B[0]; if (e) x.add([e], eqv(-x.st(u, 'dp'), AH)); } },
+  E00464: { on: x => { const u = x.su; if (!u || !skillHas(x, u, '은폐공격', '강한은폐공격', '강한은폐')) return; x.add([u], eqv(keep(x) + 1, ['ap', 'dp'])); const e = x.B[0]; if (e) x.add([e], eqv(-x.st(u, 'dp'), AH)); } },
   E00465: { on: x => { const c = sc(x); if (!c || !x.me.back.length) return; const kind = c.kind; x.kill([c]); if (x.live(c)) return; x.land(x.me); const e = x.foe.field.find(o => o && o.kind === kind); if (e) x.kill([e]); } },
   E00466: { on: x => { const c = sc(x); if (!c) return; const [rk, s] = c.kind === 'M' ? ['C', '중급강화'] : ['B', '상급강화']; x.status(x.B.filter(e => cd(x, e).rk === rk), s, 2); } },
   E00467: { on: x => { const m = mg(x); if (m && cd(x, m).at === '대지') { const id = cid(x, '어스퀘이크', 'M'); for (const o of x.me.field.filter(Boolean)) if (x.live(o)) x.morphTo(o, id); selfDestroy(x); } else nextSlot(x); } },

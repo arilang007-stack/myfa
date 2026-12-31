@@ -1,3 +1,4 @@
+import { skOf, putSk } from './custom_o2.js';
 import { mostOf } from './most.js';
 // M4 점검 수정분: custom.js에 덮어씀
 const K3 = ['ap', 'dp', 'hp'];
@@ -176,8 +177,8 @@ FIX.M03731 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.
   for (const S of [x.me, x.foe]) { const c = S.hand.find(Boolean); if (c) S.grave.push(c), S.hand[S.hand.indexOf(c)] = { id, k: x.S.uid++, made: true, costOv: { a: {}, t: x.S.cards[id].cost.t } }; }
   const n = [...x.me.grave, ...x.foe.grave].filter(c => DISPEL_W.has(c.id)).length; if (n) x.add(x.A.filter(u => x.d(u).aff === '농트'), { ap: n }); };
 // M03737: 기술 2개 유닛의 치명공격 판정 / 영구 표시 없는 필드 부여는 그 턴만(핸드 카드 부여는 유지)
-FIX.M03737 = x => { const n = x.A.filter(u => hasSk(x, u, '치명공격')).length; const T = x.B.slice(0, n); x.grant(T, '치명공격');
-  const H = x.foe.hand.filter(c => c && x.card(c).t === 'U').slice(0, n - T.length), g = H.length ? x.skillEntry('치명공격') : null; if (g) for (const c of H) c.gsk = { ...g };
+FIX.M03737 = x => { const n = x.A.filter(u => hasSk(x, u, '치명공격')).length; const T = x.B.slice(0, Math.max(1, n)); x.grant(T, '치명공격');
+  const H = x.foe.hand.filter(c => c && x.card(c).t === 'U').slice(0, Math.max(1, n)), g = H.length ? x.skillEntry('치명공격') : null; if (g) for (const c of H) c.gsk = { ...g };
   const has = s => String(s || '').split(/[\/,·]/).includes('치명공격');
   const k = x.A.filter(u => hasSk(x, u, '치명공격')).length + x.me.hand.filter(c => c && x.card(c).t === 'U' && has(c.gsk?.name || x.card(c).sk)).length; if (k) x.add(x.A, { ap: k, hp: k }); };
 // M03742: 흡혈공격 유닛 수 — 기술이 둘인 유닛 포함
@@ -206,7 +207,7 @@ FIX.M03827 = x => { const a = x.A.filter(u => x.d(u).at === '대지').sort((p, q
   const A = Object.fromEntries(K3.map(k => [k, x.raw(a, k)])), B = Object.fromEntries(K3.map(k => [k, x.raw(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); };
 // M03834: 영구 표시 없는 능력치·기술 교체는 그 턴만
 FIX.M03834 = x => { const low = L => L.slice().sort((p, q) => p.lv - q.lv)[0], a = low(x.A.filter(u => x.d(u).at === '대지')), e = low(x.B); if (!a || !e) return; const va = K3.map(k => x.raw(a, k)), ve = K3.map(k => x.raw(e, k)), sa = x.skill(a), se = x.skill(e);
-  x.add([a], Object.fromEntries(K3.map((k, i) => [k, ve[i] - va[i]]))); x.add([e], Object.fromEntries(K3.map((k, i) => [k, va[i] - ve[i]]))); if (sa !== se) { x.grant([a], se); x.grant([e], sa); }
+  x.add([a], Object.fromEntries(K3.map((k, i) => [k, ve[i] - va[i]]))); x.add([e], Object.fromEntries(K3.map((k, i) => [k, va[i] - ve[i]]))); { const ka = skOf(a), ke = skOf(e); putSk(a, ke); putSk(e, ka); }
   x.add(x.B.slice(0, 1), { dp: -(a.lv + e.lv) }); if (!x.me.hand[0]) x.setHand(x.me, 0, { id: x.idOf('씨앗', 'I'), k: x.S.uid++, made: true }); };
 // M03844: 영구 표시 없는 일반공격 부여는 그 턴만
 FIX.M03844 = x => { const n = x.hand(x.me).filter(d => d.t === 'U' && d.race === '드래곤').length + x.A.filter(u => x.d(u).race === '드래곤').length, L = x.B.slice(0, n), t = L.find(u => x.skill(u) === '일반공격'); if (t) x.kill([t]);

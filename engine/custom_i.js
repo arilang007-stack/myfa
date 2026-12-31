@@ -439,7 +439,7 @@ Object.assign(P_, {
   M02720: x => { const e = x.B.at(-1), c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '빛'); if (!e || !c) return; const i = x.me.hand.indexOf(c), slot = e.slot, out = e.card;
     x.foe.field[slot] = null; const n = put(x, c, 'next', x.foe.i); if (!n) { x.foe.field[slot] = e; return; } relocate(x, n, x.foe.i, slot); if (e.item) x.foe.grave.push(e.item); x.setHand(x.me, i, ncsCard(x, out)); },
   M02724: x => { const e = x.B[0], a = x.A[0]; if (!e || !a) return; const v = x.st(e, 'hp'), D = unitDefs(x); if (D.every(d => String(d.sk || '').split(/[\/,·]/).includes('흡혈공격'))) x.addT([a], { ap: v, hp: v }, 'permanent'); else x.add([a], { ap: v, hp: v }); },
-  M02725: x => { const j = aff(x, '조커')[0]; if (!j) return; for (const u of x.B.slice(0, 2)) { u.coin = JSON.parse(JSON.stringify(j.coin || {})); delete u.coinEff; } },
+  M02725: x => { const j = aff(x, '조커')[0]; if (!j) return; for (const u of x.B.slice(0, 2)) { u.coin = Object.fromEntries(Object.entries(j.coin || {}).map(([k, c]) => [k, c ? { ...c, n: Math.max(0, Math.min(5, c.n + (j.stCoin?.[k] || 0))) } : c])); u.stCoin = null; delete u.coinEff; } },
   M02733: x => { const n = Math.abs(HC(x.me).length - HC(x.foe).length), t = n && x.foe.field[n - 1]; if (t) x.kill([t]); },
   M02740: x => { const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).race === '유니콘'); if (!c) return; const k = ys(x, c); toss(x, x.me, c); for (const u of race(x, '유니콘').filter(u => u.lv <= k)) x.equip(u, nid(x, '유니콘의뿔', 'I')); },
   M02742: x => { const e = x.B[0]; if (e) { const v = x.st(e, 'hp'); if (v) x.dmg(x.B.slice(1), v, ['dp', 'hp']); }

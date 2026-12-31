@@ -734,7 +734,7 @@ const allIn = (x, f) => { const U = units(x); return U.length > 0 && U.every(f);
 const clearSt = u => { u.st = []; };
 // 용의분노
 P.M03428 = {
-  activated: x => { if (![...x.hand(x.me), ...x.A.map(x.d)].some(d => d.race === '드래곤')) return; const u = x.A[0]; if (!u) return; x.addT([u], { ap: 1, hp: 1 }, 'permanent'); x.grantOwn([u], '메가브레스', true, Infinity); },
+  activated: x => { const u = x.A[0]; if (!u) return; x.addT([u], { ap: 1, hp: 1 }, 'permanent'); x.grantOwn([u], '메가브레스', true, Infinity); },
   skills: { 메가브레스: { on_kill: x => { const c = ht(x, x.foe, 'U')[0]; if (c) x.foe.hand[x.foe.hand.indexOf(c)] = null; } } },
 };
 // 슬라임증식
@@ -817,7 +817,7 @@ P.M03531 = { activated: x => { const P0 = units(x).filter(d => d.race === '플�
 // 소년의마음
 const confess = { on_attack_post: x => { const t = x.other; if (x.fx.hpDmg || x.fx.dpDmg || !t || !x.live(t) || !x.me.field.includes(null)) return; clearSt(t); x.status([t], '속박', 1); if (capture(x, t)) { x.toBack([t]); t.acted = false; } } };
 P.M03558 = {
-  activated: x => { if (x.attrKinds() === 1) return; const u = x.A[0]; if (u) { x.equip(u, 'I00655'); x.grantOwn([u], '고백', true, Infinity); } const t = x.B.slice().sort((p, q) => x.st(q, 'hp') - x.st(p, 'hp'))[0]; if (t) x.status([t], '표적', 1); },
+  activated: x => { if (x.attrKinds() === 1) return; const u = x.A[0]; if (!u || u.item) return; { x.equip(u, 'I00655'); x.grantOwn([u], '고백', true, Infinity); } const t = x.B.slice().sort((p, q) => x.st(q, 'hp') - x.st(p, 'hp'))[0]; if (t) x.status([t], '표적', 1); },
   statuses: { 속박: bind }, skills: { 고백: confess },
 };
 // 괴력발산

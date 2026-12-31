@@ -132,7 +132,7 @@ FIX.M01895 = {
 // 최후의화살: 조건이 언제나 거짓이라 발동하지 않았음. 이름 넷은 "하나라도 있으면"(questions.md)
 FIX.M03447 = { activated: x => {
   const names = ['린', '성주의아들', '자크더애로우', '작은성주'];
-  if (x.me.soul.t - Object.values(x.me.soul.a).reduce((a, b) => a + b, 0) < 1 || !x.A.some(u => names.includes(x.d(u).n)) || !x.B.length) return;
+  if (x.me.soul.t < 1 || !x.A.some(u => names.includes(x.d(u).n)) || !x.B.length) return;
   const t = x.B.reduce((a, b) => (x.st(b, 'hp') > x.st(a, 'hp') ? b : a)); x.status([t], '표적', 1);
   const front = x.foe.field.find(u => u?.kind === 'U'); if (front) x.hp([front], x.handEmpty(x.me));
 } };

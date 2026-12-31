@@ -619,7 +619,7 @@ M.M03605 = x => {
 // 신제품등장
 M.T_RECIPE = { on: x => { const u = x.su; if (!u) return; x.equip(u, find(x, '파동조리기', 'I')); const e = x.B[0]; if (e) x.add([e], { ap: -u.lv, dp: -u.lv }); } };
 M.M03805 = x => {
-  const n = Math.min(3, [...HC(x.me), ...x.me.grave].filter(c => ['I', 'E'].includes(cd(x, c).t)).length + x.A.filter(u => u.item).length + x.me.ench.flat().filter(e => e.owner === x.me.i).length);
+  const n = Math.min(3, [...HC(x.me), ...x.me.grave].filter(c => ['I', 'E'].includes(cd(x, c).t)).length + x.me.ench.flat().filter(e => e.owner === x.me.i).length);
   const u = x.summonAt(find(x, '파동학자'), 'last'); if (u && n) perm(x, [u], { ap: n, hp: n });
   const id = token(x, 'T_RECIPE', { t: 'E', n: '파동조리법', at: '금속', lv: 3, side: 'own', slot: 1, keep: '2', up: 0, tm: '공방', cost: { a: { 금속: 3 }, t: 3 } });
   x.S.effects[id] = x.S.effects[id] || [];

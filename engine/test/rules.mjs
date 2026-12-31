@@ -3812,7 +3812,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
   y.acted=true;fire(ids[0]);eq('119 좌우 대칭과 행동 유지',[Q.field[1]===x,Q.field[0]===y,y.acted],[true,true,true]);
   fire(ids[4]);eq('119 첫 야수 레벨 이하 AP★0',[stat(x,'ap'),symOf(x,'ap'),symOf(y,'ap')],[0,'★','']);
-  fire(ids[1]);eq('119 무소울4 이상 교체',[Q.field[3].card.id,Q.field[4]===x],['APO',true]);
+  fire(ids[1]);eq('119 무소울4 이상 교체',[Q.field[0].card.id,Q.field[1]===x],['APO',true]);
   P.hand=[card('I'),null,null,null,null,null];Q.hand=[card('A2'),card('I'),null,null,null,null];fire(ids[2]);eq('119 핸드 수 불일치 불발',Q.hand[0].id,'A2');
   fire(ids[3]);eq('119 속성 마법만 교체',[Q.hand[0].id,Q.hand[1].id],['M1','I']);
   P.hand[1]=card('U');fire(ids[2]);eq('119 핸드 수 동일 전부 소각',[handCount(Q),Q.grave.slice(-2).map(h=>h.id)],[0,['M1','I']]);
@@ -4017,16 +4017,16 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{불:9},t:99};put(S,0,'U',0);put(S,0,'V',2);put(S,0,'K',4);act(S,{t:'ready'});put(S,1,'V',1);
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[2],w=P.field[4],x=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
-  const fire=id=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u});
+  const fire=id=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit:u,slot:u.slot,mslot:u.slot,field:u.owner});
   v.acted=true;fire(ids[0]);eq('132 동일 능력 높은 레벨 교환',[u.slot,v.slot,v.acted,P.field[0]===v],[2,0,true,true]);
   fire(ids[2]);eq('132 최고 AP와 교환',[u.slot,w.slot,P.field[4]===u],[4,2,true]);
   P.hand=Array(6).fill(null);fire(ids[1]);eq('132 불 유소울2 산불 생성',[P.hand[0]?.id,P.hand[1]?.id,P.hand[2]],['FIRE','FIRE',null]);
   fire(ids[3]);eq('132 물 슬롯 HP12 적 DP 감소',stat(x,'dp'),-11);
   u.kills=3;fire(ids[4]);eq('132 킬3 레벨3 AP·HP 4씩 감소(원작 9÷2)',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,2,8]);
-  x.lv=2;runEffects(S,H,ids[0],0,['on_enchant'],{src:ids[0],slotUnit:x});
-  eq('132 실제 적 슬롯과 아군 교환',[x.owner,x.slot,v.owner,v.slot,P.field[0]===x,Q.field[1]===v],[0,0,1,1,true,true]);
-  runEffects(S,H,ids[2],0,['on_enchant'],{src:ids[2],slotUnit:v});
-  eq('132 적 슬롯 최고 AP 아군과 교환',[v.owner,v.slot,w.owner,w.slot,P.field[2]===v,Q.field[1]===w],[0,2,1,1,true,true]);
+  x.lv=2;runEffects(S,H,ids[0],0,['on_enchant'],{src:ids[0],slotUnit:x,slot:x.slot,mslot:x.slot,field:x.owner});
+  eq('132 적 슬롯에 깔면 적 필드 안에서만 교환(원작)',[x.owner,x.slot,v.owner,v.slot,P.field[0]===x,Q.field[1]===v],[1,1,0,0,false,false]);
+  runEffects(S,H,ids[2],0,['on_enchant'],{src:ids[2],slotUnit:v,slot:v.slot,mslot:v.slot,field:v.owner});
+  eq('132 깔린 편 필드의 최고 AP와 교환(원작)',[v.owner,v.slot,w.owner,w.slot,P.field[2]===v,Q.field[1]===w],[0,2,0,0,true,false]);
   eq('132 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
 // 묶음 133: 슬롯 자원·턴·종류별 수치
