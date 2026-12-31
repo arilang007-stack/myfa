@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-dualmagic110';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-pace114';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -1645,7 +1645,7 @@ async function playReplay(events,id){
       clearReplaySources();
       const frameSpeed=replaySpeed,reducedMotion=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
       const toss=freshCoinRoll(f)&&!reducedMotion;
-      const striking=['hit','direct'].includes(f.kind), deferred=!!f.beforeBoard&&(toss||striking);
+      const striking=['hit','direct'].includes(f.kind),casting=f.kind==='magic',deferred=!!f.beforeBoard&&(toss||striking);
       const initialBoard=deferred?f.beforeBoard:f.board;
       stage.dataset.kind=f.kind;stage.dataset.speed=frameSpeed;
       if(f.duelSide!=null)stage.dataset.duelSide=f.duelSide;else delete stage.dataset.duelSide;
@@ -1658,9 +1658,9 @@ async function playReplay(events,id){
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(initialBoard);
       const eventIndex=eventByBoard.get(f.board);
-      if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||f.kind==='magic-pair'?0:1);
+      if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||casting||f.kind==='magic-pair'?0:1);
       updateBattleLog();
-      if(!toss&&!striking&&f.kind!=='magic-pair')window.battleMedia?.effect(f);
+      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
@@ -1674,21 +1674,22 @@ async function playReplay(events,id){
         const {origin,dim}=v.action==='destroy'?{}:replaySource(v);
         const el=mk('div','replay-actor');el.dataset.player=v.p;
         const visual=deferred?replayActorBefore(v,board):v;
-        const face=replayCard(striking?{...visual,action:''}:visual,shown?.view,marks);
+        const face=replayCard(striking||casting?{...visual,action:''}:visual,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);vacateReplaySource(dim);
         syncActorShadow(el,v,board);
-        return {el,key,v,face,origin,oldRect:oldOrigins.get(v)};
+        return {el,key,v,face,origin,dim,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);const effects=$('replay-effects');
+      if(effect&&(casting||f.kind==='enchant'))effect.style?.setProperty?.('--anim-fast',String(1.3/frameSpeed));
       const slotOrigin=f.slotCast?replaySource(f.slotCast).origin:null;
       if(f.slotCast&&slotOrigin&&effect){
         effect.classList.add('slot-enchant-fx');effect.dataset.slotEffect='1';
-        effect.style?.setProperty?.('--anim-fast',String(1/frameSpeed));
+        effect.style?.setProperty?.('--anim-fast',String(1.3/frameSpeed));
         effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
       }
-      effects?.replaceChildren(...(!striking&&!f.slotCast&&effect?[effect]:[]));
+      effects?.replaceChildren(...(!striking&&!casting&&!f.slotCast&&effect?[effect]:[]));
       // Update the whole public board and the central readouts together at the reveal point.
       // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
       const reveal=()=>{
@@ -1708,11 +1709,12 @@ async function playReplay(events,id){
       };
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
-      let arrivalMs=0;
-      for(const {el,key,v,origin,oldRect} of actors){
+      let arrivalMs=0,clashMoved=false;
+      for(const {el,key,v,origin,dim,oldRect} of actors){
+        if(v.action!=='destroy'&&!previous.has(key)&&dim&&['coin','hit','direct','magic','magic-pair'].includes(f.kind))clashMoved=true;
         // Destruction is drawn only by its FX, never by an entrance/scale flight.
         if(v.action==='destroy'||previous.has(key)||reducedMotion)continue;
-        if(toss||striking)arrivalMs=Math.max(arrivalMs,240);
+        if(toss||striking||casting)arrivalMs=Math.max(arrivalMs,240);
         if((!oldRect&&!origin?.getBoundingClientRect)||!el.animate)continue;
         const a=oldRect||origin.getBoundingClientRect(),b=el.getBoundingClientRect();
         if(!a.width||!b.width||!b.height)continue;
@@ -1721,13 +1723,14 @@ async function playReplay(events,id){
         const flightMs=Math.min(COIN_TIMING.arrival,f.ms*.48);
         el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.65},{transform:'none',opacity:1}],
           {duration:flightMs/frameSpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
-        if(toss||striking)arrivalMs=Math.max(arrivalMs,flightMs);
+        if(toss||striking||casting)arrivalMs=Math.max(arrivalMs,flightMs);
       }
+      if(clashMoved)window.battleMedia?.effect({kind:'clashMove'});
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
       const playEffect=()=>{if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});};
-      if(!striking)playEffect();
+      if(!striking&&!casting)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
         // the actual result stays visible briefly before the next engine event.
@@ -1737,8 +1740,17 @@ async function playReplay(events,id){
         window.battleMedia?.effect(f);
         await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
         if(id!==gameId||skipReplay)break;
-        stage.dataset.coinPhase='result';reveal();
+        stage.dataset.coinPhase='result';reveal();window.battleMedia?.effect({...f,coinStage:'result'});
         await pauseReplay(COIN_TIMING.hold/frameSpeed);
+      }else if(casting){
+        // Move the spell into the clash before starting its cast visuals and sound.
+        if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
+        if(id!==gameId||skipReplay)break;
+        for(const {v,face} of actors)face.dataset.action=v.action||'';
+        effects?.replaceChildren(...(effect?[effect]:[]));playEffect();window.battleMedia?.effect(f);
+        if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
+        updateBattleLog();
+        await pauseReplay(duration/frameSpeed);
       }else if(striking){
         // Start the attack after any new actor reaches the clash; reveal at the lunge contact.
         if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
@@ -1910,6 +1922,12 @@ function restart() {
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
 }
+// Actual UI button clicks use the user-confirmed button cue, not placement sounds.
+document.addEventListener?.('click',e=>{
+  const button=e.target?.closest?.('button');
+  if(!button||button.disabled||button.closest('[inert]')||button.matches('.card,.terrain-card,.attached-item')||button.dataset.action&&button.dataset.action!=='ready')return;
+  window.battleMedia?.button();
+},true);
 document.addEventListener?.('pointerdown',e=>{
   if(!e.target?.closest?.('#state-info, .frame-states, .unit-badges, .attached-item, .enchant-trigger'))closeStateInfo();
 },true);
