@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-impact106';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-stage109';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -1427,7 +1427,7 @@ function showReplayBoard(board){
 }
 let replaySources=[];
 function clearReplaySources(){
-  for(const el of replaySources){delete el.dataset.replaySource;delete el.dataset.casting;}
+  for(const el of replaySources){if(el.dataset.slotEffect==='1'){el.remove();continue;}delete el.dataset.replaySource;delete el.dataset.casting;}
   replaySources=[];
 }
 function replayInert(on){
@@ -1575,7 +1575,7 @@ async function playReplay(events,id){
       if(!toss&&!striking)window.battleMedia?.effect(f.kind);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
-      if(spellBoard)markCastSlot(f.cards[0]);
+      // An enchant remains attached to its physical slot; a spell is shown only at the clash.
 
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
@@ -1593,7 +1593,13 @@ async function playReplay(events,id){
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);const effects=$('replay-effects');
-      effects?.replaceChildren(...(!striking&&effect?[effect]:[]));
+      const slotOrigin=f.slotCast?replaySource(f.slotCast).origin:null;
+      if(f.slotCast&&slotOrigin&&effect){
+        effect.classList.add('slot-enchant-fx');effect.dataset.slotEffect='1';
+        effect.style?.setProperty?.('--anim-fast',String(1/frameSpeed));
+        effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
+      }
+      effects?.replaceChildren(...(!striking&&!f.slotCast&&effect?[effect]:[]));
       // Update the whole public board and the central readouts together at the reveal point.
       // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
       const reveal=()=>{
