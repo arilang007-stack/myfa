@@ -138,7 +138,7 @@ export function replayFrames(events,definitions,localHands) {
         }else{
           previousPair=visible?[opponent]:[];cards=[cast,...previousPair];
         }
-        ms=1300;fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
+        ms=1800;fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
       }
       case 'transform':
       case 'summon':
@@ -152,7 +152,7 @@ export function replayFrames(events,definitions,localHands) {
       }
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
-        slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1300;previousPair=[];
+        slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1400;previousPair=[];
         fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
       case 'magicGone':
         if(e.revealedDestroyKey==null)continue;
