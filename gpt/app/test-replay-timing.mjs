@@ -70,7 +70,8 @@ function node(cls=''){
     classList:{contains:c=>cls.split(' ').includes(c)},
     replaceChildren(...children){this.children=children;},
     querySelector(s){return this.children.find(c=>c.cls===s.slice(1));},
-    getBoundingClientRect(){return {width:0,height:0,left:0,top:0};},
+    getBoundingClientRect(){return {width:100,height:145,left:0,top:0};},
+    animate(){assert.notEqual(this.children[0]?.dataset.action,'destroy','destroyed actor must not fly or scale');},
     close(){this.open=false;}};
   return el;
 }
@@ -89,7 +90,7 @@ const runLoop=async(speed,skipKind=null)=>{
     hideReplay(){stage.hidden=true;},
     replayFrames, freshCoinRoll, COIN_TIMING, IMPACT_TIMING,replayActorAt,replayActorBefore,
     showReplayBoard(b){board=b;timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
-    replaySource(){return {};},mk:(_,cls)=>node(cls),put:(el,...children)=>el.children.push(...children),
+    replaySource(){return {origin:node('field-card')};},mk:(_,cls)=>node(cls),put:(el,...children)=>el.children.push(...children),
     replayCard(v,view){const c=node('replay-card');c.dataset.action=v.action||'';const stats=node('replay-stats');
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
       c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
@@ -126,3 +127,31 @@ const runLoop=async(speed,skipKind=null)=>{
 };
 await runLoop(1);await runLoop(2);await runLoop(1,'coin');await runLoop(1,'hit');
 console.log('PASS production replay loop: pre/result board and readouts, contact timing 1x/2x, skip during toss/attack');
+
+// Skill names: measure the actual unwrapped ink, including the longest combinations,
+// at combat/compact/full card widths. This is a deterministic DOM metric test, not a screenshot.
+const fitSource=appSource.slice(appSource.indexOf('function fitSkillLabel('),appSource.indexOf('function effectFaceText('));
+const units=c=>/[\x00-\x7f]/.test(c)?(/\s/.test(c)?.35:.6):1;
+for(const w of [54,80,106,184,280])for(const value of ['일반공격 / 일반방어','매료공격 / 달콤한초콜릿','궁극의방어구파괴 / 균형의수호자','특수능력의아주긴이름 / 특수방어능력의아주긴이름']){
+  let size=0;
+  const label={isConnected:true,clientWidth:Math.floor(w*.736),clientHeight:Math.floor(w*.115),
+    style:{setProperty(k,v){assert.equal(k,'--skill-fit');size=parseFloat(v);}},setAttribute(k,v){this[k]=v;}};
+  const mk=(_,cls,content)=>({cls,content,get scrollWidth(){return Math.ceil(Array.from(content).reduce((s,c)=>s+units(c),0)*size*w/100);},get scrollHeight(){return Math.ceil(size*w/100);}});
+  const fit=new Function('mk','put','textWidthUnits','requestAnimationFrame','getComputedStyle',fitSource+';return fitSkillLabel;')(
+    mk,(el,child)=>{el.child=child;},units,fn=>fn(),()=>({paddingLeft:'0.2px',paddingRight:'0.2px',paddingTop:0,paddingBottom:0}));
+  fit(label,value);
+  assert.equal(label.child.content,value);
+  assert.equal(label['aria-label'],value);
+  assert.ok(label.child.scrollWidth<=label.clientWidth-1.4,'skill width '+w+' '+value);
+  assert.ok(label.child.scrollHeight<=label.clientHeight,'skill height '+w+' '+value);
+}
+const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
+assert.match(css,/\.replay-card\[data-action="destroy"\]\{animation:arena-destroy-cut [^}]+steps\(1,end\)/);
+const cut=css.match(/@keyframes arena-destroy-cut\{([^\n]+)\}/)?.[1];
+assert.ok(cut&&cut.includes('visibility:visible')&&cut.includes('visibility:hidden'));
+assert.doesNotMatch(cut,/transform|scale|opacity|filter|translate/);
+assert.match(playSource,/if\(v\.action==='destroy'\|\|previous\.has\(key\)\|\|reducedMotion\)continue/);
+assert.match(appSource,/if\(!el\.animate\|\|v\.key==null\|\|v\.action==='destroy'/);
+assert.match(css,/\.skill-label-ink\{[^}]*width:max-content/);
+assert.doesNotMatch(css,/\.unit-skill-name\{[^}]*text-overflow:ellipsis/);
+console.log('PASS skill-name fit in 20 size/text cases; destruction cut only, no destroyed-card FLIP/return');
