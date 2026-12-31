@@ -1660,3 +1660,11 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   .element-orbit{opacity:.85}
   .element-ring.ring-2,.element-particle{display:none}
 }
+
+/* Empty physical slot: the existing card face is shown, not a new combatant.
+   Keep the same 100:142 geometry, glow, count badge and placement hit area. */
+#battle .field-slot>.enchant-slot-card{width:100%;aspect-ratio:100/142;min-height:0;padding:0;gap:0;overflow:hidden}
+#battle .field-slot>.enchant-slot-card>.card-face,#battle .field-slot>.enchant-slot-card>.art{width:100%;height:auto;aspect-ratio:100/142}
+#battle .field-slot>.enchant-slot-hidden{display:flex;align-items:center;justify-content:center;gap:.35em;color:#b5c6de}
+#battle .field-slot>.enchant-slot-hidden .hidden-label{font-size:clamp(8px,1.05vw,16px);white-space:nowrap}
+#battle .field-slot>.enchant-slot-hidden .hidden-symbol{font-size:clamp(15px,2.6vw,36px)}
