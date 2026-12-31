@@ -4,7 +4,7 @@ import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay, publicSoul, publicTerrainSoul } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
@@ -1137,17 +1137,17 @@ function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
 }
 // Use the same engine-backed player information in either layout, never a duplicate.
 function playerInfo(i,inRail) {
-  const P=S.players[i],meta=mk('div','side-meta'+(inRail?' player-summary':''));meta.dataset.summaryPlayer=i;
+  const P=S.players[i],shownSoul=publicSoul(S,i),meta=mk('div','side-meta'+(inRail?' player-summary':''));meta.dataset.summaryPlayer=i;
   const head=mk('div','side-head');put(head,mk('h2','',i?(inRail?'상대':'상대 · 컴퓨터'):'나'));
   if(!inRail)put(head,mk('small','',(i?enemyDeck:myDeck).name));
   if(S.phase!=='over')put(head,mk('span','side-role '+role(S,i),role(S,i)==='atk'?'공격턴':'방어턴'));
   put(meta,head);
   const metrics=mk('div','metrics');
-  for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',P.soul.t],['deck','덱',P.deck.length]]) {
+  for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',shownSoul.t],['deck','덱',P.deck.length]]) {
     const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
-  put(meta,soulChips(P.soul.a));
+  put(meta,soulChips(shownSoul.a));
   if(boardMode())put(meta,mk('span','hand-total','핸드 '+P.hand.filter(Boolean).length+'/'+P.hand.length));
   return meta;
 }
@@ -1321,7 +1321,8 @@ function eventText(e) {
     case 'phase':return phaseNames[e.phase]||null;
     case 'terrain': {
       const label=p+' 지형 배치 · '+card(), s=e.soul;
-      return s?label+' · 소비('+costText(s.paid)+') · 생산('+productionText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+' · 총 소울 '+s.before+' → '+s.after:label;
+      const totals=e.p===0?s:publicTerrainSoul(e);
+      return s?label+' · 소비('+costText(s.paid)+') · 생산('+productionText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+(totals?' · 총 소울 '+totals.before+' → '+totals.after:''):label;
     }
     case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();
