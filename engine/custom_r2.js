@@ -1,3 +1,4 @@
+import { cardNum, fSum } from './custom_o2.js';
 // R2: 마법·인첸트·아이템 남은 카드 (custom_v2.js 형식, x = effects.js customApi 도우미)
 import { pawangName } from './series.js';
 import { gradeOf } from './custom_gr2.js';
@@ -554,9 +555,9 @@ M.M03506 = x => {
     if (!x.empty(x.me)) return;   // 복사로 자리가 차면 뒤 효과도 없음(원작)
   const n = [...units(x.me).map(x.d), ...HC(x.me).map(c => cd(x, c)).filter(d => d.t !== 'M')].filter(d => x.nlen(d) === 4).length;
   if (n < 4) return;
-  const pick = rnd(x, 3), id = pick === 1 ? token(x, 'T_DARNAX', { n: '다르낙스', at: '빛', lv: 3, st: '7 / 0 / 2', coin: '-C1 / 0 / +3C1', sym: 1, cost: { a: { 빛: 2 }, t: 3 } })
-    : find(x, pick ? '예비신부' : '알베르트');
-  const t = x.summonAt(id, 'next'); if (t && pick === 1) t.sym = { ...t.sym, dp: '▼' };
+  const cnt = x.me.field.filter(Boolean).length, h = x.foe.hand[cnt], num = (h ? cardNum(x, h) + (cd(x, h).dp || 0) : -1) + fSum(x, x.me) + fSum(x, x.foe) + x.foe.back.length + HC(x.me).length;
+  const pick = num % 3, id = pick === 1 ? 'U03437' : find(x, pick ? '예비신부' : '알베르트');   // 0 알베르트, 1 다르낙스, 2 예비신부(원작 식)
+  const t = x.summonAt(id, 'next'); if (t && pick === 1) { t.card.nameOv = '다르낙스'; x.grantOwn([t], '일반공격', true, Infinity); }   // 비스카운트를 이름만 바꿔 소환, 기술 없음(원작)
   const e = x.foe.field.find(v => v?.kind === 'U'); if (e) x.hp([e], 4);
 };
 // 꿈속의문: '펜터존의방' = 펜터론의방(추정)

@@ -103,12 +103,13 @@ M.M02567 = x => { const n = x.A.filter(u => u.item).length + 1; x.dmg(x.B, n, 'D
 M.M02895 = x => {
   const cannon = 'M02859', n = HC(x.me).filter(c => cd(x, c).n === '시그마캐논포' && cd(x, c).t === 'M').length;
   const arm = () => { const u = x.A.find(v => x.d(v).n === '기가스XG'); if (!u) return false; x.breakItem(u); x.equip(u, 'I01333', { plus: { ap: 5, hp: 5 } }); return true; };
-  const stunMagic = (name, card) => { const F = x.me.field, i = F.findIndex(v => !v); if (i < 0) return false; F[i] = { kind: 'M', card, owner: x.me.i, slot: i, lv: x.S.cards[card.id].lv || 0, acted: true, placedTurn: x.S.turn }; return true; };
-  let ok = false;
-  if (n === 1) ok = arm();
-  else if (n === 2) ok = stunMagic('울티밋퓨전', { id: 'M02577', k: x.S.uid++, made: true });
-  else if (n >= 3) { ok = arm(); if (ok) x.make('시그마캐논포', 'next', 1); }
-  if (!ok) { const i = x.me.grave.findLastIndex(c => c.id === cannon), F = x.me.field, at = F.findLastIndex(Boolean) + 1;
+  const stunMagic = (name, card) => { const F = x.me.field, i = F.findIndex(v => !v); if (i < 0) { const l = F[F.length - 1]; if (l) l.acted = true; return false; }   // 자리가 없으면 맨 뒤 카드가 행동불능(원작)
+    F[i] = { kind: 'M', card, owner: x.me.i, slot: i, lv: x.S.cards[card.id].lv || 0, acted: true, placedTurn: x.S.turn }; return true; };
+  if (n === 1) arm();
+  else if (n === 2) stunMagic('울티밋퓨전', { id: 'M02577', k: x.S.uid++, made: true });
+  else if (n >= 3) { x.make('시그마캐논포', 'next', 1); arm(); }
+  if (!n) {   // 핸드에 한 장도 없을 때만 소각장에서(원작)
+    const i = x.me.grave.findLastIndex(c => c.id === cannon), F = x.me.field, at = F.findLastIndex(Boolean) + 1;
     if (i >= 0 && at < F.length) { const [c] = x.me.grave.splice(i, 1); F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: x.S.cards[c.id].lv || 0, acted: true, placedTurn: x.S.turn }; } }
   const h = HC(x.me).find(c => c.id === cannon); if (h) toGraveHand(x.me, h);   // 소각 = 소각장으로
 };

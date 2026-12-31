@@ -154,7 +154,7 @@ Z.E00134 = { on: x => {
   if (i < 0 || slot >= x.foe.field.length) return;
   const [c] = G.splice(i, 1), n = x.summonOn(x.foe, c.id, slot);
   if (!n) { G.push(c); return; }
-  n.card = c; x.grantOwn([n], '패러사이트', false, 1);
+  n.card = c; x.grantOwn([n], '패러사이트', false, 1); if (n.gsk) n.gsk.both = true;   // 원래 기술은 둘 다 사라짐(원작)
 }, skills: { 패러사이트: { on_destroy: x => { const lv = x.self.lv; x.make('패러사이트웜', 'next', lv >= 5 ? 3 : lv >= 3 ? 2 : 1); } } } };
 Z.E00142 = { on: x => {
   const u = x.su; if (!u) return;

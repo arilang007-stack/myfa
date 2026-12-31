@@ -245,7 +245,7 @@ Object.assign(P_, {
     if (f && put(x, f)) x.foe.hand[x.foe.hand.indexOf(f)] = null;
     if (m && !x.foe.hand.slice(0, 6).every(Boolean)) { const t = costOf(x, m).t; m.costOv = { a: {}, t }; x.me.hand[x.me.hand.indexOf(m)] = null; x.addHand(x.foe, m); } },
   M01152: x => { const n = x.back(x.me, '꽃밭'); if (!n) return; x.add(x.B, { ap: -n, hp: -1 }); x.swapLand(x.me, '꽃밭', '요정의숲'); },
-  M01167: x => { const e = x.B.find(u => u.lv <= 2); if (!e) return; const n = swapU(x, e, nid(x, '파이어볼', 'M')); if (!n || n === e) return; const a = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (a) x.equip(a, nid(x, '피닉스마스크', 'I')); },
+  M01167: x => { const e = x.B.find(u => u.lv <= 2); if (!e) return; const n = swapU(x, e, nid(x, '파이어볼', 'M')); if (!n || n === e) return; const a = x.A.find(u => !u.item && (x.eq(u, '장비') || x.eq(u, '마법'))); if (a) x.equip(a, nid(x, '피닉스마스크', 'I')); },
   M01171: x => { if (!x.B.some(u => x.eq(u, '야수'))) return; const a = x.A.find(u => x.eq(u, '야수') && u.lv <= 2); if (a) x.morph([a], '머슬램'); },
   M01178: x => { if (killLand(x, x.me, d => d.n === '모래언덕', 99)) born(x, '데스샌드', 'last'); },
   M01184: x => { const lv = x.srcLv(); let n = 0; for (const u of [...x.A, ...x.B].filter(u => u.lv <= lv)) if (gone(x, u)) n++; const c = x.me.hand[0]; if (lv < 8 && n && c && !isT(x, c, 'L')) x.me.hand[0] = (x.me.grave.push(c), mk(x, self(x), { lv: lv + n })); },

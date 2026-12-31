@@ -205,7 +205,7 @@ FIX.M03825 = x => { const n = Math.min(4, x.foe.field.filter(u => u?.kind === 'U
   if (c) { c.hm = [...(c.hm || []), { s: 'dp', d: T.length, perm: true }]; if ((x.card(c).up || 0) + (c.hup || 0) > 0) c.hup = (c.hup || 0) - 1; } };
 // M03827: 씨앗 생성은 다음 단계 카드(과격한지도)의 효과 — 이 카드 글에는 없음
 FIX.M03827 = x => { const a = x.A.filter(u => x.d(u).at === '대지').sort((p, q) => p.lv - q.lv)[0], b = x.B.slice().sort((p, q) => q.lv - p.lv)[0]; if (!a || !b) return;
-  const A = Object.fromEntries(K3.map(k => [k, x.raw(a, k)])), B = Object.fromEntries(K3.map(k => [k, x.raw(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); if (sa !== sb) { x.grant([a], sb); x.grant([b], sa); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); };
+  const A = Object.fromEntries(K3.map(k => [k, x.raw(a, k)])), B = Object.fromEntries(K3.map(k => [k, x.raw(b, k)])), sa = x.skill(a), sb = x.skill(b), n = a.lv + b.lv; x.set([a], B); x.set([b], A); { const ka = skOf(a), kb = skOf(b); putSk(a, kb); putSk(b, ka); } const o = x.B.find(u => u !== b); if (o) x.pool([o], n, 'AP→DP→HP'); };
 // M03834: 영구 표시 없는 능력치·기술 교체는 그 턴만
 FIX.M03834 = x => { const low = L => L.slice().sort((p, q) => p.lv - q.lv)[0], a = low(x.A.filter(u => x.d(u).at === '대지')), e = low(x.B); if (!a || !e) return; const va = K3.map(k => x.raw(a, k)), ve = K3.map(k => x.raw(e, k)), sa = x.skill(a), se = x.skill(e);
   x.add([a], Object.fromEntries(K3.map((k, i) => [k, ve[i] - va[i]]))); x.add([e], Object.fromEntries(K3.map((k, i) => [k, va[i] - ve[i]]))); { const ka = skOf(a), ke = skOf(e); putSk(a, ke); putSk(e, ka); }
