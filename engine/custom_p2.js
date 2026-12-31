@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 import { addTurnSkill } from './shadow_helpers.js';
 // P2 점검(12-23): 점검 목록에 없던 카드 중 빠져 있던 효과. custom_v2.js 형식. x = effects.js customApi 도우미
 import { gradeOf } from './custom_gr2.js';
@@ -64,7 +65,7 @@ const burning = {
 M.M03126 = { activated: x => {
   if (!x.A.length || !x.A.every(u => x.d(u).aff === '비슐로')) return;
   const lava = x.idOf('용암폭포', 'L'); const L = x.foe.back.find(l => x.S.cards[l.id].n !== '용암폭포'); if (L && lava) { const p = x.prod(L); L.id = lava; L.prodOv = { a: { ...p.a }, t: p.t }; }   // 이름만 바뀌고 생산은 그대로(원작)
-  x.status(x.B.slice(0, x.back(x.foe, '용암폭포') + 1), '화염', 4); }, statuses: { 화염: burning } };
+  stN(x, x.B, x.back(x.foe, '용암폭포') + 1, '화염', 4); }, statuses: { 화염: burning } };
 // M03401~M03407: ※ '51레벨 이상 계정' 지형 파괴는 계정 레벨이 없어 적용하지 않음(USER_CONFIRMED_RULES 3-78 '아직 안 한 것: 계정 레벨 조건')
 M.M03401 = x => { const n = x.A.filter(u => x.d(u).at === '암흑').length * 2; if (n) x.hp(x.B.slice(0, 2), n);
   const i = x.me.grave.findLastIndex(c => cd(x, c).t === 'U' && (cd(x, c).dp || 0) < 40); if (i < 0) return; const c = x.me.grave[i];

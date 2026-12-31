@@ -220,7 +220,7 @@ Object.assign(P_, {
   M00950: x => { if (x.empty(x.foe) >= 2 && x.B[0]) { x.toDeck([x.B[0]]); born(x, '환상용소환'); } generalMaster(x, '물'); },
   M00955: x => { let hit = false; for (const u of x.A) for (const k of S3) if (u.coin[k]?.op === '-') { u.coin = { ...u.coin }; delete u.coin[k]; delete u.coinEff; hit = true; } if (hit) born(x, '다크조커'); },
   M00956: x => { const m = x.magics(x.foe)[0], c = hcards(x.foe).find(c => isT(x, c, 'U')); if (!m || !c) return; const F = x.foe.field, card = m.card, i = x.foe.hand.indexOf(c);
-    F[m.slot] = null; if (put(x, c, 'last', false, x.foe.i)) x.foe.hand[i] = card; else F[m.slot] = m; },
+    F[m.slot] = null; x.foe.hand[i] = card; if (!x.putAt(x.foe, 9, c)) { F[m.slot] = m; x.foe.hand[i] = c; } },
   M00966: x => { for (const P of [x.me, x.foe]) { const n = Math.ceil(P.lp / 2), L = P.back.at(-1); if (L) for (let i = 0; i < n; i++) x.newLand(P, x.card(L).n); P.lp = 0; } },
   M00967: x => { const a = x.A[0]; if (!a) return; const n = a.kills || 0; a.kills = 0; if (n) born(x, '솔져', 'next', n); },
   M00973: x => { const u = maxBy(x.B, u => u.lv), c = minBy(hcards(x.foe).filter(c => isT(x, c, 'U')), c => lvOf(x, c)); if (!u || !c) return; const old = u.card, i = x.foe.hand.indexOf(c); const n = swapU(x, u, c.id); if (!n || n === u) return; n.card = c; n.lv = lvOf(x, c); x.foe.hand[i] = old; },
@@ -529,7 +529,7 @@ Object.assign(P_, {
   M02380: x => { const e = x.B[0], a = x.A[0]; if (e && x.skill(e) !== '일반공격') { if (!a) return; grantPerm(x, a, x.skill(e)); e.sealed = 'perm'; } else if (e) regenHand(x, x.srcLv() + 1, { attr: '불' }); },
   M02384: x => { if (!x.A.length) return; for (const u of [...x.A, ...x.B]) { const s = u.st?.find(s => ['하급빙결', '중급빙결', '상급빙결'].includes(s.name)); if (!s) continue; if (s.name === '상급빙결') die(x, u); else { const n = s.left + 3, to = s.name === '하급빙결' ? '중급빙결' : '상급빙결'; u.st = u.st.filter(t => t !== s); x.status([u], to, n); } }
     if (graveList(x, x.me, () => true).length >= 5) { takeTop(x, x.me, () => true, 5); regenHand(x, x.srcLv() + 1); } },
-  M02385: x => { const lv = x.srcLv(), c = x.foe.hand[lv - 1]; if (c && isT(x, c, 'U') && x.empty(x.me)) { const u = put(x, c, 'empty'); if (u) { x.foe.hand[lv - 1] = null; x.status([u], '하급저주', 3); x.status([u], '하급석화', 3); return; } }
+  M02385: x => { const lv = x.srcLv(), c = x.foe.hand[lv - 1]; if (c && isT(x, c, 'U')) { if (!x.empty(x.me)) return; const u = put(x, c, 'empty'); if (u) { x.foe.hand[lv - 1] = null; x.status([u], '하급저주', 3); x.status([u], '하급석화', 3); return; } }
     const n = x.mu(x.me); if (n) x.addHand(x.me, mk(x, self(x), { lv: n, cost: { a: { 숲: n }, t: n } })); },
   M02389: x => { const id = nid(x, '아이언골렘', 'U'); let k = 0; for (const c of hcards(x.me)) { const d = x.card(c); if (!(d.at === '금속' && (d.t === 'L' || d.t === 'I'))) continue; const n = x.nlen(d), dp = Math.floor(lvOf(x, c) / 2); turn(x, c, id); c.lvOv = n; c.lvPerm = true; c.costOv = { a: { 금속: n }, t: n }; c.hm = [{ s: 'ap', set: n, perm: true }, { s: 'dp', set: dp, perm: true }]; k++; }
     for (const P of [x.me, x.foe]) P.nextSoul.t += k; },

@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 import CUSTOM_OE, { AFTER_E } from './custom_oe.js';
 import CUSTOM_Q2 from './custom_q2.js';
 import CUSTOM_R2 from './custom_r2.js';
@@ -137,7 +138,7 @@ export const CUSTOM = {
   M00771: x => { const out = []; for (const a of x.A) { const b = x.B.find(u => u.slot === a.slot); if (!b) continue; const n = x.st(a, 'hp') + x.st(b, 'hp'); if (n >= x.foe.back.length) out.push(a, b); } x.kill(out); },
   M00775: x => { const n = x.hand(x.me).length - x.hand(x.foe).length; if (n > 0) x.dmg(x.B, n, 'HP'); },
   M00776: x => { const U = [...x.A, ...x.B]; x.add(U, all(u => U.filter(v => v.lv === u.lv).length)); },
-  M00777: x => { const a = x.A.find(u => x.eq(u, '장비')); if (a && x.A.length > x.B.length && x.B.length) { const top = x.B.reduce((m, u) => u.lv > m.lv ? u : m); x.dmg([top], x.st(a, 'ap'), 'HP'); } },
+  M00777: x => { const a = x.A[0]; if (a && x.A.length > x.B.length && x.B.length) { const top = x.B.reduce((m, u) => u.lv > m.lv ? u : m); x.dmg([top], x.st(a, 'ap'), 'HP'); } },
   M00782: x => { const n = x.mu(x.foe); x.vanish([...x.A, ...x.B].filter(u => u.lv <= n)); },
   M00793: x => x.add(x.A, { hp: x.empty(x.foe) }),
   M00801: x => x.add(x.B.filter(u => x.len(u) > x.raw(u, 'ap')), { hp: u => x.st(u, 'ap') - x.len(u) }),
@@ -338,7 +339,7 @@ export const CUSTOM = {
   M00644: x => { if (x.B.length < x.hand(x.me).filter(d => d.t === 'U').length) x.status([...x.A, ...x.B], '행동불능', 1); },
   M00703: x => x.toHand(x.B.filter(u => (x.eq(u, '장비') || x.eq(u, '야수')) && x.st(u, 'hp') > x.raw(u, 'ap')).slice(0, 1)),
   M00729: x => { const a = x.handEmpty(x.me), b = x.hand(x.me).length; x.status(x.B.filter(u => u.lv === a || u.lv === b), '행동불능', 1); },
-  M00748: x => { if (x.B.length) x.toFront(x.B.reduce((m, u) => x.st(u, 'hp') > x.st(m, 'hp') ? u : m)); },
+  M00748: x => { if (!x.B.length) return; const f = x.B[0], t = x.B.reduce((m, u) => x.st(u, 'hp') > x.st(m, 'hp') ? u : m); if (t === f) return; const F = x.foe.field, i = f.slot, L = F.filter(c => c && c !== t); L.splice(L.indexOf(f), 0, t); L.forEach((c, k) => { F[k] = c; c.slot = k; }); },   // 맨 앞 '유닛' 앞으로(원작)
   M00760: x => { const m = x.magics(x.foe)[0]; if (m) x.status([...x.A, ...x.B].filter(u => u.lv <= m.lv), '행동불능', 1); },
   M00788: x => x.status(x.B.filter(u => (u.kills || 0) % 2 === u.lv % 2), '행동불능', 1),
   M00808: x => { const n = x.handEmpty(x.foe); x.toHand(x.B.filter(u => u.lv === n)); },
@@ -558,7 +559,7 @@ export const CUSTOM = {
   M03031: x => { const L = x.A.filter(u => x.eq(u, '야수')), n = L.length; if (n) x.add(L, { dp: n, ap: 1, hp: 2 }); },
   M03083: x => { const L = x.A.filter(u => x.d(u).aff === '연합국'), e = x.B[0]; if (L[0] && e) x.hp([e], x.st(L[0], 'hp')); if (L[1]) { x.status([L[1]], '라이즈업', 3); x.add([L[1]], { ap: 3, hp: 3 }); } },
   M03094: x => { const n = x.A.filter(u => x.d(u).at === '대지').length + x.hand(x.me).filter(d => d.t === 'U' && d.at === '대지').length; const L = x.B.slice(0, n), lo = L.filter(u => x.raw(u, 'dp') <= 1), hi = L.filter(u => x.raw(u, 'dp') >= 2); x.phys(lo, 3); x.hp(hi, 4); },
-  M03116: x => { if (!x.A.some(u => x.d(u).race === '놀')) return; x.status(x.A.filter(u => x.d(u).race === '놀').slice(0, 2), '스피시즈', 3); const L = x.B.filter(u => x.skill(u) !== '일반공격').slice(0, 2); x.status(L, '추락', 3); x.status(L, '고갈', 3); },
+  M03116: x => { if (!x.A.some(u => x.d(u).race === '놀')) return; stN(x, x.A.filter(u => x.d(u).race === '놀'), 2, '스피시즈', 3); const L = x.B.filter(u => x.skill(u) !== '일반공격').slice(0, 2); x.status(L, '추락', 3); x.status(L, '고갈', 3); },
   M03145: x => { if (!x.pureSoul('숲')) return; const L = x.B.filter(u => x.eq(u, '장비') || x.eq(u, '마법') || x.eq(u, '만능')); const R = x.B.filter(u => x.eq(u, '야수') && !L.includes(u)); x.phys(L, 6); x.phys(R, 2); },
   M03167: x => { if (!x.pureSoul('물')) return; const E = x.B.filter(u => x.len(u) % 2 === 0), O = x.B.filter(u => x.len(u) % 2); for (const u of E) x.dmg([u], Math.ceil(x.len(u) / 2), ['dp', 'hp']); x.hp1(O, u => x.len(u)); },
   M03224: x => { const e = x.B[0]; if (!e || !x.pureSoul('암흑')) return; const n = x.magics(x.me).length, d = x.st(e, 'hp') - n; if (d > 0) { x.set([e], { hp: n }); x.hp([...x.A, ...x.B.slice(1)], d); } },
@@ -635,7 +636,7 @@ export const CUSTOM = {
   M01763: x => x.morph(x.A.filter(u => (u.kills || 0) >= u.lv), '핏로드'),
   M01782: x => x.morph(x.B.filter(u => u.lv <= 4 && x.raw(u, 'ap') + x.raw(u, 'dp') + x.st(u, 'hp') - u.lv >= 7), '데브'),
   M01785: x => { const d = x.discard(x.me, c => c.t === 'L'); if (d) x.morph([...x.A, ...x.B].filter(u => x.len(u) === x.nlen(d)), '마그마애쉬'); },
-  M01801: x => { const a = x.A[0], b = x.A[1]; if (a && b) x.morph(x.B.filter(u => u.lv === a.lv + b.lv), x.d(a).n); },
+  M01801: x => { const a = x.A[0], b = x.A[1]; if (a && b) for (const u of x.B.filter(u => u.lv === a.lv + b.lv)) x.cloneOn(u, a); },
   M01798: x => { const L = x.A.filter(u => x.d(u).race === '골렘'); if (!L.length) return; x.add(L, { dp: 3 }); x.make('매지션독', 'empty', L.length, false, x.foe.i); },
   M01649: x => { const n = x.back(x.me, '화룡의도시'); if (!n) return; x.morph(x.A.slice(0, n), '야크트'); x.swapLand(x.me, '화룡의도시', '피흐르는산'); },
   M01655: x => { const a = x.A.find(u => x.eq(u, '야수')); if (a) x.morph(x.B.filter(u => x.eq(u, '장비')), x.d(a).n); },

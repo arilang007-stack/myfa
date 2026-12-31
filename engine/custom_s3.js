@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 // S3조: 남은 마법 2차 구현. custom_w.js와 같은 형식(x = effects.js customApi). 직접 정의 상태는 statuses, 직접 정의 기술은 skills
 const P = {};
 // 카드 글에 '화염공격기술부여'라고 적힌 아이템 / '매직랜드'라고 적힌 지형 (cards_full.csv)
@@ -121,7 +122,7 @@ P.M01750 = x => { const m = x.magics(x.foe)[0]; if (!m) return; const n = x.me.g
 // 알리바이
 P.M01775 = {
   activated: x => x.status(x.A.slice(0, 1), '정예', 3),
-  statuses: { 정예: { on: x => { const u = x.self, s = x.state; if (s.val == null) s.val = Math.min(10, Math.max(0, ...Object.values(x.me.soul.a))); const n = s.val; if (!n) return; smod(u, 'ap', n); smod(u, 'hp', n); const k = cost(x, u), g = Math.min(n, 10 - u.lv); if (g <= 0) return; k.t += g; lvTurn(u, u.lv + g); x.soulTurn(u, k); } } },
+  statuses: { 정예: { on: x => { const u = x.self, s = x.state; if (s.val == null) s.val = Math.min(10, Math.max(0, ...Object.values(x.me.soul.a))); const n = s.val; if (!n) return; smod(u, 'ap', n); smod(u, 'hp', n); const k = cost(x, u), g = Math.min(n, 10 - u.lv); if (g <= 0) return; k.t += g; lvTurn(u, u.lv + g); x.soulTurn(u, k); if (!x.d(u).at || ['없음', '무'].includes(x.d(u).at)) { u.updBack ??= u.upd || 0; u.upd = (u.upd || 0) + g; } } } },
 };
 // 선전포고
 P.M01800 = {
@@ -162,7 +163,7 @@ const giveCoin = n => ({ on_destroy: x => { const t = x.A.find(u => u !== x.self
 P.M01885 = { activated: x => { const u = x.A[0]; if (u) x.grantOwn([u], u.lv <= 3 ? '중급코인양도' : '상급코인양도', false); }, skills: { 중급코인양도: giveCoin(2), 상급코인양도: giveCoin(3) } };
 // 색다른친구
 P.M01930 = {
-  activated: x => { if (x.A.length && x.A.every(u => x.d(u).at === '숲')) x.status(x.A.slice(0, 2), '우정', 2); },
+  activated: x => { if (x.A.length && x.A.every(u => x.d(u).at === '숲')) stN(x, x.A, 2, '우정', 2); },
   statuses: { 우정: { on: x => { const u = x.self, n = [...x.A, ...x.B].filter(v => v !== u && x.kind(v) !== x.kind(u)).length; smod(u, 'ap', n); smod(u, 'hp', n); } } },
 };
 // 댄스강습소
@@ -570,7 +571,7 @@ P.M03118 = {
 };
 // 폭풍의마법
 P.M03129 = {
-  activated: x => { const L = x.A.filter(u => x.d(u).aff === '위자드').slice(0, 2); x.addOwn(L, '주문제압'); x.addOwn(L, '주문압도'); x.status(x.B.slice(0, 2), '마법화', 3);
+  activated: x => { const L = x.A.filter(u => x.d(u).aff === '위자드').slice(0, 2); x.addOwn(L, '주문제압'); x.addOwn(L, '주문압도'); stN(x, x.B, 2, '마법화', 3);
     const c = ht(x, x.me, 'M').find(c => x.card(c).n === '아이스스피어');
     if (c) relevel(x, c, Math.max(1, lv(x, c) - 2)); else { const i = x.me.grave.findLastIndex(c => x.card(c).n === '아이스스피어'), at = x.me.hand.findIndex(c => !c); if (i >= 0 && at >= 0) x.setHand(x.me, at, x.me.grave.splice(i, 1)[0]); } },
   skills: {
@@ -581,7 +582,7 @@ P.M03129 = {
 // 호쾌한일격
 P.M03136 = {
   activated: x => { const h = x.A.find(u => x.d(u).aff === '헬시리온'); if (h) { const s = h.soulOv || cost(x, h), at = x.d(h).at; h.soulOv = { a: { ...s.a, [at]: (s.a[at] || 0) + 1 }, t: s.t + 1 }; }
-    x.status(x.A.slice(0, 3), '용맹', 3); const c = ht(x, x.me, 'M').find(c => x.card(c).n === '예상밖의습격'); if (c && lv(x, c) > 2) relevel(x, c, lv(x, c) - 1); },
+    stN(x, x.A, 3, '용맹', 3); const c = ht(x, x.me, 'M').find(c => x.card(c).n === '예상밖의습격'); if (c && lv(x, c) > 2) relevel(x, c, lv(x, c) - 1); },
   statuses: { 용맹: P.M02402.statuses.용맹 },
 };
 // 괴수의위압
@@ -615,11 +616,11 @@ const erodeSk = { on_attack: x => { if (x.ap >= 1 && x.live(x.self)) x.addT([x.s
 const gremia = x => x.A.filter(u => x.d(u).aff === '그레미어').length;
 const darkCard = ['그림자연주', '어둠의침식'];
 P.M03149 = {
-  activated: x => { const n = gremia(x); if (!n) return; x.status(x.B.slice(0, n), ERODE, 3); const bonus = graveTake(x, darkCard) ? 1 : 0; stepHp(x, [...x.A, ...x.B].filter(u => x.d(u).at === '암흑').length + bonus); },
+  activated: x => { const n = gremia(x); if (!n) return; stN(x, x.B, n, ERODE, 3); const bonus = graveTake(x, darkCard) ? 1 : 0; stepHp(x, [...x.A, ...x.B].filter(u => x.d(u).at === '암흑').length + bonus); },
   statuses: { [ERODE]: erode }, skills: { [ERODE]: erodeSk },
 };
 P.M03150 = {
-  activated: x => { let n = gremia(x); if (!n) return; let t = 2; if (graveTake(x, darkCard)) { n++; t++; } x.status(x.B.slice(0, n), ERODE, t); },
+  activated: x => { let n = gremia(x); if (!n) return; let t = 2; if (graveTake(x, darkCard)) { n++; t++; } stN(x, x.B, n, ERODE, t); },
   statuses: { [ERODE]: erode }, skills: { [ERODE]: erodeSk },
 };
 // 가면의그림자
@@ -679,7 +680,7 @@ P.M03278 = {
 };
 // 검은재의날개
 P.M03281 = {
-  activated: x => { const U = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!U.length || !U.every(d => bisl(d.aff))) return; x.status(x.B.slice(0, 3), '화염', 3); x.foe.grave.push(newCard(x, 'L00008')); },
+  activated: x => { const U = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)]; if (!U.length || !U.every(d => bisl(d.aff))) return; stN(x, x.B, 3, '화염', 3); x.foe.grave.push(newCard(x, 'L00008')); },
   statuses: { 화염: { on: x => { const n = Math.ceil((x.state.left + 1) / 2); for (const k of KS) smod(x.self, k, -n); }, end: x => { const u = x.self; if (x.live(u)) x.addT([u], Object.fromEntries(KS.map(k => [k, -Math.floor(x.st(u, k) / 2)])), 'permanent'); } } },
 };
 // 전리품분배
@@ -708,7 +709,7 @@ P.M03377 = {
 // 눈물
 P.M03378 = {
   activated: x => { const blat = d => d.aff === '블라토브', U = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)];
-    const n = x.A.filter(u => blat(x.d(u))).length + (U.length && U.every(blat) ? 1 : 0); x.status(x.B.slice(0, n), '타임디버프', 2);
+    const n = x.A.filter(u => blat(x.d(u))).length + (U.length && U.every(blat) ? 1 : 0); stN(x, x.B, n, '타임디버프', 2);
     const t = x.turn % 10; if (t >= 7) x.S.turnAdd = (x.S.turnAdd || 0) - 2; else if (t <= 3) x.S.turnAdd = (x.S.turnAdd || 0) + 2; },
   statuses: { 타임디버프: { on: x => { const n = Math.ceil((x.turn % 10) / 2); smod(x.self, 'ap', -n); smod(x.self, 'hp', -n); } } },
 };

@@ -70,7 +70,7 @@ const emptyHand = P => P.hand.findIndex(c => !c);
 // 유닛의 특수능력(기술)을 떠 두기/씌우기
 const skillOfUnit = u => ({ gsk: u.gsk ? { ...u.gsk } : null, sc: u.skillCard || u.card.id });
 const skillOfCard = c => ({ gsk: c.gsk ? { ...c.gsk } : null, sc: c.skillCard || c.id });
-const putSkill = (u, s) => { u.gsk = s.gsk ? { ...s.gsk } : null; if (s.sc === u.card.id) delete u.skillCard; else u.skillCard = s.sc; delete u.sealed; };
+const putSkill = (u, s) => { u.gsk = s.gsk ? { ...s.gsk } : null; if (s.sc === u.card.id) delete u.skillCard; else u.skillCard = s.sc; delete u.sealed; if (u.item) u.skOff = u.item.k; };   // 장착한 아이템의 기술도 덮어씀(원작)
 const putCardSkill = (c, s) => { if (s.gsk) c.gsk = { ...s.gsk }; else delete c.gsk; if (s.sc === c.id) delete c.skillCard; else c.skillCard = s.sc; };
 // 유닛의 영구 AP/DP/HP(기본값·기호)
 const bodyOfUnit = u => ({ base: { ...u.base }, sym: { ...u.sym } });
@@ -174,8 +174,8 @@ const swapHandField = (x, c, u) => {
 M.M01328 = x => { const c = hu(x, x.me).find(c => cd(x, c).at === '암흑'); if (!c) return; const u = x.B.find(v => x.len(v) === nlen(x, c)); if (u) swapHandField(x, c, u); };
 M.M01473 = x => { const c = hu(x, x.me)[0], u = x.B.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (c && u) swapHandField(x, c, u); };
 M.M01377 = x => {
-  const c = hu(x, x.foe)[0]; if (!c) return; const s = skillOfCard(c);
-  for (const u of x.A) { putSkill(u, s); if (u.item) u.item.skillCard = s.sc; }
+  const c = hu(x, x.foe)[0], s = c && skillOfCard(c);   // 적 핸드에 유닛이 없어도 AP는 오름(원작)
+  if (c) for (const u of x.A) { putSkill(u, s); if (u.item) u.item.skillCard = s.sc; }
   x.addT(x.A, { ap: 1 }, 'n_turns:1');                          // 기간이 안 적힌 증감 = 그 턴만(12-22 확정)
 };
 M.M01475 = x => { const c = hu(x, x.me)[0]; if (!c) return; const s = skillOfCard(c); for (const u of x.A.filter(u => x.skill(u) === '일반공격')) putSkill(u, s); };
@@ -187,7 +187,7 @@ M.M01434 = x => {
   for(const u of [...x.A,...x.B]){
     const d=x.d(u);
     if(skip(d,u.lv))continue;
-    const up=x.up(u),col=x.colored(u);
+    const up=x.up(u),col=Math.max(0,u.lv-up);   // NCS도 유소울 쪽으로 셈(원작)
     u.soulOv=cost(d,u.lv,up);
     u.upd=(u.upd||0)+col-up;
     delete u.soulBack;delete u.neutralAdd;
@@ -858,7 +858,7 @@ M.M01466 = x => {
   const L = x.B.filter(u => Math.abs(u.lv - a.lv) === 1);
   x.kill(L);
   if (!['스렌', '계약의복수자', '에린', '플레임댄서'].includes(x.d(a).n)) return;
-  for (const u of L) {
+  for (const u of L.reverse()) {   // 뒤에서부터 핸드로(원작)
     const i = x.foe.grave.indexOf(u.card); if (x.live(u) || i < 0) continue;
     const c = x.foe.grave[i];
     if (x.addHand(x.me, { ...c, costOv: { a: {}, t: x.d(u).cost?.t ?? u.lv } })) x.foe.grave.splice(i, 1);

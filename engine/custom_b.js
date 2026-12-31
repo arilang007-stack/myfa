@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 import { mostOf } from './most.js';
 import { symNow } from './custom_d.js';
 // B조: 카드 생성·교체 마법. engine/custom.js CUSTOM에 병합해서 쓴다. x = effects.js customApi
@@ -193,7 +194,7 @@ const CARDS = {
     const lv = x.srcLv() - 1; if (lv >= 1 && fieldOf(x.me).some(u => ['시온', '시엔'].includes(x.d(u).n))) regen(x, 'M02658', lv); },
   M02677: x => { const L = x.me.hand.filter(c => c && x.card(c).aff === '오나라').slice(0, 2); if (L.length < 2) return; const units = L.filter(c => x.card(c).t === 'U').length, to = x.idOf('곤륜', 'L');
     for (const c of L) x.setHand(x.me, x.me.hand.indexOf(c), { id: to, k: x.S.uid++, made: true });
-    const e = hi(x.B); if (!e) return; const u = born(x, e.card.id, 'last'); if (!u) return; u.affOv = '오나라'; keep(x, [u], { ap: units, hp: L.length - units }); },
+    const e = hi(x.B); if (!e) return; const u = x.clone(e, x.me, 99); if (!u) return; u.affOv = '오나라'; keep(x, [u], { ap: units, hp: L.length - units }); },
   M02686: x => { const n = x.A.filter(u => u.lv <= 2 && x.d(u).at === '숲').length; if (n) x.dmg(x.B.slice(0, 3), n, 'DP→HP'); if (cut(x, x.me, d => d.n === '거대화', 1)) x.make('그로잉사이즈', 'next', 1); },
   M02694: x => { const a = x.A[0]; if (!a) return; const n = x.A.length + x.B.length, bonus = ['데스핸드', '다크핸드'].includes(x.d(a).n), at = a.slot;
     x.morphTo(a, idU(x, '제피엘의손')); const u = x.me.field[at]; setBase(u, { ap: n, hp: n }); if (bonus) keep(x, [u], { ap: 1, dp: 1, hp: 1 }); },
@@ -350,7 +351,7 @@ const CARDS = {
     cut(x, x.me, d => d.t === 'U' && d.at === '암흑', need); x.addHand(x.me, { id: 'M03370', k: x.S.uid++, made: true }); },
   M03373: x => { const a = x.A[0], e = x.B[0]; if (a && e && a.lv === e.lv) { x.me.nextSoul.a.불 = (x.me.nextSoul.a.불 || 0) + 4; x.me.nextSoul.t += 4; } else regen(x, 'M03373', x.srcLv()); },
   M03375: x => { if (x.A.filter(u => x.d(u).race === '슬라임').length < 2) return; const e = hi(x.B, u => x.d(u).dp || 0); if (!e) return; e.raceOv = '슬라임';
-    const u = born(x, e.card.id, 'last'); if (u) u.raceOv = '슬라임'; x.status(x.A.filter(v => x.d(v).race === '슬라임').slice(0, 2), '하급저주', 2); },
+    const u = born(x, e.card.id, 'last'); if (u) u.raceOv = '슬라임'; stN(x, x.A.filter(v => x.d(v).race === '슬라임'), 2, '하급저주', 2); },
   M03376: x => { const [a, b] = x.A; if (!a || !b) return;
     if (x.d(a).n === x.d(b).n) { const item = b.item?.id, v = { ap: x.st(b, 'ap') + 1, hp: x.st(b, 'hp') + 1, dp: x.raw(b, 'dp') }; const u = born(x, b.card.id, 'last'); if (!u) return; if (item) x.equip(u, item);
       keep(x, [u], { ap: v.ap - x.st(u, 'ap'), hp: v.hp - x.st(u, 'hp') }); return; }

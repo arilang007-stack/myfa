@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 import { mostOf } from './most.js';
 import { putSk, skOf } from './custom_o2.js';
 // W조: 남은 마법 + 핸드 카드·지형·그 턴 코인 저장 기능. customApi(x) 사용
@@ -75,7 +76,7 @@ Object.assign(M, {
   M01304: x => { const m = x.magics(x.foe)[0];
     if (m) { const n = x.card(m.card).lv || 0; x.kill([m]); coinT(x, x.B.slice(0, n), (o, k) => (k === 'hp' ? { op: '-', per: 1, n: 1 } : undefined)); }
     else x.add(x.A.slice(0, x.B.length), { ap: -1 }); },
-  M01326: x => { const H = hu(x, x.me).slice(0, 2); for (const c of H) hst(c, '데스', 2); x.status(x.B.slice(0, H.length), '데스', 2); },
+  M01326: x => { const H = hu(x, x.me).slice(0, 2); for (const c of H) hst(c, '데스', 2); stN(x, x.B, H.length, '데스', 2); },
   M01334: x => { const pg = d => d.race === '펭귄'; for (const c of hu(x, x.me).filter(c => pg(x.card(c)))) hst(c, '하급행운', 3); x.status(x.A.filter(u => pg(x.d(u))), '하급행운', 3); },
   M01342: x => { for (const c of ht(x, x.foe, 'L')) c.lpOv = 2; },
   M01360: x => { for (let i = 0; i < x.me.field.length; i++) { const a = x.me.field[i], b = x.foe.field[i]; if (a && b && a.lv === b.lv) x.vanish([b]); }
@@ -162,7 +163,7 @@ Object.assign(M, {
     if ((x.me.soul.a.숲 || 0) >= 1 && x.srcLv() > 1) { const old = new Set(x.me.field); x.make(selfId(x), 'empty', 1, true); for (const o of x.me.field) if (o && !old.has(o)) { const c = x.cardAt(selfId(x), x.srcLv() - 1); o.card = c; o.lv = c.lvOv ?? o.lv; } } },
   M02603: x => { const U = [...hu(x, x.me).map(c => x.card(c)), ...x.A.map(x.d)]; if (!U.length || !U.every(d => d.aff === '네크로멘서')) return;
     const k = x.burn(x.me, () => true, 10), t = x.B.at(-1); if (!k || !t) return; const l = t.lv; x.hp([t], k); if (!x.live(t)) { const id = x.idOf('네크로멘서', 'U'); for (let i = 0; i < l; i++) x.me.grave.push({ id, k: x.S.uid++, made: true }); } },
-  M02630: { activated: x => { const c = hu(x, x.me).find(c => x.card(c).at === '암흑'); if (!c) return; const n = x.nlen(x.card(c)); x.add(x.A, { hp: n }); const s = skillOf(x, c); if (s !== '일반공격') x.grant(x.A, s); else x.grantOwn(x.A, '일반공격', true, 1); },
+  M02630: { activated: x => { const c = hu(x, x.me).find(c => x.card(c).at === '암흑'); if (!c) return; const n = x.nlen(x.card(c)); x.add(x.A, { hp: n }); const s = skillOf(x, c); if (s !== '일반공격') { const g0 = x.A.map(u => u.gsk); x.grant(x.A, s); x.A.forEach((u, i) => { if (u.gsk === g0[i]) putSk(u, { gsk: c.gsk || null, sc: c.id, xsk: [], sealed: false }); }); } else x.grantOwn(x.A, '일반공격', true, 1); },
     on_discard: x => { const id = x.idOf('묘지', 'L'); for (const P of [x.me, x.foe]) for (let i = 0; i < 5; i++) P.grave.push({ id, k: x.S.uid++, made: true }); } },
   M02631: { activated: x => { const n = x.B.length + Math.floor(x.A.filter(u => /화염|광분/.test(x.skill(u))).length / 2); x.dmg(x.B, n, 'DP→HP'); },
     on_discard: x => x.add(x.A.filter(u => x.d(u).at === '불'), { dp: 1 }) },

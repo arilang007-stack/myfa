@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 // S3a 점검 수정(마법). custom.js 맨 뒤에 덮어씀: 객체는 적힌 칸(activated·statuses·skills)만 바뀐다. 다른 파일 import 없음
 const sum = a => a.reduce((n, v) => n + v, 0);
 const hc = Q => Q.hand.filter(Boolean);
@@ -41,8 +42,8 @@ P.M02671 = { activated: x => { for (const u of x.B.filter(u => u.lv >= 3)) x.sta
 const gremia = x => x.A.filter(u => x.d(u).aff === '그레미어').length;
 const darkCard = ['그림자연주', '어둠의침식'];
 const stepHp = (x, n) => { for (const u of x.B) { if (n <= 0) break; const k = Math.min(n, x.st(u, 'hp')); if (k > 0) { x.hp([u], k); n -= k; } } };
-P.M03149 = { activated: x => { const n = gremia(x); if (!n) return; x.status(x.B.slice(0, n), '어둠의침식', 3); const bonus = graveTake(x, darkCard) ? 1 : 0; stepHp(x, [...x.A, ...x.B].filter(u => (u.atOv || x.d(u).at) === '암흑').length + bonus); } };
-P.M03150 = { activated: x => { let n = gremia(x); if (!n) return; let t = 2; if (graveTake(x, darkCard)) { n++; t++; } x.status(x.B.slice(0, n), '어둠의침식', t); } };
+P.M03149 = { activated: x => { const n = gremia(x); if (!n) return; stN(x, x.B, n, '어둠의침식', 3); const bonus = graveTake(x, darkCard) ? 1 : 0; stepHp(x, [...x.A, ...x.B].filter(u => (u.atOv || x.d(u).at) === '암흑').length + bonus); } };
+P.M03150 = { activated: x => { let n = gremia(x); if (!n) return; let t = 2; if (graveTake(x, darkCard)) { n++; t++; } stN(x, x.B, n, '어둠의침식', t); } };
 
 // 속박의결계·꼭두각시술: 소각장 마법을 셀 때 자신 제외
 P.M02295 = { activated: x => { const t = x.B[0], isM = d => d.t === 'M'; if (!t || others(x).filter(c => isM(x.card(c))).length < t.lv) return; burnOther(x, isM, t.lv); x.status([t], '속박', 1); } };

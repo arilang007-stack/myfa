@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 import { skOf, putSk } from './custom_o2.js';
 import { mostOf } from './most.js';
 // M4 점검 수정분: custom.js에 덮어씀
@@ -109,7 +110,7 @@ FIX.M03311 = x => { const g = x.A.filter(u => x.d(u).race === '고블린'); if (
 // M03314: "이동시키고 아군 필드 유닛 1,2" → 이동한 뒤의 필드 기준
 FIX.M03314 = x => { const n = new Set([...x.A.map(u => x.d(u)), ...x.me.hand.filter(Boolean).map(c => x.card(c))].filter(d => d.t === 'U' && d.aff === '칭고르').map(d => d.race)).size;
   const c = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).aff === '칭고르'); if (c) putLast(x, c);
-  if (n) x.status(x.me.field.filter(u => u && u.kind === 'U').slice(0, 2), '클랜', n); };
+  if (n) stN(x, x.me.field.filter(u => u && u.kind === 'U'), 2, '클랜', n); };
 // M03371: 기술이 둘인 유닛도 '이미 저주공격'
 FIX.M03371 = x => { const already = x.A.filter(u => hasSk(x, u, '저주공격')), g = x.skillEntry('저주공격'), all = [...x.A, ...x.B];
   for (const u of all) if (x.live(u)) { x.grant([u], '저주공격'); if (u.gsk?.name === '저주공격') u.gsk.left = Infinity; if (u.sealed === 'perm') u.sealed = false; }

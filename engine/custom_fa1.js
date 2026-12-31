@@ -1,3 +1,4 @@
+import { stN } from './stn.js';
 // A1 점검 수정분. custom.js 맨 뒤에 덮어씀(typeof v === 'function' ? v : {...CUSTOM[k], ...v}).
 // rows(기존 행) = 실행 행 바로잡기(engine.patch의 initCards가 적용, effects.json 파일은 그대로). 여러 번 적용해도 같음.
 const set = (rows, pick, to) => rows.map(r => (pick(r) ? to(r) : r));
@@ -51,7 +52,7 @@ const soldiers = x => x.A.filter(u => aff(x, u) === '솔져' || aff(x, u) === '�
 FIX.M02915 = { activated: x => { const L = soldiers(x); for (const s of ['데스', '광폭화', '하급강화']) x.status(L, s, 3); } };
 FIX.M01910 = { activated: x => { const L = soldiers(x); for (const s of ['광폭화', '데스']) x.status(L, s, 3); } };
 FIX.M03087 = { activated: x => {
-  x.status(x.A.filter(u => aff(x, u) === '크록스교국').slice(0, 2), '중급강화', 2);
+  stN(x, x.A.filter(u => aff(x, u) === '크록스교국'), 2, '중급강화', 2);
   const n = x.A.filter(u => u.st?.length).length; if (n) x.add(x.B, { ap: -n, hp: -n });
 } };
 const count = (x, f) => x.A.filter(f).length;

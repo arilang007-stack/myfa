@@ -1,3 +1,4 @@
+import { putSk } from './custom_o2.js';
 // G조: 피해·능력치·상태·이동 마법. 공용 함수는 이 파일 안(import 없음)
 const S3 = ['ap', 'dp', 'hp'];
 const all = (v, k = S3) => Object.fromEntries(k.map(s => [s, v]));
@@ -352,7 +353,7 @@ export default {
   M00842: x => { const e = x.B[0]; if (!e) return; const sk = x.skill(e); if (sk === '일반공격') return; const g = skillObj(x, e, sk); if (g) for (const c of hU(x, x.me)) c.gsk = { ...g }; },
   M00846: x => { const e = x.B.find(u => u.item && x.ilv(u) % 2 === u.lv % 2); if (!e) return; const a = x.A[0], it = e.item; x.kill([e]); if (a && !a.item && !x.live(e)) x.regive(it, [a]); },
   M00847: x => { const L = x.me.hand; let n = 0; for (let i = 0; i + 1 < L.length; i++) { if (!L[i] || !L[i + 1] || x.len(L[i + 1]) !== x.len(L[i]) + 1) break; n = i + 2; } if (n) { add(x, x.A, { ap: n }); add(x, x.B, { dp: -n }); } },
-  M00848: x => { const L = [...x.A, ...x.B].map(u => [u, x.coins(u)]); for (const [u, n] of L) if (n === 1 || n === 2) x.coinSet([u], 0); else if (n === 3 || n === 4) x.coinSet([u], 5); },
+  M00848: x => { const L = [...x.A, ...x.B].map(u => [u, x.coins(u)]); for (const [u, n] of L) if (n === 1 || n === 2) x.coinSet([u], 0); else if (n >= 3) x.coinSet([u], 5); },
   M00849: x => { const T = x.B.filter(u => tri(x, u)), I = x.B.filter(u => inv(x, u)), v = new Map(x.B.map(u => [u, [x.st(u, 'ap'), x.st(u, 'hp')]])); set(x, T, Object.fromEntries(S3.map(k => [k, u => x.part(u, k, 3, Math.floor)]))); set(x, I, { ap: u => v.get(u)[1], hp: u => v.get(u)[0] }); },
   M00853: x => { const n = hc(x.foe).length; for (const u of x.B.slice(0, x.handEmpty(x.foe))) sym(x, [u], ['ap'], '★', n); },
   M00854: x => { for (const u of x.B) rate(x, [u], -0.05 * x.coins(u)); for (const u of x.A) rate(x, [u], 0.05 * x.coins(u)); },
@@ -373,7 +374,7 @@ export default {
 
   M00654: x => { const L = hU(x, x.foe).filter(c => (x.card(c).sk || '일반공격') !== '일반공격'), e = x.A[0] || x.B[0]; if (!L.length || !e) return; const g = skillObj(x, e, '자폭공격'); if (g) for (const c of L) c.gsk = { ...g }; },
   M00908: x => { const L = x.A.filter(u => x.d(u).race === '스켈톤'); set(x, L, { ap: 7, dp: 2, hp: 6 }); sym(x, L, ['dp'], '▼', 2); },
-  M00914: x => { const c = hU(x, x.me)[0]; if (!c || !x.A.length) return; const sk = x.card(c).sk || '일반공격', g = skillObj(x, x.A[0], '일반공격'); x.grant(x.A.slice(0, 2), sk); if (g) c.gsk = g; },
+  M00914: x => { const c = hU(x, x.me)[0]; if (!c || !x.A.length) return; const sk = x.card(c).sk || '일반공격', g = skillObj(x, x.A[0], '일반공격'); { const L = x.A.slice(0, 2), g0 = L.map(u => u.gsk); x.grant(L, sk); L.forEach((u, i) => { if (sk !== '일반공격' && u.gsk === g0[i]) putSk(u, { gsk: c.gsk || null, sc: c.id, xsk: [], sealed: false }); }); } if (g) c.gsk = g; },
   M00917: x => x.grant([...x.A, ...x.B], '솔생성'),
   M00918: x => { const e = x.B.at(-1); if (!e) return; const n = x.st(e, 'ap'); apPool(x, x.B.slice(0, -1), n); set(x, [e], { ap: 0 }); },
   M00920: x => { const n = sum(x.B, u => u.kills || 0), L = x.B.filter(u => x.raw(u, 'dp') > n); x.kill(L); for (const u of B(x)) u.kills = 0; },
@@ -385,7 +386,7 @@ export default {
   M00935: x => { const c = hand1(x, x.me, d => d.t === 'U' && d.race === '펭귄'), i = lastSlot(x.foe); if (!c || i < 0) return; const n = x.len(c); unhand(x.me, c); x.make(x.card(c).n, 'last', 1, false, x.foe.i, c.id); const u = x.foe.field[i]; if (u) stun(x, [u]); add(x, B(x), { dp: -n }); const k = B(x).filter(u => x.d(u).race === '펭귄').length; if (k) add(x, B(x), { hp: -k }); },
   M00937: x => { for (const u of x.B.filter(u => x.st(u, 'hp') <= 6 && tri(x, u))) set(x, [u], { ap: x.st(u, 'hp'), hp: x.st(u, 'ap') }); },
   M00943: x => { const n = x.A.length + x.B.length; if (n % 2) rate(x, x.A, 0.5); else rate(x, x.B, -0.5); },
-  M00945: x => { const n = sum(x.A, u => u.lv); x.pool(x.B, n); for (const u of x.A) setLv(u, 1); },
+  M00945: x => { const n = sum(x.A, u => u.lv); x.pool(x.B, n); for (const u of x.A) { setLv(u, 1); if (!x.d(u).at || ['없음', '무'].includes(x.d(u).at)) { u.upd = (u.upd || 0) - x.up(u); u.upNcs = true; } } },
   M00949: x => { const n = x.B.length * 2; if (x.A[0]) add(x, [x.A[0]], { ap: n, hp: n }); x.hp(x.B, 2); gmaster(x, '불'); },
   M00951: x => { const n = u => Math.max(x.len(u), 6 - x.len(u)), P = x.B.map(u => [u, x.st(u, 'ap')]); add(x, x.B, { ap: u => -n(u) }); for (const [u, a] of P) { const d = a - Math.max(0, x.st(u, 'ap')); if (d > 0) add(x, [u], { dp: -Math.ceil(d / 2) }); } gmaster(x, '숲'); },
   M00952: x => { const P = [0, 1].filter(i => x.A[i] && x.B[i]).map(i => [x.B[i], x.st(x.A[i], 'ap')]); for (const [e, n] of P) x.hp([e], n); gmaster(x, '금속'); },

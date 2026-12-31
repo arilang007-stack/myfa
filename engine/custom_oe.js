@@ -1,5 +1,5 @@
 // 12-25 원작 클라이언트와 자동 대조해서 다르게 나온 인첸트를 원작대로 고친 것. x.me = 인첸트가 놓인 필드의 주인
-import { sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs } from './custom_o2.js';
+import { cardNum, sum, room, end, top, lowU, minH, handU, cd, lvH, setH, gainH, lessH, newCard, takeOut, gone, toss, self, die, stop, turnGain, addSoul, permM, stLater, symOf, atkSk, defSk, handBase, plain, topSwap, lvDown, paintDown, DH, alive2, ncs } from './custom_o2.js';
 import { gradeOf } from './custom_gr2.js';
 import { mostOf } from './most.js';
 const E = {}, AFTER = {};
@@ -143,4 +143,10 @@ E.E00394 = x => { const u = x.su; if (u && x.me.ench[0]?.length) x.become(u, 'U0
 E.E00499 = x => { const c = sc(x), h = x.hands(x.me)[0]; if (c?.kind !== 'M' || cd(x, c.card).at !== '암흑' || !h) return; const n = Math.ceil(lvH(x, h) / 2) + keep(x); toss(x, x.me, h); while (room(x, x.me)) { const t = x.putAt(x.me, end(x.me), 'U03831', { stun: true }); if (!t) break; base(t, { ap: n, hp: n }); } x.me.field[c.slot] = null; x.me.grave.push(c.card); };   // 마법은 마지막에 소각장으로
 E.E00549 = x => { const c = sc(x); if (c?.kind !== 'M' || cd(x, c.card).at !== '금속') return; x.me.field[c.slot] = null; x.me.grave.push(c.card); for (let i = 0; i < 2 && room(x, x.me); i++) { const t = x.putAt(x.me, end(x.me), 'U00142'); if (t) x.equip(t, 'I00975'); } const j = x.me.back.findIndex(l => x.card(l).at === '금속'); if (j >= 0) landTo(x, x.me, j, 'L00025'); };
 E.E00555 = x => { const u = x.su; if (!u || x.d(u).aff !== '네크로멘서') return; const n = Math.ceil(u.lv / 2); for (let i = 0; i < n; i++) x.me.grave.push(newCard(x, 'U00003')); if (!room(x, x.me)) return; const h = handU(x, x.me).find(h => lvH(x, h) <= n); if (h) { x.takeHand(x.me, h); x.putAt(x.me, end(x.me), h); } };   // 핸드 유닛은 소속을 가리지 않고 한 장만
+const LIV = ['U04920', 'U04310', 'U03725', 'U03500', 'U03480', 'U03036', 'U02878', 'U02763', 'U02647', 'U02598', 'U02498', 'U02248', 'U01702', 'U01513', 'U01463', 'U01065', 'U00824', 'U00726', 'U00630', 'U00346', 'U00144', 'U00061', 'U00059', 'U03087'];
+E.E00269 = x => {   // 아이템 레벨만큼(빈칸까지) 정해진 식으로 골라 슬롯 유닛 뒤에 소환(원작)
+  const u = x.su, Q = x.side, O = x.S.players[1 - Q.i]; if (!u?.item || u.acted) return; const n = Math.min(x.ilv(u), room(x, Q)); if (room(x, Q) <= 0) return;
+  x.breakItem(u);
+  for (let i = 0; i < n; i++) { const c = Q.field.filter(Boolean)[i], b = O.back.length, k = (c ? cardNum(x, c.card) : -1) + O.field.filter(Boolean).length + b * 4 + Q.soul.t + i * n; x.putAt(Q, u.slot + 1, LIV[((k % 24) + 24) % 24]); }
+};
 export default E;
