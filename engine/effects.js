@@ -539,10 +539,10 @@ export function customApi(S, H, owner, dur, ctx = {}) {
       if (o.stun) n.acted = true; synergy(S, null); return n;
     },
     // u 자리를 from과 똑같은 유닛(상태·능력치까지)으로 교체. inherit: from의 아이템은 버리고 u의 아이템을 이어받음, 아니면 from의 아이템까지 복사
-    cloneOn: (u, from, inherit) => {
+    cloneOn: (u, from, inherit, fresh) => {   // fresh = 방금 새로 만든 카드 위에 복사(바뀐 카드가 소각장에 가지 않음)
       if (!live(u) || !from) return null; const P = S.players[u.owner], at = u.slot, it = u.item, C0 = { ...from, mods: (from.mods || []).map(m => ({ ...m })) }, fi = from.item;
       if (inherit) u.item = null;
-      if (u.card.id !== from.card.id) H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u && u.card.id !== from.card.id) { if (inherit) u.item = it; return null; }
+      if (u.card.id !== from.card.id) H.transform(u, from.card.id, { since: born0 }); else if (!fresh) P.grave.push({ ...u.card }); const n = P.field[at]; if (!n || n === u && u.card.id !== from.card.id) { if (inherit) u.item = it; return null; }
       if (n.item && !inherit && S.striking) P.grave.push(n.item);
       copyUnit(C0, n); n.card = { ...from.card, k: S.uid++, made: true }; n.item = null;
       if (fi && inherit) { n.mods = it ? n.mods.filter(m => m.src !== fi.id) : n.mods.map(m => (m.src !== fi.id ? m : { ...m, src: undefined, until: 'turn' })); if (n.gsk?.src === fi.id) n.gsk = null; }

@@ -716,7 +716,7 @@ full('07976', {
   defPre: x => {
     const t = x.A.find(u => u !== x.self && !u.acted); if (!t) return;   // 자신 뒤가 아니라 맨 앞에서부터 행동가능한 첫 유닛
     const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
-    const same = t.card.id === x.self.card.id, old = { ...t.card }; x.cloneOn(t, x.self); const n = x.me.field[slot]; if (!n || n === t && !same) return; if (same) x.me.grave.push(old);   // 자신을 상태·아이템까지 복사(원작)
+    const same = t.card.id === x.self.card.id; x.cloneOn(t, x.self); const n = x.me.field[slot]; if (!n || n === t && !same) return;   // 자신을 상태·아이템까지 복사(원작)
     x.set([n], stats); plainPerm(x, x.self); plainPerm(x, n);
   },
 });

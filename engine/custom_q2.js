@@ -234,7 +234,7 @@ reg('06794', {
   atkKill: x => {
     const i = x.foe.hand.findIndex(c => c && x.card(c).t === 'M'), F = x.me.field, at = F.findLastIndex(Boolean) + 1;
     if (i < 0 || at >= F.length) return;
-    const c = x.foe.hand[i]; x.foe.hand[i] = null;
+    const c = x.foe.hand[i]; x.foe.hand[i] = null; x.foe.grave.push({ ...c, k: x.S.uid++ });   // 원본은 상대 소각장으로, 내 필드에는 복사본(원작)
     F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: true, placedTurn: x.S.turn };
   },
 });

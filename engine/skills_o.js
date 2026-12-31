@@ -83,7 +83,7 @@ ATK.솔버스트 = k => { const a = k.P.soul.t; k.self({ ap: ['+', a] }); k.P.so
 ATK.서먼라이팅 = onWin(k => put(k, 300177));
 ATK.돌파공격 = k => { if (k.ap < 1) return; if (k.DP > 0) for (const u of k.B) if (u !== k.foe) k.x.add([u], { ap: -k.DP, dp: -k.DP }); k.hit(k.n()); };
 ATK.순화능력 = always(k => { if (k.AP >= 5) { k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } });
-ATK.관통무시 = k => { if (k.ap < 1) return; const b = k.base(), u = k.Q.field[k.foe.slot + 1]; if (u?.kind === 'U') hurt(k, u, T((b + 1) / 2), 'dp'); if (k.alive(b)) k.t.dp = ['-', T((b + 1) / 2)]; k.hit(b); };
+ATK.관통무시 = k => { if (k.ap < 1) return; const b = k.base(), u = k.Q.field[k.foe.slot + 1]; if (!u) return void k.hit(b); if (u.kind === 'U') hurt(k, u, T((b + 1) / 2), 'dp'); if (k.alive(b)) k.t.dp = ['-', T((b + 1) / 2)]; k.hit(b); };
 ATK.강한공포 = plus(k => k.lv < k.LV ? 0 : 2);
 ATK.강한치명 = k => { if (k.ap < 1) return; const n = k.n(); if (k.AP > 1) k.t.ap = ['=', 1]; if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
 ATK.시체폭발 = k => { if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); if (win(k, n)) { let v = k.HP; for (const u of k.B) { if (u === k.foe) continue; if (v < 0) break; const h = k.x.raw(u, 'hp'); wound(k, u, v); v -= h; } } k.hit(n); };
@@ -192,7 +192,7 @@ ATK.리버스어택 = k => {
 ATK.소울크로스 = k => { if (k.ap < 1) return; k.hit(k.n()); const u = nx(k, free), b = k.x.blank(k.foe); if (u) wound(k, u, Math.abs(b - (k.LV - b))); };
 ATK.아이컨택 = k => { if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); if (win(k, n)) k.x.status(k.B.filter(u => u !== k.foe && free(u)).slice(0, 2), '아이컨택', 2); k.hit(n); };
 ATK.헬파이어 = always(k => k.x.add(k.B.filter(u => u !== k.foe), { ap: -1, hp: -1 }));
-ATK.아이스플로우 = k => { if (k.ap < 1) return; if (['★', '▲'].includes(k.sym('dp'))) { k.x.symbol([k.foe], 'dp=없음'); k.x.set([k.foe], { dp: -1 }); } k.hit(k.base(0, k.ap + k.DP)); };
+ATK.아이스플로우 = k => { if (k.ap < 1) return; if (['★', '▲'].includes(k.sym('dp'))) { unsym(k.foe, 'dp'); k.x.set([k.foe], { dp: -1 }); } k.hit(k.base(0, k.ap + k.DP)); };
 ATK.페이탈더스트 = k => { if (k.ap < 1) return; const n = k.n(); if (n < k.HP) { k.t.hp = ['=', 1]; hurt(k, k.B.find(u => u.slot > k.foe.slot), T((k.HP - 1) / 2)); } else k.hit(n); };
 ATK.용의맹세 = k => { if (k.ap < 1) return; const b = k.base(); if (!k.me.item && k.lv <= k.LV) give(k, k.me, [200768, 200817, 200818][(NO(k.foe) + k.HP + k.DP + k.AP + k.hp + k.dp + b) % 3]); k.hit(b - k.DP); };
 ATK.검은저울 = k => { if (k.ap < 1) return; const n = k.n(); if (k.AP < k.HP) k.x.set([k.foe], { ap: k.HP, hp: k.AP }); k.hit(n); };
@@ -239,7 +239,8 @@ ATK.일곱개의탄창 = k => {
 // ---------- 399~584번 ----------
 const later = (k, u, name, t) => { u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src: null, eid: null, n: 0, total: t }); };   // 거는 턴에는 발동 안 함
 const half = n => T((n + 1) / 2), colorUp = (k, u) => { const at = attr(k, u), a = { ...k.x.colors(u) }; if (u.lv >= 10 || !at || at === '무') return; a[at] = (a[at] || 0) + 1; u.lv++; u.soulOv = { a, t: u.lv }; u.card.costOv = { a: { ...a }, t: u.lv }; u.card.lvOv = u.lv; u.card.lvPerm = true; };
-const swordless = (k, u) => { for (const s of ['ap', 'dp', 'hp']) if (['★', '▲'].includes(k.x.symOf(u, s))) k.x.symbol([u], s + '=▼'); };
+const unsym = (u, s) => u.mods.push({ s: 'symrm:' + s, syms: ['★', '▲', '▼'], until: 'perm' });   // 원래 기호를 지움(지우지 않으면 새 기호가 안 붙음)
+const swordless = (k, u) => { for (const s of ['ap', 'dp', 'hp']) if (['★', '▲'].includes(k.x.symOf(u, s))) { unsym(u, s); k.x.symbol([u], s + '=▼'); } };
 const landCount = (P, ...ids) => P.back.filter(c => ids.includes(c.id)).length;
 ATK.어둠의계승 = onWin(k => {
   if (k.LV % 2 === 0) { const v = Math.min(4, (k.me.kills || 0) + 2); k.self({ ap: ['+', v], hp: ['+', v] }); return; }
@@ -264,7 +265,8 @@ ATK.퍼니쉬먼트 = k => { if (k.ap < 1) return; let a = 0; const c = k.foe.ki
 ATK.알파게놈 = always(k => { const u = k.A.find(u => u !== k.me && attr(k, u) === '불'); if (u && !k.x.has(u, '돌연변이')) later(k, u, '돌연변이', 2); k.self({ ap: ['+', 1], hp: ['+', 1] }); });
 ATK.화무 = always(k => { const L = k.A.filter(u => u !== k.me); if (L.length) { k.x.add(L, { ap: 1 }); k.self({ hp: ['+', L.length] }); } });
 ATK.레이트섬머 = onWin(k => { const u = nx(k); if (u) later(k, u, '중급열사', 2); });
-ATK.악마의힘 = k => { if (k.ap < 1) return; for (const u of [k.foe, ...k.B.filter(u => u !== k.foe)].slice(0, 2)) { swordless(k, u); if (u === k.foe) k.t.dp = ['=', -3]; else k.x.set([u], { dp: -3 }); } k.hit(k.base()); };
+ATK.악마의힘 = k => { if (k.ap < 1) return; const b = k.base(); for (const u of [k.foe, ...k.B.filter(u => u !== k.foe)].slice(0, 2)) { swordless(k, u); k.x.set([u], { dp: -3 }); } k.hit(b); };
+ATK.U07662 = plus(k => k.x.st(k.me, 'dp'));   // 놀깃발병의 돌진공격: 자료에 효과가 빠져 있었음
 ATK.미스틱더스트 = always(k => {
   const i = k.P.grave.findLastIndex(c => k.x.card(c).t === 'I' && k.x.card(c).at === '숲');
   if (i >= 0 && !k.me.item) { const [c] = k.P.grave.splice(i, 1); k.x.equip(k.me, c.id); return; }
@@ -504,7 +506,7 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
   if (!k.Q.hand[0]) { k.x.setHand(k.Q, 0, { id: ID(MCM[5 * a + no % 5]), k: k.x.S.uid++, made: true }); return; }
   if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.foe.slot + 1, { id: ID(MCU[8 * a + (no & 7)]), k: k.x.S.uid++, made: true }); if (u) u.acted = true;
 });
-MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
+MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me, false, true); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
 MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음

@@ -146,8 +146,8 @@ P.U08099 = {
 P.U08031 = {
   on_attack: x => {
     if (x.ap < 1) return;
-    const s = x.other ? x.other.slot : -1, n = x.B.find(u => u.slot > s && u !== x.other);
-    if (!n || n.acted) return;
+    const n = x.B.find(u => u !== x.other && !u.acted);   // 앞에서부터 행동 가능한 첫 유닛(원작)
+    if (!n) return;
     n.sealed = 'perm'; x.S.log.push({ e: 'sealed', p: n.owner, slot: n.slot });
   },
 };
