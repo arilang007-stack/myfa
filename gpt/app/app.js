@@ -1,4 +1,4 @@
-import { describeState, statePopupPosition } from './state_info.js?v=20261231-state96';
+import { describeState, statePopupPosition } from './state_info.js?v=20261231-statewords101';
 import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
