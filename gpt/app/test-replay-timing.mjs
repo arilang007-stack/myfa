@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {newGame,act,hooks} from '../../engine/game.js';
 import {replayFrames,replayActorAt,replayActorBefore,freshCoinRoll,COIN_TIMING,IMPACT_TIMING} from './replay_frames.js';
+import {spellSound,frameSound,eventSound,actionSound} from './battle_audio.js';
 const makeCard=(n,st,coin='0 / 0 / 0')=>({n,t:'U',at:'불',lv:1,up:0,cost:{t:0,a:{}},st,coin,sk:'일반공격',def:'일반방어'});
 const defs={U99001:makeCard('공격 테스트','3 / 0 / 12','+2C1 / 0 / +1C1'),U99002:makeCard('방어 테스트','2 / 1 / 20','0 / +1C1 / 0'),U99003:makeCard('마무리 테스트','30 / 0 / 20'),U99004:makeCard('직접 테스트','1 / 0 / 10')};
 function scenario({capture=true,side=0,rate=1,defend=true,second=true}={}){
@@ -106,7 +107,7 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
       c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
     battleEffect(f){if(!f.fx)return null;const e=node('battle-fx');e.children=[node('fx-damage')];return e;},
-    optionalSprites:async()=>null,window:{battleMedia:{effect(){}}},
+    optionalSprites:async()=>null,window:{battleMedia:{effect(f){const cue=frameSound(f);if(cue)timeline.push({type:'sound',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,cue,board});}}},
     returnPair:async()=>{},
     pauseReplay:async(ms)=>{const vacant=[0,1].flatMap(p=>($(p?'enemy':'mine').children[0]?.children||[]).flatMap(cell=>{
       const original=cell.children[0],blank=cell.children.find(c=>c.dataset.replayVacant==='1');
@@ -135,7 +136,9 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
   const firstCoin=frames.find(f=>f.kind==='coin');
   const roll=timeline.find(x=>x.type==='wait'&&x.phase==='toss');
   const result=timeline.find(x=>x.type==='wait'&&x.phase==='result');
-  assert.equal(roll.board,firstCoin.beforeBoard);assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
+  assert.equal(roll.board,firstCoin.beforeBoard);
+  assert.ok(timeline.some(x=>x.type==='sound'&&x.kind==='coin'&&x.phase==='toss'&&x.cue==='coin'));
+  assert.ok(timeline.every(x=>x.type!=='sound'||x.kind!=='coin'||x.phase==='toss'),'retained coins must be silent');assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
   if(skipKind==='coin'){assert.equal(result,undefined);return;}
   assert.equal(result.board,firstCoin.board);
   const firstHit=frames.find(f=>f.kind==='hit');
@@ -261,6 +264,8 @@ for(const side of [0,1])for(const levels of [[1,1],[1,3],[3,1]]){
   const activate=timeline.findIndex(x=>x.kind==='magic'&&x.type==='wait');
   assert.ok(arrive>=0&&activate>arrive);
   assert.equal(timeline[activate].actions[first],'cast');assert.equal(timeline[activate].centralFX,1);
+  assert.ok(!timeline.some(x=>x.type==='sound'&&x.kind==='magic-pair'));
+  assert.deepEqual(timeline.filter(x=>x.type==='sound'&&x.kind==='magic').map(x=>x.cue),first===side?['spellfire','spellwater']:['spellwater','spellfire']);
 }
 for(const side of [0,1]){
   const s=spellScenario({side,mode:'both',levels:[1,2],destroy:true});
@@ -282,3 +287,27 @@ console.log('PASS dual spell prelude and level/attacker order: 6 cases, both-sid
 assert.match(css,/\[data-replay-source\][\s\S]*?\.attached-item\{visibility:hidden\}/);
 assert.match(css,/\.field-slot>\.replay-vacant\{[\s\S]*?position:absolute/);
 console.log('PASS numbered empty source slots for real combat/magic replay frames, including deferred reveal, enchant and cleanup');
+
+// Existing sound assets: sound selection is public-event-only and independent of game RNG.
+const expected={암흑:'spell',불:'spellfire',물:'spellwater',숲:'spellforest',금속:'spelliron',대지:'spellearth',빛:'spelllight',없음:'bell2'};
+for(const [at,cue] of Object.entries(expected))for(const kind of ['magic','enchant']){
+  assert.equal(spellSound(at),cue);
+  assert.equal(frameSound({kind,fx:{attribute:at}}),cue);
+  assert.equal(eventSound({e:kind,id:'test'},{test:{at}}),cue);
+}
+assert.equal(spellSound('unknown'),'bell2');assert.equal(spellSound(undefined),'bell2');
+for(const at of Object.keys(expected))for(const e of ['magicSet','enchantSet','magicMade','magicMoved']){
+  assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),e==='magicMoved'?'mov':'flip','hidden placement must not expose attribute');
+}
+for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'explosion',summon:'teleport',transform:'teleport',equip:'bell',status:'bell',statusGone:'pop'}))assert.equal(frameSound({kind}),cue);
+for(const [e,cue] of Object.entries({shadow:'shadow',hero:'bell2',terrain:'flip',shuffle:'flip1',burn:'fire1',burnField:'fire1',burnTerrain:'fire1',fieldSwap:'mov',handSwap:'mov',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
+assert.equal(frameSound({kind:'coin',cards:[{rolled:false,f:[1]}]}),null);
+assert.equal(frameSound({kind:'magic-pair'}),null);
+assert.equal(frameSound({kind:'handFx',fx:{type:'soulUp'}}),'mup');
+assert.equal(frameSound({kind:'handFx',fx:{type:'soulDown'}}),'mdown');
+const example=[{e:'magic',id:'m'},{e:'hit'},{e:'turn'}];
+assert.equal(actionSound(example,{m:{at:'물'}}),'spellwater');
+assert.equal(actionSound(example,{m:{at:'물'}},true),'turnstart');
+assert.equal(actionSound([{e:'hit'}],{},true),null);
+assert.equal(actionSound([...example,{e:'end'}],{},true),'bell2');
+console.log('PASS sound cue mapping: all eight attributes, magic/enchant, hidden placement, replay timing and no duplicate combat sound');
