@@ -74,7 +74,11 @@ export function canEquip(ucd, icd) {
   return ucd.eq.some(k => icd.eq.includes(k));
 }
 const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 'summon', 'magicMade']);
-function ev(S, e) {
+// Replay-only pre-action snapshots are not retained in the engine log/state.
+const replayCapture = new WeakMap();
+function replayBefore(S){return replayCapture.get(S)?.before();}
+function ev(S, e, before) {
+  if(before)replayCapture.get(S)?.beforeEvents.set(e,before);
   S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e;
 }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
@@ -419,16 +423,17 @@ function openPlacementSlot(S, P) {
 // Capture direct log pushes from custom effects too, and restore the log method afterwards.
 export function act(S, a, {captureReplay=false,onLocalHand}={}) {
   if(!captureReplay)return act0(S,a);
-  const log=S.log, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map();
+  const log=S.log, start=log.length, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map(), beforeEvents=new Map();
+  const snapshot=()=>{const board=publicReplayBoard(S);if(onLocalHand)onLocalHand(board,structuredClone(S.players[0].hand));return board;};
+  replayCapture.set(S,{beforeEvents,before:()=>({board:snapshot(),index:log.length-start})});
   Object.defineProperty(log,'push',{configurable:true,writable:true,value:function(...events){
-    const n=push.apply(this,events), board=publicReplayBoard(S);
+    const n=push.apply(this,events), board=snapshot();
     // Local presentation only. Never attach private cards to public boards or logs.
-    if(onLocalHand)onLocalHand(board,structuredClone(S.players[0].hand));
     for(const e of events)captured.set(e,board);
     return n;
   }});
-  try{return act0(S,a).map(e=>captured.has(e)?{...e,board:captured.get(e)}:e);}
-  finally{if(previous)Object.defineProperty(log,'push',previous);else delete log.push;}
+  try{return act0(S,a).map(e=>{const before=beforeEvents.get(e);return captured.has(e)?{...e,board:captured.get(e),...(before&&{beforeBoard:before.board,beforeIndex:before.index})}:e;});}
+  finally{replayCapture.delete(S);if(previous)Object.defineProperty(log,'push',previous);else delete log.push;}
 }
 function act0(S, a) {
   const from = S.log.length;
@@ -779,9 +784,9 @@ function battle(S) {
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18). 공격 기술은 발동하지 않음(원작은 유닛과 싸울 때만 기술을 부름)
-      const equipment = attackEquipment(hooks(S));
+      const before=replayBefore(S), equipment = attackEquipment(hooks(S));
       D.life -= u.lv; u.acted = true; u.kills++; // 2026-12-27 사용자: 라이프 직접 공격도 유닛 킬 수 +1
-      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) });
+      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) },before);
       equipment.finish();
       if (checkLife(S)) return; continue;
     }
@@ -818,8 +823,8 @@ function fight(S, A, u, D, d, rate) {
     }
     return { ...combatView(x), f: [...x.flips], rolled };
   };
-  const a = verdict(u), b = verdict(d);
-  ev(S, { e: 'coin', a, d: b });
+  const before=replayBefore(S), a = verdict(u), b = verdict(d);
+  ev(S, { e: 'coin', a, d: b },before);
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
@@ -827,6 +832,7 @@ function fight(S, A, u, D, d, rate) {
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
 function strike(S, ...a) { S.striking = (S.striking || 0) + 1; try { return strike0(S, ...a); } finally { S.striking--; } }
 function strike0(S, P, s, Q, t, kind) {
+  const before=replayBefore(S);
   const H = hooks(S);
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
@@ -858,7 +864,7 @@ function strike0(S, P, s, Q, t, kind) {
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
-    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) });
+    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) },before);
     if (K?.end) K.end();
     runSkills(S, attackH, s, t, AT, 'post', fx);
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
