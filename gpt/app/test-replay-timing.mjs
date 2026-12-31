@@ -138,7 +138,8 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
   const result=timeline.find(x=>x.type==='wait'&&x.phase==='result');
   assert.equal(roll.board,firstCoin.beforeBoard);
   assert.ok(timeline.some(x=>x.type==='sound'&&x.kind==='coin'&&x.phase==='toss'&&x.cue==='coin'));
-  assert.ok(timeline.every(x=>x.type!=='sound'||x.kind!=='coin'||x.phase==='toss'),'retained coins must be silent');assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
+  assert.equal(timeline.some(x=>x.type==='sound'&&x.kind==='coin'&&x.phase==='result'&&x.cue==='coin2'),skipKind!=='coin');
+  assert.ok(timeline.every(x=>x.type!=='sound'||x.kind!=='coin'||x.cue==='mov'||x.phase==='toss'&&x.cue==='coin'||x.phase==='result'&&x.cue==='coin2'),'retained coins must be silent');assert.equal(roll.ms,(COIN_TIMING.spin+COIN_TIMING.stagger)/speed);
   if(skipKind==='coin'){assert.equal(result,undefined);return;}
   assert.equal(result.board,firstCoin.board);
   const firstHit=frames.find(f=>f.kind==='hit');
@@ -239,7 +240,7 @@ for(const side of [0,1]){
   assert.ok(timeline.some(x=>x.kind==='enchant'&&x.type==='wait'&&x.actions.length===0&&x.centralFX===0));
   assert.ok(timeline.some(x=>x.kind==='magic'&&x.type==='wait'&&x.players.join(',')==='0,1'));
 }
-assert.match(css,/--duel-card:min\(20vw,12\.5svh,125px\)/);
+assert.match(css,/--duel-card:min\(22vw,15svh,150px\)/);
 assert.match(css,/\.replay-actor\{\s*flex:0 0 var\(--duel-card\);width:var\(--duel-card\)/);
 assert.match(css,/\.replay-message\{\s*position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset\(50%\)/);
 assert.match(css,/\.battle-fx\[data-type=cast\]\[data-paired=true\]\[data-source="0"\]/);
@@ -266,8 +267,9 @@ for(const side of [0,1])for(const levels of [[1,1],[1,3],[3,1]]){
   assert.equal(timeline[activate].actions[first],'cast');assert.equal(timeline[activate].centralFX,1);
   const logStart=s.S.log.length-s.events.length,firstEvent=s.events.findIndex(e=>e.e==='magic');
   assert.equal(timeline.find(x=>x.type==='log-limit'&&x.kind==='magic-pair').limit,logStart+firstEvent);
-  assert.equal(timeline.find(x=>x.type==='log-limit'&&x.kind==='magic').limit,logStart+firstEvent+1);
-  assert.ok(!timeline.some(x=>x.type==='sound'&&x.kind==='magic-pair'));
+  assert.equal(timeline.find(x=>x.type==='log-limit'&&x.kind==='magic').limit,logStart+firstEvent);
+  assert.ok(timeline.some(x=>x.type==='log-limit'&&x.kind==='magic'&&x.limit===logStart+firstEvent+1));
+  assert.deepEqual(timeline.filter(x=>x.type==='sound'&&x.kind==='magic-pair').map(x=>x.cue),['mov']);
   assert.deepEqual(timeline.filter(x=>x.type==='sound'&&x.kind==='magic').map(x=>x.cue),first===side?['spellfire','spellwater']:['spellwater','spellfire']);
 }
 for(const side of [0,1]){
@@ -300,16 +302,16 @@ for(const [at,cue] of Object.entries(expected))for(const kind of ['magic','encha
 }
 assert.equal(spellSound('unknown'),'bell2');assert.equal(spellSound(undefined),'bell2');
 for(const at of Object.keys(expected))for(const e of ['magicSet','enchantSet','magicMade','magicMoved']){
-  assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),e==='magicMoved'?'mov':'flip','hidden placement must not expose attribute');
+  assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),'dec','hidden placement must not expose attribute');
 }
-for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'explosion',summon:'teleport',transform:'teleport',equip:'bell',status:'bell',statusGone:'pop'}))assert.equal(frameSound({kind}),cue);
-for(const [e,cue] of Object.entries({shadow:'shadow',hero:'bell2',terrain:'flip',shuffle:'flip1',burn:'fire1',burnField:'fire1',burnTerrain:'fire1',fieldSwap:'mov',handSwap:'mov',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
+for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',summon:'dec',transform:'teleport',equip:'dec',status:'bell',statusGone:'bell'}))assert.equal(frameSound({kind}),cue);
+for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'flip',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
 assert.equal(frameSound({kind:'coin',cards:[{rolled:false,f:[1]}]}),null);
 assert.equal(frameSound({kind:'magic-pair'}),null);
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulUp'}}),'mup');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulDown'}}),'mdown');
 const example=[{e:'magic',id:'m'},{e:'hit'},{e:'turn'}];
-assert.equal(actionSound(example,{m:{at:'물'}}),'spellwater');
+assert.equal(actionSound(example,{m:{at:'물'}}),'turnstart');
 assert.equal(actionSound(example,{m:{at:'물'}},true),'turnstart');
 assert.equal(actionSound([{e:'hit'}],{},true),null);
 assert.equal(actionSound([...example,{e:'end'}],{},true),'bell2');
@@ -355,7 +357,18 @@ console.log('PASS sound cue mapping: all eight attributes, magic/enchant, hidden
   open=false;api.sync();advance(299);await Promise.resolve();assert.equal(resolved,false);advance(1);await p;assert.equal(resolved,true);
   open=true;const skipped=api.pauseReplay(500);api.skip();await skipped;
 }
-assert.match(appSource,/replayLogLimit=logStart\+eventIndex\+\(deferred\|\|f.kind==='magic-pair'\?0:1\)/);
+assert.match(appSource,/replayLogLimit=logStart\+eventIndex\+\(deferred\|\|casting\|\|f.kind==='magic-pair'\?0:1\)/);
 assert.match(appSource,/replaying&&replayLogLimit!=null\?S.log.slice\(0,replayLogLimit\):S.log/);
 assert.match(css,/\.field-slot:has\(>\[data-replay-source\]\)>\.shadow-trigger\{display:none\}/);
 console.log('PASS replay controls: local shadow snapshot, allowlisted buttons, paused clock/resume/skip, progress-limited log');
+
+assert.equal(COIN_TIMING.spin,1600);assert.equal(COIN_TIMING.hold,420);
+assert.match(css,/arena-coin calc\(1\.6s \* var\(--anim-fast\)\)/);
+assert.equal(frameSound({kind:'clashMove'}),'mov');assert.equal(frameSound({kind:'button'}),'pop');
+assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:true,f:[1]}]}),'coin2');
+assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:false,f:[1]}]}),null);
+assert.equal(eventSound({e:'summon'}),'dec');assert.equal(eventSound({e:'destroy'}),'de');
+assert.equal(eventSound({e:'burn'}),'ct');
+assert.equal(spellScenario({side:0,mode:'both'}).frames.find(f=>f.kind==='magic-pair').ms,850);
+assert.ok(spellScenario({side:0,mode:'both'}).frames.filter(f=>f.kind==='magic').every(f=>f.ms===1300));
+console.log('PASS user-confirmed sound roles and longer timing, exact toss and reveal cues');
