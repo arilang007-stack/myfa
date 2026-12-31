@@ -357,7 +357,7 @@ DEF.U07161 = k => { const a = k.me.affOv ?? k.x.d(k.me).aff; if (a && a !== '없
 for (let n = 8387; n <= 8393; n++) DEF['U0' + n] = k => { k.x.make(['순수한어둠', '원죄의화염', '대양의시초', '태초의기운', '미지원소발견', '최초의풍화', '창조의빛'][n - 8387], 'empty', 1, true, k.x.S.players.indexOf(k.Q)); k.x.grant([k.foe], '기선제압', 'permanent'); if (k.foe.gsk) { k.foe.gsk.add = true; k.foe.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 힘의원천: 바뀐 기술은 다음 전투부터
 DEF.코인디펜스 = k => { k.fx.bonus -= heads(k.foe); };
 MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.lv, hp: -u.lv }); });
-MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });
+MID.증오확산 = k => { const t = k.A.find(u => u !== k.me && free(u)); k.x.add([k.me, t].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); };   // 공격한 유닛 + 앞에서부터 행동 가능한 첫 유닛(원작·카드 글)
 MID.눈덩이제작 = die(k => { if (['U06564', 'U07184'].includes(k.foe.card.id)) return; for (let n = Math.min(k.x.handEmpty(k.Q), room(k, k.Q)); n > 0; n--) born(k, 301005, true); });
 ATK.U07184 = ATK.U06564 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.P.hand[0]) k.P.hand[0] = { id: 'M01005', k: k.x.S.uid++, made: true }; k.hit(n); };   // 핸드 첫 칸이 비었을 때만
 DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
@@ -411,7 +411,7 @@ ATK.심해의신비 = k => {
 };
 ATK.전장의슬픔 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; k.hit(k.n());
-  if (k.LV % 2 === 0) { const H = k.Q.hand; if (H.some(c => c?.id === 'I00598')) return; const i = H.findIndex(Boolean); if (i >= 0) { k.Q.grave.push(H[i]); H[i] = { id: 'I00598', k: k.x.S.uid++, made: true }; } return; }
+  if (k.LV % 2 === 0) { const H = k.Q.hand; if (H.some(c => c?.id === 'I00598')) return; const i = H.findIndex(c => c && k.x.card(c).t !== 'L'); if (i >= 0) { k.Q.grave.push(H[i]); H[i] = { id: 'I00598', k: k.x.S.uid++, made: true }; } return; }
   const u = k.A.find(bare), n = k.A.filter(a => a.item?.id === 'I00233').length; if (u) { k.x.equip(u, 'I00233'); if (n) k.x.add([u], { ap: n, hp: n }); }
 };
 
@@ -540,3 +540,6 @@ ATK.적성자 = always(k => { const it = k.me.item; if (!it) return; const n = k
 // ---------- 12-31 전체 유닛 대조 ----------
 ATK.U08339 = always(k => { for (const u of [...k.A]) for (const n of ['코인지원', '중급행운', '하급저주']) k.x.status([u], n, 1); });   // 자신도 받음
 ATK.탈피공격 = k => { if (k.ap < 1) return; const n = k.n(), d = k.dp; if (d > 0) k.self({ dp: ['=', 0], hp: ['+', d + 1] }); k.hit(n); };   // 상태로 늘어난 DP도 셈
+// 탈렌티움소드: 상대를 쓰러뜨리고 아이템이 없으면 탈렌티움을 끼고 공격·방어기술이 영구히 일반으로
+ATK.탈렌티움소드 = onWin(k => { if (k.me.item) return; give(k, k.me, 201400); k.x.afterAttack(() => { if (k.x.live(k.me)) k.x.grant([k.me], '일반공격', 'permanent'); }); });
+MID.스포트라이트 = die(k => { if (!k.A.some(u => k.x.has(u, '표적'))) k.x.statusQuiet(k.me, '표적', 3); });   // 공격한 유닛에게. 앞으로 나오는 것은 다음 턴부터(원작)

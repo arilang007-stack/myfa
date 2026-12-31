@@ -476,7 +476,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Inline clash between the two battlefields, no modal, backdrop or page lock. */
 #battle #combat-replay{grid-column:1;grid-row:auto;--anim-fast:1;width:100%;max-height:none;min-width:0;overflow:visible;padding:5px 4px;background:transparent;border:0;border-radius:0;position:relative;z-index:4;scroll-margin-block:95px 70px;text-align:center}
 #battle #combat-replay[data-speed="2"]{--anim-fast:.5}
-#battle[data-replaying="1"] [data-replay-source]{opacity:.22}
+#battle[data-replaying="1"] [data-replay-source],
+#battle[data-replaying="1"] .field-slot:has(>[data-replay-source])>.attached-item{visibility:hidden}
+#battle[data-replaying="1"] .field-slot>.replay-vacant{
+  position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;
+  display:grid;place-items:center;pointer-events:none;
+}
 #battle[data-replaying="1"] .turn-dock{visibility:hidden}
 #combat-replay .replay-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:4px 6px;border-block:1px solid #557282;background:#172633}
 #combat-replay .replay-message{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
@@ -1465,3 +1470,54 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   height:10cqw;font-size:var(--fit,8.8cqw);background:none;padding-inline:1.5cqw;
 }
 .framed-face[data-type=I]:not([data-native-frame=classic]) .frame-item-effect[data-no-stats=true]{top:72%}
+
+
+/* Approved enlarged clash: one size for every central card, regardless of count/type.
+   Keep the description accessible, but no visible full-width announcement bar. */
+#battle[data-replaying] #combat-replay{
+  --duel-card:min(20vw,12.5svh,125px);
+  --duel-gap:min(5vw,6svh);
+  container-type:inline-size;
+}
+#battle[data-replaying] #combat-replay .replay-header{
+  position:relative;justify-content:flex-end;border:0;background:transparent;padding:0 4px;gap:0
+}
+#battle[data-replaying] #combat-replay .replay-message{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none
+}
+#battle[data-replaying] #combat-replay .replay-controls{position:relative;z-index:9}
+#battle[data-replaying] #combat-replay .replay-visual{min-height:calc(1.42 * var(--duel-card) + 18px)}
+#battle[data-replaying] #combat-replay #replay-cards{gap:var(--duel-gap);align-items:start}
+#battle[data-replaying] #combat-replay .replay-actor{
+  flex:0 0 var(--duel-card);width:var(--duel-card);max-width:var(--duel-card)
+}
+#battle[data-replaying] #combat-replay .replay-card{height:auto}
+#battle[data-replaying] #combat-replay .replay-coins{
+  width:max(0px,min(25vw,34svh,calc((100cqw - 2 * var(--duel-card) - var(--duel-gap)) / 2 - 4px)))
+}
+#battle[data-replaying] #combat-replay .battle-fx{--reach:calc((var(--duel-card) + var(--duel-gap)) / 2)}
+#battle[data-replaying] #combat-replay .battle-fx[data-type=cast][data-paired=true][data-source="0"]{--focus:calc(50% - var(--reach))}
+#battle[data-replaying] #combat-replay .battle-fx[data-type=cast][data-paired=true][data-source="1"]{--focus:calc(50% + var(--reach))}
+/* A slot enchant stays outside the clash; the sprite/fallback are anchored to the slot. */
+#battle .field-slot>.slot-enchant-fx{
+  position:absolute;inset:-8%;z-index:8;pointer-events:none;--focus:50%;overflow:visible;
+}
+#battle .slot-enchant-fx :is(.fx-halo,.fx-ring,.fx-core){width:115%;top:50%}
+#battle .slot-enchant-fx .fx-core{width:36%}
+#battle .slot-enchant-fx .fx-sprite{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:140%;max-height:125%;pointer-events:none}
+#battle .slot-enchant-fx .fx-sprite[hidden]{display:none}
+#battle .slot-enchant-fx[data-sprite-active] :is(.fx-halo,.fx-ring,.fx-core,.fx-sparks){visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  #battle .field-slot>.slot-enchant-fx{inset:0;border:2px solid #9cf1e6;border-radius:5px;box-shadow:0 0 8px #9cf1e6}
+  #battle .slot-enchant-fx :is(.fx-halo,.fx-ring,.fx-core,.fx-sparks,.fx-sprite){display:none}
+}
+
+#battle[data-replaying] #combat-replay .replay-card>:is(.replay-art-frame,.card-face){width:100%;max-width:none;flex:none}
+#battle[data-replaying] #combat-replay .replay-controls button{min-height:clamp(24px,3.2svh,32px)}
+@media(max-height:540px){
+  #battle[data-replaying] #combat-replay .replay-card>.muted{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* A surviving spell from a two-spell clash keeps its original left/right seat. */
+#battle[data-replaying] #combat-replay[data-duel-side="0"] #replay-cards .replay-actor:only-child{margin-right:calc(var(--duel-card) + var(--duel-gap))}
+#battle[data-replaying] #combat-replay[data-duel-side="1"] #replay-cards .replay-actor:only-child{margin-left:calc(var(--duel-card) + var(--duel-gap))}

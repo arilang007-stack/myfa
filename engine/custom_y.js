@@ -108,7 +108,8 @@ P.U07333 = {
 // ---------- 드래곤브레스 ----------
 const breath = x => {
   const u = x.self, id = x.idOf('용의숨결', 'I'); if (!id) return;
-  if (u.item?.id !== id) x.equip(u, id);
+  if (u.item) return;   // 이미 아이템이 있으면 아무 일도 없음(원작)
+  x.equip(u, id);
   if (u.item?.id !== id) return;
   x.addOwn([u], '디토네이트'); if (u.xsk?.length) u.xsk.at(-1).add = true;
   if (x.other && x.other.lv >= u.lv) u.mods.push({ s: 'ap', d: 1, until: 'perm', src: id }, { s: 'hp', d: 1, until: 'perm', src: id });

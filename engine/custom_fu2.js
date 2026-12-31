@@ -69,6 +69,7 @@ for (const id of ['U06990', 'U06992', 'U06994', 'U06996', 'U06998', 'U07000', 'U
 const itemDesc = r => r[0] === 'passive' && /장착/.test(r[1]) && /^modify_(stats|coin)$/.test(r[3]);
 put('U06957', { skipRow: itemDesc });
 for (const n of [974, 975, 976, 978, 979, 980]) put('U06' + n, { skipRow: itemDesc });
+for (const n of ['U06543', 'U06544', 'U06545', 'U06546', 'U06547', 'U06548', 'U06549']) put(n, { skipRow: itemDesc });   // 탈렌티움 능력치는 아이템이 줌(두 번 적용되던 것)
 
 // ---------- c02 ----------
 // 선택지원: 증폭 상태의 AP+4/HP+3이 적용되지 않거나 첫 전투에 빠짐

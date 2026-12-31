@@ -416,6 +416,7 @@ const copy = atk1((x, o) => {
   const u = x.self, item = o.item, st = (o.st || []).map(s => ({ ...s })), slot = u.slot;
   x.morphTo(u, o.card.id);
   const n = x.me.field[slot]; if (!n || n === u) return;
+  if (item && n.item) x.breakItem(n);                          // 상대에게 아이템이 있으면 자기 것은 버리고 바꿔 낌(원작)
   if (item) x.equip(n, item.id, { card: { ...item, k: x.S.uid++, made: true }, ...(item.plus && { plus: item.plus }) });
   if (st.length) n.st = st;                                   // 상태는 다음 소울코스트부터
 });

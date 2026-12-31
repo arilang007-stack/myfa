@@ -115,8 +115,8 @@ export default {
   U05210: { shadow: [null, x => x.coin(x.A.filter(u => u !== x.self).slice(0, 1), 1)] },
   // 바리데기: "자신을 제외한 행동 가능한, 유지비가 가장 많은 유닛"
   U07605: { on_attack: x => { if (x.ap < 1) return; const t = x.A.filter(u => u !== x.self && !u.acted && !x.stun(u)).reduce((b, u) => (!b || x.up(u) > x.up(b) ? u : b), null); if (t) for (const n of ['하급강화', '하급생명회복', '하급히어로']) x.status([t], n, 2); } },
-  // 증오확산: 적 1번이 아니라 자신을 공격한 유닛 + 그 뒤 행동 가능한 첫 유닛 (custom_s3과 같게)
-  U07146: { on_defend: x => { if (!x.other) return; const t = x.B.find(v => v !== x.other && v.slot > x.other.slot && !v.acted && !x.stun(v)); x.add([x.other, t].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); } },
+  // 증오확산: 적 1번이 아니라 자신을 공격한 유닛 + 앞에서부터 행동 가능한 첫 유닛(원작) (custom_s3과 같게)
+  U07146: { on_defend: x => { if (!x.other) return; const t = x.B.find(v => v !== x.other && !v.acted && !x.stun(v)); x.add([x.other, t].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); } },
   // 「자신 제외한 아군 필드 유닛 1」 오라
   U05209: { shadow: [null, x => x.coin(x.A.filter(u => u !== x.self).slice(0, 1), 1)] },
   U05212: { shadow: [null, x => { for (const u of x.A.filter(u => u !== x.self).slice(0, 1)) u.mods.push({ s: 'rate', d: 0.1, until: 'turn', src: x.src?.id }); }] },

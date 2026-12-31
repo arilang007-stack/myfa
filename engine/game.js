@@ -78,7 +78,14 @@ const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 's
 const replayCapture = new WeakMap();
 function replayBefore(S){return replayCapture.get(S)?.before();}
 function ev(S, e, before) {
-  if(before)replayCapture.get(S)?.beforeEvents.set(e,before);
+  const capture=replayCapture.get(S);
+  if(before)capture?.beforeEvents.set(e,before);
+  // Every magicGone producer pushes the actual removed card to grave immediately
+  // before logging; use its object identity, never another hidden card's name.
+  if(capture&&e.e==='magicGone'){
+    const card=S.players[e.p]?.grave.at(-1),unit=card&&capture.revealedMagicByCard.get(card);
+    if(unit&&card.id===e.id)capture.revealedDestroyed.set(e,{revealedDestroyKey:card.k,revealedDestroySlot:unit.slot});
+  }
   S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e;
 }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
@@ -313,7 +320,7 @@ function publicReplayBoard(S){
   return S.players.map(P=>{
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
-      if(P.i===1&&u.kind!=='U'&&u.publicResult!==true)return {kind:'hidden',engineSlot};
+      if(P.i===1&&u.kind!=='U'&&u.publicResult!==true&&!replayCapture.get(S)?.revealedMagic.has(u))return {kind:'hidden',engineSlot};
       return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)})};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
@@ -346,8 +353,15 @@ function destroy(S, P, u, why, by = null) {
   P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); u.dead = true;
   if (!S.inBattle) (P.left = P.left || []).push(u);     // 준비 단계 등에서 파괴: 상성 상대로는 이번 배틀 끝까지 남음
   u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
+<<<<<<< HEAD
   if (u.item) { u.fell = u.item; P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }   // fell = 함께 소각장에 간 아이템
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
+=======
+  if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
+  const destroyed=ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
+  const capture=replayCapture.get(S);
+  if(capture?.revealedMagic.has(u))capture.revealedDestroyed.set(destroyed,{revealedDestroyKey:u.card.k,revealedDestroySlot:u.slot});
+>>>>>>> cc1a25e3b836549d51504e9cbc6d648c3ca73587
   synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
   // 자신 파괴시(방어기술). by = 파괴시킨 상대 유닛(전투·기술), 없으면 상대 조건 행은 건너뜀
   // 사용자 12-19: 마법·아이템 효과로 파괴되면 "자신 파괴시"(방어기술)는 발동하지 않음(전투·기술로 맞아 죽을 때만)
@@ -423,16 +437,16 @@ function openPlacementSlot(S, P) {
 // Capture direct log pushes from custom effects too, and restore the log method afterwards.
 export function act(S, a, {captureReplay=false,onLocalHand}={}) {
   if(!captureReplay)return act0(S,a);
-  const log=S.log, start=log.length, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map(), beforeEvents=new Map();
+  const log=S.log, start=log.length, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map(), beforeEvents=new Map(), magicOpponents=new Map(), magicDuels=new Map(), revealedMagic=new WeakSet(), revealedMagicByCard=new WeakMap(), revealedDestroyed=new Map();
   const snapshot=()=>{const board=publicReplayBoard(S);if(onLocalHand)onLocalHand(board,structuredClone(S.players[0].hand));return board;};
-  replayCapture.set(S,{beforeEvents,before:()=>({board:snapshot(),index:log.length-start})});
+  replayCapture.set(S,{beforeEvents,magicOpponents,magicDuels,revealedMagic,revealedMagicByCard,revealedDestroyed,before:()=>({board:snapshot(),index:log.length-start})});
   Object.defineProperty(log,'push',{configurable:true,writable:true,value:function(...events){
     const n=push.apply(this,events), board=snapshot();
     // Local presentation only. Never attach private cards to public boards or logs.
     for(const e of events)captured.set(e,board);
     return n;
   }});
-  try{return act0(S,a).map(e=>{const before=beforeEvents.get(e);return captured.has(e)?{...e,board:captured.get(e),...(before&&{beforeBoard:before.board,beforeIndex:before.index})}:e;});}
+  try{return act0(S,a).map(e=>{const before=beforeEvents.get(e);return captured.has(e)?{...e,board:captured.get(e),...(before&&{beforeBoard:before.board,beforeIndex:before.index}),...(magicOpponents.has(e)&&{castOpponent:magicOpponents.get(e)}),...(magicDuels.has(e)&&{castDuel:magicDuels.get(e)}),...(revealedDestroyed.has(e)&&revealedDestroyed.get(e))}:e;});}
   finally{replayCapture.delete(S);if(previous)Object.defineProperty(log,'push',previous);else delete log.push;}
 }
 function act0(S, a) {
@@ -625,10 +639,16 @@ function held(S, D) {
 function defFront(S, D) {
   return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && fieldTimingOk(S, x, 'def'))));  // 행동불능 유닛은 막지 못함
 }
-function fireMagic(S, P, m) {
+function fireMagic(S, P, m, opponent=null, duel=null) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
   m.acted = true; S.casting = (S.casting || 0) + 1; const was = S.castM; S.castM = m; const made = S.castMade; S.castMade = 0;
-  ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
+  const event=ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
+  // Display context only: the already chosen opposing combatant is not a spell target.
+  const capture=replayCapture.get(S);
+  if(capture){
+    capture.magicOpponents.set(event,opponent?.kind==='U'&&opponent.owner!==P.i&&S.players[opponent.owner].field[opponent.slot]===opponent?combatView(opponent):null);
+    if(duel)capture.magicDuels.set(event,{...duel,casterKey:m.card.k});
+  }
   if (!magicWatch(S, hooks(S), P.i, m.card)) runEffects(S, hooks(S), m.card.id, P.i, ['activated', 'turn_start'], { src: m.card.id, sourceCard: m.card, mslot: m.slot });
   delete S.stageBoost; delete S.physToHp;
   S.castM = was; S.castMade = made;
@@ -745,7 +765,15 @@ export function itemUp(u, g, conv) { const it = u.item, mine = m => m.src === it
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
   if (y.lv < x.lv) list.reverse();
-  for (const [P, m] of list) if (P.field[m.slot] === m && !m.acted) fireMagic(S, P, m);   // 먼저 발동한 마법이 상대 마법을 파괴했거나 행동불능으로 만들었으면 발동 안 함(3-10)
+  // Only the two actual opposing spells are revealed for this replay clash.
+  // Their execution order remains the original level/attacker rule.
+  const capture=replayCapture.get(S);
+  const pair=capture?list.map(([P,m])=>({p:P.i,slot:m.slot,id:m.card.id,key:m.card.k,lv:m.lv,revealedSpell:true})):null;
+  if(capture){for(const m of [x,y]){capture.revealedMagic.add(m);capture.revealedMagicByCard.set(m.card,m);}}
+  let first=true;
+  for (const [P, m] of list) if (P.field[m.slot] === m && !m.acted) {
+    fireMagic(S, P, m, null, pair?{first,pair}:null);first=false;
+  }   // 먼저 발동한 마법이 상대 마법을 파괴했거나 행동불능으로 만들었으면 발동 안 함(3-10)
 }
 // 필드에 빈자리가 생기면 뒤 카드가 앞으로 당겨짐(매뉴얼, 12-25 원작 확인). 인첸트는 칸에 붙어 있어 움직이지 않음
 function compact(S) {
@@ -776,12 +804,12 @@ function battle(S) {
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
       if (!fieldTimingOk(S, u, 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
       const y = held(S, D) || defFront(S, D);
-      if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
+      if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u, y);
       continue;
     }
     if (u.kind !== 'U') continue;
     let d = held(S, D) || defFront(S, D);
-    for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
+    for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d, u); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18). 공격 기술은 발동하지 않음(원작은 유닛과 싸울 때만 기술을 부름)
       const before=replayBefore(S), equipment = attackEquipment(hooks(S));

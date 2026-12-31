@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-impact106';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-dualmagic110';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -1340,9 +1340,11 @@ function replaySource(v){
   if(v.field!=null)return {origin:field.children[v.slot]};
   const at=Array.from(field.children).find(el=>Number(el.dataset.engineSlot)===v.slot)||field.children[v.slot];
   const tile=at?.children[0];
-  if(tile&&(v.id&&tile.dataset.publicCard===v.id||!v.id&&tile.className.includes('field-hidden')||v.action==='cast'&&tile.className.includes('field-hidden')))return {origin:tile,dim:tile};
-  const visible=v.id&&Array.from(field.children).map(el=>el.children[0]).find(el=>el?.dataset.publicCard===v.id);
-  return visible?{origin:visible,dim:visible}:{origin:at};
+  const matches=el=>!!v.id&&el?.dataset.publicCard===v.id&&(v.key==null||el.dataset.publicKey===String(v.key));
+  const visible=v.key!=null?Array.from(field.children).map(el=>el.children[0]).find(matches):matches(tile)?tile:null;
+  if(visible)return {origin:visible,dim:visible};
+  if(tile?.className.includes('field-hidden')&&(!v.id||v.action==='cast'||v.revealedSpell))return {origin:tile,dim:tile};
+  return {origin:at};
 }
 // Replay the local hand at the same instant as the public board.
 function updateHandTitle(title,hand){
@@ -1427,8 +1429,19 @@ function showReplayBoard(board){
 }
 let replaySources=[];
 function clearReplaySources(){
-  for(const el of replaySources){delete el.dataset.replaySource;delete el.dataset.casting;}
+  for(const el of replaySources){if(el.dataset.slotEffect==='1'||el.dataset.replayVacant==='1'){el.remove();continue;}delete el.dataset.replaySource;delete el.dataset.casting;}
   replaySources=[];
+}
+// The card has physically moved to the clash: keep its original geometry,
+ // but display the numbered empty slot, not a dimmed duplicate.
+function vacateReplaySource(tile){
+  if(!tile||tile.dataset.replaySource||!tile.parentElement)return;
+  const cell=tile.parentElement;
+  const blank=mk('div','card empty replay-vacant');
+  blank.dataset.replayVacant='1';
+  blank.setAttribute('aria-label',(cell.dataset.slotNumber||'')+'번 빈 슬롯');
+  put(blank,mk('span','',cell.dataset.slotNumber||''));
+  tile.dataset.replaySource='1';put(cell,blank);replaySources.push(tile,blank);
 }
 function replayInert(on){
   for(const id of ['enemy','mine','status','turn-actions','battle-tools']){
@@ -1438,7 +1451,7 @@ function replayInert(on){
 function hideReplay(){
   clearReplaySources();replayInert(false);
   const stage=$('combat-replay');
-  if(stage){stage.hidden=true;delete stage.dataset.coinPhase;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
+  if(stage){stage.hidden=true;delete stage.dataset.coinPhase;delete stage.dataset.duelSide;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
   delete $('battle').dataset.replaying;
 }
 function replayCard(v,snapshot,marks){
@@ -1481,7 +1494,7 @@ export function battleEffect(frame){
   if(f.attribute)layer.dataset.attribute=f.attribute;
   if(f.source!=null)layer.dataset.source=f.source;
   if(f.target!=null)layer.dataset.target=f.target;
-  layer.dataset.paired=String(frame.cards.length>1);
+  layer.dataset.paired=String(frame.cards.length>1||frame.duelSide!=null);
   if(f.counter)layer.dataset.counter='1';
   if(f.type==='start'){
     put(layer,mk('span','fx-start-line'),mk('strong','fx-start-title','Battle Start'));
@@ -1531,7 +1544,7 @@ async function returnPair(actors,next){
   if(!next?.board||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
   let moving=false;
   for(const {el,v} of actors){
-    if(!el.animate||v.key==null||v.action==='destroy'||v.action==='cast')continue;
+    if(!el.animate||v.key==null||v.action==='destroy'||v.action==='cast'||v.revealedSpell)continue;
     if(next.cards.some(c=>c.p===v.p&&c.key===v.key))continue;
     const i=next.board[v.p]?.field.findIndex(u=>u?.key===v.key&&u.id===v.id);
     if(!(i>=0))continue;
@@ -1564,6 +1577,7 @@ async function playReplay(events,id){
       const striking=['hit','direct'].includes(f.kind), deferred=!!f.beforeBoard&&(toss||striking);
       const initialBoard=deferred?f.beforeBoard:f.board;
       stage.dataset.kind=f.kind;stage.dataset.speed=frameSpeed;
+      if(f.duelSide!=null)stage.dataset.duelSide=f.duelSide;else delete stage.dataset.duelSide;
       if(toss)stage.dataset.coinPhase='arrival';else delete stage.dataset.coinPhase;
       $('replay-title').textContent=f.title;$('replay-info').textContent=striking&&deferred?'':f.info;
       $('replay-progress').textContent=(index+1)+' / '+frames.length;
@@ -1572,10 +1586,10 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(initialBoard);
-      if(!toss&&!striking)window.battleMedia?.effect(f.kind);
+      if(!toss&&!striking&&f.kind!=='magic-pair')window.battleMedia?.effect(f.kind);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
-      if(spellBoard)markCastSlot(f.cards[0]);
+      // An enchant remains attached to its physical slot; a spell is shown only at the clash.
 
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
       const actors=cards.map(v=>{
@@ -1588,12 +1602,18 @@ async function playReplay(events,id){
         const visual=deferred?replayActorBefore(v,board):v;
         const face=replayCard(striking?{...visual,action:''}:visual,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
-        put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+        put(el,face);vacateReplaySource(dim);
         return {el,key,v,face,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);const effects=$('replay-effects');
-      effects?.replaceChildren(...(!striking&&effect?[effect]:[]));
+      const slotOrigin=f.slotCast?replaySource(f.slotCast).origin:null;
+      if(f.slotCast&&slotOrigin&&effect){
+        effect.classList.add('slot-enchant-fx');effect.dataset.slotEffect='1';
+        effect.style?.setProperty?.('--anim-fast',String(1/frameSpeed));
+        effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
+      }
+      effects?.replaceChildren(...(!striking&&!f.slotCast&&effect?[effect]:[]));
       // Update the whole public board and the central readouts together at the reveal point.
       // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
       const reveal=()=>{
@@ -1605,7 +1625,7 @@ async function playReplay(events,id){
           const coins=face.querySelector('.replay-coins');
           const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
           face.replaceChildren(...children,...(coins?[coins]:[]));
-          const {dim}=replaySource(v);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+          const {dim}=replaySource(v);vacateReplaySource(dim);
         }
         $('replay-info').textContent=f.info;
       };

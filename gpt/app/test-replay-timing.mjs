@@ -65,18 +65,22 @@ console.log('PASS real engine: both attack sides, heads/tails, retained coins, a
  // This checks sequencing, not CSS pixels or browser animation rendering.
 const appSource=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
 const playSource=appSource.slice(appSource.indexOf('async function playReplay('),appSource.indexOf('function replayToggle('));
+const sourceCode=appSource.slice(appSource.indexOf('function replaySource('),appSource.indexOf('// Replay the local hand'));
+const vacancyCode=appSource.slice(appSource.indexOf('let replaySources=[];'),appSource.indexOf('function replayInert('));
 function node(cls=''){
-  const el={cls,dataset:{},style:{},children:[],open:false,hidden:false,textContent:'',
-    classList:{contains:c=>cls.split(' ').includes(c)},
-    replaceChildren(...children){this.children=children;},
+  const el={cls,get className(){return this.cls;},dataset:{},style:{},children:[],open:false,hidden:false,textContent:'',
+    classList:{contains:c=>cls.split(' ').includes(c),add(c){el.cls+=' '+c;}},
+    setAttribute(k,v){this[k]=v;},
+    replaceChildren(...children){this.children=children;for(const c of children)c.parentElement=this;},
+    remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this);},
     querySelector(s){return this.children.find(c=>c.cls===s.slice(1));},
     getBoundingClientRect(){return {width:100,height:145,left:0,top:0};},
     animate(){assert.notEqual(this.children[0]?.dataset.action,'destroy','destroyed actor must not fly or scale');},
     close(){this.open=false;}};
   return el;
 }
-const runLoop=async(speed,skipKind=null)=>{
-  const {S,events,snapshots}=scenario();
+const runLoop=async(speed,skipKind=null,fixture=null)=>{
+  const {S,events,snapshots}=fixture||scenario();
   const frames=replayFrames(events,S.cards,snapshots);
   const nodes=new Map(),timeline=[];
   const $=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
@@ -86,26 +90,48 @@ const runLoop=async(speed,skipKind=null)=>{
     $,
     S,localHands:snapshots,replaySpeed:speed,gameId:1,
     closeCardZoom(){},closeShadowPicker(){},closeEnchantPicker(){},closeBoardPanel(){},
-    syncReplaySpeed(){},replayInert(){},clearReplaySources(){},markReplayChanges(){},markCastSlot(){},
+    syncReplaySpeed(){},replayInert(){},markReplayChanges(){},markCastSlot(){},
     hideReplay(){stage.hidden=true;},
     replayFrames, freshCoinRoll, COIN_TIMING, IMPACT_TIMING,replayActorAt,replayActorBefore,
-    showReplayBoard(b){board=b;timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
-    replaySource(){return {origin:node('field-card')};},mk:(_,cls)=>node(cls),put:(el,...children)=>el.children.push(...children),
+    showReplayBoard(b){board=b;for(const P of b||[]){
+      const field=node('field');field.replaceChildren(...P.field.map((u,j)=>{
+        const cell=node('field-slot');Object.assign(cell.dataset,{slotNumber:String(j+1),engineSlot:String(u?.engineSlot??-1),field:String(P.p),slot:String(j)});
+        const tile=node(u?.kind==='hidden'?'back field-hidden':u?'card':'card empty');
+        if(u?.id)Object.assign(tile.dataset,{publicCard:u.id,publicKey:String(u.key)});
+        cell.replaceChildren(tile);return cell;
+      }));$(P.p?'enemy':'mine').replaceChildren(field);
+    }timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
+    mk:(_,cls)=>node(cls),put:(el,...children)=>{el.children.push(...children);for(const c of children)c.parentElement=el;if(children.some(c=>c.dataset.slotEffect==='1'))timeline.push({type:'slot-fx',field:el.dataset.field,slot:el.dataset.slot});},
     replayCard(v,view){const c=node('replay-card');c.dataset.action=v.action||'';const stats=node('replay-stats');
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
       c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
     battleEffect(f){if(!f.fx)return null;const e=node('battle-fx');e.children=[node('fx-damage')];return e;},
     optionalSprites:async()=>null,window:{battleMedia:{effect(){}}},
     returnPair:async()=>{},
-    pauseReplay:async(ms)=>{timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,
+    pauseReplay:async(ms)=>{const vacant=[0,1].flatMap(p=>($(p?'enemy':'mine').children[0]?.children||[]).flatMap(cell=>{
+      const original=cell.children[0],blank=cell.children.find(c=>c.dataset.replayVacant==='1');
+      assert.equal(!!original.dataset.replaySource,!!blank,'vacated source must show numbered empty slot');
+      if(blank){assert.equal(blank.cls,'card empty replay-vacant');return [{p,key:original.dataset.publicKey,id:original.dataset.publicCard,slot:Number(cell.dataset.engineSlot)}];}return [];
+    }));
+    const current=frames[Number($('replay-progress').textContent.split(' / ')[0])-1];
+    if(current)for(const v of current.cards){
+      if(v.action==='destroy')continue;
+      const actual=board?.[v.p]?.field.find(u=>u&&(v.key!=null?u.key===v.key&&u.id===v.id:u.engineSlot===v.slot&&(u.id===v.id||u.kind==='hidden')));
+      if(actual)assert.ok(vacant.some(x=>x.p===v.p&&x.slot===actual.engineSlot),'central actor must vacate its actual field slot: '+current.kind);
+    }
+    if(current?.kind==='enchant')assert.deepEqual(vacant,[],'enchant must not vacate any slot');
+    timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,vacant,
       info:$('replay-info').textContent,actions:$('replay-cards').children.map(a=>a.children[0].dataset.action),
+      centralFX:$('replay-effects').children.length,players:$('replay-cards').children.map(a=>Number(a.dataset.player)),
       stats:$('replay-cards').children.map(a=>a.children[0].querySelector('.replay-stats')?.textContent)});
       clock+=ms;if(skipKind===stage.dataset.kind&&(skipKind!=='coin'||stage.dataset.coinPhase==='toss'))stop();},
     // Variables that the replay function mutates are supplied in its own closure below.
   };
-  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[],replaySources=[];\n'+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;}};');
-  const {run,stop}=factory(...Object.values(callbacks));
-  await run(events,1);assert.equal(stage.hidden,true);
+  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[];\n'+sourceCode+vacancyCode+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;},clear:clearReplaySources};');
+  const {run,stop,clear}=factory(...Object.values(callbacks));
+  await run(events,1);assert.equal(stage.hidden,true);clear();
+  for(const p of [0,1])for(const cell of $(p?'enemy':'mine').children[0]?.children||[])assert.ok(cell.children.every(c=>!c.dataset.replaySource&&!c.dataset.replayVacant),'skip/end must clear temporary vacancy');
+  if(fixture)return timeline;
   const firstCoin=frames.find(f=>f.kind==='coin');
   const roll=timeline.find(x=>x.type==='wait'&&x.phase==='toss');
   const result=timeline.find(x=>x.type==='wait'&&x.phase==='result');
@@ -155,3 +181,104 @@ assert.match(appSource,/if\(!el\.animate\|\|v\.key==null\|\|v\.action==='destroy
 assert.match(css,/\.skill-label-ink\{[^}]*width:max-content/);
 assert.doesNotMatch(css,/\.unit-skill-name\{[^}]*text-overflow:ellipsis/);
 console.log('PASS skill-name fit in 20 size/text cases; destruction cut only, no destroyed-card FLIP/return');
+
+function spellScenario({side=0,mode='attack',capture=true,enchant=false,levels=[1,1],destroy=false,extra=false}={}){
+  const cards={...structuredClone(defs),M99001:{n:'마법 시험',t:'M',at:'불',lv:levels[0],cost:{t:0,a:{}}},M99002:{n:'상대 마법 시험',t:'M',at:'물',lv:levels[1],cost:{t:0,a:{}}},M99003:{n:'비공개 추가 마법',t:'M',at:'빛',lv:4,cost:{t:0,a:{}}},E99001:{n:'인챈트 시험',t:'E',at:'불',lv:1,keep:2,up:0,cost:{t:0,a:{}}}};
+  const deck=Array(30).fill('U99004');
+  const effects=destroy?{M99001:[['activated','적 필드 마법1 레벨<아군·적군 핸드 빈공간 수','slot_card','destroy','적 필드 마법1','instant']]}:{};
+  const S=newGame({cards,effects,decks:[deck,deck],seed:123,options:{coinRate:1}});
+  S.attacker=side;const A=S.players[side],D=S.players[1-side];
+  const setSpell=(P,slot,id='M99001')=>{P.field[slot]={kind:'M',card:{id,k:S.uid++},owner:P.i,slot,lv:cards[id].lv,acted:false,placedTurn:S.turn};};
+  if(mode==='held'){hooks(S).summon(A,'U99001',0,{});setSpell(A,1);hooks(S).summon(D,'U99002',0,{});}
+  if(mode==='attack'){setSpell(A,0);hooks(S).summon(D,'U99002',0,{});}
+  if(mode==='defend'){hooks(S).summon(A,'U99001',0,{});setSpell(D,0);}
+  if(mode==='single')setSpell(A,0);
+  if(mode==='waiting')setSpell(D,0);
+  if(mode==='both'){setSpell(A,0);setSpell(D,0,'M99002');}
+  if(destroy)for(const P of S.players)P.hand.fill(null);
+  if(extra)setSpell(S.players[1],1,'M99003');
+  if(enchant)D.ench[3].push({card:{id:'E99001',k:S.uid++},owner:A.i,keep:2,up:0,placedTurn:S.turn,ok:true,open:false});
+  act(S,{t:'ready'});const snapshots=new WeakMap(),start=S.log.length;
+  const events=act(S,{t:'ready'},{captureReplay:capture,onLocalHand:(board,hand)=>snapshots.set(board,hand)});
+  return {S,events,snapshots,log:S.log.slice(start),frames:replayFrames(events,cards)};
+}
+for(const side of [0,1])for(const mode of ['attack','defend','held','single','waiting','both']){
+  const s=spellScenario({side,mode}),plain=spellScenario({side,mode,capture:false});
+  assert.deepEqual(s.log,plain.log,'magic presentation cannot modify ordinary log');
+  assert.deepEqual(s.S.players,plain.S.players,'magic presentation cannot alter rules');
+  assert.ok(s.log.every(e=>!Object.hasOwn(e,'castOpponent')&&!Object.hasOwn(e,'castDuel')));
+  const spells=s.events.filter(e=>e.e==='magic');
+  assert.ok(spells.length);
+  for(const e of spells){
+    const frame=s.frames.find(f=>f.kind==='magic'&&f.board===e.board);
+    assert.ok(frame);
+    assert.equal(frame.fx.source,e.p);
+    assert.equal(frame.fx.target,undefined,'combat opponent does not imply actual target');
+    assert.equal(frame.cards[0].id,e.id);
+    const pair=['attack','defend','held'].includes(mode);
+    assert.equal(frame.cards.length,pair||e.castDuel?.first?2:1);
+    if(pair){
+      assert.equal(e.castOpponent.p,1-e.p);
+      assert.equal(frame.cards[1].key,e.castOpponent.key);
+      assert.deepEqual(frame.cards[1].stats,stats(e.board,e.castOpponent));
+    }else assert.equal(e.castOpponent,null);
+  }
+  if(mode==='held')assert.ok(s.events.findIndex(e=>e.e==='coin')<s.events.findIndex(e=>e.e==='magic'));
+}
+for(const side of [0,1]){
+  const s=spellScenario({side,enchant:true}),plain=spellScenario({side,enchant:true,capture:false});
+  assert.deepEqual(s.log,plain.log);assert.deepEqual(s.S.players,plain.S.players);
+  const f=s.frames.find(f=>f.kind==='enchant');
+  assert.ok(f);assert.deepEqual(f.cards,[]);
+  assert.equal(f.slotCast.field,1-side);assert.equal(f.slotCast.p,side);assert.equal(f.slotCast.slot,3);
+  const timeline=await runLoop(1,null,s);
+  assert.ok(timeline.some(x=>x.type==='slot-fx'&&x.field===String(1-side)&&x.slot==='3'));
+  assert.ok(timeline.some(x=>x.kind==='enchant'&&x.type==='wait'&&x.actions.length===0&&x.centralFX===0));
+  assert.ok(timeline.some(x=>x.kind==='magic'&&x.type==='wait'&&x.players.join(',')==='0,1'));
+}
+assert.match(css,/--duel-card:min\(20vw,12\.5svh,125px\)/);
+assert.match(css,/\.replay-actor\{\s*flex:0 0 var\(--duel-card\);width:var\(--duel-card\)/);
+assert.match(css,/\.replay-message\{\s*position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset\(50%\)/);
+assert.match(css,/\.battle-fx\[data-type=cast\]\[data-paired=true\]\[data-source="0"\]/);
+assert.match(css,/\.field-slot>\.slot-enchant-fx/);
+console.log('PASS spell confrontation: both players, held/first/defense/single/waiting/two spells, public identity, original engine state/log; slot enchant owner/field/empty-slot and no central FX');
+
+for(const side of [0,1])for(const levels of [[1,1],[1,3],[3,1]]){
+  const s=spellScenario({side,mode:'both',levels}),plain=spellScenario({side,mode:'both',levels,capture:false});
+  assert.deepEqual(s.log,plain.log);assert.deepEqual(s.S.players,plain.S.players);
+  const spells=s.events.filter(e=>e.e==='magic'), first=levels[1]<levels[0]?1-side:side;
+  assert.deepEqual(spells.map(e=>e.p),[first,1-first]);
+  const pre=s.frames.find(f=>f.kind==='magic-pair'),casts=s.frames.filter(f=>f.kind==='magic');
+  assert.ok(pre&&s.frames.indexOf(pre)<s.frames.indexOf(casts[0]));
+  assert.deepEqual(pre.cards.map(v=>v.p).sort(),[0,1]);
+  assert.ok(pre.cards.every(v=>v.action===''));
+  assert.equal(pre.fx,undefined);
+  assert.equal(casts[0].cards.length,2);
+  assert.equal(casts[0].cards.find(v=>v.action==='cast').p,first);
+  assert.equal(casts[1].cards.length,1);assert.equal(casts[1].duelSide,1-first);
+  const timeline=await runLoop(1,null,s);
+  const arrive=timeline.findIndex(x=>x.kind==='magic-pair'&&x.type==='wait'&&x.players.join(',')==='0,1'&&x.actions.every(a=>!a)&&x.centralFX===0);
+  const activate=timeline.findIndex(x=>x.kind==='magic'&&x.type==='wait');
+  assert.ok(arrive>=0&&activate>arrive);
+  assert.equal(timeline[activate].actions[first],'cast');assert.equal(timeline[activate].centralFX,1);
+}
+for(const side of [0,1]){
+  const s=spellScenario({side,mode:'both',levels:[1,2],destroy:true});
+  assert.equal(s.events.filter(e=>e.e==='magic').length,1,'destroyed opposing magic cannot cast');
+  const gone=s.events.find(e=>e.e==='magicGone');
+  assert.ok(gone&&gone.revealedDestroyKey!=null);
+  const death=s.frames.find(f=>f.kind==='destroy'&&f.board===gone.board);
+  assert.ok(death&&death.cards[0].id==='M99002'&&death.cards[0].action==='destroy');
+  assert.equal(death.duelSide,1-side);
+  const plain=spellScenario({side,mode:'both',levels:[1,2],destroy:true,capture:false});
+  assert.deepEqual(s.log,plain.log);assert.deepEqual(s.S.players,plain.S.players);
+}
+const extra=spellScenario({side:0,mode:'both',extra:true});
+const pre=extra.frames.find(f=>f.kind==='magic-pair');
+assert.ok(pre.board[1].field.some(u=>u?.kind==='hidden'&&u.engineSlot===1));
+assert.ok(pre.cards.every(c=>c.id!=='M99003'));
+console.log('PASS dual spell prelude and level/attacker order: 6 cases, both-side destruction cancellation, hidden unrelated spell, actual replay sequence');
+
+assert.match(css,/\[data-replay-source\][\s\S]*?\.attached-item\{visibility:hidden\}/);
+assert.match(css,/\.field-slot>\.replay-vacant\{[\s\S]*?position:absolute/);
+console.log('PASS numbered empty source slots for real combat/magic replay frames, including deferred reveal, enchant and cleanup');

@@ -252,7 +252,7 @@ const setNormal = (x, u, left = Infinity) => { u.gsk = { name: '일반공격', r
 P.M02357 = {
   activated: x => { const L = x.A.filter(u => x.skill(u).split('/').includes('증오능력')); if (!L.length) return; for (const u of x.B.slice(0, L.length + 1)) setNormal(x, u, 1); x.grantOwn(L, '증오확산', false); },
   // 방어시 자신을 공격한 유닛과 그 다음 행동 가능한 적 유닛 1은 AP/DP/HP -1
-  skills: { 증오확산: { on_defend: x => { if (!x.other) return; const t = x.B.find(v => v !== x.other && v.slot > x.other.slot && !v.acted && !x.stun(v)); x.add([x.other, t].filter(Boolean), all(-1)); } } },
+  skills: { 증오확산: { on_defend: x => { if (!x.other) return; const t = x.B.find(v => v !== x.other && !v.acted && !x.stun(v)); x.add([x.other, t].filter(Boolean), all(-1)); } } },
 };
 // 소년의지루함
 P.M02362 = {

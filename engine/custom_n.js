@@ -1,3 +1,4 @@
+import { ATK as SK_ATK, DEF as SK_DEF, MID as SK_MID } from './skills_o.js';
 import { temporaryHandLevelChange } from './hand.js';
 // N조 유닛 직접 구현. x = effects.js customApi 도우미 (x.self 자신, x.other 전투 상대, x.ap 전투 시작 AP, x.fx 이번 공격)
 const uid = x => x.S.uid++;
@@ -87,6 +88,7 @@ const stealDefense = x => {
   const rows = (g && (g.both || !g.atk) ? g.rows : own).filter(r => DEF.includes(r[0]) && !(r[7] || '').includes('G'));
   const name = g && !g.atk ? g.name : (x.card(o.card).sk || '일반공격'); if (name === '일반공격') return;   // 방어기술이 없는 유닛
   if (!rows.length || name.includes('기술방어')) return;
+  { const n = name.split('/').at(-1); if (n === '리제너레이션' || n in SK_ATK && !(n in SK_DEF) && !(n in SK_MID)) return; }   // 공격기술은 못 빼앗음(원작)
   o.gsk = g && (g.atk || g.both)
     ? { name: g.name, rows: g.rows.filter(r => ATK.includes(r[0])), atk: true, both: true, left: g.left, src: null }
     : { name: '일반방어', rows: [], atk: false, left: Infinity, src: null };
