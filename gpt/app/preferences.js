@@ -1,4 +1,4 @@
-import {frameSound,actionSound} from './battle_audio.js?v=20261231-sound112';
+import {frameSound,actionSound} from './battle_audio.js?v=20261231-pace114';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',
@@ -72,7 +72,7 @@ function sound(name,p,preview=false){
  // AI may place several cards within one animation frame. Do not stack the
  // same quiet placement cue; all important combat cues still play.
  const now=performance.now();
- if(!preview&&['flip','flip1','mov','bell','pop'].includes(name)){
+ if(!preview&&['flip','flip1','dec','bell','pop'].includes(name)){
   if(lastSoftCue===name&&now-lastSoftAt<100)return;
   lastSoftCue=name;lastSoftAt=now;
  }
@@ -93,7 +93,7 @@ function paint(){
 }
 function start(){
  active=true;scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
- paint();play(chosen,saved.music);sound('turnstart',saved);
+ paint();play(chosen,saved.music);
 }
 function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close()}
 function preview(){
@@ -164,6 +164,7 @@ el('apply').onclick=()=>{
 el('close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
 el('open').onclick=open;el('open').hidden=false;
 window.battleMedia={start,stop,open,silence,
+ button:()=>{if(active)sound('pop',saved)},
  effect:frame=>{if(active)sound(frameSound(frame),saved)},
  action:(events,definitions,afterReplay)=>{if(active)sound(actionSound(events,definitions,afterReplay),saved)}
 };
