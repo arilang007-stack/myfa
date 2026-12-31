@@ -916,8 +916,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   grid-template-columns:42% 16% 42%;gap:0;padding:0;border-radius:0;border:0;
   border-bottom:1px solid #436077;background:#0b1726f5;box-shadow:none;z-index:auto
 }
-/* Approved symmetric scoreboard: five equal columns per player. The Fold
-   camera falls between soul and LP; no opponent-only offset or blank column. */
+/* Approved mirrored scoreboard: team/role on the outer edges, identical
+   left-to-right metric order in four equal columns. */
 #battle[data-layout=b] .player-summary{
   grid-row:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   grid-template-rows:66% 34%;align-items:stretch;gap:0;
@@ -942,6 +942,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle[data-layout=b] .player-summary .metrics{
   grid-area:1/2/2/6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   align-items:stretch;gap:0;min-width:0
+}
+#battle[data-layout=b] .player-summary[data-summary-player="1"] .side-head{
+  grid-area:1/5/2/6;border-right:0;border-left:1px solid #415a70
+}
+#battle[data-layout=b] .player-summary[data-summary-player="1"] .metrics{
+  grid-area:1/1/2/5
 }
 #battle[data-layout=b] .player-summary .metric{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.3svh,4px);
