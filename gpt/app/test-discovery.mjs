@@ -58,10 +58,8 @@ for(const mode of ['direct','zero','sealed','temporary']){
  const frame=ev.find(e=>e.e==='direct'&&e.source.id==='U06686');
  assert.ok(frame);const [seen,other]=hands.get(frame.board);
  assert.equal(other.hup,undefined);
- if(mode==='temporary'){
-  assert.equal(handUnitUpkeep(S,seen),1);
-  assert.deepEqual(seen.episodeBack.cost,{a:{물:5},t:8});
- }else assert.equal(handUnitUpkeep(S,seen),mode==='direct'?3:4);
+ // 라이프 직접 공격에서는 공격 기술이 발동하지 않음(원작): 핸드 유지비가 그대로여야 함
+ assert.equal(handUnitUpkeep(S,seen),mode==='temporary'?2:4);
 }
 {
  // Replay through the saved shuffle, then continue with legal passes and shuffles.

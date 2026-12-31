@@ -80,7 +80,7 @@ const blockOdd = x => {
   if (x.attrKinds() >= 2 || !x.handEmpty(x.foe)) return;
   const m = x.foe.field.find(u => u && u.kind === 'M' && u.lv % 2 === 1); if (!m) return;
   const lv = m.lv - 1; x.foe.field[m.slot] = null; x.addHand(x.foe, x.cardAt(m.card.id, lv));
-  const n = Math.ceil(lv / 2); if (n) { x.add([x.self], { hp: -n }); x.slay([x.self]); }
+  const n = Math.ceil(m.lv / 2); if (n) { x.add([x.self], { hp: -n }); x.slay([x.self]); }   // 줄기 전 레벨로 셈(원작)
 };
 reg('06989 06991 06993 06995 06997 06999 07001', { on_destroy: rift, on_summon: blockOdd });
 
@@ -239,7 +239,7 @@ pen('I01496', { on_attack: x => { if (x.ap >= 1) x.me.nextSoul.t += 2; } });
 pen('I01497', { on_kill: x => { const t = x.B.find(u => !u.acted); if (!t) return; x.toNeutral(t); x.grant([t], '솔생성'); if (t.gsk?.name === '솔생성') t.gsk.left = Infinity; } });
 
 // ---------- 아이템: 달콤한선물(합심·질투) ----------
-const sweet = { noSkill: true, statuses: { 합심: FA1.M01917.statuses.합심, 질투: FA1.M01918.statuses.질투 }, skills: FA1.M01917.skills,
+const sweet = { statuses: { 합심: FA1.M01917.statuses.합심, 질투: FA1.M01918.statuses.질투 }, skills: FA1.M01917.skills,
   on_destroy: x => { x.status(x.A.filter(u => u !== x.self && !u.st?.length), '합심', 3); x.status(x.B.filter(u => !u.st?.length), '질투', 3); } };
 for (let i = 1388; i <= 1394; i++) M['I0' + i] = sweet;
 

@@ -7,7 +7,7 @@ const st3 = v => ({ ap: v[0], dp: v[1], hp: v[2] });
 const attr = (x, u) => x.d(u).at;
 const perm = (x, L, spec) => x.addT(L, spec, 'permanent');
 const permSet = (u, spec) => { for (const [s, set] of Object.entries(spec)) u.mods.push({ s, set, until: 'perm' }); };
-const grantPerm = (x, u, name) => { x.grant([u], name); if (u.gsk?.name === name) u.gsk.left = Infinity; };
+const grantPerm = (x, u, name) => { x.grant([u], name); if (u.gsk?.name === name) { u.gsk.left = Infinity; u.gsk.add = true; } };
 const giveOwn = (x, L, name, n) => x.status(L, name, n);
 // 바로 발동하지 않는 상태(다음 소울코스트부터)
 const silent = (x, u, name, turns, src) => { if (!x.live(u) || u.kind !== 'U') return; u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: turns, src, eid: null, n: 0, total: turns }); };
@@ -160,7 +160,7 @@ const heir = {
 // ---------- 업킵류(소환과 동시에 해제) ----------
 const zeroOne = x => permSet(x.self, { ap: 0, dp: 0, hp: 1 });
 const landSwap = (from, to) => x => { if (x.me.back.some(L => x.card(L).n === from)) x.swapLand(x.me, from, to, 1); else zeroOne(x); };
-const shadowCopy = x => { for (const u of x.A) if (u !== x.self) x.morphTo(u, x.self.card.id); };
+const shadowCopy = x => { for (const u of x.A) if (u !== x.self) x.cloneOn(u, x.self, true); };   // 아이템은 이어받음(원작)
 // ---------- 소울체인지 ----------
 const soulSwap = x => {
   const u = x.B.find(v => v.lv >= 2); if (!u) return;

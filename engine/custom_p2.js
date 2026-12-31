@@ -251,7 +251,7 @@ M.U08561 = { drop: ['on_attack', 'on_destroy'],
   selfDie: x => { const i = x.me.grave.findLastIndex(c => gr(c) === 'event' && c !== x.self.card); if (i < 0) return; const [c] = x.me.grave.splice(i, 1); if (!x.addHand(x.me, c)) { x.me.grave.push(c); return; }
     x.me.nextSoul.t -= Math.min(Math.ceil((cd(x, c).lv || 0) / 2), Math.max(0, x.me.nextSoul.t)); } };
 M.U08661 = { drop: ['on_destroy'], selfDie: x => { const k = x.killer; if (!k || k.lv > x.self.lv) return; x.set([k], { ap: 0, dp: 0 }); x.status([k], '중급열사', 3); k.acted = true; x.toBack([k]); } };
-M.U08395 = { drop: ['on_destroy'], atkHit: x => x.grant([x.self], '기술파괴', 'n_turns:99'),
+M.U08395 = { drop: ['on_destroy'], atkHit: x => { x.grant([x.self], '기술파괴', 'n_turns:99'); if (x.self.gsk) x.self.gsk.add = true; },
   selfDie: x => { const L = HC(x.foe).filter(c => gr(c) !== 'legend').sort((a, b) => (cd(x, b).dp || 0) - (cd(x, a).dp || 0)); if (L[0]) { x.foe.hand[x.foe.hand.indexOf(L[0])] = null; x.foe.grave.push(L[0]); } },
   shadow: [x => { const L = x.foe.grave.filter(c => cd(x, c).t === 'U').sort((a, b) => (cd(x, b).lv || 0) - (cd(x, a).lv || 0)).slice(0, 2); x.kill([x.self]);
     for (const c of L) if (x.summonAt(c.id, 'next', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1); }] };

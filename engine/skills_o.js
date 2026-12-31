@@ -79,7 +79,7 @@ ATK.솔버스트 = k => { const a = k.P.soul.t; k.self({ ap: ['+', a] }); k.P.so
 ATK.서먼라이팅 = onWin(k => put(k, 300177));
 ATK.돌파공격 = k => { if (k.ap < 1) return; if (k.DP > 0) for (const u of k.B) if (u !== k.foe) k.x.add([u], { ap: -k.DP, dp: -k.DP }); k.hit(k.n()); };
 ATK.순화능력 = always(k => { if (k.AP >= 5) { k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } });
-ATK.관통무시 = k => { if (k.ap < 1) return; const b = k.base(), u = k.Q.field[k.foe.slot + 1]; if (u?.kind === 'U') hurt(k, u, T((b + 1) / 2), 'dp'); k.hit(b); };
+ATK.관통무시 = k => { if (k.ap < 1) return; const b = k.base(), u = k.Q.field[k.foe.slot + 1]; if (u?.kind === 'U') hurt(k, u, T((b + 1) / 2), 'dp'); if (k.alive(b)) k.t.dp = ['-', T((b + 1) / 2)]; k.hit(b); };
 ATK.강한공포 = plus(k => k.lv < k.LV ? 0 : 2);
 ATK.강한치명 = k => { if (k.ap < 1) return; const n = k.n(); if (k.AP > 1) k.t.ap = ['=', 1]; if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
 ATK.시체폭발 = k => { if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); if (win(k, n)) { let v = k.HP; for (const u of k.B) { if (u === k.foe) continue; if (v < 0) break; const h = k.x.raw(u, 'hp'); wound(k, u, v); v -= h; } } k.hit(n); };
@@ -256,7 +256,7 @@ ATK.퍼니쉬먼트 = k => { if (k.ap < 1) return; let a = 0; const c = k.foe.ki
 ATK.알파게놈 = always(k => { const u = k.A.find(u => u !== k.me && attr(k, u) === '불'); if (u && !k.x.has(u, '돌연변이')) later(k, u, '돌연변이', 2); k.self({ ap: ['+', 1], hp: ['+', 1] }); });
 ATK.화무 = always(k => { const L = k.A.filter(u => u !== k.me); if (L.length) { k.x.add(L, { ap: 1 }); k.self({ hp: ['+', L.length] }); } });
 ATK.레이트섬머 = onWin(k => { const u = nx(k); if (u) later(k, u, '중급열사', 2); });
-ATK.악마의힘 = k => { if (k.ap < 1) return; for (const u of [k.foe, ...k.B.filter(u => u !== k.foe)].slice(0, 2)) { swordless(k, u); k.x.set([u], { dp: -3 }); } k.hit(k.base()); };
+ATK.악마의힘 = k => { if (k.ap < 1) return; for (const u of [k.foe, ...k.B.filter(u => u !== k.foe)].slice(0, 2)) { swordless(k, u); if (u === k.foe) k.t.dp = ['=', -3]; else k.x.set([u], { dp: -3 }); } k.hit(k.base()); };
 ATK.미스틱더스트 = always(k => {
   const i = k.P.grave.findLastIndex(c => k.x.card(c).t === 'I' && k.x.card(c).at === '숲');
   if (i >= 0 && !k.me.item) { const [c] = k.P.grave.splice(i, 1); k.x.equip(k.me, c.id); return; }
@@ -346,7 +346,7 @@ for (const n of ['장비', '마법', '야수']) DEF[(n === '마법' ? '주문' :
 DEF.기선제압 = k => { const g = k.foe.gsk; if (g?.fresh != null && g.fresh === (k.x.S.fightNo ?? k.x.S.turn)) return;   // 이번 방어에서 막 받은 기술은 다음 전투부터(원작)
   if (k.LV >= k.lv) k.fx.bonus -= 1; };
 DEF.U07161 = k => { const a = k.me.affOv ?? k.x.d(k.me).aff; if (a && a !== '없음') k.fx.bonus -= a === '크룩스교국' ? 2 : 1; };   // 카드 글엔 없지만 원작엔 있는 방어기술
-for (let n = 8387; n <= 8391; n++) DEF['U0' + n] = k => { k.x.make(['순수한어둠', '원죄의화염', '대양의시초', '태초의기운', '미지원소발견'][n - 8387], 'empty', 1, true, k.x.S.players.indexOf(k.Q)); k.x.grant([k.foe], '기선제압', 'permanent'); if (k.foe.gsk) k.foe.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; };   // 힘의원천: 바뀐 기술은 다음 전투부터
+for (let n = 8387; n <= 8393; n++) DEF['U0' + n] = k => { k.x.make(['순수한어둠', '원죄의화염', '대양의시초', '태초의기운', '미지원소발견', '최초의풍화', '창조의빛'][n - 8387], 'empty', 1, true, k.x.S.players.indexOf(k.Q)); k.x.grant([k.foe], '기선제압', 'permanent'); if (k.foe.gsk) { k.foe.gsk.add = true; k.foe.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 힘의원천: 바뀐 기술은 다음 전투부터
 DEF.코인디펜스 = k => { k.fx.bonus -= heads(k.foe); };
 MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.lv, hp: -u.lv }); });
 MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });
@@ -382,7 +382,7 @@ DEF.절대의지배자 = k => { if (k.lv >= k.LV) return; k.x.set([k.me], { ap: 
 // 방어강탈: 데미지는 보통 공격과 같고, 상대의 방어기술을 가져옴(상대는 일반방어)
 const ability = (k, u, d) => k.x.addT([u], d, 'permanent');
 ATK.U08341 = k => { if (k.ap < 1) return; const u = mate(k, free); if (u) ability(k, u, { ap: 1, hp: 1 }); k.x.grant([k.me], '강철화'); if (k.DP < k.ap) k.hit(k.n()); };
-ATK.U08504 = onWin(k => { const B = k.P.back; for (let i = B.length - 1; i >= 0; i--) if (k.x.card(B[i]).at) { const p = k.x.prod(B[i]); if (p.t === 1) { k.P.grave.push(B[i]); B[i] = { id: 'L00083', k: k.x.S.uid++, made: true }; k.x.grant([k.me], '솔생성'); break; } } });
+ATK.U08504 = onWin(k => { const B = k.P.back; for (let i = B.length - 1; i >= 0; i--) if (k.x.card(B[i]).at) { const p = k.x.prod(B[i]); if (p.t === 1) { k.P.grave.push(B[i]); B[i] = { id: 'L00083', k: k.x.S.uid++, made: true }; k.x.grant([k.me], '솔생성'); if (k.me.gsk) k.me.gsk.add = true; break; } } });
 ATK.U08315 = always(k => { const u = k.B.slice().sort((p, q) => p.lv - q.lv)[0]; if (u) k.x.status([u], '스턴', 1); });   // 적 최저레벨 유닛
 ATK.U08619 = k => {
   const v = landCount(k.P, 'L00286', 'L00279'), c = { id: 'U04218', k: k.x.S.uid++, made: true };
@@ -397,7 +397,7 @@ ATK.기사의귀감 = k => {
 };
 ATK.심해의신비 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); k.hit(n); if (k.me.card.id !== 'U03219' || !win(k, n)) return;
-  const u = mate(k, free); if (!u) return; const i = u.slot, P = k.P; P.field[i] = null; P.grave.push(u.card); if (u.item) P.grave.push(u.item); k.x.summonIn(P, { id: 'U03219', k: k.x.S.uid++, made: true }, i);
+  const u = mate(k, free); if (!u) return; const i = u.slot, P = k.P; k.x.cloneOn(u, k.me);
   const v = P.field[i], B = P.back; if (v && !(B.length && B.every(c => k.x.card(c).at === '물'))) k.x.toNeutral(v);
 };
 ATK.전장의슬픔 = k => {
@@ -514,3 +514,13 @@ ATK.진두지휘 = k => {   // 데미지는 오르기 전 공격력으로
 ATK.신검장착 = k => { const n = k.n(); if (k.ap > 0) k.hit(n); if (!k.me.item) give(k, k.me, 201639); };   // 장착은 데미지를 정한 뒤
 ATK.U08338 = k => { const n = k.n(); if (!(k.ap > 0)) return; const f = k.B.find(u => u !== k.foe && free(u)); k.x.status([k.foe, f].filter(Boolean), '약점부여', 2); k.hit(n); };   // 상대 + 맨 앞 행동가능 유닛
 ATK.엑스웨폰 = k => { const n = k.n(), over = n - k.HP; if (!(n > 0)) return; if (over > 0 && !k.safe) { const u = k.B.find(u => u !== k.foe && free(u)); if (u) k.x.hp([u], over + (k.me.kills || 0)); } k.hit(n); };   // 맨 앞 행동가능 유닛
+// ---------- 12-31 2차 점검(상태·아이템이 붙은 장면) ----------
+ATK.방어지원 = always(k => k.self({ dp: ['=', k.P.field.filter(Boolean).length - 1] }));   // 필드 마법도 셈
+ATK.치료능력 = always(k => { for (const u of k.A) if (u !== k.me) k.x.resetTurn(u); });      // 상태로 늘어난 수치도 풀림
+ATK.환상제어 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.foe.st?.length) return void k.hit(n); k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; if (n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
+ATK.환상봉인 = always(k => { if (k.foe.st?.length) { k.t.ap = ['=', 0]; k.t.dp = ['=', 0]; } });   // 데미지는 원래 DP로
+ATK.쉐이킹 = always(k => { const e = 2 * k.x.S.opt.slots - [k.P, k.Q].reduce((n, P) => n + P.field.filter(Boolean).length, 0); for (const u of k.B) if (u !== k.foe) hurt(k, u, e, 'dp'); });
+ATK.환상훔치기 = always(k => { const s = k.foe.st?.[0]; if (!s) return; k.foe.st = k.foe.st.slice(1);
+  k.x.S.log.push({ e: 'statusGone', p: k.foe.owner, slot: k.foe.slot, name: s.name, why: 'remove' });
+  const n = k.x.mu(k.P); if (n > 0) k.x.statusQuiet(k.me, s.name, n); });   // 훔친 상태는 그 자리에서 발동하지 않음
+DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.x.heroAll(1); k.x.grant([u], '기선제압', 'permanent'); if (u.gsk) { u.gsk.add = true; u.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 영웅적위업: 공격기술은 그대로

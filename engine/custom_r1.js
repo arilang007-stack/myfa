@@ -219,7 +219,7 @@ const heroEntry = x => { if (x.fromHand) x.status([x.self], '히어로', 3); };
 for (const [id, name] of [['06635', '마력흡수'], ['06639', '지옥의불길'], ['06643', '워터스트림'], ['06647', '위압의포효'], ['06651', '라이프콜렉트'], ['06655', '강렬한집중'], ['06659', '천상의벼락']])
   full(id, { atkSeal: x => x.hero(name), on_summon: heroEntry, statuses: { 히어로: heroState } });
 hz('06660', {});
-full('06661', { atkSeal: counter, defPre: x => { if (x.self.heroDef) return; x.self.heroDef = true; x.heroAll(1); x.grant([x.self], '기선제압', 'permanent'); if (x.self.gsk) x.self.gsk.fresh = x.S.fightNo ?? x.S.turn; } });
+full('06661', { atkSeal: counter, defPre: x => { if (x.self.heroDef) return; x.self.heroDef = true; x.heroAll(1); x.grant([x.self], '기선제압', 'permanent'); if (x.self.gsk) { x.self.gsk.add = true; x.self.gsk.fresh = x.S.fightNo ?? x.S.turn; } } });
 full('06638', {
   atkSeal: x => { if (x.raw(x.self, 'ap') < 1) return; const t = x.other || x.B[0]; if (t) x.add([t], { ap: -2, dp: -2 }); },
   selfDie: x => { const c = x.self.card, i = x.me.grave.indexOf(c); if (i < 0 || freeHand(x.me) < 0) return; x.me.grave.splice(i, 1); c.hadd = { ap: (c.hadd?.ap || 0) - 1, hp: (c.hadd?.hp || 0) - 1 }; c.raceOv = '좀비'; x.addHand(x.me, c); },
@@ -488,7 +488,7 @@ full('06515', {
 });
 full('06707', {
   atkHit: atk1((x, o) => { if (o && x.live(o) && x.raw(o, 'ap') >= 5) x.set([o], { ap: 0, dp: 0 }); }),
-  selfDie: x => { x.status(x.A.filter(u => u !== x.self && !u.st?.length), '합심', 3); x.status(units(x.foe), '질투', 3); },
+  selfDie: x => { x.status(x.A.filter(u => u !== x.self && !u.st?.length), '합심', 3); x.status(units(x.foe).filter(u => !u.st?.length), '질투', 3); },
   statuses: {
     합심: { on: x => x.addOwn([x.self], '합심공격'), end: x => { x.self.xsk = x.self.xsk?.filter(s => s.name !== '합심공격'); } },
     질투: { on: x => x.addOwn([x.self], '질투방어'), end: x => { x.self.xsk = x.self.xsk?.filter(s => s.name !== '질투방어'); } },
@@ -534,7 +534,7 @@ const discoverLand=x=>{
   if(x.me.i===0)x.S.log.push({e:'handFx',p:0,skill:'신천지발견',id:h?.id,reason,
     fromUp,toUp:reason?fromUp:fromUp-1,color:!d?.at||['무','없음'].includes(d.at)?'NCS':d.at});
 };
-full('06686', { atkSeal:discoverLand, directAttack:discoverLand, turn_start:ecTick, on_summon:ecTick });
+full('06686', { atkSeal:discoverLand, turn_start:ecTick, on_summon:ecTick });
 full('06843', {
   atkKill: x => {
     const h = handOf(x, x.me, d => d.t === 'U' && !isEc(d))[0]; if (h) h.raceOv = '에카마엘';
@@ -713,7 +713,7 @@ full('07976', {
   defPre: x => {
     const t = x.A.find(u => u !== x.self && !u.acted); if (!t) return;   // 자신 뒤가 아니라 맨 앞에서부터 행동가능한 첫 유닛
     const stats = Object.fromEntries(STATS.map(k => [k, x.raw(x.self, k)])), slot = t.slot;
-    x.morphTo(t, 'U07976'); const n = x.me.field[slot]; if (!n || n === t) return;
+    x.cloneOn(t, x.self); const n = x.me.field[slot]; if (!n || n === t) return;   // 자신을 상태·아이템까지 복사(원작)
     x.set([n], stats); plainPerm(x, x.self); plainPerm(x, n);
   },
 });

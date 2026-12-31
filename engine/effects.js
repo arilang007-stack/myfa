@@ -542,6 +542,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
       if (!live(u) || !from) return null; const P = S.players[u.owner], at = u.slot, it = u.item, C0 = { ...from, mods: (from.mods || []).map(m => ({ ...m })) }, fi = from.item;
       if (inherit) u.item = null;
       H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u) { if (inherit) u.item = it; return null; }
+      if (n.item && !inherit && S.striking) P.grave.push(n.item);
       copyUnit(C0, n); n.card = { ...from.card, k: S.uid++, made: true }; n.item = null;
       if (fi && inherit) { n.mods = n.mods.filter(m => m.src !== fi.id); if (n.gsk?.src === fi.id) n.gsk = null; }
       if (fi && !inherit) n.item = { ...fi, k: S.uid++, made: true };
@@ -603,6 +604,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     live, resetTurn: u => { resetTurn(u); synergy(S, null); }, takeOff: u => (u?.item ? unwear(u) : null), breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
+    statusQuiet: (u, name, turns) => { if (!live(u)) return; const f = n => n.replace(/^(하급|중급|상급)/, ''); const g = n => ({ 중급: 2, 상급: 3 })[n.slice(0, 2)] || 1; if ((u.st || []).some(s => f(s.name) === f(name) && g(s.name) > g(name))) return; u.st = (u.st || []).filter(s => f(s.name) !== f(name)); u.st.push({ name, left: turns, src: ctx.src, n: 1, total: turns }); H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns }); },   // 발동 없이 걸기만
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
       if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return;
       const src = ctx.unitSrc || (CUSTOM[ctx.src]?.statuses?.[name] || CUSTOM[ctx.src]?.states?.[name] ? ctx.src : null), row = src && (S.effects?.[src] || []).find(r => r[3] === 'apply_status' && statusArg(r[4], r[5])?.name === ST(name));
@@ -2353,14 +2355,6 @@ function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   if (atk && T === ATK && name === '카르마어택' && itemSkill(u)?.[0] === name &&
       !(g && (g.both || g.atk)) && !xSide(u, true) && CUSTOM[u.item.id]?.on_kill) return karmaItemAttack;
   return !granted && !u.sealed && T[id] || T[name] || null;
-}
-// No defender or coin roll on a life hit. Only run explicitly opted-in
-// attack skills, using the same ability gates as the unit combat path.
-export function directAttackSkill(S,H,me){
-  const id=me.item?.skillCard||me.skillCard||me.card.id;
-  const f=CUSTOM[id]?.directAttack;
-  if(!f||!S.effects||me.noAbility||!ownSkill(S,me,'atk'))return;
-  unitCustom(S,H,id,me.owner,f,{self:me,ap:H.stat(me,'ap'),src:id,sourceCard:me.card});
 }
 function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;

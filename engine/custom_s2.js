@@ -231,7 +231,7 @@ reg('08105 08109', {
   shadow: [shift],
   on_summon: x => {
     const u = x.self, k = u.soulOv || u.card.costOv || x.d(u).cost || { a: {}, t: 0 }, col = Object.values(k.a || {}).reduce((a, b) => a + b, 0), neu = Math.max(0, k.t - col);
-    for (const e of x.B) if (e.lv <= Math.floor(u.lv / 2)) x.grant([e], '일반공격');
+    for (const e of x.B) if (e.lv <= Math.floor(u.lv / 2)) { x.grant([e], '일반공격'); if (e.gsk) e.gsk.solo = true; }
     if (col) x.add(x.B.filter(e => e.lv <= neu), { ap: -col, dp: -col });
   },
 });
@@ -239,7 +239,7 @@ reg('08105 08109', {
 // ---------- 트레져헌팅 유닛 ----------
 const HUNT = ['시온', '시엔', '디아스', '프레야스타크', '탐험왕'];
 const hunt = x => { if (x.stName !== '트레져헌팅') return false; born(x, HUNT[Math.floor(x.S.rng.next() * HUNT.length)], 'last'); };
-const sealFoes = x => { for (const u of x.B) x.grant([u], '일반공격'); };
+const sealFoes = x => { for (const u of x.B) { x.grant([u], '일반공격'); if (u.gsk) u.gsk.solo = true; } };
 const addDet = x => x.addOwn([x.self], '디토네이트');
 const detSkill = Y.U07327.skills;
 const coinUp = n => (c) => !c ? undefined : c.op === '+' ? { ...c, n: c.n + n } : c.op === '-' ? { ...c, n: Math.max(0, c.n - n) } : undefined;
@@ -423,7 +423,7 @@ const blockEven = x => {
   if (x.attrKinds() >= 2 || !x.handEmpty(x.foe)) return;
   const m = x.foe.field.find(u => u && u.kind === 'M' && u.lv > 0 && u.lv % 2 === 0); if (!m) return;
   const lv = m.lv - 1; x.foe.field[m.slot] = null; x.addHand(x.foe, x.cardAt(m.card.id, lv));
-  const n = Math.ceil(lv / 2); if (n) { x.add([x.self], { hp: -n }); x.slay([x.self]); }
+  const n = Math.ceil(m.lv / 2); if (n) { x.add([x.self], { hp: -n }); x.slay([x.self]); }   // 줄기 전 레벨로 셈(원작)
 };
 const soulCut = x => { if (x.ap >= 1) x.me.nextSoul.t -= 1; };
 reg('06990 06992 06994 06996 06998 07000 07002', {

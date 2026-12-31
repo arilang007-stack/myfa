@@ -86,7 +86,7 @@ const addDet = x => x.addOwn([x.self], '디토네이트');
 const detSkill = { 디토네이트: { on_destroy: detonate } };
 const loseLevel = (x, u) => { const k = soulOf(x, u); if (u.lv <= 1) return; if (k.t > 1) { const c = Object.keys(k.a).find(c => k.a[c] > 0); if (c) k.a[c]--; k.t--; setSoul(u, k); } else if (upkeep(x, u) > 0) u.upd = (u.upd || 0) - 1; else return; u.lv--; };
 const sweep = x => { const o = x.other; if (x.ap < 1 || !o) return; loseLevel(x, o); if (o.lv <= x.self.lv) x.fx.bonus += 3; };
-const sealFoes = x => { for (const u of x.B) sealT(u); };
+const sealFoes = x => { for (const u of x.B) { x.grant([u], '일반공격'); if (u.gsk) u.gsk.solo = true; } };   // 방어 기술도 함께 일반이 됨(원작)
 P.U07320 = { on_attack: sweep };
 P.U07327 = { on_attack: sweep, on_summon: sealFoes, shadow: [undefined, addDet], skills: detSkill };
 P.U07323 = {

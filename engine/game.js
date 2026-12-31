@@ -8,7 +8,7 @@ import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } fro
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { auraNow, runEffects, runSkills, directAttackSkill, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
@@ -673,7 +673,7 @@ export function fxTransform(S, u, id, o = {}) {
     ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id, ...(publicResult && { publicResult: true }) }); synergy(S, hooks(S)); return;
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
-  const it = u.item, keep = it && S.castM && KEEP_ITEM.has(S.castM.card.id);
+  const it = u.item, keep = it && (S.castM ? KEEP_ITEM.has(S.castM.card.id) : !!S.striking);   // 전투 중 기술로 교체되면 아이템을 이어받음(원작)
   if (it && !keep) P.grave.push(it);
   n.acted = u.acted;
   P.field[u.slot] = n;
@@ -697,6 +697,7 @@ function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
   if (u.item && S.castM && (globalThis.FREE_ALL || EQUIP_FREE.has(S.castM.card.id))) return;   // 이미 아이템을 낀 유닛은 건너뛰는 마법·인첸트
+  if (u.item && S.striking && !S.castM) return;   // 전투 중 기술로 생기는 장착도 이미 아이템이 있으면 건너뜀(원작)
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; resetTurn(u); }
   u.item = o.card || { id, k: S.uid++, made: true }; itemReset(u);
   if (o.plus) u.item.plus = { ...o.plus };
@@ -765,9 +766,8 @@ function battle(S) {
     let d = held(S, D) || defFront(S, D);
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
-    if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
+    if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18). 공격 기술은 발동하지 않음(원작은 유닛과 싸울 때만 기술을 부름)
       const equipment = attackEquipment(hooks(S));
-      directAttackSkill(S,equipment.H,u);
       D.life -= u.lv; u.acted = true; u.kills++; // 2026-12-27 사용자: 라이프 직접 공격도 유닛 킬 수 +1
       ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) });
       equipment.finish();
@@ -813,7 +813,8 @@ function fight(S, A, u, D, d, rate) {
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
-function strike(S, P, s, Q, t, kind) {
+function strike(S, ...a) { S.striking = (S.striking || 0) + 1; try { return strike0(S, ...a); } finally { S.striking--; } }
+function strike0(S, P, s, Q, t, kind) {
   const H = hooks(S);
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };

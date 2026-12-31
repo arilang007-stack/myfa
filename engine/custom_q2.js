@@ -299,9 +299,7 @@ const phantom = x => {
   x.summonIn(x.me, { id: u.card.id, k: x.S.uid++, made: true, lvOv: 5, lvPerm: true, costOv: { a: {}, t: 5 }, noStSh: true }, i);
 };
 reg('08387 08388 08389 08390 08391 08392 08393', { ab: { sh: [{ n: '강자의환영', kind: '쉬프트', c: { b: 0, o: 3 }, inc: null, once: false, nr: false, rows: [] }] }, shadow: [phantom] });
-// 마스터 7명 힘의원천
-const source = name => ({ drop: ['on_defend'], defPre: x => { x.make(name, 'empty', 1, true); x.grant([x.self], '기선제압', 'permanent'); if (x.self.gsk) x.self.gsk.fresh = x.S.fightNo ?? x.S.turn; } });
-reg('08392', source('최초의풍화')); reg('08393', source('창조의빛'));   // 나머지 다섯은 skills_o.js
+// 마스터 7명 힘의원천: skills_o.js
 // 빛의예지의 핸드 쪽: 적 핸드에서 일반공격이 아닌 첫 유닛의 기술도 일반공격으로(필드 상대는 카드 행). 핸드에 있는 동안 유지, 필드에 올라와 한 턴 지나면 원래대로(12-24 사용자 확인)
 reg('08393', { atkSeal: x => {
   if (x.raw(x.self, 'ap') < 1) return;

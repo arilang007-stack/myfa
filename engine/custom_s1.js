@@ -225,7 +225,7 @@ reg('08107 08111', {
   on_summon: x => {
     if (!x.fromHand) return;
     const half = Math.floor(x.self.lv / 2);
-    for (const u of x.B.filter(u => u.lv <= half)) x.grant([u], '일반공격');
+    for (const u of x.B.filter(u => u.lv <= half)) { x.grant([u], '일반공격'); if (u.gsk) u.gsk.solo = true; }
     const n = x.colored(x.self), limit = x.neutral(x.self);
     x.add(x.B.filter(u => u.lv <= limit), { ap: -n, dp: -n });
   },

@@ -225,7 +225,7 @@ for (const n of [39, 40, 41, 42, 43, 44, 45]) put('U080' + n, { on_destroy: x =>
 const overawe = x => {
   if (!x.fromHand) return;
   const u = x.self, k = u.soulOv || u.card.costOv || x.d(u).cost || { a: {}, t: 0 }, col = Object.values(k.a || {}).reduce((a, b) => a + b, 0), neu = Math.max(0, k.t - col);
-  for (const e of x.B) if (e.lv <= Math.floor(u.lv / 2)) x.grant([e], '일반공격');
+  for (const e of x.B) if (e.lv <= Math.floor(u.lv / 2)) { x.grant([e], '일반공격'); if (e.gsk) e.gsk.solo = true; }
   if (col) x.add(x.B.filter(e => e.lv <= neu), { ap: -col, dp: -col });
 };
 for (const n of ['105', '106', '108', '109', '110']) put('U08' + n, { on_summon: overawe });
@@ -253,10 +253,7 @@ for (const n of [215, 216, 217, 218, 219, 220, 221]) put('U08' + n, { on_summon:
 } });
 put('U08222', { on_summon: x => {
   const t = x.B.at(-1); if (!x.fromHand || !t) return;
-  const s = x.self.slot; x.morphTo(x.self, t.card.id);
-  const u = x.me.field[s]; if (!u) return;
-  u.kills = t.kills || 0; u.st = (t.st || []).map(v => ({ ...v }));
-  if (t.item) x.equip(u, t.item.id);
+  x.cloneOn(x.self, t);   // 능력치·코인·상태·아이템까지 그대로(원작)
 } });
 // 크루콜링: 핸드 카드가 옮겨갈 때 장착 아이템·부여 기술·레벨이 사라짐
 put('U08176', { on_destroy: x => {
