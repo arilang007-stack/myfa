@@ -581,9 +581,12 @@ function simpleFace(c,view,marks,note='',replay=false){
     fitText(skill,3.2,9.1,skillText,70);skill.title=skillText;put(face,skill,coinRows(d,view));
     put(face,mk('span','frame-stat-bg'));
     put(face,statRows(d,view));
-    // A fresh hand unit has no kill history; live and replay values are read verbatim.
-    const kills=view?.kills??0,kill=mk('b','frame-kill','K'+kills);
-    kill.title='킬 수 '+kills;kill.setAttribute('aria-label',kill.title);put(face,kill);
+    // Only positive kills are displayed, using the live/replay engine value.
+    const kills=view?.kills??0;
+    if(kills>0){
+      const kill=mk('b','frame-kill','K'+kills);
+      kill.title='킬 수 '+kills;kill.setAttribute('aria-label',kill.title);put(face,kill);
+    }
     if(view?.statuses?.length){
       const all=view.statuses, rack=mk('span','frame-states');
       rack.dataset.count=String(Math.min(5,all.length));
