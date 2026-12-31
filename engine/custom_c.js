@@ -228,8 +228,9 @@ const noSym = (u, k) => !u.sym[k] && !u.mods.some(m => m.s === 'sym:' + k);
 const slotHas = (x, i, f) => { const e = top(x.me, i); return !!e && (!f || f(x.card(e.card))); };
 const slotName = (x, i, name) => slotHas(x, i, d => d.n === name);
 const flags = x => ({ lm: lastMove(x) });
-const yc = (x, u) => Object.values(uSoul(x, u).a || {}).reduce((a, b) => a + b, 0);   // 유닛 유소울 수(영구 변환 반영)
-const nc = (x, u) => Math.max(0, (uSoul(x, u).t || 0) - yc(x, u));                  // 무소울 수
+// 슬롯 유닛의 일반 유소울은 NCS 포함. 속성 지정 시에는 uSoul을 사용한다.
+const yc = (x, u) => x.colored(u);
+const nc = (x, u) => x.neutral(u);
 Object.assign(P_, {
   E00008: { on: x => { const u = x.su; if (!u) return; const n = yc(x, u) ; stunU(x, [u]); x.hp(x.B.slice(0, 2), n); } },
   E00023: { on: x => { const m = mg(x); if (!m) return; let n = m.lv; const id = nid(x, '지옥행인', 'U'); for (const c of hcards(x.me)) { if (n <= 0) break; if (!isT(x, c, 'U')) continue; turn(x, c, id); c.costOv = { a: {}, t: x.card(c).lv || 1 }; n--; } } },
@@ -486,7 +487,18 @@ Object.assign(P_, {
   E00393: { on: x => { const u = x.su; if (!u || lastMove(x) || x.d(u).at !== '숲' || !x.eq(u, '장비')) return; x.equip(u, nid(x, '플라워소드', 'I')); moveSelf(x, x.me, x.slot + 1); } },
   E00394: { on: x => { const u = x.su; if (u && slotHas(x, 0) && x.d(u).n !== '버터플라이맨') become(x, u, '버터플라이맨'); } },
   E00395: { on: x => { const u = x.su; if (!u || lastMove(x)) return; x.status([u], '만취', keep(x)); moveSelf(x, x.foe, x.slot + 1); } },
-  E00397: { on: x => { const u = x.su; if (!u || x.d(u).at !== '대지') return; const k = uSoul(x, u), y = Object.values(k.a || {}).reduce((a, b) => a + b, 0), m = Math.max(0, k.t - y); x.add([u], { dp: -y }); const nm = Object.values(k.a || {}).filter(v => v > 0).length > 1 ? 1 : y; u.soulOv = { a: m ? { 대지: m } : {}, t: m + nm }; delete u.neutralAdd; upAdd(x, u, Math.max(-x.up(u), nm - m)); } },
+  E00397: { on: x => {
+    const u=x.su;
+    if (!u || x.d(u).at!=='대지') return;
+    const colored=x.colored(u), up=x.up(u);
+    const next=Object.values(x.colors(u)).filter(n=>n>0).length>1?1:colored;
+    x.add([u],{dp:-colored});
+    u.lv=up+next;
+    u.soulOv={a:up?{대지:up}:{},t:u.lv};
+    delete u.neutralAdd;
+    upAdd(x,u,next-up);
+    u.upNcs=true;
+  } },
   E00398: { on: x => { const u = x.su; if (u && x.d(u).at === '대지' && x.eq(u, '장비')) become(x, u, '케이브콩'); } },
   E00399: { on: x => { const o = sc(x); if (!o) return; const P = (o.lv + keep(x)) % 2 ? x.me : x.foe, v = P.field.find(Boolean); if (v) x.kill([v]); } },
   E00401: { on: x => { const n = keep(x); if (x.su) x.add([x.su], { hp: -(n + 2) }); else if (mg(x)) x.add(x.B.slice(0, 1), { ap: -n }); } },

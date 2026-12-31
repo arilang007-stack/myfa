@@ -1,17 +1,19 @@
+import { clearEquipCost } from './shadow_helpers.js';
 // 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { frail, symOf, baseSym } from './effects.js';
+import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
-import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, magicUsed, swapGrave } from './effects.js';
+import { auraNow, runEffects, runSkills, directAttackSkill, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
+         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
   shuffleTurns: Infinity,     // 셔플 가능 턴(옵션 없음/2/4/6/무제한, 기본 무제한 — 12-18 사용자)
   coinRate: 0.5,
+  frontInsert: false, // 앱에서 활성화: 새 유닛·마법을 1번 칸에 삽입
 };
 
 const other = p => 1 - p;
@@ -41,9 +43,14 @@ export function newGame({ cards, decks, effects = null, abilities = null, seed =
 
 // ---------- 내부 도우미 ----------
 const C = (S, card) => S.cards[card.id];
+// Shared placement destination: the enchant is attached to a physical slot, not a unit.
+export function enchantDestination(S, owner, card) {
+  const cd=C(S,card);
+  return {field:cd.side==='foe'?other(owner):owner,slot:cd.slot};
+}
 // 핸드 카드의 소환 비용: 카드 DB 값 + 효과로 늘어난 무소울(costAdd, 포레스켄드풀 등)
 // costOv = 핸드에서 레벨이 바뀐 비용(3-12)
-const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
+export const costOf = (S, card) => { const b = card.costOv || C(S, card).cost; if (!card.costAdd) return b; return { a: { ...((b && b.a) || {}) }, t: ((b && b.t) || 0) + card.costAdd }; };
 // 아이템 장착 비용: 자신 레벨보다 낮은 아이템이 공짜인 유닛(소울 비용 면제, 3-17)이면 0
 const itemCost = (S, u, cd) => (freeEquip(S, u, cd) ? { a: {}, t: 0 } : cd.cost);
 // 발동시점: 칼=공격턴, 방패=방어턴, 칼+방패=공방
@@ -52,6 +59,11 @@ export const role = (S, i) => (i === S.attacker ? 'atk' : 'def');
 // 핸드·필드 카드의 발동시점은 효과로 바뀔 수 있음(tmOv, 3-19)
 const Ct = (S, card) => (card.tmOv ? { ...C(S, card), tm: card.tmOv } : C(S, card));
 export const timingOk = (cd, r) => (TM[cd.tm] || ['atk', 'def']).includes(r);
+// Forced field magic (including in-place replacement) ignores printed attack/defense timing. Its existing
+// acted flag (including effect-specific action-disabled entry) still governs
+// whether it can fire now or must wait for the next turn.
+const forcedFieldMagic = m => !(m.handSetOwner === m.owner && m.handSetId === m.card.id);
+const fieldTimingOk = (S, m, r) => forcedFieldMagic(m) || timingOk(Ct(S, m.card), r);
 // 아이템 장착 계열(장비/마법/야수/만능, 한 카드에 둘일 수 있음). 만능 유닛은 모든 아이템, 겹치는 계열이 있으면 장착 가능.
 // 값이 없는 카드는 제한하지 않음
 export function canEquip(ucd, icd) {
@@ -60,7 +72,9 @@ export function canEquip(ucd, icd) {
   return ucd.eq.some(k => icd.eq.includes(k));
 }
 const LEAVE = new Set(['toHand', 'toDeck', 'toBack', 'itemGone', 'transform', 'summon', 'magicMade']);
-function ev(S, e) { S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e; }   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
+function ev(S, e) {
+  S.log.push(e); if (S.castM && LEAVE.has(e.e)) compact(S); return e;
+}   // 마법 효과 도중 카드가 필드에서 빠지면 바로 당겨짐
 
 function openingHand(S, P) {
   // 처음 6장에 LP 1 기본 지형이 없으면 나올 때까지 자동으로 다시 섞어 받음(라이프 감소 없음, 12-18 사용자).
@@ -89,16 +103,23 @@ function refill(S, P) {
   return true;
 }
 
+function fullBonus(S, P) {
+  if (P.back.length < S.opt.backfield) return 0;
+  return productionKinds(S, P) === 1 ? 1 : 0;
+}
+
+export const terrainProduction = (S,c) => c.prodOv || C(S,c).prod;
 function fillSoul(S, P) {
   // 매 턴 지형 생성량으로 새로 채움 + 이전 턴 효과로 예약된 증감 (12-18 확정)
   const a = {}; let t = 0;
   for (const L of P.back) {
-    const pr = L.prodOv || C(S, L).prod; if (!pr) continue;   // prodOv = 효과로 바뀐 지형 생성량
+    const pr = terrainProduction(S,L); if (!pr) continue;   // prodOv = 효과로 바뀐 지형 생성량
     for (const k in pr.a) a[k] = (a[k] || 0) + pr.a[k];
     t += pr.t;
   }
-  // 순속성 보너스: 백필드 10장이고 유소울 종류가 1이면 무소울 +1
-  if (P.back.length >= S.opt.backfield && Object.keys(a).length === 1) t += 1;
+  // 새 수입마다 한 번. 도중에 마지막 지형을 교체해도 재지급하지 않는다.
+  P.fullBonus = fullBonus(S, P);
+  t += P.fullBonus;
   for (const k in P.nextSoul.a) a[k] = Math.max(0, (a[k] || 0) + P.nextSoul.a[k]);
   t = Math.max(0, t + P.nextSoul.t);
   P.soul = { a, t }; P.nextSoul = { a: {}, t: 0 };
@@ -111,10 +132,14 @@ function startTurn(S) {
   for (const i of order) {
     const P = S.players[i];
     P.lp += 1; P.shuffled = false; P.placed = false;
-    for (const u of P.field) if (u) { u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
+    for (const u of P.field) if (u) {
+      u.acted = u.kind === 'U' && stunned(u); u.shUse = {}; delete u.coinUp;
+    }   // 행동불능 상태면 이번 턴도 못 움직임 / 섀도우 연속 사용 수 초기화
     if (S.turn === 1) fillSoul(S, P);                             // 첫 턴만 여기서. 그다음부터는 소울코스트 때 채움(12-18 사용자)
   }
   for (const P of S.players) delete P.left;
+  // 턴 종료/소울코스트 효과에서 생긴 빈칸도 준비 단계 진입 전에 정리한다.
+  compact(S);
   enchantUpkeep(S);                                               // 인첸트 유지비: 소울코스트(유닛 유지비) 다음
   synergy(S, null);                                               // 새 턴: 지난 턴에 들어온 유닛도 상성 받음
   const cd = S.players.filter(P => P.cannotDraw);
@@ -182,16 +207,19 @@ function makeUnit(S, P, card, slot) {
   return u;
 }
 // 핸드 카드에 저장한 아이템(gear)·상태(hst)를 필드에 나올 때 적용(3-90)
-function handExtras(S, u, card) {
+function applyTurnGift(S, u, card) {
   if (card.turnGift) {                                             // 핸드 카드에 그 턴만 준 AP·기술(저격표식)
     const g = card.turnGift; delete card.turnGift;
     if (g.turn === S.turn) { u.mods.push({ s: 'ap', d: g.ap, until: 'turn' }); u.xsk = [...(u.xsk || []), g.skill]; }
   }
+}
+function handExtras(S, u, card) {
+  applyTurnGift(S,u,card);
   if (card.gear) { const g = card.gear, plus = card.gearPlus; delete card.gear; delete card.gearPlus; fxEquip(S, u, g, { plus }); }
   if (card.hst) { const L = card.hst; delete card.hst; for (const s of L) if (S.players[u.owner].field[u.slot] === u) { if (s.delay) (u.st = u.st || []).push({ name: s.name, left: s.turns, n: 0, total: s.turns }); else giveStatus(S, hooks(S), u, s.name, s.turns, s.src || null, null); } }
 }
 
-// 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(전투 중 u.flips) → 전투 중 기술로 생긴 변화(post)
+// 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(턴당 한 번 판정한 u.flips) → 전투 중 기술로 생긴 변화(post)
 // (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
 export function stat(u, k, flips = u.flips) {
   let v = u.base[k]; const bs = baseSym(u, k);
@@ -207,6 +235,89 @@ export function stat(u, k, flips = u.flips) {
   for (const m of u.mods) if (m.force && m.s === k) v += m.d;   // 기호를 무시하는 증감(흡수)은 기호를 적용한 뒤에
   return v;
 }
+// Snapshot only the public cost, never the underlying card instance. Color
+// requirements and total payment are independent constraints in canPay().
+export function liveSoulMarks(S,c,u=null){
+  const d=S?.cards[c?.id];
+  if(!d)return null;
+  const field=u?.kind==='U', printed=S.cards[u?.artId||d.img]||d;
+  const cost=field?fieldSoulBase(S,u):costOf(S,c);
+  if(!cost)return null;
+  const total=Math.max(0,field?u.lv:cost.t);
+  const upkeep=field?upkeepOf(S,u):handUnitUpkeep(S,c);
+  const colors=Object.entries(cost.a||{}).filter(([,n])=>n>0);
+  const base=printed.cost||{a:{},t:0};
+  if(total===base.t&&upkeep===(printed.up||0)&&colors.every(([k,n])=>base.a[k]===n)
+    &&Object.entries(base.a).every(([k,n])=>!n||cost.a?.[k]===n))return null;
+  const colored=colors.reduce((s,[,n])=>s+n,0);
+  const blank=Math.max(0,total-colored);
+  const ncs=d.t==='U'?Math.max(0,blank-upkeep):
+    (colored===0&&Object.values(base.a).some(n=>n>0)?blank:0);
+  return {total,colors,ncs,up:blank-ncs,upkeep,cover:Math.max(base.t,Object.values(base.a).reduce((s,n)=>s+n,0))};
+}
+export function publicUnitDisplay(u,S) { return unitView(u,S,false); }
+function unitView(u,S,inHand) {
+  if(u?.kind!=='U')return null;
+  const stats=['ap','dp','hp'].map(key=>{
+    const value=stat(u,key), base=u.base[key], delta=value-base;
+    return {key,value,base,delta,symbol:symOf(u,key),tone:delta>0?'up':delta<0?'down':'same'};
+  });
+  const statuses=(u.st||[]).filter(s=>s.name).map(s=>({name:s.name,left:Number.isFinite(s.left)&&s.left>0?s.left:null}));
+  if(u.noAbility&&!statuses.some(s=>s.name==='능력 제거'))statuses.push({name:'능력 제거',left:null});
+  if(u.sealed&&!statuses.some(s=>s.name==='봉인'||s.name==='망각'))statuses.push({name:'기술 봉쇄',left:null});
+  const skills=S&&(u.item||u.absorbed||u.gsk||u.xsk?.length||u.skillCard||u.sealed||u.noDef)?publicSkillNames(S,u):null;
+  const printed=S?.cards[u.card.id],changes=[];
+  if(printed&&!inHand){
+    if(u.lv!==printed.lv)changes.push('Lv '+u.lv);
+    const up=upkeepOf(S,u);
+    if(up!==(printed.up||0))changes.push('유지비 '+up);
+  }
+  const coins=u.coinEff||u.coin;
+  if(coins&&(u.card?.hcoin||u.coinEff)){
+    const labels=['ap','dp','hp'].flatMap(k=>{
+      const c=coins[k],original=u.coin?.[k];
+      if(!Object.hasOwn(u.card?.hcoin||{},k)&&c?.n===original?.n&&c?.op===original?.op&&c?.per===original?.per)return [];
+      return [k.toUpperCase()+' '+(c?c.op+c.per+'C'+c.n:'코인 없음')];
+    });
+    if(labels.length)changes.push(labels.join(' · '));
+  }
+  return {stats,statuses,skills,...(printed&&{souls:liveSoulMarks(S,u.card,inHand?null:u)}),...(u.artId&&{artId:u.artId}),...(changes.length&&{changes}),...(!inHand||u.kills?{kills:u.kills??0}:{}),hasUp:stats.some(s=>s.delta>0),hasDown:stats.some(s=>s.delta<0)};
+}
+
+// Preview only stored hand modifiers, before entry triggers, equipment or auras.
+// makeUnit consumes one-shot fields and allocates a sequence, so use copies.
+export function localHandUnitDisplay(S,c){
+  if(!c||S.cards[c.id]?.t!=='U')return null;
+  if(!(c.hm?.length||c.hcoin||c.hsym||c.hset||c.hadd||c.hpT||c.hkills||c.blank||
+       c.plain||c.gsk||c.skillCard||c.sealHand||c.xsk?.length||(c.turnGift&&c.turnGift.turn===S.turn)))return null;
+  const P=S.players[0], index=P.hand.findIndex(h=>h===c||(c.k!=null&&h?.k===c.k));
+  if(index<0)return null;
+  const player={...P,hand:P.hand.slice()};
+  handTake(player,index);
+  const copy={...c},u=makeUnit({...S},player,copy,player.field.findIndex(u=>!u));
+  applyTurnGift(S,u,copy);
+  return unitView(u,S,true);
+}
+
+// Presentation-only compact order. X is a destroyed card's temporary resolution
+// placeholder, not a living field card. Never move engine slots or slot-bound enchants here.
+function publicReplayBoard(S){
+  return S.players.map(P=>{
+    let field=P.field.map((u,engineSlot)=>{
+      if(!u||u.kind==='X'||u.dead)return null;
+      if(P.i===1&&u.kind!=='U'&&u.publicResult!==true)return {kind:'hidden',engineSlot};
+      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)})};
+    });
+    if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
+    const back=P.back.map(c=>{
+      const prod=terrainProduction(S,c);
+      return {id:c.id,production:prod?{t:prod.t,a:{...prod.a}}:null,souls:liveSoulMarks(S,c)};
+    });
+    return {p:P.i,field,back,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
+      owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card),keep:e.keep,up:e.up,ok:e.ok,open:e.open}:{id:null})
+    })))};
+  });
+}
 function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라가지 않음, ★ 안 변함
   if (sym === '★') return oldV;
   if (sym === '▲' && newV < oldV) return oldV;
@@ -214,8 +325,9 @@ function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라
   return newV;
 }
 function flip(S, u, rate) {
+  itemCoinSync(S, u);
   const n = coinCount(u.coinEff || u.coin), f = [];
-  const r = rate + (u.rate || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
+  const r = rate + (u.rate || 0) + (u.item?.rateOwn || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
   const st = u.mods.reduce((a, m) => a + (m.s === 'rate' ? m.d : 0), 0);   // 상태로 바뀐 코인 확률(그 턴)
   for (let i = 0; i < n; i++) f.push(S.rng.next() < r + st ? 1 : 0);
   return f;
@@ -252,16 +364,27 @@ export function legalActions(S) {
   const P = S.players[actor(S)], out = [{ t: 'ready' }];
   if (!P.shuffled && !P.placed && S.turn <= S.opt.shuffleTurns) out.push({ t: 'shuffle' });
   const empty = P.field.map((x, i) => (x ? -1 : i)).filter(i => i >= 0);
+  // fixed는 지정된 빈칸에 배치하는 기존 고정 슬롯 검사 전용.
+  // 일반 엔진 호출은 기존 첫 빈칸, 시험판 옵션은 1번 삽입. 빈칸이 있을 때만 가능.
+  const placement = S.opt.fixed ? empty : S.opt.frontInsert && empty.length ? [0] : empty.slice(0,1);
   // 핸드 순서 바꾸기(12-19 사용자): 레디 전이면 언제든, 두 칸 맞바꿈(빈칸으로 옮기기 포함). 셔플을 막지 않음
   for (let h = 0; h < SIZE; h++) for (let to = h + 1; to < SIZE; to++) if (P.hand[h] || P.hand[to]) out.push({ t: 'swap', h, to });
+  // 준비 단계에 점유된 두 필드 칸의 카드만 맞바꿈. 인챈트는 칸에 남는다.
+  for (let slot = 0; slot < P.field.length; slot++) for (let to = slot + 1; to < P.field.length; to++)
+    if (P.field[slot] && P.field[to]) out.push({ t: 'swap', slot, to });
+  // 사용자 확인: 자기 준비 단계에서 전투 필드와 백필드의 카드도 임의 소각 가능.
+  if(['atk','def'].includes(S.phase)){
+    P.field.forEach((u,slot)=>{if(u&&['U','M'].includes(u.kind)&&!u.dead)out.push({t:'burnField',slot});});
+    P.back.forEach((c,slot)=>{if(c)out.push({t:'burnTerrain',slot});});
+  }
   P.hand.forEach((c, h) => {
     if (!c) return;
     const cd = { ...Ct(S, c), cost: costOf(S, c), ...(c.lpOv != null && { lp: c.lpOv }) };
     // 지형: LP + 특수지형은 소울도(12-07 확정: LP=0 지형은 필요한 소울만 지불)
     if (cd.t === 'L' && P.lp >= (cd.lp || 0) && P.back.length < S.opt.backfield && canPay(P, cd.cost)) out.push({ t: 'terrain', h });
-    if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of empty) out.push({ t: 'summon', h, slot });
+    if (cd.t === 'U' && canPay(P, cd.cost)) for (const slot of placement) out.push({ t: 'summon', h, slot });
     // 마법: 지금 턴(공격/방어)과 맞는 것만 놓을 수 있음(12-18 사용자)
-    if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of empty) out.push({ t: 'magic', h, slot });
+    if (cd.t === 'M' && canPay(P, cd.cost) && timingOk(cd, role(S, P.i))) for (const slot of placement) out.push({ t: 'magic', h, slot });
     // 아이템: 내 유닛에만, 유닛당 1개, 계열이 맞아야
     if (cd.t === 'I') P.field.forEach((u, slot) => {
       if (u && u.kind === 'U' && !u.item && canPay(P, itemCost(S, u, cd)) && (P.hand[h]?.eqAny || equipAll(S, u) || canEquip(C(S, u.card), cd))) out.push({ t: 'item', h, slot });
@@ -279,7 +402,31 @@ export function legalActions(S) {
   return out;
 }
 
-export function act(S, a) {
+// Hand placements only. Preserve each existing unit/item and the slot-bound enchants.
+function openPlacementSlot(S, P) {
+  if (S.opt.fixed || !S.opt.frontInsert) return;
+  const occupied = P.field.filter(Boolean);
+  for (let i=0;i<P.field.length;i++) {
+    P.field[i] = i === 0 ? null : occupied[i-1] || null;
+    if (P.field[i]) P.field[i].slot = i;
+  }
+}
+// Optional, ephemeral public replay snapshots. The engine still executes each action once.
+// Capture direct log pushes from custom effects too, and restore the log method afterwards.
+export function act(S, a, {captureReplay=false,onLocalHand}={}) {
+  if(!captureReplay)return act0(S,a);
+  const log=S.log, previous=Object.getOwnPropertyDescriptor(log,'push'), push=log.push, captured=new Map();
+  Object.defineProperty(log,'push',{configurable:true,writable:true,value:function(...events){
+    const n=push.apply(this,events), board=publicReplayBoard(S);
+    // Local presentation only. Never attach private cards to public boards or logs.
+    if(onLocalHand)onLocalHand(board,structuredClone(S.players[0].hand));
+    for(const e of events)captured.set(e,board);
+    return n;
+  }});
+  try{return act0(S,a).map(e=>captured.has(e)?{...e,board:captured.get(e)}:e);}
+  finally{if(previous)Object.defineProperty(log,'push',previous);else delete log.push;}
+}
+function act0(S, a) {
   const from = S.log.length;
   const P = S.players[actor(S)], cd = a.h != null && a.t !== 'swap' && P.hand[a.h] ? { ...C(S, P.hand[a.h]), cost: costOf(S, P.hand[a.h]), ...(P.hand[a.h].lpOv != null && { lp: P.hand[a.h].lpOv }) } : null;
   const ok = legalActions(S).some(x => x.t === a.t && x.h === a.h && x.slot === a.slot && x.k === a.k && x.to === a.to);
@@ -290,7 +437,14 @@ export function act(S, a) {
       deal(P); P.life -= 1; P.shuffled = true;
       ev(S, { e: 'shuffle', p: P.i, life: -1 }); checkLife(S); break;
     }
-    case 'swap': {                                              // 핸드 두 칸 맞바꿈(카드를 쓴 것이 아님 → placed 그대로)
+    case 'swap': {
+      if (a.slot != null) {
+        [P.field[a.slot], P.field[a.to]] = [P.field[a.to], P.field[a.slot]];
+        P.field[a.slot].slot = a.slot; P.field[a.to].slot = a.to;
+        ev(S, { e: 'fieldSwap', p: P.i, slot: a.slot, to: a.to });
+        synergy(S, hooks(S)); break;
+      }
+      // 핸드 두 칸 맞바꿈(카드를 쓴 것이 아님 → placed 그대로)
       handNorm(P); [P.hand[a.h], P.hand[a.to]] = [P.hand[a.to], P.hand[a.h]];
       ev(S, { e: 'handSwap', p: P.i, h: a.h, to: a.to }); break;
     }
@@ -302,14 +456,34 @@ export function act(S, a) {
       ev(S, { e: 'burn', p: P.i, id: c.id });
       runEffects(S,hooks(S),c.id,P.i,['on_discard'],{src:c.id,sourceCard:c,fromHand:true}); break;
     }
+    case 'burnField': {
+      // 임의 소각은 전투 파괴나 핸드 소각 효과가 아니다.
+      const u=P.field[a.slot];P.field[a.slot]=null;P.placed=true;u.dead=true;
+      if(u.kind==='U'){u.card.gk=u.kills||0;u.card.gst=!!u.st?.length;}
+      P.grave.push(u.card);
+      if(u.item){P.grave.push(u.item);ev(S,{e:'itemGone',p:P.i,id:u.item.id});}
+      ev(S,{e:'burnField',p:P.i,id:u.card.id,slot:a.slot});
+      compact(S);synergy(S,hooks(S));break;
+    }
+    case 'burnTerrain': {
+      // 기존 지형 제거와 같이 이미 생성한 소울/지불한 비용은 환불·회수하지 않는다.
+      const [c]=P.back.splice(a.slot,1);P.grave.push(c);P.placed=true;
+      ev(S,{e:'burnTerrain',p:P.i,id:c.id,slot:a.slot});
+      synergy(S,hooks(S));break;
+    }
     case 'terrain': {
+      const before = P.soul.t;
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
-      const pr = c.prodOv || cd.prod;                           // 내려놓은 그 턴부터 소울 생성
+      const pr = terrainProduction(S,c);                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
-      ev(S, { e: 'terrain', p: P.i, id: c.id }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
+      const bonus = P.fullBonus ? 0 : fullBonus(S, P);
+      if (bonus) { P.fullBonus = bonus; P.soul.t += bonus; }
+      const soul = (cd.cost || bonus) && { before, paid: cd.cost, produced: pr, ...(bonus && {bonus}), after: P.soul.t };
+      ev(S, { e: 'terrain', p: P.i, id: c.id, ...(soul && { soul }) }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
+      openPlacementSlot(S, P);
       const u = makeUnit(S, P, c, a.slot); P.field[a.slot] = u;
       ev(S, { e: 'summon', p: P.i, id: c.id, slot: a.slot, base: { ...u.base } }); synergy(S, hooks(S));
       handExtras(S, u, c);                                          // 3-36·3-90: 핸드에서 받은 아이템·상태
@@ -318,8 +492,9 @@ export function act(S, a) {
     }
     case 'magic': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
-      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn };
-      ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); break;   // 상대에겐 전투까지 뒷면
+      openPlacementSlot(S, P);
+      P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn, handSetOwner: P.i, handSetId: c.id };
+      ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); if (S.opt.frontInsert && !S.opt.fixed) synergy(S, hooks(S)); break;   // 상대에겐 전투까지 뒷면
     }
     case 'item': {
       const c = handTake(P, a.h); const u = P.field[a.slot]; pay(P, itemCost(S, u, cd)); P.placed = true;
@@ -330,10 +505,10 @@ export function act(S, a) {
     }
     case 'enchant': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
-      const F = S.players[cd.side === 'foe' ? other(P.i) : P.i];
-      F.ench[cd.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
+      const destination = enchantDestination(S,P.i,c), F = S.players[destination.field];
+      F.ench[destination.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
       delete c.keepOv;                                          // 옮겨진 인첸트의 남은 유지턴은 한 번만
-      ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: cd.slot, id: c.id, hidden: true }); break;
+      ev(S, { e: 'enchantSet', p: P.i, field: F.i, slot: destination.slot, id: c.id, hidden: true }); break;
     }
     case 'shadow': {                                            // 섀도우 사용: 소울 내고 그 섀도우의 효과 실행
       const u = P.field[a.slot]; pay(P, shadowCost(S, u, a.k));
@@ -342,10 +517,14 @@ export function act(S, a) {
     case 'hero': { useHero(S, hooks(S), P.i, a.k); synergy(S, hooks(S)); checkLife(S); break; }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
-      else { S.inBattle = true; battle(S); S.inBattle = false; for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
+      else { synergy(S, hooks(S)); S.inBattle = true; battle(S);   // 마지막 준비 행동으로 바뀐 코인까지 반영하고 전투
+        S.inBattle = false; compact(S); for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
       break;
     }
   }
+  // 준비 단계 효과로 생긴 빈칸도 행동이 끝나면 양쪽 모두 당긴다.
+  // 효과 처리 도중의 임시 슬롯(X)과 스택 규칙은 기존 로직에 맡긴다.
+  if (compact(S)) synergy(S, hooks(S));
   return S.log.slice(from);
 }
 
@@ -435,7 +614,7 @@ function held(S, D) {
 }
 // 방어 쪽 전투창 카드: 앞에서부터 유닛, 또는 방어턴에 쓸 수 있는 마법(못 쓰는 마법은 건너뛰고 필드에 남음)
 function defFront(S, D) {
-  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && timingOk(Ct(S, x.card), 'def'))));  // 행동불능 유닛은 막지 못함
+  return D.field.find(x => x && ((x.kind === 'U' && !stunned(x)) || (x.kind === 'M' && !x.acted && fieldTimingOk(S, x, 'def'))));  // 행동불능 유닛은 막지 못함
 }
 function fireMagic(S, P, m) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
@@ -452,6 +631,18 @@ function fireMagic(S, P, m) {
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
   summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id, o) => fxTransform(S, u, id, o), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
+// Attack-triggered equipment is selected at the original skill timing but
+// installed only after the hit and destruction checks. The old equipment stays
+// active for this attack; new equipment is visible for a subsequent counter.
+function attackEquipment(H) {
+  const pending = [];
+  let collecting = true;
+  const afterAttack = fn => collecting ? pending.push(fn) : fn();
+  return {
+    H: { ...H, afterAttack, equipNow: H.equip, equip: (...args) => afterAttack(() => H.equip(...args)) },
+    finish() { collecting = false; const changed = pending.length > 0; for (const fn of pending) fn(); pending.length = 0; return changed; }
+  };
+}
 // ---- 효과로 생기는 카드(3-4 2차). 새 카드 = 덱·핸드에서 온 것이 아니라 새로 만든 것(k 새 번호) ----
 // 효과 소환: 소환시 효과 없음(12-25 원작), 상성은 다음 턴부터(규칙설명 상성 1번 — 강제 소환은 그 턴 상성 없음)
 function fxSummon(S, P, id, slot, o = {}) {
@@ -474,8 +665,10 @@ export function fxTransform(S, u, id, o = {}) {
   }
   if (C(S, { id }).t === 'M') {                                     // 3-80: 유닛 → 필드 마법(보물개봉·울티밋퓨전). 아이템은 소각장, 행동 여부 유지
     if (u.item) P.grave.push(u.item);
-    P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn };
-    ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id }); synergy(S, hooks(S)); return;
+    // 풍랑이 지정한 폭풍우는 새로 생성된 공개 결과다. 소유자·행동 가능 여부와 일반 비공개 카드는 그대로 유지한다.
+    const publicResult = S.castM?.card.id === 'M02412' && id === 'M00015';
+    P.field[u.slot] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner: P.i, slot: u.slot, lv: C(S, { id }).lv || 0, acted: u.acted, placedTurn: S.turn, ...(publicResult && { publicResult: true }) };
+    ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id, ...(publicResult && { publicResult: true }) }); synergy(S, hooks(S)); return;
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
   if (u.item) P.grave.push(u.item);
@@ -491,8 +684,10 @@ export function directEquip(S, P, u, c) {
   itemReset(u);
   runEffects(S, hooks(S), c.id, P.i, ['on_equip'], { unit: u, ...o });
   if (P.field[slot] !== u || u.item !== c) return;   // 효과로 다른 카드가 됐거나 아이템이 바뀜
-  const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); itemAdjust(u);
+  const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); ownRate(u, c, rate); itemAdjust(u);
 }
+// 장착으로 바뀐 코인 확률은 아이템에 적어 둠: 벗기거나 바꾸면 같이 사라짐(12-31 원작 확인)
+function ownRate(u, it, rate) { if (!it || u.item !== it) return; it.rateOwn = (u.rate || 0) - (rate || 0); u.rate = rate; }
 // 장착: 있던 아이템은 소각장으로, 새 아이템의 장착 효과 발동
 function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
@@ -505,7 +700,7 @@ function fxEquip(S, u, id, o = {}) {
   const rate = u.rate;
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
   const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
-  cardTextItem(S, u, rate);
+  cardTextItem(S, u, rate); ownRate(u, u.item, rate);
   itemAdjust(u);
 }
 // 12-24 사용자 확정: 유닛이 만들어 낸 아이템은 그 유닛 카드 글의 수치(card.textOf = 만든 유닛). 원래 있는 아이템은 자기 수치 그대로
@@ -520,7 +715,7 @@ function cardTextItem(S, u, rate) {
 function itemAdjust(u) {
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
   for (let k = 0; k < (+it.flip || 0); k++) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
-  if (it.coinPlus) { u.rate = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
+  if (it.coinPlus) { it.rateOwn = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
 }
 function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => t.ik === u.item.k && t.name === s.name)) u.xsk = [...(u.xsk || []), { ...s, ik: u.item.k }]; if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
@@ -531,12 +726,15 @@ function fireBoth(S, A, x, D, y) {
 }
 // 필드에 빈자리가 생기면 뒤 카드가 앞으로 당겨짐(매뉴얼, 12-25 원작 확인). 인첸트는 칸에 붙어 있어 움직이지 않음
 function compact(S) {
-  if (S.opt.fixed) return;                          // fixed: 빈칸을 둔 채 확인하는 시험용
+  if (S.opt.fixed) return false;                    // fixed: 빈칸을 둔 채 확인하는 시험용
+  let changed = false;
   for (const P of S.players) {
     const F = P.field, L = F.filter(Boolean); if (F.slice(0, L.length).every(Boolean)) continue;
+    changed = true;
     for (let i = 0; i < F.length; i++) { F[i] = L[i] || null; if (F[i]) F[i].slot = i; }
   }
   if (S.window) S.windowSlot = S.window.slot;
+  return changed;
 }
 function battle(S) {
   compact(S);
@@ -553,7 +751,7 @@ function battle(S) {
     if (!u) { if (S.opt.fixed) continue; break; }
     if (u.acted) continue;
     if (u.kind === 'M') {                                       // 공격 쪽 마법: 슬롯 순서대로 전투창에서 발동
-      if (!timingOk(Ct(S, u.card), 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
+      if (!fieldTimingOk(S, u, 'atk')) continue;             // 못 쓰는 마법은 필드에 남음
       const y = held(S, D) || defFront(S, D);
       if (y && y.kind === 'M') fireBoth(S, A, u, D, y); else fireMagic(S, A, u);
       continue;
@@ -563,12 +761,25 @@ function battle(S) {
     for (let g = 0; d && d.kind === 'M' && g < S.opt.slots; g++) { fireMagic(S, D, d); d = held(S, D) || defFront(S, D); } // 유닛과 마법이 만나면 마법 먼저
     if (!alive(S, u) || u.acted) continue;                  // 마법으로 공격 유닛이 사라졌거나 행동불능이 된 경우
     if (!d) {                                                   // 막을 유닛·마법 없음 → AP와 상관없이 레벨만큼 라이프(12-18)
-      D.life -= u.lv; u.acted = true;
-      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv });
+      const equipment = attackEquipment(hooks(S));
+      directAttackSkill(S,equipment.H,u);
+      D.life -= u.lv; u.acted = true; u.kills++; // 2026-12-27 사용자: 라이프 직접 공격도 유닛 킬 수 +1
+      ev(S, { e: 'direct', p: D.i, from: s, life: -u.lv, source: combatView(u) });
+      equipment.finish();
       if (checkLife(S)) return; continue;
     }
     fight(S, A, u, D, d, rate);
     if (alive(S, u)) u.acted = true;                       // 살아남은 공격 유닛은 자기 자리로, 행동불능
+  }
+  // Ready magic resolves even if no combatant met it. Ordinary spells
+  // still obey their current role; forced spells use fieldTimingOk's
+  // existing exception. Preserve all card-specific effect conditions.
+  const waiting = () => [A,D].flatMap(P=>P.field)
+    .find(m=>m?.kind==='M'&&!m.acted&&fieldTimingOk(S,m,role(S,m.owner)));
+  for (let n=0, m; (m=waiting()); n++) {
+    if (n>=100) throw Error('remaining field magic resolution loop');
+    fireMagic(S,S.players[m.owner],m);
+    if (checkLife(S)) return;
   }
   S.window = null;
   ev(S, { e: 'phase', phase: 'battleEnd' });
@@ -577,14 +788,24 @@ function battle(S) {
 // 유닛 한 쌍의 전투: 코인 → 공격 → (못 죽이고 반격 막기가 없으면) 반격. 반격도 공격(12-18 사용자)
 const alive = (S, u) => S.players[u.owner].field[u.slot] === u;
 const hpProt = u => symOf(u, 'hp') === '★' || symOf(u, 'hp') === '▲';
+// Snapshot of public combatants at the event instant; never used to resolve combat.
+const combatView = u => ({ p: u.owner, key: u.card.k, slot: u.slot, id: u.card.id, stats: ['ap','dp','hp'].map(k => stat(u,k)) });
 function fight(S, A, u, D, d, rate) {
-  u.flips = flip(S, u, rate); d.flips = flip(S, d, rate);
-  ev(S, { e: 'coin', a: { slot: u.slot, f: u.flips }, d: { slot: d.slot, f: d.flips } });
-  for (const x of [u, d]) x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
+  // 2026-12-27 사용자: 유닛마다 첫 대치에서만 코인 판정, 다음 턴까지 결과 유지.
+  // 코인이 없는 유닛도 빈 배열로 판정 완료를 기억한다.
+  const verdict = x => {
+    const rolled = !Array.isArray(x.flips);
+    if (rolled) {
+      x.flips = flip(S, x, rate);
+      x.coinUp = { t: S.turn, n: x.flips.reduce((n, v) => n + v, 0) };
+    }
+    return { ...combatView(x), f: [...x.flips], rolled };
+  };
+  const a = verdict(u), b = verdict(d);
+  ev(S, { e: 'coin', a, d: b });
   const r = strike(S, A, u, D, d, 'attack');
   if (!r.gone && alive(S, u) && alive(S, d) && !r.noCounter) strike(S, D, d, A, u, 'counter');
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
-  for (const x of [u, d]) delete x.flips;                      // 코인 결과만 지움. 기술 변화는 다음 턴에 원상복구(12-18 사용자)
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
 function strike(S, P, s, Q, t, kind) {
@@ -592,11 +813,12 @@ function strike(S, P, s, Q, t, kind) {
   const fx = { bonus: 0, reduce: 0, ignoreDp: false, staged: false, power: null, noCounter: false, hpDmg: 0, dpDmg: 0, through: false,
                lost: new Map(), ap0: new Map([[s, stat(s, 'ap')], [t, stat(t, 'ap')]]), dp0: new Map([[s, stat(s, 'dp')], [t, stat(t, 'dp')]]), foeSlot: t.slot };
   const AT = ['on_attack'], DT = ['on_defend', 'on_damaged'];
+  const equipment = attackEquipment(H), attackH = equipment.H;
   if (t.card.id === 'U06794' && !t.noAbility && !t.sealed && !t.st?.some(v => v.name === '망각')) s.sealed = s.sealed || 'turn';   // 균형의수호자: 어떤 공격특기(기술파괴 포함)보다 먼저 일반공격으로
-  runSkills(S, H, s, t, AT, 'seal', fx);
+  runSkills(S, attackH, s, t, AT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'seal', fx);
   if (alive(S, t)) runSkills(S, H, t, s, DT, 'pre', fx);
-  if (alive(S, s)) runSkills(S, H, s, t, AT, 'pre', fx);
+  if (alive(S, s)) runSkills(S, attackH, s, t, AT, 'pre', fx);
   if (alive(S, s) && alive(S, t)) {
     const ap = fx.o ? Math.trunc(((fx.power ?? stat(s, 'ap')) * fx.o.mul + Math.trunc(fx.o.div / 2)) / fx.o.div) : fx.power != null ? fx.power : stat(s, 'ap');
     const K = fx.res, atk = K ? K.t.hp?.[0] === '-' ? K.t.hp[1] : 0 : (fx.noAp ? 0 : Math.max(0, ap)) + fx.bonus;                     // 추가데미지는 AP가 0이어도 더함 (0(+N))
@@ -613,14 +835,14 @@ function strike(S, P, s, Q, t, kind) {
     if (frail(t)) hp *= 2;                                       // 3-48: 허약
     if (t.st?.some(x => x.name === '아이컨택')) hp *= 2;         // 아이컨택: 받는 HP 데미지 두 배
     const h0 = stat(t, 'hp'), e0 = K?.t.hp, safe = hpProt(t), lost = safe ? 0 : e0 && e0[0] === '=' ? Math.max(0, h0 - e0[1]) : Math.min(hp, Math.max(0, h0));
-    const M = midSkill(S, H, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
+    const M = midSkill(S, attackH, t, s, fx, { lost, dead: !safe && (e0 && e0[0] === '=' ? e0[1] <= 0 : hp > 0 && hp >= h0) });   // 방어기술: 데미지가 들어가기 직전
     if (K) { for (const k of ['ap', 'dp', 'hp']) { const r = K.t[k]; if (!r || k === 'hp' && r[0] === '-') continue; if (r[0] === '=') K.x.set([t], { [k]: r[1] }); else K.x.add([t], { [k]: r[0] === '-' ? -r[1] : r[1] }); } }
     if (M?.after) M.x.set([t], M.after);
     fx.overkill = Math.max(0, hp - Math.max(0, stat(t, 'hp')));
     t.dmg += hp; fx.hpDmg = hp;
-    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, ...(fx.reduce ? { reduce: fx.reduce } : {}) });
+    ev(S, { e: 'hit', p: Q.i, slot: t.slot, dmg: hp, kind, from: s.slot, atk, source: combatView(s), target: combatView(t), ...(fx.reduce ? { reduce: fx.reduce } : {}) });
     if (K?.end) K.end();
-    runSkills(S, H, s, t, AT, 'post', fx);
+    runSkills(S, attackH, s, t, AT, 'post', fx);
     if (alive(S, t)) runSkills(S, H, t, s, DT, 'post', fx);
   }
   let gone = !alive(S, t);
@@ -628,7 +850,10 @@ function strike(S, P, s, Q, t, kind) {
   delete t.midDone;
   if (gone && t.dead && !fx.removed) { s.kills++; if (alive(S, s)) runSkills(S, H, s, t, ['on_kill'], null, fx); }
   if (alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
-  return { gone, noCounter: fx.noCounter };
+  const equipped = equipment.finish();
+  if (equipped && alive(S, t) && stat(t, 'hp') <= 0 && !hpProt(t)) { destroy(S, Q, t, 'skill'); gone = true; }
+  if (equipped && alive(S, s) && stat(s, 'hp') <= 0 && !hpProt(s)) destroy(S, P, s, 'skill');
+  return { gone: gone || !alive(S, t), noCounter: fx.noCounter };
 }
 
 // ---------- 턴 시작·소울코스트 카드 효과(3-8) ----------
@@ -692,8 +917,10 @@ function soulCost(S) {
     for (const c of P.hand) if (c?.swapBack) restoreSwapCard(c);     // 핸드 유닛과의 교환도 그 턴만(12-23 사용자)
     if (!refill(S, P)) P.cannotDraw = true;                        // 핸드 채우기: 배틀 끝나고 유지비 낼 때 함께(12-18 사용자)
     for (const u of P.field) if (u && u.kind === 'U') {           // 다음 턴 원상복구
+      delete u.flips; // 코인 판정과 전투 피해는 턴 종료 시에만 초기화
       u.dmg = 0; u.dpDmg = 0; u.apDmg = 0;
       if(restoreEpisodeCard(u.card))delete u.handUp;
+      clearEquipCost(u);
       if (u.lvBack != null) { u.lv = u.lvBack; delete u.lvBack; }   // 핸드에서 바뀐 레벨: 올린 뒤 1턴 지나면 원래대로
       if (u.updBack != null) { u.upd = u.updBack; delete u.updBack; }   // 그 턴만 바뀐 유지비
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
@@ -717,6 +944,7 @@ function soulCost(S) {
   tick(S, 'on_soul_cost');                                        // 유닛 소울코스트 효과(3-8): 유지비·원상복구 뒤, 상태 발동 전
   statusTick(S, hooks(S));                                        // 지속 상태 발동·해제(3-4)
   enchantTick(S);
+  if (compact(S)) synergy(S, hooks(S));
   // 승패(라이프·카드 못 받음)는 다음 턴 시작에서 판정(공수 교대 뒤 — 동시 패배 때 공격자 패배 규칙 그대로)
 }
 export { hooks, fireMagic, fireEnchant, enchantDone, strike, soulCost };   // 시험·비교 도구용

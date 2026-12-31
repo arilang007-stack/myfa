@@ -1,0 +1,2499 @@
+{
+  "summary": {
+    "before": 631,
+    "after": 370,
+    "beforeCards": 530,
+    "afterCards": 308,
+    "removed": 261,
+    "added": 0,
+    "attempts": 15382,
+    "completed": 15382,
+    "errors": 0
+  },
+  "byPath": {
+    "아이템 기술표 등록": [
+      "I00201",
+      "I00369",
+      "I00505",
+      "I00552",
+      "I00985",
+      "I01071",
+      "I01511"
+    ],
+    "장착 유닛 쪽 상성 행": [
+      "I00256",
+      "I01002",
+      "I01079",
+      "I01109",
+      "I01144"
+    ],
+    "그림 변경 수정 및 재현 통과": [
+      "I00516",
+      "I00576"
+    ],
+    "에카마엘 지형 설명 확인 필요": [
+      "L00225"
+    ],
+    "오라 표 등록": [
+      "U02166",
+      "U02167",
+      "U02168",
+      "U02169",
+      "U02171",
+      "U02172",
+      "U03661",
+      "U03703",
+      "U03705",
+      "U03706",
+      "U03708",
+      "U03709",
+      "U05006",
+      "U05010",
+      "U06120",
+      "U06121",
+      "U06122",
+      "U06123",
+      "U06124",
+      "U06125",
+      "U06126",
+      "U06268",
+      "U06389",
+      "U06629",
+      "U06630",
+      "U06631",
+      "U06632",
+      "U06633",
+      "U06634",
+      "U07038",
+      "U08495",
+      "U08496"
+    ],
+    "상성 표 등록": [
+      "U02964",
+      "U03128",
+      "U03157"
+    ],
+    "린 쪽 처치 기술": [
+      "U02976"
+    ],
+    "듀얼 소각 공통 처리": [
+      "U06730"
+    ],
+    "필드 수 표기": [
+      "U06836"
+    ],
+    "핸드 수 표기": [
+      "U06841"
+    ]
+  },
+  "remaining": {
+    "I / modify_stats / condition": {
+      "events": 43,
+      "ids": [
+        "I00023",
+        "I00047",
+        "I00075",
+        "I00130",
+        "I00191",
+        "I00208",
+        "I00217",
+        "I00256",
+        "I00308",
+        "I00976",
+        "I00982",
+        "I01002",
+        "I01074",
+        "I01079",
+        "I01086",
+        "I01087",
+        "I01109",
+        "I01117",
+        "I01144",
+        "I01149",
+        "I01152",
+        "I01262",
+        "I01263",
+        "I01264",
+        "I01265",
+        "I01266",
+        "I01267",
+        "I01268",
+        "I01338",
+        "I01550",
+        "I01713",
+        "I01714",
+        "I01715",
+        "I01719"
+      ]
+    },
+    "I / modify_coin / condition": {
+      "events": 15,
+      "ids": [
+        "I00023",
+        "I00114",
+        "I00982",
+        "I01074",
+        "I01079",
+        "I01087",
+        "I01117",
+        "I01144",
+        "I01149",
+        "I01262",
+        "I01263",
+        "I01265",
+        "I01289",
+        "I01464"
+      ]
+    },
+    "I / grant_skill / value": {
+      "events": 72,
+      "ids": [
+        "I00201",
+        "I00294",
+        "I00363",
+        "I00364",
+        "I00365",
+        "I00366",
+        "I00367",
+        "I00368",
+        "I00369",
+        "I00505",
+        "I00516",
+        "I00524",
+        "I00525",
+        "I00526",
+        "I00527",
+        "I00529",
+        "I00530",
+        "I00552",
+        "I00562",
+        "I00576",
+        "I00578",
+        "I00587",
+        "I00610",
+        "I00641",
+        "I00806",
+        "I00817",
+        "I00818",
+        "I00828",
+        "I00867",
+        "I00868",
+        "I00869",
+        "I00870",
+        "I00871",
+        "I00872",
+        "I00873",
+        "I00875",
+        "I00893",
+        "I00924",
+        "I00971",
+        "I00985",
+        "I00988",
+        "I01071",
+        "I01104",
+        "I01156",
+        "I01161",
+        "I01162",
+        "I01170",
+        "I01172",
+        "I01173",
+        "I01356",
+        "I01357",
+        "I01358",
+        "I01360",
+        "I01364",
+        "I01381",
+        "I01382",
+        "I01383",
+        "I01385",
+        "I01386",
+        "I01409",
+        "I01422",
+        "I01509",
+        "I01510",
+        "I01511",
+        "I01512",
+        "I01513",
+        "I01514",
+        "I01515",
+        "I01550",
+        "I01554",
+        "I01712",
+        "I01731"
+      ]
+    },
+    "I / grant_skill / condition": {
+      "events": 2,
+      "ids": [
+        "I00616",
+        "I00831"
+      ]
+    },
+    "I / modify_stats / value": {
+      "events": 96,
+      "ids": [
+        "I01198",
+        "I01199",
+        "I01200",
+        "I01201",
+        "I01202",
+        "I01203",
+        "I01204",
+        "I01205",
+        "I01216",
+        "I01217",
+        "I01218",
+        "I01219",
+        "I01220",
+        "I01221",
+        "I01222",
+        "I01226",
+        "I01227",
+        "I01228",
+        "I01229",
+        "I01230",
+        "I01231",
+        "I01232",
+        "I01349",
+        "I01350",
+        "I01351",
+        "I01352",
+        "I01353",
+        "I01354",
+        "I01355",
+        "I01411",
+        "I01412",
+        "I01413",
+        "I01414",
+        "I01415",
+        "I01416",
+        "I01417",
+        "I01429",
+        "I01433",
+        "I01434",
+        "I01435",
+        "I01444",
+        "I01445",
+        "I01446",
+        "I01498",
+        "I01499",
+        "I01500",
+        "I01501",
+        "I01502",
+        "I01503",
+        "I01504",
+        "I01517",
+        "I01518",
+        "I01519",
+        "I01520",
+        "I01521",
+        "I01522",
+        "I01523",
+        "I01563",
+        "I01564",
+        "I01565",
+        "I01566",
+        "I01567",
+        "I01568",
+        "I01569",
+        "I01570",
+        "I01571",
+        "I01572",
+        "I01573",
+        "I01574",
+        "I01575",
+        "I01576",
+        "I01577",
+        "I01578",
+        "I01579",
+        "I01580",
+        "I01591",
+        "I01592",
+        "I01593",
+        "I01594",
+        "I01595",
+        "I01596",
+        "I01597",
+        "I01598",
+        "I01599",
+        "I01600",
+        "I01601",
+        "I01602",
+        "I01603",
+        "I01604",
+        "I01747",
+        "I01748",
+        "I01749",
+        "I01750",
+        "I01751",
+        "I01752",
+        "I01753"
+      ]
+    },
+    "I / modify_unit_soul / operation": {
+      "events": 2,
+      "ids": [
+        "I01455",
+        "I01456"
+      ]
+    },
+    "I / modify_upkeep / target": {
+      "events": 2,
+      "ids": [
+        "I01455",
+        "I01456"
+      ]
+    },
+    "I / transform_card / value": {
+      "events": 2,
+      "ids": [
+        "I01479",
+        "I01482"
+      ]
+    },
+    "I / destroy / condition": {
+      "events": 1,
+      "ids": [
+        "I01630"
+      ]
+    },
+    "I / set_symbol / value": {
+      "events": 2,
+      "ids": [
+        "I01731",
+        "I01733"
+      ]
+    },
+    "L / modify_stats / condition": {
+      "events": 1,
+      "ids": [
+        "L00225"
+      ]
+    },
+    "U / move_card / condition": {
+      "events": 2,
+      "ids": [
+        "U00440",
+        "U05403"
+      ]
+    },
+    "U / modify_stats / condition": {
+      "events": 14,
+      "ids": [
+        "U02166",
+        "U02171",
+        "U06355",
+        "U06358",
+        "U06359",
+        "U06418",
+        "U06717"
+      ]
+    },
+    "U / modify_coin / no_coin": {
+      "events": 14,
+      "ids": [
+        "U03416",
+        "U03847",
+        "U04469",
+        "U04757"
+      ]
+    },
+    "U / no_counterattack / condition": {
+      "events": 2,
+      "ids": [
+        "U03769",
+        "U08226"
+      ]
+    },
+    "U / status / status:랜덤코인": {
+      "events": 2,
+      "ids": [
+        "U04051"
+      ]
+    },
+    "U / modify_stats / value": {
+      "events": 2,
+      "ids": [
+        "U04201",
+        "U08642"
+      ]
+    },
+    "U / status / status:레벨링": {
+      "events": 7,
+      "ids": [
+        "U04586",
+        "U04587",
+        "U04588",
+        "U04589",
+        "U04590",
+        "U04591",
+        "U04592"
+      ]
+    },
+    "U / status / status:브레스": {
+      "events": 3,
+      "ids": [
+        "U04879",
+        "U04880",
+        "U04881"
+      ]
+    },
+    "U / status / status:스콜라": {
+      "events": 1,
+      "ids": [
+        "U04885"
+      ]
+    },
+    "U / swap_stats / condition": {
+      "events": 1,
+      "ids": [
+        "U05760"
+      ]
+    },
+    "U / status / status:홀리인첸트": {
+      "events": 1,
+      "ids": [
+        "U05764"
+      ]
+    },
+    "U / status / status:레비실드": {
+      "events": 2,
+      "ids": [
+        "U05767"
+      ]
+    },
+    "U / create_card / condition": {
+      "events": 2,
+      "ids": [
+        "U05806",
+        "U05807"
+      ]
+    },
+    "U / card_rule / condition": {
+      "events": 1,
+      "ids": [
+        "U06022"
+      ]
+    },
+    "U / deal_damage / condition": {
+      "events": 10,
+      "ids": [
+        "U06353",
+        "U06354",
+        "U06356"
+      ]
+    },
+    "U / set_stats / condition": {
+      "events": 2,
+      "ids": [
+        "U06355",
+        "U06417"
+      ]
+    },
+    "U / destroy / condition": {
+      "events": 1,
+      "ids": [
+        "U06357"
+      ]
+    },
+    "U / apply_status / condition": {
+      "events": 4,
+      "ids": [
+        "U06418",
+        "U06419",
+        "U06420",
+        "U07766"
+      ]
+    },
+    "U / status / status:세븐즈소울": {
+      "events": 3,
+      "ids": [
+        "U06489"
+      ]
+    },
+    "U / modify_kill_count / operation": {
+      "events": 1,
+      "ids": [
+        "U06490"
+      ]
+    },
+    "U / generate_soul / value": {
+      "events": 1,
+      "ids": [
+        "U06509"
+      ]
+    },
+    "U / status / status:예지": {
+      "events": 2,
+      "ids": [
+        "U06715"
+      ]
+    },
+    "U / set_symbol / condition": {
+      "events": 1,
+      "ids": [
+        "U06717"
+      ]
+    },
+    "U / move_card / operation": {
+      "events": 1,
+      "ids": [
+        "U06796"
+      ]
+    },
+    "U / status / status:소울링": {
+      "events": 14,
+      "ids": [
+        "U06851",
+        "U06852",
+        "U06853",
+        "U06854",
+        "U06855",
+        "U06856",
+        "U06857",
+        "U07361",
+        "U07362",
+        "U07363",
+        "U07364",
+        "U07365",
+        "U07366",
+        "U07367"
+      ]
+    },
+    "U / status / status:중급차원봉쇄": {
+      "events": 2,
+      "ids": [
+        "U06988",
+        "U07628"
+      ]
+    },
+    "U / remove_symbol / value": {
+      "events": 1,
+      "ids": [
+        "U07049"
+      ]
+    },
+    "U / grant_skill / value": {
+      "events": 1,
+      "ids": [
+        "U07281"
+      ]
+    },
+    "U / modify_coin / value": {
+      "events": 2,
+      "ids": [
+        "U07281"
+      ]
+    },
+    "U / add_bonus_damage / value": {
+      "events": 16,
+      "ids": [
+        "U07306",
+        "U07307",
+        "U07308",
+        "U07309",
+        "U07310",
+        "U07311",
+        "U07312",
+        "U07507",
+        "U07508",
+        "U07509",
+        "U07510",
+        "U07511",
+        "U07512",
+        "U07513",
+        "U07755",
+        "U08416"
+      ]
+    },
+    "U / status / status:열매맺기": {
+      "events": 2,
+      "ids": [
+        "U07757"
+      ]
+    },
+    "U / convert_soul / condition": {
+      "events": 1,
+      "ids": [
+        "U07790"
+      ]
+    },
+    "U / modify_level / value": {
+      "events": 1,
+      "ids": [
+        "U08206"
+      ]
+    },
+    "U / status / status:마크딜리트": {
+      "events": 6,
+      "ids": [
+        "U08208",
+        "U08209",
+        "U08210",
+        "U08212",
+        "U08213",
+        "U08214"
+      ]
+    },
+    "U / status / status:대진파": {
+      "events": 1,
+      "ids": [
+        "U08315"
+      ]
+    },
+    "U / status / status:코인지원": {
+      "events": 2,
+      "ids": [
+        "U08339"
+      ]
+    },
+    "U / replace_skill / condition": {
+      "events": 1,
+      "ids": [
+        "U08393"
+      ]
+    },
+    "U / status / status:끔찍한포식": {
+      "events": 1,
+      "ids": [
+        "U08524"
+      ]
+    },
+    "U / transform_card / target": {
+      "events": 1,
+      "ids": [
+        "U08642"
+      ]
+    }
+  },
+  "added": [],
+  "removed": [
+    {
+      "id": "I00296",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01554",
+      "reason": "value"
+    },
+    {
+      "id": "I00299",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01557",
+      "reason": "value"
+    },
+    {
+      "id": "I00308",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01566",
+      "reason": "value"
+    },
+    {
+      "id": "I00333",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01588",
+      "reason": "value"
+    },
+    {
+      "id": "I00341",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01596",
+      "reason": "value"
+    },
+    {
+      "id": "I00372",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01625",
+      "reason": "value"
+    },
+    {
+      "id": "I00378",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01631",
+      "reason": "value"
+    },
+    {
+      "id": "I00386",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01638",
+      "reason": "value"
+    },
+    {
+      "id": "I00389",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01641",
+      "reason": "value"
+    },
+    {
+      "id": "I00395",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01646",
+      "reason": "value"
+    },
+    {
+      "id": "I00410",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01655",
+      "reason": "value"
+    },
+    {
+      "id": "I00411",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01656",
+      "reason": "value"
+    },
+    {
+      "id": "I00412",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01657",
+      "reason": "value"
+    },
+    {
+      "id": "I00440",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01676",
+      "reason": "value"
+    },
+    {
+      "id": "I00466",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01696",
+      "reason": "value"
+    },
+    {
+      "id": "I00510",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01729",
+      "reason": "value"
+    },
+    {
+      "id": "I00566",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01783",
+      "reason": "duration"
+    },
+    {
+      "id": "I00567",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01784",
+      "reason": "duration"
+    },
+    {
+      "id": "I00571",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01788",
+      "reason": "duration"
+    },
+    {
+      "id": "I00578",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01790",
+      "reason": "duration"
+    },
+    {
+      "id": "I00579",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X00243",
+      "reason": "duration"
+    },
+    {
+      "id": "I00588",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01799",
+      "reason": "duration"
+    },
+    {
+      "id": "I00616",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01820",
+      "reason": "duration"
+    },
+    {
+      "id": "I00630",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X00296",
+      "reason": "duration"
+    },
+    {
+      "id": "I00631",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X00296",
+      "reason": "duration"
+    },
+    {
+      "id": "I00632",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X00296",
+      "reason": "duration"
+    },
+    {
+      "id": "I00634",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01828",
+      "reason": "duration"
+    },
+    {
+      "id": "I00642",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01835",
+      "reason": "duration"
+    },
+    {
+      "id": "I00661",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01847",
+      "reason": "duration"
+    },
+    {
+      "id": "I00668",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01853",
+      "reason": "duration"
+    },
+    {
+      "id": "I00679",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01862",
+      "reason": "value"
+    },
+    {
+      "id": "I00687",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01867",
+      "reason": "duration"
+    },
+    {
+      "id": "I00688",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01868",
+      "reason": "duration"
+    },
+    {
+      "id": "I00704",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X00367",
+      "reason": "duration"
+    },
+    {
+      "id": "I00705",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X00367",
+      "reason": "duration"
+    },
+    {
+      "id": "I00715",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X00243",
+      "reason": "duration"
+    },
+    {
+      "id": "I00716",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X00243",
+      "reason": "duration"
+    },
+    {
+      "id": "I00717",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X00243",
+      "reason": "duration"
+    },
+    {
+      "id": "I00718",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X00243",
+      "reason": "duration"
+    },
+    {
+      "id": "I00720",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01888",
+      "reason": "duration"
+    },
+    {
+      "id": "I00721",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01889",
+      "reason": "duration"
+    },
+    {
+      "id": "I00725",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01893",
+      "reason": "value"
+    },
+    {
+      "id": "I00726",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01894",
+      "reason": "duration"
+    },
+    {
+      "id": "I00727",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01895",
+      "reason": "duration"
+    },
+    {
+      "id": "I00731",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01898",
+      "reason": "duration"
+    },
+    {
+      "id": "I00733",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01900",
+      "reason": "duration"
+    },
+    {
+      "id": "I00734",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01901",
+      "reason": "duration"
+    },
+    {
+      "id": "I00738",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01905",
+      "reason": "duration"
+    },
+    {
+      "id": "I00746",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01913",
+      "reason": "duration"
+    },
+    {
+      "id": "I00748",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01915",
+      "reason": "duration"
+    },
+    {
+      "id": "I00749",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01916",
+      "reason": "duration"
+    },
+    {
+      "id": "I00753",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01917",
+      "reason": "duration"
+    },
+    {
+      "id": "I00754",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01918",
+      "reason": "duration"
+    },
+    {
+      "id": "I00756",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01920",
+      "reason": "duration"
+    },
+    {
+      "id": "I00757",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01921",
+      "reason": "duration"
+    },
+    {
+      "id": "I00758",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01922",
+      "reason": "duration"
+    },
+    {
+      "id": "I00760",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01924",
+      "reason": "duration"
+    },
+    {
+      "id": "I00761",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01925",
+      "reason": "duration"
+    },
+    {
+      "id": "I00769",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01930",
+      "reason": "duration"
+    },
+    {
+      "id": "I00775",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01936",
+      "reason": "value"
+    },
+    {
+      "id": "I00780",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01940",
+      "reason": "duration"
+    },
+    {
+      "id": "I00782",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01942",
+      "reason": "value"
+    },
+    {
+      "id": "I00786",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01946",
+      "reason": "duration"
+    },
+    {
+      "id": "I00791",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01950",
+      "reason": "duration"
+    },
+    {
+      "id": "I00799",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01958",
+      "reason": "duration"
+    },
+    {
+      "id": "I00801",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01960",
+      "reason": "duration"
+    },
+    {
+      "id": "I00804",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01963",
+      "reason": "duration"
+    },
+    {
+      "id": "I00807",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01965",
+      "reason": "duration"
+    },
+    {
+      "id": "I00808",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01966",
+      "reason": "value"
+    },
+    {
+      "id": "I00812",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01970",
+      "reason": "value"
+    },
+    {
+      "id": "I00813",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01971",
+      "reason": "duration"
+    },
+    {
+      "id": "I00819",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01974",
+      "reason": "duration"
+    },
+    {
+      "id": "I00824",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01979",
+      "reason": "duration"
+    },
+    {
+      "id": "I00827",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01982",
+      "reason": "duration"
+    },
+    {
+      "id": "I00830",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01985",
+      "reason": "duration"
+    },
+    {
+      "id": "I00835",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01989",
+      "reason": "duration"
+    },
+    {
+      "id": "I00837",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01991",
+      "reason": "duration"
+    },
+    {
+      "id": "I00838",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01992",
+      "reason": "duration"
+    },
+    {
+      "id": "I00839",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01993",
+      "reason": "value"
+    },
+    {
+      "id": "I00843",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01997",
+      "reason": "duration"
+    },
+    {
+      "id": "I00844",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X01998",
+      "reason": "duration"
+    },
+    {
+      "id": "I00845",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X01999",
+      "reason": "duration"
+    },
+    {
+      "id": "I00846",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02000",
+      "reason": "duration"
+    },
+    {
+      "id": "I00847",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02001",
+      "reason": "duration"
+    },
+    {
+      "id": "I00848",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02002",
+      "reason": "duration"
+    },
+    {
+      "id": "I00850",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02003",
+      "reason": "duration"
+    },
+    {
+      "id": "I00851",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02004",
+      "reason": "duration"
+    },
+    {
+      "id": "I00857",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02010",
+      "reason": "duration"
+    },
+    {
+      "id": "I00859",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02012",
+      "reason": "duration"
+    },
+    {
+      "id": "I00860",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02013",
+      "reason": "duration"
+    },
+    {
+      "id": "I00861",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02014",
+      "reason": "duration"
+    },
+    {
+      "id": "I00865",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02018",
+      "reason": "value"
+    },
+    {
+      "id": "I00872",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02024",
+      "reason": "duration"
+    },
+    {
+      "id": "I00879",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02030",
+      "reason": "duration"
+    },
+    {
+      "id": "I00881",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02032",
+      "reason": "duration"
+    },
+    {
+      "id": "I00889",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02040",
+      "reason": "duration"
+    },
+    {
+      "id": "I00890",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02041",
+      "reason": "duration"
+    },
+    {
+      "id": "I00900",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02050",
+      "reason": "duration"
+    },
+    {
+      "id": "I00909",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02058",
+      "reason": "value"
+    },
+    {
+      "id": "I00913",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02061",
+      "reason": "duration"
+    },
+    {
+      "id": "I00917",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02065",
+      "reason": "duration"
+    },
+    {
+      "id": "I00920",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02068",
+      "reason": "duration"
+    },
+    {
+      "id": "I00921",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02069",
+      "reason": "duration"
+    },
+    {
+      "id": "I00923",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02071",
+      "reason": "duration"
+    },
+    {
+      "id": "I00927",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02075",
+      "reason": "duration"
+    },
+    {
+      "id": "I00929",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02077",
+      "reason": "duration"
+    },
+    {
+      "id": "I00935",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02083",
+      "reason": "duration"
+    },
+    {
+      "id": "I00938",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02086",
+      "reason": "duration"
+    },
+    {
+      "id": "I00939",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02087",
+      "reason": "duration"
+    },
+    {
+      "id": "I00940",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02088",
+      "reason": "duration"
+    },
+    {
+      "id": "I00947",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02092",
+      "reason": "duration"
+    },
+    {
+      "id": "I00948",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02093",
+      "reason": "duration"
+    },
+    {
+      "id": "I00964",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02108",
+      "reason": "duration"
+    },
+    {
+      "id": "I00966",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02110",
+      "reason": "duration"
+    },
+    {
+      "id": "I00967",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02111",
+      "reason": "duration"
+    },
+    {
+      "id": "I00971",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02115",
+      "reason": "duration"
+    },
+    {
+      "id": "I00972",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02116",
+      "reason": "duration"
+    },
+    {
+      "id": "I00975",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02119",
+      "reason": "duration"
+    },
+    {
+      "id": "I00976",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02120",
+      "reason": "duration"
+    },
+    {
+      "id": "I00990",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02134",
+      "reason": "value"
+    },
+    {
+      "id": "I00991",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02135",
+      "reason": "duration"
+    },
+    {
+      "id": "I00992",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02136",
+      "reason": "value"
+    },
+    {
+      "id": "I00996",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02139",
+      "reason": "value"
+    },
+    {
+      "id": "I00998",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02141",
+      "reason": "value"
+    },
+    {
+      "id": "I01003",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02146",
+      "reason": "value"
+    },
+    {
+      "id": "I01006",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02149",
+      "reason": "duration"
+    },
+    {
+      "id": "I01010",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02153",
+      "reason": "duration"
+    },
+    {
+      "id": "I01016",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02159",
+      "reason": "duration"
+    },
+    {
+      "id": "I01019",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02162",
+      "reason": "duration"
+    },
+    {
+      "id": "I01020",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02163",
+      "reason": "duration"
+    },
+    {
+      "id": "I01021",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02164",
+      "reason": "value"
+    },
+    {
+      "id": "I01022",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02165",
+      "reason": "duration"
+    },
+    {
+      "id": "I01035",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02178",
+      "reason": "duration"
+    },
+    {
+      "id": "I01036",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02179",
+      "reason": "duration"
+    },
+    {
+      "id": "I01037",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02180",
+      "reason": "duration"
+    },
+    {
+      "id": "I01038",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02181",
+      "reason": "value"
+    },
+    {
+      "id": "I01048",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02191",
+      "reason": "value"
+    },
+    {
+      "id": "I01050",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02193",
+      "reason": "value"
+    },
+    {
+      "id": "I01060",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02203",
+      "reason": "duration"
+    },
+    {
+      "id": "I01061",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02204",
+      "reason": "duration"
+    },
+    {
+      "id": "I01072",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02215",
+      "reason": "value"
+    },
+    {
+      "id": "I01074",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02217",
+      "reason": "duration"
+    },
+    {
+      "id": "I01078",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02221",
+      "reason": "duration"
+    },
+    {
+      "id": "I01079",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02222",
+      "reason": "value"
+    },
+    {
+      "id": "I01080",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02223",
+      "reason": "duration"
+    },
+    {
+      "id": "I01081",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02224",
+      "reason": "duration"
+    },
+    {
+      "id": "I01082",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02225",
+      "reason": "duration"
+    },
+    {
+      "id": "I01083",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02226",
+      "reason": "duration"
+    },
+    {
+      "id": "I01084",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02227",
+      "reason": "duration"
+    },
+    {
+      "id": "I01085",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02228",
+      "reason": "duration"
+    },
+    {
+      "id": "I01087",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02230",
+      "reason": "duration"
+    },
+    {
+      "id": "I01088",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02231",
+      "reason": "duration"
+    },
+    {
+      "id": "I01089",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02232",
+      "reason": "duration"
+    },
+    {
+      "id": "I01090",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02233",
+      "reason": "duration"
+    },
+    {
+      "id": "I01091",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02234",
+      "reason": "value"
+    },
+    {
+      "id": "I01092",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02235",
+      "reason": "duration"
+    },
+    {
+      "id": "I01094",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02237",
+      "reason": "duration"
+    },
+    {
+      "id": "I01095",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02238",
+      "reason": "duration"
+    },
+    {
+      "id": "I01106",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02249",
+      "reason": "value"
+    },
+    {
+      "id": "I01110",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02253",
+      "reason": "value"
+    },
+    {
+      "id": "I01127",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02262",
+      "reason": "value"
+    },
+    {
+      "id": "I01135",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02270",
+      "reason": "duration"
+    },
+    {
+      "id": "I01163",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02298",
+      "reason": "duration"
+    },
+    {
+      "id": "I01168",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02303",
+      "reason": "value"
+    },
+    {
+      "id": "I01169",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02304",
+      "reason": "value"
+    },
+    {
+      "id": "I01177",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02312",
+      "reason": "value"
+    },
+    {
+      "id": "I01178",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02313",
+      "reason": "duration"
+    },
+    {
+      "id": "I01179",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02314",
+      "reason": "value"
+    },
+    {
+      "id": "I01182",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02317",
+      "reason": "value"
+    },
+    {
+      "id": "I01184",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02319",
+      "reason": "duration"
+    },
+    {
+      "id": "I01189",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02324",
+      "reason": "value"
+    },
+    {
+      "id": "I01191",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02326",
+      "reason": "value"
+    },
+    {
+      "id": "I01198",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02333",
+      "reason": "duration"
+    },
+    {
+      "id": "I01200",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02335",
+      "reason": "value"
+    },
+    {
+      "id": "I01202",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02337",
+      "reason": "duration"
+    },
+    {
+      "id": "I01208",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02343",
+      "reason": "duration"
+    },
+    {
+      "id": "I01218",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02353",
+      "reason": "value"
+    },
+    {
+      "id": "I01221",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02356",
+      "reason": "value"
+    },
+    {
+      "id": "I01226",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02358",
+      "reason": "duration"
+    },
+    {
+      "id": "I01235",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02367",
+      "reason": "value"
+    },
+    {
+      "id": "I01300",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02424",
+      "reason": "value"
+    },
+    {
+      "id": "I01303",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02427",
+      "reason": "value"
+    },
+    {
+      "id": "I01317",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02441",
+      "reason": "value"
+    },
+    {
+      "id": "I01318",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02442",
+      "reason": "value"
+    },
+    {
+      "id": "I01325",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02449",
+      "reason": "duration"
+    },
+    {
+      "id": "I01326",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02450",
+      "reason": "value"
+    },
+    {
+      "id": "I01327",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02451",
+      "reason": "duration"
+    },
+    {
+      "id": "I01329",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02453",
+      "reason": "duration"
+    },
+    {
+      "id": "I01335",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02457",
+      "reason": "value"
+    },
+    {
+      "id": "I01341",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02463",
+      "reason": "value"
+    },
+    {
+      "id": "I01344",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02466",
+      "reason": "duration"
+    },
+    {
+      "id": "I01379",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02492",
+      "reason": "value"
+    },
+    {
+      "id": "I01380",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02493",
+      "reason": "duration"
+    },
+    {
+      "id": "I01381",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02494",
+      "reason": "duration"
+    },
+    {
+      "id": "I01387",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02500",
+      "reason": "duration"
+    },
+    {
+      "id": "I01395",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02501",
+      "reason": "duration"
+    },
+    {
+      "id": "I01403",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02506",
+      "reason": "duration"
+    },
+    {
+      "id": "I01405",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02508",
+      "reason": "duration"
+    },
+    {
+      "id": "I01407",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02510",
+      "reason": "value"
+    },
+    {
+      "id": "I01412",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02513",
+      "reason": "duration"
+    },
+    {
+      "id": "I01413",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02514",
+      "reason": "duration"
+    },
+    {
+      "id": "I01414",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02515",
+      "reason": "value"
+    },
+    {
+      "id": "I01415",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02516",
+      "reason": "duration"
+    },
+    {
+      "id": "I01416",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02517",
+      "reason": "duration"
+    },
+    {
+      "id": "I01417",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02518",
+      "reason": "duration"
+    },
+    {
+      "id": "I01429",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02521",
+      "reason": "duration"
+    },
+    {
+      "id": "I01433",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02525",
+      "reason": "duration"
+    },
+    {
+      "id": "I01435",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02527",
+      "reason": "duration"
+    },
+    {
+      "id": "I01465",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02535",
+      "reason": "duration"
+    },
+    {
+      "id": "I01466",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02536",
+      "reason": "duration"
+    },
+    {
+      "id": "I01470",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02540",
+      "reason": "duration"
+    },
+    {
+      "id": "I01471",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02541",
+      "reason": "duration"
+    },
+    {
+      "id": "I01478",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02548",
+      "reason": "value"
+    },
+    {
+      "id": "I01483",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02553",
+      "reason": "duration"
+    },
+    {
+      "id": "I01485",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02555",
+      "reason": "duration"
+    },
+    {
+      "id": "I01491",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02561",
+      "reason": "value"
+    },
+    {
+      "id": "I01492",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02562",
+      "reason": "duration"
+    },
+    {
+      "id": "I01500",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02570",
+      "reason": "duration"
+    },
+    {
+      "id": "I01504",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02574",
+      "reason": "duration"
+    },
+    {
+      "id": "I01519",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02579",
+      "reason": "duration"
+    },
+    {
+      "id": "I01523",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02583",
+      "reason": "value"
+    },
+    {
+      "id": "I01541",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02600",
+      "reason": "duration"
+    },
+    {
+      "id": "I01555",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02613",
+      "reason": "value"
+    },
+    {
+      "id": "I01558",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02616",
+      "reason": "duration"
+    },
+    {
+      "id": "I01561",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02619",
+      "reason": "value"
+    },
+    {
+      "id": "I01562",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02620",
+      "reason": "duration"
+    },
+    {
+      "id": "I01567",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02625",
+      "reason": "duration"
+    },
+    {
+      "id": "I01569",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02627",
+      "reason": "duration"
+    },
+    {
+      "id": "I01570",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02628",
+      "reason": "duration"
+    },
+    {
+      "id": "I01571",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02629",
+      "reason": "duration"
+    },
+    {
+      "id": "I01592",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02634",
+      "reason": "duration"
+    },
+    {
+      "id": "I01594",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02636",
+      "reason": "duration"
+    },
+    {
+      "id": "I01598",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02640",
+      "reason": "duration"
+    },
+    {
+      "id": "I01599",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02641",
+      "reason": "duration"
+    },
+    {
+      "id": "I01606",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02648",
+      "reason": "duration"
+    },
+    {
+      "id": "I01610",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02652",
+      "reason": "duration"
+    },
+    {
+      "id": "I01615",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02655",
+      "reason": "duration"
+    },
+    {
+      "id": "I01616",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02656",
+      "reason": "duration"
+    },
+    {
+      "id": "I01620",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02660",
+      "reason": "value"
+    },
+    {
+      "id": "I01671",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02693",
+      "reason": "duration"
+    },
+    {
+      "id": "I01672",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02694",
+      "reason": "duration"
+    },
+    {
+      "id": "I01676",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02698",
+      "reason": "value"
+    },
+    {
+      "id": "I01680",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02701",
+      "reason": "duration"
+    },
+    {
+      "id": "I01681",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02702",
+      "reason": "value"
+    },
+    {
+      "id": "I01687",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02706",
+      "reason": "duration"
+    },
+    {
+      "id": "I01688",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02707",
+      "reason": "duration"
+    },
+    {
+      "id": "I01751",
+      "side": "def",
+      "op": "modify_coin",
+      "group": "X02740",
+      "reason": "duration"
+    },
+    {
+      "id": "I01752",
+      "side": "atk",
+      "op": "modify_coin",
+      "group": "X02741",
+      "reason": "value"
+    },
+    {
+      "id": "U07791",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X08912",
+      "reason": "operation"
+    },
+    {
+      "id": "U07792",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X08913",
+      "reason": "operation"
+    },
+    {
+      "id": "U07793",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X08914",
+      "reason": "operation"
+    },
+    {
+      "id": "U07794",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X08915",
+      "reason": "operation"
+    },
+    {
+      "id": "U07795",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X08916",
+      "reason": "operation"
+    },
+    {
+      "id": "U07796",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X08917",
+      "reason": "operation"
+    },
+    {
+      "id": "U08081",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X09054",
+      "reason": "operation"
+    },
+    {
+      "id": "U08082",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X09055",
+      "reason": "operation"
+    },
+    {
+      "id": "U08083",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X09056",
+      "reason": "operation"
+    },
+    {
+      "id": "U08084",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X09057",
+      "reason": "operation"
+    },
+    {
+      "id": "U08085",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X09058",
+      "reason": "operation"
+    },
+    {
+      "id": "U08086",
+      "side": "def",
+      "op": "convert_soul",
+      "group": "X09059",
+      "reason": "operation"
+    },
+    {
+      "id": "U08087",
+      "side": "atk",
+      "op": "convert_soul",
+      "group": "X09060",
+      "reason": "operation"
+    }
+  ]
+}

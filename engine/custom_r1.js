@@ -1,3 +1,6 @@
+import { permanentHandSoulChange } from './hand.js';
+import { pumpCost } from './pump_cost.js';
+import { equipForTurn } from './shadow_helpers.js';
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
 import { pawangName } from './series.js';
 import { dispelMagic } from './data/card-types.js';
@@ -27,7 +30,6 @@ const born = (x, name, where = 'next', stun = false, side = x.me.i, cid) => newe
 const place = (x, card, where = 'empty', P = x.me, o = {}) => { const i = where === 'last' ? P.field.findLastIndex(Boolean) + 1 : firstFree(P); return x.summonIn(P, card, i, o); };
 const colored = k => Object.values(k?.a || {}).reduce((a, b) => a + b, 0);
 const costOfC = (x, h) => h.costOv || x.card(h).cost || { a: {}, t: 0 };
-const neutralOf = (x, h) => { const c = costOfC(x, h); return c.t - colored(c) + (h.costAdd || 0); };
 const skillName = (x, u) => x.skill(u);
 const MODS = ['lvOv', 'lvPerm', 'costOv', 'costAdd', 'hm', 'gsk', 'xsk', 'tmOv', 'gear', 'hst', 'hsym', 'hcoin', 'hset', 'hadd', 'hup', 'handTurn', 'hkills', 'hpT', 'noShadow', 'plain', 'raceOv', 'affOv', 'atOv', 'eqAny', 'noEnh', 'noStSh', 'blank', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4', 'teach', 'plus'];
 const turnInto = (card, id, extra = {}) => { for (const k of MODS) delete card[k]; Object.assign(card, { id, made: true }, extra); return card; };
@@ -331,7 +333,7 @@ full('08564 08672', {
 // ======================= 소울테이밍 =======================
 const tame = x => {
   const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return;
-  const n = neutralOf(x, h); if (n < 1) return;
+  const n = x.handUp(h); if (n < 1) return;
   for (const k of ['gsk', 'xsk', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4']) delete h[k];
   Object.assign(h, { plain: true, noStSh: true, noShadow: true, blank: true, [['enh1', 'enh2', 'enh3', 'aura4', 'enh5'][Math.min(5, n) - 1]]: true });
 };
@@ -384,9 +386,19 @@ const upkeepNow = (x, u) => Math.max(0, (x.S.cards[u.card.id].up || 0) + (u.upd 
 const plainPerm = (x, u) => { x.grant([u], PLAIN, 'permanent'); };
 const ench = (x, fieldSide, slot, id, owner) => { const cd = x.S.cards[id]; x.S.players[fieldSide].ench[slot].push({ card: made(x, id), owner, keep: +cd.keep || 1, up: cd.up || 0, placedTurn: x.turn, ok: true, open: false }); };
 const colorUp = (x, h) => {   // 유지비 1 → 자기 속성 유소울(무속성이면 NCS)
-  const d = x.card(h); if ((d.up || 0) + (h.hup || 0) < 1) return false;
-  const c = costOfC(x, h), a = { ...c.a }; if (d.at && d.at !== '무' && d.at !== '없음') a[d.at] = (a[d.at] || 0) + 1;
-  h.hup = (h.hup || 0) - 1; h.costOv = { a, t: c.t };   // 총 소울(레벨)은 그대로(유지비 무소울 1이 유소울로 바뀜)
+  if(x.handUp(h)<1)return false;
+  const d=x.card(h), at=d.at;
+  const convert=base=>{
+    const a={...base.a};
+    if(at&&at!=='무'&&at!=='없음')a[at]=(a[at]||0)+1;
+    return {...base,a};
+  };
+  h.hup=(h.hup||0)-1;
+  h.costOv=convert(costOfC(x,h));
+  // A temporary level discount can expire while the card is in the deck.
+  // Its saved cost must retain the permanent conversion too.
+  if(h.episodeBack)h.episodeBack.cost=convert(h.episodeBack.cost||d.cost||{a:{},t:d.lv});
+  return true;
 };
 const maxProd = x => { const a = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(x.prod(L).a || {})) a[k] = (a[k] || 0) + v; return Object.entries(a).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])[0]?.[0]; };
 const colorSelf = x => { const k = maxProd(x); if (!k) return; x.self.atOv = k; x.self.card.atOv = k; };
@@ -420,11 +432,12 @@ full('05034', {
   defHit: x => { if (x.fx.hpDmg > 0) x.add([x.self], { ap: x.fx.hpDmg }); },
   ab: { sh: [{ n: '페어리콜', kind: '스킬', c: { b: 0, o: 2 }, inc: null, once: false, nr: false, rows: [] }] },
   shadow: [x => { x.addOwn([x.self], '페어리콜'); const s = x.self.xsk?.find(s => s.name === '페어리콜'); if (s) s.turn = true; }],
-  skills: { 페어리콜: { on_attack: x => {
+  skills: { 페어리콜: { on_attack: fairyCall } },
+});
+export function fairyCall(x) {
     if (x.raw(x.self, 'ap') < 1 || x.me.grave.length < 3) return;
     const u = born(x, randOf(x, ['사랑의정령', '용기의정령', '지혜의정령']), 'next'); if (u) x.me.grave.splice(-3, 3);
-  } } },
-});
+}
 full('05432', { atkKill: x => {
   const k = Math.min(3, x.self.kills || 0); if (!k) return;
   x.addHand(x.me, made(x, 'L00025', { lpOv: k, prodOv: { a: {}, t: k } }));
@@ -432,7 +445,7 @@ full('05432', { atkKill: x => {
 full('06424', {
   atkKill: x => { const t = units(x.foe).filter(u => u !== x.other).at(-1); if (t) x.status([t], '카오스', 1); },
   statuses: chaosSt,
-  shadowCost: (S, u) => { const n = Math.max(0, unitStat(u, 'ap')) + Math.max(0, unitStat(u, 'hp')); return { a: {}, t: n <= 10 ? 1 : n <= 19 ? 2 : 3 }; },
+  shadowCost: pumpCost,
   shadow: [x => x.add([x.self], AH(1))],
 });
 full('05035', {
@@ -457,13 +470,13 @@ const absorb = x => {
   x.self.gsk = { name, rows: [...rows], atk, both: atk, left: Infinity, src: null };
 };
 full('04776', { atkHit: absorb });
-full('07352', { atkHit: absorb, shadow: [x => { const u = x.self; if (u.item) return false; x.equip(u, 'I00390'); u.upd = (u.upd || 0) + 1; }] });
+full('07352', { atkHit: absorb, shadow: [x => equipForTurn(x, 'I00390')] });
 
 full('06484', {
   atkHit: atk1(x => { const n = Math.ceil((x.fx.hpDmg || 0) / 2); if (n) x.add([x.self], AH(n)); }),
   atkKill: x => { const o = x.other; if (!o) return; const n = Math.floor(x.colored(o) / 2); if (n) x.addT([x.self], AH(n), 'permanent'); },
   ab: { sh: [{ n: '', kind: '펌핑', c: { b: 0, o: 1 }, inc: null, once: false, nr: false, rows: [] }] },
-  shadowCost: (S, u) => { const n = Math.max(0, unitStat(u, 'ap')); return { a: {}, t: n <= 5 ? 1 : n <= 9 ? 2 : 3 }; },
+  shadowCost: (S, u, k) => { if (!u.shUse?.[k]) return { a: {}, t: 1 }; const n = Math.max(0, unitStat(u, 'ap')); return { a: {}, t: n <= 5 ? 1 : n <= 9 ? 2 : 3 }; },
   shadow: [x => x.add([x.self], { ap: 1 })],
 });
 const 귀환 = '첩보원의귀환';
@@ -512,8 +525,16 @@ full('06795', {
 });
 // 에카마엘
 const isEc = d => d.race === '에카마엘';
-const ecTick = x => { const n = x.me.back.filter(L => x.card(L).n.includes('에카마엘')).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
-full('06686', { atkSeal: atk1(x => { const h = handUnit(x); if (h) colorUp(x, h); }), turn_start: ecTick, on_summon: ecTick });
+const ecTick = x => { const n = x.me.back.filter(L => isEc(x.card(L))).length; if (n) x.add([x.self], n % 2 ? { ap: 1 } : { hp: 1 }); };
+const discoverLand=x=>{
+  const h=handUnit(x), d=h&&x.card(h), fromUp=h?x.handUp(h):0;
+  if(x.self.noAbility)return;
+  const reason=x.raw(x.self,'ap')<1?'ap':!h?'empty':fromUp<1?'upkeep':null;
+  if(!reason)colorUp(x,h);
+  if(x.me.i===0)x.S.log.push({e:'handFx',p:0,skill:'신천지발견',id:h?.id,reason,
+    fromUp,toUp:reason?fromUp:fromUp-1,color:!d?.at||['무','없음'].includes(d.at)?'NCS':d.at});
+};
+full('06686', { atkSeal:discoverLand, directAttack:discoverLand, turn_start:ecTick, on_summon:ecTick });
 full('06843', {
   atkKill: x => {
     const h = handOf(x, x.me, d => d.t === 'U' && !isEc(d))[0]; if (h) h.raceOv = '에카마엘';
@@ -617,7 +638,7 @@ full('07331', {
 // 패황
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
-  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); },
+  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; x.afterAttack(() => { if (!x.live(x.self)) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); }); },
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });
@@ -785,7 +806,7 @@ full('08506', {
   atkSeal: x => {
     const k = x.me.grave.filter(c => x.card(c).t === 'I').length; x.me.grave = x.me.grave.filter(c => x.card(c).t !== 'I');
     if (x.self.item) x.breakItem(x.self);
-    x.equip(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined });   // 방어력은 안 오름(원작)
+    x.equipNow(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined });   // 방어력은 안 오름(원작)
   },
   defPre: x => { if (x.self.item) x.fx.reduce += 1; },
   shadow: [x => { x.addHand(x.me, made(x, 'I01727')); x.me.grave.push(made(x, 'I01727')); }],
@@ -864,10 +885,21 @@ full('08632', { on_summon: x => {
 } });
 full('08671', { selfDie: x => { const i = firstHand(x, x.me); if (i >= 0) x.setHand(x.me, i, made(x, 'M03369', { tmOv: '공방' })); } });
 // 엔쉬너
-const control = atk1(x => {
-  const h = hcards(x.me).find(h => x.card(h).t !== 'L'); if (!h || costOfC(x, h).t <= 2) return;   // 지형이 아닌 첫 카드만 봄
-  const c = x.cardAt(h.id, Math.max(0, lvOf(x, h) - 1)); Object.assign(h, { lvOv: c.lvOv, costOv: c.costOv || h.costOv });
-});
+const control = x => {
+  const h = hcards(x.me).find(h => x.card(h).t !== 'L');
+  const p = x.me.i, skill = '컨트롤카드';
+  if (!h) { x.S.log.push({ e:'controlSkip', p, skill, reason:'empty' }); return; }
+  const base = costOfC(x, h), fromCost = base.t + (h.costAdd || 0);
+  const reason = x.raw(x.self, 'ap') < 1 ? 'ap' : fromCost <= 2 ? 'floor' : null;
+  if (reason) {
+    x.S.log.push({ e:'controlSkip', p, skill, id:h.id, reason, toCost:fromCost });
+    return;
+  }
+  // 컨트롤카드의 소환 소울 감소는 해당 카드 인스턴스에 계속 남는다.
+  const fromLv = lvOf(x,h);
+  if (!permanentHandSoulChange(h,x.card(h),{min:2})) return;
+  x.S.log.push({ e:'handFx', p, skill, id:h.id, op:'modify_level', fromLv, toLv:h.lvOv, fromCost, toCost:h.costOv.t });
+};
 const sacrifice = x => { const k = x.killer || x.other; if (!k || !x.live(k) || k.lv <= x.self.lv || !x.me.back.length) return; x.land(x.me); x.kill([k]); };
 const evolve = x => x.status([x.self], '차원의진화', 3);
 const evolveSt = { end: x => { x.self.upd = (x.self.upd || 0) + 1; x.addT([x.self], AH(2), 'permanent'); x.addOwn([x.self], '새크리파이스'); } };
@@ -916,8 +948,8 @@ full('07707', {
   atkSeal: atk1(x => {
     const i = x.me.grave.findLastIndex(c => x.card(c).t === 'I' && x.card(c).at === '숲');
     if (i >= 0 && !x.self.item) {
-      const c = x.me.grave[i]; x.equip(x.self, c.id);
-      if (x.self.item) { x.self.item.noSkill = true; x.ungrave(c); return; }
+      const c = x.me.grave[i]; x.afterAttack(() => { if (!x.live(x.self)) return; x.equip(x.self, c.id);
+        if (x.self.item) { x.self.item.noSkill = true; x.ungrave(c); } }); return;
     }
     x.add([x.self], AH(1)); const t = actAllies(x).find(u => u.slot > x.self.slot); if (t) x.add([t], AH(2));
   }),

@@ -1,0 +1,66 @@
+// Presentation only: the engine has already resolved every event.
+// Sprite names are visual choices, not a card-ID/effect-rule database.
+const root=new URL('../../assets/fx/',import.meta.url);
+const generic={start:'vs_fx',cast:'magicactive',enchant:'circle_fx',destroy:'destroy',
+  equip:'itemactive',change:'magic_change',status:'magic_change',shadow:'shadow_skill',
+  soulUp:'soul_up_l',soulDown:'soul_down_l',soulChange:'soul_ui_fx'};
+const skillSprites={'흡혈공격':'bite','공포공격':'fear_fx','강한공포':'fear_fx',
+  '석화공격':'stone_fx','아이스브레스':'iceattack','코인플레임':'flame'};
+export function spriteForFrame(frame){
+  const f=frame.fx;if(!f)return null;
+  if(f.type==='hit'||f.type==='direct'){
+    const source=frame.cards.find(c=>c.action==='strike'&&c.p===f.source);
+    const live=source?.key!=null&&frame.board?.[source.p]?.field?.find(u=>u&&u.key===source.key&&u.id===source.id);
+    // Only current, public skill names; no inference from the printed card.
+    return (!f.counter&&skillSprites[live?.view?.skills?.attack])||(f.counter?'hit':'strike');
+  }
+  return generic[f.type]||null;
+}
+export function validFrames(sheet){
+  if(!sheet||!Number.isInteger(sheet.w)||!Number.isInteger(sheet.h)||sheet.w<=0||sheet.h<=0)return [];
+  return (sheet.frames||[]).filter(f=>Array.isArray(f)&&f.length===6&&f.every(Number.isFinite)&&
+    f[2]>=0&&f[3]>=0&&f[4]>f[2]&&f[5]>f[3]&&f[4]<=sheet.w&&f[5]<=sheet.h);
+}
+let atlas;
+const images=new Map();
+function metadata(){
+  return atlas??=fetch(new URL('fx.json',root)).then(r=>{if(!r.ok)throw Error('FX metadata');return r.json();}).catch(()=>null);
+}
+function image(name){
+  if(!images.has(name))images.set(name,new Promise(resolve=>{
+    const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);
+    i.src=new URL(name+'.webp',root).href;
+  }));
+  return images.get(name);
+}
+export function warmSprites(){
+  if(typeof Image==='undefined')return;
+  // Nonblocking: unavailable artwork must never prevent a game from starting.
+  void metadata().then(a=>{if(a)for(const name of new Set([...Object.values(generic),'strike','hit']))void image(name);});
+}
+export async function playSprite(layer,frame,duration){
+  const name=spriteForFrame(frame);
+  if(!name||typeof Image==='undefined'||typeof requestAnimationFrame==='undefined'||
+    globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
+  const started=performance.now();
+  const [a,img]=await Promise.all([metadata(),image(name)]);
+  const sheet=a?.[name],frames=validFrames(sheet);
+  if(!img||!frames.length||!layer.isConnected||img.naturalWidth!==sheet.w||img.naturalHeight!==sheet.h)return;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext?.('2d');
+  if(!ctx)return;
+  const width=Math.max(...frames.map(f=>f[4]-f[2])),height=Math.max(...frames.map(f=>f[5]-f[3]));
+  canvas.width=width;canvas.height=height;canvas.className='fx-sprite';
+  canvas.setAttribute('aria-hidden','true');canvas.dataset.sprite=name;
+  const life=duration*.92;
+  function draw(now){
+    if(!layer.isConnected)return;
+    const progress=(now-started)/life;
+    if(progress>=1){canvas.hidden=true;return;}
+    const f=frames[Math.max(0,Math.min(frames.length-1,Math.floor(progress*frames.length)))];
+    const [,,x,y,r,b]=f,w=r-x,h=b-y;
+    ctx.clearRect(0,0,width,height);ctx.drawImage(img,x,y,w,h,(width-w)/2,(height-h)/2,w,h);
+    if(!canvas.isConnected){layer.append(canvas);layer.dataset.spriteActive='1';}
+    requestAnimationFrame(draw);
+  }
+  draw(performance.now());
+}

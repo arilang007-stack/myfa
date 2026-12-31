@@ -57,7 +57,7 @@ const SELF = [[[4], () => '디바인오라', false, 1], [[32, 50], u => (['U0532
 export function selfSummon(u, giveStatus) { const t = auraType(u); for (const [T, n, now, k] of SELF) if (now && T.includes(t)) giveStatus(u, n(u), k); }
 export function selfTurn(S, later) { for (const [T, n, , k] of SELF) for (const P of S.players) for (const u of P.field) if (T.includes(auraType(u))) later(u, n(u), null, k); }
 const handU = (S, u, ok) => S.players[u.owner].hand.filter(h => h && ok(S.cards[h.id].t) && (h.atOv || S.cards[h.id].at) === (u.atOv || S.cards[u.card.id].at)).length;
-const ecLand = (S, u) => S.players[u.owner].back.filter(L => S.cards[L.id].n.includes('에카마엘')).length;
+const ecLand = (S, u) => S.players[u.owner].back.filter(L => S.cards[L.id].race === '에카마엘').length;
 // 상태의 실제 효과
 export const AURA_ST = {
   디바인오라: { fn: ({ S, u, add }) => { const n = handU(S, u, t => t === 'U'); if (n) { add('ap', n); add('hp', n); } } },

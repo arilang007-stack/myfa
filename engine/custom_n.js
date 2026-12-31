@@ -1,3 +1,4 @@
+import { temporaryHandLevelChange } from './hand.js';
 // N조 유닛 직접 구현. x = effects.js customApi 도우미 (x.self 자신, x.other 전투 상대, x.ap 전투 시작 AP, x.fx 이번 공격)
 const uid = x => x.S.uid++;
 const newCard = (x, id) => ({ id, k: uid(x), made: true });
@@ -47,14 +48,9 @@ function spawn(x, id, where, stun = false) {
   return x.me.field.find(u => u && !before.has(u)) || null;
 }
 // 핸드 카드 레벨 증감(무소울부터, 최소 1). 필드에 올린 뒤 1턴 지나면 원래대로
-function handLv(x, h, d) {
-  const cd = x.card(h), lv = h.lvOv ?? (cd.lv || 0), cost = h.costOv || cd.cost;
-  if (cd.t === 'L' || !cost || lv + d < 1) return;
-  const k = { a: { ...cost.a }, t: cost.t };
-  for (let n = d; n < 0; n++) {
-    if (k.t > colored(k)) k.t--; else { const c = Object.keys(k.a).find(a => k.a[a] > 0); if (!c) break; k.a[c]--; k.t--; }
-  }
-  h.lvOv = lv + d; h.costOv = k;
+function handLv(x,h,d) {
+  const cd=x.card(h);
+  if(cd.t!=='L'&&cd.cost&&(h.lvOv??cd.lv)+d>=1)temporaryHandLevelChange(h,cd,{delta:d});
 }
 const handAddStat = (h, spec) => { h.hm = [...(h.hm || []), ...Object.entries(spec).filter(([, d]) => d).map(([s, d]) => ({ s, d, perm: false }))]; };
 const handUnits = (x, P) => P.hand.filter(h => h && x.card(h).t === 'U');

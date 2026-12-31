@@ -1,3 +1,4 @@
+import { temporaryHandDiscount } from './hand.js';
 const AURA4 = new Set('02166 02167 02168 02169 02170 02171 02172 03703 03704 03705 03706 03707 03708 03709 05702 06628 06629 06630 06631 06632 06633 06634'.split(' ').map(v => 'U' + v));
 const aura4 = a => {
   const n = a.me.back.length;
@@ -51,11 +52,7 @@ const civ = {
     if (x.ap < 1) return;
     for (const h of x.me.hand) {
       if (!h || !ep46(h.id) || x.card(h).t === 'L') continue;
-      const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t }, lv = h.lvOv ?? (d.lv || 0);
-      if (lv <= 1) continue;
-      if (cost.t > Object.values(cost.a).reduce((s, v) => s + v, 0)) cost.t--;
-      else { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); if (!k) continue; cost.a[k]--; cost.t--; }
-      h.costOv = cost; h.lvOv = lv - 1;
+      temporaryHandDiscount(h,x.card(h));
     }
   },
   passive: a => {
@@ -96,7 +93,7 @@ export default {
   U06708: precious, U06710: precious, U06712: precious, U06714: precious,
   U06605: { on_status_start: x => { if (x.stName !== '그레이브파워') return false; const n = Math.floor((x.me.grave.length % 10) / 2); if (n) x.add([x.self], { ap: n, hp: n }); x.self.mods.push({ s: 'coin_hp', d: -1, until: 'turn' }); } },   // HC-1 = HP 코인 -1
   // 전설 아이템의 상성 보너스는 아이템 쪽 상성 행이 이미 주므로 직접 더하지 않음(두 번 적용됨)
-  U06472: { on_attack: x => { if (x.ap < 1 || !x.other || x.other.lv < 1) return; const name = ['전설의반지', '전설의방패', '전설의갑옷', '전설의목걸이', '전설의왕관', '전설의신발', '전설의검'][Math.min(7, x.other.lv) - 1], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); } },
+  U06472: { on_attack: x => { if (x.ap < 1 || !x.other || x.other.lv < 1) return; const name = ['전설의반지', '전설의방패', '전설의갑옷', '전설의목걸이', '전설의왕관', '전설의신발', '전설의검'][Math.min(7, x.other.lv) - 1], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; x.equip(u, id); } },
   U06525: { on_summon: x => x.status([x.self], '게더마인드', Infinity), on_damaged: x => { if (x.other && x.other.lv <= x.self.lv && x.fx.hpDmg > 0) x.self.dmg = Math.max(0, x.self.dmg - 1); } },
   U06487: { on_destroy: x => {   // 재생성 유닛의 공체 -2는 그 턴만이 아니라 계속(죽을 때마다 누적)
     if (x.up(x.self) < 1) return;

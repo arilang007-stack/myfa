@@ -1,3 +1,4 @@
+import { pumpCost } from './pump_cost.js';
 // GR1: 등급 판정이 필요한 유닛. 형식은 engine/custom_v1.js 와 같음(x = effects.js 직접 코드 도우미). 해석은 assumptions.md
 import RAR from './data/rarity.js';
 import Y from './custom_y.js';
@@ -40,12 +41,14 @@ const graveSummon = x => {
   if (G.length < 5) return;                                          // 5장을 소각할 수 없으면 아무 일 없음
   for (let i = 0; i < 5; i++) G.splice(Math.floor(x.S.rng.next() * G.length), 1);
   const pool = G.filter(c => ['U', 'M'].includes(x.card(c).t) && !isUniq(c.id) && rar(c.id) !== '8');
-  const cost = handList(x, x.me)[0], F = x.me.field, at = F.findIndex((u, j) => !u && j > x.self.slot);
-  if (!pool.length || !cost || at < 0) return;                       // 소환할 카드·소각할 핸드 카드·자리가 없으면 소각장만 소각
+  const cost = handList(x, x.me)[0], F = x.me.field;
+  if (!pool.length || !cost || F.every(Boolean)) return;
   const c = pool[Math.floor(x.S.rng.next() * pool.length)];
+  // putAt은 빈칸을 먼저 당긴다. 시전자까지 남아 있을 카드 수가 삽입 위치다.
+  const next = F.slice(0, x.self.slot + 1).filter(Boolean).length;
+  const made = x.card(c).t === 'U' ? x.summonAt(c.id, 'next', { card: c }) : x.putAt(x.me, next, c);
+  if (!made) return;
   G.splice(G.indexOf(c), 1);
-  if (x.card(c).t === 'U') x.summonAt(c.id, 'next', { card: c });
-  else F[at] = { kind: 'M', card: c, owner: x.me.i, slot: at, lv: c.lvOv ?? (x.card(c).lv || 0), acted: false, placedTurn: x.S.turn };
   unhand(x.me, cost); G.push(cost);
 };
 // 코인버스트·소울번은 카드 행이 처리
@@ -335,7 +338,7 @@ reg('06510', {
     const G = x.me.grave, i = G.findLastIndex(c => x.card(c).t === 'M' && !isUniq(c.id) && rar(c.id) !== '9');
     if (i >= 0 && !x.me.hand[0]) x.setHand(x.me, 0, G.splice(i, 1)[0]);
   },
-  shadowCost: (S, u) => { const n = Math.max(0, stat(u, 'ap')) + Math.max(0, stat(u, 'hp')); return { a: {}, t: n <= 10 ? 1 : n <= 19 ? 2 : 3 }; },
+  shadowCost: pumpCost,
   shadow: [x => x.add([x.self], { ap: 1, hp: 1 })],
 });
 // 이미테이트

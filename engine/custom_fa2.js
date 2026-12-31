@@ -1,7 +1,7 @@
 // A2 점검 수정분: custom.js 맨 뒤에서 덮어씀 (Object.assign(CUSTOM, FIX))
 const sum = (L, f) => L.reduce((n, v) => n + f(v), 0);
 const fsoul = (x, u) => (u.soulOv || (u.ncs ? { a: {} } : u.card.costOv || x.d(u).cost) || { a: {} }).a || {};   // 필드 유소울
-const soulN = (x, u) => sum(Object.values(fsoul(x, u)), v => v);
+const soulN = (x, u) => x.colored(u);
 const nameSum = (x, L) => sum(L, u => x.len(u));
 const act = x => x.A.filter(u => u.acted || x.stun(u));
 const first = (L, f) => L.find(f);
@@ -48,7 +48,7 @@ export default {
   M01111: x => x.pool(x.B, Math.floor(x.turn / 10) % 10 + x.turn % 10, 'DP→HP'),
   M01231: x => x.pool(x.B, Math.abs(nameSum(x, x.A) - nameSum(x, x.B)), 'AP→DP→HP'),
   M01273: x => x.pool(x.B, Math.max(0, ...x.B.map(u => x.st(u, 'hp'))), 'DP→HP'),
-  M01333: x => x.pool(x.B, sum(x.hand(x.me).filter(d => d.t === 'U' && (d.eq || []).includes('야수')), d => sum(Object.values(d.cost?.a || {}), v => v)), 'AP→DP→HP'),
+  M01333: x => x.pool(x.B, sum(x.hands(x.me).filter(h => x.hd(h).t === 'U' && (x.hd(h).eq || []).includes('야수')), x.handColored), 'AP→DP→HP'),
   M01382: x => x.pool(x.B, ((x.A[0] ? x.st(x.A[0], 'ap') : 0) + (x.B[0] ? x.st(x.B[0], 'ap') : 0)) % 10, 'DP→HP'),
   M01445: x => x.pool(x.B, sum(x.A, u => soulN(x, u)) - sum(x.B, u => soulN(x, u)), 'DP→HP'),
   M01507: x => { const a = x.A.at(-1), e = x.B[0]; if (a && e) x.pool(x.B, x.st(a, 'ap') - x.st(e, 'ap'), 'DP→HP'); },

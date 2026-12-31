@@ -1,3 +1,4 @@
+import { permanentHandSoulChange, temporaryHandDiscount } from './hand.js';
 // M조 유닛 직접 코드. 키를 쓰면 그 카드의 해당 시점 effects.json 행 전부를 대신함.
 // 에피소드 1~3 카드 번호 범위(data/cards_full.csv '에피소드' 열에서 뽑음)
 import { pawangName } from './series.js';
@@ -15,16 +16,10 @@ const affOf = (x, h) => h.affOv ?? x.card(h).aff;
 // 핸드 유닛 능력치 변화(영구가 아니면 올린 그 턴까지)
 const hm = (h, spec, perm = false) => { h.hm = h.hm || []; for (const [s, d] of Object.entries(spec)) if (d) h.hm.push({ s, d, perm }); };
 // 핸드 카드 레벨 감소: 무소울부터, 최소 min (기존 핸드 레벨 감소 효과와 같은 episodeBack 방식)
-const lowerHand = (x, h, min) => {
-  const cd = x.card(h), lv = h.lvOv ?? cd.lv, base = h.costOv || cd.cost || { a: {}, t: lv };
-  if (!Number.isInteger(lv) || lv <= min) return;
-  const cost = { a: { ...base.a }, t: base.t + (h.costAdd || 0) };
-  if (cost.t <= 0) return;
-  if (cost.t <= sum(cost.a)) { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); cost.a[k]--; }
-  cost.t--;
-  if (!h.episodeBack) h.episodeBack = { lv: h.lvOv, perm: h.lvPerm, cost: h.costOv, add: h.costAdd };
-  h.lvOv = lv - 1; h.costOv = cost; delete h.costAdd; delete h.lvPerm;
-  x.S.log.push({ e: 'handFx', p: x.me.i, id: h.id, op: 'modify_level' });
+const lowerHand = (x,h,min,permanent=false) => {
+  const lv=h.lvOv??x.card(h).lv;
+  if(!(permanent?permanentHandSoulChange(h,x.card(h),{min}):temporaryHandDiscount(h,x.card(h),min)))return;
+  x.S.log.push({e:'handFx',p:x.me.i,id:h.id,op:'modify_level',fromLv:lv,toLv:h.lvOv});
 };
 // 필드 유닛의 소울 구성(유소울 a, 총량 t)
 const soulOf = (x, u) => {
@@ -378,7 +373,7 @@ export default {
       const lv = x.other?.lv; if (!(lv >= 1)) return;
       x.equip(x.self, x.idOf(lv <= 2 ? '제압의길' : lv <= 4 ? '제압의권위' : lv <= 6 ? '제압의권능' : '제압의보호', 'I'));
     },
-    on_soul_cost: x => { if (x.has(x.self, '켄드제압')) for (const h of hand(x.me)) if (['U', 'I', 'M'].includes(x.card(h).t)) lowerHand(x, h, 2); },
+    on_soul_cost: x => { if (x.has(x.self, '켄드제압')) for (const h of hand(x.me)) if (['U', 'I', 'M'].includes(x.card(h).t)) lowerHand(x, h, 2, true); },
   },
   U08453: {
     on_attack: x => {

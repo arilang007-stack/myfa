@@ -837,3 +837,14 @@ for (const [k, f] of Object.entries(SKIP)) { const old = CUSTOM[k]?.skipRow; CUS
 // 자신 파괴시 효과가 두 군데(on_destroy·selfDie)에 적혀 두 번 도는 유닛: 하나만 남김(12-26 원작 대조로 on_destroy 쪽이 맞음)
 for (const id in CUSTOM) if (CUSTOM[id].on_destroy && CUSTOM[id].selfDie) { const { selfDie, ...rest } = CUSTOM[id]; CUSTOM[id] = rest; }
 CUSTOM.U07108.on_destroy = CUSTOM.U06848.on_destroy;   // 같은 기술(포어캐스팅)
+
+// 활성화 행을 일반 처리기로 실행할 수 없는 섀도우. 비용 증가는 sh.inc에서 처리한다.
+CUSTOM.U06287.shadow = [x => x.add(x.B, { ap: -1, dp: -1 })];
+CUSTOM.U06341.shadow = [x => {
+  const h = x.me.hand.find(h => h && x.card(h).t === 'U');
+  if (!h) return;
+  x.self.raceOv = h.raceOv ?? x.card(h).race;
+  x.self.affOv = h.affOv ?? x.card(h).aff;
+}];
+CUSTOM.U06872.shadow = CUSTOM.U06870.shadow;
+CUSTOM.U07983.shadow = [x => x.add([x.self], { ap: 2, hp: 2 })];

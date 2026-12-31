@@ -1,0 +1,2322 @@
+{
+  "schema": 1,
+  "id": "20261229014614018-a6c1817c-09cb-4115-ae54-a76b875c3912",
+  "createdAt": "2026-12-29T01:46:14.018Z",
+  "revision": "20261229-visual64",
+  "status": "abandoned",
+  "seed": 746530640,
+  "decks": [
+    [
+      "L00139",
+      "L00140",
+      "L00173",
+      "L00173",
+      "L00173",
+      "L00262",
+      "L00217",
+      "L00217",
+      "L00217",
+      "L00141",
+      "L00083",
+      "L00142",
+      "L00209",
+      "L00084",
+      "U06295",
+      "U07812",
+      "U07813",
+      "U07270",
+      "U07271",
+      "U08610",
+      "U07378",
+      "U07811",
+      "U06686",
+      "U08673",
+      "U08089",
+      "U08007",
+      "U06520",
+      "U08504",
+      "U07703",
+      "U07335",
+      "U08640",
+      "U08395",
+      "U08206",
+      "U07336",
+      "U06794",
+      "U07564",
+      "M03073",
+      "M03073",
+      "M03073",
+      "M03550",
+      "M02955",
+      "M02955",
+      "M02955",
+      "M02954",
+      "M01484",
+      "M03272",
+      "M03603",
+      "M03705",
+      "M03637",
+      "M03465"
+    ],
+    [
+      "L00013",
+      "L00013",
+      "L00013",
+      "L00013",
+      "L00012",
+      "L00012",
+      "L00012",
+      "L00012",
+      "L00015",
+      "L00015",
+      "L00015",
+      "L00015",
+      "L00014",
+      "L00146",
+      "U01546",
+      "U06700",
+      "U06700",
+      "U04725",
+      "U04725",
+      "U04725",
+      "U04725",
+      "U01883",
+      "U05349",
+      "U06717",
+      "U05767",
+      "U05767",
+      "U03348",
+      "U01911",
+      "U01911",
+      "U06426",
+      "U06426",
+      "U06203",
+      "U04690",
+      "M00350",
+      "M00350",
+      "M02920",
+      "M02920",
+      "M02920",
+      "M00365",
+      "M03041",
+      "M03041",
+      "M03153",
+      "M03153",
+      "M03091",
+      "M02632",
+      "M00950",
+      "M02412",
+      "M01185",
+      "M02268",
+      "E00559"
+    ]
+  ],
+  "deckNumbers": [
+    "1001",
+    "211"
+  ],
+  "level": "hard",
+  "options": {
+    "frontInsert": true
+  },
+  "engineRevision": "20261229-cast63",
+  "engineSourceCommit": "e550520a94bf7673214ecde7947ff1ab4d10473f",
+  "initial": {
+    "turn": 1,
+    "phase": "atk",
+    "winner": null,
+    "players": [
+      {
+        "life": 50,
+        "lp": 1,
+        "soul": {
+          "a": {},
+          "t": 0
+        },
+        "deck": 44,
+        "hand": [
+          "U08673",
+          "U07703",
+          "M03637",
+          "U07271",
+          "U07270",
+          "L00217"
+        ],
+        "field": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "grave": 0
+      },
+      {
+        "life": 50,
+        "lp": 1,
+        "soul": {
+          "a": {},
+          "t": 0
+        },
+        "deck": 44,
+        "hand": [
+          "U01883",
+          "U06426",
+          "L00015",
+          "L00015",
+          "U06203",
+          "M00365"
+        ],
+        "field": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "grave": 0
+      }
+    ]
+  },
+  "opening": [
+    {
+      "e": "opening",
+      "p": 0,
+      "n": 6,
+      "redo": 1
+    },
+    {
+      "e": "opening",
+      "p": 1,
+      "n": 6,
+      "redo": 0
+    },
+    {
+      "e": "turn",
+      "turn": 1,
+      "attacker": 1
+    }
+  ],
+  "actions": [
+    {
+      "side": 1,
+      "action": {
+        "t": "terrain",
+        "h": 2
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 1,
+          "id": "L00015"
+        }
+      ],
+      "after": {
+        "turn": 1,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 50,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              "U07270",
+              "L00217"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          },
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 44,
+            "hand": [
+              "U01883",
+              "U06426",
+              null,
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "summon",
+        "h": 0,
+        "slot": 0
+      },
+      "events": [
+        {
+          "e": "summon",
+          "p": 1,
+          "id": "U01883",
+          "slot": 0,
+          "base": {
+            "ap": 3,
+            "dp": 1,
+            "hp": 1
+          }
+        }
+      ],
+      "after": {
+        "turn": 1,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 50,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              "U07270",
+              "L00217"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          },
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 0
+              },
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              null,
+              "U06426",
+              null,
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "ready"
+      },
+      "events": [
+        {
+          "e": "phase",
+          "phase": "def"
+        }
+      ],
+      "after": {
+        "turn": 1,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 50,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              "U07270",
+              "L00217"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          },
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 0
+              },
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              null,
+              "U06426",
+              null,
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "terrain",
+        "h": 5
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 0,
+          "id": "L00217"
+        }
+      ],
+      "after": {
+        "turn": 1,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 44,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              "U07270",
+              null
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          },
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 0
+              },
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              null,
+              "U06426",
+              null,
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "summon",
+        "h": 4,
+        "slot": 0
+      },
+      "events": [
+        {
+          "e": "summon",
+          "p": 0,
+          "id": "U07270",
+          "slot": 0,
+          "base": {
+            "ap": 2,
+            "dp": 1,
+            "hp": 4
+          }
+        }
+      ],
+      "after": {
+        "turn": 1,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              null,
+              null
+            ],
+            "field": [
+              {
+                "id": "U07270",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          },
+          {
+            "life": 50,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 0
+              },
+              "t": 0
+            },
+            "deck": 44,
+            "hand": [
+              null,
+              "U06426",
+              null,
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "ready"
+      },
+      "events": [
+        {
+          "e": "phase",
+          "phase": "enchant"
+        },
+        {
+          "e": "phase",
+          "phase": "battle"
+        },
+        {
+          "e": "coin",
+          "a": {
+            "p": 1,
+            "key": 72,
+            "slot": 0,
+            "id": "U01883",
+            "stats": [
+              4,
+              1,
+              1
+            ],
+            "f": [
+              1
+            ],
+            "rolled": true
+          },
+          "d": {
+            "p": 0,
+            "key": 18,
+            "slot": 0,
+            "id": "U07270",
+            "stats": [
+              2,
+              1,
+              3
+            ],
+            "f": [
+              1
+            ],
+            "rolled": true
+          }
+        },
+        {
+          "e": "effect",
+          "id": "U01883",
+          "eff": "X00074",
+          "op": "modify_stats",
+          "n": 1
+        },
+        {
+          "e": "hit",
+          "p": 0,
+          "slot": 0,
+          "dmg": 3,
+          "kind": "attack",
+          "from": 0,
+          "atk": 3,
+          "source": {
+            "p": 1,
+            "key": 72,
+            "slot": 0,
+            "id": "U01883",
+            "stats": [
+              0,
+              1,
+              4
+            ]
+          },
+          "target": {
+            "p": 0,
+            "key": 18,
+            "slot": 0,
+            "id": "U07270",
+            "stats": [
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "e": "destroy",
+          "p": 0,
+          "slot": 0,
+          "id": "U07270",
+          "why": "battle"
+        },
+        {
+          "e": "phase",
+          "phase": "battleEnd"
+        },
+        {
+          "e": "phase",
+          "phase": "soulCost"
+        },
+        {
+          "e": "upkeep",
+          "p": 1,
+          "up": 0,
+          "paid": 0,
+          "life": 0
+        },
+        {
+          "e": "draw",
+          "p": 1,
+          "n": 2,
+          "life": -2
+        },
+        {
+          "e": "upkeep",
+          "p": 0,
+          "up": 0,
+          "paid": 0,
+          "life": 0
+        },
+        {
+          "e": "draw",
+          "p": 0,
+          "n": 2,
+          "life": -2
+        },
+        {
+          "e": "turn",
+          "turn": 2,
+          "attacker": 0
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U08673",
+              "U07703",
+              "M03637",
+              "U07271",
+              "U08395",
+              "L00084"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "shuffle"
+      },
+      "events": [
+        {
+          "e": "shuffle",
+          "p": 0,
+          "life": -1
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "M03073",
+              "U06686",
+              "M03272",
+              "M03637",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "summon",
+        "h": 1,
+        "slot": 0
+      },
+      "events": [
+        {
+          "e": "summon",
+          "p": 0,
+          "id": "U06686",
+          "slot": 0,
+          "base": {
+            "ap": 3,
+            "dp": 0,
+            "hp": 2
+          }
+        },
+        {
+          "e": "status",
+          "p": 0,
+          "slot": 0,
+          "name": "하급에카마엘",
+          "turns": 1
+        },
+        {
+          "e": "statusFire",
+          "p": 0,
+          "slot": 0,
+          "name": "하급에카마엘"
+        },
+        {
+          "e": "effect",
+          "id": "U06686",
+          "eff": "X08383",
+          "op": "modify_upkeep",
+          "n": 1
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              "M03073",
+              null,
+              "M03272",
+              "M03637",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              {
+                "id": "U06686",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "swap",
+        "h": 0,
+        "to": 3
+      },
+      "events": [
+        {
+          "e": "handSwap",
+          "p": 0,
+          "h": 0,
+          "to": 3
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              "M03637",
+              null,
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              {
+                "id": "U06686",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "ready"
+      },
+      "events": [
+        {
+          "e": "phase",
+          "phase": "def"
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              "M03637",
+              null,
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              {
+                "id": "U06686",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 1
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              "L00015",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "terrain",
+        "h": 3
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 1,
+          "id": "L00015"
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              "M03637",
+              null,
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              {
+                "id": "U06686",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 2
+              },
+              "t": 2
+            },
+            "deck": 42,
+            "hand": [
+              "U05349",
+              "U06426",
+              "U05767",
+              null,
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "summon",
+        "h": 0,
+        "slot": 0
+      },
+      "events": [
+        {
+          "e": "summon",
+          "p": 1,
+          "id": "U05349",
+          "slot": 0,
+          "base": {
+            "ap": 2,
+            "dp": 0,
+            "hp": 6
+          }
+        }
+      ],
+      "after": {
+        "turn": 2,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 47,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              "M03637",
+              null,
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              {
+                "id": "U06686",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          },
+          {
+            "life": 48,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 1
+              },
+              "t": 0
+            },
+            "deck": 42,
+            "hand": [
+              null,
+              "U06426",
+              "U05767",
+              null,
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U05349",
+                "kind": "U",
+                "lv": 2,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 0
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "ready"
+      },
+      "events": [
+        {
+          "e": "phase",
+          "phase": "enchant"
+        },
+        {
+          "e": "phase",
+          "phase": "battle"
+        },
+        {
+          "e": "coin",
+          "a": {
+            "p": 0,
+            "key": 23,
+            "slot": 0,
+            "id": "U06686",
+            "stats": [
+              5,
+              0,
+              2
+            ],
+            "f": [
+              1
+            ],
+            "rolled": true
+          },
+          "d": {
+            "p": 1,
+            "key": 73,
+            "slot": 0,
+            "id": "U05349",
+            "stats": [
+              5,
+              0,
+              3
+            ],
+            "f": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "rolled": true
+          }
+        },
+        {
+          "e": "handFx",
+          "p": 0,
+          "skill": "신천지발견",
+          "id": "U07271",
+          "reason": "upkeep",
+          "fromUp": 0,
+          "toUp": 0,
+          "color": "NCS"
+        },
+        {
+          "e": "effect",
+          "id": "U06686",
+          "eff": "X08383",
+          "op": "modify_upkeep",
+          "n": 1
+        },
+        {
+          "e": "hit",
+          "p": 1,
+          "slot": 0,
+          "dmg": 5,
+          "kind": "attack",
+          "from": 0,
+          "atk": 5,
+          "source": {
+            "p": 0,
+            "key": 23,
+            "slot": 0,
+            "id": "U06686",
+            "stats": [
+              5,
+              0,
+              2
+            ]
+          },
+          "target": {
+            "p": 1,
+            "key": 73,
+            "slot": 0,
+            "id": "U05349",
+            "stats": [
+              5,
+              0,
+              -2
+            ]
+          }
+        },
+        {
+          "e": "destroy",
+          "p": 1,
+          "slot": 0,
+          "id": "U05349",
+          "why": "battle"
+        },
+        {
+          "e": "destroy",
+          "p": 0,
+          "slot": 0,
+          "id": "U06686",
+          "why": "skill"
+        },
+        {
+          "e": "skill",
+          "p": 1,
+          "slot": 0,
+          "id": "U05349",
+          "eff": "X00071",
+          "op": "destroy",
+          "n": 1
+        },
+        {
+          "e": "phase",
+          "phase": "battleEnd"
+        },
+        {
+          "e": "phase",
+          "phase": "soulCost"
+        },
+        {
+          "e": "upkeep",
+          "p": 0,
+          "up": 0,
+          "paid": 0,
+          "life": 0
+        },
+        {
+          "e": "draw",
+          "p": 0,
+          "n": 1,
+          "life": -1
+        },
+        {
+          "e": "upkeep",
+          "p": 1,
+          "up": 0,
+          "paid": 0,
+          "life": 0
+        },
+        {
+          "e": "draw",
+          "p": 1,
+          "n": 2,
+          "life": -2
+        },
+        {
+          "e": "turn",
+          "turn": 3,
+          "attacker": 1
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 46,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 2
+              },
+              "t": 2
+            },
+            "deck": 40,
+            "hand": [
+              "U04725",
+              "U06426",
+              "U05767",
+              "M02920",
+              "U06203",
+              "M00365"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "shuffle"
+      },
+      "events": [
+        {
+          "e": "shuffle",
+          "p": 1,
+          "life": -1
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 1,
+            "soul": {
+              "a": {
+                "물": 2
+              },
+              "t": 2
+            },
+            "deck": 40,
+            "hand": [
+              "L00146",
+              "L00013",
+              "L00014",
+              "M03091",
+              "U01911",
+              "U04725"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "terrain",
+        "h": 1
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 1,
+          "id": "L00013"
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 3
+            },
+            "deck": 40,
+            "hand": [
+              "L00146",
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              "U04725"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "terrain",
+        "h": 0
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 1,
+          "id": "L00146",
+          "soul": {
+            "before": 3,
+            "paid": {
+              "a": {
+                "물": 1
+              },
+              "t": 3
+            },
+            "produced": {
+              "a": {
+                "물": 2
+              },
+              "t": 1
+            },
+            "after": 1
+          }
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 4
+              },
+              "t": 1
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              "U04725"
+            ],
+            "field": [
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "summon",
+        "h": 5,
+        "slot": 0
+      },
+      "events": [
+        {
+          "e": "summon",
+          "p": 1,
+          "id": "U04725",
+          "slot": 0,
+          "base": {
+            "ap": 2,
+            "dp": 0,
+            "hp": 3
+          }
+        },
+        {
+          "e": "status",
+          "p": 1,
+          "slot": 0,
+          "name": "트랜스랭크",
+          "turns": 5
+        },
+        {
+          "e": "statusFire",
+          "p": 1,
+          "slot": 0,
+          "name": "트랜스랭크"
+        },
+        {
+          "e": "effect",
+          "id": "U04725",
+          "eff": "X07644",
+          "op": "apply_status",
+          "n": 1,
+          "targets": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "atk",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 0
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              null
+            ],
+            "field": [
+              {
+                "id": "U04725",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "action": {
+        "t": "ready"
+      },
+      "events": [
+        {
+          "e": "phase",
+          "phase": "def"
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 46,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "M03637",
+              "U07812",
+              "M03272",
+              "M03073",
+              "U07271",
+              "L00083"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 0
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              null
+            ],
+            "field": [
+              {
+                "id": "U04725",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "shuffle"
+      },
+      "events": [
+        {
+          "e": "shuffle",
+          "p": 0,
+          "life": -1
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 45,
+            "lp": 2,
+            "soul": {
+              "a": {},
+              "t": 1
+            },
+            "deck": 41,
+            "hand": [
+              "L00173",
+              "U07378",
+              "L00209",
+              "L00083",
+              "M02955",
+              "M03705"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 0
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              null
+            ],
+            "field": [
+              {
+                "id": "U04725",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "terrain",
+        "h": 0
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 0,
+          "id": "L00173"
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 45,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 2
+            },
+            "deck": 41,
+            "hand": [
+              null,
+              "U07378",
+              "L00209",
+              "L00083",
+              "M02955",
+              "M03705"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 0
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              null
+            ],
+            "field": [
+              {
+                "id": "U04725",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    },
+    {
+      "side": 0,
+      "action": {
+        "t": "terrain",
+        "h": 2
+      },
+      "events": [
+        {
+          "e": "terrain",
+          "p": 0,
+          "id": "L00209"
+        }
+      ],
+      "after": {
+        "turn": 3,
+        "phase": "def",
+        "winner": null,
+        "players": [
+          {
+            "life": 45,
+            "lp": 1,
+            "soul": {
+              "a": {},
+              "t": 2
+            },
+            "deck": 41,
+            "hand": [
+              null,
+              "U07378",
+              null,
+              "L00083",
+              "M02955",
+              "M03705"
+            ],
+            "field": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "grave": 2
+          },
+          {
+            "life": 45,
+            "lp": 0,
+            "soul": {
+              "a": {
+                "물": 3
+              },
+              "t": 0
+            },
+            "deck": 40,
+            "hand": [
+              null,
+              null,
+              "L00014",
+              "M03091",
+              "U01911",
+              null
+            ],
+            "field": [
+              {
+                "id": "U04725",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              {
+                "id": "U01883",
+                "kind": "U",
+                "lv": 1,
+                "acted": false
+              },
+              null,
+              null,
+              null
+            ],
+            "grave": 1
+          }
+        ]
+      }
+    }
+  ],
+  "endedAt": "2026-12-29T01:47:32.227Z",
+  "final": {
+    "turn": 3,
+    "phase": "def",
+    "winner": null,
+    "players": [
+      {
+        "life": 45,
+        "lp": 1,
+        "soul": {
+          "a": {},
+          "t": 2
+        },
+        "deck": 41,
+        "hand": [
+          null,
+          "U07378",
+          null,
+          "L00083",
+          "M02955",
+          "M03705"
+        ],
+        "field": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "grave": 2
+      },
+      {
+        "life": 45,
+        "lp": 0,
+        "soul": {
+          "a": {
+            "물": 3
+          },
+          "t": 0
+        },
+        "deck": 40,
+        "hand": [
+          null,
+          null,
+          "L00014",
+          "M03091",
+          "U01911",
+          null
+        ],
+        "field": [
+          {
+            "id": "U04725",
+            "kind": "U",
+            "lv": 1,
+            "acted": false
+          },
+          {
+            "id": "U01883",
+            "kind": "U",
+            "lv": 1,
+            "acted": false
+          },
+          null,
+          null,
+          null
+        ],
+        "grave": 1
+      }
+    ]
+  }
+}

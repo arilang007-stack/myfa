@@ -13,7 +13,7 @@ import { dispelMagic, episodeOneToFifteen } from './data/card-types.js';
 // 효과 행 = [trigger, condition, target, operation, value, duration, effect_id]  (engine/data/effects.json)
 // 지원 안 하는 행은 실행하지 않고 'skip' 기록만 남김 → 단계마다 지원 범위를 넓힘.
 import { coinCount, unitStats } from './parse.js';
-import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove, handNorm } from './hand.js';
+import { SIZE as HAND_SIZE, handCards, handCount, handFull, handAdd, handRemove, handNorm, permanentHandSoulChange, temporaryHandLevelChange } from './hand.js';
 
 const STATS = ['ap', 'dp', 'hp'];
 
@@ -389,6 +389,15 @@ function statusSelfRow(row, rows, name) {
   return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
 }
 // 유닛에게서 아이템을 떼면 그 아이템이 주던 능력치·기술도 함께 없어짐(교체 장착 fxEquip과 같게)
+// 전투 중(코인을 던지기 전)에 아이템이 없어지거나 바뀌었으면 그 아이템의 코인 수를 맞춤(12-31 원작 확인). 그 밖의 때는 synergy가 함
+export function itemCoinSync(S, u) {
+  const now = u.item?.id; if (u.coinItem === now || u.stCoinSet != null) return;
+  const add = u.coinAdd ? { ...u.coinAdd } : { ap: 0, dp: 0, hp: 0 }; let ch = false;
+  for (const [id, sg] of [[u.coinItem, -1], [now, 1]]) for (const r of (id && S.effects?.[id]) || []) if (itemCoinRow(r))
+    for (const kv of r[4].split(';')) { const [k, v] = kv.split('='); for (const q of k === 'coin' ? STATS : [k.slice(0, 2)]) if (u.coin[q]) { add[q] += sg * +v; ch = true; } }
+  u.coinItem = now; if (!ch) return; u.coinAdd = add;
+  u.coinEff = Object.fromEntries(STATS.map(k => [k, u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.coin[k].n + add[k])) } : null]));
+}
 function unwear(u) {
   const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
 }
@@ -424,9 +433,34 @@ function nextSlot(S, ctx, side, F) {
   F[to] = null; S.castMade = (S.castMade || 0) + 1; return to;
 }
 const castSlot = (S, ctx) => (S.castM && ctx.sourceCard === S.castM.card ? S.castM.slot : ctx.mslot);
+// 무속성만 생산하면 1종, 다른 속성과 섞이면 그 속성들만 센다. 비용과 생산량은 바꾸지 않는다.
+export function productionKinds(S, P) {
+  const colors = new Set();
+  let neutral = false;
+  for (const land of P.back) {
+    const pr = land.prodOv || S.cards[land.id].prod;
+    if (!pr) continue;
+    for (const [at,n] of Object.entries(pr.a || {})) if (n > 0) colors.add(at);
+    if (pr.t > 0) neutral = true;
+  }
+  return colors.size || Number(neutral);
+}
+
+export const handUnitUpkeep = (S,h) => Math.max(0, (S.cards[h.id].up || 0) + (h.hup || 0) - (h.episodeBack ? h.episodeUp || 0 : 0));
+
 export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
-  const d = u => cdOf(c, u), live = u => S.players[u.owner].field[u.slot] === u;
+  // 핸드 유닛은 소환 시 적용될 유지비로 NCS를 구분한다. 지불 비용은 바꾸지 않는다.
+  const handUp = h => handUnitUpkeep(S,h);
+  const handColored = h => Object.values((h.costOv || S.cards[h.id].cost || {}).a || {}).reduce((n, v) => n + v, 0);   // NCS 제외(원작)
+  const handNeutral = h => { const k = h.costOv || S.cards[h.id].cost || { a: {}, t: 0 }; return Math.max(0, k.t + (h.costAdd || 0) - handColored(h)); };   // 무소울 구슬 + NCS(원작: 유지비와 다름)
+  // 필드 유닛의 비용은 현재 소울 구성. 인쇄 정보는 S.cards에 유지한다.
+  const d = u => {
+    const base = cdOf(c, u);
+    if (u.kind !== 'U' || !(u.soulOv || u.ncs || u.card.costOv || u.neutralAdd || u.lv !== base.lv)) return base;
+    return { ...base, cost: { a: fieldSoulBase(S, u).a, t: u.lv ?? base.lv } };
+  };
+  const live = u => S.players[u.owner].field[u.slot] === u;
   const run = (L, spec, op, fmt) => {                 // 값을 모두 계산한 뒤 적용
     const plan = L.map(u => [u, Object.entries(spec).map(([k, v]) => [k, typeof v === 'function' ? v(u) : v])]);
     for (const [u, kv] of plan) { const val = fmt(kv); if (val && live(u)) apply(S, H, u, op, val, dur, {}); }
@@ -437,14 +471,31 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 능력치를 n으로 나눈 값: 마이너스는 크기를 나누고 부호 유지(-3의 절반: 내림 -1, 올림 -2)
     part: (u, k, n, round) => { const v = H.stat(u, k); return Math.sign(v) * round(Math.abs(v) / n) || 0; },   // 지금 값 그대로(AP·DP 마이너스 가능): 비교·합계·값 옮기기
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
-    up: u => upOf(c, u), colored: u => Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0),
+    up: u => upOf(c, u), colored: u => soulsOf(c, u).a,
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
+    handUp, handColored, handNeutral,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
     mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
     vanish: L => { for (const u of L) if (live(u)) H.destroy(S.players[u.owner], u, 'effect'); },   // 소멸: ★·▲ HP도 사라짐
     // 'N번부터 단계별' 합계 피해: 앞 대상이 받고 남은 만큼 다음 대상으로
-    pool: (L, n, o) => { const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP', keys = order.toLowerCase().split('→'); for (const u of L) { if (n <= 0) break; if (!live(u)) continue; const k = Math.min(n, keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0) + (keys.includes('dp') && keys.includes('hp') ? Math.min(0, H.stat(u, 'dp')) : 0)); if (k <= 0) continue; apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', {}); n -= k; } },
+    pool: (L, n, o) => {
+      const order = Array.isArray(o) ? o.map(k => k.toUpperCase()).join('→') : o || 'AP→DP→HP';
+      const keys = order.toLowerCase().split('→');
+      // 머메이드송은 각 대상에게 나눠 주기 전에 총량에 한 번만 더한다.
+      if (n > 0 && order === 'AP→DP→HP') n += S.stageBoost || 0;
+      for (const u of L) {
+        if (n <= 0) break;
+        if (!live(u)) continue;
+        const cap = keys.includes('hp') && hpProtected(u) ? Infinity :
+          keys.reduce((a, s) => a + Math.max(0, H.stat(u, s)), 0) +
+          (keys.includes('dp') && keys.includes('hp') ? Math.min(0, H.stat(u, 'dp')) : 0);
+        const k = Math.min(n, cap);
+        if (k <= 0) continue;
+        apply(S, H, u, 'deal_damage', `damage=${k};order=${order}`, 'instant', { pooled: true });
+        n -= k;
+      }
+    },
     symbol: (L, v) => { for (const u of L) if (live(u)) apply(S, H, u, 'set_symbol', v, dur, {}); },
     onlyField: f => { const L = fieldU(me).map(d); return L.length > 0 && L.every(f); },
     add: (L, spec) => run(L, spec, 'modify_stats', kv => kv.filter(([, v]) => v).map(([k, v]) => `${k}=${v > 0 ? '+' : ''}${v}`).join(';')),
@@ -483,7 +534,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
-    blank: u => Math.max(0, u.lv - paintOf(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }),
+    blank: u => Math.max(0, u.lv - soulsOf(c, u).a), colors: u => ({ ...fieldSoulBase(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
@@ -498,7 +549,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     ncsCast: () => !!ctx.sourceCard?.costOv && !Object.values(ctx.sourceCard.costOv.a || {}).some(n => n > 0),
     idOf: (name, t) => Object.keys(S.cards).find(k => S.cards[k].n === name && (!t || S.cards[k].t === t)),
     hero: name => heroPoint(S, H, owner, `hero=${name};count=+1`, ctx.src, ''),
-    attrKinds: () => { const A = new Set(); for (const L of me.back) for (const [k, v] of Object.entries((L.prodOv || S.cards[L.id].prod)?.a || {})) if (v > 0) A.add(k); return A.size; },
+    attrKinds: () => productionKinds(S, me),
+    hasColoredProduction: () => Object.values(prodOf(c, me)).some(n => n > 0),
     // 레벨을 바꾼 카드(오르면 무소울 비용 증가, 내리면 무소울부터 감소). ncs = 속성 요구 없음
     cardAt: (id, lv, ncs) => { const cd = S.cards[id], c0 = cd.cost || { a: {}, t: cd.lv || 0 }, cost = ncs ? { a: {}, t: c0.t } : { a: { ...c0.a }, t: c0.t }; let d = lv - (cd.lv || 0); cost.t += Math.max(0, d); for (; d < 0; d++) { const n = Object.values(cost.a).reduce((x, y) => x + y, 0); if (cost.t > n) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; } } const h = { id, k: S.uid++, made: true }; if (ncs || lv !== cd.lv) Object.assign(h, { lvOv: lv, lvPerm: true, costOv: cost }); return h; },
     setHand: (P, i, card) => { handNorm(P); P.hand[i] = card; H.ev({ e: 'toHand', p: P.i, id: card.id }); },
@@ -520,7 +572,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     skillEntry: name => { const L = skillLib(S).m[name]; return L ? { name, rows: L.rows, atk: L.atk, left: Infinity, src: null } : null; },
     prod: L => L.prodOv || S.cards[L.id].prod || { a: {}, t: 0 },
     // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
-    regive(it, L) { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); },
+    regive(it, L) { this.afterAttack(() => { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); }); },
     ungrave: it => { for (const P of S.players) { const i = P.grave.indexOf(it); if (i >= 0) P.grave.splice(i, 1); } },
     live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
@@ -536,7 +588,9 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     toHand: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u) || handFull(P)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); } synergy(S, null); },
     toDeck: L => { for (const u of L) { const P = S.players[u.owner]; if (!live(u)) continue; P.field[u.slot] = null; if (u.item) P.grave.push(u.item); P.deck.unshift(u.card); H.ev({ e: 'toDeck', p: P.i, id: u.card.id }); } synergy(S, null); },
     toBack: L => { for (const u of L) { const F = S.players[u.owner].field; if (!live(u)) continue; const last = F.findLastIndex(Boolean); if (u.slot === last) continue; F[u.slot] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = u.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } } synergy(S, null); },
+    afterAttack: fn => H.afterAttack ? H.afterAttack(fn) : fn(),
     equip: (u, id, o) => { if (live(u) && id) H.equip(u, id, o || {}); },
+    equipNow: (u, id, o) => { if (live(u) && id) (H.equipNow || H.equip)(u, id, o || {}); },   // 공격 데미지 전에 장착(원작 확인 카드만)
     toNeutral: u => { if (live(u)) convertFieldSoul(S, H, u, false); },
     toColor: u => { if (live(u)) convertFieldSoul(S, H, u, true); },
     cast: id => { if ((S.castDepth || 0) > 1) return; S.castDepth = (S.castDepth || 0) + 1; try { runEffects(S, H, id, owner, ['activated'], { ...ctx, src: id, sourceCard: { ...ctx.sourceCard, id } }); } finally { S.castDepth--; if (!S.castDepth) delete S.castDepth; } },   // 다른 마법과 같은 효과
@@ -554,7 +608,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
     own: u => Math.max(0, u.lv - upkeepOf(S, u)),
-    neutral: u => Math.max(0, (d(u).cost?.t || 0) - Object.values(d(u).cost?.a || {}).reduce((n, v) => n + v, 0)),
+    neutral: u => Math.max(0, u.lv - soulsOf(c, u).a),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
@@ -708,10 +762,13 @@ function settleZones(S, m) {
   if (m) { soloSkills(m.skills); if (S.castM?.card.id[0] === 'M') for (const P of S.players) for (const u of P.field) if (u?.gsk?.name === '일반공격' && u.gsk.atk && !u.gsk.both && !u.gsk.src && !u.gsk.syn) u.gsk.solo ||= true; }
   if (!m || S.stTick) return; const all = new Set();
   for (const P of S.players) { for (const Z of [P.hand, P.back, P.grave, P.deck]) for (const c of Z) if (c) all.add(c); for (const u of P.field) if (u) { all.add(u.card); if (u.item) all.add(u.item); } for (const st of P.ench) for (const e of st) all.add(e.card); }
+  const keys = new Set([...all].filter(Boolean).map(c => c.k));
   S.players.forEach((P, p) => m.zones[p].forEach((old, z) => { const Z = z ? P.back : P.hand;
     old.forEach((o, i) => { if (!o) return; if (o[0].gone) { delete o[0].gone; return; } const [c, id] = o, now = Z[i];   // gone: 원작에서 삭제하는 카드
       if (all.has(c) ? !(c.id !== id && Z.includes(c)) : !(now && now !== c && !old.some(v => v && v[0] === now) && (!z || Z.length === old.length))) return;
-      swapGrave(S, P).push(c.id === id && !all.has(c) ? c : { id, k: S.uid++, made: c.made }); }); }));
+      // Replacement may retain the live card's key. Retire the old card with a fresh identity.
+      const retired = c.id === id && !all.has(c) ? (keys.has(c.k) ? { ...c, k: S.uid++ } : c) : { id, k: S.uid++, made: c.made };
+      keys.add(retired.k); all.add(retired); swapGrave(S, P).push(retired); }); }));
 }
 // 원작에서 교체된 적 카드가 쓴 사람(아군) 소각장으로 가는 마법
 const SWAP_MINE = new Set('M02722 M02785 M02020 M02408 M02417 M00774 M03336 M03338 M02846 M02900 M02983 M01823 M03801 M03804 M03805 M03806 M03807 M02319 M02323 M01452 M01463 M03712 M03771 M03021 M03105 M03106 M03108 M03110 M03127 M03197 M01152 M03418 M03420 M03438 M03458 M03459 M03461 M03464 M03475 M03478 M00418 M02614 M01924 M02534 M02586 M01006 M01094 M01666 M01689 M03503 M03518 M03535 M03597 M02104 M02172 M00869 M03206 M03274 M03279 M03290'.split(' '));
@@ -826,6 +883,8 @@ function runEffects0(S, H, cardId, owner, triggers, ctx = {}) {
     if (ctx.eid && row[6] !== ctx.eid) continue;                      // 상태 효과: 그 상태를 건 효과의 행만
     if (ctx.stName && otherStatusRow(rows, row, ctx.stName)) continue;   // 같은 효과의 다른 상태용 행
     if (ctx.stName && ctx.stName !== '각성' && row[1].startsWith('각성 상태')) continue;   // 같은 효과 ID의 각성 행이 '고갈' 대상에게도 실행되던 것 (A2 점검)
+    // The field aura pass computes these from scratch on every equipment change.
+    if (S.cards[cardId].t==='I' && itemCoinRow(row) && auraSupported(row)===true) continue;
     if (row[8] || itemPartnerPlan(row) || (row[7] || '').includes('B')) continue;            // 상성(synergy가 처리)·지형 기본 규칙
     if(gatherMindDescription(row))continue;
     if(S.cards[cardId].t==='U'&&secondBoostRow(row)||firstBoostDescription(row,S.cards[cardId].t)||soulStatusDescription(row)||discardSoulDescription(row,S.cards[cardId].t)||passiveStatusStats(row)||passiveStatusCoin(row)||asjCoinDescription(row))continue; // 상태 틱에서 전환
@@ -978,7 +1037,7 @@ function validEvaluated(op,value){
 function apply(S, H, u, op, value, dur, ctx) {
   if (op === 'deal_damage' && typeof value === 'string') {
     if (S.physToHp && value.startsWith('physical_damage=')) value = value.replace('physical_damage=', 'hp=');
-    if (S.stageBoost && /^damage=\d+;order=/.test(value)) value = value.replace(/\d+/, n => +n + S.stageBoost);
+    if (!ctx.pooled && S.stageBoost && /^damage=\d+;order=/.test(value)) value = value.replace(/\d+/, n => +n + S.stageBoost);
   }
   const P = S.players[u.owner];
   if (P.field[u.slot] !== u) return;                       // 앞 효과로 이미 사라짐
@@ -1541,6 +1600,13 @@ function rule335(row) {
 function buildRule(row) {
   let [trigger, cond, target, op, value, d, , flags = ''] = row;
   CUR_EFF = row[6];
+  // Change only the art of the live unit. Its card, stats and skills keep their identity.
+  if (op === 'transform_card' && d === 'instant') {
+    const genie = trigger === 'on_attack' && cond === 'AP ≥ 1' && target === 'self' && value === 'image=지니스';
+    const gold = trigger === 'on_destroy' && cond === '자신 파괴' && target === 'all_enemies' && value === 'image=황금알';
+    if (genie || gold) return {phase:'pre',atoms:[],tfs:[],gate:genie,needFoe:false,target,
+      run:(c,u)=>{u.artId=genie?'U01031':'I00516';}};
+  }
   { const r = rule335(row); if (r) return r; }
   if(trigger==='on_kill'&&target==='all_enemies'&&op==='modify_stats'&&cond==='대상은 적 필드 야수 유닛'&&value==='ap=×0;dp=×0'&&d==='n_turns:1'){
     const make=(c,me,H)=>{const T=fieldU(c.S.players[1-me.owner]).filter(u=>(cdOf(c,u).eq||[]).includes('야수'));for(const u of T)symDo(H,u,'set_symbol','ap=★0;dp=★0',d,c.src);return T.length;};
@@ -2188,11 +2254,87 @@ export function skillName(S, u, atk) {
   if (!(p[0] in ATK && (p[0] in DEF || p[0] in MID))) return p[0];
   return (S.effects[c.id || u.skillCard || u.card.id] || []).some(r => (atk ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy']).includes(r[0])) ? p[0] : null;
 }
+// Display aliases for internal numeric item-skill keys, verified against the
+// corresponding DB grant_skill rows or user-supplied gpt/app/card_notes.json.
+// The 308–319 entries only specify the same effect as ordinary defense.
+const ITEM_SKILL_LABELS = {
+  '#48':'집단공격','#17':'혼령부활','#18':'서먼파이어볼','#19':'워터프리즈',
+  '#20':'랜드그로잉','#21':'랜드브레이크','#22':'사자부활','#23':'행운의증표',
+  '#39':'황금화','#41':'무빙디펜스','#74':'지니스화','#75':'무지개발산',
+  '#82':'체력복제','#55':'용의서약','#141':'선물배달','#145':'숲의수호',
+  '#223':'코스튬','#165':'궁극의방어구','#296':'궁극의무기','#307':'워터스플래쉬',
+  '#203':'서먼헌터','#393':'킬링어택','#240':'정령부활','#241':'화분',
+  '#394':'재회의약속','#255':'깊은그림자','#256':'정령의가호','#413':'인어의수호',
+  '#257':'생명의꽃','#414':'연구의기록','#415':'제물의식','#258':'성배의축복',
+  '#320':'베개의화신','#327':'신검의보호','#371':'성화전달'
+};
+// Read-only names for the public card display; do not change skill execution.
+// skillName() returns null for some custom implementations and returns a
+// single printed unit name for both calls; use direction metadata for display.
+export function publicSkillNames(S,u) {
+  if(!u||u.kind!=='U'||!S.effects)return null;
+  const clean=n=>ITEM_SKILL_LABELS[n]||(/^#(?:30[89]|31[0-9])$/.test(n||'')?'일반방어 효과':n&&!/^#\d+$/.test(n)?n:'이름 미등록');
+  const get=atk=>{
+    const side=atk?'atk':'def', plain=atk?'일반공격':'일반방어', T=ITEM_SIDE[side];
+    if(u.sealed||u.st?.some(s=>s.name==='망각'))return '봉쇄';
+    if(!atk&&u.noDef)return '없음';
+    const part=n=>{const a=String(n||'').split('/').map(x=>x.trim());return a.length===2?a[atk?0:1]:a[0];};
+    const g=u.gsk;
+    if(g&&(g.both||!!g.atk===atk)&&!(g.name==='일반방어'&&g.src&&g.src!==u.item?.id))return clean(part(g.name)||plain);
+    if(g?.solo&&!xSide(u,atk))return plain;
+    const xs=xSide(u,atk);if(xs)return clean(xs.name);
+    const named=(id)=>{
+      const n=part(S.cards[id]?.sk);if(!n||n==='일반공격'||n==='일반방어')return plain;
+      if(String(S.cards[id]?.sk).includes('/'))return clean(n);
+      const rows=S.effects?.[id]||[],code=CUSTOM[id];
+      const a=n in ATK||ITEM_SIDE.atk.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
+      const d=n in DEF||n in MID||ITEM_SIDE.def.some(t=>rows.some(r=>r[0]===t)||code?.[t]);
+      return (atk?a:d)?clean(n):(a||d?plain:(atk?clean(n):plain));
+    };
+    const item=itemSkill(u);
+    if(item){
+      const n=skillName(S,u,atk)||plain;
+      // A blank entry normally means a plain skill. Some items (e.g.
+      // Dimension Hunter) still execute named effect rows on that side.
+      if(n===plain&&(S.effects[u.item.id]||[]).some(r=>T.includes(r[0]))){
+        const match=itemSkNames(S,u).find(k=>(skillLib(S).m[k]?.atk??(k in ATK))===atk);
+        if(match)return clean(match);
+      }
+      return clean(n);
+    }
+    if(atk&&u.item?.fire)return '화염공격';
+    if(u.item?.skillCard&&(S.effects?.[u.item.skillCard]||[]).some(r=>T.includes(r[0])))return named(u.item.skillCard);
+    if((!u.item?.noSkill&&!ownSkill(S,u,side))||u.absorbed){
+      const id=u.item?.id||u.absorbed, n=ITEM_SKILL[id]?.[atk?0:1];
+      if(n&&!u.item?.noSkill&&!CUSTOM[id]?.noSkill)return clean(n);
+      const labels=itemSkNames(S,u),match=labels.find(k=>(skillLib(S).m[k]?.atk??(k in ATK))===atk);
+      if(match)return clean(match);
+      if(u.absorbed&&ITEM_SKILL[u.absorbed]?.[atk?0:1])return clean(ITEM_SKILL[u.absorbed][atk?0:1]);
+      if((S.effects?.[id]||[]).some(r=>T.includes(r[0]))||Object.keys(ITEM_KEYS).some(k=>CUSTOM[id]?.[k]&&T.includes(ITEM_KEYS[k][0])))return '이름 미등록';
+    }
+    return named(u.skillCard||u.card.id);
+  };
+  return {attack:get(true),defense:get(false)};
+}
 // 카드 번호로 적은 식(같은 이름의 다른 기술)이 먼저
+// 장착 카르마어택은 실제 처치가 확정된 뒤 아이템 on_kill에서 카르마와 상성 키스멧을 함께 적용한다.
+// 유닛 자체 기술과 복사된 기술에는 기존 이름별 계산을 유지한다.
+const karmaItemAttack = k => { if (k.ap >= 1) k.hit(k.n()); };
+KILL.add(karmaItemAttack);
 function skillFn(S, u, atk, T = atk ? ATK : DEF) {
   const name = skillName(S, u, atk), id = u.skillCard || u.card.id; if (!name) return null;
   const g = u.gsk, granted = g && (g.both || !!g.atk === atk) || itemSkill(u) || xSide(u, atk);
+  if (atk && T === ATK && name === '카르마어택' && itemSkill(u)?.[0] === name &&
+      !(g && (g.both || g.atk)) && !xSide(u, true) && CUSTOM[u.item.id]?.on_kill) return karmaItemAttack;
   return !granted && !u.sealed && T[id] || T[name] || null;
+}
+// No defender or coin roll on a life hit. Only run explicitly opted-in
+// attack skills, using the same ability gates as the unit combat path.
+export function directAttackSkill(S,H,me){
+  const id=me.item?.skillCard||me.skillCard||me.card.id;
+  const f=CUSTOM[id]?.directAttack;
+  if(!f||!S.effects||me.noAbility||!ownSkill(S,me,'atk'))return;
+  unitCustom(S,H,id,me.owner,f,{self:me,ap:H.stat(me,'ap'),src:id,sourceCard:me.card});
 }
 function originalSkill(S, H, me, foe, atk, phase, fx) {
   if (!foe || !S.effects) return false;
@@ -2430,6 +2572,7 @@ export function synergy(S, H) {
   }
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
+    u.coinItem = u.item?.id;
     if (!u.coinAdd && u.stCoinSet == null) { u.coinEff = null; continue; }
     const add = u.coinAdd || { ap: 0, dp: 0, hp: 0 };
     u.coinEff = {};
@@ -2460,7 +2603,12 @@ const cdOf = (c, x) => {
   return x.raceOv||x.eqOv||x.atOv||x.nameOv||aff!=null?{...d,...(x.nameOv?{n:x.nameOv}:{}),...(x.atOv?{at:x.atOv}:{}),...(x.raceOv?{race:x.raceOv}:{}),...(x.eqOv?{eq:x.eqOv}:{}),...(aff!=null?{aff}:{})}:d;
 };   // 3-19: 효과로 영구히 바뀐 종족
 const fieldU = P => P.field.filter(x => x && x.kind === 'U');
-const handCd = (c, P) => handCards(P).map(h => cdOf(c,h));
+const handCd = (c, P) => handCards(P).map(h => {
+  const d = cdOf(c,h);
+  if (!h.costOv && !h.costAdd) return d;
+  const base = h.costOv || d.cost || { a: {}, t: 0 };
+  return { ...d, cost: { a: { ...base.a }, t: base.t + (h.costAdd || 0) } };
+});
 const condCache = new Map();
 let GROUPS = null;                                               // 종족·소속·이름 목록 (카드 DB에서, initCards로)
 const ALIAS = { 레인저: '레인져', 트윈클: '트윙클', 비슬로: '비슐로' };
@@ -2714,8 +2862,8 @@ const COND_RULES = [
   [new RegExp('^아군(백필드)?생성유소울(이|전체가)?모두' + AT + '(속성|소울)?(이아님)?$'), m => Ck(c => {
     const k = Object.keys(prodOf(c, c.me)); const all = k.length > 0 && k.every(x => x === m[3]); return m[5] ? !all : all;
   })],
-  [/^아군생성유소울이동일속성유소울만생성하지않음$/, () => Ck(c => Object.values(prodOf(c,c.me)).filter(n=>n>0).length!==1)],
-  [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(Object.keys(prodOf(c, c.me)).length, m[2], +m[3]))],
+  [/^아군생성유소울이동일속성유소울만생성하지않음$/, () => Ck(c => productionKinds(c.S,c.me)!==1)],
+  [/^아군(백필드)?생성유소울종류(=|≤|<=|≥|>=)(\d+)$/, m => Ck(c => cmp(productionKinds(c.S, c.me), m[2], +m[3]))],
   // ---- 백필드·핸드·소각장 ----
   [/^(적|아군)?백필드지형수(가)?(짝수|홀수)$/, m => Ck(c => sideOf(c, m[1] || '아군').back.length % 2 === (m[3] === '홀수' ? 1 : 0))],
   [/^아군핸드카드수가(홀수|짝수)(이면)?$/, m => Ck(c => handCount(c.me) % 2 === (m[1] === '홀수' ? 1 : 0))],
@@ -2947,7 +3095,7 @@ function mutate(S, H, u, s) {
   const worn = item ? u.mods.filter(m => m.until === 'equip' || m.src === item.id) : [], rate = u.rate;
   H.transform(u, L[Math.floor(S.rng.next() * L.length)]);
   const n = P.field[u.slot]; if (!n || n === u) { if (item) u.item = item; return; }
-  n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); if (rate) n.rate = rate; }
+  n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); }
 }
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
@@ -3384,6 +3532,7 @@ const ITEM_COIN = /^((ap|dp|hp)_coin|coin)=[+\-]\d+(;((ap|dp|hp)_coin|coin)=[+\-
 // 유닛 글의 '○○ 아이템' 설명이 '아이템 장착=' 행으로도 적혀 수치가 두 번 붙던 유닛(2차 점검). '장착 시/상성' 보너스가 있는 유닛은 넣지 않는다
 const ITEM_DESC = new Set(('U05773 U05774 U05775 U05776 U05777 U05778 U05779 U05813 U05814 U06285 U06367 U06441 U06442 U06594 U06612 U06613 U06614 U06616 U06617 U07347 U07545 U07671 U07672 U07708 U07756 U07757 U07775 U07981 U08152 U08155 U08156 U08157 U08158 U08177 U08203 U06708 U06709 U06710 U06711 U06712 U06713 U06714 U08058').split(' '));
 const AURA_T = new Set(['self', 'equipped_unit', 'all_allies', 'ally_field_unit_1']);
+const itemCoinRow = r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4]);
 const AURA_D = new Set(['while_on_field', 'while_equipped', 'persistent']);
 function equipGrantPlan(row){
   const [tr,cond,target,op,value,dur]=row;
@@ -3443,7 +3592,7 @@ function auras(S, H, all) {
     if (ip) ip(itemAura(S, u));
     const lost4 = !!u.card.noEnh && ENH4.test(u.card.id);             // 5차 강화에 4차 오라를 잃은 유닛
     if (!lost4) CUSTOM[u.card.id]?.passive?.(itemAura(S, u));         // 유닛 상시 능력 직접 코드(카드의 상시 행에 더해 실행)
-    const itemRows = u.item ? (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && r[3] === 'modify_coin' && r[2] === 'equipped_unit' && !r[8] && ITEM_COIN.test(r[4])) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
+    const itemRows = u.item ? (S.effects[u.item.id] || []).filter(itemCoinRow) : [];   // 3-24: 장착 아이템의 코인 개수 변경(귀혼부 등)
     // 점검(A1): 같은 상성이 아이템 행(synergy가 줌)과 유닛 카드의 '○○ 장착' 행에 둘 다 적혀 있으면 한 번만
     const itemName = u.item && S.cards[u.item.id].n, synKv = row => row[4].split(';').flatMap(kv => kv.startsWith('coin=') ? STATS.map(k => k + '_' + kv) : [kv]).map(kv => ({ kv, key: row[3] + '|' + kv }));
     const fromItem = new Set(u.item ? (S.effects[u.item.id] || []).map(canonicalEffectRow).filter(r => { const p = itemPartnerPlan(r); return p ? p.item === itemName && isPartner(S, u, p.ps) : r[0] === 'passive' && r[2] === 'equipped_unit' && r[8] && synSupported(r) === true && isPartner(S, u, r[8]); }).flatMap(r => synKv(r).map(x => x.key)) : []);
@@ -3677,10 +3826,10 @@ function selfGrant(fx, eid) {
 
 // ======================= 3-9: 전투 조건·값 긴 꼬리 (12-18 밤 9) =======================
 // 짧은 수식(값 칸) → (c, H) => 수. 모르는 낱말이 하나라도 있으면 null(그 행은 안 함).
-// 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 유소울 수 = 소환비용의 속성 구슬 수, 무소울 수 = 총량 − 속성 구슬 수,
+// 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 필드 유닛의 일반 유소울은 NCS 포함, 무소울은 현재 유지비,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => upkeepOf(c.S,u);
-function fieldSoulBase(S,u){
+export function fieldSoulBase(S,u){
   const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
   return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
 }
@@ -3703,6 +3852,8 @@ function soulStatusDescription(row){
   if(tr==='on_soul_cost'&&['응축상태 보유','응축상태 유지 중'].includes(cond)&&['self','equipped_unit'].includes(target)&&op==='convert_soul'&&value==='from=유지비;to=유소울;count=1'&&dur==='instant')return '응축';
   // 상태 자체를 설명하는 DB 표기 변형: 실제 상태의 틱만 실행하여 중복 전환을 방지한다.
   if(tr==='on_soul_cost'&&target==='self'&&op==='convert_soul'){
+    if(dur==='instant'&&((cond==='소환 다음 턴부터'&&value==='유지비 1을 자신의 속성 유소울로 변경')||
+      (!cond&&value==='from=무소울(유지비) 1;to=자신 속성 유소울')))return '응축';
     if(cond==='응축상태 보유'&&value==='from=유지비 1;to=유소울 1'&&dur==='instant')return '응축';
     if(cond==='응축상태'&&value==='from=유지비;to=유소울;count=1'&&/^n_turns:[1-9]\d*$/.test(dur))return '응축';
     if(['','열사상태 보유'].includes(cond)&&value==='from=자신 유소울 1;to=유지비(무소울)'&&dur==='instant')return '열사';
@@ -3710,7 +3861,15 @@ function soulStatusDescription(row){
 
   return null;
 }
-const soulsOf = (c,u) => {const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);return {a,w:Math.max(0,k.t-a)};};
+// 속성을 지정한 효과는 fieldSoulBase의 해당 속성만 읽는다.
+const soulsOf = (c,u) => {
+  if (u.kind === 'U') {
+    // 원작(12-31 대조): NCS는 유소울로 세지 않는다. 유소울 = 7속성 합, 무소울 = 현재 유지비
+    return {a:Object.values(fieldSoulBase(c.S,u).a).reduce((x,y)=>x+y,0),w:upkeepOf(c.S,u)};
+  }
+  const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);
+  return {a,w:Math.max(0,(u.lv ?? k.t)-a)};
+};
 const handN = (c, P) => handCount(P);
 const QTY = [
   [/^아군핸드카드수절반\(내림\)$/,c=>Math.floor(handCount(c.S.players[c.me.owner])/2)],
@@ -3988,7 +4147,7 @@ const MQ = [
   [/^아군핸드유닛레벨합$/, c => handCd(c, c.me).filter(d => d.t === 'U').reduce((t, d) => t + (d.lv || 0), 0)],   // 3-23: 하이딩어택
   [/^아군장비유닛1의AP$/, (c, u) => { const a = fieldU(c.me).find(x => (cdOf(c, x).eq || []).includes('장비')); return a ? Math.max(0, c.H.stat(a, 'ap')) : 0; }],   // 3-23: 무기투척(양손무기투척과 같은 "첫 장비능력 유닛")
   [/^적(군)?필드유닛1(의)?(Lv|레벨)$/, c => (fieldU(c.foe)[0] || {}).lv || 0],   // 3-23: 신병교육
-  [/^각아군유닛의유소울수$/, (c, u) => (u ? Object.values((cdOf(c, u).cost || {}).a || {}).reduce((t, n) => t + n, 0) : 0)],   // 3-23: 신병교육(소환 소울 구성의 속성 소울 수)
+  [/^각아군유닛의유소울수$/, (c, u) => (u ? soulsOf(c,u).a : 0)],   // 3-23: 신병교육(일반 유소울 수)
   [/^턴십의자리수$/, c => Math.floor((c.S.turn % 100) / 10)], [/^일의자리수$/, c => c.S.turn % 10],   // 3-23: 시간의칼날
   [/^아군유닛1(의)?(AP|DP|HP)$/, (c,u,m) => { const a = fieldU(c.me)[0]; return a ? Math.max(0,c.H.stat(a,m[2].toLowerCase())) : 0; }],   // 3-23: 좀비의습격
   [/^각대상(유닛)?(자신)?의?(AP|DP|HP)$/, (c, u, m) => (u ? c.H.stat(u, m[3].toLowerCase()) : 0)],   // 3-23: 어검술
@@ -4203,7 +4362,7 @@ function specialMod(value) {
     case 'ap=-(아군 필드 아이템 착용 유닛 수×2);dp=-(아군 필드 아이템 착용 유닛 수×2);filter=적군 아이템 미착용 유닛': return (c, u) => u.item ? no : dn(['ap', 'dp'], 2 * coins(c, c.me));
     case 'ap=+아군 백필드 요정의도시 지형 수;hp=+아군 백필드 요정의도시 지형 수;filter=숲 속성 마법 능력 유닛':
       return (c, u) => { const d = cdOf(c, u); return d.at === '숲' && (d.eq || []).includes('마법') ? up(['ap', 'hp'], c.me.back.filter(x => cdOf(c, x).n === '요정의도시').length) : no; };
-    case 'hp=+각 대상 유닛 자신의 숲 유소울 수': return (c, u) => up(['hp'], cdOf(c, u).cost?.a?.숲 || 0);
+    case 'hp=+각 대상 유닛 자신의 숲 유소울 수': return (c, u) => up(['hp'], fieldSoulBase(c.S,u).a.숲 || 0);
     case 'ap=+아군 소각장 지형 수;hp=+아군 소각장 지형 수': return c => up(['ap', 'hp'], c.me.grave.filter(x => c.S.cards[x.id].t === 'L').length);
     case 'ap=-적군 필드 유닛 종족 수;hp=-적군 필드 유닛 소속 수': return c => { const n = k => new Set(fieldU(c.foe).map(x => cdOf(c, x)[k]).filter(v => v && v !== '없음')).size; return dn(['ap'], n('race')) + ';' + dn(['hp'], n('aff')); };
     case 'dp=+ceil(각 유닛 AP/2);filter=아군 필드 루나틱 소속 유닛': return (c, u) => cdOf(c, u).aff === '루나틱' ? up(['dp'], Math.ceil(c.H.stat(u, 'ap') / 2)) : no;
@@ -4227,9 +4386,9 @@ function specialDamage(value) {
     case 'amount=적군 필드 최고 HP': return st2(c => Math.max(0, ...foe(c).map(x => st(c, x, 'hp'))));
     case 'damage=아군 핸드 야수 유닛의 유소울 수 합': return st3(c => sum(handCd(c, c.me).filter(d => d.t === 'U' && (d.eq || []).includes('야수')), d => Object.values(d.cost?.a || {}).reduce((n, v) => n + v, 0)));
     case 'damage=(아군 필드 유닛1 AP+적군 필드 유닛1 AP)의 일의 자리': return st2(c => ((mine(c)[0] ? st(c, mine(c)[0], 'ap') : 0) + (foe(c)[0] ? st(c, foe(c)[0], 'ap') : 0)) % 10);
-    case 'damage=min(아군 백필드 에카마엘 지형 수,5)': return st2(c => Math.min(5, c.me.back.filter(x => cdOf(c, x).n.includes('에카마엘')).length));
+    case 'damage=min(아군 백필드 에카마엘 지형 수,5)': return st2(c => Math.min(5, c.me.back.filter(x => cdOf(c, x).race === '에카마엘').length));
     case 'damage=아군 필드 최고 DP 절댓값-적군 필드 최고 DP 절댓값': { const top = (c, a) => Math.max(0, ...a.map(x => Math.abs(c.H.stat(x, 'dp')))); return hp(c => top(c, mine(c)) - top(c, foe(c))); }
-    case 'damage=아군 필드 비스트 종족 유닛들의 유소울 합': return hp(c => sum(mine(c).filter(x => cdOf(c, x).race === '비스트'), x => Object.values(cdOf(c, x).cost?.a || {}).reduce((n, v) => n + v, 0)));
+    case 'damage=아군 필드 비스트 종족 유닛들의 유소울 합': return hp(c => sum(mine(c).filter(x => cdOf(c, x).race === '비스트'), x => soulsOf(c,x).a));
     case 'damage=아군 전체 AP+DP 합-적 전체 AP 합': return st3(c => sum(mine(c), x => st(c, x, 'ap') + st(c, x, 'dp')) - sum(foe(c), x => st(c, x, 'ap')));
     case 'damage=아군 남은 대지소울-헬시리온 유닛1 레벨': return st2(c => (c.me.soul.a.대지 || 0) - (mine(c).find(x => cdOf(c, x).n.includes('헬시리온'))?.lv || 0));
     case 'damage=아군 필드 유닛1 이름 글자 수+아군 백필드 창공 수': return st3(c => len(c, mine(c)[0]) + c.me.back.filter(x => cdOf(c, x).n === '창공').length);
@@ -4876,7 +5035,7 @@ function runBoardAction(S, H, owner, row, c, ctx) {
   let n = 0;
   if(action.startsWith('enemyNextNeutral')){
     if(action==='enemyNextNeutralFixed')n=Number(row[4].match(/count=-(\d+)/)[1]);
-    else if(action==='enemyNextNeutralUpkeep')n=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id]?.t==='U').map(h=>Math.max(0,(S.cards[h.id].up||0)-(h.episodeUp||0))));
+    else if(action==='enemyNextNeutralUpkeep')n=Math.max(0,...handCards(foe).filter(h=>S.cards[h.id]?.t==='U').map(h=>handUnitUpkeep(S,h)));
     else if(action==='enemyNextNeutralLandName'){
       const len=h=>Array.from((S.cards[h.id]?.n||'').replace(/\s+/g,'')).length;
       if(foe.back.length)n=foe.back.filter(h=>len(h)===len(foe.back[0])).length;
@@ -6228,15 +6387,17 @@ function handApply(S, H, owner, target, h, op, value, dur) {
   if (a.tm) h.tmOv = a.tm;
   else if (op === 'modify_stats' || op === 'set_stats') { h.hm = h.hm || []; for (const k in a) if (!(op === 'modify_stats' && a[k].op === '=' && a[k].v === 0)) h.hm.push({ s: k, ...(a[k].op === '=' ? { set: a[k].v } : { d: a[k].v }), perm }); }
   else if (op === 'modify_level' || op==='modify_unit_soul') {
-    const cd = S.cards[h.id], c0 = h.costOv || cd.cost || { a: {}, t: cd.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t };
-    let lv = h.lvOv ?? (cd.lv || 0);
-    if (a.d < 0) for (let i = 0; i < -a.d && lv > a.min; i++) {      // 무소울부터 깎고, 없으면 속성 소울
-      const attr = Object.values(cost.a).reduce((x, y) => x + y, 0);
-      if (cost.t > attr) cost.t--; else { const k = Object.keys(cost.a).find(x => cost.a[x] > 0); if (!k) break; cost.a[k]--; cost.t--; }
-      lv--;
+    // Explicit permanent level changes and instant summoning-soul reductions
+    // share the persistent instance path. Ordinary temporary level changes retain their original rule.
+    const cd=S.cards[h.id],persistent=perm||op==='modify_unit_soul';
+    const changed=(persistent?permanentHandSoulChange:temporaryHandLevelChange)(h,cd,{delta:a.d,min:a.min,attr:a.attr});
+    // Preserve the established explicit minimum-level marker and event.
+    if(!changed&&(h.lvOv??cd.lv)<=a.min){
+      h.lvOv??=cd.lv;
+      if(persistent&&!h.episodeBack)h.lvPerm=true;
     }
-    else { if (a.attr && cd.at && cd.at !== '무' && cd.at !== '없음') cost.a[cd.at] = (cost.a[cd.at] || 0) + a.d; cost.t += a.d; lv += a.d; }
-    h.costOv = cost; h.lvOv = lv; if (perm) h.lvPerm = true;
+    H.ev({e:'handFx',p:P.i,id:h.id,op});
+    return;
   } else if (a.kill) { if (handRemove(P, h)) P.grave.push(h); }   // 그 칸만 빔
   else if (a.to) { h.id = a.to; delete h.hm; delete h.lvOv; delete h.costOv; }
   H.ev({ e: 'handFx', p: P.i, id: h.id, op });

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>카드 대전 시험판</title>
+<link rel="stylesheet" href="./style.css?v=20261231-state96">
+<script type="importmap">
+{"imports":{"../../engine/game.js":"../../engine/game.js?v=20261229-enchant73","../../engine/effects.js":"../../engine/effects.js?v=20261230-terrain92","../../engine/custom_r2.js":"../../engine/custom_r2.js?v=20261229-check59","../../engine/custom_o2.js":"../../engine/custom_o2.js?v=20261230-spell91","../../engine/custom_p.js":"../../engine/custom_p.js?v=20261227-steal31","../../engine/custom_d.js":"../../engine/custom_d.js?v=20261229-check59","./placement.js":"./placement.js?v=20261226-front2","./drag.js":"./drag.js?v=20261229-enchant76","../ai_levels.js":"../ai_levels.js?v=20261228-soul42","../../engine/custom.js":"../../engine/custom.js?v=20261228-soul42","../../engine/custom_m.js":"../../engine/custom_m.js?v=20261228-soul42","../../engine/custom_i.js":"../../engine/custom_i.js?v=20261230-revenge90","../../engine/custom_c.js":"../../engine/custom_c.js?v=20261229-check59","../../engine/custom_h.js":"../../engine/custom_h.js?v=20261228-souls48","../../engine/skills_o.js":"../../engine/skills_o.js?v=20261229-recover70","../../engine/custom_fs3.js":"../../engine/custom_fs3.js?v=20261228-souls47","../../engine/custom_fu2.js":"../../engine/custom_fu2.js?v=20261228-souls47","../../engine/custom_oe.js":"../../engine/custom_oe.js?v=20261228-souls47","../../engine/custom_u.js":"../../engine/custom_u.js?v=20261228-souls47","../../engine/custom_q2.js":"../../engine/custom_q2.js?v=20261228-souls48","../../engine/custom_fa2.js":"../../engine/custom_fa2.js?v=20261228-souls49","../../engine/custom_r1.js":"../../engine/custom_r1.js?v=20261229-recover70","../../engine/custom_g.js":"../../engine/custom_g.js?v=20261230-spell91","../../engine/custom_j.js":"../../engine/custom_j.js?v=20261230-spell91","../../engine/custom_b.js":"../../engine/custom_b.js?v=20261228-souls49","../../engine/custom_w.js":"../../engine/custom_w.js?v=20261228-souls48","../../engine/custom_a.js":"../../engine/custom_a.js?v=20261228-souls49","../../engine/custom_s3.js":"../../engine/custom_s3.js?v=20261228-souls49","../../engine/aura.js":"../../engine/aura.js?v=20261229-check59","../../engine/custom_fu1.js":"../../engine/custom_fu1.js?v=20261229-recover70","../../engine/custom_q.js":"../../engine/custom_q.js?v=20261229-recover70"}}
+</script>
+<script type="module" src="./preferences.js?v=20261231-state96"></script>
+<script type="module" src="./app.js?v=20261231-state96" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
+</head>
+<body>
+<main class="shell">
+<header class="mast"><span class="mark" aria-hidden="true">◆</span><h1>카드 대전</h1><span class="edition">시험판</span></header>
+<section id="setup" class="panel setup">
+  <div class="setup-head"><h2>새 대전</h2><button id="media-open" type="button" hidden>배경 · 사운드 설정</button></div><p>덱과 상대를 선택하세요.</p>
+  <form id="start-form">
+    <label>내 덱<select id="deck" required disabled></select></label>
+    <label>상대 덱<select id="opponent" required disabled></select></label>
+    <label>난이도<select id="difficulty"><option value="easy">쉬움</option><option value="normal" selected>보통</option><option value="hard">어려움</option></select></label>
+    <button id="start" class="primary" disabled>대전 시작</button>
+  </form>
+  <p id="load-status" role="status">카드 데이터 불러오는 중…</p>
+  <details class="archive-settings" open>
+    <summary>GitHub 대전 기록 자동 저장</summary>
+    <p class="archive-note">공개 저장소에 종료 또는 중단된 기록을 저장합니다. 처음 연결한 토큰은 이 브라우저에 암호화해 보관하여 다음 실행 시 자동으로 연결합니다. 저장 확인 완료 표시가 나온 뒤 새로고침하세요. 해제를 누르면 인증 정보를 삭제합니다.</p>
+    <label for="archive-token">Fine-grained GitHub 토큰</label>
+    <input id="archive-token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…">
+    <div class="archive-buttons"><button id="archive-connect" type="button">GitHub 연결</button><button id="archive-disconnect" type="button">연결 해제</button><button id="archive-retry" type="button">다시 보내기</button></div>
+    <p id="archive-status" role="status"></p>
+    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 만들기</a> · <a id="archive-link" href="https://github.com/arilang007-stack/myfa/tree/chatgpt-engine/gpt/replays" target="_blank" rel="noopener noreferrer">저장 기록</a>
+  </details>
+</section>
+<section id="battle" data-card-size="large" hidden>
+  <div id="status" class="status panel" aria-live="polite"></div>
+  <section id="result" class="panel result" hidden aria-live="polite"></section>
+  <section id="enemy" class="panel side enemy" aria-label="상대 진영"></section>
+  <section id="combat-replay" aria-label="필드 전투 연출" hidden>
+  <div class="replay-header"><div class="replay-message"><h2 id="replay-title" aria-live="polite">전투</h2><p id="replay-info" aria-live="polite"></p></div><div class="replay-controls"><span id="replay-progress" aria-label="연출 진행"></span><button id="replay-speed" type="button">속도 1×</button><button id="skip-replay" type="button">건너뛰기</button></div></div>
+  <div class="replay-visual"><div id="replay-cards"></div><div id="replay-effects" aria-hidden="true"></div></div>
+</section>
+  <section id="mine" class="panel side mine" aria-label="내 진영"></section>
+  <aside id="battle-tools" class="battle-tools"><section id="players-info" class="players-info panel" aria-label="상대와 내 상태" hidden></section><section class="panel card-inspector" aria-label="카드 정보"><p class="inspector-empty">카드를 선택하면 정보가 표시됩니다.</p>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head"><h2 id="detail-title">카드 정보</h2></div>
+  <div id="detail-body"></div><div id="detail-actions" class="actions"></div>
+  <div class="card-dialog-footer"><button id="close-detail" type="button" autofocus>닫기</button></div>
+</dialog>
+</section><section id="hero-panel" class="panel operations"><h2>히어로 능력</h2><div id="heroes"></div></section>
+  <section id="log-panel" class="panel history"><h2>최근 전투 기록</h2><button id="spell-log-open" type="button">상대 마법 기록</button><p id="battle-archive-status" class="archive-note" role="status"></p><ol id="events"></ol></section>
+  
+  <button id="restart" class="secondary">새 대전으로</button></aside>
+  <div id="turn-actions" class="actions turn-dock" aria-label="턴 조작"></div>
+</section>
+<p id="error" class="error" role="alert" hidden></p>
+</main>
+
+<dialog id="card-zoom" aria-labelledby="card-zoom-title">
+  <div class="dialog-head"><h2 id="card-zoom-title">카드 확대</h2></div>
+  <div id="card-zoom-body"></div>
+  <div class="card-dialog-footer"><button id="close-card-zoom" type="button" autofocus>닫기</button></div>
+</dialog>
+
+<dialog id="shadow-picker" aria-labelledby="shadow-picker-title">
+  <div class="dialog-head"><h2 id="shadow-picker-title">섀도우 능력</h2><button id="close-shadow-picker" type="button" autofocus>닫기</button></div>
+  <div id="shadow-picker-body"></div>
+</dialog>
+<dialog id="enchant-picker" aria-labelledby="enchant-picker-title">
+  <div class="dialog-head"><h2 id="enchant-picker-title">인챈트</h2><button id="close-enchant-picker" type="button" autofocus>닫기</button></div>
+  <div id="enchant-picker-body"></div>
+</dialog>
+<dialog id="board-panel" aria-labelledby="board-title">
+  <div class="dialog-head"><h2 id="board-title"></h2><button id="board-close" type="button">닫기</button></div>
+  <div id="board-content"></div>
+</dialog>
+<aside id="state-info" role="region" aria-label="상태 효과" hidden><div id="state-info-list"></div></aside>
+<dialog id="media-dialog" aria-labelledby="media-title">
+  <div class="media-head"><h2 id="media-title">배경 · 사운드 설정</h2><button id="media-close" type="button">닫기</button></div>
+  <div id="board-options" hidden></div>
+  <div class="media-grid">
+    <section><h3>대전 배경</h3>
+      <div id="media-preview"><span>내 전투 필드</span><strong>소울 4　 LP 2</strong></div>
+      <label>배경 밝기 <output id="light-val"></output><input id="media-light" type="range" min="0" max="100"></label>
+      <div id="media-choices" role="group" aria-label="전투 필드 배경 선택"></div>
+      <label>백필드 캐릭터 <select id="media-portrait"></select></label>
+    </section>
+    <section><h3>배경음악</h3>
+      <select id="media-track" aria-label="대전 배경음악"></select>
+      <div class="media-row"><button id="media-listen" type="button">미리 듣기</button><span id="media-now"></span></div>
+      <label>음악 음량 <output id="music-val"></output><input id="media-music" type="range" min="0" max="100"></label>
+      <h3>전투 효과음</h3>
+      <div class="media-row"><label><input type="checkbox" id="media-enable"> 효과음 켜기</label><button id="media-test" type="button">코인 소리 듣기</button></div>
+      <label>효과음 음량 <output id="fx-val"></output><input id="media-fx" type="range" min="0" max="100"></label>
+      <p id="media-feedback" role="status"></p><p id="media-saving" role="status"></p>
+    </section>
+  </div>
+  <div class="media-foot"><button id="media-reset" type="button">기본값</button><button class="primary" id="media-apply" type="button">저장하고 적용</button></div>
+</dialog>
+<dialog id="overview" aria-labelledby="overview-title">
+  <div class="dialog-head"><h2 id="overview-title">카드 배치</h2><button id="overview-close" type="button">닫기</button></div>
+  <div id="map-large"></div>
+  <p class="muted">보라색 테두리 · 인챈트</p>
+  <h3>상대 마법 발동 기록</h3><ol id="spell-list"></ol>
+</dialog>
+</body>
+</html>

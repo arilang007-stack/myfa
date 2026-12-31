@@ -1,3 +1,5 @@
+import { pumpCost } from './pump_cost.js';
+import { addTurnSkill, equipForTurn } from './shadow_helpers.js';
 // Q조: 섀도우·히어로 능력 유닛 직접 코드. shadow[k] = abilities.json의 sh[k], hero = 히어로 능력, skills = x.grantOwn으로 준 기술
 import { legendName } from './series.js';
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
@@ -28,7 +30,7 @@ const discardByLevel = (item, unit, magic) => x => { const c = burnHand(x); if (
 // 장착 아이템 삭제(소각장) 후 아이템 레벨 절반(올림)만큼 영구 공체 증가
 const eatItem = x => { const u = x.self; if (!u.item) return; const id = u.item.id, n = Math.ceil(x.ilv(u) / 2); u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null; x.breakItem(u); up(x, [u], { ap: n, hp: n }, true); };
 // 종족·소속·속성·직업이 아닌, 다른 아군 유닛의 종족/소속을 핸드 유닛1과 같게
-const copyKin = x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = d.race; x.self.affOv = h.affOv ?? d.aff; };
+const copyKin = x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const d = x.card(h); x.self.raceOv = d.race; x.self.affOv = h.affOv ?? d.aff; return true; };
 // 아군 필드 빈공간 2 이상이면 자신 제외 아군 전체: 홀수 레벨 하급강화, 짝수 레벨 하급생명회복 1턴
 const levelStatus = x => { if (x.empty(x.me) < 2) return; for (const u of others(x)) x.status([u], u.lv % 2 ? '하급강화' : '하급생명회복', 1); };
 
@@ -74,7 +76,7 @@ const charm = x => { const k = x.killer; if (!k) return; const h = x.me.hand.fin
 P.U05321 = { shadow: [x => x.grantOwn([x.self], '매혹능력', false)], skills: { 매혹능력: { on_destroy: charm } } };
 // 밴딩어택: AP1 이상 공격시 자신과 종족이 같은 아군 핸드·필드 유닛(자신 제외) AP/HP+1
 const banding = x => { if (x.ap < 1) return; const r = x.d(x.self).race; if (!r || r === '없음') return; x.add(others(x).filter(u => x.d(u).race === r), { ap: 1, hp: 1 }); x.handMod(x.me, d => d.t === 'U' && d.race === r, { ap: 1, hp: 1 }); };
-P.U05322 = { shadow: [x => x.grantOwn([x.self], '밴딩어택', true, Infinity), levelStatus], skills: { 밴딩어택: { on_attack: banding } } };
+P.U05322 = { shadow: [x => x.grantOwn([x.self], '밴딩어택', true, 1), levelStatus], skills: { 밴딩어택: { on_attack: banding } } };
 P.U05323 = { shadow: [copyKin, levelStatus] };
 
 // ---------- 핸드 1 파괴 후 같은 속성의 특정 유닛 소환 ----------
@@ -168,12 +170,12 @@ const soulCross = x => { if (x.ap < 1 || !x.other) return; const c = x.d(x.other
 reg('06396 06398 06400 06402 06404 06406 06408', { on_attack: noop, shadow: [x => x.grantOwn([x.self], '소울크로스')], skills: { 소울크로스: { on_attack: soulCross } } });
 
 // ---------- 공체합에 따라 비용이 늘어나는 섀도우펌핑(1 → 11 이상 2 → 20 이상 3) ----------
-const tierPump = x => { const u = x.self, sum = x.raw(u, 'ap') + x.st(u, 'hp'), more = sum >= 20 ? 2 : sum >= 11 ? 1 : 0; if (x.me.soul.t < more) { x.me.soul.t += 1; return; } x.me.soul.t -= more; x.add([u], { ap: 1, hp: 1 }); };
+const tierPump = x => x.add([x.self], { ap: 1, hp: 1 });
 const firstUnit = (x, f) => x.me.hand.find(h => h && x.card(h).t === 'U' && f(x.card(h), h));
-P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadow: [tierPump] };
+P.U06425 = { on_kill: x => { if (x.other) magicLast(x, x.other.lv <= x.self.lv ? '파이어볼' : '파이어링'); }, shadowCost: pumpCost, shadow: [tierPump] };
 const magicLast = (x, name) => { const F = x.me.field, i = F.findLastIndex(Boolean) + 1, id = x.idOf(name, 'M'); if (id && i < F.length) F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: true, placedTurn: x.turn }; };
-reg('06426 06428 06429 06430', { shadow: [tierPump] });
-P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= x.self.lv); if (h) x.summonAt(h.id, 'last'); }, shadow: [tierPump] };
+reg('06426 06428 06429 06430', { shadowCost: pumpCost, shadow: [tierPump] });
+P.U06427 = { on_kill: x => { const h = firstUnit(x, d => d.lv <= x.self.lv); if (h) x.summonAt(h.id, 'last'); }, shadowCost: pumpCost, shadow: [tierPump] };
 P.U06439 = { on_kill: x => { const i = x.foe.hand.findIndex(h => h && x.card(h).t === 'U'); if (i >= 0) { x.foe.grave.push(x.foe.hand[i]); x.foe.hand[i] = null; } }, shadow: [x => x.add([x.self], { ap: 2, hp: 2 })] };
 P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 
@@ -181,7 +183,7 @@ P.U06471 = { shadow: [x => x.add([x.self], { ap: 2 })] };
 const AFF = { 전설의반지: 'hp', 전설의검: 'hp', 전설의방패: 'ap', 전설의갑옷: 'hp', 전설의왕관: 'ap', 전설의신발: 'dp', 전설의목걸이: 'ap' };
 P.U01718 = { on_attack: x => { const n = legendName(x); if (x.ap < 1 || !n) return; const id = x.idOf(n, 'I'); if (id) x.equip(x.self, id); } };
 P.U06472 = {
-  on_attack: x => { const name = legendName(x); if (x.ap < 1 || !name) return; const s = AFF[name], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; if (u.item) u.mods = u.mods.filter(m => m.src !== u.item.id); x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); },
+  on_attack: x => { const name = legendName(x); if (x.ap < 1 || !name) return; const s = AFF[name], id = x.idOf(name, 'I'); if (!id) return; const u = x.self; x.afterAttack(() => { if (!x.live(u)) return; x.equip(u, id); u.mods.push({ s, d: 1, until: 'equip', src: id }); }); },
   shadow: [x => { const n = x.B.every(u => u.lv <= x.self.lv) ? 2 : 1; x.add([x.self], { ap: n, hp: n }); }],
 };
 
@@ -229,7 +231,7 @@ P.U06834 = { on_destroy: x => { const k = x.killer; if (!k) return; const sh = x
 const upkeepOfU = (x, u) => (x.card(u.card).up || 0) + (u.upd || 0) - (u.handUp || 0);
 P.U07280 = {
   on_kill: x => { const u = x.self; if (upkeepOfU(x, u) <= 0) return; const k = soulOf(x, u), a = at(x, u); k.a[a] = (k.a[a] || 0) + 1; k.t = Math.max(k.t, Object.values(k.a).reduce((n, v) => n + v, 0)); u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) - 1; x.make('악마의분노', 'last', 1); },
-  shadow: [x => { const u = x.self, a = at(x, u), k = soulOf(x, u), c = k.a[a] > 0 ? a : Object.keys(k.a).find(c => k.a[c] > 0); const m = x.me.field.find(m => m && m.kind === 'M' && x.card(m.card).at === '불'); if (!c || !m) return; const n = Math.floor((x.card(m.card).lv || 0) / 2); x.kill([m]); k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; if (n) up(x, [u], all3(n), true); }],
+  shadow: [x => { const u = x.self, a = at(x, u), k = soulOf(x, u), c = k.a[a] > 0 ? a : Object.keys(k.a).find(c => k.a[c] > 0); const m = x.me.field.find(m => m && m.kind === 'M' && x.card(m.card).at === '불'); if (!c || !m) return; const n = Math.floor((m.lv ?? x.card(m.card).lv ?? 0) / 2); x.kill([m]); k.a[c]--; u.soulOv = k; delete u.neutralAdd; u.upd = (u.upd || 0) + 1; if (n) up(x, [u], { ap: n, hp: n }, true); }],
 };
 P.U07283 = {
   on_kill: x => { const d = Math.min(3, Math.floor(x.st(x.self, 'ap') / 3)); if (d <= 0) return; x.add([x.self], { ap: -d }); if (!x.fx) return; let n = d; for (const u of x.B.filter(u => u.slot > x.fx.foeSlot)) { if (n <= 0) break; x.add([u], { ap: -n, hp: -n }); n--; } },
@@ -243,11 +245,11 @@ P.U07301 = {
 };
 
 // ---------- 운명의끈·강한증오(방어기술 추가 부여) ----------
-reg('07306 07307 07308 07309 07310 07311 07312 07507 07508 07509 07510 07511 07512 07513', { shadow: [x => x.addOwn([x.self], '운명의끈')], skills: { 운명의끈: { on_destroy: x => { const k = x.killer; if (k && (x.d(k).dp || 0) >= 60) x.kill([k]); } } } });
+reg('07306 07307 07308 07309 07310 07311 07312 07507 07508 07509 07510 07511 07512 07513', { shadow: [x => addTurnSkill(x, '운명의끈')], skills: { 운명의끈: { on_destroy: x => { const k = x.killer; if (k && (x.d(k).dp || 0) >= 60) x.kill([k]); } } } });
 reg('07338 07340 07342', { shadow: [x => x.addOwn([x.self], '강한증오')], skills: { 강한증오: { on_destroy: x => x.add(x.B, { ap: -1, hp: -1 }) } } });
 
 // ---------- 아이템 장착 + 유지비1 ----------
-const equipUp = name => x => { const u = x.self; if (u.item) return; x.equip(u, x.idOf(name, 'I')); if (u.item) u.upd = (u.upd || 0) + 1; };
+const equipUp = name => x => equipForTurn(x, x.idOf(name, 'I'));
 for (const [id, name] of [['07347', '눈물꽃'], ['07349', '무도회가면'], ['07350', '미라쥐젬'], ['07351', '미라쥐젬']]) reg(id, { shadow: [equipUp(name)] });
 
 // ---------- 디아이비 ----------
@@ -259,7 +261,7 @@ const soulingCost = x => { const u = x.self, odd = (x.me.deck.length % 10) % 2 =
 reg('07361 07362 07363 07364 07365 07366 07367', { on_soul_cost: soulingCost, shadow: [x => { if (upkeepOfU(x, x.self) > 1) x.self.upd = (x.self.upd || 0) - 1; }, x => { const u = x.B.find(u => u.st?.length); if (u) clearStatus(u); }] });
 
 // ---------- 섀도우오라(투지) ----------
-const fight = x => { const u = others(x).find(u => !u.acted && (x.d(u).dp || 0) < 60); if (u) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
+const fight = x => { const u = others(x).find(u => !u.acted && !x.stun(u)); if (u && (x.d(u).dp || 0) < 60) x.add([u], (x.d(u).dp || 0) < 40 ? { ap: 1, hp: 2 } : { ap: 2, hp: 1 }); };
 reg('07368 07370 07371 07372 07374', { shadow: [fight] });
 P.U07373 = { on_damaged: x => { const n = x.fx?.hpDmg || 0; if (n) x.add([x.self], { ap: n }); }, shadow: [fight] };
 
@@ -282,7 +284,7 @@ const purge = u => { if (!u?.st?.some(s => s.name !== '데스')) return; u.st = 
 P.U07704 = {
   on_attack: x => { const o = x.other; if (!o) return; x.fx.bonus += 2 * (o.st?.length || 0); purge(o); if (!o.st?.length) { x.status([o], '데스', 3); x.status([o], '중급블라인드', 3); } },
   on_destroy: x => { const k = x.killer; if (!k) return; purge(k); x.status([k], '고갈', 2); },
-  shadow: [x => { if (x.attacking()) return; const n = x.mu(x.foe), L = x.me.field; const at3 = (c, v) => x.add(L.slice(0, c).filter(u => u && u.kind === 'U'), { hp: v }); if (n <= 0) at3(3, 2); else if (n === 1) at3(2, 1); else at3(1, 1); }],
+  shadow: [x => { if (x.attacking()) return; const n = x.mu(x.foe); const at3 = (c, v) => x.add(x.A.slice(0, c), { hp: v }); if (n <= 0) at3(3, 2); else if (n === 1) at3(2, 1); else at3(1, 1); }],
 };
 
 
@@ -328,14 +330,14 @@ P.U07979 = {
 const consume = x => { const o = x.other; if (o && o.lv <= 2) { const n = o.base?.hp || 0; if (n) x.add([x.self], { hp: n }); } };
 const named = (x, name) => others(x).find(u => x.d(u).n === name);
 const consumeWith = f => ({ on_kill: consume, shadow: [f] });
-const sacrifice = (names, f) => x => { for (let i = 0; i < names.length; i++) { const u = named(x, names[i]); if (u) { x.kill([u]); f(x, i); return; } } };
+const sacrifice = (names, f) => x => { for (let i = 0; i < names.length; i++) { const u = named(x, names[i]); if (u) { x.kill([u]); f(x, i, u); return; } } };
 const sacrificeAll = (names, f) => x => { const L = names.map(n => n === x.d(x.self).n ? x.self : named(x, n)); if (L.every(Boolean)) { x.kill(L); f(x); } };
 P.U08022 = consumeWith(sacrifice(['희생자', '제물탐색자'], (x, i) => up(x, [x.self], { ap: i + 1, hp: i + 1 }, true)));
 P.U08023 = consumeWith(sacrifice(['퍼밀리어버드', '아너위치'], (x, i) => x.make('블루플레임', 'last', i + 1)));
 P.U08024 = consumeWith(sacrifice(['호수의주인', '루레이웨'], (x, i) => { if (i) x.status(x.B, '질식', 2); else { const L = x.B.filter(u => x.skill(u) !== '일반공격').slice(0, 2); x.add(L, { ap: -2 }); x.grant(L, '일반공격'); } }));
 P.U08025 = consumeWith(sacrificeAll(['도토리투척병', '레이지휩'], x => x.make('로케카에삭', 'last')));
 P.U08026 = consumeWith(sacrificeAll(['파소에아처', '파소에가디언', '철갑룡'], x => x.summonAt('U08029', 'last')));
-P.U08028 = consumeWith(x => { if (!x.me.hand.some(h => !h)) return; sacrifice(['매지컬아처', '피어스발탄'], (x, i) => x.addHand(x.me, i ? x.cardAt('U08028', 3, false) : { id: 'U08028', k: x.S.uid++, made: true }))(x); });
+P.U08028 = consumeWith(x => { if (!x.me.hand.some(h => !h)) return; sacrifice(['매지컬아처', '피어스발탄'], (x, i, victim) => victim.dead && x.addHand(x.me, i ? x.cardAt('U08028', 3, false) : { id: 'U08028', k: x.S.uid++, made: true }))(x); });
 
 // ---------- 속성 유소울 → 유지비 쉬프트 ----------
 reg('08081 08082 08083 08084 08085 08086 08087', { shadow: [shiftUpkeep] });
@@ -377,7 +379,7 @@ reg('08403 08404 08405 08406 08407 08408 08409', {
 P.U08417 = {
   on_attack: x => { if (x.ap < 1) return; const u = x.A.find(u => u.slot > x.self.slot && !u.acted), n = x.hand(x.me).filter(d => d.t === 'M').length; if (u && n) { x.add([u], { ap: n, hp: n }); if (x.other) x.add([x.other], { ap: n }); } },   // 원작은 상대 AP도 같은 수만큼 오름
   on_destroy: x => { const id = x.idOf('메테오리턴', 'M'); if (!id) return; x.burn(x.me, d => d.n === '메테오리턴', x.me.grave.length); if (x.me.hand.some(h => !h)) x.addHand(x.me, { id, k: x.S.uid++, made: true }); },
-  shadow: [x => { copyKin(x); x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); }],
+  shadow: [x => { if (copyKin(x)) x.add([x.self], { ap: 1, hp: 1 }); }],
 };
 const VICE = ['바이스캐논', '바이스스피어', '바이스플뤼겔', '바이스베리어'];
 const isVice = (x, u) => u.item && VICE.includes(x.S.cards[u.item.id].n);

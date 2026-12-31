@@ -1,3 +1,5 @@
+import { temporaryHandDiscount, permanentHandSoulChange, temporaryHandLevelChange } from './hand.js';
+import { pumpCost } from './pump_cost.js';
 // K조 유닛 직접 코드. 형식은 engine/custom_u.js 와 같음(x = effects.js unitCustom 도우미).
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
 const sum = a => a.reduce((n, v) => n + v, 0);
@@ -17,8 +19,8 @@ const upkeepToColor = (x, u) => { if (upkeep(x, u) > 0 && neutralToColor(x, u)) 
 const colorToUpkeep = (x, u) => { const k = soulOf(x, u), at = attr(x, u), c = k.a[at] > 0 ? at : Object.keys(k.a).find(c => k.a[c] > 0); if (!c) return; k.a[c]--; setSoul(u, k); u.upd = (u.upd || 0) + 1; };
 
 // 핸드 카드 소환 소울 1 감소(무소울부터, 최소 1). 올린 뒤 1턴 지나면 원래대로(12-10 확정)
-const cheaper = (x, h) => { const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, cost = { a: { ...(c0.a || {}) }, t: c0.t }, lv = h.lvOv ?? (d.lv || 0); if (lv <= 1) return; if (cost.t > colored(cost)) cost.t--; else { const k = Object.keys(cost.a).find(k => cost.a[k] > 0); if (!k) return; cost.a[k]--; cost.t--; } h.costOv = cost; h.lvOv = lv - 1; };
-const dearer = (x, h, perm) => { const d = x.card(h), c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }; h.costOv = { a: { ...(c0.a || {}) }, t: c0.t + 1 }; h.lvOv = (h.lvOv ?? (d.lv || 0)) + 1; if (perm) h.lvPerm = true; };
+const cheaper = (x,h) => temporaryHandDiscount(h,x.card(h));
+const dearer = (x,h,perm) => (perm?permanentHandSoulChange:temporaryHandLevelChange)(h,x.card(h),{delta:1});
 const hLv = (x, h) => h.lvOv ?? (x.card(h).lv || 0);
 const hand = P => P.hand.filter(Boolean);
 const newCard = (x, id) => ({ id, k: x.S.uid++, made: true });
@@ -204,9 +206,7 @@ export default {
     if (x.ap < 1) return;
     for (const h of hand(x.me)) {
       const d = x.card(h); if (d.t === 'L') continue;
-      const c0 = h.costOv || d.cost || { a: {}, t: d.lv || 0 }, k = Object.keys(c0.a || {}).find(k => c0.a[k] > 0);
-      if (!k || c0.t <= 1) continue;
-      h.costOv = { a: { ...c0.a, [k]: c0.a[k] - 1 }, t: c0.t - 1 }; h.lvOv = hLv(x, h) - 1; return;
+      if (permanentHandSoulChange(h,d,{coloredOnly:true})) return;
     }
   } },
   U03194: {
@@ -309,6 +309,7 @@ export default {
   U06488: { on_kill: x => { x.self.upd = (x.self.upd || 0) + 1; x.me.life += 1; } },
   U06505: { on_defend: x => { x.fx.reduce += Math.floor(new Set(x.me.back.map(c => x.card(c).at).filter(a => COLORS.includes(a))).size / 2); } },
   U06513: {
+    shadowCost: pumpCost,
     on_defend: x => { if (x.other) x.other.sealed = x.other.sealed === 'perm' ? 'perm' : 'turn'; },
     on_summon: x => {
       const at = attr(x, x.self), h = hand(x.me).find(h => x.card(h).t === 'U' && x.card(h).at === at && hLv(x, h) <= x.self.lv);
@@ -441,7 +442,7 @@ export default {
     on_attack: x => {
       const u = x.self, n = x.burn(x.me, d => d.t === 'I', 999);
       if (u.item) return;
-      x.equip(u, 'I01727');
+      x.equipNow(u, 'I01727');
       if (u.item && n) u.mods.push({ s: 'ap', d: n, until: 'equip', src: 'I01727' }, { s: 'hp', d: n, until: 'equip', src: 'I01727' });
     },
   },

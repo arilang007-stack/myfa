@@ -394,7 +394,7 @@ Object.assign(P_, {
     for (const c of [...H].reverse()) { const u = put(x, c); if (u) { x.me.hand[x.me.hand.indexOf(c)] = null; x.grant([u], '자폭공격'); } } },
   M01817: x => { const n = hcards(x.me).length, lv = x.srcLv(), L = hcards(x.me).filter(c => (isT(x, c, 'M') || isT(x, c, 'E')) && x.card(c).at === '물' && lvOf(x, c) <= n);
     for (const c of L) if (lvOf(x, c) !== lv) relv(x, c, lv); if (lv > 1 && L.length === lv) regenHand(x, lv - 1); },
-  M01823: x => { const c = x.me.hand[0]; if (!c) return; const n = ys(x, c);
+  M01823: x => { const c = x.me.hand[0]; if (!c) return; const n = (isT(x,c,'U') ? x.handColored(c) : ys(x,c));
     if (['린', '자크더애로우', '작은성주', '성주의아들'].includes(x.card(c).n)) { turn(x, c, nid(x, '성문열쇠', 'I')); for (const u of x.B) x.dmg([u], u.lv + (u.lv <= 2 ? 1 : u.lv <= 4 ? 2 : 0), ['dp', 'hp']); }
     else { toss(x, x.me, c); for (const u of x.B.slice(0, n)) x.dmg([u], u.lv, ['dp', 'hp']); } },
   M01825: x => { const a = x.A.find(u => x.d(u).aff === '노블'); if (!a) return; const e = x.B.find(u => x.up(u) > x.up(a)); if (!e) return; const n = swapU(x, e, nid(x, '농민', 'U')); if (n && n !== e && a.kills) x.status([n], '하급분노', a.kills); },
@@ -460,7 +460,7 @@ Object.assign(P_, {
     if (m) { const id = m.card.id; x.kill([m]); turn(x, c, id, true); } else { const a = x.A.find(u => x.d(u).aff === '드루이드'); if (!a) return; const old = a.card, i = x.me.hand.indexOf(c), n = swapU(x, a, c.id); if (n && n !== a) { n.card = c; n.lv = lvOf(x, c); x.me.hand[i] = old; } } },
   M02017: x => { const a = x.A.find(u => ['트윙클', '빛바람용병단'].includes(x.d(u).aff)); if (!a) return; const ap = x.st(a, 'ap'), m = x.magics(x.foe)[0];
     if (m && m.lv <= ap) { const n = x.nlen(x.card(m.card)) + ap; m.acted = true; x.toBack([m]); x.pool(x.B.slice(0, 2), n, ['dp', 'hp']); } else if (x.srcLv() > 1) regenHand(x, 1); },
-  M02026: x => { let n = 0; for (const P of [x.me, x.foe]) for (const c of hcards(P)) if (!isT(x, c, 'L') && ys(x, c) === 0) { toss(x, P, c); n++; } if (!n && x.srcLv() > 1) regenHand(x, x.srcLv() - 1); },
+  M02026: x => { let n = 0; for (const P of [x.me, x.foe]) for (const c of hcards(P)) if (!isT(x, c, 'L') && (isT(x,c,'U') ? x.handColored(c) : ys(x,c)) === 0) { toss(x, P, c); n++; } if (!n && x.srcLv() > 1) regenHand(x, x.srcLv() - 1); },
   M02032: x => { const t = [...x.foe.field].reverse().find(Boolean); if (!t) return; const n = ms(x, t.card); if (n > x.mu(x.me)) return; if (t.kind === 'U') x.status([t], '행동불능', 1); else t.acted = true; x.me.soul.t -= n; const k = costOf(x, x.src).t + n, lv = x.srcLv() + n; x.addHand(x.foe, mk(x, self(x), { lv, cost: { a: {}, t: k } })); },
   M02046: x => { if (!x.only(d => d.race === '데몬')) return; const e = x.B[0], L = x.me.back.find(l => x.card(l).n.includes('지옥')); if (!e || !L || !gone(x, e)) return; x.dropLands(x.me, l => l === L, 1); born(x, '리틀데빌', 'last'); give(x, '지하감옥'); },
   M02054: x => { const c = hcards(x.me).find(c => isT(x, c, 'E') && x.card(c).at === '숲'); if (!c) return; const lv = lvOf(x, c); toss(x, x.me, c); const id = nid(x, '푸른초원', 'L'); for (const P of [x.me, x.foe]) for (const h of hcards(P)) if (!isT(x, h, 'L') && lvOf(x, h) === lv) turn(x, h, id); },

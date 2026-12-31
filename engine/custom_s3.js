@@ -137,7 +137,7 @@ P.M01832 = {
 const illusionDef = { on_defend: x => { const u = x.self; if (!x.live(u)) return; const Q = x.me; Q.field[u.slot] = null; u.dead = true; if (u.item) { Q.grave.push(u.item); x.S.log.push({ e: 'itemGone', p: Q.i, id: u.item.id }); } x.S.log.push({ e: 'destroy', p: Q.i, slot: u.slot, id: u.card.id, why: 'removed' }); } };
 const ILL = '일루젼디펜스';
 // 환영
-P.M01840 = { activated: x => { const c = hu(x, x.me)[0]; if (!c) return; const k = c.costOv || x.card(c).cost || { a: {}, t: 0 }; if (k.t - sum(Object.values(k.a || {})) !== (x.me.soul.a.물 || 0)) return;
+P.M01840 = { activated: x => { const c = hu(x, x.me)[0]; if (!c) return; if (x.handNeutral(c) !== (x.me.soul.a.물 || 0)) return;
   x.grantOwn(spawned(x.me, () => x.summonAt(c.id, 'next')), ILL, false, Infinity); }, skills: { [ILL]: illusionDef } };
 // 소울추출
 P.M02029 = { activated: x => { if (x.A.length >= x.B.length) return; const u = x.A.findLast(u => !u.item); if (!u) return; x.grantOwn(spawned(x.me, () => x.summonAt(u.card.id, 'last')), ILL, false, Infinity); }, skills: { [ILL]: illusionDef } };

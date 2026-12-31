@@ -19,25 +19,31 @@ put(['U05231'], 1, x => { const u = x.A.find(u => u !== x.self && !u.st?.length)
 STATES.U05231 = { 미스틱: { start: x => { const n = Math.floor(x.turn / 10) % 10; if (n) x.add([x.self], { ap: n, dp: n, hp: n }); if (x.turn % 10) x.rate?.((x.turn % 10) * 0.05); } } };
 // 금욕: 다음 턴부터 발동
 export const abstain = x => later(x.self, '금욕', 1);
-// 아우에디케: 남은 무소울 0·1이면 자신 AP/HP+1(1이면 다른 아군 1도), 2 이상이면 +2씩
-put(['U06670'], 0, x => { const n = x.me.soul.t, v = n >= 2 ? 2 : 1, o = x.A.find(u => u !== x.self); x.me.soul.t = 0; x.add([x.self], { ap: v, hp: v }); if (n && o) x.add([o], { ap: v, hp: v }); });
-// 벨로로폰 계열: AP = (양쪽 필드 카드 번호 합 % 5) + 3 으로 영구
+// 아우에디케: 기본 비용을 제외한 소각량으로 강화 범위를 정한다
+put(['U06670'], 0, x => {
+  const n = x.me.soul.t;
+  if (n < 1) return;
+  x.me.soul.t = 0;
+  const v = n >= 3 ? 2 : 1, other = x.A.find(u => u !== x.self);
+  x.add(n >= 2 && other ? [x.self, other] : [x.self], { ap: v, hp: v });
+});
+// 재현 가능한 난수로 AP를 3~7 중 하나로 정한다.
 export const luckyAp = x => {
-  const no = P => P.field.reduce((n, u) => n + (u ? 'LUIME'.indexOf(u.card.id[0]) * 100000 + (+String(u.card.id).slice(1) || 0) : 0), 0);
-  const v = (no(x.me) + no(x.foe)) % 5 + 3, u = x.self; x.addT([u], { ap: v - x.raw(u, 'ap') }, 'permanent');
+  const u = x.self, v = 3 + x.S.rng.int(5);
+  x.addT([u], { ap: v - x.raw(u, 'ap') }, 'permanent');
 };
 // 깨어난중재자: LP 2 이상이면 LP를 먼저 내고, 핸드 1번 칸이 비었을 때만 생성
 put(['U06903'], 0, x => { if ((x.me.lp || 0) < 2) return; x.me.lp -= 2; if (!x.me.hand[0]) x.setHand(x.me, 0, { id: 'M02351', k: x.S.uid++, made: true }); });
 // 샤일루어비스: 자신을 포함해 앞에서부터, 다음 턴부터 발동
 put(['U07279'], 0, x => { const u = x.A.find(u => !x.has(u, '부활의그림자')); if (u) later(u, '부활의그림자', 4); });
-// 여왕엘류이드 환상: 바꿀 핸드 카드가 없어도 망각은 건다
+// 여왕엘류이드 환상: 핸드 교체에 성공한 경우에만 망각을 건다
 const mirage = x => {
-  const id = 'U05934', i = x.me.hand.findIndex(h => h && h.id !== id); if (i >= 0) x.setHand(x.me, i, { id, k: x.S.uid++, made: true });
+  const id = 'U05934', i = x.me.hand.findIndex(h => h && h.id !== id); if (i < 0) return; x.setHand(x.me, i, { id, k: x.S.uid++, made: true });
   const t = x.B.find(u => !(u.st || []).some(s => s.name === '중급망각')); if (t) x.status([t], '중급망각', 3);
 };
 put(['U07281', 'U08174'], 1, mirage);
-// 바이스콜: 레벨 1~4인 첫 핸드 카드를 레벨별 바이스 유닛으로
-put(['U08603'], 0, x => { const i = x.me.hand.findIndex(h => h && [1, 2, 3, 4].includes(h.lvOv ?? x.hd(h).lv)); if (i < 0) return; const h = x.me.hand[i]; x.setHand(x.me, i, { id: 'U0' + (8603 + (h.lvOv ?? x.hd(h).lv)), k: x.S.uid++, made: true }); });
+// 바이스콜: 첫 핸드 카드가 레벨 1~4일 때만 교체
+put(['U08603'], 0, x => { const i = x.me.hand.findIndex(Boolean); if (i < 0) return; const h = x.me.hand[i]; if (![1, 2, 3, 4].includes(h.lvOv ?? x.hd(h).lv)) return; x.setHand(x.me, i, { id: 'U0' + (8603 + (h.lvOv ?? x.hd(h).lv)), k: x.S.uid++, made: true }); });
 // 아제르사크스: AP/HP만 영구 -1(DP는 그대로), 필드 빈칸이 있고 HP 2 이상일 때. 복사본은 바로 뒤, 연합공격, 섀도우 없음
 put(['U06716'], 0, x => {
   const u = x.self; if (x.raw(u, 'hp') <= 1 || x.empty(x.me) < 1) return; x.addT([u], { ap: -1, hp: -1 }, 'permanent');
@@ -62,21 +68,21 @@ put(['U08486', 'U07754'], 0, x => {
   const lv = Math.min(9, n), c = x.summonAt(x.self.card.id, 'last'), u = c && c.kind === 'U' ? c : x.A.at(-1); if (!u || u === x.self) return;
   x.addT([u], { ap: n - x.raw(u, 'ap'), hp: n - x.raw(u, 'hp') }, 'permanent'); u.lv = lv; u.soulOv = { a: {}, t: lv }; u.upd = lv - (x.d(u).up || 0); u.upNcs = true;
 });
-// 핸드 첫 유닛의 장착계열별 오오라(만능이면 중급강화) 4턴. 이미 오오라나 중급강화가 있으면 안 됨
+// 핸드 첫 유닛의 장착계열별 오오라(만능이면 중급강화) 4턴. 상태 중첩과 갱신은 공통 처리
 const aura4 = x => {
-  const u = x.self; if (['장비오오라', '마법오오라', '야수오오라', '중급강화'].some(n => x.has(u, n))) return;
+  const u = x.self;
   const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return; const e = x.hd(h).eq || [];
   if (e.includes('만능') || e.length >= 3) x.status([u], '중급강화', 4); else if (e[0]) x.status([u], e[0] + '오오라', 4);
 };
 // 데우스마키나: 자신이 사라지기 전에 빈칸을 셈. 빈칸 수만큼만 적 소각장 최고 레벨 유닛을 데려옴
 put(['U08395'], 0, x => {
-  const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
+  const lv = c => c.lvOv ?? x.card(c).lv ?? 0, room = x.empty(x.me), L = x.foe.grave.filter(c => x.card(c).t === 'U').reverse().sort((a, b) => lv(b) - lv(a)).slice(0, Math.min(2, room)); x.kill([x.self]);
   for (const c of L) if (x.summonAt(c.id, 'next', { card: c })) x.foe.grave.splice(x.foe.grave.indexOf(c), 1);
 });
-// 포비든 계열: 핸드 맨 앞 카드의 속성에 따라 정해진 카드로(무속성이면 그대로), 자신의 섀도우는 모두 사라짐
+// 포비든 계열: 속성이 대응하는 첫 핸드 카드를 교체, 자신의 섀도우는 모두 사라짐
 const BYAT = { 암흑: ['M00325', 2], 불: ['M00678', 2], 물: ['M02512', 3], 숲: ['사령관의부재', 2], 금속: ['M00221', 2], 대지: ['리절렉션', 3], 빛: ['M01369', 1] };
 const byAttr = x => {
-  const j = x.me.hand.findIndex(Boolean); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;
+  const j = x.me.hand.findIndex(h => h && BYAT[h.atOv || x.card(h).at]); if (j < 0) return; const h = x.me.hand[j], at = h.atOv || x.card(h).at, r = BYAT[at]; if (!r) return;
   const id = /^M\d/.test(r[0]) ? r[0] : x.idOf(r[0], 'M'), c = x.cardAt(id, r[1], true); Object.assign(c, { lvPerm: true, atOv: at, costOv: { a: {}, t: r[1] } }); x.setHand(x.me, j, c);
   x.self.shGone = [0, 1, 2];
 };
@@ -86,3 +92,15 @@ put('06245 06246 06247 06248 06249 06250 06251 08352 08353 08354 08355 08356 083
 put('06828 06829 06830 06831 06832 06833 06834'.split(' ').map(n => 'U' + n), 0, luckyAp);
 put('07675 07676 07677 07678 07679 07680 07681'.split(' ').map(n => 'U' + n), 1, aura4);
 put('07422 07423 07424 07425 07426 07427 07428'.split(' ').map(n => 'U' + n), 0, byAttr);
+
+// 두 번째 섀도우만 장착자에게 적용한다.
+put(['U05206'], 1, x => x.add(x.A.filter(u => u.item), { ap: 1, hp: 1 }));
+
+put(['U05207'], 1, x => {
+  const u = x.A.find(v => v !== x.self);
+  if (u) x.coin([u], 1);
+});
+put(['U05214'], 1, x => {
+  const u = x.A.find(v => v !== x.self);
+  if (u) u.mods.push({ s: 'rate', d: 0.1, until: 'turn', src: x.self.card.id });
+});

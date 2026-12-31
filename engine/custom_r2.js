@@ -35,7 +35,7 @@ const mutate = (x, u, turns, keepItem) => {
   const worn = item ? u.mods.filter(m => m.until === 'equip' || m.src === item.id) : [], rate = u.rate;
   x.status([u], '변이', turns);
   const n = F[slot];
-  if (item && n) { n.item = item; if (n !== u) { n.mods.push(...worn); if (rate) n.rate = rate; } const s = n.st?.find(s => s.name === '변이'); if (s) s.keepItem = true; }
+  if (item && n) { n.item = item; if (n !== u) { n.mods.push(...worn); } const s = n.st?.find(s => s.name === '변이'); if (s) s.keepItem = true; }
   return n;
 };
 // 필드 카드를 side 편 필드의 맨 뒤/맨 앞으로. 자리가 없으면 false
@@ -180,18 +180,25 @@ M.M01377 = x => {
 M.M01475 = x => { const c = hu(x, x.me)[0]; if (!c) return; const s = skillOfCard(c); for (const u of x.A.filter(u => x.skill(u) === '일반공격')) putSkill(u, s); };
 // 소울리버스: 유소울/NCS소울 ↔ 유지비
 M.M01434 = x => {
-  const skip = (d, level) => d.t === 'U' && !colorAt(d.at) && level <= 2;
-  for (const u of [...x.A, ...x.B]) {
-    if (skip(x.d(u), u.lv)) continue;
-    const k = soulOf(x, u), c = colored(k), up = x.up(u), at = x.d(u).at;
-    u.soulOv = { a: up && colorAt(at) ? { [at]: up } : {}, t: Math.max(0, k.t - c) + up };
-    u.upd = (u.upd || 0) + c - up; delete u.soulBack;
+  const skip=(d,lv)=>d.t==='U'&&!colorAt(d.at)&&lv<=2;
+  // Swap the two portions, keeping the total and the level unchanged.
+  const cost=(d,t,up)=>({a:up&&colorAt(d.at)?{[d.at]:up}:{},t});
+  for(const u of [...x.A,...x.B]){
+    const d=x.d(u);
+    if(skip(d,u.lv))continue;
+    const up=x.up(u);
+    u.soulOv=cost(d,u.lv,up);
+    u.upd=(u.upd||0)+x.colored(u)-up;
+    delete u.soulBack;delete u.neutralAdd;
+    u.upNcs=true;
   }
-  for (const P of [x.me, x.foe]) for (const h of HC(P)) {
-    const d = cd(x, h); if (d.t === 'L' || skip(d, lv(x, h))) continue;
-    const k = costOf(x, h), c = colored(k), up = Math.max(0, (d.up || 0) + (h.hup || 0));
-    h.costOv = { a: up && colorAt(d.at) ? { [d.at]: up } : {}, t: Math.max(0, k.t - c) + up };
-    h.hup = (h.hup || 0) + c - up;
+  for(const P of [x.me,x.foe])for(const h of HC(P)){
+    const d=cd(x,h);
+    if(d.t==='L'||skip(d,lv(x,h)))continue;
+    const k=costOf(x,h),t=k.t+(h.costAdd||0);
+    const up=d.t==='U'?x.handUp(h):Math.max(0,t-colored(k));
+    if(d.t==='U')h.hup=(h.hup||0)+x.handColored(h)-up;
+    h.costOv=cost(d,t,up);delete h.costAdd;
   }
 };
 // 마법물약제작
@@ -488,12 +495,12 @@ M.M03190 = x => {
   const u = x.A.find(v => v.lv >= 2); if (!u) return;
   const kinds = new Set(x.me.back.flatMap(L => Object.entries(x.prod(L).a || {}).filter(([, v]) => v > 0).map(([k]) => k)));
   if (kinds.size <= 1) {
-    const at = x.d(u).at, id = token(x, 'T_SERPENTN_' + at, { n: '시서펜트N', at, lv: 8, st: '8 / 0 / 9', coin: '+C3 / +C2 / 0', eq: ['야수'], cost: { a: colorAt(at) ? { [at]: 4 } : {}, t: 8 }, img: 'M03190' });
+    const at = x.d(u).at, id = token(x, 'T_SERPENTN_' + at, { n: '시서펜트N', at, lv: 8, st: '8 / 0 / 9', coin: '+C3 / +C2 / 0', eq: ['야수'], cost: { a: colorAt(at) ? { [at]: 4 } : {}, t: 8 }, img: 'U00089' });
     x.morphTo(u, id);
     for (const e of x.B.slice(0, 2)) {
       const big = e.lv >= 3 && e.lv <= 5; if (!(e.lv <= 2 || big)) continue;
-      const s = big ? token(x, 'T_SKEL', { n: '스켈톤', at: '암흑', race: '스켈톤', lv: 3, st: '3 / 1 / 3', coin: '+C4 / 0 / 0', cost: { a: { 암흑: 2 }, t: 3 } })
-        : token(x, 'T_SKELN', { n: '스켈톤N', at: '암흑', race: '스켈톤', lv: 2, st: '0 / 1 / 5', coin: '+2C3 / 0 / -C3', cost: { a: { 암흑: 2 }, t: 2 } });
+      const s = big ? token(x, 'T_SKEL', { n: '스켈톤', at: '암흑', race: '스켈톤', lv: 3, st: '3 / 1 / 3', coin: '+C4 / 0 / 0', cost: { a: { 암흑: 2 }, t: 3 }, img: 'U00005' })
+        : token(x, 'T_SKELN', { n: '스켈톤N', at: '암흑', race: '스켈톤', lv: 2, st: '0 / 1 / 5', coin: '+2C3 / 0 / -C3', cost: { a: { 암흑: 2 }, t: 2 }, img: 'U04359' });
       x.morphTo(e, s);
     }
   }

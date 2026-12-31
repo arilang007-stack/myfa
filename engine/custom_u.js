@@ -16,7 +16,15 @@ const legacy = x => {
 };
 
 const bloodBomb = x => { const i = x.me.hand.findIndex(Boolean); if (i >= 0) { x.me.grave.push(x.me.hand[i]); x.me.hand[i] = null; } if (x.killer) x.kill([x.killer]); };
-const soulBlessing = x => { const k = x.killer; if (!k) return; for (const [at, n] of Object.entries(x.card(k.card).cost?.a || {})) { x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + n; x.me.nextSoul.t += n; } };
+// 솔블러싱은 NCS까지 총량으로 받되, 실제 속성만 해당 소울에 더한다.
+const soulBlessing = x => {
+  const k = x.killer;
+  if (!k) return;
+  x.me.nextSoul.t += x.colored(k);
+  for (const [at,n] of Object.entries(x.colors(k))) if (n > 0) {
+    x.me.nextSoul.a[at] = (x.me.nextSoul.a[at] || 0) + n;
+  }
+};
 const selfToLand = x => { const i = hc(x, x.me, d => d.t === 'L'); if (i >= 0 && x.why !== 'status') x.setHand(x.me, i, x.cardAt(x.self.card.id, x.card(x.self.card).lv, false)); };
 const wishMoon = x => { if (x.me.hand[0] && x.card(x.me.hand[0]).t === 'L') toHandCard(x, x.me, 0, '소원의달', 'L'); };
 

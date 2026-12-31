@@ -1,3 +1,5 @@
+import { fairyCall } from './custom_r1.js';
+import { pumpCost } from './pump_cost.js';
 import { ARTIST } from './data/artist.js';
 import RELEASE from './data/release.js';
 import { gradeOf } from './custom_gr2.js';
@@ -166,16 +168,17 @@ reg('04586', { on_soul_cost: x => { const d = (x.S.turn + 1) % 10, [ap, dp, hp] 
 const SPIRITS = ['용기의정령', '지혜의정령', '사랑의정령'];
 const pick = (x, L) => L[Math.floor(x.S.rng.next() * L.length)];
 reg('05186', {
+  shadowCost: pumpCost,
   shadow: [undefined,
-    x => { x.grantOwn([x.self], '정령의도움'); },
+    x => { x.grantOwn([x.self], pick(x, ['페어리콜', '정령의도움'])); },
     x => { x.bestow([x.self], pick(x, ['하급강화', '하급생명회복']), Infinity, 'U05186'); }],
-  skills: { 정령의도움: { on_attack: x => { if (x.ap >= 1) x.equip(x.self, x.idOf(pick(x, SPIRITS), 'I')); } } },
+  skills: { 페어리콜: { on_attack: x => fairyCall(x) }, 정령의도움: { on_attack: x => { if (x.ap >= 1) x.equip(x.self, x.idOf(pick(x, SPIRITS), 'I')); } } },
 });
 
 // 소울테이머: 처치시 핸드 유닛 1의 무소울 수만큼 n차 강화(기존 능력 제거)
 const tame = x => {
   const h = handUnit(x); if (!h) return;
-  const c = h.costOv || x.card(h).cost, n = c ? c.t - colored(c) : 0; if (n < 1) return;
+  const n = x.handUp(h); if (n < 1) return;
   for (const k of ['gsk', 'xsk', 'enh1', 'enh2', 'enh3', 'enh5', 'aura4']) delete h[k];
   Object.assign(h, { plain: true, noStSh: true, noShadow: true, blank: true, [['enh1', 'enh2', 'enh3', 'aura4', 'enh5'][Math.min(5, n) - 1]]: true });
 };
@@ -273,7 +276,8 @@ M.U07703.shadow[1] = x => {
   if (x.self.item?.id !== SWORD) return false;
   const m = x.magics(x.foe)[0];
   if (m) x.setHand(x.me, 0, x.cardAt(m.card.id, x.card(m.card).lv || 0, true));
-  x.breakItem(x.self); cutUp(x);
+  x.breakItem(x.self);
+  if (x.up(x.self) > 0) { cutUp(x); x.self.upNcs = true; }
 };
 
 // 판타지마스터: 기술파괴 추가 피해, 한계구현

@@ -1,0 +1,166 @@
+// Private hand snapshots are supplied only for this device. They are never
+// attached to public boards, event logs or archived replays.
+import {costOf} from '../../engine/game.js';
+import {handUnitUpkeep} from '../../engine/effects.js';
+function handChanges(events,definitions,localHands){
+  const result=new Map(),S={cards:definitions};
+  let previous=localHands?.get(events);
+  if(!previous)return result;
+  const colors=cost=>Object.entries(cost?.a||{}).filter(([,n])=>n>0).sort(([a],[b])=>a.localeCompare(b)).map(([a,n])=>a+' '+n).join(', ')||'없음';
+  for(const e of events){
+    const current=localHands.get(e.board);
+    if(!current||current===previous)continue;
+    const changes=[],directions=new Set();
+    for(const card of current){
+      const d=definitions[card?.id];
+      if(card?.k==null||!d)continue;
+      const old=previous.find(c=>c?.k===card.k&&c.id===card.id);
+      if(!old)continue;
+      const before=costOf(S,old),after=costOf(S,card);
+      const parts=[];
+      const delta=(after?.t??0)-(before?.t??0);
+      if(delta)directions.add(Math.sign(delta));
+      else if(colors(before)!==colors(after)||handUnitUpkeep(S,old)!==handUnitUpkeep(S,card)||(old.lvOv??d.lv)!==(card.lvOv??d.lv))directions.add(0);
+      const diff=(label,a,b)=>{if(a!==b)parts.push(label+' '+a+' → '+b);};
+      diff('총',before?.t??0,after?.t??0);
+      diff('속성',colors(before),colors(after));
+      diff('유지비',handUnitUpkeep(S,old),handUnitUpkeep(S,card));
+      diff('Lv',old.lvOv??d.lv,card.lvOv??d.lv);
+      if(parts.length)changes.push(d.n+' · '+parts.join(' · '));
+    }
+    previous=current;
+    if(changes.length)result.set(e,{title:'핸드 소울 변화',kind:'handFx',cards:[],board:e.board,ms:700,fx:{type:directions.size===1&&directions.has(1)?'soulUp':directions.size===1&&directions.has(-1)?'soulDown':'soulChange'},
+      info:changes[0]+(changes.length>1?' 외 '+(changes.length-1)+'장':'')});
+  }
+  return result;
+}
+// Replay timings only; coin outcomes and combat order are engine events.
+export const COIN_TIMING=Object.freeze({spin:1200,stagger:110,hold:240,arrival:360,settle:30,static:650});
+export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
+const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
+const who=p=>p===0?'나':p===1?'상대':'';
+const cardPair=e=>[e.source,e.target].filter(Boolean);
+const same=(a,b)=>a&&b&&a.p===b.p&&a.id===b.id&&(a.key!=null&&b.key!=null?a.key===b.key:a.slot===b.slot);
+function livePair(pair,board){
+  if(!board)return [];
+  return pair.flatMap(v=>{
+    const u=board[v.p]?.field.find(x=>x?.view&&x.key===v.key&&x.id===v.id);
+    return u?[{p:v.p,id:u.id,key:u.key,slot:u.engineSlot,stats:u.view.stats.map(s=>s.value)}]:[];
+  });
+}
+// Show field changes without exposing the old card or unknown enemy magic.
+export function publicFieldChange(e,definitions){
+  if(![0,1].includes(e.p)||!Number.isInteger(e.slot)||e.slot<0||e.slot>=5)return null;
+  const title=({transform:'필드 카드 교체',summon:'효과 소환',magicMade:'마법 생성',magicMoved:'마법 이동',equip:'아이템 장착'})[e.e];
+  if(!title||(['summon','equip'].includes(e.e)&&e.by!=='effect'))return null;
+  const d=definitions[e.id];
+  const visible=!!d&&(e.p===0||d.t==='U'||(e.e==='equip'&&d.t==='I')||e.publicResult===true);
+  const id=visible?e.id:null;
+  const info=(e.e==='magicMoved'?who(e.fromPlayer)+' 핸드 → ':'')+who(e.p)+' '+(e.slot+1)+'번 · '+(id?d.n:'비공개 카드')+' '+title;
+  return {title,info,cards:[{p:e.p,slot:e.slot,id,hidden:!id,action:'cast'}]};
+}
+export function discoveryText(e,definitions){
+  const target=definitions[e.id]?.n||'';
+  const result=e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'핸드에 유닛 없음':e.reason==='upkeep'?'유지비 없음':
+    '유지비 '+e.fromUp+'→'+e.toUp+' · '+e.color+' +1';
+  return ['신천지발견',target,result].filter(Boolean).join(' · ');
+}
+export function replayFrames(events,definitions,localHands) {
+  const output=[],notices=handChanges(events,definitions,localHands);let previousPair=[];
+  for(const e of events){
+    // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
+    if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
+    // Cost-only effects often have no named handFx event.
+    const notice=notices.get(e);
+    notices.delete(e);
+    const detailed=e.e==='handFx'&&e.p===0;
+    if(notice&&!detailed)output.push({...notice,cards:livePair(previousPair,e.board)});
+    let title,info='',cards=[],ms=420,kind=e.e,fx=null;
+    switch(e.e){
+      case 'phase':
+        if(!phaseLabels[e.phase])continue;
+        title=phaseLabels[e.phase];kind='phase-'+e.phase;previousPair=[];if(e.phase==='battle'){fx={type:'start'};ms=650;}break;
+      case 'coin':
+        cards=[e.a,e.d].filter(Boolean);
+        title=cards.some(v=>v.rolled!==false)?'코인 판정':'전투 대치';
+        info=cards.some(v=>v.rolled===false)?'이미 판정한 코인은 이번 턴 유지':'';
+        ms=freshCoinRoll({kind,cards})?COIN_TIMING.spin+COIN_TIMING.stagger+COIN_TIMING.hold:COIN_TIMING.static;
+        previousPair=cards;break;
+      case 'hit':
+        title=e.kind==='counter'?'반격':'공격';
+        info=who(e.p)+' HP 피해 '+e.dmg;ms=850;
+        fx={type:'hit',source:e.source?.p??1-e.p,target:e.p,damage:e.dmg,stat:'HP',counter:e.kind==='counter'};
+        cards=cardPair(e).map((v,i)=>{
+          const before=previousPair.find(x=>same(x,v));
+          return {...v,action:i===0?'strike':'impact',previous:before?.stats};
+        });
+        previousPair=cards;break;
+      case 'direct':
+        title='직접 공격';info=who(e.p)+' LIFE '+e.life;ms=850;
+        fx={type:'direct',source:e.source?.p??1-e.p,target:e.p,damage:-e.life,stat:'LIFE'};
+        cards=e.source?[{...e.source,action:'strike'}]:[];previousPair=[];break;
+      case 'magic':
+        title='마법 발동';info=who(e.p)+' · '+(definitions[e.id]?.n||'마법');
+        cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
+        fx={type:'cast',attribute:definitions[e.id]?.at||'없음'};break;
+      case 'transform':
+      case 'summon':
+      case 'magicMade':
+      case 'magicMoved':
+      case 'equip': {
+        const change=publicFieldChange(e,definitions);
+        if(!change)continue;
+        ({title,info,cards}=change);ms=650;previousPair=[];
+        if(e.e==='equip')fx={type:'equip'};else if(cards[0].id)fx={type:'change'};break;
+      }
+      case 'enchant':
+        title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
+        cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
+        fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
+      case 'destroy': {
+        title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
+        // A face-down enemy card can be destroyed without ever being revealed.
+        const id=e.p===0||definitions[e.id]?.t==='U'?e.id:null;
+        const dead=id&&previousPair.find(v=>same(v,e));
+        previousPair=livePair(previousPair,e.board).filter(v=>v.p!==e.p);
+        cards=[{p:e.p,slot:e.slot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats})},...previousPair];
+        ms=780;fx={type:'destroy',target:e.p};break;
+      }
+      case 'handFx':
+      case 'controlSkip':
+        if(e.p===0&&e.skill==='신천지발견'){
+          title='핸드 변화';info=discoveryText(e,definitions);cards=livePair(previousPair,e.board);ms=850;break;
+        }
+        if(e.p!==0||e.skill!=='컨트롤카드'){
+          if(notice&&detailed)output.push({...notice,cards:livePair(previousPair,e.board)});
+          continue;
+        }
+        title=e.skill;
+        info=e.e==='handFx'?(definitions[e.id]?.n||'핸드 카드')+' · 소울 '+e.fromCost+' → '+e.toCost:
+          e.reason==='ap'?'AP 1 미만':e.reason==='empty'?'지형 외 카드 없음':'최소 2소울 제한';
+        cards=livePair(previousPair,e.board);ms=650;break;
+      case 'status':
+        title='상태 부여';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name+(e.turns>0?' ('+e.turns+'턴)':'');ms=560;fx={type:'status',target:e.p};break;
+      case 'statusGone':
+        title='상태 해제';info=who(e.p)+' '+(e.slot+1)+'번 · '+e.name;ms=440;fx={type:'status',target:e.p};break;
+      default:continue;
+    }
+    if(notice&&detailed){info+=' · '+notice.info;fx=notice.fx;}
+    if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
+    output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
+  }
+  // Local hand changes after combat belong to the same board. Group one
+  // soul-cost step into one update even if it modifies all six cards.
+  if(localHands){
+    const boundary=events.findIndex(e=>e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase));
+    const changes=boundary<0?[]:events.slice(boundary).filter(e=>e.e==='handFx'&&e.p===0&&e.fromLv!==e.toLv&&localHands.has(e.board));
+    if(changes.length){
+      const last=changes.at(-1),first=changes[0];
+      const info=(definitions[first.id]?.n||'핸드 카드')+' · Lv '+first.fromLv+' → '+first.toLv+(changes.length>1?' 외 '+(changes.length-1)+'장':'');
+      for(const e of changes)notices.delete(e);
+      notices.set(last,{title:'핸드 변화',kind:'handFx',info,cards:[],board:last.board,ms:700,fx:{type:'soulChange'}});
+    }
+  }
+  for(const e of events)if(notices.has(e))output.push(notices.get(e));
+  return output;
+}
