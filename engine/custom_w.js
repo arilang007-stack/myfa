@@ -224,7 +224,7 @@ Object.assign(M, {
     if (!x.make(name, 'next', 1)) return; const f = x.foe.back[0]; if (f && x.card(f).at === x.card({ id: x.idOf(name, 'M') }).at) for (const c of hc(x.me).filter(c => x.card(c).t !== 'U')) toss(x.me, c); },
   M03215: x => { const g = d => d.race === '골렘', H = hu(x, x.me).filter(c => g(x.card(c))), F = x.A.filter(u => g(x.d(u))); if (!H.length && !F.length) return;
     for (const c of H) hmod(c, 'dp', -1); x.add(F, { dp: -1 }); let n = H.length + F.length;
-    for (const u of x.B) { if (n <= 0) break; u.sym = { ...u.sym, ap: '', dp: '', hp: '' }; x.grant([u], '일반공격'); n--; }
+    for (const u of x.B) { if (n <= 0) break; const K = ['ap', 'dp', 'hp'], v0 = K.map(k => x.st(u, k)); u.sym = { ...u.sym, ap: '', dp: '', hp: '' }; K.forEach((k, j) => { const d = x.st(u, k) - v0[j]; if (d) x.add([u], { [k]: -d }); }); x.grant([u], '일반공격'); n--; }
     for (const c of hu(x, x.foe)) { if (n <= 0) break; c.hsym = { ap: '', dp: '', hp: '' }; c.gsk = { name: '일반공격', rows: [], atk: true, left: Infinity, src: null }; n--; } },
   M03242: x => { const u = x.A.find(u => x.d(u).aff === '다크로어'); if (!u) return; if (!u.item) return equip(x, u, '탈렌티움'); if (x.card(u.item).n !== '탈렌티움') return;
     equip(x, x.A.find(u => !u.item), '탈렌티움'); const c = hu(x, x.me).find(c => !c.gear); if (c) gear(x, c, '탈렌티움'); },

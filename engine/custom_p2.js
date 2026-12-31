@@ -1,3 +1,5 @@
+import { ATK } from './skills_o.js';
+import { cardNum } from './custom_o2.js';
 import { stN } from './stn.js';
 import { addTurnSkill } from './shadow_helpers.js';
 // P2 점검(12-23): 점검 목록에 없던 카드 중 빠져 있던 효과. custom_v2.js 형식. x = effects.js customApi 도우미
@@ -160,9 +162,22 @@ const borrow = (x, name) => { if (name && name !== '일반공격' && x.skillEntr
 const handSkill = x => { for (const [h] of handUnits(x, x.me)) for (const s of String(cd(x, h).sk || '').split('/')) if (borrow(x, s)) return; };
 M.U03334 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1 && x.other) borrow(x, x.skill(x.other)); } };
 M.U03387 = M.U05636 = { drop: ['on_attack'], atkSeal: x => { if (x.ap < 1) return; const h = handUnits(x, x.me)[0]?.[0], L = h ? String(cd(x, h).sk || '').split('/') : []; let got = ''; for (const s of L) if (!['잠재공격', '일반공격'].includes(s) && borrow(x, s)) { got = s; break; } x.self.gsk = { name: got || '일반공격', rows: [], atk: true, left: 1, src: null, used: true }; } };   // 핸드 첫 유닛의 공격기술로 바뀜(없으면 일반)
+// 공격 기술 번호 → 이름(원작 번호 2~109)
+const SKNO = ["", "", "방어무시", "치명공격", "관통공격", "약화공격", "석화공격", "흡혈공격", "돌진공격", "야수조련", "노화공격", "혼란공격", "용맹공격", "재생능력", "광분공격", "조롱공격", "연속공격", "공포공격", "매료공격", "자폭공격", "기술봉쇄", "주문봉쇄", "무기봉쇄", "은폐공격", "공격복제", "", "솔생성", "", "방패파괴", "방어변환", "킬트랜스", "저주공격", "방어이용", "장거리공격", "공체력화", "공방어화", "스컬라이징", "이블피어싱", "아이스브레스", "네추럴힐링", "모랄라이징", "스톤드로잉", "드래곤테이밍", "치료능력", "희생공격", "솔버스트", "쉐이킹", "서먼라이팅", "#48", "시체파기", "소울회수", "돌파공격", "", "", "순화능력", "관통무시", "야수제압", "강한공포", "강한치명", "아이템파괴", "", "시체폭발", "리크리에이트", "어스푸쉬", "행운훔치기", "네추럴서먼", "킬스매쉬", "솔블래스트", "강철화", "물구나무", "어택브레스", "디펜브레스", "기술간파", "서먼레전드", "#74", "#75", "무기제압", "주문제압", "매직인크리스", "중급중독공격", "컨슘", "소울트렌스", "#82", "일격필살", "분기공격", "타임어택", "정의의심판", "눈덩이던지기", "서먼매직", "멀티어택", "방어흡수", "투혼능력", "적토마소환", "패황의발호", "수집능력", "제압공격", "화염공격", "코인적중", "용의권능", "서먼아이템", "어둠의부름", "나락의화염", "분노의폭풍", "자연의경고", "대지의역사", "무적의철갑", "쥬엘샷", "공격이용", "연합공격", "은사의가르침"];
+const SKIP = new Set([25, 27, 30, 52, 53, 60]);
+// 스킬마스터리: 난수가 아니라 (적 핸드 카드 번호 합 + 상대 유닛 번호)를 110으로 나눈 나머지 번호의 기술(원작)
 M.U03008 = { drop: ['on_attack'], atkSeal: x => { if (x.ap < 1) return;
-  const names = [...new Set(Object.values(x.S.cards).filter(d => d.t === 'U').flatMap(d => String(d.sk || '').split('/')))].filter(n => n !== '일반공격' && n !== '스킬마스터리' && x.skillEntry(n)?.atk);
-  if (names.length) borrow(x, names[Math.floor(x.S.rng.next() * names.length)]); } };
+  if (!x.other) return; let n = (x.foe.hand.reduce((s, c) => s + (c ? cardNum(x, c) : 0), 0) + (+x.other.card.id.slice(1) || 0)) % 110;
+  if (n <= 0 || SKIP.has(n)) n -= 4; if (n <= 0) n = 1;
+  const name = SKNO[n]; if (!name) return;
+  if (name === '기술봉쇄') { borrow(x, name); if (x.other.sealed !== 'perm') x.other.sealed = 'turn'; return; }   // 방어기술보다 먼저
+  if (borrow(x, name)) return; x.grantOwn([x.self], name, true, 1); if (name in ATK && !M.U03008.skills[name]) x.self.gsk.from = null; },
+  skills: {   // 계산식 표에 이름으로 없는 기술
+    드래곤테이밍: { on_attack_post: x => { const o = x.other, s = x.self; if (x.ap < 1 || !o || !x.live(o) || !(x.fx.hpDmg > 0 || x.fx.dpDmg > 0) || o.lv < s.lv || !x.eq(o, '야수') || x.st(o, 'hp') <= 0 || x.me.field.every(Boolean)) return; x.moveTo(o, x.me, s.slot + 1); } },
+    정의의심판: { on_attack: x => { const o = x.other; if (x.ap < 1 || !(o?.kills > 0)) return; x.set([o], { ap: 0, dp: 0 }); x.toHand([o]); if (!x.live(o)) x.self.kills--; } },
+    '#48': { on_attack: x => { if (x.ap < 1) return; x.fx.bonus += x.A.filter(u => u !== x.self && u.card.id === x.self.card.id).length; } },
+    '#82': { on_attack: x => { if (x.ap >= 1 && x.other) x.fx.power = x.st(x.other, 'hp'); } },
+  } };
 // 라이즈업 상태 동안의 공격 효과
 for (const id of ['U07176']) M[id] = { atkSeal: x => { if (x.ap < 1 || !x.has(x.self, '라이즈업')) return;
   const e = x.B.find(u => !u.acted), a = x.A.find(u => u !== x.self && !u.acted && u.slot > x.self.slot);

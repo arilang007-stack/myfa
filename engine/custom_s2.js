@@ -312,15 +312,13 @@ const toMagic = (unit, magic, item, extra) => {
   };
 };
 const give = (x, id) => x.addHand(x.me, newCard(x, id));
+// 세크레타·카르도·펠리스 아이템은 AP+2/HP+2만 있음(원작·카드 글). 공격 효과는 없음
 toMagic('05802', '02638');
 toMagic('05804', '02640');
 toMagic('05806', '02642', 'I01282', { atkHit: charmAtk });
 P.M02638 = { activated: x => { const L = [...new Set([x.B[0], x.B.at(-1)].filter(Boolean))]; x.addT(L, { hp: -2 }, 'permanent'); x.kill(L.filter(u => x.st(u, 'hp') <= 0)); give(x, 'I01278'); } };
 P.M02640 = { activated: x => { x.addT(x.A, { hp: 2 }, 'permanent'); give(x, 'I01280'); } };
 P.M02642 = { activated: x => { x.addT(x.B, { ap: -1, dp: -1 }, 'permanent'); give(x, 'I01282'); } };
-P.I01278 = { on_hit: x => { const o = x.other; if (x.ap < 1 || !o || !x.live(o) || !(x.fx.hpDmg > 0)) return; x.add([o], { dp: -1, hp: -1 }); x.reap([o]); } };
-P.I01280 = { on_attack: x => { if (x.ap >= 1 && x.other) x.fx.power = x.st(x.other, 'ap'); } };
-P.I01282 = { on_hit: charmAtk };
 
 // ---------- 회피 ----------
 P.U06021 = {

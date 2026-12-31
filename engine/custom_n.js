@@ -168,6 +168,9 @@ const EP13 = [['I', 1, 309], ['M', 1, 69], ['M', 71, 150], ['M', 152, 204], ['M'
 const ep13 = id => EP13.some(([p, a, b]) => id[0] === p && +id.slice(1) >= a && +id.slice(1) <= b);
 
 // 공격흡수 / 생명흡수
+// 매직스크롤: (턴×3 + 상대 소울×2 + 필드 빈칸×3 + 필드 카드 수×2, 파괴되는 자신도 셈) ÷ 5의 나머지로 정해짐(원작)
+const SCROLL = {"U05905": ["M00003", "M00105", "M00116", "M00399", "M00482"], "U05906": ["M00737", "M00101", "M00816", "M01215", "M01890"], "U05907": ["M00012", "M00544", "M00146", "M00208", "M02186"], "U05908": ["M00739", "M01130", "M00549", "M00568", "M00485"], "U05909": ["M00395", "M00573", "M00530", "M00264", "M02188"], "U05910": ["M00026", "M00148", "M00065", "M00455", "M00487"], "U05911": ["M00883", "M01161", "M00383", "M00460", "M01998"]};
+export const scrollNo = x => { const f = Math.min(5, x.me.field.filter(Boolean).length + (x.me.field.includes(x.self) ? 0 : 1)); return (x.turn * 3 + x.foe.soul.t * 2 + (5 - f) * 3 + f * 2) % 5; };
 const absorb = {
   on_attack: x => { const o = foeU(x); if (!o) return; x.drain(o, 'ap'); if (o.lv < x.self.lv) mod(x, x.self, { ap: 1 }, true); },
   on_defend: x => { const o = x.other; if (!o) return; x.drain(o, 'hp'); if (o.lv < x.self.lv) mod(x, x.self, { hp: 1 }, true); },
@@ -251,7 +254,7 @@ export default {
   },
   U05911: {
     on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + neutral(x, o); },
-    on_destroy: x => { x.addHand(x.me, newCard(x, x.idOf(rand(x, ['선라이트', '번개의경계', '홀리월', '그랜드크로스', '레퀴엠']), 'M'))); },
+    on_destroy: x => { const i = scrollNo(x); x.addHand(x.me, newCard(x, SCROLL.U05911[i])); },
   },
   U05946: { on_attack: stealDefense },
   U06166: {

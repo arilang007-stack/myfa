@@ -766,7 +766,7 @@ function itemSkills(S, me, rows) {
   const take = (code, id, side) => {
     const keys = Object.keys(ITEM_KEYS).filter(k => code?.[k] && ITEM_SIDE[side].includes(ITEM_KEYS[k][0]));
     if (!keys.length || side === 'atk' && code.atkIf && !code.atkIf(S, me)) return;
-    rows = rows.filter(r => !ITEM_SIDE[side].includes(r[0]));
+    if (!KEEP_OWN.has(id)) rows = rows.filter(r => !ITEM_SIDE[side].includes(r[0]));
     for (const k of keys) list.push({ id, f: code[k], trigger: ITEM_KEYS[k][0], phase: ITEM_KEYS[k][1] });
   };
   if (g?.by) take(CUSTOM[g.by]?.skill, g.by, 'atk');
@@ -1744,7 +1744,7 @@ function buildRule(row) {
     if(ids?.length===5&&ids.every(Boolean)&&new Set(ids).size===5){
       const make=(c,me,H)=>{const S=c.S,P=S.players[me.owner],cd=S.cards[me.card.id];
         if(c.src!==me.card.id||!cd.sk?.includes('매직스크롤')||handFull(P))return 0;
-        const id=ids[Math.floor(S.rng.next()*ids.length)];
+        const fc=Math.min(5,P.field.filter(Boolean).length+(P.field.includes(me)?0:1)),id=ids[(S.turn*3+S.players[1-P.i].soul.t*2+(5-fc)*3+fc*2)%5];   // 난수가 아니라 정해진 식(원작)
         handAdd(P,{id,k:S.uid++,made:true});H.ev({e:'toHand',p:me.owner,id});return 1;
       };
       return {phase:'post',atoms:[],tfs:[],gate:false,needFoe:true,target:'own_player',make};
@@ -2249,6 +2249,7 @@ export function skillRows(S, u, triggers) {
 }
 
 // 원작: 기술을 주는 아이템을 끼면 유닛의 공격·방어기술이 둘 다 아이템 것으로 바뀜(아이템에 없는 쪽은 '없음')
+const KEEP_OWN = new Set(['I00491', 'I00616', 'I00660', 'I00736', 'I00831']);   // 전투 효과가 있어도 유닛의 기술은 그대로 두는 아이템(원작)
 export const itemSkill = u => u.item && !(u.item.noSkill || u.skOff === u.item.k) && !u.item.skillCard && !u.item.teach && !u.item.fire && !u.absorbed && !CUSTOM[u.item.id]?.noSkill && ITEM_SKILL[u.item.id] || null;
 // 유닛 카드 자신의 그 쪽(atk/def) 기술이 그대로인가: 봉쇄·망각·부여 기술·아이템 기술이면 false
 function ownSkill(S, u, side) {
@@ -2257,6 +2258,7 @@ function ownSkill(S, u, side) {
   if (g && (g.both || g.solo || (g.atk ? 'atk' : 'def') === side) && !(g.name === '일반방어' && g.src && g.src !== u.item?.id)) return false;
   if (!u.item) return true;
   if (itemSkill(u)) return false;
+  if (KEEP_OWN.has(u.item.id) && !u.item.noSkill) return true;
   const T = side === 'atk' ? ['on_attack', 'on_kill'] : ['on_defend', 'on_damaged', 'on_destroy'], code = CUSTOM[u.item.id];
   if (code && Object.keys(ITEM_KEYS).some(k => code[k] && ITEM_SIDE[side].includes(ITEM_KEYS[k][0]))) return false;
   return !!code?.noSkill || !(S.effects[u.item.id] || []).some(r => T.includes(r[0]));

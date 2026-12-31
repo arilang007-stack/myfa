@@ -196,7 +196,11 @@ ATK.공주의지휘 = k => { if (k.ap < 1) return; const a = attr(k, k.me) !== a
 ATK.세력의지도자 = k => { if (k.ap < 1) return; const a = k.P.back.length % 2 === k.x.turn % 10 % 2 ? 2 : 0; if (a) k.self({ ap: ['+', 2], hp: ['+', 2] }); k.hit(k.n(a)); };
 ATK.군주의위엄 = always(k => { const u = k.A.find(u => u.slot > k.me.slot && attr(k, u) === '빛'); if (u) k.x.status([u], '중급스트랭스', 2); });
 const SWORDS = [21, 33, 115, 171, 207, 284, 468, 498, 545, 552, 569, 673, 659, 738, 768, 820, 871, 899, 1048, 1095, 1323, 1339, 1347, 1357, 1437];
-ATK.일곱검의주인 = always(k => { const i = (backNo(k, k.P) + backNo(k, k.Q) + NO(k.foe)) % 25; k.x.afterAttack(() => { if (!k.x.live(k.me)) return; if (k.me.item) k.x.breakItem(k.me); give(k, k.me, 200000 + SWORDS[i]); }); });
+ATK.일곱검의주인 = always(k => { const i = (backNo(k, k.P) + backNo(k, k.Q) + NO(k.foe)) % 25; k.x.afterAttack(() => { if (!k.x.live(k.me)) return; const id = ID(200000 + SWORDS[i]), S3 = ['ap', 'dp', 'hp'], m = {};
+  if (k.me.item) { const v = S3.map(s => k.x.raw(k.me, s)); k.x.breakItem(k.me);   // 바꿔 낄 때 예전 아이템의 능력치는 그 턴 동안 남음(원작)
+    const set = (k.x.S.effects[id] || []).filter(r => r[0] === 'passive' && !r[1]).map(r => String(r[4])).join(';');
+    S3.forEach((s, j) => { const d = v[j] - k.x.raw(k.me, s); if (d && !new RegExp(s + '=[★1-9]').test(set)) m[s] = d; }); }
+  give(k, k.me, 200000 + SWORDS[i]); if (Object.keys(m).length) k.x.add([k.me], m); }); });
 ATK.오픈스테이지 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); k.hit(n); if (!win(k, n) || room(k, k.P) < 1) return;
   const G = k.P.grave, L = G.map((c, i) => i).filter(i => k.x.card(G[i]).t === 'U' && k.x.card(G[i]).aff === '조커').reverse(); if (L.length < 2) return; for (const i of L.slice(0, 2)) G.splice(i, 1);
@@ -278,7 +282,7 @@ ATK.U08380 = k => { const g = u => RAR[u.card.id] ?? '', a = k.A.filter(u => g(u
   k.self({ ap: ['+', a] }); k.hit(k.n(a)); };
 ATK.U08391 = k => { const n = k.n(); k.self({ ap: ['+', 1], dp: ['=', 3] }); k.hit(n); };
 ATK.U08470 = k => { if (k.ap < 1) return; const a = half(k.Q.grave.filter(c => k.x.card(c).t === 'M').length); if (a > 0) k.self({ ap: ['+', a] }); k.hit(k.n(0, k.x.raw(k.me, 'ap'))); };
-ATK.U03599 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.me.item) give(k, k.me, 200943 + (NO(k.me) + NO(k.foe) + 200000 + k.P.field.filter(Boolean).length) % 3); k.hit(n); };   // 정령은 정해진 식
+ATK.U03599 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.me.item) { const i = (NO(k.me) + NO(k.foe) + 200000 + k.P.field.filter(Boolean).length) % 3; give(k, k.me, 200943 + i); k.x.afterAttack(() => { if (k.x.live(k.me) && k.me.item) k.x.add([k.me], { [['ap', 'dp', 'hp'][i]]: -1 }); });   /* 저절로 끼는 것은 그 턴에 상성이 없음(원작) */ } k.hit(n); };   // 정령은 정해진 식
 ATK.거인제압 = k => { if (k.ap < 1) return; const n = k.n(), big = k.HP + k.DP >= k.LV + 5; if (big) { if (k.AP > 0) k.t.ap = ['=', 0]; if (k.DP > 0) k.t.dp = ['=', 0]; } if (big && n < k.HP) k.t.hp = ['=', 1]; else k.hit(n); };
 // ---------- 12-25 밤: 원작 코드를 한 번 더 읽고 맞춘 유닛 기술 ----------
 ATK.마법숙련 = k => { if (k.ap > 0) k.hit(k.n(k.x.eq(k.foe, '마법') ? 2 : 0)); };
@@ -300,7 +304,7 @@ ATK.U08340 = k => {   // 암흑/금속: 피닉스스톰이 있으면 버리고 �
   if (k.ap < 1) return; const n = k.n(), i = k.Q.hand.findIndex(c => c && k.x.card(c).n === '피닉스스톰');
   if (i >= 0) { k.Q.grave.push(k.Q.hand[i]); k.Q.hand[i] = null; } else if (n < k.HP) { Object.assign(k.t, { ap: ['=', 2], dp: ['=', 1], hp: ['=', 2] }); return; }
   k.hit(n); };
-ATK.U08507 = k => { const c = k.me.coin?.ap, h = c?.op === '-' && handU(k, k.Q); if (h) { h.hup = (h.hup || 0) + c.n; const d = k.x.hd(h), lv = Math.min(10, (h.lvOv ?? d.lv) + c.n), q = h.costOv || d.cost || { a: {} }; h.costOv = { a: { ...q.a }, t: lv }; h.lvOv = lv; h.lvPerm = true; } if (k.ap > 0) k.hit(k.n()); };
+ATK.U08507 = k => { const c = k.me.coin?.ap, n = k.x.coinN ? k.x.coinN(k.me, 'ap') : c?.n || 0, h = c?.op === '-' && handU(k, k.Q); if (h) { h.hup = (h.hup || 0) + n; const d = k.x.hd(h), lv = Math.min(10, (h.lvOv ?? d.lv) + n), q = h.costOv || d.cost || { a: {} }; h.costOv = { a: { ...q.a }, t: lv }; h.lvOv = lv; h.lvPerm = true; } if (k.ap > 0) k.hit(k.n()); };
 ATK.U08547 = k => { const u = mate(k); if (u) { k.x.add([u], { dp: 2 }); k.x.grant([u], '돌진공격'); if (u.gsk) u.gsk.add = true; } k.hit(k.n()); };   // 추가부여: 방어기술은 그대로
 ATK.U08563 = k => { const w = k.B.find(u => u.item?.id === 'I01729'); if (w) k.x.set([w], { hp: 0 }); else { const u = k.B.find(bare); if (u) k.x.afterAttack(() => { if (!k.x.live(u)) return; const a = k.x.raw(u, 'ap'), h = k.x.raw(u, 'hp'); k.x.equip(u, 'I01729'); k.x.add([u], { ap: a - k.x.raw(u, 'ap'), hp: h - k.x.raw(u, 'hp') }); }); } k.hit(k.n()); };
 ATK.U08566 = always(k => { for (let i = Math.min(k.P.soul.t + 1, room(k, k.P)); i > 0; i--) put(k, 301005); });
