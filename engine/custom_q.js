@@ -123,7 +123,7 @@ P.U06282 = { on_kill: x => { const i = x.me.hand.findIndex(h => h && ['M', 'E'].
 const magicBehind = (x, name, n) => { const F = x.me.field, id = x.idOf(name, 'M'); for (let i = x.self.slot; id && i < F.length && n > 0; i++) if (!F[i]) { F[i] = { kind: 'M', card: { id, k: x.S.uid++, made: true }, owner: x.me.i, slot: i, lv: x.S.cards[id].lv || 0, acted: false, placedTurn: x.turn }; n--; } };
 P.U06283 = { on_destroy: x => magicBehind(x, '리콜', (x.me.soul.a.물 || 0) + 1), shadow: [allMinus] };
 P.U06284 = { on_destroy: x => { x.foe.hand.forEach((h, i) => { if (!h) return; const t = x.card(h).t, name = t === 'M' ? '거미줄함정' : t === 'E' ? '산성구름' : null, id = name && x.idOf(name, 'M'); if (id) x.setHand(x.foe, i, x.cardAt(id, x.S.cards[id].lv || 0, true)); }); }, shadow: [allMinus] };
-P.U06285 = { on_defend: x => { x.me.deck.unshift({ id: x.idOf('아너버클러', 'I'), k: x.S.uid++, made: true }); x.me.life += 1; x.equip(x.self, x.idOf('장인의명검', 'I')); }, shadow: [allMinus] };
+P.U06285 = { on_defend: x => { x.me.deck.unshift({ id: x.idOf('아너버클러', 'I'), k: x.S.uid++, made: true }); x.me.life += 1; if (!x.self.item) x.equip(x.self, x.idOf('장인의명검', 'I')); }, shadow: [allMinus] };
 P.U06286 = { shadow: [allMinus] };
 
 // ---------- 천하명궁 등: 종족·소속 쉬프트 + 고유 기술 ----------

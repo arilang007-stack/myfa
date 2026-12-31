@@ -70,6 +70,7 @@ const itemDesc = r => r[0] === 'passive' && /장착/.test(r[1]) && /^modify_(sta
 put('U06957', { skipRow: itemDesc });
 for (const n of [974, 975, 976, 978, 979, 980]) put('U06' + n, { skipRow: itemDesc });
 for (const n of ['U06543', 'U06544', 'U06545', 'U06546', 'U06547', 'U06548', 'U06549']) put(n, { skipRow: itemDesc });   // 탈렌티움 능력치는 아이템이 줌(두 번 적용되던 것)
+for (const n of ['U05715', 'U07146']) put(n, { skipRow: r => r[0] === 'on_defend' });   // 증오확산은 skills_o.js MID가 두 대상을 모두 처리
 
 // ---------- c02 ----------
 // 선택지원: 증폭 상태의 AP+4/HP+3이 적용되지 않거나 첫 전투에 빠짐
@@ -186,9 +187,9 @@ for (const n of [514, 516, 518, 519, 520]) put('U07' + n, { shadow: [raceShift] 
 for (const n of [521, 522, 523, 524, 525, 526, 527]) put('U07' + n, { atkKill: x => { const c = x.me.hand[0]; if (c && (x.self.kills || 0) <= 2 && x.card(c).n === '용의심장') x.setHand(x.me, 0, x.cardAt(c.id, 1, true)); } });
 // 신령: ●●레벨(속성 유소울 2)로 생성
 const DIVINE = { 암흑: '견야차', 불: '아그니', 물: '북해빙병', 숲: '팬더', 금속: '보라매', 대지: '몽식맥', 빛: '선학' };
-for (const n of [544, 545, 547, 548, 549]) put('U07' + n, { selfDie: x => {
-  const at = x.card(x.self.card).at, u = x.A.filter(u => u !== x.self && x.card(u.card).n === DIVINE[at]).at(-1);
-  if (u) { u.lv = 2; u.soulOv = { a: { [at]: 2 }, t: 2 }; }
+for (const n of [543, 544, 545, 546, 547, 548, 549]) put('U07' + n, { on_destroy: x => {   // 어느 것이든 유소울 2(유지비 0)로 나옴(원작)
+  const n = DIVINE[x.d(x.self).at], old = new Set(x.me.field); if (!n) return;
+  x.make(n, 'last', 1); const u = x.me.field.find(u => u?.kind === 'U' && !old.has(u)); if (u) x.paint(u, 2, true);
 } });
 // 질서: 상대 유닛은 감소 대상에서 제외
 put('U07564', { on_attack: x => { x.add(x.A, { ap: 2, hp: 1 }); x.add(x.B.filter(u => u !== x.other), { ap: -1, hp: -1 }); } });

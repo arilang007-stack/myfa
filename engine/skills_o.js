@@ -294,7 +294,7 @@ ATK.U08346 = k => { if (k.ap < 1) return; const n = k.n(), m = k.x.eq(k.foe, '�
 ATK.포인트배리어 = k => { if (k.ap > 0) return void k.hit(k.n()); k.x.grant([k.foe], '일반공격', 'permanent'); k.x.addT([k.foe], { ap: -3, hp: -3 }, 'permanent'); };
 ATK.칠흑의저주 = k => { if (k.ap < 1) return; k.x.addT([k.foe], { ap: -2, dp: -2 }, 'permanent'); k.hit(k.n()); };   // 데미지는 깎기 전 DP로
 ATK.U06706 = k => {   // 초콜릿: 최고 레벨 유닛. 그 유닛이 이번 공격으로 파괴되면 나머지 중 최고 레벨
-  if (k.ap < 1) return; const n = k.n(), L = k.B.filter(free), top = L => L.reduce((m, u) => !m || u.lv >= m.lv ? u : m, null); let u = top(L);
+  if (k.ap < 1) return; const n = k.n(), L = k.B.filter(u => u === k.foe || free(u)), top = L => L.reduce((m, u) => !m || u.lv >= m.lv ? u : m, null); let u = top(L);
   if (u === k.foe && k.HP <= n) { const M = L.filter(v => v !== k.foe), l = Math.max(0, ...M.map(v => v.lv)); u = M.find(v => v.lv === l); }
   if (u && !u.item) give(k, u, 200655); k.hit(n); };
 ATK.U06717 = k => {

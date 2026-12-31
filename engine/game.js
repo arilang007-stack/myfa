@@ -853,7 +853,15 @@ function fight(S, A, u, D, d, rate) {
   S.window = alive(S, d) ? d : null; S.windowSlot = d.slot;   // 살아남은 방어 유닛은 전투창에 남음
 }
 // s가 t를 한 번 공격. 순서: 기술봉쇄(공격 쪽 → 방어 쪽) → 방어 쪽 방어기술 → 공격 쪽 공격기술 → 데미지 → 공격 후 효과 → 파괴·처치 기술
-function strike(S, ...a) { S.striking = (S.striking || 0) + 1; try { return strike0(S, ...a); } finally { S.striking--; } }
+// 원작은 전투에 나가는 순간 두 유닛 모두 '행동함'으로 표시한 뒤 기술을 부름 → "행동 가능한 첫 유닛"을 고를 때 싸우는 두 유닛은 빠짐.
+// 2 = 전투 중 표시. 기술이 행동불능(true)·행동 회복(false)으로 바꾸지 않았으면 끝나고 원래 값으로 되돌림
+function strike(S, P, s, Q, t, kind) {
+  const was = [s, t].map(u => u.acted); s.acted = t.acted = 2;
+  S.striking = (S.striking || 0) + 1;
+  try { return strike0(S, P, s, Q, t, kind); }
+  finally { S.striking--; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
+            for (const p of S.players) for (const u of p.field) if (u?.acted === 2) u.acted = was[u.owner === P.i ? 0 : 1]; }   // 싸우다 다른 카드로 바뀐 유닛
+}
 function strike0(S, P, s, Q, t, kind) {
   const before=replayBefore(S);
   const H = hooks(S);
