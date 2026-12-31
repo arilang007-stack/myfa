@@ -339,7 +339,7 @@ const P = {
   U05762: { on_summon: x => { const n = cardsOf(x.me).filter(c => x.card(c).t === 'I').length; if (n) perm(x, [x.self], { ap: n, dp: n, hp: n }); } },
   U05765: { on_summon: x => { const short = x.me.grave.length < 10; x.burn(x.me, () => true, 10); if (short) zeroOne(x); } },
   U05771: {
-    on_summon: x => giveOwn(x, x.A.slice(0, 2), '엔젤폼', 1),
+    on_summon: x => giveOwn(x, x.A.slice(0, 2).filter(u => u !== x.self), '엔젤폼', 1),   // 자신은 안 걸림(원작)
     on_status_end: x => {
       if (x.stName !== '엔젤폼') return false;
       const u = x.self, lv = u.lv, s = u.slot;

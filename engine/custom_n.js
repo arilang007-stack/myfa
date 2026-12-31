@@ -250,7 +250,7 @@ export default {
       const c = x.me.grave[i];
       if (spawn(x, c.id, 'next')) x.me.grave.splice(x.me.grave.indexOf(c), 1);
     },
-    on_defend: x => { if (x.has(x.self, '레비실드') && x.other) x.other.sealed ||= 'turn'; },
+    states: { 레비실드: { start: x => { x.grant([x.self], '기술방어'); if (x.self.gsk) x.self.gsk.solo = true; } } },   // 받은 유닛의 두 기술 칸이 일반공격/기술방어로(원작)
   },
   U05911: {
     on_attack: x => { const o = foeU(x); if (o) x.fx.power = x.st(x.self, 'ap') + neutral(x, o); },

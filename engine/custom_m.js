@@ -170,7 +170,7 @@ export default {
     x.add([x.self], { ap: before - x.st(x.other, 'ap') });
   } },
   U03746: { on_attack: x => { if (atk(x)) x.fx.bonus += x.neutral(x.other); } },
-  U04051: { on_soul_cost: x => { if (x.has(x.self, '랜덤코인')) x.coinSet([x.self], 1 + Math.floor(x.S.rng.next() * 5)); } },
+  U04051: { drop: ['on_soul_cost'], states: { 랜덤코인: { start: x => x.coinSet([x.self], 1 + (x.me.grave.length + x.foe.grave.length + 10 - x.foe.back.length) % 5) } } },   // 두 소각장 장수 + 상대 백필드 빈칸(원작)
   U04333: { on_soul_cost: x => {
     if (x.has(x.self, '포비든소울') && !x.pureSoul(x.d(x.self).at) && !x.self.noAbility) { x.self.noAbility = true; x.S.log.push({ e: 'abilityGone', p: x.self.owner, slot: x.self.slot }); }
   } },

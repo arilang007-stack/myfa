@@ -5,6 +5,7 @@ import N from './custom_n.js';
 import PP from './custom_p.js';
 import X from './custom_x.js';
 import Y from './custom_y.js';
+import { handBase } from './custom_o2.js';
 import { dispelMagic } from './data/card-types.js';
 const P = {};
 const reg = (list, def) => { for (const v of list.split(/\s+/).filter(Boolean)) P['U' + v] = { ...def }; };
@@ -295,11 +296,9 @@ P.U05750 = { drop: ['on_attack'], atkHit: x => { const o = x.other; if (x.ap < 2
 // 핸드에 건 환청은 다음 소울코스트에 발동 → 대기 상태('환청대기')를 걸고 두 번째 발동 때 환청으로 바꿈
 P.U05760 = {
   on_summon: x => {
-    for (const u of x.B) if (u.sym && (u.sym.ap === '▼' || u.sym.hp === '▼')) x.status([u], '환청', 1);
-    for (const c of hu(x, x.foe)) {
-      const st = String(x.card(c).st || '').split('/').map(v => v.trim()), sym = c.hsym || {};
-      if ((sym.ap ?? st[0]?.[0]) === '▲' || (sym.hp ?? st[2]?.[0]) === '▲') c.hst = [...(c.hst || []).filter(s => s.name !== '환청대기'), { name: '환청대기', turns: 2, src: 'U05760' }];
-    }
+    // 역삼각형 = AP가 HP보다 큰 유닛, 삼각형 = AP가 HP보다 작은 유닛(원작)
+    for (const u of x.B) if (x.st(u, 'ap') > x.st(u, 'hp')) x.status([u], '환청', 1);
+    for (const c of hu(x, x.foe)) if (handBase(x, c).ap < handBase(x, c).hp) c.hst = [...(c.hst || []).filter(s => s.name !== '환청대기'), { name: '환청대기', turns: 2, src: 'U05760' }];
   },
   on_status_start: x => { if (x.stName !== '환청대기') return false; if (x.state.n > 1) x.status([x.self], '환청', 1); },
 };

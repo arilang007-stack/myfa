@@ -312,7 +312,7 @@ champion('07131', { on_kill: x => {
 reg('05769', { on_summon: x => {
   if (x.self.card.noStSh) return false;
   const G = x.me.grave, i = G.findLastIndex(c => x.card(c).t === 'M' && rar(c.id) !== '3' && !isUniq(c.id));
-  if (i >= 0 && x.handEmpty(x.me)) x.addHand(x.me, G.splice(i, 1)[0]);
+  if (i >= 0 && x.me.hand.filter(h => !h).length > 1) x.addHand(x.me, G.splice(i, 1)[0]);   // 빈칸이 둘 이상일 때만(원작)
 } });
 // 체페란트: 시공의단절 · 레전드오라
 const cut = x => {

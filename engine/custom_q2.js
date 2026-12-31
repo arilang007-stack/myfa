@@ -311,7 +311,7 @@ reg('08393', { atkSeal: x => {
 const SECRET = ['응축', '테이밍', '아스지어', '제물', '트랜지션', '상승', '그로잉', '새크리파이스'];
 const union = x => { const u = x.self, d = x.d(u), L = x.A.filter(v => v !== u), r = L.filter(v => x.d(v).race === d.race).length, a = d.aff === '없음' ? 0 : L.filter(v => x.d(v).aff === d.aff).length; if (r || a) x.add([u], { ap: r, hp: r, dp: a }); };
 reg('05764', { states: {
-  홀리인첸트: { end: x => { const s = pick(x, SECRET); x.bestow([x.self], s, 3, 'U05764'); if (s === '새크리파이스') x.bestow([x.self], '유니온', 3, 'U05764'); } },
+  홀리인첸트: { end: x => { const F = P => P.field.filter(Boolean).length, q = 2 * (F(x.foe) + x.foe.back.length) + 5 * x.foe.hand.filter(Boolean).length + 3 * x.me.back.length, s = SECRET[Math.trunc((+x.self.card.id.slice(1) || 0) / (q || 1)) & 7];   /* 난수가 아니라 정해진 식(원작) */ x.statusQuiet(x.self, s, 3); { const t = x.self.st?.find(t => t.name === s); if (t) t.src = 'U05764'; }   /* 다음 턴부터 발동 */ if (s === '새크리파이스') x.bestow([x.self], '유니온', 3, 'U05764'); } },
   유니온: { start: union },
   테이밍: { start: x => { const n = x.A.filter(v => v !== x.self).length; if (n) x.add([x.self], { ap: n, hp: n }); else x.set([x.self], { ap: 0, dp: 0 }); } },
   제물: {

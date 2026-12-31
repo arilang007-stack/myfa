@@ -253,7 +253,9 @@ for (const n of [215, 216, 217, 218, 219, 220, 221]) put('U08' + n, { on_summon:
 } });
 put('U08222', { on_summon: x => {
   const t = x.B.at(-1); if (!x.fromHand || !t) return;
-  x.cloneOn(x.self, t);   // 능력치·코인·상태·아이템까지 그대로(원작)
+  const n = x.cloneOn(x.self, t); if (!n?.item) return;   // 능력치·코인·상태·아이템까지 그대로. 단 따라온 아이템의 능력치는 그 턴에는 안 붙음(원작)
+  const K = ['ap', 'dp', 'hp'], v = K.map(k => x.raw(n, k)), M0 = n.mods, id = n.item.id; n.mods = M0.filter(m => m.src !== id); const w = K.map(k => x.raw(n, k)); n.mods = M0;
+  const d = {}; K.forEach((k, i) => { if (v[i] !== w[i]) d[k] = w[i] - v[i]; }); if (Object.keys(d).length) x.add([n], d);
 } });
 // 크루콜링: 핸드 카드가 옮겨갈 때 장착 아이템·부여 기술·레벨이 사라짐
 put('U08176', { on_destroy: x => {
@@ -283,6 +285,9 @@ const hasUp = u => u && u.kind === 'U' && (Object.values({ ...u.sym, ...u.synSym
 for (const n of [230, 231, 232, 233, 234, 235, 236]) put('U08' + n, { shadow: [x => { const u = x.B.find(hasUp); if (!u) return; for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } }] });
 // 환상제거(공격) 미동작
 put('U08255', { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !t.st?.length) return; t.st = []; } });
+// 네 군주: 핸드에서 소환한 순간, 자신을 뺀 같은 소속 아군 유닛에게 영구로(원작. 카드 글에는 없음)
+for (const [id, aff, v] of [['U05836', '위나라', { ap: 1, dp: -1, hp: 1 }], ['U05837', '촉나라', { hp: 1 }], ['U05838', '오나라', { ap: 1 }], ['U05839', '군웅', { dp: 1 }]])
+  put(id, { on_summon: x => { if (!x.fromHand) return; const L = x.A.filter(u => u !== x.self && x.d(u).aff === aff); if (L.length) x.addT(L, v, 'permanent'); } });
 // 유년의기억: 적 최고레벨 유닛의 기술·섀도우 삭제 + 삭제 수만큼 공체 감소 (+ 08337의 종족소속 섀도우)
 const childhood = x => {
   if (!x.fromHand || !x.B.length) return;

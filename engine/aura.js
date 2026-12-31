@@ -43,7 +43,7 @@ const ORDER = [2, 22, 25, 27, 28, 39, 29, 18, 19, 20, 65, 35, 70, 68, 72, 37, 33
 const plain = n => n.replace(/^(하급|중급|상급)/, '');
 function cast(S, P, k, give) {
   const [types, name, ok, each, src] = RULE[k], F = P.field.filter(u => u?.kind === 'U'), A = F.filter(u => types.includes(auraType(u)));
-  for (const a of each ? A : A.slice(0, 1)) for (const u of F) if (!types.includes(auraType(u)) && P.field[u.slot] === u && ok(S, u, a)) give(u, name(S, P), src);
+  for (const a of each ? A : A.slice(0, 1)) for (const u of F) if (!types.includes(auraType(u)) && !(u.card.noStSh && types.includes(AURA[u.card.id])) && P.field[u.slot] === u && ok(S, u, a)) give(u, name(S, P), src);
 }
 // 핸드에서 소환한 순간: 그 유닛이 가진 오라만, 아직 그 상태가 없는 유닛에게
 export function auraSummon(S, u, giveStatus) {
@@ -74,7 +74,8 @@ export const AURA_ST = {
   중급트라이브: { fn: ({ S, u, add }) => { const odd = S.players[u.owner].back.length % 2; add('ap', odd ? 1 : 2); add('hp', odd ? 2 : 1); } },
   패황의위엄: { fn: ({ S, u, add }) => { if ((S.cards[u.card.id].dp || 0) < 60) for (const k of ['ap', 'dp', 'hp']) add(k, 1); } },
   에피소드오라: { fn: ({ S, u, s, add }) => { const T = s.src === 'EP46' ? EP46 : EP12, n = Math.min(4, S.players[u.owner].field.filter(v => v?.kind === 'U' && T.has(v.card.id)).length); step(n, add); } },
-  챕터오라: { fn: ({ S, u, add }) => step(Math.min(4, S.players[u.owner].field.filter(v => v?.kind === 'U' && CHAPTER.has(v.card.id) && auraType(v) !== 39).length), add) },
+  // 자신을 뺀 챕터 유닛 수(오라 유닛도 셈, 원작)
+  챕터오라: { fn: ({ S, u, add }) => step(Math.min(4, S.players[u.owner].field.filter(v => v !== u && v?.kind === 'U' && CHAPTER.has(v.card.id)).length), add) },
   // 이카젠 오라: 적 소각장 맨 위 유닛의 등급에 따라. 유닛이 없으면 AP+1
   이카젠오라: { fn: ({ S, u, add }) => { const g = S.players[1 - u.owner].grave.findLast(c => S.cards[c.id].t === 'U'), r = g && +S.rarity?.[g.id]; const [a, d, h] = !g ? [1, 0, 0] : [0, 1, 6].includes(r) ? [1, 0, 1] : [2, 3, 5].includes(r) ? [1, 1, 1] : [4, 21, 22].includes(r) ? [2, 0, 2] : r === 9 ? [3, 0, 3] : [1, 0, 0]; add('ap', a); if (d) add('dp', d); if (h) add('hp', h); } },
 };
