@@ -4,7 +4,7 @@ import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay, publicSoul, publicTerrainSoul } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
@@ -1123,10 +1123,41 @@ function openEnchantPicker(p,i){
   for(let j=ench.length-1;j>=0;j--)put(body,enchantTile(p,i,j,ench[j],j===ench.length-1));
   if(!dialog.open)dialog.showModal();
 }
-// Show just a public count in the actual slot. Keep the original unit, magic,
-// or empty placeholder fully visible, including its independent click/drag target.
+// An empty physical field slot can show its top enchant without becoming a
+// combatant. Use the same card face as other cards, and the public snapshot
+// only during replay; never look up the live card behind a hidden snapshot.
+function slotEnchantFace(p,i,ench,snapshot=false){
+  const top=ench.at(-1),j=ench.length-1;
+  const visible=snapshot?!!top?.id:visibleEnchant(top);
+  const card=visible?(snapshot?{id:top.id}:top.card):null;
+  const tile=mk(snapshot?'div':'button','card enchant-slot-card'+(visible?'':' enchant-slot-hidden back'));
+  if(!snapshot)tile.type='button';
+  tile.dataset.zone='field';tile.dataset.index=String(i);tile.dataset.player=String(p);
+  // The slot is still a valid unit/magic placement target. No publicCard or
+  // publicKey: the replay engine must never move the enchant into the clash.
+  if(!snapshot&&p===0)dropTarget(tile,{p:0,zone:'field',i});
+  const label=visible?name(card.id):'비공개 인챈트';
+  tile.setAttribute('aria-label',(i+1)+'번 칸 '+label+(snapshot?'':' · 카드 정보'));
+  if(visible){
+    const marks=snapshot?top.souls:liveSoulMarks(S,card);
+    put(tile,cardPresentation==='simple'?simpleFace(card,null,marks,'',snapshot):costFace(card,'art',marks),mk('span','art-fallback',label));
+  }else put(tile,mk('span','hidden-symbol','◆'),mk('span','hidden-label','인챈트 뒷면'));
+  if(!snapshot)tile.addEventListener('click',()=>{
+    if(visible)openDetail({p,zone:'enchant',i,j});
+    else if($('battle').dataset.layout==='b')openAttachmentInfo(p,i,'enchant',tile);
+    else openEnchantPicker(p,i);
+  });
+  return tile;
+}
+// Keep occupied card, attachment and drag controls independent. Empty slots
+// show the stack's top card, and always retain the existing stack-count badge.
 function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
   cell.dataset.enchantCount=String(ench.length);
+  if(!occupied&&ench.length){
+    const previous=cell.children[0];
+    const face=slotEnchantFace(p,i,ench,snapshot);
+    if(previous)previous.replaceWith(face);else put(cell,face);
+  }
   const trigger=snapshot?mk('span','enchant-trigger'):btn('',()=>{if($('battle').dataset.layout==='b')openAttachmentInfo(p,i,'enchant',trigger);else openEnchantPicker(p,i);},'enchant-trigger');
   trigger.dataset.enchantCount=String(ench.length);
   trigger.dataset.index=String(i);trigger.dataset.player=String(p);
@@ -1137,17 +1168,17 @@ function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
 }
 // Use the same engine-backed player information in either layout, never a duplicate.
 function playerInfo(i,inRail) {
-  const P=S.players[i],meta=mk('div','side-meta'+(inRail?' player-summary':''));meta.dataset.summaryPlayer=i;
+  const P=S.players[i],shownSoul=publicSoul(S,i),meta=mk('div','side-meta'+(inRail?' player-summary':''));meta.dataset.summaryPlayer=i;
   const head=mk('div','side-head');put(head,mk('h2','',i?(inRail?'상대':'상대 · 컴퓨터'):'나'));
   if(!inRail)put(head,mk('small','',(i?enemyDeck:myDeck).name));
   if(S.phase!=='over')put(head,mk('span','side-role '+role(S,i),role(S,i)==='atk'?'공격턴':'방어턴'));
   put(meta,head);
   const metrics=mk('div','metrics');
-  for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',P.soul.t],['deck','덱',P.deck.length]]) {
+  for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',shownSoul.t],['deck','덱',P.deck.length]]) {
     const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
-  put(meta,soulChips(P.soul.a));
+  put(meta,soulChips(shownSoul.a));
   if(boardMode())put(meta,mk('span','hand-total','핸드 '+P.hand.filter(Boolean).length+'/'+P.hand.length));
   return meta;
 }
@@ -1321,7 +1352,8 @@ function eventText(e) {
     case 'phase':return phaseNames[e.phase]||null;
     case 'terrain': {
       const label=p+' 지형 배치 · '+card(), s=e.soul;
-      return s?label+' · 소비('+costText(s.paid)+') · 생산('+productionText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+' · 총 소울 '+s.before+' → '+s.after:label;
+      const totals=e.p===0?s:publicTerrainSoul(e);
+      return s?label+' · 소비('+costText(s.paid)+') · 생산('+productionText(s.produced)+')'+(s.bonus?' · 지형 보너스 +1':'')+(totals?' · 총 소울 '+totals.before+' → '+totals.after:''):label;
     }
     case 'summon':return p+(e.by==='effect'?' 효과 소환':' 직접 소환')+' · '+card();
     case 'equip':return p+' 아이템 장착 · '+card();

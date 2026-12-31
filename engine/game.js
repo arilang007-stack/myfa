@@ -135,6 +135,7 @@ function fillSoul(S, P) {
   t += P.fullBonus;
   for (const k in P.nextSoul.a) a[k] = Math.max(0, (a[k] || 0) + P.nextSoul.a[k]);
   t = Math.max(0, t + P.nextSoul.t);
+  hiddenSoulPayments.delete(P);
   P.soul = { a, t }; P.nextSoul = { a: {}, t: 0 };
   if (P.nextAll) { const n = P.nextN ?? t; P.soul = { a: { [P.nextAll]: n }, t: n }; delete P.nextAll; delete P.nextN; }   // 3-90: 다음 소울은 모두 그 속성
 }
@@ -180,6 +181,52 @@ export function canPay(P, cost) {
   for (const k in cost.a) if ((P.soul.a[k] || 0) < cost.a[k]) return false;
   return true;
 }
+// Presentation-only payment ledger. The real soul balance, legality, RNG and
+// logs remain untouched. Reset at the income boundary, not at card removal:
+// a face-down card destroyed/returned without disclosure must not leak its cost.
+const hiddenSoulPayments=new WeakMap(), publicTerrainTotals=new WeakMap();
+function rememberHiddenSoul(P,card,cost){
+  if(!cost)return;
+  let ledger=hiddenSoulPayments.get(P);
+  if(!ledger||ledger.soul!==P.soul){ledger={soul:P.soul,entries:new Map()};hiddenSoulPayments.set(P,ledger);}
+  const key=card.k;
+  let entry=ledger.entries.get(key);
+  if(!entry){entry={id:card.id,t:0,a:{},missing:new Set()};ledger.entries.set(key,entry);}
+  entry.t+=cost.t||0;
+  for(const [k,n] of Object.entries(cost.a||{})){
+    if(!(k in P.soul.a))entry.missing.add(k);
+    entry.a[k]=(entry.a[k]||0)+n;
+  }
+}
+function discloseSoulPayment(S,card){
+  if(!card)return;
+  for(const P of S.players){
+    const ledger=hiddenSoulPayments.get(P),entry=ledger?.entries.get(card.k);
+    if(entry?.id===card.id)ledger.entries.delete(card.k);
+  }
+}
+// Public balance shows confirmed expenses only. Hidden spend remains private,
+// even if another card was paid for or the hidden card left the field.
+export function publicSoul(S,side,viewer=0){
+  const P=S.players[side], result={t:P.soul.t,a:{...P.soul.a}};
+  if(side===viewer)return result;
+  const ledger=hiddenSoulPayments.get(P);
+  if(!ledger||ledger.soul!==P.soul)return result;
+  // Effects can publicly move a previously hidden magic without casting it.
+  for(const F of S.players){
+    for(const u of F.field)if(u?.publicResult===true)discloseSoulPayment(S,u.card);
+    for(const stack of F.ench)for(const e of stack)if(e.open===true)discloseSoulPayment(S,e.card);
+  }
+  const missing=new Set();
+  for(const entry of ledger.entries.values()){
+    result.t+=entry.t;
+    for(const [k,n] of Object.entries(entry.a))result.a[k]=(result.a[k]||0)+n;
+    for(const k of entry.missing)missing.add(k);
+  }
+  for(const k of missing)if(result.a[k]===0)delete result.a[k];
+  return result;
+}
+export const publicTerrainSoul=event=>publicTerrainTotals.get(event);
 function pay(P, cost) {          if (!cost) return; // 속성 구슬 = 속성 1 + 총 1, 무 구슬 = 총 1 (cost.t가 총량)
   for (const k in cost.a) P.soul.a[k] = (P.soul.a[k] || 0) - cost.a[k];   // 비용이 0으로 깎인 속성은 소울에 칸이 없을 수 있음(NaN 방지)
   P.soul.t -= cost.t;
@@ -335,7 +382,8 @@ function publicReplayBoard(S){
       const prod=terrainProduction(S,c);
       return {id:c.id,production:prod?{t:prod.t,a:{...prod.a}}:null,souls:liveSoulMarks(S,c)};
     });
-    return {p:P.i,field,back,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:P.soul.t},attributes:{...P.soul.a},ench:P.ench.map(stack=>stack.map(e=>({
+    const shownSoul=publicSoul(S,P.i);
+    return {p:P.i,field,back,grave:P.grave.length,metrics:{life:P.life,lp:P.lp,deck:P.deck.length,soul:shownSoul.t},attributes:shownSoul.a,ench:P.ench.map(stack=>stack.map(e=>({
       owner:e.owner,...(e.owner===0||e.open===true?{id:e.card.id,souls:liveSoulMarks(S,e.card),keep:e.keep,up:e.up,ok:e.ok,open:e.open}:{id:null})
     })))};
   });
@@ -497,14 +545,15 @@ function act0(S, a) {
       synergy(S,hooks(S));break;
     }
     case 'terrain': {
-      const before = P.soul.t;
+      const before = P.soul.t, publicBefore=publicSoul(S,P.i,other(P.i)).t;
       const c = handTake(P, a.h); P.lp -= cd.lp || 0; pay(P, cd.cost); P.back.push(c); P.placed = true;
       const pr = terrainProduction(S,c);                           // 내려놓은 그 턴부터 소울 생성
       if (pr) { for (const k in pr.a) P.soul.a[k] = (P.soul.a[k] || 0) + pr.a[k]; P.soul.t += pr.t; }
       const bonus = P.fullBonus ? 0 : fullBonus(S, P);
       if (bonus) { P.fullBonus = bonus; P.soul.t += bonus; }
       const soul = (cd.cost || bonus) && { before, paid: cd.cost, produced: pr, ...(bonus && {bonus}), after: P.soul.t };
-      ev(S, { e: 'terrain', p: P.i, id: c.id, ...(soul && { soul }) }); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
+      const terrainEvent=ev(S, { e: 'terrain', p: P.i, id: c.id, ...(soul && { soul }) });
+      publicTerrainTotals.set(terrainEvent,{before:publicBefore,after:publicSoul(S,P.i,other(P.i)).t}); synergy(S, hooks(S)); break;   // 지형 수가 바뀌면 오라도 다시 계산
     }
     case 'summon': {
       const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
@@ -516,7 +565,7 @@ function act0(S, a) {
       if (!c.blank) { S.summoning = u; try { runEffects(S, hooks(S), c.id, P.i, ['on_summon'], { self: u, src: c.id, fromHand: true }); } finally { S.summoning = null; } } break;   // 소환시 효과(3-3 2차)
     }
     case 'magic': {
-      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); rememberHiddenSoul(P,c,cd.cost); pay(P, cd.cost); P.placed = true;
       openPlacementSlot(S, P);
       P.field[a.slot] = { kind: 'M', card: c, slot: a.slot, lv: c.lvOv ?? (cd.lv || 0), owner: P.i, acted: false, placedTurn: S.turn, handSetOwner: P.i, handSetId: c.id };
       ev(S, { e: 'magicSet', p: P.i, id: c.id, slot: a.slot, hidden: true }); if (S.opt.frontInsert && !S.opt.fixed) synergy(S, hooks(S)); break;   // 상대에겐 전투까지 뒷면
@@ -529,7 +578,7 @@ function act0(S, a) {
       directEquip(S, P, u, c); synergy(S, hooks(S)); break;
     }
     case 'enchant': {
-      const c = handTake(P, a.h); pay(P, cd.cost); P.placed = true;
+      const c = handTake(P, a.h); rememberHiddenSoul(P,c,cd.cost); pay(P, cd.cost); P.placed = true;
       const destination = enchantDestination(S,P.i,c), F = S.players[destination.field];
       F.ench[destination.slot].push({ card: c, owner: P.i, keep: c.keepOv || +cd.keep || 1, up: Math.max(0, (cd.up || 0) + (c.hup || 0)), placedTurn: S.turn, ok: true, open: false });
       delete c.keepOv;                                          // 옮겨진 인첸트의 남은 유지턴은 한 번만
@@ -562,7 +611,7 @@ function enchantUpkeep(S) {
       const e = st.at(-1);
       if (!e || e.owner !== P.i || e.placedTurn >= S.turn || !timingOk(Ct(S, e.card), role(S, F.i))) return;
       e.ok = P.soul.t >= e.up;
-      if (e.ok) P.soul.t -= e.up;
+      if (e.ok) { if(!e.open&&e.up)rememberHiddenSoul(P,e.card,{t:e.up,a:{}}); P.soul.t -= e.up; }
       if (e.up) ev(S, { e: 'enchantUpkeep', p: P.i, field: F.i, slot, up: e.up, paid: e.ok });
     });
   }
@@ -597,6 +646,7 @@ function enchantStart(S) {
     if (F.ench[slot].at(-1) !== e || !timingOk(Ct(S, e.card), role(S, F.i))) continue;
     if (!e.ok) { ev(S, { e: 'enchantIdle', field: F.i, slot, owner: e.owner, id: e.card.id }); continue; }
     e.open = true;
+    discloseSoulPayment(S,e.card);
     ev(S, { e: 'enchant', field: F.i, slot, owner: e.owner, id: e.card.id });
     fireEnchant(S, F, e, slot);
   }
@@ -644,6 +694,7 @@ function defFront(S, D) {
 function fireMagic(S, P, m, opponent=null, duel=null) {
   // 효과가 도는 동안 마법은 자기 칸을 차지하고, 효과가 끝난 뒤 소각장으로 감(12-25 원작 확인)
   m.acted = true; S.casting = (S.casting || 0) + 1; const was = S.castM; S.castM = m; const made = S.castMade; S.castMade = 0;
+  discloseSoulPayment(S,m.card);
   const event=ev(S, { e: 'magic', p: P.i, slot: m.slot, id: m.card.id, lv: m.lv });
   // Display context only: the already chosen opposing combatant is not a spell target.
   const capture=replayCapture.get(S);
@@ -777,6 +828,7 @@ function fireBoth(S, A, x, D, y) {
   const capture=replayCapture.get(S);
   const pair=capture?list.map(([P,m])=>({p:P.i,slot:m.slot,id:m.card.id,key:m.card.k,lv:m.lv,revealedSpell:true})):null;
   if(capture){for(const m of [x,y]){capture.revealedMagic.add(m);capture.revealedMagicByCard.set(m.card,m);}}
+  for(const m of [x,y])discloseSoulPayment(S,m.card);
   let first=true;
   for (const [P, m] of list) if (P.field[m.slot] === m && !m.acted) {
     fireMagic(S, P, m, null, pair?{first,pair}:null);first=false;
