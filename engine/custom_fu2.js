@@ -13,7 +13,6 @@ put('U06791', { on_destroy: x => { const d = x.d(x.self), id = x.idOf('아마포
 // 소울이용: 무소울 수도 지금 값(유소울로 바꾼 만큼 줄어듦)
 put('U06827', { on_attack: x => { if (x.ap < 1) return; const k = soulOf(x, x.self), n = Math.max(0, k.t - colored(k)); if (n) x.add([x.self], { ap: n }); } });
 put('U06829', { on_attack: x => { if (x.ap < 1 || !x.other) return; const k = soulOf(x, x.other), c = colored(k); if (!c || k.t - c <= 0) x.kill([x.other]); } });
-put('U06830', { on_attack: x => { if (x.ap < 1 || !x.other) return; const k = soulOf(x, x.other), c = colored(k), n = Math.abs(c - (k.t - c)), u = x.B.find(v => v.slot > x.fx.foeSlot && !v.acted); if (n && u) x.hp([u], n); } });
 // 격노: 방어로 깎인 HP만큼 AP (카드 행 조건을 엔진이 못 읽어 동작 안 함)
 put('U06796', { on_damaged: x => { const n = x.fx.hpDmg || 0; if (n) x.add([x.self], { ap: n }); } });
 // '상대 유닛'은 전투 상대(적 1번 유닛이 아님)

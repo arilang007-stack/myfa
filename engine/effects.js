@@ -1657,7 +1657,7 @@ function buildRule(row) {
   }
 
   if(trigger==='on_defend'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='방어시'&&value==='hp=+(아군·적군 백필드 맨 뒤 지형 이름 수 차이);filter=최소1'){
-    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{const L=c.S.players.map(p=>p.back.at(-1));if(L.some(x=>!x))return;const N=L.map(x=>[...c.S.cards[x.id].n.replace(/\s+/g,'')].length);mod(H,u,'hp',Math.max(1,Math.abs(N[0]-N[1])),false,{until:'fight'});}};
+    return {phase:'pre',atoms:[],tfs:[],gate:false,needFoe:false,target:'self',run:(c,u,H)=>{const L=c.S.players.map(p=>p.back.at(-1));if(L.some(x=>!x))return;const N=L.map(x=>[...c.S.cards[x.id].n.replace(/\s+/g,'')].length);mod(H,u,'hp',Math.max(1,Math.abs(N[0]-N[1]))*(c.foe&&H.stat(c.foe,'ap')<=0?2:1),false,{until:'fight'});}};   // 상대 AP가 0이면 두 배로 늘어남(원작)
   }
 
   if(trigger==='on_attack'&&target==='self'&&op==='modify_stats'&&d==='this_attack'&&cond==='AP ≥ 1'&&value==='ap=+(아군 숲 속성 유닛 수);hp=+(아군 숲 속성 유닛 수)')value='ap=+(자신 제외 아군 숲 속성 유닛 수);hp=+(자신 제외 아군 숲 속성 유닛 수)';

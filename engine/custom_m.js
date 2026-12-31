@@ -1,7 +1,7 @@
 import { permanentHandSoulChange, temporaryHandDiscount } from './hand.js';
 // M조 유닛 직접 코드. 키를 쓰면 그 카드의 해당 시점 effects.json 행 전부를 대신함.
 // 에피소드 1~3 카드 번호 범위(data/cards_full.csv '에피소드' 열에서 뽑음)
-import { pawangName } from './series.js';
+import { pawangName, PAWANG_LATE } from './series.js';
 const EP13 = [["I",1,309],["L",1,40],["M",1,69],["M",71,150],["M",152,204],["M",206,211],["M",213,235],["M",238,249],["M",1992,1997],["U",1,498],["U",3920,3925],["U",4351,4357]];
 const ep13 = id => EP13.some(([p, a, b]) => id[0] === p && +id.slice(1) >= a && +id.slice(1) <= b);
 const COLORS = ['불', '물', '숲', '금속', '대지', '빛', '암흑'];
@@ -103,7 +103,8 @@ export default {
   U02219: { turn_start: divine },
   U02520: { on_attack: x => {
     const n = pawangName(x); if (!(x.ap >= 1) || !n) return;
-    x.equip(x.self, x.idOf(n, 'I'));
+    const u = x.self, k = PAWANG_LATE[n], id = x.idOf(n, 'I'); x.equip(u, id);
+    x.afterAttack(() => { if (k && x.live(u) && u.item?.id === id) x.add([u], { [k]: -1 }); });   // 낀 그 턴에는 상성 보너스가 늦음(원작)
   } },
   U02787: { on_destroy: x => {
     const pick = L => L[Math.floor(x.S.rng.next() * L.length)];

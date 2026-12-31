@@ -415,7 +415,8 @@ function destroy(S, P, u, why, by = null) {
   synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
   // 자신 파괴시(방어기술). by = 파괴시킨 상대 유닛(전투·기술), 없으면 상대 조건 행은 건너뜀
   // 사용자 12-19: 마법·아이템 효과로 파괴되면 "자신 파괴시"(방어기술)는 발동하지 않음(전투·기술로 맞아 죽을 때만)
-  if (u.kind === 'U' && why !== 'effect' && (S.depth || 0) < 10) {
+  // 원작의 파괴시 기술은 지금 공격받고 있는 유닛의 것만 나감: 기술에 휘말린 옆 유닛·상태로 쓰러진 유닛은 발동 안 함(1-1 원작 비교)
+  if (u.kind === 'U' && why !== 'effect' && (!['skill', 'status'].includes(why) || u === S.target) && (S.depth || 0) < 10) {
     S.depth = (S.depth || 0) + 1;
     runSkills(S, hooks(S), u, by && by.kind === 'U' ? by : null, ['on_destroy'], null, { ap0: new Map(), lost: new Map(), foeSlot: by ? by.slot : -1, why });
     // 3-50: 새크리파이스 상태
@@ -921,9 +922,9 @@ function fight(S, A, u, D, d, rate) {
 // 2 = 전투 중 표시. 기술이 행동불능(true)·행동 회복(false)으로 바꾸지 않았으면 끝나고 원래 값으로 되돌림
 function strike(S, P, s, Q, t, kind) {
   const was = [s, t].map(u => u.acted); s.acted = t.acted = 2;
-  S.striking = (S.striking || 0) + 1;
+  S.striking = (S.striking || 0) + 1; const aim = S.target; S.target = t;
   try { return strike0(S, P, s, Q, t, kind); }
-  finally { S.striking--; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
+  finally { S.striking--; if (aim) S.target = aim; else delete S.target; [s, t].forEach((u, i) => { if (u.acted === 2) u.acted = was[i]; });
             for (const p of S.players) for (const u of p.field) if (u?.acted === 2) u.acted = was[u.owner === P.i ? 0 : 1]; }   // 싸우다 다른 카드로 바뀐 유닛
 }
 function strike0(S, P, s, Q, t, kind) {

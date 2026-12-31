@@ -167,7 +167,7 @@ P.U06423 = { hero: graveHero(d => d.aff === '트윙클', '트윙클전송진') }
 P.U06491 = { hero: x => { const u = x.A[0]; if (u) u.kills = (u.kills || 0) + 1; x.frontMagic(x.idOf('화룡의가호', 'M')); } };
 
 // ---------- 소울크로스 부여 ----------
-const soulCross = x => { if (x.ap < 1 || !x.other) return; const c = x.d(x.other).cost || { a: {}, t: 0 }, col = Object.values(c.a || {}).reduce((n, v) => n + v, 0), n = Math.abs(col - (c.t - col)), u = nextFoeReady(x); if (n && u) x.hp([u], n); };
+const soulCross = x => { if (x.ap < 1 || !x.other) return; const o = x.other, u = nextFoeReady(x), n = Math.abs(x.up(o) - (o.lv - x.neutral(o))); if (n && u) x.hp([u], n); };
 reg('06396 06398 06400 06402 06404 06406 06408', { on_attack: noop, shadow: [x => x.grantOwn([x.self], '소울크로스')], skills: { 소울크로스: { on_attack: soulCross } } });
 
 // ---------- 공체합에 따라 비용이 늘어나는 섀도우펌핑(1 → 11 이상 2 → 20 이상 3) ----------
@@ -224,7 +224,7 @@ P.U06779 = { shadow: [x => { x.self.sealed = false; x.grantOwn([x.self], '기술
 const randAp = x => { x.self.mods.push({ s: 'ap', set: 3 + x.S.rng.int(5), until: 'perm' }); };
 reg('06828 06831 06832', { shadow: [randAp] });
 P.U06829 = { on_attack: x => { if (x.ap < 1 || !x.other) return; const c = x.d(x.other).cost || { a: {}, t: 0 }, col = Object.values(c.a || {}).reduce((n, v) => n + v, 0); if (!col || c.t - col <= 0) x.kill([x.other]); }, shadow: [randAp] };
-P.U06830 = { on_attack: soulCross, shadow: [randAp] };
+P.U06830 = { on_attack: noop, shadow: [randAp] };
 P.U06833 = { on_attack: x => { if (x.ap < 1) return; x.fx.bonus += others(x).filter(u => x.skill(u) === x.skill(x.self)).length; }, shadow: [randAp] };
 P.U06834 = { on_destroy: x => { const k = x.killer; if (!k) return; const sh = x.S.ab[k.card.id]?.sh || []; if (!k.noAbility && sh.some((_, i) => !k.shGone?.includes(i))) x.kill([k]); }, shadow: [randAp] };
 

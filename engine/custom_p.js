@@ -389,12 +389,9 @@ const P = {
   },
   U07335: {
     on_summon: x => { if (x.A.some(u => u !== x.self && (x.d(u).dp || 0) >= 40)) perm(x, [x.self], { hp: 1 }); else perm(x, [x.self], { ap: 3, hp: 1 }); },
-    on_kill: x => {
-      if (!x.other) return;
-      const L = ['고대의반지', '고대의벨트', '고대의신발', '고대의검', '고대의갑옷', '고대의투구'], id = x.idOf(L[Math.min(6, Math.max(1, x.other.lv)) - 1], 'I');
-      if (id) x.equip(x.self, id);
-    },
+    on_kill: x => ancientGear(x),
   },
+  U04195: { on_kill: x => ancientGear(x) },
   U05665: {
     on_status_end: x => { if (x.stName !== '카운팅이큅') return false; const id = gearOf(x); if (id) x.equip(x.self, id); },
     on_destroy: x => { const h = handUnit(x), id = gearOf(x); if (h && id) h.gear = id; },
@@ -647,6 +644,13 @@ P.U03702 = {
   on_status_start: () => 'table',
 };
 
+// 고대의힘: 파괴한 유닛 레벨에 따른 고대시리즈 장착. 신발만 상성 보너스가 그 턴에는 아직 없음(원작 1-1)
+const ancientGear = x => {
+  if (!x.other) return;
+  const u = x.self, n = ['고대의반지', '고대의벨트', '고대의신발', '고대의검', '고대의갑옷', '고대의투구'][Math.min(6, Math.max(1, x.other.lv)) - 1], id = x.idOf(n, 'I');
+  if (!id) return; const had = u.item; x.equip(u, id);
+  if (n === '고대의신발') x.afterAttack(() => { if (x.live(u) && u.item && u.item !== had && u.item.id === id) x.add([u], { ap: -1, hp: -1 }); });
+};
 export default P;
 
 function sky() {

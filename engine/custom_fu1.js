@@ -162,7 +162,7 @@ export default {
     if (x.live(o) && i < P.field.length) { x.S.players[o.owner].field[o.slot] = null; P.field[i] = o; o.owner = P.i; o.slot = i; }
   } },
   // 핸드·덱 이동/교체는 game.js 가 킬로 세지 않으므로(fx.removed) 킬 수를 빼면 -1 이 됨
-  U02115: { on_attack: x => { const o = x.other; if (x.ap < 1 || !(o?.kills > 0)) return; x.set([o], { ap: 0, dp: 0 }); x.toHand([o]); } },
+  U02115: { on_attack: x => { const o = x.other; if (x.ap < 1 || !(o?.kills > 0)) return; (x.fx.o ||= { mul: 1, div: 1 }).DP = x.raw(o, 'dp'); x.set([o], { ap: 0, dp: 0 }); x.toHand([o]); } },
   U03194: { on_attack: x => {
     const t = x.other; if (x.ap < 1 || !t || !(t.kills >= 1)) return;
     x.toBack([t]); t.acted = true;

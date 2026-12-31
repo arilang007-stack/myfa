@@ -4,3 +4,5 @@ const PAWANG = ['패황의망토', '패황의갑주', '패황의대부', '패황
 const pick = L => x => L[(x.foe.soul?.t || 0) - 1] || null;
 export const legendName = pick(LEGEND);
 export const pawangName = pick(PAWANG);
+// 공격으로 저절로 낀 그 턴에는 상성 보너스가 아직 없는 네 가지(원작 1-1 확인). 갑주·대부·철장갑은 바로 붙음
+export const PAWANG_LATE = { 패황의투구: 'hp', 패황의망토: 'ap', 패황의전투마: 'ap', 패황의석궁: 'dp' };

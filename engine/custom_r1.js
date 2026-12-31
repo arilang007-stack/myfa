@@ -2,7 +2,7 @@ import { permanentHandSoulChange } from './hand.js';
 import { pumpCost } from './pump_cost.js';
 import { equipForTurn } from './shadow_helpers.js';
 // R1조: 남은 유닛 구현. custom_v1.js 형식(x = effects.js 직접 코드 도우미). 추정은 R1/assumptions.md
-import { pawangName } from './series.js';
+import { pawangName, PAWANG_LATE } from './series.js';
 import { dispelMagic } from './data/card-types.js';
 import { stat as unitStat } from './game.js';
 const M = {};
@@ -640,8 +640,8 @@ full('07331', {
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
   atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; x.afterAttack(() => { if (!x.live(x.self) || x.self.item) return;   // 이미 아이템이 있으면 그대로(원작)
-    const k = { 패황의갑주: 'ap', 패황의망토: 'ap', 패황의전투마: 'ap', 패황의대부: 'hp', 패황의투구: 'hp', 패황의철장갑: 'dp', 패황의석궁: 'dp' }[n];
-    x.equip(x.self, x.idOf(n, 'I')); if (k && x.self.item) x.add([x.self], { [k]: -1 }); }); },   // 저절로 낀 그 턴에는 상성 보너스가 없음(원작)
+    const k = PAWANG_LATE[n];
+    x.equip(x.self, x.idOf(n, 'I')); if (k && x.self.item) x.add([x.self], { [k]: -1 }); }); },   // 낀 그 턴에는 이 네 가지만 상성 보너스가 없음(원작)
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });
