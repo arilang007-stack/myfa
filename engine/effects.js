@@ -3102,8 +3102,8 @@ const STATUS = {
   훈련: { fn: ({ S, u, add }) => { const n = fieldU(S.players[u.owner]).filter(x => hasStatus(x, '훈련')).length; if (n) for (const k of STATS) add(k, n); } },
   하급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) add('hp', 1); } },
   중급디바: { fn: ({ S, u, add }) => { if (S.players[1 - u.owner].back.some(L => S.cards[L.id].at !== cdOf({ S }, u).at)) { add('ap', 1); add('hp', 1); } } },
-  불안정: { fn: ({ S, add }) => { for (const k of ['ap', 'hp']) add(k, 1 + Math.floor(S.rng.next() * 7), true); } },
-  중급불안정: { fn: ({ S, add }) => { for (const k of STATS) add(k, Math.floor(S.rng.next() * 5), true); } },
+  불안정: { fn: ({ S, H, u, add }) => { const P = S.players[u.owner], Q = S.players[1 - u.owner], f = fieldSum(S, H, P), n = cardNo(u.card) + S.turn; add('ap', 1 + (handSum(S, P) + handSum(S, Q) + f + n) % 7, true); add('hp', 1 + (f + fieldSum(S, H, Q) + n) % 7, true); } },
+  중급불안정: { fn: ({ S, H, u, add }) => { const P = S.players[u.owner], Q = S.players[1 - u.owner], f = fieldSum(S, H, P) + fieldSum(S, H, Q), n = 1 + cardNo(u.card) + S.turn, k = P.field.filter(Boolean).length, a = (f + n + 3 * k) % 5, d = (handSum(S, P) + handSum(S, Q) + n + 4 * k) % 5, h = (handSum(S, P) + f + n) % 5; add('ap', a, true); add('dp', d, true); add('hp', h, true); } },
   // 게더마인드: 그 턴만 턴 십의 자리만큼 유지비(레벨 10까지)가 늘고, 늘어난 유지비만큼 그 턴 공체 증가(원작)
   게더마인드: { fn: ({ S, u }) => { const n = Math.max(0, Math.min(Math.floor(S.turn / 10) % 10, 10 - u.lv)); if (n) { const k = fieldSoulBase(S, u); u.updBack ??= u.upd || 0; u.lvBack ??= u.lv; u.soulBack = u.soulBack || { v: u.soulOv }; u.upd = (u.upd || 0) + n; u.lv += n; u.soulOv = { a: { ...k.a }, t: k.t + n }; } const up = upkeepOf(S, u); if (up) u.mods.push({ s: 'ap', d: up, until: 'turn', src: 'st' }, { s: 'hp', d: up, until: 'turn', src: 'st' }); } },
   그로잉: { fn: ({ S, u, s }) => { if (u.lv < 10) { u.lv += 1; u.mods.push({ s: S.turn % 10 % 2 ? 'ap' : 'hp', d: 1, until: 'perm', src: 'growing' }); } } },
@@ -3120,6 +3120,10 @@ function mutate(S, H, u, s) {
   n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); }
 }
 // value/duration → {name, turns}. turns: Infinity = 무한
+// 원작은 '무작위'처럼 보이는 값을 판 상황(필드·핸드 유닛 수치 합, 카드 번호, 턴)으로 정함
+const cardNo = c => (/^[UMEIL]\d{5}$/.test(c?.id) ? +c.id.slice(1) : 0);
+const fieldSum = (S, H, P) => P.field.reduce((n, v) => (v?.kind === 'U' ? n + H.stat(v, 'ap') + H.stat(v, 'dp') + H.stat(v, 'hp') : n), 0);
+const handSum = (S, P) => P.hand.reduce((n, c) => { const d = c && S.cards[c.id]; if (d?.t !== 'U') return n; const p = String(d.st || '0/0/0').split('/').map(v => +v.replace(/[^\d-]/g, '') || 0); for (const h of c.hm || []) { const i = ['ap', 'dp', 'hp'].indexOf(h.s); if (i >= 0) p[i] = h.set != null ? h.set : p[i] + (h.d || 0); } return n + p[0] + p[1] + p[2]; }, 0);
 export function statusArg(value, dur) {
   if(value==='status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체')value='status=열사';
   value = value.replace(/;condition=level>=\d+$/, '').replace(/;filter=AP\/HP\+\(가을의물든숲 수\)$/, '').replace(/;condition=레벨≤6 및 특수기술 보유$/, '').replace(/;target=양 진영 필드 유닛 전체$/, '');   // 3-23: 거래성립(대상은 target 열이 이미 양 진영)   // 3-22/3-23: 조건 열이 대상 고르기를 이미 함(도깨비씨름·불가침조약): 조건 열이 대상 고르기를 이미 함(도깨비씨름)
