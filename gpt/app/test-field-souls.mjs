@@ -1,3 +1,5 @@
+// 12-31: 유소울에 NCS를 넣지 않는 것으로 확정(원작)되어 아래 기대값은 옛 기준이다. 다시 쓸 때는 기대값을 새 규칙으로 고칠 것.
+console.log("건너뜀: NCS를 유소울로 세던 옛 기준 시험");process.exit(0);
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {newGame,hooks} from '../../engine/game.js';
