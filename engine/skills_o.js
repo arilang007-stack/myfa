@@ -238,7 +238,7 @@ ATK.일곱개의탄창 = k => {
 
 // ---------- 399~584번 ----------
 const later = (k, u, name, t) => { u.st = (u.st || []).filter(s => s.name !== name); if (u.st.length >= 3) u.st.shift(); u.st.push({ name, left: t, src: null, eid: null, n: 0, total: t }); };   // 거는 턴에는 발동 안 함
-const half = n => T((n + 1) / 2), colorUp = (k, u) => { const at = attr(k, u), a = { ...k.x.colors(u) }; if (u.lv >= 10 || !at || at === '무') return; a[at] = (a[at] || 0) + 1; u.lv++; u.soulOv = { a, t: u.lv }; u.card.costOv = { a: { ...a }, t: u.lv }; u.card.lvOv = u.lv; u.card.lvPerm = true; };
+const half = n => T((n + 1) / 2), colorUp = (k, u) => { const at = attr(k, u), a = k.x.colorsRaw(u); if (u.lv >= 10 || !at || at === '무') return; a[at] = (a[at] || 0) + 1; u.lv++; u.soulOv = { a, t: u.lv }; u.card.costOv = { a: { ...a }, t: u.lv }; u.card.lvOv = u.lv; u.card.lvPerm = true; };
 const unsym = (u, s) => u.mods.push({ s: 'symrm:' + s, syms: ['★', '▲', '▼'], until: 'perm' });   // 원래 기호를 지움(지우지 않으면 새 기호가 안 붙음)
 const swordless = (k, u) => { for (const s of ['ap', 'dp', 'hp']) if (['★', '▲'].includes(k.x.symOf(u, s))) { unsym(u, s); k.x.symbol([u], s + '=▼'); } };
 const landCount = (P, ...ids) => P.back.filter(c => ids.includes(c.id)).length;

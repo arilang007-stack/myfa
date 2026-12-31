@@ -562,7 +562,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
-    blank: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }),
+    blank: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }), colorsRaw: u => ({ ...fieldSoulRaw(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = u.card; const v = H.summon(Q, h.id, at, { card: h }); if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
@@ -782,7 +782,7 @@ function itemSkills(S, me, rows) {
 export function runEffects(S, ...a) { const q = upkeepMark(S); S.fxDepth = (S.fxDepth || 0) + 1; try { return runEffects0(S, ...a); } finally { if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
 // 원작에서는 유지비와 무소울(빈 구슬)이 같은 값 하나이고, 레벨 = 유소울 + 무소울(12-25 원작 확인).
 // 효과가 끝났을 때 유지비만 바뀌었으면 레벨도, 레벨만 바뀌었으면 유지비도 같이 바꾼다. NCS 유닛의 무소울은 유지비가 아님
-const paintOf = (S, u) => Object.values(fieldSoulBase(S, u).a).reduce((a, b) => a + b, 0);
+const paintOf = (S, u) => Object.values(fieldSoulRaw(S, u).a).reduce((a, b) => a + b, 0);
 function upkeepMark(S) { if (S.fxDepth) return null; const m = new Map(); for (const P of S.players) for (const u of P.field) if (u && u.kind === 'U') m.set(u, [upkeepOf(S, u), u.lv, paintOf(S, u), u.soulOv]); m.skills = /^[ME]/.test(S.castM?.card.id || '') && !SKILL_ADD.has(S.castM.card.id) ? skillMark(S.players.flatMap(P => P.field)) : null; m.zones = S.players.map(P => [P.hand, P.back].map(Z => [...Z].map(c => c && [c, c.id]))); return m; }
 // 교체로 밀려난 핸드·지형 카드도 소각장으로 감(12-25 원작 확인): 같은 칸의 카드가 다른 카드로 바뀌었는데 원래 카드가 아무 데도 없으면 소각장에 넣음
 // '부여'는 두 기술 칸을 다 바꿈: 새로 받은 기술에 solo 표시(반대쪽 기술은 일반이 됨)
@@ -819,11 +819,11 @@ function settleUpkeep(S, m) {
     const put = n => { u.lv = Math.max(0, u.lv + n); if (du && dl !== du) { if (u.soulOv) u.soulOv = { a: { ...u.soulOv.a }, t: u.soulOv.t + du }; else u.neutralAdd = (u.neutralAdd || 0) + du; } };
     if (!dl) put(dc + du); else if (dl === dc) put(du); else if (dl === du) put(dc);
     else if (!du && !u.ncs && S.castM && dl > dc && S.castM.card.id !== 'M00459') {   // 마법의 '레벨 증가'는 자기 속성 유소울이 느는 것(유지비 그대로, 12-25 원작 확인)
-      const at = S.cards[u.card.id].at, k = fieldSoulBase(S, u), n = dl - dc; if (u.lvBack != null) u.soulBack = u.soulBack || { v: u.soulOv };
+      const at = S.cards[u.card.id].at, k = fieldSoulRaw(S, u), n = dl - dc; if (u.lvBack != null) u.soulBack = u.soulBack || { v: u.soulOv };
       u.soulOv = { a: { ...k.a, [at]: (k.a[at] || 0) + n }, t: k.t + (k.t < u.lv ? n : 0) }; delete u.neutralAdd;
     } else if (!du && !u.ncs) u.upd = (u.upd || 0) + Math.max(-upkeepOf(S, u), dl - dc);
     if (u.lv > 10) { let over = u.lv - 10; u.lv = 10;
-      const k = u.soulOv && fieldSoulBase(S, u); if (k) for (const [at, n] of Object.entries(k.a)) { const cut = Math.min(over, Math.max(0, paintOf(S, u) - c), n); if (cut > 0) { k.a[at] -= cut; k.t -= cut; over -= cut; u.soulOv = k; delete u.neutralAdd; } }   // 늘던 유소울이 10에서 멈춤
+      const k = u.soulOv && fieldSoulRaw(S, u); if (k) for (const [at, n] of Object.entries(k.a)) { const cut = Math.min(over, Math.max(0, paintOf(S, u) - c), n); if (cut > 0) { k.a[at] -= cut; k.t -= cut; over -= cut; u.soulOv = k; delete u.neutralAdd; } }   // 늘던 유소울이 10에서 멈춤
       u.upd = (u.upd || 0) - Math.min(over, upkeepOf(S, u)); }   // 레벨(소울 합)은 10까지(12-25 원작 확인)
   }
 }
@@ -3871,9 +3871,13 @@ function selfGrant(fx, eid) {
 const upOf = (c, u) => upkeepOf(c.S,u);
 // 반반 구슬(한 칸에 두 속성)이 있는 유닛은 유소울 수가 구슬 수보다 하나 많음 → 무소울을 셀 때 되돌림(원작)
 function dualBead(S,u){const d=S.cards[u.card.id],k=d.cost;return !k||u.soulOv||u.ncs||u.card.costOv?0:Math.max(0,Object.values(k.a||{}).reduce((a,b)=>a+b,0)+(d.up||0)-(k.t||0));}
-export function fieldSoulBase(S,u){
+// '없음' 칸 = 무속성 유닛에 붙은 NCS. 유지비를 맞출 때만 쓰고(raw), 카드 효과가 셀 때는 색 있는 소울이 아님
+const fieldSoulRaw=(S,u)=>{
   const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
   return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
+};
+export function fieldSoulBase(S,u){
+  const k=fieldSoulRaw(S,u);delete k.a['없음'];delete k.a['무'];return k;
 }
 function convertFieldSoul(S,H,u,toColor){
   const k=fieldSoulBase(S,u),at=S.cards[u.card.id].at,colored=Object.values(k.a).reduce((a,b)=>a+b,0),up=upkeepOf(S,u);
