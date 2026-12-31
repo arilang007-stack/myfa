@@ -305,9 +305,15 @@ for(const at of Object.keys(expected))for(const e of ['magicSet','enchantSet','m
   assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),'dec','hidden placement must not expose attribute');
 }
 for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',summon:'dec',transform:'teleport',equip:'dec',status:'bell',statusGone:'bell'}))assert.equal(frameSound({kind}),cue);
-for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'flip',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
+for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'dec',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
 assert.equal(frameSound({kind:'coin',cards:[{rolled:false,f:[1]}]}),null);
 assert.equal(frameSound({kind:'magic-pair'}),null);
+for(const e of ['fieldSwap','handSwap']){
+  assert.equal(frameSound({kind:e}),'dec');
+  for(const p of [0,1])assert.equal(actionSound([{e,p}]),'dec');
+}
+assert.equal(eventSound({e:'draw',n:1}),'flip','drawing still uses its own sound');
+assert.equal(actionSound([{e:'shuffle'}]),'flip1','shuffle sound unchanged');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulUp'}}),'mup');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulDown'}}),'mdown');
 const example=[{e:'magic',id:'m'},{e:'hit'},{e:'turn'}];
@@ -450,7 +456,19 @@ for(const side of [0,1])for(const opts of [{},{burn:true},{duel:true}]){
   assert.deepEqual(a,b,'privacy presentation never changes engine state/log');
 }
 assert.match(appSource,/shownSoul=publicSoul\(S,i\)/);
-assert.match(appSource,/soulChips\(shownSoul\.a\)/);
+assert.match(appSource,/soulChips\(shownSoul\.a,shownSoul\.t\)/);
+assert.match(appSource,/soulChips\(P\.attributes,P\.metrics\.soul\)/);
+{
+  const code=appSource.slice(appSource.indexOf('function soulChips('),appSource.indexOf('// The opposing hand is visible'));
+  const mk=(_tag,cls,value='')=>Object.assign(node(cls),{textContent:value});
+  const render=new Function('mk','put',code+';return soulChips;')(mk,(parent,child)=>parent.children.push(child));
+  const chips=(attributes,total)=>render(attributes,total).children.slice(1).map(el=>el.textContent);
+  assert.deepEqual(chips({},5),['무 5']);
+  assert.deepEqual(chips({불:3,물:4},5),['무 5','불 3','물 4']);
+  assert.deepEqual(chips({불:0},0),['없음']);
+  assert.deepEqual(chips({빛:2},0),['빛 2']);
+  assert.equal(render({불:1,물:1,빛:1,암흑:1,숲:1,대지:1,금속:1},1).dataset.count,'8');
+}
 assert.match(appSource,/publicTerrainSoul\(e\)/);
 console.log('PASS hidden soul privacy: paid spell/enchant, public unit/terrain, both viewers, reveal, dual reveal, hidden destruction, new income and capture/no-capture equivalence');
 

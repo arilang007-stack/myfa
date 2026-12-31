@@ -58,10 +58,14 @@ for(const [w,h] of [[640,390],[760,390],[640,480],[768,540],[840,630],[1224,924]
 }
 console.log('PASS: enlarged stage and coin rails within 9 Fold landscape geometries (not browser rendering)');
 
-/* Both scores use one geometry and each item sits in a whole equal column.
+/* Both scores use one geometry; player/role labels sit on opposite outer edges.
    Test the layout contract and estimated camera exclusion (not actual device). */
 assert.match(css,/\.player-summary\{\s*grid-row:1;display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 for(const [i,stat] of ['soul','lp','life','deck'].entries())assert.match(css,new RegExp('\\.metric\\[data-stat='+stat+'\\]\\{grid-column:'+(i+1)+';grid-row:1'));
+assert.match(css,/\.player-summary \.side-head\{\s*grid-area:1\/1\/2\/2/);
+assert.match(css,/\.player-summary \.metrics\{\s*grid-area:1\/2\/2\/6/);
+assert.match(block('#battle[data-layout=b] .player-summary[data-summary-player="1"] .side-head'),/grid-area:1\/5\/2\/6;border-right:0;border-left:1px/);
+assert.match(block('#battle[data-layout=b] .player-summary[data-summary-player="1"] .metrics'),/grid-area:1\/1\/2\/5/);
 assert.doesNotMatch(css,/\[data-summary-player="1"\]\{padding-top:/);
 assert.doesNotMatch(css,/\[data-summary-player="1"\] \.metric\[data-stat=life\]\{order:/);
 for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1848],[1920,1080]]){
@@ -71,9 +75,9 @@ for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1
   // From the user screenshot, the camera obscured the area near x=75.5%.
   // Approximate the camera region and two-line labels by conservative text boxes.
   const camera=.755*w, radius=.012*w;
-  const soulRight=right[1]+Math.max(2.1*label,.7*value);
-  const lpLeft=right[2]-Math.max(1.15*label,.7*value);
-  assert.ok(soulRight<camera-radius&&lpLeft>camera+radius,'camera/text alignment '+w+'x'+h);
+  const lpRight=right[1]+Math.max(1.15*label,.7*value);
+  const lifeLeft=right[2]-Math.max(1.45*label,.7*value);
+  assert.ok(lpRight<camera-radius&&lifeLeft>camera+radius,'camera/text alignment '+w+'x'+h);
   assert.ok(label+value+Math.max(1,Math.min(.003*h,4))<=.066*h,'two-line stat height');
 }
-console.log('PASS: identical scoreboard order and camera-gap estimates across 7 geometries (not device rendering)');
+console.log('PASS: outer team labels, identical scoreboard order and camera-gap estimates across 7 geometries (not device rendering)');

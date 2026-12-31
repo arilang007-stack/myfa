@@ -1,4 +1,4 @@
-import {frameSound,actionSound} from './battle_audio.js?v=20261231-pace114';
+import {frameSound,actionSound} from './battle_audio.js?v=20270101-swaps121';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',

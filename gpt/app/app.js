@@ -1178,14 +1178,17 @@ function playerInfo(i,inRail) {
     const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
-  put(meta,soulChips(shownSoul.a));
+  put(meta,soulChips(shownSoul.a,shownSoul.t));
   if(boardMode())put(meta,mk('span','hand-total','핸드 '+P.hand.filter(Boolean).length+'/'+P.hand.length));
   return meta;
 }
-function soulChips(attributes){
+function soulChips(attributes,total){
   const souls=mk('div','souls');put(souls,mk('span','muted','속성 소울'));
-  for(const [key,v] of Object.entries(attributes)) {const chip=mk('span','soul',key+' '+v);chip.dataset.soul=key;put(souls,chip);}
-  if(!Object.keys(attributes).length)put(souls,mk('span','muted','없음'));
+  // Remaining neutral soul is the public total, not total minus elemental soul.
+  const entries=[['무',total],...Object.entries(attributes||{}).filter(([key])=>key!=='무')].filter(([,v])=>Number(v)>0);
+  souls.dataset.count=String(entries.length);
+  for(const [key,v] of entries) {const chip=mk('span','soul',key+' '+v);chip.dataset.soul=key;put(souls,chip);}
+  if(!entries.length)put(souls,mk('span','muted','없음'));
   return souls;
 }
 // The opposing hand is visible as a count only, during both live rendering and replay.
@@ -1456,7 +1459,9 @@ function showReplayBoard(board){
         const metrics=Array.from(summary.children).find(el=>el.className==='metrics');
         for(const cell of metrics.children)cell.children[1].textContent=P.metrics[cell.dataset.stat];
         const chips=Array.from(summary.children).find(el=>el.className==='souls');
-        chips.replaceChildren(...Array.from(soulChips(P.attributes).children));
+        const nextChips=soulChips(P.attributes,P.metrics.soul);
+        chips.dataset.count=nextChips.dataset.count;
+        chips.replaceChildren(...Array.from(nextChips.children));
       }
     }
     const row=Array.from(panel.children).find(el=>el.className==='field');
