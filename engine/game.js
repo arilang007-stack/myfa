@@ -751,6 +751,11 @@ function cardTextItem(S, u, rate) {
   for (const kv of row[4].split(';')) { const [s, v] = kv.split('='); u.mods.push({ s, d: Number(v), until: 'equip', src: it.id }); }
 }
 function itemAdjust(u) {
+  // 추가 수치와 아이템 수치의 부호가 반대면 합친 값으로 적용(▲▼ 기호가 한쪽만 막지 않게, 원작)
+  const it0 = u.item; for (const s of Object.keys(it0?.plus || {})) {
+    const p = u.mods.find(m => m.src === it0.id && m.s === s && m.until === 'perm' && m.d === it0.plus[s]), e = u.mods.find(m => m.src === it0.id && m.s === s && m.until === 'equip');
+    if (p && e && p.d * e.d < 0) { p.d += e.d; e.d = 0; if (!p.d) u.mods.splice(u.mods.indexOf(p), 1); u.mods.splice(u.mods.indexOf(e), 1); }
+  }
   magItem(u);
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
   for (let k = 0; k < (+it.flip || 0); k++) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });

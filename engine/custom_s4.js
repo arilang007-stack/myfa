@@ -241,7 +241,7 @@ Z.E00776 = { states: { 모래지옥: { start: x => { const n = x.back(x.me, '모
 Z.E00795 = { on: x => {
   const u = x.su; if (!u || x.d(u).aff !== '연합국' || !(x.d(u).dp <= 5)) return;
   if (x.up(u) > 0) u.upd = (u.upd || 0) - 1;
-  const n = x.summonAt(u.card.id, 'last', { stun: true }); if (n) n.upd = u.upd;
+  const n = x.summonAt(u.card.id, 'last', { stun: true }); if (n) { const v = x.cloneOn(n, u) || n; v.upd = u.upd; v.acted = true; }   // 능력치·상태까지 그대로 복사(원작)
 } };
 
 // ============================== 아이템 ==============================

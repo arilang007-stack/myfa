@@ -68,11 +68,11 @@ P.M02746 = { skills: { [LINK]: link } };
 P.M02747 = { activated: x => { const o = x.A.find(u => u.gsk?.name === LINK); if (!o) return; x.kill([o]); if (x.live(o)) return;
   const c = ht(x, x.me, 'U').sort((p, q) => lv(x, q) - lv(x, p))[0]; if (!c || !x.me.field.includes(null)) return; x.me.hand[x.me.hand.indexOf(c)] = null; const u = x.summonAt(c.id, 'next', { card: c }); if (u) { u.acted = false; x.handExtras(u, c); } }, skills: { [LINK]: link } };
 
-// 용맹·트랜스폼: "자신의 유소울"은 지금 소울 구성(호쾌한일격의 유소울 +1 포함)
-const brave = { on: x => { const n = colored(x, x.self); if (n) for (const s of ['ap', 'hp']) x.self.mods.push({ s, d: n, until: 'turn', src: 'st' }); } };
+// 용맹·트랜스폼: "자신의 유소울"은 지금 소울 구성(호쾌한일격의 유소울 +1 포함). 유소울 = 레벨 - 무소울(특정 속성이 없는 유닛도 셈, 원작)
+const brave = { on: x => { const n = x.own(x.self); if (n) for (const s of ['ap', 'hp']) x.self.mods.push({ s, d: n, until: 'turn', src: 'st' }); } };
 P.M02402 = { statuses: { 용맹: brave } };
 P.M03136 = { statuses: { 용맹: brave } };
-P.M02984 = { statuses: { 트랜스폼: { on: x => { const u = x.self, c = colored(x, u), m = x.up(u); u.mods.push({ s: 'ap', d: c + 1, until: 'turn', src: 'st' }); if (m) u.mods.push({ s: 'hp', d: m, until: 'turn', src: 'st' }); } } } };
+P.M02984 = { statuses: { 트랜스폼: { on: x => { const u = x.self, c = x.own(u), m = x.up(u); u.mods.push({ s: 'ap', d: c + 1, until: 'turn', src: 'st' }); if (m) u.mods.push({ s: 'hp', d: m, until: 'turn', src: 'st' }); } } } };
 
 // 시계탑광장: "추가 부여" — 핸드 유닛의 다른 추가 기술을 지우지 않음
 const addSk = (c, name, from) => { c.xsk = [...(c.xsk || []).filter(s => s.name !== name), { name, from }]; };

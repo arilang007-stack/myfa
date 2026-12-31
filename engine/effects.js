@@ -542,7 +542,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     cloneOn: (u, from, inherit) => {
       if (!live(u) || !from) return null; const P = S.players[u.owner], at = u.slot, it = u.item, C0 = { ...from, mods: (from.mods || []).map(m => ({ ...m })) }, fi = from.item;
       if (inherit) u.item = null;
-      H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u) { if (inherit) u.item = it; return null; }
+      if (u.card.id !== from.card.id) H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u && u.card.id !== from.card.id) { if (inherit) u.item = it; return null; }
       if (n.item && !inherit && S.striking) P.grave.push(n.item);
       copyUnit(C0, n); n.card = { ...from.card, k: S.uid++, made: true }; n.item = null;
       if (fi && inherit) { n.mods = it ? n.mods.filter(m => m.src !== fi.id) : n.mods.map(m => (m.src !== fi.id ? m : { ...m, src: undefined, until: 'turn' })); if (n.gsk?.src === fi.id) n.gsk = null; }

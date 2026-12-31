@@ -700,7 +700,8 @@ export const CUSTOM = {
   M03135: x => { const e = x.B[0], a = x.A.find(u => x.d(u).aff === '리빙'); if (!e || !a) return; const ev = e.lv, av = a.lv; x.kill([e, a]); if (ev < av) x.make('리빙캐슬', 'last', 1, true); },
   M03171: x => { if (x.pureSoul('빛') && x.B[0]) x.hp([x.B[0]], x.len(x.B[0]));
     const f = d => d.t === 'U' && d.at === '빛'; if (x.graveN(x.me, f) >= 3 && x.handEmpty(x.me)) { x.burn(x.me, f, 3); x.addHand(x.me, x.cardAt(x.idOf('갓보이스', 'M'), 2)); } },
-  M03184: x => { const dual = c => Object.values(x.card(c).cost?.a || {}).filter(v => v > 0).length >= 2, ok = x.A.some(u => dual(u.card) || (u.item && dual(u.item))) && x.A.length <= x.B.length;
+  M03184: x => { const dual = c => Object.values(x.card(c).cost?.a || {}).filter(v => v > 0).length >= 2, ok = x.me.field.some(u => u && (dual(u.card) || (u.item && dual(u.item)))) && x.A.length <= x.B.length;   // 필드의 마법 카드도 셈(원작)
+   
     x.hp(x.B.slice(0, 2), 3); if (ok) x.make('파이어아이스', 'next', 1); },
   M03197: x => { x.make('어스퀘이크', 'next', 1); const i = x.me.hand.findIndex(c => c && x.card(c).t !== 'L' && x.card(c).n !== '어스퀘이크'), id = x.idOf('어스퀘이크', 'M'); if (i >= 0) x.setHand(x.me, i, x.cardAt(id, Math.max(1, x.S.cards[id].lv - x.handEmpty(x.foe)))); },
   M03217: x => { const m = x.magics(x.foe).find(u => x.card(u.card).lv <= 3); if (!m) return x.give(x.me, '해골던지기'); const lv = x.card(m.card).lv; x.kill([m]); for (const u of x.B.filter(u => u.lv % 2 !== lv % 2)) x.dmg([u], lv + 1, ['dp', 'hp']); },
