@@ -2,11 +2,12 @@
 // Never infer a hidden card's attribute from a placement or movement.
 const spellByAttribute=Object.freeze({암흑:'spell',불:'spellfire',물:'spellwater',대지:'spellearth',숲:'spellforest',금속:'spelliron',빛:'spelllight',없음:'bell2'});
 export const spellSound=attribute=>Object.hasOwn(spellByAttribute,attribute)?spellByAttribute[attribute]:spellByAttribute.없음;
+const swapCue='dec';
 const cues=Object.freeze({
   'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',
   summon:'dec',transform:'teleport',equip:'dec',magicMade:'dec',magicMoved:'dec',
   shadow:'shadow',hero:'pop',status:'bell',statusGone:'bell',
-  terrain:'dec',magicSet:'dec',enchantSet:'dec',fieldSwap:'dec',handSwap:'flip',
+  terrain:'dec',magicSet:'dec',enchantSet:'dec',fieldSwap:swapCue,handSwap:swapCue,
   burn:'ct',burnField:'ct',burnTerrain:'ct',shuffle:'flip1',draw:'flip',
   itemGone:'de',terrainGone:'de',magicGone:'de',
   clashMove:'mov',button:'pop',
