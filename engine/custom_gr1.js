@@ -455,12 +455,13 @@ reg('08642', {
     x.set([o], Object.fromEntries(STATS.map(k => [k, x.part(o, k, 2, Math.ceil)])));
   },
   on_destroy: x => {
-    const u = x.self, card = u.card; if (u.base.hp === 1) return;
+    const u = x.self, card = u.card, dmg = u.dmg; u.dmg = 0; const cur = { ap: x.st(u, 'ap'), dp: x.st(u, 'dp') + (u.dpDmg || 0), hp: x.st(u, 'hp') }; u.dmg = dmg; if (cur.hp === 1) return;
     const i = x.me.grave.indexOf(card); if (i < 0) return;
     const old = card.hset;
-    card.hset = Object.fromEntries(STATS.map(k => [k, Math.floor(u.base[k] / 2)]));
+    card.hset = Object.fromEntries(STATS.map(k => [k, Math.floor(cur[k] / 2)]));
     x.me.grave.splice(i, 1);
-    if (!x.summonAt(card.id, 'last', { card, stun: true })) { card.hset = old; x.me.grave.splice(i, 0, card); }
+    const v = x.summonAt(card.id, 'last', { card, stun: true }); if (!v) { card.hset = old; x.me.grave.splice(i, 0, card); }
+    else v.st = (u.st || []).map(s => ({ ...s }));   // 그때의 수치 절반, 상태도 그대로(원작)
   },
 });
 
