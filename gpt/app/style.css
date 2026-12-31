@@ -625,8 +625,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(max-width:639px),(max-aspect-ratio:4/5){
   .shell:has(#battle[data-replaying]) .mast,
   #battle[data-replaying] .opponent-hand-row,
-  #battle[data-replaying] .hand-tools,
-  #battle[data-replaying] .status-controls{display:none}
+  #battle[data-replaying] .hand-tools{display:none}
+  #battle[data-replaying] .status-controls>:not(.media-settings):not(.open-log):not(.mini-map){display:none}
   #battle[data-replaying] .side{gap:1px;padding:2px}
   #battle[data-replaying] .side .field{width:min(100%,54svh);justify-self:center}
   #battle[data-replaying] #mine .hand{width:min(100%,66svh);justify-self:center}
@@ -725,7 +725,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle .shadow-trigger[data-shadow-ready="0"] .shadow-emblem{opacity:.55;filter:saturate(.4)}
 #battle .shadow-trigger:not([data-shadow-ready="0"]) .shadow-emblem{border-color:#efe0ff;box-shadow:inset 0 0 0 2px #503069,0 0 6px #d19bff}
 .shadow-count{position:absolute;bottom:-3px;right:-2px;min-width:12px;height:12px;display:grid;place-items:center;border-radius:50%;font:700 9px/1 system-ui;background:#21152d;border:1px solid #c8adea;color:#fff}
-#battle[data-replaying] .shadow-trigger{display:none}
+#battle[data-replaying] .field-slot:has(>[data-replay-source])>.shadow-trigger{display:none}
+#battle[data-replaying] .replay-actor>.shadow-trigger{
+  position:absolute;top:12px;right:0;z-index:8;display:grid;place-items:start end;width:44px;height:44px;max-width:100%;min-height:44px;padding:2px;background:transparent;border:0;border-radius:0;box-shadow:none;touch-action:manipulation
+}
 #shadow-picker{width:min(92vw,420px);max-height:85svh;padding:12px;border:1px solid #ab91c4;border-radius:12px;background:linear-gradient(145deg,#2b2536,#131c28);color:#f1e7f9}
 #shadow-picker .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #shadow-picker .dialog-head h2{font-size:17px;line-height:1.3;margin:0}
