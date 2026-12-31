@@ -186,8 +186,9 @@ async function humanAction(a) {
     closeShadowPicker();closeEnchantPicker();
     closeBoardPanel();swapSource=null;
     const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
-    if (hasReplay(events)) { busy=true; await playReplay(events,id); }
-    if(id!==gameId)return; busy=false; render(); if(shadowKey!=null)animateShadowActivation(events,shadowKey);runAI(id);
+    const played=hasReplay(events);
+    if (played) { busy=true; await playReplay(events,id); }
+    if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);busy=false; render(); if(shadowKey!=null)animateShadowActivation(events,shadowKey);runAI(id);
   } catch(e) { error(e); }
 }
 async function runAI(id) {
@@ -200,8 +201,8 @@ async function runAI(id) {
       const a = appAIAction(S, i>=40 ? {t:'ready'} : chooseAction(S,{level}));
       if (!a) throw Error('AI 행동 없음');
       const events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
-      if(hasReplay(events)) await playReplay(events,id);
-      if(id!==gameId)return; render();
+      const played=hasReplay(events);if(played) await playReplay(events,id);
+      if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);render();
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
       if (a.t==='ready') i=-1;
     }
@@ -1323,7 +1324,7 @@ const replayPhase = new Set(['enchant','battle']);
 function hasReplay(events){
   return replayEnabled && !!$('combat-replay') && events.some(e=>e.e==='phase'&&replayPhase.has(e.phase));
 }
-function stopReplay(){skipReplay=true;releaseReplay?.();}
+function stopReplay(){skipReplay=true;window.battleMedia?.silence();releaseReplay?.();}
 function pauseReplay(ms){
   return new Promise(resolve=>{
     const timer=setTimeout(done,ms);
@@ -1586,7 +1587,7 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(initialBoard);
-      if(!toss&&!striking&&f.kind!=='magic-pair')window.battleMedia?.effect(f.kind);
+      if(!toss&&!striking&&f.kind!=='magic-pair')window.battleMedia?.effect(f);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
@@ -1657,7 +1658,7 @@ async function playReplay(events,id){
         if(arrivalMs)await pauseReplay((arrivalMs+COIN_TIMING.settle)/frameSpeed);
         if(id!==gameId||skipReplay)break;
         stage.dataset.coinPhase='toss';
-        window.battleMedia?.effect('coin');
+        window.battleMedia?.effect(f);
         await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
         if(id!==gameId||skipReplay)break;
         stage.dataset.coinPhase='result';reveal();
@@ -1673,7 +1674,7 @@ async function playReplay(events,id){
         const contact=reducedMotion?IMPACT_TIMING.reduced:IMPACT_TIMING.contact;
         await pauseReplay(contact/frameSpeed);
         if(id!==gameId||skipReplay)break;
-        reveal();if(damage)damage.style.visibility='';window.battleMedia?.effect(f.kind);
+        reveal();if(damage)damage.style.visibility='';window.battleMedia?.effect(f);
         await pauseReplay(Math.max(0,duration-contact)/frameSpeed);
       }else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
