@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, freshCoinRoll } from './replay_frames.js?v=20261229-coin71';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-impact106';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -1499,16 +1499,18 @@ async function playReplay(events,id){
       clearReplaySources();
       const frameSpeed=replaySpeed,reducedMotion=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
       const toss=freshCoinRoll(f)&&!reducedMotion;
+      const striking=['hit','direct'].includes(f.kind), deferred=!!f.beforeBoard&&(toss||striking);
+      const initialBoard=deferred?f.beforeBoard:f.board;
       stage.dataset.kind=f.kind;stage.dataset.speed=frameSpeed;
       if(toss)stage.dataset.coinPhase='arrival';else delete stage.dataset.coinPhase;
-      $('replay-title').textContent=f.title;$('replay-info').textContent=f.info;
+      $('replay-title').textContent=f.title;$('replay-info').textContent=striking&&deferred?'':f.info;
       $('replay-progress').textContent=(index+1)+' / '+frames.length;
       // For a destroyed unit, capture its old position before replacing the field.
       // The grave/compacted field is rendered immediately, even while its death animation plays.
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
-      showReplayBoard(f.board);
-      if(!toss)window.battleMedia?.effect(f.kind);
+      showReplayBoard(initialBoard);
+      if(!toss&&!striking)window.battleMedia?.effect(f.kind);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       if(spellBoard)markCastSlot(f.cards[0]);
@@ -1517,27 +1519,40 @@ async function playReplay(events,id){
       const actors=cards.map(v=>{
         const key=[v.p,v.key??v.slot,v.id].join(':');
         // A destroyed card has already left the current public board.
-        const board=v.action==='destroy'?previousBoard:f.board;
-        const slot=board?.[v.p]?.field.find(u=>u&&u.engineSlot===v.slot);
-        const shown=v.key!=null?board?.[v.p]?.field.find(u=>u?.key===v.key&&u.id===v.id):
-          slot?.id===v.id?slot:null;
-        const enchant=v.field!=null?board?.[v.field]?.ench?.[v.slot]?.find(e=>e.id===v.id&&e.owner===v.p):null;
-        const marks=shown?.souls??enchant?.souls??(slot?.item===v.id?slot?.itemSouls:null);
+        const board=v.action==='destroy'?previousBoard:initialBoard;
+        const {shown,marks}=replayActorAt(v,board);
         const {origin,dim}=v.action==='destroy'?{}:replaySource(v);
         const el=mk('div','replay-actor');el.dataset.player=v.p;
-        const face=replayCard(v,shown?.view,marks);
+        const visual=deferred?replayActorBefore(v,board):v;
+        const face=replayCard(striking?{...visual,action:''}:visual,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
-        return {el,key,v,origin,oldRect:oldOrigins.get(v)};
+        return {el,key,v,face,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
-      const effect=battleEffect(f);$('replay-effects')?.replaceChildren(...(effect?[effect]:[]));
+      const effect=battleEffect(f);const effects=$('replay-effects');
+      effects?.replaceChildren(...(!striking&&effect?[effect]:[]));
+      // Update the whole public board and the central readouts together at the reveal point.
+      // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
+      const reveal=()=>{
+        if(!deferred)return;
+        clearReplaySources();showReplayBoard(f.board);
+        for(const {v,face} of actors){
+          const {shown,marks}=replayActorAt(v,f.board);
+          const next=replayCard(v,shown?.view,marks);
+          const coins=face.querySelector('.replay-coins');
+          const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
+          face.replaceChildren(...children,...(coins?[coins]:[]));
+          const {dim}=replaySource(v);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+        }
+        $('replay-info').textContent=f.info;
+      };
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
       let arrivalMs=0;
       for(const {el,key,origin,oldRect} of actors){
         if(previous.has(key)||reducedMotion)continue;
-        if(toss)arrivalMs=Math.max(arrivalMs,240);
+        if(toss||striking)arrivalMs=Math.max(arrivalMs,240);
         if((!oldRect&&!origin?.getBoundingClientRect)||!el.animate)continue;
         const a=oldRect||origin.getBoundingClientRect(),b=el.getBoundingClientRect();
         if(!a.width||!b.width||!b.height)continue;
@@ -1546,12 +1561,13 @@ async function playReplay(events,id){
         const flightMs=Math.min(COIN_TIMING.arrival,f.ms*.48);
         el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+scale+')',opacity:.65},{transform:'none',opacity:1}],
           {duration:flightMs/frameSpeed,easing:'cubic-bezier(.2,.8,.2,1)'});
-        if(toss)arrivalMs=Math.max(arrivalMs,flightMs);
+        if(toss||striking)arrivalMs=Math.max(arrivalMs,flightMs);
       }
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
-      if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});
+      const playEffect=()=>{if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});};
+      if(!striking)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
         // the actual result stays visible briefly before the next engine event.
@@ -1561,8 +1577,21 @@ async function playReplay(events,id){
         window.battleMedia?.effect('coin');
         await pauseReplay((COIN_TIMING.spin+COIN_TIMING.stagger)/frameSpeed);
         if(id!==gameId||skipReplay)break;
-        stage.dataset.coinPhase='result';
+        stage.dataset.coinPhase='result';reveal();
         await pauseReplay(COIN_TIMING.hold/frameSpeed);
+      }else if(striking){
+        // Start the attack after any new actor reaches the clash; reveal at the lunge contact.
+        if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
+        if(id!==gameId||skipReplay)break;
+        for(const {v,face} of actors)face.dataset.action=v.action||'';
+        effects?.replaceChildren(...(effect?[effect]:[]));
+        const damage=effect?.querySelector('.fx-damage');if(damage)damage.style.visibility='hidden';
+        playEffect();
+        const contact=reducedMotion?IMPACT_TIMING.reduced:IMPACT_TIMING.contact;
+        await pauseReplay(contact/frameSpeed);
+        if(id!==gameId||skipReplay)break;
+        reveal();if(damage)damage.style.visibility='';window.battleMedia?.effect(f.kind);
+        await pauseReplay(Math.max(0,duration-contact)/frameSpeed);
       }else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }

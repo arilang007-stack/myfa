@@ -36,6 +36,7 @@ function handChanges(events,definitions,localHands){
 }
 // Replay timings only; coin outcomes and combat order are engine events.
 export const COIN_TIMING=Object.freeze({spin:1200,stagger:110,hold:240,arrival:360,settle:30,static:650});
+export const IMPACT_TIMING=Object.freeze({contact:289,reduced:180}); // 34% of the 850 ms duel lunge
 export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
 const who=p=>p===0?'나':p===1?'상대':'';
@@ -65,16 +66,30 @@ export function discoveryText(e,definitions){
     '유지비 '+e.fromUp+'→'+e.toUp+' · '+e.color+' +1';
   return ['신천지발견',target,result].filter(Boolean).join(' · ');
 }
+// Resolve the exact public unit by instance, never by an unrelated occupant of the slot.
+export function replayActorAt(v,board){
+  const slot=board?.[v.p]?.field.find(u=>u&&u.engineSlot===v.slot);
+  const shown=v.key!=null?board?.[v.p]?.field.find(u=>u?.key===v.key&&u.id===v.id):
+    slot?.id===v.id?slot:null;
+  const enchant=v.field!=null?board?.[v.field]?.ench?.[v.slot]?.find(e=>e.id===v.id&&e.owner===v.p):null;
+  return {shown,marks:shown?.souls??enchant?.souls??(slot?.item===v.id?slot?.itemSouls:null)};
+}
+export function replayActorBefore(v,board){
+  const {shown}=replayActorAt(v,board);
+  return {...v,stats:shown?.view?.stats?.map(s=>s.value)??v.previous,previous:undefined};
+}
 export function replayFrames(events,definitions,localHands) {
   const output=[],notices=handChanges(events,definitions,localHands);let previousPair=[];
-  for(const e of events){
+  const boardIndices=new Map(events.map((e,i)=>[e.board,i]));
+  for(const [eventIndex,e] of events.entries()){
     // Stop at the end of combat; maintenance, refill and next-turn effects remain in the normal board/history.
     if(e.e==='phase'&&['battleEnd','soulCost'].includes(e.phase)||e.e==='turn'||e.e==='end')break;
     // Cost-only effects often have no named handFx event.
     const notice=notices.get(e);
     notices.delete(e);
     const detailed=e.e==='handFx'&&e.p===0;
-    if(notice&&!detailed)output.push({...notice,cards:livePair(previousPair,e.board)});
+    const staged=['coin','hit','direct'].includes(e.e);
+    if(notice&&!detailed&&!staged)output.push({...notice,cards:livePair(previousPair,e.board)});
     let title,info='',cards=[],ms=420,kind=e.e,fx=null;
     switch(e.e){
       case 'phase':
@@ -147,7 +162,11 @@ export function replayFrames(events,definitions,localHands) {
     }
     if(notice&&detailed){info+=' · '+notice.info;fx=notice.fx;}
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
-    output.push({title,info,cards,ms,kind,board:e.board,...(fx&&{fx})});
+    // Do not roll back an intervening visible skill/status/field event during an attack.
+    const last=output.at(-1)?.board,lastIndex=boardIndices.get(last);
+    const beforeBoard=staged&&(lastIndex>=e.beforeIndex&&lastIndex<eventIndex?last:e.beforeBoard||last);
+    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(fx&&{fx})});
+    if(notice&&!detailed&&staged)output.push({...notice,cards:livePair(previousPair,e.board)});
   }
   // Local hand changes after combat belong to the same board. Group one
   // soul-cost step into one update even if it modifies all six cards.
