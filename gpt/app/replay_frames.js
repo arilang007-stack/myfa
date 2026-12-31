@@ -1,5 +1,6 @@
 // Private hand snapshots are supplied only for this device. They are never
 // attached to public boards, event logs or archived replays.
+import {spellImpactTargets} from './spell_impact.js?v=20270101-spellimpact125';
 import {costOf} from '../../engine/game.js';
 import {handUnitUpkeep} from '../../engine/effects.js';
 function handChanges(events,definitions,localHands){
@@ -194,7 +195,8 @@ export function replayFrames(events,definitions,localHands) {
     // Do not roll back an intervening visible skill/status/field event during an attack.
     const last=output.at(-1)?.board,lastIndex=boardIndices.get(last);
     const beforeBoard=staged&&(lastIndex>=e.beforeIndex&&lastIndex<eventIndex?last:e.beforeBoard||last);
-    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(duelSide!=null&&{duelSide}),...(fx&&{fx})});
+    const spellTargets=['magic','enchant'].includes(kind)?spellImpactTargets(events,eventIndex):[];
+    output.push({title,info,cards,ms,kind,board:e.board,...(spellTargets.length&&{spellTargets}),...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(duelSide!=null&&{duelSide}),...(fx&&{fx})});
     if(notice&&!detailed&&staged)output.push({...notice,cards:livePair(previousPair,e.board)});
   }
   // Local hand changes after combat belong to the same board. Group one

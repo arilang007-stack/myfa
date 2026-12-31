@@ -80,7 +80,7 @@ function node(cls=''){
     close(){this.open=false;}};
   return el;
 }
-const runLoop=async(speed,skipKind=null,fixture=null)=>{
+const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
   const {S,events,snapshots}=fixture||scenario();
   const frames=replayFrames(events,S.cards,snapshots);
   const nodes=new Map(),timeline=[];
@@ -107,7 +107,14 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
       c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
     battleEffect(f){if(!f.fx)return null;const e=node('battle-fx');e.children=[node('fx-damage')];return e;},
-    optionalSprites:async()=>null,window:{battleMedia:{effect(f){const cue=frameSound(f);if(cue)timeline.push({type:'sound',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,cue,board});}}},
+    optionalSprites:async()=>spellFX?{
+      hasSpellImpact:()=>true,
+      beginSpellImpact(root,f,source,targets,ms){
+        assert.ok(source);assert.ok(targets.length);
+        timeline.push({type:'spell-flight',kind:f.kind,clock,ms,targets:targets.length});
+        return {impact(ms){timeline.push({type:'spell-impact',kind:f.kind,clock,ms});},remove(){timeline.push({type:'spell-cleanup',kind:f.kind,clock});}};
+      }
+    }:null,window:{battleMedia:{effect(f){const cue=frameSound(f);if(cue)timeline.push({type:'sound',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,cue,board});}}},
     returnPair:async()=>{},
     pauseReplay:async(ms)=>{const vacant=[0,1].flatMap(p=>($(p?'enemy':'mine').children[0]?.children||[]).flatMap(cell=>{
       const original=cell.children[0],blank=cell.children.find(c=>c.dataset.replayVacant==='1');
@@ -190,10 +197,10 @@ assert.match(css,/\.skill-label-ink\{[^}]*width:max-content/);
 assert.doesNotMatch(css,/\.unit-skill-name\{[^}]*text-overflow:ellipsis/);
 console.log('PASS skill-name fit in 20 size/text cases; destruction cut only, no destroyed-card FLIP/return');
 
-function spellScenario({side=0,mode='attack',capture=true,enchant=false,levels=[1,1],destroy=false,extra=false}={}){
+function spellScenario({side=0,mode='attack',capture=true,enchant=false,levels=[1,1],destroy=false,extra=false,damage=false}={}){
   const cards={...structuredClone(defs),M99001:{n:'마법 시험',t:'M',at:'불',lv:levels[0],cost:{t:0,a:{}}},M99002:{n:'상대 마법 시험',t:'M',at:'물',lv:levels[1],cost:{t:0,a:{}}},M99003:{n:'비공개 추가 마법',t:'M',at:'빛',lv:4,cost:{t:0,a:{}}},E99001:{n:'인챈트 시험',t:'E',at:'불',lv:1,keep:2,up:0,cost:{t:0,a:{}}}};
   const deck=Array(30).fill('U99004');
-  const effects=destroy?{M99001:[['activated','적 필드 마법1 레벨<아군·적군 핸드 빈공간 수','slot_card','destroy','적 필드 마법1','instant']]}:{};
+  const effects=destroy?{M99001:[['activated','적 필드 마법1 레벨<아군·적군 핸드 빈공간 수','slot_card','destroy','적 필드 마법1','instant']]}:damage?{M99001:[['activated','','all_enemies','deal_damage','damage=2;order=HP','instant','damage']]}:{};
   const S=newGame({cards,effects,decks:[deck,deck],seed:123,options:{coinRate:1}});
   S.attacker=side;const A=S.players[side],D=S.players[1-side];
   const setSpell=(P,slot,id='M99001')=>{P.field[slot]={kind:'M',card:{id,k:S.uid++},owner:P.i,slot,lv:cards[id].lv,acted:false,placedTurn:S.turn};};
@@ -532,3 +539,20 @@ console.log('PASS undisclosed enchant upkeep across turns; public income and exa
   clickable.at(-1)();assert.deepEqual(ctx.lastRef,{p:0,zone:'enchant',i:2,j:1});
 }
 console.log('PASS empty enchant slot face: owner/public/hidden snapshot, top stack, drop target, occupied card and detail click');
+
+for(const side of [0,1])for(const speed of [1,2]){
+  const s=spellScenario({side,damage:true});
+  const f=s.frames.find(f=>f.kind==='magic');assert.equal(f.spellTargets.length,1);
+  const timeline=await runLoop(speed,null,s,true);
+  const cast=timeline.find(x=>x.kind==='magic'&&x.type==='sound'&&x.cue==='spellfire');
+  const fly=timeline.find(x=>x.type==='spell-flight'),hit=timeline.find(x=>x.type==='spell-impact'),done=timeline.find(x=>x.type==='spell-cleanup');
+  assert.ok(cast&&fly&&hit&&done);
+  assert.equal(fly.clock-cast.clock,684/speed);
+  assert.equal(hit.clock-fly.clock,396/speed);
+  assert.equal(done.clock-hit.clock,720/speed);
+  assert.equal(fly.targets,1);
+  assert.deepEqual(timeline.filter(x=>x.kind==='magic'&&x.type==='sound'&&x.cue!=='mov').map(x=>x.cue),['spellfire']);
+  const skip=await runLoop(speed,'magic',s,true);
+  assert.ok(!skip.some(x=>x.type==='spell-impact'));
+}
+console.log('PASS production spell sequence: cast sound -> windup -> flight -> impact -> cleanup at 1x/2x, no duplicate sound, skip');

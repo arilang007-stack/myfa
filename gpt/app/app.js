@@ -10,13 +10,13 @@ import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-element115';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellimpact125';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 // Optional decoration must never be required to load the battle engine.
 let spriteModule;
-const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20270101-cardfx122').catch(()=>null);
+const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20270101-spellimpact125').catch(()=>null);
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
   const e = document.createElement(tag);
@@ -1749,7 +1749,8 @@ async function playReplay(events,id){
   closeBoardPanel();
   if($('overview')?.open)$('overview').close();
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
-  let previous=new Set(),spellBoard=null,previousBoard=null;
+  let previous=new Set(),spellBoard=null,previousBoard=null,spellVisual=null,spellSpriteAPI=null;
+  void optionalSprites().then(m=>{spellSpriteAPI=m;}).catch(()=>{});
   const logStart=S.log.length-events.length, eventByBoard=new Map(events.map((e,i)=>[e.board,i]));
   replayLogLimit=logStart;
   updateBattleLog();
@@ -1757,6 +1758,7 @@ async function playReplay(events,id){
   try{
     for(const [index,f] of frames.entries()){
       if(id!==gameId||skipReplay)break;
+      spellVisual?.remove();spellVisual=null;
       clearReplaySources();
       const frameSpeed=replaySpeed,reducedMotion=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
       const toss=freshCoinRoll(f)&&!reducedMotion;
@@ -1845,6 +1847,31 @@ async function playReplay(events,id){
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
       const playEffect=(ms=duration)=>{if(effect&&!effect.classList.contains('elemental-fx'))void optionalSprites().then(m=>m?.playSprite(effect,f,ms/frameSpeed)).catch(()=>{});};
+      // Preserve the approved casting aura and use a separate layer for the
+      // confirmed targets. All waits share the replay clock (pause/skip/speed).
+      const playSpellSequence=async()=>{
+        if(!f.spellTargets?.length||reducedMotion||!spellSpriteAPI?.beginSpellImpact||!spellSpriteAPI.hasSpellImpact?.(f)){
+          await pauseReplay(duration/frameSpeed);return;
+        }
+        const windup=Math.round(duration*.38),flight=Math.round(duration*.22),impact=duration-windup-flight;
+        await pauseReplay(windup/frameSpeed);
+        if(id!==gameId||skipReplay)return;
+        const source=slotOrigin||actors.find(a=>a.v.action==='cast')?.face;
+        const cardArt=el=>el?.querySelector?.('.card-face')||el?.querySelector?.('.replay-art')||el;
+        const targets=f.spellTargets.flatMap(t=>{
+          const actor=actors.find(a=>a.v.p===t.p&&(t.key!=null?a.v.key===t.key&&a.v.id===t.id:t.hidden&&a.v.slot===t.slot&&a.v.revealedSpell));
+          if(actor)return [cardArt(actor.face)];
+          const {dim}=replaySource(t);
+          return dim?[dim]:[];
+        });
+        try{spellVisual=spellSpriteAPI.beginSpellImpact($('battle'),f,cardArt(source),targets,flight/frameSpeed);}catch{/* Optional graphics. */}
+        if(!spellVisual){await pauseReplay((flight+impact)/frameSpeed);return;}
+        await pauseReplay(flight/frameSpeed);
+        if(id!==gameId||skipReplay)return;
+        try{spellVisual.impact(impact/frameSpeed);}catch{/* Optional graphics. */}
+        await pauseReplay(impact/frameSpeed);
+        spellVisual.remove();spellVisual=null;
+      };
       if(!striking&&!casting)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
@@ -1865,7 +1892,7 @@ async function playReplay(events,id){
         effects?.replaceChildren(...(effect?[effect]:[]));playEffect();window.battleMedia?.effect(f,frameSpeed);
         if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
         updateBattleLog();
-        await pauseReplay(duration/frameSpeed);
+        await playSpellSequence();
       }else if(striking){
         // Start the attack after any new actor reaches the clash; reveal at the lunge contact.
         if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
@@ -1878,10 +1905,11 @@ async function playReplay(events,id){
         effects?.replaceChildren(...(effect?[effect]:[]));
         playEffect(Math.max(0,duration-contact));window.battleMedia?.effect(f,frameSpeed);
         await pauseReplay(Math.max(0,duration-contact)/frameSpeed);
-      }else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
+      }else if(f.kind==='enchant')await playSpellSequence();
+      else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
     }
-  }finally{if(id===gameId){hideReplay();replaying=false;}}
+  }finally{spellVisual?.remove();if(id===gameId){hideReplay();replaying=false;}}
 }
 function replayToggle(){
   const b=btn(replayEnabled?'전투 연출 켜짐':'전투 연출 꺼짐',()=>{

@@ -1715,3 +1715,28 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #detail .detail-zoom-trigger>.framed-face{width:100%;max-width:none;aspect-ratio:100/142}
 #card-zoom-body>.zoom-original-missing{display:none;color:var(--muted);padding:12px}
 #card-zoom-body>.zoom-image[hidden]+.zoom-original-missing{display:block}
+
+/* Cast aura stays on the caster; these lightweight trajectories and impacts
+   span the board independently, above the clash and field but below dialogs. */
+#battle .spell-impact-overlay{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden;--spell-color:#bde5ff}
+#battle .spell-impact-overlay[data-element=fire]{--spell-color:#ff9948}
+#battle .spell-impact-overlay[data-element=water]{--spell-color:#51d4ff}
+#battle .spell-impact-overlay[data-element=forest]{--spell-color:#a5f578}
+#battle .spell-impact-overlay[data-element=earth]{--spell-color:#f3bd81}
+#battle .spell-impact-overlay[data-element=metal]{--spell-color:#d5e9ff}
+#battle .spell-impact-overlay[data-element=light]{--spell-color:#ffe198}
+#battle .spell-impact-overlay[data-element=dark]{--spell-color:#be85ff}
+.spell-impact-mote{position:absolute;width:clamp(22px,4.2svh,52px);height:clamp(5px,.9svh,12px);margin-top:-4px;transform-origin:right center;border-radius:50%;background:linear-gradient(90deg,transparent,var(--spell-color) 72%,#fff 95%);filter:drop-shadow(0 0 5px var(--spell-color));animation:spell-flight var(--flight-duration) cubic-bezier(.35,.12,.7,.9) both}
+@keyframes spell-flight{
+  0%{opacity:0;transform:translate(0,0) rotate(var(--flight-angle)) translateX(-100%) scaleX(.35)}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:.8;transform:translate(var(--flight-x),var(--flight-y)) rotate(var(--flight-angle)) translateX(-100%) scaleX(1)}
+}
+.spell-impact-burst{position:absolute;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center}
+.spell-impact-burst::before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid var(--spell-color);box-shadow:0 0 10px var(--spell-color),inset 0 0 12px var(--spell-color);animation:spell-target-pulse var(--impact-duration) ease-out both}
+.spell-impact-burst[data-sprite-active]::before{visibility:hidden}
+.spell-impact-burst .fx-sprite{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.spell-impact-burst .fx-sprite[hidden]{display:none}
+@keyframes spell-target-pulse{0%{opacity:.85;transform:scale(.45)}45%{opacity:.65}100%{opacity:0;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#battle .spell-impact-overlay{display:none}}
