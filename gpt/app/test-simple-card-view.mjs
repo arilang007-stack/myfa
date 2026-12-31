@@ -24,6 +24,23 @@ assert.equal(find(live,'frame-stats').children[0].textContent,'7');
 assert.equal(find(live,'frame-stats').children[0].dataset.tone,'up');
 assert.equal(find(live,'frame-state').dataset.last,'true');
 assert.equal(find(live,'frame-kill').textContent,'K1');
+// Icon selection is presentation only; the exact engine name/turn remain on the tile.
+const iconFace=ctx.simpleFace({id:'U00001'},{statuses:[{name:'하급중독',left:1},{name:'상급빙결',left:2},{name:'켄드제압',left:3},{name:'만취',left:4},{name:'레벨링',left:5}]},null);
+const marks=find(iconFace,'frame-states').children;
+assert.deepEqual(marks.map(m=>find(m,'status-art')?.dataset.atlas??null),['100','100',null,'100','102']);
+assert.equal(find(marks[0],'status-art').dataset.row,'0');
+assert.equal(find(marks[1],'status-art').dataset.col,'4');
+assert.equal(marks[0]['aria-label'],'하급중독 · 남은 1턴');
+assert.equal(marks[2].textContent,'켄드');
+assert.equal(marks[2]['aria-label'],'켄드제압 · 남은 3턴');
+const grouped=ctx.simpleFace({id:'U00001'},{statuses:[{name:'행동불능',left:1},{name:'클랜',left:2},{name:'훈련',left:3}]},null);
+assert.deepEqual(find(grouped,'frame-states').children.map(m=>find(m,'status-art')?.dataset.atlas),['098','103','103']);
+const over=ctx.simpleFace({id:'U00001'},{statuses:Array.from({length:6},(_,i)=>({name:'하급중독',left:i===5?1:3}))},null);
+assert.equal(find(over,'frame-states').children[4].textContent,'+2');
+assert.equal(find(over,'frame-states').children[4].dataset.stateIndex,'-1');
+assert.equal(find(over,'frame-states').children[4].dataset.last,'true');
+assert.match(css,/098_120x2000\.webp/);assert.match(css,/100_120x2420\.webp/);assert.match(css,/102_120x2000\.webp/);
+
 assert.deepEqual(find(live,'frame-coins').children.map(r=>r.children.map(c=>c.textContent)),[['공','−','C2'],['방','',''],['체','+','2C2']]);
 for(let n=1;n<=6;n++){
  const face=ctx.simpleFace({id:'U00001'},{statuses:Array.from({length:n},(_,i)=>({name:'상태'+i,left:i+1}))},null);

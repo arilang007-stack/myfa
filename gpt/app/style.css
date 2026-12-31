@@ -1182,3 +1182,25 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face[data-frame=old]::before,.framed-face[data-frame=old] .frame-lower{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1000% 200%;background-position:var(--frame-position) 100%}
 .framed-face[data-frame=old]::before{clip-path:inset(1% 5% 91% 11%)}
 .framed-face[data-frame=old] .frame-name{left:11%;right:5%}
+
+/* Existing DB icon sheets. Approximate artwork selection, not game state logic.
+   Background positions resolve individual 20×20 cells without copying images. */
+.status-art{display:block;flex:none;aspect-ratio:1;background-repeat:no-repeat;background-position:var(--status-x,0%) var(--status-y,0%);background-size:600% 10000%;image-rendering:auto;pointer-events:none}
+.status-art[data-atlas="098"]{background-image:url("../../assets/ui/Global/098_120x2000.webp")}
+.status-art[data-atlas="100"]{background-image:url("../../assets/ui/Global/100_120x2420.webp");background-size:600% 12100%}
+.status-art[data-atlas="102"]{background-image:url("../../assets/ui/Global/102_120x2000.webp")}
+.status-art[data-atlas="103"]{background-image:url("../../assets/ui/Global/103_120x2000.webp")}
+.framed-face .frame-state[data-icon=true]{background:#0b101a80;border:1px solid #ffffff50;border-radius:12%;overflow:visible}
+.framed-face .frame-state>.status-art{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.framed-face .frame-state-turn{z-index:1;font-weight:800;text-shadow:0 1px 1px #000;min-width:1.1em;text-align:center}
+.framed-face .frame-states[data-count="5"]{grid-template-columns:repeat(6,4.35cqw);gap:.85cqw;align-content:center}
+.framed-face .frame-states[data-count="5"] .frame-state{grid-column:span 2}
+.framed-face .frame-states[data-count="5"] .frame-state:nth-child(4){grid-column:2/span 2}
+.framed-face .frame-states[data-count="5"] .frame-state:nth-child(5){grid-column:4/span 2}
+.unit-badge.state[data-icon=true]::before{display:none}
+.unit-badge.state>.status-art{width:9cqw;min-width:9px;max-width:24px}
+.unit-badge.state,.unit-badge.state-more{pointer-events:auto;cursor:pointer}
+.unit-badge.state[data-last=true]{animation:state-last-turn 1.6s ease-in-out infinite}
+.state-info-row{display:flex;align-items:center;gap:9px;margin:0;min-height:40px}
+.state-info-row>.status-art{width:27px;height:27px}
+@media(prefers-reduced-motion:reduce){.unit-badge.state[data-last=true]{animation:none;outline:1px solid #ffe6a0}}
