@@ -159,18 +159,21 @@ assert.match(css,/\.skill-label-ink\{[^}]*width:max-content/);
 assert.doesNotMatch(css,/\.unit-skill-name\{[^}]*text-overflow:ellipsis/);
 console.log('PASS skill-name fit in 20 size/text cases; destruction cut only, no destroyed-card FLIP/return');
 
-function spellScenario({side=0,mode='attack',capture=true,enchant=false}={}){
-  const cards={...structuredClone(defs),M99001:{n:'마법 시험',t:'M',at:'불',lv:1,cost:{t:0,a:{}}},M99002:{n:'상대 마법 시험',t:'M',at:'물',lv:1,cost:{t:0,a:{}}},E99001:{n:'인챈트 시험',t:'E',at:'불',lv:1,keep:2,up:0,cost:{t:0,a:{}}}};
+function spellScenario({side=0,mode='attack',capture=true,enchant=false,levels=[1,1],destroy=false,extra=false}={}){
+  const cards={...structuredClone(defs),M99001:{n:'마법 시험',t:'M',at:'불',lv:levels[0],cost:{t:0,a:{}}},M99002:{n:'상대 마법 시험',t:'M',at:'물',lv:levels[1],cost:{t:0,a:{}}},M99003:{n:'비공개 추가 마법',t:'M',at:'빛',lv:4,cost:{t:0,a:{}}},E99001:{n:'인챈트 시험',t:'E',at:'불',lv:1,keep:2,up:0,cost:{t:0,a:{}}}};
   const deck=Array(30).fill('U99004');
-  const S=newGame({cards,effects:{},decks:[deck,deck],seed:123,options:{coinRate:1}});
+  const effects=destroy?{M99001:[['activated','적 필드 마법1 레벨<아군·적군 핸드 빈공간 수','slot_card','destroy','적 필드 마법1','instant']]}:{};
+  const S=newGame({cards,effects,decks:[deck,deck],seed:123,options:{coinRate:1}});
   S.attacker=side;const A=S.players[side],D=S.players[1-side];
-  const setSpell=(P,slot,id='M99001')=>{P.field[slot]={kind:'M',card:{id,k:S.uid++},owner:P.i,slot,lv:1,acted:false,placedTurn:S.turn};};
+  const setSpell=(P,slot,id='M99001')=>{P.field[slot]={kind:'M',card:{id,k:S.uid++},owner:P.i,slot,lv:cards[id].lv,acted:false,placedTurn:S.turn};};
   if(mode==='held'){hooks(S).summon(A,'U99001',0,{});setSpell(A,1);hooks(S).summon(D,'U99002',0,{});}
   if(mode==='attack'){setSpell(A,0);hooks(S).summon(D,'U99002',0,{});}
   if(mode==='defend'){hooks(S).summon(A,'U99001',0,{});setSpell(D,0);}
   if(mode==='single')setSpell(A,0);
   if(mode==='waiting')setSpell(D,0);
   if(mode==='both'){setSpell(A,0);setSpell(D,0,'M99002');}
+  if(destroy)for(const P of S.players)P.hand.fill(null);
+  if(extra)setSpell(S.players[1],1,'M99003');
   if(enchant)D.ench[3].push({card:{id:'E99001',k:S.uid++},owner:A.i,keep:2,up:0,placedTurn:S.turn,ok:true,open:false});
   act(S,{t:'ready'});const snapshots=new WeakMap(),start=S.log.length;
   const events=act(S,{t:'ready'},{captureReplay:capture,onLocalHand:(board,hand)=>snapshots.set(board,hand)});
@@ -180,7 +183,7 @@ for(const side of [0,1])for(const mode of ['attack','defend','held','single','wa
   const s=spellScenario({side,mode}),plain=spellScenario({side,mode,capture:false});
   assert.deepEqual(s.log,plain.log,'magic presentation cannot modify ordinary log');
   assert.deepEqual(s.S.players,plain.S.players,'magic presentation cannot alter rules');
-  assert.ok(s.log.every(e=>!Object.hasOwn(e,'castOpponent')));
+  assert.ok(s.log.every(e=>!Object.hasOwn(e,'castOpponent')&&!Object.hasOwn(e,'castDuel')));
   const spells=s.events.filter(e=>e.e==='magic');
   assert.ok(spells.length);
   for(const e of spells){
@@ -190,7 +193,7 @@ for(const side of [0,1])for(const mode of ['attack','defend','held','single','wa
     assert.equal(frame.fx.target,undefined,'combat opponent does not imply actual target');
     assert.equal(frame.cards[0].id,e.id);
     const pair=['attack','defend','held'].includes(mode);
-    assert.equal(frame.cards.length,pair?2:1);
+    assert.equal(frame.cards.length,pair||e.castDuel?.first?2:1);
     if(pair){
       assert.equal(e.castOpponent.p,1-e.p);
       assert.equal(frame.cards[1].key,e.castOpponent.key);
@@ -216,3 +219,39 @@ assert.match(css,/\.replay-message\{\s*position:absolute;width:1px;height:1px;ov
 assert.match(css,/\.battle-fx\[data-type=cast\]\[data-paired=true\]\[data-source="0"\]/);
 assert.match(css,/\.field-slot>\.slot-enchant-fx/);
 console.log('PASS spell confrontation: both players, held/first/defense/single/waiting/two spells, public identity, original engine state/log; slot enchant owner/field/empty-slot and no central FX');
+
+for(const side of [0,1])for(const levels of [[1,1],[1,3],[3,1]]){
+  const s=spellScenario({side,mode:'both',levels}),plain=spellScenario({side,mode:'both',levels,capture:false});
+  assert.deepEqual(s.log,plain.log);assert.deepEqual(s.S.players,plain.S.players);
+  const spells=s.events.filter(e=>e.e==='magic'), first=levels[1]<levels[0]?1-side:side;
+  assert.deepEqual(spells.map(e=>e.p),[first,1-first]);
+  const pre=s.frames.find(f=>f.kind==='magic-pair'),casts=s.frames.filter(f=>f.kind==='magic');
+  assert.ok(pre&&s.frames.indexOf(pre)<s.frames.indexOf(casts[0]));
+  assert.deepEqual(pre.cards.map(v=>v.p).sort(),[0,1]);
+  assert.ok(pre.cards.every(v=>v.action===''));
+  assert.equal(pre.fx,undefined);
+  assert.equal(casts[0].cards.length,2);
+  assert.equal(casts[0].cards.find(v=>v.action==='cast').p,first);
+  assert.equal(casts[1].cards.length,1);assert.equal(casts[1].duelSide,1-first);
+  const timeline=await runLoop(1,null,s);
+  const arrive=timeline.findIndex(x=>x.kind==='magic-pair'&&x.type==='wait'&&x.players.join(',')==='0,1'&&x.actions.every(a=>!a)&&x.centralFX===0);
+  const activate=timeline.findIndex(x=>x.kind==='magic'&&x.type==='wait');
+  assert.ok(arrive>=0&&activate>arrive);
+  assert.equal(timeline[activate].actions[first],'cast');assert.equal(timeline[activate].centralFX,1);
+}
+for(const side of [0,1]){
+  const s=spellScenario({side,mode:'both',levels:[1,2],destroy:true});
+  assert.equal(s.events.filter(e=>e.e==='magic').length,1,'destroyed opposing magic cannot cast');
+  const gone=s.events.find(e=>e.e==='magicGone');
+  assert.ok(gone&&gone.revealedDestroyKey!=null);
+  const death=s.frames.find(f=>f.kind==='destroy'&&f.board===gone.board);
+  assert.ok(death&&death.cards[0].id==='M99002'&&death.cards[0].action==='destroy');
+  assert.equal(death.duelSide,1-side);
+  const plain=spellScenario({side,mode:'both',levels:[1,2],destroy:true,capture:false});
+  assert.deepEqual(s.log,plain.log);assert.deepEqual(s.S.players,plain.S.players);
+}
+const extra=spellScenario({side:0,mode:'both',extra:true});
+const pre=extra.frames.find(f=>f.kind==='magic-pair');
+assert.ok(pre.board[1].field.some(u=>u?.kind==='hidden'&&u.engineSlot===1));
+assert.ok(pre.cards.every(c=>c.id!=='M99003'));
+console.log('PASS dual spell prelude and level/attacker order: 6 cases, both-side destruction cancellation, hidden unrelated spell, actual replay sequence');
