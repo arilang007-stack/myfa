@@ -90,7 +90,7 @@ export function replayFrames(events,definitions,localHands) {
     const detailed=e.e==='handFx'&&e.p===0;
     const staged=['coin','hit','direct'].includes(e.e);
     if(notice&&!detailed&&!staged)output.push({...notice,cards:livePair(previousPair,e.board)});
-    let title,info='',cards=[],ms=420,kind=e.e,fx=null;
+    let title,info='',cards=[],ms=420,kind=e.e,fx=null,slotCast=null;
     switch(e.e){
       case 'phase':
         if(!phaseLabels[e.phase])continue;
@@ -114,10 +114,18 @@ export function replayFrames(events,definitions,localHands) {
         title='직접 공격';info=who(e.p)+' LIFE '+e.life;ms=850;
         fx={type:'direct',source:e.source?.p??1-e.p,target:e.p,damage:-e.life,stat:'LIFE'};
         cards=e.source?[{...e.source,action:'strike'}]:[];previousPair=[];break;
-      case 'magic':
+      case 'magic': {
         title='마법 발동';info=who(e.p)+' · '+(definitions[e.id]?.n||'마법');
-        cards=[{p:e.p,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
-        fx={type:'cast',attribute:definitions[e.id]?.at||'없음'};break;
+        const cast={p:e.p,slot:e.slot,id:e.id,action:'cast'};
+        // Capture supplies the real opposing unit, even on the first encounter.
+        // Do not infer target, opposing spell identity, or a unit from a random slot.
+        const opponent=e.castOpponent;
+        const visible=opponent&&opponent.p===1-e.p&&definitions[opponent.id]?.t==='U'&&
+          e.board?.[opponent.p]?.field?.some(u=>u?.kind==='U'&&u.key===opponent.key&&u.id===opponent.id);
+        previousPair=visible?[opponent]:[];
+        cards=[cast,...previousPair];ms=1000;
+        fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
+      }
       case 'transform':
       case 'summon':
       case 'magicMade':
@@ -130,7 +138,7 @@ export function replayFrames(events,definitions,localHands) {
       }
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
-        cards=[{p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'}];ms=1000;previousPair=[];
+        slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1000;previousPair=[];
         fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
       case 'destroy': {
         title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
@@ -165,7 +173,7 @@ export function replayFrames(events,definitions,localHands) {
     // Do not roll back an intervening visible skill/status/field event during an attack.
     const last=output.at(-1)?.board,lastIndex=boardIndices.get(last);
     const beforeBoard=staged&&(lastIndex>=e.beforeIndex&&lastIndex<eventIndex?last:e.beforeBoard||last);
-    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(fx&&{fx})});
+    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(fx&&{fx})});
     if(notice&&!detailed&&staged)output.push({...notice,cards:livePair(previousPair,e.board)});
   }
   // Local hand changes after combat belong to the same board. Group one
