@@ -1340,3 +1340,38 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .attachment-text{min-width:0;display:grid;gap:5px}
 .attachment-text .state-info-condition{margin:0}
 .attachment-text .state-info-effect{font-size:clamp(13px,1.25vw,19px);line-height:1.35}
+
+/* Approved native-frame title treatment, shared by U/M/L/I/E. Actual card
+   pixels determine the frame, title band and whether its ink is light/dark. */
+.framed-face[data-native-title]::before{display:none}
+.framed-face[data-native-title] .frame-name{
+  left:var(--name-left);right:var(--name-right);top:var(--name-top);
+  height:var(--name-height);background-image:var(--native-name);
+  background-size:100% 100%;background-repeat:no-repeat;background-position:center;
+  border:0;border-radius:0;padding:0;overflow:hidden;min-width:0;
+  line-height:1;white-space:nowrap;font-weight:650
+}
+.framed-face[data-native-title=true] .frame-name{
+  color:transparent!important;text-shadow:none!important;font-size:0!important
+}
+.framed-face[data-native-title=custom] .frame-name{
+  display:block;text-align:left;padding-inline:1cqw;align-content:center;
+  color:#f4f0dd;text-shadow:0 1px 1px #151617;
+}
+.framed-face[data-native-title=custom][data-ink=dark] .frame-name{
+  color:#533613;text-shadow:0 0 1px #e5c68475
+}
+/* Live terrain production and cost replace flavour text only on producing
+   terrain. Non-producing/special terrain keeps its original printed panel. */
+.framed-face[data-type=L] .frame-terrain{
+  position:absolute;left:9.4%;right:16.4%;top:67.7%;bottom:3.1%;
+  width:auto;height:auto;clip-path:none;overflow:hidden;
+  white-space:pre-line;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;
+  padding:1.7cqw 1.6cqw;font-size:var(--terrain-fit,6.7cqw);line-height:1.21;
+  font-weight:600;text-align:left;color:var(--terrain-ink,#f3efdf);
+  text-shadow:var(--terrain-shadow,0 1px 1px #0009);
+  background:linear-gradient(var(--terrain-shade,#172828bb),var(--terrain-shade,#172828bb)),var(--native-terrain,none) center/100% 100%,#273b32
+}
+.framed-face[data-type=L][data-native-frame=classic] .frame-terrain{
+  left:11.7%;right:18.3%;top:68%;bottom:3.8%
+}

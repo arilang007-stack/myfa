@@ -117,3 +117,30 @@ assert.equal(find(list,'state-info-name').textContent,'시험 아이템');
 assert.equal(find(list,'state-info-effect').textContent,'AP 6으로 변경');
 assert.ok(find(list,'attachment-art-button'));
 console.log('Simple face: printed/live stats, cost, skills, coin change, statuses, spell text, terrain, privacy and detail layout assertions passed (DOM fixture/static).');
+
+// Native frame geometry is inferred from the source illustration edge, not
+// a card ID, attribute, or rarity. Includes old and modern cards of all types.
+for(const geometry of ['classic','modern']){
+ const pixels=new Uint8ClampedArray(285*405*4),edge=geometry==='classic'?35:17;
+ for(let y=62;y<248;y++)for(let x=edge+1;x<285;x++){
+   const i=(y*285+x)*4;pixels[i]=pixels[i+1]=pixels[i+2]=200;
+ }
+ assert.equal(ctx.nativeFrameGeometry(pixels),geometry);
+ for(const t of ['U','M','L','I','E']){
+   const b=ctx.nativeTitleBox(geometry,t);
+   assert.ok(b.x>=38&&b.y>=3&&b.x+b.w<=265&&b.y+b.h<=38,geometry+' '+t);
+   if(t==='U'&&geometry==='modern')assert.ok(b.x+b.w<=223);
+   pixels.fill(210);assert.equal(ctx.nativeFrameInk(pixels,b,geometry==='classic'),geometry==='classic'?'dark':'light');
+   pixels.fill(25);assert.equal(ctx.nativeFrameInk(pixels,b,geometry==='classic'),'light');
+ }
+}
+cards.L00019={n:'꽃밭',t:'L',at:'숲',lp:1,prod:{a:{숲:1},t:1}};
+cards.L00084={n:'독도',t:'L',at:'없음',lp:0,cost:{a:{},t:3},prod:{a:{},t:1}};
+assert.equal(ctx.landCostLabel(cards.L00084),'무소울 3 필요');
+assert.equal(ctx.landCostLabel({cost:{t:3,a:{물:2}}}),'물소울 2 · 무소울 1 필요');
+assert.equal(ctx.landCostLabel(cards.L00019),'');
+assert.match(find(ctx.simpleFace({id:'L00019'},null,null),'frame-terrain').textContent,/LP 1 소모/);
+assert.match(find(ctx.simpleFace({id:'L00084'},null,null),'frame-terrain').textContent,/무소울 3 필요\nLP 소모 없음/);
+assert.match(css,/\.framed-face\[data-native-title=true\] \.frame-name\{[^}]*color:transparent/);
+assert.match(css,/\.framed-face\[data-native-title\]::before\{display:none\}/);
+console.log('Native frame: classic/modern geometry, all card types, bounded title/rank, light/dark ink, terrain cost and LP fixture passed.');

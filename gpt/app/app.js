@@ -472,6 +472,131 @@ function sourceFrameTone(face,picture,id,fallback,old){
   };
   if(picture.complete)sample();else picture.addEventListener?.('load',sample,{once:true});
 }
+// The printed frame is the authority for geometry and ink, not gameplay colour.
+// Rescale once to the source atlas coordinate system; no card-ID exceptions.
+const nativeFrameCache=new Map();
+function nativeFrameGeometry(pixels){
+  const w=285;
+  const edge=(lo,hi)=>{
+    let best=0;
+    for(let x=lo;x<=hi;x++){
+      let sum=0;
+      for(let y=62;y<248;y+=2){
+        const i=(y*w+x)*4;
+        for(let k=0;k<3;k++)sum+=Math.abs(pixels[i+k]-pixels[i+4+k]);
+      }
+      best=Math.max(best,sum);
+    }
+    return best;
+  };
+  return edge(31,37)>edge(15,20)*1.08?'classic':'modern';
+}
+function nativeFrameInk(pixels,box,classic){
+  const lum=(r,g,b)=>.2126*r+.7152*g+.0722*b;
+  const values=[];
+  // Right side of the actual title band: most pixels are its printed texture.
+  for(let y=box.y+2;y<box.y+box.h-2;y+=2)
+    for(let x=box.x+Math.floor(box.w*.55);x<box.x+box.w-2;x+=3){
+      const i=(y*285+x)*4;values.push(lum(pixels[i],pixels[i+1],pixels[i+2]));
+    }
+  values.sort((a,b)=>a-b);
+  return classic&&values[Math.floor(values.length/2)]>127?'dark':'light';
+}
+function nativeTitleBox(geometry,type){
+  return geometry==='classic'?{x:38,y:3,w:223,h:25}:
+    {x:72,y:5,w:type==='U'?151:193,h:33};
+}
+function nativeFramePresentation(face,picture,heading,artId,title,printedName,type){
+  const cacheKey=artId+'|'+type+'|'+(title===printedName?'printed':'custom');
+  const apply=info=>{
+    face.dataset.nativeFrame=info.geometry;face.dataset.ink=info.ink;
+    if(info.geometry==='classic')face.dataset.frame='old';else delete face.dataset.frame;
+    for(const [k,v] of Object.entries(info.vars))face.style?.setProperty(k,v);
+    face.dataset.nativeTitle=info.printed?'true':'custom';
+    // Dynamic names still use the actual same-size native strip and fitted text.
+    if(!info.printed)fitText(heading,1.5,info.geometry==='classic'?7.5:9,title,info.box.w/285*100-3);
+  };
+  if(nativeFrameCache.has(cacheKey)){apply(nativeFrameCache.get(cacheKey));return;}
+  const sample=()=>{
+    if(!picture.naturalWidth||typeof document==='undefined')return;
+    try{
+      const src=document.createElement('canvas');src.width=285;src.height=405;
+      const ctx=src.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+      ctx.drawImage(picture,0,0,285,405);
+      const all=ctx.getImageData(0,0,285,405).data;
+      const geometry=nativeFrameGeometry(all),classic=geometry==='classic';
+      const box=nativeTitleBox(geometry,type),ink=nativeFrameInk(all,box,classic);
+      const printed=!!printedName&&title===printedName;
+      const label=document.createElement('canvas');label.width=box.w;label.height=box.h;
+      const out=label.getContext('2d',{willReadFrequently:true});if(!out)return;
+      if(printed){
+        // Very short names can use a little more of the printed title band.
+        // Crop to the original band; rank and artwork are never in the crop.
+        const scale=Array.from(title).length<=5?1.1:1;
+        out.drawImage(src,box.x,box.y,box.w,box.h,0,-(box.h*(scale-1))/2,box.w*scale,box.h*scale);
+        // Strengthen the ORIGINAL glyphs by a fraction of a pixel using their
+        // own light/dark ink. Use local extrema only at a real contrast edge,
+        // so the printed texture, ornament and title position remain intact.
+        const image=out.getImageData(0,0,box.w,box.h),before=new Uint8ClampedArray(image.data);
+        const lum=i=>.2126*before[i]+.7152*before[i+1]+.0722*before[i+2];
+        for(let y=1;y<box.h-1;y++)for(let x=1;x<box.w-1;x++){
+          const i=(y*box.w+x)*4,base=lum(i);
+          let best=i,bestLum=base;
+          for(const off of [-4,4,-box.w*4,box.w*4]){
+            const j=i+off,l=lum(j);
+            if(ink==='dark'?l<bestLum:l>bestLum){best=j;bestLum=l;}
+          }
+          if(Math.abs(bestLum-base)<22)continue;
+          for(let k=0;k<3;k++)image.data[i+k]=before[i+k]*.52+before[best+k]*.48;
+        }
+        out.putImageData(image,0,0);
+      }else{
+        // Changed/generated names cannot reuse the baked title. Sample the
+        // real printed strip above the glyphs instead of a foreign atlas.
+        out.drawImage(src,box.x,box.y,box.w,Math.min(5,box.h),0,0,box.w,box.h);
+      }
+      const vars={
+        '--native-name':"url("+label.toDataURL()+")",
+        '--name-left':box.x/285*100+'%',
+        '--name-right':(285-box.x-box.w)/285*100+'%',
+        '--name-top':box.y/405*100+'%',
+        '--name-height':box.h/405*100+'%'
+      };
+      if(type==='L'){
+        const lower=document.createElement('canvas');lower.width=200;lower.height=24;
+        const lc=lower.getContext('2d',{willReadFrequently:true});
+        if(lc){
+          const x=classic?34:27,w=classic?198:207;
+          // Match the native lower-panel texture without leaving printed lore
+          // under the displayed live production values.
+          lc.filter='blur(1.5px)';lc.drawImage(src,x,375,w,15,0,0,200,24);lc.filter='none';
+          const pix=lc.getImageData(0,0,200,24).data;
+          const lums=[];
+          for(let i=0;i<pix.length;i+=20)lums.push(.2126*pix[i]+.7152*pix[i+1]+.0722*pix[i+2]);
+          lums.sort((a,b)=>a-b);const dark=lums[Math.floor(lums.length/2)]>135;
+          vars['--native-terrain']='url('+lower.toDataURL()+')';
+          vars['--terrain-ink']=dark?'#513511':'#f3efdf';
+          vars['--terrain-shadow']=dark?'none':'0 1px 1px #0009';
+          vars['--terrain-shade']=dark?'#dcae5533':'#121b2228';
+        }
+      }
+      const info={geometry,ink,printed,box,vars};
+      if(nativeFrameCache.size>=512)nativeFrameCache.delete(nativeFrameCache.keys().next().value);
+      nativeFrameCache.set(cacheKey,info);apply(info);
+    }catch{/* Source image remains visible; fitted accessible title is fallback. */}
+  };
+  if(picture.complete)sample();else picture.addEventListener?.('load',sample,{once:true});
+}
+function landCostLabel(d){
+  const cost=d.cost;
+  if(!cost?.t&&!Object.values(cost?.a||{}).some(Boolean))return '';
+  const entries=Object.entries(cost.a||{}).filter(([,n])=>n>0);
+  const neutral=Math.max(0,(cost.t||0)-entries.reduce((s,[,n])=>s+n,0));
+  const parts=entries.map(([a,n])=>a+'소울 '+n);
+  if(neutral)parts.push('무소울 '+neutral);
+  return parts.join(' · ')+' 필요';
+}
+
 // Relative font fitting keeps the approved DB panel dimensions. The conservative
 // first paint is followed by actual DOM measurement; no text is removed.
 function textWidthUnits(ch){return /[\x00-\x7f]/.test(ch)?(/\s/.test(ch)?.35:.6):1;}
@@ -570,8 +695,11 @@ function simpleFace(c,view,marks,note='',replay=false){
   put(face,picture,mk('span','frame-fallback',cardTypes[d.t]||'카드'));
   if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
   const title=c.nameOv||d.n;
-  const heading=mk('span','frame-name',title);fitText(heading,3.5,10.4,title,63);
+  const heading=mk('span','frame-name',title);fitText(heading,1.5,9,title,63);
   heading.title=title;put(face,heading);
+  const id=view?.artId||c.id,artId=typeof cardArtId==='function'?cardArtId(S.cards,id):id;
+  const printed=S.cards[artId]?.n;
+  nativeFramePresentation(face,picture,heading,artId||id,title,printed,d.t);
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
     const panel=mk('span','frame-lower');put(face,panel);
@@ -605,9 +733,15 @@ function simpleFace(c,view,marks,note='',replay=false){
       put(face,rack);
     }
   }else if(d.t==='L'){
-    const production=!replay?terrainProduction(S,c):null;
-    const label=production?'생산 '+productionText(production):'';
-    if(label)put(face,mk('span','frame-terrain',label));
+    const production=replay?(c.production||d.prod):terrainProduction(S,c);
+    if(production){
+      const label='생산 '+productionText(production),cost=landCostLabel(d);
+      const lp=d.lp==null?'':d.lp>0?'LP '+d.lp+' 소모':'LP 소모 없음';
+      const lines=[label,cost,lp].filter(Boolean),summary=mk('span','frame-terrain',lines.join('\n'));
+      summary.title=lines.join(' · ');summary.setAttribute('aria-label',summary.title);
+      summary.style?.setProperty('--terrain-fit',effectFontSize(lines.join('\n'))+'cqw');
+      measureFit(summary,'--terrain-fit',2,7.2,true);put(face,summary);
+    }
   }else{
     put(face,mk('span','frame-lower effect-panel'),effectFaceText(cardEffectText[c.id]||'효과는 상세 보기'));
   }
