@@ -1512,3 +1512,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @media(max-height:540px){
   #battle[data-replaying] #combat-replay .replay-card>.muted{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+/* A surviving spell from a two-spell clash keeps its original left/right seat. */
+#battle[data-replaying] #combat-replay[data-duel-side="0"] #replay-cards .replay-actor:only-child{margin-right:calc(var(--duel-card) + var(--duel-gap))}
+#battle[data-replaying] #combat-replay[data-duel-side="1"] #replay-cards .replay-actor:only-child{margin-left:calc(var(--duel-card) + var(--duel-gap))}
