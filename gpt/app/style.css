@@ -1321,12 +1321,39 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   0%,100%{opacity:.65;box-shadow:0 0 5px 1px #f4ffffbb,0 0 12px 5px #f4ffff55}
   48%{opacity:1;box-shadow:0 0 8px 2px #fcffffed,0 0 20px 7px #d6fff888}
 }
-/* Keep a fixed gutter for the exposed left edge, including the physically
-   leftmost slot of the reversed opponent row. No layout jump on equip. */
+/* Both rows use identical physical grid tracks. Reserve a right-shifted
+   field origin independently of attachments; compact/replay stay centered
+   within their existing narrower field region, shifted by the same amount. */
+#battle[data-layout=b]{
+  --field-shift:clamp(10px,2.1vw,34px);
+  --field-edge:clamp(4px,.55vw,9px);
+  --item-peek:clamp(2px,.36vw,6px);
+  --item-top:clamp(3px,.58svh,6px)
+}
 #battle[data-layout=b] .side>.field{
-  --item-peek:clamp(2px,.6vw,10px);
-  --item-top:max(10px,1.25svh);
-  padding-left:calc(var(--item-peek) + 3px)
+  direction:ltr;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:0;margin-left:calc(2 * var(--field-shift));margin-right:0;
+  justify-self:center
+}
+/* Reverse only the enemy's visual slot order, not physical grid tracks.
+   DOM/engine slot order remains unchanged, including during replay. */
+#battle[data-layout=b] #enemy>.field{direction:ltr}
+#battle[data-layout=b] #enemy>.field>.field-slot{grid-row:1}
+#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(1){grid-column:5}
+#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(2){grid-column:4}
+#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(3){grid-column:3}
+#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(4){grid-column:2}
+#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(5){grid-column:1}
+#battle[data-layout=b]:not([data-replaying]):not([data-card-size=compact]) .side>.field{
+  justify-self:left;margin-left:var(--field-shift);
+  width:min(calc(100% - var(--field-shift) - var(--field-edge)),63.6vw,90.4svh)!important
+}
+#battle[data-layout=b][data-card-size=compact] .side>.field{
+  width:min(calc(100% - 2 * var(--field-shift) - var(--field-edge)),92%,75svh)!important
+}
+#battle[data-layout=b][data-replaying] .side>.field{
+  width:min(calc(100% - 2 * var(--field-shift) - var(--field-edge)),98%,53svh)!important
 }
 #battle[data-layout=b] .field-slot>.attached-item{
   top:calc(-1 * var(--item-top));left:calc(-1 * var(--item-peek));
