@@ -472,9 +472,77 @@ function sourceFrameTone(face,picture,id,fallback,old){
   };
   if(picture.complete)sample();else picture.addEventListener?.('load',sample,{once:true});
 }
+// Relative font fitting keeps the approved DB panel dimensions. The conservative
+// first paint is followed by actual DOM measurement; no text is removed.
+function textWidthUnits(ch){return /[\x00-\x7f]/.test(ch)?(/\s/.test(ch)?.35:.6):1;}
+function effectFontSize(content){
+  const text=String(content||'');
+  const fits=size=>{
+    let lines=1,used=0;
+    for(const ch of text){
+      if(ch==='\n'){lines++;used=0;continue;}
+      const width=textWidthUnits(ch)*size;
+      if(used+width>71.5){lines++;used=0;}
+      used+=width;
+    }
+    return lines*size*1.08<=40.5;
+  };
+  for(let n=75;n>=20;n--)if(fits(n/10))return n/10;
+  return 2;
+}
+function measureFit(node,property,min,max,multiline){
+  if(typeof requestAnimationFrame!=='function'||!node.style)return;
+  requestAnimationFrame(()=>{
+    if(!node.isConnected||!node.clientWidth||!node.clientHeight)return;
+    const set=size=>node.style.setProperty(property,size.toFixed(2)+'cqw');
+    const fits=()=>node.scrollWidth<=node.clientWidth+1&&(!multiline||node.scrollHeight<=node.clientHeight+1);
+    set(max);if(fits())return;
+    let lo=min,hi=max;
+    for(let i=0;i<8;i++){const mid=(lo+hi)/2;set(mid);if(fits())lo=mid;else hi=mid;}
+    set(lo);
+    // Never apply an ellipsis. Very long DB text must still be inspectable in detail.
+    if(multiline&&!fits()){
+      for(let size=lo-.1;size>=1.5;size-=.1){set(size);if(fits())break;}
+    }
+  });
+}
 function fitText(node,min,max,content,width=65){
-  const length=Array.from(content).reduce((n,c)=>n+(/[\x00-\x7f]/.test(c)?.56:1),0);
+  const length=Array.from(content).reduce((n,c)=>n+textWidthUnits(c),0);
   node.style?.setProperty('--fit',Math.max(min,Math.min(max,width/Math.max(1,length)))+'cqw');
+  measureFit(node,'--fit',min,max,false);
+}
+function effectFaceText(content){
+  const effect=mk('span','frame-effect',content);
+  effect.title=content;effect.setAttribute('aria-label',content);
+  effect.style?.setProperty('--effect-fit',effectFontSize(content)+'cqw');
+  measureFit(effect,'--effect-fit',2,7.5,true);
+  return effect;
+}
+function statParts(v,printed){
+  if(v){
+    const value=String(v.value),symbol=String(v.symbol||'');
+    return {symbol:symbol|| (value.startsWith('-')?'−':''),number:!symbol&&value.startsWith('-')?value.slice(1):value,tone:v.tone||'same',label:symbol+value};
+  }
+  const raw=String(printed||'—').trim();
+  const match=raw.match(/^([★▲▼+−-])?\s*(.*)$/);
+  return {symbol:(match?.[1]||'').replace('-','−'),number:match?.[2]||raw,tone:'same',label:raw};
+}
+function statRows(d,view){
+  const stats=mk('span','frame-stats'),printed=String(d.st||'').split('/').map(v=>v.trim());
+  const rows=['ap','dp','hp'].map((key,i)=>({key,...statParts(view?.stats?.find(x=>x.key===key),printed[i])}));
+  const marked=rows.some(row=>row.symbol);
+  stats.dataset.marked=String(marked);
+  const digits=Math.max(1,...rows.map(row=>Array.from(row.number).length));
+  const width=marked?9.8:13.3;
+  stats.style?.setProperty('--stat-fit',Math.min(8.8,width/(digits*.62))+'cqw');
+  for(const row of rows){
+    const cell=mk('b','frame-stat');cell.dataset.tone=row.tone;
+    cell.setAttribute('aria-label',row.key.toUpperCase()+' '+row.label);
+    const symbol=mk('span','frame-stat-symbol',row.symbol),value=mk('span','frame-stat-number',row.number);
+    symbol.setAttribute('aria-hidden','true');value.setAttribute('aria-hidden','true');
+    put(cell,symbol,value);put(stats,cell);
+  }
+  return stats;
 }
 function coinRows(d,view){
   const printed=String(d.coin||'').split('/').map(v=>v.trim());
@@ -502,7 +570,7 @@ function simpleFace(c,view,marks,note='',replay=false){
   put(face,picture,mk('span','frame-fallback',cardTypes[d.t]||'카드'));
   if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
   const title=c.nameOv||d.n;
-  const heading=mk('span','frame-name',title);fitText(heading,5.8,10.4,title,68);
+  const heading=mk('span','frame-name',title);fitText(heading,3.5,10.4,title,63);
   heading.title=title;put(face,heading);
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
@@ -512,15 +580,10 @@ function simpleFace(c,view,marks,note='',replay=false){
     const skill=mk('span','frame-skill',skillText);
     fitText(skill,3.2,9.1,skillText,70);skill.title=skillText;put(face,skill,coinRows(d,view));
     put(face,mk('span','frame-stat-bg'));
-    const stats=mk('span','frame-stats');
-    const printed=String(d.st||'').split('/').map(v=>v.trim());
-    for(const [i,k] of ['ap','dp','hp'].entries()){
-      const v=view?.stats?.find(x=>x.key===k);
-      const cell=mk('b','frame-stat',v?String(v.symbol||'')+v.value:printed[i]||'—');
-      cell.dataset.tone=v?.tone||'same';cell.setAttribute('aria-label',k.toUpperCase()+' '+cell.textContent);put(stats,cell);
-    }
-    put(face,stats);
-    if(view?.kills){const kill=mk('b','frame-kill','K'+view.kills);kill.title='킬 수 '+view.kills;put(face,kill);}
+    put(face,statRows(d,view));
+    // A fresh hand unit has no kill history; live and replay values are read verbatim.
+    const kills=view?.kills??0,kill=mk('b','frame-kill','K'+kills);
+    kill.title='킬 수 '+kills;kill.setAttribute('aria-label',kill.title);put(face,kill);
     if(view?.statuses?.length){
       const all=view.statuses, rack=mk('span','frame-states');
       rack.dataset.count=String(Math.min(5,all.length));
@@ -543,7 +606,7 @@ function simpleFace(c,view,marks,note='',replay=false){
     const label=production?'생산 '+productionText(production):'';
     if(label)put(face,mk('span','frame-terrain',label));
   }else{
-    put(face,mk('span','frame-lower effect-panel'),mk('span','frame-effect',cardEffectText[c.id]||'효과는 상세 보기'));
+    put(face,mk('span','frame-lower effect-panel'),effectFaceText(cardEffectText[c.id]||'효과는 상세 보기'));
   }
   const changes=[...(view?.changes||[]).filter(line=>!/^(AP|DP|HP) /.test(line)),note].filter(Boolean);
   if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(face,badge);}
@@ -563,16 +626,33 @@ function positionCardInfo(panel,anchor,card){
     panel.style.setProperty('--state-arrow',loc.arrow+'px');
   }
 }
-function appendAttachmentInfo(list,c,ref,meta){
+function positionAttachmentInfo(panel,anchor,card,kind){
+  if(kind==='enchant'){
+    const r=anchor?.getBoundingClientRect?.(),size=panel.getBoundingClientRect?.();
+    const vw=window.visualViewport?.width||window.innerWidth,vh=window.visualViewport?.height||window.innerHeight;
+    // The approved enchant popup opens above the small badge where space permits.
+    if(r&&size&&panel.style&&r.top-size.height-10>=9&&size.width<=vw-18){
+      const x=Math.max(9,Math.min(vw-size.width-9,r.left-4));
+      panel.dataset.side='above';panel.style.left=x+'px';panel.style.top=(r.top-size.height-10)+'px';
+      panel.style.setProperty('--state-arrow',Math.max(15,Math.min(size.width-15,r.left+r.width/2-x))+'px');
+      return;
+    }
+  }
+  positionCardInfo(panel,anchor,card);
+}
+function appendAttachmentInfo(list,c,ref,meta,condition){
   const d=S.cards[c.id];if(!d)return;
-  const entry=mk('div','state-info-entry'),head=mk('div','state-info-head attachment-head');
-  const art=costFace(c,'attachment-art');put(head,art);
-  const title=mk('div','attachment-title');put(title,mk('strong','state-info-name',name(c.id)),mk('span','state-info-condition',meta));put(head,title);
-  put(entry,head);
-  if(cardEffectText[c.id])put(entry,mk('p','state-info-effect',cardEffectText[c.id]));
-  for(const line of cardNoteLines(d,cardNotes[c.id]))put(entry,mk('p','state-info-condition',line));
-  put(entry,btn('카드 상세 보기',()=>{closeStateInfo();openDetail(ref);},'attachment-detail'));
-  put(list,entry);
+  const entry=mk('div','state-info-entry attachment-entry'),head=mk('div','state-info-head attachment-heading');
+  put(head,mk('strong','state-info-name',name(c.id)),mk('span','state-info-duration',meta));
+  const body=mk('div','attachment-body'),art=costFace(c,'attachment-art');put(body,art);
+  const text=mk('div','attachment-text');
+  if(condition)put(text,mk('p','state-info-condition',condition));
+  if(cardEffectText[c.id])put(text,mk('p','state-info-effect',cardEffectText[c.id]));
+  for(const line of cardNoteLines(d,cardNotes[c.id]))put(text,mk('p','state-info-condition',line));
+  // The source picture itself is the full-detail entry. No extra button in the approved popup.
+  const detail=btn('',()=>{closeStateInfo();openDetail(ref);},'attachment-art-button');
+  detail.setAttribute('aria-label',name(c.id)+' 상세 보기');put(detail,art);
+  body.replaceChildren(detail,text);put(entry,head,body);put(list,entry);
 }
 function openAttachmentInfo(p,i,kind,anchor){
   const panel=$('state-info'),list=$('state-info-list'),key=kind+':'+p+':'+i;
@@ -580,18 +660,21 @@ function openAttachmentInfo(p,i,kind,anchor){
   if(!panel.hidden&&statePopupKey===key){closeStateInfo();return;}
   statePopupKey=key;list.replaceChildren();
   if(kind==='item'){
-    const c=S.players[p]?.field[i]?.item;if(!c)return;
-    appendAttachmentInfo(list,c,{p,zone:'item',i},'장착 중');
+    const u=S.players[p]?.field[i],c=u?.item;if(!c)return;
+    appendAttachmentInfo(list,c,{p,zone:'item',i},'장착 중',name(u.card.id)+' 장착 효과');
   }else{
     const ench=S.players[p]?.ench[i]||[];
     for(let j=ench.length-1;j>=0;j--){
       const e=ench[j];
       if(!visibleEnchant(e)){put(list,mk('p','state-info-condition','비공개 인챈트'));continue;}
-      appendAttachmentInfo(list,e.card,{p,zone:'enchant',i,j},'남은 '+e.keep+'턴 · 유지비 '+e.up+(e.ok===false?' · 미납':''));
+      const d=S.cards[e.card.id],duration=e.keep==null?'지속':('남은 '+e.keep+'턴');
+      const timing=d?.tm?(' · '+d.tm+' 발동'):'';
+      const upkeep=e.up?(' · 유지비 '+e.up):' · 유지비 없음';
+      appendAttachmentInfo(list,e.card,{p,zone:'enchant',i,j},duration,(i+1)+'번 슬롯'+timing+upkeep+(e.ok===false?' · 미납':''));
     }
   }
-  panel.hidden=false;panel.setAttribute('aria-label',kind==='item'?'장착 아이템 정보':'인챈트 정보');
-  positionCardInfo(panel,anchor,anchor.closest('.field-slot'));
+  panel.dataset.kind=kind;panel.hidden=false;panel.setAttribute('aria-label',kind==='item'?'장착 아이템 정보':'인챈트 정보');
+  positionAttachmentInfo(panel,anchor,anchor.closest?.('.field-slot'),kind);
 }
 function openStateInfo(ref,index,anchor,card){
   const c=cardAt(ref),u=S?.players[ref.p]?.field[ref.i],states=c?cardView(ref,c,u)?.statuses||[]:[];
@@ -609,7 +692,7 @@ function openStateInfo(ref,index,anchor,card){
     for(const line of info.details)put(entry,mk('p','state-info-effect',line.effect),mk('p','state-info-condition',line.condition));
     put(list,entry);
   }
-  panel.hidden=false; panel.setAttribute('aria-label',name(c.id)+' · 상태 효과');
+  panel.dataset.kind='status';panel.hidden=false; panel.setAttribute('aria-label',name(c.id)+' · 상태 효과');
   positionCardInfo(panel,anchor,card);
 }
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.

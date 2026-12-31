@@ -5,8 +5,9 @@ import vm from 'node:vm';
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8');
 const app=read('./app.js'),css=read('./style.css'),effects=JSON.parse(read('./card_effect_text.json'));
 class El{
- constructor(tag,cls,text){this.tag=tag;this.cls=cls;this.textContent=text==null?'':String(text);this.children=[];this.dataset={}}
+ constructor(tag,cls,text){this.tag=tag;this.cls=cls;this.textContent=text==null?'':String(text);this.children=[];this.dataset={};this.style={values:{},setProperty(k,v){this.values[k]=v}}}
  append(...nodes){this.children.push(...nodes)}
+ replaceChildren(...nodes){this.children=[...nodes]}
  setAttribute(k,v){this[k]=v}
 }
 const cards={U00001:{n:'시험 유닛',t:'U',at:'불',lv:4,cost:{t:4,a:{불:2}},st:'2 / 1 / 5',coin:'+C1 / 0 / 0',sk:'일반공격'},M00001:{n:'시험 마법',t:'M',at:'물',lv:2,cost:{t:2,a:{물:2}}},L00001:{n:'시험 지형',t:'L',at:'무',lv:0,cost:{t:0,a:{}}}};
@@ -16,14 +17,23 @@ vm.runInContext(app.slice(app.indexOf('const cardTypes='),app.indexOf('// Only s
 const find=(el,cls)=>el.cls===cls?el:el.children.map(c=>find(c,cls)).find(Boolean);
 const plain=ctx.simpleFace({id:'U00001'},null,null);
 assert.equal(find(plain,'frame-name').textContent,'시험 유닛');
+assert.equal(find(plain,'frame-kill').textContent,'K0');
 assert.deepEqual(find(plain,'frame-coins').children.map(r=>r.children.map(c=>c.textContent)),[['공','+','C1'],['방','',''],['체','','']]);
 const live=ctx.simpleFace({id:'U00001'},{stats:[{key:'ap',value:7,tone:'up'},{key:'dp',value:0,tone:'down'},{key:'hp',value:3,tone:'down'}],skills:{attack:'변경 공격',defense:'변경 방어'},statuses:[{name:'상태',left:1}],kills:1,changes:['AP -C2','HP +2C2']},{total:3,colors:[['물',1]],ncs:2});
 assert.equal(live.marks.total,3);
 assert.equal(find(live,'frame-skill').textContent,'변경 공격 / 변경 방어');
-assert.equal(find(live,'frame-stats').children[0].textContent,'7');
+assert.equal(find(find(live,'frame-stats').children[0],'frame-stat-number').textContent,'7');
 assert.equal(find(live,'frame-stats').children[0].dataset.tone,'up');
 assert.equal(find(live,'frame-state').dataset.last,'true');
 assert.equal(find(live,'frame-kill').textContent,'K1');
+const marked=ctx.simpleFace({id:'U00001'},{stats:[{key:'ap',value:12,symbol:'▲',tone:'up'},{key:'dp',value:1,symbol:'',tone:'same'},{key:'hp',value:-3,symbol:'',tone:'down'}],kills:4},null);
+const stat=find(marked,'frame-stats');
+assert.equal(stat.dataset.marked,'true');
+assert.deepEqual(stat.children.map(r=>r.children.map(c=>c.textContent)),[['▲','12'],['','1'],['−','3']]);
+assert.equal(stat.children[0]['aria-label'],'AP ▲12');
+assert.equal(find(marked,'frame-kill').textContent,'K4');
+assert.ok(parseFloat(stat.style.values['--stat-fit'])<8.8);
+
 // Icon selection is presentation only; the exact engine name/turn remain on the tile.
 const iconFace=ctx.simpleFace({id:'U00001'},{statuses:[{name:'하급중독',left:1},{name:'상급빙결',left:2},{name:'켄드제압',left:3},{name:'만취',left:4},{name:'레벨링',left:5}]},null);
 const marks=find(iconFace,'frame-states').children;
@@ -52,10 +62,57 @@ assert.equal(spell.marks.total,1);
 assert.equal(find(spell,'frame-stats'),undefined);
 assert.match(find(ctx.simpleFace({id:'L00001'},null,null),'frame-terrain').textContent,/생산 무 1/);
 assert.ok(Object.keys(effects).length>5000);
+// Every DB effect stays complete, including the three cards in the report.
+for(const [id,content] of Object.entries(effects)){
+  const el=ctx.effectFaceText(content);
+  assert.equal(el.textContent,content,id);
+  assert.equal(el['aria-label'],content,id);
+  const size=parseFloat(el.style.values['--effect-fit']);
+  assert.ok(size>=2&&size<=7.5,id);
+}
+for(const id of ['M03272','M03550','M03073']){
+  const el=ctx.effectFaceText(effects[id]);assert.equal(el.textContent,effects[id]);
+  assert.ok(parseFloat(el.style.values['--effect-fit'])<7.5,id);
+}
+assert.doesNotMatch(css,/\.frame-effect\{[^}]*line-clamp/);
+assert.match(css,/\.enchant-emblem::before\{content:"◆"/);
+assert.match(css,/\.frame-stats\[data-marked=true\]/);
+assert.match(css,/\.attachment-body\{display:grid/);
+
 assert.ok(Object.keys(effects).every(k=>/^[MIE]\d+$/.test(k)));
 assert.match(app,/cardEffectText\[c\.id\].*detail-effect/);
 assert.match(app,/if\(ref\.zone==='hand'\)return ref\.p===0\?/);
 assert.match(css,/detail-card-layout\{display:grid/);
 assert.match(css,/detail-card-layout \.detail-zoom-trigger[^{}]+\{[^}]*overflow:hidden;flex:none/);
 assert.match(css,/framed-face\.simple-face\{display:block;[^}]*aspect-ratio:100\/142/);
+// Approved compact item/enchant popup, real metadata, and opponent privacy.
+const panel=new El('aside','state-info'),list=new El('div','state-info-list');panel.hidden=true;
+const board=new El('section','battle');board.dataset.layout='b';
+Object.assign(ctx,{
+ $:id=>({'state-info':panel,'state-info-list':list,battle:board}[id]),
+ window:{innerWidth:1200,innerHeight:800},replaying:false,
+ cardNoteLines:()=>['상성효과: AP +1'],cardNotes:{},visibleEnchant:e=>e.owner===0||e.open===true,
+ costFace:(c,cls)=>new El('img',cls,c.id),btn:(label,fn,cls)=>Object.assign(new El('button',cls,label),{click:fn}),
+ openDetail:()=>{}
+});
+cards.E00001={n:'시험 인챈트',t:'E',tm:'공방'};cards.E00002={n:'비공개 이름',t:'E'};cards.I00001={n:'시험 아이템',t:'I'};
+ctx.cardEffectText.E00001='슬롯 유닛 HP +2';ctx.cardEffectText.I00001='AP 6으로 변경';
+ctx.S.players=[
+ {field:[{card:{id:'U00001'},item:{id:'I00001'}}],ench:[[{card:{id:'E00001'},owner:0,keep:2,up:0}]]},
+ {field:[],ench:[[{card:{id:'E00002'},owner:1,open:false,keep:2,up:1},{card:{id:'E00001'},owner:1,open:true,keep:1,up:0}]]}
+];
+const anchor=new El('button','enchant-trigger');
+ctx.openAttachmentInfo(0,0,'enchant',anchor);assert.equal(panel.hidden,false);assert.equal(panel.dataset.kind,'enchant');
+assert.equal(find(list,'state-info-name').textContent,'시험 인챈트');
+assert.equal(find(list,'state-info-duration').textContent,'남은 2턴');
+assert.equal(find(list,'state-info-effect').textContent,'슬롯 유닛 HP +2');
+assert.match(find(list,'state-info-condition').textContent,/공방 발동.*유지비 없음/);
+ctx.openAttachmentInfo(0,0,'enchant',anchor);assert.equal(panel.hidden,true);
+ctx.openAttachmentInfo(1,0,'enchant',anchor);
+assert.ok(list.children.some(e=>e.textContent==='비공개 인챈트'));assert.equal(list.children.length,2);
+assert.equal(find(list,'state-info-name').textContent,'시험 인챈트');
+ctx.openAttachmentInfo(0,0,'item',anchor);assert.equal(panel.dataset.kind,'item');
+assert.equal(find(list,'state-info-name').textContent,'시험 아이템');
+assert.equal(find(list,'state-info-effect').textContent,'AP 6으로 변경');
+assert.ok(find(list,'attachment-art-button'));
 console.log('Simple face: printed/live stats, cost, skills, coin change, statuses, spell text, terrain, privacy and detail layout assertions passed (DOM fixture/static).');
