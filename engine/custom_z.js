@@ -188,7 +188,7 @@ Z.E00262 = { on: x => {
 const LIVING = { 1: ['U00059', 'U00061', 'U00346', 'U02248', 'U02498', 'U02647'], 2: ['U00144', 'U00824', 'U01065', 'U01463', 'U01702', 'U02598', 'U02763', 'U02878'], 3: ['U00630', 'U00726', 'U03087', 'U03480', 'U03725'], 4: ['U03036', 'U03500'], 5: ['U04310', 'U04313'], 6: ['U01513'] };
 const oneOf = (x, L) => L[Math.floor(x.S.rng.next() * L.length)];
 Z.E00269 = { on: x => {
-  const u = x.su; if (!u?.item) return;
+  const u = x.su; if (!u?.item || !x.empty(x.side)) return;
   const lv = x.ilv(u); x.breakItem(u);
   const id = LIVING[lv] && oneOf(x, LIVING[lv]), at = nextFree(x, x.me.field);
   if (id && at >= 0) x.summonOn(x.me, id, at);

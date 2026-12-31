@@ -237,7 +237,7 @@ const hasSyn = (x, id) => !!x.S.cards[id].syn || (x.S.effects[id] || []).some(r 
 M.M01652 = x => {
   const u = x.A.find(v => !hasSyn(x, v.card.id)); if (!u) return;
   const c = hu(x, x.me).find(c => !hasSyn(x, c.id) && c.id !== u.card.id); if (!c) return;
-  u.card.pair = [...(u.card.pair || []), { k: c.k, n: 1 }]; c.pair = [...(c.pair || []), { k: u.card.k, n: 1 }];
+  u.card.pair = [...(u.card.pair || []), { k: c.k, n: 1 }]; x.resetTurn(u); c.pair = [...(c.pair || []), { k: u.card.k, n: 1 }];
 };
 // '흘리할' = 홀리힐, '파이어윌' = 파이어월(추정)
 M.M01665 = x => { const n = ht(x, x.me, 'M').filter(c => cd(x, c).at === '빛').length; if (n) x.make('홀리힐', 'next', n); };
@@ -825,7 +825,7 @@ M.M02636 = {
 // 조여드는공포
 M.M02130 = x => {
   const n = x.A.length; if (!n) return;
-  for (const [L, d] of [[x.B, -n], [x.A, n]]) for (const u of L) { if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(0, u.lv + d); }
+  for (const [L, d] of [[x.B, -n], [x.A, n]]) for (const u of L) { if (u.lvBack == null) u.lvBack = u.lv; u.lv = Math.max(1, u.lv + d); }
   x.grant(x.A, '강한공포');
 };
 // 무사훈련

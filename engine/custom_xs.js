@@ -2,6 +2,8 @@
 import { isRare } from './custom_gr2.js';
 import { ep34 } from './custom_s3.js';
 const P = {};
+const handStat = (x, c) => { const p = String(cd(x, c).st || '0/0/0').split('/').map(v => +v.replace(/[^\d-]/g, '') || 0); for (const h of c.hm || []) { const i = ['ap', 'dp', 'hp'].indexOf(h.s); if (i >= 0) p[i] = h.set != null ? h.set : p[i] + (h.d || 0); } return p; };
+const handSym = (x, c) => /[★▲*]/.test(String(cd(x, c).st || '').split('/')[2] || '');
 const pureOf = x => { const s = {}; for (const L of x.me.back) for (const [k, v] of Object.entries(x.prod(L).a || {})) if (v > 0) s[k] = (s[k] || 0) + v; return Object.keys(s); };
 const slotMagic = x => { const c = x.side.field[x.slot]; return c?.kind === 'M' ? c : null; };
 // 필드 마법을 다른 마법으로 교체(원래 마법은 소각장, 같은 이름이어도 교체됨)
@@ -109,4 +111,14 @@ P.M02921 = x => { let e = null; for (const u of x.B) if (!u.acted && (!e || u.lv
 P.M02934 = x => { const L = x.A.filter(u => ['브로커', '콜렉터'].includes(u.affOv || x.d(u).aff)); if (!L.length) return; const top = Math.max(...L.map(u => u.lv)); for (const u of x.B) if (u.lv < top) { if (!u.item) x.addT([u], { ap: -2, hp: -2 }, 'permanent'); else if (freeHand(x, x.me)) { const it = x.takeOff(u), lv = it.lvOv ?? cd(x, it).lv; it.costOv = { a: {}, t: lv }; it.lvOv = lv; x.addHand(x.me, it); } } };
 P.M03072 = x => { const m = Math.max(0, ...x.B.map(u => u.kills || 0)); if (m) for (const u of x.B) if (u.kills === m) { u.base = { ...u.base, ap: 1, dp: 0, hp: 1 }; x.resetTurn(u); x.status([u], '열사', 3); } };
 P.M03133 = x => { const u = x.A.find(v => (v.affOv || x.d(v).aff) === '머시너리' && v.item); if (u) { x.breakItem(u); x.equip(u, 'I01167'); } const n = x.A.filter(v => v.item).length * 3; if (n) for (const e of [x.B[1], x.B[0]]) if (e) x.dmg([e], n, DH); let k = 2; for (const c of x.hands(x.me)) if (k > 0 && cd(x, c).t === 'M' && cd(x, c).aff === '머시너리' && isRare(c)) { c.tmOv = '공방'; k--; } };
+// ---- 다섯째 묶음 ----
+P.M00176 = x => { const a = x.A[0]; if (!a) return; const e = x.B.find(u => u.lv >= a.lv); if (e) x.kill([e]); a.acted = true; };
+P.M00199 = x => { for (const u of x.A) x.resetTurn(u); x.symbol(x.A, 'ap=▲;dp=▲'); };
+P.M00689 = x => { if (x.B.length < 2) return; const hi = x.B.reduce((m, u) => (x.len(u) > x.len(m) ? u : m)), lo = x.B.reduce((m, u) => (x.len(u) < x.len(m) ? u : m)); if (x.len(hi) > x.len(lo)) x.cloneOn(hi, lo, true); };
+P.M01183 = x => { const n = x.hands(x.foe).length; for (const u of x.B) if (x.len(u) !== n) { const ap = x.st(u, 'ap'), dp = x.st(u, 'dp'), o = {}; if (ap > 0) o.ap = -ap; if (dp > 0) o.dp = -dp; if (ap > 0 || dp > 0) x.set([u], o); } };
+P.M01686 = x => { const [a, b] = x.A.filter(u => raceOf(x, u) === '크리처'); if (!a || !b || a.lv === b.lv) return; const [lo, hi] = a.lv < b.lv ? [a, b] : [b, a], lv = lo.lv, up = x.up(lo), c = x.colors(lo); const n = x.cloneOn(lo, hi); if (!n) return; n.lv = lv; n.soulOv = { a: c, t: lv }; n.upd = up - (x.d(n).up || 0); n.card.lvOv = lv; n.card.lvPerm = true; n.card.costOv = { a: { ...c }, t: lv }; };
+P.M01790 = x => { const a = x.A[0], e = x.B.find(u => u.item); if (!a || a.item || !e || !freeHand(x, x.me) || a.lv < x.ilv(e)) return; const it = x.takeOff(e); x.foe.grave.push(it); a.card.gear = it.id; x.handTo(a, x.me); };
+P.M01837 = x => { const a = handU(x, x.me)[0], b = handU(x, x.foe)[0], n = a ? x.handUp(a) : 0, m = b ? x.handUp(b) : 0; for (const c of handU(x, x.foe)) { const [, , hp] = handStat(x, c); if (hp > n && !handSym(x, c)) { if (n) (c.hm ??= []).push({ s: 'hp', d: -n, perm: true }); } else { x.takeHand(x.foe, c); x.foe.grave.push(c); } } if (m) for (const c of handU(x, x.me)) (c.hm ??= []).push({ s: 'ap', d: -m, perm: true }); };
+P.M02662 = x => { const all = x.A.length && x.A.every(u => (u.affOv || x.d(u).aff) === '위나라'); for (const u of x.B) if ((u.st || []).length) { u.st = []; const k = u.kills || 0; if (k > 0) x.status([u], k % 2 ? '업화' : '하급중독', 1); else if (all) x.status([u], '하급중독', 1); } };
+P.M02848 = x => { const G = x.me.grave, n0 = G.length; x.me.grave = G.filter(c => cd(x, c).n !== '스켈톤스크림'); const n = n0 - x.me.grave.length; for (const u of x.A) if (u.lv < n && !u.item) x.equip(u, x.idOf('스컬스크롤', 'I')); const t = x.B.find(u => u.lv > n && !u.item); if (t) x.equip(t, x.idOf('본소드', 'I')); };
 export default P;
