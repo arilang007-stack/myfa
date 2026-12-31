@@ -524,3 +524,7 @@ ATK.환상훔치기 = always(k => { const s = k.foe.st?.[0]; if (!s) return; k.f
   k.x.S.log.push({ e: 'statusGone', p: k.foe.owner, slot: k.foe.slot, name: s.name, why: 'remove' });
   const n = k.x.mu(k.P); if (n > 0) k.x.statusQuiet(k.me, s.name, n); });   // 훔친 상태는 그 자리에서 발동하지 않음
 DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.x.heroAll(1); k.x.grant([u], '기선제압', 'permanent'); if (u.gsk) { u.gsk.add = true; u.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 영웅적위업: 공격기술은 그대로
+SAME('06499', '환상제어');
+ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛
+MID.워킹우드 = die(k => { born(k, 100052); k.x.dropLands(k.Q, () => true, 1); });
+ATK.적성자 = always(k => { const it = k.me.item; if (!it) return; const n = k.x.card(it).n === '탈렌티움' ? 4 : Math.ceil(k.x.nlen(k.x.card(it)) / 2); k.self({ ap: ['+', n], hp: ['+', n] }); });   // 늘어난 AP는 이번 데미지에 안 들어감(원작)

@@ -425,7 +425,7 @@ reg('08395', {
   drop: ['on_attack'],                                              // 방어기술까지 없애므로 다른 기술 봉쇄처럼 방어기술보다 먼저
   atkSeal: x => {
     for (const u of x.B) { u.sealed = 'perm'; u.gsk = null; u.xsk = []; }
-    x.grantOwn([x.self], '기술파괴', true, Infinity);
+    x.grantOwn([x.self], '기술파괴', true, Infinity); if (x.self.gsk) x.self.gsk.add = true; for (const s of x.self.xsk || []) if (s.name === '기술파괴') s.add = true;   // 방어기술은 그대로
   },
   skills: { 기술파괴: { on_attack_seal: breaker } },
   on_destroy: x => {

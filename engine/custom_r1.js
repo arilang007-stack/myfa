@@ -930,8 +930,8 @@ full('03186', { preAttack: x => { if (x.A.some(u => x.d(u).n === '크루세이�
 full('03273', { onDeck: (card, rng, data, cards) => { const L = Object.keys(cards).filter(k => cards[k].t === 'U' && cards[k].lv === 1 && k !== 'U03273'); card.id = L[rng.int(L.length)]; } });
 full('08204', {
   defPre: x => {
-    const i = x.foe.hand.findIndex(Boolean); if (i < 0) return;
-    const name = x.card(toGrave(x.foe, i)).n.replace(/\s/g, ''); x.self.noDef = true;
+    x.self.noDef = true; const i = x.foe.hand.findIndex(Boolean); if (i < 0) return;   // 핸드가 비어도 방어기술은 없어짐(원작)
+    const name = x.card(toGrave(x.foe, i)).n.replace(/\s/g, '');
     if (name.length % 2) { const L = [...x.foe.back].sort((p, q) => (x.card(q).lp ?? 1) - (x.card(p).lp ?? 1))[0]; if (L) x.dropLands(x.foe, c => c === L, 1); }
     else { const L = x.me.back[0]; if (L) { const p = x.prod(L), a = { ...p.a }, at = Object.keys(a)[0]; if (at) a[at] += 1; x.setProd(L, a, p.t + 1); } }
   },
