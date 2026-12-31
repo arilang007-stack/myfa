@@ -45,8 +45,9 @@ const same=(a,b)=>a&&b&&a.p===b.p&&a.id===b.id&&(a.key!=null&&b.key!=null?a.key=
 function livePair(pair,board){
   if(!board)return [];
   return pair.flatMap(v=>{
-    const u=board[v.p]?.field.find(x=>x?.view&&x.key===v.key&&x.id===v.id);
-    return u?[{p:v.p,id:u.id,key:u.key,slot:u.engineSlot,stats:u.view.stats.map(s=>s.value)}]:[];
+    const u=board[v.p]?.field.find(x=>x?.key===v.key&&x.id===v.id&&(x.view||v.revealedSpell&&x.kind==='M'));
+    if(!u)return [];
+    return [v.revealedSpell?{...v,slot:u.engineSlot,action:''}:{p:v.p,id:u.id,key:u.key,slot:u.engineSlot,stats:u.view.stats.map(s=>s.value)}];
   });
 }
 // Show field changes without exposing the old card or unknown enemy magic.
@@ -90,7 +91,7 @@ export function replayFrames(events,definitions,localHands) {
     const detailed=e.e==='handFx'&&e.p===0;
     const staged=['coin','hit','direct'].includes(e.e);
     if(notice&&!detailed&&!staged)output.push({...notice,cards:livePair(previousPair,e.board)});
-    let title,info='',cards=[],ms=420,kind=e.e,fx=null,slotCast=null;
+    let title,info='',cards=[],ms=420,kind=e.e,fx=null,slotCast=null,duelSide=null;
     switch(e.e){
       case 'phase':
         if(!phaseLabels[e.phase])continue;
@@ -122,9 +123,22 @@ export function replayFrames(events,definitions,localHands) {
         const opponent=e.castOpponent;
         const visible=opponent&&opponent.p===1-e.p&&definitions[opponent.id]?.t==='U'&&
           e.board?.[opponent.p]?.field?.some(u=>u?.kind==='U'&&u.key===opponent.key&&u.id===opponent.id);
-        previousPair=visible?[opponent]:[];
-        cards=[cast,...previousPair];ms=1000;
-        fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
+        if(e.castDuel){
+          const duel=e.castDuel;
+          const caster={...cast,key:duel.casterKey,revealedSpell:true};
+          if(duel.first){
+            const waiting=duel.pair.find(v=>v.p!==e.p);
+            const idle=[{...caster,action:''},{...waiting,action:''}];
+            // Both face-up cards arrive before either activation/FX.
+            output.push({title:'마법 대치',info:'',cards:idle,ms:650,kind:'magic-pair',board:e.board});
+            previousPair=[{...waiting,action:''}];cards=[caster,...previousPair];
+          }else{
+            previousPair=[];cards=[caster];duelSide=e.p;
+          }
+        }else{
+          previousPair=visible?[opponent]:[];cards=[cast,...previousPair];
+        }
+        ms=1000;fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
       }
       case 'transform':
       case 'summon':
@@ -140,13 +154,19 @@ export function replayFrames(events,definitions,localHands) {
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
         slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1000;previousPair=[];
         fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
+      case 'magicGone':
+        if(e.revealedDestroyKey==null)continue;
+        kind='destroy';
       case 'destroy': {
-        title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(e.slot+1)+'번 칸';
+        const deathSlot=e.revealedDestroySlot??e.slot;
+        title=e.why==='exile'||e.why==='removed'?'카드 제거':'카드 파괴';info=who(e.p)+' '+(deathSlot+1)+'번 칸';
         // A face-down enemy card can be destroyed without ever being revealed.
-        const id=e.p===0||definitions[e.id]?.t==='U'?e.id:null;
-        const dead=id&&previousPair.find(v=>same(v,e));
+        const revealed=e.revealedDestroyKey!=null;
+        const id=e.p===0||definitions[e.id]?.t==='U'||revealed?e.id:null;
+        const dead=id&&previousPair.find(v=>revealed?v.p===e.p&&v.key===e.revealedDestroyKey:same(v,e));
         previousPair=livePair(previousPair,e.board).filter(v=>v.p!==e.p);
-        cards=[{p:e.p,slot:e.slot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats})},...previousPair];
+        cards=[{p:e.p,slot:deathSlot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats}),...(revealed&&{key:e.revealedDestroyKey,revealedSpell:true})},...previousPair];
+        if(revealed&&cards.length===1)duelSide=e.p;
         ms=780;fx={type:'destroy',target:e.p};break;
       }
       case 'handFx':
@@ -170,10 +190,11 @@ export function replayFrames(events,definitions,localHands) {
     }
     if(notice&&detailed){info+=' · '+notice.info;fx=notice.fx;}
     if(kind==='status'||kind==='statusGone')cards=previousPair=livePair(previousPair,e.board);
+    if(cards.length===1&&cards[0].revealedSpell)duelSide=cards[0].p;
     // Do not roll back an intervening visible skill/status/field event during an attack.
     const last=output.at(-1)?.board,lastIndex=boardIndices.get(last);
     const beforeBoard=staged&&(lastIndex>=e.beforeIndex&&lastIndex<eventIndex?last:e.beforeBoard||last);
-    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(fx&&{fx})});
+    output.push({title,info,cards,ms,kind,board:e.board,...(beforeBoard&&{beforeBoard}),...(slotCast&&{slotCast}),...(duelSide!=null&&{duelSide}),...(fx&&{fx})});
     if(notice&&!detailed&&staged)output.push({...notice,cards:livePair(previousPair,e.board)});
   }
   // Local hand changes after combat belong to the same board. Group one
