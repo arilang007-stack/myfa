@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newGame,act,hooks} from '../../engine/game.js';
+import {newGame,act,hooks,publicSoul,publicTerrainSoul} from '../../engine/game.js';
 import {replayFrames,replayActorAt,replayActorBefore,freshCoinRoll,COIN_TIMING,IMPACT_TIMING} from './replay_frames.js';
 import {spellSound,frameSound,eventSound,actionSound} from './battle_audio.js';
 const makeCard=(n,st,coin='0 / 0 / 0')=>({n,t:'U',at:'불',lv:1,up:0,cost:{t:0,a:{}},st,coin,sk:'일반공격',def:'일반방어'});
@@ -395,3 +395,81 @@ for(const side of [0,1])assert.equal(spellScenario({side,enchant:true}).frames.f
 console.log('PASS elemental effects: 8 attributes x cast/enchant, legacy attack effects retained, replay duration and slot glow lifecycle wiring');
 console.log('PASS user-confirmed sound roles and longer timing, exact toss and reveal cues');
 
+
+/* Hidden payment projection is used during actual legal placements, not merely
+   when the UI renders a fake card. Public terrain info remains visible. */
+function secretSoulFixture({side=1, capture=true,burn=false,duel=false}={}){
+  const cards={...structuredClone(defs),
+    M99101:{n:'비공개 불 마법',t:'M',at:'불',lv:2,tm:'공방',cost:{t:2,a:{불:2}}},
+    E99101:{n:'비공개 물 인챈트',t:'E',at:'물',lv:2,slot:1,side:'foe',keep:2,up:0,tm:'공방',cost:{t:2,a:{물:2}}},
+    U99101:{...makeCard('공개 유닛','2 / 0 / 12'),cost:{t:1,a:{}}},
+    L99101:{n:'공개 지형',t:'L',at:'불',lp:0,cost:{t:1,a:{}},prod:{t:1,a:{불:1}}}};
+  const deck=Array(30).fill('U99004'),S=newGame({cards,decks:[deck,deck],effects:{},seed:123});
+  S.attacker=side;
+  const P=S.players[side],Q=S.players[1-side],viewer=1-side;
+  P.soul={t:8,a:{불:4,물:4}};Q.soul={t:8,a:{불:4,물:4}};
+  P.hand=['M99101','E99101','U99101','L99101'].map(id=>({id,k:S.uid++})).concat([null,null]);
+  const go=a=>act(S,a,{captureReplay:capture});
+  const shown=()=>publicSoul(S,side,viewer);
+  const m=go({t:'magic',h:0,slot:0}).find(e=>e.e==='magicSet');
+  assert.equal(P.soul.t,6);assert.deepEqual(shown(),{t:8,a:{불:4,물:4}});
+  assert.deepEqual(publicSoul(S,side,side),P.soul);
+  if(capture&&side===1){assert.equal(m.board[side].metrics.soul,8);assert.equal(m.board[side].field[0].kind,'hidden');assert.deepEqual(m.board[side].attributes,{불:4,물:4});}
+  const e=go({t:'enchant',h:1}).find(e=>e.e==='enchantSet');
+  assert.equal(P.soul.t,4);assert.deepEqual(shown(),{t:8,a:{불:4,물:4}});
+  if(capture&&side===1){assert.equal(e.board[side].metrics.soul,8);assert.equal(e.board[viewer].ench[1][0].id,null);}
+  if(burn){go({t:'burnField',slot:0});assert.equal(shown().t,8,'unrevealed removal must not disclose cost');}
+  else if(!duel)go({t:'summon',h:2,slot:1});
+  const prior=shown().t;
+  go({t:'terrain',h:3});
+  const land=S.log.findLast(e=>e.e==='terrain');
+  assert.deepEqual(publicTerrainSoul(land),{before:prior,after:prior});
+  assert.equal(shown().a.불,5,'public terrain production appears even with a hidden payment');
+  assert.equal(shown().a.물,4);
+  assert.equal(shown().t,burn||duel?8:7);
+  go({t:'ready'});
+  if(duel){Q.hand[0]={id:'M99101',k:S.uid++};go({t:'magic',h:0,slot:0});}
+  const events=go({t:'ready'});
+  if(capture&&side===1){
+    const en=events.find(e=>e.e==='enchant');
+    assert.ok(en);assert.equal(en.board[side].metrics.soul,burn||duel?6:5);
+    assert.equal(en.board[side].attributes.물,2);
+    if(!burn){
+      const mag=events.find(e=>e.e==='magic');
+      assert.ok(mag);assert.equal(mag.board[side].metrics.soul,duel?4:3);
+      assert.equal(mag.board[side].attributes.불,3);
+      if(duel)assert.ok(mag.castDuel?.first);
+    }
+  }
+  assert.deepEqual(shown(),P.soul,'new income clears hidden spending from the prior turn');
+  return {players:S.players,log:S.log};
+}
+for(const side of [0,1])for(const opts of [{},{burn:true},{duel:true}]){
+  const a=secretSoulFixture({side,...opts,capture:true});
+  const b=secretSoulFixture({side,...opts,capture:false});
+  assert.deepEqual(a,b,'privacy presentation never changes engine state/log');
+}
+assert.match(appSource,/shownSoul=publicSoul\(S,i\)/);
+assert.match(appSource,/soulChips\(shownSoul\.a\)/);
+assert.match(appSource,/publicTerrainSoul\(e\)/);
+console.log('PASS hidden soul privacy: paid spell/enchant, public unit/terrain, both viewers, reveal, dual reveal, hidden destruction, new income and capture/no-capture equivalence');
+
+{
+  // An enchant not eligible on its placement turn remains unrevealed.
+  // Its next-turn upkeep is also hidden until the first real activation.
+  const cards={...structuredClone(defs),
+    E99102:{n:'다음 턴 발동 인챈트',t:'E',at:'물',lv:1,slot:1,side:'foe',keep:3,up:1,tm:'공격',cost:{t:2,a:{물:2}}},
+    L99102:{n:'공개 물 지형',t:'L',lp:0,cost:{t:0,a:{}},prod:{t:8,a:{물:8}}}};
+  const deck=Array(30).fill('U99004'),S=newGame({cards,decks:[deck,deck],effects:{},seed:123});
+  S.attacker=1;const P=S.players[1];
+  P.soul={t:8,a:{물:8}};P.back.push({id:'L99102',k:S.uid++});
+  P.hand[0]={id:'E99102',k:S.uid++};
+  act(S,{t:'enchant',h:0});assert.equal(publicSoul(S,1).t,8);
+  act(S,{t:'ready'});act(S,{t:'ready'});
+  assert.equal(S.players[0].ench[1][0].open,false);
+  assert.equal(P.soul.t,7);assert.equal(publicSoul(S,1).t,8,'unrevealed upkeep at next income remains private');
+  act(S,{t:'ready'});const events=act(S,{t:'ready'},{captureReplay:true});
+  const reveal=events.find(e=>e.e==='enchant');
+  assert.ok(reveal);assert.equal(reveal.board[1].metrics.soul,7);
+}
+console.log('PASS undisclosed enchant upkeep across turns; public income and exact reveal');
