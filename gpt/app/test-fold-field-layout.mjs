@@ -57,3 +57,23 @@ for(const [w,h] of [[640,390],[760,390],[640,480],[768,540],[840,630],[1224,924]
   assert.ok(stageHeight<=between+1,'central card and controls must fit between fields: '+w+'×'+h);
 }
 console.log('PASS: enlarged stage and coin rails within 9 Fold landscape geometries (not browser rendering)');
+
+/* Both scores use one geometry and each item sits in a whole equal column.
+   Test the layout contract and estimated camera exclusion (not actual device). */
+assert.match(css,/\.player-summary\{\s*grid-row:1;display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+for(const [i,stat] of ['life','soul','lp','deck'].entries())assert.match(css,new RegExp('\\.metric\\[data-stat='+stat+'\\]\\{grid-column:'+(i+1)+';grid-row:1'));
+assert.doesNotMatch(css,/\[data-summary-player="1"\]\{padding-top:/);
+assert.doesNotMatch(css,/\[data-summary-player="1"\] \.metric\[data-stat=life\]\{order:/);
+for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1848],[1920,1080]]){
+  const pitch=.42*w/5, label=Math.max(8,Math.min(.0118*w,.0195*h,20)),value=Math.max(13,Math.min(.0225*w,.033*h,36));
+  const left=Array.from({length:5},(_,i)=>(i+.5)*pitch),right=left.map(x=>.58*w+x);
+  for(let i=1;i<5;i++)assert.ok(Math.abs((left[i]-left[i-1])-(right[i]-right[i-1]))<1e-8);
+  // From the user screenshot, the camera obscured the area near x=75.5%.
+  // Approximate the camera region and two-line labels by conservative text boxes.
+  const camera=.755*w, radius=.012*w;
+  const lifeRight=right[1]+Math.max(2.1*label,.7*value);
+  const soulLeft=right[2]-Math.max(1.15*label,.7*value);
+  assert.ok(lifeRight<camera-radius&&soulLeft>camera+radius,'camera/text alignment '+w+'x'+h);
+  assert.ok(label+value+Math.max(1,Math.min(.003*h,4))<=.066*h,'two-line stat height');
+}
+console.log('PASS: identical scoreboard order and camera-gap estimates across 7 geometries (not device rendering)');
