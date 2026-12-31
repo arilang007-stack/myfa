@@ -38,3 +38,20 @@ for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1
   }
 }
 console.log('PASS: Fold B CSS contracts and 21 geometry cases (not browser rendering)');
+
+const stage=block('#battle[data-replaying] #combat-replay');
+assert.match(stage,/--duel-card:min\(20vw,12\.5svh,125px\)/);
+for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1848],[1920,1080]]){
+  const middle=w*(1-.1816-.1342),gap=Math.min(.05*w,.06*h);
+  const size=Math.min(.2*w,.125*h,125),before=Math.min(.25*middle,.1*h,100);
+  assert.ok(size>=before*1.249,'central card must grow approximately 25%');
+  const coinRail=Math.max(0,Math.min(.25*w,.34*h,(middle-2*size-gap)/2-4));
+  assert.ok(2*size+gap+2*coinRail<=middle+1e-8,'coins remain inside middle column');
+  const fieldGap=clamp(3,.0065*w,10),shift=clamp(10,.021*w,34),edge=clamp(4,.0055*w,9);
+  const fieldWidth=Math.min(middle-2*shift-edge,.98*middle,.53*h);
+  const fieldHeight=(fieldWidth-4*fieldGap)/5*1.42;
+  const between=.59*h-2*fieldHeight-.02*h;
+  const stageHeight=1.42*size+18+clamp(24,.032*h,32);
+  assert.ok(stageHeight<=between+1,'central card and controls must fit between fields: '+w+'×'+h);
+}
+console.log('PASS: enlarged stage and coin rails within 7 Fold landscape geometries (not browser rendering)');
