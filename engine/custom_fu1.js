@@ -20,7 +20,8 @@ const trans = x => {
 // 비전이터
 const visionEat = x => {
   const t = x.other, n = t?.st?.length || 0; if (x.ap < 1 || !n) return;
-  if (n === 1) { x.grant([t], '일반공격'); x.toBack([t]); t.acted = true; } else if (n === 2) x.toDeck([t]); else x.kill([t]);
+  if (n === 1) { if (!x.foe.field.every(Boolean)) { x.grant([t], '일반공격'); x.toBack([t]); t.acted = true; } }   // 필드가 꽉 차 있으면 아무 일도 없음(원작)
+  else if (n === 2) x.toDeck([t]); else x.kill([t]);
 };
 const unionStates = x => {
   const u = x.self; x.status([u], '새크리파이스', Infinity); x.status([u], '유니온', Infinity);

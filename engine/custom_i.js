@@ -152,7 +152,7 @@ Object.assign(P_, {
   M02178: x => { if (!x.back(x.me, '대협곡')) return; x.dropLands(x.me, L => x.card(L).n === '대협곡', 1);
     const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '대지'); if (!c) return; const n = x.nlen(x.card(c)); if (putHand(x, c) && x.B[0]) x.phys(x.B.slice(0, 1), n); },
   M02180: x => { const n = cnt(x, '유물발굴') + 1; x.grant(x.B.slice(0, n), '솔감소'); x.status(aff(x, '헬시리온').slice(0, n), '훈련', 3); },
-  M02182: x => { const a = aff(x, '나이트')[0]; if (!a) return; const c = a.coin?.ap, n = c ? c.per + c.n : 0; x.dmg(x.B.slice(0, Math.min(3, cnt(x, '비상') + 1)), n, ['dp', 'hp']); x.burn(x.me, d => d.n === '비상', 99); },
+  M02182: x => { const a = aff(x, '나이트')[0]; if (!a) return; const c = (a.coinEff || a.coin)?.ap, n = c ? c.per + c.n : 0; x.dmg(x.B.slice(0, Math.min(3, cnt(x, '비상') + 1)), n, ['dp', 'hp']); x.burn(x.me, d => d.n === '비상', 99); },
   M02186: x => { const a = x.A.at(-1), b = x.B.at(-1); if (!a || !b || !x.handEmpty(x.me) || !x.handEmpty(x.foe)) return; const n = Math.abs(a.lv - b.lv);
     for (const [u, P, Q] of [[a, x.me, x.foe], [b, x.foe, x.me]]) { P.field[u.slot] = null; if (u.item) P.grave.push(u.item); x.addHand(Q, ncsCard(x, u.card)); }
     x.add(U(x), { ap: n, hp: n }); },
@@ -410,7 +410,7 @@ Object.assign(P_, {
   M02674: x => { const D = unitDefs(x); if (!D.length || !D.every(d => d.aff === '군웅')) return; x.add(x.A, { ap: 4, hp: 2 }); if (!hasUnit(x, '초선') && !hasUnit(x, '폐월초선')) return; const T = ['여포', '여포봉선'];
     x.addT(U(x).filter(u => T.includes(x.d(u).n)), { ap: 2, hp: 2 }, 'permanent'); x.handMod(x.me, d => T.includes(d.n), { ap: 2, hp: 2 }); },
 });
-const coinSum = (L, k) => L.reduce((n, u) => n + (u.coin?.[k]?.n || 0), 0);
+const coinSum = (L, k) => L.reduce((n, u) => n + ((u.coinEff || u.coin)?.[k]?.n || 0), 0);
 const dropCoin = (u, k) => { const c = { ...u.coin }; delete c[k]; u.coin = c; delete u.coinEff; };
 Object.assign(P_, {
   M02678: x => { const a = x.A[0]; if (!a) return; if (x.d(a).n === '동오의영웅') x.add(x.A, { dp: 1, hp: 3 }); else if (x.d(a).aff === '오나라') x.add(x.A, { hp: 3 }); },

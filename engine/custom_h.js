@@ -339,7 +339,7 @@ Object.assign(P, {
   M01802: x => { const a = best(x.A, u => sum3(x, u)), e = best(x.B, u => sum3(x, u)); swapStats(x, a, e); },
   M01803: x => { const a = x.A.find(u => EK(x, u)); if (!a) return; const k = x.kind(a); x.vanish([a]); if (x.live(a)) return; for (const e of x.B.filter(u => x.kind(u) !== k).slice(0, 2)) unitToHand(x, e, x.foe); },
   M01808: x => { const L = x.A.filter(u => EK(x, u)), T = x.B.slice(0, Math.max(1, L.length)); if (!T.length) return; x.set(T, { ap: 0, hp: 1 }); x.status(L, '데스', T.length); },
-  M01819: x => { const c = x.A[0]?.coin.ap; if (c && c.per > 0 && c.n > 0) x.hp(x.B.slice(0, c.n), c.per); },
+  M01819: x => { const c = (x.A[0]?.coinEff || x.A[0]?.coin)?.ap; if (c && c.per > 0 && c.n > 0) x.hp(x.B.slice(0, c.n), c.per); },
   M01821: x => { const a = best(x.A, u => u.lv); if (!a) return; x.toFront(a); const L = AU(x).filter(u => u !== a); stun(L); const n = L.length; if (n) { x.add(x.B, { ap: -n, hp: -n }); x.add([a], { ap: n, hp: n }); } },
   M01824: x => { const n = x.back(x.me, '요새'); if (!n) return; const a = x.A.find(u => u.lv === n); if (a) equipN(x, [a], '투석기'); killLand(x, x.me, landName('요새')); },
   M01829: x => { const n = x.handEmpty(x.me), e = x.B[0]; if (e && uys(x, e) === n) { x.foe.field[e.slot] = null; if (e.item) x.foe.grave.push(e.item); x.foe.deck.splice(Math.floor(x.S.rng.next() * (x.foe.deck.length + 1)), 0, e.card); sync(x); } const h = hc(x.foe).length; rate(x, AU(x).filter(u => uys(x, u) <= h), 50); },

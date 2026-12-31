@@ -563,7 +563,7 @@ full('06900', {
   shadow: [x => { const t = units(x.foe).find(u => u.st?.length); if (!t) return false; t.st = []; }],
 });
 full('06901', {
-  atkSeal: x => { const n = Math.min(3, x.self.coin?.hp?.n || 0); if (n) x.add([x.self], { hp: n }); },
+  atkSeal: x => { const n = Math.min(3, x.coinN(x.self, 'hp')); if (n) x.add([x.self], { hp: n }); },
   selfDie: x => { for (const u of x.A.filter(u => u !== x.self && u.slot > x.self.slot && !u.acted && u.lv <= 2).slice(0, 2)) { const slot = u.slot, lv = u.lv, cost = costOfC(x, u.card); x.morphTo(u, 'U06501'); const n = x.me.field[slot]; if (n && n !== u) { Object.assign(n.base, { ap: 5, dp: 0, hp: 7 }); Object.assign(n.card, { lvOv: lv, lvPerm: true, costOv: cost }); n.lv = lv; } } },
   shadow: [x => {
     const i = firstHand(x, x.me); if (i < 0) return false;
@@ -638,7 +638,9 @@ full('07331', {
 // 패황
 reg('07334', {
   skipRow: () => true, drop: NOROWS.drop,
-  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; x.afterAttack(() => { if (!x.live(x.self)) return; if (x.self.item) x.breakItem(x.self); x.equip(x.self, x.idOf(n, 'I')); }); },
+  atkSeal: x => { const n = pawangName(x); if (x.raw(x.self, 'ap') < 1 || !n) return; x.afterAttack(() => { if (!x.live(x.self) || x.self.item) return;   // 이미 아이템이 있으면 그대로(원작)
+    const k = { 패황의갑주: 'ap', 패황의망토: 'ap', 패황의전투마: 'ap', 패황의대부: 'hp', 패황의투구: 'hp', 패황의철장갑: 'dp', 패황의석궁: 'dp' }[n];
+    x.equip(x.self, x.idOf(n, 'I')); if (k && x.self.item) x.add([x.self], { [k]: -1 }); }); },   // 저절로 낀 그 턴에는 상성 보너스가 없음(원작)
   on_summon: x => x.status(x.A.filter(u => u !== x.self && u.card.id !== 'U07334'), '패황의위엄', Infinity),
   statuses: { 패황의위엄: { on: x => { if ((x.d(x.self).dp || 0) < 60) x.add([x.self], all(1)); } } },
 });

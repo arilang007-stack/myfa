@@ -199,10 +199,10 @@ P.U08337 = {
 // ---------- 운명의퍼즐 유닛: 동전 · 후폭풍 ----------
 const after = x => { const n = upkeep(x, x.self); const kl = x.killer; if (n) x.hp([...(kl && x.B.includes(kl) ? [kl] : []), ...x.B.filter(u => u !== kl)].slice(0, 2), n); };   // 공격한 유닛 + 맨 앞 유닛
 const coinPerm = (u, k, d) => { if (u.coin?.[k]) u.mods.push({ s: 'coin_' + k, d, until: 'perm' }); };
-P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) u.coin = { ...u.coin, dp: { n: 2, op: '-', per: 2 } }; }, on_destroy: after };
+P.U08397 = { on_attack: x => { for (const u of x.B.filter(u => u !== x.other && !u.acted && u.slot > (x.other ? x.other.slot : -1)).slice(0, 2)) { u.coin = { ...u.coin, dp: { n: 2, op: '-', per: 2 } }; x.coinTurn([u], (o, k) => (k === 'dp' ? { n: 2, op: '-', per: 2 } : undefined)); } }, on_destroy: after };
 P.U08399 = {
   on_attack: x => {
-    const L = x.A.map(u => Math.max(0, ...Object.values(u.coin || {}).map(c => c?.n || 0).filter(n => n <= 5))); if (!L.length) return;   // 유닛마다 가장 많은 코인 수
+    const L = x.A.map(u => Math.max(0, ...Object.values(u.coinEff || u.coin || {}).map(c => c?.n || 0).filter(n => n <= 5))); if (!L.length) return;   // 유닛마다 가장 많은 코인 수
     x.add(x.A.filter(u => u !== x.self), { ap: Math.min(...L), hp: Math.max(...L) });
   }, on_destroy: after,
 };
@@ -285,7 +285,7 @@ P.U00946 = {
 };
 P.U03707 = { on_attack: x => { if (x.ap >= 1 && x.other && x.eq(x.other, '장비')) x.set([x.other], { ap: 0, dp: 0 }); } };
 P.U03599 = { on_attack: x => { if (x.ap < 1) return; const id = x.idOf(['용기의정령', '지혜의정령', '사랑의정령'][Math.floor(x.S.rng.next() * 3)], 'I'); if (id) x.equip(x.self, id); } };
-P.U05630 = { on_kill: x => { const u = x.B.find(u => u !== x.other && !u.acted); if (u) u.coin = Object.fromEntries(Object.entries(x.self.coin).map(([k, c]) => [k, c && { ...c }])); } };
+P.U05630 = { on_kill: x => { const u = x.B.find(u => u !== x.other && !u.acted), c = x.self.coinEff || x.self.coin; if (u) x.coinTurn([u], (o, k) => (c?.[k] ? { ...c[k] } : null)); } };   // 지금 자신의 코인 그대로, 그 턴만
 P.U08605 = { on_destroy: x => { const id = x.idOf('바이스스피어', 'I'); if (id) x.addHand(x.me, newCard(x, id)); } };
 // 어드바이즈: 글에 적힌 조합만(불/로그 → 변이의물약, 불/뮤턴트 → 괴력발산)
 const advise = (kind, val, name, t) => x => { const d = x.d(x.self), id = x.idOf(name, t); if (id && d.at === '불' && d[kind] === val) x.addHand(x.me, newCard(x, id)); };

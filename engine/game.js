@@ -346,7 +346,7 @@ function destroy(S, P, u, why, by = null) {
   P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); u.dead = true;
   if (!S.inBattle) (P.left = P.left || []).push(u);     // 준비 단계 등에서 파괴: 상성 상대로는 이번 배틀 끝까지 남음
   u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
-  if (u.item) { P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }
+  if (u.item) { u.fell = u.item; P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }   // fell = 함께 소각장에 간 아이템
   ev(S, { e: 'destroy', p: P.i, slot: u.slot, id: u.card.id, why });
   synergy(S, null);                                               // 상성 상대가 떠나면 효과도 끝
   // 자신 파괴시(방어기술). by = 파괴시킨 상대 유닛(전투·기술), 없으면 상대 조건 행은 건너뜀

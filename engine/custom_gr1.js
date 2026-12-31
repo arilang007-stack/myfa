@@ -412,7 +412,7 @@ reg('06018', {
 });
 // 정원의소녀: 개화하는소질 · 만개하는재능
 reg('08561', {
-  on_attack: x => { if (x.burn(x.me, (d, c) => isEvent(c.id), 1)) x.addT([x.self], { ap: 1 }, 'permanent'); },
+  on_attack: x => { if (x.burn(x.me, (d, c) => isEvent(c.id) && d.t !== 'I', 1)) x.addT([x.self], { ap: 1 }, 'permanent'); },
   on_destroy: x => {
     const G = x.me.grave, i = G.findLastIndex(c => c !== x.self.card && isEvent(c.id));
     if (i < 0 || !x.handEmpty(x.me)) return;

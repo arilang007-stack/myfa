@@ -164,7 +164,7 @@ const sealPower = x => {
   if (x.live(k)) { x.toBack([k]); k.acted = true; }
 };
 const DIVINE = { 암흑: '견야차', 불: '아그니', 물: '북해빙병', 숲: '팬더', 금속: '보라매', 대지: '몽식맥', 빛: '선학' };
-const divineSpirit = x => { const n = DIVINE[attr(x, x.self)]; if (n) x.make(n, 'last', 1); };
+const divineSpirit = x => { const n = DIVINE[attr(x, x.self)]; if (!n) return; const old = new Set(x.me.field); x.make(n, 'last', 1); if (n === '선학') { const u = x.me.field.find(u => u && !old.has(u)); if (u) x.paint(u, 2, true); } };   // 선학은 유소울 2로 나옴(원작)
 const landSum = (x, a, b) => x.back(x.me, a) + x.back(x.me, b);
 const territory = (x, a, b) => {
   const n = landSum(x, a, b); if (!n) return;
@@ -379,7 +379,10 @@ export default {
   },
   U07337: {
     on_kill: x => { if (!x.self.item) x.equip(x.self, 'I00719'); },
-    on_destroy: x => { x.make(random(x, ['대지의전사', '하늘의용사']), 'last', 1, true); },
+    // 적 필드 카드 수 + 자신의 앞면 수가 짝수면 대지의전사, 홀수면 하늘의용사(원작). 적 필드가 꽉 차 있으면 없음. 내 필드가 꽉 차 있으면 맨 뒤 카드가 행동불능
+    on_destroy: x => { const n = x.foe.field.filter(Boolean).length; if (n >= x.foe.field.length) return;
+      const F = () => x.me.field.filter(u => u && u !== x.self).length, b = F(); x.make(['대지의전사', '하늘의용사'][(n + (x.self.flips || []).filter(Boolean).length) % 2], 'last', 1, true);
+      if (F() === b) { const u = x.me.field.findLast(u => u && u !== x.self); if (u) u.acted = true; } },
   },
   U07375: {
     on_kill: x => {

@@ -11,7 +11,7 @@ const cutUpkeep = x => { const u = x.self; if (Math.max(0, (x.card(u.card).up ||
 reg('08055 08056 08057 08058', { ab: { sh: [sh('', '쉬프트', 2, 0)] }, shadow: [cutUpkeep] });
 // 섀도우쉬프트 ○○: 핸드 유닛 1의 종족·소속으로 영구 변경 후 공체 +1 (같은 글: 08340)
 const kinUp = x => { const h = x.me.hand.find(h => h && x.card(h).t === 'U'); if (!h) return false; const d = x.card(h); x.self.raceOv = h.raceOv || d.race; x.self.affOv = h.affOv ?? d.aff; x.addT([x.self], { ap: 1, hp: 1 }, 'permanent'); };
-reg('08339', { ab: { sh: [sh('', '쉬프트', 0, 2)] }, shadow: [kinUp] });
+reg('08339', { statuses: { 코인지원: { on: x => x.coinTurn([x.self], o => (!o || (o.op !== '+' && o.op !== '-') ? undefined : { ...o, n: Math.max(0, Math.min(5, o.n + (o.op === '+' ? 1 : -1))) })) } }, ab: { sh: [sh('', '쉬프트', 0, 2)] }, shadow: [kinUp] });
 // 섀도우드래곤: '기본코스트 1의 AP증가형 섀도우펌핑' (같은 글: 목격자 05035)
 reg('05012', { ab: { sh: [sh('', '펌핑', 0, 1)] }, shadow: [x => x.add([x.self], { ap: 1 })] });
 // 섀도우오라(1속성소울): 금욕 1턴 (같은 글: 08359~)

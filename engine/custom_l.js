@@ -74,7 +74,8 @@ const steal = x => {
 // 비전이터
 const vision = x => {
   const o = x.other, n = (gate(x) && o && x.live(o) && o.st?.length) || 0;
-  if (n === 1) { x.grant([o], '일반공격'); x.toBack([o]); o.acted = true; }
+  if (n === 1) { if (!x.foe.field.every(Boolean)) { x.grant([o], '일반공격'); x.toBack([o]); o.acted = true; } }   // 필드가 꽉 차 있으면 아무 일도 없음(원작)
+ 
   else if (n === 2) x.toDeck([o]);
   else if (n >= 3) x.kill([o]);
 };

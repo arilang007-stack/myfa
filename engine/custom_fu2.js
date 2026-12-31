@@ -383,11 +383,11 @@ for (const n of [...Array.from({ length: 7 }, (_, i) => 'U0' + (6532 + i)), ...A
 } });
 // 힘의계승: 자신보다 레벨이 낮은 아군을 앞에서부터 2명
 for (let n = 8470; n <= 8476; n++) put('U0' + n, { on_destroy: x => x.addT(x.A.filter(u => u !== x.self && u.lv < x.self.lv).slice(0, 2), { ap: 2, hp: 2 }, 'permanent') });
-// 악마의할로윈: 소각장 맨 위 아이템을 소각하고, 덱포인트가 가장 높은 적(파괴한 유닛도 포함)
+// 악마의할로윈: 소각장 맨 위 아이템을 소각하고, 덱포인트가 가장 높은 적(자신을 파괴한 유닛은 빼고, 원작)
 put('U07671', { on_destroy: x => {
-  const i = x.me.grave.findLastIndex(c => x.card(c).t === 'I'); if (i < 0) return; x.me.grave.splice(i, 1);
-  const t = x.B.reduce((m, u) => !m || (x.d(u).dp || 0) > (x.d(m).dp || 0) ? u : m, null); if (!t) return;
-  t.st = []; x.status([t], '상급중독', 1); x.bestow([t], '변이', 3, null);
+  if (!x.burn(x.me, d => d.t === 'I', 1)) return;
+  const t = x.B.filter(u => u !== x.killer && u !== x.other).reduce((m, u) => !m || (x.d(u).dp || 0) > (x.d(m).dp || 0) ? u : m, null); if (!t) return;
+  t.st = []; x.status([t], '상급중독', 1); x.statusQuiet(t, '변이', 3);   // 변이는 다음 소울코스트부터 발동(원작)
 } });
 
 export default P;

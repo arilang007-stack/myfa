@@ -64,7 +64,11 @@ const free = u => !u.acted, bare = u => !u.item;
 const nx = (k, f = () => true) => k.B.find(u => u !== k.foe && f(u)), mate = (k, f = () => true) => k.A.find(u => u !== k.me && f(u));
 const win = (k, n) => n >= k.HP && !k.safe;                       // 이번 데미지로 상대가 파괴됨
 const put = (k, n, at = k.me.slot + 1, P = k.P) => room(k, P) > 0 && k.x.S.cards[ID(n)] ? k.x.putAt(P, at, ID(n)) : null;
-const give = (k, u, n) => u && k.x.S.cards[ID(n)] && k.x.equip(u, ID(n));
+const give = (k, u, n) => { const id = ID(n); if (!u || !k.x.S.cards[id]) return; const had = u.item; k.x.equip(u, id); noSyn(k, u, id, had); };
+// 기술로 저절로 낀 아이템은 그 턴에 상성 보너스가 없음(원작)
+const noSyn = (k, u, id, had) => { const m = {}, nm = k.x.d(u).n;
+  for (const r of k.x.S.effects[id] || []) if (r[0] === 'passive' && r[3] === 'modify_stats' && r[1].startsWith('상성카드=') && r[1].slice(5).split(/[,·]/).some(s => s.trim() === nm)) for (const [, s, v] of String(r[4]).matchAll(/(ap|dp|hp)=([+-]\d+)/g)) m[s] = (m[s] || 0) - +v;
+  if (Object.keys(m).length) k.x.afterAttack(() => { if (k.x.live(u) && u.item && u.item !== had && u.item.id === id) k.x.add([u], m); }); };
 const morph = (k, u, id) => k.x.S.cards[id] && k.x.morphTo(u, id);
 const heads = u => (u.flips || []).filter(Boolean).length;
 const skilled = (k, u) => !['일반공격', '', '없음', undefined].includes(k.x.skill(u));
@@ -345,7 +349,7 @@ MID.체인징밸류 = die(k => { const H = k.P.hand, i = H.findIndex(h => h && k
 DEF.더블디펜스 = k => { if (k.B.length < 2) return; k.o.div = 2; const u = own(k)[0]; if (u) wound(k, u, T(k.ap / 2)); };
 MID.저승길안내 = die(k => { const H = k.P.hand; H.forEach((h, i) => { if (!h || k.x.hd(h).t !== 'U' || (h.lvOv ?? k.x.hd(h).lv) > 3 || (h.lvOv ?? k.x.hd(h).lv) < 1) return; k.P.grave.push(h); H[i] = { id: 'U01379', k: k.x.S.uid++, made: true, costOv: { a: {}, t: k.x.card({ id: 'U01379' }).lv || 1 } }; }); });
 MID.상황예측 = die(k => { for (const u of k.A) if (u !== k.me && free(u) && k.x.raw(u, 'dp') === heads(k.foe)) u.acted = true; });
-MID.비파연주 = die(k => { const u = k.A.find(u => bare(u) && free(u) && u.lv >= 5); give(k, u, 200978); });
+MID.비파연주 = die(k => { const u = k.A.find(u => bare(u) && free(u) && u.lv >= 5); if (u && u === k.me) equipAs(k, u, 'I00978', [0, 0, 0]); else give(k, u, 200978); });   // 공격한 유닛은 그 턴 능력치가 그대로(원작)
 for (const n of ['장비', '마법', '야수']) DEF[(n === '마법' ? '주문' : n) + '압도'] = k => { if (k.x.eq(k.me, n)) k.fx.bonus -= 2; };
 DEF.기선제압 = k => { const g = k.foe.gsk; if (g?.fresh != null && g.fresh === (k.x.S.fightNo ?? k.x.S.turn)) return;   // 이번 방어에서 막 받은 기술은 다음 전투부터(원작)
   if (k.LV >= k.lv) k.fx.bonus -= 1; };
@@ -500,7 +504,7 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
   if (!k.Q.hand[0]) { k.x.setHand(k.Q, 0, { id: ID(MCM[5 * a + no % 5]), k: k.x.S.uid++, made: true }); return; }
   if (room(k, k.Q) < 1) return; const u = k.x.putAt(k.Q, k.foe.slot + 1, { id: ID(MCU[8 * a + (no & 7)]), k: k.x.S.uid++, made: true }); if (u) u.acted = true;
 });
-MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); });
+MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
 MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
@@ -533,3 +537,6 @@ SAME('06499', '환상제어');
 ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛
 MID.워킹우드 = die(k => { born(k, 100052); k.x.dropLands(k.Q, () => true, 1); });
 ATK.적성자 = always(k => { const it = k.me.item; if (!it) return; const n = k.x.card(it).n === '탈렌티움' ? 4 : Math.ceil(k.x.nlen(k.x.card(it)) / 2); k.self({ ap: ['+', n], hp: ['+', n] }); });   // 늘어난 AP는 이번 데미지에 안 들어감(원작)
+// ---------- 12-31 전체 유닛 대조 ----------
+ATK.U08339 = always(k => { for (const u of [...k.A]) for (const n of ['코인지원', '중급행운', '하급저주']) k.x.status([u], n, 1); });   // 자신도 받음
+ATK.탈피공격 = k => { if (k.ap < 1) return; const n = k.n(), d = k.dp; if (d > 0) k.self({ dp: ['=', 0], hp: ['+', d + 1] }); k.hit(n); };   // 상태로 늘어난 DP도 셈

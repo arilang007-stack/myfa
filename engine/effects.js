@@ -562,7 +562,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
-    blank: u => Math.max(0, u.lv - soulsOf(c, u).a), colors: u => ({ ...fieldSoulBase(S, u).a }),
+    blank: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)), colors: u => ({ ...fieldSoulBase(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = u.card; const v = H.summon(Q, h.id, at, { card: h }); if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
@@ -584,7 +584,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     setHand: (P, i, card) => { handNorm(P); P.hand[i] = card; H.ev({ e: 'toHand', p: P.i, id: card.id }); },
     addHand: (P, card) => { if (handFull(P)) return false; handAdd(P, card); H.ev({ e: 'toHand', p: P.i, id: card.id }); return true; },
     graveN: (P, f) => P.grave.filter(c => f(S.cards[c.id], c)).length,
-    burn: (P, f, n) => { let k = 0; for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
+    burn: (P, f, n) => { let k = 0; const v = ctx.self, own = v?.card && v.owner === P.i && P.field[v.slot] !== v ? [v.card, v.fell] : [];   // 파괴되면서 쓰는 기술은 자신과 자기 아이템을 소각장 카드로 보지 않음(원작)
+      for (let i = P.grave.length - 1; i >= 0 && k < n; i--) if (!own.includes(P.grave[i]) && f(S.cards[P.grave[i].id], P.grave[i])) { P.grave.splice(i, 1); k++; } return k; },   // 소각장에서 완전 제거
     summonSlot: (card, i) => H.summon(me, card, i, {}),
     summonAt: (card, where, o = {}) => { if (dyingFull(S, me)) return null; const F = me.field, i = where === 'last' ? F.findLastIndex(Boolean) + 1 : nextSlot(S, ctx, me.i, F); if (i < 0 || i >= F.length || F[i]) return null; return H.summon(me, card, i, o); },
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
@@ -640,7 +641,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
     own: u => Math.max(0, u.lv - upkeepOf(S, u)),
-    neutral: u => Math.max(0, u.lv - soulsOf(c, u).a),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
+    neutral: u => Math.max(0, u.lv - soulsOf(c, u).a + dualBead(S, u)),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
@@ -3867,6 +3868,8 @@ function selfGrant(fx, eid) {
 // 해석(Claude 판단, USER_CONFIRMED_RULES.md 맨 아래): 유지비 = 카드 DB 유지비, 필드 유닛의 일반 유소울은 NCS 포함, 무소울은 현재 유지비,
 // "파괴한 적 HP"·"HP 흡수" = 파괴한 유닛의 (받은 데미지 반영 전) HP, "N절반 올림" = ceil(N/2), 같은 종족·소속 유닛 수 = 아군 필드, 자신 제외.
 const upOf = (c, u) => upkeepOf(c.S,u);
+// 반반 구슬(한 칸에 두 속성)이 있는 유닛은 유소울 수가 구슬 수보다 하나 많음 → 무소울을 셀 때 되돌림(원작)
+function dualBead(S,u){const d=S.cards[u.card.id],k=d.cost;return !k||u.soulOv||u.ncs||u.card.costOv?0:Math.max(0,Object.values(k.a||{}).reduce((a,b)=>a+b,0)+(d.up||0)-(k.t||0));}
 export function fieldSoulBase(S,u){
   const d=S.cards[u.card.id],k=u.soulOv||(u.ncs?{a:{},t:d.cost?.t||0}:u.card.costOv||d.cost)||{a:{},t:0};
   return {a:{...k.a},t:k.t+(u.neutralAdd||0)};
