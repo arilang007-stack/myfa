@@ -38,15 +38,22 @@ export function layoutFor({data},count){
 }
 export async function paintSouls(canvas,art,before,after,make,load){
   const src=margin(art,make),layout=layoutFor(src,before.length);
-  const {x,y,r,step,refs}=layout;
+  const {x,y,r,step}=layout;
   const samples=new Map();
-  await Promise.all([...new Set(after)].map(async key=>{
+  await Promise.all([...new Set(after.filter((key,i)=>key!==before[i]))].map(async key=>{
     const i=before.indexOf(key);
-    if(i>=0&&(!before.some(k=>k!==key&&k!=='무'&&k!=='NCS')||key==='무'||key==='NCS')){
-      samples.set(key,[src,y+i*step]);
-    }else if(after.some((k,i)=>k===key&&before[i]!==k)){
-      samples.set(key,[margin(await load(refs[key]),make),y]);
+    // Prefer the exact orb from this very card whenever it already exists.
+    if(i>=0){samples.set(key,{pixels:src,x,y:y+i*step,r});return;}
+    // Recover from an unavailable reference in one frame family by sampling
+    // the other family at its native coordinates, rather than an opaque UI strip.
+    for(const sourceLayout of [layout,...layouts.filter(l=>l!==layout)]){
+      try{
+        const pixels=margin(await load(sourceLayout.refs[key]),make);
+        samples.set(key,{pixels,x:sourceLayout.x,y:sourceLayout.y,r:sourceLayout.r});
+        return;
+      }catch{/* Try the other native reference. */}
     }
+    throw Error('missing native soul reference: '+key);
   }));
   canvas.width=width;canvas.height=height;
   const ctx=canvas.getContext('2d'),patch=ctx.createImageData(width,height);
@@ -60,9 +67,9 @@ export async function paintSouls(canvas,art,before,after,make,load){
       const pos=offset(x+dx,cy+dy);
       // Restore the grain from the gaps on this card, never a solid stripe.
       const bg=offset(x+dx,cy+(dy<0?-1:1)*(r+2+Math.abs(dy)%3));
-      const orb=sample&&offset(x+dx,sample[1]+dy);
+      const orb=sample&&offset(sample.x+Math.round(dx*sample.r/r),sample.y+Math.round(dy*sample.r/r));
       const mix=sample?Math.min(1,Math.max(0,r+1-dist)):0;
-      for(let k=0;k<3;k++)patch.data[pos+k]=src.data[bg+k]*(1-mix)+(mix?sample[0].data[orb+k]*mix:0);
+      for(let k=0;k<3;k++)patch.data[pos+k]=src.data[bg+k]*(1-mix)+(mix?sample.pixels.data[orb+k]*mix:0);
       patch.data[pos+3]=Math.round(255*alpha);
     }
   }
