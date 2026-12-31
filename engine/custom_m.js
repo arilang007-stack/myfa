@@ -56,7 +56,7 @@ const divine = x => { const at = x.d(x.self).at, n = hand(x.me).filter(h => x.ca
 const stealStatus = x => {
   const o = x.other; if (!atk(x) || !o.st?.length) return;
   const s = o.st.shift();
-  if (!o.st.length) { o.mods = o.mods.filter(m => m.src !== 'st'); o.stCoin = null; o.stCoinSet = null; }
+  if (!o.st.length) { o.stCoin = null; o.stCoinSet = null; }
   x.S.log.push({ e: 'statusGone', p: o.owner, slot: o.slot, name: s.name, why: 'remove' });
   const n = x.mu(x.me); if (n > 0) x.status([x.self], s.name, n);
 };

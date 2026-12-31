@@ -189,7 +189,7 @@ export default {
   // '상대 유닛에게' 거는 상태가 행에는 all_enemies → 공격 대상에게만
   U05893: { on_attack: x => { if (x.ap >= 1 && x.other) x.status([x.other], '참', 2); } },
   U05896: { on_attack: x => { if (x.ap >= 1 && x.other) x.status([x.other], '고갈', 3); } },
-  U06021: { on_attack: x => { const o = x.other; if (x.ap < 1 || !o) return; o.st = []; o.mods = o.mods.filter(m => m.src !== 'st'); o.stCoin = null; x.status([o], '속박', 2); } },
+  U06021: { on_attack: x => { const o = x.other; if (x.ap < 1 || !o) return; o.st = []; x.status([o], '속박', 2); } },
   // 돌연변이 해제 감소(-2/-2)가 상태표와 카드 행에서 두 번 적용됨
   U05892: { on_status_end: x => { if (x.stName !== '돌연변이') return false; } },
   // 명예의부름 '공체' +1 = AP·HP (DP까지 올리고 있었음)

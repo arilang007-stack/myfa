@@ -231,7 +231,7 @@ P.M02288 = {
 // 염탐
 P.M02294 = {
   activated: x => { const t = x.B.slice().sort((p, q) => (q.kills || 0) - (p.kills || 0))[0]; if (t) for (const n of ['누명', '광폭화', '잠입']) if (x.live(t)) x.status([t], n, 3); },
-  statuses: { 누명: framed, 잠입: { on: x => { const n = x.self.kills || 0; if (!n) return; for (const v of x.A.filter(v => v !== x.self)) { smod(v, 'ap', -n); smod(v, 'hp', -n); } } } },
+  statuses: { 누명: framed, 잠입: { on: x => { const n = x.self.kills || 0; if (!n) return; for (const v of x.A.filter(v => v !== x.self)) { smod(v, 'ap', -n); smod(v, 'hp', -n); } for (const v of x.A) if (v !== x.self && x.st(v, 'hp') <= 0) x.kill([v]); } } },
 };
 // 속박의결계
 P.M02295 = x => { const t = x.B[0]; if (!t) return; const G = x.me.grave; if (x.graveN(x.me, d => d.t === 'M') < t.lv) return; x.burn(x.me, d => d.t === 'M', t.lv); x.status([t], '속박', 1); };
@@ -426,7 +426,7 @@ P.M02875 = { activated: x => { const t = x.B.slice().sort((p, q) => p.lv - q.lv)
   if (t.lv >= 4) x.add(x.A.filter(u => u !== t), { ap: -2, hp: -2 }); }, statuses: { 속박: bind } };
 // 에피소드 3·4 유닛 (cards_full.csv의 에피소드 열)
 const EP34 = new Set(["U00262","U00263","U00264","U00265","U00266","U00267","U00271","U00276","U00314","U00323","U00348","U00349","U00350","U00351","U00352","U00353","U00354","U00355","U00356","U00357","U00358","U00359","U00360","U00361","U00362","U00363","U00364","U00365","U00366","U00367","U00368","U00369","U00370","U00371","U00372","U00373","U00374","U00375","U00376","U00377","U00378","U00379","U00380","U00381","U00382","U00383","U00384","U00385","U00386","U00387","U00388","U00389","U00390","U00391","U00392","U00393","U00394","U00395","U00396","U00397","U00398","U00399","U00400","U00401","U00402","U00403","U00404","U00405","U00406","U00407","U00408","U00409","U00410","U00411","U00412","U00413","U00414","U00415","U00416","U00417","U00418","U00419","U00420","U00421","U00422","U00423","U00424","U00425","U00426","U00427","U00428","U00429","U00430","U00431","U00432","U00433","U00434","U00435","U00436","U00437","U00438","U00439","U00440","U00441","U00442","U00443","U00444","U00445","U00446","U00447","U00448","U00449","U00450","U00451","U00452","U00453","U00454","U00455","U00456","U00457","U00458","U00459","U00460","U00461","U00462","U00463","U00464","U00465","U00466","U00467","U00468","U00469","U00470","U00471","U00472","U00473","U00474","U00475","U00476","U00477","U00478","U00479","U00480","U00481","U00482","U00483","U00484","U00485","U00486","U00487","U00488","U00489","U00490","U00491","U00492","U00493","U00494","U00495","U00496","U00497","U00498","U00548","U00549","U00550","U00551","U00552","U00553","U00554","U00555","U00556","U00557","U00558","U00559","U00560","U00561","U00562","U00563","U00564","U00565","U00566","U00567","U00568","U00569","U00570","U00571","U00572","U00573","U00574","U00575","U00576","U00577","U00578","U00579","U00580","U00581","U00582","U00583","U00584","U00585","U00586","U00587","U00588","U00589","U00590","U00591","U00592","U00593","U00594","U00595","U00596","U00597","U00598","U00599","U00600","U00601","U00602","U00603","U00604","U00605","U00606","U00607","U00608","U00609","U00610","U00611","U00612","U00613","U00614","U00615","U00616","U00617","U00618","U00619","U00620","U00621","U00622","U00623","U00624","U00625","U00626","U00627","U00628","U00629","U00630","U00631","U00632","U00633","U00634","U00635","U00636","U00637","U00638","U00639","U00640","U00641","U00642","U00643","U00644","U00645","U00646","U00647","U00648","U00649","U00650","U00651","U00652","U00653","U00654","U00655","U00656","U00657","U00658","U00659","U00660","U00661","U00662","U00663","U00664","U00665","U00666","U00667","U00668","U00669","U00670","U00671","U00672","U00673","U00674","U00675","U00676","U00677","U00678","U00679","U00680","U00681","U00682","U00683","U00684","U00685","U00686","U00687","U00688","U00689","U00690","U00691","U00692","U00693","U00694","U00695","U00696","U00697","U00698","U00699","U00700","U00701","U00702","U00703","U00704","U00705","U00706","U00707","U00708","U00709","U00710","U00711","U00712","U00713","U00714","U00715","U00716","U00717","U00718","U00719","U00720","U00721","U00722","U00723","U00724","U00725","U00726","U00727","U00728","U00729","U00730","U00731","U00732","U00733","U00734","U00735","U00736","U00737","U00738","U00739","U00740","U00741","U00742","U00743","U00744","U00745","U00746","U00747","U00748","U00749","U04351","U04352","U04353","U04354","U04355","U04356","U04357","U05564","U05565","U05566","U05567","U05568","U05569","U05570"]);
-const ep34 = x => [...hu(x, x.me).map(c => c.id), ...x.A.map(u => u.card.id)].filter(id => EP34.has(id)).length >= 2;
+export const ep34 = x => [...hu(x, x.me).map(c => c.id), ...x.A.map(u => u.card.id)].filter(id => EP34.has(id)).length >= 2;
 // 지형격변
 P.M02878 = x => { const put = c => { if (x.me.back.length >= x.S.opt.backfield) return false; x.me.back.push(c); x.S.log.push({ e: 'terrain', p: x.me.i, id: c.id }); return true; };
   const c = ht(x, x.me, 'L')[0]; if (!c) return; const i = x.me.hand.indexOf(c); if (!put(c)) return; x.me.hand[i] = null;
@@ -539,7 +539,7 @@ P.M03088 = {
 // 꼭두각시술
 P.M03090 = {
   activated: x => { const n = hc(x.foe).length, fire = d => d.t === 'M' && d.at === '불'; if (!n || x.graveN(x.me, fire) < n) return; x.burn(x.me, fire, n);
-    const T = x.B.slice(0, Math.ceil(n / 2)), turns = x.A.some(u => x.d(u).race === '아티팩트') ? 1 : 2; for (const u of T) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); } x.status(T, '속박', turns); },
+    const T = x.B.slice(0, Math.ceil(n / 2)), turns = x.A.some(u => x.d(u).race === '아티팩트') ? 1 : 2; for (const u of T) { u.st = []; } x.status(T, '속박', turns); },
   statuses: { 속박: bind },
 };
 // 봉인의힘
@@ -636,7 +636,7 @@ P.M03160 = {
 };
 // 또다른선택
 P.M03170 = {
-  activated: x => { if (!x.pureSoul('대지')) return; const T = [...x.A.slice(0, 1), ...x.B.slice(0, 2)]; for (const u of T) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); } x.status(T, '속박', 3);
+  activated: x => { if (!x.pureSoul('대지')) return; const T = [...x.A.slice(0, 1), ...x.B.slice(0, 2)]; for (const u of T) { u.st = []; } x.status(T, '속박', 3);
     if (x.A.length < x.B.length) { const u = x.B[0]; x.toBack([u]); u.acted = true; } },
   statuses: { 속박: bind },
 };
@@ -731,7 +731,7 @@ P.M03743 = {
 // ---------- 7 ----------
 const units = x => [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.map(x.d)];
 const allIn = (x, f) => { const U = units(x); return U.length > 0 && U.every(f); };
-const clearSt = u => { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); };
+const clearSt = u => { u.st = []; };
 // 용의분노
 P.M03428 = {
   activated: x => { if (![...x.hand(x.me), ...x.A.map(x.d)].some(d => d.race === '드래곤')) return; const u = x.A[0]; if (!u) return; x.addT([u], { ap: 1, hp: 1 }, 'permanent'); x.grantOwn([u], '메가브레스', true, Infinity); },
@@ -857,7 +857,7 @@ P.M03849 = {
   skills: { 페이크페이트: fakeFate },
 };
 // 투척분쇄
-P.M03732 = x => { if (!most(x, '라티노반')) return; for (const u of x.B) if (!u.item) x.equip(u, 'I00193'); else { x.breakItem(u); u.mods = u.mods.filter(m => !m.src || m.src === 'st' || x.S.cards[m.src]?.t !== 'I'); if (u.gsk?.src && x.S.cards[u.gsk.src]?.t === 'I') u.gsk = null; x.equip(u, 'I00193', { plus: { ap: -5, dp: 1, hp: -4 } }); if (u.item) u.item.noSkill = true; } };
+P.M03732 = x => { if (!most(x, '라티노반')) return; for (const u of x.B) if (!u.item) x.equip(u, 'I00193'); else { x.breakItem(u); u.mods = u.mods.filter(m => !m.src || m.src === 'st' || x.S.cards[m.src]?.t !== 'I'); if (u.gsk?.src && x.S.cards[u.gsk.src]?.t === 'I') u.gsk = null; x.equip(u, 'I00193', { plus: { ap: -5, dp: 1, hp: -4 } }); } };
 // 비밀의공포
 P.M03688 = {
   activated: x => { const key = c => ['동상의열쇠', '비밀의동상'].includes(x.card(c).n), T = x.B.slice(0, x.me.grave.filter(key).length); let k = 0;

@@ -47,7 +47,7 @@ P.M03150 = { activated: x => { let n = gremia(x); if (!n) return; let t = 2; if 
 // 속박의결계·꼭두각시술: 소각장 마법을 셀 때 자신 제외
 P.M02295 = { activated: x => { const t = x.B[0], isM = d => d.t === 'M'; if (!t || others(x).filter(c => isM(x.card(c))).length < t.lv) return; burnOther(x, isM, t.lv); x.status([t], '속박', 1); } };
 P.M03090 = { activated: x => { const n = hc(x.foe).length, fire = d => d.t === 'M' && d.at === '불'; if (!n || others(x).filter(c => fire(x.card(c))).length < n) return; burnOther(x, fire, n);
-  const T = x.B.slice(0, Math.ceil(n / 2)), turns = x.A.some(u => x.d(u).race === '아티팩트') ? 1 : 2; for (const u of T) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); } x.status(T, '속박', turns); } };
+  const T = x.B.slice(0, Math.ceil(n / 2)), turns = x.A.some(u => x.d(u).race === '아티팩트') ? 1 : 2; for (const u of T) { u.st = []; } x.status(T, '속박', turns); } };
 // 한왕조찬탈: 소각장 장수 비교에서 자신 제외
 P.M02659 = { activated: x => { if (others(x).length < x.foe.grave.length) x.status(x.B.slice(-1), '등용', 1); } };
 

@@ -84,7 +84,6 @@ const stealStatus = x => {
   const t = x.other, s = t?.st?.[0];
   if (x.ap < 1 || !s) return;
   t.st = t.st.filter(v => v !== s);
-  if (!t.st.length) t.mods = t.mods.filter(m => m.src !== 'st');
   const n = x.mu(x.me);
   if (n > 0) x.status([x.self], s.name, n);
 };

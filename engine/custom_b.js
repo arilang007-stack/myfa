@@ -240,7 +240,7 @@ const CARDS = {
     if (L.includes(a) && !x.live(a)) addGrave(x, x.me, '마녀', al * 4);
     if (e && L.includes(e) && !x.live(e)) cut(x, x.foe, d => d.t === 'U', el * 4); },
   M02946: x => { if (!x.B.some(u => u.st?.length)) return; const bug = x.only(d => d.race === '버그'), L = bug ? x.B : x.B.slice(0, -1);
-    for (const u of L) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; } resync(x); x.status(L, '스턴', 3);
+    for (const u of L) { u.st = []; } resync(x); x.status(L, '스턴', 3);
     if (bug && slot1(x)) x.setHand(x.me, 0, newHandCard(x, '포이즌레인', 'M')); },
   M02951: x => { const e = x.B.find(u => x.colored(u) >= 4); if (e) { x.kill([e]); return; } const t = hi(x.B); if (!t) return;
     const c = x.card(t.card), base = t.soulOv || t.card.costOv || c.cost || { a: {}, t: c.lv }; t.soulOv = { a: { ...base.a, [c.at]: (base.a[c.at] || 0) + 1 }, t: base.t + 1 }; t.lv += 1;

@@ -43,7 +43,7 @@ function sym(x, L, keys, s, p = false) {
 function unsym(x, L, keys, syms, p = false) {
   for (const u of L) if (x.live(u)) for (const k of keys) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ s: 'symrm:' + k, syms, until: p ? 'perm' : 'turn' }); }
 }
-const clearSt = (x, L) => { for (const u of L) if (x.live(u) && u.st?.length) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; } };
+const clearSt = (x, L) => { for (const u of L) if (x.live(u) && u.st?.length) { u.st = []; } };
 const perUnit = (x, L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n) add(x, [u], all3(n)); };
 const upAdd = (x, u, n) => { const cur = x.up(u), nv = Math.max(0, cur + n); u.upd = (u.upd || 0) + nv - cur; };
 const grantP = (x, L, name) => { for (const u of L) if (x.live(u)) { x.grant([u], name); if (u.gsk?.name === name) u.gsk.left = Infinity; } };

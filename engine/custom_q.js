@@ -237,7 +237,7 @@ P.U07283 = {
   on_kill: x => { const d = Math.min(3, Math.floor(x.st(x.self, 'ap') / 3)); if (d <= 0) return; x.add([x.self], { ap: -d }); if (!x.fx) return; let n = d; for (const u of x.B.filter(u => u.slot > x.fx.foeSlot)) { if (n <= 0) break; x.add([u], { ap: -n, hp: -n }); n--; } },
   shadow: [x => { x.add([x.self], { ap: 1 }); x.set([x.self], { dp: upkeepOfU(x, x.self) }); }],
 };
-const clearStatus = u => { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; };
+const clearStatus = u => { u.st = []; };
 P.U07285 = { shadow: [x => { const u = x.B.find(u => u.st?.some(s => s.name === '태양광휘')); if (!u) return; u.st = u.st.filter(s => s.name !== '태양광휘'); x.add([x.self], { ap: 3, hp: 3 }); x.self.upd = (x.self.upd || 0) + 1; }] };
 P.U07301 = {
   on_destroy: x => { const h = x.me.hand[0]; if (!h || x.card(h).t !== 'U') return; x.me.hand[0] = { id: x.self.card.id, k: x.S.uid++, made: true }; x.burn(x.me, (d, c) => c.k === x.self.card.k, 1); x.summonAt('U07302', 'next'); },
@@ -280,7 +280,7 @@ reg('07675 07676 07677 07678 07679 07680 07681', { shadow: [
   x => { const h = handUnit(x); if (h) x.self.eqOv = [...(x.card(h).eq || [])]; },
   x => { const h = handUnit(x); if (!h) return; const e = x.card(h).eq || []; if (e.includes('만능') || e.length >= 3) x.status([x.self], '중급강화', 1); else if (e[0]) x.status([x.self], e[0] + '오오라', Infinity); },
 ] });
-const purge = u => { if (!u?.st?.some(s => s.name !== '데스')) return; u.st = u.st.filter(s => s.name === '데스'); u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; };
+const purge = u => { if (!u?.st?.some(s => s.name !== '데스')) return; u.st = u.st.filter(s => s.name === '데스'); u.stCoin = null; };
 P.U07704 = {
   on_attack: x => { const o = x.other; if (!o) return; x.fx.bonus += 2 * (o.st?.length || 0); purge(o); if (!o.st?.length) { x.status([o], '데스', 3); x.status([o], '중급블라인드', 3); } },
   on_destroy: x => { const k = x.killer; if (!k) return; purge(k); x.status([k], '고갈', 2); },
@@ -295,7 +295,7 @@ P.U07751 = { shadow: [x => x.grantOwn([x.self], '서먼애로우/기선제압')]
 // 자기 공격 기술은 두고 공격 기술을 '추가' 부여
 const addLib = (x, u, name) => { x.grant([u], name); if (u.gsk?.name === name) u.gsk.rows = [...(x.S.effects[u.card.id] || []).filter(r => ['on_attack', 'on_kill'].includes(r[0]) && !(r[7] || '').includes('G')), ...u.gsk.rows]; };
 const apRise = x => { const u = x.self; u.mods = u.mods.filter(m => m.s !== 'sym:ap'); u.mods.push({ s: 'sym:ap', sym: '▲', v: x.st(u, 'ap'), until: 'turn' }); addLib(x, u, '기술봉쇄'); };
-const focus = x => { const u = x.self, n = (u.st || []).filter(s => s.name !== '응축').length; if (!n) return; u.st = u.st.filter(s => s.name === '응축'); u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; x.add([u], { ap: n, hp: n }); };
+const focus = x => { const u = x.self, n = (u.st || []).filter(s => s.name !== '응축').length; if (!n) return; u.st = u.st.filter(s => s.name === '응축'); u.stCoin = null; x.add([u], { ap: n, hp: n }); };
 reg('07790 07791 07792 07793 07795 07796', { shadow: [apRise, focus] });
 
 // ---------- 커즈드밀(히어로 파워) ----------

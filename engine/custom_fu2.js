@@ -285,7 +285,7 @@ for (const n of [306, 307, 308, 309, 310, 311, 313, 314]) put('U08' + n, { on_su
 const hasUp = u => u && u.kind === 'U' && (Object.values({ ...u.sym, ...u.synSym }).includes('▲') || u.mods.some(m => m.s.startsWith('sym:') && m.sym === '▲'));
 for (const n of [230, 231, 232, 233, 234, 235, 236]) put('U08' + n, { shadow: [x => { const u = x.B.find(hasUp); if (!u) return; for (const k of ['ap', 'dp', 'hp']) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && m.sym === '▲')); u.mods.push({ s: 'symrm:' + k, syms: ['▲'], until: 'perm' }); } }] });
 // 환상제거(공격) 미동작
-put('U08255', { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !t.st?.length) return; t.st = []; t.mods = t.mods.filter(m => m.src !== 'st'); t.stCoin = null; } });
+put('U08255', { on_attack: x => { const t = x.other; if (x.ap < 1 || !t || !t.st?.length) return; t.st = []; } });
 // 유년의기억: 적 최고레벨 유닛의 기술·섀도우 삭제 + 삭제 수만큼 공체 감소 (+ 08337의 종족소속 섀도우)
 const childhood = x => {
   if (!x.fromHand || !x.B.length) return;

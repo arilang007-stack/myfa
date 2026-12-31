@@ -95,7 +95,7 @@ const wake = u => { u.acted = false; if (u.st) u.st = u.st.filter(s => s.name !=
 const handSet = (c, spec) => { c.hm = [...(c.hm || []), ...Object.entries(spec).map(([s, v]) => ({ s, set: v, perm: true }))]; };
 // 핸드+필드의 유닛 카드 정의
 const unitDefs = x => [...HC(x.me).map(c => x.card(c)).filter(d => d.t === 'U'), ...U(x).map(u => x.d(u))];
-const stripSt = u => { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; u.stCoinSet = null; };
+const stripSt = u => { u.st = []; };
 // 중독 부여(이미 있으면 상위 중독). base = 처음 거는 단계(0~2)
 const POISON = ['하급중독', '중급중독', '상급중독'];
 function poison(x, u, base, t, t2 = t, extend = false) {
@@ -186,7 +186,7 @@ Object.assign(P_, {
   M02220: x => { const c = HC(x.me).find(c => x.card(c).at === '물'), e = x.B[0]; if (!c || !e) return; const unit=x.card(c).t==='U', n=unit?x.handNeutral(c):ms(x,c)+(c.costAdd||0); if (!n) return; const s = () => x.live(e) ? x.raw(e, 'dp') + x.st(e, 'hp') : -1, b = s(); x.phys([e], n);
     if (s() < b) { const k = costOf(x, c); c.costOv = { a: { ...k.a, 물: (k.a?.물 || 0) + n }, t: k.t+(c.costAdd||0) }; delete c.costAdd; if(unit)c.hup=(c.hup||0)-n; } },
   M02221: x => { if (!x.A.length) return; x.status(x.A, '하급빙결', 3); x.status(x.B.slice(0, x.A.length), '중급빙결', 3); },
-  M02224: x => { for (const u of x.B.filter(u => u.st?.length)) { const n = u.st.length; u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; u.stCoinSet = null; x.status([u], '중급중독', n); } },
+  M02224: x => { for (const u of x.B.filter(u => u.st?.length)) { const n = u.st.length; u.st = []; x.status([u], '중급중독', n); } },
   M02225: x => { const a = attr(x, '금속')[0]; if (!a) return; const lv = a.lv; if (!moveLast(x, a, x.foe.i, true)) return; const L = HC(x.foe).filter(c => x.card(c).t !== 'L' && lvOf(x, c) <= lv).slice(0, 3); for (const c of L) toss(x, x.foe, c); if (L.length) nextSoul(x.me, L.length); },
   M02226: x => { const s = x.B.filter(u => x.skill(u) !== '일반공격'), n = x.B.filter(u => x.skill(u) === '일반공격'); x.add(s, { ap: -s.length }); x.grant(s, '혼란공격'); x.add(n, { ap: n.length }); },
   M02228: x => { const n = x.me.back.filter(L => x.card(L).at === '대지' && x.card(L).lp === 1).length - FC(x.foe).length; if (n <= 0) return; const [a, b] = x.B; if (a) x.phys([a], n); if (b) x.phys([b], half(n)); },
@@ -416,7 +416,7 @@ Object.assign(P_, {
   M02678: x => { const a = x.A[0]; if (!a) return; if (x.d(a).n === '동오의영웅') x.add(x.A, { dp: 1, hp: 3 }); else if (x.d(a).aff === '오나라') x.add(x.A, { hp: 3 }); },
   M02680: x => { const n = unitDefs(x).filter(d => d.aff === '네크로멘서').length; if (n) x.pool(x.B, n, ['hp']); for (const c of HC(x.me)) if (['사령술', '죽음의분노'].includes(x.card(c).n)) c.tmOv = '공방'; },
   M02681: x => { const k = x.burn(x.me, (d, c) => c !== x.src, 4); if (k) x.status(aff(x, '네크로멘서').slice(0, k), '중급분노', 3); },
-  M02684: x => { if (!race(x, '머메이드').length) return; let took = false; for (const u of x.B.slice(0, 2)) { if (!x.has(u, '참')) x.status([u], '참', 3); else if (!took) { took = true; u.st = u.st.filter(s => s.name !== '참'); u.mods = u.mods.filter(m => m.src !== 'st'); u.raceOv = '머메이드'; moveLast(x, u, x.me.i); } } },
+  M02684: x => { if (!race(x, '머메이드').length) return; let took = false; for (const u of x.B.slice(0, 2)) { if (!x.has(u, '참')) x.status([u], '참', 3); else if (!took) { took = true; u.st = u.st.filter(s => s.name !== '참'); u.raceOv = '머메이드'; moveLast(x, u, x.me.i); } } },
   M02685: x => { const e = x.B.at(-1); if (!e || unitDefs(x).filter(d => d.race === '머메이드').length < 2) return; const L = x.B.filter(u => u.lv % 2 === e.lv % 2); if (e.lv % 2 === 0) x.status(L, '참', 4); else x.hp(L, e.lv); },
   M02687: x => { let n = half(attr(x, '숲').filter(u => u.lv <= 2).length); if (!n) return; if (HC(x.me).some(c => x.card(c).n === '거대화')) n++; const L = x.B.slice(0, n).filter(u => !x.has(u, '추락')); x.status(L, '추락', 2); x.grant(L.filter(x.live), '일반공격'); },
   M02689: x => { const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).race === '크리처'); if (!c) return; const lv = lvOf(x, c), ab = ['알파', '베타'].includes(x.card(c).n); toss(x, x.me, c);

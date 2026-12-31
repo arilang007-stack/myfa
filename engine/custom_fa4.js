@@ -32,7 +32,7 @@ put('U07191', { drop: ['on_attack'] });
 const LOG_STATES = ['하급중독', '하급블라인드', '데스', '변이', '질식', '하급불안정', '고갈', '열사', '망각', '업화'];
 put('I01513', { on_attack: x => {
   const t = x.other; if (x.ap < 1 || !t || !x.live(t)) return;
-  t.st = []; t.mods = t.mods.filter(m => m.src !== 'st');
+  t.st = []; 
   x.status([t], LOG_STATES[Math.floor(x.S.rng.next() * LOG_STATES.length)], 2);
 } });
 

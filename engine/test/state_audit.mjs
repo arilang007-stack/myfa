@@ -77,7 +77,7 @@ function regressions(data){
   {const S=fresh();const a=unit(S,0,0,plain),e=unit(S,1,0,plain,'I00077');a.lv=2;e.lv=2;cast(S,'M00846',0,['activated']);moved('M00846',S,1);if(!a.item)fail('M00846 not equipped');}
   {const S=fresh(),u=unit(S,0,0,plain,'I00077');unit(S,1,0,plain);cast(S,'E00101',0,['on_enchant'],{slotUnit:u,slot:0,field:0});moved('E00101',S,1);}
   {const S=fresh(),u=unit(S,0,0,ofAt('대지'),'I00077');S.players[0].hand[0]=card(S,ofAt('대지'));
-   cast(S,'E00580',0,['on_enchant'],{slotUnit:u,slot:0,field:0});moved('E00580',S,0);if(S.players[0].hand[0].gear!=='I00077')fail('E00580 gear');}
+   cast(S,'E00580',0,['on_enchant'],{slotUnit:u,slot:0,field:0});assertState(S);if(held(S)||graveItems(S)!==1)fail('E00580: 원작은 아이템이 소각장에도 감');if(S.players[0].hand[0].gear!=='I00077')fail('E00580 gear');}
   {const S=fresh(),eka=Object.keys(data.cards).find(i=>data.cards[i].t==='U'&&data.cards[i].race==='에카마엘'&&data.cards[i].lv>=2);
    const u=unit(S,0,0,plain);u.card={id:eka,k:u.card.k};u.lv=6;S.players[0].hand[0]=card(S,'I00077');cast(S,'M01460',0,['activated']);moved('M01460',S,1);}
   for(const id of ['I00924','I01712']){const S=fresh(),u=unit(S,0,0,plain,id);unit(S,0,1,ofAt('금속'));

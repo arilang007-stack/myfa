@@ -32,7 +32,7 @@ const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mo
 const addSym = (x, u, k, sym, until = 'turn') => { const v = x.raw(u, k); u.mods = u.mods.filter(m => m.s !== 'sym:' + k); u.mods.push({ s: 'sym:' + k, sym, v, until, src: x.src?.id }); };
 const rmSym = (x, u, syms, effects = false) => { for (const k of K3) { if (effects) u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ s: 'symrm:' + k, syms, until: 'perm', src: x.src?.id }); } };
 const coinAll = (u, f) => { u.coin = Object.fromEntries(K3.map(k => [k, u.coin?.[k] ? f(u.coin[k], k) : null])); };
-const clearSt = u => { const n = u.st?.length || 0; if (n) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st' && !m.forget); u.stCoin = null; u.stCoinSet = null; } return n; };
+const clearSt = u => { const n = u.st?.length || 0; if (n) { u.st = []; u.mods = u.mods.filter(m => !m.forget); u.stCoin = null; u.stCoinSet = null; } return n; };
 const grant = (x, u, name, turns = Infinity) => { if (!u || !x.live(u)) return; x.grant([u], name); if (u.gsk?.name === name) u.gsk.left = turns; };
 const stunU = (x, u) => { if (!u || !x.live(u)) return; if (u.kind === 'U') x.status([u], '행동불능', 1); else u.acted = true; };
 // ---- 필드·핸드 이동 ----
@@ -146,7 +146,7 @@ const PART = {
   E00471: { on: x => { const c = sc(x); if (!c) return; if (c.kind === 'M') { x.morph([c], '지친그림자'); return; } const t = soul(x, c).t, n = x.clone(c, x.me, 9); if (n) { setSoul(n, {}, t); n.card.costOv = { a: {}, t }; } } },
   E00472: { on: x => { const u = x.su, h = x.me.hand[0]; if (!u || !h) return; const d = x.card(h); if (u.st?.length || x.d(u).at !== '암흑' || d.t !== 'U' || d.at !== '암흑') return; x.status([u], '데스', 2);   // 원작: 공격·방어기술을 핸드 유닛의 것으로 통째로 바꿈
     u.gsk = h.gsk ? { ...h.gsk } : null; u.xsk = []; u.skillCard = h.skillCard || h.id; } },
-  E00474: { on: x => { const u = x.su, e = ent(x); if (!e) return; const lv = lvOf(x, e.card);
+  E00474: { on: x => { const u = x.su, e = ent(x); if (!e || !u) return; const lv = lvOf(x, e.card);
     if (u && x.eq(u, '마법')) { x.add([u], eqv(1, AH)); e.card.lvOv = lv + 1; e.card.lvPerm = true; nextSlot(x); return; }
     let t;
     if (x.slot === 4 && u) { x.morphTo(u, cid(x, '디브래비티맨', 'U')); t = x.su; } else t = born(x, '디브래비티맨', 'front');
@@ -180,7 +180,7 @@ const PART = {
   E00508: { on: x => { if (mg(x)) x.give(x.me, '무도회가면'); else selfDestroy(x); } },
   E00509: { on: x => { const c = sc(x); if (!c) return; if (c.kind === 'U' && x.eq(c, '장비')) { x.coin([c], 1); nextSlot(x); return; }
     const id = cid(x, ['낙타기사단', '낙타기사단', '의문의기사단', '의문의기사단', '전갈기사단'][x.slot], 'U'); x.morphTo(c, id); const u = x.su; if (u) { const t = x.S.cards[id].cost?.t || u.lv; setSoul(u, { 대지: t }, t); } } },
-  E00512: { on: x => { const u = x.su; if (!u || !u.item || !move(x, u, x.foe.i, 'empty', true)) return; x.add(x.foe.field.filter(v => v?.kind === 'U'), { ap: -x.len(u) }); moveEnch(x, x.foe, 0); } },
+  E00512: { on: x => { const u = x.su; if (!u || !u.item) return; const n = x.len(u); x.moveTo(u, x.S.players[1 - x.side.i], 9); x.add(x.S.players[1 - x.side.i].field.filter(v => v?.kind === 'U'), { ap: -n }); moveEnch(x, x.foe, 0); } },
   E00513: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '위치' || u.lv > 3) return; const id = u.card.id, t = soul(x, u).t; for (const [side, a] of [[x.me.i, { 암흑: t }], [x.foe.i, {}]]) { const n = born(x, id, 'last', { side }); if (n) { setSoul(n, a, t); n.card.costOv = { a: { ...a }, t }; } } } },
   E00514: { on: x => { const u = x.su; if (!u) return; x.status([u], '중급저주', 2); const third = x.slot === 2; nextSlot(x); if (third) x.morph([u], '다크스폰'); } },
   E00515: { on: x => { const u = x.su; if (!u) { prevSlot(x); return; } x.foe.grave.splice(Math.max(0, x.foe.grave.length - u.lv), u.lv); stunU(x, u); } },
@@ -259,7 +259,7 @@ const PART = {
   E00600: { on: x => { const u = x.su; if (u && symNow(u, 'ap')) grant(x, u, '솔감소'); } },
   E00601: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '오나라') return; const n = x.raw(u, 'dp'), L = x.B.filter(e => x.raw(e, 'dp') > n).slice(0, 2); x.set(L, { ap: 0, dp: 0 }); if (u.item && x.card(u.item).aff === '오나라') for (const e of L) grant(x, e, '일반공격', 1); } },
   E00602: { on: x => { const u = x.su; if (u && tot(K3, k => x.raw(u, k)) >= 10) x.status([u], '천벌', 2); } },
-  E00604: { on: x => { const u = x.su; if (u && x.skill(u) !== '일반공격') x.add([u], eqv(-u.lv, AH)); } },
+  E00604: { on: x => { const u = x.su; if (u) x.add([u], eqv(-u.lv, AH)); } },
   E00606: { on: x => { const u = x.su; if (!u) return; const n = x.st(u, 'dp'); if (n <= 2) x.status([u], '만취', 1); else { x.status([u], '만취', 2); x.status([u], '망각', 2); } } },
   E00607: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '군웅' || !u.item) return; const d = x.card(u.item); if (!['대지', '없음', '무'].includes(d.at)) return; const n = Math.min(5, x.ilv(u) + (d.aff === '군웅' ? 2 : 0)); x.add(x.B.slice(0, 2), eqv(-n, AH)); } },
   E00608: { on: x => { const u = x.su; if (!u) return; if (x.skill(u) === '일반공격') grant(x, u, '포인트블랭크'); else x.add([u], { ap: -3 }); moveEnch(x, x.foe, 0); } },

@@ -139,7 +139,7 @@ const revenge = x => { const k = x.killer, n = x.me.back.filter(L => x.card(L).l
 const landCard = (extra = {}) => ({ ...extra, on_destroy: revenge, on_status_start: bless });
 
 // ---------- 인커리지 ----------
-const binder = x => { const k = x.killer; if (!k || !x.live(k)) return; k.st = []; k.mods = k.mods.filter(m => m.src !== 'st'); giveOwn(x, [k], '속박', 1); };
+const binder = x => { const k = x.killer; if (!k || !x.live(k)) return; k.st = []; giveOwn(x, [k], '속박', 1); };
 const courage = { on_destroy: binder, on_status_start: tableFor('인커리지') };
 
 // ---------- 유대 ----------
@@ -452,7 +452,7 @@ const P = {
   }),
   U08309: engraver(x => {
     const n = x.B.filter(u => u.st?.length).length; if (n) x.add([x.self], { ap: n, hp: n });
-    const t = x.other; if (t?.st?.length) { t.st = []; t.mods = t.mods.filter(m => m.src !== 'st'); }
+    const t = x.other; if (t?.st?.length) { t.st = []; }
   }),
   U08310: engraver(x => { const d = x.turn % 10; if (d <= 4) { if (x.other) x.add([x.other], { ap: -4 }); } else x.fx.bonus += Math.floor(d / 2); }),
   U08311: engraver(x => { const u = nextReady(x); if (u) grantPerm(x, u, '리벤지'); }, { on_destroy: x => { const k = x.killer; if (k && k.lv <= x.self.lv) x.kill([k]); } }),
@@ -551,7 +551,7 @@ Object.assign(P, {
     const n = Math.floor((x.me.grave.length % 10) / 2); if (n) x.add([x.self], { ap: n, hp: n });
     const h = x.me.hero?.find(h => h.n === '그레이브파워'); if (h) h.c = Math.max(0, h.c - 1);
   } },
-  U07430: landCard({ on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.st?.length) { t.st = []; t.mods = t.mods.filter(m => m.src !== 'st'); } } }),
+  U07430: landCard({ on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.st?.length) { t.st = []; } } }),
   U06814: { on_attack: x => { const t = x.other; if (x.ap >= 1 && t?.kind === 'U' && x.raw(t, 'ap') < x.st(t, 'hp')) x.set([t], { hp: x.st(t, 'ap') }); }, on_status_start: tableFor('중급디바') },
   U06815: { on_attack: x => { const t = x.other; if (x.ap >= 1 && t && x.d(t).at !== attr(x, x.self)) x.add([x.self], { ap: 2 }); }, on_status_start: tableFor('중급디바') },
   U07061: support, U07062: support,

@@ -152,6 +152,7 @@ const swapUnits = (x, a, b) => { const A = nowOf(x, a), B = nowOf(x, b); turnOnl
 M.M01262 = x => { const a = x.A.slice().sort((p, q) => q.lv - p.lv || p.slot - q.slot)[0]; if (!a) return; const b = x.B.find(v => v.lv >= a.lv); if (b) swapUnits(x, a, b); };
 // 무기의영혼화: 아이템의 공방체·코인·특수능력을 흡수하고 다시 장착 가능
 M.M01281 = x => { for (const u of x.A.filter(v => v.item)) {
+    x.resetTurn(u); x.sync?.();   // 그 턴 증감은 흡수하지 않음(원작)
   const id = u.item.id, st = KS.map(k => x.raw(u, k)), coin = { ...u.coin }, add = u.coinAdd;
   const eff = u.coinEff ? { ...u.coinEff } : null, rate = u.rate;
   x.breakItem(u);
@@ -467,7 +468,7 @@ M.M03054 = {
 // 황금과권력
 M.M03108 = {
   activated: x => {
-    if (HC(x.me).length % 2) { const u = x.A[0]; if (u) { u.eqOv = ['장비']; u.eqPerm = ['장비']; x.add([u], { ap: 1 }); } x.make('무기투척', 'next', 1); }
+    if (HC(x.me).length % 2) { const u = x.A[0]; if (!x.empty(x.me)) {} else if (u) { u.eqOv = ['장비']; u.eqPerm = ['장비']; x.add([u], { ap: 1 }); } if (x.empty(x.me)) x.make('무기투척', 'next', 1); }
     else { const u = x.A.find(v => !v.item); if (u) x.equip(u, find(x, '마법의자', 'I')); x.hero('배틀타워'); const h = (x.me.hero || []).find(h => h.n === '배틀타워'); if (h) { h.card = 'M03108'; h.need = 2; } }
     const kinds = new Set(x.me.back.flatMap(L => Object.entries(x.prod(L).a || {}).filter(([, v]) => v > 0).map(([k]) => k)));
     if (x.ncsCast() || kinds.size > 2 || !x.me.hand[0]) return;

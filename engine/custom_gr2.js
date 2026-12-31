@@ -266,3 +266,4 @@ M.M03637 = act(x => { if (x.attacking()) return; const dp = u => u.dpOv ?? x.d(u
   const l = t.lv; x.kill([t]); if (!x.live(t)) for (const u of x.B.filter(v => v.lv < l)) stunU(x, u); });
 
 export default M;
+export const isRare = c => G(c, 'rare');

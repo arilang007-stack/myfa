@@ -47,7 +47,7 @@ FIX.M03017 = x => {
 // M03019: 상태를 지울 때 상태가 준 능력치·코인 변화도 지움
 FIX.M03019 = x => {
   const L = x.B.filter(u => u.st?.length);
-  if (L.length) for (const u of L) { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; }
+  if (L.length) for (const u of L) { u.st = []; }
   else x.give(x.me, '수정구의힘');
 };
 // M03022: 마법 '레벨'은 필드 위 현재 레벨

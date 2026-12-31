@@ -403,11 +403,12 @@ function unwear(u) {
   resetTurn(u); return it;
 }
 // 원작(12-31 실험): 장착 아이템이 빠지면 능력치를 원래 값에서 다시 계산해서, 그 턴에만 붙은 증감(상태로 오른 것 포함)과 받은 HP 피해가 풀림. 영구 증감은 남음
+function copyUnit(u, n) { for (const k of ['lv', 'base', 'sym', 'coin', 'mods', 'dmg', 'st', 'kills', 'gsk', 'skillCard', 'upd', 'soulOv', 'neutralAdd', 'xsk', 'rate', 'sealed', 'stCoin', 'raceOv', 'affOv']) if (u[k] !== undefined) n[k] = Array.isArray(u[k]) ? u[k].map(v => (v && typeof v === 'object' ? { ...v } : v)) : u[k] && typeof u[k] === 'object' ? { ...u[k] } : u[k]; }
 function CLONE_AT(P, at, card, S, H) {
   const F = P.field; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length) return null;
   const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null; return H.summon(P, card.id, i, { card });
 }
-export function resetTurn(u) { u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.dmg = 0; }
+export function resetTurn(u) { u.stCoin = null; u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.dmg = 0; }
 // 교체로 소각장에 넣은 원래 카드가 효과 안에서 다른 곳(핸드·덱·필드·백필드)으로도 옮겨졌으면 소각장 쪽을 뺌. 소각장에 두 번 들어간 것도 한 장으로
 export function settleSwaps(S) {
   const L = S.swapped; if (!L) return; S.swapped = null;
@@ -532,9 +533,20 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 지금 상태(능력치·상태·아이템·기술)까지 그대로 복사해 P의 at칸에(원작의 '복사')
     clone: (u, P, at, o = {}) => {
       const n = CLONE_AT(P, at, { ...u.card, k: S.uid++, made: true }, S, H); if (!n) return null; n.mods ??= [];
-      for (const k of ['lv', 'base', 'sym', 'coin', 'mods', 'dmg', 'st', 'kills', 'gsk', 'skillCard', 'upd', 'soulOv', 'neutralAdd', 'xsk', 'rate', 'sealed', 'stCoin', 'raceOv', 'affOv']) if (u[k] !== undefined) n[k] = Array.isArray(u[k]) ? u[k].map(v => (v && typeof v === 'object' ? { ...v } : v)) : u[k] && typeof u[k] === 'object' ? { ...u[k] } : u[k];
+      copyUnit(u, n);
       if (u.item) n.item = { ...u.item, k: S.uid++, made: true };
       if (o.stun) n.acted = true; synergy(S, null); return n;
+    },
+    // u 자리를 from과 똑같은 유닛(상태·능력치까지)으로 교체. inherit: from의 아이템은 버리고 u의 아이템을 이어받음, 아니면 from의 아이템까지 복사
+    cloneOn: (u, from, inherit) => {
+      if (!live(u) || !from) return null; const P = S.players[u.owner], at = u.slot, it = u.item, C0 = { ...from, mods: (from.mods || []).map(m => ({ ...m })) }, fi = from.item;
+      if (inherit) u.item = null;
+      H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u) { if (inherit) u.item = it; return null; }
+      copyUnit(C0, n); n.card = { ...from.card, k: S.uid++, made: true }; n.item = null;
+      if (fi && inherit) { n.mods = n.mods.filter(m => m.src !== fi.id); if (n.gsk?.src === fi.id) n.gsk = null; }
+      if (fi && !inherit) n.item = { ...fi, k: S.uid++, made: true };
+      if (it && inherit) H.equip(n, it.id, { card: it, skipDoubleChain: true });
+      synergy(S, null); return n;
     },
     putAt: (P, at, card, o = {}) => { if (dyingFull(S, P)) return null; const F = P.field, n = F.findLastIndex(Boolean) + 1; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length || n < 0) return null; const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null;
       const c0 = typeof card === 'string' ? { id: card, k: S.uid++, made: true } : card; if (S.cards[c0.id].t === 'M') { F[i] = { kind: 'M', card: c0, owner: P.i, slot: i, lv: c0.lvOv ?? S.cards[c0.id].lv ?? 0, acted: !!o.stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: P.i, id: c0.id, slot: i }); return F[i]; }
@@ -576,7 +588,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     frontMagic: id => { const F = me.field, at = F.findIndex(x => !x); if (at < 0) return false; for (let i = at; i > 0; i--) { F[i] = F[i - 1]; F[i].slot = i; } F[0] = { kind: 'M', card: { id, k: S.uid++, made: true }, owner, slot: 0, lv: S.cards[id].lv || 0, acted: false, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: owner, id, slot: 0 }); synergy(S, null); return true; },
     newLand: (P, name) => { const id = Object.keys(S.cards).find(k => S.cards[k].n === name && S.cards[k].t === 'L'); if (!id || P.back.length >= S.opt.backfield) return false; P.back.push({ id, k: S.uid++, made: true }); H.ev({ e: 'terrain', p: P.i, id }); synergy(S, null); return true; },
     // 3-90: 필드 코인을 그 턴만 바꿈(f(칸, 능력치) → 새 칸|null|undefined=그대로), 핸드에서 나온 유닛의 저장값 적용
-    coinTurn: (L, f) => { for (const u of L) if (live(u) && u.kind === 'U') { const n = {}; for (const k of STATS) { const v = f(u.coin[k], k, u); n[k] = v === undefined ? u.coin[k] : v; } u.coinBack = u.coinBack || u.coin; u.coin = n; const add = u.coinAdd; u.coinEff = add || u.stCoinSet != null ? Object.fromEntries(STATS.map(k => [k, n[k] ? { ...n[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? n[k].n + (add?.[k] || 0))) } : null])) : null; } },
+    coinTurn: (L, f) => { for (const u of L) if (live(u) && u.kind === 'U') { const n = {}; for (const k of STATS) { const b = u.stCoin?.[k] || 0, o = b && u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.coin[k].n + b)) } : u.coin[k], v = f(o, k, u); n[k] = v === undefined ? u.coin[k] : v; if (v !== undefined && b) { u.stCoin = { ...u.stCoin, [k]: 0 }; if (u.coinAdd) u.coinAdd = { ...u.coinAdd, [k]: (u.coinAdd[k] || 0) - b }; } }    u.coinBack = u.coinBack || u.coin; u.coin = n; const add = u.coinAdd; u.coinEff = add || u.stCoinSet != null ? Object.fromEntries(STATS.map(k => [k, n[k] ? { ...n[k], n: Math.max(0, Math.min(5, u.stCoinSet ?? n[k].n + (add?.[k] || 0))) } : null])) : null; } },
     handExtras: (u, card) => H.handExtras(u, card),
     soulTurn: (u, soul) => { if (!live(u)) return; u.soulBack = u.soulBack || { v: u.soulOv }; u.soulOv = soul; },
     // 건 카드(src)를 남겨 상태를 검: 그 카드의 states 정의가 쓰임
@@ -588,7 +600,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
     regive(it, L) { this.afterAttack(() => { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); }); },
     ungrave: it => { for (const P of S.players) { const i = P.grave.indexOf(it); if (i >= 0) P.grave.splice(i, 1); } },
-    live, takeOff: u => (u?.item ? unwear(u) : null), breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
+    live, resetTurn: u => { resetTurn(u); synergy(S, null); }, takeOff: u => (u?.item ? unwear(u) : null), breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
@@ -1073,7 +1085,7 @@ function apply(S, H, u, op, value, dur, ctx) {
   if(op==='remove_status'&&value==='status=all'){
     const removed=u.st||[];
     if(!removed.length)return;
-    u.st=[];u.mods=u.mods.filter(m=>m.src!=='st');u.stCoin=null;
+    u.st=[];
     for(const st of removed)H.ev({e:'statusGone',p:u.owner,slot:u.slot,name:st.name,why:'remove'});
     synergy(S,null);return;
   }
@@ -1595,7 +1607,7 @@ function rule335(row) {
     return { ...own((c, me, H) => {
       const t = c.foe; if (!t?.st?.length) return 0;
       for (const s of t.st) H.ev({ e: 'statusGone', p: t.owner, slot: t.slot, name: s.name, why: 'removed' });
-      t.st = []; t.mods = t.mods.filter(m => m.src !== 'st'); return 1;
+      t.st = []; return 1;
     }, 'post', true), needFoe: true };
   if (trigger === 'on_attack' && target === 'self' && op === 'equip_card' && d === 'instant') {
     if (value === '아군 소각장 맨 위 아이템 1' && cond === 'AP 1 이상')
@@ -3137,7 +3149,10 @@ function giveStatus0(S, H, u, name, turns, src, eid) {
     name = has('상급빙결') || has('중급빙결') ? '상급빙결' : has('하급빙결') ? '중급빙결' : '하급빙결';
     u.st = (u.st || []).filter(x => !/빙결$/.test(x.name));
   }
-  u.st = (u.st || []).filter(x => x.name !== name);              // 같은 상태는 교체(해제 효과 없음 — Claude 판단)
+  // 원작(12-31): 같은 계열(하급·중급·상급 강화처럼)은 하나만. 더 높은 등급이 걸려 있으면 새 상태는 걸리지 않고(즉시 발동도 없음), 아니면 옛 것을 새 것으로 교체(해제 효과 없음)
+  { const fam = n => n.replace(/^(하급|중급|상급)/, ''), gr = n => ({ 중급: 2, 상급: 3 })[n.slice(0, 2)] || 1, f = fam(name);
+    if ((u.st || []).some(x => fam(x.name) === f && gr(x.name) > gr(name) && x.left > 0)) return;
+    u.st = (u.st || []).filter(x => fam(x.name) !== f); }
   if (u.st.length >= 3) { const old = u.st.shift(); H.ev({ e: 'statusGone', p: u.owner, slot: u.slot, name: old.name, why: 'max3' }); }
   const s = { name, left: turns, src, eid, n: 0, total: turns };
   u.st.push(s);

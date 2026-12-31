@@ -139,7 +139,7 @@ Object.assign(P, {
   M01350: x => { const act = u => !stunnedU(x, u); if (x.A.some(act) || x.B.some(act)) return; x.pool(x.B, total(x.A, u => u.lv), DH); },
   M01352: x => { const n = total(x.A.filter(u => x.d(u).at === '불'), u => u.coin.dp?.op === '-' ? x.coinN(u, 'dp') : 0); if (n) x.pool(x.B, n, DH); },
   M01355: x => { for (const c of hf(x, x.me, d => d.t === 'U' || d.t === 'M')) { const t = costOf(x, c).t; c.costOv = { a: {}, t }; } },
-  M01358: x => { for (const u of x.A) { if (!u.st?.length) continue; u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; } sync(x); },
+  M01358: x => { for (const u of x.A) { if (!u.st?.length) continue; u.st = []; } sync(x); },
   M01362: x => { const L = x.B.filter(u => u.item && x.S.cards[u.item.id].at !== x.d(u).at); let n = 0; for (const u of L) { x.kill([u]); if (!x.live(u)) n++; } nextNeutral(x.me, -n); },
   M01365: x => { const L = x.A.filter(u => { const n = S3.map(k => x.coinN(u, k)); return n[0] > 0 && n[0] === n[1] && n[1] === n[2]; }); if (L.length) x.add(L, { ap: L.length, hp: L.length }); },
   M01367: x => { stun(x.B.filter(u => ['▲', '★'].includes(symK(u, 'dp')))); x.vanish(x.B.filter(u => ['▲', '★'].includes(symK(u, 'hp')))); },
@@ -486,7 +486,7 @@ Object.assign(P, {
   M01976: x => { const c = hf(x, x.me, notLand)[0]; if (!c) return; toss(x, x.me, c); const e = best(x.B, u => x.st(u, 'dp')); if (!e) return; const a = { ...costOf(x, e.card).a }; x.foe.field[e.slot] = null; if (e.item) x.foe.grave.push(e.item); x.me.deck.unshift(e.card); sync(x); for (const [k, v] of Object.entries(a)) if (v > 0) next(x.me, k, v); },
   M01979: x => { let n = 0; x.me.ench.forEach(st => { for (const e of st.splice(0)) { x.S.players[e.owner].grave.push(e.card); n++; } }); for (const c of hf(x, x.foe, notLand).slice(0, n)) toss(x, x.foe, c); },
   M01981: x => { const A = x.A, B = x.B; for (let i = 0; i < Math.min(A.length, B.length); i++) { const a = A[i], e = B[i], s = a.st || [], t = e.st || [];   // 몇 번째 유닛끼리(칸이 아님), 남은 턴도 그대로(원작)
-      a.mods = a.mods.filter(m => m.src !== 'st'); e.mods = e.mods.filter(m => m.src !== 'st'); a.st = t; e.st = s; } sync(x); const n = total([...x.A, ...x.B], u => u.st?.length || 0); if (n) x.dmg(x.B, n); },
+      a.st = t; e.st = s; } sync(x); const n = total([...x.A, ...x.B], u => u.st?.length || 0); if (n) x.dmg(x.B, n); },
   M01982: x => { for (const m of x.magics(x.foe).slice(1)) { if (hc(x.foe).length >= x.S.opt.hand) break; x.foe.field[m.slot] = null; x.addHand(x.foe, m.card); } sync(x); },
   M01986: x => { const n = x.B.length; if (!n) return; x.coin(x.B, n); x.add(x.B, { hp: -n }); const a = x.A[0]; if (a && anywhere(x, '전투혼란')) x.add([a], { dp: n }); },
   M01987: x => { const L = x.A.filter(u => x.eq(u, '장비') || x.eq(u, '마법')); x.add(L.slice(0, 2), { ap: 2, hp: 2 }); for (const u of L.slice(0, 2)) coinK(x, u, { ap: 1 }); if (L[0] && anywhere(x, '흉내내기')) { const n = x.coins(L[0]); if (n) x.add(x.A.filter(u => x.eq(u, '야수')), { hp: n }); } },

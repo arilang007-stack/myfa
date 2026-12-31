@@ -36,7 +36,7 @@ for (const [i, n] of ['다크', '파이어', '워터', '포레스', '메탈', '�
 
 // 오르브웨크
 const special = s => String(s || '').split('/').filter(v => v && !['일반공격', '일반방어', '없음'].includes(v)).length;
-const strip = u => { u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; u.stCoinSet = null; };
+const strip = u => { u.st = []; };
 P.U06793 = {
   drop: ['unknown'],
   // 혼돈의주관자(AP 1 이상): 기술파괴 + 킬 1 이상 상대 상태 제거 + 킬 2 이상 상대 능력 제거 + 킬 3 이상 적 행동가능 다음 유닛 AP/HP-1(4 이상 -2) + 킬 5 이상 차원의균열·사호노폭발

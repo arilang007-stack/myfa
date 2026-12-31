@@ -217,7 +217,7 @@ function newE(x, name, P, s, turns) {
   P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (+d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false });
   x.S.log?.push({ e: 'enchantSet', p: x.me.i, field: P.i, slot: s, id: c.id }); return true;
 }
-function clearSt(u, keepF = () => false) { const gone_ = (u.st || []).filter(s => !keepF(s)); u.st = (u.st || []).filter(keepF); if (gone_.length) { u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; } return gone_; }
+function clearSt(u, keepF = () => false) { const gone_ = (u.st || []).filter(s => !keepF(s)); u.st = (u.st || []).filter(keepF); if (gone_.length) { u.stCoin = null; } return gone_; }
 function swapPos(x, u, v) { const a = u.owner, as = u.slot, b = v.owner, bs = v.slot; x.S.players[a].field[as] = v; x.S.players[b].field[bs] = u; v.owner = a; v.slot = as; u.owner = b; u.slot = bs; }
 const coinN = (x, u) => x.coins(u);
 const hasSkill = (x, u) => !['일반공격', '일반방어', '없음'].includes(x.skill(u));
@@ -434,7 +434,7 @@ Object.assign(P_, {
   E00327: { on: x => { const u = x.su, v = x.foe.field[0]; if (u && x.d(u).at === '대지' && x.eq(u, '장비') && v && v.kind === 'U' && v !== u) stunU(x, [v]); } },
   E00328: { on: x => { const m = mg(x); if (!m) return; const n = [...x.A, ...x.B].filter(v => x.d(v).aff === '샌드').length, lv = m.lv; if (lv > n || !killOne(x, m)) return; for (let i = 0; i < Math.ceil(lv / 2); i++) x.newLand(x.me, '모래언덕'); } },
   E00330: { on: x => { const u = x.su; if (!u) return; for (const v of x.A.slice(0, nc(x, u))) { const a = x.st(v, 'ap'), d = x.st(v, 'dp'), h = x.st(v, 'hp'); if (a === h || d === h) continue; x.add([v], { ap: -Math.abs(a - h), dp: -Math.abs(d - h) }); x.symbol([v], 'ap=▼'); x.symbol([v], 'dp=▼'); } } },
-  E00331: { on: x => { const m = mg(x); if (!m || m.lv === 3) return; const name = m.lv <= 2 ? '다크배트킹' : '리프배트'; become(x, m, name); const L = x.foe.back.find(l => { const p = x.card(l).prod; return x.card(l).n !== '해골묘지' && p && p.t - Object.values(p.a || {}).reduce((a, b) => a + b, 0) >= 1; }); if (L) turn(x, L, nid(x, '해골묘지', 'L')); } },
+  E00331: { on: x => { const m = mg(x); if (!m) return; if (m.lv !== 3) become(x, m, m.lv <= 2 ? '다크배트킹' : '리프배트'); const L = x.foe.back.find(l => { const p = x.card(l).prod; return x.card(l).n !== '해골묘지' && p && p.t - Object.values(p.a || {}).reduce((a, b) => a + b, 0) >= 1; }); if (L) turn(x, L, nid(x, '해골묘지', 'L')); } },
   E00334: { on: x => { const u = x.su; if (!u || lastMove(x)) return; const d = x.st(u, 'dp'); x.add(x.A.slice(0, yc(x, u)), { ap: d, hp: d }); copySelf(x, x.me, x.slot + 1); } },
   E00335: { on: x => { const m = mg(x); if (m) x.status(x.A.slice(0, Math.ceil(m.lv / 2)), '하급빙결', keep(x) + 1); } },
   E00336: { on: x => { const m = mg(x); if (!m || freeHand(x.me) < 1) return; x.side.field[x.slot] = null; x.addHand(x.me, m.card); x.add(x.A.slice(0, 2), { ap: m.lv, hp: m.lv }); } },
@@ -532,7 +532,7 @@ Object.assign(P_, {
   E00437: { on: x => { const u = x.su; if (!u) return; const i = handI(x.foe, c => isT(x, c, 'I')); if (i < 0) return; const lv = lvOf(x, x.foe.hand[i]); x.foe.hand[i] = mk(x, u.card.id, { lv, cost: { a: {}, t: lv } }); } },
   E00439: { on: x => { const o = sc(x); if (!o) return; const lv = o.lv; if (!killOne(x, o)) return; const n = Math.min(6, x.back(x.me, '바위지대') + 1); for (const v of sm(x, '바위정령', 'next', Math.ceil(lv / 2))) setBase(v, { ap: n, hp: n }); } },
   E00440: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '샌드' || freeHand(x.me) < 1) return; const n = x.coins(u); x.side.field[u.slot] = null; if (u.item) x.S.players[u.owner].grave.push(u.item); x.addHand(x.me, u.card); const v = x.B.find(v => v.lv <= n); if (!v) return; x.status([v], '데스', 1); moveField(x, v, x.me.i, 'front'); } },
-  E00441: { on: x => { const o = sc(x); if (!o) return; const lv = o.lv; if (!killOne(x, o)) return; const v = x.foe.field.find(v => v && nl(x, v) === lv); if (v && moveField(x, v, x.me.i, 'last', true)) moveSelf(x, x.foe, 0); } },
+  E00441: { on: x => { const o = sc(x); if (!o) return; const lv = o.lv; killOne(x, o); const v = x.foe.field.find(v => v && nl(x, v) === lv); if (v && moveField(x, v, x.me.i, 'last', true)) moveSelf(x, x.foe, 0); } },
   E00442: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '가드') return; stunU(x, [u]); const v = x.B.find(v => v !== u && v.lv < u.lv); if (v) x.kill([v]); } },
 });
 

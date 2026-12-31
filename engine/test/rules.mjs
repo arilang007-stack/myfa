@@ -2071,7 +2071,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     const P=S.players[1],u=P.field[2],v=P.field[4];
     u.st=[{name:'행동불능',left:1},{name:'데스',left:1}];u.mods=[{s:'ap',d:-1,until:'turn',src:'st'},{s:'ap',d:2,until:'turn',src:'other'}];v.st=[{name:'행동불능',left:2}];
     runEffects(S,hooks(S),'U',0,['activated'],{self:S.players[0].field[0],src:'U',only:new Set([0])});
-    eq('21 해제: 첫 상태 유닛만 해제, 기존 별도 강화 유지',[u.st.length,u.mods.map(x=>x.src),v.st.length], [0,['other'],1]);
+    eq('21 해제: 첫 상태 유닛만 해제, 이미 오른 능력치는 그 턴 유지(원작)',[u.st.length,u.mods.map(x=>x.src),v.st.length], [0,['st','other'],1]);
     eq('21 해제: 해제 즉시 종료형 상태가 파괴를 발생시키지 않음',P.field[2]===u,true);
     eq('21 해제: 지원 판정',supported(r,'U'),true);
   }
@@ -2905,7 +2905,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   v.st=[{name:'시험상태A',turns:2},{name:'시험상태B',turns:1}];v.mods=[{s:'ap',d:2,src:'st',until:'turn'},{s:'dp',d:1,src:'other',until:'turn'}];v.stCoin={ap:1,dp:0,hp:0};
   const fire=n=>runSkills(S,{stat,ev:e=>S.log.push(e)},u,v,['on_attack'],'pre',{ap0:new Map([[u,n]]),lost:new Map()});
   fire(0);eq('63 AP 조건 미달 상태 유지',v.st.length,2);
-  fire(1);eq('63 상태만 제거 및 외부 효과 유지',[v.st.length,v.mods.some(m=>m.src==='st'),v.mods.some(m=>m.src==='other'),v.stCoin],[0,false,true,null]);
+  fire(1);eq('63 상태만 제거 및 외부 효과 유지',[v.st.length,v.mods.some(m=>m.src==='st'),v.mods.some(m=>m.src==='other'),v.stCoin],[0,true,true,{ap:1,dp:0,hp:0}]);
   eq('63 상태 제거 이벤트',S.log.filter(e=>e.e==='statusGone').map(e=>[e.name,e.why]),[['시험상태A','remove'],['시험상태B','remove']]);
   const n=S.log.length;fire(1);eq('63 상태 없는 대상 변화 없음',S.log.length,n);
   eq('63 지원 판정',supported(r,'U'),true);
@@ -3765,7 +3765,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const P=S.players[0],Q=S.players[1],u=P.field[0],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
   fire(ids[0]);eq('116 장비 HP>6 자신 AP 피해',[stat(x,'hp'),stat(y,'hp')],[17,20]);
-  u.item=card('I');fire(ids[1]);eq('116 대칭 장착 레벨5 공방체',[stat(x,'ap'),stat(x,'dp'),stat(x,'hp'),stat(y,'hp')],[0,0,16,20]);
+  u.item=card('I');fire(ids[1]);eq('116 대칭 장착 레벨5 공방체',[stat(x,'ap'),stat(x,'dp'),stat(x,'hp'),stat(y,'hp')],[-2,-4,12,20]);x.mods.push({s:'ap',d:2,until:'perm'},{s:'dp',d:4,until:'perm'},{s:'hp',d:4,until:'perm'});
   fire(ids[2]);eq('116 AP 기호 유닛5 단계 피해',stat(x,'hp'),11);
   fire(ids[3]);eq('116 야수 AP5 양쪽 물리 피해',[stat(x,'hp'),stat(y,'hp')],[6,16]);
   P.grave=[card('R')];fire(ids[4]);eq('116 정령 이름2 코인2 공방체',[stat(x,'hp'),stat(y,'hp'),stat(y,'ap'),stat(y,'dp')],[2,15,0,0]);
@@ -3904,7 +3904,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const S=setup();S.cards={...T,U:{...T.U,aff:'길단',lv:2},ACID:{...T.A2,n:'산성구름'},FIRE:{...T.A3,n:'지옥의화염'},...Object.fromEntries(names.map((n,i)=>['I'+i,{...T.I,n}])),...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'D2',0);put(S,1,'D2',1);
   const P=S.players[0],Q=S.players[1],u=P.field[0],H={stat,ev:e=>S.log.push(e),equip:(u,id)=>u.item=card(id)};
-  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit,slot:slotUnit?.slot,field:slotUnit?.owner});
   P.hand=[card('L'),card('I'),null,null,null,null];fire(ids[0],u);eq('125 슬롯 유닛 있으면 미소각',P.hand[1].id,'I');fire(ids[0],null);eq('125 빈 슬롯 소각',P.hand[1],null);
   Q.hand=Array(6).fill(null);fire(ids[1],u);eq('125 레벨 일치 마법 회수',[Q.field[0],Q.hand[0].id],[null,'D2']);
   const m=Q.field[1];m.lv=3;m.acted=true;fire(ids[2],m);eq('125 홀수 마법 교체',[Q.field[1]?.card.id,Q.field[1]?.acted],['FIRE',true]);
@@ -4022,7 +4022,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[2]);eq('132 최고 AP와 교환',[u.slot,w.slot,P.field[4]===u],[4,2,true]);
   P.hand=Array(6).fill(null);fire(ids[1]);eq('132 불 유소울2 산불 생성',[P.hand[0]?.id,P.hand[1]?.id,P.hand[2]],['FIRE','FIRE',null]);
   fire(ids[3]);eq('132 물 슬롯 HP12 적 DP 감소',stat(x,'dp'),-11);
-  u.kills=3;fire(ids[4]);eq('132 킬3 레벨3 공방체 9 단계 피해',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,0,9]);
+  u.kills=3;fire(ids[4]);eq('132 킬3 레벨3 AP·HP 4씩 감소(원작 9÷2)',[stat(u,'ap'),stat(u,'dp'),stat(u,'hp')],[0,2,8]);
   x.lv=2;runEffects(S,H,ids[0],0,['on_enchant'],{src:ids[0],slotUnit:x});
   eq('132 실제 적 슬롯과 아군 교환',[x.owner,x.slot,v.owner,v.slot,P.field[0]===x,Q.field[1]===v],[0,0,1,1,true,true]);
   runEffects(S,H,ids[2],0,['on_enchant'],{src:ids[2],slotUnit:v});

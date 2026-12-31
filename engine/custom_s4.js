@@ -90,7 +90,7 @@ Z.E00083 = { states: { 질식: { start: x => { const n = Math.max(1, 3 - x.state
 Z.E00145 = { on: x => {
   const u = x.su; if (!u?.st?.length) return;
   const L = hands(x, x.me); if (!L.length) return;
-  const st = u.st; u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); if (u.gsk?.stateOf) u.gsk = null;
+  const st = u.st; u.st = []; if (u.gsk?.stateOf) u.gsk = null;
   for (const h of L) h.hst = [...(h.hst || []), ...st.map(s => ({ name: s.name, turns: 3, src: s.src }))];
   resync(x);
 } };

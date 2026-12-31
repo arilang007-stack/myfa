@@ -67,7 +67,7 @@ const after = x => x.B.filter(u => u !== x.other && u.slot > x.fx.foeSlot && x.l
 const steal = x => {
   const o = x.other, s = gate(x) && o && o.st?.[0]; if (!s) return;
   o.st = o.st.slice(1);
-  if (!o.st.length) { o.mods = o.mods.filter(m => m.src !== 'st'); o.stCoin = null; }
+  if (!o.st.length) { o.stCoin = null; }
   log(x, { e: 'statusGone', p: o.owner, slot: o.slot, name: s.name, why: 'remove' });
   const n = x.mu(x.me); if (n > 0) x.status([x.self], s.name, n);
 };
