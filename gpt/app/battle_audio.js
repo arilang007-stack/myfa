@@ -1,3 +1,4 @@
+import {mappedFrameSound,mappedEventSound} from './card_fx.js?v=20270101-cardfx122';
 // Event-driven presentation cues. All names reference existing assets/sound/*.mp3.
 // Never infer a hidden card's attribute from a placement or movement.
 const spellByAttribute=Object.freeze({암흑:'spell',불:'spellfire',물:'spellwater',대지:'spellearth',숲:'spellforest',금속:'spelliron',빛:'spelllight',없음:'bell2'});
@@ -13,16 +14,22 @@ const cues=Object.freeze({
   clashMove:'mov',button:'pop',
   turn:'turnstart',end:'bell2'
 });
-export function frameSound(f){
+export function frameSound(f,rows){
   if(!f)return null;
+  // A not-yet-visible activation must be completely silent, even if its
+  // attribute accidentally accompanies the placeholder frame.
+  if((f.kind==='magic'||f.kind==='enchant')&&(f.hidden||f.cards?.some(v=>v.action==='cast'&&v.hidden)||f.slotCast?.hidden))return null;
+  const mapped=mappedFrameSound(f,rows);if(mapped)return mapped;
   if(f.kind==='magic'||f.kind==='enchant')return spellSound(f.fx?.attribute);
   if(f.kind==='coin')return f.cards?.some(v=>v.rolled!==false&&v.f?.length)?f.coinStage==='result'?'coin2':'coin':null;
   if(f.kind==='controlSkip')return null;
   if(f.kind==='handFx')return ({soulUp:'mup',soulDown:'mdown',soulChange:'bell'})[f.fx?.type]||null;
   return Object.hasOwn(cues,f.kind)?cues[f.kind]:null;
 }
-export function eventSound(e,definitions={}){
+export function eventSound(e,definitions={},rows){
   if(!e)return null;
+  if((e.e==='magic'||e.e==='enchant')&&e.hidden)return null;
+  const mapped=mappedEventSound(e,rows);if(mapped)return mapped;
   if(e.e==='magic'||e.e==='enchant')return spellSound(definitions[e.id]?.at);
   if(e.e==='coin')return frameSound({kind:'coin',coinStage:'result',cards:[e.a,e.d].filter(Boolean)});
   if(e.e==='phase')return e.phase==='battle'?cues['phase-battle']:null;
@@ -38,12 +45,12 @@ export function eventSound(e,definitions={}){
 // An instant action can produce multiple events in one render. Choose a single
 // salient cue; playback frames handle each timed event separately. After replay,
 // only turn/result cues are eligible so combat sounds never fire twice.
-export function actionSound(events,definitions={},afterReplay=false){
+export function actionSound(events,definitions={},afterReplay=false,rows){
   if(!events?.length)return null;
   const relevant=afterReplay?events.filter(e=>e.e==='turn'||e.e==='end'):events;
   const priority=['end','turn','shadow','hero','magic','enchant','destroy','burnField','burnTerrain','burn','hit','direct','summon','transform','equip','shuffle','magicSet','enchantSet','terrain','fieldSwap','handSwap','phase','coin','magicGone','itemGone','terrainGone','disenchant','status','statusGone','handFx','magicMade','magicMoved','draw'];
   for(const kind of priority){
-    for(const e of relevant)if(e.e===kind){const cue=eventSound(e,definitions);if(cue)return cue;}
+    for(const e of relevant)if(e.e===kind){const cue=eventSound(e,definitions,rows);if(cue)return cue;}
   }
   return null;
 }
