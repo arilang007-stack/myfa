@@ -35,7 +35,7 @@ P.M02172 = x => { const c = ht(x, x.me, 'L').find(c => x.card(c).at === '숲'); 
 P.M03428 = { skills: { 메가브레스: { on_kill: x => { const c = ht(x, x.foe, 'U')[0]; if (c) toGrave(x, x.foe, c); } } } };
 
 // 삼고초려: 유지턴 = 대상 유닛 "자신의" 무소울+1
-P.M02671 = { activated: x => { for (const u of x.B.filter(u => u.lv >= 3)) x.status([u], '등용', x.neutral(u) + 1); } };
+P.M02671 = { activated: x => { for (const u of x.B.filter(u => u.lv >= 3)) x.status([u], '등용', x.up(u) + 1); } };
 
 // 어둠의침식·그림자연주: 지금 쓰는 카드 자신은 "소각장의 그림자연주/어둠의침식"이 아님
 const gremia = x => x.A.filter(u => x.d(u).aff === '그레미어').length;
@@ -71,7 +71,7 @@ P.M02747 = { activated: x => { const o = x.A.find(u => u.gsk?.name === LINK); if
 const brave = { on: x => { const n = colored(x, x.self); if (n) for (const s of ['ap', 'hp']) x.self.mods.push({ s, d: n, until: 'turn', src: 'st' }); } };
 P.M02402 = { statuses: { 용맹: brave } };
 P.M03136 = { statuses: { 용맹: brave } };
-P.M02984 = { statuses: { 트랜스폼: { on: x => { const u = x.self, c = colored(x, u), m = x.neutral(u); u.mods.push({ s: 'ap', d: c + 1, until: 'turn', src: 'st' }); if (m) u.mods.push({ s: 'hp', d: m, until: 'turn', src: 'st' }); } } } };
+P.M02984 = { statuses: { 트랜스폼: { on: x => { const u = x.self, c = colored(x, u), m = x.up(u); u.mods.push({ s: 'ap', d: c + 1, until: 'turn', src: 'st' }); if (m) u.mods.push({ s: 'hp', d: m, until: 'turn', src: 'st' }); } } } };
 
 // 시계탑광장: "추가 부여" — 핸드 유닛의 다른 추가 기술을 지우지 않음
 const addSk = (c, name, from) => { c.xsk = [...(c.xsk || []).filter(s => s.name !== name), { name, from }]; };

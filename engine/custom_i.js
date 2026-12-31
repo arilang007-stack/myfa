@@ -159,7 +159,7 @@ Object.assign(P_, {
   M02187: x => { const m = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).at === '숲'), u = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '숲');
     if (!m || !u || lvOf(x, m) + lvOf(x, u) !== 10) return; for (const c of HC(x.me).filter(c => c === m || c === u)) putHand(x, c); },
   M02188: x => { const th = x.handEmpty(x.me) + x.handEmpty(x.foe); for (const u of x.B.filter(u => u.lv < th)) { const L = S3.filter(k => x.raw(u, k) > u.lv && !['▲', '★'].includes(symNow(u, k))); if (L.length) x.symbol([u], L.map(k => k + '=▼1').join(';')); } },
-  M02189: x => { const c = HC(x.me).find(c => x.card(c).at === '대지'); if (!c) return; const y = half(x.card(c).t==='U'?x.handColored(c):ys(x,c)), m = half(x.card(c).t==='U'?x.handUp(c):ms(x,c)); x.add(x.B.slice(0, y), { dp: -y }); if (m) born(x, '낙석', 'next', m); },
+  M02189: x => { const c = HC(x.me).find(c => x.card(c).at === '대지'); if (!c) return; const y = half(x.card(c).t==='U'?x.handColored(c):ys(x,c)), m = half(x.card(c).t==='U'?x.handNeutral(c):ms(x,c)); x.add(x.B.slice(0, y), { dp: -y }); if (m) born(x, '낙석', 'next', m); },
   M02190: x => { const c = HC(x.me).find(c => x.card(c).t === 'U' && x.card(c).at === '빛'); if (c) { const n = x.base(x.card(c)).dp + 1; toss(x, x.me, c); x.dmg(x.B, n, ['dp', 'hp']); }
     const e = HC(x.foe).find(c => x.card(c).t === 'U'); if (e) { const n = x.base(x.card(e)).dp; toss(x, x.foe, e); x.add(U(x), { ap: -n }); } },
   M02191: x => { const v = HC(x.me).length - 1, L = [...HC(x.me).map(c => x.card(c)).filter(d => d.t === 'U'), ...x.A.map(u => x.d(u))];
@@ -183,7 +183,7 @@ Object.assign(P_, {
   M02217: x => { const L = HC(x.me).filter(c => ['M', 'E'].includes(x.card(c).t) && x.card(c).at === '불').slice(0, x.empty(x.me)); const n = sum(L, c => costOf(x, c).a?.불 || 0); for (const c of L) toss(x, x.me, c); x.pool(x.B.slice(0, L.length), n, ['dp', 'hp']); },
   M02219: x => { const k = FC(x.me).length + x.selfOut(), e = x.empty(x.me) - x.selfOut();
     for (const c of HC(x.me)) { const d = x.card(c); if (d.at !== '물') continue; const v = d.t === 'U' ? k : ['M', 'E'].includes(d.t) ? e : null; if (v == null) continue; const lv = Math.max(1, v); setCost(c, lv, { 물: lv }, lv); } },
-  M02220: x => { const c = HC(x.me).find(c => x.card(c).at === '물'), e = x.B[0]; if (!c || !e) return; const unit=x.card(c).t==='U', n=unit?x.handUp(c):ms(x,c)+(c.costAdd||0); if (!n) return; const s = () => x.live(e) ? x.raw(e, 'dp') + x.st(e, 'hp') : -1, b = s(); x.phys([e], n);
+  M02220: x => { const c = HC(x.me).find(c => x.card(c).at === '물'), e = x.B[0]; if (!c || !e) return; const unit=x.card(c).t==='U', n=unit?x.handNeutral(c):ms(x,c)+(c.costAdd||0); if (!n) return; const s = () => x.live(e) ? x.raw(e, 'dp') + x.st(e, 'hp') : -1, b = s(); x.phys([e], n);
     if (s() < b) { const k = costOf(x, c); c.costOv = { a: { ...k.a, 물: (k.a?.물 || 0) + n }, t: k.t+(c.costAdd||0) }; delete c.costAdd; if(unit)c.hup=(c.hup||0)-n; } },
   M02221: x => { if (!x.A.length) return; x.status(x.A, '하급빙결', 3); x.status(x.B.slice(0, x.A.length), '중급빙결', 3); },
   M02224: x => { for (const u of x.B.filter(u => u.st?.length)) { const n = u.st.length; u.st = []; u.mods = u.mods.filter(m => m.src !== 'st'); u.stCoin = null; u.stCoinSet = null; x.status([u], '중급중독', n); } },
@@ -256,8 +256,8 @@ Object.assign(P_, {
   M02341: x => { const n = x.burn(x.me, (d, c) => d.t === 'M' && c !== x.src, 12); if (n) x.pool(x.B, n, ['dp', 'hp']); },
   M02342: x => { const L = x.foe.back.at(-1); if (!L) return; const p = x.card(L).prod, n = p ? p.t : 0; x.dropLands(x.foe, l => l === L, 1); x.foe.lp += n * 2; },
   M02346: x => { const eq = k => { const a = Object.values(k.a || {}).reduce((n, v) => n + v, 0); return a === k.t - a; }, mr = hasUnit(x, '무뢰군사'); let n = 0;
-    for (const P of mr ? [x.foe] : [x.me, x.foe]) { for (const o of FC(P)) if (o.card !== x.src && (o.kind==='U'?x.colored(o)===x.up(o):eq(costOf(x,o.card)))) { if (o.kind === 'U') x.vanish([o]); else x.kill([o]); if (!x.live(o)) n++; }
-      for (const c of HC(P)) if (x.card(c).t==='U'?x.handColored(c)===x.handUp(c):eq({...costOf(x,c),t:costOf(x,c).t+(c.costAdd||0)})) { toss(x, P, c); n++; } }
+    for (const P of mr ? [x.foe] : [x.me, x.foe]) { for (const o of FC(P)) if (o.card !== x.src && eq(costOf(x, o.card))) { if (o.kind === 'U') x.vanish([o]); else x.kill([o]); if (!x.live(o)) n++; }
+      for (const c of HC(P)) if (eq(costOf(x, c))) { toss(x, P, c); n++; } }
     if (mr && n) nextSoul(x.me, 2 * n); },
   M02354: x => { const n = x.A.filter(u => hasSk(x, u, '야수조련', '야수제압', '야수숙련')).length; for (const u of x.B.slice(0, n)) moveNext(x, u, x.me.i, true); },
   M02360: x => { const L = x.A.filter(u => hasSk(x, u, '석화공격')); x.kill(L); const n = L.filter(u => !x.live(u)).length; if (n) x.kill(FC(x.foe).slice(0, n)); },

@@ -442,7 +442,7 @@ export default {
     on_attack: x => {
       const u = x.self, n = x.burn(x.me, d => d.t === 'I', 999);
       if (u.item) return;
-      x.equip(u, 'I01727');
+      x.equipNow(u, 'I01727');
       if (u.item && n) u.mods.push({ s: 'ap', d: n, until: 'equip', src: 'I01727' }, { s: 'hp', d: n, until: 'equip', src: 'I01727' });
     },
   },

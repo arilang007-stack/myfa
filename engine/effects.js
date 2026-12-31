@@ -389,6 +389,15 @@ function statusSelfRow(row, rows, name) {
   return applied ? [tr, cond, 'self', ...row.slice(3)] : row;
 }
 // 유닛에게서 아이템을 떼면 그 아이템이 주던 능력치·기술도 함께 없어짐(교체 장착 fxEquip과 같게)
+// 전투 중(코인을 던지기 전)에 아이템이 없어지거나 바뀌었으면 그 아이템의 코인 수를 맞춤(12-31 원작 확인). 그 밖의 때는 synergy가 함
+export function itemCoinSync(S, u) {
+  const now = u.item?.id; if (u.coinItem === now || u.stCoinSet != null) return;
+  const add = u.coinAdd ? { ...u.coinAdd } : { ap: 0, dp: 0, hp: 0 }; let ch = false;
+  for (const [id, sg] of [[u.coinItem, -1], [now, 1]]) for (const r of (id && S.effects?.[id]) || []) if (itemCoinRow(r))
+    for (const kv of r[4].split(';')) { const [k, v] = kv.split('='); for (const q of k === 'coin' ? STATS : [k.slice(0, 2)]) if (u.coin[q]) { add[q] += sg * +v; ch = true; } }
+  u.coinItem = now; if (!ch) return; u.coinAdd = add;
+  u.coinEff = Object.fromEntries(STATS.map(k => [k, u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.coin[k].n + add[k])) } : null]));
+}
 function unwear(u) {
   const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
 }
@@ -443,7 +452,8 @@ export function customApi(S, H, owner, dur, ctx = {}) {
   const me = S.players[owner], foe = S.players[1 - owner], c = condCtx(S, H, owner, {}, undefined), born0 = S.uid;
   // 핸드 유닛은 소환 시 적용될 유지비로 NCS를 구분한다. 지불 비용은 바꾸지 않는다.
   const handUp = h => handUnitUpkeep(S,h);
-  const handColored = h => Math.max(0, (h.lvOv ?? S.cards[h.id].lv) - handUp(h));
+  const handColored = h => Object.values((h.costOv || S.cards[h.id].cost || {}).a || {}).reduce((n, v) => n + v, 0);   // NCS 제외(원작)
+  const handNeutral = h => { const k = h.costOv || S.cards[h.id].cost || { a: {}, t: 0 }; return Math.max(0, k.t + (h.costAdd || 0) - handColored(h)); };   // 무소울 구슬 + NCS(원작: 유지비와 다름)
   // 필드 유닛의 비용은 현재 소울 구성. 인쇄 정보는 S.cards에 유지한다.
   const d = u => {
     const base = cdOf(c, u);
@@ -463,7 +473,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     st: (u, k) => Math.max(0, H.stat(u, k)), eq: (u, e) => (d(u).eq || []).includes(e), len: u => nameLen(d(u)),
     up: u => upOf(c, u), colored: u => soulsOf(c, u).a,
     coins: u => coinCount(u.coinEff || u.coin || {}), ilv: u => (u.item && S.cards[u.item.id].lv) || 0,
-    handUp, handColored,
+    handUp, handColored, handNeutral,
     hand: P => handCd(c, P), handEmpty: P => Math.max(0, S.opt.hand - handCount(P)), empty: P => P.field.filter(x => !x).length,
     mu: P => Math.max(0, P.soul.t),   // 남은 무소울 = 총 소울(확정 규칙, 묶음 85 정정)
     kill: L => { for (const u of L) if (live(u)) { const P = S.players[u.owner]; if (u.kind === 'M') { P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); H.ev({ e: 'magicGone', p: P.i, id: u.card.id, slot: u.slot }); } else if (!hpProtected(u)) H.destroy(P, u, 'effect'); } },
@@ -524,7 +534,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 필드 유닛을 어느 편 핸드로(빈칸 필요, 아이템은 소각장)
     handTo: (u, P, front) => { if (!live(u) || handFull(P)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (S.casting) compactSide(Q.field); if (u.item) Q.grave.push(u.item); handAdd(P, u.card); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); synergy(S, null); return u.card; },
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
-    blank: u => soulsOf(c, u).w, colors: u => ({ ...fieldSoulBase(S, u).a }),
+    blank: u => Math.max(0, u.lv - soulsOf(c, u).a), colors: u => ({ ...fieldSoulBase(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
     tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
@@ -580,6 +590,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     toBack: L => { for (const u of L) { const F = S.players[u.owner].field; if (!live(u)) continue; const last = F.findLastIndex(Boolean); if (u.slot === last) continue; F[u.slot] = null; if (last + 1 < F.length) { F[last + 1] = u; u.slot = last + 1; } else { for (let i = u.slot; i < F.length - 1; i++) { F[i] = F[i + 1]; if (F[i]) F[i].slot = i; } F[F.length - 1] = u; u.slot = F.length - 1; } } synergy(S, null); },
     afterAttack: fn => H.afterAttack ? H.afterAttack(fn) : fn(),
     equip: (u, id, o) => { if (live(u) && id) H.equip(u, id, o || {}); },
+    equipNow: (u, id, o) => { if (live(u) && id) (H.equipNow || H.equip)(u, id, o || {}); },   // 공격 데미지 전에 장착(원작 확인 카드만)
     toNeutral: u => { if (live(u)) convertFieldSoul(S, H, u, false); },
     toColor: u => { if (live(u)) convertFieldSoul(S, H, u, true); },
     cast: id => { if ((S.castDepth || 0) > 1) return; S.castDepth = (S.castDepth || 0) + 1; try { runEffects(S, H, id, owner, ['activated'], { ...ctx, src: id, sourceCard: { ...ctx.sourceCard, id } }); } finally { S.castDepth--; if (!S.castDepth) delete S.castDepth; } },   // 다른 마법과 같은 효과
@@ -597,7 +608,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     facing: u => fieldU(S.players[1 - u.owner])[fieldU(S.players[u.owner]).indexOf(u)] || null,
     // 유소울 합(NCS 포함) = 레벨 - 유지비
     own: u => Math.max(0, u.lv - upkeepOf(S, u)),
-    neutral: u => soulsOf(c, u).w,
+    neutral: u => Math.max(0, u.lv - soulsOf(c, u).a),   // 무소울 구슬 + NCS. 유지비만 쓰는 카드는 up
     grave: (P, n) => P.grave.filter(x => S.cards[x.id].n === n).length,
     phys1: (L, f) => { const plan = L.map(u => [u, f(u)]); for (const [u, n] of plan) if (n > 0 && live(u)) apply(S, H, u, 'deal_damage', `physical_damage=${n}`, 'instant', {}); },
     base: data => unitStats(data, { B: me.back.length, H: handCount(me), F: me.field.filter(Boolean).length, T: S.turn }).base,
@@ -2561,6 +2572,7 @@ export function synergy(S, H) {
   }
   // 코인 개수 변화 적용본 (코인이 없는 능력치는 그대로)
   for (const u of all) {
+    u.coinItem = u.item?.id;
     if (!u.coinAdd && u.stCoinSet == null) { u.coinEff = null; continue; }
     const add = u.coinAdd || { ap: 0, dp: 0, hp: 0 };
     u.coinEff = {};
@@ -3083,7 +3095,7 @@ function mutate(S, H, u, s) {
   const worn = item ? u.mods.filter(m => m.until === 'equip' || m.src === item.id) : [], rate = u.rate;
   H.transform(u, L[Math.floor(S.rng.next() * L.length)]);
   const n = P.field[u.slot]; if (!n || n === u) { if (item) u.item = item; return; }
-  n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); if (rate) n.rate = rate; }
+  n.st = u.st; if (item) { n.item = item; n.mods.push(...worn); }
 }
 // value/duration → {name, turns}. turns: Infinity = 무한
 export function statusArg(value, dur) {
@@ -3852,8 +3864,8 @@ function soulStatusDescription(row){
 // 속성을 지정한 효과는 fieldSoulBase의 해당 속성만 읽는다.
 const soulsOf = (c,u) => {
   if (u.kind === 'U') {
-    const w = upkeepOf(c.S,u);
-    return {a:Math.max(0,(u.lv ?? c.S.cards[u.card.id].lv)-w),w};
+    // 원작(12-31 대조): NCS는 유소울로 세지 않는다. 유소울 = 7속성 합, 무소울 = 현재 유지비
+    return {a:Object.values(fieldSoulBase(c.S,u).a).reduce((x,y)=>x+y,0),w:upkeepOf(c.S,u)};
   }
   const k=fieldSoulBase(c.S,u),a=Object.values(k.a).reduce((x,y)=>x+y,0);
   return {a,w:Math.max(0,(u.lv ?? k.t)-a)};

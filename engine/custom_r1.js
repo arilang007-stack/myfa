@@ -805,8 +805,8 @@ full('08506', {
   statuses: { 탐식의시간: { on: x => { const it = x.self.item; if (!it) return; const n = Math.floor(x.len({ card: it }) / 2); x.breakItem(x.self); x.ungrave(it); if (n) x.add([x.self], AH(n)); } } },
   atkSeal: x => {
     const k = x.me.grave.filter(c => x.card(c).t === 'I').length; x.me.grave = x.me.grave.filter(c => x.card(c).t !== 'I');
-    x.afterAttack(() => { if (!x.live(x.self)) return; if (x.self.item) x.breakItem(x.self);
-      x.equip(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined }); });   // 방어력은 안 오름(원작)
+    if (x.self.item) x.breakItem(x.self);
+    x.equipNow(x.self, 'I01727', { plus: k ? { ap: k, hp: k } : undefined });   // 방어력은 안 오름(원작)
   },
   defPre: x => { if (x.self.item) x.fx.reduce += 1; },
   shadow: [x => { x.addHand(x.me, made(x, 'I01727')); x.me.grave.push(made(x, 'I01727')); }],

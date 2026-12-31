@@ -7,7 +7,7 @@ import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, directAttackSkill, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -325,8 +325,9 @@ function applySym(sym, oldV, newV) {      // ▲ 내려가지 않음, ▼ 올라
   return newV;
 }
 function flip(S, u, rate) {
+  itemCoinSync(S, u);
   const n = coinCount(u.coinEff || u.coin), f = [];
-  const r = rate + (u.rate || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
+  const r = rate + (u.rate || 0) + (u.item?.rateOwn || 0) + (u.synRate || 0);         // 코인 확률 변화(아이템 +10%, 상성 등)
   const st = u.mods.reduce((a, m) => a + (m.s === 'rate' ? m.d : 0), 0);   // 상태로 바뀐 코인 확률(그 턴)
   for (let i = 0; i < n; i++) f.push(S.rng.next() < r + st ? 1 : 0);
   return f;
@@ -516,7 +517,8 @@ function act0(S, a) {
     case 'hero': { useHero(S, hooks(S), P.i, a.k); synergy(S, hooks(S)); checkLife(S); break; }
     case 'ready': {
       if (S.phase === 'atk') { S.phase = 'def'; ev(S, { e: 'phase', phase: 'def' }); }
-      else { S.inBattle = true; battle(S); S.inBattle = false; compact(S); for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
+      else { synergy(S, hooks(S)); S.inBattle = true; battle(S);   // 마지막 준비 행동으로 바뀐 코인까지 반영하고 전투
+        S.inBattle = false; compact(S); for (const P of S.players) delete P.left; synergy(S, hooks(S)); if (S.phase !== 'over') soulCost(S); if (S.phase !== 'over') { S.attacker = other(S.attacker); startTurn(S); } }
       break;
     }
   }
@@ -637,7 +639,7 @@ function attackEquipment(H) {
   let collecting = true;
   const afterAttack = fn => collecting ? pending.push(fn) : fn();
   return {
-    H: { ...H, afterAttack, equip: (...args) => afterAttack(() => H.equip(...args)) },
+    H: { ...H, afterAttack, equipNow: H.equip, equip: (...args) => afterAttack(() => H.equip(...args)) },
     finish() { collecting = false; const changed = pending.length > 0; for (const fn of pending) fn(); pending.length = 0; return changed; }
   };
 }
@@ -682,8 +684,10 @@ export function directEquip(S, P, u, c) {
   itemReset(u);
   runEffects(S, hooks(S), c.id, P.i, ['on_equip'], { unit: u, ...o });
   if (P.field[slot] !== u || u.item !== c) return;   // 효과로 다른 카드가 됐거나 아이템이 바뀜
-  const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); itemAdjust(u);
+  const rate = u.rate; runEffects(S, hooks(S), c.id, P.i, ['passive'], { unit: u, ...o }); cardTextItem(S, u, rate); ownRate(u, c, rate); itemAdjust(u);
 }
+// 장착으로 바뀐 코인 확률은 아이템에 적어 둠: 벗기거나 바꾸면 같이 사라짐(12-31 원작 확인)
+function ownRate(u, it, rate) { if (!it || u.item !== it) return; it.rateOwn = (u.rate || 0) - (rate || 0); u.rate = rate; }
 // 장착: 있던 아이템은 소각장으로, 새 아이템의 장착 효과 발동
 function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
@@ -696,7 +700,7 @@ function fxEquip(S, u, id, o = {}) {
   const rate = u.rate;
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
   const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
-  cardTextItem(S, u, rate);
+  cardTextItem(S, u, rate); ownRate(u, u.item, rate);
   itemAdjust(u);
 }
 // 12-24 사용자 확정: 유닛이 만들어 낸 아이템은 그 유닛 카드 글의 수치(card.textOf = 만든 유닛). 원래 있는 아이템은 자기 수치 그대로
@@ -711,7 +715,7 @@ function cardTextItem(S, u, rate) {
 function itemAdjust(u) {
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
   for (let k = 0; k < (+it.flip || 0); k++) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
-  if (it.coinPlus) { u.rate = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
+  if (it.coinPlus) { it.rateOwn = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
 }
 function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => t.ik === u.item.k && t.name === s.name)) u.xsk = [...(u.xsk || []), { ...s, ik: u.item.k }]; if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저

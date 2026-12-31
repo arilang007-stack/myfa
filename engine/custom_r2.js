@@ -35,7 +35,7 @@ const mutate = (x, u, turns, keepItem) => {
   const worn = item ? u.mods.filter(m => m.until === 'equip' || m.src === item.id) : [], rate = u.rate;
   x.status([u], '변이', turns);
   const n = F[slot];
-  if (item && n) { n.item = item; if (n !== u) { n.mods.push(...worn); if (rate) n.rate = rate; } const s = n.st?.find(s => s.name === '변이'); if (s) s.keepItem = true; }
+  if (item && n) { n.item = item; if (n !== u) { n.mods.push(...worn); } const s = n.st?.find(s => s.name === '변이'); if (s) s.keepItem = true; }
   return n;
 };
 // 필드 카드를 side 편 필드의 맨 뒤/맨 앞으로. 자리가 없으면 false

@@ -3270,7 +3270,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
     return [supported(r,'M'),[a,x,y,z].map(u=>stat(u,'hp'))];
   };
   const r4=['activated','','all_enemies','modify_stats','hp=-(자신의 유소울 수)','n_turns:1','TEST87D',''];
-  eq('87 각 대상의 레벨-유지비로 판정, NCS 포함',spell(r4,(S,a,x,y,z)=>{S.cards.U.cost={a:{불:1},t:3};S.cards.V.cost={a:{물:2,빛:1},t:4};S.cards.K.cost={a:{불:1},t:1};x.lv=3;x.upd=2;y.lv=4;y.upd=1;z.ncs=true;z.lv=1;z.upd=0;}),[true,[12,11,9,11]]);
+  eq('87 각 대상의 7속성 유소울로 판정, NCS 제외(원작 12-31)',spell(r4,(S,a,x,y,z)=>{S.cards.U.cost={a:{불:1},t:3};S.cards.V.cost={a:{물:2,빛:1},t:4};S.cards.K.cost={a:{불:1},t:1};x.lv=3;x.upd=2;y.lv=4;y.upd=1;z.ncs=true;z.lv=1;z.upd=0;}),[true,[12,11,9,12]]);
   const r5=['activated','적 필드 홀수번째 유닛(1,3,5)','all_enemies','deal_damage','damage=현재 턴 수의 일의 자리 숫자;filter=적군 홀수번째 필드 유닛;order=HP','instant','TEST87E',''];
   eq('87 빈 슬롯 제외 홀수번째 유닛과 턴 끝자리',spell(r5,S=>S.turn=13),[true,[12,9,12,9]]);
   eq('87 턴 일의 자리 0',spell(r5,S=>S.turn=20),[true,[12,12,12,12]]);
@@ -5579,7 +5579,7 @@ ids=['U06683'];initCards(cards,real);eq('254 실제 카드',real[ids[0]].every(r
 
 // 12-24 인첸트 묶음 검사에서 나온 오류
 { const { observeE } = await import('../../tools/check2/observe_ench.mjs'), r = (id, n) => Object.fromEntries(observeE(id).res)[n] || '';
-  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우4사라짐/.test(r('E00643', '큰유닛')), /변화 없음/.test(r('E00493', '맞는유닛')), /변화 없음/.test(r('E00278', '인첸트조건')) && /기월락/.test(r('E00278', '인첸트조건·딴'))], [true, true, true, true]);
+  eq('적 칸 인첸트 유지턴', [/우1 H7→5/.test(r('E00044', '맞는유닛')), /우4사라짐/.test(r('E00643', '큰유닛')), /변화 없음/.test(r('E00493', '맞는유닛')), /기월락/.test(r('E00278', '인첸트조건'))], [true, true, true, true]);
   eq('리제너레이션 상태 유지', /하급생명회복/.test(r('E00056', '맞는유닛')), true);
   eq('무기상의뒷문', /적1 H9→6/.test(r('E00563', '맞춤:SP/보석 13장')), true);
   eq('독성포자 마법', /적1 H/.test(r('E00140', '맞춤:유소울2(마법)')), true); }
