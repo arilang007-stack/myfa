@@ -191,6 +191,21 @@ for (const n of [543, 544, 545, 546, 547, 548, 549]) put('U07' + n, { on_destroy
   const n = DIVINE[x.d(x.self).at], old = new Set(x.me.field); if (!n) return;
   x.make(n, 'last', 1); const u = x.me.field.find(u => u?.kind === 'U' && !old.has(u)); if (u) x.paint(u, 2, true);
 } });
+// 슬픈자의영광: 파괴될 때 두 장 모두 필드 맨 뒤에 소환(죽는 자리도 찬 것으로 셈, 원작)
+put('U07980', { skipRow: r => r[0] === 'on_destroy' && r[3] === 'create_card', on_destroy: x => { for (const id of ['U02108', 'U05379']) x.putAt(x.me, 99, id); const h = x.me.hand.findIndex(c => c && x.card(c).t !== 'L'); if (h >= 0) { x.me.grave.push(x.me.hand[h]); x.setHand(x.me, h, x.cardAt('L00038', 0, true)); } } });
+// 각인의결계에는 '상대 유닛 파괴'가 없음(그 글은 리벤지히트가 주는 리벤지의 설명, 원작)
+put('U08311', { skipRow: r => r[0] === 'on_destroy' && r[3] === 'destroy' });
+// 봉인: 상대 필드가 꽉 차 있으면(5장) 맨 뒤로 옮기지 않고 행동불능도 안 됨(원작)
+for (let n = 8657; n <= 8663; n++) put('U0' + n, { skipRow: r => r[0] === 'on_destroy', on_destroy: x => {
+  const k = x.killer; if (!k || !x.live(k) || k.lv > x.self.lv) return;
+  const perm = (s, v) => k.mods.push({ s, set: v, until: 'perm', src: x.self.card.id }); perm('ap', 0); perm('dp', 0);
+  x.status([k], '중급열사', 3); if (x.live(k) && x.foe.field.filter(Boolean).length < x.foe.field.length) { x.toBack([k]); k.acted = true; }
+} });
+// 메모리얼: 공격한 유닛이 첫째, 나머지 중 맨 뒤가 둘째(공격한 유닛뿐이면 두 번)
+put('U05032', { skipRow: r => r[0] === 'on_destroy', on_destroy: x => {
+  const n = [...x.me.hand, ...x.foe.hand].filter(Boolean).length, k = x.killer; if (!n || !k) return;
+  const l = x.B.filter(u => u !== k).at(-1) || k; for (const u of [k, l]) if (x.live(u)) x.add([u], { ap: -n, hp: -n });
+} });
 // 질서: 상대 유닛은 감소 대상에서 제외
 put('U07564', { on_attack: x => { x.add(x.A, { ap: 2, hp: 1 }); x.add(x.B.filter(u => u !== x.other), { ap: -1, hp: -1 }); } });
 // 랜드커넥트 상태(즉시 해제)가 발동하지 않음

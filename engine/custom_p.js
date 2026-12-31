@@ -155,7 +155,7 @@ const bond = (apName, hpName, bothName) => ({
 // ---------- 계승준비 ----------
 const heir = {
   on_status_start: x => { if (x.stName !== '계승준비') return false; const u = x.self; u.kills = (u.kills || 0) + 1; if (u.kills >= 3) perm(x, [u], { ap: 1, hp: 1 }); },
-  on_destroy: x => { const L = x.A.filter(u => u !== x.self), n = Math.min(5, sum(L.map(u => u.kills || 0))); if (n) perm(x, L, { ap: n, hp: n }); },
+  on_destroy: x => { const L = x.A.filter(u => u !== x.self), n = Math.min(5, sum(L.map(u => u.kills || 0)) + (x.self.kills || 0)); if (n) perm(x, L, { ap: n, hp: n }); },   // 쓰러지는 자신의 킬 수도 셈(원작)
 };
 // ---------- 업킵류(소환과 동시에 해제) ----------
 const zeroOne = x => permSet(x.self, { ap: 0, dp: 0, hp: 1 });
@@ -455,7 +455,7 @@ const P = {
     const t = x.other; if (t?.st?.length) { t.st = []; }
   }),
   U08310: engraver(x => { const d = x.turn % 10; if (d <= 4) { if (x.other) x.add([x.other], { ap: -4 }); } else x.fx.bonus += Math.floor(d / 2); }),
-  U08311: engraver(x => { const u = nextReady(x); if (u) grantPerm(x, u, '리벤지'); }, { on_destroy: x => { const k = x.killer; if (k && k.lv <= x.self.lv) x.kill([k]); } }),
+  U08311: engraver(x => { const u = nextReady(x); if (u) grantPerm(x, u, '리벤지'); }, {}),
   // 라쉬레트(12-23 확인: 낙뢰·감전 각 1턴)
   U08312: engraver(x => { const u = nextReady(x); if (u) x.status([u], '낙뢰', 1); const e = x.B[x.B.length - 1]; if (e) x.status([e], '감전', 1); }, {
     statuses: { 낙뢰: {

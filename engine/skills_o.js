@@ -215,7 +215,7 @@ ATK.강한방어이용 = k => { if (k.ap < 1) return; k.t.dp = ['=', 0]; k.hit(k
 ATK.하울링 = always(k => { const f = c => k.x.kind(c) === '야수'; k.x.add(k.A.filter(u => u !== k.me && f(u)), { ap: 1, hp: 1 }); for (const h of k.P.hand) if (h && k.x.hd(h).t === 'U' && [...(k.x.hd(h).eq || [])].sort().join() === '야수') gainHand(h, { ap: 1, hp: 1 }); });
 ATK.인피닛슬래시 = k => { if (k.ap < 1) return; k.self({ ap: ['-', 1] }); const a = k.ap * 2 - 2, n = a > 0 ? k.n(0, a) : 0; if (a > 0) k.hit(n); if (n >= k.HP) { const u = k.B.find(u => u.slot > k.foe.slot); if (u) k.x.dmg([u], 3, 'DP→HP'); } };
 // ---------- 12-25 저녁 대조 ----------
-ATK.공격흡수 = k => { if (k.AP > 1) k.x.addT([k.foe], { ap: -1 }, 'permanent'); let a = k.ap; if (k.lv > k.LV) { k.x.addT([k.me], { ap: 1 }, 'permanent'); a++; } if (a > 0) k.hit(k.n(a - k.ap)); };
+ATK.공격흡수 = k => { if (k.AP > 1 && (k.foe.base?.ap ?? 0) + (k.foe.mods || []).reduce((n, m) => n + (m.s === 'ap' && m.until === 'perm' ? m.d || 0 : 0), 0) > 1) k.x.addT([k.foe], { ap: -1 }, 'permanent'); let a = k.ap; if (k.lv > k.LV) { k.x.addT([k.me], { ap: 1 }, 'permanent'); a++; } if (a > 0) k.hit(k.n(a - k.ap)); };
 // 웨폰세일: 상대가 아이템을 끼고 있으면 파괴, 아니면 살아남은 상대와 아이템 없는 첫 핸드 유닛에게 모조단검(-3/-3)
 ATK.웨폰세일 = k => {
   if (k.ap < 1) return; const n = k.n(); k.hit(n); if (win(k, n)) return; if (k.foe.item) { k.t.hp = ['=', 0]; return; }
@@ -294,7 +294,7 @@ ATK.U08346 = k => { if (k.ap < 1) return; const n = k.n(), m = k.x.eq(k.foe, '�
 ATK.포인트배리어 = k => { if (k.ap > 0) return void k.hit(k.n()); k.x.grant([k.foe], '일반공격', 'permanent'); k.x.addT([k.foe], { ap: -3, hp: -3 }, 'permanent'); };
 ATK.칠흑의저주 = k => { if (k.ap < 1) return; k.x.addT([k.foe], { ap: -2, dp: -2 }, 'permanent'); k.hit(k.n()); };   // 데미지는 깎기 전 DP로
 ATK.U06706 = k => {   // 초콜릿: 최고 레벨 유닛. 그 유닛이 이번 공격으로 파괴되면 나머지 중 최고 레벨
-  if (k.ap < 1) return; const n = k.n(), L = k.B.filter(u => u === k.foe || free(u)), top = L => L.reduce((m, u) => !m || u.lv >= m.lv ? u : m, null); let u = top(L);
+  if (k.ap < 1) return; const n = k.n(), L = [...k.B.filter(u => u !== k.foe && free(u)), k.foe], top = L => L.reduce((m, u) => !m || u.lv >= m.lv ? u : m, null); let u = top(L);
   if (u === k.foe && k.HP <= n) { const M = L.filter(v => v !== k.foe), l = Math.max(0, ...M.map(v => v.lv)); u = M.find(v => v.lv === l); }
   if (u && !u.item) give(k, u, 200655); k.hit(n); };
 ATK.U06717 = k => {
@@ -506,6 +506,7 @@ MID.마스터콜링 = die(k => {   // 무작위가 아니라 자신 속성과 �
 });
 MID.데스미로잉 = die(k => { if (k.me.lv < k.foe.lv && room(k, k.Q) > 0) { const n = k.x.putAt(k.Q, k.foe.slot + 1, k.me.card.id); if (n) k.x.cloneOn(n, k.me); } });   // 능력치·상태·아이템·코인까지 그대로 복사(원작)
 MID.영혼의사슬 = die(k => { for (let n = 0; n < 2; n++) { const G = k.Q.grave, i = G.findLastIndex(c => k.x.card(c).t === 'U'), e = k.Q.hand.findIndex(h => !h); if (i < 0 || e < 0) return; k.x.setHand(k.Q, e, G.splice(i, 1)[0]); } });   // 자신은 아직 소각장에 없음
+MID.리플렉션실드 = k => { if (k.dead) return; const n = k.Q.hand.filter(h => h && k.x.hd(h).t === 'M').length; if (n) k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); if (k.foe.gsk) k.foe.gsk.solo = true; };   // 핸드 마법 수. 이 공격으로 파괴될 때는 못 막음
 MID.리플렉션아머 = k => { if (k.dead) return; const n = k.Q.hand.filter(Boolean).length; if (!n) { k.x.grant([k.foe], '재생능력'); return; } k.x.add([k.foe], { ap: n, hp: n }); k.x.grant([k.foe], '재생능력'); };   // 이 공격으로 파괴될 때는 못 막음
 MID.평화의상징 = die(k => k.x.morphTo(k.me, 'U00689'));   // 자신을 파괴한 유닛을 평화의비둘기로
 DEF.U06720 = k => { const g = k.B.find(u => u !== k.foe && k.x.d(u).race === '골렘'); if (!g || !(k.ap > 0)) return; k.fx.bonus -= 999; wound(k, g, k.ap); };   // 창조물의복종: 자신의 방어와 상관없이 공격력 전부를 골렘이 받음
@@ -535,7 +536,7 @@ ATK.환상훔치기 = always(k => { const s = k.foe.st?.[0]; if (!s) return; k.f
 DEF.U06637 = k => { const u = k.foe; if (u.heroDef) return; u.heroDef = true; k.x.heroAll(1); k.x.grant([u], '기선제압', 'permanent'); if (u.gsk) { u.gsk.add = true; u.gsk.fresh = k.x.S.fightNo ?? k.x.S.turn; } };   // 영웅적위업: 공격기술은 그대로
 SAME('06499', '환상제어');
 ATK.심판 = always(k => { const u = nx(k, free), n = k.foe.kills || 0; if (u && n) k.x.add([u], { ap: -n, dp: -n, hp: -n }); });   // 맨 앞에서부터 행동 가능한 유닛
-MID.워킹우드 = die(k => { born(k, 100052); k.x.dropLands(k.Q, () => true, 1); });
+MID.워킹우드 = die(k => { if (born(k, 100052)) k.x.dropLands(k.Q, () => true, 1); });   // 자리가 없어 못 나오면 지형도 그대로(원작)
 ATK.적성자 = always(k => { const it = k.me.item; if (!it) return; const n = k.x.card(it).n === '탈렌티움' ? 4 : Math.ceil(k.x.nlen(k.x.card(it)) / 2); k.self({ ap: ['+', n], hp: ['+', n] }); });   // 늘어난 AP는 이번 데미지에 안 들어감(원작)
 // ---------- 12-31 전체 유닛 대조 ----------
 ATK.U08339 = always(k => { for (const u of [...k.A]) for (const n of ['코인지원', '중급행운', '하급저주']) k.x.status([u], n, 1); });   // 자신도 받음

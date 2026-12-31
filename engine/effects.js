@@ -2384,6 +2384,7 @@ export function midSkill(S, H, me, foe, fx, hit) {
 const dyingFull = (S, P) => S.dying && S.players[S.dying.owner] === P && P.field.filter(u => u && u !== S.dying).length >= S.opt.slots - 1;
 export function runSkills(S, ...a) { const q = upkeepMark(S), m = S.effects && skillMark(S.players.flatMap(P => P.field)); S.fxDepth = (S.fxDepth || 0) + 1; const dy = S.dying; try { return runSkills0(S, ...a); } finally { S.dying = dy; if (!dy) delete S.dying; soloSkills(m); if (!--S.fxDepth) { settleSwaps(S); settleZones(S, q); settleUpkeep(S, q); } } }
 function runSkills0(S, H, me, foe, triggers, phase, fx) {
+  if (fx?.slots) fx.foeSlot = me === fx.striker ? fx.slots.def : fx.slots.atk;   // '다음 적 유닛'은 맞선 상대 바로 뒤부터: 막는 쪽 기술이면 공격한 유닛의 뒤(원작)
   initCards(S.cards,S.effects);
   if (triggers.includes('on_attack') || triggers.includes('on_defend')) { const r = originalSkill(S, H, me, foe, triggers.includes('on_attack'), phase, fx); if (r) return; }
   if (triggers.includes('on_destroy') && me.midDone) return;

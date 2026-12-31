@@ -103,6 +103,7 @@ export default {
     const u = x.me.field.find(o => o && !old.has(o)); if (!u) return;
     u.upd = (x.self.upd || 0) - 1; u.reco = (x.self.reco || 0) + 1; u.lv = Math.max(1, u.lv - u.reco);   // 유지비가 줄면 레벨도 줄어듦
     x.addT([u], { ap: -2 * u.reco, hp: -2 * u.reco }, 'permanent');
+    u.st = (x.self.st || []).map(s => ({ ...s }));   // 걸려 있던 상태도 그대로(원작)
   } },
   U06175: { on_attack: unionAtk }, U06250: { on_attack: unionAtk },
   U06337: { on_attack: x => { x.add(x.A, { hp: 1 }); for (const h of x.me.hand) if (h && x.card(h).t === 'U') h.hm = [...(h.hm || []), { s: 'hp', d: 1 }]; } },

@@ -283,7 +283,7 @@ reg('07675 07676 07677 07678 07679 07680 07681', { shadow: [
 ] });
 const purge = u => { if (!u?.st?.some(s => s.name !== '데스')) return; u.st = u.st.filter(s => s.name === '데스'); u.stCoin = null; };
 P.U07704 = {
-  on_attack: x => { const o = x.other; if (!o) return; x.fx.bonus += 2 * (o.st?.length || 0); purge(o); if (!o.st?.length) { x.status([o], '데스', 3); x.status([o], '중급블라인드', 3); } },
+  on_attack: x => { const o = x.other; if (!o) return; const n = o.st?.length || 0, sc = o.stCoin; x.fx.bonus += 2 * n; purge(o); o.stCoin = sc; if (!n) {   /* 상태가 없던 상대에게만(원작) */ x.status([o], '데스', 3); x.status([o], '중급블라인드', 3); } },
   on_destroy: x => { const k = x.killer; if (!k) return; purge(k); x.status([k], '고갈', 2); },
   shadow: [x => { if (x.attacking()) return; const n = x.mu(x.foe); const at3 = (c, v) => x.add(x.A.slice(0, c), { hp: v }); if (n <= 0) at3(3, 2); else if (n === 1) at3(2, 1); else at3(1, 1); }],
 };
@@ -359,7 +359,7 @@ reg('08166 08167 08168 08169 08170 08171 08172', {
 // ---------- 에네퍼브렌 ----------
 const highest = (x, st) => x.B.filter(u => !u.st?.some(s => s.name === st)).sort((a, b) => b.lv - a.lv).slice(0, 1);
 const oblivion = x => x.status(highest(x, '중급망각'), '중급망각', 1);
-const tenacious = x => { const o = x.other; if (o?.st?.length) x.add([o], { ap: -2, hp: -2 }); };
+const tenacious = x => { const o = x.other; if (!o?.st?.length) return; const a = x.st(o, 'ap'); x.add([o], { ap: -2, hp: -2 }); x.fx.reduce += Math.max(0, 2 - (a - x.st(o, 'ap'))); };   // AP가 ★여도 데미지 계산에서는 2 줄어듦(원작)
 P.U08173 = { on_defend: tenacious, shadow: [oblivion] };
 P.U07282 = { on_defend: tenacious, shadow: [x => { const u = highest(x, '표적'); x.status(u, '표적', 1); x.grant(u, '일반공격'); x.morphTo(x.self, 'U08173'); }] };
 
