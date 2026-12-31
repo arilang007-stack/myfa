@@ -7,7 +7,7 @@ const HC = P => P.hand.filter(Boolean);
 const cd = (x, c) => x.card(c);
 const all = n => ({ ap: n, dp: n, hp: n });
 const born = (x, f) => { const old = new Set(x.me.field); f(); return x.me.field.filter(u => u && !old.has(u) && u.kind === 'U'); };
-const unsym = (x, L, syms) => { for (const u of L) for (const k of KS) if (syms.includes(x.symOf(u, k))) u.sym = { ...u.sym, [k]: '' }; };
+const unsym = (x, L, syms) => { for (const u of L) for (const k of KS) if (syms.includes(x.symOf(u, k))) { u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym))); u.mods.push({ s: 'symrm:' + k, syms, until: 'perm' }); } };
 
 // ---------- 마법 ----------
 // 슬라임빙의: '에피소드 슬라임' = 이름이 슬라임인 유닛으로 봄(추정). 코인 변경은 그 턴만
@@ -63,7 +63,7 @@ const burning = {
 };
 M.M03126 = { activated: x => {
   if (!x.A.length || !x.A.every(u => x.d(u).aff === '비슐로')) return;
-  const lava = x.idOf('용암폭포', 'L'); const L = x.foe.back.find(l => x.S.cards[l.id].n !== '용암폭포'); if (L && lava) { L.id = lava; delete L.prodOv; }
+  const lava = x.idOf('용암폭포', 'L'); const L = x.foe.back.find(l => x.S.cards[l.id].n !== '용암폭포'); if (L && lava) { const p = x.prod(L); L.id = lava; L.prodOv = { a: { ...p.a }, t: p.t }; }   // 이름만 바뀌고 생산은 그대로(원작)
   x.status(x.B.slice(0, x.back(x.foe, '용암폭포') + 1), '화염', 4); }, statuses: { 화염: burning } };
 // M03401~M03407: ※ '51레벨 이상 계정' 지형 파괴는 계정 레벨이 없어 적용하지 않음(USER_CONFIRMED_RULES 3-78 '아직 안 한 것: 계정 레벨 조건')
 M.M03401 = x => { const n = x.A.filter(u => x.d(u).at === '암흑').length * 2; if (n) x.hp(x.B.slice(0, 2), n);
@@ -84,7 +84,7 @@ M.M03529 = x => { const L = x.A.filter(u => x.d(u).race === '데몬'); if (!L.le
 // 난관돌파: '쫄쫄말한핀톤' = 쫄딱망한핀톤(특이사항). 혈상의대가는 카드 DB에 없어 소각장에 있을 수 없음
 M.M03643 = x => { if (!HC(x.me).some(c => cd(x, c).n === '루인패트롤') && !x.A.some(u => x.d(u).n === '루인패트롤')) return;
   let moved = 0;
-  for (const name of ['쫄딱망한핀톤', '혈상의대가']) { const i = x.me.grave.findLastIndex(c => cd(x, c).n === name && cd(x, c).t === 'U'); if (i < 0) continue; const c = x.me.grave[i];
+  for (const name of ['협상의대가', '쫄딱망한핀톤']) { const i = x.me.grave.findLastIndex(c => cd(x, c).n === name && cd(x, c).t === 'U'); if (i < 0) continue; const c = x.me.grave[i];
     if (x.summonAt(c.id, 'next', { card: c })) { x.me.grave.splice(i, 1); moved++; } }
   if (moved) x.land(x.me); };
 // ---------- 인첸트 ----------
@@ -109,10 +109,10 @@ M.E00375 = { on: x => { const u = x.su; if (u) x.status([u], '업화+누명', 3)
   const st = x.side.ench?.[x.slot + 1], e = x.entry(); if (st && !st.length && e) st.push({ card: { id: 'E00375', k: x.S.uid++, made: true }, owner: e.owner, keep: +x.S.cards.E00375.keep || 1, up: x.S.cards.E00375.up || 0, placedTurn: x.turn, ok: false, open: false }); },
   statuses: { 누명: { on: x => { x.self.kills = (x.self.kills || 0) + 1; } } } };
 // 세계수의의지: 플랜트 슬롯 유닛의 AC만큼 공체·HC만큼 레벨(숲 소울)인 트리언트를 소환하고 슬롯 유닛 코인 2개 영구 제거
-M.E00505 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '플랜트') return; const ac = u.coin?.ap?.n || 0, hc = u.coin?.hp?.n || 0, id = x.idOf('트리언트', 'U'); if (!id) return;
+M.E00505 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '플랜트') return; const cn = k => (u.coin?.[k] ? Math.max(0, Math.min(5, u.coin[k].n + (u.stCoin?.[k] || 0))) : 0), ac = cn('ap'), hc = cn('hp'), id = x.idOf('트리언트', 'U'); if (!id) return;
   const t = born(x, () => x.make('트리언트', 'next', 1))[0];
   if (t) { t.base = { ...t.base, ap: ac, hp: ac }; t.lv = hc; t.soulOv = { a: { 숲: hc }, t: hc }; }
-  const n = {}; for (const k of KS) n[k] = u.coin?.[k] ? { ...u.coin[k], n: Math.max(0, u.coin[k].n - 2) } : u.coin?.[k]; u.coin = n; delete u.coinBack; } };
+  const n = {}; for (const k of KS) n[k] = u.coin?.[k] ? { ...u.coin[k], n: Math.max(0, cn(k) - 2) } : u.coin?.[k]; u.coin = n; u.stCoin = null; delete u.coinBack; } };
 // 피의투기장: 슬롯이 유닛이면 적 전체 HP를 적 필드 킬 수 합만큼 감소, 마법이면 다음 칸으로 인첸트 이동
 M.E00544 = { on: x => { const c = slotCard(x); if (!c) return;
   if (c.kind === 'U') { const n = x.B.reduce((a, u) => a + (u.kills || 0), 0); if (n) x.hp([c], n); return; }

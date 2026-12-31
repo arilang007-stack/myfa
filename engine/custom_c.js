@@ -217,7 +217,7 @@ function newE(x, name, P, s, turns) {
   P.ench[s].push({ card: c, owner: x.placer ?? x.me.i, keep: turns ?? (+d.keep || 1), up: d.up || 0, placedTurn: x.turn, ok: false, open: false });
   x.S.log?.push({ e: 'enchantSet', p: x.me.i, field: P.i, slot: s, id: c.id }); return true;
 }
-function clearSt(u, keepF = () => false) { const gone_ = (u.st || []).filter(s => !keepF(s)); u.st = (u.st || []).filter(keepF); if (gone_.length) { u.stCoin = null; } return gone_; }
+function clearSt(u, keepF = () => false) { const gone_ = (u.st || []).filter(s => !keepF(s)); u.st = (u.st || []).filter(keepF); return gone_; }
 function swapPos(x, u, v) { const a = u.owner, as = u.slot, b = v.owner, bs = v.slot; x.S.players[a].field[as] = v; x.S.players[b].field[bs] = u; v.owner = a; v.slot = as; u.owner = b; u.slot = bs; }
 const coinN = (x, u) => x.coins(u);
 const hasSkill = (x, u) => !['일반공격', '일반방어', '없음'].includes(x.skill(u));
@@ -342,7 +342,7 @@ Object.assign(P_, {
   E00209: { on: x => { const u = x.su; if (!u || u.lv < 3) return; const L = x.foe.back.find(l => x.card(l).at === '대지'); if (!L) return; const n = x.nlen(x.card(L)); x.set([u], { ap: n, hp: n }); x.symbol([u], 'ap=▼'); x.symbol([u], 'hp=▼'); } },
   E00211: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '프리스트') return; x.grant([u], '공방어화'); x.symbol([u], 'ap=★'); } },
   E00213: { on: x => { const u = x.su; if (!u) return; const v = maxBy(x.A, v => v.lv); if (!v || v === u) return; swapPos(x, u, v); x.add([v], { ap: -x.len(v), dp: -x.len(v) }); } },
-  E00214: { on: x => { const u = x.su; if (!u || lastMove(x)) return; if (x.d(u).n !== '크립트좀비') become(x, u, '크립트좀비'); moveSelf(x, x.foe, x.slot + 1); } },
+  E00214: { on: x => { const u = x.su; if (!u || lastMove(x)) return; become(x, u, '크립트좀비'); moveSelf(x, x.foe, x.slot + 1); } },
   E00215: { on: x => { const u = x.su; if (u && killOne(x, u)) sm(x, '마그마퀘이크', 'next'); } },
   E00216: { on: x => { const u = x.su; if (!u || x.d(u).race !== '고블린') return; x.status([u], '훈련', u.lv); const n = freeHand(x.me); sm(x, n <= 2 ? '고블린네터' : n <= 4 ? '고블린' : '늪고블린', 'next'); } },
   E00217: { on: x => { const o = sc(x); if (!o || lastMove(x) || ys(x, o.card) <= ms(x, o.card)) return; stunU(x, [o]); moveSelf(x, x.foe, 0); } },
@@ -434,7 +434,7 @@ Object.assign(P_, {
   E00327: { on: x => { const u = x.su, v = x.foe.field[0]; if (u && x.d(u).at === '대지' && x.eq(u, '장비') && v && v.kind === 'U' && v !== u) stunU(x, [v]); } },
   E00328: { on: x => { const m = mg(x); if (!m) return; const n = [...x.A, ...x.B].filter(v => x.d(v).aff === '샌드').length, lv = m.lv; if (lv > n || !killOne(x, m)) return; for (let i = 0; i < Math.ceil(lv / 2); i++) x.newLand(x.me, '모래언덕'); } },
   E00330: { on: x => { const u = x.su; if (!u) return; for (const v of x.A.slice(0, nc(x, u))) { const a = x.st(v, 'ap'), d = x.st(v, 'dp'), h = x.st(v, 'hp'); if (a === h || d === h) continue; x.add([v], { ap: -Math.abs(a - h), dp: -Math.abs(d - h) }); x.symbol([v], 'ap=▼'); x.symbol([v], 'dp=▼'); } } },
-  E00331: { on: x => { const m = mg(x); if (!m) return; if (m.lv !== 3) become(x, m, m.lv <= 2 ? '다크배트킹' : '리프배트'); const L = x.foe.back.find(l => { const p = x.card(l).prod; return x.card(l).n !== '해골묘지' && p && p.t - Object.values(p.a || {}).reduce((a, b) => a + b, 0) >= 1; }); if (L) turn(x, L, nid(x, '해골묘지', 'L')); } },
+  E00331: { on: x => { const m = mg(x); if (!m || m.lv === 3) return; become(x, m, m.lv <= 2 ? '다크배트킹' : '리프배트'); const L = x.foe.back.find(l => { const p = x.card(l).prod; return p && p.t >= 1; }); if (L) turn(x, L, nid(x, '해골묘지', 'L')); } },
   E00334: { on: x => { const u = x.su; if (!u || lastMove(x)) return; const d = x.st(u, 'dp'); x.add(x.A.slice(0, yc(x, u)), { ap: d, hp: d }); copySelf(x, x.me, x.slot + 1); } },
   E00335: { on: x => { const m = mg(x); if (m) x.status(x.A.slice(0, Math.ceil(m.lv / 2)), '하급빙결', keep(x) + 1); } },
   E00336: { on: x => { const m = mg(x); if (!m || freeHand(x.me) < 1) return; x.side.field[x.slot] = null; x.addHand(x.me, m.card); x.add(x.A.slice(0, 2), { ap: m.lv, hp: m.lv }); } },

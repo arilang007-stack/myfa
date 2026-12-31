@@ -303,7 +303,7 @@ Object.assign(P_, {
     const c = hcards(x.me).find(c => isT(x, c, 'U') && x.card(c).at === '대지'); if (!c) return; const lv = Math.ceil(lvOf(x, c) / 2), u = put(x, c); if (!u) return; x.me.hand[x.me.hand.indexOf(c)] = null;
     x.addT([u], { ap: 5, hp: 5 }, 'permanent'); setLv(u, lv); if (x.d(u).n === '어스마스터') x.equip(u, nid(x, '클레이모어', 'I')); regenField(x, x.srcLv()); },
   M01517: x => { if (!x.pureSoul('숲')) return; const c = hcards(x.me).find(c => isT(x, c, 'U')); if (!c) return; const n = costOf(x, c).a.숲 || 0; if (!n) return;
-    const strong = inAlly(x, '포레스마스터'), L = born(x, '들풀의세력', 'next', n);
+    const strong = inAlly(x, '포레스마스터'), L = born(x, '들풀의세력', 'next', n); x.grantOwn(L, '솔생성', true, Infinity);
     if (strong) for (const u of L) { setBase(u, { ap: 5, dp: 0, hp: 7 }); if (u.coin.ap) u.coin = { ...u.coin, ap: { ...u.coin.ap, n: 3 } }; }
     if (L.length >= 3) { const l = x.me.back.find(l => x.card(l).at === '숲'); if (l) setLand(x, l, '푸른초원'); } },
   M01518: x => { if (!x.pureSoul('암흑')) return; let n = 0; const lo = x.A.filter(u => u.lv === 1), hi = x.A.filter(u => u.lv === 2), dark = inAlly(x, '다크마스터');
@@ -535,7 +535,7 @@ Object.assign(P_, {
     for (const P of [x.me, x.foe]) P.nextSoul.t += k; },
   M02391: x => { if (!x.me.back.length || !x.me.back.every(l => x.card(l).n.includes('사막'))) return; const k = killLand(x, x.me, () => true, Math.ceil(hcards(x.me).length / 2)); if (!k) return; x.vanish(x.B.slice(0, k)); for (let i = 0; i < Math.ceil(k / 2); i++) give(x, '샌드스토커'); },
   M02396: x => { const m = x.magics(x.foe)[0]; if (m) x.add(x.A.slice(0, 2), { ap: m.lv }); else give(x, '창공'); },
-  M02397: x => { if (!x.only(d => d.aff === '클레제스츄악')) return; const a = x.A[0]; if (!a) return; const u = put(x, { ...a.card, k: x.S.uid++, made: true }, 'last'); if (u) x.status([u], '데스', 2); regenField(x, x.srcLv() + 1, 'last', false); },
+  M02397: x => { if (!x.only(d => d.aff === '클레제스츄악')) return; const a = x.A[0]; if (!a) return; const u = x.empty(x.me) > 0 ? x.clone(a, x.me, x.me.field.filter(Boolean).length) : null; if (u) x.status([u], '데스', 2); regenField(x, x.srcLv() + 1, 'last', false); },
   M02400: x => { if (!x.only(d => d.aff === '드루이드')) return; x.phys(x.B.slice(0, 2), x.A.length + 1); const id = nid(x, '드루이드바드', 'U'); for (const u of x.A.filter(u => u.lv <= 3)) { const n = swapU(x, u, id); if (n && n !== u) { setLv(n, 2); x.status([n], '상급강화', 3); } } },
   M02407: x => { const a = x.A[0]; if (!a || x.d(a).aff !== '네크로멘서' || x.handEmpty(x.me) < 1) return; const c = a.card, k = costOf(x, c), n = ms(x, c); c.costOv = { a: { ...k.a, 암흑: (k.a.암흑 || 0) + n }, t: k.t }; c.lvOv = a.lv; c.lvPerm = true; x.toHand([a]);
     for (let i = 0; i < n; i++) { const [u] = born(x, '스켈톤', 'empty'); if (!u) break; x.toFront(u); } },

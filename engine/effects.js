@@ -408,7 +408,8 @@ function CLONE_AT(P, at, card, S, H) {
   const F = P.field; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length) return null;
   const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null; return H.summon(P, card.id, i, { card });
 }
-export function resetTurn(u) { u.stCoin = null; u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.dmg = 0; }
+export const symFirst = L => (L.some(m => m.s.startsWith('symrm:')) ? [...L.filter(m => m.s.startsWith('symrm:')), ...L.filter(m => !m.s.startsWith('symrm:'))] : L);   // 다시 계산할 때는 기호가 이미 없는 것으로
+export function resetTurn(u) { u.stCoin = null; u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.mods = symFirst(u.mods); u.dmg = 0; }
 // 교체로 소각장에 넣은 원래 카드가 효과 안에서 다른 곳(핸드·덱·필드·백필드)으로도 옮겨졌으면 소각장 쪽을 뺌. 소각장에 두 번 들어간 것도 한 장으로
 export function settleSwaps(S) {
   const L = S.swapped; if (!L) return; S.swapped = null;
@@ -544,7 +545,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
       H.transform(u, from.card.id, { since: born0 }); const n = P.field[at]; if (!n || n === u) { if (inherit) u.item = it; return null; }
       if (n.item && !inherit && S.striking) P.grave.push(n.item);
       copyUnit(C0, n); n.card = { ...from.card, k: S.uid++, made: true }; n.item = null;
-      if (fi && inherit) { n.mods = n.mods.filter(m => m.src !== fi.id); if (n.gsk?.src === fi.id) n.gsk = null; }
+      if (fi && inherit) { n.mods = it ? n.mods.filter(m => m.src !== fi.id) : n.mods.map(m => (m.src !== fi.id ? m : { ...m, src: undefined, until: 'turn' })); if (n.gsk?.src === fi.id) n.gsk = null; }
       if (fi && !inherit) n.item = { ...fi, k: S.uid++, made: true };
       if (it && inherit) H.equip(n, it.id, { card: it, skipDoubleChain: true });
       synergy(S, null); return n;
@@ -563,7 +564,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 무속성 소울 수(무소울+NCS) = 레벨 - 유소울
     blank: u => Math.max(0, u.lv - soulsOf(c, u).a), colors: u => ({ ...fieldSoulBase(S, u).a }),
     // 필드 유닛과 핸드 카드 맞바꾸기(제자리), 두 유닛의 자리 맞바꾸기
-    tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = null; const v = H.summon(Q, h.id, at, { card: h }); P.hand[i] = u.card; if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
+    tradeHand: (u, P, h) => { const Q = S.players[u.owner], i = P.hand.indexOf(h), at = u.slot; if (i < 0 || !live(u)) return null; Q.field[at] = null; P.hand[i] = u.card; const v = H.summon(Q, h.id, at, { card: h }); if (u.item) Q.grave.push(u.item); H.ev({ e: 'toHand', p: P.i, id: u.card.id }); return S.players[u.owner].field[at]; },
     tradeField: (a, b) => { if (!live(a) || !live(b)) return; const [i, j, P, Q] = [a.slot, b.slot, a.owner, b.owner]; S.players[P].field[i] = b; S.players[Q].field[j] = a; a.slot = j; b.slot = i; a.owner = Q; b.owner = P; H.ev({ e: 'moved', p: P, slot: i, id: b.card.id }); synergy(S, null); },
     // 필드에서 뽑기(어디로 갈지는 부른 쪽이 정함)
     pull: u => { if (!live(u)) return null; const Q = S.players[u.owner]; Q.field[u.slot] = null; if (u.item) Q.grave.push(u.item); compactSide(Q.field); synergy(S, null); return u.card; },
@@ -604,6 +605,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     live, resetTurn: u => { resetTurn(u); synergy(S, null); }, takeOff: u => (u?.item ? unwear(u) : null), breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
+    itemUp: (u, g, conv) => { const it = u.item; if (!it) return; H.itemUp(u, g, conv); it.mag = { ...it.mag }; for (const [s, d] of Object.entries(g)) it.mag[s] = (it.mag[s] || 0) + d; it.magN ||= !!conv; },   // 장착한 아이템의 수치 크기를 늘림
     statusQuiet: (u, name, turns) => { if (!live(u)) return; const f = n => n.replace(/^(하급|중급|상급)/, ''); const g = n => ({ 중급: 2, 상급: 3 })[n.slice(0, 2)] || 1; if ((u.st || []).some(s => f(s.name) === f(name) && g(s.name) > g(name))) return; u.st = (u.st || []).filter(s => f(s.name) !== f(name)); u.st.push({ name, left: turns, src: ctx.src, n: 1, total: turns }); H.ev({ e: 'status', p: u.owner, slot: u.slot, name, turns }); },   // 발동 없이 걸기만
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
       if (muted(ctx.unit || ctx.self, ctx.unitSrc)) return;
@@ -768,7 +770,7 @@ function itemSkills(S, me, rows) {
     for (const k of keys) list.push({ id, f: code[k], trigger: ITEM_KEYS[k][0], phase: ITEM_KEYS[k][1] });
   };
   if (g?.by) take(CUSTOM[g.by]?.skill, g.by, 'atk');
-  if (iid && CUSTOM[iid] && !me.item?.noSkill) for (const side of ['atk', 'def']) {
+  if (iid && CUSTOM[iid] && !(me.item?.noSkill || me.skOff && me.skOff === me.item?.k)) for (const side of ['atk', 'def']) {
     const covered = g && g.src !== iid && (g.both || (g.atk ? 'atk' : 'def') === side);   // 다른 곳에서 얻은 기술이 우선
     if (!covered) take(CUSTOM[iid], iid, side);
   }
@@ -2231,7 +2233,7 @@ function buildRule(row) {
 export function skillRows(S, u, triggers) {
   if (u.sealed || u.st?.some(s=>s.name==='망각') || !S.effects) return [];
   const forbidden = u.noAbility && u.st?.some(s => s.name === '포비든소울');   // 12-24 사용자 확정: 포비든소울로 능력이 제거되면 카드 자신의 특수기술(커즈드밀 등)도 없음
-  let own = (forbidden ? [] : S.effects[u.skillCard || u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (!CUSTOM[u.item.id]?.noSkill && !u.item.noSkill ? (S.effects[u.item.id] || []) : []) : u.absorbed && !CUSTOM[u.absorbed]?.noSkill ? (S.effects[u.absorbed] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
+  let own = (forbidden ? [] : S.effects[u.skillCard || u.card.id] || []).filter(r => !(r[7] || '').includes('G')), it = u.item ? (!CUSTOM[u.item.id]?.noSkill && !(u.item.noSkill || u.skOff === u.item.k) ? (S.effects[u.item.id] || []) : []) : u.absorbed && !CUSTOM[u.absorbed]?.noSkill ? (S.effects[u.absorbed] || []) : [];   // 'G' = 섀도우로 받을 때만 생기는 기술 행
   const A = ['on_attack', 'on_kill'], D = ['on_defend', 'on_damaged', 'on_destroy'];
   if (u.item && u.absorbed && !CUSTOM[u.absorbed]?.noSkill) for (const side of [A, D]) if (!it.some(r => side.includes(r[0]))) it = [...it, ...(S.effects[u.absorbed] || []).filter(r => side.includes(r[0]))];   // 무기의영혼화로 흡수한 기술은 새 아이템을 껴도 남음
   // 효과로 부여된 기술(3-4 2차): 같은 쪽(공격/방어) 기술을 대신함 — 가장 나중에 얻은 기술이 이김(기본룰 ②)
@@ -2247,7 +2249,7 @@ export function skillRows(S, u, triggers) {
 }
 
 // 원작: 기술을 주는 아이템을 끼면 유닛의 공격·방어기술이 둘 다 아이템 것으로 바뀜(아이템에 없는 쪽은 '없음')
-export const itemSkill = u => u.item && !u.item.noSkill && !u.item.skillCard && !u.item.teach && !u.item.fire && !u.absorbed && !CUSTOM[u.item.id]?.noSkill && ITEM_SKILL[u.item.id] || null;
+export const itemSkill = u => u.item && !(u.item.noSkill || u.skOff === u.item.k) && !u.item.skillCard && !u.item.teach && !u.item.fire && !u.absorbed && !CUSTOM[u.item.id]?.noSkill && ITEM_SKILL[u.item.id] || null;
 // 유닛 카드 자신의 그 쪽(atk/def) 기술이 그대로인가: 봉쇄·망각·부여 기술·아이템 기술이면 false
 function ownSkill(S, u, side) {
   if (u.sealed || u.st?.some(s => s.name === '망각')) return false;
@@ -2332,9 +2334,9 @@ export function publicSkillNames(S,u) {
     }
     if(atk&&u.item?.fire)return '화염공격';
     if(u.item?.skillCard&&(S.effects?.[u.item.skillCard]||[]).some(r=>T.includes(r[0])))return named(u.item.skillCard);
-    if((!u.item?.noSkill&&!ownSkill(S,u,side))||u.absorbed){
+    if((!(u.item?.noSkill || u.skOff === u.item?.k)&&!ownSkill(S,u,side))||u.absorbed){
       const id=u.item?.id||u.absorbed, n=ITEM_SKILL[id]?.[atk?0:1];
-      if(n&&!u.item?.noSkill&&!CUSTOM[id]?.noSkill)return clean(n);
+      if(n&&!(u.item?.noSkill || u.skOff === u.item?.k)&&!CUSTOM[id]?.noSkill)return clean(n);
       const labels=itemSkNames(S,u),match=labels.find(k=>(skillLib(S).m[k]?.atk??(k in ATK))===atk);
       if(match)return clean(match);
       if(u.absorbed&&ITEM_SKILL[u.absorbed]?.[atk?0:1])return clean(ITEM_SKILL[u.absorbed][atk?0:1]);
@@ -3429,17 +3431,21 @@ function skillLib(S) {
 // "skill=봉인 공격기술", "skill=주엘박스 공격기술 추가", "skill=아바타카피(방어기술)", "skill=기선제압;type=방어기술" → 기술 이름만
 // 지금 가진 기술 이름('A/B'). 아이템을 껴서 생긴 기술도 특수기술로 셈(12-24 사용자 확정). 같은 쪽(공격·방어) 기술은 나중에 얻은 것이 이김: 부여 > 아이템 > 카드
 function itemSkNames(S, u) {
-  if (!u.item || u.item.noSkill) return [];
+  if (!u.item || (u.item.noSkill || u.skOff === u.item.k)) return [];
   return (S.effects[u.item.id] || []).filter(r => r[0] === 'passive' && !r[1] && r[2] === 'equipped_unit' && r[3] === 'grant_skill' && r[5] === 'while_equipped').flatMap(r => (r[4].match(/^skill=([가-힣A-Za-z\/]+)$/)?.[1] || '').split('/')).filter(n => n && n !== '만능능력');
 }
 export function skNow(S, u) {
-  const own = ((u.skillCard ? S.cards[u.skillCard] : S.cards[u.card.id])?.sk || '일반공격'), it = itemSkNames(S, u);
-  if (!it.length) return u.gsk?.name || own;
-  const atk = n => skillLib(S).m[n]?.atk ?? !(S.effects[u.item.id] || []).some(r => ['on_defend', 'on_damaged', 'on_destroy'].includes(r[0]));
-  const add = (L, N) => { const side = new Set(N.map(atk)); return [...L.filter(n => !side.has(atk(n))), ...N]; };
-  let L = add(own.split('/'), it);
-  if (u.gsk) { if (u.gsk.both) return u.gsk.name; L = add(it.filter(n => u.gsk.src !== u.item.id), [u.gsk.name]); }
-  L = [...new Set(L)].filter(n => n !== '일반공격' && n !== '일반방어'); return L.join('/') || '일반공격';
+  if (u.sealed || u.noAbility || u.st?.some(s => s.name === '망각')) return '일반공격';
+  const own = ((u.skillCard ? S.cards[u.skillCard] : S.cards[u.card.id])?.sk || '일반공격'), it = itemSkNames(S, u), I = itemSkill(u);
+  const atk = n => skillLib(S).m[n]?.atk ?? !(S.effects[u.item?.id] || []).some(r => ['on_defend', 'on_damaged', 'on_destroy'].includes(r[0]));
+  const plain = n => !n || n === '일반공격' || n === '일반방어' || n === '없음';
+  let a = '', d = ''; const put = L => { for (const n of L) if (!plain(n)) { if (L.length === 2 ? n === L[0] : atk(n)) a = n; else d = n; } };
+  put(own.split('/'));
+  if (I) [a, d] = I; else put(it);                                     // 아이템 기술은 공격·방어 칸을 둘 다 바꿈(원작)
+  const g = u.gsk;
+  if (g?.name) { const [p, q] = g.name.split('/'); if (g.both) { [a, d] = [p, q || '']; if (!q && !g.atk && !atk(p)) [a, d] = ['', p]; } else if (g.atk ?? atk(p)) { a = p; if (g.solo) d = ''; } else { d = p; if (g.solo) a = ''; } }
+  const xa = xSide(u, true), xd = xSide(u, false); if (xa) a = xa.name; if (xd && (!xa || xd.name !== xa.name)) d = xd.name;
+  return [...new Set([a, d])].filter(n => !plain(n)).join('/') || '일반공격';
 }
 const skillArg = v => {
   if(v==='skill=해당 방어기술;effect=일반방어와 동일')return '일반방어';

@@ -175,7 +175,7 @@ P.M01971 = x => { let n = x.A.filter(u => u.item).length + 1; for (const c of hu
 // 용의공포
 P.M02004 = {
   activated: x => { const d = x.hand(x.me).find(d => d.t === 'U' && d.race === '드래곤'); if (d) x.status(x.B.filter(u => u.lv <= d.lv), '피어', 2); },
-  statuses: { 피어: { on: x => { const u = x.self, b = u.base; u.mods.push({ s: 'ap', set: b.dp, until: 'turn', src: 'st' }, { s: 'dp', set: b.hp, until: 'turn', src: 'st' }, { s: 'hp', set: b.ap, until: 'turn', src: 'st' }); u.dmg = 0; } } },
+  statuses: { 피어: { on: x => { const u = x.self, b = { ap: x.st(u, 'ap'), dp: x.st(u, 'dp'), hp: x.st(u, 'hp') }; u.mods.push({ s: 'ap', set: b.dp, until: 'turn', src: 'st' }, { s: 'dp', set: b.hp, until: 'turn', src: 'st' }, { s: 'hp', set: b.ap, until: 'turn', src: 'st' }); u.dmg = 0; } } },
 };
 // 골렘조종
 P.M02015 = x => { const n = x.foe.soul.t, name = n === 0 ? '골렘' : n % 2 ? '콜로서스' : '스톤골렘'; x.status(spawned(x.foe, () => x.make(name, 'empty', 1, false, x.foe.i)), '속박', 1); };
@@ -793,7 +793,7 @@ P.M03499 = {
 // 마법의그림책
 const BOOK = '그림책';
 P.M03509 = {
-  activated: x => { const t = x.B[0]; if (!t || t.lv >= 6) return; for (const u of spawned(x.me, () => x.summonAt(t.card.id, 'next'))) { x.addT([u], { ap: 2, hp: 2 }, 'permanent'); pair(x, [u], BOOK); if (u.gsk?.name === BOOK) u.gsk.left = Infinity; } },
+  activated: x => { const t = x.B[0]; if (!t || t.lv >= 6) return; for (const u of spawned(x.me, () => x.clone(t, x.me, (x.mslot ?? -1) + 1))) { x.addT([u], { ap: 2, hp: 2 }, 'n_turns:1'); pair(x, [u], BOOK); if (u.gsk?.name === BOOK) u.gsk.left = Infinity; } },
   skills: { [BOOK]: {
     on_attack: x => { if (x.ap < 1) return; const c = hu(x, x.me).find(c => !c.gear); if (c) c.gear = 'I00716'; },
     on_destroy: x => { const c = hu(x, x.me).find(c => c.gear === 'I00716'), F = x.me.field, at = F.findLastIndex(Boolean) + 1; if (!c || at >= F.length) return; x.me.hand[x.me.hand.indexOf(c)] = null; x.summonAt(c.id, 'last', { card: c }); const u = F[at]; if (u?.kind === 'U') { u.acted = false; x.handExtras(u, c); } },
@@ -984,7 +984,7 @@ P.M01667 = { activated: x => { const a = x.A.find(u => x.d(u).aff === '조커');
 P.M00819 = x => { const i = x.me.hand.findIndex(c => c && x.card(c).t === 'I'), c = x.foe.hand[i], F = x.foe.field, at = F.findLastIndex(Boolean) + 1; if (i < 0 || !c || x.card(c).t !== 'U' || at >= F.length) return; const it = x.me.hand[i];
   x.me.hand[i] = null; x.foe.hand[i] = null; x.make(x.card(c).n, 'last', 1, false, x.foe.i, c.id); const u = F[at]; if (u?.kind === 'U') x.equip(u, it.id); };
 // 저주의저울질
-P.M00184 = x => { const a = x.A[0]; if (!a) return; const n = a.lv; for (const u of x.B) { const at = x.d(u).at; lvTurn(u, n); x.soulTurn(u, { a: at && at !== '무' && at !== '없음' ? { [at]: n } : {}, t: n }); } };
+P.M00184 = x => { const a = x.A[0]; if (!a) return; const n = a.lv; for (const u of x.B) { const at = x.d(u).at, c = at && at !== '무' && at !== '없음'; lvTurn(u, n); x.soulTurn(u, { a: c ? { [at]: n } : {}, t: n }); const k = x.up(u); if (!c && k > 0) { u.updBack ??= u.upd || 0; u.upd = (u.upd || 0) - k; } } };   // 무속성은 전부 NCS
 // 강남이교 ('주유-소교'·'손책-대교' 유닛은 카드 목록에 없음)
 P.M02679 = { activated: x => { const n = x.me.back.filter(c => x.card(c).n === '곤륜').length; if (!n) return; const t = x.B.find(u => u.lv <= n); if (t) x.status([t], '위축', 3); }, statuses: { 위축: P.M02792.statuses.위축 } };
 // 피버: 팡팡 상태

@@ -187,9 +187,9 @@ M.M01434 = x => {
   for(const u of [...x.A,...x.B]){
     const d=x.d(u);
     if(skip(d,u.lv))continue;
-    const up=x.up(u);
+    const up=x.up(u),col=x.colored(u);
     u.soulOv=cost(d,u.lv,up);
-    u.upd=(u.upd||0)+x.colored(u)-up;
+    u.upd=(u.upd||0)+col-up;
     delete u.soulBack;delete u.neutralAdd;
     u.upNcs=true;
   }
@@ -280,10 +280,10 @@ M.M01903 = x => {
 // 흉내내기
 M.M01995 = x => {
   const s = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (!s) return;
-  const sk = skillOfUnit(s), ap = x.st(s, 'ap'), coin = structuredClone(s.coin);
+  const sk = skillOfUnit(s), ap = x.st(s, 'ap'), cn = Math.max(0, ...KS.map(k => (s.coinEff || s.coin)[k]?.n || 0));
   for (const u of x.A.filter(u => u !== s && x.eq(u, '야수'))) {
     turnOnly(u); putSkill(u, sk); x.set([u], { ap });
-    u.coin = Object.fromEntries(KS.map(k => [k, coin[k] ? { ...(u.coin[k] || coin[k]), n: coin[k].n } : null]));
+    x.coinTurn([u], o => (o && cn ? { ...o, n: cn } : null));   // 자기 코인 모양에 가장 많은 코인 수(원작)
   }
 };
 // 영혼태우기
@@ -551,8 +551,7 @@ M.M03495 = witch(x => {
 });
 // 멱살잡이
 M.M03506 = x => {
-  const u = x.B.find(v => x.len(v) === 4); if (u) x.summonAt(u.card.id, 'last');
-  if (!x.empty(x.me)) return;   // 복사로 자리가 차면 뒤 효과도 없음(원작)
+    if (!x.empty(x.me)) return;   // 복사로 자리가 차면 뒤 효과도 없음(원작)
   const n = [...units(x.me).map(x.d), ...HC(x.me).map(c => cd(x, c)).filter(d => d.t !== 'M')].filter(d => x.nlen(d) === 4).length;
   if (n < 4) return;
   const pick = rnd(x, 3), id = pick === 1 ? token(x, 'T_DARNAX', { n: '다르낙스', at: '빛', lv: 3, st: '7 / 0 / 2', coin: '-C1 / 0 / +3C1', sym: 1, cost: { a: { 빛: 2 }, t: 3 } })
@@ -644,9 +643,9 @@ M.M03813 = { activated: M.M03813, statuses: { 중급연합: { on: x => { const k
 
 // ---------- 인첸트 ----------
 M.E00069 = { on: x => {
-  const u = x.su; if (!u) return; const low = u.lv <= 3, n = mutate(x, u, 1);
+  const u = x.su; if (!u) return; const u0 = u.card, low = u.lv <= 3, n = mutate(x, u, 1);
   if (!low || !n || !x.live(n)) return;
-  const P = x.side, i = emptyHand(P); if (i < 0) return; P.field[n.slot] = null; if (n.item) P.grave.push(n.item); x.setHand(P, i, n.card);
+  const P = x.side, i = emptyHand(P); if (i < 0) return; P.field[n.slot] = null; if (n.item) P.grave.push(n.item); x.setHand(P, i, u0);   // 돌아온 것은 원래 카드
 } };
 M.E00210 = { on: x => { const m = x.side.field[x.slot], h = ht(x, x.foe, 'M')[0]; if (m?.kind === 'M' && h && x.srcCard) x.srcCard.nameOv = cd(x, h).n; } };
 // 데이트현장
@@ -672,7 +671,7 @@ const moveEnch = (x, toSide, slot) => {
 const movedNow = x => x.entry()?.movedTurn === x.S.turn;
 M.E00413 = { statuses: { 속박: bind }, on: x => {
   if (movedNow(x)) return; const u = x.su, keep = x.entry()?.keep || 0, to = 1 - x.side.i;
-  if (u && u.lv <= keep && moveSide(x, u, to, 'front')) { x.status([u], '속박', 1); return; }
+  if (u && u.lv <= keep) { if (x.S.players[to].field.every(Boolean)) { x.status([u], '속박', 1); return; } if (moveSide(x, u, to, 'front')) { x.status([u], '속박', 1); return; } }
   moveEnch(x, to, 0);
 } };
 M.E00415 = { on: x => {

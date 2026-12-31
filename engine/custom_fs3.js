@@ -58,7 +58,7 @@ P.M03281 = { statuses: { 화염: blaze } };
 P.M03816 = { statuses: { 화염: blaze } };
 
 // 마법의그림책: "6레벨 미만인 적 필드 유닛 1" = 조건에 맞는 첫 유닛. AP/HP+2는 영구 표기가 없어 그 턴만
-P.M03509 = { activated: x => { const t = x.B.find(u => u.lv < 6); if (!t) return; for (const u of spawned(x.me, () => x.summonAt(t.card.id, 'next'))) { x.add([u], { ap: 2, hp: 2 }); x.grantOwn([u], '그림책', true, Infinity); if (u.gsk?.name === '그림책') u.gsk.both = true; } } };
+P.M03509 = { activated: x => { const t = x.B.find(u => u.lv < 6); if (!t) return; for (const u of spawned(x.me, () => x.clone(t, x.me, (x.mslot ?? -1) + 1))) { x.add([u], { ap: 2, hp: 2 }); x.grantOwn([u], '그림책', true, Infinity); if (u.gsk?.name === '그림책') u.gsk.both = true; } } };
 
 // 스피릿링크: "파괴"(▲·★ HP는 파괴되지 않음, 파괴 못 하면 재생성 없음)
 const LINK = '스피릿링크';

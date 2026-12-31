@@ -64,7 +64,7 @@ M.E00477 = { on: x => {
 M.E00680 = { on: x => {   // 원작: 적 첫 유닛의 '능력 계열'에 맞는 봉쇄(공격)+압도(방어) 기술 한 쌍
   const u = x.su, f = x.B[0]; if (!u || !f || !x.eq(u, '야수')) return;
   const [a, d] = x.eq(f, '장비') ? ['무기봉쇄', '장비압도'] : x.eq(f, '마법') ? ['주문봉쇄', '주문압도'] : x.eq(f, '야수') ? ['야수조련', '야수압도'] : []; if (!a) return;
-  x.grant([u], a, 'permanent'); x.addOwn([u], d);
+  x.grant([u], a, 'permanent'); if (u.gsk) u.gsk.add = true; x.addOwn([u], d); for (const s of u.xsk || []) if (s.name === d) s.add = true;
 } };
 
 // ---------- 마법 ----------

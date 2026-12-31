@@ -6,7 +6,7 @@ import { KEEP_ITEM } from './data/keep-item.js';
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
-import { frail, symOf, baseSym, productionKinds } from './effects.js';
+import { frail, symOf, baseSym, symFirst, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
          giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
@@ -224,9 +224,11 @@ function handExtras(S, u, card) {
 // 지금 능력치. 순서: 기본값 → 전투 전 변화(아이템·마법) → 코인(턴당 한 번 판정한 u.flips) → 전투 중 기술로 생긴 변화(post)
 // (특수기술은 코인을 던진 뒤 적용 — 기본룰 ⑤). 변화 목록 mods: {s, d|set, until, post}
 export function stat(u, k, flips = u.flips) {
-  let v = u.base[k]; const bs = baseSym(u, k);
-  const step = m => { if (m.s === k && !m.force) v = applySym(bs, v, m.set != null ? m.set : v + m.d); };
-  for (const m of u.mods) if (!m.post) step(m);
+  let v = u.base[k]; const bs = baseSym(u, k), s0 = bs ? '' : u.sym[k] || u.synSym?.[k] || '';
+  let was = s0 && u.mods.some(m => m.s === 'symrm:' + k && m.syms.includes(s0)) ? s0 : '';   // 기호가 지워지기 전에 막힌 증감은 그 턴엔 되살아나지 않음(원작)
+  const step = m => { if (m.s === k && !m.force) v = applySym(was || bs, v, m.set != null ? m.set : v + m.d); };
+  for (const m of u.mods) { if (was && m.s === 'symrm:' + k && m.syms.includes(was)) was = ''; if (!m.post) step(m); }
+  was = '';
   if (flips) v = applySym(bs, v, coinDelta(v, (u.coinEff || u.coin)[k], flips));
   for (const m of u.mods) if (m.post) step(m);
   if (k === 'hp') v -= u.dmg;
@@ -632,6 +634,7 @@ function fireMagic(S, P, m) {
 }
 // 효과 실행기에 넘기는 도구
 const hooks = S => ({ ev: e => ev(S, e), destroy: (P, u, why, by) => destroy(S, P, u, why, by), stat: (u, k) => stat(u, k),
+  itemUp: (u, g, c) => itemUp(u, g, c),
   summon: (P, id, slot, o) => fxSummon(S, P, id, slot, o), transform: (u, id, o) => fxTransform(S, u, id, o), equip: (u, id, o) => fxEquip(S, u, id, o), handExtras: (u, card) => handExtras(S, u, card), canEquip: (u, cd) => equipAll(S,u)||canEquip(C(S,u.card),cd) });
 // Attack-triggered equipment is selected at the original skill timing but
 // installed only after the hit and destruction checks. The old equipment stays
@@ -674,7 +677,7 @@ export function fxTransform(S, u, id, o = {}) {
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
   const it = u.item, keep = it && (S.castM ? KEEP_ITEM.has(S.castM.card.id) : !!S.striking);   // 전투 중 기술로 교체되면 아이템을 이어받음(원작)
-  if (it && !keep) P.grave.push(it);
+  if (it && !keep) swapGrave(S, P).push(it);
   n.acted = u.acted;
   P.field[u.slot] = n;
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
@@ -706,6 +709,8 @@ function fxEquip(S, u, id, o = {}) {
   const rate = u.rate;
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
   const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
+  if (o.mag) u.item.mag = { ...o.mag };
+  if (o.noStat) u.item.noStat = true;
   cardTextItem(S, u, rate); ownRate(u, u.item, rate);
   itemAdjust(u);
 }
@@ -719,11 +724,18 @@ function cardTextItem(S, u, rate) {
   for (const kv of row[4].split(';')) { const [s, v] = kv.split('='); u.mods.push({ s, d: Number(v), until: 'equip', src: it.id }); }
 }
 function itemAdjust(u) {
+  magItem(u);
   const it = u.item; if (!it || !(it.flip || it.coinPlus)) return;
   for (let k = 0; k < (+it.flip || 0); k++) u.mods = u.mods.map(m => { if (m.src !== it.id) return m; if (m.set != null) { const { set, ...r } = m; return { ...r, d: set }; } if (m.d < 0) { const { d, ...r } = m; return { ...r, set: -d }; } return m; });
   if (it.coinPlus) { it.rateOwn = 0; for (const k of ['ap', 'dp', 'hp']) u.mods.push({ s: 'coin_' + k, d: 1, until: 'equip', src: it.id }); }
 }
 function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => t.ik === u.item.k && t.name === s.name)) u.xsk = [...(u.xsk || []), { ...s, ik: u.item.k }]; if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
+// 아이템 수치의 크기만 늘림(원작): 없는 칸은 그대로, '-'는 더 줄고 '='는 값이 커짐
+function magItem(u) { if (u.item?.noStat) u.mods = u.mods.filter(m => !(m.src === u.item.id && m.until === 'equip')); if (u.item?.mag) itemUp(u, u.item.mag, u.item.magN); }
+// conv: 수치가 없던 칸도 +로 바뀌어 늘어남
+export function itemUp(u, g, conv) { const it = u.item, mine = m => m.src === it.id && m.until === 'equip', had = new Set(u.mods.filter(m => mine(m) && (m.set != null || m.d)).map(m => m.s));
+  u.mods = u.mods.map(m => { const d = mine(m) ? g[m.s] : 0; return !d ? m : m.set != null ? { ...m, set: m.set + d } : m.d ? { ...m, d: m.d + Math.sign(m.d) * d } : m; });
+  if (conv) for (const [s, d] of Object.entries(g)) if (d && !had.has(s)) u.mods.push({ s, d, until: 'equip', src: it.id }); }
 // 동시 발동: 낮은 레벨 먼저, 같으면 공격 쪽 먼저
 function fireBoth(S, A, x, D, y) {
   const list = [[A, x], [D, y]];
@@ -931,12 +943,13 @@ function soulCost(S) {
       if (u.updBack != null) { u.upd = u.updBack; delete u.updBack; }   // 그 턴만 바뀐 유지비
       if (u.sealed === 'turn') delete u.sealed;                     // 그 턴만 기술 봉쇄
       for (const m of u.mods) if (m.until === 'turns') m.turns--;
-      u.mods = u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0));
+      u.mods = symFirst(u.mods.filter(m => (m.until !== 'turn' || m.fresh) && !(m.until === 'turns' && m.turns <= 0)));
       delete u.eqOv;                                                // 3-36: 그 턴만 바뀐 능력
       if (u.eqPerm) u.eqOv = [...u.eqPerm];                        // 영구 장비변경(황금과권력)
       if (u.coinBack) { u.coin = u.coinBack; delete u.coinBack; }   // 3-90: 그 턴만 바뀐 코인
       if (u.symBack) { u.sym = u.symBack; delete u.symBack; }
       if (u.baseBack) { u.base = u.baseBack; delete u.baseBack; }
+      delete u.skOff;
       if (u.skillBack) { restoreSkill(u, u.skillBack); delete u.skillBack; }   // 그 턴만 바뀐 특수능력
       if (u.card.swapBack) { const w = u.card.swapBack; u.base = { ...w.body.base }; u.sym = { ...w.body.sym }; restoreSkill(u, w); restoreSwapCard(u.card); }
       if (u.soulBack) { u.soulOv = u.soulBack.v; delete u.soulBack; }   // 3-90: 그 턴만 바뀐 소울 구성

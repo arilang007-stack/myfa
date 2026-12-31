@@ -97,10 +97,10 @@ Z.E00145 = { on: x => {
 Z.E00152 = { on: x => { const u = x.su; if (u?.kills) for (const h of hands(x, x.me)) if (!h.hkills) h.hkills = u.kills; } };
 Z.E00194 = { on: x => {
   const u = x.su, h = hands(x, x.foe)[0]; if (!u || !h) return;
-  const mine = x.handCoin(h), its = u.coin;
+  const mine = x.handCoin(h), its = u.coinEff || u.coin;
   h.hcoin = Object.fromEntries(K3.map(k => [k, its[k] ? { ...its[k] } : null]));
   u.coin = Object.fromEntries(K3.map(k => [k, mine[k] ? { ...mine[k] } : null]));
-  resync(x);
+  u.stCoin = null; resync(x);
 } };
 Z.E00245 = { on: x => {
   const u = x.su; if (!u || !['노블', '프리스트'].includes(x.d(u).aff)) return;

@@ -239,7 +239,7 @@ const CARDS = {
   M02941: x => { const a = x.A[0], e = x.B[0]; if (!a) return; const al = a.lv, el = e?.lv; const L = !e ? [a] : al < el ? [a] : al > el ? [e] : [a, e]; x.kill(L);
     if (L.includes(a) && !x.live(a)) addGrave(x, x.me, '마녀', al * 4);
     if (e && L.includes(e) && !x.live(e)) cut(x, x.foe, d => d.t === 'U', el * 4); },
-  M02946: x => { if (!x.B.some(u => u.st?.length)) return; const bug = x.only(d => d.race === '버그'), L = bug ? x.B : x.B.slice(0, -1);
+  M02946: x => { if (!x.B.some(u => u.st?.length)) return; const bug = x.A.length > 0 && x.A.every(u => x.d(u).race === '버그'), L = bug ? x.B : x.B.slice(0, -1);
     for (const u of L) { u.st = []; } resync(x); x.status(L, '스턴', 3);
     if (bug && slot1(x)) x.setHand(x.me, 0, newHandCard(x, '포이즌레인', 'M')); },
   M02951: x => { const e = x.B.find(u => x.colored(u) >= 4); if (e) { x.kill([e]); return; } const t = hi(x.B); if (!t) return;

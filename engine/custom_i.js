@@ -43,7 +43,6 @@ const symNow = (u, k) => { for (let i = u.mods.length - 1; i >= 0; i--) if (u.mo
 function unsym(u, syms, perm, keys = S3) {
   for (const k of keys) {
     u.mods = u.mods.filter(m => !(m.s === 'sym:' + k && syms.includes(m.sym)));
-    if (perm && syms.includes(u.sym?.[k])) u.sym = { ...u.sym, [k]: '' };
     u.mods.push({ s: 'symrm:' + k, syms, until: perm ? 'perm' : 'turn' });
   }
 }
@@ -287,7 +286,7 @@ Object.assign(P_, {
   M02406: x => { let s = 0; for (const u of x.A) { const v = hasSk(x, u, '강한흡혈') ? 3 : hasSk(x, u, '흡혈확산') ? 2 : hasSk(x, u, '흡혈공격') ? 1 : 0; if (v) { x.add([u], { ap: v, hp: v }); s += 2 * v; } } if (s) x.pool(x.B, s, ['dp', 'hp']); },
   M02410: x => { const a = x.A[0]; if (!a || x.d(a).at !== '불' || !x.eq(a, '야수')) return; a.kills = (a.kills || 0) + 1; x.status([a], '광폭화', 2); x.status([a], '데스', 2); },
   M02414: x => { const [a, b] = x.A; if (!a || !b || x.d(a).at !== '숲' || x.d(b).at !== '숲') return; x.status([a, b], '상급생명회복', 3);
-    if (x.me.hand[0] || x.ncsCast() || !x.back(x.me, '로페즌의숲') || !x.src) return; x.dropLands(x.me, L => x.card(L).n === '로페즌의숲', 1); x.setHand(x.me, 0, x.cardAt(x.src.id, x.srcLv() + 1)); },
+    if (x.me.hand[0] || x.ncsCast() || !x.back(x.me, '로페츤의숲') || !x.src) return; x.dropLands(x.me, L => x.card(L).n === '로페츤의숲', 1); x.setHand(x.me, 0, x.cardAt(x.src.id, x.srcLv() + 1)); },
   M02416: x => { const L = attr(x, '숲').slice(0, 2); x.add(L, { ap: x.back(x.me, '요정의숲'), hp: x.back(x.me, '요정의도시') }); },
   M02422: x => { if (x.A.length !== 2 || !x.A.every(u => x.d(u).at === '대지' && x.eq(u, '장비'))) return; const n = sum(x.A, u => u.lv), e = x.B.find(u => u.lv < n); if (e) insertAt(x, e, x.me.i, x.A[0].slot + 1); },
   M02423: x => { const v = x.handEmpty(x.me), e = x.B.find(u => x.colored(u) === v); if (!e) return; const n = x.len(e); x.vanish([e]); x.add(x.A.slice(0, 1), { ap: n }); x.add(U(x, x.foe).slice(-1), { ap: n, hp: n }); },

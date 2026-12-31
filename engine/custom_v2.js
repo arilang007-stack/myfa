@@ -152,11 +152,11 @@ M.M03536 = x => { const L = x.A.filter(u => x.d(u).race === '섀도우' || x.d(u
   const g = x.A.filter(u => x.d(u).aff === '그레미어').length, s = x.A.filter(u => x.d(u).race === '섀도우').length, T = {}; for (const u of x.A) for (const [k, v] of [['a', x.d(u).aff], ['r', x.d(u).race]]) if (v && v !== '없음') T[k + v] = (T[k + v] || 0) + 1;
   const best = (n, p, me) => n > 0 && Object.entries(T).every(([k, v]) => k[0] !== p || k === p + me || v < n);   // 원작: 소속끼리·종족끼리 견줘 혼자 가장 많을 때
   if (!best(g, 'a', '그레미어') && !best(s, 'r', '섀도우')) return;
-  const B = x.B; x.add(B, { ap: -2, hp: -2 }); if (L.filter(x.live).length >= 2 && B.filter(u => !x.live(u)).length <= 1 && x.A[0]) x.addOwn([x.A[0]], '증오확산'); };
+  const B = x.B, dead = B.filter(u => x.st(u, 'hp') <= 2 && !['★', '▲'].includes(x.symOf(u, 'hp'))).length; x.add(B, { ap: -2, hp: -2 }); if (dead < 2 && x.A[0]) { x.addOwn([x.A[0]], '증오확산'); for (const s of x.A[0].xsk || []) if (s.name === '증오확산') s.add = true; } };
 M.M03536 = { activated: M.M03536, skills: { 증오확산: { on_defend: x => { const t = x.other; if (!t) return; const nx = x.S.players[t.owner].field.find((v, i) => i > t.slot && v?.kind === 'U' && !v.acted); x.add([t, nx].filter(Boolean), { ap: -1, dp: -1, hp: -1 }); } } } };
 M.M03642 = {
   activated: x => { const has = n => x.A.some(u => x.d(u).n === n) || hu(x, x.me).some(c => cd(x, c).n === n); if (!has('철갑룡') && !has('포식자')) return;
-    const n = x.A.length; if (n) x.add(x.A, { ap: n, hp: n }); const u = x.A.find(v => x.d(v).n === '포식자'); if (!u) return; x.breakItem(u); x.equip(u, 'I01131'); if (u.item) x.addOwn([u], '블러드밤'); },
+    const n = x.A.length; if (n) x.add(x.A, { ap: n, hp: n }); const u = x.A.find(v => x.d(v).n === '포식자'); if (!u || u.item) return; x.equip(u, 'I01131'); if (u.item) x.addOwn([u], '블러드밤'); },
   skills: { 블러드밤: { on_destroy: x => { if (!x.self.item || x.self.item.id !== 'I01131') return; const c = HC(x.me)[0]; if (c) toGraveHand(x.me, c); if (x.killer) x.kill([x.killer]); } } },
 };
 M.M03802 = x => { const isL = c => cd(x, c).t === 'L', n = x.me.back.length + x.me.grave.filter(isL).length;

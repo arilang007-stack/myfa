@@ -3810,7 +3810,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   put(S,0,'U',0);act(S,{t:'ready'});put(S,1,'U',0);put(S,1,'V',1);
   const P=S.players[0],Q=S.players[1],x=Q.field[0],y=Q.field[1],H={stat,ev:e=>S.log.push(e),transform:(u,id)=>Q.field[u.slot]={...u,card:card(id)}};
   const fire=id=>runEffects(S,H,id,0,['activated'],{src:id});
-  y.acted=true;fire(ids[0]);eq('119 좌우 대칭과 행동 유지',[Q.field[4]===x,Q.field[3]===y,y.acted],[true,true,true]);
+  y.acted=true;fire(ids[0]);eq('119 좌우 대칭과 행동 유지',[Q.field[1]===x,Q.field[0]===y,y.acted],[true,true,true]);
   fire(ids[4]);eq('119 첫 야수 레벨 이하 AP★0',[stat(x,'ap'),symOf(x,'ap'),symOf(y,'ap')],[0,'★','']);
   fire(ids[1]);eq('119 무소울4 이상 교체',[Q.field[3].card.id,Q.field[4]===x],['APO',true]);
   P.hand=[card('I'),null,null,null,null,null];Q.hand=[card('A2'),card('I'),null,null,null,null];fire(ids[2]);eq('119 핸드 수 불일치 불발',Q.hand[0].id,'A2');
@@ -4090,7 +4090,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   fire(ids[0]);eq('136 같은 이름길이 첫 적 장착',[x.item?.id,y.item?.id],['IT0',undefined]);
   fire(ids[1]);eq('136 자이언트 공격턴 곤봉',u.item.id,'IT1');S.attacker=1;fire(ids[1]);eq('136 방어턴 벨트',u.item.id,'IT2');
   fire(ids[2]);eq('136 샌드 지정 장착',u.item.id,'IT3');
-  fire(ids[3]);eq('136 암흑 레벨2 건틀렛 데스3',[u.item.id,u.st?.find(s=>s.name==='데스')?.total],['IT4',3]);u.lv=4;fire(ids[3]);eq('136 레벨4 윙아머',u.item.id,'IT5');u.lv=5;fire(ids[3]);eq('136 레벨5 오닉스',u.item.id,'IT6');
+  fire(ids[3]);eq('136 암흑 아이템 있으면 그대로(원작)',u.item.id,'IT3');u.item=null;fire(ids[3]);eq('136 암흑 레벨2 건틀렛 데스3',[u.item.id,u.st?.find(s=>s.name==='데스')?.total],['I00255',3]);u.lv=4;u.item=null;fire(ids[3]);eq('136 레벨4 윙아머',u.item.id,'I00588');u.lv=5;u.item=null;fire(ids[3]);eq('136 레벨5 오닉스',u.item.id,'I01067');
   fire(ids[4],m);eq('136 마법은 미장착 첫 적 저주과',y.item?.id,'IT7');fire(ids[4]);eq('136 유닛은 미장착 첫 아군 저주과',v.item?.id,'IT7');
   eq('136 지원 카드',ids.map(id=>real[id].every(r=>supported(r,'E')===true)),Array(5).fill(true));
 }
@@ -4391,7 +4391,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
  const S=setup();S.cards={...cards,...T};S.effects=real;initCards(S.cards,real);
  put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'V',0);const P=S.players[0],Q=S.players[1],u=P.field[0],H={stat,ev:e=>S.log.push(e)};
  P.grave=[];Q.hand=[card('U'),null,card('V'),null,null,null];
- runEffects(S,H,ids[0],0,['on_enchant'],{slotUnit:u});eq('156 슬롯 복사',P.grave.map(h=>h.id),['U']);
+ runEffects(S,H,ids[0],0,['on_enchant'],{slotUnit:u,slot:0});eq('156 슬롯 복사',P.grave.map(h=>h.id),['U']);
  runEffects(S,H,ids[2],0,['activated']);eq('156 적 핸드와 필드 복사',P.grave.map(h=>h.id),['U','U','V','V']);
  P.hand=[card('V'),null,null,null,null,null];runEffects(S,H,ids[3],0,['activated']);eq('156 소각장 아래 복사',P.grave[0].id,'V');
  const n=P.grave.length;runEffects(S,H,ids[1],0,['activated']);eq('156 필드 수 생성',P.grave.length-n,3);

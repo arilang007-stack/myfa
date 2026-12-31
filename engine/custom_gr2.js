@@ -81,7 +81,9 @@ M.M01514 = act(x => { if (!x.pureSoul('불') || !x.A.length) return;
   x.kill(x.magics(x.me).filter(m => m.card.id === 'M01514' && m.lv >= 3));
   const d = Math.floor(n / 3), s = x.me.soul, k = Math.min(d, s.a.불 || 0);
   s.a.불 = (s.a.불 || 0) - k; s.t = Math.max(0, s.t - k);
-  if (x.live(top)) top.lv = Math.max(0, top.lv - d);
+  if (x.live(top)) {   // 자기 속성 유소울부터 줄고 모자라면 무소울(그 턴만)
+    const c = x.colors(top), at = x.d(top).at, w = Math.min(d, c[at] || 0), r = Math.min(d - w, x.up(top)); top.lvBack ??= top.lv; top.soulBack = top.soulBack || { v: top.soulOv }; top.updBack ??= top.upd || 0;
+    if (w) c[at] -= w; top.lv = Math.max(0, top.lv - w - r); top.soulOv = { a: c, t: top.lv }; const up1 = x.up(top); if (r && up1) top.upd = (top.upd || 0) - r; }
   magicNext(x, x.cardAt('M01514', 2), true); });
 
 M.M01855 = act(x => { const D = u => x.d(u).race === '데몬'; let n = Math.ceil(x.A.filter(D).length / 2);
@@ -229,13 +231,14 @@ function fail(x) {
 const GEMS = { 토파즈: ['free', 'common'], 사파이어: ['uncommon'], 에메랄드: ['rare'], 루비: ['special'], 다이아몬드: ['event'], 탄자나이트: ['epic', 'secret'] };
 M.M03254 = act(x => { const ok = d => d.aff === '브로커' || d.aff === '콜렉터'; if (!x.A.length || !x.A.every(u => ok(x.d(u)))) return;
   const sp = u => { const n = u.item && cd(x, u.item).n; return !!n && (/SP$/i.test(n) || n in GEMS); };
-  x.add(x.B.filter(u => u.item), { ap: -5, hp: -5 }); x.add(x.A.filter(sp), { ap: 5, hp: 5 });
+  const had = x.B.filter(u => u.item), own = x.A.filter(sp);
   const num = c => (/^[LUIME]\d{5}$/.test(c?.id) ? 'LUIME'.indexOf(c.id[0]) * 100000 + +c.id.slice(1) : 0); let took = false;
   for (const u of x.B.filter(v => !v.item)) { if (!x.live(u)) continue;
     const n = x.hands(x.me).length + num(u.card) + x.foe.field.reduce((t, v) => t + (v && v.kind !== 'X' ? num(v.card) : 0), 0), name = Object.keys(GEMS)[n % 6], id = x.idOf(name, 'I'); x.equip(u, id); const it = u.item;
     if (!it || took || !G(u, ...GEMS[name]) || !x.handEmpty(x.me)) continue; took = true;   // 보석은 정해진 식, 데려오는 것은 한 장만(원작)
     const c = u.card, cost = c.costOv || cd(x, c).cost || { t: u.lv };
-    x.foe.field[u.slot] = null; c.gear = id; c.affOv = '브로커'; c.costOv = { a: {}, t: cost.t }; x.addHand(x.me, c); x.toBack([]); } });
+    x.foe.field[u.slot] = null; c.gear = id; c.affOv = '브로커'; c.costOv = { a: {}, t: cost.t }; x.addHand(x.me, c); x.toBack([]); }
+  x.add(had, { ap: -5, hp: -5 }); x.add(own, { ap: 5, hp: 5 }); });   // 죽는 유닛도 보석 계산에는 들어감
 
 M.M03256 = act(x => { if (!x.A.length) return; const c = x.me.hand[0];
   if (c && cd(x, c).t === 'M' && cd(x, c).race === '골렘' && G(c, 'special')) { x.setHand(x.me, 0, newCard(x, x.idOf('골렘의심장', 'I'))); const m = x.magics(x.foe)[0]; if (m) x.kill([m]); return; }
