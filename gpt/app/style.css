@@ -917,7 +917,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   border-bottom:1px solid #436077;background:#0b1726f5;box-shadow:none;z-index:auto
 }
 /* Approved symmetric scoreboard: five equal columns per player. The Fold
-   camera falls between LIFE and soul; no opponent-only offset or blank column. */
+   camera falls between soul and LP; no opponent-only offset or blank column. */
 #battle[data-layout=b] .player-summary{
   grid-row:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   grid-template-rows:66% 34%;align-items:stretch;gap:0;
@@ -948,9 +948,9 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   background:none;border:0;border-radius:0;padding:0;line-height:1;min-width:0;
   margin-block:clamp(2px,.75svh,8px);border-right:1px solid #415a70
 }
-#battle[data-layout=b] .player-summary .metric[data-stat=life]{grid-column:1;grid-row:1}
-#battle[data-layout=b] .player-summary .metric[data-stat=soul]{grid-column:2;grid-row:1;--value:#7bf3dc}
-#battle[data-layout=b] .player-summary .metric[data-stat=lp]{grid-column:3;grid-row:1;--value:#ffd27e}
+#battle[data-layout=b] .player-summary .metric[data-stat=life]{grid-column:3;grid-row:1}
+#battle[data-layout=b] .player-summary .metric[data-stat=soul]{grid-column:1;grid-row:1;--value:#7bf3dc}
+#battle[data-layout=b] .player-summary .metric[data-stat=lp]{grid-column:2;grid-row:1;--value:#ffd27e}
 #battle[data-layout=b] .player-summary .metric[data-stat=deck]{grid-column:4;grid-row:1;border-right:0}
 #battle[data-layout=b] .player-summary .metric span{
   font-size:var(--hud-label);line-height:1.05;color:var(--value,#bdcbdb);white-space:nowrap
