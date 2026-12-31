@@ -476,7 +476,12 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Inline clash between the two battlefields, no modal, backdrop or page lock. */
 #battle #combat-replay{grid-column:1;grid-row:auto;--anim-fast:1;width:100%;max-height:none;min-width:0;overflow:visible;padding:5px 4px;background:transparent;border:0;border-radius:0;position:relative;z-index:4;scroll-margin-block:95px 70px;text-align:center}
 #battle #combat-replay[data-speed="2"]{--anim-fast:.5}
-#battle[data-replaying="1"] [data-replay-source]{opacity:.22}
+#battle[data-replaying="1"] [data-replay-source],
+#battle[data-replaying="1"] .field-slot:has(>[data-replay-source])>.attached-item{visibility:hidden}
+#battle[data-replaying="1"] .field-slot>.replay-vacant{
+  position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;
+  display:grid;place-items:center;pointer-events:none;
+}
 #battle[data-replaying="1"] .turn-dock{visibility:hidden}
 #combat-replay .replay-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:4px 6px;border-block:1px solid #557282;background:#172633}
 #combat-replay .replay-message{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
