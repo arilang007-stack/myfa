@@ -1668,3 +1668,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle .field-slot>.enchant-slot-hidden{display:flex;align-items:center;justify-content:center;gap:.35em;color:#b5c6de}
 #battle .field-slot>.enchant-slot-hidden .hidden-label{font-size:clamp(8px,1.05vw,16px);white-space:nowrap}
 #battle .field-slot>.enchant-slot-hidden .hidden-symbol{font-size:clamp(15px,2.6vw,36px)}
+
+/* Neutral soul shares the public total; reserve space for all eight soul types. */
+.soul[data-soul="무"]{--orb:#b0c3d7}
+#battle[data-layout=b] .player-summary .souls[data-count="8"]{gap:1px}
+#battle[data-layout=b] .player-summary .souls[data-count="8"] .soul{font-size:calc(var(--hud-chip) * .86)}
