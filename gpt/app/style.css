@@ -1528,3 +1528,105 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Keep the enlarged cards inside short landscape viewports as well. */
 @media(max-height:500px){#battle[data-replaying] #combat-replay{--duel-card:min(22vw,14svh,140px)}}
 @media(max-height:430px){#battle[data-replaying] #combat-replay{--duel-card:min(22vw,13svh,130px)}}
+
+/* Approved original elemental spell VFX. No legacy spell sprite, no card-face
+   flash: the animated silhouettes and particles stay around the public card. */
+.elemental-fx{
+  --element-duration:1800ms;--ink:#b9e8ff;--hot:#fff;--deep:#577ebf;
+  --orbit-width:min(28svh,240px);--orbit-height:min(31svh,260px);
+  pointer-events:none
+}
+#combat-replay #replay-effects:has(>.elemental-fx){overflow:visible}
+#battle[data-replaying] #combat-replay .elemental-fx{
+  --orbit-width:calc(var(--duel-card) * 1.72);
+  --orbit-height:calc(var(--duel-card) * 1.66)
+}
+#battle[data-replaying] #combat-replay .elemental-fx[data-paired=true]{
+  --orbit-width:min(calc(var(--duel-card) * 1.65),calc(var(--duel-card) + var(--duel-gap) * .92))
+}
+#battle .field-slot>.slot-enchant-fx.elemental-fx{
+  --orbit-width:115%;--orbit-height:106%
+}
+.element-orbit{
+  position:absolute;left:var(--focus);top:47%;width:var(--orbit-width);height:var(--orbit-height);
+  transform:translate(-50%,-50%);pointer-events:none;
+  animation:element-appear var(--element-duration) ease-in-out both
+}
+.slot-enchant-fx .element-orbit{top:50%}
+.element-ring{
+  position:absolute;inset:3%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 15%,var(--deep) 22%,var(--ink) 35%,var(--hot) 42%,transparent 54% 64%,var(--ink) 77%,var(--hot) 83%,transparent 95%);
+  mask:radial-gradient(ellipse closest-side,transparent 89%,#000 94%,#000 98%,transparent 100%);
+  filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 7px var(--deep));
+  animation:element-revolve var(--element-duration) ease-out both
+}
+.element-ring.ring-1{inset:8% -1%;animation-name:element-counter;opacity:.8}
+.element-ring.ring-2{inset:-1% 8%;animation-name:element-revolve;opacity:.45}
+.element-particle{
+  position:absolute;left:var(--x);top:var(--y);width:calc(5px * var(--size));height:calc(5px * var(--size));
+  background:var(--hot);border-radius:50%;box-shadow:0 0 5px var(--ink),0 0 10px var(--deep);
+  animation:element-particle var(--element-duration) ease-out both;
+  animation-delay:calc(var(--element-duration) * var(--phase) * .07)
+}
+.elemental-fx[data-element=fire]{--ink:#ff8e26;--hot:#fff1a7;--deep:#e7440d}
+[data-element=fire] .element-ring{mask:radial-gradient(ellipse closest-side,transparent 83%,#000 91%,#000 97%,transparent 100%);animation-name:element-flame}
+[data-element=fire] .ring-1{inset:12% -3%;animation-name:element-counter}
+[data-element=fire] .element-particle{height:calc(9px * var(--size));border-radius:90% 10% 70% 30%;animation-name:element-ember}
+.elemental-fx[data-element=water]{--ink:#38cfff;--hot:#e8fcff;--deep:#1275db}
+[data-element=water] .element-ring{mask:radial-gradient(ellipse closest-side,transparent 84%,#000 89%,transparent 93%,#000 96%,transparent 100%);animation-name:element-wave}
+[data-element=water] .ring-1{animation-name:element-wave-back}
+[data-element=water] .element-particle{width:calc(7px * var(--size));height:calc(7px * var(--size));background:radial-gradient(circle at 28% 25%,#fff 4%,#4bdcff 19%,#043b7266 55%,#84e7ff 85%,transparent 95%);box-shadow:0 0 4px #3ddfff}
+.elemental-fx[data-element=forest]{--ink:#9df45a;--hot:#e6ffc0;--deep:#207b46}
+[data-element=forest] .element-ring{mask:radial-gradient(ellipse closest-side,transparent 93%,#000 96%,transparent 100%)}
+[data-element=forest] .element-particle{width:calc(13px * var(--size));height:calc(8px * var(--size));border-radius:85% 0 85% 0;background:linear-gradient(135deg,#d6ff8a,#45a94b 52%,#1b5833);animation-name:element-leaf}
+.elemental-fx[data-element=earth]{--ink:#f7b65d;--hot:#ffe0a2;--deep:#a96435}
+[data-element=earth] .element-ring{inset:auto -2% 0;height:29%;mask:radial-gradient(ellipse closest-side,transparent 88%,#000 95%,transparent 100%);animation-name:element-ground}
+[data-element=earth] .ring-1{inset:auto 6% 3%;height:23%;animation-name:element-ground}
+[data-element=earth] .ring-2{display:none}
+[data-element=earth] .element-particle{width:calc(15px * var(--size));height:calc(18px * var(--size));border-radius:0;clip-path:polygon(36% 0,82% 15%,100% 59%,65% 100%,13% 76%,0 31%);background:conic-gradient(from 22deg at 45% 44%,#ffd5a3,#8b5733 35%,#432b1c 65%,#b68152 83%,#ffd5a3);animation-name:element-rock}
+.elemental-fx[data-element=metal]{--ink:#c6e6ff;--hot:#fff;--deep:#7a9eb5}
+[data-element=metal] .element-ring{background:repeating-conic-gradient(from 24deg,transparent 0 17deg,#94b9d7 18deg,#fff 25deg,#557687 31deg,transparent 33deg 60deg);mask:radial-gradient(ellipse closest-side,transparent 87%,#000 93%,#000 98%,transparent 100%)}
+[data-element=metal] .ring-1{inset:10% 5%;mask:radial-gradient(ellipse closest-side,transparent 94%,#000 97%,transparent 100%)}
+[data-element=metal] .element-particle{width:calc(12px * var(--size));height:calc(4px * var(--size));border-radius:0;background:linear-gradient(140deg,#fff,#688ca9 60%,#e6f5ff);animation-name:element-metal}
+.elemental-fx[data-element=light]{--ink:#ffd66e;--hot:#fff6c6;--deep:#a87a24}
+[data-element=light] .element-ring{background:none;mask:none;border:1px solid #ffe3a8;box-shadow:0 0 8px #ffc76a77,inset 0 0 5px #ffdf9166;animation-name:element-light}
+[data-element=light] .ring-1{inset:8%;border-color:#8dceff88;box-shadow:0 0 5px #68baff66}
+[data-element=light] .ring-2{display:none}
+[data-element=light] .element-particle{width:calc(14px * var(--size));height:calc(14px * var(--size));border-radius:0;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:#fff0b5;filter:drop-shadow(0 0 6px #ffd34a);animation-name:element-star}
+.elemental-fx[data-element=dark]{--ink:#ae67ff;--hot:#e8c7ff;--deep:#49206e}
+[data-element=dark] .element-ring{background:conic-gradient(from 20deg,transparent 0 13%,#19092c 19%,#6e2796 32%,#b96af9 43%,transparent 55% 70%,#211036 75%,#ad52f0 88%,transparent 100%);mask:radial-gradient(ellipse closest-side,transparent 77%,#000 87%,#000 94%,transparent 100%);animation-name:element-smoke}
+[data-element=dark] .ring-1{animation-name:element-counter;opacity:.72}
+[data-element=dark] .element-particle{background:#e1b2ff;animation-name:element-void}
+.elemental-fx[data-element=neutral]{--ink:#bddaff;--hot:#fff;--deep:#7b9bcf}
+[data-element=neutral] .element-ring{background:none;mask:none;border:1px solid #c5ddff9e;box-shadow:0 0 3px #b3d8ff;animation-name:element-pearl}
+[data-element=neutral] .ring-1{inset:12% -2%;animation-name:element-pearl-back}
+[data-element=neutral] .ring-2{display:none}
+[data-element=neutral] .element-particle{width:calc(8px * var(--size));height:calc(8px * var(--size));background:radial-gradient(circle at 25% 20%,white,#d5e1f6 25%,#718aaf 72%,#c9e5ff);animation-name:element-star}
+@keyframes element-appear{0%{opacity:0;scale:.84}18%,68%{opacity:1;scale:1}100%{opacity:0;scale:1.035}}
+@keyframes element-revolve{from{transform:rotate(-24deg) skewY(-7deg)}to{transform:rotate(24deg) skewY(7deg)}}
+@keyframes element-counter{from{transform:rotate(27deg) skewY(12deg)}to{transform:rotate(-29deg) skewY(-12deg)}}
+@keyframes element-flame{from{transform:rotate(-26deg) skewY(14deg) scale(.9)}45%{transform:rotate(3deg) skewY(-12deg) scale(1.05)}to{transform:rotate(35deg) skewY(4deg) scale(1.04)}}
+@keyframes element-wave{from{transform:rotate(-25deg) skewY(-12deg)}50%{transform:rotate(6deg) skewY(12deg)}to{transform:rotate(28deg) skewY(-6deg)}}
+@keyframes element-wave-back{from{transform:rotate(20deg) skewY(13deg)}to{transform:rotate(-32deg) skewY(-9deg)}}
+@keyframes element-ground{from{transform:scale(.7);opacity:0}27%,70%{opacity:1}to{transform:scale(1.06);opacity:0}}
+@keyframes element-smoke{from{transform:rotate(-20deg) skewY(10deg) scale(1.1)}to{transform:rotate(35deg) skewY(-6deg) scale(.94)}}
+@keyframes element-light{from{transform:scale(.82);opacity:.4}35%,70%{opacity:1}to{transform:scale(1.05);opacity:.7}}
+@keyframes element-pearl{from{transform:rotate(-22deg) skewY(8deg)}to{transform:rotate(18deg) skewY(-8deg)}}
+@keyframes element-pearl-back{from{transform:rotate(25deg) skewY(-10deg)}to{transform:rotate(-20deg) skewY(10deg)}}
+@keyframes element-particle{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%,58%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4)}}
+@keyframes element-ember{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}24%,60%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 20px)) rotate(36deg) scale(.3)}}
+@keyframes element-leaf{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) scale(.4)}25%,60%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(calc(var(--angle) + 100deg))}}
+@keyframes element-rock{from{opacity:0;transform:translate(-50%,12px) rotate(var(--angle)) scale(.6)}25%,64%{opacity:1}to{opacity:0;transform:translate(-50%,-18px) rotate(calc(var(--angle) + 45deg))}}
+@keyframes element-metal{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) scale(.5)}24%,70%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(calc(var(--angle) + 45deg))}}
+@keyframes element-star{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}32%,65%{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@keyframes element-void{from{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.8)}30%,65%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(.25)}}
+/* Do not stack the persistent sparkle on top of the activation. Once the
+   temporary layer is removed, the existing white-only slot glow resumes. */
+#battle .field-slot:has(>.elemental-fx[data-slot-effect])::before,
+#battle .field-slot:has(>.elemental-fx[data-slot-effect])::after{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  #battle .field-slot>.slot-enchant-fx.elemental-fx{border:0;box-shadow:none;inset:-8%}
+  .element-orbit,.element-ring,.element-particle{animation:none!important}
+  .element-orbit{opacity:.85}
+  .element-ring.ring-2,.element-particle{display:none}
+}
