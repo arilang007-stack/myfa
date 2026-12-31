@@ -43,3 +43,18 @@ export function handSoulSummary(S,hand){
     return label?[(i+1)+'번 '+S.cards[c.id].n+' · '+label]:[];
   }).join('  /  ');
 }
+
+
+// Preserve the DB's three ordered item modifiers (AP / DP / HP) and the
+// complete trailing ability/coin/status description. Never infer missing stats.
+export function itemEffectParts(raw=''){
+  const text=String(raw||'').trim();
+  const m=text.match(/^\s*([=+\-−★▲▼＊*]?\d+)(?:\s*\/\s*|\s+)([=+\-−★▲▼＊*]?\d+)(?:\s*\/\s*|\s+)([=+\-−★▲▼＊*]?\d+)(?=\s|[.]|$)([\s\S]*)$/);
+  if(!m)return {stats:'',extra:text};
+  return {stats:m.slice(1,4).join(' / '),extra:m[4].trim().replace(/^\.\s*/,'')};
+}
+export function cardEffectLabel(type,raw=''){
+  if(type!=='I')return raw;
+  const {stats,extra}=itemEffectParts(raw);
+  return [stats,extra].filter(Boolean).join(' ');
+}

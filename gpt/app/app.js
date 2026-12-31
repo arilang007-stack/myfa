@@ -8,7 +8,7 @@ import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrain
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
-import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
+import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-impact106';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
@@ -492,7 +492,7 @@ function nativeFrameGeometry(pixels){
   };
   return edge(31,37)>edge(15,20)*1.08?'classic':'modern';
 }
-function nativeFrameInk(pixels,box,classic){
+function nativeFrameInk(pixels,box,classic,type){
   const lum=(r,g,b)=>.2126*r+.7152*g+.0722*b;
   const values=[];
   // Right side of the actual title band: most pixels are its printed texture.
@@ -501,7 +501,7 @@ function nativeFrameInk(pixels,box,classic){
       const i=(y*285+x)*4;values.push(lum(pixels[i],pixels[i+1],pixels[i+2]));
     }
   values.sort((a,b)=>a-b);
-  return classic&&values[Math.floor(values.length/2)]>127?'dark':'light';
+  return (classic||type==='I')&&values[Math.floor(values.length/2)]>127?'dark':'light';
 }
 function nativeTitleBox(geometry,type){
   return geometry==='classic'?{x:38,y:3,w:223,h:25}:
@@ -515,7 +515,7 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
     for(const [k,v] of Object.entries(info.vars))face.style?.setProperty(k,v);
     face.dataset.nativeTitle=info.printed?'true':'custom';
     // Dynamic names still use the actual same-size native strip and fitted text.
-    if(!info.printed)fitText(heading,1.5,info.geometry==='classic'?7.5:9,title,info.box.w/285*100-3);
+    if(!info.printed)fitText(heading,1.5,info.geometry==='classic'?(type==='I'?8.2:7.5):9,title,info.box.w/285*100-3);
   };
   if(nativeFrameCache.has(cacheKey)){apply(nativeFrameCache.get(cacheKey));return;}
   const sample=()=>{
@@ -526,8 +526,10 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
       ctx.drawImage(picture,0,0,285,405);
       const all=ctx.getImageData(0,0,285,405).data;
       const geometry=nativeFrameGeometry(all),classic=geometry==='classic';
-      const box=nativeTitleBox(geometry,type),ink=nativeFrameInk(all,box,classic);
-      const printed=!!printedName&&title===printedName;
+      const box=nativeTitleBox(geometry,type),ink=nativeFrameInk(all,box,classic,type);
+      // Items often have very thin or near-background printed glyphs. Refit
+      // the actual DB name on their own native strip instead of hiding it.
+      const printed=type!=='I'&&!!printedName&&title===printedName;
       const label=document.createElement('canvas');label.width=box.w;label.height=box.h;
       const out=label.getContext('2d',{willReadFrequently:true});if(!out)return;
       if(printed){
@@ -554,7 +556,8 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
       }else{
         // Changed/generated names cannot reuse the baked title. Sample the
         // real printed strip above the glyphs instead of a foreign atlas.
-        out.drawImage(src,box.x,box.y,box.w,Math.min(5,box.h),0,0,box.w,box.h);
+        if(type==='I')out.drawImage(src,box.x+box.w-15,box.y+2,10,box.h-4,0,0,box.w,box.h);
+        else out.drawImage(src,box.x,box.y,box.w,Math.min(5,box.h),0,0,box.w,box.h);
       }
       const vars={
         '--native-name':"url("+label.toDataURL()+")",
@@ -580,6 +583,26 @@ function nativeFramePresentation(face,picture,heading,artId,title,printedName,ty
           vars['--terrain-shadow']=dark?'none':'0 1px 1px #0009';
           vars['--terrain-shade']=dark?'#dcae5533':'#121b2228';
         }
+      }
+      if(type==='I'){
+        // The classic item has one inset panel. Modern items use a coloured
+        // modifier strip above a separate description panel. Sample each from
+        // its own texture; never overlay the unit atlas or the right icon.
+        const texture=(x,y,w,h,key)=>{
+          const sample=document.createElement('canvas');sample.width=200;sample.height=36;
+          const sc=sample.getContext('2d',{willReadFrequently:true});if(!sc)return;
+          const center=((y+Math.floor(h/2))*285+x+Math.floor(w/2))*4;
+          sc.fillStyle='rgb('+all[center]+','+all[center+1]+','+all[center+2]+')';sc.fillRect(0,0,200,36);
+          sc.filter='blur(2px)';sc.drawImage(src,x,y,w,h,0,0,200,36);sc.filter='none';
+          const pixels=sc.getImageData(0,0,200,36).data,lums=[];
+          for(let i=0;i<pixels.length;i+=20)if(pixels[i+3]>200)lums.push(.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2]);
+          lums.sort((a,b)=>a-b);const dark=lums[Math.floor(lums.length/2)]>125;
+          vars['--item-'+key+'-texture']='url('+sample.toDataURL()+')';
+          vars['--item-'+key+'-ink']=dark?'#35240f':'#fff9ed';
+          vars['--item-'+key+'-shadow']=dark?'0 0 1px #f8e3ac':'0 1px 2px #151515,0 0 2px #151515';
+        };
+        texture(classic?34:28,385,classic?196:202,6,'panel');
+        if(!classic)texture(205,272,24,13,'stats');
       }
       const info={geometry,ink,printed,box,vars};
       if(nativeFrameCache.size>=512)nativeFrameCache.delete(nativeFrameCache.keys().next().value);
@@ -642,6 +665,20 @@ function effectFaceText(content){
   effect.title=content;effect.setAttribute('aria-label',content);
   effect.style?.setProperty('--effect-fit',effectFontSize(content)+'cqw');
   measureFit(effect,'--effect-fit',2,7.5,true);
+  return effect;
+}
+function itemEffectFace(raw){
+  const {stats,extra}=itemEffectParts(raw);
+  const effect=mk('span','frame-effect frame-item-effect');
+  effect.title=cardEffectLabel('I',raw)||'효과는 상세 보기';effect.setAttribute('aria-label',effect.title);
+  if(stats){
+    const row=mk('span','frame-item-stats',stats);fitText(row,3,8.8,stats,66);put(effect,row);
+  }else effect.dataset.noStats='true';
+  if(extra||!stats){
+    const more=mk('span','frame-item-extra',extra||'효과는 상세 보기');
+    more.style?.setProperty('--effect-fit',effectFontSize(extra)+'cqw');
+    measureFit(more,'--effect-fit',2,7.5,true);put(effect,more);
+  }
   return effect;
 }
 function statParts(v,printed){
@@ -743,6 +780,8 @@ function simpleFace(c,view,marks,note='',replay=false){
       summary.style?.setProperty('--terrain-fit',effectFontSize(lines.join('\n'))+'cqw');
       measureFit(summary,'--terrain-fit',2,7.2,true);put(face,summary);
     }
+  }else if(d.t==='I'){
+    put(face,itemEffectFace(cardEffectText[c.id]||''));
   }else{
     put(face,mk('span','frame-lower effect-panel'),effectFaceText(cardEffectText[c.id]||'효과는 상세 보기'));
   }
@@ -785,7 +824,7 @@ function appendAttachmentInfo(list,c,ref,meta,condition){
   const body=mk('div','attachment-body'),art=costFace(c,'attachment-art');put(body,art);
   const text=mk('div','attachment-text');
   if(condition)put(text,mk('p','state-info-condition',condition));
-  if(cardEffectText[c.id])put(text,mk('p','state-info-effect',cardEffectText[c.id]));
+  if(cardEffectText[c.id])put(text,mk('p','state-info-effect',cardEffectLabel(d.t,cardEffectText[c.id])));
   for(const line of cardNoteLines(d,cardNotes[c.id]))put(text,mk('p','state-info-condition',line));
   // The source picture itself is the full-detail entry. No extra button in the approved popup.
   const detail=btn('',()=>{closeStateInfo();openDetail(ref);},'attachment-art-button');
@@ -890,7 +929,7 @@ function openDetail(ref) {
     if(change)put(info,mk('span','hand-cost-badge expanded',change));
     if(ench)put(info,mk('p','enchant-live','남은 '+ench.keep+'턴 · 유지비 '+ench.up+(ench.ok===false?' · 유지비 미납':'')));
     const box=mk('div','detail-text');
-    if(cardEffectText[c.id]){put(box,mk('h3','detail-note-heading','효과'),mk('p','detail-effect',cardEffectText[c.id]));}
+    if(cardEffectText[c.id]){put(box,mk('h3','detail-note-heading','효과'),mk('p','detail-effect',cardEffectLabel(d.t,cardEffectText[c.id])));}
     const lines=cardNoteLines(d,cardNotes[c.id]);
     if(lines.length){
       put(box,mk('h3','detail-note-heading','부가설명'));
