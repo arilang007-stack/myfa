@@ -243,7 +243,11 @@ Object.assign(P_, {
   E00038: { on: x => { const e = below(x).at(-1); if (e) x.dmg(x.me.field.slice(0, 2).filter(u => u && u.kind === 'U'), Math.min(9, e.keep), ['dp', 'hp']); } },
   E00039: { on: x => { const u = x.su; if (u && x.d(u).at === '대지') become(x, u, u.lv <= 2 ? '샌드필러' : '샌드비스트'); } },
   E00041: { on: x => { const m = mg(x); if (!m) return; const c = hcards(x.me).find(c => isT(x, c, 'U') && x.card(c).at === '빛' && x.nlen(x.card(c)) === nl(x, m)); if (c && putW(x, c, 'next')) x.me.hand[x.me.hand.indexOf(c)] = null; } },
-  E00042: { on: x => { const m = mg(x); if (!m) return; const i = handI(x.me, c => isT(x, c, 'U') && lvOf(x, c) <= m.lv); if (i < 0) return; const h = x.me.hand[i], side = m.owner; x.side.field[x.slot] = null; const u = put(x, h, 'empty', false, side); if (!u) { x.side.field[x.slot] = m; return; } relocate(x, u, side, x.slot); x.me.hand[i] = m.card; } },
+  // 핸드 앞에서부터 칸의 카드 레벨 이하 유닛이 나올 때마다 차례로 맞바꿈(원작): 마지막에 바꾼 유닛이 칸에 남음
+  E00042: { on: x => { const m = mg(x); if (!m) return; const H = x.me.hand, I = []; let lv = m.lv;
+    H.forEach((c, i) => { if (c && isT(x, c, 'U') && lvOf(x, c) <= lv) { I.push(i); lv = lvOf(x, c); } }); if (!I.length) return;
+    const h = H[I.at(-1)], side = m.owner; x.side.field[x.slot] = null; const u = put(x, h, 'empty', false, side); if (!u) { x.side.field[x.slot] = m; return; } relocate(x, u, side, x.slot);
+    for (let k = I.length - 1; k > 0; k--) H[I[k]] = H[I[k - 1]]; H[I[0]] = m.card; } },
   E00047: { on: x => { const o = sc(x); if (!o || freeHand(x.foe) < 1) return; if (o.lv > hcards(x.foe).filter(c => isT(x, c, 'I')).length) return; const t = costOf(x, o.card).t; x.side.field[x.slot] = null; if (o.item) x.S.players[o.owner].grave.push(o.item); x.addHand(x.foe, { ...o.card, costOv: { a: { 금속: t }, t } }); } },
   E00053: { on: x => { const u = x.su; if (!u || !u.item) return; const n = become(x, u, '불의거인석상'); if (n) x.equip(n, nid(x, '악마의석상', 'I')); } },
   E00055: { on: x => { const e = below(x).at(-1); if (!e || eName(x, e) === '표류하는빙붕') return; const k = e.keep; pullE(x, e); if (!x.addHand(x.me, e.card)) x.S.players[e.owner].grave.push(e.card); soulPlus(x.me, '물', k); } },
@@ -407,7 +411,7 @@ Object.assign(P_, {
   E00294: { on: x => { const u = x.su; if (!u) return; const p = x.B.find(v => v !== u && x.d(v).aff === '파이레트'); if (!p || u.lv <= p.lv) return; x.equip(u, nid(x, '병속의배', 'I')); const c = hcards(x.me).find(c => isT(x, c, 'U') && lvOf(x, c) >= u.lv); if (c) gear(x, c, '병속의배'); } },
   E00295: { on: x => { const u = x.su; if (!u || !x.eq(u, '야수')) return; x.grant([u], '은폐공격'); x.add([u], { dp: x.foe.field.filter(Boolean).length, hp: freeHand(x.me) }); } },
   E00296: { on: x => { const u = x.su; if (!u) return; x.add(x.B.filter(v => v !== u).slice(0, 1), { hp: yc(x, u) }); moveField(x, u, x.me.i, 'last'); } },
-  E00297: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '이레제') return; const n = (u.coin || {}).ap?.n || 0; if (n) x.status([u], '하급강화', n); const v = putW(x, mk(x, u.card.id), 'next'); if (v) { give1(x, [v], '일반공격'); if (n) x.status([v], '하급강화', n); } } },   // 복사본도 강화를 가진 채로 나옴(원작)
+  E00297: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '이레제') return; const n = (u.coin || {}).ap?.n || 0; const was = n ? u.st?.find(s => /^(하급|중급|상급)강화$/.test(s.name)) : null, w = was && { n: was.name, t: was.left }; if (n) x.status([u], '하급강화', n); const v = putW(x, mk(x, u.card.id), 'next'); if (v) { give1(x, [v], '일반공격'); if (n) x.status([v], w ? w.n : '하급강화', w ? w.t : n); } } },   // 이미 강화가 있었으면 복사본은 그 강화를 가짐(원작)   // 복사본도 강화를 가진 채로 나옴(원작)
   E00300: { on: x => { const m = mg(x); if (!m || m.lv < keep(x)) return; stunU(x, [m]); sm(x, '샌드트랩', 'empty', Math.floor(m.lv / 2), { side: x.foe.i }); } },
   E00302: { on: x => { const u = x.su; if (!u) return; stunU(x, [u]); const n = x.len(u); if (n === 6) return; const v = x.foe.field[n - 1]; if (v && v !== u) stunU(x, [v]); } },
   E00303: { on: x => { const o = sc(x); if (!o || lastMove(x)) return; moveField(x, o, x.me.i, 'last', true); moveSelf(x, x.side, x.slot + 1); } },
@@ -430,7 +434,8 @@ Object.assign(P_, {
   E00323: { on: x => { const u = x.su; if (!u || x.d(u).at !== '숲' || !x.eq(u, '장비')) return; const L = sm(x, '카타레즈', 'next', Math.floor(x.coins(u) / 2)); if (L.length) neutralNext(x.me, -L.length); } },
   E00324: { on: x => { const u = x.su; if (!u) return; const n = x.back(x.foe, '꽃밭'); if (u.lv <= n) { x.hp(x.A.slice(0, 2), n); const L = x.foe.back.find(l => x.card(l).n !== '꽃밭'); if (L) turn(x, L, nid(x, '꽃밭', 'L')); } else { const L = x.foe.back.find(l => x.card(l).n === '꽃밭'); if (L) turn(x, L, nid(x, '넝쿨숲', 'L')); } } },
   E00325: { on: x => { const u = x.su; if (!u || x.d(u).at !== '금속') return; const a = x.st(u, 'ap'), h = x.st(u, 'hp'); x.add(x.B.filter(v => v !== u && v.lv === u.lv), { ap: -a, hp: -h }); } },
-  E00326: { on: x => { const u = x.su; if (!u || !u.st?.length) return; let n = clearSt(u).length; for (const v of [...x.A, ...x.B]) { if (n <= 0) break; if (v === u || !v.st?.length) continue; const drop = v.st.slice(0, n); n -= drop.length; clearSt(v, s => !drop.includes(s)); } } },
+  // 슬롯 유닛에서 지운 상태 수 = 양쪽 필드에서 각각 앞에서부터 상태를 전부 지울 유닛 수(원작)
+  E00326: { on: x => { const u = x.su; if (!u || !u.st?.length) return; const n = clearSt(u).length; for (const L of [x.A, x.B]) for (const v of L.filter(v => v !== u && v.st?.length).slice(0, n)) clearSt(v); } },
   E00327: { on: x => { const u = x.su, v = x.foe.field[0]; if (u && x.d(u).at === '대지' && x.eq(u, '장비') && v && v.kind === 'U' && v !== u) stunU(x, [v]); } },
   E00328: { on: x => { const m = mg(x); if (!m) return; const n = [...x.A, ...x.B].filter(v => x.d(v).aff === '샌드').length, lv = m.lv; if (lv > n || !killOne(x, m)) return; for (let i = 0; i < Math.ceil(lv / 2); i++) x.newLand(x.me, '모래언덕'); } },
   E00330: { on: x => { const u = x.su; if (!u) return; for (const v of x.A.slice(0, nc(x, u))) { const a = x.st(v, 'ap'), d = x.st(v, 'dp'), h = x.st(v, 'hp'); if (a === h || d === h) continue; x.add([v], { ap: -Math.abs(a - h), dp: -Math.abs(d - h) }); x.symbol([v], 'ap=▼'); x.symbol([v], 'dp=▼'); } } },

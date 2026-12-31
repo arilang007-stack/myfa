@@ -254,7 +254,7 @@ const CARDS = {
     const n = fieldOf(x.me).filter(u => x.d(u).n === '터틀리아').length; if (n) x.make('아이스실드', 'next', n); },
   M02966: x => { const a = hi(x.A); if (!a) return; if (x.d(a).race === '자이언트') x.status([a], '행동불능', 1); else x.kill([a]);
     const f = x.B[0], b = x.B.length > 1 ? x.B.at(-1) : null; if (f) x.morphTo(f, x.idOf('풍화', 'M')); if (b) x.morphTo(b, x.idOf('공중낙석', 'M')); },
-  M02969: x => { const m = x.magics(x.me).find(c => x.card(c.card).n !== '고귀한생명'); if (!m) return; const e = x.B.find(u => u.lv >= m.lv); if (!e) return; x.kill([e]); x.morphTo(m, x.idOf('홀리레인', 'M')); },
+  M02969: x => { const m = x.magics(x.me).find(c => x.card(c.card).n !== '고귀한생명'); if (!m) return; const e = x.B.find(u => u.lv >= m.lv); if (e) x.kill([e]); x.morphTo(m, x.idOf('홀리레인', 'M')); },   // 맞는 적이 없어도 마법은 바뀜(원작)
   M02971: x => { const a = x.A.find(u => x.d(u).race === '아바타'); if (!a || !x.me.back.some(l => prodNeu(x.card(l)) === 1)) return; x.kill([a]);
     for (let i = x.me.back.length - 1; i >= 0; i--) if (prodNeu(x.card(x.me.back[i])) === 1) { x.me.back[i].id = x.idOf('파라다이스', 'L'); break; } resync(x); },
   M03008: x => { const a = x.A.at(-1), e = x.B[0]; if (!a || !e) return; const n = Math.abs(a.lv - e.lv); if (n) mod(x, x.B.slice(0, 2), { ap: -n, hp: -n });

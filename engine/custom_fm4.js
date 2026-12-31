@@ -88,7 +88,7 @@ FIX.M03215 = x => {
   const g = d => d.race === '골렘', hu = P => P.hand.filter(c => c && x.card(c).t === 'U'), H = hu(x.me).filter(c => g(x.card(c))), F = x.A.filter(u => g(x.d(u))); if (!H.length && !F.length) return;
   for (const c of H) c.hm = [...(c.hm || []), { s: 'dp', d: -1, perm: true }]; x.add(F, { dp: -1 }); let n = H.length + F.length;
   const syms = ['★', '▲'];
-  for (const u of x.B) { if (n <= 0) break; u.mods = u.mods.filter(m => !(K3.some(k => m.s === 'sym:' + k) && syms.includes(m.sym))); u.sym = { ...u.sym }; for (const k of K3) { if (syms.includes(u.sym[k])) u.sym[k] = ''; u.mods.push({ s: 'symrm:' + k, syms, until: 'perm' }); } x.grant([u], '일반공격'); n--; }
+  for (const u of x.B) { if (n <= 0) break; u.mods = u.mods.filter(m => !(K3.some(k => m.s === 'sym:' + k) && syms.includes(m.sym))); for (const k of K3) u.mods.push({ s: 'symrm:' + k, syms, until: 'perm' }); x.grant([u], '일반공격'); n--; }
   for (const c of hu(x.foe)) { if (n <= 0) break; const st = String(x.card(c).st).split('/'); c.hsym = Object.fromEntries(K3.map((k, i) => [k, (c.hsym?.[k] ?? st[i]?.trim()[0]) === '▼' ? '▼' : ''])); c.gsk = { name: '일반공격', rows: [], atk: true, left: Infinity, src: null }; n--; }
 };
 // M03217·M03218: 마법 '레벨'은 필드 위 현재 레벨

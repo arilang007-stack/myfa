@@ -1048,7 +1048,7 @@ AFTER.M02268 = (x, old) => {
   const a = x.A.find(u => x.d(u).at === '물' && x.eq(u, '야수')); if (!a || !x.handEmpty(x.me)) return; const lv = a.lv, nep = x.d(a).n === '넵튠', w = (a.soulOv || a.card.costOv || cd(x, a.card).cost)?.a?.물 || 0, c = a.card; old(x);
   if (!nep && x.me.hand.includes(c)) { const n = Math.floor((lv + 1) / 2); c.lvOv = n; c.lvPerm = true; c.costOv = { a: { 물: n }, t: n }; }   // 레벨의 절반(올림)만큼 물 유소울로 바뀜(원작)
 };
-AFTER.M03069 = (x, old) => { if (x.turn % 2 === 0) return old(x); const L = x.A.filter(u => SK3.every(k => !u.coin[k] || u.coin[k].op === '+')); for (const u of L) { const n = maxC(u); if (n) x.add([u], { ap: n }); } for (const u of L) coinAll(x, u, 1); };
+AFTER.M03069 = (x, old) => { if (x.turn % 2 === 0) return old(x); const L = x.A.filter(u => SK3.every(k => !u.coin[k] || u.coin[k].op === '+')); for (const u of L) { const n = Math.max(0, ...SK3.map(k => u.coin[k]?.per ? x.coinN(u, k) : 0));   /* 상급강화로 늘어난 코인도 셈(원작) */ if (n) x.add([u], { ap: n }); } for (const u of L) coinAll(x, u, 1); };
 AFTER.M03261 = (x, old) => { if (room(x, x.me)) old(x); };
 P.M03282 = x => {
   const h = x.hands(x.me)[0], a = x.A.find(u => x.d(u).aff === '레인져'); if (!h || !a) return; const i = Math.max(0, lvH(x, h) - 1); if (i >= 5) return; const t = x.foe.field[i], v = x.st(a, 'ap'); if (t?.kind === 'U' && v) x.dmg([t], v, ['dp', 'hp']);

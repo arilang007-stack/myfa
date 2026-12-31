@@ -427,7 +427,7 @@ Object.assign(P_, {
   M02695: x => { const v = Math.floor(x.mu(x.me) / 2), e = x.B.find(u => u.lv <= v); if (e) moveLast(x, e, x.me.i, true); x.me.soul.t -= x.mu(x.me); },
   M02696: x => { if (x.pureSoul('불')) x.hp1(x.B, u => 3 * S3.filter(k => symNow(u, k)).length); },
   M02699: x => { if (!x.pureSoul('물')) return; x.grant(x.B.filter(u => !S3.some(k => symNow(u, k))), '일반공격');
-    for (const u of x.B) for (const k of S3) { const s = symNow(u, k); if (s === '★' || s === '▲') { unsym(u, [s], true, [k]); if (s === '▲') u.sym = { ...u.sym, [k]: '▼' }; } } },
+    for (const u of x.B) for (const k of S3) { const s = symNow(u, k); if (s === '★' || s === '▲') { const v = x.st(u, k); unsym(u, [s], true, [k]); if (s === '▲') u.sym = { ...u.sym, [k]: '▼' }; const d = v - x.st(u, k); if (d) u.mods.push({ s: k, d, force: true, until: 'turn', src: 'M02699' }); } } },   // 지금 수치는 그대로(원작)
   M02701: x => { let n = x.B.length; for (let i = x.foe.grave.length - 1; i >= 0 && n > 0; i--) { const c = x.foe.grave[i], d = x.card(c); if (d.t !== 'U' || d.race !== '펭귄') continue; if (!put(x, c, 'next')) break; x.foe.grave.splice(i, 1); n--; } },
   M02702: x => { const L = x.A.filter(u => x.d(u).race === '애니멀' || x.d(u).at === '숲'); x.add(L, { ap: 2, dp: 2 }); x.grant(L, '돌진공격'); },
   M02708: x => { if (!x.pureSoul('대지')) return; const L = x.B.filter(u => u.st?.length); if (L.length) x.phys1(L, u => x.st(u, 'ap')); else x.status(x.B.slice(0, 2), '하급분노', 3); },

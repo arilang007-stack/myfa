@@ -68,7 +68,7 @@ P.M01087 = {
 // 명인의손길
 P.M01134 = x => { const id = x.idOf('글레디에이터', 'U'); if (!id) return; x.me.hand.forEach((c, i) => { if (c && x.card(c).t === 'I') x.setHand(x.me, i, newCard(x, id, { hadd: itemStats(x, c) })); }); };
 // 블랙워터폴: 중독은 이번 턴에 발동하지 않고 다음 소울코스트부터
-P.M01141 = x => { const t = x.B[1]; if (!t) return; const F = x.foe.field, T = [F[t.slot - 1], t, F[t.slot + 1]].filter(u => u?.kind === 'U');
+P.M01141 = x => { const t = x.B[1]; if (!t) return; const T = x.B.slice(0, 3);   // 앞에서부터 유닛 3(사이에 마법이 있어도, 원작)
   x.hp([t], x.empty(x.me));
   for (const u of T) { if (!x.live(u)) continue; u.st = (u.st || []).filter(s => s.name !== '중급중독'); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '중급중독', left: 2, src: null, eid: null, n: 0, total: 2 }); x.S.log.push({ e: 'status', p: u.owner, slot: u.slot, name: '중급중독', turns: 2 }); } };
 // 명검의위력
@@ -490,9 +490,9 @@ P.M02984 = {
 // 거래완료
 const BROKER2 = ['브로커', '콜렉터'];
 P.M02985 = {
-  activated: x => { const K = x.A.filter(u => BROKER2.includes(x.d(u).aff)); let moved = 0;
-    if (K.length) { const n = hc(x.foe).length; for (const t of x.B.filter(u => u.lv === n).slice(0, 2)) { if (t.item || !x.me.field.includes(null)) continue; x.equip(t, 'I00401'); if (capture(x, t)) { x.toBack([t]); t.acted = true; moved++; } } }
-    if (!moved) x.status(K.slice(0, 1), '재력충만', 3); },
+  activated: x => { const K = x.A.filter(u => BROKER2.includes(x.d(u).aff)); let tried = 0, len = 0;
+    if (K.length) { const n = hc(x.foe).length; for (const t of x.B.filter(u => u.lv === n)) { if (tried >= 2 || !x.me.field.includes(null)) break; tried++; if (t.item) continue; len = x.me.field.filter(Boolean).length; x.equip(t, 'I00401'); if (capture(x, t)) { x.toBack([t]); t.acted = true; } } }
+    if (!tried || len === 3) x.status(K.slice(0, 1), '재력충만', 3); },   // 카드 3장이던 필드로 옮긴 때에도 부여됨(원작의 계산)
   statuses: { 재력충만: P.M02544.statuses.재력충만 },
 };
 // 아미스티스
