@@ -47,3 +47,6 @@ export function eventCardFxId(e){
 export const mappedFrameSound=(f,rows=table)=>cardFx(frameCardFxId(f),rows)?.[1]||null;
 export const mappedEventSound=(e,rows=table)=>cardFx(eventCardFxId(e),rows)?.[1]||null;
 export const mappedUnitSprite=(f,rows=table)=>['hit','direct'].includes(f?.kind)?cardFx(frameCardFxId(f),rows)?.[0]||null:null;
+
+// The cast aura remains separate. This sprite is for the confirmed recipient.
+export const mappedSpellSprite=(f,rows=table)=>['magic','enchant'].includes(f?.kind)?cardFx(frameCardFxId(f),rows)?.[0]||null:null;
