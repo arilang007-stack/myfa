@@ -419,7 +419,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .replay-card[data-action="strike"]{z-index:2;animation:arena-strike-right calc(.7s * var(--anim-fast)) ease-in-out both}
 .replay-card[data-action="strike"][data-player="1"]{animation-name:arena-strike-left}
 .replay-card[data-action="impact"]{animation:arena-impact calc(.7s * var(--anim-fast)) ease-in-out both}
-.replay-card[data-action="cast"]{animation:arena-cast calc(.95s * var(--anim-fast)) ease-out both}
+.replay-card[data-action="cast"]{animation:arena-cast calc(1.2s * var(--anim-fast)) ease-out both}
 #combat-replay[data-kind="enchant"] .replay-card[data-action="cast"]{animation-name:arena-enchant}
 .replay-card[data-action="destroy"]{animation:arena-destroy-cut calc(.78s * var(--anim-fast)) steps(1,end) both}
 #combat-replay[data-kind="magic"] #replay-info,#combat-replay[data-kind="enchant"] #replay-info{color:#aee6ff}
@@ -430,7 +430,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .coin-disc{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
 /* Fresh coins are hidden until the cards finish their entrance animation. */
 #combat-replay[data-coin-phase="arrival"] .replay-coins.rolling .coin{visibility:hidden}
-#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-disc{animation:arena-coin calc(1.2s * var(--anim-fast)) cubic-bezier(.35,.12,.45,1) both}
+#combat-replay[data-coin-phase="toss"] .replay-coins.rolling .coin-disc{animation:arena-coin calc(1.6s * var(--anim-fast)) cubic-bezier(.35,.12,.45,1) both}
 .coin-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;border:1px solid #e9c572;font-weight:800;font-size:11px;backface-visibility:hidden;box-shadow:0 0 8px #cda75b66,inset 0 0 0 2px #ffffff22}
 .coin-face.heads{background:radial-gradient(circle at 35% 25%,#fff0b0,#c28a30);color:#2f2515}
 .coin-face.tails{background:radial-gradient(circle at 35% 25%,#a0b5c5,#415568);color:#fff}
@@ -1478,7 +1478,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* Approved enlarged clash: one size for every central card, regardless of count/type.
    Keep the description accessible, but no visible full-width announcement bar. */
 #battle[data-replaying] #combat-replay{
-  --duel-card:min(20vw,12.5svh,125px);
+  --duel-card:min(22vw,15svh,150px);
   --duel-gap:min(5vw,6svh);
   container-type:inline-size;
 }
@@ -1524,3 +1524,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 /* A surviving spell from a two-spell clash keeps its original left/right seat. */
 #battle[data-replaying] #combat-replay[data-duel-side="0"] #replay-cards .replay-actor:only-child{margin-right:calc(var(--duel-card) + var(--duel-gap))}
 #battle[data-replaying] #combat-replay[data-duel-side="1"] #replay-cards .replay-actor:only-child{margin-left:calc(var(--duel-card) + var(--duel-gap))}
+
+/* Keep the enlarged cards inside short landscape viewports as well. */
+@media(max-height:500px){#battle[data-replaying] #combat-replay{--duel-card:min(22vw,14svh,140px)}}
+@media(max-height:430px){#battle[data-replaying] #combat-replay{--duel-card:min(22vw,13svh,130px)}}
