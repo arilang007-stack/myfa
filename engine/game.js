@@ -316,12 +316,19 @@ export function localHandUnitDisplay(S,c){
 
 // Presentation-only compact order. X is a destroyed card's temporary resolution
 // placeholder, not a living field card. Never move engine slots or slot-bound enchants here.
+// Read-only local ability details at this exact replay instant.
+function replayShadowInfo(S,u){
+  const all=shadowsOf(S,u);
+  if(!all.length)return null;
+  const rows=all.flatMap((sh,k)=>u.shGone?.includes(k)?[]:[{k,cost:shadowCost(S,u,k)}]);
+  return rows.length?{all:structuredClone(all),rows:structuredClone(rows)}:null;
+}
 function publicReplayBoard(S){
   return S.players.map(P=>{
     let field=P.field.map((u,engineSlot)=>{
       if(!u||u.kind==='X'||u.dead)return null;
       if(P.i===1&&u.kind!=='U'&&u.publicResult!==true&&!replayCapture.get(S)?.revealedMagic.has(u))return {kind:'hidden',engineSlot};
-      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)})};
+      return {kind:u.kind,engineSlot,id:u.card.id,key:u.card.k,view:publicUnitDisplay(u,S),...(u.kind==='M'&&{souls:liveSoulMarks(S,u.card)}),item:u.item?.id||null,...(u.item&&{itemSouls:liveSoulMarks(S,u.item)}),...(P.i===0&&u.kind==='U'&&{shadowInfo:replayShadowInfo(S,u)})};
     });
     if(!S.opt.fixed){field=field.filter(Boolean);while(field.length<S.opt.slots)field.push(null);}
     const back=P.back.map(c=>{
