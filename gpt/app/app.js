@@ -304,7 +304,9 @@ export function skillOverlay(view,printed=null){
     row.dataset.skill=side;
     row.setAttribute('title',(side==='attack'?'공격':'방어')+' 기술: '+skill);
     row.setAttribute('aria-label',(side==='attack'?'공격':'방어')+' 기술: '+skill);
-    put(row,mk('span','unit-skill-role',label),mk('span','unit-skill-name',skill));put(panel,row);
+    const name=mk('span','unit-skill-name');
+    fitSkillLabel(name,skill,6.6,70,false);
+    put(row,mk('span','unit-skill-role',label),name);put(panel,row);
   }
   return panel.childElementCount?panel:null;
 }
@@ -660,6 +662,27 @@ function fitText(node,min,max,content,width=65){
   node.style?.setProperty('--fit',Math.max(min,Math.min(max,width/Math.max(1,length)))+'cqw');
   measureFit(node,'--fit',min,max,false);
 }
+// Measure an unwrapped child, not the clipped/centred container itself.
+// This stays accurate even while replay cards are visually transformed.
+function fitSkillLabel(node,content,max=9.1,width=70,limitHeight=true){
+  const ink=mk('span','skill-label-ink',content);put(node,ink);
+  node.title=content;node.setAttribute('aria-label',content);
+  const length=Array.from(content).reduce((n,c)=>n+textWidthUnits(c),0);
+  const set=size=>node.style?.setProperty('--skill-fit',size.toFixed(2)+'cqw');
+  set(Math.min(max,width/Math.max(1,length)));
+  if(typeof requestAnimationFrame!=='function')return;
+  requestAnimationFrame(()=>{
+    if(!node.isConnected||!node.clientWidth||!node.clientHeight)return;
+    const style=getComputedStyle(node),px=s=>parseFloat(s)||0;
+    const roomX=node.clientWidth-px(style.paddingLeft)-px(style.paddingRight)-1;
+    const roomY=node.clientHeight-px(style.paddingTop)-px(style.paddingBottom);
+    const fits=()=>ink.scrollWidth<=roomX&&(!limitHeight||ink.scrollHeight<=roomY);
+    set(max);if(fits())return;
+    let lo=0.5,hi=max;
+    for(let n=0;n<10;n++){const mid=(lo+hi)/2;set(mid);if(fits())lo=mid;else hi=mid;}
+    set(Math.floor(lo*100)/100);
+  });
+}
 function effectFaceText(content){
   const effect=mk('span','frame-effect',content);
   effect.title=content;effect.setAttribute('aria-label',content);
@@ -743,8 +766,8 @@ function simpleFace(c,view,marks,note='',replay=false){
     const panel=mk('span','frame-lower');put(face,panel);
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
     const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
-    const skill=mk('span','frame-skill',skillText);
-    fitText(skill,3.2,9.1,skillText,70);skill.title=skillText;put(face,skill,coinRows(d,view));
+    const skill=mk('span','frame-skill');
+    fitSkillLabel(skill,skillText);put(face,skill,coinRows(d,view));
     put(face,mk('span','frame-stat-bg'));
     put(face,statRows(d,view));
     // Only positive kills are displayed, using the live/replay engine value.
@@ -1589,8 +1612,9 @@ async function playReplay(events,id){
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
       // Each continuing combatant stays at the clash rather than jumping back on every hit/coin.
       let arrivalMs=0;
-      for(const {el,key,origin,oldRect} of actors){
-        if(previous.has(key)||reducedMotion)continue;
+      for(const {el,key,v,origin,oldRect} of actors){
+        // Destruction is drawn only by its FX, never by an entrance/scale flight.
+        if(v.action==='destroy'||previous.has(key)||reducedMotion)continue;
         if(toss||striking)arrivalMs=Math.max(arrivalMs,240);
         if((!oldRect&&!origin?.getBoundingClientRect)||!el.animate)continue;
         const a=oldRect||origin.getBoundingClientRect(),b=el.getBoundingClientRect();
