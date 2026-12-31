@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {cardNoteLines} from './card_notes.js';
+import {cardNoteLines, stripHistoricalNotices} from './card_notes.js';
 const cards=JSON.parse(fs.readFileSync(new URL('../../engine/data/cards.json',import.meta.url)));
 const notes=JSON.parse(fs.readFileSync(new URL('./card_notes.json',import.meta.url)));
 assert.equal(Object.keys(notes).length,10780);
@@ -8,7 +8,8 @@ for(const [id,entry] of Object.entries(notes)){
   assert.ok(cards[id],id);
   assert.equal(entry.length,3);
   assert.ok(entry.every(x=>typeof x==='string'));
-  assert.ok(cardNoteLines(cards[id],entry).length>0);
+  const lines=cardNoteLines(cards[id],entry);
+  if(!lines.length)assert.ok(['M00714','M02683','M02854'].includes(id),id);
 }
 const trainee=cardNoteLines(cards.U05777,notes.U05777);
 assert.deepEqual(trainee,[
@@ -29,4 +30,17 @@ for(const id of ['L00092','L00121']){
  assert.match(text,/무지개1\(7속성 각각 1\)/);
  assert.doesNotMatch(text,/금속\+/);
 }
+// Historical notices are hidden without changing imported DB or battle rules.
+const assault=cardNoteLines(cards.M03465,notes.M03465).join('\n');
+assert.doesNotMatch(assault,/2014-06-19|공지사항|죄송/);
+assert.match(assault,/에르티마엘/);
+assert.match(assault,/용의보주/);
+assert.match(cardNoteLines(cards.M03273,notes.M03273).join('\n'),/아군 필드 유닛 1 이상 필요/);
+assert.doesNotMatch(cardNoteLines(cards.M03273,notes.M03273).join('\n'),/카드 버그 공지|죄송/);
+assert.match(cardNoteLines(cards.M01303,notes.M01303).join('\n'),/2007-08-01/);
+assert.match(cardNoteLines(cards.U08187,notes.U08187).join('\n'),/미스트캐슬/);
+assert.doesNotMatch(cardNoteLines(cards.U08187,notes.U08187).join('\n'),/고객센터|환급/);
+assert.match(cardNoteLines(cards.I00994,notes.I00994).join('\n'),/LP 추가 기능은 적용되지 않습니다/);
+assert.equal(stripHistoricalNotices('▶ 버그 종족 유닛의 AP+1.'),'▶ 버그 종족 유닛의 AP+1.');
+assert.deepEqual(cardNoteLines({},['※ 홈페이지 이미지 오류가 이후 갱신될 예정입니다.','','']),[]);
 console.log('PASS 10,780 card-note records, growth/item/affinity formatting and no invented empty notes');
