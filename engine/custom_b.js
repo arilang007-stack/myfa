@@ -646,7 +646,7 @@ const CARDS = {
   M03715: x => { const h = x.me.hand.find(c => c && x.card(c).aff === '뮬도다'); if (!h) return; unhand(x.me, h); x.me.grave.push(h);
     const c = gv(x, x.me, d => d.t === 'U' && d.aff === '뮬도다').reduce((m, v) => !m || x.card(v).lv > x.card(m).lv ? v : m, null); if (c && born(x, c.id, 'next')) takeGrave(x.me, c);
     const e = x.foe.hand.find(c => c && x.card(c).t === 'U' && x.card(c).sk === '일반공격'); if (e) { unhand(x.foe, e); x.foe.grave.push(e); } },
-  M03719: x => { const P = HF(x), n = P.filter(d => d.race === '버드').length; if (!(n * 2 > P.length)) return; const h = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).race === '버드'); if (!h) return;
+  M03719: x => { const P = HF(x), n = P.filter(d => d.race === '버드').length; const h = x.me.hand.find(c => c && x.card(c).t === 'U' && x.card(c).race === '버드'); if (!h) return;
     const u = born(x, h.id, 'next'); if (u) grantP(x, [u], '용맹공격'); const k = Math.floor(n / 2); if (k) mod(x, fieldOf(x.me).filter(v => x.d(v).race === '버드'), { ap: k, hp: k }); },
   M03720: x => { const used = []; for (const name of ['스니치', '터스트', '게프']) { const a = x.A.find(u => x.d(u).n === name); if (!a) continue; const e = x.B.find(v => v.lv >= a.lv && !used.includes(v)); if (!e) continue; used.push(e); x.morphTo(a, e.card.id); }
     for (const e of x.B.slice(0, used.length)) mod(x, [e], { ap: -Math.floor(x.st(e, 'ap') / 2) }); },

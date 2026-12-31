@@ -1176,7 +1176,7 @@ P.M01450 = x => { const L = x.me.back.pop(); if (!L) return; x.me.grave.push(L);
 
 P.M01084 = x => { const h = x.hands(x.me)[0]; if (!h) return; const n = x.nlen(cd(x, h)), e = [x.B[0], x.B.at(-1)].find(u => u && x.len(u) === n); if (!e) return; x.kill([e]); toss(x, x.me, h); };
 AFTER.M01520 = (x, old) => { if (room(x, x.me)) return old(x); if (x.A[0]) x.status([x.A[0]], '데스', 2); };
-P.M01592 = x => { const T = x.B.slice(0, 3); if (T.length < 3) return; const k = u => { const L = skills(x, u).filter(s => s && s !== '일반공격'); return L.find(s => !DEFSK.has(s)) || L[0] || '일반'; }, L = T.filter(u => T.some(v => v !== u && k(v) === k(u))); if (L.length) x.symbol(L, 'ap=★0;dp=▼;hp=▼'); };
+P.M01592 = x => { const T = x.B.slice(0, 3); if (T.length < 3) return; const k = u => { const L = skills(x, u).filter(s => s && s !== '일반공격'); return L.find(s => !DEFSK.has(s)) || L[0] || '일반'; }, L = T.filter(u => T.some(v => v !== u && k(v) === k(u))); if (L.length) x.symbol(T, 'ap=★0;dp=▼;hp=▼'); };   // 두 장만 같아도 1~3번 모두(원작)
 P.M01629 = x => { const u = x.B.at(-1), h = handU(x, x.me)[0]; if (!u || !h || x.colored(u) !== (x.me.soul.a.금속 || 0)) return; const i = x.me.hand.indexOf(h); x.me.hand[i] = ncs(x, x.pull(u)); x.me.grave.push(h); };
 P.M01634 = x => { const h = x.hands(x.me)[0]; if (!h) return; const n = x.nlen(cd(x, h)); x.takeHand(x.me, h); x.me.deck.unshift(h); const u = x.foe.field.find(c => c && c.kind !== 'X' && x.nlen(cd(x, c.card)) === n); if (!u) return; const c = u.card; if (u.item) x.foe.grave.push(u.item); lostU(x, u); if (x.handEmpty(x.foe)) x.addHand(x.foe, c); };
 P.M01691 = x => {

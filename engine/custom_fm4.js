@@ -196,7 +196,7 @@ FIX.M03758 = x => { const P = [...x.hand(x.me).filter(d => d.t === 'U'), ...x.A.
 FIX.M03791 = x => { const n = 2 * x.A.filter(u => x.d(u).race === '고블린').length, L = x.B.slice(0, n); x.set(L, { ap: u => x.part(u, 'ap', 2, Math.ceil), hp: u => Math.ceil(x.st(u, 'hp') / 2) }); x.grant(L.filter(x.live), '자폭공격'); };
 // M03812: 영구 표시 없는 타임어택 부여는 그 턴만(코인 =C1 변경은 질문)
 FIX.M03812 = x => { const bl = d => d.aff === '블라토브'; if (x.turn % 10 <= 4) { const n = x.A.filter(u => bl(x.d(u))).length + x.me.hand.filter(c => c && x.card(c).t === 'U' && bl(x.card(c))).length, L = x.B.slice(0, n); x.grant(L, '타임어택'); for (const u of L) if (x.live(u)) u.coin = { ...u.coin, ap: { op: '=', per: 1, n: 1 } }; }
-  else { const n = Math.min(9, x.me.grave.filter(c => c !== x.src && bl(x.card(c)) && ['M', 'E'].includes(x.card(c).t)).length); if (n) x.pool(x.B, n, ['hp']); } };
+  else { const n = Math.min(9, x.me.grave.filter(c => c !== x.src && ['M', 'E'].includes(x.card(c).t)).length); if (n) x.pool(x.B, n, ['hp']); } };
 // M03825: 씨앗 생성은 설명 속 다른 카드(자금부족)의 효과 — 이 카드 글에는 없음
 FIX.M03825 = x => { const n = Math.min(4, x.foe.field.filter(u => u?.kind === 'U').length + x.foe.hand.filter(c => c && x.card(c).t === 'U').length), T = x.A.filter(u => x.d(u).at === '숲').slice(0, 3); if (!n || !T.length) return;
   x.add(T, { ap: n, hp: n }); x.symbol(T, 'ap=▲;dp=▲'); const lv = c => c.lvOv ?? x.card(c).lv ?? 0; const c = x.me.hand.filter(c => c && x.card(c).t === 'U' && x.card(c).at === '숲').sort((p, q) => lv(p) - lv(q))[0];

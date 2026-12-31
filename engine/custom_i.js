@@ -337,7 +337,8 @@ const kinds = (x, L) => new Set(L.map(u => x.d(u).race)).size;
 const BOTS = ['알파', '베타', '감마', '델타', '오메가'];
 Object.assign(P_, {
   M02518: x => { const n = attr(x, '대지').length, e = x.foe.field[n - 1]; if (x.A.length && x.A.every(u => x.d(u).race === '자이언트')) { const g = x.foe.field[x.A.length - 1]; if (g?.kind === 'U') x.phys(x.B, g.lv); return; } if (e?.kind === 'U') x.add(x.B, { hp: -half(e.lv) }); },
-  M02522: x => { const L = x.A.slice(0, 2); if (L.length < 2 || !L.every(u => x.d(u).at === '빛')) return; const c = HC(x.me).find(c => x.card(c).t === 'M' && x.card(c).at === '빛'); if (!c) return; const v = lvOf(x, c); if (v) x.add(L, { ap: v, dp: v }); },
+  M02522: x => { const L = x.A.slice(0, 2); if (L.length < 2 || !L.every(u => x.d(u).at === '빛')) return; const c = HC(x.me).find(c => x.card(c).t === 'M');   // 원작: 마법의 속성은 안 봄
+    if (!c) return; const v = lvOf(x, c); if (v) x.add(L, { ap: v, dp: v }); },
   M02525: x => { const a = x.A[0]; if (!a || x.d(a).at !== '불') return; const n = Math.min(5, x.burn(x.me, (d, c) => d.t === 'M' && c !== x.src, 999)); if (n) x.addT([a], { ap: n, hp: n }, 'permanent'); },
   M02528: x => { const two = x.A.length && unitDefs(x).every(d => d.race === '크리처'); const T = x.B.slice(0, two ? 2 : turnTens(x) + 1); for (const u of T) x.dmg([u], x.st(u, 'ap'), ['dp', 'hp']); x.add(U(x).slice(0, 1), { ap: turnDigit(x) }); },
   M02529: x => { const plus = turnTens(x) + (hasUnit(x, '샌드웜') ? 2 : 0); x.dmg(x.B, u => x.up(u) + plus, ['dp', 'hp']); },

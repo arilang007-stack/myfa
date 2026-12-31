@@ -315,7 +315,10 @@ Object.assign(P, {
   M01749: x => { if (x.A.length < 2) return; const a = best(x.A, u => u.lv); x.kill([a]); if (x.live(a)) return; const e = best(x.B, u => u.lv), m = worst(AU(x), u => u.lv); if (e && m) swapPos(x, e, m); },
   M01752: x => { const L = x.A.slice(0, 2), moved = L.filter(u => { if (!moveTo(x, u, x.foe.i)) return false; ready(x, u); return true; }); if (!moved.length) return; const n = total(moved, u => u.lv); const e = best(BU(x).filter(u => !moved.includes(u) && u.lv >= n), u => u.lv); if (e && moveTo(x, e, x.me.i)) ready(x, e); },
   M01753: x => { const n = x.me.soul.a.대지 || 0, L = hf(x, x.me, d => d.t === 'E' && d.at === '대지').filter(c => lvOf(x, c) === n), m = total(L, c => x.nlen(x.card(c))); for (const c of L) toss(x, x.me, c); if (m) x.pool(x.B, m, DH); },
-  M01759: x => { const h = hc(x.me); if (h.length !== 1) return; const t = x.card(h[0]).t, u = x.foe.field.find(u => u && x.card(u.card).t === t); if (u) { x.foe.field[u.slot] = null; if (u.item) x.foe.grave.push(u.item); x.foe.deck.unshift(u.card); sync(x); return; } if (t === 'L') { const L = x.foe.back.shift(); if (L) { x.foe.deck.unshift(L); sync(x); } } },
+  M01759: x => { const h = hc(x.me); if (h.length !== 1) return; const t = x.card(h[0]).t, F = x.foe.field, D = x.foe.deck;   // 원작: 같은 종류의 적 필드 카드 전부. 지형이면 아무 일 없음
+    if (t === 'I') { for (const u of x.B) if (u.item) { const it = u.item; u.item = null; u.mods = u.mods.filter(m => m.src !== it.id); if (u.gsk?.src === it.id) u.gsk = null; D.unshift(it); } }
+    else if (t === 'U' || t === 'M') for (const u of [...F]) if (u?.card && x.card(u.card).t === t && u.card !== x.src) { F[F.indexOf(u)] = null; if (u.item) x.foe.grave.push(u.item); D.unshift(u.card); }
+    sync(x); },
   M01760: x => { const n = hc(x.me).length; if (n) x.kill([...x.A, ...x.B].filter(u => (u.kills || 0) === n)); },
   M01761: x => { const a = x.A.find(u => x.d(u).race === '스켈톤' && u.lv <= 5); if (!a) return; const lv = a.lv; x.kill([a]); if (x.live(a) || !lv) return; x.add(x.B.slice(0, lv), { ap: -lv, hp: -lv }); },
   M01762: x => { const a = x.A[0]; if (!a) return; const L = S3.map(k => [k, symK(a, k)]).filter(([, s]) => s); if (!L.length) return; x.symbol(x.B, L.map(([k, s]) => `${k}=${s}`).join(';')); rate(x, x.B, -10 * L.length); },

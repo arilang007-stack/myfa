@@ -665,7 +665,7 @@ export const CUSTOM = {
   M02554: x => { const L = x.A.filter(u => x.d(u).race === '좀비'); x.grant(L, '자폭공격'); for (let i = L.length; i > 0; i--) x.give(x.me, '좀비'); },
   M02560: x => { const L = x.A.slice(0, 3); if (L.length === 3 && L.every(u => x.d(u).at === '물' && x.eq(u, '장비'))) x.morph(L.slice(1), x.d(L[0]).n); },
   M02563: x => { const n = x.back(x.me, '가로수') + 1; x.hp(x.B.slice(0, 2), n); x.swapLand(x.me, '가로수', '버섯숲'); },
-  M02564: x => { const n = x.hand(x.me).filter(d => d.t === 'I' && d.at === '금속').length; if (n) x.morph(x.B.slice(0, n), '리빙소드'); x.swapHand(x.me, d => d.t === 'I', '리빙소드', 1); },
+  M02564: x => { const n = x.hand(x.me).filter(d => d.t === 'I' && d.at === '금속').length; if (n) x.morph(x.B.slice(0, n), '리빙소드'); if (n) x.swapHand(x.me, d => d.t === 'I' && d.at === '금속', '리빙소드', 1); },
   M02571: x => { const n = x.A.filter(u => x.d(u).race === '유니콘').length; if (n >= 3) x.make('노바', 'empty', 1); else if (n) x.frontMagic(x.idOf('체인라이트닝', 'M'));
     if ((x.me.soul.a.빛 || 0) >= 2) x.addHand(x.me, x.cardAt(x.idOf('유니콘스펠', 'M'), 2)); },
   M02600: x => { const L = x.A.filter(u => x.d(u).aff === '노블'); if (!L.length) return; const n = Math.ceil(sum(L, u => x.up(u)) / 2); x.morph(x.B.filter(u => u.lv <= n), '농민'); const k = x.foe.field.filter(u => u && u.kind === 'U').filter(u => x.d(u).n === '농민').length; if (k) x.add(x.A.slice(0, 1), { ap: k, hp: k }); },

@@ -1,6 +1,7 @@
 import { ST_YES, ST_NO } from './stshadow.js';
 import { mostOf } from './most.js';
 // J조: 마법(피해·능력치·상태·이동). import 없음 — custom.js에 그대로 병합 가능
+const DEF_ONLY = k => !(k in ATK) && (k in DEF || k in MID);
 const P_ = {};
 const K3 = ['ap', 'dp', 'hp'], PHYS = ['dp', 'hp'];
 const all3 = (v, k = K3) => Object.fromEntries(k.map(s => [s, v]));
@@ -557,7 +558,8 @@ Object.assign(P_, {
   M03724: x => { const g = trio(x, '엉클빅', '레이어', '퍼렌'), t = maxBy(x.B, u => u.lv); if (g && t) x.hp([t], g.k * 4); },
   M03725: x => { const names = ['슬린', '드레일', '트론'], a = x.A[0]; if (!a || !names.includes(x.d(a).n) || x.me.lp <= 0) return; x.me.lp -= 1; for (const n of names) if (n !== x.d(a).n) { const [c] = take(x, x.me, named(n)); if (c && !put(x, c)) x.me.grave.push(c); } },
   M03727: x => { if (!majority(x, d => d.race === '섀도우')) return; const a = x.A.find(u => x.d(u).race === '섀도우'), c = hu(x, x.me).find(c => x.card(c).race === '섀도우'); if (a && c) x.morphTo(a, c.id); },
-  M03729: x => { const c = hu(x, x.me).find(c => x.card(c).aff === '뮬도다'); if (!c) return; toss(x, x.me, c); const t = x.B.find(u => x.skill(u) === '일반공격'); if (t) moveTo(x, t, x.me.i, 'last', true); },
+  M03729: x => { const c = hu(x, x.me).find(c => x.card(c).aff === '뮬도다'); if (!c) return; toss(x, x.me, c); const t = x.B.find(u => { const k = x.skill(u); return k === '일반공격' || !k.includes('/') && DEF_ONLY(k); }); if (t) moveTo(x, t, x.me.i, 'last', true); }   // 방어기술만 가진 유닛도 공격은 일반공격(원작)
+   ,
 });
 const fireItem = (x, id) => ['I01548', 'I01685'].includes(id) || (x.S.effects[id] || []).some(r => r[3] === 'grant_skill' && r[4] === 'skill=화염공격');
 const handHp = (x, c) => { let v = parseInt(String(x.card(c).st || '').split('/')[2]?.replace(/[^\d]/g, ''), 10) || 0; for (const m of c.hm || []) if (m.s === 'hp') v = m.set ?? v + m.d; return v; };
@@ -639,7 +641,7 @@ Object.assign(P_, {
     const k = [...F(x.me), ...F(x.foe)].filter(u => x.has(u, '스턴')).length, H = hu(x, x.foe).slice(0, k), g = H.length ? skillObj(x, '혼란공격') : null; if (g) for (const c of H) c.gsk = { ...g }; },
   M03811: x => { const E = x.A.filter(u => x.d(u).race === '엘프'), T = cards(x.foe); E.forEach((a, i) => { const t = T[i]; if (!t || !x.live(a)) return; if (a.lv % 2 === t.lv % 2) { if (t.kind === 'U') x.status([t], '행동불능', 1); else t.acted = true; toEnemyBack(x, t); } else x.status(t.kind === 'U' ? [a, t] : [a], '엘븐송', 3); }); },
   M03812: x => { const bl = d => d.aff === '블라토브'; if (x.turn % 10 <= 4) { const n = x.A.filter(u => bl(x.d(u))).length + hu(x, x.me).filter(c => bl(x.card(c))).length, L = x.B.slice(0, n); grantP(x, L, '타임어택'); for (const u of L) if (x.live(u)) u.coin = { ...u.coin, ap: { op: '=', per: 1, n: 1 } }; }
-    else { const n = Math.min(9, gc(x, x.me, d => bl(d) && (d.t === 'M' || d.t === 'E')).length); if (n) x.pool(x.B, n, ['hp']); } },
+    else { const n = Math.min(9, gc(x, x.me, d => d.t === 'M' || d.t === 'E').length); if (n) x.pool(x.B, n, ['hp']); } },
   M03817: x => { const L = [...gc(x, x.me, d => d.t === 'M' && d.at === '물' && d.lv >= 4), ...gc(x, x.foe, d => d.t === 'M' && d.lv >= 4)]; const n = L.length ? Math.max(...L.map(c => x.card(c).lv)) : 0; if (n) x.dmg(x.B.slice(0, 2), n, PHYS);
     if (x.src) { const t = mk(x, x.src.id, 8); Object.assign(x.src, { lvOv: 8, lvPerm: true, costOv: t.costOv }); } },
   M03818: x => { const n = x.A.filter(u => attrOf(x, u) === '숲').length; for (const t of x.B.slice(0, n)) { const base = t.soulOv || (t.ncs ? { a: {}, t: 0 } : t.card.costOv || x.card(t.card).cost); const col = Object.values(base?.a || {}).reduce((p, q) => p + q, 0); if (!col) continue; t.soulOv = { a: { 숲: col }, t: base.t }; x.status([t], '상급중독', Math.min(4, col)); } },

@@ -406,7 +406,7 @@ Object.assign(P_, {
   E00294: { on: x => { const u = x.su; if (!u) return; const p = x.B.find(v => v !== u && x.d(v).aff === '파이레트'); if (!p || u.lv <= p.lv) return; x.equip(u, nid(x, '병속의배', 'I')); const c = hcards(x.me).find(c => isT(x, c, 'U') && lvOf(x, c) >= u.lv); if (c) gear(x, c, '병속의배'); } },
   E00295: { on: x => { const u = x.su; if (!u || !x.eq(u, '야수')) return; x.grant([u], '은폐공격'); x.add([u], { dp: x.foe.field.filter(Boolean).length, hp: freeHand(x.me) }); } },
   E00296: { on: x => { const u = x.su; if (!u) return; x.add(x.B.filter(v => v !== u).slice(0, 1), { hp: yc(x, u) }); moveField(x, u, x.me.i, 'last'); } },
-  E00297: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '이레제') return; const n = (u.coin || {}).ap?.n || 0; if (n) x.status([u], '하급강화', n); const v = putW(x, mk(x, u.card.id), 'next'); if (v) give1(x, [v], '일반공격'); } },
+  E00297: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '이레제') return; const n = (u.coin || {}).ap?.n || 0; if (n) x.status([u], '하급강화', n); const v = putW(x, mk(x, u.card.id), 'next'); if (v) { give1(x, [v], '일반공격'); if (n) x.status([v], '하급강화', n); } } },   // 복사본도 강화를 가진 채로 나옴(원작)
   E00300: { on: x => { const m = mg(x); if (!m || m.lv < keep(x)) return; stunU(x, [m]); sm(x, '샌드트랩', 'empty', Math.floor(m.lv / 2), { side: x.foe.i }); } },
   E00302: { on: x => { const u = x.su; if (!u) return; stunU(x, [u]); const n = x.len(u); if (n === 6) return; const v = x.foe.field[n - 1]; if (v && v !== u) stunU(x, [v]); } },
   E00303: { on: x => { const o = sc(x); if (!o || lastMove(x)) return; moveField(x, o, x.me.i, 'last', true); moveSelf(x, x.side, x.slot + 1); } },

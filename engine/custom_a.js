@@ -375,7 +375,8 @@ Object.assign(P_, {
   M01757: x => { const id = nid(x, '저스티스마크', 'E'), d = x.S.cards[id]; for (const P of [x.me, x.foe]) for (const st of P.ench) { const e = st.at(-1); if (!e) continue; e.card = { id, k: x.S.uid++, made: true }; e.keep = +d.keep || 1; e.up = d.up || 0; } },
   M01758: x => { const gems = ['토파즈', '사파이어', '에메랄드', '루비', '다이아몬드', '탄자나이트'], got = [];
     for (const c of hcards(x.me)) if (isT(x, c, 'I')) { const g = nid(x, gems[Math.min(6, Math.max(1, lvOf(x, c))) - 1], 'I'); turn(x, c, g); got.push(g); }
-    hcards(x.foe).filter(c => isT(x, c, 'U') || isT(x, c, 'M')).slice(0, got.length).forEach((c, i) => turn(x, c, got[i])); },
+    hcards(x.foe).filter(c => isT(x, c, 'U') || isT(x, c, 'M')).slice(0, got.length).forEach(c => turn(x, c, nid(x, gems[Math.min(6, Math.max(1, lvOf(x, c))) - 1], 'I')));   // 적 카드는 자기 레벨에 맞는 보석(원작)
+        },
   M01772: x => { const c = hcards(x.me).find(c => isT(x, c, 'I')); if (!c) return; const name = { 암흑: '소울드레인', 불: '저주의문신', 물: '워터번', 숲: '비틀그루핑', 금속: '아이언월', 대지: '어스스니즈', 빛: '체인라이트닝' }[x.card(c).at]; toss(x, x.me, c); const n = x.empty(x.me); if (name && n) born(x, name, 'next', n); },
   M01781: x => { const id = nid(x, '조언자의결계', 'M'); for (const u of [...x.A]) swapU(x, u, id); const M = x.magics(x.me), n = M.filter(m => x.card(m.card).n === '조언자의결계').length; if (n) x.dmg(M.length > n ? x.B.slice(0, 2) : x.B, n, ['dp', 'hp']); },
   M01783: x => { const c = hcards(x.me).find(c => isT(x, c, 'E')); if (!c || !x.addHand(x.me, { ...c, k: x.S.uid++, made: true })) return; const n = (Math.floor(x.turn / 10) % 10) * 2; x.me.nextSoul.t += n; },
