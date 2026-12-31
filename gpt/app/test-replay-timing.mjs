@@ -370,5 +370,28 @@ assert.equal(frameSound({kind:'coin',coinStage:'result',cards:[{rolled:false,f:[
 assert.equal(eventSound({e:'summon'}),'dec');assert.equal(eventSound({e:'destroy'}),'de');
 assert.equal(eventSound({e:'burn'}),'ct');
 assert.equal(spellScenario({side:0,mode:'both'}).frames.find(f=>f.kind==='magic-pair').ms,850);
-assert.ok(spellScenario({side:0,mode:'both'}).frames.filter(f=>f.kind==='magic').every(f=>f.ms===1300));
+assert.ok(spellScenario({side:0,mode:'both'}).frames.filter(f=>f.kind==='magic').every(f=>f.ms===1800));
+// Exercise the real VFX factory without needing the browser or legacy sprite assets.
+const effectSource=appSource.slice(appSource.indexOf('export function battleEffect('),appSource.indexOf('function syncReplaySpeed()')).replace('export function','function');
+const makeEffect=new Function('mk','put',effectSource+';return battleEffect;')((tag,cls)=>{const e=node(cls);e.style={setProperty(k,v){this[k]=v;}};return e;},(parent,...children)=>parent.children.push(...children));
+const elementNames={'불':'fire','물':'water','숲':'forest','대지':'earth','금속':'metal','빛':'light','암흑':'dark','없음':'neutral'};
+for(const [attribute,element] of Object.entries(elementNames)){
+  for(const type of ['cast','enchant']){
+    const layer=makeEffect({fx:{type,attribute,source:0},cards:type==='cast'?[{},{}]:[]});
+    assert.equal(layer.dataset.element,element);
+    assert.ok(layer.cls.includes('elemental-fx'));
+    assert.equal(layer.children.length,1);
+    assert.equal(layer.children[0].cls,'element-orbit');
+    assert.equal(layer.children[0].children.filter(x=>x.cls.startsWith('element-ring')).length,3);
+    assert.ok(layer.children[0].children.some(x=>x.cls==='element-particle'&&x.style['--x']));
+    assert.ok(css.includes('[data-element='+element+']'));
+  }
+}
+for(const type of ['hit','direct','destroy','start'])assert.ok(!makeEffect({fx:{type},cards:[]}).cls.includes('elemental-fx'));
+assert.match(appSource,/if\(effect&&!effect\.classList\.contains\('elemental-fx'\)\)/);
+assert.match(appSource,/--element-duration', \(f\.ms\/frameSpeed\)/);
+assert.match(css,/\.field-slot:has\(>\.elemental-fx\[data-slot-effect\]\)::after\{visibility:hidden\}/);
+for(const side of [0,1])assert.equal(spellScenario({side,enchant:true}).frames.find(f=>f.kind==='enchant').ms,1400);
+console.log('PASS elemental effects: 8 attributes x cast/enchant, legacy attack effects retained, replay duration and slot glow lifecycle wiring');
 console.log('PASS user-confirmed sound roles and longer timing, exact toss and reveal cues');
+
