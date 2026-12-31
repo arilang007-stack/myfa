@@ -1321,9 +1321,20 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   0%,100%{opacity:.65;box-shadow:0 0 5px 1px #f4ffffbb,0 0 12px 5px #f4ffff55}
   48%{opacity:1;box-shadow:0 0 8px 2px #fcffffed,0 0 20px 7px #d6fff888}
 }
+/* Keep a fixed gutter for the exposed left edge, including the physically
+   leftmost slot of the reversed opponent row. No layout jump on equip. */
+#battle[data-layout=b] .side>.field{
+  --item-peek:clamp(2px,.6vw,10px);
+  --item-top:max(10px,1.25svh);
+  padding-left:calc(var(--item-peek) + 3px)
+}
 #battle[data-layout=b] .field-slot>.attached-item{
-  top:-1.25svh;height:1.25svh;min-height:10px;left:-1.5%;width:98%;
-  align-items:flex-start;justify-content:flex-start
+  top:calc(-1 * var(--item-top));left:calc(-1 * var(--item-peek));
+  right:auto;width:100%;height:auto;min-height:0;aspect-ratio:100/142;
+  align-items:flex-start;justify-content:flex-start;border-radius:4px;
+  /* Render the offset card, but expose only its top and left strips.
+     The covered portion cannot intercept unit taps, swaps or drags. */
+  clip-path:polygon(0 0,100% 0,100% var(--item-top),var(--item-peek) var(--item-top),var(--item-peek) 100%,0 100%)
 }
 #battle[data-layout=b] .field-slot>.attached-item .item-art-frame{margin:0;align-self:flex-start}
 #battle[data-layout=b] .field-slot>.attached-item .item-art{display:block;transform:none;align-self:flex-start}
