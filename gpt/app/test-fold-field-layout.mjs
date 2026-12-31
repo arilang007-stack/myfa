@@ -1,0 +1,40 @@
+// CSS contract + geometry calculation only; this is NOT a browser render test.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const css=fs.readFileSync(new URL('./style.css',import.meta.url),'utf8');
+const block=selector=>{
+  const start=css.lastIndexOf(selector+'{');
+  assert.ok(start>=0,selector);
+  return css.slice(start+selector.length+1,css.indexOf('}',start));
+};
+const theme=block('#battle[data-layout=b]');
+assert.match(theme,/--field-shift:clamp\(10px,2\.1vw,34px\)/);
+assert.match(theme,/--field-edge:clamp\(4px,\.55vw,9px\)/);
+assert.match(theme,/--item-peek:clamp\(2px,\.36vw,6px\)/);
+assert.match(theme,/--item-top:clamp\(3px,\.58svh,6px\)/);
+assert.match(block('#battle[data-layout=b] .side>.field'),/direction:ltr;\s*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+assert.match(block('#battle[data-layout=b] #enemy>.field'),/direction:ltr/);
+for(let i=1;i<=5;i++){
+  assert.match(block(`#battle[data-layout=b] #enemy>.field>.field-slot:nth-child(${i})`),new RegExp('grid-column:'+(6-i)));
+}
+const live=block('#battle[data-layout=b]:not([data-replaying]):not([data-card-size=compact]) .side>.field');
+assert.match(live,/justify-self:left;margin-left:var\(--field-shift\)/);
+assert.match(live,/width:min\(calc\(100% - var\(--field-shift\) - var\(--field-edge\)\),63\.6vw,90\.4svh\)/);
+for(const mode of ['[data-card-size=compact]','[data-replaying]']){
+  assert.match(block('#battle[data-layout=b]'+mode+' .side>.field'),/width:min\(calc\(100% - 2 \* var\(--field-shift\) - var\(--field-edge\)\)/);
+}
+assert.match(block('#battle[data-layout=b] .field-slot>.attached-item'),/clip-path:polygon\(0 0,100% 0,100% var\(--item-top\),var\(--item-peek\) var\(--item-top\),var\(--item-peek\) 100%,0 100%\)/);
+const clamp=(min,n,max)=>Math.max(min,Math.min(n,max));
+for(const [w,h] of [[640,390],[760,390],[840,630],[1224,924],[1536,1080],[2448,1848],[1920,1080]]){
+  const middle=w*(1-.1816-.1342),shift=clamp(10,.021*w,34),edge=clamp(4,.0055*w,9),peek=clamp(2,.0036*w,6);
+  for(const mode of ['large','compact','replay']){
+    const gap=mode==='large'?clamp(3,.009*w,14):clamp(3,.0065*w,10);
+    const width=mode==='large'?Math.min(middle-shift-edge,.636*w,.904*h):Math.min(middle-2*shift-edge,middle*(mode==='compact'?.92:.98),h*(mode==='compact'?.75:.53));
+    const x=mode==='large'?shift:(middle-width)/2+shift;
+    const track=(width-4*gap)/5;
+    assert.ok(track>0&&gap>=peek&&x-peek>0&&middle-x-width>=edge/2-1e-8);
+    const positions=Array.from({length:5},(_,i)=>x+i*(track+gap));
+    assert.deepEqual(positions,positions.map((_,i)=>positions[4-i]).reverse());
+  }
+}
+console.log('PASS: Fold B CSS contracts and 21 geometry cases (not browser rendering)');
