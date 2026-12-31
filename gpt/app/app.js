@@ -15,7 +15,7 @@ import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 // Optional decoration must never be required to load the battle engine.
 let spriteModule;
-const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20261229-fx69').catch(()=>null);
+const optionalSprites=()=>spriteModule??=import('./battle_sprites.js?v=20270101-cardfx122').catch(()=>null);
 const $ = id => document.getElementById(id);
 const mk = (tag, cls, content) => {
   const e = document.createElement(tag);
@@ -1719,7 +1719,7 @@ async function playReplay(events,id){
       const eventIndex=eventByBoard.get(f.board);
       if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||casting||f.kind==='magic-pair'?0:1);
       updateBattleLog();
-      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f);
+      if(!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
@@ -1748,6 +1748,7 @@ async function playReplay(events,id){
         effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
       }
       effects?.replaceChildren(...(!striking&&!casting&&!f.slotCast&&effect?[effect]:[]));
+      if(f.kind==='enchant')window.battleMedia?.effect(f,frameSpeed);
       // Update the whole public board and the central readouts together at the reveal point.
       // Retain the animated actor and coin nodes: replacing them would restart the lunge/roll.
       const reveal=()=>{
@@ -1787,7 +1788,7 @@ async function playReplay(events,id){
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
-      const playEffect=()=>{if(effect&&!effect.classList.contains('elemental-fx'))void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});};
+      const playEffect=(ms=duration)=>{if(effect&&!effect.classList.contains('elemental-fx'))void optionalSprites().then(m=>m?.playSprite(effect,f,ms/frameSpeed)).catch(()=>{});};
       if(!striking&&!casting)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
@@ -1805,7 +1806,7 @@ async function playReplay(events,id){
         if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
         if(id!==gameId||skipReplay)break;
         for(const {v,face} of actors)face.dataset.action=v.action||'';
-        effects?.replaceChildren(...(effect?[effect]:[]));playEffect();window.battleMedia?.effect(f);
+        effects?.replaceChildren(...(effect?[effect]:[]));playEffect();window.battleMedia?.effect(f,frameSpeed);
         if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
         updateBattleLog();
         await pauseReplay(duration/frameSpeed);
@@ -1814,13 +1815,12 @@ async function playReplay(events,id){
         if(arrivalMs)await pauseReplay(arrivalMs/frameSpeed);
         if(id!==gameId||skipReplay)break;
         for(const {v,face} of actors)face.dataset.action=v.action||'';
-        effects?.replaceChildren(...(effect?[effect]:[]));
-        const damage=effect?.querySelector('.fx-damage');if(damage)damage.style.visibility='hidden';
-        playEffect();
         const contact=reducedMotion?IMPACT_TIMING.reduced:IMPACT_TIMING.contact;
         await pauseReplay(contact/frameSpeed);
         if(id!==gameId||skipReplay)break;
-        reveal();if(damage)damage.style.visibility='';window.battleMedia?.effect(f);
+        reveal();
+        effects?.replaceChildren(...(effect?[effect]:[]));
+        playEffect(Math.max(0,duration-contact));window.battleMedia?.effect(f,frameSpeed);
         await pauseReplay(Math.max(0,duration-contact)/frameSpeed);
       }else await pauseReplay((freshCoinRoll(f)?COIN_TIMING.static:duration)/frameSpeed);
       if(id===gameId&&!skipReplay)await returnPair(actors,frames[index+1]??{board:f.board,cards:[]});
