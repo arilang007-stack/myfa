@@ -328,7 +328,7 @@ export const CUSTOM = {
   M00264: x => x.status(x.B.slice(0, 1), '행동불능', 1),
   M00373: x => x.A.forEach((a, i) => { const e = x.B[i]; if (!e) return; const p = x.st(a, 'ap'), q = x.st(e, 'ap'); if (p !== q) x.status([p > q ? a : e], '행동불능', 1); }),
   M00401: x => { const a = x.A[0]; if (a) x.status(x.B.filter(u => x.raw(u, 'ap') <= (a.kills || 0)), '행동불능', 1); },
-  M00404: x => x.stripItems(x.B),
+  M00404: x => { x.stripItems(x.B); for (const u of x.B) if (u.item) x.breakItem(u); },   // 적 핸드가 차 있으면 소각장으로(원작)
   M00407: x => { const n = x.hand(x.me).filter(d => d.t === 'I').length; x.status([...x.A, ...x.B].filter(u => u.lv <= n), '행동불능', 1); },
   M00425: x => { if (x.magics(x.foe).length) x.status(x.B, '행동불능', 1); },
   M00475: x => x.toHand(x.B.slice(0, Math.floor(x.A.filter(u => u.lv <= 2).length / 2))),
@@ -644,7 +644,7 @@ export const CUSTOM = {
   M01556: x => { const n = Math.ceil(x.back(x.me, '호수유적') / 2); if (!n) return; x.make('유적의신비', 'next', n); x.swapLand(x.me, '호수유적', '인어기둥'); },
   M01601: x => { const n = Math.floor(x.back(x.me, '바닷속풍경') / 2); if (!n) return; x.make('폭풍우', 'last', n); x.swapLand(x.me, '바닷속풍경', '파도지대', n); },
   M01792: x => { const h = x.hand(x.me).find(d => d.t === 'U' && d.at === '숲' && (d.eq || []).includes('장비')); if (!h || !x.me.back.some(l => x.card(l).at === '숲')) return; const L = x.A.filter(u => x.eq(u, '마법') && x.d(u).at === '숲'); if (!L.length) return; x.morph(L, h.n); let k = L.length; for (const l of [...x.me.back]) { const d = x.card(l); if (k && d.at === '숲') { x.swapLand(x.me, d.n, '인어기둥'); k--; } } },
-  M01881: x => { const L = [...x.A, ...x.B], k = Math.max(0, ...L.map(u => u.kills || 0)); if (!k) return; const a = x.A.find(u => u.kills === k && x.d(u).aff === '솔져'); if (a) x.morph([a], '히어로'); },
+  M01881: x => { const k = u => u.kills || 0, top = L => L.reduce((m, u) => (!m || k(u) > k(m) ? u : m), null), a = top(x.A), b = top(x.B); if (a && (!b || k(a) > k(b)) && x.d(a).aff === '솔져') x.morph([a], '히어로'); },
   M01906: x => { const a = x.A.find(u => x.eq(u, '장비') || x.eq(u, '마법')); if (!a) return; const b = x.A.find(u => u !== a && x.eq(u, '야수') && u.lv < a.lv); if (b) x.morph([b], '가겐츄언'); },
   M01946: x => { const n = x.hand(x.me).filter(d => d.t === 'L').length; if (!n || !x.A.length) return; x.add(x.A.slice(0, 1), { dp: -n }); x.swapHand(x.me, d => d.t === 'L', '데빌헤드'); },
   M02020: x => { const a = x.A[0]; if (!a) return; const n = x.colored(a); x.kill([a]); if (!x.live(a) && n) x.morph(x.B.slice(-n), '린'); },

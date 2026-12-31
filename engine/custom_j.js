@@ -390,7 +390,7 @@ Object.assign(P_, {
   M03429: x => { if (!allU(x, d => d.race === '뱀파이어')) return; const a = x.A.at(-1); if (!a) return; const n = x.up(a); if (!n) return; const L = x.B.slice(0, n); set(x, L, AH(2)); x.grant(L.filter(x.live), '일반공격'); toColor(x, a, 1); },
   M03434: x => { const n = gc(x, x.me, named('아침의환영', '환상의얼음성')).length + hfc(x, '아침의환영', '환상의얼음성'); if (!n) return; const L = x.A.filter(u => x.d(u).race === '일루젼').slice(0, n); if (x.attacking()) x.status(L, '상급강화', 2); else x.status(L, '상급스트랭스', 3); },
   M03441: x => { const bb = d => d.aff === '빛바람용병단', A = x.A.filter(u => u.item && bb(x.d(u))), n = x.magics(x.foe).length, T = x.B.slice(0, n), H = hc(x.me).filter(c => bb(x.card(c)));
-    if (H.length < half(T.length)) return; perm(x, A, { ap: 1 }); x.vanish(T); for (const c of H.slice(0, half(T.filter(u => !x.live(u)).length))) toss(x, x.me, c); },
+    if (!H.length || H.length < half(T.length)) return; perm(x, A, { ap: 1 }); x.vanish(T); for (const c of H.slice(0, half(T.filter(u => !x.live(u)).length))) toss(x, x.me, c); },
   M03442: x => { const a = x.A.filter(u => x.d(u).aff === '트윙클').at(-1); if (!a) return; const n = Math.min(5, half(x.st(a, 'ap'))); if (n) add(x, x.A.filter(u => x.d(u).aff === '빛바람용병단'), AH(n)); upAdd(x, a, -1); },
   M03444: x => { if (!x.me.back.length) return; x.land(x.me); let n = 5; const [c] = take(x, x.me, named('산불'));
     if (c) { n = 6; const H = hc(x.foe); if (H.length) toss(x, x.foe, minBy(H, h => is(x, h, 'L') ? 1 : lvOf(x, h))); } nextSoul(x.me, '불', n);

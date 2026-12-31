@@ -188,7 +188,7 @@ function become(x, o, name) {
   const id = x.idOf(name, 'U') || x.idOf(name, 'M'); if (!id) throw new Error('없는 카드 ' + name);
   const side = o.owner, slot = o.slot;
   if (o.kind === 'U') x.morphTo(o, id);
-  else if (x.S.cards[id].t === 'M') x.S.players[side].field[slot] = { ...o, card: { id, k: x.S.uid++, made: true }, lv: x.S.cards[id].lv || 0 };
+  else if (x.S.players[side].grave.push(o.card), x.S.cards[id].t === 'M') x.S.players[side].field[slot] = { ...o, card: { id, k: x.S.uid++, made: true }, lv: x.S.cards[id].lv || 0 };
   else { x.S.players[side].field[slot] = null; const [u] = born(x, name, 'empty', 1, false, side); if (u) relocate(x, u, side, slot); }
   return x.S.players[side].field[slot];
 }
@@ -196,7 +196,7 @@ function become(x, o, name) {
 function becomeCard(x, o, c) {
   const side = o.owner, slot = o.slot;
   if (o.kind === 'U') { const n = swapU(x, o, c.id); if (n && n !== o) { n.card = c; n.lv = c.lvOv ?? x.card(c).lv ?? 0; } return n; }
-  x.S.players[side].field[slot] = null; const u = put(x, c, 'empty', false, side); if (u) relocate(x, u, side, slot); return u;
+  x.S.players[side].grave.push(o.card); x.S.players[side].field[slot] = null; const u = put(x, c, 'empty', false, side); if (u) relocate(x, u, side, slot); return u;
 }
 const copyCard = (x, c, o = {}) => ({ ...c, k: x.S.uid++, made: true, ...o });
 const handI = (P, f) => P.hand.findIndex(c => c && f(c));
@@ -292,7 +292,7 @@ Object.assign(P_, {
   E00124: { on: x => { const m = mg(x); if (!m) return; m.lv += 3; const v = x.A.find(v => v.lv === m.lv); if (v) x.kill([v]); } },
   E00125: { on: x => { const u = x.su; if (!u || x.d(u).n === '리빙일루젼') return; const lv = u.lv, n = become(x, u, '리빙일루젼'); if (n && n !== u) { setBase(n, { ap: lv, hp: lv }); setLv(n, lv); } } },
   E00126: { on: x => { const u = x.su; if (!u) return; const n = Math.max(0, x.st(u, 'ap') - 1) + Math.max(0, x.st(u, 'hp') - 1); x.set([u], { ap: 1, hp: 1 }); x.pool(x.B.filter(v => v !== u).slice(0, 3), n, 'AP→DP→HP'); } },
-  E00127: { on: x => { const u = x.su; if (!u || !u.item || x.card(u.item).at !== '숲' || freeHand(x.me) < 1) return; const it = u.item, n = x.card(it).lv || 0; u.item = null; u.mods = u.mods.filter(m => m.src !== it.id); if (u.gsk?.src === it.id) u.gsk = null; x.addHand(x.me, it); x.hp([...x.A, ...x.B], n); } },
+  E00127: { on: x => { const u = x.su; if (!u || !u.item || x.card(u.item).at !== '숲' || freeHand(x.me) < 1) return; const it = u.item, n = x.card(it).lv || 0; x.takeOff(u); x.addHand(x.me, it); x.hp([...x.A, ...x.B], n); } },
   E00128: { end: x => { const n = 5 - (x.su ? x.st(x.su, 'dp') : 0); if (n > 0) x.dmg(x.A.slice(0, 2), n, ['dp', 'hp']); } },
   E00131: { on: x => { const u = x.su; if (!u || x.d(u).race !== '자이언트') return; const v = x.B.find(v => v.lv >= 4); if (!v) return; const n = v.lv - 1; if (v.lvBack == null) v.lvBack = v.lv; v.lv = 1; x.add([v], { ap: -n, hp: -n }); } },
   E00132: { on: x => { const o = sc(x); if (!o) return; const v = x.side.field.slice(x.slot + 1).find(v => v && v.kind === o.kind); if (v) stunU(x, [v]); } },

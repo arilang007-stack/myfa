@@ -1,13 +1,14 @@
 import { clearEquipCost } from './shadow_helpers.js';
 // 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
+import { KEEP_ITEM } from './data/keep-item.js';
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
 import { unitStats, coinCount, coinDelta } from './parse.js';
 import { frail, symOf, baseSym, productionKinds } from './effects.js';
 import { CUSTOM } from './custom.js';
 import { auraNow, runEffects, runSkills, directAttackSkill, midSkill, secondBoost, synergy, initCards, statusTick, stunned, enchantStateStart,
-         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync } from './effects.js';
+         giveStatus, deckInit, magicWatch, upkeepOf, fieldSoulBase, handUnitUpkeep, shadowsOf, shadowOpen, shadowCost, useShadow, useHero, heroUsable, equipAll, freeEquip, itemSkill, publicSkillNames, magicUsed, swapGrave, itemCoinSync, resetTurn } from './effects.js';
 
 export const DEFAULT_OPTIONS = {
   life: 50, hand: 6, slots: 5, backfield: 10,
@@ -671,10 +672,12 @@ export function fxTransform(S, u, id, o = {}) {
     ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id, ...(publicResult && { publicResult: true }) }); synergy(S, hooks(S)); return;
   }
   const n = makeUnit(S, P, { id, k: S.uid++, made: true }, u.slot);
-  if (u.item) P.grave.push(u.item);
+  const it = u.item, keep = it && S.castM && KEEP_ITEM.has(S.castM.card.id);
+  if (it && !keep) P.grave.push(it);
   n.acted = u.acted;
   P.field[u.slot] = n;
   ev(S, { e: 'transform', p: P.i, slot: u.slot, from: u.card.id, id });
+  if (keep) { u.item = null; n.item = it; const rate = n.rate; runEffects(S, hooks(S), it.id, P.i, ['passive'], { unit: n, src: it.id }); ownRate(n, it, rate); itemAdjust(n); }
 }
 // 핸드에서 직접 장착: 원작은 장착 효과(아이템빌드업)를 먼저, 아이템 능력치를 나중에 붙임
 // 원작: 아이템 기술이 그 전에 부여된 기술·기술봉쇄를 덮어씀
@@ -692,7 +695,7 @@ function ownRate(u, it, rate) { if (!it || u.item !== it) return; it.rateOwn = (
 function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
-  if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; }
+  if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; resetTurn(u); }
   u.item = o.card || { id, k: S.uid++, made: true }; itemReset(u);
   if (o.plus) u.item.plus = { ...o.plus };
   itemPlus(u);

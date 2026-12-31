@@ -176,7 +176,7 @@ const CARDS = {
     else if (['알수없는반지', '알수없는벨트', '알수없는투구'].includes(n)) { const c = x.hand(x.me).filter(d => d.t === 'I' && d.n.startsWith('알수없는')).length + x.A.filter(u => u.item && x.card(u.item).n.startsWith('알수없는')).length; mod(x, x.B.slice(0, 3), { ap: -c, hp: -c }); }
     else if (['알수없는갑옷', '알수없는검', '알수없는신발'].includes(n)) x.hp(x.B.slice(-1), x.st(a, 'ap'));
     else return;
-    if (!x.me.hand[0] && a.item) { x.me.deck.unshift(a.item); a.item = null; resync(x); regen(x, 'M02601', x.srcLv()); } },
+    if (!x.me.hand[0] && a.item) { x.me.deck.unshift(x.takeOff(a)); resync(x); regen(x, 'M02601', x.srcLv()); } },
   M02614: x => { const all = x.onlyField(d => d.aff === '머시너리'); const h = x.me.hand.find(c => c && (d => (d.t === 'I' && d.at === '금속') || (d.t === 'U' && d.aff === '머시너리'))(x.card(c))); if (!h) return;
     const i = x.me.hand.indexOf(h); x.setHand(x.me, i, all ? x.cardAt(x.idOf('그레이트헬름', 'I'), 2) : { id: x.idOf('체인플레이트', 'I'), k: x.S.uid++, made: true }); x.kill(x.B.slice(-1)); },
   M02626: x => { const g = x.A; if (!g.length || !g.every(u => x.d(u).at === '숲') || new Set(g.map(x.kind)).size !== 1) return; mod(x, g, { ap: g.length, hp: g.length });
@@ -300,7 +300,7 @@ const CARDS = {
   M03270: x => { if (x.srcLv() === 1) return tower(x, '금광'); if (x.magics(x.foe).length) { const L = [...new Set([x.B[0], x.B.at(-1)])].filter(Boolean); x.status(L, '행동불능', 1); for (const u of L) u.upd = (u.upd || 0) + 1; return; }
     const h = x.foe.hand.find(c => c && x.card(c).t === 'M'); if (h) x.setHand(x.foe, x.foe.hand.indexOf(h), x.cardAt(h.id, (h.lvOv ?? x.card(h).lv) + 2)); },
   M03271: x => { if (x.srcLv() === 1) return tower(x, '사관학교'); const a = x.A.find(u => u.item); if (a) mod(x, [a], { ap: 4, hp: 4 });
-    const e = x.B.find(u => u.item); if (!e || x.handEmpty(x.me) < 1) return; const id = e.item.id; if (x.addHand(x.me, x.cardAt(id, Math.ceil((x.S.cards[id].lv || 0) / 2), true))) { e.item = null; resync(x); } },
+    const e = x.B.find(u => u.item); if (!e || x.handEmpty(x.me) < 1) return; const id = e.item.id; if (x.addHand(x.me, x.cardAt(id, Math.ceil((x.S.cards[id].lv || 0) / 2), true))) { x.takeOff(e); resync(x); } },
   M03273: x => { if (!x.A.length || !(hasDual(x) || x.only(d => d.aff === '클레제스츄악'))) return; const n = Math.ceil(x.B.length / 2); let k = 0; for (let i = 0; i < n; i++) if (bornN(x, '프라이트너')) k++; if (k) mod(x, x.B.slice(0, 1), { ap: -2 * k, hp: -2 * k }); },
   M03274: x => { const d = ekaSwap(x); if (!d) return; const same = x.B.filter(u => { const at = x.d(u).at; return at === d.at || at === '없음'; }), other = x.B.filter(u => !same.includes(u));
     for (const [L, n] of [[same, 3], [other, 2]]) x.set(L, { ap: u => x.part(u, 'ap', n, Math.floor), hp: u => Math.floor(x.st(u, 'hp') / n) }); },

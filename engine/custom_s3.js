@@ -433,7 +433,7 @@ P.M02878 = x => { const put = c => { if (x.me.back.length >= x.S.opt.backfield) 
   if (!ep34(x)) return; const d = ht(x, x.me, 'L')[0]; if (d && put(newCard(x, d.id))) x.me.lp += 1; };
 // 무기운반
 P.M02880 = x => { const a = x.A[0]; if (!a?.item) return; const b = x.A.find(u => u !== a && !u.item); if (!b) return; const it = a.item, n = ep34(x) ? 3 : 1, plus = { ...it.plus, ap: (it.plus?.ap || 0) + n, hp: (it.plus?.hp || 0) + n };
-  a.item = null; a.mods = a.mods.filter(m => m.src !== it.id); if (a.gsk?.src === it.id) a.gsk = null; x.equip(b, it.id, { plus }); };
+  x.takeOff(a); x.equip(b, it.id, { plus }); };
 // 새로운돌조각
 P.M02881 = x => { const c = hu(x, x.me)[0]; if (!c || !x.B.length) return; const s = x.base(x.card(c)); x.set([...new Set([x.B[0], x.B.at(-1)])], { ap: s.ap, dp: s.dp, hp: s.hp }); if (ep34(x) && !c.gear) c.gear = 'I00441'; };
 // 경계
@@ -951,7 +951,7 @@ P.M02122 = x => { const c = hu(x, x.me).find(c => x.card(c).race === '비스트'
 const plusItem = (u, n) => { u.item.plus = { ...u.item.plus, ap: (u.item.plus?.ap || 0) + n, hp: (u.item.plus?.hp || 0) + n }; for (const k of ['ap', 'hp']) u.mods.push({ s: k, d: n, until: 'perm', src: u.item.id }); };
 // 화염의길
 P.M02646 = x => { const a = x.A.find(u => u.item && FIRE_ITEMS.has(u.item.id));
-  if (a) { const L = a.item.lvOv ?? x.card(a.item).lv ?? 0, t = x.B.find(u => u.lv % 2 === L % 2); if (t) { x.kill([t]); if (!x.live(t) && x.handEmpty(x.me)) { const it = a.item; a.item = null; a.mods = a.mods.filter(m => m.src !== it.id); if (a.gsk?.src === it.id) a.gsk = null; const n = Math.max(1, L - 1); it.lvOv = n; it.lvPerm = true; const k = x.card(it).cost || { a: {}, t: L }; if (n < L) it.costOv = x.cardAt(it.id, n).costOv || k; x.addHand(x.me, it); } } }
+  if (a) { const L = a.item.lvOv ?? x.card(a.item).lv ?? 0, t = x.B.find(u => u.lv % 2 === L % 2); if (t) { x.kill([t]); if (!x.live(t) && x.handEmpty(x.me)) { const it = a.item; x.takeOff(a); const n = Math.max(1, L - 1); it.lvOv = n; it.lvPerm = true; const k = x.card(it).cost || { a: {}, t: L }; if (n < L) it.costOv = x.cardAt(it.id, n).costOv || k; x.addHand(x.me, it); } } }
   for (const u of x.A) if (u.item && FIRE_ITEMS.has(u.item.id)) plusItem(u, 1);
   for (const c of hc(x.me)) if (FIRE_ITEMS.has(c.id)) c.plus = { ...c.plus, ap: (c.plus?.ap || 0) + 1, hp: (c.plus?.hp || 0) + 1 }; };
 // 미궁탈출

@@ -89,7 +89,7 @@ const dropOne = (x, P, f) => { const n = P.back.length; x.dropLands(P, l => f(x.
 function lpBreak(x) { const n = P => tot(P.back, l => prodNeu(x.card(l))); if (n(x.foe) >= n(x.me)) dropOne(x, x.foe, d => !d.lp && prodNeu(d) >= 1); }
 // ---- 아이템 ----
 const wear = (x, u, name) => { if (u && u.kind === 'U' && x.live(u)) x.equip(u, cid(x, name, 'I')); };
-function unequip(x, u) { const it = u.item; if (!it) return null; u.item = null; u.mods = u.mods.filter(m => m.src !== it.id); if (u.gsk?.src === it.id) u.gsk = null; sync(x); return it; }
+function unequip(x, u) { const it = x.takeOff(u); if (!it) return null; sync(x); return it; }
 const breakIt = (x, u) => { const it = unequip(x, u); if (it) x.S.players[u.owner].grave.push(it); return it; };
 const itemPlus = (u, o) => { if (u.item) for (const [s, d] of Object.entries(o)) u.mods.push({ s, d, until: 'equip', src: u.item.id }); };   // 장착해 있는 동안 아이템 수치 +
 // ---- 인첸트 자신 ----

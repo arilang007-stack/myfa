@@ -399,8 +399,11 @@ export function itemCoinSync(S, u) {
   u.coinEff = Object.fromEntries(STATS.map(k => [k, u.coin[k] ? { ...u.coin[k], n: Math.max(0, Math.min(5, u.coin[k].n + add[k])) } : null]));
 }
 function unwear(u) {
-  const id = u.item.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
+  const it = u.item, id = it.id; u.item = null; u.mods = u.mods.filter(m => m.src !== id); if (u.gsk?.src === id) u.gsk = null;
+  resetTurn(u); return it;
 }
+// 원작(12-31 실험): 장착 아이템이 빠지면 능력치를 원래 값에서 다시 계산해서, 그 턴에만 붙은 증감(상태로 오른 것 포함)과 받은 HP 피해가 풀림. 영구 증감은 남음
+export function resetTurn(u) { u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.dmg = 0; }
 // 교체로 소각장에 넣은 원래 카드가 효과 안에서 다른 곳(핸드·덱·필드·백필드)으로도 옮겨졌으면 소각장 쪽을 뺌. 소각장에 두 번 들어간 것도 한 장으로
 export function settleSwaps(S) {
   const L = S.swapped; if (!L) return; S.swapped = null;
@@ -574,7 +577,7 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // 소각장에 간 아이템 원본 it 를 유닛들에게 옮겨 장착. 한 곳이라도 장착되면 원본은 소각장에서 뺌(유닛·소각장 중복 방지)
     regive(it, L) { this.afterAttack(() => { let got = false; for (const u of L) { const old = u.item; this.equip(u, it.id); if (u.item && u.item !== old) got = true; } if (got) this.ungrave(it); }); },
     ungrave: it => { for (const P of S.players) { const i = P.grave.indexOf(it); if (i >= 0) P.grave.splice(i, 1); } },
-    live, breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
+    live, takeOff: u => (u?.item ? unwear(u) : null), breakItem: u => { if (u.item) { S.players[u.owner].grave.push(u.item); H.ev({ e: 'itemGone', p: u.owner, id: u.item.id }); unwear(u); synergy(S, null); } },
     landAt: (P, at) => { const i = P.back.findIndex(x => S.cards[x.id].at === at); if (i < 0) return false; const [L] = P.back.splice(i, 1); P.grave.push(L); H.ev({ e: 'terrainGone', p: P.i, id: L.id }); synergy(S, null); return true; },
     kind: u => [...(d(u).eq || [])].sort().join(), both: (P, n) => handCd(c, P).filter(x => x.n === n).length + P.grave.filter(x => S.cards[x.id].n === n).length,
     status: (L, name, turns) => {                     // 유닛 직접 코드가 건 상태는 건 카드(src)와 그 상태의 효과 ID를 남김
