@@ -1007,7 +1007,7 @@ P.M03774 = x => {   // ×·= 코인은 그대로. 아군은 공격력·체력 �
   const go = (L, d, S) => { for (const u of L) { const e0 = Object.fromEntries(SK3.map(k => [k, u.coin[k] ? Math.max(0, Math.min(5, u.coin[k].n + (u.stCoin?.[k] || 0))) : 0])), c0 = u.coin; u.coin = Object.fromEntries(SK3.map(k => { const c = u.coin[k]; if (!c || !S.includes(k) || !'+-'.includes(c.op)) return [k, c]; const n = Math.min(5, c.n + (c.op === '+' ? d : -d)); return [k, n > 0 ? { ...c, n } : u.stCoin && e0[k] + (c.op === '+' ? d : -d) > 0 ? { ...c, n: 1 } : null]; })); if (u.stCoin) u.stCoin = Object.fromEntries(SK3.map(k => { const c = c0[k], h = c && S.includes(k) && '+-'.includes(c.op); return [k, h ? Math.max(0, Math.min(5, e0[k] + (c.op === '+' ? d : -d))) - (u.coin[k]?.n || 0) : u.stCoin[k] || 0]; })); } };   // 상태로 늘어난 코인까지 지금 값에서 계산
   go(x.A, 2, ['ap', 'hp']); go(x.B, -2, SK3);
 };
-AFTER.M03337 = (x, old) => { const u = x.A.filter(v => x.d(v).race === '놀').at(-1), c0 = u && Object.fromEntries(SK3.map(k => [k, u.coin[k] ? { ...u.coin[k] } : null])); old(x); if (u && x.live(u)) u.mods = u.mods.filter(m => !String(m.s).startsWith('coin_') || m.until !== 'perm'); if (u && x.live(u)) u.coin = Object.fromEntries(SK3.map(k => [k, c0[k] ? { ...c0[k], per: Math.min(9, c0[k].per + 1) } : c0[k]])); };
+AFTER.M03337 = (x, old) => { const u = x.A.filter(v => x.d(v).race === '놀').at(-1), c0 = u && Object.fromEntries(SK3.map(k => [k, u.coin[k] ? { ...u.coin[k] } : null])); old(x); if (u && x.live(u)) u.mods = u.mods.filter(m => !String(m.s).startsWith('coin_') || m.until !== 'perm'); if (u && x.live(u)) u.coin = Object.fromEntries(SK3.map(k => [k, c0[k] ? { ...c0[k], per: Math.min(5, c0[k].per + 1) } : c0[k]])); };
 
 // ── 12판씩 돌려서 나온 드문 차이(12-25 밤) ──
 const swU = (Q, a, b) => { const i = a.slot, j = b.slot; Q.field[i] = b; Q.field[j] = a; b.slot = i; a.slot = j; };
@@ -1205,7 +1205,11 @@ AFTER.M02964 = (x, old) => { if (x.A.some(u => x.d(u).n === '기가스XG') || ro
 AFTER.M02997 = (x, old) => { const n = x.me.grave.length; old(x); if (x.me.grave.length < n && x.B.length && top(x.B, u => u.lv) === top(x.B, u => -u.lv)) x.status([top(x.B, u => u.lv)], '스턴', Infinity); };   // 최고이자 최저면 두 번
 AFTER.M03066 = (x, old) => { const L = x.B.filter(u => x.up(u) === 0 && x.st(u, 'hp') >= 5).slice(0, 3).map(u => [u, u.lv, u.upd || 0]); old(x); for (const [u, n, k] of L) if (x.live(u)) { u.lv = Math.min(10, n + 3); u.upd = k + 3; } };
 P.M03148 = x => { if (!x.pureSoul('빛')) return; for (const u of x.B) if (anySk(x, u)) x.add([u], { ap: -(x.len(u) - 1), hp: -1 }); const L = x.B.filter(u => ['▲', '★'].includes(x.symOf(u, 'ap'))); if (L.length) x.grant(L, '솔감소'); };
-AFTER.M03171 = (x, old) => { if (x.handEmpty(x.me)) return old(x); if (x.pureSoul('빛') && x.B[0]) x.add([x.B[0]], { hp: -x.len(x.B[0]) }); };
+AFTER.M03171 = x => {   // 생성 유소울이 모두 빛일 때만 전체 발동(원작). 핸드가 꽉 차도 소각장 3장은 사라짐
+  if (!x.pureSoul('빛')) return; const f = d => d.t === 'U' && d.at === '빛', t = x.B[0];
+  if (t) x.add([t], { hp: -x.len(t) });
+  if (x.graveN(x.me, f) >= 3) { const room = x.handEmpty(x.me); x.burn(x.me, f, 3); if (room) x.addHand(x.me, x.cardAt(x.idOf('갓보이스', 'M'), 2)); }
+};
 P.M03333 = x => { for (const u of [...x.A, ...x.B]) if (!u.kills) u.kills = 1; const a = x.A.find(u => x.d(u).at === '불'), n = (a?.kills || 0) + sum(x.B, u => u.kills || 0); if (x.B[0] && n) x.add([x.B[0]], { hp: -n }); };
 AFTER.M03459 = (x, old) => { const m = x.hands(x.foe).find(h => cd(x, h).t === 'M' && lvH(x, h) <= 3); if (!m) return old(x); toss(x, x.foe, m); const h = x.hands(x.me)[0]; if (h) { x.me.hand[x.me.hand.indexOf(h)] = newCard(x, x.idOf('더블파이어', 'M')); x.me.grave.push(h); } };
 

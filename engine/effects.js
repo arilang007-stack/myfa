@@ -3128,7 +3128,7 @@ function mutate(S, H, u, s) {
 // value/duration → {name, turns}. turns: Infinity = 무한
 // 원작은 '무작위'처럼 보이는 값을 판 상황(필드·핸드 유닛 수치 합, 카드 번호, 턴)으로 정함
 const cardNo = c => (/^[UMEIL]\d{5}$/.test(c?.id) ? +c.id.slice(1) : 0);
-const fieldSum = (S, H, P) => P.field.reduce((n, v) => (v?.kind === 'U' ? n + H.stat(v, 'ap') + H.stat(v, 'dp') + H.stat(v, 'hp') : n), 0);
+const fieldSum = (S, H, P) => P.field.reduce((n, v) => (v?.kind === 'U' ? n + H.stat(v, 'ap') + H.stat(v, 'dp') + H.stat(v, 'hp') : n + (v?.kind === 'X' && v.body || 0)), 0);   // 이번 마법으로 쓰러진 유닛의 몸도 아직 칸에 있어 합에 듦(원작)
 const handSum = (S, P) => P.hand.reduce((n, c) => { const d = c && S.cards[c.id]; if (d?.t !== 'U') return n; const p = String(d.st || '0/0/0').split('/').map(v => +v.replace(/[^\d-]/g, '') || 0); for (const h of c.hm || []) { const i = ['ap', 'dp', 'hp'].indexOf(h.s); if (i >= 0) p[i] = h.set != null ? h.set : p[i] + (h.d || 0); } return n + p[0] + p[1] + p[2]; }, 0);
 export function statusArg(value, dur) {
   if(value==='status=열사;on_soul_cost=자신의 유소울 1개를 무소울로 교체')value='status=열사';

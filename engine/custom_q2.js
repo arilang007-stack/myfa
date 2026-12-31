@@ -129,7 +129,7 @@ M.M03526 = {
   activated: x => {
     const L = x.A.filter(u => kin(x, u));
     const bad = v => v === '★' || v === '▼';
-    for (const u of L) { for (const k of ['ap', 'dp', 'hp']) if (bad(u.sym[k])) u.sym[k] = ''; u.mods = u.mods.filter(m => !bad(m.sym)); }
+    for (const u of L) { u.mods = u.mods.filter(m => !bad(m.sym)); for (const k of ['ap', 'dp', 'hp']) if (bad(u.sym[k])) u.mods.push({ s: 'symrm:' + k, syms: ['★', '▼'], until: 'perm', src: 'M03526' }); }   // 막혀 있던 보너스는 그 턴엔 되살아나지 않음(원작)
     x.bestow(L, '유사', 3, 'M03526');
     if (x.A.length && x.A.every(u => x.d(u).race === '미어캣') && x.mu(x.me) >= 1) x.summonAt('U06406', 'last');
   },

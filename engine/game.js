@@ -405,7 +405,7 @@ function flip(S, u, rate) {
 function destroy(S, P, u, why, by = null) {
   if (P.field[u.slot] !== u) return;
   // 마법 효과가 도는 동안 파괴된 카드는 효과가 끝날 때까지 자기 칸을 차지함(12-25 원작 확인)
-  P.field[u.slot] = S.casting ? { kind: 'X', card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); u.dead = true;
+  P.field[u.slot] = S.casting ? { kind: 'X', body: u.kind === 'U' ? stat(u, 'ap') + stat(u, 'dp') + stat(u, 'hp') : 0, card: u.card, owner: P.i, slot: u.slot, lv: 0, base: { ap: 0, dp: 0, hp: 0 }, sym: {}, st: [], mods: [], acted: true } : null; P.grave.push(u.card); u.dead = true;
   if (!S.inBattle) (P.left = P.left || []).push(u);     // 준비 단계 등에서 파괴: 상성 상대로는 이번 배틀 끝까지 남음
   u.card.gk = u.kills || 0; u.card.gst = !!u.st?.length;     // 소각장에서 '킬 수'·'상태가 부여된' 유닛을 고르는 카드용
   if (u.item) { u.fell = u.item; P.grave.push(u.item); ev(S, { e: 'itemGone', p: P.i, id: u.item.id }); }   // fell = 함께 소각장에 간 아이템
