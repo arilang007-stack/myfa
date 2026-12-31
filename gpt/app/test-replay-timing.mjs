@@ -473,3 +473,40 @@ console.log('PASS hidden soul privacy: paid spell/enchant, public unit/terrain, 
   assert.ok(reveal);assert.equal(reveal.board[1].metrics.soul,7);
 }
 console.log('PASS undisclosed enchant upkeep across turns; public income and exact reveal');
+
+/* Empty slots render the top enchant without turning it into a public combatant.
+   Snapshot art must never consult the current engine card or hidden lower stack. */
+{
+  const source=appSource.slice(appSource.indexOf('function slotEnchantFace('),appSource.indexOf('// Use the same engine-backed player information'));
+  const clickable=[],faces=[];
+  const m=(tag,cls,text='')=>{
+    const e=node(cls);e.tag=tag;e.textContent=text;
+    e.addEventListener=(type,fn)=>{if(type==='click')clickable.push(fn)};
+    e.replaceWith=n=>{const parent=e.parentElement;parent.children[parent.children.indexOf(e)]=n;n.parentElement=parent;};
+    return e;
+  };
+  const put=(p,...children)=>{p.children.push(...children);for(const c of children)c.parentElement=p;};
+  const ctx={mk:m,put,btn:(label,fn,cls)=>m('button',cls,label),visibleEnchant:e=>e?.owner===0||e?.open===true,
+    name:id=>id,liveSoulMarks:(_,c)=>{assert.ok(c.id);return 'live-marks';},S:{},
+    cardPresentation:'simple',simpleFace:(c,view,marks,note,snapshot)=>{faces.push({id:c.id,marks,snapshot});return m('span','face')},
+    costFace:()=>{throw Error('unexpected raw face')},dropTarget:(el,ref)=>{el.dataset.dropZone=ref.zone;el.dataset.dropPlayer=ref.p},
+    openDetail:ref=>ctx.lastRef=ref,openAttachmentInfo(){},openEnchantPicker(){},$:()=>({dataset:{layout:'b'}})};
+  const {slotEnchantFace,attachEnchant}=new Function(...Object.keys(ctx),source+';return {slotEnchantFace,attachEnchant};')(...Object.values(ctx));
+  const own={owner:0,card:{id:'E001'}},hidden={owner:1,card:{id:'PRIVATE'}},open={owner:1,open:true,card:{id:'E002'}};
+  for(const [side,stack,snapshot,expected] of [[0,[own],false,'E001'],[1,[own],false,'E001'],[0,[own,hidden],false,null],[1,[open],false,'E002'],
+    [0,[{owner:1,id:null}],true,null],[1,[{owner:1,id:'E002',souls:['light']}],true,'E002']]){
+    const cell=m('div','field-slot');const base=m('button','card empty');put(cell,base);
+    const before=faces.length;attachEnchant(cell,side,0,stack,false,snapshot);
+    const tile=cell.children[0];assert.ok(tile.cls.includes('enchant-slot-card'));assert.equal(tile.dataset.publicKey,undefined);assert.equal(tile.dataset.publicCard,undefined);
+    assert.equal(cell.dataset.enchantCount,String(stack.length));assert.equal(faces.length-before,expected?1:0);
+    if(expected)assert.equal(faces.at(-1).id,expected);else assert.ok(tile.cls.includes('enchant-slot-hidden'));
+    if(!snapshot&&side===0)assert.equal(tile.dataset.dropZone,'field');
+    if(snapshot)assert.equal(tile.dataset.dropZone,undefined);
+    if(expected&&snapshot)assert.deepEqual(faces.at(-1).marks,['light']);
+    const occupied=m('div','field-slot'),unit=m('button','card');put(occupied,unit);attachEnchant(occupied,side,0,stack,true,snapshot);
+    assert.equal(occupied.children[0],unit);assert.equal(occupied.children.length,2);
+  }
+  const face=slotEnchantFace(0,2,[own,open],false);
+  clickable.at(-1)();assert.deepEqual(ctx.lastRef,{p:0,zone:'enchant',i:2,j:1});
+}
+console.log('PASS empty enchant slot face: owner/public/hidden snapshot, top stack, drop target, occupied card and detail click');
