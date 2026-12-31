@@ -65,11 +65,14 @@ console.log('PASS real engine: both attack sides, heads/tails, retained coins, a
  // This checks sequencing, not CSS pixels or browser animation rendering.
 const appSource=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
 const playSource=appSource.slice(appSource.indexOf('async function playReplay('),appSource.indexOf('function replayToggle('));
+const sourceCode=appSource.slice(appSource.indexOf('function replaySource('),appSource.indexOf('// Replay the local hand'));
+const vacancyCode=appSource.slice(appSource.indexOf('let replaySources=[];'),appSource.indexOf('function replayInert('));
 function node(cls=''){
-  const el={cls,dataset:{},style:{},children:[],open:false,hidden:false,textContent:'',
+  const el={cls,get className(){return this.cls;},dataset:{},style:{},children:[],open:false,hidden:false,textContent:'',
     classList:{contains:c=>cls.split(' ').includes(c),add(c){el.cls+=' '+c;}},
     setAttribute(k,v){this[k]=v;},
-    replaceChildren(...children){this.children=children;},
+    replaceChildren(...children){this.children=children;for(const c of children)c.parentElement=this;},
+    remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(c=>c!==this);},
     querySelector(s){return this.children.find(c=>c.cls===s.slice(1));},
     getBoundingClientRect(){return {width:100,height:145,left:0,top:0};},
     animate(){assert.notEqual(this.children[0]?.dataset.action,'destroy','destroyed actor must not fly or scale');},
@@ -87,27 +90,47 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
     $,
     S,localHands:snapshots,replaySpeed:speed,gameId:1,
     closeCardZoom(){},closeShadowPicker(){},closeEnchantPicker(){},closeBoardPanel(){},
-    syncReplaySpeed(){},replayInert(){},clearReplaySources(){},markReplayChanges(){},markCastSlot(){},
+    syncReplaySpeed(){},replayInert(){},markReplayChanges(){},markCastSlot(){},
     hideReplay(){stage.hidden=true;},
     replayFrames, freshCoinRoll, COIN_TIMING, IMPACT_TIMING,replayActorAt,replayActorBefore,
-    showReplayBoard(b){board=b;timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
-    replaySource(v){const origin=node('field-card');origin.dataset.field=String(v.field??v.p);origin.dataset.slot=String(v.slot);return {origin};},mk:(_,cls)=>node(cls),put:(el,...children)=>{el.children.push(...children);if(children.some(c=>c.dataset.slotEffect==='1'))timeline.push({type:'slot-fx',field:el.dataset.field,slot:el.dataset.slot});},
+    showReplayBoard(b){board=b;for(const P of b||[]){
+      const field=node('field');field.replaceChildren(...P.field.map((u,j)=>{
+        const cell=node('field-slot');Object.assign(cell.dataset,{slotNumber:String(j+1),engineSlot:String(u?.engineSlot??-1),field:String(P.p),slot:String(j)});
+        const tile=node(u?.kind==='hidden'?'back field-hidden':u?'card':'card empty');
+        if(u?.id)Object.assign(tile.dataset,{publicCard:u.id,publicKey:String(u.key)});
+        cell.replaceChildren(tile);return cell;
+      }));$(P.p?'enemy':'mine').replaceChildren(field);
+    }timeline.push({type:'board',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,board:b});},
+    mk:(_,cls)=>node(cls),put:(el,...children)=>{el.children.push(...children);for(const c of children)c.parentElement=el;if(children.some(c=>c.dataset.slotEffect==='1'))timeline.push({type:'slot-fx',field:el.dataset.field,slot:el.dataset.slot});},
     replayCard(v,view){const c=node('replay-card');c.dataset.action=v.action||'';const stats=node('replay-stats');
       stats.textContent=(v.stats||[]).join('/');assert.deepEqual(v.stats,view?.stats?.map(s=>s.value)??v.stats);
       c.children=[stats,...(v.f?[node('replay-coins')]:[])];return c;},
     battleEffect(f){if(!f.fx)return null;const e=node('battle-fx');e.children=[node('fx-damage')];return e;},
     optionalSprites:async()=>null,window:{battleMedia:{effect(){}}},
     returnPair:async()=>{},
-    pauseReplay:async(ms)=>{timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,
+    pauseReplay:async(ms)=>{const vacant=[0,1].flatMap(p=>($(p?'enemy':'mine').children[0]?.children||[]).flatMap(cell=>{
+      const original=cell.children[0],blank=cell.children.find(c=>c.dataset.replayVacant==='1');
+      assert.equal(!!original.dataset.replaySource,!!blank,'vacated source must show numbered empty slot');
+      if(blank){assert.equal(blank.cls,'card empty replay-vacant');return [{p,key:original.dataset.publicKey,id:original.dataset.publicCard,slot:Number(cell.dataset.engineSlot)}];}return [];
+    }));
+    const current=frames[Number($('replay-progress').textContent.split(' / ')[0])-1];
+    if(current)for(const v of current.cards){
+      if(v.action==='destroy')continue;
+      const actual=board?.[v.p]?.field.find(u=>u&&(v.key!=null?u.key===v.key&&u.id===v.id:u.engineSlot===v.slot&&(u.id===v.id||u.kind==='hidden')));
+      if(actual)assert.ok(vacant.some(x=>x.p===v.p&&x.slot===actual.engineSlot),'central actor must vacate its actual field slot: '+current.kind);
+    }
+    if(current?.kind==='enchant')assert.deepEqual(vacant,[],'enchant must not vacate any slot');
+    timeline.push({type:'wait',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,clock,ms,board,vacant,
       info:$('replay-info').textContent,actions:$('replay-cards').children.map(a=>a.children[0].dataset.action),
       centralFX:$('replay-effects').children.length,players:$('replay-cards').children.map(a=>Number(a.dataset.player)),
       stats:$('replay-cards').children.map(a=>a.children[0].querySelector('.replay-stats')?.textContent)});
       clock+=ms;if(skipKind===stage.dataset.kind&&(skipKind!=='coin'||stage.dataset.coinPhase==='toss'))stop();},
     // Variables that the replay function mutates are supplied in its own closure below.
   };
-  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[],replaySources=[];\n'+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;}};');
-  const {run,stop}=factory(...Object.values(callbacks));
-  await run(events,1);assert.equal(stage.hidden,true);
+  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[];\n'+sourceCode+vacancyCode+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;},clear:clearReplaySources};');
+  const {run,stop,clear}=factory(...Object.values(callbacks));
+  await run(events,1);assert.equal(stage.hidden,true);clear();
+  for(const p of [0,1])for(const cell of $(p?'enemy':'mine').children[0]?.children||[])assert.ok(cell.children.every(c=>!c.dataset.replaySource&&!c.dataset.replayVacant),'skip/end must clear temporary vacancy');
   if(fixture)return timeline;
   const firstCoin=frames.find(f=>f.kind==='coin');
   const roll=timeline.find(x=>x.type==='wait'&&x.phase==='toss');
@@ -255,3 +278,7 @@ const pre=extra.frames.find(f=>f.kind==='magic-pair');
 assert.ok(pre.board[1].field.some(u=>u?.kind==='hidden'&&u.engineSlot===1));
 assert.ok(pre.cards.every(c=>c.id!=='M99003'));
 console.log('PASS dual spell prelude and level/attacker order: 6 cases, both-side destruction cancellation, hidden unrelated spell, actual replay sequence');
+
+assert.match(css,/\[data-replay-source\][\s\S]*?\.attached-item\{visibility:hidden\}/);
+assert.match(css,/\.field-slot>\.replay-vacant\{[\s\S]*?position:absolute/);
+console.log('PASS numbered empty source slots for real combat/magic replay frames, including deferred reveal, enchant and cleanup');
