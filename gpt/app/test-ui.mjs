@@ -274,8 +274,10 @@ try {
             card.click();assert.equal(nodes.detail.open,true);
             const trigger=walk(nodes['detail-body'],e=>e.className==='detail-zoom-trigger')[0];assert.ok(trigger);
             trigger.click();assert.equal(nodes['card-zoom'].open,true);
-            assert.deepEqual(walk(nodes['card-zoom-body'],e=>e.className.startsWith('unit-value ')).map(e=>e.textContent),numbers.map(e=>e.textContent));
-            assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='unit-kill-marker')[0].textContent,kill[0].textContent);
+            assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image').length,1);
+            assert.match(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image')[0].src,/assets\/cards\/[^/]+\.webp$/);
+            assert.equal(walk(nodes['card-zoom-body'],e=>e.className.startsWith('unit-value ')||e.className==='unit-kill-marker'||e.className==='live-souls').length,0);
+            assert.deepEqual(walk(trigger,e=>e.className.startsWith('unit-value ')).map(e=>e.textContent),numbers.map(e=>e.textContent));
             nodes['card-zoom'].listeners.cancel({preventDefault(){}});assert.equal(nodes['card-zoom'].open,false);
             nodes['close-detail'].click();fieldZoomChecked=true;
           }
@@ -302,7 +304,9 @@ try {
           const image=walk(trigger,e=>e.className==='detail-image')[0];trigger.click();
           assert.equal(nodes['card-zoom'].open,true);assert.equal(nodes['card-zoom'].mode,'modal');
           assert.equal(nodes['card-zoom-title'].textContent,nodes['detail-title'].textContent);
-          assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image')[0].src,image.src);
+          assert.match(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image')[0].src,/assets\/cards\/[^/]+\.webp$/);
+          assert.equal(walk(nodes['card-zoom-body'],e=>e.className.includes('hand-cost-badge')||e.className==='live-souls'||e.className==='unit-changes').length,0);
+          assert.equal(walk(nodes['card-zoom-body'],e=>e.className==='zoom-image')[0].src,image.src); // unmodified mock art
           assert.equal(nodes.detail.open,true);
           nodes['close-card-zoom'].click();assert.equal(nodes['card-zoom'].open,false);assert.equal(nodes.detail.open,true);
           zoomModes.add(nodes.detail.mode);
