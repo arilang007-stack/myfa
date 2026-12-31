@@ -1123,10 +1123,41 @@ function openEnchantPicker(p,i){
   for(let j=ench.length-1;j>=0;j--)put(body,enchantTile(p,i,j,ench[j],j===ench.length-1));
   if(!dialog.open)dialog.showModal();
 }
-// Show just a public count in the actual slot. Keep the original unit, magic,
-// or empty placeholder fully visible, including its independent click/drag target.
+// An empty physical field slot can show its top enchant without becoming a
+// combatant. Use the same card face as other cards, and the public snapshot
+// only during replay; never look up the live card behind a hidden snapshot.
+function slotEnchantFace(p,i,ench,snapshot=false){
+  const top=ench.at(-1),j=ench.length-1;
+  const visible=snapshot?!!top?.id:visibleEnchant(top);
+  const card=visible?(snapshot?{id:top.id}:top.card):null;
+  const tile=mk(snapshot?'div':'button','card enchant-slot-card'+(visible?'':' enchant-slot-hidden back'));
+  if(!snapshot)tile.type='button';
+  tile.dataset.zone='field';tile.dataset.index=String(i);tile.dataset.player=String(p);
+  // The slot is still a valid unit/magic placement target. No publicCard or
+  // publicKey: the replay engine must never move the enchant into the clash.
+  if(!snapshot&&p===0)dropTarget(tile,{p:0,zone:'field',i});
+  const label=visible?name(card.id):'비공개 인챈트';
+  tile.setAttribute('aria-label',(i+1)+'번 칸 '+label+(snapshot?'':' · 카드 정보'));
+  if(visible){
+    const marks=snapshot?top.souls:liveSoulMarks(S,card);
+    put(tile,cardPresentation==='simple'?simpleFace(card,null,marks,'',snapshot):costFace(card,'art',marks),mk('span','art-fallback',label));
+  }else put(tile,mk('span','hidden-symbol','◆'),mk('span','hidden-label','인챈트 뒷면'));
+  if(!snapshot)tile.addEventListener('click',()=>{
+    if(visible)openDetail({p,zone:'enchant',i,j});
+    else if($('battle').dataset.layout==='b')openAttachmentInfo(p,i,'enchant',tile);
+    else openEnchantPicker(p,i);
+  });
+  return tile;
+}
+// Keep occupied card, attachment and drag controls independent. Empty slots
+// show the stack's top card, and always retain the existing stack-count badge.
 function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
   cell.dataset.enchantCount=String(ench.length);
+  if(!occupied&&ench.length){
+    const previous=cell.children[0];
+    const face=slotEnchantFace(p,i,ench,snapshot);
+    if(previous)previous.replaceWith(face);else put(cell,face);
+  }
   const trigger=snapshot?mk('span','enchant-trigger'):btn('',()=>{if($('battle').dataset.layout==='b')openAttachmentInfo(p,i,'enchant',trigger);else openEnchantPicker(p,i);},'enchant-trigger');
   trigger.dataset.enchantCount=String(ench.length);
   trigger.dataset.index=String(i);trigger.dataset.player=String(p);
