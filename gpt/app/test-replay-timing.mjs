@@ -91,7 +91,7 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
     $,
     S,localHands:snapshots,replaySpeed:speed,gameId:1,
     closeCardZoom(){},closeShadowPicker(){},closeEnchantPicker(){},closeBoardPanel(){},
-    syncReplaySpeed(){},replayInert(){},markReplayChanges(){},markCastSlot(){},
+    syncReplaySpeed(){},replayInert(){},markReplayChanges(){},markCastSlot(){},onLogUpdate(limit){timeline.push({type:'log-limit',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,limit});},syncActorShadow(){},
     hideReplay(){stage.hidden=true;},
     replayFrames, freshCoinRoll, COIN_TIMING, IMPACT_TIMING,replayActorAt,replayActorBefore,
     showReplayBoard(b){board=b;for(const P of b||[]){
@@ -128,7 +128,7 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
       clock+=ms;if(skipKind===stage.dataset.kind&&(skipKind!=='coin'||stage.dataset.coinPhase==='toss'))stop();},
     // Variables that the replay function mutates are supplied in its own closure below.
   };
-  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[];\n'+sourceCode+vacancyCode+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;},clear:clearReplaySources};');
+  const factory=new Function(...Object.keys(callbacks),'let skipReplay=false,replaying=false,available=[],replayLogLimit=null;\nfunction updateBattleLog(){onLogUpdate(replayLogLimit);}\n'+sourceCode+vacancyCode+playSource+'\nreturn {run:playReplay,stop:()=>{skipReplay=true;},clear:clearReplaySources};');
   const {run,stop,clear}=factory(...Object.values(callbacks));
   await run(events,1);assert.equal(stage.hidden,true);clear();
   for(const p of [0,1])for(const cell of $(p?'enemy':'mine').children[0]?.children||[])assert.ok(cell.children.every(c=>!c.dataset.replaySource&&!c.dataset.replayVacant),'skip/end must clear temporary vacancy');
@@ -264,6 +264,9 @@ for(const side of [0,1])for(const levels of [[1,1],[1,3],[3,1]]){
   const activate=timeline.findIndex(x=>x.kind==='magic'&&x.type==='wait');
   assert.ok(arrive>=0&&activate>arrive);
   assert.equal(timeline[activate].actions[first],'cast');assert.equal(timeline[activate].centralFX,1);
+  const logStart=s.S.log.length-s.events.length,firstEvent=s.events.findIndex(e=>e.e==='magic');
+  assert.equal(timeline.find(x=>x.type==='log-limit'&&x.kind==='magic-pair').limit,logStart+firstEvent);
+  assert.equal(timeline.find(x=>x.type==='log-limit'&&x.kind==='magic').limit,logStart+firstEvent+1);
   assert.ok(!timeline.some(x=>x.type==='sound'&&x.kind==='magic-pair'));
   assert.deepEqual(timeline.filter(x=>x.type==='sound'&&x.kind==='magic').map(x=>x.cue),first===side?['spellfire','spellwater']:['spellwater','spellfire']);
 }
@@ -311,3 +314,48 @@ assert.equal(actionSound(example,{m:{at:'물'}},true),'turnstart');
 assert.equal(actionSound([{e:'hit'}],{},true),null);
 assert.equal(actionSound([...example,{e:'end'}],{},true),'bell2');
 console.log('PASS sound cue mapping: all eight attributes, magic/enchant, hidden placement, replay timing and no duplicate combat sound');
+
+// Only local, still-present shadow abilities are captured at each public board.
+{
+  const cards=structuredClone(defs),deck=Array(30).fill('U99004');
+  const abilities={U99001:{sh:[{n:'시험 능력',c:{b:1,o:1},rows:[]}]}};
+  const S=newGame({cards,effects:{},abilities,decks:[deck,deck],seed:123});
+  for(const P of S.players)hooks(S).summon(P,'U99001',0,{});
+  act(S,{t:'ready'});
+  const events=act(S,{t:'ready'},{captureReplay:true});
+  const board=events.find(e=>e.board?.[0].field.some(u=>u?.id==='U99001')).board;
+  const own=board[0].field.find(u=>u?.id==='U99001'),other=board[1].field.find(u=>u?.id==='U99001');
+  assert.equal(own.shadowInfo.all[0].n,'시험 능력');
+  assert.deepEqual(own.shadowInfo.rows[0].cost,{a:{불:1},t:2});
+  assert.ok(!other||!Object.hasOwn(other,'shadowInfo'),'opponent shadow snapshot not exposed');
+}
+{
+  const fake=(cls='',id='')=>({className:cls,id,children:[],attrs:new Set(),classList:{contains:c=>cls.split(' ').includes(c)},matches(sel){return sel.split(',').some(s=>this.classList.contains(s.slice(1)));},hasAttribute(k){return this.attrs.has(k);},setAttribute(k){this.attrs.add(k);},removeAttribute(k){this.attrs.delete(k);}});
+  const ids=Object.fromEntries(['enemy','mine','status','turn-actions','board-options','battle-tools'].map(id=>[id,fake('',id)]));
+  const field=fake('field'),cell=fake('field-slot'),card=fake('card'),shadow=fake('shadow-trigger'),hand=fake('hand');
+  cell.children=[card,shadow];field.children=[cell];ids.mine.children=[field,hand];
+  const controls=fake('status-controls'),settings=fake('media-settings'),log=fake('open-log'),mini=fake('mini-map'),hero=fake('open-hero');
+  controls.children=[settings,log,mini,hero];ids.status.children=[fake('turn-banner'),controls];
+  const logPanel=fake('history','log-panel'),inspector=fake('inspector');ids['battle-tools'].children=[logPanel,inspector];
+  const source=appSource.slice(appSource.indexOf('const replayLocks='),appSource.indexOf('function hideReplay('));
+  const lock=new Function('$',source+';return replayInert;')(id=>ids[id]);
+  lock(true);
+  for(const el of [settings,log,mini,shadow,logPanel,ids.mine,ids.status,field,cell])assert.equal(el.hasAttribute('inert'),false);
+  for(const el of [hero,card,hand,inspector,ids.enemy,ids['turn-actions'],ids['board-options']])assert.equal(el.hasAttribute('inert'),true);
+  lock(false);for(const el of [card,hand,hero,inspector,ids.enemy,ids['turn-actions']])assert.equal(el.hasAttribute('inert'),false);
+}
+{
+  const source=appSource.slice(appSource.indexOf('function pauseReplay('),appSource.indexOf('// Use only the existing public board'));
+  let clock=0,open=false,next=0;const timers=new Map();
+  const factory=new Function('replayModalOpen','performance','setTimeout','clearTimeout','let releaseReplay=null,replayWaitSync=null;'+source+';return {pauseReplay,sync:()=>replayWaitSync?.(),skip:()=>releaseReplay?.()};');
+  const api=factory(()=>open,{now:()=>clock},(fn,ms)=>{timers.set(++next,{fn,at:clock+ms});return next;},id=>timers.delete(id));
+  const advance=ms=>{clock+=ms;for(const [id,t] of timers)if(t.at<=clock){timers.delete(id);t.fn();}};
+  let resolved=false;const p=api.pauseReplay(400).then(()=>{resolved=true;});
+  advance(100);open=true;api.sync();advance(3000);await Promise.resolve();assert.equal(resolved,false);
+  open=false;api.sync();advance(299);await Promise.resolve();assert.equal(resolved,false);advance(1);await p;assert.equal(resolved,true);
+  open=true;const skipped=api.pauseReplay(500);api.skip();await skipped;
+}
+assert.match(appSource,/replayLogLimit=logStart\+eventIndex\+\(deferred\|\|f.kind==='magic-pair'\?0:1\)/);
+assert.match(appSource,/replaying&&replayLogLimit!=null\?S.log.slice\(0,replayLogLimit\):S.log/);
+assert.match(css,/\.field-slot:has\(>\[data-replay-source\]\)>\.shadow-trigger\{display:none\}/);
+console.log('PASS replay controls: local shadow snapshot, allowlisted buttons, paused clock/resume/skip, progress-limited log');
