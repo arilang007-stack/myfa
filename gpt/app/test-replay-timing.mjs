@@ -149,6 +149,10 @@ const runLoop=async(speed,skipKind=null,fixture=null)=>{
   const impact=timeline.find(x=>x.type==='wait'&&x.kind==='hit'&&x.info===firstHit.info);
   if(skipKind==='hit'){assert.equal(impact,undefined);return;}
   assert.equal(impact.board,firstHit.board);assert.equal(impact.clock-wind.clock,IMPACT_TIMING.contact/speed);
+  assert.equal(wind.centralFX,0,'impact visuals must not start before contact');
+  assert.equal(impact.centralFX,1,'impact visuals start with contact sound');
+  const sound=timeline.find(x=>x.type==='sound'&&x.kind==='hit'&&x.cue!=='mov');
+  assert.equal(sound.clock,impact.clock);
   const direct=frames.find(f=>f.kind==='direct');
   const directWind=timeline.find(x=>x.type==='wait'&&x.kind==='direct'&&x.actions.includes('strike'));
   assert.equal(directWind.board,direct.beforeBoard);
