@@ -1708,3 +1708,10 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   100%{opacity:0;transform:translate3d(265%,0,0) skewX(-23deg)}
 }
 @media(prefers-reduced-motion:reduce){#battle .rare-foil{display:none} }
+
+/* Detail uses the same live card face as play. If native pixel composition is
+   unavailable, keep the print intact and show the exact live soul count beside it. */
+#detail .detail-zoom-trigger .live-souls:not(.blended){display:none}
+#detail .detail-zoom-trigger>.framed-face{width:100%;max-width:none;aspect-ratio:100/142}
+#card-zoom-body>.zoom-original-missing{display:none;color:var(--muted);padding:12px}
+#card-zoom-body>.zoom-image[hidden]+.zoom-original-missing{display:block}
