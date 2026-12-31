@@ -1218,3 +1218,57 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .state-info-duration{font-size:clamp(12px,1.1vw,17px);font-weight:800;white-space:nowrap;margin-left:auto;color:#ffcf86}
 .state-info-effect{font-size:clamp(14px,1.3vw,20px);font-weight:800;line-height:1.4;overflow-wrap:anywhere;margin:0}
 .state-info-condition{font-size:clamp(12px,1.05vw,16px);color:#b9ccd8;line-height:1.45;margin:3px 0 5px;overflow-wrap:anywhere}
+
+/* Approved Fold B reference: no new frame art; use the original DB atlas. */
+#battle[data-layout=b]{
+  --left-rail:18.16%;--rail:13.42%;
+  grid-template-columns:var(--left-rail) minmax(0,1fr) var(--rail);
+}
+#battle[data-layout=b]:not([data-replaying]):not([data-card-size=compact]) .side>.field{
+  justify-self:start;width:min(100%,63.6vw,90.4svh)!important;gap:clamp(3px,.9vw,14px)
+}
+#battle[data-layout=b]:not([data-replaying]) #mine>.field{margin-top:4.4svh}
+#battle[data-layout=b] #enemy>.row-heading[data-land-player]{margin-top:1.1svh}
+#battle[data-layout=b] #mine>.row-heading[data-land-player]{margin-top:2.6svh}
+#battle[data-layout=b] #enemy>.back-row{margin-top:5svh;margin-bottom:1.8svh}
+#battle[data-layout=b] #mine>.back-row{margin-top:6.6svh;margin-bottom:.55svh}
+#battle[data-layout=b] .back-row .land-list{grid-template-rows:repeat(4,minmax(0,1fr));align-items:center}
+#battle[data-layout=b] .back-row .grave-zone{width:75%;justify-self:center}
+#battle[data-layout=b] #status .status-controls{margin:4.7svh .55vw .9svh}
+#battle[data-layout=b] .field .card.empty{background:rgba(8,14,27,.57)}
+#battle[data-layout=b] .battle-portrait-clip{inset:0;width:100%;height:100%;top:0;transform:none;aspect-ratio:auto;container-type:size;mask-image:linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent)}
+#battle[data-layout=b] .battle-portrait-clip img{width:max(353.9823%,calc(var(--portrait-image-scale,2) * 100cqh));height:auto;left:50%;top:50%;transform:translate(var(--portrait-tx,-15%),var(--portrait-ty,-45%));filter:brightness(.71)}
+#battle[data-layout=b] .field-slot>.attached-item{left:-1.5%;right:auto;width:98%;height:1.7svh;top:-1.7svh;min-height:12px}
+#battle[data-layout=b] .field-slot>.enchant-trigger{top:-3.1svh;height:1.5svh;min-height:12px;width:auto;max-width:37%}
+#battle[data-layout=b] .enchant-emblem{height:1.8svh;min-width:1.8svh;font-size:clamp(9px,1.05svh,13px)}
+
+/* The source card remains visible: only title/effect/numbers replaced; colored DB
+   divider texture, ornate corners, rank, race, icons and illustration stay intact. */
+.framed-face .frame-name{background:none}
+.framed-face .frame-skill{
+  top:66.9%;height:8.1%;background-image:url("../../assets/ui/Global/094_2850x405.webp");
+  background-size:1358.6957% 2777.7778%;
+  background-position:var(--frame-strip-x,76%) 65.66%;
+  border:0;border-bottom:1px solid #211a24aa;padding:0 .2cqw;
+  font-size:var(--fit,8.4cqw);line-height:1;font-weight:800;
+  text-shadow:0 1px 1px #000,0 0 2px #000
+}
+.framed-face .frame-coins{top:75.6%;bottom:3.1%;font-size:8.2cqw}
+.framed-face .frame-stat-bg{position:absolute;inset:0;pointer-events:none;clip-path:inset(77% 1.8% 2% 84.5%);background:url("../../assets/ui/Global/094_2850x405.webp") var(--frame-position) 0/1000% 100%}
+.framed-face .frame-stats{background:none;top:77.3%;bottom:2.7%;font-size:9.8cqw;text-shadow:0 1px 1px #000}
+.framed-face .frame-lower.effect-panel{clip-path:inset(67% 15.4% 1% 8.5%)}
+.framed-face .frame-effect{background:none;color:#fff;top:67.6%;bottom:2.8%;padding:.5cqw 1cqw;font-size:7.4cqw;line-height:1.13;-webkit-line-clamp:5}
+.framed-face .frame-terrain{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
+.framed-face[data-frame=old] .frame-stat-bg{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1000% 200%;background-position:var(--frame-position) 100%}
+.framed-face[data-frame=old] .frame-skill{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1358.6957% 5555.5556%;background-position:var(--frame-strip-x,76%) 83.16%}
+.framed-face[data-frame=old][data-frame-tone="7"] :is(.frame-name,.frame-skill,.frame-coins,.frame-stats,.frame-kill){color:#2d1c07;text-shadow:0 0 1px #fdf2ad;font-weight:900}
+.framed-face[data-frame=old][data-frame-tone="7"] .frame-stat[data-tone=up]{color:#125e2a}
+.framed-face[data-frame=old][data-frame-tone="7"] .frame-stat[data-tone=down]{color:#a31913}
+.framed-face .frame-states{top:75.5%;left:51%;right:17%;height:16%}
+.framed-face .frame-states[data-count="1"]{grid-template-columns:24cqw}
+.framed-face .frame-states[data-count="2"]{grid-template-columns:repeat(2,15cqw)}
+.attachment-head{align-items:flex-start}
+.attachment-head .attachment-art-frame{width:64px;flex:none;aspect-ratio:100/142}
+.attachment-head .attachment-art{width:64px;height:auto;max-height:92px;object-fit:contain}
+.attachment-title{display:grid;gap:5px;min-width:0}
+.attachment-detail{width:100%;min-height:34px;margin-top:8px;padding:5px;font-size:13px}

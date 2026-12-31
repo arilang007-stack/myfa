@@ -432,8 +432,13 @@ function statusArt(name){
 const frameToneCache=new Map();
 // Neutral cards may use gold, magenta, or teal frames independent of gameplay
 // rarity/attribute. Match their own printed title/divider hue, not their card ID.
+function applyFramePalette(face,idx){
+  face.style?.setProperty('--frame-position',(idx/9*100)+'%');
+  face.style?.setProperty('--frame-strip-x',((idx+.096)/(10-.736)*100)+'%');
+  face.dataset.frameTone=String(idx);
+}
 function sourceFrameTone(face,picture,id,fallback,old){
-  const apply=idx=>face.style?.setProperty('--frame-position',(idx/9*100)+'%');
+  const apply=idx=>applyFramePalette(face,idx);
   if(frameToneCache.has(id)){apply(frameToneCache.get(id));return;}
   const sample=()=>{
     if(!picture.naturalWidth)return;
@@ -492,12 +497,12 @@ function simpleFace(c,view,marks,note='',replay=false){
   const old=d.t==='U'&&!d.rk;
   if(old)face.dataset.frame='old';
   const idx=frameIndex[d.at]??(d.t==='L'?9:d.rk?8:7);
-  face.style?.setProperty('--frame-position',(idx/9*100)+'%');
+  applyFramePalette(face,idx);
   const picture=img(view?.artId||c.id,'frame-picture');picture.loading='eager';
   put(face,picture,mk('span','frame-fallback',cardTypes[d.t]||'카드'));
   if(!Object.hasOwn(frameIndex,d.at))sourceFrameTone(face,picture,view?.artId||c.id,idx,old);
   const title=c.nameOv||d.n;
-  const heading=mk('span','frame-name',title);fitText(heading,5.8,10.7,title);
+  const heading=mk('span','frame-name',title);fitText(heading,5.8,10.4,title,68);
   heading.title=title;put(face,heading);
   if(marks)attachSouls(face,picture,view?.artId||c.id,marks);
   if(d.t==='U'){
@@ -505,7 +510,8 @@ function simpleFace(c,view,marks,note='',replay=false){
     const skills=view?.skills||publicSkillNames(S,{kind:'U',card:{id:c.id}});
     const skillText=(skills?.attack||'일반공격')+' / '+(skills?.defense||'일반방어');
     const skill=mk('span','frame-skill',skillText);
-    fitText(skill,4.4,8.4,skillText,72);skill.title=skillText;put(face,skill,coinRows(d,view));
+    fitText(skill,3.2,9.1,skillText,70);skill.title=skillText;put(face,skill,coinRows(d,view));
+    put(face,mk('span','frame-stat-bg'));
     const stats=mk('span','frame-stats');
     const printed=String(d.st||'').split('/').map(v=>v.trim());
     for(const [i,k] of ['ap','dp','hp'].entries()){
@@ -537,7 +543,7 @@ function simpleFace(c,view,marks,note='',replay=false){
     const label=production?'생산 '+productionText(production):'';
     if(label)put(face,mk('span','frame-terrain',label));
   }else{
-    put(face,mk('span','frame-effect',cardEffectText[c.id]||'효과는 상세 보기'));
+    put(face,mk('span','frame-lower effect-panel'),mk('span','frame-effect',cardEffectText[c.id]||'효과는 상세 보기'));
   }
   const changes=[...(view?.changes||[]).filter(line=>!/^(AP|DP|HP) /.test(line)),note].filter(Boolean);
   if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(face,badge);}
@@ -547,6 +553,45 @@ function simpleFace(c,view,marks,note='',replay=false){
 let statePopupKey=null;
 function closeStateInfo(){
   const panel=$('state-info');if(panel)panel.hidden=true;statePopupKey=null;
+}
+function positionCardInfo(panel,anchor,card){
+  const r=anchor?.getBoundingClientRect?.(),cr=card?.getBoundingClientRect?.()||r;
+  if(r&&cr&&panel.style){
+    const v=window.visualViewport,vw=v?.width||window.innerWidth,vh=v?.height||window.innerHeight;
+    const size=panel.getBoundingClientRect(),loc=statePopupPosition(cr,r,size.width,size.height,vw,vh);
+    panel.dataset.side=loc.side;panel.style.left=loc.x+'px';panel.style.top=loc.y+'px';
+    panel.style.setProperty('--state-arrow',loc.arrow+'px');
+  }
+}
+function appendAttachmentInfo(list,c,ref,meta){
+  const d=S.cards[c.id];if(!d)return;
+  const entry=mk('div','state-info-entry'),head=mk('div','state-info-head attachment-head');
+  const art=costFace(c,'attachment-art');put(head,art);
+  const title=mk('div','attachment-title');put(title,mk('strong','state-info-name',name(c.id)),mk('span','state-info-condition',meta));put(head,title);
+  put(entry,head);
+  if(cardEffectText[c.id])put(entry,mk('p','state-info-effect',cardEffectText[c.id]));
+  for(const line of cardNoteLines(d,cardNotes[c.id]))put(entry,mk('p','state-info-condition',line));
+  put(entry,btn('카드 상세 보기',()=>{closeStateInfo();openDetail(ref);},'attachment-detail'));
+  put(list,entry);
+}
+function openAttachmentInfo(p,i,kind,anchor){
+  const panel=$('state-info'),list=$('state-info-list'),key=kind+':'+p+':'+i;
+  if(!panel||!list||replaying)return;
+  if(!panel.hidden&&statePopupKey===key){closeStateInfo();return;}
+  statePopupKey=key;list.replaceChildren();
+  if(kind==='item'){
+    const c=S.players[p]?.field[i]?.item;if(!c)return;
+    appendAttachmentInfo(list,c,{p,zone:'item',i},'장착 중');
+  }else{
+    const ench=S.players[p]?.ench[i]||[];
+    for(let j=ench.length-1;j>=0;j--){
+      const e=ench[j];
+      if(!visibleEnchant(e)){put(list,mk('p','state-info-condition','비공개 인챈트'));continue;}
+      appendAttachmentInfo(list,e.card,{p,zone:'enchant',i,j},'남은 '+e.keep+'턴 · 유지비 '+e.up+(e.ok===false?' · 미납':''));
+    }
+  }
+  panel.hidden=false;panel.setAttribute('aria-label',kind==='item'?'장착 아이템 정보':'인챈트 정보');
+  positionCardInfo(panel,anchor,anchor.closest('.field-slot'));
 }
 function openStateInfo(ref,index,anchor,card){
   const c=cardAt(ref),u=S?.players[ref.p]?.field[ref.i],states=c?cardView(ref,c,u)?.statuses||[]:[];
@@ -565,15 +610,7 @@ function openStateInfo(ref,index,anchor,card){
     put(list,entry);
   }
   panel.hidden=false; panel.setAttribute('aria-label',name(c.id)+' · 상태 효과');
-  // In the browser the caller supplies the actual icon and card rectangle.
-  // DOM fixtures use explicit geometry through statePopupPosition.
-  const r=anchor?.getBoundingClientRect?.(),cr=card?.getBoundingClientRect?.()||r;
-  if(r&&cr&&panel.style){
-    const v=window.visualViewport,vw=v?.width||window.innerWidth,vh=v?.height||window.innerHeight;
-    const size=panel.getBoundingClientRect(),loc=statePopupPosition(cr,r,size.width,size.height,vw,vh);
-    panel.dataset.side=loc.side;panel.style.left=loc.x+'px';panel.style.top=loc.y+'px';
-    panel.style.setProperty('--state-arrow',loc.arrow+'px');
-  }
+  positionCardInfo(panel,anchor,card);
 }
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.
 export function handCostBadge(cost,expanded=false){
@@ -786,7 +823,7 @@ function openEnchantPicker(p,i){
 // or empty placeholder fully visible, including its independent click/drag target.
 function attachEnchant(cell,p,i,ench,occupied,snapshot=false){
   cell.dataset.enchantCount=String(ench.length);
-  const trigger=snapshot?mk('span','enchant-trigger'):btn('',()=>openEnchantPicker(p,i),'enchant-trigger');
+  const trigger=snapshot?mk('span','enchant-trigger'):btn('',()=>{if($('battle').dataset.layout==='b')openAttachmentInfo(p,i,'enchant',trigger);else openEnchantPicker(p,i);},'enchant-trigger');
   trigger.dataset.enchantCount=String(ench.length);
   trigger.dataset.index=String(i);trigger.dataset.player=String(p);
   trigger.setAttribute('aria-label',(p?'상대':'내')+' '+(i+1)+'번 칸 인챈트 '+ench.length+'장'+(snapshot?'':' · 목록 열기'));
@@ -850,7 +887,7 @@ function side(i) {
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
     if(u?.kind==='U'&&u.item){
       const item=mk('button','attached-item');item.type='button';item.setAttribute('aria-label',name(u.item.id)+' 장착 카드 정보');
-      put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>openDetail({p:i,zone:'item',i:j}));put(cell,item);
+      put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>{if($('battle').dataset.layout==='b')openAttachmentInfo(i,j,'item',item);else openDetail({p:i,zone:'item',i:j});});put(cell,item);
     }
     const ench=P.ench[j]||[];
     if(ench.length)attachEnchant(cell,i,j,ench,!!u);
@@ -1455,7 +1492,7 @@ function restart() {
   window.scrollTo(0,0);
 }
 document.addEventListener?.('pointerdown',e=>{
-  if(!e.target?.closest?.('#state-info, .frame-states, .unit-badges'))closeStateInfo();
+  if(!e.target?.closest?.('#state-info, .frame-states, .unit-badges, .attached-item, .enchant-trigger'))closeStateInfo();
 },true);
 document.addEventListener?.('keydown',e=>{if(e.key==='Escape'&&!$('state-info')?.hidden){e.stopPropagation();closeStateInfo();}},true);
 window.addEventListener?.('resize',closeStateInfo);

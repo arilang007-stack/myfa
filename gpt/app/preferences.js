@@ -42,6 +42,9 @@ function paintPortrait(){
   clip.style.setProperty('--portrait-x',-(7+x)/226*100+'%');
   clip.style.setProperty('--portrait-y',-74/h*100+'%');
   clip.style.setProperty('--portrait-offset',offset/h*100+'%');
+  clip.style.setProperty('--portrait-image-scale',String(800/h));
+  clip.style.setProperty('--portrait-tx',-(7+x+113)/800*100+'%');
+  clip.style.setProperty('--portrait-ty',-(74+h/2-offset)/600*100+'%');
   const selected=portrait;
   portraitArt.onload=()=>{if(active&&portrait===selected)portraitLayer.hidden=false};
   portraitArt.onerror=()=>{portraitLayer.hidden=true};
