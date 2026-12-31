@@ -47,7 +47,7 @@ function closeBoardPanel(){
   if(d)for(const panel of Array.from($('board-content').children))$('battle-tools').append(panel);
 }
 function showBoardPanel(id,title){
-  if(!boardMode()||replaying)return;
+  if(!boardMode()||(replaying&&id!=='log-panel'))return;
   closeBoardPanel();
   $('board-title').textContent=title;
   $('board-content').append($(id));
@@ -56,6 +56,26 @@ function showBoardPanel(id,title){
 $('board-close')?.addEventListener('click',closeBoardPanel);
 $('board-panel')?.addEventListener('cancel',e=>{e.preventDefault();closeBoardPanel()});
 let replayEnabled = true, replaySpeed = 1, replaying = false, skipReplay = false, releaseReplay = null;
+let replayBoard=null,replayLogLimit=null,replayWaitSync=null;
+const replayDialogs=['media-dialog','board-panel','overview','shadow-picker'];
+const replayModalOpen=()=>replayDialogs.some(id=>$(id)?.open);
+const pausedReplayAnimations=new Set();
+function syncReplayModal(){
+  if(!replaying)return;
+  if(replayModalOpen()){
+    for(const animation of $('battle')?.getAnimations?.({subtree:true})||[]){
+      if(animation.playState==='running'){animation.pause();pausedReplayAnimations.add(animation);}
+    }
+  }else{
+    for(const animation of pausedReplayAnimations)if(animation.playState==='paused')animation.play();
+    pausedReplayAnimations.clear();
+  }
+  replayWaitSync?.();
+}
+if(globalThis.MutationObserver){
+  const observer=new MutationObserver(syncReplayModal);
+  for(const id of replayDialogs){const d=$(id);if(d)observer.observe(d,{attributes:true,attributeFilter:['open']});}
+}
 const costText = c => c ? '총 ' + c.t + Object.entries(c.a || {}).map(([k,v]) => ' · ' + k + ' ' + v).join('') : '없음';
 // The engine stores rainbow production as seven attribute counters. Compress equal
 // contributions for display only; remaining attribute differences stay visible.
@@ -1227,18 +1247,21 @@ function openShadowPicker(slot,key){
   const u=S?.players[0].field[slot],d=$('shadow-picker');
   if(!d||!u||u.card.k!==key||replaying)return;
   const rows=shadowEntries(u,slot);if(!rows.length)return;
-  $('shadow-picker-title').textContent=name(u.card.id)+' · 섀도우';
+  renderShadowPicker(u.card.id,rows,shadowsOf(S,u),S.players[0].soul.t,a=>{
+    if(S?.players[0].field[slot]?.card.k!==key)return closeShadowPicker();
+    if(a)humanAction(a);
+  });
+}
+function renderShadowPicker(id,rows,all,soul,select){
+  const d=$('shadow-picker');
+  if(!d||!rows.length)return;
+  $('shadow-picker-title').textContent=name(id)+' · 섀도우';
   const body=$('shadow-picker-body');body.replaceChildren();
-  const all=shadowsOf(S,u);
-  const descriptions=describeShadows(u.card.id,all,cardNotes[u.card.id],S.effects[u.card.id]);
-  put(body,mk('p','shadow-current-soul','현재 보유 소울 '+S.players[0].soul.t));
+  const descriptions=describeShadows(id,all,cardNotes[id],S.effects[id]);
+  put(body,mk('p','shadow-current-soul','현재 보유 소울 '+soul));
   for(const entry of rows){
     const {sh,a,cost,reason}=entry;
-    const row=btn('',()=>{
-      // Revalidate against the current card instance and the engine's legal action set.
-      if(S?.players[0].field[slot]?.card.k!==key)return closeShadowPicker();
-      if(a)humanAction(a);
-    },'shadow-choice');
+    const row=btn('',()=>{if(a&&!replaying)select(a);},'shadow-choice');
     row.disabled=!a;row.dataset.ability=entry.k;row.dataset.action='shadow';
     const info=descriptions[entry.k];
     const limit=sh.once?' · 1회성':sh.nr?' · 턴당 1회':'';
@@ -1252,12 +1275,19 @@ function openShadowPicker(slot,key){
   if(!d.open)d.showModal();
 }
 function shadowTrigger(u,slot){
-  const rows=shadowEntries(u,slot);
+  return makeShadowTrigger(u.card.id,shadowEntries(u,slot),()=>openShadowPicker(slot,u.card.k));
+}
+function replayShadowTrigger(u,soul){
+  const info=u?.shadowInfo;if(!info?.rows.length)return null;
+  const rows=info.rows.map(r=>({...r,sh:info.all[r.k],a:null,reason:'전투 중 · 확인만 가능'}));
+  return makeShadowTrigger(u.id,rows,()=>renderShadowPicker(u.id,rows,info.all,soul,()=>{}));
+}
+function makeShadowTrigger(id,rows,open){
   if(!rows.length)return null;
   const count=rows.filter(r=>r.a).length;
-  const b=btn('',()=>openShadowPicker(slot,u.card.k),'shadow-trigger');
+  const b=btn('',open,'shadow-trigger');
   b.dataset.shadowReady=String(count);b.dataset.shadowCount=String(rows.length);
-  b.setAttribute('aria-label',name(u.card.id)+' 섀도우 스킬 '+rows.length+'개 · 사용 가능 '+count+'개');
+  b.setAttribute('aria-label',name(id)+' 섀도우 스킬 '+rows.length+'개 · 사용 가능 '+count+'개');
   b.setAttribute('title','섀도우 능력');
   const mark=mk('span','shadow-emblem','◆');
   if(rows.length>1)put(mark,mk('small','shadow-count',rows.length));
@@ -1327,9 +1357,19 @@ function hasReplay(events){
 function stopReplay(){skipReplay=true;window.battleMedia?.silence();releaseReplay?.();}
 function pauseReplay(ms){
   return new Promise(resolve=>{
-    const timer=setTimeout(done,ms);
-    function done(){clearTimeout(timer);releaseReplay=null;resolve();}
-    releaseReplay=done;
+    let timer=null,remaining=ms,started=0,finished=false;
+    function done(){
+      if(finished)return;finished=true;clearTimeout(timer);releaseReplay=null;replayWaitSync=null;resolve();
+    }
+    function sync(){
+      if(finished)return;
+      if(replayModalOpen()){
+        if(timer!=null){clearTimeout(timer);timer=null;remaining=Math.max(0,remaining-(performance.now()-started));}
+      }else if(timer==null){
+        started=performance.now();timer=setTimeout(done,remaining);
+      }
+    }
+    replayWaitSync=sync;releaseReplay=done;sync();
   });
 }
 // Use only the existing public board and event snapshot, never the post-combat field or hidden hand.
@@ -1367,6 +1407,7 @@ function showLocalHand(board){
 function showReplayBoard(board){
   closeStateInfo();
   if(!board)return;
+  replayBoard=board;
   showLocalHand(board);
   const enemyCount=publicHandCounts.get(board);
   const enemyRow=Array.from($('enemy').children).find(el=>el.className==='opponent-hand-row');
@@ -1418,6 +1459,7 @@ function showReplayBoard(board){
       }
       const ench=P.ench[j]||[];
       if(ench.length)attachEnchant(cell,P.p,j,ench,!!u,true);
+      if(P.p===0){const trigger=replayShadowTrigger(u,P.metrics?.soul);if(trigger)put(cell,trigger);}
       return cell;
     });
     row.replaceChildren(...cells);
@@ -1427,6 +1469,7 @@ function showReplayBoard(board){
       tile.animate([{transform:'translateX('+(before.left-after.left)+'px)'},{transform:'none'}],{duration:180/replaySpeed,easing:'ease-out'});
     }
   }
+  replayInert(true);
 }
 let replaySources=[];
 function clearReplaySources(){
@@ -1444,16 +1487,40 @@ function vacateReplaySource(tile){
   put(blank,mk('span','',cell.dataset.slotNumber||''));
   tile.dataset.replaySource='1';put(cell,blank);replaySources.push(tile,blank);
 }
+const replayLocks=new Set();
+// Never inert an ancestor of an allowed control. Lock the sibling contents
+// instead, including freshly reconstructed snapshot tiles.
 function replayInert(on){
-  for(const id of ['enemy','mine','status','turn-actions','battle-tools']){
-    const el=$(id);if(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert');}
+  for(const el of replayLocks)el.removeAttribute('inert');
+  replayLocks.clear();
+  if(!on)return;
+  const lock=el=>{if(el&&!el.hasAttribute('inert')){el.setAttribute('inert','');replayLocks.add(el);}};
+  lock($('enemy'));lock($('turn-actions'));lock($('board-options'));
+  for(const el of $('mine').children){
+    if(el.className!=='field'){lock(el);continue;}
+    for(const cell of el.children)for(const child of cell.children)if(!child.classList.contains('shadow-trigger'))lock(child);
   }
+  for(const el of $('status').children){
+    if(!el.classList.contains('status-controls')){lock(el);continue;}
+    for(const child of el.children)if(!child.matches('.media-settings,.open-log,.mini-map'))lock(child);
+  }
+  for(const el of $('battle-tools').children)if(el.id!=='log-panel')lock(el);
 }
 function hideReplay(){
   clearReplaySources();replayInert(false);
+  replayBoard=null;replayLogLimit=null;
+  for(const animation of pausedReplayAnimations)if(animation.playState==='paused')animation.play();
+  pausedReplayAnimations.clear();
+  closeShadowPicker();closeBoardPanel();if($('overview')?.open)$('overview').close();
   const stage=$('combat-replay');
   if(stage){stage.hidden=true;delete stage.dataset.coinPhase;delete stage.dataset.duelSide;$('replay-cards')?.replaceChildren();$('replay-effects')?.replaceChildren();}
   delete $('battle').dataset.replaying;
+}
+function syncActorShadow(el,v,board){
+  el.querySelector('.shadow-trigger')?.remove();
+  if(v.p!==0||v.action==='destroy')return;
+  const {shown}=replayActorAt(v,board), trigger=replayShadowTrigger(shown,board?.[0]?.metrics?.soul);
+  if(trigger)put(el,trigger);
 }
 function replayCard(v,snapshot,marks){
   const card=mk('div','replay-card');card.dataset.player=v.p;card.dataset.action=v.action||'';
@@ -1568,6 +1635,9 @@ async function playReplay(events,id){
   if($('overview')?.open)$('overview').close();
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
   let previous=new Set(),spellBoard=null,previousBoard=null;
+  const logStart=S.log.length-events.length, eventByBoard=new Map(events.map((e,i)=>[e.board,i]));
+  replayLogLimit=logStart;
+  updateBattleLog();
   available=[];
   try{
     for(const [index,f] of frames.entries()){
@@ -1587,6 +1657,9 @@ async function playReplay(events,id){
       const removed=f.kind==='destroy';
       const oldOrigins=removed?new Map(f.cards.map(v=>[v,replaySource(v).origin?.getBoundingClientRect?.()])):new Map();
       showReplayBoard(initialBoard);
+      const eventIndex=eventByBoard.get(f.board);
+      if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||f.kind==='magic-pair'?0:1);
+      updateBattleLog();
       if(!toss&&!striking&&f.kind!=='magic-pair')window.battleMedia?.effect(f);
       if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
       spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
@@ -1604,6 +1677,7 @@ async function playReplay(events,id){
         const face=replayCard(striking?{...visual,action:''}:visual,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);vacateReplaySource(dim);
+        syncActorShadow(el,v,board);
         return {el,key,v,face,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
@@ -1620,14 +1694,16 @@ async function playReplay(events,id){
       const reveal=()=>{
         if(!deferred)return;
         clearReplaySources();showReplayBoard(f.board);
-        for(const {v,face} of actors){
+        for(const {v,face,el} of actors){
           const {shown,marks}=replayActorAt(v,f.board);
           const next=replayCard(v,shown?.view,marks);
           const coins=face.querySelector('.replay-coins');
           const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
           face.replaceChildren(...children,...(coins?[coins]:[]));
-          const {dim}=replaySource(v);vacateReplaySource(dim);
+          const {dim}=replaySource(v);vacateReplaySource(dim);syncActorShadow(el,v,f.board);
         }
+        if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
+        updateBattleLog();
         $('replay-info').textContent=f.info;
       };
       // FLIP-style entrance: the public card travels from its on-board slot into the inline clash.
@@ -1733,9 +1809,15 @@ function drawMap(root,board){
     put(root,group);
   }
 }
+function visibleBattleLog(){return replaying&&replayLogLimit!=null?S.log.slice(0,replayLogLimit):S.log;}
+function updateBattleLog(){
+  const lines=visibleBattleLog().slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
+  $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
+  refreshOverview();
+}
 function enemySpells(){
   let turn=1;const out=[];
-  for(const e of S.log){
+  for(const e of visibleBattleLog()){
     if(e.e==='turn')turn=e.turn;
     if(e.e==='magic'&&e.p===1)out.push({turn,id:e.id});
   }
@@ -1746,7 +1828,7 @@ function refreshOverview(){
   const spells=enemySpells();
   $('spell-log-open').textContent='상대 마법 기록 · '+spells.length;
   if(!$('overview').open)return;
-  drawMap($('map-large'));
+  drawMap($('map-large'),replaying?replayBoard:null);
   list.replaceChildren();
   if(!spells.length)put(list,mk('li','muted','상대가 발동한 마법이 없습니다.'));
   for(const {turn,id} of spells){
@@ -1755,7 +1837,7 @@ function refreshOverview(){
   }
 }
 function openOverview(){
-  const d=$('overview');if(!d||!S||replaying)return;
+  const d=$('overview');if(!d||!S)return;
   if(!d.open)d.showModal();
   refreshOverview();d.scrollTop=0;
 }
@@ -1804,8 +1886,7 @@ function render() {
   else if(!available.length){const wait=btn(busy?'컴퓨터 행동 중…':'준비 불가',()=>{},'primary waiting');wait.disabled=true;put($('turn-actions'),wait);}
   if(swapSource!=null)put($('turn-actions'),btn('교환 선택 취소',()=>{swapSource=null;render();}));
   abilityList();
-  const lines=S.log.slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
-  $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
+  updateBattleLog();
   if(wideDetail?.matches && $('detail').open && detailRef){
     if((cardAt(detailRef)?.k??null)!==detailKey || S.phase==='over'){closeCardZoom();$('detail').close();}
     else openDetail(detailRef);
