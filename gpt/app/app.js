@@ -7,7 +7,7 @@ import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
 import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
-import { cardNoteLines } from './card_notes.js?v=20261229-field74';
+import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary } from './card_display.js?v=20261229-hand60';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, freshCoinRoll } from './replay_frames.js?v=20261229-coin71';
 import { appActions, appAIAction } from './placement.js';

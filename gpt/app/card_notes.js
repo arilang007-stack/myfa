@@ -3,9 +3,46 @@
 const verifiedSkill = {
   '용맹공격':'자신보다 높거나 같은 레벨을 공격시 자신의 AP+1.'
 };
+// Historical service notices are not part of the current battle rules.
+// Apply at display time only; keep raw DB and mixed gameplay explanations intact.
+const obsoleteNoticeLines=[
+  /^※ 홈페이지 이미지 오류가 이후 갱신될 예정/,
+  /^.+ 카드는 \d{4}년 \d+월 \d+일.*정기점검전까지만 판매됩니다\.$/,
+  /^: 자세한 내용의 확인하시려면 고객센터나 홈페이지/,
+  /^▶ 해당 카드는 2005년 1월 .*공지와 함께 \[판매가능\]/,
+  /^- 작은 이미지 오타가 .*수정될 예정/,
+  /^※ \d+월 \d+일 현재 .*다음주 업데이트 때 수정될 예정/,
+  /^이후 수정될 예정이오니 이용에 참고 부탁드립니다\.$/,
+  /^-+\d+월 \d+일 카드 버그 공지-+$/,
+  /^-{10,}$/,
+  /^◈ \d+월 \d+일 현재 .*수정될 예정.*죄송합니다\.$/,
+  /^※ \d{4}-\d+-\d+ .*게임이 멈추는 버그가 발견되어.*공지사항을 참고 바랍니다\.$/,
+  /^※ \d{4}년 \d+월 \d+일.*마법 효과의 오타가 발견되어 사전 안내/,
+  /^※ 환상봉인 스킬 부여는 .*정기점검시간/,
+  /^※ 사용수량 오류가 .*수정될 예정/,
+  /^※ 혼란이 없도록 좀더 명확하게 설명을 바꾸니 참고 바랍니다/,
+  /^▶ 해당 카드의 명칭은 .*카드명이 변경되었음을 안내드립니다/,
+  /^\(게임내 특이사항과 일치하지 않았던 홈페이지 오타 수정/,
+  /^\(잘못 안내된 설명이 수정되었습니다\./,
+  /^★+\s*현재 .*랭크 섀도우가 .*버그가 있습니다\. 다음주 수정될 예정/,
+];
+export function stripHistoricalNotices(raw=''){
+  return raw.split(/\r?\n/).map(s=>s.trim()).filter(s=>!obsoleteNoticeLines.some(p=>p.test(s)))
+    .map(s=>s
+      .replace(/^- 아이템 빌드업으로 추가된 LP 추가 기능은 .*리콜로 삭제되었음을 안내해 드립니다\.$/,'- 아이템 빌드업의 LP 추가 기능은 적용되지 않습니다.')
+      .replace(/^※ 추가 효과 텍스트 오타안내 : /,'※ 추가 효과의 대상 정정: ')
+      .replace(/^※ 소속에 오타가 발생하여 사전 공지 후 (.+?) 소속으로 변경되었음을 안내드립니다\..*고객센터로 문의.*$/,'※ 해당 카드의 소속은 [$1]입니다.')
+      .replace(/(▶ 해당 카드의 소속은 \[[^\]]+\]입니다\.).*고객센터로 문의.*$/,'$1')
+      .replace(/ 오해 없으시길 바랍니다\. \(\d{4}-\d+-\d+ \d+:\d+\)$/,'.')
+      .replace(/아니니\.$/,'아닙니다.')
+      .replace(/, 패치로 인해 변경될 수 있습니다\.$/,'.')
+      .replace(/ 혼란을 겪으실 수 있는 내용이라 이렇게 안내드립니다\.$/,''))
+    .filter(Boolean).join('\n');
+}
+
 export function cardNoteLines(card, entry) {
   const [ability='', partner='', affinity='']=entry||[];
-  let note=ability.trim();
+  let note=stripHistoricalNotices(ability);
   // The supplied terrain notes spell out a rainbow and omit the metal numeral.
   // Only normalize the known seven-colour expression when the printed DB agrees.
   const colors=['암흑','불','물','숲','금속','대지','빛'];
