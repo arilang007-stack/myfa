@@ -1098,7 +1098,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face .frame-fallback{display:none;position:absolute;inset:20% 0 36%;place-items:center;color:#b8c2cb;font-size:11cqw}
 .framed-face .frame-picture[hidden]+.frame-fallback{display:grid}
 .framed-face .frame-name,.framed-face .frame-lower,.framed-face .frame-effect{background-image:url("../../assets/ui/Global/094_2850x405.webp");background-size:1000% 710%;background-position:var(--frame-position) 0}
-.framed-face .frame-name{position:absolute;left:20%;right:13%;top:1%;height:8.1%;display:flex;justify-content:center;align-items:center;font-size:var(--fit,9cqw);font-weight:800;white-space:nowrap;overflow:hidden;color:white;text-shadow:0 1px 2px #000,0 0 3px #000;background-size:1493% 1235%;background-position:var(--frame-position) 1%;z-index:2}
+.framed-face .frame-name{position:absolute;left:20%;right:17%;top:1%;height:8.1%;display:flex;justify-content:center;align-items:center;font-size:var(--fit,9cqw);font-weight:800;white-space:nowrap;overflow:hidden;color:white;text-shadow:0 1px 2px #000,0 0 3px #000;background-size:1493% 1235%;background-position:var(--frame-position) 1%;z-index:2}
 .framed-face .frame-lower{position:absolute;inset:0;clip-path:inset(66.5% 1% 1% 8.5%);background-size:1000% 100%;background-position:var(--frame-position) 0;pointer-events:none}
 .framed-face .frame-skill{position:absolute;left:9.6%;right:16.8%;top:66.2%;height:8%;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;background:linear-gradient(180deg,#1b1722c4,#100f17e8);border-block:1px solid #ffffff35;font-size:var(--fit,8cqw);font-weight:800;text-shadow:0 1px 2px #000;color:#fff;padding:.3cqw}
 .framed-face .frame-coins{position:absolute;left:11%;top:75.4%;bottom:3%;width:42%;display:grid;grid-template-rows:repeat(3,1fr);align-items:center;gap:0;font-size:8.5cqw;text-shadow:0 1px 2px #000;color:#fff}
@@ -1124,7 +1124,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face .frame-state[data-last=true]{animation:state-last-turn 1.6s ease-in-out infinite}
 @keyframes state-last-turn{0%,100%{opacity:1}50%{opacity:.38}}
 @media(prefers-reduced-motion:reduce){.framed-face .frame-state[data-last=true]{animation:none;outline:1px solid #ffe6a0}}
-.framed-face .frame-effect{position:absolute;left:8.6%;right:16%;top:67%;bottom:3%;background:#1b2024ed;color:#fff;padding:1.4cqw;font-size:7.8cqw;font-weight:700;line-height:1.16;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
+.framed-face .frame-effect{position:absolute;left:8.6%;right:16%;top:67%;bottom:3%;background:#1b2024ed;color:#fff;padding:1.4cqw;font-size:7.8cqw;font-weight:700;line-height:1.16;overflow:hidden;display:block;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
 .framed-face .frame-terrain{position:absolute;left:9%;right:15%;top:67%;background:#172828df;padding:1.2cqw;font-size:7.4cqw;font-weight:800;color:white;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .framed-face .simple-change{top:55%;bottom:auto;left:10%;right:3%;width:auto;font-size:5.6cqw;line-height:1.15;z-index:3}
 .framed-face .live-souls{z-index:4}
@@ -1171,7 +1171,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 #battle .field-slot[data-enchant-count]::before{border-color:#e6fffa77}
 @keyframes enchant-slot-glow{0%,100%{opacity:.64;box-shadow:0 0 5px 1px #edfffa99,0 0 13px 4px #afffea55}45%{opacity:1;box-shadow:0 0 8px 2px #f1fffde6,0 0 19px 6px #b5ffee88}}
 /* Keep the native header ornament, stat-column icon and source illustration. */
-.framed-face::before{content:"";position:absolute;inset:0;background:url("../../assets/ui/Global/094_2850x405.webp") var(--frame-position) 0/1000% 100%;clip-path:inset(1% 13% 90.9% 20%);z-index:1;pointer-events:none}
+.framed-face::before{content:"";position:absolute;inset:0;background:url("../../assets/ui/Global/094_2850x405.webp") var(--frame-position) 0/1000% 100%;clip-path:inset(1% 17% 90.9% 20%);z-index:1;pointer-events:none}
 .framed-face .frame-name{background:transparent}
 .framed-face .frame-lower{clip-path:inset(66.5% 15.4% 1% 8.5%)}
 .framed-face .frame-coin-value{font-size:.92em}
@@ -1257,7 +1257,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .framed-face .frame-stat-bg{position:absolute;inset:0;pointer-events:none;clip-path:inset(77% 1.8% 2% 84.5%);background:url("../../assets/ui/Global/094_2850x405.webp") var(--frame-position) 0/1000% 100%}
 .framed-face .frame-stats{background:none;top:77.3%;bottom:2.7%;font-size:9.8cqw;text-shadow:0 1px 1px #000}
 .framed-face .frame-lower.effect-panel{clip-path:inset(67% 15.4% 1% 8.5%)}
-.framed-face .frame-effect{background:none;color:#fff;top:67.6%;bottom:2.8%;padding:.5cqw 1cqw;font-size:7.4cqw;line-height:1.13;-webkit-line-clamp:5}
+.framed-face .frame-effect{background:none;color:#fff;top:67.6%;bottom:2.8%;padding:.5cqw 1cqw;font-size:var(--effect-fit,6cqw);line-height:1.08}
 .framed-face .frame-terrain{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
 .framed-face[data-frame=old] .frame-stat-bg{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1000% 200%;background-position:var(--frame-position) 100%}
 .framed-face[data-frame=old] .frame-skill{background-image:url("../../assets/ui/Global/031_1000x284.webp");background-size:1358.6957% 5555.5556%;background-position:var(--frame-strip-x,76%) 83.16%}
@@ -1272,3 +1272,71 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .attachment-head .attachment-art{width:64px;height:auto;max-height:92px;object-fit:contain}
 .attachment-title{display:grid;gap:5px;min-width:0}
 .attachment-detail{width:100%;min-height:34px;margin-top:8px;padding:5px;font-size:13px}
+
+/* Final approved card details: original texture and geometry, no clipped DB text. */
+.framed-face .frame-effect{
+  display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;
+  top:67.6%;bottom:2.8%;padding:.4cqw .9cqw;
+  font-size:var(--effect-fit,6cqw);line-height:1.08;letter-spacing:-.025em
+}
+.framed-face .frame-stats{
+  top:76.9%;bottom:2.4%;right:2.1%;width:13.8%;
+  grid-template-rows:repeat(3,minmax(0,1fr));font-size:var(--stat-fit,8.8cqw)
+}
+.framed-face .frame-stat{
+  display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;
+  height:100%;line-height:1;min-width:0;overflow:hidden;font-variant-numeric:tabular-nums
+}
+.framed-face .frame-stat-symbol{display:none}
+.framed-face .frame-stats[data-marked=true] .frame-stat{grid-template-columns:30% minmax(0,70%)}
+.framed-face .frame-stats[data-marked=true] .frame-stat-symbol{
+  display:block;font-size:4.5cqw;line-height:1;min-width:0
+}
+.framed-face .frame-stat-number{font-size:inherit;line-height:1;min-width:0}
+.framed-face .frame-kill{
+  right:17.2%;bottom:2.7%;font-size:6.4cqw;line-height:1;
+  font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none
+}
+/* A compact purple count badge is not a purple slot outline. The white
+   aurora uses soft spreading light and independent, gentle sparkles. */
+#battle[data-layout=b] .field-slot>.enchant-trigger{
+  top:-2.65svh;left:1.3%;height:2.65svh;min-height:17px;
+  width:max(36px,3.2vw);max-width:45%;align-items:start;justify-items:start
+}
+#battle[data-layout=b] .field-slot:has(>.attached-item)>.enchant-trigger{
+  top:-3.1svh;height:1.8svh;min-height:15px
+}
+#battle[data-layout=b] .enchant-emblem{
+  display:flex;align-items:center;gap:.22em;min-width:0;
+  height:1.8svh;min-height:15px;padding:0 .35em;
+  font:800 clamp(10px,1.25svh,15px)/1 system-ui;
+  color:#fff;background:linear-gradient(145deg,#594775,#302440);
+  border:1px solid #d6b9f2;border-radius:5px;box-shadow:0 1px 3px #07060c90
+}
+#battle[data-layout=b] .enchant-emblem::before{content:"◆";font-size:.83em;color:#e1cbff}
+#battle .field-slot[data-enchant-count]::before{
+  border:0;inset:-1px;box-shadow:0 0 6px 2px #f3ffffd9,0 0 16px 6px #f3ffff66
+}
+@keyframes enchant-slot-glow{
+  0%,100%{opacity:.65;box-shadow:0 0 5px 1px #f4ffffbb,0 0 12px 5px #f4ffff55}
+  48%{opacity:1;box-shadow:0 0 8px 2px #fcffffed,0 0 20px 7px #d6fff888}
+}
+#battle[data-layout=b] .field-slot>.attached-item{
+  top:-1.25svh;height:1.25svh;min-height:10px;left:-1.5%;width:98%;
+  align-items:flex-start;justify-content:flex-start
+}
+#battle[data-layout=b] .field-slot>.attached-item .item-art-frame{margin:0;align-self:flex-start}
+#battle[data-layout=b] .field-slot>.attached-item .item-art{display:block;transform:none;align-self:flex-start}
+#state-info[data-kind=item],#state-info[data-kind=enchant]{width:min(402px,calc(100vw - 18px));max-height:min(48svh,400px)}
+#state-info[data-kind=item] #state-info-list,#state-info[data-kind=enchant] #state-info-list{max-height:calc(min(48svh,400px) - 26px)}
+#state-info[data-side=above]::before{
+  top:auto;bottom:-7px;left:var(--state-arrow,50%);right:auto;transform:translateX(-50%) rotate(-45deg)
+}
+.attachment-heading{display:flex;justify-content:space-between;align-items:center}
+.attachment-body{display:grid;grid-template-columns:clamp(63px,6.5vw,101px) minmax(0,1fr);gap:12px;align-items:start}
+.attachment-art-button{display:block;min-width:0;width:100%;min-height:0;padding:0;border:0;background:none;border-radius:2px}
+.attachment-art-button:focus-visible{outline:2px solid #a9e7d9}
+.attachment-art-button .attachment-art-frame,.attachment-art-button .attachment-art{width:100%;height:auto;max-height:none;display:block}
+.attachment-text{min-width:0;display:grid;gap:5px}
+.attachment-text .state-info-condition{margin:0}
+.attachment-text .state-info-effect{font-size:clamp(13px,1.25vw,19px);line-height:1.35}
