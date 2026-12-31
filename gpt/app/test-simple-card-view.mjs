@@ -17,7 +17,8 @@ vm.runInContext(app.slice(app.indexOf('const cardTypes='),app.indexOf('// Only s
 const find=(el,cls)=>el.cls===cls?el:el.children.map(c=>find(c,cls)).find(Boolean);
 const plain=ctx.simpleFace({id:'U00001'},null,null);
 assert.equal(find(plain,'frame-name').textContent,'시험 유닛');
-assert.equal(find(plain,'frame-kill').textContent,'K0');
+assert.equal(find(plain,'frame-kill'),undefined);
+assert.equal(find(ctx.simpleFace({id:'U00001'},{kills:0},null),'frame-kill'),undefined);
 assert.deepEqual(find(plain,'frame-coins').children.map(r=>r.children.map(c=>c.textContent)),[['공','+','C1'],['방','',''],['체','','']]);
 const live=ctx.simpleFace({id:'U00001'},{stats:[{key:'ap',value:7,tone:'up'},{key:'dp',value:0,tone:'down'},{key:'hp',value:3,tone:'down'}],skills:{attack:'변경 공격',defense:'변경 방어'},statuses:[{name:'상태',left:1}],kills:1,changes:['AP -C2','HP +2C2']},{total:3,colors:[['물',1]],ncs:2});
 assert.equal(live.marks.total,3);
