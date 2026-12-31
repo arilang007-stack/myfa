@@ -35,7 +35,7 @@ function handChanges(events,definitions,localHands){
   return result;
 }
 // Replay timings only; coin outcomes and combat order are engine events.
-export const COIN_TIMING=Object.freeze({spin:1200,stagger:110,hold:240,arrival:360,settle:30,static:650});
+export const COIN_TIMING=Object.freeze({spin:1600,stagger:110,hold:420,arrival:360,settle:30,static:650});
 export const IMPACT_TIMING=Object.freeze({contact:289,reduced:180}); // 34% of the 850 ms duel lunge
 export const freshCoinRoll=frame=>frame.kind==='coin'&&frame.cards.some(v=>v.rolled!==false&&v.f?.length);
 const phaseLabels={enchant:'인챈트 준비',battle:'전투 시작'};
@@ -130,7 +130,7 @@ export function replayFrames(events,definitions,localHands) {
             const waiting=duel.pair.find(v=>v.p!==e.p);
             const idle=[{...caster,action:''},{...waiting,action:''}];
             // Both face-up cards arrive before either activation/FX.
-            output.push({title:'마법 대치',info:'',cards:idle,ms:650,kind:'magic-pair',board:e.board});
+            output.push({title:'마법 대치',info:'',cards:idle,ms:850,kind:'magic-pair',board:e.board});
             previousPair=[{...waiting,action:''}];cards=[caster,...previousPair];
           }else{
             previousPair=[];cards=[caster];duelSide=e.p;
@@ -138,7 +138,7 @@ export function replayFrames(events,definitions,localHands) {
         }else{
           previousPair=visible?[opponent]:[];cards=[cast,...previousPair];
         }
-        ms=1000;fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
+        ms=1300;fx={type:'cast',source:e.p,attribute:definitions[e.id]?.at||'없음'};break;
       }
       case 'transform':
       case 'summon':
@@ -152,7 +152,7 @@ export function replayFrames(events,definitions,localHands) {
       }
       case 'enchant':
         title='인챈트 발동';info=who(e.field)+' '+(e.slot+1)+'번 칸';
-        slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1000;previousPair=[];
+        slotCast={p:e.owner,field:e.field,slot:e.slot,id:e.id,action:'cast'};cards=[];ms=1300;previousPair=[];
         fx={type:'enchant',attribute:definitions[e.id]?.at||'없음'};break;
       case 'magicGone':
         if(e.revealedDestroyKey==null)continue;
