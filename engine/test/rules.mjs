@@ -3793,7 +3793,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const ids=['M01219','M01128','M01719','M01470','M00524'];
   const S=setup();S.cards={...T,U:{...T.U,race:'리자드'},V:{...T.V,race:'리자드'},G:{...T.K,n:'고블린자폭병'},COR:{...T.I,n:'푸른산호뿔'},...Object.fromEntries(ids.map(id=>[id,T.A2]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   put(S,0,'U',0);put(S,0,'V',1);act(S,{t:'ready'});put(S,1,'K',0);put(S,1,'V',2);
-  const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv};return p.field[slot];},equip:(u,id)=>u.item=card(id)};
+  const P=S.players[0],Q=S.players[1],H={stat,ev:e=>S.log.push(e),summon:(p,id,slot,o)=>{p.field[slot]={kind:'U',card:card(id),slot,owner:p.i,acted:!!o.stun,lv:S.cards[id].lv,mods:[],coin:{},base:{ap:0,dp:0,hp:0},sym:{}};return p.field[slot];},equip:(u,id)=>u.item=card(id)};
   const fire=(id,mslot=0)=>runEffects(S,H,id,0,['activated'],{src:id,mslot});
   fire(ids[0]);eq('118 첫 리자드 복제',P.field[2]?.card.id,'U');
   Q.field[2].item=card('I');fire(ids[4]);eq('118 아이템 적 유닛 원본 복제 행동불능',[P.field[3]?.card.id,P.field[3]?.acted],['V',true]);
@@ -3935,7 +3935,7 @@ eq('겹친 계열', canEquip({ eq: ['장비', '마법'] }, { eq: ['마법'] }), 
   const S=setup();S.cards={...T,U:{...T.U,st:'4 / 3 / 12'},V:{...T.V,st:'2 / 1 / 12'},A3:{...T.A3,at:'물',cost:{a:{물:2},t:3}},BIG:{...T.A2,n:'빅어스'},...Object.fromEntries(ids.map(id=>[id,T.E1]))};S.effects=Object.fromEntries(ids.map(id=>[id,real[id]]));initCards(S.cards,S.effects);
   S.players[0].soul={a:{물:9},t:99};put(S,0,'U',0);put(S,0,'V',1);put(S,0,'A3',2);act(S,{t:'ready'});put(S,1,'D2',0);put(S,1,'D2',1);
   const P=S.players[0],Q=S.players[1],u=P.field[0],v=P.field[1],m=P.field[2],H={stat,ev:e=>S.log.push(e),destroy:(p,u)=>{p.field[u.slot]=null;}};
-  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit});
+  const fire=(id,slotUnit)=>runEffects(S,H,id,0,['on_enchant'],{src:id,slotUnit,slot:slotUnit.slot});
   Q.grave=[card('L'),card('I'),card('L')];fire(ids[1],u);eq('127 적 소각장 지형2 HP 피해',stat(u,'hp'),10);
   P.nextSoul={a:{},t:0};fire(ids[2],m);eq('127 슬롯 마법 유소울2 다음 물소울',[P.nextSoul.a.물,P.nextSoul.t],[2,2]);
   S.turn=24;fire(ids[3],u);eq('127 턴24 방체2/4',[stat(u,'dp'),stat(u,'hp')],[2,4]);

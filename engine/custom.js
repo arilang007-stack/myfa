@@ -83,6 +83,7 @@ import CUSTOM_Q from './custom_q.js';
 import CUSTOM_R from './custom_r.js';
 import CUSTOM_O1 from './custom_o1.js';
 import CUSTOM_O2, { AFTER } from './custom_o2.js';
+import CUSTOM_XS from './custom_xs.js';
 import CUSTOM_X3, { SHADOW_ADD, SAME, FORBID_ALL, FORBID_ENH, forbidAll, forbidEnh } from './custom_x3.js';
 
 export const CUSTOM = {
@@ -391,7 +392,7 @@ export const CUSTOM = {
   M00154: x => { const [a, b] = x.B; if (a && b) { const p = x.st(a, 'ap'), q = x.st(b, 'ap'); if (p !== q) x.kill([p < q ? a : b]); } },
   M00171: x => { const L = x.B.slice(0, 2); x.add(L, { dp: -3 }); x.hp(L, 2); },
   M00213: x => { const a = x.A[0]; if (!a) return; const n = x.st(a, 'hp'); x.kill([a]); const b = x.A.find(u => x.live(u) && x.eq(u, '야수')); if (b) x.add([b], { hp: n }); },
-  M00216: x => { const a = x.A[0]; if (a?.item) { x.breakItem(a); x.hp(x.B.filter(u => !u.item), 3); } },
+  M00216: x => { const a = x.A.find(u => u.item); if (a) { x.breakItem(a); x.hp(x.B.filter(u => !u.item), 3); } },
   M00225: x => { const n = x.mu(x.foe), u = x.B[n - 1]; if (u) { const d = Math.max(0, x.st(u, 'hp') - 1); x.set([u], { hp: 1 }); x.hp(x.B.filter(v => v !== u), d); } },
   M00247: x => { const n = x.empty(x.me); x.add(x.A, { ap: n }); if (n) for (const u of x.A) { if (u.lvBack == null) u.lvBack = u.lv; u.lv += n; } },
   M00262: x => { const a = x.A.find(u => x.eq(u, '장비')); if (a) { const n = x.st(a, 'ap') + 2 * x.st(a, 'dp'); x.add([a], { hp: n }); x.set([a], { ap: 0, dp: 0 }); } },
@@ -814,7 +815,7 @@ CUSTOM.U06861 = { ...(CUSTOM.U06861 || {}), on_attack: CUSTOM.U06748.on_attack }
 for (const [k, v] of Object.entries(CUSTOM_Q2)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, v] of Object.entries(CUSTOM_X3)) CUSTOM[k] = typeof v === 'function' ? v : { ...(CUSTOM[k] || {}), ...v };
 for (const [k, f] of Object.entries(AFTER)) { const old = CUSTOM[k]; const key = typeof old === 'function' ? null : ['activated', 'magic', 'cast'].find(q => typeof old?.[q] === 'function'); if (typeof old !== 'function' && !key) throw new Error('AFTER ' + k); CUSTOM[k] = key ? { ...old, [key]: x => f(x, old[key]) } : x => f(x, old); }   // 먼저 있던 코드를 돌리고 덧붙임
-for (const L of [CUSTOM_O1, CUSTOM_O2]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v !== 'function' ? { ...(CUSTOM[k] || {}), ...v } : CUSTOM[k] && typeof CUSTOM[k] === 'object' ? { ...CUSTOM[k], activated: v, magic: undefined, cast: undefined } : v;   // 상태·기술 정의는 그대로 두고 발동 효과만 바꿈
+for (const L of [CUSTOM_O1, CUSTOM_O2, CUSTOM_XS]) for (const [k, v] of Object.entries(L)) CUSTOM[k] = typeof v !== 'function' ? { ...(CUSTOM[k] || {}), ...v } : CUSTOM[k] && typeof CUSTOM[k] === 'object' ? { ...CUSTOM[k], activated: v, magic: undefined, cast: undefined } : v;   // 상태·기술 정의는 그대로 두고 발동 효과만 바꿈
 for (const [k, f] of Object.entries(CUSTOM_OE)) CUSTOM[k] = { ...(typeof CUSTOM[k] === 'object' ? CUSTOM[k] : {}), on: f };   // 인첸트: 상태·만료 효과는 그대로 두고 발동 효과만 바꿈
 for (const [k, v] of Object.entries(CUSTOM_IO)) CUSTOM[k] = { ...(typeof CUSTOM[k] === 'object' ? CUSTOM[k] : {}), ...v };
 delete CUSTOM.E00511.states;

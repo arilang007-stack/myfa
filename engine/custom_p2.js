@@ -115,7 +115,7 @@ M.E00505 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '플랜트') r
   const n = {}; for (const k of KS) n[k] = u.coin?.[k] ? { ...u.coin[k], n: Math.max(0, u.coin[k].n - 2) } : u.coin?.[k]; u.coin = n; delete u.coinBack; } };
 // 피의투기장: 슬롯이 유닛이면 적 전체 HP를 적 필드 킬 수 합만큼 감소, 마법이면 다음 칸으로 인첸트 이동
 M.E00544 = { on: x => { const c = slotCard(x); if (!c) return;
-  if (c.kind === 'U') { const n = x.B.reduce((a, u) => a + (u.kills || 0), 0); if (n) x.hp(x.B, n); return; }
+  if (c.kind === 'U') { const n = x.B.reduce((a, u) => a + (u.kills || 0), 0); if (n) x.hp([c], n); return; }
   const e = x.entry(), st = x.side.ench[x.slot], to = x.side.ench[x.slot + 1]; if (!e || !to) return; st.splice(st.indexOf(e), 1); to.push(e); e.moved = x.turn; } };
 // 나무위의집: 호드 슬롯 유닛. 남은 유지턴 3: HP+3, 2: AP/HP+2, 1: 유칼카의숲 1의 생성 무소울 영구 +1
 M.E00733 = { on: x => { const u = x.su; if (!u || x.d(u).race !== '호드' && x.d(u).aff !== '호드') return; const k = keepN(x);

@@ -1,6 +1,7 @@
 import { clearEquipCost } from './shadow_helpers.js';
 // 판 진행 엔진 (1단계: 지형·유닛·일반공격·라이프 룰 / 2단계: 마법·아이템·인첸트 흐름, 효과 실행은 3단계)
 // 화면 코드 없음. newGame → legalActions / act 반복. act는 "일어난 일" 목록을 돌려줌.
+import { EQUIP_FREE } from './data/equip-free.js';
 import { KEEP_ITEM } from './data/keep-item.js';
 import { makeRng } from './rng.js';
 import { SIZE, handCards, handCount, handFree, handAdd, handTake, handNorm } from './hand.js';
@@ -695,6 +696,7 @@ function ownRate(u, it, rate) { if (!it || u.item !== it) return; it.rateOwn = (
 function fxEquip(S, u, id, o = {}) {
   const P = S.players[u.owner];
   if (!u || u.kind !== 'U' || P.field[u.slot] !== u) return;
+  if (u.item && S.castM && (globalThis.FREE_ALL || EQUIP_FREE.has(S.castM.card.id))) return;   // 이미 아이템을 낀 유닛은 건너뛰는 마법·인첸트
   if (u.item) { P.grave.push(u.item); u.mods = u.mods.filter(m => m.src !== u.item.id); if (u.gsk && u.gsk.src === u.item.id) u.gsk = null; resetTurn(u); }
   u.item = o.card || { id, k: S.uid++, made: true }; itemReset(u);
   if (o.plus) u.item.plus = { ...o.plus };

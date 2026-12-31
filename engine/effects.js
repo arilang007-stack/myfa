@@ -403,6 +403,10 @@ function unwear(u) {
   resetTurn(u); return it;
 }
 // 원작(12-31 실험): 장착 아이템이 빠지면 능력치를 원래 값에서 다시 계산해서, 그 턴에만 붙은 증감(상태로 오른 것 포함)과 받은 HP 피해가 풀림. 영구 증감은 남음
+function CLONE_AT(P, at, card, S, H) {
+  const F = P.field; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length) return null;
+  const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null; return H.summon(P, card.id, i, { card });
+}
 export function resetTurn(u) { u.mods = u.mods.filter(m => !['turn', 'syn'].includes(m.until) || !['ap', 'dp', 'hp'].includes(m.s)); u.dmg = 0; }
 // 교체로 소각장에 넣은 원래 카드가 효과 안에서 다른 곳(핸드·덱·필드·백필드)으로도 옮겨졌으면 소각장 쪽을 뺌. 소각장에 두 번 들어간 것도 한 장으로
 export function settleSwaps(S) {
@@ -525,6 +529,13 @@ export function customApi(S, H, owner, dur, ctx = {}) {
     // R1: 지정 칸에 소환(어느 편이든), 모든 히어로 카운터 증감
     summonIn: (P, card, i, o = {}) => dyingFull(S, P) ? null : (i < 0 || i >= P.field.length || P.field[i] ? null : H.summon(P, card.id, i, { ...o, card })),
     // 필드 at칸에 끼워 넣기(뒤 카드는 한 칸씩 밀림, 자리가 없으면 실패). 원작의 '필드 삽입'과 같음
+    // 필드 유닛을 지금 상태(능력치·상태·아이템·기술)까지 그대로 복사해 P의 at칸에(원작의 '복사')
+    clone: (u, P, at, o = {}) => {
+      const n = CLONE_AT(P, at, { ...u.card, k: S.uid++, made: true }, S, H); if (!n) return null; n.mods ??= [];
+      for (const k of ['lv', 'base', 'sym', 'coin', 'mods', 'dmg', 'st', 'kills', 'gsk', 'skillCard', 'upd', 'soulOv', 'neutralAdd', 'xsk', 'rate', 'sealed', 'stCoin', 'raceOv', 'affOv']) if (u[k] !== undefined) n[k] = Array.isArray(u[k]) ? u[k].map(v => (v && typeof v === 'object' ? { ...v } : v)) : u[k] && typeof u[k] === 'object' ? { ...u[k] } : u[k];
+      if (u.item) n.item = { ...u.item, k: S.uid++, made: true };
+      if (o.stun) n.acted = true; synergy(S, null); return n;
+    },
     putAt: (P, at, card, o = {}) => { if (dyingFull(S, P)) return null; const F = P.field, n = F.findLastIndex(Boolean) + 1; compactSide(F); const m = F.filter(Boolean).length; if (m >= F.length || n < 0) return null; const i = Math.max(0, Math.min(at, m)); for (let j = m; j > i; j--) { F[j] = F[j - 1]; F[j].slot = j; } F[i] = null;
       const c0 = typeof card === 'string' ? { id: card, k: S.uid++, made: true } : card; if (S.cards[c0.id].t === 'M') { F[i] = { kind: 'M', card: c0, owner: P.i, slot: i, lv: c0.lvOv ?? S.cards[c0.id].lv ?? 0, acted: !!o.stun, placedTurn: S.turn }; H.ev({ e: 'magicMade', p: P.i, id: c0.id, slot: i }); return F[i]; }
       H.summon(P, c0.id, i, { ...o, card: c0 }); return F[i]; },
