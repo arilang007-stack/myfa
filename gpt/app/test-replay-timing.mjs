@@ -450,7 +450,19 @@ for(const side of [0,1])for(const opts of [{},{burn:true},{duel:true}]){
   assert.deepEqual(a,b,'privacy presentation never changes engine state/log');
 }
 assert.match(appSource,/shownSoul=publicSoul\(S,i\)/);
-assert.match(appSource,/soulChips\(shownSoul\.a\)/);
+assert.match(appSource,/soulChips\(shownSoul\.a,shownSoul\.t\)/);
+assert.match(appSource,/soulChips\(P\.attributes,P\.metrics\.soul\)/);
+{
+  const code=appSource.slice(appSource.indexOf('function soulChips('),appSource.indexOf('// The opposing hand is visible'));
+  const mk=(_tag,cls,value='')=>Object.assign(node(cls),{textContent:value});
+  const render=new Function('mk','put',code+';return soulChips;')(mk,(parent,child)=>parent.children.push(child));
+  const chips=(attributes,total)=>render(attributes,total).children.slice(1).map(el=>el.textContent);
+  assert.deepEqual(chips({},5),['무 5']);
+  assert.deepEqual(chips({불:3,물:4},5),['무 5','불 3','물 4']);
+  assert.deepEqual(chips({불:0},0),['없음']);
+  assert.deepEqual(chips({빛:2},0),['빛 2']);
+  assert.equal(render({불:1,물:1,빛:1,암흑:1,숲:1,대지:1,금속:1},1).dataset.count,'8');
+}
 assert.match(appSource,/publicTerrainSoul\(e\)/);
 console.log('PASS hidden soul privacy: paid spell/enchant, public unit/terrain, both viewers, reveal, dual reveal, hidden destruction, new income and capture/no-capture equivalence');
 
