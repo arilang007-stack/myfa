@@ -1,3 +1,4 @@
+import {loadCardFx,mappedUnitSprite} from './card_fx.js?v=20270101-cardfx122';
 // Presentation only: the engine has already resolved every event.
 // Sprite names are visual choices, not a card-ID/effect-rule database.
 const root=new URL('../../assets/fx/',import.meta.url);
@@ -6,7 +7,8 @@ const generic={start:'vs_fx',cast:'magicactive',enchant:'circle_fx',destroy:'des
   soulUp:'soul_up_l',soulDown:'soul_down_l',soulChange:'soul_ui_fx'};
 const skillSprites={'흡혈공격':'bite','공포공격':'fear_fx','강한공포':'fear_fx',
   '석화공격':'stone_fx','아이스브레스':'iceattack','코인플레임':'flame'};
-export function spriteForFrame(frame){
+export function spriteForFrame(frame,rows){
+  const mapped=mappedUnitSprite(frame,rows);if(mapped)return mapped;
   const f=frame.fx;if(!f)return null;
   if(f.type==='hit'||f.type==='direct'){
     const source=frame.cards.find(c=>c.action==='strike'&&c.p===f.source);
@@ -21,14 +23,14 @@ export function validFrames(sheet){
   return (sheet.frames||[]).filter(f=>Array.isArray(f)&&f.length===6&&f.every(Number.isFinite)&&
     f[2]>=0&&f[3]>=0&&f[4]>f[2]&&f[5]>f[3]&&f[4]<=sheet.w&&f[5]<=sheet.h);
 }
-let atlas;
-const images=new Map();
+let atlas,readyAtlas;
+const images=new Map(),readyImages=new Map();
 function metadata(){
-  return atlas??=fetch(new URL('fx.json',root)).then(r=>{if(!r.ok)throw Error('FX metadata');return r.json();}).catch(()=>null);
+  return atlas??=fetch(new URL('fx.json',root)).then(r=>{if(!r.ok)throw Error('FX metadata');return r.json();}).then(a=>{readyAtlas=a;return a;}).catch(()=>null);
 }
 function image(name){
   if(!images.has(name))images.set(name,new Promise(resolve=>{
-    const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);
+    const i=new Image();i.onload=()=>{readyImages.set(name,i);resolve(i);};i.onerror=()=>resolve(null);
     i.src=new URL(name+'.webp',root).href;
   }));
   return images.get(name);
@@ -36,14 +38,32 @@ function image(name){
 export function warmSprites(){
   if(typeof Image==='undefined')return;
   // Nonblocking: unavailable artwork must never prevent a game from starting.
-  void metadata().then(a=>{if(a)for(const name of new Set([...Object.values(generic),'strike','hit']))void image(name);});
+  void metadata().then(a=>{if(a)for(const name of new Set([...Object.values(generic),...Object.values(skillSprites),'strike','hit']))if(a[name])void image(name);});
+  // Preload all distinct UNIT sprites, not an opponent's hidden card IDs.
+  void Promise.all([metadata(),loadCardFx()]).then(([a,rows])=>{
+    if(!a||!rows)return;
+    const names=new Set(Object.entries(rows).filter(([id])=>id.startsWith('U')).map(([,row])=>row[0]));
+    for(const name of names)if(name&&a[name])void image(name);
+  });
 }
 export async function playSprite(layer,frame,duration){
-  const name=spriteForFrame(frame);
+  let name=spriteForFrame(frame);
   if(!name||typeof Image==='undefined'||typeof requestAnimationFrame==='undefined'||
     globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
   const started=performance.now();
-  const [a,img]=await Promise.all([metadata(),image(name)]);
+  const impact=['hit','direct'].includes(frame.kind);
+  let a,img;
+  if(impact){
+    // Contact is time-critical: never wait for a late network request. Use a
+    // warmed sprite, the legacy sprite, or the existing CSS impact immediately.
+    a=readyAtlas;img=readyImages.get(name);
+    const ready=(n,i)=>i&&validFrames(a?.[n]).length&&i.naturalWidth===a[n].w&&i.naturalHeight===a[n].h;
+    if(!ready(name,img)){
+      if(a?.[name])void image(name);
+      name=spriteForFrame(frame,null);img=readyImages.get(name);
+      if(!ready(name,img))return;
+    }
+  }else [a,img]=await Promise.all([metadata(),image(name)]);
   const sheet=a?.[name],frames=validFrames(sheet);
   if(!img||!frames.length||!layer.isConnected||img.naturalWidth!==sheet.w||img.naturalHeight!==sheet.h)return;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext?.('2d');

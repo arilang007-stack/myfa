@@ -1679,3 +1679,32 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .soul[data-soul="무"]{--orb:#b0c3d7}
 #battle[data-layout=b] .player-summary .souls[data-count="8"]{gap:1px}
 #battle[data-layout=b] .player-summary .souls[data-count="8"] .soul{font-size:calc(var(--hud-chip) * .86)}
+
+/* Approved A/C premium card finish. Confined to the picture, under UI labels.
+   No blend/filter applied to the whole card, no border or layout changes. */
+#battle .card-face>.rare-foil{
+  position:absolute;inset:9.5% 5% 35.5% 9.5%;overflow:hidden;
+  border-radius:2%;pointer-events:none;z-index:1;
+}
+#battle .card-face:has(>img[hidden])>.rare-foil,
+#battle [data-replay-source] .rare-foil{display:none}
+#battle .rare-foil::before{
+  content:"";position:absolute;top:-23%;bottom:-23%;left:0;width:48%;
+  opacity:0;transform:translate3d(-150%,0,0) skewX(-23deg);
+  animation:rare-foil-pass var(--foil-period,6500ms) linear infinite;
+  animation-delay:var(--foil-phase,0ms);pointer-events:none;
+}
+#battle .rare-foil[data-grade="legend"]::before{
+  background:linear-gradient(90deg,transparent 20%,rgba(255,244,206,.07) 34%,rgba(255,255,255,.30) 49%,rgba(255,251,232,.17) 57%,transparent 80%);
+}
+#battle .rare-foil[data-grade="ikazen"]::before{
+  width:78%;background:linear-gradient(90deg,transparent 1%,rgba(127,223,242,.12) 20%,rgba(204,160,255,.19) 39%,rgba(255,240,194,.20) 57%,rgba(153,244,222,.12) 76%,transparent 99%);
+}
+@keyframes rare-foil-pass{
+  0%{opacity:0;transform:translate3d(-150%,0,0) skewX(-23deg)}
+  2%{opacity:1}
+  11%{opacity:1}
+  13%{opacity:0;transform:translate3d(265%,0,0) skewX(-23deg)}
+  100%{opacity:0;transform:translate3d(265%,0,0) skewX(-23deg)}
+}
+@media(prefers-reduced-motion:reduce){#battle .rare-foil{display:none} }
