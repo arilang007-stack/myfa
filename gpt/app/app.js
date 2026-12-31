@@ -9,7 +9,7 @@ import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engin
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
-import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-pace114';
+import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20261231-element115';
 import { appActions, appAIAction } from './placement.js';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
@@ -1567,12 +1567,34 @@ export function battleEffect(frame){
   if(f.type==='start'){
     put(layer,mk('span','fx-start-line'),mk('strong','fx-start-title','Battle Start'));
   }else if(f.type==='cast'||f.type==='enchant'){
-    put(layer,mk('span','fx-halo'),mk('span','fx-ring'),mk('span','fx-ring second'),mk('span','fx-core'));
+    // The approved elemental VFX replaces the legacy spell sprite entirely.
+    // The element comes only from the already-public replay event.
+    const attributes={'불':'fire','물':'water','숲':'forest','대지':'earth','금속':'metal','빛':'light','암흑':'dark'};
+    const element=attributes[f.attribute]||'neutral';
+    layer.classList.add('elemental-fx');layer.dataset.element=element;
+    layer.setAttribute('aria-hidden','true');
+    const orbit=mk('div','element-orbit');
+    for(let i=0;i<3;i++)put(orbit,mk('span','element-ring ring-'+i));
+    const count=element==='light'?4:element==='neutral'?5:element==='earth'?8:12;
+    for(let i=0;i<count;i++){
+      const p=mk('span','element-particle');
+      const a=(i/count)*Math.PI*2-Math.PI/2;
+      const radius=element==='light'?49:44+(i%3)*2;
+      p.style.setProperty('--x',(50+Math.cos(a)*radius)+'%');
+      p.style.setProperty('--y',(50+Math.sin(a)*radius)+'%');
+      p.style.setProperty('--angle',(i/count*360)+'deg');
+      p.style.setProperty('--phase',String(i/count));
+      p.style.setProperty('--size',String(.65+(i%4)*.18));
+      p.style.setProperty('--dx',(Math.cos(a)*18)+'px');
+      p.style.setProperty('--dy',(Math.sin(a)*18)+'px');
+      put(orbit,p);
+    }
+    put(layer,orbit);
   }else if(f.type==='hit'||f.type==='direct'){
     put(layer,mk('span','fx-trail'),mk('span','fx-burst'));
     if(Number.isFinite(f.damage))put(layer,mk('strong','fx-damage',f.stat+' '+(f.damage>0?'−'+f.damage:f.damage===0?'0':'+'+(-f.damage))));
   }else if(f.type==='destroy')put(layer,mk('span','fx-burst'));
-  if(f.type!=='start'){
+  if(!['start','cast','enchant'].includes(f.type)){
     const sparks=mk('div','fx-sparks');
     for(let i=0;i<8;i++)put(sparks,mk('span','fx-spark'));
     put(layer,sparks);
@@ -1682,11 +1704,10 @@ async function playReplay(events,id){
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
       const effect=battleEffect(f);const effects=$('replay-effects');
-      if(effect&&(casting||f.kind==='enchant'))effect.style?.setProperty?.('--anim-fast',String(1.3/frameSpeed));
+      if(effect?.classList.contains('elemental-fx'))effect.style.setProperty('--element-duration', (f.ms/frameSpeed)+'ms');
       const slotOrigin=f.slotCast?replaySource(f.slotCast).origin:null;
       if(f.slotCast&&slotOrigin&&effect){
         effect.classList.add('slot-enchant-fx');effect.dataset.slotEffect='1';
-        effect.style?.setProperty?.('--anim-fast',String(1.3/frameSpeed));
         effect.setAttribute('aria-hidden','true');put(slotOrigin,effect);replaySources.push(effect);
       }
       effects?.replaceChildren(...(!striking&&!casting&&!f.slotCast&&effect?[effect]:[]));
@@ -1729,7 +1750,7 @@ async function playReplay(events,id){
       previousBoard=f.board;
       previous=new Set(actors.map(a=>a.key));
       const duration=f.kind==='phase-enchant'?850:f.kind==='phase-battle'?1100:f.ms;
-      const playEffect=()=>{if(effect)void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});};
+      const playEffect=()=>{if(effect&&!effect.classList.contains('elemental-fx'))void optionalSprites().then(m=>m?.playSprite(effect,f,duration/frameSpeed)).catch(()=>{});};
       if(!striking&&!casting)playEffect();
       if(toss){
         // Newly arriving cards land first. Then every freshly rolled coin starts;
