@@ -1,9 +1,10 @@
 import { describeState, statePopupPosition } from './state_info.js?v=20261231-statewords101';
+import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
 import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
-import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination } from '../../engine/game.js';
+import { newGame, actor, act, role, liveSoulMarks, localHandUnitDisplay, terrainProduction, enchantDestination, canPay } from '../../engine/game.js';
 import { shadowsOf, shadowCost, shadowOpen, publicSkillNames } from '../../engine/effects.js';
 import { chooseAction } from '../ai_levels.js';
 import { cardNoteLines } from './card_notes.js?v=20261229-field74';
@@ -1149,7 +1150,9 @@ function shadowEntries(u,slot){
     const a=available.find(a=>a.t==='shadow'&&a.slot===slot&&a.k===k);
     const open=shadowOpen(S,u,k);
     const cost=shadowCost(S,u,k);
-    const reason=a?'사용 가능':sh.nr&&u.shUse?.[k]?'이번 턴 사용함':open&&available.length?'소울 부족':'사용 불가';
+    const player=S.players[0];
+    const reason=shadowAvailability({action:a,open,cost,sh,u,k,soul:player.soul,
+      ready:['atk','def'].includes(S.phase)&&actor(S)===0,payable:canPay(player,cost),busy,failed});
     return [{k,sh,a,cost,reason}];
   });
 }
@@ -1163,9 +1166,9 @@ function openShadowPicker(slot,key){
   const rows=shadowEntries(u,slot);if(!rows.length)return;
   $('shadow-picker-title').textContent=name(u.card.id)+' · 섀도우';
   const body=$('shadow-picker-body');body.replaceChildren();
-  // Use the existing DB's original ability notes only when alignment is unambiguous.
-  const notes=cardNoteLines(S.cards[u.card.id],cardNotes[u.card.id]).filter(line=>/^[▶☆].*섀도우/.test(line));
   const all=shadowsOf(S,u);
+  const descriptions=describeShadows(u.card.id,all,cardNotes[u.card.id],S.effects[u.card.id]);
+  put(body,mk('p','shadow-current-soul','현재 보유 소울 '+S.players[0].soul.t));
   for(const entry of rows){
     const {sh,a,cost,reason}=entry;
     const row=btn('',()=>{
@@ -1174,11 +1177,13 @@ function openShadowPicker(slot,key){
       if(a)humanAction(a);
     },'shadow-choice');
     row.disabled=!a;row.dataset.ability=entry.k;row.dataset.action='shadow';
-    put(row,mk('span','shadow-choice-name',sh.n||sh.kind+' '+(entry.k+1)),
-      mk('span','shadow-choice-cost',cost?costText(cost):'비용 미확정'),
-      mk('span','shadow-choice-state',reason));
-    const explanation=sh.n?notes.find(line=>line.includes(sh.n)):(notes.length===all.length?notes[entry.k]:null);
-    if(explanation)put(row,mk('span','shadow-choice-desc',explanation.split(/[①②③④⑤]/)[0]));
+    const info=descriptions[entry.k];
+    const limit=sh.once?' · 1회성':sh.nr?' · 턴당 1회':'';
+    const status=mk('span','shadow-choice-state',reason);
+    status.dataset.ready=String(!!a);
+    put(row,mk('span','shadow-choice-name',info.title),
+      mk('span','shadow-choice-cost',shadowCostLabel(cost)+limit),status,
+      mk('span','shadow-choice-desc',info.description));
     put(body,row);
   }
   if(!d.open)d.showModal();
