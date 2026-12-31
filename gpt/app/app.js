@@ -1340,9 +1340,11 @@ function replaySource(v){
   if(v.field!=null)return {origin:field.children[v.slot]};
   const at=Array.from(field.children).find(el=>Number(el.dataset.engineSlot)===v.slot)||field.children[v.slot];
   const tile=at?.children[0];
-  if(tile&&(v.id&&tile.dataset.publicCard===v.id||!v.id&&tile.className.includes('field-hidden')||v.action==='cast'&&tile.className.includes('field-hidden')))return {origin:tile,dim:tile};
-  const visible=v.id&&Array.from(field.children).map(el=>el.children[0]).find(el=>el?.dataset.publicCard===v.id);
-  return visible?{origin:visible,dim:visible}:{origin:at};
+  const matches=el=>!!v.id&&el?.dataset.publicCard===v.id&&(v.key==null||el.dataset.publicKey===String(v.key));
+  const visible=v.key!=null?Array.from(field.children).map(el=>el.children[0]).find(matches):matches(tile)?tile:null;
+  if(visible)return {origin:visible,dim:visible};
+  if(tile?.className.includes('field-hidden')&&(!v.id||v.action==='cast'||v.revealedSpell))return {origin:tile,dim:tile};
+  return {origin:at};
 }
 // Replay the local hand at the same instant as the public board.
 function updateHandTitle(title,hand){
@@ -1427,8 +1429,19 @@ function showReplayBoard(board){
 }
 let replaySources=[];
 function clearReplaySources(){
-  for(const el of replaySources){if(el.dataset.slotEffect==='1'){el.remove();continue;}delete el.dataset.replaySource;delete el.dataset.casting;}
+  for(const el of replaySources){if(el.dataset.slotEffect==='1'||el.dataset.replayVacant==='1'){el.remove();continue;}delete el.dataset.replaySource;delete el.dataset.casting;}
   replaySources=[];
+}
+// The card has physically moved to the clash: keep its original geometry,
+ // but display the numbered empty slot, not a dimmed duplicate.
+function vacateReplaySource(tile){
+  if(!tile||tile.dataset.replaySource||!tile.parentElement)return;
+  const cell=tile.parentElement;
+  const blank=mk('div','card empty replay-vacant');
+  blank.dataset.replayVacant='1';
+  blank.setAttribute('aria-label',(cell.dataset.slotNumber||'')+'번 빈 슬롯');
+  put(blank,mk('span','',cell.dataset.slotNumber||''));
+  tile.dataset.replaySource='1';put(cell,blank);replaySources.push(tile,blank);
 }
 function replayInert(on){
   for(const id of ['enemy','mine','status','turn-actions','battle-tools']){
@@ -1589,7 +1602,7 @@ async function playReplay(events,id){
         const visual=deferred?replayActorBefore(v,board):v;
         const face=replayCard(striking?{...visual,action:''}:visual,shown?.view,marks);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
-        put(el,face);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+        put(el,face);vacateReplaySource(dim);
         return {el,key,v,face,origin,oldRect:oldOrigins.get(v)};
       });
       $('replay-cards').replaceChildren(...actors.map(a=>a.el));
@@ -1612,7 +1625,7 @@ async function playReplay(events,id){
           const coins=face.querySelector('.replay-coins');
           const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
           face.replaceChildren(...children,...(coins?[coins]:[]));
-          const {dim}=replaySource(v);if(dim){dim.dataset.replaySource='1';replaySources.push(dim);}
+          const {dim}=replaySource(v);vacateReplaySource(dim);
         }
         $('replay-info').textContent=f.info;
       };
