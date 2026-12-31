@@ -63,7 +63,7 @@ window.runSkillFixture=(framed=false)=>{
  const state=face.children.find(x=>x.className===(framed?'frame-states':'unit-badges')).children.map(x=>x['aria-label']);
  openDetail({p:0,zone:'field',i:0});
  const ancientDetail=$('detail-body').textContent;
- if(framed){openStateInfo({p:0,zone:'field',i:0},1);if(!$('state-info').open||!$('state-info-list').textContent.includes('수면 · 남은 1턴'))throw Error('state info');$('state-info').close();}
+ if(framed){$('detail').close();openStateInfo({p:0,zone:'field',i:0},1);if($('state-info').hidden||!$('state-info-list').textContent.includes('수면남은 1턴')||$('state-info').open)throw Error('nonmodal state info');openStateInfo({p:0,zone:'field',i:0},0);if(!$('state-info-list').textContent.includes('켄드제압')||!$('state-info-list').textContent.includes('무소울 우선'))throw Error('switch state info');openStateInfo({p:0,zone:'field',i:0},0);if(!$('state-info').hidden)throw Error('toggle state info');}
  $('detail').close();
  delete ancient.item;delete ancient.gsk;ancient.st=[];render();
  const restored=pair('mine');

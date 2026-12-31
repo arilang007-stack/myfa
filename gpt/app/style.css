@@ -1204,3 +1204,17 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .state-info-row{display:flex;align-items:center;gap:9px;margin:0;min-height:40px}
 .state-info-row>.status-art{width:27px;height:27px}
 @media(prefers-reduced-motion:reduce){.unit-badge.state[data-last=true]{animation:none;outline:1px solid #ffe6a0}}
+
+/* Approved compact status information: anchored to selected card, no backdrop. */
+#state-info{position:fixed;z-index:10000;box-sizing:border-box;width:min(330px,calc(100vw - 18px));max-height:min(45svh,360px);margin:0;padding:12px 15px;overflow:visible;background:#192e3b;border:1px solid #7193a8;border-radius:13px;box-shadow:4px 5px 0 #03070bbb;color:#edf5fd;text-align:left}
+#state-info-list{display:grid;gap:10px;max-height:calc(min(45svh,360px) - 26px);overflow:auto;overscroll-behavior:contain}
+#state-info::before{content:"";position:absolute;top:var(--state-arrow,50%);left:-7px;width:12px;height:12px;transform:translateY(-50%) rotate(45deg);background:#192e3b;border-left:1px solid #7193a8;border-bottom:1px solid #7193a8}
+#state-info[data-side=left]::before{left:auto;right:-7px;transform:translateY(-50%) rotate(225deg)}
+.state-info-entry+.state-info-entry{border-top:1px solid #527083;padding-top:8px}
+.state-info-head{display:flex;align-items:center;gap:8px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #506878}
+.state-info-head>.status-art,.state-info-fallback{width:34px;height:34px;flex:none;border:1px solid #b1c2cf;border-radius:4px}
+.state-info-fallback{display:grid;place-items:center;background:#294859;font-size:13px;font-weight:800}
+.state-info-name{font-size:clamp(16px,1.45vw,23px);overflow-wrap:anywhere;line-height:1.2}
+.state-info-duration{font-size:clamp(12px,1.1vw,17px);font-weight:800;white-space:nowrap;margin-left:auto;color:#ffcf86}
+.state-info-effect{font-size:clamp(14px,1.3vw,20px);font-weight:800;line-height:1.4;overflow-wrap:anywhere;margin:0}
+.state-info-condition{font-size:clamp(12px,1.05vw,16px);color:#b9ccd8;line-height:1.45;margin:3px 0 5px;overflow-wrap:anywhere}

@@ -1,3 +1,4 @@
+import { describeState, statePopupPosition } from './state_info.js?v=20261231-state96';
 import { blendSouls } from './soul_art.js?v=20261229-hand60';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
@@ -542,20 +543,37 @@ function simpleFace(c,view,marks,note='',replay=false){
   if(changes.length){const badge=mk('span','simple-change',changes.join(' · '));badge.title=badge.textContent;put(face,badge);}
   return face;
 }
-// Individual state badges are a presentation-only shortcut to the public state list.
-function openStateInfo(ref,index){
-  const c=cardAt(ref),u=S.players[ref.p]?.field[ref.i],states=c?cardView(ref,c,u)?.statuses||[]:[];
-  if(!states.length)return;
-  const dialog=$('state-info'),list=$('state-info-list');list.replaceChildren();
-  for(const [i,st] of states.entries()){
-    const row=mk('p','state-info-row');
-    const icon=statusArt(st.name);if(icon)put(row,icon);
-    put(row,mk('span','',st.name+(st.left!=null?' · 남은 '+st.left+'턴':' · 지속')));
-    if(i===index)row.className+=' selected';
-    put(list,row);
+// The approved compact card-edge state panel is non-modal and never dims the board.
+let statePopupKey=null;
+function closeStateInfo(){
+  const panel=$('state-info');if(panel)panel.hidden=true;statePopupKey=null;
+}
+function openStateInfo(ref,index,anchor,card){
+  const c=cardAt(ref),u=S?.players[ref.p]?.field[ref.i],states=c?cardView(ref,c,u)?.statuses||[]:[];
+  if(!states.length||replaying)return;
+  const panel=$('state-info'),list=$('state-info-list'),key=ref.p+':'+ref.i+':'+index;
+  if(!panel.hidden&&statePopupKey===key){closeStateInfo();return;}
+  statePopupKey=key; list.replaceChildren();
+  const selected=index>=0&&states[index]?[states[index]]:states;
+  for(const st of selected){
+    const info=describeState(S,u,st),entry=mk('div','state-info-entry'),head=mk('div','state-info-head');
+    const icon=statusArt(st.name);if(icon)put(head,icon);
+    else put(head,mk('span','state-info-fallback',Array.from(st.name).slice(0,2).join('')));
+    put(head,mk('strong','state-info-name',info.name),mk('span','state-info-duration',info.duration));
+    put(entry,head);
+    for(const line of info.details)put(entry,mk('p','state-info-effect',line.effect),mk('p','state-info-condition',line.condition));
+    put(list,entry);
   }
-  $('state-info-title').textContent=name(c.id)+' · 현재 상태';
-  if(!dialog.open)dialog.showModal();
+  panel.hidden=false; panel.setAttribute('aria-label',name(c.id)+' · 상태 효과');
+  // In the browser the caller supplies the actual icon and card rectangle.
+  // DOM fixtures use explicit geometry through statePopupPosition.
+  const r=anchor?.getBoundingClientRect?.(),cr=card?.getBoundingClientRect?.()||r;
+  if(r&&cr&&panel.style){
+    const v=window.visualViewport,vw=v?.width||window.innerWidth,vh=v?.height||window.innerHeight;
+    const size=panel.getBoundingClientRect(),loc=statePopupPosition(cr,r,size.width,size.height,vw,vh);
+    panel.dataset.side=loc.side;panel.style.left=loc.x+'px';panel.style.top=loc.y+'px';
+    panel.style.setProperty('--state-arrow',loc.arrow+'px');
+  }
 }
 // Only show an extra cost label when the actual hand-instance cost differs from its printed image.
 export function handCostBadge(cost,expanded=false){
@@ -595,6 +613,7 @@ function openCardZoom(c,view,cost,change) {
   dialog.showModal();
 }
 function openDetail(ref) {
+  closeStateInfo();
   detailRef={...ref}; detailKey=cardAt(ref)?.k??null;
   const c=cardAt(ref), u=ref.zone==='field'&&S.players[ref.p].field[ref.i], d=c&&S.cards[c.id];
   const ench=ref.zone==='enchant'?enchantAt(ref):null;
@@ -698,12 +717,12 @@ function cardTile(ref,c,u=null) {
     if(rack){
       rack.addEventListener('pointerdown',e=>e.stopPropagation());
       rack.addEventListener('pointerup',e=>e.stopPropagation());
-      rack.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,-1);});
+      rack.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,-1,rack,p);});
     }
     for(const mark of p.querySelectorAll?.('.frame-state, .unit-badge.state, .unit-badge.state-more')||[]){
       mark.addEventListener('pointerdown',e=>e.stopPropagation());
       mark.addEventListener('pointerup',e=>e.stopPropagation());
-      mark.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,Number(mark.dataset.stateIndex??-1));});
+      mark.addEventListener('click',e=>{e.stopPropagation();openStateInfo(ref,Number(mark.dataset.stateIndex??-1),mark,p);});
     }
   }
   return p;
@@ -1019,6 +1038,7 @@ function showLocalHand(board){
 }
 // Actions remain blocked until the actual act() result is rendered.
 function showReplayBoard(board){
+  closeStateInfo();
   if(!board)return;
   showLocalHand(board);
   const enemyCount=publicHandCounts.get(board);
@@ -1367,6 +1387,7 @@ function openOverview(){
 $('spell-log-open')?.addEventListener('click',openOverview);
 $('overview-close')?.addEventListener('click',()=>$('overview').close());
 function render() {
+  closeStateInfo();
   if(!S)return;
   if($('shadow-picker')?.open)closeShadowPicker();
   if($('enchant-picker')?.open)closeEnchantPicker();
@@ -1422,6 +1443,7 @@ function render() {
   }
 }
 function restart() {
+  closeStateInfo();
   closeBoardPanel();
   if($('overview')?.open)$('overview').close();
   window.battleMedia?.stop();
@@ -1432,6 +1454,12 @@ function restart() {
   $('battle').hidden=true;$('setup').hidden=false;$('error').hidden=true;
   window.scrollTo(0,0);
 }
+document.addEventListener?.('pointerdown',e=>{
+  if(!e.target?.closest?.('#state-info, .frame-states, .unit-badges'))closeStateInfo();
+},true);
+document.addEventListener?.('keydown',e=>{if(e.key==='Escape'&&!$('state-info')?.hidden){e.stopPropagation();closeStateInfo();}},true);
+window.addEventListener?.('resize',closeStateInfo);
+window.addEventListener?.('scroll',e=>{if(!e.target?.closest?.('#state-info'))closeStateInfo();},true);
 $('start-form').addEventListener('submit',e=>{e.preventDefault();start();});
 $('close-detail').addEventListener('click',()=>{closeCardZoom();$('detail').close();});
 $('close-card-zoom')?.addEventListener('click',closeCardZoom);
