@@ -1,4 +1,4 @@
-export {};
+import {frameSound,actionSound} from './battle_audio.js?v=20261231-sound112';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',
@@ -6,7 +6,6 @@ const tracks = {
  'bgm-deck':'덱','bgm-lobby':'로비','bgm-login':'로그인','bgm-ready':'준비','bgm-result':'결과',
  'bgm-tutorialquest':'튜토리얼 퀘스트',carol:'캐럴 1',carol2:'캐럴 2'
 };
-const effects={coin:'coin',magic:'spell',enchant:'spell',hit:'heavy_slash2',direct:'heavy_slash2'};
 const portraits=Array.from({length:24},(_,i)=>'BG'+i);
 const sceneLabels={fire:'불',water:'물',forest:'숲',earth:'대지',metal:'금속',light:'빛',dark:'암흑',neutral:'무소울',galaxy:'우주',aurora:'오로라'};
 const scenes=Object.keys(sceneLabels);
@@ -15,6 +14,10 @@ const framing=[[17,451,10],[5,452,12],[12,451,10],[1,428,20],[14,458,7],[7,450,1
 const key='myfa.presentation.v1',defaults={track:'off',scene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
 const $=id=>document.getElementById(id),el=id=>$('media-'+id);
 const dialog=el('dialog'),board=$('battle'),player=new Audio(),fx=new Audio();
+// Separate preview and bounded game voices; a new cue does not cut off a spell.
+const voices=Array.from({length:4},()=>new Audio());
+let voiceCursor=0,lastSoftCue='',lastSoftAt=0;
+function silence(){fx.pause();for(const a of voices)a.pause();lastSoftCue='';lastSoftAt=0;}
 const musicKeys=Object.keys(tracks),pick=list=>list[Math.floor(Math.random()*list.length)];
 function validated(raw){
  const p={...defaults};
@@ -64,10 +67,18 @@ function play(name,volume,preview=false){
  const n=++serial;
  player.play().catch(()=>{if(n===serial){pauseMusic();feedback('음악을 재생할 수 없습니다. 설정에서 다시 시도해 주세요.')}});
 }
-function sound(name,p){
+function sound(name,p,preview=false){
  if(!name||!p.enable||!p.fx)return;
- fx.pause();fx.src=src(name);fx.volume=p.fx/100;
- fx.play().catch(()=>{if(dialog.open)feedback('효과음을 재생할 수 없습니다.')});
+ // AI may place several cards within one animation frame. Do not stack the
+ // same quiet placement cue; all important combat cues still play.
+ const now=performance.now();
+ if(!preview&&['flip','flip1','mov','bell','pop'].includes(name)){
+  if(lastSoftCue===name&&now-lastSoftAt<100)return;
+  lastSoftCue=name;lastSoftAt=now;
+ }
+ const voice=preview?fx:voices.find(a=>a.paused||a.ended)||voices[voiceCursor++%voices.length];
+ voice.pause();voice.src=src(name);voice.volume=p.fx/100;
+ voice.play().catch(()=>{if(dialog.open)feedback('효과음을 재생할 수 없습니다.')});
 }
 function paint(){
  paintPortrait();
@@ -82,9 +93,9 @@ function paint(){
 }
 function start(){
  active=true;scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
- paint();play(chosen,saved.music);
+ paint();play(chosen,saved.music);sound('turnstart',saved);
 }
-function stop(){active=false;pauseMusic();fx.pause();paint();if(dialog.open)dialog.close()}
+function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close()}
 function preview(){
  const color='rgba(3,10,23,'+((100-draft.light)*.003)+')';
  el('preview').style.backgroundImage=sample==='off'?'linear-gradient(120deg,#040818,#19427c)':'linear-gradient('+color+','+color+'),url("'+image(sample)+'")';
@@ -107,11 +118,11 @@ function sync(){
  updateTrack();preview();
 }
 function open(){
- draft={...saved};feedback('');el('saving').textContent='';sync();dialog.showModal();
+ silence();draft={...saved};feedback('');el('saving').textContent='';sync();dialog.showModal();
  el('choices').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
 }
 function close(){
- fx.pause();
+ silence();
  if(active)play(chosen,saved.music);else pauseMusic();
  dialog.close();
 }
@@ -135,13 +146,13 @@ for(const id of ['off','random',...portraits])el('portrait').append(new Option(i
 el('portrait').onchange=()=>{draft.portrait=el('portrait').value;samplePortrait=resolve(draft.portrait,portraits);};
 el('track').onchange=()=>{pauseMusic();feedback('');draft.track=el('track').value;draftSong=resolve(draft.track,musicKeys);updateTrack()};
 el('listen').onclick=()=>{if(previewing)pauseMusic();else{feedback('');play(draftSong,draft.music,true)}};
-el('enable').onchange=()=>{draft.enable=el('enable').checked;el('test').disabled=!draft.enable;if(!draft.enable)fx.pause()};
-el('test').onclick=()=>sound('coin',draft);
+el('enable').onchange=()=>{draft.enable=el('enable').checked;el('test').disabled=!draft.enable;if(!draft.enable)silence()};
+el('test').onclick=()=>sound('coin',draft,true);
 for(const k of ['fx','music','light'])el(k).oninput=()=>{
  draft[k]=Number(el(k).value);$(k+'-val').textContent=draft[k]+'%';
- if(k==='light')preview();else (k==='music'?player:fx).volume=draft[k]/100;
+ if(k==='light')preview();else if(k==='music')player.volume=draft.music/100;else for(const a of [fx,...voices])a.volume=draft.fx/100;
 };
-el('reset').onclick=()=>{pauseMusic();fx.pause();draft={...defaults};sync();feedback('')};
+el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};sync();feedback('')};
 el('apply').onclick=()=>{
  saved=validated(draft);chosen=draftSong;scene=sample;portrait=samplePortrait;paint();
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{
@@ -152,4 +163,7 @@ el('apply').onclick=()=>{
 };
 el('close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
 el('open').onclick=open;el('open').hidden=false;
-window.battleMedia={start,stop,open,effect:kind=>{if(active&&Object.hasOwn(effects,kind))sound(effects[kind],saved)}};
+window.battleMedia={start,stop,open,silence,
+ effect:frame=>{if(active)sound(frameSound(frame),saved)},
+ action:(events,definitions,afterReplay)=>{if(active)sound(actionSound(events,definitions,afterReplay),saved)}
+};
