@@ -710,7 +710,7 @@ function fxEquip(S, u, id, o = {}) {
   // 원작: 아이템빌드업의 상태(응축·클랜·세력 …)는 핸드에서 직접 장착할 때만 걸림(12-25 대조)
   const eq0 = S.fxEq; S.fxEq = id; try {runEffects(S, hooks(S), id, P.i, ['passive', 'on_equip'], { unit: u, src: id, skipDoubleChain: !!o.skipDoubleChain }); } finally { S.fxEq = eq0; }
   if (o.mag) u.item.mag = { ...o.mag };
-  if (o.noStat) u.item.noStat = true;
+  if (o.noStat) u.item.noStat = o.noStat;   // true: 아이템 수치 없음, 배열: 그 수치로 바꿈
   cardTextItem(S, u, rate); ownRate(u, u.item, rate);
   itemAdjust(u);
 }
@@ -731,7 +731,7 @@ function itemAdjust(u) {
 }
 function itemPlus(u) { for (const s of u.item?.xsk || []) if (!u.xsk?.some(t => t.ik === u.item.k && t.name === s.name)) u.xsk = [...(u.xsk || []), { ...s, ik: u.item.k }]; if (u.item?.teach) { u.gsk = { ...u.item.teach }; if (u.gsk.atk || u.gsk.both) u.sealed = false; } for (const [s, d] of Object.entries(u.item?.plus || {})) if (d) u.mods.push({ s, d, until: 'perm', src: u.item.id }); }
 // 아이템 수치의 크기만 늘림(원작): 없는 칸은 그대로, '-'는 더 줄고 '='는 값이 커짐
-function magItem(u) { if (u.item?.noStat) u.mods = u.mods.filter(m => !(m.src === u.item.id && m.until === 'equip')); if (u.item?.mag) itemUp(u, u.item.mag, u.item.magN); }
+function magItem(u) { if (u.item?.noStat) { const it = u.item; u.mods = u.mods.filter(m => !(m.src === it.id && m.until === 'equip')); if (Array.isArray(it.noStat)) for (const m of it.noStat) u.mods.push({ ...m, until: 'equip', src: it.id }); } if (u.item?.mag) itemUp(u, u.item.mag, u.item.magN); }
 // conv: 수치가 없던 칸도 +로 바뀌어 늘어남
 export function itemUp(u, g, conv) { const it = u.item, mine = m => m.src === it.id && m.until === 'equip', had = new Set(u.mods.filter(m => mine(m) && (m.set != null || m.d)).map(m => m.s));
   u.mods = u.mods.map(m => { const d = mine(m) ? g[m.s] : 0; return !d ? m : m.set != null ? { ...m, set: m.set + d } : m.d ? { ...m, d: m.d + Math.sign(m.d) * d } : m; });

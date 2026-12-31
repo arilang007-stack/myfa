@@ -158,7 +158,7 @@ M.U03328 = { drop: ['on_kill'], atkKill: x => {
 const borrow = (x, name) => { if (name && name !== '일반공격' && x.skillEntry(name)?.atk) { x.grant([x.self], name); return true; } return false; };
 const handSkill = x => { for (const [h] of handUnits(x, x.me)) for (const s of String(cd(x, h).sk || '').split('/')) if (borrow(x, s)) return; };
 M.U03334 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1 && x.other) borrow(x, x.skill(x.other)); } };
-M.U03387 = M.U05636 = { drop: ['on_attack'], atkSeal: x => { if (x.ap >= 1) handSkill(x); } };
+M.U03387 = M.U05636 = { drop: ['on_attack'], atkSeal: x => { if (x.ap < 1) return; const h = handUnits(x, x.me)[0]?.[0], L = h ? String(cd(x, h).sk || '').split('/') : []; let got = ''; for (const s of L) if (!['잠재공격', '일반공격'].includes(s) && borrow(x, s)) { got = s; break; } x.self.gsk = { name: got || '일반공격', rows: [], atk: true, left: 1, src: null, used: true }; } };   // 핸드 첫 유닛의 공격기술로 바뀜(없으면 일반)
 M.U03008 = { drop: ['on_attack'], atkSeal: x => { if (x.ap < 1) return;
   const names = [...new Set(Object.values(x.S.cards).filter(d => d.t === 'U').flatMap(d => String(d.sk || '').split('/')))].filter(n => n !== '일반공격' && n !== '스킬마스터리' && x.skillEntry(n)?.atk);
   if (names.length) borrow(x, names[Math.floor(x.S.rng.next() * names.length)]); } };

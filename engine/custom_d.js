@@ -263,7 +263,7 @@ const PART = {
   E00606: { on: x => { const u = x.su; if (!u) return; const n = x.st(u, 'dp'); if (n <= 2) x.status([u], '만취', 1); else { x.status([u], '만취', 2); x.status([u], '망각', 2); } } },
   E00607: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '군웅' || !u.item) return; const d = x.card(u.item); if (!['대지', '없음', '무'].includes(d.at)) return; const n = Math.min(5, x.ilv(u) + (d.aff === '군웅' ? 2 : 0)); x.add(x.B.slice(0, 2), eqv(-n, AH)); } },
   E00608: { on: x => { const u = x.su; if (!u) return; if (x.skill(u) === '일반공격') grant(x, u, '포인트블랭크'); else x.add([u], { ap: -3 }); moveEnch(x, x.foe, 0); } },
-  E00609: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '오나라') return; const e = x.B.find(e => e.lv > u.lv); if (u.item && x.card(u.item).aff === '오나라') x.itemUp(u, { ap: 2, hp: 2 }, true); else if (!u.item) wear(x, u, '대교의비파'); if (e && !e.item) wear(x, e, '대교의비파'); } },
+  E00609: { on: x => { const u = x.su; if (!u || x.d(u).aff !== '오나라') return; const e = x.B.find(e => e.lv > u.lv && !e.item); if (u.item && x.card(u.item).aff === '오나라') x.itemUp(u, { ap: 2, hp: 2 }, true); else if (!u.item) wear(x, u, '대교의비파'); if (e && !e.item) wear(x, e, '대교의비파'); } },
   E00610: { on: x => { const u = x.su; if (u && tot(K3, k => x.raw(u, k)) >= 15) x.status([u], '추락', 2); nextSlot(x); } },
   E00613: { on: x => { const u = x.su; if (!u || !x.eq(u, '야수')) return; const s = x.foe.soul.t % 2 ? '중급분노' : '하급분노'; x.morph([u], '레드해츨링'); if (x.su) x.status([x.su], s, 3); } },
   E00615: { on: x => { const u = x.su; if (!u) return; if (!u.st?.length) x.status([u], '하급빙결', 2); else { clearSt(u); x.add([u], eqv(-2, AH)); } } },

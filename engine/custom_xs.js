@@ -3,6 +3,9 @@ import { isRare } from './custom_gr2.js';
 import { ep34 } from './custom_s3.js';
 import { summoning } from './custom_w.js';
 import CJ from './custom_j.js';
+import CA from './custom_a.js';
+import CB from './custom_b.js';
+import CW from './custom_w.js';
 import O2, { putSk, skOf } from './custom_o2.js';
 import R2 from './custom_r2.js';
 import { mostOf } from './most.js';
@@ -226,4 +229,16 @@ P.M01154 = x => { let e = null, m = 0; for (const u of x.B) { const n = x.colore
 P.M01396 = x => { const [a] = x.A, [b] = x.B; if (a && b && x.len(a) + x.len(b) === 20) { x.morph([a, b], '산불'); return; } const c = x.hands(x.me).find(c => cd(x, c).t === 'L'); if (c) { x.takeHand(x.me, c); x.me.grave.push(c); } };   // 원작은 레벨이 아니라 이름 길이를 더해 20과 비교해서 늘 실패함
 P.M00519 = x => { const L = x.A.filter(u => (x.d(u).eq || []).join() !== '야수'); x.add(L, { ap: 1 }); x.status(L, '야수화', 3); };   // 카드 글과 달리 원작 함수는 '야수화'와 같음
 P.M01795 = x => { if (x.B.length < 3) return; const c = ALLAT.map(a => x.B.filter(u => x.d(u).at === a).length); if (c.every(n => n === c[0])) return; let p = 0, q = 0, m = 0; c.forEach((n, i) => { if (n > m) { m = n; p = i; } else if (m > 0 && n === m) q = i; }); const keep = [ALLAT[p], ALLAT[q]]; for (const u of x.B) if (!keep.includes(x.d(u).at)) x.kill([u]); };   // 동점이 없으면 암흑도 남음(원작)
+P.M01994 = P.M00153;
+P.M02002 = x => { const s = x.me.soul, n = s.a.불 || 0, m = x.magics(x.foe).find(q => q.lv <= n); if (!m || n <= 0) return; const lv = m.lv, F = x.foe.field; F[m.slot] = null; x.foe.grave.push(m.card); s.t = Math.max(0, s.t - lv); if (s.t > 0 && x.empty(x.me)) x.putAt(x.me, next(x), x.idOf(s.t % 2 ? '파이어애로우' : '파이어볼', 'M')); };   // 무소울이 모자라도 전체에서 줄어듦
+P.M01868 = x => { const a = x.A[0], it = a?.item?.id, st = (a?.st || []).map(s => ({ ...s })), had = new Set(x.A); CA.M01868(x); for (const u of x.S.players[x.me.i].field) if (u?.kind === 'U' && !had.has(u)) { if (it) x.equip(u, it, { noStat: true }); u.st = st.map(s => ({ ...s })); } };   // 상태까지 복사
+P.M02042 = x => { const one = u => (x.d(u).eq || []).join(); x.A.forEach((a, i) => { const ab = { 무기봉쇄: '장비', 주문봉쇄: '마법', 야수조련: '야수' }[String(x.skill(a)).split('/')[0]], e = x.B[i]; if (ab && e && one(e) === ab) x.kill([e]); }); };   // 능력이 하나뿐인 유닛만
+P.M01945 = x => { if (x.empty(x.me) && x.me.grave.some(c => { const d = cd(x, c); return d.t === 'U' && d.at === '불' && (d.eq || []).join() === '장비'; })) CA.M01945(x); };
+P.M02479 = x => { const lv = x.srcLv(), e = x.B.find(u => u.lv === lv); if (e && x.empty(x.me)) { x.clone(e, x.me, next(x)); return; } CB.M02479(x); };   // 지금 상태까지 복사
+P.M02123 = x => { const a = x.A.find(u => x.d(u).at === '대지'); if (!a || !x.empty(x.foe)) return; const n = x.B.length + 1; x.add(x.B.slice(0, a.lv + 1), { ap: -n, dp: -n }); const F = x.foe.field; x.me.field[a.slot] = null; const i = F.findLastIndex(Boolean) + 1, at = i < F.length ? i : F.findIndex(v => !v); F[at] = a; a.slot = at; a.owner = x.foe.i; };   // 세는 것은 유닛만, 낮춘 다음에 옮김
+P.M03590 = x => { const L = x.A.filter(u => raceOf(x, u) === '일루젼').slice(0, Math.min(2, x.empty(x.me))), at = next(x); L.forEach((s, i) => { const u = x.clone(s, x.me, at + i); if (u) { x.grant([u], '자폭공격'); if (u.gsk) { u.gsk.left = Infinity; u.gsk.add = true; } } }); };   // 지금 상태까지 복사
+P.M03470 = x => { const u = x.A.at(-1); if (!u || !u.item) return CW.M03470(x); if (!x.pureSoul('금속')) return; x.itemUp(u, { ap: 2, hp: 2 }, true); const n = Math.min(3, x.up(u) + 1); x.add(x.B, { ap: -n, hp: -n }); };   // 낀 아이템의 수치가 커짐
+P.M03484 = x => { if (x.empty(x.me)) return CB.M03484(x); const G = x.me.grave, i = G.findLastIndex(c => cd(x, c).n === '부유방패'); if (i >= 0) G.splice(i, 1); };   // 빈칸이 없으면 소각만 하고 끝
+P.M03242 = x => { const D = x.A.filter(u => x.d(u).aff === '다크로어'), id = x.idOf('탈렌티움', 'I'); if (!D.length) return; if (!D[0].item) { x.equip(D[0], id); return; } const u = D.find(u => !u.item); if (u) x.equip(u, id); const c = handU(x, x.me).find(c => cd(x, c).aff === '다크로어' && !c.gear); if (c) c.gear = id; };
+P.M03452 = x => { if (!x.pureSoul('불')) return; const F = x.foe.field.filter(Boolean), L = [2, 1, 0].map(i => F[i]).filter(u => u?.kind === 'U'); for (const u of L) x.add([u], { hp: -4 }); if (L.length === 3 && x.me.life > 5) x.me.life -= 1; };   // 앞에서 세 칸(마법이 있는 칸은 건너뜀)
 export default P;

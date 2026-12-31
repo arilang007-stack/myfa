@@ -209,7 +209,8 @@ P.U06717 = {
   shadow: [x => x.make(x.attacking() ? '프로즌아머' : '프로즌', 'next', 1)],
 };
 P.U06718 = {
-  on_attack: x => { if (x.ap < 5) return; const a = x.B.find(u => u.item); if (a) x.status([a], '데스', 1); const b = x.B.find(u => !u.item); if (b) x.equip(b, x.idOf('마비의씨앗', 'I')); },
+  on_attack: x => { if (x.ap < 5) return; const a = x.B.find(u => u !== x.other && u.item); if (a) x.status([a], '데스', 1); const b = x.B.find(u => u !== x.other && !u.item);   // 맞은 상대는 빼고(원작)
+    if (b) x.equip(b, x.idOf('마비의씨앗', 'I'), { noStat: [{ s: 'ap', set: 4 }, { s: 'dp', d: -2 }, { s: 'hp', set: 4 }] }); },
   shadow: [
     x => { const id = x.idOf('마비의씨앗', 'I'); if (x.burn(x.foe, (d, c) => c.id === id, 1)) x.equip(x.self, x.idOf('가시나무갑옷', 'I')); },
     x => x.add(x.A.slice(0, 2), { ap: 1, hp: 1 }),

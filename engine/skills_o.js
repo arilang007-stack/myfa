@@ -350,7 +350,8 @@ for (let n = 8387; n <= 8393; n++) DEF['U0' + n] = k => { k.x.make(['순수한�
 DEF.코인디펜스 = k => { k.fx.bonus -= heads(k.foe); };
 MID.웨폰그라비티 = die(k => { for (const u of k.A) k.x.add([u], { ap: -u.lv, hp: -u.lv }); });
 MID.증오확산 = k => k.x.add([k.me], { ap: -1, dp: -1, hp: -1 });
-MID.눈덩이제작 = die(k => { for (let n = Math.min(k.x.handEmpty(k.Q), room(k, k.Q)); n > 0; n--) born(k, 301005, true); });
+MID.눈덩이제작 = die(k => { if (['U06564', 'U07184'].includes(k.foe.card.id)) return; for (let n = Math.min(k.x.handEmpty(k.Q), room(k, k.Q)); n > 0; n--) born(k, 301005, true); });
+ATK.U07184 = ATK.U06564 = k => { if (k.ap < 1) return; const n = k.n(); if (!k.P.hand[0]) k.P.hand[0] = { id: 'M01005', k: k.x.S.uid++, made: true }; k.hit(n); };   // 핸드 첫 칸이 비었을 때만
 DEF.일곱개의총신 = k => { const s = k.foe.st?.find(s => s.name === '세븐즈소울'); if (s) k.fx.bonus -= half(Math.min(7, s.left === Infinity ? 7 : s.left + 1)); };
 MID.데스메모리 = k => later(k, k.me, '데스', 1);   // 공격한 유닛 하나에게만, 1턴(원작)
 MID.소녀의장난감 = die(k => { const u = own(k)[0]; if (u && bare(u)) equipAs(k, u, 'I01400', String(k.x.d(u).sk).includes('소녀의장난감') ? [0, 0, 0] : [1, 0, 2]); });
@@ -398,7 +399,7 @@ ATK.기사의귀감 = k => {
 ATK.심해의신비 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; const n = k.n(); k.hit(n); if (k.me.card.id !== 'U03219' || !win(k, n)) return;
   const u = mate(k, free); if (!u) return; const i = u.slot, P = k.P; k.x.cloneOn(u, k.me);
-  const v = P.field[i], B = P.back; if (v && !(B.length && B.every(c => k.x.card(c).at === '물'))) k.x.toNeutral(v);
+  const v = P.field[i], B = P.back; if (v) k.x.resetTurn(v); if (v && !(B.length && B.every(c => k.x.card(c).at === '물'))) k.x.toNeutral(v);
 };
 ATK.전장의슬픔 = k => {
   if (k.ap < 1 || k.DP >= k.ap) return; k.hit(k.n());

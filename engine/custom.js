@@ -690,7 +690,7 @@ export const CUSTOM = {
     if (bonus) x.addT(x.me.field.filter(u => u && u.kind === 'U' && !old.has(u)), { ap: 1, hp: 1 }, 'permanent'); if (k > 1) x.add(x.B, { ap: -(k - 1), hp: -(k - 1) }); },
   M03105: x => { [3, 2, 2].forEach((n, i) => { if (x.B[i]) x.hp([x.B[i]], n); }); x.hero('더블파이어링'); ncsAgain(x, '카타스트로피'); },
   M03106: x => { const n = Math.ceil(x.handEmpty(x.me) / 2); if (n) x.add(x.B, { ap: -n, hp: -n }); x.hero('워터바인드'); ncsAgain(x, '심해의결투'); },
-  M03110: x => { const plan = x.B.map(u => [u, x.st(u, 'dp') + 1]); x.set(x.B, { dp: -1 }); for (const [u, n] of plan) if (n > 0) x.add([u], { ap: -n, hp: -Math.min(n, Math.max(0, x.st(u, 'hp') - 1)) }); x.hero('샤이닝스파크'); ncsAgain(x, '석양의포효'); },
+  M03110: x => { const plan = x.B.map(u => [u, x.raw(u, 'dp') + 1]); x.set(x.B, { dp: -1 }); for (const [u, n] of plan) if (n > 0) x.add([u], { ap: -n, hp: -Math.min(n, Math.max(0, x.st(u, 'hp') - 1)) }); x.hero('샤이닝스파크'); ncsAgain(x, '석양의포효'); },
   M03119: x => { for (const u of [...x.B]) x.hp([u], u.slot + 1);
     if (x.hand(x.me).some(named('레아')) || x.A.some(u => x.d(u).n === '레아')) return;   // 하이퍼캐논(유닛)은 카드 데이터가 없어 미구현
    

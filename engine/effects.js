@@ -3442,6 +3442,7 @@ export function skNow(S, u) {
   let a = '', d = ''; const put = L => { for (const n of L) if (!plain(n)) { if (L.length === 2 ? n === L[0] : atk(n)) a = n; else d = n; } };
   put(own.split('/'));
   if (I) [a, d] = I; else put(it);                                     // 아이템 기술은 공격·방어 칸을 둘 다 바꿈(원작)
+  if (u.noDef) d = '';
   const g = u.gsk;
   if (g?.name) { const [p, q] = g.name.split('/'); if (g.both) { [a, d] = [p, q || '']; if (!q && !g.atk && !atk(p)) [a, d] = ['', p]; } else if (g.atk ?? atk(p)) { a = p; if (g.solo) d = ''; } else { d = p; if (g.solo) a = ''; } }
   const xa = xSide(u, true), xd = xSide(u, false); if (xa) a = xa.name; if (xd && (!xa || xd.name !== xa.name)) d = xd.name;

@@ -175,7 +175,7 @@ P.M01971 = x => { let n = x.A.filter(u => u.item).length + 1; for (const c of hu
 // 용의공포
 P.M02004 = {
   activated: x => { const d = x.hand(x.me).find(d => d.t === 'U' && d.race === '드래곤'); if (d) x.status(x.B.filter(u => u.lv <= d.lv), '피어', 2); },
-  statuses: { 피어: { on: x => { const u = x.self, b = { ap: x.st(u, 'ap'), dp: x.st(u, 'dp'), hp: x.st(u, 'hp') }; u.mods.push({ s: 'ap', set: b.dp, until: 'turn', src: 'st' }, { s: 'dp', set: b.hp, until: 'turn', src: 'st' }, { s: 'hp', set: b.ap, until: 'turn', src: 'st' }); u.dmg = 0; } } },
+  statuses: { 피어: { on: x => { const u = x.self, b = { ap: x.raw(u, 'ap'), dp: x.raw(u, 'dp'), hp: x.raw(u, 'hp') }; u.mods.push({ s: 'ap', set: b.dp, until: 'turn', src: 'st' }, { s: 'dp', set: b.hp, until: 'turn', src: 'st' }, { s: 'hp', set: b.ap, until: 'turn', src: 'st' }); u.dmg = 0; } } },
 };
 // 골렘조종
 P.M02015 = x => { const n = x.foe.soul.t, name = n === 0 ? '골렘' : n % 2 ? '콜로서스' : '스톤골렘'; x.status(spawned(x.foe, () => x.make(name, 'empty', 1, false, x.foe.i)), '속박', 1); };

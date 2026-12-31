@@ -62,7 +62,8 @@ export default {
   U07050: { on_summon: x => { const at = x.card(x.self.card).at, i = hc(x, x.me, d => d.t === 'U' && d.at === at && d.lv <= x.self.lv); if (i >= 0 && x.summonAt(x.me.hand[i].id, 'last')) x.me.hand[i] = null; } },
   U07108: { on_destroy: x => { const n = P => P.hand.filter(Boolean).length; if (n(x.me) !== n(x.foe)) toHandCard(x, x.foe, hc(x, x.foe, d => d.t !== 'L'), '고양이조각상', 'I', true); } },
   U07112: { on_destroy: x => selfToLand(x) },
-  U07185: { on_destroy: x => { if (x.me.hand[0]) { x.me.hand[0] = null; x.make(x.card(x.self.card).n, 'last', 1, true); } else { const n = Math.floor(x.turn / 10) % 10 + 1; x.me.nextSoul.t += n; } } },
+  U07185: { on_destroy: x => { if (x.me.hand[0]) { if (x.me.field.filter(v => v && v !== x.self).length + 1 >= x.S.opt.slots) return;   // 죽는 자신까지 세어 빈칸이 없으면 그대로
+      x.me.hand[0] = null; x.make(x.card(x.self.card).n, 'last', 1, true); } else { const n = Math.floor(x.turn / 10) % 10 + 1; x.me.nextSoul.t += n; } } },
   U07238: { on_destroy: x => wishMoon(x) },
   U08503: { on_destroy: x => wishMoon(x) },
   U07271: { on_destroy: x => toHandCard(x, x.foe, hc(x, x.foe, () => true), '초콜릿', 'I') },
