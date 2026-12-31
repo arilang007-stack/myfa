@@ -421,7 +421,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .replay-card[data-action="impact"]{animation:arena-impact calc(.7s * var(--anim-fast)) ease-in-out both}
 .replay-card[data-action="cast"]{animation:arena-cast calc(.95s * var(--anim-fast)) ease-out both}
 #combat-replay[data-kind="enchant"] .replay-card[data-action="cast"]{animation-name:arena-enchant}
-.replay-card[data-action="destroy"]{animation:arena-destroy calc(.75s * var(--anim-fast)) ease-in both}
+.replay-card[data-action="destroy"]{animation:arena-destroy-cut calc(.78s * var(--anim-fast)) steps(1,end) both}
 #combat-replay[data-kind="magic"] #replay-info,#combat-replay[data-kind="enchant"] #replay-info{color:#aee6ff}
 #combat-replay[data-kind="hit"] #replay-info,#combat-replay[data-kind="direct"] #replay-info{color:#ffb6a3;animation:arena-damage calc(.55s * var(--anim-fast)) ease-out both}
 /* The opposite face is decorative; the engine-supplied result is always the final front face. */
@@ -444,7 +444,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 @keyframes arena-impact{0%,100%{transform:none;filter:none}35%{transform:translateX(-3%);filter:brightness(1.8) saturate(.55)}48%{transform:translateX(3%);filter:brightness(.72)}60%{transform:translateX(-2%)}}
 @keyframes arena-cast{0%{opacity:.4;transform:scale(.9)}40%{opacity:1;filter:brightness(1.65);box-shadow:0 0 35px #72ddff99}100%{transform:none;filter:none}}
 @keyframes arena-enchant{0%{opacity:.45;transform:scale(.9)}45%{opacity:1;filter:brightness(1.5);box-shadow:0 0 35px #b591ffbb}100%{transform:none;filter:none}}
-@keyframes arena-destroy{0%{opacity:1;transform:none}40%{filter:brightness(1.6) saturate(.1)}100%{opacity:.05;transform:translateY(15px) scale(.72);filter:grayscale(1)}}
+/* Keep the card at its original size until the destruction FX covers it. */
+@keyframes arena-destroy-cut{0%{visibility:visible}50%,100%{visibility:hidden}}
 @keyframes arena-damage{0%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
 @media(max-width:420px){#combat-replay{padding:7px}.replay-controls{gap:3px}.replay-controls button{padding:4px 6px;font-size:11px}.replay-card{flex-basis:47%;padding:3px}.replay-card strong{font-size:11px}.replay-stats{font-size:10px}#replay-cards{gap:7px}}
 @media(prefers-reduced-motion:reduce){#combat-replay[data-coin-phase="arrival"] .replay-coins.rolling .coin{visibility:visible}#combat-replay *,#combat-replay *::before,#combat-replay *::after{animation:none!important;transition:none!important}}
@@ -509,7 +510,8 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
 .unit-skills{position:absolute;top:72.1%;left:3%;right:17%;display:grid;gap:0;pointer-events:none;line-height:1.16;z-index:1;text-align:left}
 .unit-skill{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.5cqw;padding:.55cqw 1.5cqw;border:0;border-bottom:1px solid #b49e7855;background:linear-gradient(90deg,#302521f5,#1b1a1ef0 75%,#1b1a1ed9);color:#f0e4cd;font-family:inherit;font-size:clamp(5px,6.6cqw,14px);font-weight:650;white-space:nowrap;min-width:0;text-shadow:0 1px 2px #000}
 .unit-skill-role{color:#d0b795;font-size:.78em;font-weight:600}
-.unit-skill-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.unit-skill-name{overflow:hidden;min-width:0;font-size:var(--skill-fit,6.6cqw);line-height:1.16}
+.skill-label-ink{display:block;flex:0 0 auto;width:max-content;max-width:none;white-space:nowrap;line-height:inherit}
 .detail-skill-info,.detail-state-info{margin:5px 0;border-left:2px solid #87b6c6;padding-left:8px}
 
 /* Original procedural battle effects. Confined to the clash, never blocking controls. */
@@ -1255,7 +1257,7 @@ html:has(#battle:not([hidden])){scroll-padding-bottom:calc(78px + env(safe-area-
   background-size:1358.6957% 2777.7778%;
   background-position:var(--frame-strip-x,76%) 65.66%;
   border:0;border-bottom:1px solid #211a24aa;padding:0 .2cqw;
-  font-size:var(--fit,8.4cqw);line-height:1;font-weight:800;
+  font-size:var(--skill-fit,8.4cqw);line-height:1;font-weight:800;
   text-shadow:0 1px 1px #000,0 0 2px #000
 }
 .framed-face .frame-coins{top:75.6%;bottom:3.1%;font-size:8.2cqw}
