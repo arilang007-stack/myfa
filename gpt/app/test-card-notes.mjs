@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {cardNoteLines, stripHistoricalNotices} from './card_notes.js';
 const cards=JSON.parse(fs.readFileSync(new URL('../../engine/data/cards.json',import.meta.url)));
 const notes=JSON.parse(fs.readFileSync(new URL('./card_notes.json',import.meta.url)));
-assert.equal(Object.keys(notes).length,10780);
+assert.equal(Object.keys(notes).length,10783);
 for(const [id,entry] of Object.entries(notes)){
   assert.ok(cards[id],id);
   assert.equal(entry.length,3);

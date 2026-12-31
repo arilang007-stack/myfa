@@ -167,7 +167,7 @@ async function load() {
       ...['cards','effects','abilities','decks'].map(async n => {
         const r = await fetch(dataUrl(n)); if (!r.ok) throw Error(n + ': HTTP ' + r.status); return r.json();
       }),
-      fetch(new URL('./card_notes.json?v=20261227-notes10',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();}),
+      fetch(new URL('./card_notes.json?v=20270101-notes11',import.meta.url)).then(r=>{if(!r.ok)throw Error('부가설명: HTTP '+r.status);return r.json();}),
       fetch(new URL('./card_effect_text.json?v=20261230-cardview93',import.meta.url)).then(r=>{if(!r.ok)throw Error('효과 설명: HTTP '+r.status);return r.json();}).catch(()=>({}))
     ]);
     baseCards = cards; baseEffects = effects; abilities = ab; cardNotes=notes; cardEffectText=textMap;
