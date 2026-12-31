@@ -1,4 +1,5 @@
-import {frameSound,actionSound} from './battle_audio.js?v=20270101-swaps121';
+import {loadCardFx} from './card_fx.js?v=20270101-cardfx122';
+import {frameSound,actionSound} from './battle_audio.js?v=20270101-cardfx122';
 // Optional presentation layer. No game state or replay RNG is consumed.
 const tracks = {
  'bgm-3rdBattle':'전투 3rd','bgm-GamePlay1':'대전 1','bgm-GamePlay2':'대전 2','bgm-battle':'전투',
@@ -14,10 +15,43 @@ const framing=[[17,451,10],[5,452,12],[12,451,10],[1,428,20],[14,458,7],[7,450,1
 const key='myfa.presentation.v1',defaults={track:'off',scene:'random',portrait:'random',music:35,fx:45,enable:false,light:50};
 const $=id=>document.getElementById(id),el=id=>$('media-'+id);
 const dialog=el('dialog'),board=$('battle'),player=new Audio(),fx=new Audio();
-// Separate preview and bounded game voices; a new cue does not cut off a spell.
-const voices=Array.from({length:4},()=>new Audio());
+// Separate preview, ordinary UI cues and one exclusive combat voice.
+const voices=Array.from({length:4},()=>new Audio()),combatFallback=new Audio(),combatCache=new Map();
+let combatVoice=null,combatSerial=0;
 let voiceCursor=0,lastSoftCue='',lastSoftAt=0;
-function silence(){fx.pause();for(const a of voices)a.pause();lastSoftCue='';lastSoftAt=0;}
+function stopCombat(){combatSerial++;combatVoice?.pause();combatVoice=null;}
+function silence(){fx.pause();for(const a of voices)a.pause();stopCombat();lastSoftCue='';lastSoftAt=0;}
+const combatKinds=new Set(['hit','direct','magic','enchant']);
+function warmCombatAudio(rows){
+ if(!rows||!saved.enable)return;
+ for(const name of new Set(Object.values(rows).map(row=>row[1]).filter(Boolean))){
+  if(combatCache.has(name))continue;
+  const a=new Audio();a.preload='auto';a.src=src(name);combatCache.set(name,a);
+ }
+}
+function combatSound(name,fallback,p,rate=1){
+ if(!name||!p.enable||!p.fx)return;
+ stopCombat();
+ // Prevent a preceding mov/coin/attack cue from piling onto a new impact.
+ for(const a of voices)a.pause();
+ const serial=combatSerial;
+ const playCue=(cue,retry)=>{
+  if(serial!==combatSerial||!active)return;
+  const a=combatCache.get(cue)||combatFallback;
+  combatVoice=a;a.pause();a.onerror=null;
+  if(a===combatFallback)a.src=src(cue);
+  try{a.currentTime=0;a.playbackRate=rate===2?2:1;}catch{}
+  a.volume=p.fx/100;
+  let failed=false;
+  const fail=()=>{if(failed||serial!==combatSerial)return;failed=true;a.pause();
+   if(retry&&fallback&&fallback!==cue)playCue(fallback,false);
+  };
+  a.onerror=fail;
+  if(a.error){fail();return;}
+  try{a.play().catch(fail);}catch{fail();}
+ };
+ playCue(name,true);
+}
 const musicKeys=Object.keys(tracks),pick=list=>list[Math.floor(Math.random()*list.length)];
 function validated(raw){
  const p={...defaults};
@@ -92,7 +126,7 @@ function paint(){
  img.src=image(scene);
 }
 function start(){
- active=true;scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
+ active=true;void loadCardFx().then(warmCombatAudio);scene=resolve(saved.scene,scenes);portrait=resolve(saved.portrait,portraits);chosen=resolve(saved.track,musicKeys);
  paint();play(chosen,saved.music);
 }
 function stop(){active=false;pauseMusic();silence();paint();if(dialog.open)dialog.close()}
@@ -150,11 +184,11 @@ el('enable').onchange=()=>{draft.enable=el('enable').checked;el('test').disabled
 el('test').onclick=()=>sound('coin',draft,true);
 for(const k of ['fx','music','light'])el(k).oninput=()=>{
  draft[k]=Number(el(k).value);$(k+'-val').textContent=draft[k]+'%';
- if(k==='light')preview();else if(k==='music')player.volume=draft.music/100;else for(const a of [fx,...voices])a.volume=draft.fx/100;
+ if(k==='light')preview();else if(k==='music')player.volume=draft.music/100;else for(const a of [fx,...voices,combatFallback,...combatCache.values()])a.volume=draft.fx/100;
 };
 el('reset').onclick=()=>{pauseMusic();silence();draft={...defaults};sync();feedback('')};
 el('apply').onclick=()=>{
- saved=validated(draft);chosen=draftSong;scene=sample;portrait=samplePortrait;paint();
+ saved=validated(draft);void loadCardFx().then(warmCombatAudio);chosen=draftSong;scene=sample;portrait=samplePortrait;paint();
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{
   el('saving').textContent='기기 저장이 차단되어 이번 실행에만 적용됩니다.';
   if(active)play(chosen,saved.music);else pauseMusic();return;
@@ -163,8 +197,20 @@ el('apply').onclick=()=>{
 };
 el('close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
 el('open').onclick=open;el('open').hidden=false;
+// Read the table without delaying setup or the engine, even if sound is off.
+void loadCardFx();
 window.battleMedia={start,stop,open,silence,
  button:()=>{if(active)sound('pop',saved)},
- effect:frame=>{if(active)sound(frameSound(frame),saved)},
- action:(events,definitions,afterReplay)=>{if(active)sound(actionSound(events,definitions,afterReplay),saved)}
+ effect:(frame,rate=1)=>{
+  if(!active)return;
+  const cue=frameSound(frame);
+  if(combatKinds.has(frame.kind))combatSound(cue,frameSound(frame,null),saved,rate);
+  else {if(frame.kind==='destroy')stopCombat();sound(cue,saved);}
+ },
+ action:(events,definitions,afterReplay)=>{
+  if(!active)return;
+  const cue=actionSound(events,definitions,afterReplay),fallback=actionSound(events,definitions,afterReplay,null);
+  if(cue!==fallback)combatSound(cue,fallback,saved);
+  else {if(cue==='turnstart'||cue==='bell2'||cue==='de')stopCombat();sound(cue,saved);}
+ }
 };
