@@ -305,9 +305,15 @@ for(const at of Object.keys(expected))for(const e of ['magicSet','enchantSet','m
   assert.equal(eventSound({e,p:1,id:'test'},{test:{at}}),'dec','hidden placement must not expose attribute');
 }
 for(const [kind,cue] of Object.entries({'phase-battle':'battlestart',hit:'heavy_slash2',direct:'heavy_slash2',destroy:'de',summon:'dec',transform:'teleport',equip:'dec',status:'bell',statusGone:'bell'}))assert.equal(frameSound({kind}),cue);
-for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'flip',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
+for(const [e,cue] of Object.entries({shadow:'shadow',hero:'pop',terrain:'dec',shuffle:'flip1',burn:'ct',burnField:'ct',burnTerrain:'ct',fieldSwap:'dec',handSwap:'dec',turn:'turnstart',end:'bell2'}))assert.equal(eventSound({e}),cue);
 assert.equal(frameSound({kind:'coin',cards:[{rolled:false,f:[1]}]}),null);
 assert.equal(frameSound({kind:'magic-pair'}),null);
+for(const e of ['fieldSwap','handSwap']){
+  assert.equal(frameSound({kind:e}),'dec');
+  for(const p of [0,1])assert.equal(actionSound([{e,p}]),'dec');
+}
+assert.equal(eventSound({e:'draw',n:1}),'flip','drawing still uses its own sound');
+assert.equal(actionSound([{e:'shuffle'}]),'flip1','shuffle sound unchanged');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulUp'}}),'mup');
 assert.equal(frameSound({kind:'handFx',fx:{type:'soulDown'}}),'mdown');
 const example=[{e:'magic',id:'m'},{e:'hit'},{e:'turn'}];
