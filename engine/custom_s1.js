@@ -257,7 +257,7 @@ reg('06130', { drop: ['on_attack'], atkHit: x => {
 reg('08298', { drop: ['on_attack'], atkHit: x => { if (x.ap >= 1 && x.fx.hpDmg >= 1) x.fx.noCounter = true; } });
 reg('06508', { drop: ['on_attack'], atkHit: x => {
   const o = x.other; if (x.ap < 1 || !o || !x.live(o) || x.st(o, 'hp') <= 0 || !o.kills) return;
-  x.toHand([o]);
+  x.set([o], { ap: 0, dp: 0 }); x.toHand([o]);   // 핸드가 꽉 차 못 옮겨도 AP·DP는 0(원작)
 } });
 reg('03303', {
   on_status_start: x => x.stName === '회피',

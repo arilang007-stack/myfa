@@ -549,3 +549,5 @@ ATK.탈렌티움소드 = onWin(k => { if (k.me.item) return; give(k, k.me, 20140
 MID.스포트라이트 = die(k => { if (!k.A.some(u => k.x.has(u, '표적'))) k.x.statusQuiet(k.me, '표적', 3); });   // 공격한 유닛에게. 앞으로 나오는 것은 다음 턴부터(원작)
 // 킬스매쉬: 앞에서부터 행동 안 한 첫 적(공격받은 유닛 제외)에게 자기 킬 수만큼 물리 데미지(원작)
 ATK.킬스매쉬 = always(k => { const u = nx(k, free), v = u ? (k.me.kills || 0) - k.x.raw(u, 'dp') : 0; if (v > 0) wound(k, u, v); });
+// 방어자세: 스턴은 붙기만 하고 그 자리에서는 발동하지 않음(능력치는 다음 소울코스트부터, 원작)
+DEF.방어자세 = k => { if ((k.x.d(k.me).dp || 0) >= 60) k.x.statusQuiet(k.me, '스턴', 2); };
