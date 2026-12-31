@@ -12,6 +12,7 @@ import { cardNoteLines } from './card_notes.js?v=20261231-notice105';
 import { unitDisplay, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20261231-item107';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore } from './replay_frames.js?v=20270101-spellimpact125';
 import { appActions, appAIAction } from './placement.js';
+import { captureFeedback,applyFeedback,flashActorStats,captureMoves,animateMoves,animateToAnchor,logCardId,resultFacts } from './ux_feedback.js?v=20270101-ux126';
 import { bindCardDrag, dropAction, quickPlacementAction } from './drag.js';
 
 // Optional decoration must never be required to load the battle engine.
@@ -47,8 +48,8 @@ function closeBoardPanel(){
   if(d?.open)d.close();
   if(d)for(const panel of Array.from($('board-content').children))$('battle-tools').append(panel);
 }
-function showBoardPanel(id,title){
-  if(!boardMode()||(replaying&&id!=='log-panel'))return;
+function showBoardPanel(id,title,force=false){
+  if((!boardMode()&&!force)||(replaying&&id!=='log-panel'))return;
   closeBoardPanel();
   $('board-title').textContent=title;
   $('board-content').append($(id));
@@ -197,6 +198,7 @@ function start() {
     render(); window.battleMedia?.start(); runAI(gameId);
   } catch (e) { error(e); }
 }
+let uxGame=-1,uxTurn=null,uxLogSelection=null;
 const same = (a,b) => ['t','h','slot','k','to'].every(k => a[k] === b[k]);
 async function humanAction(a) {
   if (!S || failed || busy || S.phase === 'over' || actor(S) !== 0) return;
@@ -206,10 +208,11 @@ async function humanAction(a) {
     const shadowKey=a.t==='shadow'?S.players[0].field[a.slot]?.card.k:null;
     closeShadowPicker();closeEnchantPicker();
     closeBoardPanel();swapSource=null;
+    const enchantDest=a.t==='enchant'?enchantDestination(S,0,S.players[0].hand[a.h]):null;
     const id=gameId, events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
     const played=hasReplay(events);
     if (played) { busy=true; await playReplay(events,id); }
-    if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);busy=false; render(); if(shadowKey!=null)animateShadowActivation(events,shadowKey);runAI(id);
+    if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);busy=false; const motion=render({events,a,side:0,played,enchantDest}); if(shadowKey!=null)animateShadowActivation(events,shadowKey);if(motion&&S.phase!=='over'&&actor(S)===1)await new Promise(resolve=>setTimeout(resolve,motion));if(id===gameId)runAI(id);
   } catch(e) { error(e); }
 }
 async function runAI(id) {
@@ -223,7 +226,8 @@ async function runAI(id) {
       if (!a) throw Error('AI 행동 없음');
       const events=recordedAct(a,replayEnabled&&a.t==='ready'&&S.phase==='def');
       const played=hasReplay(events);if(played) await playReplay(events,id);
-      if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);render();
+      if(id!==gameId)return; window.battleMedia?.action(events,S.cards,played);const motion=render({events,a,side:1,played});
+      if(motion)await new Promise(resolve=>setTimeout(resolve,motion));
       // 방어 준비 직후 다음 턴 공격 준비도 같은 컴퓨터에 이어질 수 있다.
       if (a.t==='ready') i=-1;
     }
@@ -299,7 +303,7 @@ export function valueOverlay(view) {
   for(const v of view.stats){
     const display=(v.symbol||'')+v.value;
     const cell=mk('span','unit-value '+v.tone);
-    cell.dataset.stat=v.key;cell.dataset.digits=String(display.length);
+    cell.dataset.stat=v.key;cell.dataset.uxStat=v.key;cell.dataset.uxValue=String(v.value);cell.dataset.digits=String(display.length);
     // Reserve the same symbol column for every row, even when there is no symbol.
     // An ordinary negative value uses the otherwise empty symbol column for its sign.
     // Its magnitude then has the same type size and alignment as a positive value.
@@ -745,7 +749,8 @@ function statRows(d,view){
   const width=marked?9.8:13.3;
   stats.style?.setProperty('--stat-fit',Math.min(8.8,width/(digits*.62))+'cqw');
   for(const row of rows){
-    const cell=mk('b','frame-stat');cell.dataset.tone=row.tone;
+    const cell=mk('b','frame-stat');cell.dataset.tone=row.tone;cell.dataset.uxStat=row.key;
+    const live=view?.stats?.find(x=>x.key===row.key);if(Number.isFinite(live?.value))cell.dataset.uxValue=String(live.value);
     cell.setAttribute('aria-label',row.key.toUpperCase()+' '+row.label);
     const symbol=mk('span','frame-stat-symbol',row.symbol),value=mk('span','frame-stat-number',row.number);
     symbol.setAttribute('aria-hidden','true');value.setAttribute('aria-hidden','true');
@@ -1004,11 +1009,14 @@ function openDetail(ref) {
       const skillInfo=mk('div','detail-skill-info');
       put(skillInfo,mk('p','detail-note','공격 기술: '+view.skills.attack),mk('p','detail-note','방어 기술: '+view.skills.defense));put(box,skillInfo);
     }
-    if(view?.kills!=null)put(box,mk('p','detail-note detail-kill','킬 수 '+view.kills));
-    if(view?.statuses?.length){
+    if(view?.stats?.length||view?.statuses?.length||view?.kills>0){
       const states=mk('div','detail-state-info');
       put(states,mk('h3','detail-note-heading','현재 상태'));
-      for(const st of view.statuses)put(states,mk('p','detail-note',st.name+(st.left?' · 남은 '+st.left+'턴':'')));
+      const summary=mk('div','ux-detail-stats');
+      for(const stat of view.stats||[]){const chip=mk('div','ux-detail-chip');put(chip,mk('span','',stat.key.toUpperCase()),mk('strong','', (stat.symbol||'')+stat.value));put(summary,chip);}
+      if(view.kills>0){const chip=mk('div','ux-detail-chip');put(chip,mk('span','','킬 수'),mk('strong','',view.kills));put(summary,chip);}
+      if(summary.childElementCount)put(states,summary);
+      for(const st of view.statuses||[])put(states,mk('p','detail-note',st.name+(st.left?' · 남은 '+st.left+'턴':'')));
       put(box,states);
     }
     if(u?.item)put(box,btn('장착 아이템: '+name(u.item.id),()=>openDetail({p:ref.p,zone:'item',i:ref.i})));
@@ -1019,8 +1027,8 @@ function openDetail(ref) {
   const a=$('detail-actions');a.replaceChildren();
   // Hand ordering is still available via drag. It does not belong in the inspector.
   const list=actionsFor(ref).filter(v=>!(v.t==='swap'&&v.h!=null));
-  if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary'));
-  if(list.length)for(const v of list)put(a,actionButton(v,ref.i));
+  if(list.some(v=>v.t==='swap'&&v.slot!=null))put(a,btn('필드 카드 선택하여 교환',()=>selectSwap(ref),'primary ux-swap-select'));
+  for(const v of list)if(v.t!=='swap')put(a,actionButton(v,ref.i));
   if(!$('detail').open){if(wideDetail?.matches&&!boardMode())$('detail').show();else $('detail').showModal();}
 }
 function dropTarget(el,ref) {
@@ -1075,6 +1083,11 @@ function attachRareFoil(tile,id,key,ref){
   foil.style.setProperty('--foil-phase',plan.offset+'ms');
   put(face,foil);
 }
+function tagUXCard(el,p,c,zone,index){
+  if(c?.k==null)return;
+  el.dataset.uxCard=el.dataset.uxKey='card:'+p+':'+c.k+':'+c.id;
+  el.dataset.zone=zone;el.dataset.player=String(p);el.dataset.index=String(index);
+}
 function cardTile(ref,c,u=null) {
   const acts=actionsFor(ref);
   const canDrag=!!c&&ref.p===0&&(ref.zone==='hand'?acts.some(a=>a.t==='swap'&&a.h!=null||a.h===ref.i&&['terrain','summon','magic','item','enchant','burn'].includes(a.t)):ref.zone==='field'&&acts.some(a=>['swap','burnField'].includes(a.t)&&a.slot!=null));
@@ -1097,7 +1110,7 @@ function cardTile(ref,c,u=null) {
   p.dataset.zone=ref.zone;p.dataset.index=ref.i;p.dataset.player=ref.p;
   if(!c){put(p,mk('span','',ref.i+1));p.setAttribute('aria-label',(ref.i+1)+'번 빈 칸');return p;}
   p.setAttribute('aria-label',name(c.id)+' 카드 정보'+(p.className.includes('can-act')?' · 사용 가능':''));
-  p.dataset.cardType=S.cards[c.id]?.t||'';
+  p.dataset.cardType=S.cards[c.id]?.t||'';tagUXCard(p,ref.p,c,ref.zone,ref.i);
   if(ref.zone==='field'){p.dataset.publicCard=c.id;p.dataset.publicKey=String(c.k);}
   // The source card already includes its printed name and cost. A fallback is
   // visible only when art is absent; full information remains in the inspector.
@@ -1129,7 +1142,7 @@ function terrainTile(p,i,c,snapshot=false){
   const canDrag=p===0&&actionsFor(ref).some(a=>a.t==='burnTerrain');
   const b=mk('button','terrain-card'+(canDrag?' drag-source':''));b.type='button';
   bindCardDrag({element:b,source:ref,targets:canDrag?dragTargets:()=>[],actions:()=>available,execute:humanAction,onTap:()=>openDetail(ref)});
-  b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;
+  b.dataset.zone='back'; b.dataset.index=i; b.dataset.player=p;if(!snapshot)tagUXCard(b,p,c,'back',i);
   b.setAttribute('aria-label',name(c.id)+' 지형 카드 정보');
   const art=costFace(c,'terrain-art',snapshot?c.souls:undefined);art.loading='eager';
   put(b,art,mk('span','terrain-name',name(c.id)));
@@ -1194,6 +1207,7 @@ function slotEnchantFace(p,i,ench,snapshot=false){
   const label=visible?name(card.id):'비공개 인챈트';
   tile.setAttribute('aria-label',(i+1)+'번 칸 '+label+(snapshot?'':' · 카드 정보'));
   if(visible){
+    if(!snapshot&&card.k!=null){tagUXCard(tile,top.owner,card,'enchant',i);tile.dataset.player=String(p);tile.dataset.zone='field';}
     const marks=snapshot?top.souls:liveSoulMarks(S,card);
     put(tile,cardPresentation==='simple'?simpleFace(card,null,marks,'',snapshot):costFace(card,'art',marks),mk('span','art-fallback',label));
   }else put(tile,mk('span','hidden-symbol','◆'),mk('span','hidden-label','인챈트 뒷면'));
@@ -1230,7 +1244,7 @@ function playerInfo(i,inRail) {
   put(meta,head);
   const metrics=mk('div','metrics');
   for(const [key,label,value] of [['life','LIFE',P.life],['lp','LP',P.lp],['soul',inRail?'소울':'총 소울',shownSoul.t],['deck','덱',P.deck.length]]) {
-    const m=mk('div','metric');m.dataset.stat=key;put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
+    const m=mk('div','metric');m.dataset.stat=key;if(key!=='deck'){m.dataset.uxKey='metric:'+i+':'+key;m.dataset.uxPart='resource';m.dataset.uxValue=String(value);}put(m,mk('span','',label),mk('strong','',value));put(metrics,m);
   }
   put(meta,metrics);
   put(meta,soulChips(shownSoul.a,shownSoul.t));
@@ -1279,7 +1293,7 @@ function side(i) {
     }
     else put(cell,cardTile({p:i,zone:'field',i:j},u?.card,u));
     if(u?.kind==='U'&&u.item){
-      const item=mk('button','attached-item');item.type='button';item.setAttribute('aria-label',name(u.item.id)+' 장착 카드 정보');
+      const item=mk('button','attached-item');item.type='button';tagUXCard(item,i,u.item,'item',j);item.setAttribute('aria-label',name(u.item.id)+' 장착 카드 정보');
       put(item,costFace(u.item,'item-art'),mk('span','',name(u.item.id)));item.addEventListener('click',()=>{if($('battle').dataset.layout==='b')openAttachmentInfo(i,j,'item',item);else openDetail({p:i,zone:'item',i:j});});put(cell,item);
     }
     const ench=P.ench[j]||[];
@@ -1422,6 +1436,7 @@ function eventText(e) {
     case 'magicMoved':
     case 'magicMade':return publicFieldChange(e,S.cards)?.info||null;
     case 'enchant':return who(e.owner)+' 인챈트 발동 · '+card();
+    case 'skill':return logCardId(e,S.cards)?p+' '+card()+' · 특수능력 발동':null;
     case 'shadow':return p+' 섀도우 발동'+(e.name?' · '+e.name:'');
     case 'hero':return p+' 히어로 발동'+(e.name?' · '+e.name:'');
     case 'destroy':return p+' 필드 카드 파괴'+(e.p===0?' · '+card():'');
@@ -1497,6 +1512,7 @@ function showLocalHand(board){
 function showReplayBoard(board){
   closeStateInfo();
   if(!board)return;
+  const feedback=captureFeedback($('battle'));
   replayBoard=board;
   showLocalHand(board);
   const enemyCount=publicHandCounts.get(board);
@@ -1512,7 +1528,7 @@ function showReplayBoard(board){
         const cards=P.p?publicHandCounts.get(board):localHands.get(board)?.filter(Boolean).length;
         if(total&&cards!=null)total.textContent='핸드 '+cards+'/'+S.opt.hand;
         const metrics=Array.from(summary.children).find(el=>el.className==='metrics');
-        for(const cell of metrics.children)cell.children[1].textContent=P.metrics[cell.dataset.stat];
+        for(const cell of metrics.children){cell.children[1].textContent=P.metrics[cell.dataset.stat];if(cell.dataset.uxValue!=null)cell.dataset.uxValue=String(P.metrics[cell.dataset.stat]);}
         const chips=Array.from(summary.children).find(el=>el.className==='souls');
         const nextChips=soulChips(P.attributes,P.metrics.soul);
         chips.dataset.count=nextChips.dataset.count;
@@ -1543,7 +1559,7 @@ function showReplayBoard(board){
         const tile=mk('button','card'+(u?'':' empty'));tile.type='button';
         tile.dataset.zone='field';tile.dataset.index=j;tile.dataset.player=P.p;
         if(u){
-          tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';
+          tile.dataset.publicCard=u.id;tile.dataset.publicKey=String(u.key);tile.dataset.cardType=S.cards[u.id]?.t||'';tagUXCard(tile,P.p,{id:u.id,k:u.key},'field',j);
           put(tile,cardPresentation==='simple'?simpleFace({id:u.id},u.view,u.view?.souls??u.souls,'',true):u.view?overlayFace({id:u.id},u.view):costFace({id:u.id},'art',u.souls));
           attachRareFoil(tile,u.id,u.key,{p:P.p,zone:'field',i:j});
         }else put(tile,mk('span','',j+1));
@@ -1562,6 +1578,7 @@ function showReplayBoard(board){
       tile.animate([{transform:'translateX('+(before.left-after.left)+'px)'},{transform:'none'}],{duration:180/replaySpeed,easing:'ease-out'});
     }
   }
+  applyFeedback($('battle'),feedback,performance.now(),1000/replaySpeed);
   replayInert(true);
 }
 let replaySources=[];
@@ -1626,7 +1643,14 @@ function replayCard(v,snapshot,marks){
     const art=cardPresentation==='simple'?simpleFace({id:v.id},view,view?.souls??marks,'',true):view?overlayFace({id:v.id},view,'replay-art'):costFace({id:v.id},'replay-art',marks);
     put(card,art,mk('strong','',name(v.id)));
   }else if(v.hidden)put(card,mk('span','replay-hidden back','◆'));
-  if(v.stats)put(card,mk('span','replay-stats','AP '+v.stats[0]+' / DP '+v.stats[1]+' / HP '+v.stats[2]));
+  if(v.stats){
+    const row=mk('span','replay-stats');
+    for(const [i,key] of ['ap','dp','hp'].entries()){
+      if(i)put(row,mk('span','',' / '));put(row,mk('span','',key.toUpperCase()+' '));
+      const n=mk('span','ux-readout',v.stats[i]);n.dataset.uxStat=key;n.dataset.uxValue=String(v.stats[i]);n.dataset.uxPart='readout';put(row,n);
+    }
+    put(card,row);
+  }
   if(v.f){
     const coins=mk('div','replay-coins'+(v.rolled===false?' retained':' rolling'));
     if(!v.f.length)put(coins,mk('span','muted','코인 없음'));
@@ -1699,24 +1723,6 @@ function syncReplaySpeed(){
   $('replay-speed').setAttribute('aria-label',replaySpeed===1?'빠르게 재생':'일반 속도로 재생');
 }
 // Only compare public snapshots. A moving card keeps its key even if its slot changes.
-function markReplayChanges(before,after){
-  if(!before||!after)return;
-  for(const side of after){
-    const prev=before[side.p];
-    const field=Array.from($(side.p?'enemy':'mine').children).find(el=>el.className==='field');
-    if(!field||!prev)continue;
-    side.field.forEach((u,i)=>{
-      if(!u?.view||u.key==null)return;
-      const old=prev.field.find(x=>x?.key===u.key&&x.id===u.id)?.view;
-      if(!old)return;
-      const changes=u.view.stats.flatMap((s,j)=>{
-        const delta=s.value-old.stats[j]?.value;
-        return delta?[s.key.toUpperCase()+' '+(delta>0?'+':'')+delta]:[];
-      });
-      if(changes.length)put(field.children[i],mk('span','spell-change',changes.join(' · ')));
-    });
-  }
-}
 function markCastSlot(v){
   const origin=replaySource(v).origin;
   if(!origin)return;
@@ -1749,7 +1755,7 @@ async function playReplay(events,id){
   closeBoardPanel();
   if($('overview')?.open)$('overview').close();
   syncReplaySpeed();stage.hidden=false;$('battle').dataset.replaying='1';replayInert(true);
-  let previous=new Set(),spellBoard=null,previousBoard=null,spellVisual=null,spellSpriteAPI=null;
+  let previous=new Set(),previousBoard=null,spellVisual=null,spellSpriteAPI=null;
   void optionalSprites().then(m=>{spellSpriteAPI=m;}).catch(()=>{});
   const logStart=S.log.length-events.length, eventByBoard=new Map(events.map((e,i)=>[e.board,i]));
   replayLogLimit=logStart;
@@ -1778,8 +1784,6 @@ async function playReplay(events,id){
       if(eventIndex!=null)replayLogLimit=logStart+eventIndex+(deferred||casting||f.kind==='magic-pair'?0:1);
       updateBattleLog();
       if(!toss&&!striking&&!casting&&f.kind!=='magic-pair'&&f.kind!=='enchant')window.battleMedia?.effect(f.kind==='coin'?{...f,coinStage:'result'}:f,frameSpeed);
-      if(spellBoard&&!['coin','hit','direct'].includes(f.kind))markReplayChanges(spellBoard,f.board);
-      spellBoard=['magic','enchant'].includes(f.kind)?f.board:null;
       // An enchant remains attached to its physical slot; a spell is shown only at the clash.
 
       const cards=f.cards.slice().sort((a,b)=>a.p-b.p);
@@ -1792,6 +1796,7 @@ async function playReplay(events,id){
         const el=mk('div','replay-actor');el.dataset.player=v.p;
         const visual=deferred?replayActorBefore(v,board):v;
         const face=replayCard(striking||casting?{...visual,action:''}:visual,shown?.view,marks);
+        if(!deferred&&previousBoard&&v.action!=='destroy')flashActorStats(face,replayActorAt(v,previousBoard).shown?.view?.stats,performance.now(),1000/frameSpeed);
         if(previous.has(key)&&!v.action&&face.style)face.style.animation='none';
         put(el,face);vacateReplaySource(dim);
         syncActorShadow(el,v,board);
@@ -1818,6 +1823,7 @@ async function playReplay(events,id){
           const coins=face.querySelector('.replay-coins');
           const children=Array.from(next.children).filter(el=>!el.classList.contains('replay-coins'));
           face.replaceChildren(...children,...(coins?[coins]:[]));
+          flashActorStats(face,replayActorAt(v,initialBoard).shown?.view?.stats,performance.now(),1000/frameSpeed);
           const {dim}=replaySource(v);vacateReplaySource(dim);syncActorShadow(el,v,f.board);
         }
         if(eventIndex!=null)replayLogLimit=logStart+eventIndex+1;
@@ -1965,15 +1971,29 @@ function drawMap(root,board){
 }
 function visibleBattleLog(){return replaying&&replayLogLimit!=null?S.log.slice(0,replayLogLimit):S.log;}
 function updateBattleLog(){
-  const lines=visibleBattleLog().slice(-150).map(eventText).filter(Boolean).slice(-18).reverse();
-  $('events').replaceChildren(...lines.map(t=>mk('li','',t)));
+  let turn=1;const lines=[];
+  for(const e of visibleBattleLog()){if(e.e==='turn')turn=e.turn;const label=eventText(e);if(label)lines.push({e,label,turn,id:logCardId(e,S.cards)});}
+  const recent=lines.slice(-18).reverse(),selected=recent.find(x=>x.e===uxLogSelection&&x.id);
+  const detail=$('log-detail');if(detail){detail.hidden=!selected;if(selected)showLogDetail(detail,selected);}
+  $('events').replaceChildren(...recent.map(x=>{
+    const li=mk('li',x.id?'ux-log-entry':'',x.id?'':x.label);
+    if(x.id){const b=btn('',()=>{uxLogSelection=x.e;updateBattleLog();},'ux-log-button');b.setAttribute('aria-pressed',String(x===selected));put(b,img(x.id,'spell-thumb'),mk('span','',x.label));put(li,b);}
+    return li;
+  }));
   refreshOverview();
+}
+function showLogDetail(root,{id,label,turn}){
+  root.hidden=false;root.replaceChildren();
+  const d=S.cards[id];if(!d)return;
+  put(root,mk('h3','',turn+'턴 · '+name(id)),img(id,'ux-log-art'),mk('p','',label||'마법 발동'));
+  if(cardEffectText[id])put(root,mk('p','detail-effect',cardEffectLabel(d.t,cardEffectText[id])));
+  for(const line of cardNoteLines(d,cardNotes[id]))put(root,mk('p','detail-note',line));
 }
 function enemySpells(){
   let turn=1;const out=[];
   for(const e of visibleBattleLog()){
     if(e.e==='turn')turn=e.turn;
-    if(e.e==='magic'&&e.p===1)out.push({turn,id:e.id});
+    if(e.e==='magic'&&e.p===1&&logCardId(e,S.cards))out.push({turn,id:e.id,e});
   }
   return out.reverse();
 }
@@ -1985,21 +2005,28 @@ function refreshOverview(){
   drawMap($('map-large'),replaying?replayBoard:null);
   list.replaceChildren();
   if(!spells.length)put(list,mk('li','muted','상대가 발동한 마법이 없습니다.'));
-  for(const {turn,id} of spells){
-    const row=mk('li','spell-event');
-    put(row,mk('span','',turn+'턴'),img(id,'spell-thumb'),mk('strong','',name(id)));put(list,row);
+  for(const x of spells){
+    const {turn,id}=x,row=mk('li','spell-event');
+    const b=btn('',()=>showLogDetail($('overview-spell-detail'),x),'ux-log-button');
+    put(b,mk('span','',turn+'턴'),img(id,'spell-thumb'),mk('strong','',name(id)));put(row,b);put(list,row);
   }
+  const detail=$('overview-spell-detail');if(detail&&!spells.length)detail.hidden=true;
 }
 function openOverview(){
   const d=$('overview');if(!d||!S)return;
-  if(!d.open)d.showModal();
+  if(!d.open){d.showModal();$('overview-spell-detail').hidden=true;}
   refreshOverview();d.scrollTop=0;
 }
 $('spell-log-open')?.addEventListener('click',openOverview);
 $('overview-close')?.addEventListener('click',()=>$('overview').close());
-function render() {
+function render(feedback={}) {
   closeStateInfo();
-  if(!S)return;
+  if(!S)return 0;
+  const root=$('battle'),sameGame=uxGame===gameId;
+  if(!sameGame){uxGame=gameId;uxTurn=null;uxLogSelection=null;root.querySelectorAll?.('.ux-turn-sweep,.ux-motion-ghost')?.forEach(e=>e.remove());}
+  const before=sameGame?captureFeedback(root):null;
+  const moveBefore=sameGame&&feedback.events?captureMoves(root):null;
+  const previousTurn=uxTurn;uxTurn=S.turn;
   if($('shadow-picker')?.open)closeShadowPicker();
   if($('enchant-picker')?.open)closeEnchantPicker();
   available=!failed&&!busy&&S.phase!=='over'&&actor(S)===0?appActions(S):[];
@@ -2047,10 +2074,42 @@ function render() {
   }
   const result=$('result');result.hidden=S.phase!=='over';
   if(!result.hidden){
-    const title=S.winner===0?'승리':S.winner===1?'패배':'무승부';
+    const facts=resultFacts(S);
     const reason={life:'라이프 판정',nodraw:'덱 보충 판정'}[[...S.log].reverse().find(e=>e.e==='end')?.why]||'엔진 종료 판정';
-    result.replaceChildren(mk('h2','',title),mk('p','',S.turn+'턴 · '+reason),mk('p','','나 '+S.players[0].life+' : '+S.players[1].life+' 상대'),btn('대기 화면으로',restart,'primary'));
+    result.dataset.outcome=S.winner===0?'win':S.winner===1?'loss':'draw';
+    result.replaceChildren(mk('h2','',facts.title),mk('p','',facts.turn+'턴 · '+reason));
+    const portrait=root.querySelector?.('.battle-portrait:not([hidden]) img');
+    if(portrait?.naturalWidth){const picture=portrait.cloneNode();picture.className='ux-result-portrait';picture.alt='';put(result,picture);}
+    const stats=mk('div','ux-result-stats');
+    for(const [label,val] of [['내 LIFE',facts.life[0]],['상대 LIFE',facts.life[1]],['상대 유닛 파괴',facts.destroyed]]){
+      const chip=mk('div','ux-detail-chip');put(chip,mk('span','',label),mk('strong','',val));put(stats,chip);
+    }
+    const actions=mk('div','ux-result-actions');
+    put(actions,btn('전투 기록',()=>showBoardPanel('log-panel','전투 기록',true)),btn('다시 대전',()=>{restart();start();},'primary'));
+    put(result,stats,actions,btn('대기 화면으로',restart,'ux-result-exit'));
   }
+  applyFeedback(root,before);
+  if(previousTurn!=null&&S.turn>previousTurn&&!over){
+    root.querySelector?.('.ux-turn-sweep')?.remove();
+    const sweep=mk('div','ux-turn-sweep '+mineRole,mineRole==='atk'?'내 공격턴':'내 방어턴');
+    sweep.setAttribute('aria-hidden','true');put(root,sweep);setTimeout(()=>sweep.remove(),1300);
+  }
+  let motion=0;
+  if(moveBefore){
+    const events=feedback.events,allowed=['summon','magicSet','terrain','equip','enchantSet','burn','burnField','burnTerrain','handSwap','fieldSwap','draw'];
+    const drawSides=events.filter(e=>e.e==='draw'&&e.n>0).map(e=>e.p);
+    if(events.some(e=>allowed.includes(e.e)))motion=animateMoves(root,moveBefore,{drawSides,drawOnly:feedback.played});
+    const a=feedback.a,zones={burn:'hand',burnField:'field',burnTerrain:'back',enchant:'hand'},zone=zones[a?.t];
+    if(!feedback.played&&zone&&events.some(e=>e.e===(a.t==='enchant'?'enchantSet':a.t)&&e.p===feedback.side)){
+      const src=[...moveBefore.cards.entries()].find(([,v])=>v.p===feedback.side&&v.zone===zone&&v.index===(a.h??a.slot));
+      if(src&&!captureMoves(root).cards.has(src[0])){
+        const dest=feedback.enchantDest;
+        const target=a.t==='enchant'?(dest&&$(dest.field?'enemy':'mine').querySelector('.field-slot[data-engine-slot="'+dest.slot+'"]')):root.querySelector('.grave-zone[data-grave-player="'+feedback.side+'"]');
+        motion=Math.max(motion,animateToAnchor(root,src[1],target));
+      }
+    }
+  }
+  return motion;
 }
 function restart() {
   closeStateInfo();
@@ -2106,3 +2165,4 @@ $('archive-retry')?.addEventListener('click',()=>archive.flush());
 $('archive-link')?.setAttribute('href',replayDirectory);
 globalThis.addEventListener?.('online',()=>archive.flush());
 load();
+

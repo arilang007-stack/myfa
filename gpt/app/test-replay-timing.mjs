@@ -91,7 +91,7 @@ const runLoop=async(speed,skipKind=null,fixture=null,spellFX=false)=>{
     $,
     S,localHands:snapshots,replaySpeed:speed,gameId:1,
     closeCardZoom(){},closeShadowPicker(){},closeEnchantPicker(){},closeBoardPanel(){},
-    syncReplaySpeed(){},replayInert(){},markReplayChanges(){},markCastSlot(){},onLogUpdate(limit){timeline.push({type:'log-limit',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,limit});},syncActorShadow(){},
+    syncReplaySpeed(){},replayInert(){},flashActorStats(){},markReplayChanges(){},markCastSlot(){},onLogUpdate(limit){timeline.push({type:'log-limit',kind:stage.dataset.kind,phase:stage.dataset.coinPhase,limit});},syncActorShadow(){},
     hideReplay(){stage.hidden=true;},
     replayFrames, freshCoinRoll, COIN_TIMING, IMPACT_TIMING,replayActorAt,replayActorBefore,
     showReplayBoard(b){board=b;for(const P of b||[]){
