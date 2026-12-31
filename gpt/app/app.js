@@ -1,6 +1,6 @@
 import { describeState, statePopupPosition } from './state_info.js?v=20261231-statewords101';
 import { describeShadows, shadowCostLabel, shadowAvailability } from './shadow_info.js?v=20261231-shadowinfo104';
-import { blendSouls } from './soul_art.js?v=20261229-hand60';
+import { blendSouls } from './soul_art.js?v=20270101-detail124';
 import { createReplayArchive,replayDirectory } from './replay_archive.js?v=20261227-credentials32';
 import { createReplayCredentials } from './replay_credentials.js?v=20261227-credentials32';
 import { selectTestDecks } from './deck_pool.js?v=20261228-userdeck35';
@@ -370,6 +370,7 @@ function costFace(c,cls,marks=liveSoulMarks(S,c),note=''){
 function overlayFace(c,view,cls='art') {
   const frame=mk('span','card-face'+(cls==='detail-image'?' detail-face':cls==='replay-art'?' replay-face':''));
   const art=img(view.artId||c.id,cls);
+  if(cls==='detail-image')art.loading='eager';
   put(frame,art,mk('span','art-fallback',name(c.id)),valueOverlay(view));
   if(view.souls)attachSouls(frame,art,view.artId||c.id,view.souls);
   const printedId=view.artId||cardArtId(S.cards,c.id)||c.id;
@@ -945,14 +946,27 @@ function handChanges(c,compact=false){
   if(c.lpOv!=null&&c.lpOv!==d.lp)labels.push('LP '+c.lpOv);
   return labels.join(' · ');
 }
-function openCardZoom(c,view,cost,change) {
+// The first click inspects the live card; the second is an unedited print.
+function openCardZoom(c,artId=c.id) {
   const dialog=$('card-zoom');
   if(!dialog||dialog.open)return;
   $('card-zoom-title').textContent=name(c.id);
-  const image=view?overlayFace(c,view,'zoom-image'):costFace(c,'zoom-image');
-  if(cost||change){const wrapper=mk('div','zoom-cost-view');put(wrapper,image);if(cost)put(wrapper,handCostBadge(cost,true));if(change)put(wrapper,mk("span","hand-cost-badge expanded",change));$('card-zoom-body').replaceChildren(wrapper);}
-  else $('card-zoom-body').replaceChildren(image);
+  const image=img(artId,'zoom-image');image.loading='eager';
+  $('card-zoom-body').replaceChildren(image,mk('span','zoom-original-missing','원본 이미지 없음'));
   dialog.showModal();
+}
+function detailLiveFace(c,view,marks){
+  // Level/maintenance changes are information, not labels over the picture.
+  const clean=view?{...view,changes:(view.changes||[]).filter(line=>!/^Lv\s|^유지비\s/.test(line))}:null;
+  if(cardPresentation==='simple')return simpleFace(c,clean,marks);
+  return clean?overlayFace(c,{...clean,souls:marks},'detail-image'):costFace(c,'detail-image',marks);
+}
+function detailSoulLabel(marks){
+  if(!marks)return '';
+  const parts=(marks.colors||[]).map(([key,n])=>key+' '+n);
+  if(marks.ncs)parts.push('NCS '+marks.ncs);
+  if(marks.up)parts.push('무소울 '+marks.up);
+  return ['현재 소울: 총 '+marks.total,...parts].join(' · ');
 }
 function openDetail(ref) {
   closeStateInfo();
@@ -965,12 +979,18 @@ function openDetail(ref) {
     const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
     const change=ref.zone==='back'?'생산 '+productionText(terrainProduction(S,c)):
       ref.zone==='hand'?handChanges(c):'';
-    const zoom=btn('',()=>openCardZoom(c,view,cost,change),'detail-zoom-trigger');
-    zoom.setAttribute('aria-label',d.n+' 확대 보기');zoom.setAttribute('title','카드 확대 보기');
-    put(zoom,view?overlayFace(c,view,'detail-image'):costFace(c,'detail-image'));
+    const marks=view?.souls??liveSoulMarks(S,c,u||null);
+    const zoom=btn('',()=>openCardZoom(c,view?.artId||c.id),'detail-zoom-trigger');
+    zoom.setAttribute('aria-label',d.n+' 원본 이미지 확대 보기');zoom.setAttribute('title','원본 이미지 확대 보기');
+    put(zoom,detailLiveFace(c,view,marks));
     const layout=mk('div','detail-card-layout'),info=mk('div','detail-info');
     put(layout,zoom,info);put(body,layout);
-    if(cost)put(info,handCostBadge(cost,true));
+    // A native-soul composite may be unavailable on some mobile browsers.
+    // The exact changed cost is always readable separately, never on a black strip.
+    if(marks)put(info,mk('span','hand-cost-badge expanded',detailSoulLabel(marks)));
+    else if(cost)put(info,handCostBadge(cost,true));
+    const levelChange=view?.changes?.find(line=>/^Lv\s/.test(line));
+    if(levelChange)put(info,mk('span','hand-cost-badge expanded','현재 레벨 '+levelChange.slice(3)));
     if(change)put(info,mk('span','hand-cost-badge expanded',change));
     if(ench)put(info,mk('p','enchant-live','남은 '+ench.keep+'턴 · 유지비 '+ench.up+(ench.ok===false?' · 유지비 미납':'')));
     const box=mk('div','detail-text');
