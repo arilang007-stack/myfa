@@ -189,10 +189,12 @@ export function replayFrames(events,definitions,localHands) {
         // A face-down enemy card can be destroyed without ever being revealed.
         const revealed=e.revealedDestroyKey!=null;
         const id=e.p===0||definitions[e.id]?.t==='U'||revealed?e.id:null;
-        const dead=id&&previousPair.find(v=>revealed?v.p===e.p&&v.key===e.revealedDestroyKey:same(v,e));
+        const priorClash=output.at(-1);
+        const matches=v=>v.action!=='destroy'&&(revealed?v.p===e.p&&v.key===e.revealedDestroyKey:same(v,e));
+        const dead=id&&(previousPair.find(matches)||priorClash?.cards?.find(matches));
         previousPair=livePair(previousPair,e.board).filter(v=>v.p!==e.p);
         cards=[{p:e.p,slot:deathSlot,id,hidden:true,action:'destroy',...(dead&&{key:dead.key,stats:dead.stats}),...(revealed&&{key:e.revealedDestroyKey,revealedSpell:true})},...previousPair];
-        if(revealed&&cards.length===1)duelSide=e.p;
+        if(cards.length===1&&(revealed||dead&&(priorClash?.cards?.length>1||priorClash?.duelSide===e.p)))duelSide=e.p;
         ms=780;fx={type:'destroy',target:e.p};break;
       }
       case 'handFx':
