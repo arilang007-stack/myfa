@@ -455,7 +455,9 @@ const frameToneCache=new Map();
 // rarity/attribute. Match their own printed title/divider hue, not their card ID.
 function applyFramePalette(face,idx){
   face.style?.setProperty('--frame-position',(idx/9*100)+'%');
-  face.style?.setProperty('--frame-strip-x',((idx+.096)/(10-.736)*100)+'%');
+  // The skill strip samples only clean interior texture, not the atlas edge or icon notch.
+  face.style?.setProperty('--frame-strip-x',((idx+23/285)/(10-210/285)*100)+'%');
+  face.style?.setProperty('--frame-strip-old-x',((idx+.12)/(10-.69)*100)+'%');
   face.dataset.frameTone=String(idx);
 }
 function sourceFrameTone(face,picture,id,fallback,old){
