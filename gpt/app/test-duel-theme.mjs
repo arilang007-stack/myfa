@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cardNoteLines} from './card_notes.js';
+import {detailMetadata,unitCoinFormulas} from './detail_metadata.js';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const app=read('./app.js'),html=read('./index.html'),css=read('./duel.css');
 const cards=JSON.parse(read('../../engine/data/cards.json')),cardNotes=JSON.parse(read('./card_notes.json'));
@@ -8,7 +9,7 @@ const mk=(tag,className='',textContent='')=>({tag,className,textContent,dataset:
 const put=(e,...kids)=>e.children.push(...kids);
 const nodes={},$=id=>nodes[id]??=mk('div');
 const c={id:'U08089',k:7},u={card:c,kind:'U'},S={cards,players:[{field:[u]}]};
-const vars={S,cardAt:()=>c,closeStateInfo(){},$,mk,put,btn:(label,cb,cls)=>mk('button',cls,label),cardView:()=>({stats:[{key:'ap',value:7},{key:'dp',value:0},{key:'hp',value:3}],kills:3}),liveSoulMarks:()=>null,detailLiveFace:()=>mk('span'),cardEffectText:{},cardNotes,cardNoteLines,publicSkillNames:()=>({attack:'전투경험',defense:'인도자'}),actionsFor:()=>[{t:'swap',slot:0,to:1},{t:'swap',slot:0,to:2},{t:'burnField'}],actionButton:v=>mk('button','',v.t),wideDetail:null};
+const vars={S,detailMetadata,unitCoinFormulas,cardAt:()=>c,closeStateInfo(){},$,mk,put,btn:(label,cb,cls)=>mk('button',cls,label),cardView:()=>({stats:[{key:'ap',value:7},{key:'dp',value:0},{key:'hp',value:3}],kills:3}),liveSoulMarks:()=>null,detailLiveFace:()=>mk('span'),cardEffectText:{},cardNotes,cardNoteLines,publicSkillNames:()=>({attack:'전투경험',defense:'인도자'}),actionsFor:()=>[{t:'swap',slot:0,to:1},{t:'swap',slot:0,to:2},{t:'burnField'}],actionButton:v=>mk('button','',v.t),wideDetail:null};
 const open=new Function(...Object.keys(vars),'let detailRef,detailKey;'+app.slice(app.indexOf('function openDetail('),app.indexOf('function dropTarget('))+';return openDetail')(...Object.values(vars));
 open({zone:'field',p:0,i:0});
 const all=e=>[e,...e.children.flatMap(all)],body=all($('detail-body'));

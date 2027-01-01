@@ -1,6 +1,7 @@
 // The engine's left counter is future status firings, not the active turn.
 // A finite zero is still active until the next status tick removes it.
 import { publicUnitDisplay } from '../../engine/game.js';
+import { unitCoinFormulas } from './detail_metadata.js?v=20270102-detail-meta';
 export function statusDurationView(view,u){
   if(!view?.statuses?.length||u?.kind!=='U')return view;
   const raw=(u.st||[]).filter(s=>s.name);
@@ -19,7 +20,10 @@ export function attributeView(view,S,c,u=null){
   const current=u?.atOv||c.atOv||original;
   return {...view,attribute:current};
 }
-export function unitDisplay(u,S){return attributeView(statusDurationView(publicUnitDisplay(u,S),u),S,u?.card,u);}
+function withLiveCoins(view,u,S){
+  return view?{...view,coinFormulas:unitCoinFormulas(S?.cards?.[u.card?.id]||{t:'U'},view,u)}:view;
+}
+export function unitDisplay(u,S){return withLiveCoins(attributeView(statusDurationView(publicUnitDisplay(u,S),u),S,u?.card,u),u,S);}
 // Called synchronously at each engine snapshot; store only the duration view
 // of already public unit instances, never private hand or hidden card data.
 export function captureStatusViews(S,board,views){

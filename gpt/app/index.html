@@ -11,8 +11,8 @@
 </script>
 <script type="module" src="./field-atmosphere.js?v=20270101-dark142"></script>
 <script type="module" src="./preferences.js?v=20270102-placement-coin"></script>
-<script type="module" src="./app.js?v=20270102-native-paper" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
-<link rel="stylesheet" href="./duel.css?v=20270101-hand142">
+<script type="module" src="./app.js?v=20270102-detail-meta" onerror="document.getElementById('load-status').textContent='게임 코드 불러오기 실패. 새로고침 후 다시 시도하세요.'"></script>
+<link rel="stylesheet" href="./duel.css?v=20270102-detail-meta">
 </head>
 <body>
 <main class="shell">
@@ -48,7 +48,7 @@
   <section id="mine" class="panel side mine" aria-label="내 진영"></section>
   <aside id="battle-tools" class="battle-tools"><section id="players-info" class="players-info panel" aria-label="상대와 내 상태" hidden></section><section class="panel card-inspector" aria-label="카드 정보"><p class="inspector-empty">카드를 선택하면 정보가 표시됩니다.</p>
 <dialog id="detail" aria-labelledby="detail-title">
-  <div class="dialog-head"><h2 id="detail-title">카드 정보</h2><span id="detail-race"></span></div>
+  <div class="dialog-head"><h2 id="detail-title">카드 정보</h2><div id="detail-metadata" aria-label="카드 기본정보" hidden></div></div>
   <div id="detail-body"></div><div id="detail-actions" class="actions"></div>
   <div class="card-dialog-footer"><button id="close-detail" type="button" aria-label="닫기" autofocus>닫기</button></div>
 </dialog>

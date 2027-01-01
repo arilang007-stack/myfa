@@ -11,7 +11,8 @@ import { shadowsOf, shadowCost, shadowOpen, skillLabels as publicSkillNames } fr
 import { chooseAction } from '../ai_levels.js';
 import { gradeOf } from '../../engine/custom_gr2.js';
 import { cardNoteLines } from './card_notes.js?v=20270102-skillname';
-import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270101-attribute134';
+import { unitDisplay, attributeView, captureStatusViews, cardArtId, changedHandCost, handUpkeepLabel, handSoulSummary, itemEffectParts, cardEffectLabel } from './card_display.js?v=20270102-detail-meta';
+import { detailMetadata, unitCoinFormulas } from './detail_metadata.js?v=20270102-detail-meta';
 import { renderNativeNonUnit } from './native_card_frame.js?v=20270102-native-paper';
 import { replayFrames, publicFieldChange, discoveryText, COIN_TIMING, IMPACT_TIMING, freshCoinRoll, replayActorAt, replayActorBefore, captureReplayCoinScopes } from './replay_frames.js?v=20270102-coin-scope';
 import { appActions, appAIAction } from './placement.js';
@@ -728,14 +729,13 @@ function statRows(d,view){
   return stats;
 }
 function coinRows(d,view){
-  const printed=String(d.coin||'').split('/').map(v=>v.trim());
+  const formulas=unitCoinFormulas(d,view);
   const rows=mk('span','frame-coins');
-  for(const [i,[label,key]] of [['공','AP'],['방','DP'],['체','HP']].entries()){
-    const changed=(view?.changes||[]).find(line=>line.startsWith(key+' '));
-    const raw=(changed?changed.slice(3):printed[i]||'').trim();
+  for(const [label,key] of [['공','ap'],['방','dp'],['체','hp']]){
+    const raw=(formulas[key]||'').trim();
     const blank=!raw||raw==='0'||raw==='없음'||raw==='코인 없음';
     const row=mk('span','frame-coin-row');
-    const sign=!blank&&/^[+−x=*-]/.test(raw)?raw[0].replace('-','−').replace('x','×').replace('*','×'):'';
+    const sign=!blank&&/^[+−x×=*-]/.test(raw)?raw[0].replace('-','−').replace('x','×').replace('*','×'):'';
     const value=blank?'':raw.slice(sign?1:0).replace(/^1C/,'C');
     put(row,mk('b','frame-coin-label',label),mk('b','frame-coin-sign',sign),mk('b','frame-coin-value',value));
     put(rows,row);
@@ -960,9 +960,17 @@ function openDetail(ref) {
   $('detail-title').textContent=d?.n||'비공개 인챈트';
   const body=$('detail-body');body.replaceChildren();
   $('detail').dataset.unit=d?.t==='U'?'yes':'no';
-  const race=$('detail-race');if(race)race.textContent=d?.t==='U'&&d.race!=='없음'?d.race||'':'';
+  const metadata=$('detail-metadata');metadata.replaceChildren();
+  const fields=detailMetadata(d);
+  metadata.hidden=fields.length===0;
+  for(const field of fields){
+    const item=mk('span','detail-meta-field');item.dataset.key=field.key;
+    put(item,mk('span','detail-meta-label',field.label),mk('strong','detail-meta-value',field.value));put(metadata,item);
+  }
   if(c&&d){
-    const view=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
+    const originalView=cardView(ref,c,u),cost=ref.zone==='hand'?changedHandCost(S,c):null;
+    const formulas=d.t==='U'?unitCoinFormulas(d,originalView,u):{};
+    const view=originalView?{...originalView,coinFormulas:formulas}:originalView;
     const change=ref.zone==='back'?'생산 '+productionText(terrainProduction(S,c)):
       ref.zone==='hand'?handChanges(c):'';
     const marks=view?.souls??liveSoulMarks(S,c,u||null);
@@ -988,9 +996,15 @@ function openDetail(ref) {
       const rows=view?.stats||String(d.st||'').split('/').map((s,i)=>({key:['ap','dp','hp'][i],value:s.trim()}));
       for(const stat of rows){
         const chip=mk('div','ux-detail-chip');
-        put(chip,mk('span','',({ap:'공격',dp:'방어',hp:'체력'})[stat.key]||stat.key),mk('strong','',(stat.symbol||'')+stat.value));put(summary,chip);
+        put(chip,mk('span','ux-stat-label',({ap:'공격',dp:'방어',hp:'체력'})[stat.key]||stat.key),mk('strong','ux-stat-value',(stat.symbol||'')+stat.value));
+        const formula=mk('span','ux-coin-line');
+        if(formulas[stat.key])put(formula,mk('span','ux-coin-label','코인'),mk('b','ux-coin-formula',formulas[stat.key]));
+        else formula.setAttribute('aria-hidden','true');
+        put(chip,formula);put(summary,chip);
       }
-      if(view?.kills>0){const chip=mk('div','ux-detail-chip');put(chip,mk('span','','킬'),mk('strong','',view.kills));put(summary,chip);}
+      if(view?.kills>0){const chip=mk('div','ux-detail-chip');put(chip,mk('span','ux-stat-label','킬'),mk('strong','ux-stat-value',view.kills));const empty=mk('span','ux-coin-line');empty.setAttribute('aria-hidden','true');put(chip,empty);put(summary,chip);}
+      summary.dataset.count=String(rows.length+(view?.kills>0?1:0));
+      summary.dataset.hasCoins=String(Object.values(formulas).some(Boolean));
       put(box,summary);
       for(const [side,label] of [['attack','공격 기술'],['defense','방어 기술']]){
         const skill=skills?.[side];if(!skill)continue;

@@ -252,3 +252,55 @@
     var(--corner) bottom left/8% 1px no-repeat,var(--corner) bottom left/1px 6% no-repeat,
     var(--corner) bottom right/8% 1px no-repeat,var(--corner) bottom right/1px 6% no-repeat;
 }
+
+/* Approved card inspector metadata. The heading stays compact on Fold; on
+   narrower ports, long names and metadata wrap without hiding any fields. */
+#detail .dialog-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;
+  gap:clamp(5px,.8vw,12px);min-width:0;
+}
+#detail .dialog-head h2{flex:0 1 auto;min-width:0;max-width:100%;margin:0;line-height:1.1;overflow-wrap:anywhere}
+#detail-metadata{
+  display:flex;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;
+  align-items:stretch;min-width:0;max-width:100%;row-gap:6px;
+}
+#detail-metadata .detail-meta-field{
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,.25vw,4px);
+  flex:1 1 auto;min-width:0;max-width:100%;padding:0 clamp(8px,1vw,16px);
+  border-left:1px solid #a98c5e70;line-height:1.13;overflow-wrap:anywhere
+}
+#detail-metadata .detail-meta-field:first-child{border-left-color:var(--edge)}
+#detail-metadata .detail-meta-label{
+  color:#aebcca;font-size:clamp(12px,1.25vw,19px);font-weight:500;white-space:nowrap
+}
+#detail-metadata .detail-meta-value{
+  color:#e0c492;font-size:clamp(15px,1.8vw,27px);font-weight:750;
+  font-variant-numeric:tabular-nums;word-break:normal
+}
+#detail-metadata [data-key=dp] .detail-meta-value{color:#f3f3ed}
+#detail .ux-detail-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  padding:1svh 0;
+}
+#detail .ux-detail-stats[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#detail .ux-detail-chip{
+  display:grid;grid-template-rows:auto auto auto;align-content:start;justify-items:center;
+  gap:clamp(2px,.32svh,4px);padding:2px clamp(2px,.4vw,6px);min-width:0
+}
+#detail .ux-detail-chip .ux-stat-value{font-size:clamp(18px,2.1vw,30px);line-height:1.12}
+#detail .ux-detail-chip .ux-coin-line{
+  display:flex;justify-content:center;align-items:baseline;gap:.35em;flex-wrap:wrap;
+  min-height:clamp(16px,2.1svh,25px);max-width:100%;line-height:1.1
+}
+#detail .ux-detail-chip .ux-coin-label{font-size:clamp(11px,1.15vw,17px);color:#aebcca}
+#detail .ux-detail-chip .ux-coin-formula{
+  font-size:clamp(14px,1.55vw,23px);font-weight:750;
+  color:#e0c492;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0
+}
+#detail .ux-detail-stats[data-has-coins=false] .ux-coin-line{display:none}
+@media(max-width:639px){
+  #detail .dialog-head{align-items:flex-start}
+  #detail-metadata{flex-basis:100%;justify-content:flex-start}
+  #detail-metadata .detail-meta-field{flex:0 1 auto;padding-inline:8px;max-width:100%}
+  #detail-metadata .detail-meta-field:first-child{padding-left:0;border-left:none}
+}
