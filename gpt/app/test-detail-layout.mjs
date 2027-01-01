@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
+const css=read('duel.css'),html=read('index.html');
+const dialog=html.match(/<dialog id="detail"[\s\S]*?<\/dialog>/)?.[0];
+assert.ok(dialog);
+assert.match(dialog,/<div id="detail-actions"[^>]*><\/div>[\s\S]*?<div class="card-dialog-footer"><button id="close-detail" type="button" aria-label="닫기" autofocus>닫기<\/button>/);
+assert.match(css,/grid-template-rows:auto minmax\(0,1fr\) auto auto;[^}]*width:min\(82vw,119svh,1180px\);[^}]*max-height:88svh/);
+assert.match(css,/#battle\[data-layout=b\] #detail\[open\]:modal #detail-actions\{grid-area:3\/2;/);
+assert.match(css,/#battle\[data-layout=b\] #detail\[open\]:modal \.card-dialog-footer\{grid-area:4\/1\/5\/3;justify-self:stretch/);
+assert.match(css,/#detail \.card-dialog-footer\{[^}]*border-top:[^}]*justify-content:center/);
+assert.match(css,/#detail #close-detail\{[^}]*min-height:44px/);
+console.log('PASS: detail dialog width, separated bottom close row, centered safe close, autofocus');

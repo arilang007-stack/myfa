@@ -19,11 +19,11 @@
 #battle[data-layout=b]:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected){border-color:#88e6cdad;box-shadow:0 0 0 1px #74ddbe9c,0 0 6px #39dbb463}
 #battle[data-layout=b]:not([data-replaying]) #mine .card.can-act:not(.drop-valid):not(.swap-selected)::after{box-shadow:inset 0 0 0 1px #baffea9c}
 #battle[data-layout=b]:not([data-replaying]) #mine .hand .card.can-act:is(:active,:focus-visible){translate:0 -1svh;filter:drop-shadow(0 0 5px #63f1ca)}
-#detail[open]:modal,#battle[data-layout=b] #detail[open]{background:radial-gradient(ellipse at 45% 40%,#13283b,#06121e 85%);color:#f4f4ef;border:1px solid var(--edge);border-radius:16px 6px;box-shadow:inset 0 0 0 5px #091622,inset 0 0 0 6px #b79a6366,0 12px 40px #0009;padding:clamp(15px,2.2vw,36px)}
-#detail .dialog-head{justify-content:flex-start;gap:1em;padding-right:42px}
+#detail[open]:modal,#battle[data-layout=b] #detail[open]{background:radial-gradient(ellipse at 45% 40%,#13283b,#06121e 85%);color:#f4f4ef;border:1px solid var(--edge);border-radius:16px 6px;box-shadow:inset 0 0 0 5px #091622,inset 0 0 0 6px #b79a6366,0 12px 40px #0009;padding:clamp(12px,1.8vw,29px)}
+#detail .dialog-head{justify-content:flex-start;gap:1em;padding-right:0}
 #detail-race:not(:empty){border-left:1px solid var(--edge);padding-left:1em;color:#d2bf9f}
-#detail .card-dialog-footer{padding:0;margin:0;border:0;align-self:end}
-#detail #close-detail{width:40px;height:40px;min-height:40px;line-height:1;padding:0;background:#0b1827;color:var(--brass);border:1px solid var(--edge);font-size:26px}
+#detail .card-dialog-footer{padding-top:clamp(9px,1.35svh,16px);margin-top:clamp(7px,1svh,12px);border-top:1px solid #a98c5e65;align-self:stretch;justify-content:center}
+#detail #close-detail{width:min(62%,240px);height:auto;min-height:44px;line-height:1.25;padding:8px 16px;background:#21384a;color:#f4f4ef;border:1px solid #a98c5e99;font-size:clamp(14px,1.5vw,21px);font-weight:750} #detail #close-detail:hover{background:#365369}
 #detail .ux-detail-stats{border-block:1px solid #a98c5e85;padding:1.2svh 0}
 #detail .ux-detail-chip{border:none;border-radius:0;background:none;padding:2px}
 #detail .ux-detail-chip+.ux-detail-chip{border-left:1px solid #a98c5e70}
@@ -37,13 +37,13 @@
 #detail #detail-actions button[data-action^=burn]{background:linear-gradient(#522930,#28161e);color:#fff4ea}
 @media(min-width:640px) and (min-aspect-ratio:1/1){
  #battle[data-layout=b] #detail[open]:modal:has(.detail-card-layout){
- display:grid;grid-template-columns:min(36%,41svh) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:3vw;row-gap:1svh;width:min(86vw,126svh,1240px);max-width:96vw;height:fit-content;max-height:92svh;overflow:hidden}
+ display:grid;grid-template-columns:min(35%,38svh) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:2.5vw;row-gap:.8svh;width:min(82vw,119svh,1180px);max-width:94vw;height:fit-content;max-height:88svh;overflow:hidden}
  #battle[data-layout=b] #detail[open]:modal:has(.detail-card-layout) #detail-body,#battle[data-layout=b] #detail[open]:modal .detail-card-layout{display:contents}
  #battle[data-layout=b] #detail[open]:modal .detail-card-layout .detail-zoom-trigger{grid-area:1/1/4/2;align-self:center;width:100%;max-width:none}
- #battle[data-layout=b] #detail[open]:modal .detail-info{grid-area:2/2;min-height:0;overflow:auto;overscroll-behavior:contain;max-height:62svh}
+ #battle[data-layout=b] #detail[open]:modal .detail-info{grid-area:2/2;min-height:0;overflow:auto;overscroll-behavior:contain;max-height:56svh}
  #battle[data-layout=b] #detail[open]:modal .dialog-head{grid-area:1/2;align-self:center;margin:0}
  #battle[data-layout=b] #detail[open]:modal #detail-title{font-size:clamp(21px,2.6vw,40px)}
- #battle[data-layout=b] #detail[open]:modal .card-dialog-footer{grid-area:1/2;justify-self:end;align-self:start;z-index:2}
+ #battle[data-layout=b] #detail[open]:modal .card-dialog-footer{grid-area:4/1/5/3;justify-self:stretch;align-self:end;z-index:2}
  #battle[data-layout=b] #detail[open]:modal #detail-actions{grid-area:3/2;grid-template-columns:1.5fr 1fr;gap:1vw;max-height:22svh}
  #detail #detail-actions .ux-swap-select,#detail #detail-actions button[data-action^=burn]:not(:only-child){grid-column:auto;width:100%}
  #detail #detail-actions .ux-swap-select:only-child{grid-column:1/-1}
