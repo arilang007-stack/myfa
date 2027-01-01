@@ -6,6 +6,9 @@ const nid = (x, name, t) => Object.keys(x.S.cards).find(k => k[0] === t && /^\w\
 const lvOf = (x, c) => c.lvOv ?? x.card(c).lv ?? 0;
 const mg = x => { const m = x.side.field[x.slot]; return m?.kind === 'M' ? m : null; };
 const apOf = (x, c) => { let v = (c.hset?.ap ?? x.base(x.card(c)).ap) + (c.hadd?.ap || 0); for (const m of c.hm || []) if (m.s === 'ap') v = m.set != null ? m.set : v + m.d; return v; };
+const half = (x, c) => { const d = x.card(c), k = d.cost; if (!k) return false; if (d.t === 'I') return HALF_I.has(c.id || c); return Object.values(k.a || {}).filter(Boolean).length > 1 && Object.values(k.a).reduce((a, b) => a + b, 0) + (d.t === 'U' ? d.up || 0 : 0) > (d.t === 'U' ? k.t : k.t - 1); };   // 반반 구슬 카드(원작 자료 44장)
+const HALF_I = new Set(["I01105", "I01106", "I01107", "I01108", "I01109", "I01110"]);
+const down = (x, h) => { if (!half(x, h)) return; h.lvOv = lvOf(x, h) - 1; h.lvPerm = true; if (h.costOv) h.costOv = { a: h.costOv.a, t: h.costOv.t - 1 }; };
 const gone = (x, e) => { const st = x.side.ench[x.slot], i = st.indexOf(e); if (i >= 0) st.splice(i, 1); };
 const topName = (x, P, i) => { const e = P.ench?.[i]?.at(-1); return e ? x.S.cards[e.card.id].n : ''; };
 export const EN = {
@@ -18,12 +21,13 @@ export const EN = {
   // 아이템이 없을 때만 라바메이스 장착
   E00291: (x, old) => { const u = x.su, it = u?.item; if (!it) return old(x); const eq = x.equip; x.equip = () => {}; try { old(x); } finally { x.equip = eq; } },
   // 아래에 깔린 인첸트가 없으면 아무 일도 없음
-  E00382: (x, old) => { if ((x.side.ench[x.slot] || []).indexOf(ent(x)) > 0) old(x); },
+  E00382: (x, old) => { const st = x.side.ench[x.slot] || [], i = st.indexOf(ent(x)); if (i <= 0 || !x.su) return; if (x.B.some(v => v !== x.su)) return old(x);
+    for (const e of st.splice(0, i)) x.S.players[e.owner].grave.push(e.card); },   // 적 유닛이 없으면 아래 것만 파괴하고 그 자리에 남음
   // 데스 유지턴 = 복사하기 전의 빈칸 수
   E00345: (x, old) => { const n = x.empty(x.me), L = new Set(x.A); old(x); for (const v of x.me.field) if (v?.kind === 'U' && !L.has(v)) { v.st = (v.st || []).filter(s => s.name !== '데스'); if (n) x.status([v], '데스', n); } },
   // 대상의 능력치가 (아이템까지 합쳐) 슬롯 유닛과 같아짐
   E00339: (x, old) => { const u = x.su; if (!u?.item || x.d(u).at !== '금속') return; const v = x.side.field.slice(x.slot + 1).find(v => v?.kind === 'U' && x.d(v).at === '금속'); if (!v) return;
-    const w = Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, x.raw(u, k)])); old(x); for (const k in w) v.base[k] += w[k] - x.raw(v, k); },
+    const w = Object.fromEntries(['ap', 'dp', 'hp'].map(k => [k, x.raw(u, k)])); old(x); v.mods = v.mods.filter(m => !(m.s in w)); for (const k in w) { v.base[k] = w[k]; v.base[k] += w[k] - x.raw(v, k); } },
   // 레벨이 같은 유닛 → 다음 칸, 그다음 내 필드 유닛이 모두 머메이드면 레벨 이상인 마법·유닛 → 맨 앞
   E00657: x => { const m = mg(x); if (!m || cd(x, m).at !== '물') return;
     const put = (c, at) => x.empty(x.me) > 0 && x.putAt(x.me, at, { ...c, k: x.S.uid++, made: true });
@@ -67,7 +71,7 @@ export const EN = {
   // 이미 아이템이 있는 유닛이면 아무 일도 없음(옮겨 가지도, 성벽돌파가 생기지도 않음)
   E00393: (x, old) => { if (!x.su?.item) old(x); },
   E00311: (x, old) => { if (!x.su?.item) old(x); },
-  E00317: (x, old) => noSwap(x, old),
+  E00317: (x, old) => { if (!x.su?.item) noSwap(x, old); },
   E00567: (x, old) => noSwap(x, old),
   // 마법이면 다음 칸에 (슬롯 번호+1)턴짜리가 생기고 이번 턴에는 줄지 않음
   E00096: (x, old) => { const L = new Set(x.me.ench.flat()); old(x); for (const st of x.me.ench) for (const e of st) if (!L.has(e)) { e.keep = x.slot + 2; e.fresh = x.S.turn; } },
@@ -93,6 +97,14 @@ export const EN = {
     if (me.keep <= 1 || !x.handEmpty(x.me)) return; gone(x, me); x.addHand(x.me, me.card); const N = x.me.nextSoul; N.a.물 = (N.a.물 || 0) + k; N.t += k; },
   // 1번 슬롯에서만, 바로 아래 것이 유형자표식이면 발동하지 않음
   E00061: (x, old) => { const st = x.side.ench[x.slot] || [], e = st[st.findIndex(e => e.card === x.src) - 1]; if (x.slot === 0 && e && x.S.cards[e.card.id].n !== '유형자표식') old(x); },
+  // 무소울 = 유지비로 내는 구슬만(NCS는 안 셈)
+  E00483: x => { const u = x.su; if (!u) return; let n = Math.abs(x.colored(u) - x.up(u)), k = 0; for (let i = 0; i < 6 && n > 0; i++) if (x.me.hand[i]) { x.me.grave.push(x.me.hand[i]); x.me.hand[i] = null; n--; k++; } x.me.nextSoul.t += k; },
+  // 반반 구슬 카드는 구슬이 다시 칠해지면 레벨이 1 낮아짐(원작의 레벨 = 구슬 수 - 반반 1)
+  E00078: (x, old) => { const u = x.su, l = u?.lv, c = x.colored(u || {}) ; old(x); if (u && half(x, u.card) && c) { u.lv = l - 1; u.upd = (u.upd || 0) + l - x.up(u); } },
+  E00453: (x, old) => { const H = new Set(x.foe.hand); old(x); for (const h of x.foe.hand) if (h && !H.has(h)) down(x, h); },
+  E00741: (x, old) => { const P = x.foe, H = new Set(P.hand); old(x); for (const h of P.hand) if (h && !H.has(h)) down(x, h); },
+  // 변이는 상태만 걸리고 다음 턴 시작에 바뀜. 3레벨 이하는 핸드로
+  E00069: x => { const u = x.su; if (!u) return; later(u); if (u.lv > 3 || !x.handEmpty(x.me)) return; const c = u.card; if (u.item) x.side.grave.push(u.item); x.side.field[u.slot] = null; x.addHand(x.me, c); },
   // 능력이 하나뿐인 유닛에게만 상태를 줌
   E00522: (x, old) => { const u = x.su; if (!u) return; const eq = x.d(u).eq || []; if (eq.length === 1 && eq[0] !== '만능') return old(x); const b = x.bestow, s = x.status; x.bestow = x.status = () => {}; try { old(x); } finally { x.bestow = b; x.status = s; } },
 };
@@ -118,3 +130,24 @@ function itemMag(x, n, up) {
   if (up) for (const k in g) if (u.mods.some(m => m.src === id && m.until === 'equip' && m.s === k && m.d < 0)) { u.mods.push({ s: k, d: n, until: 'equip', src: id }); delete g[k]; }   // 이 카드는 '-' 수치를 덜 줄어들게 함
   if (Object.keys(g).length) x.itemUp(u, g, true); if (!up) x.resetTurn(u);   // 명인의대장간은 이번 턴 증감이 풀리고 다시 계산됨(원작)
 }
+// ── 마법: 드물게 다르던 것을 150판씩 다시 본 것 ──
+export const EN_M = {
+  // 반반 구슬은 한 칸 더 세고, 반반 구슬 카드가 받으면 한 칸 덜 셈
+  M01928: x => { for (const P of [x.me, x.foe]) { const L = P.field.filter(u => u?.kind === 'U'), v = L.map(u => [u.lv, x.up(u), half(x, u.card) ? 1 : 0]).reverse(); L.forEach((u, i) => { const [n, up, h] = v[i], at = x.d(u).at, c = Math.max(0, n - up + h), lv = n + h - (half(x, u.card) ? 1 : 0); x.paint(u, lv); u.soulOv = { a: at && at !== '무' && at !== '없음' ? { [at]: c } : {}, t: lv }; u.upd += up; }); } },
+  M01434: (x, old) => { const F = [...x.A, ...x.B], H = [...x.me.hand, ...x.foe.hand], l = new Map(F.map(u => [u, x.up(u)])); old(x); for (const u of F) if (half(x, u.card) && u.soulOv) { const up = x.up(u); u.lv -= 1; u.soulOv.t -= 1; u.upd = (u.upd || 0) + up - x.up(u); } for (const c of H) if (c && half(x, c)) { const n = x.card(c).t === 'U' ? x.handUp(c) : 0; down(x, c); if (x.card(c).t === 'U') x.setHandUp(c, n); } },
+  // 무속성 카드에 붙는 1레벨은 NCS라 유지비가 그대로
+  M02963: x => { for (const P of [x.me, x.foe]) { const c = P.hand.find(Boolean); if (!c || lvOf(x, c) >= 10) continue; const d = x.card(c), col = !['없음', '무', undefined, ''].includes(d.at), up = d.t === 'U' ? x.handUp(c) : 0, k = c.costOv || d.cost || { a: {}, t: lvOf(x, c) };
+      c.lvOv = lvOf(x, c) + 1; c.lvPerm = true; c.costOv = { a: col ? { ...k.a, [d.at]: (k.a?.[d.at] || 0) + 1 } : { ...k.a }, t: k.t + 1 }; if (d.t === 'U') x.setHandUp(c, up); }
+    const N = x.me.nextSoul; N.a.숲 = (N.a.숲 || 0) + 3; N.t += 3; },
+  // 비교할 적이 없으면 언제나 엘븐송
+  M03811: x => { const E = x.A.filter(u => x.d(u).race === '엘프'), F = () => x.foe.field.filter(Boolean); let back = 0;
+    for (let i = 0, n = Math.max(E.length, F().length); i < n; i++) { const a = E[i], L = F(), t = L[i - back]; if (!a) continue;
+      if (t && a.lv % 2 === t.lv % 2) { if (t.kind === 'U') x.status([t], '행동불능', 1); else t.acted = true; const O = [...L.filter(v => v !== t), t]; x.foe.field.fill(null); O.forEach((v, j) => { x.foe.field[j] = v; v.slot = j; }); back++; }
+      else x.status(t?.kind === 'U' ? [a, t] : [a], '엘븐송', 3); } },
+  // 감전(방체 -2)으로 HP가 0이 되면 그 자리에서 파괴. 핸드가 가득 차 파괴하게 되면 거기서 끝남
+  M03763: x => { const n = uni(x); let k = 2; for (const u of x.B) { if (k <= 0) break; if (u.lv >= n) continue; k--; x.status([u], '감전', 2); if (!x.live(u)) continue; if (x.raw(u, 'hp') <= 0) { x.kill([u]); continue; } if (x.handEmpty(x.foe)) x.handTo(u, x.foe); else { x.kill([u]); k--; } } },
+};
+const uni = x => [...x.A.map(u => x.d(u)), ...x.me.hand.filter(Boolean).map(c => x.card(c))].filter(d => d.t === 'U' && d.race === '유니콘').length;
+// 변이를 걸되 바뀌는 것은 다음 턴 시작
+function later(u) { u.st = (u.st || []).filter(s => s.name !== '변이'); if (u.st.length >= 3) u.st.shift(); u.st.push({ name: '변이', left: 1, n: 0, total: 1 }); }
+export const EN_U = { drop: ['on_destroy'], selfDie: x => { if (x.killer && x.live(x.killer)) later(x.killer); } };   // 유전자변이
